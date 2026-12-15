@@ -93,10 +93,10 @@ This is the identity that lets a surjectivity hypothesis stated along a map `F �
 transported to one stated along a unit. -/
 @[reassoc]
 lemma adjunctionTensorMap_homEquiv (F H : C) (G : D) (v : L.obj F ⟶ G) :
-    A.map (adj.homEquiv _ _ v ×ₘ 𝟙 H) ≫ adjunctionTensorMap adj A B α G H =
+    A.map (adj.homEquiv _ _ v ×ₘ 𝟙 H) ≫ CategoryTheory.adjunctionTensorMap adj A B α G H =
       adj.homEquiv _ _ (α.app (F, H) ≫ B.map (v ×ₘ 𝟙 (L.obj H))) := by
   apply (adj.homEquiv _ _).symm.injective
-  unfold adjunctionTensorMap
+  unfold CategoryTheory.adjunctionTensorMap
   rw [Adjunction.homEquiv_naturality_left_symm]
   simp only [Functor.comp_obj, Functor.prod_obj, Equiv.symm_apply_apply]
   have ha := α.naturality (adj.homEquiv _ _ v ×ₘ 𝟙 H)
@@ -114,7 +114,7 @@ end Abstract
 
 universe u
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 
@@ -139,7 +139,7 @@ noncomputable def projectionFormulaMap'
         (((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf, ((X)).IsSheaf⟩))).obj
           (G, (pullbackFunctor f).obj H)) :=
-  adjunctionTensorMap (pullbackAdjunction f)
+  CategoryTheory.adjunctionTensorMap (pullbackAdjunction f)
     ((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y)).presheaf, ((Y)).IsSheaf⟩)))
     ((Functor.uncurry.obj
@@ -150,7 +150,7 @@ lemma projectionFormulaMap'_eq
     (G : SheafOfModules.{u} (structureRingSheaf X))
     (H : SheafOfModules.{u} (structureRingSheaf Y)) :
     projectionFormulaMap' f G H =
-      adjunctionTensorMap (pullbackAdjunction f)
+      CategoryTheory.adjunctionTensorMap (pullbackAdjunction f)
         ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y)).presheaf, ((Y)).IsSheaf⟩)))
         ((Functor.uncurry.obj
@@ -170,7 +170,7 @@ lemma projectionFormulaMap'_natural
         (((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf, ((X)).IsSheaf⟩))).map
           (g ×ₘ (pullbackFunctor f).map k)) :=
-  adjunctionTensorMap_natural (pullbackAdjunction f)
+  CategoryTheory.adjunctionTensorMap_natural (pullbackAdjunction f)
     ((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y)).presheaf, ((Y)).IsSheaf⟩)))
     ((Functor.uncurry.obj
@@ -186,7 +186,7 @@ lemma projectionFormulaMap'_unit (F H : SheafOfModules.{u} (structureRingSheaf Y
         ((pullbackAdjunction f).unit.app F ×ₘ 𝟙 H) ≫
         projectionFormulaMap' f ((pullbackFunctor f).obj F) H =
       (pullbackAdjunction f).homEquiv _ _ ((comparisonNatTrans f).app (F, H)) :=
-  adjunctionTensorMap_unit (pullbackAdjunction f)
+  CategoryTheory.adjunctionTensorMap_unit (pullbackAdjunction f)
     ((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y)).presheaf, ((Y)).IsSheaf⟩)))
     ((Functor.uncurry.obj

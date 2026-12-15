@@ -16,20 +16,24 @@ of isomorphisms.
 * `CategoryTheory.Preadditive.comp_add_comp_assoc`: `a ≫ (f + g) ≫ c = a ≫ f ≫ c + a ≫ g ≫ c`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Preadditive
+open scoped _root_.CategoryTheory.Preadditive
 
 /-- Composing on both sides distributes over a sum in the middle. -/
-public theorem comp_add_comp_assoc {C : Type*} [Category C] [Preadditive C] {W X Y Z : C}
+public theorem comp_add_comp_assoc {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Preadditive C] {W X Y Z : C}
     (a : W ⟶ X) (f g : X ⟶ Y) (c : Y ⟶ Z) :
     a ≫ (f + g) ≫ c = a ≫ f ≫ c + a ≫ g ≫ c := by
-  rw [Preadditive.add_comp, Preadditive.comp_add]
+  rw [CategoryTheory.Preadditive.add_comp, CategoryTheory.Preadditive.comp_add]
 
 end Preadditive
 
 end CategoryTheory
 
 end
+end Stacks

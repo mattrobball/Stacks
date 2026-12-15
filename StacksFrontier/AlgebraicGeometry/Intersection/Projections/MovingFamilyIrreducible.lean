@@ -33,9 +33,10 @@ geometrically irreducible schemes over a separably closed field is irreducible.
 * [Stacks Project, Tag 0B2M](https://stacks.math.columbia.edu/tag/0B2M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -62,3 +63,4 @@ public theorem topologicalKrullDim_movingAmbient_eq
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

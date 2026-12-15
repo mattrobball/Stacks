@@ -48,17 +48,19 @@ change (`CategoryTheory.Pseudofunctor.restrictNatTrans`). The descent itself is
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Groupoid
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 /-- The transition functor of the groupoid pseudofunctor of Stacks Tag 0EXE along `u` is full as
@@ -113,15 +115,15 @@ lemma faithful_frobeniusVectorBundleGroupoidPseudofunctor_map {U V : BigHOver B 
 surjective `u` with geometrically connected fibres onto a quasi-compact quasi-separated object is
 full and faithful, granted the same of finite locally free `colim_F 𝒪`-modules (`hff`). -/
 private lemma full_faithful_frobeniusVectorBundleGroupoidPseudofunctor_map_of_isProper
-    (hff : ∀ ⦃W T : Scheme.{u}⦄ (a : W ⟶ T) (hW : IsInCharacteristic W p)
-      (hT : IsInCharacteristic T p) [CompactSpace T] [QuasiSeparatedSpace T] [IsProper a]
-      [Surjective a] [GeometricallyConnected a],
+    (hff : ∀ ⦃W T : AlgebraicGeometry.Scheme.{u}⦄ (a : W ⟶ T) (hW : IsInCharacteristic W p)
+      (hT : IsInCharacteristic T p) [CompactSpace T] [QuasiSeparatedSpace T] [AlgebraicGeometry.IsProper a]
+      [AlgebraicGeometry.Surjective a] [AlgebraicGeometry.GeometricallyConnected a],
         (frobeniusColimitVectorBundlesPullback p a hW hT).Full ∧
           (frobeniusColimitVectorBundlesPullback p a hW hT).Faithful)
     {U V : BigHOver B S hS} (u : V ⟶ U) [CompactSpace ((BigHOver.toScheme B S hS).obj U)]
     [QuasiSeparatedSpace ((BigHOver.toScheme B S hS).obj U)]
-    [IsProper ((BigHOver.toScheme B S hS).map u)] [Surjective ((BigHOver.toScheme B S hS).map u)]
-    [GeometricallyConnected ((BigHOver.toScheme B S hS).map u)] :
+    [AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map u)] [AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map u)]
+    [AlgebraicGeometry.GeometricallyConnected ((BigHOver.toScheme B S hS).map u)] :
     ((frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).map u.op.toLoc).toFunctor.Full ∧
       ((frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).map
         u.op.toLoc).toFunctor.Faithful := by
@@ -134,11 +136,11 @@ private lemma full_faithful_frobeniusVectorBundleGroupoidPseudofunctor_map_of_is
 geometrically connected fibres and `U` quasi-compact quasi-separated, is full and faithful on the
 groupoid pseudofunctor of Stacks Tag 0EXE, granted the same of finite locally free
 `colim_F 𝒪`-modules (`hff`). -/
-private lemma full_faithful_frobeniusVectorBundleGroupoidPseudofunctor_map_counit {X : Scheme.{u}}
-    {hX : B.Contains X} (f : X ⟶ S) [IsProper f] [Surjective f] [GeometricallyConnected f]
-    (hff : ∀ ⦃W T : Scheme.{u}⦄ (a : W ⟶ T) (hW : IsInCharacteristic W p)
-      (hT : IsInCharacteristic T p) [CompactSpace T] [QuasiSeparatedSpace T] [IsProper a]
-      [Surjective a] [GeometricallyConnected a],
+private lemma full_faithful_frobeniusVectorBundleGroupoidPseudofunctor_map_counit {X : AlgebraicGeometry.Scheme.{u}}
+    {hX : B.Contains X} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.GeometricallyConnected f]
+    (hff : ∀ ⦃W T : AlgebraicGeometry.Scheme.{u}⦄ (a : W ⟶ T) (hW : IsInCharacteristic W p)
+      (hT : IsInCharacteristic T p) [CompactSpace T] [QuasiSeparatedSpace T] [AlgebraicGeometry.IsProper a]
+      [AlgebraicGeometry.Surjective a] [AlgebraicGeometry.GeometricallyConnected a],
         (frobeniusColimitVectorBundlesPullback p a hW hT).Full ∧
           (frobeniusColimitVectorBundlesPullback p a hW hT).Faithful)
     (U : BigHOver B S hS) [CompactSpace ((BigHOver.toScheme B S hS).obj U)]
@@ -151,13 +153,13 @@ private lemma full_faithful_frobeniusVectorBundleGroupoidPseudofunctor_map_couni
           U).op.toLoc).toFunctor.Faithful := by
   have hpb := ((IsPullback.of_hasPullback U.hom
     (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj S hS)).map B.inclusion).flip
-  have key (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] (hf : P f) :
+  have key (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] (hf : P f) :
       P ((BigHOver.toScheme B S hS).map
         ((Over.mapPullbackAdj (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj S hS)).counit.app U)) :=
     by simpa using MorphismProperty.of_isPullback hpb hf
-  have := key @IsProper ‹_›
-  have := key @Surjective ‹_›
-  have := key @GeometricallyConnected ‹_›
+  have := key @AlgebraicGeometry.IsProper ‹_›
+  have := key @AlgebraicGeometry.Surjective ‹_›
+  have := key @AlgebraicGeometry.GeometricallyConnected ‹_›
   exact full_faithful_frobeniusVectorBundleGroupoidPseudofunctor_map_of_isProper B S hS p hpS hff
     (U := U) _
 
@@ -165,14 +167,14 @@ end Groupoid
 
 section Site
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A proper surjective morphism locally of finite presentation of the big h site over `S`
 generates a covering sieve. -/
 private lemma BigHOver.ofArrows_mem_topology_of_isProper {A A' : BigHOver B S hS} (k : A ⟶ A')
-    (h₁ : IsProper ((BigHOver.toScheme B S hS).map k))
-    (h₂ : Surjective ((BigHOver.toScheme B S hS).map k))
-    (h₃ : LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map k)) :
+    (h₁ : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map k))
+    (h₂ : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map k))
+    (h₃ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map k)) :
     Sieve.ofArrows (fun _ : PUnit.{1} ↦ A) (fun _ ↦ k) ∈ BigHOver.topology B S hS A' := by
   rw [Sieve.ofArrows, Presieve.ofArrows_pUnit]
   simpa using BigHOver.sieve₀_mem_topology_of_isHCovering B S hS (PreZeroHypercover.singleton k)
@@ -181,7 +183,7 @@ private lemma BigHOver.ofArrows_mem_topology_of_isProper {A A' : BigHOver B S hS
 
 /-- The base change along `f` of a morphism `k` of the big h site over `S` is a base change of
 `k.left`. -/
-private lemma BigHOver.isPullback_map_pullback_map_left {X : Scheme.{u}} {hX : B.Contains X}
+private lemma BigHOver.isPullback_map_pullback_map_left {X : AlgebraicGeometry.Scheme.{u}} {hX : B.Contains X}
     (f : B.obj X hX ⟶ B.obj S hS) {A A' : BigHOver B S hS} (k : A ⟶ A') :
     IsPullback ((Over.pullback f ⋙ Over.map f).map k).left (pullback.fst A.hom f)
       (pullback.fst A'.hom f) k.left := by
@@ -195,7 +197,7 @@ end Site
 
 section Descent
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (p : ℕ) [Fact p.Prime]
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 /-- Descent data of the groupoid pseudofunctor of Stacks Tag 0EXE, restricted along a functor
@@ -204,17 +206,17 @@ of finite presentation. -/
 private lemma isEquivalence_toDescentData_restrict_frobeniusVectorBundleGroupoidPseudofunctor
     (F : BigHOver B S hS ⥤ BigHOver B S hS) [PreservesLimitsOfShape WalkingCospan F]
     {A A' : BigHOver B S hS} (k : A ⟶ A')
-    (h₁ : IsProper ((BigHOver.toScheme B S hS).map (F.map k)))
-    (h₂ : Surjective ((BigHOver.toScheme B S hS).map (F.map k)))
-    (h₃ : LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map (F.map k))) :
-    (((frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).restrict F).toDescentData
+    (h₁ : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map (F.map k)))
+    (h₂ : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map (F.map k)))
+    (h₃ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map (F.map k))) :
+    (((CategoryTheory.Pseudofunctor.restrict (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS) F)).toDescentData
       (fun _ : PUnit.{1} ↦ k)).IsEquivalence := by
   have : (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).IsStack
       (BigHOver.topology B S hS) :=
     (isStack_frobeniusVectorBundleGroupoidFibration_iff B S hS p hpS _).1
-      (Functor.isStack_of_isStackInGroupoids
+      (CategoryTheory.Functor.isStack_of_isStackInGroupoids
         (frobeniusVectorBundleGroupoidFibration_isStackInGroupoids B S hS p hpS))
-  exact (Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves _ F
+  exact (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves _ F
     (fun _ : PUnit.{1} ↦ k)).2
       ((frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS).isEquivalence_toDescentData
         (J := BigHOver.topology B S hS) _
@@ -223,18 +225,18 @@ private lemma isEquivalence_toDescentData_restrict_frobeniusVectorBundleGroupoid
 /-- For `f : X ⟶ S` proper and surjective with geometrically connected fibres and `k : A ⟶ A'`
 proper, surjective and locally of finite presentation onto a quasi-compact quasi-separated `A'`, a
 bundle on `A' ×_S X` whose pullback to `A ×_S X` comes from `A` comes from `A'`, granted `hff`. -/
-private lemma exists_frobeniusColimitVectorBundlesPullback_counit_obj_iso {X : Scheme.{u}}
-    {hX : B.Contains X} (f : X ⟶ S) [IsProper f] [Surjective f] [GeometricallyConnected f]
-    (hff : ∀ ⦃W T : Scheme.{u}⦄ (a : W ⟶ T) (hW : IsInCharacteristic W p)
-      (hT : IsInCharacteristic T p) [CompactSpace T] [QuasiSeparatedSpace T] [IsProper a]
-      [Surjective a] [GeometricallyConnected a],
+private lemma exists_frobeniusColimitVectorBundlesPullback_counit_obj_iso {X : AlgebraicGeometry.Scheme.{u}}
+    {hX : B.Contains X} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.GeometricallyConnected f]
+    (hff : ∀ ⦃W T : AlgebraicGeometry.Scheme.{u}⦄ (a : W ⟶ T) (hW : IsInCharacteristic W p)
+      (hT : IsInCharacteristic T p) [CompactSpace T] [QuasiSeparatedSpace T] [AlgebraicGeometry.IsProper a]
+      [AlgebraicGeometry.Surjective a] [AlgebraicGeometry.GeometricallyConnected a],
         (frobeniusColimitVectorBundlesPullback p a hW hT).Full ∧
           (frobeniusColimitVectorBundlesPullback p a hW hT).Faithful)
     {A A' : BigHOver B S hS} (k : A ⟶ A') [CompactSpace ((BigHOver.toScheme B S hS).obj A')]
     [QuasiSeparatedSpace ((BigHOver.toScheme B S hS).obj A')]
-    (h₁ : IsProper ((BigHOver.toScheme B S hS).map k))
-    (h₂ : Surjective ((BigHOver.toScheme B S hS).map k))
-    (h₃ : LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map k))
+    (h₁ : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map k))
+    (h₂ : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map k))
+    (h₃ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map k))
     (N : frobeniusColimitVectorBundles ((BigHOver.toScheme B S hS).obj
       ((Over.pullback (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj S hS) ⋙
         Over.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj S hS)).obj A')) p
@@ -268,12 +270,12 @@ private lemma exists_frobeniusColimitVectorBundlesPullback_counit_obj_iso {X : S
   have hF := isEquivalence_toDescentData_restrict_frobeniusVectorBundleGroupoidPseudofunctor p hpS
     (𝟭 _) k h₁ h₂ h₃
   have := isEquivalence_toDescentData_restrict_frobeniusVectorBundleGroupoidPseudofunctor p hpS
-    BC k (MorphismProperty.of_isPullback (P := @IsProper) hsq h₁)
-    (MorphismProperty.of_isPullback (P := @Surjective) hsq h₂)
-    (MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hsq h₃)
-  let τ := 𝒢.restrictNatTrans (Over.mapPullbackAdj fB).counit
-  let sq := ChosenPullback.ofHasPullback k k
-  let sq₃ := ChosenPullback₃.ofHasPullbacks sq sq sq
+    BC k (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hsq h₁)
+    (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hsq h₂)
+    (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hsq h₃)
+  let τ := (CategoryTheory.Pseudofunctor.restrictNatTrans 𝒢 (Over.mapPullbackAdj fB).counit)
+  let sq := CategoryTheory.Limits.ChosenPullback.ofHasPullback k k
+  let sq₃ := CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks sq sq sq
   have : CompactSpace (T.obj A) := BigHOver.compactSpace_of_isProper k h₁
   have : QuasiSeparatedSpace (T.obj A) := BigHOver.quasiSeparatedSpace_of_isProper k h₁
   have : CompactSpace (T.obj sq.pullback) :=
@@ -298,11 +300,11 @@ private lemma exists_frobeniusColimitVectorBundlesPullback_counit_obj_iso {X : S
       (isInCharacteristic_bigHOver B S hS p hpS U)}, (A ≅ A') → (toG A ≅ toG A') :=
     fun i ↦ (ObjectProperty.fullyFaithfulι _).preimageIso
       (Core.isoMk ((ObjectProperty.ι _).mapIso i))
-  let N' : (𝒢.restrict BC).obj ⟨op A'⟩ := toG (U := BC.obj A') N
-  let M' : (𝒢.restrict (𝟭 _)).obj ⟨op A⟩ := toG (U := A) M
-  let e' : (τ.app ⟨op A⟩).toFunctor.obj M' ≅ ((𝒢.restrict BC).map k.op.toLoc).toFunctor.obj N' :=
+  let N' : ((CategoryTheory.Pseudofunctor.restrict 𝒢 BC)).obj ⟨op A'⟩ := toG (U := BC.obj A') N
+  let M' : ((CategoryTheory.Pseudofunctor.restrict 𝒢 (𝟭 _))).obj ⟨op A⟩ := toG (U := A) M
+  let e' : (τ.app ⟨op A⟩).toFunctor.obj M' ≅ (((CategoryTheory.Pseudofunctor.restrict 𝒢 BC)).map k.op.toLoc).toFunctor.obj N' :=
     toGIso (U := BC.obj A) e
-  obtain ⟨L, ⟨ε⟩⟩ := Pseudofunctor.SinglePreDatum.exists_app_obj_iso_of_map_obj_iso τ sq sq₃
+  obtain ⟨L, ⟨ε⟩⟩ := CategoryTheory.Pseudofunctor.SinglePreDatum.exists_app_obj_iso_of_map_obj_iso τ sq sq₃
     hF.essSurj N' M' e'
   exact ⟨⟨L.obj.of, L.property⟩, ⟨ObjectProperty.isoMk _ ε.hom.hom.iso⟩⟩
 
@@ -310,14 +312,14 @@ end Descent
 
 section Cover
 
-variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
   (hsq : IsPullback g' f' f g) (p : ℕ) [Fact p.Prime]
   (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (hX' : IsInCharacteristic X' p)
   (hY' : IsInCharacteristic Y' p)
 
 /-- A Frobenius-colimit vector bundle `E` on `X` comes from `Y` as soon as its pullback along an
 isomorphism `z : Z ⟶ X` is the pullback of a bundle `ξ` on `Y` along `z ≫ f`. -/
-private lemma nonempty_frobeniusColimitVectorBundlesPullback_obj_iso_of_isIso {Z : Scheme.{u}}
+private lemma nonempty_frobeniusColimitVectorBundlesPullback_obj_iso_of_isIso {Z : AlgebraicGeometry.Scheme.{u}}
     (z : Z ⟶ X) [IsIso z] (hZ : IsInCharacteristic Z p) (ξ : frobeniusColimitVectorBundles Y p hY)
     (E : frobeniusColimitVectorBundles X p hX)
     (e : (frobeniusColimitVectorBundlesPullback p (z ≫ f) hZ hY).obj ξ ≅
@@ -329,7 +331,7 @@ private lemma nonempty_frobeniusColimitVectorBundlesPullback_obj_iso_of_isIso {Z
 include hsq in
 /-- The isomorphism `e₀` of pullbacks to `X'`, pulled back along the morphism `W ⟶ X'` with
 components `b ≫ s : W ⟶ X` and `a : W ⟶ Y'`. -/
-private def frobeniusColimitVectorBundlesPullbackIsoOfIsPullback {W Z : Scheme.{u}} (a : W ⟶ Y')
+private def frobeniusColimitVectorBundlesPullbackIsoOfIsPullback {W Z : AlgebraicGeometry.Scheme.{u}} (a : W ⟶ Y')
     (b : W ⟶ Z) (s : Z ⟶ X) (h : (b ≫ s) ≫ f = a ≫ g) (hW : IsInCharacteristic W p)
     (hZ : IsInCharacteristic Z p) (E : frobeniusColimitVectorBundles X p hX)
     (ξ' : frobeniusColimitVectorBundles Y' p hY')
@@ -355,11 +357,11 @@ presentation, granted that the transition functors of finite locally free `colim
 along proper surjective morphisms with geometrically connected fibres onto quasi-compact
 quasi-separated schemes are fully faithful (`hff`, which is part (1) of Stacks Tag 0EXH). -/
 theorem exists_frobeniusColimitVectorBundlesPullback_obj_iso_of_proper_cover
-    [CompactSpace Y] [QuasiSeparatedSpace Y] [IsProper f] [Surjective f]
-    [GeometricallyConnected f] [IsProper g] [Surjective g] [LocallyOfFinitePresentation g]
-    (hff : ∀ ⦃W T : Scheme.{u}⦄ (a : W ⟶ T) (hW : IsInCharacteristic W p)
-      (hT : IsInCharacteristic T p) [CompactSpace T] [QuasiSeparatedSpace T] [IsProper a]
-      [Surjective a] [GeometricallyConnected a],
+    [CompactSpace Y] [QuasiSeparatedSpace Y] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.GeometricallyConnected f] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    (hff : ∀ ⦃W T : AlgebraicGeometry.Scheme.{u}⦄ (a : W ⟶ T) (hW : IsInCharacteristic W p)
+      (hT : IsInCharacteristic T p) [CompactSpace T] [QuasiSeparatedSpace T] [AlgebraicGeometry.IsProper a]
+      [AlgebraicGeometry.Surjective a] [AlgebraicGeometry.GeometricallyConnected a],
         (frobeniusColimitVectorBundlesPullback p a hW hT).Full ∧
           (frobeniusColimitVectorBundlesPullback p a hW hT).Faithful)
     (E : frobeniusColimitVectorBundles X p hX) (ξ' : frobeniusColimitVectorBundles Y' p hY')
@@ -367,7 +369,7 @@ theorem exists_frobeniusColimitVectorBundlesPullback_obj_iso_of_proper_cover
       (frobeniusColimitVectorBundlesPullback p g' hX' hX).obj E) :
     ∃ ξ : frobeniusColimitVectorBundles Y p hY,
       Nonempty ((frobeniusColimitVectorBundlesPullback p f hX hY).obj ξ ≅ E) := by
-  obtain ⟨B, hB⟩ := BigHSite.exists_containing ({Y, Y', X} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := BigHSite.exists_containing ({Y, Y', X} : Set AlgebraicGeometry.Scheme.{u})
   have hYB : B.Contains Y := hB Y (by simp)
   have hY'B : B.Contains Y' := hB Y' (by simp)
   have hXB : B.Contains X := hB X (by simp)
@@ -395,7 +397,7 @@ theorem exists_frobeniusColimitVectorBundlesPullback_obj_iso_of_proper_cover
   have hb : T.map (BC.map gC) ≫ sndZ = sndW :=
     (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map hm)
   obtain ⟨ξ, ⟨ε⟩⟩ := exists_frobeniusColimitVectorBundlesPullback_counit_obj_iso p hY
-    (hX := hXB) f hff gC ‹IsProper g› ‹Surjective g› ‹LocallyOfFinitePresentation g›
+    (hX := hXB) f hff gC ‹AlgebraicGeometry.IsProper g› ‹AlgebraicGeometry.Surjective g› ‹AlgebraicGeometry.LocallyOfFinitePresentation g›
     ((frobeniusColimitVectorBundlesPullback p sndZ hZ hX).obj E) ξ'
     (frobeniusColimitVectorBundlesPullbackIsoOfIsPullback hsq p hX hX' hY' (T.map (α.app Y'o))
       (T.map (BC.map gC)) sndZ (by rwa [hb]) hW' hZ E ξ' e₀)
@@ -413,3 +415,4 @@ end Cover
 end AlgebraicGeometry
 
 end
+end Stacks

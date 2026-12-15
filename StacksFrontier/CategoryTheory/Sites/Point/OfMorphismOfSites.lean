@@ -54,38 +54,42 @@ satisfy `p_* = u^s ∘ q_*` on the nose, and conjugating gives `p⁻¹ ≅ q⁻�
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite GrothendieckTopology
+open _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.GrothendieckTopology
 
 universe v u
 
 namespace GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology.Point
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {J : CategoryTheory.GrothendieckTopology C}
 
 /-- The fiber of a point `Φ` at `X` is the stalk at `Φ` of the sheafified representable `h_X^#`,
 naturally in `X`: the natural-isomorphism form of `PointOfTopos.fiberToSheafYoneda`. -/
 def fiberIsoSheafifiedYonedaCompSheafFiber (Φ : Point.{max u v} J) :
     Φ.fiber ≅ Sheaf.sheafifiedYoneda J ⋙ Φ.sheafFiber :=
   Φ.shrinkYonedaCompPresheafFiberIso.symm ≪≫
-    Functor.isoWhiskerRight uliftYonedaIsoShrinkYoneda.{u}.symm Φ.presheafFiber ≪≫
-    Functor.isoWhiskerLeft uliftYoneda.{u} (Φ.presheafToSheafCompSheafFiberIso _).symm ≪≫
-    (Functor.associator _ _ _).symm
+    CategoryTheory.Functor.isoWhiskerRight CategoryTheory.uliftYonedaIsoShrinkYoneda.{u}.symm Φ.presheafFiber ≪≫
+    CategoryTheory.Functor.isoWhiskerLeft CategoryTheory.uliftYoneda.{u} (Φ.presheafToSheafCompSheafFiberIso _).symm ≪≫
+    (CategoryTheory.Functor.associator _ _ _).symm
 
 end GrothendieckTopology.Point
 
 namespace Functor.IsMorphismOfSites
+open scoped _root_.CategoryTheory.Functor
 
-variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
-  {J : GrothendieckTopology C} {K : GrothendieckTopology D} {u : C ⥤ D}
-  (hu : u.IsMorphismOfSites J K) (q : Point.{u} K)
+variable {C : Type u} [CategoryTheory.SmallCategory C] {D : Type u} [CategoryTheory.SmallCategory D]
+  {J : CategoryTheory.GrothendieckTopology C} {K : CategoryTheory.GrothendieckTopology D} {u : C ⥤ D}
+  (hu : (IsMorphismOfSites u J K)) (q : Point.{u} K)
 
 /-- The point of the topos `Sh(C)` obtained by composing the point of the topos `Sh(D)`
 attached to `q` with the morphism of topoi `Sh(D) → Sh(C)` attached to `hu`. Its inverse image
 is `u_s ⋙ q.sheafFiber`. -/
 def compPointOfTopos : PointOfTopos.{u, u, u} J :=
-  hu.morphismOfTopoi.compPoint q.pointOfTopos
+  hu.morphismOfTopoi.compPoint (CategoryTheory.GrothendieckTopology.Point.pointOfTopos q)
 
 /-- The inverse image of `hu.compPointOfTopos q` is `u_s ⋙ q.sheafFiber`. -/
 theorem compPointOfTopos_inverseImage :
@@ -99,11 +103,11 @@ isomorphic to `u ⋙ q.fiber`. -/
 def sheafifiedYonedaCompInverseImageIso :
     Sheaf.sheafifiedYoneda J ⋙ (hu.compPointOfTopos q).inverseImage ≅ u ⋙ q.fiber :=
   haveI := hu.isContinuous
-  (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaCompSheafPullbackIso u J K)
+  (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+    CategoryTheory.Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaCompSheafPullbackIso u J K)
       (q.sheafFiber (A := Type u)) ≪≫
-    Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft u q.fiberIsoSheafifiedYonedaCompSheafFiber.symm
+    CategoryTheory.Functor.associator _ _ _ ≪≫
+    CategoryTheory.Functor.isoWhiskerLeft u (CategoryTheory.GrothendieckTopology.Point.fiberIsoSheafifiedYonedaCompSheafFiber q).symm
 
 /-- **The point `p = v ∘ u` of Stacks 05V1.** For a morphism of sites `f : D → C` given by
 `u : C ⥤ D` and a point `q` of `D`, the point of `C` whose fiber functor is `u ⋙ q.fiber`
@@ -111,7 +115,7 @@ def sheafifiedYonedaCompInverseImageIso :
 def comapPoint : Point.{u} J :=
   Stacks.SitePointFiberIso.pointOfFiberIso
     (Classical.choose (PointOfTopos.exists_sitePoint_fiber_eq (hu.compPointOfTopos q)))
-    (eqToIso (Classical.choose_spec
+    (CategoryTheory.eqToIso (Classical.choose_spec
         (PointOfTopos.exists_sitePoint_fiber_eq (hu.compPointOfTopos q))) ≪≫
       hu.sheafifiedYonedaCompInverseImageIso q)
 
@@ -128,7 +132,7 @@ def sheafFiberComapPointIso :
     (hu.comapPoint q).sheafFiber (A := Type u) ≅
       u.sheafPullback (Type u) J K ⋙ q.sheafFiber (A := Type u) :=
   haveI := hu.isContinuous
-  q.sheafFiberIsoOfFiberEq u (hu.comapPoint q) rfl
+  (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfFiberEq q u (hu.comapPoint q) rfl)
 
 /-- **Stacks 05V1.** Let `f : D → C` be a morphism of sites given by the continuous functor
 `u : C ⥤ D` (Stacks 00X1: `u_s` is exact) and let `q` be a point of `D` with fiber functor
@@ -150,3 +154,4 @@ theorem exists_point_fiber_eq_and_sheafFiber_iso :
 end Functor.IsMorphismOfSites
 
 end CategoryTheory
+end Stacks

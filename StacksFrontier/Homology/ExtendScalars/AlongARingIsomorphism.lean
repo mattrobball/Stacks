@@ -45,6 +45,7 @@ ingredient of `ModuleCat.restrictExtendScalarsCompIso`.
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -52,6 +53,7 @@ open CategoryTheory
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
@@ -59,31 +61,32 @@ variable {R S : Type u} [CommRing R] [CommRing S]
 inverse isomorphism.** Restriction of scalars along `e` is an equivalence, so its left
 adjoint is an inverse of it. -/
 def extendScalarsIsoRestrictScalarsSymm (e : R ≃+* S) :
-    extendScalars.{u, u, u} e.toRingHom ≅ restrictScalars.{u} e.symm.toRingHom :=
-  Adjunction.leftAdjointUniq (extendRestrictScalarsAdj.{u, u, u} e.toRingHom)
-    (restrictScalarsEquivalenceOfRingEquiv.{u, u, u} e).symm.toAdjunction
+    ModuleCat.extendScalars.{u, u, u} e.toRingHom ≅ ModuleCat.restrictScalars.{u} e.symm.toRingHom :=
+  Adjunction.leftAdjointUniq (ModuleCat.extendRestrictScalarsAdj.{u, u, u} e.toRingHom)
+    (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{u, u, u} e).symm.toAdjunction
 
 /-- **Along a ring isomorphism, extension of scalars undoes restriction of scalars.** -/
 def restrictExtendScalarsSelfIso (e : R ≃+* S) :
-    restrictScalars.{u} e.toRingHom ⋙ extendScalars.{u, u, u} e.toRingHom ≅
+    ModuleCat.restrictScalars.{u} e.toRingHom ⋙ ModuleCat.extendScalars.{u, u, u} e.toRingHom ≅
       𝟭 (ModuleCat.{u} S) :=
   Functor.isoWhiskerLeft _ (extendScalarsIsoRestrictScalarsSymm e) ≪≫
-    (restrictScalarsEquivalenceOfRingEquiv.{u, u, u} e).unitIso.symm
+    (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{u, u, u} e).unitIso.symm
 
 variable {T A : Type u} [Ring T] [CommRing A]
 
 /-- **Precomposing a restriction and an extension of scalars with one and the same ring
 isomorphism does not change their composite.** -/
 def restrictExtendScalarsCompIso (ρ : S →+* T) (ψ : S →+* A) (α : R ≃+* S) :
-    restrictScalars.{u} (ρ.comp α.toRingHom) ⋙ extendScalars.{u, u, u} (ψ.comp α.toRingHom) ≅
-      restrictScalars.{u} ρ ⋙ extendScalars.{u, u, u} ψ :=
-  Functor.isoWhiskerRight (restrictScalarsComp.{u} α.toRingHom ρ)
-      (extendScalars.{u, u, u} (ψ.comp α.toRingHom)) ≪≫
-    Functor.isoWhiskerLeft (restrictScalars.{u} ρ ⋙ restrictScalars.{u} α.toRingHom)
-      (extendScalarsComp α.toRingHom ψ) ≪≫
-    Functor.isoWhiskerLeft (restrictScalars.{u} ρ)
-      (Functor.isoWhiskerRight (restrictExtendScalarsSelfIso α) (extendScalars.{u, u, u} ψ))
+    ModuleCat.restrictScalars.{u} (ρ.comp α.toRingHom) ⋙ ModuleCat.extendScalars.{u, u, u} (ψ.comp α.toRingHom) ≅
+      ModuleCat.restrictScalars.{u} ρ ⋙ ModuleCat.extendScalars.{u, u, u} ψ :=
+  Functor.isoWhiskerRight (ModuleCat.restrictScalarsComp.{u} α.toRingHom ρ)
+      (ModuleCat.extendScalars.{u, u, u} (ψ.comp α.toRingHom)) ≪≫
+    Functor.isoWhiskerLeft (ModuleCat.restrictScalars.{u} ρ ⋙ ModuleCat.restrictScalars.{u} α.toRingHom)
+      (ModuleCat.extendScalarsComp α.toRingHom ψ) ≪≫
+    Functor.isoWhiskerLeft (ModuleCat.restrictScalars.{u} ρ)
+      (Functor.isoWhiskerRight (restrictExtendScalarsSelfIso α) (ModuleCat.extendScalars.{u, u, u} ψ))
 
 end ModuleCat
 
 end
+end Stacks

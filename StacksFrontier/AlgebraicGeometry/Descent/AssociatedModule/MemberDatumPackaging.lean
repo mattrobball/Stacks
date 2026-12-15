@@ -100,17 +100,19 @@ proofs the structure generated, which is both unstable and reported by the linte
 * [Stacks Project, Tag 021U](https://stacks.math.columbia.edu/tag/021U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
   CategoryTheory.Pseudofunctor.DescentData'
 
 universe u w
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {I : Type w} (G : SheafOfModules.{u} (structureSheaf B S hS))
   (X : I → BigFppfOver B S hS) (F : ∀ i, (objScheme B S hS (X i)).Modules)
@@ -237,3 +239,4 @@ public theorem pullHom_memberHom_comp (i₁ i₂ i₃ : I) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

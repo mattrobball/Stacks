@@ -33,9 +33,10 @@ the proof of Stacks 07TH that does not depend on the family.
 * [Stacks Project, Tag 0D7I](https://stacks.math.columbia.edu/tag/0D7I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped Simplicial
 
 universe v u
@@ -373,3 +374,4 @@ end Reindex
 end CategoryTheory.SimplicialPseudoFamily
 
 end
+end Stacks

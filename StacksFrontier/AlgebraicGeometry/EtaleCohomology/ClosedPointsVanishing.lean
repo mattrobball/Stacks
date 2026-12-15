@@ -53,28 +53,30 @@ because it is that object at which the Zariski restriction is evaluated.
 * [Stacks Project, Tag 0A3F](https://stacks.math.columbia.edu/tag/0A3F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Étale global sections is Zariski global sections of the Zariski restriction.** Evaluating
 an étale abelian sheaf at the terminal object `(opensToEtale X).obj ⊤` is the same as evaluating
 its direct image along `ε : X_ét ⟶ X_Zar` on the whole space. -/
-public def etaleSectionsIsoZariskiRestrictionSections (X : Scheme.{u})
+public def etaleSectionsIsoZariskiRestrictionSections (X : AlgebraicGeometry.Scheme.{u})
     [HasSheafify (Opens.grothendieckTopology ↑X) AddCommGrpCat.{v}] :
     zariskiRestrictionFunctor.{u, v} X ⋙
         (sheafSections (Opens.grothendieckTopology ↑X) AddCommGrpCat.{v}).obj
           (op (⊤ : Opens ↑X)) ≅
-      (sheafSections (Scheme.smallEtaleTopology X) AddCommGrpCat.{v}).obj
+      (sheafSections (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{v}).obj
         (op ((opensToEtale X).obj (⊤ : X.Opens))) :=
   Functor.isoWhiskerRight
     ((Functor.isoWhiskerLeft
       ((opensToEtale X).sheafPushforwardContinuous AddCommGrpCat.{v}
-        (Opens.grothendieckTopology ↑X) (Scheme.smallEtaleTopology X))
+        (Opens.grothendieckTopology ↑X) (AlgebraicGeometry.Scheme.smallEtaleTopology X))
       (asIso (sheafificationAdjunction (Opens.grothendieckTopology ↑X)
         AddCommGrpCat.{v}).counit)).trans (Functor.rightUnitor _))
     ((sheafSections (Opens.grothendieckTopology ↑X) AddCommGrpCat.{v}).obj
@@ -82,12 +84,12 @@ public def etaleSectionsIsoZariskiRestrictionSections (X : Scheme.{u})
 
 /-- **Étale global sections is right exact** on a scheme whose underlying space is profinite
 and whose local rings are strictly henselian. -/
-public theorem preservesEpimorphisms_etaleSections (X : Scheme.{u})
+public theorem preservesEpimorphisms_etaleSections (X : AlgebraicGeometry.Scheme.{u})
     (hlocal : ∀ x : X, StrictlyHenselianLocalRing ↥(X.presheaf.stalk x))
     (hprof : IsProfiniteStacks ↑X)
-    [HasSheafify (Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}]
-    [(Scheme.smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}] :
-    ((sheafSections (Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}).obj
+    [HasSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}]
+    [(AlgebraicGeometry.Scheme.smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}] :
+    ((sheafSections (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}).obj
       (op ((opensToEtale X).obj (⊤ : X.Opens)))).PreservesEpimorphisms := by
   let : EssentiallySmall.{max u v} X.Opens := inferInstance
   let : HasSheafify (Opens.grothendieckTopology ↑X) AddCommGrpCat.{max u v} :=
@@ -107,26 +109,26 @@ public theorem preservesEpimorphisms_etaleSections (X : Scheme.{u})
 
 /-- **The constant abelian sheaf on `ULift ℤ` is projective** on the small étale site of a
 scheme whose underlying space is profinite and whose local rings are strictly henselian. -/
-public theorem projective_constantSheaf_smallEtale (X : Scheme.{u})
+public theorem projective_constantSheaf_smallEtale (X : AlgebraicGeometry.Scheme.{u})
     (hlocal : ∀ x : X, StrictlyHenselianLocalRing ↥(X.presheaf.stalk x))
     (hprof : IsProfiniteStacks ↑X)
-    [HasSheafify (Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}]
-    [(Scheme.smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}] :
-    Projective ((constantSheaf (Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}).obj
+    [HasSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}]
+    [(AlgebraicGeometry.Scheme.smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}] :
+    Projective ((constantSheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}).obj
       (AddCommGrpCat.of (ULift.{max u v} ℤ))) :=
   have := preservesEpimorphisms_etaleSections.{u, v} X hlocal hprof
-  (constantSheafAdj (Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}
+  (constantSheafAdj (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}
     (isTerminal_opensToEtale_top X)).map_projective _ Stacks.CohomologyVanishing.intProjective
 
 /-- **Positive-degree étale cohomology vanishes** on a scheme whose underlying space is
 profinite and whose local rings are strictly henselian. -/
-public theorem subsingleton_etaleCohomology_of_isProfinite (X : Scheme.{u})
+public theorem subsingleton_etaleCohomology_of_isProfinite (X : AlgebraicGeometry.Scheme.{u})
     (hlocal : ∀ x : X, StrictlyHenselianLocalRing ↥(X.presheaf.stalk x))
     (hprof : IsProfiniteStacks ↑X)
-    [HasSheafify (Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}]
-    [(Scheme.smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    [HasExt.{w} (Sheaf (Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v})]
-    (F : Sheaf (Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}) (q : ℕ) (hq : 0 < q) :
+    [HasSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}]
+    [(AlgebraicGeometry.Scheme.smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v})]
+    (F : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{max u v}) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{w, max u v} F q) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
   have := projective_constantSheaf_smallEtale.{u, v} X hlocal hprof
@@ -134,7 +136,7 @@ public theorem subsingleton_etaleCohomology_of_isProfinite (X : Scheme.{u})
 
 section Affine
 
-variable (S : Scheme.{u}) [IsAffine S]
+variable (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
 
 /-- On an affine scheme all of whose points are closed, every prime of the ring of global
 sections is maximal. -/
@@ -200,10 +202,10 @@ closed and all of whose residue fields are separably closed.** -/
 public theorem subsingleton_etaleCohomology_of_closed_points
     (hclosed : ∀ x : S, IsClosed ({x} : Set S))
     (hsep : ∀ x : S, IsSepClosed ↥(S.residueField x))
-    [HasSheafify (Scheme.smallEtaleTopology S) AddCommGrpCat.{max u v}]
-    [(Scheme.smallEtaleTopology S).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    [HasExt.{w} (Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{max u v})]
-    (F : Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{max u v}) (q : ℕ) (hq : 0 < q) :
+    [HasSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{max u v}]
+    [(AlgebraicGeometry.Scheme.smallEtaleTopology S).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{max u v})]
+    (F : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{max u v}) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{w, max u v} F q) :=
   subsingleton_etaleCohomology_of_isProfinite.{u, v} S
     (strictlyHenselian_stalk_of_closed_points S hclosed hsep)
@@ -216,8 +218,8 @@ coefficient universe `u + 1` of the small étale site itself. -/
 public theorem subsingleton_etaleCohomology_of_closed_points'
     (hclosed : ∀ x : S, IsClosed ({x} : Set S))
     (hsep : ∀ x : S, IsSepClosed ↥(S.residueField x))
-    [HasExt.{w} (Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1})]
-    (F : Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}) (q : ℕ) (hq : 0 < q) :
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1})]
+    (F : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{w, u + 1} F q) :=
   subsingleton_etaleCohomology_of_closed_points.{u, u + 1} S hclosed hsep F q hq
 
@@ -226,3 +228,4 @@ end Affine
 end AlgebraicGeometry
 
 end
+end Stacks

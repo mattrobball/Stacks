@@ -53,20 +53,22 @@ and these form a cocone (`AlgebraicGeometry.Space.CoherentDescentDiagram.coneMap
 * [Stacks Project, Tag 0422](https://stacks.math.columbia.edu/tag/0422)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentDescentDiagram
 
@@ -83,19 +85,19 @@ theorem isFpqcCovering_memberMap :
   isFpqcCovering_baseChangeMap D.f (Δ.toBase g hg) hcov
 
 variable (M : Modules.{u, u} B S hS (D.space (baseObject g)).obj (D.space (baseObject g)).property)
-  (hM : M.IsQuasicoherentOnSite)
+  (hM : (SheafOfModules.IsQuasicoherentOnSite M))
   (e : ∀ l, (modulePullback B S hS (Δ.memberMap g hg l)).obj M ≅ (Δ.P l).F)
 
 include hcov hM e in
 /-- **Finite presentation descends** (Stacks 060V). -/
-theorem isFinitePresentationOnSite_of_iso : M.IsFinitePresentationOnSite := by
+theorem isFinitePresentationOnSite_of_iso : (SheafOfModules.IsFinitePresentationOnSite M) := by
   have hfp : ∀ l, ((modulePullback B S hS (Δ.memberMap g hg l)).obj M).IsFinitePresentation :=
     fun l => Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso (e l).symm
       (SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' _
         (Δ.P l).finitePresentation)
   have := isFinitePresentation_of_pullback_fpqc B S hS Δ.member (Δ.memberMap g hg) M hM
     (Δ.isFpqcCovering_memberMap g hg hcov) hfp
-  exact SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M
+  exact Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M
 
 include hcov hM e in
 /-- **Flatness over the base descends** (Stacks 05VY, 05VX). -/
@@ -117,7 +119,7 @@ theorem isFlatOver_of_iso :
 
 include hcov hM e in
 /-- **Properness of the support over the base descends** (Stacks 07TZ, 0422). -/
-theorem properSupport_of_iso (hfp : M.IsFinitePresentationOnSite) :
+theorem properSupport_of_iso (hfp : (SheafOfModules.IsFinitePresentationOnSite M)) :
     ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection (baseObject g)).hom)
       (hU : IsClosed (D.support (baseObject g) M)),
       IsProperOver B S hS (D.space (baseObject g)).property
@@ -170,3 +172,5 @@ theorem exists_cocone
 end CoherentDescentDiagram
 
 end AlgebraicGeometry.Space
+end
+end Stacks

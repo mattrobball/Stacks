@@ -34,9 +34,10 @@ morphisms over the spectrum of a ring.
 * [Stacks Project, Tag 03J5](https://stacks.math.columbia.edu/tag/03J5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits
 
 universe u
 
@@ -114,3 +115,4 @@ theorem cardinalMk_pullback_le_of_degree_le
 end AlgebraicGeometry
 
 end
+end Stacks

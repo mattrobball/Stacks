@@ -44,13 +44,15 @@ Universal injectivity over `A/I` is turned into universal injectivity over `A` b
 * [Stacks Project, Tag 0AT3](https://stacks.math.columbia.edu/tag/0AT3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing _root_.TensorProduct
 
 universe u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An element of `X` lies in `J • X` exactly when its class modulo a submodule `P ≤ J • X`
 lies in `J • (X ⧸ P)`. -/
@@ -227,3 +229,4 @@ theorem rTensor_mapQ_injective_of_henselian_of_flat_quotient
 end AlgebraicGeometry
 
 end
+end Stacks

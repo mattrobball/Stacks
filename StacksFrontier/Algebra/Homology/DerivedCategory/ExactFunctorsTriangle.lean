@@ -41,9 +41,10 @@ The third arrow is produced existentially: the connecting map of a distinguished
 not determined by the first two arrows.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe w v u
 
@@ -113,6 +114,7 @@ end Derived
 end CategoryTheory
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   (L M : C ⥤ C) [L.Additive] [M.Additive]
@@ -135,17 +137,17 @@ The connecting map is existential, as a distinguished triangle is not determined
 two arrows. -/
 theorem exists_distTriang_of_natTrans_shortExact_toId (K : DerivedCategory C) :
     ∃ δ : K ⟶ (L.mapDerivedCategory.obj K)⟦(1 : ℤ)⟧,
-      Triangle.mk ((derivedNatTrans L M α).app K)
-        ((M.mapDerivedCategoryTransToId β).app K) δ ∈ distTriang (DerivedCategory C) := by
+      Triangle.mk ((CategoryTheory.derivedNatTrans L M α).app K)
+        (((CategoryTheory.Functor.mapDerivedCategoryTransToId M β)).app K) δ ∈ distTriang (DerivedCategory C) := by
   obtain ⟨K₀, ⟨e⟩⟩ : ∃ K₀ : CochainComplex C ℤ, Nonempty (DerivedCategory.Q.obj K₀ ≅ K) :=
-    ⟨_, ⟨Q.objObjPreimageIso K⟩⟩
+    ⟨_, ⟨_root_.DerivedCategory.Q.objObjPreimageIso K⟩⟩
   have hzero : (NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app K₀ ≫
-      (Functor.mapCochainComplexTransToId β).app K₀ = 0 := by
+      (CategoryTheory.Functor.mapCochainComplexTransToId β).app K₀ = 0 := by
     ext n
     simpa using hαβ (K₀.X n)
   have hSexact : (ShortComplex.mk
       ((NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app K₀)
-      ((Functor.mapCochainComplexTransToId β).app K₀) hzero).ShortExact := by
+      ((CategoryTheory.Functor.mapCochainComplexTransToId β).app K₀) hzero).ShortExact := by
     refine HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦ ?_
     refine ShortComplex.shortExact_of_iso ?_ (hSES (K₀.X n))
     exact ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp)
@@ -155,19 +157,20 @@ theorem exists_distTriang_of_natTrans_shortExact_toId (K : DerivedCategory C) :
   let εM : DerivedCategory.Q.obj ((M.mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀) ≅
       M.mapDerivedCategory.obj K :=
     (M.mapDerivedCategoryFactors.app K₀).symm ≪≫ M.mapDerivedCategory.mapIso e
-  refine ⟨e.inv ≫ triangleOfSESδ hSexact ≫ (shiftFunctor (DerivedCategory C) (1 : ℤ)).map εL.hom,
-    isomorphic_distinguished _ (triangleOfSES_distinguished hSexact) _
+  refine ⟨e.inv ≫ _root_.DerivedCategory.triangleOfSESδ hSexact ≫ (shiftFunctor (DerivedCategory C) (1 : ℤ)).map εL.hom,
+    isomorphic_distinguished _ (_root_.DerivedCategory.triangleOfSES_distinguished hSexact) _
       (Triangle.isoMk _ _ εL.symm εM.symm e.symm ?_ ?_ ?_)⟩
-  · dsimp [triangleOfSES, εL, εM]
-    rw [derivedNatTrans_app_of_iso L M α e]
+  · dsimp [_root_.DerivedCategory.triangleOfSES, εL, εM]
+    rw [CategoryTheory.derivedNatTrans_app_of_iso L M α e]
     simp
-  · dsimp [triangleOfSES, εM]
-    rw [Functor.mapDerivedCategoryTransToId_app_of_iso M β e]
+  · dsimp [_root_.DerivedCategory.triangleOfSES, εM]
+    rw [CategoryTheory.Functor.mapDerivedCategoryTransToId_app_of_iso M β e]
     simp
-  · dsimp [triangleOfSES]
+  · dsimp [_root_.DerivedCategory.triangleOfSES]
     simp only [assoc, ← Functor.map_comp, Iso.hom_inv_id]
     simp
 
 end DerivedCategory
 
 end
+end Stacks

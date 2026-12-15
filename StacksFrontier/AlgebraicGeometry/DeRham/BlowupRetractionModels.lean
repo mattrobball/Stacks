@@ -19,7 +19,7 @@ the comparison equivalence of the models carries the one map to the other, up to
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
 
 universe u w
 

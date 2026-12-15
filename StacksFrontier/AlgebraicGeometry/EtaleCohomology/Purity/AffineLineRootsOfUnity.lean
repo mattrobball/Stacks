@@ -77,10 +77,10 @@ theorem mono_unit_multiplicative_punctured :
     obtain ⟨x, rfl⟩ := Stacks.Kummer.ofUnit_surjective.{u, 0} a
     obtain ⟨y, rfl⟩ := Stacks.Kummer.ofUnit_surjective.{u, 0} b
     change (Stacks.Kummer.multiplicativeSheaf.{u, 0} (affineLine k)).obj.map
-        ((Scheme.Etale.smallEtaleComposeBaseChangeAdj (punctured k).ι).counit.app V).op
+        ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj (punctured k).ι).counit.app V).op
           (Stacks.Kummer.ofUnit x) =
       (Stacks.Kummer.multiplicativeSheaf.{u, 0} (affineLine k)).obj.map
-        ((Scheme.Etale.smallEtaleComposeBaseChangeAdj (punctured k).ι).counit.app V).op
+        ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj (punctured k).ι).counit.app V).op
           (Stacks.Kummer.ofUnit y) at hab
     rw [Stacks.Kummer.map_ofUnit, Stacks.Kummer.map_ofUnit] at hab
     refine congrArg _ (Units.ext ?_)

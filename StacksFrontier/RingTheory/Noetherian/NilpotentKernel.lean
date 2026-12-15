@@ -34,6 +34,7 @@ but not this ring-level statement.
 
 @[expose] public section
 
+namespace Stacks
 variable {R S : Type*} [CommRing R] [CommRing S]
 
 /-- An ideal containing the kernel of a surjective ring homomorphism is finitely generated
@@ -81,3 +82,4 @@ public theorem isNoetherianRing_of_fg_nilpotent {I : Ideal R} (hfg : I.FG)
     Ideal.Quotient.mk_surjective ?_ ?_ <;> rw [Ideal.mk_ker]
   · exact hfg
   · exact hn
+end Stacks

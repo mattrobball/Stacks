@@ -27,20 +27,22 @@ result is used (Stacks 0GRF, Stacks 0GRJ):
 * [Stacks Project, Tag 0GPS](https://stacks.math.columbia.edu/tag/0GPS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace QuasicoherentModule
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} {G : GroupoidInAlgebraicSpaces B S hS A}
 
 /-- For a coherent subobject `ℋ` of `ℱ`, the module `ℱ ∩ s_*t^*ℋ` is a subobject of `(ℱ, β)`. -/
@@ -86,7 +88,7 @@ of the site), whose colimit maps are monomorphisms and whose terms have coherent
 
 The construction is that of Stacks 0GPS: the terms are the submodules `ℱ ∩ s_*t^*ℋ` of `(ℱ, β)`
 for the coherent submodules `ℋ` of `ℱ`. -/
-theorem exists_colimitPresentation_mono_isCoherent (terminal_mem : B.Contains (⊤_ Scheme.{u}))
+theorem exists_colimitPresentation_mono_isCoherent (terminal_mem : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (objects_noetherian : IsNoetherian B S hS terminal_mem G.objects.obj)
     (arrows_noetherian : IsNoetherian B S hS terminal_mem G.arrows.obj)
     (source_flat : IsFlat B S hS G.source.hom)
@@ -103,7 +105,7 @@ theorem exists_colimitPresentation_mono_isCoherent (terminal_mem : B.Contains (�
   have := isGrothendieckAbelian_modules B S hS G.objects.obj G.objects.property
   let I := CoherentSubobject B S hS G.objects.obj G.objects.property M.F.obj
   have : Fact (HasEtaleLocalProperty B S hS G.objects.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨objects_noetherian.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨objects_noetherian.2.2⟩
   have : IsFiltered I := isFiltered_coherentSubobject B S hS _ _ M.F.obj
   have hPle : ∀ {H H' : I}, (H ⟶ H') → P H ≤ P H' := fun {H H'} g =>
     le_of_iso_intersectionPushforward source_flat target_flat H.obj.arrow H'.obj.arrow
@@ -149,3 +151,4 @@ end QuasicoherentModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

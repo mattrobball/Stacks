@@ -31,10 +31,11 @@ dualizing complex over `R`.
 * [Stacks Project, Tag 0AWD](https://stacks.math.columbia.edu/tag/0AWD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open StacksDraft.PseudoCoherence (derivedExtensionScalars)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.StacksDraft.PseudoCoherence (derivedExtensionScalars)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -147,3 +148,4 @@ theorem isNormalizedDualizingComplex_extendScalars_dualizingDimension
 end Dualizing
 
 end
+end Stacks

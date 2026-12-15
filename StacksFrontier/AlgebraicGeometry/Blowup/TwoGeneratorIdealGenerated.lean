@@ -98,7 +98,7 @@ variable {X : Scheme.{u}}
 An element of the stalk at `x` is the germ of a section over some open; restricting that section
 to an affine open around `x` makes the hypothesis applicable, and germs of restrictions are
 germs. -/
-public theorem span_germTop_eq_top_of_affineLocal (M : X.Modules) {ι : Type u}
+public theorem _root_.Stacks.AlgebraicGeometry.span_germTop_eq_top_of_affineLocal (M : X.Modules) {ι : Type u}
     (s : ι → Γ(M, (⊤ : X.Opens)))
     (hs : ∀ (V : X.Opens), IsAffineOpen V → ∀ g : Γ(M, V),
       g ∈ Submodule.span Γ(X, V)
@@ -147,7 +147,7 @@ public theorem span_germTop_eq_top_of_affineLocal (M : X.Modules) {ι : Type u}
 A global section of a module on a scheme is the value at `⊤` of a restriction-compatible family
 because `⊤` is terminal in the site of opens, and the epimorphism is the stalkwise criterion
 applied to `span_germTop_eq_top_of_affineLocal`. -/
-public def generatingSectionsOfAffineLocal (M : X.Modules) {ι : Type u}
+public def _root_.Stacks.AlgebraicGeometry.generatingSectionsOfAffineLocal (M : X.Modules) {ι : Type u}
     (s : ι → Γ(M, (⊤ : X.Opens)))
     (hs : ∀ (V : X.Opens), IsAffineOpen V → ∀ g : Γ(M, V),
       g ∈ Submodule.span Γ(X, V)
@@ -155,7 +155,7 @@ public def generatingSectionsOfAffineLocal (M : X.Modules) {ι : Type u}
     M.GeneratingSections := by
   choose t ht using fun i => exists_sections_eval_top M (s i)
   refine { I := ι, s := t, epi := (generates_iff_span_germTop_eq_top M t).2 fun x => ?_ }
-  simpa only [ht] using span_germTop_eq_top_of_affineLocal M s hs x
+  simpa only [ht] using Stacks.AlgebraicGeometry.span_germTop_eq_top_of_affineLocal M s hs x
 
 end AlgebraicGeometry
 
@@ -241,7 +241,7 @@ of generators of its ideal of global sections.** -/
 public def comapGeneratingSections
     (hv : J.ideal ⟨⊤, isAffineOpen_top Y⟩ = Ideal.span (Set.range v)) :
     (idealPow (J.comap b) 1).GeneratingSections :=
-  generatingSectionsOfAffineLocal (idealPow (J.comap b) 1)
+  AlgebraicGeometry.generatingSectionsOfAffineLocal (idealPow (J.comap b) 1)
     (fun i => ⟨b.appTop.hom (v i), mem_idealPowOne_comap_top b J v hv i⟩)
     fun V hV _ => (span_restrict_idealPowOne_comap_eq_top b J v hv V hV).ge Submodule.mem_top
 

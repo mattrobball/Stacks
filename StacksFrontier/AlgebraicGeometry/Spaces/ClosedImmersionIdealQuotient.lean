@@ -87,18 +87,20 @@ available.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- **The submodule `𝓘𝓕 ⊆ 𝓕`** cut out by the ideal `𝓘 = ker(i♯)` of a morphism `i : Z ⟶ X` of
@@ -274,3 +276,4 @@ theorem cokernel_π_comp_kerIdealSmulQuotientUnitIso_hom (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

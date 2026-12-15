@@ -61,11 +61,13 @@ by base change along the inclusion of the residue field of the base point.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 03PC (over a field).** A morphism to the spectrum of a field is
 étale if and only if its source is, over that spectrum, a coproduct of spectra of finite
@@ -73,13 +75,13 @@ separable field extensions. -/
 @[stacks 03PC "over_field", stacks 03II "etale_over_field",
   ega "IV 17.6.2" "base = Spec k", sga "4½ Arcata 2.1.2" "a)"]
 public theorem etale_iff_iso_coproduct_spectra_finite_separable
-    (k : Type u) [Field k] {U : Scheme.{u}} (f : U ⟶ Spec (.of k)) :
-    Etale f ↔
+    (k : Type u) [Field k] {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.Etale f ↔
       ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i))
         (_ : ∀ i, Algebra k (K i)) (_ : ∀ i, Module.Finite k (K i))
         (_ : ∀ i, Algebra.IsSeparable k (K i))
-        (e : U ≅ ∐ fun i ↦ Spec (.of (K i))),
-        e.hom ≫ Sigma.desc (fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) = f := by
+        (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
+        e.hom ≫ Sigma.desc (fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) = f := by
   constructor
   · intro hf
     exact (unramified_iff_iso_coproduct_spectra_finite_separable k f).mp
@@ -90,11 +92,11 @@ public theorem etale_iff_iso_coproduct_spectra_finite_separable
     let (i : I) : Algebra k (K i) := hAlg i
     let (i : I) : Module.Finite k (K i) := hFin i
     let (i : I) : Algebra.IsSeparable k (K i) := hSep i
-    let : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
-    let : Etale (Sigma.desc fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) :=
-      IsZariskiLocalAtSource.sigmaDesc (fun i ↦ by
-        rw [HasRingHomProperty.Spec_iff (P := @Etale)]
+    let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
+    let : AlgebraicGeometry.Etale (Sigma.desc fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) :=
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (fun i ↦ by
+        rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)]
         change (algebraMap k (K i)).Etale
         rw [RingHom.etale_algebraMap]
         exact ⟨Algebra.FormallyEtale.of_isSeparable k (K i),
@@ -109,63 +111,63 @@ add_to_stacks 02GL "part (1)"
 residue field of the base point, a coproduct of spectra of finite separable field extensions. -/
 @[stacks 02GL "part (2)", ega "IV 17.6.2" "a) => c')"]
 public theorem Etale.exists_iso_fiber_coproduct_spectra_finite_separable
-    {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] (s : S) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] (s : S) :
     ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i))
       (_ : ∀ i, Algebra (S.residueField s) (K i))
       (_ : ∀ i, Module.Finite (S.residueField s) (K i))
       (_ : ∀ i, Algebra.IsSeparable (S.residueField s) (K i))
-      (e : f.fiber s ≅ ∐ fun i ↦ Spec (.of (K i))),
+      (e : f.fiber s ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
       e.hom ≫ Sigma.desc (fun i ↦
-        Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
         f.fiberToSpecResidueField s :=
   (etale_iff_iso_coproduct_spectra_finite_separable (S.residueField s)
     (f.fiberToSpecResidueField s)).mp
-    (by change Etale (pullback.snd f (S.fromSpecResidueField s)); infer_instance)
+    (by change AlgebraicGeometry.Etale (pullback.snd f (S.fromSpecResidueField s)); infer_instance)
 
 /-! ### Affine schemes étale over a field -/
 
 section Affine
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The algebra structure on the global sections of a scheme over the spectrum of a field,
 induced by the structure morphism through the identification of `k` with the global sections of
 `Spec k`. -/
 public noncomputable abbrev globalSectionsAlgebra : Algebra k Γ(X, ⊤) :=
-  ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
 
 /-- The global sections of an affine scheme étale over the spectrum of a field form an étale
 algebra over that field. -/
-public theorem algebra_etale_globalSections [IsAffine X] [Etale f] :
+public theorem algebra_etale_globalSections [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Etale f] :
     letI := globalSectionsAlgebra k f
     Algebra.Etale k Γ(X, ⊤) := by
   let := globalSectionsAlgebra k f
   have happ : RingHom.Etale f.appTop.hom :=
-    (HasRingHomProperty.iff_of_isAffine (P := @Etale)).mp inferInstance
-  have hφ : RingHom.Etale ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom :=
-    (RingHom.Etale.respectsIso.cancel_left_isIso (Scheme.ΓSpecIso (.of k)).inv f.appTop).2 happ
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).mp inferInstance
+  have hφ : RingHom.Etale ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom :=
+    (RingHom.Etale.respectsIso.cancel_left_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv f.appTop).2 happ
   rw [← RingHom.etale_algebraMap]
   exact hφ
 
 /-- **An affine scheme étale over the spectrum of a field is finite over it.** The global
 sections form an étale algebra over the field, hence a finite module over it. -/
-public theorem isFinite_of_isAffine_of_etale_over_field [IsAffine X] [Etale f] : IsFinite f := by
+public theorem isFinite_of_isAffine_of_etale_over_field [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Etale f] : AlgebraicGeometry.IsFinite f := by
   let := globalSectionsAlgebra k f
   let : Algebra.Etale k Γ(X, ⊤) := algebra_etale_globalSections k f
   have hmod : Module.Finite k Γ(X, ⊤) := Algebra.FormallyUnramified.finite_of_free k Γ(X, ⊤)
-  have hspec : IsFinite (Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)) :=
-    (IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.2 hmod)
-  have hf : X.isoSpec.hom ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) = f := by
+  have hspec : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.2 hmod)
+  have hf : X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) = f := by
     calc
-      X.isoSpec.hom ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) =
-          X.isoSpec.hom ≫ Spec.map f.appTop ≫ Spec.map (Scheme.ΓSpecIso (.of k)).inv := by
-        rw [Spec.map_comp]
-      _ = (f ≫ (Spec (.of k)).isoSpec.hom) ≫ Spec.map (Scheme.ΓSpecIso (.of k)).inv := by
-        rw [← Category.assoc, Scheme.isoSpec_hom_naturality f]
+      X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) =
+          X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map f.appTop ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv := by
+        rw [AlgebraicGeometry.Spec.map_comp]
+      _ = (f ≫ (AlgebraicGeometry.Spec (.of k)).isoSpec.hom) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv := by
+        rw [← Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality f]
       _ = f := by
-        change (f ≫ (Spec (.of k)).toSpecΓ) ≫ Spec.map (Scheme.ΓSpecIso (.of k)).inv = f
-        rw [Category.assoc, toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
-  have : IsFinite (X.isoSpec.hom ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)) :=
+        change (f ≫ (AlgebraicGeometry.Spec (.of k)).toSpecΓ) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv = f
+        rw [Category.assoc, AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+  have : AlgebraicGeometry.IsFinite (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)) :=
     inferInstance
   rwa [hf] at this
 
@@ -177,11 +179,11 @@ source and identifies the morphism to `Spec k`, but says nothing about the size 
 affineness is exactly what makes the index set finite. The isomorphism here is not claimed to be
 compatible with the morphisms to `Spec k`. -/
 public theorem exists_finite_iso_coproduct_spectra_of_isAffine_of_etale_over_field
-    [IsAffine X] [Etale f] :
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Etale f] :
     ∃ (I : Type u) (_ : Finite I) (K : I → Type u) (_ : ∀ i, Field (K i))
       (_ : ∀ i, Algebra k (K i)) (_ : ∀ i, Module.Finite k (K i))
       (_ : ∀ i, Algebra.IsSeparable k (K i)),
-      Nonempty (X ≅ ∐ fun i ↦ Spec (.of (K i))) := by
+      Nonempty (X ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))) := by
   let := globalSectionsAlgebra k f
   let : Algebra.Etale k Γ(X, ⊤) := algebra_etale_globalSections k f
   obtain ⟨I, hI, K, hfield, halg, e, hprops⟩ :=
@@ -193,15 +195,15 @@ public theorem exists_finite_iso_coproduct_spectra_of_isAffine_of_etale_over_fie
       CommRingCat.of Γ(X, ⊤) ⟶ CommRingCat.of (∀ i, K i)) :=
     (ConcreteCategory.isIso_iff_bijective _).2 e.toRingEquiv.bijective
   refine ⟨I, hI, K, hfield, halg, fun i ↦ (hprops i).1, fun i ↦ (hprops i).2,
-    ⟨X.isoSpec ≪≫ (Scheme.Spec.mapIso (asIso (CommRingCat.ofHom
+    ⟨X.isoSpec ≪≫ (AlgebraicGeometry.Scheme.Spec.mapIso (asIso (CommRingCat.ofHom
         e.toRingEquiv.toRingHom)).op).symm ≪≫
-      (asIso (sigmaSpec fun i ↦ CommRingCat.of (K i))).symm⟩⟩
+      (asIso (AlgebraicGeometry.sigmaSpec fun i ↦ CommRingCat.of (K i))).symm⟩⟩
 
 /-- **The source of a monomorphism into an affine scheme étale over the spectrum of a field is
 affine.** The target is a finite disjoint union of spectra of fields, and a monomorphism into
 such a disjoint union is the inclusion of a subfamily of its components. -/
-public theorem isAffine_of_mono_of_etale_over_field [IsAffine X] [Etale f] {Y : Scheme.{u}}
-    (g : Y ⟶ X) [Mono g] : IsAffine Y := by
+public theorem isAffine_of_mono_of_etale_over_field [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Etale f] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ X) [Mono g] : AlgebraicGeometry.IsAffine Y := by
   obtain ⟨I, hI, K, hfield, _, _, _, ⟨e⟩⟩ :=
     exists_finite_iso_coproduct_spectra_of_isAffine_of_etale_over_field k f
   let := hI
@@ -209,8 +211,9 @@ public theorem isAffine_of_mono_of_etale_over_field [IsAffine X] [Etale f] {Y : 
   have : Mono (g ≫ e.hom) := inferInstance
   obtain ⟨J, eJ, -⟩ := exists_iso_coproduct_spec_of_mono K (g ≫ e.hom)
   let : Finite J := Finite.of_injective Subtype.val Subtype.val_injective
-  exact IsAffine.of_isIso eJ.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso eJ.hom
 
 end Affine
 
 end AlgebraicGeometry
+end Stacks

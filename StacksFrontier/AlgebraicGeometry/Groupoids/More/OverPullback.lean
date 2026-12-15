@@ -28,41 +28,44 @@ schemes, every property stable under base change from the opposite leg.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The underlying square of schemes of the canonical fibre product square in `Over S` is
 cartesian. -/
-public theorem overFibreProduct_isPullback {S : Scheme.{u}} {A B C : Over S}
+public theorem overFibreProduct_isPullback {S : AlgebraicGeometry.Scheme.{u}} {A B C : Over S}
     (f : A ⟶ C) (g : B ⟶ C) [HasPullback f g] :
     IsPullback (pullback.fst f g).left (pullback.snd f g).left f.left g.left := by
   simpa only [Over.forget_map] using (IsPullback.of_hasPullback f g).map (Over.forget S)
 
 /-- The second projection of a fibre product in `Over S` has every property of morphisms of
 schemes which is stable under base change and holds for the opposite leg. -/
-public theorem overFibreProduct_snd {P : MorphismProperty Scheme.{u}}
-    [P.IsStableUnderBaseChange] {S : Scheme.{u}} {A B C : Over S}
+public theorem overFibreProduct_snd {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsStableUnderBaseChange] {S : AlgebraicGeometry.Scheme.{u}} {A B C : Over S}
     (f : A ⟶ C) (g : B ⟶ C) [HasPullback f g] (hf : P f.left) :
     P (pullback.snd f g).left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (overFibreProduct_isPullback f g) hf
 
 /-- The first projection of a fibre product in `Over S` has every property of morphisms of
 schemes which is stable under base change and holds for the opposite leg. -/
-public theorem overFibreProduct_fst {P : MorphismProperty Scheme.{u}}
-    [P.IsStableUnderBaseChange] {S : Scheme.{u}} {A B C : Over S}
+public theorem overFibreProduct_fst {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsStableUnderBaseChange] {S : AlgebraicGeometry.Scheme.{u}} {A B C : Over S}
     (f : A ⟶ C) (g : B ⟶ C) [HasPullback f g] (hg : P g.left) :
     P (pullback.fst f g).left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (overFibreProduct_isPullback f g).flip hg
 
 /-- A composite in `Over S` has, on underlying schemes, every property of morphisms of schemes
 which is stable under composition and holds for both factors. -/
-public theorem overFibreProduct_comp {P : MorphismProperty Scheme.{u}}
-    [P.IsStableUnderComposition] {S : Scheme.{u}} {X Y Z : Over S} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem overFibreProduct_comp {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsStableUnderComposition] {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over S} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : P f.left) (hg : P g.left) : P (f ≫ g).left := by
   rw [Over.comp_left]
   exact P.comp_mem f.left g.left hf hg
 
 end AlgebraicGeometry
+end Stacks

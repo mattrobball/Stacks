@@ -82,11 +82,11 @@ public theorem isRegularLocalRing_localization_nodalChartRing_of_not_and {A : Ty
   refine isRegularLocalRing_localization_quotient_span_singleton_of_notMem_sq _ q ?_
   set p := q.comap (Ideal.Quotient.mk (Ideal.span {nodalEquation A h})) with hpdef
   have : p.IsPrime := Ideal.IsPrime.comap _
-  have hgen (i : Fin 2) : X i ∈ p ↔ nodalGen A h i ∈ q := Iff.rfl
+  have hgen (i : Fin 2) : MvPolynomial.X i ∈ p ↔ nodalGen A h i ∈ q := Iff.rfl
   have key (i : Fin 2) (hi : (MvPolynomial.pderiv (R := A) i) (nodalEquation A h) ∉ p) :=
     notMem_sq_of_derivation ((MvPolynomial.pderiv (R := A) i).restrictScalars ℤ) hi
-  by_cases hx0 : X 0 ∈ p
-  · have hx1 : X 1 ∉ p := fun hx1 ↦ hq ⟨(hgen 0).mp hx0, (hgen 1).mp hx1⟩
+  by_cases hx0 : MvPolynomial.X 0 ∈ p
+  · have hx1 : MvPolynomial.X 1 ∉ p := fun hx1 ↦ hq ⟨(hgen 0).mp hx0, (hgen 1).mp hx1⟩
     exact key 0 (by simpa [nodalEquation_def] using hx1)
   · exact key 1 (by simpa [nodalEquation_def] using hx0)
 
@@ -137,8 +137,8 @@ public theorem isRegularLocalRing_stalk_of_smoothAt (f : X ⟶ Spec (.of R)) (y 
     (hsm : InfinitesimalLifting.SmoothAt f y) : IsRegularLocalRing (X.presheaf.stalk y) := by
   obtain ⟨U, hyU, hU⟩ := (InfinitesimalLifting.smoothAt_iff_exists_open_smooth_comp f y).mp hsm
   have : Smooth (U.ι ≫ f) := hU
-  have hreg : IsRegular U.toScheme := isRegular_of_smooth_over_regular (U.ι ≫ f)
-  exact (isRegularLocalRing_stalk_iff_of_isOpenImmersion U.ι ⟨y, hyU⟩).mp
+  have hreg : AlgebraicGeometry.IsRegular U.toScheme := AlgebraicGeometry.isRegular_of_smooth_over_regular (U.ι ≫ f)
+  exact (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion U.ι ⟨y, hyU⟩).mp
     (hreg.isRegularLocalRing_stalk _)
 
 /-- **The singular points of a nodal family form a finite set of closed points.** Let
@@ -148,15 +148,15 @@ singular subscheme `Sing(f)` the morphism is smooth, so `X` is regular there; an
 `Sing(f)` over the closed point form a discrete closed subset of the quasi-compact scheme
 `Sing(f)`, because `Sing(f)` is unramified over `R`. -/
 public theorem finite_setOf_not_isRegularLocalRing [CompactSpace X] (f : X ⟶ Spec (.of R))
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hgen : ∀ y : X, ¬ IsRegularLocalRing (X.presheaf.stalk y) → f.base y = closedPoint R) :
     {y : X | ¬ IsRegularLocalRing (X.presheaf.stalk y)}.Finite ∧
       ∀ y : X, ¬ IsRegularLocalRing (X.presheaf.stalk y) → IsClosed ({y} : Set X) := by
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
-  set ι := (relativeSingularIdeal f).subschemeι with hι
-  have : Unramified (ι ≫ f) := hf.2
-  have : CompactSpace (relativeSingularIdeal f).subscheme := ι.isClosedEmbedding.compactSpace
-  set F : Set (relativeSingularIdeal f).subscheme := (ι ≫ f).base ⁻¹' {closedPoint R} with hF
+  have : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
+  set ι := (AlgebraicGeometry.relativeSingularIdeal f).subschemeι with hι
+  have : AlgebraicGeometry.Unramified (ι ≫ f) := hf.2
+  have : CompactSpace (AlgebraicGeometry.relativeSingularIdeal f).subscheme := ι.isClosedEmbedding.compactSpace
+  set F : Set (AlgebraicGeometry.relativeSingularIdeal f).subscheme := (ι ≫ f).base ⁻¹' {closedPoint R} with hF
   have hFd : _root_.IsDiscrete F := (ι ≫ f).isDiscrete_preimage_singleton _
   have hFc : IsClosed F := (isClosed_singleton_closedPoint R).preimage (ι ≫ f).continuous
   have hFfin : F.Finite := hFc.isCompact.finite hFd
@@ -164,7 +164,7 @@ public theorem finite_setOf_not_isRegularLocalRing [CompactSpace X] (f : X ⟶ S
     intro y hy
     have hy' : ¬ InfinitesimalLifting.SmoothAt (f.fiberToSpecResidueField (f y)) (f.asFiber y) :=
       fun h ↦ hy (isRegularLocalRing_stalk_of_smoothAt f y
-        (smoothAt_of_flat_of_smoothAt_fiber f (flat hf.1.1) y h))
+        (AlgebraicGeometry.smoothAt_of_flat_of_smoothAt_fiber f (AlgebraicGeometry.flat hf.1.1) y h))
     obtain ⟨z, hz⟩ :=
       (Stacks.NodalEtaleLocalStructure.mem_relativeSingular_iff_not_smoothAt_fiber f hf y).mpr hy'
     refine ⟨z, ?_, hz⟩
@@ -173,7 +173,7 @@ public theorem finite_setOf_not_isRegularLocalRing [CompactSpace X] (f : X ⟶ S
     exact hgen y hy
   refine ⟨hFfin.image _ |>.subset hsub, fun y hy ↦ ?_⟩
   obtain ⟨z, hzF, rfl⟩ := hsub hy
-  have hz : IsClosed ({z} : Set (relativeSingularIdeal f).subscheme) := by
+  have hz : IsClosed ({z} : Set (AlgebraicGeometry.relativeSingularIdeal f).subscheme) := by
     obtain ⟨V, hV, hVF⟩ := isDiscrete_iff_forall_mem_exists_isClosed.mp hFd {z}
       (Set.singleton_subset_iff.mpr hzF)
     rw [← hVF]
@@ -188,16 +188,16 @@ coordinates. If `h = 0` the prime `(u, v)` it contains is a singular point of th
 and an étale neighbourhood of the chosen point reaches it, contradicting the hypothesis; so
 `h = πⁿ`, and the image is the origin `(π, u, v)`. -/
 public theorem nonempty_nodalChartAt_of_not_isRegularLocalRing (f : X ⟶ Spec (.of R))
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hgen : ∀ y : X, ¬ IsRegularLocalRing (X.presheaf.stalk y) → f.base y = closedPoint R)
     (x : X) (hx : ¬ IsRegularLocalRing (X.presheaf.stalk x)) :
     ∃ n, Nonempty (NodalChartAt f x n) := by
   obtain ⟨R', _, _, _, _, hext, _, h, hh, U, g, j, x', hg, hj, hgx, hcomm⟩ :=
     Stacks.Models.exists_etale_nodalChart_pow_uniformizer_of_isAtWorstNodal f hf x (hgen x hx)
   have hx'bad : ¬ IsRegularLocalRing (U.presheaf.stalk x') := by
-    rw [isRegularLocalRing_stalk_iff_of_etale g, hgx]
+    rw [AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale g, hgx]
     exact hx
-  rw [isRegularLocalRing_stalk_iff_of_etale j] at hx'bad
+  rw [AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale j] at hx'bad
   set w := j.base x' with hw
   have := w.isPrime
   have hcoord : nodalGen R' h 0 ∈ w.asIdeal ∧ nodalGen R' h 1 ∈ w.asIdeal := by
@@ -257,9 +257,9 @@ public theorem nonempty_nodalChartAt_of_not_isRegularLocalRing (f : X ⟶ Spec (
     have hopen : IsOpen (Set.range j.base) := j.isOpenMap.isOpen_range
     obtain ⟨u, hu⟩ : η ∈ Set.range j.base := hηw.mem_open hopen ⟨x', rfl⟩
     have hubad : ¬ IsRegularLocalRing (U.presheaf.stalk u) := by
-      rw [isRegularLocalRing_stalk_iff_of_etale j, hu, isRegularLocalRing_stalk_spec_iff η]
+      rw [AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale j, hu, isRegularLocalRing_stalk_spec_iff η]
       exact hqbad
-    have hgu := hgen (g.base u) (by rwa [← isRegularLocalRing_stalk_iff_of_etale g])
+    have hgu := hgen (g.base u) (by rwa [← AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale g])
     have hcomp := congrArg (fun k : U ⟶ Spec (.of R) ↦ (k.base u).asIdeal) hcomm
     simp only [Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply] at hcomp
     rw [hgu, hu] at hcomp
@@ -327,21 +327,21 @@ public inductive NodalBlowupChain {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) :
   | refl : NodalBlowupChain f X (𝟙 X)
   | step {W : Scheme.{u}} {h : W ⟶ X} (hh : NodalBlowupChain f W h) (w : W)
       (hw : IsClosed ({w} : Set W)) (hsing : ¬ IsRegularLocalRing (W.presheaf.stalk w))
-      (hnodal : IsAtWorstNodalOfRelativeDimensionOne
-        (blowUpToBase (vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ≫ h ≫ f)) :
-      NodalBlowupChain f (blowUp (vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
-        (blowUpToBase (vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ≫ h)
+      (hnodal : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne
+        (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ≫ h ≫ f)) :
+      NodalBlowupChain f (AlgebraicGeometry.blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
+        (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ≫ h)
 
 omit [IsDomain R] [IsDiscreteValuationRing R] in
 /-- A chain over the blowup of `X` in a singular closed point, preceded by that blowup, is a chain
 over `X`. -/
 public theorem NodalBlowupChain.of_blowUp {X : Scheme.{u}} {f : X ⟶ Spec (.of R)} {x : X}
     (hx : IsClosed ({x} : Set X)) (hsing : ¬ IsRegularLocalRing (X.presheaf.stalk x))
-    (hnodal : IsAtWorstNodalOfRelativeDimensionOne
-      (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f))
-    {Y : Scheme.{u}} {h : Y ⟶ blowUp (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))}
-    (hc : NodalBlowupChain (blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f) Y h) :
-    NodalBlowupChain f Y (h ≫ blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))) := by
+    (hnodal : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne
+      (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f))
+    {Y : Scheme.{u}} {h : Y ⟶ AlgebraicGeometry.blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))}
+    (hc : NodalBlowupChain (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) ≫ f) Y h) :
+    NodalBlowupChain f Y (h ≫ AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))) := by
   induction hc with
   | refl =>
     rw [Category.id_comp]
@@ -353,9 +353,9 @@ public theorem NodalBlowupChain.of_blowUp {X : Scheme.{u}} {f : X ⟶ Spec (.of 
 omit [IsDomain R] [IsDiscreteValuationRing R] in
 /-- The last member of a chain is at-worst-nodal of relative dimension one over the base. -/
 public theorem NodalBlowupChain.isAtWorstNodalOfRelativeDimensionOne {X : Scheme.{u}}
-    {f : X ⟶ Spec (.of R)} (hf : IsAtWorstNodalOfRelativeDimensionOne f) {Y : Scheme.{u}}
+    {f : X ⟶ Spec (.of R)} (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) {Y : Scheme.{u}}
     {h : Y ⟶ X} (hc : NodalBlowupChain f Y h) :
-    IsAtWorstNodalOfRelativeDimensionOne (h ≫ f) := by
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (h ≫ f) := by
   cases hc with
   | refl => simpa using hf
   | step hh w hw hs hn => simpa [Category.assoc] using hn
@@ -378,9 +378,9 @@ private theorem isRegularLocalRing_stalk_iff_of_isIso_morphismRestrict {Y X : Sc
     (g : Y ⟶ X) (V : X.Opens) (hg : IsIso (g ∣_ V)) (y : Y) (hy : y ∈ g ⁻¹ᵁ V) :
     IsRegularLocalRing (Y.presheaf.stalk y) ↔ IsRegularLocalRing (X.presheaf.stalk (g.base y)) := by
   let y₀ : (g ⁻¹ᵁ V).toScheme := ⟨y, hy⟩
-  have h₁ := isRegularLocalRing_stalk_iff_of_isOpenImmersion (g ⁻¹ᵁ V).ι y₀
-  have h₂ := isRegularLocalRing_stalk_iff_of_etale (g ∣_ V) y₀
-  have h₃ := isRegularLocalRing_stalk_iff_of_isOpenImmersion V.ι ((g ∣_ V).base y₀)
+  have h₁ := AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion (g ⁻¹ᵁ V).ι y₀
+  have h₂ := AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale (g ∣_ V) y₀
+  have h₃ := AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion V.ι ((g ∣_ V).base y₀)
   have hpt : V.ι.base ((g ∣_ V).base y₀) = g.base y := by
     rw [← Scheme.Hom.comp_apply, morphismRestrict_ι]
     rfl
@@ -398,8 +398,8 @@ public theorem NodalBlowupChain.isIso_morphismRestrict {X : Scheme.{u}} {f : X �
   | @step W h hh w hw hs hn ih =>
     have := ih
     rw [morphismRestrict_comp]
-    have : IsIso (blowUpToBase (vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ∣_ h ⁻¹ᵁ V) := by
-      refine isIso_blowUpToBase_restrict_of_subset_compl_support _ _ ?_
+    have : IsIso (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ∣_ h ⁻¹ᵁ V) := by
+      refine AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support _ _ ?_
       rw [coe_support_vanishingIdeal]
       intro z hz hzw
       have hzw' : z = w := hzw
@@ -412,24 +412,24 @@ public theorem NodalBlowupChain.isIso_morphismRestrict {X : Scheme.{u}} {f : X �
 singular points, in the Dershowitz–Manna order. -/
 private theorem exists_nodalBlowupChain_isRegular_aux (M : Multiset ℕ) :
     ∀ (X : Scheme.{u}) [CompactSpace X] (f : X ⟶ Spec (.of R)),
-      IsAtWorstNodalOfRelativeDimensionOne f →
+      AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f →
       (∀ y : X, ¬ IsRegularLocalRing (X.presheaf.stalk y) → f.base y = closedPoint R) →
       ∀ (S : Finset X), (∀ y, y ∈ S ↔ ¬ IsRegularLocalRing (X.presheaf.stalk y)) →
       ∀ ν : X → ℕ, (∀ y ∈ S, Nonempty (NodalChartAt f y (ν y))) → S.val.map ν = M →
-      ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ IsRegular Y := by
+      ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ AlgebraicGeometry.IsRegular Y := by
   classical
   refine (Multiset.wellFounded_isDershowitzMannaLT (α := ℕ)).induction
     (C := fun M ↦ ∀ (X : Scheme.{u}) [CompactSpace X] (f : X ⟶ Spec (.of R)),
-      IsAtWorstNodalOfRelativeDimensionOne f →
+      AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f →
       (∀ y : X, ¬ IsRegularLocalRing (X.presheaf.stalk y) → f.base y = closedPoint R) →
       ∀ (S : Finset X), (∀ y, y ∈ S ↔ ¬ IsRegularLocalRing (X.presheaf.stalk y)) →
       ∀ ν : X → ℕ, (∀ y ∈ S, Nonempty (NodalChartAt f y (ν y))) → S.val.map ν = M →
-      ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ IsRegular Y) M ?_
+      ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ AlgebraicGeometry.IsRegular Y) M ?_
   intro M ih X _ f hf hgen S hS ν hν hM
-  have hlfp : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
+  have hlfp : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
   have hnoeth : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   by_cases hSe : S = ∅
-  · refine ⟨X, 𝟙 X, .refl, (isRegular_iff_regular_stalks X).mpr ⟨hnoeth, fun y ↦ ?_⟩⟩
+  · refine ⟨X, 𝟙 X, .refl, (AlgebraicGeometry.isRegular_iff_regular_stalks X).mpr ⟨hnoeth, fun y ↦ ?_⟩⟩
     by_contra hy
     rw [← hS, hSe] at hy
     exact Finset.notMem_empty y hy
@@ -438,16 +438,16 @@ private theorem exists_nodalBlowupChain_isRegular_aux (M : Multiset ℕ) :
   obtain ⟨c⟩ := hν x hxS
   have hn := c.two_le_of_not_isRegularLocalRing hxbad
   have hxC := (finite_setOf_not_isRegularLocalRing f hf hgen).2 x hxbad
-  set I := vanishingIdeal (⟨{x}, hxC⟩ : Closeds X) with hI
-  set b := blowUpToBase I with hb
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hxC⟩ : Closeds X) with hI
+  set b := AlgebraicGeometry.blowUpToBase I with hb
   obtain ⟨hnodal', hE⟩ := blowUp_nodalChartAt hxC hf c hn
-  have : QuasiCompact (blowUpToBase I) := inferInstance
-  have : CompactSpace (blowUp I) := QuasiCompact.compactSpace_of_compactSpace (blowUpToBase I)
+  have : QuasiCompact (AlgebraicGeometry.blowUpToBase I) := inferInstance
+  have : CompactSpace (AlgebraicGeometry.blowUp I) := QuasiCompact.compactSpace_of_compactSpace (AlgebraicGeometry.blowUpToBase I)
   -- Away from the centre, the blowup is singular exactly where the base is.
-  have hiff (y : blowUp I) (hyx : b.base y ≠ x) :=
+  have hiff (y : AlgebraicGeometry.blowUp I) (hyx : b.base y ≠ x) :=
     not_congr (isRegularLocalRing_stalk_blowUp_iff_of_ne hxC y hyx)
   -- The singular points of the blowup lie over the closed point.
-  have hgen' : ∀ y : blowUp I, ¬ IsRegularLocalRing ((blowUp I).presheaf.stalk y) →
+  have hgen' : ∀ y : AlgebraicGeometry.blowUp I, ¬ IsRegularLocalRing ((AlgebraicGeometry.blowUp I).presheaf.stalk y) →
       (b ≫ f).base y = closedPoint R := by
     intro y hy
     rw [Scheme.Hom.comp_apply]
@@ -457,12 +457,12 @@ private theorem exists_nodalBlowupChain_isRegular_aux (M : Multiset ℕ) :
     · exact hgen _ ((hiff y hyx).mp hy)
   obtain ⟨hfin', -⟩ := finite_setOf_not_isRegularLocalRing (b ≫ f) hnodal' hgen'
   set S' := hfin'.toFinset with hS'def
-  have hS' : ∀ y, y ∈ S' ↔ ¬ IsRegularLocalRing ((blowUp I).presheaf.stalk y) := fun y ↦ by
+  have hS' : ∀ y, y ∈ S' ↔ ¬ IsRegularLocalRing ((AlgebraicGeometry.blowUp I).presheaf.stalk y) := fun y ↦ by
     rw [hS'def, Set.Finite.mem_toFinset]
     rfl
-  have hmem (y : blowUp I) (hyx : b.base y ≠ x) :=
+  have hmem (y : AlgebraicGeometry.blowUp I) (hyx : b.base y ≠ x) :=
     (hS' y).trans ((hiff y hyx).trans (hS _).symm)
-  let ν' : blowUp I → ℕ := fun y ↦ if b.base y = x then ν x - 2 else ν (b.base y)
+  let ν' : AlgebraicGeometry.blowUp I → ℕ := fun y ↦ if b.base y = x then ν x - 2 else ν (b.base y)
   have hν' : ∀ y ∈ S', Nonempty (NodalChartAt (b ≫ f) y (ν' y)) := by
     intro y hy
     by_cases hyx : b.base y = x
@@ -501,7 +501,7 @@ private theorem exists_nodalBlowupChain_isRegular_aux (M : Multiset ℕ) :
       refine ⟨ν x, Multiset.mem_singleton_self _, ?_⟩
       simp only [ν', ite_eq_left (Multiset.mem_filter.mp hy).2]
       omega
-  obtain ⟨Y, h, hchain, hreg⟩ := ih _ hDM (blowUp I) (b ≫ f) hnodal' hgen' S' hS' ν' hν' rfl
+  obtain ⟨Y, h, hchain, hreg⟩ := ih _ hDM (AlgebraicGeometry.blowUp I) (b ≫ f) hnodal' hgen' S' hS' ν' hν' rfl
   exact ⟨Y, h ≫ b, NodalBlowupChain.of_blowUp hxC hxbad hnodal' hchain, hreg⟩
 
 /-- **[Stacks, Tag 0CDE], with the generic fibre hypothesis read on local rings.** If `X` is
@@ -509,9 +509,9 @@ quasi-compact, `f : X ⟶ Spec R` is at-worst-nodal of relative dimension one, a
 every point not over the closed point, then `X` is resolved by a chain of blowups at singular
 closed points through at-worst-nodal families. -/
 public theorem exists_nodalBlowupChain_isRegular_of_isRegularLocalRing {X : Scheme.{u}}
-    [CompactSpace X] (f : X ⟶ Spec (.of R)) (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    [CompactSpace X] (f : X ⟶ Spec (.of R)) (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hreg : ∀ y : X, f.base y ≠ closedPoint R → IsRegularLocalRing (X.presheaf.stalk y)) :
-    ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ IsRegular Y := by
+    ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ AlgebraicGeometry.IsRegular Y := by
   classical
   have hgen : ∀ y : X, ¬ IsRegularLocalRing (X.presheaf.stalk y) → f.base y = closedPoint R :=
     fun y hy ↦ by_contra fun h ↦ hy (hreg y h)
@@ -540,10 +540,10 @@ composite, which records (1) and (2) at every step, and (3) is `IsRegular Y`. Th
 the fibre of `f` over the generic point `⊥` of `Spec R`. -/
 @[stacks 0CDE]
 public theorem exists_nodalBlowupChain_isRegular {X : Scheme.{u}} [CompactSpace X]
-    (f : X ⟶ Spec (.of R)) (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (f : X ⟶ Spec (.of R)) (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hsmooth : Smooth (f.fiberToSpecResidueField (⊥ : PrimeSpectrum R))) :
-    ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ IsRegular Y := by
-  have hlfp : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
+    ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ AlgebraicGeometry.IsRegular Y := by
+  have hlfp : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
   refine exists_nodalBlowupChain_isRegular_of_isRegularLocalRing f hf fun y hy ↦ ?_
   have h0 : (f.base y).asIdeal = ⊥ := by
     by_contra h0
@@ -551,7 +551,7 @@ public theorem exists_nodalBlowupChain_isRegular {X : Scheme.{u}} [CompactSpace 
       (Ring.DimensionLEOne.maximalOfPrime h0 (f.base y).isPrime)))
   have h : f.base y = (⊥ : PrimeSpectrum R) := PrimeSpectrum.ext h0
   refine isRegularLocalRing_stalk_of_smoothAt f y
-    (smoothAt_of_flat_of_smoothAt_fiber f (flat hf.1.1) y ?_)
+    (AlgebraicGeometry.smoothAt_of_flat_of_smoothAt_fiber f (AlgebraicGeometry.flat hf.1.1) y ?_)
   have hs := hsmooth
   rw [← h] at hs
   exact (InfinitesimalLifting.smooth_iff_forall_smoothAt _).mp hs _

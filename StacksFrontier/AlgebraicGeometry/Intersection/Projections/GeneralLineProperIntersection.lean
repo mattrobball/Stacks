@@ -93,9 +93,10 @@ points; quantifying over representatives avoids relying on the missing global fo
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjTwistCompare
 
@@ -300,3 +301,4 @@ public theorem exists_isOpen_forall_closedPoint_line_isGood [Nontrivial V]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

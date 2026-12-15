@@ -61,18 +61,20 @@ the affine charts of the small étale site.
 * [Stacks Project, Tag 0D08](https://stacks.math.columbia.edu/tag/0D08)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_chartTensorFunctor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
-  HomologicalComplex Stacks.NaiveCotangentFinitePresentation
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
+  _root_.HomologicalComplex Stacks.NaiveCotangentFinitePresentation
 
 universe u
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A commutative square survives conjugating its right-hand edge by isomorphisms inside a
 functor. -/
@@ -93,8 +95,9 @@ theorem comp_map_eq_zero {C D : Type*} [Category C] [Category D] [HasZeroMorphis
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
 
 attribute [local instance] chartDiagramAlgebraInst
@@ -127,13 +130,13 @@ def chartCanonicalNaiveCotangentMap :
             (doubleXIso₁ (chartCS B S hS f).f ComplexShape.upIntRelNegOneZero (by decide)).inv :=
         double_d _ _ (by decide)
       rw [hd]
-      exact Functor.map_conj_comm _ _ _ _ _ _ _ (chartTensorHom_comm B S hS f d).symm)
+      exact CategoryTheory.Functor.map_conj_comm _ _ _ _ _ _ _ (chartTensorHom_comm B S hS f d).symm)
     (by
       intro k _
       change _ ≫ (_root_.SheafOfModules.overFunctor.{u + 1}
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O) d.U).map
         ((naiveCotangentComplex B S hS f).d 0 k) = 0
-      exact Functor.comp_map_eq_zero (_root_.SheafOfModules.overFunctor.{u + 1}
+      exact CategoryTheory.Functor.comp_map_eq_zero (_root_.SheafOfModules.overFunctor.{u + 1}
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O) d.U)
         (double_d_eq_zero₀ (chartCS B S hS f).f ComplexShape.upIntRelNegOneZero 0 k (by decide)) _)
 
@@ -215,14 +218,14 @@ theorem quasiIso_chartCanonicalNaiveCotangentMap_of
       (Stacks.SheafOfModules.naiveCotangentComplex_isZero_X.{u, u + 1, u, u}
         (SmallEtale.topology B S hS X.obj) (inverseImageStructureSheaf B S hS f)
         (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) i h₁ h₂)
-  · exact isIso_kernel_map_of_eqToHom hX₁ hX₀ hL₁ hL₀ hdK hdL hpc hpt _
+  · exact CategoryTheory.Limits.isIso_kernel_map_of_eqToHom hX₁ hX₀ hL₁ hL₀ hdK hdL hpc hpt _
       (chartTensorHom_comm B S hS f d) hK
-  · exact isIso_cokernel_map_of_eqToHom hX₁ hX₀ hL₁ hL₀ hdK hdL hpc hpt
+  · exact CategoryTheory.Limits.isIso_cokernel_map_of_eqToHom hX₁ hX₀ hL₁ hL₀ hdK hdL hpc hpt
       ((chartCanonicalNaiveCotangentMap B S hS f d).comm (-1) 0).symm
       (chartTensorHom_comm B S hS f d) hC
 
-variable (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-  (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+variable (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+  (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
 
 include hU hW in
 /-- **The canonical chain map `(NL_{A/R}) ⊗_A 𝒪 ⟶ NL_{X/Y}|_V` is a quasi-isomorphism** on an
@@ -244,8 +247,8 @@ theorem exists_chart_quasiIso_naiveCotangentComplex
     ∃ (F : CochainComplex (_root_.SheafOfModules.{u + 1} (chartSliceRingSheaf B S hS f d)) ℤ)
       (φ : F ⟶ chartNaiveCotangentSlice B S hS f d),
       (∀ i : ℤ, i ≠ -1 → i ≠ 0 → IsZero (F.X i)) ∧ QuasiIso φ ∧
-        (F.X 0).IsQuasicoherentOnSite ∧ (F.X 0).IsFinitePresentationOnSite ∧
-        (F.X (-1)).IsQuasicoherentOnSite ∧ (F.X (-1)).IsFiniteTypeOnSite := by
+        (SheafOfModules.IsQuasicoherentOnSite (F.X 0)) ∧ (SheafOfModules.IsFinitePresentationOnSite (F.X 0)) ∧
+        (SheafOfModules.IsQuasicoherentOnSite (F.X (-1))) ∧ (SheafOfModules.IsFiniteTypeOnSite (F.X (-1))) := by
   have : Algebra.FinitePresentation (chartTargetRing B S hS f d) (chartSourceRing B S hS f d) :=
     algebraFinitePresentation_chartDiagram B S hS f hf d hU hW
   let P : Algebra.Presentation (chartTargetRing B S hS f d) (chartSourceRing B S hS f d)
@@ -319,8 +322,8 @@ theorem exists_quasiIso_naiveCotangentComplex_of_isLocallyOfFinitePresentation
               (W i)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           (naiveCotangentComplex B S hS f)),
         (∀ j : ℤ, j ≠ -1 → j ≠ 0 → IsZero (F.X j)) ∧ QuasiIso φ ∧
-          (F.X 0).IsQuasicoherentOnSite ∧ (F.X 0).IsFinitePresentationOnSite ∧
-          (F.X (-1)).IsQuasicoherentOnSite ∧ (F.X (-1)).IsFiniteTypeOnSite := by
+          (SheafOfModules.IsQuasicoherentOnSite (F.X 0)) ∧ (SheafOfModules.IsFinitePresentationOnSite (F.X 0)) ∧
+          (SheafOfModules.IsQuasicoherentOnSite (F.X (-1))) ∧ (SheafOfModules.IsFiniteTypeOnSite (F.X (-1))) := by
   refine ⟨Σ W : {W : SmallEtale B S hS X.obj // HasAffineChartDiagram B S hS f W}, W.val ⟶ U,
     fun i => i.1.val, fun i => i.2, ?_, fun i => ?_⟩
   · exact mem_topology_of_hasAffineChartDiagram B S hS f U _
@@ -333,3 +336,4 @@ theorem exists_quasiIso_naiveCotangentComplex_of_isLocallyOfFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

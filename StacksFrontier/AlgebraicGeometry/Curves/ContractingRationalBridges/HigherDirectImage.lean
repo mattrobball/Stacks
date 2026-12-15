@@ -85,7 +85,7 @@ omit [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)] in
 `k' = Γ(C, 𝒪_C)` of its own global functions, which is how
 `AlgebraicGeometry.IsRationalBridge` states the condition, and it is proper over `Spec k'`; so
 `AlgebraicGeometry.isZero_Hgroup_unit_one_of_genus_eq_zero` applies over `k'`. -/
-theorem isZero_Hgroup_unit_one_bridge {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+theorem isZero_Hgroup_unit_one_bridge {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     Limits.IsZero (Hgroup C.subscheme.ringCatSheaf ⊤ 1
       (SheafOfModules.unit C.subscheme.ringCatSheaf)) := by
   have := hC.isIntegral
@@ -94,7 +94,7 @@ theorem isZero_Hgroup_unit_one_bridge {C : X.IdealSheafData} (hC : IsRationalBri
   have : IsProper C.subscheme.toSpecΓ :=
     Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ
       (C.subschemeι ≫ (X ↘ Spec (.of k)))
-  exact isZero_Hgroup_unit_one_of_genus_eq_zero Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ
+  exact AlgebraicGeometry.isZero_Hgroup_unit_one_of_genus_eq_zero Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ
     hC.genus_eq_zero
 
 omit [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)] in
@@ -104,15 +104,15 @@ omit [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)] in
 vanishing, [Stacks, Tag 02UZ]: the bridge is a closed subscheme of `X`, hence proper over `k` and
 of dimension at most that of `X`, which is one. -/
 theorem isZero_Hgroup_unit_bridge (hdim : topologicalKrullDim X = 1)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) (n : ℕ) (hn : 0 < n) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (Hgroup C.subscheme.ringCatSheaf ⊤ n
       (SheafOfModules.unit C.subscheme.ringCatSheaf)) := by
   match n, hn with
   | 1, _ => exact isZero_Hgroup_unit_one_bridge hC
   | (m + 2), _ =>
-    refine (isZero_cohomologyOverField_iff_isZero_hgroup k
+    refine (AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup k
       (C.subschemeι ≫ (X ↘ Spec (.of k))) _ (m + 2)).1 ?_
-    refine isZero_cohomologyOverField_of_topologicalKrullDim_le k
+    refine AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le k
       (C.subschemeι ≫ (X ↘ Spec (.of k))) _ (d := 1) ?_ (by omega)
     have hle := C.subschemeι.isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le
     rw [hdim] at hle
@@ -126,8 +126,8 @@ restriction clause of `AlgebraicGeometry.IsContractionOfRationalBridge` factors 
 through `Spec k'`, and `k'` is a field
 (`Stacks.Curves.isField_globalSections_bridge`), so that spectrum is a single point. -/
 theorem base_const_of_isContractionOfRationalBridge
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) (u v : C.subscheme) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) (u v : C.subscheme) :
     (C.subschemeι ≫ c).base u = (C.subschemeι ≫ c).base v := by
   have := hC.isIntegral
   let : Field Γ(C.subscheme, ⊤) :=
@@ -146,12 +146,12 @@ cohomology of `C`, and that vanishes above degree zero by
 `Stacks.Curves.isZero_Hgroup_unit_bridge`. -/
 theorem isZero_rightDerived_pushforward_structureSheaf_bridge
     (hdim : topologicalKrullDim X = 1)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (pushedForwardStructureSheaf C.subschemeι)) :=
+      (AlgebraicGeometry.pushedForwardStructureSheaf C.subschemeι)) :=
   Stacks.PointImageHigherDirectImage.isZero_rightDerived_pushforward_pushforward_of_const
-    C.subschemeι c (structureSheafModule C.subscheme)
+    C.subschemeι c (AlgebraicGeometry.structureSheafModule C.subscheme)
     (base_const_of_isContractionOfRationalBridge hc) n hn
     (isZero_Hgroup_unit_bridge hdim hC n hn)
 
@@ -160,11 +160,11 @@ are affine. -/
 private theorem isZero_rightDerived_pushforward_structureSheaf_of_isAffineHom {Z W Y : Scheme.{u}}
     (j : Z ⟶ W) (c : W ⟶ Y) [IsAffineHom j] [IsAffineHom (j ≫ c)] (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (pushedForwardStructureSheaf j)) :=
-  have : (structureSheafModule Z).IsQuasicoherent :=
+      (AlgebraicGeometry.pushedForwardStructureSheaf j)) :=
+  have : (AlgebraicGeometry.structureSheafModule Z).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _
   Stacks.AlgebraicGeometry.RelativeCechAcyclic.isZero_rightDerived_pushforward_comp j c
-    (structureSheafModule Z) n hn
+    (AlgebraicGeometry.structureSheafModule Z) n hn
 
 /-- **`R ⁿ c_* 𝒪_{X'} = 0` in every positive degree, for a contraction `c` of a rational
 bridge**, where `X'` is the scheme-theoretic closure of the complement of the bridge. The
@@ -176,14 +176,14 @@ contraction restricts to an affine morphism on `X'`
 theorem isZero_rightDerived_pushforward_structureSheaf_complementaryCurve_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (pushedForwardStructureSheaf (complementaryCurveIdeal C).subschemeι)) := by
-  have : IsAffineHom ((complementaryCurveIdeal C).subschemeι ≫ c) :=
+      (AlgebraicGeometry.pushedForwardStructureSheaf (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι)) := by
+  have : IsAffineHom ((AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ≫ c) :=
     isAffineHom_complementaryCurveι_comp_contraction hdim hnodal hc
   exact isZero_rightDerived_pushforward_structureSheaf_of_isAffineHom
-    (complementaryCurveIdeal C).subschemeι c n hn
+    (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι c n hn
 
 /-- **`R ⁿ c_* 𝒪_{C ∩ X'} = 0` in every positive degree, for a contraction `c` of a rational
 bridge.** The intersection is a closed subscheme of `X'`, which the contraction carries into `Y`
@@ -191,15 +191,15 @@ by an affine morphism, so both legs of `C ∩ X' ⟶ X ⟶ Y` are affine. -/
 theorem isZero_rightDerived_pushforward_structureSheaf_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (pushedForwardStructureSheaf (Scheme.IdealSheafData.inclusion
-        (I := complementaryCurveIdeal C) (J := intersectionWithComplementaryCurveIdeal C)
-        le_sup_right ≫ (complementaryCurveIdeal C).subschemeι))) := by
+      (AlgebraicGeometry.pushedForwardStructureSheaf (Scheme.IdealSheafData.inclusion
+        (I := AlgebraicGeometry.complementaryCurveIdeal C) (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)
+        le_sup_right ≫ (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι))) := by
   have hint := isAffineHom_intersection_subschemeι_comp_contraction hdim hnodal hc
-  rw [← Scheme.IdealSheafData.inclusion_subschemeι (I := complementaryCurveIdeal C)
-    (J := intersectionWithComplementaryCurveIdeal C) le_sup_right] at hint
+  rw [← Scheme.IdealSheafData.inclusion_subschemeι (I := AlgebraicGeometry.complementaryCurveIdeal C)
+    (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_right] at hint
   exact isZero_rightDerived_pushforward_structureSheaf_of_isAffineHom _ c n hn
 
 /-- **`R ⁿ c_*(𝒪_{X'} ⊞ 𝒪_C) = 0` in every positive degree, for a contraction `c` of a rational
@@ -208,15 +208,15 @@ bridge.** The biproduct is split, so the vanishing transfers from the two summan
 theorem isZero_rightDerived_pushforward_biprod_structureSheaves_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (pushedForwardStructureSheaf (complementaryCurveIdeal C).subschemeι ⊞
-        pushedForwardStructureSheaf C.subschemeι)) :=
+      (AlgebraicGeometry.pushedForwardStructureSheaf (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι ⊞
+        AlgebraicGeometry.pushedForwardStructureSheaf C.subschemeι)) :=
   Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₂
     (ShortComplex.Splitting.ofHasBinaryBiproduct
-      (pushedForwardStructureSheaf (complementaryCurveIdeal C).subschemeι)
-      (pushedForwardStructureSheaf C.subschemeι)).shortExact
+      (AlgebraicGeometry.pushedForwardStructureSheaf (AlgebraicGeometry.complementaryCurveIdeal C).subschemeι)
+      (AlgebraicGeometry.pushedForwardStructureSheaf C.subschemeι)).shortExact
     (Scheme.Modules.pushforward c) n
     (isZero_rightDerived_pushforward_structureSheaf_complementaryCurve_bridge hdim hnodal hc n hn)
     (isZero_rightDerived_pushforward_structureSheaf_bridge hdim hc n hn)
@@ -229,26 +229,26 @@ surjective and the contraction is affine on `X'`. -/
 theorem epi_pushforward_map_unionBiprodToIntersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
     Epi ((Scheme.Modules.pushforward c).map
-      (unionBiprodToIntersection C (complementaryCurveIdeal C) hc.1)) :=
+      (AlgebraicGeometry.unionBiprodToIntersection C (AlgebraicGeometry.complementaryCurveIdeal C) hc.1)) :=
   have := isAffineHom_complementaryCurveι_comp_contraction hdim hnodal hc
-  epi_pushforward_map_unionBiprodToIntersection C (complementaryCurveIdeal C) hc.1 c
+  AlgebraicGeometry.epi_pushforward_map_unionBiprodToIntersection C (AlgebraicGeometry.complementaryCurveIdeal C) hc.1 c
 
 /-- The same in the shape the long exact sequence of higher direct images consumes it: the zeroth
 right derived functor of a direct image is the direct image itself. -/
 theorem epi_rightDerived_zero_pushforward_map_unionBiprodToIntersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
     Epi (((Scheme.Modules.pushforward c).rightDerived 0).map
-      (unionBiprodToIntersection C (complementaryCurveIdeal C) hc.1)) := by
+      (AlgebraicGeometry.unionBiprodToIntersection C (AlgebraicGeometry.complementaryCurveIdeal C) hc.1)) := by
   have := epi_pushforward_map_unionBiprodToIntersection_bridge hdim hnodal hc
   rw [← NatIso.naturality_2
     (Stacks.AlgebraicGeometry.DerivedPushforward.pushforwardRightDerivedZeroIso c)
-    (unionBiprodToIntersection C (complementaryCurveIdeal C) hc.1)]
+    (AlgebraicGeometry.unionBiprodToIntersection C (AlgebraicGeometry.complementaryCurveIdeal C) hc.1)]
   exact epi_comp' (@IsIso.epi_of_iso _ _ _ _ _ (Iso.app
       (Stacks.AlgebraicGeometry.DerivedPushforward.pushforwardRightDerivedZeroIso c) _).isIso_hom)
     (epi_comp' this (@IsIso.epi_of_iso _ _ _ _ _ (Iso.app
@@ -265,12 +265,12 @@ degree two on the term it leaves already vanishes. -/
 theorem isZero_rightDerived_pushforward_ambientStructureSheaf_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (structureSheafModule X)) := by
+      (AlgebraicGeometry.structureSheafModule X)) := by
   obtain ⟨hz, hSE⟩ :=
-    unionStructureSheafShortComplex_shortExact C (complementaryCurveIdeal C) hc.1
+    AlgebraicGeometry.unionStructureSheafShortComplex_shortExact C (AlgebraicGeometry.complementaryCurveIdeal C) hc.1
   match n, hn with
   | (m + 1), _ =>
     refine Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_succ_X₁_of_epi hSE
@@ -290,10 +290,10 @@ theorem isZero_rightDerived_pushforward_ambientStructureSheaf_bridge
 theorem isZero_rightDerived_one_pushforward_ambientStructureSheaf_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
-      (structureSheafModule X)) :=
+      (AlgebraicGeometry.structureSheafModule X)) :=
   isZero_rightDerived_pushforward_ambientStructureSheaf_bridge hdim hnodal hc 1 Nat.one_pos
 
 /-- The structure sheaf of `X` is acyclic for the direct image along a contraction of a rational
@@ -301,8 +301,8 @@ bridge, which is the shape the collapse isomorphism `Stacks.AcyclicCollapse.objI
 theorem rightAcyclic_pushforward_ambientStructureSheaf_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
       (SheafOfModules.unit X.ringCatSheaf)) :=
   isZero_rightDerived_pushforward_ambientStructureSheaf_bridge hdim hnodal hc n hn

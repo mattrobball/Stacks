@@ -46,7 +46,7 @@ namespace Stacks.Coherent
 open Stacks.Algebraization
 
 open _root_.Stacks.Coherent.C1573
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y)
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y)
   (J : Y.IdealSheafData) (G : CoherentAdicSystems J)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
   (γ : G.obj ⟶ ((completionFunctor X (J.comap f)).obj F).obj ⋙ Scheme.Modules.pushforward f)
@@ -97,14 +97,14 @@ scheme, `𝒥, 𝒦 ⊆ 𝒪_Y` quasi-coherent sheaves of ideals, `f : X ⟶ Y` 
 `f^*𝒢_n ⟶ 𝓕/ℐ ⁿ⁺¹𝓕` are isomorphisms.  Then the levelwise kernels and cokernels of every
 `α : (𝒢_n) ⟶ (f_*𝓕)^` with `α ≫ c = γ` are annihilated by one power of `𝒦`. -/
 theorem C1573.isKernelCokernelAnnihilatedByPower_of_isIso_adjoint
-    {X Y : Scheme.{u}} [IsNoetherian Y] (J K : Y.IdealSheafData)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (J K : Y.IdealSheafData)
     (f : X ⟶ Y) [IsProper f] (hf : IsIso (f ∣_ K.support.compl))
-    (G : CoherentAdicSystems J) (F : X.Modules) [F.IsCoherent] :
+    (G : CoherentAdicSystems J) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : IsNoetherian X :=
+    letI : AlgebraicGeometry.IsNoetherian X :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     ∀ (γ : G.obj ⟶ ((completionFunctor X (J.comap f)).obj ⟨F, inferInstance⟩).obj ⋙
         Scheme.Modules.pushforward f),
@@ -116,10 +116,10 @@ theorem C1573.isKernelCokernelAnnihilatedByPower_of_isIso_adjoint
         IsKernelCokernelAnnihilatedByPower K α.hom := by
   intro γ hγ α hα
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsNoetherian X :=
+  let : AlgebraicGeometry.IsNoetherian X :=
     { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
       toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   exact isKernelCokernelAnnihilatedByPower_of_isNoetherian J K f hf G F
     (adjointSystemIso f J G ⟨F, inferInstance⟩ γ hγ) α

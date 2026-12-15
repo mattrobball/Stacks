@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.RingTheory.Spectrum.Prime.LocalDimension
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -30,6 +31,7 @@ infimum of the heights of the maximal ideals containing `𝔪`, and `𝔪` is th
 -/
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-- **Stacks 00OU.** Let `k` be a field, let `S` be a finite type `k`-algebra, and let `𝔪 ⊆ S` be
 a maximal ideal, with associated closed point `x` of `X = Spec S`. Then `dim_x X = dim S_𝔪`. -/
@@ -53,6 +55,7 @@ theorem localKrullDim_eq_ringKrullDim_localization_of_isMaximal (k : Type*) [Fie
 end PrimeSpectrum
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks 00OU, on the scheme `Spec S`.** For a finite type algebra `S` over a field `k` and a
 maximal ideal `𝔪 ⊆ S`, the topological dimension of `Spec S` at the closed point of `𝔪` is the
@@ -62,10 +65,11 @@ Krull dimension of `S_𝔪`. This is
 theorem topologicalLocalKrullDim_specClosedPoint (k : Type*) [Field k]
     (S : Type*) [CommRing S] [Algebra k S] [Algebra.FiniteType k S] (𝔪 : Ideal S)
     [𝔪.IsMaximal] :
-    TopologicalSpace.localKrullDim (Spec (CommRingCat.of S)) (specClosedPoint 𝔪) =
+    TopologicalSpace.localKrullDim (AlgebraicGeometry.Spec (CommRingCat.of S)) (specClosedPoint 𝔪) =
       ringKrullDim (Localization.AtPrime 𝔪) :=
   PrimeSpectrum.localKrullDim_eq_ringKrullDim_localization_of_isMaximal k 𝔪
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

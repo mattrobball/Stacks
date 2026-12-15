@@ -31,12 +31,13 @@ trivial lift.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.relBaseBottom_hasWeakSheafify
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
@@ -57,7 +58,7 @@ universe u
 
 namespace Deformation.ToposThickening.ThickeningTargetMorphism
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe vX uX vY₁ uY₁ vY₂ uY₂ w
 
@@ -121,11 +122,12 @@ end CategoryTheory
 
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : CoherentSituation B S hS} {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y}
   {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
@@ -134,9 +136,9 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {r : T' ⟶ ξ.T} {r₂ : T'₂ ⟶ ξ.T} (hr : h ≫ r = 𝟙 ξ.T) (hr₂ : h₂ ≫ r₂ = 𝟙 ξ.T)
   (hgr : r₂ = g ≫ r)
   (hfl : IsFlat B S hS (D.projection T').hom) (hfl₂ : IsFlat B S hS (D.projection T'₂).hom)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
 
 
 section KernelIso
@@ -144,10 +146,10 @@ section KernelIso
 variable {T₀ : SchemesOver D.Y} (k : ξ.T ⟶ T₀) (c : T₀ ⟶ ξ.T) (hkc : k ≫ c = 𝟙 ξ.T)
   (hk : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map k.left))
   (hflk : IsFlat B S hS (D.projection T₀).hom)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left)]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left)] in
 /-- The kernel identification `I ⊗ i_*𝒢 ≅ i_*(𝒢 ⊗ f^*𝒥)` given by
 `thickeningKernelThickenedIso k hk hflk` is `ThickeningTargetMorphism.kernelThickenedIso` for the
 relative first order thickening of `k` and the pulled-back ideal of its relative square. -/
@@ -273,10 +275,10 @@ theorem thickeningLiftPullbackKernel_eq_of_relativeIdealSquare
 
 section Test
 
-variable (hY : IsTerminal D.Y) {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S}
-  {hA : B.Contains (Spec (.of A))} {x : CoherentObject D}
+variable (hY : IsTerminal D.Y) {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S}
+  {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {x : CoherentObject D}
   (hx : (coherentCFG D).val.p.obj x = Deformation.Artin.algebraOver A B S hS toS hA)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] (hflat : IsFlat B S hS D.f.hom)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] (hflat : IsFlat B S hS D.f.hom)
 
 /-- Given the ideal-square compatibility `hH` at the test maps, the difference from the trivial
 lift is natural along `Spec A[N] ⟶ Spec A[M]`. -/
@@ -297,3 +299,4 @@ end Test
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

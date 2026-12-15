@@ -29,23 +29,25 @@ proof of [Stacks, Tag 08AW].
   `h_{Spec R'} ⟶ h_{Spec R}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
   (R : Type u) [CommRing R] [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
   [Algebra.FiniteType Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
 
 /-- `X_R = X ×_{h_T} h_{Spec R}`. -/
 abbrev algebraBaseChange : AlgebraicSpaces B S hS :=
-  pullback f (schemeSpaceMap (algebraSpectrumSiteHom B S hS T R))
+  Limits.pullback f (schemeSpaceMap (algebraSpectrumSiteHom B S hS T R))
 
 /-- The projection `X_R ⟶ X`. -/
 abbrev algebraBaseChangeProjection : algebraBaseChange B S hS T f R ⟶ X :=
@@ -143,3 +145,4 @@ theorem isPullback_algebraBaseChangeMap (R' : Type u) [CommRing R']
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,12 +48,13 @@ faithful functor reflects epimorphisms.
 * [Stacks Project, Tag 09TR](https://stacks.math.columbia.edu/tag/09TR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -100,10 +101,10 @@ theorem Functor.conjSubobject_injective (e : P₂ ≅ P₁ ⋙ L) [L.PreservesEp
     rw [← Category.assoc, cokernel_π_comp_eqToHom hK hcok]
   have hpre : cokernel.π K₁.arrow ≫ (hff.preimageIso θ).hom = cokernel.π K₂.arrow :=
     hff.map_injective (by rwa [L.map_comp, Functor.FullyFaithful.preimageIso_hom, hff.map_preimage])
-  calc K₁ = kernelSubobject (cokernel.π K₁.arrow) := (kernelSubobject_cokernel_π K₁).symm
+  calc K₁ = kernelSubobject (cokernel.π K₁.arrow) := (Limits.kernelSubobject_cokernel_π K₁).symm
     _ = kernelSubobject (cokernel.π K₂.arrow) :=
-        (kernelSubobject_eq_of_comp_mono _ _ _ hpre).symm
-    _ = K₂ := kernelSubobject_cokernel_π K₂
+        (Limits.kernelSubobject_eq_of_comp_mono _ _ _ hpre).symm
+    _ = K₂ := Limits.kernelSubobject_cokernel_π K₂
 
 /-- **A quotient of `P₂ M` whose quotient object is an image under `L` is a conjugate.**
 
@@ -136,19 +137,20 @@ theorem Functor.exists_conjSubobject_eq (e : P₂ ≅ P₁ ⋙ L) (hff : L.Fully
   refine ⟨kernelSubobject r, ?_,
     ⟨L.mapIso (Abelian.cokernelKernelSubobjectIso r) ≪≫ ψ⟩⟩
   change kernelSubobject (Functor.conjQuotientProjection e (kernelSubobject r)) = K'
-  exact (kernelSubobject_eq_of_comp_mono _ _ _ hkey).symm.trans (kernelSubobject_cokernel_π K')
+  exact (Limits.kernelSubobject_eq_of_comp_mono _ _ _ hkey).symm.trans (Limits.kernelSubobject_cokernel_π K')
 
 end Conjugation
 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotPushforwardSituation
 
@@ -165,7 +167,7 @@ theorem pushforwardQuotient_injective_of_fullyFaithful
     (hff : (modulePushforward B S hS (D.baseChangeOfMap T)).FullyFaithful) :
     Function.Injective (D.pushforwardQuotient h c T) := by
   have := c.preservesEpimorphisms T
-  exact Functor.conjSubobject_injective (c.iso T) hff D.F
+  exact CategoryTheory.Functor.conjSubobject_injective (c.iso T) hff D.F
 
 /-- **The direct image of quotients is injective when the direct image of modules is fully
 faithful.**  Two quotients of `F_T` with the same direct image agree: the direct image of
@@ -175,10 +177,11 @@ theorem pushforwardQuotient_injective_of_fullyFaithful' (c : PushforwardComparis
     (hff : (modulePushforward B S hS (D.baseChangeOfMap T)).FullyFaithful) :
     Function.Injective (D.pushforwardQuotient' c T) := by
   have := c.preservesEpimorphisms T
-  exact Functor.conjSubobject_injective (c.iso T) hff D.F
+  exact CategoryTheory.Functor.conjSubobject_injective (c.iso T) hff D.F
 
 end QuotPushforwardSituation
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

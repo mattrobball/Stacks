@@ -74,15 +74,17 @@ properness rather than through an every-étale-chart condition, which is why it 
 * [Stacks Project, Tag 050L](https://stacks.math.columbia.edu/tag/050L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 050L, part (1).** If `f : 𝒳 ⟶ 𝒴` is Deligne–Mumford and `𝒴` is Deligne–Mumford over
@@ -128,14 +130,14 @@ theorem isQuasiSeparatedOver_of_isQuasiSeparated (f : 𝒳 ⟶ 𝒴)
 
 section Absolute
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The 1-morphism of views over the terminal scheme assigned to `f` by the hom-bijection of
 Stacks 04X5. -/
 private noncomputable def viewHom (f : 𝒳 ⟶ 𝒴) :
     viewOverIntegers B S hS hZ 𝒳 ⟶ viewOverIntegers B S hS hZ 𝒴 :=
   Bicategory.InducedBicategory.mkHom
-    (Stack.algebraicStackConstructionHomEquiv B S (⊤_ Scheme.{u}) hS hZ
+    (Stack.algebraicStackConstructionHomEquiv B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳 𝒴 f).val
 
 /-- **Stacks 050L, part (5).** If `f : 𝒳 ⟶ 𝒴` is Deligne–Mumford and `𝒴` is Deligne–Mumford,
@@ -151,10 +153,10 @@ Stacks 04X5 assigns to `f`, which is Deligne–Mumford by
 theorem isAbsolutelyDM_of_isDM (f : 𝒳 ⟶ 𝒴) (hY : IsAbsolutelyDM B S hS hZ 𝒴)
     (hf : Stack.IsDM B S hS f) :
     IsAbsolutelyDM B S hS hZ 𝒳 :=
-  isDMOver_of_isDM B (⊤_ Scheme.{u}) hZ
+  isDMOver_of_isDM B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
     (viewHom B S hS hZ f)
     hY
-    ((Stack.isDM_changeBase_iff B S (⊤_ Scheme.{u}) hS hZ
+    ((Stack.isDM_changeBase_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) f).2 hf)
 
 /-- **Stacks 050L, part (6).** If `f : 𝒳 ⟶ 𝒴` is quasi-DM and `𝒴` is quasi-DM, then `𝒳` is
@@ -171,11 +173,11 @@ conclusion are passed across
 theorem isAbsolutelyQuasiDM_of_isQuasiDM (f : 𝒳 ⟶ 𝒴) (hY : IsAbsolutelyQuasiDM B S hS hZ 𝒴)
     (hf : IsQuasiDM B S hS f) :
     IsAbsolutelyQuasiDM B S hS hZ 𝒳 :=
-  isQuasiDMOver_of_isQuasiDM B (⊤_ Scheme.{u}) hZ
+  isQuasiDMOver_of_isQuasiDM B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
     (viewHom B S hS hZ f)
     hY
-    ((isQuasiDMWithRepresentableDiagonal_iff_isQuasiDM B (⊤_ Scheme.{u}) hZ _).1
-      ((isQuasiDM_changeBase_iff B S (⊤_ Scheme.{u}) hS hZ
+    ((isQuasiDMWithRepresentableDiagonal_iff_isQuasiDM B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _).1
+      ((isQuasiDM_changeBase_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) f).2
         ((isQuasiDMWithRepresentableDiagonal_iff_isQuasiDM B S hS f).2 hf)))
 
@@ -192,10 +194,10 @@ Stacks 04X5 assigns to `f`, which is separated by
 theorem isAbsolutelySeparated_of_isSeparated (f : 𝒳 ⟶ 𝒴)
     (hY : IsAbsolutelySeparated B S hS hZ 𝒴) (hf : IsSeparated B S hS f) :
     IsAbsolutelySeparated B S hS hZ 𝒳 :=
-  Stack.isSeparatedOver_of_isSeparated B (⊤_ Scheme.{u}) hZ
+  Stack.isSeparatedOver_of_isSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
     (viewHom B S hS hZ f)
     hY
-    (Stack.isProper_relativeDiagonal_changeBase B S (⊤_ Scheme.{u}) hS hZ
+    (Stack.isProper_relativeDiagonal_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳.val 𝒴.val f.hom hf)
 
 end Absolute
@@ -203,3 +205,4 @@ end Absolute
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

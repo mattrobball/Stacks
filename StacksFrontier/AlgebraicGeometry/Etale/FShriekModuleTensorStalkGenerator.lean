@@ -86,51 +86,51 @@ namespace AlgebraicGeometry.SmallEtale
 
 universe u v
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
   (f : X ⟶ Y) [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
 
-attribute [local instance] moduleSheafMonoidal
-attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
 
 /-- **A supported section, read as a section of `f_{p!}F` over the test object.** The colimit
 inclusion at the support, followed by the identification of the values of `f_{p!}` with the
 colimits of supported sections. -/
-public def modFiniteSupportGenerator (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (V : SmallEtale B Y.obj Y.property) (E : FiniteSupport B f V) :
-    (finiteSupportDiagram B f ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V).obj E ⟶
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportGenerator (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property) (E : Stacks.AlgebraicGeometry.SmallEtale.FiniteSupport B f V) :
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportDiagram B f ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V).obj E ⟶
       (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}).obj
-        (((modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F).obj (op V)) :=
-  colimit.ι (finiteSupportDiagram B f ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V)
+        (((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F).obj (op V)) :=
+  colimit.ι (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportDiagram B f ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V)
       E ≫
-    eqToHom ((finiteSupportPushforward.{u, max (u + 1) v} B f
+    eqToHom ((Stacks.AlgebraicGeometry.SmallEtale.finiteSupportPushforward.{u, max (u + 1) v} B f
         (fun _ => inferInstance)).property.obj_eq
-      ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V).symm
+      ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V).symm
 
 /-- **The projection map on a generator.** A section `a` supported on a support `Z` finite over
 the test object `V`, tensored with a section `t` of `G` over `V`, is the generator of the same
 support `Z` carrying `a ⊗ f^{-1}t`. -/
-public theorem modFiniteSupportTensorHom_generator
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (V : SmallEtale B Y.obj Y.property)
-    (t : G.obj.obj (op V)) (E : FiniteSupport B f V) :
-    modFiniteSupportGenerator B Λ f F V E ≫
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorHom_generator
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property)
+    (t : G.obj.obj (op V)) (E : Stacks.AlgebraicGeometry.SmallEtale.FiniteSupport B f V) :
+    Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportGenerator B Λ f F V E ≫
         (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}).map
-          (modFiniteSupportTensorHom B Λ f F G V t) =
-      AddCommGrpCat.ofHom (tensorSupportedSectionsHom B Λ F
-          ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
-          (baseChange B f V) (modPullbackUnitSection B Λ f G V t) E.val
-          (finiteSupport_isLocallyClosed B f V E)) ≫
-        modFiniteSupportGenerator B Λ f (F ⊗ ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G))
+          (Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportTensorHom B Λ f F G V t) =
+      AddCommGrpCat.ofHom (Stacks.AlgebraicGeometry.SmallEtale.tensorSupportedSectionsHom B Λ F
+          ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
+          (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t) E.val
+          (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E)) ≫
+        Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportGenerator B Λ f (F ⊗ ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G))
           V E := by
-  let h := (finiteSupportPushforward.{u, max (u + 1) v} B f
+  let h := (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportPushforward.{u, max (u + 1) v} B f
       (fun _ => inferInstance)).property.obj_eq
-    ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V
+    ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) V
   exact Stacks.comp_eq_comp_of_cancel _ (eqToHom h.symm) (eqToHom h) _
     (eqToHom
-        ((finiteSupportPushforward.{u, max (u + 1) v} B f (fun _ => inferInstance)).property.obj_eq
-      ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
-        (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) V).symm) _ _
-    (by rw [eqToHom_trans, eqToHom_refl]) (finiteSupportTensorSectionsHom_ι B Λ f F G V t E)
+        ((Stacks.AlgebraicGeometry.SmallEtale.finiteSupportPushforward.{u, max (u + 1) v} B f (fun _ => inferInstance)).property.obj_eq
+      ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
+        (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) V).symm) _ _
+    (by rw [eqToHom_trans, eqToHom_refl]) (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom_ι B Λ f F G V t E)
 
 /-- **The stalk of `f_{p!}F` decomposes over the geometric fibre, `Λ`-linearly.** The fibre of
 `f_{p!}F` at a geometric point `ȳ` of `Y`, formed on presheaves, is the direct sum of the stalks
@@ -138,18 +138,18 @@ of `F` over the points of the geometric fibre: the stalk of a presheaf is the st
 sheafification, that sheafification is `f_!F` by
 `AlgebraicGeometry.SmallEtale.fShriekModSheafifyIso`, and its stalk decomposes by
 `AlgebraicGeometry.SmallEtale.modShriekStalkIso`, the `Λ`-linear form of Stacks 0F5F. -/
-public def presheafFiberModFiniteSupportStalkIso
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ) (s : GeometricPoint Y.obj) :
-    (geometricPointSitePoint B Y.obj Y.property s).presheafFiber.obj
-        ((modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F) ≅
-      (moduleFiberStalks.{u, v, max (u + 1) v} B Λ f s).obj F := by
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.presheafFiberModFiniteSupportStalkIso
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ) (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj) :
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiber.obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F) ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, max (u + 1) v} B Λ f s).obj F := by
   letI : HasProducts.{u} (ModuleCat.{max (u + 1) v} Λ) := ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
-  exact (((geometricPointSitePoint B Y.obj Y.property s).presheafToSheafCompSheafFiberIso
+  exact (((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafToSheafCompSheafFiberIso
       (ModuleCat.{max (u + 1) v} Λ)).app
-      ((modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)).symm ≪≫
-    (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).mapIso
-      (fShriekModSheafifyIso.{u, v, max (u + 1) v} B Λ f F).symm ≪≫
-    (modShriekStalkIso.{u, v, max (u + 1) v} B Λ f s).app F
+      ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)).symm ≪≫
+    (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).mapIso
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekModSheafifyIso.{u, v, max (u + 1) v} B Λ f F).symm ≪≫
+    (Stacks.AlgebraicGeometry.SmallEtale.modShriekStalkIso.{u, v, max (u + 1) v} B Λ f s).app F
 
 /-- **The germ of a generator decomposes into the germs of the supported section.** The germ at
 a pointed étale neighbourhood `U` of `ȳ` of the generator `(Z, a)` of `f_{p!}F`, read through the
@@ -161,38 +161,38 @@ This is the germ formula the stalk computation of [Stacks, Tag 0GKF] needs on bo
 projection map. It is `AlgebraicGeometry.SmallEtale.finiteSupportStalkToFiberStalks_generator`
 together with Mathlib's germ formula for the commutation of a fibre with a functor preserving
 filtered colimits. -/
-public theorem modFiniteSupportGenerator_comp_presheafFiber
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ) (s : GeometricPoint Y.obj)
-    (U : (geometricPointFiber B Y.obj Y.property s).Elements) (E : FiniteSupport B f U.obj) :
-    modFiniteSupportGenerator B Λ f F U.obj E ≫
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportGenerator_comp_presheafFiber
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ) (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (U : (Stacks.AlgebraicGeometry.geometricPointFiber B Y.obj Y.property s).Elements) (E : Stacks.AlgebraicGeometry.SmallEtale.FiniteSupport B f U.obj) :
+    Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportGenerator B Λ f F U.obj E ≫
         (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}).map
-          ((geometricPointSitePoint B Y.obj Y.property s).toPresheafFiber U.obj U.val
-            ((modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)) ≫
-          (((geometricPointSitePoint B Y.obj Y.property s).presheafFiberCompIso
+          ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).toPresheafFiber U.obj U.val
+            ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)) ≫
+          (((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiberCompIso
               (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v})).app
-              ((modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)).inv ≫
-            finiteSupportStalkToFiberStalks.{u, max (u + 1) v} B f s
-              ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) (fun _ => inferInstance) =
-      fiberStalkHom.{u, max (u + 1) v} B f s
-        ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) U.obj U.val E := by
+              ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)).inv ≫
+            Stacks.AlgebraicGeometry.SmallEtale.finiteSupportStalkToFiberStalks.{u, max (u + 1) v} B f s
+              ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) (fun _ => inferInstance) =
+      Stacks.AlgebraicGeometry.SmallEtale.fiberStalkHom.{u, max (u + 1) v} B f s
+        ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) U.obj U.val E := by
   have hgerm :=
-    (geometricPointSitePoint B Y.obj Y.property s).toPresheafFiber_presheafFiberCompIso_hom_app
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).toPresheafFiber_presheafFiberCompIso_hom_app
       (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}) U.obj U.val
-      ((modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)
+      ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)
   have h1 : (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}).map
-        ((geometricPointSitePoint B Y.obj Y.property s).toPresheafFiber U.obj U.val
-          ((modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)) ≫
-      (((geometricPointSitePoint B Y.obj Y.property s).presheafFiberCompIso
+        ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).toPresheafFiber U.obj U.val
+          ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)) ≫
+      (((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiberCompIso
           (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v})).app
-          ((modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)).inv =
-      (geometricPointSitePoint B Y.obj Y.property s).toPresheafFiber U.obj U.val
-        ((finiteSupportPushforward.{u, max (u + 1) v} B f (fun _ => inferInstance)).val.obj
-          ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F)) :=
+          ((Stacks.AlgebraicGeometry.SmallEtale.modFiniteSupportPresheaf.{u, v, max (u + 1) v} B Λ f).obj F)).inv =
+      (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).toPresheafFiber U.obj U.val
+        ((Stacks.AlgebraicGeometry.SmallEtale.finiteSupportPushforward.{u, max (u + 1) v} B f (fun _ => inferInstance)).val.obj
+          ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F)) :=
     (Iso.comp_inv_eq _).2 hgerm.symm
   exact Stacks.comp_comp_of_eq _ _ _ _ _ h1
     ((Category.assoc _ _ _).trans
-      (finiteSupportStalkToFiberStalks_generator.{u, max (u + 1) v} B f s
-        ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) (fun _ => inferInstance) U E))
+      (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportStalkToFiberStalks_generator.{u, max (u + 1) v} B f s
+        ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) (fun _ => inferInstance) U E))
 
 end AlgebraicGeometry.SmallEtale
 

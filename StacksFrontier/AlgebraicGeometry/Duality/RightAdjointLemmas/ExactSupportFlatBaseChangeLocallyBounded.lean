@@ -58,9 +58,9 @@ attribute [local implicit_reducible] structureSheafRing
 `K ∈ D(𝒪_X)`, the canonical map `Lf^* R𝓗om(Ri_*𝒪_Z, K) ⟶ R𝓗om(Lf^*Ri_*𝒪_Z, Lf^*K)` is an
 isomorphism. -/
 theorem isIso_derivedPullbackSheafHomMap_pushforward_of_flat_of_isLocallyBoundedBelow
-    (f : X' ⟶ X) [AlgebraicGeometry.Flat f] (i : Z ⟶ X) [IsClosedImmersion i] [PseudoCoherent i]
+    (f : X' ⟶ X) [AlgebraicGeometry.Flat f] (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.PseudoCoherent i]
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
-    (hK : RingedSpace.IsLocallyBoundedBelow X.toRingedSpace K) :
+    (hK : AlgebraicGeometry.RingedSpace.IsLocallyBoundedBelow X.toRingedSpace K) :
     IsIso (Stacks.Cohomology.DerivedInternalHomPullback.derivedPullbackSheafHomMap
       f.toLRSHom.toShHom
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
@@ -69,13 +69,13 @@ theorem isIso_derivedPullbackSheafHomMap_pushforward_of_flat_of_isLocallyBounded
     f.toLRSHom.toShHom (fun x => Flat.stalkMap f x)
     ((RingedSpaceModuleAdjunction.modulePushforward
         (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion i).i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf)))
-    (Scheme.isPseudoCoherent_pushforward_derivedStructureSheaf i inferInstance) K hK
-  have hu : RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf) =
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf)))
+    (AlgebraicGeometry.Scheme.isPseudoCoherent_pushforward_derivedStructureSheaf i inferInstance) K hK
+  have hu : AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf) =
       unitObject Z.toSheafedSpace := rfl
   let e : (RingedSpaceModuleAdjunction.modulePushforward
         (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion i).i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf)) ≅
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf)) ≅
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         i.toLRSHom.toShHom).obj (unitObject Z.toSheafedSpace) :=
     eqToIso (congrArg (RingedSpaceModuleAdjunction.modulePushforward
@@ -90,9 +90,9 @@ closed immersion and whose bottom row `f` is flat, `Lg^* R ℰom(𝒪_Z, K) ⟶ 
 is an isomorphism for every locally bounded below `K`. -/
 theorem isIso_baseChangeSheafHomExactSupportMap_app_of_flat_of_isLocallyBoundedBelow
     (sq : IsPullback i' g f i) [IsClosedImmersion i] [AlgebraicGeometry.Flat f]
-    [PseudoCoherent i] (htor : AlgebraicGeometry.TorIndependent i f)
+    [AlgebraicGeometry.PseudoCoherent i] (htor : AlgebraicGeometry.TorIndependent i f)
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
-    (hK : RingedSpace.IsLocallyBoundedBelow X.toRingedSpace K) :
+    (hK : AlgebraicGeometry.RingedSpace.IsLocallyBoundedBelow X.toRingedSpace K) :
     IsIso ((baseChangeSheafHomExactSupportMap sq htor).app K) :=
   (isIso_baseChangeSheafHomExactSupportMap_app_iff_isIso_derivedPullbackSheafHomMap K sq htor).2
     (isIso_derivedPullbackSheafHomMap_pushforward_of_flat_of_isLocallyBoundedBelow f i K hK)

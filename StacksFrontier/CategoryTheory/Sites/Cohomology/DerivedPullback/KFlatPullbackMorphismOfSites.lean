@@ -119,13 +119,13 @@ namespace Stacks.Sheaves.DerivedPullback.KFlatPullbackMorphismOfSites
 section TargetPoint
 
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
-  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hu : f.u.IsMorphismOfSites.{u} Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hu : (CategoryTheory.Functor.IsMorphismOfSites.{u} f.u Y.J X.J))
 
 /-- **The composite point of the target topos.**  A point of the topos `Sh(C)` composed with
 the morphism of topoi `Sh(C) ⟶ Sh(C')` of Stacks 00XC attached to `f` is a point of the topos
 `Sh(C')`.  This is the point the source writes `q = f ∘ Φ`. -/
 def toposPoint (Φ : X.J.Point.{u}) : PointOfTopos.{u, u, u} Y.J :=
-  MorphismOfTopoi.comp (f.toToposHom hu) Φ.pointOfTopos
+  MorphismOfTopoi.comp (f.toToposHom hu) (CategoryTheory.GrothendieckTopology.Point.pointOfTopos Φ)
 
 /-- **The point `Ψ` of the target site.**  The point of the site `C'` underlying the composite
 point of the topos `Sh(C')`, by Stacks 00YA part (2). -/
@@ -153,7 +153,7 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hu : f.u.IsMorphismOfSites.{u} Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hu : (CategoryTheory.Functor.IsMorphismOfSites.{u} f.u Y.J X.J))
 
 /-- **Stacks 05V5 at the level of complexes, at the composite point.**  For a point `Φ` of the
 source site and a complex `K` of modules on the target, the stalk complex of the degreewise
@@ -209,7 +209,7 @@ the tagged, unconditional form is
 `Stacks.Sheaves.DerivedPullback.KFlatPullbackMorphismOfSites.kFlat_pullbackComplex`.  Unlike
 the existential form it refines, this hypothesis is not refutable: the point of the target site
 it speaks about is constructed from the morphism-of-sites hypothesis. -/
-theorem kFlat_pullbackComplex_of_morphismOfSites (hX : X.J.HasConservativeFamily.{u})
+theorem kFlat_pullbackComplex_of_morphismOfSites (hX : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} X.J))
     (h05V5 : StalkBaseChange f hu)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.IsKFlat Y.O K) :

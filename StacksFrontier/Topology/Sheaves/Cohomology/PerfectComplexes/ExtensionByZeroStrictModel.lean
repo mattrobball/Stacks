@@ -100,13 +100,13 @@ the restriction of that module to the slice over `V`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open ExtensionByZeroModules
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.SupportedComplexes (exactFunctorHomologyIso)
 open Stacks.Cohomology.ExtensionByZeroBaseChange (isZero_stalkObj_iff)
 open Stacks.Cohomology.ExtensionByZeroBaseChangeDerived (extensionRestrictionComplexCounit
@@ -197,7 +197,7 @@ variable {X : Scheme.{u}}
 /-- The extension by zero of a strictly perfect complex has finitely many nonzero terms. -/
 private theorem finite_not_isZero_jShriek {X : Scheme.{u}} (V : Opens X)
     (P : CochainComplex (SheafOfModules.{u} (resRing V (structureSheaf X.sheaf))) ℤ)
-    (hP : IsStrictlyPerfect (X := X.toRingedSpace.restrict V.isOpenEmbedding) P) :
+    (hP : StrictlyPerfect.IsStrictlyPerfect (X := X.toRingedSpace.restrict V.isOpenEmbedding) P) :
     {i : ℤ | ¬ IsZero ((((jShriek V (structureSheaf X.sheaf)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj P).X i)}.Finite :=
   hP.bounded.subset fun _ hi hz => hi (Functor.map_isZero (jShriek V (structureSheaf X.sheaf)) hz)
@@ -205,18 +205,18 @@ private theorem finite_not_isZero_jShriek {X : Scheme.{u}} (V : Opens X)
 /-- The unit of `j_! ⊣ j^*` is an isomorphism at every object. -/
 private theorem isIso_jShriekAdjunction_unit_app {X : Scheme.{u}} (V : Opens X)
     (A : SheafOfModules.{u} (resRing V (structureSheaf X.sheaf))) :
-    IsIso ((jShriekAdjunction V (structureSheaf X.sheaf)).unit.app A) :=
+    IsIso ((ExtensionByZeroModules.jShriekAdjunction V (structureSheaf X.sheaf)).unit.app A) :=
   have := isIso_jShriekAdjunction_unit V (structureSheaf X.sheaf)
   inferInstance
 
 /-- The data behind the main results: an open neighbourhood `V` of `x`, a strictly perfect
 complex `P` on the open subspace `V`, and an isomorphism in the derived category between the
 extension by zero of `P` and `F` placed in degree zero. -/
-theorem exists_strictlyPerfect_jShriek_model (x : X) (F : X.Modules) [F.IsCoherent]
-    (hX : IsRegular X) (hsupp : (SheafOfModules.supp F : Set X) ⊆ {x}) :
+theorem exists_strictlyPerfect_jShriek_model (x : X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hX : AlgebraicGeometry.IsRegular X) (hsupp : (SheafOfModules.supp F : Set X) ⊆ {x}) :
     ∃ (V : Opens X) (_ : x ∈ V)
       (P : CochainComplex (SheafOfModules.{u} (resRing V (structureSheaf X.sheaf))) ℤ),
-      IsStrictlyPerfect (X := X.toRingedSpace.restrict V.isOpenEmbedding) P ∧
+      StrictlyPerfect.IsStrictlyPerfect (X := X.toRingedSpace.restrict V.isOpenEmbedding) P ∧
         Nonempty (DerivedCategory.Q.obj
             (((jShriek V (structureSheaf X.sheaf)).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj P) ≅
@@ -260,13 +260,13 @@ theorem exists_strictlyPerfect_jShriek_model (x : X) (F : X.Modules) [F.IsCohere
 /-- **A bounded complex on the whole of `X` representing a module supported at `x`, strictly
 perfect near `x`.** Termwise condition in the form of [Stacks, Tag 08FL]: each term of `E`,
 restricted to the site over `V`, is a retract of a finite free module. -/
-theorem exists_boundedStrictModel_nearPoint (x : X) (F : X.Modules) [F.IsCoherent]
-    (hX : IsRegular X) (hsupp : (SheafOfModules.supp F : Set X) ⊆ {x}) :
+theorem exists_boundedStrictModel_nearPoint (x : X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hX : AlgebraicGeometry.IsRegular X) (hsupp : (SheafOfModules.supp F : Set X) ⊆ {x}) :
     ∃ (V : TopologicalSpace.Opens X) (_ : x ∈ V)
       (E : CochainComplex (Stacks.SheafOfModules.StructureSheafModules X.sheaf) ℤ),
       {i : ℤ | ¬ CategoryTheory.Limits.IsZero (E.X i)}.Finite ∧
       (∀ i : ℤ, ∃ r : ℕ, Nonempty (CategoryTheory.Retract ((E.X i).over V)
-        (_root_.SheafOfModules.free (R := (_root_.structureSheaf X.sheaf).over V)
+        (_root_.SheafOfModules.free (R := (Stacks.structureSheaf X.sheaf).over V)
           (ULift.{u} (Fin r))))) ∧
       Nonempty (DerivedCategory.Q.obj E ≅
         (DerivedCategory.singleFunctor X.Modules 0).obj F) := by
@@ -274,25 +274,25 @@ theorem exists_boundedStrictModel_nearPoint (x : X) (F : X.Modules) [F.IsCoheren
   refine ⟨V, hxV, ((jShriek V (structureSheaf X.sheaf)).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj P, finite_not_isZero_jShriek V P hP, fun i => ?_, hiso⟩
   · have := isIso_jShriekAdjunction_unit_app V (P.X i)
-    have h2 : _root_.IsDirectSummandOfFiniteFree
+    have h2 : IsDirectSummandOfFiniteFree
         (StrictlyPerfect.structureSheafOfRings
           (X.toRingedSpace.restrict V.isOpenEmbedding))
         ((jStar V (structureSheaf X.sheaf)).obj
           ((jShriek V (structureSheaf X.sheaf)).obj (P.X i))) :=
-      _root_.IsDirectSummandOfFiniteFree.of_iso
+      IsDirectSummandOfFiniteFree.of_iso
         (StrictlyPerfect.structureSheafOfRings (X.toRingedSpace.restrict V.isOpenEmbedding))
-        (asIso ((jShriekAdjunction V (structureSheaf X.sheaf)).unit.app (P.X i))).symm
+        (asIso ((ExtensionByZeroModules.jShriekAdjunction V (structureSheaf X.sheaf)).unit.app (P.X i))).symm
         (((AlgebraicGeometry.RingedSpace.PseudoCoherence.isStrictlyPerfect_iff
           (X.toRingedSpace.restrict V.isOpenEmbedding) P).1 hP).termDirectSummand i)
     have h3 := SheafOfModules.isDirectSummandOfFiniteFree_map
       (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictBackward X.toRingedSpace V)
       (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictBackwardUnitIso
         X.toRingedSpace V).symm _ h2
-    have h5 := _root_.IsDirectSummandOfFiniteFree.of_iso
+    have h5 := IsDirectSummandOfFiniteFree.of_iso
       ((StrictlyPerfect.structureSheafOfRings X.toRingedSpace).over V)
       (((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModulesCompBackwardIso
         X.toRingedSpace V).app ((jShriek V (structureSheaf X.sheaf)).obj (P.X i))).symm) h3
-    obtain ⟨r, j, q, hjq⟩ := (_root_.isDirectSummandOfFiniteFree_iff_free
+    obtain ⟨r, j, q, hjq⟩ := (isDirectSummandOfFiniteFree_iff_free
       ((StrictlyPerfect.structureSheafOfRings X.toRingedSpace).over V) _).1 h5
     exact ⟨r, ⟨⟨j, q, hjq⟩⟩⟩
 
@@ -300,7 +300,7 @@ theorem exists_boundedStrictModel_nearPoint (x : X) (F : X.Modules) [F.IsCoheren
 each term of `E` to the open subspace `V` is a direct summand of a finite free module, which is
 the termwise condition of `StrictlyPerfect.IsStrictlyPerfect`. -/
 theorem exists_boundedStrictModel_nearPoint_isDirectSummandOfFiniteFree (x : X) (F : X.Modules)
-    [F.IsCoherent] (hX : IsRegular X) (hsupp : (SheafOfModules.supp F : Set X) ⊆ {x}) :
+    [(Root.SheafOfModules.IsCoherent F)] (hX : AlgebraicGeometry.IsRegular X) (hsupp : (SheafOfModules.supp F : Set X) ⊆ {x}) :
     ∃ (V : TopologicalSpace.Opens X) (_ : x ∈ V)
       (E : CochainComplex (Stacks.SheafOfModules.StructureSheafModules X.sheaf) ℤ),
       {i : ℤ | ¬ CategoryTheory.Limits.IsZero (E.X i)}.Finite ∧
@@ -315,7 +315,7 @@ theorem exists_boundedStrictModel_nearPoint_isDirectSummandOfFiniteFree (x : X) 
     (ComplexShape.up ℤ)).obj P, finite_not_isZero_jShriek V P hP, fun i => ?_, hiso⟩
   · have := isIso_jShriekAdjunction_unit_app V (P.X i)
     exact StrictlyPerfect.isDirectSummandOfFiniteFree_of_iso
-      (asIso ((jShriekAdjunction V (structureSheaf X.sheaf)).unit.app (P.X i))).symm
+      (asIso ((ExtensionByZeroModules.jShriekAdjunction V (structureSheaf X.sheaf)).unit.app (P.X i))).symm
       (hP.directSummand i)
 
 end Stacks.Cohomology.ExtensionByZeroStrictModel

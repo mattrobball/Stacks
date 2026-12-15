@@ -77,7 +77,7 @@ universe u
 
 namespace Stacks.Hilbert
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS)
 
 /-- The morphism `f : X ⟶ S` of a big fppf site read as an object of the slice category of all
@@ -86,14 +86,14 @@ abbrev ambientOverBase : Over S := Over.mk (B.inclusion.map f)
 
 /-- The base change `X ×_S T` used by the Picard presheaf is the ambient scheme of the Hilbert
 families over the test scheme `T`: both are the fibre product of `X ⟶ S` with `T ⟶ S`. -/
-theorem baseChange_eq_pullback_ambientOverBase (T : BigFppfOver B S hS) :
+theorem baseChange_eq_pullback_ambientOverBase (T : AlgebraicGeometry.BigFppfOver B S hS) :
     ((Over.pullback ((Over.post B.inclusion).obj T).hom).obj (ambientOverBase B hX hS f)).left =
       Stacks.PicardFunctor.baseChange B hX hS f T :=
   rfl
 
 /-- The comparison morphism `X_T ⟶ X_U` of the Hilbert functor and the one of the Picard
 presheaf are the same morphism of schemes. -/
-theorem familyBaseChangeMap_ambientOverBase {T U : BigFppfOver B S hS} (g : T ⟶ U) :
+theorem familyBaseChangeMap_ambientOverBase {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : T ⟶ U) :
     familyBaseChangeMap (ambientOverBase B hX hS f) ((Over.post B.inclusion).map g) =
       Stacks.PicardFunctor.baseChangeMap B hX hS f g :=
   rfl
@@ -102,7 +102,7 @@ theorem familyBaseChangeMap_ambientOverBase {T U : BigFppfOver B S hS} (g : T �
 site, with its values lifted to the universe of the Picard presheaf. Its value at `T` is the set
 of degree-`d` Hilbert families in `X` over `T`, and its action on a morphism of test schemes is
 base change of families. -/
-abbrev hilbertFunctorOnBigFppfSite (d : ℕ) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1) :=
+abbrev hilbertFunctorOnBigFppfSite (d : ℕ) : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1) :=
   (Over.post B.inclusion).op ⋙ hilbertFunctorOfRank (ambientOverBase B hX hS f) d ⋙
     uliftFunctor.{u + 1, u}
 
@@ -122,7 +122,7 @@ def abelTransformation :
     (abelClass_baseChange ((Over.post B.inclusion).map g.unop) Z.down).symm
 
 /-- The Abel morphism sends a degree-`d` Hilbert family to the class of its invertible sheaf. -/
-theorem abelTransformation_app_apply (T : (BigFppfOver B S hS)ᵒᵖ)
+theorem abelTransformation_app_apply (T : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ)
     (Z : (hilbertFunctorOnBigFppfSite B hX hS f d).obj T) :
     (abelTransformation B hX hS f d).app T Z = abelClass Z.down :=
   rfl

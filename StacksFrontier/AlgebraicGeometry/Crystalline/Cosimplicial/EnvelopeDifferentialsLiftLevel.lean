@@ -98,6 +98,7 @@ nothing here mentions the crystalline site.
 * [Stacks Project, Lemma 60.21.1, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -393,3 +394,4 @@ public theorem completedDifferentialsLevelMap_eq_tensorPowerDifferentialsToCompl
 end Crystalline
 
 end
+end Stacks

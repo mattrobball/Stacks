@@ -53,9 +53,9 @@ def abelianPushforwardIsoSheafPushforwardContinuous
     (f : MorphismOfTopoi (Sheaf JB (Type w)) (Sheaf JA (Type w)))
     (α : f.pushforward ≅ v.sheafPushforwardContinuous (Type w) JA JB) :
     abelianPushforward JB f ≅ v.sheafPushforwardContinuous AddCommGrpCat.{w} JA JB :=
-  Functor.isoWhiskerLeft (Sites.AbelianSheaf.internalSheaf JB)
+  Functor.isoWhiskerLeft (CategoryTheory.Sites.AbelianSheaf.internalSheaf JB)
       (Functor.isoWhiskerRight (Functor.mapCommGrpNatIso α)
-        (Sites.AbelianSheaf.externalSheaf JA)) ≪≫
+        (CategoryTheory.Sites.AbelianSheaf.externalSheaf JA)) ≪≫
     Stacks.Sites.AbelianPullback.abelianSheafPushforwardIso v JA JB
 
 section ULift
@@ -72,15 +72,15 @@ abelian direct image read as restriction of abelian sheaves along `v`. -/
 def abelianInverseImageAdjRestriction (f : MorphismOfTopoi (Sheaf JB (Type w)) (Sheaf JA (Type w)))
     [(v.sheafPushforwardContinuous (Type w) JA JB).IsRightAdjoint]
     (α : f.pushforward ≅ v.sheafPushforwardContinuous (Type w) JA JB) :
-    Sites.abelianInverseImage f ⊣ v.sheafPushforwardContinuous AddCommGrpCat.{w} JA JB :=
+    CategoryTheory.Sites.abelianInverseImage f ⊣ v.sheafPushforwardContinuous AddCommGrpCat.{w} JA JB :=
   (abelianInverseImageAdjPushforward JB f).ofNatIsoRight
     (abelianPushforwardIsoSheafPushforwardContinuous v JA JB f α)
 
 /-- **The comparison of the two abelian inverse images with the universe lift**: the mate of the
 commutation of restriction along `v` with the lift. -/
 def abelianInverseImageULiftHom :
-    uliftSheafFunctor.{s, t} JA ⋙ Sites.abelianInverseImage f' ⟶
-      Sites.abelianInverseImage f ⋙ uliftSheafFunctor.{s, t} JB :=
+    uliftSheafFunctor.{s, t} JA ⋙ CategoryTheory.Sites.abelianInverseImage f' ⟶
+      CategoryTheory.Sites.abelianInverseImage f ⋙ uliftSheafFunctor.{s, t} JB :=
   ((mateEquiv (abelianInverseImageAdjRestriction v JA JB f α)
     (abelianInverseImageAdjRestriction v JA JB f' α')).symm
       (TwoSquare.mk _ _ _ _ (sheafPushforwardContinuousULiftIso JA JB v).hom))
@@ -88,13 +88,13 @@ def abelianInverseImageULiftHom :
 /-- The component of the comparison, as the mate formula computes it. -/
 theorem abelianInverseImageULiftHom_app (F : Sheaf JA AddCommGrpCat.{t}) :
     (abelianInverseImageULiftHom v JA JB f f' α α').app F =
-      (Sites.abelianInverseImage f').map ((uliftSheafFunctor.{s, t} JA).map
+      (CategoryTheory.Sites.abelianInverseImage f').map ((uliftSheafFunctor.{s, t} JA).map
           ((abelianInverseImageAdjRestriction v JA JB f α).unit.app F)) ≫
-        (Sites.abelianInverseImage f').map
+        (CategoryTheory.Sites.abelianInverseImage f').map
           ((sheafPushforwardContinuousULiftIso JA JB v).hom.app
-            ((Sites.abelianInverseImage f).obj F)) ≫
+            ((CategoryTheory.Sites.abelianInverseImage f).obj F)) ≫
         (abelianInverseImageAdjRestriction v JA JB f' α').counit.app
-          ((uliftSheafFunctor.{s, t} JB).obj ((Sites.abelianInverseImage f).obj F)) := by
+          ((uliftSheafFunctor.{s, t} JB).obj ((CategoryTheory.Sites.abelianInverseImage f).obj F)) := by
   simp [abelianInverseImageULiftHom, mateEquiv]
 
 /-- The counit of the abelian adjunction is, on underlying sheaves of sets, the counit of the
@@ -145,7 +145,7 @@ theorem isIso_abelianInverseImageAdjRestriction_counit_app
     (hM : f'.inverseImage.essImage ((sheafCompose JB (forget AddCommGrpCat.{w})).obj M)) :
     IsIso ((abelianInverseImageAdjRestriction v JA JB f' α').counit.app M) := by
   have h : (abelianInverseImageAdjRestriction v JA JB f' α').counit.app M =
-      (Sites.abelianInverseImage f').map
+      (CategoryTheory.Sites.abelianInverseImage f').map
           ((abelianPushforwardIsoSheafPushforwardContinuous v JA JB f' α').inv.app M) ≫
         (abelianInverseImageAdjPushforward JB f').counit.app M := by
     rw [← Adjunction.homEquiv_symm_id, abelianInverseImageAdjRestriction,
@@ -177,14 +177,14 @@ def abelianInverseImageULiftIso (hunit : IsIso f.adj.unit) [f'.inverseImage.Full
     [f'.inverseImage.Faithful]
     (hess : ∀ F : Sheaf JA (Type t), f'.inverseImage.essImage
       ((sheafCompose JB uliftFunctor.{s, t}).obj (f.inverseImage.obj F))) :
-    uliftSheafFunctor.{s, t} JA ⋙ Sites.abelianInverseImage f' ≅
-      Sites.abelianInverseImage f ⋙ uliftSheafFunctor.{s, t} JB :=
+    uliftSheafFunctor.{s, t} JA ⋙ CategoryTheory.Sites.abelianInverseImage f' ≅
+      CategoryTheory.Sites.abelianInverseImage f ⋙ uliftSheafFunctor.{s, t} JB :=
   have : ∀ F, IsIso ((abelianInverseImageULiftHom v JA JB f f' α α').app F) := fun F => by
     rw [abelianInverseImageULiftHom_app]
     have := isIso_abelianInverseImageAdjRestriction_unit_app v JA JB f α hunit F
     have := isIso_abelianInverseImageAdjRestriction_counit_app v JA JB f' α' _
       (f'.inverseImage.essImage.prop_of_iso
-        (forgetULiftIso.{s, t} JB ((Sites.abelianInverseImage f).obj F)).symm
+        (forgetULiftIso.{s, t} JB ((CategoryTheory.Sites.abelianInverseImage f).obj F)).symm
         (hess ((sheafCompose JA (forget AddCommGrpCat.{t})).obj F)))
     infer_instance
   have := NatIso.isIso_of_isIso_app (abelianInverseImageULiftHom v JA JB f f' α α')
@@ -222,11 +222,11 @@ def rightDerivedCompIsoOfULift
       𝒜).preimageIso (X := h ⋙ ΓB.rightDerived n) (Y := ΓA.rightDerived n)
     (Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft h
-        (Functor.rightDerivedIsoOfSquare LB ΓB ΓB' AddCommGrpCat.uliftFunctor.{s, t} sqB n) ≪≫
+        (CategoryTheory.Functor.rightDerivedIsoOfSquare LB ΓB ΓB' AddCommGrpCat.uliftFunctor.{s, t} sqB n) ≪≫
       (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight σ.symm _ ≪≫ Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft LA e' ≪≫
-      (Functor.rightDerivedIsoOfSquare LA ΓA ΓA' AddCommGrpCat.uliftFunctor.{s, t} sqA n).symm))
+      (CategoryTheory.Functor.rightDerivedIsoOfSquare LA ΓA ΓA' AddCommGrpCat.uliftFunctor.{s, t} sqA n).symm))
 
 end CohomologyTransfer
 

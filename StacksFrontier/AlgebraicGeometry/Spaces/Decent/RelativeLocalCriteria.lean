@@ -83,15 +83,17 @@ base change of `f` along `g : h_Z ⟶ Y` is `pullback.fst g f`.
 * [Stacks Project, Tag 0ABT](https://stacks.math.columbia.edu/tag/0ABT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -99,7 +101,7 @@ local instance hasPullbacks_presheaf_relativeLocalCriteria :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_relativeLocalCriteria
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_relativeLocalCriteria B S hS).has_limit _
@@ -108,7 +110,7 @@ local instance (priority := high) hasPullback_presheaf_relativeLocalCriteria
 
 /-- An open subscheme of the scheme underlying an object `T` of the big fppf category over
 `S`, presented as an open immersion `j` of schemes, regarded as an object of that category. -/
-noncomputable def openSubobject (T : BigFppfOver B S hS) {A : Scheme.{u}}
+noncomputable def openSubobject (T : BigFppfOver B S hS) {A : AlgebraicGeometry.Scheme.{u}}
     (j : A ⟶ (BigFppfOver.toScheme B S hS).obj T)
     (hj : AlgebraicGeometry.IsOpenImmersion j) : BigFppfOver B S hS :=
   Over.mk (B.inclusion.preimage
@@ -118,7 +120,7 @@ noncomputable def openSubobject (T : BigFppfOver B S hS) {A : Scheme.{u}}
 
 /-- The inclusion of `AlgebraicGeometry.Space.openSubobject` into the ambient object of the
 site. -/
-noncomputable def openSubobjectHom (T : BigFppfOver B S hS) {A : Scheme.{u}}
+noncomputable def openSubobjectHom (T : BigFppfOver B S hS) {A : AlgebraicGeometry.Scheme.{u}}
     (j : A ⟶ (BigFppfOver.toScheme B S hS).obj T)
     (hj : AlgebraicGeometry.IsOpenImmersion j) : openSubobject B S hS T j hj ⟶ T :=
   Over.homMk (B.inclusion.preimage
@@ -128,14 +130,14 @@ noncomputable def openSubobjectHom (T : BigFppfOver B S hS) {A : Scheme.{u}}
 
 /-- The scheme underlying `AlgebraicGeometry.Space.openSubobject` is the given open
 subscheme. -/
-theorem toScheme_obj_openSubobject (T : BigFppfOver B S hS) {A : Scheme.{u}}
+theorem toScheme_obj_openSubobject (T : BigFppfOver B S hS) {A : AlgebraicGeometry.Scheme.{u}}
     (j : A ⟶ (BigFppfOver.toScheme B S hS).obj T)
     (hj : AlgebraicGeometry.IsOpenImmersion j) :
     (BigFppfOver.toScheme B S hS).obj (openSubobject B S hS T j hj) = A := rfl
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.openSubobjectHom` is the
 given open immersion. -/
-theorem toScheme_map_openSubobjectHom (T : BigFppfOver B S hS) {A : Scheme.{u}}
+theorem toScheme_map_openSubobjectHom (T : BigFppfOver B S hS) {A : AlgebraicGeometry.Scheme.{u}}
     (j : A ⟶ (BigFppfOver.toScheme B S hS).obj T)
     (hj : AlgebraicGeometry.IsOpenImmersion j) :
     (BigFppfOver.toScheme B S hS).map (openSubobjectHom B S hS T j hj) = j :=
@@ -153,7 +155,7 @@ theorem isOpenImmersion_yoneda_map {A D : BigFppfOver B S hS} (j : A ⟶ D)
 
 /-- The inclusion of an open subscheme of the scheme of a site object is an open immersion of
 algebraic spaces. -/
-theorem isOpenImmersion_yoneda_map_openSubobjectHom (T : BigFppfOver B S hS) {A : Scheme.{u}}
+theorem isOpenImmersion_yoneda_map_openSubobjectHom (T : BigFppfOver B S hS) {A : AlgebraicGeometry.Scheme.{u}}
     (j : A ⟶ (BigFppfOver.toScheme B S hS).obj T)
     (hj : AlgebraicGeometry.IsOpenImmersion j) :
     IsOpenImmersion B S hS (yoneda.map (openSubobjectHom B S hS T j hj)) :=
@@ -163,7 +165,7 @@ theorem isOpenImmersion_yoneda_map_openSubobjectHom (T : BigFppfOver B S hS) {A 
 /-- A family of open immersions covering the scheme of a site object covers the points of the
 presheaf it represents. -/
 theorem exists_pointsMap_openSubobjectHom_eq (T : BigFppfOver B S hS) {I : Type u}
-    {A : I → Scheme.{u}} (j : ∀ i, A i ⟶ (BigFppfOver.toScheme B S hS).obj T)
+    {A : I → AlgebraicGeometry.Scheme.{u}} (j : ∀ i, A i ⟶ (BigFppfOver.toScheme B S hS).obj T)
     (hj : ∀ i, AlgebraicGeometry.IsOpenImmersion (j i))
     (hcover : ∀ x : (BigFppfOver.toScheme B S hS).obj T, ∃ i, x ∈ Set.range (j i))
     (z : points B S hS (yoneda.obj T)) :
@@ -182,22 +184,22 @@ theorem exists_pointsMap_openSubobjectHom_eq (T : BigFppfOver B S hS) {I : Type 
 affine object restricts to an open subscheme of its source which is quasi-compact and still
 surjects onto that object. -/
 theorem exists_quasiCompact_isEtale_isSurjective_openSubobject {V T : BigFppfOver B S hS}
-    (p : V ⟶ T) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hp : Etale ((BigFppfOver.toScheme B S hS).map p))
-    (hs : Surjective ((BigFppfOver.toScheme B S hS).map p)) :
+    (p : V ⟶ T) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hp : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p))
+    (hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p)) :
     ∃ (W : BigFppfOver B S hS) (j : W ⟶ V),
       IsQuasiCompact B S hS (yoneda.map (j ≫ p)) ∧
       IsEtale B S hS (yoneda.map (j ≫ p)) ∧
       IsSurjective B S hS (yoneda.map (j ≫ p)) := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map p) := hp
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map p) := hs
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := hp
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) := hs
   obtain ⟨U, hUcompact, hUimage⟩ :
       ∃ U : ((BigFppfOver.toScheme B S hS).obj V).Opens, IsCompact U.carrier ∧
         ⇑((BigFppfOver.toScheme B S hS).map p) '' (U : Set _) = Set.univ :=
     ((BigFppfOver.toScheme B S hS).map p).isOpenMap.exists_opens_image_eq_of_prespectralSpace
       ((BigFppfOver.toScheme B S hS).map p).continuous
-      (by rw [Set.range_eq_univ.2 (Surjective.surj
+      (by rw [Set.range_eq_univ.2 (AlgebraicGeometry.Surjective.surj
         (f := (BigFppfOver.toScheme B S hS).map p))])
       isOpen_univ isCompact_univ
   have hU₀ : AlgebraicGeometry.IsOpenImmersion U.ι := inferInstance
@@ -208,20 +210,20 @@ theorem exists_quasiCompact_isEtale_isSurjective_openSubobject {V T : BigFppfOve
   have _ : CompactSpace
       ((BigFppfOver.toScheme B S hS).obj (openSubobject B S hS V U.ι hU₀)) :=
     isCompact_iff_compactSpace.1 hUcompact
-  have hsurj : Surjective
+  have hsurj : AlgebraicGeometry.Surjective
       ((BigFppfOver.toScheme B S hS).map (openSubobjectHom B S hS V U.ι hU₀ ≫ p)) := by
     refine ⟨?_⟩
     rw [← Set.range_eq_univ, hcomp]
     change Set.range ((BigFppfOver.toScheme B S hS).map p ∘ U.ι) = Set.univ
-    rw [Set.range_comp, Scheme.Opens.range_ι]
+    rw [Set.range_comp, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hUimage
   have hqcm : AlgebraicGeometry.QuasiCompact
       ((BigFppfOver.toScheme B S hS).map (openSubobjectHom B S hS V U.ι hU₀ ≫ p)) :=
     inferInstance
-  have hetm : Etale
+  have hetm : AlgebraicGeometry.Etale
       ((BigFppfOver.toScheme B S hS).map (openSubobjectHom B S hS V U.ι hU₀ ≫ p)) := by
     rw [hcomp]
-    exact (inferInstance : Etale (U.ι ≫ (BigFppfOver.toScheme B S hS).map p))
+    exact (inferInstance : AlgebraicGeometry.Etale (U.ι ≫ (BigFppfOver.toScheme B S hS).map p))
   refine ⟨openSubobject B S hS V U.ι hU₀, openSubobjectHom B S hS V U.ι hU₀, ?_, ?_, ?_⟩
   · refine isQuasiCompact_of_presheaf_quasiCompact B S hS ?_
     have := inverseImage_isStableUnderBaseChange B S hS
@@ -263,7 +265,7 @@ The relative conditions `AlgebraicGeometry.Space.HasPropertyBeta`,
 `AlgebraicGeometry.Space.IsVeryReasonableSpace` respectively. -/
 abbrev RelativeProperty (P : ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) → Prop)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
-  ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y), P (pullback g f)
+  ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y), P (Limits.pullback g f)
 
 variable {B S hS}
 variable {P : ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) → Prop}
@@ -274,7 +276,7 @@ private theorem isOpenImmersion_snd_of_isPullback {W A C D : (BigFppfOver B S hS
     (hf : IsOpenImmersion B S hS f) : IsOpenImmersion B S hS snd :=
   (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback h hf
 
 namespace ZariskiLocalProperty
@@ -295,7 +297,7 @@ private theorem iff_pullback_pullback_fst {T Z : (BigFppfOver B S hS)ᵒᵖ ⥤ 
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hT : IsAlgebraicSpace B S hS T) (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y)
     (g : T ⟶ Y) (a : Z ⟶ T) (b : Z ⟶ Y) (hab : a ≫ g = b) :
-    P (pullback b f) ↔ P (pullback a (pullback.fst g f)) := by
+    P (Limits.pullback b f) ↔ P (Limits.pullback a (pullback.fst g f)) := by
   subst hab
   exact ⟨hP.of_iso (isAlgebraicSpace_pullback B S hS _ f hZ hX hY)
       (pullbackRightPullbackFstIso g f a).symm,
@@ -352,8 +354,8 @@ theorem of_pullback_isOpenImmersion_family (hX : IsAlgebraicSpace B S hS X)
     (hZ : ∀ i, IsAlgebraicSpace B S hS (Z i)) (m : ∀ i, Z i ⟶ Y)
     (hm : ∀ i, IsOpenImmersion B S hS (m i))
     (hcover : ∀ y : points B S hS Y, ∃ i w, pointsMap B S hS (Z i) (m i) w = y)
-    (h : ∀ i, P (pullback (m i) f)) : P X := by
-  refine hP.of_isOpenImmersion_family hX (fun i => pullback (m i) f)
+    (h : ∀ i, P (Limits.pullback (m i) f)) : P X := by
+  refine hP.of_isOpenImmersion_family hX (fun i => Limits.pullback (m i) f)
     (fun i => isAlgebraicSpace_pullback B S hS (m i) f (hZ i) hX hY)
     (fun i => pullback.snd (m i) f)
     (fun i => isOpenImmersion_snd_of_isPullback (IsPullback.of_hasPullback (m i) f) (hm i)) ?_ h
@@ -371,7 +373,7 @@ along a morphism from an arbitrary object of the site. -/
 theorem of_affine_tests (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y)
     (h : ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) → P (pullback g f)) :
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) → P (Limits.pullback g f)) :
     RelativeProperty B S hS P f := by
   intro T g
   have hT := isAlgebraicSpace_yoneda B S hS T
@@ -391,9 +393,9 @@ theorem of_affine_tests (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace 
         (((BigFppfOver.toScheme B S hS).obj T).affineOpenCover.openCover.covers x).imp
           fun _ hy => hy⟩)
     fun i => ?_
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj (openSubobject B S hS T
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openSubobject B S hS T
       (((BigFppfOver.toScheme B S hS).obj T).affineOpenCover.openCover.f i) (hopen i))) :=
-    Scheme.isAffine_affineOpenCover _
+    AlgebraicGeometry.Scheme.isAffine_affineOpenCover _
       ((BigFppfOver.toScheme B S hS).obj T).affineOpenCover i
   exact (hP.iff_pullback_pullback_fst hX hY hT (isAlgebraicSpace_yoneda B S hS _) f g _ _
     rfl).1 (h _ (yoneda.map (openSubobjectHom B S hS T _ (hopen i)) ≫ g) haff)
@@ -441,10 +443,10 @@ theorem tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (
     List.TFAE
       [RelativeProperty B S hS P f,
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
             RelativeProperty B S hS P (pullback.fst g f),
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) → P (pullback g f),
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) → P (Limits.pullback g f),
         ∃ (I : Type u) (Yᵢ : I → Subfunctor Y), IsZariskiCover B S hS I Yᵢ ∧
           ∀ i, RelativeProperty B S hS P (pullback.fst (Yᵢ i).ι f)] := by
   tfae_have 1 → 2 := fun h T g _ => hP.relativeProperty_pullback_fst hX hY f g h
@@ -488,7 +490,7 @@ theorem of_etale_cover
   have hK := isAlgebraicSpace_pullback B S hS k f hT hX hY
   have hL := isAlgebraicSpace_pullback B S hS (yoneda.map (j ≫ hgE.rep.snd k))
     (pullback.fst k f) hW hK hT
-  have hLprop : P (pullback (yoneda.map (j ≫ hgE.rep.snd k)) (pullback.fst k f)) := by
+  have hLprop : P (Limits.pullback (yoneda.map (j ≫ hgE.rep.snd k)) (pullback.fst k f)) := by
     exact (hP.iff_pullback_pullback_fst hX hY hT hW f k _ _ ha.symm).1
       ((hP.iff_pullback_pullback_fst hX hY hV hW f g _ _ rfl).2
         (h W (yoneda.map j ≫ hgE.rep.fst k)))
@@ -496,7 +498,7 @@ theorem of_etale_cover
     (ObjectProperty.homMk (yoneda.map (j ≫ hgE.rep.snd k)) :
       (⟨yoneda.obj W, hW⟩ : AlgebraicSpaces B S hS) ⟶ ⟨yoneda.obj T, hT⟩)
     (ObjectProperty.homMk (pullback.fst k f) :
-      (⟨pullback k f, hK⟩ : AlgebraicSpaces B S hS) ⟶ ⟨yoneda.obj T, hT⟩)
+      (⟨Limits.pullback k f, hK⟩ : AlgebraicSpaces B S hS) ⟶ ⟨yoneda.obj T, hT⟩)
   refine hdescent hL hK
     (pullback.snd (yoneda.map (j ≫ hgE.rep.snd k)) (pullback.fst k f)) ?_ ?_ ?_ hLprop
   · exact isQuasiCompact_of_isPullback B S hS
@@ -517,10 +519,10 @@ theorem tfae_etale
     List.TFAE
       [RelativeProperty B S hS P f,
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
             RelativeProperty B S hS P (pullback.fst g f),
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) → P (pullback g f),
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) → P (Limits.pullback g f),
         ∃ (I : Type u) (Yᵢ : I → Subfunctor Y), IsZariskiCover B S hS I Yᵢ ∧
           ∀ i, RelativeProperty B S hS P (pullback.fst (Yᵢ i).ι f),
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y), IsSurjective B S hS g ∧
@@ -604,11 +606,11 @@ theorem hasPropertyBeta_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicS
     List.TFAE
       [HasPropertyBeta B S hS f,
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
             HasPropertyBeta B S hS (pullback.fst g f),
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-            HasFiniteRelationFibersAtEveryPoint B S hS (pullback g f),
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+            HasFiniteRelationFibersAtEveryPoint B S hS (Limits.pullback g f),
         ∃ (I : Type u) (Yᵢ : I → Subfunctor Y), IsZariskiCover B S hS I Yᵢ ∧
           ∀ i, HasPropertyBeta B S hS (pullback.fst (Yᵢ i).ι f),
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y), IsSurjective B S hS g ∧
@@ -631,11 +633,11 @@ theorem isVeryReasonable_tfae (hX : IsAlgebraicSpace B S hS X)
     List.TFAE
       [IsVeryReasonable B S hS f,
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
             IsVeryReasonable B S hS (pullback.fst g f),
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-            IsVeryReasonableSpace B S hS (pullback g f),
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+            IsVeryReasonableSpace B S hS (Limits.pullback g f),
         ∃ (I : Type u) (Yᵢ : I → Subfunctor Y), IsZariskiCover B S hS I Yᵢ ∧
           ∀ i, IsVeryReasonable B S hS (pullback.fst (Yᵢ i).ι f)] :=
   (zariskiLocalProperty_isVeryReasonableSpace B S hS).tfae hX hY f
@@ -653,11 +655,11 @@ theorem isDecent_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B 
     List.TFAE
       [IsDecent B S hS f,
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
             IsDecent B S hS (pullback.fst g f),
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-            IsDecentSpace B S hS (pullback g f),
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+            IsDecentSpace B S hS (Limits.pullback g f),
         ∃ (I : Type u) (Yᵢ : I → Subfunctor Y), IsZariskiCover B S hS I Yᵢ ∧
           ∀ i, IsDecent B S hS (pullback.fst (Yᵢ i).ι f)] :=
   (zariskiLocalProperty_isDecentSpace B S hS).tfae hX hY f
@@ -672,11 +674,11 @@ theorem isDecent_tfae_etale (hX : IsAlgebraicSpace B S hS X)
     List.TFAE
       [IsDecent B S hS f,
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
             IsDecent B S hS (pullback.fst g f),
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-            IsDecentSpace B S hS (pullback g f),
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+            IsDecentSpace B S hS (Limits.pullback g f),
         ∃ (I : Type u) (Yᵢ : I → Subfunctor Y), IsZariskiCover B S hS I Yᵢ ∧
           ∀ i, IsDecent B S hS (pullback.fst (Yᵢ i).ι f),
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y), IsSurjective B S hS g ∧
@@ -701,11 +703,11 @@ theorem isReasonable_tfae (hX : IsAlgebraicSpace B S hS X)
     List.TFAE
       [IsReasonable B S hS f,
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
             IsReasonable B S hS (pullback.fst g f),
         ∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-            IsReasonableSpace B S hS (pullback g f),
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+            IsReasonableSpace B S hS (Limits.pullback g f),
         ∃ (I : Type u) (Yᵢ : I → Subfunctor Y), IsZariskiCover B S hS I Yᵢ ∧
           ∀ i, IsReasonable B S hS (pullback.fst (Yᵢ i).ι f),
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y), IsSurjective B S hS g ∧
@@ -749,3 +751,4 @@ add_to_stacks 03L4 "Remark 68.17.10, which states no proposition of its own: its
   AlgebraicGeometry.Space.isReasonable_tfae
 
 end
+end Stacks

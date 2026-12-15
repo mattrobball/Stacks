@@ -211,7 +211,7 @@ variable (X) in
 precomposing the cohomology δ-functor on `Mod(𝒪_X)` with the exact inclusion of the
 quasi-coherent modules. -/
 def cohomologyDeltaFunctor :
-    DeltaFunctor (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory
+    CategoryTheory.DeltaFunctor (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory
       AddCommGrpCat.{u} :=
   (Stacks.Cohomology.ModuleDelta.cohomologyDeltaFunctor X.ringCatSheaf ⊤).precomp
     (ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf))
@@ -236,12 +236,12 @@ theorem cohomologyDeltaFunctor_isUniversal [CompactSpace X]
     [IsAffineHom (pullback.diagonal (terminal.from X))] :
     (cohomologyDeltaFunctor X).IsUniversal :=
   have : (cohomologyDeltaFunctor X).Effaceable :=
-    DeltaFunctor.Effaceable.precomp _ _ fun F ↦ by
+    CategoryTheory.DeltaFunctor.Effaceable.precomp _ _ fun F ↦ by
       obtain ⟨G, φ, hφ, hzero⟩ := exists_mono_isZero_hfunctor X F
       exact ⟨G, φ,
         (ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf)).mono_of_mono_map hφ,
         fun n ↦ hzero (n + 1) n.succ_pos⟩
-  DeltaFunctor.isUniversal_of_effaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_effaceable _
 
 end Stacks.Cohomology.QcohDelta
 

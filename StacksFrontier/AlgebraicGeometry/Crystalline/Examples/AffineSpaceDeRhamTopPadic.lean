@@ -35,6 +35,7 @@ for every `t` and generates a copy of `𝐙_p`, but it does not generate a copy 
 * [Stacks Project, Tag 07LK](https://stacks.math.columbia.edu/tag/07LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Crystalline
@@ -170,3 +171,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

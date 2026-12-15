@@ -62,34 +62,36 @@ sections functor on the nose.
 * [Stacks Project, Tag 0G9P](https://stacks.math.columbia.edu/tag/0G9P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology (sectionsFunctor)
 open Stacks.Cohomology.SiteCohomologyPresheaf (totalRightDerivedMapDerivedCategoryIso)
-open StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
+open _root_.Stacks.StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Abelian-group-valued global sections -/
 
 /-- Global sections of an `𝒪_X`-module as an abelian group, read with source the scheme-level
 spelling `X.Modules` of the category of `𝒪_X`-modules, which is the spelling
 [Stacks, Tag 08D4] is stated for. -/
-abbrev globalSectionsGroup (X : Scheme.{u}) : X.Modules ⥤ AddCommGrpCat.{u} :=
+abbrev globalSectionsGroup (X : AlgebraicGeometry.Scheme.{u}) : X.Modules ⥤ AddCommGrpCat.{u} :=
   secF.{u, u, u} X.ringCatSheaf (⊤ : X.Opens)
 
 /-- Abelian-group-valued global sections is an additive functor. -/
-instance globalSectionsGroup_additive (X : Scheme.{u}) : (globalSectionsGroup X).Additive :=
+instance globalSectionsGroup_additive (X : AlgebraicGeometry.Scheme.{u}) : (globalSectionsGroup X).Additive :=
   ⟨rfl⟩
 
 /-- Global sections commute with countable products, being evaluation of a sheaf of modules
 followed by the forgetful functor to abelian groups. -/
-instance globalSectionsGroup_preservesCountableProducts (X : Scheme.{u}) :
+instance globalSectionsGroup_preservesCountableProducts (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesLimitsOfShape (Discrete ℕ) (globalSectionsGroup X) :=
   inferInstanceAs (PreservesLimitsOfShape (Discrete ℕ)
     (SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens)) ⋙
@@ -97,7 +99,7 @@ instance globalSectionsGroup_preservesCountableProducts (X : Scheme.{u}) :
 
 /-- Forgetting the module structure on global sections is abelian-group-valued global
 sections. -/
-theorem sectionsFunctor_top_comp_forget₂ (X : Scheme.{u}) :
+theorem sectionsFunctor_top_comp_forget₂ (X : AlgebraicGeometry.Scheme.{u}) :
     sectionsFunctor X ⊤ ⋙ forget₂ (ModuleCat.{u} Γ(X, ⊤)) AddCommGrpCat.{u} =
       globalSectionsGroup X :=
   rfl
@@ -116,25 +118,25 @@ There is an `N` such that `H^p(X, F) = 0` for every quasi-coherent `𝒪_X`-modu
 This is [Stacks, Tag 071L] for a finite affine open covering of `X`: such a covering exists
 because `X` is quasi-compact, the intersection of two affine opens inside an affine open is
 affine, and the degree is the covering's own bound. -/
-theorem exists_isZero_hgroup_top (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] :
+theorem exists_isZero_hgroup_top (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] :
     ∃ N : ℕ, ∀ (F : X.Modules), F.IsQuasicoherent → ∀ p : ℕ, N ≤ p →
       IsZero (Hgroup X.ringCatSheaf (⊤ : X.Opens) p F) := by
   obtain ⟨n, U, hUaff, hUcov⟩ := exists_finite_affineOpen_cover (⊤ : X.Opens)
     (by simpa using isCompact_univ (X := (X : Type u)))
-  refine ⟨X.coverDegreeBound U, fun F hF p hp => ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.coverDegreeBound X U), fun F hF p hp => ?_⟩
   have : F.IsQuasicoherent := hF
   refine isZero_cohomology_of_coverDegreeBound_le F U hUcov (fun i => (hUaff i).isCompact)
     (fun i A B hA hB hAaff hBaff => ?_) p hp
-  have : IsAffine (U i).toScheme := hUaff i
+  have : AlgebraicGeometry.IsAffine (U i).toScheme := hUaff i
   exact isAffineOpen_inf_of_le (U i) hAaff hBaff hA hB
 
 /-- **A uniform vanishing degree for the global-sections functor.** The reading of
 `AlgebraicGeometry.exists_isZero_hgroup_top` for the right derived functors of the
 abelian-group-valued global-sections functor itself, in the `ℤ`-graded indexing. -/
-theorem exists_isZero_rightDerivedPlus_globalSectionsGroup (X : Scheme.{u})
+theorem exists_isZero_rightDerivedPlus_globalSectionsGroup (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] :
     ∃ N : ℕ, ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℤ, (N : ℤ) ≤ p →
-      IsZero (((globalSectionsGroup X).rightDerivedPlus p).obj M) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (globalSectionsGroup X) p)).obj M) := by
   obtain ⟨N, hN⟩ := exists_isZero_hgroup_top X
   refine ⟨N, fun M hM p hp => ?_⟩
   have : M.IsQuasicoherent := hM
@@ -154,7 +156,7 @@ vanishing degree of
 `AlgebraicGeometry.exists_isZero_rightDerivedPlus_globalSectionsGroup`; forgetting the module
 structure is exact, so it carries the chosen derived global sections to the chosen
 abelian-group-valued one, and it reflects zero objects. -/
-theorem isLE_rightDerivedSections_obj_of_isQuasicoherent (X : Scheme.{u})
+theorem isLE_rightDerivedSections_obj_of_isQuasicoherent (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X]
     (RΓ : DerivedCategory X.Modules ⥤ DerivedCategory (ModuleCat.{u} Γ(X, ⊤)))
     (α : (sectionsFunctor X ⊤).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
@@ -198,11 +200,11 @@ quasi-coherent `𝒪_X`-modules each of which is right acyclic for `Γ(X, -)`. T
 represents `RΓ(X, K)` in `D(Γ(X, 𝒪_X))`: the canonical comparison from termwise global sections
 to any right derived global-sections functor is an isomorphism at `K`. -/
 @[stacks 0G9P]
-theorem isIso_to_derivedGlobalSections_of_termwise_acyclic (X : Scheme.{u})
+theorem isIso_to_derivedGlobalSections_of_termwise_acyclic (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X]
     (K : CochainComplex X.Modules ℤ)
     (hqc : ∀ n, (K.X n).IsQuasicoherent)
-    (hacyclic : ∀ n, (sectionsFunctor X ⊤).rightAcyclic (K.X n))
+    (hacyclic : ∀ n, (CategoryTheory.Functor.rightAcyclic (sectionsFunctor X ⊤) (K.X n)))
     (RΓ : DerivedCategory X.Modules ⥤ DerivedCategory (ModuleCat.{u} Γ(X, ⊤)))
     (α : (sectionsFunctor X ⊤).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ RΓ)
@@ -247,3 +249,4 @@ theorem isIso_to_derivedGlobalSections_of_termwise_acyclic (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

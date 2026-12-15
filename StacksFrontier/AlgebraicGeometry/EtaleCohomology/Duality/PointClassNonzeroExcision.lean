@@ -60,7 +60,7 @@ def etaleModuleDirectImageExtensionByZeroIsoOfComp (Λ : Type) [Ring Λ] {P N W 
 
 variable (ℓ : ℕ) [Fact ℓ.Prime] {k : Type u} [Field k] [IsSepClosed k] {W : Scheme.{u}}
   (f : W ⟶ Spec (.of k)) [QuasiCompact f]
-  (jc : CompactificationOf (Over.mk f))
+  (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The class of a point is nonzero once it is nonzero on an open with small complement.** Let
 `U ⊆ W` be open with closed complement `Z` of dimension at most `e`, and `x : P → W` a closed
@@ -112,7 +112,7 @@ theorem pointClassNonzeroAt_of_restrictOpen [TopologicalSpace.NoetherianSpace jc
     (unitSheaf (X := W) ℓ))
   have hbij := bijective_ext_extensionByZero_counit_of_closed jc U iZ hiU e hd
     (unitSheaf (X := W) ℓ) (2 * (e + 1)) (by omega)
-  have hinj : Function.Injective (fun y : Ext (unitSheaf (X := jc.space) ℓ)
+  have hinj : Function.Injective (fun y : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (U.ι ≫ jc.immersion)).obj
         (unitSheaf (X := U.toScheme) ℓ)) (2 * (e + 1)) =>
       y.comp (Ext.mk₀ μ) (add_zero _)) := by
@@ -124,7 +124,7 @@ theorem pointClassNonzeroAt_of_restrictOpen [TopologicalSpace.NoetherianSpace jc
       (y₂.comp (Ext.mk₀ eT.hom) (add_zero _)).comp (Ext.mk₀ _) (add_zero _)
     rwa [Ext.comp_assoc_of_third_deg_zero, Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀]
   -- the class on `W`
-  let γ' : Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
+  let γ' : Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj M))
       (jW.obj (unitSheaf (X := W) ℓ)) (2 * (e + 1)) :=
     (Ext.mk₀ (εW.hom ≫ εU.inv)).comp ((Stacks.ExtAdjunction.extMap
@@ -137,7 +137,7 @@ theorem pointClassNonzeroAt_of_restrictOpen [TopologicalSpace.NoetherianSpace jc
   refine ⟨γ₀, zU.comp (Ext.mk₀ (εU.hom ≫ εW.inv)) (add_zero 0), ?_⟩
   rw [hγ₀]
   have gen : ∀ {X₀ X₁ X₂ X₃ X₄ : EtaleModules.{u, 0} (ZMod ℓ) jc.space} {q : ℕ}
-      (z : Ext X₀ X₁ 0) (E : Ext X₁ X₃ q) (μ' : X₃ ⟶ X₄) (a : X₁ ⟶ X₂) (b : X₂ ⟶ X₁),
+      (z : Abelian.Ext X₀ X₁ 0) (E : Abelian.Ext X₁ X₃ q) (μ' : X₃ ⟶ X₄) (a : X₁ ⟶ X₂) (b : X₂ ⟶ X₁),
       a ≫ b = 𝟙 _ → (z.comp E (zero_add q)).comp (Ext.mk₀ μ') (add_zero q) =
         (z.comp (Ext.mk₀ a) (add_zero 0)).comp ((Ext.mk₀ b).comp (E.comp (Ext.mk₀ μ')
           (add_zero q)) (zero_add q)) (zero_add q) := by

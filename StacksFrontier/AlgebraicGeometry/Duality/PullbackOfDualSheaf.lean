@@ -116,13 +116,13 @@ over itself.  This is the `(-)^∨` of Tag 0GAB. -/
   sga "3 I 4.6.5.1" "more general",
   sga "3 III 0.6",
   sga "3 VIIA 4.3.3" "more general"]
-noncomputable def dualModuleSheaf (Z : RingedSite.{u, u, u})
+noncomputable def dualModuleSheaf (Z : AlgebraicGeometry.RingedSite.{u, u, u})
     (F : _root_.SheafOfModules.{u} (Tensor.ringSheaf Z.O)) :
     _root_.SheafOfModules.{u} (Tensor.ringSheaf Z.O) :=
   (internalHomSecondFunctor Z.J Z.O F).obj
     (_root_.SheafOfModules.unit (Tensor.ringSheaf Z.O))
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
 
 /-- The pullback of the structure sheaf of the target is the structure sheaf of the source:
 the canonical morphism `f^*O_Y ⟶ O_X`, read off the isomorphism that corepresentability
@@ -207,20 +207,20 @@ end Reassociation
 `c^∨ : F^∨ ⟶ F'^∨`.  It is the comparison `internalHomPre` in the first variable of the internal
 Hom sheaf of Tag 03EM, read at the structure sheaf. -/
 @[ega "0 4.1.5" "partial", sga "3 VIIA 4.3.3" "more general"]
-noncomputable def dualModuleSheafMap (Z : RingedSite.{u, u, u})
+noncomputable def dualModuleSheafMap (Z : AlgebraicGeometry.RingedSite.{u, u, u})
     {F F' : _root_.SheafOfModules.{u} (Tensor.ringSheaf Z.O)} (c : F' ⟶ F) :
     dualModuleSheaf Z F ⟶ dualModuleSheaf Z F' :=
   (internalHomPre Z.O c).app (_root_.SheafOfModules.unit (Tensor.ringSheaf Z.O))
 
 /-- Dualizing the identity gives the identity. -/
 @[simp]
-theorem dualModuleSheafMap_id (Z : RingedSite.{u, u, u})
+theorem dualModuleSheafMap_id (Z : AlgebraicGeometry.RingedSite.{u, u, u})
     (F : _root_.SheafOfModules.{u} (Tensor.ringSheaf Z.O)) :
     dualModuleSheafMap Z (𝟙 F) = 𝟙 (dualModuleSheaf Z F) := by
   simp only [dualModuleSheafMap, dualModuleSheaf, internalHomPre_id, NatTrans.id_app]
 
 /-- Dualizing is contravariantly functorial: `(c ≫ d)^∨ = d^∨ ≫ c^∨`. -/
-theorem dualModuleSheafMap_comp (Z : RingedSite.{u, u, u})
+theorem dualModuleSheafMap_comp (Z : AlgebraicGeometry.RingedSite.{u, u, u})
     {F F' F'' : _root_.SheafOfModules.{u} (Tensor.ringSheaf Z.O)}
     (c : F'' ⟶ F') (d : F' ⟶ F) :
     dualModuleSheafMap Z (c ≫ d) = dualModuleSheafMap Z d ≫ dualModuleSheafMap Z c := by
@@ -266,7 +266,7 @@ theorem isIso_pullbackDualMap_unit :
 /-- The dual as a functor `Mod(O_Z)ᵒᵖ ⥤ Mod(O_Z)`, assembled from `dualModuleSheaf` and
 `dualModuleSheafMap`. -/
 @[ega "0 4.1.5", sga "3 I 4.6.5.1" "more general", sga "3 VIIA 4.3.3" "more general"]
-noncomputable def dualSheafFunctor (Z : RingedSite.{u, u, u}) :
+noncomputable def dualSheafFunctor (Z : AlgebraicGeometry.RingedSite.{u, u, u}) :
     (_root_.SheafOfModules.{u} (Tensor.ringSheaf Z.O))ᵒᵖ ⥤
       _root_.SheafOfModules.{u} (Tensor.ringSheaf Z.O) where
   obj F := dualModuleSheaf Z F.unop

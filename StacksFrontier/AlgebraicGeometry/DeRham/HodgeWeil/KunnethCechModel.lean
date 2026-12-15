@@ -49,7 +49,7 @@ cohomology on the affine intersections ([Stacks, Tag 01XB]), also when read as a
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.CechSheaf (SectionRing abSections)
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace)
 open Stacks.CechKunneth (Cochain d H Hmk refCochain)
 open Stacks.Cech.Hypercohomology
 
@@ -98,15 +98,15 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (p : ℕ) {I : Type u} (U : I → X.Op
 bijective** ([Stacks, Tag 01XD]), `Ω^p_{X/S}` read as a sheaf of `f⁻¹𝒪_S`-modules. -/
 theorem bijective_cechClass_deRhamTerm
     (hUaff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ j, U (s j))) (n : ℤ) :
-    Function.Bijective (cechClass (baseRingedSpace (f.inverseImageRingSheaf)).sheaf U hU
-      (singlePlus (baseRingedSpace (f.inverseImageRingSheaf)).sheaf
+    Function.Bijective (cechClass (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))).sheaf U hU
+      (singlePlus (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))).sheaf
         (deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0) n) := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
   refine bijective_cechClass_of_acyclic _ U hU _ (fun q r s m hm => ?_) n
   exact isZero_rightDerived_singlePlus_restrictScalars_of_isAffineOpen_inter X
-    (R := (baseRingedSpace (f.inverseImageRingSheaf)).sheaf)
-    (SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap f))
-    (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) U hUaff q r s m hm
+    (R := (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))).sheaf)
+    (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := AlgebraicGeometry.inverseImageStructureMap f))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) U hUaff q r s m hm
 
 /-- `hodgeCechClass` is the class `Stacks.Cech.Hypercohomology.cechCocycleClassAt` of the
 bounded below model of the ringed space `(X, f⁻¹𝒪_S)`, followed by the identification of the two
@@ -117,12 +117,12 @@ theorem hodgeCechClass_eq {q : ℕ}
     hodgeCechClass f U hU p c hc =
       ((DerivedCategory.homologyFunctor _ ((q : ℤ) + 0)).map
           ((Stacks.Cohomology.DerivedSectionsModels.derivedSectionsFunctorIsoBaseSections
-            (baseRingedSpace (f.inverseImageRingSheaf))).hom.app
-            (singlePlus (baseRingedSpace (f.inverseImageRingSheaf)).sheaf
+            (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f)))).hom.app
+            (singlePlus (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))).sheaf
               (deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0))).hom
         (cechCocycleClassAt U hU (deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0 c
           hc) :=
-  cechSheafClass_eq (baseRingedSpace (f.inverseImageRingSheaf)) U hU
+  cechSheafClass_eq (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))) U hU
     (deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) c hc
 
 /-- **The class of a Čech cocycle is additive in the cocycle.** -/
@@ -187,20 +187,20 @@ theorem hodgeCechClass_smul {q : ℕ} (a : k) (c : Cochain (hodgeSectionsK f φ 
       φ a • hodgeCechClass f U hU p c ((d_hodgeSectionsK f p U φ c).symm.trans hc) := by
   have hc' := (d_hodgeSectionsK f p U φ c).symm.trans hc
   have h := hypercohomologyMap_smulHom_cechCocycleClassAt
-    (X := baseRingedSpace (f.inverseImageRingSheaf)) (φ a) U hU
+    (X := baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))) (φ a) U hU
     (deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0 c hc'
   have h2 := (hypercohomologyMap_cechCocycleClassAt U hU 0
     (Stacks.Cohomology.InvertibleDerived.smulHom
-      (X := baseRingedSpace (f.inverseImageRingSheaf)) (φ a)
+      (X := baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))) (φ a)
       (deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p)) c hc').symm.trans h
   exact (hodgeCechClass_eq f p U hU _ _).trans ((congrArg _ h2).trans
     ((LinearMap.map_smul ((DerivedCategory.homologyFunctor _ ((q : ℤ) + 0)).map
       ((Stacks.Cohomology.DerivedSectionsModels.derivedSectionsFunctorIsoBaseSections
-        (baseRingedSpace (f.inverseImageRingSheaf))).hom.app
-        (singlePlus (baseRingedSpace (f.inverseImageRingSheaf)).sheaf
+        (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f)))).hom.app
+        (singlePlus (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))).sheaf
           (deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0))).hom (φ a) _).trans
-      (congrArg (fun x => (show SectionRing (_root_.structureSheafRing
-        (baseRingedSpace (f.inverseImageRingSheaf))) ⊤ from φ a) • x)
+      (congrArg (fun x => (show SectionRing (structureSheafRing
+        (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f)))) ⊤ from φ a) • x)
           (hodgeCechClass_eq f p U hU c hc').symm)))
 
 /-- **The class of a Čech cocycle is unchanged by refinement** ([Stacks, Tag 01FD]): for
@@ -286,8 +286,8 @@ theorem bijective_hodgeCechMap
   have hE := ConcreteCategory.bijective_of_isIso
     ((DerivedCategory.homologyFunctor _ ((q : ℤ) + 0)).mapIso
       ((Stacks.Cohomology.DerivedSectionsModels.derivedSectionsFunctorIsoBaseSections
-        (baseRingedSpace (f.inverseImageRingSheaf))).app
-        (singlePlus (baseRingedSpace (f.inverseImageRingSheaf)).sheaf
+        (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f)))).app
+        (singlePlus (baseRingedSpace ((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f))).sheaf
           (deRhamTerm (X := X.toRingedSpace) (formsAlgebras f) p) 0))).hom
   refine ⟨?_, fun x => ?_⟩
   · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']

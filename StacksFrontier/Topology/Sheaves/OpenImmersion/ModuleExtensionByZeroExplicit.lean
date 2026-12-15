@@ -52,6 +52,7 @@ otherwise, and the extension by zero of a sheaf `F` of `𝒪|_U`-modules is the 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite Limits
 
 universe u
@@ -711,3 +712,4 @@ noncomputable def stalkJShriekExplicitLinearEquiv (F : SheafOfModules.{u} (resRi
     map_smul' := fun r m => stalkJShriekExplicitAddIso_smul U O F u r m }
 
 end ExtensionByZeroModules
+end Stacks

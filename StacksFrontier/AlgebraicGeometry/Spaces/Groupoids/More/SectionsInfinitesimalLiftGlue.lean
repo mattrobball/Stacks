@@ -37,18 +37,20 @@ read from `U` along the source.
 * [Stacks Project, Tag 04D0](https://stacks.math.columbia.edu/tag/04D0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bas : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Bas)
   (U₀ : ClosedSubspaces C S hS G.objects.obj)
   (hU₀ : IsFirstOrderThickening C S hS G.objects U₀.val)
@@ -114,9 +116,9 @@ family. -/
 theorem yoneda_map_infinitesimalSectionLiftChartSiteHom_eq (δ : InfinitesimalSections G U₀)
     (θ : InfinitesimalSectionsHom G U₀)
     {V₁ V₂ : Space.SmallEtale C S hS G.arrows.obj}
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj V₁))]
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj V₂))]
     (j₁ : StructuredArrow (op (chartBaseChange C S hS δ.val.val V₁))
       (comparisonFunctor C S hS G.objects).op)
@@ -156,3 +158,4 @@ theorem yoneda_map_infinitesimalSectionLiftChartSiteHom_eq (δ : InfinitesimalSe
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

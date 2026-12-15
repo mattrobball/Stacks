@@ -184,7 +184,7 @@ theorem isFiniteLocallyFreeOfRank_tensorObjRingedSpace_of_isInvertible {X : Sche
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObjRingedSpace X E L) n := by
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X E L) n := by
   have h := Stacks.Chow.isFiniteLocallyFreeOfRank_tensor hE
     (Stacks.ProjectiveBundleSplitting.isFiniteLocallyFreeOfRank_one_of_isInvertible L hL)
   rw [mul_one] at h
@@ -227,24 +227,24 @@ theorem exists_bundleTensor_comparison (𝔄 : SourceChernSetup.{u, v, v₁, w} 
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L)
     (hEL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) (r + 1)) :
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) (r + 1)) :
     ∃ (Y : C) (q : Y ⟶ (𝔄.bundleDatum X
-        (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).bundle)
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).bundle)
       (g : Y ⟶ (𝔄.bundleDatum X E r hE).bundle),
       Function.Injective (𝔄.pull q) ∧
       g ≫ (𝔄.bundleDatum X E r hE).proj =
-        q ≫ (𝔄.bundleDatum X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).proj ∧
+        q ≫ (𝔄.bundleDatum X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).proj ∧
       𝔄.pull g (𝔄.c₁ _ (𝔄.bundleDatum X E r hE).twistClass) =
         𝔄.pull q (𝔄.c₁ _ (𝔄.bundleDatum X
-            (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).twistClass -
+            (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).twistClass -
           𝔄.pull (𝔄.bundleDatum X
-            (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).proj
+            (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL).proj
             (𝔄.c₁ X (picardClassOf (S.obj X) L hL))) := by
   rw [𝔄.bundleDatum_eq X E r hE, 𝔄.bundleDatum_eq X _ r hEL]
   simp only [BundleObject.toBundleDatum_bundle, BundleObject.toBundleDatum_proj,
     BundleObject.toBundleDatum_twistClass]
   set BE := 𝔄.bundleObject X E r hE with hBE
-  set B' := 𝔄.bundleObject X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL with hB'
+  set B' := 𝔄.bundleObject X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r hEL with hB'
   have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E
     (r + 1) (hM := hE)
   have : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).sheaf.obj
@@ -266,7 +266,7 @@ theorem exists_bundleTensor_comparison (𝔄 : SourceChernSetup.{u, v, v₁, w} 
   have hBs : Bs.iso.hom = B'.iso.hom ≫ g := by
     unfold BundleObject.iso
     rfl
-  have hτ : Nonempty (B'.twist ≅ Scheme.Modules.tensorObjRingedSpace (S.obj B'.bundle) Bs.twist
+  have hτ : Nonempty (B'.twist ≅ AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj B'.bundle) Bs.twist
       ((Scheme.Modules.pullback (S.map B'.proj)).obj L)) := by
     rw [B'.twist_eq, Bs.twist_eq]
     exact ⟨(Scheme.Modules.pullback B'.iso.hom).mapIso τ ≪≫
@@ -425,7 +425,7 @@ theorem chernClass_tensorObjRingedSpace (𝔄 : SourceChernSetup.{u, v, v₁, w}
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1))
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L) (i : ℕ) :
-    𝔄.chernClass X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r
+    𝔄.chernClass X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r
         (isFiniteLocallyFreeOfRank_tensorObjRingedSpace_of_isInvertible E L (r + 1) hE hL) i =
       ∑ j ∈ Finset.range (i + 1), (r + 1 + j - i).choose j •
         (𝔄.chernClass X E r hE (i - j) * 𝔄.c₁ X (picardClassOf (S.obj X) L hL) ^ j) := by
@@ -464,7 +464,7 @@ theorem chernSeries_coeff_tensorObjRingedSpace
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E m)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L) (i : ℕ) :
-    (𝔖.chernSeries X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) m
+    (𝔖.chernSeries X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) m
         (isFiniteLocallyFreeOfRank_tensorObjRingedSpace_of_isInvertible E L m hE hL)).coeff i =
       ∑ j ∈ Finset.range (i + 1), (m + j - i).choose j •
         ((𝔖.chernSeries X E m hE).coeff (i - j) *
@@ -504,12 +504,12 @@ theorem pull_coeff_chernSeriesOfModule_tensorObjRingedSpace
     (hm : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (S.map f)).obj E) m) (i : ℕ) :
     𝔖.pull f
-        ((𝔖.chernSeriesOfModule X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)).coeff i) =
+        ((𝔖.chernSeriesOfModule X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)).coeff i) =
       ∑ j ∈ Finset.range (i + 1), (m + j - i).choose j •
         (𝔖.pull f ((𝔖.chernSeriesOfModule X E).coeff (i - j)) *
           𝔖.pull f (𝔖.c₁ X (picardClassOf (S.obj X) L hL)) ^ j) := by
   have hEL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (R := (S.obj X).ringCatSheaf) (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) :=
+      (R := (S.obj X).ringCatSheaf) (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) :=
     Stacks.Chow.isFiniteLocallyFree_tensor hE
       (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
         (hM := Stacks.ProjectiveBundleSplitting.isFiniteLocallyFreeOfRank_one_of_isInvertible L hL))
@@ -520,7 +520,7 @@ theorem pull_coeff_chernSeriesOfModule_tensorObjRingedSpace
   have e := pullbackTensorObjRingedSpaceIso (S.map f) E L
   have hm1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (S.map f)).obj
-        (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) m :=
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) m :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e.symm hmEL
   rw [𝔖.pull_coeff_chernSeriesOfModule X Z f _ hEL i,
     𝔖.chernSeriesOfModule_eq_chernSeries Z _ m hm1,
@@ -547,10 +547,10 @@ theorem totalChernClass_classOf_tensorObjRingedSpace
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L) (i : ℕ) :
     𝔖.totalChernClass X
-        (VectorBundleKZero.classOf (S.obj X) (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L))
+        (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L))
         i =
       ∑ j ∈ Finset.range (i + 1), (r + j - i).choose j •
-        (𝔖.totalChernClass X (VectorBundleKZero.classOf (S.obj X) E) (i - j) *
+        (𝔖.totalChernClass X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) (i - j) *
           𝔖.c₁ X (picardClassOf (S.obj X) L hL) ^ j) := by
   rw [𝔖.totalChernClass_classOf, 𝔖.chernSeriesOfModule_eq_chernSeries X _ r
       (isFiniteLocallyFreeOfRank_tensorObjRingedSpace_of_isInvertible E L r hE hL),
@@ -585,10 +585,10 @@ theorem pull_totalChernClass_classOf_tensorObjRingedSpace
     (hr : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (S.map f)).obj E) r) (i : ℕ) :
     𝔖.pull f (𝔖.totalChernClass X
-        (VectorBundleKZero.classOf (S.obj X) (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L))
+        (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L))
         i) =
       ∑ j ∈ Finset.range (i + 1), (r + j - i).choose j •
-        (𝔖.pull f (𝔖.totalChernClass X (VectorBundleKZero.classOf (S.obj X) E) (i - j)) *
+        (𝔖.pull f (𝔖.totalChernClass X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) (i - j)) *
           𝔖.pull f (𝔖.c₁ X (picardClassOf (S.obj X) L hL)) ^ j) := by
   rw [𝔖.totalChernClass_classOf,
     𝔖.pull_coeff_chernSeriesOfModule_tensorObjRingedSpace hquot X E L hE hL Z f r hr i]

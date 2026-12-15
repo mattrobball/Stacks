@@ -176,19 +176,21 @@ choice.  It is the degree-one piece of
 * [Stacks Project, Tag 09RN](https://stacks.math.columbia.edu/tag/09RN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v₁ u₁ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`𝒪_F`-modules with sections in the universe of the schemes form an abelian category.**
 This is Mathlib's `SheafOfModules.instAbelian`, restated so that the module universe is pinned
@@ -237,7 +239,7 @@ immersion is quasi-compact, and the inverse image of a quasi-coherent module is 
 (Stacks 03GA). -/
 theorem isQuasicoherentOnSite_conormalModuleOfHom (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) :
-    (conormalModuleOfHom B S hS i).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (conormalModuleOfHom B S hS i)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS i _
     (isQuasicoherentOnSite_kernelIdealSheaf B S hS i
       (isQuasiCompact_of_isClosedImmersion' B S hS hi))
@@ -247,7 +249,7 @@ discharges the hypothesis `h03DO` of
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_conormalModule_of_h03DO`. -/
 theorem isQuasicoherentOnSite_conormalModule (Y : AlgebraicSpaces B S hS)
     (W : ClosedSubspaces B S hS Y.obj) :
-    (conormalModule B S hS Y W).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (conormalModule B S hS Y W)) :=
   conormalModuleOfHom_eq_conormalModule B S hS Y W ▸
     isQuasicoherentOnSite_conormalModuleOfHom B S hS (subspaceInclusion B S hS Y W) W.property.2
 
@@ -572,7 +574,7 @@ a definition — cannot itself state. -/
 @[stacks 04CN "the conormal sheaf is a quasi-coherent module"]
 theorem isQuasicoherentOnSite_conormalModuleOfImmersion (hX : IsAlgebraicSpace B S hS X₀)
     (hZ : IsAlgebraicSpace B S hS Z₀) (i : Z₀ ⟶ X₀) (hi : IsImmersion B S hS i) :
-    (conormalModuleOfImmersion B S hS hX hZ i hi).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (conormalModuleOfImmersion B S hS hX hZ i hi)) := by
   rw [conormalModuleOfImmersion_eq_conormalModuleOfHom]
   exact isQuasicoherentOnSite_conormalModuleOfHom B S hS
     (immersionClosedFactorization B S hS hX hZ i hi)
@@ -603,7 +605,7 @@ complement `X ∖ ∂Z` of the boundary of its image (Stacks 04CE), is the quasi
 theorem isQuasicoherentOnSite_and_nonempty_conormalIdealQuotientIso
     (hX : IsAlgebraicSpace B S hS X₀) (hZ : IsAlgebraicSpace B S hS Z₀) (i : Z₀ ⟶ X₀)
     (hi : IsImmersion B S hS i) :
-    (conormalModuleOfImmersion B S hS hX hZ i hi).IsQuasicoherentOnSite ∧
+    (SheafOfModules.IsQuasicoherentOnSite (conormalModuleOfImmersion B S hS hX hZ i hi)) ∧
       Nonempty (conormalIdealQuotient B S hS (immersionClosedFactorization B S hS hX hZ i hi) ≅
         (modulePushforward B S hS (immersionClosedFactorization B S hS hX hZ i hi)).obj
           (conormalModuleOfImmersion B S hS hX hZ i hi)) :=
@@ -615,3 +617,4 @@ end Immersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

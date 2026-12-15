@@ -66,7 +66,7 @@ public def Tuple.coordinate {n : ℕ} (i : Fin (n + 1)) : Tuple p f n ⥤ U wher
 /-- The 2-fibre product `U ×_X U_n` over `C` of the covering `f : U ⥤ X` with the degree `n`
 piece of its Čech nerve, taken along `f` and along the projection of the nerve. -/
 public abbrev nerveFibreProduct (n : ℕ) : Type (max uC uU uX vX) :=
-  TwoFibreProductOver (f ⋙ p) (Tuple.projection p f n ⋙ p) p f (Tuple.projection p f n)
+  CategoryTheory.TwoFibreProductOver (f ⋙ p) (Tuple.projection p f n ⋙ p) p f (Tuple.projection p f n)
 
 /-- The canonical functor `U ×_X U_n ⥤ U_{n + 1}`: an object of `U` and a tuple of length
 `n + 1`, together with a vertical isomorphism of their images in `X`, form a tuple of length
@@ -108,7 +108,7 @@ is the comparison isomorphism of the 2-fibre product. -/
 product. -/
 public theorem fibreProductToNerve_comp_reindex (n : ℕ) :
     fibreProductToNerve p f n ⋙ Tuple.reindex p f (Fin.succ : Fin (n + 1) → Fin (n + 2)) =
-      TwoFibreProductOver.snd (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
+      CategoryTheory.TwoFibreProductOver.snd (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
         (Tuple.projection p f n) :=
   rfl
 
@@ -116,7 +116,7 @@ public theorem fibreProductToNerve_comp_reindex (n : ℕ) :
 projection of the 2-fibre product. -/
 public theorem fibreProductToNerve_comp_coordinate_zero (n : ℕ) :
     fibreProductToNerve p f n ⋙ Tuple.coordinate p f (0 : Fin (n + 2)) =
-      TwoFibreProductOver.fst (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
+      CategoryTheory.TwoFibreProductOver.fst (f ⋙ p) (Tuple.projection p f n ⋙ p) p f
         (Tuple.projection p f n) :=
   rfl
 
@@ -128,7 +128,7 @@ private lemma faithful_fibreProductToNerve (n : ℕ) : (fibreProductToNerve p f 
         = Tuple.Hom.source ((fibreProductToNerve p f n).map l) i := fun i => by rw [h]
     have ht : Tuple.Hom.target ((fibreProductToNerve p f n).map k)
         = Tuple.Hom.target ((fibreProductToNerve p f n).map l) := by rw [h]
-    exact TwoFibreProductOver.Hom.ext' (hs 0)
+    exact CategoryTheory.TwoFibreProductOver.Hom.ext' (hs 0)
       (Stacks.Cech.tupleHom_ext ht (funext fun i => hs i.succ))
 
 /-- Let `i₁ : x₁ ⟶ y₁` and `i₂ : x₂ ⟶ y₂` be vertical isomorphisms over `c₁` and `c₂`. A
@@ -164,7 +164,7 @@ private lemma full_fibreProductToNerve (n : ℕ) : (fibreProductToNerve p f n).F
       rw [IsHomLift.fac' p (𝟙 R.base) R.iso.hom]; simp
     have w₀ : f.map a₀ ≫ Q.iso.hom = P.iso.hom ≫ t₀ := by
       subst ha₀ ht₀; exact w 0
-    refine ⟨TwoFibreProductOver.Hom.mk' a₀
+    refine ⟨CategoryTheory.TwoFibreProductOver.Hom.mk' a₀
       { target := t₀
         source := fun i => s i.succ
         comparison_naturality := fun i => by subst ht₀; exact w i.succ }

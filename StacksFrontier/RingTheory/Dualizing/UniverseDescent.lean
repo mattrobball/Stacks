@@ -43,9 +43,10 @@ injective modules, hence bounded-below complexes of injectives and their homotop
 * [Stacks Project, Tag 0DW2](https://stacks.math.columbia.edu/tag/0DW2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -291,3 +292,4 @@ theorem exists_isDualizingComplex_of_isDualizingComplex
 end Dualizing
 
 end
+end Stacks

@@ -49,20 +49,22 @@ This proves the isomorphism half of
 * [Stacks Project, Tag 0BG0](https://stacks.math.columbia.edu/tag/0BG0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of the spectrum of a Noetherian local ring of dimension at most two, other than the
 closed point, has a local ring of dimension at most one. -/
 theorem ringKrullDim_stalk_le_one_of_ne_closedPoint (B : CommRingCat.{u}) [IsLocalRing B]
-    [IsNoetherianRing B] (hdim : ringKrullDim B ≤ 2) (s : Spec B)
+    [IsNoetherianRing B] (hdim : ringKrullDim B ≤ 2) (s : AlgebraicGeometry.Spec B)
     (hs : s ≠ IsLocalRing.closedPoint B) :
-    ringKrullDim ((Spec B).presheaf.stalk s) ≤ 1 := by
+    ringKrullDim ((AlgebraicGeometry.Spec B).presheaf.stalk s) ≤ 1 := by
   have : s.asIdeal.IsPrime := s.isPrime
   have hlt : s.asIdeal < IsLocalRing.maximalIdeal B :=
     lt_of_le_of_ne (IsLocalRing.le_maximalIdeal s.isPrime.ne_top) fun h =>
@@ -73,9 +75,9 @@ theorem ringKrullDim_stalk_le_one_of_ne_closedPoint (B : CommRingCat.{u}) [IsLoc
   have hmax' : (IsLocalRing.maximalIdeal B).height ≤ 2 := WithBot.coe_le_coe.mp hmax
   have hle : s.asIdeal.height ≤ 1 :=
     (ENat.lt_add_one_iff (by simp)).mp (lt_of_lt_of_le hht hmax' : s.asIdeal.height < 1 + 1)
-  calc ringKrullDim ((Spec B).presheaf.stalk s)
+  calc ringKrullDim ((AlgebraicGeometry.Spec B).presheaf.stalk s)
       = ringKrullDim (Localization.AtPrime s.asIdeal) :=
-        ringKrullDim_eq_of_ringEquiv (Spec.stalkIso B s).commRingCatIsoToRingEquiv
+        ringKrullDim_eq_of_ringEquiv (AlgebraicGeometry.Spec.stalkIso B s).commRingCatIsoToRingEquiv
     _ = (s.asIdeal.height : WithBot ℕ∞) :=
         IsLocalization.AtPrime.ringKrullDim_eq_height s.asIdeal _
     _ ≤ 1 := by exact_mod_cast hle
@@ -87,21 +89,21 @@ finite near each point by [Stacks, Tag 0AB7]; being finite and birational onto a
 scheme it is an isomorphism by [Stacks, Tag 0AB1]. -/
 theorem isIso_morphismRestrict_of_isModification (B : CommRingCat.{u}) [IsLocalRing B]
     [IsDomain B] [IsNoetherianRing B] [IsIntegrallyClosed B] (hdim : ringKrullDim B ≤ 2)
-    {Y : Scheme.{u}} (p : Y ⟶ Spec B) (hp : IsModification p) (V : (Spec B).Opens)
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec B) (hp : IsModification p) (V : (AlgebraicGeometry.Spec B).Opens)
     (hV : IsLocalRing.closedPoint B ∉ V) : IsIso (p ∣_ V) := by
   rcases isEmpty_or_nonempty V with hE | hN
-  · exact isIso_of_isEmpty _
-  have : IsProper p := hp.2.1
-  have : IsIntegral Y := hp.2.2
+  · exact AlgebraicGeometry.isIso_of_isEmpty _
+  have : AlgebraicGeometry.IsProper p := hp.2.1
+  have : AlgebraicGeometry.IsIntegral Y := hp.2.2
   have hbir : IsBirational (p ∣_ V) := hp.1.restrict V
-  have : IsLocallyNoetherian (Spec B) := isLocallyNoetherian_Spec.mpr inferInstance
-  have hfin : IsFinite (p ∣_ V) := by
-    have : IsLocallyNoetherian V.toScheme := inferInstance
-    have hW : ∀ s : V, ∃ W : V.toScheme.Opens, s ∈ W ∧ IsFinite ((p ∣_ V) ∣_ W) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec B) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have hfin : AlgebraicGeometry.IsFinite (p ∣_ V) := by
+    have : AlgebraicGeometry.IsLocallyNoetherian V.toScheme := inferInstance
+    have hW : ∀ s : V, ∃ W : V.toScheme.Opens, s ∈ W ∧ AlgebraicGeometry.IsFinite ((p ∣_ V) ∣_ W) := by
       intro s
       have : IsNoetherianRing (V.toScheme.presheaf.stalk s) :=
         isNoetherianRing_of_ringEquiv _ (V.stalkIso s).commRingCatIsoToRingEquiv.symm
-      have hs : (s : Spec B) ≠ IsLocalRing.closedPoint B := fun h => hV (h ▸ s.property)
+      have hs : (s : AlgebraicGeometry.Spec B) ≠ IsLocalRing.closedPoint B := fun h => hV (h ▸ s.property)
       have hdims : ringKrullDim (V.toScheme.presheaf.stalk s) ≤ 1 :=
         (ringKrullDim_eq_of_ringEquiv (V.stalkIso s).commRingCatIsoToRingEquiv).trans_le
           (ringKrullDim_stalk_le_one_of_ne_closedPoint B hdim s hs)
@@ -109,50 +111,50 @@ theorem isIso_morphismRestrict_of_isModification (B : CommRingCat.{u}) [IsLocalR
         (Or.inl fun η hη => isAlgebraic_residueField_of_isIso_stalkMap _ η
           (hbir.isIso_stalkMap η hη))
     choose W hmem hWfin using hW
-    let : IsZariskiLocalAtTarget (@IsFinite : MorphismProperty Scheme.{u}) :=
+    let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
-    refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsFinite.{u}) W ?_ hWfin
+    refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.IsFinite.{u}) W ?_ hWfin
     exact eq_top_iff.mpr fun s _ => TopologicalSpace.Opens.mem_iSup.mpr ⟨s, hmem s⟩
-  have : IsNormal (Spec B) := isNormal_spec_of_isIntegrallyClosed B
+  have : IsNormal (AlgebraicGeometry.Spec B) := isNormal_spec_of_isIntegrallyClosed B
   have : IsNormal V.toScheme := isNormal_of_isOpenImmersion V.ι
-  have : IsIntegral V.toScheme := isIntegral_of_isOpenImmersion V.ι
-  have hgen : genericPoint (Spec B) ∈ V :=
-    ((genericPoint_spec (Spec B)).mem_open_set_iff V.isOpen).mpr
+  have : AlgebraicGeometry.IsIntegral V.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion V.ι
+  have hgen : genericPoint (AlgebraicGeometry.Spec B) ∈ V :=
+    ((genericPoint_spec (AlgebraicGeometry.Spec B)).mem_open_set_iff V.isOpen).mpr
       (let ⟨s⟩ := hN; ⟨s.val, trivial, s.property⟩)
   have : Nonempty (p ⁻¹ᵁ V).toScheme :=
     ⟨⟨genericPoint Y, show p (genericPoint Y) ∈ V by rw [hp.1.genericPoint_eq]; exact hgen⟩⟩
-  have : IsIntegral (p ⁻¹ᵁ V).toScheme := isIntegral_of_isOpenImmersion (p ⁻¹ᵁ V).ι
+  have : AlgebraicGeometry.IsIntegral (p ⁻¹ᵁ V).toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion (p ⁻¹ᵁ V).ι
   exact isIso_of_isIntegralHom_of_isBirational_of_isNormal (p ∣_ V) hbir
 
 /-- **A modification of `Spec 𝒪_{X, x}` is an isomorphism over the punctured spectrum**, for a
 closed point `x` whose local ring is a Noetherian normal domain of dimension at most two, in the
 spelling of `AlgebraicGeometry.ModificationIsFinitePresentationAway`: the base change of the
 modification along the inclusion of the inverse image of `X ∖ {x}` is an isomorphism. -/
-theorem isIso_pullback_puncturedOpen_of_isModification {X : Scheme.{u}} (x : X)
+theorem isIso_pullback_puncturedOpen_of_isModification {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (hx : IsClosed ({x} : Set X)) [IsDomain (X.presheaf.stalk x)]
     [IsNoetherianRing (X.presheaf.stalk x)] [IsIntegrallyClosed (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) ≤ 2)
-    {Y : Scheme.{u}} (p : Y ⟶ Spec (X.presheaf.stalk x)) (hp : IsModification p) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)) (hp : IsModification p) :
     IsIso ((Over.pullback ((X.fromSpecStalk x) ⁻¹ᵁ GlueingNearPoint.puncturedOpen hx).ι).obj
       (Over.mk p)).hom := by
   set V := (X.fromSpecStalk x) ⁻¹ᵁ GlueingNearPoint.puncturedOpen hx
   have hV : IsLocalRing.closedPoint (X.presheaf.stalk x) ∉ V := by
     change X.fromSpecStalk x (IsLocalRing.closedPoint _) ∉ GlueingNearPoint.puncturedOpen hx
-    rw [Scheme.fromSpecStalk_closedPoint]
+    rw [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
     exact GlueingNearPoint.notMem_puncturedOpen hx
   have := isIso_morphismRestrict_of_isModification _ hdim p hp V hV
   change IsIso (pullback.snd p V.ι)
-  rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict]
+  rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
   infer_instance
 
 /-- **The hypothesis `ModificationIsFinitePresentationAway` holds** at a closed point of a locally
 Noetherian normal scheme whose local ring has dimension at most two. -/
-theorem modificationIsFinitePresentationAway_of_isLocallyNoetherian {X : Scheme.{u}}
-    [IsNormal X] [IsLocallyNoetherian X] (x : X) (hx : IsClosed ({x} : Set X))
+theorem modificationIsFinitePresentationAway_of_isLocallyNoetherian {X : AlgebraicGeometry.Scheme.{u}}
+    [IsNormal X] [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) (hx : IsClosed ({x} : Set X))
     (hdim : ringKrullDim (X.presheaf.stalk x) ≤ 2) :
     ModificationIsFinitePresentationAway x hx := by
   intro Y p _ hp
-  have : IsProper p := hp.2.1
+  have : AlgebraicGeometry.IsProper p := hp.2.1
   have : IsIntegrallyClosed (X.presheaf.stalk x) := IsNormal.stalk_normal x
   have hfp : FinitePresentation p := ⟨inferInstance, inferInstance, inferInstance⟩
   exact ⟨hfp, isIso_pullback_puncturedOpen_of_isModification x hx hdim p hp⟩
@@ -163,10 +165,10 @@ theorem normalModificationIsIsoAwayFromClosedPoint (A : Type u) [CommRing A] [Is
     [IsNoetherianRing A] (hdim : ringKrullDim A ≤ 2) :
     NormalModificationIsIsoAwayFromClosedPoint A := by
   intro X f hX hf x hx _ Y p _ hp
-  have : IsProper f := hf.2.1
-  have : IsIntegral X := hf.2.2
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsProper f := hf.2.1
+  have : AlgebraicGeometry.IsIntegral X := hf.2.2
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : IsIntegrallyClosed (X.presheaf.stalk x) := IsNormal.stalk_normal x
   have hdimX : topologicalKrullDim X = ringKrullDim A := by
     rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
@@ -180,3 +182,4 @@ theorem normalModificationIsIsoAwayFromClosedPoint (A : Type u) [CommRing A] [Is
 end AlgebraicGeometry
 
 end
+end Stacks

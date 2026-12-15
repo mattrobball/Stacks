@@ -81,7 +81,7 @@ theorem isPullback_affineLineBaseChange :
 
 /-- **`𝔸¹_k ×_k k̄ ≅ 𝔸¹_k̄`** over `k̄`. -/
 def affineLineBaseChangeIso :
-    pullback (affineLineStructureMap k) (Stacks.Frobenius.specAlgebraMap k kbar) ≅
+    Limits.pullback (affineLineStructureMap k) (Stacks.Frobenius.specAlgebraMap k kbar) ≅
       AffineSpace (ULift.{u} (Fin 1)) (Spec (.of kbar)) :=
   (IsPullback.of_hasPullback _ _).isoIsPullback _ _ (isPullback_affineLineBaseChange k kbar)
 
@@ -95,33 +95,33 @@ theorem affineLineBaseChangeIso_hom_over :
 
 /-- The open immersion `𝔸¹_k ×_k k̄ ≅ 𝔸¹_k̄ ⟶ ℙ¹_k̄` onto the first chart. -/
 def affineLineBaseChangeChart :
-    pullback (affineLineStructureMap k) (Stacks.Frobenius.specAlgebraMap k kbar) ⟶
-      projectiveSpaceOver 1 (Spec (.of kbar)) :=
+    Limits.pullback (affineLineStructureMap k) (Stacks.Frobenius.specAlgebraMap k kbar) ⟶
+      AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of kbar)) :=
   (affineLineBaseChangeIso k kbar).hom ≫
-    (ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar)) :
-      AffineSpace (ULift.{u} (Fin 1)) (Spec (.of kbar)) ⟶ projectiveSpaceOver 1 (Spec (.of kbar)))
+    (AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar)) :
+      AffineSpace (ULift.{u} (Fin 1)) (Spec (.of kbar)) ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of kbar)))
 
 /-- The chart is an open immersion. -/
 instance isOpenImmersion_affineLineBaseChangeChart :
     IsOpenImmersion (affineLineBaseChangeChart k kbar) := by
-  have : IsOpenImmersion (ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar))) :=
-    ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of kbar))
-  exact IsOpenImmersion.comp _ (ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar)))
+  have : IsOpenImmersion (AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar))) :=
+    AlgebraicGeometry.ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of kbar))
+  exact IsOpenImmersion.comp _ (AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar)))
 
 /-- The chart `affineLineBaseChangeChart` lies over `Spec k̄`. -/
 theorem affineLineBaseChangeChart_over :
-    affineLineBaseChangeChart k kbar ≫ (projectiveSpaceOver 1 (Spec (.of kbar)) ↘ Spec (.of kbar)) =
+    affineLineBaseChangeChart k kbar ≫ (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of kbar)) ↘ Spec (.of kbar)) =
       pullback.snd (affineLineStructureMap k) (Stacks.Frobenius.specAlgebraMap k kbar) :=
   (Category.assoc _ _ _).trans <| ((affineLineBaseChangeIso k kbar).hom ≫=
-    ProjectiveSpace.fromAffineSpace_over 1 0 (Spec (.of kbar))).trans
+    AlgebraicGeometry.ProjectiveSpace.fromAffineSpace_over 1 0 (Spec (.of kbar))).trans
       (affineLineBaseChangeIso_hom_over k kbar)
 
 /-- The image of `affineLineBaseChangeChart` is the image of the first affine chart of `ℙ¹_k̄`. -/
 theorem range_affineLineBaseChangeChart :
     Set.range (affineLineBaseChangeChart k kbar).base =
-      Set.range (ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar))).base := by
+      Set.range (AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar))).base := by
   let e := affineLineBaseChangeIso k kbar
-  let V := ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar))
+  let V := AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of kbar))
   ext y
   constructor
   · rintro ⟨x, rfl⟩
@@ -134,13 +134,13 @@ theorem range_affineLineBaseChangeChart :
 
 /-- **`𝔸¹_k ×_k k̄ ⊆ ℙ¹_k̄`**, a compactification over `k̄` of the base change of `𝔸¹_k`. -/
 def affineLineBaseChangeCompactification :
-    CompactificationOf (Over.mk
+    AlgebraicGeometry.CompactificationOf (Over.mk
       (pullback.snd (affineLineStructureMap k) (Stacks.Frobenius.specAlgebraMap k kbar))) where
   obj := StructuredArrow.mk
-    (Y := Over.mk (projectiveSpaceOver 1 (Spec (.of kbar)) ↘ Spec (.of kbar)))
+    (Y := Over.mk (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of kbar)) ↘ Spec (.of kbar)))
     (Over.homMk (affineLineBaseChangeChart k kbar) (affineLineBaseChangeChart_over k kbar))
   property := ⟨isOpenImmersion_affineLineBaseChangeChart k kbar,
-    inferInstanceAs (IsProper (projectiveSpaceOver 1 (Spec (.of kbar)) ↘ Spec (.of kbar)))⟩
+    inferInstanceAs (IsProper (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of kbar)) ↘ Spec (.of kbar)))⟩
 
 end Geometry
 
@@ -159,15 +159,15 @@ omit [Fintype k] in
 /-- **`Hⁱ_c(𝔸¹_k̄, ℤ/ℓ) ≅ Ext^i_{ℙ¹_k̄}(Λ, j_! Λ)`** for every compactification of `𝔸¹_k`,
 `j` the first chart. -/
 theorem nonempty_compactSupportSheafCohomology_unitSheaf_affineLine_iso_ext
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (i : ℕ) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (i : ℕ) :
     Nonempty ((forget₂ (ModuleCat.{u + 1} (ZMod ℓ)) AddCommGrpCat.{u + 1}).obj
         ((compactSupportSheafCohomology (ZMod ℓ) (affineLineStructureMap k) j kbar i).obj
           (unitSheaf (X := Spec (.of k[X])) ℓ)) ≅
-      AddCommGrpCat.of (Ext (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of kbar))) ℓ)
+      AddCommGrpCat.of (Abelian.Ext (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of kbar))) ℓ)
         ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ)
           (affineLineBaseChangeChart k kbar)).obj
-            (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of kbar))) ℓ)) i)) := by
-  have : LocallyOfFiniteType (affineLineStructureMap k) := locallyOfFiniteType_specPolynomial k
+            (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of kbar))) ℓ)) i)) := by
+  have : LocallyOfFiniteType (affineLineStructureMap k) := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   let g := Stacks.Frobenius.specAlgebraMap k kbar
   let f' := pullback.snd (affineLineStructureMap k) g
@@ -188,13 +188,13 @@ theorem nonempty_compactSupportSheafCohomology_unitSheaf_affineLine_iso_ext
             (ZMod ℓ)).app ⟨K, isTorsionPlus_of_finite (ZMod ℓ) _ K⟩))
   let e₄ := compactlySupportedCohomologyGroupSingleIsoExt (ZMod ℓ) kbar f' j' G i
   let eG : G ≅ (etaleModuleRestriction.{u, 0} (ZMod ℓ) ι).obj
-      (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of kbar))) ℓ) :=
+      (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of kbar))) ℓ) :=
     (etaleModuleInverseImageConstantIso.{u, 0} (ZMod ℓ)
         (pullback.fst (affineLineStructureMap k) g)).app
       (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))) ≪≫
       unitSheafIsoRestrictionOfIsOpenImmersion (ℓ := ℓ) ι
   exact ⟨(forget₂ (ModuleCat.{u + 1} (ZMod ℓ)) AddCommGrpCat.{u + 1}).mapIso (e₂ ≪≫ e₃) ≪≫ e₄ ≪≫
-    (extFunctorObj (unitSheaf (X := projectiveSpaceOver 1 (Spec (.of kbar))) ℓ) i).mapIso
+    (extFunctorObj (unitSheaf (X := AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of kbar))) ℓ) i).mapIso
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) ι).mapIso eG)⟩
 
 variable [IsAlgClosed kbar]
@@ -203,10 +203,10 @@ omit [Fintype k] in
 /-- **`Hⁱ_c(𝔸¹_k̄, ℤ/ℓ) = 0` for `i ≠ 2`**, `ℓ` invertible in `k̄`, for every compactification of
 `𝔸¹_k`. -/
 theorem subsingleton_compactSupportSheafCohomology_unitSheaf_affineLine (hℓ : IsUnit (ℓ : kbar))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (i : ℤ) (hi : i ≠ 2) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (i : ℤ) (hi : i ≠ 2) :
     Subsingleton ((compactSupportSheafCohomology (ZMod ℓ) (affineLineStructureMap k) j kbar i).obj
       (unitSheaf (X := Spec (.of k[X])) ℓ)) := by
-  have : LocallyOfFiniteType (affineLineStructureMap k) := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType (affineLineStructureMap k) := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   rcases lt_or_ge i 0 with hneg | hpos
   · have h := isZero_compactlySupportedCohomologyGroup_single_of_neg kbar
       (pullback.snd (affineLineStructureMap k) (Stacks.Frobenius.specAlgebraMap k kbar))
@@ -228,7 +228,7 @@ omit [Fintype k] in
 /-- **`H²_c(𝔸¹_k̄, ℤ/ℓ)` has `ℓ` elements**, `ℓ` invertible in `k̄`, for every compactification of
 `𝔸¹_k`. -/
 theorem natCard_compactSupportSheafCohomology_two_unitSheaf_affineLine (hℓ : IsUnit (ℓ : kbar))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) :
     Nat.card ((compactSupportSheafCohomology (ZMod ℓ) (affineLineStructureMap k) j kbar 2).obj
       (unitSheaf (X := Spec (.of k[X])) ℓ)) = ℓ := by
   obtain ⟨e⟩ := nonempty_compactSupportSheafCohomology_unitSheaf_affineLine_iso_ext k kbar

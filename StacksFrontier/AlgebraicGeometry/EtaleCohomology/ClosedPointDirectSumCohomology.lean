@@ -80,12 +80,12 @@ universe u
 /-- **A separably closed field is a strictly henselian local ring.** A field is a henselian
 local ring, and its residue field is the field itself: the residue map of a field is a ring
 homomorphism out of a field onto a nontrivial ring, hence bijective. -/
-public theorem StrictlyHenselianLocalRing.of_isSepClosed (K : Type*) [Field K] [IsSepClosed K] :
-    StrictlyHenselianLocalRing K :=
+public theorem _root_.Stacks.StrictlyHenselianLocalRing.of_isSepClosed (K : Type*) [Field K] [IsSepClosed K] :
+    Stacks.StrictlyHenselianLocalRing K :=
   let e : IsLocalRing.ResidueField K ≃+* K :=
     (RingEquiv.ofBijective (IsLocalRing.residue K)
       ⟨(IsLocalRing.residue K).injective, Ideal.Quotient.mk_surjective⟩).symm
-  let : IsSepClosed (IsLocalRing.ResidueField K) := IsSepClosed.of_ringEquiv e
+  let : IsSepClosed (IsLocalRing.ResidueField K) := Stacks.IsSepClosed.of_ringEquiv e
   ⟨⟩
 
 namespace Stacks.EtaleCohomology
@@ -106,7 +106,7 @@ universe pinned, which is what instance search cannot guess. -/
 local instance (priority := 10000) hasColimitsOfShape_discrete_sheaf_smallEtaleTopology
     (X : Scheme.{u}) (α : Type u) :
     HasColimitsOfShape (Discrete α) (Sheaf (smallEtaleTopology X) Ab.{u + 1}) :=
-  hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} X (Discrete α)
+  AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} X (Discrete α)
 
 /-- A single `Type u`-indexed family of abelian sheaves on the small étale site has a
 coproduct. Stated separately from the shape-level instance because instance search reaches
@@ -114,7 +114,7 @@ coproduct. Stated separately from the shape-level instance because instance sear
 local instance (priority := 10000) hasColimit_discrete_sheaf_smallEtaleTopology
     {X : Scheme.{u}} {α : Type u}
     (F : Discrete α ⥤ Sheaf (smallEtaleTopology X) Ab.{u + 1}) : HasColimit F :=
-  hasColimit_sheaf_smallEtaleTopology.{u, u + 1} X F
+  AlgebraicGeometry.Scheme.hasColimit_sheaf_smallEtaleTopology.{u, u + 1} X F
 
 /-- **Direct image of abelian sheaves on the small étale sites preserves injective objects.**
 It is the right adjoint of inverse image, which is exact and in particular preserves

@@ -170,7 +170,7 @@ theorem formallyUnramified_iff_of_isFiniteOrderThickening_source (i : X ⟶ X') 
   iff_of_isFiniteOrderThickening_source @FormallyUnramified
     (fun i j f f' _ hj hcart => formallyUnramified_iff_of_isFiniteOrderThickening i j f f' hj hcart)
     (fun g k _ => ⟨fun _ => FormallyUnramified.of_comp g k, fun hg =>
-        MorphismProperty.comp_mem _ g k hg (formallyUnramified_of_unramified k)⟩)
+        MorphismProperty.comp_mem _ g k hg (AlgebraicGeometry.formallyUnramified_of_unramified k)⟩)
     i j f f' hi hj hcart
 
 /-- **Stacks 09ZW, part (6), with finite order on the source.** In a cartesian square
@@ -178,8 +178,8 @@ theorem formallyUnramified_iff_of_isFiniteOrderThickening_source (i : X ⟶ X') 
 unramified exactly when `f'` is. -/
 theorem unramified_iff_of_isFiniteOrderThickening_source (i : X ⟶ X') (j : S ⟶ S')
     (f : X ⟶ S) (f' : X' ⟶ S') (hi : IsFiniteOrderThickening i) (hj : IsClosedImmersion j)
-    (hcart : IsPullback i f f' j) : Unramified f ↔ Unramified f' := by
-  simp only [unramified_iff_locallyOfFiniteType_and_formallyUnramified]
+    (hcart : IsPullback i f f' j) : AlgebraicGeometry.Unramified f ↔ AlgebraicGeometry.Unramified f' := by
+  simp only [AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified]
   exact and_congr (locallyOfFiniteType_iff_of_isFiniteOrderThickening_source i j f f' hi hj hcart)
     (formallyUnramified_iff_of_isFiniteOrderThickening_source i j f f' hi hj hcart)
 

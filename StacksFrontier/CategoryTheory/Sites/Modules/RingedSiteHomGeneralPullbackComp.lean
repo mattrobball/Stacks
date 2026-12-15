@@ -47,13 +47,15 @@ schemes in this development is stated at.  The proof is the same two lines.
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe uX vX uY vY uZ vZ w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}} {Z : RingedSite.{uZ, vZ, w}}
 
@@ -100,3 +102,4 @@ public def HomGeneral.pullbackModulesGeneralCompIso (f : HomGeneral X Y) (g : Ho
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

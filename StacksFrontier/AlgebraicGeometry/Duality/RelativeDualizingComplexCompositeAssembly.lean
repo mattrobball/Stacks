@@ -37,21 +37,23 @@ pushforward along a closed immersion is fully faithful on modules) gives the cla
 * [Stacks Project, Tag 0A77](https://stacks.math.columbia.edu/tag/0A77)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImmersion
 
 section
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
 
 /-- **`R ℰom(𝒪_X, L pr₁^*K|_W) ≅ 𝒪_X[0]` is detected after `Δ_*`.** The pushforward along the
 closed immersion `Δ` commutes with cohomology sheaves and is fully faithful on modules, so an
@@ -66,7 +68,7 @@ theorem nonempty_diagonalExactSupport_iso_of_pushforward (K : DerivedCategory X.
   let F := RingedSpaceModuleAdjunction.modulePushforward D.diagQuotient.i
   let E := D.diagonalExactSupport K
   let hff := Stacks.ToposBridge.fullyFaithfulModulePushforward D.diag.toLRSHom.toShHom
-    (IsClosedImmersion.isClosedEmbedding D.diag).isInducing
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding D.diag).isInducing
     (Stacks.ClosedImmersion.isLocallySurjective_c_toShHom D.diag)
   have hH : ∀ n : ℤ, (DerivedCategory.homologyFunctor X.Modules n).obj (structureSingle X) ≅
       (DerivedCategory.homologyFunctor X.Modules n).obj E := fun n =>
@@ -88,7 +90,7 @@ theorem nonempty_diagonalExactSupport_iso_of_pushforward (K : DerivedCategory X.
 
 end
 
-variable {X Y S : Scheme.{u}} {g : X ⟶ S} {f : Y ⟶ X} (Dg : DiagonalOpen g) (Df : DiagonalOpen f)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S} {f : Y ⟶ X} (Dg : DiagonalOpen g) (Df : DiagonalOpen f)
 
 /-- The closed immersion `δ : V ⟶ W'`, read as a closed quotient morphism of ringed spaces. -/
 abbrev compQuotient : RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.{u} :=
@@ -144,3 +146,4 @@ theorem nonempty_comp_diagonalExactSupport_iso (E M : DerivedCategory Y.Modules)
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

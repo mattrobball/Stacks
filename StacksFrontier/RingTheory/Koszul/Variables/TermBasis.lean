@@ -54,6 +54,7 @@ exterior degree zero and the induced contraction on `K_j ⊗_P I ^ n`.
 * [Stacks Project, Tag 08RE](https://stacks.math.columbia.edu/tag/08RE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -62,6 +63,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- The functional on the free module `E →₀ A[E]` sending the basis vector at `e` to the
 variable `X e`. -/
@@ -589,3 +591,4 @@ lemma variableDivX_X_mul_other
 end MvPolynomial
 
 end
+end Stacks

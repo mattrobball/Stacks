@@ -31,6 +31,7 @@ to the structure sheaf on the nose, so perfectness of complexes is carried both 
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -45,19 +46,20 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS)
 
 section Derived
 
 variable {Z : AlgebraicSpaces B W hW} {Y : AlgebraicSpaces B S hS}
-  (ε : (OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
+  (ε : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
   [HasDerivedCategory (Modules.{u, u} B S hS Y.obj Y.property)]
   [HasDerivedCategory (Modules.{u, u} B W hW Z.obj Z.property)]
 
@@ -113,3 +115,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

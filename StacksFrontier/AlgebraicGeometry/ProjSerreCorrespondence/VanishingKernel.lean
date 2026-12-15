@@ -39,7 +39,7 @@ identification** in the proof of Stacks 0BXF: a finitely generated graded `A`-mo
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace DirectSum
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (associatedModuleSheaf associatedModuleSheafStandardOpenEquiv degreeZeroFraction)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
 open scoped Stacks.GradedLocalization
@@ -162,7 +162,7 @@ public theorem gradeEventuallyZero_of_isZero_of_adjoin [IsNoetherianRing S]
     (hX : IsZero (associatedModuleSheaf 𝒮 X.grade)) :
     GradeEventuallyZero 𝒮 d X := by
   classical
-  have : IsNoetherian S X.carrier := isNoetherian_of_isNoetherianRing_of_finite S X.carrier
+  have : _root_.IsNoetherian S X.carrier := isNoetherian_of_isNoetherianRing_of_finite S X.carrier
   set G : Set X.carrier := {x | ∃ j : ℤ, (d : ℤ) ∣ j ∧ x ∈ X.grade j} with hGdef
   obtain ⟨s, hs⟩ := IsNoetherian.noetherian (Submodule.span S G)
   have hsub : ∀ y ∈ s, ∃ t : Finset X.carrier,

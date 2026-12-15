@@ -49,15 +49,17 @@ an equivalence of derived categories of modules.
 * [Stacks Project, Tag 09WC](https://stacks.math.columbia.edu/tag/09WC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Pseudofunctor
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 open EtaleComponent SimplicialSpacesEtaleSite
@@ -169,7 +171,7 @@ theorem etaleSiteComparison_map_ι {b : SimplexCategoryᵒᵖ} {y z : EtaleCompo
       (degreeInclusion A.left b.unop).map ((realizeFunctor b.unop).map g) := by
   refine Hom.ext rfl ?_
   have h := (etaleTotalToSpacesιIso A b).hom.naturality g
-  simp only [etaleTotalToSpacesιIso, CoGrothendieck.ιCompFunctorFrom] at h
+  simp only [etaleTotalToSpacesιIso, CategoryTheory.Pseudofunctor.CoGrothendieck.ιCompFunctorFrom] at h
   exact h
 
 /-- The two restrictions of a sieve of the total site to `U_{n, spaces, étale}` agree: through
@@ -291,3 +293,4 @@ theorem isEquivalence_derivedPullback_etaleSiteComparisonRingedToposHom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

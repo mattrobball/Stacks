@@ -50,8 +50,8 @@ arbitrary cartesian square; the proof is the same, through the square-generic le
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -59,8 +59,8 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.DerivedGlobalCupProduct Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.LerayCupPairing
 open Stacks.Cohomology.HomologyPullback Stacks.Cohomology.DerivedBaseChange
-open Stacks.DeRhamDirectImage AlgebraicGeometry.DeRhamCohomologyDirectImage Stacks.DeRhamBaseChange
-open AlgebraicGeometry.ProperSmoothDeRham
+open Stacks.DeRhamDirectImage _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage Stacks.DeRhamBaseChange
+open _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open scoped Stacks.StandardDerivedModel
 
 universe u
@@ -96,8 +96,8 @@ theorem deRhamBaseChangeComparison_homologyPullback (w : g' ≫ f = f' ≫ g) (m
   rw [hadj]
   have h := deRhamCohomologyAbelianIsoDeRhamCohomology_deRhamCohomologyPullback g' f' f g w m
     ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m).inv.hom
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m).inv.hom
       z)
   erw [Iso.inv_hom_id_apply] at h
   exact h.symm
@@ -118,7 +118,7 @@ theorem lerayCohomologyIso_deRhamUnboundedBaseChange_homologyPullback (m : ℤ)
           ((lerayCohomologyIso (inverseImageBaseProjection f)
             (DerivedCategory.Q.obj (deRhamCochainComplex f)) m).inv z))) =
       deRhamPullbackSquare g' f' f g hsq.w m z :=
-  (DeRhamLerayHirsch.lerayCohomologyIso_derivedBaseChangeMap_comp
+  (AlgebraicGeometry.DeRhamLerayHirsch.lerayCohomologyIso_derivedBaseChangeMap_comp
     (inverseImageBaseMap g' f' f g hsq.w) (inverseImageBaseProjection f')
     (inverseImageBaseProjection f) g.toLRSHom.toShHom
     (inverseImageBaseMap_comp_inverseImageBaseProjection _ _ f _ hsq.w)

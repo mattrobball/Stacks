@@ -37,9 +37,10 @@ coproduct.
 * [Stacks Project, Tag 0F15](https://stacks.math.columbia.edu/tag/0F15)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v₁ u₁ u
 
@@ -65,6 +66,7 @@ lemma Sheaf.injective_app_of_mono {C : Type u₁} [Category.{v₁} C]
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Covering sieves of a big fppf site are jointly surjective on points -/
 
@@ -75,11 +77,11 @@ lemma BigFppfSite.exists_mem_range_of_mem_precoverage (B : BigFppfSite.{u}) {X :
   obtain ⟨E, rfl, hE⟩ := hR
   have h1 : Presieve.ofArrows (fun i => B.inclusion.obj (E.X i))
       (fun i => B.inclusion.map (E.f i)) ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj X) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj X) := by
     have h2 := B.isFppfCovering_of_isCovering hE
     rw [IsFppfCovering, Precoverage.mem_comap_iff] at h2
     rwa [PreZeroHypercover.presieve₀, Presieve.map_ofArrows] at h2
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at h1
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at h1
   obtain ⟨i, hi⟩ := h1.1 x
   exact ⟨E.X i, E.f i, ⟨i⟩, hi⟩
 
@@ -99,7 +101,7 @@ theorem BigFppfSite.exists_mem_arrows_mem_range (B : BigFppfSite.{u}) {X : B.Sch
   | pullback X S _ Y f ih =>
       intro y
       obtain ⟨Z, g, hg, z, hz⟩ := ih (B.inclusion.map f y)
-      obtain ⟨p, hp₁, hp₂⟩ := Scheme.exists_preimage_of_isPullback
+      obtain ⟨p, hp₁, hp₂⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
         ((IsPullback.of_hasPullback f g).map B.inclusion) y z hz.symm
       exact ⟨Limits.pullback f g, Limits.pullback.fst f g,
         by simpa [Limits.pullback.condition] using S.downward_closed hg (pullback.snd f g),
@@ -109,10 +111,10 @@ theorem BigFppfSite.exists_mem_arrows_mem_range (B : BigFppfSite.{u}) {X : B.Sch
       obtain ⟨Z, g, hg, z, hz⟩ := ih₁ x
       obtain ⟨W, h, hh, w, hw⟩ := ih₂ hg z
       refine ⟨W, h ≫ g, hh, w, ?_⟩
-      rw [B.inclusion.map_comp, Scheme.Hom.comp_apply, hw, hz]
+      rw [B.inclusion.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw, hz]
 
 /-- Every covering sieve of the big fppf site over `S` is jointly surjective on points. -/
-theorem BigFppfOver.exists_mem_arrows_mem_range (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem BigFppfOver.exists_mem_arrows_mem_range (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : BigFppfOver B S hS} {R : Sieve X}
     (hR : R ∈ BigFppfOver.topology B S hS X) (x : (BigFppfOver.toScheme B S hS).obj X) :
     ∃ (Y : BigFppfOver B S hS) (f : Y ⟶ X), R.arrows f ∧
@@ -125,7 +127,7 @@ theorem BigFppfOver.exists_mem_arrows_mem_range (B : BigFppfSite.{u}) (S : Schem
 
 section Decomposition
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `P` be a coproduct of sheaves `F i` on the big fppf site over `S`, with legs `ι i`, and
 let `x` be a section of `P` over `W`. For every index `i₀` there is an open subobject `W₀ ⟶ W`
@@ -136,7 +138,7 @@ theorem Sheaf.exists_isOpenImmersion_piece_of_isColimit_cofan {I : Type w}
     {P : Sheaf (BigFppfOver.topology B S hS) (Type u)} (ι : ∀ i, F i ⟶ P)
     (hP : IsColimit (Cofan.mk P ι)) (W : BigFppfOver B S hS) (x : P.obj.obj (op W)) (i₀ : I) :
     ∃ (W₀ : BigFppfOver B S hS) (p : W₀ ⟶ W),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map p) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map p) ∧
       (∃ z : (F i₀).obj.obj (op W₀), (ι i₀).hom.app (op W₀) z = P.obj.map p.op x) ∧
       ∀ (T : BigFppfOver B S hS) (t : T ⟶ W),
         (∃ z : (F i₀).obj.obj (op T), (ι i₀).hom.app (op T) z = P.obj.map t.op x) →
@@ -147,7 +149,7 @@ theorem Sheaf.exists_isOpenImmersion_piece_of_isColimit_cofan {I : Type w}
     BigFppfOver.isSheaf_yoneda_obj B S hS _
   set Y : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨_, hΩ⟩
   set κ : ∀ i, F i ⟶ Y := fun i => ObjectProperty.homMk
-    (Presheaf.constToYoneda (F i).obj
+    (CategoryTheory.Presheaf.constToYoneda (F i).obj
       (if i = i₀ then (coprod.inl : ⊤_ (BigFppfOver B S hS) ⟶ _) else coprod.inr))
   set χ := Cofan.IsColimit.desc hP κ
   have key : ∀ (i : I) (T : BigFppfOver B S hS) (z : (F i).obj.obj (op T)),
@@ -155,11 +157,11 @@ theorem Sheaf.exists_isOpenImmersion_piece_of_isColimit_cofan {I : Type w}
         = terminal.from T ≫
           (if i = i₀ then (coprod.inl : ⊤_ (BigFppfOver B S hS) ⟶ _) else coprod.inr) :=
     fun i T z => congrArg (fun m : F i ⟶ Y => m.hom.app (op T) z)
-      (Limits.comp_cofan_isColimit_desc hP κ i)
+      (CategoryTheory.Limits.comp_cofan_isColimit_desc hP κ i)
   have hnat : ∀ (T T' : BigFppfOver B S hS) (t : T ⟶ T') (y : P.obj.obj (op T')),
       χ.hom.app (op T) (P.obj.map t.op y) = t ≫ χ.hom.app (op T') y :=
     fun T T' t y => NatTrans.naturality_apply χ.hom t.op y
-  have hinl : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
+  have hinl : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
       (coprod.inl : ⊤_ (BigFppfOver B S hS) ⟶ _)) :=
     isOpenImmersion_left_of_isColimit_binaryCofan
       (isColimitBinaryCofanToSchemeMap (B := B) (hS := hS) (⊤_ _) (⊤_ _))
@@ -169,7 +171,7 @@ theorem Sheaf.exists_isOpenImmersion_piece_of_isColimit_cofan {I : Type w}
   refine ⟨W₀, p, ?_, ?_, ?_⟩
   · rw [hpdef, ← PreservesPullback.iso_hom_fst (BigFppfOver.toScheme B S hS) c
       (coprod.inl : ⊤_ (BigFppfOver B S hS) ⟶ _)]
-    exact IsOpenImmersion.comp _ _
+    exact AlgebraicGeometry.IsOpenImmersion.comp _ _
   · have hFsheaf : Presieve.IsSheaf (BigFppfOver.topology B S hS) (F i₀).obj :=
       (isSheaf_iff_isSheaf_of_type _ _).1 (F i₀).property
     have hPsheaf : Presieve.IsSheaf (BigFppfOver.topology B S hS) P.obj :=
@@ -215,13 +217,13 @@ theorem Sheaf.exists_isOpenImmersion_piece_of_isColimit_cofan {I : Type w}
             (fun m : (BigFppfOver.toScheme B S hS).obj T ⟶
               (BigFppfOver.toScheme B S hS).obj _ => m y)
             (congrArg (BigFppfOver.toScheme B S hS).map (h1.symm.trans h2))
-          simp only [Functor.map_comp, Scheme.Hom.comp_apply] at h3
+          simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at h3
           exact ne_of_isColimit_binaryCofan
             (isColimitBinaryCofanToSchemeMap (B := B) (hS := hS) (⊤_ _) (⊤_ _)) _ _ h3.symm
         have hbot : (⊥ : Sieve T) ∈ BigFppfOver.topology B S hS T :=
           BigFppfOver.bot_mem_topology T hempty
-        obtain ⟨z'⟩ := hFsheaf.nonempty_obj_of_bot_mem _ hbot
-        exact ⟨z', (hPsheaf.subsingleton_obj_of_bot_mem _ hbot).elim _ _⟩
+        obtain ⟨z'⟩ := (CategoryTheory.Presieve.IsSheaf.nonempty_obj_of_bot_mem (hA := hFsheaf) _ hbot)
+        exact ⟨z', ((CategoryTheory.Presieve.IsSheaf.subsingleton_obj_of_bot_mem (hA := hPsheaf) _ hbot)).elim _ _⟩
     have hchoice : ∀ (T : BigFppfOver B S hS) (t : T ⟶ W₀), R.arrows t →
         ∃ z : (F i₀).obj.obj (op T),
           (ι i₀).hom.app (op T) z = P.obj.map t.op (P.obj.map p.op x) := fun _ _ h => h
@@ -251,7 +253,7 @@ theorem Sheaf.exists_clopen_decomposition_of_isColimit_cofan {I : Type w}
     {P : Sheaf (BigFppfOver.topology B S hS) (Type u)} (ι : ∀ i, F i ⟶ P)
     (hP : IsColimit (Cofan.mk P ι)) (W : BigFppfOver B S hS) (x : P.obj.obj (op W)) :
     ∃ (W' : I → BigFppfOver B S hS) (p : ∀ i, W' i ⟶ W),
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p i))) ∧
       (∀ i, ∃ z : (F i).obj.obj (op (W' i)),
         (ι i).hom.app (op (W' i)) z = P.obj.map (p i).op x) ∧
       (∀ i i', i ≠ i' → ∀ (y : (BigFppfOver.toScheme B S hS).obj (W' i))
@@ -277,7 +279,7 @@ theorem Sheaf.exists_clopen_decomposition_of_isColimit_cofan {I : Type w}
         NatTrans.naturality_apply (ι i').hom (Limits.pullback.snd (p i) (p i')).op z', hz, hz']
       simp only [← Functor.map_comp_apply, ← op_comp, Limits.pullback.condition]
     have hempty := Sheaf.isEmpty_toScheme_of_eq_of_ne ι hP hii' _ _ hx
-    obtain ⟨q, -, -⟩ := Scheme.exists_preimage_of_isPullback
+    obtain ⟨q, -, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
       ((IsPullback.of_hasPullback (p i) (p i')).map (BigFppfOver.toScheme B S hS)) y y' hyy'
     exact hempty.false q
   · intro w
@@ -289,7 +291,7 @@ theorem Sheaf.exists_clopen_decomposition_of_isColimit_cofan {I : Type w}
     obtain ⟨i, z, hz⟩ := ht'
     obtain ⟨t', ht'⟩ := huniv i T t ⟨z, hz⟩
     refine ⟨i, (BigFppfOver.toScheme B S hS).map t' y, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, ht', hy]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ht', hy]
 
 /-! ### The atlas morphism of a coproduct of algebraic spaces -/
 
@@ -305,11 +307,11 @@ theorem exists_hom_yoneda_of_isColimit_cofan {I : Type w}
   classical
   have hPsheaf : Presieve.IsSheaf (BigFppfOver.topology B S hS) P.obj :=
     (isSheaf_iff_isSheaf_of_type _ _).1 P.property
-  have hoi : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
+  have hoi : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
     isOpenImmersion_toScheme_map_cofan hV i
   have hjmono : ∀ i, Mono (j i) := fun i =>
     have := hoi i
-    (BigFppfOver.toScheme B S hS).mono_of_mono_map (IsOpenImmersion.mono _)
+    (BigFppfOver.toScheme B S hS).mono_of_mono_map (AlgebraicGeometry.IsOpenImmersion.mono _)
   have hindep : ∀ (T : BigFppfOver B S hS) (i i' : I) (h : T ⟶ U i) (h' : T ⟶ U i'),
       h ≫ j i = h' ≫ j i' →
       (ι i).hom.app (op T) ((f i).app (op T) h)
@@ -325,11 +327,11 @@ theorem exists_hom_yoneda_of_isColimit_cofan {I : Type w}
           (fun m : (BigFppfOver.toScheme B S hS).obj T ⟶
             (BigFppfOver.toScheme B S hS).obj V => m y)
           (congrArg (BigFppfOver.toScheme B S hS).map hcomp)
-        simp only [Functor.map_comp, Scheme.Hom.comp_apply] at h1
+        simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at h1
         exact ne_toScheme_map_cofan hV hii' _ _ h1
       have hbot : (⊥ : Sieve T) ∈ BigFppfOver.topology B S hS T :=
         BigFppfOver.bot_mem_topology T hempty
-      exact (hPsheaf.subsingleton_obj_of_bot_mem _ hbot).elim _ _
+      exact ((CategoryTheory.Presieve.IsSheaf.subsingleton_obj_of_bot_mem (hA := hPsheaf) _ hbot)).elim _ _
   have hcov : Sieve.ofArrows U j ∈ BigFppfOver.topology B S hS V :=
     BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS j hoi fun w =>
       Set.mem_iUnion.1 ((iUnion_range_toScheme_map_cofan hV).symm ▸ Set.mem_univ w)
@@ -367,3 +369,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

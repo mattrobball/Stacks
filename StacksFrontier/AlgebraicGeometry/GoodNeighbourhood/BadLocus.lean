@@ -26,9 +26,10 @@ irreducible of dimension `d`. This is the input `R₁` of the Bertini argument o
   the singular locus has dimension at most `d - 2`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace Stacks.Chow IsLocalRing
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Opposite _root_.TopologicalSpace Stacks.Chow _root_.IsLocalRing
 
 universe u
 
@@ -47,7 +48,7 @@ private theorem eq_genericPoint_of_closure_mem_irreducibleComponents {Y : Scheme
 
 /-- **The dimension of an integral scheme containing a nonempty open smooth of relative dimension
 `d` is `d`**, read at its generic point. -/
-theorem relativeDimension_genericPoint_eq_of_opens [LocallyOfFiniteType p] [IsIntegral X]
+theorem relativeDimension_genericPoint_eq_of_opens [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X]
     (W : X.Opens) [Nonempty W] (d : ℕ) [SmoothOfRelativeDimension d (W.ι ≫ p)] :
     relativeDimension (fieldChowSituation k).dimensionFunction p (genericPoint X) = d := by
   have h1 := relativeDimension_genericPoint_of_smoothOfRelativeDimension d (W.ι ≫ p)
@@ -59,7 +60,7 @@ theorem relativeDimension_genericPoint_eq_of_opens [LocallyOfFiniteType p] [IsIn
 /-- **A normal integral scheme over an algebraically closed field is smooth of the right
 relative dimension away from a closed set of dimension at most `d - 2`.** -/
 theorem relativeDimension_add_two_le_of_not_subschemeSmoothAt_bot [IsAlgClosed k]
-    [LocallyOfFiniteType p] [IsIntegral X] [IsNormal X] (W : X.Opens) [Nonempty W] (d : ℕ)
+    [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] [IsNormal X] (W : X.Opens) [Nonempty W] (d : ℕ)
     [SmoothOfRelativeDimension d (W.ι ≫ p)] (z : X)
     (hz : ¬ SubschemeSmoothAt p (⊥ : X.IdealSheafData) d z) :
     relativeDimension (fieldChowSituation k).dimensionFunction p z + 2 ≤ d := by
@@ -163,3 +164,4 @@ theorem relativeDimension_add_two_le_of_not_subschemeSmoothAt_bot [IsAlgClosed k
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

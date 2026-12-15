@@ -76,13 +76,15 @@ universe, which is where the abelian internal hom `ℋom(-, F)` of Stacks 0D7X l
 * [Stacks Project, Tag 01GB](https://stacks.math.columbia.edu/tag/01GB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ u₁ v₂ u₂ v u
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 variable {A : Type u₁} [Category.{v₁} A] [Preadditive A]
   {B : Type u₂} [Category.{v₂} B] [Preadditive B]
@@ -93,7 +95,7 @@ differential is `G` applied to the alternating sum of the face maps. -/
 def mapAlternatingFaceMapComplexOp (G : Aᵒᵖ ⥤ B) [G.Additive] (X : SimplicialObject A) :
     CochainComplex B ℕ :=
   ((G.rightOp.mapHomologicalComplex (ComplexShape.down ℕ)).obj
-    ((alternatingFaceMapComplex A).obj X)).unop
+    ((AlgebraicTopology.alternatingFaceMapComplex A).obj X)).unop
 
 /-- The differential of `AlgebraicTopology.mapAlternatingFaceMapComplexOp` is the alternating
 sum of the images of the face maps. -/
@@ -104,10 +106,10 @@ theorem mapAlternatingFaceMapComplexOp_d (G : Aᵒᵖ ⥤ B) [G.Additive] (X : S
         (mapAlternatingFaceMapComplexOp G X).X n ⟶
           (mapAlternatingFaceMapComplexOp G X).X (n + 1)) := by
   change (((G.rightOp.mapHomologicalComplex (ComplexShape.down ℕ)).obj
-      ((alternatingFaceMapComplex A).obj X)).unop).d n (n + 1) = _
+      ((AlgebraicTopology.alternatingFaceMapComplex A).obj X)).unop).d n (n + 1) = _
   rw [HomologicalComplex.unop_d, Functor.mapHomologicalComplex_obj_d,
-    alternatingFaceMapComplex_obj_d]
-  simp only [AlternatingFaceMapComplex.objD, Functor.map_sum, Functor.map_zsmul,
+    AlgebraicTopology.alternatingFaceMapComplex_obj_d]
+  simp only [AlgebraicTopology.AlternatingFaceMapComplex.objD, Functor.map_sum, Functor.map_zsmul,
     unop_sum, unop_zsmul]
   rfl
 
@@ -115,17 +117,17 @@ theorem mapAlternatingFaceMapComplexOp_d (G : Aᵒᵖ ⥤ B) [G.Additive] (X : S
 alternating sum of its coface maps. -/
 @[sga "4 Vbis 2.3.9" "more general"]
 private theorem alternatingCofaceMapComplex_obj_d (Y : CosimplicialObject B) (n : ℕ) :
-    ((alternatingCofaceMapComplex B).obj Y).d n (n + 1) =
-      AlternatingCofaceMapComplex.objD Y n := by
+    ((AlgebraicTopology.alternatingCofaceMapComplex B).obj Y).d n (n + 1) =
+      AlgebraicTopology.AlternatingCofaceMapComplex.objD Y n := by
   change CochainComplex.of.d (fun m => Y.obj (SimplexCategory.mk m))
-    (AlternatingCofaceMapComplex.objD Y) n (n + 1) = _
+    (AlgebraicTopology.AlternatingCofaceMapComplex.objD Y) n (n + 1) = _
   exact CochainComplex.of_d _ _ _
 
 /-- The two complexes of `AlgebraicTopology.alternatingCofaceMapComplexRightOpIso` have the same
 differentials: both are the alternating sum of the images under `G` of the face maps of `X`. -/
 theorem alternatingCofaceMapComplex_rightOp_d (G : Aᵒᵖ ⥤ B) [G.Additive]
     (X : SimplicialObject A) (n : ℕ) :
-    ((alternatingCofaceMapComplex B).obj (X.rightOp ⋙ G)).d n (n + 1) =
+    ((AlgebraicTopology.alternatingCofaceMapComplex B).obj (X.rightOp ⋙ G)).d n (n + 1) =
       (mapAlternatingFaceMapComplexOp G X).d n (n + 1) :=
   (alternatingCofaceMapComplex_obj_d _ n).trans
     (mapAlternatingFaceMapComplexOp_d G X n).symm
@@ -135,7 +137,7 @@ into the alternating-coface complex of the resulting cosimplicial object.** Both
 `G(X_n)` in degree `n` and the alternating sum of the images of the face maps as differential, so
 the comparison is the identity in every degree. -/
 def alternatingCofaceMapComplexRightOpIso (G : Aᵒᵖ ⥤ B) [G.Additive] (X : SimplicialObject A) :
-    (alternatingCofaceMapComplex B).obj (X.rightOp ⋙ G) ≅
+    (AlgebraicTopology.alternatingCofaceMapComplex B).obj (X.rightOp ⋙ G) ≅
       mapAlternatingFaceMapComplexOp G X :=
   HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _) (by
     rintro i j (rfl : i + 1 = j)
@@ -160,7 +162,7 @@ instance internalHomFunctor_additive {C : Type u} [Category.{v} C] (J : Grothend
 
 namespace CategoryTheory.SimplicialSemiRepresentable
 
-open AlgebraicTopology
+open AlgebraicTopology _root_.AlgebraicTopology
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
   (K : SimplicialObject (FormalCoproduct.{u} C))
@@ -246,3 +248,4 @@ theorem augmentedCechComplex_eq_augment_cechComplex (F : Sheaf J AddCommGrpCat.{
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

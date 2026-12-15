@@ -39,11 +39,13 @@ bare category (`derived_comp_chain`, `comp_chain_homotopy`, `ι_comp₄_f_eq`), 
 because the objects carry several definitionally equal spellings that a rewrite cannot cross.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 /-- Two composites of isomorphisms agree exactly when the composites of their inverses do. -/
 theorem hom_comp₄_eq_iff_inv {C : Type*} [Category C] {X₀ X₁ X₂ X₃ X₄ Y : C}
@@ -281,7 +283,7 @@ theorem transportComplexIso_comp (K : CochainComplex A ℤ) (L : CochainComplex 
             ((G₂.mapHomologicalComplex (ComplexShape.up ℤ)).obj L)) F'' (ComplexShape.up ℤ)
           p q n hpq := by
     simp [HomologicalComplex.ι_mapBifunctorMap]
-  have h₃ := Functor.ι_mapBifunctorTotalIso_inv F' F'' H₁ H₂ H₃ η (ComplexShape.up ℤ)
+  have h₃ := CategoryTheory.Functor.ι_mapBifunctorTotalIso_inv F' F'' H₁ H₂ H₃ η (ComplexShape.up ℤ)
     (ComplexShape.up ℤ) (c := ComplexShape.up ℤ) hη₁ hη₂
     ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
     ((G₂.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) p q n hpq
@@ -292,9 +294,9 @@ theorem transportComplexIso_comp (K : CochainComplex A ℤ) (L : CochainComplex 
       H₃.map (ε (K.X p) (L.X q)).inv ≫
         H₃.map (G₃.map (HomologicalComplex.ιMapBifunctor K L F (ComplexShape.up ℤ) p q n hpq)) := by
     rw [Functor.mapHomologicalComplex_map_f, ← H₃.map_comp, ← H₃.map_comp]
-    exact congrArg H₃.map (Functor.ι_mapBifunctorTotalIso_inv F F' G₁ G₂ G₃ ε
+    exact congrArg H₃.map (CategoryTheory.Functor.ι_mapBifunctorTotalIso_inv F F' G₁ G₂ G₃ ε
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) (c := ComplexShape.up ℤ) hε₁ hε₂ K L p q n hpq)
-  have h₅ := Functor.ι_mapBifunctorTotalIso_inv F F'' K₁ K₂ K₃ κ (ComplexShape.up ℤ)
+  have h₅ := CategoryTheory.Functor.ι_mapBifunctorTotalIso_inv F F'' K₁ K₂ K₃ κ (ComplexShape.up ℤ)
     (ComplexShape.up ℤ) (c := ComplexShape.up ℤ) hκ₁ hκ₂ K L p q n hpq
   have h₆ : K₃.map (HomologicalComplex.ιMapBifunctor K L F (ComplexShape.up ℤ) p q n hpq) ≫
       ((Functor.mapHomologicalComplexCompIso c₃ (ComplexShape.up ℤ)).inv.app
@@ -408,11 +410,11 @@ def derivedTransportCompNatTrans :
     Functor.whiskerLeft G₁.mapDerivedCategory
       (Functor.whiskerRight (derivedTransportIso F' F'' H₁ H₂ H₃ η hη₁ hη₂ hH₁ hH₂).hom
         ((Functor.whiskeringLeft _ _ _).obj G₂.mapDerivedCategory)) ≫
-    Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfIso c₁).inv
+    Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso c₁).inv
       (derivedBifunctor F'' ⋙ (Functor.whiskeringLeft _ _ _).obj
         (G₂.mapDerivedCategory ⋙ H₂.mapDerivedCategory)) ≫
     Functor.whiskerLeft (K₁.mapDerivedCategory ⋙ derivedBifunctor F'')
-      ((Functor.whiskeringLeft _ _ _).map (Functor.mapDerivedCategoryCompIsoOfIso c₂).inv)
+      ((Functor.whiskeringLeft _ _ _).map (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso c₂).inv)
 
 /-- The comparison of the composite functors with `K₃`, followed by the transport along the
 `Kᵢ`, as a natural transformation of bifunctors on the derived categories. -/
@@ -422,7 +424,7 @@ def derivedTransportDirectNatTrans :
       K₁.mapDerivedCategory ⋙ derivedBifunctor F'' ⋙
         (Functor.whiskeringLeft _ _ _).obj K₂.mapDerivedCategory :=
   Functor.whiskerLeft (derivedBifunctor F)
-      ((Functor.whiskeringRight _ _ _).map (Functor.mapDerivedCategoryCompIsoOfIso c₃).inv) ≫
+      ((Functor.whiskeringRight _ _ _).map (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso c₃).inv) ≫
     (derivedTransportIso F F'' K₁ K₂ K₃ κ hκ₁ hκ₂ hK₁ hK₂).hom
 
 include hc in
@@ -471,15 +473,15 @@ theorem derivedTransportCompNatTrans_eq :
   have hf := inv_comp_map_inv_comp_eq H₁.mapDerivedCategory
     (H₁.mapDerivedCategoryFactorsh.app ((G₁.mapHomotopyCategory (ComplexShape.up ℤ)).obj X₁.obj))
     (G₁.mapDerivedCategoryFactorsh.app X₁.obj) _ _
-    (Functor.mapDerivedCategoryCompIsoOfIso_inv_app c₁ X₁.obj)
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso_inv_app c₁ X₁.obj)
   have hg := inv_comp_map_inv_comp_eq H₂.mapDerivedCategory
     (H₂.mapDerivedCategoryFactorsh.app ((G₂.mapHomotopyCategory (ComplexShape.up ℤ)).obj X₂.obj))
     (G₂.mapDerivedCategoryFactorsh.app X₂.obj) _ _
-    (Functor.mapDerivedCategoryCompIsoOfIso_inv_app c₂ X₂.obj)
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso_inv_app c₂ X₂.obj)
   have hΦ := bifunctor_map_chain (derivedBifunctor F'') _ _ _ _ _ _ _ _ _ _ hf hg
-  have hγ := (Functor.mapDerivedCategoryCompIsoOfIso c₃).inv.naturality
+  have hγ := (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso c₃).inv.naturality
     (((homotopyComparisonRightIso F).hom.app X₁.obj).app X₂)
-  have hγ' := Functor.mapDerivedCategoryCompIsoOfIso_inv_app c₃
+  have hγ' := CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso_inv_app c₃
     (((homotopyBifunctor F).obj X₁.obj).obj X₂.obj)
   have hk := Iso.inv_hom_id_app K₃.mapDerivedCategoryFactorsh
     (((homotopyBifunctor F).obj X₁.obj).obj X₂.obj)
@@ -493,11 +495,11 @@ theorem derivedTransportIso_comp_app (M : DerivedCategory A) (N : DerivedCategor
         (((derivedTransportIso F F' G₁ G₂ G₃ ε hε₁ hε₂ hG₁ hG₂).hom.app M).app N) ≫
       ((derivedTransportIso F' F'' H₁ H₂ H₃ η hη₁ hη₂ hH₁ hH₂).hom.app
         (G₁.mapDerivedCategory.obj M)).app (G₂.mapDerivedCategory.obj N) ≫
-      ((derivedBifunctor F'').map ((Functor.mapDerivedCategoryCompIsoOfIso c₁).inv.app M)).app
+      ((derivedBifunctor F'').map ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso c₁).inv.app M)).app
         (H₂.mapDerivedCategory.obj (G₂.mapDerivedCategory.obj N)) ≫
       ((derivedBifunctor F'').obj (K₁.mapDerivedCategory.obj M)).map
-        ((Functor.mapDerivedCategoryCompIsoOfIso c₂).inv.app N) =
-    (Functor.mapDerivedCategoryCompIsoOfIso c₃).inv.app (((derivedBifunctor F).obj M).obj N) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso c₂).inv.app N) =
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso c₃).inv.app (((derivedBifunctor F).obj M).obj N) ≫
       ((derivedTransportIso F F'' K₁ K₂ K₃ κ hκ₁ hκ₂ hK₁ hK₂).hom.app M).app N := by
   have h := NatTrans.congr_app (NatTrans.congr_app
     (derivedTransportCompNatTrans_eq F F' F'' G₁ G₂ G₃ ε hε₁ hε₂ H₁ H₂ H₃ η hη₁ hη₂ K₁ K₂ K₃ κ
@@ -509,3 +511,4 @@ end Derived
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

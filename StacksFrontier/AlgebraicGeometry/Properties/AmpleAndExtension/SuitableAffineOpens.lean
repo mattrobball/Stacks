@@ -30,6 +30,7 @@ open subscheme is separated.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry
 open CategoryTheory CategoryTheory.Limits
 
@@ -153,3 +154,4 @@ theorem exists_dense_open_isSeparated (X : Scheme.{u}) [CompactSpace X] :
   exact hVdense (by simp [hcover])
 
 end AlgebraicGeometry
+end Stacks

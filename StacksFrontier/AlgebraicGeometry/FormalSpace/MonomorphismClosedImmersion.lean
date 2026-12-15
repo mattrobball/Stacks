@@ -136,11 +136,13 @@ the tag and needs nothing beyond the finiteness alternative.
 * [Stacks Project, Tag 0GHZ](https://stacks.math.columbia.edu/tag/0GHZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -150,7 +152,7 @@ universe u
 ring `R` and let `J ⊆ R` be a locally nilpotent ideal with `R ⟶ A/JA` surjective. If `A` is of
 finite type over `R`, or `R` is Noetherian, then `R ⟶ A` is surjective. -/
 theorem surjective_algebraMap_of_isLocallyNilpotent {R A : Type u} [CommRing R] [CommRing A]
-    [Algebra R A] (J : Ideal R) (hJ : J.IsLocallyNilpotent)
+    [Algebra R A] (J : Ideal R) (hJ : (Stacks.Ideal.IsLocallyNilpotent J))
     (hquot : Function.Surjective
       ((Ideal.Quotient.mk (J.map (algebraMap R A))).comp (algebraMap R A)))
     (hfin : Algebra.FiniteType R A ∨ IsNoetherianRing R) :
@@ -177,7 +179,7 @@ theorem surjective_algebraMap_of_isLocallyNilpotent {R A : Type u} [CommRing R] 
 
 /-! ### The closed immersion criterion for algebraic spaces -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If a thickening `m : b ⟶ T` factors through a monomorphism `a` via `c`, then `yoneda.map m` is
 universally closed and `c` is surjective. -/
@@ -237,7 +239,7 @@ theorem Space.isClosedImmersion_of_mono_of_thickening_factors
 private theorem relative_isClosedImmersion_map_iff
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) :
     (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
         ((uliftPresheaf B S hS).map a) ↔
       Space.IsClosedImmersion B S hS a :=
@@ -249,7 +251,7 @@ base changes are algebraic spaces because they are represented, and the closed-i
 condition is stable under base change. -/
 private theorem isClosedImmersion_of_relative {V W : FppfSheaf B S hS} (p : V ⟶ W)
     (hp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) p.hom) :
     IsClosedImmersion B S hS p := by
   have hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS p.hom := by
@@ -261,7 +263,7 @@ private theorem isClosedImmersion_of_relative {V W : FppfSheaf B S hS} (p : V �
   have hstable := MorphismProperty.relative_isStableUnderBaseChange
     (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS))
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   exact hstable.of_isPullback (IsPullback.of_hasPullback ξ p.hom).flip hp
 
@@ -295,7 +297,7 @@ private theorem mono_hom_of_mono {V W : FppfSheaf B S hS} (p : V ⟶ W) (hp : Mo
 being stable under base change. -/
 private theorem respectsIso_relative_isClosedImmersion :
     ((MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})).RespectsIso :=
   (MorphismProperty.relative_isStableUnderBaseChange _ (F := uliftYoneda.{u + 1})).respectsIso
 
@@ -303,15 +305,15 @@ private theorem respectsIso_relative_isClosedImmersion :
 
 /-- A closed immersion into an affine scheme which is surjective on points is cut out by a
 locally nilpotent ideal: its support is everything, so its kernel lies in the nilradical. -/
-private theorem isLocallyNilpotent_ker_appTop {X Z : Scheme.{u}} [IsAffine Z] (i : X ⟶ Z)
+private theorem isLocallyNilpotent_ker_appTop {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] (i : X ⟶ Z)
     [AlgebraicGeometry.IsClosedImmersion i] (hi : Function.Surjective i.base) :
     Ideal.IsLocallyNilpotent (RingHom.ker i.appTop.hom) := by
   classical
   have hsupport : (i.ker.support : Set Z) = Set.univ := by
-    rw [Scheme.Hom.support_ker, Set.range_eq_univ.mpr hi, closure_univ]
-  rw [Scheme.ker_of_isAffine i] at hsupport
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker, Set.range_eq_univ.mpr hi, closure_univ]
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine i] at hsupport
   have hker : (RingHom.ker i.appTop.hom : Set Γ(Z, ⊤)) ⊆ nilradical Γ(Z, ⊤) := by
-    rw [← Scheme.zeroLocus_eq_univ_iff_subset_nilradical]
+    rw [← AlgebraicGeometry.Scheme.zeroLocus_eq_univ_iff_subset_nilradical]
     simpa using hsupport
   intro a ha
   have ha' : a ∈ (⊥ : Ideal Γ(Z, ⊤)).radical := by
@@ -327,22 +329,22 @@ The cartesian square becomes a pushout of global sections, which identifies `Γ(
 `Γ(W) = Γ(Z)/J` for `J` the locally nilpotent ideal of the thickening; so `Γ(Z) ⟶ Γ(X)` is
 surjective modulo `J`, and
 `AlgebraicGeometry.FormalSpace.surjective_algebraMap_of_isLocallyNilpotent` applies. -/
-theorem isClosedImmersion_of_isPullback_of_isThickening {X Z W : Scheme.{u}} [IsAffine X]
-    [IsAffine Z] {g : X ⟶ Z} {i : W ⟶ Z} {j : W ⟶ X}
+theorem isClosedImmersion_of_isPullback_of_isThickening {X Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Z] {g : X ⟶ Z} {i : W ⟶ Z} {j : W ⟶ X}
     (hi : Stacks.Thickenings.IsThickening i) (hsq : IsPullback j (𝟙 W) g i)
     (hfin : AlgebraicGeometry.LocallyOfFiniteType g ∨ IsNoetherianRing Γ(Z, ⊤)) :
     AlgebraicGeometry.IsClosedImmersion g := by
   classical
   have hiCI : AlgebraicGeometry.IsClosedImmersion i := hi.1
-  have hWaff : IsAffine W := isAffine_of_isAffineHom i
+  have hWaff : AlgebraicGeometry.IsAffine W := AlgebraicGeometry.isAffine_of_isAffineHom i
   have hχ : Function.Surjective i.appTop.hom :=
     (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).2
   have hpo : IsPushout g.appTop i.appTop j.appTop (𝟙 Γ(W, ⊤)) := by
-    simpa using isPushout_appTop_of_isPullback hsq
+    simpa using AlgebraicGeometry.isPushout_appTop_of_isPullback hsq
   let : Algebra Γ(Z, ⊤) Γ(X, ⊤) := g.appTop.hom.toAlgebra
   have halg : (algebraMap Γ(Z, ⊤) Γ(X, ⊤)) = g.appTop.hom := rfl
   set J : Ideal Γ(Z, ⊤) := RingHom.ker i.appTop.hom with hJ
-  have hJnil : J.IsLocallyNilpotent := isLocallyNilpotent_ker_appTop i hi.2
+  have hJnil : (Stacks.Ideal.IsLocallyNilpotent J) := isLocallyNilpotent_ker_appTop i hi.2
   set JA : Ideal Γ(X, ⊤) := J.map (algebraMap Γ(Z, ⊤) Γ(X, ⊤)) with hJA
   set D : CommRingCat.{u} := CommRingCat.of (Γ(X, ⊤) ⧸ JA) with hD
   set α : Γ(X, ⊤) ⟶ D := CommRingCat.ofHom (Ideal.Quotient.mk JA) with hα
@@ -380,7 +382,7 @@ theorem isClosedImmersion_of_isPullback_of_isThickening {X Z W : Scheme.{u}} [Is
   have hsurjφ : Function.Surjective (algebraMap Γ(Z, ⊤) Γ(X, ⊤)) := by
     refine surjective_algebraMap_of_isLocallyNilpotent J hJnil hquot ?_
     rcases hfin with h | h
-    · exact Or.inl ((HasRingHomProperty.iff_of_isAffine
+    · exact Or.inl ((AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine
         (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp h)
     · exact Or.inr h
   exact AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine g hsurjφ
@@ -394,7 +396,7 @@ algebraic space over `S` receiving a surjective universally closed morphism from
 the site is an affine scheme. -/
 abbrev Is07VT : Prop :=
   ∀ {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : BigFppfOver B S hS} (c : yoneda.obj T ⟶ F),
-    IsAlgebraicSpace B S hS F → IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    IsAlgebraicSpace B S hS F → AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
     Space.IsSurjective B S hS c → Space.UniversallyClosed B S hS c →
     Space.IsAffineSpace B S hS F
 
@@ -408,7 +410,7 @@ schemes by `isClosedImmersion_of_isPullback_of_isThickening`. -/
 theorem Space.isClosedImmersion_of_mono_of_thickening_factors_of_isNoetherianRing
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {T b : BigFppfOver B S hS} (a : F ⟶ yoneda.obj T) (hmono : Mono a)
-    (hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hTN : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
     (m : b ⟶ T)
     (hm : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map m))
@@ -422,10 +424,10 @@ theorem Space.isClosedImmersion_of_mono_of_thickening_factors_of_isNoetherianRin
   have hcUC : Space.UniversallyClosed B S hS c :=
     Space.universallyClosed_of_comp_of_isSeparated B S hS hb hF hT c a (hc ▸ hmUC)
       (Space.isSeparated_of_mono B S hS a hmono)
-  have hbaff : IsAffine ((BigFppfOver.toScheme B S hS).obj b) := by
+  have hbaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj b) := by
     have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) := hm.1
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
-    exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map m)
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
+    exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map m)
   obtain ⟨T', hT'aff, ⟨eF⟩⟩ := h07VT c hF hbaff hcSurj hcUC
   obtain ⟨q, hq⟩ := yoneda.map_surjective (eF.inv ≫ a)
   obtain ⟨c', hc'⟩ := yoneda.map_surjective (c ≫ eF.hom)
@@ -455,8 +457,8 @@ theorem Space.isClosedImmersion_of_mono_of_thickening_factors_of_isNoetherianRin
       simpa using hn₂
   have hpb := hcart.map (BigFppfOver.toScheme B S hS)
   rw [CategoryTheory.Functor.map_id] at hpb
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'aff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'aff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
   have hqCI : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map q) :=
     isClosedImmersion_of_isPullback_of_isThickening hm hpb (Or.inr hTN)
   have hyq : Space.IsClosedImmersion B S hS (yoneda.map q) :=
@@ -464,11 +466,11 @@ theorem Space.isClosedImmersion_of_mono_of_thickening_factors_of_isNoetherianRin
       (@AlgebraicGeometry.IsClosedImmersion.{u}) q).2 hqCI
   rw [hq] at hyq
   have _ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange _ (F := yoneda)).respectsIso
   exact ((MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))).cancel_left_of_respectsIso eF.inv a).mp hyq
 
 /-! ### The criterion at a scheme-valued point of the target -/
@@ -497,13 +499,13 @@ theorem isClosedImmersion_pullback_snd_of_isReduction' {X Y : FppfSheaf B S hS} 
     (r : Yred ⟶ X) (hr : r ≫ f = iY) (T : BigFppfOver B S hS)
     (t : yonedaSheaf B S hS T ⟶ Y)
     (hfin : IsLocallyOfFiniteType B S hS f ∨
-      (IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
         IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))) :
     IsClosedImmersion B S hS (pullback.snd f t) := by
   have hsq : IsPullback (pullback.fst f t).hom (pullback.snd f t).hom f.hom t.hom :=
     (IsPullback.of_hasPullback f t).map
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
-  have hV : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback f t).obj :=
+  have hV : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback f t).obj :=
     Space.isAlgebraicSpaceULift_of_iso B S hS hsq.flip.isoPullback.symm (hrep T t.hom)
   obtain ⟨F, ⟨e⟩⟩ := Space.exists_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS hV
   have hF : IsAlgebraicSpace B S hS F :=
@@ -529,7 +531,7 @@ theorem isClosedImmersion_pullback_snd_of_isReduction' {X Y : FppfSheaf B S hS} 
     change (fst ≫ r.hom) ≫ f.hom = (uliftYoneda.{u + 1}).map m ≫ t.hom
     rw [Category.assoc, hrh]
     exact sq.w
-  obtain ⟨w, hw⟩ : ∃ w : yonedaSheaf B S hS b ⟶ pullback f t,
+  obtain ⟨w, hw⟩ : ∃ w : yonedaSheaf B S hS b ⟶ Limits.pullback f t,
       w ≫ pullback.snd f t =
         (⟨(uliftYoneda.{u + 1}).map m⟩ : yonedaSheaf B S hS b ⟶ yonedaSheaf B S hS T) :=
     ⟨pullback.lift _ _ hcond, pullback.lift_snd _ _ hcond⟩
@@ -543,7 +545,7 @@ theorem isClosedImmersion_pullback_snd_of_isReduction' {X Y : FppfSheaf B S hS} 
     rw [Functor.map_comp, hc', ha]
     refine Eq.trans (Category.assoc w.hom e.inv (e.hom ≫ (pullback.snd f t).hom))
       (Eq.trans ?_ hwp)
-    exact congrArg (fun k : (pullback f t).obj ⟶ (yonedaSheaf B S hS T).obj ↦ w.hom ≫ k)
+    exact congrArg (fun k : (Limits.pullback f t).obj ⟶ (yonedaSheaf B S hS T).obj ↦ w.hom ≫ k)
       (Iso.inv_hom_id_assoc e (pullback.snd f t).hom)
   have hCI : Space.IsClosedImmersion B S hS a := by
     rcases hfin with hft | ⟨hTaff, hTN⟩
@@ -572,7 +574,7 @@ theorem isClosedImmersion_pullback_snd_of_isReduction' {X Y : FppfSheaf B S hS} 
   rw [ha] at h4
   have _ := respectsIso_relative_isClosedImmersion B S hS
   exact (((MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})).cancel_left_of_respectsIso
       e.hom _).mp h4
 
@@ -588,7 +590,7 @@ theorem isClosedImmersion_pullback_snd_of_isReduction {X Y : FppfSheaf B S hS} {
     (r : Yred ⟶ X) (hr : r ≫ f = iY) (T : BigFppfOver B S hS)
     (t : yonedaSheaf B S hS T ⟶ Y)
     (hfin : IsLocallyOfFiniteType B S hS f ∨
-      (IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
         IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) ∧ Is07VT B S hS)) :
     IsClosedImmersion B S hS (pullback.snd f t) :=
   isClosedImmersion_pullback_snd_of_isReduction' B S hS hmono hrep hiY r hr T t
@@ -603,38 +605,38 @@ abbrev HasNoetherianAffineSchemeCover (Y : FppfSheaf B S hS) : Prop :=
   letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   ∃ (I : Type (u + 1)) (T : I → BigFppfOver B S hS)
     (g : ∀ i, yonedaSheaf B S hS (T i) ⟶ Y),
-    (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T i))) ∧
+    (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T i))) ∧
     (∀ i, IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj (T i), ⊤)) ∧
-    Sheaf.IsLocallySurjective (Sigma.desc g)
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc g)
 
 /-- An affine scheme-valued point of an fppf sheaf on the big fppf site of `S`, taken with the
 sheafified Yoneda embedding in which the presentations of Stacks 0AI7 are stated. -/
 abbrev AffineSchemePoints (Z : FppfSheaf B S hS) : Type (u + 1) :=
   Σ W : BigAffineFppf B S hS,
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj W) ⟶ Z
 
 /-- A scheme-valued point of an fppf sheaf on the big fppf site of `S` whose source is a
 Noetherian affine scheme of the site. -/
 abbrev NoetherianAffineSchemePoints (Y : FppfSheaf B S hS) : Type (u + 1) :=
   { p : (T : BigFppfOver B S hS) × (yonedaSheaf B S hS T ⟶ Y) //
-      IsAffine ((BigFppfOver.toScheme B S hS).obj p.1) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj p.1) ∧
       IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj p.1, ⊤) }
 
 /-- The sheaf represented by an object of the big fppf site of `S` is isomorphic to the
 sheafification of its Yoneda presheaf, that topology being subcanonical. -/
 noncomputable def yonedaSheafIsoSheafifiedYoneda (W : BigFppfOver B S hS) :
     yonedaSheaf B S hS W ≅
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W :=
   (Functor.FullyFaithful.ofFullyFaithful
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))).preimageIso
     (sheafifiedYonedaObjIso B S hS W)
 
 /-- The ring of global sections of a Noetherian affine scheme is a Noetherian ring. -/
-private theorem isNoetherianRing_of_isNoetherian {Z : Scheme.{u}} [IsAffine Z]
+private theorem isNoetherianRing_of_isNoetherian {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
     (hZ : AlgebraicGeometry.IsNoetherian Z) : IsNoetherianRing Γ(Z, ⊤) :=
   have _ : AlgebraicGeometry.IsLocallyNoetherian Z := hZ.toIsLocallyNoetherian
-  AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top Z⟩
+  AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩
 
 /-- The affine scheme-valued points of an affine formal algebraic space over `S` are jointly
 surjective: the stages of a presentation as in Stacks 0AI7 are among them, and the map from the
@@ -643,36 +645,36 @@ theorem isLocallySurjective_sigmaDesc_affineSchemePoints {Z : FppfSheaf B S hS}
     (hZ : IsAffineFormalAlgebraicSpace B S hS Z) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
     Sheaf.IsLocallySurjective
-      (Sigma.desc (fun p : AffineSchemePoints B S hS Z ↦ p.2)) := by
+      (Limits.Sigma.desc (fun p : AffineSchemePoints B S hS Z ↦ p.2)) := by
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨-, Λ, pre, hne, hdir, D, hD, ⟨eD⟩⟩ := hZ
   let _ : Preorder Λ := pre
   have _ : Nonempty Λ := hne
   have _ : IsDirected Λ (· ≤ ·) := hdir
   set K := D ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) with hK
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) with hK
   set A : AffineSchemePoints B S hS Z → FppfSheaf B S hS := fun p ↦
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj p.1) with hA
   set σ : Λ → AffineSchemePoints B S hS Z := fun l ↦ ⟨D.obj l, colimit.ι K l ≫ eD.inv⟩ with hσ
   rw [Sheaf.isLocallySurjective_iff_epi]
-  have hstage : Epi (Sigma.desc (fun l : Λ ↦ colimit.ι K l ≫ eD.inv)) := by
-    have h : (Sigma.desc (fun l : Λ ↦ colimit.ι K l ≫ eD.inv)) =
-        Sigma.desc (colimit.ι K) ≫ eD.inv := by
+  have hstage : Epi (Limits.Sigma.desc (fun l : Λ ↦ colimit.ι K l ≫ eD.inv)) := by
+    have h : (Limits.Sigma.desc (fun l : Λ ↦ colimit.ι K l ≫ eD.inv)) =
+        Limits.Sigma.desc (colimit.ι K) ≫ eD.inv := by
       refine Sigma.hom_ext _ _ fun l ↦ ?_
       simp
     rw [h]
     infer_instance
-  have hcomp : Sigma.desc (fun l : Λ ↦ Sigma.ι A (σ l)) ≫
-      Sigma.desc (fun p : AffineSchemePoints B S hS Z ↦ p.2) =
-      Sigma.desc (fun l : Λ ↦ colimit.ι K l ≫ eD.inv) := by
+  have hcomp : Limits.Sigma.desc (fun l : Λ ↦ Sigma.ι A (σ l)) ≫
+      Limits.Sigma.desc (fun p : AffineSchemePoints B S hS Z ↦ p.2) =
+      Limits.Sigma.desc (fun l : Λ ↦ colimit.ι K l ≫ eD.inv) := by
     refine Sigma.hom_ext _ _ fun l ↦ ?_
     simp only [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc]
     rfl
-  have _ : Epi (Sigma.desc (fun l : Λ ↦ Sigma.ι A (σ l)) ≫
-      Sigma.desc (fun p : AffineSchemePoints B S hS Z ↦ p.2)) := by
+  have _ : Epi (Limits.Sigma.desc (fun l : Λ ↦ Sigma.ι A (σ l)) ≫
+      Limits.Sigma.desc (fun p : AffineSchemePoints B S hS Z ↦ p.2)) := by
     rw [hcomp]; exact hstage
-  exact epi_of_epi (Sigma.desc (fun l : Λ ↦ Sigma.ι A (σ l))) _
+  exact epi_of_epi (Limits.Sigma.desc (fun l : Λ ↦ Sigma.ι A (σ l))) _
 
 /-- **Stacks 0AKM with Stacks 0AI7.** A locally Noetherian formal algebraic space over `S` is
 covered by Noetherian affine schemes of the site: the charts of an atlas as in Stacks 0AIM are
@@ -683,31 +685,31 @@ theorem hasNoetherianAffineSchemeCover_of_isLocallyNoetherian {Y : FppfSheaf B S
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨I, Yi, c, haffI, -, hsurj, hnoethI⟩ := hY.2
   have hbig : Sheaf.IsLocallySurjective
-      (Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
+      (Limits.Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
         p.2.2 ≫ Sigma.ι Yi p.1)) :=
-    Sheaf.isLocallySurjective_sigmaDesc_sigma
+    CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma
       (κ := fun i : I ↦ AffineSchemePoints B S hS (Yi i))
       (A := fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj p.2.1))
       (Gm := Yi) (fun p ↦ p.2.2)
       fun i ↦ isLocallySurjective_sigmaDesc_affineSchemePoints B S hS (haffI i)
-  have hepi : Epi (Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
+  have hepi : Epi (Limits.Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
       p.2.2 ≫ c p.1)) := by
-    have h : Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
+    have h : Limits.Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
         p.2.2 ≫ c p.1) =
-        Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
-          p.2.2 ≫ Sigma.ι Yi p.1) ≫ Sigma.desc c := by
+        Limits.Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
+          p.2.2 ≫ Sigma.ι Yi p.1) ≫ Limits.Sigma.desc c := by
       refine Sigma.hom_ext _ _ fun p ↦ ?_
       simp only [Category.assoc, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc]
     rw [h]
-    have _ : Epi (Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
+    have _ : Epi (Limits.Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
         p.2.2 ≫ Sigma.ι Yi p.1)) := (Sheaf.isLocallySurjective_iff_epi _).1 hbig
-    have _ : Epi (Sigma.desc c) := (Sheaf.isLocallySurjective_iff_epi _).1 hsurj
+    have _ : Epi (Limits.Sigma.desc c) := (Sheaf.isLocallySurjective_iff_epi _).1 hsurj
     exact epi_comp _ _
   have hfactor : ∀ p : Σ i : I, AffineSchemePoints B S hS (Yi i),
       ∃ (q : NoetherianAffineSchemePoints B S hS Y)
-        (v : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (v : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
               ((BigAffineFppf.inclusion B S hS).obj p.2.1) ⟶ yonedaSheaf B S hS q.val.1),
         v ≫ q.val.2 = p.2.2 ≫ c p.1 := by
     rintro ⟨i, W, a⟩
@@ -717,15 +719,15 @@ theorem hasNoetherianAffineSchemeCover_of_isLocallyNoetherian {Y : FppfSheaf B S
     have _ : Nonempty Λ := hne
     have _ : IsDirected Λ (· ≤ ·) := hdir
     obtain ⟨j, g, hg⟩ := exists_factor_to_affine_stage B S hS (Yi i) Λ D hD eD W a
-    have haffj : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have haffj : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((BigAffineFppf.inclusion B S hS).obj (D.obj j))) := (D.obj j).property
     refine ⟨⟨⟨(BigAffineFppf.inclusion B S hS).obj (D.obj j),
       (yonedaSheafIsoSheafifiedYoneda B S hS
           ((BigAffineFppf.inclusion B S hS).obj (D.obj j))).hom ≫
         colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) j ≫ eD.inv ≫ c i⟩,
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) j ≫ eD.inv ≫ c i⟩,
       haffj, isNoetherianRing_of_isNoetherian (hN j)⟩,
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map g) ≫
         (yonedaSheafIsoSheafifiedYoneda B S hS
           ((BigAffineFppf.inclusion B S hS).obj (D.obj j))).inv, ?_⟩
@@ -735,19 +737,19 @@ theorem hasNoetherianAffineSchemeCover_of_isLocallyNoetherian {Y : FppfSheaf B S
   refine ⟨NoetherianAffineSchemePoints B S hS Y, fun p ↦ p.val.1, fun p ↦ p.val.2,
     fun p ↦ p.property.1, fun p ↦ p.property.2, ?_⟩
   rw [Sheaf.isLocallySurjective_iff_epi]
-  have hcomp : Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
+  have hcomp : Limits.Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
       v p ≫ Sigma.ι (fun r : NoetherianAffineSchemePoints B S hS Y ↦
         yonedaSheaf B S hS r.val.1) (q p)) ≫
-      Sigma.desc (fun r : NoetherianAffineSchemePoints B S hS Y ↦ r.val.2) =
-      Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦ p.2.2 ≫ c p.1) := by
+      Limits.Sigma.desc (fun r : NoetherianAffineSchemePoints B S hS Y ↦ r.val.2) =
+      Limits.Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦ p.2.2 ≫ c p.1) := by
     refine Sigma.hom_ext _ _ fun p ↦ ?_
     simp only [Category.assoc, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, hv p]
-  have _ : Epi (Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
+  have _ : Epi (Limits.Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
       v p ≫ Sigma.ι (fun r : NoetherianAffineSchemePoints B S hS Y ↦
         yonedaSheaf B S hS r.val.1) (q p)) ≫
-      Sigma.desc (fun r : NoetherianAffineSchemePoints B S hS Y ↦ r.val.2)) := by
+      Limits.Sigma.desc (fun r : NoetherianAffineSchemePoints B S hS Y ↦ r.val.2)) := by
     rw [hcomp]; exact hepi
-  exact epi_of_epi (Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
+  exact epi_of_epi (Limits.Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
     v p ≫ Sigma.ι (fun r : NoetherianAffineSchemePoints B S hS Y ↦
       yonedaSheaf B S hS r.val.1) (q p))) _
 
@@ -788,3 +790,4 @@ theorem isClosedImmersion_of_mono_of_reduction_factors {X Y : FppfSheaf B S hS} 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -34,15 +34,17 @@ the space `X` it constructs.
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 local instance (priority := high) hasLimit_cospan_presheaf_CartesianOfFlatRestriction
     {Z₁ Z₂ Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : Z₁ ⟶ Z) (f : Z₂ ⟶ Z) :
@@ -63,7 +65,7 @@ theorem isPullback_of_isFlat_of_isPullback_restriction {Xn X' B' Z : AlgebraicSp
   obtain ⟨k, hk⟩ := hW
   have hgw : q.hom ≫ β.hom = g.hom ≫ π.hom := (congrArg (fun m => m.hom) hg).symm
   let P : AlgebraicSpaces B S hS :=
-    ⟨pullback β.hom π.hom,
+    ⟨Limits.pullback β.hom π.hom,
         isAlgebraicSpace_pullback B S hS β.hom π.hom B'.property X'.property Z.property⟩
   let p₁ : P ⟶ B' := ObjectProperty.homMk (pullback.fst β.hom π.hom)
   let h : Xn.obj ⟶ P.obj := pullback.lift q.hom g.hom hgw
@@ -121,3 +123,4 @@ theorem isPullback_of_isFlat_of_isPullback_restriction {Xn X' B' Z : AlgebraicSp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

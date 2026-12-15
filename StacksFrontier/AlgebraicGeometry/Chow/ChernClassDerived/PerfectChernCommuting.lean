@@ -71,7 +71,7 @@ variable {C : ChowSituation.{u}} {X X' Y : Scheme.{u}} {sX : X ⟶ C.S} [Locally
 equality. -/
 theorem chernCap_heq_of_eq {T : Scheme.{u}} {q₁ q₂ : T ⟶ C.S} [LocallyOfFiniteType q₁]
     [LocallyOfFiniteType q₂] (hq : q₁ = q₂) (r : ℕ) (F : T.Modules)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (k : ℤ) (j : Fin (r + 1))
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (k : ℤ) (j : Fin (r + 1))
     {α : chowGroup C q₁ k} {α' : chowGroup C q₂ k} (hα : α ≍ α') :
     GenuineChern.chernCap C r q₁ F k j α ≍ GenuineChern.chernCap C r q₂ F k j α' := by
   subst hq
@@ -82,7 +82,7 @@ variable (C sX g c h sY hY) in
 /-- **Stacks 02UA (2) on the test schemes**: the total Chern class of a finite locally free
 module commutes with every bivariant class. -/
 theorem commutesWith_totalChern (F : Y.Modules) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] :
     (totalChern C sY F r).CommutesWith C sX g c h sY hY := by
   intro W m _
   refine GradedCapFamily.Intertwines.iff_heq.2 fun k j α ↦ ?_
@@ -136,7 +136,7 @@ variable (C sX g c h sY hY) in
 /-- The total Chern class `c(P) = ∏ c(P^n)^{(-1)^n}` of a bounded complex of finite locally free
 modules of constant ranks commutes with every bivariant class. -/
 theorem commutesWith_complexChernBounded (P : CochainComplex Y.Modules ℤ) (ρ : ℤ →₀ ℕ)
-    (hP : ∀ n, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (P.X n) (ρ n)) :
+    (hP : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (P.X n) (ρ n)) :
     (complexChernBounded C sY P ρ hP).CommutesWith C sX g c h sY hY := by
   rw [complexChernBounded, complexChernProd, ← Units.coeHom_apply, map_list_prod,
     List.map_map]
@@ -192,7 +192,7 @@ theorem CommutesWith.newtonComponents {x : TotalChowClass C sY}
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     rcases n with _ | n
-    · rw [TotalChowClass.newtonComponents, newtonPowerSum_zero]
+    · rw [TotalChowClass.newtonComponents, AlgebraicGeometry.newtonPowerSum_zero]
       exact CommutesWith.zero
     · rw [TotalChowClass.newtonComponents, newtonPowerSum_succ_zsmul]
       refine CommutesWith.add (CommutesWith.sum _ fun j hj ↦ ?_) ?_
@@ -204,7 +204,7 @@ variable (C sX g c h sY hY) in
 /-- The rank `P_0(E) = r(E)` of a perfect object commutes with every bivariant class: on each
 locus of constant Euler characteristic `n` it is `n` times the unit. -/
 theorem commutesWith_perfectRankClass {E : DerivedCategory Y.Modules}
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := Y.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := Y.toRingedSpace) E)
     (hE : HasDefinedChernClasses E) :
     (perfectRankClass C sY hE).CommutesWith C sX g c h sY hY := by
   rw [perfectRankClass_eq_glue_eulerLoci perfect C sY hE]
@@ -217,7 +217,7 @@ variable (C sX g c h sY hY) in
 /-- **The classes `P_p(E)` of a perfect object commute with every bivariant class**:
 `c ∩ (P_p(E) ∩ α) = P_p(E) ∩ (c ∩ α)`. -/
 theorem commutesWith_perfectPowerSumTotal {E : DerivedCategory Y.Modules}
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := Y.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := Y.toRingedSpace) E)
     (hE : HasDefinedChernClasses E) :
     (perfectPowerSumTotal C sY hE).CommutesWith C sX g c h sY hY := by
   rw [commutesWith_iff]

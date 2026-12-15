@@ -52,38 +52,40 @@ geometrically irreducible by Stacks 038I; being smooth, it is geometrically redu
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- A scheme over a field `k` whose base change to an algebraic closure of `k` is irreducible is
 geometrically irreducible over `k`. -/
 theorem geometricallyIrreducible_of_irreducibleSpace_pullback_isAlgClosure
     (K : Type u) [Field K] [Algebra k K] [IsAlgClosure k K]
-    [IrreducibleSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))] :
-    GeometricallyIrreducible f := by
+    [IrreducibleSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))] :
+    AlgebraicGeometry.GeometricallyIrreducible f := by
   have : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   let L := separableClosure k K
-  let ιL : Spec (.of L) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k L))
-  let φ : Spec (.of K) ⟶ Spec (.of L) := Spec.map (CommRingCat.ofHom (algebraMap L K))
-  have hK : Spec.map (CommRingCat.ofHom (algebraMap k K)) = φ ≫ ιL := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
-  have hφ : Surjective φ := ⟨fun _ => ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
-  have : IrreducibleSpace ↥(pullback f (φ ≫ ιL)) := hK ▸ inferInstance
-  have hfst : Surjective (pullback.fst (pullback.snd f ιL) φ) :=
-    MorphismProperty.of_isPullback (P := @Surjective)
+  let ιL : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))
+  let φ : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of L) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L K))
+  have hK : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) = φ ≫ ιL := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
+  have hφ : AlgebraicGeometry.Surjective φ := ⟨fun _ => ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
+  have : IrreducibleSpace ↥(Limits.pullback f (φ ≫ ιL)) := hK ▸ inferInstance
+  have hfst : AlgebraicGeometry.Surjective (pullback.fst (pullback.snd f ιL) φ) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective)
       (IsPullback.of_hasPullback (pullback.snd f ιL) φ).flip hφ
   let p := (pullbackLeftPullbackSndIso f ιL φ).inv ≫ pullback.fst (pullback.snd f ιL) φ
-  have : IrreducibleSpace ↥(pullback f ιL) := p.surjective.irreducibleSpace p.continuous
+  have : IrreducibleSpace ↥(Limits.pullback f ιL) := p.surjective.irreducibleSpace p.continuous
   exact ((geometricallyIrreducible_tfae_of_isSepClosure k X f L).out 1 3).2 this
 
-variable [IsProper f] (K : Type u) [Field K] [Algebra k K] [IsAlgClosure k K]
+variable [AlgebraicGeometry.IsProper f] (K : Type u) [Field K] [Algebra k K] [IsAlgClosure k K]
 
 /-- **Stacks 0E81, part (2), conditions (b) to (e).** For a scheme `X` proper over a field `k`
 and an algebraic closure `k̄` of `k`, the following are equivalent:
@@ -93,38 +95,38 @@ and an algebraic closure `k̄` of `k`, the following are equivalent:
 (e) `X_{k̄}` is a smooth curve over `k̄`. -/
 theorem smoothProperCurve_tfae :
     List.TFAE [
-      Smooth f ∧ topologicalKrullDim X = 1 ∧ IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop),
-      Smooth f ∧ topologicalKrullDim X = 1 ∧ GeometricallyConnected f,
-      Smooth f ∧ topologicalKrullDim X = 1 ∧ GeometricallyIntegral f,
-      Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
-        IsCurve K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))] := by
-  set ι : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  have hdim : topologicalKrullDim ↥(pullback f ι) = topologicalKrullDim X :=
+      AlgebraicGeometry.Smooth f ∧ topologicalKrullDim X = 1 ∧ IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop),
+      AlgebraicGeometry.Smooth f ∧ topologicalKrullDim X = 1 ∧ AlgebraicGeometry.GeometricallyConnected f,
+      AlgebraicGeometry.Smooth f ∧ topologicalKrullDim X = 1 ∧ AlgebraicGeometry.GeometricallyIntegral f,
+      AlgebraicGeometry.Smooth (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+        IsCurve K (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))] := by
+  set ι : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  have hdim : topologicalKrullDim ↥(Limits.pullback f ι) = topologicalKrullDim X :=
     topologicalKrullDim_baseChange k K (pullback.fst f ι) (pullback.snd f ι) f
       (IsPullback.of_hasPullback f ι)
-  have h0FD3 (h : Smooth f) : List.TFAE [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop),
-      GeometricallyConnected f, GeometricallyIrreducible f, GeometricallyIntegral f] :=
+  have h0FD3 (h : AlgebraicGeometry.Smooth f) : List.TFAE [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop),
+      AlgebraicGeometry.GeometricallyConnected f, AlgebraicGeometry.GeometricallyIrreducible f, AlgebraicGeometry.GeometricallyIntegral f] :=
     isIso_globalSections_tfae_geometricallyConnected_irreducible_integral k f
       (have := h; isGeometricallyNormal_of_smooth f)
   tfae_have 1 ↔ 2 := and_congr_right fun h => and_congr_right fun _ => (h0FD3 h).out 1 2
   tfae_have 2 ↔ 3 := and_congr_right fun h => and_congr_right fun _ => (h0FD3 h).out 2 4
   tfae_have 3 → 4 := by
     rintro ⟨hsm, hd, hint⟩
-    have : IsIntegral (pullback f ι) := (geometricallyIntegral_iff_isIntegral_pullback f).1 hint K
+    have : AlgebraicGeometry.IsIntegral (Limits.pullback f ι) := (geometricallyIntegral_iff_isIntegral_pullback f).1 hint K
     have : IsVariety K (pullback.snd f ι) := ⟨⟩
-    exact ⟨MorphismProperty.of_isPullback (P := @Smooth) (IsPullback.of_hasPullback f ι) hsm,
+    exact ⟨MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth) (IsPullback.of_hasPullback f ι) hsm,
       (isCurve_iff K _).2 ⟨this, hdim.trans hd⟩⟩
   tfae_have 4 → 3 := by
     rintro ⟨hsm, hc⟩
-    have hsmf : Smooth f := smooth_of_smooth_pullback_snd_spec_algebraMap k K f hsm
+    have hsmf : AlgebraicGeometry.Smooth f := smooth_of_smooth_pullback_snd_spec_algebraMap k K f hsm
     refine ⟨hsmf, hdim.symm.trans hc.topologicalKrullDim_eq_one, ?_⟩
     have hnormal : IsGeometricallyNormal f := isGeometricallyNormal_of_smooth f
-    have : GeometricallyReduced f :=
+    have : AlgebraicGeometry.GeometricallyReduced f :=
       (geometricallyReduced_iff_forall_isGeometricallyReducedAt f).2
         fun x K' _ _ x' hx' => (hnormal x K' x' hx').isReduced
-    have : GeometricallyIrreducible f :=
+    have : AlgebraicGeometry.GeometricallyIrreducible f :=
       geometricallyIrreducible_of_irreducibleSpace_pullback_isAlgClosure k f K
-    exact GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
+    exact AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
   tfae_finish
 
 /-- **Stacks 0E83, part (2), conditions (b) to (e).** For a scheme `X` proper over a field `k`,
@@ -135,15 +137,15 @@ an algebraic closure `k̄` of `k` and `g ≥ 0`, the following are equivalent:
 (e) `X_{k̄}` is a smooth curve over `k̄` of genus `g`. -/
 theorem smoothProperCurveOfGenus_tfae (g : ℕ) :
     List.TFAE [
-      Smooth f ∧ topologicalKrullDim X = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = g,
-      Smooth f ∧ topologicalKrullDim X = 1 ∧ GeometricallyConnected f ∧ genus f = g,
-      Smooth f ∧ topologicalKrullDim X = 1 ∧ GeometricallyIntegral f ∧ genus f = g,
-      Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
-        IsCurve K (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
-        genus (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) = g] := by
+      AlgebraicGeometry.Smooth f ∧ topologicalKrullDim X = 1 ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧ genus f = g,
+      AlgebraicGeometry.Smooth f ∧ topologicalKrullDim X = 1 ∧ AlgebraicGeometry.GeometricallyConnected f ∧ genus f = g,
+      AlgebraicGeometry.Smooth f ∧ topologicalKrullDim X = 1 ∧ AlgebraicGeometry.GeometricallyIntegral f ∧ genus f = g,
+      AlgebraicGeometry.Smooth (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+        IsCurve K (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+        genus (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) = g] := by
   have h := smoothProperCurve_tfae k f K
-  have hg : genus (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) = genus f :=
+  have hg : genus (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) = genus f :=
     genus_baseChange k K (pullback.fst _ _) _ f (IsPullback.of_hasPullback _ _)
   have h12 := h.out 1 2
   have h23 := h.out 2 3
@@ -163,3 +165,4 @@ theorem smoothProperCurveOfGenus_tfae (g : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -27,7 +27,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.Frobenius
 universe u
 
 /-- Isomorphic objects of a concrete category have underlying types of equal cardinality. -/
-private theorem natCard_obj_eq_of_iso {C : Type*} [Category C] (F : C ⥤ Type*) {X Y : C}
+private theorem _root_.Stacks.natCard_obj_eq_of_iso {C : Type*} [Category C] (F : C ⥤ Type*) {X Y : C}
     (e : X ≅ Y) : Nat.card (F.obj X) = Nat.card (F.obj Y) :=
   Nat.card_congr (F.mapIso e).toEquiv
 
@@ -67,12 +67,12 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- Enough injectives for sheaves of `Λ`-modules on the small étale site, pinned at the
 coefficient universe `0`. -/
-local instance (priority := 3000) etaleModules_enoughInjectives_bc2Count (Λ : Type) [Ring Λ]
+local instance (priority := 3000) _root_.Stacks.AlgebraicGeometry.etaleModules_enoughInjectives_bc2Count (Λ : Type) [Ring Λ]
     (Y : Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 /-- The cardinality of a finite ring is nonzero. -/
-local instance neZero_fintypeCard_bc2Count (Λ : Type) [Ring Λ] [Fintype Λ] :
+local instance _root_.Stacks.AlgebraicGeometry.neZero_fintypeCard_bc2Count (Λ : Type) [Ring Λ] [Fintype Λ] :
     NeZero (Fintype.card Λ) :=
   ⟨Fintype.card_ne_zero⟩
 
@@ -84,7 +84,7 @@ variable {Λ : Type} [Ring Λ] {k : Type u} [Field k] (Y : Over (Spec (.of k)))
 
 /-- **`H⁰` of a complex representing `RΓ^Gal(Y, H)` is `Γ^Gal(Y, H)`**, for a sheaf `H` of
 `Λ`-modules on `Y_étale`. -/
-def homologyZeroIsoGaloisGlobalSectionsOfDerivedIso (E : CochainComplex (GaloisModules Λ k kbar) ℤ)
+def _root_.Stacks.AlgebraicGeometry.homologyZeroIsoGaloisGlobalSectionsOfDerivedIso (E : CochainComplex (GaloisModules Λ k kbar) ℤ)
     (H : EtaleModules.{u, 0} Λ Y.left)
     (e : DerivedCategory.Q.obj E ≅ (DerivedCategory.Plus.singleFunctor _ 0 ⋙
       galoisDerivedGlobalSections Λ Y kbar ⋙ DerivedCategory.Plus.ι).obj H) :
@@ -95,83 +95,83 @@ def homologyZeroIsoGaloisGlobalSectionsOfDerivedIso (E : CochainComplex (GaloisM
 
 end Generic
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   [CompactSpace (kbar ≃ₐ[k] kbar)]
   (Λ : Type) [Ring Λ] [Fintype Λ] [Algebra (ZMod (Fintype.card Λ)) Λ]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : CompactificationOf (Over.mk f))
-  (K₀ : letI := connectedSpace_of_isCurve B X f
-    CochainComplex.InjectiveResolution
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f))
+  (K₀ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.CochainComplex.InjectiveResolution
       ((CochainComplex.singleFunctor _ 0).obj
         ((etaleModuleExtensionByZero (ZMod (Fintype.card Λ)) j.immersion).obj
-          ((representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
-            (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))))))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
+            (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))))))
   [K₀.cocomplex.IsStrictlyGE 0]
 
 omit [Smooth f] [CompactSpace (kbar ≃ₐ[k] kbar)] in
 /-- `Γ(X_k̄, ℋom_ℤ(ℱ_M, ℱ_μ)|)` has as many elements as `Hom_{π₁(X_k̄)}(M, μ_n)`. -/
-theorem natCard_globalSections_homOpSheaf_cyclotomic
-    (M : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
-    letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.natCard_globalSections_homOpSheaf_cyclotomic
+    (M : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     Nat.card ((etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ (fieldBaseChange (Over.mk f) kbar)).obj
         ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldBaseChangeProj (Over.mk f) kbar)).obj
-          ((etaleHomOpRepresentationFunctor B X (y.map (fieldBaseChangeObjProj B X f kbar
-            (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ (Fintype.card Λ)
-              (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))).obj (Opposite.op M)))) =
-      Nat.card ((geometricCyclotomicDualInvariants B X f kbar Λ y).obj (Opposite.op M)) := by
-  let := connectedSpace_of_isCurve B X f
-  refine (natCard_obj_eq_of_iso (forget _)
+          ((Stacks.AlgebraicGeometry.etaleHomOpRepresentationFunctor B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+            (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ (Fintype.card Λ)
+              (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))).obj (Opposite.op M)))) =
+      Nat.card ((Stacks.AlgebraicGeometry.geometricCyclotomicDualInvariants B X f kbar Λ y).obj (Opposite.op M)) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  refine (Stacks.natCard_obj_eq_of_iso (forget _)
     ((etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ (fieldBaseChange (Over.mk f) kbar)).mapIso
       ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldBaseChangeProj (Over.mk f) kbar)).mapIso
-        (representationSheafHomOpIso B X _ Λ (Fintype.card Λ)
-          (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)) M)))).trans ?_
+        (Stacks.AlgebraicGeometry.representationSheafHomOpIso B X _ Λ (Fintype.card Λ)
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)) M)))).trans ?_
   exact Nat.card_congr
-    (geometricGlobalSectionsInvariantsEquiv B X f kbar Λᵐᵒᵖ y
-      ((cyclotomicDual B X f kbar y (Fintype.card Λ) Λ).obj (Opposite.op M))).toEquiv
+    (Stacks.AlgebraicGeometry.geometricGlobalSectionsInvariantsEquiv B X f kbar Λᵐᵒᵖ y
+      ((Stacks.AlgebraicGeometry.cyclotomicDual B X f kbar y (Fintype.card Λ) Λ).obj (Opposite.op M))).toEquiv
 
 /-- **(BC2-count)** `H⁰` of the underlying complex of `Γ^Gal(ℋom^•_ℤ(I, res_ℤ K₀))` has as many
 elements as `Hom_{π₁(X_k̄)}(M, μ_n)` (the target of `geometricCyclotomicDualHomEquiv`). -/
-theorem natCard_homology_zero_galoisHomOpE_poincare (hn : IsUnit ((Fintype.card Λ : ℕ) : kbar))
-    (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
-    letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.natCard_homology_zero_galoisHomOpE_poincare (hn : IsUnit ((Fintype.card Λ : ℕ) : kbar))
+    (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     Nat.card ((Stacks.ContinuousCohomology.underlyingAb.{0, u, u + 1} Λᵐᵒᵖ
         (galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-          (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).homology 0) =
-      Nat.card ((geometricCyclotomicDualInvariants B X f kbar Λ y).obj (Opposite.op i.M)) := by
-  let := connectedSpace_of_isCurve B X f
+          (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).homology 0) =
+      Nat.card ((Stacks.AlgebraicGeometry.geometricCyclotomicDualInvariants B X f kbar Λ y).obj (Opposite.op i.M)) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   refine (Stacks.ContinuousCohomology.natCard_underlyingAb_homology _ 0).trans ?_
-  refine (natCard_obj_eq_of_iso (forget _)
+  refine (Stacks.natCard_obj_eq_of_iso (forget _)
     ((Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λᵐᵒᵖ (kbar ≃ₐ[k] kbar)).mapIso
-      (homologyZeroIsoGaloisGlobalSectionsOfDerivedIso (Over.mk f) kbar _ _
-        (galoisHomOpECyclotomicDerivedIsoOfIsUnit B X f kbar y (Fintype.card Λ) j K₀ Λ hn i.M
+      (Stacks.AlgebraicGeometry.homologyZeroIsoGaloisGlobalSectionsOfDerivedIso (Over.mk f) kbar _ _
+        (Stacks.AlgebraicGeometry.galoisHomOpECyclotomicDerivedIsoOfIsUnit B X f kbar y (Fintype.card Λ) j K₀ Λ hn i.M
           i.I)))).trans ?_
-  exact natCard_globalSections_homOpSheaf_cyclotomic B X f kbar Λ y i.M
+  exact Stacks.AlgebraicGeometry.natCard_globalSections_homOpSheaf_cyclotomic B X f kbar Λ y i.M
 
 /-- `H⁰` of the underlying complex of `Γ^Gal(ℋom^•_ℤ(I, res_ℤ K₀))` is finite. -/
-theorem finite_homology_zero_galoisHomOpE_poincare (hn : IsUnit ((Fintype.card Λ : ℕ) : kbar))
-    (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
-    letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.finite_homology_zero_galoisHomOpE_poincare (hn : IsUnit ((Fintype.card Λ : ℕ) : kbar))
+    (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     Finite ((Stacks.ContinuousCohomology.underlyingAb.{0, u, u + 1} Λᵐᵒᵖ
         (galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-          (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).homology 0) := by
-  let := connectedSpace_of_isCurve B X f
+          (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).homology 0) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   refine Nat.finite_of_card_ne_zero ?_
-  rw [natCard_homology_zero_galoisHomOpE_poincare B X f kbar Λ y j K₀ hn i]
-  let := connectedSpace_fieldBaseChange f kbar
-  have hfin : Finite ((geometricCyclotomicDualInvariants B X f kbar Λ y).obj (Opposite.op i.M)) :=
-    finite_pullbackRepresentationHomInvariants_obj (B := B) (X := X)
-      (g := (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
+  rw [Stacks.AlgebraicGeometry.natCard_homology_zero_galoisHomOpE_poincare B X f kbar Λ y j K₀ hn i]
+  let := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+  have hfin : Finite ((Stacks.AlgebraicGeometry.geometricCyclotomicDualInvariants B X f kbar Λ y).obj (Opposite.op i.M)) :=
+    Stacks.AlgebraicGeometry.finite_pullbackRepresentationHomInvariants_obj (B := B) (X := X)
+      (g := (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
       (y := y) (Λ := Λ) (n := Fintype.card Λ)
-      (W := cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)) (ρ := i.M)
+      (W := Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)) (ρ := i.M)
   exact Nat.card_ne_zero.2 ⟨inferInstance, hfin⟩
 
 end AlgebraicGeometry

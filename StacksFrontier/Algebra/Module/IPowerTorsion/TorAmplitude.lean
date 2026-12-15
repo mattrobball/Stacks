@@ -5,6 +5,7 @@ public import StacksFrontier.Algebra.Module.IPowerTorsion
 public import StacksFrontier.Homology.DerivedComplete.TorsionAmplitude
 public import StacksFrontier.Homology.Tor.DerivedTensor
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -32,7 +33,7 @@ all shifts of `K` upgrades the vanishing of positive cohomology to the vanishing
 * [The Stacks Project, Tag 0G1T](https://stacks.math.columbia.edu/tag/0G1T)
 -/
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.PowerTorsionVanishing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.PowerTorsionVanishing
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -171,3 +172,4 @@ public theorem derivedTensorProduct_isZero_of_mod_ideal
 end IPowerTorsionDerivedTensor
 
 end
+end Stacks

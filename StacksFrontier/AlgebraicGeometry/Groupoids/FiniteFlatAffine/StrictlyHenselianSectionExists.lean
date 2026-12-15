@@ -37,9 +37,10 @@ which is the one place the reduction statement of the splitting is needed.
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory Stacks.Groupoids Stacks.Morphisms
 
 noncomputable section
 
@@ -95,7 +96,7 @@ theorem exists_section_of_strictlyHenselian
   refine ⟨σ, hoi, hσ, hclosed, fun u' hu' => (hrange u').mpr (hker.trans ?_)⟩
   have hp'max : p'.asIdeal.IsMaximal := isMaximal_asIdeal_of_comap_eq_closedPoint F p' hp'
   refine (PrimeSpectrum.comap_eq_iff_radical_map_le (invariantRing G').subtype hp'max
-    (G'.objects.left.carrierEquivPrimeSpectrum u')).mp ?_
+    ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum G'.objects.left u'))).mp ?_
   rw [Scheme.carrierEquivPrimeSpectrum_apply, ← objectsToInvariantSpectrum_base G' u']
   exact hu'
 
@@ -108,3 +109,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

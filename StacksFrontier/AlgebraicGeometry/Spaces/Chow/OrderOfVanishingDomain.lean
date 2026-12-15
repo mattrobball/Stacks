@@ -111,13 +111,15 @@ comparison holds by `rfl`, and no lemma about lengths is needed.
 * [Stacks Project, Tag 0EQS](https://stacks.math.columbia.edu/tag/0EQS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **The two orders of vanishing of Stacks 02MD agree on a domain.** On a Noetherian domain `R`
 of Krull dimension at most one, with its field of fractions `K`, the order of vanishing
@@ -161,6 +163,7 @@ theorem ordTotalFracInt_eq_sum_of_ordInt_eq_sum {ι : Type*} [Fintype ι]
 end Ring
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The order of vanishing along a prime divisor is `ordInt` when the henselian local ring is a
 domain.** For a prime divisor `Z` of an algebraic space `X` whose henselian local ring
@@ -172,7 +175,7 @@ ring-theoretic results stated with `ordInt` — Stacks 02MJ among them — say s
 about this chapter's order of vanishing. The hypothesis `IsDomain` is the whole of the remaining
 gap on that side: no module of this chapter assumes it, the henselization of a local domain not
 being a domain in general. -/
-theorem PrimeDivisor.ord_eq_ordInt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem PrimeDivisor.ord_eq_ordInt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     [IsNoetherianRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
@@ -186,3 +189,4 @@ theorem PrimeDivisor.ord_eq_ordInt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

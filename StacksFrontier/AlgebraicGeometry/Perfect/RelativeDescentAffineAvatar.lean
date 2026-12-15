@@ -102,9 +102,10 @@ Tag 08E7]) and `AlgebraicGeometry.RelativeDescentSituation.hasFiniteTorDimension
 * [Stacks Project, Lemma 36.10.4 (Tag 0DHY)](https://stacks.math.columbia.edu/tag/0DHY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
@@ -114,6 +115,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The avatar of an object with quasi-coherent cohomology over an affine open -/
 
@@ -122,11 +124,11 @@ namespace AlgebraicGeometry
 object `M` of `D(Γ(V₀))`. This is the shape in which
 `AlgebraicGeometry.RelativeDescentSituation.affineDerivedHomEquivOfBaseIso` consumes the
 comparison over `V₀`. -/
-def IsAvatarOver (X : Scheme.{u}) (V₀ : X.Opens) (hV₀ : IsAffineOpen V₀)
+def IsAvatarOver (X : AlgebraicGeometry.Scheme.{u}) (V₀ : X.Opens) (hV₀ : AlgebraicGeometry.IsAffineOpen V₀)
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (M : DerivedCategory (ModuleCat.{u} Γ(V₀.toScheme, ⊤))) : Prop :=
-  have : IsAffine V₀.toScheme := hV₀
-  Nonempty ((derivedPullback (Scheme.isoSpec V₀.toScheme).inv.toLRSHom.toShHom).obj
+  have : AlgebraicGeometry.IsAffine V₀.toScheme := hV₀
+  Nonempty ((derivedPullback (AlgebraicGeometry.Scheme.isoSpec V₀.toScheme).inv.toLRSHom.toShHom).obj
       ((derivedPullback V₀.ι.toLRSHom.toShHom).obj E) ≅
     derivedTildeObj Γ(V₀.toScheme, ⊤) M)
 
@@ -140,23 +142,23 @@ Derived pullback along an open immersion preserves quasi-coherence of the cohomo
 ([Stacks, Tag 08DW] part (1)), applied first to `V₀ ⟶ X` and then to `(Scheme.isoSpec V₀)⁻¹`; the
 resulting object of `D_QCoh(𝒪_{Spec Γ(V₀)})` is a derived sheafification by [Stacks,
 Tag 06Z0]. -/
-theorem exists_isAvatarOver_of_isQuasicoherent (X : Scheme.{u}) (V₀ : X.Opens)
-    (hV₀ : IsAffineOpen V₀)
+theorem exists_isAvatarOver_of_isQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) (V₀ : X.Opens)
+    (hV₀ : AlgebraicGeometry.IsAffineOpen V₀)
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) n).obj E).IsQuasicoherent) :
     ∃ M : DerivedCategory (ModuleCat.{u} Γ(V₀.toScheme, ⊤)), IsAvatarOver X V₀ hV₀ E M := by
-  have : IsAffine V₀.toScheme := hV₀
+  have : AlgebraicGeometry.IsAffine V₀.toScheme := hV₀
   have hres : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing V₀.toScheme.toRingedSpace)) n).obj
       ((derivedPullback V₀.ι.toLRSHom.toShHom).obj E)).IsQuasicoherent := fun n =>
     isQuasicoherent_homology_derivedPullback_of_isOpenImmersion V₀.ι E hE n
   have hspec : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing (Spec Γ(V₀.toScheme, ⊤)).toRingedSpace)) n).obj
-      ((derivedPullback (Scheme.isoSpec V₀.toScheme).inv.toLRSHom.toShHom).obj
+      (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec Γ(V₀.toScheme, ⊤)).toRingedSpace)) n).obj
+      ((derivedPullback (AlgebraicGeometry.Scheme.isoSpec V₀.toScheme).inv.toLRSHom.toShHom).obj
         ((derivedPullback V₀.ι.toLRSHom.toShHom).obj E))).IsQuasicoherent := fun n =>
     isQuasicoherent_homology_derivedPullback_of_isOpenImmersion
-      (Scheme.isoSpec V₀.toScheme).inv _ hres n
+      (AlgebraicGeometry.Scheme.isoSpec V₀.toScheme).inv _ hres n
   obtain ⟨M, ⟨e⟩⟩ := StandardModel.exists_iso_mapDerivedCategory Γ(V₀.toScheme, ⊤) _ hspec
   exact ⟨M, ⟨e.symm⟩⟩
 
@@ -167,8 +169,8 @@ pseudo-coherent object of `D(𝒪_X)` lies in `D_QCoh(𝒪_X)`.
 That is clause (iii) of Tag 08E5, which the erratum leaves unchanged; the clause
 the erratum corrects — that `H^m(E)` is *globally* a quotient of a quasi-coherent module — is
 not used here, and neither is its corrected local form. See the module documentation. -/
-theorem exists_isAvatarOver_of_isPseudoCoherent (X : Scheme.{u}) (V₀ : X.Opens)
-    (hV₀ : IsAffineOpen V₀)
+theorem exists_isAvatarOver_of_isPseudoCoherent (X : AlgebraicGeometry.Scheme.{u}) (V₀ : X.Opens)
+    (hV₀ : AlgebraicGeometry.IsAffineOpen V₀)
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
     ∃ M : DerivedCategory (ModuleCat.{u} Γ(V₀.toScheme, ⊤)), IsAvatarOver X V₀ hV₀ E M :=
@@ -194,7 +196,7 @@ This produces an `AffineDerivedHomEquiv`, not an
 `AlgebraicGeometry.StandardModel.affinePullbackComparison`, is not supplied here. -/
 theorem nonempty_affineDerivedHomEquiv_of_avatarProperties
     (W₀ : (D.descent.system.obj (op D.descent.base)).Opens) (V₀ : D.X₀.left.Opens)
-    (hV₀ : IsAffineOpen V₀) (hVW : V₀ ≤ D.X₀.hom ⁻¹ᵁ W₀) (hW₀ : IsAffineOpen W₀)
+    (hV₀ : AlgebraicGeometry.IsAffineOpen V₀) (hVW : V₀ ≤ D.X₀.hom ⁻¹ᵁ W₀) (hW₀ : AlgebraicGeometry.IsAffineOpen W₀)
     (K₀ L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
     (hK₀ : RingedSpace.IsPseudoCoherent (X := D.X₀.left.toRingedSpace) K₀)
     (hL₀qc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
@@ -220,3 +222,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry
 
 end
+end Stacks

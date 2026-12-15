@@ -30,9 +30,10 @@ gives a functor into the categorical pullback, which is full, faithful and essen
   the change of residue field step in the proof of Stacks 0DSB.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u uF vF uF' vF'
 
@@ -281,3 +282,4 @@ end GroupoidInFunctors
 end Deformation
 
 end
+end Stacks

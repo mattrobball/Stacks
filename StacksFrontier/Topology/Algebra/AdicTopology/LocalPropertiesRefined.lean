@@ -57,6 +57,7 @@ admissible rings, weakly admissible adic-star rings, and Noetherian adic rings.
   Noetherian adic rings is local.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -461,3 +462,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

@@ -133,9 +133,9 @@ is connected for every finite separable field extension `K/k`. -/
   (Stacks 037T), which is that condition verbatim; `Spec` is `PrimeSpectrum` and `connected` is
   `ConnectedSpace`, which includes nonemptiness as the source's notion does.", ega "IV 8.4.5"
     "affine case"]
-public theorem isGeometricallyConnected_iff_forall_finite_separable (k : Type u) (R : Type v)
+public theorem _root_.Stacks.Algebra.isGeometricallyConnected_iff_forall_finite_separable (k : Type u) (R : Type v)
     [Field k] [CommRing R] [Algebra k R] :
-    IsGeometricallyConnected k R ↔
+    Stacks.Algebra.IsGeometricallyConnected k R ↔
       ∀ (K : Type u) [Field K] [Algebra k K] [FiniteDimensional k K] [Algebra.IsSeparable k K],
         ConnectedSpace (PrimeSpectrum (K ⊗[k] R)) :=
   Stacks.GeometricallyConnectedCriterion.solution k R

@@ -52,9 +52,10 @@ the conventions on double complexes and on the pages, and for why `F` is only as
 * [Stacks, Tag 0133]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits HomologicalComplex StacksDraft.TotalComplexQuasiIso
+open _root_.CategoryTheory Limits _root_.HomologicalComplex StacksDraft.TotalComplexQuasiIso
 
 namespace StacksDraft.CartanEilenbergResolutions
 
@@ -346,7 +347,7 @@ private lemma isIso_derivedHomologyUnit_app (q : ℤ) (J : CochainComplex.Plus A
 
 /-- `H^q(RF(X[0])) = R^qF(X)`. -/
 private noncomputable def rightDerivedPlusIso (q : ℤ) :
-    singleFunctorPlus A 0 ⋙ derivedHomology F q ≅ F.rightDerivedPlus q :=
+    singleFunctorPlus A 0 ⋙ derivedHomology F q ≅ (CategoryTheory.Functor.rightDerivedPlus F q) :=
   Iso.refl _
 
 /-- `RF` followed by `H^n` inverts a quasi-isomorphism of bounded below complexes. -/
@@ -368,7 +369,7 @@ private noncomputable def mapHomologyIso (n : ℤ) {X J : CochainComplex.Plus A}
   have := isIso_derivedHomology_map F n u
   asIso ((derivedHomologyUnit F n).app J) ≪≫ (asIso ((derivedHomology F n).map u)).symm
 
-variable {K : CochainComplex A ℤ} (I : K.CartanEilenbergResolution)
+variable {K : CochainComplex A ℤ} (I : (Stacks.CochainComplex.CartanEilenbergResolution K))
 
 /-- `L = F(I)`, the double complex obtained by applying `F` to each term of `I`. -/
 private abbrev mapBicomplex : HomologicalComplex₂ B (ComplexShape.up ℤ) (ComplexShape.up ℤ) :=
@@ -401,7 +402,7 @@ attribute [local instance] isIso_derivedHomologyUnit_app_column
 
 /-- The `'E₁`-page: `H^q(F(I)^{p,•}) ≅ R^qF(K^p)`. -/
 private noncomputable def E₁Iso (q p : ℤ) :
-    (mapHomology F q).obj (column I p) ≅ (F.rightDerivedPlus q).obj (K.X p) :=
+    (mapHomology F q).obj (column I p) ≅ ((CategoryTheory.Functor.rightDerivedPlus F q)).obj (K.X p) :=
   mapHomologyIso F q (augmentation I p) (I.quasiIso p) (I.injective p) ≪≫
     (rightDerivedPlusIso F q).app (K.X p)
 
@@ -420,15 +421,15 @@ private lemma augmentation_comm (p p' : ℤ) :
 private lemma exists_homologyIso_column (q : ℤ) :
     ∃ e : ∀ p, ((((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I.bicomplex).X p).homology q ≅
-          (F.rightDerivedPlus q).obj (K.X p),
+          ((CategoryTheory.Functor.rightDerivedPlus F q)).obj (K.X p),
       ∀ p p', homologyMap ((((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I.bicomplex).d p p') q ≫ (e p').hom =
-          (e p).hom ≫ (F.rightDerivedPlus q).map (K.d p p') := by
+          (e p).hom ≫ ((CategoryTheory.Functor.rightDerivedPlus F q)).map (K.d p p') := by
   refine ⟨fun p => E₁Iso F I q p, fun p p' => ?_⟩
   have hu := (derivedHomologyUnit F q).naturality (columnD I p p')
   have hθ : (derivedHomology F q).map ((singleFunctorPlus A 0).map (K.d p p')) ≫
         (rightDerivedPlusIso F q).hom.app (K.X p') =
-      (rightDerivedPlusIso F q).hom.app (K.X p) ≫ (F.rightDerivedPlus q).map (K.d p p') :=
+      (rightDerivedPlusIso F q).hom.app (K.X p) ≫ ((CategoryTheory.Functor.rightDerivedPlus F q)).map (K.d p p') :=
     (rightDerivedPlusIso F q).hom.naturality (K.d p p')
   have hd : (derivedHomology F q).map (columnD I p p') =
       inv ((derivedHomology F q).map (augmentation I p)) ≫
@@ -442,7 +443,7 @@ private lemma exists_homologyIso_column (q : ℤ) :
   simp only [Category.assoc, IsIso.hom_inv_id_assoc]
   rw [hθ]
   exact (Category.assoc _ _ _).symm.trans ((Category.assoc _ _ _).symm.trans
-    (congrArg (· ≫ (F.rightDerivedPlus q).map (K.d p p')) (Category.assoc _ _ _)))
+    (congrArg (· ≫ ((CategoryTheory.Functor.rightDerivedPlus F q)).map (K.d p p')) (Category.assoc _ _ _)))
 
 omit [HasDerivedCategory.{w} A] [EnoughInjectives A] in
 /-- **(2a)** `H^q_I(I)` is bounded below: its terms in second degree `< 0` vanish, because
@@ -532,7 +533,7 @@ condition (6) of [Stacks, Tag 015H], so `H^p` of `F` of it is `R^pF(H^q(K^•))`
 private lemma nonempty_homologyIso_homology (p q : ℤ) :
     Nonempty (((((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I.bicomplex).homology q).homology p ≅
-          (F.rightDerivedPlus p).obj (K.homology q)) := by
+          ((CategoryTheory.Functor.rightDerivedPlus F p)).obj (K.homology q)) := by
   obtain ⟨u, hu⟩ := exists_quasiIso_single_homology I q
   obtain ⟨e⟩ := nonempty_mapHomologyIso_bicomplex F I q
   exact ⟨(HomologicalComplex.homologyFunctor B (ComplexShape.up ℤ) p).mapIso e ≪≫
@@ -748,7 +749,7 @@ end
 category with enough injectives which is strictly `≥ n` admits a Cartan-Eilenberg
 resolution whose double complex is strictly `≥ n` in the first direction. -/
 @[stacks 015I, ega "0 11.4.2" "bounded below case", sga "2 VIII 1.4" "existence of resolution"]
-public theorem _root_.CochainComplex.exists_cartanEilenbergResolution {C : Type u}
+public theorem _root_.Stacks.CochainComplex.exists_cartanEilenbergResolution {C : Type u}
     [Category.{v} C] [Abelian C] [EnoughInjectives C] (K : CochainComplex C ℤ) (n : ℤ)
     [CochainComplex.IsStrictlyGE K n] :
     ∃ I : CochainComplex.CartanEilenbergResolution K,
@@ -771,23 +772,23 @@ finiteness of the induced filtrations, is
 @[ega "0 11.4.3" "bounded below case",
   ega "0 12.4.1" "bounded below complexes",
   ega "0 12.1.7" "partial"]
-public theorem _root_.CochainComplex.CartanEilenbergResolution.exists_homologyIso_rightDerivedPlus
+public theorem _root_.Stacks.CochainComplex.CartanEilenbergResolution.exists_homologyIso_rightDerivedPlus
     {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] [Abelian A] [Abelian B]
     [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B] (F : A ⥤ B) [F.Additive]
     [EnoughInjectives A] {K : CochainComplex A ℤ} (hK : CochainComplex.plus A K)
-    (I : K.CartanEilenbergResolution)
+    (I : (Stacks.CochainComplex.CartanEilenbergResolution K))
     [HomologicalComplex₂.HasTotal
       (((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I.bicomplex) (ComplexShape.up ℤ)] :
     (∀ q, ∃ e : ∀ p, ((((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I.bicomplex).X p).homology q ≅
-          (F.rightDerivedPlus q).obj (K.X p),
+          ((CategoryTheory.Functor.rightDerivedPlus F q)).obj (K.X p),
       ∀ p p', homologyMap ((((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I.bicomplex).d p p') q ≫ (e p').hom =
-          (e p).hom ≫ (F.rightDerivedPlus q).map (K.d p p')) ∧
+          (e p).hom ≫ ((CategoryTheory.Functor.rightDerivedPlus F q)).map (K.d p p')) ∧
     (∀ p q, Nonempty (((((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I.bicomplex).homology q).homology p ≅
-          (F.rightDerivedPlus p).obj (K.homology q))) ∧
+          ((CategoryTheory.Functor.rightDerivedPlus F p)).obj (K.homology q))) ∧
     (∀ n, Nonempty ((HomologicalComplex₂.total
         (((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I.bicomplex) (ComplexShape.up ℤ)).homology n ≅
@@ -800,3 +801,4 @@ public theorem _root_.CochainComplex.CartanEilenbergResolution.exists_homologyIs
 end StacksDraft.CartanEilenbergResolutions
 
 end
+end Stacks

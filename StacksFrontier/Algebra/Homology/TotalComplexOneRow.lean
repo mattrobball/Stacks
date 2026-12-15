@@ -49,6 +49,7 @@ always exists, which is why `isIso_totalMap_of_isZero_row` needs only the index 
 row.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits
@@ -115,6 +116,7 @@ end ZeroMorphisms
 end CategoryTheory.Limits
 
 namespace HomologicalComplex₂.TotalMap
+open scoped _root_.HomologicalComplex₂
 
 universe v v' u u' i₁ i₂ i₁₂
 
@@ -139,7 +141,7 @@ lemma isIso_totalMapf_of_isZero (n : I₁₂) (i₀ : I₁ × I₂)
     (hz : ∀ i : I₁ × I₂, ComplexShape.π c₁ c₂ c₁₂ i = n → i ≠ i₀ → IsZero ((K.X i.1).X i.2)) :
     IsIso (totalMapf (c₁₂ := c₁₂) G K n) :=
   isIso_totalMapf_of_isColimit G K n
-    (isColimitMapCofanOfIsZero
+    (CategoryTheory.Limits.isColimitMapCofanOfIsZero
       (K.toGradedObject.isColimitCofanMapObj (ComplexShape.π c₁ c₂ c₁₂) n) ⟨i₀, h₀⟩
       (fun i hi => hz i.val i.property fun h => hi (Subtype.ext h)) G)
 
@@ -170,3 +172,4 @@ lemma isIso_totalMap_of_isZero_row
 end HomologicalComplex₂.TotalMap
 
 end
+end Stacks

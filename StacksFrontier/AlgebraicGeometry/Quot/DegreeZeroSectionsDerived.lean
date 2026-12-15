@@ -39,14 +39,16 @@ sections functor of `P`:
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.toposPullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 
 namespace CategoryTheory.NatIso
+open scoped _root_.CategoryTheory.NatIso
 
 /-- A morphism is sent to an epimorphism by one of two isomorphic functors exactly when it is by
 the other. -/
@@ -61,6 +63,7 @@ theorem epi_map_iff_of_iso {C D : Type*} [Category C] [Category D] {F G : C ⥤ 
 end CategoryTheory.NatIso
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,7 +73,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 -- unfolding them when two inverse images along equal morphisms are compared.
 attribute [local irreducible] modulePullback smallEtaleRingedToposHom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Invertibility of `Hⁱ(Qh (quotient χ))` is invertibility of the `i`-th homology map of `χ`. -/
 theorem isIso_homologyFunctor_map_Qh_quotient_map_iff {Z : AlgebraicSpaces B S hS}
@@ -123,7 +126,7 @@ theorem epi_homologyFunctor_map_Qh_quotient_map_iff {Z : AlgebraicSpaces B S hS}
     Epi ((DerivedCategory.homologyFunctor (toposModules B S hS Z) i).map
         (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map χ))) ↔
       Epi (HomologicalComplex.homologyMap χ i) :=
-  NatIso.epi_map_iff_of_iso
+  CategoryTheory.NatIso.epi_map_iff_of_iso
     (Functor.isoWhiskerLeft (HomotopyCategory.quotient _ (ComplexShape.up ℤ))
         (DerivedCategory.homologyFunctorFactorsh (toposModules B S hS Z) i) ≪≫
       HomotopyCategory.homologyFunctorFactors _ _ i) χ
@@ -208,7 +211,7 @@ theorem epi_homologyMap_pullback_of_approximation {X Y : AlgebraicSpaces B S hS}
 /-- **An approximation in degrees `> m`, `m < 0`, between K-flat complexes with flat terms induces
 an isomorphism of the degree-zero sections functors.** -/
 theorem isIso_degreeZeroSectionsMap_of_approximation {X : AlgebraicSpaces B S hS} {I : Type*}
-    [Category* I] {π : I ⥤ AlgebraicSpaces B S hS} (κ : PullbackData.ConeTo π X)
+    [Category* I] {π : I ⥤ AlgebraicSpaces B S hS} (κ : CategoryTheory.PullbackData.ConeTo π X)
     {K K' : CochainComplex (toposModules B S hS X) ℤ}
     (hK : IsKFlat (Y := smallEtaleRingedTopos B S hS X)
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K))
@@ -265,3 +268,4 @@ def degreeZeroSectionsEquiv {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

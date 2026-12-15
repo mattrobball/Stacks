@@ -58,6 +58,7 @@ group.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 variable {E : Type u} [TopologicalSpace E] [DiscreteTopology E]
 
@@ -207,3 +208,4 @@ theorem isTopologicalGroup_aut :
     IsTopologicalGroup (Equiv.Perm E) where
   continuous_mul := continuous_induced_rng.mpr continuous_mul_toFun
   continuous_inv := continuous_perm_inv
+end Stacks

@@ -48,12 +48,13 @@ in `D(C)`, the untwisted half of the isomorphism (★) of [stacks 0E2H], and the
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -387,3 +388,4 @@ end
 end Dualizing
 
 end
+end Stacks

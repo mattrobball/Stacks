@@ -124,14 +124,14 @@ theorem derived_eq_derivedPaste_app_named
       τ₂.app (V₁.obj X) ≫ P₂.map (cV.hom.app X))
     (M : DerivedCategory.Plus A₀) :
     (derived P₀ P₂ U V τ (asIso U.rightDerivedFunctorPlusUnith)).app M =
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U cU).inv.app
           (P₀.rightDerivedFunctorPlus.obj M) ≫
         U₂.rightDerivedFunctorPlus.map
             ((derived P₀ P₁ U₁ V₁ τ₁ (asIso U₁.rightDerivedFunctorPlusUnith)).app M) ≫
           (derived P₁ P₂ U₂ V₂ τ₂ (asIso U₂.rightDerivedFunctorPlusUnith)).app
               (V₁.rightDerivedFunctorPlus.obj M) ≫
             P₂.rightDerivedFunctorPlus.map
-              ((Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom.app M) :=
+              ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact V₁ V₂ V cV).hom.app M) :=
   derived_eq_derivedPaste_app P₀ P₁ P₂ U₁ U₂ U V₁ V₂ V cU cV τ τ₁ τ₂ hτ M
 
 end Stacks.Cohomology.BaseChange

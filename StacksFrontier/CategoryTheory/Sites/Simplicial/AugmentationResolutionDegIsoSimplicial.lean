@@ -36,9 +36,10 @@ counit of `g_{n!} ⊣ g_n^{-1}`. That explicit morphism is the restriction compa
 * [Stacks Project, Tag 09WM](https://stacks.math.columbia.edu/tag/09WM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe v w u
@@ -98,3 +99,4 @@ theorem map_degIso_inv_comp_barSimplicial_map_comp_degIso_hom
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

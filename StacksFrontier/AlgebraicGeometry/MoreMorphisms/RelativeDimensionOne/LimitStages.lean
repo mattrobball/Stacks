@@ -63,21 +63,23 @@ with a stage.
 * [Stacks Project, Tag 02FZ](https://stacks.math.columbia.edu/tag/02FZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.LimitStages
+open scoped _root_.AlgebraicGeometry
 
 section Functors
 
-variable {S T T' : Scheme.{u}}
+variable {S T T' : AlgebraicGeometry.Scheme.{u}}
 
 /-- A property respecting isomorphisms holds for the left part of a morphism of over objects
 conjugated by isomorphisms exactly when it holds for the morphism. -/
-theorem prop_left_conj_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+theorem prop_left_conj_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     {A A' B B' : Over S} (eA : A' ≅ A) (f : A ⟶ B) (eB : B ≅ B') :
     P (eA.hom ≫ f ≫ eB.hom).left ↔ P f.left := by
   have : IsIso eA.hom.left := (Over.forget S).map_isIso eA.hom
@@ -87,7 +89,7 @@ theorem prop_left_conj_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
 
 /-- A property respecting isomorphisms transfers along a commutative square of over objects whose
 horizontal sides are isomorphisms. -/
-theorem prop_left_iff_of_comm (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+theorem prop_left_iff_of_comm (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     {A A' B B' : Over S} (α : A ≅ A') (β : B ≅ B') (m : A' ⟶ B') (n : A ⟶ B)
     (h : α.hom ≫ m = n ≫ β.hom) : P n.left ↔ P m.left := by
   have hn : n = α.hom ≫ m ≫ β.inv := by
@@ -97,14 +99,14 @@ theorem prop_left_iff_of_comm (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
 
 /-- A property stable under base change which holds for a morphism over `S` holds for its base
 change along any `g`. -/
-theorem prop_overPullback_map (P : MorphismProperty Scheme.{u})
+theorem prop_overPullback_map (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] (g : T ⟶ S) {A B : Over S} (f : A ⟶ B) (h : P f.left) :
     P ((Over.pullback g).map f).left :=
   MorphismProperty.of_isPullback (overPullback_isPullback g _ _ _) h
 
 /-- A property stable under base change which holds for the base change of a morphism along
 `g` holds for its base change along every `g' ≫ g`. -/
-theorem prop_overPullback_map_comp (P : MorphismProperty Scheme.{u})
+theorem prop_overPullback_map_comp (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] [P.RespectsIso] (g : T ⟶ S) (g' : T' ⟶ T) {A B : Over S}
     (f : A ⟶ B) (h : P ((Over.pullback g).map f).left) :
     P ((Over.pullback (g' ≫ g)).map f).left :=
@@ -129,7 +131,7 @@ theorem isPullback_overPullback_map (g : T ⟶ S) {P Y W X : Over S} (a : P ⟶ 
 
 end Functors
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-- The canonical comparison of the base change to the limit through a later stage with the base
 change to the limit through an earlier one. -/
@@ -140,7 +142,7 @@ noncomputable abbrev limitIso {i j : I} (g : j ⟶ i) (A : Over (D.obj i)) :
 
 /-- A property respecting isomorphisms holds for the base change of a morphism to the limit
 exactly when it holds for the base change to the limit of its base change to a later stage. -/
-theorem prop_limit_map_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso] {i j : I}
+theorem prop_limit_map_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] {i j : I}
     (g : j ⟶ i) {A B : Over (D.obj i)} (f : A ⟶ B) :
     P ((Over.pullback (c.π.app j)).map ((Over.pullback (D.map g)).map f)).left ↔
       P ((Over.pullback (c.π.app i)).map f).left :=
@@ -150,7 +152,7 @@ theorem prop_limit_map_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso] {i 
 /-- A scheme of finite presentation over the limit is the base change of one over a stage lying
 below any prescribed stage. -/
 theorem exists_model_below [IsCofiltered I] (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, CompactSpace (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, CompactSpace (D.obj i)]
     [∀ i, QuasiSeparatedSpace (D.obj i)] (i₀ : I) (A : Over c.pt)
     (hA : FinitePresentation A.hom) :
     ∃ (j : I) (_ : j ⟶ i₀) (A₀ : Over (D.obj j)), FinitePresentation A₀.hom ∧
@@ -164,14 +166,14 @@ theorem exists_model_below [IsCofiltered I] (hc : IsLimit c)
 
 /-- The structure morphism of the base change of an over object is the second projection, and the
 first projection satisfies the pullback condition pointwise. -/
-theorem hom_fst_apply {S T : Scheme.{u}} (A : Over S) (h : T ⟶ S)
+theorem hom_fst_apply {S T : AlgebraicGeometry.Scheme.{u}} (A : Over S) (h : T ⟶ S)
     (a : ((Over.pullback h).obj A).left) :
     A.hom (pullback.fst A.hom h a) = h (pullback.snd A.hom h a) := by
-  rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- Two morphisms into a base change of an over object agree as soon as they agree after the
 first projection. -/
-theorem over_pullback_hom_ext {S T : Scheme.{u}} (h : T ⟶ S) {A : Over S} {Z : Over T}
+theorem over_pullback_hom_ext {S T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ S) {A : Over S} {Z : Over T}
     (φ ψ : Z ⟶ (Over.pullback h).obj A)
     (hfst : φ.left ≫ pullback.fst A.hom h = ψ.left ≫ pullback.fst A.hom h) : φ = ψ :=
   GlueingNearPoint.overPullback_hom_ext_fst h (m := φ) (n := ψ) hfst
@@ -213,7 +215,7 @@ noncomputable abbrev transportHom {k j J : I} (e : j ⟶ k) (v : J ⟶ j) (h : J
 
 /-- A property respecting isomorphisms holds for a transported morphism exactly when it holds
 for the base change of the morphism. -/
-theorem prop_transportHom_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso] {k j J : I}
+theorem prop_transportHom_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] {k j J : I}
     (e : j ⟶ k) (v : J ⟶ j) (h : J ⟶ k) (hh : v ≫ e = h) {A B : Over (D.obj k)}
     (G : (Over.pullback (D.map e)).obj A ⟶ (Over.pullback (D.map e)).obj B) :
     P (transportHom D e v h hh G).left ↔ P ((Over.pullback (D.map v)).map G).left := by
@@ -239,7 +241,7 @@ to the limit of two schemes of finite presentation over a stage is, after passin
 stage, the base change of a morphism, the base changes being compared by the canonical
 isomorphisms `AlgebraicGeometry.LimitStages.limitIso`. -/
 theorem exists_hom_limitIso [IsCofiltered I] (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, CompactSpace (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, CompactSpace (D.obj i)]
     [∀ i, QuasiSeparatedSpace (D.obj i)] (k : I) (A B : Over (D.obj k))
     (hA : FinitePresentation A.hom) (hB : FinitePresentation B.hom)
     (m : (Over.pullback (c.π.app k)).obj A ⟶ (Over.pullback (c.π.app k)).obj B) :
@@ -268,7 +270,7 @@ theorem eventually_and [IsCofiltered I] {i : I} {Q₁ Q₂ : ∀ k : I, (k ⟶ i
     simpa only [Category.assoc] using H₂ k (g' ≫ b)
 
 /-- A property stable under base change which holds at one stage holds at all later stages. -/
-theorem eventually_of_exists (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+theorem eventually_of_exists (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     [P.RespectsIso] {i : I} {A B : Over (D.obj i)} (f : A ⟶ B)
     (h : ∃ (j : I) (g : j ⟶ i), P ((Over.pullback (D.map g)).map f).left) :
     ∃ (j : I) (g : j ⟶ i), ∀ (k : I) (g' : k ⟶ j),
@@ -278,28 +280,28 @@ theorem eventually_of_exists (P : MorphismProperty Scheme.{u}) [P.IsStableUnderB
   have := prop_overPullback_map_comp P (D.map g) (D.map g') f hg
   rwa [← D.map_comp] at this
 
-variable [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+variable [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
 
 /-- **A bad locus missed at the limit is missed at a stage.** Let `E` be the image of a
 quasi-compact scheme in a scheme `A` over a stage. If no point of the base change of `A` to the
 limit lies over `E`, then no point of the base change of `A` to any sufficiently late stage lies
 over `E`. -/
 theorem exists_forall_fst_notMem_range (hc : IsLimit c) (i : I) (A : Over (D.obj i))
-    {Z : Scheme.{u}} [CompactSpace Z] (z : Z ⟶ A.left)
+    {Z : AlgebraicGeometry.Scheme.{u}} [CompactSpace Z] (z : Z ⟶ A.left)
     (hlim : ∀ a : ((Over.pullback (c.π.app i)).obj A).left,
       pullback.fst A.hom (c.π.app i) a ∉ Set.range z) :
     ∃ (j : I) (g : j ⟶ i), ∀ (k : I) (g' : k ⟶ j)
       (a : ((Over.pullback (D.map (g' ≫ g))).obj A).left),
         pullback.fst A.hom (D.map (g' ≫ g)) a ∉ Set.range z := by
-  have hempty : IsEmpty (pullback (c.π.app i) (z ≫ A.hom) : Scheme.{u}) := by
+  have hempty : IsEmpty (Limits.pullback (c.π.app i) (z ≫ A.hom) : AlgebraicGeometry.Scheme.{u}) := by
     refine ⟨fun p => ?_⟩
     have hp₀ : (pullback.snd (c.π.app i) (z ≫ A.hom) ≫ z ≫ A.hom) p =
         (pullback.fst (c.π.app i) (z ≫ A.hom) ≫ c.π.app i) p := by
       rw [pullback.condition]
     have hp : A.hom (z (pullback.snd (c.π.app i) (z ≫ A.hom) p)) =
         c.π.app i (pullback.fst (c.π.app i) (z ≫ A.hom) p) := by
-      simpa only [Scheme.Hom.comp_apply] using hp₀
-    obtain ⟨a, ha, -⟩ := Scheme.Pullback.exists_preimage_pullback _ _ hp
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hp₀
+    obtain ⟨a, ha, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback _ _ hp
     exact hlim a ⟨_, ha.symm⟩
   have : EssentiallySmall.{u} I := essentiallySmallSelf.{u} I
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
@@ -307,9 +309,9 @@ theorem exists_forall_fst_notMem_range (hc : IsLimit c) (i : I) (A : Over (D.obj
     exists_isEmpty_pullback_map_of_isEmpty_pullback_π_app D c hc i (z ≫ A.hom) hempty
   refine ⟨j, g, fun k g' a ⟨ζ, hζ⟩ => ?_⟩
   have h₁ : (z ≫ A.hom) ζ = D.map g (D.map g' (pullback.snd A.hom (D.map (g' ≫ g)) a)) := by
-    rw [Scheme.Hom.comp_apply, hζ, hom_fst_apply]
-    conv_rhs => rw [← Scheme.Hom.comp_apply, ← D.map_comp]
-  obtain ⟨p, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := D.map g) (g := z ≫ A.hom)
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hζ, hom_fst_apply]
+    conv_rhs => rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← D.map_comp]
+  obtain ⟨p, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := D.map g) (g := z ≫ A.hom)
     _ ζ h₁.symm
   exact hg.false p
 
@@ -319,17 +321,17 @@ the limit has geometrically connected fibres, so does its base change to every s
 stage. -/
 @[sga "3 VIB 10.9" "special case"]
 theorem exists_geometricallyConnected_stage (hc : IsLimit c) (i : I) {A B : Over (D.obj i)}
-    (f : A ⟶ B) (hf : FinitePresentation f.left) [IsAffine B.left]
-    (h : GeometricallyConnected ((Over.pullback (c.π.app i)).map f).left) :
+    (f : A ⟶ B) (hf : FinitePresentation f.left) [AlgebraicGeometry.IsAffine B.left]
+    (h : AlgebraicGeometry.GeometricallyConnected ((Over.pullback (c.π.app i)).map f).left) :
     ∃ (j : I) (g : j ⟶ i), ∀ (k : I) (g' : k ⟶ j),
-      GeometricallyConnected ((Over.pullback (D.map (g' ≫ g))).map f).left := by
+      AlgebraicGeometry.GeometricallyConnected ((Over.pullback (D.map (g' ≫ g))).map f).left := by
   classical
   let E : Set B.left := {y | numGeometricConnectedComponents f.left y = 1}ᶜ
   have hE : Topology.IsConstructible E :=
     Topology.isConstructible_compl.mpr
       (isLocallyConstructible_numGeometricConnectedComponents f.left hf 1).isConstructible
   obtain ⟨Z, -, _, z, hz⟩ := exists_affine_scheme_with_range hE
-  have hcount {T : Scheme.{u}} (h' : T ⟶ D.obj i) (y : ((Over.pullback h').obj B).left) :
+  have hcount {T : AlgebraicGeometry.Scheme.{u}} (h' : T ⟶ D.obj i) (y : ((Over.pullback h').obj B).left) :
       numGeometricConnectedComponents ((Over.pullback h').map f).left y =
         numGeometricConnectedComponents f.left (pullback.fst B.hom h' y) :=
     congrFun (numGeometricConnectedComponents_eq_of_isPullback f.left _ _ _
@@ -339,8 +341,8 @@ theorem exists_geometricallyConnected_stage (hc : IsLimit c) (i : I) {A B : Over
     apply hb
     rw [Set.mem_ofPred_eq, ← hcount,
       ← geometricallyConnected_iff_numGeometricConnectedComponents_eq_one]
-    exact (GeometricallyConnected.iff_geometricallyConnected_fiber _).mp h b)
-  refine ⟨j, g, fun k g' => (GeometricallyConnected.iff_geometricallyConnected_fiber _).mpr
+    exact (AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber _).mp h b)
+  refine ⟨j, g, fun k g' => (AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber _).mpr
     fun y => ?_⟩
   have hy := hg k g' y
   rw [hz] at hy
@@ -352,7 +354,7 @@ of finite type of schemes over a stage, with quasi-compact source. If every fibr
 change of `f` to the limit has dimension at most `d`, then so does every fibre of its base change
 to every sufficiently late stage. -/
 theorem exists_topologicalKrullDim_fiber_le_stage (hc : IsLimit c) (i : I)
-    {A B : Over (D.obj i)} (f : A ⟶ B) [LocallyOfFiniteType f.left] [CompactSpace A.left]
+    {A B : Over (D.obj i)} (f : A ⟶ B) [AlgebraicGeometry.LocallyOfFiniteType f.left] [CompactSpace A.left]
     (d : ℕ)
     (h : ∀ s, topologicalKrullDim (((Over.pullback (c.π.app i)).map f).left.fiber s) ≤
       (d : WithBot ℕ∞)) :
@@ -364,13 +366,13 @@ theorem exists_topologicalKrullDim_fiber_le_stage (hc : IsLimit c) (i : I)
   let E : Set A.left := {x | topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) ≤
     (d : WithBot ℕ∞)}ᶜ
   have hEc : IsClosed E := (isOpen_setOf_fiberDimensionAt_le f.left d).isClosed_compl
-  let J := Scheme.IdealSheafData.vanishingIdeal (⟨E, hEc⟩ : Closeds A.left)
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨E, hEc⟩ : Closeds A.left)
   have hrange : Set.range J.subschemeι = E := by
-    rw [J.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [J.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have : CompactSpace J.subscheme :=
-    QuasiCompact.compactSpace_of_compactSpace J.subschemeι
-  have hdimAt {T : Scheme.{u}} (h' : T ⟶ D.obj i) (x : ((Over.pullback h').obj A).left) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace J.subschemeι
+  have hdimAt {T : AlgebraicGeometry.Scheme.{u}} (h' : T ⟶ D.obj i) (x : ((Over.pullback h').obj A).left) :=
     topologicalKrullDimAt_fiber_eq_of_isPullback (overPullback_isPullback h' A B f) x
   obtain ⟨j, g, hg⟩ := exists_forall_fst_notMem_range D c hc i A J.subschemeι (fun a ha => by
     rw [hrange] at ha
@@ -388,3 +390,4 @@ theorem exists_topologicalKrullDim_fiber_le_stage (hc : IsLimit c) (i : I)
 end AlgebraicGeometry.LimitStages
 
 end
+end Stacks

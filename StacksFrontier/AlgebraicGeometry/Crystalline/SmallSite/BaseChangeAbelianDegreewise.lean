@@ -125,6 +125,7 @@ of it.
 * [Stacks Project, Tag 07ML](https://stacks.math.columbia.edu/tag/07ML)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -135,8 +136,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wS' wA wA'
 
@@ -265,7 +266,7 @@ def NegativeDegreeVanishing07MU (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (F' : SheafOfModules.{u} (structureSheaf S')) (F : SheafOfModules.{u} (structureSheaf S))
     (_φ : BaseChangeMap07MT f F' F) : Prop :=
   IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤)) →
-    F'.IsQuasicoherentOnSite → IsSheafCrystal F' →
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F') → IsSheafCrystal F' →
       QuasiCompact S'.toClosedFiber → QuasiSeparated S'.toClosedFiber →
         IsPullback g S.toClosedFiber S'.toClosedFiber
             (DividedPowerScheme.closedFiberMap f) →
@@ -300,7 +301,7 @@ def AbelianDegreewiseBaseChangeIso07MU (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (F' : SheafOfModules.{u} (structureSheaf S')) (F : SheafOfModules.{u} (structureSheaf S))
     (φ : BaseChangeMap07MT f F' F) : Prop :=
   IsNilpotent (S'.p : Γ(S'.S.scheme, ⊤)) →
-    F'.IsQuasicoherentOnSite → IsSheafCrystal F' →
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F') → IsSheafCrystal F' →
       QuasiCompact S'.toClosedFiber → QuasiSeparated S'.toClosedFiber →
         IsPullback g S.toClosedFiber S'.toClosedFiber
             (DividedPowerScheme.closedFiberMap f) →
@@ -402,3 +403,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

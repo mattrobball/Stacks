@@ -83,15 +83,17 @@ the category of algebraic spaces.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presheaf on the big fppf site of `S` admitting a closed immersion to a representable
 presheaf is representable: a closed immersion is relatively representable, so Tag 03KC
@@ -100,7 +102,7 @@ theorem isRepresentable_of_isClosedImmersion {F G : (BigFppfOver B S hS)ᵒᵖ �
     (f : F ⟶ G) (hf : IsClosedImmersion B S hS f) (hG : G.IsRepresentable) :
     F.IsRepresentable :=
   have := hG
-  Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable f hf.rep
+  CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable f hf.rep
 
 /-- A closed subspace of a representable presheaf on the big fppf site of `S` is
 representable: a closed subspace of a scheme is a scheme. -/
@@ -123,3 +125,4 @@ theorem isRepresentable_of_isThickening {X : AlgebraicSpaces B S hS} {G : Subfun
 end AlgebraicGeometry.Space
 
 end
+end Stacks

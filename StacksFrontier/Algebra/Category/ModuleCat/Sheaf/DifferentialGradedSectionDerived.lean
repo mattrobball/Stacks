@@ -43,13 +43,15 @@ The derived category is the localization of the homotopy category at the quasi-i
 * [Stacks Project, Tag 09KX](https://stacks.math.columbia.edu/tag/09KX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -63,20 +65,20 @@ variable {C : Type u} [Category.{v} C] {R : Sheaf (⊥ : GrothendieckTopology C)
 theorem quasiIsomorphisms_isInvertedBy_sectionHomotopyFunctor :
     (quasiIsomorphisms.{t, a, a} A).IsInvertedBy
       (sectionHomotopyFunctor A U ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) := by
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) := by
   rintro ⟨M⟩ ⟨N⟩ φ hφ
   induction φ using Quot.inductionOn with
   | h g =>
       exact Localization.inverts
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)) _
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)) _
         (quasiIsomorphisms_sectionMap g U (hφ g rfl))
 
 /-- The derived sections functor `RΓ(U, -) : D(A, d) ⥤ D(A(U), d)` of a chaotic site: the
 descent of taking sections over `U` through the localization of the homotopy category at the
 quasi-isomorphisms. -/
 def derivedSections : derivedCategory.{t, a, a} A ⥤
-    _root_.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra U) :=
+    Stacks.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra U) :=
   Localization.lift _ (quasiIsomorphisms_isInvertedBy_sectionHomotopyFunctor A U)
     (quasiIsomorphisms.{t, a, a} A).Q
 
@@ -85,7 +87,7 @@ derived categories commutes up to this canonical isomorphism. -/
 def derivedSectionsFactorization :
     (quasiIsomorphisms.{t, a, a} A).Q ⋙ derivedSections A U ≅
       sectionHomotopyFunctor A U ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q :=
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q :=
   Localization.fac _ (quasiIsomorphisms_isInvertedBy_sectionHomotopyFunctor A U) _
 
 /-- The derived sections of the class of a right differential graded module are the class of
@@ -95,7 +97,7 @@ def derivedSectionsIsoSectionClass (M : DifferentialGradedModule.{t, a, a} A) :
         ((toDerivedCategory.{t, a, a} A).obj ((HomotopyCategory.quotient A).obj M)) ≅
       Chaotic.sectionClass M U :=
   (derivedSectionsFactorization A U).app ((HomotopyCategory.quotient A).obj M) ≪≫
-    (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.mapIso
+    (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.mapIso
       ((sectionHomotopyFunctorIso A U).app M)
 
 end DifferentialGradedModule
@@ -103,3 +105,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

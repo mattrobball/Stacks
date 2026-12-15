@@ -153,7 +153,7 @@ variable {τ : Type w} [Fintype τ]
 /-- **The linear form `∑ᵢ Mᵢⱼ xᵢ` in the coordinates of `𝔸^r_X`**, with the coefficients of the
 `j`-th row of `M` read as constant functions along the structure morphism. -/
 def evalCoordForm (M : D.basisIndex → τ → D.k) (j : τ) : Γ(D.parameterSpace, ⊤) :=
-  AffineSpace.coordForm D.basisIndex (fun i => D.constSection (M i j))
+  AlgebraicGeometry.AffineSpace.coordForm D.basisIndex (fun i => D.constSection (M i j))
 
 /-- **The locus in `𝔸^r_X` over `x` where all the forms of `M` vanish.** -/
 def evalZeroSet (x : D.X) (M : D.basisIndex → τ → D.k) : Set D.parameterSpace :=
@@ -220,7 +220,7 @@ theorem topologicalKrullDim_evalSubspace_le [IsAlgClosed D.k] [LocallyOfFiniteTy
   refine le_trans (topologicalKrullDim_le_of_subset
     (Set.image_preimage_subset D.universalDivisor.subschemeι.base (D.evalZeroSet x M))) ?_
   rw [← hker]
-  refine AffineSpace.topologicalKrullDim_le_finrank_ker_of_coordForm_vanishing D.basisIndex x
+  refine AlgebraicGeometry.AffineSpace.topologicalKrullDim_le_finrank_ker_of_coordForm_vanishing D.basisIndex x
     hφ (fun j i => D.constSection (M i j)) (fun j i => ?_) (D.evalZeroSet x M)
     (fun y hy => ?_)
   · rw [D.Γevaluation_constSection x (M i j), coeffMap_single]

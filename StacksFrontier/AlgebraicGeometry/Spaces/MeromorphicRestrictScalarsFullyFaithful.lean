@@ -58,15 +58,17 @@ sections being fractions and not regular functions.
 * [Stacks Project, Tag 0EPQ](https://stacks.math.columbia.edu/tag/0EPQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe m w v u
 
 namespace AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism of modules over a localization that is linear over the base ring is linear over
 the localization.**  Write a section of the localization as `a / s`; then `s` acts invertibly on
@@ -175,10 +177,11 @@ noncomputable def fullyFaithfulRestrictScalars :
 end AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe uu
 
-variable (B : BigFppfSite.{uu}) (S : Scheme.{uu}) (hS : B.Contains S)
+variable (B : BigFppfSite.{uu}) (S : AlgebraicGeometry.Scheme.{uu}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type uu) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Restriction of scalars from `𝒦_X`-modules to `𝒪_X`-modules is fully faithful**: `𝒦_X` is
@@ -225,3 +228,4 @@ theorem nonempty_iso_meromorphicSectionSheaf_of_nonempty_iso_meromorphicModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

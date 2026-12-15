@@ -27,22 +27,24 @@ invertible module of degree two is a plane conic
 * [Stacks Project, Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Let `X` be a proper curve over a field `k` with `H⁰(X, 𝒪_X) = k`. If `X` is Gorenstein and
 has genus `0`, then `X` is isomorphic over `k` to a plane curve of degree `2`. -/
 @[stacks 0C6N]
-theorem exists_planeCurveData_deg_two_of_isGorenstein [IsCurve k f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsGorenstein X]
+theorem exists_planeCurveData_deg_two_of_isGorenstein [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsGorenstein X]
     (hgenus : genus f = 0) :
     ∃ C : ProjectiveSpectrum.Proj.PlaneCurveData k, C.deg = 2 ∧
       ∃ e : X ≅ C.Z, e.hom ≫ C.toSpec = f := by
@@ -62,3 +64,4 @@ theorem exists_planeCurveData_deg_two_of_isGorenstein [IsCurve k f] [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

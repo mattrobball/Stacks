@@ -73,7 +73,7 @@ definitional checks between them to the kernel.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -84,11 +84,11 @@ universe u
 namespace Stacks.Duality.NormalizedOnOpens
 
 open Stacks.Duality.TwistedInverseImageDuality Stacks.Duality.UpperShriekDuality
-open CategoryTheory.MonoidalClosed (dualInto)
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto)
 
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-! ### Chases in an abstract category -/
 
@@ -293,7 +293,7 @@ theorem shriekStdIso_factorIso {W U Z : Scheme.{u}} {h : W ⟶ U} {j : U ⟶ Z} 
 section Base
 
 /-- A dualizing complex on a Noetherian scheme lies in `D^+_Coh`. -/
-theorem plusCoh_of_isDualizing {S : Scheme.{u}} [IsNoetherian S] {K : Std S}
+theorem plusCoh_of_isDualizing {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {K : Std S}
     (hK : IsDualizing K) : plusCoh S K :=
   ⟨isBoundedBelow_of_isDualizing_std hK, (coherentDuality_spec S hK).1⟩
 
@@ -303,7 +303,7 @@ theorem isDualizing_toStd {S : Scheme.{u}} [IsLocallyNoetherian S]
     IsDualizing ((toStd S).obj N) :=
   isDualizingComplex_standard_of_isDualizingComplex h
 
-variable {S : Scheme.{u}} [IsNoetherian S]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
 
 /-- An object of `D^+_Coh(𝒪_S)` at the standard model, as an object of `D^+_QCoh(𝒪_S)` at the
 locally small model. -/
@@ -321,7 +321,7 @@ end Base
 
 section Normalization
 
-variable {X S : Scheme.{u}} [IsNoetherian S] {p : X ⟶ S} {hp : IsFiniteTypeOverNoetherian p}
+variable {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {p : X ⟶ S} {hp : IsFiniteTypeOverNoetherian p}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
   (𝒦X : NormalizedOnOpens (UpperShriek.ofCompactifications c) hp ωS)
   (hK : IsDualizing ((toStd S).obj ωS))
@@ -357,8 +357,8 @@ end Normalization
 section Aux
 
 /-- The duality formula of [Stacks, Tag 0AU2] through a composite identification `e ≪≫ s`. -/
-theorem upperShriekStdIsoFNewShriekOfIso_trans {T : Scheme.{u}} [IsNoetherian T] {A B : FTS T}
-    (g : A ⟶ B) (j : CompactificationOf (Over.mk g.left)) {K : Std B.left} (hK : IsDualizing K)
+theorem upperShriekStdIsoFNewShriekOfIso_trans {T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T] {A B : AlgebraicGeometry.FTS T}
+    (g : A ⟶ B) (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) {K : Std B.left} (hK : IsDualizing K)
     {ω ω' : Std A.left} (e : upperShriekDualizing g j hK ≅ ω) (s : ω ≅ ω')
     (M : (plusCoh B.left).FullSubcategory) :
     (upperShriekStdIsoFNewShriekOfIso g j hK (e ≪≫ s)).hom.app M =
@@ -372,8 +372,8 @@ theorem upperShriekStdIsoFNewShriekOfIso_trans {T : Scheme.{u}} [IsNoetherian T]
     ((dualIntoMapIso s).hom.naturality _)
 
 /-- `upperShriekStdIsoFNewShriekOfIso_trans` for the inverses. -/
-theorem upperShriekStdIsoFNewShriekOfIso_trans_inv {T : Scheme.{u}} [IsNoetherian T]
-    {A B : FTS T} (g : A ⟶ B) (j : CompactificationOf (Over.mk g.left)) {K : Std B.left}
+theorem upperShriekStdIsoFNewShriekOfIso_trans_inv {T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T]
+    {A B : AlgebraicGeometry.FTS T} (g : A ⟶ B) (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) {K : Std B.left}
     (hK : IsDualizing K) {ω ω' : Std A.left} (e : upperShriekDualizing g j hK ≅ ω) (s : ω ≅ ω')
     (M : (plusCoh B.left).FullSubcategory) :
     (upperShriekStdIsoFNewShriekOfIso g j hK (e ≪≫ s)).inv.app M =
@@ -398,13 +398,13 @@ end Aux
 
 section Congr
 
-variable {T : Scheme.{u}} [IsNoetherian T] {A B : FTS T}
+variable {T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T] {A B : AlgebraicGeometry.FTS T}
 
 /-- **The duality formula along equal morphisms**: for `g = g'`, compactifications `j` of `g` and
 `j'` of `g'`, the isomorphism `g'^! ≅ g'_new^!` at `j'` and `e` is the one at `j` and the
 identification of `g^!K` with `g'^!K`. -/
 theorem upperShriekStdIsoFNewShriekOfIso_congr {g g' : A ⟶ B} (H : g = g')
-    (j : CompactificationOf (Over.mk g.left)) (j' : CompactificationOf (Over.mk g'.left))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) (j' : AlgebraicGeometry.CompactificationOf (Over.mk g'.left))
     {K : Std B.left} (hK : IsDualizing K) {ω : Std A.left}
     (e : upperShriekDualizing g' j' hK ≅ ω) (M : (plusCoh B.left).FullSubcategory) :
     (toStd A.left).map ((upperShriekPlusCongr H j j').hom.app (plusOfStd M)) ≫
@@ -420,7 +420,7 @@ theorem upperShriekStdIsoFNewShriekOfIso_congr {g g' : A ⟶ B} (H : g = g')
 
 /-- `upperShriekStdIsoFNewShriekOfIso_congr` for the inverses. -/
 theorem upperShriekStdIsoFNewShriekOfIso_congr_inv {g g' : A ⟶ B} (H : g = g')
-    (j : CompactificationOf (Over.mk g.left)) (j' : CompactificationOf (Over.mk g'.left))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) (j' : AlgebraicGeometry.CompactificationOf (Over.mk g'.left))
     {K : Std B.left} (hK : IsDualizing K) {ω : Std A.left}
     (e : upperShriekDualizing g' j' hK ≅ ω) (M : (plusCoh B.left).FullSubcategory) :
     (upperShriekStdIsoFNewShriekOfIso g' j' hK e).inv.app M ≫
@@ -445,8 +445,8 @@ end Congr
 
 section PrecompOpen
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X' X Y : FTS S} (h : X' ⟶ X) [IsOpenImmersion h.left]
-  (g : X ⟶ Y) (j : CompactificationOf (Over.mk g.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X' X Y : AlgebraicGeometry.FTS S} (h : X' ⟶ X) [IsOpenImmersion h.left]
+  (g : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
 
 /-- **`(h ≫ g)^! ≅ Lh^* ∘ g^!` at the restricted compactification, read at the standard model**,
 is the inverse of `Stacks.Duality.UpperShriekDuality.upperShriekStdRestrictIso`. -/
@@ -488,8 +488,8 @@ end PrecompOpen
 
 /-- `j^! ≅ j^!` at one compactification is the identity, for a morphism of `FTS` of the form
 `ftsHomOf k`. -/
-theorem upperShriekPlusIso_ftsHomOf_refl {Y V : Scheme.{u}} [IsNoetherian Y] {k : V ⟶ Y}
-    (hk : IsShriekable k) (j : CompactificationOf (Over.mk k))
+theorem upperShriekPlusIso_ftsHomOf_refl {Y V : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {k : V ⟶ Y}
+    (hk : IsShriekable k) (j : AlgebraicGeometry.CompactificationOf (Over.mk k))
     (K : quasiCoherentDerivedCategoryPlusOfModel Y) :
     ((DominatingCompactification.upperShriekPlusIso
       (ftsHomOf k hk.separatedFiniteType (isSeparatedFiniteType_id Y) (Category.comp_id k))
@@ -517,8 +517,8 @@ instance isOpenImmersion_restrictHom_left : IsOpenImmersion (restrictHom hle hW 
 
 /-- The compactification `c (W → S)` restricted to `W' ⊆ W`. -/
 abbrev restrictCompactification :
-    CompactificationOf (Over.mk (restrictHom hle hW hW' ≫ ftsHomSelf hW).left) :=
-  @CompactificationOf.precompOpen _ (Over.mk (ftsHomSelf hW).left) (c (ftsHomSelf hW).left hW) _
+    AlgebraicGeometry.CompactificationOf (Over.mk (restrictHom hle hW hW' ≫ ftsHomSelf hW).left) :=
+  @AlgebraicGeometry.CompactificationOf.precompOpen _ (Over.mk (ftsHomSelf hW).left) (c (ftsHomSelf hW).left hW) _
     (restrictHom hle hW hW').left (isOpenImmersion_restrictHom_left hle hW hW')
 
 /-- The composite of `W' ⊆ W` with `W → S` is `W' → S`. -/
@@ -532,7 +532,7 @@ theorem restrictHom_left : (restrictHom hle hW hW').left = X.homOfLE hle := rfl
 
 /-- The underlying scheme of `ftsOf q hq` is the source of `q`. -/
 @[simp]
-theorem ftsOf_left_eq {T Z : Scheme.{u}} (q : Z ⟶ T) (hq : isSeparatedFiniteType q) :
+theorem ftsOf_left_eq {T Z : Scheme.{u}} (q : Z ⟶ T) (hq : AlgebraicGeometry.isSeparatedFiniteType q) :
     (ftsOf q hq).left = Z := rfl
 
 /-- The underlying morphism of `ftsHomSelf hq` is `q`. -/
@@ -544,7 +544,7 @@ theorem ftsHomSelf_left_eq {Z T : Scheme.{u}} {q : Z ⟶ T} (hq : IsShriekable q
 theorem homOfLE_comp_structure : X.homOfLE hle ≫ W.ι ≫ p = W'.ι ≫ p := by
   rw [← Category.assoc, Scheme.homOfLE_ι]
 
-variable [IsNoetherian S] (hh : IsShriekable (X.homOfLE hle))
+variable [AlgebraicGeometry.IsNoetherian S] (hh : IsShriekable (X.homOfLE hle))
 
 /-- **`k^! ≅ h^! ∘ g^!` for `h : W' ⊆ W` at the standard model**: the comparison of the formalism
 of compactifications, followed by `h^! = Lh^*`, is the change of compactification of `W' → S`
@@ -587,7 +587,7 @@ theorem restrictLocalIso_inv_ofCompactifications {X S : Scheme.{u}} {p : X ⟶ S
 
 section Compat
 
-variable {X S : Scheme.{u}} [IsNoetherian S] {p : X ⟶ S} {hp : IsFiniteTypeOverNoetherian p}
+variable {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {p : X ⟶ S} {hp : IsFiniteTypeOverNoetherian p}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
   (𝒦X : NormalizedOnOpens (UpperShriek.ofCompactifications c) hp ωS)
   (hK : IsDualizing ((toStd S).obj ωS))
@@ -762,7 +762,7 @@ end Compat
 
 section Twist
 
-variable {X S : Scheme.{u}} [IsNoetherian S] {p : X ⟶ S} {hp : IsFiniteTypeOverNoetherian p}
+variable {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {p : X ⟶ S} {hp : IsFiniteTypeOverNoetherian p}
   {ωS ωS' : quasiCoherentDerivedCategoryPlusOfModel S}
   (𝒦X : NormalizedOnOpens (UpperShriek.ofCompactifications c) hp ωS)
   (hωS : IsDualizingComplex ωS.obj.obj) (hωS' : IsDualizingComplex ωS'.obj.obj)

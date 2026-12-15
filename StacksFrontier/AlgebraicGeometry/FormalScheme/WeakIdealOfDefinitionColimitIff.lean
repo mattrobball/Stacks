@@ -35,13 +35,15 @@ closed up under finite intersections, which preserve both conditions
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace.IdealSheaf
+open scoped _root_.AlgebraicGeometry
 
 variable {X : LTRS.{u}}
 
@@ -86,6 +88,7 @@ theorem isFundamentalSystem_infClosure {𝒮 : Set (IdealSheaf X)} {𝒜 : Opens
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace.IdealSheaf
 
 namespace AlgebraicGeometry.McQuillanFormalScheme
+open scoped _root_.AlgebraicGeometry
 
 open LocallyTopologicallyRingedSpace
 
@@ -137,3 +140,4 @@ theorem isFppfColimitOfThickenings_iff_exists_isFundamentalSystem (𝔛 : McQuil
 end AlgebraicGeometry.McQuillanFormalScheme
 
 end
+end Stacks

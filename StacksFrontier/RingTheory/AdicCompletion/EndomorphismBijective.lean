@@ -26,7 +26,9 @@ is surjective modulo `I`, is an isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {A : Type*} [CommRing A] {I : Ideal A}
 variable {M : Type*} [AddCommGroup M] [Module A M]
@@ -48,8 +50,8 @@ variable [Module.Finite A M]
 /-- The quotient `M^∧ / I ^ k M^∧` is a finite module, being `M / I ^ k M`. -/
 theorem finite_quotient_pow_smul_top (hI : I.FG) (k : ℕ) :
     Module.Finite A (AdicCompletion I M ⧸ (I ^ k • ⊤ : Submodule A (AdicCompletion I M))) := by
-  have e := (Submodule.quotEquivOfEq _ _ (pow_smul_top_eq_ker_eval (M := M) hI)).trans
-    ((eval I M k).quotKerEquivOfSurjective (eval_surjective I M k))
+  have e := (Submodule.quotEquivOfEq _ _ (_root_.AdicCompletion.pow_smul_top_eq_ker_eval (M := M) hI)).trans
+    ((_root_.AdicCompletion.eval I M k).quotKerEquivOfSurjective (_root_.AdicCompletion.eval_surjective I M k))
   exact Module.Finite.equiv e.symm
 
 /-- An endomorphism of `M^∧` that is surjective modulo `I` is injective modulo every power
@@ -84,7 +86,7 @@ theorem bijective_of_range_sup_smul_eq_top (hI : I.FG)
     (g : AdicCompletion I M →ₗ[A] AdicCompletion I M)
     (hg : LinearMap.range g ⊔ I • (⊤ : Submodule A (AdicCompletion I M)) = ⊤) :
     Function.Bijective g := by
-  have hc := isAdicComplete (M := M) hI
+  have hc := _root_.AdicCompletion.isAdicComplete (M := M) hI
   refine ⟨(injective_iff_map_eq_zero g).2 fun x hx => ?_, fun z => ?_⟩
   · refine IsHausdorff.haus' (I := I) x fun k => ?_
     rw [SModEq.zero]
@@ -137,3 +139,4 @@ theorem bijective_of_linearEquiv_of_range_sup_smul_eq_top (hI : I.FG)
   exact ψ.bijective.comp hb
 
 end AdicCompletion
+end Stacks

@@ -299,7 +299,7 @@ theorem lTensor_proj_piRight_symm {ι : Type*} [Fintype ι] [DecidableEq ι] {N 
 Künneth isomorphisms (A5): `(w_i) ↦ ∑_i pr₂^*ξ^i ∪ (1 × p)^*w_i` is an isomorphism
 `H^*(P × X)^{r+1} ≅ H^*(P × P)`. -/
 def prodBundleFormulaEquiv :
-    (Fin (r + 1) → 𝔇.H (prod (bundle X E r) X)) ≃ₗ[F] 𝔇.H (prod (bundle X E r) (bundle X E r)) :=
+    (Fin (r + 1) → 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod (bundle X E r) X)) ≃ₗ[F] 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod (bundle X E r) (bundle X E r)) :=
   (LinearEquiv.piCongrRight fun _ => (𝔇.kunnethEquiv hA5 (bundle X E r) X).symm) ≪≫ₗ
     (TensorProduct.piRight F F (𝔇.H (bundle X E r)) fun _ : Fin (r + 1) => 𝔇.H X).symm ≪≫ₗ
     (𝔇.bundleFormulaEquiv X E r hA3).lTensor (𝔇.H (bundle X E r)) ≪≫ₗ
@@ -307,7 +307,7 @@ def prodBundleFormulaEquiv :
 
 /-- `prodBundleFormulaEquiv` read through the Künneth isomorphisms. -/
 theorem symm_kunnethEquiv_prodBundleFormulaEquiv
-    (w : Fin (r + 1) → 𝔇.H (prod (bundle X E r) X)) :
+    (w : Fin (r + 1) → 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod (bundle X E r) X)) :
     (𝔇.kunnethEquiv hA5 (bundle X E r) (bundle X E r)).symm
         (𝔇.prodBundleFormulaEquiv X E r hA5 hA3 w) =
       ∑ i : Fin (r + 1), TensorProduct.map LinearMap.id (𝔇.bundleCupPull X E r i)
@@ -333,7 +333,7 @@ theorem symm_kunnethEquiv_prodBundleFormulaEquiv
   rfl
 
 /-- `prodBundleFormulaEquiv` is `(w_i) ↦ ∑_i pr₂^*ξ^i ∪ (1 × p)^*w_i`. -/
-theorem prodBundleFormulaEquiv_apply (w : Fin (r + 1) → 𝔇.H (prod (bundle X E r) X)) :
+theorem prodBundleFormulaEquiv_apply (w : Fin (r + 1) → 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod (bundle X E r) X)) :
     𝔇.prodBundleFormulaEquiv X E r hA5 hA3 w =
       ∑ i : Fin (r + 1),
         𝔇.pull (snd (bundle X E r) (bundle X E r)) (𝔇.bundleClassU X E r) ^ (i : ℕ) *
@@ -344,7 +344,7 @@ theorem prodBundleFormulaEquiv_apply (w : Fin (r + 1) → 𝔇.H (prod (bundle X
   conv_rhs => rw [← (𝔇.kunnethEquiv hA5 (bundle X E r) X).apply_symm_apply (w i)]
   generalize (𝔇.kunnethEquiv hA5 (bundle X E r) X).symm (w i) = t
   have hξ : 𝔇.pull (snd (bundle X E r) (bundle X E r)) (𝔇.bundleClassU X E r) ^ (i : ℕ) ∈
-      𝔇.grade (prod (bundle X E r) (bundle X E r)) (2 * (i : ℕ)) := by
+      𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod (bundle X E r) (bundle X E r)) (2 * (i : ℕ)) := by
     exact pow_mem_grade_two_mul 𝔇
       (𝔇.pull_grade (snd (bundle X E r) (bundle X E r)) 2 _ (𝔇.bundleClassU_mem X E r)) i
   induction t using TensorProduct.inductionOn with
@@ -360,7 +360,7 @@ theorem prodBundleFormulaEquiv_apply (w : Fin (r + 1) → 𝔇.H (prod (bundle X
 /-- **The contraction against the candidate trace of `P`**, in the coordinates of
 `prodBundleFormulaEquiv`: `(1 ⊗ λ_P)(∑ pr₂^*ξ^i ∪ (1 × p)^*w_i) = (1 ⊗ ∫_X)(w_r)`. -/
 theorem tensorContractRight_bundleTrace_prodBundleFormulaEquiv (intX : 𝔇.H X →ₗ[F] F)
-    (w : Fin (r + 1) → 𝔇.H (prod (bundle X E r) X)) :
+    (w : Fin (r + 1) → 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod (bundle X E r) X)) :
     tensorContractRight (𝔇.bundleTrace X E r hA3 intX)
         ((𝔇.kunnethEquiv hA5 (bundle X E r) (bundle X E r)).symm
           (𝔇.prodBundleFormulaEquiv X E r hA5 hA3 w)) =

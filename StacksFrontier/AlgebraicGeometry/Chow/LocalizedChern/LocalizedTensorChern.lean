@@ -55,12 +55,12 @@ transporting along `Z₁ ×_X Z₂ ≅ Z₂ ×_X Z₁`, through which the locali
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Finset
@@ -438,7 +438,7 @@ theorem modificationChernClass_derivedPullback_graphObject (h : S.IsZeroOnComple
           (S.isZero_derivedPullback_pullbackSnd_graphZeroSubschemeι b g) hp) =
       S.localizedChern h' :=
   S.modificationChernClass_eq_localizedChern b hA _
-    (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _
+    (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _
       (isPerfect_graphObject S.base S.a S.E S.perfect)) hfin
     (nonempty_derivedPullback_affineChart_derivedPullback_iso S.a g hb
       S.nonempty_derivedPullback_affineChart_graphObject) _ _ h'
@@ -526,7 +526,7 @@ theorem bivariantTransport_localizedChern_eq_modificationChernClass {p : ℕ} (h
     inferInstanceAs (IsClosedImmersion (reducedUnionIdeal t₁ t₂).subschemeι)
   have key := S'.modificationChernClass_eq_localizedChern b hA
     (reducedUnionIdeal t₁ t₂).subschemeι
-    (RingedSpace.isPerfect_canonicalDerivedTensorProduct W.toRingedSpace Q₁ Q₂ hQp₁ hQp₂)
+    (AlgebraicGeometry.RingedSpace.isPerfect_canonicalDerivedTensorProduct W.toRingedSpace Q₁ Q₂ hQp₁ hQp₂)
     (Or.inr (Or.inr (Or.inl (exists_isLocallyBoundedFiniteLocallyFree_derivedTensor hc₁ hc₂)))) hF
     (mem_range_reducedUnion_of_notMem_range_pullbackFst f b z₁ z₂ t₁ t₂ hT₁ hT₂)
     (exists_isFiniteLocallyFreeOfRankLT_of_isZero _
@@ -656,9 +656,9 @@ theorem localizedChern_one_derivedTensor_of_isLocallyBoundedFiniteLocallyFree :
             one_pos) :=
     S₂'.modificationChernClass_derivedPullback_graphObject b hA (pullback.snd b₁ b₂) hb₂ hfin₂ h₂
       one_pos _
-  have hQp₁ := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+  have hQp₁ := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
     (pullback.fst b₁ b₂).toLRSHom.toShHom _ (isPerfect_graphObject C f E₁ hE₁)
-  have hQp₂ := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+  have hQp₂ := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
     (pullback.snd b₁ b₂).toLRSHom.toShHom _ (isPerfect_graphObject C f E₂ hE₂)
   have hF₁ := nonempty_derivedPullback_affineChart_derivedPullback_iso f (pullback.fst b₁ b₂) rfl
     S₁.nonempty_derivedPullback_affineChart_graphObject

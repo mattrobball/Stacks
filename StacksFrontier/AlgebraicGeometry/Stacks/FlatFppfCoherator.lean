@@ -31,11 +31,13 @@ carried by `g^{-1}` to a kernel of `g^{-1}φ`: this is the shape of the kernel c
 * [Stacks Project, Tag 0GR9](https://stacks.math.columbia.edu/tag/0GR9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -43,7 +45,7 @@ namespace FlatFppf
 
 attribute [local instance] hasSheafify_addCommGrpCat wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **The coherator `Q = g_!g^{-1}`** on `𝒪_𝒳`-modules, `g` the flat-fppf morphism of topoi of
@@ -74,14 +76,14 @@ instance isIso_moduleInverseImageU_map_coheratorCounit_app
 /-- **Stacks 0779 (1)**: on a quasi-coherent module the counit `Q(H) ⟶ H` is an isomorphism. -/
 theorem isIso_coheratorCounit_app
     (H : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
-    (hH : H.IsQuasicoherentOnSite) : IsIso ((coheratorCounit B S hS 𝒳).app H) :=
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) : IsIso ((coheratorCounit B S hS 𝒳).app H) :=
   isIso_moduleLowerShriekAdjunctionU_counit_app B S hS H hH
 
 /-- **The coreflection property of the coherator**: for a quasi-coherent `Z` and any `K`,
 composing with the counit `Q(K) ⟶ K` is a bijection `Hom(Z, Q(K)) ≃ Hom(Z, K)`. -/
 theorem bijective_comp_coheratorCounit
     {Z K : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)}
-    (hZ : Z.IsQuasicoherentOnSite) :
+    (hZ : (SheafOfModules.IsQuasicoherentOnSite Z)) :
     Function.Bijective (fun t : Z ⟶ (lowerShriekInverseImageCoherator B S hS 𝒳).obj K ↦
       t ≫ (coheratorCounit B S hS 𝒳).app K) := by
   have := isIso_coheratorCounit_app B S hS 𝒳 Z hZ
@@ -112,9 +114,9 @@ theorem bijective_comp_coheratorCounit
 a quasi-coherent module killed by `φ` factors uniquely through it. -/
 theorem isRelKernel_coherator_kernel
     {F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)} (φ : F ⟶ G) :
-    ObjectProperty.IsRelKernel
+    CategoryTheory.ObjectProperty.IsRelKernel
       (fun M : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳) ↦
-        M.IsQuasicoherentOnSite) φ
+        (SheafOfModules.IsQuasicoherentOnSite M)) φ
       ((coheratorCounit B S hS 𝒳).app (kernel φ) ≫ kernel.ι φ) := by
   refine ⟨by simp, fun Z hZ g hg ↦ ?_⟩
   obtain ⟨t, ht⟩ := (bijective_comp_coheratorCounit B S hS 𝒳 (K := kernel φ) hZ).2
@@ -155,3 +157,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -59,20 +59,22 @@ of the coordinate rings, and tensoring with `M` commutes with finite products.
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CechSite Stacks.Descent
 
 universe u m
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Global sections on an affine slice preserve finite products -/
 
 section Gamma
 
-variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) [AlgebraicGeometry.IsAffine U.left]
 
 /-- The coordinate-algebra functor on the slice at an affine object preserves finite products:
 the coordinate ring of a finite disjoint union of schemes over `U` is the product of their
@@ -87,7 +89,7 @@ instance preservesFiniteProducts_overAffineAlgΓ_leftOp :
 /-- The coordinate-algebra functor of `AlgebraicGeometry.overAffineAlgΓ`, read on the schemes
 over `U.left` instead of on the slice at `U`. -/
 abbrev overAffineAlgΓBase : Over U.left ⥤ (CommAlgCat.{u} (ULift.{u} Γ(U.left, ⊤)))ᵒᵖ :=
-  (Over.mapIso (specOverAffineBaseRingIso U)).inverse ⋙ algΓ (overAffineBaseRing U)
+  (Over.mapIso (specOverAffineBaseRingIso U)).inverse ⋙ AlgebraicGeometry.algΓ (overAffineBaseRing U)
 
 /-- `AlgebraicGeometry.overAffineAlgΓ` is the slice-of-slice equivalence followed by
 `AlgebraicGeometry.overAffineAlgΓBase`, by definition. -/
@@ -98,8 +100,8 @@ theorem overAffineAlgΓ_eq_comp :
 instance preservesFiniteProducts_overAffineAlgΓBase_leftOp :
     PreservesFiniteProducts (overAffineAlgΓBase U).leftOp where
   preserves n := by
-    have h : PreservesColimitsOfShape (Discrete (Fin n))ᵒᵖ (algΓ (overAffineBaseRing U)) :=
-      (algΓAlgSpecAdjunction
+    have h : PreservesColimitsOfShape (Discrete (Fin n))ᵒᵖ (AlgebraicGeometry.algΓ (overAffineBaseRing U)) :=
+      (AlgebraicGeometry.algΓAlgSpecAdjunction
         (overAffineBaseRing U)).leftAdjoint_preservesColimits.preservesColimitsOfShape
     exact preservesLimitsOfShape_leftOp (J := Discrete (Fin n)) (overAffineAlgΓBase U)
 
@@ -109,13 +111,13 @@ theorem overAffineAlgΓBase_algebraMap (Z : Over U.left)
     (c : ULift.{u} (Γ(U.left, ⊤) : Type u)) :
     algebraMap (ULift.{u} (Γ(U.left, ⊤) : Type u))
         (((overAffineAlgΓBase U).obj Z).unop : Type u) c =
-      (Scheme.Γ.map Z.hom.op).hom c.down := by
-  change (Scheme.Γ.map (Z.hom ≫ (specOverAffineBaseRingIso U).inv).op).hom
-      ((Scheme.ΓSpecIso (overAffineBaseRing U)).inv.hom c) = _
-  rw [op_comp, Scheme.Γ.map_comp]
-  change (Scheme.Γ.map Z.hom.op).hom
-    (((Scheme.ΓSpecIso (overAffineBaseRing U)).inv ≫
-      Scheme.Γ.map (specOverAffineBaseRingIso U).inv.op).hom c) = _
+      (AlgebraicGeometry.Scheme.Γ.map Z.hom.op).hom c.down := by
+  change (AlgebraicGeometry.Scheme.Γ.map (Z.hom ≫ (specOverAffineBaseRingIso U).inv).op).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (overAffineBaseRing U)).inv.hom c) = _
+  rw [op_comp, AlgebraicGeometry.Scheme.Γ.map_comp]
+  change (AlgebraicGeometry.Scheme.Γ.map Z.hom.op).hom
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (overAffineBaseRing U)).inv ≫
+      AlgebraicGeometry.Scheme.Γ.map (specOverAffineBaseRingIso U).inv.op).hom c) = _
   rw [ΓSpecIso_inv_comp_Γ_map_specOverAffineBaseRingIso_inv]
   rfl
 
@@ -140,7 +142,7 @@ def overForgetIsoIteratedSliceFunctor {C : Type*} [Category C] (X : C) :
 
 section Vanishing
 
-variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left] (M : Type m) [AddCommGroup M]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) [AlgebraicGeometry.IsAffine U.left] (M : Type m) [AddCommGroup M]
   [Module (Γ(U.left, ⊤) : Type u) M]
 
 /-- The Amitsur coefficient presheaf `V ↦ Γ(V, 𝒪_V) ⊗_R M` on the slice at `U`, as a presheaf of
@@ -175,21 +177,21 @@ theorem isZero_cechCohomology_succ_of_amitsurRestriction (τ : CoveringTopology)
     IsZero (cechCohomology 𝒱 F p) := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.succ_pred_eq_of_pos hp).symm⟩
   have hfin : Finite 𝒱.I₀ := h.finite_index
-  have haff : IsAffine (∐ 𝒱.X).left := h.isAffine_left_sigmaObj τ S 𝒱
-  let halg := overAffineSliceAlgebra U (Sigma.desc 𝒱.f)
+  have haff : AlgebraicGeometry.IsAffine (∐ 𝒱.X).left := h.isAffine_left_sigmaObj τ S 𝒱
+  let halg := overAffineSliceAlgebra U (Limits.Sigma.desc 𝒱.f)
   have hff := h.faithfullyFlat_left_sigmaDesc τ S 𝒱
   have hone : IsZero (cechCohomology
-      (PreZeroHypercover.singleton.{max u m} (Sigma.desc 𝒱.f)) F (q + 1)) :=
-    isZero_cechCohomology_singleton_of_iso.{max u m} (Sigma.desc 𝒱.f)
+      (PreZeroHypercover.singleton.{max u m} (Limits.Sigma.desc 𝒱.f)) F (q + 1)) :=
+    isZero_cechCohomology_singleton_of_iso.{max u m} (Limits.Sigma.desc 𝒱.f)
       ((overAffineAlgSpec U).obj
         (op (overAffineAlgObj U (Γ((∐ 𝒱.X).left, ⊤) : Type u)))).hom
-      (mkIsoMkSpecOverAffineAlgObj U (Sigma.desc 𝒱.f)) F (q + 1)
+      (mkIsoMkSpecOverAffineAlgObj U (Limits.Sigma.desc 𝒱.f)) F (q + 1)
       (isZero_cechCohomology_singleton_succ_of_amitsurRestriction U M F e
         (Γ((∐ 𝒱.X).left, ⊤) : Type u) q)
   have := Stacks.CechSite.isIso_cechComplexMap_of_preservesFiniteProducts.{max u m} 𝒱 F
   exact hone.of_iso ((HomologicalComplex.homologyFunctor AddCommGrpCat.{max u m}
     (ComplexShape.up ℕ) (q + 1)).mapIso (asIso (Stacks.CechSite.cechComplexMap 𝒱
-      (PreZeroHypercover.singleton.{max u m} (Sigma.desc 𝒱.f))
+      (PreZeroHypercover.singleton.{max u m} (Limits.Sigma.desc 𝒱.f))
       (Stacks.CechSite.coproductRefinement 𝒱) F))).symm
 
 end Vanishing
@@ -198,14 +200,14 @@ end Vanishing
 
 section BaseChange
 
-variable (Y : Scheme.{u}) [IsAffine Y] (M : Type m) [AddCommGroup M]
+variable (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (M : Type m) [AddCommGroup M]
   [Module (Γ(Y, ⊤) : Type u) M]
 
 /-- The terminal object `Over.mk (𝟙 Y)` of `Over Y`. -/
 abbrev terminalOver : Over Y := Over.mk (𝟙 Y)
 
 /-- The underlying scheme of `terminalOver Y` is affine. -/
-instance isAffine_terminalOver_left : IsAffine (terminalOver Y).left := ‹IsAffine Y›
+instance isAffine_terminalOver_left : AlgebraicGeometry.IsAffine (terminalOver Y).left := ‹AlgebraicGeometry.IsAffine Y›
 
 /-- The `R`-module structure on `M` read at `Γ((terminalOver Y).left, 𝒪)` rather than at
 `Γ(Y, 𝒪)`, to which it is definitionally equal. -/
@@ -260,3 +262,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

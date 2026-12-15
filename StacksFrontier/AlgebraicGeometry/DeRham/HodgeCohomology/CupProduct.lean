@@ -118,19 +118,21 @@ ring `A(X)` of global sections of the base ring sheaf. The source states the cup
 * [Stacks Project, Tag 0FP5](https://stacks.math.columbia.edu/tag/0FP5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open scoped TensorProduct DirectSum
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### Hodge cohomology -/
@@ -408,3 +410,4 @@ theorem hodgeCupProduct_comm (p p' : ℕ) (q q' : ℤ)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

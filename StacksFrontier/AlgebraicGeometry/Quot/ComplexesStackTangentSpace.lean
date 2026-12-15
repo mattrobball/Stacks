@@ -44,7 +44,8 @@ At `p := complexesFunctor D` over `S = Spec Λ`, with `hp` from Stacks 0DLF and 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w u₁ v₁
 
@@ -84,8 +85,8 @@ end Deformation
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (hRS : SatisfiesRS B S hS p hp)
 
 /-- **Axiom [3] of Stacks 07Y4 at the stalks, from the vector spaces of Stacks 07WY.**  Let `p`
@@ -135,3 +136,4 @@ theorem finiteDimensional_artinianTangentSpace_stalk_of_finiteDimensional
     hD.predeformation hS2 (h Λ' k iΛ x₀ hx (hbase ▸ hfin) (hbase ▸ hqc))
 
 end Deformation.Artin
+end Stacks

@@ -66,9 +66,10 @@ components reduce to.
 * [Stacks Project, Tag 0A91](https://stacks.math.columbia.edu/tag/0A91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -319,3 +320,4 @@ end OfHom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

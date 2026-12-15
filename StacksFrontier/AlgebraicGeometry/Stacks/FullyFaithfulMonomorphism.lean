@@ -81,9 +81,10 @@ and no fibredness hypothesis on the 2-fibre product is needed.
 * [Stacks Project, Tag 04ZZ](https://stacks.math.columbia.edu/tag/04ZZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -155,10 +156,11 @@ theorem subsingleton_of_forall_nonempty_fiber_hom
 end CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04ZZ, the implication (2) ⟹ (1): a fully faithful 1-morphism has subsingleton
 representing spaces.** Every algebraic space representing a base change of a fully faithful
@@ -166,25 +168,25 @@ representing spaces.** Every algebraic space representing a base change of a ful
 the functor induced by `j` on each fibre is full, so the fibres of `(Sch/U)_fppf ×_𝒴 𝒳` are
 connected, and the representing space names their isomorphism classes. -/
 theorem subsingleton_representing_of_full_and_faithful
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
-    (hfull : (CatFiberedInGroupoids.homFunctor j).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor j).Faithful)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful)
     (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor j))
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor j))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     ∀ V, Subsingleton (F.obj V) := by
   obtain ⟨e⟩ := he
-  have hfib := (Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber 𝒳.val.p 𝒴.val.p
-    𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor j)
-    (CatFiberedInGroupoids.homFunctor_comp_p j)).1 ⟨hfull, hfaithful⟩
-  exact fun V => PresheafOfCategories.subsingleton_of_forall_nonempty_fiber_hom F e V.unop
-    fun a b => TwoFibreProductOver.nonempty_fst_fiber_hom_of_full_fiber (Over.map U.hom)
-      𝒳.val.p 𝒴.val.p y (CatFiberedInGroupoids.homFunctor j)
-      (CatFiberedInGroupoids.homFunctor_comp_p j) (fun W => (hfib W).1) a b
+  have hfib := (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber 𝒳.val.p 𝒴.val.p
+    𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor j)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)).1 ⟨hfull, hfaithful⟩
+  exact fun V => CategoryTheory.PresheafOfCategories.subsingleton_of_forall_nonempty_fiber_hom F e V.unop
+    fun a b => CategoryTheory.TwoFibreProductOver.nonempty_fst_fiber_hom_of_full_fiber (Over.map U.hom)
+      𝒳.val.p 𝒴.val.p y (CategoryTheory.CatFiberedInGroupoids.homFunctor j)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j) (fun W => (hfib W).1) a b
 
 /-- **The implication (2) ⟹ (1) of Stacks 04ZZ.** A fully faithful 1-morphism `j : 𝒳 ⟶ 𝒴` of
 categories fibred in groupoids over the big fppf site of `S` is a monomorphism in the sense of
@@ -196,18 +198,18 @@ This is the converse of
 no representability hypothesis. -/
 @[stacks 04ZZ "(2) implies (1), the monomorphism clause for categories fibred in groupoids"]
 theorem mono_hom_representingMaps_of_full_and_faithful
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
-    (hfull : (CatFiberedInGroupoids.homFunctor j).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor j).Faithful)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful)
     (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (_hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor j))
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor j))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     Mono (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom :=
   mono_hom_algebraicSpaceMap_of_subsingleton B S hS U F hF
@@ -220,18 +222,18 @@ algebraic spaces over `S`, which is the form the relative properties of Stacks 0
 @[stacks 04ZZ "(2) implies (1), the monomorphism clause read in the category of algebraic \
 spaces over S"]
 theorem mono_representingMaps_of_full_and_faithful
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
-    (hfull : (CatFiberedInGroupoids.homFunctor j).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor j).Faithful)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful)
     (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (_hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor j))
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor j))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     Mono (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) :=
   mono_algebraicSpaceMap_of_subsingleton B S hS U F hF
@@ -250,8 +252,8 @@ the monomorphy conjunct is `AlgebraicGeometry.Stack.mono_representingMaps_of_ful
 @[stacks 04ZZ "(2) implies (1) for 1-morphisms of algebraic stacks"]
 theorem isMonomorphism_of_full_and_faithful
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-    (hfull : (CatFiberedInGroupoids.homFunctor f.hom).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor f.hom).Faithful) :
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful) :
     AlgebraicStacks.IsMonomorphism B S hS f :=
   ⟨isRepresentableByAlgebraicSpaces_of_faithful B S hS f hfaithful,
     Stack.mono_representingMaps_of_full_and_faithful B S hS f.hom hfull hfaithful⟩
@@ -272,10 +274,10 @@ theorem mono_representingMaps_fullSubcategoryInclusion
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
         (fullSubcategoryAlgebraicStack 𝒳 P hP).val.val.p 𝒳.val.val.p y
-        (CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒳 P hP).hom))
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (fullSubcategoryInclusion 𝒳 P hP).hom))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     Mono (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) :=
   Stack.mono_representingMaps_of_full_and_faithful B S hS
@@ -288,3 +290,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

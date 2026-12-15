@@ -138,7 +138,7 @@ local instance essentiallySmall_of_module_universe : EssentiallySmall.{max u v} 
 /-- Abelian presheaves on the site with values in `AddCommGrpCat.{max u v}` can be
 sheafified. -/
 local instance hasSheafify_addCommGrpCat : HasSheafify J AddCommGrpCat.{max u v} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u v, v, u} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u v, v, u} J
 
 /-- A morphism of presheaves with values in `AddCommGrpCat.{max u v}` becomes an isomorphism
 after sheafification exactly when it is locally bijective. -/

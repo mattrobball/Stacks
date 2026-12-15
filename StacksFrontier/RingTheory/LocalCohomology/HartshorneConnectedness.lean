@@ -121,10 +121,10 @@ private theorem exists_isSMulRegular_of_two_le_depth [IsLocalRing A]
     rw [hsmul]; exact (maximalIdeal.isMaximal A).ne_top
   rw [Module.depth, ite_eq_right htop] at hdepth
   have hex : ∃ rs : List A,
-      ((∀ r ∈ rs, r ∈ maximalIdeal A) ∧ IsRegular A rs) ∧ 2 ≤ rs.length := by
+      ((∀ r ∈ rs, r ∈ maximalIdeal A) ∧ RingTheory.Sequence.IsRegular A rs) ∧ 2 ≤ rs.length := by
     by_contra hcon
     push Not at hcon
-    have hle : (⨆ rs ∈ {rs : List A | (∀ r ∈ rs, r ∈ maximalIdeal A) ∧ IsRegular A rs},
+    have hle : (⨆ rs ∈ {rs : List A | (∀ r ∈ rs, r ∈ maximalIdeal A) ∧ RingTheory.Sequence.IsRegular A rs},
         (rs.length : ℕ∞)) ≤ 1 := by
       refine iSup_le fun rs => iSup_le fun hrs => ?_
       have : rs.length ≤ 1 := Nat.lt_succ_iff.mp (hcon rs hrs)

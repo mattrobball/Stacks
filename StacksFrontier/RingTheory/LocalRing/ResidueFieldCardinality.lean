@@ -18,6 +18,7 @@ hence a quotient of that localization, and a localization of `R` is no larger th
 
 @[expose] public section
 
+namespace Stacks
 open Cardinal
 
 universe u
@@ -38,3 +39,4 @@ public theorem mk_residueField_le_max {R : Type u} [CommRing R] (p : Ideal R) [p
   (mk_residueField_le p).trans (le_max_right _ _)
 
 end Cardinal
+end Stacks

@@ -23,6 +23,7 @@ complex `D → Ω¹_D → ⋯ → Ω^r_D` (`Crystalline.AffineSpaceCrystallineSe
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -32,7 +33,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory DividedPowers
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.DividedPowers
 
 namespace Crystalline
 
@@ -71,3 +72,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

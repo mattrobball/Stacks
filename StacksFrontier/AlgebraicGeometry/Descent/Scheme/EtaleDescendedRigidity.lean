@@ -70,6 +70,7 @@ an epimorphism only under hypotheses on `f` which are not available here.
 * [Stacks Project, Tag 0BTM](https://stacks.math.columbia.edu/tag/0BTM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -77,12 +78,13 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DescentData
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The projection of a canonical descent datum onto the scheme it is built from is natural in
 that scheme. -/
@@ -188,7 +190,7 @@ end DescentData
 
 namespace DescentDatum.Descended
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f}
 
 /-- **The isomorphism of a descent datum with the canonical datum of a scheme descending it.** -/
 def canonicalIso (Q : D.Descended) : (DescentData.canonicalFunctor f).obj Q.base ≅ D :=
@@ -234,29 +236,29 @@ end DescentDatum.Descended
 
 /-! ### Full faithfulness of the étale descent functor -/
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Faithfulness of the étale descent functor makes the canonical functor faithful on morphisms
 between schemes étale over `S`. -/
 private theorem canonicalFunctor_map_injective_of_faithful (g : X ⟶ S)
-    (hfaith : (etaleDescentFunctor g).Faithful) {A B : Over S} [Etale A.hom] [Etale B.hom]
+    (hfaith : (etaleDescentFunctor g).Faithful) {A B : Over S} [AlgebraicGeometry.Etale A.hom] [AlgebraicGeometry.Etale B.hom]
     {h h' : A ⟶ B}
     (heq : (DescentData.canonicalFunctor g).map h = (DescentData.canonicalFunctor g).map h') :
     h = h' := by
-  let A' : S.Etale := Scheme.Etale.mk A.hom
-  let B' : S.Etale := Scheme.Etale.mk B.hom
+  let A' : S.Etale := AlgebraicGeometry.Scheme.Etale.mk A.hom
+  let B' : S.Etale := AlgebraicGeometry.Scheme.Etale.mk B.hom
   have hι : ∀ k : A' ⟶ B', (IsEtaleDescentData g).ι.map ((etaleDescentFunctor g).map k) =
-      (DescentData.canonicalFunctor g).map ((Scheme.Etale.forget S).map k) := fun _ ↦ rfl
-  have hk : (Scheme.Etale.forget S).map
-      ((Scheme.Etale.forgetFullyFaithful S).preimage (X := A') (Y := B') h) = h :=
-    (Scheme.Etale.forgetFullyFaithful S).map_preimage _
-  have hk' : (Scheme.Etale.forget S).map
-      ((Scheme.Etale.forgetFullyFaithful S).preimage (X := A') (Y := B') h') = h' :=
-    (Scheme.Etale.forgetFullyFaithful S).map_preimage _
+      (DescentData.canonicalFunctor g).map ((AlgebraicGeometry.Scheme.Etale.forget S).map k) := fun _ ↦ rfl
+  have hk : (AlgebraicGeometry.Scheme.Etale.forget S).map
+      ((AlgebraicGeometry.Scheme.Etale.forgetFullyFaithful S).preimage (X := A') (Y := B') h) = h :=
+    (AlgebraicGeometry.Scheme.Etale.forgetFullyFaithful S).map_preimage _
+  have hk' : (AlgebraicGeometry.Scheme.Etale.forget S).map
+      ((AlgebraicGeometry.Scheme.Etale.forgetFullyFaithful S).preimage (X := A') (Y := B') h') = h' :=
+    (AlgebraicGeometry.Scheme.Etale.forgetFullyFaithful S).map_preimage _
   have hstep : (etaleDescentFunctor g).map
-      ((Scheme.Etale.forgetFullyFaithful S).preimage (X := A') (Y := B') h) =
+      ((AlgebraicGeometry.Scheme.Etale.forgetFullyFaithful S).preimage (X := A') (Y := B') h) =
       (etaleDescentFunctor g).map
-        ((Scheme.Etale.forgetFullyFaithful S).preimage (X := A') (Y := B') h') :=
+        ((AlgebraicGeometry.Scheme.Etale.forgetFullyFaithful S).preimage (X := A') (Y := B') h') :=
     (IsEtaleDescentData g).ι.map_injective (by rwa [hι, hι, hk, hk'])
   rw [← hk, ← hk', (etaleDescentFunctor g).map_injective hstep]
 
@@ -264,13 +266,13 @@ private theorem canonicalFunctor_map_injective_of_faithful (g : X ⟶ S)
 of exactly one morphism of schemes over `S`,** when the étale descent functor of `g : X ⟶ S` is
 fully faithful. -/
 theorem existsUnique_canonicalFunctor_map_eq_of_etale (g : X ⟶ S)
-    (hff : (etaleDescentFunctor g).FullyFaithful) {A B : Over S} [Etale A.hom] [Etale B.hom]
+    (hff : (etaleDescentFunctor g).FullyFaithful) {A B : Over S} [AlgebraicGeometry.Etale A.hom] [AlgebraicGeometry.Etale B.hom]
     (ψ : (DescentData.canonicalFunctor g).obj A ⟶ (DescentData.canonicalFunctor g).obj B) :
     ∃! h : A ⟶ B, (DescentData.canonicalFunctor g).map h = ψ := by
   have hfaith := hff.faithful
-  let φ : (etaleDescentFunctor g).obj (Scheme.Etale.mk A.hom) ⟶
-      (etaleDescentFunctor g).obj (Scheme.Etale.mk B.hom) := ObjectProperty.homMk ψ
-  refine ⟨(Scheme.Etale.forget S).map (hff.preimage φ), ?_, fun h' hh' ↦ ?_⟩
+  let φ : (etaleDescentFunctor g).obj (AlgebraicGeometry.Scheme.Etale.mk A.hom) ⟶
+      (etaleDescentFunctor g).obj (AlgebraicGeometry.Scheme.Etale.mk B.hom) := ObjectProperty.homMk ψ
+  refine ⟨(AlgebraicGeometry.Scheme.Etale.forget S).map (hff.preimage φ), ?_, fun h' hh' ↦ ?_⟩
   · exact congrArg (IsEtaleDescentData g).ι.map (hff.map_preimage φ)
   · exact canonicalFunctor_map_injective_of_faithful g hfaith
       (hh'.trans (congrArg (IsEtaleDescentData g).ι.map (hff.map_preimage φ)).symm)
@@ -278,7 +280,7 @@ theorem existsUnique_canonicalFunctor_map_eq_of_etale (g : X ⟶ S)
 /-- **Two morphisms of schemes étale over `S` with the same canonical datum are equal,** when the
 étale descent functor of `g : X ⟶ S` is faithful. -/
 theorem canonicalFunctor_map_injective_of_etale (g : X ⟶ S)
-    (hfaith : (etaleDescentFunctor g).Faithful) {A B : Over S} [Etale A.hom] [Etale B.hom]
+    (hfaith : (etaleDescentFunctor g).Faithful) {A B : Over S} [AlgebraicGeometry.Etale A.hom] [AlgebraicGeometry.Etale B.hom]
     {h h' : A ⟶ B}
     (heq : (DescentData.canonicalFunctor g).map h = (DescentData.canonicalFunctor g).map h') :
     h = h' :=
@@ -292,7 +294,7 @@ variable {f : X ⟶ S} {D : DescentDatum f}
 `S`.** If the étale descent functor of `f` is fully faithful, there is exactly one morphism over
 `S` between the two descended schemes compatible with the two projections. -/
 theorem existsUnique_hom_comp_proj_eq (hff : (etaleDescentFunctor f).FullyFaithful)
-    (Q Q' : D.Descended) [Etale Q.base.hom] [Etale Q'.base.hom] :
+    (Q Q' : D.Descended) [AlgebraicGeometry.Etale Q.base.hom] [AlgebraicGeometry.Etale Q'.base.hom] :
     ∃! e : Q.base ⟶ Q'.base, Q.proj ≫ e.left = Q'.proj := by
   obtain ⟨e, he, huniq⟩ := existsUnique_canonicalFunctor_map_eq_of_etale f hff
     (Q.canonicalIso ≪≫ Q'.canonicalIso.symm).hom
@@ -312,7 +314,7 @@ functor of `f` is faithful. This is the uniqueness half of
 `AlgebraicGeometry.DescentDatum.Descended.existsUnique_hom_comp_proj_eq`, and faithfulness is
 all it needs. -/
 theorem eq_of_proj_comp_eq (hfaith : (etaleDescentFunctor f).Faithful)
-    (Q Q' : D.Descended) [Etale Q.base.hom] [Etale Q'.base.hom] {e e' : Q.base ⟶ Q'.base}
+    (Q Q' : D.Descended) [AlgebraicGeometry.Etale Q.base.hom] [AlgebraicGeometry.Etale Q'.base.hom] {e e' : Q.base ⟶ Q'.base}
     (he : Q.proj ≫ e.left = Q'.proj) (he' : Q.proj ≫ e'.left = Q'.proj) : e = e' :=
   canonicalFunctor_map_injective_of_etale f hfaith
     ((Q.canonicalFunctor_map_eq_of_proj_comp_eq Q' he).trans
@@ -325,3 +327,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

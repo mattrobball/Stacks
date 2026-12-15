@@ -26,22 +26,24 @@ identity of `V` through that open substack, an equivalence.
 * [Stacks Project, Tag 0DZR](https://stacks.math.columbia.edu/tag/0DZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The factorization of the identity of an algebraic stack through an open substack containing
 every object is an equivalence of the underlying categories. -/
 theorem OpenSubstack.isEquivalence_factor_id {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (W : OpenSubstack 𝒳) (hW : ∀ x, W.property x) :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (W.factor B S hS (𝟙 𝒳) hW).hom) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (W.factor B S hS (𝟙 𝒳) hW).hom) :=
   { faithful := ⟨fun {_ _} _ _ h => congrArg (fun k => k.hom) h⟩
     full := ⟨fun g => ⟨g.hom, rfl⟩⟩
     essSurj := ⟨fun y => ⟨y.obj, ⟨Iso.refl _⟩⟩⟩ }
@@ -68,3 +70,4 @@ theorem OpenSubstack.isSmooth_inclusion_comp_of_le {𝒳 𝒴 : AlgebraicStacks.
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -55,11 +55,13 @@ through a quotient representative, and `whnf` on it does not terminate in reason
 * [Stacks Project, Tag 0CKG](https://stacks.math.columbia.edu/tag/0CKG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 universe v₀ u₀
 
@@ -68,7 +70,7 @@ variable {𝒞 : Type u₀} [Category.{v₀} 𝒞]
 /-- The range of a morphism of presheaves of sets precomposed with an isomorphism is its
 range. -/
 theorem range_isoHom_comp {F F' G : 𝒞ᵒᵖ ⥤ Type v₀} (e : F' ≅ F) (g : F ⟶ G) :
-    range (e.hom ≫ g) = range g := by
+    Subfunctor.range (e.hom ≫ g) = Subfunctor.range g := by
   ext V x
   constructor
   · rintro ⟨y, rfl⟩
@@ -81,7 +83,7 @@ theorem range_isoHom_comp {F F' G : 𝒞ᵒᵖ ⥤ Type v₀} (e : F' ≅ F) (g 
 /-- **The range of the first projection of a pullback of presheaves of sets** is the inverse
 image, along the other leg of the cospan, of the range of the second morphism. -/
 theorem range_pullback_fst {F G H : 𝒞ᵒᵖ ⥤ Type v₀} (b : F ⟶ H) (m : G ⟶ H) :
-    range (pullback.fst b m) = (range m).preimage b := by
+    Subfunctor.range (pullback.fst b m) = (Subfunctor.range m).preimage b := by
   ext V x
   constructor
   · rintro ⟨z, rfl⟩
@@ -89,7 +91,7 @@ theorem range_pullback_fst {F G H : 𝒞ᵒᵖ ⥤ Type v₀} (b : F ⟶ H) (m :
     change ((pullback.snd b m) ≫ m).app V z = ((pullback.fst b m) ≫ b).app V z
     rw [pullback.condition]
   · rintro ⟨w, hw⟩
-    let z₀ : pullback (b.app V) (m.app V) :=
+    let z₀ : Limits.pullback (b.app V) (m.app V) :=
       (Types.pullbackIsoPullback (b.app V) (m.app V)).inv ⟨(x, w), hw.symm⟩
     refine ⟨(pullbackObjIso b m V).inv z₀, ?_⟩
     exact (congrArg (fun φ => φ z₀) (pullbackObjIso_inv_comp_fst b m V)).trans
@@ -98,10 +100,11 @@ theorem range_pullback_fst {F G H : 𝒞ᵒᵖ ⥤ Type v₀} (b : F ⟶ H) (m :
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Postcomposing the identity chart of an étale chart `V ⟶ Y` with `V ⟶ Y` gives back `V`. -/
 theorem smallEtalePostcomp_obj_idChart {Y : AlgebraicSpaces B S hS} (V : SmallEtale B S hS Y.obj) :
@@ -134,23 +137,24 @@ theorem definingIdealAt_sq_eq_bot_of_isFirstOrderThickening_preimage
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structural morphism of the lower-shriek extension of an algebraic space `T` over `U` and
 the structural morphism of Stacks 04SG have the same image. -/
 theorem range_relocalizeToYoneda_eq_range_algebraicSpaceMap (U : BigFppfOver B S hS)
     (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hT : IsAlgebraicSpace B U.left.obj U.left.property T) :
-    Subfunctor.range (OverShriek.relocalizeToYoneda U.hom T) =
+    Subfunctor.range (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) =
       Subfunctor.range (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
             ⟨T, hT⟩)).hom := by
   let ι :=
     (spacesOverSmallerBaseFunctorForgetIso B U.left.obj S U.left.property hS U.hom).app ⟨T, hT⟩
-  have h : OverShriek.relocalizeToYoneda U.hom T =
+  have h : CategoryTheory.OverShriek.relocalizeToYoneda U.hom T =
       ι.inv ≫ (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
             ⟨T, hT⟩)).hom := by
@@ -158,7 +162,7 @@ theorem range_relocalizeToYoneda_eq_range_algebraicSpaceMap (U : BigFppfOver B S
     exact (spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app B U.left.obj S U.left.property hS
       U.hom ⟨T, hT⟩ W s).symm
   rw [h]
-  exact Subfunctor.range_isoHom_comp ι.symm _
+  exact CategoryTheory.Subfunctor.range_isoHom_comp ι.symm _
 
 /-- **A morphism of algebraic spaces whose stack is a thickening of algebraic stacks is a
 thickening of algebraic spaces.** -/
@@ -199,39 +203,39 @@ theorem isFirstOrderThickening_preimage_range_of_representingMap_eq
     isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS _
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS X.obj X.property)
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS Y.obj Y.property)
-  obtain ⟨T, hT, ⟨eT⟩⟩ := hrep U (CatFiberedInGroupoids.homFunctor pt)
-    (CatFiberedInGroupoids.homFunctor_comp_p pt)
+  obtain ⟨T, hT, ⟨eT⟩⟩ := hrep U (CategoryTheory.CatFiberedInGroupoids.homFunctor pt)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pt)
   -- the representing space of the base change is the fibre product
   let a := arrowIsoRelocalizeFibrePullback B S hS U
-    ((algebraicSpaceStackFunctor.{u, w} B S hS).map i).hom (CatFiberedInGroupoids.homFunctor pt)
-    (CatFiberedInGroupoids.homFunctor_comp_p pt) X.obj Y.obj
+    ((algebraicSpaceStackFunctor.{u, w} B S hS).map i).hom (CategoryTheory.CatFiberedInGroupoids.homFunctor pt)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pt) X.obj Y.obj
     (StacksRepresentableCFG.EquivalenceOver.refl _) (StacksRepresentableCFG.EquivalenceOver.refl _)
     X.property Y.property T eT hT
   have e₂ : Subfunctor.range (pullback.fst
         (representingMap B S hS (schemeSlice B S hS U)
           ((algebraicSpaceStackFunctor.{u, w} B S hS).obj Y).val (yoneda.obj U) Y.obj
           (schemeSliceEquivalenceOver B S hS U) (StacksRepresentableCFG.EquivalenceOver.refl _)
-          (schemeSliceMap B S hS U (CatFiberedInGroupoids.homFunctor pt)
-            (CatFiberedInGroupoids.homFunctor_comp_p pt)))
+          (schemeSliceMap B S hS U (CategoryTheory.CatFiberedInGroupoids.homFunctor pt)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pt)))
         (representingMap B S hS ((algebraicSpaceStackFunctor.{u, w} B S hS).obj X).val
           ((algebraicSpaceStackFunctor.{u, w} B S hS).obj Y).val X.obj Y.obj
           (StacksRepresentableCFG.EquivalenceOver.refl _)
           (StacksRepresentableCFG.EquivalenceOver.refl _)
           ((algebraicSpaceStackFunctor.{u, w} B S hS).map i).hom)) =
-      Subfunctor.range (OverShriek.relocalizeToYoneda U.hom T) := by
-    have hw : a.hom.left ≫ (ObjectProperty.homMk (OverShriek.relocalizeToYoneda U.hom T) :
-        (⟨(OverShriek.relocalizePresheafFunctor U.hom).obj T,
+      Subfunctor.range (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) := by
+    have hw : a.hom.left ≫ (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) :
+        (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T,
             isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT⟩ :
           AlgebraicSpaces B S hS) ⟶
         (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)) =
         ObjectProperty.homMk _ := (Arrow.w a.hom).trans (Category.comp_id _)
     exact (congrArg (fun φ => Subfunctor.range φ.hom) hw).symm.trans
-      (Subfunctor.range_isoHom_comp ((ObjectProperty.ι _).mapIso (Arrow.leftFunc.mapIso a)) _)
+      (CategoryTheory.Subfunctor.range_isoHom_comp ((ObjectProperty.ι _).mapIso (Arrow.leftFunc.mapIso a)) _)
   have hb : representingMap B S hS (schemeSlice B S hS U)
           ((algebraicSpaceStackFunctor.{u, w} B S hS).obj Y).val (yoneda.obj U) Y.obj
       (schemeSliceEquivalenceOver B S hS U) (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (schemeSliceMap B S hS U (CatFiberedInGroupoids.homFunctor pt)
-        (CatFiberedInGroupoids.homFunctor_comp_p pt)) = b :=
+      (schemeSliceMap B S hS U (CategoryTheory.CatFiberedInGroupoids.homFunctor pt)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pt)) = b :=
     hpt
   have hm : representingMap B S hS ((algebraicSpaceStackFunctor.{u, w} B S hS).obj X).val
       ((algebraicSpaceStackFunctor.{u, w} B S hS).obj Y).val X.obj Y.obj
@@ -239,9 +243,9 @@ theorem isFirstOrderThickening_preimage_range_of_representingMap_eq
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       ((algebraicSpaceStackFunctor.{u, w} B S hS).map i).hom = i.hom :=
     representingMap_associatedMap B S hS X.obj Y.obj i.hom
-  rw [hb, hm, Subfunctor.range_pullback_fst] at e₂
+  rw [hb, hm, CategoryTheory.Subfunctor.range_pullback_fst] at e₂
   rw [e₂, range_relocalizeToYoneda_eq_range_algebraicSpaceMap U T hT]
-  exact hi₁.2 U (CatFiberedInGroupoids.homFunctor pt) (CatFiberedInGroupoids.homFunctor_comp_p pt)
+  exact hi₁.2 U (CategoryTheory.CatFiberedInGroupoids.homFunctor pt) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pt)
     T hT ⟨eT⟩
 
 /-- **A morphism of algebraic spaces whose stack is a first-order thickening of algebraic stacks
@@ -279,3 +283,4 @@ theorem isFirstOrderThickening_range_of_isFirstOrderThickening_algebraicSpaceSta
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -30,9 +30,10 @@ thickenings, and each `f'ᵢ` is flat; together with an `𝒪'₂`-module `ℱ'�
 * [Stacks Project, Tag 08L1](https://stacks.math.columbia.edu/tag/08L1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -110,3 +111,4 @@ noncomputable def FlatShortExactThickeningDiagram.restriction
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

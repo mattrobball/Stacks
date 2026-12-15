@@ -415,7 +415,7 @@ read through the source comparison on the left and through `τ` on the right, ar
 `Cech.supportedFraction` of Tag 0G7R. -/
 public theorem supportedFraction_eq_of_targetComparison (f : Fin (d + 1) → R)
     (M : ModuleCat.{u} R)
-    (τ : (Cech.cechTerm f (M : Type u) (d + 1) ⧸
+    (τ : (Root.Cech.cechTerm f (M : Type u) (d + 1) ⧸
             LinearMap.range (Cech.cechD f (M : Type u) d)) →ₗ[R]
            moduleSpecΓFunctor.obj (cokernel (lastDif (specFun f) (tilde M))))
     (hτ : ∀ s : M, τ (Submodule.Quotient.mk (Cech.topFraction f (M : Type u) s)) =
@@ -452,7 +452,7 @@ private theorem idx0_subset (t : {s : Finset (Fin 1) // s.card = 1}) : idx0.val 
 variable {A : Type u} [CommRing A] (f : Fin 1 → A)
 
 /-- The image, in the degree-`1` Čech term of a single equation, of the degree-`0` one. -/
-private def topImage : Submodule A (Cech.cechTerm f A 1) :=
+private def topImage : Submodule A (Root.Cech.cechTerm f A 1) :=
   Submodule.map (DirectSum.lof A {s : Finset (Fin 1) // s.card = 1}
       (fun s => Cech.cechMod f A s.val) idx1)
     (LinearMap.range (Cech.cechι f A (idx0_subset idx1)))

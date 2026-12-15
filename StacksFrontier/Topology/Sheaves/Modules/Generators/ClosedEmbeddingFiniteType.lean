@@ -72,10 +72,10 @@ private lemma span_pushforward_subset {X Z : AlgebraicGeometry.RingedSpace.{u, u
     (F : AlgebraicGeometry.RingedSpace.ModuleSheaf Z) (W : Opens X) (n : ℕ)
     (s : Fin n → (modulePushforward i F).toPresheaf.obj (op W))
     (t : (modulePushforward i F).toPresheaf.obj (op W))
-    (ht : t ∈ Submodule.span (X.presheafRing.obj (op W)) (Set.range s)) :
+    (ht : t ∈ Submodule.span ((AlgebraicGeometry.RingedSpace.presheafRing X).obj (op W)) (Set.range s)) :
     ((id : (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W))) →
       (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W)))) t) ∈
-      Submodule.span (Z.presheafRing.obj (op ((Opens.map i.hom.base).obj W)))
+      Submodule.span ((AlgebraicGeometry.RingedSpace.presheafRing Z).obj (op ((Opens.map i.hom.base).obj W)))
         (Set.range fun j => (id : (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W))) →
           (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W)))) (s j)) := by
   induction ht using Submodule.span_induction with
@@ -83,8 +83,8 @@ private lemma span_pushforward_subset {X Z : AlgebraicGeometry.RingedSpace.{u, u
   | zero => exact Submodule.zero_mem _
   | add x y hx hy ihx ihy => exact Submodule.add_mem _ ihx ihy
   | smul r x hx ih =>
-      change ((id : (Z.presheafRing.obj (op ((Opens.map i.hom.base).obj W))) →
-          (Z.presheafRing.obj (op ((Opens.map i.hom.base).obj W))))
+      change ((id : ((AlgebraicGeometry.RingedSpace.presheafRing Z).obj (op ((Opens.map i.hom.base).obj W))) →
+          ((AlgebraicGeometry.RingedSpace.presheafRing Z).obj (op ((Opens.map i.hom.base).obj W))))
           ((i.hom.c.app (op W)).hom r)) •
         ((id : (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W))) →
           (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W)))) x) ∈ _
@@ -100,7 +100,7 @@ def IsFiniteType {X : AlgebraicGeometry.RingedSpace.{u, u}}
     ∀ (V : Opens X) (hVU : V ≤ U) (t : F.toPresheaf.obj (op V)) (y : X), y ∈ V →
       ∃ (W : Opens X) (hWV : W ≤ V), y ∈ W ∧
         F.toPresheaf.map (homOfLE hWV).op t ∈
-          Submodule.span (X.presheafRing.obj (op W))
+          Submodule.span ((AlgebraicGeometry.RingedSpace.presheafRing X).obj (op W))
             (Set.range fun j => F.toPresheaf.map (homOfLE (hWV.trans hVU)).op (s j))
 
 /-- For an inducing map, `V ⊓ f(C)` has preimage `C` whenever `C` lies in the preimage of `V`. -/
@@ -180,16 +180,16 @@ private lemma locally_span_pushforward
     (x : X) (hxW : x ∈ W)
     (ht : ((id : (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W))) →
       (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W)))) t) ∈
-      Submodule.span (Z.presheafRing.obj (op ((Opens.map i.hom.base).obj W)))
+      Submodule.span ((AlgebraicGeometry.RingedSpace.presheafRing Z).obj (op ((Opens.map i.hom.base).obj W)))
         (Set.range fun j => (id : (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W))) →
           (F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W)))) (s j))) :
     ∃ (V : Opens X) (hVW : V ≤ W), x ∈ V ∧
       (modulePushforward i F).toPresheaf.map (homOfLE hVW).op t ∈
-        Submodule.span (X.presheafRing.obj (op V))
+        Submodule.span ((AlgebraicGeometry.RingedSpace.presheafRing X).obj (op V))
           (Set.range fun j => (modulePushforward i F).toPresheaf.map
             (homOfLE hVW).op (s j)) := by
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun
-    (Z.presheafRing.obj (op ((Opens.map i.hom.base).obj W)))).mp ht
+    ((AlgebraicGeometry.RingedSpace.presheafRing Z).obj (op ((Opens.map i.hom.base).obj W)))).mp ht
   have hloc (j : Fin n) :=
     (inferInstance : Presheaf.IsLocallySurjective
       (Opens.grothendieckTopology X) i.hom.c).imageSieve_mem (c j) x hxW
@@ -201,11 +201,11 @@ private lemma locally_span_pushforward
     (inf_le_right : V ≤ ⨅ j : Fin n, Vj j).trans (iInf_le _ j)
   have hxV : x ∈ V := ⟨hxW, by simp only [Opens.coe_iInf, Set.mem_iInter]; exact hxj⟩
   refine ⟨V, hVW, hxV, ?_⟩
-  let aV (j : Fin n) : X.presheafRing.obj (op V) :=
-    X.presheafRing.map (homOfLE (hVj j)).op (aj j)
+  let aV (j : Fin n) : (AlgebraicGeometry.RingedSpace.presheafRing X).obj (op V) :=
+    (AlgebraicGeometry.RingedSpace.presheafRing X).map (homOfLE (hVj j)).op (aj j)
   have hco (j : Fin n) :
       (i.hom.c.app (op V)).hom (aV j) =
-        Z.presheafRing.map ((Opens.map i.hom.base).map (homOfLE hVW)).op (c j) := by
+        (AlgebraicGeometry.RingedSpace.presheafRing Z).map ((Opens.map i.hom.base).map (homOfLE hVW)).op (c j) := by
     have hn := i.hom.c.naturality (homOfLE (hVj j)).op
     have hh := ConcreteCategory.congr_hom hn (aj j)
     calc
@@ -213,9 +213,9 @@ private lemma locally_span_pushforward
             (homOfLE (hVj j)).op).hom ((i.hom.c.app (op (Vj j))).hom (aj j)) := hh
       _ = _ := by
         rw [haj j]
-        change (Z.presheafRing.map
+        change ((AlgebraicGeometry.RingedSpace.presheafRing Z).map
           ((Opens.map i.hom.base).map (homOfLE (hVj j))).op)
-          ((Z.presheafRing.map ((Opens.map i.hom.base).map (ιj j)).op) (c j)) = _
+          (((AlgebraicGeometry.RingedSpace.presheafRing Z).map ((Opens.map i.hom.base).map (ιj j)).op) (c j)) = _
         let f : (op ((Opens.map i.hom.base).obj W) : (Opens Z)ᵒᵖ) ⟶
             op ((Opens.map i.hom.base).obj (Vj j)) :=
           ((Opens.map i.hom.base).map (ιj j)).op
@@ -225,14 +225,14 @@ private lemma locally_span_pushforward
         have heq : f ≫ g = ((Opens.map i.hom.base).map (homOfLE hVW)).op :=
           congrArg op (Subsingleton.elim _ _)
         calc
-          _ = (Z.presheafRing.map f ≫ Z.presheafRing.map g) (c j) :=
+          _ = ((AlgebraicGeometry.RingedSpace.presheafRing Z).map f ≫ (AlgebraicGeometry.RingedSpace.presheafRing Z).map g) (c j) :=
             (RingCat.comp_apply _ _ _).symm
-          _ = (Z.presheafRing.map (f ≫ g)) (c j) :=
-            ConcreteCategory.congr_hom (Z.presheafRing.map_comp f g).symm (c j)
-          _ = (Z.presheafRing.map
+          _ = ((AlgebraicGeometry.RingedSpace.presheafRing Z).map (f ≫ g)) (c j) :=
+            ConcreteCategory.congr_hom ((AlgebraicGeometry.RingedSpace.presheafRing Z).map_comp f g).symm (c j)
+          _ = ((AlgebraicGeometry.RingedSpace.presheafRing Z).map
               ((Opens.map i.hom.base).map (homOfLE hVW)).op) (c j) :=
-            ConcreteCategory.congr_hom (congrArg Z.presheafRing.map heq) (c j)
-  apply (Submodule.mem_span_range_iff_exists_fun (X.presheafRing.obj (op V))).2
+            ConcreteCategory.congr_hom (congrArg (AlgebraicGeometry.RingedSpace.presheafRing Z).map heq) (c j)
+  apply (Submodule.mem_span_range_iff_exists_fun ((AlgebraicGeometry.RingedSpace.presheafRing X).obj (op V))).2
   refine ⟨aV, ?_⟩
   let ρZ := ((Opens.map i.hom.base).map (homOfLE hVW)).op
   have hc' := congrArg
@@ -287,7 +287,7 @@ private theorem isFiniteType_pushforward_of {X Z : AlgebraicGeometry.RingedSpace
       have hspanW :
           ((id : F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W)) →
             F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W))) tW) ∈
-          Submodule.span (Z.presheafRing.obj (op ((Opens.map i.hom.base).obj W)))
+          Submodule.span ((AlgebraicGeometry.RingedSpace.presheafRing Z).obj (op ((Opens.map i.hom.base).obj W)))
             (Set.range fun j =>
               (id : F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W)) →
               F.toPresheaf.obj (op ((Opens.map i.hom.base).obj W))) (sW j)) := by

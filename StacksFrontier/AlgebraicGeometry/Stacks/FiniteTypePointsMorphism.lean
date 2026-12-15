@@ -40,15 +40,17 @@ smooth-diagram criterion of **Stacks 06FM** is traded for the existential one.
 * [Stacks Project, Tag 06G0](https://stacks.math.columbia.edu/tag/06G0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being locally of finite type depends only on the 2-isomorphism class of a 1-morphism of
 algebraic stacks over `S`: the universal smooth-diagram criterion of Stacks 06FM agrees with the
@@ -126,16 +128,17 @@ public theorem affChartHom_toScheme {B S hS} (U : BigFppfOver B S hS)
 /-- An affine open chart of a scheme of the site is affine. -/
 public theorem isAffine_affChart {B S hS} (U : BigFppfOver B S hS)
     (i : ((BigFppfOver.toScheme B S hS).obj U).affineOpens) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (affChart U i)) := i.property
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affChart U i)) := i.property
 
 /-- The inclusion of an affine open chart is smooth, being an open immersion. -/
 public theorem smooth_affChartHom {B S hS} (U : BigFppfOver B S hS)
     (i : ((BigFppfOver.toScheme B S hS).obj U).affineOpens) :
-    Smooth ((BigFppfOver.toScheme B S hS).map (affChartHom U i)) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (affChartHom U i)) := by
   rw [affChartHom_toScheme]
-  exact (inferInstance : Smooth (i : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι)
+  exact (inferInstance : AlgebraicGeometry.Smooth (i : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι)
 
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

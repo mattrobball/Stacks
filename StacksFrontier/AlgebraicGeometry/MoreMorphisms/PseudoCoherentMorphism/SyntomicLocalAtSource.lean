@@ -59,24 +59,26 @@ import. `CategoryTheory.MorphismProperty.RespectsLeft` is supplied by `let` too,
 * [The Stacks Project, Definition 37.60.2 (067Z)](https://stacks.math.columbia.edu/tag/067Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposition with a syntomic morphism preserves pseudo-coherence of morphisms of schemes.
 
 A syntomic morphism is flat and locally of finite presentation, hence pseudo-coherent by
 Tag 0695, and a composition of pseudo-coherent morphisms is pseudo-coherent by Tag 0681. -/
 theorem PseudoCoherent.respectsLeft_syntomic :
-    MorphismProperty.RespectsLeft (@PseudoCoherent.{u} : MorphismProperty Scheme.{u})
-      (@Syntomic.{u} : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsLeft (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   precomp i hi f hf := by
-    have : Flat i := flat hi
-    have : LocallyOfFinitePresentation i := locallyOfFinitePresentation hi
+    have : AlgebraicGeometry.Flat i := flat hi
+    have : AlgebraicGeometry.LocallyOfFinitePresentation i := locallyOfFinitePresentation hi
     have : PseudoCoherent f := hf
     exact inferInstance
 
@@ -86,16 +88,17 @@ given that pseudo-coherence descends along a surjective syntomic morphism of aff
 The hypothesis `hAffine` is the pseudo-coherent case of the affine descent of Tag 036H, which is
 the mathematical content of Tag 0698. -/
 theorem pseudoCoherent_isLocalAtSource_of_affine_descent
-    (hAffine : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-      (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → Syntomic g → PseudoCoherent (g ≫ f) →
+    (hAffine : ∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+      (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → Syntomic g → PseudoCoherent (g ≫ f) →
         PseudoCoherent f) :
-    MorphismProperty.IsLocalAtSource (@PseudoCoherent.{u} : MorphismProperty Scheme.{u})
-      (Scheme.precoverage (@Syntomic.{u})) :=
+    MorphismProperty.IsLocalAtSource (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u})) :=
   let := PseudoCoherent.respectsLeft_syntomic.{u}
-  let : IsZariskiLocalAtSource (@PseudoCoherent.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.PseudoCoherent)
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@PseudoCoherent.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.PseudoCoherent)
   isLocalAtSource_syntomic_of_affine_descent (@PseudoCoherent.{u}) hAffine
 
 end AlgebraicGeometry
 
 end
+end Stacks

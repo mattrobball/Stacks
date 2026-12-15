@@ -60,10 +60,10 @@ directly from the data that survives the specialisation, which is what makes the
 
 @[expose] public section
 
-add_to_stacks 05WC "the stack ℋ_d(𝒳/𝒴)" AlgebraicGeometry.Stack.finiteHilbertCategory
+add_to_stacks 05WC "the stack ℋ_d(𝒳/𝒴)" Stacks.AlgebraicGeometry.Stack.finiteHilbertCategory
 
-add_to_stacks 05WC "ℋ_d(𝒳), the case 𝒴 = S" AlgebraicGeometry.Stack.absoluteHilbertCategory
+add_to_stacks 05WC "ℋ_d(𝒳), the case 𝒴 = S" Stacks.AlgebraicGeometry.Stack.absoluteHilbertCategory
 
-add_to_stacks 05WC "ℋ_d, the case 𝒳 = 𝒴 = S" AlgebraicGeometry.Stack.finiteCoverCategory
+add_to_stacks 05WC "ℋ_d, the case 𝒳 = 𝒴 = S" Stacks.AlgebraicGeometry.Stack.finiteCoverCategory
 
 end

@@ -25,6 +25,7 @@ sheaf-of-rings example, Stacks 0091.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace CategoryTheory Opposite TopCat
 
 /-- Restriction of a continuous map `f : X ⟶ Y` to a continuous map between
@@ -66,3 +67,4 @@ theorem fSharp_app_eq_compRight {X Y : TopCat.{0}} (f : X ⟶ Y) (V : (Opens Y)�
     ((fSharp f).app V).hom =
       ContinuousMap.compRightAlgHom ℝ ℝ (restrictedContMap f V.unop) := rfl
 
+end Stacks

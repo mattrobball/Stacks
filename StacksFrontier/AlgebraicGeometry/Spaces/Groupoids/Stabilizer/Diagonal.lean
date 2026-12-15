@@ -82,14 +82,16 @@ stabilizer, so `CategoryTheory.IsPullback.of_bot` applies.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### The unit section of the stabilizer -/
@@ -549,3 +551,4 @@ theorem isPullback_stabilizerUnit (G : GroupoidInAlgebraicSpaces C S hS B) :
   exact (IsPullback.of_hasPullback G.source.hom (𝟙 G.objects.obj)).flip
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
+end Stacks

@@ -59,15 +59,17 @@ members `X j` of the family.
 * [Stacks Project, Tag 0ADI](https://stacks.math.columbia.edu/tag/0ADI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -83,7 +85,7 @@ section Chart
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : X ⟶ Y₀) (M : Over X)
   (γ : completionSheaf B S hS M.left
     (pointsMap B S hS M.left M.hom ⁻¹' (pointsMap B S hS X e ⁻¹' T)) ≅
-      pullback g (completionSheafMap B S hS e T))
+      Limits.pullback g (completionSheafMap B S hS e T))
   (hγ : γ.hom ≫ pullback.snd g (completionSheafMap B S hS e T) =
     completionSheafMap B S hS M.hom (pointsMap B S hS X e ⁻¹' T))
 
@@ -137,12 +139,12 @@ Noetherian algebraic space over `Y₀` to the algebraization `M` over `X` which 
 whose completions agree after composition to `W` are equal. -/
 theorem eq_of_comp_toW_eq (hT : IsClosed T) (hX : IsAlgebraicSpace B S hS X)
     (hXnoeth : HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hM : IsFiniteTypeModification B S hS
       (openSubspaceOfPoints B S hS X (pointsMap B S hS X e ⁻¹' T)ᶜ) M)
     {P : Over Y₀} (hP : IsAlgebraicSpace B S hS P.left)
     (hPnoeth : HasEtaleLocalProperty B S hS P.left
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     {a b : P ⟶ (Over.map e).obj M}
     (hab : a ≫ Descent.structureMap e M = b ≫ Descent.structureMap e M)
     (hw : completionOverMap B S hS T a ≫ toWHom g e M γ =
@@ -199,12 +201,12 @@ morphism to `W` is `wP`. -/
 theorem exists_comp_toW_eq (hT : IsClosed T)
     (hX : IsAlgebraicSpace B S hS X)
     (hXnoeth : HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (hM : IsFiniteTypeModification B S hS
       (openSubspaceOfPoints B S hS X (pointsMap B S hS X e ⁻¹' T)ᶜ) M)
     {P : Over Y₀} (hP : IsAlgebraicSpace B S hS P.left)
     (hPnoeth : HasEtaleLocalProperty B S hS P.left
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (π : P ⟶ Over.mk e)
     (wP : completionSheaf B S hS P.left (pointsMap B S hS P.left P.hom ⁻¹' T) ⟶ W)
     (hwP : wP ≫ g = completionSheafMap B S hS P.hom T) :
@@ -311,11 +313,11 @@ theorem isLocallyOfFiniteType_prod_hom (hY₀ : IsAlgebraicSpace B S hS Y₀)
 theorem isLocallyNoetherian_prod_left (hY₀ : IsAlgebraicSpace B S hS Y₀)
     (hX : IsAlgebraicSpace B S hS X)
     (hXnoeth : HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     {Q : Over Y₀} (hQ : IsAlgebraicSpace B S hS Q.left)
     (hQft : IsLocallyOfFiniteType B S hS Q.hom) :
     HasEtaleLocalProperty B S hS (Q ⨯ Over.mk e).left
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
   isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (isAlgebraicSpace_prod_left e hY₀ hX hQ) hX
     _ (isLocallyOfFiniteType_prod_snd_left e hY₀ hQ hQft) hXnoeth
 
@@ -330,14 +332,14 @@ variable (hT : IsClosed T)
   {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {e : ∀ i, X i ⟶ Y₀}
   (hX : ∀ i, IsAlgebraicSpace B S hS (X i))
   (hXnoeth : ∀ i, HasEtaleLocalProperty B S hS (X i)
-    (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+    (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
   (he : ∀ i, IsLocallyOfFiniteType B S hS (e i))
   {M : ∀ i, Over (X i)}
   (hM : ∀ i, IsFiniteTypeModification B S hS
     (openSubspaceOfPoints B S hS (X i) (pointsMap B S hS (X i) (e i) ⁻¹' T)ᶜ) (M i))
   (γ : ∀ i, completionSheaf B S hS (M i).left
     (pointsMap B S hS (M i).left (M i).hom ⁻¹' (pointsMap B S hS (X i) (e i) ⁻¹' T)) ≅
-      pullback g (completionSheafMap B S hS (e i) T))
+      Limits.pullback g (completionSheafMap B S hS (e i) T))
   (hγ : ∀ i, (γ i).hom ≫ pullback.snd g (completionSheafMap B S hS (e i) T) =
     completionSheafMap B S hS (M i).hom (pointsMap B S hS (X i) (e i) ⁻¹' T))
 
@@ -353,7 +355,7 @@ space. -/
 theorem prod_left_props (i j : ι) :
     IsAlgebraicSpace B S hS ((Over.map (e i)).obj (M i) ⨯ Over.mk (e j)).left ∧
       HasEtaleLocalProperty B S hS ((Over.map (e i)).obj (M i) ⨯ Over.mk (e j)).left
-        (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
+        (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
   ⟨isAlgebraicSpace_prod_left (e j) hY₀ (hX j) (hM i).1.1,
     isLocallyNoetherian_prod_left (e j) hY₀ (hX j) (hXnoeth j) (hM i).1.1
       (isLocallyOfFiniteType_map_obj_hom hY₀ hX he hM i)⟩
@@ -437,7 +439,7 @@ theorem lift_move_move (i j k : ι) :
 point `y` of `X j` is moved to `M j` by the universal move
 `AlgebraicGeometry.Space.CompletionAlgebraization.move`. -/
 def transport :
-    FamilyTransport (fun i ↦ (Over.map (e i)).obj (M i)) (fun i ↦ Over.mk (e i))
+    CategoryTheory.FamilyTransport (fun i ↦ (Over.map (e i)).obj (M i)) (fun i ↦ Over.mk (e i))
       (fun i ↦ Descent.structureMap (e i) (M i)) where
   move := fun {i j _} v y => prod.lift v y ≫ move g hT hY₀ hX hXnoeth he hM γ hγ i j
   comp_move k v y := by rw [← Category.assoc, prod.comp_lift]
@@ -497,7 +499,7 @@ theorem descentData_transport_move (hcov : IsFppfCovering B S hS X e) {i j : ι}
       (transport g hT hY₀ hX hXnoeth he hM γ hγ).move v y := by
   change prod.lift v y ≫ ((transport g hT hY₀ hX hXnoeth he hM γ hγ).gluing i j).hom.left ≫
     prod.snd = _
-  rw [FamilyTransport.gluing_hom, prod.lift_snd,
+  rw [CategoryTheory.FamilyTransport.gluing_hom, prod.lift_snd,
     (transport g hT hY₀ hX hXnoeth he hM γ hγ).comp_move, prod.lift_fst, prod.lift_snd]
 
 end Family
@@ -507,3 +509,4 @@ end CompletionAlgebraization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

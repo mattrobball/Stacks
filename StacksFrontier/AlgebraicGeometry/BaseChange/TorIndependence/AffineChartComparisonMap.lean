@@ -72,28 +72,30 @@ it is asked only of a family of charts whose opens `U'` cover `X'`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Derived sections over an affine open presented by an open immersion from a spectrum.**
 For `i : Spec A ⟶ X` an open immersion this is `RΓ(U, -) : D(𝒪_X) ⥤ D(A)` for `U` the image of
 `i`: restrict along `i`, then take `A`-linear derived global sections. -/
-public abbrev affineDerivedSections {A : CommRingCat.{u}} {X : Scheme.{u}} (i : Spec A ⟶ X) :
+public abbrev affineDerivedSections {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (i : AlgebraicGeometry.Spec A ⟶ X) :
     DerivedCategory X.Modules ⥤ DerivedCategory (ModuleCat.{u} A) :=
-  Stacks.Duality.derivedPullback i ⋙ derivedGlobalSectionsOver (𝟙 (Spec A))
+  Stacks.Duality.derivedPullback i ⋙ derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec A))
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **The identification in condition (2).** On a chart, derived sections of `K` over `U` base
 changed along `𝒪_X(U) ⟶ 𝒪_{X'}(U')` compare with derived sections over `U'` of the derived
@@ -106,23 +108,23 @@ public def sectionsBaseChangeMap (ch : BaseChangeChart f g f' g')
         ch.c.hom).functor.obj ((affineDerivedSections ch.incU).obj K) ⟶
       (affineDerivedSections ch.incU').obj ((Stacks.Duality.derivedPullback g').obj K) :=
   (derivedTildeGlobalSectionsAdjunction ch.A').val.unit.app _ ≫
-    (derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).map
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec ch.A'))).map
       ((derivedTildeCompι ch.A').hom.app _) ≫
-    (derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).map
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec ch.A'))).map
       ((affinePullbackComparison ch.A ch.A' ch.c).inv.app
         ((affineDerivedSections ch.incU).obj K)) ≫
-    (derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).map
-      ((Stacks.Duality.derivedPullback (Spec.map ch.c)).map
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec ch.A'))).map
+      ((Stacks.Duality.derivedPullback (AlgebraicGeometry.Spec.map ch.c)).map
         ((derivedTildeCompι ch.A).inv.app ((affineDerivedSections ch.incU).obj K))) ≫
-    (derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).map
-      ((Stacks.Duality.derivedPullback (Spec.map ch.c)).map
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec ch.A'))).map
+      ((Stacks.Duality.derivedPullback (AlgebraicGeometry.Spec.map ch.c)).map
         ((derivedTildeGlobalSectionsAdjunction ch.A).val.counit.app
           ((Stacks.Duality.derivedPullback ch.incU).obj K))) ≫
-    (derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).map
-      ((Stacks.Duality.derivedPullbackCompIso (Spec.map ch.c) ch.incU).hom.app K) ≫
-    (derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).map (eqToHom (congrArg
-      (fun t : Spec ch.A' ⟶ X => (Stacks.Duality.derivedPullback t).obj K) ch.wU'U.symm)) ≫
-    (derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).map
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec ch.A'))).map
+      ((Stacks.Duality.derivedPullbackCompIso (AlgebraicGeometry.Spec.map ch.c) ch.incU).hom.app K) ≫
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec ch.A'))).map (eqToHom (congrArg
+      (fun t : AlgebraicGeometry.Spec ch.A' ⟶ X => (Stacks.Duality.derivedPullback t).obj K) ch.wU'U.symm)) ≫
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec ch.A'))).map
       ((Stacks.Duality.derivedPullbackCompIso ch.incU' g').inv.app K)
 
 /-- **The identification `sectionsBaseChangeMap` is an isomorphism** when every cohomology sheaf
@@ -133,7 +135,7 @@ public theorem isIso_sectionsBaseChangeMap (ch : BaseChangeChart f g f' g')
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) :
     IsIso (ch.sectionsBaseChangeMap K) := by
-  have hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec ch.A).Modules n).obj
+  have hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec ch.A).Modules n).obj
       ((Stacks.Duality.derivedPullback ch.incU).obj K)).IsQuasicoherent := fun n =>
     Stacks.Duality.isQuasicoherent_homology_derivedPullback' ch.incU ⟨K, hK⟩ n
   have : IsIso ((derivedTildeGlobalSectionsAdjunction ch.A).val.counit.app
@@ -248,16 +250,17 @@ end BaseChangeChart
 isomorphism, then there is a family of charts on which it is, whose opens `U'` cover `X'`. -/
 @[stacks 0DJ8 "(2) ⟹ (3) for the comparison map itself, which is the step of the three-way \
 equivalence that needs no affine reduction: take the family of all charts"]
-public theorem exists_coveringFamily_isIso_comparison {X X' S S' : Scheme.{u}}
+public theorem exists_coveringFamily_isIso_comparison {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g)
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (Stacks.Duality.derivedPullback g').obj K ⟶ K')
     (h : ∀ ch : BaseChangeChart f g f' g', IsIso (ch.comparison K K' φ)) :
     ∃ 𝒞 : Set (BaseChangeChart f g f' g'), (∀ ch ∈ 𝒞, IsIso (ch.comparison K K' φ)) ∧
-      ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : Spec ch.A', ch.incU' y = x' :=
+      ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : AlgebraicGeometry.Spec ch.A', ch.incU' y = x' :=
   exists_coveringFamily_of_forall_baseChangeChart sq
     (fun ch => IsIso (ch.comparison K K' φ)) h
 
 end AlgebraicGeometry
 
 end
+end Stacks

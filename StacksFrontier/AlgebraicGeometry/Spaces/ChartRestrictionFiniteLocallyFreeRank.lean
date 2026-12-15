@@ -35,11 +35,12 @@ pullback of `ℰ|_V` along `T ⟶ V`; a pullback of rank `r` forces the rank `r`
   restriction of a module of rank `r` has rank `r`.**
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -52,13 +53,14 @@ theorem Module.IsFiniteLocallyFreeOfRank.of_addEquiv_symm {R : Type u} [CommRing
   h.of_linearEquiv (e.toLinearEquiv he).symm
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The restriction of a quasi-coherent module of rank `r` to the scheme of an étale chart is
 finite locally free of rank `r`.** -/
 theorem isFiniteLocallyFreeOfRank_restrictToChartScheme (X : AlgebraicSpaces B S hS)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) (r : ℕ)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (r : ℕ)
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) M r)
     (V : SmallEtale B S hS X.obj) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -78,7 +80,7 @@ theorem isFiniteLocallyFreeOfRank_restrictToChartScheme (X : AlgebraicSpaces B S
       (M.val.obj (op T₀)) r :=
     isFiniteLocallyFreeOfRank_sections_of_hom B S hS X.obj X.property M hcart (j ≫
         t) hWaff hT₀aff hWr
-  have : IsAffine (chartScheme T₀) := hT₀aff
+  have : AlgebraicGeometry.IsAffine (chartScheme T₀) := hT₀aff
   have := isQuasicoherent_restrictToChartScheme B S hS X M hM T₀
   have hT₂ : Module.IsFiniteLocallyFreeOfRank Γ(chartScheme T₀, ⊤) (M.val.obj (op T₀)) r := hT
   have hT' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -88,7 +90,7 @@ theorem isFiniteLocallyFreeOfRank_restrictToChartScheme (X : AlgebraicSpaces B S
         (restrictToChartSchemeTopSectionsAddEquiv B S hS X M T₀)
         (restrictToChartSchemeTopSectionsAddEquiv_smul B S hS X M T₀) hT₂)
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback (chartSchemeMap (j ≫ g₁))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap (j ≫ g₁))).obj
         (restrictToChartSchemeModules B S hS X.obj X.property M V)) r :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (asIso (restrictToChartSchemePullbackComparison B S hS X.obj X.property M (j ≫ g₁))).symm hT'
@@ -104,3 +106,4 @@ theorem isFiniteLocallyFreeOfRank_restrictToChartScheme (X : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

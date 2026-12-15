@@ -75,22 +75,24 @@ hypothesis is `SheafOfModules.isGrothendieckAbelian_of_essentiallySmall` applied
 * [Stacks Project, Tag 07D9](https://stacks.math.columbia.edu/tag/07D9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] Stacks.SmallDerivedCategory.hasColimitsOfShape_discrete_derivedCategory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     [HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -123,7 +125,7 @@ degree is closed under `I`-indexed direct sums in `D(𝒪_F)`, as soon as an `I`
 sum of quasi-coherent `𝒪_F`-modules is quasi-coherent. -/
 theorem isClosedUnderCoproducts_quasicoherentDerivedCategory (I : Type m)
     (hsum : ∀ M : I → Modules.{u, m} B S hS F hF,
-      (∀ i, (M i).IsQuasicoherentOnSite) → (∐ M).IsQuasicoherentOnSite) :
+      (∀ i, (SheafOfModules.IsQuasicoherentOnSite (M i))) → (SheafOfModules.IsQuasicoherentOnSite (∐ M))) :
     (DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
         ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -151,7 +153,7 @@ statement with `hsum` supplied. -/
 -- `AlgebraicGeometry.Space.hasCoproducts_quasicoherentDerivedCategory_ringUniverse` below.
 theorem hasCoproducts_quasicoherentDerivedCategory
     (hsum : ∀ (I : Type m) (M : I → Modules.{u, m} B S hS F hF),
-      (∀ i, (M i).IsQuasicoherentOnSite) → (∐ M).IsQuasicoherentOnSite) :
+      (∀ i, (SheafOfModules.IsQuasicoherentOnSite (M i))) → (SheafOfModules.IsQuasicoherentOnSite (∐ M))) :
     HasCoproducts.{m} (QuasicoherentDerivedCategory.{u, m} B S hS F hF) := ⟨fun I =>
   have := isClosedUnderCoproducts_quasicoherentDerivedCategory B S hS F hF I (hsum I)
   inferInstanceAs (HasColimitsOfShape (Discrete I)
@@ -190,3 +192,4 @@ theorem hasCoproducts_quasicoherentDerivedCategory_ringUniverse :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

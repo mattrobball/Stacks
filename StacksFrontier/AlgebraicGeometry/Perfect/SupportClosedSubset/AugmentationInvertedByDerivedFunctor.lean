@@ -169,7 +169,7 @@ public theorem isIso_app_quotient_obj_of_isKInjective (F : A ⥤ B) [F.Additive]
       J.IsKInjective ∧ QuasiIso q)
     (I : CochainComplex A ℤ) (hI : I.IsKInjective) :
     IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hres).2
       (DerivedCategory.Qh (C := A)) R β I hI
 
@@ -276,7 +276,7 @@ public theorem isZero_obj_of_plus_of_rightAcyclic
     (hcomp : ∀ I : CochainComplex A ℤ, I.IsKInjective →
       IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
     (K : CochainComplex A ℤ) (hK : CochainComplex.plus A K)
-    (hacyclic : ∀ n, F.rightAcyclic (K.X n)) (hzero : ∀ n, IsZero (F.obj (K.X n))) :
+    (hacyclic : ∀ n, (CategoryTheory.Functor.rightAcyclic F (K.X n))) (hzero : ∀ n, IsZero (F.obj (K.X n))) :
     IsZero (R.obj (DerivedCategory.Q.obj K)) := by
   obtain ⟨a, ha⟩ := hK
   let J : HomotopyCategory.Plus A :=
@@ -304,7 +304,7 @@ public theorem isZero_obj_of_plus_of_rightAcyclic
       ((HomotopyCategory.Plus.quotient B).map_isZero hFKplus)
   have hunit : IsIso (F.rightDerivedFunctorPlusUnith.app J) :=
     isIso_rightDerivedFunctorPlusUnith_app F J
-      (Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F K ⟨a, ha⟩ hacyclic)
+      (CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F K ⟨a, ha⟩ hacyclic)
   have hRFplus : IsZero (F.rightDerivedFunctorPlus.obj E) :=
     IsZero.of_iso hsource (asIso (F.rightDerivedFunctorPlusUnith.app J)).symm
   exact ((DerivedCategory.Plus.ι.map_isZero hRFplus).of_iso e).of_iso (R.mapIso eK).symm
@@ -322,7 +322,7 @@ public theorem rightAcyclic_and_isZero_of_isZero_obj_single
       IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
     (M : A) [PreservesFiniteLimits F]
     (hzero : IsZero (R.obj ((DerivedCategory.singleFunctor A 0).obj M))) :
-    F.rightAcyclic M ∧ IsZero (F.obj M) := by
+    (CategoryTheory.Functor.rightAcyclic F M) ∧ IsZero (F.obj M) := by
   let E := (DerivedCategory.Plus.singleFunctor A 0).obj M
   let eE : E.obj ≅ (DerivedCategory.singleFunctor A 0).obj M :=
     (DerivedCategory.Plus.singleFunctorιIso A 0).app M
@@ -332,8 +332,8 @@ public theorem rightAcyclic_and_isZero_of_isZero_obj_single
     IsZero.of_iso (IsZero.of_iso hzero (R.mapIso eE)) eR.symm
   have hRF : IsZero (F.rightDerivedFunctorPlus.obj E) :=
     IsZero.of_full_of_faithful_of_isZero DerivedCategory.Plus.ι _ hRFobj
-  have hacyclic : F.rightAcyclic M :=
-    ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F M).2
+  have hacyclic : (CategoryTheory.Functor.rightAcyclic F M) :=
+    ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F M).2
       ‹PreservesFiniteLimits F›).2 fun i _ =>
         (DerivedCategory.Plus.homologyFunctor B i).map_isZero hRF
   let J := (HomotopyCategory.Plus.singleFunctor A 0).obj M
@@ -341,11 +341,11 @@ public theorem rightAcyclic_and_isZero_of_isZero_obj_single
     isIso_rightDerivedFunctorPlusUnith_app F J hacyclic
   have hRFJ : IsZero ((DerivedCategory.Plus.Qh ⋙ F.rightDerivedFunctorPlus).obj J) :=
     IsZero.of_iso hRF (F.rightDerivedFunctorPlus.mapIso
-      ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M)).symm
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M)).symm
   have hsource : IsZero ((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).obj J) :=
     IsZero.of_iso hRFJ (asIso (F.rightDerivedFunctorPlusUnith.app J))
   have hsingle : IsZero ((DerivedCategory.Plus.singleFunctor B 0).obj (F.obj M)) :=
-    IsZero.of_iso hsource ((Functor.mapSingleFunctorCompQhIso F).app M).symm
+    IsZero.of_iso hsource ((CategoryTheory.Functor.mapSingleFunctorCompQhIso F).app M).symm
   refine ⟨hacyclic, ?_⟩
   let e : (DerivedCategory.Plus.homologyFunctor B 0).obj
       ((DerivedCategory.Plus.singleFunctor B 0).obj (F.obj M)) ≅ F.obj M :=
@@ -505,7 +505,7 @@ public theorem isIso_map_augmentation_of_isZero_obj_single_X_succ
         ((DerivedCategory.singleFunctor X.Modules 0).mapIso
           (kernelAugmentationExtendedXIsoSucc f F p)))
   have hpair (n : ℤ) :
-      H.rightAcyclic ((kernel ψ).X n) ∧ IsZero (H.obj ((kernel ψ).X n)) :=
+      (CategoryTheory.Functor.rightAcyclic H ((kernel ψ).X n)) ∧ IsZero (H.obj ((kernel ψ).X n)) :=
     rightAcyclic_and_isZero_of_isZero_obj_single H RH α hcomp _ (hkernelDerived n)
   have hψ : IsIso (RH.map (DerivedCategory.Q.map ψ)) :=
     isIso_map_of_isZero_kernel RH ψ (isZero_obj_of_plus_of_rightAcyclic H RH α hcomp (kernel ψ)

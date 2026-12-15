@@ -28,8 +28,9 @@ and the degrees of `R` and `D`.
 
 @[expose] public section
 
-open Polynomial
-open scoped Polynomial.Bivariate
+namespace Stacks
+open _root_.Polynomial
+open scoped _root_.Polynomial.Bivariate
 
 namespace Polynomial.Bivariate
 
@@ -497,3 +498,4 @@ theorem card_mul_le_of_stepanov [IsAlgClosed K] {Ψ R D : K[X][Y]} (hΨ : Ψ.Mon
 end Construction
 
 end Polynomial.Bivariate
+end Stacks

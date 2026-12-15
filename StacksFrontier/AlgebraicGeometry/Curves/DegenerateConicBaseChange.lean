@@ -61,7 +61,7 @@ open AlgebraicGeometry CategoryTheory
 open scoped TensorProduct
 open Stacks.AlgebraicGeometry.ProjPolyChart (projToSpecCoeff)
 open Stacks.AlgebraicGeometry.IdealOfClosedSubscheme (idealOfClosedSubscheme)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (PlaneCurveData genus_planeCurve
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (PlaneCurveData genus_planeCurve
   planeCurveGlobalSectionsEquiv)
 
 universe u
@@ -108,7 +108,7 @@ puts a square root of `-1` in `k`. -/
 theorem not_isSquare_neg_one_fractionRing {k : Type u} [Field k] (hk : ∀ c : k, c ^ 2 ≠ -1)
     (b : FractionRing (MvPolynomial (Fin 2) k)) : b ^ 2 ≠ -1 := by
   intro hb
-  have hint : IsIntegral (MvPolynomial (Fin 2) k) b := by
+  have hint : _root_.IsIntegral (MvPolynomial (Fin 2) k) b := by
     refine ⟨Polynomial.X ^ 2 + 1, ?_, ?_⟩
     · exact (Polynomial.monic_X_pow 2).add_of_left (by simp)
     · simp only [Polynomial.eval₂_add, Polynomial.eval₂_pow, Polynomial.eval₂_X,
@@ -378,10 +378,10 @@ cartesian square of an open immersion onto the cartesian square of the base chan
 This is what makes a statement about an affine chart of a curve a statement about the curve: if
 some chart of `X` fails to be geometrically integral over `k`, then so does `X`. -/
 theorem geometricallyIntegral_opens_ι {X : Scheme.{u}} {k : Type u} [Field k]
-    (f : X ⟶ Spec (.of k)) [GeometricallyIntegral f] (U : X.Opens) [Nonempty U] :
-    GeometricallyIntegral (U.ι ≫ f) := by
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.GeometricallyIntegral f] (U : X.Opens) [Nonempty U] :
+    AlgebraicGeometry.GeometricallyIntegral (U.ι ≫ f) := by
   refine ⟨fun K _ y Z' fst snd hsq => ?_⟩
-  have hP : IsIntegral (Limits.pullback f y) :=
+  have hP : AlgebraicGeometry.IsIntegral (Limits.pullback f y) :=
     GeometricallyIntegral.geometrically_isIntegral y _ _ (IsPullback.of_hasPullback f y)
   have hqsurj : Surjective (Limits.pullback.fst f y) :=
     MorphismProperty.of_isPullback (P := @Surjective) (IsPullback.of_hasPullback f y).flip
@@ -406,8 +406,8 @@ theorem geometricallyIntegral_opens_ι {X : Scheme.{u}} {k : Type u} [Field k]
 `2`, so that the genus formula of [Stacks, Tag 0BYD] returns `(2 - 1)(2 - 2)/2` with no
 rewriting. -/
 def conicData {k : Type u} [Field k] {Z : Scheme.{u}} [Nonempty Z]
-    (iZ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
-    (hno : HasNoEmbeddedPoints Z)
+    (iZ : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) iZ =
       Ideal.span {conicForm k}) :
@@ -425,8 +425,8 @@ def conicData {k : Type u} [Field k] {Z : Scheme.{u}} [Nonempty Z]
 
 /-- The plane-curve data `conicData` has degree `2`. -/
 @[simp] theorem conicData_deg {k : Type u} [Field k] {Z : Scheme.{u}} [Nonempty Z]
-    (iZ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
-    (hno : HasNoEmbeddedPoints Z)
+    (iZ : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) iZ =
       Ideal.span {conicForm k}) :
@@ -435,59 +435,59 @@ def conicData {k : Type u} [Field k] {Z : Scheme.{u}} [Nonempty Z]
 /-- **The genus of the degenerate conic is zero**, by the degree formula of [Stacks, Tag 0BYD]
 at `deg F = 2`: `(2 - 1)(2 - 2)/2 = 0`. No genus value is assumed. -/
 theorem genus_conic_eq_zero {k : Type u} [Field k] {Z : Scheme.{u}} [Nonempty Z]
-    (iZ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
-    (hno : HasNoEmbeddedPoints Z)
+    (iZ : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) iZ =
       Ideal.span {conicForm k}) :
-    genus (iZ ≫ projToSpecCoeff k 2) = 0 :=
+    AlgebraicGeometry.genus (iZ ≫ projToSpecCoeff k 2) = 0 :=
   (genus_planeCurve (conicData iZ hno hdim hI)).trans (by rw [conicData_deg])
 
 /-- **The global functions on the degenerate conic are the constants**, by [Stacks, Tag 0BYD].
 So the field `k'` of [Stacks, Tag 0E3M] attached to this curve is `k` itself. -/
 def conicGlobalSectionsEquiv {k : Type u} [Field k] {Z : Scheme.{u}} [Nonempty Z]
-    (iZ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
-    (hno : HasNoEmbeddedPoints Z)
+    (iZ : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) iZ =
       Ideal.span {conicForm k}) :
-    structureSheafCohomology (iZ ≫ projToSpecCoeff k 2) 0 ≃ₗ[k] k :=
+    AlgebraicGeometry.structureSheafCohomology (iZ ≫ projToSpecCoeff k 2) 0 ≃ₗ[k] k :=
   planeCurveGlobalSectionsEquiv (conicData iZ hno hdim hI)
 
 /-- **The degenerate conic is a curve over `k`** — integral, by [Stacks, Tag 0BYC], because its
 equation is irreducible over `k`. -/
 theorem isCurve_conic {k : Type u} [Field k] (hk : ∀ c : k, c ^ 2 ≠ -1) {Z : Scheme.{u}}
-    [Nonempty Z] (iZ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
+    [Nonempty Z] (iZ : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
     [IsClosedImmersion iZ]
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) iZ =
       Ideal.span {conicForm k}) :
-    IsCurve k (iZ ≫ projToSpecCoeff k 2) :=
-  (ProjectiveSpectrum.Proj.projectivePlane_isCurve_iff_irreducible_of_equidimensional
+    AlgebraicGeometry.IsCurve k (iZ ≫ projToSpecCoeff k 2) :=
+  (AlgebraicGeometry.ProjectiveSpectrum.Proj.projectivePlane_isCurve_iff_irreducible_of_equidimensional
     k iZ hdim hI).mpr (conicForm_irreducible hk)
 
 /-- **The same equation over `K` does not cut out a curve.** Over a field containing a square
 root of `-1` the form `T₀² + T₁²` is reducible, so by [Stacks, Tag 0BYC] the closed subscheme of
 `𝐏²_K` it cuts out is not integral: it is the union of two distinct lines. -/
 theorem not_isCurve_conic {K : Type u} [Field K] (i : K) (hi : i ^ 2 = -1) {W : Scheme.{u}}
-    [Nonempty W] (iW : W ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) K))
+    [Nonempty W] (iW : W ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) K))
     [IsClosedImmersion iW]
     (hdim : ∀ V ∈ irreducibleComponents W, topologicalKrullDim V = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) K) iW =
       Ideal.span {conicForm K}) :
-    ¬ IsCurve K (iW ≫ projToSpecCoeff K 2) := fun h =>
+    ¬ AlgebraicGeometry.IsCurve K (iW ≫ projToSpecCoeff K 2) := fun h =>
   conicForm_not_irreducible i hi
-    ((ProjectiveSpectrum.Proj.projectivePlane_isCurve_iff_irreducible_of_equidimensional
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.projectivePlane_isCurve_iff_irreducible_of_equidimensional
       K iW hdim hI).mp h)
 
 /-- A nonempty affine open of a geometrically integral `k`-scheme has geometrically integral
 ring of sections, in the form of the induced map of spectra. -/
 private theorem geometricallyIntegral_specMap_appLE {X : Scheme.{u}} {k : Type u} [Field k]
-    (f : X ⟶ Spec (.of k)) [GeometricallyIntegral f] {V : X.Opens} (hV : IsAffineOpen V)
-    [Nonempty V] : GeometricallyIntegral (Spec.map (f.appLE ⊤ V le_top)) := by
-  have : MorphismProperty.RespectsIso (@GeometricallyIntegral) :=
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.GeometricallyIntegral f] {V : X.Opens} (hV : IsAffineOpen V)
+    [Nonempty V] : AlgebraicGeometry.GeometricallyIntegral (Spec.map (f.appLE ⊤ V le_top)) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyIntegral) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hgiV : GeometricallyIntegral (V.ι ≫ f) := geometricallyIntegral_opens_ι f V
+  have hgiV : AlgebraicGeometry.GeometricallyIntegral (V.ι ≫ f) := geometricallyIntegral_opens_ι f V
   have hsq := IsAffineOpen.SpecMap_appLE_fromSpec f (isAffineOpen_top (Spec (.of k))) hV
     (le_top : V ≤ f ⁻¹ᵁ ⊤)
   rw [IsAffineOpen.fromSpec_top, ← IsAffineOpen.isoSpec_inv_ι] at hsq
@@ -496,9 +496,9 @@ private theorem geometricallyIntegral_specMap_appLE {X : Scheme.{u}} {k : Type u
     rw [hsq]
     simp
   rw [hfactor] at hgiV
-  exact (MorphismProperty.cancel_right_of_respectsIso (@GeometricallyIntegral) _
+  exact (MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.GeometricallyIntegral) _
     (Spec (.of k)).isoSpec.inv).mp
-    ((MorphismProperty.cancel_left_of_respectsIso (@GeometricallyIntegral) hV.isoSpec.hom _).mp
+    ((MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.GeometricallyIntegral) hV.isoSpec.hom _).mp
       hgiV)
 
 /-- **The degenerate plane conic is not geometrically integral over `k`.**
@@ -511,13 +511,13 @@ from the chart to the curve. -/
 theorem not_geometricallyIntegral_conic {k : Type u} [Field k] (hk : ∀ c : k, c ^ 2 ≠ -1)
     (K : Type u) [Field K] [Algebra k K] (i : K) (hi : i ^ 2 = -1)
     {Z : Scheme.{u}} [Nonempty Z]
-    (iZ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
+    (iZ : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
     [IsClosedImmersion iZ]
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) iZ =
       Ideal.span {conicForm k}) :
-    ¬ GeometricallyIntegral (iZ ≫ projToSpecCoeff k 2) := by
+    ¬ AlgebraicGeometry.GeometricallyIntegral (iZ ≫ projToSpecCoeff k 2) := by
   intro hgi
-  have : MorphismProperty.RespectsIso (@GeometricallyIntegral) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyIntegral) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   set f : Z ⟶ Spec (.of k) := iZ ≫ projToSpecCoeff k 2
   -- the standard charts cover `Z`, so one of them is nonempty
@@ -530,17 +530,17 @@ theorem not_geometricallyIntegral_conic {k : Type u} [Field k] (hk : ∀ c : k, 
   have hVaff : IsAffineOpen V := Stacks.ProjectiveChart.isAffineOpen_subschemeChart iZ j
   have : Nonempty V := ⟨⟨z, hj⟩⟩
   set φ : Γ(Spec (.of k), ⊤) ⟶ Γ(Z, V) := f.appLE ⊤ V le_top
-  have hgiV : GeometricallyIntegral (Spec.map φ) := geometricallyIntegral_specMap_appLE f hVaff
+  have hgiV : AlgebraicGeometry.GeometricallyIntegral (Spec.map φ) := geometricallyIntegral_specMap_appLE f hVaff
   -- transport to the `k`-algebra structure of the chart
   let : Algebra k Γ(Z, V) := ((Scheme.ΓSpecIso (.of k)).inv ≫ φ).hom.toAlgebra
   have halg : Algebra.IsGeometricallyIntegral k Γ(Z, V) := by
-    change GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, V))))
+    change AlgebraicGeometry.GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, V))))
     have hcomp : Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, V))) =
         Spec.map φ ≫ Spec.map (Scheme.ΓSpecIso (.of k)).inv := by
       rw [← Spec.map_comp]
       rfl
     rw [hcomp]
-    exact (MorphismProperty.cancel_right_of_respectsIso (@GeometricallyIntegral) (Spec.map φ)
+    exact (MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.GeometricallyIntegral) (Spec.map φ)
       (Spec.map (Scheme.ΓSpecIso (.of k)).inv)).mpr hgiV
   -- the chart is `k[Y₀, Y₁]/(Y₀² + 1)` as a `k`-algebra
   have hFhom : conicForm k ∈ MvPolynomial.homogeneousSubmodule (Fin 3) k (2 • 1) := by
@@ -593,21 +593,21 @@ irreducible over `k` and splits into two conjugate lines over `K`. -/
 theorem isCurve_genus_zero_and_not_isCurve_baseChange {k : Type u} [Field k]
     (hk : ∀ c : k, c ^ 2 ≠ -1) {K : Type u} [Field K] [Algebra k K] (i : K) (hi : i ^ 2 = -1)
     {Z : Scheme.{u}} [Nonempty Z]
-    (iZ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
-    (hno : HasNoEmbeddedPoints Z)
+    (iZ : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ V ∈ irreducibleComponents Z, topologicalKrullDim V = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) iZ =
       Ideal.span {conicForm k})
     {W : Scheme.{u}} [Nonempty W]
-    (iW : W ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) K)) [IsClosedImmersion iW]
+    (iW : W ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) K)) [IsClosedImmersion iW]
     (hdimW : ∀ V ∈ irreducibleComponents W, topologicalKrullDim V = 1)
     (hIW : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) K) iW =
       Ideal.span {conicForm K}) :
-    IsCurve k (iZ ≫ projToSpecCoeff k 2) ∧
-      genus (iZ ≫ projToSpecCoeff k 2) = 0 ∧
-      Nonempty (structureSheafCohomology (iZ ≫ projToSpecCoeff k 2) 0 ≃ₗ[k] k) ∧
-      ¬ IsCurve K (iW ≫ projToSpecCoeff K 2) ∧
-      ¬ GeometricallyIntegral (iZ ≫ projToSpecCoeff k 2) :=
+    AlgebraicGeometry.IsCurve k (iZ ≫ projToSpecCoeff k 2) ∧
+      AlgebraicGeometry.genus (iZ ≫ projToSpecCoeff k 2) = 0 ∧
+      Nonempty (AlgebraicGeometry.structureSheafCohomology (iZ ≫ projToSpecCoeff k 2) 0 ≃ₗ[k] k) ∧
+      ¬ AlgebraicGeometry.IsCurve K (iW ≫ projToSpecCoeff K 2) ∧
+      ¬ AlgebraicGeometry.GeometricallyIntegral (iZ ≫ projToSpecCoeff k 2) :=
   ⟨isCurve_conic hk iZ hdim hI, genus_conic_eq_zero iZ hno hdim hI,
     ⟨conicGlobalSectionsEquiv iZ hno hdim hI⟩, not_isCurve_conic i hi iW hdimW hIW,
     not_geometricallyIntegral_conic hk K i hi iZ hI⟩

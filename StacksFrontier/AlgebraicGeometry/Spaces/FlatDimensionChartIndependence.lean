@@ -43,15 +43,17 @@ not depend on the surjective chart chosen.
 * [Stacks Project, Tag 0CWS](https://stacks.math.columbia.edu/tag/0CWS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The fibre product of two étale charts -/
 
@@ -81,13 +83,13 @@ theorem isPullback_chartPair (U V : SmallEtale B S hS F) :
 /-- The fibre product `U ×_F V` as an étale chart of `F`, through `V`. -/
 def chartPair (U V : SmallEtale B S hS F) : SmallEtale B S hS F :=
   ⟨CostructuredArrow.mk (yoneda.map (chartPairSndHom U V) ≫ V.obj.hom), by
-    have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
       inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
-    have hcomp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hcomp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition _
-    have hsnd : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hsnd : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (chartPairSndHom U V)) :=
       (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
         (isPullback_chartPair U V) U.property
@@ -174,8 +176,8 @@ charts to its restriction to the smaller chart. This is
 `AlgebraicGeometry.Space.restrictToChartBaseChangeIso` along the identity of the space, followed
 by the unit law of Stacks 03LU. -/
 def restrictToChartMapIso (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B S hS X.obj X.property)
-    (hG : G.IsQuasicoherentOnSite) {U W : SmallEtale B S hS X.obj} (k : W ⟶ U) :
-    (Scheme.Modules.pullback (chartSchemeMap k)).obj (restrictToChart B S hS X.property G U) ≅
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) {U W : SmallEtale B S hS X.obj} (k : W ⟶ U) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap k)).obj (restrictToChart B S hS X.property G U) ≅
       restrictToChart B S hS X.property G W :=
   restrictToChartBaseChangeIso B S hS (𝟙 X) G hG U W k.hom.left
       (by simp) ≪≫
@@ -216,10 +218,10 @@ theorem stageSituation_isFlat_iff_of_chartMap {T : SchemesOver D.Y}
       (D.stageSituation B S hS n T U).IsFlatInDimensionsGEAfterBaseChange T' := by
   let h : (D.stageSituation B S hS n T W).X ⟶ (D.stageSituation B S hS n T U).X :=
     chartSchemeMap k
-  have : Etale h := etale_chartSchemeMap k
+  have : AlgebraicGeometry.Etale h := etale_chartSchemeMap k
   let f' : (D.stageSituation B S hS n T W).X ⟶ (D.stageSituation B S hS n T U).S :=
     (D.stageSituation B S hS n T W).f
-  have : LocallyOfFiniteType f' := (D.stageSituation B S hS n T W).locallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := (D.stageSituation B S hS n T W).locallyOfFiniteType
   have := (D.stageSituation B S hS n T W).isQuasicoherent
   have := (D.stageSituation B S hS n T W).isFiniteType
   exact (D.stageSituation B S hS n T U).isFlat_iff_of_surjective_etale h hk (f' := f')
@@ -248,3 +250,4 @@ end FlatDimensionSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

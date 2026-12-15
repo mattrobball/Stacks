@@ -75,13 +75,15 @@ nonvanishing *locus*.
 * [Stacks Project, Tag 02OQ](https://stacks.math.columbia.edu/tag/02OQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
+open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum
 
 universe u w
 
@@ -162,6 +164,7 @@ end AlgebraicGeometry.ProjectiveSpectrum.Proj
 /-! ### The sections of `𝒪(1)` on the projective bundle over an affine base -/
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 universe u
 
@@ -174,7 +177,7 @@ theorem vanishingSet_toTwistSections (m : M) :
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading A M) ((1 : ℕ) : ℤ))
           (toTwistSections A M m))ᶜ =
       {x : AlgebraicGeometry.Proj (grading A M) |
-        ι A M m ∈ x.asHomogeneousIdeal.toIdeal} :=
+        SymmetricAlgebra.ι A M m ∈ x.asHomogeneousIdeal.toIdeal} :=
   AlgebraicGeometry.ProjectiveSpectrum.Proj.vanishingSet_degreeSection_one
     (grading A M) (adjoin_grading_one_eq_top A M) (toGradingOne A M m)
 
@@ -186,7 +189,7 @@ theorem iInter_vanishingSet_toTwistSections {ι' : Type*} (v : ι' → M) :
     (⋂ i, (Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj (grading A M))
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (grading A M) ((1 : ℕ) : ℤ))
           (toTwistSections A M (v i)))ᶜ) =
-      (⋃ i, (AlgebraicGeometry.Proj.basicOpen (grading A M) (ι A M (v i)) :
+      (⋃ i, (AlgebraicGeometry.Proj.basicOpen (grading A M) (SymmetricAlgebra.ι A M (v i)) :
         Set (AlgebraicGeometry.Proj (grading A M))))ᶜ :=
   AlgebraicGeometry.ProjectiveSpectrum.Proj.iInter_vanishingSet_degreeSection_one
     (grading A M) (adjoin_grading_one_eq_top A M) (fun i => toGradingOne A M (v i))
@@ -194,3 +197,4 @@ theorem iInter_vanishingSet_toTwistSections {ι' : Type*} (v : ι' → M) :
 end SymmetricAlgebra
 
 end
+end Stacks

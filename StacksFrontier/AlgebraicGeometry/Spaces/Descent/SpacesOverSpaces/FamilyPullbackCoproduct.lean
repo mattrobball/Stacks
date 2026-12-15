@@ -51,15 +51,17 @@ base change of a summand of the target.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v v' w
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {ι : Type v} [Small.{u} ι] [B.AdmitsCoproductIndex ι]
 variable {ι' : Type v'} [Small.{u} ι'] [B.AdmitsCoproductIndex ι']
 variable {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -340,7 +342,7 @@ private lemma gluingPullback_snd {D : DescentData f hT hX}
       pairSourceMap f f' hT hX hT' hX' α g gᵢ comm Q i j ≫
         (Over.prodLeftIsoPullback ((Over.map (f (α i))).obj (D.obj (α i)))
           (Over.mk (f (α j)))).inv := by
-    refine Over.prod_left_ext _ _ ?_ ?_
+    refine CategoryTheory.Over.prod_left_ext _ _ ?_ ?_
     · simp only [Category.assoc, Q.gluingSource_fst, Over.prodLeftIsoPullback_inv_fst,
         Over.prodLeftIsoPullback_inv_fst_assoc, Over.mk_hom, Over.map_obj_hom,
         pairSourceMap_fst]
@@ -433,7 +435,7 @@ include comm in
 /-- The morphism of the bases of the two squares of coproducts, as a map of spaces over the
 target of the first family. -/
 private abbrev coproductBase :=
-  overStructureBase (Ycop.desc (spaceSheaf T hT) f) (Y'cop.desc (spaceSheaf T' hT') f') g
+  CategoryTheory.overStructureBase (Ycop.desc (spaceSheaf T hT) f) (Y'cop.desc (spaceSheaf T' hT') f') g
     (coproductMap hX hX' α gᵢ Ycop Y'cop)
     (coproductMap_comm f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
 
@@ -442,7 +444,7 @@ include comm in
 spaces over the target of the first family. -/
 private abbrev coproductProjection {D : DescentData f hT hX}
     (Q : PulledBackDatum f f' hT hX hT' hX' α gᵢ D) :=
-  overStructureProjection (Ycop.desc (spaceSheaf T hT) f)
+  CategoryTheory.overStructureProjection (Ycop.desc (spaceSheaf T hT) f)
     (Y'cop.desc (spaceSheaf T' hT') f') g (coproductMap hX hX' α gᵢ Ycop Y'cop)
     (coproductMap_comm f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
     ((E.equivalence.functor.obj D).obj PUnit.unit)
@@ -454,7 +456,7 @@ include comm in
 /-- The pullback square of coproducts, as a base-change square for the structure morphisms. -/
 private abbrev coproductSquare {D : DescentData f hT hX}
     (Q : PulledBackDatum f f' hT hX hT' hX' α gᵢ D) (_ : PUnit.{w + 1}) :=
-  overBaseChangeSquare (Ycop.desc (spaceSheaf T hT) f)
+  CategoryTheory.overBaseChangeSquare (Ycop.desc (spaceSheaf T hT) f)
     (Y'cop.desc (spaceSheaf T' hT') f') g (coproductMap hX hX' α gᵢ Ycop Y'cop)
     (coproductMap_comm f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
     ((E.equivalence.functor.obj D).obj PUnit.unit)
@@ -553,14 +555,14 @@ private lemma prodLift_coproductSourceMap {D : DescentData f hT hX}
         ((Over.map (Ycop.desc (spaceSheaf T hT) f)).obj
           ((E.equivalence.functor.obj D).obj PUnit.unit))
         (Over.mk (Ycop.desc (spaceSheaf T hT) f))).inv := by
-  refine Over.prod_left_ext _ _ ?_ ?_
+  refine CategoryTheory.Over.prod_left_ext _ _ ?_ ?_
   · rw [Category.assoc, ← Over.comp_left, prod.lift_fst, Over.comp_left, Over.map_map_left,
-      overStructureProjection_left, Over.prodLeftIsoPullback_inv_fst_assoc, Category.assoc,
+      CategoryTheory.overStructureProjection_left, Over.prodLeftIsoPullback_inv_fst_assoc, Category.assoc,
       Over.prodLeftIsoPullback_inv_fst]
     simp only [Over.mk_hom, Over.map_obj_hom]
     rw [coproductSourceMap_fst]
   · rw [Category.assoc, ← Over.comp_left, prod.lift_snd, Over.comp_left, Over.map_map_left,
-      overStructureBase_left, Over.prodLeftIsoPullback_inv_snd_assoc, Category.assoc,
+      CategoryTheory.overStructureBase_left, Over.prodLeftIsoPullback_inv_snd_assoc, Category.assoc,
       Over.prodLeftIsoPullback_inv_snd]
     simp only [Over.mk_hom, Over.map_obj_hom]
     rw [coproductSourceMap_snd]
@@ -610,7 +612,7 @@ private lemma coproduct_move {D : DescentData f hT hX}
           coproductProjection f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop E E' Q)
         ((Over.map g).map y ≫
           coproductBase f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop) := by
-  refine FamilyTransport.move_baseChange (i := PUnit.unit) (j := PUnit.unit)
+  refine CategoryTheory.FamilyTransport.move_baseChange (i := PUnit.unit) (j := PUnit.unit)
     (q := fun _ ↦ coproductProjection f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop E E' Q)
     (r := fun _ ↦ coproductBase f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
     (E.equivalence.functor.obj D).transport
@@ -626,7 +628,7 @@ private lemma coproduct_move {D : DescentData f hT hX}
       DescentData.gluing_hom_fst, Functor.map_comp, Category.assoc]
   · simp only [Category.assoc, prod.lift_snd]
     apply Over.OverMorphism.ext
-    simp only [Over.comp_left, Over.map_map_left, overStructureProjection_left]
+    simp only [Over.comp_left, Over.map_map_left, CategoryTheory.overStructureProjection_left]
     refine (cancel_epi (Over.prodLeftIsoPullback
       ((Over.map (Y'cop.desc (spaceSheaf T' hT') f')).obj
         ((E'.equivalence.functor.obj Q.datum).obj PUnit.unit))
@@ -720,7 +722,7 @@ private lemma coproductProjection_naturality {D D₂ : DescentData f hT hX}
         (Over.map (Ycop.desc (spaceSheaf T hT) f)).map
           ((E.equivalence.functor.map φ).hom PUnit.unit) := by
   apply Over.OverMorphism.ext
-  simp only [Over.comp_left, Over.map_map_left, overStructureProjection_left]
+  simp only [Over.comp_left, Over.map_map_left, CategoryTheory.overStructureProjection_left]
   exact coproductComponent_naturality f f' hT hX hT' hX' α gᵢ Ycop Y'cop E E' Q Q₂ φ ψ hψ
 
 include comm in
@@ -743,7 +745,7 @@ include comm in
 /-- The projection of the Tag 0ADL pullback onto the coproduct datum, as a map of spaces over
 the target of the first family. -/
 private abbrev coproductPullbackProjection (D : DescentData f hT hX) :=
-  overStructureProjection (Ycop.desc (spaceSheaf T hT) f)
+  CategoryTheory.overStructureProjection (Ycop.desc (spaceSheaf T hT) f)
     (Y'cop.desc (spaceSheaf T' hT') f') g (coproductMap hX hX' α gᵢ Ycop Y'cop)
     (coproductMap_comm f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
     ((E.equivalence.functor.obj D).obj PUnit.unit)
@@ -753,14 +755,14 @@ private abbrev coproductPullbackProjection (D : DescentData f hT hX) :=
         E D).hom.left ≫
       pullback.fst ((E.equivalence.functor.obj D).obj PUnit.unit).hom
         (coproductMap hX hX' α gᵢ Ycop Y'cop))
-    (isPullback_of_overPullbackIso (coproductMap hX hX' α gᵢ Ycop Y'cop)
+    (CategoryTheory.isPullback_of_overPullbackIso (coproductMap hX hX' α gᵢ Ycop Y'cop)
       ((E.equivalence.functor.obj D).obj PUnit.unit) _
       (coproductPullbackIso.{u, v, v', w} f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop E D))
 
 include comm in
 /-- The chosen pullback square of coproducts, as a base-change square. -/
 private abbrev coproductPullbackSquare (D : DescentData f hT hX) (_ : PUnit.{w + 1}) :=
-  overBaseChangeSquare (Ycop.desc (spaceSheaf T hT) f)
+  CategoryTheory.overBaseChangeSquare (Ycop.desc (spaceSheaf T hT) f)
     (Y'cop.desc (spaceSheaf T' hT') f') g (coproductMap hX hX' α gᵢ Ycop Y'cop)
     (coproductMap_comm f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
     ((E.equivalence.functor.obj D).obj PUnit.unit)
@@ -770,7 +772,7 @@ private abbrev coproductPullbackSquare (D : DescentData f hT hX) (_ : PUnit.{w +
         E D).hom.left ≫
       pullback.fst ((E.equivalence.functor.obj D).obj PUnit.unit).hom
         (coproductMap hX hX' α gᵢ Ycop Y'cop))
-    (isPullback_of_overPullbackIso (coproductMap hX hX' α gᵢ Ycop Y'cop)
+    (CategoryTheory.isPullback_of_overPullbackIso (coproductMap hX hX' α gᵢ Ycop Y'cop)
       ((E.equivalence.functor.obj D).obj PUnit.unit) _
       (coproductPullbackIso.{u, v, v', w} f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop E D))
 
@@ -802,7 +804,7 @@ private lemma coproductPullback_move (D : DescentData f hT hX) {Z : Over T'}
   have er : r = coproductBase f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop :=
     Over.OverMorphism.ext hr
   subst q r
-  refine FamilyTransport.move_baseChange (i := PUnit.unit) (j := PUnit.unit)
+  refine CategoryTheory.FamilyTransport.move_baseChange (i := PUnit.unit) (j := PUnit.unit)
     (q := fun _ ↦ coproductPullbackProjection.{u, v, v', w} f f' hT hX hT' hX' α g gᵢ comm
       Ycop Y'cop E D)
     (r := fun _ ↦ coproductBase f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
@@ -853,8 +855,8 @@ private def comparisonHom {D : DescentData f hT hX}
       (structureMap (Y'cop.desc (spaceSheaf T' hT') f')
         ((E'.equivalence.functor.obj Q.datum).obj PUnit.unit))
       (coproductProjection f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop E E' Q))
-    (BaseChangeSquare.compare_p _ _ _ _)
-    (fun v y ↦ BaseChangeSquare.compare_move
+    (CategoryTheory.BaseChangeSquare.compare_p _ _ _ _)
+    (fun v y ↦ CategoryTheory.BaseChangeSquare.compare_move
       (R := fun _ ↦ coproductBase f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
       (R₀ := fun _ ↦ coproductBase f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
       (Q := fun _ ↦ coproductPullbackProjection.{u, v, v', w} f f' hT hX hT' hX' α g gᵢ comm
@@ -886,8 +888,8 @@ private def comparisonInv {D : DescentData f hT hX}
           Y'cop).val.obj (E.equivalence.functor.obj D)).obj PUnit.unit))
       (coproductPullbackProjection.{u, v, v', w} f f' hT hX hT' hX' α g gᵢ comm Ycop
         Y'cop E D))
-    (BaseChangeSquare.compare_p _ _ _ _)
-    (fun v y ↦ BaseChangeSquare.compare_move
+    (CategoryTheory.BaseChangeSquare.compare_p _ _ _ _)
+    (fun v y ↦ CategoryTheory.BaseChangeSquare.compare_move
       (R := fun _ ↦ coproductBase f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
       (R₀ := fun _ ↦ coproductBase f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop)
       (Q := fun _ ↦ coproductProjection f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop E E' Q)
@@ -913,7 +915,7 @@ private lemma comparisonHom_comp {D : DescentData f hT hX}
   cases i
   apply Over.OverMorphism.ext
   have he := congrArg (fun k ↦ k.left)
-    (BaseChangeSquare.compare_comp (i := PUnit.unit)
+    (CategoryTheory.BaseChangeSquare.compare_comp (i := PUnit.unit)
       (t := (E.equivalence.functor.obj D).transport)
       (L := coproductPullbackSquare.{u, v, v', w} f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop
         E D PUnit.unit)
@@ -933,7 +935,7 @@ private lemma comparisonInv_comp {D : DescentData f hT hX}
   cases i
   apply Over.OverMorphism.ext
   have he := congrArg (fun k ↦ k.left)
-    (BaseChangeSquare.compare_comp (i := PUnit.unit)
+    (CategoryTheory.BaseChangeSquare.compare_comp (i := PUnit.unit)
       (t := (E.equivalence.functor.obj D).transport)
       (L := coproductSquare f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop E E' Q PUnit.unit)
       (L₀ := coproductPullbackSquare.{u, v, v', w} f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop
@@ -958,7 +960,7 @@ private lemma comparisonHom_naturality {D D₂ : DescentData f hT hX}
   cases i
   apply Over.OverMorphism.ext
   have he := congrArg (fun k ↦ k.left)
-    (BaseChangeSquare.compare_naturality (i := PUnit.unit)
+    (CategoryTheory.BaseChangeSquare.compare_naturality (i := PUnit.unit)
       (t := (E.equivalence.functor.obj D).transport)
       (u := (E.equivalence.functor.obj D₂).transport)
       (L := coproductPullbackSquare.{u, v, v', w} f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop
@@ -1039,7 +1041,7 @@ private lemma coproductComparisonIso_spec
   set Q := PulledBackDatum.ofIso f f' hT hX hT' hX' α gᵢ
     (pullbackDatum f f' hT hX hT' hX' α gᵢ D g comm) (P.functor.obj D)
     (eqToIso (P.obj_eq D))
-  have hcq := BaseChangeSquare.compare_q
+  have hcq := CategoryTheory.BaseChangeSquare.compare_q
     (coproductPullbackSquare.{u, v, v', w} f f' hT hX hT' hX' α g gᵢ comm Ycop Y'cop E D
       PUnit.unit)
     (E.equivalence.functor.obj D).transport
@@ -1056,7 +1058,7 @@ private lemma coproductComparisonIso_spec
           (coproductMap hX hX' α gᵢ Ycop Y'cop) =
       coproductComponent f f' hT hX hT' hX' α gᵢ Ycop Y'cop E E' Q := by
     have h := congrArg Over.Hom.left hcq
-    simp only [Over.comp_left, Over.map_map_left, overStructureProjection_left] at h
+    simp only [Over.comp_left, Over.map_map_left, CategoryTheory.overStructureProjection_left] at h
     exact h
   rw [hL]
   refine (ι_coproductComponent f f' hT hX hT' hX' α gᵢ Ycop Y'cop E E' Q i).trans ?_
@@ -1114,3 +1116,4 @@ public def pullbackFunctorCoproductComparison :
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

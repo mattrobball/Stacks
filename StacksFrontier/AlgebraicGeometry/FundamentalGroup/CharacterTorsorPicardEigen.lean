@@ -26,7 +26,8 @@ an eigenvector of the Frobenius `Stacks.Picard.frobeniusPicardHom` with eigenval
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
   Stacks.Cohomology.Torsors Stacks.EtaleCohomology Stacks.Kummer
 
 universe u
@@ -59,9 +60,9 @@ theorem galoisTwist_appTop_baseRingMap (c : AlgebraicClosure K₀) :
     Stacks.Picard.galoisTwist_comp_snd K₀ (AlgebraicClosure K₀) (Over.mk r) _
   rw [← map_pow]
   change ((Scheme.ΓSpecIso (.of (AlgebraicClosure K₀))).inv ≫ fS.appTop ≫
-      Scheme.Hom.appTop (𝟙 (pullback r (spectrumMap K₀ (AlgebraicClosure K₀)))) ≫ σ.appTop).hom c =
+      Scheme.Hom.appTop (𝟙 (Limits.pullback r (spectrumMap K₀ (AlgebraicClosure K₀)))) ≫ σ.appTop).hom c =
     ((Scheme.ΓSpecIso (.of (AlgebraicClosure K₀))).inv ≫ fS.appTop ≫
-      Scheme.Hom.appTop (𝟙 (pullback r (spectrumMap K₀ (AlgebraicClosure K₀))))).hom
+      Scheme.Hom.appTop (𝟙 (Limits.pullback r (spectrumMap K₀ (AlgebraicClosure K₀))))).hom
         (c ^ Fintype.card K₀)
   simp only [Scheme.Hom.id_appTop, Category.id_comp, Category.comp_id]
   rw [← Scheme.Hom.comp_appTop, hsnd, Scheme.Hom.comp_appTop, specMapAlgAut,
@@ -71,7 +72,7 @@ theorem galoisTwist_appTop_baseRingMap (c : AlgebraicClosure K₀) :
 
 variable (D : CharacterTorsorData x χ hadd Y eY) [ConnectedSpace Y.left]
   [DecidableEq (AlgebraicClosure K₀)] {ζ : AlgebraicClosure K₀} (hζ : IsPrimitiveRoot ζ n)
-  [HasExt.{u + 1} (Sheaf (pullback r (spectrumMap K₀ (AlgebraicClosure K₀))).smallEtaleTopology
+  [HasExt.{u + 1} (Sheaf (Limits.pullback r (spectrumMap K₀ (AlgebraicClosure K₀))).smallEtaleTopology
     AddCommGrpCat.{u + 1})]
 
 /-- **The Picard class of the torsor of a character is a `q`-eigenvector of Frobenius.** Let
@@ -103,3 +104,4 @@ theorem frobeniusPicardHom_h1RootsOfUnityToPicard_baseTorsor
 end CharacterTorsorData
 
 end AlgebraicGeometry
+end Stacks

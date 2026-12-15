@@ -39,7 +39,8 @@ proof of [stacks 0E2A].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
@@ -220,3 +221,4 @@ theorem quasiIso_baseChangeResolution [QuasiIso p]
 end Resolution
 
 end Dualizing
+end Stacks

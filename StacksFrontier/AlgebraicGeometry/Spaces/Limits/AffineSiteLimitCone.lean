@@ -43,21 +43,23 @@ rather than cofiltered, which is all that is used; a cofiltered index category i
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A connected cone of the big fppf category is a limit as soon as its cone of underlying
 schemes is.** The underlying-scheme functor is the forgetful functor of the slice followed by the
 fully faithful inclusion of the site's underlying category into schemes; the forgetful functor
 creates connected limits and a fully faithful functor reflects all limits. -/
-def BigFppfOver.isLimit_of_isLimit_toScheme {I : Type v} [Category.{w} I] [IsConnected I]
+def BigFppfOver.isLimit_of_isLimit_toScheme {I : Type v} [Category.{w} I] [CategoryTheory.IsConnected I]
     {D : I ⥤ BigFppfOver B S hS} {c : Cone D}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) : IsLimit c :=
   isLimitOfReflects (BigFppfOver.toScheme B S hS) hc
@@ -69,7 +71,7 @@ def BigAffineFppf.isLimit_inclusion_mapCone {I : Type v} [Category.{w} I] [IsCof
     {D : I ⥤ BigAffineFppf B S hS} {c : Cone D}
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c)) :
     IsLimit ((BigAffineFppf.inclusion B S hS).mapCone c) :=
-  haveI : IsConnected I := IsCofiltered.isConnected I
+  haveI : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   BigFppfOver.isLimit_of_isLimit_toScheme B S hS hc
 
 /-- **The Yoneda image of a cofiltered cone of affine objects of the big fppf site is a limit of
@@ -105,10 +107,11 @@ noncomputable def isLimit_forget_pullback_overPost {C : Type uC} [Category.{vC} 
     (i : I) {U : C} (q : U ⟶ E.obj i) :
     IsLimit ((CategoryTheory.Over.forget U).mapCone
       ((CategoryTheory.Over.pullback q).mapCone (c.overPost i))) :=
-  haveI : IsConnected (CategoryTheory.Over i) := IsCofiltered.isConnected _
+  haveI : CategoryTheory.IsConnected (CategoryTheory.Over i) := IsCofiltered.isConnected _
   isLimitOfPreserves (CategoryTheory.Over.forget U)
     (isLimitOfPreserves (CategoryTheory.Over.pullback q) (hc.overPost i))
 
 end CategoryTheory.Limits
 
 end
+end Stacks

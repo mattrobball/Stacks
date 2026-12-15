@@ -93,14 +93,16 @@ is merely objectwise free. The passage between the two is the source's step
 * [Stacks Project, Tag 0646](https://stacks.math.columbia.edu/tag/0646)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 open Stacks.CategoryHomology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -551,3 +553,4 @@ end Differentials
 end CommAlgCat
 
 end
+end Stacks

@@ -99,13 +99,15 @@ are written as term proofs, `add_sub_cancel_right` and its symmetric form.
 * [Stacks Project, Tag 0FSH](https://stacks.math.columbia.edu/tag/0FSH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### Transport of local sections along an equality of degrees -/
 
@@ -123,7 +125,7 @@ theorem castHom_castHom_symm (X : ℤ → SheafOfModules.{m} R) {i j : ℤ} (h :
 transported into a propositionally equal source degree. -/
 theorem homSections_d_castHom (N : CochainComplex (SheafOfModules.{m} R) ℤ) {p p' : ℤ}
     (h : p = p') (q : ℤ) (U : Cᵒᵖ) (z : (N.X p).val.obj U) :
-    homSections (N.d p' q) U (castHom N.X h U z) = homSections (N.d p q) U z := by
+    Root.SheafOfModules.homSections (N.d p' q) U (castHom N.X h U z) = Root.SheafOfModules.homSections (N.d p q) U z := by
   subst h
   rfl
 
@@ -131,7 +133,7 @@ theorem homSections_d_castHom (N : CochainComplex (SheafOfModules.{m} R) ℤ) {p
 morphism. -/
 private theorem homSections_homSections_of_comp_eq {X Y Z : SheafOfModules.{m} R}
     {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} (e : f ≫ g = h) (V : Cᵒᵖ) (z : X.val.obj V) :
-    homSections g V (homSections f V z) = homSections h V z :=
+    Root.SheafOfModules.homSections g V (Root.SheafOfModules.homSections f V z) = Root.SheafOfModules.homSections h V z :=
   (homSections_comp f g V z).symm.trans (homSections_congr e V z)
 
 end Transport
@@ -149,10 +151,10 @@ sections over an object of the site is left exact, so it carries the fibre produ
 fibre product square of modules, whose elements are the compatible pairs. -/
 theorem exists_pullback_section {X Y Z : SheafOfModules.{m} R}
     (f : X ⟶ Z) (g : Y ⟶ Z) (V : Cᵒᵖ) (x : X.val.obj V) (y : Y.val.obj V)
-    (h : homSections f V x = homSections g V y) :
+    (h : Root.SheafOfModules.homSections f V x = Root.SheafOfModules.homSections g V y) :
     ∃ w : (Limits.pullback f g).val.obj V,
-      homSections (Limits.pullback.fst f g) V w = x ∧
-        homSections (Limits.pullback.snd f g) V w = y := by
+      Root.SheafOfModules.homSections (Limits.pullback.fst f g) V w = x ∧
+        Root.SheafOfModules.homSections (Limits.pullback.snd f g) V w = y := by
   let E := SheafOfModules.forget.{m} R ⋙ PresheafOfModules.evaluation R.obj V
   have hpl : PreservesLimit (cospan f g) E :=
     PreservesFiniteLimits.preservesFiniteLimits _ |>.preservesLimit
@@ -183,7 +185,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type m)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-! ### The free module on the boundary pairs inside the next stage -/
 
@@ -215,13 +217,13 @@ theorem towerStepFreeInclusion_towerStepMap {M P : DifferentialGradedModule.{t, 
 pair**, on the local section named by the generator that pair carries. -/
 theorem homSections_towerStepMap_generator {M P : DifferentialGradedModule.{t, m, m} A}
     (τ : P ⟶ M) (n : ℤ) (V : Cᵒᵖ) (y : (boundaryPairObj τ.toHomologicalComplex (n + 1)).val.obj V) :
-    homSections ((towerStepMap τ).toHomologicalComplex.f n) V
-        (homSections (towerStepFreeInclusion τ n) V
+    Root.SheafOfModules.homSections ((towerStepMap τ).toHomologicalComplex.f n) V
+        (Root.SheafOfModules.homSections (towerStepFreeInclusion τ n) V
           (freeGeneratorSection A.toGradedAlgebra (boundaryPairs τ.toHomologicalComplex) (n + 1) V
             (boundaryPairSection τ.toHomologicalComplex (n + 1) V y)
             (boundaryPairSection_hasDegree τ.toHomologicalComplex (n + 1) V y)))
       = castHom M.complex.X (add_sub_cancel_right n 1) V
-          (homSections (boundaryPairPrimitive τ.toHomologicalComplex (n + 1)) V y) :=
+          (Root.SheafOfModules.homSections (boundaryPairPrimitive τ.toHomologicalComplex (n + 1)) V y) :=
   (homSections_homSections_of_comp_eq (towerStepFreeInclusion_towerStepMap τ n) V _).trans
     (stepHomotopy_generator τ n V y)
 
@@ -236,36 +238,36 @@ theorem exists_boundaryPair_primitive (M : DifferentialGradedModule.{t, m, m} A)
     (V : Cᵒᵖ) (x : (M.complex.X n).val.obj V) :
     ∃ y : (boundaryPairObj (freeOnClosedSectionsHom M).toHomologicalComplex (n + 1)).val.obj V,
       castHom M.complex.X (add_sub_cancel_right n 1) V
-          (homSections (boundaryPairPrimitive (freeOnClosedSectionsHom M).toHomologicalComplex
+          (Root.SheafOfModules.homSections (boundaryPairPrimitive (freeOnClosedSectionsHom M).toHomologicalComplex
             (n + 1)) V y) = x := by
-  have hdd : homSections (M.complex.d (n + 1) ((n + 1) + 1)) V
-      (homSections (M.complex.d n (n + 1)) V x) = 0 :=
+  have hdd : Root.SheafOfModules.homSections (M.complex.d (n + 1) ((n + 1) + 1)) V
+      (Root.SheafOfModules.homSections (M.complex.d n (n + 1)) V x) = 0 :=
     (homSections_congr (M.complex.d_comp_d n (n + 1) ((n + 1) + 1)) V x).trans
       (homSections_zero V x)
   obtain ⟨y₀, hdy₀, hy₀⟩ := exists_closed_preimage_freeOnClosedSectionsHom M (n + 1) V
-    (homSections (M.complex.d n (n + 1)) V x) hdd
+    (Root.SheafOfModules.homSections (M.complex.d n (n + 1)) V x) hdd
   obtain ⟨ξ, hξ⟩ := exists_cycles_section
     (freeDGModule (closedSections M.complex) A).complex (n + 1) V y₀ hdy₀
-  have hcond : homSections (HomologicalComplex.cyclesMap
+  have hcond : Root.SheafOfModules.homSections (HomologicalComplex.cyclesMap
         (freeOnClosedSectionsHom M).toHomologicalComplex (n + 1)) V ξ =
-      homSections (M.complex.toCycles ((n + 1) - 1) (n + 1)) V
+      Root.SheafOfModules.homSections (M.complex.toCycles ((n + 1) - 1) (n + 1)) V
         (castHom M.complex.X (add_sub_cancel_right n 1).symm V x) := by
     refine injective_iCycles_sections M.complex (n + 1) V ?_
-    calc homSections (M.complex.iCycles (n + 1)) V
-          (homSections (HomologicalComplex.cyclesMap
+    calc Root.SheafOfModules.homSections (M.complex.iCycles (n + 1)) V
+          (Root.SheafOfModules.homSections (HomologicalComplex.cyclesMap
             (freeOnClosedSectionsHom M).toHomologicalComplex (n + 1)) V ξ)
-        = homSections ((freeDGModule (closedSections M.complex) A).complex.iCycles (n + 1) ≫
+        = Root.SheafOfModules.homSections ((freeDGModule (closedSections M.complex) A).complex.iCycles (n + 1) ≫
             (freeOnClosedSectionsHom M).toHomologicalComplex.f (n + 1)) V ξ :=
           homSections_homSections_of_comp_eq (HomologicalComplex.cyclesMap_i _ (n + 1)) V ξ
-      _ = homSections ((freeOnClosedSectionsHom M).toHomologicalComplex.f (n + 1)) V y₀ :=
+      _ = Root.SheafOfModules.homSections ((freeOnClosedSectionsHom M).toHomologicalComplex.f (n + 1)) V y₀ :=
           congrArg (fun z =>
-            homSections ((freeOnClosedSectionsHom M).toHomologicalComplex.f (n + 1)) V z) hξ
-      _ = homSections (M.complex.d n (n + 1)) V x := hy₀
-      _ = homSections (M.complex.d ((n + 1) - 1) (n + 1)) V
+            Root.SheafOfModules.homSections ((freeOnClosedSectionsHom M).toHomologicalComplex.f (n + 1)) V z) hξ
+      _ = Root.SheafOfModules.homSections (M.complex.d n (n + 1)) V x := hy₀
+      _ = Root.SheafOfModules.homSections (M.complex.d ((n + 1) - 1) (n + 1)) V
             (castHom M.complex.X (add_sub_cancel_right n 1).symm V x) :=
           (homSections_d_castHom M.complex (add_sub_cancel_right n 1).symm (n + 1) V x).symm
-      _ = homSections (M.complex.iCycles (n + 1)) V
-            (homSections (M.complex.toCycles ((n + 1) - 1) (n + 1)) V
+      _ = Root.SheafOfModules.homSections (M.complex.iCycles (n + 1)) V
+            (Root.SheafOfModules.homSections (M.complex.toCycles ((n + 1) - 1) (n + 1)) V
               (castHom M.complex.X (add_sub_cancel_right n 1).symm V x)) :=
           (homSections_homSections_of_comp_eq (M.complex.toCycles_i ((n + 1) - 1) (n + 1)) V _).symm
   obtain ⟨w, -, hw⟩ := exists_pullback_section
@@ -298,13 +300,13 @@ of sheaves of modules are computed sectionwise, this says in particular that
 `Ker(d_P) ⟶ Ker(d_M)` is surjective. -/
 theorem exists_closed_preimage_towerStepMap (M : DifferentialGradedModule.{t, m, m} A) (n : ℤ)
     (V : Cᵒᵖ) (x : (M.complex.X n).val.obj V)
-    (hx : homSections (M.complex.d n (n + 1)) V x = 0) :
+    (hx : Root.SheafOfModules.homSections (M.complex.d n (n + 1)) V x = 0) :
     ∃ z : ((towerStep (freeOnClosedSectionsHom M)).complex.X n).val.obj V,
-      homSections ((towerStep (freeOnClosedSectionsHom M)).complex.d n (n + 1)) V z = 0 ∧
-        homSections ((towerStepMap (freeOnClosedSectionsHom M)).toHomologicalComplex.f n) V z
+      Root.SheafOfModules.homSections ((towerStep (freeOnClosedSectionsHom M)).complex.d n (n + 1)) V z = 0 ∧
+        Root.SheafOfModules.homSections ((towerStepMap (freeOnClosedSectionsHom M)).toHomologicalComplex.f n) V z
           = x := by
   obtain ⟨y₀, hdy₀, hy₀⟩ := exists_closed_preimage_freeOnClosedSectionsHom M n V x hx
-  refine ⟨homSections
+  refine ⟨Root.SheafOfModules.homSections
     ((towerStepInclusion (freeOnClosedSectionsHom M)).toHomologicalComplex.f n) V y₀, ?_, ?_⟩
   · exact (homSections_homSections_of_comp_eq
       ((towerStepInclusion (freeOnClosedSectionsHom M)).toHomologicalComplex.comm n (n + 1))
@@ -388,3 +390,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

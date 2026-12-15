@@ -98,15 +98,17 @@ proof in `StacksFrontier/AlgebraicGeometry/Stacks/GerbeFlatFinitePresentation.le
 * [Stacks Project, Tag 06MW](https://stacks.math.columbia.edu/tag/06MW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The identity 1-morphism of an algebraic stack over `S` is flat.** A smooth presentation of
 `𝒵` by an algebraic space `V`, surjective on objects, is a diagram of Stacks 06FM over `𝟙 𝒵`
@@ -182,19 +184,19 @@ theorem exists_factorization_of_hasUniquePointOver
     with hempty | hne
   · exact hempty.elim r
   obtain ⟨e⟩ := hne
-  have hcomp : (e.inv ⋙ CatFiberedInGroupoids.homFunctor Q.fst.hom) ⋙
+  have hcomp : (e.inv ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom) ⋙
       (schemeStack.{u, w} B S hS F.base).val.val.p =
         (schemeStack.{u, w} B S hS F.base).val.val.p :=
-    calc (e.inv ⋙ CatFiberedInGroupoids.homFunctor Q.fst.hom) ⋙
+    calc (e.inv ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom) ⋙
           (schemeStack.{u, w} B S hS F.base).val.val.p
-        = e.inv ⋙ (CatFiberedInGroupoids.homFunctor Q.fst.hom ⋙
+        = e.inv ⋙ (CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom ⋙
             (schemeStack.{u, w} B S hS F.base).val.val.p) := Functor.assoc _ _ _
       _ = e.inv ⋙ Q.pt.val.val.p :=
-          congrArg (e.inv ⋙ ·) (CatFiberedInGroupoids.homFunctor_comp_p Q.fst.hom)
+          congrArg (e.inv ⋙ ·) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Q.fst.hom)
       _ = (schemeStack.{u, w} B S hS F.base).val.val.p := e.inv_over
   have hbase : ∀ a : (schemeStack.{u, w} B S hS F.base).val.val.obj,
       (schemeStack.{u, w} B S hS F.base).val.val.p.obj
-        ((e.inv ⋙ CatFiberedInGroupoids.homFunctor Q.fst.hom).obj a) =
+        ((e.inv ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom).obj a) =
       (schemeStack.{u, w} B S hS F.base).val.val.p.obj a :=
     fun a => Functor.congr_obj hcomp a
   obtain ⟨g, ⟨cu⟩⟩ : ∃ g : schemeStack.{u, w} B S hS F.base ⟶ Q.pt,
@@ -244,3 +246,4 @@ theorem exists_factorization_of_isResidualGerbeAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

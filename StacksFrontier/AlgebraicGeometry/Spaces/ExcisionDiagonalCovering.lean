@@ -71,17 +71,19 @@ diagonal by `AlgebraicGeometry.Space.preimage_fst_comp_eq_range_diagonal`.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : V ⟶ W)
   (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
 
@@ -99,19 +101,19 @@ local instance (priority := high) hasPullback_presheaf_ExcisionDiagonalCovering
 
 /-- The point set of the relative diagonal of `f` inside the point space of its fibre
 square. -/
-noncomputable def diagPoints : Set (points B S hS (pullback f f)) :=
+noncomputable def diagPoints : Set (points B S hS (Limits.pullback f f)) :=
   Set.range (pointsMap B S hS V (pullback.diagonal f))
 
 /-- The diagonal part of the fibre square of `f`, as an open subspace. -/
-noncomputable def diagOpen : Subfunctor (pullback f f) :=
-  openSubspaceOfPoints B S hS (pullback f f) (diagPoints B S hS f)
+noncomputable def diagOpen : Subfunctor (Limits.pullback f f) :=
+  openSubspaceOfPoints B S hS (Limits.pullback f f) (diagPoints B S hS f)
 
 /-- The complement of the diagonal in the fibre square of `f`, as an open subspace. -/
-noncomputable def offDiagOpen : Subfunctor (pullback f f) :=
-  openSubspaceOfPoints B S hS (pullback f f) (diagPoints B S hS f)ᶜ
+noncomputable def offDiagOpen : Subfunctor (Limits.pullback f f) :=
+  openSubspaceOfPoints B S hS (Limits.pullback f f) (diagPoints B S hS f)ᶜ
 
 /-- The two pieces of the fibre square as a family indexed by `Bool`. -/
-noncomputable def diagPair (b : Bool) : Subfunctor (pullback f f) :=
+noncomputable def diagPair (b : Bool) : Subfunctor (Limits.pullback f f) :=
   cond b (offDiagOpen B S hS f) (diagOpen B S hS f)
 
 /-- The piece of `diagPair` at `false` is the diagonal part. -/
@@ -124,7 +126,7 @@ variable (hf : IsEtale B S hS f) (hsep : IsSeparated B S hS f)
 
 include hV hW in
 /-- The fibre square of `f` is an algebraic space. -/
-theorem isAlgebraicSpace_pullback_self : IsAlgebraicSpace B S hS (pullback f f) :=
+theorem isAlgebraicSpace_pullback_self : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
   isAlgebraicSpace_pullback B S hS f f hV hV hW
 
 include hV hW hf hsep in
@@ -179,7 +181,7 @@ theorem offDiagOpen_eq_openComplement :
 
 /-! ### The induced covering of a space over the fibre square -/
 
-variable {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (κ : Q ⟶ pullback f f)
+variable {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (κ : Q ⟶ Limits.pullback f f)
   (hQ : IsAlgebraicSpace B S hS Q)
 
 include hV hW hQ in
@@ -265,7 +267,7 @@ theorem range_offDiagPreimage_le_openComplement :
     exact z.property
   refine hz A' a ?_
   refine hdiag A' ?_
-  change (pullback.fst f f ≫ f).app A' ((pullback f f).map a
+  change (pullback.fst f f ≫ f).app A' ((Limits.pullback f f).map a
     (κ.app A (((offDiagOpen B S hS f).preimage κ).ι.app A z))) ∈ T.obj A'
   rw [NatTrans.naturality_apply]
   exact ha
@@ -273,3 +275,4 @@ theorem range_offDiagPreimage_le_openComplement :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

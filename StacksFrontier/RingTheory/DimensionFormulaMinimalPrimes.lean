@@ -50,6 +50,7 @@ consumers can use directly, since the data they have is a uniform bound.
 * [Stacks Project, Tag 00P0](https://stacks.math.columbia.edu/tag/00P0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -316,3 +317,4 @@ theorem height_add_trdeg_residue_le_of_forall_minimalPrimes [IsNoetherianRing R]
     _ ≤ (Ideal.under R q).height + E := add_le_add hheight htrdeg
 
 end
+end Stacks

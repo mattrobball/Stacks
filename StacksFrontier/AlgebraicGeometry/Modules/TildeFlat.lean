@@ -40,7 +40,8 @@ invariance of flatness under a localization of the base ring.
 
 public section
 
-open AlgebraicGeometry CategoryTheory TopCat TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopCat TopologicalSpace
 
 universe u
 
@@ -107,3 +108,4 @@ theorem isFlat_tilde_iff_flat {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
         (x : PrimeSpectrum (↑R)).isPrime)⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -70,18 +70,20 @@ form, and it is obtained from step 3, not from the universal property directly.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w w' u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] [HasDerivedCategory.{w'} A]
   (K : CochainComplex A ℤ) [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
-  (h : (homToDerivedCategory A K).IsRightDerivable
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+  (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
 
 /-- **The comparison `β` of the instantiation.** Tag 09LK's canonical comparison
 `Hom(K, -) ⟶ Qh ⋙ R Hom(K, -)` of `CochainComplex.derivedHomFunctorUnit`, read in `D(Ab)` by
@@ -136,3 +138,4 @@ def derivedHomForgetFunctorIso :
 end CochainComplex
 
 end
+end Stacks

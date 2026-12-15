@@ -40,24 +40,26 @@ explicitly.
 * [Stacks Project, Tag 07R1](https://stacks.math.columbia.edu/tag/07R1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The cotangent space at a nonsingular closed point of a variety has dimension the dimension
 of the variety.** The local ring at the point is regular, so its cotangent space has dimension
 its Krull dimension, and at a closed point of an irreducible scheme locally of finite type over a
 field that Krull dimension is the dimension of the scheme. -/
 public theorem finrank_cotangentSpace_eq_topologicalKrullDim (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k f] (x : X)
     (hx : IsClosed ({x} : Set X)) (hreg : x ∈ regularLocus X) :
     (Module.finrank (ResidueField (X.presheaf.stalk x))
         (CotangentSpace (X.presheaf.stalk x)) : WithBot ℕ∞) = topologicalKrullDim X := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNoetherianRing (X.presheaf.stalk x) := inferInstance
   have hrank := (IsRegularLocalRing.iff_finrank_cotangentSpace
     (ToType (X.presheaf.stalk x))).mp hreg
@@ -70,8 +72,8 @@ points.** At a closed point of a scheme locally of finite type over a field the 
 of the local ring is the dimension at that point, and for an irreducible scheme that is the
 dimension of the whole scheme. -/
 public theorem ringKrullDim_stalk_eq_of_topologicalKrullDim_eq (k : Type u) [Field k]
-    {X Y : Scheme.{u}} (fX : X ⟶ Spec (.of k)) (fY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType fX] [LocallyOfFiniteType fY]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of k)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType fX] [AlgebraicGeometry.LocallyOfFiniteType fY]
     [IrreducibleSpace X] [IrreducibleSpace Y] (x : X) (y : Y)
     (hx : IsClosed ({x} : Set X)) (hy : IsClosed ({y} : Set Y))
     (hdim : topologicalKrullDim X = topologicalKrullDim Y) :
@@ -84,3 +86,4 @@ public theorem ringKrullDim_stalk_eq_of_topologicalKrullDim_eq (k : Type u) [Fie
 end AlgebraicGeometry
 
 end
+end Stacks

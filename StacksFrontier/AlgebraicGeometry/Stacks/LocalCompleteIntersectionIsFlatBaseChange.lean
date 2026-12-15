@@ -40,15 +40,17 @@ There are no new definitions.
 * [Stacks Project, Tag 0CJ5](https://stacks.math.columbia.edu/tag/0CJ5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CJ5.** A flat base change of a local complete intersection 1-morphism of algebraic
 stacks over `S` is a local complete intersection 1-morphism: if `Q` is a 2-fibre product of the
@@ -68,8 +70,8 @@ algebraic stacks, along any 2-fibre product of the cospan"]
 theorem isLocalCompleteIntersection_baseChange_of_isFlat
     {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) (hg : IsFlat B S hS g)
-    (Q : Bicategory.TwoCommSq g f)
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hf : IsLocalCompleteIntersection B S hS f) :
     IsLocalCompleteIntersection B S hS Q.fst :=
   isLocalCompleteIntersection_baseChange B S hS
@@ -78,3 +80,4 @@ theorem isLocalCompleteIntersection_baseChange_of_isFlat
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

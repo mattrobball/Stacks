@@ -43,52 +43,54 @@ it `L₁` and `N₁` agree on the generic fibre because they do after `R₃`.
 * [Stacks Project, Tag 00IA](https://stacks.math.columbia.edu/tag/00IA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The morphism of site objects over `S` induced by a ring homomorphism `θ : R →+* C`, for any
 structure morphism `a'` of `Spec C` equal to the one induced from `a` through `θ`. -/
 def specSiteObjectHom {R C : Type u} [CommRing R] [CommRing C] (θ : R →+* C)
-    (hR : B.Contains (Spec (.of R))) (hC : B.Contains (Spec (.of C)))
-    (a : Spec (.of R) ⟶ S) (a' : Spec (.of C) ⟶ S)
-    (ha : Spec.map (CommRingCat.ofHom θ) ≫ a = a') :
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
+    (a : AlgebraicGeometry.Spec (.of R) ⟶ S) (a' : AlgebraicGeometry.Spec (.of C) ⟶ S)
+    (ha : AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫ a = a') :
     siteObject B S hS hC a' ⟶ siteObject B S hS hR a :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom θ))) (by
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ))) (by
     subst ha
     rfl)
 
 /-- The underlying morphism of schemes of `AlgebraicGeometry.Space.specSiteObjectHom`. -/
 @[simp]
 theorem inclusion_map_specSiteObjectHom_left {R C : Type u} [CommRing R] [CommRing C]
-    (θ : R →+* C) (hR : B.Contains (Spec (.of R))) (hC : B.Contains (Spec (.of C)))
-    (a : Spec (.of R) ⟶ S) (a' : Spec (.of C) ⟶ S)
-    (ha : Spec.map (CommRingCat.ofHom θ) ≫ a = a') :
+    (θ : R →+* C) (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
+    (a : AlgebraicGeometry.Spec (.of R) ⟶ S) (a' : AlgebraicGeometry.Spec (.of C) ⟶ S)
+    (ha : AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫ a = a') :
     B.inclusion.map (specSiteObjectHom (hS := hS) θ hR hC a a' ha).left =
-      Spec.map (CommRingCat.ofHom θ) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) :=
   rfl
 
 /-- The underlying morphism of schemes of `AlgebraicGeometry.Space.specSiteObjectMap`. -/
 @[simp]
 theorem inclusion_map_specSiteObjectMap_left {R C : Type u} [CommRing R] [CommRing C]
-    (θ : R →+* C) (hR : B.Contains (Spec (.of R))) (hC : B.Contains (Spec (.of C)))
-    (a : Spec (.of R) ⟶ S) :
+    (θ : R →+* C) (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
+    (a : AlgebraicGeometry.Spec (.of R) ⟶ S) :
     B.inclusion.map (specSiteObjectMap (hS := hS) θ hR hC a).left =
-      Spec.map (CommRingCat.ofHom θ) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) :=
   rfl
 
 /-- The morphism of test schemes over an algebraic space `Z` induced by a ring homomorphism
 `θ : R →+* C`, for site objects over `S` and structure morphisms to `Z` compatible with it. -/
 def testSchemeHom {Z : AlgebraicSpaces B S hS} {R C : Type u} [CommRing R] [CommRing C]
-    (θ : R →+* C) (hR : B.Contains (Spec (.of R))) (hC : B.Contains (Spec (.of C)))
-    (a : Spec (.of R) ⟶ S) (a' : Spec (.of C) ⟶ S)
-    (ha : Spec.map (CommRingCat.ofHom θ) ≫ a = a')
+    (θ : R →+* C) (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
+    (a : AlgebraicGeometry.Spec (.of R) ⟶ S) (a' : AlgebraicGeometry.Spec (.of C) ⟶ S)
+    (ha : AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫ a = a')
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS hR a) ⟶ Z)
     (h' : (schemeSpaceFunctor B S hS).obj (siteObject B S hS hC a') ⟶ Z)
     (hh : (schemeSpaceFunctor B S hS).map (specSiteObjectHom θ hR hC a a' ha) ≫ h = h') :
@@ -114,8 +116,8 @@ restrictions of `x` and `y`, whose pullbacks to `X_{Spec K'}` agree. -/
 theorem exists_valuationRing_extension_picardMap_generic_eq
     (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (ring_mem : B.Contains (Spec (.of R))) (field_mem : B.Contains (Spec (.of K)))
-    (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R))) (field_mem : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS ring_mem base) ⟶ s.base)
     (x y : s.picardFunctor.obj (Opposite.op (CostructuredArrow.mk h)))
     (hxy : s.picardFunctor.map
@@ -124,7 +126,7 @@ theorem exists_valuationRing_extension_picardMap_generic_eq
         (valuationRingExtensionHom (algebraMap R K) ring_mem field_mem base h).op y) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : ValuationRing R')
       (K' : Type u) (_ : Field K') (_ : Algebra R' K') (_ : IsFractionRing R' K')
-      (ring_mem' : B.Contains (Spec (.of R'))) (field_mem' : B.Contains (Spec (.of K')))
+      (ring_mem' : B.Contains (AlgebraicGeometry.Spec (.of R'))) (field_mem' : B.Contains (AlgebraicGeometry.Spec (.of K')))
       (φ : R →+* R') (ψ : K →+* K'),
       IsLocalHom φ ∧ (algebraMap R' K').comp φ = ψ.comp (algebraMap R K) ∧
       ∃ L N : s.picardAt (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map
@@ -134,9 +136,9 @@ theorem exists_valuationRing_extension_picardMap_generic_eq
         s.picardClassMap _ N =
           s.picardFunctor.map (valuationRingExtensionHom φ ring_mem ring_mem' base h).op y ∧
         s.picardMap (valuationRingExtensionHom (algebraMap R' K') ring_mem' field_mem'
-            (Spec.map (CommRingCat.ofHom φ) ≫ base) _) L =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ base) _) L =
           s.picardMap (valuationRingExtensionHom (algebraMap R' K') ring_mem' field_mem'
-            (Spec.map (CommRingCat.ofHom φ) ≫ base) _) N := by
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ base) _) N := by
   classical
   obtain ⟨R₁, _, _, _, φ₁, hφ₁, ring_mem₁, hmem⟩ :=
     exists_valuationRing_extension_mem_of_mem_restrictedTopology R ring_mem base h
@@ -147,9 +149,9 @@ theorem exists_valuationRing_extension_picardMap_generic_eq
   have : IsLocalHom φ₁ := hφ₁.2
   let g₁ := valuationRingExtensionHom φ₁ ring_mem ring_mem₁ base h
   let h₁ := (schemeSpaceFunctor B S hS).map (specSiteObjectMap φ₁ ring_mem ring_mem₁ base) ≫ h
-  let base₁ := Spec.map (CommRingCat.ofHom φ₁) ≫ base
+  let base₁ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₁) ≫ base
   let K₁ := FractionRing R₁
-  have field_mem₁ : B.Contains (Spec (.of K₁)) := contains_spec_fractionRing ring_mem₁
+  have field_mem₁ : B.Contains (AlgebraicGeometry.Spec (.of K₁)) := contains_spec_fractionRing ring_mem₁
   have hinj₁ : Function.Injective ((algebraMap R₁ K₁).comp φ₁) :=
     (IsFractionRing.injective R₁ K₁).comp hφ₁.1
   let ψ₁ : K →+* K₁ := IsFractionRing.lift (A := R) (K := K) hinj₁
@@ -158,10 +160,10 @@ theorem exists_valuationRing_extension_picardMap_generic_eq
     exact IsFractionRing.lift_algebraMap (A := R) (K := K) hinj₁ r
   let gK₁ := valuationRingExtensionHom (algebraMap R₁ K₁) ring_mem₁ field_mem₁ base₁ h₁
   let gK := valuationRingExtensionHom (algebraMap R K) ring_mem field_mem base h
-  have hbaseK₁ : Spec.map (CommRingCat.ofHom ψ₁) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base =
-      Spec.map (CommRingCat.ofHom (algebraMap R₁ K₁)) ≫ base₁ := by
-    simp only [base₁, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hψ₁]
+  have hbaseK₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ₁) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₁ K₁)) ≫ base₁ := by
+    simp only [base₁, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hψ₁]
   let m : (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map (specSiteObjectMap
       (algebraMap R₁ K₁) ring_mem₁ field_mem₁ base₁) ≫ h₁) : s.SchemesOver) ⟶
       CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map
@@ -171,12 +173,12 @@ theorem exists_valuationRing_extension_picardMap_generic_eq
       congr 2
       exact siteObject_hom_ext (by
         simp only [Functor.map_comp, Over.comp_left, inclusion_map_specSiteObjectHom_left,
-          inclusion_map_specSiteObjectMap_left, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hψ₁]))
+          inclusion_map_specSiteObjectMap_left, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hψ₁]))
   have hmK : m ≫ gK = gK₁ ≫ g₁ := testScheme_hom_ext (by
     simp only [CostructuredArrow.comp_left, Over.comp_left, Functor.map_comp, m, gK, gK₁, g₁,
       testSchemeHom, CostructuredArrow.homMk_left, valuationRingExtensionHom,
       inclusion_map_specSiteObjectHom_left, inclusion_map_specSiteObjectMap_left,
-      ← Spec.map_comp, ← CommRingCat.ofHom_comp, hψ₁])
+      ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hψ₁])
   have key : ∀ {U : s.SchemesOver} (g : U ⟶ CostructuredArrow.mk h₁) M z,
       s.picardClassMap _ M = s.picardFunctor.map g₁.op z →
       s.picardClassMap _ (s.picardMap g M) = s.picardFunctor.map (g ≫ g₁).op z := fun g M z hM => by
@@ -186,16 +188,16 @@ theorem exists_valuationRing_extension_picardMap_generic_eq
       Functor.map_comp_apply, hxy]
   obtain ⟨R₃, _, _, _, ι, hι, ring_mem₃, h₃⟩ :=
     exists_valuationRing_extension_picardMap_eq s K₁ field_mem₁
-      (Spec.map (CommRingCat.ofHom (algebraMap R₁ K₁)) ≫ base₁)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₁ K₁)) ≫ base₁)
       ((schemeSpaceFunctor B S hS).map (specSiteObjectMap (algebraMap R₁ K₁) ring_mem₁
         field_mem₁ base₁) ≫ h₁) (s.picardMap gK₁ L₁) (s.picardMap gK₁ N₁) hK₁
   let K₃ := FractionRing R₃
-  have field_mem₃ : B.Contains (Spec (.of K₃)) := contains_spec_fractionRing ring_mem₃
+  have field_mem₃ : B.Contains (AlgebraicGeometry.Spec (.of K₃)) := contains_spec_fractionRing ring_mem₃
   let f₀ : R₁ →+* K₃ := (algebraMap R₃ K₃).comp (ι.comp (algebraMap R₁ K₁))
   obtain ⟨A, hA, hloc⟩ := IsLocalRing.exists_factor_valuationRing f₀
   let φ₄ : R₁ →+* A := f₀.codRestrict A.toSubring hA
   have : IsLocalHom φ₄ := hloc
-  have ring_mem₄ : B.Contains (Spec (.of A)) :=
+  have ring_mem₄ : B.Contains (AlgebraicGeometry.Spec (.of A)) :=
     BigFppfSite.contains_spec_of_injective B field_mem₃ (algebraMap A K₃)
       (IsFractionRing.injective A K₃)
   have hφ₄ : (algebraMap A K₃).comp φ₄ = f₀ := rfl
@@ -204,9 +206,9 @@ theorem exists_valuationRing_extension_picardMap_generic_eq
     inferInstance, ?_, ?_⟩
   · ext r
     exact congrArg ((algebraMap R₃ K₃).comp ι) (RingHom.congr_fun hψ₁ r).symm
-  have hbase₄ : Spec.map (CommRingCat.ofHom φ₄) ≫ base₁ =
-      Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base := by
-    simp only [base₁, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  have hbase₄ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₄) ≫ base₁ =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base := by
+    simp only [base₁, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   let g₄ : (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map
       (specSiteObjectMap (φ₄.comp φ₁) ring_mem ring_mem₄ base) ≫ h) : s.SchemesOver) ⟶
       CostructuredArrow.mk h₁ :=
@@ -215,52 +217,52 @@ theorem exists_valuationRing_extension_picardMap_generic_eq
       congr 2
       exact siteObject_hom_ext (by
         simp only [Functor.map_comp, Over.comp_left, inclusion_map_specSiteObjectHom_left,
-          inclusion_map_specSiteObjectMap_left, ← Spec.map_comp, ← CommRingCat.ofHom_comp]))
+          inclusion_map_specSiteObjectMap_left, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]))
   have hg₄ : g₄ ≫ g₁ = valuationRingExtensionHom (φ₄.comp φ₁) ring_mem ring_mem₄ base h :=
     testScheme_hom_ext (by
       simp only [CostructuredArrow.comp_left, Over.comp_left, Functor.map_comp, g₄, g₁,
         testSchemeHom, CostructuredArrow.homMk_left, valuationRingExtensionHom,
         inclusion_map_specSiteObjectHom_left, inclusion_map_specSiteObjectMap_left,
-        ← Spec.map_comp, ← CommRingCat.ofHom_comp])
+        ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp])
   refine ⟨s.picardMap g₄ L₁, s.picardMap g₄ N₁, ?_, ?_, ?_⟩
   · rw [key g₄ L₁ x hL₁, hg₄]
   · rw [key g₄ N₁ y hN₁, hg₄]
   · let g₃ := valuationRingExtensionHom ι field_mem₁ ring_mem₃
-      (Spec.map (CommRingCat.ofHom (algebraMap R₁ K₁)) ≫ base₁)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₁ K₁)) ≫ base₁)
       ((schemeSpaceFunctor B S hS).map (specSiteObjectMap (algebraMap R₁ K₁) ring_mem₁
         field_mem₁ base₁) ≫ h₁)
-    have hbase' : Spec.map (CommRingCat.ofHom (algebraMap R₃ K₃)) ≫
-        Spec.map (CommRingCat.ofHom ι) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R₁ K₁)) ≫ base₁ =
-        Spec.map (CommRingCat.ofHom (algebraMap A K₃)) ≫
-          Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base := by
-      simp only [base₁, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    have hbase' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₃ K₃)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₁ K₁)) ≫ base₁ =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K₃)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base := by
+      simp only [base₁, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
       rfl
     let m' := testSchemeHom (Z := s.base) (algebraMap R₃ K₃) ring_mem₃ field_mem₃ _ _ hbase'
       ((schemeSpaceFunctor B S hS).map (specSiteObjectMap ι field_mem₁ ring_mem₃ _) ≫
         (schemeSpaceFunctor B S hS).map (specSiteObjectMap (algebraMap R₁ K₁) ring_mem₁
           field_mem₁ base₁) ≫ h₁)
       ((schemeSpaceFunctor B S hS).map (specSiteObjectMap (algebraMap A K₃) ring_mem₄
-          field_mem₃ (Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base)) ≫
+          field_mem₃ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base)) ≫
         (schemeSpaceFunctor B S hS).map (specSiteObjectMap (φ₄.comp φ₁) ring_mem ring_mem₄
           base) ≫ h) (by
       simp only [h₁, ← Functor.map_comp_assoc]
       congr 2
       exact siteObject_hom_ext (by
         simp only [Functor.map_comp, Over.comp_left, inclusion_map_specSiteObjectHom_left,
-          inclusion_map_specSiteObjectMap_left, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+          inclusion_map_specSiteObjectMap_left, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
         rfl))
     have hm' : valuationRingExtensionHom (algebraMap A K₃) ring_mem₄ field_mem₃
-        (Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base) _ ≫ g₄ = m' ≫ g₃ ≫ gK₁ :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base) _ ≫ g₄ = m' ≫ g₃ ≫ gK₁ :=
       testScheme_hom_ext (by
         simp only [CostructuredArrow.comp_left, Over.comp_left, Functor.map_comp, g₄, g₃, gK₁,
           m', testSchemeHom, CostructuredArrow.homMk_left, valuationRingExtensionHom,
           inclusion_map_specSiteObjectHom_left, inclusion_map_specSiteObjectMap_left,
-          ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+          ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
         rfl)
     have e : ∀ M : s.picardAt (CostructuredArrow.mk h₁),
         s.picardMap (valuationRingExtensionHom (algebraMap A K₃) ring_mem₄ field_mem₃
-          (Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base) _) (s.picardMap g₄ M) =
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ₄.comp φ₁)) ≫ base) _) (s.picardMap g₄ M) =
         s.picardMap m' (s.picardMap g₃ (s.picardMap gK₁ M)) := fun M =>
       (s.picardMap_comp _ g₄ M).symm.trans ((congrArg (fun k => s.picardMap k M) hm').trans
         ((s.picardMap_comp m' (g₃ ≫ gK₁) M).trans
@@ -272,3 +274,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

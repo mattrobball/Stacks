@@ -43,20 +43,22 @@ point, hence everything (Stacks 06EK).
 * [Stacks Project, Tag 07WH](https://stacks.math.columbia.edu/tag/07WH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal AlgebraicGeometry.Stack
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism from the spectrum of a field is quasi-compact: the preimage of any set is a subset
 of a one-point space. -/
-theorem quasiCompact_of_spec_field {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : Spec (.of k) ⟶ X) : QuasiCompact f :=
+theorem quasiCompact_of_spec_field {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : AlgebraicGeometry.Spec (.of k) ⟶ X) : AlgebraicGeometry.QuasiCompact f :=
   ⟨fun _ _ _ => (Set.toFinite _).isCompact⟩
 
 variable {B S hS}
@@ -66,12 +68,12 @@ finite type iff the object is locally of finite type over `S`. -/
 private theorem isLocallyOfFiniteType_comp_terminal_iff
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (t : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ F) :
-    IsLocallyOfFiniteType B S hS (φ ≫ t) ↔ LocallyOfFiniteType (B.inclusion.map U.hom) := by
+    IsLocallyOfFiniteType B S hS (φ ≫ t) ↔ AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) := by
   have hterm : IsTerminal (Over.mk (𝟙 (B.obj hS))) := Over.mkIdTerminal
   have : φ ≫ t = yoneda.map (hterm.from U) := yonedaEquiv.injective (hterm.hom_ext _ _)
   have hl : (hterm.from U).left = U.hom := by simpa using Over.w (hterm.from U)
   rw [this, isLocallyOfFiniteType_yoneda_map_iff]
-  change LocallyOfFiniteType (B.inclusion.map (hterm.from U).left) ↔ _
+  change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (hterm.from U).left) ↔ _
   rw [hl]
 
 /-- A section of an algebraic space locally of finite type over `S`, over an object of the site
@@ -79,7 +81,7 @@ locally of finite type over `S`, is a morphism locally of finite type. -/
 theorem isLocallyOfFiniteType_yonedaEquiv_symm_of_isLocallyOfFiniteType
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (t : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))) (U : BigFppfOver B S hS) (s : F.obj (op U))
-    (hU : LocallyOfFiniteType (B.inclusion.map U.hom)) :
+    (hU : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom)) :
     IsLocallyOfFiniteType B S hS (yonedaEquiv.symm s) :=
   isLocallyOfFiniteType_of_comp B S hS (isAlgebraicSpace_yoneda B S hS U) hF
     (isAlgebraicSpace_yoneda B S hS _) _ t ((isLocallyOfFiniteType_comp_terminal_iff t U _).2 hU)
@@ -90,7 +92,7 @@ theorem locallyOfFiniteType_of_isLocallyOfFiniteType_comp
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (t : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))) (ht : IsLocallyOfFiniteType B S hS t)
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ F) (hφ : IsLocallyOfFiniteType B S hS φ) :
-    LocallyOfFiniteType (B.inclusion.map U.hom) :=
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) :=
   (isLocallyOfFiniteType_comp_terminal_iff t U φ).1 <|
     isLocallyOfFiniteType_comp B S hS (isAlgebraicSpace_yoneda B S hS U) hF
       (isAlgebraicSpace_yoneda B S hS _) φ t hφ ht
@@ -104,18 +106,18 @@ theorem exists_atlas_size_le_of_isLocallyOfFiniteType
     (t : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))) (ht : IsLocallyOfFiniteType B S hS t)
     (μ : Cardinal.{u}) (hμ : μ < B.cutoff)
     (hT₀ : ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k],
-      U.left.obj = Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
+      U.left.obj = AlgebraicGeometry.Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
         #(F.obj (op U)) ≤ μ) :
     ∃ (A : BigFppfOver B S hS) (a : yoneda.obj A ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      A.left.obj.size ≤ max (2 ^ S.size) μ := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size A.left.obj) ≤ max (2 ^ (AlgebraicGeometry.Scheme.size S)) μ := by
   classical
-  let κ := max (2 ^ S.size) μ
-  have hκ0 : ℵ₀ ≤ κ := (S.aleph0_le_size.trans (cantor S.size).le).trans (le_max_left _ _)
-  have hSκ : S.size ≤ κ := (cantor S.size).le.trans (le_max_left _ _)
+  let κ := max (2 ^ (AlgebraicGeometry.Scheme.size S)) μ
+  have hκ0 : ℵ₀ ≤ κ := ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans (cantor (AlgebraicGeometry.Scheme.size S)).le).trans (le_max_left _ _)
+  have hSκ : (AlgebraicGeometry.Scheme.size S) ≤ κ := (cantor (AlgebraicGeometry.Scheme.size S)).le.trans (le_max_left _ _)
   have hκ : κ < B.cutoff := max_lt (B.cutoff_isStrongPrelimit hS) hμ
   let I := Σ d : finiteTypeFieldBaseData S, F.obj (op (fieldBaseOver B S hS d.val))
   have hI : #I ≤ κ := by
@@ -123,12 +125,12 @@ theorem exists_atlas_size_le_of_isLocallyOfFiniteType
     · exact ((Cardinal.mk_subtype_le _).trans (fieldBaseData_cardinal_le S)).trans
         (le_max_left _ _)
     · intro d
-      let : Field (FreeCommRing S.size.out ⧸ d.val.2.1.val) := fieldBaseField S d.val
-      exact (hT₀ (fieldBaseOver B S hS d.val) (FreeCommRing S.size.out ⧸ d.val.2.1.val) rfl
+      let : Field (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.val.2.1.val) := fieldBaseField S d.val
+      exact (hT₀ (fieldBaseOver B S hS d.val) (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.val.2.1.val) rfl
         ⟨d.property.1, d.property.2⟩).trans (le_max_right _ _)
   let p : I → FieldValuedPoint B S hS F := fun i =>
-    let : Field (FreeCommRing S.size.out ⧸ i.1.val.2.1.val) := fieldBaseField S i.1.val
-    { carrier := FreeCommRing S.size.out ⧸ i.1.val.2.1.val
+    let : Field (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ i.1.val.2.1.val) := fieldBaseField S i.1.val
+    { carrier := FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ i.1.val.2.1.val
       contained := fieldBase_spec_mem B S hS i.1.val
       toBase := fieldBaseMap S i.1.val
       value := i.2 }
@@ -137,10 +139,10 @@ theorem exists_atlas_size_le_of_isLocallyOfFiniteType
       (fieldBaseOver B S hS i.1.val) i.2 i.1.property.1⟩
   choose U φ q hUaff hφ _ hmap using fun i =>
     (isFiniteTypePoint_iff_exists_isAffine_isClosed_etaleChart B S hS F hF _).1 (hft i)
-  have hsizeU (i : I) : ((BigFppfOver.toScheme B S hS).obj (U i)).size ≤ κ := by
+  have hsizeU (i : I) : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (U i))) ≤ κ := by
     have hlft := locallyOfFiniteType_of_isLocallyOfFiniteType_comp hF t ht (U i) (φ i)
       (isLocallyOfFiniteType_of_isEtale' B S hS (φ i) (hφ i))
-    have : IsAffine (B.inclusion.obj (U i).left) := hUaff i
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (U i).left) := hUaff i
     exact (Scheme.size_le_of_locallyOfFiniteType (B.inclusion.map (U i).hom)).trans hSκ
   obtain ⟨Z, c, hoi, hdisj, hcov⟩ :=
     BigFppfOver.exists_coproduct_of_size_le B S hS U hκ0 hκ hI hsizeU
@@ -163,18 +165,18 @@ theorem exists_atlas_size_le_of_isLocallyOfFiniteType
         finiteTypePoints B S hS F = ∅ := by
       refine Set.eq_empty_iff_forall_notMem.2 fun x ⟨hx, hxft⟩ => hx ?_
       obtain ⟨r, rfl, hr⟩ := hxft
-      have : LocallyOfFiniteType r.toBase :=
+      have : AlgebraicGeometry.LocallyOfFiniteType r.toBase :=
         locallyOfFiniteType_of_isLocallyOfFiniteType_comp hF t ht _ _ hr
-      have : QuasiCompact r.toBase := quasiCompact_of_spec_field r.toBase
+      have : AlgebraicGeometry.QuasiCompact r.toBase := quasiCompact_of_spec_field r.toBase
       obtain ⟨d, e, he⟩ := exists_finiteTypeFieldBaseMap S r.carrier r.toBase
-      let : Field (FreeCommRing S.size.out ⧸ d.val.2.1.val) := fieldBaseField S d.val
-      have hw : Spec.map (CommRingCat.ofHom
+      let : Field (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.val.2.1.val) := fieldBaseField S d.val
+      have hw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           e.symm.toRingHom) ≫ r.toBase = fieldBaseMap S d.val := by
         have : CommRingCat.ofHom e.toRingHom ≫ CommRingCat.ofHom e.symm.toRingHom = 𝟙 _ :=
           CommRingCat.hom_ext <| RingHom.ext e.symm_apply_apply
-        rw [← he, ← Category.assoc, ← Spec.map_comp, this, Spec.map_id, Category.id_comp]
+        rw [← he, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, this, AlgebraicGeometry.Spec.map_id, Category.id_comp]
       let g : fieldBaseOver B S hS d.val ⟶ r.siteObject B S hS F :=
-        Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom e.symm.toRingHom)))
+        Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom)))
           (by apply ObjectProperty.hom_ext; exact hw)
       let i : I := ⟨d, F.map g.op r.value⟩
       have hcls : (p i).class B S hS F = r.class B S hS F :=
@@ -185,7 +187,7 @@ theorem exists_atlas_size_le_of_isLocallyOfFiniteType
     exact fun x => by_contra fun hx => Set.notMem_empty x (hcl.symm.subset hx)
   refine ⟨Z, a, (presheafSurjective_iff_isSurjective_yoneda B S hS F hF Z a).2 hsurj,
     (isEtale_iff_presheaf_of_yoneda B S hS a).1 hetale, ?_⟩
-  change ((BigFppfOver.toScheme B S hS).obj Z).size ≤ κ
+  change (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤ κ
   rcases isEmpty_or_nonempty I with hIe | hIne
   · refine (size_le_aleph0_of_isEmpty _ ⟨fun z => ?_⟩).trans hκ0
     obtain ⟨i, -⟩ := hcov z
@@ -204,3 +206,4 @@ theorem exists_atlas_size_le_of_isLocallyOfFiniteType
 end AlgebraicGeometry.Space
 
 end
+end Stacks

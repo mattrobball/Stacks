@@ -77,7 +77,7 @@ theorem pointCorrHom_apply (X : (SmoothProjectiveScheme k).FullSubcategory) (i :
 /-- The correspondence `a_α` of `α ∈ CH^i(X)` is homogeneous of degree `i`. -/
 theorem pointCorrHom_mem_grade (X : (SmoothProjectiveScheme k).FullSubcategory) (i : ℤ)
     (α : codimensionChowGroup k X.obj.hom i) :
-    pointCorrHom X i α ∈ GradedCategory.grade (R := ℚ) _ _ i :=
+    pointCorrHom X i α ∈ CategoryTheory.GradedCategory.grade (R := ℚ) _ _ i :=
   homOf_mem_grade _
 
 /-- An equation `x' ≫ y' = z'` between morphisms with other spellings `A', B', C'` of the same
@@ -126,8 +126,8 @@ theorem transposeGraphHom_eq_homOf {X Y : (SmoothProjectiveScheme k).FullSubcate
 dimensions `d`, `e` and `α ∈ CH^p(X)`, the correspondence of `f_*α` is `a_α ∘ [Γ_f]ᵗ`
 (Stacks 0FG5 (3)(a) and 0FG0). -/
 theorem pointCorrHom_comp_transposeGraphHom {X Y : (SmoothProjectiveScheme k).FullSubcategory}
-    (f : X ⟶ Y) {d e : ℕ} (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e) (p : ℤ)
+    (f : X ⟶ Y) {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (p : ℤ)
     (α : codimensionChowGroup k X.obj.hom p) :
     pointCorrHom X p α ≫ transposeGraphHom f e d =
       pointCorrHom Y (p + ((e : ℤ) - d))
@@ -147,8 +147,8 @@ equidimensional of dimensions `d`, `e` and `α ∈ CH^p(X)`, the two morphisms
 agree, by Stacks 0FG8 precomposed with `1 ⊗ a_α`. -/
 theorem tensorHom_graphHom_pointCorrHom_comp_fundamentalClassHom
     {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) {d e : ℕ}
-    (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e) (p : ℤ) (α : codimensionChowGroup k X.obj.hom p) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (p : ℤ) (α : codimensionChowGroup k X.obj.hom p) :
     CorrespondenceCategory.tensorHom (graphHom f : 𝐎 Y ⟶ 𝐎 X) (pointCorrHom X p α) ≫
         diagonalGraphHom X ≫ fundamentalClassHom hX =
       CorrespondenceCategory.tensorHom (𝟙 (𝐎 Y))

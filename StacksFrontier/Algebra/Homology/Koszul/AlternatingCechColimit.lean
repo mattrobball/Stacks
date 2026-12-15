@@ -66,10 +66,12 @@ Both reduce to the corresponding statements for a single fraction `m / g^{e+1}` 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.LocalCohomology (associatedAbPresheaf associatedAbPresheafMap)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -77,13 +79,13 @@ variable {A : Type u} [CommRing A]
 
 /-- Restriction in the locally fractional presheaf is restriction of functions. -/
 theorem associatedAbPresheaf_restr_apply {M : ModuleCat.{v} A}
-    {U V : Opens (PrimeSpectrum.Top A)} (h : V ≤ U)
+    {U V : Opens (AlgebraicGeometry.PrimeSpectrum.Top A)} (h : V ≤ U)
     (s : (associatedAbPresheaf M).obj (op U)) (x : V) :
     ((associatedAbPresheaf M).map (homOfLE h).op s).val x = s.val ⟨x.val, h x.property⟩ := rfl
 
 /-- The locally fractional section `m / a` on an open contained in the basic open `D(a)`. -/
 noncomputable def sectionFraction (M : ModuleCat.{v} A) (m : M) (a : A)
-    (U : Opens (PrimeSpectrum.Top A)) (h : U ≤ PrimeSpectrum.basicOpen a) :
+    (U : Opens (AlgebraicGeometry.PrimeSpectrum.Top A)) (h : U ≤ PrimeSpectrum.basicOpen a) :
     Stacks.LocalCohomology.moduleSections M U :=
   ⟨fun x ↦ LocalizedModule.mk m ⟨a, h x.property⟩,
     TopCat.PrelocalPredicate.sheafifyOf (P := Stacks.LocalCohomology.moduleIsFractionPrelocal M)
@@ -92,8 +94,8 @@ noncomputable def sectionFraction (M : ModuleCat.{v} A) (m : M) (a : A)
 /-- Every locally fractional section is, near each point of its domain, the restriction of a
 fraction `m / g` defined on a basic open neighbourhood contained in the domain. -/
 theorem sectionFraction_exists (M : ModuleCat.{v} A)
-    (U : Opens (PrimeSpectrum.Top A)) (s : Stacks.LocalCohomology.moduleSections M U)
-    (x : PrimeSpectrum.Top A) (hx : x ∈ U) :
+    (U : Opens (AlgebraicGeometry.PrimeSpectrum.Top A)) (s : Stacks.LocalCohomology.moduleSections M U)
+    (x : AlgebraicGeometry.PrimeSpectrum.Top A) (hx : x ∈ U) :
     ∃ (g : A) (_ : x ∈ PrimeSpectrum.basicOpen g) (i : PrimeSpectrum.basicOpen g ≤ U)
       (m : M), sectionFraction M m g _ le_rfl =
         (associatedAbPresheaf M).map (homOfLE i).op s := by
@@ -133,14 +135,14 @@ theorem away_mk_eq_of_stalks (M : ModuleCat.{v} A) (g : A)
 
 /-- Locally fractional sections which are equal take equal values at every point. -/
 private theorem moduleSections_apply_congr {M : ModuleCat.{v} A}
-    {U : Opens (PrimeSpectrum.Top A)} {s t : Stacks.LocalCohomology.moduleSections M U}
+    {U : Opens (AlgebraicGeometry.PrimeSpectrum.Top A)} {s t : Stacks.LocalCohomology.moduleSections M U}
     (h : s = t) (x : U) : s.val x = t.val x :=
   congrFun (congrArg Subtype.val h) x
 
 /-- On a quasi-compact open, a locally fractional section is given by finitely many fractions
 `a i / b i` with compatible numerators, on a finite cover by basic opens. -/
 theorem sectionFraction_finite_cover (M : ModuleCat.{v} A)
-    (U : Opens (PrimeSpectrum.Top A)) (hU : IsCompact (U : Set (PrimeSpectrum.Top A)))
+    (U : Opens (AlgebraicGeometry.PrimeSpectrum.Top A)) (hU : IsCompact (U : Set (AlgebraicGeometry.PrimeSpectrum.Top A)))
     (s : Stacks.LocalCohomology.moduleSections M U) :
     ∃ (ι : Type u) (_ : Fintype ι) (a : ι → M) (b : ι → A)
       (ibU : ∀ i, PrimeSpectrum.basicOpen (b i) ≤ U),
@@ -206,7 +208,7 @@ theorem sectionFraction_surjective (M : ModuleCat.{v} A) (g : A)
     have hz : PrimeSpectrum.zeroLocus (Set.range b) ⊆ PrimeSpectrum.zeroLocus {g} := by
       simpa [← SetLike.coe_subset_coe, ← Set.compl_iInter,
         ← PrimeSpectrum.zeroLocus_iUnion, ← PrimeSpectrum.zeroLocus_iUnion,
-        PrimeSpectrum.Top] using iU
+        AlgebraicGeometry.PrimeSpectrum.Top] using iU
     rw [← PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, PrimeSpectrum.zeroLocus_span,
       PrimeSpectrum.mem_vanishingIdeal]
     exact fun x hx ↦ by simpa using hz hx
@@ -227,6 +229,7 @@ theorem sectionFraction_surjective (M : ModuleCat.{v} A) (g : A)
 end AlgebraicGeometry
 
 namespace LocalizedModule
+open scoped _root_.LocalizedModule
 
 /-- Forming a fraction with a fixed denominator, as a linear map. -/
 private noncomputable def numeratorMap {R E : Type*} [CommRing R]
@@ -260,7 +263,7 @@ end LocalizedModule
 
 namespace Koszul
 
-open AlgebraicGeometry CechCochains
+open AlgebraicGeometry _root_.AlgebraicGeometry CechCochains
 
 universe u v
 
@@ -936,3 +939,4 @@ theorem alternatingCechComplexIso_ι_apply {r : ℕ} (f : Fin r → A) (M : Modu
     (colimit_ι_alternatingCechComplexIso_hom f M e)
 
 end Koszul
+end Stacks

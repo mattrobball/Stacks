@@ -21,6 +21,7 @@ vanishes (070C). Essential constancy of a diagram is
 
 @[expose] public section
 
+namespace Stacks
 section
 
 /-!
@@ -31,7 +32,7 @@ In a Karoubian additive category, the colimit of a pointwise direct sum
 `colim (F ⊞ G) ≅ colim F ⊞ colim G`.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 section Retract
 
@@ -88,6 +89,7 @@ lemma hasColimit_of_retract [IsIdempotentComplete C] {F H : I ⥤ C} (i : F ⟶ 
 end Retract
 
 namespace CategoryTheory.Limits.BinaryBicone
+open scoped _root_.CategoryTheory.Limits.BinaryBicone
 
 variable {I C : Type*} [Category I] [Category C] [HasZeroMorphisms C] {F G : I ⥤ C}
   (c : BinaryBicone F G)
@@ -247,7 +249,7 @@ two functors `F, G : I ⥤ C`, the direct sum `F ⊞ G` is essentially constant
 iff both `F` and `G` are essentially constant.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Limits
 
 universe v u v' u'
 
@@ -409,7 +411,7 @@ and, for every `j ≥ i₀`, a direct-sum decomposition `F(j) ≅ c.pt ⊕ Z j` 
 transition maps are block-diagonal and whose `Z`-summand eventually vanishes.
 -/
 
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory Limits Opposite
 
 universe u
 
@@ -574,3 +576,4 @@ theorem essentially_constant_iff_direct_sum_decomposition
   exact e
 
 end
+end Stacks

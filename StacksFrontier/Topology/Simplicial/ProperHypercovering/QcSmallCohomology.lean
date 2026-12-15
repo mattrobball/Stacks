@@ -171,8 +171,8 @@ theorem mem_essImage_qcSmallBottomMorphismOfSize
 of the coefficients** from that of the spaces to the next one. -/
 def smallAbelianInverseImageULiftIso :
     uliftSheafFunctor.{u + 1, u} (Opens.grothendieckTopology X.obj.obj) ⋙
-        Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X) ≅
-      Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u} S X) ⋙
+        CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X) ≅
+      CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u} S X) ⋙
         uliftSheafFunctor.{u + 1, u} (S.qcSite.smallOverTopology X) :=
   haveI := isRightAdjoint_qcSmallOpensFunctor_sheafPushforwardContinuous.{u, w, u} S X
   haveI := isRightAdjoint_qcSmallOpensFunctor_sheafPushforwardContinuous.{u, w, u + 1} S X
@@ -279,7 +279,7 @@ def smallOverInverseCompDirectImageIso :
 spaces is `a_X^{-1}` of `LC_qc/X` read on the small model**: both are left adjoint to restriction
 along `W ↦ W/X`. -/
 def smallAbelianInverseImageIsoLarge :
-    Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X) ≅
+    CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X) ≅
       qcTopologicalAbelianInverseImage.{u, w, 0} S X ⋙
         (S.qcSite.smallOverSheafEquiv X AddCommGrpCat.{u + 1}).functor :=
   haveI := isRightAdjoint_qcSmallOpensFunctor_sheafPushforwardContinuous.{u, w, u + 1} S X
@@ -323,7 +323,7 @@ def smallRightDerivedGlobalSectionsIso (n : ℕ) :
   let E := S.qcSite.smallOverSheafEquiv X AddCommGrpCat.{u + 1}
   have : E.inverse.Additive := Functor.additive_of_preserves_binary_products _
   Functor.isoWhiskerLeft E.functor ((Functor.rightUnitor _).symm ≪≫
-      Functor.rightDerivedIsoOfSquare E.inverse
+      CategoryTheory.Functor.rightDerivedIsoOfSquare E.inverse
         (Sheaf.Γ (S.qcSite.smallOverTopology X) AddCommGrpCat.{u + 1})
         (qcGlobalSections.{u, w, 0} S X) (𝟭 _)
         (Functor.rightUnitor _ ≪≫ smallGlobalSectionsIso S X) n) ≪≫
@@ -332,7 +332,7 @@ def smallRightDerivedGlobalSectionsIso (n : ℕ) :
 
 /-- **Stacks 09X4 (1) on the small model, in the universe above that of the spaces.** -/
 def smallQcCohomologyComparisonIsoSucc (n : ℕ) :
-    Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X) ⋙
+    CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X) ⋙
         (Sheaf.Γ (S.qcSite.smallOverTopology X) AddCommGrpCat.{u + 1}).rightDerived n ≅
       (spaceGlobalSections.{u, w, 0} S X).rightDerived n :=
   Functor.isoWhiskerRight (smallAbelianInverseImageIsoLarge S X) _ ≪≫ Functor.associator _ _ _ ≪≫
@@ -408,7 +408,7 @@ spaces, and every `n`,
 
 naturally in `F`. -/
 def smallQcCohomologyComparisonIso (n : ℕ) :
-    Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⋙
+    CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphism S X) ⋙
         (Sheaf.Γ (S.qcSite.smallOverTopology X) AddCommGrpCat.{u}).rightDerived n ≅
       ((sheafSections (Opens.grothendieckTopology X.obj.obj) AddCommGrpCat.{u}).obj
         (op ⊤)).rightDerived n :=
@@ -421,8 +421,8 @@ def smallQcCohomologyComparisonIso (n : ℕ) :
   rightDerivedCompIsoOfULift.{u + 1, u}
     (uliftSheafFunctor.{u + 1, u} (Opens.grothendieckTopology X.obj.obj))
     (uliftSheafFunctor.{u + 1, u} (S.qcSite.smallOverTopology X))
-    (Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u} S X))
-    (Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X))
+    (CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u} S X))
+    (CategoryTheory.Sites.abelianInverseImage (qcSmallBottomMorphismOfSize.{u, w, u + 1} S X))
     ((sheafSections (Opens.grothendieckTopology X.obj.obj) AddCommGrpCat.{u}).obj (op ⊤))
     (spaceGlobalSections.{u, w, 0} S X)
     (Sheaf.Γ (S.qcSite.smallOverTopology X) AddCommGrpCat.{u})

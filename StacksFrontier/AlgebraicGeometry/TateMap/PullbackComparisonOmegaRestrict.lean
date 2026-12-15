@@ -32,17 +32,19 @@ of chart base changes from `(U, V)` to `(D(a'), D(b'))`, which agree by the comp
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct ChangeOfRings
 open Stacks.Discriminant Stacks.TateMap Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} (hf : IsQuasiFiniteSyntomic f)
-  (hf' : IsQuasiFiniteSyntomic f') (sq : OpenBaseChangeSquare f f') [IsLocallyNoetherian X]
-  [IsLocallyNoetherian X']
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'} (hf : IsQuasiFiniteSyntomic f)
+  (hf' : IsQuasiFiniteSyntomic f') (sq : OpenBaseChangeSquare f f') [AlgebraicGeometry.IsLocallyNoetherian X]
+  [AlgebraicGeometry.IsLocallyNoetherian X']
 
 /-- **The chart comparison commutes with restriction to principal opens.** For a chart quadruple
 `(U, V, U', V')` of the square and principal opens `D(a) ⊆ U`, `D(b) ⊆ V`, `D(a') ⊆ U'`,
@@ -75,9 +77,9 @@ theorem omegaChartPullbackEquiv_restrict (U : X.affineOpens) (V : Y.affineOpens)
       (G : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val))
       (F₀ : FiniteOpenFactorization.{u, u, u} Γ(X, Ua.val) Γ(Y, Vb.val))
       (G₀ : FiniteOpenFactorization.{u, u, u} Γ(X', Ua'.val) Γ(Y', Vb'.val))
-      (s : Γ((Scheme.Modules.pullback sq.cover).obj (omega f hf), V'.val)),
+      (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf), V'.val)),
       omegaChartPullbackEquiv hf hf' sq Ua Vb Ua' Vb' hba ha'a hb'a' hb'b D₀ F₀ G₀
-          (((Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
+          (((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
             (homOfLE (Y'.basicOpen_le b')).op s) =
         (omega f' hf').presheaf.map (homOfLE (Y'.basicOpen_le b')).op
           (omegaChartPullbackEquiv hf hf' sq U V U' V' hVU hU'U hV'U' hV'V D F G s) := by
@@ -86,8 +88,8 @@ theorem omegaChartPullbackEquiv_restrict (U : X.affineOpens) (V : Y.affineOpens)
   let := isLocallyNoetherian_source f' hf'
   let := hf.1
   let := hf'.1
-  have : Flat f := AlgebraicGeometry.flat hf.2
-  have : Flat f' := AlgebraicGeometry.flat hf'.2
+  have : AlgebraicGeometry.Flat f := AlgebraicGeometry.flat hf.2
+  have : AlgebraicGeometry.Flat f' := AlgebraicGeometry.flat hf'.2
   let : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
   let : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
   let : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
@@ -96,10 +98,10 @@ theorem omegaChartPullbackEquiv_restrict (U : X.affineOpens) (V : Y.affineOpens)
   let : Algebra Γ(X, Ua.val) Γ(X', Ua'.val) := (sq.base.appLE Ua.val Ua'.val ha'a).hom.toAlgebra
   let : Algebra Γ(X', Ua'.val) Γ(Y', Vb'.val) := (f'.appLE Ua'.val Vb'.val hb'a').hom.toAlgebra
   let : Algebra Γ(Y, Vb.val) Γ(Y', Vb'.val) := (sq.cover.appLE Vb.val Vb'.val hb'b).hom.toAlgebra
-  have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-  have : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
-  have : IsNoetherianRing Γ(X, Ua.val) := IsLocallyNoetherian.component_noetherian Ua
-  have : IsNoetherianRing Γ(X', Ua'.val) := IsLocallyNoetherian.component_noetherian Ua'
+  have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X', U'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U'
+  have : IsNoetherianRing Γ(X, Ua.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian Ua
+  have : IsNoetherianRing Γ(X', Ua'.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian Ua'
   have : Module.Flat Γ(X, U.val) Γ(Y, V.val) :=
     RingHom.flat_algebraMap_iff.mp (f.flat_appLE U.property V.property hVU)
   have : Module.Flat Γ(X', U'.val) Γ(Y', V'.val) :=
@@ -109,14 +111,14 @@ theorem omegaChartPullbackEquiv_restrict (U : X.affineOpens) (V : Y.affineOpens)
   -- reduction to pulled-back sections
   have hkey : ∀ t : Γ(omega f hf, V.val),
       omegaChartPullbackEquiv hf hf' sq Ua Vb Ua' Vb' hba ha'a hb'a' hb'b D₀ F₀ G₀
-          (((Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
+          (((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
             (homOfLE (Y'.basicOpen_le b')).op
             (Scheme.Modules.pullbackSection sq.cover (omega f hf) V.val V'.val hV'V t)) =
         (omega f' hf').presheaf.map (homOfLE (Y'.basicOpen_le b')).op
           (omegaChartPullbackEquiv hf hf' sq U V U' V' hVU hU'U hV'U' hV'V D F G
             (Scheme.Modules.pullbackSection sq.cover (omega f hf) V.val V'.val hV'V t)) := by
     intro t
-    have h₁ : ((Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
+    have h₁ : ((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
         (homOfLE (Y'.basicOpen_le b')).op
           (Scheme.Modules.pullbackSection sq.cover (omega f hf) V.val V'.val hV'V t) =
         Scheme.Modules.pullbackSection sq.cover (omega f hf) Vb.val Vb'.val hb'b
@@ -160,24 +162,24 @@ theorem omegaChartPullbackEquiv_restrict (U : X.affineOpens) (V : Y.affineOpens)
         Ua'.val) := IsScalarTower.of_algebraMap_eq' (by
       change (sq.base.appLE U.val Ua'.val hUa').hom = (sq.base.appLE Ua.val Ua'.val ha'a).hom.comp
         (X.presheaf.map (homOfLE (X.basicOpen_le a)).op).hom
-      rw [← CommRingCat.hom_comp, Scheme.Hom.map_appLE])
+      rw [← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.map_appLE])
     have : IsScalarTower Γ(Y, V.val) Γ(Y, Vb.val) Γ(Y',
         Vb'.val) := IsScalarTower.of_algebraMap_eq' (by
       change (sq.cover.appLE V.val Vb'.val hVb').hom = (sq.cover.appLE Vb.val Vb'.val hb'b).hom.comp
         (Y.presheaf.map (homOfLE (Y.basicOpen_le b)).op).hom
-      rw [← CommRingCat.hom_comp, Scheme.Hom.map_appLE])
+      rw [← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.map_appLE])
     have : IsScalarTower Γ(X, U.val) Γ(X', U'.val) Γ(X',
         Ua'.val) := IsScalarTower.of_algebraMap_eq' (by
       change (sq.base.appLE U.val Ua'.val hUa').hom =
         (X'.presheaf.map (homOfLE (X'.basicOpen_le a')).op).hom.comp
           (sq.base.appLE U.val U'.val hU'U).hom
-      rw [← CommRingCat.hom_comp, Scheme.Hom.appLE_map])
+      rw [← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appLE_map])
     have : IsScalarTower Γ(Y, V.val) Γ(Y', V'.val) Γ(Y',
         Vb'.val) := IsScalarTower.of_algebraMap_eq' (by
       change (sq.cover.appLE V.val Vb'.val hVb').hom =
         (Y'.presheaf.map (homOfLE (Y'.basicOpen_le b')).op).hom.comp
           (sq.cover.appLE V.val V'.val hV'V).hom
-      rw [← CommRingCat.hom_comp, Scheme.Hom.appLE_map])
+      rw [← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appLE_map])
     let D₃ := D₀.comp DY
     have h₃ : omegaBaseChange D₃ F G₀ (1 ⊗ₜ (omegaData f hf).localEquiv U V hVU F t) =
         omegaBaseChange D₀ F₀ G₀ (1 ⊗ₜ omegaBaseChange DY F F₀
@@ -202,21 +204,21 @@ theorem omegaChartPullbackEquiv_restrict (U : X.affineOpens) (V : Y.affineOpens)
         pullbackSectionsTensorEquiv_one_tmul sq.cover (omega f hf) V V' hV'V t
       rw [show y ⊗ₜ[Γ(Y, V.val)] t = y • ((1 : Γ(Y', V'.val)) ⊗ₜ t) by
         rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one], map_smul, h1]
-      set p : Γ((Scheme.Modules.pullback sq.cover).obj (omega f hf), V'.val) :=
+      set p : Γ((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf), V'.val) :=
         Scheme.Modules.pullbackSection sq.cover (omega f hf) V.val V'.val hV'V t
-      have e₁ := Scheme.Modules.map_smul ((Scheme.Modules.pullback sq.cover).obj (omega f hf))
+      have e₁ := AlgebraicGeometry.Scheme.Modules.map_smul ((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf))
         (homOfLE (Y'.basicOpen_le b')) y p
       have e₂ := (omegaChartPullbackEquiv hf hf' sq U V U' V' hVU hU'U hV'U' hV'V D F G).map_smul
         y p
-      have e₃ := Scheme.Modules.map_smul (omega f' hf') (homOfLE (Y'.basicOpen_le b')) y
+      have e₃ := AlgebraicGeometry.Scheme.Modules.map_smul (omega f' hf') (homOfLE (Y'.basicOpen_le b')) y
         (omegaChartPullbackEquiv hf hf' sq U V U' V' hVU hU'U hV'U' hV'V D F G p)
       calc _ = omegaChartPullbackEquiv hf hf' sq Ua Vb Ua' Vb' hba ha'a hb'a' hb'b D₀ F₀ G₀
             (Y'.presheaf.map (homOfLE (Y'.basicOpen_le b')).op y •
-              ((Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
+              ((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
                 (homOfLE (Y'.basicOpen_le b')).op p) := congrArg _ e₁
         _ = Y'.presheaf.map (homOfLE (Y'.basicOpen_le b')).op y •
             omegaChartPullbackEquiv hf hf' sq Ua Vb Ua' Vb' hba ha'a hb'a' hb'b D₀ F₀ G₀
-              (((Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
+              (((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
                 (homOfLE (Y'.basicOpen_le b')).op p) := map_smul _ _ _
         _ = Y'.presheaf.map (homOfLE (Y'.basicOpen_le b')).op y •
             (omega f' hf').presheaf.map (homOfLE (Y'.basicOpen_le b')).op
@@ -254,9 +256,9 @@ theorem omegaChartPullbackEquiv_restrict_of_eq (U : X.affineOpens) (V : Y.affine
       (G : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val))
       (F₀ : FiniteOpenFactorization.{u, u, u} Γ(X, U₀.val) Γ(Y, V₀.val))
       (G₀ : FiniteOpenFactorization.{u, u, u} Γ(X', U'₀.val) Γ(Y', V'₀.val))
-      (s : Γ((Scheme.Modules.pullback sq.cover).obj (omega f hf), V'.val)),
+      (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf), V'.val)),
       omegaChartPullbackEquiv hf hf' sq U₀ V₀ U'₀ V'₀ hV₀U₀ hU'₀U₀ hV'₀U'₀ hV'₀V₀ D₀ F₀ G₀
-          (((Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
+          (((AlgebraicGeometry.Scheme.Modules.pullback sq.cover).obj (omega f hf)).presheaf.map
             (homOfLE hle).op s) =
         (omega f' hf').presheaf.map (homOfLE hle).op
           (omegaChartPullbackEquiv hf hf' sq U V U' V' hVU hU'U hV'U' hV'V D F G s) := by
@@ -270,3 +272,4 @@ theorem omegaChartPullbackEquiv_restrict_of_eq (U : X.affineOpens) (V : Y.affine
     hV₀U₀ hU'₀U₀ hV'₀U'₀ hV'₀V₀
 
 end AlgebraicGeometry.TateMap
+end Stacks

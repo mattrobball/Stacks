@@ -133,7 +133,7 @@ proof goes through is available there and at no other model; it is also the only
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 public section
 
@@ -165,7 +165,7 @@ to left, an object of the shift closure comes with an isomorphism `Z ≅ K⟦n�
 of `Z` vanishes exactly when its transport along that isomorphism does. -/
 theorem rightOrthogonal_koszulObject_iff
     (E : DerivedCategory (Spec (CommRingCat.of A)).Modules) :
-    ((singleton (koszulObject f)).shiftClosure ℤ).rightOrthogonal E ↔
+    ((ObjectProperty.singleton (koszulObject f)).shiftClosure ℤ).rightOrthogonal E ↔
       ∀ (n : ℤ) (g : (koszulObject f)⟦n⟧ ⟶ E), g = 0 := by
   refine ⟨fun h n g => h g ⟨koszulObject f, n, Iso.refl _, ofObj_apply _ ()⟩, ?_⟩
   rintro h Z g ⟨W, n, e, hW⟩
@@ -188,7 +188,7 @@ theorem hom_koszulObject_eq_zero_of_isIso_unit
     (h : IsIso ((derivedRestrictPushforwardAdjunction (openComplement f).ι).unit.app E)) :
     ∀ (n : ℤ) (g : (koszulObject f)⟦n⟧ ⟶ E), g = 0 :=
   (rightOrthogonal_koszulObject_iff f E).1
-    (rightOrthogonal_shiftClosure_singleton_of_isIso_unit
+    (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_of_isIso_unit
       (derivedRestrictPushforwardAdjunction (openComplement f).ι)
       (Stacks.Koszul.OpenComplement.isZero_derivedRestrict_koszulObject f) h)
 
@@ -225,7 +225,7 @@ theorem isIso_unit_iff_hom_koszulObject_eq_zero
     IsIso ((derivedRestrictPushforwardAdjunction (openComplement f).ι).unit.app E) ↔
       ∀ (n : ℤ) (g : (koszulObject f)⟦n⟧ ⟶ E), g = 0 :=
   ⟨hom_koszulObject_eq_zero_of_isIso_unit f E,
-    fun h => isIso_unit_of_rightOrthogonal_shiftClosure_singleton
+    fun h => CategoryTheory.ObjectProperty.isIso_unit_of_rightOrthogonal_shiftClosure_singleton
       (derivedRestrictPushforwardAdjunction (openComplement f).ι)
       (Stacks.Koszul.OpenComplement.isZero_derivedRestrict_koszulObject f) inferInstance
       (fun M hM hortho => hdet M hM ((rightOrthogonal_koszulObject_iff f M).1 hortho))
@@ -270,12 +270,12 @@ theorem isIso_unit_of_hom_koszulObject_eq_zero
   have hLM : IsZero ((derivedRestrict (openComplement f).ι).obj M) :=
     Triangle.isZero₃_of_isIso₁ _
       ((derivedRestrict (openComplement f).ι).map_distinguished _ hT)
-      (isIso_map_unit_of_isIso_counit
+      (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit
         (derivedRestrictPushforwardAdjunction (openComplement f).ι) E inferInstance)
   have hortho : ∀ (n : ℤ) (g : (koszulObject f)⟦n⟧ ⟶ M), g = 0 :=
     (rightOrthogonal_koszulObject_iff f M).1
       (ext_of_isTriangulatedClosed₃ _ _ hT ((rightOrthogonal_koszulObject_iff f E).2 h)
-        (rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj
+        (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj
           (derivedRestrictPushforwardAdjunction (openComplement f).ι)
           (Stacks.Koszul.OpenComplement.isZero_derivedRestrict_koszulObject f) _))
   have hQM := AlgebraicGeometry.derivedCategoryB_obj₃_of_distTriang _ hT hE

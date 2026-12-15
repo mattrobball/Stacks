@@ -98,12 +98,12 @@ sheaf. At every point `x` of `X`,
 where the submodule `(Z·D)_x` of `D_x` is the argument `Q`, pinned by `hQ`. -/
 public theorem length_quotient_stalk_mul_isEffectiveCartierDivisor_eq {X : Scheme.{u}}
     (D Z : X.IdealSheafData) (hD : IsEffectiveCartierDivisor D) (x : X)
-    (Q : Submodule ↑(X.presheaf.stalk x) ↥(IdealSheafData.stalk D x))
-    (hQ : Q = Submodule.comap (Submodule.subtype (IdealSheafData.stalk D x))
-      (IdealSheafData.stalk (Z * D) x)) :
-    Module.length ↑(X.presheaf.stalk x) (↥(IdealSheafData.stalk D x) ⧸ Q) =
+    (Q : Submodule ↑(X.presheaf.stalk x) ↥(AlgebraicGeometry.IdealSheafData.stalk D x))
+    (hQ : Q = Submodule.comap (Submodule.subtype (AlgebraicGeometry.IdealSheafData.stalk D x))
+      (AlgebraicGeometry.IdealSheafData.stalk (Z * D) x)) :
+    Module.length ↑(X.presheaf.stalk x) (↥(AlgebraicGeometry.IdealSheafData.stalk D x) ⧸ Q) =
       Module.length ↑(X.presheaf.stalk x)
-        (↑(X.presheaf.stalk x) ⧸ IdealSheafData.stalk Z x) := by
+        (↑(X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk Z x) := by
   obtain ⟨t, ht, hspan⟩ :=
     AlgebraicGeometry.exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor D hD x
   refine Stacks.Length.length_quotient_comap_subtype_mul_eq ht hspan _ Q ?_

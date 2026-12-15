@@ -45,15 +45,17 @@ contained has no points.
 * [Stacks Project, Tag 0830](https://stacks.math.columbia.edu/tag/0830)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -88,3 +90,4 @@ theorem range_pointsMap_ι_eq_empty_of_le_sheafify_bot {Z : Subfunctor Y}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

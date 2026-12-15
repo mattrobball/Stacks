@@ -54,24 +54,26 @@ induction, each against a pair of semilinear maps named separately
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- The family of germ maps is semilinear along `AlgebraicGeometry.Space.pointRingGerm`. -/
 theorem inverseFamily_smul {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     (U : SmallEtale B S hS X) (y : (etaleSitePoint B S hS X x hX).fiber.obj U)
     (a : chartRing B S hS X hX U) (s : F.val.obj (op U)) :
     inverseFamily B S hS hX V F W hw hW U y (a • s) =
@@ -92,9 +94,9 @@ theorem inverseFamily_smul {x : GeometricPoint B S hS X}
 /-- The inverse is linear over the fibre of the structure sheaf, not merely additive. -/
 theorem chartStalkTensorFibreInverse_smul {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     (r : ↥(etalePointFiber B S hS hX x))
     (z : ↥(geometricModuleStalkLarge B S hS hX x F)) :
     chartStalkTensorFibreInverse B S hS hX V F W hw hW (r • z) =
@@ -113,11 +115,11 @@ theorem chartZariskiSectionGerm_jointly_surjective_affine {x : GeometricPoint B 
     (z : ↥(chartZariskiModuleStalkLarge B S hS hX V F)) :
     ∃ (W' : (etaleChartScheme B S hS V.chart).Opens) (_hle : W' ≤ W)
       (hw' : chartPoint B S hS X V ∈ W')
-      (_ : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W')))
+      (_ : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W')))
       (s : F.val.obj (op ((chartOpens B S hS V.chart).obj W'))),
       chartZariskiSectionGermLarge B S hS hX V F W' hw' s = z := by
   obtain ⟨W₁, hw₁, s₁, rfl⟩ := chartZariskiSectionGerm_jointly_surjective B S hS hX V F z
-  obtain ⟨W', hW'aff, hw', hsub⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W', hW'aff, hw', hsub⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show chartPoint B S hS X V ∈ W ⊓ W₁ from ⟨hw, hw₁⟩)
   refine ⟨W', le_trans hsub inf_le_left, hw', hW'aff,
     F.val.map ((chartOpens B S hS V.chart).map
@@ -138,12 +140,12 @@ noncomputable abbrev chartOpenInclusion {x : GeometricPoint B S hS X}
 agree on sections restricted from `W`. -/
 theorem affineSectionDesc_chartOpen_aux {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     (W' : (etaleChartScheme B S hS V.chart).Opens) (hle : W' ≤ W)
     (hw' : chartPoint B S hS X V ∈ W')
-    (hW' : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W')))
+    (hW' : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W')))
     (t : F.val.obj (op ((chartOpens B S hS V.chart).obj W))) :
     affineSectionDesc B S hS hX V F W hw hW
           (chartOpenInclusion B S hS V W hw W' hle hw') hW'
@@ -161,11 +163,11 @@ theorem affineSectionDesc_chartOpen_aux {x : GeometricPoint B S hS X}
 the chart agree if they agree on the restrictions of sections over `W`. -/
 private theorem semilinear_ext_of_chartOpenRestrict {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     {M : SmallEtaleNeighborhood x} (φ : M ⟶ chartOpenNeighborhood B S hS V W hw)
-    (hM : IsAffine (chartScheme M.chart)) {E P : Type u} [CommRing E] [AddCommGroup P]
+    (hM : AlgebraicGeometry.IsAffine (chartScheme M.chart)) {E P : Type u} [CommRing E] [AddCommGroup P]
     [Module E P] (l : chartRing B S hS X hX M.chart →+* E)
     (h₁ h₂ : F.val.obj (op M.chart) →ₛₗ[l] P)
     (he : ∀ t : F.val.obj (op ((chartOpens B S hS V.chart).obj W)),
@@ -188,12 +190,12 @@ in `W` whose étale chart is affine, the extended germ map of
 `AlgebraicGeometry.Space.affineSectionDesc` is the germ map of that open. -/
 theorem affineSectionDesc_chartOpen {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     (W' : (etaleChartScheme B S hS V.chart).Opens) (hle : W' ≤ W)
     (hw' : chartPoint B S hS X V ∈ W')
-    (hW' : IsAffine (chartScheme (chartOpenNeighborhood B S hS V W' hw').chart))
+    (hW' : AlgebraicGeometry.IsAffine (chartScheme (chartOpenNeighborhood B S hS V W' hw').chart))
     (s : F.val.obj (op (chartOpenNeighborhood B S hS V W' hw').chart)) :
     affineSectionDesc B S hS hX V F W hw hW
         (chartOpenInclusion B S hS V W hw W' hle hw') hW' s =
@@ -210,12 +212,12 @@ theorem affineSectionDesc_chartOpen {x : GeometricPoint B S hS X}
 to the base change of its Zariski germ. -/
 theorem chartStalkTensorFibreInverse_chartAffineGerm {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     (W' : (etaleChartScheme B S hS V.chart).Opens) (hle : W' ≤ W)
     (hw' : chartPoint B S hS X V ∈ W')
-    (hW' : IsAffine (chartScheme (chartOpenNeighborhood B S hS V W' hw').chart))
+    (hW' : AlgebraicGeometry.IsAffine (chartScheme (chartOpenNeighborhood B S hS V W' hw').chart))
     (s : F.val.obj (op (chartOpenNeighborhood B S hS V W' hw').chart)) :
     chartStalkTensorFibreInverse B S hS hX V F W hw hW
         (Stacks.moduleStalkLargeGerm (etaleSitePoint B S hS X x hX)
@@ -242,9 +244,9 @@ theorem chartStalkTensorFibreInverse_chartAffineGerm {x : GeometricPoint B S hS 
 /-- **The inverse is a left inverse of the fibre-level comparison map.** -/
 theorem chartStalkTensorFibre_leftInverse {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     (z : ↥(chartZariskiFibreTensor B S hS hX V F)) :
     chartStalkTensorFibreInverse B S hS hX V F W hw hW
         (chartStalkTensorFibreComparison B S hS hX V F z) = z := by
@@ -309,11 +311,11 @@ noncomputable def pointModuleGermSemilinear {x : GeometricPoint B S hS X}
 neighbourhood, as a semilinear map. -/
 noncomputable def comparisonAffineSectionDesc {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     {M : SmallEtaleNeighborhood x} (φ : M ⟶ chartOpenNeighborhood B S hS V W hw)
-    (hM : IsAffine (chartScheme M.chart)) :
+    (hM : AlgebraicGeometry.IsAffine (chartScheme M.chart)) :
     F.val.obj (op M.chart) →ₛₗ[pointRingGerm B S hS hX M]
       ↥(geometricModuleStalkLarge B S hS hX x F) where
   toFun z := chartStalkTensorFibreComparison B S hS hX V F
@@ -331,11 +333,11 @@ noncomputable def comparisonAffineSectionDesc {x : GeometricPoint B S hS X}
 to the germ map of that neighbourhood. -/
 theorem chartStalkTensorFibreComparison_affineSectionDesc {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     {M : SmallEtaleNeighborhood x} (φ : M ⟶ chartOpenNeighborhood B S hS V W hw)
-    (hM : IsAffine (chartScheme M.chart)) (z : F.val.obj (op M.chart)) :
+    (hM : AlgebraicGeometry.IsAffine (chartScheme M.chart)) (z : F.val.obj (op M.chart)) :
     chartStalkTensorFibreComparison B S hS hX V F
         (affineSectionDesc B S hS hX V F W hw hW φ hM z) =
       Stacks.moduleStalkLargeGerm (etaleSitePoint B S hS X x hX)
@@ -366,9 +368,9 @@ theorem chartStalkTensorFibreComparison_affineSectionDesc {x : GeometricPoint B 
 /-- **The inverse is a right inverse of the fibre-level comparison map.** -/
 theorem chartStalkTensorFibre_rightInverse {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     (z : ↥(geometricModuleStalkLarge B S hS hX x F)) :
     chartStalkTensorFibreComparison B S hS hX V F
         (chartStalkTensorFibreInverse B S hS hX V F W hw hW z) = z := by
@@ -392,9 +394,9 @@ theorem chartStalkTensorFibre_rightInverse {x : GeometricPoint B S hS X}
 /-- **The comparison map of Stacks 05VP is bijective in its fibre-level form.** -/
 theorem bijective_chartStalkTensorFibreComparison {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W))) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W))) :
     Function.Bijective (chartStalkTensorFibreComparison B S hS hX V F) :=
   ⟨Function.LeftInverse.injective (chartStalkTensorFibre_leftInverse B S hS hX V F W hw hW),
     Function.RightInverse.surjective (chartStalkTensorFibre_rightInverse B S hS hX V F W hw hW)⟩
@@ -403,3 +405,4 @@ theorem bijective_chartStalkTensorFibreComparison {x : GeometricPoint B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

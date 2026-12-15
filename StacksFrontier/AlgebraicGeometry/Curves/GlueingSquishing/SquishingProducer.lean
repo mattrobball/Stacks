@@ -104,8 +104,8 @@ smaller open set still containing the contracted point. -/
 theorem epsilonCoefficientAt_res {k : Type u} [Field k] {X : Scheme.{u}}
     (θ : Spec (.of (DualNumber k)) ⟶ X) {U V : X.Opens} (hVU : V ≤ U)
     (hV : θ.base (IsLocalRing.closedPoint (DualNumber k)) ∈ V) (s : Γ(X, U)) :
-    epsilonCoefficientAt θ V hV ((X.presheaf.map (homOfLE hVU).op).hom s) =
-      epsilonCoefficientAt θ U (hVU hV) s :=
+    AlgebraicGeometry.epsilonCoefficientAt θ V hV ((X.presheaf.map (homOfLE hVU).op).hom s) =
+      AlgebraicGeometry.epsilonCoefficientAt θ U (hVU hV) s :=
   congrArg TrivSqZeroExt.snd (sectionsToDualNumber_res θ hVU hV s)
 
 /-- The `ε`-coefficient along a tangent vector, as a homomorphism of additive groups: it is the
@@ -113,7 +113,7 @@ theorem epsilonCoefficientAt_res {k : Type u} [Field k] {X : Scheme.{u}}
 def epsilonCoefficientAddHom {k : Type u} [Field k] {X : Scheme.{u}}
     (θ : Spec (.of (DualNumber k)) ⟶ X) (U : X.Opens)
     (hθ : θ.base (IsLocalRing.closedPoint (DualNumber k)) ∈ U) : Γ(X, U) →+ k where
-  toFun := epsilonCoefficientAt θ U hθ
+  toFun := AlgebraicGeometry.epsilonCoefficientAt θ U hθ
   map_zero' := by
     change (sectionsToDualNumber θ U hθ 0).snd = 0
     rw [map_zero, TrivSqZeroExt.snd_zero]
@@ -141,9 +141,9 @@ def epsilonCoefficientCocone {k : Type u} [Field k] {X' X : Scheme.{u}} (f : X' 
     have hpre : f ⁻¹ᵁ V.unop.val ≤ f ⁻¹ᵁ U.unop.val := fun z hz => hVU hz
     have hpt : θ.base (IsLocalRing.closedPoint (DualNumber k)) ∈ f ⁻¹ᵁ V.unop.val := V.unop.property
     ext s
-    change epsilonCoefficientAt θ (f ⁻¹ᵁ V.unop.val) hpt
+    change AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ V.unop.val) hpt
         ((X'.presheaf.map (homOfLE hpre).op).hom s) =
-      epsilonCoefficientAt θ (f ⁻¹ᵁ U.unop.val) (hpre hpt) s
+      AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ U.unop.val) (hpre hpt) s
     exact epsilonCoefficientAt_res θ hpre hpt s
 
 /-- The `ε`-coefficient on the stalk of `f_*𝒪_{X'}` at the contracted point. -/
@@ -160,7 +160,7 @@ theorem epsilonCoefficientStalkMap_germ {k : Type u} [Field k] {X' X : Scheme.{u
     epsilonCoefficientStalkMap f θ
         ((pushforwardAddSheaf f).presheaf.germ U
           ((θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k))) hx s) =
-      epsilonCoefficientAt θ (f ⁻¹ᵁ U) hx s := by
+      AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ U) hx s := by
   let J := (OpenNhds.inclusion
     (f.base (θ.base (IsLocalRing.closedPoint (DualNumber k))))).op ⋙
       (pushforwardAddSheaf f).presheaf
@@ -173,7 +173,7 @@ theorem epsilonCoefficientStalkMap_germ {k : Type u} [Field k] {X' X : Scheme.{u
 adjunction. -/
 def epsilonCoefficientSheafHom {k : Type u} [Field k] {X' X : Scheme.{u}} (f : X' ⟶ X)
     (θ : Spec (.of (DualNumber k)) ⟶ X') :
-    pushforwardAddSheaf f ⟶ skyscraperAddSheaf (k := k) X
+    pushforwardAddSheaf f ⟶ AlgebraicGeometry.skyscraperAddSheaf (k := k) X
       ((θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k))) := by
   classical
   change pushforwardAddSheaf f ⟶
@@ -211,12 +211,12 @@ theorem epsilonCoefficientSheafHom_app {k : Type u} [Field k] {X' X : Scheme.{u}
     (hx : (θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k)) ∈ U) (s : Γ(X', f ⁻¹ᵁ U)) :
     (epsilonCoefficientSheafHom f θ).hom.app (op U) s =
       skyscraperAddSheafMk X ((θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k))) hx
-        (epsilonCoefficientAt θ (f ⁻¹ᵁ U) hx s) := by
+        (AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ U) hx s) := by
   apply (ConcreteCategory.bijective_of_isIso
     (eqToHom (skyscraperAddSheaf_obj_eq (k := k) X
       ((θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k))) hx))).1
   refine Eq.trans ?_ (eqToHom_skyscraperAddSheafMk X _ hx
-    (epsilonCoefficientAt θ (f ⁻¹ᵁ U) hx s)).symm
+    (AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ U) hx s)).symm
   refine ((CategoryTheory.comp_apply ((epsilonCoefficientSheafHom f θ).hom.app (op U))
       (eqToHom (skyscraperAddSheaf_obj_eq (k := k) X
         ((θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k))) hx)) s).symm.trans
@@ -239,7 +239,7 @@ theorem epsilonCoefficientAt_pointOfStalkHom {k : Type u} [Field k] {X' X : Sche
     (f : X' ⟶ X) [IsAffineHom f] {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
     (χ : (f.base _* X'.presheaf).stalk x ⟶ CommRingCat.of (DualNumber k))
     {W : X.Opens} (hxW : x ∈ W) (s : Γ(X', f ⁻¹ᵁ W)) :
-    epsilonCoefficientAt (pointOfStalkHom f hU hx χ) (f ⁻¹ᵁ W)
+    AlgebraicGeometry.epsilonCoefficientAt (pointOfStalkHom f hU hx χ) (f ⁻¹ᵁ W)
         (pointOfStalkHom_mem_preimage_of_mem f hU hx χ hxW
           (IsLocalRing.closedPoint (DualNumber k))) s =
       (χ.hom ((f.base _* X'.presheaf).germ W x hxW s)).snd :=
@@ -258,7 +258,7 @@ theorem epsilonCoefficientAt_app_eq_zero {k : Type u} [Field k] {X' X : Scheme.{
     (hχ : stalkPushforwardMap f (basePoint x) ≫ χ =
       Scheme.stalkClosedPointTo x ≫ CommRingCat.ofHom (algebraMap k (DualNumber k)))
     {W : X.Opens} (hxW : basePoint x ∈ W) (t : Γ(X, W)) :
-    epsilonCoefficientAt (pointOfStalkHom f hU hxU χ) (f ⁻¹ᵁ W)
+    AlgebraicGeometry.epsilonCoefficientAt (pointOfStalkHom f hU hxU χ) (f ⁻¹ᵁ W)
         (pointOfStalkHom_mem_preimage_of_mem f hU hxU χ hxW
           (IsLocalRing.closedPoint (DualNumber k))) ((f.app W).hom t) = 0 := by
   rw [epsilonCoefficientAt_pointOfStalkHom f hU hxU χ hxW]
@@ -375,7 +375,7 @@ theorem shortExact_epsilonCoefficient {k : Type u} [Field k] {X' X : Scheme.{u}}
     by_cases hyz : y = basePoint x
     · subst hyz
       have hzV := hz hy
-      have hcoef : epsilonCoefficientAt θ (f ⁻¹ᵁ V) hzV s = 0 := by
+      have hcoef : AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ V) hzV s = 0 := by
         refine skyscraperAddSheafMk_injective X _ hzV ?_
         rw [← epsilonCoefficientSheafHom_app f θ V hzV s, skyscraperAddSheafMk_zero]
         exact hs
@@ -405,7 +405,7 @@ theorem shortExact_epsilonCoefficient {k : Type u} [Field k] {X' X : Scheme.{u}}
       refine (ConcreteCategory.bijective_of_isIso
         (eqToHom (skyscraperAddSheaf_obj_eq (k := k) X _ hzVW))).1 ?_
       rw [epsilonCoefficientSheafHom_app f θ (V ⊓ W) hzVW, eqToHom_skyscraperAddSheafMk]
-      have hres : epsilonCoefficientAt θ (f ⁻¹ᵁ (V ⊓ W)) hzVW
+      have hres : AlgebraicGeometry.epsilonCoefficientAt θ (f ⁻¹ᵁ (V ⊓ W)) hzVW
           ((X'.presheaf.map
             (homOfLE (f.preimage_mono (inf_le_right : V ⊓ W ≤ W))).op).hom s') =
           (χ.hom ((f.base _* X'.presheaf).germ W (basePoint x) hxW s')).snd :=
@@ -460,7 +460,7 @@ theorem isPreimmersion_fromSpecPushforwardStalk {X' X : Scheme.{u}} (f : X' ⟶ 
   let : Algebra Γ(X, U) Γ(X', f ⁻¹ᵁ U) := (f.app U).hom.toAlgebra
   let : Algebra Γ(X', f ⁻¹ᵁ U) ((f.base _* X'.presheaf).stalk x) :=
     ((f.base _* X'.presheaf).germ U x hx).hom.toAlgebra
-  have := hU.isLocalization_pushforwardStalk f hx
+  have := (AlgebraicGeometry.IsAffineOpen.isLocalization_pushforwardStalk (hU := hU) f hx)
   have : IsPreimmersion (Spec.map ((f.base _* X'.presheaf).germ U x hx)) :=
     IsPreimmersion.of_isLocalization (S := (f.base _* X'.presheaf).stalk x)
       (Algebra.algebraMapSubmonoid Γ(X', f ⁻¹ᵁ U)
@@ -481,7 +481,7 @@ theorem isClosedImmersion_pointOfStalkHom {k : Type u} [Field k] {X' X : Scheme.
     [IsAffineHom f] {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
     (χ : (f.base _* X'.presheaf).stalk x ⟶ CommRingCat.of (DualNumber k))
     (hsurj : Function.Surjective χ.hom)
-    (hover : pointOfStalkHom f hU hx χ ≫ (X' ↘ Spec (.of k)) = dualNumberToBase k) :
+    (hover : pointOfStalkHom f hU hx χ ≫ (X' ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k) :
     IsClosedImmersion (pointOfStalkHom f hU hx χ) := by
   have := subsingleton_spec_dualNumber k
   set θ := pointOfStalkHom f hU hx χ with hθdef
@@ -503,7 +503,7 @@ theorem isClosedImmersion_pointOfStalkHom {k : Type u} [Field k] {X' X : Scheme.
     rw [(TrivSqZeroExt.fstHom k k k).commutes c]
     rfl
   have hsec : (Spec.map ι ≫ θ) ≫ (X' ↘ Spec (.of k)) = 𝟙 (Spec (.of k)) := by
-    rw [Category.assoc, hover, dualNumberToBase, ← Spec.map_comp, hidring, Spec.map_id]
+    rw [Category.assoc, hover, AlgebraicGeometry.dualNumberToBase, ← Spec.map_comp, hidring, Spec.map_id]
   have := isClosedImmersion_of_comp_eq_id (X' ↘ Spec (.of k)) (Spec.map ι ≫ θ) hsec
   have hrange' : Set.range (Spec.map ι ≫ θ).base = {θ.base p} :=
     Set.range_eq_singleton fun t => hconst _
@@ -543,12 +543,12 @@ theorem isSquishingTangentVector_pointOfStalkHom {k : Type u} [Field k] [IsAlgCl
       ∃ a : X.presheaf.stalk (basePoint x),
         (stalkPushforwardMap f (basePoint x)).hom a = b)
     (hsurj : ∀ c : k, ∃ b : (f.base _* X'.presheaf).stalk (basePoint x), (χ.hom b).snd = c) :
-    IsSquishingTangentVector f (pointOfStalkHom f hU hxU χ) := by
+    AlgebraicGeometry.IsSquishingTangentVector f (pointOfStalkHom f hU hxU χ) := by
   have := hW₀iso
   set θ := pointOfStalkHom f hU hxU χ with hθdef
-  have hcontract : θ ≫ f = dualNumberToBase k ≫ x :=
+  have hcontract : θ ≫ f = AlgebraicGeometry.dualNumberToBase k ≫ x :=
     pointOfStalkHom_comp f x hU hxU (CommRingCat.ofHom (algebraMap k (DualNumber k))) χ hχ
-  have hover : θ ≫ (X' ↘ Spec (.of k)) = dualNumberToBase k :=
+  have hover : θ ≫ (X' ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k :=
     comp_structureMorphism_of_comp_eq hf hx hcontract
   have hpt : (θ ≫ f).base (IsLocalRing.closedPoint (DualNumber k)) = basePoint x :=
     pointOfStalkHom_comp_base f x hU hxU χ hχ

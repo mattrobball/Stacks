@@ -59,15 +59,17 @@ reduction condition along the resulting isomorphism and
 * [Stacks Project, Tag 0AIN](https://stacks.math.columbia.edu/tag/0AIN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### From the reduction predicate to the bundled reduction datum -/
 
@@ -219,8 +221,8 @@ sense of Stacks 00X1. -/
 @[stacks 0DEC "(1) the induced morphism of sites `f_spaces,étale`"]
 theorem canonicalSpacesBaseChange_isMorphismOfSites (hX : IsFormalAlgebraicSpace B S hS X)
     (hY : IsFormalAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    (canonicalSpacesBaseChange hX hY f).functor.IsMorphismOfSites
-      (canonicalSpacesEtaleTopology hY) (canonicalSpacesEtaleTopology hX) :=
+    (CategoryTheory.Functor.IsMorphismOfSites (canonicalSpacesBaseChange hX hY f).functor
+      (canonicalSpacesEtaleTopology hY) (canonicalSpacesEtaleTopology hX)) :=
   (canonicalReduction hX).spacesBaseChange_isMorphismOfSites (canonicalReduction hY) f
 
 /-- **Stacks 0DEC, part (2).** The rule `f ↦ f_{spaces, étale}` is compatible with composition:
@@ -283,3 +285,4 @@ end Canonical
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

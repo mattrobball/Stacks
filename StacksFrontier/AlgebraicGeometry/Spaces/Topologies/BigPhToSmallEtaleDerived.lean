@@ -34,20 +34,22 @@ from the big ph topos of `X` to its small étale topos, the adjunctions `ε_X⁻
 * [Stacks Project, Tag 0DD7](https://stacks.math.columbia.edu/tag/0DD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 attribute [local instance] BigEtaleSpaceSite.bigToSmallAbelianInverseImage_additive
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite) (X : P.Spaces)
 
 /-- The inverse image `ε_X⁻¹` on abelian sheaves is additive. -/
@@ -179,3 +181,4 @@ def phToSmallEtale_abelianInverseImage_comp_restrictionIso :
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

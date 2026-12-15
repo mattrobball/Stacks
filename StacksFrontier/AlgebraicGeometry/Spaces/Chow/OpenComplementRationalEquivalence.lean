@@ -91,13 +91,15 @@ integral closed subspace `W'` of `X` whose point set pulls back along `j` to the
 * [Stacks Project, Tag 0EQ7](https://stacks.math.columbia.edu/tag/0EQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -105,7 +107,7 @@ attribute [local instance] pointTopology
 
 section ClosureImage
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The order of vanishing along a prime divisor is transported along a ring isomorphism of the
@@ -208,12 +210,12 @@ theorem IntegralClosedSubspace.isPullback_of_preimage_subspacePointSet
     AlgebraicGeometry.Space.isClosedSubspace_preimage B S hS j W'.subspace hX hU
       W'.isClosedSubspace
   have hsq : IsPullback (W'.subspace.fromPreimage j) (W'.subspace.preimage j).ι
-      W'.subspace.ι j := Subfunctor.isPullback_preimage j W'.subspace
+      W'.subspace.ι j := CategoryTheory.Subfunctor.isPullback_preimage j W'.subspace
   have hfromOpen : IsOpenImmersion B S hS (W'.subspace.fromPreimage j) :=
     isOpenImmersion_of_isPullback_of_isAlgebraicSpace B S hS hPc.1 hU W'.isClosedSubspace.1 hX
       hsq.flip hj
   have hPred : HasEtaleLocalProperty B S hS (W'.subspace.preimage j).toFunctor
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_of_isEtale B S hS hPc.1 W'.isClosedSubspace.1
       (isEtale_of_presheaf_etale B S hS
         (presheaf_etale_of_isOpenImmersion B S hS hfromOpen)) W'.isIntegralSpace.1
@@ -883,3 +885,4 @@ end Localization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -21,15 +21,17 @@ description of the internal Hom complex (Stacks 0A8X).
   `Γ(V, SheafHom^•(ε^* P̃, J)) ≅ Hom^•_A(P, J(V))`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable {A : CommRingCat.{u}} {B : BigEtaleSite.{u}} {hX : B.Contains (Spec A)}
+variable {A : CommRingCat.{u}} {B : BigEtaleSite.{u}} {hX : B.Contains (AlgebraicGeometry.Spec A)}
 
 /-- The slice universal property of `ε^*T`, as an additive equivalence. -/
 def sliceHomAddEquiv (M : ModuleCat.{u} A) (H : Mod A B hX) (V : Site A B hX) :
@@ -67,13 +69,13 @@ def homComplexSliceIso :
       (AddCommGrpCat.uliftFunctor.{u + 1}.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (P.HomComplex (((secA A B hX V).mapHomologicalComplex (ComplexShape.up ℤ)).obj J)) :=
   HomologicalComplex.Hom.isoOfComponents
-    (fun n => ((cochainAddEquiv (sliceHomAddEquivs P J V) n).trans
+    (fun n => ((Stacks.CochainComplex.HomComplex.cochainAddEquiv (sliceHomAddEquivs P J V) n).trans
       AddEquiv.ulift.symm).toAddCommGrpIso)
     (fun n m _ => by
       ext z
-      change ULift.up (δ n m (cochainAddEquiv (sliceHomAddEquivs P J V) n z)) =
-        ULift.up (cochainAddEquiv (sliceHomAddEquivs P J V) m (δ n m z))
-      exact congrArg ULift.up (δ_cochainAddEquiv (sliceHomAddEquivs P J V)
+      change ULift.up (δ n m (Stacks.CochainComplex.HomComplex.cochainAddEquiv (sliceHomAddEquivs P J V) n z)) =
+        ULift.up (Stacks.CochainComplex.HomComplex.cochainAddEquiv (sliceHomAddEquivs P J V) m (δ n m z))
+      exact congrArg ULift.up (Stacks.CochainComplex.HomComplex.δ_cochainAddEquiv (sliceHomAddEquivs P J V)
         (fun p q q' f => sliceHomEquivA_comp_right A B hX (P.X p) V f (J.d q q'))
         (fun p' p q f => sliceHomEquivA_comp_left A B hX (J.X q) V (P.d p' p) f) n m z))
 
@@ -84,8 +86,8 @@ lemma homComplexSliceIso_hom_apply (n : ℤ)
       (RingedSite.restrictComplex (Xs A B hX) J V) n) (p q : ℤ) (hpq : p + n = q) :
     ((homComplexSliceIso P J V).hom.f n z).down.v p q hpq =
       sliceHomAddEquiv (P.X p) (J.X q) V (z.v p q hpq) := by
-  change (cochainAddEquiv (sliceHomAddEquivs P J V) n z).v p q hpq = _
-  rw [cochainAddEquiv_v]
+  change (Stacks.CochainComplex.HomComplex.cochainAddEquiv (sliceHomAddEquivs P J V) n z).v p q hpq = _
+  rw [Stacks.CochainComplex.HomComplex.cochainAddEquiv_v]
 
 /-- **The sections over `V` of `SheafHom^•(ε^* P̃, J)` are `Hom^•_A(P, J(V))`**, up to the
 universe lift. -/
@@ -98,3 +100,4 @@ def sectionsHomIso :
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

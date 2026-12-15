@@ -68,9 +68,10 @@ spelling each side was built in.
 * [Stacks Project, Tag 04H9](https://stacks.math.columbia.edu/tag/04H9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe t w uX vX uY vY
@@ -230,3 +231,4 @@ theorem isLocallyRinged_iff_reflectsUnitsObj {ι : Type*}
 end AlgebraicGeometry.RingedSite.HomGeneral
 
 end
+end Stacks

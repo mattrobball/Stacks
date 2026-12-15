@@ -52,9 +52,10 @@ transport.
 * [Stacks Project, Tag 0957](https://stacks.math.columbia.edu/tag/0957)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -173,3 +174,4 @@ def localCohomologyOfRingLiftedBaseChangeIso (A : Type uA) (B : Type uB) [CommRi
 end Dualizing
 
 end
+end Stacks

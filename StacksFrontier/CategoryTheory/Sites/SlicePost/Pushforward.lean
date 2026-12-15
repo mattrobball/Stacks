@@ -78,7 +78,8 @@ Stacks 03CF has three further assertions, none of which follows from the above:
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory
 
@@ -146,3 +147,4 @@ noncomputable def sheafPullbackOverPostIso :
     ((sheafPushforwardContinuous_overPost_eq J K u V A).symm ▸ adjForgetV.comp adjU)
 
 end CategoryTheory
+end Stacks

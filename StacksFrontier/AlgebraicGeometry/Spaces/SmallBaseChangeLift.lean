@@ -31,13 +31,15 @@ property, and deduces that base change of charts carries the fibre products of
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+namespace Stacks
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
 
 /-- The projection of a base-changed chart to the original chart, on objects of the big site. -/
@@ -237,3 +239,4 @@ theorem pointsCover_smallBaseChange {K : Type*} {W : K → SmallEtale B S hS Y.o
   exact ⟨k, q, hq⟩
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -28,9 +28,9 @@ adjoint of `Rg_* : D_QCoh(𝒪_Y) ⥤ D_QCoh(𝒪_X)`. For `E ∈ D_QCoh(𝒪_X)
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -53,7 +53,7 @@ def singleDerivedPushforwardHomologyIso :
     (fun _ => isGE_derivedPushforward_obj' g _ 0)
     (fun J hJ => Stacks.DerivedFunctor.isIso_unit_app_single_of_injective
       (Scheme.Modules.pushforward g) (derivedPushforward g) (derivedPushforwardUnit g)
-      (exists_quasiIso_isKInjective_ringCatSheaf Y) J hJ)
+      (AlgebraicGeometry.exists_quasiIso_isKInjective_ringCatSheaf Y) J hJ)
 
 /-- For `g` affine and `M` quasi-coherent, `Rg_*(M[0])` is concentrated in degree `0`. -/
 theorem isLE_derivedPushforward_single [IsAffineHom g] (M : Y.Modules) [M.IsQuasicoherent] :
@@ -87,7 +87,7 @@ variable {g} (E : quasiCoherentDerivedCategory X) [((twisted g).obj E).obj.IsGE 
 /-- The morphism `M[0] ⟶ a(E)` whose `H⁰` is a given `M ⟶ H⁰(a(E))`. -/
 def liftSingle {M : Y.Modules} (φ : M ⟶ zeroTwisted g E) :
     (singleFunctor Y.Modules 0).obj M ⟶ ((twisted g).obj E).obj :=
-  (Equiv.ofBijective _ (bijective_homologyFunctor_map_of_isLE_of_isGE
+  (Equiv.ofBijective _ (Stacks.DerivedCategory.bijective_homologyFunctor_map_of_isLE_of_isGE
     ((singleFunctor Y.Modules 0).obj M) ((twisted g).obj E).obj 0)).symm
       ((singleFunctorCompHomologyFunctorIso Y.Modules 0).hom.app M ≫ φ)
 
@@ -95,13 +95,13 @@ def liftSingle {M : Y.Modules} (φ : M ⟶ zeroTwisted g E) :
 theorem homology_map_liftSingle {M : Y.Modules} (φ : M ⟶ zeroTwisted g E) :
     (homologyFunctor Y.Modules 0).map (liftSingle E φ) =
       (singleFunctorCompHomologyFunctorIso Y.Modules 0).hom.app M ≫ φ :=
-  (Equiv.ofBijective _ (bijective_homologyFunctor_map_of_isLE_of_isGE
+  (Equiv.ofBijective _ (Stacks.DerivedCategory.bijective_homologyFunctor_map_of_isLE_of_isGE
     ((singleFunctor Y.Modules 0).obj M) ((twisted g).obj E).obj 0)).apply_symm_apply _
 
 /-- `liftSingle` is natural in `M`: `liftSingle E (ψ ≫ φ) = ψ[0] ≫ liftSingle E φ`. -/
 theorem liftSingle_comp {M M' : Y.Modules} (ψ : M' ⟶ M) (φ : M ⟶ zeroTwisted g E) :
     liftSingle E (ψ ≫ φ) = (singleFunctor Y.Modules 0).map ψ ≫ liftSingle E φ := by
-  apply (bijective_homologyFunctor_map_of_isLE_of_isGE
+  apply (Stacks.DerivedCategory.bijective_homologyFunctor_map_of_isLE_of_isGE
     ((singleFunctor Y.Modules 0).obj M') ((twisted g).obj E).obj 0).1
   dsimp only
   rw [homology_map_liftSingle, Functor.map_comp, homology_map_liftSingle]
@@ -144,7 +144,7 @@ theorem trace_naturality (E' : quasiCoherentDerivedCategory X)
   rw [← dualityMap_eq, trace, dualityMap, dualityMap]
   have hl : liftSingle E' ((homologyFunctor Y.Modules 0).map ((twisted g).map η).hom) =
       liftSingle E (𝟙 _) ≫ ((twisted g).map η).hom := by
-    apply (bijective_homologyFunctor_map_of_isLE_of_isGE _ ((twisted g).obj E').obj 0).1
+    apply (Stacks.DerivedCategory.bijective_homologyFunctor_map_of_isLE_of_isGE _ ((twisted g).obj E').obj 0).1
     dsimp only
     rw [homology_map_liftSingle, Functor.map_comp, homology_map_liftSingle]
     simp
@@ -171,7 +171,7 @@ theorem bijective_dualityMap [IsAffineHom g] [E.obj.IsGE 0] (M : Y.Modules) [M.I
     ⟨(singleFunctor Y.Modules 0).obj M,
       DerivedPushforward.derivedCategoryB_singleFunctor_obj M inferInstance⟩
   have hlift : Function.Bijective (liftSingle (g := g) E (M := M)) := by
-    refine (Equiv.ofBijective _ (bijective_homologyFunctor_map_of_isLE_of_isGE
+    refine (Equiv.ofBijective _ (Stacks.DerivedCategory.bijective_homologyFunctor_map_of_isLE_of_isGE
       ((singleFunctor Y.Modules 0).obj M) ((twisted g).obj E).obj 0)).symm.bijective.comp ?_
     exact bijective_iso_comp ((singleFunctorCompHomologyFunctorIso Y.Modules 0).app M)
   have hadj : Function.Bijective (fun ψ : (singleFunctor Y.Modules 0).obj M ⟶
@@ -193,7 +193,7 @@ theorem bijective_dualityMap [IsAffineHom g] [E.obj.IsGE 0] (M : Y.Modules) [M.I
   have hH : Function.Bijective (fun χ : (derivedPushforward g).obj
       ((singleFunctor Y.Modules 0).obj M) ⟶ E.obj => (homologyFunctor X.Modules 0).map χ) := by
     have := isLE_derivedPushforward_single g M
-    exact bijective_homologyFunctor_map_of_isLE_of_isGE _ _ 0
+    exact Stacks.DerivedCategory.bijective_homologyFunctor_map_of_isLE_of_isGE _ _ 0
   have hpre : Function.Bijective (fun χ : (homologyFunctor X.Modules 0).obj
       ((derivedPushforward g).obj ((singleFunctor Y.Modules 0).obj M)) ⟶
         (homologyFunctor X.Modules 0).obj E.obj =>
@@ -207,7 +207,7 @@ section Restriction
 
 open OpenImmersion
 
-variable {X Y : Scheme.{u}} (g : Y ⟶ X) [IsProper g] [IsNoetherian X] [IsNoetherian Y]
+variable {X Y : Scheme.{u}} (g : Y ⟶ X) [IsProper g] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
   (U : X.Opens)
 
 /-- An open subscheme of a Noetherian scheme is quasi-compact. -/
@@ -273,7 +273,7 @@ theorem isIso_restrict_homology_twisted_map_structureUnit :
       ((derivedRestrict (g ⁻¹ᵁ U).ι).map ((twisted g).map (structureUnit U)).hom)) :=
     inferInstance
   exact (NatIso.isIso_map_iff
-    ((Scheme.Modules.restrictFunctor (g ⁻¹ᵁ U).ι).mapDerivedCategoryHomologyIso 0) _).1 h₂
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor (g ⁻¹ᵁ U).ι) 0)) _).1 h₂
 
 omit [IsProper g] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] in
 /-- The base change square of `U ⟶ X` along `g`. -/
@@ -428,7 +428,7 @@ theorem bijective_app_homology_structureUnit :
   have : IsIso ((Scheme.Modules.restrictFunctor U.ι).map
       ((homologyFunctor X.Modules 0).map (structureUnit U).hom)) :=
     (NatIso.isIso_map_iff
-      ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryHomologyIso 0) _).1 h₂
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor U.ι) 0)) _).1 h₂
   exact bijective_app_of_isIso_restrict _ _
 
 /-- `j^*𝒪_X` lies in `D^{≥0}`. -/

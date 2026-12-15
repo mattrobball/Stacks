@@ -73,6 +73,7 @@ by the site.
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -94,6 +95,7 @@ theorem isIso_of_isColimit_cofork {D : Type u} [Category.{v} D] {X Y : D} {f g :
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- **Two sections of a presheaf of types with the same image under a locally injective morphism
 agree along the arrows of a covering sieve.**  The sieve is the equalizer sieve of the two
@@ -102,16 +104,17 @@ sections, whose arrows are by definition those along which they agree.
 This is the plain form of `CategoryTheory.Presheaf.IsLocallyInjective` which the sheaf-condition
 arguments of a big site consume. -/
 theorem exists_mem_forall_map_eq {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-    {F G : Cᵒᵖ ⥤ Type w} (θ : F ⟶ G) [IsLocallyInjective J θ] (Z : C) (x y : F.obj (op Z))
+    {F G : Cᵒᵖ ⥤ Type w} (θ : F ⟶ G) [CategoryTheory.Presheaf.IsLocallyInjective J θ] (Z : C) (x y : F.obj (op Z))
     (h : θ.app (op Z) x = θ.app (op Z) y) :
     ∃ S : Sieve Z, S ∈ J Z ∧ ∀ ⦃V : C⦄ (f : V ⟶ Z), S f → F.map f.op x = F.map f.op y := by
-  refine ⟨equalizerSieve (F := F) (X := op Z) x y, equalizerSieve_mem J θ x y h,
+  refine ⟨CategoryTheory.Presheaf.equalizerSieve (F := F) (X := op Z) x y, CategoryTheory.Presheaf.equalizerSieve_mem J θ x y h,
     fun _ _ hf => ?_⟩
   exact hf
 
 end CategoryTheory.Presheaf
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
   [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -123,20 +126,20 @@ The target of the counit is spelled as the sheafification of the presheaf of sec
 definitionally but not syntactically the value there of the composite of the two adjoint
 functors. -/
 noncomputable def sheafificationCounit (M : SheafOfModules.{m} R) :
-    (sheafification.{m} (𝟙 R.obj)).obj M.val ⟶ M :=
-  (sheafificationAdjunction (𝟙 R.obj)).counit.app M
+    (_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).obj M.val ⟶ M :=
+  (_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit.app M
 
 /-- The comparison `sheafificationCounit M` of a sheaf of modules with the sheafification of its
 presheaf of sections is an isomorphism. -/
 instance (M : SheafOfModules.{m} R) : IsIso (sheafificationCounit M) :=
-  inferInstanceAs (IsIso ((sheafificationAdjunction (𝟙 R.obj)).counit.app M))
+  inferInstanceAs (IsIso ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit.app M))
 
 /-- The comparison of a sheaf of modules with the sheafification of its presheaf of sections is
 natural. -/
 lemma sheafificationCounit_naturality {M N : SheafOfModules.{m} R} (f : M ⟶ N) :
-    (sheafification.{m} (𝟙 R.obj)).map f.val ≫ sheafificationCounit N =
+    (_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map f.val ≫ sheafificationCounit N =
       sheafificationCounit M ≫ f :=
-  (sheafificationAdjunction (𝟙 R.obj)).counit.naturality f
+  (_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit.naturality f
 
 /-- The sheafification unit is locally injective, which is what
 `CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective` says about the sheafification of
@@ -144,8 +147,8 @@ presheaves of abelian groups: the underlying morphism of presheaves of abelian g
 is that sheafification unit. -/
 instance isLocallyInjective_toPresheaf_map_sheafificationAdjunction_unit_app
     (M : PresheafOfModules.{m} R.obj) :
-    Presheaf.IsLocallyInjective J ((toPresheaf R.obj).map
-      ((sheafificationAdjunction (𝟙 R.obj)).unit.app M)) :=
+    Presheaf.IsLocallyInjective J ((_root_.PresheafOfModules.toPresheaf R.obj).map
+      ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app M)) :=
   inferInstanceAs (Presheaf.IsLocallyInjective J (CategoryTheory.toSheafify J M.presheaf))
 
 /-- **A cokernel in sheaves of modules, read through the sheafification counit, is a cokernel of
@@ -159,7 +162,7 @@ noncomputable def isColimit_cokernelCofork_sheafification_val
     IsColimit (CokernelCofork.ofπ (sheafificationCounit P ≫ b)
       (by rw [← Category.assoc, sheafificationCounit_naturality a, Category.assoc, hab,
         comp_zero]) :
-      Cofork ((sheafification.{m} (𝟙 R.obj)).map a.val) 0) := by
+      Cofork ((_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map a.val) 0) := by
   refine Cofork.isColimitOfIsos _ hN _ (asIso (sheafificationCounit Q)).symm
     (asIso (sheafificationCounit P)).symm (Iso.refl N) ?_ ?_ ?_
   · dsimp only [Iso.symm_hom, asIso_inv]
@@ -181,15 +184,15 @@ projections, hence is an isomorphism, from which the comparison itself is one. -
 theorem isIso_sheafification_map_cokernelDesc
     {Q P N : SheafOfModules.{m} R} (a : Q ⟶ P) (b : P ⟶ N) (hab : a ≫ b = 0)
     (hN : IsColimit (CokernelCofork.ofπ b hab)) (hab' : a.val ≫ b.val = 0) :
-    IsIso ((sheafification.{m} (𝟙 R.obj)).map (cokernel.desc a.val b.val hab')) := by
-  have key : IsIso ((sheafification.{m} (𝟙 R.obj)).map (cokernel.desc a.val b.val hab') ≫
+    IsIso ((_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map (cokernel.desc a.val b.val hab')) := by
+  have key : IsIso ((_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map (cokernel.desc a.val b.val hab') ≫
       sheafificationCounit N) := by
-    refine isIso_of_isColimit_cofork
-      (isColimitOfHasCokernelOfPreservesColimit (sheafification.{m} (𝟙 R.obj)) a.val)
+    refine CategoryTheory.Limits.isIso_of_isColimit_cofork
+      (isColimitOfHasCokernelOfPreservesColimit (_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)) a.val)
       (isColimit_cokernelCofork_sheafification_val a b hab hN) ?_
-    have h : (sheafification.{m} (𝟙 R.obj)).map (cokernel.π a.val) ≫
-        (sheafification.{m} (𝟙 R.obj)).map (cokernel.desc a.val b.val hab') =
-        (sheafification.{m} (𝟙 R.obj)).map b.val := by
+    have h : (_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map (cokernel.π a.val) ≫
+        (_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map (cokernel.desc a.val b.val hab') =
+        (_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map b.val := by
       rw [← Functor.map_comp, cokernel.π_desc]
     rw [Cofork.π_ofπ, Cofork.π_ofπ, ← Category.assoc _ _ (sheafificationCounit N), h]
     exact sheafificationCounit_naturality b
@@ -202,25 +205,26 @@ an isomorphism; a composite which is locally injective and whose second factor i
 injective first factor. -/
 theorem isLocallyInjective_of_isIso_sheafification_map
     {M N : PresheafOfModules.{m} R.obj} (u : M ⟶ N)
-    (hu : IsIso ((sheafification.{m} (𝟙 R.obj)).map u)) :
-    Presheaf.IsLocallyInjective J ((toPresheaf R.obj).map u) := by
+    (hu : IsIso ((_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map u)) :
+    Presheaf.IsLocallyInjective J ((_root_.PresheafOfModules.toPresheaf R.obj).map u) := by
   have := hu
-  have hnat : u ≫ (sheafificationAdjunction (𝟙 R.obj)).unit.app N =
-      (sheafificationAdjunction (𝟙 R.obj)).unit.app M ≫
-        (SheafOfModules.forget R ⋙ restrictScalars (𝟙 R.obj)).map
-          ((sheafification.{m} (𝟙 R.obj)).map u) :=
-    (sheafificationAdjunction (𝟙 R.obj)).unit.naturality u
-  have hiso : Presheaf.IsLocallyInjective J ((toPresheaf R.obj).map
-      ((SheafOfModules.forget R ⋙ restrictScalars (𝟙 R.obj)).map
-        ((sheafification.{m} (𝟙 R.obj)).map u))) := inferInstance
-  rw [← Presheaf.isLocallyInjective_comp_iff J ((toPresheaf R.obj).map u)
-      ((toPresheaf R.obj).map ((sheafificationAdjunction (𝟙 R.obj)).unit.app N)),
+  have hnat : u ≫ (_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app N =
+      (_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app M ≫
+        (SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars (𝟙 R.obj)).map
+          ((_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map u) :=
+    (_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.naturality u
+  have hiso : Presheaf.IsLocallyInjective J ((_root_.PresheafOfModules.toPresheaf R.obj).map
+      ((SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars (𝟙 R.obj)).map
+        ((_root_.PresheafOfModules.sheafification.{m} (𝟙 R.obj)).map u))) := inferInstance
+  rw [← Presheaf.isLocallyInjective_comp_iff J ((_root_.PresheafOfModules.toPresheaf R.obj).map u)
+      ((_root_.PresheafOfModules.toPresheaf R.obj).map ((_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app N)),
     ← Functor.map_comp, hnat, Functor.map_comp]
   exact Presheaf.isLocallyInjective_comp J _ _
 
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
   [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -266,10 +270,11 @@ theorem exists_mem_forall_map_eq_of_cokernelDesc_app_eq
       ((cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m}).map f.op x =
         ((cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m}).map f.op y := by
   have := isLocallyInjective_toPresheaf_map_cokernelDesc a b hab hN hab'
-  exact Presheaf.exists_mem_forall_map_eq J (Functor.whiskerRight
+  exact CategoryTheory.Presheaf.exists_mem_forall_map_eq J (Functor.whiskerRight
     ((PresheafOfModules.toPresheaf R.obj).map (cokernel.desc a.val b.val hab'))
     (CategoryTheory.forget AddCommGrpCat.{m})) Z x y h
 
 end SheafOfModules
 
 end
+end Stacks

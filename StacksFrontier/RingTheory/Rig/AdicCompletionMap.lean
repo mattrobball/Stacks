@@ -14,6 +14,7 @@ functorial; its level-`n` evaluation is `adicCompletionMap_evalₐ`.
 * `Rig.adicCompletionMap_comp` and `Rig.adicCompletionMap_id`: the assignment is functorial.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -48,3 +49,4 @@ theorem adicCompletionMap_id {R : Type*} [CommRing R] (I : Ideal R)
 end Rig
 
 end
+end Stacks

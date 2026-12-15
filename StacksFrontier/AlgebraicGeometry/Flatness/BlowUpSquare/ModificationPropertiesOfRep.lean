@@ -25,9 +25,10 @@ file states the three clauses in that shape.
 * [Stacks Project, Tag 0GU0](https://stacks.math.columbia.edu/tag/0GU0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace StrictlyPerfect
 
 universe u d
 
@@ -65,3 +66,4 @@ end IsGoodBlowup
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

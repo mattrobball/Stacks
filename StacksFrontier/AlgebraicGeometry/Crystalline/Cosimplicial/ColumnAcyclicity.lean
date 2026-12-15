@@ -130,6 +130,7 @@ below are that lemma's input read at one column, not a second proof of it.
 * [Stacks Project, Tag 019I](https://stacks.math.columbia.edu/tag/019I)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -139,8 +140,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DividedPowers Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.DividedPowers Opposite
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -286,7 +287,7 @@ end Spelling
 
 section Column
 
-open AlgebraicTopology Simplicial
+open _root_.AlgebraicTopology Simplicial
 
 variable (s : AffineCrystallineSituation.{u, v}) {ι : Type w}
   (f : MvPolynomial ι s.A →ₐ[s.A] s.C) (hf : Function.Surjective f)
@@ -940,3 +941,4 @@ end Column
 end Crystalline
 
 end
+end Stacks

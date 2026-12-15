@@ -58,7 +58,7 @@ because `𝔪 • (⊤ : Submodule R R) = 𝔪 ≠ ⊤` for the maximal ideal of
 
 namespace Stacks.CohenMacaulay.FlatLocalAscent
 
-open IsLocalRing RingTheory.Sequence
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
 /-- **Depth grows under faithfully flat base change.** Let `S` be a faithfully flat `R`-algebra,
 let `f : M →ₗ[R] N` exhibit `N` as the base change of `M` to `S`, and let `J` be an ideal of `S`
@@ -76,7 +76,7 @@ private theorem depth_le_depth_of_isBaseChange {R S M N : Type*} [CommRing R] [C
   · rintro r hr
     obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hr
     exact hIJ (Ideal.mem_map_of_mem _ (hrs.1 x hx))
-  · exact (isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange hf rs).mpr hrs.2
+  · exact (RingTheory.Sequence.isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange hf rs).mpr hrs.2
 
 /-- **Depth ascends along a flat local homomorphism.** If `R → S` is a flat local homomorphism of
 local rings, then `depth_{𝔪_R}(R) ≤ depth_{𝔪_S}(S)`. Such a homomorphism is faithfully flat, `S`
@@ -203,12 +203,12 @@ Cohen–Macaulay, i.e. `depth_{𝔪_R}(R) = dim(R)`. If `S` is flat over `R` and
 `Module.IsMaximalCohenMacaulay A A`, i.e. `depth_{𝔪_A}(A) = dim A`; the source's two alternatives
 are the disjunctive hypothesis `h` over the flatness common to both. See the module docstring.",
   ega "0 17.3.5" "(ii) necessity"]
-public theorem Module.isMaximalCohenMacaulay_self_and_ringKrullDim_eq_of_flat
+public theorem _root_.Stacks.Module.isMaximalCohenMacaulay_self_and_ringKrullDim_eq_of_flat
     {R S : Type*} [CommRing R] [CommRing S] [IsNoetherianRing R] [IsNoetherianRing S]
     [IsLocalRing R] [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
-    [Module.Flat R S] (hR : Module.IsMaximalCohenMacaulay R R)
+    [Module.Flat R S] (hR : Stacks.Module.IsMaximalCohenMacaulay R R)
     (h : Module.Finite R S ∨ ringKrullDim S ≤ ringKrullDim R) :
-    Module.IsMaximalCohenMacaulay S S ∧ ringKrullDim R = ringKrullDim S :=
+    Stacks.Module.IsMaximalCohenMacaulay S S ∧ ringKrullDim R = ringKrullDim S :=
     by exact Stacks.CohenMacaulay.FlatLocalAscent.solution hR h
 
 
@@ -333,7 +333,7 @@ public theorem solution (R S : Type*) [CommRing R] [CommRing S]
   unfold Module.IsMaximalCohenMacaulay
   rw [← maximalIdeal_height_eq_ringKrullDim (R := R),
     ← maximalIdeal_height_eq_ringKrullDim (R := S),
-    ringKrullDim_quotient_eq_height_map_maximalIdeal hItop,
+    IsLocalRing.ringKrullDim_quotient_eq_height_map_maximalIdeal hItop,
     Module.depth_self_eq_depth_self_add_depth_quotient_map_maximalIdeal R S,
     height_maximalIdeal_eq_height_add_height_map_maximalIdeal R S]
   simp only [WithBot.coe_inj]
@@ -342,7 +342,7 @@ public theorem solution (R S : Type*) [CommRing R] [CommRing S]
       (by rw [Module.supportDim_self_eq_ringKrullDim, ← maximalIdeal_height_eq_ringKrullDim]))
     (depth_maximalIdeal_le_of_supportDim_eq S (S ⧸ I)
       (by rw [Module.supportDim_quotient_eq_ringKrullDim,
-        ringKrullDim_quotient_eq_height_map_maximalIdeal hItop]))
+        IsLocalRing.ringKrullDim_quotient_eq_height_map_maximalIdeal hItop]))
     Ideal.height_ne_top_of_isPrime
     (by rw [map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective]
         exact Ideal.height_ne_top_of_isPrime)
@@ -452,12 +452,12 @@ over `S`, which is the depth of `S/𝔪_R S` as a local ring in its own right. -
   quotient of a local ring carries no `IsLocalRing` instance. `IsNoetherianRing R` is dropped, \
   being a consequence of faithful flatness. See the module docstring.",
   ega "IV 6.3.5" "CM clauses of (i),(ii)", ega "IV 15.4.2" "partial", ega "IV 6.3.3" "Case M = A"]
-public theorem isMaximalCohenMacaulay_self_iff_of_flat (R S : Type*) [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Module.isMaximalCohenMacaulay_self_iff_of_flat (R S : Type*) [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] [IsNoetherianRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] [Module.Flat R S] :
-    IsMaximalCohenMacaulay S S ↔
-      IsMaximalCohenMacaulay R R ∧
-        (depth S (IsLocalRing.maximalIdeal S)
+    Stacks.Module.IsMaximalCohenMacaulay S S ↔
+      Stacks.Module.IsMaximalCohenMacaulay R R ∧
+        (Stacks.Module.depth S (IsLocalRing.maximalIdeal S)
               (S ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R S)) : WithBot ℕ∞) =
           ringKrullDim (S ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R S)) :=
     by apply Stacks.CohenMacaulay.FlatFibreCriterion.solution

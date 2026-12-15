@@ -56,6 +56,7 @@ of the base change along `τ` out of the complex base changed along `σ`.
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -65,11 +66,11 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u
 
@@ -79,7 +80,7 @@ variable {A : DividedPowerRing.{u}} {ι : Type u} {J : Ideal (MvPolynomial ι A)
   {hJ : A.ideal.map (algebraMap A (MvPolynomial ι A)) ≤ J}
   (E : DividedPowerEnvelope A (algebraMap A (MvPolynomial ι A)) J hJ) (p : ℕ)
   (hp : IsNilpotent (Ideal.Quotient.mk E.object.ideal (p : E.object)))
-  [Fact p.Prime] [Algebra (IntegersAtPrime p) (E.object : Type u)]
+  [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)]
 
 /-- **`α⁻¹` as the algebra structure of the `σ` copy of `D⟨ξ_i⟩^∧` over `D⟨ξ_i⟩^∧`.**  This is
 the structure in the direction opposite to `Crystalline.algebraEnvelopeCompletionAlpha`, which
@@ -188,3 +189,4 @@ end AlphaIso
 end Crystalline
 
 end
+end Stacks

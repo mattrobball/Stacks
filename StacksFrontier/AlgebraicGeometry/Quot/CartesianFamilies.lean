@@ -46,11 +46,13 @@ morphisms, is fibred in groupoids.
 * [Stacks Project, Tag 0D1E](https://stacks.math.columbia.edu/tag/0D1E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -73,8 +75,8 @@ over `p` leaves a category fibred in groupoids over `𝒮`, provided `P` is clos
 cartesian pullback. -/
 theorem isFiberedInGroupoids_wideSubcategory
     (hP : ClosedUnderStronglyCartesian p P) :
-    (wideSubcategoryInclusion ((stronglyCartesianOver p).inverseImage P.ι) ⋙
-      restrict p P).IsFiberedInGroupoids := by
+    (IsFiberedInGroupoids (wideSubcategoryInclusion ((stronglyCartesianOver p).inverseImage P.ι) ⋙
+      restrict p P)) := by
   have : (restrict p P).IsFibered := isFibered_restrict_of_closed p P hP
   have key : ∀ {V U : 𝒮} {a b : P.FullSubcategory} (f : V ⟶ U) (φ : a ⟶ b),
       p.IsStronglyCartesian f (P.ι.map φ) → ((stronglyCartesianOver p).inverseImage P.ι) φ := by
@@ -89,7 +91,7 @@ theorem isFiberedInGroupoids_wideSubcategory
     obtain ⟨y, φ, hφ⟩ := IsPreFibered.exists_isCartesian (restrict p P) rfl f
     have hcart : p.IsCartesian f (P.ι.map φ) := isCartesian_map_ι p P hP f φ hφ
     have hstrong : p.IsStronglyCartesian f (P.ι.map φ) :=
-      IsFibered.isStronglyCartesian_of_isCartesian p f (P.ι.map φ)
+      Functor.IsFibered.isStronglyCartesian_of_isCartesian p f (P.ι.map φ)
     have hRφ := key f φ hstrong
     refine ⟨⟨y⟩, ⟨φ, hRφ⟩, ?_⟩
     have hlift : (restrict p P).IsHomLift f φ :=
@@ -97,7 +99,7 @@ theorem isFiberedInGroupoids_wideSubcategory
     have hdom := IsHomLift.domain_eq (restrict p P) f φ
     cases hdom
     obtain rfl := IsHomLift.eq_of_isHomLift (restrict p P) f φ
-    exact IsHomLift.map
+    exact Functor.IsHomLift.map
       (p := wideSubcategoryInclusion ((stronglyCartesianOver p).inverseImage P.ι) ⋙
         restrict p P) ⟨φ, hRφ⟩
   · intro x y z φ ψ f hcomm
@@ -108,9 +110,9 @@ theorem isFiberedInGroupoids_wideSubcategory
     have hcomm' : f ≫ p.map (P.ι.map φ.hom) = p.map (P.ι.map ψ.hom) := hcomm
     have hlift : p.IsHomLift (f ≫ p.map (P.ι.map φ.hom)) (P.ι.map ψ.hom) := by
       rw [hcomm']
-      exact IsHomLift.map (p := p) (P.ι.map ψ.hom)
+      exact Functor.IsHomLift.map (p := p) (P.ι.map ψ.hom)
     obtain ⟨χ, ⟨hχlift, hχfac⟩, hχuniq⟩ :=
-      IsStronglyCartesian.universal_property p (p.map (P.ι.map φ.hom)) (P.ι.map φ.hom)
+      Functor.IsStronglyCartesian.universal_property p (p.map (P.ι.map φ.hom)) (P.ι.map φ.hom)
         f (f ≫ p.map (P.ι.map φ.hom)) rfl (P.ι.map ψ.hom)
     obtain ⟨χ₀, rfl⟩ := P.ι.map_surjective χ
     have hχfac₀ : P.ι.map χ₀ ≫ P.ι.map φ.hom = P.ι.map ψ.hom := hχfac
@@ -119,7 +121,7 @@ theorem isFiberedInGroupoids_wideSubcategory
           (P.ι.map χ₀ ≫ P.ι.map φ.hom) := by
         rw [hcomm', hχfac₀]
         exact hψ
-      exact key f χ₀ (IsStronglyCartesian.of_comp (p := p) (f := f) (g := p.map (P.ι.map φ.hom))
+      exact key f χ₀ (Functor.IsStronglyCartesian.of_comp (p := p) (f := f) (g := p.map (P.ι.map φ.hom))
           (φ := P.ι.map χ₀) (ψ := P.ι.map φ.hom))
     have hqlift : (restrict p P).IsHomLift f χ₀ := (isHomLift_restrict_iff p P f χ₀).2 hχlift
     refine ⟨⟨χ₀, hχstrong⟩,
@@ -127,7 +129,7 @@ theorem isFiberedInGroupoids_wideSubcategory
         WideSubcategory.hom_ext _ (P.ι.map_injective hχfac₀)⟩, ?_⟩
     rintro η ⟨hηeq, hηfac⟩
     have hηlift : p.IsHomLift f (P.ι.map η.hom) :=
-      (isHomLift_restrict_iff p P f η.hom).1 (hηeq ▸ IsHomLift.map (p := restrict p P) η.hom)
+      (isHomLift_restrict_iff p P f η.hom).1 (hηeq ▸ Functor.IsHomLift.map (p := restrict p P) η.hom)
     have hηfac' : η.hom ≫ φ.hom = ψ.hom := congrArg InducedWideCategory.Hom.hom hηfac
     exact WideSubcategory.hom_ext _ (P.ι.map_injective (hχuniq (P.ι.map η.hom) ⟨hηlift, by
       simpa only [Functor.map_comp] using congrArg P.ι.map hηfac'⟩))
@@ -135,10 +137,11 @@ theorem isFiberedInGroupoids_wideSubcategory
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Finite-type algebraic spaces over varying schemes in the big fppf site of `S`, with only the
 cartesian squares as morphisms: the objects are those of `AlgebraicGeometry.FiniteTypeSpaces`,
@@ -158,9 +161,9 @@ abbrev cartesianFiniteTypeProjection :
 form a category fibred in groupoids over the big fppf site of `S`. -/
 @[stacks 0D1E "finite-type families"]
 theorem cartesianFiniteTypeProjection_isFiberedInGroupoids :
-    (cartesianFiniteTypeProjection B S hS).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (cartesianFiniteTypeProjection B S hS)) :=
   have := spacesProjection_isFibered B S hS
-  Functor.isFiberedInGroupoids_wideSubcategory (spacesProjection B S hS)
+  CategoryTheory.Functor.isFiberedInGroupoids_wideSubcategory (spacesProjection B S hS)
     (isFiniteTypeSpace B S hS) (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS)
 
 /-- An algebraic space over a scheme in the big fppf site of `S` whose structure morphism is of
@@ -176,7 +179,7 @@ abbrev isProperFlatSpace : ObjectProperty
 /-- A strongly cartesian morphism whose target is of finite presentation, flat and proper over
 its base has source of finite presentation, flat and proper over its base. -/
 theorem closedUnderStronglyCartesian_isProperFlatSpace :
-    Functor.ClosedUnderStronglyCartesian (spacesProjection B S hS) (isProperFlatSpace B S hS) := by
+    CategoryTheory.Functor.ClosedUnderStronglyCartesian (spacesProjection B S hS) (isProperFlatSpace B S hS) := by
   intro V U A C g m hm hC
   have hV : A.right = V := IsHomLift.domain_eq (spacesProjection B S hS) g m
   have hU : C.right = U := IsHomLift.codomain_eq (spacesProjection B S hS) g m
@@ -184,7 +187,7 @@ theorem closedUnderStronglyCartesian_isProperFlatSpace :
   have hg : m.right = g := by
     simpa using IsHomLift.fac' (spacesProjection B S hS) g m
   have hsq := isPullback_commaHomAsSpaceMap_of_isStronglyCartesian B S hS m (hg ▸ hm)
-  exact Functor.isoOverId_of_prop (P := isProperFlatSpace B S hS)
+  exact CategoryTheory.Functor.isoOverId_of_prop (P := isProperFlatSpace B S hS)
     ⟨(Space.isFinitePresentation_isStableUnderBaseChange B S hS).of_isPullback hsq hC.1,
       (Space.isFlat_isStableUnderBaseChange B S hS).of_isPullback hsq hC.2.1,
       (Space.isProper_isStableUnderBaseChange B S hS).of_isPullback hsq hC.2.2⟩
@@ -207,11 +210,12 @@ varying base scheme, with cartesian squares as morphisms, form a category fibred
 the big fppf site of `S`. -/
 @[stacks 0D1E "finitely presented, flat and proper families"]
 theorem cartesianProperFlatProjection_isFiberedInGroupoids :
-    (cartesianProperFlatProjection B S hS).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (cartesianProperFlatProjection B S hS)) :=
   have := spacesProjection_isFibered B S hS
-  Functor.isFiberedInGroupoids_wideSubcategory (spacesProjection B S hS)
+  CategoryTheory.Functor.isFiberedInGroupoids_wideSubcategory (spacesProjection B S hS)
     (isProperFlatSpace B S hS) (closedUnderStronglyCartesian_isProperFlatSpace B S hS)
 
 end AlgebraicGeometry
 
 end
+end Stacks

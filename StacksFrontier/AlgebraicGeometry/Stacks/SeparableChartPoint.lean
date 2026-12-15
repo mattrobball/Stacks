@@ -51,7 +51,8 @@ locally Noetherian scheme `S` — let `x₀ : Spec k ⟶ 𝒳` be a point with `
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -83,9 +84,9 @@ theorem exists_separable_extension_chart_point
         (_hu₀ : (Over.forget V ⋙ Over.post B.inclusion).obj u₀ =
           Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
         (hxₗ : (𝒳.val.val.p ⋙ Over.post B.inclusion).obj
-            ((CatFiberedInGroupoids.homFunctor g.hom).obj u₀) =
+            ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u₀) =
           Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
-        (η : (CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ⟶ x₀),
+        (η : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ⟶ x₀),
         eqToHom (congrArg Over.left hxₗ).symm ≫
             ((𝒳.val.val.p ⋙ Over.post B.inclusion).map η).left ≫
           eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap k l)) := by
@@ -129,8 +130,8 @@ theorem exists_affineSpace_chartPoint
       (hu₀' : (Over.forget V' ⋙ Over.post B.inclusion).obj u₀' =
         Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ)),
       AlgebraicStacks.IsSmooth B S hS g' ∧
-      (CatFiberedInGroupoids.homFunctor g'.hom).obj u₀' =
-        (CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g'.hom).obj u₀' =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ∧
       ∀ c : AffineChart iΛ (B.inclusion.map V'.hom) ((pointMap hu₀').base (closedPt (.of l))),
         Function.Surjective (c.ringMap (pointMap hu₀') (range_pointMap c)) := by
   classical
@@ -162,7 +163,7 @@ theorem exists_affineSpace_chartPoint
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ) := hu₀
   refine ⟨V', g', u₀', hu₀', AlgebraicStacks.isSmooth_comp B S hS _ _
     (isSmooth_schemeStackMap.{u, w} B S hS P hPsm) hg, ?_, ?_⟩
-  · change (CatFiberedInGroupoids.homFunctor g.hom).obj ((Over.map P).obj u₀') = _
+  · change (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj ((Over.map P).obj u₀') = _
     congr 1
     have hmP : m ≫ P = u₀.hom := by
       ext
@@ -256,9 +257,9 @@ theorem exists_smoothChart_point_residueField_eq (D : VersalSituation.{u, w})
         (hu₀ : (Over.forget V ⋙ Over.post D.B.inclusion).obj u₀ =
           Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
         (hxₗ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj
-            ((CatFiberedInGroupoids.homFunctor g.hom).obj u₀) =
+            ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u₀) =
           Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
-        (η : (CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ⟶ x₀),
+        (η : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u₀ ⟶ x₀),
         eqToHom (congrArg Over.left hxₗ).symm ≫
             ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).map η).left ≫
           eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap k l)) ∧
@@ -281,10 +282,10 @@ theorem exists_smoothChart_point_residueField_eq (D : VersalSituation.{u, w})
   obtain ⟨V, g, u₀', hu₀', hgsm, hobj, hsurj⟩ :=
     exists_affineSpace_chartPoint D.𝒳 V₀ g₀ hg₀sm iΛ u₀ hu₀
   have hxₗ' : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj
-      ((CatFiberedInGroupoids.homFunctor g.hom).obj u₀') =
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj u₀') =
         Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ) := by
     rw [hobj]; exact hxₗ
-  have key : ∀ (x' : D.𝒳.val.val.obj) (h : x' = (CatFiberedInGroupoids.homFunctor g₀.hom).obj u₀)
+  have key : ∀ (x' : D.𝒳.val.val.obj) (h : x' = (CategoryTheory.CatFiberedInGroupoids.homFunctor g₀.hom).obj u₀)
       (hx' : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x' =
         Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ)),
       eqToHom (congrArg Over.left hx').symm ≫
@@ -301,3 +302,4 @@ theorem exists_smoothChart_point_residueField_eq (D : VersalSituation.{u, w})
     surjective_residueFieldMap_of_surjective_ringMap _ c (range_pointMap c) (hsurj c)⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

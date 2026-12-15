@@ -29,9 +29,10 @@ Tags covered: 00X2.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksZariskiSite
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
@@ -81,8 +82,9 @@ lattices of open `W ⊆ Y` with `V ⊆ f⁻¹(W)`, which are closed under inters
   sga "4 IV 4.1.1" "morphism of topoi Top(f)",
   sga "4 III 1.9.1" "continuity of f^{-1}"]
 theorem isMorphismOfSites_opensMap :
-    (Opens.map f).IsMorphismOfSites (Opens.grothendieckTopology Y)
-      (Opens.grothendieckTopology X) :=
-  Functor.isMorphismOfSites_of_representablyFlat (Opens.map f) _ _
+    (CategoryTheory.Functor.IsMorphismOfSites (Opens.map f) (Opens.grothendieckTopology Y)
+      (Opens.grothendieckTopology X)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat (Opens.map f) _ _
 
 end StacksZariskiSite
+end Stacks

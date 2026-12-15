@@ -57,11 +57,13 @@ beyond `ι` being finite, so the composite needs none either — in particular `
 * [Stacks Project, Tag 0BQY](https://stacks.math.columbia.edu/tag/0BQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
   (ι : Type*) [Fintype ι] [DecidableEq ι] (n : ℕ)
@@ -100,3 +102,4 @@ theorem homFreeBaseChangeEquiv_exteriorDualFreeBaseChangeEquiv_ιMulti
 end exteriorPower
 
 end
+end Stacks

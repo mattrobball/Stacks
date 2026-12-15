@@ -28,21 +28,23 @@ can use the corresponding morphism-property instances directly.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing commutative triangle `X ⟶ Y ⟶ S` for descent, with the
 map `X ⟶ Y` surjective, flat, and locally of finite presentation. -/
 structure CommonDescentSituation where
   /-- The source scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The intermediate scheme. -/
-  Y : Scheme.{u}
+  Y : AlgebraicGeometry.Scheme.{u}
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The morphism from the source to the intermediate scheme. -/
   f : X ⟶ Y
   /-- The morphism from the intermediate scheme to the base. -/
@@ -52,14 +54,15 @@ structure CommonDescentSituation where
   /-- The triangle commutes. -/
   p_eq : p = f ≫ q
   /-- The morphism `f` is surjective. -/
-  [surjective_f : Surjective f]
+  [surjective_f : AlgebraicGeometry.Surjective f]
   /-- The morphism `f` is flat. -/
-  [flat_f : Flat f]
+  [flat_f : AlgebraicGeometry.Flat f]
   /-- The morphism `f` is locally of finite presentation. -/
-  [locallyOfFinitePresentation_f : LocallyOfFinitePresentation f]
+  [locallyOfFinitePresentation_f : AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 attribute [instance] CommonDescentSituation.surjective_f
   CommonDescentSituation.flat_f
   CommonDescentSituation.locallyOfFinitePresentation_f
 
 end AlgebraicGeometry
+end Stacks

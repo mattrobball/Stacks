@@ -45,13 +45,15 @@ polynomial maps along `q` turns a point of `q(rootLocus)` into a root.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite _root_.Polynomial
 
 universe t w v u
 
 /-! ### Evaluating integral polynomials -/
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {ι : Type*}
 
@@ -69,12 +71,12 @@ theorem eq_uliftIntCast {S : Type*} [Ring S] (f : ULift.{w} ℤ →+* S) : f = u
 /-- Evaluation of a polynomial with coefficients in `ULift ℤ` at a family of elements of a
 commutative ring. -/
 def evalULiftInt (S : Type*) [CommRing S] (s : ι → S) : MvPolynomial ι (ULift.{w} ℤ) →+* S :=
-  eval₂Hom (uliftIntCast S) s
+  _root_.MvPolynomial.eval₂Hom (uliftIntCast S) s
 
 /-- Evaluation of integral polynomials commutes with ring homomorphisms. -/
 theorem comp_evalULiftInt {S S' : Type*} [CommRing S] [CommRing S'] (k : S →+* S') (s : ι → S) :
     k.comp (evalULiftInt.{w} S s) = evalULiftInt S' (k ∘ s) := by
-  rw [evalULiftInt, comp_eval₂Hom, eq_uliftIntCast (k.comp (uliftIntCast S))]
+  rw [evalULiftInt, _root_.MvPolynomial.comp_eval₂Hom, eq_uliftIntCast (k.comp (uliftIntCast S))]
   rfl
 
 /-- Evaluation of integral polynomials commutes with ring homomorphisms, elementwise. -/
@@ -93,17 +95,17 @@ theorem map_eval₂_evalULiftInt {S S' : Type*} [CommRing S] [CommRing S'] (k : 
 /-- `MvPolynomial.evalULiftInt` at a variable. -/
 @[simp]
 theorem evalULiftInt_X {S : Type*} [CommRing S] (s : ι → S) (i : ι) :
-    evalULiftInt.{w} S s (X i) = s i :=
-  eval₂Hom_X' _ _ i
+    evalULiftInt.{w} S s (_root_.MvPolynomial.X i) = s i :=
+  _root_.MvPolynomial.eval₂Hom_X' _ _ i
 
 /-- The universal monic polynomial of degree `d`, with the coefficients below the top one as
 variables. -/
 def universalMonic (d m : ℕ) : (MvPolynomial (Fin d ⊕ Fin (m + 1)) (ULift.{w} ℤ))[X] :=
-  Polynomial.X ^ d + ∑ j : Fin d, Polynomial.C (X (Sum.inl j)) * Polynomial.X ^ (j : ℕ)
+  Polynomial.X ^ d + ∑ j : Fin d, Polynomial.C (_root_.MvPolynomial.X (Sum.inl j)) * Polynomial.X ^ (j : ℕ)
 
 /-- The universal polynomial of degree at most `m`. -/
 def universalPoly (d m : ℕ) : (MvPolynomial (Fin d ⊕ Fin (m + 1)) (ULift.{w} ℤ))[X] :=
-  ∑ k : Fin (m + 1), Polynomial.C (X (Sum.inr k)) * Polynomial.X ^ (k : ℕ)
+  ∑ k : Fin (m + 1), Polynomial.C (_root_.MvPolynomial.X (Sum.inr k)) * Polynomial.X ^ (k : ℕ)
 
 /-- The universal monic polynomial is monic. -/
 theorem universalMonic_monic (d m : ℕ) : (universalMonic.{w} d m).Monic :=
@@ -133,6 +135,7 @@ theorem map_universalPoly {S : Type*} [CommRing S] (d : ℕ) (x : Fin d → S) (
 end MvPolynomial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -192,7 +195,7 @@ end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.RingedSite
 
-open CategoryTheory.Sheaf
+open CategoryTheory.Sheaf _root_.CategoryTheory.Sheaf
 
 variable (X : RingedSite.{u, v, w}) [X.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -216,7 +219,7 @@ theorem map_oneSubHom_apply (x : q.obj (ringSheaf (ringStructureSheaf X))) :
     letI := ringObjRing (ringStructureSheaf X) q
     q.map (oneSubHom X) x = 1 - x := by
   let := ringObjRing (ringStructureSheaf X) q
-  refine (map_sub (evalRingHom q x) 1 (𝟙 _)).trans ?_
+  refine (map_sub (CategoryTheory.Sheaf.evalRingHom q x) 1 (𝟙 _)).trans ?_
   rw [map_one, evalRingHom_apply, q.map_id, types_id_apply]
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
@@ -286,7 +289,7 @@ theorem isLocalRing_map_of_isUnit_or_isUnit_one_sub [HasBinaryCoproduct (units X
 
 section Roots
 
-open MvPolynomial
+open MvPolynomial _root_.MvPolynomial
 
 variable [q.IsLeftAdjoint] {ι : Type} [Finite ι] (F E : (MvPolynomial ι (ULift.{w} ℤ))[X])
   (p : MvPolynomial ι (ULift.{w} ℤ))
@@ -341,7 +344,7 @@ theorem map_coeffPolyHom (P : Sheaf X.J (Type w) ⥤ Type t) [PreservesFiniteLim
         p := by
   let := homCommRing (sections_mul_comm X) (coeffSheaf X ι)
   let := ringObjCommRing (sections_mul_comm X) P
-  exact map_evalULiftInt (evalRingHom (R := ringStructureSheaf X) P z) _ p
+  exact map_evalULiftInt (CategoryTheory.Sheaf.evalRingHom (R := ringStructureSheaf X) P z) _ p
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- Applying a finite-limit preserving functor to sets and evaluating, on `N × O`: the
@@ -354,7 +357,7 @@ theorem map_rootPolyHom (P : Sheaf X.J (Type w) ⥤ Type t) [PreservesFiniteLimi
       (G.map (evalULiftInt _ (fun k => P.map (rootCoeff X p k) z))).eval (P.map prod.snd z) := by
   let := homCommRing (sections_mul_comm X) (rootCandidates X p)
   let := ringObjCommRing (sections_mul_comm X) P
-  exact map_eval₂_evalULiftInt (evalRingHom (R := ringStructureSheaf X) P z) _ G _
+  exact map_eval₂_evalULiftInt (CategoryTheory.Sheaf.evalRingHom (R := ringStructureSheaf X) P z) _ G _
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The zero section after a finite-limit preserving functor to sets is the transported zero. -/
@@ -389,19 +392,19 @@ private theorem exists_rootLocus_of_eq {X : RingedSite.{u, v, w}}
     [PreservesFiniteLimits P] (n : P.obj (unitLocus X p))
     (a : P.obj (ringSheaf (ringStructureSheaf X)))
     (u : P.obj (units X))
-    (hF : P.map (rootPolyHom X p F) (Functor.prodObjMk n a) =
+    (hF : P.map (rootPolyHom X p F) (CategoryTheory.Functor.prodObjMk n a) =
       P.map (ringZeroHom (ringStructureSheaf X)) (default : P.obj (⊤_ Sheaf X.J (Type w))))
-    (hE : P.map (rootPolyHom X p E) (Functor.prodObjMk n a) = P.map (unitsIncl X) u) :
+    (hE : P.map (rootPolyHom X p E) (CategoryTheory.Functor.prodObjMk n a) = P.map (unitsIncl X) u) :
     ∃ r : P.obj (rootLocus X F E p), P.map (rootLocusπ X F E p) r = n := by
   obtain ⟨r₁, hr₁, -⟩ := Types.exists_of_isPullback
     ((IsPullback.of_hasPullback (rootPolyHom X p F) (ringZeroHom (ringStructureSheaf X))).map P)
-    (Functor.prodObjMk n a) default hF
+    (CategoryTheory.Functor.prodObjMk n a) default hF
   obtain ⟨r, hr, -⟩ := Types.exists_of_isPullback
     ((IsPullback.of_hasPullback
       (pullback.fst _ _ ≫ rootPolyHom X p E : rootLocus₁ X F p ⟶ _) (unitsIncl X)).map P)
     r₁ u (by rw [P.map_comp_apply, hr₁, hE])
   refine ⟨r, ?_⟩
-  rw [rootLocusπ, P.map_comp_apply, P.map_comp_apply, hr, hr₁, Functor.map_fst_prodObjMk]
+  rw [rootLocusπ, P.map_comp_apply, P.map_comp_apply, hr, hr₁, CategoryTheory.Functor.map_fst_prodObjMk]
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **A root gives a point of the root locus.** After a finite-limit preserving functor `P` to
@@ -410,8 +413,8 @@ come from a point of the root locus over `n`. -/
 theorem exists_rootLocus_of (P : Sheaf X.J (Type w) ⥤ Type t) [PreservesFiniteLimits P]
     (n : P.obj (unitLocus X p)) (a : P.obj (ringSheaf (ringStructureSheaf X))) :
     letI := ringObjCommRing (sections_mul_comm X) P
-    P.map (rootPolyHom X p F) (Functor.prodObjMk n a) = 0 →
-      IsUnit (P.map (rootPolyHom X p E) (Functor.prodObjMk n a)) →
+    P.map (rootPolyHom X p F) (CategoryTheory.Functor.prodObjMk n a) = 0 →
+      IsUnit (P.map (rootPolyHom X p E) (CategoryTheory.Functor.prodObjMk n a)) →
       ∃ r : P.obj (rootLocus X F E p), P.map (rootLocusπ X F E p) r = n := by
   let := ringObjCommRing (sections_mul_comm X) P
   intro hF hE
@@ -450,10 +453,10 @@ sections. -/
 theorem exists_rootLocus_of_sections (W : X.Cᵒᵖ)
     (n : (sectionsFunctor X.J W).obj (unitLocus X p)) (a : X.O.obj.obj W)
     (hF : (sectionsFunctor X.J W).map (rootPolyHom X p F)
-      (Functor.prodObjMk n (a : (sectionsFunctor X.J W).obj (ringSheaf (ringStructureSheaf X))))
+      (CategoryTheory.Functor.prodObjMk n (a : (sectionsFunctor X.J W).obj (ringSheaf (ringStructureSheaf X))))
         = (0 : X.O.obj.obj W))
     (hE : IsUnit (M := X.O.obj.obj W) ((sectionsFunctor X.J W).map (rootPolyHom X p E)
-      (Functor.prodObjMk n (a : (sectionsFunctor X.J W).obj (ringSheaf (ringStructureSheaf X)))))) :
+      (CategoryTheory.Functor.prodObjMk n (a : (sectionsFunctor X.J W).obj (ringSheaf (ringStructureSheaf X)))))) :
     ∃ r : (sectionsFunctor X.J W).obj (rootLocus X F E p),
       (sectionsFunctor X.J W).map (rootLocusπ X F E p) r = n := by
   obtain ⟨v, hv⟩ := hE
@@ -492,22 +495,22 @@ theorem isLocallySurjective_rootLocusπ
   set P' := sectionsFunctor X.J (op W')
   set n' : P'.obj (unitLocus X p) := (unitLocus X p).obj.map i.op n
   have hcoeff : ∀ k, P'.map (rootCoeff X p k)
-      (Functor.prodObjMk (B := ringSheaf (ringStructureSheaf X)) n' a) =
+      (CategoryTheory.Functor.prodObjMk (B := ringSheaf (ringStructureSheaf X)) n' a) =
         X.O.obj.map i.op (s k) := by
     intro k
     refine (P'.map_comp_apply prod.fst
       (pullback.fst _ _ ≫ Pi.π (fun _ : ι => ringSheaf (ringStructureSheaf X)) k) _).trans ?_
     refine (congrArg (P'.map (pullback.fst _ _ ≫
       Pi.π (fun _ : ι => ringSheaf (ringStructureSheaf X)) k))
-      (Functor.map_fst_prodObjMk (P := P') (B := ringSheaf (ringStructureSheaf X)) n' a)).trans ?_
+      (CategoryTheory.Functor.map_fst_prodObjMk (P := P') (B := ringSheaf (ringStructureSheaf X)) n' a)).trans ?_
     exact NatTrans.naturality_apply
       (pullback.fst _ _ ≫ Pi.π (fun _ : ι => ringSheaf (ringStructureSheaf X)) k).hom i.op n
   have hroot : P'.map prod.snd
-      (Functor.prodObjMk (B := ringSheaf (ringStructureSheaf X)) n' a) = a :=
-    Functor.map_snd_prodObjMk _ _
+      (CategoryTheory.Functor.prodObjMk (B := ringSheaf (ringStructureSheaf X)) n' a) = a :=
+    CategoryTheory.Functor.map_snd_prodObjMk _ _
   have hfun : (fun k => P'.map (rootCoeff X p k)
-      (Functor.prodObjMk (B := ringSheaf (ringStructureSheaf X)) n' a)) =
-      fun k => X.O.obj.map i.op (s k) := funext hcoeff
+      (CategoryTheory.Functor.prodObjMk (B := ringSheaf (ringStructureSheaf X)) n' a)) =
+      fun k => X.O.obj.map i.op (s k) := _root_.funext hcoeff
   obtain ⟨r, hr⟩ := exists_rootLocus_of_sections X F E p (op W') n' a
     (by rw [sectionsFunctor_map_rootPolyHom, hroot, hfun]; exact haF)
     (by rw [sectionsFunctor_map_rootPolyHom, hroot, hfun]; exact haE)
@@ -535,9 +538,9 @@ theorem exists_root_map_of_local_roots
   let := ringObjCommRing (sections_mul_comm X) q
   intro hx
   have := isLocallySurjective_rootLocusπ X F E p h
-  set z : q.obj (coeffSheaf X ι) := Functor.piObjMk x
+  set z : q.obj (coeffSheaf X ι) := CategoryTheory.Functor.piObjMk x
   have hz : (fun k => q.map (Pi.π (fun _ : ι => ringSheaf (ringStructureSheaf X)) k) z) = x :=
-    funext fun k => Functor.map_piπ_piObjMk x k
+    _root_.funext fun k => CategoryTheory.Functor.map_piπ_piObjMk x k
   obtain ⟨u, hu⟩ := (isUnit_iff_exists_map_unitsIncl X q _).mp
     (by rwa [map_coeffPolyHom, hz] : IsUnit (q.map (coeffPolyHom X p) z))
   obtain ⟨n, hn, -⟩ := Types.exists_of_isPullback
@@ -546,7 +549,7 @@ theorem exists_root_map_of_local_roots
   obtain ⟨hF, hE⟩ := map_rootPolyHom_of_rootLocus X F E p q r
   set e := q.map (pullback.fst _ _ ≫ pullback.fst _ _) r
   have hcoeff : (fun k => q.map (rootCoeff X p k) e) = x := by
-    refine Eq.trans (funext fun k => ?_) hz
+    refine Eq.trans (_root_.funext fun k => ?_) hz
     rw [rootCoeff, ← q.map_comp_apply, ← Category.assoc, ← Category.assoc,
       Category.assoc (pullback.fst _ _), ← rootLocusπ, q.map_comp_apply, q.map_comp_apply, hr,
       hn]
@@ -559,7 +562,7 @@ end Roots
 
 section StrictlyHenselian
 
-open MvPolynomial
+open MvPolynomial _root_.MvPolynomial
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **A left-exact left adjoint carries a locally strictly henselian sheaf of rings to a strictly
@@ -634,3 +637,4 @@ end StrictlyHenselian
 
 end AlgebraicGeometry.RingedSite
 
+end Stacks

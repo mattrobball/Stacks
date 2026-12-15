@@ -89,11 +89,13 @@ private. What a consumer needs of them is `directSumIsColimit` together with
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -154,15 +156,15 @@ private noncomputable def sumComplex : CochainComplex (SheafOfModules.{m} R) ℤ
 attribute [local implicit_reducible] diff sumComplex
 private theorem homSections_diff_ι (k : ι) (n : ℤ) (U : Cᵒᵖ)
     (x : ((M k).complex.X n).val.obj U) :
-    homSections (diff M n) U (homSections ((gradedSumι M k).app n) U x)
-      = homSections ((gradedSumι M k).app (n + 1)) U
-          (homSections ((M k).complex.d n (n + 1)) U x) :=
+    Root.SheafOfModules.homSections (diff M n) U (Root.SheafOfModules.homSections ((gradedSumι M k).app n) U x)
+      = Root.SheafOfModules.homSections ((gradedSumι M k).app (n + 1)) U
+          (Root.SheafOfModules.homSections ((M k).complex.d n (n + 1)) U x) :=
   homSections_congr (ι_comp_diff M k n) U x
 
 private theorem toSum_of (n : ℤ) (U : Cᵒᵖ) (k : ι)
     (x : ((gradedFamily M k).piece n).val.obj U) :
     toSum M n U (DirectSum.of (fun l ↦ ((gradedFamily M l).piece n).val.obj U) k x)
-      = homSections ((gradedSumι M k).app n) U x :=
+      = Root.SheafOfModules.homSections ((gradedSumι M k).app n) U x :=
   GradedModule.toSheafifyDirectSum_of (gradedFamily M) n U k x
 
 private theorem isLocallySurjective_toDirectSumPiece (n : ℤ) :
@@ -172,14 +174,14 @@ private theorem isLocallySurjective_toDirectSumPiece (n : ℤ) :
 
 private theorem ι_map_smul (k : ι) (n i : ℤ) (U : Cᵒᵖ)
     (x : ((M k).complex.X n).val.obj U) (y : (A.complex.X i).val.obj U) :
-    (gradedSum M).smul n i U (homSections ((gradedSumι M k).app n) U x) y
-      = homSections ((gradedSumι M k).app (n + i)) U (((M k).mul n i).app U x y) :=
+    (gradedSum M).smul n i U (Root.SheafOfModules.homSections ((gradedSumι M k).app n) U x) y
+      = Root.SheafOfModules.homSections ((gradedSumι M k).app (n + i)) U (((M k).mul n i).app U x y) :=
   ((gradedSumι M k).map_smul n i U x y).symm
 
 private theorem homSections_ι_castHom (k : ι) {p q : ℤ} (h : p = q) (U : Cᵒᵖ)
     (z : ((M k).complex.X p).val.obj U) :
-    homSections ((gradedSumι M k).app q) U (castHom (M k).complex.X h U z)
-      = castHom (gradedSum M).piece h U (homSections ((gradedSumι M k).app p) U z) := by
+    Root.SheafOfModules.homSections ((gradedSumι M k).app q) U (castHom (M k).complex.X h U z)
+      = castHom (gradedSum M).piece h U (Root.SheafOfModules.homSections ((gradedSumι M k).app p) U z) := by
   subst h; rfl
 
 omit [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}] in
@@ -187,11 +189,11 @@ omit [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrp
 `SheafOfModules.castHom`. -/
 private theorem summand_leibniz (k : ι) (n i : ℤ) (U : Cᵒᵖ)
     (x : ((M k).complex.X n).val.obj U) (y : (A.complex.X i).val.obj U) :
-    homSections ((M k).complex.d (n + i) (n + i + 1)) U (((M k).mul n i).app U x y)
+    Root.SheafOfModules.homSections ((M k).complex.d (n + i) (n + i + 1)) U (((M k).mul n i).app U x y)
       = castHom (M k).complex.X (add_right_comm n 1 i) U
-          (((M k).mul (n + 1) i).app U (homSections ((M k).complex.d n (n + 1)) U x) y)
+          (((M k).mul (n + 1) i).app U (Root.SheafOfModules.homSections ((M k).complex.d n (n + 1)) U x) y)
         + (Int.negOnePow n : ℤ) • castHom (M k).complex.X (add_assoc n i 1).symm U
-            (((M k).mul n (i + 1)).app U x (homSections (A.complex.d i (i + 1)) U y)) := by
+            (((M k).mul n (i + 1)).app U x (Root.SheafOfModules.homSections (A.complex.d i (i + 1)) U y)) := by
   rw [castHom_apply, castHom_apply]
   exact (M k).leibniz n i U x y
 
@@ -201,16 +203,16 @@ Leibniz rule of a single summand. -/
 private theorem leibniz_toSum (n i : ℤ) (U : Cᵒᵖ)
     (p : DirectSum ι fun k ↦ ((gradedFamily M k).piece n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
-    homSections (diff M (n + i)) U ((gradedSum M).smul n i U (toSum M n U p) y)
+    Root.SheafOfModules.homSections (diff M (n + i)) U ((gradedSum M).smul n i U (toSum M n U p) y)
       = castHom (gradedSum M).piece (add_right_comm n 1 i) U
-          ((gradedSum M).smul (n + 1) i U (homSections (diff M n) U (toSum M n U p)) y)
+          ((gradedSum M).smul (n + 1) i U (Root.SheafOfModules.homSections (diff M n) U (toSum M n U p)) y)
         + (Int.negOnePow n : ℤ) • castHom (gradedSum M).piece (add_assoc n i 1).symm U
             ((gradedSum M).smul n (i + 1) U (toSum M n U p)
-              (homSections (A.complex.d i (i + 1)) U y)) := by
+              (Root.SheafOfModules.homSections (A.complex.d i (i + 1)) U y)) := by
   induction p using DirectSum.induction_on with
   | zero => simp only [map_zero, AddMonoidHom.zero_apply, smul_zero, add_zero]
   | of k x =>
-    have h := congrArg (homSections ((gradedSumι M k).app (n + i + 1)) U)
+    have h := congrArg (Root.SheafOfModules.homSections ((gradedSumι M k).app (n + i + 1)) U)
       (summand_leibniz M k n i U x y)
     rw [map_add, map_zsmul, homSections_ι_castHom, homSections_ι_castHom] at h
     rw [toSum_of, ι_map_smul, homSections_diff_ι, homSections_diff_ι, ι_map_smul, ι_map_smul]
@@ -223,11 +225,11 @@ private theorem leibniz_toSum (n i : ℤ) (U : Cᵒᵖ)
 lift of the module section to the sectionwise direct sum, and the target is a sheaf. -/
 private theorem leibniz_sections (n i : ℤ) (U : Cᵒᵖ)
     (x : ((gradedSum M).piece n).val.obj U) (y : (A.complex.X i).val.obj U) :
-    homSections (diff M (n + i)) U ((gradedSum M).smul n i U x y)
+    Root.SheafOfModules.homSections (diff M (n + i)) U ((gradedSum M).smul n i U x y)
       = castHom (gradedSum M).piece (add_right_comm n 1 i) U
-          ((gradedSum M).smul (n + 1) i U (homSections (diff M n) U x) y)
+          ((gradedSum M).smul (n + 1) i U (Root.SheafOfModules.homSections (diff M n) U x) y)
         + (Int.negOnePow n : ℤ) • castHom (gradedSum M).piece (add_assoc n i 1).symm U
-            ((gradedSum M).smul n (i + 1) U x (homSections (A.complex.d i (i + 1)) U y)) := by
+            ((gradedSum M).smul n (i + 1) U x (Root.SheafOfModules.homSections (A.complex.d i (i + 1)) U y)) := by
   have := isLocallySurjective_toDirectSumPiece M n
   refine Stacks.eq_of_forall_lift ((gradedSum M).piece (n + i + 1)).isSheaf.isSeparated
     (GradedModule.toDirectSumPiece (gradedFamily M) n) x _ _ ?_
@@ -335,3 +337,4 @@ end Coproducts
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

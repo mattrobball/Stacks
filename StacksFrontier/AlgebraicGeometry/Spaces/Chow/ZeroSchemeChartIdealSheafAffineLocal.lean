@@ -46,15 +46,17 @@ that is Stacks 0846), applied to the affine chart cut out by an affine open
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The evaluation ideal `AlgebraicGeometry.Space.sectionEvaluationIdealAt` of a global section at
 an étale chart, read as an ideal of `AlgebraicGeometry.Space.chartRing`. -/
@@ -98,16 +100,16 @@ theorem comap_ker_closedSubspaceBaseChangeChartProj_zeroScheme (X : AlgebraicSpa
     (s : L.sections) (V : SmallEtale B S hS X.obj) (O : (chartScheme V).affineOpens) :
     (closedSubspaceBaseChangeChartProj B S hS X.property (zeroScheme B S hS X L s).val
           (zeroScheme B S hS X L s).property V).ker.comap O.val.ι =
-      Scheme.IdealSheafData.ofIdealTop
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
         (sectionEvaluationIdealAt B S hS X L s (openChart B S hS X.obj V O.val)) := by
-  have : IsAffine O.val.toScheme := O.property
+  have : AlgebraicGeometry.IsAffine O.val.toScheme := O.property
   have hι : O.val.ι.appLE O.val ⊤ O.val.ι_preimage_self.ge = O.val.topIso.inv := by
-    rw [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
+    rw [AlgebraicGeometry.Scheme.Opens.ι_appLE, AlgebraicGeometry.Scheme.Opens.topIso_inv]
     exact congrArg (chartScheme V).presheaf.map (Subsingleton.elim _ _)
   have key : ∀ hT : (⊤ : O.val.toScheme.Opens) ∈ O.val.toScheme.affineOpens,
       ((closedSubspaceBaseChangeChartProj B S hS X.property (zeroScheme B S hS X L s).val
             (zeroScheme B S hS X L s).property V).ker.comap O.val.ι).ideal ⟨⊤, hT⟩ =
-        (Scheme.IdealSheafData.ofIdealTop
+        (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
           (sectionEvaluationIdealAt B S hS X L s
             (openChart B S hS X.obj V O.val))).ideal ⟨⊤, hT⟩ := by
     intro hT
@@ -117,7 +119,7 @@ theorem comap_ker_closedSubspaceBaseChangeChartProj_zeroScheme (X : AlgebraicSpa
       show (O.val.topIso.inv.hom).comp (openChartTopRingHom B S hS X V O.val) =
         RingHom.id _ from congrArg CommRingCat.Hom.hom O.val.topIso.hom_inv_id]
     exact (Ideal.map_id _).trans (Stacks.Divisors.ideal_ofIdealTop_top hT _).symm
-  exact Scheme.IdealSheafData.ext_of_isAffine (key _)
+  exact AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine (key _)
 
 /-- The local equation of the zero scheme of a regular section on an affine open of an arbitrary
 chart.  Let `ℒ` be an invertible `𝒪_X`-module with a **regular** global section `s`,
@@ -158,3 +160,4 @@ theorem exists_isRegular_ideal_ker_closedSubspaceBaseChangeChartProj_zeroScheme_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

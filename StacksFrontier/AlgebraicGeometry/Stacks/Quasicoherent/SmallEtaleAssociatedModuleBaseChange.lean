@@ -41,13 +41,15 @@ modules of `𝓕^a` along `a_{small}^♯` is `(a^*𝓕)^a`, naturally in the `�
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u v w v₁ v₂ u₁ u₂
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {R : Dᵒᵖ ⥤ RingCat.{v}} {S : Cᵒᵖ ⥤ RingCat.{v}}
@@ -55,11 +57,11 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- Two equal maps `φ = ψ` of presheaves of rings have isomorphic pullback functors of presheaves
 of modules. -/
 public noncomputable def pullbackCongr {φ ψ : S ⟶ F.op ⋙ R} (hφψ : φ = ψ)
-    [(pushforward.{v} φ).IsRightAdjoint] [(pushforward.{v} ψ).IsRightAdjoint] :
-    pullback.{v} φ ≅ pullback.{v} ψ :=
-  Adjunction.leftAdjointUniq (pullbackPushforwardAdjunction.{v} φ)
-    ((pullbackPushforwardAdjunction.{v} ψ).ofNatIsoRight
-      (eqToIso (congrArg (fun k ↦ pushforward.{v} k) hφψ.symm)))
+    [(PresheafOfModules.pushforward.{v} φ).IsRightAdjoint] [(PresheafOfModules.pushforward.{v} ψ).IsRightAdjoint] :
+    PresheafOfModules.pullback.{v} φ ≅ PresheafOfModules.pullback.{v} ψ :=
+  Adjunction.leftAdjointUniq (PresheafOfModules.pullbackPushforwardAdjunction.{v} φ)
+    ((PresheafOfModules.pullbackPushforwardAdjunction.{v} ψ).ofNatIsoRight
+      (eqToIso (congrArg (fun k ↦ PresheafOfModules.pushforward.{v} k) hφψ.symm)))
 
 end PresheafOfModules
 
@@ -87,7 +89,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- Over a small étale object `W` of the scheme below `x`, the identification of the structure
@@ -203,3 +205,4 @@ public noncomputable def associatedModuleObjSmallEtaleBaseChangeIso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -45,25 +45,27 @@ the source's condition that `X_{k'}` is integral for every field extension `k'/k
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A morphism `f : X ⟶ Y` is geometrically pointwise integral at `x : X` if, after every
 base change from the spectrum of a field, every point above `x` has an integral local ring. -/
 @[stacks 020H "part (1)"]
-public abbrev GeometricallyPointwiseIntegralAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+public abbrev GeometricallyPointwiseIntegralAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     Prop :=
-  ∀ ⦃K : Type u⦄ [Field K] (y : Spec (.of K) ⟶ Y) ⦃Z : Scheme.{u}⦄
-    (fst : Z ⟶ X) (snd : Z ⟶ Spec (.of K)),
+  ∀ ⦃K : Type u⦄ [Field K] (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) ⦃Z : AlgebraicGeometry.Scheme.{u}⦄
+    (fst : Z ⟶ X) (snd : Z ⟶ AlgebraicGeometry.Spec (.of K)),
     IsPullback fst snd f y → ∀ z : Z, fst.base z = x → IsDomain (Z.presheaf.stalk z)
 
 /-- A morphism is geometrically pointwise integral if it is geometrically pointwise integral
 at every point of its source. -/
 @[stacks 020H "part (2)"]
-public abbrev GeometricallyPointwiseIntegral {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
+public abbrev GeometricallyPointwiseIntegral {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop :=
   ∀ x : X, GeometricallyPointwiseIntegralAt f x
 
 /- `(f : X ⟶ Y) : Prop` is a signature, not a statement. It is shared by seven unrelated
@@ -86,29 +88,29 @@ The pointwise signature `(f : X ⟶ Y) (x : X) : Prop` is shared the same way, b
 /-- Geometric pointwise integrality at `x` is exactly integrality of the local rings at all
 points above `x` in every canonical field-extension base change. -/
 @[simp]
-public theorem geometricallyPointwiseIntegralAt_iff {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) :
+public theorem geometricallyPointwiseIntegralAt_iff {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     GeometricallyPointwiseIntegralAt f x ↔
       ∀ (K : Type u) [Field K] [Algebra k K],
-        let g : Spec (.of K) ⟶ Spec (.of k) :=
-          Spec.map (CommRingCat.ofHom (algebraMap k K))
-        ∀ x' : (pullback f g : Scheme.{u}),
+        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+        ∀ x' : (pullback f g : AlgebraicGeometry.Scheme.{u}),
           (pullback.fst f g).base x' = x → IsDomain ((pullback f g).presheaf.stalk x') := by
   constructor
   · intro h K _ _
     dsimp
     intro x' hx'
-    exact h (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    exact h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
       (pullback.fst _ _) (pullback.snd _ _) (.of_hasPullback _ _) x' hx'
   · intro h K _ y Z fst snd hpb z hz
-    let φ : k →+* K := (Spec.preimage y).hom
+    let φ : k →+* K := (AlgebraicGeometry.Spec.preimage y).hom
     let alg : Algebra k K := φ.toAlgebra
-    let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom φ)
-    have hy : g = y := Spec.map_preimage y
+    let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
+    have hy : g = y := AlgebraicGeometry.Spec.map_preimage y
     let e : Z ≅ pullback f g :=
       (show IsPullback fst snd f g from by simpa only [hy] using hpb).isoPullback
     have hx' : (pullback.fst f g).base (e.hom.base z) = x := by
-      rwa [← Scheme.Hom.comp_apply, IsPullback.isoPullback_hom_fst]
+      rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_hom_fst]
     exact ((asIso (e.hom.stalkMap z)).commRingCatIsoToRingEquiv.isDomain_iff).mp
       (by simpa [g, alg, RingHom.algebraMap_toAlgebra] using
         @h K _ alg (e.hom.base z) hx')
@@ -116,13 +118,13 @@ public theorem geometricallyPointwiseIntegralAt_iff {k : Type u} [Field k] {X : 
 /-- A scheme is geometrically pointwise integral exactly when the canonical base change along
 every field extension has integral local rings at all of its points. -/
 @[simp, ega "IV 4.6.9"]
-public theorem geometricallyPointwiseIntegral_iff {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
+public theorem geometricallyPointwiseIntegral_iff {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     GeometricallyPointwiseIntegral f ↔
       ∀ (x : X) (K : Type u) [Field K] [Algebra k K],
-        let g : Spec (.of K) ⟶ Spec (.of k) :=
-          Spec.map (CommRingCat.ofHom (algebraMap k K))
-        ∀ x' : (pullback f g : Scheme.{u}),
+        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+        ∀ x' : (pullback f g : AlgebraicGeometry.Scheme.{u}),
           (pullback.fst f g).base x' = x → IsDomain ((pullback f g).presheaf.stalk x') := by
   simp only [GeometricallyPointwiseIntegral, geometricallyPointwiseIntegralAt_iff]
 
@@ -130,17 +132,18 @@ public theorem geometricallyPointwiseIntegral_iff {k : Type u} [Field k] {X : Sc
 `X_{k'}` is integral for every field extension `k'/k`. -/
 @[stacks 020H "part (3)", ega "IV 4.6.2"]
 public theorem geometricallyIntegral_iff_isIntegral_pullback {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
-    GeometricallyIntegral f ↔
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.GeometricallyIntegral f ↔
       ∀ (K : Type u) [Field K] [Algebra k K],
-        IsIntegral (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
-  have : ObjectProperty.IsClosedUnderIsomorphisms (C := Scheme.{u}) (IsIntegral ·) :=
-    ⟨fun e h ↦ have := h; IsIntegral.of_isIso e.hom⟩
-  rw [geometricallyIntegral_iff]
-  exact geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms
+        AlgebraicGeometry.IsIntegral (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
+  have : ObjectProperty.IsClosedUnderIsomorphisms (C := AlgebraicGeometry.Scheme.{u}) (AlgebraicGeometry.IsIntegral ·) :=
+    ⟨fun e h ↦ have := h; AlgebraicGeometry.IsIntegral.of_isIso e.hom⟩
+  rw [AlgebraicGeometry.geometricallyIntegral_iff]
+  exact AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms
 
 add_to_stacks 020H "part (3)" AlgebraicGeometry.GeometricallyIntegral
 add_to_sga "6 XII 1.2" "partial" AlgebraicGeometry.GeometricallyIntegral
 add_to_ega "IV 4.6.2" "more general" AlgebraicGeometry.GeometricallyIntegral
 
 end AlgebraicGeometry
+end Stacks

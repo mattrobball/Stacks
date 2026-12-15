@@ -47,6 +47,7 @@ contain quotients of the base ring.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory AlgebraicGeometry
 
 universe u₁ u₂ u₃ u₄ u₅
@@ -197,3 +198,4 @@ structure PureSpreadout
     UniversallyInjectivePoly.{u₁, u₅} (localizationMap.restrictScalars X.A)
 
 end AlgebraicGeometry
+end Stacks

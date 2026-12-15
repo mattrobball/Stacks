@@ -39,24 +39,26 @@ inclusion of the later stages and base changing along `U₀ ⟶ X₀` both prese
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Cardinal
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high] HasDerivedCategory.standard
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **The essential surjectivity half of Stacks 09RJ** for a situation `D`: every perfect object
@@ -190,3 +192,4 @@ theorem perfectObjectsDescend_of_restrictTo_id
 end AlgebraicGeometry.Space.DescentSituation
 
 end
+end Stacks

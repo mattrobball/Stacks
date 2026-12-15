@@ -52,7 +52,7 @@ different from the characteristic (`Stacks.EtaleCohomology.LaumonFamilyNoPunctua
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 open Stacks.Frobenius
 
 universe u
@@ -132,25 +132,25 @@ theorem laumonDegenerationFamilyInput_of_noPunctualSections
   have hk'lt : Cardinal.mk k' < B.cutoff :=
     (Cardinal.lt_aleph0_of_finite k').trans B.aleph0_lt_cutoff
   have hsize (R : Type u) [CommRing R] (h : Cardinal.mk R < B.cutoff) :
-      schemeSizeBelow B.cutoff (Spec (.of (Polynomial R))) :=
-    (schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2
+      AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial R))) :=
+    (AlgebraicGeometry.schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).2
       (Polynomial.cardinalMk_le_max.trans_lt (max_lt h B.aleph0_lt_cutoff))
   have hL := hsize k' hk'lt
-  have hS := hsize _ ((schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).1 hL)
+  have hS := hsize _ ((AlgebraicGeometry.schemeSizeBelow_spec_iff B.aleph0_lt_cutoff _).1 hL)
   obtain ⟨x', hx'⟩ := exists_geometricPoint_polynomial_map_eq e k' x
-  let zz : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))) :=
+  let zz : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))) :=
     x'.map (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (Polynomial.X : Polynomial k'))))
   have hzz : zz.map (laumonFamilyPr₁ k') = x' := by
     simp only [zz]
-    rw [← GeometricPoint.map_comp, laumonFourier_specMap_evalRingHom_X_comp_pr₁]
+    rw [← AlgebraicGeometry.GeometricPoint.map_comp, laumonFourier_specMap_evalRingHom_X_comp_pr₁]
     cases x'
-    simp only [GeometricPoint.map, Category.comp_id]
+    simp only [AlgebraicGeometry.GeometricPoint.map, Category.comp_id]
   have hz : (zz.map (laumonFamilyPr₁ k')).map (Spec.map (CommRingCat.ofHom
-      (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) = x := by
+      (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) = x := by
     rwa [hzz]
   obtain ⟨p₀⟩ := Stacks.ArtinSchreier.nonempty_finiteEtaleFiber_cover k' (laumonKernel k' n₀ c) zz
   have hσ₁ := continuous_restrictScalarsRep_comp_etaleFundamentalGroupMap
-    (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e)
+    (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e)
     (zz.map (laumonFamilyPr₁ k')) hz b σ hσ
   -- the lisse locus `D(f)` of the family, `t · D(s, c s) (s + c s) ∣ f`
   obtain ⟨g, hg0, hXg, hlis⟩ := exists_laumonFamily_lisseLocus k' B hS hL ℓ b
@@ -164,7 +164,7 @@ theorem laumonDegenerationFamilyInput_of_noPunctualSections
   have : QuasiSeparatedSpace
       ↥(B.inclusion.obj (Stacks.ArtinSchreier.specObject (Polynomial k') B hL)) :=
     inferInstanceAs (QuasiSeparatedSpace (Spec (.of (Polynomial k'))))
-  obtain ⟨jg, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace
+  obtain ⟨jg, -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace
     (B.inclusion.map (laumonFamilyProjection k' B hS hL))
   -- the open `V = D(g)` of the line and `U' = pr₂⁻¹(V)`
   refine laumonLineBasicOpen_elim k' B hS hL hg0 C ?_
@@ -179,7 +179,7 @@ theorem laumonDegenerationFamilyInput_of_noPunctualSections
   have : LocallyOfFiniteType fW := by unfold fW; infer_instance
   have : QuasiCompact fW := by unfold fW; infer_instance
   have : IsSeparated fW := by unfold fW; infer_instance
-  have : IsIntegral W.obj := inferInstanceAs (IsIntegral (Spec (.of (Polynomial k'))))
+  have : AlgebraicGeometry.IsIntegral W.obj := inferInstanceAs (AlgebraicGeometry.IsIntegral (Spec (.of (Polynomial k'))))
   let jW : V.obj ⟶ W.obj := B.inclusion.map jV
   let y : W.obj := (⟨Ideal.span {Polynomial.X}, (Stacks.NodalCurve.isMaximal_span_X k').isPrime⟩ :
     PrimeSpectrum _)
@@ -204,7 +204,7 @@ theorem laumonDegenerationFamilyInput_of_noPunctualSections
   intro L Ω _ _ _ _ _ _ _ _ _ A _ _ _ _ _ _ _ _ eA hA P _ Fr hFrD hFr hcardA
   rw [hcardy] at hcardA
   -- the representation `τ` of `G|_V` at the geometric generic point
-  let xV : GeometricPoint V.obj := (algebraicClosureGeometricPoint
+  let xV : AlgebraicGeometry.GeometricPoint V.obj := (AlgebraicGeometry.algebraicClosureGeometricPoint
     (V.obj.residueField (genericPoint V.obj)) Ω).map (V.obj.fromSpecResidueField
         (genericPoint V.obj))
   obtain ⟨r, ρ, hρ, φ, ψ₀, N, hφψ, hψφ, mτ, τ, Pm, Qm, hτc, hPQ, hQP, hα, hτ⟩ :=

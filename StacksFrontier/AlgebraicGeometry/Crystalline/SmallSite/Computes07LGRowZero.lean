@@ -65,6 +65,7 @@ equivalence of [Stacks, Lemma 60.20.2, Tag 07LD] are untouched.
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -76,11 +77,11 @@ attribute [local instance high]
 
 universe u uI
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.AlgebraicTopology Opposite Simplicial
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 namespace GlobalCrystallineSituation.SmallSite
 
@@ -96,7 +97,7 @@ variable (S : GlobalCrystallineSituation.{u}) (A : Type u) [CommRing A]
   [IsAffine S.X] [IsAffine S.S.scheme] (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
   (R : Reduction07JG S A Dr g (Om 1) der S.p dx hp)
   (h07IT : ∀ F : SheafOfModules.{u} (structureSheaf S),
-    F.IsQuasicoherentOnSite → IsSheafCrystal F)
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → IsSheafCrystal F)
 
 /-- **The carried data of [Stacks, Tag 07LG] is the data of the cosimplicial degree zero.**
 
@@ -216,36 +217,36 @@ The two halves are separate because the forms half mentions neither the reductio
 coefficient sheaf, so it is the half an instantiation of `Om` at the genuine divided power forms
 discharges on its own; see `...SmallSite.forms07LGIdentification_ringEquiv_wholeSpaceEnvelope`. -/
 public structure DegreeZeroIdentification07LG
-    (nabla0 : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (nabla0 : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       CompletedConnection S.p ((wholeSpaceDPAlgebra hp).completedRing S.p 0)
         ((wholeSpaceDPAlgebra hp).forms S.p 1 0) ((wholeSpaceDPAlgebra hp).differential S.p 0)
         ((wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier 0))
     extends Forms07LGIdentification S A Dr g Om der wedge deRham hp where
   /-- **The module of the pair attached to a crystal is the module `M(0)` of
   [Stacks, Proposition 60.20.1, Tag 07JN]**, semilinearly over `ringEquiv`. -/
-  moduleMap : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+  moduleMap : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier →ₛₗ[(ringEquiv :
       (Dr : Type u) →+* (wholeSpaceDPAlgebra hp).completedRing S.p 0)]
       (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier 0
   /-- Its inverse, semilinear over the inverse ring isomorphism. -/
-  moduleInv : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+  moduleInv : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier 0 →ₛₗ[
       (ringEquiv.symm : (wholeSpaceDPAlgebra hp).completedRing S.p 0 →+* (Dr : Type u))]
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier
   /-- The inverse undoes the identification. -/
   moduleInv_moduleMap : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (m : ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier),
     moduleInv F hF (moduleMap F hF m) = m
   /-- The identification undoes its inverse. -/
   moduleMap_moduleInv : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (m : (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier 0),
     moduleMap F hF (moduleInv F hF m) = m
   /-- **The connection of the pair is the connection of the cosimplicial degree zero**, read
   through the identification of the modules and of the one-forms. -/
   moduleMap_nabla : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (m : ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier),
     nabla0 F hF (moduleMap F hF m) =
       CompletedDeRham.isoValuesFwd S.p ringEquiv (moduleMap F hF) formsMap 1
@@ -263,19 +264,19 @@ is a genuine completed connection — its Leibniz rule is proved, using the fiel
 `formsMap_derivation` of the forms half — so this is not a reparametrisation of the hypothesis. -/
 public def DegreeZeroIdentification07LG.ofModuleIdentification
     (I : Forms07LGIdentification S A Dr g Om der wedge deRham hp)
-    (moduleMap : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (moduleMap : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier →ₛₗ[(I.ringEquiv :
         (Dr : Type u) →+* (wholeSpaceDPAlgebra hp).completedRing S.p 0)]
         (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier 0)
-    (moduleInv : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (moduleInv : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       (wholeSpaceCosimplicialModule hp
         (toQuasiCoherentCrystal S h07IT F hF)).carrier 0 →ₛₗ[(I.ringEquiv.symm :
           (wholeSpaceDPAlgebra hp).completedRing S.p 0 →+* (Dr : Type u))]
         ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier)
-    (hleft : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hleft : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (m : ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier),
       moduleInv F hF (moduleMap F hF m) = m)
-    (hright : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hright : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (m : (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier 0),
       moduleMap F hF (moduleInv F hF m) = m) :
     DegreeZeroIdentification07LG S A Dr g Om der dx wedge deRham hp R h07IT
@@ -306,18 +307,18 @@ degree. -/
 public theorem hrow0_of_degreeZeroIdentification
     (hext : CompletedDeRham.IsGradedExterior (Dr : Type u) Om wedge deRham)
     (hdx : ∀ j, deRham 1 (dx j) = 0)
-    (nabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (nabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (b : ℕ), CompletedConnection S.p ((wholeSpaceDPAlgebra hp).completedRing S.p b)
         ((wholeSpaceDPAlgebra hp).forms S.p 1 b) ((wholeSpaceDPAlgebra hp).differential S.p b)
         ((wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier b))
-    (hnabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hnabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       {m n : SimplexCategory} (φ : m ⟶ n)
       (x : (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier m.len),
       nabla F hF n.len
           ((wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).map φ x) =
         (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).tensorMap φ 1
           (nabla F hF m.len x))
-    (hsqz : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (b : ℕ),
+    (hsqz : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (b : ℕ),
       CompletedDeRham.IsSquareZero S.p ((wholeSpaceDPAlgebra hp).completedRing S.p b)
         (fun a => (wholeSpaceDPAlgebra hp).forms S.p a b) ((wholeSpaceDPAlgebra hp).wedge S.p b)
         ((wholeSpaceDPAlgebra hp).deRham S.p b)
@@ -325,7 +326,7 @@ public theorem hrow0_of_degreeZeroIdentification
         (nabla F hF b) ((wholeSpaceDPAlgebra hp).isGradedLeibniz S.p b))
     (I : DegreeZeroIdentification07LG S A Dr g Om der dx wedge deRham hp R h07IT
       (fun F hF => nabla F hF 0))
-    (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ) :
+    (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ) :
     Nonempty
       ((crystalDeRhamComplex S A Dr g Om der S.p dx wedge deRham hleib R h07IT F hF
           (squareZero07JG S A Dr g Om der S.p dx wedge deRham hleib hp R h07IT hext hdx
@@ -354,28 +355,28 @@ Nothing is weakened: the conclusion is `...SmallSite.Computes07LG`. -/
 public theorem computes07LG_of_connections_of_deRhamRows_of_identification
     (hext : CompletedDeRham.IsGradedExterior (Dr : Type u) Om wedge deRham)
     (hdx : ∀ j, deRham 1 (dx j) = 0)
-    (nabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (nabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (b : ℕ), CompletedConnection S.p ((wholeSpaceDPAlgebra hp).completedRing S.p b)
         ((wholeSpaceDPAlgebra hp).forms S.p 1 b) ((wholeSpaceDPAlgebra hp).differential S.p b)
         ((wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier b))
-    (hnabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hnabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       {m n : SimplexCategory} (φ : m ⟶ n)
       (x : (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier m.len),
       nabla F hF n.len
           ((wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).map φ x) =
         (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).tensorMap φ 1
           (nabla F hF m.len x))
-    (hsqz : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (b : ℕ),
+    (hsqz : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (b : ℕ),
       CompletedDeRham.IsSquareZero S.p ((wholeSpaceDPAlgebra hp).completedRing S.p b)
         (fun a => (wholeSpaceDPAlgebra hp).forms S.p a b) ((wholeSpaceDPAlgebra hp).wedge S.p b)
         ((wholeSpaceDPAlgebra hp).deRham S.p b)
         ((wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier b)
         (nabla F hF b) ((wholeSpaceDPAlgebra hp).isGradedLeibniz S.p b))
-    (N : ∀ (F : SheafOfModules.{u} (structureSheaf S)), F.IsQuasicoherentOnSite → ℕ → Type u)
+    (N : ∀ (F : SheafOfModules.{u} (structureSheaf S)), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → ℕ → Type u)
     [instN : ∀ F hF i, AddCommGroup (N F hF i)]
     (dL : ∀ F hF i, N F hF i →+ N F hF (i + 1))
     (hdL : ∀ F hF (i : ℕ) (x : N F hF i), dL F hF (i + 1) (dL F hF i x) = 0)
-    (rho : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (rho : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       wholeSpaceDoubleComplex hp (toQuasiCoherentCrystal S h07IT F hF) (nabla F hF)
           (hnabla F hF) (hsqz F hF) ⟶
         AlgebraicTopology.constantCosimplicialCochainComplex.obj
@@ -436,3 +437,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

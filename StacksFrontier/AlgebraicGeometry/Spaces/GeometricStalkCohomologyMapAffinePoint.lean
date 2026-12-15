@@ -23,15 +23,15 @@ isomorphisms of `Φ` and the unit relating the two stalk paths.
   square of geometric stalks is.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.additive_representedStalkFunctor
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_representedStalkFunctor
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
-  AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_representedStalkFunctor
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedStalkFunctor
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_representedStalkFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_representedStalkFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -114,113 +114,113 @@ end Stacks.Generic
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Chase
 
-variable {P U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
-  (g₀ : P ⟶ U) (x : GeometricPoint B S hS (yoneda.obj P))
+variable {P U : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P)]
+  (g₀ : P ⟶ U) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj P))
 
 /-- **The two sides of the chase of Equation 0DKF differ by the unit of the stalk paths.** On a
 complex `M`, the derived pullback-stalk comparison at `Φ_U(M)` followed by the stalk of the affine
 base change morphism, read through derived extension of scalars, is `c` times the composite
 through the stalk ring maps, for `c` the unit relating the two stalk paths. -/
-theorem representedAffineChase_heq_smul
-    (c : geometricStalkRing B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x)
-    (hc : ∀ M, (representedAffineStalkPathLeft B S hS g₀ x).hom.app M =
-        c • (representedAffineStalkPathRight B S hS g₀ x).hom.app M)
-    (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
-    HEq ((derivedPullbackGeometricStalkMap (representedSpaceMap B S hS g₀) x).app
-        ((representedAffineDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj M)) ≫
-      (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        ((representedAffineDerivedBaseChangeIso B S hS g₀).hom.app (DerivedCategory.Q.obj M) ≫
-          (representedAffineDerivedAssociated B S hS P).map
-            ((representedAffineDerivedExtension B S hS g₀).comparison.app M)) ≫
-      (representedAffineDerivedStalkIso B S hS P x).hom.app (DerivedCategory.Q.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineChase_heq_smul
+    (c : Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x)
+    (hc : ∀ M, (Stacks.AlgebraicGeometry.Space.representedAffineStalkPathLeft B S hS g₀ x).hom.app M =
+        c • (Stacks.AlgebraicGeometry.Space.representedAffineStalkPathRight B S hS g₀ x).hom.app M)
+    (M : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
+    HEq ((Stacks.AlgebraicGeometry.Space.derivedPullbackGeometricStalkMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).app
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj M)) ≫
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS g₀).hom.app (DerivedCategory.Q.obj M) ≫
+          (Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS P).map
+            ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).comparison.app M)) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS P x).hom.app (DerivedCategory.Q.obj
           (((ModuleCat.extendScalars.{u, u, u}
-              (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+              (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M)) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-        (representedAffineGlobalStalkRingHom B S hS P x)).comparison.app
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).comparison.app
           (((ModuleCat.extendScalars.{u, u, u}
-              (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+              (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M))
-    (c • ((geometricStalkDerivedExtension (representedSpaceMap B S hS g₀) x).functor.map
-        ((representedAffineDerivedStalkIso B S hS U
-          (geometricPointMap (representedSpaceMap B S hS g₀).hom x)).hom.app
+    (c • ((Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).functor.map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS U
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).hom.app
             (DerivedCategory.Q.obj M)) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
-        (representedAffineGlobalStalkRingHom B S hS U
-          (geometricPointMap (representedSpaceMap B S hS g₀).hom x))
-        (stalkStructureMap B S hS (representedSpaceMap B S hS g₀) x).hom).hom.app
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x))
+        (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom).hom.app
           (DerivedCategory.Q.obj M) ≫
       eqToHom (congrArg (fun φ =>
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           φ).functor.obj (DerivedCategory.Q.obj M))
-        (representedAffineStalkRingHom_square B S hS g₀ x)) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
-        (representedAffineCommRingCatHom B S hS g₀).hom
-        (representedAffineGlobalStalkRingHom B S hS P x)).inv.app
+        (Stacks.AlgebraicGeometry.Space.representedAffineStalkRingHom_square B S hS g₀ x)) ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).inv.app
           (DerivedCategory.Q.obj M) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-        (representedAffineGlobalStalkRingHom B S hS P x)).functor.map
-          ((representedAffineDerivedExtension B S hS g₀).comparison.app M) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-        (representedAffineGlobalStalkRingHom B S hS P x)).comparison.app
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).functor.map
+          ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).comparison.app M) ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).comparison.app
           (((ModuleCat.extendScalars.{u, u, u}
-              (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+              (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M))) :=
-  Stacks.Generic.chase_heq_smul (Q := DerivedCategory.Q) (chaseL₁ B S hS g₀ x M)
-    (derivedPullbackGeometricStalkComplexMap_app (representedSpaceMap B S hS g₀) x
-      (((representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))
-    (chaseHead B S hS g₀ x M) (chaseTail_heq_map_representedAffineStalkPathLeft B S hS g₀ x M)
-    (chaseR B S hS g₀ x M)
-    (representedAffineStalkPath_mapHomologicalComplex_eq_smul B S hS g₀ x c hc M)
-    (by exact HEq.rfl) (by heq_congr) (representedAffineChaseRight_heq B S hS g₀ x M)
+  Stacks.Generic.chase_heq_smul (Q := DerivedCategory.Q) (Stacks.AlgebraicGeometry.Space.chaseL₁ B S hS g₀ x M)
+    (Stacks.AlgebraicGeometry.Space.derivedPullbackGeometricStalkComplexMap_app (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x
+      (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))
+    (Stacks.AlgebraicGeometry.Space.chaseHead B S hS g₀ x M) (Stacks.AlgebraicGeometry.Space.chaseTail_heq_map_representedAffineStalkPathLeft B S hS g₀ x M)
+    (Stacks.AlgebraicGeometry.Space.chaseR B S hS g₀ x M)
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalkPath_mapHomologicalComplex_eq_smul B S hS g₀ x c hc M)
+    (by exact HEq.rfl) (by heq_congr) (Stacks.AlgebraicGeometry.Space.representedAffineChaseRight_heq B S hS g₀ x M)
     (by exact rfl) (by exact rfl) (by exact rfl) (by exact rfl) (by exact rfl) (by exact rfl)
 
 /-- **The derived pullback-stalk comparison of affine representables at a K-flat complex.**
 After the stalk isomorphisms of `Φ_U` and `Φ_P`, the derived pullback-stalk comparison at
 `Φ_U(M)` followed by the stalk of the affine base change isomorphism is `c` times the composite of
 the composition isomorphisms of derived extension of scalars around the square of stalk rings. -/
-theorem representedAffineDerivedStalk_heq_smul
-    (c : geometricStalkRing B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x)
-    (hc : ∀ M, (representedAffineStalkPathLeft B S hS g₀ x).hom.app M =
-        c • (representedAffineStalkPathRight B S hS g₀ x).hom.app M)
-    (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
-    (hM : CochainComplex.KFlat.{u, u} M) :
-    HEq ((derivedPullbackGeometricStalkMap (representedSpaceMap B S hS g₀) x).app
-        ((representedAffineDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj M)) ≫
-      (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        ((representedAffineDerivedBaseChangeIso B S hS g₀).hom.app (DerivedCategory.Q.obj M)) ≫
-      (representedAffineDerivedStalkIso B S hS P x).hom.app
-        ((representedAffineDerivedExtension B S hS g₀).functor.obj (DerivedCategory.Q.obj M)))
-    (c • ((geometricStalkDerivedExtension (representedSpaceMap B S hS g₀) x).functor.map
-        ((representedAffineDerivedStalkIso B S hS U
-          (geometricPointMap (representedSpaceMap B S hS g₀).hom x)).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalk_heq_smul
+    (c : Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x)
+    (hc : ∀ M, (Stacks.AlgebraicGeometry.Space.representedAffineStalkPathLeft B S hS g₀ x).hom.app M =
+        c • (Stacks.AlgebraicGeometry.Space.representedAffineStalkPathRight B S hS g₀ x).hom.app M)
+    (M : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
+    (hM : Stacks.CochainComplex.KFlat.{u, u} M) :
+    HEq ((Stacks.AlgebraicGeometry.Space.derivedPullbackGeometricStalkMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).app
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj M)) ≫
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS g₀).hom.app (DerivedCategory.Q.obj M)) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS P x).hom.app
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).functor.obj (DerivedCategory.Q.obj M)))
+    (c • ((Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).functor.map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS U
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).hom.app
             (DerivedCategory.Q.obj M)) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
-        (representedAffineGlobalStalkRingHom B S hS U
-          (geometricPointMap (representedSpaceMap B S hS g₀).hom x))
-        (stalkStructureMap B S hS (representedSpaceMap B S hS g₀) x).hom).hom.app
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x))
+        (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom).hom.app
           (DerivedCategory.Q.obj M) ≫
       eqToHom (congrArg (fun φ =>
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           φ).functor.obj (DerivedCategory.Q.obj M))
-        (representedAffineStalkRingHom_square B S hS g₀ x)) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
-        (representedAffineCommRingCatHom B S hS g₀).hom
-        (representedAffineGlobalStalkRingHom B S hS P x)).inv.app
+        (Stacks.AlgebraicGeometry.Space.representedAffineStalkRingHom_square B S hS g₀ x)) ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).inv.app
           (DerivedCategory.Q.obj M))) := by
-  have h₁ := isIso_totalDerivedExtensionScalars_comparison_of_flat _
-    (flat_representedAffineStalkRingHom B S hS P x)
-  have h₂ := (representedAffineDerivedExtension B S hS g₀).comparison_isIso_of_kFlat M hM
+  have h₁ := Stacks.AlgebraicGeometry.Space.isIso_totalDerivedExtensionScalars_comparison_of_flat _
+    (Stacks.AlgebraicGeometry.Space.flat_representedAffineStalkRingHom B S hS P x)
+  have h₂ := (Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).comparison_isIso_of_kFlat M hM
   exact Stacks.Generic.cancel_heq_smul
-    (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x)
-    (representedAffineChase_heq_smul B S hS g₀ x c hc M)
-    (representedAffineDerivedStalkIso_naturality B S hS x
-      ((representedAffineDerivedExtension B S hS g₀).comparison.app M))
+    (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x)
+    (Stacks.AlgebraicGeometry.Space.representedAffineChase_heq_smul B S hS g₀ x c hc M)
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso_naturality B S hS x
+      ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).comparison.app M))
     (by heq_congr) (by heq_congr) (by exact HEq.rfl) (by exact HEq.rfl)
     (@IsIso.comp_isIso _ _ _ _ _ _ _ (Functor.map_isIso _ _) (NatIso.isIso_app_of_isIso _ _))
     (by exact rfl) (by exact rfl) (by exact rfl) (by exact rfl) (by exact rfl)
@@ -228,38 +228,38 @@ theorem representedAffineDerivedStalk_heq_smul
 
 end Chase
 
-open RingTheory.TorIndependence in
+open _root_.Stacks.RingTheory.TorIndependence in
 /-- **The map of Equation 0DKF on affine representables, at a K-flat complex.** For a commutative
 square of affine objects, a K-flat complex `M` of `Γ(U)`-modules, `K₀'` over `Γ(U')` and
 `φ₀ : M ⊗ᴸ Γ(U') ⟶ K₀'`, the map of Equation 0DKF at `x̄'` for `Φ(M)`, `Φ(K₀')` and the induced
 morphism is invertible exactly when the ring-level map of Stacks 0DJ7 of the square of geometric
 stalks at `M ⊗ᴸ 𝒪_{U,x̄}`, `K₀' ⊗ᴸ 𝒪_{U',x̄'}` is. -/
-theorem isIso_geometricStalkBaseChangeCohomologyMap_representedAffine_iff_of_kFlat
-    {U V V' U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_geometricStalkBaseChangeCohomologyMap_representedAffine_iff_of_kFlat
+    {U V V' U' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V')]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')]
     (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U) (w₀ : g₀' ≫ f₀ = f₀' ≫ g₀)
-    (x : GeometricPoint B S hS (yoneda.obj U'))
-    (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
-    (hM : CochainComplex.KFlat.{u, u} M)
-    (K₀' : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U', ⊤)))
-    (φ₀ : (representedAffineDerivedExtension B S hS g₀').functor.obj (DerivedCategory.Q.obj M) ⟶
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj U'))
+    (M : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
+    (hM : Stacks.CochainComplex.KFlat.{u, u} M)
+    (K₀' : DerivedCategory (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤)))
+    (φ₀ : (Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀').functor.obj (DerivedCategory.Q.obj M) ⟶
       K₀')
     (n : ℤ) :
-    let R := geometricStalkRing B S hS (geometricPointMap (representedSpaceMap B S hS f₀).hom
-      (geometricPointMap (representedSpaceMap B S hS g₀').hom x))
-    let A := geometricStalkRing B S hS (geometricPointMap (representedSpaceMap B S hS g₀').hom x)
-    let R' := geometricStalkRing B S hS (geometricPointMap (representedSpaceMap B S hS f₀').hom x)
+    let R := Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀).hom
+      (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀').hom x))
+    let A := Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀').hom x)
+    let R' := Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀').hom x)
     let A' :=
-      geometricStalkRing B S hS (X := ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) x
-    let a := (stalkStructureMap B S hS (representedSpaceMap B S hS f₀)
-      (geometricPointMap (representedSpaceMap B S hS g₀').hom x)).hom
-    let b := (geometricBaseStalkMap B S hS (representedSpaceMap B S hS f₀)
-      (representedSpaceMap B S hS g₀) (representedSpaceMap B S hS f₀')
-      (representedSpaceMap B S hS g₀') (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) x).hom
-    let c := (stalkStructureMap B S hS (representedSpaceMap B S hS g₀') x).hom
-    let e := (stalkStructureMap B S hS (representedSpaceMap B S hS f₀') x).hom
+      Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS (X := ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩) x
+    let a := (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+      (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀').hom x)).hom
+    let b := (Stacks.AlgebraicGeometry.Space.geometricBaseStalkMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀')
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) x).hom
+    let c := (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') x).hom
+    let e := (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀') x).hom
     letI : Algebra R A := a.toAlgebra
     letI : Algebra R R' := b.toAlgebra
     letI : Algebra R A' := (c.comp a).toAlgebra
@@ -267,41 +267,41 @@ theorem isIso_geometricStalkBaseChangeCohomologyMap_representedAffine_iff_of_kFl
     letI : Algebra R' A' := e.toAlgebra
     letI : IsScalarTower R A A' := IsScalarTower.of_algebraMap_eq' rfl
     letI : IsScalarTower R R' A' := IsScalarTower.of_algebraMap_eq'
-      (stalkStructureMap_square B S hS (representedSpaceMap B S hS f₀)
-        (representedSpaceMap B S hS g₀) (representedSpaceMap B S hS f₀')
-        (representedSpaceMap B S hS g₀') (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) x)
-    letI : Algebra Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-        Γ((BigFppfOver.toScheme B S hS).obj U', ⊤) :=
-      (representedAffineCommRingCatHom B S hS g₀').hom.toAlgebra
-    letI : Algebra Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) A :=
-      (representedAffineGlobalStalkRingHom B S hS U
-        (geometricPointMap (representedSpaceMap B S hS g₀').hom x)).toAlgebra
-    letI : Algebra Γ((BigFppfOver.toScheme B S hS).obj U', ⊤) A' :=
-      (representedAffineGlobalStalkRingHom B S hS U' x).toAlgebra
-    letI : Algebra Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) A' :=
-      ((representedAffineGlobalStalkRingHom B S hS U' x).comp
-        (representedAffineCommRingCatHom B S hS g₀').hom).toAlgebra
-    letI : IsScalarTower Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) A A' :=
-      IsScalarTower.of_algebraMap_eq' (representedAffineStalkRingHom_square B S hS g₀' x).symm
-    letI : IsScalarTower Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-        Γ((BigFppfOver.toScheme B S hS).obj U', ⊤) A' := IsScalarTower.of_algebraMap_eq' rfl
-    IsIso (canonicalGeometricStalkBaseChangeCohomologyMap B S hS (representedSpaceMap B S hS f₀)
-        (representedSpaceMap B S hS g₀) (representedSpaceMap B S hS f₀')
-        (representedSpaceMap B S hS g₀')
-        (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) x
-        ((representedAffineToposDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj M))
-        ((representedAffineToposDerivedAssociated B S hS U').obj K₀')
-        ((representedAffineToposDerivedBaseChangeIso B S hS g₀').hom.app
+      (Stacks.AlgebraicGeometry.Space.stalkStructureMap_square B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀')
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) x)
+    letI : Algebra Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+        Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤) :=
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀').hom.toAlgebra
+    letI : Algebra Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) A :=
+      (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U
+        (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀').hom x)).toAlgebra
+    letI : Algebra Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤) A' :=
+      (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U' x).toAlgebra
+    letI : Algebra Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) A' :=
+      ((Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U' x).comp
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀').hom).toAlgebra
+    letI : IsScalarTower Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) A A' :=
+      IsScalarTower.of_algebraMap_eq' (Stacks.AlgebraicGeometry.Space.representedAffineStalkRingHom_square B S hS g₀' x).symm
+    letI : IsScalarTower Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+        Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤) A' := IsScalarTower.of_algebraMap_eq' rfl
+    IsIso (Stacks.AlgebraicGeometry.Space.canonicalGeometricStalkBaseChangeCohomologyMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀')
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) x
+        ((Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj M))
+        ((Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U').obj K₀')
+        ((Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedBaseChangeIso B S hS g₀').hom.app
             (DerivedCategory.Q.obj M) ≫
-          (representedAffineToposDerivedAssociated B S hS U').map φ₀) n) ↔
+          (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U').map φ₀) n) ↔
       IsIso (ringBaseChangeCohomologyMap (R := R) (A := A) (R' := R') (A' := A')
-        ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-          (algebraMap Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) A)).functor.obj
+        ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+          (algebraMap Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) A)).functor.obj
             (DerivedCategory.Q.obj M))
-        ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-          (algebraMap Γ((BigFppfOver.toScheme B S hS).obj U', ⊤) A')).functor.obj K₀')
-        (extendScalarsBaseChangeHom (A := Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))
-          (A' := Γ((BigFppfOver.toScheme B S hS).obj U', ⊤)) (A₁ := A) (A₁' := A')
+        ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+          (algebraMap Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤) A')).functor.obj K₀')
+        (extendScalarsBaseChangeHom (A := Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤))
+          (A' := Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤)) (A₁ := A) (A₁' := A')
           (DerivedCategory.Q.obj M) K₀' φ₀) n) := by
   intro R A R' A' a b c e
   let : Algebra R A := a.toAlgebra
@@ -311,38 +311,38 @@ theorem isIso_geometricStalkBaseChangeCohomologyMap_representedAffine_iff_of_kFl
   let : Algebra R' A' := e.toAlgebra
   let : IsScalarTower R A A' := IsScalarTower.of_algebraMap_eq' rfl
   let : IsScalarTower R R' A' := IsScalarTower.of_algebraMap_eq'
-    (stalkStructureMap_square B S hS (representedSpaceMap B S hS f₀)
-      (representedSpaceMap B S hS g₀) (representedSpaceMap B S hS f₀')
-      (representedSpaceMap B S hS g₀') (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) x)
-  let : Algebra Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-      Γ((BigFppfOver.toScheme B S hS).obj U', ⊤) :=
-    (representedAffineCommRingCatHom B S hS g₀').hom.toAlgebra
-  let : Algebra Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) A :=
-    (representedAffineGlobalStalkRingHom B S hS U
-      (geometricPointMap (representedSpaceMap B S hS g₀').hom x)).toAlgebra
-  let : Algebra Γ((BigFppfOver.toScheme B S hS).obj U', ⊤) A' :=
-    (representedAffineGlobalStalkRingHom B S hS U' x).toAlgebra
-  let : Algebra Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) A' :=
-    ((representedAffineGlobalStalkRingHom B S hS U' x).comp
-      (representedAffineCommRingCatHom B S hS g₀').hom).toAlgebra
-  let : IsScalarTower Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) A A' :=
-    IsScalarTower.of_algebraMap_eq' (representedAffineStalkRingHom_square B S hS g₀' x).symm
-  let : IsScalarTower Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
-      Γ((BigFppfOver.toScheme B S hS).obj U', ⊤) A' := IsScalarTower.of_algebraMap_eq' rfl
-  refine (exists_isUnit_representedAffineStalkPath B S hS g₀' x).elim fun u hu => ?_
-  have hB := eq_of_heq (representedAffineDerivedStalk_heq_smul B S hS g₀' x u hu.2 M hM)
+    (Stacks.AlgebraicGeometry.Space.stalkStructureMap_square B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀')
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) x)
+  let : Algebra Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+      Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤) :=
+    (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀').hom.toAlgebra
+  let : Algebra Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) A :=
+    (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U
+      (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀').hom x)).toAlgebra
+  let : Algebra Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤) A' :=
+    (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U' x).toAlgebra
+  let : Algebra Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) A' :=
+    ((Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U' x).comp
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀').hom).toAlgebra
+  let : IsScalarTower Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) A A' :=
+    IsScalarTower.of_algebraMap_eq' (Stacks.AlgebraicGeometry.Space.representedAffineStalkRingHom_square B S hS g₀' x).symm
+  let : IsScalarTower Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)
+      Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤) A' := IsScalarTower.of_algebraMap_eq' rfl
+  refine (Stacks.AlgebraicGeometry.Space.exists_isUnit_representedAffineStalkPath B S hS g₀' x).elim fun u hu => ?_
+  have hB := eq_of_heq (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalk_heq_smul B S hS g₀' x u hu.2 M hM)
   exact isIso_ringBaseChangeCohomologyMap_iff_of_iso (R := R) (A := A) (R' := R') (A' := A')
-    ((representedAffineDerivedStalkIso B S hS U
-        (geometricPointMap (representedSpaceMap B S hS g₀').hom x)).app
+    ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS U
+        (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀').hom x)).app
       (DerivedCategory.Q.obj M))
-    ((representedAffineDerivedStalkIso B S hS U' x).app K₀' ≪≫
-      (unitCentralIso u hu.1).symm.app _) _ _
+    ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS U' x).app K₀' ≪≫
+      (Stacks.AlgebraicGeometry.Space.unitCentralIso u hu.1).symm.app _) _ _
     (Eq.symm <| eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq
       (Stacks.Generic.comp_trans_hom_eq_of_smul
-        (geometricDerivedStalk B S hS (X := ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) x)
-        (eYI := (representedAffineDerivedStalkIso B S hS U' x).app K₀')
-        (ι := (unitCentralIso u hu.1).symm.app _) hB
-        (representedAffineDerivedStalkIso_naturality B S hS x φ₀) (by exact rfl) (by exact rfl)
+        (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩) x)
+        (eYI := (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS U' x).app K₀')
+        (ι := (Stacks.AlgebraicGeometry.Space.unitCentralIso u hu.1).symm.app _) hB
+        (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso_naturality B S hS x φ₀) (by exact rfl) (by exact rfl)
         hu.1.val_inv_mul)) (by heq_congr)))) n
 
 

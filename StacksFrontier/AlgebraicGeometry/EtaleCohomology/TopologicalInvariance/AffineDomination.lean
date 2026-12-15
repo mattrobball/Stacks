@@ -135,13 +135,13 @@ Property (C) for `f`, Stacks Project, Tag 04DW, gives such a `W₀` without affi
 in `U` of the inverse images of the affine opens of `W₀` form an open cover of `U`, finitely many
 of them suffice, and their disjoint union is an affine scheme étale over `Y` whose base change
 still surjects onto `U`. -/
-theorem exists_isAffine_etale_domination (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_isAffine_etale_domination (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {U : Scheme.{u}} (p : U ⟶ X) [Etale p] [CompactSpace U] :
     ∃ (W : Scheme.{u}) (w : W ⟶ Y) (_ : Etale w) (_ : IsAffine W) (h : pullback f w ⟶ U),
       Surjective h ∧ h ≫ p = pullback.fst f w := by
   classical
   obtain ⟨hint, -, -⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
   have _ : IsIntegralHom f := hint
   obtain ⟨hhom, hhomeq⟩ := isHomeomorph_iff_exists_homeomorph.mp
     (EtaleCohomology.isHomeomorph_base_of_universalHomeomorphism f)
@@ -163,7 +163,7 @@ theorem exists_isAffine_etale_domination (f : X ⟶ Y) [UniversalHomeomorphism f
     IsZariskiLocalAtSource.sigmaDesc fun _ ↦ inferInstance
   have hpb : IsPullback (Sigma.desc fun i ↦ pullback.fst f (qs i))
       (Limits.Sigma.map fun i ↦ pullback.snd f (qs i)) f (Sigma.desc qs) :=
-    isPullback_sigmaDesc_sigmaMap qs (Over.mk f)
+    AlgebraicGeometry.isPullback_sigmaDesc_sigmaMap qs (Over.mk f)
   set ec := hpb.isoPullback
   set dom : (∐ fun i ↦ pullback f (qs i)) ⟶ U :=
     Sigma.desc (fun i ↦ opensFactorMap f v i.val.val ≫ h₀) with hdom

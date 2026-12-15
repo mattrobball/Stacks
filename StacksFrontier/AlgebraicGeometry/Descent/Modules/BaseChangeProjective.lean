@@ -29,11 +29,13 @@ separately.
 * [Stacks Project, Tag 08XD](https://stacks.math.columbia.edu/tag/08XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 /-- Finite projectivity descends and ascends along a universally injective ring map. -/
 @[stacks 08XD "finite_projective"]
@@ -52,3 +54,4 @@ theorem finite_projective_iff_baseChange_of_universallyInjective
 end Module
 
 end
+end Stacks

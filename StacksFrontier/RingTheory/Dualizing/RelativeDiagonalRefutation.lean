@@ -159,10 +159,11 @@ as the left/left one was; the difference is that it is not refuted by the comput
 * [Stacks Project, Tag 0E2H](https://stacks.math.columbia.edu/tag/0E2H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -293,3 +294,4 @@ end
 end Dualizing
 
 end
+end Stacks

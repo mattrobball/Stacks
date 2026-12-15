@@ -41,13 +41,15 @@ introduction states.
 * [Stacks Project, Tag 03MK](https://stacks.math.columbia.edu/tag/03MK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace RingHom.Flat
+open scoped _root_.RingHom _root_.RingHom.Flat
 
 /-- **Stacks 00HR**, in the form of a ring homomorphism: a flat local homomorphism of local rings
 is faithfully flat. -/
@@ -66,8 +68,9 @@ theorem faithfullyFlat_of_isLocalHom {R S : Type*} [CommRing R] [CommRing S] [Is
 end RingHom.Flat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The canonical homomorphism of étale local rings `𝒪_{G, f ∘ x} ⟶ 𝒪_{F, x}` induced by a flat
 morphism `f : F ⟶ G` of algebraic spaces at a geometric point `x` of its source is faithfully
@@ -84,8 +87,9 @@ theorem faithfullyFlat_etaleLocalRingMap {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     isLocalRing_etaleLocalRing B S hS G hG (geometricPointMap f x)
   have : IsLocalRing (etaleLocalRing B S hS F x) := isLocalRing_etaleLocalRing B S hS F hF x
   have : IsLocalHom (etaleLocalRingMap hF f x) := isLocalHom_etaleLocalRingMap B S hS hF hG f x
-  exact (flat_etaleLocalRingMap B S hS hF hG f hf x).faithfullyFlat_of_isLocalHom
+  exact (RingHom.Flat.faithfullyFlat_of_isLocalHom (flat_etaleLocalRingMap B S hS hF hG f hf x))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

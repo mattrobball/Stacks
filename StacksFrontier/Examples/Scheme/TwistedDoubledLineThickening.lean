@@ -262,11 +262,11 @@ abbrev dualOverlapTwisted :
   Spec.map (CommRingCat.ofHom twist) ≫ dualOverlapIncl
 
 /-- **The scheme `X`**: the affine line over `ℚ[t, t⁻¹]` with its origin doubled. -/
-abbrev doubledLine : Scheme.{0} := SpanGlue.glued chartOverlap chartOverlap
+abbrev doubledLine : Scheme.{0} := AlgebraicGeometry.SpanGlue.glued chartOverlap chartOverlap
 
 /-- **The scheme `X'`**: two copies of `Spec A'` glued along `Spec B'` by the twist. -/
 abbrev twistedThickening : Scheme.{0} :=
-  SpanGlue.glued dualOverlapTwisted dualOverlapIncl
+  AlgebraicGeometry.SpanGlue.glued dualOverlapTwisted dualOverlapIncl
 
 /-- Reduction modulo `ε` on a chart: the closed immersion `Spec A ⟶ Spec A'`. -/
 abbrev chartRed : Spec (CommRingCat.of Chart) ⟶ Spec (CommRingCat.of DualChart) :=
@@ -292,17 +292,17 @@ theorem chartOverlap_chartRed_eq_plain :
 
 /-- The two chart maps `Spec A ⟶ X'` agree on the overlap, so they glue. -/
 theorem thickeningHom_cond :
-    chartOverlap ≫ (chartRed ≫ SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl) =
-      chartOverlap ≫ (chartRed ≫ SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl) :=
+    chartOverlap ≫ (chartRed ≫ AlgebraicGeometry.SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl) =
+      chartOverlap ≫ (chartRed ≫ AlgebraicGeometry.SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl) :=
   by rw [← Category.assoc, chartOverlap_chartRed_eq_twisted, Category.assoc,
-    SpanGlue.glue_condition dualOverlapTwisted dualOverlapIncl, ← Category.assoc,
+    AlgebraicGeometry.SpanGlue.glue_condition dualOverlapTwisted dualOverlapIncl, ← Category.assoc,
     ← chartOverlap_chartRed_eq_plain, Category.assoc]
 
 /-- **The morphism `i : X ⟶ X'`**, glued from reduction modulo `ε` on the two charts. -/
 abbrev thickeningHom : doubledLine ⟶ twistedThickening :=
-  SpanGlue.desc chartOverlap chartOverlap
-    (chartRed ≫ SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl)
-    (chartRed ≫ SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl) thickeningHom_cond
+  AlgebraicGeometry.SpanGlue.desc chartOverlap chartOverlap
+    (chartRed ≫ AlgebraicGeometry.SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl)
+    (chartRed ≫ AlgebraicGeometry.SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl) thickeningHom_cond
 
 /-! ### `i` is a thickening -/
 
@@ -339,16 +339,16 @@ theorem preimage_opensRange_dualOverlapTwisted :
 
 /-- The first chart of `X` is exactly the part of `X` lying over the first chart of `X'`. -/
 theorem isPullback_chart₁ :
-    IsPullback (SpanGlue.ι₁ chartOverlap chartOverlap) chartRed thickeningHom
-      (SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl) :=
-  SpanGlue.isPullback_ι₁_desc dualOverlapTwisted dualOverlapIncl chartOverlap chartOverlap
+    IsPullback (AlgebraicGeometry.SpanGlue.ι₁ chartOverlap chartOverlap) chartRed thickeningHom
+      (AlgebraicGeometry.SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl) :=
+  AlgebraicGeometry.SpanGlue.isPullback_ι₁_desc dualOverlapTwisted dualOverlapIncl chartOverlap chartOverlap
     chartRed chartRed thickeningHom_cond preimage_opensRange_dualOverlapIncl
 
 /-- The second chart of `X` is exactly the part of `X` lying over the second chart of `X'`. -/
 theorem isPullback_chart₂ :
-    IsPullback (SpanGlue.ι₂ chartOverlap chartOverlap) chartRed thickeningHom
-      (SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl) :=
-  SpanGlue.isPullback_ι₂_desc dualOverlapTwisted dualOverlapIncl chartOverlap chartOverlap
+    IsPullback (AlgebraicGeometry.SpanGlue.ι₂ chartOverlap chartOverlap) chartRed thickeningHom
+      (AlgebraicGeometry.SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl) :=
+  AlgebraicGeometry.SpanGlue.isPullback_ι₂_desc dualOverlapTwisted dualOverlapIncl chartOverlap chartOverlap
     chartRed chartRed thickeningHom_cond preimage_opensRange_dualOverlapTwisted
 
 /-- Reduction modulo `ε` is surjective on the chart ring, split by the constant inclusion. -/
@@ -367,13 +367,13 @@ theorem property_thickeningHom_of_chartRed {P : MorphismProperty Scheme.{0}}
     rw [← h.isoPullback_hom_snd] at hc
     exact (P.cancel_left_of_respectsIso _ _).mp hc
   refine IsZariskiLocalAtTarget.of_iSup_eq_top
-    (fun b : Bool => cond b (SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl).opensRange
-      (SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl).opensRange) ?_ ?_
+    (fun b : Bool => cond b (AlgebraicGeometry.SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl).opensRange
+      (AlgebraicGeometry.SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl).opensRange) ?_ ?_
   · rw [iSup_bool_eq]
-    change (SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl).opensRange ⊔
-      (SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl).opensRange = ⊤
+    change (AlgebraicGeometry.SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl).opensRange ⊔
+      (AlgebraicGeometry.SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl).opensRange = ⊤
     rw [sup_comm]
-    exact SpanGlue.opensRange_ι₁_sup_opensRange_ι₂ _ _
+    exact AlgebraicGeometry.SpanGlue.opensRange_ι₁_sup_opensRange_ι₂ _ _
   · intro b
     cases b
     · exact key _ inferInstance isPullback_chart₁ hP
@@ -405,21 +405,21 @@ theorem isThickening_thickeningHom : IsThickening thickeningHom :=
 
 /-- The structure morphism `X ⟶ Spec ℚ[t, t⁻¹]`. -/
 abbrev toBaseHom : doubledLine ⟶ Spec (CommRingCat.of Coeff) :=
-  SpanGlue.desc chartOverlap chartOverlap
+  AlgebraicGeometry.SpanGlue.desc chartOverlap chartOverlap
     (Spec.map (CommRingCat.ofHom (Polynomial.C : Coeff →+* Chart)))
     (Spec.map (CommRingCat.ofHom (Polynomial.C : Coeff →+* Chart))) rfl
 
 /-- Restriction of a global function of `X` to the first chart, read in `A`. -/
 def resChart : Γ(doubledLine, ⊤) ⟶ CommRingCat.of Chart :=
-  (SpanGlue.ι₁ chartOverlap chartOverlap).appTop ≫ (Scheme.ΓSpecIso _).hom
+  (AlgebraicGeometry.SpanGlue.ι₁ chartOverlap chartOverlap).appTop ≫ (Scheme.ΓSpecIso _).hom
 
 /-- Restriction of a global function of `X'` to the first — twisted — chart, read in `A'`. -/
 def resDual₁ : Γ(twistedThickening, ⊤) ⟶ CommRingCat.of DualChart :=
-  (SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl).appTop ≫ (Scheme.ΓSpecIso _).hom
+  (AlgebraicGeometry.SpanGlue.ι₁ dualOverlapTwisted dualOverlapIncl).appTop ≫ (Scheme.ΓSpecIso _).hom
 
 /-- Restriction of a global function of `X'` to the second chart, read in `A'`. -/
 def resDual₂ : Γ(twistedThickening, ⊤) ⟶ CommRingCat.of DualChart :=
-  (SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl).appTop ≫ (Scheme.ΓSpecIso _).hom
+  (AlgebraicGeometry.SpanGlue.ι₂ dualOverlapTwisted dualOverlapIncl).appTop ≫ (Scheme.ΓSpecIso _).hom
 
 /-- Pulling a function back from the base and restricting it to the first chart of `X` is its
 image in `A`. -/
@@ -428,14 +428,14 @@ theorem toBaseHom_appTop_resChart :
       (Scheme.ΓSpecIso (CommRingCat.of Coeff)).hom ≫
         CommRingCat.ofHom (Polynomial.C : Coeff →+* Chart) := by
   rw [resChart, ← Category.assoc, ← Scheme.Hom.comp_appTop,
-    SpanGlue.ι₁_desc chartOverlap chartOverlap _ _ rfl, Scheme.ΓSpecIso_naturality]
+    AlgebraicGeometry.SpanGlue.ι₁_desc chartOverlap chartOverlap _ _ rfl, Scheme.ΓSpecIso_naturality]
 
 /-- Restricting a global function of `X'` to `X` and then to the first chart is reduction modulo
 `ε` of its restriction to the first chart of `X'`. -/
 theorem thickeningHom_appTop_resChart :
     thickeningHom.appTop ≫ resChart = resDual₁ ≫ CommRingCat.ofHom (dualFst Chart) := by
   rw [resChart, ← Category.assoc, ← Scheme.Hom.comp_appTop,
-    SpanGlue.ι₁_desc chartOverlap chartOverlap _ _ thickeningHom_cond,
+    AlgebraicGeometry.SpanGlue.ι₁_desc chartOverlap chartOverlap _ _ thickeningHom_cond,
     Scheme.Hom.comp_appTop, Category.assoc, resDual₁, Category.assoc,
     Scheme.ΓSpecIso_naturality]
 
@@ -455,7 +455,7 @@ theorem resDual_glue :
     Scheme.ΓSpecIso_naturality _
   rw [resDual₁, resDual₂, Category.assoc, Category.assoc, ← h₁, ← h₂,
     ← Category.assoc, ← Category.assoc, ← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop,
-    SpanGlue.glue_condition dualOverlapTwisted dualOverlapIncl]
+    AlgebraicGeometry.SpanGlue.glue_condition dualOverlapTwisted dualOverlapIncl]
 
 /-- **The gluing condition on a global function of `X'`, on elements.**  Its two chart
 restrictions `c₀` and `c₁` satisfy `twist c₀ = c₁` in `B'`, which is the hypothesis of

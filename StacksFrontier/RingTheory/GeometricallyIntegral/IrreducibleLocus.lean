@@ -66,14 +66,16 @@ untagged because only the affine case of its level set `n = 1` is available in t
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat Topology
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat _root_.Topology
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -218,3 +220,4 @@ theorem projective_of_geometricallyIntegral_fibres_of_spreadOut
 end Algebra
 
 end
+end Stacks

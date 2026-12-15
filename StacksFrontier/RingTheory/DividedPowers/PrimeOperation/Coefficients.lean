@@ -34,9 +34,11 @@ inverted in `A`.
 
 @[expose] public section
 
+namespace Stacks
 open Finset
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 lemma uniformBell_not_dvd {p m : ℕ} (hp : p.Prime) :
     ¬ p ∣ Nat.uniformBell m p := by
@@ -582,3 +584,4 @@ lemma digitCoefficientInverse_mul_choose_carry {A : Type*} [CommRing A]
   linear_combination this
 
 end DividedPowers
+end Stacks

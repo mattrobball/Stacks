@@ -90,7 +90,7 @@ They are therefore supplied as instances here and appear in no statement as a hy
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit exists_quasiIso_isKInjective
     isIso_derivedPushforwardUnit_app_of_isKInjective
@@ -158,7 +158,7 @@ instance moduleSheaves_hasPointwiseRightDerivedFunctor (Z : RingedSpace.{u, u}) 
     (F : HomotopyCategory (SheafOfModules.{u} (structureSheafRing Z)) (ComplexShape.up ℤ) ⥤ H) :
     F.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Z)) (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1} F (exists_quasiIso_isKInjective Z)).1
 
 /-- Every functor out of the homotopy category of complexes of modules on a ringed space has an

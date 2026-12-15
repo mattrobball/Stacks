@@ -46,7 +46,7 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
 conormal sheaf, which is quasi-coherent. -/
 instance isQuasicoherent_normalBundleAlgebra :
     Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent (normalBundleAlgebra i) :=
-  Scheme.Modules.isQuasicoherent_symmetricAlgebraSheaf Z (conormalSheafDegreeOne i)
+  AlgebraicGeometry.Scheme.Modules.isQuasicoherent_symmetricAlgebraSheaf Z (conormalSheafDegreeOne i)
 
 end Stacks.Conormal
 

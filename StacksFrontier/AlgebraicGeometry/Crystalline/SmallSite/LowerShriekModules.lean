@@ -178,6 +178,7 @@ attribute; no `@[stacks 07MU]` attribute is placed.
 * [Stacks Project, Tag 07MJ](https://stacks.math.columbia.edu/tag/07MJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -189,7 +190,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -220,7 +221,7 @@ abelian structures built on it have one elaborated form; use it by name only whe
 wanted. -/
 theorem instWEqualsLocallyBijectiveBigAddCommGrpCat :
     (topology S).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- **Sheaves of `𝒪_{X/S}`-modules on the big crystalline site form a Grothendieck abelian
 category** at the universe `u + 1`. -/
@@ -435,7 +436,7 @@ of [Stacks, Tag 04BD](2). -/
 instance crisModulePullback_preservesFiniteLimits (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber) :
     PreservesFiniteLimits (crisModulePullback.{u + 1} f g h) :=
-  SheafOfModules.preservesFiniteLimits_pushforward _
+  Root.SheafOfModules.preservesFiniteLimits_pushforward _
 
 /-- **The general pullback preserves finite colimits**, because the composite
 `Cris(X/S) ⥤ CRIS(X/S) ⥤ CRIS(X'/S')` is cocontinuous as well as continuous, so restriction
@@ -473,3 +474,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

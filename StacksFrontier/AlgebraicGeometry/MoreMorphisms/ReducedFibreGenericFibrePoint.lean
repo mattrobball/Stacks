@@ -51,15 +51,17 @@ is finite and flat.
 * [Stacks Project, Tag 037F](https://stacks.math.columbia.edu/tag/037F)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+variable {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
 
 /-- **The normalization of a base change, followed by the projection, lifts generalizations.**
 Let `f : X ⟶ S` have normal locally Noetherian source and let `g : T ⟶ S` be integral and flat.
@@ -70,20 +72,20 @@ Both ends are normal — the normalization by construction, `X` by hypothesis �
 is integral, being the normalization morphism followed by the base change of the integral `g`.
 Its generic points go to generic points: the normalization carries them to generic points of `W`
 and the flat projection carries those to generic points of `X`.  That is going down. -/
-theorem generalizingMap_normalization_comp_pullbackFst [IsNormal X] [IsLocallyNoetherian X]
-    [IsIntegralHom g] [Flat g]
-    (hW : ∀ U : (pullback f g : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f g : Scheme.{u})) → (irreducibleComponents U).Finite)
-    (hN : IsLocallyNoetherian ((pullback f g : Scheme.{u}).normalizationScheme hW)) :
-    GeneralizingMap ((pullback f g : Scheme.{u}).normalization hW ≫ pullback.fst f g).base := by
+theorem generalizingMap_normalization_comp_pullbackFst [IsNormal X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsIntegralHom g] [AlgebraicGeometry.Flat g]
+    (hW : ∀ U : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    (hN : AlgebraicGeometry.IsLocallyNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW))) :
+    GeneralizingMap ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫ pullback.fst f g).base := by
   have _ := hN
-  have _ : IsNormal ((pullback f g : Scheme.{u}).normalizationScheme hW) :=
+  have _ : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW)) :=
     Scheme.isNormal_normalizationScheme _ hW
-  have _ : IsIntegralHom ((pullback f g : Scheme.{u}).normalization hW) :=
+  have _ : AlgebraicGeometry.IsIntegralHom ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW)) :=
     Scheme.isIntegralHom_normalization _ hW
   refine generalizingMap_base_of_isIntegralHom_of_isNormal _ fun z hz => ?_
-  rw [Scheme.Hom.comp_apply]
-  exact mem_genericPoints_of_generalizingMap (Flat.generalizingMap (pullback.fst f g))
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
+  exact mem_genericPoints_of_generalizingMap (AlgebraicGeometry.Flat.generalizingMap (pullback.fst f g))
     (Scheme.normalization_mem_genericPoints _ hW hz)
 
 /-- **A generic point of a fibre of the normalized base change lies over a generic point of its
@@ -96,22 +98,23 @@ own fibre of `f`.
 The generic-point condition is a condition on the ambient scheme — no proper generalization lies
 in the same fibre — and as such transports along any morphism lifting generalizations, which
 `ν ≫ pr₁` is by going down. -/
-theorem mem_genericPoints_asFiber_normalization_pullbackFst [IsNormal X] [IsLocallyNoetherian X]
-    [IsIntegralHom g] [Flat g]
-    (hW : ∀ U : (pullback f g : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f g : Scheme.{u})) → (irreducibleComponents U).Finite)
-    (hN : IsLocallyNoetherian ((pullback f g : Scheme.{u}).normalizationScheme hW))
-    {y : (pullback f g : Scheme.{u}).normalizationScheme hW}
-    (hy : (((pullback f g : Scheme.{u}).normalization hW ≫ pullback.fst f g) ≫ f).asFiber y ∈
-      genericPoints ↥((((pullback f g : Scheme.{u}).normalization hW ≫ pullback.fst f g) ≫
-        f).fiber ((((pullback f g : Scheme.{u}).normalization hW ≫ pullback.fst f g) ≫
+theorem mem_genericPoints_asFiber_normalization_pullbackFst [IsNormal X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsIntegralHom g] [AlgebraicGeometry.Flat g]
+    (hW : ∀ U : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    (hN : AlgebraicGeometry.IsLocallyNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW)))
+    {y : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW)}
+    (hy : (((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫ pullback.fst f g) ≫ f).asFiber y ∈
+      genericPoints ↥((((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫ pullback.fst f g) ≫
+        f).fiber ((((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫ pullback.fst f g) ≫
           f).base y))) :
-    f.asFiber (((pullback f g : Scheme.{u}).normalization hW ≫ pullback.fst f g).base y) ∈
+    f.asFiber (((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫ pullback.fst f g).base y) ∈
       genericPoints ↥(f.fiber (f.base
-        (((pullback f g : Scheme.{u}).normalization hW ≫ pullback.fst f g).base y))) :=
+        (((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫ pullback.fst f g).base y))) :=
   mem_genericPoints_asFiber_of_generalizingMap _ f
     (generalizingMap_normalization_comp_pullbackFst f g hW hN) hy
 
 end AlgebraicGeometry
 
 end
+end Stacks

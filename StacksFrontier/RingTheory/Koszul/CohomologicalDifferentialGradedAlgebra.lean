@@ -58,13 +58,14 @@ degree `-k`, and the two round-trip identities are checked on the summands with
 
 @[expose] public section
 
+namespace Stacks
 namespace Koszul
 
 universe u v
 
-open scoped DirectSum ExteriorAlgebra
+open scoped _root_.DirectSum _root_.ExteriorAlgebra
 
-open DividedPowers.TateResolution (exteriorGrade)
+open _root_.Stacks.DividedPowers.TateResolution (exteriorGrade)
 
 section Grading
 
@@ -468,3 +469,4 @@ theorem powTransition_self_toAlgebraHom (f : Fin r → R) {n : ℕ} (hn : 1 ≤ 
 end Sequence
 
 end Koszul
+end Stacks

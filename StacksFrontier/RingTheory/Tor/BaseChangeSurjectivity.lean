@@ -49,6 +49,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 # Surjectivity of the base change map on `Tor₁`
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -1044,3 +1045,4 @@ theorem surjective_on_tor_one_trivial (I : Ideal R) (M : ModuleCat R)
 end TorSurjective
 
 end
+end Stacks

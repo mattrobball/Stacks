@@ -97,7 +97,7 @@ private theorem sheafificationForgetAdjunction_unit_comp_sheafificationIso_inv {
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
     (P : PresheafOfModules.{u} (ringSheaf R).obj) :
     (sheafificationForgetAdjunction R).unit.app P ≫
-        (SheafOfModules.forget _).map ((sheafificationIso R).inv.app P) =
+        (SheafOfModules.forget _).map ((SheafOfModules.Tensor.sheafificationIso R).inv.app P) =
       (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).unit.app P ≫
         (forgetCompRestrictScalarsIdIso R).hom.app _ := by
   rw [sheafificationForgetAdjunction_unit_app, ← unit_comp_sheafificationIso_hom_app,
@@ -186,7 +186,7 @@ theorem mem_nonvanishingLocusOn_restrict_of {T : Scheme.{u}} (U : T.Opens) (N : 
 
 section Absolute
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading degreeSection)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)
 open Stacks.AlgebraicGeometry.ProjChartGradedThetaBuild
 open Stacks.AlgebraicGeometry.ProjChartGradedTheta (twistM)
@@ -402,7 +402,7 @@ point in the standard opens of their preimages. -/
 theorem comap_glued_mem_ratioLocus {Y : Scheme.{u}} (M : Y.Modules)
     [Stacks.Ample.IsInvertibleModule Y M] (hM : Stacks.Ample.IsAmple Y M)
     {σ B : Type u} [CommRing B] [SetLike σ B] [AddSubgroupClass σ B] {ℬ : ℕ → σ} [GradedRing ℬ]
-    (φ : ℬ →+*ᵍ grading M) (φ' : grading M →+*ᵍ ℬ) (h : φ.comp φ' = GradedRingHom.id _)
+    (φ : ℬ →+*ᵍ AmpleFiniteAvoidance.grading M) (φ' : AmpleFiniteAvoidance.grading M →+*ᵍ ℬ) (h : φ.comp φ' = GradedRingHom.id _)
     (t : (comap φ (canonicalSections M)).coveringOpen.toScheme) :
     (comap φ (canonicalSections M)).glued.base t ∈
       Stacks.AlgebraicGeometry.ProjShared.ratioLocus ℬ 1 := by
@@ -471,7 +471,7 @@ theorem isIso_theta_one_directImagePowerMap (hL : IsRelativelyAmple f L) :
       ((directImagePowerMap f L).affineDatumInclusion V) := fun V => by
     unfold GradedPowerMap.affineDatumInclusion
     infer_instance
-  refine Scheme.Modules.isIso_of_isIso_restrictFunctor_map _
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_restrictFunctor_map _
     (fun V : S.affineOpens => (directImagePowerMap f L).affineDatumInclusion V)
     (fun z => ?_) (fun V => ?_)
   · obtain ⟨_, ⟨V, hV, rfl⟩, hzV, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open

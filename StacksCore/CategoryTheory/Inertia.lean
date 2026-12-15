@@ -54,6 +54,7 @@ the identity, i.e. `F(α) = id_{F(x)}`. A morphism `(x, α) → (y, β)` is a mo
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -164,3 +165,4 @@ obtained from `RelativeInertia` with `S' = C` and `F = p`. Its objects are pairs
 abbrev AbsoluteInertia (p : S ⥤ C) := RelativeInertia p
 
 end CategoryTheory
+end Stacks

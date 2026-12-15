@@ -197,9 +197,10 @@ rewriting they need happens on small terms.  This is the device
   laws for inverse images of modules.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -241,8 +242,9 @@ theorem comp_eq_id_of_retraction_factorization₂ {W Ω M N P P' V : C} (ca : W 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Transport
 
@@ -312,7 +314,7 @@ theorem comp_pullbackDifferentialsMap_eq_id_of_leftInverse (i : Z ⟶ X) (b : X 
             (hgb.trans (Category.comp_id b).symm))) ≫
         pullbackDifferentialsMap B S hS i b =
       𝟙 (sheafOfDifferentials B S hS (i ≫ b)) :=
-  comp_eq_id_of_retraction_factorization _ _ ((eqToHom_trans _ _).trans (eqToHom_refl _ _))
+  CategoryTheory.comp_eq_id_of_retraction_factorization _ _ ((eqToHom_trans _ _).trans (eqToHom_refl _ _))
     cid _ _ _ (eqToHom_comp_eq_comp_pullbackDifferentialsMap B S hS i b g hg hgb cid hcid)
 
 /-- **Stacks 05ZB**, the global clause: a left inverse of `i` over `Bb` makes the second arrow of
@@ -411,7 +413,7 @@ theorem isSplitEpi_map_pullbackDifferentialsMap_of_etaleLeftInverse (i : Z ⟶ X
     IsSplitEpi ((modulePullback B S hS a).map (pullbackDifferentialsMap B S hS i b)) := by
   have : IsSplitEpi (pullbackDifferentialsMap B S hS i' (φ ≫ b)) :=
     isSplitEpi_pullbackDifferentialsMap_of_leftInverse B S hS i' (φ ≫ b) g' hg' hg'b cid' hcid'
-  exact IsSplitEpi.mk' ⟨_, comp_eq_id_of_retraction_factorization₂ ca
+  exact IsSplitEpi.mk' ⟨_, CategoryTheory.comp_eq_id_of_retraction_factorization₂ ca
     (section_ (pullbackDifferentialsMap B S hS i' (φ ≫ b))) _
     (IsSplitEpi.id (pullbackDifferentialsMap B S hS i' (φ ≫ b)))
     ((modulePullback B S hS i').map (pullbackDifferentialsMap B S hS φ b))
@@ -490,3 +492,4 @@ end EtaleLocal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

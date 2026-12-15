@@ -60,13 +60,13 @@ comparison `RF ⋙ RG ≅ RH` of
 characterized by the derived-functor units. -/
 theorem rightDerivedFunctorPlusCompIsoOfIso_inv_eq_ofPreservesInjectives :
     (rightDerivedFunctorPlusCompIsoOfIso F G H e).inv =
-      (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).hom := by
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives F G H e).hom := by
   refine Iso.inv_ext ?_
   refine Functor.rightDerived_ext H.rightDerivedFunctorPlus H.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A) _ _ _ (NatTrans.ext (funext fun K => ?_))
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, NatTrans.id_app]
   rw [← Category.assoc, unit_comp_rightDerivedFunctorPlusCompIsoOfIso_hom, Category.assoc,
-    Category.assoc, Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_fac,
+    Category.assoc, CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_fac,
     ← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
   exact (Category.id_comp _).trans (Category.comp_id _).symm
 
@@ -91,16 +91,16 @@ theorem rightDerivedPlusEdge_app_comp_rightDerivedPlusNatTrans_app (q : ℤ) (X 
       (DerivedCategory.Plus.homologyFunctor E q).map
         (G.rightDerivedFunctorPlus.map
             ((Stacks.DerivedIndexing.rightDerivedPlusUnitSingle L).app X) ≫
-          (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives L G H c).hom.app
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives L G H c).hom.app
             ((DerivedCategory.Plus.singleFunctor C 0).obj X)) := by
   have e1 : (Stacks.DerivedIndexing.rightDerivedPlusCompIso L G).inv.app
           ((DerivedCategory.Plus.singleFunctor C 0).obj X) ≫
-        (Functor.rightDerivedFunctorPlusNatIso c).hom.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso c).hom.app
           ((DerivedCategory.Plus.singleFunctor C 0).obj X) =
-      (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives L G H c).hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives L G H c).hom.app
         ((DerivedCategory.Plus.singleFunctor C 0).obj X) := by
-    rw [Functor.rightDerivedPlusCompIso_eq,
-      Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_hom]
+    rw [CategoryTheory.Functor.rightDerivedPlusCompIso_eq,
+      CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_hom]
     exact (NatTrans.comp_app _ _ _).symm
   have key : (Stacks.DerivedIndexing.rightDerivedPlusEdge L G q).app X ≫
         (Stacks.DerivedIndexing.rightDerivedPlusNatTrans c.hom q).app X =
@@ -109,7 +109,7 @@ theorem rightDerivedPlusEdge_app_comp_rightDerivedPlusNatTrans_app (q : ℤ) (X 
             ((Stacks.DerivedIndexing.rightDerivedPlusUnitSingle L).app X) ≫
           (Stacks.DerivedIndexing.rightDerivedPlusCompIso L G).inv.app
               ((DerivedCategory.Plus.singleFunctor C 0).obj X) ≫
-            (Functor.rightDerivedFunctorPlusNatIso c).hom.app
+            (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso c).hom.app
               ((DerivedCategory.Plus.singleFunctor C 0).obj X)) :=
     (congrArg (fun z => z ≫ (Stacks.DerivedIndexing.rightDerivedPlusNatTrans c.hom q).app X)
         (Stacks.DerivedIndexing.rightDerivedPlusEdge_app L G q X)).trans
@@ -176,7 +176,7 @@ theorem directImageCompGlobalSections_hom_app_comp_ΓNatIsoSheafSections
       (Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)
         (terminalIsTerminal (C := Y.Etale))).hom.app
           ((etaleModuleDirectImage.{u, 0} Λ φ).obj M) := by
-  rw [Sheaf.ΓNatIsoSheafSections_hom_app_general, Sheaf.ΓNatIsoSheafSections_hom_app_general,
+  rw [CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general, CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general,
     ← etaleModuleDirectImageCompGlobalSections_inv_app_comp_ΓRes Λ φ M (op (⊤_ Y.Etale))]
   exact Iso.hom_inv_id_app_assoc _ _ _
 
@@ -209,7 +209,7 @@ theorem directImageCompGlobalSections_whiskerRight_comp_corepresentation
         (etaleModuleInverseImageAdj.{u, 0} Λ φ)).leftAdjointUniq
           (constantSheafAdj Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) hT')).inv.app
         (𝟙_ (ModuleCat.{u + 1} Λ)) :=
-    Functor.sheafPullbackMonoidal_ε (smallEtaleBaseChange φ) (ModuleCat.{u + 1} Λ)
+    CategoryTheory.Functor.sheafPullbackMonoidal_ε (smallEtaleBaseChange φ) (ModuleCat.{u + 1} Λ)
       Y.smallEtaleTopology Y.smallEtaleTopology hT hT'
   ext M s
   have hL : ((Functor.whiskerRight (etaleModuleDirectImageCompGlobalSections.{u, 0} Λ φ).hom
@@ -248,7 +248,7 @@ variable [IsIntegralHom φ] [(Y.smallEtaleTopology.W (A := ModuleCat.{u + 1} Λ)
 `φ^{-1} ⊣ φ_*` (`Stacks.ExtCup.adjunctionExtMap`) and `α : N ⟶ φ_* N` the linearization. -/
 theorem etaleModuleRightDerivedPlusIsoExt_integralSelfMapCohomologyEndo
     (N : EtaleModules.{u, 0} Λ Y) (α : N ⟶ (etaleModuleDirectImage.{u, 0} Λ φ).obj N) (i : ℕ)
-    (b : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
+    (b : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
       N i) :
     ((etaleModuleRightDerivedPlusIsoExt Λ Y N i).hom).hom
         (((forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map
@@ -274,7 +274,7 @@ variable [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
 being the adjoint `φ^{-1}(α) ≫ ε` of `α`. -/
 theorem extForgetSheafH_integralSelfMapCohomologyEndo
     (N : EtaleModules.{u, 0} Λ Y) (α : N ⟶ (etaleModuleDirectImage.{u, 0} Λ φ).obj N) (i : ℕ)
-    (b : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
+    (b : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
       N i) :
     extForgetSheafH Λ Y N i (((etaleModuleRightDerivedPlusIsoExt Λ Y N i).hom).hom
         (((forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map

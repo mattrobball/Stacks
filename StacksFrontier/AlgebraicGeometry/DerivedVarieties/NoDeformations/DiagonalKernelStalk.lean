@@ -50,13 +50,15 @@ the composite needs no transport.
 * [Stacks Project, Tag 0G0N](https://stacks.math.columbia.edu/tag/0G0N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -85,7 +87,7 @@ def restrictScalarsIsoQuotientKer {B A : Type u} [CommRing B] [CommRing A] (ψ :
         rw [← map_mul ψ, hmk, hmk]
         exact map_mul (Ideal.Quotient.mk (RingHom.ker ψ)) r b }
 
-variable {T F : Scheme.{u}} (π : F ⟶ T) [IsSeparated π]
+variable {T F : AlgebraicGeometry.Scheme.{u}} (π : F ⟶ T) [AlgebraicGeometry.IsSeparated π]
 
 /-- **The derived stalk of the diagonal kernel at a point of the diagonal.** For `π : F ⟶ T`
 separated and `y` a point of `F`, the derived stalk of `𝒪_Δ = RΔ_*𝒪_F` at `Δ(y)` is the local
@@ -108,8 +110,9 @@ def derivedStalkDiagonalKernelIsoSingle (y : F) :
           (Stacks.Chow.stalkPushforwardStructureSheafLinearEquiv (Limits.pullback.diagonal π) y
             (Limits.pullback.diagonal π).isClosedEmbedding.isInducing) ≪≫
         restrictScalarsIsoQuotientKer ((Limits.pullback.diagonal π).stalkMap y).hom
-          (SurjectiveOnStalks.stalkMap_surjective (Limits.pullback.diagonal π) y))
+          (AlgebraicGeometry.SurjectiveOnStalks.stalkMap_surjective (Limits.pullback.diagonal π) y))
 
 end AlgebraicGeometry
 
 end
+end Stacks

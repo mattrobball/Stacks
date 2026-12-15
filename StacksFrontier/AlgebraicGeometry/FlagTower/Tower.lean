@@ -75,7 +75,7 @@ along any morphism, the quotient being locally free. -/
 theorem shortExact_pullback_kernel_bundleTautological {T : Scheme.{u}} (g : T ⟶ bundle E) :
     ((ShortComplex.mk (kernel.ι (bundleTautological E)) (bundleTautological E)
       (kernel.condition _)).map (Scheme.Modules.pullback g)).ShortExact := by
-  exact shortExact_map_pullback_kernelSequence_of_isLocallyFree g _ inferInstance
+  exact AlgebraicGeometry.shortExact_map_pullback_kernelSequence_of_isLocallyFree g _ inferInstance
     (isLocallyFree_of_rank (Stacks.Chow.isFiniteLocallyFreeOfRank_bundleTwist E))
 
 variable {T : Scheme.{u}} {f : T ⟶ X}

@@ -25,13 +25,15 @@ This file proves that they are the same morphism.
   direction of `pullbackCompObjIso`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The forward direction of the isomorphism `AlgebraicGeometry.Scheme.Modules.pullbackCompObjIso`
 is the morphism `Stacks.AlgebraicGeometry.ModuleLimits.canHom`, with the equation between the
@@ -56,3 +58,4 @@ theorem canHom_inv_eq {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X �
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -61,6 +61,7 @@ some `m ∈ M`, and `p^{(n)} = R ∩ p^n R_p` is the `n`-th symbolic power of `p
 
 @[expose] public section
 
+namespace Stacks
 open Pointwise
 
 /-- The set `Ass_R(M)` of primes of `R` of the form `Ideal.torsionOf R M m` for some `m : M`; it
@@ -167,3 +168,4 @@ theorem ass_quotient_symbolicPower' {R : Type*} [CommRing R] [IsNoetherianRing R
     (p : Ideal R) [p.IsPrime] (n : ℕ) (hn : 0 < n) :
     Stacks.AssociatedPrimes.assPrimes R (R ⧸ symbolicPower' p n) = {p} :=
   assPrimes_quotient_symbolicPower_eq p n hn
+end Stacks

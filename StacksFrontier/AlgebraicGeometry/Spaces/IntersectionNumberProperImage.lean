@@ -71,6 +71,7 @@ image of `Z ⟶ X` (Stacks 0830), that its dimension is at most `d`, and the for
 * [Stacks Project, Tag 0A4K](https://stacks.math.columbia.edu/tag/0A4K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_uliftForPresentation
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -79,146 +80,147 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    {X Y : AlgebraicSpaces B (Spec (.of k)) hk}
-    (pX : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hpX : IsProper B (Spec (.of k)) hk pX)
-    (pY : Y.obj ⟶ yoneda.obj (baseObject k B hk)) (hpY : IsProper B (Spec (.of k)) hk pY)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    {X Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk}
+    (pX : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hpX : IsProper B (AlgebraicGeometry.Spec (.of k)) hk pX)
+    (pY : Y.obj ⟶ yoneda.obj (baseObject k B hk)) (hpY : IsProper B (AlgebraicGeometry.Spec (.of k)) hk pY)
 
 /-- **Step one: from `Y` to `Z`.** The twisted Euler characteristic of `i_*𝒪_Z` on `Y`, twisted
 by the inverse images `f^*L_j` at an indicator exponent, is that of `𝒪_Z` twisted by the inverse
 images `(Z ⟶ X)^*L_j`. -/
 theorem eulerCharacteristic_twist_structureSheafPushforward_eq (f : Y ⟶ X)
-    (Z : IntegralClosedSubspace B (Spec (.of k)) hk Y.obj) {d : ℕ}
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (Z : IntegralClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk Y.obj) {d : ℕ}
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
     (T : Finset (Fin d)) :
-    let ZA := closedSubspaceToSpace B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
-    let i := closedSubspaceInclusion B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
-    letI := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk f (L j)
+    let ZA := closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
+    let i := closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
+    letI := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk f (L j)
       (hM := hL j)
-    letI := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk (i ≫ f) (L j)
+    letI := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f) (L j)
       (hM := hL j)
-    have hpZ : IsProper B (Spec (.of k)) hk (i.hom ≫ pY) :=
-      isProper_comp B (Spec (.of k)) hk ZA.property Y.property
-        (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (baseObject k B hk)) i.hom pY
-        (isProper_of_isClosedImmersion B (Spec (.of k)) hk ZA.property Y.property i.hom
+    have hpZ : IsProper B (AlgebraicGeometry.Spec (.of k)) hk (i.hom ≫ pY) :=
+      isProper_comp B (AlgebraicGeometry.Spec (.of k)) hk ZA.property Y.property
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (baseObject k B hk)) i.hom pY
+        (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk ZA.property Y.property i.hom
             Z.isClosedSubspace.2) hpY
     @eulerCharacteristic.{u, w} k _ B hk Y.obj Y.property pY hpY
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk Y.obj Y.property
-          (structureSheafPushforward B (Spec (.of k)) hk i)
-          (fun j => (modulePullback B (Spec (.of k)) hk f).obj (L j))
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk Y.obj Y.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i)
+          (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f).obj (L j))
           fun j => if j ∈ T then 1 else 0)
         (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk Y ZA pY hpY i
           Z.isClosedSubspace.2 _ _) =
       @eulerCharacteristic.{u, w} k _ B hk ZA.obj ZA.property (i.hom ≫ pY) hpZ
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk ZA.obj ZA.property
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of k)) hk ZA.obj ZA.property).O))
-          (fun j => (modulePullback B (Spec (.of k)) hk (i ≫ f)).obj (L j))
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property).O))
+          (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).obj (L j))
           fun j => if j ∈ T then 1 else 0)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk ZA (i.hom ≫ pY) hpZ _ _
           (isCoherent_unit_of_isClosedImmersion k B hk Y ZA pY hpY i Z.isClosedSubspace.2) _) := by
   intro ZA i hpZ
-  have := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk f (L j) (hM := hL j)
-  have := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk (i ≫ f) (L j)
+  have := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk f (L j) (hM := hL j)
+  have := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f) (L j)
     (hM := hL j)
   have h := eulerCharacteristic_twistedModuleUlift_modulePushforward_of_isClosedImmersion.{u, w}
     k B hk pY hpY i Z.isClosedSubspace.2 _
     (isCoherent_unit_of_isClosedImmersion k B hk Y ZA pY hpY i Z.isClosedSubspace.2)
-    (fun j => (modulePullback B (Spec (.of k)) hk f).obj (L j)) fun j => if j ∈ T then 1 else 0
+    (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f).obj (L j)) fun j => if j ∈ T then 1 else 0
   refine h.trans ?_
-  have hI : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk ZA.obj)
+  have hI : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk ZA.obj ZA.property).O).property
-      ((modulePullback B (Spec (.of k)) hk f ⋙ modulePullback B (Spec (.of k)) hk i).obj (L j)) :=
-    fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk i
-      ((modulePullback B (Spec (.of k)) hk f).obj (L j))
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property).O).property
+      ((modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f ⋙ modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj (L j)) :=
+    fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk i
+      ((modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f).obj (L j))
   have hO := isCoherent_unit_of_isClosedImmersion k B hk Y ZA pY hpY i Z.isClosedSubspace.2
   exact @eulerCharacteristic_congr.{u, w} k _ B hk ZA.obj ZA.property _ hpZ _ _
-    (uliftForPresentationMapIso.{u, w} B (Spec (.of k)) hk ZA.obj ZA.property
-      (twistedModuleCongrIndicatorIso B (Spec (.of k)) hk ZA
-        (fun j => (modulePullbackCompIso B (Spec (.of k)) hk i f).app (L j)) T _))
+    (uliftForPresentationMapIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property
+      (twistedModuleCongrIndicatorIso B (AlgebraicGeometry.Spec (.of k)) hk ZA
+        (fun j => (modulePullbackCompIso B (AlgebraicGeometry.Spec (.of k)) hk i f).app (L j)) T _))
     (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk ZA (i.hom ≫ pY) hpZ
-      (fun j => (modulePullback B (Spec (.of k)) hk f ⋙ modulePullback B (Spec (.of k)) hk i).obj
+      (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f ⋙ modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj
         (L j)) _ hO fun j => if j ∈ T then 1 else 0)
     (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk ZA (i.hom ≫ pY) hpZ
-      (fun j => (modulePullback B (Spec (.of k)) hk (i ≫ f)).obj (L j)) _ hO
+      (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).obj (L j)) _ hO
       fun j => if j ∈ T then 1 else 0)
 
 /-- **Step two: along `Z ⟶ X`, Stacks 0EDD and the projection formula.** For a morphism
 `g : Z ⟶ X` of algebraic spaces proper over `k` and invertible `𝒪_X`-modules `L_j`, the twisted
 Euler characteristic of `𝒪_Z` by the `g^*L_j` at an indicator exponent is the alternating sum of
 the twisted Euler characteristics of the higher direct images `R^q g_*𝒪_Z` by the `L_j`. -/
-theorem eulerCharacteristic_twist_unit_eq_finsum {Z : AlgebraicSpaces B (Spec (.of k)) hk}
-    (pZ : Z.obj ⟶ yoneda.obj (baseObject k B hk)) (hpZ : IsProper B (Spec (.of k)) hk pZ)
-    (g : Z ⟶ X) {d : ℕ} (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+theorem eulerCharacteristic_twist_unit_eq_finsum {Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk}
+    (pZ : Z.obj ⟶ yoneda.obj (baseObject k B hk)) (hpZ : IsProper B (AlgebraicGeometry.Spec (.of k)) hk pZ)
+    (g : Z ⟶ X) {d : ℕ} (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
     (T : Finset (Fin d)) :
-    letI := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk g (L j)
+    letI := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk g (L j)
       (hM := hL j)
-    have := hasInjectiveResolutions_modules B (Spec (.of k)) hk Z.obj Z.property
-    have hO : IsCoherent B (Spec (.of k)) hk Z.obj Z.property (SheafOfModules.unit
+    have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property
+    have hO : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property (SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B (Spec (.of k)) hk Z.obj Z.property).O)) :=
-      haveI : Fact (HasEtaleLocalProperty B (Spec (.of k)) hk Z.obj
-          (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+          (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property).O)) :=
+      haveI : Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk Z.obj
+          (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
         ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk Z.obj Z.property pZ hpZ⟩
       inferInstance
     @eulerCharacteristic.{u, w} k _ B hk Z.obj Z.property pZ hpZ
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk Z.obj Z.property
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of k)) hk Z.obj Z.property).O))
-          (fun j => (modulePullback B (Spec (.of k)) hk g).obj (L j))
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property).O))
+          (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk g).obj (L j))
           fun j => if j ∈ T then 1 else 0)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk Z pZ hpZ _ _ hO _) =
       ∑ᶠ q : ℕ, (-1 : ℤ) ^ q * @eulerCharacteristic.{u, w} k _ B hk X.obj X.property pX hpX
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (((modulePushforward B (Spec (.of k)) hk g).rightDerived q).obj
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk g).rightDerived q).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B (Spec (.of k)) hk Z.obj Z.property).O)))
+              (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property).O)))
           L fun j => if j ∈ T then 1 else 0)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X pX hpX L _
           (@isCoherent_higherDirectImage_of_isProper_toBase k _ B hk _ _ g pX hpX pZ hpZ _ hO q)
           _) := by
   intro _ hO
-  have := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk g (L j) (hM := hL j)
-  have : Fact (HasEtaleLocalProperty B (Spec (.of k)) hk Z.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+  have := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk g (L j) (hM := hL j)
+  have : Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk Z.obj
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk Z.obj Z.property pZ hpZ⟩
-  have hG := isCoherent_twistedModule B (Spec (.of k)) hk Z.obj Z.property
+  have hG := isCoherent_twistedModule B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of k)) hk Z.obj Z.property).O))
-    (fun j => (modulePullback B (Spec (.of k)) hk g).obj (L j))
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property).O))
+    (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk g).obj (L j))
     (fun j => if j ∈ T then 1 else 0) hO
   obtain ⟨-, h⟩ := eulerCharacteristic_eq_finsum_eulerCharacteristic_higherDirectImage.{u, w}
-    k B hk g pX hpX pZ hpZ (twistedModule B (Spec (.of k)) hk Z.obj Z.property
+    k B hk g pX hpX pZ hpZ (twistedModule B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk Z.obj Z.property).O))
-      (fun j => (modulePullback B (Spec (.of k)) hk g).obj (L j))
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property).O))
+      (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk g).obj (L j))
       (fun j => if j ∈ T then 1 else 0))
   refine h.trans (finsum_congr fun q => ?_)
   congr 1
   exact @eulerCharacteristic_congr.{u, w} k _ B hk X.obj X.property pX hpX _ _
-    (uliftForPresentationMapIso.{u, w} B (Spec (.of k)) hk X.obj X.property
-      (rightDerivedTwistedModuleIndicatorIso B (Spec (.of k)) hk g L T _ q))
+    (uliftForPresentationMapIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (rightDerivedTwistedModuleIndicatorIso B (AlgebraicGeometry.Spec (.of k)) hk g L T _ q))
     (by
       have := isCoherent_higherDirectImage_of_isProper_toBase k B hk g pX hpX pZ hpZ
-        (twistedModule B (Spec (.of k)) hk Z.obj Z.property
+        (twistedModule B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of k)) hk Z.obj Z.property).O))
-          (fun j => (modulePullback B (Spec (.of k)) hk g).obj (L j))
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property).O))
+          (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk g).obj (L j))
           (fun j => if j ∈ T then 1 else 0)) q
       infer_instance)
     (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X pX hpX L _
@@ -244,21 +246,21 @@ theorem sum_neg_one_pow_mul_eq_zero_of_eval_eq {d : ℕ} (φ : (Fin d → ℤ) �
 /-- **The `d`-fold mixed finite difference of the twisted Euler characteristics of a coherent
 module with support of dimension `< d` vanishes**, by Stacks 0DN4. -/
 theorem sum_neg_one_pow_mul_eulerCharacteristic_twist_eq_zero {d : ℕ}
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
-    (H : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) (hH : IsCoherent B (Spec (.of k)) hk
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
+    (H : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) (hH : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property H)
-    (hdim : topologicalKrullDim (moduleSupportSet B (Spec (.of k)) hk X H) < d) :
+    (hdim : topologicalKrullDim (moduleSupportSet B (AlgebraicGeometry.Spec (.of k)) hk X H) < d) :
     ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
       @eulerCharacteristic.{u, w} k _ B hk X.obj X.property pX hpX
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property H L fun j => if j ∈
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property H L fun j => if j ∈
             T then 1 else 0)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X pX hpX L H hH _) = 0 := by
   obtain ⟨P, hP, hdeg⟩ := exists_representsTwistedEuler_of_isCoherent.{u, w} k B hk X pX hpX L H hH
   refine sum_neg_one_pow_mul_eq_zero_of_eval_eq (fun n => @eulerCharacteristic.{u, w} k _ B hk
-    X.obj X.property pX hpX (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property H L n)
+    X.obj X.property pX hpX (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property H L n)
     (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X pX hpX L H hH n)) P hP ?_
   refine hdeg.imp_right fun h => ?_
   exact_mod_cast (h.trans_lt hdim : (P.totalDegree : WithBot ℕ∞) < (d : WithBot ℕ∞))
@@ -321,56 +323,56 @@ This combines `AlgebraicGeometry.Space.eulerCharacteristic_twist_structureSheafP
 `AlgebraicGeometry.Space.eulerCharacteristic_twist_unit_eq_finsum` and the vanishing of the
 twisted Euler characteristics of a zero module (Stacks 0DN2). -/
 theorem intersectionNumber_modulePullback_eq_sum (f : Y ⟶ X)
-    (Z : IntegralClosedSubspace B (Spec (.of k)) hk Y.obj) {d : ℕ}
-    (hZd : dimension B (Spec (.of k)) hk Z.subspace.toFunctor Z.isClosedSubspace.1 = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (Z : IntegralClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk Y.obj) {d : ℕ}
+    (hZd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.subspace.toFunctor Z.isClosedSubspace.1 = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
     (S : Finset ℕ) :
-    let ZA := closedSubspaceToSpace B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
-    let i := closedSubspaceInclusion B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
-    have hpZ : IsProper B (Spec (.of k)) hk (i.hom ≫ pY) :=
-      isProper_comp B (Spec (.of k)) hk ZA.property Y.property
-        (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (baseObject k B hk)) i.hom pY
-        (isProper_of_isClosedImmersion B (Spec (.of k)) hk ZA.property Y.property i.hom
+    let ZA := closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
+    let i := closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
+    have hpZ : IsProper B (AlgebraicGeometry.Spec (.of k)) hk (i.hom ≫ pY) :=
+      isProper_comp B (AlgebraicGeometry.Spec (.of k)) hk ZA.property Y.property
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (baseObject k B hk)) i.hom pY
+        (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk ZA.property Y.property i.hom
             Z.isClosedSubspace.2) hpY
-    have := hasInjectiveResolutions_modules B (Spec (.of k)) hk ZA.obj ZA.property
-    have := modulePushforward_additive B (Spec (.of k)) hk (i ≫ f)
+    have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property
+    have := modulePushforward_additive B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)
     have hO := isCoherent_unit_of_isClosedImmersion k B hk Y ZA pY hpY i Z.isClosedSubspace.2
-    (∀ q ∉ S, IsZero (((modulePushforward B (Spec (.of k)) hk (i ≫ f)).rightDerived q).obj
+    (∀ q ∉ S, IsZero (((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).rightDerived q).obj
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk ZA.obj ZA.property).O)))) →
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property).O)))) →
     @intersectionNumber.{u, w} k _ B hk Y ZA d pY hpY i Z.isClosedSubspace.2 hZd
-        (fun j => (modulePullback B (Spec (.of k)) hk f).obj (L j))
-        (fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk f (L j)
+        (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f).obj (L j))
+        (fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk f (L j)
           (hM := hL j)) =
       ∑ q ∈ S, (-1 : ℤ) ^ q * ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
         @eulerCharacteristic.{u, w} k _ B hk X.obj X.property pX hpX
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (((modulePushforward B (Spec (.of k)) hk (i ≫ f)).rightDerived q).obj
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).rightDerived q).obj
               (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-                (smallEtaleRingedSite B (Spec (.of k)) hk ZA.obj ZA.property).O)))
+                (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property).O)))
             L fun j => if j ∈ T then 1 else 0)
           (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X pX hpX L _
             (@isCoherent_higherDirectImage_of_isProper_toBase k _ B hk _ _ (i ≫ f) pX hpX
               (i.hom ≫ pY) hpZ _ hO q) _) := by
   intro ZA i hpZ _ _ hO hS
-  have := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk f (L j) (hM := hL j)
+  have := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk f (L j) (hM := hL j)
   have hadd := hasAdditiveTwistedEulerOnCoherent_of_isProper.{u, w} k B hk X pX hpX L
   have hT : ∀ T : Finset (Fin d),
       @eulerCharacteristic.{u, w} k _ B hk Y.obj Y.property pY hpY
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk Y.obj Y.property
-          (structureSheafPushforward B (Spec (.of k)) hk i)
-          (fun j => (modulePullback B (Spec (.of k)) hk f).obj (L j))
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk Y.obj Y.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i)
+          (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f).obj (L j))
           fun j => if j ∈ T then 1 else 0)
         (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk Y ZA pY hpY i
           Z.isClosedSubspace.2 _ _) =
       ∑ q ∈ S, (-1 : ℤ) ^ q * @eulerCharacteristic.{u, w} k _ B hk X.obj X.property pX hpX
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (((modulePushforward B (Spec (.of k)) hk (i ≫ f)).rightDerived q).obj
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).rightDerived q).obj
               (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-                (smallEtaleRingedSite B (Spec (.of k)) hk ZA.obj ZA.property).O)))
+                (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property).O)))
             L fun j => if j ∈ T then 1 else 0)
           (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X pX hpX L _
             (@isCoherent_higherDirectImage_of_isProper_toBase k _ B hk _ _ (i ≫ f) pX hpX
@@ -392,26 +394,26 @@ theorem intersectionNumber_modulePullback_eq_sum (f : Y ⟶ X)
 /-- The twisted Euler characteristics of `i_*𝒪_V` for a closed subspace `V` depend only on the
 subfunctor `V`. -/
 theorem eulerCharacteristic_twist_structureSheafPushforward_congr {V V' : Subfunctor X.obj}
-    (hV : IsClosedSubspace B (Spec (.of k)) hk V) (hV' : IsClosedSubspace B (Spec (.of k)) hk V')
-    (h : V = V') {r : ℕ} (L : Fin r → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (hV : IsClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk V) (hV' : IsClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk V')
+    (h : V = V') {r : ℕ} (L : Fin r → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
     (n : Fin r → ℤ) :
     @eulerCharacteristic.{u, w} k _ B hk X.obj X.property pX hpX
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk
-            (closedSubspaceInclusion B (Spec (.of k)) hk X ⟨V, hV⟩)) L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
+            (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X ⟨V, hV⟩)) L n)
         (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X
-          (closedSubspaceToSpace B (Spec (.of k)) hk X ⟨V, hV⟩) pX hpX
-          (closedSubspaceInclusion B (Spec (.of k)) hk X ⟨V, hV⟩) hV.2 L n) =
+          (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk X ⟨V, hV⟩) pX hpX
+          (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X ⟨V, hV⟩) hV.2 L n) =
       @eulerCharacteristic.{u, w} k _ B hk X.obj X.property pX hpX
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk
-            (closedSubspaceInclusion B (Spec (.of k)) hk X ⟨V', hV'⟩)) L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
+            (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X ⟨V', hV'⟩)) L n)
         (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X
-          (closedSubspaceToSpace B (Spec (.of k)) hk X ⟨V', hV'⟩) pX hpX
-          (closedSubspaceInclusion B (Spec (.of k)) hk X ⟨V', hV'⟩) hV'.2 L n) := by
+          (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk X ⟨V', hV'⟩) pX hpX
+          (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X ⟨V', hV'⟩) hV'.2 L n) := by
   subst h
   rfl
 
@@ -419,16 +421,16 @@ theorem eulerCharacteristic_twist_structureSheafPushforward_congr {V V' : Subfun
 
 /-- The composite of the inclusion of a closed subspace `Z ⊂ Y` with `pY` is proper. -/
 private theorem isProper_closedSubspaceInclusion_comp
-    (hpY : IsProper B (Spec (.of k)) hk pY) (Z : IntegralClosedSubspace B (Spec (.of k)) hk Y.obj) :
-    IsProper B (Spec (.of k)) hk
-      ((closedSubspaceInclusion B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩).hom ≫
+    (hpY : IsProper B (AlgebraicGeometry.Spec (.of k)) hk pY) (Z : IntegralClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk Y.obj) :
+    IsProper B (AlgebraicGeometry.Spec (.of k)) hk
+      ((closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩).hom ≫
         pY) :=
-  isProper_comp B (Spec (.of k)) hk
-    (closedSubspaceToSpace B (Spec (.of k)) hk Y
+  isProper_comp B (AlgebraicGeometry.Spec (.of k)) hk
+    (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk Y
         ⟨Z.subspace, Z.isClosedSubspace⟩).property Y.property
-    (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (baseObject k B hk)) _ pY
-    (isProper_of_isClosedImmersion B (Spec (.of k)) hk
-      (closedSubspaceToSpace B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩).property
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (baseObject k B hk)) _ pY
+    (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk
+      (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩).property
           Y.property _
       Z.isClosedSubspace.2) hpY
 
@@ -443,31 +445,31 @@ characteristics are a polynomial of total degree `< d`, whose `d`-fold mixed fin
 vanishes. -/
 @[sga "6 X 4.4" "(4.4.3), special case"]
 theorem intersectionNumber_modulePullback_eq_zero_of_dimension_lt (f : Y ⟶ X)
-    (Z : IntegralClosedSubspace B (Spec (.of k)) hk Y.obj) {d : ℕ}
-    (hZd : dimension B (Spec (.of k)) hk Z.subspace.toFunctor Z.isClosedSubspace.1 = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (Z : IntegralClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk Y.obj) {d : ℕ}
+    (hZd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.subspace.toFunctor Z.isClosedSubspace.1 = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] :
-    let W := IntegralClosedSubspace.closureImage B (Spec (.of k)) hk X.property
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] :
+    let W := IntegralClosedSubspace.closureImage B (AlgebraicGeometry.Spec (.of k)) hk X.property
       (isDecentSpace_of_isProper_baseObject k B hk X.obj X.property pX hpX) f.hom Z
-    dimension B (Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 < d →
+    dimension B (AlgebraicGeometry.Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 < d →
     @intersectionNumber.{u, w} k _ B hk Y
-        (closedSubspaceToSpace B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩) d pY hpY
-        (closedSubspaceInclusion B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩)
+        (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩) d pY hpY
+        (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩)
         Z.isClosedSubspace.2 hZd
-        (fun j => (modulePullback B (Spec (.of k)) hk f).obj (L j))
-        (fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk f (L j)
+        (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f).obj (L j))
+        (fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk f (L j)
           (hM := hL j)) = 0 := by
   intro W hW
   have hXdec := isDecentSpace_of_isProper_baseObject k B hk X.obj X.property pX hpX
-  have := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk f (L j) (hM := hL j)
+  have := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk f (L j) (hM := hL j)
   have hf := isProper_of_isProper_toBase k B hk f pX hpX pY hpY
-  let ZA := closedSubspaceToSpace B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
-  let i := closedSubspaceInclusion B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
+  let ZA := closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
+  let i := closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
   have hpZ := isProper_closedSubspaceInclusion_comp k B hk pY hpY Z
-  have := hasInjectiveResolutions_modules B (Spec (.of k)) hk ZA.obj ZA.property
-  have := modulePushforward_additive B (Spec (.of k)) hk (i ≫ f)
+  have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property
+  have := modulePushforward_additive B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)
   have hO := isCoherent_unit_of_isClosedImmersion k B hk Y ZA pY hpY i Z.isClosedSubspace.2
   obtain ⟨hfin, -⟩ := @eulerCharacteristic_eq_finsum_eulerCharacteristic_higherDirectImage.{u, w}
     k _ B hk _ _ (i ≫ f) pX hpX (i.hom ≫ pY) hpZ _ hO
@@ -478,9 +480,9 @@ theorem intersectionNumber_modulePullback_eq_zero_of_dimension_lt (f : Y ⟶ X)
     (@isCoherent_higherDirectImage_of_isProper_toBase k _ B hk _ _ (i ≫ f) pX hpX (i.hom ≫ pY)
       hpZ _ hO q) ?_, mul_zero]
   have hsub := IntegralClosedSubspace.supportOfSheaf_rightDerived_modulePushforward_subset
-    B (Spec (.of k)) hk Y.property X.property hXdec f.hom hf Z q
+    B (AlgebraicGeometry.Spec (.of k)) hk Y.property X.property hXdec f.hom hf Z q
   refine (topologicalKrullDim_mono_set hsub).trans_lt ?_
-  rw [← dimension_eq_topologicalKrullDim_range_of_isClosedImmersion B (Spec (.of k)) hk
+  rw [← dimension_eq_topologicalKrullDim_range_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk
       X.property hXdec
     W.isClosedSubspace.1 W.subspace.ι W.isClosedSubspace.2]
   exact hW
@@ -503,68 +505,68 @@ Stacks 0EDD and the projection formula; the terms with `q > 0` are polynomials o
 `f_*𝒪_Z` at the generic point of `f(Z)` being the degree. -/
 @[sga "6 X 4.4" "special case"]
 theorem intersectionNumber_modulePullback_eq_degree_mul (f : Y ⟶ X)
-    (Z : IntegralClosedSubspace B (Spec (.of k)) hk Y.obj) {d : ℕ}
-    (hZd : dimension B (Spec (.of k)) hk Z.subspace.toFunctor Z.isClosedSubspace.1 = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (Z : IntegralClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk Y.obj) {d : ℕ}
+    (hZd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.subspace.toFunctor Z.isClosedSubspace.1 = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] :
-    let W := IntegralClosedSubspace.closureImage B (Spec (.of k)) hk X.property
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] :
+    let W := IntegralClosedSubspace.closureImage B (AlgebraicGeometry.Spec (.of k)) hk X.property
       (isDecentSpace_of_isProper_baseObject k B hk X.obj X.property pX hpX) f.hom Z
-    ∀ hW : dimension B (Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 = d,
+    ∀ hW : dimension B (AlgebraicGeometry.Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 = d,
     @intersectionNumber.{u, w} k _ B hk Y
-        (closedSubspaceToSpace B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩) d pY hpY
-        (closedSubspaceInclusion B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩)
+        (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩) d pY hpY
+        (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩)
         Z.isClosedSubspace.2 hZd
-        (fun j => (modulePullback B (Spec (.of k)) hk f).obj (L j))
-        (fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk f (L j)
+        (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f).obj (L j))
+        (fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk f (L j)
           (hM := hL j)) =
-      (degree B (Spec (.of k)) hk Z.isClosedSubspace.1 W.isClosedSubspace.1 Z.isIntegralSpace
+      (degree B (AlgebraicGeometry.Spec (.of k)) hk Z.isClosedSubspace.1 W.isClosedSubspace.1 Z.isIntegralSpace
           W.isIntegralSpace
-          (IntegralClosedSubspace.toClosureImage B (Spec (.of k)) hk X.property
+          (IntegralClosedSubspace.toClosureImage B (AlgebraicGeometry.Spec (.of k)) hk X.property
             (isDecentSpace_of_isProper_baseObject k B hk X.obj X.property pX hpX) f.hom Z) : ℤ) *
         intersectionNumber.{u, w} k B hk X
-          (closedSubspaceToSpace B (Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩) d pX hpX
-          (closedSubspaceInclusion B (Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩)
+          (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩) d pX hpX
+          (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩)
           W.isClosedSubspace.2 hW L := by
   intro W hW
   have hXdec := isDecentSpace_of_isProper_baseObject k B hk X.obj X.property pX hpX
   have hXLN := hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk X.obj X.property pX hpX
-  have := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk f (L j) (hM := hL j)
+  have := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk f (L j) (hM := hL j)
   have hf := isProper_of_isProper_toBase k B hk f pX hpX pY hpY
-  let ZA := closedSubspaceToSpace B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
-  let i := closedSubspaceInclusion B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
+  let ZA := closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
+  let i := closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩
   have hpZ := isProper_closedSubspaceInclusion_comp k B hk pY hpY Z
-  have := hasInjectiveResolutions_modules B (Spec (.of k)) hk ZA.obj ZA.property
-  have := modulePushforward_additive B (Spec (.of k)) hk (i ≫ f)
+  have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property
+  have := modulePushforward_additive B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)
   have hO := isCoherent_unit_of_isClosedImmersion k B hk Y ZA pY hpY i Z.isClosedSubspace.2
   have hcoh := fun q => @isCoherent_higherDirectImage_of_isProper_toBase k _ B hk _ _ (i ≫ f) pX
     hpX (i.hom ≫ pY) hpZ _ hO q
-  have h0 := IntegralClosedSubspace.hasTranscendenceDegreeAt_zero_of_dimension_eq B (Spec (.of k))
+  have h0 := IntegralClosedSubspace.hasTranscendenceDegreeAt_zero_of_dimension_eq B (AlgebraicGeometry.Spec (.of k))
     hk Y.property X.property hXdec hXLN f.hom hf Z d hZd hW
-  have hη := IntegralClosedSubspace.isGenericPoint_pointsMap_ambientGenericPoint B (Spec (.of k))
+  have hη := IntegralClosedSubspace.isGenericPoint_pointsMap_ambientGenericPoint B (AlgebraicGeometry.Spec (.of k))
     hk Y.property X.property hXdec f.hom Z
-  let η := pointsMap B (Spec (.of k)) hk Y.obj f.hom (Z.ambientGenericPoint B (Spec (.of k)) hk)
-  have hdimW := dimension_eq_topologicalKrullDim_range_of_isClosedImmersion B (Spec (.of k)) hk
+  let η := pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Y.obj f.hom (Z.ambientGenericPoint B (AlgebraicGeometry.Spec (.of k)) hk)
+  have hdimW := dimension_eq_topologicalKrullDim_range_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk
     X.property hXdec W.isClosedSubspace.1 W.subspace.ι W.isClosedSubspace.2
   have hsub := fun q => IntegralClosedSubspace.supportOfSheaf_rightDerived_modulePushforward_subset
-    B (Spec (.of k)) hk Y.property X.property hXdec f.hom hf Z q
-  have hirr := isIrreducible_range_pointsMap_integralClosedSubspace B (Spec (.of k)) hk W
+    B (AlgebraicGeometry.Spec (.of k)) hk Y.property X.property hXdec f.hom hf Z q
+  have hirr := isIrreducible_range_pointsMap_integralClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk W
   have hdegT := hdimW.symm.trans hW
   obtain ⟨hfin, -⟩ := @eulerCharacteristic_eq_finsum_eulerCharacteristic_higherDirectImage.{u, w}
     k _ B hk _ _ (i ≫ f) pX hpX (i.hom ≫ pY) hpZ _ hO
   have hS : ∀ q ∉ hfin.toFinset,
-      IsZero (((modulePushforward B (Spec (.of k)) hk (i ≫ f)).rightDerived q).obj
+      IsZero (((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).rightDerived q).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B (Spec (.of k)) hk ZA.obj ZA.property).O))) := fun q hq => by
+          (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property).O))) := fun q hq => by
     simpa using hq
   rw [intersectionNumber_modulePullback_eq_sum.{u, w} k B hk pX hpX pY hpY f Z hZd L hfin.toFinset
     hS, Finset.sum_eq_single 0]
   · rw [pow_zero, one_mul, intersectionNumber_eq_sum]
     -- the image as a closed set with a single irreducible component
-    set T := Set.range (pointsMap B (Spec (.of k)) hk W.subspace.toFunctor W.subspace.ι) with hTdef
+    set T := Set.range (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk W.subspace.toFunctor W.subspace.ι) with hTdef
     have hT : IsClosed T :=
-      isClosed_range_pointsMap_integralClosedSubspace B (Spec (.of k)) hk X.property W
+      isClosed_range_pointsMap_integralClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.property W
     have : IrreducibleSpace T := isIrreducible_iff_irreducibleSpace.mp hirr
     have hcomp : irreducibleComponents T = {Set.univ} := irreducibleComponents_eq_singleton
     let C₀ : irreducibleComponents T := ⟨Set.univ, by rw [hcomp]; rfl⟩
@@ -574,24 +576,24 @@ theorem intersectionNumber_modulePullback_eq_degree_mul (f : Y ⟶ X)
       rw [hC C]
       change Subtype.val '' (Set.univ : Set T) = T
       rw [Set.image_univ, Subtype.range_coe]
-    let x : irreducibleComponents T → GeometricPoint B (Spec (.of k)) hk X.obj :=
-      fun _ => canonicalGeometricPoint B (Spec (.of k)) hk X.obj η
+    let x : irreducibleComponents T → GeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X.obj :=
+      fun _ => canonicalGeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X.obj η
     have hx : ∀ C, IsGenericPoint (x C).image (Subtype.val '' (C : Set T)) := fun C => by
       rwa [himg C, canonicalGeometricPoint_image]
     obtain ⟨P, hPdeg, hval⟩ := exists_twistedEuler_sub_finsum_mul_componentStructureSheaf.{u, w}
       k B hk X pX hpX L hT x hx _ (hcoh 0) (hsub 0)
     -- the length of the direct image at the generic point of the image
-    have := preservesFiniteLimits_modulePushforward B (Spec (.of k)) hk (i ≫ f)
-    have hlen : (geometricLength B (Spec (.of k)) hk X (x C₀)
-        (((modulePushforward B (Spec (.of k)) hk (i ≫ f)).rightDerived 0).obj
+    have := preservesFiniteLimits_modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)
+    have hlen : (geometricLength B (AlgebraicGeometry.Spec (.of k)) hk X (x C₀)
+        (((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).rightDerived 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of k)) hk ZA.obj ZA.property).O)))).toNat =
-        degree B (Spec (.of k)) hk Z.isClosedSubspace.1 W.isClosedSubspace.1 Z.isIntegralSpace
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property).O)))).toNat =
+        degree B (AlgebraicGeometry.Spec (.of k)) hk Z.isClosedSubspace.1 W.isClosedSubspace.1 Z.isIntegralSpace
           W.isIntegralSpace
-          (IntegralClosedSubspace.toClosureImage B (Spec (.of k)) hk X.property hXdec f.hom Z) := by
-      rw [geometricLength_eq_of_iso B (Spec (.of k)) hk X (x C₀)
-        (((modulePushforward B (Spec (.of k)) hk (i ≫ f)).rightDerivedZeroIsoSelf).app _)]
-      have hl := IntegralClosedSubspace.geometricLength_modulePushforward_eq_degree B (Spec (.of k))
+          (IntegralClosedSubspace.toClosureImage B (AlgebraicGeometry.Spec (.of k)) hk X.property hXdec f.hom Z) := by
+      rw [geometricLength_eq_of_iso B (AlgebraicGeometry.Spec (.of k)) hk X (x C₀)
+        (((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).rightDerivedZeroIsoSelf).app _)]
+      have hl := IntegralClosedSubspace.geometricLength_modulePushforward_eq_degree B (AlgebraicGeometry.Spec (.of k))
         hk Y.property X.property hXdec hXLN f.hom hf Z h0 hη (x C₀) (canonicalGeometricPoint_image
             _ _ _ _ _)
       exact (congrArg ENat.toNat hl).trans (ENat.toNat_natCast _)
@@ -603,18 +605,18 @@ theorem intersectionNumber_modulePullback_eq_degree_mul (f : Y ⟶ X)
       rw [himg C]
     refine sum_neg_one_pow_mul_eq_mul_of_eval_eq_sub
       (fun n => @eulerCharacteristic.{u, w} k _ B hk X.obj X.property pX hpX
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (((modulePushforward B (Spec (.of k)) hk (i ≫ f)).rightDerived 0).obj
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).rightDerived 0).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B (Spec (.of k)) hk ZA.obj ZA.property).O))) L n)
+              (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property).O))) L n)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X pX hpX L _ (hcoh 0) n))
       (fun n => @eulerCharacteristic.{u, w} k _ B hk X.obj X.property pX hpX
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk
-            (closedSubspaceInclusion B (Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩)) L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
+            (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩)) L n)
         (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X
-          (closedSubspaceToSpace B (Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩) pX hpX
-          (closedSubspaceInclusion B (Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩)
+          (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩) pX hpX
+          (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩)
           W.isClosedSubspace.2 L n))
       _ P (fun n => ?_) ?_
     · rw [hval n, hset, finsum_mem_singleton, hlen]
@@ -622,10 +624,10 @@ theorem intersectionNumber_modulePullback_eq_degree_mul (f : Y ⟶ X)
       congr 2
       exact congrArg (fun z : ℤ => (z : ℚ))
         (eulerCharacteristic_twist_structureSheafPushforward_congr.{u, w} k B hk pX hpX
-          (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-            (closedSetComponentPoints B (Spec (.of k)) hk T hT C₀).isClosed)
+          (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+            (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C₀).isClosed)
           W.isClosedSubspace
-          (eq_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _ _ W.subspace
+          (eq_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _ _ W.subspace
               W.isClosedSubspace
             (himg C₀).symm W.isIntegralSpace.1).symm L n)
     · rw [hdegT] at hPdeg
@@ -633,31 +635,31 @@ theorem intersectionNumber_modulePullback_eq_degree_mul (f : Y ⟶ X)
   · intro q _ hq0
     rw [sum_neg_one_pow_mul_eulerCharacteristic_twist_eq_zero.{u, w} k B hk pX hpX L _ (hcoh q) ?_,
       mul_zero]
-    have hfib : {z : points B (Spec (.of k)) hk ZA.obj |
-        pointsMap B (Spec (.of k)) hk ZA.obj (i ≫ f).hom z = η}.Finite := by
-      have h := IntegralClosedSubspace.setOf_pointsMap_eq_eq_singleton B (Spec
+    have hfib : {z : points B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj |
+        pointsMap B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj (i ≫ f).hom z = η}.Finite := by
+      have h := IntegralClosedSubspace.setOf_pointsMap_eq_eq_singleton B (AlgebraicGeometry.Spec
           (.of k)) hk Y.property X.property
         hXdec f.hom hf Z h0 hη
-      change {z | pointsMap B (Spec (.of k)) hk Z.subspace.toFunctor (Z.subspace.ι ≫ f.hom) z =
+      change {z | pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Z.subspace.toFunctor (Z.subspace.ι ≫ f.hom) z =
         η}.Finite
       rw [h]
       exact Set.finite_singleton _
-    have hnot := notMem_supportOfSheaf_rightDerived_modulePushforward_of_finite B (Spec (.of k)) hk
+    have hnot := notMem_supportOfSheaf_rightDerived_modulePushforward_of_finite B (AlgebraicGeometry.Spec (.of k)) hk
       (Z := ZA) (X := X) Z.isIntegralSpace.2.1 hXdec (i ≫ f)
-      (isProper_comp B (Spec (.of k)) hk ZA.property Y.property X.property i.hom f.hom
-        (isProper_of_isClosedImmersion B (Spec (.of k)) hk ZA.property Y.property i.hom
+      (isProper_comp B (AlgebraicGeometry.Spec (.of k)) hk ZA.property Y.property X.property i.hom f.hom
+        (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk ZA.property Y.property i.hom
             Z.isClosedSubspace.2) hf)
       _ hO.toIsQuasicoherentOnSite hfib q (Nat.pos_of_ne_zero hq0)
-    have hcl := isClosed_moduleSupportSet B (Spec (.of k)) hk X _ (hcoh q)
+    have hcl := isClosed_moduleSupportSet B (AlgebraicGeometry.Spec (.of k)) hk X _ (hcoh q)
     exact topologicalKrullDim_lt_of_subset_of_notMem hirr hcl (hsub q) hη.mem hnot hdegT.le
   · intro h0S
     rw [sum_neg_one_pow_mul_eulerCharacteristic_twist_eq_zero.{u, w} k B hk pX hpX L _ (hcoh 0) ?_,
       mul_zero]
-    have he : moduleSupportSet B (Spec (.of k)) hk X
-        (((modulePushforward B (Spec (.of k)) hk (i ≫ f)).rightDerived 0).obj
+    have he : moduleSupportSet B (AlgebraicGeometry.Spec (.of k)) hk X
+        (((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk (i ≫ f)).rightDerived 0).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of k)) hk ZA.obj ZA.property).O))) = ∅ :=
-      supportOfSheaf_eq_empty_of_isZero B (Spec (.of k)) hk X (hS 0 h0S)
+            (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk ZA.obj ZA.property).O))) = ∅ :=
+      supportOfSheaf_eq_empty_of_isZero B (AlgebraicGeometry.Spec (.of k)) hk X (hS 0 h0S)
     rw [he]
     exact topologicalKrullDim_empty_lt d
 
@@ -681,43 +683,43 @@ the formula, which is
 `AlgebraicGeometry.Space.intersectionNumber_modulePullback_eq_zero_of_dimension_lt` otherwise. -/
 @[stacks 0EDJ]
 theorem intersectionNumber_modulePullback_eq (f : Y ⟶ X)
-    (Z : IntegralClosedSubspace B (Spec (.of k)) hk Y.obj) {d : ℕ}
-    (hZd : dimension B (Spec (.of k)) hk Z.subspace.toFunctor Z.isClosedSubspace.1 = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (Z : IntegralClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk Y.obj) {d : ℕ}
+    (hZd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.subspace.toFunctor Z.isClosedSubspace.1 = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] :
-    let W := IntegralClosedSubspace.closureImage B (Spec (.of k)) hk X.property
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] :
+    let W := IntegralClosedSubspace.closureImage B (AlgebraicGeometry.Spec (.of k)) hk X.property
       (isDecentSpace_of_isProper_baseObject k B hk X.obj X.property pX hpX) f.hom Z
-    W.subspace = schemeTheoreticImageSubfunctor B (Spec (.of k)) hk (Z.subspace.ι ≫ f.hom) ∧
-      dimension B (Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 ≤ d ∧
+    W.subspace = schemeTheoreticImageSubfunctor B (AlgebraicGeometry.Spec (.of k)) hk (Z.subspace.ι ≫ f.hom) ∧
+      dimension B (AlgebraicGeometry.Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 ≤ d ∧
       @intersectionNumber.{u, w} k _ B hk Y
-          (closedSubspaceToSpace B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩) d pY hpY
-          (closedSubspaceInclusion B (Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩)
+          (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩) d pY hpY
+          (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk Y ⟨Z.subspace, Z.isClosedSubspace⟩)
           Z.isClosedSubspace.2 hZd
-          (fun j => (modulePullback B (Spec (.of k)) hk f).obj (L j))
-          (fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk f (L j)
+          (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk f).obj (L j))
+          (fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk f (L j)
             (hM := hL j)) =
-        if hW : dimension B (Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 = d then
-          (degree B (Spec (.of k)) hk Z.isClosedSubspace.1 W.isClosedSubspace.1 Z.isIntegralSpace
+        if hW : dimension B (AlgebraicGeometry.Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 = d then
+          (degree B (AlgebraicGeometry.Spec (.of k)) hk Z.isClosedSubspace.1 W.isClosedSubspace.1 Z.isIntegralSpace
               W.isIntegralSpace
-              (IntegralClosedSubspace.toClosureImage B (Spec (.of k)) hk X.property
+              (IntegralClosedSubspace.toClosureImage B (AlgebraicGeometry.Spec (.of k)) hk X.property
                 (isDecentSpace_of_isProper_baseObject k B hk X.obj X.property pX hpX) f.hom
                     Z) : ℤ) *
             intersectionNumber.{u, w} k B hk X
-              (closedSubspaceToSpace B (Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩) d pX
-              hpX (closedSubspaceInclusion B (Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩)
+              (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩) d pX
+              hpX (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X ⟨W.subspace, W.isClosedSubspace⟩)
               W.isClosedSubspace.2 hW L
         else 0 := by
   intro W
   have hXdec := isDecentSpace_of_isProper_baseObject k B hk X.obj X.property pX hpX
   have hXLN := hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk X.obj X.property pX hpX
   have hf := isProper_of_isProper_toBase k B hk f pX hpX pY hpY
-  have hle : dimension B (Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 ≤ d :=
-    hZd ▸ IntegralClosedSubspace.dimension_closureImage_le B (Spec
+  have hle : dimension B (AlgebraicGeometry.Spec (.of k)) hk W.subspace.toFunctor W.isClosedSubspace.1 ≤ d :=
+    hZd ▸ IntegralClosedSubspace.dimension_closureImage_le B (AlgebraicGeometry.Spec
         (.of k)) hk Y.property X.property hXdec hXLN
       f.hom hf Z
-  refine ⟨IntegralClosedSubspace.closureImage_subspace_eq_schemeTheoreticImage B (Spec (.of k))
+  refine ⟨IntegralClosedSubspace.closureImage_subspace_eq_schemeTheoreticImage B (AlgebraicGeometry.Spec (.of k))
     hk X.property hXdec f.hom Z, hle, ?_⟩
   split_ifs with hW
   · exact intersectionNumber_modulePullback_eq_degree_mul.{u, w} k B hk pX hpX pY hpY f Z hZd L hW
@@ -727,3 +729,4 @@ theorem intersectionNumber_modulePullback_eq (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

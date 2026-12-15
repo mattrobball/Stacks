@@ -101,9 +101,10 @@ settled locally for this file.
   [Tag 065X](https://stacks.math.columbia.edu/tag/065X).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -225,3 +226,4 @@ def dgaResolutionDerivedTensorFunctorCompIsoOfKFlatBase
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

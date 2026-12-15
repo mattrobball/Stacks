@@ -69,11 +69,13 @@ is smooth because it is an open immersion; this is a strict generalisation of
 * [Stacks Project, Tag 06MV](https://stacks.math.columbia.edu/tag/06MV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -85,23 +87,23 @@ underlying scheme is isomorphic to the spectrum of a field is regular.
 This is `AlgebraicGeometry.Space.isRegular_of_isSmooth_over_field` (**Stacks 06M1**) with the
 equality identifying the underlying scheme weakened to an isomorphism. -/
 theorem hasEtaleLocalProperty_isRegular_of_isSmooth_over_fieldSpectrum
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (k : Type u) [Field k]
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (k : Type u) [Field k]
     (T : BigFppfOver B S hS)
-    (hT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k))
+    (hT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (f : F ⟶ yoneda.obj T) (hf : IsSmooth B S hS f) :
-    HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} ↦ IsRegular X) := by
+    HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} ↦ IsRegular X) := by
   obtain ⟨U, a, hsurj, hetale⟩ := hF.exists_atlas
   refine ⟨U, a, hsurj, hetale, ?_⟩
-  have hsmooth : Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))) :=
+  have hsmooth : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))) :=
     hf U T a (𝟙 (yoneda.obj T)) (yoneda.preimage (a ≫ f)) hetale
       (AlgebraicGeometry.presheaf_id_of_iso B S hS _
         (fun {_ _} g hg ↦ by
           have := hg
           have : IsIso ((BigFppfOver.toScheme B S hS).map g) := inferInstance
-          exact inferInstanceAs (Etale ((BigFppfOver.toScheme B S hS).map g))) T)
+          exact inferInstanceAs (AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g))) T)
       (by rw [yoneda.map_preimage]; simp)
-  have : Smooth hT.hom := inferInstance
+  have : AlgebraicGeometry.Smooth hT.hom := inferInstance
   exact AlgebraicGeometry.isRegular_of_smooth_over_field (k := k)
     ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f)) ≫ hT.hom)
 
@@ -109,13 +111,13 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack over `S` is *regular* when some smooth surjective scheme atlas of it has
 regular underlying scheme. This is the existential scheme criterion of **Stacks 04YF** at
 regularity, which is local for the smooth precoverage by **Stacks 036D**. -/
 abbrev IsRegularStack (𝒵 : AlgebraicStacks.{u, w} B S hS) : Prop :=
-  HasPropertyOnSomeSchemeAtlas B S hS (fun X : Scheme.{u} => IsRegular X) 𝒵
+  HasPropertyOnSomeSchemeAtlas B S hS (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X) 𝒵
 
 /-- A reduced, locally Noetherian algebraic stack over `S` whose space of points of
 **Stacks 04XG** is a singleton is regular.
@@ -136,7 +138,7 @@ theorem isRegularStack_of_isReducedLocallyNoetherianWithUniquePoint
   obtain ⟨V, b, hbSurj, hbSmooth, hVnoeth⟩ := hnoeth
   refine ⟨V, b, hbSurj, hbSmooth, ?_⟩
   set Q := twoFibreProductSquareAlgebraicStacks B S hS f b
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f b
   have hbrep : IsRepresentableByAlgebraicSpaces B S hS b.hom.hom :=
     isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒵.property
@@ -150,21 +152,21 @@ theorem isRegularStack_of_isReducedLocallyNoetherianWithUniquePoint
   have hfstSmooth : AlgebraicStacks.IsSmooth B S hS Q.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS b f _ hQ hbSmooth
   have hsndFlat : AlgebraicStacks.IsFlat B S hS Q.snd :=
-    AlgebraicStacks.isFlat_baseChange B S hS f b Q.swap (Bicategory.isTwoFibreProduct_swap hQ) hflat
+    AlgebraicStacks.isFlat_baseChange B S hS f b Q.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hflat
   have hsndSurj : IsSurjective B S hS Q.snd :=
     isSurjective_of_isTwoFibreProduct B S hS _ hQ hsurj
   have hm := isSmooth_representingMap_of_isSmooth B S hS
     (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS) R (yoneda.obj F.base) hR
     (isAlgebraicSpace_yoneda B S hS F.base) eR
-    (PresheafOfCategories.sliceElementsEquivalenceOver F.base) _ hfstSmooth
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base) _ hfstSmooth
   have hn := isFlat_representingMap_of_isFlat.{u, w} B S hS R (yoneda.obj V) hR
     (isAlgebraicSpace_yoneda B S hS V) eR
-    (PresheafOfCategories.sliceElementsEquivalenceOver V) _ hsndFlat
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) _ hsndFlat
   have hnsurj := isSurjective_representingMap_of_isSurjective B S hS R (yoneda.obj V) eR
-    (PresheafOfCategories.sliceElementsEquivalenceOver V) _ hsndSurj
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) _ hsndSurj
   have hRreg := Space.hasEtaleLocalProperty_isRegular_of_isSmooth_over_fieldSpectrum
     B S hS F.carrier F.base F.isSpec hR _ hm
-  have hV (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage] :
+  have hV (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] :
       Space.HasEtaleLocalProperty B S hS (yoneda.obj V) P ↔
       P ((BigFppfOver.toScheme B S hS).obj V) :=
     Space.exists_atlas_iff_of_representable B S hS (yoneda.obj V) P V (Iso.refl _)
@@ -176,3 +178,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

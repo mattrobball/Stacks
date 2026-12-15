@@ -578,7 +578,7 @@ the images of the variables, and each of these is integral because the correspon
 relation is imposed. -/
 lemma moduleFinite (i : FinitePresentationStage A B) : Module.Finite A i.ring := by
   have hint : ∀ x : {x : B // x ∈ i.gens},
-      IsIntegral A ((Ideal.Quotient.mkₐ A i.rel) (MvPolynomial.X x)) := by
+      _root_.IsIntegral A ((Ideal.Quotient.mkₐ A i.rel) (MvPolynomial.X x)) := by
     intro x
     refine ⟨integralPoly A B (x : B), integralPoly_monic A B _, ?_⟩
     rw [← Polynomial.aeval_def, Polynomial.aeval_algHom_apply]

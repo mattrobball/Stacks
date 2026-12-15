@@ -96,13 +96,15 @@ morphism universes, so the only way to feed the output of the first into the sec
   [Stacks 00X3](https://stacks.math.columbia.edu/tag/00X3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Special cocontinuous functors compose: if `(C, J)` is a dense subsite of `(D, K)` and
 `(D, K)` is a dense subsite of `(E, L)`, then `(C, J)` is a dense subsite of `(E, L)`.
@@ -170,6 +172,7 @@ noncomputable def sheafPushforwardCocontinuousCompOfContinuous {C : Type u₁} [
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Functor.IsDenseSubsite
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsDenseSubsite
 
 /-- The morphism of topoi `Sh(C) → Sh(D)` attached to a functor `w : C ⥤ D` exhibiting `(C, J)`
 as a dense subsite of `(D, K)`, i.e. to a special cocontinuous functor in the sense of Stacks
@@ -257,7 +260,7 @@ theorem exists_twoSided_isDenseSubsite_representablyFlat {C : Type u} [SmallCate
       (u : D' ⥤ C') (_ : v.IsDenseSubsite J J') (_ : w.IsDenseSubsite K K')
       (_ : HasFiniteLimits C') (_ : HasFiniteLimits D') (_ : J'.Subcanonical)
       (_ : K'.Subcanonical) (_ : u.IsContinuous K' J') (_ : PreservesFiniteLimits u)
-      (_ : RepresentablyFlat u) (_ : u.IsMorphismOfSites K' J'),
+      (_ : RepresentablyFlat u) (_ : (CategoryTheory.Functor.IsMorphismOfSites u K' J')),
       (∀ i, ((v.sheafPushforwardCocontinuous (Type u) J J').obj (F i)).obj.IsRepresentable) ∧
       (∀ j, ((w.sheafPushforwardCocontinuous (Type u) K K').obj (G j)).obj.IsRepresentable) ∧
       Nonempty
@@ -268,17 +271,17 @@ theorem exists_twoSided_isDenseSubsite_representablyFlat {C : Type u} [SmallCate
   -- and a subcanonical topology, a special cocontinuous `w : D ⥤ D'`, and each `w_*(G j)`
   -- representable.
   obtain ⟨D', instD', K', w, instw, hsubK, hflD, -, -, hrepG⟩ :=
-    K.exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable G
+    (CategoryTheory.GrothendieckTopology.exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable K G)
   -- Stacks 03A2 applied to the composition `Sh(C) → Sh(D) → Sh(D')`.
   obtain ⟨C₁, instC₁, J₁, v₁, u₁, instv₁, hmos, hcospan, hpempty, ⟨iso⟩⟩ :=
-    (MorphismOfTopoi.comp (Functor.IsDenseSubsite.morphismOfTopoi K K' w) f)
+    (MorphismOfTopoi.comp (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi K K' w) f)
       |>.exists_isDenseSubsite_isMorphismOfSites_pushforward_iso
   -- Stacks 03CI applied again, now to `(C₁, J₁)` and the family of direct images of `F`: this is
   -- what makes the *source* site finitely complete, subcanonical, and the `F i` representable.
   obtain ⟨C', instC', J', t, instt, hsubJ, hflC, hpflt, -, hrepF⟩ :=
-    J₁.exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable
-      (fun i => (v₁.sheafPushforwardCocontinuous (Type u) J J₁).obj (F i))
-  have hcompDense : (v₁ ⋙ t).IsDenseSubsite J J' := Functor.isDenseSubsite_comp J J₁ J' v₁ t
+    (CategoryTheory.GrothendieckTopology.exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable J₁
+      (fun i => (v₁.sheafPushforwardCocontinuous (Type u) J J₁).obj (F i)))
+  have hcompDense : (v₁ ⋙ t).IsDenseSubsite J J' := CategoryTheory.Functor.isDenseSubsite_comp J J₁ J' v₁ t
   have hpflu₁ : PreservesFiniteLimits u₁ :=
     have := hcospan
     have := hpempty
@@ -287,7 +290,7 @@ theorem exists_twoSided_isDenseSubsite_representablyFlat {C : Type u} [SmallCate
   have hpflu : PreservesFiniteLimits (u₁ ⋙ t) := comp_preservesFiniteLimits u₁ t
   -- The pushforward of the composite special cocontinuous functor is the composite of the
   -- pushforwards, and the two pushforwards of `t` cancel, so the square still commutes.
-  let compCocont := Functor.sheafPushforwardCocontinuousCompOfContinuous J J₁ J' v₁ t
+  let compCocont := CategoryTheory.Functor.sheafPushforwardCocontinuousCompOfContinuous J J₁ J' v₁ t
   let compCont := Functor.sheafPushforwardContinuousComp u₁ t (Type u) K' J₁ J'
   let adjT := t.sheafAdjunctionCocontinuous (Type u) J₁ J'
   have : IsIso adjT.counit := NatIso.isIso_of_isIso_app _
@@ -304,7 +307,7 @@ theorem exists_twoSided_isDenseSubsite_representablyFlat {C : Type u} [SmallCate
         (counitCancel adjT (u₁.sheafPushforwardContinuous (Type u) K' J₁))
   refine ⟨C', instC', J', D', instD', K', v₁ ⋙ t, w, u₁ ⋙ t, hcompDense, instw, hflC, hflD,
     hsubJ, hsubK, hcontu, hpflu, flat_of_preservesFiniteLimits _,
-    Functor.isMorphismOfSites_of_preservesFiniteLimits _ K' J', fun i => ?_, hrepG,
+    CategoryTheory.Functor.isMorphismOfSites_of_preservesFiniteLimits _ K' J', fun i => ?_, hrepG,
     ⟨iso ≪≫ square.symm⟩⟩
   have : ((sheafToPresheaf J' (Type u)).obj
       ((v₁.sheafPushforwardCocontinuous (Type u) J J₁ ⋙
@@ -348,38 +351,38 @@ theorem exists_oneSided_isDenseSubsite_of_isEquivalence {C : Type u} [SmallCateg
   classical
   -- Stacks 03CI applied to `(D, K)` and the family `G`.
   obtain ⟨D', instD', K', w₀, instw₀, hsubK, hflD, -, -, hrepG⟩ :=
-    K.exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable G
-  let e₀ := Functor.IsDenseSubsite.morphismOfTopoi K K' w₀
+    (CategoryTheory.GrothendieckTopology.exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable K G)
+  let e₀ := CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi K K' w₀
   -- Stacks 03CI applied to `(C, J)` and the family `F` together with the sheaves `f⁻¹e⁻¹h_V^#`.
   let sourceFamily : ι ⊕ D' → Sheaf J (Type u) := fun a =>
     match a with
     | Sum.inl i => F i
-    | Sum.inr V => (e₀.inverseImage ⋙ f.inverseImage).obj ((Sheaf.sheafifiedYoneda K').obj V)
+    | Sum.inr V => (e₀.inverseImage ⋙ f.inverseImage).obj ((CategoryTheory.Sheaf.sheafifiedYoneda K').obj V)
   obtain ⟨C', instC', J', v, instv, hsubJ, hflC, -, -, hrepS⟩ :=
-    J.exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable sourceFamily
-  let g₀ := Functor.IsDenseSubsite.morphismOfTopoi J J' v
+    (CategoryTheory.GrothendieckTopology.exists_isDenseSubsite_subcanonical_hasFiniteLimits_representable J sourceFamily)
+  let g₀ := CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi J J' v
   let H : Sheaf K' (Type u) ⥤ Sheaf J' (Type u) :=
     e₀.inverseImage ⋙ f.inverseImage ⋙ g₀.pushforward
   have : g₀.pushforward.IsEquivalence :=
-    Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence J J' v
+    CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence J J' v
   have : e₀.pushforward.IsEquivalence :=
-    Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence K K' w₀
+    CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence K K' w₀
   have : e₀.inverseImage.IsEquivalence :=
     Adjunction.isEquivalence_left_of_isEquivalence_right e₀.adj
   have : f.inverseImage.IsEquivalence :=
     Adjunction.isEquivalence_left_of_isEquivalence_right f.adj
   have : H.IsEquivalence := inferInstanceAs
     (e₀.inverseImage ⋙ f.inverseImage ⋙ g₀.pushforward).IsEquivalence
-  have hH : ∀ V, IsRepresentableSheaf J' (H.obj ((Sheaf.sheafifiedYoneda K').obj V)) := by
+  have hH : ∀ V, IsRepresentableSheaf J' (H.obj ((CategoryTheory.Sheaf.sheafifiedYoneda K').obj V)) := by
     intro V
     refine isRepresentableSheaf_of_obj_isRepresentable J' _ ?_
     simpa [H, sourceFamily, g₀] using hrepS (Sum.inr V)
   -- The equivalence `H` read off as a functor between the two sites.
-  let u := representedFunctor J' (Sheaf.sheafifiedYoneda K' ⋙ H) hH
+  let u := representedFunctor J' (CategoryTheory.Sheaf.sheafifiedYoneda K' ⋙ H) hH
   have : u.IsContinuous K' J' := representedFunctor_isContinuous J' K' H hH
   have : u.IsDenseSubsite K' J' := representedFunctor_isDenseSubsite J' K' H hH
-  have : (w₀ ⋙ u).IsDenseSubsite K J' := Functor.isDenseSubsite_comp K K' J' w₀ u
-  let e₁ := Functor.IsDenseSubsite.morphismOfTopoi K J' (w₀ ⋙ u)
+  have : (w₀ ⋙ u).IsDenseSubsite K J' := CategoryTheory.Functor.isDenseSubsite_comp K K' J' w₀ u
+  let e₁ := CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi K J' (w₀ ⋙ u)
   -- The morphism of topoi induced by `u` is `H`.
   let uIso : u.sheafPushforwardCocontinuous (Type u) K' J' ≅ H :=
     Adjunction.rightAdjointUniq (u.sheafAdjunctionCocontinuous (Type u) K' J')
@@ -388,7 +391,7 @@ theorem exists_oneSided_isDenseSubsite_of_isEquivalence {C : Type u} [SmallCateg
           ((u.sheafAdjunctionContinuous (Type u) K' J').ofNatIsoLeft
             (representedPullbackIso J' K' H hH)) H.asEquivalence.toAdjunction).symm)
   let eIso : e₁.pushforward ≅ e₀.pushforward ⋙ H :=
-    Functor.sheafPushforwardCocontinuousCompOfContinuous K K' J' w₀ u ≪≫
+    CategoryTheory.Functor.sheafPushforwardCocontinuousCompOfContinuous K K' J' w₀ u ≪≫
       Functor.isoWhiskerLeft e₀.pushforward uIso
   let eIso' : e₁.pushforward ≅ f.inverseImage ⋙ g₀.pushforward :=
     eIso ≪≫ counitCancel e₀.adj (f.inverseImage ⋙ g₀.pushforward)
@@ -401,8 +404,9 @@ theorem exists_oneSided_isDenseSubsite_of_isEquivalence {C : Type u} [SmallCateg
   refine ⟨u.obj V, ⟨?_⟩⟩
   exact eIso.app (G j) ≪≫ H.mapIso iV ≪≫
     H.mapIso ((sheafifiedYonedaIsoYoneda K').app V).symm ≪≫
-    (representedFunctorIso J' (Sheaf.sheafifiedYoneda K' ⋙ H) hH).app V
+    (representedFunctorIso J' (CategoryTheory.Sheaf.sheafifiedYoneda K' ⋙ H) hH).app V
 
 end MorphismOfTopoi
 
 end
+end Stacks

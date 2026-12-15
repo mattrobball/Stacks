@@ -127,7 +127,7 @@ is required. Its objectwise and bifunctor applications need no intervening compa
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open scoped TensorProduct
@@ -254,7 +254,7 @@ def projectionFormulaMap (G : SheafOfModules.{u} (structureRingSheaf Z))
         (((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf))).obj
             (G, (pullbackFunctor f).obj H)) :=
-  adjunctionTensorMap (pullbackAdjunction f)
+  CategoryTheory.adjunctionTensorMap (pullbackAdjunction f)
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf)))
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf)))
     (comparisonNatTrans f) G H
@@ -272,7 +272,7 @@ lemma projectionFormulaMap_eq_unit_comp (G : SheafOfModules.{u} (structureRingSh
             ((Functor.uncurry.obj
               (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf))).map
               ((pullbackAdjunction f).counit.app G ×ₘ 𝟙 ((pullbackFunctor f).obj H))) :=
-  adjunctionTensorMap_eq_unit_comp _ _ _ _ G H
+  CategoryTheory.adjunctionTensorMap_eq_unit_comp _ _ _ _ G H
 
 /-- The projection-formula map is natural in both module arguments. -/
 @[reassoc]
@@ -286,7 +286,7 @@ lemma projectionFormulaMap_natural {G G' : SheafOfModules.{u} (structureRingShea
           (((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf))).map
               (g ×ₘ (pullbackFunctor f).map k)) :=
-  adjunctionTensorMap_natural _ _ _ _ g k
+  CategoryTheory.adjunctionTensorMap_natural _ _ _ _ g k
 
 /-- Tensoring the unit of `f^* ⊣ f_*` and then applying the projection-formula map is the adjoint
 transpose of the pullback tensor comparison. -/
@@ -295,7 +295,7 @@ lemma projectionFormulaMap_natural_unit (F H : SheafOfModules.{u} (structureRing
         ((pullbackAdjunction f).unit.app F ×ₘ 𝟙 H) ≫
         projectionFormulaMap f ((pullbackFunctor f).obj F) H =
       (pullbackAdjunction f).homEquiv _ _ ((comparisonNatTrans f).app (F, H)) :=
-  adjunctionTensorMap_unit _ _ _ _ F H
+  CategoryTheory.adjunctionTensorMap_unit _ _ _ _ F H
 
 end Map
 

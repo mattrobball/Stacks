@@ -48,15 +48,17 @@ The main result is its compatibility with the restriction maps of Stacks 084A.  
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The comparison of Stacks 03LU on unit sections, along a morphism of charts below -/
 
@@ -250,7 +252,7 @@ theorem etaleModuleAdjunction_unit_val_app {P P' : AlgebraicSpaces B S hS} (φ :
           (smallEtaleRingedToposModulesHom B S hS φ)).unit.app N ≫
         (smallEtaleRingedToposHom B S hS φ).pushforwardModulesIso.hom.app
           ((modulePullback B S hS φ).obj N) :=
-    Adjunction.unit_app_ofNatIsoRight _ _ N
+    CategoryTheory.Adjunction.unit_app_ofNatIsoRight _ _ N
   have h1 := congrArg (fun m : N ⟶ (smallEtaleRingedToposHom B S hS φ).pushforwardModules.obj
       ((modulePullback B S hS φ).obj N) => m.val.app W y) hu
   exact (h1.trans ((comp_val_app_apply B S hS _ _ W y).trans
@@ -335,7 +337,7 @@ theorem directImageSelfOpensSection_homEquiv
       (Adjunction.homEquiv_unit (etaleModuleAdjunction (representedSpaceMap B S hS τ)) N N' g)
   refine (congrArg (directImageSelfOpensSection τ O
     (moduleSetSheaf B S hS (yonedaSpace B S hS T') N')) h1).trans ?_
-  refine (directImageSelfOpensSection_map τ O ((Sheaf.moduleSheafFunctor (testRing T')).map g)
+  refine (directImageSelfOpensSection_map τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).map g)
     _).trans ?_
   exact congrArg (g.val.app (op ((selfOpensFunctor B S hS T').obj (preimageOpens τ O))))
     (directImageSelfOpensSection_etaleModuleAdjunction_unit τ O N x)
@@ -347,7 +349,7 @@ theorem pointRestriction_app_val_app_homEquiv
     (x : ((zariskiReading T (etalePointAlgebra A T f)).piece n).val.obj (op O)) :
     ((pointRestriction A τ f f' hf).app n).val.app (op O) x =
       directImageSelfOpensSection τ O
-        ((Sheaf.moduleSheafFunctor (testRing T')).obj ((etalePointAlgebra A T' f').piece n))
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj ((etalePointAlgebra A T' f').piece n))
         (((etaleModuleAdjunction (representedSpaceMap B S hS τ)).homEquiv
           ((etalePointAlgebra A T f).piece n) ((etalePointAlgebra A T' f').piece n)
           (((etaleModuleAdjunction (representedSpaceMap B S hS τ)).homEquiv _ _).symm
@@ -364,7 +366,7 @@ theorem pointRestriction_app_val_app_homEquiv
           (Y := smallEtaleRingedTopos B S hS X)
           (smallEtaleRingedToposHom B S hS (pointHom f'))).obj A).piece n) =>
       directImageSelfOpensSection τ O
-        ((Sheaf.moduleSheafFunctor (testRing T')).obj ((etalePointAlgebra A T' f').piece n))
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj ((etalePointAlgebra A T' f').piece n))
         (m.val.app (op ((selfOpensFunctor B S hS T).obj O)) x))
     (Equiv.apply_symm_apply ((etaleModuleAdjunction (representedSpaceMap B S hS τ)).homEquiv
       ((etalePointAlgebra A T f).piece n) ((etalePointAlgebra A T' f').piece n))
@@ -471,3 +473,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

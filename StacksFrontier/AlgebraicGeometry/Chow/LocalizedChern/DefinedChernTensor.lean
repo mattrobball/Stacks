@@ -79,7 +79,7 @@ function (`Stacks.Chow.LocalizedChernData.rankChoose`). The term `(r₁ r₂ - 1
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 
@@ -95,18 +95,18 @@ along every morphism with image in `U₁ ∪ U₂`: at every point one of the tw
 vanishes. -/
 theorem isZero_derivedPullback_derivedTensor_of_range_subset_opens {V X : Scheme.{u}}
     (U₁ U₂ : X.Opens) {E E' : DerivedCategory X.Modules}
-    (perfectE : RingedSpace.IsPerfect.{u, u + 1} E)
-    (perfectE' : RingedSpace.IsPerfect.{u, u + 1} E')
+    (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E)
+    (perfectE' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E')
     (hzero : IsZero ((derivedPullback U₁.ι.toLRSHom.toShHom).obj E))
     (hzero' : IsZero ((derivedPullback U₂.ι.toLRSHom.toShHom).obj E'))
     (t : V ⟶ X) (ht : Set.range t ⊆ (U₁ : Set X) ∪ U₂) :
     IsZero ((derivedPullback t.toLRSHom.toShHom).obj
       (((derivedTensorProductFunctor X.sheaf).obj E).obj E')) := by
-  have hT : RingedSpace.IsPerfect.{u, u + 1}
+  have hT : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1}
       (((derivedTensorProductFunctor X.sheaf).obj E).obj E') :=
-    RingedSpace.isPerfect_canonicalDerivedTensorProduct X.toRingedSpace E E' perfectE perfectE'
-  refine isZero_of_forall_isZero_derivedPullback_fromSpecResidueField _
-    (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback t.toLRSHom.toShHom _ hT)
+    AlgebraicGeometry.RingedSpace.isPerfect_canonicalDerivedTensorProduct X.toRingedSpace E E' perfectE perfectE'
+  refine AlgebraicGeometry.isZero_of_forall_isZero_derivedPullback_fromSpecResidueField _
+    (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback t.toLRSHom.toShHom _ hT)
     fun v ↦ ?_
   refine IsZero.of_iso ?_ ((derivedPullback (V.fromSpecResidueField v).toLRSHom.toShHom).mapIso
     (derivedPullbackDerivedTensorIso t E E') ≪≫
@@ -319,8 +319,8 @@ theorem bivariantClassCongrBase_bivariantRestriction_rankChoose (h : D.IsZeroOnC
   rw [rankChoose, bivariantRestriction_supportedOfLocallyConstant]
   refine (bivariantClassCongrBase_supportedOfLocallyConstant _ _ _ _ _ _ _ _ _).trans
     (supportedOfLocallyConstant_congr _ _ _ _ _ (LocallyConstant.ext fun y ↦ ?_) _ _)
-  have hχ := congrFun (DerivedFibreBetti.chiDerivedFibre_derivedPullback g D.E
-    (DerivedFibreBetti.isPseudoCoherent_of_isPerfect D.E D.perfect)) y
+  have hχ := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_derivedPullback g D.E
+    (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect D.E D.perfect)) y
   rw [Function.comp_apply] at hχ
   exact congrArg (fun k ↦ Ring.choose k n) hχ.symm
 
@@ -352,7 +352,7 @@ end SupportedMulCongr
 
 section Tensor
 
-open Finset
+open _root_.Finset
 
 
 variable (C : ChowSituation.{u}) {X Z₁ Z₂ : Scheme.{u}} (a : X ⟶ C.S) [LocallyOfFiniteType a]
@@ -412,14 +412,14 @@ theoretic intersection `Z₁ ×_X Z₂` (`Stacks.Chow.isZero_derivedTensor_compl
 abbrev LocalizedChernData.derivedTensorOfIsZero (p : ℕ) : LocalizedChernData.{u} :=
   LocalizedChernData.ofIsZero C a (pullback.snd i₁ i₂ ≫ i₂)
     (((derivedTensorProductFunctor X.sheaf).obj F₁).obj F₂)
-    (RingedSpace.isPerfect_canonicalDerivedTensorProduct X.toRingedSpace F₁ F₂ hF₁ hF₂)
+    (AlgebraicGeometry.RingedSpace.isPerfect_canonicalDerivedTensorProduct X.toRingedSpace F₁ F₂ hF₁ hF₂)
     (isZero_derivedTensor_compl_pullback i₁ i₂ hF₁ hF₂ h₁ h₂) p
 
 variable {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g]
 
 /-- A class supported on `W ⟶ X` is determined by its restriction along an envelope `g : Y ⟶ X`. -/
 private theorem eq_of_congrBase_restrictionAddHom_eq {W : Scheme.{u}} (iW : W ⟶ X)
-    [IsClosedImmersion iW] {p : ℤ} (hg : IsEnvelope g)
+    [IsClosedImmersion iW] {p : ℤ} (hg : AlgebraicGeometry.IsEnvelope g)
     {c d : BivariantClass C (gysinSystemOfInvertible C) (iW ≫ a) a iW rfl p}
     (h : bivariantClassCongrBase C (gysinSystemOfInvertible C) (pullback.snd iW g)
         (pullbackSnd_comp_structureMorphism_eq C (iW ≫ a) a iW rfl g).symm rfl
@@ -476,7 +476,7 @@ the classes of Remark 0GUK. -/
 theorem localizedPowerSum_derivedTensor_of_isEnvelope
     (hE₁ : HasDefinedChernClasses F₁) (hE₂ : HasDefinedChernClasses F₂)
     (hE : HasDefinedChernClasses (((derivedTensorProductFunctor X.sheaf).obj F₁).obj F₂))
-    (hg : IsEnvelope g)
+    (hg : AlgebraicGeometry.IsEnvelope g)
     (hc₁ : ∃ P : CochainComplex (OXMod.{u, u, u} Y.toRingedSpace) ℤ,
       IsLocallyBoundedFiniteLocallyFree P ∧
         Nonempty (DerivedCategory.Q.obj P ≅ (derivedPullback g.toLRSHom.toShHom).obj F₁))
@@ -492,8 +492,8 @@ theorem localizedPowerSum_derivedTensor_of_isEnvelope
           g).toSituation hc).localizedPowerSum
           (LocalizedChernData.IsZeroOnComplement.pullback
             (isZero_derivedTensor_compl_pullback i₁ i₂ hF₁ hF₂ h₁ h₂)) p =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
-        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C (g ≫ a) (pullback.snd i₁ g) (pullback.snd i₂ g)
             (isPullback_pullbackMap_of_isPullback i₁ i₂ (IsPullback.of_hasPullback i₁ i₂)
               (pullback.snd i₁ i₂ ≫ i₂) rfl g)
@@ -505,8 +505,8 @@ theorem localizedPowerSum_derivedTensor_of_isEnvelope
                   q.val.2))) :
     (LocalizedChernData.derivedTensorOfIsZero C a i₁ i₂ hF₁ hF₂ h₁ h₂ 0).localizedPowerSum hE
         (isZero_derivedTensor_compl_pullback i₁ i₂ hF₁ hF₂ h₁ h₂) p =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
-        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
+      ∑ q ∈ (HasAntidiagonal.antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C a i₁ i₂ (IsPullback.of_hasPullback i₁ i₂) _ rfl
             ((LocalizedChernData.ofIsZero C a i₁ F₁ hF₁ h₁ 0).localizedPowerSum hE₁ h₁ q.val.1)
             ((LocalizedChernData.ofIsZero C a i₂ F₂ hF₂ h₂ 0).localizedPowerSum hE₂ h₂
@@ -548,7 +548,7 @@ Remark 0GUK, with `r_i = P_0(Z_i ⟶ X, F_i)`. -/
 theorem localizedChern_one_derivedTensor_of_isEnvelope
     (hE₁ : HasDefinedChernClasses F₁) (hE₂ : HasDefinedChernClasses F₂)
     (hE : HasDefinedChernClasses (((derivedTensorProductFunctor X.sheaf).obj F₁).obj F₂))
-    (hg : IsEnvelope g)
+    (hg : AlgebraicGeometry.IsEnvelope g)
     (hc₁ : ∃ P : CochainComplex (OXMod.{u, u, u} Y.toRingedSpace) ℤ,
       IsLocallyBoundedFiniteLocallyFree P ∧
         Nonempty (DerivedCategory.Q.obj P ≅ (derivedPullback g.toLRSHom.toShHom).obj F₁))
@@ -640,7 +640,7 @@ in `A^2(Z₁ ∩ Z₂ ⟶ X)`, with the products of `Stacks.Chow.supportedInters
 theorem localizedChern_two_derivedTensor_of_isEnvelope
     (hE₁ : HasDefinedChernClasses F₁) (hE₂ : HasDefinedChernClasses F₂)
     (hE : HasDefinedChernClasses (((derivedTensorProductFunctor X.sheaf).obj F₁).obj F₂))
-    (hg : IsEnvelope g)
+    (hg : AlgebraicGeometry.IsEnvelope g)
     (hc₁ : ∃ P : CochainComplex (OXMod.{u, u, u} Y.toRingedSpace) ℤ,
       IsLocallyBoundedFiniteLocallyFree P ∧
         Nonempty (DerivedCategory.Q.obj P ≅ (derivedPullback g.toLRSHom.toShHom).obj F₁))

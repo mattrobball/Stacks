@@ -100,7 +100,7 @@ attribute [local instance] HasDerivedCategory.standard
 variable {X X' S S' : Scheme.{u}}
 
 /-- Commutativity of a square of schemes, read on the underlying morphisms of ringed spaces. -/
-public theorem comp_toShHom_of_comm {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+public theorem _root_.Stacks.AlgebraicGeometry.comp_toShHom_of_comm {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
     (w : g' ≫ f = f' ≫ g) :
     g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom := by
@@ -110,50 +110,50 @@ public theorem comp_toShHom_of_comm {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'
 /-- **The composition `Lg^*Rf_*K ⟶ Rf'_*L(g')^*K ⟶ Rf'_*K'`** attached to a commutative square
 of schemes and a morphism `φ : L(g')^*K ⟶ K'`: the derived base-change map of Stacks 08HY
 followed by the derived direct image along `f'` of `φ`. -/
-public def derivedBaseChangeComp (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+public def _root_.Stacks.AlgebraicGeometry.derivedBaseChangeComp (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K') :
     (derivedPullback g.toLRSHom.toShHom).obj
         ((derivedPushforward f.toLRSHom.toShHom).obj K) ⟶
       (derivedPushforward f'.toLRSHom.toShHom).obj K' :=
   derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-      g.toLRSHom.toShHom (comp_toShHom_of_comm w) K ≫
+      g.toLRSHom.toShHom (Stacks.AlgebraicGeometry.comp_toShHom_of_comm w) K ≫
     (derivedPushforward f'.toLRSHom.toShHom).map φ
 
 /-- The composition is natural in the target of `φ`. -/
-public theorem derivedBaseChangeComp_comp (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+public theorem _root_.Stacks.AlgebraicGeometry.derivedBaseChangeComp_comp (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules) (K' K'' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K') (ψ : K' ⟶ K'') :
-    derivedBaseChangeComp f g f' g' w K K'' (φ ≫ ψ) =
-      derivedBaseChangeComp f g f' g' w K K' φ ≫
+    Stacks.AlgebraicGeometry.derivedBaseChangeComp f g f' g' w K K'' (φ ≫ ψ) =
+      Stacks.AlgebraicGeometry.derivedBaseChangeComp f g f' g' w K K' φ ≫
         (derivedPushforward f'.toLRSHom.toShHom).map ψ := by
-  simp only [derivedBaseChangeComp]
+  simp only [Stacks.AlgebraicGeometry.derivedBaseChangeComp]
   rw [(derivedPushforward f'.toLRSHom.toShHom).map_comp φ ψ, Category.assoc]
 
 /-- At `K' = L(g')^*K` and `φ` the identity the composition is the derived base-change map of
 Stacks 08HY. -/
-public theorem derivedBaseChangeComp_id (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+public theorem _root_.Stacks.AlgebraicGeometry.derivedBaseChangeComp_id (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules) :
-    derivedBaseChangeComp f g f' g' w K
+    Stacks.AlgebraicGeometry.derivedBaseChangeComp f g f' g' w K
         ((derivedPullback g'.toLRSHom.toShHom).obj K) (𝟙 _) =
       derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-        g.toLRSHom.toShHom (comp_toShHom_of_comm w) K := by
-  simp [derivedBaseChangeComp]
+        g.toLRSHom.toShHom (Stacks.AlgebraicGeometry.comp_toShHom_of_comm w) K := by
+  simp [Stacks.AlgebraicGeometry.derivedBaseChangeComp]
 
 /-- **Condition (1) of Stacks 0DJ8**, as a predicate on the data: the pointwise base-change map
 of Stacks 0DJ7 on stalkwise cohomology is invertible at every point of `X'` and in every degree.
 Stacks 0DJ8 itself is registered on the chart declarations of
 `StacksFrontier.AlgebraicGeometry.BaseChange.TorIndependence.AffineChart`. -/
-public abbrev PointwiseBaseChange (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+public abbrev _root_.Stacks.AlgebraicGeometry.PointwiseBaseChange (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K') : Prop :=
-  ∀ (x' : X') (n : ℤ), IsIso (baseChangeCohomologyMap f g f' g' w K K' φ x' n)
+  ∀ (x' : X') (n : ℤ), IsIso (Stacks.AlgebraicGeometry.baseChangeCohomologyMap f g f' g' w K K' φ x' n)
 
 /-- **The conclusion of Stacks 0DJ9.** For a cartesian diagram of schemes with `f` quasi-compact
 and quasi-separated, an object `K` of `D_QCoh(𝒪_X)` and a morphism `φ : L(g')^*K ⟶ K'` in
 `D_QCoh(𝒪_{X'})` satisfying the pointwise condition of Stacks 0DJ8 (1), the composition
 `Lg^*Rf_*K ⟶ Rf'_*L(g')^*K ⟶ Rf'_*K'` is an isomorphism. -/
-public abbrev PointwiseBaseChangeGlobalizes : Prop :=
+public abbrev _root_.Stacks.AlgebraicGeometry.PointwiseBaseChangeGlobalizes : Prop :=
   ∀ {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
     IsPullback g' f' f g → QuasiCompact f → QuasiSeparated f →
       ∀ (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
@@ -161,8 +161,8 @@ public abbrev PointwiseBaseChangeGlobalizes : Prop :=
         (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K'),
         (∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj K).IsQuasicoherent) →
         (∀ j : ℤ, ((DerivedCategory.homologyFunctor X'.Modules j).obj K').IsQuasicoherent) →
-        PointwiseBaseChange f g f' g' w K K' φ →
-        IsIso (derivedBaseChangeComp f g f' g' w K K' φ)
+        Stacks.AlgebraicGeometry.PointwiseBaseChange f g f' g' w K K' φ →
+        IsIso (Stacks.AlgebraicGeometry.derivedBaseChangeComp f g f' g' w K K' φ)
 
 /-- **Stacks 0DJ9.** For a cartesian diagram of schemes
 
@@ -183,33 +183,33 @@ invertible — condition (1) of Stacks 0DJ8 — the composition
 -- is registered on `isIso_derivedBaseChangeComp_of_pointwiseBaseChange` in
 -- `PointwiseBaseChangeIso.lean`, which proves the conclusion outright. This declaration is
 -- retained because it is the shape in which Stacks 08IB consumes Stacks 0DJ9.
-public theorem isIso_derivedBaseChangeComp (h : PointwiseBaseChangeGlobalizes.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.isIso_derivedBaseChangeComp (h : Stacks.AlgebraicGeometry.PointwiseBaseChangeGlobalizes.{u})
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (sq : IsPullback g' f' f g)
     (hqc : QuasiCompact f) (hqs : QuasiSeparated f) (w : g' ≫ f = f' ≫ g)
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
     (hK : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj K).IsQuasicoherent)
     (hK' : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X'.Modules j).obj K').IsQuasicoherent)
-    (hp : PointwiseBaseChange f g f' g' w K K' φ) :
-    IsIso (derivedBaseChangeComp f g f' g' w K K' φ) :=
+    (hp : Stacks.AlgebraicGeometry.PointwiseBaseChange f g f' g' w K K' φ) :
+    IsIso (Stacks.AlgebraicGeometry.derivedBaseChangeComp f g f' g' w K K' φ) :=
   h f g f' g' sq hqc hqs w K K' φ hK hK' hp
 
 /-- Granted the conclusion of Stacks 0DJ9, the derived base-change map of Stacks 08HY is
 invertible at a complex with quasi-coherent cohomology whose pointwise maps of Stacks 0DJ7 are
 invertible.  This is the shape in which Stacks 08IB consumes Stacks 0DJ9. -/
-public theorem isIso_derivedBaseChangeMap_of_globalizes
-    (h : PointwiseBaseChangeGlobalizes.{u}) (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S')
+public theorem _root_.Stacks.AlgebraicGeometry.isIso_derivedBaseChangeMap_of_globalizes
+    (h : Stacks.AlgebraicGeometry.PointwiseBaseChangeGlobalizes.{u}) (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S')
     (g' : X' ⟶ X) (sq : IsPullback g' f' f g) (hqc : QuasiCompact f) (hqs : QuasiSeparated f)
     (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (hK : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj K).IsQuasicoherent)
     (hK' : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X'.Modules j).obj
       ((derivedPullback g'.toLRSHom.toShHom).obj K)).IsQuasicoherent)
-    (hp : PointwiseBaseChange f g f' g' w K
+    (hp : Stacks.AlgebraicGeometry.PointwiseBaseChange f g f' g' w K
       ((derivedPullback g'.toLRSHom.toShHom).obj K) (𝟙 _)) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-      g.toLRSHom.toShHom (comp_toShHom_of_comm w) K) := by
+      g.toLRSHom.toShHom (Stacks.AlgebraicGeometry.comp_toShHom_of_comm w) K) := by
   have hiso := h f g f' g' sq hqc hqs w K _ (𝟙 _) hK hK' hp
-  rwa [derivedBaseChangeComp_id] at hiso
+  rwa [Stacks.AlgebraicGeometry.derivedBaseChangeComp_id] at hiso
 
 /-!
 ### Naturality of the composition in the pair, and the two inputs the induction still lacks
@@ -235,7 +235,7 @@ of naturality alone.
 /-- **Naturality of the composition in the pair `(K, K')`.**  Morphisms `u : K ⟶ L` on `X` and
 `v : K' ⟶ L'` on `X'` compatible with the two maps out of the derived pullback induce a commuting
 square of base-change compositions. -/
-public theorem derivedBaseChangeComp_naturality (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S')
+public theorem _root_.Stacks.AlgebraicGeometry.derivedBaseChangeComp_naturality (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S')
     (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g) {K L : DerivedCategory X.Modules}
     {K' L' : DerivedCategory X'.Modules}
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
@@ -243,8 +243,8 @@ public theorem derivedBaseChangeComp_naturality (f : X ⟶ S) (g : S' ⟶ S) (f'
     (hu : (derivedPullback g'.toLRSHom.toShHom).map u ≫ ψ = φ ≫ v) :
     (derivedPullback g.toLRSHom.toShHom).map
           ((derivedPushforward f.toLRSHom.toShHom).map u) ≫
-        derivedBaseChangeComp f g f' g' w L L' ψ =
-      derivedBaseChangeComp f g f' g' w K K' φ ≫
+        Stacks.AlgebraicGeometry.derivedBaseChangeComp f g f' g' w L L' ψ =
+      Stacks.AlgebraicGeometry.derivedBaseChangeComp f g f' g' w K K' φ ≫
         (derivedPushforward f'.toLRSHom.toShHom).map v := by
   have h2 : (derivedPushforward f'.toLRSHom.toShHom).map
           ((derivedPullback g'.toLRSHom.toShHom).map u) ≫
@@ -254,24 +254,24 @@ public theorem derivedBaseChangeComp_naturality (f : X ⟶ S) (g : S' ⟶ S) (f'
     ((derivedPushforward f'.toLRSHom.toShHom).map_comp _ _).symm.trans
       ((congrArg (fun k => (derivedPushforward f'.toLRSHom.toShHom).map k) hu).trans
         ((derivedPushforward f'.toLRSHom.toShHom).map_comp _ _))
-  simp only [derivedBaseChangeComp, Category.assoc]
+  simp only [Stacks.AlgebraicGeometry.derivedBaseChangeComp, Category.assoc]
   exact ((reassoc_of% (derivedBaseChangeMap_naturality g'.toLRSHom.toShHom f'.toLRSHom.toShHom
-        f.toLRSHom.toShHom g.toLRSHom.toShHom (comp_toShHom_of_comm w) u))
+        f.toLRSHom.toShHom g.toLRSHom.toShHom (Stacks.AlgebraicGeometry.comp_toShHom_of_comm w) u))
       ((derivedPushforward f'.toLRSHom.toShHom).map ψ)).trans
     (congrArg (fun k => derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom
-      f.toLRSHom.toShHom g.toLRSHom.toShHom (comp_toShHom_of_comm w) K ≫ k) h2)
+      f.toLRSHom.toShHom g.toLRSHom.toShHom (Stacks.AlgebraicGeometry.comp_toShHom_of_comm w) K ≫ k) h2)
 
 /-- At an invertible `φ` the composition is invertible exactly when the derived base-change map
 of Stacks 08HY is.  This is the passage between the two forms that Stacks 08IB uses. -/
-public theorem isIso_derivedBaseChangeComp_iff (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S')
+public theorem _root_.Stacks.AlgebraicGeometry.isIso_derivedBaseChangeComp_iff (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S')
     (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
     (K' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K') [IsIso φ] :
-    IsIso (derivedBaseChangeComp f g f' g' w K K' φ) ↔
+    IsIso (Stacks.AlgebraicGeometry.derivedBaseChangeComp f g f' g' w K K' φ) ↔
       IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-        g.toLRSHom.toShHom (comp_toShHom_of_comm w) K) := by
+        g.toLRSHom.toShHom (Stacks.AlgebraicGeometry.comp_toShHom_of_comm w) K) := by
   have := Functor.map_isIso (derivedPushforward f'.toLRSHom.toShHom) φ
-  rw [derivedBaseChangeComp]
+  rw [Stacks.AlgebraicGeometry.derivedBaseChangeComp]
   exact isIso_comp_right_iff _ ((derivedPushforward f'.toLRSHom.toShHom).map φ)
 
 /-!
@@ -292,7 +292,7 @@ base-change composition attached to a morphism out of the derived pullback is in
 as the pointwise maps of Stacks 0DJ7 are.  Quantifying over the representatives of `U` rather
 than over its own open subscheme is what lets the induction of Stacks 08DR restrict a
 representative further. -/
-public abbrev BaseChangeOverOpen {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+public abbrev _root_.Stacks.AlgebraicGeometry.BaseChangeOverOpen {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (U : X.Opens) : Prop :=
   ∀ {Y Y' : Scheme.{u}} (j : Y ⟶ X) (fY : Y ⟶ S) (fY' : Y' ⟶ S') (jY : Y' ⟶ Y),
     IsOpenImmersion j → Set.range j.base = (U : Set X) → j ≫ f = fY →
@@ -301,32 +301,32 @@ public abbrev BaseChangeOverOpen {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶
         (φ : (derivedPullback jY.toLRSHom.toShHom).obj K ⟶ K'),
         (∀ n : ℤ, ((DerivedCategory.homologyFunctor Y.Modules n).obj K).IsQuasicoherent) →
         (∀ n : ℤ, ((DerivedCategory.homologyFunctor Y'.Modules n).obj K').IsQuasicoherent) →
-        PointwiseBaseChange fY g fY' jY sq.w K K' φ →
-        IsIso (derivedBaseChangeComp fY g fY' jY sq.w K K' φ)
+        Stacks.AlgebraicGeometry.PointwiseBaseChange fY g fY' jY sq.w K K' φ →
+        IsIso (Stacks.AlgebraicGeometry.derivedBaseChangeComp fY g fY' jY sq.w K K' φ)
 
 /-- **The affine case of Stacks 0DJ9**, the base case of the source's induction: over a square
 with affine base the conclusion holds on every affine open of `X`.  The source settles it from
 Stacks 0DJ8 (2) and the translation into algebra of Stacks 06Z0 and Stacks 08DW. -/
-public abbrev BaseChangeAffineOpenCase : Prop :=
+public abbrev _root_.Stacks.AlgebraicGeometry.BaseChangeAffineOpenCase : Prop :=
   ∀ {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S), IsAffine S → IsAffine S' →
     QuasiCompact f → QuasiSeparated f →
-    ∀ U : X.Opens, IsAffineOpen U → BaseChangeOverOpen f g U
+    ∀ U : X.Opens, IsAffineOpen U → Stacks.AlgebraicGeometry.BaseChangeOverOpen f g U
 
 /-- **The Mayer--Vietoris step of Stacks 0DJ9**: over a square with affine base the conclusion
 passes from a quasi-compact open, an affine open and their intersection to their union.  The
 source obtains it from the four-row diagram of relative Mayer--Vietoris, Stacks 08HZ, whose
 second and third rows are invertible by the inductive hypothesis, closed by Stacks 014A. -/
-public abbrev BaseChangeMayerVietorisStep : Prop :=
+public abbrev _root_.Stacks.AlgebraicGeometry.BaseChangeMayerVietorisStep : Prop :=
   ∀ {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S), IsAffine S → IsAffine S' →
     QuasiCompact f → QuasiSeparated f →
     ∀ U V : X.Opens, IsCompact (U : Set X) → IsAffineOpen V →
-      BaseChangeOverOpen f g U → BaseChangeOverOpen f g V →
-      BaseChangeOverOpen f g (U ⊓ V) → BaseChangeOverOpen f g (U ⊔ V)
+      Stacks.AlgebraicGeometry.BaseChangeOverOpen f g U → Stacks.AlgebraicGeometry.BaseChangeOverOpen f g V →
+      Stacks.AlgebraicGeometry.BaseChangeOverOpen f g (U ⊓ V) → Stacks.AlgebraicGeometry.BaseChangeOverOpen f g (U ⊔ V)
 
 /-- **Stacks 0DJ9 over an affine base**, the statement the source reaches after working locally
 on `S'`: for a cartesian square whose two bases are affine and whose `f` is quasi-compact and
 quasi-separated, the base-change composition is invertible. -/
-public abbrev BaseChangeOverAffineBase : Prop :=
+public abbrev _root_.Stacks.AlgebraicGeometry.BaseChangeOverAffineBase : Prop :=
   ∀ {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
     IsAffine S → IsAffine S' → IsPullback g' f' f g → QuasiCompact f → QuasiSeparated f →
       ∀ (w : g' ≫ f = f' ≫ g) (K : DerivedCategory X.Modules)
@@ -334,25 +334,25 @@ public abbrev BaseChangeOverAffineBase : Prop :=
         (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K'),
         (∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) →
         (∀ n : ℤ, ((DerivedCategory.homologyFunctor X'.Modules n).obj K').IsQuasicoherent) →
-        PointwiseBaseChange f g f' g' w K K' φ →
-        IsIso (derivedBaseChangeComp f g f' g' w K K' φ)
+        Stacks.AlgebraicGeometry.PointwiseBaseChange f g f' g' w K K' φ →
+        IsIso (Stacks.AlgebraicGeometry.derivedBaseChangeComp f g f' g' w K K' φ)
 
 /-- **The induction of Stacks 0DJ9 over the quasi-compact opens of `X`.**  Granted the affine
 case and the Mayer--Vietoris step, the conclusion holds for every cartesian square over an affine
 base: an affine base makes `X` quasi-compact and quasi-separated, so the induction principle of
 Stacks 08DR carries the property from the affine opens to all of `X`. -/
 @[stacks 08DR "the induction of Stacks 0DJ9 from the affine opens of X to X itself"]
-public theorem baseChangeOverAffineBase_of_affineOpens
-    (haffine : BaseChangeAffineOpenCase.{u}) (hstep : BaseChangeMayerVietorisStep.{u}) :
-    BaseChangeOverAffineBase.{u} := by
+public theorem _root_.Stacks.AlgebraicGeometry.baseChangeOverAffineBase_of_affineOpens
+    (haffine : Stacks.AlgebraicGeometry.BaseChangeAffineOpenCase.{u}) (hstep : Stacks.AlgebraicGeometry.BaseChangeMayerVietorisStep.{u}) :
+    Stacks.AlgebraicGeometry.BaseChangeOverAffineBase.{u} := by
   intro X X' S S' f g f' g' hS hS' sq hqc hqs _ K K' φ hK hK' hp
   have : IsAffine S := hS
   have : CompactSpace X := @QuasiCompact.compactSpace_of_compactSpace _ _ f hqc inferInstance
   have : QuasiSeparatedSpace X :=
     @quasiSeparatedSpace_of_quasiSeparated _ _ f inferInstance hqs
-  have htop : BaseChangeOverOpen f g ⊤ :=
+  have htop : Stacks.AlgebraicGeometry.BaseChangeOverOpen f g ⊤ :=
     Stacks.AlgebraicGeometry.InductionPrinciple.induction_isCompact_open
-      (BaseChangeOverOpen f g) (haffine f g hS hS' hqc hqs)
+      (Stacks.AlgebraicGeometry.BaseChangeOverOpen f g) (haffine f g hS hS' hqc hqs)
       (hstep f g hS hS' hqc hqs) ⊤ (by simpa using isCompact_univ (X := X))
   exact htop (𝟙 X) f f' g' inferInstance (by simp) (Category.id_comp f) sq K K' φ hK hK' hp
 

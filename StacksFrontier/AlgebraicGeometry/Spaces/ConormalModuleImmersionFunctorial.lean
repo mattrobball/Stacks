@@ -453,15 +453,17 @@ object this development does not have.
 * [Stacks Project, Tag 04CQ](https://stacks.math.columbia.edu/tag/04CQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X Z' X' : AlgebraicSpaces B S hS}
 
 /-! ### The identification `f^*(i')^* ≅ i^*g^*` of a commutative square -/
@@ -660,3 +662,4 @@ theorem epi_conormalMapOfImmersions_of_epi (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z
 end AlgebraicGeometry.Space
 
 end
+end Stacks

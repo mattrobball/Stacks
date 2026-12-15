@@ -26,13 +26,15 @@ given, which is what is needed to conclude finite local freeness of a prescribed
 * [Stacks Project, Tag 0B8J](https://stacks.math.columbia.edu/tag/0B8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **A coherent module on a locally Noetherian scheme whose stalk at `x` is free of rank `r` is
 free of rank `r` on a neighbourhood of `x`.** This is [Stacks, Tag 0B8J] with the finite
@@ -40,7 +42,7 @@ presentation supplied by coherence; the basis of the stalk, given over the `Comm
 of the structure sheaf, is read over the `RingCat` stalk that Tag 0B8J uses by
 `Module.Basis.mapCoeffs` along `Stacks.SemilinearStalk.commStalkRingEquiv`. -/
 theorem exists_free_restrict_of_stalk_basis {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (M : X.Modules) (hM : _root_.SheafOfModules.IsCoherent.{u} M) (x : X) {r : ℕ}
+    (M : X.Modules) (hM : Root.SheafOfModules.IsCoherent.{u} M) (x : X) {r : ℕ}
     (b : Module.Basis (Fin r) (X.presheaf.stalk x)
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj M)) :
     ∃ (W : X.Opens) (_ : x ∈ W),
@@ -72,7 +74,7 @@ theorem exists_free_restrict_of_stalk_basis {X : Scheme.{u}} [IsLocallyNoetheria
 is finite locally free of rank `r`.** This is
 `AlgebraicGeometry.Scheme.Modules.exists_free_restrict_of_stalk_basis` at every point. -/
 theorem isFiniteLocallyFreeOfRank_of_forall_stalk_basis {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (M : X.Modules) (hM : _root_.SheafOfModules.IsCoherent.{u} M) (r : ℕ)
+    (M : X.Modules) (hM : Root.SheafOfModules.IsCoherent.{u} M) (r : ℕ)
     (b : ∀ x : X, Module.Basis (Fin r) (X.presheaf.stalk x)
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj M)) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r :=
@@ -83,3 +85,4 @@ theorem isFiniteLocallyFreeOfRank_of_forall_stalk_basis {X : Scheme.{u}} [IsLoca
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

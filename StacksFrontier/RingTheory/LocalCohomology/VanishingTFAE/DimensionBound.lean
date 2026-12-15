@@ -79,7 +79,7 @@ universe v u
 
 namespace Stacks.LocalCohomology
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 

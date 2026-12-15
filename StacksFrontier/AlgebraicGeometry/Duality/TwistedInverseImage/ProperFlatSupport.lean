@@ -20,7 +20,7 @@ supports: [Stacks, Tag 0E4J].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -116,8 +116,8 @@ theorem isZero_derivedRestrict_iff_forall_isZero_stalk {Z : Scheme.{u}} (W : Z.O
         IsZero (((DerivedCategory.homologyFunctor Z.Modules n).obj E).presheaf.stalk z) := by
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   refine forall_congr' fun n => ?_
-  have e := ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategoryHomologyIso n).app E
-  rw [← Scheme.Modules.isZero_restrict_iff_forall_isZero_stalk]
+  have e := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor W.ι) n)).app E
+  rw [← AlgebraicGeometry.Scheme.Modules.isZero_restrict_iff_forall_isZero_stalk]
   exact ⟨fun h => h.of_iso e.symm, fun h => h.of_iso e⟩
 
 /-- Let `Y` be a quasi-compact and quasi-separated scheme and `f : X ⟶ Y` proper, flat and of

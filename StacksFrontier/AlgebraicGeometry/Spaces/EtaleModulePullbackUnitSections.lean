@@ -85,15 +85,17 @@ They are the reading on sections of the unit of Stacks 03LU, whose own tag sits 
 * [Stacks Project, Tag 0859](https://stacks.math.columbia.edu/tag/0859)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Sections of a morphism of modules -/
 
@@ -216,3 +218,4 @@ end Etale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

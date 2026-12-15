@@ -128,7 +128,7 @@ monoidal structure.
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 universe u
 

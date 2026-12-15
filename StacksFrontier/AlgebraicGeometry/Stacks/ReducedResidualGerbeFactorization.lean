@@ -48,15 +48,17 @@ single point lying over `x`; and the residual gerbe itself is the strictly full 
 * [Stacks Project, Tag 0H1S](https://stacks.math.columbia.edu/tag/0H1S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism whose image on points lies in an open substack factors through it**: every
 object of the source is sent into the open substack. -/
@@ -88,16 +90,16 @@ theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isGerbeOver
     (hπ : AlgebraicStacks.IsGerbeOver B S hS π)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒱.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (hN : IsLocallyNoetherianStack B S hS 𝒰) :
-    Space.HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T) := by
+    Space.HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := by
   obtain ⟨V, b, hbsurj, hbsm, hV⟩ := hN
   obtain ⟨hπflat, hπlfp⟩ :=
     AlgebraicStacks.isFlat_and_isLocallyOfFinitePresentation_of_isGerbeOver B S hS π hπ
   have hV' : Space.HasEtaleLocalProperty B S hS (yoneda.obj V)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     (Space.exists_atlas_iff_of_representable B S hS (yoneda.obj V)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) V (Iso.refl _)).mpr hV
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) V (Iso.refl _)).mpr hV
   have hVsp : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
   let c : schemeStack.{u, w} B S hS V ⟶ 𝒱 := b ≫ π
   have hclfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS c :=
@@ -188,10 +190,10 @@ theorem exists_factorization_of_range_pointsMap_subset_singleton
   have e₁ : f'' ≫ OpenSubstack.inclusion B S hS W = f' :=
     liftFullSubcategory_comp B S hS f' W.isAlgebraic hmemW
   have e₂ : f' ≫ i = f := liftFullSubcategory_comp B S hS f hA hmemP
-  have : (CatFiberedInGroupoids.homFunctor
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (fullSubcategoryInclusion 𝒳' W.property W.isAlgebraic).hom).Full :=
     full_fullSubcategoryInclusion 𝒳' W.property W.isAlgebraic
-  have : (CatFiberedInGroupoids.homFunctor
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (fullSubcategoryInclusion 𝒳' W.property W.isAlgebraic).hom).Faithful :=
     faithful_fullSubcategoryInclusion 𝒳' W.property W.isAlgebraic
   have hjinj : Function.Injective (AlgebraicStacks.pointsMap B S hS
@@ -202,7 +204,7 @@ theorem exists_factorization_of_range_pointsMap_subset_singleton
     exact pointsMap_eq_of_comp_eq B S hS f'' _ hjinj y u ((hf' y).trans hu.symm)
   obtain ⟨𝒱, ⟨F, hF, ⟨eF⟩⟩, π, hπ⟩ := hWgerbe
   have hcase : Space.IsDecentSpace B S hS F ∨
-      Space.HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T) := by
+      Space.HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := by
     rcases h1' with hd | hN
     · exact Or.inl (isDecentSpace_of_isDecent_representing B S hS 𝒱.val
         (isDecent_of_isGerbeOver B S hS π hπ (OpenSubstack.isDecent B S hS W hd)) F hF eF)
@@ -246,8 +248,8 @@ theorem exists_comp_residualGerbeInclusion_eq
     (AlgebraicStacks.isMonomorphism_fullSubcategoryInclusion B S hS 𝒳 P hP.2.choose) z hz
   have hmem : ∀ ξ : 𝒴.val.val.obj, P (f.hom.hom.toFunctor.obj ξ) := fun ξ => by
     have := hP.1
-    exact P.prop_of_iso ((CatFiberedInGroupoids.underlyingIso
-      (Bicategory.InducedBicategory.isoHom η)).app ξ)
+    exact P.prop_of_iso ((CategoryTheory.CatFiberedInGroupoids.underlyingIso
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom η)).app ξ)
       (g.hom.hom.toFunctor.obj ξ).property
   exact ⟨liftFullSubcategory B S hS f hP.2.choose hmem, rfl⟩
 
@@ -287,3 +289,4 @@ theorem residualGerbe_factorization_of_isReducedStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -73,11 +73,13 @@ project.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒮 : Type u₂} [Category.{v₁} 𝒞] [Category.{v₂} 𝒮]
 
@@ -242,7 +244,7 @@ definition implies this one at every index universe
 (`CategoryTheory.Functor.IsStackInGroupoidsBySieves.isStackInGroupoids`). -/
 structure IsStackInGroupoids (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) : Prop where
   /-- Condition 1: `p` is fibred in groupoids. -/
-  isFiberedInGroupoids : p.IsFiberedInGroupoids
+  isFiberedInGroupoids : (IsFiberedInGroupoids p)
   /-- Condition 2: the `Isom` presheaves are sheaves. -/
   isom_isSheaf : ∀ {U : 𝒞} (x y : 𝒮) (hx : p.obj x = U) (hy : p.obj y = U)
     {I : Type w} (V : I → 𝒞) (f : ∀ i, V i ⟶ U),
@@ -600,7 +602,7 @@ groupoids. Stacks 026C (1) itself, for any fibred category and phrased with the 
 `DescentDatum.isRestrictionOf_diagonal_id`. -/
 theorem DescentDatum.diagonalPullback_eq_id
     (D : DescentDatum p V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
-    (hp : p.IsFiberedInGroupoids) (i : I) {Δ : V i ⟶ Vijk i i i}
+    (hp : (IsFiberedInGroupoids p)) (i : I) {Δ : V i ⟶ Vijk i i i}
     {hΔ₁ : 𝟙 (V i) = Δ ≫ q₁ i i i} {hΔ₂ : 𝟙 (V i) = Δ ≫ q₂ i i i}
     {hΔ₃ : 𝟙 (V i) = Δ ≫ q₃ i i i}
     {e : D.x i ⟶ D.x i}
@@ -856,3 +858,4 @@ theorem DescentDatum.isRestrictionOf_switch_inv
 end Identities
 
 end CategoryTheory.Functor
+end Stacks

@@ -50,6 +50,7 @@ canonical identification of the two orders of Frobenius base change.
 * [Stacks Project, Tag 0CCG](https://stacks.math.columbia.edu/tag/0CCG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -58,9 +59,10 @@ open CategoryTheory CategoryTheory.Limits
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The `n`-fold composite of the absolute Frobenius endomorphism. -/
-public noncomputable abbrev absoluteFrobeniusPow (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public noncomputable abbrev absoluteFrobeniusPow (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (n : ℕ) : S ⟶ S :=
   End.asHom ((End.of (absoluteFrobenius S p hS)) ^ n)
 
@@ -72,7 +74,7 @@ Frobenius of `S`, regarded as an `S`-scheme via the second projection. -/
   sga "3 VIIA 4.3.1",
   sga "3 VIIB 4.1.1" "more general",
   sga "3 XVII 4.3.2" "Notation X^(p^n)"]
-public noncomputable abbrev nFoldFrobeniusTwist (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public noncomputable abbrev nFoldFrobeniusTwist (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) : Over S :=
   (Over.pullback (absoluteFrobeniusPow S p hS n)).obj X
 
@@ -86,7 +88,7 @@ absolute Frobenius and the structure morphism. -/
   sga "3 VIIA 4.1.3" "special case",
   sga "5 XII 7.3" "more general",
   sga "5 XV 1.Definition3" "more general"]
-public noncomputable def nFoldRelativeFrobenius (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public noncomputable def nFoldRelativeFrobenius (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     X ⟶ nFoldFrobeniusTwist S p hS n X := by
   have hX : IsInCharacteristic X.left p := by
@@ -111,7 +113,7 @@ public noncomputable def nFoldRelativeFrobenius (S : Scheme.{u}) (p : ℕ) [Fact
 /-- The first component of the iterated relative Frobenius is the iterated absolute
 Frobenius of `X`. -/
 @[simp]
-public theorem nFoldRelativeFrobenius_fst (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public theorem nFoldRelativeFrobenius_fst (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     (nFoldRelativeFrobenius S p hS n X).left ≫
       pullback.fst X.hom (absoluteFrobeniusPow S p hS n) =
@@ -125,34 +127,34 @@ public theorem nFoldRelativeFrobenius_fst (S : Scheme.{u}) (p : ℕ) [Fact p.Pri
 /-- The second component of the iterated relative Frobenius is the structure morphism
 of `X` over `S`. -/
 @[simp]
-public theorem nFoldRelativeFrobenius_snd (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public theorem nFoldRelativeFrobenius_snd (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     (nFoldRelativeFrobenius S p hS n X).left ≫
       pullback.snd X.hom (absoluteFrobeniusPow S p hS n) = X.hom := by
   simp only [nFoldRelativeFrobenius]
   exact pullback.lift_snd _ _ _
 
-private theorem eqToHom_pullback_fst {A B C : Scheme.{u}} (f : A ⟶ C)
+private theorem eqToHom_pullback_fst {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ C)
     {g h : B ⟶ C} (e : g = h) :
     eqToHom (show pullback f g = pullback f h from by cases e; rfl) ≫
       pullback.fst f h = pullback.fst f g := by
   cases e
   simp
 
-private theorem eqToHom_pullback_snd {A B C : Scheme.{u}} (f : A ⟶ C)
+private theorem eqToHom_pullback_snd {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ C)
     {g h : B ⟶ C} (e : g = h) :
     eqToHom (show pullback f g = pullback f h from by cases e; rfl) ≫
       pullback.snd f h = pullback.snd f g := by
   cases e
   simp
 
-private theorem absoluteFrobeniusPow_succ (X : Scheme.{u}) (p : ℕ)
+private theorem absoluteFrobeniusPow_succ (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hX : IsInCharacteristic X p) (n : ℕ) :
     absoluteFrobenius X p hX ≫ absoluteFrobeniusPow X p hX n =
       absoluteFrobeniusPow X p hX (n + 1) := by
   simp [absoluteFrobeniusPow, pow_succ]
 
-private theorem pullbackComp_hom_fst_fst_app {A B C : Scheme.{u}} (f : A ⟶ B)
+private theorem pullbackComp_hom_fst_fst_app {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B)
     (g : B ⟶ C) (Y : Over C) :
     Over.Hom.left ((Over.pullbackComp f g).app Y).hom ≫
       pullback.fst (pullback.snd Y.hom g) f ≫ pullback.fst Y.hom g =
@@ -162,7 +164,7 @@ private theorem pullbackComp_hom_fst_fst_app {A B C : Scheme.{u}} (f : A ⟶ B)
     ((Over.mapComp f g).symm).hom Y
   simp [Over.pullbackComp, Category.assoc]
 
-private theorem pullbackComp_inv_fst_fst_app {A B C : Scheme.{u}} (f : A ⟶ B)
+private theorem pullbackComp_inv_fst_fst_app {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B)
     (g : B ⟶ C) (Y : Over C) :
     Over.Hom.left ((Over.pullbackComp f g).app Y).symm.hom ≫
       pullback.fst Y.hom (f ≫ g) =
@@ -172,7 +174,7 @@ private theorem pullbackComp_inv_fst_fst_app {A B C : Scheme.{u}} (f : A ⟶ B)
 
 /-- The canonical base-change identification of the Frobenius twist of the
 `n`-fold twist with the `(n+1)`-fold twist. -/
-public noncomputable def successiveTwistIso (S : Scheme.{u}) (p : ℕ)
+public noncomputable def successiveTwistIso (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     (frobeniusTwist S p hS).obj (nFoldFrobeniusTwist S p hS n X) ≅
       nFoldFrobeniusTwist S p hS (n + 1) X :=
@@ -180,7 +182,7 @@ public noncomputable def successiveTwistIso (S : Scheme.{u}) (p : ℕ)
     (absoluteFrobeniusPow S p hS n)).app X).symm ≪≫
       eqToIso (by congr 1)
 
-private theorem successiveTwistIso_left_fst (S : Scheme.{u}) (p : ℕ)
+private theorem successiveTwistIso_left_fst (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     (successiveTwistIso S p hS n X).hom.left ≫
         pullback.fst X.hom (absoluteFrobeniusPow S p hS (n + 1)) =
@@ -195,7 +197,7 @@ private theorem successiveTwistIso_left_fst (S : Scheme.{u}) (p : ℕ)
   simpa [hp] using pullbackComp_inv_fst_fst_app
     (absoluteFrobenius S p hS) (absoluteFrobeniusPow S p hS n) X
 
-private theorem successiveTwistIso_left_snd (S : Scheme.{u}) (p : ℕ)
+private theorem successiveTwistIso_left_snd (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     (successiveTwistIso S p hS n X).hom.left ≫
         pullback.snd X.hom (absoluteFrobeniusPow S p hS (n + 1)) =
@@ -206,7 +208,7 @@ private theorem successiveTwistIso_left_snd (S : Scheme.{u}) (p : ℕ)
 /-- The composite of `n+1` successive relative Frobenius morphisms, beginning
 with that of `X` and using the canonical base-change identifications between
 successive twists. -/
-public noncomputable def successiveRelativeFrobenius (S : Scheme.{u}) (p : ℕ)
+public noncomputable def successiveRelativeFrobenius (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (X : Over S) :
     (n : ℕ) → X ⟶ nFoldFrobeniusTwist S p hS (n + 1) X
   | 0 => relativeFrobenius S p hS X ≫ (eqToIso (by congr 1)).hom
@@ -215,7 +217,7 @@ public noncomputable def successiveRelativeFrobenius (S : Scheme.{u}) (p : ℕ)
         (successiveTwistIso S p hS (n + 1) X).hom
 
 /-- The `1`-fold relative Frobenius is `successiveRelativeFrobenius S p hS X 0`. -/
-private theorem nFoldRelativeFrobenius_one_eq_successive (S : Scheme.{u}) (p : ℕ)
+private theorem nFoldRelativeFrobenius_one_eq_successive (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (X : Over S) :
     nFoldRelativeFrobenius S p hS (0 + 1) X =
       successiveRelativeFrobenius S p hS X 0 := by
@@ -235,7 +237,7 @@ private theorem nFoldRelativeFrobenius_one_eq_successive (S : Scheme.{u}) (p : �
 /-- The first component of the `(n + 2)`-fold relative Frobenius is that of the `(n + 1)`-fold
 relative Frobenius followed by relative Frobenius of the `(n + 1)`-fold twist and the
 identification `successiveTwistIso`. -/
-private theorem nFoldRelativeFrobenius_succ_left_fst (S : Scheme.{u}) (p : ℕ)
+private theorem nFoldRelativeFrobenius_succ_left_fst (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     (nFoldRelativeFrobenius S p hS (n + 1 + 1) X).left ≫
         pullback.fst X.hom (absoluteFrobeniusPow S p hS (n + 1 + 1)) =
@@ -279,7 +281,7 @@ private theorem nFoldRelativeFrobenius_succ_left_fst (S : Scheme.{u}) (p : ℕ)
 /-- The second component of the `(n + 2)`-fold relative Frobenius is that of the `(n + 1)`-fold
 relative Frobenius followed by relative Frobenius of the `(n + 1)`-fold twist and the
 identification `successiveTwistIso`. -/
-private theorem nFoldRelativeFrobenius_succ_left_snd (S : Scheme.{u}) (p : ℕ)
+private theorem nFoldRelativeFrobenius_succ_left_snd (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     (nFoldRelativeFrobenius S p hS (n + 1 + 1) X).left ≫
         pullback.snd X.hom (absoluteFrobeniusPow S p hS (n + 1 + 1)) =
@@ -309,7 +311,7 @@ private theorem nFoldRelativeFrobenius_succ_left_snd (S : Scheme.{u}) (p : ℕ)
 `X` and its first `n` successive twists, under the canonical identifications. -/
 @[stacks 0CCG "successive_composition"]
 public theorem nFoldRelativeFrobenius_eq_successiveRelativeFrobenius
-    (S : Scheme.{u}) (p : ℕ)
+    (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     nFoldRelativeFrobenius S p hS (n + 1) X =
       successiveRelativeFrobenius S p hS X n := by
@@ -325,7 +327,7 @@ public theorem nFoldRelativeFrobenius_eq_successiveRelativeFrobenius
       · simpa only [Over.comp_left, Category.assoc] using
           nFoldRelativeFrobenius_succ_left_snd S p hS n X
 
-private theorem eqToPullback_fst {S : Scheme.{u}} {f g : S ⟶ S} (h : f = g)
+private theorem eqToPullback_fst {S : AlgebraicGeometry.Scheme.{u}} {f g : S ⟶ S} (h : f = g)
     (X : Over S) :
     Over.Hom.left (eqToIso (by rw [h] : (Over.pullback f).obj X =
       (Over.pullback g).obj X)).hom ≫ pullback.fst X.hom g =
@@ -335,7 +337,7 @@ private theorem eqToPullback_fst {S : Scheme.{u}} {f g : S ⟶ S} (h : f = g)
 
 /-- The canonical identification between first twisting and then twisting `m`
 more times, and doing these twists in the opposite order. -/
-public noncomputable def frobeniusTwistCommIso (S : Scheme.{u}) (p : ℕ)
+public noncomputable def frobeniusTwistCommIso (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (m : ℕ) (X : Over S) :
     (nFoldFrobeniusTwist S p hS m ((frobeniusTwist S p hS).obj X)) ≅
       (frobeniusTwist S p hS).obj (nFoldFrobeniusTwist S p hS m X) := by
@@ -353,7 +355,7 @@ public noncomputable def frobeniusTwistCommIso (S : Scheme.{u}) (p : ℕ)
 /-- Under the canonical identification of the two orders of Frobenius twisting, relative
 Frobenius on the `m`-fold twist is the `m`-fold base change of relative Frobenius on `X`. -/
 @[stacks 0CCG "frobenius_on_twists", sga "3 VIIA 4.3.2" "more general"]
-public theorem relativeFrobenius_nFoldFrobeniusTwist (S : Scheme.{u}) (p : ℕ)
+public theorem relativeFrobenius_nFoldFrobeniusTwist (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     [Fact p.Prime] (hS : IsInCharacteristic S p) (m : ℕ) (X : Over S) :
     (Over.pullback (absoluteFrobeniusPow S p hS m)).map
         (relativeFrobenius S p hS X) ≫
@@ -422,7 +424,7 @@ public theorem relativeFrobenius_nFoldFrobeniusTwist (S : Scheme.{u}) (p : ℕ)
 /-- The composite of the successive Frobenius base changes of the relative
 Frobenius of `X`, with canonical identifications of successive twists. -/
 public noncomputable def twistedRelativeFrobeniusComposite
-    (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (X : Over S) :
     (n : ℕ) → X ⟶ nFoldFrobeniusTwist S p hS (n + 1) X
   | 0 => relativeFrobenius S p hS X ≫ (eqToIso (by congr 1)).hom
@@ -436,7 +438,7 @@ public noncomputable def twistedRelativeFrobeniusComposite
 changes of the relative Frobenius of `X`. -/
 @[stacks 0CCG "twisted_composition"]
 public theorem nFoldRelativeFrobenius_eq_twistedRelativeFrobeniusComposite
-    (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (n : ℕ) (X : Over S) :
     nFoldRelativeFrobenius S p hS (n + 1) X =
       twistedRelativeFrobeniusComposite S p hS X n := by
@@ -451,3 +453,4 @@ public theorem nFoldRelativeFrobenius_eq_twistedRelativeFrobeniusComposite
 end AlgebraicGeometry
 
 end
+end Stacks

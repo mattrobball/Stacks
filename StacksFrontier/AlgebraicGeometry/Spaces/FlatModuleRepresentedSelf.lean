@@ -22,15 +22,17 @@ quasi-coherent its sections over every affine open are flat.
   the identity chart on both sides of the square.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Represented
 
@@ -51,7 +53,7 @@ theorem isFlatOver_representedZariskiRestriction_of_isFlatOver_id
         (BigFppfOver.toScheme B S hS).obj T ⟶ _).toLRSHom.toShHom
       (representedZariskiRestriction B S hS T hT G) := by
   have hd : AlgebraicGeometry.IsFlatOver
-      (LocallyRingedSpace.forgetToSheafedSpace.map
+      (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
         ((BigFppfOver.toScheme B S hS).map
           (𝟙 ((SmallEtale.toOver B S hS (yoneda.obj T)).obj
             (selfChart B S hS T)))).toLRSHom)
@@ -68,8 +70,8 @@ theorem isFlatOver_representedZariskiRestriction_of_isFlatOver_id
 flat over the functions on an affine open of the representing scheme.**  Here the sections are
 those of `AlgebraicGeometry.Space.representedZariskiRestriction`. -/
 theorem flat_sections_representedZariskiRestriction_of_isFlatOver_id
-    (hGqc : G.IsQuasicoherentOnSite) (hflat : IsFlatOver B S hS hT (𝟙 (yoneda.obj T)) G)
-    (V : ((BigFppfOver.toScheme B S hS).obj T).Opens) (hV : IsAffineOpen V) :
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hflat : IsFlatOver B S hS hT (𝟙 (yoneda.obj T)) G)
+    (V : ((BigFppfOver.toScheme B S hS).obj T).Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     Module.Flat Γ((BigFppfOver.toScheme B S hS).obj T, V)
       Γ(representedZariskiRestriction B S hS T hT G, V) := by
   have : SheafOfModules.IsQuasicoherent (representedZariskiRestriction B S hS T hT G) :=
@@ -82,3 +84,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

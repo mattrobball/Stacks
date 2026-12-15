@@ -52,13 +52,15 @@ map is `Submodule.mapQ`, as in the bundle of Situation 0AT0.
 * [Stacks Project, Tag 051C](https://stacks.math.columbia.edu/tag/051C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing _root_.TensorProduct
 
 universe u v w u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The local flattening ideal of the source module -/
 
@@ -77,7 +79,7 @@ finitely generated ideal `I ⊆ 𝔪_A` such that `N ⧸ I N` is flat over `A �
 `N ⧸ I² N` is flat over `A ⧸ I²` only if `I = 0`. -/
 theorem exists_fg_flat_quotient_of_henselian
     (S : InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄}) [HenselianLocalRing S.A]
-    (hB : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     (hN : Module.FinitePresentation S.B S.N) :
     ∃ I : Ideal S.A, I ≤ maximalIdeal S.A ∧
       Module.Flat (S.A ⧸ I) (S.N ⧸ (I • ⊤ : Submodule S.A S.N)) ∧
@@ -254,7 +256,7 @@ presented.** This is the second paragraph of the proof of Stacks 0AT3: the ideal
 universally injective, so `N ⧸ I² N` is flat over `A ⧸ I²`, which forces `I = 0`. -/
 theorem flat_of_henselian_of_essentiallyOfFinitePresentation
     (S : InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄}) [HenselianLocalRing S.A]
-    (hB : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     (hN : Module.FinitePresentation S.B S.N) : Module.Flat S.A S.N := by
   obtain ⟨I, hIm, hflat, hsq⟩ := exists_fg_flat_quotient_of_henselian S hB hN
   obtain rfl : I = ⊥ := hsq (flat_quotient_sq_of_rTensor_mapQ_injective I S.u hflat
@@ -279,7 +281,7 @@ theorem injectiveModuloMaximalIdealConclusion_of_henselianLocalRing
           InjectiveModuloMaximalIdealConclusion.{max u₁ u₅} T := by
     intro T hST P hN
     have : HenselianLocalRing T.A := hST.henselianLocalRing ‹_›
-    have hB : (algebraMap T.A T.B).EssentiallyOfFinitePresentation := by
+    have hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap T.A T.B)) := by
       let := P.polynomialAlgebra
       have := P.scalarTower
       have := P.prime_isPrime
@@ -294,3 +296,4 @@ theorem injectiveModuloMaximalIdealConclusion_of_henselianLocalRing
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -102,13 +102,15 @@ and carries no attribute.  The other clauses of that tag are already tagged in
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅ v₆ u₆ v₇ u₇ v₈ u₈ t₁ t₂ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Whiskering an identification of functors on both sides gives the identification of the two
 composites.
@@ -120,7 +122,7 @@ theorem isoWhiskerLeft_isoWhiskerRight_eqToIso {C : Type u₁} [Category.{v₁} 
     [Category.{v₂} D] {X : Type u₃} [Category.{v₃} X] {Y : Type u₄} [Category.{v₄} Y]
     (K : C ⥤ D) {M M' : D ⥤ X} (p : M = M') (L : X ⥤ Y)
     (q : K ⋙ M ⋙ L = K ⋙ M' ⋙ L) :
-    isoWhiskerLeft K (isoWhiskerRight (eqToIso p) L) = eqToIso q := by
+    Functor.isoWhiskerLeft K (Functor.isoWhiskerRight (eqToIso p) L) = eqToIso q := by
   subst p
   simp
 
@@ -142,8 +144,8 @@ theorem sheafPushforwardContinuousComp'_trans_eqToIso {F : C₂ ⥤ C₁} {G : C
     (J₀ : GrothendieckTopology C₀) [F.IsContinuous J₂ J₁] [G.IsContinuous J₁ J₀]
     [FG.IsContinuous J₂ J₀] [FG'.IsContinuous J₂ J₀]
     (q : FG.sheafPushforwardContinuous A J₂ J₀ = FG'.sheafPushforwardContinuous A J₂ J₀) :
-    sheafPushforwardContinuousComp' (e ≪≫ eqToIso p) A J₂ J₁ J₀ =
-      sheafPushforwardContinuousComp' e A J₂ J₁ J₀ ≪≫ eqToIso q := by
+    Functor.sheafPushforwardContinuousComp' (e ≪≫ eqToIso p) A J₂ J₁ J₀ =
+      Functor.sheafPushforwardContinuousComp' e A J₂ J₁ J₀ ≪≫ eqToIso q := by
   subst p
   simp
 
@@ -162,23 +164,23 @@ theorem sheafPushforwardContinuousComp'_assoc_of_pentagon {u : C₁ ⥤ C₀} {v
     (J₂ : GrothendieckTopology C₂) (J₃ : GrothendieckTopology C₃)
     [u.IsContinuous J₁ J₀] [v.IsContinuous J₂ J₁] [w.IsContinuous J₃ J₂]
     [uv.IsContinuous J₂ J₀] [vw.IsContinuous J₃ J₁] [uvw.IsContinuous J₃ J₀]
-    (hpent : isoWhiskerRight e₂ u ≪≫ e₃ =
-      associator w v u ≪≫ isoWhiskerLeft w e₁ ≪≫ e₄) :
-    isoWhiskerRight (sheafPushforwardContinuousComp' e₁ A J₂ J₁ J₀)
+    (hpent : Functor.isoWhiskerRight e₂ u ≪≫ e₃ =
+      Functor.associator w v u ≪≫ Functor.isoWhiskerLeft w e₁ ≪≫ e₄) :
+    Functor.isoWhiskerRight (Functor.sheafPushforwardContinuousComp' e₁ A J₂ J₁ J₀)
           (w.sheafPushforwardContinuous A J₃ J₂) ≪≫
-        sheafPushforwardContinuousComp' e₄ A J₃ J₂ J₀ =
-      associator _ _ _ ≪≫
-        isoWhiskerLeft (u.sheafPushforwardContinuous A J₁ J₀)
-          (sheafPushforwardContinuousComp' e₂ A J₃ J₂ J₁) ≪≫
-        sheafPushforwardContinuousComp' e₃ A J₃ J₁ J₀ := by
+        Functor.sheafPushforwardContinuousComp' e₄ A J₃ J₂ J₀ =
+      Functor.associator _ _ _ ≪≫
+        Functor.isoWhiskerLeft (u.sheafPushforwardContinuous A J₁ J₀)
+          (Functor.sheafPushforwardContinuousComp' e₂ A J₃ J₂ J₁) ≪≫
+        Functor.sheafPushforwardContinuousComp' e₃ A J₃ J₁ J₀ := by
   refine Iso.ext (NatTrans.ext (funext fun M => ?_))
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
   have hinv : e₃.inv.app (Opposite.unop U) ≫ u.map (e₂.inv.app (Opposite.unop U)) =
       e₄.inv.app (Opposite.unop U) ≫ e₁.inv.app (w.obj (Opposite.unop U)) := by
     simpa using NatTrans.congr_app (congrArg Iso.inv hpent) (Opposite.unop U)
   dsimp
-  simp only [Category.id_comp, sheafPushforwardContinuousComp'_hom_app_hom_app,
-    sheafPushforwardContinuous_map_hom_app, sheafPushforwardContinuous_obj_obj_map,
+  simp only [Category.id_comp, Functor.sheafPushforwardContinuousComp'_hom_app_hom_app,
+    Functor.sheafPushforwardContinuous_map_hom_app, Functor.sheafPushforwardContinuous_obj_obj_map,
     Quiver.Hom.unop_op]
   change M.obj.map (e₁.inv.app (w.obj (Opposite.unop U))).op ≫
         M.obj.map (e₄.inv.app (Opposite.unop U)).op =
@@ -301,8 +303,9 @@ theorem transport_comp_pushforward_comp_assoc (φ : MorphismOfTopoi E F)
 end MorphismOfTopoi
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Equal morphisms of algebraic spaces have equal base-change functors, and the resulting
 identification of base-changed objects respects the cartesian projections to the original object:
@@ -398,13 +401,13 @@ theorem spacesBaseChange_pushforward_comp_assoc' {W X Y Z : AlgebraicSpaces B S 
           (fun k => (spacesBaseChange B S hS k).functor) (Category.assoc f g h)))
         (Type (u + 1)) (SpacesEtale.topology B S hS W) (SpacesEtale.topology B S hS Z)
         (SpacesEtale.topology B S hS X) :=
-    (Functor.sheafPushforwardContinuousComp'_trans_eqToIso
+    (CategoryTheory.Functor.sheafPushforwardContinuousComp'_trans_eqToIso
       (spacesBaseChange_comp B S hS (f ≫ g) h)
       (congrArg (fun k => (spacesBaseChange B S hS k).functor) (Category.assoc f g h))
       (Type (u + 1)) (SpacesEtale.topology B S hS W) (SpacesEtale.topology B S hS Z)
       (SpacesEtale.topology B S hS X) _).symm
   rw [habs]
-  exact Functor.sheafPushforwardContinuousComp'_assoc_of_pentagon
+  exact CategoryTheory.Functor.sheafPushforwardContinuousComp'_assoc_of_pentagon
     (spacesBaseChange_comp B S hS f g) (spacesBaseChange_comp B S hS g h)
     (spacesBaseChange_comp B S hS f (g ≫ h))
     (spacesBaseChange_comp B S hS (f ≫ g) h ≪≫ eqToIso (congrArg
@@ -451,7 +454,7 @@ theorem smallToposMorphism_comp_assoc {W X Y Z : AlgebraicSpaces B S hS} (f : X 
     exact congrArg (fun t => Functor.isoWhiskerLeft (smallEtaleToposEquiv B S hS X).inverse
         (Functor.isoWhiskerRight (spacesBaseChange_pushforward_comp B S hS (f ≫ g) h)
           (smallEtaleToposEquiv B S hS W).functor) ≪≫ t)
-      (Functor.isoWhiskerLeft_isoWhiskerRight_eqToIso _ _ _ _)
+      (CategoryTheory.Functor.isoWhiskerLeft_isoWhiskerRight_eqToIso _ _ _ _)
   have habs : MorphismOfTopoi.transport_comp_pushforward
         (spacesBaseChange_isMorphismOfSites B S hS (f ≫ g)).morphismOfTopoi
         (spacesBaseChange_isMorphismOfSites B S hS h).morphismOfTopoi
@@ -495,3 +498,4 @@ theorem smallToposMorphism_comp_assoc {W X Y Z : AlgebraicSpaces B S hS} (f : X 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

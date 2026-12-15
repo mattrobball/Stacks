@@ -79,7 +79,7 @@ theorem bijOn_polyPoint :
   · rw [Set.mem_ofPred_eq, polyPoint_of_irreducible k hp.2]
     exact coheight_irreduciblePoint (CommRingCat.of (Polynomial k)) (Polynomial.not_isField k) hp.2
   · rw [polyPoint_of_irreducible k hp.2, polyPoint_of_irreducible k hq.2] at hpq
-    have hspan : (Ideal.span {p} : Ideal (Polynomial k)) = Ideal.span {q} :=
+    have hspan : (Ideal.span {p} : _root_.Ideal (Polynomial k)) = Ideal.span {q} :=
       congrArg PrimeSpectrum.asIdeal hpq
     exact Polynomial.eq_of_monic_of_associated hp.1 hq.1
       (Ideal.span_singleton_eq_span_singleton.1 hspan)

@@ -151,8 +151,8 @@ constraint.
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
-attribute [local instance] AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_functor
-attribute [local instance] AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_inverse
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_functor
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_inverse
 
 @[expose] public noncomputable section
 
@@ -170,7 +170,7 @@ A representative cochain complex is chosen; there both actions are the degreewis
 `CategoryTheory.Functor.mapDerivedCategoryFactors`, and the cancellation is the unit of Mathlib's
 `CategoryTheory.Equivalence.mapHomologicalComplex`, the equivalence of categories of complexes
 that `e` induces. -/
-def mapDerivedCategoryInverseFunctorObjIso {A : Type*} [Category* A] {B : Type*} [Category* B]
+def _root_.Stacks.CategoryTheory.Equivalence.mapDerivedCategoryInverseFunctorObjIso {A : Type*} [Category* A] {B : Type*} [Category* B]
     [Abelian A] [Abelian B] [HasDerivedCategory.{dX} A] [HasDerivedCategory.{dY} B]
     (e : A ≌ B) [e.functor.Additive] [e.inverse.Additive] (K : DerivedCategory A) :
     e.inverse.mapDerivedCategory.obj (e.functor.mapDerivedCategory.obj K) ≅ K :=
@@ -189,7 +189,7 @@ namespace Stacks.SheafOfModules.InternalHom
 
 attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
 
-variable {X Y : RingedSite.{u, v, w}} (eqv : Y.C ≌ X.C)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, v, w}} (eqv : Y.C ≌ X.C)
   [eqv.functor.IsContinuous Y.J X.J] [eqv.inverse.IsContinuous X.J Y.J]
   (φ : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⟶
     (eqv.functor.sheafPushforwardContinuous RingCat.{w} Y.J X.J).obj
@@ -280,7 +280,7 @@ end Stacks.SheafOfModules.InternalHom
 
 namespace AlgebraicGeometry.RingedSite
 
-variable {X Y : RingedSite.{u, v, w}} (eqv : Y.C ≌ X.C)
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} (eqv : Y.C ≌ X.C)
   [eqv.functor.IsContinuous Y.J X.J] [eqv.inverse.IsContinuous X.J Y.J]
   (φ : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⟶
     (eqv.functor.sheafPushforwardContinuous RingCat.{w} Y.J X.J).obj
@@ -298,7 +298,7 @@ variable {X Y : RingedSite.{u, v, w}} (eqv : Y.C ≌ X.C)
 /-- The inverse of the equivalence of categories of sheaves of modules induced by an equivalence
 of ringed sites is additive: it is a pushforward, and a pushforward acts on a morphism by acting
 on its underlying map of presheaves. -/
-instance pushforwardPushforwardEquivalence_inverse_additive :
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.pushforwardPushforwardEquivalence_inverse_additive :
     (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
         SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).inverse.Additive where
@@ -307,7 +307,7 @@ instance pushforwardPushforwardEquivalence_inverse_additive :
 /-- The equivalence of categories of sheaves of modules induced by an equivalence of ringed
 sites is additive, for the same reason as
 `pushforwardPushforwardEquivalence_inverse_additive`. -/
-instance pushforwardPushforwardEquivalence_functor_additive :
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.pushforwardPushforwardEquivalence_functor_additive :
     (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
         SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).functor.Additive where
@@ -315,7 +315,7 @@ instance pushforwardPushforwardEquivalence_functor_additive :
 
 /-- The inverse of the equivalence of slice module categories is additive, for the same reason as
 `pushforwardPushforwardEquivalence_inverse_additive`. -/
-instance siteEquivModulesOver_inverse_additive (W : Y.C) :
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesOver_inverse_additive (W : Y.C) :
     (Stacks.SheafOfModules.InternalHom.siteEquivModulesOver.{u, v, w, w}
       eqv φ ψ H₁ H₂ W).inverse.Additive where
   map_add := by intros; rfl
@@ -328,7 +328,7 @@ This holds on the nose, and that is the point of the presentation chosen in
 `Stacks.SheafOfModules.InternalHom.siteEquivPsiOver`: both sides are the pushforward of sheaves
 of modules along the functor `D/e(W) ⥤ C` sending an object over `e(W)` to its image under
 `e^{-1}`, with structure map `ψ` read at the underlying object. -/
-def siteEquivModulesOverInverseSquare (W : Y.C) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesOverInverseSquare (W : Y.C) :
     SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) W ⋙
         (Stacks.SheafOfModules.InternalHom.siteEquivModulesOver.{u, v, w, w}
           eqv φ ψ H₁ H₂ W).inverse ≅
@@ -360,7 +360,7 @@ This is `isPseudoCoherentFrom_mapDerivedCategory_of_hypotheses`; the module docu
 where each of its five inputs comes from.  The covering of the final object of `C` by the images
 `e(W)` is a hypothesis rather than a consequence of `e` being an equivalence, because at the use
 site it is already available. -/
-theorem isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse
     (hTop : X.J.CoversTop eqv.functor.obj)
     (E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) (m : ℤ)
     (hE : Y.IsPseudoCoherentFrom E m) :
@@ -369,7 +369,7 @@ theorem isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse
           SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
             SheafOfModules.{w}
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).inverse.mapDerivedCategory.obj E) m :=
-  isPseudoCoherentFrom_mapDerivedCategory_of_hypotheses eqv.functor
+  Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_mapDerivedCategory_of_hypotheses eqv.functor
     (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
         SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).inverse
@@ -380,7 +380,7 @@ theorem isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse
     inferInstance hTop
     (fun W => Stacks.SheafOfModules.InternalHom.siteEquivModulesOverInverseUnitIso
       eqv φ ψ H₁ H₂ W)
-    (fun W => siteEquivModulesOverInverseSquare eqv φ ψ H₁ H₂ W) E m hE
+    (fun W => Stacks.AlgebraicGeometry.RingedSite.siteEquivModulesOverInverseSquare eqv φ ψ H₁ H₂ W) E m hE
 
 /-- **Pseudo-coherence transports along an equivalence of ringed sites, in the form a consumer
 uses.**  An object `F` of `D(O_C)` is `m`-pseudo-coherent as soon as its image under the induced
@@ -393,7 +393,7 @@ invariant under isomorphism in the derived category
 (`isPseudoCoherentFrom_of_iso`).  It is the form that applies to an object one already has on
 `(C, O_C)` — the restriction of a global object to a slice, say — rather than to one produced by
 the transport. -/
-theorem isPseudoCoherentFrom_of_pushforwardPushforwardEquivalence_functor
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_pushforwardPushforwardEquivalence_functor
     (hTop : X.J.CoversTop eqv.functor.obj)
     (F : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (m : ℤ)
     (hF : Y.IsPseudoCoherentFrom
@@ -402,12 +402,12 @@ theorem isPseudoCoherentFrom_of_pushforwardPushforwardEquivalence_functor
             SheafOfModules.{w}
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).functor.mapDerivedCategory.obj F) m) :
     X.IsPseudoCoherentFrom F m :=
-  isPseudoCoherentFrom_of_iso X m
-    (isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse eqv φ ψ H₁ H₂ hTop _ m hF)
-    ((SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+  Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_iso X m
+    (Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse eqv φ ψ H₁ H₂ hTop _ m hF)
+    ((Stacks.CategoryTheory.Equivalence.mapDerivedCategoryInverseFunctorObjIso (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
         SheafOfModules.{w}
-          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).mapDerivedCategoryInverseFunctorObjIso
+          (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
       F).symm
 
 end Transfer
@@ -423,75 +423,75 @@ Mathlib's `(V.overPullbackSheafEquivOver.app X.ringCatSheaf).inv`, which is an i
 `TopologicalSpace.Opens.overPullbackSheafEquivOver` is `Iso.refl`; that it typechecks as an
 identity at all is `AlgebraicGeometry.Scheme.zariskiOver_pushforward_ringSheaf`, by which its two
 sides are equal sheaves of rings. -/
-def zariskiOverPhi : (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O) ⟶
+def _root_.Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi : (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O) ⟶
     ((Opens.overEquivalence V).symm.functor.sheafPushforwardContinuous RingCat.{u}
-      V.toScheme.zariskiRingedSite.J (X.zariskiRingedSite.over V).J).obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over V).O) :=
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).J ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).J).obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).O) :=
   𝟙 _
 
 /-- `AlgebraicGeometry.Scheme.zariskiOverPhi` is Mathlib's structure map. -/
-theorem zariskiOverPhi_eq :
-    zariskiOverPhi X V =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi_eq :
+    Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi X V =
       (Iso.app (V.overPullbackSheafEquivOver (A := RingCat.{u})) X.ringCatSheaf).inv := rfl
 
 /-- The inverse structure map of the identification of the open slice, Mathlib's
 `(V.sheafRestrictSheafEquivOver.app X.ringCatSheaf).inv`.  Unlike `zariskiOverPhi` it is not an
 identity: it restricts along the counit of the equivalence of sites, which is the comparison of
 an open of the subspace `V` with the preimage of its image in `X`. -/
-def zariskiOverPsi : (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over V).O) ⟶
+def _root_.Stacks.AlgebraicGeometry.Scheme.zariskiOverPsi : (Stacks.SheafOfModules.Tensor.ringSheaf ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).O) ⟶
     ((Opens.overEquivalence V).symm.inverse.sheafPushforwardContinuous RingCat.{u}
-      (X.zariskiRingedSite.over V).J V.toScheme.zariskiRingedSite.J).obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O) :=
+      ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).J (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).J).obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O) :=
   (Iso.app (V.sheafRestrictSheafEquivOver (A := RingCat.{u})) X.ringCatSheaf).inv
 
 /-- **The first compatibility of the two structure maps at the open slice.**  With `φ` the
 identity it says that the inverse structure map *is* restriction along the counit, and it holds
 definitionally. -/
-theorem zariskiOverPhi_counit :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi_counit :
     Functor.whiskerRight (NatTrans.op (Opens.overEquivalence V).symm.counit)
-        (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over V).O).obj =
-      (zariskiOverPsi X V).hom ≫
-        (Opens.overEquivalence V).symm.inverse.op.whiskerLeft (zariskiOverPhi X V).hom := rfl
+        (Stacks.SheafOfModules.Tensor.ringSheaf ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).O).obj =
+      (Stacks.AlgebraicGeometry.Scheme.zariskiOverPsi X V).hom ≫
+        (Opens.overEquivalence V).symm.inverse.op.whiskerLeft (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi X V).hom := rfl
 
 /-- The structure map of the identification of the open slice is invertible, being the
 identity. -/
-theorem isIso_zariskiOverPhi : IsIso (zariskiOverPhi X V) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isIso_zariskiOverPhi : IsIso (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi X V) :=
   inferInstanceAs
-    (IsIso (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O)))
+    (IsIso (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O)))
 
-attribute [local instance] AlgebraicGeometry.Scheme.isIso_zariskiOverPhi
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.isIso_zariskiOverPhi
 
 /-- **Mathlib's inverse structure map at the open slice is the one `φ` determines.**  This is
 `Stacks.SheafOfModules.InternalHom.psiOfIso_eq` at the open slice; it is what supplies the second
 compatibility below, and it is the reconciliation of the two spellings of the inverse structure
 map that the identification can be built from. -/
-theorem zariskiOverPsi_eq_psiOfIso :
-    @Stacks.SheafOfModules.InternalHom.psiOfIso.{u, u, u} (X.zariskiRingedSite.over V)
-        V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
-        (zariskiOver_isContinuous_symm_functor X V)
-        (zariskiOver_isContinuous_symm_inverse X V) (zariskiOverPhi X V)
-        (isIso_zariskiOverPhi X V) =
-      zariskiOverPsi X V :=
-  @Stacks.SheafOfModules.InternalHom.psiOfIso_eq.{u, u, u} (X.zariskiRingedSite.over V)
-    V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
-    (zariskiOver_isContinuous_symm_functor X V)
-    (zariskiOver_isContinuous_symm_inverse X V) (zariskiOverPhi X V)
-    (isIso_zariskiOverPhi X V) (zariskiOverPsi X V) (zariskiOverPhi_counit X V)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.zariskiOverPsi_eq_psiOfIso :
+    @Stacks.SheafOfModules.InternalHom.psiOfIso.{u, u, u} ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V)
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme) (Opens.overEquivalence V).symm
+        (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_functor X V)
+        (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_inverse X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi X V)
+        (Stacks.AlgebraicGeometry.Scheme.isIso_zariskiOverPhi X V) =
+      Stacks.AlgebraicGeometry.Scheme.zariskiOverPsi X V :=
+  @Stacks.SheafOfModules.InternalHom.psiOfIso_eq.{u, u, u} ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme) (Opens.overEquivalence V).symm
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_functor X V)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_inverse X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi X V)
+    (Stacks.AlgebraicGeometry.Scheme.isIso_zariskiOverPhi X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPsi X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi_counit X V)
 
 /-- **The second compatibility of the two structure maps at the open slice.**  It is
 `Stacks.SheafOfModules.InternalHom.unit_of_counit`: `φ` is invertible and the first compatibility
 holds, which already determines `ψ` and the compatibility it satisfies. -/
-theorem zariskiOverPhi_unit :
-    (zariskiOverPhi X V).hom ≫
-        (Opens.overEquivalence V).symm.functor.op.whiskerLeft (zariskiOverPsi X V).hom ≫
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi_unit :
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi X V).hom ≫
+        (Opens.overEquivalence V).symm.functor.op.whiskerLeft (Stacks.AlgebraicGeometry.Scheme.zariskiOverPsi X V).hom ≫
         Functor.whiskerRight (NatTrans.op (Opens.overEquivalence V).symm.unit)
-          (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O).obj =
-      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O).obj :=
-  @Stacks.SheafOfModules.InternalHom.unit_of_counit.{u, u, u} (X.zariskiRingedSite.over V)
-    V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
-    (zariskiOver_isContinuous_symm_functor X V)
-    (zariskiOver_isContinuous_symm_inverse X V) (zariskiOverPhi X V)
-    (isIso_zariskiOverPhi X V) (zariskiOverPsi X V) (zariskiOverPhi_counit X V)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O).obj =
+      𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O).obj :=
+  @Stacks.SheafOfModules.InternalHom.unit_of_counit.{u, u, u} ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme) (Opens.overEquivalence V).symm
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_functor X V)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_inverse X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi X V)
+    (Stacks.AlgebraicGeometry.Scheme.isIso_zariskiOverPhi X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPsi X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi_counit X V)
 
 /-- **The identification of the module categories at the open slice is Mathlib's.**  The
 equivalence that the two structure maps above induce between sheaves of modules on the localized
@@ -502,33 +502,33 @@ Only the two structure maps carry data — the two compatibilities are propositi
 agree with Mathlib's: `AlgebraicGeometry.Scheme.zariskiOverPhi_eq` for the first and the
 definition of `AlgebraicGeometry.Scheme.zariskiOverPsi` for the second.  So no second encoding of
 this equivalence is introduced, and the transport below is a statement about Mathlib's. -/
-theorem zariskiOver_modulesEquiv :
-    @AlgebraicGeometry.RingedSite.modulesEquiv.{u} (X.zariskiRingedSite.over V)
-        V.toScheme.zariskiRingedSite (Opens.overEquivalence V).symm
-        (zariskiOver_isContinuous_symm_functor X V)
-        (zariskiOver_isContinuous_symm_inverse X V)
-        (zariskiOverPhi X V) (zariskiOverPsi X V)
-        (zariskiOverPhi_counit X V) (zariskiOverPhi_unit X V) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.zariskiOver_modulesEquiv :
+    @Stacks.AlgebraicGeometry.RingedSite.modulesEquiv.{u} ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V)
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme) (Opens.overEquivalence V).symm
+        (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_functor X V)
+        (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_inverse X V)
+        (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPsi X V)
+        (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi_counit X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi_unit X V) =
       Scheme.Modules.overEquiv V := rfl
 
 variable
   [HasDerivedCategory.{dY}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O))]
   [HasDerivedCategory.{dX}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over V).O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).O))]
 
 /-- The inverse of Mathlib's identification of the two module categories is additive: it is a
 pushforward of sheaves of modules, which acts on a morphism by acting on its underlying map of
 presheaves.  This is
 `AlgebraicGeometry.RingedSite.pushforwardPushforwardEquivalence_inverse_additive` at the open
 slice, read through `AlgebraicGeometry.Scheme.zariskiOver_modulesEquiv`. -/
-instance additive_modulesOverEquiv_inverse :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.additive_modulesOverEquiv_inverse :
     (Scheme.Modules.overEquiv V).inverse.Additive where
   map_add := by intros; rfl
 
 /-- Mathlib's identification of the two module categories is additive, for the same reason as
 `AlgebraicGeometry.Scheme.additive_modulesOverEquiv_inverse`. -/
-instance additive_modulesOverEquiv_functor :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.additive_modulesOverEquiv_functor :
     (Scheme.Modules.overEquiv V).functor.Additive where
   map_add := by intros; rfl
 
@@ -537,19 +537,19 @@ instance additive_modulesOverEquiv_functor :
 `AlgebraicGeometry.Scheme.zariskiRingedSite_ringSheaf`; it is a definition and not an
 abbreviation, so a derived-category model for one is not found by instance search at the
 other. -/
-local instance hasDerivedCategory_toScheme_modules :
+local instance _root_.Stacks.AlgebraicGeometry.Scheme.hasDerivedCategory_toScheme_modules :
     HasDerivedCategory.{dY} V.toScheme.Modules :=
   inferInstanceAs (HasDerivedCategory.{dY}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O)))
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O)))
 
 /-- The sheaf of rings of the localized ringed site is `X.ringCatSheaf.over V`, by
 `AlgebraicGeometry.Scheme.zariskiRingedSite_over_ringSheaf`; that is the spelling Mathlib's
 identification of the two module categories is stated at, and `RingedSite.ringSheaf` does not
 reduce to it at instance transparency. -/
-local instance hasDerivedCategory_ringCatSheaf_over :
+local instance _root_.Stacks.AlgebraicGeometry.Scheme.hasDerivedCategory_ringCatSheaf_over :
     HasDerivedCategory.{dX} (SheafOfModules.{u} (X.ringCatSheaf.over V)) :=
   inferInstanceAs (HasDerivedCategory.{dX}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over V).O)))
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).O)))
 
 /-- **Pseudo-coherence travels from the open subscheme to the open slice.**  If `E` is an
 `m`-pseudo-coherent object of the derived category of `𝒪_V`-modules, then its image under the
@@ -567,25 +567,25 @@ It is `AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_pushforwardPushforwardE
 at the identification of ringed sites of
 `AlgebraicGeometry.Scheme.zariskiOverRingedSiteHom`, whose covering hypothesis is
 `AlgebraicGeometry.Scheme.zariskiOver_coversTop`. -/
-theorem isPseudoCoherentFrom_zariskiOver_of_toScheme
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isPseudoCoherentFrom_zariskiOver_of_toScheme
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O)))
     (m : ℤ)
-    (hE : V.toScheme.zariskiRingedSite.IsPseudoCoherentFrom E m) :
-    (X.zariskiRingedSite.over V).IsPseudoCoherentFrom
+    (hE : (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).IsPseudoCoherentFrom E m) :
+    ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).IsPseudoCoherentFrom
       ((Scheme.Modules.overEquiv V).inverse.mapDerivedCategory.obj E) m :=
-  @AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse.{u,
-      u, u, dX, dY} (X.zariskiRingedSite.over V) V.toScheme.zariskiRingedSite
+  @Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_pushforwardPushforwardEquivalence_inverse.{u,
+      u, u, dX, dY} ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V) (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme)
     (Opens.overEquivalence V).symm
-    (zariskiOver_isContinuous_symm_functor X V)
-    (zariskiOver_isContinuous_symm_inverse X V)
-    (zariskiOverPhi X V) (zariskiOverPsi X V)
-    (zariskiOverPhi_counit X V) (zariskiOverPhi_unit X V)
-    (isIso_zariskiOverPhi X V)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_functor X V)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_inverse X V)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPsi X V)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi_counit X V) (Stacks.AlgebraicGeometry.Scheme.zariskiOverPhi_unit X V)
+    (Stacks.AlgebraicGeometry.Scheme.isIso_zariskiOverPhi X V)
     inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance
-    (zariskiOver_coversTop X V) E m hE
+    (Stacks.AlgebraicGeometry.Scheme.zariskiOver_coversTop X V) E m hE
 
 /-- **Pseudo-coherence at the open slice is pseudo-coherence on the open subscheme**, in the form
 the locality reduction consumes.  An object `F` of the derived category of the localized ringed
@@ -601,17 +601,17 @@ complex of `𝒪_V`-modules on the scheme `V`, which is what the affine-chart st
 No transported object appears in either the hypothesis or the conclusion: the two actions on
 derived categories have been cancelled
 (`CategoryTheory.Equivalence.mapDerivedCategoryInverseFunctorObjIso`). -/
-theorem isPseudoCoherentFrom_zariskiOver_of_modulesOverEquiv
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isPseudoCoherentFrom_zariskiOver_of_modulesOverEquiv
     (F : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over V).O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).O)))
     (m : ℤ)
-    (hF : V.toScheme.zariskiRingedSite.IsPseudoCoherentFrom
+    (hF : (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).IsPseudoCoherentFrom
       ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj F) m) :
-    (X.zariskiRingedSite.over V).IsPseudoCoherentFrom F m :=
-  RingedSite.isPseudoCoherentFrom_of_iso.{u, u, u, dX} _ m
-    (isPseudoCoherentFrom_zariskiOver_of_toScheme X V _ m hF)
-    (@Equivalence.mapDerivedCategoryInverseFunctorObjIso.{dX, dY} _ _ _ _ _ _
-      (hasDerivedCategory_ringCatSheaf_over.{u, dX} X V) _
+    ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).over V).IsPseudoCoherentFrom F m :=
+  Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_iso.{u, u, u, dX} _ m
+    (Stacks.AlgebraicGeometry.Scheme.isPseudoCoherentFrom_zariskiOver_of_toScheme X V _ m hF)
+    (@Stacks.CategoryTheory.Equivalence.mapDerivedCategoryInverseFunctorObjIso.{dX, dY} _ _ _ _ _ _
+      (Stacks.AlgebraicGeometry.Scheme.hasDerivedCategory_ringCatSheaf_over.{u, dX} X V) _
       (Scheme.Modules.overEquiv V) _ _ F).symm
 
 end AlgebraicGeometry.Scheme

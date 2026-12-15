@@ -51,11 +51,13 @@ the 2-category `CategoryTheory.CatFiberedInGroupoids`, pass `f.hom`.
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ v₂ w₁ w₂
 
@@ -64,12 +66,12 @@ universe u v w v₁ v₂ w₁ w₂
 category of elements of the sheaf of points of an algebraic space over `S`. -/
 @[stacks 04SV]
 abbrev IsRepresentableByAlgebraicSpace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) : Prop :=
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) : Prop :=
   ∃ F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u,
     IsAlgebraicSpace B S hS F ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+        𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- **Stacks 02ZW.** A 1-morphism of categories over the big fppf site of `S` is *representable
 by algebraic spaces* if, for every scheme `U` over `S` and every scheme-valued point
@@ -78,7 +80,7 @@ by algebraic spaces* if, for every scheme `U` over `S` and every scheme-valued p
 category of elements of the sheaf of points of an algebraic space over `U`. -/
 @[stacks 02ZW]
 abbrev IsRepresentableByAlgebraicSpaces
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 : BasedCategory.{v₁, w₁} (BigFppfOver B S hS)}
     {𝒴 : BasedCategory.{v₂, w₂} (BigFppfOver B S hS)}
     (f : 𝒳 ⥤ᵇ 𝒴) : Prop :=
@@ -89,8 +91,8 @@ abbrev IsRepresentableByAlgebraicSpaces
       ∃ F : 𝒰ᵒᵖ ⥤ Type u,
         IsAlgebraicSpace B U.left.obj U.left.property F ∧
           Nonempty (StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst p𝒰 𝒳.p 𝒴.p y f.toFunctor)
-            (presheafOfCategories (F ⋙ typeToCat)).p)
+            (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.p 𝒴.p y f.toFunctor)
+            (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- Taking the iterated slice commutes with the slice of a morphism: the composite
 `Over U ⥤ Over V` through `Over S` agrees with the one through `Over U.left`. -/
@@ -128,3 +130,4 @@ public theorem eq_of_isHomLift_id {R T : 𝒞} (f : R ⟶ T) {a b : 𝒞} (φ ψ
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

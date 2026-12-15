@@ -57,15 +57,17 @@ definitionally-equal-but-not-syntactically-equal spellings of the module categor
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent) (V : SmallEtale B S hS X.obj)
 
@@ -75,7 +77,7 @@ sheaf of `𝒪_X`-algebras.**
 `AlgebraicGeometry.Space.chartSchemeAlgebra` makes `A|_{chartScheme V}` a quasi-coherent sheaf
 of algebras on the Zariski site of the scheme `chartScheme V`, which is what the scheme-level
 relative spectrum of Stacks 01LP takes. -/
-def chartRelativeSpec : Scheme.{u} :=
+def chartRelativeSpec : AlgebraicGeometry.Scheme.{u} :=
   haveI := isQuasicoherent_chartSchemeAlgebra B S hS X A hA V
   Stacks.AffineAlgebraEquivalence.relativeSpec (chartSchemeAlgebra B S hS X A V)
 
@@ -88,7 +90,7 @@ def chartRelativeSpecToChart : chartRelativeSpec B S hS X A hA V ⟶ chartScheme
 /-- **Stacks 01LX (1) for the relative spectrum over a chart:** the preimage of an affine open of
 the chart's scheme is affine. -/
 theorem isAffineOpen_preimage_chartRelativeSpecToChart (O : (chartScheme V).affineOpens) :
-    IsAffineOpen (chartRelativeSpecToChart B S hS X A hA V ⁻¹ᵁ (O : (chartScheme V).Opens)) :=
+    AlgebraicGeometry.IsAffineOpen (chartRelativeSpecToChart B S hS X A hA V ⁻¹ᵁ (O : (chartScheme V).Opens)) :=
   have := isQuasicoherent_chartSchemeAlgebra B S hS X A hA V
   Stacks.AffineAlgebraEquivalence.isAffineOpen_preimage_relativeSpecToBase
     (chartSchemeAlgebra B S hS X A V) O
@@ -102,7 +104,7 @@ instance isAffineHom_chartRelativeSpecToChart :
 
 /-- The relative spectrum over a chart, as an object of the category of schemes affine over the
 chart's scheme. -/
-def chartRelativeSpecAffineOver : _root_.AlgebraicGeometry.AffineOver (chartScheme V) :=
+def chartRelativeSpecAffineOver : AlgebraicGeometry.AffineOver (chartScheme V) :=
   ⟨Over.mk (chartRelativeSpecToChart B S hS X A hA V),
     isAffineHom_chartRelativeSpecToChart B S hS X A hA V⟩
 
@@ -117,3 +119,4 @@ theorem chartRelativeSpecAffineOver_obj_hom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

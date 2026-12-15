@@ -112,7 +112,7 @@ the image identification in `E`.** This is
 `CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_eqToHom_sheafPushforward` at an
 arbitrary coefficient category, where there are no elements and so the statement is an equation of
 morphisms. -/
-theorem map_eqToHom_sheafPushforward' (F : Sheaf J A) {Z Z' : C} (e : Z = Z') :
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_eqToHom_sheafPushforward' (F : Sheaf J A) {Z Z' : C} (e : Z = Z') :
     ((Λ.sheafPushforwardContinuous A K.toGrothendieck J).obj F).obj.map
         (eqToHom (congrArg op e)) =
       F.obj.map (eqToHom (congrArg op (congrArg Λ.obj e))) := by
@@ -137,7 +137,7 @@ half of [Stacks, Tag 0EYN] saying `𝓕 = colim_i f_i^{-1}f_{i, *}𝓕` is avail
 abelian groups. See the module docstring on why no transport of the set-valued statement would
 do, and on why `hhom_inj` and the description of the coverings of `C` are absent here while the
 set-valued statement carries them. -/
-theorem descent_along_restriction' (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.descent_along_restriction' (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
     (hobj : ∀ X : C, ∃ (i : D.I) (Y : D.C i), (u i).obj Y = X)
@@ -167,20 +167,20 @@ theorem descent_along_restriction' (D : InverseSystemOfFiniteSites.{v₁, u₁, 
             ((Λ.sheafPushforwardContinuous A K.toGrothendieck J).obj H).obj.map
               (eqToHom (congrArg op (Functor.congr_obj (hu a) V))) := by
     intro i j a V
-    rw [map_eqToHom_sheafPushforward' K J Λ A F (Functor.congr_obj (hu a) V).symm,
-      map_eqToHom_sheafPushforward' K J Λ A H (Functor.congr_obj (hu a) V)]
+    rw [Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_eqToHom_sheafPushforward' K J Λ A F (Functor.congr_obj (hu a) V).symm,
+      Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_eqToHom_sheafPushforward' K J Λ A H (Functor.congr_obj (hu a) V)]
     exact hg a V
   let P := ((Λ.sheafPushforwardContinuous A K.toGrothendieck J).obj F).obj
   let Q := ((Λ.sheafPushforwardContinuous A K.toGrothendieck J).obj H).obj
-  exact (Λ.sheafPushforwardContinuous A K.toGrothendieck J).existsUnique_of_fullyFaithful
+  exact (Stacks.CategoryTheory.Functor.existsUnique_of_fullyFaithful (Λ.sheafPushforwardContinuous A K.toGrothendieck J)
     _ (fun k => ∀ (i : D.I) (V : D.C i),
       (g i).app (op V) = k.hom.app (op ((u i).obj V))) (fun _ => Iff.rfl)
-    ⟨⟨Stacks.WeakSites.ColimitPresheafDescent.General.natTrans
+    ⟨⟨Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans
       (P := P) (Q := Q) D u hu g hg' hobj hhom⟩,
-    fun i V => (Stacks.WeakSites.ColimitPresheafDescent.General.natTrans_app_obj
+    fun i V => (Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.natTrans_app_obj
       (P := P) (Q := Q) D u hu g hg' hobj hhom i V).symm,
-    fun y hy => Sheaf.hom_ext (Stacks.WeakSites.ColimitPresheafDescent.General.eq_natTrans
-      (P := P) (Q := Q) D u hu g hg' hobj hhom y.hom hy)⟩
+    fun y hy => Sheaf.hom_ext (Stacks.CategoryTheory.Sites.InverseSystem.Stacks.WeakSites.ColimitPresheafDescent.General.eq_natTrans
+      (P := P) (Q := Q) D u hu g hg' hobj hhom y.hom hy)⟩)
 
 /-- **`F = colim_i f_i^{-1}f_{i, *}F` read through a family of functors from the levels to the
 ambient site, at arbitrary coefficients, as a predicate.** The conclusion of
@@ -212,7 +212,7 @@ Unlike `RestrictionIsColimit` this carries no `ψ`: there the transition maps ar
 and then pinned by `hψ` to be the canonical reindexing, so they are determined, and the
 coefficient-free statement simply writes the reindexing into the compatibility hypothesis. Nothing
 is quantified away. -/
-def RestrictionIsColimit' (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (v : ∀ i, D.C i ⥤ E)
+def _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit' (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}) (v : ∀ i, D.C i ⥤ E)
     (hv : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ v i ≅ v j) (F : Sheaf J A) : Prop :=
   ∀ (H : Sheaf J A) (g : ∀ i, (v i).op ⋙ F.obj ⟶ (v i).op ⋙ H.obj),
     (∀ {i j : D.I} (a : j ⟶ i) (V : D.C i),
@@ -232,18 +232,18 @@ variables.
 
 Only `hobj` and `hhom` of the bundle are consumed; the bundle is taken whole so that a geometric
 instantiation can reuse the existing one rather than re-derive two of its four fields. -/
-theorem restrictionIsColimit'_of_inputs (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionIsColimit'_of_inputs (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
-    (hin : ColimitSiteInputs K D u hu)
+    (hin : Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.ColimitSiteInputs K D u hu)
     [(Λ.sheafPushforwardContinuous A K.toGrothendieck J).Full]
     [(Λ.sheafPushforwardContinuous A K.toGrothendieck J).Faithful]
     (F : Sheaf J A) :
-    RestrictionIsColimit' J A D (fun i => u i ⋙ Λ) (compTransitionIso Λ D u hu) F := by
+    Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit' J A D (fun i => u i ⋙ Λ) (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.compTransitionIso Λ D u hu) F := by
   intro H g hg
-  refine descent_along_restriction' K J Λ A D u hu hin.hobj hin.hhom F H g ?_
+  refine Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.descent_along_restriction' K J Λ A D u hu hin.hobj hin.hhom F H g ?_
   intro i j a V
-  rw [hg a V, map_op_compTransitionIso_hom_app, map_op_compTransitionIso_inv_app]
+  rw [hg a V, Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_op_compTransitionIso_hom_app, Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_op_compTransitionIso_inv_app]
 
 /-! ### Transporting the predicate along isomorphisms of the legs
 
@@ -256,22 +256,22 @@ levels up to `CategoryTheory.IsPullback.isoPullback`. -/
 
 section Transport
 
-variable {D : InverseSystemOfFiniteSites.{v₁, u₁, w}}
+variable {D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}}
 
 /-- **A family of maps on one family of legs, conjugated onto an isomorphic family of legs.**
 Both ends of a map of restricted sheaves move, so the conjugation is by the inverse on the source
 and by the isomorphism itself on the target. -/
-def transportFamily {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ v' i)
+def _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ v' i)
     {F H : Sheaf J A} (g : ∀ i, (v' i).op ⋙ F.obj ⟶ (v' i).op ⋙ H.obj) (i : D.I) :
     (v i).op ⋙ F.obj ⟶ (v i).op ⋙ H.obj :=
   Functor.whiskerRight (NatTrans.op (ε i).inv) F.obj ≫ g i ≫
     Functor.whiskerRight (NatTrans.op (ε i).hom) H.obj
 
 /-- The conjugated family, read at an object of a level. -/
-theorem transportFamily_app {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ v' i)
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily_app {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ v' i)
     {F H : Sheaf J A} (g : ∀ i, (v' i).op ⋙ F.obj ⟶ (v' i).op ⋙ H.obj) (i : D.I)
     (V : D.C i) :
-    (transportFamily J A ε g i).app (op V) =
+    (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily J A ε g i).app (op V) =
       F.obj.map ((ε i).inv.app V).op ≫ (g i).app (op V) ≫
         H.obj.map ((ε i).hom.app V).op :=
   rfl
@@ -279,21 +279,21 @@ theorem transportFamily_app {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ v' 
 /-- **A map of sheaves restricts to the conjugated family exactly when it restricts to the
 original one.** This is the naturality of the map together with the invertibility of `ε`, and it
 is what makes the two universal properties the same assertion about the same map. -/
-theorem transportFamily_app_iff {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ v' i)
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily_app_iff {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ v' i)
     {F H : Sheaf J A} (g : ∀ i, (v' i).op ⋙ F.obj ⟶ (v' i).op ⋙ H.obj) (k : F ⟶ H)
     (i : D.I) (V : D.C i) :
-    (transportFamily J A ε g i).app (op V) = k.hom.app (op ((v i).obj V)) ↔
+    (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily J A ε g i).app (op V) = k.hom.app (op ((v i).obj V)) ↔
       (g i).app (op V) = k.hom.app (op ((v' i).obj V)) := by
   have hk : k.hom.app (op ((v i).obj V)) = F.obj.map ((ε i).inv.app V).op ≫
       k.hom.app (op ((v' i).obj V)) ≫ H.obj.map ((ε i).hom.app V).op := by
     rw [k.hom.naturality_assoc]
     simp [← Functor.map_comp, ← op_comp]
-  rw [transportFamily_app, hk, cancel_epi, cancel_mono]
+  rw [Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily_app, hk, cancel_epi, cancel_mono]
 
 /-- **The conjugated family is compatible with the conjugated transition datum.** The
 cancellations are the two `ε ≫ ε⁻¹` of the conjugation at the level `i`; what is left on either
 side is the same composite through the level `j`. -/
-theorem transportFamily_compat {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ v' i)
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily_compat {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ v' i)
     (hv : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ v i ≅ v j)
     {F H : Sheaf J A} (g : ∀ i, (v' i).op ⋙ F.obj ⟶ (v' i).op ⋙ H.obj)
     (hg : ∀ {i j : D.I} (a : j ⟶ i) (V : D.C i),
@@ -302,11 +302,11 @@ theorem transportFamily_compat {v v' : ∀ i, D.C i ⥤ E} (ε : ∀ i, v i ≅ 
           (g j).app (op ((D.u a).obj V)) ≫
             H.obj.map ((Functor.isoWhiskerLeft (D.u a) (ε j).symm ≪≫ hv a ≪≫ ε i).inv.app V).op)
     {i j : D.I} (a : j ⟶ i) (V : D.C i) :
-    (transportFamily J A ε g i).app (op V) =
+    (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily J A ε g i).app (op V) =
       F.obj.map ((hv a).hom.app V).op ≫
-        (transportFamily J A ε g j).app (op ((D.u a).obj V)) ≫
+        (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily J A ε g j).app (op ((D.u a).obj V)) ≫
           H.obj.map ((hv a).inv.app V).op := by
-  rw [transportFamily_app, transportFamily_app, hg a V]
+  rw [Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily_app, Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily_app, hg a V]
   simp only [Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv,
     Functor.isoWhiskerLeft_hom, Functor.isoWhiskerLeft_inv, NatTrans.comp_app,
     Functor.whiskerLeft_app, op_comp, Functor.map_comp, Category.assoc]
@@ -321,14 +321,14 @@ transitions `hv` conjugated by the isomorphism.
 Nothing is assumed beyond the isomorphisms: the conjugated transition datum is *defined* from
 `hv` and `ε`, so there is no coherence hypothesis to discharge. The two universal properties are
 the same assertion about the same map, by `transportFamily_app_iff`. -/
-theorem RestrictionIsColimit'.ofIso {v v' : ∀ i, D.C i ⥤ E}
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit'.ofIso {v v' : ∀ i, D.C i ⥤ E}
     (hv : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ v i ≅ v j)
-    (ε : ∀ i, v i ≅ v' i) {F : Sheaf J A} (h : RestrictionIsColimit' J A D v hv F) :
-    RestrictionIsColimit' J A D v'
+    (ε : ∀ i, v i ≅ v' i) {F : Sheaf J A} (h : Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit' J A D v hv F) :
+    Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit' J A D v'
       (fun {i j} a => Functor.isoWhiskerLeft (D.u a) (ε i).symm ≪≫ hv a ≪≫ ε j) F :=
   fun H g hg => (existsUnique_congr fun k => forall_congr' fun i => forall_congr' fun V =>
-      transportFamily_app_iff J A ε g k i V).mp
-    (h H (transportFamily J A ε g) (transportFamily_compat J A ε hv g hg))
+      Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily_app_iff J A ε g k i V).mp
+    (h H (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily J A ε g) (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.transportFamily_compat J A ε hv g hg))
 
 end Transport
 
@@ -346,7 +346,7 @@ for sheaves of sets in `Type (u + 1)`. -/
 
 namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry _root_.CategoryTheory.Sites.InverseSystem
 
 universe v u
 
@@ -370,7 +370,7 @@ instance full_limitRestrictionAb :
     B c.pt hX
   inferInstanceAs
     ((Stacks.EtaleCohomology.BaseChangeAlgebraSystem.restrictToAffineEtale B c.pt hX ⋙
-      AsSmall.sheafRaise (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
+      CategoryTheory.AsSmall.sheafRaise (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
         AddCommGrpCat.{max u v + 1}).Full)
 
 /-- Restriction of **abelian** sheaves along the composite crossing is faithful, for the same
@@ -383,7 +383,7 @@ instance faithful_limitRestrictionAb :
     B c.pt hX
   inferInstanceAs
     ((Stacks.EtaleCohomology.BaseChangeAlgebraSystem.restrictToAffineEtale B c.pt hX ⋙
-      AsSmall.sheafRaise (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
+      CategoryTheory.AsSmall.sheafRaise (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
         AddCommGrpCat.{max u v + 1}).Faithful)
 
 /-- **[Stacks, Tag 0EYN], second half, on the small étale site of a limit of schemes, for sheaves
@@ -416,14 +416,14 @@ one by one here is a `whnf` timeout over the telescope, exactly as it is
 for the set-valued statement. -/
 theorem restrictionIsColimitAb_limitToSmallEtale
     (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B c.pt hX) AddCommGrpCat.{max u v + 1}) :
-    InverseSystemOfFiniteSites.RestrictionIsColimit'
+    CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit'
       (AlgebraicGeometry.SmallEtale.topology B c.pt hX)
       AddCommGrpCat.{max u v + 1} (sys D c B hD hX hc)
       (fun i => toLimitSmall D c B hD hX hc i ⋙ limitToSmallEtale D c B hX)
-      (InverseSystemOfFiniteSites.compTransitionIso (limitToSmallEtale D c B hX)
+      (CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.compTransitionIso (limitToSmallEtale D c B hX)
         (sys D c B hD hX hc) (toLimitSmall D c B hD hX hc)
         (toLimitSmall_transition D c B hD hX hc)) F :=
-  InverseSystemOfFiniteSites.restrictionIsColimit'_of_inputs
+  CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionIsColimit'_of_inputs
     (limitSitePrecoverage D c B hX) (AlgebraicGeometry.SmallEtale.topology B c.pt hX)
     (limitToSmallEtale D c B hX) AddCommGrpCat.{max u v + 1} (sys D c B hD hX hc)
     (toLimitSmall D c B hD hX hc) (toLimitSmall_transition D c B hD hX hc)

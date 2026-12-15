@@ -65,11 +65,13 @@ products, and the slice forgetful functor preserves connected limits.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 021F "the inverse-image formula"
   CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
@@ -108,7 +110,7 @@ private instance smallEtaleInclusion_preservesEqualizers :
   preservesEqualizers_of_preservesPullbacks_and_binaryProducts _
 
 private instance overMap_preservesLimitsOfConnectedShape
-    (I : Type*) [SmallCategory I] [IsConnected I]
+    (I : Type*) [SmallCategory I] [CategoryTheory.IsConnected I]
     [HasLimitsOfShape I (Over (B.obj T.obj T.property))]
     [HasLimitsOfShape I (Over (B.obj S.obj S.property))] :
     PreservesLimitsOfShape I (Over.map f) := by
@@ -167,15 +169,15 @@ public def smallEtaleCoveringLift {X : SmallEtale B T.obj T.property}
       change B.IsCovering _ at hE
       have hcover := AlgebraicGeometry.BigEtaleSite.IsCovering.etale hE
       change (E.map (BigEtaleOver.toScheme B S.obj S.property)).presieve₀ ∈
-        Scheme.jointlySurjectivePrecoverage _ ∧
+        AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage _ ∧
           (E.map (BigEtaleOver.toScheme B S.obj S.property)).presieve₀ ∈
-            (MorphismProperty.precoverage @Etale) _ at hcover
-      change Etale (B.inclusion.map ((E.f i).left ≫ X.obj.hom))
-      have hEtale : Etale ((BigEtaleOver.toScheme B S.obj S.property).map (E.f i)) :=
+            (MorphismProperty.precoverage @AlgebraicGeometry.Etale) _ at hcover
+      change AlgebraicGeometry.Etale (B.inclusion.map ((E.f i).left ≫ X.obj.hom))
+      have hEtale : AlgebraicGeometry.Etale ((BigEtaleOver.toScheme B S.obj S.property).map (E.f i)) :=
         (MorphismProperty.ofArrows_mem_precoverage.mp hcover.2) i
-      have : Etale (B.inclusion.map (E.f i).left) := by
+      have : AlgebraicGeometry.Etale (B.inclusion.map (E.f i).left) := by
         simpa [BigEtaleOver.toScheme] using hEtale
-      have : Etale (B.inclusion.map X.obj.hom) := X.property
+      have : AlgebraicGeometry.Etale (B.inclusion.map X.obj.hom) := X.property
       rw [Functor.map_comp]
       infer_instance⟩,
     fun i => CategoryTheory.ObjectProperty.homMk (Over.homMk (E.f i).left rfl)⟩
@@ -269,12 +271,12 @@ public noncomputable def smallEtaleToBigEtaleMorphism :
   { pushforward := (smallEtaleToBigEtaleFunctor B T S f).sheafPushforwardCocontinuous
       (Type (u + 1)) (SmallEtale.topology B T.obj T.property)
       (BigEtaleOver.topology B S.obj S.property)
-    inverseImage := (smallEtaleToBigEtaleFunctor B T S f).sheafPullbackCocontinuous
+    inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (smallEtaleToBigEtaleFunctor B T S f)
       (Type (u + 1)) (SmallEtale.topology B T.obj T.property)
-      (BigEtaleOver.topology B S.obj S.property)
-    adj := (smallEtaleToBigEtaleFunctor B T S f).sheafAdjunctionPullbackCocontinuous
+      (BigEtaleOver.topology B S.obj S.property))
+    adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (smallEtaleToBigEtaleFunctor B T S f)
       (Type (u + 1)) (SmallEtale.topology B T.obj T.property)
-      (BigEtaleOver.topology B S.obj S.property)
+      (BigEtaleOver.topology B S.obj S.property))
     preservesFiniteLimits := by infer_instance }
 
 /-- The left adjoint `i_{f,!}` of inverse image. -/
@@ -290,23 +292,23 @@ public noncomputable abbrev smallEtaleToBigEtaleLowerShriek :
 public noncomputable def smallEtaleToBigEtaleLowerShriekAdjunction :
     smallEtaleToBigEtaleLowerShriek B T S f ⊣
       (smallEtaleToBigEtaleMorphism B T S f).inverseImage :=
-  (((smallEtaleToBigEtaleFunctor B T S f).sheafAdjunctionLowerShriek
+  (((CategoryTheory.Functor.sheafAdjunctionLowerShriek (smallEtaleToBigEtaleFunctor B T S f)
       (Type (u + 1)) (SmallEtale.topology B T.obj T.property)
-      (BigEtaleOver.topology B S.obj S.property)).ofNatIsoLeft
+      (BigEtaleOver.topology B S.obj S.property))).ofNatIsoLeft
         (Functor.sheafPullbackConstruction.sheafPullbackIso
           (smallEtaleToBigEtaleFunctor B T S f) (Type (u + 1))
           (SmallEtale.topology B T.obj T.property)
           (BigEtaleOver.topology B S.obj S.property)).symm).ofNatIsoRight
-    ((smallEtaleToBigEtaleFunctor B T S f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (smallEtaleToBigEtaleFunctor B T S f)
       (Type (u + 1)) (SmallEtale.topology B T.obj T.property)
-      (BigEtaleOver.topology B S.obj S.property)).symm
+      (BigEtaleOver.topology B S.obj S.property))).symm
 
 /-- The lower shriek preserves fibre products. -/
 @[stacks 021F "lower shriek preserves fibre products"]
 public instance smallEtaleToBigEtaleLowerShriek_preservesPullbacks :
     PreservesLimitsOfShape WalkingCospan
       (smallEtaleToBigEtaleLowerShriek B T S f) :=
-  Functor.preservesLimitsOfShape_sheafPullback (smallEtaleToBigEtaleFunctor B T S f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (smallEtaleToBigEtaleFunctor B T S f)
     (SmallEtale.topology B T.obj T.property)
     (BigEtaleOver.topology B S.obj S.property) (I := WalkingCospan)
 
@@ -315,8 +317,9 @@ public instance smallEtaleToBigEtaleLowerShriek_preservesPullbacks :
 public instance smallEtaleToBigEtaleLowerShriek_preservesEqualizers :
     PreservesLimitsOfShape WalkingParallelPair
       (smallEtaleToBigEtaleLowerShriek B T S f) :=
-  Functor.preservesLimitsOfShape_sheafPullback (smallEtaleToBigEtaleFunctor B T S f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (smallEtaleToBigEtaleFunctor B T S f)
     (SmallEtale.topology B T.obj T.property)
     (BigEtaleOver.topology B S.obj S.property) (I := WalkingParallelPair)
 
 end AlgebraicGeometry
+end Stacks

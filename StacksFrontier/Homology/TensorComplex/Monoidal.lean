@@ -15,6 +15,7 @@ public import StacksFrontier.Homology.HomComplex.KoszulBraiding
 public import StacksFrontier.Homology.TensorComplex.ExactFunctor
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -277,3 +278,4 @@ end Triangulated
 end TotalTensorComplex
 
 end
+end Stacks

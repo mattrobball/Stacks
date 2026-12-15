@@ -41,7 +41,7 @@ clause of [Stacks, Tag 08S2](https://stacks.math.columbia.edu/tag/08S2).
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

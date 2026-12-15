@@ -52,19 +52,21 @@ No declaration here carries a Stacks tag.
 * [Stacks Project, Tag 0D57](https://stacks.math.columbia.edu/tag/0D57)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 universe u z
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- The base `Spec(ℤ)` of the absolute stack of curves is locally Noetherian. -/
-private theorem isLocallyNoetherian_integerBase' : IsLocallyNoetherian (integerBase.{u}) :=
-  isLocallyNoetherian_Spec.mpr (isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm)
+private theorem isLocallyNoetherian_integerBase' : AlgebraicGeometry.IsLocallyNoetherian (integerBase.{u}) :=
+  AlgebraicGeometry.isLocallyNoetherian_Spec.mpr (isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm)
 
 /-- An algebra whose structure map is surjective is of finite type. -/
 private theorem finiteType_of_surjective_algebraMap {R A : Type*} [CommRing R] [CommRing A]
@@ -74,8 +76,8 @@ private theorem finiteType_of_surjective_algebraMap {R A : Type*} [CommRing R] [
 /-- Every local ring of `Spec(ℤ)` is a G-ring: it is a localization of `ULift ℤ`, which is of
 finite type over the G-ring `ℤ` (Stacks 07PX), and an algebra essentially of finite type over a
 G-ring is a G-ring (Stacks 07PV). -/
-private theorem isGRing_stalk_integerBase' (s : (integerBase.{u} : Scheme.{u})) :
-    IsGRing ((integerBase.{u} : Scheme.{u}).presheaf.stalk s) := by
+private theorem isGRing_stalk_integerBase' (s : (integerBase.{u} : AlgebraicGeometry.Scheme.{u})) :
+    IsGRing ((integerBase.{u} : AlgebraicGeometry.Scheme.{u}).presheaf.stalk s) := by
   have hsurj : Function.Surjective (algebraMap ℤ (ULift.{u} ℤ)) := by
     intro x
     refine ⟨(ULift.ringEquiv : ULift.{u} ℤ ≃+* ℤ) x, ?_⟩
@@ -83,23 +85,23 @@ private theorem isGRing_stalk_integerBase' (s : (integerBase.{u} : Scheme.{u})) 
     simp
   have : Algebra.FiniteType ℤ (ULift.{u} ℤ) := finiteType_of_surjective_algebraMap hsurj
   have hZG : IsGRing (ULift.{u} ℤ) := isGRing_of_essFiniteType isGRing_basic_examples.{0, 0}.2.2.1
-  have hU : IsAffineOpen (⊤ : (integerBase.{u} : Scheme.{u}).Opens) := isAffineOpen_top _
-  have hΓ : IsGRing Γ((integerBase.{u} : Scheme.{u}), ⊤) := by
-    let e := (Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ))).commRingCatIsoToRingEquiv.symm
-    let : Algebra (ULift.{u} ℤ) Γ((integerBase.{u} : Scheme.{u}), ⊤) := e.toRingHom.toAlgebra
-    have : Algebra.FiniteType (ULift.{u} ℤ) Γ((integerBase.{u} : Scheme.{u}), ⊤) :=
+  have hU : AlgebraicGeometry.IsAffineOpen (⊤ : (integerBase.{u} : AlgebraicGeometry.Scheme.{u}).Opens) := AlgebraicGeometry.isAffineOpen_top _
+  have hΓ : IsGRing Γ((integerBase.{u} : AlgebraicGeometry.Scheme.{u}), ⊤) := by
+    let e := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ))).commRingCatIsoToRingEquiv.symm
+    let : Algebra (ULift.{u} ℤ) Γ((integerBase.{u} : AlgebraicGeometry.Scheme.{u}), ⊤) := e.toRingHom.toAlgebra
+    have : Algebra.FiniteType (ULift.{u} ℤ) Γ((integerBase.{u} : AlgebraicGeometry.Scheme.{u}), ⊤) :=
       finiteType_of_surjective_algebraMap e.surjective
     exact isGRing_of_essFiniteType hZG
-  let x : (⊤ : (integerBase.{u} : Scheme.{u}).Opens) := ⟨s, trivial⟩
-  let : Algebra Γ((integerBase.{u} : Scheme.{u}), ⊤)
-      ((integerBase.{u} : Scheme.{u}).presheaf.stalk (x : (integerBase.{u} : Scheme.{u}))) :=
-    TopCat.Presheaf.algebra_section_stalk (integerBase.{u} : Scheme.{u}).presheaf x
+  let x : (⊤ : (integerBase.{u} : AlgebraicGeometry.Scheme.{u}).Opens) := ⟨s, trivial⟩
+  let : Algebra Γ((integerBase.{u} : AlgebraicGeometry.Scheme.{u}), ⊤)
+      ((integerBase.{u} : AlgebraicGeometry.Scheme.{u}).presheaf.stalk (x : (integerBase.{u} : AlgebraicGeometry.Scheme.{u}))) :=
+    TopCat.Presheaf.algebra_section_stalk (integerBase.{u} : AlgebraicGeometry.Scheme.{u}).presheaf x
   have : IsLocalization.AtPrime
-      ((integerBase.{u} : Scheme.{u}).presheaf.stalk (x : (integerBase.{u} : Scheme.{u})))
+      ((integerBase.{u} : AlgebraicGeometry.Scheme.{u}).presheaf.stalk (x : (integerBase.{u} : AlgebraicGeometry.Scheme.{u})))
       (hU.primeIdealOf x).asIdeal :=
     hU.isLocalization_stalk x
-  have : Algebra.EssFiniteType Γ((integerBase.{u} : Scheme.{u}), ⊤)
-      ((integerBase.{u} : Scheme.{u}).presheaf.stalk (x : (integerBase.{u} : Scheme.{u}))) :=
+  have : Algebra.EssFiniteType Γ((integerBase.{u} : AlgebraicGeometry.Scheme.{u}), ⊤)
+      ((integerBase.{u} : AlgebraicGeometry.Scheme.{u}).presheaf.stalk (x : (integerBase.{u} : AlgebraicGeometry.Scheme.{u}))) :=
     Algebra.EssFiniteType.of_isLocalization _ (hU.primeIdealOf x).asIdeal.primeCompl
   exact isGRing_of_essFiniteType hΓ
 
@@ -117,7 +119,7 @@ Stacks 0D57
 formal objects are effective by Stacks 0D58 and the local rings of `Spec(ℤ)` are G-rings. -/
 theorem curvesFiberedCategory_isAlgebraicStack_of_artinInputs
     (hdiag : Stack.HasRepresentableDiagonal B integerBase hZ (curvesFiberedCategory B hZ))
-    (hopen : ∀ U : Over integerBase, LocallyOfFiniteType U.hom →
+    (hopen : ∀ U : Over integerBase, AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : (curvesFiberedCategory B hZ).val.obj)
         (hy : ((curvesFiberedCategory B hZ).val.p ⋙ Over.post B.inclusion).obj y = U)
         (u : U.left),
@@ -147,3 +149,4 @@ theorem curvesFiberedCategory_isAlgebraicStack_of_artinInputs
 end AlgebraicGeometry
 
 end
+end Stacks

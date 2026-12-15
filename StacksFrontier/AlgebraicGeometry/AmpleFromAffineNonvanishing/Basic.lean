@@ -396,11 +396,11 @@ the one `AlgebraicGeometry.Scheme.Modules.IsAmple` is defined for. Both are `Pro
 choice of witness does not affect what either statement says, and
 `Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry` crosses between them. -/
 @[stacks 09NC]
-public theorem exists_isAmple_of_globallyGenerated_affine_nonvanishing (Y : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_globallyGenerated_affine_nonvanishing (Y : Scheme.{u})
     (hcpt : CompactSpace Y)
     (hcover : ∀ y : Y, ∃ (M : Y.Modules)
       (hM : Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.sheaf.obj
-        (structureSheaf Y.toRingedSpace.sheaf).property M),
+        (Stacks.structureSheaf Y.toRingedSpace.sheaf).property M),
       Nonempty M.GeneratingSections ∧
         ∃ t : M.sections,
           y ∈ @Stacks.SheafOfModules.nonvanishingOpen
@@ -408,13 +408,13 @@ public theorem exists_isAmple_of_globallyGenerated_affine_nonvanishing (Y : Sche
             IsAffineOpen (@Stacks.SheafOfModules.nonvanishingOpen
               Y.toLocallyRingedSpace.toRingedSpace _ M hM t)) :
     ∃ (M : Y.Modules)
-      (hM : AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-        (structureSheafRing Y.toRingedSpace).property M),
-      @AlgebraicGeometry.Scheme.Modules.IsAmple Y M hM := by
+      (hM : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+        (Stacks.structureSheafRing Y.toRingedSpace).property M),
+      @Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Y M hM := by
   classical
   have _hcpt := hcpt
   by_cases hEmpty : IsEmpty Y
-  · exact ⟨_root_.SheafOfModules.unit (structureSheafRing Y.toRingedSpace), inferInstance,
+  · exact ⟨_root_.SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace), inferInstance,
       ⟨hcpt, fun y => (hEmpty.false y).elim⟩⟩
   have hne : Nonempty Y := not_isEmpty_iff.mp hEmpty
   choose M hM hgen t hmem haff using hcover
@@ -431,10 +431,10 @@ public theorem exists_isAmple_of_globallyGenerated_affine_nonvanishing (Y : Sche
   set n : ℕ := Fintype.card {y : Y // y ∈ S} - 1 with hndef
   set e : Fin (n + 1) ≃ {y : Y // y ∈ S} :=
     (Fin.castOrderIso hcard).toEquiv.trans (Fintype.equivFin {y : Y // y ∈ S}).symm with hedef
-  set L : Fin (n + 1) → _root_.SheafOfModules.{u} (structureSheafRing Y.toRingedSpace) :=
+  set L : Fin (n + 1) → _root_.SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace) :=
     fun i => M (e i).val with hLdef
   have hLinv : ∀ i, IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property (L i) := fun i => hM (e i).val
+      (Stacks.structureSheafRing Y.toRingedSpace).property (L i) := fun i => hM (e i).val
   refine ⟨finiteTensor n L,
     (isInvertible_iff_algebraicGeometry _ _ _).mp (isInvertible_finiteTensor n L hLinv),
     ⟨hcpt, fun x => ?_⟩⟩
@@ -489,10 +489,10 @@ public theorem exists_isAmple_of_globallyGenerated_affine_nonvanishing (Y : Sche
     exact isAffineOpen_inf_nonvanishingOpen_finiteTensor n L hLinv s (V y) (haff y)
   refine ⟨1, le_refl 1, ?_⟩
   have hBag := (isInvertible_iff_algebraicGeometry Y.toRingedSpace.presheaf
-    (structureSheafRing Y.toRingedSpace).property (finiteTensor n L)).mp
+    (Stacks.structureSheafRing Y.toRingedSpace).property (finiteTensor n L)).mp
       (isInvertible_finiteTensor n L hLinv)
   have eiso := Stacks.SheafOfModules.Invertible.tensorPowerOneIso Y.toRingedSpace.presheaf
-    (structureSheafRing Y.toRingedSpace).property (finiteTensor n L)
+    (Stacks.structureSheafRing Y.toRingedSpace).property (finiteTensor n L)
   have hloc := nonvanishingLocus_sectionsMap Y.toRingedSpace eiso.symm
     (finiteTensorSection n L s)
   refine ⟨_root_.SheafOfModules.sectionsMap eiso.symm.hom (finiteTensorSection n L s),
@@ -506,15 +506,15 @@ dimension one has an ample invertible sheaf.
 It is `Stacks.AlgebraicGeometry.AmpleDimensionOne.exists_ample_invertible_of_09NC` applied to
 `exists_isAmple_of_globallyGenerated_affine_nonvanishing`. -/
 @[stacks 09ND]
-public theorem exists_isAmple_of_topologicalKrullDim_one (X : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one (X : Scheme.{u})
     [IsNoetherian X] [IsIntegral X] [X.IsSeparated]
     (hdim : topologicalKrullDim X = 1) :
     ∃ (L : X.Modules)
-      (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L),
-      @AlgebraicGeometry.Scheme.Modules.IsAmple X L hL :=
+      (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+        (Stacks.structureSheafRing X.toRingedSpace).property L),
+      @Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple X L hL :=
   Stacks.AlgebraicGeometry.AmpleDimensionOne.exists_ample_invertible_of_09NC
-    (fun Y hY hcov => exists_isAmple_of_globallyGenerated_affine_nonvanishing Y hY hcov)
+    (fun Y hY hcov => Stacks.AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_globallyGenerated_affine_nonvanishing Y hY hcov)
     X hdim
 
 end AlgebraicGeometry.Scheme.Modules

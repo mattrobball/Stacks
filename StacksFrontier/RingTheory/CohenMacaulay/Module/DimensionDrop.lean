@@ -32,6 +32,7 @@ Stacks 00N5 and 00N6 (Stacks Proposition 10.103.4):
   (`supportDim_quotSMulTop_le_of_avoid_minimalPrimes`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing RingTheory.Sequence
@@ -372,7 +373,7 @@ theorem isSMulRegular_quotSMulTop_of_isSMulRegular_quotSMulTop
     {X : Type*} [AddCommGroup X] [Module R X] [Module.Finite R X] {x y : R}
     [Nontrivial (QuotSMulTop y (QuotSMulTop x X))] (hx : IsSMulRegular X x)
     (hy : IsSMulRegular (QuotSMulTop x X) y) : IsSMulRegular (QuotSMulTop y X) x := by
-  have hxy : IsRegular X [x, y] :=
+  have hxy : RingTheory.Sequence.IsRegular X [x, y] :=
     (isRegular_cons_iff X x [y]).2 ⟨hx, (isRegular_cons_iff _ y []).2 ⟨hy, IsRegular.nil R _⟩⟩
   obtain ⟨_, h⟩ := (isRegular_cons_iff X y [x]).mp
     (IsLocalRing.isRegular_of_perm hxy (List.Perm.swap x y []).symm)
@@ -384,9 +385,9 @@ theorem exists_isRegular_quotSMulTop_of_isRegular
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (n : ℕ) (X : Type*) [AddCommGroup X] [Module R X] [Module.Finite R X] [Nontrivial X]
     (c : R) (hcm : c ∈ maximalIdeal R) (hcreg : IsSMulRegular X c)
-    (h : ∃ rs : List R, rs.length = n ∧ (∀ r ∈ rs, r ∈ maximalIdeal R) ∧ IsRegular X rs) :
+    (h : ∃ rs : List R, rs.length = n ∧ (∀ r ∈ rs, r ∈ maximalIdeal R) ∧ RingTheory.Sequence.IsRegular X rs) :
     ∃ us : List R, us.length = n - 1 ∧ (∀ r ∈ us, r ∈ maximalIdeal R) ∧
-      IsRegular (QuotSMulTop c X) us := by
+      RingTheory.Sequence.IsRegular (QuotSMulTop c X) us := by
   induction n using Nat.strong_induction_on generalizing X c with
   | _ n ih =>
     obtain ⟨rs, hrslen, hrsmem, hrsreg⟩ := h
@@ -464,7 +465,7 @@ theorem depthSup_eq_depthSup_quotSMulTop_add_one
     rw [ENat.sSup_add hSne]
     apply iSup₂_le
     rintro n ⟨rs, rfl, hmem, hreg⟩
-    have hsreg_cons : IsRegular M (s :: rs) := by
+    have hsreg_cons : RingTheory.Sequence.IsRegular M (s :: rs) := by
       rw [isRegular_cons_iff]; exact ⟨hsreg, hreg⟩
     have hmem' : ∀ r ∈ (s :: rs), r ∈ maximalIdeal R := by
       intro r hr; rcases List.mem_cons.mp hr with h | h
@@ -715,7 +716,7 @@ theorem isRegular_of_cm_dimDrop_engine
     (hmem : ∀ g ∈ gs, g ∈ maximalIdeal R)
     (hdim : Module.supportDim R (N ⧸ (Ideal.ofList gs • (⊤ : Submodule R N)))
       = ((e - gs.length : ℕ) : WithBot ℕ∞)) :
-    IsRegular N gs := by
+    RingTheory.Sequence.IsRegular N gs := by
   -- Main induction.
   induction gs generalizing N e with
   | nil => exact RingTheory.Sequence.IsRegular.nil R N
@@ -769,7 +770,7 @@ theorem cohenMacaulay_dimDrop_isRegular
     (hgs_mem : ∀ g ∈ gs, g ∈ maximalIdeal R)
     (hdim : Module.supportDim R (M ⧸ (Ideal.ofList gs • (⊤ : Submodule R M)))
       = ((d - c : ℕ) : WithBot ℕ∞)) :
-    IsRegular M gs := by
+    RingTheory.Sequence.IsRegular M gs := by
   -- Apply the general engine with `N = M`, `e = d`, `k = c`.
   refine isRegular_of_cm_dimDrop_engine d hd hCM gs (hgs_len ▸ hcd) hgs_mem ?_
   rw [hgs_len]; exact hdim
@@ -787,7 +788,7 @@ definition of `Module.depthSup`). If some `g ∈ m` extended `gs` to a regular s
 theorem maximal_of_length_eq_depth
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M] [Nontrivial M]
-    (gs : List R) (hmem : ∀ g ∈ gs, g ∈ maximalIdeal R) (hreg : IsRegular M gs)
+    (gs : List R) (hmem : ∀ g ∈ gs, g ∈ maximalIdeal R) (hreg : RingTheory.Sequence.IsRegular M gs)
     (hlen : (gs.length : ℕ∞) = Module.depthSup R (maximalIdeal R) M)
     (hfin : Module.depthSup R (maximalIdeal R) M ≠ ⊤) :
     IsMaximalRegularSequence R M gs := by
@@ -951,3 +952,4 @@ theorem not_maximalIdeal_le_of_mem_minimalPrimes_annihilator
   exact absurd (lt_of_le_of_lt this hheadlt) (lt_irrefl _)
 
 end
+end Stacks

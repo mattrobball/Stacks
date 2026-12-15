@@ -53,13 +53,15 @@ The parenthetical example uses the vanishing clause of [Stacks, Tag 0B3J],
 * [Stacks Project, Tag 0B3J](https://stacks.math.columbia.edu/tag/0B3J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -96,7 +98,7 @@ The vanishing `H¹(X, 𝒬) = 0` is [Stacks, Tag 0B3J], as the source says, and 
 @[stacks 0B5E "the parenthetical example: Q coherent with dim(Supp(Q)) = 0, where \
 H¹(X, Q) = 0 by Tag 0B3J"]
 public theorem isZero_firstCohomology_or_iso_biprod_dualizingSheafOverField_of_supp_dim_le_zero
-    {F Q : S.X.Modules} (hFq : F.IsQuasicoherent) (hQ : Q.IsCoherent)
+    {F Q : S.X.Modules} (hFq : F.IsQuasicoherent) (hQ : (Root.SheafOfModules.IsCoherent Q))
     (hQdim : topologicalKrullDim (SheafOfModules.supp Q) ≤ 0)
     (α : Stacks.Duality.dualizingSheafOverField S.f ⟶ F) (β : F ⟶ Q)
     (hαβ : α ≫ β = 0) (hex : (ShortComplex.mk α β hαβ).Exact) [Epi β] :
@@ -111,3 +113,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

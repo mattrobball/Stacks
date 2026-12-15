@@ -158,6 +158,7 @@ cannot have square zero.
 * [Stacks Project, Tag 07M8](https://stacks.math.columbia.edu/tag/07M8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -378,3 +379,4 @@ theorem hasFlatAlgebraLift_localization_iff_of_coprimeCoverStatement
 end Deformation.Examples.CoprimeCover
 
 end
+end Stacks

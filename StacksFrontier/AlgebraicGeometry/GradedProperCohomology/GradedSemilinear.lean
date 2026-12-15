@@ -76,7 +76,7 @@ namespace Stacks.AlgebraicGeometry.GradedProperCohomology
 variable {X : Scheme.{u}} (D : GradedQcohAlgebra X)
   {A : Type u} [CommRing A] {B : Type u} [CommRing B] [Algebra A B]
   {𝒜 : ℕ → Submodule A B} [_root_.GradedAlgebra 𝒜] (S : HomogeneousSections D.alg 𝒜)
-  (M : _root_.SheafOfModules.GradedModule.{u, u, u} D.alg)
+  (M : SheafOfModules.GradedModule.{u, u, u} D.alg)
 
 /-- **The scalar identity.** Through [Stacks, Tag 01LX] part (3), the degree-`k` inclusion of the
 section of `𝓑ₖ` named by a homogeneous `b ∈ 𝒜ₖ` is the function on `X'` by which `b` acts on
@@ -86,7 +86,7 @@ def IsScalarIdentity (f' : D.relSpec.left ⟶ Spec (.of B)) : Prop :=
   ∀ (k : ℕ) (b : ↥(𝒜 k)) (U : (Opens ↥X)ᵒᵖ),
     ((pushforwardRingIso D.sheaf).inv.hom.app U).hom
         (D.alg.ungradedIncl (k : ℤ) ((S.sec b).eval U)) =
-      _root_.AlgebraicGeometry.baseRingToSections B (Over.mk f')
+      baseRingToSections B (Over.mk f')
         (op (D.relSpec.hom ⁻¹ᵁ U.unop)) (b : B)
 
 variable (hqc : ∀ n : ℤ, (pieceModule M n).IsQuasicoherent)
@@ -102,7 +102,7 @@ def SmulCompatible (f' : D.relSpec.left ⟶ Spec (.of B)) (F' : D.relSpec.left.M
       Sigma.ι (fun m : ℤ => M.piece m) n ≫ ε.hom ≫
         (_root_.AlgebraicGeometry.Scheme.Modules.pushforward D.relSpec.hom).map
           (letI : Linear B D.relSpec.left.Modules :=
-             _root_.AlgebraicGeometry.modulesLinear B (Over.mk f')
+             modulesLinear B (Over.mk f')
            (b : B) • 𝟙 F')
 
 /-- **`ε` on the nose**: the coproduct comparison, then the defining isomorphism of `F'`, then
@@ -120,7 +120,7 @@ total module and an arbitrary endomorphism `T` of its target which is multiplica
 degree-`k` section named by `b`. -/
 private theorem smul_key (k : ℕ) (n : ℤ) (b : ↥(𝒜 k))
     {N : _root_.SheafOfModules.{u} D.alg.ungradedSheaf}
-    (φ : _root_.SheafOfModules.GradedModule.ungradedSheaf M ⟶ N) (T : N ⟶ N)
+    (φ : SheafOfModules.GradedModule.ungradedSheaf M ⟶ N) (T : N ⟶ N)
     (hT : ∀ (U : (Opens ↥X)ᵒᵖ) (w : (N.val.obj U : Type u)),
       T.val.app U w = D.alg.ungradedIncl (k : ℤ) ((S.sec b).eval U) • w) :
     S.actHom M b n rfl ≫
@@ -151,7 +151,7 @@ theorem smulCompatible (f' : D.relSpec.left ⟶ Spec (.of B))
     SmulCompatible D S M f' (D.baseChangeModule M hqc) (D.coprodPushforwardIso M hqc) := by
   intro k n b
   let : Linear B D.relSpec.left.Modules :=
-    _root_.AlgebraicGeometry.modulesLinear B (Over.mk f')
+    modulesLinear B (Over.mk f')
   rw [coprodPushforwardIso_hom D M hqc]
   exact Stacks.Cohomology.FormalFunctions.rees_assemble
     (smul_key D S M k n b ((ObjectProperty.ι _).map (D.baseChangeModuleIso M hqc).inv)
@@ -179,17 +179,17 @@ omit [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)] in
 `Hᵖ(X, −)` of the direct image of multiplication by that scalar. -/
 theorem smul_cohomologyIsoPushforward_inv (f' : D.relSpec.left ⟶ Spec (.of B))
     (F' : D.relSpec.left.Modules) [F'.IsQuasicoherent] (r : B)
-    (v : ((((moduleGlobalSections X).rightDerived p).obj
+    (v : ((((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj
       ((_root_.AlgebraicGeometry.Scheme.Modules.pushforward D.relSpec.hom).obj F')) :
         Type u)) :
     specAlgebraRingHom B f' r •
         (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward D.relSpec.hom F' p).inv.hom
           v =
       (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward D.relSpec.hom F' p).inv.hom
-        ((((moduleGlobalSections X).rightDerived p).map
+        ((((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map
           ((_root_.AlgebraicGeometry.Scheme.Modules.pushforward D.relSpec.hom).map
             (letI : Linear B D.relSpec.left.Modules :=
-               _root_.AlgebraicGeometry.modulesLinear B (Over.mk f')
+               modulesLinear B (Over.mk f')
              r • 𝟙 F'))).hom v) := by
   have h := Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward_baseSmul
     (Over.mk f') D.relSpec.hom F' p r
@@ -233,7 +233,7 @@ theorem cmpAddEquiv_smul_of (f' : D.relSpec.left ⟶ Spec (.of B))
     (D.coprodPushforwardIso M hqc).hom
     ((_root_.AlgebraicGeometry.Scheme.Modules.pushforward D.relSpec.hom).map
       (let : Linear B D.relSpec.left.Modules :=
-         _root_.AlgebraicGeometry.modulesLinear B (Over.mk f')
+         modulesLinear B (Over.mk f')
        (b : B) • 𝟙 (D.baseChangeModule M hqc))) x
   rw [S.smul_of M p b n x]
   refine (D.cmpAddEquiv_of M hqc p (n + (k : ℤ)) _).trans ?_

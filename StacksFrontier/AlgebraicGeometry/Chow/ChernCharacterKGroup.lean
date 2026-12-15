@@ -19,16 +19,18 @@ the ring map `ch : K₀(Vect(X)) ⟶ ∏_{i ≥ 0} A^i(X) ⊗ 𝐐` sending the 
   assignment of an element of `R` to each finite locally free module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.FiniteLocallyFree
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleKZero
+open scoped _root_.AlgebraicGeometry
 
-variable {R : Type*} [Ring R] (X : Scheme.{u}) (ch : X.Modules → R)
+variable {R : Type*} [Ring R] (X : AlgebraicGeometry.Scheme.{u}) (ch : X.Modules → R)
 
 /-- An assignment `ℰ ↦ ch(ℰ)` of an element of a ring `R` to each `𝒪_X`-module which vanishes off
 the finite locally free modules, is additive along their short exact sequences and
@@ -85,3 +87,4 @@ theorem existsUnique_ringHom_of_tensorMultiplicative
 end AlgebraicGeometry.VectorBundleKZero
 
 end
+end Stacks

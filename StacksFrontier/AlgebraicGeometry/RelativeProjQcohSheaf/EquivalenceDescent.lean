@@ -157,7 +157,7 @@ Prescribing the total degree rather than reading it off is what lets a multiplic
 stated at the degrees a consumer asks for; no reindexing is then left over. -/
 abbrev mulPairIso {p p' s : ℤ} (h : p + p' = s) :
     (laurent M).piece p ⊗ (laurent M).piece p' ≅ (laurent M).piece s :=
-  mulIso M p p' ≪≫ reindexIso M h
+  LaurentPullback.mulIso M p p' ≪≫ reindexIso M h
 
 /-- Reindexing along an equality of a degree with itself is the identity. -/
 theorem reindexIso_self {n : ℤ} (h : n = n) : reindexIso M h = Iso.refl _ := rfl
@@ -179,7 +179,7 @@ theorem mulPairIso_assoc {p p' p'' s t r : ℤ}
   subst h2
   subst h3
   simp only [Iso.trans_hom, reindexIso_self, Iso.refl_hom, Category.comp_id]
-  exact mulIso_assoc M p p' p''
+  exact LaurentPullback.mulIso_assoc M p p' p''
 
 /-- The isomorphism against which the multiplicativity square at the indices `(n, m + 1)` is
 cancelled on the left: the associator followed by the multiplication step at the index `m`. -/
@@ -564,8 +564,8 @@ theorem reindexIso_hom_comp_hom {n m : ℤ} (h : n = m) (h' : m = n) :
 /-- **The homogeneous multiplication of the Laurent algebra in the bidegree `(0, 0)` is the right
 unitor** of Tag 01CA: the unit law of Tag 01CU, with the transport of the total degree `0 + 0` to
 `0` the identity. -/
-theorem mulIso_zero_zero : (mulIso M 0 0).hom = (ρ_ ((laurent M).piece 0)).hom :=
-  (Category.comp_id _).symm.trans (mulIso_zero_right M 0)
+theorem mulIso_zero_zero : (LaurentPullback.mulIso M 0 0).hom = (ρ_ ((laurent M).piece 0)).hom :=
+  (Category.comp_id _).symm.trans (LaurentPullback.mulIso_zero_right M 0)
 
 end Transport
 

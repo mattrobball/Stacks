@@ -386,7 +386,7 @@ public theorem exists_mem_succ_idealPowIdealTensorToModule [M.IsQuasicoherent] (
 subsheaf `𝓘 ⁿ⁺¹ M` of `M`. This is the mathematical content of the file. -/
 public noncomputable def idealPowIdealTensorToSucc [M.IsQuasicoherent] :
     tensorModules (idealPow J n) (idealPowSmul J 1 M) ⟶ idealPowSmul J (n + 1) M :=
-  factorThruOfLocalMem (Stacks.Algebraization.idealPowerMultiple J (n + 1) M)
+  AlgebraicGeometry.factorThruOfLocalMem (Stacks.Algebraization.idealPowerMultiple J (n + 1) M)
     (idealPowIdealTensorToModule J M n) (exists_mem_succ_idealPowIdealTensorToModule J M n)
 
 /-- The factorization composed with the inclusion of `𝓘 ⁿ⁺¹ M` into `M` is multiplication of
@@ -395,7 +395,7 @@ public theorem idealPowIdealTensorToSucc_comp_ι [M.IsQuasicoherent] :
     idealPowIdealTensorToSucc J M n ≫
         (Stacks.Algebraization.idealPowerMultiple J (n + 1) M).ι =
       idealPowIdealTensorToModule J M n :=
-  factorThruOfLocalMem_ι _ _ _
+  AlgebraicGeometry.factorThruOfLocalMem_ι _ _ _
 
 /-- **`𝓘 ⁿ ⊗ 𝓘 M ⟶ 𝓘 ⁿ ⊗ M ⟶ 𝓘 ⁿ M` factors through the inclusion `𝓘 ⁿ⁺¹ M ⟶ 𝓘 ⁿ M`.** Both
 sides become multiplication of sections after composition with the monomorphism `𝓘 ⁿ M ⟶ M`. -/

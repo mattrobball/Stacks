@@ -41,11 +41,13 @@ This file proves the facts on locally Noetherian sources and fibre products unde
 * [Stacks Project, Tag 01UK](https://stacks.math.columbia.edu/tag/01UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,7 +56,7 @@ variable {τ : CoveringTopology}
 /-- Every morphism of a covering family of one of the five topologies Zariski, étale, smooth,
 syntomic and fppf is locally of finite type. -/
 public theorem coveringMorphismProperty_le_locallyOfFiniteType (τ : CoveringTopology) :
-    coveringMorphismProperty.{u} τ ≤ @LocallyOfFiniteType := by
+    coveringMorphismProperty.{u} τ ≤ @AlgebraicGeometry.LocallyOfFiniteType := by
   intro X Y f hf
   cases τ with
   | fppf => have := hf.2; infer_instance
@@ -65,10 +67,10 @@ public theorem coveringMorphismProperty_le_locallyOfFiniteType (τ : CoveringTop
 
 /-- The source of a morphism of a covering family is locally Noetherian if its target is. -/
 private theorem isLocallyNoetherian_of_coveringMorphismProperty (τ : CoveringTopology)
-    {X Y : Scheme.{u}} {f : Y ⟶ X} (hf : coveringMorphismProperty.{u} τ f)
-    (hX : IsLocallyNoetherian X) : IsLocallyNoetherian Y :=
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (hf : coveringMorphismProperty.{u} τ f)
+    (hX : AlgebraicGeometry.IsLocallyNoetherian X) : AlgebraicGeometry.IsLocallyNoetherian Y :=
   have := coveringMorphismProperty_le_locallyOfFiniteType τ f hf
-  LocallyOfFiniteType.isLocallyNoetherian f
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
 
 /-- Each morphism of a chosen covering family of a big site has the morphism property attached
 to its topology. -/
@@ -83,28 +85,28 @@ public theorem coveringMorphismProperty_of_isCovering (B : BigSite.{u} τ)
   | zariski => exact h𝒰.1.2 ⟨i⟩
 
 /-- A member of a `τ`-covering family of a locally Noetherian scheme is locally Noetherian. -/
-public theorem isLocallyNoetherian_of_mem_precoverage (τ : CoveringTopology) {X : Scheme.{u}}
-    (hX : IsLocallyNoetherian X) {R : Presieve X}
-    (hR : R ∈ Scheme.precoverage (coveringMorphismProperty.{u} τ) X)
-    {Y : Scheme.{u}} {f : Y ⟶ X} (hf : R f) : IsLocallyNoetherian Y :=
+public theorem isLocallyNoetherian_of_mem_precoverage (τ : CoveringTopology) {X : AlgebraicGeometry.Scheme.{u}}
+    (hX : AlgebraicGeometry.IsLocallyNoetherian X) {R : Presieve X}
+    (hR : R ∈ AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty.{u} τ) X)
+    {Y : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (hf : R f) : AlgebraicGeometry.IsLocallyNoetherian Y :=
   isLocallyNoetherian_of_coveringMorphismProperty τ (hR.2 hf) hX
 
 /-- If a chosen covering family of a big site has locally Noetherian target, then each of its
 sources is locally Noetherian. -/
 public theorem isLocallyNoetherian_of_isCovering (B : BigSite.{u} τ)
     {𝒰 : Covering (siteCategory B)} (h𝒰 : isCovering τ B 𝒰)
-    (hX : IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj 𝒰.1)) (i : 𝒰.2.I₀) :
-    IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj (𝒰.2.X i)) :=
+    (hX : AlgebraicGeometry.IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj 𝒰.1)) (i : 𝒰.2.I₀) :
+    AlgebraicGeometry.IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj (𝒰.2.X i)) :=
   isLocallyNoetherian_of_coveringMorphismProperty τ (coveringMorphismProperty_of_isCovering B h𝒰 i)
     hX
 
 /-- If a covering family of the big fppf category over `S` has locally Noetherian target, then
 each of its sources is locally Noetherian. -/
 public theorem isLocallyNoetherian_of_isCovering_bigFppfOver (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {E : Covering (BigFppfOver B S hS)}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {E : Covering (BigFppfOver B S hS)}
     (hE : BigFppfOver.IsCovering B S hS E)
-    (hX : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj E.1)) (i : E.2.I₀) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (E.2.X i)) :=
+    (hX : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj E.1)) (i : E.2.I₀) :
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (E.2.X i)) :=
   isLocallyNoetherian_of_isCovering (τ := .fppf) B (𝒰 := ⟨_, _⟩) hE hX i
 
 /-- If `f : X ⟶ Y` is a morphism of the big site over `S` whose underlying morphism of schemes
@@ -112,15 +114,15 @@ is locally of finite type and whose target is locally Noetherian, then its sourc
 Noetherian. -/
 @[ega "IV 1.3.3" "special case"]
 public theorem isLocallyNoetherian_of_locallyOfFiniteType_over (B : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) {X Y : Over (base B S hS)} (f : X ⟶ Y)
-    (hY : IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj Y.left))
-    (hf : LocallyOfFiniteType ((schemeBelowInclusion (cutoff τ B)).map f.left)) :
-    IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj X.left) :=
-  LocallyOfFiniteType.isLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).map f.left)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) {X Y : Over (base B S hS)} (f : X ⟶ Y)
+    (hY : AlgebraicGeometry.IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj Y.left))
+    (hf : AlgebraicGeometry.LocallyOfFiniteType ((schemeBelowInclusion (cutoff τ B)).map f.left)) :
+    AlgebraicGeometry.IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj X.left) :=
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).map f.left)
 
 /-- The functor from the big site over `S` to all schemes preserves fibre products. -/
 private theorem preservesCospans_forget_comp_schemeBelowInclusion (B : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     PreservesLimitsOfShape WalkingCospan
       (Over.forget (base B S hS) ⋙ schemeBelowInclusion (cutoff τ B)) :=
   have : (schemeSizeBelow (cutoff τ B)).IsClosedUnderIsomorphisms :=
@@ -128,7 +130,7 @@ private theorem preservesCospans_forget_comp_schemeBelowInclusion (B : BigSite.{
   have : (schemeSizeBelow (cutoff τ B)).IsClosedUnderLimitsOfShape WalkingCospan := by
     apply ObjectProperty.IsClosedUnderLimitsOfShape.mk'
     rintro _ ⟨F, hF⟩
-    change (limit F).size < cutoff τ B
+    change (AlgebraicGeometry.Scheme.size (limit F)) < cutoff τ B
     rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
     exact Scheme.size_pullback_lt _ _ (hF .left) (hF .right)
   comp_preservesLimitsOfShape _ _
@@ -136,22 +138,23 @@ private theorem preservesCospans_forget_comp_schemeBelowInclusion (B : BigSite.{
 /-- Let `f : X ⟶ Y` and `g : Z ⟶ Y` be morphisms of the big site over `S` with `f` locally of
 finite type on underlying schemes and `Z` locally Noetherian. Then the vertex of a fibre product
 square on `f` and `g` is locally Noetherian. -/
-public theorem isLocallyNoetherian_of_isPullback_over (B : BigSite.{u} τ) (S : Scheme.{u})
-    (hS : S.size < cutoff τ B) {W X Y Z : Over (base B S hS)}
+public theorem isLocallyNoetherian_of_isPullback_over (B : BigSite.{u} τ) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) {W X Y Z : Over (base B S hS)}
     {p : W ⟶ X} {q : W ⟶ Z} {f : X ⟶ Y} {g : Z ⟶ Y} (h : IsPullback p q f g)
-    (hf : LocallyOfFiniteType ((schemeBelowInclusion (cutoff τ B)).map f.left))
-    (hZ : IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj Z.left)) :
-    IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj W.left) := by
-  have : IsLocallyNoetherian
+    (hf : AlgebraicGeometry.LocallyOfFiniteType ((schemeBelowInclusion (cutoff τ B)).map f.left))
+    (hZ : AlgebraicGeometry.IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj Z.left)) :
+    AlgebraicGeometry.IsLocallyNoetherian ((schemeBelowInclusion (cutoff τ B)).obj W.left) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian
       ((Over.forget (base B S hS) ⋙ schemeBelowInclusion (cutoff τ B)).obj Z) := hZ
   have := preservesCospans_forget_comp_schemeBelowInclusion B S hS
-  have : LocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType
       ((Over.forget (base B S hS) ⋙ schemeBelowInclusion (cutoff τ B)).map q) :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType)
       (h.map (Over.forget (base B S hS) ⋙ schemeBelowInclusion (cutoff τ B))) hf
-  exact LocallyOfFiniteType.isLocallyNoetherian
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
     ((Over.forget (base B S hS) ⋙ schemeBelowInclusion (cutoff τ B)).map q)
 
 end AlgebraicGeometry
 
 end
+end Stacks

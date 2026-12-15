@@ -58,7 +58,7 @@ the kernel in seconds.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
@@ -68,7 +68,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 open Stacks.Cohomology.DerivedBaseChange Stacks.DerivedPullback.Composition
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 variable {X'' Y'' : Scheme.{u}}
   (S : Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.{u})
@@ -84,7 +84,7 @@ theorem isGE_derivedPushforward_singleFunctor_zero {X Y : Scheme.{u}} (g : X ⟶
     ((derivedPushforward g.toLRSHom.toShHom).obj ((singleFunctor X.Modules 0).obj M)).IsGE 0 :=
   (DerivedCategory.isGE_iff _ 0).2 fun i hi =>
     isZero_homologyFunctor_derivedPushforward_of_isZero_rightDerivedPlus g M i
-      (Functor.isZero_rightDerivedPlus_of_neg (modulePushforward g.toLRSHom.toShHom) M i hi)
+      (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (modulePushforward g.toLRSHom.toShHom) M i hi)
 
 /-- **The cohomology edge morphism of `Rh_*` is invertible at the derived direct image of a
 quasi-coherent module along a quasi-compact quasi-separated morphism, for `h` affine.** -/
@@ -117,7 +117,7 @@ theorem isIso_lerayTail [F'.IsQuasicoherent] [IsAffineHom h] [IsAffineHom h']
                   (SheafOfModules.{u} (structureSheafRing S.X'.toSheafedSpace)) 0).hom.app
                 ((modulePushforward h'.toLRSHom.toShHom).obj
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
-              Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+              Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
                     (modulePushforward h'.toLRSHom.toShHom) 0).inv.app
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
                 (derivedPushforwardUnit h'.toLRSHom.toShHom).app
@@ -185,7 +185,7 @@ theorem isIso_lerayTail [F'.IsQuasicoherent] [IsAffineHom h] [IsAffineHom h']
       (SheafOfModules.{u} (structureSheafRing S.X'.toSheafedSpace)) 0).hom.app
         ((modulePushforward h'.toLRSHom.toShHom).obj
           ((modulePullback h'.toLRSHom.toShHom).obj F'))) := inferInstance
-  have a2 : IsIso (Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+  have a2 : IsIso (Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
         (modulePushforward h'.toLRSHom.toShHom) 0).inv.app
       ((modulePullback h'.toLRSHom.toShHom).obj F'))) := inferInstance
   have a4 : IsIso ((derivedPushforward h'.toLRSHom.toShHom).map
@@ -211,7 +211,7 @@ and the squares are pasted. -/
 theorem lerayTail_naturality [F'.IsQuasicoherent]
     (φ : (modulePullback h'.toLRSHom.toShHom).obj F' ⟶
       (modulePullback h'.toLRSHom.toShHom).obj F') :
-    ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
         ((modulePushforward h'.toLRSHom.toShHom).map φ) ≫
       ((homologyFunctorDerivedPushforwardIso S.f'
             ((modulePullback h'.toLRSHom.toShHom ⋙
@@ -222,7 +222,7 @@ theorem lerayTail_naturality [F'.IsQuasicoherent]
                   (SheafOfModules.{u} (structureSheafRing S.X'.toSheafedSpace)) 0).hom.app
                 ((modulePushforward h'.toLRSHom.toShHom).obj
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
-              Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+              Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
                     (modulePushforward h'.toLRSHom.toShHom) 0).inv.app
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
                 (derivedPushforwardUnit h'.toLRSHom.toShHom).app
@@ -258,7 +258,7 @@ theorem lerayTail_naturality [F'.IsQuasicoherent]
                   (SheafOfModules.{u} (structureSheafRing S.X'.toSheafedSpace)) 0).hom.app
                 ((modulePushforward h'.toLRSHom.toShHom).obj
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
-              Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+              Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
                     (modulePushforward h'.toLRSHom.toShHom) 0).inv.app
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
                 (derivedPushforwardUnit h'.toLRSHom.toShHom).app
@@ -286,7 +286,7 @@ theorem lerayTail_naturality [F'.IsQuasicoherent]
             (homologyFunctorDerivedPushforwardIso f''
               ((Scheme.Modules.pullback h').obj F') (S.d : ℤ)).hom) ≫
       (Scheme.Modules.pushforward h).map
-        (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).map
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).map
           (X := (Scheme.Modules.pullback h').obj F') (Y := (Scheme.Modules.pullback h').obj F')
           φ) := by
   have q₁ := homologyFunctorDerivedPushforwardIso_inv_naturality S.f'
@@ -294,7 +294,7 @@ theorem lerayTail_naturality [F'.IsQuasicoherent]
   have qa₁ := (singleFunctorIsoCompQh
     (SheafOfModules.{u} (structureSheafRing S.X'.toSheafedSpace)) 0).hom.naturality
       ((modulePushforward h'.toLRSHom.toShHom).map φ)
-  have qa₂ := map_comp_square Qh ((Functor.mapHomotopyCategorySingleFunctor
+  have qa₂ := map_comp_square Qh ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
     (modulePushforward h'.toLRSHom.toShHom) 0).inv.naturality φ)
   have qa₃ := (derivedPushforwardUnit h'.toLRSHom.toShHom).naturality
     ((HomotopyCategory.singleFunctor

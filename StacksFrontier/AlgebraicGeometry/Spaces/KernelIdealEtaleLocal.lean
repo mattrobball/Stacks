@@ -52,16 +52,18 @@ and that is the whole content.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparisons are injective on sections -/
 
@@ -87,7 +89,7 @@ part (1). -/
 theorem injective_baseChangeRingMap_app (sq : IsPullback i f' f g)
     (hg : IsEtale B S hS g.hom) (W : SmallEtale B S hS Y'.obj) :
     Function.Injective (((baseChangeRingMap B S hS i f' f g sq hg).hom.app (op W)).hom) :=
-  ((isIso_iff_bijective ((sectionsFunctor (SmallEtale.topology B S hS Y'.obj) (op W)).map
+  ((isIso_iff_bijective ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y'.obj) (op W)).map
     ((smallEtaleSetPushforwardBaseChangeIso B S hS i f' f g sq hg).hom.app
       (structureSetSheaf B S hS X)))).1 inferInstance).1
 
@@ -174,3 +176,4 @@ end FibreProduct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

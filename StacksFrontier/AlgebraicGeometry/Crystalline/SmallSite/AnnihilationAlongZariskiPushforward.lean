@@ -45,6 +45,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
   functor is an exact functor of triangulated categories
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -57,8 +58,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-  TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
+  _root_.TopologicalSpace Opposite
 
 universe w w' u
 
@@ -66,9 +67,9 @@ noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
-  Functor.natTransCommShiftRightDerivedFunctorPlusUnit
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] DerivedIndexing.commShiftRightDerivedFunctorPlus
+  DerivedIndexing.natTransCommShiftRightDerivedFunctorPlusUnit
+  DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 /-- An additive functor preserves the vanishing of `q • 𝟙`. -/
 private theorem smul_id_map_eq_zero {C D : Type*} [Category C] [Category D] [Preadditive C]
@@ -129,7 +130,7 @@ private theorem exists_cone_iso_map {C D : Type*} [Category C] [Category D] [Pre
     {w' : E' ⟶ (G.obj A)⟦(1 : ℤ)⟧} (hT' : Triangle.mk (G.map α) v' w' ∈ distTriang D) :
     ∃ (E₀ : C) (v₀ : B ⟶ E₀) (w₀ : E₀ ⟶ A⟦(1 : ℤ)⟧), Triangle.mk α v₀ w₀ ∈ distTriang C ∧
       Nonempty (E' ≅ G.obj E₀) := by
-  obtain ⟨E₀, v₀, w₀, hT₀⟩ := distinguished_cocone_triangle α
+  obtain ⟨E₀, v₀, w₀, hT₀⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle α
   have hdist : Triangle.mk (G.map α) (G.map v₀)
         (G.map w₀ ≫ (G.commShiftIso (1 : ℤ)).hom.app A) ∈
       distTriang D :=
@@ -271,3 +272,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

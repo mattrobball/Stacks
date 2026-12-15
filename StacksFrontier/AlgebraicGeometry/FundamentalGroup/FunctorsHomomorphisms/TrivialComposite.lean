@@ -34,7 +34,8 @@ source.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete
 
 universe u v u' v' u'' v'' w
@@ -245,3 +246,4 @@ public theorem comp_hom_eq_one_iff_forall_isFiniteCoproductOfTerminal
     simpa [e1, e2] using hrel.trans (htriv σ (e2 (e1 x)))
 
 end CategoryTheory
+end Stacks

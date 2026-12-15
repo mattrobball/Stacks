@@ -23,10 +23,11 @@ is locally of finite presentation: it is the base change of `i` along the étale
 * [Stacks Project, Tag 085M](https://stacks.math.columbia.edu/tag/085M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -72,3 +73,4 @@ theorem locallyOfFinitePresentation_chartClosedSubscheme
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

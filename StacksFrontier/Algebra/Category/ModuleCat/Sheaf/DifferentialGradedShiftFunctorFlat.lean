@@ -55,13 +55,15 @@ is what the relative tensor product requires.
 * [Stacks Project, Tag 0FRY](https://stacks.math.columbia.edu/tag/0FRY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe u w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -141,3 +143,4 @@ theorem isKFlat_dgShiftFunctor_obj (k : ℤ) (M : DifferentialGradedModule.{u, w
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

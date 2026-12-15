@@ -181,7 +181,7 @@ namespace AlgebraicGeometry.RingedSite
 section Transfer
 
 /-- An isomorphism of complexes is invertible on cohomology in every degree. -/
-theorem isIso_homologyMap_of_iso {A : Type*} [Category A] [Abelian A]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_of_iso {A : Type*} [Category A] [Abelian A]
     {P Q : CochainComplex A ℤ} (e : P ≅ Q) (j : ℤ) :
     IsIso (HomologicalComplex.homologyMap e.hom j) := by
   change IsIso ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map e.hom)
@@ -193,22 +193,22 @@ variable {A B : Type*} [Category A] [Abelian A] [Category B] [Abelian B]
 /-- Composing with an isomorphism of complexes preserves invertibility on cohomology in a
 degree. Stated once generically, because at the use site the two spellings of the source
 complex agree only at default transparency, where `simp` cannot see them. -/
-theorem isIso_homologyMap_comp_iso {A : Type*} [Category A] [Abelian A]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_comp_iso {A : Type*} [Category A] [Abelian A]
     {P Q R : CochainComplex A ℤ} (φ : P ⟶ Q) (e : Q ≅ R) (j : ℤ)
     (h : IsIso (HomologicalComplex.homologyMap φ j)) :
     IsIso (HomologicalComplex.homologyMap (φ ≫ e.hom) j) := by
   rw [HomologicalComplex.homologyMap_comp]
-  have := isIso_homologyMap_of_iso e j
+  have := Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_of_iso e j
   infer_instance
 
 /-- Composing with an isomorphism of complexes preserves epimorphy on cohomology in a
 degree. -/
-theorem epi_homologyMap_comp_iso {A : Type*} [Category A] [Abelian A]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.epi_homologyMap_comp_iso {A : Type*} [Category A] [Abelian A]
     {P Q R : CochainComplex A ℤ} (φ : P ⟶ Q) (e : Q ≅ R) (j : ℤ)
     (h : Epi (HomologicalComplex.homologyMap φ j)) :
     Epi (HomologicalComplex.homologyMap (φ ≫ e.hom) j) := by
   rw [HomologicalComplex.homologyMap_comp]
-  have := isIso_homologyMap_of_iso e j
+  have := Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_of_iso e j
   infer_instance
 
 end Transfer
@@ -224,10 +224,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- Transport from an iterated slice carries a complex which is strictly perfect there to a
 strictly perfect complex on the slice. -/
-private theorem isStrictlyPerfect_sliceBackward
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_sliceBackward
     {P : CochainComplex (SheafOfModules.{w} ((R.over U).over (Over.mk f))) ℤ}
-    (hP : IsStrictlyPerfect ((R.over U).over (Over.mk f)) P) :
-    IsStrictlyPerfect (R.over V)
+    (hP : Stacks.IsStrictlyPerfect ((R.over U).over (Over.mk f)) P) :
+    Stacks.IsStrictlyPerfect (R.over V)
       (((Stacks.SheafOfModules.sliceBackward.{w} R f).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P) :=
   have : Limits.PreservesFiniteColimits (Stacks.SheafOfModules.sliceBackward.{w} R f) :=
@@ -243,17 +243,17 @@ namespace AlgebraicGeometry.RingedSite
 
 section Main
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
 variable [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
 variable [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-attribute [local instance] sliceHasSheafify sliceWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.sliceHasSheafify Stacks.AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
 
 /-- The forgetful functor to rings composes with the sheaf condition on each slice of the site,
 at the spelling `(X.over U).J` of the localized topology. -/
-local instance ovSheafCompose
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.ovSheafCompose
     [∀ U : X.C, (X.J.over U).HasSheafCompose (forget₂ CommRingCat.{0} RingCat.{0})] (U : X.C) :
     (X.over U).J.HasSheafCompose (forget₂ CommRingCat.{0} RingCat.{0}) :=
   (inferInstance : ∀ U : X.C,
@@ -261,13 +261,13 @@ local instance ovSheafCompose
 
 /-- Sheafification of abelian-group presheaves exists on each iterated slice
 `(J.over U).over W`. -/
-local instance iterHasSheafify (U : X.C) (W : Over U) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.iterHasSheafify (U : X.C) (W : Over U) :
     HasSheafify ((X.J.over U).over W) AddCommGrpCat.{w} :=
   W.iteratedSliceEquiv.hasSheafify ((X.J.over U).over W) (X.J.over W.left) AddCommGrpCat.{w}
 
 /-- On each iterated slice `(J.over U).over W`, the morphisms of abelian-group presheaves that
 become isomorphisms after sheafification are exactly the locally bijective ones. -/
-local instance iterWEq (U : X.C) (W : Over U) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.iterWEq (U : X.C) (W : Over U) :
     ((X.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{w} := by
   have : (W.iteratedSliceEquiv.inverse.sheafPushforwardContinuous AddCommGrpCat.{w}
       (X.J.over W.left) ((X.J.over U).over W)).EssSurj :=
@@ -278,51 +278,51 @@ local instance iterWEq (U : X.C) (W : Over U) :
     (Functor.IsDenseSubsite.coverPreserving _ _ _)
 
 /-- Sheafification of abelian-group presheaves exists on each slice of the site `X.over U`. -/
-local instance iterHasSheafifyAll (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.iterHasSheafifyAll (U : X.C) :
     ∀ W : (X.over U).C, HasSheafify ((X.over U).J.over W) AddCommGrpCat.{w} :=
-  fun W => iterHasSheafify X U W
+  fun W => Stacks.AlgebraicGeometry.RingedSite.iterHasSheafify X U W
 
 /-- On each slice of the site `X.over U`, the morphisms of abelian-group presheaves that become
 isomorphisms after sheafification are exactly the locally bijective ones. -/
-local instance iterWEqAll (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.iterWEqAll (U : X.C) :
     ∀ W : (X.over U).C, ((X.over U).J.over W).WEqualsLocallyBijective AddCommGrpCat.{w} :=
-  fun W => iterWEq X U W
+  fun W => Stacks.AlgebraicGeometry.RingedSite.iterWEq X U W
 
 /-- Restriction of sheaves of modules to the slice over `U` preserves finite limits. -/
-local instance ovFunctorLimits (R : Sheaf X.J RingCat.{w}) (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.ovFunctorLimits (R : Sheaf X.J RingCat.{w}) (U : X.C) :
     PreservesFiniteLimits (SheafOfModules.overFunctor.{w} R U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits U
 
 /-- Restriction of sheaves of modules on `X.over U` to each of its slices preserves finite
 limits. -/
-local instance ovFunctorLimitsAll (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.ovFunctorLimitsAll (U : X.C) :
     ∀ W : (X.over U).C,
       PreservesFiniteLimits
         (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O) W) :=
   fun W => Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits W
 
 /-- Restriction of sheaves of modules to the slice over `U` preserves finite colimits. -/
-local instance ovFunctorColimits (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.ovFunctorColimits (U : X.C) :
     PreservesFiniteColimits
       (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits U
 
 /-- Restriction of sheaves of modules on `X.over U` to each of its slices preserves finite
 colimits. -/
-local instance ovFunctorColimitsAll (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.ovFunctorColimitsAll (U : X.C) :
     ∀ W : (X.over U).C,
       PreservesFiniteColimits
         (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O) W) :=
   fun W => Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits W
 
 /-- Restriction along an arrow of the site preserves finite limits. -/
-local instance overMapLimits {U V : X.C} (g : V ⟶ U) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.overMapLimits {U V : X.C} (g : V ⟶ U) :
     PreservesFiniteLimits
       (SheafOfModules.overMap.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteLimits g
 
 /-- Restriction along an arrow of the site preserves finite colimits. -/
-local instance overMapColimits {U V : X.C} (g : V ⟶ U) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.overMapColimits {U V : X.C} (g : V ⟶ U) :
     PreservesFiniteColimits
       (SheafOfModules.overMap.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteColimits g
@@ -334,14 +334,14 @@ variable [hDer : ∀ U : X.C,
 
 /-- The category of sheaves of modules over the restriction of the structure sheaf to `U` has
 a derived category. -/
-local instance locallyOverRingSheafHasDerivedCategory (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.locallyOverRingSheafHasDerivedCategory (U : X.C) :
     HasDerivedCategory.{d'}
       (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :=
   hDer U
 
 /-- The category of sheaves of modules over the structure sheaf of the ringed site `X.over U`
 has a derived category. -/
-local instance ovHasDerived (U : X.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.ovHasDerived (U : X.C) :
     HasDerivedCategory.{d'}
       (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)) :=
   hDer U
@@ -350,7 +350,7 @@ local instance ovHasDerived (U : X.C) :
 sheaf at independent universes. Let `(C, O)` be a ringed site and let `E` be an object of
 `D(O)`. If every object `U` of `C` admits a covering `{V → U}` over each member of which the
 restriction of `E` is `m`-pseudo-coherent, then `E` is `m`-pseudo-coherent. -/
-theorem isPseudoCoherentFrom_of_locally_general
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_locally_general
     (E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (m : ℤ)
     (h : ∀ U : X.C, ∃ S : Presieve U, Sieve.generate S ∈ X.J U ∧
       ∀ ⦃V : X.C⦄ (f : V ⟶ U), S f →
@@ -372,7 +372,7 @@ theorem isPseudoCoherentFrom_of_locally_general
         ∀ ⦃W : X.C⦄ (g : W ⟶ V), T g →
           ∃ P : CochainComplex
               (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)) ℤ,
-            IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) P ∧
+            Stacks.IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) P ∧
             ∃ α : P ⟶ X.restrictComplex K W,
               (∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j)) ∧
               Epi (HomologicalComplex.homologyMap α m) := by
@@ -385,7 +385,7 @@ theorem isPseudoCoherentFrom_of_locally_general
         (SheafOfModules.overFunctor.{w}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V).mapDerivedCategory.mapIso eK
     have hc : (X.over V).IsPseudoCoherentComplexFrom (X.restrictComplex K V) m :=
-      isPseudoCoherentComplexFrom_of_iso_general (X.over V) _ m hV (X.restrictComplex K V) erep
+      Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_of_iso_general (X.over V) _ m hV (X.restrictComplex K V) erep
     obtain ⟨S₁, hS₁, hdata₁⟩ := hc (Over.mk (𝟙 V))
     refine ⟨Presieve.map (Over.forget V) S₁, ?_, ?_⟩
     · rw [Sieve.generate_map_eq_functorPushforward]
@@ -406,11 +406,11 @@ theorem isPseudoCoherentFrom_of_locally_general
         Stacks.SheafOfModules.sliceBackward_preservesFiniteColimits Z.hom
       have : Sb.PreservesHomology := Functor.preservesHomologyOfExact Sb
       refine ⟨Sbc.obj P,
-        isStrictlyPerfect_sliceBackward (Stacks.SheafOfModules.Tensor.ringSheaf X.O) Z.hom hP,
+        Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_sliceBackward (Stacks.SheafOfModules.Tensor.ringSheaf X.O) Z.hom hP,
         Sbc.map α ≫ e.hom, ?_, ?_⟩
       · exact fun j hj =>
-          isIso_homologyMap_comp_iso _ e j (isIso_homologyMap_map Sb α j (hgt j hj))
-      · exact epi_homologyMap_comp_iso _ e m (epi_homologyMap_map Sb α m hep)
+          Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_comp_iso _ e j (Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_map Sb α j (hgt j hj))
+      · exact Stacks.AlgebraicGeometry.RingedSite.epi_homologyMap_comp_iso _ e m (Stacks.AlgebraicGeometry.RingedSite.epi_homologyMap_map Sb α m hep)
   intro U
   obtain ⟨S, hS, hdata⟩ := h U
   have key2 := fun ⦃V : X.C⦄ (f : V ⟶ U) (hf : S f) => key V (hdata f hf)
@@ -426,7 +426,7 @@ theorem isPseudoCoherentFrom_of_locally_general
 
 section DiagonalUniverses
 
-variable (X : RingedSite.{u, u, 0})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, 0})
 variable [HasSheafify X.J AddCommGrpCat.{0}]
 variable [X.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{0}]
@@ -440,7 +440,7 @@ variable [hDer : ∀ U : X.C,
 `D(O)`. If every object `U` of `C` admits a covering `{V → U}` over each member of which the
 restriction of `E` is `m`-pseudo-coherent, then `E` is `m`-pseudo-coherent. -/
 @[stacks 08FU "part (3)"]
-theorem isPseudoCoherentFrom_of_locally
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_locally
     (E : DerivedCategory (SheafOfModules.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (m : ℤ)
     (h : ∀ U : X.C, ∃ S : Presieve U, Sieve.generate S ∈ X.J U ∧
       ∀ ⦃V : X.C⦄ (f : V ⟶ U), S f →
@@ -448,7 +448,7 @@ theorem isPseudoCoherentFrom_of_locally
           ((SheafOfModules.overFunctor.{0}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V).mapDerivedCategory.obj E) m) :
     X.IsPseudoCoherentFrom E m :=
-  isPseudoCoherentFrom_of_locally_general X E m h
+  Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_locally_general X E m h
 
 end DiagonalUniverses
 

@@ -45,11 +45,13 @@ standard model. Both are re-exported here.
 * [Stacks Project, Tag 077P](https://stacks.math.columbia.edu/tag/077P)
 * [Stacks Project, Tag 02N4](https://stacks.math.columbia.edu/tag/02N4)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -57,25 +59,26 @@ universe u
 
 /-- Pullback of all `𝒪_Y`-modules along a morphism of schemes is additive, being a left
 adjoint. -/
-public theorem pullback_additive {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    (Scheme.Modules.pullback f).Additive :=
-  (Scheme.Modules.pullbackPushforwardAdjunction f).left_adjoint_additive
+public theorem pullback_additive {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    (AlgebraicGeometry.Scheme.Modules.pullback f).Additive :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).left_adjoint_additive
 
 /-- Pullback of quasi-coherent modules, followed by the inclusion into all modules, is the
 inclusion followed by pullback of all modules. -/
-public noncomputable def quasicoherentPullbackCompι {X Y : Scheme.{u}} (f : X ⟶ Y) :
+public noncomputable def quasicoherentPullbackCompι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     quasicoherentPullback f ⋙ (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ≅
-      (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ⋙ Scheme.Modules.pullback f :=
+      (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ⋙ AlgebraicGeometry.Scheme.Modules.pullback f :=
   ObjectProperty.liftCompιIso _ _ _
 
 /-- Pushforward of quasi-coherent modules, followed by the inclusion into all modules, is the
 inclusion followed by pushforward of all modules. -/
-public noncomputable def quasicoherentPushforwardCompι {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] :
+public noncomputable def quasicoherentPushforwardCompι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     quasicoherentPushforward f ⋙ (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ≅
-      (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙ Scheme.Modules.pushforward f :=
+      (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙ AlgebraicGeometry.Scheme.Modules.pushforward f :=
   ObjectProperty.liftCompιIso _ _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -25,16 +25,18 @@ quasi-coherent module of Stacks 0E94 is descended along `Z_{a₀} ⟶ X`.
   atlas of `T` is an étale covering of `X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 variable {B : BigFppfSite.{u}} {T : AlgebraicSpaces B integerBase (hZ B)}
@@ -123,3 +125,4 @@ end Glue
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

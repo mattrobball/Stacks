@@ -31,6 +31,7 @@ of the small étale site of an algebraic space, an equivalence of categories.
 * [Stacks Project, Tag 015D](https://stacks.math.columbia.edu/tag/015D)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance]
   AlgebraicGeometry.Space.additive_representedZariskiDirectImageSchemeModules
@@ -44,13 +45,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The unit of `(-)^a ⊣ ε_*` is an isomorphism at a quasi-coherent module** (Stacks 0GN7): it
 is the unit of the associated-module adjunction of the small étale site of the scheme, followed
@@ -58,15 +60,15 @@ by the image of the unit of an equivalence. -/
 theorem isIso_representedAssociatedModuleZariskiAdjunction_unit_app
     (F : ((BigFppfOver.toScheme B S hS).obj U).Modules) (hF : F.IsQuasicoherent) :
     IsIso ((representedAssociatedModuleZariskiAdjunction B S hS U).unit.app F) := by
-  have := _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
+  have := SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⟨F, hF⟩
   rw [show representedAssociatedModuleZariskiAdjunction B S hS U =
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+      (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).comp
         (representedModuleEquivalence.{u, u} B S hS U).toAdjunction from rfl,
     Adjunction.comp_unit_app]
   have : IsIso ((representedModuleEquivalence.{u, u} B S hS U).toAdjunction.unit.app
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj F)) := by
     rw [Equivalence.toAdjunction_unit]
     infer_instance
@@ -112,15 +114,15 @@ theorem subsingleton_ext_modelModulesEquiv_representedAssociatedModule
     [HasExt.{w} ((BigFppfOver.toScheme B S hS).obj U).Modules]
     [HasExt.{w'} (RestrictedModelModules B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)]
     (F G : ((BigFppfOver.toScheme B S hS).obj U).Modules) (hG : G.IsQuasicoherent) (n : ℕ)
-    (h : Subsingleton (Ext.{w} F G n)) :
-    Subsingleton (Ext.{w'}
+    (h : Subsingleton (Abelian.Ext.{w} F G n)) :
+    Subsingleton (Abelian.Ext.{w'}
       ((modelModulesEquiv B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).functor.obj
         ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).obj F))
       ((modelModulesEquiv B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).functor.obj
         ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).obj G)) n) := by
   let _ := HasExt.standard
     (Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-  have : Subsingleton (Ext.{u + 1}
+  have : Subsingleton (Abelian.Ext.{u + 1}
       ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).obj F)
       ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).obj G) n) :=
     (bijective_mapExtAddHom_representedAssociatedModule.{w, u + 1} B S hS U F G hG n).2.subsingleton
@@ -130,3 +132,4 @@ theorem subsingleton_ext_modelModulesEquiv_representedAssociatedModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,13 +55,15 @@ are defined in `StacksFrontier.Cotangent.LichtenbaumSchlessingerComparisonBasic`
 * [Stacks Project, Tag 09CD](https://stacks.math.columbia.edu/tag/09CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -130,10 +132,10 @@ variable (P : Algebra.Presentation A B X T)
 /-- The chain-level comparison of the source: `Algebra.Presentation.lsChainMap` with its
 isomorphisms on `H⁰`, `H^{-1}` and `H^{-2}`. -/
 private def lsChainComparison : LichtenbaumSchlessingerChainComparison.{u, v, w} P where
-  hom := P.lsChainMap
-  isIso_homologyMap_zero := P.isIso_homologyMap_lsChainMap_zero
-  isIso_homologyMap_neg_one := P.isIso_homologyMap_lsChainMap_negOne
-  isIso_homologyMap_neg_two := P.isIso_homologyMap_lsChainMap_negTwo
+  hom := (lsChainMap P)
+  isIso_homologyMap_zero := (isIso_homologyMap_lsChainMap_zero P)
+  isIso_homologyMap_neg_one := (isIso_homologyMap_lsChainMap_negOne P)
+  isIso_homologyMap_neg_two := (isIso_homologyMap_lsChainMap_negTwo P)
 
 /-- **Stacks 09CG.** The canonical map `L_{B/A} → L` in `D(B)`: the class of the map of
 complexes `Algebra.Presentation.lsChainMap`, which is `dψ ⊗ 1`, `λ̄` and `q` in degrees `0`,
@@ -143,7 +145,7 @@ dψ ⊗ 1, λ̄, q built from the choices ψ : P₀ → P and the biderivation �
 public def cotangentToLichtenbaumSchlessinger :
     DerivedCategory.Q.obj (cotangentComplexULift.{u, v, w} A B) ⟶
       DerivedCategory.Q.obj (lichtenbaumSchlessingerComplex P).complex :=
-  DerivedCategory.Q.map P.lsChainMap
+  DerivedCategory.Q.map (lsChainMap P)
 
 /-- The canonical map is an isomorphism on the cohomology of the derived category in every
 degree `≥ -2`. -/
@@ -186,3 +188,4 @@ public theorem truncGECotangentIsoLichtenbaumSchlessinger_fac :
 end Algebra.Presentation
 
 end
+end Stacks

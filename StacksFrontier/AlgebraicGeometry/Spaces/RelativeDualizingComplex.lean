@@ -24,6 +24,7 @@ right adjoint `a'` of `Rf'_*` and its trace map (Stacks 0E5X).
 * `AlgebraicGeometry.Space.RelativeDualizingComplex`: a relative dualizing complex for `X/Y`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -33,11 +34,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -45,8 +47,8 @@ attribute [local instance] AlgebraicGeometry.Space.sheafTensor_additive_inverseI
   AlgebraicGeometry.Space.sheafTensor_obj_additive_inverseImageRingedSite_over
   AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_inverseImageRingedSite_over
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -202,3 +204,4 @@ structure RelativeDualizingComplex {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

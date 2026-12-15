@@ -30,13 +30,15 @@ the small étale site, and the module-coefficient companion of
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe v u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite type locally constant sheaf of `Λ`-modules on the small étale site of a scheme
 `S : Scheme.{u}` with sections in `ModuleCat.{max (u + 1) v} Λ` is the pointwise universe lift of
@@ -44,7 +46,7 @@ one with sections in `ModuleCat.{u + 1} Λ`**, which is again finite type locall
 coefficient ring is assumed `(u + 1)`-small, which is what bounds the size of a finitely
 generated module over it. -/
 theorem exists_isFiniteTypeLocallyConstantModuleSheaf_smallEtale_uliftFunctor_iso
-    (S : Scheme.{u}) (Λ : Type r) [Ring Λ] [Small.{u + 1} Λ]
+    (S : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [Ring Λ] [Small.{u + 1} Λ]
     (F : Sheaf S.smallEtaleTopology (ModuleCat.{max (u + 1) v} Λ))
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, v, r}
       S.smallEtaleTopology Λ F) :
@@ -59,3 +61,4 @@ theorem exists_isFiniteTypeLocallyConstantModuleSheaf_smallEtale_uliftFunctor_is
 end AlgebraicGeometry
 
 end
+end Stacks

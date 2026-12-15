@@ -32,15 +32,17 @@ stage `j`.
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The function `s ↦ 2 ^ 2 ^ max κ s` on cardinals is monotone. -/
 theorem monotone_two_pow_two_pow_max (κ : Cardinal.{u}) :
@@ -67,7 +69,7 @@ chart `thickeningChart … j ⟶ E j` along any point `ξ : h_X ⟶ E j` is repr
 theorem exists_isPullback_thickeningChartπ_app_size_le
     (halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj)
     {U₀ : BigFppfOver B S hS} (u₀ : uliftYoneda.{u + 1}.obj U₀ ⟶ (E.obj o).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) (j : Λ)
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) (j : Λ)
     (X : BigFppfOver B S hS)
     (ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj X ⟶ E.obj j) :
     ∃ (W : BigFppfOver B S hS) (pr : W ⟶ X)
@@ -75,11 +77,11 @@ theorem exists_isPullback_thickeningChartπ_app_size_le
         (thickeningChart B S hS E hthick o ho u₀ halg hu₀).obj j),
       IsPullback c ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map pr)
         ((thickeningChartπ B S hS E hthick o ho u₀ halg hu₀).app j) ξ ∧
-      Etale ((BigFppfOver.toScheme B S hS).map pr) ∧
-      ((BigFppfOver.toScheme B S hS).obj W).size ≤
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map pr) ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤
         (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-          max ((BigFppfOver.toScheme B S hS).obj U₀).size
-            ((BigFppfOver.toScheme B S hS).obj X).size := by
+          max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))
+            (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X)) := by
   classical
   have _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   have := mono_map_hom_of_isRepresentableThickeningULift B S hS E hthick (homOfLE (ho j))
@@ -92,7 +94,7 @@ theorem exists_isPullback_thickeningChartπ_app_size_le
         ((thickeningChart B S hS E hthick o ho u₀ halg hu₀).obj j).obj),
       IsPullback c₀ (uliftYoneda.{u + 1}.map pr)
         ((thickeningChartπ B S hS E hthick o ho u₀ halg hu₀).app j).hom ξ.hom ∧
-      Etale ((BigFppfOver.toScheme B S hS).map pr) :=
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map pr) :=
     ⟨_, _, _, hπ.rep.isPullback ξ.hom, hπ.property_snd ξ.hom⟩
   obtain ⟨W₀, b, e₀, hpb₀, hb⟩ : ∃ (W₀ : BigFppfOver B S hS) (b : W₀ ⟶ W)
       (e₀ : uliftYoneda.{u + 1}.obj W₀ ⟶ (E.obj o).obj),
@@ -105,7 +107,7 @@ theorem exists_isPullback_thickeningChartπ_app_size_le
       IsPullback ν u₀ ((thickeningChartπ B S hS E hthick o ho u₀ halg hu₀).app j).hom
         (E.map (homOfLE (ho j))).hom :=
     have := mono_comp_sheafToPresheaf_map B S hS E hthick (homOfLE (ho j))
-    ⟨_, isPullback_monoPushforward_unit _ u₀⟩
+    ⟨_, CategoryTheory.isPullback_monoPushforward_unit _ u₀⟩
   have hw : (uliftYoneda.{u + 1}.map b ≫ c₀) ≫
       ((thickeningChartπ B S hS E hthick o ho u₀ halg hu₀).app j).hom =
         e₀ ≫ (E.map (homOfLE (ho j))).hom := by
@@ -117,7 +119,7 @@ theorem exists_isPullback_thickeningChartπ_app_size_le
     ⟨uliftYoneda.{u + 1}.preimage (hunit.lift _ _ hw),
       by rw [Functor.map_preimage]; exact hunit.lift_fst _ _ _,
       by rw [Functor.map_preimage]; exact hunit.lift_snd _ _ _⟩
-  let m : W₀ ⟶ pullback (terminal.from U₀) (terminal.from X) :=
+  let m : W₀ ⟶ Limits.pullback (terminal.from U₀) (terminal.from X) :=
     pullback.lift p₁ (b ≫ pr) (terminal.hom_ext _ _)
   have hmono : Mono m := by
     refine ⟨fun {Z} a a' h ↦ ?_⟩
@@ -140,16 +142,16 @@ theorem exists_isPullback_thickeningChartπ_app_size_le
     · rw [← Functor.map_comp, ← Functor.map_comp, hsnd]
   have : Mono ((BigFppfOver.toScheme B S hS).map m) :=
     CategoryTheory.preserves_mono_of_preservesLimit (BigFppfOver.toScheme B S hS) m
-  have hW₀size : ((BigFppfOver.toScheme B S hS).obj W₀).size ≤
+  have hW₀size : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W₀)) ≤
       (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-        max ((BigFppfOver.toScheme B S hS).obj U₀).size
-          ((BigFppfOver.toScheme B S hS).obj X).size :=
+        max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X)) :=
     (size_le_of_mono_double_power ((BigFppfOver.toScheme B S hS).map m)).trans
       (power_le_power_left two_ne_zero (power_le_power_left two_ne_zero
         (Space.size_pullback_le B S hS (terminal.from U₀) (terminal.from X))))
   have hθ : IsHomeomorph ((hb.isHomeomorph).homeomorph _).symm :=
     ((hb.isHomeomorph).homeomorph _).symm.isHomeomorph
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map pr) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map pr) := inferInstance
   have hWsize := Scheme.size_le_max_of_locallyOfFiniteType_of_isHomeomorph
     ((BigFppfOver.toScheme B S hS).map pr) _ hθ
   refine ⟨W, pr, ObjectProperty.homMk c₀, ?_, hpr_et, hWsize.trans (max_le hW₀size ?_)⟩
@@ -161,3 +163,4 @@ theorem exists_isPullback_thickeningChartπ_app_size_le
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

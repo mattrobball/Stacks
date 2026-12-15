@@ -35,6 +35,7 @@ goes to a specialization `x` of `y`, and the local homomorphism `𝒪_{X, x} ⟶
 * [Stacks Project, Tag 0AXJ](https://stacks.math.columbia.edu/tag/0AXJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory IsLocalRing
@@ -42,28 +43,29 @@ open CategoryTheory IsLocalRing
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {R : CommRingCat.{u}} {X : Scheme.{u}} (f : X ⟶ Spec R)
+variable {R : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R)
 
 /-- The canonical map from the base ring to the residue field of a point of a scheme over
 `Spec R`. -/
 def residueAlgebraMap (y : X) : R ⟶ X.residueField y :=
-  StructureSheaf.toStalk R (f y) ≫ f.stalkMap y ≫ X.residue y
+  AlgebraicGeometry.StructureSheaf.toStalk R (f y) ≫ f.stalkMap y ≫ X.residue y
 
 /-- The two maps `Spec κ(y) ⟶ Spec R` agree: through `X`, and through `residueAlgebraMap`. -/
 lemma fromSpecResidueField_comp_eq_SpecMap_residueAlgebraMap (y : X) :
-    X.fromSpecResidueField y ≫ f = Spec.map (residueAlgebraMap f y) := by
-  rw [Scheme.fromSpecResidueField, Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk,
-    Spec.fromSpecStalk_eq', residueAlgebraMap, Spec.map_comp (StructureSheaf.toStalk R (f y))]
+    X.fromSpecResidueField y ≫ f = AlgebraicGeometry.Spec.map (residueAlgebraMap f y) := by
+  rw [AlgebraicGeometry.Scheme.fromSpecResidueField, Category.assoc, ← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk,
+    AlgebraicGeometry.Spec.fromSpecStalk_eq', residueAlgebraMap, AlgebraicGeometry.Spec.map_comp (AlgebraicGeometry.StructureSheaf.toStalk R (f y))]
   exact (Category.assoc _ _ _).symm.trans
-    (congrArg (· ≫ Spec.map (StructureSheaf.toStalk R (f y))) (Spec.map_comp _ _).symm)
+    (congrArg (· ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.StructureSheaf.toStalk R (f y))) (AlgebraicGeometry.Spec.map_comp _ _).symm)
 
 /-- Two ring maps out of a stalk which induce the same morphism to `X` after composing with
 `Spec 𝒪_{X, x} ⟶ X` are equal, the latter being a monomorphism. -/
 lemma eq_of_SpecMap_comp_fromSpecStalk_eq {x : X} {S : CommRingCat.{u}}
     {α β : X.presheaf.stalk x ⟶ S}
-    (h : Spec.map α ≫ X.fromSpecStalk x = Spec.map β ≫ X.fromSpecStalk x) : α = β :=
-  Spec.map_injective ((cancel_mono _).mp h)
+    (h : AlgebraicGeometry.Spec.map α ≫ X.fromSpecStalk x = AlgebraicGeometry.Spec.map β ≫ X.fromSpecStalk x) : α = β :=
+  AlgebraicGeometry.Spec.map_injective ((cancel_mono _).mp h)
 
 /-- An element of a field lying in every valuation subring containing the range of a ring map
 is integral over the source of that map. -/
@@ -92,7 +94,7 @@ lemma isIntegralElem_of_forall_valuationSubring {A K : Type u} [CommRing A] [Fie
   rw [hcomp, ← Polynomial.eval₂_map, hq]
   exact hp
 
-variable [UniversallyClosed f]
+variable [AlgebraicGeometry.UniversallyClosed f]
 
 /-- **A residue function regular along the closure of a point of a scheme universally closed over
 `Spec R` is integral over `R`.** If `γ ∈ κ(y)` is, for every specialization `x` of `y`, the image
@@ -109,27 +111,27 @@ theorem isIntegralElem_residue_of_forall_specializes (y : X) (γ : X.residueFiel
   have hφ : φV ≫ CommRingCat.ofHom (algebraMap V K) = residueAlgebraMap f y := by
     ext; rfl
   have w : X.fromSpecResidueField y ≫ f =
-      Spec.map (CommRingCat.ofHom (algebraMap V K)) ≫ Spec.map φV := by
-    rw [fromSpecResidueField_comp_eq_SpecMap_residueAlgebraMap, ← Spec.map_comp, hφ]
-  have H : ValuativeCriterion.Existence f :=
-    (UniversallyClosed.eq_valuativeCriterion ▸ (inferInstance : UniversallyClosed f) :
-      (ValuativeCriterion.Existence ⊓ @QuasiCompact) f).1
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V K)) ≫ AlgebraicGeometry.Spec.map φV := by
+    rw [fromSpecResidueField_comp_eq_SpecMap_residueAlgebraMap, ← AlgebraicGeometry.Spec.map_comp, hφ]
+  have H : AlgebraicGeometry.ValuativeCriterion.Existence f :=
+    (AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion ▸ (inferInstance : AlgebraicGeometry.UniversallyClosed f) :
+      (AlgebraicGeometry.ValuativeCriterion.Existence ⊓ @AlgebraicGeometry.QuasiCompact) f).1
   obtain ⟨l, hl₁, hl₂⟩ :=
-    (H (ValuativeCommSq.mk (R := V) (K := K) (X.fromSpecResidueField y) (Spec.map φV)
+    (H (AlgebraicGeometry.ValuativeCommSq.mk (R := V) (K := K) (X.fromSpecResidueField y) (AlgebraicGeometry.Spec.map φV)
       ⟨w⟩)).exists_lift
   dsimp only at hl₁ hl₂
   let x := l (closedPoint V)
   have hyx : y ⤳ x := by
-    simp_rw [x, ← Scheme.fromSpecResidueField_apply y (closedPoint K), ← hl₁]
+    simp_rw [x, ← AlgebraicGeometry.Scheme.fromSpecResidueField_apply y (closedPoint K), ← hl₁]
     exact (specializes_closedPoint _).map l.continuous
   obtain ⟨t, ht⟩ := hγ x hyx
-  let ψ : X.presheaf.stalk x ⟶ CommRingCat.of V := Scheme.stalkClosedPointTo l
-  have hl : Spec.map ψ ≫ X.fromSpecStalk x = l := Scheme.Spec_stalkClosedPointTo_fromSpecStalk l
+  let ψ : X.presheaf.stalk x ⟶ CommRingCat.of V := AlgebraicGeometry.Scheme.stalkClosedPointTo l
+  have hl : AlgebraicGeometry.Spec.map ψ ≫ X.fromSpecStalk x = l := AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk l
   have heq : ψ ≫ CommRingCat.ofHom (algebraMap V K) =
       X.presheaf.stalkSpecializes hyx ≫ X.residue y := by
     apply eq_of_SpecMap_comp_fromSpecStalk_eq
-    rw [Spec.map_comp, Category.assoc, hl, hl₁, Spec.map_comp, Category.assoc,
-      Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, hl, hl₁, AlgebraicGeometry.Spec.map_comp, Category.assoc,
+      AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
     rfl
   have hval : algebraMap V K (ψ t) = γ := by
     rw [← ht]
@@ -137,25 +139,25 @@ theorem isIntegralElem_residue_of_forall_specializes (y : X) (γ : X.residueFiel
   rw [← hval]
   exact (ψ t).property
 
-omit [UniversallyClosed f] in
+omit [AlgebraicGeometry.UniversallyClosed f] in
 /-- The map from the base ring to a residue field factors through every stalk at a specialization
 of the point. -/
 lemma residueAlgebraMap_apply {y x : X} (h : y ⤳ x) (a : R) :
     residueAlgebraMap f y a = X.residue y (X.presheaf.stalkSpecializes h
-      ((StructureSheaf.toStalk R (f x) ≫ f.stalkMap x) a)) := by
-  have h1 := Scheme.Hom.stalkSpecializes_stalkMap_apply f y x h
-    (StructureSheaf.toStalk R (f x) a)
-  have h2 : (Spec R).presheaf.stalkSpecializes (f.base.hom.map_specializes h)
-      (StructureSheaf.toStalk R (f x) a) = StructureSheaf.toStalk R (f y) a :=
-    StructureSheaf.toStalk_stalkSpecializes_apply (f.base.hom.map_specializes h) a
+      ((AlgebraicGeometry.StructureSheaf.toStalk R (f x) ≫ f.stalkMap x) a)) := by
+  have h1 := AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap_apply f y x h
+    (AlgebraicGeometry.StructureSheaf.toStalk R (f x) a)
+  have h2 : (AlgebraicGeometry.Spec R).presheaf.stalkSpecializes (f.base.hom.map_specializes h)
+      (AlgebraicGeometry.StructureSheaf.toStalk R (f x) a) = AlgebraicGeometry.StructureSheaf.toStalk R (f y) a :=
+    AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes_apply (f.base.hom.map_specializes h) a
   rw [h2] at h1
-  change X.residue y (f.stalkMap y (StructureSheaf.toStalk R (f y) a)) = _
+  change X.residue y (f.stalkMap y (AlgebraicGeometry.StructureSheaf.toStalk R (f y) a)) = _
   rw [h1]
   rfl
 
 /-- The canonical map to the stalk at a prime sends the elements of the prime to nonunits. -/
 lemma not_isUnit_toStalk (p : PrimeSpectrum R) (a : R) (ha : a ∈ p.asIdeal) :
-    ¬ IsUnit (algebraMap R ((Spec.structureSheaf R).presheaf.stalk p) a) :=
+    ¬ IsUnit (algebraMap R ((AlgebraicGeometry.Spec.structureSheaf R).presheaf.stalk p) a) :=
   (IsLocalization.AtPrime.isUnit_to_map_iff _ p.asIdeal a).not.mpr (not_not.mpr ha)
 
 /-- **A nonzero residue function regular along the closure of a point lying over the closed point
@@ -178,10 +180,10 @@ theorem isUnit_of_residue_eq [IsLocalRing R] (y : X) (hy : f y = closedPoint R)
   -- the image of `R` is a field
   have hker : ∀ a : R, a ∈ maximalIdeal R → ρ a = 0 := by
     intro a ha
-    have h1 : StructureSheaf.toStalk R (f y) a ∈
-        maximalIdeal ((Spec R).presheaf.stalk (f y)) :=
+    have h1 : AlgebraicGeometry.StructureSheaf.toStalk R (f y) a ∈
+        maximalIdeal ((AlgebraicGeometry.Spec R).presheaf.stalk (f y)) :=
       not_isUnit_toStalk (f y) a (by rw [hy]; exact ha)
-    have h2 : f.stalkMap y (StructureSheaf.toStalk R (f y) a) ∈ maximalIdeal _ :=
+    have h2 : f.stalkMap y (AlgebraicGeometry.StructureSheaf.toStalk R (f y) a) ∈ maximalIdeal _ :=
       map_nonunit (f.stalkMap y).hom _ h1
     exact (IsLocalRing.residue_eq_zero_iff _).mpr h2
   have hfield : IsField ρ.range := by
@@ -227,3 +229,4 @@ theorem isUnit_of_residue_eq [IsLocalRing R] (y : X) (hy : f y = closedPoint R)
 end AlgebraicGeometry
 
 end
+end Stacks

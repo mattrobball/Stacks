@@ -37,13 +37,15 @@ The proofs only use that `φ` is flat of relative dimension `0` with `φ^*π^* =
 * [Stacks Project, Tag 0ERU](https://stacks.math.columbia.edu/tag/0ERU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Defs
 
@@ -268,3 +270,4 @@ end Iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

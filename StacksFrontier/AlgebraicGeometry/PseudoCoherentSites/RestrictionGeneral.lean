@@ -119,7 +119,7 @@ namespace AlgebraicGeometry.RingedSite
 
 section StrictlyPerfectGeneral
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
 variable [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -128,10 +128,10 @@ variable [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 /-- Restriction to a slice of the site carries a strictly perfect complex to a strictly perfect
 complex. This repeats a `private` lemma of
 `StacksFrontier/CategoryTheory/Sites/Cohomology/PseudoCoherent/Summands.lean`. -/
-theorem isStrictlyPerfect_over_general (U : X.C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_over_general (U : X.C)
     {P : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-    (hP : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) P) :
-    IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)
+    (hP : Stacks.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) P) :
+    Stacks.IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)
       (X.restrictComplex P U) :=
   have : PreservesFiniteColimits
       (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U) :=
@@ -141,24 +141,24 @@ theorem isStrictlyPerfect_over_general (U : X.C)
 
 /-- **A strictly perfect complex is `n`-pseudo-coherent for every `n`**: the identity of its own
 restriction is an approximation over the total covering. -/
-theorem isPseudoCoherentComplexFrom_of_isStrictlyPerfect_general
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_of_isStrictlyPerfect_general
     (P : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (hP : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) P) (n : ℤ) :
+    (hP : Stacks.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) P) (n : ℤ) :
     X.IsPseudoCoherentComplexFrom P n := by
   intro U
   refine ⟨⊤, by simp, fun V f hf => ?_⟩
-  exact ⟨X.restrictComplex P V, isStrictlyPerfect_over_general X V hP, 𝟙 _,
+  exact ⟨X.restrictComplex P V, Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_over_general X V hP, 𝟙 _,
     fun _ _ => by simp only [HomologicalComplex.homologyMap_id]; infer_instance,
     by simp only [HomologicalComplex.homologyMap_id]; infer_instance⟩
 
 /-- The object of `D(O)` represented by a strictly perfect complex is `n`-pseudo-coherent for
 every `n`. -/
-theorem isPseudoCoherentFrom_Q_of_isStrictlyPerfect_general
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_Q_of_isStrictlyPerfect_general
     [HasDerivedCategory.{d} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
     (P : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (hP : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) P) (n : ℤ) :
+    (hP : Stacks.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) P) (n : ℤ) :
     X.IsPseudoCoherentFrom (DerivedCategory.Q.obj P) n :=
-  ⟨P, isPseudoCoherentComplexFrom_of_isStrictlyPerfect_general X P hP n, ⟨Iso.refl _⟩⟩
+  ⟨P, Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_of_isStrictlyPerfect_general X P hP n, ⟨Iso.refl _⟩⟩
 
 end StrictlyPerfectGeneral
 
@@ -166,7 +166,7 @@ end StrictlyPerfectGeneral
 
 section RestrictionGeneral
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
 variable [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -179,15 +179,15 @@ variable [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 -- `StacksFrontier/CategoryTheory/Sites/Cohomology/PseudoCoherent/LocalNature.lean`, already at a
 -- free sections universe `w`; the declarations are imported, so only the instance attribute has
 -- to be re-enabled here.
-attribute [local instance] sliceHasSheafify sliceWEqualsLocallyBijective
-attribute [local instance] iterHasSheafify iterWEq iterHasSheafifyAll iterWEqAll
-attribute [local instance] overMapLimits overMapColimits ovFunctorLimits ovFunctorColimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.sliceHasSheafify Stacks.AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.iterHasSheafify Stacks.AlgebraicGeometry.RingedSite.iterWEq Stacks.AlgebraicGeometry.RingedSite.iterHasSheafifyAll Stacks.AlgebraicGeometry.RingedSite.iterWEqAll
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.overMapLimits Stacks.AlgebraicGeometry.RingedSite.overMapColimits Stacks.AlgebraicGeometry.RingedSite.ovFunctorLimits Stacks.AlgebraicGeometry.RingedSite.ovFunctorColimits
 
 omit [HasSheafify X.J AddCommGrpCat] [X.J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- **The restriction of an `m`-pseudo-coherent complex to a slice is `m`-pseudo-coherent
 there**, at independent universes. This is the complex-level half of Stacks 08FU, part (3), read
 in the direction which takes pseudo-coherence apart. -/
-theorem isPseudoCoherentComplexFrom_restrictComplex_general
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_restrictComplex_general
     (K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (m : ℤ)
     (hK : X.IsPseudoCoherentComplexFrom K m) (V : X.C) :
@@ -222,8 +222,8 @@ theorem isPseudoCoherentComplexFrom_restrictComplex_general
       Stacks.SheafOfModules.isStrictlyPerfect_sliceEquiv_general
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V W hP,
       Fec.map α ≫ e.hom, fun j hj => ?_, ?_⟩
-    · exact isIso_homologyMap_comp_iso _ e j (isIso_homologyMap_map Fe α j (hiso j hj))
-    · exact epi_homologyMap_comp_iso _ e m (epi_homologyMap_map Fe α m hepi)
+    · exact Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_comp_iso _ e j (Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_map Fe α j (hiso j hj))
+    · exact Stacks.AlgebraicGeometry.RingedSite.epi_homologyMap_comp_iso _ e m (Stacks.AlgebraicGeometry.RingedSite.epi_homologyMap_map Fe α m hepi)
 
 variable [HasDerivedCategory.{d} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
 variable [hRestrDer : ∀ U : X.C,
@@ -232,10 +232,10 @@ variable [hRestrDer : ∀ U : X.C,
 
 -- The derived-category models of the slices, at both spellings; again the `local instance`s of
 -- `StacksFrontier/CategoryTheory/Sites/Cohomology/PseudoCoherent/LocalNature.lean`.
-attribute [local instance] locallyOverRingSheafHasDerivedCategory ovHasDerived
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.locallyOverRingSheafHasDerivedCategory Stacks.AlgebraicGeometry.RingedSite.ovHasDerived
 
 /-- Restriction to a slice carries an isomorphism `E ≅ Q K` to `E|_V ≅ Q (K|_V)`. -/
-private def mapDerivedCategory_overFunctor_iso (V : X.C)
+private def _root_.Stacks.AlgebraicGeometry.RingedSite.mapDerivedCategory_overFunctor_iso (V : X.C)
     {E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     {K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (eK : DerivedCategory.Q.obj K ≅ E) :
@@ -250,7 +250,7 @@ private def mapDerivedCategory_overFunctor_iso (V : X.C)
 /-- **Stacks 08FU, part (3), in the direction which restricts pseudo-coherence to a slice**, at
 independent universes. If an object `E` of `D(O)` is `m`-pseudo-coherent, then its restriction to
 the localized ringed site over any object `V` of `C` is `m`-pseudo-coherent there. -/
-theorem isPseudoCoherentFrom_derivedRestriction_general
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_derivedRestriction_general
     (E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (m : ℤ) (hE : X.IsPseudoCoherentFrom E m) (V : X.C) :
     (X.over V).IsPseudoCoherentFrom
@@ -258,8 +258,8 @@ theorem isPseudoCoherentFrom_derivedRestriction_general
         V).mapDerivedCategory.obj E) m := by
   obtain ⟨K, hK, ⟨eK⟩⟩ := hE
   refine ⟨X.restrictComplex K V,
-    isPseudoCoherentComplexFrom_restrictComplex_general X K m hK V,
-    ⟨mapDerivedCategory_overFunctor_iso X V eK⟩⟩
+    Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_restrictComplex_general X K m hK V,
+    ⟨Stacks.AlgebraicGeometry.RingedSite.mapDerivedCategory_overFunctor_iso X V eK⟩⟩
 
 /-- **Stacks 08FU, part (3), all degrees at once, in the direction which restricts
 pseudo-coherence to a slice**, at independent universes. If an object `E` of `D(O)` is
@@ -273,7 +273,7 @@ pseudo-coherence of `E` already provides, and it stays `m`-pseudo-coherent for e
 `AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_restrictComplex_general`, which is
 itself stated at one complex and an arbitrary degree; so no quantifier swap is needed. -/
 @[stacks 08FU "part (3), all degrees, restriction to a slice"]
-theorem isPseudoCoherent_derivedRestriction_general
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherent_derivedRestriction_general
     (E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hE : X.IsPseudoCoherent E) (V : X.C) :
     (X.over V).IsPseudoCoherent
@@ -281,8 +281,8 @@ theorem isPseudoCoherent_derivedRestriction_general
         V).mapDerivedCategory.obj E) := by
   obtain ⟨K, hK, ⟨eK⟩⟩ := hE
   refine ⟨X.restrictComplex K V,
-    fun m => isPseudoCoherentComplexFrom_restrictComplex_general X K m (hK m) V,
-    ⟨mapDerivedCategory_overFunctor_iso X V eK⟩⟩
+    fun m => Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_restrictComplex_general X K m (hK m) V,
+    ⟨Stacks.AlgebraicGeometry.RingedSite.mapDerivedCategory_overFunctor_iso X V eK⟩⟩
 
 end RestrictionGeneral
 

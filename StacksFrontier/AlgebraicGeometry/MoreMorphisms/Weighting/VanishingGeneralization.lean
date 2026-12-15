@@ -40,13 +40,15 @@ property of the étale neighbourhood produces a point over exactly that `y`.
 * [Stacks Project, Tag 0F3A](https://stacks.math.columbia.edu/tag/0F3A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0H5P**, the step the source leaves as "details omitted" in the proof
 of its converse. A weighting of a locally quasi-finite morphism which vanishes at every point
@@ -55,25 +57,25 @@ of the source lying over a generalization `y` of `f x` vanishes at `x`.
 The source states this only for the base the spectrum of a discrete valuation ring, where `y`
 is the generic point and `f x` the closed point; the argument needs nothing of the base beyond
 the specialization `y ⤳ f x`. -/
-theorem IsWeighting.eq_zero_of_specializes {X Y : Scheme.{u}} {f : X ⟶ Y}
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] {w : X → ℤ} (hw : IsWeighting f w)
+theorem IsWeighting.eq_zero_of_specializes {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] {w : X → ℤ} (hw : IsWeighting f w)
     (x : X) {y : Y} (hy : y ⤳ f x) (hzero : ∀ z : X, f z = y → w z = 0) :
     w x = 0 := by
   classical
   obtain ⟨U, m, D, a, hdata, hcover⟩ := exists_finite_opens_chart_at_point f x
   obtain ⟨p, hpf, hpu⟩ :=
-    Scheme.Pullback.exists_preimage_pullback x U.point U.map_point.symm
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x U.point U.map_point.symm
   obtain ⟨j₀, -⟩ := hcover p hpu hpf
   let V := D j₀
-  let fst : pullback f U.toBase ⟶ X := pullback.fst f U.toBase
-  let π : pullback f U.toBase ⟶ U.scheme := pullback.snd f U.toBase
+  let fst : Limits.pullback f U.toBase ⟶ X := pullback.fst f U.toBase
+  let π : Limits.pullback f U.toBase ⟶ U.scheme := pullback.snd f U.toBase
   let g := V.ι ≫ π
   let j := V.ι ≫ fst
   obtain ⟨hfinite, hfiber, hsource, ⟨ha, hpure⟩⟩ := hdata j₀
-  have : IsFinite g := hfinite
+  have : AlgebraicGeometry.IsFinite g := hfinite
   have hcomm : j ≫ f = g ≫ U.toBase := by
     dsimp [g, j, fst, π]
-    have hh := congrArg (fun k : pullback f U.toBase ⟶ Y => V.ι ≫ k)
+    have hh := congrArg (fun k : Limits.pullback f U.toBase ⟶ Y => V.ι ≫ k)
       (pullback.condition (f := f) (g := U.toBase))
     simpa only [Category.assoc] using hh
   have hlift : pullback.lift j g hcomm = V.ι := by
@@ -90,15 +92,15 @@ theorem IsWeighting.eq_zero_of_specializes {X Y : Scheme.{u}} {f : X ⟶ Y}
   have hLC := hw.isLocallyConstant j g U.toBase hcomm inferInstance
     (by rw [hlift]; infer_instance) hfinite
   obtain ⟨u', hu'spec, hu'map⟩ :=
-    exists_specializes_of_isFlatAt U.toBase U.point (Flat.stalkMap _ _)
+    exists_specializes_of_isFlatAt U.toBase U.point (AlgebraicGeometry.Flat.stalkMap _ _)
       (show y ⤳ U.toBase U.point by rw [U.map_point]; exact hy)
-  have hterm : ∀ q : (V : Scheme.{u}), separableDegreeWeightedFiberTerm g (w ∘ j) u' q = 0 := by
+  have hterm : ∀ q : (V : AlgebraicGeometry.Scheme.{u}), separableDegreeWeightedFiberTerm g (w ∘ j) u' q = 0 := by
     intro q
     by_cases hq : g q = u'
     · rw [separableDegreeWeightedFiberTerm_of_mem_fiber g (w ∘ j) hq]
       have hjy : f (j q) = y := by
         have h1 : f (j q) = U.toBase (g q) := by
-          rw [← Scheme.Hom.comp_apply, hcomm, Scheme.Hom.comp_apply]
+          rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomm, AlgebraicGeometry.Scheme.Hom.comp_apply]
         rw [h1, hq, hu'map]
       simp only [Function.comp_apply, hzero (j q) hjy, zero_mul]
     · exact separableDegreeWeightedFiberTerm_of_notMem_fiber g (w ∘ j) hq
@@ -113,8 +115,8 @@ above the generic point of the base is identically zero.
 
 The source takes the base to be the spectrum of a discrete valuation ring, whose generic point
 is a generalization of both of its points; irreducibility of the base is all that is used. -/
-theorem IsWeighting.eq_zero_of_eq_zero_over_genericPoint {X Y : Scheme.{u}}
-    [IrreducibleSpace Y] {f : X ⟶ Y} [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+theorem IsWeighting.eq_zero_of_eq_zero_over_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}}
+    [IrreducibleSpace Y] {f : X ⟶ Y} [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     {w : X → ℤ} (hw : IsWeighting f w)
     (hzero : ∀ x : X, f x = genericPoint ↥Y → w x = 0) : w = 0 := by
   funext x
@@ -123,3 +125,4 @@ theorem IsWeighting.eq_zero_of_eq_zero_over_genericPoint {X Y : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -75,7 +75,7 @@ nonzerodivisor, is `Stacks.Divisors.hom_normalQuotient_divisorSheaf_eq_zero`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open Opposite TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (StructureSheafModules derivedSheafHom ringedSite)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -98,7 +98,7 @@ the contravariant variable of the derived internal Hom bifunctor. -/
 def derivedSheafHomPushforwardStructureSheafIsoDualVertex :
     derivedSheafHomPushforwardStructureSheaf D ≅
       ((derivedSheafHom X.sheaf).flip.obj
-          (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
         (op (divisorIdealShortComplex_shortExact D).singleTriangle.obj₃) :=
   ((derivedSheafHom X.sheaf).mapIso (Iso.op
       (((modulePushforward (closedQuotient D).i).mapDerivedCategorySingleFunctor 0).app
@@ -117,7 +117,7 @@ def normalShiftToDualTriangleVertex :
         ((DerivedCategory.singleFunctor D.subscheme.Modules 1).obj
           ((Scheme.Modules.pullback D.subschemeι).obj (divisorSheaf D))) ⟶
       ((derivedSheafHom X.sheaf).flip.obj
-          (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
         (op (divisorIdealShortComplex_shortExact D).singleTriangle.obj₃) :=
   pushforwardNormalShiftToDerivedSheafHom D ≫
     (derivedSheafHomPushforwardStructureSheafIsoDualVertex D).hom

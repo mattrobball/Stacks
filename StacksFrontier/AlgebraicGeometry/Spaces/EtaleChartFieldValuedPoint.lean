@@ -27,11 +27,12 @@ No decency, quasi-compactness or quasi-separatedness hypothesis is needed.
   single fppf covering morphism are equal.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped Cardinal
+open scoped _root_.Cardinal
 
 universe u
 
@@ -228,7 +229,7 @@ theorem exists_affine_etale_chart_of_fieldValuedPoint
     (BigFppfOver.toScheme B S hS).map (l ≫ π) with hf
   have hfw : f ≫ V.hom.hom = algKL ≫ p.toBase :=
     congrArg (fun k => k.hom) (Over.w (l ≫ π))
-  set f' : Spec (CommRingCat.of L) ⟶ pullback V.hom.hom p.toBase :=
+  set f' : Spec (CommRingCat.of L) ⟶ Limits.pullback V.hom.hom p.toBase :=
     pullback.lift f algKL hfw with hf'
   have hf'inv : ∀ γ : L ≃ₐ[p.carrier] L,
       Spec.map (CommRingCat.ofHom γ.toRingHom) ≫ f' = f' := by
@@ -238,7 +239,7 @@ theorem exists_affine_etale_chart_of_fieldValuedPoint
     · rw [Category.assoc, hf', pullback.lift_snd, halgKL,
         specMap_algEquiv_comp_specMap_algebraMap]
   obtain ⟨G, hG⟩ := AlgebraicGeometry.exists_specMap_comp_eq_of_isGaloisInvariant p.carrier L
-    (pullback V.hom.hom p.toBase) f' hf'inv
+    (Limits.pullback V.hom.hom p.toBase) f' hf'inv
   have hGsnd : G ≫ pullback.snd V.hom.hom p.toBase = 𝟙 _ := by
     have hkey : algKL ≫ G ≫ pullback.snd V.hom.hom p.toBase = algKL := by
       rw [← Category.assoc, hG, hf', pullback.lift_snd]
@@ -297,3 +298,4 @@ theorem exists_affine_etale_chart_of_fieldValuedPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

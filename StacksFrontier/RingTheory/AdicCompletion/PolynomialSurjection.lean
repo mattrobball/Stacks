@@ -42,11 +42,13 @@ surjectivity modulo `𝔪_R` to surjectivity.
 * [Stacks Project, Tag 07XC](https://stacks.math.columbia.edu/tag/07XC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- The adic completion of a ring is a tower over itself through the identity, which is
 the scalar tower needed to compare the completion's own module structures. -/
@@ -251,3 +253,4 @@ theorem exists_surjective_adicCompletionMap
 end AdicCompletion
 
 end
+end Stacks

@@ -54,9 +54,10 @@ base-changed basis `Algebra.TensorProduct.basis`.  The `Module R S` instance tha
 * [Stacks Project, Tag 0BDI](https://stacks.math.columbia.edu/tag/0BDI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u v
 
@@ -290,3 +291,4 @@ theorem isConstructible_fibreBetti_preimage {R : Type u} [CommRing R]
 end StacksDraft.Perfect
 
 end
+end Stacks

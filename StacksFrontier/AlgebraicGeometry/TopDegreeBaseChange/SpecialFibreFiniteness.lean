@@ -340,7 +340,7 @@ private theorem isFiniteType_directImageStructureSheaf_of_flat {X A T : Scheme.{
     (directImageStructureSheaf h).IsFiniteType := by
   obtain ⟨S₀, Y₀, X₀, q₀, f₀, π, πY, πX, hN, hA0, hq0, hf0, hflat0, hsqY, hsqX⟩ :=
     exists_noetherianModel h qA
-  have _ : IsNoetherian S₀ := hN
+  have _ : AlgebraicGeometry.IsNoetherian S₀ := hN
   have _ : LocallyOfFinitePresentation q₀ := hq0
   have _ : IsProper f₀ := hf0
   have _ : Flat (f₀ ≫ q₀) := hflat0

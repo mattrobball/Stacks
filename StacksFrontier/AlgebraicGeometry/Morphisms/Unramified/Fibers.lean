@@ -45,32 +45,34 @@ change along the inclusion of the residue field of the base point.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem isReduced_of_formallyUnramified_over_field
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [FormallyUnramified f] [LocallyOfFiniteType f] : IsReduced X := by
-  wlog hX : ∃ A : CommRingCat.{u}, X = Spec A generalizing X
-  · rw [IsReduced.iff_of_openCover X X.affineCover]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.FormallyUnramified f] [AlgebraicGeometry.LocallyOfFiniteType f] : AlgebraicGeometry.IsReduced X := by
+  wlog hX : ∃ A : CommRingCat.{u}, X = AlgebraicGeometry.Spec A generalizing X
+  · rw [AlgebraicGeometry.IsReduced.iff_of_openCover X X.affineCover]
     intro i
-    have hF : FormallyUnramified (X.affineCover.f i ≫ f) :=
-      MorphismProperty.comp_mem @FormallyUnramified _ _
-        (inferInstanceAs (FormallyUnramified (X.affineCover.f i))) inferInstance
-    have hL : LocallyOfFiniteType (X.affineCover.f i ≫ f) :=
-      MorphismProperty.comp_mem @LocallyOfFiniteType _ _
-        (inferInstanceAs (LocallyOfFiniteType (X.affineCover.f i))) inferInstance
+    have hF : AlgebraicGeometry.FormallyUnramified (X.affineCover.f i ≫ f) :=
+      MorphismProperty.comp_mem @AlgebraicGeometry.FormallyUnramified _ _
+        (inferInstanceAs (AlgebraicGeometry.FormallyUnramified (X.affineCover.f i))) inferInstance
+    have hL : AlgebraicGeometry.LocallyOfFiniteType (X.affineCover.f i ≫ f) :=
+      MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFiniteType _ _
+        (inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (X.affineCover.f i))) inferInstance
     exact this (f := X.affineCover.f i ≫ f) ⟨_, rfl⟩
   obtain ⟨A, rfl⟩ := hX
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective f
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective f
   algebraize [φ.hom]
   have : Algebra.FormallyUnramified k A :=
-    (HasRingHomProperty.Spec_iff (P := @FormallyUnramified) (φ := φ)).mp inferInstance
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.FormallyUnramified) (φ := φ)).mp inferInstance
   have : Algebra.FiniteType k A :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType) (φ := φ)).mp inferInstance
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType) (φ := φ)).mp inferInstance
   have : Algebra.EssFiniteType k A := inferInstance
   have : _root_.IsReduced A := Algebra.FormallyUnramified.isReduced_of_field k A
   infer_instance
@@ -81,89 +83,89 @@ private theorem unramified_coproduct_spectra_finite_separable
     [hFin : ∀ i, Module.Finite k (K i)]
     [hSep : ∀ i, Algebra.IsSeparable k (K i)] :
     Unramified
-      (Sigma.desc fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) := by
+      (Sigma.desc fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) := by
   let (i : I) : Field (K i) := hK i
   let (i : I) : Algebra k (K i) := hAlg i
   let (i : I) : Module.Finite k (K i) := hFin i
   let (i : I) : Algebra.IsSeparable k (K i) := hSep i
-  let : IsZariskiLocalAtSource
-      (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.FiniteType)
-  let : IsZariskiLocalAtSource
-      (@FormallyUnramified : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.FormallyUnramified)
-  let g (i : I) : Scheme.{u} := Spec (.of (K i))
+  let : AlgebraicGeometry.IsZariskiLocalAtSource
+      (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.FiniteType)
+  let : AlgebraicGeometry.IsZariskiLocalAtSource
+      (@AlgebraicGeometry.FormallyUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.FormallyUnramified)
+  let g (i : I) : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (K i))
   let 𝒰 : (∐ g).OpenCover := {
     I₀ := I
     X := g
     f := Sigma.ι g
     mem₀ := by
-      rw [Scheme.presieve₀_mem_precoverage_iff]
+      rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
       refine ⟨fun x ↦ ?_, fun _ ↦ inferInstance⟩
-      obtain ⟨⟨i, y⟩, hy⟩ := (sigmaMk g).surjective x
+      obtain ⟨⟨i, y⟩, hy⟩ := (AlgebraicGeometry.sigmaMk g).surjective x
       refine ⟨i, ?_⟩
       change x ∈ Set.range (Sigma.ι g i)
-      exact ⟨y, by simpa only [sigmaMk_mk] using hy⟩ }
+      exact ⟨y, by simpa only [AlgebraicGeometry.sigmaMk_mk] using hy⟩ }
   apply (unramified_iff_locallyOfFiniteType_and_formallyUnramified _).mpr
   constructor
-  · rw [IsZariskiLocalAtSource.iff_of_openCover
-      (P := (@LocallyOfFiniteType : MorphismProperty Scheme.{u})) 𝒰]
+  · rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover
+      (P := (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u})) 𝒰]
     intro i
-    change LocallyOfFiniteType (Sigma.ι g i ≫ Sigma.desc _)
-    rw [Sigma.ι_comp_desc, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    change AlgebraicGeometry.LocallyOfFiniteType (Sigma.ι g i ≫ Sigma.desc _)
+    rw [Sigma.ι_comp_desc, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     exact (RingHom.finiteType_algebraMap).mpr inferInstance
-  · rw [IsZariskiLocalAtSource.iff_of_openCover
-      (P := (@FormallyUnramified : MorphismProperty Scheme.{u})) 𝒰]
+  · rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover
+      (P := (@AlgebraicGeometry.FormallyUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u})) 𝒰]
     intro i
-    change FormallyUnramified (Sigma.ι g i ≫ Sigma.desc _)
-    rw [Sigma.ι_comp_desc, HasRingHomProperty.Spec_iff (P := @FormallyUnramified)]
+    change AlgebraicGeometry.FormallyUnramified (Sigma.ι g i ≫ Sigma.desc _)
+    rw [Sigma.ι_comp_desc, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.FormallyUnramified)]
     exact (RingHom.formallyUnramified_algebraMap).mpr
       (Algebra.FormallyUnramified.of_isSeparable k (K i))
 
 private theorem isField_sections_singleton
-    {X : Scheme.{u}} [IsReduced X] [DiscreteTopology X] (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] [DiscreteTopology X] (x : X) :
     IsField Γ(X, (⟨{x}, isOpen_discrete _⟩ : X.Opens)) := by
   let U : X.Opens := ⟨{x}, isOpen_discrete _⟩
-  have hU : IsAffineOpen U := IsAffineOpen.of_subsingleton (Set.subsingleton_singleton)
+  have hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.IsAffineOpen.of_subsingleton (Set.subsingleton_singleton)
   have hr : Set.range hU.fromSpec = ({x} : Set X) := by
     simp [U, hU.range_fromSpec]
   obtain ⟨y, -⟩ : x ∈ Set.range hU.fromSpec := by simp [hr]
   have : Nontrivial Γ(X, U) := PrimeSpectrum.nontrivial y
   have : _root_.IsReduced Γ(X, U) :=
-    (affine_isReduced_iff _).mp (isReduced_of_isOpenImmersion hU.fromSpec)
-  have h (a : Spec Γ(X, U)) : hU.fromSpec a = x := by
+    (AlgebraicGeometry.affine_isReduced_iff _).mp (AlgebraicGeometry.isReduced_of_isOpenImmersion hU.fromSpec)
+  have h (a : AlgebraicGeometry.Spec Γ(X, U)) : hU.fromSpec a = x := by
     have : hU.fromSpec a ∈ Set.range hU.fromSpec := ⟨a, rfl⟩
     simpa [hr] using this
-  have : Subsingleton (Spec Γ(X, U)) :=
+  have : Subsingleton (AlgebraicGeometry.Spec Γ(X, U)) :=
     ⟨fun a b ↦ hU.fromSpec.isOpenEmbedding.injective ((h a).trans (h b).symm)⟩
   have hs : Subsingleton (PrimeSpectrum Γ(X, U)) := by
-    change Subsingleton (Spec Γ(X, U))
+    change Subsingleton (AlgebraicGeometry.Spec Γ(X, U))
     infer_instance
   exact PrimeSpectrum.subsingleton_iff_isField_of_isReduced.mp hs
 
 private theorem finite_separable_sections_over_field
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [Unramified f] (U : X.Opens) (hU : IsAffineOpen U)
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [Unramified f] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (hField : IsField Γ(X, U)) :
     letI : Algebra k Γ(X, U) :=
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom).toAlgebra
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom).toAlgebra
     Module.Finite k Γ(X, U) ∧ Algebra.IsSeparable k Γ(X, U) := by
-  have : FormallyUnramified f := formallyUnramified_of_unramified f
+  have : AlgebraicGeometry.FormallyUnramified f := formallyUnramified_of_unramified f
   let : Field Γ(X, U) := hField.toField
-  let φ := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom
+  let φ := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom
   let : Algebra k Γ(X, U) := φ.toAlgebra
-  have hsurj : Function.Surjective (Scheme.ΓSpecIso (.of k)).inv.hom :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of k)).inv).2
+  have hsurj : Function.Surjective (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).2
   have hft : φ.FiniteType := by
     simpa only [φ, CommRingCat.hom_comp] using
       RingHom.FiniteType.comp
-        (f.finiteType_appLE (isAffineOpen_top _) hU le_top)
+        (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hU le_top)
         (RingHom.FiniteType.of_surjective _ hsurj)
   have hfu : φ.FormallyUnramified := by
     simpa only [φ, CommRingCat.hom_comp] using
       RingHom.FormallyUnramified.comp
         (RingHom.FormallyUnramified.of_surjective hsurj)
-        (f.formallyUnramified_appLE (isAffineOpen_top _) hU le_top)
+        (f.formallyUnramified_appLE (AlgebraicGeometry.isAffineOpen_top _) hU le_top)
   have : Algebra.FiniteType k Γ(X, U) :=
     (RingHom.finiteType_algebraMap).mp (show (algebraMap k Γ(X, U)).FiniteType from hft)
   have : Algebra.EssFiniteType k Γ(X, U) := inferInstance
@@ -174,38 +176,38 @@ private theorem finite_separable_sections_over_field
     Algebra.FormallyUnramified.isSeparable k Γ(X, U)⟩
 
 private theorem fromSpec_comp_to_field
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : Algebra k Γ(X, U) :=
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom).toAlgebra
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom).toAlgebra
     hU.fromSpec ≫ f =
-      Spec.map (CommRingCat.ofHom (algebraMap k Γ(X, U))) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(X, U))) := by
   let : Algebra k Γ(X, U) :=
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom).toAlgebra
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom).toAlgebra
   change hU.fromSpec ≫ f =
-    Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top)
-  simpa only [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv,
-    ← Spec.map_comp] using
-    (IsAffineOpen.SpecMap_appLE_fromSpec f (isAffineOpen_top _) hU le_top).symm
+    AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top)
+  simpa only [AlgebraicGeometry.IsAffineOpen.fromSpec_top, AlgebraicGeometry.Scheme.isoSpec_Spec_inv,
+    ← AlgebraicGeometry.Spec.map_comp] using
+    (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f (AlgebraicGeometry.isAffineOpen_top _) hU le_top).symm
 
 /-- **Stacks Project, Tag 02G7, part (1).** A morphism to the spectrum of a field is unramified
 if and only if its source is, over that spectrum, a coproduct of spectra of finite separable
 field extensions. -/
 @[stacks 02G7 "part (1)", ega "IV 17.15.11" "b) <=> c)", sga "3 XI 1.3" "(a)<=>(e) over field"]
 public theorem unramified_iff_iso_coproduct_spectra_finite_separable
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     Unramified f ↔
       ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i))
         (_ : ∀ i, Algebra k (K i)) (_ : ∀ i, Module.Finite k (K i))
         (_ : ∀ i, Algebra.IsSeparable k (K i))
-        (e : X ≅ ∐ fun i ↦ Spec (.of (K i))),
-        e.hom ≫ Sigma.desc (fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) = f := by
+        (e : X ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
+        e.hom ≫ Sigma.desc (fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) = f := by
   constructor
   · intro hf
     let : Unramified f := hf
-    let : LocallyQuasiFinite f := inferInstance
-    let s : Spec (.of k) := IsLocalRing.closedPoint k
-    have : Subsingleton (Spec (.of k)) := by
+    let : AlgebraicGeometry.LocallyQuasiFinite f := inferInstance
+    let s : AlgebraicGeometry.Spec (.of k) := IsLocalRing.closedPoint k
+    have : Subsingleton (AlgebraicGeometry.Spec (.of k)) := by
       change Subsingleton (PrimeSpectrum k)
       infer_instance
     have hs : f ⁻¹' {s} = (Set.univ : Set X) := by
@@ -214,39 +216,39 @@ public theorem unramified_iff_iso_coproduct_spectra_finite_separable
     have : DiscreteTopology X := by
       rw [← isDiscrete_univ_iff]
       simpa only [hs] using f.isDiscrete_preimage_singleton s
-    have : FormallyUnramified f := formallyUnramified_of_unramified f
-    have : IsReduced X := isReduced_of_formallyUnramified_over_field k f
+    have : AlgebraicGeometry.FormallyUnramified f := formallyUnramified_of_unramified f
+    have : AlgebraicGeometry.IsReduced X := isReduced_of_formallyUnramified_over_field k f
     let U (x : X) : X.Opens := ⟨{x}, isOpen_discrete _⟩
     let K (x : X) : Type u := Γ(X, U x)
-    have hU (x : X) : IsAffineOpen (U x) :=
-      IsAffineOpen.of_subsingleton Set.subsingleton_singleton
+    have hU (x : X) : AlgebraicGeometry.IsAffineOpen (U x) :=
+      AlgebraicGeometry.IsAffineOpen.of_subsingleton Set.subsingleton_singleton
     let hK (x : X) : Field (K x) := (isField_sections_singleton x).toField
     let hAlg (x : X) : Algebra k (K x) :=
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U x) le_top).hom).toAlgebra
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U x) le_top).hom).toAlgebra
     have hFS (x : X) := finite_separable_sections_over_field k f (U x) (hU x)
       (isField_sections_singleton x)
     have hFin (x : X) : Module.Finite k (K x) := (hFS x).1
     have hSep (x : X) : Algebra.IsSeparable k (K x) := (hFS x).2
-    let g (x : X) : Spec (.of (K x)) ⟶ X := (hU x).fromSpec
-    have (x : X) : IsOpenImmersion (g x) := inferInstance
+    let g (x : X) : AlgebraicGeometry.Spec (.of (K x)) ⟶ X := (hU x).fromSpec
+    have (x : X) : AlgebraicGeometry.IsOpenImmersion (g x) := inferInstance
     have hRange (x : X) : (g x).opensRange = U x := (hU x).opensRange_fromSpec
     have hcov : ⨆ x, (g x).opensRange = ⊤ := by
       simp_rw [hRange]
       ext y
       simp [U]
-    have hdisj : Pairwise (fun i j ↦ Disjoint (g i).opensRange (g j).opensRange) := by
+    have hdisj : _root_.Pairwise (fun i j ↦ Disjoint (g i).opensRange (g j).opensRange) := by
       intro i j hij
       rw [hRange i, hRange j]
       simp [U, disjoint_iff, hij]
     have hcolimit : Nonempty (IsColimit (Cofan.mk X g)) :=
-      nonempty_isColimit_cofanMk_of g hcov hdisj
+      AlgebraicGeometry.nonempty_isColimit_cofanMk_of g hcov hdisj
     let : IsIso (Sigma.desc g) :=
       (Cofan.nonempty_isColimit_iff_isIso_sigmaDesc (Cofan.mk X g)).mp hcolimit
-    let e : X ≅ ∐ fun x ↦ Spec (.of (K x)) := (asIso (Sigma.desc g)).symm
+    let e : X ≅ ∐ fun x ↦ AlgebraicGeometry.Spec (.of (K x)) := (asIso (Sigma.desc g)).symm
     refine ⟨X, K, hK, hAlg, hFin, hSep, e, ?_⟩
     rw [← cancel_epi e.inv]
     rw [← Category.assoc, e.inv_hom_id, Category.id_comp]
-    change Sigma.desc (fun i ↦ Spec.map
+    change Sigma.desc (fun i ↦ AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k (K i)))) = Sigma.desc g ≫ f
     apply Sigma.hom_ext
     intro i
@@ -268,14 +270,14 @@ public theorem unramified_iff_iso_coproduct_spectra_finite_separable
 residue field of the base point, a coproduct of spectra of finite separable field extensions. -/
 @[stacks 02G7 "part (2)", sga "3 XI 1.3" "(a) => (e)"]
 public theorem Unramified.exists_iso_fiber_coproduct_spectra_finite_separable
-    {X S : Scheme.{u}} (f : X ⟶ S) [Unramified f] (s : S) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [Unramified f] (s : S) :
     ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i))
       (_ : ∀ i, Algebra (S.residueField s) (K i))
       (_ : ∀ i, Module.Finite (S.residueField s) (K i))
       (_ : ∀ i, Algebra.IsSeparable (S.residueField s) (K i))
-      (e : f.fiber s ≅ ∐ fun i ↦ Spec (.of (K i))),
+      (e : f.fiber s ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
       e.hom ≫ Sigma.desc (fun i ↦
-        Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
         f.fiberToSpecResidueField s := by
   have hfiber : Unramified (f.fiberToSpecResidueField s) := by
     change Unramified (pullback.snd f (S.fromSpecResidueField s))
@@ -285,3 +287,4 @@ public theorem Unramified.exists_iso_fiber_coproduct_spectra_finite_separable
     (S.residueField s) (f.fiberToSpecResidueField s)).mp hfiber
 
 end AlgebraicGeometry
+end Stacks

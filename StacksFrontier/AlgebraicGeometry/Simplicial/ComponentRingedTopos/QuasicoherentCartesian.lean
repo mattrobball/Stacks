@@ -90,7 +90,7 @@ component structure sheaf `O_n` that Stacks 0D7M asks quasi-coherence over.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.CategoryTheory
 
@@ -172,27 +172,27 @@ namespace CategoryTheory.SimplicialSiteSituation
 
 universe u
 
-variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
 
 section Modules
 
 /-- Abelian sheaves on the total site are sheafifiable at the site universe, the total category
 being small there. -/
-local instance hasWeakSheafifyTotalQuasicoherentCartesian :
+local instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyTotalQuasicoherentCartesian :
     HasWeakSheafify S.totalTopology AddCommGrpCat.{u} :=
-  (GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} S.totalTopology).isRightAdjoint
+  (Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} S.totalTopology).isRightAdjoint
 
 /-- On the total site at the site universe, the maps inverted by sheafification of abelian
 sheaves are exactly the locally bijective ones. -/
-local instance wEqualsLocallyBijectiveTotalQuasicoherentCartesian :
+local instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.wEqualsLocallyBijectiveTotalQuasicoherentCartesian :
     S.totalTopology.WEqualsLocallyBijective AddCommGrpCat.{u} :=
   letI : HasSheafify ((equivSmallModel.{u} (S.totalCategory : Type u)).inverse.inducedTopology
       S.totalTopology) AddCommGrpCat.{u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} _
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} _
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u, u + 1, u}
     S.totalTopology
 
-attribute [local instance] hasWeakSheafifyComponent
+attribute [local instance] Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
 
 /-- **The right-hand side of Stacks 0D7M.** A sheaf of `O`-modules on the total site of a
 simplicial-site situation is cartesian in the sense of Stacks 07TF (2) and each of its
@@ -205,10 +205,10 @@ total site; that equivalence is not proved in this development. -/
 03DL (6). Neither direction of the equivalence with quasi-coherence of `F` on the total site \
 is proved: both need a localization of the total site at an object, which the development \
 does not have"]
-noncomputable abbrev IsCartesianWithQuasicoherentComponents
+noncomputable abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.IsCartesianWithQuasicoherentComponents
     (F : SheafOfModules.{u} (S.totalRingSheaf O)) : Prop :=
   S.IsCartesianModule O F ∧
-    ∀ n : SimplexCategory, (S.componentModule O F n).IsQuasicoherentOnSite
+    ∀ n : SimplexCategory, (Stacks.SheafOfModules.IsQuasicoherentOnSite (S.componentModule O F n))
 
 end Modules
 

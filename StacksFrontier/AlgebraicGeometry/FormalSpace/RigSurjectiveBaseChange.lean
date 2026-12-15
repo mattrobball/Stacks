@@ -58,15 +58,17 @@ elsewhere in this part of the library.
 * [Stacks Project, Tag 0AQS](https://stacks.math.columbia.edu/tag/0AQS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AQS.** Let `f : X ⟶ Y` and `g : Z ⟶ Y` be morphisms of formal algebraic spaces
 over `S` which are locally of finite type. A base change `p : W ⟶ Z` of `f` along `g` is
@@ -107,3 +109,4 @@ theorem IsRigSurjective.pullback_fst {X Y Z : FppfSheaf B S hS} (g : Z ⟶ Y) (f
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

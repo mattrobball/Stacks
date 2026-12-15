@@ -34,9 +34,10 @@ t-structure on the derived category.
 * [Stacks Project, Tag 0D6M](https://stacks.math.columbia.edu/tag/0D6M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w
 
@@ -45,7 +46,7 @@ universe v u w
 truncations.  This is the system whose derived limit Stacks 0D62 and Stacks 0D6M compare with
 `E`. -/
 def truncGETower (A : Type u) [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
-    (E : DerivedCategory A) : Functor ℕᵒᵖ (DerivedCategory A) :=
+    (E : DerivedCategory A) : CategoryTheory.Functor ℕᵒᵖ (DerivedCategory A) :=
   Functor.ofOpSequence
     (X := fun n : ℕ ↦ (DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).obj E) fun n ↦
     (DerivedCategory.TStructure.t.natTransTruncGEOfLE
@@ -69,3 +70,4 @@ theorem truncGETower_map_succ (A : Type u) [Category.{v} A] [Abelian A]
   Functor.ofOpSequence_map_homOfLE_succ _ n
 
 end
+end Stacks

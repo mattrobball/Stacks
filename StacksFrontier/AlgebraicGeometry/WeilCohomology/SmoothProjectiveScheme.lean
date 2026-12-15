@@ -48,7 +48,7 @@ namespace Stacks.WeilCohomology
 /-- **Smooth projective schemes over `k`**: schemes over `k` whose structure morphism is smooth
 and projective (Tag 01W8). They need not be irreducible, connected or nonempty. -/
 def SmoothProjectiveScheme (k : Type u) [Field k] : ObjectProperty (Over (Spec (.of k))) :=
-  fun X => Smooth X.hom ∧ IsProjective X.hom
+  fun X => Smooth X.hom ∧ AlgebraicGeometry.IsProjective X.hom
 
 namespace SmoothProjectiveScheme
 
@@ -63,7 +63,7 @@ theorem smooth (X : (SmoothProjectiveScheme k).FullSubcategory) : Smooth X.obj.h
 
 /-- The structure morphism of a smooth projective scheme over `k` is projective. -/
 theorem isProjective (X : (SmoothProjectiveScheme k).FullSubcategory) :
-    IsProjective X.obj.hom := X.property.2
+    AlgebraicGeometry.IsProjective X.obj.hom := X.property.2
 
 /-- Smoothness of the structure morphism, available to instance synthesis. -/
 instance (X : (SmoothProjectiveScheme k).FullSubcategory) : Smooth X.obj.hom := X.property.1
@@ -75,7 +75,7 @@ instance compactSpace (X : (SmoothProjectiveScheme k).FullSubcategory) :
   exact QuasiCompact.compactSpace_of_compactSpace X.obj.hom
 
 /-- A smooth projective scheme over `k` from a scheme over `k`. -/
-abbrev mk {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) (hs : Smooth f) (hp : IsProjective f) :
+abbrev mk {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) (hs : Smooth f) (hp : AlgebraicGeometry.IsProjective f) :
     (SmoothProjectiveScheme k).FullSubcategory :=
   ⟨Over.mk f, hs, hp⟩
 
@@ -110,12 +110,12 @@ variable (X : (SmoothProjectiveScheme k).FullSubcategory) (E : ((toScheme k).obj
 
 /-- The projection of the projective bundle of a finite locally free module is projective. -/
 theorem isProjective_bundleProj [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
-    IsProjective (Stacks.Chow.bundleProj E) := by
+    AlgebraicGeometry.IsProjective (Stacks.Chow.bundleProj E) := by
   have : E.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
   have : E.IsFiniteType :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isFiniteType_of_isFiniteLocallyFree E
-  exact isProjective_schemeProjectiveBundleToBase E
+  exact AlgebraicGeometry.isProjective_schemeProjectiveBundleToBase E
 
 /-- **The projective bundle `𝐏(ℰ)` of a finite locally free module of constant rank `r + 1` on a
 smooth projective scheme over `k` is a smooth projective scheme over `k`.** -/
@@ -123,7 +123,7 @@ def bundle : (SmoothProjectiveScheme k).FullSubcategory :=
   letI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
   mk (Stacks.Chow.bundleProj E ≫ X.obj.hom)
     (haveI := Stacks.Chow.smooth_bundleProj E r; inferInstance)
-    (IsProjective.comp (isProjective_bundleProj X E) (isProjective X))
+    (AlgebraicGeometry.IsProjective.comp (isProjective_bundleProj X E) (isProjective X))
 
 /-- The projection `𝐏(ℰ) ⟶ X`. -/
 def bundleProj : bundle X E r ⟶ X :=

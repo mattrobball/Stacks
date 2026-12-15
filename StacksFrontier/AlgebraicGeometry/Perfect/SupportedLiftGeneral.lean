@@ -69,7 +69,7 @@ tag attribute is placed here; [Stacks, Tag 09IN] is registered on the consumer o
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open ZeroObject
 open Stacks.Cohomology.ClosedSupportPerfect (nestedOpenOfLE restrictNestedIsoRestrict)
 open Stacks.Cohomology.GlueingComplexes

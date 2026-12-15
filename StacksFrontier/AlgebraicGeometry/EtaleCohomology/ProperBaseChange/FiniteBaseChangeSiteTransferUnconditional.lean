@@ -24,14 +24,16 @@ or with inputs that are carried there as hypotheses discharged, together with th
 built on them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor CategoryTheory.TwoSquare
 open Opposite
 
 universe v' u' u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Abstract
 
@@ -72,9 +74,9 @@ variable (B : BigEtaleSite.{u}) (A : Type u') [Category.{v'} A] [HasLimitsOfSize
 variable {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
   (P : X' ⟶ Y) (hP₁ : g' ≫ f = P) (hP₂ : f' ≫ g = P)
 variable
-  {LUg : Sheaf (Scheme.smallEtaleTopology Y.obj) A ⥤ Sheaf (Scheme.smallEtaleTopology Y'.obj) A}
+  {LUg : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y.obj) A ⥤ Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y'.obj) A}
   {LBg : Sheaf (topology B Y.obj Y.property) A ⥤ Sheaf (topology B Y'.obj Y'.property) A}
-  {LUg' : Sheaf (Scheme.smallEtaleTopology X.obj) A ⥤ Sheaf (Scheme.smallEtaleTopology X'.obj) A}
+  {LUg' : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X.obj) A ⥤ Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X'.obj) A}
   {LBg' : Sheaf (topology B X.obj X.property) A ⥤ Sheaf (topology B X'.obj X'.property) A}
   (adjUg : LUg ⊣ unboundedPushforward B A g) (adjBg : LBg ⊣ B.smallPushforward g A)
   (adjUg' : LUg' ⊣ unboundedPushforward B A g') (adjBg' : LBg' ⊣ B.smallPushforward g' A)
@@ -129,12 +131,12 @@ one half of the equivalence `AlgebraicGeometry.SmallEtale.sheafEquiv`. -/
 public theorem isIso_mateEquiv_symm_unboundedBaseChangeMate_univ
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
     (P : X' ⟶ Y) (hP₁ : g' ≫ f = P) (hP₂ : f' ≫ g = P)
-    {LUg : Sheaf (Scheme.smallEtaleTopology Y.obj) (Type (max (u + 1) v)) ⥤
-      Sheaf (Scheme.smallEtaleTopology Y'.obj) (Type (max (u + 1) v))}
-    {LUg' : Sheaf (Scheme.smallEtaleTopology X.obj) (Type (max (u + 1) v)) ⥤
-      Sheaf (Scheme.smallEtaleTopology X'.obj) (Type (max (u + 1) v))}
+    {LUg : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y.obj) (Type (max (u + 1) v)) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y'.obj) (Type (max (u + 1) v))}
+    {LUg' : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X.obj) (Type (max (u + 1) v)) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X'.obj) (Type (max (u + 1) v))}
     (adjUg : LUg ⊣ unboundedPushforward B (Type (max (u + 1) v)) g)
     (adjUg' : LUg' ⊣ unboundedPushforward B (Type (max (u + 1) v)) g') :
     IsIso ((mateEquiv adjUg' adjUg).symm
@@ -167,3 +169,4 @@ end Transfer
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

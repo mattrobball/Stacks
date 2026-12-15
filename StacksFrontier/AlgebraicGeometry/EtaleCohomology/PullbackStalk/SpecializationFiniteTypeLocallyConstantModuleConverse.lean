@@ -62,17 +62,19 @@ hypothesis.
 * [Stacks Project, Tag 0GJ7](https://stacks.math.columbia.edu/tag/0GJ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ConstantSheaf
 
 universe u r
 
 attribute [local instance] AlgebraicGeometry.preservesFilteredColimitsOfSize_forget_moduleCatMax
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Λ : Type r) [CommRing Λ]
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Λ : Type r) [CommRing Λ]
 
 /-! ### The implication (2) ⟹ (1) of Tag 0GKC -/
 
@@ -137,7 +139,7 @@ public theorem isFiniteTypeLocallyConstantModuleSheaf_of_isFG_etaleStalk [IsNoet
       exact Eq.trans (congrArg (fun y : (geometricPointFiber B S hS s).obj W₀ =>
           (geometricPointSitePoint B S hS s).toPresheafFiber W₀ y F.obj (z₀ α))
         (b.map_val : (geometricPointFiber B S hS s).map b.hom Z.val = x₀)) (hz₀ α)
-    have hetale : Etale (B.inclusion.map Z.obj.obj.hom) := Z.obj.property
+    have hetale : AlgebraicGeometry.Etale (B.inclusion.map Z.obj.obj.hom) := Z.obj.property
     obtain ⟨O, hO⟩ := exists_opens_of_geometricPoint_specialization_invariant
       (finiteIrreducibleComponents_of_etale (B.inclusion.map Z.obj.obj.hom) hScomp)
       (fun r : GeometricPoint Z.obj.obj.left.obj => Function.Bijective fun α =>
@@ -154,26 +156,26 @@ public theorem isFiniteTypeLocallyConstantModuleSheaf_of_isFG_etaleStalk [IsNoet
       exact Function.bijective_id
     have hrange : Set.range Z.val.val.base ⊆ Set.range O.ι.base := by
       rintro _ ⟨d, rfl⟩
-      rw [Scheme.Opens.range_ι, Subsingleton.elim d default]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι, Subsingleton.elim d default]
       exact hwO
-    have hp : IsOpenImmersion.lift O.ι Z.val.val hrange ≫ O.ι = Z.val.val :=
-      IsOpenImmersion.lift_fac O.ι Z.val.val hrange
+    have hp : AlgebraicGeometry.IsOpenImmersion.lift O.ι Z.val.val hrange ≫ O.ι = Z.val.val :=
+      AlgebraicGeometry.IsOpenImmersion.lift_fac O.ι Z.val.val hrange
     have hsize : B.Contains O.toScheme :=
       Scheme.size_lt_of_isOpenImmersion O.ι Z.obj.obj.left.property
     let V : SmallEtale B S hS :=
       ⟨Over.mk (Y := B.obj O.toScheme hsize)
         (ObjectProperty.homMk (O.ι ≫ B.inclusion.map Z.obj.obj.hom)), by
-        change Etale (O.ι ≫ B.inclusion.map Z.obj.obj.hom)
+        change AlgebraicGeometry.Etale (O.ι ≫ B.inclusion.map Z.obj.obj.hom)
         infer_instance⟩
     let ιO : V ⟶ Z.obj := ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk O.ι) rfl)
-    have hl : IsOpenImmersion.lift O.ι Z.val.val hrange ≫ O.ι ≫ B.inclusion.map Z.obj.obj.hom =
+    have hl : AlgebraicGeometry.IsOpenImmersion.lift O.ι Z.val.val hrange ≫ O.ι ≫ B.inclusion.map Z.obj.obj.hom =
         s.hom := by
       rw [← Category.assoc, hp]
       exact Z.val.property
-    refine ⟨V, ιO ≫ a.hom, ⟨IsOpenImmersion.lift O.ι Z.val.val hrange, hl⟩, ?_,
+    refine ⟨V, ιO ≫ a.hom, ⟨AlgebraicGeometry.IsOpenImmersion.lift O.ι Z.val.val hrange, hl⟩, ?_,
       etaleStalk B S hS s F.obj, hfg s, ?_⟩
     · have hy : (geometricPointFiber B S hS s).map ιO
-          ⟨IsOpenImmersion.lift O.ι Z.val.val hrange, hl⟩ = Z.val := Subtype.ext hp
+          ⟨AlgebraicGeometry.IsOpenImmersion.lift O.ι Z.val.val hrange, hl⟩ = Z.val := Subtype.ext hp
       rw [Functor.map_comp, ConcreteCategory.comp_apply, hy]
       exact a.map_val
     · refine isConstant_overPullback_of_bijective_germHom B S hS F V
@@ -181,7 +183,7 @@ public theorem isFiniteTypeLocallyConstantModuleSheaf_of_isFG_etaleStalk [IsNoet
       intro r w
       have hw : ((geometricPointFiber B S hS r).map ιO w).val default ∈ O := by
         change (w.val ≫ O.ι) default ∈ O
-        rw [Scheme.Hom.comp_apply]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact (w.val default).property
       have h1 := (hO ⟨r.residueField, ((geometricPointFiber B S hS r).map ιO w).val⟩).mp hw
       have h2 := (bijective_concreteGerm_lift_iff B S hS Z.obj F.obj (fun α => z α) r
@@ -241,3 +243,4 @@ public theorem isFiniteTypeLocallyConstantModuleSheaf_iff_isFG_etaleStalk_and_bi
 end AlgebraicGeometry
 
 end
+end Stacks

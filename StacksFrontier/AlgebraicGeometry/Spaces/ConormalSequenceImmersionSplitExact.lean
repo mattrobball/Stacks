@@ -76,19 +76,21 @@ complex is fixed when that isomorphism elaborates.
 * [Stacks Project, Tag 05ZB](https://stacks.math.columbia.edu/tag/05ZB), the tag.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The splitting across an étale change of ambient space -/
 
 section EtaleAmbient
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb Z Amb : AlgebraicSpaces B S hS}
 
 /-- **Split exactness of the conormal sequence written out of the kernel ideal sheaf, for a
@@ -151,7 +153,7 @@ end EtaleAmbient
 
 section Immersion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb Z : AlgebraicSpaces B S hS}
 
 /-- **Split exactness of the conormal sequence written out of the kernel ideal sheaf, for an
@@ -232,7 +234,7 @@ end Immersion
 
 section EtaleLocal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W W' Zs Zs' Bb : AlgebraicSpaces B S hS}
 
 /-- **Stacks 05ZB, the étale-local clause, at an arbitrary immersion.**  Let `i : Zs ⟶ W` be a
@@ -277,3 +279,4 @@ end EtaleLocal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,7 +57,7 @@ variable (R : Type) [Ring R] {k : Type u} [Field k] (Y : Over (Spec (.of k)))
 
 omit [QuasiCompact Y.hom] [QuasiSeparated Y.hom] in
 /-- Morphisms of sheaves commute with the transition maps between stages. -/
-lemma fieldStageRes_app {G G' : EtaleModules.{u, 0} R Y.left} (v : G ⟶ G') {i j : FExt k K}
+lemma fieldStageRes_app {G G' : EtaleModules.{u, 0} R Y.left} (v : G ⟶ G') {i j : AlgebraicGeometry.FExt k K}
     (h : i ≤ j) (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     (v.hom.app _).hom (fieldStageRes R Y K G h a) =
       fieldStageRes R Y K G' h ((v.hom.app _).hom a) :=
@@ -87,7 +87,7 @@ lemma fieldBaseChangeRes_bijective (G : EtaleModules.{u, 0} R Y.left) :
 omit [QuasiCompact Y.hom] [QuasiSeparated Y.hom] in
 /-- If a global section `z` of `G|_{Y_K}` restricts to the stage section of `a`, then its image
 under a morphism `v : G ⟶ G'` restricts to the stage section of the image of `a` under `v`. -/
-lemma fieldBaseChangeRes_map {G G' : EtaleModules.{u, 0} R Y.left} (v : G ⟶ G') {i : FExt k K}
+lemma fieldBaseChangeRes_map {G G' : EtaleModules.{u, 0} R Y.left} (v : G ⟶ G') {i : AlgebraicGeometry.FExt k K}
     {z : (fieldBaseChangeSections R Y K).obj G}
     {a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))}
     (hz : fieldBaseChangeRes G z = fieldStageSection R Y K G i a) :
@@ -110,7 +110,7 @@ lemma fieldBaseChangeRes_zero (G : EtaleModules.{u, 0} R Y.left) :
 
 omit [QuasiCompact Y.hom] [QuasiSeparated Y.hom] in
 /-- A global section over `Y_K` pulled back from a stage section. -/
-lemma exists_fieldBaseChangeRes_eq (G : EtaleModules.{u, 0} R Y.left) (i : FExt k K)
+lemma exists_fieldBaseChangeRes_eq (G : EtaleModules.{u, 0} R Y.left) (i : AlgebraicGeometry.FExt k K)
     (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     ∃ z : (fieldBaseChangeSections R Y K).obj G,
       fieldBaseChangeRes G z = fieldStageSection R Y K G i a :=
@@ -123,14 +123,14 @@ variable {A B : CochainComplex (Sheaf Y.left.smallEtaleTopology (ModuleCat.{max 
 induces a quasi-isomorphism on sections over `Y_K`** (sections over `Y_K` are the filtered
 colimit of the sections over the stages). -/
 theorem quasiIso_fieldBaseChangeSections_map_of_stages
-    (hS : ∀ (i : FExt k K) (m : ℤ)
+    (hS : ∀ (i : AlgebraicGeometry.FExt k K) (m : ℤ)
       (y : (B.X (m + 1)).obj.obj (op ((fieldStageSystem Y K).obj (op i)))),
       ((B.d (m + 1) (m + 1 + 1)).hom.app _).hom y = 0 →
         ∃ x : (A.X (m + 1)).obj.obj (op ((fieldStageSystem Y K).obj (op i))),
           ((A.d (m + 1) (m + 1 + 1)).hom.app _).hom x = 0 ∧
           ∃ z : (B.X m).obj.obj (op ((fieldStageSystem Y K).obj (op i))),
             y = ((φ.f (m + 1)).hom.app _).hom x + ((B.d m (m + 1)).hom.app _).hom z)
-    (hI : ∀ (i : FExt k K) (m : ℤ)
+    (hI : ∀ (i : AlgebraicGeometry.FExt k K) (m : ℤ)
       (x : (A.X (m + 1)).obj.obj (op ((fieldStageSystem Y K).obj (op i)))),
       ((A.d (m + 1) (m + 1 + 1)).hom.app _).hom x = 0 →
         ∀ z : (B.X m).obj.obj (op ((fieldStageSystem Y K).obj (op i))),
@@ -209,14 +209,14 @@ theorem quasiIso_fieldBaseChangeSections_map_of_stages
 finite stage, elementwise, induces a quasi-isomorphism of complexes of discrete Galois modules
 after `Γ^Gal = Stacks.EtaleCohomology.galoisGlobalSections`. -/
 theorem quasiIso_galoisGlobalSections_map_of_stages
-    (hS : ∀ (i : FExt k K) (m : ℤ)
+    (hS : ∀ (i : AlgebraicGeometry.FExt k K) (m : ℤ)
       (y : (B.X (m + 1)).obj.obj (op ((fieldStageSystem Y K).obj (op i)))),
       ((B.d (m + 1) (m + 1 + 1)).hom.app _).hom y = 0 →
         ∃ x : (A.X (m + 1)).obj.obj (op ((fieldStageSystem Y K).obj (op i))),
           ((A.d (m + 1) (m + 1 + 1)).hom.app _).hom x = 0 ∧
           ∃ z : (B.X m).obj.obj (op ((fieldStageSystem Y K).obj (op i))),
             y = ((φ.f (m + 1)).hom.app _).hom x + ((B.d m (m + 1)).hom.app _).hom z)
-    (hI : ∀ (i : FExt k K) (m : ℤ)
+    (hI : ∀ (i : AlgebraicGeometry.FExt k K) (m : ℤ)
       (x : (A.X (m + 1)).obj.obj (op ((fieldStageSystem Y K).obj (op i)))),
       ((A.d (m + 1) (m + 1 + 1)).hom.app _).hom x = 0 →
         ∀ z : (B.X m).obj.obj (op ((fieldStageSystem Y K).obj (op i))),
@@ -274,7 +274,7 @@ resolution `ι : j_! F[0] ⟶ I` on `X̄_étale` and `M` the complex underlying 
 complex `K` of injective sheaves of `ℤ/n`-modules on `X̄_étale`, `n Λ = 0`, precomposition with
 `ι` is a quasi-isomorphism after `Γ^Gal` over `X̄_k̄`. -/
 theorem quasiIso_galoisGlobalSections_homOpComplexPrecomp_injectiveResolution {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X)
+    (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X)
     (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)))
     (K : CochainComplex (EtaleModules.{u, 0} (ZMod n) (Over.mk j.toBase).left) ℤ) (a : ℤ)
@@ -290,7 +290,7 @@ underlying `K` viewed as a complex of sheaves of abelian groups. Its source and 
 `galoisHomOpE (Over.mk j.toBase) kbar I.cocomplex Kc` and
 `galoisHomOpE (Over.mk j.toBase) kbar (j_! F[0]) Kc`. -/
 theorem quasiIso_galoisHomOpE_precomp_injectiveResolution {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X)
+    (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X)
     (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)))
     (K : CochainComplex (EtaleModules.{u, 0} (ZMod n) (Over.mk j.toBase).left) ℤ) (a : ℤ)

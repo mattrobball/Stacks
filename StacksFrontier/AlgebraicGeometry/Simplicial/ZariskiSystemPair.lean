@@ -22,16 +22,18 @@ surjectivity in Stacks 07TH for the total Zariski site.
 * [Stacks Project, Tag 07TH](https://stacks.math.columbia.edu/tag/07TH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {X : SimplicialObject Scheme.{u}}
+variable {X : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- The cartesian system of the module glued from a cartesian system is identified with it,
 compatibly with the transitions. -/
@@ -83,3 +85,4 @@ noncomputable def systemModulePairIso (A : (zariskiModuleFamily X).Pair) :
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

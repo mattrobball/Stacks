@@ -52,15 +52,15 @@ theorem coneAlgebraSectionsRingEquiv_symm_of (m d : ℕ) (hf : f ∈ 𝒜 d) (hd
     (coneAlgebraSectionsRingEquiv 𝒜 d hf hd).symm
         (DirectSum.of (fun k : ℕ => ↥(awayGrading 𝒜 d hf k)) m y) =
       (eqToHom (coneAlgebra_sections_basicOpen 𝒜 d hf hd).symm).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
-          (y : HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f))) := by
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
+          (y : HomogeneousLocalization.Away (Truncation.grading 𝒜) (psi 𝒜 f))) := by
   let := gradedRingAwayGrading 𝒜 d hf
   have h0 : (DirectSum.decomposeRingEquiv (awayGrading 𝒜 d hf)).symm
       (DirectSum.of (fun k : ℕ => ↥(awayGrading 𝒜 d hf k)) m y) =
-      (y : HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f)) :=
+      (y : HomogeneousLocalization.Away (Truncation.grading 𝒜) (psi 𝒜 f)) :=
     DirectSum.decompose_symm_of _ y
   change (eqToIso (coneAlgebra_sections_basicOpen 𝒜 d hf hd)).commRingCatIsoToRingEquiv.symm
-      ((AlgebraicGeometry.Proj.basicOpenIsoAway (grading 𝒜) (psi 𝒜 f)
+      ((AlgebraicGeometry.Proj.basicOpenIsoAway (Truncation.grading 𝒜) (psi 𝒜 f)
           ((psi 𝒜).map_mem hf) hd).commRingCatIsoToRingEquiv
         ((DirectSum.decomposeRingEquiv (awayGrading 𝒜 d hf)).symm
           (DirectSum.of (fun k : ℕ => ↥(awayGrading 𝒜 d hf k)) m y))) = _
@@ -85,7 +85,7 @@ theorem coneAlgebraSectionsEquivTwistSections_symm_of (m d : ℕ) (hf : f ∈ �
     congrArg (coneAlgebraSectionsRingEquiv 𝒜 d hf hd).symm
       (DFinsupp.mapRange_single
         (hf := fun i => (awayGradingEquivSectionsTwist 𝒜 d hf hd i).symm.map_zero))
-  have hmap : (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+  have hmap : (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
         (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op =
       eqToHom (coneAlgebra_sections_basicOpen 𝒜 d hf hd).symm := by
     rw [eqToHom_op, eqToHom_map]

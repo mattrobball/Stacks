@@ -269,13 +269,13 @@ end Schemes
 
 section RestrictModule
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.BigFppfOver
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Sections of a morphism restricted to the small Zariski site.** -/
 @[simp] public theorem restrictModule_map_val_app
-    {M N : SheafOfModules.{u} (structureSheaf B S hS)} (f : M ⟶ N)
+    {M N : SheafOfModules.{u} (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)} (f : M ⟶ N)
     (A : (TopologicalSpace.Opens ↥S)ᵒᵖ)
     (x : ((restrictModule B S hS).obj M).val.obj A) :
     ((restrictModule B S hS).map f).val.app A x =
@@ -283,7 +283,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Restriction inside a module restricted to the small Zariski site.** -/
 @[simp] public theorem restrictModule_obj_val_map
-    (M : SheafOfModules.{u} (structureSheaf B S hS))
+    (M : SheafOfModules.{u} (AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
     {A A' : (TopologicalSpace.Opens ↥S)ᵒᵖ} (w : A ⟶ A')
     (x : ((restrictModule B S hS).obj M).val.obj A) :
     ((restrictModule B S hS).obj M).val.map w x =

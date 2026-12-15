@@ -28,20 +28,22 @@ open subspace `AlgebraicGeometry.Space.generatingLocus` over which `t` generates
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-variable (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+variable (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 variable [∀ W : PrimeDivisor B S hS X,
   Nontrivial ↥(W.genericHenselianLocalRing B S hS hX hdec)]
 variable [∀ W : PrimeDivisor B S hS X,
@@ -91,3 +93,4 @@ theorem locallyFinite_canonicalDivisorCoefficients_ne_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

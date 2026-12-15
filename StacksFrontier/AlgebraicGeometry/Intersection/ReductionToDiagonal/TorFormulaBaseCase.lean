@@ -62,7 +62,7 @@ therefore quantify over them rather than fixing the ones derived here.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 open Stacks.Chow
 
 namespace Stacks.Intersection.ReductionToDiagonal
@@ -87,7 +87,7 @@ theorem coherentSheafCycle_structureSheafAt [DecidableEq X] (C : ChowSituation.{
     coherentSheafCycle C f (structureSheafAt x) r hb =
       Function.locallyFinsuppWithin.single x 1 := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hint : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hint : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hgen : genericPointOf (integralComponentAt x) hint = x :=
     genericPointOf_integralComponentAt x
   -- `[𝒪_V]_r` is the fundamental cycle `[V]_r`, by Tag 02QY.
@@ -124,7 +124,7 @@ both sides are the alternating sum of Tag 0AZR, the left after the bilinear exte
 0B08 has been evaluated at the one pair of components that contributes. -/
 theorem torFormulaCycleIntersectionProduct_structureSheafAt
     (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) (x y : X) (r s n : ℤ)
+    (hX : AlgebraicGeometry.IsRegular X) (x y : X) (r s n : ℤ)
     (hx : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ f) = (r : EInt))
     (hy : schemeDeltaDimension C ((integralComponentAt y).subschemeι ≫ f) = (s : EInt))
     (hbd : TorSupportBound C f hX n x y)

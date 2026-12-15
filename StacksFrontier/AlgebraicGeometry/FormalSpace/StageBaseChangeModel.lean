@@ -38,9 +38,10 @@ definition.
 * [Stacks Project, Tag 0AN8](https://stacks.math.columbia.edu/tag/0AN8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -84,7 +85,7 @@ noncomputable def stageBaseChangeModel (J : WeakIdeals R) :
 square of `AlgebraicGeometry.FormalSpace.stageBaseChangeModel`, read as an isomorphism with the
 chosen fibre product `Spec (R ⧸ J) ×_{Spf R} V`. -/
 noncomputable def isoStageBaseChange (J : WeakIdeals R) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj
         (stageBaseChangeModel D v hY hV hv J).obj ≅ (stageBaseChangeDiagram D v).obj J :=
   (stageBaseChangeModel D v hY hV hv J).isPullback.flip.isoPullback
 
@@ -103,7 +104,7 @@ theorem isoStageBaseChange_hom_snd (J : WeakIdeals R) :
 theorem isoStageBaseChange_hom_fst (J : WeakIdeals R) :
     (isoStageBaseChange D v hY hV hv J).hom ≫
         pullback.fst (formalSpectrumInclusion D J) v =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (stageBaseChangeModel D v hY hV hv J).proj :=
   (stageBaseChangeModel D v hY hV hv J).isPullback.flip.isoPullback_hom_fst
 
@@ -162,7 +163,7 @@ noncomputable def stageBaseChangeModelDiagram : WeakIdeals R ⥤ BigFppfOver �
 `AlgebraicGeometry.FormalSpace.stageBaseChangeDiagram`, conjugated by
 `AlgebraicGeometry.FormalSpace.isoStageBaseChange`. -/
 theorem map_stageBaseChangeModelDiagram_map {J K : WeakIdeals R} (g : J ⟶ K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         ((stageBaseChangeModelDiagram D v hY hV hv).map g) =
       (isoStageBaseChange D v hY hV hv J).hom ≫ (stageBaseChangeDiagram D v).map g ≫
         (isoStageBaseChange D v hY hV hv K).inv :=
@@ -172,7 +173,7 @@ theorem map_stageBaseChangeModelDiagram_map {J K : WeakIdeals R} (g : J ⟶ K) :
 components `AlgebraicGeometry.FormalSpace.isoStageBaseChange`. -/
 noncomputable def stageBaseChangeModelDiagramIso :
     stageBaseChangeModelDiagram D v hY hV hv ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS) ≅ stageBaseChangeDiagram D v :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS) ≅ stageBaseChangeDiagram D v :=
   NatIso.ofComponents (isoStageBaseChange D v hY hV hv) fun g ↦ by
     rw [Functor.comp_map, map_stageBaseChangeModelDiagram_map]
     exact comp_assoc_inv_hom_id _ _ _
@@ -180,3 +181,4 @@ noncomputable def stageBaseChangeModelDiagramIso :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

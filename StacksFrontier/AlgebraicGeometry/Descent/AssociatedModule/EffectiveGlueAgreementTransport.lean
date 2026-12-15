@@ -132,7 +132,7 @@ namespace AlgebraicGeometry.BigFppfOver
 
 open Stacks.SectionsComponents
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The sections identification of one restriction, moved past a morphism -/
 
@@ -141,30 +141,30 @@ morphism.**  The component of the restriction of `φ` is the component of `φ` a
 the two identifications being the `cast`s of
 `AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq`.  The base of the site is a variable,
 which is what makes the `rfl` cheap. -/
-public theorem cast_objRestrict_map_val_app (X : Scheme.{u}) (hX : B.Contains X)
-    (T : BigFppfOver B X hX) {K L : SheafOfModules.{u} (structureSheaf B X hX)} (φ : K ⟶ L)
-    (V : BigFppfOver B (objScheme B X hX T) (contains_objScheme B X hX T))
-    (x : ((objRestrict B X hX T).obj K).val.obj (op V)) :
-    cast (objRestrict_obj_val_obj_eq B X hX T L V)
-        (((objRestrict B X hX T).map φ).val.app (op V) x)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.cast_objRestrict_map_val_app (X : Scheme.{u}) (hX : B.Contains X)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver B X hX) {K L : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B X hX)} (φ : K ⟶ L)
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX T))
+    (x : ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B X hX T).obj K).val.obj (op V)) :
+    cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B X hX T L V)
+        (((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B X hX T).map φ).val.app (op V) x)
       = φ.val.app (op ((Over.map T.hom).obj V))
-          (cast (objRestrict_obj_val_obj_eq B X hX T K V) x) := rfl
+          (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B X hX T K V) x) := rfl
 
 /-- **The inverse transport along the sections identification of one restriction is the
 identity**, the companion of `AlgebraicGeometry.BigFppfOver.cast_objRestrict_obj_val_obj` in the
 other direction.  The base of the site is a variable. -/
-public theorem cast_objRestrict_obj_val_obj_symm (X : Scheme.{u}) (hX : B.Contains X)
-    (T : BigFppfOver B X hX) (K : SheafOfModules.{u} (structureSheaf B X hX))
-    (V : BigFppfOver B (objScheme B X hX T) (contains_objScheme B X hX T))
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.cast_objRestrict_obj_val_obj_symm (X : Scheme.{u}) (hX : B.Contains X)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver B X hX) (K : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B X hX))
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX T))
     (y : K.val.obj (op ((Over.map T.hom).obj V))) :
-    cast (objRestrict_obj_val_obj_eq B X hX T K V).symm y = y := rfl
+    cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B X hX T K V).symm y = y := rfl
 
 /-- **Naturality of a morphism of modules on the localization at `T`, read on sections.**  The
 restricted module acts on an arrow of the slice through the arrow underneath it
 (`AlgebraicGeometry.BigFppfOver.over_val_map`), so naturality is an identity between restrictions
 along the arrows underneath.  The base of the site is a variable. -/
-public theorem over_nat_app (X : Scheme.{u}) (hX : B.Contains X) (T : BigFppfOver B X hX)
-    {M N : SheafOfModules.{u} (structureSheaf B X hX)} (ψ : M.over T ⟶ N.over T)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.over_nat_app (X : Scheme.{u}) (hX : B.Contains X) (T : Stacks.AlgebraicGeometry.BigFppfOver B X hX)
+    {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B X hX)} (ψ : M.over T ⟶ N.over T)
     {P Q : Over T} (m : P ⟶ Q) (y) :
     N.val.map m.left.op (ψ.val.app (op Q) y) =
       ψ.val.app (op P) (M.val.map m.left.op y) :=
@@ -181,32 +181,32 @@ The two-step identification is never checked: it is composed of two instances of
 one by `Eq.trans`, and `AlgebraicGeometry.BigFppfOver.cast_objRestrict_map_val_app` moves the
 inner instance past the morphism where the base of the site is a variable.  The codomain of the
 inner restriction functor is pinned by name — see the implementation notes. -/
-public theorem cast_objRestrictComp_map_val_app {T Z : BigFppfOver B S hS} (g : Z ⟶ T)
-    {M N : SheafOfModules.{u} (structureSheaf B S hS)}
-    (φ : (objRestrict B S hS T).obj M ⟶ (objRestrict B S hS T).obj N)
-    (W : BigFppfOver B (objScheme B S hS Z) (contains_objScheme B S hS Z))
-    (x : ((objRestrict B S hS T ⋙ objRestrict B (objScheme B S hS T)
-        (contains_objScheme B S hS T) (Over.mk g.left)).obj M).val.obj (op W)) :
-    cast (objRestrict_comp_obj_val_obj_eq B S hS g N W)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.cast_objRestrictComp_map_val_app {T Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : Z ⟶ T)
+    {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)}
+    (φ : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj M ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj N)
+    (W : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z))
+    (x : ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T ⋙ Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left)).obj M).val.obj (op W)) :
+    cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_comp_obj_val_obj_eq B S hS g N W)
         ((CategoryTheory.Functor.map
-            (D := SheafOfModules.{u} (structureSheaf B (objScheme B S hS Z)
-              (contains_objScheme B S hS Z)))
-            (objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T)
+            (D := SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z)
+              (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z)))
+            (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
               (Over.mk g.left)) φ).val.app (op W) x)
-      = cast (objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W))
+      = cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W))
           (φ.val.app (op ((Over.map g.left).obj W))
-            (cast (objRestrict_obj_val_obj_eq B S hS T M ((Over.map g.left).obj W)).symm
-              (cast (objRestrict_comp_obj_val_obj_eq B S hS g M W) x))) := by
+            (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T M ((Over.map g.left).obj W)).symm
+              (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_comp_obj_val_obj_eq B S hS g M W) x))) := by
   refine Eq.trans (Eq.symm (cast_cast
-    (objRestrict_obj_val_obj_eq B (objScheme B S hS T) (contains_objScheme B S hS T)
-      (Over.mk g.left) ((objRestrict B S hS T).obj N) W)
-    (objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W)) _)) ?_
-  refine congrArg (cast (objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W))) ?_
-  refine Eq.trans (cast_objRestrict_map_val_app B (objScheme B S hS T)
-    (contains_objScheme B S hS T) (Over.mk g.left) φ W x) ?_
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
+      (Over.mk g.left) ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj N) W)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W)) _)) ?_
+  refine congrArg (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W))) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.BigFppfOver.cast_objRestrict_map_val_app B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left) φ W x) ?_
   refine congrArg (fun tt => φ.val.app (op ((Over.map g.left).obj W)) tt) ?_
-  exact Eq.symm (cast_cast (objRestrict_comp_obj_val_obj_eq B S hS g M W)
-    (objRestrict_obj_val_obj_eq B S hS T M ((Over.map g.left).obj W)).symm x)
+  exact Eq.symm (cast_cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_comp_obj_val_obj_eq B S hS g M W)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T M ((Over.map g.left).obj W)).symm x)
 
 /-! ### The component of the restriction of a local isomorphism -/
 
@@ -221,62 +221,62 @@ components of `AlgebraicGeometry.BigFppfOver.objRestrictComp`, which
 `AlgebraicGeometry.BigFppfOver.inducedAlong_objRestrictComp_app_hom` and `…_inv` exhibit as
 restriction along those arrows, and the middle factor is the component of `θ` by
 `AlgebraicGeometry.BigFppfOver.cast_objRestrictComp_map_val_app`. -/
-public theorem restrictObjRestrictIso_cast_hom_val_app {T Z : BigFppfOver B S hS} (g : Z ⟶ T)
-    {M N : SheafOfModules.{u} (structureSheaf B S hS)}
-    (θ : (objRestrict B S hS T).obj M ≅ (objRestrict B S hS T).obj N)
-    (W : BigFppfOver B (objScheme B S hS Z) (contains_objScheme B S hS Z))
-    (z : ((objRestrict B S hS Z).obj M).val.obj (op W))
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso_cast_hom_val_app {T Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : Z ⟶ T)
+    {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)}
+    (θ : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj M ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj N)
+    (W : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z))
+    (z : ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS Z).obj M).val.obj (op W))
     (z₀ : M.val.obj (op ((Over.map Z.hom).obj W)))
-    (hz : cast (objRestrict_obj_val_obj_eq B S hS Z M W) z = z₀) :
-    cast (objRestrict_obj_val_obj_eq B S hS Z N W)
-        ((restrictObjRestrictIso B S hS g θ).hom.val.app (op W) z) =
-      N.val.map (objRestrictCompArrow B S hS g W).op
-        (cast (objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W))
+    (hz : cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS Z M W) z = z₀) :
+    cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS Z N W)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso B S hS g θ).hom.val.app (op W) z) =
+      N.val.map (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrow B S hS g W).op
+        (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W))
           (θ.hom.val.app (op ((Over.map g.left).obj W))
-            (cast (objRestrict_obj_val_obj_eq B S hS T M ((Over.map g.left).obj W)).symm
-              (M.val.map (objRestrictCompArrowInv B S hS g W).op z₀)))) := by
+            (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T M ((Over.map g.left).obj W)).symm
+              (M.val.map (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrowInv B S hS g W).op z₀)))) := by
   subst hz
   have hp : InducedAlong M (Iso.inv (C := SheafOfModules.{u}
-      (structureSheaf B (objScheme B S hS Z) (contains_objScheme B S hS Z)))
-      ((objRestrictComp B S hS g).app M)) (op W)
-      (objRestrictCompArrowInv B S hS g W) :=
-    inducedAlong_objRestrictComp_app_inv B S hS g M W
+      (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z)))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g).app M)) (op W)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrowInv B S hS g W) :=
+    Stacks.AlgebraicGeometry.BigFppfOver.inducedAlong_objRestrictComp_app_inv B S hS g M W
   have hq : InducedAlong N (Iso.hom (C := SheafOfModules.{u}
-      (structureSheaf B (objScheme B S hS Z) (contains_objScheme B S hS Z)))
-      ((objRestrictComp B S hS g).app N)) (op W)
-      (objRestrictCompArrow B S hS g W) :=
-    inducedAlong_objRestrictComp_app_hom B S hS g N W
-  exact conj_cast (S' := structureSheaf B (objScheme B S hS Z) (contains_objScheme B S hS Z))
-    (objRestrict B S hS T)
-    (objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left)) θ
-    (restrictObjRestrictIso_eq B S hS g θ) (op W)
-    (fun tt => cast (objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W))
+      (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z)))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g).app N)) (op W)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrow B S hS g W) :=
+    Stacks.AlgebraicGeometry.BigFppfOver.inducedAlong_objRestrictComp_app_hom B S hS g N W
+  exact conj_cast (S' := Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z))
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left)) θ
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso_eq B S hS g θ) (op W)
+    (fun tt => cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N ((Over.map g.left).obj W))
       (θ.hom.val.app (op ((Over.map g.left).obj W))
-        (cast (objRestrict_obj_val_obj_eq B S hS T M ((Over.map g.left).obj W)).symm tt)))
-    hp hq (objRestrict_comp_obj_val_obj_eq B S hS g M W)
-    (objRestrict_comp_obj_val_obj_eq B S hS g N W)
-    (cast_objRestrictComp_map_val_app B S hS g θ.hom W)
-    (objRestrict_obj_val_obj_eq B S hS Z M W)
-    (objRestrict_obj_val_obj_eq B S hS Z N W) z
+        (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T M ((Over.map g.left).obj W)).symm tt)))
+    hp hq (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_comp_obj_val_obj_eq B S hS g M W)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_comp_obj_val_obj_eq B S hS g N W)
+    (Stacks.AlgebraicGeometry.BigFppfOver.cast_objRestrictComp_map_val_app B S hS g θ.hom W)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS Z M W)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS Z N W) z
 
 /-! ### The transport across the bridge -/
 
 /-- The component of the bridge at `P`, restricted along an arrow out of the image of `V` under
 the reindexing of Stacks 06WI, is the component of `θ` at `V` applied to the restricted section. -/
-private theorem objRestrictPreimageIso_val_app_map {T : BigFppfOver B S hS}
-    {M N : SheafOfModules.{u} (structureSheaf B S hS)}
-    (θ : (objRestrict B S hS T).obj M ≅ (objRestrict B S hS T).obj N)
-    (V : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T)) {P : Over T}
+private theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_app_map {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)}
+    (θ : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj M ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj N)
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) {P : Over T}
     (m : (Over.iteratedSliceBackward T).obj V ⟶ P) (y : (M.over T).val.obj (op P)) :
-    N.val.map m.left.op ((objRestrictPreimageIso B S hS θ).hom.val.app (op P) y)
-      = cast (objRestrict_obj_val_obj_eq B S hS T N V)
+    N.val.map m.left.op ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS θ).hom.val.app (op P) y)
+      = cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N V)
           (θ.hom.val.app (op V)
-            (cast (objRestrict_obj_val_obj_eq B S hS T M V).symm (M.val.map m.left.op y))) := by
-  refine Eq.trans (over_nat_app B S hS T (objRestrictPreimageIso B S hS θ).hom m y) ?_
-  refine Eq.trans (objRestrictPreimageIso_hom_val_app B S hS θ V (M.val.map m.left.op y)) ?_
-  refine Eq.trans ?_ (Eq.symm (cast_objRestrict_obj_val_obj B S hS T N V _))
+            (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T M V).symm (M.val.map m.left.op y))) := by
+  refine Eq.trans (Stacks.AlgebraicGeometry.BigFppfOver.over_nat_app B S hS T (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS θ).hom m y) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_hom_val_app B S hS θ V (M.val.map m.left.op y)) ?_
+  refine Eq.trans ?_ (Eq.symm (Stacks.AlgebraicGeometry.BigFppfOver.cast_objRestrict_obj_val_obj B S hS T N V _))
   exact congrArg (fun tt => θ.hom.val.app (op V) tt)
-    (Eq.symm (cast_objRestrict_obj_val_obj_symm B S hS T M V (M.val.map m.left.op y)))
+    (Eq.symm (Stacks.AlgebraicGeometry.BigFppfOver.cast_objRestrict_obj_val_obj_symm B S hS T M V (M.val.map m.left.op y)))
 
 /-- **The component of the bridge at the image of an object of the slice, read through the
 canonical arrow of `CategoryTheory.Over.iteratedSliceEquivOverMapIso`.**  Restricting the
@@ -284,35 +284,35 @@ component of `AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso` at `(Over.ma
 `Stacks.sliceMapArrow` gives the component of `θ` itself at the image of `W` downstairs: this is
 naturality of the preimage followed by
 `AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_hom_val_app`. -/
-public theorem objRestrictPreimageIso_val_app_sliceMapArrow {T Z : BigFppfOver B S hS}
-    (g : Z ⟶ T) {M N : SheafOfModules.{u} (structureSheaf B S hS)}
-    (θ : (objRestrict B S hS T).obj M ≅ (objRestrict B S hS T).obj N) (W : Over Z)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_app_sliceMapArrow {T Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (g : Z ⟶ T) {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)}
+    (θ : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj M ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj N) (W : Over Z)
     (y : (M.over T).val.obj (op ((Over.map g).obj W))) :
     N.val.map (Stacks.sliceMapArrow g W).left.op
-        ((objRestrictPreimageIso B S hS θ).hom.val.app (op ((Over.map g).obj W)) y)
-      = cast (objRestrict_obj_val_obj_eq B S hS T N
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS θ).hom.val.app (op ((Over.map g).obj W)) y)
+      = cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N
             ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W)))
           (θ.hom.val.app (op ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W)))
-            (cast (objRestrict_obj_val_obj_eq B S hS T M
+            (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T M
                 ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W))).symm
               (M.val.map (Stacks.sliceMapArrow g W).left.op y))) :=
-  objRestrictPreimageIso_val_app_map B S hS θ _ (Stacks.sliceMapArrow g W) y
+  Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_app_map B S hS θ _ (Stacks.sliceMapArrow g W) y
 
 /-- **The same at the canonical arrow of the round trip.**  Restricting the component of the
 bridge at `W` along `Stacks.sliceBackArrow` gives the component of the local isomorphism at the
 image of `W` in the big fppf site of the scheme of `Z`. -/
-public theorem objRestrictPreimageIso_val_app_sliceBackArrow {Z : BigFppfOver B S hS}
-    {M N : SheafOfModules.{u} (structureSheaf B S hS)}
-    (Ξ : (objRestrict B S hS Z).obj M ≅ (objRestrict B S hS Z).obj N) (W : Over Z)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_app_sliceBackArrow {Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)}
+    (Ξ : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS Z).obj M ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS Z).obj N) (W : Over Z)
     (y : (M.over Z).val.obj (op W)) :
     N.val.map (Stacks.sliceBackArrow Z W).left.op
-        ((objRestrictPreimageIso B S hS Ξ).hom.val.app (op W) y)
-      = cast (objRestrict_obj_val_obj_eq B S hS Z N ((Over.iteratedSliceForward Z).obj W))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS Ξ).hom.val.app (op W) y)
+      = cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS Z N ((Over.iteratedSliceForward Z).obj W))
           (Ξ.hom.val.app (op ((Over.iteratedSliceForward Z).obj W))
-            (cast (objRestrict_obj_val_obj_eq B S hS Z M
+            (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS Z M
                 ((Over.iteratedSliceForward Z).obj W)).symm
               (M.val.map (Stacks.sliceBackArrow Z W).left.op y))) :=
-  objRestrictPreimageIso_val_app_map B S hS Ξ _ (Stacks.sliceBackArrow Z W) y
+  Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_app_map B S hS Ξ _ (Stacks.sliceBackArrow Z W) y
 
 /-- **The component of the bridge, restricted along the canonical arrow of the round trip,
 through the reassociation arrow.**  The pin
@@ -320,65 +320,65 @@ through the reassociation arrow.**  The pin
 the round trip into the reassociation arrow followed by the arrow of
 `CategoryTheory.Over.iteratedSliceEquivOverMapIso`, after which
 `AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_app_sliceMapArrow` applies. -/
-public theorem objRestrictPreimageIso_val_map_sliceBackArrow_left {T Z : BigFppfOver B S hS}
-    (g : Z ⟶ T) {M N : SheafOfModules.{u} (structureSheaf B S hS)}
-    (θ : (objRestrict B S hS T).obj M ≅ (objRestrict B S hS T).obj N) (W : Over Z)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_map_sliceBackArrow_left {T Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (g : Z ⟶ T) {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)}
+    (θ : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj M ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj N) (W : Over Z)
     (y : (M.over T).val.obj (op ((Over.map g).obj W))) :
     N.val.map (Stacks.sliceBackArrow Z W).left.op
-        ((objRestrictPreimageIso B S hS θ).hom.val.app (op ((Over.map g).obj W)) y)
-      = N.val.map (objRestrictCompArrow B S hS g ((Over.iteratedSliceForward Z).obj W)).op
-          (cast (objRestrict_obj_val_obj_eq B S hS T N
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS θ).hom.val.app (op ((Over.map g).obj W)) y)
+      = N.val.map (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrow B S hS g ((Over.iteratedSliceForward Z).obj W)).op
+          (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N
               ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W)))
             (θ.hom.val.app (op ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W)))
-              (cast (objRestrict_obj_val_obj_eq B S hS T M
+              (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T M
                   ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W))).symm
                 (M.val.map (Stacks.sliceMapArrow g W).left.op y)))) := by
-  rw [← objRestrictCompArrow_comp_sliceMapArrow_left B S hS g W]
+  rw [← Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrow_comp_sliceMapArrow_left B S hS g W]
   refine Eq.trans (Eq.symm (val_map_map N
-    (objRestrictCompArrow B S hS g ((Over.iteratedSliceForward Z).obj W))
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrow B S hS g ((Over.iteratedSliceForward Z).obj W))
     (Stacks.sliceMapArrow g W).left _)) ?_
   exact congrArg (fun tt => N.val.map
-      (objRestrictCompArrow B S hS g ((Over.iteratedSliceForward Z).obj W)).op tt)
-    (objRestrictPreimageIso_val_app_sliceMapArrow B S hS g θ W y)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrow B S hS g ((Over.iteratedSliceForward Z).obj W)).op tt)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_app_sliceMapArrow B S hS g θ W y)
 
 /-- **The same for the bridge of the restricted local isomorphism.**  Here the component of
 `AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso` is read by
 `AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso_cast_hom_val_app` and the other pin
 `AlgebraicGeometry.BigFppfOver.objRestrictCompArrowInv_comp_sliceBackArrow_left` identifies the
 composite of the reassociation arrow with the arrow of the round trip. -/
-public theorem objRestrictPreimageIso_restrict_val_map_sliceBackArrow_left
-    {T Z : BigFppfOver B S hS} (g : Z ⟶ T)
-    {M N : SheafOfModules.{u} (structureSheaf B S hS)}
-    (θ : (objRestrict B S hS T).obj M ≅ (objRestrict B S hS T).obj N) (W : Over Z)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_restrict_val_map_sliceBackArrow_left
+    {T Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : Z ⟶ T)
+    {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)}
+    (θ : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj M ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj N) (W : Over Z)
     (y : (M.over Z).val.obj (op W)) :
     N.val.map (Stacks.sliceBackArrow Z W).left.op
-        ((objRestrictPreimageIso B S hS (restrictObjRestrictIso B S hS g θ)).hom.val.app
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS (Stacks.AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso B S hS g θ)).hom.val.app
           (op W) y)
-      = N.val.map (objRestrictCompArrow B S hS g ((Over.iteratedSliceForward Z).obj W)).op
-          (cast (objRestrict_obj_val_obj_eq B S hS T N
+      = N.val.map (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrow B S hS g ((Over.iteratedSliceForward Z).obj W)).op
+          (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N
               ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W)))
             (θ.hom.val.app (op ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W)))
-              (cast (objRestrict_obj_val_obj_eq B S hS T M
+              (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T M
                   ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W))).symm
                 (M.val.map (Stacks.sliceMapArrow g W).left.op y)))) := by
-  rw [← objRestrictCompArrowInv_comp_sliceBackArrow_left B S hS g W]
-  refine Eq.trans (objRestrictPreimageIso_val_app_sliceBackArrow B S hS
-    (restrictObjRestrictIso B S hS g θ) W y) ?_
-  refine Eq.trans (restrictObjRestrictIso_cast_hom_val_app B S hS g θ
+  rw [← Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrowInv_comp_sliceBackArrow_left B S hS g W]
+  refine Eq.trans (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_app_sliceBackArrow B S hS
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso B S hS g θ) W y) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso_cast_hom_val_app B S hS g θ
     ((Over.iteratedSliceForward Z).obj W) _ (M.val.map (Stacks.sliceBackArrow Z W).left.op y)
-    (Eq.trans (cast_cast (objRestrict_obj_val_obj_eq B S hS Z M
+    (Eq.trans (cast_cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS Z M
         ((Over.iteratedSliceForward Z).obj W)).symm
-      (objRestrict_obj_val_obj_eq B S hS Z M ((Over.iteratedSliceForward Z).obj W)) _)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS Z M ((Over.iteratedSliceForward Z).obj W)) _)
       (cast_eq _ _))) ?_
-  refine congrArg (fun tt => N.val.map (objRestrictCompArrow B S hS g
+  refine congrArg (fun tt => N.val.map (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrow B S hS g
         ((Over.iteratedSliceForward Z).obj W)).op
-      (cast (objRestrict_obj_val_obj_eq B S hS T N
+      (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T N
           ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W)))
         (θ.hom.val.app (op ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W)))
-          (cast (objRestrict_obj_val_obj_eq B S hS T M
+          (cast (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_obj_val_obj_eq B S hS T M
               ((Over.map g.left).obj ((Over.iteratedSliceForward Z).obj W))).symm tt)))) ?_
   exact val_map_map M
-    (objRestrictCompArrowInv B S hS g ((Over.iteratedSliceForward Z).obj W))
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompArrowInv B S hS g ((Over.iteratedSliceForward Z).obj W))
     (Stacks.sliceBackArrow Z W).left y
 
 /-- **The transport of a local isomorphism across the bridge is the bridge of its restriction.**
@@ -394,11 +394,11 @@ injective, `Stacks.sliceBackArrow` being an isomorphism with the identity undern
 This is the identity the agreement of Stacks 03DX (1) is transported along: the left-hand side is
 what `AlgebraicGeometry.BigFppfOver.homRestr_objRestrictPreimageIso_eq_of_app` asks about and the
 right-hand side is where the agreement in the `objRestrict` spelling is available. -/
-public theorem objRestrictPreimageIso_hom_val_app_over_map {T Z : BigFppfOver B S hS}
-    (g : Z ⟶ T) {M N : SheafOfModules.{u} (structureSheaf B S hS)}
-    (θ : (objRestrict B S hS T).obj M ≅ (objRestrict B S hS T).obj N) (W : Over Z) :
-    (objRestrictPreimageIso B S hS θ).hom.val.app (op ((Over.map g).obj W)) =
-      (objRestrictPreimageIso B S hS (restrictObjRestrictIso B S hS g θ)).hom.val.app
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_hom_val_app_over_map {T Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (g : Z ⟶ T) {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)}
+    (θ : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj M ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj N) (W : Over Z) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS θ).hom.val.app (op ((Over.map g).obj W)) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS (Stacks.AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso B S hS g θ)).hom.val.app
         (op W) := by
   refine ConcreteCategory.ext_apply fun y => ?_
   have hcancel : ∀ x, N.val.map (Stacks.sliceForthArrow Z W).left.op
@@ -406,15 +406,15 @@ public theorem objRestrictPreimageIso_hom_val_app_over_map {T Z : BigFppfOver B 
     rw [val_map_map, Stacks.sliceForthArrow_left_comp_sliceBackArrow_left, val_map_id]
   refine Eq.trans (Eq.symm (hcancel _)) (Eq.trans (congrArg
     (fun tt => N.val.map (Stacks.sliceForthArrow Z W).left.op tt) ?_) (hcancel _))
-  exact Eq.trans (objRestrictPreimageIso_val_map_sliceBackArrow_left B S hS g θ W y)
-    (Eq.symm (objRestrictPreimageIso_restrict_val_map_sliceBackArrow_left B S hS g θ W y))
+  exact Eq.trans (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_val_map_sliceBackArrow_left B S hS g θ W y)
+    (Eq.symm (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_restrict_val_map_sliceBackArrow_left B S hS g θ W y))
 
 /-! ### The agreement, and Stacks 03DX (1) -/
 
-variable {I : Type w} (X : I → BigFppfOver B S hS) (G : SheafOfModules.{u} (structureSheaf B S hS))
-  (F : ∀ i, (objScheme B S hS (X i)).Modules) (hF : ∀ i, (F i).IsQuasicoherent)
-  (e : ∀ i, (associatedModule B (objScheme B S hS (X i))
-    (contains_objScheme B S hS (X i))).obj (F i) ≅ (objRestrict B S hS (X i)).obj G)
+variable {I : Type w} (X : I → Stacks.AlgebraicGeometry.BigFppfOver B S hS) (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
+  (F : ∀ i, (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (X i)).Modules) (hF : ∀ i, (F i).IsQuasicoherent)
+  (e : ∀ i, (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (X i))
+    (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS (X i))).obj (F i) ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS (X i)).obj G)
 
 /-- **The local isomorphisms of Stacks 03DX (1) agree over the fibre products, in the `homRestr`
 spelling, with nothing assumed.**  This is the agreement in the `objRestrict` spelling
@@ -422,27 +422,27 @@ spelling, with nothing assumed.**  This is the agreement in the `objRestrict` sp
 across the bridge by
 `AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_hom_val_app_over_map` and read on the
 relocalization by `AlgebraicGeometry.BigFppfOver.homRestr_objRestrictPreimageIso_eq_of_app`. -/
-public theorem homRestr_objRestrictPreimageIso_effectiveGlueObjRestrictIso_eq
-    (heff : (memberQcohDatum B S hS X G F hF e).IsEffective) (i j : I) :
-    homRestr (commStructurePresheaf B S hS)
-        ((associatedModule B S hS).obj (effectiveGlueModule B S hS X G F hF e heff)).val G.val
-        (memberProdFst B S hS X i j)
-        (objRestrictPreimageIso B S hS
-          (effectiveGlueObjRestrictIso B S hS X G F hF e heff i)).hom.val =
-      homRestr (commStructurePresheaf B S hS)
-        ((associatedModule B S hS).obj (effectiveGlueModule B S hS X G F hF e heff)).val G.val
-        (memberProdSnd B S hS X i j)
-        (objRestrictPreimageIso B S hS
-          (effectiveGlueObjRestrictIso B S hS X G F hF e heff j)).hom.val :=
-  homRestr_objRestrictPreimageIso_eq_of_app B S hS (memberProdFst B S hS X i j)
-    (memberProdSnd B S hS X i j) _ _ fun A =>
-      Eq.trans (objRestrictPreimageIso_hom_val_app_over_map B S hS
-          (memberProdFst B S hS X i j) _ A.unop)
-        (Eq.trans (congrArg (fun Ξ => (objRestrictPreimageIso B S hS Ξ).hom.val.app (op A.unop))
-            (restrictObjRestrictIso_effectiveGlueObjRestrictIso_eq B S hS X G F hF e heff
-              (memberProdFst B S hS X i j) (memberProdSnd B S hS X i j)))
-          (Eq.symm (objRestrictPreimageIso_hom_val_app_over_map B S hS
-            (memberProdSnd B S hS X i j) _ A.unop)))
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.homRestr_objRestrictPreimageIso_effectiveGlueObjRestrictIso_eq
+    (heff : (Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum B S hS X G F hF e).IsEffective) (i j : I) :
+    Stacks.homRestr (Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B S hS)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS X G F hF e heff)).val G.val
+        (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i j)
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS
+          (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueObjRestrictIso B S hS X G F hF e heff i)).hom.val =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B S hS)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS X G F hF e heff)).val G.val
+        (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i j)
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS
+          (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueObjRestrictIso B S hS X G F hF e heff j)).hom.val :=
+  Stacks.AlgebraicGeometry.BigFppfOver.homRestr_objRestrictPreimageIso_eq_of_app B S hS (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i j)
+    (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i j) _ _ fun A =>
+      Eq.trans (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_hom_val_app_over_map B S hS
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i j) _ A.unop)
+        (Eq.trans (congrArg (fun Ξ => (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS Ξ).hom.val.app (op A.unop))
+            (Stacks.AlgebraicGeometry.BigFppfOver.restrictObjRestrictIso_effectiveGlueObjRestrictIso_eq B S hS X G F hF e heff
+              (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i j) (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i j)))
+          (Eq.symm (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso_hom_val_app_over_map B S hS
+            (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i j) _ A.unop)))
 
 include F hF e in
 /-- **The gluing step of Stacks 03DX (1), with nothing left but the covering family and its
@@ -454,19 +454,19 @@ essential image of `𝓕 ↦ 𝓕^a`.
 This is `AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_agree` with its agreement
 discharged by
 `AlgebraicGeometry.BigFppfOver.homRestr_objRestrictPreimageIso_effectiveGlueObjRestrictIso_eq`. -/
-public theorem essImage_associatedModuleQcoh_of_member
-    (hX : (topology B S hS).CoversTop X)
-    (hfpqc : (objHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) :
-    (associatedModuleQcoh B S hS).essImage G :=
-  essImage_associatedModuleQcoh_of_agree B S hS X G F hF e hX hfpqc fun i j =>
-    homRestr_objRestrictPreimageIso_effectiveGlueObjRestrictIso_eq B S hS X G F hF e
-      (isEffective_memberQcohDatum B S hS X G F hF e hfpqc) i j
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_member
+    (hX : (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).CoversTop X)
+    (hfpqc : (Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleQcoh B S hS).essImage G :=
+  Stacks.AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_agree B S hS X G F hF e hX hfpqc fun i j =>
+    Stacks.AlgebraicGeometry.BigFppfOver.homRestr_objRestrictPreimageIso_effectiveGlueObjRestrictIso_eq B S hS X G F hF e
+      (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS X G F hF e hfpqc) i j
 
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The descent datum of Stacks 03DX (1) for `τ = fppf`, with no assumption.**  For every sheaf
 of modules `𝒢` on `(Sch/S)_fppf` and every family `Y` of objects covering the final object whose
@@ -479,19 +479,19 @@ The quasi-coherent module and the local isomorphisms are the ones
 the effectivity of `AlgebraicGeometry.BigFppfOver.memberQcohDatum`, and their agreement over the
 fibre products is
 `AlgebraicGeometry.BigFppfOver.homRestr_objRestrictPreimageIso_effectiveGlueObjRestrictIso_eq`. -/
-public theorem associatedModuleRefinedDatum : AssociatedModuleRefinedDatum B S hS :=
-  associatedModuleRefinedDatum_of_forall_objRestrict B S hS fun G J Y hY hfpqc hlocal => by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleRefinedDatum : Stacks.AlgebraicGeometry.BigFppfOver.AssociatedModuleRefinedDatum B S hS :=
+  Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleRefinedDatum_of_forall_objRestrict B S hS fun G J Y hY hfpqc hlocal => by
     choose F hFq hne using hlocal
-    refine ⟨effectiveGlueModule B S hS Y G F hFq (fun j => (hne j).some)
-        (isEffective_memberQcohDatum B S hS Y G F hFq (fun j => (hne j).some) hfpqc),
-      isQuasicoherent_effectiveGlueModule B S hS Y G F hFq (fun j => (hne j).some)
-        (isEffective_memberQcohDatum B S hS Y G F hFq (fun j => (hne j).some) hfpqc),
-      effectiveGlueObjRestrictIso B S hS Y G F hFq (fun j => (hne j).some)
-        (isEffective_memberQcohDatum B S hS Y G F hFq (fun j => (hne j).some) hfpqc),
+    refine ⟨Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS Y G F hFq (fun j => (hne j).some)
+        (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS Y G F hFq (fun j => (hne j).some) hfpqc),
+      Stacks.AlgebraicGeometry.BigFppfOver.isQuasicoherent_effectiveGlueModule B S hS Y G F hFq (fun j => (hne j).some)
+        (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS Y G F hFq (fun j => (hne j).some) hfpqc),
+      Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueObjRestrictIso B S hS Y G F hFq (fun j => (hne j).some)
+        (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS Y G F hFq (fun j => (hne j).some) hfpqc),
       fun j₁ j₂ => ?_⟩
-    exact homRestr_objRestrictPreimageIso_effectiveGlueObjRestrictIso_eq B S hS Y G F hFq
+    exact Stacks.AlgebraicGeometry.BigFppfOver.homRestr_objRestrictPreimageIso_effectiveGlueObjRestrictIso_eq B S hS Y G F hFq
       (fun j => (hne j).some)
-      (isEffective_memberQcohDatum B S hS Y G F hFq (fun j => (hne j).some) hfpqc) j₁ j₂
+      (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS Y G F hFq (fun j => (hne j).some) hfpqc) j₁ j₂
 
 /-- **Stacks 03DX (1) for `τ = fppf`, essential surjectivity, with no assumption.**  Every
 quasi-coherent `𝒪`-module on the big fppf site of `S` is isomorphic to `𝓕^a` for a quasi-coherent
@@ -506,10 +506,10 @@ itself: `𝓕 ↦ 𝓕^a` is an equivalence `QCoh(𝒪_S) ⥤ QCoh((Sch/S)_fppf,
 The predicate is named in full.  `AlgebraicGeometry.SmallEtale` has a predicate of the same short
 name for the small étale site, and the two statements would otherwise read identically while
 being about different sites. -/
-public theorem quasicoherentIsEssImageAssociatedModule' :
-    AlgebraicGeometry.BigFppfOver.QuasicoherentIsEssImageAssociatedModule B S hS :=
-  quasicoherentIsEssImageAssociatedModule_of_refinedDatum B S hS
-    (associatedModuleRefinedDatum B S hS)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.quasicoherentIsEssImageAssociatedModule' :
+    Stacks.AlgebraicGeometry.BigFppfOver.QuasicoherentIsEssImageAssociatedModule B S hS :=
+  Stacks.AlgebraicGeometry.BigFppfOver.quasicoherentIsEssImageAssociatedModule_of_refinedDatum B S hS
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleRefinedDatum B S hS)
 
 /-! ### Tag registration for clause (1) at `τ = fppf`
 
@@ -522,7 +522,7 @@ restated.  The tag's small-étale form, clause (2), is registered in
 -- Essential surjectivity of the clause's functor at the big fppf site.
 add_to_stacks 03DX "clause (1) at τ = fppf: essential surjectivity of 𝓕 ↦ 𝓕^a onto the \
 quasi-coherent 𝒪-modules of the big fppf site of S, with no assumption"
-  quasicoherentIsEssImageAssociatedModule'
+  Stacks.AlgebraicGeometry.BigFppfOver.quasicoherentIsEssImageAssociatedModule'
 
 end AlgebraicGeometry.BigFppfOver
 

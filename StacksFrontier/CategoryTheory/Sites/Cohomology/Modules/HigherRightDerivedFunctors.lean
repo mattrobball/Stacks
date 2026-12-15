@@ -41,6 +41,6 @@ therefore not imposed here, exactly as in the general definition of 015A.
 
 @[expose] public section
 
-add_to_stacks 05U6 CategoryTheory.Functor.rightDerivedPlus
+add_to_stacks 05U6 Stacks.CategoryTheory.Functor.rightDerivedPlus
 
 end

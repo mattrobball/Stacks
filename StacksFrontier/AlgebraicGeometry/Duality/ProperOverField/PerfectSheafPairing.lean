@@ -54,8 +54,8 @@ there.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -117,23 +117,23 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
 variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
   {R : Sheaf J CommRingCat.{u}}
   [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{w} (Mod R)]
+  [HasDerivedCategory.{w} (Stacks.SheafOfModules.DerivedMonoidal.Mod R)]
 
 /-- **The canonical map `ℱ[0] ⊗^𝐋 𝒢[0] ⟶ (ℱ ⊗ 𝒢)[0]` is natural in `ℱ`.** -/
-theorem derivedTensorSingleToTensor_naturality_left {F F' : Mod R} (a : F ⟶ F')
-    (G : Mod R) :
+theorem derivedTensorSingleToTensor_naturality_left {F F' : Stacks.SheafOfModules.DerivedMonoidal.Mod R} (a : F ⟶ F')
+    (G : Stacks.SheafOfModules.DerivedMonoidal.Mod R) :
     ((derivedTensorProductFunctor R).map
         (DerivedCategory.Q.map ((CochainComplex.singleFunctor _ 0).map a))).app
           (DerivedCategory.Q.obj (singleComplex G)) ≫ derivedTensorSingleToTensor F' G =
       derivedTensorSingleToTensor F G ≫ DerivedCategory.Q.map
         ((CochainComplex.singleFunctor _ 0).map
           (((Stacks.SheafOfModules.Tensor.sheafTensor R).map a).app G)) := by
-  let s := CochainComplex.singleFunctor (Mod R) 0
+  let s := CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod R) 0
   let T := derivedTensorProductFunctor R
   let toT := (canonicalDerivedTensorProduct R).toTensor
-  let i := fun M : Mod R => (HomologicalComplex.mapBifunctorSingleRightIso
+  let i := fun M : Stacks.SheafOfModules.DerivedMonoidal.Mod R => (HomologicalComplex.mapBifunctorSingleRightIso
     (Stacks.SheafOfModules.Tensor.sheafTensor R) (s.obj M) G).hom
-  let m := ((MonoidalCategory.tensorRight (C := Mod R) G).mapCochainComplexSingleFunctor 0).hom
+  let m := ((MonoidalCategory.tensorRight (C := Stacks.SheafOfModules.DerivedMonoidal.Mod R) G).mapCochainComplexSingleFunctor 0).hom
   have hid : (T.obj (DerivedCategory.Q.obj (singleComplex F'))).map
       (DerivedCategory.Q.map (𝟙 (s.obj G))) = 𝟙 _ :=
     (congrArg (T.obj (DerivedCategory.Q.obj (singleComplex F'))).map
@@ -175,15 +175,15 @@ theorem derivedTensorSingleToTensor_naturality_left {F F' : Mod R} (a : F ⟶ F'
             (Category.assoc _ _ _).symm)
 
 
-variable (E : Mod R) [HasRightDual E]
+variable (E : Stacks.SheafOfModules.DerivedMonoidal.Mod R) [HasRightDual E]
 
 omit [HasDerivedCategory (SheafOfModules.DerivedMonoidal.Mod R)] in
 /-- **A pairing of sheaves which is perfect identifies its first factor with `𝒲 ⊗ ℰ^∨`.** Let
 `ℰ` have a left dual `ℰ^∨` and let `μ : ℱ ⊗ ℰ ⟶ 𝒲` be such that every morphism `𝒯 ⊗ ℰ ⟶ 𝒲` is
 `μ ∘ (g ⊗ 1)` for exactly one `g : 𝒯 ⟶ ℱ`. Then the morphism `ℱ ⟶ 𝒲 ⊗ ℰ^∨` corresponding to `μ`
 under `- ⊗ ℰ ⊣ - ⊗ ℰ^∨` is an isomorphism. -/
-theorem isIso_homEquiv_of_bijective {F W : Mod R} (μ : F ⊗ E ⟶ W)
-    (hμ : ∀ T : Mod R, Function.Bijective (fun g : T ⟶ F => g ▷ E ≫ μ)) :
+theorem isIso_homEquiv_of_bijective {F W : Stacks.SheafOfModules.DerivedMonoidal.Mod R} (μ : F ⊗ E ⟶ W)
+    (hμ : ∀ T : Stacks.SheafOfModules.DerivedMonoidal.Mod R, Function.Bijective (fun g : T ⟶ F => g ▷ E ≫ μ)) :
     IsIso ((tensorRightAdjunction E Eᘁ).homEquiv F W μ) := by
   refine isIso_of_yoneda_map_bijective _ fun T => ?_
   have h : (fun g : T ⟶ F => g ≫ (tensorRightAdjunction E Eᘁ).homEquiv F W μ) =
@@ -196,24 +196,24 @@ theorem isIso_homEquiv_of_bijective {F W : Mod R} (μ : F ⊗ E ⟶ W)
 `ψ ↦ μ ∘ (ψ ⊗ ℰ[0])` is bijective, for every object `P` of `D(𝒪)`. Through the isomorphism
 `ℱ ≅ 𝒲 ⊗ ℰ^∨` induced by `μ` (`isIso_homEquiv_of_bijective`) it is the bijection
 `bijective_tensorRightSingle_comp_counit` of the adjunction `- ⊗ ℰ ⊣ - ⊗ ℰ^∨`. -/
-theorem bijective_map_app_comp_derivedTensorSingleToTensor {F W : Mod R} (μ : F ⊗ E ⟶ W)
-    (hμ : ∀ T : Mod R, Function.Bijective (fun g : T ⟶ F => g ▷ E ≫ μ))
-    (P : DerivedCategory (Mod R)) :
+theorem bijective_map_app_comp_derivedTensorSingleToTensor {F W : Stacks.SheafOfModules.DerivedMonoidal.Mod R} (μ : F ⊗ E ⟶ W)
+    (hμ : ∀ T : Stacks.SheafOfModules.DerivedMonoidal.Mod R, Function.Bijective (fun g : T ⟶ F => g ▷ E ≫ μ))
+    (P : DerivedCategory (Stacks.SheafOfModules.DerivedMonoidal.Mod R)) :
     Function.Bijective (fun ψ : P ⟶ DerivedCategory.Q.obj (singleComplex F) =>
       ((derivedTensorProductFunctor R).map ψ).app (DerivedCategory.Q.obj (singleComplex E)) ≫
         derivedTensorSingleToTensor F E ≫
-          DerivedCategory.Q.map ((CochainComplex.singleFunctor (Mod R) 0).map μ)) := by
+          DerivedCategory.Q.map ((CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod R) 0).map μ)) := by
   let adj := tensorRightAdjunction E Eᘁ
   let α := adj.homEquiv F W μ
   let e : F ≅ W ⊗ Eᘁ := @asIso _ _ _ _ α (isIso_homEquiv_of_bijective E μ hμ)
-  let eD := DerivedCategory.Q.mapIso ((CochainComplex.singleFunctor (Mod R) 0).mapIso e)
+  let eD := DerivedCategory.Q.mapIso ((CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod R) 0).mapIso e)
   have hμα : μ = α ▷ E ≫ adj.counit.app W :=
     ((adj.homEquiv F W).symm_apply_apply μ).symm.trans (adj.homEquiv_counit (g := α))
   have key : derivedTensorSingleToTensor F E ≫
-        DerivedCategory.Q.map ((CochainComplex.singleFunctor (Mod R) 0).map μ) =
+        DerivedCategory.Q.map ((CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod R) 0).map μ) =
       ((derivedTensorProductFunctor R).map eD.hom).app (DerivedCategory.Q.obj (singleComplex E)) ≫
         derivedTensorSingleToTensor (W ⊗ Eᘁ) E ≫
-          DerivedCategory.Q.map ((CochainComplex.singleFunctor (Mod R) 0).map
+          DerivedCategory.Q.map ((CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod R) 0).map
             (adj.counit.app W)) := by
     rw [hμα, CategoryTheory.Functor.map_comp, DerivedCategory.Q.map_comp, ← Category.assoc]
     exact (congrArg (· ≫ _) (derivedTensorSingleToTensor_naturality_left α E).symm).trans
@@ -221,11 +221,11 @@ theorem bijective_map_app_comp_derivedTensorSingleToTensor {F W : Mod R} (μ : F
   have hfun : (fun ψ : P ⟶ DerivedCategory.Q.obj (singleComplex F) =>
       ((derivedTensorProductFunctor R).map ψ).app (DerivedCategory.Q.obj (singleComplex E)) ≫
         derivedTensorSingleToTensor F E ≫
-          DerivedCategory.Q.map ((CochainComplex.singleFunctor (Mod R) 0).map μ)) =
+          DerivedCategory.Q.map ((CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod R) 0).map μ)) =
       (fun ψ : P ⟶ DerivedCategory.Q.obj (singleComplex (W ⊗ Eᘁ)) =>
         ((derivedTensorProductFunctor R).map ψ).app (DerivedCategory.Q.obj (singleComplex E)) ≫
           derivedTensorSingleToTensor (W ⊗ Eᘁ) E ≫
-            DerivedCategory.Q.map ((CochainComplex.singleFunctor (Mod R) 0).map
+            DerivedCategory.Q.map ((CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod R) 0).map
               (adj.counit.app W))) ∘ (fun ψ => ψ ≫ eD.hom) := by
     funext ψ
     rw [key, Function.comp_apply, CategoryTheory.Functor.map_comp, NatTrans.comp_app,
@@ -329,7 +329,7 @@ theorem serrePairing_eq_tracePairing (hCM : AlgebraicGeometry.IsCohenMacaulay X)
 private theorem isQuasicoherent_of_isFiniteLocallyFree {E : X.Modules}
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) : E.IsQuasicoherent :=
   have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.isFinitePresentation E hE
-  _root_.isQuasicoherent_of_isFinitePresentation E
+  isQuasicoherent_of_isFinitePresentation E
 
 /-- **The pairing is perfect on the left**: for a one-point comparison `c` with invertible tensor
 comparison, `ℰ` finite locally free and `μ : ℱ ⊗ ℰ ⟶ ω_X` perfect at the level of sheaves, every
@@ -356,39 +356,39 @@ theorem bijective_tracePairing (c : OnePointComparison X.toRingedSpace)
     exact bijective_map_app_comp_derivedTensorSingleToTensor (R := X.toRingedSpace.sheaf) E μ hμ P
   -- duality against the trace
   have hZ : ∀ n : ℤ, ((@DerivedCategory.homologyFunctor X.Modules _ _
-      (Scheme.Modules.hasDerivedCategory X) n).obj
-      ((Scheme.Modules.derivedModelEquiv X).functor.obj Z)).IsQuasicoherent := by
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) n).obj
+      ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj Z)).IsQuasicoherent := by
     have hEq := isQuasicoherent_of_isFiniteLocallyFree hE
-    let eZ : (Scheme.Modules.derivedModelEquiv X).functor.obj Z ≅
-        ((@DerivedCategory.singleFunctor X.Modules _ _ (Scheme.Modules.hasDerivedCategory X) 0).obj
+    let eZ : (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj Z ≅
+        ((@DerivedCategory.singleFunctor X.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) 0).obj
           E)⟦-i⟧ :=
-      (Scheme.Modules.derivedModelEquiv X).functor.mapIso
+      (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.mapIso
           ((tensorPullbackBaseShiftIsoOf c i).app E0) ≪≫
-        ((Scheme.Modules.derivedModelEquiv X).functor.commShiftIso (-i)).app E0 ≪≫
-        (shiftFunctor _ (-i)).mapIso ((Scheme.Modules.derivedModelEquivCompQIso X).app
+        ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.commShiftIso (-i)).app E0 ≪≫
+        (shiftFunctor _ (-i)).mapIso ((AlgebraicGeometry.Scheme.Modules.derivedModelEquivCompQIso X).app
           ((CochainComplex.singleFunctor X.Modules 0).obj E))
     have hq : ∀ m : ℤ, ((@DerivedCategory.homologyFunctor X.Modules _ _
-        (Scheme.Modules.hasDerivedCategory X) m).obj ((@DerivedCategory.singleFunctor X.Modules _ _
-          (Scheme.Modules.hasDerivedCategory X) 0).obj E)).IsQuasicoherent := by
-      let := Scheme.Modules.hasDerivedCategory X
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) m).obj ((@DerivedCategory.singleFunctor X.Modules _ _
+          (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) 0).obj E)).IsQuasicoherent := by
+      let := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X
       intro m
       rcases lt_trichotomy m 0 with hm | rfl | hm
-      · exact isQuasicoherent_of_isZero X _
+      · exact AlgebraicGeometry.isQuasicoherent_of_isZero X _
           (DerivedCategory.isZero_of_isGE
             ((DerivedCategory.singleFunctor X.Modules 0).obj E) 0 m hm)
       · exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
           ((DerivedCategory.singleFunctorCompHomologyFunctorIso X.Modules 0).app E).symm hEq
-      · exact isQuasicoherent_of_isZero X _
+      · exact AlgebraicGeometry.isQuasicoherent_of_isZero X _
           (DerivedCategory.isZero_of_isLE
             ((DerivedCategory.singleFunctor X.Modules 0).obj E) 0 m hm)
     intro n
     let iso₁ := ((@DerivedCategory.homologyFunctor X.Modules _ _
-      (Scheme.Modules.hasDerivedCategory X) 0).shiftIso (-i) n (-i + n) rfl).app
-        ((@DerivedCategory.singleFunctor X.Modules _ _ (Scheme.Modules.hasDerivedCategory X) 0).obj
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) 0).shiftIso (-i) n (-i + n) rfl).app
+        ((@DerivedCategory.singleFunctor X.Modules _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) 0).obj
           E)
     exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
       (iso₁.symm ≪≫ (@DerivedCategory.homologyFunctor X.Modules _ _
-        (Scheme.Modules.hasDerivedCategory X) n).mapIso eZ.symm)
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) n).mapIso eZ.symm)
       (hq (-i + n))
   have hB3 := bijective_map_comp_topTrace f hCM hequi d hd Z hZ
   -- `η ↦ gᵢ ∪ η`
@@ -513,7 +513,7 @@ theorem isPerfPair_tracePairing (c : OnePointComparison X.toRingedSpace)
     ⟨hE.exists_isFiniteLocallyFreeData⟩
   have : E.IsFiniteType :=
     (Stacks.FiniteLocallyFree.isLocallyFree_isFiniteType_isFinitePresentation E).2.1
-  have : E.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent E) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType E
   have := finiteDimensional_sheafCohomology f E j
   exact LinearMap.IsPerfPair.of_bijective _

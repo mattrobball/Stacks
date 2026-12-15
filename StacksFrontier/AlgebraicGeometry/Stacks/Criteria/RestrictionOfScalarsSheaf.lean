@@ -41,15 +41,17 @@ presheaves, is a sheaf.
 * [Stacks Project, Tag 05YE](https://stacks.math.columbia.edu/tag/05YE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 05YB**, part (1). For morphisms `x : X ⟶ Z` and `z : Z ⟶ Q` of algebraic spaces
 over `S`, the restriction of scalars `Res_{Z/Q}(X)` of Stacks 05YA is a sheaf on the big fppf
@@ -66,7 +68,7 @@ theorem isSheaf_restrictionOfScalars {X Z Q : AlgebraicSpaces B S hS} (x : X ⟶
       (restrictionOfScalars B S hS x z).presheaf :=
   (Presheaf.isSheaf_of_iso_iff
       (isPullback_restrictionOfScalars_relativeHomData x z).isoPullback).mpr
-    (Presheaf.isSheaf_pullback _ _ _
+    (CategoryTheory.Presheaf.isSheaf_pullback _ _ _
       (isSheaf_relativeHom B S hS Z.obj X.obj Q.obj z.hom (x.hom ≫ z.hom) Z.property X.property
         Q.property)
       Q.property.isSheaf
@@ -76,3 +78,4 @@ theorem isSheaf_restrictionOfScalars {X Z Q : AlgebraicSpaces B S hS} (x : X ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,17 +23,19 @@ the first conclusion of [Stacks, Tag 0AXF].
 * [Stacks Project, Tag 0AXF](https://stacks.math.columbia.edu/tag/0AXF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- For a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` of sheaves of modules on `Y` with
 `H¹(Y, B) = 0`, the first cohomology of `A` is the cokernel of `Γ(Y, B) ⟶ Γ(Y, C)`. -/
@@ -83,7 +85,7 @@ theorem exists_firstCohomology_equiv_quotient
   exact ⟨(Submodule.quotEquivOfEq _ _ hker.symm).trans
     ((u.app S.X₃ ≫ δ').hom.quotKerEquivOfSurjective hsurj)⟩
 
-variable {Y' : Scheme.{u}} (q : Y' ⟶ Y)
+variable {Y' : AlgebraicGeometry.Scheme.{u}} (q : Y' ⟶ Y)
 
 /-- The map `Γ(Y, 𝒪_Y) ⟶ Γ(Y', 𝒪_{Y'})` of a morphism, in the spelling of the rings of global
 sections of the sheaves of rings. -/
@@ -94,7 +96,7 @@ abbrev sectionsRingHom : Scheme.sectionsRing Y →+* Scheme.sectionsRing Y' :=
 modules `G` on `Y'`. -/
 theorem exists_injective_firstCohomology_pushforward (G : SheafOfModules.{u} Y'.ringCatSheaf) :
     ∃ θ : ((Scheme.sectionsFunctor Y).rightDerived 1).obj
-        ((Scheme.Modules.pushforward q).obj G) →ₛₗ[sectionsRingHom q]
+        ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj G) →ₛₗ[sectionsRingHom q]
         ((Scheme.sectionsFunctor Y').rightDerived 1).obj G,
       Function.Injective θ := by
   let P := SheafOfModules.pushforward.{u} q.toRingCatSheafHom
@@ -106,9 +108,9 @@ theorem exists_injective_firstCohomology_pushforward (G : SheafOfModules.{u} Y'.
   have hS₂ : (ShortComplex.cokernelSequence ι).ShortExact :=
     { exact := ShortComplex.cokernelSequence_exact _
       mono_f := Injective.ι_mono G }
-  have : P.IsRightAdjoint := (Scheme.Modules.pullbackPushforwardAdjunction q).isRightAdjoint
+  have : P.IsRightAdjoint := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction q).isRightAdjoint
   have : PreservesFiniteLimits P := inferInstance
-  have : P.Additive := inferInstanceAs (Scheme.Modules.pushforward q).Additive
+  have : P.Additive := inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward q).Additive
   obtain ⟨hexact, hmonoP⟩ :=
     (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono P).1 inferInstance _ hS₂
   have hS₁ : (ShortComplex.cokernelSequence (P.map ι)).ShortExact :=
@@ -185,7 +187,7 @@ theorem exists_injective_firstCohomology [IsIso q.c] :
 /-- **The length of `H¹` only grows along a morphism with `q_* 𝒪_{Y'} = 𝒪_Y`.** For `Y` over
 `Spec B` and `q : Y' ⟶ Y` with `q^♯` an isomorphism, the length of `H¹(Y, 𝒪_Y)` over `B` is at
 most that of `H¹(Y', 𝒪_{Y'})`. -/
-theorem length_firstCohomology_le_of_isIso_c {B : Type u} [CommRing B] (g : Y ⟶ Spec (.of B))
+theorem length_firstCohomology_le_of_isIso_c {B : Type u} [CommRing B] (g : Y ⟶ AlgebraicGeometry.Spec (.of B))
     [IsIso q.c] :
     Module.length B (firstCohomologyAsBaseModule Y g) ≤
       Module.length B (firstCohomologyAsBaseModule Y' (q ≫ g)) := by
@@ -199,3 +201,4 @@ theorem length_firstCohomology_le_of_isIso_c {B : Type u} [CommRing B] (g : Y �
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

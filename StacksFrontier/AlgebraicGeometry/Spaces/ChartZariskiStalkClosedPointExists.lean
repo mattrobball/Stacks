@@ -27,15 +27,17 @@ every point specializes (`TopCat.Presheaf.forall_eq_top_of_specializes`).
 * [Stacks Project, Tag 05VN](https://stacks.math.columbia.edu/tag/05VN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An étale scheme chart carrying a point with no proper open neighbourhood is the chart of
@@ -51,3 +53,4 @@ theorem exists_smallEtaleNeighborhood_forall_eq_top (hX : IsAlgebraicSpace B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

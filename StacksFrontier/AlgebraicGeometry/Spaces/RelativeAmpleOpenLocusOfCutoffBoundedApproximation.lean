@@ -49,15 +49,17 @@ here is registered.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of inverse systems of presheaves on the big fppf site (instance search times out
 without this shortcut). -/
@@ -102,7 +104,7 @@ sizes of all the stages of a lift `W` of the stages over `i₀`. -/
 private theorem exists_size_toScheme_obj_le_of_overLift {J : Type u} [Category.{u} J]
     {D : J ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hB : BaseChangeSizeBounded B S hS D) (i₀ : J)
     (W : Over i₀ ⥤ BigFppfOver B S hS) (e : W ⋙ yoneda ≅ Over.forget i₀ ⋙ D) :
-    ∃ μ < B.cutoff, ∀ k : Over i₀, ((BigFppfOver.toScheme B S hS).obj (W.obj k)).size ≤ μ := by
+    ∃ μ < B.cutoff, ∀ k : Over i₀, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W.obj k))) ≤ μ := by
   let j₀ : Over i₀ := Over.mk (𝟙 i₀)
   obtain ⟨μ, hμ, hbound⟩ := hB i₀ (W.obj j₀) (e.hom.app j₀)
   refine ⟨μ, hμ, fun k => ?_⟩
@@ -154,7 +156,7 @@ theorem preservesLimit_toScheme_of_overLift_of_baseChangeSizeBounded {J : Type u
   obtain ⟨μ, hμ, hμle⟩ := exists_size_toScheme_obj_le_of_overLift hB i₀ W e
   -- the size of the limit of the underlying schemes
   have hsize : ∀ c : Cone (AlgebraicGeometry.underlyingDiagram W), IsLimit c →
-      c.pt.size < B.cutoff := by
+      (AlgebraicGeometry.Scheme.size c.pt) < B.cutoff := by
     intro c hc
     let E := AlgebraicGeometry.underlyingDiagram W
     obtain ⟨j⟩ := IsCofiltered.nonempty (C := Over i₀)
@@ -164,20 +166,20 @@ theorem preservesLimit_toScheme_of_overLift_of_baseChangeSizeBounded {J : Type u
       max_lt B.aleph0_lt_cutoff (Cardinal.mul_lt_of_lt B.aleph0_lt_cutoff.le hOj hμ)
     have : _root_.AlgebraicGeometry.IsAffineHom (c.π.app j) :=
       _root_.AlgebraicGeometry.isAffineHom_π_app E c hc j
-    have : Nonempty (E.obj j).affineOpens := ⟨⟨⊥, isAffineOpen_bot _⟩⟩
+    have : Nonempty (E.obj j).affineOpens := ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩
     refine (Scheme.size_le_of_iSup_eq_top
       (fun U : (E.obj j).affineOpens => c.π.app j ⁻¹ᵁ U.val)
-      ((c.π.app j).iSup_preimage_eq_top (iSup_affineOpens_eq_top _))).trans_lt ?_
+      ((c.π.app j).iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top _))).trans_lt ?_
     refine max_lt ((Scheme.mk_affineOpens_le_size _).trans_lt (W.obj j).left.property)
       ((ciSup_le' fun U => ?_).trans_lt hb)
-    change (AlgebraicGeometry.opensCone E c j U.val).pt.size ≤ _
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.opensCone E c j U.val).pt) ≤ _
     exact Scheme.size_le_of_isLimit_of_isAffine (AlgebraicGeometry.opensDiagram E j U.val)
       (fun k => U.property.preimage (E.map k.hom))
       (fun k => (Scheme.size_coe_opens_le _ _).trans (hμle k.left))
       (AlgebraicGeometry.isLimitOpensCone E c hc j U.val)
   -- the site creates the limit
   let E' := W ⋙ BigFppfOver.forget B S hS
-  have : IsConnected (Over i₀) := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
   have : ∀ {a b : Over i₀} (f : a ⟶ b),
       _root_.AlgebraicGeometry.IsAffineHom ((E' ⋙ B.inclusion).map f) := hW
   have : HasLimit (E' ⋙ B.inclusion) := inferInstance
@@ -210,13 +212,13 @@ the conclusion of
 the cutoff (the library has them only below the cofinality of the cutoff). It is not
 registered. -/
 theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_cutoffBoundedApproximation
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (h0A0X : ∀ (U : BigFppfOver B (⊤_ Scheme.{u}) hZ),
-      IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
-      ∀ {X' : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (h0A0X : ∀ (U : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
+      ∀ {X' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
         (f' : X' ⟶ representedAlgebraicSpace B _ hZ U), IsProper B _ hZ f'.hom →
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-        (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+        (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
         (eX : DX.limitCone.pt ≅ X'.obj) (eY : DY.limitCone.pt ≅ yoneda.obj U),
         (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
           eX.hom ≫ f'.hom ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -224,14 +226,14 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_cutoffBoundedAppr
         (∀ i : I, IsFinitePresentation B _ hZ (terminal.from (DY.system.obj (op i)))) ∧
         IsCutoffBoundedSystem B _ hZ DX.system ∧ IsCutoffBoundedSystem B _ hZ DY.system)
     (h07SQ : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), IsCutoffBoundedSystem B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), IsCutoffBoundedSystem B _ hZ D.system →
         IsAffineSpace B _ hZ D.limitCone.pt →
           ∃ i, D.base ≤ i ∧ IsAffineSpace B _ hZ (D.system.obj (op i)))
     (h07SR : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), IsCutoffBoundedSystem B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), IsCutoffBoundedSystem B _ hZ D.system →
         D.limitCone.pt.IsRepresentable → ∃ i, (D.system.obj (op i)).IsRepresentable)
     (h0D2X : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), IsCutoffBoundedSystem B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), IsCutoffBoundedSystem B _ hZ D.system →
       ∀ (L : Modules.{u, u} B _ hZ D.limitCone.pt D.limitAlgebraicSpace),
         IsInvertibleModule ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩ L →
         ∃ (i : I) (Lᵢ : Modules.{u, u} B _ hZ (D.system.obj (op i)) (D.algebraicSpace i)),
@@ -239,23 +241,23 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_cutoffBoundedAppr
             Nonempty (L ≅ (modulePullback B _ hZ (ObjectProperty.homMk (D.limitCone.π.app (op i)) :
               (⟨D.limitCone.pt, D.limitAlgebraicSpace⟩ : AlgebraicSpaces B _ hZ) ⟶
                 ⟨D.system.obj (op i), D.algebraicSpace i⟩)).obj Lᵢ))
-    (h0D3A : ∀ (T : BigFppfOver B (⊤_ Scheme.{u}) hZ),
+    (h0D3A : ∀ (T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
       _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B _ hZ).obj T) →
-      ∀ {Xᵢ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+      ∀ {Xᵢ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
         (fᵢ : Xᵢ ⟶ representedAlgebraicSpace B _ hZ T), IsProper B _ hZ fᵢ.hom →
       ∀ (Lᵢ : Modules.{u, u} B _ hZ Xᵢ.obj Xᵢ.property),
         Stacks.SheafOfModules.IsInvertible (structurePresheaf B _ hZ Xᵢ.obj)
           ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B _ hZ Xᵢ.obj Xᵢ.property).O)).property Lᵢ →
       ∀ y : (BigFppfOver.toScheme B _ hZ).obj T,
-        (∀ ⦃X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xᵢ)
+        (∀ ⦃X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xᵢ)
           (f₀ : X₀ ⟶ representedAlgebraicSpace B _ hZ
             (residueFieldObject B _ hZ T y (B.residueField_spec_contains T.left.property y))),
           IsPullback p₀ f₀ fᵢ (ObjectProperty.homMk (yoneda.map
             (residueFieldMap B _ hZ T y (B.residueField_spec_contains T.left.property y)))) →
           IsRelativelyAmple B _ hZ f₀ ((modulePullback B _ hZ p₀).obj Lᵢ)) →
         ∃ V : ((BigFppfOver.toScheme B _ hZ).obj T).Opens, y ∈ V ∧
-          ∀ ⦃X₁ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₁ : X₁ ⟶ Xᵢ)
+          ∀ ⦃X₁ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₁ : X₁ ⟶ Xᵢ)
             (f₁ : X₁ ⟶ representedAlgebraicSpace B _ hZ (openSub T V)),
             IsPullback p₁ f₁ fᵢ (ObjectProperty.homMk (yoneda.map (openSubHom T V))) →
             IsRelativelyAmple B _ hZ f₁ ((modulePullback B _ hZ p₁).obj Lᵢ))
@@ -286,3 +288,4 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_cutoffBoundedAppr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

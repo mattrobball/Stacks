@@ -135,7 +135,7 @@ open Stacks.Algebraization Stacks.AdicBoundAffineChart
 
 section ProZero
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
   (J : X.IdealSheafData)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
 
@@ -220,7 +220,7 @@ end ProZero
 
 section RestrictedUniqueness
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
   (J : X.IdealSheafData)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
 
@@ -345,7 +345,7 @@ private def restrictSystemHomOfLE {Y : Scheme.{u}} {U W : Y.Opens} (hWU : W ≤ 
     rw [← Functor.map_comp_assoc, hψ, Functor.map_comp_assoc,
       ← restrictDownIso_inv_naturality hWU (B.map g)]
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
   (J : X.IdealSheafData) (G : CoherentAdicSystems J)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
 
@@ -449,7 +449,7 @@ end Overlap
 
 section Assembly
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
   (J K : X.IdealSheafData) (G : CoherentAdicSystems J)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕)
@@ -524,7 +524,7 @@ problem over `Spec B ^∧` and transports the conclusion back.
 
 No `stacks` attribute is attached: this is a hypothesis, not a statement of the source. -/
 public def HasAffineLocalDirectImageSolution : Prop :=
-  ∀ {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+  ∀ {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
     (J K : X.IdealSheafData) (G : CoherentAdicSystems J)
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
     (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕),
@@ -638,11 +638,11 @@ public theorem isEquivalence_completionFunctorProperOver_of_isDirectImageCompari
     (h088B : IsDirectImageComparison.{u})
     (hTransport : letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
       letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-      letI : IsNoetherian X := { }
+      letI : AlgebraicGeometry.IsNoetherian X := { }
       ∀ (K : X.IdealSheafData) (𝓕 : CoherentAdicSystems (baseIdealSheaf A I f)),
         IsSystemAnnihilatedBy K 𝓕.obj → HasProperSupport f (𝓕.obj.obj (op 0)) →
           IsProper ((systemAnnihilatorIdeal 𝓕).subschemeι ≫ f) ∨
-            ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (_ : IsProper π) (_ : IsNoetherian Y) (U : X.Opens),
+            ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (_ : IsProper π) (_ : AlgebraicGeometry.IsNoetherian Y) (U : X.Opens),
               IsIso (π ∣_ U) ∧
                 (∀ e : ℕ, K < K ⊔ (Scheme.IdealSheafData.vanishingIdeal
                     (⟨(U : Set X)ᶜ, U.isOpen.isClosed_compl⟩ : Closeds X)) ^ (e + 1)) ∧

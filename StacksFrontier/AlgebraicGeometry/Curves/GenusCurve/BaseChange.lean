@@ -39,9 +39,10 @@ the same dimension as `X`, again has `k'` for its ring of global regular functio
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -159,3 +160,4 @@ theorem genus_baseChange (k k' : Type u) [Field k] [Field k'] [Algebra k k']
 end AlgebraicGeometry
 
 end
+end Stacks

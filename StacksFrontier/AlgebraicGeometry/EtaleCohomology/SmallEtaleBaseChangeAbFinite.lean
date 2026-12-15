@@ -330,7 +330,7 @@ Composed with [Stacks, Tag 0959] this is
 `Stacks.EtaleCohomology.isIso_smallEtaleBaseChangeAb_of_isFinite`; composed with
 [Stacks, Tag 0EYP] it is the same statement for an integral morphism. -/
 public theorem isIso_smallEtaleBaseChangeAb_of_isIso_smallEtaleBaseChangeNatTrans
-    (B : BigEtaleSite.{u}) {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
     (f' : X' ⟶ Y') (hcomm : g' ≫ f = f' ≫ g)
     (hsets : ∀ F, IsIso ((AlgebraicGeometry.smallEtaleBaseChangeNatTrans B g' f' f g hcomm).app F))
     (w : B.inclusion.map f' ≫ B.inclusion.map g =
@@ -351,18 +351,18 @@ With `π` integral, `hsets` is [Stacks, Tag 0EYP] at set coefficients, and this 
 `Stacks.EtaleCohomology.isIso_smallEtaleBaseChangeAb_of_isIntegralHom` is proved. -/
 public theorem isIso_smallEtaleBaseChangeAb_of_isIso_sets {Y Y' T T' : Scheme.{u}} (e : Y ⟶ T)
     (π : T' ⟶ T) (π' : Y' ⟶ Y) (e' : Y' ⟶ T') (sq : IsPullback π' e' e π)
-    (hsets : ∀ (B : BigEtaleSite.{u}) (hT' : B.Contains T') (hT : B.Contains T)
+    (hsets : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hT' : B.Contains T') (hT : B.Contains T)
         (hY : B.Contains Y) (hY' : B.Contains Y')
         (hw : ObjectProperty.homMk (X := B.obj Y' hY') (Y := B.obj T' hT') e' ≫
             ObjectProperty.homMk (X := B.obj T' hT') (Y := B.obj T hT) π =
           ObjectProperty.homMk (X := B.obj Y' hY') (Y := B.obj Y hY) π' ≫
             ObjectProperty.homMk (X := B.obj Y hY) (Y := B.obj T hT) e)
-        (F : Sheaf (SmallEtale.topology B T' hT') (Type (u + 1))),
+        (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B T' hT') (Type (u + 1))),
       IsIso ((AlgebraicGeometry.smallEtaleBaseChangeNatTrans B _ _ _ _ hw).app F)) :
     IsIso (smallEtaleBaseChangeAb e π π' e' sq.w) := by
   have : Small.{u} ({Y'} : Set Scheme.{u}) := small_single.{u} Y'
   obtain ⟨B, hB⟩ :=
-    BigEtaleSite.exists_contains_of_small ({T', T, Y, Y'} : Set Scheme.{u})
+    AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({T', T, Y, Y'} : Set Scheme.{u})
   have hT' : B.Contains T' := hB T' (by simp)
   have hT : B.Contains T := hB T (by simp)
   have hY : B.Contains Y := hB Y (by simp)

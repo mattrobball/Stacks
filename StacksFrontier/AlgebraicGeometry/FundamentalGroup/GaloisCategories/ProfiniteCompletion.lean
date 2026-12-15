@@ -49,7 +49,8 @@ of compactness, Hausdorffness and total disconnectedness of the underlying space
 
 @[expose] public section
 
-open CategoryTheory Topology
+namespace Stacks
+open _root_.CategoryTheory Topology
 open scoped FintypeCatDiscrete
 
 universe u v w
@@ -539,3 +540,4 @@ public theorem profiniteCompletionEquiv_forgetAut
     (denseRange_canonicalHom G).equalizer f.continuous_toFun g.continuous_toFun hcomp
 
 end CategoryTheory
+end Stacks

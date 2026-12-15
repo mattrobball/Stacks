@@ -61,13 +61,15 @@ formalisations of the same coefficients, not a statement of the source.
 * [Stacks Project, Tag 0GKF](https://stacks.math.columbia.edu/tag/0GKF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 section ModuleStructure
 
@@ -112,6 +114,7 @@ public instance preservesLimitsOfSize_uliftIntModuleCat :
 end AddCommGrpCat
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Section
 
@@ -152,3 +155,4 @@ end Section
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

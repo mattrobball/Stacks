@@ -118,7 +118,7 @@ def pushforwardSectionsCorepresentation (y : D) :
     sheafToPresheaf J AddCommGrpCat.{max v₁ v₂ w₁ w₂ a} ⋙ u.op.ran ⋙
         (evaluation Dᵒᵖ AddCommGrpCat.{max v₁ v₂ w₁ w₂ a}).obj (op y) ≅
       preadditiveCoyoneda.obj
-        (op ((Presheaf.freeAbelianSheaf J).obj (restrictedYoneda.{v₁, v₂, w₁, w₂, a} u y))) := by
+        (op ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (restrictedYoneda.{v₁, v₂, w₁, w₂, a} u y))) := by
   haveI := (u.op.ranAdjunction AddCommGrpCat.{max v₁ v₂ w₁ w₂ a}).right_adjoint_additive
   refine preadditiveCoyonedaIsoOfCompForget _ _ ?_
   refine Functor.isoWhiskerLeft (sheafToPresheaf J AddCommGrpCat.{max v₁ v₂ w₁ w₂ a})
@@ -128,7 +128,7 @@ def pushforwardSectionsCorepresentation (y : D) :
   refine Functor.isoWhiskerLeft (sheafToPresheaf J AddCommGrpCat.{max v₁ v₂ w₁ w₂ a} ⋙
       (Functor.whiskeringRight _ _ _).obj (forget AddCommGrpCat.{max v₁ v₂ w₁ w₂ a}))
       (ranSectionsCoyonedaIso.{v₁, v₂, w₁, w₂, a} u y) ≪≫ ?_
-  exact (((Presheaf.freeAbelianSheafAdj J).compCoyonedaIso).app
+  exact (((CategoryTheory.Presheaf.freeAbelianSheafAdj J).compCoyonedaIso).app
     (op (restrictedYoneda.{v₁, v₂, w₁, w₂, a} u y))).symm
 
 variable [u.IsCocontinuous J K] [HasSheafify K AddCommGrpCat.{max v₁ v₂ w₁ w₂ a}]
@@ -143,31 +143,31 @@ image, that is `Ext^{n+1}` out of the corepresenting object `ℤ_{K_y}^♯`. -/
 @[sga "4 V 5.2" "special case"]
 theorem isZero_rightDerived_sheafPushforwardCocontinuous
     (H : Sheaf J AddCommGrpCat.{max v₁ v₂ w₁ w₂ a}) (n : ℕ)
-    (h : ∀ (y : D) (b : Ext ((Presheaf.freeAbelianSheaf J).obj
+    (h : ∀ (y : D) (b : Ext ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj
       (restrictedYoneda.{v₁, v₂, w₁, w₂, a} u y)) H (n + 1)), b = 0) :
-    letI := Functor.sheafPushforwardCocontinuous_additive.{v₁, v₂, w₁, w₂, a} u J K
+    letI := CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{v₁, v₂, w₁, w₂, a} u J K
     IsZero (((u.sheafPushforwardCocontinuous AddCommGrpCat.{max v₁ v₂ w₁ w₂ a} J K).rightDerived
       (n + 1)).obj H) := by
-  let := Functor.sheafPushforwardCocontinuous_additive.{v₁, v₂, w₁, w₂, a} u J K
+  let := CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{v₁, v₂, w₁, w₂, a} u J K
   have := (sheafificationAdjunction J AddCommGrpCat.{max v₁ v₂ w₁ w₂ a}).right_adjoint_additive
   have := (u.op.ranAdjunction AddCommGrpCat.{max v₁ v₂ w₁ w₂ a}).right_adjoint_additive
   refine IsZero.of_iso ?_
-    ((Functor.rightDerivedSheafPushforwardCocontinuousIso.{v₁, v₂, w₁, w₂, a} u J K (n + 1)).app H)
+    ((CategoryTheory.Functor.rightDerivedSheafPushforwardCocontinuousIso.{v₁, v₂, w₁, w₂, a} u J K (n + 1)).app H)
   refine (presheafToSheaf K AddCommGrpCat.{max v₁ v₂ w₁ w₂ a}).map_isZero
-    (X := (Functor.derivedPresheafDirectImage.{v₁, v₂, w₁, w₂, a} J u (n + 1)).obj H) ?_
-  rw [Functor.derivedPresheafDirectImage_eq]
+    (X := (CategoryTheory.Functor.derivedPresheafDirectImage.{v₁, v₂, w₁, w₂, a} J u (n + 1)).obj H) ?_
+  rw [CategoryTheory.Functor.derivedPresheafDirectImage_eq]
   refine Functor.isZero _ (fun y => ?_)
-  refine IsZero.of_iso ?_ ((Functor.rightDerivedCompIso
+  refine IsZero.of_iso ?_ ((CategoryTheory.Functor.rightDerivedCompIso
     (sheafToPresheaf J AddCommGrpCat.{max v₁ v₂ w₁ w₂ a} ⋙ u.op.ran)
     ((evaluation Dᵒᵖ AddCommGrpCat.{max v₁ v₂ w₁ w₂ a}).obj y) (n + 1)).app H).symm
-  refine IsZero.of_iso ?_ ((Functor.rightDerivedIsoOfNatIso
+  refine IsZero.of_iso ?_ ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (pushforwardSectionsCorepresentation.{v₁, v₂, w₁, w₂, a} u J y.unop) (n + 1)).app H)
   refine IsZero.of_iso ?_
     ((ExtComparison.extFunctorObjIsoRightDerivedCoyoneda _ (n + 1)).app H).symm
-  have : Subsingleton (Ext ((Presheaf.freeAbelianSheaf J).obj
+  have : Subsingleton (Ext ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj
       (restrictedYoneda.{v₁, v₂, w₁, w₂, a} u y.unop)) H (n + 1)) :=
     ⟨fun b b' => (h y.unop b).trans (h y.unop b').symm⟩
-  change IsZero (AddCommGrpCat.of (Ext ((Presheaf.freeAbelianSheaf J).obj
+  change IsZero (AddCommGrpCat.of (Ext ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj
       (restrictedYoneda.{v₁, v₂, w₁, w₂, a} u y.unop)) H (n + 1)))
   exact AddCommGrpCat.isZero_of_subsingleton _
 

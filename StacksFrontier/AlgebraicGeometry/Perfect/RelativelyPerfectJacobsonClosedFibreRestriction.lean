@@ -49,32 +49,34 @@ general morphism and a general pair of opens, is used inside the proof of Stacks
 * [Stacks Project, Lemma 36.10.2 (08E7)](https://stacks.math.columbia.edu/tag/08E7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
+variable {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
   (I : Ideal R)
 
 /-- **The projection from the closed fibre is an affine morphism.** It is the base change of the
 closed immersion `Spec (R/I) ⟶ Spec R` along `f`, and affineness of a morphism is stable under
 base change. -/
-public instance isAffineHom_closedFibreToTotal : IsAffineHom (closedFibreToTotal f I) :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom)
+public instance isAffineHom_closedFibreToTotal : AlgebraicGeometry.IsAffineHom (closedFibreToTotal f I) :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsAffineHom)
     (IsPullback.of_hasPullback (closedBase I) f) inferInstance
 
 /-- **The preimage in the closed fibre of an affine open is affine.** An affine morphism pulls
 affine opens back to affine opens, and `closedFibreToTotal` is affine. -/
-public theorem isAffineOpen_preimage_closedFibreToTotal {U : X.Opens} (hU : IsAffineOpen U) :
-    IsAffineOpen (closedFibreToTotal f I ⁻¹ᵁ U) :=
-  IsAffineHom.isAffine_preimage (f := closedFibreToTotal f I) U hU
+public theorem isAffineOpen_preimage_closedFibreToTotal {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.IsAffineOpen (closedFibreToTotal f I ⁻¹ᵁ U) :=
+  AlgebraicGeometry.IsAffineHom.isAffine_preimage (f := closedFibreToTotal f I) U hU
 
 /-- **The derived restriction to the closed fibre, read over a chart.** For an open `U` of `X`,
 restricting to its preimage in `X₀` the derived restriction of `E` to the closed fibre gives the
@@ -86,17 +88,18 @@ This is `AlgebraicGeometry.Scheme.Modules.openRestrictionDerivedPullbackIso` at 
 projection from the closed fibre is a base change of a closed immersion. -/
 public def restrictDerivedPullbackClosedFibreToTotalIso (U : X.Opens)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    (Scheme.Modules.restrictFunctor (closedFibreToTotal f I ⁻¹ᵁ U).ι).mapDerivedCategory.obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (closedFibreToTotal f I ⁻¹ᵁ U).ι).mapDerivedCategory.obj
         ((derivedPullback (closedFibreToTotal f I).toLRSHom.toShHom).obj E) ≅
       (derivedPullback
           ((closedFibreToTotal f I).resLE U (closedFibreToTotal f I ⁻¹ᵁ U)
             le_rfl).toLRSHom.toShHom).obj
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) :=
   Scheme.Modules.openRestrictionDerivedPullbackIso (closedFibreToTotal f I ⁻¹ᵁ U).ι
     (closedFibreToTotal f I) U.ι
     ((closedFibreToTotal f I).resLE U (closedFibreToTotal f I ⁻¹ᵁ U) le_rfl)
-    (Scheme.Hom.resLE_comp_ι (closedFibreToTotal f I) le_rfl).symm E
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (closedFibreToTotal f I) le_rfl).symm E
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

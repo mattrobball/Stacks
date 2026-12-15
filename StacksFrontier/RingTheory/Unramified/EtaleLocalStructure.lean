@@ -39,6 +39,7 @@ for `R → S` of finite type it holds if and only if some `R → S_g` with `g �
 -/
 
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -307,3 +308,4 @@ public theorem Algebra.exists_etale_isIdempotentElem_surjective_of_isUnramifiedA
     (he.idem _) hb (r i) (hnm i) hQr
 
 end
+end Stacks

@@ -38,8 +38,8 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance high] CompactificationOf.etale_restrictBaseι
-  CompactificationOf.etale_overBar_immersion
+attribute [local instance high] AlgebraicGeometry.CompactificationOf.etale_restrictBaseι
+  AlgebraicGeometry.CompactificationOf.etale_overBar_immersion
 
 variable (Λ : Type) [Ring Λ]
 
@@ -121,12 +121,12 @@ theorem etaleModuleDerivedDirectImageUnboundedLerayIso_inv_hom_app {A B C S : Sc
 
 section TowerZbar
 
-open CompactificationOf CompactificationOf.Tower
+open CompactificationOf _root_.Stacks.AlgebraicGeometry.CompactificationOf _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower
 
 variable (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {X Y Z T : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-  {h : Z ⟶ T} (jh : CompactificationOf (Over.mk h))
-  (jY : CompactificationOf (Over.mk (g ≫ jh.immersion)))
-  (jX : CompactificationOf (Over.mk (f ≫ (compOver jh jY).immersion)))
+  {h : Z ⟶ T} (jh : AlgebraicGeometry.CompactificationOf (Over.mk h))
+  (jY : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ jh.immersion)))
+  (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ (compOver jh jY).immersion)))
   [CompactSpace (jg jh jY).space]
 
 /-- Over `Z`, the comparison of [Stacks, Tag 0F7I] along `compOver jg jXW ⟶ jfg₃` followed by
@@ -291,11 +291,11 @@ variable (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {X Y Z : Scheme.{u}} (f : X
 `X̄ ×_Ȳ Y` of `f` and `X̄` of `f ≫ g` is that of
 `Stacks.EtaleCohomology.derivedLowerShriekUnboundedCompOverIso`. -/
 lemma derivedLowerShriekUnboundedCompIso_restrictBase_compOver
-    (jg : CompactificationOf (Over.mk g)) [CompactSpace jg.space]
-    (jX : CompactificationOf (Over.mk (f ≫ jg.immersion)))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) [CompactSpace jg.space]
+    (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)))
     (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
-    (derivedLowerShriekUnboundedCompIso Λ hΛ f g (CompactificationOf.restrictBase jg jX) jg
-      (CompactificationOf.compOver jg jX)).hom.app K =
+    (derivedLowerShriekUnboundedCompIso Λ hΛ f g (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) jg
+      (AlgebraicGeometry.CompactificationOf.compOver jg jX)).hom.app K =
       (derivedLowerShriekUnboundedCompOverIso Λ hΛ f g jg jX).hom.app K := by
   have : QuasiCompact f := quasiCompact_of_compactSpace f
   have : QuasiCompact (f ≫ g) := quasiCompact_of_compactSpace _
@@ -311,7 +311,7 @@ end ThroughApp
 
 section Tower
 
-open CompactificationOf.Tower
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower
 
 variable (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {X Y Z T : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
   (h : Z ⟶ T) [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
@@ -322,9 +322,9 @@ variable (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {X Y Z T : Scheme.{u}} (f :
 /-- For a compactification `Z̄` of `h` and a compactification `Ȳ` of `Y` over `Z̄`, with `Rg_!`
 and `R(h ∘ g)_!` computed through `Ȳ ×_Z̄ Z` and `Ȳ`, the two isomorphisms
 `R(h ∘ g ∘ f)_! ≅ Rh_! ∘ Rg_! ∘ Rf_!` on `D(X_étale, Λ)` built from [Stacks, Tag 0F7J] agree. -/
-theorem derivedLowerShriekUnboundedCompIso_assoc_of_tower (jf : CompactificationOf (Over.mk f))
-    (jfg : CompactificationOf (Over.mk (f ≫ g))) (jfgh : CompactificationOf (Over.mk (f ≫ g ≫ h)))
-    (jh : CompactificationOf (Over.mk h)) (jY : CompactificationOf (Over.mk (g ≫ jh.immersion)))
+theorem derivedLowerShriekUnboundedCompIso_assoc_of_tower (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) (jfgh : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g ≫ h)))
+    (jh : AlgebraicGeometry.CompactificationOf (Over.mk h)) (jY : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ jh.immersion)))
     (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
     (derivedLowerShriekUnboundedCompIso Λ hΛ f (g ≫ h) jf (jgh jh jY) jfgh).hom.app K ≫
         (derivedLowerShriekUnboundedCompIso Λ hΛ g h (jg jh jY) jh (jgh jh jY)).hom.app
@@ -380,10 +380,10 @@ of [Stacks, Tag 0F7J] do not depend on the compactifications
 third slot companions). The case of `D⁺_tors(X_étale, Λ)` for an arbitrary ring is
 `Stacks.EtaleCohomology.derivedLowerShriekCompIso_assoc`. -/
 @[stacks 0F7K "unbounded D(X_et, Λ), Λ torsion"]
-theorem derivedLowerShriekUnboundedCompIso_assoc (jf : CompactificationOf (Over.mk f))
-    (jg : CompactificationOf (Over.mk g)) (jh : CompactificationOf (Over.mk h))
-    (jfg : CompactificationOf (Over.mk (f ≫ g))) (jgh : CompactificationOf (Over.mk (g ≫ h)))
-    (jfgh : CompactificationOf (Over.mk (f ≫ g ≫ h)))
+theorem derivedLowerShriekUnboundedCompIso_assoc (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (jh : AlgebraicGeometry.CompactificationOf (Over.mk h))
+    (jfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) (jgh : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ h)))
+    (jfgh : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g ≫ h)))
     (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
     (derivedLowerShriekUnboundedCompIso Λ hΛ f (g ≫ h) jf jgh jfgh).hom.app K ≫
         (derivedLowerShriekUnboundedCompIso Λ hΛ g h jg jh jgh).hom.app
@@ -394,8 +394,8 @@ theorem derivedLowerShriekUnboundedCompIso_assoc (jf : CompactificationOf (Over.
   have : QuasiCompact (g ≫ h) := quasiCompact_of_compactSpace _
   obtain ⟨jY⟩ := nonempty_compactificationOf_comp_immersion g h jh
   let N := (derivedLowerShriekUnbounded.{u, 0} f jf Λ).obj K
-  let jgh₀ := CompactificationOf.compOver jh jY
-  let jg₀ := CompactificationOf.restrictBase jh jY
+  let jgh₀ := AlgebraicGeometry.CompactificationOf.compOver jh jY
+  let jg₀ := AlgebraicGeometry.CompactificationOf.restrictBase jh jY
   have S1 := derivedLowerShriekUnboundedCompIso_hom_app_second Λ hΛ f (g ≫ h) jf jgh₀ jgh jfgh K
   have S2 := derivedLowerShriekUnboundedCompIso_hom_app_second Λ hΛ f g jf jg₀ jg jfg K
   have T3 := derivedLowerShriekUnboundedCompIso_hom_app_third Λ hΛ g h jg jh jgh₀ jgh N

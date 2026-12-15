@@ -72,7 +72,7 @@ def chernCycleRule (r : ℕ) : ChernClassCycleRule C r :=
 /-- **The rule computes the classes of Stacks 02U0**: the class of the cycle the rule assigns is
 `c_j(F) ∩ [T]`, so the choice of representative is immaterial. -/
 theorem mk_chernCycleRule (r : ℕ) {T : Scheme.{u}} (pT : T ⟶ C.S) [LocallyOfFiniteType pT]
-    (hT : IsIntegral T) (F : T.Modules)
+    (hT : AlgebraicGeometry.IsIntegral T) (F : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (d : ℤ)
     (hd : schemeDeltaDimension C pT = (d : EInt)) (j : Fin (r + 1)) :
     QuotientAddGroup.mk' (rationalEquivalences C pT _) (chernCycleRule C r pT hT F d hd j) =
@@ -82,7 +82,7 @@ theorem mk_chernCycleRule (r : ℕ) {T : Scheme.{u}} (pT : T ⟶ C.S) [LocallyOf
 /-- In rank `n + 1` the class of the cycle the rule assigns is
 `Stacks.Chow.chernClassFundamental`. -/
 theorem mk_chernCycleRule_succ (n : ℕ) {T : Scheme.{u}} (pT : T ⟶ C.S) [LocallyOfFiniteType pT]
-    (hT : IsIntegral T) (F : T.Modules)
+    (hT : AlgebraicGeometry.IsIntegral T) (F : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F (n + 1)] (d : ℤ)
     (hd : schemeDeltaDimension C pT = (d : EInt)) (j : Fin (n + 1 + 1)) :
     QuotientAddGroup.mk' (rationalEquivalences C pT _)
@@ -107,7 +107,7 @@ def chernCapOnCycles (k : ℤ) (j : Fin (r + 1)) :
 `c_j(i^*ℰ) ∩ [W]` of Stacks 02U0. -/
 @[stacks 02U5 "clause (1)"]
 theorem chernCapOnCycles_integral_cycle (k : ℤ) (j : Fin (r + 1)) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = (k : EInt)) :
     chernCapOnCycles C sX E r k j (cycleAssociatedToClosedSubscheme C sX W.subschemeι k) =
       haveI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback W.subschemeι E r
@@ -126,7 +126,7 @@ theorem chernCapOnCycles_integral_cycle (k : ℤ) (j : Fin (r + 1)) (W : X.Ideal
 of `∑ n_t i_{t,*}(c_j(i_t^*ℰ) ∩ [W_t])`, for representatives of the classes of Stacks 02U0. -/
 @[stacks 02U5 "clause (2)"]
 theorem chernCapOnCycles_finsum (k : ℤ) (j : Fin (r + 1)) {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ t, IsIntegral (W t).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ t, AlgebraicGeometry.IsIntegral (W t).subscheme)
     (hDim : ∀ t, schemeDeltaDimension C ((W t).subschemeι ≫ sX) = (k : EInt))
     (hLocal : LocallyFinite fun t ↦ ((W t).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C sX k)
@@ -143,7 +143,7 @@ theorem chernCapOnCycles_finsum (k : ℤ) (j : Fin (r + 1)) {J : Type u}
 /-- **Stacks 02U5, clause (2)**, on a finite presentation: if `α = ∑ n_t [W_t]` with each `W_t`
 integral of delta-dimension `k`, then `c_j(ℰ) ∩ α = ∑ n_t (c_j(ℰ) ∩ [W_t])`. -/
 theorem chernCapOnCycles_sum (k : ℤ) (j : Fin (r + 1)) {J : Type u} [Fintype J]
-    (W : J → X.IdealSheafData) (hW : ∀ t, IsIntegral (W t).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ t, AlgebraicGeometry.IsIntegral (W t).subscheme)
     (hDim : ∀ t, schemeDeltaDimension C ((W t).subschemeι ≫ sX) = (k : EInt)) (n : J → ℤ)
     (α : CycleGroup C sX k)
     (hα : ∀ x : X, α.val x = ∑ᶠ t : J, n t *

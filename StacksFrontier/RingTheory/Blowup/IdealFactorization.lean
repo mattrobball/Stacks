@@ -80,6 +80,7 @@ as statements of their own.
 
 @[expose] public section
 
+namespace Stacks
 namespace affineBlowupAlgebra
 
 variable {R : Type*} [CommRing R] {S : Type*} [CommRing S] [Algebra R S]
@@ -217,3 +218,4 @@ theorem normalize_self (ha : a ∈ I) (d : ℕ) :
 end Factorization
 
 end affineBlowupAlgebra
+end Stacks

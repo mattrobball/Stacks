@@ -199,14 +199,16 @@ then the K-injective-internal-Hom form at the instance
 * [Stacks Project, Tag 0GM7](https://stacks.math.columbia.edu/tag/0GM7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 open Stacks.Cohomology.ModuleSections
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -301,7 +303,7 @@ theorem sheafHomGlobalHomologyEquivDerivedCategoryHom_eq_Q_map
   refine (congrArg (fun θ => homotopyHomDerivedCategoryEquiv L I θ) ?_).trans
     (homotopyHomDerivedCategoryEquiv_quotient_map (Cocycle.homOf x))
   rw [Category.id_comp, ← Functor.map_comp]
-  exact congrArg _ (Cocycle.equivHomShift_symm_comp_shiftFunctorZero x)
+  exact congrArg _ (Stacks.CochainComplex.HomComplex.Cocycle.equivHomShift_symm_comp_shiftFunctorZero x)
 
 /-- **Stacks 0A94 globally reads the class of a morphism of complexes as that morphism.**  For a
 morphism of complexes `f : L ⟶ I` into a K-injective `I`, the identification of Stacks 0A94 sends
@@ -514,7 +516,7 @@ private theorem exists_cocycle_of_cycle {E : Type*} [Category E] [Preadditive E]
       homologyAddEquiv K M n ((K.HomComplex M).homologyπ n z) = CohomologyClass.mk x ∧
         (x : Cochain K M n) =
           AddCommGrpCat.Hom.hom ((K.HomComplex M).iCycles n) z :=
-  ⟨(leftHomologyData K M n).cyclesIso.hom z, homologyAddEquiv_homologyπ K M n z,
+  ⟨(leftHomologyData K M n).cyclesIso.hom z, Stacks.CochainComplex.HomComplex.homologyAddEquiv_homologyπ K M n z,
     ConcreteCategory.congr_hom (leftHomologyData K M n).cyclesIso_hom_comp_i z⟩
 
 /-- **Currying of cocycles, on cohomology classes.**  Currying of cochains commutes with the
@@ -567,7 +569,7 @@ theorem homologyAddEquiv_curryHomComplexMap (n : ℤ)
     (AddCommGrpCat.epi_iff_surjective _).mp inferInstance
   obtain ⟨z, rfl⟩ := hπ η
   obtain ⟨a₀, h1, h3⟩ := exists_cocycle_of_cycle A (sheafHomComplex X B D).obj n z
-  rw [homologyAddEquiv_homologyMap (curryHomComplexMap X A B D) n z
+  rw [Stacks.CochainComplex.HomComplex.homologyAddEquiv_homologyMap (curryHomComplexMap X A B D) n z
     (curryCocycleEquiv X A B D n a₀) (congrArg (curryCochainEquiv X A B D n) h3)]
   exact congrArg (curryCohomologyClassMap X A B D n) (h1.symm.trans ha)
 
@@ -637,3 +639,4 @@ end Currying
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

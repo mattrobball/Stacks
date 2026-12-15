@@ -28,15 +28,17 @@ No condition is asked of the index.
 * [Stacks Project, Tag 0BGQ](https://stacks.math.columbia.edu/tag/0BGQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
@@ -55,7 +57,7 @@ theorem isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits
       (hQc i)
   obtain ⟨U, p, q, hp⟩ :=
     isAffineHom_limitπ_of_siteContainsBaseChangeLimits B S hS D hconv hAffine i ⟨U₀, hU₀⟩ p₀
-  have key (W : MorphismProperty Scheme.{u}) [W.IsStableUnderBaseChange]
+  have key (W : MorphismProperty AlgebraicGeometry.Scheme.{u}) [W.IsStableUnderBaseChange]
       (h : (W.inverseImage (BigFppfOver.toScheme B S hS)).presheaf p₀) :
       (W.inverseImage (BigFppfOver.toScheme B S hS)).presheaf p :=
     have := (W.inverseImage (BigFppfOver.toScheme B S hS)).relative_isStableUnderBaseChange
@@ -68,3 +70,4 @@ theorem isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits
 end AlgebraicGeometry.Space
 
 end
+end Stacks

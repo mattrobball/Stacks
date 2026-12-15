@@ -161,8 +161,8 @@ namespace AlgebraicGeometry.Space
 
 section Transport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **A section lying in `J ^ k` times everything has its chart comparison in the `k`-th power of
 the ideal of sections of `ℐ` over the étale chart.**
@@ -179,17 +179,17 @@ quasi-coherence is needed: this is
 `Stacks.Submodule.mem_map_pow_smul_top_of_mem_pow_smul_top` read through the equation `hJ`.  The
 comparison is therefore taken as an additive map and not as the additive isomorphism which
 `AlgebraicGeometry.Space.chartSectionsLinearEquiv` supplies — only the semilinearity is used. -/
-theorem mem_pow_chartSectionIdeal_smul_top_of_mem_pow_ideal_smul_top
-    (ℐ : IdealSheaves B S hS F hF) (𝒢 : Modules.{u, u} B S hS F hF) (k : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_pow_chartSectionIdeal_smul_top_of_mem_pow_ideal_smul_top
+    (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (𝒢 : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (k : ℕ)
     {T : Scheme.{u}} (Mc : T.Modules) {V : T.Opens}
-    (P : SmallEtale B S hS F)
-    (g : Γ(T, V) →+* chartRing B S hS F hF P)
+    (P : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (g : Γ(T, V) →+* Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF P)
     (e : Γ(Mc, V) →+ 𝒢.val.obj (op P))
     (he : ∀ (r : Γ(T, V)) (y : Γ(Mc, V)), e (r • y) = g r • e y)
-    (J : Ideal Γ(T, V)) (hJ : Ideal.map g J = chartSectionIdeal B S hS F hF ℐ P)
+    (J : Ideal Γ(T, V)) (hJ : Ideal.map g J = Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS F hF ℐ P)
     {x : Γ(Mc, V)} (hx : x ∈ J ^ k • (⊤ : Submodule Γ(T, V) Γ(Mc, V))) :
-    e x ∈ chartSectionIdeal B S hS F hF ℐ P ^ k •
-      (⊤ : Submodule (chartRing B S hS F hF P) (𝒢.val.obj (op P))) := by
+    e x ∈ Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS F hF ℐ P ^ k •
+      (⊤ : Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF P) (𝒢.val.obj (op P))) := by
   rw [← hJ]
   exact Stacks.Submodule.mem_map_pow_smul_top_of_mem_pow_smul_top g e he J k hx
 
@@ -202,32 +202,32 @@ This is the converse direction of
 `AlgebraicGeometry.Space.mem_pow_ideal_smul_top_of_mem_chartSubmodule`.  It carries neither the
 surjectivity of the ring map, nor the affineness of the chart, nor any quasi-coherence: those are
 the hypotheses of the affine-chart *equality*, and only its formal inclusion is used here. -/
-theorem mem_chartSubmodule_of_mem_pow_ideal_smul_top
-    (ℐ : IdealSheaves B S hS F hF) (𝒢 : Modules.{u, u} B S hS F hF) (k : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_chartSubmodule_of_mem_pow_ideal_smul_top
+    (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (𝒢 : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (k : ℕ)
     {T : Scheme.{u}} (Mc : T.Modules) {V : T.Opens}
-    (P : SmallEtale B S hS F)
-    (g : Γ(T, V) →+* chartRing B S hS F hF P)
+    (P : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (g : Γ(T, V) →+* Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF P)
     (e : Γ(Mc, V) →+ 𝒢.val.obj (op P))
     (he : ∀ (r : Γ(T, V)) (y : Γ(Mc, V)), e (r • y) = g r • e y)
-    (J : Ideal Γ(T, V)) (hJ : Ideal.map g J = chartSectionIdeal B S hS F hF ℐ P)
+    (J : Ideal Γ(T, V)) (hJ : Ideal.map g J = Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS F hF ℐ P)
     {x : Γ(Mc, V)} (hx : x ∈ J ^ k • (⊤ : Submodule Γ(T, V) Γ(Mc, V))) :
-    e x ∈ chartSubmodule B S hS F hF (idealPowSubmodule ℐ k 𝒢) P :=
-  pow_chartSectionIdeal_smul_top_le_chartSubmodule B S hS F hF ℐ k P
-    (mem_pow_chartSectionIdeal_smul_top_of_mem_pow_ideal_smul_top B S hS F hF ℐ 𝒢 k Mc P g e he
+    e x ∈ Stacks.AlgebraicGeometry.Space.chartSubmodule B S hS F hF (Stacks.AlgebraicGeometry.Space.idealPowSubmodule ℐ k 𝒢) P :=
+  Stacks.AlgebraicGeometry.Space.pow_chartSectionIdeal_smul_top_le_chartSubmodule B S hS F hF ℐ k P
+    (Stacks.AlgebraicGeometry.Space.mem_pow_chartSectionIdeal_smul_top_of_mem_pow_ideal_smul_top B S hS F hF ℐ 𝒢 k Mc P g e he
       J hJ hx)
 
 /-- The `k`-th power of the ideal of sections of `ℐ` times everything sits inside the objectwise
 product `ℐᵏ(P) · 𝒢(P)`, the submodule whose local membership defines `ℐᵏ𝒢`.  An honest `k`-fold
 product of sections of `ℐ` is a section of `ℐᵏ`, and all of `𝒢(P)` is the sections of the top
 submodule. -/
-theorem pow_chartSectionIdeal_smul_top_le_chartIdealPow_smul
-    (ℐ : IdealSheaves B S hS F hF) (𝒢 : Modules.{u, u} B S hS F hF) (k : ℕ)
-    (P : SmallEtale B S hS F) :
-    chartSectionIdeal B S hS F hF ℐ P ^ k •
-        (⊤ : Submodule (chartRing B S hS F hF P) (𝒢.val.obj (op P)))
-      ≤ chartIdealPow B S hS F hF ℐ k P •
-        chartSubmodule B S hS F hF (⊤ : 𝒢.Submodule) P :=
-  Submodule.smul_mono (pow_chartSectionIdeal_le_chartIdealPow B S hS F hF ℐ k P)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pow_chartSectionIdeal_smul_top_le_chartIdealPow_smul
+    (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS F hF) (𝒢 : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (k : ℕ)
+    (P : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    Stacks.AlgebraicGeometry.Space.chartSectionIdeal B S hS F hF ℐ P ^ k •
+        (⊤ : Submodule (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF P) (𝒢.val.obj (op P)))
+      ≤ Stacks.AlgebraicGeometry.Space.chartIdealPow B S hS F hF ℐ k P •
+        Stacks.AlgebraicGeometry.Space.chartSubmodule B S hS F hF (⊤ : 𝒢.Submodule) P :=
+  Submodule.smul_mono (Stacks.AlgebraicGeometry.Space.pow_chartSectionIdeal_le_chartIdealPow B S hS F hF ℐ k P)
     (fun z _ => Stacks.SheafOfModules.mem_top_obj z)
 
 end Transport
@@ -236,8 +236,8 @@ end Transport
 
 section Sieves
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **A sieve of the étale chart cut out by a Zariski open of a chart's scheme is covering as soon
 as every point of that open has a neighbourhood inside it whose induced morphism of charts the
@@ -249,30 +249,30 @@ the morphism of schemes underlying
 definitionally, so the pointwise criterion
 `AlgebraicGeometry.Space.SmallEtale.mem_topology_iff_exists_mem_range` reduces the covering
 condition to a statement about points of the chart's scheme. -/
-theorem SmallEtale.mem_topology_openChartOfComparison_of_forall_nbhd
-    (A : SmallEtale B S hS X.obj) {V : (chartScheme A).Opens}
-    (T : Sieve (openChartOfComparison B S hS X A V))
-    (hT : ∀ x : chartScheme A, x ∈ V → ∃ (W : (chartScheme A).Opens) (hWV : W ≤ V),
-      x ∈ W ∧ T (openChartOfComparisonHom B S hS X A hWV)) :
-    T ∈ SmallEtale.topology B S hS X.obj (openChartOfComparison B S hS X A V) := by
-  rw [SmallEtale.mem_topology_iff_exists_mem_range]
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.mem_topology_openChartOfComparison_of_forall_nbhd
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens}
+    (T : Sieve (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V))
+    (hT : ∀ x : Stacks.AlgebraicGeometry.Space.chartScheme A, x ∈ V → ∃ (W : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) (hWV : W ≤ V),
+      x ∈ W ∧ T (Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom B S hS X A hWV)) :
+    T ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V) := by
+  rw [Stacks.AlgebraicGeometry.Space.SmallEtale.mem_topology_iff_exists_mem_range]
   intro z
   obtain ⟨W, hWV, hzW, hTW⟩ := hT z.val z.property
-  refine ⟨openChartOfComparison B S hS X A W, openChartOfComparisonHom B S hS X A hWV, hTW,
+  refine ⟨Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W, Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom B S hS X A hWV, hTW,
     ⟨⟨z.val, hzW⟩, ?_⟩⟩
-  exact ((chartScheme A).homOfLE_apply' hWV z.val hzW).trans (Subtype.ext rfl)
+  exact ((Stacks.AlgebraicGeometry.Space.chartScheme A).homOfLE_apply' hWV z.val hzW).trans (Subtype.ext rfl)
 
 /-- **A cover of a Zariski open of a chart's scheme by opens induces a covering sieve of the étale
 chart which that open cuts out.**  This is the statement which lets a property proved at the
 charts of a family of opens covering `V` propagate to the chart cut out by `V` itself, on the
 site side rather than the scheme side. -/
-theorem SmallEtale.ofArrows_openChartOfComparisonHom_mem_topology
-    (A : SmallEtale B S hS X.obj) {V : (chartScheme A).Opens} {ι : Type*}
-    (W : ι → (chartScheme A).Opens) (hWV : ∀ i, W i ≤ V) (hcov : V ≤ ⨆ i, W i) :
-    Sieve.ofArrows (fun i => openChartOfComparison B S hS X A (W i))
-        (fun i => openChartOfComparisonHom B S hS X A (hWV i))
-      ∈ SmallEtale.topology B S hS X.obj (openChartOfComparison B S hS X A V) := by
-  refine mem_topology_openChartOfComparison_of_forall_nbhd B S hS X A _ fun x hx => ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.ofArrows_openChartOfComparisonHom_mem_topology
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens} {ι : Type*}
+    (W : ι → (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) (hWV : ∀ i, W i ≤ V) (hcov : V ≤ ⨆ i, W i) :
+    Sieve.ofArrows (fun i => Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A (W i))
+        (fun i => Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom B S hS X A (hWV i))
+      ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V) := by
+  refine Stacks.AlgebraicGeometry.Space.SmallEtale.mem_topology_openChartOfComparison_of_forall_nbhd B S hS X A _ fun x hx => ?_
   obtain ⟨i, hi⟩ := Opens.mem_iSup.1 (hcov hx)
   exact ⟨W i, hWV i, hi, Sieve.ofArrows_mk _ _ i⟩
 
@@ -280,15 +280,15 @@ theorem SmallEtale.ofArrows_openChartOfComparisonHom_mem_topology
 as it contains the morphism induced by every affine open inside that open.**  The affine opens of
 a scheme form a basis, so this is the covering criterion in the form in which the affine-local
 statements of the chart's scheme are available. -/
-theorem SmallEtale.mem_topology_openChartOfComparison_of_forall_affineOpens
-    (A : SmallEtale B S hS X.obj) {V : (chartScheme A).Opens}
-    (T : Sieve (openChartOfComparison B S hS X A V))
-    (hT : ∀ (W : (chartScheme A).affineOpens) (hW : W.val ≤ V),
-      T (openChartOfComparisonHom B S hS X A hW)) :
-    T ∈ SmallEtale.topology B S hS X.obj (openChartOfComparison B S hS X A V) := by
-  refine mem_topology_openChartOfComparison_of_forall_nbhd B S hS X A T fun x hx => ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.mem_topology_openChartOfComparison_of_forall_affineOpens
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens}
+    (T : Sieve (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V))
+    (hT : ∀ (W : (Stacks.AlgebraicGeometry.Space.chartScheme A).affineOpens) (hW : W.val ≤ V),
+      T (Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom B S hS X A hW)) :
+    T ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V) := by
+  refine Stacks.AlgebraicGeometry.Space.SmallEtale.mem_topology_openChartOfComparison_of_forall_nbhd B S hS X A T fun x hx => ?_
   obtain ⟨W, hWmem, hxW, hWV⟩ :=
-    Opens.isBasis_iff_nbhd.mp (chartScheme A).isBasis_affineOpens hx
+    Opens.isBasis_iff_nbhd.mp (Stacks.AlgebraicGeometry.Space.chartScheme A).isBasis_affineOpens hx
   exact ⟨W, hWV, hxW, hT ⟨W, hWmem⟩ hWV⟩
 
 /-! ### The sections of `ℐᵏ𝒢` over the chart cut out by a Zariski open -/
@@ -302,35 +302,35 @@ Membership in `ℐᵏ𝒢` is local, so it is tested on a covering sieve
 section restricts into the objectwise product is covering by
 `AlgebraicGeometry.Space.SmallEtale.mem_topology_openChartOfComparison_of_forall_affineOpens`.
 Nothing beyond the data is assumed. -/
-theorem mem_chartSubmodule_idealPowSubmodule_of_forall_affineOpens
-    (ℐ : IdealSheaves B S hS X.obj X.property) (𝒢 : Modules.{u, u} B S hS X.obj X.property) (k : ℕ)
-    (A : SmallEtale B S hS X.obj) {V : (chartScheme A).Opens}
-    (x : 𝒢.val.obj (op (openChartOfComparison B S hS X A V)))
-    (h : ∀ (W : (chartScheme A).affineOpens) (hW : W.val ≤ V),
-      chartRestrictLinear 𝒢 (openChartOfComparisonHom B S hS X A hW) x
-        ∈ chartIdealPow B S hS X.obj X.property ℐ k (openChartOfComparison B S hS X A W.val) •
-          chartSubmodule B S hS X.obj X.property (⊤ : 𝒢.Submodule)
-            (openChartOfComparison B S hS X A W.val)) :
-    x ∈ chartSubmodule B S hS X.obj X.property (idealPowSubmodule ℐ k 𝒢)
-      (openChartOfComparison B S hS X A V) := by
-  let R : Sieve (openChartOfComparison B S hS X A V) :=
-    { arrows := fun Y f => chartRestrictLinear 𝒢 f x ∈
-        chartIdealPow B S hS X.obj X.property ℐ k Y •
-          chartSubmodule B S hS X.obj X.property (⊤ : 𝒢.Submodule) Y
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_chartSubmodule_idealPowSubmodule_of_forall_affineOpens
+    (ℐ : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property) (𝒢 : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (k : ℕ)
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens}
+    (x : 𝒢.val.obj (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V)))
+    (h : ∀ (W : (Stacks.AlgebraicGeometry.Space.chartScheme A).affineOpens) (hW : W.val ≤ V),
+      Stacks.AlgebraicGeometry.Space.chartRestrictLinear 𝒢 (Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom B S hS X A hW) x
+        ∈ Stacks.AlgebraicGeometry.Space.chartIdealPow B S hS X.obj X.property ℐ k (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W.val) •
+          Stacks.AlgebraicGeometry.Space.chartSubmodule B S hS X.obj X.property (⊤ : 𝒢.Submodule)
+            (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W.val)) :
+    x ∈ Stacks.AlgebraicGeometry.Space.chartSubmodule B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.idealPowSubmodule ℐ k 𝒢)
+      (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V) := by
+  let R : Sieve (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V) :=
+    { arrows := fun Y f => Stacks.AlgebraicGeometry.Space.chartRestrictLinear 𝒢 f x ∈
+        Stacks.AlgebraicGeometry.Space.chartIdealPow B S hS X.obj X.property ℐ k Y •
+          Stacks.AlgebraicGeometry.Space.chartSubmodule B S hS X.obj X.property (⊤ : 𝒢.Submodule) Y
       downward_closed := by
         intro Y Y' f hf g
-        rw [chartRestrictLinear_comp 𝒢 f g x]
-        exact chartRestrictLinear_mem_chartIdealPow_smul B S hS X.obj X.property ℐ k
+        rw [Stacks.AlgebraicGeometry.Space.chartRestrictLinear_comp 𝒢 f g x]
+        exact Stacks.AlgebraicGeometry.Space.chartRestrictLinear_mem_chartIdealPow_smul B S hS X.obj X.property ℐ k
           (⊤ : 𝒢.Submodule) g hf }
-  exact mem_idealPowSmul_of_sieve B S hS X.obj X.property ℐ k (⊤ : 𝒢.Submodule)
-    (SmallEtale.mem_topology_openChartOfComparison_of_forall_affineOpens B S hS X A R h)
+  exact Stacks.AlgebraicGeometry.Space.mem_idealPowSmul_of_sieve B S hS X.obj X.property ℐ k (⊤ : 𝒢.Submodule)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.mem_topology_openChartOfComparison_of_forall_affineOpens B S hS X A R h)
     fun _ _ hf => hf
 
 section Factor
 
-variable (I : IdealSheaves B S hS X.obj X.property)
-  (hIc : IsCartesianOnAffineCharts I.toSheafOfModules)
-  (G : Modules.{u, u} B S hS X.obj X.property)
+variable (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
+  (hIc : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts I.toSheafOfModules)
+  (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
 
 /-- **A section of the chart restriction of `𝒢` over a Zariski open of the chart's scheme lying in
 `Iᵏ` times that chart restriction is a section of the chart restriction of `ℐᵏ𝒢`.**  This is the
@@ -347,40 +347,40 @@ sieve of the chart cut out by `V` glues those back together.
 Only quasi-coherence of `𝒢` is carried, and only because the scheme-side product needs it to
 exist: no affineness and no quasi-coherence of `ℐ` enters, the hard half of the affine-chart
 description of `ℐᵏ𝒢` being needed for the other inclusion only. -/
-theorem mem_chartSubmodule_idealPowSubmodule_of_mem_idealPowerMultiple
-    (hGq : G.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) (k : ℕ)
-    {V : (chartScheme A).Opens} (y : Γ(chartPush B S hS X G A, V))
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_chartSubmodule_idealPowSubmodule_of_mem_idealPowerMultiple
+    (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : ℕ)
+    {V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens} (y : Γ(Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A, V))
     (hy : y ∈ (Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple
-      (idealSheafDataOfChart B S hS X I hIc A) k
-        (chartPush B S hS X G A)).toSubmodule.obj (op V)) :
-    (chartPushEquiv B S hS X G A V).toAddEquiv y
-      ∈ chartSubmodule B S hS X.obj X.property (idealPowSubmodule I k G)
-          (openChartOfComparison B S hS X A V) := by
-  have _hqc := isQuasicoherent_chartPush B S hS X G hGq A
+      (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k
+        (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A)).toSubmodule.obj (op V)) :
+    (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X G A V).toAddEquiv y
+      ∈ Stacks.AlgebraicGeometry.Space.chartSubmodule B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I k G)
+          (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V) := by
+  have _hqc := Stacks.AlgebraicGeometry.Space.isQuasicoherent_chartPush B S hS X G hGq A
   have hy' : y ∈ (Stacks.AlgebraicGeometry.IdealPowerSmul.idealPowSmul
-      (idealSheafDataOfChart B S hS X I hIc A) k
-        (chartPush B S hS X G A)).toSubmodule.obj (op V) :=
-    (congrArg (fun P : (chartPush B S hS X G A).Submodule => y ∈ P.toSubmodule.obj (op V))
+      (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k
+        (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A)).toSubmodule.obj (op V) :=
+    (congrArg (fun P : (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A).Submodule => y ∈ P.toSubmodule.obj (op V))
       (Stacks.AlgebraicGeometry.IdealPowerComparison.idealPowerMultiple_eq_idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A))).mp hy
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A))).mp hy
   have haff := (Stacks.AlgebraicGeometry.IdealPowerSmul.mem_obj_idealPowSmul_iff
-    (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) y).1 hy'
-  refine mem_chartSubmodule_idealPowSubmodule_of_forall_affineOpens B S hS X I G k A _
+    (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) y).1 hy'
+  refine Stacks.AlgebraicGeometry.Space.mem_chartSubmodule_idealPowSubmodule_of_forall_affineOpens B S hS X I G k A _
     fun W hW => ?_
-  have hrfl : chartRestrictLinear G (openChartOfComparisonHom B S hS X A hW)
-        ((chartPushEquiv B S hS X G A V).toAddEquiv y)
-      = (chartPushEquiv B S hS X G A W.val).toAddEquiv
-          ((chartPush B S hS X G A).presheaf.map (homOfLE hW).op y) := rfl
+  have hrfl : Stacks.AlgebraicGeometry.Space.chartRestrictLinear G (Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom B S hS X A hW)
+        ((Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X G A V).toAddEquiv y)
+      = (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X G A W.val).toAddEquiv
+          ((Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A).presheaf.map (homOfLE hW).op y) := rfl
   rw [hrfl]
-  refine pow_chartSectionIdeal_smul_top_le_chartIdealPow_smul B S hS X.obj X.property I G k
-    (openChartOfComparison B S hS X A W.val) ?_
-  exact mem_pow_chartSectionIdeal_smul_top_of_mem_pow_ideal_smul_top B S hS X.obj X.property I G k
-    (chartPush B S hS X G A) (openChartOfComparison B S hS X A W.val)
-    (chartSectionsRingHom B S hS X A W.val)
-    (chartPushEquiv B S hS X G A W.val).toAddEquiv.toAddMonoidHom
-    (fun r z => chartPushEquiv_smul B S hS X G A W.val r z)
-    ((idealSheafDataOfChart B S hS X I hIc A).ideal W)
-    (map_chartSectionsRingHom_openChartIdeal B S hS X I A W.val) (haff W hW)
+  refine Stacks.AlgebraicGeometry.Space.pow_chartSectionIdeal_smul_top_le_chartIdealPow_smul B S hS X.obj X.property I G k
+    (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W.val) ?_
+  exact Stacks.AlgebraicGeometry.Space.mem_pow_chartSectionIdeal_smul_top_of_mem_pow_ideal_smul_top B S hS X.obj X.property I G k
+    (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A W.val)
+    (Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A W.val)
+    (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X G A W.val).toAddEquiv.toAddMonoidHom
+    (fun r z => Stacks.AlgebraicGeometry.Space.chartPushEquiv_smul B S hS X G A W.val r z)
+    ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A).ideal W)
+    (Stacks.AlgebraicGeometry.Space.map_chartSectionsRingHom_openChartIdeal B S hS X I A W.val) (haff W hW)
 
 /-! ### The factorization is an isomorphism -/
 
@@ -389,19 +389,19 @@ chart's scheme is bijective.**  It is the codomain restriction of the component 
 restriction of `ℐᵏ𝒢 ⟶ 𝒢`, which is the inclusion of a submodule; injectivity is therefore
 formal, and surjectivity is
 `AlgebraicGeometry.Space.mem_chartSubmodule_idealPowSubmodule_of_mem_idealPowerMultiple`. -/
-theorem bijective_chartPushFactor_val_app
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hGq : G.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) (k : ℕ) (Y : ((chartScheme A).Opens)ᵒᵖ) :
-    Function.Bijective ((chartPushFactor B S hS X I hIc G hIq hGq A k).val.app Y) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_chartPushFactor_val_app
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : ℕ) (Y : ((Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)ᵒᵖ) :
+    Function.Bijective ((Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k).val.app Y) := by
   obtain ⟨V⟩ := Y
   refine ⟨fun a b hab => ?_, fun y => ?_⟩
   · have h1 := congrArg (fun z => ((Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple
-        (idealSheafDataOfChart B S hS X I hIc A) k
-          (chartPush B S hS X G A)).ι.val.app (op V)).hom z) hab
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k
+          (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A)).ι.val.app (op V)).hom z) hab
     exact Subtype.ext h1
-  · refine ⟨(chartPushEquiv B S hS X (idealPowModule I k G) A V).symm
-      ⟨(chartPushEquiv B S hS X G A V).toAddEquiv y.val,
-        mem_chartSubmodule_idealPowSubmodule_of_mem_idealPowerMultiple B S hS X I hIc G hGq A k
+  · refine ⟨(Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) A V).symm
+      ⟨(Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X G A V).toAddEquiv y.val,
+        Stacks.AlgebraicGeometry.Space.mem_chartSubmodule_idealPowSubmodule_of_mem_idealPowerMultiple B S hS X I hIc G hGq A k
           y.val y.property⟩, ?_⟩
     exact Subtype.ext rfl
 
@@ -412,29 +412,29 @@ This is what Step 3 of [Stacks, Tag 07UM] needs: with it the direct system
 `k ↦ Hom(ℐᵏ𝒢|_A, ℱ|_A)` is identified with the direct system of the first display of
 [Stacks, Tag 01YB] on the chart's scheme, so the injectivity clause of that display becomes
 usable on a chart. -/
-theorem isIso_chartPushFactor (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) (k : ℕ) :
-    IsIso (chartPushFactor B S hS X I hIc G hIq hGq A k) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_chartPushFactor (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : ℕ) :
+    IsIso (Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k) :=
   Stacks.SheafOfModules.isIso_of_bijective_val_app _
-    (bijective_chartPushFactor_val_app B S hS X I hIc G hIq hGq A k)
+    (Stacks.AlgebraicGeometry.Space.bijective_chartPushFactor_val_app B S hS X I hIc G hIq hGq A k)
 
 /-- **The chart restriction of `ℐᵏ𝒢` is `Iᵏ` times the chart restriction of `𝒢`**, as an
 isomorphism of modules on the chart's scheme.  Its forward direction is
 `AlgebraicGeometry.Space.chartPushFactor`. -/
-def chartPushFactorIso (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) (k : ℕ) :
-    chartPush B S hS X (idealPowModule I k G) A ≅
+def _root_.Stacks.AlgebraicGeometry.Space.chartPushFactorIso (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : ℕ) :
+    Stacks.AlgebraicGeometry.Space.chartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) A ≅
       Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) :=
-  @asIso _ _ _ _ (chartPushFactor B S hS X I hIc G hIq hGq A k)
-    (isIso_chartPushFactor B S hS X I hIc G hIq hGq A k)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) :=
+  @asIso _ _ _ _ (Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k)
+    (Stacks.AlgebraicGeometry.Space.isIso_chartPushFactor B S hS X I hIc G hIq hGq A k)
 
 /-- The isomorphism of
 `AlgebraicGeometry.Space.chartPushFactorIso` is `AlgebraicGeometry.Space.chartPushFactor`. -/
-theorem chartPushFactorIso_hom (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) (k : ℕ) :
-    (chartPushFactorIso B S hS X I hIc G hIq hGq A k).hom
-      = chartPushFactor B S hS X I hIc G hIq hGq A k := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartPushFactorIso_hom (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.chartPushFactorIso B S hS X I hIc G hIq hGq A k).hom
+      = Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k := rfl
 
 end Factor
 

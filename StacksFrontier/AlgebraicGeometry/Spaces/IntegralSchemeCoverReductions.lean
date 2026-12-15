@@ -84,15 +84,17 @@ complement are all in the library, and
 * [Stacks Project, Tag 0G2D](https://stacks.math.columbia.edu/tag/0G2D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 09YB, clause (1) from clause (2).** Suppose that every quasi-compact
 quasi-separated algebraic space over `S` has a surjective integral morphism from a scheme
@@ -103,7 +105,7 @@ morphism from a scheme.
 Refine along the identity of the space, which is a surjective étale cover of it, and forget
 the local factorizations. -/
 theorem existsIntegralSurjectiveSchemeCover_of_etale_refinement
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (H : ∀ X U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B S hS X → IsAlgebraicSpace B S hS U →
       IsQuasiCompactSpace B S hS X → IsAbsolutelyQuasiSeparated B S hS hZ X →
@@ -133,7 +135,7 @@ theorem existsIntegralSurjectiveSchemeCover_of_etale_refinement
 This is the composite of the three implications `(η) ⇒ (ζ)`, `(ζ) ⇒ (ε)` and
 `(ε) ⇒ (δ)`. It is the form in which Stacks 09YB uses Stacks 03JX. -/
 theorem isReasonableSpace_of_isAbsolutelyQuasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X) :
     IsReasonableSpace B S hS X :=
@@ -146,10 +148,10 @@ theorem isReasonableSpace_of_isAbsolutelyQuasiSeparated
 scheme of a quasi-separated algebraic space over `S` has universally bounded fibres: there is
 one integer bounding the degrees of all of its geometric fibres. -/
 theorem hasUniversallyBoundedFibers_of_isAbsolutelyQuasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (φ : yoneda.obj U ⟶ X) (hφ : IsEtale B S hS φ) :
     HasUniversallyBoundedFibers B S hS U φ :=
   isReasonableSpace_of_isAbsolutelyQuasiSeparated B S hS hZ X hX hqs U hU φ
@@ -158,3 +160,4 @@ theorem hasUniversallyBoundedFibers_of_isAbsolutelyQuasiSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

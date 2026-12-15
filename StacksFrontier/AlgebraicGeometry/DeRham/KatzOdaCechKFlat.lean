@@ -28,24 +28,26 @@ each of which `Ω_{X/Y}` is a finitely generated module (a smooth algebra is of 
 * `AlgebraicGeometry.DeRhamKatzOdaCech.kFlat_cechTot_sectionsDeRhamComplex`: the K-flatness.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace Stacks.AlgebraicGeometry.SectionsBaseChange
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.CategoryTheory.CechComplex
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y] [Smooth f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.Smooth f]
 
 /-- **On an affine open, the relative forms of high degree vanish**: `Ω_{X/Y}` is generated over
 `Γ(V, 𝒪_X)` by finitely many elements, say `r`, so `Ω^a_{X/Y}(V) = ⋀^a Ω` vanishes for `a > r`. -/
-theorem exists_subsingleton_forms {V : X.Opens} (hV : IsAffineOpen V) :
+theorem exists_subsingleton_forms {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     ∃ r : ℕ, ∀ a : ℕ, r < a →
       Subsingleton Γ(Scheme.Hom.relativeDifferentialForms f (a : ℤ), V) := by
   have hs : (chartMap f V).hom.Smooth :=
-    HasRingHomProperty.appLE @Smooth f inferInstance ⟨⊤, isAffineOpen_top Y⟩ ⟨V, hV⟩ _
+    AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Smooth f inferInstance ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩ ⟨V, hV⟩ _
   let := (chartMap f V).hom.toAlgebra
   have : Algebra.FiniteType Γ(Y, ⊤) Γ(X, V) :=
     RingHom.FiniteType.of_finitePresentation hs.finitePresentation
@@ -67,7 +69,7 @@ theorem exists_subsingleton_forms {V : X.Opens} (hV : IsAffineOpen V) :
 
 variable {ι : Type u} (U : ι → X.Opens)
 
-omit [IsAffine Y] [Smooth f] in
+omit [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.Smooth f] in
 /-- The Čech intersections of a finite family of opens take only finitely many values. -/
 theorem finite_range_inter [Finite ι] :
     (Set.range fun σ : Σ m : ℕ, Fin (m + 1) → ι => inter U σ.2).Finite := by
@@ -84,12 +86,12 @@ open scoped Classical in
 /-- A degree above which the relative forms vanish on every Čech intersection. -/
 def formsBound [Finite ι] : ℕ :=
   (finite_range_inter U).toFinset.sup fun W =>
-    if hW : IsAffineOpen W then Classical.choose (exists_subsingleton_forms f hW) else 0
+    if hW : AlgebraicGeometry.IsAffineOpen W then Classical.choose (exists_subsingleton_forms f hW) else 0
 
 /-- If all Čech intersections of a finite family of opens are affine, then the relative forms of
 degree `a > formsBound f U` on every Čech intersection form a subsingleton. -/
 theorem subsingleton_forms [Finite ι]
-    (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t)) (a : ℕ)
+    (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (inter U t)) (a : ℕ)
     (ha : formsBound f U < a) {m : ℕ} (t : Fin (m + 1) → ι) :
     Subsingleton Γ(Scheme.Hom.relativeDifferentialForms f (a : ℤ), inter U t) := by
   classical
@@ -97,7 +99,7 @@ theorem subsingleton_forms [Finite ι]
     rw [Set.Finite.mem_toFinset]
     exact ⟨⟨m, t⟩, rfl⟩
   have hle := Finset.le_sup (f := fun W =>
-    if hW : IsAffineOpen W then Classical.choose (exists_subsingleton_forms f hW) else 0) hmem
+    if hW : AlgebraicGeometry.IsAffineOpen W then Classical.choose (exists_subsingleton_forms f hW) else 0) hmem
   simp only [dite_eq_left (haff t)] at hle
   exact Classical.choose_spec (exists_subsingleton_forms f (haff t)) a (hle.trans_lt ha)
 
@@ -105,9 +107,9 @@ theorem subsingleton_forms [Finite ι]
 `Ω^•_{X/Y}`): for `f : X ⟶ Y` smooth with `Y` affine and a finite family of opens of `X` with
 affine Čech intersections, `Tot(Č(U, Ω^•_{X/Y}))` is a K-flat complex of `Γ(Y, 𝒪_Y)`-modules. -/
 theorem kFlat_cechTot_sectionsDeRhamComplex [Finite ι]
-    (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t)) :
-    CochainComplex.KFlat.{u, u} (cechTot U f.sectionsDeRhamComplex) :=
-  kFlat_cechTot U f.sectionsDeRhamComplex (formsBound f U)
+    (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (inter U t)) :
+    CochainComplex.KFlat.{u, u} (cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex f)) :=
+  kFlat_cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex f) (formsBound f U)
     (fun a ha _ t => subsingleton_forms f U haff a ha t)
     (fun a _ t => AlgebraicGeometry.sections_flat f
       (fun _ : ℤ => Scheme.Hom.relativeDifferentialForms f (a : ℤ))
@@ -118,3 +120,4 @@ theorem kFlat_cechTot_sectionsDeRhamComplex [Finite ι]
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

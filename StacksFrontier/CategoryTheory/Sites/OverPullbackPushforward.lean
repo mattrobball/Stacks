@@ -35,6 +35,7 @@ the schemes over `Z`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u v' u'
@@ -45,6 +46,7 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C] {J : GrothendieckTopolog
   {A : Type u'} [Category.{v'} A]
 
 namespace Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {X Y : C} (f : X ⟶ Y) (F : Sheaf (J.over Y) A)
 
@@ -67,7 +69,7 @@ lemma baseChangeFst_naturality {T T' : Over Y} (g : T ⟶ T') :
 
 /-- The canonical morphism `F ⟶ F.baseChangePushforward f`, restriction along the first
 projections `T ×_Y X ⟶ T`. -/
-def toBaseChangePushforward : F ⟶ F.baseChangePushforward f where
+def toBaseChangePushforward : F ⟶ (Sheaf.baseChangePushforward (F := F) f) where
   hom :=
     { app := fun T => F.obj.map (baseChangeFst f T.unop).op
       naturality := fun T T' g => by
@@ -81,7 +83,7 @@ def toBaseChangePushforward : F ⟶ F.baseChangePushforward f where
 /-- The component of `toBaseChangePushforward` at `T` is restriction along the first
 projection `T ×_Y X ⟶ T`. -/
 lemma toBaseChangePushforward_hom_app (T : Over Y) :
-    (F.toBaseChangePushforward f).hom.app (op T) = F.obj.map (baseChangeFst f T).op :=
+    ((Sheaf.toBaseChangePushforward (F := F) f)).hom.app (op T) = F.obj.map (baseChangeFst f T).op :=
   rfl
 
 /-- If `f` is a monomorphism, the first projection `T ×_Y X ⟶ T` is an isomorphism as soon as
@@ -104,7 +106,7 @@ lemma isIso_baseChangeFst [Mono f] {T : Over Y} (g : T.left ⟶ X) (hg : g ≫ f
 /-- If `f` is a monomorphism, `toBaseChangePushforward` is invertible at every object whose
 structure morphism factors through `f`. -/
 lemma isIso_toBaseChangePushforward_hom_app [Mono f] {T : Over Y} (g : T.left ⟶ X)
-    (hg : g ≫ f = T.hom) : IsIso ((F.toBaseChangePushforward f).hom.app (op T)) := by
+    (hg : g ≫ f = T.hom) : IsIso (((Sheaf.toBaseChangePushforward (F := F) f)).hom.app (op T)) := by
   rw [toBaseChangePushforward_hom_app]
   have := isIso_baseChangeFst f g hg
   exact Functor.map_isIso _ _
@@ -112,3 +114,4 @@ lemma isIso_toBaseChangePushforward_hom_app [Mono f] {T : Over Y} (g : T.left �
 end Sheaf
 
 end CategoryTheory
+end Stacks

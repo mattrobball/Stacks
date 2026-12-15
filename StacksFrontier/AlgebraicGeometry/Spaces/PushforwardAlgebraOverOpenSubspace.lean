@@ -48,15 +48,17 @@ step `f^{-1}(V) = f_i^{-1}(V)` of the source's proof of Stacks 0GUM, read on poi
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The open subscheme `U ×_Y V` of a chart -/
 
@@ -312,3 +314,4 @@ end Glueing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

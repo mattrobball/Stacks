@@ -103,7 +103,7 @@ taken in `StacksFrontier.AlgebraicGeometry.Constructions.ProjChartGradedThetaBui
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry HomogeneousLocalization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (imageSectionsIso imageSectionsIso_smul
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (imageSectionsIso imageSectionsIso_smul
   awayι_appIso_top_inv twistingSheaf integerGrading)
 open Stacks.GradedLocalization (gradedPiece smul_mem_gradedPiece)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)

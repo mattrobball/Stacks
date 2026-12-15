@@ -17,12 +17,14 @@ monoidal derived categories, to the image under `Q` of the tensorator of `F` on 
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatBifunctor
 
 universe w w' v₁ v₂ u₁ u₂
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 attribute [local instance] homotopyMonoidal
 
@@ -50,15 +52,15 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [MonoidalCategory A]
 attribute [local instance] homotopyMonoidal
 
 variable (hF : ∀ K : CochainComplex A ℤ,
-  _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K →
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B)
+  KFlatBifunctor.KFlat (curriedTensor A) K →
+    KFlatBifunctor.KFlat (curriedTensor B)
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
   [BraidedCategory (CochainComplex A ℤ)] [BraidedCategory (CochainComplex B ℤ)]
   [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B]
   (hresA : ∀ G : CochainComplex A ℤ, ∃ (P : CochainComplex A ℤ) (f : P ⟶ G),
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
+    KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
   (hresB : ∀ G : CochainComplex B ℤ, ∃ (P : CochainComplex B ℤ) (f : P ⟶ G),
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B) P ∧ QuasiIso f)
+    KFlatBifunctor.KFlat (curriedTensor B) P ∧ QuasiIso f)
   (Φ : DerivedCategory A ⥤ DerivedCategory B)
   (e : kFlatQ (curriedTensor A) ⋙ Φ ≅ kFlatLift F hF ⋙ kFlatQ (curriedTensor B))
 
@@ -218,7 +220,7 @@ private lemma comp_eq_of_μ_kFlatQ {C : Type*} [Category C]
 /-- The comparison `Φ(QK) ⟶ Q(FK)` at a K-flat complex `K`, read off from `e` through the
 `Q` versus `Qh ∘ quotient` bridges. -/
 def derivedFunctorQComparison {K : CochainComplex A ℤ}
-    (hK : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K) :
+    (hK : KFlatBifunctor.KFlat (curriedTensor A) K) :
     Φ.obj (DerivedCategory.Q.obj K) ⟶
       DerivedCategory.Q.obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
   Φ.map (derivedQIso A K).inv ≫
@@ -228,7 +230,7 @@ def derivedFunctorQComparison {K : CochainComplex A ℤ}
 
 /-- The comparison `Φ(QK) ⟶ Q(FK)` is an isomorphism. -/
 instance isIso_derivedFunctorQComparison {K : CochainComplex A ℤ}
-    (hK : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K) :
+    (hK : KFlatBifunctor.KFlat (curriedTensor A) K) :
     IsIso (derivedFunctorQComparison F hF Φ e hK) :=
   IsIso.comp_isIso' (Iso.isIso_hom (Φ.mapIso (derivedQIso A K).symm))
     (IsIso.comp_isIso' (Iso.isIso_hom (e.app _))
@@ -239,8 +241,8 @@ instance isIso_derivedFunctorQComparison {K : CochainComplex A ℤ}
 `derivedFunctorQComparison` and `derivedTensorIso`, it is the image under `Q` of the
 tensorator of `F` on complexes. -/
 theorem derivedFunctorMonoidal_μ_comp_derivedFunctorQComparison {K L : CochainComplex A ℤ}
-    (hK : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K)
-    (hL : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) L) :
+    (hK : KFlatBifunctor.KFlat (curriedTensor A) K)
+    (hL : KFlatBifunctor.KFlat (curriedTensor A) L) :
     letI := derivedMonoidal A hresA
     letI := derivedMonoidal B hresB
     letI := derivedFunctorMonoidal F hF hresA hresB Φ e
@@ -337,31 +339,31 @@ theorem reseatFunctorMonoidal_δ_comp_derivedFunctorQComparison
     (εB : @MonoidalCategoryStruct.tensorUnit _ _
       (derivedMonoidal B hresB).toMonoidalCategoryStruct ≅ UB)
     (cA : ∀ (K L : CochainComplex A ℤ),
-      _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K →
-      _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) L →
+      KFlatBifunctor.KFlat (curriedTensor A) K →
+      KFlatBifunctor.KFlat (curriedTensor A) L →
       ((TA.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
         DerivedCategory.Q.obj (K ⊗ L)))
     (cB : ∀ (K L : CochainComplex B ℤ),
-      _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B) K →
-      _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B) L →
+      KFlatBifunctor.KFlat (curriedTensor B) K →
+      KFlatBifunctor.KFlat (curriedTensor B) L →
       ((TB.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
         DerivedCategory.Q.obj (K ⊗ L)))
     (heA : ∀ (K L : CochainComplex A ℤ)
-      (hK : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K)
-      (hL : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) L),
+      (hK : KFlatBifunctor.KFlat (curriedTensor A) K)
+      (hL : KFlatBifunctor.KFlat (curriedTensor A) L),
       (eA.inv.app (DerivedCategory.Q.obj K)).app (DerivedCategory.Q.obj L) =
         (cA K L hK hL).hom ≫ (derivedTensorIso A hresA hK hL).inv)
     (heB : ∀ (K L : CochainComplex B ℤ)
-      (hK : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B) K)
-      (hL : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B) L),
+      (hK : KFlatBifunctor.KFlat (curriedTensor B) K)
+      (hL : KFlatBifunctor.KFlat (curriedTensor B) L),
       (eB.hom.app (DerivedCategory.Q.obj K)).app (DerivedCategory.Q.obj L) =
         (derivedTensorIso B hresB hK hL).hom ≫ (cB K L hK hL).inv)
     {K L : CochainComplex A ℤ}
-    (hK : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K)
-    (hL : _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) L) :
-    @Functor.OplaxMonoidal.δ _ _ (@reseat _ _ (derivedMonoidal A hresA) TA UA eA εA) _ _
-        (@reseat _ _ (derivedMonoidal B hresB) TB UB eB εB) Φ
-        (@reseatFunctorMonoidal _ _ (derivedMonoidal A hresA) TA UA _ _ (derivedMonoidal B hresB)
+    (hK : KFlatBifunctor.KFlat (curriedTensor A) K)
+    (hL : KFlatBifunctor.KFlat (curriedTensor A) L) :
+    @Functor.OplaxMonoidal.δ _ _ (@CategoryTheory.MonoidalCategory.reseat _ _ (derivedMonoidal A hresA) TA UA eA εA) _ _
+        (@CategoryTheory.MonoidalCategory.reseat _ _ (derivedMonoidal B hresB) TB UB eB εB) Φ
+        (@CategoryTheory.MonoidalCategory.reseatFunctorMonoidal _ _ (derivedMonoidal A hresA) TA UA _ _ (derivedMonoidal B hresB)
           TB UB Φ (derivedFunctorMonoidal F hF hresA hresB Φ e) eA εA eB εB).toOplaxMonoidal
         (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) ≫
       (TB.map (derivedFunctorQComparison F hF Φ e hK)).app _ ≫
@@ -374,9 +376,9 @@ theorem reseatFunctorMonoidal_δ_comp_derivedFunctorQComparison
   let := derivedMonoidal B hresB
   let := derivedFunctorMonoidal F hF hresA hresB Φ e
   have hres := (congrArg Φ.map (heA K L hK hL)).trans (Φ.map_comp _ _)
-  have hr := (MonoidalCategory.reseatIso_naturality_left_assoc eB
+  have hr := (CategoryTheory.MonoidalCategory.reseatIso_naturality_left_assoc eB
       (derivedFunctorQComparison F hF Φ e hK) _ _).symm.trans
-    ((congrArg (_ ≫ ·) (MonoidalCategory.reseatIso_naturality_right eB _
+    ((congrArg (_ ≫ ·) (CategoryTheory.MonoidalCategory.reseatIso_naturality_right eB _
       (derivedFunctorQComparison F hF Φ e hL)).symm).trans
       ((MonoidalCategory.tensorHom_def_assoc _ _ _).symm.trans
         (congrArg (_ ≫ ·) (heB _ _ (hF K hK) (hF L hL)))))
@@ -385,7 +387,7 @@ theorem reseatFunctorMonoidal_δ_comp_derivedFunctorQComparison
       DerivedCategory.Q.map
         (Functor.OplaxMonoidal.δ (F.mapHomologicalComplex (ComplexShape.up ℤ)) K L) = 𝟙 _ := by
     rw [← Functor.map_comp, Functor.Monoidal.μ_δ, CategoryTheory.Functor.map_id]
-  refine (congrArg (· ≫ _) (@MonoidalCategory.reseatFunctorMonoidal_δ _ _ _ TA UA _ _ _ TB UB Φ _
+  refine (congrArg (· ≫ _) (@CategoryTheory.MonoidalCategory.reseatFunctorMonoidal_δ _ _ _ TA UA _ _ _ TB UB Φ _
     eA εA eB εB (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L))).trans
     ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (Category.assoc _ _ _)).trans ?_))
   exact comp_eq_of_δ hres (Φ.mapIso _).inv_hom_id (Functor.Monoidal.δ_μ _ _ _) (Iso.inv_hom_id _)
@@ -400,9 +402,9 @@ theorem reseatFunctorMonoidal_ε_comp_derivedFunctorQComparison
     (eA : @curriedTensor (DerivedCategory A) _ (derivedMonoidal A hresA) ≅ TA)
     (eB : @curriedTensor (DerivedCategory B) _ (derivedMonoidal B hresB) ≅ TB) :
     @Functor.LaxMonoidal.ε _ _
-        (@reseat _ _ (derivedMonoidal A hresA) TA _ eA (derivedUnitIso A hresA)) _ _
-        (@reseat _ _ (derivedMonoidal B hresB) TB _ eB (derivedUnitIso B hresB)) Φ
-        (@reseatFunctorMonoidal _ _ (derivedMonoidal A hresA) TA _ _ _ (derivedMonoidal B hresB)
+        (@CategoryTheory.MonoidalCategory.reseat _ _ (derivedMonoidal A hresA) TA _ eA (derivedUnitIso A hresA)) _ _
+        (@CategoryTheory.MonoidalCategory.reseat _ _ (derivedMonoidal B hresB) TB _ eB (derivedUnitIso B hresB)) Φ
+        (@CategoryTheory.MonoidalCategory.reseatFunctorMonoidal _ _ (derivedMonoidal A hresA) TA _ _ _ (derivedMonoidal B hresB)
           TB _ Φ (derivedFunctorMonoidal F hF hresA hresB Φ e) eA (derivedUnitIso A hresA) eB
           (derivedUnitIso B hresB)).toLaxMonoidal ≫
       derivedFunctorQComparison F hF Φ e (kFlat_tensorUnit A) =
@@ -411,8 +413,9 @@ theorem reseatFunctorMonoidal_ε_comp_derivedFunctorQComparison
   let := derivedMonoidal A hresA
   let := derivedMonoidal B hresB
   let := derivedFunctorMonoidal F hF hresA hresB Φ e
-  rw [@MonoidalCategory.reseatFunctorMonoidal_ε _ _ _ TA _ _ _ _ TB _ Φ _ eA _ eB _,
+  rw [@CategoryTheory.MonoidalCategory.reseatFunctorMonoidal_ε _ _ _ TA _ _ _ _ TB _ Φ _ eA _ eB _,
     Category.assoc, Category.assoc, derivedFunctorMonoidal_ε_comp_derivedFunctorQComparison,
     Iso.inv_hom_id_assoc]
 
 end CochainComplex.KFlatMonoidal
+end Stacks

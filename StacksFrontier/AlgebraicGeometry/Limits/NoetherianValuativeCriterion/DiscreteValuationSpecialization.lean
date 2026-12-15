@@ -50,6 +50,7 @@ finite type of the composite map from the local ring at `y` to the residue field
 * [Stacks Project, Tag 0CM2](https://stacks.math.columbia.edu/tag/0CM2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -57,13 +58,14 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The specialization map on stalks along a specialization of points is essentially of finite
 type: both stalks are localizations of the sections over one affine open containing both
 points. -/
-private theorem stalkSpecializes_essFiniteType {X : Scheme.{u}} {x y : X} (h : x ⤳ y) :
+private theorem stalkSpecializes_essFiniteType {X : AlgebraicGeometry.Scheme.{u}} {x y : X} (h : x ⤳ y) :
     (X.presheaf.stalkSpecializes h).hom.EssFiniteType := by
-  obtain ⟨U, hU, hyU, _⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := y) (by simp)
+  obtain ⟨U, hU, hyU, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := y) (by simp)
   have hxU : x ∈ U := h.mem_open U.isOpen hyU
   let M := Γ(X, U)
   let A := X.presheaf.stalk y
@@ -92,29 +94,29 @@ private theorem stalkSpecializes_essFiniteType {X : Scheme.{u}} {x y : X} (h : x
 
 /-- For a morphism locally of finite type, the composite of the specialization map on stalks of
 the target, the stalk map and the residue map of the source is essentially of finite type. -/
-private theorem stalkSpecializes_residueField_essFiniteType {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] {x : X} {y : Y} (h : f x ⤳ y) :
+private theorem stalkSpecializes_residueField_essFiniteType {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] {x : X} {y : Y} (h : f x ⤳ y) :
     (Y.presheaf.stalkSpecializes h ≫ f.stalkMap x ≫ X.residue x).hom.EssFiniteType := by
   change ((X.residue x).hom.comp
     ((f.stalkMap x).hom.comp (Y.presheaf.stalkSpecializes h).hom)).EssFiniteType
   exact RingHom.EssFiniteType.comp
     (RingHom.EssFiniteType.comp (stalkSpecializes_essFiniteType h)
-      (LocallyOfFiniteType.stalkMap f x))
+      (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x))
     (RingHom.FiniteType.of_surjective _ (X.residue_surjective x)).essFiniteType
 
 /-- The closed point of a local ring with a local map from the stalk at `y` maps to `y`. -/
-private theorem base_comp_fromSpecStalk_closedPoint {Y : Scheme.{u}} {y : Y} {A : Type u}
+private theorem base_comp_fromSpecStalk_closedPoint {Y : AlgebraicGeometry.Scheme.{u}} {y : Y} {A : Type u}
     [CommRing A] [IsLocalRing A] (ψ : ↑(Y.presheaf.stalk y) →+* A) [IsLocalHom ψ] :
-    (Spec.map (CommRingCat.ofHom ψ) ≫ Y.fromSpecStalk y).base
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ Y.fromSpecStalk y).base
       (⟨IsLocalRing.maximalIdeal A, inferInstance⟩ : PrimeSpectrum A) = y := by
   change (Y.fromSpecStalk y)
-    (Spec.map (CommRingCat.ofHom ψ) (IsLocalRing.closedPoint A)) = y
-  rw [Spec_closedPoint]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) (IsLocalRing.closedPoint A)) = y
+  rw [AlgebraicGeometry.Spec_closedPoint]
   exact Y.fromSpecStalk_closedPoint
 
 /-- A valuation-ring diagram reaching `y`, whose field-valued point maps to the generic point of
 an irreducible component of `X`. -/
-structure DiscreteValuationSpecialization {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) where
+structure DiscreteValuationSpecialization {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y) where
   /-- The discrete valuation ring in the diagram. -/
   valuationRing : Type u
   /-- The fraction field in the diagram. -/
@@ -132,16 +134,16 @@ structure DiscreteValuationSpecialization {X Y : Scheme.{u}} (f : X ⟶ Y) (y : 
   component_mem : component ∈ irreducibleComponents X
   isGenericPoint : IsGenericPoint genericPoint component
   /-- The field-valued point of `X`. -/
-  toSource : Spec (CommRingCat.of fractionField) ⟶ X
+  toSource : AlgebraicGeometry.Spec (CommRingCat.of fractionField) ⟶ X
   /-- The valuation-ring-valued point of `Y`. -/
-  toTarget : Spec (CommRingCat.of valuationRing) ⟶ Y
+  toTarget : AlgebraicGeometry.Spec (CommRingCat.of valuationRing) ⟶ Y
   maps_genericPoint :
     toSource.base (⟨⊥, inferInstance⟩ : PrimeSpectrum fractionField) = genericPoint
   maps_closedPoint :
     toTarget.base
       (⟨IsLocalRing.maximalIdeal valuationRing, inferInstance⟩ : PrimeSpectrum valuationRing) = y
   commutes :
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap valuationRing fractionField)).op ≫
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap valuationRing fractionField)).op ≫
         toTarget =
       toSource ≫ f
   /-- Away from the case where the selected generic point already maps to `y`, the fraction field
@@ -150,7 +152,7 @@ structure DiscreteValuationSpecialization {X Y : Scheme.{u}} (f : X ⟶ Y) (y : 
     f.base genericPoint ≠ y →
       ∃ e : fractionField ≃+* X.residueField genericPoint,
         toSource =
-          Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
+          AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
             X.fromSpecResidueField genericPoint
 
 namespace DiscreteValuationSpecialization
@@ -162,8 +164,8 @@ end DiscreteValuationSpecialization
 /-- For a morphism locally of finite type into a locally Noetherian scheme, a specialization
 `f x ⤳ y` is reached by a discrete valuation ring whose generic point is the generic point of an
 irreducible component of the source through `x`. -/
-theorem exists_discreteValuationSpecialization_genericPoint_specializes {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [IsLocallyNoetherian Y] {x : X} {y : Y}
+theorem exists_discreteValuationSpecialization_genericPoint_specializes {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian Y] {x : X} {y : Y}
     (hfx : f x ⤳ y) :
     ∃ d : DiscreteValuationSpecialization f y, d.genericPoint ⤳ x := by
   let C := irreducibleComponent x
@@ -199,15 +201,15 @@ theorem exists_discreteValuationSpecialization_genericPoint_specializes {X Y : S
     RingHom.ext gKL.commutes
   have hKL : (algebraMap K L).EssFiniteType :=
     (RingHom.EssFiniteType.comp_iff hRK).mp (hcomp ▸ hRL)
-  let source : Spec (.of L) ⟶ X := X.fromSpecResidueField η
-  let targetFromStalk : Spec (.of L) ⟶ Y :=
-    Spec.map (CommRingCat.ofHom φ) ≫ Y.fromSpecStalk y
+  let source : AlgebraicGeometry.Spec (.of L) ⟶ X := X.fromSpecResidueField η
+  let targetFromStalk : AlgebraicGeometry.Spec (.of L) ⟶ Y :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ Y.fromSpecStalk y
   have hsourceTarget : source ≫ f = targetFromStalk := by
     dsimp [source, targetFromStalk, φ]
-    rw [Scheme.fromSpecResidueField, Category.assoc,
-      ← Scheme.SpecMap_stalkMap_fromSpecStalk,
-      ← Scheme.SpecMap_stalkSpecializes_fromSpecStalk hηy]
-    simp_rw [← Spec.map_comp_assoc]
+    rw [AlgebraicGeometry.Scheme.fromSpecResidueField, Category.assoc,
+      ← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk,
+      ← AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk hηy]
+    simp_rw [← AlgebraicGeometry.Spec.map_comp_assoc]
     rfl
   by_cases hR : IsField R
   · let P : Ideal (Polynomial L) := Ideal.span {Polynomial.X}
@@ -242,32 +244,32 @@ theorem exists_discreteValuationSpecialization_genericPoint_specializes {X Y : S
     have : IsLocalHom φ := by
       apply (IsLocalRing.local_hom_tfae φ).out 5 1 |>.mp
       simpa [RingHom.ker, IsLocalRing.maximalIdeal_eq_bot] using hker
-    let sourceF : Spec (.of F) ⟶ X :=
-      Spec.map (CommRingCat.ofHom (algebraMap A F)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap L A)) ≫ source
+    let sourceF : AlgebraicGeometry.Spec (.of F) ⟶ X :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A F)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L A)) ≫ source
     let ψ : ↑S →+* A := (algebraMap L A).comp φ
     have : IsLocalHom ψ := RingHom.isLocalHom_comp _ _
-    let target : Spec (.of A) ⟶ Y :=
-      Spec.map (CommRingCat.ofHom ψ) ≫ Y.fromSpecStalk y
+    let target : AlgebraicGeometry.Spec (.of A) ⟶ Y :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ Y.fromSpecStalk y
     have htargetClosed := base_comp_fromSpecStalk_closedPoint ψ
     have hcomm :
-        Spec.map (CommRingCat.ofHom (algebraMap A F)) ≫ target = sourceF ≫ f := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A F)) ≫ target = sourceF ≫ f := by
       have hψcat : CommRingCat.ofHom ψ = CommRingCat.ofHom φ ≫
           CommRingCat.ofHom (algebraMap L A) := by
         ext s
         rfl
       dsimp [target, sourceF]
-      rw [hψcat, Spec.map_comp]
-      simpa only [Category.assoc] using congrArg (fun g : Spec (.of L) ⟶ Y =>
-        Spec.map (CommRingCat.ofHom (algebraMap A F)) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap L A)) ≫ g) hsourceTarget.symm
+      rw [hψcat, AlgebraicGeometry.Spec.map_comp]
+      simpa only [Category.assoc] using congrArg (fun g : AlgebraicGeometry.Spec (.of L) ⟶ Y =>
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A F)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L A)) ≫ g) hsourceTarget.symm
     have hη_eq_y : f η = y := by
-      have h := congrArg (fun g : Spec (.of L) ⟶ Y => g (IsLocalRing.closedPoint L))
+      have h := congrArg (fun g : AlgebraicGeometry.Spec (.of L) ⟶ Y => g (IsLocalRing.closedPoint L))
         hsourceTarget
       have hleft : (source ≫ f) (IsLocalRing.closedPoint L) = f η := by
         change f (source (IsLocalRing.closedPoint L)) = f η
         rw [show source (IsLocalRing.closedPoint L) = η from
-          Scheme.fromSpecResidueField_apply η _]
+          AlgebraicGeometry.Scheme.fromSpecResidueField_apply η _]
       have hright : targetFromStalk (IsLocalRing.closedPoint L) = y := by
         exact base_comp_fromSpecStalk_closedPoint φ
       exact hleft.symm.trans (h.trans hright)
@@ -281,15 +283,15 @@ theorem exists_discreteValuationSpecialization_genericPoint_specializes {X Y : S
       toSource := sourceF
       toTarget := target
       maps_genericPoint := by
-        change source.base (Spec.map (CommRingCat.ofHom (algebraMap L A))
-          (Spec.map (CommRingCat.ofHom (algebraMap A F))
+        change source.base (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L A))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A F))
             (⟨⊥, inferInstance⟩ : PrimeSpectrum F))) = η
-        have hp : Spec.map (CommRingCat.ofHom (algebraMap L A))
-            (Spec.map (CommRingCat.ofHom (algebraMap A F))
+        have hp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L A))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A F))
               (⟨⊥, inferInstance⟩ : PrimeSpectrum F)) =
             (⟨⊥, inferInstance⟩ : PrimeSpectrum L) := Subsingleton.elim _ _
         rw [hp]
-        exact Scheme.fromSpecResidueField_apply η _
+        exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply η _
       maps_closedPoint := htargetClosed
       commutes := hcomm
       residueFieldEquiv := fun hne => (hne hη_eq_y).elim
@@ -311,17 +313,17 @@ theorem exists_discreteValuationSpecialization_genericPoint_specializes {X Y : S
       change ((RingHom.rangeRestrict φ s : R) : L) = φ s
       rfl
     let : IsLocalHom ψ := RingHom.isLocalHom_comp _ _
-    let target : Spec (.of A) ⟶ Y :=
-      Spec.map (CommRingCat.ofHom ψ) ≫ Y.fromSpecStalk y
+    let target : AlgebraicGeometry.Spec (.of A) ⟶ Y :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ Y.fromSpecStalk y
     have htargetClosed := base_comp_fromSpecStalk_closedPoint ψ
     have hcomm :
-        Spec.map (CommRingCat.ofHom (algebraMap A L)) ≫ target = source ≫ f := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L)) ≫ target = source ≫ f := by
       have hcat : CommRingCat.ofHom ψ ≫
           CommRingCat.ofHom (algebraMap A L) = CommRingCat.ofHom φ := by
         ext s
         exact RingHom.congr_fun hψL s
       dsimp [target]
-      rw [← Spec.map_comp_assoc, hcat]
+      rw [← AlgebraicGeometry.Spec.map_comp_assoc, hcat]
       exact hsourceTarget.symm
     exact ⟨{
       valuationRing := A
@@ -334,8 +336,8 @@ theorem exists_discreteValuationSpecialization_genericPoint_specializes {X Y : S
       toTarget := target
       maps_genericPoint := by
         change X.fromSpecResidueField η
-          (⟨⊥, inferInstance⟩ : Spec (CommRingCat.of L)) = η
-        exact Scheme.fromSpecResidueField_apply η _
+          (⟨⊥, inferInstance⟩ : AlgebraicGeometry.Spec (CommRingCat.of L)) = η
+        exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply η _
       maps_closedPoint := htargetClosed
       commutes := hcomm
       residueFieldEquiv := by
@@ -346,15 +348,15 @@ theorem exists_discreteValuationSpecialization_genericPoint_specializes {X Y : S
           ext z
           rfl
         dsimp [source]
-        rw [hid, Spec.map_id, Category.id_comp]
+        rw [hid, AlgebraicGeometry.Spec.map_id, Category.id_comp]
     }, hηx⟩
 
 /-- A point in the closure of the image of a finite-type morphism into a locally Noetherian
 scheme is reached by a discrete valuation ring, with generic point on a generic component of the
 source. -/
 @[stacks 0CM2]
-theorem nonempty_discreteValuationSpecialization {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsLocallyNoetherian Y] (y : Y)
+theorem nonempty_discreteValuationSpecialization {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsLocallyNoetherian Y] (y : Y)
     (y_mem_closure : y ∈ closure (Set.range f.base)) :
     Nonempty (DiscreteValuationSpecialization f y) := by
   have hyker : y ∈ (f.ker.support : Set Y) := by rwa [f.support_ker]
@@ -366,3 +368,4 @@ theorem nonempty_discreteValuationSpecialization {X Y : Scheme.{u}} (f : X ⟶ Y
 end AlgebraicGeometry
 
 end
+end Stacks

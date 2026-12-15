@@ -28,11 +28,13 @@ This file identifies the two spellings and proves the proposition.
 -/
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (X : B.Schemes)
 
@@ -95,8 +97,9 @@ theorem schemeFppfEtaleHigherVanishing : SchemeFppfEtaleHigherVanishing B := by
   have h₂ : IsZero ((((𝟭 (Over X)).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       ((associatedBigEtaleSite B).topology.over X) (B.topology.over X)).rightDerived p).obj
         ((CategoryTheory.Sites.abelianInverseImage (fppfToSmallEtaleMorphism B X)).obj F)) :=
-    h₁.of_iso ((Functor.rightDerivedIsoOfNatIso (Iso.refl _) p).app _)
+    h₁.of_iso ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (Iso.refl _) p).app _)
   exact isZero_rightDerived_id_of_eq
     (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property).symm _ p h₂
 
 end AlgebraicGeometry
+end Stacks

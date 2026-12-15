@@ -69,6 +69,7 @@ the `if` never reduces.
 * [Stacks Project, Tag 06YB](https://stacks.math.columbia.edu/tag/06YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -78,6 +79,7 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
@@ -436,3 +438,4 @@ end AlgebraicGeometry.SheafOfModules
 end
 
 end
+end Stacks

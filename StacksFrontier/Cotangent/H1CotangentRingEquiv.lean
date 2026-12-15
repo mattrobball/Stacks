@@ -16,9 +16,11 @@ vanishes exactly when the other does. The four rings may live in arbitrary unive
   `H¹(L_{S'/R'}) = 0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A pair of ring isomorphisms `R ≃ R'`, `S ≃ S'` compatible with the algebra maps induces an
 injective map `H¹(L_{S/R}) → H¹(L_{S'/R'})`. -/
@@ -30,7 +32,7 @@ theorem injective_h1Cotangent_map_of_ringEquiv {R S R' S' : Type*} [CommRing R] 
     letI : Algebra R S' := (eS.toRingHom.comp (algebraMap R S)).toAlgebra
     haveI : IsScalarTower R R' S' := .of_algebraMap_eq fun r ↦ h r
     haveI : IsScalarTower R S S' := .of_algebraMap_eq fun _ ↦ rfl
-    Function.Injective (H1Cotangent.map R R' S S') := by
+    Function.Injective (_root_.Algebra.H1Cotangent.map R R' S S') := by
   let := eR.toRingHom.toAlgebra
   let := eS.toRingHom.toAlgebra
   let : Algebra R S' := (eS.toRingHom.comp (algebraMap R S)).toAlgebra
@@ -44,10 +46,10 @@ theorem injective_h1Cotangent_map_of_ringEquiv {R S R' S' : Type*} [CommRing R] 
   have : IsScalarTower R' S' S := .of_algebraMap_eq fun _ ↦ rfl
   have : IsScalarTower R R' R := .of_algebraMap_eq fun r ↦ (eR.symm_apply_apply r).symm
   have : IsScalarTower S S' S := .of_algebraMap_eq fun s ↦ (eS.symm_apply_apply s).symm
-  refine Function.LeftInverse.injective (g := H1Cotangent.map R' R S' S) fun x ↦ ?_
-  change ((H1Cotangent.map R' R S' S).restrictScalars S ∘ₗ H1Cotangent.map R R' S S') x = x
-  rw [H1Cotangent.map, H1Cotangent.map, ← Extension.H1Cotangent.map_comp,
-    Extension.H1Cotangent.map_eq _ (Extension.Hom.id _), Extension.H1Cotangent.map_id,
+  refine Function.LeftInverse.injective (g := _root_.Algebra.H1Cotangent.map R' R S' S) fun x ↦ ?_
+  change ((_root_.Algebra.H1Cotangent.map R' R S' S).restrictScalars S ∘ₗ _root_.Algebra.H1Cotangent.map R R' S S') x = x
+  rw [_root_.Algebra.H1Cotangent.map, _root_.Algebra.H1Cotangent.map, ← _root_.Algebra.Extension.H1Cotangent.map_comp,
+    _root_.Algebra.Extension.H1Cotangent.map_eq _ (_root_.Algebra.Extension.Hom.id _), _root_.Algebra.Extension.H1Cotangent.map_id,
     LinearMap.id_apply]
 
 /-- **`H¹` of the naive cotangent complex is invariant under ring isomorphisms**: for ring
@@ -56,7 +58,7 @@ isomorphisms `R ≃ R'` and `S ≃ S'` compatible with the algebra maps, in arbi
 theorem subsingleton_h1Cotangent_iff_of_ringEquiv {R S R' S' : Type*} [CommRing R] [CommRing S]
     [CommRing R'] [CommRing S'] [Algebra R S] [Algebra R' S'] (eR : R ≃+* R') (eS : S ≃+* S')
     (h : ∀ r, eS (algebraMap R S r) = algebraMap R' S' (eR r)) :
-    Subsingleton (H1Cotangent R S) ↔ Subsingleton (H1Cotangent R' S') := by
+    Subsingleton (_root_.Algebra.H1Cotangent R S) ↔ Subsingleton (_root_.Algebra.H1Cotangent R' S') := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ (injective_h1Cotangent_map_of_ringEquiv eR eS h).subsingleton⟩
   exact (injective_h1Cotangent_map_of_ringEquiv eR.symm eS.symm fun r ↦
     eS.symm_apply_eq.2 <| by rw [h, eR.apply_symm_apply]).subsingleton
@@ -64,3 +66,4 @@ theorem subsingleton_h1Cotangent_iff_of_ringEquiv {R S R' S' : Type*} [CommRing 
 end Algebra
 
 end
+end Stacks

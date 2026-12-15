@@ -57,7 +57,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] (σ : R →+* S)
   {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module S N]
 
 /-- The underlying function of `LocalizedModule.semilinearMap`: `m / s ↦ f m / σ s`. -/
-def semilinearMapFun (f : M →ₛₗ[σ] N) (x : LocalizedModule S₀ M) : LocalizedModule S₁ N :=
+def _root_.Stacks.LocalizedModule.semilinearMapFun (f : M →ₛₗ[σ] N) (x : LocalizedModule S₀ M) : LocalizedModule S₁ N :=
   x.liftOn (fun p => LocalizedModule.mk (f p.1) ⟨σ p.2, hS p.2.property⟩) (by
     rintro ⟨m, s⟩ ⟨m', s'⟩ ⟨u, hu⟩
     refine LocalizedModule.mk_eq.mpr ⟨⟨σ u, hS u.property⟩, ?_⟩
@@ -67,25 +67,25 @@ def semilinearMapFun (f : M →ₛₗ[σ] N) (x : LocalizedModule S₀ M) : Loca
 
 /-- `semilinearMapFun` on a fraction. -/
 @[simp]
-theorem semilinearMapFun_mk (f : M →ₛₗ[σ] N) (m : M) (s : S₀) :
-    semilinearMapFun σ hS f (LocalizedModule.mk m s) =
+theorem _root_.Stacks.LocalizedModule.semilinearMapFun_mk (f : M →ₛₗ[σ] N) (m : M) (s : S₀) :
+    Stacks.LocalizedModule.semilinearMapFun σ hS f (LocalizedModule.mk m s) =
       LocalizedModule.mk (f m) ⟨σ s, hS s.property⟩ :=
   LocalizedModule.liftOn_mk _ m s
 
 /-- **Localization is functorial in semilinear maps.** A `σ`-semilinear map `f : M → N` over a
 ring map `σ : R →+* S` carrying `S₀` into `S₁` induces `m / s ↦ f m / σ s`, semilinear over the
 induced map `S₀⁻¹R → S₁⁻¹S` of localizations. -/
-def semilinearMap (f : M →ₛₗ[σ] N) :
+def _root_.Stacks.LocalizedModule.semilinearMap (f : M →ₛₗ[σ] N) :
     LocalizedModule S₀ M →ₛₗ[IsLocalization.map (S := Localization S₀) (Localization S₁) σ hS]
       LocalizedModule S₁ N where
-  toFun := semilinearMapFun σ hS f
+  toFun := Stacks.LocalizedModule.semilinearMapFun σ hS f
   map_add' x y := by
     induction x using LocalizedModule.induction_on with
     | h m s =>
     induction y using LocalizedModule.induction_on with
     | h m' s' =>
-    rw [LocalizedModule.mk_add_mk, semilinearMapFun_mk, semilinearMapFun_mk,
-      semilinearMapFun_mk, LocalizedModule.mk_add_mk]
+    rw [LocalizedModule.mk_add_mk, Stacks.LocalizedModule.semilinearMapFun_mk, Stacks.LocalizedModule.semilinearMapFun_mk,
+      Stacks.LocalizedModule.semilinearMapFun_mk, LocalizedModule.mk_add_mk]
     congr 1
     · simp only [Submonoid.smul_def, map_add, map_smulₛₗ]
     · ext
@@ -96,7 +96,7 @@ def semilinearMap (f : M →ₛₗ[σ] N) :
     induction r using Localization.induction_on with
     | H p =>
     obtain ⟨a, t⟩ := p
-    rw [LocalizedModule.mk_smul_mk, semilinearMapFun_mk, semilinearMapFun_mk,
+    rw [LocalizedModule.mk_smul_mk, Stacks.LocalizedModule.semilinearMapFun_mk, Stacks.LocalizedModule.semilinearMapFun_mk,
       Localization.mk_eq_mk', IsLocalization.map_mk', ← Localization.mk_eq_mk',
       LocalizedModule.mk_smul_mk]
     congr 1
@@ -106,21 +106,21 @@ def semilinearMap (f : M →ₛₗ[σ] N) :
 
 /-- `semilinearMap` on a fraction: `m / s ↦ f m / σ s`. -/
 @[simp]
-theorem semilinearMap_mk (f : M →ₛₗ[σ] N) (m : M) (s : S₀) :
-    semilinearMap σ hS f (LocalizedModule.mk m s) =
+theorem _root_.Stacks.LocalizedModule.semilinearMap_mk (f : M →ₛₗ[σ] N) (m : M) (s : S₀) :
+    Stacks.LocalizedModule.semilinearMap σ hS f (LocalizedModule.mk m s) =
       LocalizedModule.mk (f m) ⟨σ s, hS s.property⟩ :=
-  semilinearMapFun_mk σ hS f m s
+  Stacks.LocalizedModule.semilinearMapFun_mk σ hS f m s
 
 variable {σ} in
 /-- At a ring isomorphism carrying `S₀` onto `S₁`, the localizations of two modules matched by a
 semilinear additive isomorphism are matched by an additive isomorphism. -/
-def addEquivOfRingEquiv (e : R ≃+* S) (he : ∀ r : R, r ∈ S₀ ↔ e r ∈ S₁)
+def _root_.Stacks.LocalizedModule.addEquivOfRingEquiv (e : R ≃+* S) (he : ∀ r : R, r ∈ S₀ ↔ e r ∈ S₁)
     (f : M ≃+ N) (hf : ∀ (a : R) (m : M), f (a • m) = e a • f m) :
     LocalizedModule S₀ M ≃+ LocalizedModule S₁ N where
-  toFun := semilinearMapFun (e : R →+* S)
+  toFun := Stacks.LocalizedModule.semilinearMapFun (e : R →+* S)
     (show S₀ ≤ S₁.comap (e : R →+* S) from fun r hr => (he r).mp hr)
     { f with map_smul' := hf }
-  invFun := semilinearMapFun (e.symm : S →+* R)
+  invFun := Stacks.LocalizedModule.semilinearMapFun (e.symm : S →+* R)
     (show S₁ ≤ S₀.comap (e.symm : S →+* R) from fun s hs => (he _).mpr (by simpa using hs))
     { f.symm with
       map_smul' := fun b n => by
@@ -130,22 +130,22 @@ def addEquivOfRingEquiv (e : R ≃+* S) (he : ∀ r : R, r ∈ S₀ ↔ e r ∈ 
   left_inv x := by
     induction x using LocalizedModule.induction_on with
     | h m s =>
-    rw [semilinearMapFun_mk, semilinearMapFun_mk]
+    rw [Stacks.LocalizedModule.semilinearMapFun_mk, Stacks.LocalizedModule.semilinearMapFun_mk]
     refine LocalizedModule.mk_eq.mpr ⟨1, ?_⟩
     simp [Submonoid.smul_def]
   right_inv x := by
     induction x using LocalizedModule.induction_on with
     | h m s =>
-    rw [semilinearMapFun_mk, semilinearMapFun_mk]
+    rw [Stacks.LocalizedModule.semilinearMapFun_mk, Stacks.LocalizedModule.semilinearMapFun_mk]
     refine LocalizedModule.mk_eq.mpr ⟨1, ?_⟩
     simp [Submonoid.smul_def]
-  map_add' x y := (semilinearMap (e : R →+* S)
+  map_add' x y := (Stacks.LocalizedModule.semilinearMap (e : R →+* S)
     (show S₀ ≤ S₁.comap (e : R →+* S) from fun r hr => (he r).mp hr)
     { f with map_smul' := hf }).map_add x y
 
 /-- The localization of a ring at a prime `P` of an isomorphic ring `S`, read through the
 isomorphism: `R_{e⁻¹P} ≃ S_P`. -/
-def atPrimeRingEquiv (e : R ≃+* S) (P : Ideal S) [P.IsPrime] :
+def _root_.Stacks.LocalizedModule.atPrimeRingEquiv (e : R ≃+* S) (P : Ideal S) [P.IsPrime] :
     Localization.AtPrime (P.comap (e : R →+* S)) ≃+* Localization.AtPrime P :=
   IsLocalization.ringEquivOfRingEquiv (M := (P.comap (e : R →+* S)).primeCompl)
     (T := P.primeCompl) _ _ e (by
@@ -160,56 +160,56 @@ def atPrimeRingEquiv (e : R ≃+* S) (P : Ideal S) [P.IsPrime] :
       exact hs)
 
 /-- `atPrimeRingEquiv` is compatible with the structure maps. -/
-theorem atPrimeRingEquiv_algebraMap (e : R ≃+* S) (P : Ideal S) [P.IsPrime] (r : R) :
-    atPrimeRingEquiv e P (algebraMap R _ r) = algebraMap S _ (e r) :=
+theorem _root_.Stacks.LocalizedModule.atPrimeRingEquiv_algebraMap (e : R ≃+* S) (P : Ideal S) [P.IsPrime] (r : R) :
+    Stacks.LocalizedModule.atPrimeRingEquiv e P (algebraMap R _ r) = algebraMap S _ (e r) :=
   IsLocalization.ringEquivOfRingEquiv_eq _ r
 
 /-- `atPrimeRingEquiv` is compatible with the structure maps, as ring maps. -/
-theorem atPrimeRingEquiv_comp_algebraMap (e : R ≃+* S) (P : Ideal S) [P.IsPrime] :
-    (atPrimeRingEquiv e P : Localization.AtPrime (P.comap (e : R →+* S)) →+*
+theorem _root_.Stacks.LocalizedModule.atPrimeRingEquiv_comp_algebraMap (e : R ≃+* S) (P : Ideal S) [P.IsPrime] :
+    (Stacks.LocalizedModule.atPrimeRingEquiv e P : Localization.AtPrime (P.comap (e : R →+* S)) →+*
         Localization.AtPrime P).comp (algebraMap R _) =
       (algebraMap S (Localization.AtPrime P)).comp (e : R →+* S) :=
-  RingHom.ext (atPrimeRingEquiv_algebraMap e P)
+  RingHom.ext (Stacks.LocalizedModule.atPrimeRingEquiv_algebraMap e P)
 
 /-- A semilinear additive isomorphism over a ring isomorphism `e` induces an additive isomorphism
 of the localizations at a prime `P` and its preimage, semilinear over `atPrimeRingEquiv e P`. -/
-private theorem exists_addEquiv_atPrime_smul (e : R ≃+* S) (f : M ≃+ N)
+private theorem _root_.Stacks.LocalizedModule.exists_addEquiv_atPrime_smul (e : R ≃+* S) (f : M ≃+ N)
     (hf : ∀ (a : R) (m : M), f (a • m) = e a • f m) (P : Ideal S) [P.IsPrime] :
     ∃ g : LocalizedModule (P.comap (e : R →+* S)).primeCompl M ≃+
         LocalizedModule P.primeCompl N,
       ∀ (r : Localization.AtPrime (P.comap (e : R →+* S)))
         (x : LocalizedModule (P.comap (e : R →+* S)).primeCompl M),
-        g (r • x) = atPrimeRingEquiv e P r • g x :=
-  ⟨addEquivOfRingEquiv (S₀ := (P.comap (e : R →+* S)).primeCompl) (S₁ := P.primeCompl) e
+        g (r • x) = Stacks.LocalizedModule.atPrimeRingEquiv e P r • g x :=
+  ⟨Stacks.LocalizedModule.addEquivOfRingEquiv (S₀ := (P.comap (e : R →+* S)).primeCompl) (S₁ := P.primeCompl) e
     (fun _ => Iff.rfl) f hf,
-    fun r x => (semilinearMap (S₀ := (P.comap (e : R →+* S)).primeCompl)
+    fun r x => (Stacks.LocalizedModule.semilinearMap (S₀ := (P.comap (e : R →+* S)).primeCompl)
       (S₁ := P.primeCompl) (e : R →+* S) (fun _ hr => hr) { f with map_smul' := hf }).map_smulₛₗ
         r x⟩
 
 /-- **Depth at a prime is invariant under a ring isomorphism.** For `e : R ≃+* S`, an
 `e`-semilinear additive isomorphism `f : M ≃+ N` and a prime `P` of `S`, the localizations
 `M_{e⁻¹P}` and `N_P` have the same depth over their local rings. -/
-theorem depth_atPrime_comap_eq_of_ringEquiv (e : R ≃+* S) (f : M ≃+ N)
+theorem _root_.Stacks.LocalizedModule.depth_atPrime_comap_eq_of_ringEquiv (e : R ≃+* S) (f : M ≃+ N)
     (hf : ∀ (a : R) (m : M), f (a • m) = e a • f m) (P : Ideal S) [P.IsPrime] :
-    Module.depth (Localization.AtPrime (P.comap (e : R →+* S)))
+    Stacks.Module.depth (Localization.AtPrime (P.comap (e : R →+* S)))
         (maximalIdeal (Localization.AtPrime (P.comap (e : R →+* S))))
         (LocalizedModule (P.comap (e : R →+* S)).primeCompl M) =
-      Module.depth (Localization.AtPrime P) (maximalIdeal (Localization.AtPrime P))
+      Stacks.Module.depth (Localization.AtPrime P) (maximalIdeal (Localization.AtPrime P))
         (LocalizedModule P.primeCompl N) := by
-  obtain ⟨g, hg⟩ := exists_addEquiv_atPrime_smul e f hf P
-  rw [Module.depth_eq_of_semilinearEquiv (atPrimeRingEquiv e P) _ g hg]
+  obtain ⟨g, hg⟩ := Stacks.LocalizedModule.exists_addEquiv_atPrime_smul e f hf P
+  rw [Stacks.Module.depth_eq_of_semilinearEquiv (Stacks.LocalizedModule.atPrimeRingEquiv e P) _ g hg]
   congr 1
   exact IsLocalRing.map_ringEquiv_maximalIdeal _
 
 /-- **The relative dimension `dim(S_Q ⧸ P S_Q)` is invariant under a ring isomorphism.** -/
-theorem ringKrullDim_quotient_atPrime_comap_eq_of_ringEquiv (e : R ≃+* S)
+theorem _root_.Stacks.LocalizedModule.ringKrullDim_quotient_atPrime_comap_eq_of_ringEquiv (e : R ≃+* S)
     (P Q : Ideal S) [Q.IsPrime] :
     ringKrullDim (Localization.AtPrime (Q.comap (e : R →+* S)) ⧸
         (P.comap (e : R →+* S)).map
           (algebraMap R (Localization.AtPrime (Q.comap (e : R →+* S))))) =
       ringKrullDim (Localization.AtPrime Q ⧸ P.map (algebraMap S (Localization.AtPrime Q))) := by
-  refine ringKrullDim_eq_of_ringEquiv (Ideal.quotientEquiv _ _ (atPrimeRingEquiv e Q) ?_)
-  rw [Ideal.map_map, atPrimeRingEquiv_comp_algebraMap, ← Ideal.map_map,
+  refine ringKrullDim_eq_of_ringEquiv (Ideal.quotientEquiv _ _ (Stacks.LocalizedModule.atPrimeRingEquiv e Q) ?_)
+  rw [Ideal.map_map, Stacks.LocalizedModule.atPrimeRingEquiv_comp_algebraMap, ← Ideal.map_map,
     Ideal.map_comap_of_surjective (e : R →+* S) e.surjective]
 
 end LocalizedModule
@@ -224,7 +224,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] (σ : R →+* S)
 
 include hIJ in
 /-- A `σ`-semilinear map carries `I ^ n M` into `J ^ n N` when `σ` carries `I` into `J`. -/
-theorem pow_smul_top_le_comap (f : M →ₛₗ[σ] N) (n : ℕ) :
+theorem _root_.Stacks.AdicCompletion.pow_smul_top_le_comap (f : M →ₛₗ[σ] N) (n : ℕ) :
     (I ^ n • ⊤ : Submodule R M) ≤ (J ^ n • ⊤ : Submodule S N).comap f := by
   refine Submodule.smul_le.mpr fun r hr m _ => ?_
   rw [Submodule.mem_comap, map_smulₛₗ]
@@ -233,22 +233,22 @@ theorem pow_smul_top_le_comap (f : M →ₛₗ[σ] N) (n : ℕ) :
   exact Ideal.mem_map_of_mem σ hr
 
 /-- The level-`n` reduction `M ⧸ I ^ n M → N ⧸ J ^ n N` of a semilinear map. -/
-def semilinearLevelMap (f : M →ₛₗ[σ] N) (n : ℕ) :
+def _root_.Stacks.AdicCompletion.semilinearLevelMap (f : M →ₛₗ[σ] N) (n : ℕ) :
     M ⧸ (I ^ n • ⊤ : Submodule R M) →ₛₗ[σ] N ⧸ (J ^ n • ⊤ : Submodule S N) :=
-  Submodule.mapQ _ _ f (pow_smul_top_le_comap σ hIJ f n)
+  Submodule.mapQ _ _ f (Stacks.AdicCompletion.pow_smul_top_le_comap σ hIJ f n)
 
 /-- `semilinearLevelMap` on a class. -/
 @[simp]
-theorem semilinearLevelMap_mk (f : M →ₛₗ[σ] N) (n : ℕ) (m : M) :
-    semilinearLevelMap σ hIJ f n (Submodule.Quotient.mk m) = Submodule.Quotient.mk (f m) :=
+theorem _root_.Stacks.AdicCompletion.semilinearLevelMap_mk (f : M →ₛₗ[σ] N) (n : ℕ) (m : M) :
+    Stacks.AdicCompletion.semilinearLevelMap σ hIJ f n (Submodule.Quotient.mk m) = Submodule.Quotient.mk (f m) :=
   rfl
 
 /-- The underlying function of `AdicCompletion.semilinearMap`, level by level. -/
-def semilinearMapFun (f : M →ₛₗ[σ] N) (x : AdicCompletion I M) : AdicCompletion J N :=
-  ⟨fun n => semilinearLevelMap σ hIJ f n (x.val n), fun {m n} hmn => by
+def _root_.Stacks.AdicCompletion.semilinearMapFun (f : M →ₛₗ[σ] N) (x : AdicCompletion I M) : AdicCompletion J N :=
+  ⟨fun n => Stacks.AdicCompletion.semilinearLevelMap σ hIJ f n (x.val n), fun {m n} hmn => by
     have hx := x.property hmn
-    change transitionMap J N hmn (semilinearLevelMap σ hIJ f n (x.val n)) =
-      semilinearLevelMap σ hIJ f m (x.val m)
+    change transitionMap J N hmn (Stacks.AdicCompletion.semilinearLevelMap σ hIJ f n (x.val n)) =
+      Stacks.AdicCompletion.semilinearLevelMap σ hIJ f m (x.val m)
     rw [← hx]
     generalize x.val n = y
     induction y using Submodule.Quotient.induction_on with
@@ -256,78 +256,78 @@ def semilinearMapFun (f : M →ₛₗ[σ] N) (x : AdicCompletion I M) : AdicComp
 
 /-- The levels of `semilinearMapFun`. -/
 @[simp]
-theorem semilinearMapFun_val (f : M →ₛₗ[σ] N) (x : AdicCompletion I M) (n : ℕ) :
-    (semilinearMapFun σ hIJ f x).val n = semilinearLevelMap σ hIJ f n (x.val n) :=
+theorem _root_.Stacks.AdicCompletion.semilinearMapFun_val (f : M →ₛₗ[σ] N) (x : AdicCompletion I M) (n : ℕ) :
+    (Stacks.AdicCompletion.semilinearMapFun σ hIJ f x).val n = Stacks.AdicCompletion.semilinearLevelMap σ hIJ f n (x.val n) :=
   rfl
 
 /-- **Adic completion is functorial in semilinear maps.** A `σ`-semilinear map `f : M → N` over
 a ring map carrying `I` into `J` induces a map of completions, semilinear over the induced map
 `adicCompletionMap σ I J` of completed rings. -/
-def semilinearMap (f : M →ₛₗ[σ] N) :
-    AdicCompletion I M →ₛₗ[adicCompletionMap σ I J hIJ] AdicCompletion J N where
-  toFun := semilinearMapFun σ hIJ f
+def _root_.Stacks.AdicCompletion.semilinearMap (f : M →ₛₗ[σ] N) :
+    AdicCompletion I M →ₛₗ[Stacks.adicCompletionMap σ I J hIJ] AdicCompletion J N where
+  toFun := Stacks.AdicCompletion.semilinearMapFun σ hIJ f
   map_add' x y := by
     ext n
-    simp only [semilinearMapFun_val, val_add_apply, map_add]
+    simp only [Stacks.AdicCompletion.semilinearMapFun_val, val_add_apply, map_add]
   map_smul' r x := by
     ext n
-    simp only [semilinearMapFun_val, smul_eval]
+    simp only [Stacks.AdicCompletion.semilinearMapFun_val, smul_eval]
     obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (evalₐ I n r)
-    have hr : r.val n = Submodule.Quotient.mk a := val_eq_mk I n r a ha.symm
-    have hr' : (adicCompletionMap σ I J hIJ r).val n = Submodule.Quotient.mk (σ a) := by
-      refine val_eq_mk J n _ (σ a) ?_
-      rw [adicCompletionMap_evalₐ, ← ha]
+    have hr : r.val n = Submodule.Quotient.mk a := Stacks.AdicCompletion.val_eq_mk I n r a ha.symm
+    have hr' : (Stacks.adicCompletionMap σ I J hIJ r).val n = Submodule.Quotient.mk (σ a) := by
+      refine Stacks.AdicCompletion.val_eq_mk J n _ (σ a) ?_
+      rw [Stacks.adicCompletionMap_evalₐ, ← ha]
       rfl
     rw [hr, hr']
     induction x.val n using Submodule.Quotient.induction_on with
     | H y =>
-      change semilinearLevelMap σ hIJ f n (Submodule.Quotient.mk (a • y)) =
+      change Stacks.AdicCompletion.semilinearLevelMap σ hIJ f n (Submodule.Quotient.mk (a • y)) =
         Submodule.Quotient.mk (σ a • f y)
-      rw [semilinearLevelMap_mk, map_smulₛₗ]
+      rw [Stacks.AdicCompletion.semilinearLevelMap_mk, map_smulₛₗ]
 
 /-- The levels of `semilinearMap` are the level reductions of the map. -/
 @[simp]
-theorem semilinearMap_val (f : M →ₛₗ[σ] N) (x : AdicCompletion I M) (n : ℕ) :
-    (semilinearMap σ hIJ f x).val n = semilinearLevelMap σ hIJ f n (x.val n) :=
+theorem _root_.Stacks.AdicCompletion.semilinearMap_val (f : M →ₛₗ[σ] N) (x : AdicCompletion I M) (n : ℕ) :
+    (Stacks.AdicCompletion.semilinearMap σ hIJ f x).val n = Stacks.AdicCompletion.semilinearLevelMap σ hIJ f n (x.val n) :=
   rfl
 
 variable {σ}
 
 /-- The ring isomorphism of adic completions induced by a ring isomorphism carrying one ideal
 onto the other. -/
-def ringEquivOfRingEquiv (e : R ≃+* S) (he : I.map (e : R →+* S) = J) :
+def _root_.Stacks.AdicCompletion.ringEquivOfRingEquiv (e : R ≃+* S) (he : I.map (e : R →+* S) = J) :
     AdicCompletion I R ≃+* AdicCompletion J S :=
-  RingEquiv.ofRingHom (adicCompletionMap (e : R →+* S) I J he.le)
-    (adicCompletionMap (e.symm : S →+* R) J I (by
+  RingEquiv.ofRingHom (Stacks.adicCompletionMap (e : R →+* S) I J he.le)
+    (Stacks.adicCompletionMap (e.symm : S →+* R) J I (by
       rw [← he, Ideal.map_map]
       simp))
     (by
-      rw [Rig.adicCompletionMap_comp _ _ _ _ _ _ _ (by simp)]
+      rw [Stacks.Rig.adicCompletionMap_comp _ _ _ _ _ _ _ (by simp)]
       simp only [RingEquiv.comp_symm]
-      exact Rig.adicCompletionMap_id J _)
+      exact Stacks.Rig.adicCompletionMap_id J _)
     (by
-      rw [Rig.adicCompletionMap_comp _ _ _ _ _ _ _ (by simp)]
+      rw [Stacks.Rig.adicCompletionMap_comp _ _ _ _ _ _ _ (by simp)]
       simp only [RingEquiv.symm_comp]
-      exact Rig.adicCompletionMap_id I _)
+      exact Stacks.Rig.adicCompletionMap_id I _)
 
 /-- The underlying ring map of `ringEquivOfRingEquiv` is `adicCompletionMap`. -/
-theorem ringEquivOfRingEquiv_toRingHom (e : R ≃+* S) (he : I.map (e : R →+* S) = J) :
-    (ringEquivOfRingEquiv e he : AdicCompletion I R →+* AdicCompletion J S) =
-      adicCompletionMap (e : R →+* S) I J he.le :=
+theorem _root_.Stacks.AdicCompletion.ringEquivOfRingEquiv_toRingHom (e : R ≃+* S) (he : I.map (e : R →+* S) = J) :
+    (Stacks.AdicCompletion.ringEquivOfRingEquiv e he : AdicCompletion I R →+* AdicCompletion J S) =
+      Stacks.adicCompletionMap (e : R →+* S) I J he.le :=
   rfl
 
 /-- `ringEquivOfRingEquiv` is compatible with the maps from the uncompleted rings. -/
-theorem ringEquivOfRingEquiv_algebraMap (e : R ≃+* S) (he : I.map (e : R →+* S) = J) (r : R) :
-    ringEquivOfRingEquiv e he (algebraMap R _ r) = algebraMap S _ (e r) :=
-  RingHom.congr_fun (adicCompletionMap_comp_algebraMap (e : R →+* S) I J he.le) r
+theorem _root_.Stacks.AdicCompletion.ringEquivOfRingEquiv_algebraMap (e : R ≃+* S) (he : I.map (e : R →+* S) = J) (r : R) :
+    Stacks.AdicCompletion.ringEquivOfRingEquiv e he (algebraMap R _ r) = algebraMap S _ (e r) :=
+  RingHom.congr_fun (Stacks.adicCompletionMap_comp_algebraMap (e : R →+* S) I J he.le) r
 
 /-- The additive isomorphism of adic completions induced by a ring isomorphism carrying one
 ideal onto the other and a semilinear additive isomorphism of modules over it. -/
-def addEquivOfRingEquiv (e : R ≃+* S) (he : I.map (e : R →+* S) = J)
+def _root_.Stacks.AdicCompletion.addEquivOfRingEquiv (e : R ≃+* S) (he : I.map (e : R →+* S) = J)
     (f : M ≃+ N) (hf : ∀ (a : R) (m : M), f (a • m) = e a • f m) :
     AdicCompletion I M ≃+ AdicCompletion J N where
-  toFun := semilinearMapFun (e : R →+* S) he.le { f with map_smul' := hf }
-  invFun := semilinearMapFun (e.symm : S →+* R) (by rw [← he, Ideal.map_map]; simp)
+  toFun := Stacks.AdicCompletion.semilinearMapFun (e : R →+* S) he.le { f with map_smul' := hf }
+  invFun := Stacks.AdicCompletion.semilinearMapFun (e.symm : S →+* R) (by rw [← he, Ideal.map_map]; simp)
     { f.symm with
       map_smul' := fun b n => by
         apply f.injective
@@ -335,23 +335,23 @@ def addEquivOfRingEquiv (e : R ≃+* S) (he : I.map (e : R →+* S) = J)
           RingEquiv.apply_symm_apply] }
   left_inv x := by
     ext n
-    simp only [semilinearMapFun_val]
+    simp only [Stacks.AdicCompletion.semilinearMapFun_val]
     induction x.val n using Submodule.Quotient.induction_on with
     | H y => simp
   right_inv x := by
     ext n
-    simp only [semilinearMapFun_val]
+    simp only [Stacks.AdicCompletion.semilinearMapFun_val]
     induction x.val n using Submodule.Quotient.induction_on with
     | H y => simp
-  map_add' x y := (semilinearMap (e : R →+* S) he.le { f with map_smul' := hf }).map_add x y
+  map_add' x y := (Stacks.AdicCompletion.semilinearMap (e : R →+* S) he.le { f with map_smul' := hf }).map_add x y
 
 /-- `addEquivOfRingEquiv` is semilinear over `ringEquivOfRingEquiv`. -/
-theorem addEquivOfRingEquiv_smul (e : R ≃+* S) (he : I.map (e : R →+* S) = J)
+theorem _root_.Stacks.AdicCompletion.addEquivOfRingEquiv_smul (e : R ≃+* S) (he : I.map (e : R →+* S) = J)
     (f : M ≃+ N) (hf : ∀ (a : R) (m : M), f (a • m) = e a • f m)
     (r : AdicCompletion I R) (x : AdicCompletion I M) :
-    addEquivOfRingEquiv e he f hf (r • x) =
-      ringEquivOfRingEquiv e he r • addEquivOfRingEquiv e he f hf x :=
-  (semilinearMap (e : R →+* S) he.le { f with map_smul' := hf }).map_smulₛₗ r x
+    Stacks.AdicCompletion.addEquivOfRingEquiv e he f hf (r • x) =
+      Stacks.AdicCompletion.ringEquivOfRingEquiv e he r • Stacks.AdicCompletion.addEquivOfRingEquiv e he f hf x :=
+  (Stacks.AdicCompletion.semilinearMap (e : R →+* S) he.le { f with map_smul' := hf }).map_smulₛₗ r x
 
 end AdicCompletion
 

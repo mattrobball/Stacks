@@ -144,7 +144,7 @@ of the dual `N` and transporting the vanishing through the structure sheaf, wher
 restriction to a nonempty open is `AlgebraicGeometry.map_injective_of_isIntegral`. Irreducibility
 of `X` enters exactly once, to know that the open set on which `s` vanishes meets every other
 nonempty open. -/
-theorem eq_zero_of_germ_eq_zero [IsIntegral X]
+theorem eq_zero_of_germ_eq_zero [AlgebraicGeometry.IsIntegral X]
     (L : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L]

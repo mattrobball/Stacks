@@ -56,7 +56,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -73,8 +73,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y) (g' : RingedToposHom X' X) (f' : RingedToposHom X' Y')
-  (g : RingedToposHom Y' Y) (h : g.comp f' = f.comp g')
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g' : AlgebraicGeometry.RingedToposHom X' X) (f' : AlgebraicGeometry.RingedToposHom X' Y')
+  (g : AlgebraicGeometry.RingedToposHom Y' Y) (h : g.comp f' = f.comp g')
 
 /-- **[Stacks, Tag 0H9A].**  For a commutative square of morphisms of ringed topoi
 

@@ -39,13 +39,13 @@ bounded complex built from exact pieces is K-flat by the dévissage of [Stacks, 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.FlatPullbackTensor
 
 universe u
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 

@@ -51,17 +51,19 @@ definitionally equal), and the source is the completion of `X` along `|C|` in th
 * [Stacks Project, Tag 0D5E](https://stacks.math.columbia.edu/tag/0D5E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FormalSpace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A formal modification precomposed with an isomorphism is a formal modification.** The
 source stays locally Noetherian, and properness, rig-étaleness, rig-surjectivity and
@@ -77,15 +79,16 @@ theorem IsFormalModification.iso_hom_comp {X X' Y : FppfSheaf B S hS} (e : X ≅
 end FormalSpace
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Scheme.{u}} (D : X.IdealSheafData) {M : ℕ → ℕ} (hX : B.Contains X) (πX : X ⟶ S)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) {M : ℕ → ℕ} (hX : B.Contains X) (πX : X ⟶ S)
   (hM : Monotone M)
   [IsNoetherianRing (formalNeighborhoodRing D)] [IsLocalRing (formalNeighborhoodRing D)]
-  (hA : B.Contains (Spec (.of (formalNeighborhoodRing D))))
-  (σ : Spec (.of (formalNeighborhoodRing D)) ⟶ S)
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D))))
+  (σ : AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D)) ⟶ S)
   (hσ : ∀ n, thickeningToSpec D n ≫ σ = (D ^ (n + 1)).subschemeι ≫ πX)
-  {Y : Scheme.{u}} (fY : Y ⟶ Spec (.of (formalNeighborhoodRing D))) [IsProper fY]
+  {Y : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D))) [AlgebraicGeometry.IsProper fY]
   {k : ∀ n, adicTower D (IsLocalRing.maximalIdeal _) M n ⟶ Y}
   (hpb : ∀ n, IsPullback (k n) (adicTowerToThickening D (IsLocalRing.maximalIdeal _) M n) fY
     (adicThickeningι (formalNeighborhoodRing D) (IsLocalRing.maximalIdeal _) n))
@@ -109,7 +112,7 @@ theorem preimage_zeroLocus_maximalIdeal_eq :
 /-- **The completion of `X` along `|C|` is the completion of the algebraization along its
 closed fibre** `X_{/|C|} ≅ Y_{/f⁻¹(𝔪)}`, the target written as the source of the completion
 `f_{/\{𝔪\}}` of `f : h_Y ⟶ h_{Spec A}`. -/
-def completionSheafIsoAlgebraizationClosedFibre [IsLocallyNoetherian X]
+def completionSheafIsoAlgebraizationClosedFibre [AlgebraicGeometry.IsLocallyNoetherian X]
     (hI : IsLocalRing.maximalIdeal (formalNeighborhoodRing D) ≤ formalNeighborhoodFiltration D 1)
     (hMle : ∀ n, n ≤ M n)
     (hk : ∀ n, adicTowerSucc D (IsLocalRing.maximalIdeal _) hM n ≫ k (n + 1) = k n) :
@@ -126,7 +129,7 @@ def completionSheafIsoAlgebraizationClosedFibre [IsLocallyNoetherian X]
 /-- **The formal contraction of `C`**: the morphism
 `g : X_{/|C|} ≅ Y_{/f⁻¹(𝔪)} ⟶ (Spec A)_{/\{𝔪\}}`, the completion of the algebraization
 `fY : Y ⟶ Spec A` along the closed point preceded by the comparison of completions. -/
-def algebraizationCompletionMap [IsLocallyNoetherian X]
+def algebraizationCompletionMap [AlgebraicGeometry.IsLocallyNoetherian X]
     (hI : IsLocalRing.maximalIdeal (formalNeighborhoodRing D) ≤ formalNeighborhoodFiltration D 1)
     (hMle : ∀ n, n ≤ M n)
     (hk : ∀ n, adicTowerSucc D (IsLocalRing.maximalIdeal _) hM n ≫ k (n + 1) = k n) :
@@ -142,7 +145,7 @@ irreducible of dimension at most two with `A ≅ Γ(Y, 𝒪_Y)` through `fY`, an
 `fY` is proper and an isomorphism off the closed point of `Spec A`, so its completion along the
 closed point is a formal modification (Stacks 0GDM), and so is its composite with the
 isomorphism `X_{/|C|} ≅ Y_{/f⁻¹(𝔪)}`. -/
-theorem isFormalModification_algebraizationCompletionMap [IsLocallyNoetherian X]
+theorem isFormalModification_algebraizationCompletionMap [AlgebraicGeometry.IsLocallyNoetherian X]
     (hI : IsLocalRing.maximalIdeal (formalNeighborhoodRing D) ≤ formalNeighborhoodFiltration D 1)
     (hMle : ∀ n, n ≤ M n)
     (hk : ∀ n, adicTowerSucc D (IsLocalRing.maximalIdeal _) hM n ≫ k (n + 1) = k n)
@@ -154,13 +157,13 @@ theorem isFormalModification_algebraizationCompletionMap [IsLocallyNoetherian X]
   have : IrreducibleSpace ((BigFppfOver.toScheme B S hS).obj (algebraizationObject D hA σ fY)) :=
     ‹IrreducibleSpace Y›
   have : AlgebraicGeometry.IsProper
-      ((BigFppfOver.toScheme B S hS).map (algebraizationObjectHom D hA σ fY)) := ‹IsProper fY›
+      ((BigFppfOver.toScheme B S hS).map (algebraizationObjectHom D hA σ fY)) := ‹AlgebraicGeometry.IsProper fY›
   have : IsIso ((BigFppfOver.toScheme B S hS).map (algebraizationObjectHom D hA σ fY)).appTop :=
     ‹IsIso fY.appTop›
   exact FormalSpace.isFormalModification_completionSheafMap (isAlgebraicSpace_yoneda B S hS _)
     (isAlgebraicSpace_yoneda B S hS _)
     (Space.isLocallyNoetherian_yoneda B S hS _
-      (inferInstanceAs (IsLocallyNoetherian (Spec (.of (formalNeighborhoodRing D))))))
+      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (formalNeighborhoodRing D))))))
     _ _ (Space.isClosed_preimage_pointsToScheme
       (IsLocalRing.isClosed_singleton_closedPoint (formalNeighborhoodRing D)))
     (Space.isProper_yoneda_map B S hS _ ‹_›)
@@ -172,3 +175,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

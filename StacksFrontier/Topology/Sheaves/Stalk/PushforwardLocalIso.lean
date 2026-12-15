@@ -35,6 +35,7 @@ written for is a morphism which is **not** inducing globally but is an isomorphi
 open neighbourhood of the image of `x`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
@@ -46,6 +47,7 @@ variable {C : Type u} [Category.{v} C] [HasColimits.{v} C]
 variable {X Y : TopCat.{v}}
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 /-- The largest open of `Y` whose preimage is contained in a given open `W` of `X`: the
 supremum of all the opens with that property, which still has the property because taking
@@ -111,10 +113,11 @@ theorem isIso_stalkPushforward_of_exists_preimage_le (f : X ⟶ Y) (F : X.Preshe
   have := initial_openNhds_map f x h
   convert!
     (Functor.Final.colimitIso (OpenNhds.map f x).op ((OpenNhds.inclusion x).op ⋙ F)).isIso_hom
-  refine stalk_hom_ext _ fun U hU ↦ (stalkPushforward_germ _ f F _ x hU).trans ?_
+  refine TopCat.Presheaf.stalk_hom_ext _ fun U hU ↦ (TopCat.Presheaf.stalkPushforward_germ _ f F _ x hU).trans ?_
   symm
   exact colimit.ι_pre ((OpenNhds.inclusion x).op ⋙ F) (OpenNhds.map f x).op _
 
 end TopCat.Presheaf
 
 end
+end Stacks

@@ -42,20 +42,22 @@ Stacks 0EN6 that `Spec(𝒪_{U, u})` satisfies.
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] PrimeDivisor.genericStalkMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
@@ -68,7 +70,7 @@ def PrimeDivisor.genericStalkChartMap
     (W : SmallEtale B S hS (Z.genericStalkSpace B S hS hX hdec).obj)
     (k : W ⟶ Z.genericStalkChart B S hS hX hdec) :
     smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj W ⟶
-      Spec (Z.genericStalkRing B S hS hX hdec) :=
+      AlgebraicGeometry.Spec (Z.genericStalkRing B S hS hX hdec) :=
   (SmallEtale.toOver B S hS (Z.genericStalkSpace B S hS hX hdec).obj ⋙
     BigFppfOver.toScheme B S hS).map k
 
@@ -116,7 +118,7 @@ theorem PrimeDivisor.flat_genericStalkChartMap
   inferInstance
 
 variable (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt hN in
 /-- **The coefficient of Stacks 0EPR is a unit as soon as it is a unit on a chart.** If the
@@ -128,7 +130,7 @@ theorem PrimeDivisor.exists_isUnit_eq_algebraMap_genericStalkCoefficient_of_char
     (t : MeromorphicSection.{u, u} B S hS X hX L)
     (W : SmallEtale B S hS (Z.genericStalkSpace B S hS hX hdec).obj)
     (k : W ⟶ Z.genericStalkChart B S hS hX hdec)
-    (hWaff : IsAffine (smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj W))
+    (hWaff : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj W))
     (w : smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj W)
     (hw : (Z.genericStalkChartMap B S hS hX hdec W k).base w =
       IsLocalRing.closedPoint (Z.genericStalkRing B S hS hX hdec))
@@ -171,3 +173,4 @@ theorem PrimeDivisor.exists_isUnit_eq_algebraMap_genericStalkCoefficient_of_char
 end AlgebraicGeometry.Space
 
 end
+end Stacks

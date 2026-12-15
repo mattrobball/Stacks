@@ -63,11 +63,13 @@ two base-ring-linear maps out of a localization of `S` agree as soon as they agr
 `S`, and there the two sides are both multiplication by a scalar coming from `S`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u u' v v' w w'
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Finite generation along a ring isomorphism.** If `e : A ≃+* B` and `f : M ≃+ N` satisfy
 `f (a • m) = e a • f m`, then finiteness of `N` over `B` gives finiteness of `M` over `A`.
@@ -117,9 +119,9 @@ public theorem Algebra.FinitePresentation.of_ringEquiv {R : Type u} [CommRing R]
     ext r'
     simpa using h (eR.symm r')
   rw [hcomp]
-  exact RingHom.FinitePresentation.comp eS.finitePresentation
+  exact RingHom.FinitePresentation.comp (RingEquiv.finitePresentation eS)
     (RingHom.FinitePresentation.comp
-      (RingHom.finitePresentation_algebraMap.mpr ‹_›) eR.symm.finitePresentation)
+      (RingHom.finitePresentation_algebraMap.mpr ‹_›) (RingEquiv.finitePresentation eR.symm))
 
 /-- **Being a localization is transported by an isomorphism of the base ring.** Let
 `e : S' ≃+* S` identify two rings, `p` a submonoid of `S` and `p'` a submonoid of `S'` with the
@@ -195,3 +197,4 @@ public theorem Module.FinitePresentation.of_isLocalizedModule_of_isLocalization 
   exact congrArg (fun t : A₁ => t • n) (e.apply_symm_apply a).symm
 
 end
+end Stacks

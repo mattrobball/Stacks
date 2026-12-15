@@ -48,17 +48,19 @@ space of points of `Y`, and the morphism `f⁻¹(W i) ⟶ W i` is the projection
 * [Stacks Project, Tag 09YC](https://stacks.math.columbia.edu/tag/09YC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point set of the range of a monomorphism of presheaves is the image of its map on
 points. -/
@@ -133,7 +135,7 @@ theorem isQuasiCompact_of_openImmersion_cover
     fun Z g hZaff => ?_
   refine isQuasiCompactSpace_of_iso B S hS (pullbackSymmetry g f) ?_
   have hZcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj Z) :=
-    @Scheme.compactSpace_of_isAffine _ hZaff
+    @AlgebraicGeometry.Scheme.compactSpace_of_isAffine _ hZaff
   have hmono : ∀ i, Mono (k i) := fun i => mono_of_presheaf_isOpenImmersion (hk i)
   have hΩ : ∀ i, IsOpenSubspace B S hS (Subfunctor.range (k i)) := fun i =>
     isOpenSubspace_subfunctorRange B S hS (hY' i) (hk i)
@@ -185,7 +187,7 @@ theorem isQuasiCompact_of_openImmersion_cover
   have hqc : ∀ j, IsQuasiCompactSpace B S hS (pullback (yoneda.map (q j) ≫ g) f) := by
     intro j
     have hZkcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj (Zk j)) :=
-      @Scheme.compactSpace_of_isAffine _ (hqaff j)
+      @AlgebraicGeometry.Scheme.compactSpace_of_isAffine _ (hqaff j)
     exact isQuasiCompactSpace_of_iso B S hS
       (pullbackSymmetry (l j) (pullback.snd f (k (idx j))) ≪≫
         pullbackLeftPullbackSndIso f (k (idx j)) (l j) ≪≫
@@ -270,3 +272,4 @@ theorem isQuasiCompact_pullback_snd_of_openCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,27 +52,29 @@ Let `X` be a proper curve over a field `k`. This file proves the steps "(8) ⟹ 
 * [Stacks Project, Tag 04L2](https://stacks.math.columbia.edu/tag/04L2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveLineCriterion
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **`H⁰(X, 𝒪_X) = k` from the global sections having dimension one.** -/
 theorem isIso_globalSections_of_finrank_eq_one
-    (h : letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (h : letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
       Module.finrank k Γ(X, ⊤) = 1) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have : Nontrivial Γ(X, ⊤) := Module.nontrivial_of_finrank_pos (R := k) (by rw [h]; norm_num)
   exact Stacks.Models.isIso_constants_of_finrank_globalSections_eq_one f h
 
 /-- If `1` is a degree of an invertible module, then some invertible module has degree `1`. -/
-private theorem exists_invertibleCurveDegree_eq_one_of_one_mem_range [IsProper f]
+private theorem exists_invertibleCurveDegree_eq_one_of_one_mem_range [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (h : (1 : ℤ) ∈ (invertibleCurveDegreeHom k f hdim).range) :
     ∃ (M : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M),
       invertibleCurveDegree k f hdim M = 1 := by
@@ -81,7 +83,7 @@ private theorem exists_invertibleCurveDegree_eq_one_of_one_mem_range [IsProper f
 
 section Curve
 
-variable [IsCurve k f] [IsProper f]
+variable [IsCurve k f] [AlgebraicGeometry.IsProper f]
 
 /-- The degree of a closed point with normal local ring lies in the image of the degree
 homomorphism `Pic(X) → ℤ`. -/
@@ -89,13 +91,13 @@ theorem finrank_residueField_mem_range_invertibleCurveDegreeHom
     (hdim : topologicalKrullDim X ≤ 1) {x : X} (hx : IsClosed ({x} : Set X))
     (hnorm : IsNormalRing (X.presheaf.stalk x)) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     (Module.finrank k (X.residueField x) : ℤ) ∈ (invertibleCurveDegreeHom k f hdim).range := by
   have hC : Stacks.Divisors.IsEffectiveCartierDivisor
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)) :=
     ((isEffectiveCartierDivisor_closedPoint_tfae_of_isCurve k f hx).out 2 4).mp hnorm
   have hL := Stacks.Divisors.isInvertible_invertibleSheaf
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
   refine ⟨Stacks.SheafOfModules.picardClass X.presheaf
     (Stacks.RingedSpace.structureIsSheaf X.toRingedSpace) _ hL, ?_⟩
   exact (invertibleCurveDegreeHom_picardClass k f hdim _ hL).trans
@@ -110,12 +112,12 @@ theorem exists_invertibleCurveDegree_eq_one_of_gcd (hdim : topologicalKrullDim X
     (x : Fin n → X) (hx : ∀ i, IsClosed ({x i} : Set X))
     (hnorm : ∀ i, IsNormalRing (X.presheaf.stalk (x i)))
     (hgcd : Finset.univ.gcd (fun i => letI : Algebra k (X.residueField (x i)) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
       Module.finrank k (X.residueField (x i))) = 1) :
     ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
       invertibleCurveDegree k f hdim L = 1 := by
   set d : Fin n → ℕ := fun i => let : Algebra k (X.residueField (x i)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
     Module.finrank k (X.residueField (x i)) with hd
   set H := (invertibleCurveDegreeHom k f hdim).range
   have hmem : ∀ i, (d i : ℤ) ∈ H := fun i =>
@@ -136,9 +138,9 @@ theorem exists_invertibleCurveDegree_eq_one_of_gcd (hdim : topologicalKrullDim X
 `κ(xᵢ)`, so `[κ : k]` divides `gcd [κ(xᵢ) : k] = 1`. -/
 theorem isIso_globalSections_of_gcd {n : ℕ} (x : Fin n → X)
     (hgcd : Finset.univ.gcd (fun i => letI : Algebra k (X.residueField (x i)) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
       Module.finrank k (X.residueField (x i))) = 1) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   refine isIso_globalSections_of_finrank_eq_one f ?_
   rw [← Nat.dvd_one, ← hgcd]
   exact Finset.dvd_gcd fun i _ => finrank_globalSections_dvd_finrank_residueField k f (x i)
@@ -150,7 +152,7 @@ theorem isIso_globalSections_of_invertibleCurveDegree_eq_one
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : invertibleCurveDegree k f hdim L = 1) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     Stacks.ProjectiveFromSections.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule L
   have hdvd := finrank_globalSections_dvd_curveDegree k f hdim L 1
@@ -165,7 +167,7 @@ numerical step of "(4) ⟹ (6)" in [Stacks, Tag 0C6U], where the second module i
 module). The degrees of invertible modules on a proper scheme of dimension at most one over `k`
 are the image of the degree homomorphism `Pic(X) → ℤ`, a subgroup of `ℤ`; it contains
 `(2m + 1) + m · (-2) = 1`. -/
-theorem exists_invertibleCurveDegree_eq_one_of_odd [IsProper f]
+theorem exists_invertibleCurveDegree_eq_one_of_odd [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hodd : Odd (invertibleCurveDegree k f hdim L)) (N : X.Modules)
@@ -186,7 +188,7 @@ theorem exists_invertibleCurveDegree_eq_one_of_odd [IsProper f]
 
 /-- **A proper scheme over `k` has genus `0` exactly when `H¹(X, 𝒪_X) = 0`.** The genus is the
 dimension of `H¹(X, 𝒪_X)`, which is finite-dimensional ([Stacks, Tag 02O6]). -/
-theorem genus_eq_zero_iff_isZero [IsProper f] :
+theorem genus_eq_zero_iff_isZero [AlgebraicGeometry.IsProper f] :
     genus f = 0 ↔ IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) := by
   refine ⟨isZero_cohomologyOverField_unit_one_of_genus_eq_zero k f, fun h => ?_⟩
   have := ModuleCat.subsingleton_of_isZero h
@@ -197,3 +199,4 @@ theorem genus_eq_zero_iff_isZero [IsProper f] :
 end AlgebraicGeometry.ProjectiveLineCriterion
 
 end
+end Stacks

@@ -49,9 +49,10 @@ submodule.
 * [Stacks Project, Tag 062K](https://stacks.math.columbia.edu/tag/062K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 namespace Koszul
 
@@ -113,3 +114,4 @@ end BaseChange
 end Koszul
 
 end
+end Stacks

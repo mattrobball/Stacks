@@ -111,8 +111,8 @@ instance (d e : ℕ) : Smooth (graphPieceBase k sX sY f d e) := by
 omit [IsSeparated sX] [IsSeparated sY] in
 /-- The piece `Y_e ∩ f⁻¹(X_d)` has relative dimension `e` over `k`. -/
 theorem relativeDimension_graphPieceBase (d e : ℕ) :
-    RelativeDimension (graphPieceBase k sX sY f d e) e :=
-  RelativeDimension.comp_isOpenImmersion _ _ (relativeDimension_partBase sY e)
+    AlgebraicGeometry.RelativeDimension (graphPieceBase k sX sY f d e) e :=
+  AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ (relativeDimension_partBase sY e)
 
 /-- The inclusion of `Y_e ∩ f⁻¹(X_d)` into `Y`. -/
 abbrev tensorGraphPieceι (d e : ℕ) : (graphPieceOpens k sX sY f d e).toScheme ⟶ Y :=

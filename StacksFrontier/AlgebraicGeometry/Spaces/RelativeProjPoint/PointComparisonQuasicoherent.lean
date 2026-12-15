@@ -39,17 +39,19 @@ All names below are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 084A](https://stacks.math.columbia.edu/tag/084A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (τ : T' ⟶ T)
 
 /-- **The comparison of restricted algebras in one degree is the mate of the identification of
@@ -80,7 +82,7 @@ theorem pointComparison_app_eq {X : AlgebraicSpaces B S hS}
               (pointHom_comp τ hf) A n) ≫
           (zariskiDirectImageNatTrans τ).app ((etalePointAlgebra A T' f').piece n)) := rfl
   refine h6.trans ?_
-  exact Adjunction.homEquiv_symm_map_comp_app_eq
+  exact CategoryTheory.Adjunction.homEquiv_symm_map_comp_app_eq
     (etaleModuleAdjunction (representedSpaceMap B S hS τ))
     (Stacks.RingedSpace.pullbackAdjunction (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ)))
     (zR := SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T))
@@ -99,9 +101,9 @@ to `p`, read through the identifications `N ≅ (N_Zar)^a`, `N' ≅ (N'_Zar)^a` 
 theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_eq_of_compat
     (hH : ZariskiReadingDirectImageCompat τ)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (N' : Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T'))
-    (hN' : N'.IsQuasicoherentOnSite)
+    (hN' : (SheafOfModules.IsQuasicoherentOnSite N'))
     (m : (smallEtaleRingedToposHom B S hS
       (representedSpaceMap B S hS τ)).toRingedToposModulesHom.pullbackModules.obj N ⟶ N')
     (p : (quasicoherentPullbackObj B S hS τ (zariskiReadingQcoh T N hN)).obj ⟶
@@ -119,7 +121,7 @@ theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_eq_of_compat
         ((representedQuasicoherentSchemeEquivalence B S hS T').functor.map
           (ObjectProperty.homMk p)).hom =
       m ≫ (zariskiReadingQuasicoherentIso T' N' hN').hom := by
-  have hA : ((modulePullback B S hS (representedSpaceMap B S hS τ)).obj N).IsQuasicoherentOnSite :=
+  have hA : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (representedSpaceMap B S hS τ)).obj N)) :=
     isQuasicoherentOnSite_modulePullback_representedSpaceMap B S hS τ
         (relativelyRepresentable_yoneda_map B S hS τ) N hN
   have hinj := (QuasiCoherentDescent.bijective_representedZariski_map B S hS
@@ -150,16 +152,16 @@ theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_eq_of_compat
             ((etaleModuleAdjunction (representedSpaceMap B S hS τ)).unit.app N) ≫
           (zariskiDirectImageNatTrans τ).app
             ((modulePullback B S hS (representedSpaceMap B S hS τ)).obj N)) =
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso (associatedBigEtaleSite B)
+      (SmallEtale.restrictModulePullbackObjIso (associatedBigEtaleSite B)
           τ.left ((representedSmallEtaleModuleEquivalence B S hS T).inverse.obj N)
           (isQuasicoherentOnSite_representedSmallEtaleInverse B S hS T N hN)).hom ≫
-        (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        (SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
           ((representedModulePullbackIso B S hS τ
             (relativelyRepresentable_yoneda_map B S hS τ)).inv.app N) ≫
         (zariskiReadingIso T').hom.app
           ((modulePullback B S hS (representedSpaceMap B S hS τ)).obj N) := hUZ
-  have e2 : (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+  have e2 : (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
         (associatedBigEtaleSite B) τ.left)).map ((zariskiReadingIso T).hom.app N) ≫
       ((Stacks.RingedSpace.pullbackAdjunction
           (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).homEquiv _ _).symm
@@ -174,26 +176,26 @@ theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_eq_of_compat
     refine e2a.trans ?_
     have e2' : (representedZariskiModulePullbackIso B S hS τ (relativelyRepresentable_yoneda_map
         B S hS τ) N hN).hom =
-        (_root_.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso (associatedBigEtaleSite B)
+        (SmallEtale.restrictModulePullbackObjIso (associatedBigEtaleSite B)
           τ.left ((representedSmallEtaleModuleEquivalence B S hS T).inverse.obj N)
           (isQuasicoherentOnSite_representedSmallEtaleInverse B S hS T N hN)).hom ≫
-        (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        (SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
           (((representedModulePullbackIso B S hS τ
             (relativelyRepresentable_yoneda_map B S hS τ)).app N).inv) :=
       representedZariskiModulePullbackIso_hom B S hS τ _ N hN
     rw [← Iso.app_inv, ← Category.assoc, e2']
   have e3 := ((zariskiReadingIso T').hom.naturality m).symm
-  have hU : (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+  have hU : (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
         (associatedBigEtaleSite B) τ.left)).map ((zariskiReadingIso T).app N).hom ≫ p =
       (representedZariskiModulePullbackIso B S hS τ (relativelyRepresentable_yoneda_map B S hS τ)
           N hN).hom ≫
         ((representedSmallEtaleModuleEquivalence B S hS T').inverse ⋙
-          _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map (m ≫ 𝟙 N') ≫
         ((zariskiReadingIso T').app N').hom := by
     subst hp
-    calc _ = ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    calc _ = ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
             (associatedBigEtaleSite B) τ.left)).map ((zariskiReadingIso T).hom.app N) ≫
           ((Stacks.RingedSpace.pullbackAdjunction
             (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).homEquiv _ _).symm
@@ -214,21 +216,21 @@ theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_eq_of_compat
           hS τ)
             N hN).hom ≫
           ((representedSmallEtaleModuleEquivalence B S hS T').inverse ⋙
-            _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+            SmallEtale.restrictModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map m ≫ (zariskiReadingIso
                   T').hom.app N' :=
         (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) e3)
       _ = _ := congrArg (fun k => (representedZariskiModulePullbackIso B S hS τ
           (relativelyRepresentable_yoneda_map B S hS τ) N hN).hom ≫
           ((representedSmallEtaleModuleEquivalence B S hS T').inverse ⋙
-            _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+            SmallEtale.restrictModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map k ≫
             (zariskiReadingIso T').hom.app N') (Category.comp_id m).symm
-  have key := Adjunction.comp_comp_eq_of_reading
+  have key := CategoryTheory.Adjunction.comp_comp_eq_of_reading
     ((representedSmallEtaleModuleEquivalence B S hS T').inverse ⋙
-      _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)
-    (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
         (associatedBigEtaleSite B) τ.left))
     _ _ _ m (𝟙 N') (zariskiReadingQuasicoherentIso T' N' hN').hom hinj
     (representedZariskiModulePullbackIso B S hS τ (relativelyRepresentable_yoneda_map B S hS τ)
@@ -256,7 +258,7 @@ Stacks 03LU followed by the transport along `φ ≫ f = f'`. -/
 theorem modulePullback_map_zariskiReadingIso_hom_comp_pointComparison_eq_homEquiv_symm_of_compat
     (hH : ZariskiReadingDirectImageCompat τ) {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
     (f : yoneda.obj T ⟶ X.obj) (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
     (modulePullback B S hS (representedSpaceMap B S hS τ)).map
         (zariskiReadingQuasicoherentIso T ((etalePointAlgebra A T f).piece n)
@@ -295,7 +297,7 @@ Stacks 03LU followed by the transport along `φ ≫ f = f'`. -/
 theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_pointComparison_of_compat
     (hH : ZariskiReadingDirectImageCompat τ) {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
     (f : yoneda.obj T ⟶ X.obj) (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
     (modulePullback B S hS (representedSpaceMap B S hS τ)).map
         (zariskiReadingQuasicoherentIso T ((etalePointAlgebra A T f).piece n)
@@ -333,3 +335,4 @@ theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_pointComparis
 end AlgebraicGeometry.Space
 
 end
+end Stacks

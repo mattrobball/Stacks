@@ -45,11 +45,11 @@ with the derived category of the Beilinson algebra. Here the full exceptional se
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry CategoryTheory.Pretriangulated
+open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory.Pretriangulated
 open Stacks.AlgebraicGeometry.ProjPolyChart
 
 universe w w' u
@@ -165,8 +165,8 @@ theorem exists_eq_smul_id_twistE (d : ℤ) (e : twistE k n d ⟶ twistE k n d) :
 
 /-- **A coherent module in degree zero lies in `D^b_Coh`**, at an arbitrary model of the derived
 category. -/
-theorem derivedCategoryBBounded_singleFunctor_obj (F : PMods k n) (hF : F.IsCoherent) :
-    DerivedCategoryB.derivedCategoryBBounded (fun M : PMods k n => M.IsCoherent)
+theorem derivedCategoryBBounded_singleFunctor_obj (F : PMods k n) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    DerivedCategoryB.derivedCategoryBBounded (fun M : PMods k n => (Root.SheafOfModules.IsCoherent M))
       ((DerivedCategory.singleFunctor (PMods k n) 0).obj F) := by
   have hCS := Stacks.AlgebraicGeometry.ProperSupportCoherent.isCoherent_isWeakSerre
     (projOver k n).left
@@ -200,8 +200,8 @@ theorem derivedCategoryBBounded_of_hasFiniteTotalHom_seqE
     (M : DerivedCategory (PMods k n))
     (hQM : DerivedCategoryB.derivedCategoryB (A := PMods k n)
       (SheafOfModules.isQuasicoherent (projOver k n).left.ringCatSheaf) M)
-    (hM : ∀ a, HasFiniteTotalHom k (seqE k n a) M) :
-    DerivedCategoryB.derivedCategoryBBounded (fun F : PMods k n => F.IsCoherent) M := by
+    (hM : ∀ a, CategoryTheory.Pretriangulated.HasFiniteTotalHom k (seqE k n a) M) :
+    DerivedCategoryB.derivedCategoryBBounded (fun F : PMods k n => (Root.SheafOfModules.IsCoherent F)) M := by
   have hQS :=
     Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre (projOver k n).left
   have hCS :=
@@ -211,14 +211,14 @@ theorem derivedCategoryBBounded_of_hasFiniteTotalHom_seqE
   let := DerivedCategoryB.derivedCategoryB_isClosedUnderIsomorphisms (A := PMods k n)
     (SheafOfModules.isQuasicoherent (projOver k n).left.ringCatSheaf) hQS
   let := DerivedCategoryB.derivedCategoryBBounded_isTriangulated
-    (fun F : PMods k n => F.IsCoherent) hCS
+    (fun F : PMods k n => (Root.SheafOfModules.IsCoherent F)) hCS
   let := DerivedCategoryB.derivedCategoryBBounded_isClosedUnderIsomorphisms
-    (fun F : PMods k n => F.IsCoherent) hCS
+    (fun F : PMods k n => (Root.SheafOfModules.IsCoherent F)) hCS
   have hsub : ∀ (d e j : ℤ), -(n : ℤ) ≤ e - d → (j ≠ 0 ∨ e - d < 0) →
       Subsingleton (twistE k n d ⟶ (twistE k n e)⟦j⟧) := fun d e j h1 h2 =>
     @Stacks.AlgebraicGeometry.TwistExt.subsingleton_hom_twist_shift_of_le k _ n
       hD d e j h1 h2
-  refine prop_of_hasFiniteTotalHom_of_exceptional k (seqE k n)
+  refine CategoryTheory.Pretriangulated.prop_of_hasFiniteTotalHom_of_exceptional k (seqE k n)
     (fun a e => exists_eq_smul_id_twistE k n _ e)
     (fun a j hj => hsub _ _ j (by omega) (Or.inl hj))
     (fun a b hab j => have := Fin.lt_def.1 hab; hsub _ _ j (by omega) (Or.inr (by omega)))
@@ -344,8 +344,8 @@ theorem derivedCategoryBBounded_of_hasFiniteTotalHom [hD : HasDerivedCategory.{w
     (M : DerivedCategory (PMods k n))
     (hQM : DerivedCategoryB.derivedCategoryB (A := PMods k n)
       (SheafOfModules.isQuasicoherent (projOver k n).left.ringCatSheaf) M)
-    (hM : ∀ a, HasFiniteTotalHom k (seqE k n a) M) :
-    DerivedCategoryB.derivedCategoryBBounded (fun F : PMods k n => F.IsCoherent) M :=
+    (hM : ∀ a, CategoryTheory.Pretriangulated.HasFiniteTotalHom k (seqE k n a) M) :
+    DerivedCategoryB.derivedCategoryBBounded (fun F : PMods k n => (Root.SheafOfModules.IsCoherent F)) M :=
   derivedCategoryBBounded_of_hasFiniteTotalHom_seqE k n
     (fun M' hQ' h' => isZero_of_subsingleton_hom_seqE k n M' hQ' h') M hQM hM
 

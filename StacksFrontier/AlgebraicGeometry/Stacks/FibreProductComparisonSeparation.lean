@@ -52,21 +52,23 @@ corresponding property of `Δ_{𝒵/𝒯}`.
 * [Stacks Project, Tag 04Z1](https://stacks.math.columbia.edu/tag/04Z1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 𝒯 : AlgebraicStacks.{u, w} B S hS}
 
 /-- The condition of Stacks 04XB for a property `P` of morphisms of algebraic spaces, on a
 1-morphism of categories fibred in groupoids over the big fppf site of `S`. -/
 private abbrev RelativeCondition (P : MorphismProperty (AlgebraicSpaces B S hS))
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -74,9 +76,9 @@ private abbrev RelativeCondition (P : MorphismProperty (AlgebraicSpaces B S hS))
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))
 
@@ -154,3 +156,4 @@ theorem isQuasiSeparated_comparison (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

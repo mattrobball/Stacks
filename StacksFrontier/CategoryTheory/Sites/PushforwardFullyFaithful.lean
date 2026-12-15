@@ -41,6 +41,7 @@ geometric morphism whose inverse image was produced by some other construction.
 * [Stacks Project, Tag 07RB](https://stacks.math.columbia.edu/tag/07RB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor
@@ -108,3 +109,4 @@ public theorem isIso_counit_of_fullyFaithful_leftAdjoint
 end CategoryTheory.Functor
 
 end
+end Stacks

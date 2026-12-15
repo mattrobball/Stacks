@@ -26,6 +26,7 @@ unipotent one and another diagonal one. Each factor is computed by
 
 @[expose] public section
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 universe u v w x
@@ -167,3 +168,4 @@ public theorem det_of_exact {i : A →ₗ[R] E} {q : E →ₗ[R] B} (hi : Functi
   rw [← det_linearEquiv_conj e.symm ε, hconj, det_blockTriangular]
 
 end ProjectiveDeterminant
+end Stacks

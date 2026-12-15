@@ -82,9 +82,10 @@ same reason: no choice of model or of resolution leaks out of this module.
 * [Stacks Project, Tag 09X8](https://stacks.math.columbia.edu/tag/09X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -251,3 +252,4 @@ end Augmented
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

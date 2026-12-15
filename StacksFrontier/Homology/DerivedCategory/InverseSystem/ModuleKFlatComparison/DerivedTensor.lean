@@ -36,6 +36,7 @@ comparison with the left derived functor of the total tensor product, the evalua
 comparisons at K-flat components, and Stacks 091H.
 -/
 
+namespace Stacks
 open Stacks.HomologyColimit
 
 /-! ### Construction of the derived tensor product -/
@@ -44,7 +45,7 @@ section Construction
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory Opposite
+open _root_.CategoryTheory Limits MonoidalCategory Opposite
 open scoped ZeroObject
 
 universe u t w u₁ u₂ v₁ v₂
@@ -257,13 +258,13 @@ private noncomputable def tensorOnDerivedSystemsIso
     (DerivedCategory.quotientCompQhIso (Modules.{u, t} A)).app ((TleftCochain M).obj N)
 
 private abbrev kFlatLocalizer (A : ℕᵒᵖ ⥤ CommRingCat.{u}) :=
-  LeftDerivedByResolutions.inclusionLocalizerMorphism
+  CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
     (HomotopyCategory.quasiIso (Modules.{u, t} A) (.up ℤ)) (kFlatHomotopySystems.{u, t} A)
 
 private local instance kFlatLocalizer_leftDerivability (A : ℕᵒᵖ ⥤ CommRingCat.{u}) :
     (kFlatLocalizer A).IsLeftDerivabilityStructure := by
   have := kFlatHomotopySystems_hasLeftResolutions A
-  exact LeftDerivedByResolutions.isLeftDerivabilityStructure_inclusionLocalizerMorphism _ _
+  exact CategoryTheory.LeftDerivedByResolutions.isLeftDerivabilityStructure_inclusionLocalizerMorphism _ _
 
 private noncomputable abbrev homotopyTensorToDerived (A : ℕᵒᵖ ⥤ CommRingCat.{u})
     [HasDerivedCategory.{w} (Modules.{u, t} A)] :=
@@ -393,10 +394,10 @@ private lemma isIso_evaluationDerived_map
     (A : ℕᵒᵖ ⥤ CommRingCat.{u}) [HasDerivedCategory.{w} (Modules.{u, t} A)] (n : ℕ)
     {K M : CochainComplex (Modules.{u, t} A) ℤ} (f : K ⟶ M)
     (hf : QuasiIso ((evaluationComplex A n).map f)) :
-    IsIso ((PresheafOfModules.evaluation (A ⋙ forget₂ CommRingCat RingCat) (op
+    IsIso ((PresheafOfModules.evaluation (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op
       n)).mapDerivedCategory.map
       (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map f))) := by
-  let E := PresheafOfModules.evaluation (A ⋙ forget₂ CommRingCat RingCat) (op n)
+  let E := PresheafOfModules.evaluation (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n)
   let e := CategoryTheory.Functor.isoWhiskerRight
     (DerivedCategory.quotientCompQhIso (Modules.{u, t} A)) E.mapDerivedCategory ≪≫
       E.mapDerivedCategoryFactors
@@ -410,13 +411,13 @@ private theorem isIso_evaluation_tensorHomotopyCounit
     (M N : CochainComplex (Modules.{u, t} A) ℤ) (n : ℕ)
     (hM : CochainComplex.KFlat ((evaluationComplex A n).obj M)) :
     IsIso ((PresheafOfModules.evaluation
-      (A ⋙ forget₂ CommRingCat RingCat) (op n)).mapDerivedCategory.map
+      (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n)).mapDerivedCategory.map
         (((tensorHomotopyCounit A).app
           ((HomotopyCategory.quotient _ _).obj M)).app
             ((HomotopyCategory.quotient _ _).obj N))) := by
   obtain ⟨K, f, hf, _, hK⟩ := exists_surjective_kFlat_system_resolution A M
   let E := (PresheafOfModules.evaluation
-    (A ⋙ forget₂ CommRingCat RingCat) (op n)).mapDerivedCategory
+    (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n)).mapDerivedCategory
   let q := HomotopyCategory.quotient (Modules.{u, t} A) (.up ℤ)
   have h := congrArg (fun t => E.map (t.app (q.obj N)))
     ((tensorHomotopyCounit A).naturality (q.map f))
@@ -479,7 +480,7 @@ private lemma isIso_evaluation_tensorComplexCounit (A : ℕᵒᵖ ⥤ CommRingCa
     (M N : CochainComplex (Modules.{u, t} A) ℤ) (n : ℕ)
     (hM : CochainComplex.KFlat ((evaluationComplex A n).obj M)) :
     IsIso ((PresheafOfModules.evaluation
-      (A ⋙ forget₂ CommRingCat RingCat) (op n)).mapDerivedCategory.map
+      (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n)).mapDerivedCategory.map
         (((tensorComplexCounit A).app M).app N)) := by
   have := isIso_evaluation_tensorHomotopyCounit A M N n hM
   -- Unfold at the level of `Modules A` only, so that the target derived category of the
@@ -510,7 +511,7 @@ set_option maxHeartbeats 800000 in
 /-- Evaluation of total tensor is a natural isomorphism of bifunctors. -/
 private def totalTensorEvaluationNatIso (A : ℕᵒᵖ ⥤ CommRingCat.{u}) (n : ℕ) :
     evaluationComplex.{u, t} A n ⋙
-      (curriedTensor (ModuleCat.{max u t} (A.obj (op n)))).map₂CochainComplex ⋙
+      (curriedTensor (ModuleCat.{max u t} (A.obj (Opposite.op n)))).map₂CochainComplex ⋙
         (Functor.whiskeringLeft _ _ _).obj (evaluationComplex A n) ≅
     totalTensorSystem A ⋙ (Functor.whiskeringRight _ _ _).obj (evaluationComplex A n) :=
   NatIso.ofComponents (fun M => NatIso.ofComponents
@@ -538,19 +539,19 @@ private def evaluationTensorCounit (A : ℕᵒᵖ ⥤ CommRingCat.{u})
       (Functor.whiskeringLeft _ _ _).obj DerivedCategory.Q) ⋙
         (Functor.whiskeringRight _ _ _).obj
           (PresheafOfModules.evaluation
-            (A ⋙ forget₂ CommRingCat RingCat) (op n)).mapDerivedCategory ⟶
+            (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n)).mapDerivedCategory ⟶
     (evaluationComplex A n ⋙
-      (curriedTensor (ModuleCat.{max u t} (A.obj (op n)))).map₂CochainComplex ⋙
+      (curriedTensor (ModuleCat.{max u t} (A.obj (Opposite.op n)))).map₂CochainComplex ⋙
         (Functor.whiskeringLeft _ _ _).obj (evaluationComplex A n)) ⋙
           (Functor.whiskeringRight _ _ _).obj DerivedCategory.Q :=
   Functor.whiskerRight (tensorComplexCounit A)
     ((Functor.whiskeringRight _ _ _).obj
       (PresheafOfModules.evaluation
-        (A ⋙ forget₂ CommRingCat RingCat) (op n)).mapDerivedCategory) ≫
+        (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n)).mapDerivedCategory) ≫
   Functor.whiskerLeft (totalTensorSystem A)
     ((Functor.whiskeringRight _ _ _).map
       (PresheafOfModules.evaluation
-        (A ⋙ forget₂ CommRingCat RingCat) (op n)).mapDerivedCategoryFactors.hom) ≫
+        (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n)).mapDerivedCategoryFactors.hom) ≫
   (Functor.isoWhiskerRight (totalTensorEvaluationNatIso A n).symm
     ((Functor.whiskeringRight _ _ _).obj DerivedCategory.Q)).hom
 
@@ -567,7 +568,7 @@ private lemma evaluationTensorCounit_isIso (A : ℕᵒᵖ ⥤ CommRingCat.{u})
 
 /-- The canonical symmetric and exact derived tensor product of inverse systems. -/
 private noncomputable def derivedTensorProductConstruction
-    (A : Functor ℕᵒᵖ CommRingCat.{u})
+    (A : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u})
     [HasDerivedCategory.{w}
       (PresheafOfModules.{max u t} (A ⋙ forget₂ CommRingCat RingCat))] :
     DerivedTensorProduct.{u, t, w} A := by
@@ -598,7 +599,7 @@ private noncomputable def derivedTensorProductConstruction
     exact (NatTrans.congr_app ((evaluationTensorCounit A n).naturality f) N).symm
   · intro M N n p q k h
     have hi := HomologicalComplex₂.TotalMap.ι_totalMapf
-      (PresheafOfModules.evaluation.{max u t} (A ⋙ forget₂ CommRingCat RingCat) (op n))
+      (PresheafOfModules.evaluation.{max u t} (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n))
       ((((curriedTensor (Modules.{u, t} A)).mapBifunctorHomologicalComplex
         (.up ℤ) (.up ℤ)).obj M).obj N) (c₁₂ := ComplexShape.up ℤ) k p q h
     change _ ≫ (evaluationTensorIso A n M N).hom.f k = _ at hi
@@ -644,7 +645,7 @@ section Main
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory Opposite
 
 universe u v w
 
@@ -663,7 +664,7 @@ representative computes the whole system by pointwise total tensor, compatibly w
 at every index. The bifunctor is exact in each variable. -/
 @[stacks 091H, no_expose]
 public noncomputable def derivedTensorProduct
-    (A : Functor ℕᵒᵖ CommRingCat.{u})
+    (A : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u})
     [HasDerivedCategory.{w}
       (PresheafOfModules.{max u v} (A ⋙ forget₂ CommRingCat RingCat))] :
     DerivedTensorProduct A :=
@@ -674,3 +675,4 @@ end ModuleSystemKFlatComparison
 end
 
 end Main
+end Stacks

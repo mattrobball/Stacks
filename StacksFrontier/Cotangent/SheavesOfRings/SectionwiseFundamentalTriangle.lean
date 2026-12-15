@@ -45,14 +45,16 @@ consequences for the complexes of presheaves of modules of
 * [Stacks Project, Tag 08SE](https://stacks.math.columbia.edu/tag/08SE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open scoped ChangeOfRings TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open scoped ChangeOfRings _root_.TensorProduct
 
 universe u v w
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {B C : CommAlgCat.{u} A}
 
@@ -103,6 +105,7 @@ theorem quasiIso_differentialSequenceThirdComparison (f : B ⟶ C)
 end CommAlgCat
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B D : Sheaf J CommRingCat.{max u v w}} (g : A ⟶ B) (h : B ⟶ D)
@@ -437,7 +440,7 @@ theorem exists_distTriang_towerCotangent_of_injective
       ∃ δ : Z ⟶ X⟦(1 : ℤ)⟧, Triangle.mk α β δ ∈
         distTriang (DerivedCategory (targetModules.{u, v, w} J D)) := by
     intro X Y Z T hT d₁ d₂ d₃ α β hα hβ
-    exact ⟨d₃.inv ≫ T.mor₃ ≫ d₁.hom⟦(1 : ℤ)⟧', isomorphic_distinguished _ hT _
+    exact ⟨d₃.inv ≫ T.mor₃ ≫ d₁.hom⟦(1 : ℤ)⟧', Pretriangulated.isomorphic_distinguished _ hT _
       (Triangle.isoMk _ _ d₁.symm d₂.symm d₃.symm (by simp [hα]) (by simp [hβ]) (by simp))⟩
   refine key _ (DerivedCategory.triangleOfSES_distinguished
       (sectionwiseFundamentalShortComplex_map_sheafify_shortExact J g h hinj))
@@ -491,3 +494,4 @@ theorem exists_distTriang_towerCotangent_of_injective
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -44,6 +44,7 @@ localization, so `x` is not in the support of `Hⁱ(K)`.
 * [Stacks Project, Tag 068U](https://stacks.math.columbia.edu/tag/068U)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -54,8 +55,8 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 open CochainComplex.DerivedExtensionScalars
 
 universe u
@@ -110,6 +111,7 @@ end Algebra
 /-! ### The cohomology of `K` along `X₀` -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
@@ -153,12 +155,12 @@ theorem supportOfSheaf_homology_quasicoherentLimit_inter_range_subset (i : ℤ) 
     exists_affine_etale_chart_at_point B S hS X.obj X.property (pointsMap B S hS _ j₀.hom x₀)
   let U : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk b, hb⟩
   have hU : IsAffineChart B S hS X.obj U := hWaff
-  have : IsAffine (chartScheme U) := hWaff
+  have : AlgebraicGeometry.IsAffine (chartScheme U) := hWaff
   let T := (SmallEtale.toOver B S hS X.obj).obj U
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hWaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hWaff
   let u := representedChartToSpace X U
   let F := (spaceDerivedHomology B S hS X i).obj K
-  have hF : F.IsQuasicoherentOnSite := D.quasicoherentLimit.property i
+  have hF : (SheafOfModules.IsQuasicoherentOnSite F) := D.quasicoherentLimit.property i
   let z := pointsEquivScheme B S hS W w
   have hzx :
       pointsMap B S hS (yoneda.obj W) U.obj.hom ((pointsEquivScheme B S hS W).symm z) =
@@ -174,14 +176,14 @@ theorem supportOfSheaf_homology_quasicoherentLimit_inter_range_subset (i : ℤ) 
   -- the closed fibre `V = U ×_{Spec A} Spec A₀` of the chart, and its map `u₀ : V ⟶ X₀`
   let π₀ := baseObjectProjection D.system B hS D.containsBaseAt 0
   let tA : T ⟶ limitBaseObject D.system B hS := Over.homMk T.hom (Category.comp_id _)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (limitBaseObject D.system B hS)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (limitBaseObject D.system B hS)) :=
     D.isAffine_limitBaseObject
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (baseObjectAt D.system B hS D.containsBaseAt 0)) :=
-    inferInstanceAs (IsAffine (Spec _))
-  let V := pullback tA π₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
-    IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) tA π₀).hom
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  let V := Limits.pullback tA π₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
+    AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) tA π₀).hom
   have hterm : ∀ {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (p q : P ⟶ yoneda.obj (limitBaseObject D.system B hS)), p = q := by
     intro P p q
@@ -277,7 +279,7 @@ theorem supportOfSheaf_homology_quasicoherentLimit_inter_range_subset (i : ℤ) 
     exact ((pointsEquivScheme B S hS W).symm_apply_apply w).symm
   have hcomap : q.asIdeal.comap (representedAffineCommRingCatHom B S hS g).hom =
       ((chartScheme U).isoSpec.hom z).asIdeal := by
-    rw [← hgz, ← Scheme.Hom.comp_apply, ← Scheme.isoSpec_hom_naturality, Scheme.Hom.comp_apply]
+    rw [← hgz, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.isoSpec_hom_naturality, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rfl
   rw [hcomap] at hs
   -- the conclusion, on the sections of `Hⁱ(K)` over `U`
@@ -299,3 +301,4 @@ end SupportedDerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,8 +57,8 @@ description of the singular ideal, of which that implication is one half.
 
 namespace Stacks.Smoothing
 
-open MvPolynomial
-open scoped TensorProduct
+open _root_.MvPolynomial
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -210,7 +210,7 @@ private theorem equivFun_comp_cotangentComplex_comp_linearCombination (P : Prese
     rw [Module.Basis.baseChange_repr_tmul, relation_coordinates, ← algebraMap_smul (A := T)
       (R := A) (P.lift (MvPolynomial.pderiv i (P.f (Fin.castLE hcm j)))) (1 : T)]
     simp
-  refine (Pi.basisFun T (Fin c)).ext fun j => funext fun i => ?_
+  refine (Pi.basisFun T (Fin c)).ext fun j => _root_.funext fun i => ?_
   change (Q.toGenerators.cotangentSpaceBasis.baseChange T).equivFun
     (E.cotangentComplex.baseChange T (Fintype.linearCombination T (fun j : Fin c =>
       (1 : T) ⊗ₜ[A] Algebra.Extension.Cotangent.mk (P := E)

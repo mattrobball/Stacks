@@ -92,19 +92,21 @@ continuous functor is restriction of presheaves.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance]
   Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_essentiallySmallSite
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
 
-variable (B : BigFppfSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigFppfSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-! ### The two presentations of the small étale site have the same cohomology -/
 
@@ -113,13 +115,13 @@ restated for the big étale site carried by a big fppf site so that instance sea
 hypothesis in the form `B.Contains X`. -/
 public instance isContinuous_toEtaleSiteOfBigFppf :
     (SmallEtale.toEtaleSite B.toBigEtaleSite X hX).IsContinuous
-      (SmallEtale.topology B.toBigEtaleSite X hX) (Scheme.smallEtaleTopology X) :=
+      (SmallEtale.topology B.toBigEtaleSite X hX) (AlgebraicGeometry.Scheme.smallEtaleTopology X) :=
   SmallEtale.isContinuous_toEtaleSite B.toBigEtaleSite X hX
 
 /-- The same embedding is cocontinuous, restated in the same spelling. -/
 public instance isCocontinuous_toEtaleSiteOfBigFppf :
     (SmallEtale.toEtaleSite B.toBigEtaleSite X hX).IsCocontinuous
-      (SmallEtale.topology B.toBigEtaleSite X hX) (Scheme.smallEtaleTopology X) :=
+      (SmallEtale.topology B.toBigEtaleSite X hX) (AlgebraicGeometry.Scheme.smallEtaleTopology X) :=
   SmallEtale.isCocontinuous_toEtaleSite B.toBigEtaleSite X hX
 
 /-- The `Ext`-groups of abelian sheaves on the size-bounded small étale site of `X`, with
@@ -145,7 +147,7 @@ Mathlib's is an equivalence: the embedding exhibits a dense subsite, by
 `AlgebraicGeometry.SmallEtale.sheafEquiv`. -/
 public instance isEquivalence_sheafPushforward_toEtaleSite :
     ((SmallEtale.toEtaleSite B.toBigEtaleSite X hX).sheafPushforwardContinuous AddCommGrpCat.{u}
-      (SmallEtale.topology B.toBigEtaleSite X hX) (Scheme.smallEtaleTopology X)).IsEquivalence :=
+      (SmallEtale.topology B.toBigEtaleSite X hX) (AlgebraicGeometry.Scheme.smallEtaleTopology X)).IsEquivalence :=
   (SmallEtale.sheafEquiv B.toBigEtaleSite X hX AddCommGrpCat.{u}).isEquivalence_inverse
 
 attribute [local instance 2000] CategoryTheory.IsGrothendieckAbelian.hasExt in
@@ -166,14 +168,14 @@ universe is the universe `u + 1` of the objects of the two sites, and
 `Stacks.Cohomology.SimplicialComponent.extChgUnivAddEquiv` reads the comparison at the universe
 `u` of the morphisms, which is where the cohomology of sheaves of modules is taken. -/
 public def boundedSmallEtaleCohomologyAddEquiv
-    (F : Sheaf (Scheme.smallEtaleTopology X) AddCommGrpCat.{u}) (p : ℕ) :
+    (F : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{u}) (p : ℕ) :
     Sheaf.H.{u} F p ≃+
       Sheaf.H.{u} (((SmallEtale.toEtaleSite B.toBigEtaleSite X hX).sheafPushforwardContinuous
         AddCommGrpCat.{u} (SmallEtale.topology B.toBigEtaleSite X hX)
-        (Scheme.smallEtaleTopology X)).obj F) p :=
+        (AlgebraicGeometry.Scheme.smallEtaleTopology X)).obj F) p :=
   (Stacks.Cohomology.SimplicialComponent.extChgUnivAddEquiv.{u, u + 1}).trans
     ((((Stacks.Cohomology.DenseSubsiteGlobal.sheafCohomologyIsoOfIsEquivalence.{u, u, u + 1}
-            (SmallEtale.topology B.toBigEtaleSite X hX) (Scheme.smallEtaleTopology X)
+            (SmallEtale.topology B.toBigEtaleSite X hX) (AlgebraicGeometry.Scheme.smallEtaleTopology X)
             (SmallEtale.toEtaleSite B.toBigEtaleSite X hX) p).app
           F).symm.addCommGroupIsoToAddEquiv).trans
       Stacks.Cohomology.SimplicialComponent.extChgUnivAddEquiv.{u + 1, u})
@@ -187,8 +189,8 @@ the embedding of the bounded site in Mathlib's followed by that functor *is* the
 functor of the bounded site. -/
 public theorem boundedSmallEtaleAssociatedSheaf_eq (F : X.Modules) [F.IsQuasicoherent] :
     ((SmallEtale.toEtaleSite B.toBigEtaleSite X hX).sheafPushforwardContinuous AddCommGrpCat.{u}
-        (SmallEtale.topology B.toBigEtaleSite X hX) (Scheme.smallEtaleTopology X)).obj
-        (_root_.AlgebraicGeometry.smallEtaleAssociatedSheaf X F) =
+        (SmallEtale.topology B.toBigEtaleSite X hX) (AlgebraicGeometry.Scheme.smallEtaleTopology X)).obj
+        (AlgebraicGeometry.smallEtaleAssociatedSheaf X F) =
       (SheafOfModules.toSheaf (SmallEtale.structureSheaf B.toBigEtaleSite X hX)).obj
         (smallEtaleAssociatedSheaf B X hX F) :=
   rfl
@@ -196,8 +198,9 @@ public theorem boundedSmallEtaleAssociatedSheaf_eq (F : X.Modules) [F.IsQuasicoh
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (G : SheafOfModules.{u} (structureSheaf B S hS))
 
 /-- **`(𝒢|_{X_Zar})^a` is `𝒢|_{X_étale}`**, for `X` the scheme of an object `T` of the big fppf
@@ -209,7 +212,7 @@ associated-module adjunction of the small étale site of `X` is invertible at `�
 `AlgebraicGeometry.SmallEtale.isIso_counit`; and the restriction of `𝒢|_{X_étale}` to `X_Zar` is
 `𝒢|_{X_Zar}` by `AlgebraicGeometry.BigFppfOver.smallEtaleToBasePushforwardCompIso`. -/
 public def objSmallEtaleRestrictAssociatedSheafIso (T : BigFppfOver B S hS)
-    (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite)
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G)))
     (h2 : IsIso (etaleClause2Map B S hS T G)) :
     (SmallEtale.associatedModule B.toBigEtaleSite (objScheme B S hS T)
           (contains_objScheme B S hS T)).obj (objZariskiRestrict B S hS T G) ≅
@@ -238,12 +241,12 @@ attribute [local instance] Stacks.Topology.hasExt_sheafOpens
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
 
 variable (U : BigFppfOver B S hS)
-  (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite)
-  (hcl2 : ∀ Z : BigFppfOver B S hS, Flat ((Over.post B.inclusion).obj Z).hom →
-    LocallyOfFinitePresentation ((Over.post B.inclusion).obj Z).hom →
+  (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G)))
+  (hcl2 : ∀ Z : BigFppfOver B S hS, AlgebraicGeometry.Flat ((Over.post B.inclusion).obj Z).hom →
+    AlgebraicGeometry.LocallyOfFinitePresentation ((Over.post B.inclusion).obj Z).hom →
     IsIso (etaleClause2Map B S hS Z G))
-  (hU₁ : Flat ((Over.post B.inclusion).obj U).hom)
-  (hU₂ : LocallyOfFinitePresentation ((Over.post B.inclusion).obj U).hom)
+  (hU₁ : AlgebraicGeometry.Flat ((Over.post B.inclusion).obj U).hom)
+  (hU₂ : AlgebraicGeometry.LocallyOfFinitePresentation ((Over.post B.inclusion).obj U).hom)
 
 attribute [local instance 2000] CategoryTheory.IsGrothendieckAbelian.hasExt in
 /-- **The conclusion of [Stacks, Tag 0756] at `τ = étale`.**  Let `B` be a big fppf site, `S` a
@@ -281,8 +284,8 @@ public def flatSmallEtaleSiteCohomologyAddEquiv (p : ℕ) :
         (objScheme B S hS U) (contains_objScheme B S hS U))).obj
           (objSmallEtaleRestrict B S hS U G)) p :=
   let hqc := isQuasicoherent_restrictModule_of_isQuasicoherentOnSite B S hS G h
-  let hcl2Z : ∀ Z : BigFppfOver B S hS, Flat ((Over.post B.inclusion).obj Z).hom →
-      LocallyOfFinitePresentation ((Over.post B.inclusion).obj Z).hom →
+  let hcl2Z : ∀ Z : BigFppfOver B S hS, AlgebraicGeometry.Flat ((Over.post B.inclusion).obj Z).hom →
+      AlgebraicGeometry.LocallyOfFinitePresentation ((Over.post B.inclusion).obj Z).hom →
       IsIso (zariskiClause2Map B S hS Z G) :=
     fun Z hZ₁ hZ₂ => isIso_zariskiClause2Map_of_isIso_etaleClause2Map B S hS Z G h
       (hcl2 Z hZ₁ hZ₂)
@@ -294,7 +297,7 @@ public def flatSmallEtaleSiteCohomologyAddEquiv (p : ℕ) :
           (objZariskiRestrict B S hS U G) p).trans
       ((boundedSmallEtaleCohomologyAddEquiv B (objScheme B S hS U)
             (contains_objScheme B S hS U)
-            (_root_.AlgebraicGeometry.smallEtaleAssociatedSheaf (objScheme B S hS U)
+            (AlgebraicGeometry.smallEtaleAssociatedSheaf (objScheme B S hS U)
               (objZariskiRestrict B S hS U G)) p).trans
         ((Sheaf.functorH.{u} (SmallEtale.topology B.toBigEtaleSite (objScheme B S hS U)
               (contains_objScheme B S hS U)) p).mapIso
@@ -313,3 +316,4 @@ end Conclusion
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

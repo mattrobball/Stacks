@@ -31,13 +31,15 @@ the determinant functor.
 
 noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 open scoped TensorProduct
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -916,3 +918,4 @@ theorem periodicDeterminant_eq_det_connecting_mul
   field_simp
 
 end AlgebraicGeometry
+end Stacks

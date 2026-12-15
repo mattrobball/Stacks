@@ -30,24 +30,26 @@ maximality.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 02NT.** Every point of the source of an integral morphism is
 closed in the fibre over its image. -/
 @[stacks 02NT]
-lemma isClosed_singleton_asFiber_of_isIntegral (f : X ⟶ S) [IsIntegralHom f] (x : X) :
+lemma isClosed_singleton_asFiber_of_isIntegral (f : X ⟶ S) [AlgebraicGeometry.IsIntegralHom f] (x : X) :
     IsClosed ({f.asFiber x} : Set (f.fiber (f x))) := by
   let F := f.fiber (f x)
   let g := f.fiberToSpecResidueField (f x)
-  have : IsIntegralHom g := by
-    dsimp [g, Scheme.Hom.fiberToSpecResidueField]
-    exact IsIntegralHom.instIsStableUnderBaseChangeScheme.of_isPullback
+  have : AlgebraicGeometry.IsIntegralHom g := by
+    dsimp [g, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField]
+    exact AlgebraicGeometry.IsIntegralHom.instIsStableUnderBaseChangeScheme.of_isPullback
       (IsPullback.of_hasPullback _ _) inferInstance
   let p : PrimeSpectrum Γ(F, ⊤) := F.isoSpec.hom (f.asFiber x)
   rw [← show F.isoSpec.hom ⁻¹' {p} = {f.asFiber x} by
@@ -56,11 +58,12 @@ lemma isClosed_singleton_asFiber_of_isIntegral (f : X ⟶ S) [IsIntegralHom f] (
     exact F.isoSpec.hom.homeomorph.injective.eq_iff]
   refine ((PrimeSpectrum.isClosed_singleton_iff_isMaximal p).2 ?_).preimage
     F.isoSpec.hom.continuous
-  let := ((Scheme.ΓSpecIso (S.residueField (f x))).commRingCatIsoToRingEquiv.toMulEquiv.isField
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField (f x))).commRingCatIsoToRingEquiv.toMulEquiv.isField
     (Field.toIsField (S.residueField (f x)))).toField
   apply @Ideal.isMaximal_of_isIntegral_of_isMaximal_comap _ _ _ _
-    g.appTop.hom (isIntegral_appTop_of_universallyClosed g) p.asIdeal p.isPrime
+    g.appTop.hom (AlgebraicGeometry.isIntegral_appTop_of_universallyClosed g) p.asIdeal p.isPrime
   rw [(Ideal.eq_bot_or_top _).resolve_right (p.isPrime.comap g.appTop.hom).ne_top]
   exact Ideal.bot_isMaximal
 
 end AlgebraicGeometry
+end Stacks

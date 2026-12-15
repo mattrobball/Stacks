@@ -202,72 +202,72 @@ section Exact
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- The equivalence between `AsSmall.{m} ℕ`, a shape in the module universe, and `ℕ`. -/
-noncomputable def asSmallNatEquiv : (AsSmall.{m} ℕ) ≌ ℕ := AsSmall.equiv.symm
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedModule.asSmallNatEquiv : (AsSmall.{m} ℕ) ≌ ℕ := AsSmall.equiv.symm
 
 /-- **Colimits over `ℕ` of sheaves of modules are exact.** -/
-theorem hasExactColimitsOfShape_nat (R : Sheaf J RingCat.{t})
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.hasExactColimitsOfShape_nat (R : Sheaf J RingCat.{t})
     [HasSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}] :
     HasExactColimitsOfShape ℕ (SheafOfModules.{m} R) :=
-  HasExactColimitsOfShape.of_domain_equivalence _ asSmallNatEquiv.{m}
+  HasExactColimitsOfShape.of_domain_equivalence _ Stacks.SheafOfModules.DifferentialGradedModule.asSmallNatEquiv.{m}
 
 end Exact
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{t, m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-! ### Colimits over `ℕ` -/
 
 /-- **Right differential graded modules have colimits over `ℕ`.** -/
-theorem hasColimitsOfShape_nat :
-    HasColimitsOfShape ℕ (DifferentialGradedModule.{t, m, m} A) :=
-  have : HasColimitsOfSize.{m, m} (DifferentialGradedModule.{t, m, m} A) := hasColimitsOfSize
-  hasColimitsOfShape_of_equivalence asSmallNatEquiv.{m}
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.hasColimitsOfShape_nat :
+    HasColimitsOfShape ℕ (Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A) :=
+  have : HasColimitsOfSize.{m, m} (Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A) := Stacks.SheafOfModules.DifferentialGradedModule.hasColimitsOfSize
+  hasColimitsOfShape_of_equivalence Stacks.SheafOfModules.DifferentialGradedModule.asSmallNatEquiv.{m}
 
 /-- **Forgetting the module structure of a right differential graded module, keeping its complex,
 carries a colimit cocone over `ℕ` to a colimit cocone.** -/
-noncomputable def isColimit_toCochainComplex_mapCocone
-    {G : ℕ ⥤ DifferentialGradedModule.{t, m, m} A} {c : Cocone G} (hc : IsColimit c) :
-    IsColimit ((toCochainComplex A).mapCocone c) := by
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedModule.isColimit_toCochainComplex_mapCocone
+    {G : ℕ ⥤ Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A} {c : Cocone G} (hc : IsColimit c) :
+    IsColimit ((Stacks.SheafOfModules.toCochainComplex A).mapCocone c) := by
   refine HomologicalComplex.isColimitOfEval _ _ fun n ↦ ?_
   have h2 : PreservesColimitsOfShape ℕ
-      (GradedModule.pieceFunctor A.toGradedAlgebra n :
-        GradedModule.{t, m, m} A.toGradedAlgebra ⥤ SheafOfModules.{m} (toRingCat J Osharp)) :=
+      (Stacks.SheafOfModules.GradedModule.pieceFunctor A.toGradedAlgebra n :
+        Stacks.SheafOfModules.GradedModule.{t, m, m} A.toGradedAlgebra ⥤ SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :=
     have h1 : PreservesColimitsOfSize.{m, m}
-        (GradedModule.pieceFunctor A.toGradedAlgebra n :
-          GradedModule.{t, m, m} A.toGradedAlgebra ⥤ SheafOfModules.{m} (toRingCat J Osharp)) :=
-      GradedModule.pieceFunctor_preservesColimitsOfSize' n
+        (Stacks.SheafOfModules.GradedModule.pieceFunctor A.toGradedAlgebra n :
+          Stacks.SheafOfModules.GradedModule.{t, m, m} A.toGradedAlgebra ⥤ SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :=
+      Stacks.SheafOfModules.GradedModule.pieceFunctor_preservesColimitsOfSize' n
     (preservesSmallestColimits_of_preservesColimits _).preservesColimitsOfShape
   have h4 : PreservesColimitsOfShape ℕ
-      (forgetToGradedModule A ⋙ GradedModule.pieceFunctor A.toGradedAlgebra n :
-        DifferentialGradedModule.{t, m, m} A ⥤ SheafOfModules.{m} (toRingCat J Osharp)) :=
+      (Stacks.SheafOfModules.forgetToGradedModule A ⋙ Stacks.SheafOfModules.GradedModule.pieceFunctor A.toGradedAlgebra n :
+        Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A ⥤ SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :=
     comp_preservesColimitsOfShape _ _
   exact isColimitOfPreserves
-    (forgetToGradedModule A ⋙ GradedModule.pieceFunctor A.toGradedAlgebra n) hc
+    (Stacks.SheafOfModules.forgetToGradedModule A ⋙ Stacks.SheafOfModules.GradedModule.pieceFunctor A.toGradedAlgebra n) hc
 
 /-- **`Hⁿ(colim Pᵢ) = colim Hⁿ(Pᵢ)`** for a sequence of right differential graded modules. -/
-noncomputable def isColimit_homology_mapCocone
-    {G : ℕ ⥤ DifferentialGradedModule.{t, m, m} A} {c : Cocone G} (hc : IsColimit c) (n : ℤ) :
-    IsColimit ((HomologicalComplex.homologyFunctor (SheafOfModules.{m} (toRingCat J Osharp))
-      (ComplexShape.up ℤ) n).mapCocone ((toCochainComplex A).mapCocone c)) :=
-  have := hasExactColimitsOfShape_nat.{t, m} (toRingCat J Osharp)
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedModule.isColimit_homology_mapCocone
+    {G : ℕ ⥤ Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A} {c : Cocone G} (hc : IsColimit c) (n : ℤ) :
+    IsColimit ((HomologicalComplex.homologyFunctor (SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
+      (ComplexShape.up ℤ) n).mapCocone ((Stacks.SheafOfModules.toCochainComplex A).mapCocone c)) :=
+  have := Stacks.SheafOfModules.DifferentialGradedModule.hasExactColimitsOfShape_nat.{t, m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)
   have := Stacks.HomologyColimit.preservesColimitsOfShape_homologyFunctor
-    (A := SheafOfModules.{m} (toRingCat J Osharp)) (J := ℕ) (ComplexShape.up ℤ) n
-  isColimitOfPreserves _ (isColimit_toCochainComplex_mapCocone hc)
+    (A := SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) (J := ℕ) (ComplexShape.up ℤ) n
+  isColimitOfPreserves _ (Stacks.SheafOfModules.DifferentialGradedModule.isColimit_toCochainComplex_mapCocone hc)
 
 /-- **Flatness of the underlying graded module and K-flatness pass to a colimit over `ℕ` of right
 differential graded modules.** -/
-theorem isGradedFlat_and_isKFlat_of_isColimit_nat
-    {G : ℕ ⥤ DifferentialGradedModule.{t, m, m} A} {c : Cocone G} (hc : IsColimit c)
-    (hG : ∀ i : ℕ, RelativeTensor.IsGradedFlat
-        (GradedModule.ofDifferentialGraded (G.obj i)) ∧ RelativeTensor.IsKFlat (G.obj i)) :
-    RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded c.pt) ∧
-      RelativeTensor.IsKFlat c.pt :=
-  isGradedFlat_and_isKFlat_of_isColimit
-    (K := asSmallNatEquiv.{m}.functor ⋙ G)
-    (c := c.whisker asSmallNatEquiv.{m}.functor)
-    (hc.whiskerEquivalence asSmallNatEquiv.{m}) fun _ ↦ hG _
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.isGradedFlat_and_isKFlat_of_isColimit_nat
+    {G : ℕ ⥤ Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A} {c : Cocone G} (hc : IsColimit c)
+    (hG : ∀ i : ℕ, Stacks.SheafOfModules.RelativeTensor.IsGradedFlat
+        (Stacks.SheafOfModules.GradedModule.ofDifferentialGraded (G.obj i)) ∧ Stacks.SheafOfModules.RelativeTensor.IsKFlat (G.obj i)) :
+    Stacks.SheafOfModules.RelativeTensor.IsGradedFlat (Stacks.SheafOfModules.GradedModule.ofDifferentialGraded c.pt) ∧
+      Stacks.SheafOfModules.RelativeTensor.IsKFlat c.pt :=
+  Stacks.SheafOfModules.DifferentialGradedModule.isGradedFlat_and_isKFlat_of_isColimit
+    (K := Stacks.SheafOfModules.DifferentialGradedModule.asSmallNatEquiv.{m}.functor ⋙ G)
+    (c := c.whisker Stacks.SheafOfModules.DifferentialGradedModule.asSmallNatEquiv.{m}.functor)
+    (hc.whiskerEquivalence Stacks.SheafOfModules.DifferentialGradedModule.asSmallNatEquiv.{m}) fun _ ↦ hG _
 
 /-! ### Tag 0FSH, the colimit step -/
 
@@ -276,33 +276,33 @@ theorem isGradedFlat_and_isKFlat_of_isColimit_nat
 cocone on it and let `c` be any cocone on it, say with point `M`. If `Hⁿ(P₀) → Hⁿ(M)` is an
 epimorphism for every `n` and every morphism into `Hⁿ(Pᵢ)` killed by the map to `Hⁿ(M)` is killed
 by the map to `Hⁿ(Pᵢ₊₁)`, then the induced map `d.pt ⟶ M` is a quasi-isomorphism. -/
-theorem quasiIso_desc_of_tower (P : ℕ ⥤ DifferentialGradedModule.{t, m, m} A)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.quasiIso_desc_of_tower (P : ℕ ⥤ Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A)
     {d : Cocone P} (hd : IsColimit d) (c : Cocone P)
     (hepi : ∀ n : ℤ,
       Epi (HomologicalComplex.homologyMap (c.ι.app 0).toHomologicalComplex n))
-    (hkill : ∀ (n : ℤ) (i : ℕ) {Z : SheafOfModules.{m} (toRingCat J Osharp)}
+    (hkill : ∀ (n : ℤ) (i : ℕ) {Z : SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
       (g : Z ⟶ (P.obj i).complex.homology n),
       g ≫ HomologicalComplex.homologyMap (c.ι.app i).toHomologicalComplex n = 0 →
         g ≫ HomologicalComplex.homologyMap
           (P.map (homOfLE i.le_succ)).toHomologicalComplex n = 0) :
     QuasiIso (hd.desc c).toHomologicalComplex := by
-  rw [quasiIso_iff_isIso_homologyMap]
+  rw [Stacks.quasiIso_iff_isIso_homologyMap]
   intro n
-  have hHc := isColimit_homology_mapCocone hd n
+  have hHc := Stacks.SheafOfModules.DifferentialGradedModule.isColimit_homology_mapCocone hd n
   have hdesc : hHc.desc ((HomologicalComplex.homologyFunctor
-        (SheafOfModules.{m} (toRingCat J Osharp)) (ComplexShape.up ℤ) n).mapCocone
-        ((toCochainComplex A).mapCocone c))
+        (SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) (ComplexShape.up ℤ) n).mapCocone
+        ((Stacks.SheafOfModules.toCochainComplex A).mapCocone c))
       = HomologicalComplex.homologyMap (hd.desc c).toHomologicalComplex n := by
     refine (hHc.uniq _ _ fun j ↦ ?_).symm
-    change HomologicalComplex.homologyMap ((toCochainComplex A).map (d.ι.app j)) n ≫
-      HomologicalComplex.homologyMap ((toCochainComplex A).map (hd.desc c)) n = _
-    rw [← HomologicalComplex.homologyMap_comp, ← (toCochainComplex A).map_comp, hd.fac]
+    change HomologicalComplex.homologyMap ((Stacks.SheafOfModules.toCochainComplex A).map (d.ι.app j)) n ≫
+      HomologicalComplex.homologyMap ((Stacks.SheafOfModules.toCochainComplex A).map (hd.desc c)) n = _
+    rw [← HomologicalComplex.homologyMap_comp, ← (Stacks.SheafOfModules.toCochainComplex A).map_comp, hd.fac]
     rfl
   rw [← hdesc]
-  have := hasExactColimitsOfShape_nat.{t, m} (toRingCat J Osharp)
+  have := Stacks.SheafOfModules.DifferentialGradedModule.hasExactColimitsOfShape_nat.{t, m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)
   exact Stacks.SequentialColimit.isIso_desc_of_epi_of_killsKernels
-    (P ⋙ toCochainComplex A ⋙ HomologicalComplex.homologyFunctor
-      (SheafOfModules.{m} (toRingCat J Osharp)) (ComplexShape.up ℤ) n)
+    (P ⋙ Stacks.SheafOfModules.toCochainComplex A ⋙ HomologicalComplex.homologyFunctor
+      (SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) (ComplexShape.up ℤ) n)
     hHc _ (hepi n) fun i _ g hg ↦ hkill n i g hg
 
 /-- **Tag 0FSH, the colimit step.** *"Let `(C, O)` be a ringed site. Let `A` be a sheaf of
@@ -321,25 +321,25 @@ of maps to `M = c.pt` such that
 the colimit `P = colim Pᵢ` with its induced map to `M` is a quasi-isomorphism, and `P` is flat as
 a graded module and K-flat. The flatness conclusion is conditions (1) and (2) of the definition
 of good (Tag 0FSA). -/
-theorem exists_quasiIso_of_tower (P : ℕ ⥤ DifferentialGradedModule.{t, m, m} A) (c : Cocone P)
-    (hflat : ∀ i : ℕ, RelativeTensor.IsGradedFlat
-      (GradedModule.ofDifferentialGraded (P.obj i)) ∧ RelativeTensor.IsKFlat (P.obj i))
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.exists_quasiIso_of_tower (P : ℕ ⥤ Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A) (c : Cocone P)
+    (hflat : ∀ i : ℕ, Stacks.SheafOfModules.RelativeTensor.IsGradedFlat
+      (Stacks.SheafOfModules.GradedModule.ofDifferentialGraded (P.obj i)) ∧ Stacks.SheafOfModules.RelativeTensor.IsKFlat (P.obj i))
     (hepi : ∀ n : ℤ,
       Epi (HomologicalComplex.homologyMap (c.ι.app 0).toHomologicalComplex n))
-    (hkill : ∀ (n : ℤ) (i : ℕ) {Z : SheafOfModules.{m} (toRingCat J Osharp)}
+    (hkill : ∀ (n : ℤ) (i : ℕ) {Z : SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
       (g : Z ⟶ (P.obj i).complex.homology n),
       g ≫ HomologicalComplex.homologyMap (c.ι.app i).toHomologicalComplex n = 0 →
         g ≫ HomologicalComplex.homologyMap
           (P.map (homOfLE i.le_succ)).toHomologicalComplex n = 0) :
-    ∃ (Q : DifferentialGradedModule.{t, m, m} A) (f : Q ⟶ c.pt),
+    ∃ (Q : Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A) (f : Q ⟶ c.pt),
       QuasiIso f.toHomologicalComplex ∧
-        RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded Q) ∧
-          RelativeTensor.IsKFlat Q := by
-  have hcol : HasColimitsOfShape ℕ (DifferentialGradedModule.{t, m, m} A) :=
-    hasColimitsOfShape_nat (A := A)
+        Stacks.SheafOfModules.RelativeTensor.IsGradedFlat (Stacks.SheafOfModules.GradedModule.ofDifferentialGraded Q) ∧
+          Stacks.SheafOfModules.RelativeTensor.IsKFlat Q := by
+  have hcol : HasColimitsOfShape ℕ (Stacks.SheafOfModules.DifferentialGradedModule.{t, m, m} A) :=
+    Stacks.SheafOfModules.DifferentialGradedModule.hasColimitsOfShape_nat (A := A)
   exact ⟨colimit P, (colimit.isColimit P).desc c,
-    quasiIso_desc_of_tower P (colimit.isColimit P) c hepi hkill,
-    isGradedFlat_and_isKFlat_of_isColimit_nat (colimit.isColimit P) hflat⟩
+    Stacks.SheafOfModules.DifferentialGradedModule.quasiIso_desc_of_tower P (colimit.isColimit P) c hepi hkill,
+    Stacks.SheafOfModules.DifferentialGradedModule.isGradedFlat_and_isKFlat_of_isColimit_nat (colimit.isColimit P) hflat⟩
 
 end DifferentialGradedModule
 

@@ -46,13 +46,15 @@ representable with `P` (Stacks 03I2).
 * [Stacks Project, Tag 05L9](https://stacks.math.columbia.edu/tag/05L9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Functor.relativelyRepresentable
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.relativelyRepresentable
 
 /-- A representable morphism of presheaves whose chosen represented base changes are all
 monomorphisms is a monomorphism. -/
@@ -77,11 +79,12 @@ theorem mono_of_mono_snd {C : Type u} [Category.{v} C] {X Y : Cᵒᵖ ⥤ Type v
 end CategoryTheory.Functor.relativelyRepresentable
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- Morphisms with property `P` *descend effectively along surjective étale morphisms* of the
 big fppf site of `S`: let `f : X ⟶ Y` be a morphism of sheaves, `h : yoneda.obj a ⟶ Y` a
@@ -93,8 +96,8 @@ def IsEffectiveDescentAlongSurjectiveEtale : Prop :=
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
     ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) →
-      Etale ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
       ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
         IsPullback m r f (yoneda.map q ≫ h) →
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -112,16 +115,16 @@ theorem presheaf_of_surjectiveEtaleChart [P.RespectsIso]
     (hYs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) {f : X ⟶ Y}
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hV : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f := by
   have : MorphismProperty.RespectsIso (P.inverseImage (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f).2 fun a h ↦ ?_
+  refine (CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f).2 fun a h ↦ ?_
   obtain ⟨c, q, A, m, r, hqs, hqe, sq, hr⟩ :=
     exists_etale_isPullback_presheaf_of_chart B S hS P hs he hV a h
   exact hdesc f hX hYs h q hqs hqe m r sq hr
@@ -129,9 +132,9 @@ theorem presheaf_of_surjectiveEtaleChart [P.RespectsIso]
 /-- A representable morphism of presheaves on the big fppf site of `S` all of whose
 represented base changes have a property contained in the monomorphisms is a monomorphism. -/
 theorem mono_of_presheaf {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
-    (hP : P ≤ MorphismProperty.monomorphisms Scheme.{u})
+    (hP : P ≤ MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
     (hf : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f) : Mono f :=
-  hf.rep.mono_of_mono_snd fun _ g ↦
+  (CategoryTheory.Functor.relativelyRepresentable.mono_of_mono_snd hf.rep) fun _ g ↦
     (BigFppfOver.toScheme B S hS).mono_of_mono_map (hP _ (hf.property_snd g))
 
 section Diagonal
@@ -168,7 +171,7 @@ end Space
 
 /-- **Stacks 02WY**: a sheaf on the big fppf site of `S` admitting a representable morphism to
 an algebraic space over `S` is an algebraic space over `S`. -/
-theorem IsAlgebraicSpace.of_relativelyRepresentable {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem IsAlgebraicSpace.of_relativelyRepresentable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
@@ -179,10 +182,10 @@ theorem IsAlgebraicSpace.of_relativelyRepresentable {B : BigFppfSite.{u}} {S : S
     (Space.relativelyRepresentable_diagonal_of_representable B S hS f hf)
   exists_atlas := by
     have h₁ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))
     have h₂ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))
     obtain ⟨U, g, hs, he⟩ := hY.exists_atlas
     exact ⟨hf.pullback g, hf.fst g,
@@ -191,8 +194,8 @@ theorem IsAlgebraicSpace.of_relativelyRepresentable {B : BigFppfSite.{u}} {S : S
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {P : MorphismProperty Scheme.{u}}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 03I2** under effective descent for `P` along surjective étale morphisms of the
 site. Let `f : X ⟶ Y` be a morphism of presheaves on the big fppf site of `S` with `X` a sheaf
@@ -206,10 +209,10 @@ theorem isAlgebraicSpace_and_presheaf_of_surjectiveEtaleChart_of_descent [P.Resp
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hV : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
     IsAlgebraicSpace B S hS X ∧
@@ -222,3 +225,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

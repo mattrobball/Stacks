@@ -35,11 +35,13 @@ recorded as separate data. Non-regularity is recorded for the local ring `A` its
 * [Stacks Project, Tag 0BGC](https://stacks.math.columbia.edu/tag/0BGC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0BGC.** A Nagata local normal domain of dimension two which defines a
 rational singularity, whose completion is normal, which is Gorenstein, and which is not
@@ -87,8 +89,8 @@ abbrev residueField (S : RationalDoublePointSituation) : Type u :=
   IsLocalRing.ResidueField S.A
 
 /-- The affine base `Spec(A)`. -/
-abbrev base (S : RationalDoublePointSituation) : Scheme.{u} :=
-  Spec (.of S.A)
+abbrev base (S : RationalDoublePointSituation) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of S.A)
 
 /-- The closed point of the affine local scheme `Spec(A)`. -/
 abbrev closedPoint (S : RationalDoublePointSituation) : S.base :=
@@ -97,7 +99,7 @@ abbrev closedPoint (S : RationalDoublePointSituation) : S.base :=
 /-- A rational double point situation, a normal modification of the spectrum of its ring, and an
 enumeration of the irreducible components of the special fibre of that modification, together
 form a rational singularity situation. -/
-def toRationalSingularitySituation (S : RationalDoublePointSituation.{u}) (X : Scheme.{u})
+def toRationalSingularitySituation (S : RationalDoublePointSituation.{u}) (X : AlgebraicGeometry.Scheme.{u})
     [IsNormal X] (f : X ⟶ S.base) (hf : IsModification f) (numberOfComponents : ℕ)
     (components : Fin numberOfComponents ≃ {Z : Set (f.fiber S.closedPoint) //
       Z ∈ irreducibleComponents (f.fiber S.closedPoint)}) :
@@ -117,3 +119,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

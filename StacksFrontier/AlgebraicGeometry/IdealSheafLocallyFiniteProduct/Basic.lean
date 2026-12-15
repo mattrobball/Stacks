@@ -31,17 +31,19 @@ meets it.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A point of an open lies in the zero locus of a finite product of ideals of sections exactly
 when it lies in the zero locus of one of the factors. -/
-theorem _root_.AlgebraicGeometry.Scheme.mem_zeroLocus_prod {ι : Type*} {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.mem_zeroLocus_prod {ι : Type*} {U : X.Opens}
     (s : Finset ι) (I : ι → Ideal Γ(X, U)) {x : X} (hx : x ∈ U) :
     x ∈ X.zeroLocus (U := U) ↑(∏ i ∈ s, I i) ↔
       ∃ i ∈ s, x ∈ X.zeroLocus (U := U) (I i : Set Γ(X, U)) := by
@@ -50,7 +52,7 @@ theorem _root_.AlgebraicGeometry.Scheme.mem_zeroLocus_prod {ι : Type*} {U : X.O
   | empty =>
     simp [X.zeroLocus_univ, hx]
   | insert i s hi ih =>
-    rw [Finset.prod_insert hi, Scheme.zeroLocus_mul, Set.mem_union, ih]
+    rw [Finset.prod_insert hi, AlgebraicGeometry.Scheme.zeroLocus_mul, Set.mem_union, ih]
     simp only [Finset.mem_insert, exists_eq_or_imp]
 
 variable {ι : Type*} (F : ι → X.IdealSheafData)
@@ -80,14 +82,14 @@ theorem prod_ideal_eq_of_subset (U : X.affineOpens) {s t : Finset ι}
 is the product of the finitely many members whose support meets it, and its support is the union
 of the supports. -/
 def locallyFiniteProd : X.IdealSheafData :=
-  mkOfMemSupportIff (fun U => ∏ i ∈ supportMeets F hF U, (F i).ideal U)
+  AlgebraicGeometry.Scheme.IdealSheafData.mkOfMemSupportIff (fun U => ∏ i ∈ supportMeets F hF U, (F i).ideal U)
     (fun U f => by
       classical
       rw [Ideal.map.eq_def]
       change Ideal.mapHom _ _ = _
       rw [map_prod]
       change ∏ i ∈ supportMeets F hF U, Ideal.map _ ((F i).ideal U) = _
-      simp only [map_ideal_basicOpen]
+      simp only [AlgebraicGeometry.Scheme.IdealSheafData.map_ideal_basicOpen]
       refine prod_ideal_eq_of_subset F (X.affineBasicOpen f)
         (fun i hi => (mem_supportMeets F hF).2 hi) fun i hi => (mem_supportMeets F hF).2 ?_
       obtain ⟨x, hx, hxU⟩ := (mem_supportMeets F hF).1 hi
@@ -139,11 +141,11 @@ theorem locallyFiniteProd_eq_mul [DecidableEq ι] (i : ι) :
     by_cases hji : j = i
     · exact hji ▸ Finset.mem_insert_self _ _
     · exact hs j (by rwa [Function.update_of_ne hji] at hj)
-  rw [ideal_mul, Pi.mul_apply, ideal_locallyFiniteProd F hF U s hs,
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul, Pi.mul_apply, ideal_locallyFiniteProd F hF U s hs,
     ideal_locallyFiniteProd _ _ U s hs', ← Finset.mul_prod_erase s _ (Finset.mem_insert_self _ _),
     ← Finset.mul_prod_erase s (fun j => (Function.update F i ⊤ j).ideal U)
       (Finset.mem_insert_self _ _)]
-  simp only [Function.update_self, ideal_top, Pi.top_apply, Ideal.top_mul]
+  simp only [Function.update_self, AlgebraicGeometry.Scheme.IdealSheafData.ideal_top, Pi.top_apply, Ideal.top_mul]
   exact congrArg _ (Finset.prod_congr rfl fun j hj => by
     rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)])
 
@@ -156,3 +158,4 @@ theorem fg_ideal_locallyFiniteProd (h : ∀ i (U : X.affineOpens), ((F i).ideal 
   exact Finset.prod_induction _ _ (fun I J hI hJ => hI.mul hJ) ⟨{1}, by simp⟩ fun i _ => h i U
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

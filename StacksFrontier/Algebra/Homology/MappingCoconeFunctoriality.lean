@@ -31,13 +31,15 @@ natural.
 * `CochainComplex.mappingCocone.comp_lift`: naturality of `mappingCocone.lift`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open HomComplex
+open _root_.CochainComplex.HomComplex
 
 universe v u
 
@@ -45,32 +47,33 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
   {K L K' L' : CochainComplex C ℤ} (φ : K ⟶ L) (φ' : K' ⟶ L')
 
 namespace mappingCocone
+open scoped _root_.CochainComplex.mappingCocone
 
 section Projections
 
 /-- The first projection of a mapping cocone, degreewise: the first projection of the
 homotopy cofibre one degree down. -/
 lemma fst_f (p : ℤ) :
-    (mappingCocone.fst φ).f p =
+    (_root_.CochainComplex.mappingCocone.fst φ).f p =
       homotopyCofiber.fstX φ (p + -1) p (ComplexShape.up_mk _ _ (by lia)) := by
-  have key : (mappingCocone.fst φ).f p =
-      -(((mappingCone.fst φ).leftShift (-1) 0 (by lia)).homOf).f p := rfl
+  have key : (_root_.CochainComplex.mappingCocone.fst φ).f p =
+      -(((_root_.CochainComplex.mappingCone.fst φ).leftShift (-1) 0 (by lia)).homOf).f p := rfl
   rw [key, Cocycle.homOf_f, Cocycle.leftShift_coe,
-    Cochain.leftShift_v (mappingCone.fst φ : Cochain (mappingCone φ) K 1) (-1) 0 (by lia)
+    Cochain.leftShift_v (_root_.CochainComplex.mappingCone.fst φ : Cochain (_root_.CochainComplex.mappingCone φ) K 1) (-1) 0 (by lia)
       p p (add_zero p) (p + -1) (by lia)]
-  simp [mappingCone.fst]
+  simp [_root_.CochainComplex.mappingCone.fst]
   rfl
 
 /-- The second projection of a mapping cocone, degreewise: the second projection of the
 homotopy cofibre one degree down. -/
 lemma snd_v (p : ℤ) :
-    (mappingCocone.snd φ).v p (p + -1) (by lia) =
-      (mappingCone.snd φ).v (p + -1) (p + -1) (add_zero _) := by
-  have key : (mappingCocone.snd φ).v p (p + -1) (by lia) =
-      ((mappingCone.snd φ).leftShift (-1) (-1) (by lia)).v p (p + -1) (by lia) := rfl
-  rw [key, Cochain.leftShift_v (mappingCone.snd φ) (-1) (-1) (by lia) p (p + -1) (by lia)
+    (_root_.CochainComplex.mappingCocone.snd φ).v p (p + -1) (by lia) =
+      (_root_.CochainComplex.mappingCone.snd φ).v (p + -1) (p + -1) (add_zero _) := by
+  have key : (_root_.CochainComplex.mappingCocone.snd φ).v p (p + -1) (by lia) =
+      ((_root_.CochainComplex.mappingCone.snd φ).leftShift (-1) (-1) (by lia)).v p (p + -1) (by lia) := rfl
+  rw [key, Cochain.leftShift_v (_root_.CochainComplex.mappingCone.snd φ) (-1) (-1) (by lia) p (p + -1) (by lia)
     (p + -1) (by lia)]
-  simp only [shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom]
+  simp only [_root_.CochainComplex.shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom]
   rw [Int.negOnePow_even _ ⟨1, by norm_num⟩, one_smul]
   simp
   rfl
@@ -83,7 +86,7 @@ variable (H : ∀ j : ℤ, ∃ i, (ComplexShape.up ℤ).Rel i j)
   (α : Arrow.mk φ ⟶ Arrow.mk φ')
 
 /-- The morphism of mapping cocones induced by a morphism of arrows. -/
-def mapArrow : mappingCocone φ ⟶ mappingCocone φ' :=
+def mapArrow : _root_.CochainComplex.mappingCocone φ ⟶ _root_.CochainComplex.mappingCocone φ' :=
   (CategoryTheory.shiftFunctor (CochainComplex C ℤ) (-1 : ℤ)).map
     (homotopyCofiber.mapArrowHom φ φ' H α)
 
@@ -132,7 +135,7 @@ lemma mapArrowHom_sndX (i : ℤ) :
 first projections, via `α.left`. -/
 @[reassoc]
 lemma mapArrow_fst :
-    mapArrow φ φ' H α ≫ mappingCocone.fst φ' = mappingCocone.fst φ ≫ α.left := by
+    mapArrow φ φ' H α ≫ _root_.CochainComplex.mappingCocone.fst φ' = _root_.CochainComplex.mappingCocone.fst φ ≫ α.left := by
   ext p
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, fst_f, fst_f, mapArrow_f]
   exact mapArrowHom_fstX φ φ' H α (p + -1) p (ComplexShape.up_mk _ _ (by lia))
@@ -140,20 +143,20 @@ lemma mapArrow_fst :
 /-- The morphism of mapping cocones induced by a morphism of arrows `α` commutes with the
 second projections, via `α.right`. -/
 lemma mapArrow_snd :
-    (Cochain.ofHom (mapArrow φ φ' H α)).comp (mappingCocone.snd φ') (zero_add (-1)) =
-      (mappingCocone.snd φ).comp (Cochain.ofHom α.right) (add_zero (-1)) := by
+    (Cochain.ofHom (mapArrow φ φ' H α)).comp (_root_.CochainComplex.mappingCocone.snd φ') (zero_add (-1)) =
+      (_root_.CochainComplex.mappingCocone.snd φ).comp (Cochain.ofHom α.right) (add_zero (-1)) := by
   ext p q hpq
   obtain rfl : q = p + -1 := by lia
   rw [Cochain.zero_cochain_comp_v, Cochain.comp_zero_cochain_v, Cochain.ofHom_v, Cochain.ofHom_v,
     snd_v, snd_v, mapArrow_f,
-    show (mappingCone.snd φ).v (p + -1) (p + -1) (add_zero _) = _ from Cochain.ofHoms_v _ _,
-    show (mappingCone.snd φ').v (p + -1) (p + -1) (add_zero _) = _ from Cochain.ofHoms_v _ _]
+    show (_root_.CochainComplex.mappingCone.snd φ).v (p + -1) (p + -1) (add_zero _) = _ from Cochain.ofHoms_v _ _,
+    show (_root_.CochainComplex.mappingCone.snd φ').v (p + -1) (p + -1) (add_zero _) = _ from Cochain.ofHoms_v _ _]
   exact mapArrowHom_sndX φ φ' H α (p + -1)
 
 /-- The degreewise form of `mapArrow_snd`. -/
 lemma mapArrow_snd_v (p : ℤ) :
-    (mapArrow φ φ' H α).f p ≫ (mappingCocone.snd φ').v p (p + -1) (by lia) =
-      (mappingCocone.snd φ).v p (p + -1) (by lia) ≫ α.right.f (p + -1) := by
+    (mapArrow φ φ' H α).f p ≫ (_root_.CochainComplex.mappingCocone.snd φ').v p (p + -1) (by lia) =
+      (_root_.CochainComplex.mappingCocone.snd φ).v p (p + -1) (by lia) ≫ α.right.f (p + -1) := by
   simpa only [Cochain.zero_cochain_comp_v, Cochain.comp_zero_cochain_v, Cochain.ofHom_v] using
     Cochain.congr_v (mapArrow_snd φ φ' H α) p (p + -1) (by lia)
 
@@ -164,19 +167,19 @@ section Ext
 variable {M M' : CochainComplex C ℤ}
 
 /-- A morphism into a mapping cocone is determined by its two components. -/
-lemma to_ext {f g : M ⟶ mappingCocone φ}
-    (h₁ : f ≫ mappingCocone.fst φ = g ≫ mappingCocone.fst φ)
-    (h₂ : (Cochain.ofHom f).comp (mappingCocone.snd φ) (zero_add (-1)) =
-      (Cochain.ofHom g).comp (mappingCocone.snd φ) (zero_add (-1))) : f = g := by
+lemma to_ext {f g : M ⟶ _root_.CochainComplex.mappingCocone φ}
+    (h₁ : f ≫ _root_.CochainComplex.mappingCocone.fst φ = g ≫ _root_.CochainComplex.mappingCocone.fst φ)
+    (h₂ : (Cochain.ofHom f).comp (_root_.CochainComplex.mappingCocone.snd φ) (zero_add (-1)) =
+      (Cochain.ofHom g).comp (_root_.CochainComplex.mappingCocone.snd φ) (zero_add (-1))) : f = g := by
   ext p
-  have hid := mappingCocone.id_X φ p (p + -1) (by lia)
-  have e₁ : f.f p ≫ (mappingCocone.fst φ).f p = g.f p ≫ (mappingCocone.fst φ).f p := by
+  have hid := _root_.CochainComplex.mappingCocone.id_X φ p (p + -1) (by lia)
+  have e₁ : f.f p ≫ (_root_.CochainComplex.mappingCocone.fst φ).f p = g.f p ≫ (_root_.CochainComplex.mappingCocone.fst φ).f p := by
     rw [← HomologicalComplex.comp_f, ← HomologicalComplex.comp_f, h₁]
-  have e₂ : f.f p ≫ (mappingCocone.snd φ).v p (p + -1) (by lia) =
-      g.f p ≫ (mappingCocone.snd φ).v p (p + -1) (by lia) := by
+  have e₂ : f.f p ≫ (_root_.CochainComplex.mappingCocone.snd φ).v p (p + -1) (by lia) =
+      g.f p ≫ (_root_.CochainComplex.mappingCocone.snd φ).v p (p + -1) (by lia) := by
     simpa only [Cochain.zero_cochain_comp_v, Cochain.ofHom_v] using
       Cochain.congr_v h₂ p (p + -1) (by lia)
-  have key : f.f p ≫ 𝟙 ((mappingCocone φ).X p) = g.f p ≫ 𝟙 ((mappingCocone φ).X p) := by
+  have key : f.f p ≫ 𝟙 ((_root_.CochainComplex.mappingCocone φ).X p) = g.f p ≫ 𝟙 ((_root_.CochainComplex.mappingCocone φ).X p) := by
     rw [← hid, Preadditive.comp_add, Preadditive.comp_add, ← assoc, ← assoc, e₁, e₂,
       assoc, assoc]
   rwa [comp_id, comp_id] at key
@@ -187,14 +190,14 @@ lemma comp_lift (ψ : M' ⟶ M) (a : M ⟶ K) (β : Cochain M L (-1))
     (hαβ : δ (-1) 0 β + Cochain.ofHom (a ≫ φ) = 0)
     (hαβ' : δ (-1) 0 ((Cochain.ofHom ψ).comp β (zero_add (-1))) +
       Cochain.ofHom ((ψ ≫ a) ≫ φ) = 0) :
-    ψ ≫ mappingCocone.lift φ a β hαβ =
-      mappingCocone.lift φ (ψ ≫ a) ((Cochain.ofHom ψ).comp β (zero_add (-1))) hαβ' := by
+    ψ ≫ _root_.CochainComplex.mappingCocone.lift φ a β hαβ =
+      _root_.CochainComplex.mappingCocone.lift φ (ψ ≫ a) ((Cochain.ofHom ψ).comp β (zero_add (-1))) hαβ' := by
   refine to_ext φ ?_ ?_
-  · rw [assoc, mappingCocone.lift_fst, mappingCocone.lift_fst]
+  · rw [assoc, _root_.CochainComplex.mappingCocone.lift_fst, _root_.CochainComplex.mappingCocone.lift_fst]
   · ext p q hpq
     obtain rfl : q = p + -1 := by lia
     simp only [Cochain.zero_cochain_comp_v, Cochain.ofHom_v, HomologicalComplex.comp_f,
-      mappingCocone.lift_f_snd_v, assoc]
+      _root_.CochainComplex.mappingCocone.lift_f_snd_v, assoc]
 
 end Ext
 
@@ -203,3 +206,4 @@ end mappingCocone
 end CochainComplex
 
 end
+end Stacks

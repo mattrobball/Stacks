@@ -47,6 +47,7 @@ one in which degrees are expressed, since `AlgebraicGeometry.Scheme.Hom.residueD
 degree of residue fields, and the comparison between the two is recorded once and for all.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -54,15 +55,16 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue map of a stalk which is a field, as an isomorphism onto the residue field. -/
-def stalkResidueEquiv (X : Scheme.{u}) (x : X) (hfield : IsField (X.presheaf.stalk x)) :
+def stalkResidueEquiv (X : AlgebraicGeometry.Scheme.{u}) (x : X) (hfield : IsField (X.presheaf.stalk x)) :
     X.presheaf.stalk x ≃+* X.residueField x :=
   let _ : Field (X.presheaf.stalk x) := hfield.toField
   .ofBijective (X.residue x).hom ⟨(X.residue x).hom.injective, X.residue_surjective x⟩
 
 /-- The isomorphism of a field-valued stalk with the residue field is the residue map. -/
-theorem stalkResidueEquiv_toRingHom (X : Scheme.{u}) (x : X)
+theorem stalkResidueEquiv_toRingHom (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hfield : IsField (X.presheaf.stalk x)) :
     (stalkResidueEquiv X x hfield).toRingHom = (X.residue x).hom := rfl
 
@@ -72,22 +74,22 @@ theorem commRingCatIsoToRingEquiv_toRingHom {R S : CommRingCat.{u}} (e : R ≅ S
 
 /-- The function field of an integral scheme is its residue field at the generic point: the
 stalk there is already a field. -/
-def genericResidueEquiv (X : Scheme.{u}) [IsIntegral X] :
+def genericResidueEquiv (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     X.functionField ≃+* X.residueField (genericPoint X) :=
   stalkResidueEquiv X (genericPoint X) (Field.toIsField _)
 
 /-- The stalk of the target of a dominant morphism at the image of the generic point of the
 source is a field, because that image is the generic point of the target. -/
-theorem isField_stalk_map_genericPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+theorem isField_stalk_map_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     IsField (Y.presheaf.stalk (f (genericPoint X))) := by
   rw [map_genericPoint_of_isDominant f]
   exact Field.toIsField _
 
 /-- The function field of the target of a dominant morphism, as the residue field at the image
 of the generic point of the source. -/
-def genericResidueEquivOfDominant {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+def genericResidueEquivOfDominant {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     Y.functionField ≃+* Y.residueField (f (genericPoint X)) :=
   (Y.presheaf.stalkCongr
         (Inseparable.of_eq (map_genericPoint_of_isDominant f).symm)).commRingCatIsoToRingEquiv.trans
@@ -96,20 +98,20 @@ def genericResidueEquivOfDominant {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The extension of function fields induced by a dominant morphism of integral schemes: the
 stalk map at the generic point, read through the equality of the image of the generic point of
 the source with the generic point of the target. -/
-def functionFieldMap {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [IsDominant f] : Y.functionField →+* X.functionField :=
+def functionFieldMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsDominant f] : Y.functionField →+* X.functionField :=
   ((Y.presheaf.stalkCongr (Inseparable.of_eq (map_genericPoint_of_isDominant f).symm)).hom ≫
     f.stalkMap (genericPoint X)).hom
 
 /-- The extension of function fields of a dominant morphism is the residue-field map at the
 generic point, read through the identifications of function fields with residue fields. -/
-theorem residueFieldMap_comp_genericResidueEquivOfDominant {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+theorem residueFieldMap_comp_genericResidueEquivOfDominant {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     (f.residueFieldMap (genericPoint X)).hom.comp
         (genericResidueEquivOfDominant f).toRingHom =
       (genericResidueEquiv X).toRingHom.comp (functionFieldMap f) := by
   have hnatural := congrArg CommRingCat.Hom.hom
-    (Scheme.residue_residueFieldMap f (genericPoint X))
+    (AlgebraicGeometry.Scheme.residue_residueFieldMap f (genericPoint X))
   change (f.residueFieldMap (genericPoint X)).hom.comp
       (Y.residue (f (genericPoint X))).hom =
     (X.residue (genericPoint X)).hom.comp
@@ -126,21 +128,21 @@ theorem residueFieldMap_comp_genericResidueEquivOfDominant {X Y : Scheme.{u}} (f
 
 /-- The extension of function fields of a dominant morphism is compatible with the canonical
 morphisms from the spectra of the stalks at the generic points. -/
-theorem functionFieldMap_fromSpecStalk {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
-    Spec.map (CommRingCat.ofHom (functionFieldMap f)) ≫
+theorem functionFieldMap_fromSpecStalk {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (functionFieldMap f)) ≫
         Y.fromSpecStalk (genericPoint Y) =
       X.fromSpecStalk (genericPoint X) ≫ f := by
-  simp only [functionFieldMap, CommRingCat.ofHom_hom, Spec.map_comp,
+  simp only [functionFieldMap, CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_comp,
     Category.assoc, TopCat.Presheaf.stalkCongr_hom]
-  rw [← Scheme.SpecMap_stalkMap_fromSpecStalk]
+  rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk]
   congr 1
-  exact Scheme.SpecMap_stalkSpecializes_fromSpecStalk _
+  exact AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk _
 
 /-- The canonical morphism from the spectrum of the function field of an integral scheme is
 dominant: its image is the generic point, which is dense. -/
-theorem isDominant_fromSpecStalk_genericPoint (X : Scheme.{u}) [IsIntegral X] :
-    IsDominant (X.fromSpecStalk (genericPoint X)) :=
+theorem isDominant_fromSpecStalk_genericPoint (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
+    AlgebraicGeometry.IsDominant (X.fromSpecStalk (genericPoint X)) :=
   ⟨Dense.mono (s₁ := {genericPoint X})
     (Set.singleton_subset_iff.mpr
       ⟨IsLocalRing.closedPoint X.functionField, X.fromSpecStalk_closedPoint⟩)
@@ -148,11 +150,11 @@ theorem isDominant_fromSpecStalk_genericPoint (X : Scheme.{u}) [IsIntegral X] :
 
 /-- The spectrum of a homomorphism of fields is surjective: both spectra are single points. -/
 theorem surjective_specMap_of_field {K L : Type u} [Field K] [Field L] (φ : K →+* L) :
-    Surjective (Spec.map (CommRingCat.ofHom φ)) :=
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :=
   ⟨Function.surjective_to_subsingleton _⟩
 
 /-- Residue degrees multiply along a composition of morphisms of schemes. -/
-theorem residueDegree_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
+theorem residueDegree_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
     (f ≫ g).residueDegree x = g.residueDegree (f x) * f.residueDegree x := by
   let A := Z.residueField (g (f x))
   let B := Y.residueField (f x)
@@ -162,14 +164,14 @@ theorem residueDegree_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x :
   let _ : Algebra A C :=
     ((f.residueFieldMap x).hom.comp (g.residueFieldMap (f x)).hom).toAlgebra
   have : IsScalarTower A B C := .of_algebraMap_eq' rfl
-  dsimp only [Scheme.Hom.residueDegree]
-  rw [Scheme.residueFieldMap_comp]
+  dsimp only [AlgebraicGeometry.Scheme.Hom.residueDegree]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact (Module.finrank_mul_finrank A B C).symm
 
 /-- A dominant morphism of integral schemes whose residue degree at the generic point is one
 induces a bijection of function fields. -/
-theorem functionFieldMap_bijective_of_residueDegree_eq_one {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f]
+theorem functionFieldMap_bijective_of_residueDegree_eq_one {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f]
     (hdegree : f.residueDegree (genericPoint X) = 1) :
     Function.Bijective (functionFieldMap f) := by
   let _ : Algebra (Y.residueField (f (genericPoint X))) (X.residueField (genericPoint X)) :=
@@ -183,3 +185,4 @@ theorem functionFieldMap_bijective_of_residueDegree_eq_one {X Y : Scheme.{u}} (f
 end AlgebraicGeometry
 
 end
+end Stacks

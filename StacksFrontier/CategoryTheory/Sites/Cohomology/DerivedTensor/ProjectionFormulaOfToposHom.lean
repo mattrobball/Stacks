@@ -71,7 +71,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -80,7 +80,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **Equation 21.50.0.1 of [Stacks, Tag 0B56]** for a morphism of ringed topoi
 `f : (Sh(𝒞), 𝒪_𝒞) ⟶ (Sh(𝒟), 𝒪_𝒟)`: the canonical map
@@ -147,13 +147,13 @@ theorem isIso_projectionFormulaMap_of_isEquivalence
 
 /-- **Tensoring on the right by a shift of the structure sheaf is an equivalence** of `D(𝒪)`,
 for a ringed topos: it is the shift. -/
-theorem isEquivalence_tensorRight_unitShift (Z : RingedSite.{u, u, u})
+theorem isEquivalence_tensorRight_unitShift (Z : AlgebraicGeometry.RingedSite.{u, u, u})
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (m : ℤ) :
     (Stacks.ProjectionFormula.tensorRightOf
       (Functor.uncurry.obj (derivedTensorProductFunctor Z.O))
       ((unitObject Z)⟦m⟧)).IsEquivalence :=
-  Functor.isEquivalence_tensorRightOf_shiftedUnit (derivedTensorProductFunctor Z.O)
+  CategoryTheory.Functor.isEquivalence_tensorRightOf_shiftedUnit (derivedTensorProductFunctor Z.O)
     (unitObject Z) ((canonicalDerivedTensorProduct Z.O).rightUnitorNatIso Z) m
 
 /-- **The derived pullback of a shift of the structure sheaf**, `Lf^*(𝒪_𝒟[0]⟦m⟧) ≅ 𝒪_𝒞[0]⟦m⟧`,
@@ -172,7 +172,7 @@ theorem isIso_projectionFormulaMap_unitShift
     IsIso (projectionFormulaMap f E ((unitObject Y)⟦m⟧)) :=
   isIso_projectionFormulaMap_of_isEquivalence f E _
     (isEquivalence_tensorRight_unitShift Y m)
-    (Functor.isEquivalence_tensorRightOf_of_iso (derivedTensorProductFunctor X.O)
+    (CategoryTheory.Functor.isEquivalence_tensorRightOf_of_iso (derivedTensorProductFunctor X.O)
       (derivedPullbackUnitShiftIso f m) (isEquivalence_tensorRight_unitShift X m))
 
 /-- **[Stacks, Tag 0944] for `K` the structure sheaf placed in any degree.** -/

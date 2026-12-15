@@ -42,6 +42,7 @@ is the spelling the crystalline files use and the spelling the instance has to m
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -51,7 +52,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe v
 
@@ -68,10 +69,10 @@ it for the extension along `algebraMap B D` of the ideal `(p) ⊆ B`, and
 finite generation it asks of `(p) ⊆ B` is `Submodule.fg_span_singleton`. -/
 @[stacks 07JB "item (07JB) for the module `M = D` over the completed divided power ring itself"]
 public instance instIsAdicCompleteCompletedDividedPowerRing :
-    IsAdicComplete (pAdicIdeal (A := completedDividedPowerRing p (B := B)) p)
+    IsAdicComplete (DividedPowers.pAdicIdeal (A := completedDividedPowerRing p (B := B)) p)
       (completedDividedPowerRing p (B := B)) :=
   pAdicIdeal_map_ringHom p (algebraMap B (completedDividedPowerRing p (B := B))) ▸
-    AdicCompletion.isAdicComplete_self (pAdicIdeal (A := B) p) (Submodule.fg_span_singleton _)
+    AdicCompletion.isAdicComplete_self (DividedPowers.pAdicIdeal (A := B) p) (Submodule.fg_span_singleton _)
 
 /-- **Item (07JB) of [Stacks, Lemma 60.17.3, Tag 07JG] for `M = D`**, spelled with the library's
 own name for that item. -/
@@ -83,3 +84,4 @@ public theorem isPAdicallyComplete_completedDividedPowerRing :
 end Crystalline
 
 end
+end Stacks

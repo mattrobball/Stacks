@@ -120,9 +120,10 @@ carries a `stacks` tag: this is an input to [Stacks, Tag 07UM], not an assertion
 * [Stacks Project, Tag 07UM](https://stacks.math.columbia.edu/tag/07UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -285,7 +286,7 @@ open of the smaller chart's scheme are generated, over the functions on that ope
 restrictions of the sections over the chart cut out by an affine open of the larger chart's
 scheme — Descent, Proposition 03DX (2) — and both sides are linear, so
 `AlgebraicGeometry.Space.val_app_eq_of_map` suffices. -/
-theorem val_app_eq_of_affineOpens (hN₁ : N₁.IsQuasicoherentOnSite)
+theorem val_app_eq_of_affineOpens (hN₁ : (SheafOfModules.IsQuasicoherentOnSite N₁))
     {W : SmallEtale B S hS X.obj} (α : N₁.over W ⟶ N₂.over W)
     (τ : ChartFamily B S hS X I N₁ N₂) (hτ : ChartFamily.IsNatural B S hS X I N₁ N₂ τ)
     (hbase : ∀ (V : (chartScheme W).Opens)
@@ -343,7 +344,7 @@ The two sides agree after restriction to the charts cut out by an affine open co
 scheme of the smaller chart chosen inside the preimages of affine opens off the support — that is
 `AlgebraicGeometry.Space.val_app_eq_of_affineOpens` — and the target is a sheaf, hence separated,
 so they agree. -/
-theorem val_app_eq_of_pc_eq (hN₁ : N₁.IsQuasicoherentOnSite)
+theorem val_app_eq_of_pc_eq (hN₁ : (SheafOfModules.IsQuasicoherentOnSite N₁))
     {W : SmallEtale B S hS X.obj} (α : N₁.over W ⟶ N₂.over W)
     (τ : ChartFamily B S hS X I N₁ N₂) (hτ : ChartFamily.IsNatural B S hS X I N₁ N₂ τ)
     (hbase : ∀ (V : (chartScheme W).Opens)
@@ -431,7 +432,7 @@ chart lying over `U` lies entirely off the support
 (`AlgebraicGeometry.Space.mem_support_compl_of_pc_eq`). Separatedness of `ℱ` glues the
 resulting local agreements. -/
 theorem val_app_eq_homOnChart (k : ℕ)
-    (hIGq : (idealPowModule I k G).IsQuasicoherentOnSite)
+    (hIGq : (SheafOfModules.IsQuasicoherentOnSite (idealPowModule I k G)))
     {W : SmallEtale B S hS X.obj}
     (α : (asStructureSheafModule B S hS X (idealPowModule I k G)).over W ⟶
       (asStructureSheafModule B S hS X F).over W)
@@ -463,7 +464,7 @@ sheaf at which a component on the slice of the small étale site at the chart ca
 down.  See `AlgebraicGeometry.Space.asStructureSheafModule`. -/
 abbrev chartAlphaSheaf (hZt : B.Contains (⊤_ Scheme.{u}))
     (hN : IsNoetherian B S hS hZt X.obj)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
+    (hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
     (hG : IsCoherent B S hS X.obj X.property G) (A : SmallEtale B S hS X.obj) (k : ℕ)
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
         (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
@@ -479,7 +480,7 @@ known to be the transport of `θ`, its component at *every* chart of `X` lying o
 `U = X ∖ V(ℐ)` and over the chart is determined. -/
 theorem chartAlpha_val_app_eq_homOnChart (hZt : B.Contains (⊤_ Scheme.{u}))
     (hN : IsNoetherian B S hS hZt X.obj)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
+    (hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hFq : (SheafOfModules.IsQuasicoherentOnSite F))
     (hG : IsCoherent B S hS X.obj X.property G) (A : SmallEtale B S hS X.obj) (k : ℕ)
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
         (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
@@ -507,3 +508,4 @@ theorem chartAlpha_val_app_eq_homOnChart (hZt : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

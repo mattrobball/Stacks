@@ -31,11 +31,13 @@ of that module.
 
 @[expose] public noncomputable section
 
-open MvPolynomial
+namespace Stacks
+open _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.SemistableReduction
+open scoped _root_.AlgebraicGeometry
 
 namespace MonomialSymbol
 
@@ -113,7 +115,7 @@ generators. -/
 theorem surjective_symbol_mem (n : ℕ) (v : MvPolynomial (Fin 2) k)
     (hv : v ∈ MvPolynomial.homogeneousSubmodule (Fin 2) k n) :
     ∃ a ∈ S.ideal n, S.symbol n a = v := by
-  obtain ⟨lam, hlam⟩ := exists_eq_sum_binaryMonomial n v hv
+  obtain ⟨lam, hlam⟩ := MvPolynomial.exists_eq_sum_binaryMonomial n v hv
   choose c hc using fun j : ℕ => S.surjective_symbol_zero (lam j)
   have hterm : ∀ j ∈ Finset.range (n + 1),
       c j * genMonomial S.gen₁ S.gen₂ n j ∈ S.ideal n := fun j hj =>
@@ -160,3 +162,4 @@ theorem toDegreewiseSymbol_ideal (hanti : ∀ n, S.ideal (n + 1) ≤ S.ideal n) 
 end MonomialSymbol
 
 end AlgebraicGeometry.SemistableReduction
+end Stacks

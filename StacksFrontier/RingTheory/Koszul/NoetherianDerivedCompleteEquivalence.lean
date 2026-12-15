@@ -25,15 +25,16 @@ objects of `D(R)` are canonically equivalent (Proposition 0GZK).
 * [Stacks Project, Proposition 24.35.4 (Tag 0GZK)](https://stacks.math.columbia.edu/tag/0GZK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ChaoticSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ChaoticSite
 
 universe u
 
 namespace Koszul
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance 2000] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
@@ -82,3 +83,4 @@ theorem idealPowKoszulDerivedCompleteEquivalences_snd_inverse_obj [IsNoetherianR
 end Koszul
 
 end
+end Stacks

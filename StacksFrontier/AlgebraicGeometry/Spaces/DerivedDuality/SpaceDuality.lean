@@ -47,6 +47,7 @@ on the model by `AlgebraicGeometry.Space.coherentDerived_iff_model` (Stacks 07UB
 * [Stacks Project, Tag 0E51](https://stacks.math.columbia.edu/tag/0E51)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,13 +57,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The duality functor `D = R𝓗om_{𝒪_X}(-, K)`** of `D(𝒪_X)`. -/
@@ -83,8 +85,8 @@ abbrev modelBiduality (K : ModelDerivedModules B S hS F hF) :
 /-- The duality functor of `D(𝒪_X)` is the duality functor of the model conjugated by the model
 equivalence. -/
 theorem dualFunctor_eq_conjDual (K : DerivedModules B S hS F hF) :
-    dualFunctor B S hS F hF K = (modelDerivedEquivalence B S hS F hF).conjDual
-      (modelDualFunctor B S hS F hF ((modelDerivedEquivalence B S hS F hF).functor.obj K)) :=
+    dualFunctor B S hS F hF K = (CategoryTheory.Equivalence.conjDual (modelDerivedEquivalence B S hS F hF)
+      (modelDualFunctor B S hS F hF ((modelDerivedEquivalence B S hS F hF).functor.obj K))) :=
   rfl
 
 /-- **The biduality `id ⟶ D ∘ D` of `D(𝒪_X)`**, `L ⟶ R𝓗om(R𝓗om(L, K), K)`: the biduality of the
@@ -92,8 +94,8 @@ model (Stacks 0A89) conjugated by the model equivalence, through which `R𝓗om_
 defined. -/
 def derivedBiduality (K : DerivedModules B S hS F hF) :
     𝟭 _ ⟶ (dualFunctor B S hS F hF K).rightOp ⋙ dualFunctor B S hS F hF K :=
-  (modelDerivedEquivalence B S hS F hF).conjBiduality _
-    (modelBiduality B S hS F hF ((modelDerivedEquivalence B S hS F hF).functor.obj K))
+  (CategoryTheory.Equivalence.conjBiduality (modelDerivedEquivalence B S hS F hF) _
+    (modelBiduality B S hS F hF ((modelDerivedEquivalence B S hS F hF).functor.obj K)))
 
 /-! ### Vanishing of cohomology sheaves along the model equivalence -/
 
@@ -134,7 +136,7 @@ private theorem isZero_homology_dualFunctor_of_model (K L : DerivedModules B S h
   fun j hj => isZero_homology_inverse B S hS F hF j _
     (hb (fun n hn => (isZero_homology_iff_model B S hS F hF n L).1 (hm n hn)) j hj)
 
-variable (hN : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T))
+variable (hN : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
 
 include hN in
 /-- The transport back from the model of an object of `D_Coh` of the model lies in `D_Coh(𝒪_X)`. -/
@@ -179,9 +181,9 @@ theorem isIso_derivedBiduality_app {L : DerivedModules B S hS F hF}
       (RingedSite.isIso_derivedBiduality_of_charts (smallEtaleModelRingedSite B S hS F hF)
         (specChartObj_coversTop B S hS F hF) (specFullChart B S hS F hF hN K hK)
         ((coherentDerived_iff_model B S hS F hF hN L).1 hL))
-  exact (modelDerivedEquivalence B S hS F hF).isIso_conjBiduality_app
+  exact (CategoryTheory.Equivalence.isIso_conjBiduality_app (modelDerivedEquivalence B S hS F hF)
     (modelDualFunctor B S hS F hF ((modelDerivedEquivalence B S hS F hF).functor.obj K.obj))
-    (modelBiduality B S hS F hF ((modelDerivedEquivalence B S hS F hF).functor.obj K.obj)) L h₁
+    (modelBiduality B S hS F hF ((modelDerivedEquivalence B S hS F hF).functor.obj K.obj)) L h₁)
 
 include hK in
 /-- **On a quasi-compact space the dual of an object of `D^+_Coh(𝒪_X)` is bounded above,
@@ -288,8 +290,8 @@ theorem dualizingComplex_duality (K : QuasicoherentDerivedCategory.{u, u} B S hS
   have hβ : ∀ L, coherentDerived B S hS F hF L → IsIso (β.app L) :=
     fun L hL => isIso_derivedBiduality_app B S hS F hF hN K hK hL
   refine ⟨coherentDerived_of_isDualizingComplexOnSpace B S hS F hF hN K hK, hD,
-    ⟨dualityAntiEquivalence D β _ _ hD hD hβ hβ, rfl⟩,
-    ⟨dualityBidualityIso D β _ hD hβ, dualityBidualityIso_hom_app D β _ hD hβ⟩, fun hqc => ?_⟩
+    ⟨CategoryTheory.dualityAntiEquivalence D β _ _ hD hD hβ hβ, rfl⟩,
+    ⟨CategoryTheory.dualityBidualityIso D β _ hD hβ, CategoryTheory.dualityBidualityIso_hom_app D β _ hD hβ⟩, fun hqc => ?_⟩
   obtain ⟨b, hb⟩ := exists_upper_bound_dualFunctor B S hS F hF hN K hK hqc
   obtain ⟨a, ha⟩ := exists_lower_bound_dualFunctor B S hS F hF hN K hK hqc
   have hpm : ∀ L, coherentDerivedPlus B S hS F hF L →
@@ -305,11 +307,12 @@ theorem dualizingComplex_duality (K : QuasicoherentDerivedCategory.{u, u} B S hS
     rintro L ⟨hL, h₁, h₂⟩
     exact ⟨hD L hL, (hmp L ⟨hL, h₂⟩).2, (hpm L ⟨hL, h₁⟩).2⟩
   exact ⟨hpm, hmp,
-    ⟨hpm, dualityAntiEquivalence D β _ _ hpm hmp (fun L hL => hβ L hL.1) (fun L hL => hβ L hL.1),
+    ⟨hpm, CategoryTheory.dualityAntiEquivalence D β _ _ hpm hmp (fun L hL => hβ L hL.1) (fun L hL => hβ L hL.1),
       rfl⟩,
-    ⟨hbb, dualityAntiEquivalence D β _ _ hbb hbb (fun L hL => hβ L hL.1) (fun L hL => hβ L hL.1),
+    ⟨hbb, CategoryTheory.dualityAntiEquivalence D β _ _ hbb hbb (fun L hL => hβ L hL.1) (fun L hL => hβ L hL.1),
       rfl⟩⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

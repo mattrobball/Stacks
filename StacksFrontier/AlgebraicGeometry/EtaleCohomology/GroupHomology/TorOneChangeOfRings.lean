@@ -73,7 +73,7 @@ theorem finiteTypeCompletedAction_of_forall_eq_one (N : FiniteTypeContinuousModu
       rfl
   rw [finiteTypeCompletedAction, toAddMonoidEnd_eq _ _ topSubgroup hU,
     augmentation_eq topSubgroup]
-  induction eval topSubgroup a using MonoidAlgebra.induction_linear with
+  induction GroupHomology.CompletedGroupAlgebra.eval topSubgroup a using MonoidAlgebra.induction_linear with
   | zero => rw [map_zero, map_zero, ULift.zero_down, zero_smul]; rfl
   | add p q hp hq =>
     rw [map_add, map_add, ULift.add_down, add_smul]
@@ -88,7 +88,7 @@ theorem finiteTypeCompletedAction_of_forall_eq_one (N : FiniteTypeContinuousModu
 theorem finiteTypeCompletedAction_res (π : G →ₜ* Q) (N : FiniteTypeContinuousModule.{0, w, w} Λ Q)
     (a : CompletedGroupAlgebra (ULift.{w} Λ) G) (x : N.obj.obj.obj.V) :
     finiteTypeCompletedAction ((finiteTypeContinuousModuleRes.{0, w, w} Λ π).obj N) a x =
-      finiteTypeCompletedAction N (map (π : G →* Q) π.continuous a) x := by
+      finiteTypeCompletedAction N (GroupHomology.CompletedGroupAlgebra.map (π : G →* Q) π.continuous a) x := by
   obtain ⟨U, hU⟩ := exists_openNormalSubgroup_smul_eq_finiteType N
   have hU' : ∀ g ∈ comapSubgroup (π : G →* Q) π.continuous U,
       ∀ y : ((finiteTypeContinuousModuleRes.{0, w, w} Λ π).obj N).obj.obj.obj.V, g • y = y :=
@@ -118,7 +118,7 @@ theorem finiteTypeCompletedAction_res (π : G →ₜ* Q) (N : FiniteTypeContinuo
       | H g => exact hsingle g 1
   rw [finiteTypeCompletedAction, finiteTypeCompletedAction, toAddMonoidEnd_eq _ _ _ hU',
     toAddMonoidEnd_eq _ _ U hU,
-    eval_map (π : G →* Q) π.continuous (map_mem_of_mem_comapSubgroup _ π.continuous U)]
+    GroupHomology.CompletedGroupAlgebra.eval_map (π : G →* Q) π.continuous (map_mem_of_mem_comapSubgroup _ π.continuous U)]
   exact DFunLike.congr_fun (DFunLike.congr_fun key _) x
 
 end Action
@@ -334,18 +334,18 @@ omit [CompactSpace G] in
 /-- **The connecting map of the restricted sequence on `I → Tor₁^{Λ[[G]]}(res_π X, Λ)`**: it
 sends `x ∈ I` to the class of `x e ∈ K` in `Tor₀^{Λ[[G]]}(res_π K, Λ)`. -/
 theorem leftDerivedδ_trivialTorOneMk (x : augmentationIdealModule (ULift.{w} Λ) G) :
-    ((coinvariantsFunctor (ULift.{w} Λ) G).leftDerivedδ
-        (shortExact_map_freeAugmentationShortComplex π X n₀ hn₀) 0).hom
+    ((CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor (ULift.{w} Λ) G)
+        (shortExact_map_freeAugmentationShortComplex π X n₀ hn₀) 0)).hom
         (trivialTorOneMk π X n₀ hn₀ hX x) =
       ((coinvariantsFunctor (ULift.{w} Λ) G).leftDerivedZeroIsoSelf.inv.app _).hom
         (coinvariantsMk _ _ ((augmentationShortComplexHom π X n₀ hn₀ hX).τ₁.hom x)) := by
-  have nat := (coinvariantsFunctor (ULift.{w} Λ) G).leftDerivedδ_naturality
+  have nat := (CategoryTheory.Functor.leftDerivedδ_naturality (coinvariantsFunctor (ULift.{w} Λ) G)
     (shortExact_augmentationShortComplex _ (trivialProjection_surjective π X n₀ hn₀ hX)
       (ker_trivialProjection π X n₀ hn₀ hX))
     (shortExact_map_freeAugmentationShortComplex π X n₀ hn₀)
-    (augmentationShortComplexHom π X n₀ hn₀ hX) 0
-  have nat' := (congrArg (fun f => f ≫ (coinvariantsFunctor (ULift.{w} Λ) G).leftDerivedδ
-      (shortExact_map_freeAugmentationShortComplex π X n₀ hn₀) 0)
+    (augmentationShortComplexHom π X n₀ hn₀ hX) 0)
+  have nat' := (congrArg (fun f => f ≫ (CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor (ULift.{w} Λ) G)
+      (shortExact_map_freeAugmentationShortComplex π X n₀ hn₀) 0))
       (((coinvariantsFunctor (ULift.{w} Λ) G).leftDerived (0 + 1)).map_id _)).symm.trans nat
   have h := (coinvariantsFunctor (ULift.{w} Λ) G).leftDerivedZeroIsoSelf.inv.naturality
     (augmentationShortComplexHom π X n₀ hn₀ hX).τ₁
@@ -360,7 +360,7 @@ theorem leftDerivedδ_trivialTorOneMk (x : augmentationIdealModule (ULift.{w} Λ
 /-- The map `I_G → I_Q` of augmentation ideals induced by `π`. -/
 def augmentationIdealMap :
     augmentationIdealModule (ULift.{w} Λ) G →+ augmentationIdealModule (ULift.{w} Λ) Q where
-  toFun x := ⟨map (π : G →* Q) π.continuous x,
+  toFun x := ⟨GroupHomology.CompletedGroupAlgebra.map (π : G →* Q) π.continuous x,
     (augmentation_map _ _ (x : CompletedGroupAlgebra (ULift.{w} Λ) G)).trans x.property⟩
   map_zero' := Subtype.ext (map_zero _)
   map_add' x y := Subtype.ext (map_add _ (x : CompletedGroupAlgebra (ULift.{w} Λ) G) y)
@@ -369,7 +369,7 @@ omit [Finite Λ] [CompactSpace Q] [DiscreteTopology Q] [CompactSpace G] in
 /-- `augmentationIdealMap` is `map π` on the underlying elements. -/
 theorem coe_augmentationIdealMap (x : augmentationIdealModule (ULift.{w} Λ) G) :
     (augmentationIdealMap π x : CompletedGroupAlgebra (ULift.{w} Λ) Q) =
-      map (π : G →* Q) π.continuous x :=
+      GroupHomology.CompletedGroupAlgebra.map (π : G →* Q) π.continuous x :=
   rfl
 
 omit [CompactSpace G] in
@@ -391,12 +391,12 @@ theorem augmentationShortComplexHom_τ₁_augmentationIdealMap
   have h3 := finiteTypeCompletedAction_res π (freeModule Λ Q 1)
     (x : CompletedGroupAlgebra (ULift.{w} Λ) G) (freeGenerator X n₀ hn₀)
   have h4 := finiteTypeCompletedAction_res (ContinuousMonoidHom.id Q) (freeModule Λ Q 1)
-    (map (π : G →* Q) π.continuous x) (freeGenerator X n₀ hn₀)
-  have h5 : map ((ContinuousMonoidHom.id Q : Q →ₜ* Q) : Q →* Q)
-      (ContinuousMonoidHom.id Q).continuous (map (π : G →* Q) π.continuous
+    (GroupHomology.CompletedGroupAlgebra.map (π : G →* Q) π.continuous x) (freeGenerator X n₀ hn₀)
+  have h5 : GroupHomology.CompletedGroupAlgebra.map ((ContinuousMonoidHom.id Q : Q →ₜ* Q) : Q →* Q)
+      (ContinuousMonoidHom.id Q).continuous (GroupHomology.CompletedGroupAlgebra.map (π : G →* Q) π.continuous
         (x : CompletedGroupAlgebra (ULift.{w} Λ) G)) =
-      map (π : G →* Q) π.continuous x :=
-    (map_congr _ continuous_id rfl _).trans (map_id _)
+      GroupHomology.CompletedGroupAlgebra.map (π : G →* Q) π.continuous x :=
+    (GroupHomology.CompletedGroupAlgebra.map_congr _ continuous_id rfl _).trans (GroupHomology.CompletedGroupAlgebra.map_id _)
   exact h1.trans (h3.trans ((congrArg (fun b => finiteTypeCompletedAction (freeModule Λ Q 1) b
     (freeGenerator X n₀ hn₀)) h5.symm).trans (h4.symm.trans h2.symm)))
 
@@ -427,8 +427,8 @@ theorem app_one_trivialTorOneMk
   have hE := shortExact_map_freeAugmentationShortComplex (ContinuousMonoidHom.id Q) X n₀ hn₀
   have : Projective ((resCompleted (ContinuousMonoidHom.id Q)).obj (freeModule Λ Q 1)) :=
     projective_freeModule Λ Q 1
-  have hmono : Mono ((coinvariantsFunctor (ULift.{w} Λ) Q).leftDerivedδ hE 0) :=
-    ((coinvariantsFunctor (ULift.{w} Λ) Q).leftDerived_exact_δ₁ hE 0).mono_g
+  have hmono : Mono ((CategoryTheory.Functor.leftDerivedδ (coinvariantsFunctor (ULift.{w} Λ) Q) hE 0)) :=
+    ((CategoryTheory.Functor.leftDerived_exact_δ₁ (coinvariantsFunctor (ULift.{w} Λ) Q) hE 0)).mono_g
       (IsZero.eq_of_src
         ((coinvariantsFunctor (ULift.{w} Λ) Q).isZero_leftDerived_obj_projective_succ 0
           ((resCompleted (ContinuousMonoidHom.id Q)).obj (freeModule Λ Q 1))) _ _)

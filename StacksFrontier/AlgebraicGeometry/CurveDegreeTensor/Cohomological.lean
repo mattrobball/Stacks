@@ -91,13 +91,15 @@ same term, and the choice there is explained in that file's implementation notes
 * [Stacks Project, Tag 0FDK](https://stacks.math.columbia.edu/tag/0FDK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The rank of a tensor product is the product of the ranks.** For `ℰ` and `𝒱` finite locally
 free of constant ranks `m` and `n`, the tensor product `ℰ ⊗ 𝒱` is finite locally free of
@@ -112,7 +114,7 @@ factors are `m` and `n` at every point, so the fibre rank of the tensor product 
 `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_forall_fiberRank_eq`
 converts that back into a rank. -/
 public theorem SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf
-    (X : Scheme.{u}) (E V : X.Modules) (m n : ℕ)
+    (X : AlgebraicGeometry.Scheme.{u}) (E V : X.Modules) (m n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E m]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V n] :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -183,7 +185,7 @@ arithmetic. -/
 @[stacks 0AYX "on a proper curve; the whole tag, on a proper scheme of dimension at most one, \
 is AlgebraicGeometry.curveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one"]
 public theorem curveDegree_tensorSheaf_eq_add
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (E V : X.Modules) (n m : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V m] :
@@ -192,9 +194,9 @@ public theorem curveDegree_tensorSheaf_eq_add
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))) (n * m)
         (SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf X E V n m) =
       (m : ℤ) * curveDegree k f hdim E n + (n : ℤ) * curveDegree k f hdim V m := by
-  have hcV : SheafOfModules.IsCoherent V :=
+  have hcV : Root.SheafOfModules.IsCoherent V :=
     SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f V m
-  have hO : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+  have hO : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f _ 1
   obtain ⟨hT, hchi⟩ :=
     @exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_h02O6
@@ -218,3 +220,4 @@ public theorem curveDegree_tensorSheaf_eq_add
 end AlgebraicGeometry
 
 end
+end Stacks

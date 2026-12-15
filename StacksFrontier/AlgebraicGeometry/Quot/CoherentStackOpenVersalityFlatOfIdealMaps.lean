@@ -25,9 +25,10 @@ follows from the ideal-square compatibility of `relativeSquareIdealMap` alone.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 
 universe u
 
@@ -50,3 +51,4 @@ theorem isOpenVersality_coherentCFG_of_isFlat_of_relativeIdealSquareCompatibleOf
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

@@ -145,7 +145,7 @@ lemma germ_eq_of_restrictToSubset_eq {F : X.Presheaf (Type u)} {Z : Set X} {U U'
     {hZU : Z ⊆ (U : Set X)} {hZU' : Z ⊆ (U' : Set X)} {s : F.obj (op U)} {s' : F.obj (op U')}
     (h : restrictToSubset F hZU s = restrictToSubset F hZU' s') {x : X} (hx : x ∈ Z) :
     F.germ U x (hZU hx) s = F.germ U' x (hZU' hx) s' :=
-  germ_eq_of_germs_eq (congrArg (fun σ ↦ σ.val ⟨⟨x, hx⟩, trivial⟩) h)
+  germ_eq_of_germs_eq (congrArg (fun σ ↦ σ.val ⟨⟨x, hx⟩, _root_.trivial⟩) h)
 
 /-! ### The germ-agreement locus -/
 
@@ -212,10 +212,10 @@ lemma exists_isOpen_apply_eq_germ (F : X.Presheaf (Type u)) {Z : Set X} (σ : se
     {z : X} (hz : z ∈ Z) :
     ∃ (U : Opens X) (_ : z ∈ U) (s : F.obj (op U)),
       ∀ (x : X) (hxZ : x ∈ Z) (hxU : x ∈ U),
-        σ.val ⟨⟨x, hxZ⟩, trivial⟩ = ⟨x, F.germ U x hxU s⟩ := by
+        σ.val ⟨⟨x, hxZ⟩, _root_.trivial⟩ = ⟨x, F.germ U x hxU s⟩ := by
   obtain ⟨W, hzW, i, V, hV, s, hs⟩ :=
     GermPullback.exists_repr σ
-      (show (⟨z, hz⟩ : ↥(TopCat.of Z)) ∈ (⊤ : Opens (TopCat.of Z)) from trivial)
+      (show (⟨z, hz⟩ : ↥(TopCat.of Z)) ∈ (⊤ : Opens (TopCat.of Z)) from _root_.trivial)
   obtain ⟨A, hA, hAW⟩ := isOpen_induced_iff.mp W.isOpen
   refine ⟨⟨A, hA⟩ ⊓ V, ⟨(Set.ext_iff.mp hAW ⟨z, hz⟩).mpr hzW, hV ⟨⟨z, hz⟩, hzW⟩⟩,
     F.map (Opens.infLERight ⟨A, hA⟩ V).op s, fun x hxZ hxU ↦ ?_⟩

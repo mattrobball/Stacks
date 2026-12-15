@@ -26,8 +26,8 @@ restriction.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -38,7 +38,7 @@ universe u
 namespace CategoryTheory.ObjectProperty
 
 /-- The unit of an adjunction restricted to full subcategories along its lifts. -/
-theorem restrictFullyFaithful_lift_unit_app_hom {C₁ C₂ : Type*} [Category C₁] [Category C₂]
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.restrictFullyFaithful_lift_unit_app_hom {C₁ C₂ : Type*} [Category C₁] [Category C₂]
     {P₁ : ObjectProperty C₁} {P₂ : ObjectProperty C₂} {L : C₁ ⥤ C₂} {R : C₂ ⥤ C₁} (adj : L ⊣ R)
     (hL : ∀ X : P₁.FullSubcategory, P₂ ((P₁.ι ⋙ L).obj X))
     (hR : ∀ Y : P₂.FullSubcategory, P₁ ((P₂.ι ⋙ R).obj Y)) (X : P₁.FullSubcategory) :
@@ -82,26 +82,26 @@ theorem homotopyAdjunction_unit_app_quotient_leftAdjointUniq {𝒜 ℬ : Type*} 
     [F'.Additive] [G.Additive] (adj : F ⊣ G) (adj' : F' ⊣ G) (M : CochainComplex 𝒜 ℤ) :
     (Stacks.SmallDerivedCategory.homotopyAdjunction adj).unit.app
         ((HomotopyCategory.quotient _ _).obj M) =
-      (Adjunction.mapHomotopyCategoryAdjunction adj' (ComplexShape.up ℤ)).unit.app
+      (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj' (ComplexShape.up ℤ)).unit.app
           ((HomotopyCategory.quotient _ _).obj M) ≫
         (G.mapHomotopyCategory (ComplexShape.up ℤ)).map
           ((Stacks.Homology.mapHomotopyCategoryIso (adj.leftAdjointUniq adj').symm
             (ComplexShape.up ℤ)).hom.app ((HomotopyCategory.quotient _ _).obj M)) := by
   rw [Stacks.SmallDerivedCategory.homotopyAdjunction_unit_app_quotient,
-    Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient]
+    CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient]
   simp only [Functor.mapHomotopyCategoryFactors, Stacks.Homology.mapHomotopyCategoryIso,
     Quotient.lift.isLift_inv, Iso.symm_hom]
   have key : (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map
-      ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app M) =
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app M) =
       (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).map
-        ((adj'.mapHomologicalComplexAdjunction (ComplexShape.up ℤ)).unit.app M ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj' (ComplexShape.up ℤ))).unit.app M ≫
           (G.mapHomologicalComplex _).map ((NatTrans.mapHomologicalComplex
             (adj.leftAdjointUniq adj').inv (ComplexShape.up ℤ)).app M)) := by
     congr 1
     ext n
     simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
       NatTrans.mapHomologicalComplex_app_f, Adjunction.leftAdjointUniq_inv_app]
-    dsimp [Adjunction.mapHomologicalComplex, Adjunction.mapHomologicalComplexAdjunction]
+    dsimp [CategoryTheory.Adjunction.mapHomologicalComplex, CategoryTheory.Adjunction.mapHomologicalComplexAdjunction]
     exact (Adjunction.unit_leftAdjointUniq_hom_app adj' adj (M.X n)).symm
   exact (comp_id_comp_map_id (G.mapHomotopyCategory (ComplexShape.up ℤ)) _).trans
     (key.trans (Functor.map_comp _ _ _))
@@ -117,7 +117,7 @@ theorem derivedRestrictAdjointIso_inv_app_Qh (K : HomotopyCategory X.Modules (Co
       DerivedCategory.Qh.map ((Stacks.Homology.mapHomotopyCategoryIso
         (Scheme.Modules.restrictFunctorIsoPullback j).symm (ComplexShape.up ℤ)).hom.app K) := by
   obtain ⟨M, rfl⟩ : ∃ M, (HomotopyCategory.quotient _ _).obj M = K := ⟨K.as, rfl⟩
-  refine Adjunction.eq_of_unit_comp_map_eq (derivedAdjunction j) ?_
+  refine CategoryTheory.Adjunction.eq_of_unit_comp_map_eq (derivedAdjunction j) ?_
   have H1 := Adjunction.unit_leftAdjointUniq_hom_app (derivedAdjunction j)
     (OpenImmersion.derivedRestrictPushforwardAdjunction j)
     (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj M))
@@ -205,7 +205,7 @@ theorem restrictedDerivedRestrictAdjointIso_hom_app_hom [CompactSpace U] [QuasiS
     [CompactSpace X] [QuasiSeparatedSpace X] (K : quasiCoherentDerivedCategory X) :
     ((restrictedDerivedRestrictAdjointIso j).hom.app K).hom =
       (derivedRestrictAdjointIso j).hom.app K.obj := by
-  refine Adjunction.eq_of_unit_comp_map_eq (OpenImmersion.derivedRestrictPushforwardAdjunction j) ?_
+  refine CategoryTheory.Adjunction.eq_of_unit_comp_map_eq (OpenImmersion.derivedRestrictPushforwardAdjunction j) ?_
   have h := congrArg InducedCategory.Hom.hom
     (Adjunction.unit_leftAdjointUniq_hom_app
       (OpenImmersion.quasiCoherentDerivedRestrictAdjunction j
@@ -214,8 +214,8 @@ theorem restrictedDerivedRestrictAdjointIso_hom_app_hom [CompactSpace U] [QuasiS
       (quasiCoherentDerivedAdjunction j (isQuasicoherent_homology_derivedPullback' j)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs j)) K)
   rw [ObjectProperty.FullSubcategory.comp_hom] at h
-  erw [ObjectProperty.restrictFullyFaithful_lift_unit_app_hom,
-    ObjectProperty.restrictFullyFaithful_lift_unit_app_hom] at h
+  erw [CategoryTheory.ObjectProperty.restrictFullyFaithful_lift_unit_app_hom,
+    CategoryTheory.ObjectProperty.restrictFullyFaithful_lift_unit_app_hom] at h
   exact h.trans (Adjunction.unit_leftAdjointUniq_hom_app
     (OpenImmersion.derivedRestrictPushforwardAdjunction j) (derivedAdjunction j) K.obj).symm
 

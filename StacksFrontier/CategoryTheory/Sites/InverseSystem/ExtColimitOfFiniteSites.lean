@@ -57,13 +57,12 @@ inverse images, which then cancels.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open CategoryTheory.Sites.InverseSystem
 
 universe v u w a b
 
 namespace Stacks.WeakSites.ExtColimit
 
-open InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
+open InverseSystemOfFiniteSites _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
 
 /-- **The transpose of a transition of inverse images is invertible.** For adjunctions
 `L ⊣ R`, `L' ⊣ R'`, `Lf ⊣ Pf` and a comparison `e : Pf ⋙ R ≅ R'`, the map `L F ⟶ Pf (L' F)`
@@ -217,7 +216,7 @@ theorem pullback_leg_compat {k j : D.I} (a : k ⟶ j) {X : Sheaf (D.J j) Ab.{max
   apply ((colimitAdj.{v, u, w} D uC K j).homEquiv _ _).injective
   rw [Equiv.apply_symm_apply,
     ← cancel_mono ((colimitPushforwardCompIso.{v, u, w} D uC hu K a).inv.app Z)]
-  refine (leftAdjointUniq_ofNatIsoRight_homEquiv_inv
+  refine (CategoryTheory.leftAdjointUniq_ofNatIsoRight_homEquiv_inv
     (abelianSheafAdjunction.{v, u, max u v w, max u v w} D a) (colimitAdj.{v, u, w} D uC K k)
     (colimitAdj.{v, u, w} D uC K j) (colimitPushforwardCompIso.{v, u, w} D uC hu K a) _).trans ?_
   rw [Adjunction.comp_homEquiv, Equiv.trans_apply, Adjunction.homEquiv_naturality_left,
@@ -245,7 +244,7 @@ theorem systemLeg_compat {F : AbelianSheafSystem.{v, u, max u v w, max u v w} D}
   rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom,
     NatTrans.comp_app, NatTrans.comp_app]
   change (ι j).app V = _
-  rw [hc, colimitPushforwardCompIso, sheafPushforwardContinuousComp'_hom_app_app, eqToHom_map]
+  rw [hc, colimitPushforwardCompIso, CategoryTheory.sheafPushforwardContinuousComp'_hom_app_app, eqToHom_map]
   rfl
 
 variable (D uC K) in
@@ -316,7 +315,7 @@ theorem ψ_comp {A B E : Over i} (f : A ⟶ B) (g : B ⟶ E) :
     |>.injective
   rw [Equiv.apply_symm_apply]
   dsimp only [abelianSheafPullbackCompIso]
-  rw [Adjunction.homEquiv_leftAdjointUniq_inv_app_comp, Adjunction.homEquiv_ofNatIsoRight_apply,
+  rw [CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp, Adjunction.homEquiv_ofNatIsoRight_apply,
     Adjunction.comp_homEquiv]
   change ((abelianSheafAdjunction.{v, u, max u v w, max u v w} D g.left).homEquiv _ _)
     (((abelianSheafAdjunction.{v, u, max u v w, max u v w} D f.left).homEquiv _ _)
@@ -898,7 +897,7 @@ theorem overPushforwardIso_inv_app_app {A B : Over i} (f : A ⟶ B)
   let := D.continuous B.hom
   let := D.continuous (f.left ≫ B.hom)
   rw [overPushforwardIso, Iso.trans_inv, NatTrans.comp_app, ObjectProperty.FullSubcategory.comp_hom,
-    NatTrans.comp_app, eqToIso.inv, eqToHom_app, sheafEqToHom_hom_app,
+    NatTrans.comp_app, eqToIso.inv, eqToHom_app, CategoryTheory.sheafEqToHom_hom_app,
     abelianSheafPushforwardCompIso_inv_app_hom_app, eqToHom_map, eqToHom_map]
   exact eqToHom_trans _ _
 
@@ -1018,8 +1017,8 @@ theorem overLeg_comp {A B : Over i} (f : A ⟶ B) :
   simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app]
   rw [overPushforwardIso_inv_app_app, abelianSheafPushforward_map_hom, Functor.whiskerLeft_app]
   dsimp only [colimitPushforwardCompIso]
-  rw [sheafPushforwardContinuousComp'_inv_app_app, sheafPushforwardContinuousComp'_inv_app_app,
-    sheafPushforwardContinuousComp'_hom_app_app]
+  rw [CategoryTheory.sheafPushforwardContinuousComp'_inv_app_app, CategoryTheory.sheafPushforwardContinuousComp'_inv_app_app,
+    CategoryTheory.sheafPushforwardContinuousComp'_hom_app_app]
   simp only [eqToHom_map]
   exact eqToHom_three _ _ _ _
 

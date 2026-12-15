@@ -49,17 +49,20 @@ The scalar tower for that particular module structure holds by `rfl`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Restriction of sections of a sheaf of modules, as a linear map after restricting
 scalars along the corresponding restriction map of functions. -/
-noncomputable def restrictionLinearMap {X : Scheme.{u}} (M : X.Modules) {U V : X.Opens}
+noncomputable def restrictionLinearMap {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {U V : X.Opens}
     (i : U ⟶ V) :
     letI : Module Γ(X, V) Γ(M, U) := Module.compHom Γ(M, U) (X.presheaf.map i.op).hom
     Γ(M, V) →ₗ[Γ(X, V)] Γ(M, U) := by
@@ -74,7 +77,7 @@ end Scheme.Modules
 /-- On a quasi-compact, quasi-separated open, restriction of sections of a quasi-coherent
 module to a principal open is localization at the defining function. -/
 @[stacks 01P7 "quasi-coherent modules", ega "III 1.4.5" "H⁰, L = 𝒪_X, qcqs"]
-theorem isLocalizedModule_restriction_basicOpen_of_qcqs {X : Scheme.{u}} (M : X.Modules)
+theorem isLocalizedModule_restriction_basicOpen_of_qcqs {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     [M.IsQuasicoherent] {U : X.Opens} (hU : IsCompact U.carrier) (hU' : IsQuasiSeparated U.carrier)
     (f : Γ(X, U)) :
     letI : Module Γ(X, U) Γ(M, X.basicOpen f) :=
@@ -101,3 +104,4 @@ add_to_ega "III 1.4.6" "degree zero, F = O_X" AlgebraicGeometry.isLocalization_b
 add_to_ega "III 2.1.2" "special case" AlgebraicGeometry.isLocalization_basicOpen_of_qcqs
 
 end AlgebraicGeometry
+end Stacks

@@ -59,13 +59,12 @@ first variable with `CorepSections` keeps each declaration within the default he
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open CategoryTheory.Sites.InverseSystem
 
 universe v u w w₁ w₂ w₃ w₄ w₅
 
 namespace Stacks.WeakSites.ExtColimit
 
-open InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
+open InverseSystemOfFiniteSites _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
   Stacks.Sites.FreeRepresentable
 
 section Corepresenting
@@ -654,7 +653,7 @@ theorem lg_levelSection (A : Over i) :
   refine (abelianSheafAdjunction_homEquiv_hom_app_apply A.hom (overLeg D uC hu K P A) s).symm.trans
     (h2.trans ?_)
   let := D.continuous A.hom
-  exact ConcreteCategory.congr_hom (sheafPushforwardContinuousComp'_inv_app_app (hu A.hom)
+  exact ConcreteCategory.congr_hom (CategoryTheory.sheafPushforwardContinuousComp'_inv_app_app (hu A.hom)
     (D.J i) (D.J A.left) K.toGrothendieck ((colimitPullback.{v, u, w} D uC K i).obj P) X)
     (topSection hu K X P s)
 

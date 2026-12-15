@@ -33,11 +33,12 @@ sections are *free*: a projective module over a local ring is free.
 * [Stacks Project, Tag 0593](https://stacks.math.columbia.edu/tag/0593)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -132,3 +133,4 @@ theorem exists_etale_neighborhood_with_free_globalSections_of_projective
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -188,7 +188,7 @@ lemma isIso_homologyComparison_of_isIso_derivedHomologyComparison_app
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))) :
     IsIso (homologyComparison F I q) := by
   have hα : IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hA).2
       (D := DerivedCategory A) (L := DerivedCategory.Qh) R α I hI
   refine isIso_homologyComparison_of_isIso_homotopyHomologyComparisonToDerived_app F I q ?_

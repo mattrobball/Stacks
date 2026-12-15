@@ -48,9 +48,10 @@ models of extension of scalars.
 * [Stacks Project, Tag 0BZJ](https://stacks.math.columbia.edu/tag/0BZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open RingTheory.TorIndependence
 open StacksDraft.DerivedRingEquivIso
@@ -397,3 +398,4 @@ theorem PolynomialPresentation.nonempty_upperShriekFunctor_comp_iso_of_torIndepe
 end Dualizing
 
 end
+end Stacks

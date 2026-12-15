@@ -22,20 +22,22 @@ open subscheme of `S` is represented by that open as an object of the small éta
   is the presheaf represented by that open in the small étale site.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
 /-- **The canonical functor from the small étale site of `S` to the schemes over `S` is fully
 faithful.** The small étale site is a full subcategory of the big étale slice over `S`, and
 `CategoryTheory.Over.post` of a fully faithful functor is fully faithful. -/
-def SmallEtale.toOverFullyFaithful (S : Scheme.{u}) (hS : B.Contains S) :
+def SmallEtale.toOverFullyFaithful (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (SmallEtale.toOver B S hS).FullyFaithful := by
   letI : B.inclusion.Full := ObjectProperty.full_ι _
   letI : B.inclusion.Faithful := ObjectProperty.faithful_ι _
@@ -59,7 +61,7 @@ at `max u w`, at or above the universe `u` of the schemes, but the comparison it
 of `w`, and at `w := u` — the sections universe of the small étale ringed topos, which is where
 Stacks 04IE for this site is stated — the lift is removed again by
 `CategoryTheory.uliftYonedaIsoYoneda`. -/
-def SmallEtale.representablePresheafIso (S : Scheme.{u}) (hS : B.Contains S)
+def SmallEtale.representablePresheafIso (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A : SmallEtale B S hS) :
     (SmallEtale.toOver B S hS).op ⋙
         uliftYoneda.{w}.obj ((SmallEtale.toOver B S hS).obj A) ≅
@@ -88,7 +90,7 @@ This is `AlgebraicGeometry.SmallEtale.representablePresheafIso` at that object, 
 that `AlgebraicGeometry.SmallEtale.toOver` sends it back to `V` with its open immersion into `S`.
 The sections universe `w` is free, for the reason recorded there; the presheaf represented by the
 open is `AlgebraicGeometry.openRepresentable'`, which allows every sections universe `max u w`. -/
-def SmallEtale.openRepresentableIso (S : Scheme.{u}) (hS : B.Contains S) (W : S.Opens) :
+def SmallEtale.openRepresentableIso (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : S.Opens) :
     openRepresentable'.{u, w} B S hS W ≅
       (uliftYoneda.{max u w} (C := SmallEtale B S hS)).obj
         ((opensToBoundedEtale B S hS).obj W) :=
@@ -98,3 +100,4 @@ def SmallEtale.openRepresentableIso (S : Scheme.{u}) (hS : B.Contains S) (W : S.
 end AlgebraicGeometry
 
 end
+end Stacks

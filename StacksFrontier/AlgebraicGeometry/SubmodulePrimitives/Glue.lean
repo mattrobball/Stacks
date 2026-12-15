@@ -109,8 +109,8 @@ theorem isFiniteType_glueOfRestricted {ι : Type u} (W : ι → X.Opens)
 theorem isCoherent_glueOfRestricted {ι : Type u} (W : ι → X.Opens)
     (P : ∀ i, (F.restrict (W i).ι).Submodule)
     (hagree : Agree W fun i => coRestrict (W i).ι (P i)) (hcov : iSup W = ⊤)
-    (h : ∀ i, (P i).toSheafOfModules.IsCoherent) :
-    ((glueOfRestricted W P).toSheafOfModules).IsCoherent := by
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (P i).toSheafOfModules)) :
+    (Root.SheafOfModules.IsCoherent ((glueOfRestricted W P).toSheafOfModules)) := by
   refine isCoherent_glue W _ hagree hcov fun i => ?_
   rw [restrictTo_coRestrict]
   exact h i

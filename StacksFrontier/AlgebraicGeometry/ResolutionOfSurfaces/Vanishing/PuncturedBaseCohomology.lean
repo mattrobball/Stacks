@@ -128,20 +128,22 @@ convention `K[n]ⁱ = K^{n+i}` puts it in degree `1`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 
-variable {A : Type u} [CommRing A] (X : Scheme.{u}) (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- An object of `D(A)` **is** `Rf_*𝒪_X`, for a morphism `f : X ⟶ Spec A` with affine target,
 when it has no cohomology in negative degrees and its cohomology in degree `n ≥ 0` is
@@ -267,3 +269,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

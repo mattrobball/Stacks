@@ -49,9 +49,10 @@ extension of scalars, and carries no attribute.
 * [Stacks Project, Tag 0C0H](https://stacks.math.columbia.edu/tag/0C0H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -167,3 +168,4 @@ theorem upperShriekFunctor_iso_derivedExtensionScalars_of_bijective
 end Dualizing
 
 end
+end Stacks

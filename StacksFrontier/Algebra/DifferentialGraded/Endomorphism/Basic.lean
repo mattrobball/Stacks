@@ -43,7 +43,8 @@ homomorphisms is the general one of
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+namespace Stacks
+open CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u
 
@@ -92,19 +93,20 @@ differential graded module structures on `M` with their Leibniz rule, is
 `DifferentialGraded.LeftModule.toEndomorphismHom_spec_surjective_eq_iff`. -/
 noncomputable def leftActionEquivHom (A : DifferentialGradedAlgebra R)
     (M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    { e : A.LeftAction M ≃ A.Hom (endomorphismDGA M).algebra //
+    { e : A.LeftAction M ≃ A.Hom (Stacks.CochainComplex.endomorphismDGA M).algebra //
       ∀ (L : A.LeftAction M) (n : ℤ) (a : A.grading n),
-        (endomorphismDGA M).cochainEquiv n
+        (Stacks.CochainComplex.endomorphismDGA M).cochainEquiv n
           ⟨(e L).toAlgebraHom a, (e L).map_grading n a a.property⟩ = L.action n a } := by
   refine ⟨{
-    toFun := fun L => EndomorphismDGA.ofLeftAction A (endomorphismDGA M) L
-    invFun := fun φ => EndomorphismDGA.toLeftAction A (endomorphismDGA M) φ
+    toFun := fun L => Stacks.CochainComplex.EndomorphismDGA.ofLeftAction A (Stacks.CochainComplex.endomorphismDGA M) L
+    invFun := fun φ => Stacks.CochainComplex.EndomorphismDGA.toLeftAction A (Stacks.CochainComplex.endomorphismDGA M) φ
     left_inv := fun L => LeftAction.ext_action fun n a =>
-      EndomorphismDGA.ofLeftAction_cochainEquiv A (endomorphismDGA M) L n a
+      Stacks.CochainComplex.EndomorphismDGA.ofLeftAction_cochainEquiv A (Stacks.CochainComplex.endomorphismDGA M) L n a
     right_inv := fun φ =>
-      EndomorphismDGA.hom_ext A
-        (EndomorphismDGA.toAlgHom_toLeftAction A (endomorphismDGA M) φ) }, ?_⟩
+      Stacks.CochainComplex.EndomorphismDGA.hom_ext A
+        (Stacks.CochainComplex.EndomorphismDGA.toAlgHom_toLeftAction A (Stacks.CochainComplex.endomorphismDGA M) φ) }, ?_⟩
   intro L n a
-  exact EndomorphismDGA.ofLeftAction_cochainEquiv A (endomorphismDGA M) L n a
+  exact Stacks.CochainComplex.EndomorphismDGA.ofLeftAction_cochainEquiv A (Stacks.CochainComplex.endomorphismDGA M) L n a
 
 end DifferentialGradedAlgebra
+end Stacks

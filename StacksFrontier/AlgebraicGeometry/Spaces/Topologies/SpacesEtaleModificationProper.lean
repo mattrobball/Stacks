@@ -48,13 +48,15 @@ glueing functors live.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z E : AlgebraicSpaces B S hS} (f : Y ⟶ X) (i : Z ⟶ X) (j : E ⟶ Y) (g : E ⟶ Z)
 
 /-- **[Stacks, Tag 0GFY].** Let `S` be a scheme, let `f : Y ⟶ X` be a proper morphism of
@@ -94,3 +96,4 @@ theorem isEquivalence_spacesEtaleModificationRestriction_of_isProper
   isEquivalence_spacesEtaleModificationRestriction_of_isEquivalence B S hS f i j g sq.w
 
 end AlgebraicGeometry.Space
+end Stacks

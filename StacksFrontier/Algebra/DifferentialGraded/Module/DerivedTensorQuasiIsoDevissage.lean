@@ -74,9 +74,10 @@ preserves direct sums.
   [Tag 09S4](https://stacks.math.columbia.edu/tag/09S4).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -332,3 +333,4 @@ def derivedTensorFunctorCompIsoOfKFlat' {A B C : DifferentialGradedAlgebra.{u, u
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

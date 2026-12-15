@@ -43,7 +43,8 @@ every element outside the maximal ideal is a unit.
 
 @[expose] public section
 
-open AlgebraicGeometry MvPolynomial Stacks.SquareZero
+namespace Stacks
+open _root_.AlgebraicGeometry MvPolynomial Stacks.SquareZero
 
 universe u
 
@@ -92,7 +93,7 @@ private theorem associatedPrimeStacks_of_linearEquiv {R M N : Type*} [CommRing R
 nilpotent. -/
 @[stacks 05AI "locally nilpotent maximal ideal"]
 theorem maximalIdeal_locallyNilpotent (k : Type u) [Field k] :
-    (IsLocalRing.maximalIdeal (S k)).LocallyNilpotent := by
+    (Stacks.Ideal.LocallyNilpotent (IsLocalRing.maximalIdeal (S k))) := by
   rw [maximalIdeal_eq_nilradical k]
   exact fun _ => mem_nilradical.mp
 
@@ -155,3 +156,4 @@ theorem spectrum_associatedPoints_eq_empty (k : Type u) [Field k] :
   exact no_maximalIdeal_annihilator k s ((bot_colon_span_singleton_eq_annElem s).symm.trans hs)
 
 end AlgebraicGeometry
+end Stacks

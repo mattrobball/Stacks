@@ -41,13 +41,15 @@ nonzerodivisor generates. The section of the open subscheme is
 * [Stacks Project, Tag 01WS](https://stacks.math.columbia.edu/tag/01WS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatteningSituation
 
@@ -60,7 +62,7 @@ theorem freeOnSurjectiveOpen_local (D : FlatteningSituation.{u})
     (h : ∀ i, (E.restrict (W i) (hW i)).P (E.restrict (W i) (hW i)).f
       (E.restrict (W i) (hW i)).F) :
     E.P E.f E.F := by
-  have hEP' : ∀ {Y T : Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules),
+  have hEP' : ∀ {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules),
       E.P g G = FreeOnSurjectiveOpen g G := fun {Y T} g G ↦
     congrFun (congrFun (congrFun (congrFun hEP Y) T) g) G
   rw [hEP']
@@ -88,29 +90,29 @@ theorem isSolvable_of_constantRank (D : FlatteningSituation.{u}) (r : ℕ)
   obtain ⟨V, hyV, g, -, hgideal⟩ :=
     Stacks.CartierAffineLocal.exists_affineOpen_nonZeroDivisor (exceptionalIdeal C)
       inferInstance y
-  have : IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
   have hVle : (⊤ : V.val.toScheme.Opens) ≤ V.val.ι ⁻¹ᵁ V.val := fun v _ ↦ v.property
   set a : Γ(V.val.toScheme, ⊤) := V.val.ι.appLE V.val ⊤ hVle g with ha
   -- The inverse image of the distinguished open is the basic open of that nonzerodivisor.
   have hbasic : (V.val.ι ⁻¹ᵁ (blowUpToBase C ⁻¹ᵁ D.U) : V.val.toScheme.Opens) =
       V.val.toScheme.basicOpen a := by
-    rw [ha, Scheme.basicOpen_appLE, top_inf_eq]
+    rw [ha, AlgebraicGeometry.Scheme.basicOpen_appLE, top_inf_eq]
     refine TopologicalSpace.Opens.ext (Set.ext fun v ↦ ?_)
     change (blowUpToBase C).base (V.val.ι.base v) ∈ D.U ↔ V.val.ι.base v ∈ (blowUp C).basicOpen g
     have hsupp : V.val.ι.base v ∈ ((exceptionalIdeal C).support : Set (blowUp C)) ↔
         ¬ ((blowUpToBase C).base (V.val.ι.base v) ∈ D.U) := by
       rw [hbdry]
       exact Iff.rfl
-    have h1 := Scheme.IdealSheafData.mem_support_iff_of_mem
+    have h1 := AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem
       (I := exceptionalIdeal C) (U := V) v.property
-    rw [hgideal, Scheme.zeroLocus_span, Scheme.mem_zeroLocus_iff] at h1
+    rw [hgideal, AlgebraicGeometry.Scheme.zeroLocus_span, AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at h1
     have hzl : V.val.ι.base v ∈ ((exceptionalIdeal C).support : Set (blowUp C)) ↔
         V.val.ι.base v ∉ (blowUp C).basicOpen g := by
       refine h1.trans ⟨fun hz ↦ hz g (Set.mem_singleton g), fun hz t ht ↦ ?_⟩
       rw [Set.mem_singleton_iff] at ht
       exact ht ▸ hz
     exact not_iff_not.mp (hsupp.symm.trans hzl)
-  have : IsAffine (D₁.restrict V.val V.property.isCompact).S := V.property
+  have : AlgebraicGeometry.IsAffine (D₁.restrict V.val V.property.isCompact).S := V.property
   refine ⟨V.val, V.property.isCompact, hyV, D₁.isSolvable_restrict V.val V.property.isCompact ?_⟩
   refine isSolvable_of_affine_of_basicOpen (D₁.restrict V.val V.property.isCompact) a hbasic r
     fun x hx hgen ↦ ?_
@@ -126,3 +128,4 @@ end FlatteningSituation
 end AlgebraicGeometry
 
 end
+end Stacks

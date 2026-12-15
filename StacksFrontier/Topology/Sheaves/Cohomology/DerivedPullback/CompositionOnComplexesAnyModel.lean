@@ -30,7 +30,7 @@ each derived category quantified over, so that they apply at the locally small m
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 /-! ### The same comparisons over an arbitrary model of the derived category
@@ -186,7 +186,7 @@ namespace AlgebraicGeometry
 
 universe u w
 
-attribute [local instance] hasDerivedCategory_ringedSpaceModules
+attribute [local instance] Stacks.AlgebraicGeometry.hasDerivedCategory_ringedSpaceModules
 
 variable {X Y Z : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
   [HasDerivedCategory.{w} Y.Modules] [HasDerivedCategory.{w} Z.Modules]
@@ -196,8 +196,8 @@ variable {X Y Z : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
 composite: the scheme spelling of the category of modules and the ringed-space spelling are
 definitionally equal, and `AlgebraicGeometry.Scheme.Modules.pullback` is degreewise pullback along
 the underlying morphism of ringed spaces. -/
-theorem pullbackComparisonOnComplex_eq_general (P : CochainComplex Y.Modules ℤ) :
-    pullbackComparisonOnComplex f P =
+theorem _root_.Stacks.AlgebraicGeometry.pullbackComparisonOnComplex_eq_general (P : CochainComplex Y.Modules ℤ) :
+    Stacks.AlgebraicGeometry.pullbackComparisonOnComplex f P =
       Stacks.DerivedPullback.Composition.derivedPullbackComparisonOnComplex_general
         f.toLRSHom.toShHom P :=
   rfl

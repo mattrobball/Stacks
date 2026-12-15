@@ -39,9 +39,10 @@ then so do those along every quasi-compact quasi-separated 1-morphism.
 * [Stacks Project, Tag 075H](https://stacks.math.columbia.edu/tag/075H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t
 
@@ -119,7 +120,7 @@ theorem preservedBy_of_affineTarget (M : StackModuleRule.{u, t} B S hS τ)
   obtain ⟨e⟩ := hbc f (c j) (hc j) i F
   refine (M _).prop_of_iso e.symm (haff (hVaff j) P.snd ?_ ?_ _ (h2 P.fst ?_ F hF))
   · exact isQuasiCompactMorphism_baseChange B S hS f (c j) P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hqc
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hqc
   · exact AlgebraicStacks.isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS f (c j) P hP hqs
   · exact AlgebraicStacks.isSmooth_baseChange B S hS (c j) f P hP (hc j)
 
@@ -128,3 +129,4 @@ end StackModuleRule
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

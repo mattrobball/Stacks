@@ -52,11 +52,13 @@ compatibility. An isomorphism of rings is expressed by bijectivity of its ring h
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma stalkMap_eq_eqToHom_of_eq_id {X : AlgebraicGeometry.Scheme.{u}}
     (k : X ⟶ X) (h : k = 𝟙 X) (x : X) :
@@ -404,3 +406,4 @@ theorem weaklyEtale_iff_strictHenselizationMap_bijective
       (h x Ysh Xsh φ g hg hcomm hres)
 
 end AlgebraicGeometry
+end Stacks

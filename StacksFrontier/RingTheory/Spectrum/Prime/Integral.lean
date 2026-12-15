@@ -58,6 +58,7 @@ Two further tags are Mathlib results, recorded here with `add_to_stacks`:
   quasi-finite algebra, of which a module-finite one is an instance.
 -/
 
+namespace Stacks
 @[expose] public section
 
 add_to_stacks 00GU "for any algebra with the going-up property; an integral one has it by
@@ -101,3 +102,4 @@ theorem not_le_and_not_le_of_comap_eq_of_ne
    fun h => hne (eq_of_le_of_comap_eq_of_isIntegral R S q' q hcomap.symm h).symm⟩
 
 end
+end Stacks

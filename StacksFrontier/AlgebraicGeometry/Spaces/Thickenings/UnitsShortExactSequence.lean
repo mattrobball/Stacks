@@ -69,9 +69,10 @@ Sections of the ideal sheaf are sections of the underlying sheaf of modules of
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings (onePlusHomOfSqZero onePlusHomOfSqZero_exact_for
   onePlusHomOfSqZero_injective onePlusHomOfSqZero_map unitsMap_surjective_of_sqZero_ker)
 
@@ -80,8 +81,9 @@ universe u
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-! ### Commutativity of the rings of sections -/
@@ -213,7 +215,7 @@ along the cartesian projection. -/
 theorem thickeningStructureSharp_app_hom (hG : IsFirstOrderThickening B S hS X G)
     (U : SmallEtale B S hS X.obj) :
     ((thickeningStructureSharp B S hS hG).hom.app (op U)).hom =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ((isClosedImmersion_inclusion_of_isThickening B S hS hG.1).rep.snd U.obj.hom)).op).hom :=
   rfl
 
@@ -230,16 +232,16 @@ theorem ker_thickeningStructureSharp_app (hG : IsFirstOrderThickening B S hS X G
 étale chart. -/
 theorem surjective_thickeningStructureSharp_app_of_isAffine
     (hG : IsFirstOrderThickening B S hS X G) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
     Function.Surjective ((thickeningStructureSharp B S hS hG).hom.app (op U)).hom := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       ((isClosedImmersion_inclusion_of_isThickening B S hS hG.1).rep.snd U.obj.hom)) :=
     hG.1.1.2.property U.obj.hom _ _
       ((isClosedImmersion_inclusion_of_isThickening B S hS hG.1).rep.isPullback U.obj.hom)
-  exact Scheme.Hom.app_surjective ((BigFppfOver.toScheme B S hS).map
+  exact AlgebraicGeometry.Scheme.Hom.app_surjective ((BigFppfOver.toScheme B S hS).map
     ((isClosedImmersion_inclusion_of_isThickening B S hS hG.1).rep.snd U.obj.hom)) ⊤
-    (isAffineOpen_top _)
+    (AlgebraicGeometry.isAffineOpen_top _)
 
 /-- Restriction of units along a first-order thickening, as a morphism of sheaves of abelian
 groups from the sheaf of units of the ambient space to the sheaf of units of `i_* 𝒪_G`. -/
@@ -408,3 +410,4 @@ theorem thickeningUnitsShortComplex_shortExact (hG : IsFirstOrderThickening B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

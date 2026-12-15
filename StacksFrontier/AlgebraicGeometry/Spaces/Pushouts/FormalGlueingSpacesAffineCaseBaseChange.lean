@@ -35,18 +35,20 @@ along `P' ⟶ P`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Global functions agreeing on a surjective étale chart agree.** -/
 theorem globalFunctions_ext_of_surjective (X : AlgebraicSpaces B S hS) (T : SmallEtale B S hS X.obj)
     (hT : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) T.obj.hom)
     {a b : globalFunctions B S hS X.obj} (hab : a.val (op T) = b.val (op T)) : a = b := by
   apply Subtype.ext
@@ -64,9 +66,9 @@ theorem globalFunctions_ext_of_surjective (X : AlgebraicSpaces B S hS) (T : Smal
   have hw : a.val (op WC) = b.val (op WC) := by
     rw [← a.property iC.op, ← b.property iC.op]
     exact congrArg _ hab
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map j) :=
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map j) :=
     hT.property V.unop.obj.hom (yoneda.map i) j hp
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map j) := hjEtale
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j) := hjEtale
   exact Scheme.Hom.appTop_injective_of_flat_of_surjective
     ((BigFppfOver.toScheme B S hS).map j) ((a.property jC.op).trans
         (hw.trans (b.property jC.op).symm))
@@ -78,7 +80,7 @@ theorem globalFunctionsMap_apply_chart {P P' : AlgebraicSpaces B S hS} (q : P' �
     (t : (SmallEtale.toOver B S hS P'.obj).obj E ⟶ (SmallEtale.toOver B S hS P.obj).obj W)
     (ht : E.obj.hom ≫ q.hom = yoneda.map t ≫ W.obj.hom) :
     (globalFunctionsMap B S hS q s).val (op E) =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op (s.val (op W)) := by
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op (s.val (op W)) := by
   have h1 := congrArg (fun z => z.val (op E))
     ((globalFunctionsChartEquiv B S hS P').property (globalFunctionsMap B S hS q s))
   have h2 := congrArg (fun z => z.val (op W)) ((globalFunctionsChartEquiv B S hS P).property s)
@@ -114,3 +116,4 @@ theorem modulePullbackUnitIso_hom_unitSection {X Y : AlgebraicSpaces B S hS} (f 
     ((unitModule_smul_eq_mul' B S hS X d.U _ _).trans (mul_one _))
 
 end AlgebraicGeometry.Space
+end Stacks

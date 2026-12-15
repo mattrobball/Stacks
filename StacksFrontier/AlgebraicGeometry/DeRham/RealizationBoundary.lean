@@ -29,15 +29,15 @@ presented by the same roof (`comp_shift_app_eq_of_roof`).
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 open Stacks.Cohomology.RightDerivedBoundary
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -99,13 +99,13 @@ private theorem paste_sq {C : Type*} [Category* C] {p q q' r₁ s₁ t : C} (g :
 
 /-- The connecting map of a composite with a functor commuting with the shift is the connecting
 map of the image under that functor. -/
-theorem _root_.CategoryTheory.Functor.comp_shiftMap_eq {C D A : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Functor.comp_shiftMap_eq {C D A : Type*} [Category* C] [Category* D]
     [Category* A] [HasShift C ℤ] [HasShift D ℤ] (π : C ⥤ D) [π.CommShift ℤ] (H : D ⥤ A)
     [H.ShiftSequence ℤ] {Y Z : C} (f : Y ⟶ Z⟦(1 : ℤ)⟧) (a a' : ℤ) (ha : 1 + a = a') :
-    (π ⋙ H).shiftMap f a a' ha = H.shiftMap (Functor.mapδ π f) a a' ha := by
+    (π ⋙ H).shiftMap f a a' ha = H.shiftMap (CategoryTheory.Functor.mapδ π f) a a' ha := by
   change (H.shift a).map (π.map f) ≫ (𝟙 _ ≫ (H.shift a).map ((π.commShiftIso 1).hom.app Z) ≫
     𝟙 _ ≫ (H.shiftIso 1 a a' ha).hom.app (π.obj Z)) = _
-  simp [Functor.shiftMap, Functor.mapδ]
+  simp [Functor.shiftMap, CategoryTheory.Functor.mapδ]
 
 /-- **An exact functor carries the connecting map on cohomology of a morphism `Y ⟶ Z[1]` to the
 connecting map of its image**, through the comparison `Hⁿ(F K) ≅ F(Hⁿ K)`. -/
@@ -113,12 +113,12 @@ theorem mapDerivedCategoryHomologyIso_shiftMap {C₁ C₂ : Type*} [Category* C�
     [Abelian C₁] [Abelian C₂] [HasDerivedCategory C₁] [HasDerivedCategory C₂] (F : C₁ ⥤ C₂)
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     {Y Z : DerivedCategory C₁} (f : Y ⟶ Z⟦(1 : ℤ)⟧) (a a' : ℤ) (ha : 1 + a = a') :
-    (DerivedCategory.homologyFunctor C₂ 0).shiftMap (Functor.mapδ F.mapDerivedCategory f) a a' ha ≫
-        (F.mapDerivedCategoryHomologyIso a').hom.app Z =
-      (F.mapDerivedCategoryHomologyIso a).hom.app Y ≫
+    (DerivedCategory.homologyFunctor C₂ 0).shiftMap (CategoryTheory.Functor.mapδ F.mapDerivedCategory f) a a' ha ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F a')).hom.app Z =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F a)).hom.app Y ≫
         F.map ((DerivedCategory.homologyFunctor C₁ 0).shiftMap f a a' ha) := by
   have e₁ := Stacks.Cohomology.RealizationShift.mapDerivedCategoryHomologyIso_shift F Z 1 a a' ha
-  have e₂ := (F.mapDerivedCategoryHomologyIso a).hom.naturality f
+  have e₂ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F a)).hom.naturality f
   simp only [Functor.comp_map] at e₂
   exact paste_map F _ _ _ _ _ _ _ _ _
     ((DerivedCategory.homologyFunctor C₂ a).map_comp _ _) e₁ e₂
@@ -127,11 +127,11 @@ end ShiftMap
 
 /-- A faithful functor commuting with the shift reflects equality of morphisms `Y ⟶ Z⟦1⟧` through
 `Functor.mapδ`. -/
-theorem _root_.CategoryTheory.Functor.mapδ_injective {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CategoryTheory.Functor.mapδ_injective {C D : Type*} [Category* C] [Category* D]
     [HasShift C ℤ] [HasShift D ℤ] (π : C ⥤ D) [π.CommShift ℤ] [π.Faithful] {Y Z : C}
-    {f g : Y ⟶ Z⟦(1 : ℤ)⟧} (h : Functor.mapδ π f = Functor.mapδ π g) : f = g := by
+    {f g : Y ⟶ Z⟦(1 : ℤ)⟧} (h : CategoryTheory.Functor.mapδ π f = CategoryTheory.Functor.mapδ π g) : f = g := by
   apply π.map_injective
-  simpa only [Functor.mapδ, cancel_mono] using h
+  simpa only [CategoryTheory.Functor.mapδ, cancel_mono] using h
 
 section Cone
 
@@ -150,9 +150,9 @@ def coneδPlus : mappingConePlus S ⟶ S.X₁⟦(1 : ℤ)⟧ :=
 
 /-- The defining property of `coneδPlus`. -/
 theorem mapδ_ι_coneδPlus :
-    Functor.mapδ (CochainComplex.Plus.ι A) (coneδPlus S) =
+    CategoryTheory.Functor.mapδ (CochainComplex.Plus.ι A) (coneδPlus S) =
       (CochainComplex.mappingCone.triangle (toSC S).f).mor₃ := by
-  dsimp only [Functor.mapδ, coneδPlus]
+  dsimp only [CategoryTheory.Functor.mapδ, coneδPlus]
   rw [Functor.map_preimage]
   exact comp_inv_hom_aux _ _ _ (Iso.inv_hom_id_app _ _)
 
@@ -168,23 +168,23 @@ complexes in `D⁺`**: the comparison `C(K₁ ⟶ K₂) ⟶ K₃`, followed by `
 of the mapping cone triangle. -/
 theorem plusQ_map_coneDesc_comp_plusδ :
     DerivedCategory.Plus.Q.map (coneDesc S) ≫ plusδ S hS =
-      Functor.mapδ DerivedCategory.Plus.Q (coneδPlus S) := by
-  apply Functor.mapδ_injective DerivedCategory.Plus.ι
-  have h := Functor.mapδ_commShift (Stacks.Cohomology.RealizationShift.plusQCompιIso A).hom
+      CategoryTheory.Functor.mapδ DerivedCategory.Plus.Q (coneδPlus S) := by
+  apply CategoryTheory.Functor.mapδ_injective DerivedCategory.Plus.ι
+  have h := CategoryTheory.Functor.mapδ_commShift (Stacks.Cohomology.RealizationShift.plusQCompιIso A).hom
     (coneδPlus S)
   have e₁ : (Stacks.Cohomology.RealizationShift.plusQCompιIso A).hom.app (mappingConePlus S) =
       𝟙 _ := rfl
   have e₂ : (Stacks.Cohomology.RealizationShift.plusQCompιIso A).hom.app S.X₁ = 𝟙 _ := rfl
   rw [e₁, e₂] at h
   replace h := eq_of_comp_ids _ _ _ _ h rfl
-  have hR : Functor.mapδ DerivedCategory.Plus.ι
-        (Functor.mapδ DerivedCategory.Plus.Q (coneδPlus S)) =
+  have hR : CategoryTheory.Functor.mapδ DerivedCategory.Plus.ι
+        (CategoryTheory.Functor.mapδ DerivedCategory.Plus.Q (coneδPlus S)) =
       DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex (toSC S)) ≫
         DerivedCategory.triangleOfSESδ hS :=
-    (Functor.mapδ_comp _ _ _).symm.trans (h.trans ((Functor.mapδ_comp _ _ _).trans
-      ((congrArg (Functor.mapδ DerivedCategory.Q) (mapδ_ι_coneδPlus S)).trans
+    (CategoryTheory.Functor.mapδ_comp _ _ _).symm.trans (h.trans ((CategoryTheory.Functor.mapδ_comp _ _ _).trans
+      ((congrArg (CategoryTheory.Functor.mapδ DerivedCategory.Q) (mapδ_ι_coneδPlus S)).trans
         (DerivedCategory.descShortComplex_triangleOfSESδ hS).symm)))
-  refine (Functor.comp_mapδ _ _ _).trans ?_
+  refine (CategoryTheory.Functor.comp_mapδ _ _ _).trans ?_
   refine (whisker_eq _ (mapδ_ι_plusδ S hS)).trans ?_
   exact hR.symm
 
@@ -227,19 +227,19 @@ theorem coneMapIso_comp_coneDesc :
 /-- **The image of the third morphism of the mapping cone triangle under an additive functor is the
 third morphism of the mapping cone triangle of the image**, read through `coneMapIso`. -/
 theorem mapδ_mapCochainComplexPlus_coneδPlus :
-    Functor.mapδ T.mapCochainComplexPlus (coneδPlus S) =
+    CategoryTheory.Functor.mapδ T.mapCochainComplexPlus (coneδPlus S) =
       coneMapIso T S ≫ coneδPlus (mapPlus T S) := by
-  apply Functor.mapδ_injective (CochainComplex.Plus.ι B)
+  apply CategoryTheory.Functor.mapδ_injective (CochainComplex.Plus.ι B)
   have : NatTrans.CommShift (T.mapCochainComplexPlusCompι).hom ℤ :=
     Functor.CommShift.ofComp_compatibility _ _
-  have h := Functor.mapδ_commShift (T.mapCochainComplexPlusCompι).hom (coneδPlus S)
+  have h := CategoryTheory.Functor.mapδ_commShift (T.mapCochainComplexPlusCompι).hom (coneδPlus S)
   replace h := eq_of_comp_ids _ _ _ _ h rfl
-  refine (Functor.mapδ_comp _ _ _).symm.trans (h.trans ((Functor.mapδ_comp _ _ _).trans ?_))
-  refine (congrArg (Functor.mapδ (T.mapHomologicalComplex (ComplexShape.up ℤ)))
+  refine (CategoryTheory.Functor.mapδ_comp _ _ _).symm.trans (h.trans ((CategoryTheory.Functor.mapδ_comp _ _ _).trans ?_))
+  refine (congrArg (CategoryTheory.Functor.mapδ (T.mapHomologicalComplex (ComplexShape.up ℤ)))
     (mapδ_ι_coneδPlus S)).trans ?_
   refine (CochainComplex.mappingCone.map_δ (toSC S).f T).trans ?_
   exact (whisker_eq _ (mapδ_ι_coneδPlus (mapPlus T S)).symm).trans
-    (Functor.comp_mapδ (CochainComplex.Plus.ι B) (coneMapIso T S)
+    (CategoryTheory.Functor.comp_mapδ (CochainComplex.Plus.ι B) (coneMapIso T S)
       (coneδPlus (mapPlus T S))).symm
 
 end ConeMap
@@ -264,7 +264,7 @@ the target of the realization comparison. -/
 def moduleδ (S : ShortComplex (CochainComplex.Plus (SheafOfModules.{u} (structureSheafRing X))))
     (hS : (toSC S).ShortExact) :
     (moduleSide X).obj S.X₃ ⟶ ((moduleSide X).obj S.X₁)⟦(1 : ℤ)⟧ :=
-  Functor.mapδ (derivedSectionsOverOpen X ⊤ ⋙
+  CategoryTheory.Functor.mapδ (derivedSectionsOverOpen X ⊤ ⋙
     (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
       AddCommGrpCat.{u}).mapDerivedCategory)
     (DerivedCategory.triangleOfSESδ hS)
@@ -277,25 +277,25 @@ theorem moduleδ_roof
     (hS : (toSC S).ShortExact) :
     (moduleSide X).map (coneDesc S) ≫ moduleδ X S hS =
       (moduleSide X).map (coneδPlus S) ≫ ((moduleSide X).commShiftIso (1 : ℤ)).hom.app S.X₁ := by
-  change _ = Functor.mapδ (moduleSide X) (coneδPlus S)
-  rw [Functor.mapδ_comp, Functor.mapδ_comp, Functor.mapδ_comp, mapδ_ι_coneδPlus]
-  have hq : DerivedCategory.Q.mapδ (CochainComplex.mappingCone.triangle (toSC S).f).mor₃ =
+  change _ = CategoryTheory.Functor.mapδ (moduleSide X) (coneδPlus S)
+  rw [CategoryTheory.Functor.mapδ_comp, CategoryTheory.Functor.mapδ_comp, CategoryTheory.Functor.mapδ_comp, mapδ_ι_coneδPlus]
+  have hq : (CategoryTheory.Functor.mapδ DerivedCategory.Q (CochainComplex.mappingCone.triangle (toSC S).f).mor₃) =
       DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex (toSC S)) ≫
         DerivedCategory.triangleOfSESδ hS :=
     (DerivedCategory.descShortComplex_triangleOfSESδ hS).symm
   refine Eq.trans ?_ (congrArg (fun g =>
-    (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
-      AddCommGrpCat.{u}).mapDerivedCategory.mapδ
-      ((derivedSectionsOverOpen X ⊤).mapδ g)) hq).symm
+    (CategoryTheory.Functor.mapδ (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
+      AddCommGrpCat.{u}).mapDerivedCategory
+      ((CategoryTheory.Functor.mapδ (derivedSectionsOverOpen X ⊤) g)))) hq).symm
   refine Eq.trans ?_ (congrArg (fun g =>
-    (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
-      AddCommGrpCat.{u}).mapDerivedCategory.mapδ g)
-      (Functor.comp_mapδ (derivedSectionsOverOpen X ⊤) _ _)).symm
-  refine Eq.trans ?_ (Functor.comp_mapδ
+    (CategoryTheory.Functor.mapδ (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
+      AddCommGrpCat.{u}).mapDerivedCategory g))
+      (CategoryTheory.Functor.comp_mapδ (derivedSectionsOverOpen X ⊤) _ _)).symm
+  refine Eq.trans ?_ (CategoryTheory.Functor.comp_mapδ
     (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
       AddCommGrpCat.{u}).mapDerivedCategory
       _ _).symm
-  exact whisker_eq _ (Functor.mapδ_comp _ _ _)
+  exact whisker_eq _ (CategoryTheory.Functor.mapδ_comp _ _ _)
 
 /-- The source of the realization comparison: derived global sections of the underlying complex of
 abelian sheaves, on bounded below complexes of modules. -/
@@ -310,7 +310,7 @@ read in the source of the realization comparison. -/
 def abelianδ (S : ShortComplex (CochainComplex.Plus (SheafOfModules.{u} (structureSheafRing X))))
     (hS : (toSC S).ShortExact) :
     (abelianSide X).obj S.X₃ ⟶ ((abelianSide X).obj S.X₁)⟦(1 : ℤ)⟧ :=
-  Functor.mapδ ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+  CategoryTheory.Functor.mapδ ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
     (plusδ (mapPlus (SheafOfModules.toSheaf (structureSheafRing X)) S)
       (toSC_mapPlus_shortExact _ S hS))
 
@@ -322,11 +322,11 @@ theorem abelianδ_roof
     (hS : (toSC S).ShortExact) :
     (abelianSide X).map (coneDesc S) ≫ abelianδ X S hS =
       (abelianSide X).map (coneδPlus S) ≫ ((abelianSide X).commShiftIso (1 : ℤ)).hom.app S.X₁ := by
-  change _ = Functor.mapδ (abelianSide X) (coneδPlus S)
-  rw [Functor.mapδ_comp, Functor.mapδ_comp, Functor.mapδ_comp,
-    mapδ_mapCochainComplexPlus_coneδPlus, Functor.comp_mapδ,
-    ← plusQ_map_coneDesc_comp_plusδ _ (toSC_mapPlus_shortExact _ S hS), Functor.comp_mapδ,
-    Functor.comp_mapδ, Functor.comp_mapδ, Functor.comp_mapδ, ← Functor.mapδ_comp]
+  change _ = CategoryTheory.Functor.mapδ (abelianSide X) (coneδPlus S)
+  rw [CategoryTheory.Functor.mapδ_comp, CategoryTheory.Functor.mapδ_comp, CategoryTheory.Functor.mapδ_comp,
+    mapδ_mapCochainComplexPlus_coneδPlus, CategoryTheory.Functor.comp_mapδ,
+    ← plusQ_map_coneDesc_comp_plusδ _ (toSC_mapPlus_shortExact _ S hS), CategoryTheory.Functor.comp_mapδ,
+    CategoryTheory.Functor.comp_mapδ, CategoryTheory.Functor.comp_mapδ, CategoryTheory.Functor.comp_mapδ, ← CategoryTheory.Functor.mapδ_comp]
   change DerivedCategory.Plus.ι.map ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
       (DerivedCategory.Plus.Q.map
         ((SheafOfModules.toSheaf (structureSheafRing X)).mapCochainComplexPlus.map
@@ -389,21 +389,21 @@ theorem shortExactBoundary_comp_realizationIsoAt
       (Stacks.Cohomology.RealizationShift.realizationIsoAt X S.X₃ a).hom ≫
         (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) AddCommGrpCat.{u}).map
           ((DerivedCategory.homologyFunctor _ 0).shiftMap
-            (Functor.mapδ (derivedSectionsOverOpen X ⊤) (DerivedCategory.triangleOfSESδ hS))
+            (CategoryTheory.Functor.mapδ (derivedSectionsOverOpen X ⊤) (DerivedCategory.triangleOfSESδ hS))
             a a' (by omega)) := by
   have h₀ : shortExactBoundary (sectionsFunctor X.carrier ⊤)
         (mapPlus (SheafOfModules.toSheaf (structureSheafRing X)) S)
         (toSC_mapPlus_shortExact (SheafOfModules.toSheaf (structureSheafRing X)) S hS) a a' ha =
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).shiftMap (abelianδ X S hS) a a'
         (by omega) := by
-    refine (Functor.comp_shiftMap_eq DerivedCategory.Plus.ι
+    refine (CategoryTheory.Functor.comp_shiftMap_eq DerivedCategory.Plus.ι
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0) _ a a' (by omega)).trans ?_
     exact congrArg (fun g => (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).shiftMap g a a'
-      (by omega)) (Functor.mapδ_comp _ _ _).symm
+      (by omega)) (CategoryTheory.Functor.mapδ_comp _ _ _).symm
   have h₁ := abelianδ_comp_realizationTotal X S hS
   have h₂ := mapDerivedCategoryHomologyIso_shiftMap
     (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) AddCommGrpCat.{u})
-    (Functor.mapδ (derivedSectionsOverOpen X ⊤) (DerivedCategory.triangleOfSESδ hS)) a a'
+    (CategoryTheory.Functor.mapδ (derivedSectionsOverOpen X ⊤) (DerivedCategory.triangleOfSESδ hS)) a a'
       (by omega)
   have h₃ : (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).shiftMap (abelianδ X S hS) a a'
         (by omega) ≫ (DerivedCategory.homologyFunctor AddCommGrpCat.{u} a').map
@@ -411,13 +411,13 @@ theorem shortExactBoundary_comp_realizationIsoAt
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} a).map
           ((Stacks.Cohomology.RealizationShift.realizationTotal X).app S.X₃) ≫
         (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).shiftMap
-          (Functor.mapδ (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
+          (CategoryTheory.Functor.mapδ (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
             AddCommGrpCat.{u}).mapDerivedCategory
-            (Functor.mapδ (derivedSectionsOverOpen X ⊤) (DerivedCategory.triangleOfSESδ hS)))
+            (CategoryTheory.Functor.mapδ (derivedSectionsOverOpen X ⊤) (DerivedCategory.triangleOfSESδ hS)))
           a a' (by omega) := by
     change _ ≫ ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).shift a').map _ =
       ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).shift a).map _ ≫ _
-    rw [← Functor.shiftMap_comp, h₁, Functor.shiftMap_comp', moduleδ, Functor.mapδ_comp]
+    rw [← Functor.shiftMap_comp, h₁, Functor.shiftMap_comp', moduleδ, CategoryTheory.Functor.mapδ_comp]
   rw [h₀]
   exact paste_sq _ _ _ _ _ _ _ h₃ h₂
 

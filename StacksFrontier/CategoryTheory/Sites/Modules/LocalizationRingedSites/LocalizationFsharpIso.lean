@@ -30,9 +30,10 @@ there, even though the two are definitionally equal at default transparency.
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -64,3 +65,4 @@ public theorem isIso_fSharpInverseImage_localizationMorphism :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -54,13 +54,15 @@ factorisation gives `f ≫ g = (f ≫ coker.π f) ≫ e.hom = 0`.
 * [Stacks Project, Tag 02OQ](https://stacks.math.columbia.edu/tag/02OQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe v u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -85,6 +87,7 @@ theorem exists_cokernelIso_iff_shortExact {A B D : C} (f : A ⟶ B) (hf : Mono f
 end CategoryTheory.ShortComplex
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The two assertions of [Stacks, Tag 0C6K] are equivalent**, for the closed subscheme of an
 arbitrary quasi-coherent ideal sheaf and an arbitrary sheaf of modules whose section is a
@@ -103,7 +106,7 @@ theorem exists_cokernelIso_iff_shortExact_of_mono (X : Scheme.{u}) (L : X.Module
            ((Scheme.Modules.pullback I.subschemeι).obj L) :=
          (Scheme.Modules.pullbackPushforwardAdjunction I.subschemeι).unit.app L
        ∃ h : f ≫ g = 0, (ShortComplex.mk f g h).ShortExact) :=
-  ShortComplex.exists_cokernelIso_iff_shortExact _ hs _
+  CategoryTheory.ShortComplex.exists_cokernelIso_iff_shortExact _ hs _
 
 /-- **The two assertions of [Stacks, Tag 0C6K] are equivalent**, with the hypothesis spelled as
 regularity of the section in the sense of [Stacks, Tag 01WY]. This is the same statement as
@@ -169,3 +172,4 @@ theorem shortExact_of_isRegularSection_zeroScheme (X : Scheme.{u}) (L : X.Module
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

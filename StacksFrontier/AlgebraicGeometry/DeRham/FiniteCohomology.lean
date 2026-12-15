@@ -113,16 +113,18 @@ ringed space select the same instance, and `DerivedCategory.Plus` of the two agr
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finiteness over an affine Noetherian base -/
 
@@ -130,25 +132,25 @@ namespace AlgebraicGeometry
 sections.** A coherent module is quasi-coherent, hence the associated sheaf of its global
 sections, and being of finite type it is the associated sheaf of a finite module. -/
 theorem moduleFinite_moduleSpecΓ_of_isCoherent (R : CommRingCat.{u}) [IsNoetherianRing R]
-    (F : (Spec R).Modules) (h : F.IsCoherent) :
-    Module.Finite R ((moduleSpecΓFunctor (R := R)).obj F) := by
+    (F : (AlgebraicGeometry.Spec R).Modules) (h : (Root.SheafOfModules.IsCoherent F)) :
+    Module.Finite R ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj F) := by
   have hpair : F.IsQuasicoherent ∧ F.IsFiniteType :=
-    ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae (Spec R) F).out 1 2).mp h
-  let e : tilde ((moduleSpecΓFunctor (R := R)).obj F) ≅ F :=
-    (ObjectProperty.ι _).mapIso ((tildeEquiv (R := R)).counitIso.app ⟨F, hpair.1⟩)
-  have hft := ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae (Spec R) _).out 1 2).mp
-    (Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := (Spec R).ringCatSheaf) e)
+    ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae (AlgebraicGeometry.Spec R) F).out 1 2).mp h
+  let e : AlgebraicGeometry.tilde ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj F) ≅ F :=
+    (ObjectProperty.ι _).mapIso ((AlgebraicGeometry.tildeEquiv (R := R)).counitIso.app ⟨F, hpair.1⟩)
+  have hft := ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae (AlgebraicGeometry.Spec R) _).out 1 2).mp
+    (Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := (AlgebraicGeometry.Spec R).ringCatSheaf) e)
   exact (tilde_isFiniteType_iff _).mp hft.2
 
 /-- **Hypercohomology over a Noetherian affine base is finite in a degree where the cohomology
 sheaf is coherent.** On an affine scheme the `i`-th cohomology of derived global sections of a
 complex with quasi-coherent cohomology is the global sections of its `i`-th cohomology sheaf. -/
 theorem moduleFinite_homology_derivedGlobalSectionsQuasicoherent (R : CommRingCat.{u})
-    [HasDerivedCategory.{w₁} (Spec R).Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} R)]
+    [HasDerivedCategory.{w₁} (AlgebraicGeometry.Spec R).Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} R)]
     [IsNoetherianRing R] (i : ℤ)
-    (E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
-    (h : ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj E.obj).IsCoherent) :
+    (E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory)
+    (h : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).obj E.obj))) :
     Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
       ((derivedGlobalSectionsQuasicoherent R).obj E)) :=
   have := moduleFinite_moduleSpecΓ_of_isCoherent R _ h
@@ -159,6 +161,7 @@ theorem moduleFinite_homology_derivedGlobalSectionsQuasicoherent (R : CommRingCa
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.DeRhamFiniteCohomology
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.DeRhamDirectImage
 
@@ -166,7 +169,7 @@ section StandardModel
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (p : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S)
 
 /-- **A cochain complex of `𝒪_S`-modules representing `Rp_*Ω^•_{X/S}`**: a preimage of that
 object under the localization functor, which exists because the localization is essentially
@@ -187,7 +190,7 @@ def deRhamDirectImageComplexHomologyIso (i : ℤ) :
 /-- **The homology of the representing complex is quasi-coherent**, in every degree, for a
 quasi-compact and quasi-separated morphism: this is the conclusion of [Stacks, Tag 0FLX] read on
 the complex. -/
-theorem isQuasicoherent_homology_deRhamDirectImageComplex [QuasiCompact p] [QuasiSeparated p]
+theorem isQuasicoherent_homology_deRhamDirectImageComplex [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p]
     (i : ℤ) : ((deRhamDirectImageComplex p).homology i).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso
     (deRhamDirectImageComplexHomologyIso p i).symm
@@ -197,8 +200,8 @@ theorem isQuasicoherent_homology_deRhamDirectImageComplex [QuasiCompact p] [Quas
 Noetherian base**, unconditionally: this is the conclusion of [Stacks, Tag 0FLY] read on the
 complex. -/
 theorem isCoherent_homology_deRhamDirectImageComplex_of_isProper
-    [IsLocallyNoetherian S] [IsProper p] (i : ℤ) :
-    ((deRhamDirectImageComplex p).homology i).IsCoherent :=
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsProper p] (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((deRhamDirectImageComplex p).homology i)) :=
   have := DeRhamCoherentDirectImage.isCoherent_homology_derivedDeRhamDirectImage_of_isProper p i
   Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf)
     (deRhamDirectImageComplexHomologyIso p i)
@@ -206,37 +209,37 @@ theorem isCoherent_homology_deRhamDirectImageComplex_of_isProper
 /-- **The homology of the representing complex is coherent for a finite morphism over a locally
 Noetherian base**, unconditionally: the higher direct images along a finite morphism of a
 coherent module are coherent. -/
-theorem isCoherent_homology_deRhamDirectImageComplex_of_isFinite [IsLocallyNoetherian S]
-    [IsFinite p] (i : ℤ) : ((deRhamDirectImageComplex p).homology i).IsCoherent :=
+theorem isCoherent_homology_deRhamDirectImageComplex_of_isFinite [AlgebraicGeometry.IsLocallyNoetherian S]
+    [AlgebraicGeometry.IsFinite p] (i : ℤ) : (Root.SheafOfModules.IsCoherent ((deRhamDirectImageComplex p).homology i)) :=
   isCoherent_homology_deRhamDirectImageComplex_of_isProper p i
 
 end StandardModel
 
 /-! ### Derived global sections over an affine base -/
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-- The cohomology of the localization of the representing complex is its homology, read in the
 locally small derived category of `𝒪_{Spec A}`-modules. -/
 def deRhamDirectImageComplexLocalizationHomologyIso (i : ℤ) :
-    (DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules i).obj
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules i).obj
         (DerivedCategory.Q.obj (deRhamDirectImageComplex p)) ≅
       (deRhamDirectImageComplex p).homology i :=
-  (DerivedCategory.homologyFunctorFactors (Spec (CommRingCat.of A)).Modules i).app _
+  (DerivedCategory.homologyFunctorFactors (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules i).app _
 
 /-- **`Rp_*Ω^•_{X/Spec A}` as an object of `D_QCoh(𝒪_{Spec A})`**: the representing complex,
 localized, all of whose cohomology sheaves are quasi-coherent by [Stacks, Tag 0FLX]. -/
-def deRhamDirectImageQuasicoherent [QuasiCompact p] [QuasiSeparated p] :
-    (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
-      (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)).FullSubcategory :=
+def deRhamDirectImageQuasicoherent [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p] :
+    (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of A)).ringCatSheaf)).FullSubcategory :=
   ⟨DerivedCategory.Q.obj (deRhamDirectImageComplex p), fun n =>
-    (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf).prop_of_iso
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of A)).ringCatSheaf).prop_of_iso
       (deRhamDirectImageComplexLocalizationHomologyIso p n).symm
       (isQuasicoherent_homology_deRhamDirectImageComplex p n)⟩
 
 /-- **`RΓ(Spec A, Rp_*Ω^•_{X/Spec A})` as an object of `D(A)`**: the derived global sections, over
 the base ring, of the derived direct image of the relative de Rham complex. -/
-def derivedDeRhamGlobalSections [QuasiCompact p] [QuasiSeparated p] :
+def derivedDeRhamGlobalSections [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p] :
     DerivedCategory (ModuleCat.{u} (CommRingCat.of A)) :=
   (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj (deRhamDirectImageQuasicoherent p)
 
@@ -246,21 +249,21 @@ finite `A`-modules: the cohomology sheaves of `Rp_*Ω^•_{X/Spec A}` are cohere
 [Stacks, Tag 0FLY], and over an affine base the global sections of a coherent module are
 finite. -/
 theorem moduleFinite_homology_derivedDeRhamGlobalSections_of_isProper
-    [IsNoetherianRing A] [IsProper p] (i : ℤ) :
+    [IsNoetherianRing A] [AlgebraicGeometry.IsProper p] (i : ℤ) :
     Module.Finite A ((DerivedCategory.homologyFunctor
       (ModuleCat.{u} (CommRingCat.of A)) i).obj (derivedDeRhamGlobalSections p)) :=
   have := isCoherent_homology_deRhamDirectImageComplex_of_isProper p i
   moduleFinite_homology_derivedGlobalSectionsQuasicoherent (CommRingCat.of A) i
     (deRhamDirectImageQuasicoherent p)
     (Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
-      (R := (Spec (CommRingCat.of A)).ringCatSheaf)
+      (R := (AlgebraicGeometry.Spec (CommRingCat.of A)).ringCatSheaf)
       (deRhamDirectImageComplexLocalizationHomologyIso p i))
 
 /-- **For a finite morphism to the spectrum of a Noetherian ring the de Rham hypercohomology
 modules `Hⁱ(RΓ(Spec A, Rp_*Ω^•_{X/Spec A}))` are finite `A`-modules**, unconditionally: the
 higher direct images along a finite morphism of a coherent module are coherent. -/
 theorem moduleFinite_homology_derivedDeRhamGlobalSections_of_isFinite
-    [IsNoetherianRing A] [IsFinite p] (i : ℤ) :
+    [IsNoetherianRing A] [AlgebraicGeometry.IsFinite p] (i : ℤ) :
     Module.Finite A ((DerivedCategory.homologyFunctor
       (ModuleCat.{u} (CommRingCat.of A)) i).obj (derivedDeRhamGlobalSections p)) :=
   moduleFinite_homology_derivedDeRhamGlobalSections_of_isProper p i
@@ -268,3 +271,4 @@ theorem moduleFinite_homology_derivedDeRhamGlobalSections_of_isFinite
 end AlgebraicGeometry.DeRhamFiniteCohomology
 
 end
+end Stacks

@@ -44,36 +44,38 @@ stratum by an open immersion, and inverse image preserves local constancy of fin
 * [Stacks Project, Tag 005K](https://stacks.math.columbia.edu/tag/005K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An immersion into a reduced scheme is an open immersion over an open inside its image.** For
 `f : P ⟶ X` an immersion, `X` reduced and `O` an open of `X` contained in the image of `f`, the
 composite `f⁻¹ O ⟶ P ⟶ X` is an open immersion: over `O` the morphism `f` is a surjective
 immersion, hence a surjective closed immersion, hence an isomorphism. -/
-public theorem isOpenImmersion_comp_of_isImmersion_of_subset_range {P X : Scheme.{u}}
-    (f : P ⟶ X) [IsImmersion f] [IsReduced X] (O : X.Opens)
+public theorem isOpenImmersion_comp_of_isImmersion_of_subset_range {P X : AlgebraicGeometry.Scheme.{u}}
+    (f : P ⟶ X) [AlgebraicGeometry.IsImmersion f] [AlgebraicGeometry.IsReduced X] (O : X.Opens)
     (hO : (O : Set X) ⊆ Set.range f.base) :
-    IsOpenImmersion ((f ⁻¹ᵁ O).ι ≫ f) := by
-  have hsurj : Surjective (f ∣_ O) := by
+    AlgebraicGeometry.IsOpenImmersion ((f ⁻¹ᵁ O).ι ≫ f) := by
+  have hsurj : AlgebraicGeometry.Surjective (f ∣_ O) := by
     refine ⟨fun y => ?_⟩
     obtain ⟨p, hp⟩ := hO y.property
     refine ⟨⟨p, show f.base p ∈ O from hp ▸ y.property⟩, ?_⟩
     apply O.ι.isOpenEmbedding.injective
     change (f ∣_ O ≫ O.ι).base _ = O.ι.base y
-    rw [morphismRestrict_ι]
+    rw [AlgebraicGeometry.morphismRestrict_ι]
     exact hp
-  have : IsClosedImmersion (f ∣_ O) :=
-    IsClosedImmersion.of_isPreimmersion _ <| by
+  have : AlgebraicGeometry.IsClosedImmersion (f ∣_ O) :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ <| by
       rw [Set.range_eq_univ.mpr hsurj.surj]
       exact isClosed_univ
-  have : IsIso (f ∣_ O) := isIso_of_isClosedImmersion_of_surjective _
-  rw [← morphismRestrict_ι]
+  have : IsIso (f ∣_ O) := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
+  rw [← AlgebraicGeometry.morphismRestrict_ι]
   infer_instance
 
 /-- `Stacks.ConstantSheaf.hasSheafify_over_moduleCat` with its universes pinned to the small
@@ -95,22 +97,22 @@ generic point.** Let `X` be a reduced scheme of a big étale site, `G` a constru
 Then there is an open immersion `o : O ⟶ X` of the big étale site whose image contains `η` and
 along which the inverse image of `G` is locally constant of finite type. -/
 public theorem exists_isOpenImmersion_isFiniteTypeLocallyConstant_of_isConstructibleModuleSheaf
-    (X : B.Scheme) [IsReduced X.obj]
+    (X : B.Scheme) [AlgebraicGeometry.IsReduced X.obj]
     (G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hG : IsConstructibleModuleSheaf B X Λ G) {η : X.obj} (hη : η ∈ genericPoints X.obj) :
-    ∃ (O : B.Scheme) (o : O ⟶ X), IsOpenImmersion (B.inclusion.map o) ∧
+    ∃ (O : B.Scheme) (o : O ⟶ X), AlgebraicGeometry.IsOpenImmersion (B.inclusion.map o) ∧
       η ∈ Set.range (B.inclusion.map o).base ∧
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B O.obj O.property)
         (((smallEtaleBaseChange B o).sheafPullback (ModuleCat.{u + 1} Λ)
           (SmallEtale.topology B X.obj X.property)
           (SmallEtale.topology B O.obj O.property)).obj G) := by
-  obtain ⟨U, hU, hηU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := η) trivial
+  obtain ⟨U, hU, hηU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := η) trivial
   obtain ⟨s, hs⟩ := hG ⟨U, hU⟩
   have hηcov : η ∈ ⋃ i, Set.range (B.inclusion.map (s.inclusion i)).base := s.covers ▸ hηU
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hηcov
   set f := B.inclusion.map (s.inclusion i)
-  have : IsImmersion f := s.isImmersion i
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsImmersion f := s.isImmersion i
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   have hspec : SpectralSpace U.toScheme :=
     Scheme.spectralSpace_of_compactSpace_quasiSeparatedSpace U.toScheme
   let ηU : U.toScheme := ⟨η, hηU⟩
@@ -138,7 +140,7 @@ public theorem exists_isOpenImmersion_isFiniteTypeLocallyConstant_of_isConstruct
   have hmap : B.inclusion.map (ι' ≫ s.inclusion i) = (f ⁻¹ᵁ O).ι ≫ f := rfl
   refine ⟨B.obj (f ⁻¹ᵁ O).toScheme hc, ι' ≫ s.inclusion i, ?_, ?_, ?_⟩
   · rw [hmap]
-    have : IsReduced (B.inclusion.obj X) := ‹IsReduced X.obj›
+    have : AlgebraicGeometry.IsReduced (B.inclusion.obj X) := ‹AlgebraicGeometry.IsReduced X.obj›
     exact isOpenImmersion_comp_of_isImmersion_of_subset_range f O hO
   · obtain ⟨p, hp⟩ := hO hηO
     refine ⟨⟨p, show f.base p ∈ O from hp ▸ hηO⟩, ?_⟩
@@ -158,7 +160,7 @@ public theorem exists_etale_affine_constant_of_isFiniteTypeLocallyConstant (O : 
     (hH : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
       (SmallEtale.topology B O.obj O.property) H) (x : O.obj) :
     ∃ (V : SmallEtale B O.obj O.property) (E : ModuleCat.{u + 1} Λ),
-      IsAffine ((SmallEtale.toScheme B O.obj O.property).obj V) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B O.obj O.property).obj V) ∧
       x ∈ Set.range (B.inclusion.map V.obj.hom).base ∧ ModuleCat.isFG Λ E ∧
       Nonempty ((constantSheaf (SmallEtale.topology B V.obj.left.obj V.obj.left.property)
           (ModuleCat.{u + 1} Λ)).obj E ≅
@@ -172,7 +174,7 @@ public theorem exists_etale_affine_constant_of_isFiniteTypeLocallyConstant (O : 
         (SmallEtale.final B O.obj O.property) from x)
   obtain ⟨a, h, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg₁
   obtain ⟨E, hE, ⟨c⟩⟩ := hc a
-  obtain ⟨W', hW'a, hwW', -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := w) trivial
+  obtain ⟨W', hW'a, hwW', -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := w) trivial
   have hW'c : B.Contains W'.toScheme :=
     Scheme.size_lt_of_isOpenImmersion W'.ι W₁.obj.left.property
   let V₀ := SmallEtale.openObj W₁ W' hW'c
@@ -193,3 +195,4 @@ public theorem exists_etale_affine_constant_of_isFiniteTypeLocallyConstant (O : 
 end AlgebraicGeometry
 
 end
+end Stacks

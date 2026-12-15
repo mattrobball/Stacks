@@ -16,13 +16,15 @@ transport and composition laws.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 section Spaces
 
@@ -30,8 +32,8 @@ variable {X Y Z : AlgebraicSpaces C S hS}
 
 /-- The identity functor of `𝒮_X` is a fibred 1-morphism over `spaceProj X`. -/
 theorem isFibredOneMorphism_spaceId (X : AlgebraicSpaces C S hS) :
-    (spaceProj X).IsFibredOneMorphism (spaceProj X) (𝟭 _) :=
-  Functor.IsFibredOneMorphism.id _
+    (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj X) (𝟭 _)) :=
+  CategoryTheory.Functor.IsFibredOneMorphism.id _
 
 /-- The étale topology on `𝒮_X` is coarser than the fppf topology. -/
 theorem spaceEtale_le_fppf (X : AlgebraicSpaces C S hS) :
@@ -131,7 +133,7 @@ theorem isHomLift_spaceRightUnitor_inv_app (h : X ⟶ Y) (Z : spaceCat X) :
 /-- **The comparison map of equation 076R into `𝒮_Y`**, along `h : X ⟶ Y` and a 2-isomorphism
 `φ : h ⋙ 𝟭 ≅ f`: `h_small^*(M|_{Y_étale}) ⟶ f^*M|_{X_étale}`. -/
 abbrev spaceComparison (h : X ⟶ Y) (f : spaceCat X ⥤ spaceCat Y)
-    (hf : (spaceProj X).IsFibredOneMorphism (spaceProj Y) f) (φ : spaceFunctor h ⋙ 𝟭 _ ≅ f)
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Y) f)) (φ : spaceFunctor h ⋙ 𝟭 _ ≅ f)
     (hφ : ∀ Z, (spaceProj Y).IsHomLift (𝟙 ((spaceProj Y).obj (f.obj Z))) (φ.inv.app Z))
     (M : SheafOfModules.{u} (spaceRing Y)) :=
   Space.comparisonAlgebraicSpacesModules C S hS (spaceProj X) (spaceProj Y) (spaceProj Y)
@@ -149,7 +151,7 @@ abbrev spaceEtaleInverseImageComparison (h : X ⟶ Y) (M : SheafOfModules.{u} (s
 
 /-- The composite `spaceFunctor h ⋙ spaceFunctor k` is a fibred 1-morphism. -/
 theorem isFibredOneMorphism_spaceFunctor_comp (h : X ⟶ Y) (k : Y ⟶ Z) :
-    (spaceProj X).IsFibredOneMorphism (spaceProj Z) (spaceFunctor h ⋙ spaceFunctor k) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) (spaceFunctor h ⋙ spaceFunctor k)) :=
   isFibredOneMorphism_spaceFunctor (h ≫ k)
 
 /-- The components of the identity isomorphism of `spaceFunctor h ⋙ spaceFunctor k` lie over
@@ -314,3 +316,4 @@ end Spaces
 
 
 end AlgebraicGeometry.Stack
+end Stacks

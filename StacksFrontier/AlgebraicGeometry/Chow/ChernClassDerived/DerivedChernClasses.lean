@@ -190,7 +190,7 @@ theorem perfectChernClass_eq_complexChern (hE : HasDefinedChernClasses E)
     (hrep : DerivedCategory.Q.obj P ≅ E) :
     perfectChernClass C sX hE = complexChern C sX hP := by
   refine (eq_perfectChernClass C sX hE
-    ⟨X, 𝟙 X, ⟨inferInstance, isCompletelyDecomposed_id X⟩, P, hP,
+    ⟨X, 𝟙 X, ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id X⟩, P, hP,
       ⟨(Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso X.toRingedSpace).app E ≪≫
         hrep.symm⟩⟩ ?_).symm
   rw [res_complexChern C sX hP (𝟙 X) rfl]
@@ -287,11 +287,11 @@ complex represents is `∑_n (-1)^n σ(n)` at every point. -/
 theorem chiDerivedFibre_pullbackComplex_eq {Y' : Scheme.{u}} (h : Y' ⟶ Y) (σ : ℤ →₀ ℕ)
     (hσ : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((pullbackComplex h P).X n) (σ n))
-    (hpc : RingedSpace.IsPseudoCoherent (X := Y'.toRingedSpace)
+    (hpc : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y'.toRingedSpace)
       (DerivedCategory.Q.obj (pullbackComplex h P))) (y : Y') :
-    DerivedFibreBetti.chiDerivedFibre Y' (DerivedCategory.Q.obj (pullbackComplex h P)) hpc y =
+    AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre Y' (DerivedCategory.Q.obj (pullbackComplex h P)) hpc y =
       ∑ᶠ n : ℤ, (n.negOnePow : ℤ) * (σ n : ℤ) :=
-  DerivedFibreBetti.chiDerivedFibre_eq_of_bounded_finiteLocallyFreeOfRank Y'
+  AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_eq_of_bounded_finiteLocallyFreeOfRank Y'
     (pullbackComplex h P) (finite_not_isZero_of_isFiniteLocallyFreeOfRank _ σ hσ) σ hσ hpc y
 
 /-- **The pullback of the complex to the preimage of a rank locus has constant ranks.** For
@@ -325,7 +325,7 @@ theorem res_complexRankClass_of_constant_rank {Z : Scheme.{u}} {sZ : Z ⟶ C.S}
   obtain ⟨w, hw⟩ := hne
   have : Nonempty (g ⁻¹ᵁ complexRankLocus hP ρ).toScheme := ⟨⟨w, hw⟩⟩
   obtain rfl : ρ = σ := Finsupp.ext fun n ↦ by
-    refine Scheme.Modules.isFiniteLocallyFreeOfRank_unique
+    refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique
       ((pullbackComplex ((g ⁻¹ᵁ complexRankLocus hP ρ).ι ≫ g) P).X n)
       (isFiniteLocallyFreeOfRank_pullbackComplex_preimage_complexRankLocus hP g ρ n) ?_ ⟨w, hw⟩
     exact isFiniteLocallyFreeOfRank_pullbackComplex_comp _ g _ n
@@ -355,8 +355,8 @@ theorem res_complexRankClass {Y' : Scheme.{u}} {sY' : Y' ⟶ C.S} [LocallyOfFini
 is pseudo-coherent, which is what the Euler characteristic of its derived fibre is defined on. -/
 theorem isPseudoCoherent_Q_of_isLocallyBoundedFiniteLocallyFree {Z : Scheme.{u}}
     {R : CochainComplex Z.Modules ℤ} (hR : IsLocallyBoundedFiniteLocallyFree R) :
-    RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) (DerivedCategory.Q.obj R) :=
-  DerivedFibreBetti.isPseudoCoherent_of_isPerfect _
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) (DerivedCategory.Q.obj R) :=
+  AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect _
     ⟨R, Stacks.BlowUpComplexes.isPerfectComplex_of_isLocallyBoundedFiniteLocallyFree R hR,
       ⟨Iso.refl _⟩⟩
 
@@ -399,7 +399,7 @@ theorem complexRankClass_eq_of_iso (e : DerivedCategory.Q.obj P ≅ DerivedCateg
     (isPseudoCoherent_Q_of_isLocallyBoundedFiniteLocallyFree hPg) ⟨w, hw⟩
   have h2 := chiDerivedFibre_pullbackComplex_eq (P := P') g σ hσg
     (isPseudoCoherent_Q_of_isLocallyBoundedFiniteLocallyFree hP'g) ⟨w, hw⟩
-  have h3 := congrFun (DerivedFibreBetti.chiDerivedFibre_congr W.toScheme
+  have h3 := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_congr W.toScheme
     (isPseudoCoherent_Q_of_isLocallyBoundedFiniteLocallyFree hPg)
     (isPseudoCoherent_Q_of_isLocallyBoundedFiniteLocallyFree hP'g)
     (pullbackComplexQIso hP hP' g e)) ⟨w, hw⟩
@@ -414,7 +414,7 @@ term. The recursion is the universal power-sum polynomial `P_p` of Stacks 0F9B w
 polynomial can be evaluated, by
 `AlgebraicGeometry.newtonPowerSum_eq_powerSumOfChernClasses`. -/
 def complexPowerSum (p : ℕ) : TotalChowClass C sY :=
-  newtonPowerSum (complexRankClass C sY hP)
+  AlgebraicGeometry.newtonPowerSum (complexRankClass C sY hP)
     (fun i : ℕ+ ↦ TotalChowClass.homComponent (i : ℕ) (complexChern C sY hP)) p
 
 /-- **The class `P_p(ℰ^•) ∈ A^p(Y)`**, the degree-`p` component of
@@ -429,7 +429,7 @@ def complexPowerSumComponent (p : ℕ) :
 /-- **The degree-zero class is the alternating rank.** `P_0(ℰ^•)` is the alternating rank class,
 the rank variable of Stacks 0F9B read on the complex. -/
 theorem complexPowerSum_zero : complexPowerSum C sY hP 0 = complexRankClass C sY hP :=
-  newtonPowerSum_zero _ _
+  AlgebraicGeometry.newtonPowerSum_zero _ _
 
 /-- **The component `ch_p(ℰ^•) = P_p(ℰ^•)/p! ∈ A^p(Y) ⊗ 𝐐` of the Chern character of a locally
 bounded complex of finite locally free modules.** The Chern character is read componentwise, as
@@ -456,7 +456,7 @@ theorem res_complexPowerSum {Y' : Scheme.{u}} {sY' : Y' ⟶ C.S} [LocallyOfFinit
     TotalChowClass.res h hs (complexPowerSum C sY hP p) =
       complexPowerSum C sY'
         (Stacks.BlowUpComplexes.isLocallyBoundedFiniteLocallyFree_pullback h P hP) p := by
-  rw [complexPowerSum, map_newtonPowerSum, res_complexRankClass, complexPowerSum]
+  rw [complexPowerSum, AlgebraicGeometry.map_newtonPowerSum, res_complexRankClass, complexPowerSum]
   congr 1
   funext i
   rw [TotalChowClass.res_homComponent, res_complexChern]
@@ -558,8 +558,8 @@ theorem res_perfectRankClass (hE : HasDefinedChernClasses E) (H : EnvelopePresen
   have hc₀ : TotalChowClass.res H₀.f rfl (perfectRankClass C sX hE) =
       complexRankClass C (H₀.f ≫ sX) H₀.locallyBounded :=
     (existsUnique_res_eq_complexRankClass C sX H₀).exists.choose_spec
-  have hπ : IsEnvelope (pullback.snd H₀.f H.f) :=
-    isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H₀.f H.f)
+  have hπ : AlgebraicGeometry.IsEnvelope (pullback.snd H₀.f H.f) :=
+    AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H₀.f H.f)
       H₀.envelope
   have e := (pullback.condition (f := H₀.f) (g := H.f)).symm
   refine TotalChowClass.res_injective_of_isEnvelope (pullback.snd H₀.f H.f) hπ rfl ?_
@@ -588,7 +588,7 @@ theorem existsUnique_forall_res_eq_complexRankClass (hE : HasDefinedChernClasses
 Newton's recursion of Stacks 0F9B applied to the components of the total Chern class `c(E)`, with
 the alternating rank class `r(E)` as the degree-zero term. -/
 def perfectPowerSum (hE : HasDefinedChernClasses E) (p : ℕ) : TotalChowClass C sX :=
-  newtonPowerSum (perfectRankClass C sX hE)
+  AlgebraicGeometry.newtonPowerSum (perfectRankClass C sX hE)
     (fun i : ℕ+ ↦ TotalChowClass.homComponent (i : ℕ) (perfectChernClass C sX hE)) p
 
 /-- **The class `P_p(E) ∈ A^p(X)`** of Stacks 0F9E (2), the degree-`p` component of
@@ -604,7 +604,7 @@ def perfectPowerSumComponent (hE : HasDefinedChernClasses E) (p : ℕ) :
 /-- The degree-zero class `P_0(E)` is the alternating rank class of `E`. -/
 theorem perfectPowerSum_zero (hE : HasDefinedChernClasses E) :
     perfectPowerSum C sX hE 0 = perfectRankClass C sX hE :=
-  newtonPowerSum_zero _ _
+  AlgebraicGeometry.newtonPowerSum_zero _ _
 
 /-- **The component `ch_p(E) = P_p(E)/p! ∈ A^p(X) ⊗ 𝐐` of the Chern character of a perfect object
 whose Chern classes are defined**, Stacks 0F9E (2), read componentwise as the source reads it. -/
@@ -626,7 +626,7 @@ theorem res_perfectPowerSum (hE : HasDefinedChernClasses E) (H : EnvelopePresent
     (p : ℕ) :
     TotalChowClass.res H.f rfl (perfectPowerSum C sX hE p) =
       complexPowerSum C (H.f ≫ sX) H.locallyBounded p := by
-  rw [perfectPowerSum, map_newtonPowerSum, res_perfectRankClass, complexPowerSum]
+  rw [perfectPowerSum, AlgebraicGeometry.map_newtonPowerSum, res_perfectRankClass, complexPowerSum]
   congr 1
   funext i
   rw [TotalChowClass.res_homComponent, res_perfectChernClass]

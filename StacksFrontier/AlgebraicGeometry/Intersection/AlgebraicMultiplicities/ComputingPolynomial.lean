@@ -50,9 +50,11 @@ therefore what makes `dif_pos` applicable to them. They are `abbrev`s for the sa
 
 @[expose] public section
 
-open Filter Polynomial
+namespace Stacks
+open Filter _root_.Polynomial
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type*} [CommRing R]
 
@@ -119,7 +121,7 @@ theorem ComputesGeneralizedHilbertPoly.unique {M : Type*} [AddCommGroup M] [Modu
 Hilbert–Samuel function, not only of the one chosen in the definition. -/
 theorem hilbertSamuelDegree_eq_degree_of_computes {M : Type*} [AddCommGroup M] [Module R M]
     {I : Ideal R} {P : ℚ[X]} (hP : ComputesHilbertSamuelPoly I M P) :
-    I.hilbertSamuelDegree M = P.degree := by
+    (hilbertSamuelDegree I M) = P.degree := by
   have hex : ∃ Q : ℚ[X], ComputesHilbertSamuelPoly I M Q := ⟨P, hP⟩
   rw [Ideal.hilbertSamuelDegree, dite_eq_left hex]
   exact congrArg Polynomial.degree (ComputesHilbertSamuelPoly.unique hex.choose_spec hP)
@@ -128,10 +130,11 @@ theorem hilbertSamuelDegree_eq_degree_of_computes {M : Type*} [AddCommGroup M] [
 `d` of any polynomial computing the Hilbert–Samuel function. -/
 theorem hilbertSamuelMultiplicity_eq_factorial_mul_coeff (I : Ideal R) (M : Type*)
     [AddCommGroup M] [Module R M] {P : ℚ[X]} (hP : ComputesHilbertSamuelPoly I M P) (d : ℕ) :
-    I.hilbertSamuelMultiplicity M d = (d.factorial : ℚ) * P.coeff d := by
+    (hilbertSamuelMultiplicity I M d) = (d.factorial : ℚ) * P.coeff d := by
   classical
   have hex : ∃ Q : ℚ[X], ComputesHilbertSamuelPoly I M Q := ⟨P, hP⟩
   rw [Ideal.hilbertSamuelMultiplicity, dite_eq_left hex]
   rw [ComputesHilbertSamuelPoly.unique hex.choose_spec hP]
 
 end Ideal
+end Stacks

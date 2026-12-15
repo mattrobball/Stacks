@@ -24,7 +24,9 @@ the finite subsets of the index set, into a system of injective transition maps.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -529,3 +531,4 @@ private theorem finiteVariableMap_injective {R : Type u} [CommRing R]
   exact hl.injective
 
 end DividedPowers.TateResolution
+end Stacks

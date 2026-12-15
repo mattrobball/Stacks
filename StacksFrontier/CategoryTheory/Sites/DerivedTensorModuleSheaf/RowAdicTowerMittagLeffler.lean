@@ -40,7 +40,7 @@ The constant sheaf functor `c` is left adjoint to sections over `T`, so the syst
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor Opposite
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor Opposite
 
 universe w v u
 
@@ -128,7 +128,7 @@ def homotopyHomConstantSheafEquiv (M : CochainComplex (ModuleCat.{w} A) ℤ) (L 
           (((constantSheaf J (ModuleCat.{w} A) ⋙ (sheafSections J (ModuleCat.{w} A)).obj
             (op T)).mapHomologicalComplex _).obj
               ((rowFunctor (curriedTensor (ModuleCat.{w} A)) M).obj L))) :=
-  (((constantSheafAdj J (ModuleCat.{w} A) hT).mapHomotopyCategory (ComplexShape.up ℤ)).homEquiv
+  (((CategoryTheory.Adjunction.mapHomotopyCategory (constantSheafAdj J (ModuleCat.{w} A) hT) (ComplexShape.up ℤ))).homEquiv
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj M) _).trans
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).mapIso
       (sectionsRowComplexConstantSheafIso J A T M L)).homToEquiv
@@ -165,8 +165,8 @@ theorem homotopyHomConstantSheafEquiv_naturality (M : CochainComplex (ModuleCat.
     rw [← Functor.map_comp, ← Functor.map_comp, sectionsRowComplexConstantSheafIso_hom_naturality]
   have h1 := congrArg (fun t => t ≫ (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
       (sectionsRowComplexConstantSheafIso J A T M L').hom)
-    (((constantSheafAdj J (ModuleCat.{w} A) hT).mapHomotopyCategory
-      (ComplexShape.up ℤ)).homEquiv_naturality_right x
+    (((CategoryTheory.Adjunction.mapHomotopyCategory (constantSheafAdj J (ModuleCat.{w} A) hT)
+      (ComplexShape.up ℤ))).homEquiv_naturality_right x
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
           ((rowFunctor (curriedTensor _) (((constantSheaf J (ModuleCat.{w} A)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M)).map ((constantSheaf J (ModuleCat.{w} A)).map g))))
@@ -205,7 +205,7 @@ theorem isMittagLeffler_coyoneda_rowAdicTower_constantSheaf [IsNoetherianRing A]
   have : c.Additive := Functor.additive_of_preserves_binary_products _
   have : PreservesFiniteLimits (c ⋙ Γ) := comp_preservesFiniteLimits c Γ
   have : PreservesFiniteColimits (c ⋙ Γ) := comp_preservesFiniteColimits c Γ
-  exact Functor.IsMittagLeffler.of_equiv
+  exact CategoryTheory.Functor.IsMittagLeffler.of_equiv
     (G := AlgebraicGeometry.ProEtale.adicQuotientModuleSystem A 𝔞 (ModuleCat.of A A) ⋙
       rowFunctor (curriedTensor (ModuleCat.{w} A)) M ⋙
         (c ⋙ Γ).mapHomologicalComplex (ComplexShape.up ℤ) ⋙

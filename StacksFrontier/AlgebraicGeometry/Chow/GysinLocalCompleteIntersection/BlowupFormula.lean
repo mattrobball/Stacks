@@ -53,11 +53,11 @@ theorem gysinMapExists_pullbackSnd_blowUpToBase (hi : IsRegularImmersion i) :
 closed immersion, the Gysin map `π^!` of Stacks 0FF3 is the flat pullback `π^*` of the smooth
 morphism `π`, in the completed bivariant group `A^*(E ⟶ Z)^∧`. -/
 theorem lciGysinMap_pullbackSnd_blowUpToBase (hi : IsRegularImmersion i)
-    (sE : pullback (Stacks.Blowup.blowUpToBase i.ker) i ⟶ C.S) [LocallyOfFiniteType sE]
+    (sE : Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i ⟶ C.S) [LocallyOfFiniteType sE]
     (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
     [LocallyOfFiniteType (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i)]
     (hπ : pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i ≫ sZ = sE) :
-    letI : IsLocallyNoetherian (pullback (Stacks.Blowup.blowUpToBase i.ker) i) :=
+    letI : IsLocallyNoetherian (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i) :=
       LocallyOfFiniteType.isLocallyNoetherian sE
     letI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI := Stacks.Blowup.smooth_pullbackSnd_blowUpToBase i hi
@@ -65,7 +65,7 @@ theorem lciGysinMap_pullbackSnd_blowUpToBase (hi : IsRegularImmersion i)
         (gysinMapExists_pullbackSnd_blowUpToBase i hi) =
       completedFlatPullbackOfSmooth C sE sZ (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i)
         hπ := by
-  have : IsLocallyNoetherian (pullback (Stacks.Blowup.blowUpToBase i.ker) i) :=
+  have : IsLocallyNoetherian (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i) :=
     LocallyOfFiniteType.isLocallyNoetherian sE
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
   have := Stacks.Blowup.smooth_pullbackSnd_blowUpToBase i hi
@@ -95,12 +95,12 @@ theorem completedBivariantRestriction_lciGysinMap_blowUpToBase (hi : IsRegularIm
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian (i ≫ sX)
     haveI : IsLocallyNoetherian (Stacks.Blowup.blowUp i.ker) :=
       LocallyOfFiniteType.isLocallyNoetherian (Stacks.Blowup.blowUpToBase i.ker ≫ sX)
-    haveI : IsLocallyNoetherian (pullback (Stacks.Blowup.blowUpToBase i.ker) i) :=
+    haveI : IsLocallyNoetherian (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (Stacks.Blowup.blowUpToBase i.ker) i ≫
         Stacks.Blowup.blowUpToBase i.ker ≫ sX)
-    haveI : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (blowupExcessConormal i) :=
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (blowupExcessConormal i) :=
       isFiniteLocallyFree_blowupExcessConormal i hi hG
-    haveI : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf (blowupExcessConormal i)) :=
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf (blowupExcessConormal i)) :=
       isFiniteLocallyFree_dualSheaf_of_schemeOpens _ inferInstance
     completedBivariantRestrictionViaSequence C (Stacks.Blowup.blowUpToBase i.ker ≫ sX) sX
         (Stacks.Blowup.blowUpToBase i.ker) rfl i
@@ -124,10 +124,10 @@ theorem completedBivariantRestriction_lciGysinMap_blowUpToBase (hi : IsRegularIm
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian (i ≫ sX)
   have : IsLocallyNoetherian (Stacks.Blowup.blowUp i.ker) :=
     LocallyOfFiniteType.isLocallyNoetherian (Stacks.Blowup.blowUpToBase i.ker ≫ sX)
-  have : IsLocallyNoetherian (pullback (Stacks.Blowup.blowUpToBase i.ker) i) :=
+  have : IsLocallyNoetherian (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (Stacks.Blowup.blowUpToBase i.ker) i ≫
       Stacks.Blowup.blowUpToBase i.ker ≫ sX)
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (blowupExcessConormal i) :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (blowupExcessConormal i) :=
     isFiniteLocallyFree_blowupExcessConormal i hi hG
   obtain ⟨Fb⟩ := (gysinMapExists_iff_nonempty _).1 hG
   have hsq := IsPullback.of_hasPullback (Stacks.Blowup.blowUpToBase i.ker) i

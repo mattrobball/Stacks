@@ -159,7 +159,7 @@ private theorem supportCohomologyRestrictAbHom_eq :
               ((Scheme.Modules.restrictFunctor W.ι).obj F)) :=
   (congrArg (abelianSheaf W.toScheme).map
       (supportCohomologyRestrictIso_hom_eq_localCohomologyRestrictNatIso W hT hTW n F)).trans
-    (Functor.map_comp₃ (abelianSheaf W.toScheme) _ _ _)
+    (CategoryTheory.Functor.map_comp₃ (abelianSheaf W.toScheme) _ _ _)
 
 /-- **The degree-`n` forget square, in the Gysin spelling.**  The left-hand side is
 `Stacks.Gysin.forget_localCohomologySheafRestrict_comm` with the module excision written as
@@ -219,7 +219,7 @@ private theorem leg_cancel :
         ((abelianRestrict W).obj
           ((abelianLocalCohomologyPushforward Y.toRingedSpace T hT n).obj
             ((abelianSheaf Y).obj F))) :=
-  ((abelianRestrict W).map_comp₃ _ _ _).symm.trans
+  ((CategoryTheory.Functor.map_comp₃ (abelianRestrict W) _ _ _)).symm.trans
     ((congrArg (abelianRestrict W).map (legIdentity hT n F)).trans
       ((abelianRestrict W).map_id _))
 

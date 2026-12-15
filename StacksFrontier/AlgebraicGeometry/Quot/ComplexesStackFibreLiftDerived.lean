@@ -28,20 +28,22 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
 
 universe d u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -52,11 +54,11 @@ variable {D : ComplexesSituation B S hS}
 
 attribute [local instance] complexesCategory
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : ComplexesObject D}
   {hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
-  {hk : B.Contains (Spec (.of k))} {V : FGModuleCat.{u} k}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+  {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {V : FGModuleCat.{u} k}
   [hDer : HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
     (coefficientRing (fieldPointCoefficientMap D iΛ x₀ hx₀ hk) V)))]
 
@@ -126,12 +128,12 @@ shift by `m` (`Deformation.ComplexLift.DerivedLift.classShift`) of the class of 
 `toLift` field of the coefficient lift comparison of Stacks 0DLL, at `K₀ = E₀⟦m⟧`. -/
 def fibreLiftClass (hK : DerivedCategory.TStructure.t.minus x₀.E) (m : ℤ)
     (hKm : DerivedCategory.TStructure.t.minus (x₀.E⟦m⟧))
-    (a : squareZeroLiftClasses k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-      (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+    (a : squareZeroLiftClasses k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
         (baseProj D.Y) (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom))
       (fibreBasePoint D x₀) (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
       ((fgSiteModule B hk).obj V)) :
-    Quotient (DerivedLift.setoid
+    _root_.Quotient (DerivedLift.setoid
       (T := derivedExtensionOfScalarsData.{d, u + 1}
         (sqZeroExtSheafAnySiteProj
           ((coefficientModule (fieldPointCoefficientMap D iΛ x₀ hx₀ hk)).obj V)))
@@ -147,3 +149,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

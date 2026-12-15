@@ -36,23 +36,25 @@ open form a subsingleton and are reflexive for that reason.
 * [Stacks Project, Tag 0AY5](https://stacks.math.columbia.edu/tag/0AY5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- At a point `x` of an affine open `U`, the depth of the stalk `F_x` over `𝒪_{X,x}` equals the
 depth of the localization of `Γ(F, U)` at the prime of `x` over the localization of `Γ(X, U)` at
 that prime: the germ maps identify the two, semilinearly over the canonical isomorphism of the
 two local rings. -/
 theorem depth_stalk_eq_depth_localizedModule
-    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U)
+    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {x : X} (hx : x ∈ U) :
     Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (F.presheaf.stalk x) =
@@ -105,8 +107,8 @@ theorem depth_stalk_eq_depth_localizedModule
 `𝒪_{X,x}` exactly when the localization of `Γ(F, U)` at the prime of `x` has depth at least two
 over the localization of `Γ(X, U)`: the germ map identifies the two, semilinearly over the
 canonical isomorphism of the two local rings. -/
-theorem two_le_depth_stalk_iff_localizedModule [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U)
+theorem two_le_depth_stalk_iff_localizedModule [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {x : X} (hx : x ∈ U) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (F.presheaf.stalk x) ↔
@@ -119,24 +121,24 @@ theorem two_le_depth_stalk_iff_localizedModule [IsLocallyNoetherian X]
 reflexive if and only if at every point its stalk is either a reflexive module over the local
 ring there or has depth at least two. -/
 @[stacks 0AY5]
-theorem isReflexive_iff_stalk_isReflexive_or_depth_two (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] :
+theorem isReflexive_iff_stalk_isReflexive_or_depth_two (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [Root.SheafOfModules.IsCoherent F] :
     IsReflexive F ↔
       ∀ x : X, Module.IsReflexive (X.presheaf.stalk x) (F.presheaf.stalk x) ∨
         (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
           (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (F.presheaf.stalk x) := by
-  let : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  let : F.IsFiniteType := _root_.IsCoherent.toIsFiniteType F
-  let : F.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent F
-  let : _root_.SheafOfModules.IsCoherent (dualSheaf F) :=
+  let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  let : F.IsFiniteType := IsCoherent.toIsFiniteType F
+  let : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
+  let : Root.SheafOfModules.IsCoherent (dualSheaf F) :=
     Stacks.AlgebraicGeometry.ReflexiveEquivalence.isCoherent_dualSheaf F
-  let : (dualSheaf F).IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent _
+  let : (dualSheaf F).IsFinitePresentation := isFinitePresentation_of_isCoherent _
   refine ⟨fun hF x => Or.inl (isReflexive_stalk_of_isReflexive F hF x), fun h => ?_⟩
   refine (isReflexive_iff_sections_isReflexive X F).2 fun U hU => ?_
   by_cases hUne : Nonempty U
   · let : Nonempty U := hUne
-    let : IsDomain Γ(X, U) := IsIntegral.component_integral U
-    let : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    let : IsDomain Γ(X, U) := AlgebraicGeometry.IsIntegral.component_integral U
+    let : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
     let : Module.Finite Γ(X, U) Γ(F, U) :=
       Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F hU
     refine isReflexive_iff_localized_isReflexive_or_depth_two.2 fun q hq => ?_
@@ -159,3 +161,4 @@ theorem isReflexive_iff_stalk_isReflexive_or_depth_two (X : Scheme.{u}) [IsInteg
 end AlgebraicGeometry
 
 end
+end Stacks

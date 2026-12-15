@@ -230,7 +230,7 @@ include hI in
 /-- The inverse image of `ℐ` is contained in the ideal sheaf of `Z(t⁻¹)`. -/
 theorem comap_toBase_le_zeroScheme :
     I.comap (deformationSpaceToBase I) ≤
-      Stacks.Divisors.zeroScheme (deformationSpace I) (Scheme.unitModule (deformationSpace I))
+      Stacks.Divisors.zeroScheme (deformationSpace I) (AlgebraicGeometry.Scheme.unitModule (deformationSpace I))
         (paramGlobal I) := by
   refine Scheme.IdealSheafData.le_of_iSup_eq_top (fun c : Chart I => c.toAffine)
     (iSup_chart_eq_top I hI) fun c => ?_
@@ -245,7 +245,7 @@ include hI in
 theorem exists_strictDivisor :
     ∃ E : (deformationSpace I).IdealSheafData, Stacks.Divisors.IsEffectiveCartierDivisor E ∧
       I.comap (deformationSpaceToBase I) =
-        Stacks.Divisors.zeroScheme (deformationSpace I) (Scheme.unitModule (deformationSpace I))
+        Stacks.Divisors.zeroScheme (deformationSpace I) (AlgebraicGeometry.Scheme.unitModule (deformationSpace I))
           (paramGlobal I) * E :=
   AlgebraicGeometry.exists_isEffectiveCartierDivisor_mul_eq_of_le _ _
     (isEffectiveCartierDivisor_zeroScheme_paramGlobal I)
@@ -263,7 +263,7 @@ theorem isEffectiveCartierDivisor_strictDivisor :
 /-- The inverse image of `ℐ` is the product of `Z(t⁻¹)` and the strict part. -/
 theorem comap_toBase_eq_mul_strictDivisor :
     I.comap (deformationSpaceToBase I) =
-      Stacks.Divisors.zeroScheme (deformationSpace I) (Scheme.unitModule (deformationSpace I))
+      Stacks.Divisors.zeroScheme (deformationSpace I) (AlgebraicGeometry.Scheme.unitModule (deformationSpace I))
         (paramGlobal I) * strictDivisor I hI :=
   (Classical.choose_spec (exists_strictDivisor I hI)).2
 
@@ -275,7 +275,7 @@ theorem strictDivisor_ideal (c : Chart I) :
   simp only [Scheme.IdealSheafData.ideal_mul, Pi.mul_apply] at hprod
   rw [comap_toBase_ideal] at hprod
   have hz : (Stacks.Divisors.zeroScheme (deformationSpace I)
-      (Scheme.unitModule (deformationSpace I)) (paramGlobal I)).ideal c.toAffine =
+      (AlgebraicGeometry.Scheme.unitModule (deformationSpace I)) (paramGlobal I)).ideal c.toAffine =
       Ideal.span {paramChartOf I c.W.val} := zeroScheme_paramGlobal_ideal I c.W
   rw [hz] at hprod
   have ha := isRegular_paramChartOf I c.W

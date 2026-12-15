@@ -34,17 +34,19 @@ file proves that the factorization *is* the normalization of `R`: it is normaliz
 * [Stacks Project, Tag 0BB4](https://stacks.math.columbia.edu/tag/0BB4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- At a point of an étale scheme chart of an algebraic space, the local ring dimension of the
 image point is zero exactly when the point of the chart is a generic point. -/
@@ -134,7 +136,7 @@ private theorem localRingDimension_eq_zero_iff_pointsMap_ι {F : (BigFppfOver B 
         pointsToScheme B S hS P z ∈
           genericPoints ((BigFppfOver.toScheme B S hS).obj P) := by
     rw [← heval]
-    exact e.mem_genericPoints_iff _
+    exact (Homeomorph.mem_genericPoints_iff e _)
   rw [← hz, ← haz, localRingDimension_pointsMap_eq_zero_iff B S hS hF U a hae, hjz, hgen,
     localRingDimension_pointsMap_eq_zero_iff B S hS hR.1 P i hiEtale]
 
@@ -205,7 +207,7 @@ private theorem existsUnique_lift_of_isNormal (D : NormalizationData B S hS F)
     exact hp _ hz'
   exact D.existsUnique_lift_hom hF (isAlgebraicSpace_yoneda B S hS V)
     (hasEtaleLocalProperty_of_representable B S hS (yoneda.obj V)
-      (fun X : Scheme.{u} => IsNormal X) V (Iso.refl _) hV) (yoneda.map p ≫ f ≫ R.ι) hgen
+      (fun X : AlgebraicGeometry.Scheme.{u} => IsNormal X) V (Iso.refl _) hV) (yoneda.map p ≫ f ≫ R.ι) hgen
 
 /-- The base change of a factorization `g` of the normalization morphism along an étale chart
 maps generic points to generic points. -/
@@ -259,7 +261,7 @@ private theorem isNormal_of_isPullback (D : NormalizationData B S hS F)
     (f : yoneda.obj U ⟶ R.toFunctor) (hfe : IsEtale B S hS f) {W : BigFppfOver B S hS}
     (π : W ⟶ U) (ψ : yoneda.obj W ⟶ D.space) (hpb : IsPullback ψ (yoneda.map π) g f) :
     IsNormal ((BigFppfOver.toScheme B S hS).obj W) :=
-  (exists_atlas_iff_forall_etale B S hS D.space (fun X : Scheme.{u} => IsNormal X)
+  (exists_atlas_iff_forall_etale B S hS D.space (fun X : AlgebraicGeometry.Scheme.{u} => IsNormal X)
     D.isAlgebraicSpace).1 (D.hasEtaleLocalProperty_isNormal hF) W ψ
     ((isEtale_iff_presheaf_of_yoneda B S hS ψ).1
       (isEtale_of_isPullback_yoneda B S hS hpb.flip hfe))
@@ -445,3 +447,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

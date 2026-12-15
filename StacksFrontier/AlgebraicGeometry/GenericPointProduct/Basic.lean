@@ -67,8 +67,8 @@ noncomputable abbrev comparison :
 /-- On the image of the regular functions, the comparison morphism is the family of pullbacks of
 sections to the local schemes at the generic points. -/
 theorem toTotalQuotientSheaf_comp_comparison :
-    X.toTotalQuotientSheaf.hom ≫ comparison X = toPiStalkPresheaf X := by
-  have e1 : X.toTotalQuotientSheaf.hom ≫ comparison X =
+    (Scheme.toTotalQuotientSheaf X).hom ≫ comparison X = toPiStalkPresheaf X := by
+  have e1 : (Scheme.toTotalQuotientSheaf X).hom ≫ comparison X =
       X.presheaf.toTotalQuotientPresheaf ≫
         (toSheafify (Opens.grothendieckTopology X) X.presheaf.totalQuotientPresheaf ≫
           comparison X) :=

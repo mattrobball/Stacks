@@ -38,7 +38,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] [Fintype k] {Y : Scheme.{u}}
   (fY : Y ⟶ Spec (.of k)) [LocallyOfFiniteType fY] [QuasiCompact fY] [IsSeparated fY]
-  (jY : CompactificationOf (Over.mk fY)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (jY : AlgebraicGeometry.CompactificationOf (Over.mk fY)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar] (m : ℕ) [NeZero m]
   {Z U : Scheme.{u}} (iZ : Z ⟶ Y) [IsClosedImmersion iZ] (jU : U ⟶ Y) [IsOpenImmersion jU]
   (hij : Set.range jU.base = (Set.range iZ.base)ᶜ)

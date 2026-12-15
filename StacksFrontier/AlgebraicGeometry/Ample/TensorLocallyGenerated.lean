@@ -116,7 +116,7 @@ universe v₁ u₁ w₁
 -- `AlgebraicGeometry.stacksIsInvertible_of_isInvertible`, in
 -- `StacksFrontier/AlgebraicGeometry/Properties/AmpleAndExtension/TensorPower.lean`. It is a
 -- `local instance` there, so it is registered here rather than restated.
-attribute [local instance] stacksIsInvertible_of_isInvertible
+attribute [local instance] Stacks.AlgebraicGeometry.stacksIsInvertible_of_isInvertible
 
 -- Seated from `OpensSheafificationInstances`, not restated: sheafification for the site of
 -- opens of a scheme, and its weak equivalences.
@@ -129,7 +129,7 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 -- Invertibility of the integer tensor powers at the `X.toRingedSpace.presheaf` spelling is
 -- `AlgebraicGeometry.isInvertible_tensorPowerOfSheaf`, in the same module and likewise a
 -- `local instance` there, so it is registered here rather than restated.
-attribute [local instance] isInvertible_tensorPowerOfSheaf
+attribute [local instance] Stacks.AlgebraicGeometry.isInvertible_tensorPowerOfSheaf
 
 -- The ring sheaf over which `Stacks.SheafOfModules.Tensor.sheafTensor` takes its modules and the
 -- one over which the tensor powers of Tag 01CU are stated are the same sheaf of rings, but under
@@ -142,19 +142,19 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 /-- Part (1) of Tag 01CT for the sheaves of modules of a scheme, whose ring sheaf is only
 reducibly the structure ring sheaf of the underlying ringed space: the sheaf tensor product of
 two invertible sheaves of modules on a scheme is invertible. -/
-local instance isInvertible_tensorProductOfScheme (X : Scheme.{u}) (L M : X.Modules)
-    [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L]
-    [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property M] :
-    SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property
+local instance _root_.Stacks.AlgebraicGeometry.isInvertible_tensorProductOfScheme (X : Scheme.{u}) (L M : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property M] :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ X.toRingedSpace.presheaf
           (forget₂ CommRingCat RingCat)
-          (structureSheafRing X.toRingedSpace).property⟩).obj L).obj M) :=
+          (Stacks.structureSheafRing X.toRingedSpace).property⟩).obj L).obj M) :=
   Stacks.SheafOfModules.Invertible.tensorProduct_isInvertible
-    X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property L M
+    X.toRingedSpace.presheaf (Stacks.structureSheafRing X.toRingedSpace).property L M
 
 /-- **A tensor product of sections of equal tensor powers is a section of the same power of the
 tensor product, and its nonvanishing open is the intersection.** Given `qL` a global section of
@@ -162,30 +162,30 @@ tensor product, and its nonvanishing open is the intersection.** Given `qL` a gl
 `L^{⊗ k} ⊗ M^{⊗ k} ≅ (L ⊗ M)^{⊗ k}` gives a global section of `(L ⊗ M)^{⊗ k}` whose
 nonvanishing open is `X_{qL} ⊓ X_{qM}`, because a tensor product of sections vanishes exactly
 where one of its factors does. -/
-theorem exists_section_tensor_nonvanishingOpen_eq {X : Scheme.{u}} (L M : X.Modules)
-    [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L]
-    [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property M] (k : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.exists_section_tensor_nonvanishingOpen_eq {X : Scheme.{u}} (L M : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property M] (k : ℕ)
     (qL : (Invertible.tensorPower X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L (k : ℤ)).sections)
+      (Stacks.structureSheafRing X.toRingedSpace).property L (k : ℤ)).sections)
     (qM : (Invertible.tensorPower X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property M (k : ℤ)).sections) :
+      (Stacks.structureSheafRing X.toRingedSpace).property M (k : ℤ)).sections) :
     ∃ q : (Invertible.tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property
+        (Stacks.structureSheafRing X.toRingedSpace).property
         (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ X.toRingedSpace.presheaf
             (forget₂ CommRingCat RingCat)
-            (structureSheafRing X.toRingedSpace).property⟩).obj L).obj M) (k : ℤ)).sections,
+            (Stacks.structureSheafRing X.toRingedSpace).property⟩).obj L).obj M) (k : ℤ)).sections,
       nonvanishingOpen (X := X.toRingedSpace) _ q =
         nonvanishingOpen (X := X.toRingedSpace) _ qL ⊓
           nonvanishingOpen (X := X.toRingedSpace) _ qM := by
   let ed := Invertible.tensorPowerTensorIso X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L M k
-  refine ⟨SheafOfModules.sectionsMap ed.symm.hom (tensorSections _ _ qL qM), ?_⟩
+    (Stacks.structureSheafRing X.toRingedSpace).property L M k
+  refine ⟨SheafOfModules.sectionsMap ed.symm.hom (Stacks.AlgebraicGeometry.tensorSections _ _ qL qM), ?_⟩
   ext y
-  exact (nonvanishingLocus_iso ed.symm (tensorSections _ _ qL qM) y).trans
-    (tensorSections_nonvanishing_iff qL qM y)
+  exact (Stacks.AlgebraicGeometry.nonvanishingLocus_iso ed.symm (Stacks.AlgebraicGeometry.tensorSections _ _ qL qM) y).trans
+    (Stacks.AlgebraicGeometry.tensorSections_nonvanishing_iff qL qM y)
 
 end AlgebraicGeometry
 

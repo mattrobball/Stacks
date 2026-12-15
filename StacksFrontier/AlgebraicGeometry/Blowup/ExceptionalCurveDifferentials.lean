@@ -148,7 +148,7 @@ include hdim in
 /-- **The exceptional divisor of the blowup of a regular local surface is integral**: it is the
 projective line over the residue field. -/
 theorem isIntegral_exceptionalDivisor_residuePoint :
-    IsIntegral (exceptionalDivisor (residuePoint A).ker) := by
+    AlgebraicGeometry.IsIntegral (exceptionalDivisor (residuePoint A).ker) := by
   obtain ⟨e, -⟩ := exists_iso_projectiveLine_exceptionalToCentre A hdim
   have := Stacks.AlgebraicGeometry.ProjPolyChart.isIntegral_proj
     (IsLocalRing.ResidueField A) 1
@@ -160,7 +160,7 @@ include hdim in
 /-- **The exceptional divisor of the blowup of a regular local surface is a curve over the
 residue field**: it is the projective line over `κ`, over `Spec κ`. -/
 theorem isCurve_exceptionalToCentre :
-    IsCurve (IsLocalRing.ResidueField A) (exceptionalToCentre (residuePoint A)) := by
+    AlgebraicGeometry.IsCurve (IsLocalRing.ResidueField A) (exceptionalToCentre (residuePoint A)) := by
   obtain ⟨e, he⟩ := exists_iso_projectiveLine_exceptionalToCentre A hdim
   exact AlgebraicGeometry.isCurve_of_iso_projectiveLine _ e he
 
@@ -184,8 +184,8 @@ of differentials of a smooth curve over a field is invertible ([Stacks, Tag 02G1
 This is the hypothesis `s = 1` of the twist dichotomy for a point blowup: the case in which the
 exceptional divisor is a curve, so that the bound of [Stacks, Tag 0B3T] reads `k ≤ 1`. -/
 theorem isFiniteLocallyFreeOfRank_one_relativeDifferentials_exceptionalToCentre :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials (exceptionalToCentre (residuePoint A))) 1 := by
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (exceptionalToCentre (residuePoint A))) 1 := by
   have := isCurve_exceptionalToCentre A hdim
   have := smooth_exceptionalToCentre A hdim
   exact AlgebraicGeometry.isFiniteLocallyFreeOfRank_one_relativeDifferentials

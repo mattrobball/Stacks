@@ -50,22 +50,24 @@ and `Stacks.SheafOfModules.naiveCotangentExtAddEquivOfBaseIso`).
 * [Stacks Project, Tag 0D0V](https://stacks.math.columbia.edu/tag/0D0V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Deformation.ToposThickening Deformation.ToposThickening.RingedToposExtensionProblem
 
 universe t t' u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
@@ -165,7 +167,7 @@ module is `Ext` out of `NL_{X/Y}` into `f^*𝒞_{Y/Y'}`, in every degree. -/
 def modelExtAddEquiv [hD : HasDerivedCategory.{t'} (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleModelRingRestriction (smallEtaleRingedTopos B S hS X).O)))] (n : ℤ) :
-    DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
         ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) n ≃+
       Stacks.SheafOfModules.naiveCotangentExt.{u, u, u, u, t'}
         ((smallEtaleRingedTopos B S hS X).ofSiteEquivalence (smallEtaleModelTopology B S hS X.obj)
@@ -194,11 +196,11 @@ theorem solutionClasses_addTorsor_vadd_iff [hD : HasDerivedCategory.{t'} (_root_
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleModelRingRestriction (smallEtaleRingedTopos B S hS X).O)))]
     (hne : Nonempty (problem f hZ).CompatibleFirstOrderThickening) :
-    ∃ T : AddTorsor (DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+    ∃ T : AddTorsor (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
         ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1)
         (CompatibleFirstOrderThickening.IsomorphismClasses.{u, u + 1, u, u, u + 1, u}
           (problem f hZ)),
-      ∀ (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+      ∀ (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
           ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1)
         (P Q : (problem f hZ).CompatibleFirstOrderThickening),
         T.vadd ξ (Quotient.mk _ P) = Quotient.mk _ Q ↔
@@ -215,7 +217,7 @@ theorem solutionClasses_addTorsor_vadd_iff [hD : HasDerivedCategory.{t'} (_root_
 category of `𝒪_X`-modules. -/
 theorem solutionClasses_addTorsor (hne : Nonempty (problem f hZ).CompatibleFirstOrderThickening) :
     Nonempty (AddTorsor
-        (DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+        (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
         ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1)
         (CompatibleFirstOrderThickening.IsomorphismClasses.{u, u + 1, u, u, u + 1, u}
           (problem f hZ))) := by
@@ -232,7 +234,7 @@ homogeneous under `Ext¹_{𝒪_X}(NL_{X/Y}, f^*𝒞_{Y/Y'})`, at any model of th
 (`classesEquiv`), which are principal homogeneous by `solutionClasses_addTorsor`. -/
 theorem classes_addTorsor (hf : IsFlat B S hS f.hom) (D : Deformation f) :
     Nonempty (AddTorsor
-      (DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+      (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
         ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1)
       (Classes f)) := by
   obtain ⟨P, -⟩ := Quotient.exists_rep
@@ -244,3 +246,4 @@ theorem classes_addTorsor (hf : IsFlat B S hS f.hom) (D : Deformation f) :
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

@@ -180,8 +180,8 @@ public noncomputable def pushforwardAlgebraFunctor (S : Scheme.{u}) :
 
 /-- The functor `X ↦ f_* 𝒪_X` restricted to the schemes affine over `S`. -/
 public noncomputable def affinePushforwardAlgebraFunctor (S : Scheme.{u}) :
-    (AffineOver S)ᵒᵖ ⥤ Stacks.RelativeSpec.AlgebraSheaf S :=
-  (IsAffineHomOver S).ι.op ⋙ pushforwardAlgebraFunctor S
+    (AlgebraicGeometry.AffineOver S)ᵒᵖ ⥤ Stacks.RelativeSpec.AlgebraSheaf S :=
+  (AlgebraicGeometry.IsAffineHomOver S).ι.op ⋙ pushforwardAlgebraFunctor S
 
 /-! ### Inverse image and pullback of algebra sheaves -/
 
@@ -200,7 +200,7 @@ public noncomputable instance hasPushouts_topCatSheafCommRingCat (X : TopCat.{u}
 public noncomputable def algebraPullback {T S : Scheme.{u}} (g : T ⟶ S) :
     Stacks.RelativeSpec.AlgebraSheaf S ⥤ Stacks.RelativeSpec.AlgebraSheaf T :=
   Under.post (TopCat.Sheaf.pullback CommRingCat g.base) ⋙
-    Under.pushout (inverseImageStructureMap g)
+    Under.pushout (AlgebraicGeometry.inverseImageStructureMap g)
 
 /-- The canonical map from the inverse image of an algebra sheaf to its pullback. -/
 public noncomputable def algebraPullbackMap {T S : Scheme.{u}} (g : T ⟶ S) :
@@ -215,7 +215,7 @@ public theorem algebraPullback_isPushout {T S : Scheme.{u}} (g : T ⟶ S)
     (A : Stacks.RelativeSpec.AlgebraSheaf S) :
     IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map A.hom)
-      (inverseImageStructureMap g)
+      (AlgebraicGeometry.inverseImageStructureMap g)
       ((algebraPullbackMap g).app A)
       ((algebraPullback g).obj A).hom :=
   IsPushout.of_hasPushout _ _
@@ -253,7 +253,7 @@ public structure AffineAlgebraAntiEquivalence where
       (A : Stacks.RelativeSpec.AlgebraSheaf S),
     IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map A.hom)
-      (inverseImageStructureMap g)
+      (AlgebraicGeometry.inverseImageStructureMap g)
       ((algebraPullbackMap g).app A)
       ((algebraPullback g).obj A).hom
   /-- Pullback of a quasi-coherent algebra is quasi-coherent. -/
@@ -261,33 +261,33 @@ public structure AffineAlgebraAntiEquivalence where
       (A : QuasicoherentAlgebra S),
     Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent ((algebraPullback g).obj A.obj)
   /-- The anti-equivalence over every base scheme. -/
-  equivalence : ∀ S : Scheme.{u}, (AffineOver S)ᵒᵖ ≌ QuasicoherentAlgebra S
+  equivalence : ∀ S : Scheme.{u}, (AlgebraicGeometry.AffineOver S)ᵒᵖ ≌ QuasicoherentAlgebra S
   /-- Under the anti-equivalence, `f : X ⟶ S` corresponds to `f_* 𝒪_X`. -/
-  pushforwardIso : ∀ (S : Scheme.{u}) (X : AffineOver S),
+  pushforwardIso : ∀ (S : Scheme.{u}) (X : AlgebraicGeometry.AffineOver S),
     ((IsQuasicoherentAlgebra S).ι.obj ((equivalence S).functor.obj (.op X))) ≅
       pushforwardAlgebra X.obj.hom
   /-- The preceding identifications are natural: the equivalence acts on a morphism over `S`
   by the canonical contravariant map on pushed-forward structure sheaves. -/
-  pushforwardIso_naturality : ∀ (S : Scheme.{u}) {X Y : AffineOver S} (f : X ⟶ Y),
+  pushforwardIso_naturality : ∀ (S : Scheme.{u}) {X Y : AlgebraicGeometry.AffineOver S} (f : X ⟶ Y),
     (IsQuasicoherentAlgebra S).ι.map ((equivalence S).functor.map f.op) ≫
         (pushforwardIso S X).hom =
       (pushforwardIso S Y).hom ≫
-        pushforwardAlgebraMap ((IsAffineHomOver S).ι.map f)
+        pushforwardAlgebraMap ((AlgebraicGeometry.IsAffineHomOver S).ι.map f)
   /-- The anti-equivalence commutes naturally with arbitrary base change. -/
   baseChangeIso : ∀ {T S : Scheme.{u}} (g : T ⟶ S),
     let F : QuasicoherentAlgebra S ⥤ QuasicoherentAlgebra T :=
       ObjectProperty.lift _ ((IsQuasicoherentAlgebra S).ι ⋙ algebraPullback g)
         (algebraPullback_isQuasicoherent g)
     (equivalence S).functor ⋙ F ≅
-      (affineBaseChange g).op ⋙ (equivalence T).functor
+      (AlgebraicGeometry.affineBaseChange g).op ⋙ (equivalence T).functor
   /-- After identifying the equivalence with pushforward, base change is the canonical
   comparison induced by the fibre-product projection. The pushout property of algebra
   pullback uniquely determines the algebra map from this equality on inverse-image
   sheaves. -/
-  baseChangeIso_canonical : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (X : AffineOver S),
+  baseChangeIso_canonical : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (X : AlgebraicGeometry.AffineOver S),
     (algebraPullbackMap g).app ((equivalence S).functor.obj (.op X)).obj ≫
         ((IsQuasicoherentAlgebra T).ι.map ((baseChangeIso g).hom.app (.op X)) ≫
-          (pushforwardIso T ((affineBaseChange g).obj X)).hom).right =
+          (pushforwardIso T ((AlgebraicGeometry.affineBaseChange g).obj X)).hom).right =
       (TopCat.Sheaf.pullback CommRingCat g.base).map (pushforwardIso S X).hom.right ≫
         pushforwardBaseChangeMap g X.obj
 

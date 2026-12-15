@@ -48,17 +48,17 @@ theorem exists_isFinite_comp_eq_specialFiberMap
     (hc₀ : Stacks.Curves.StableModel.IsStableContraction S.specialFiberToSpec g₀ c₀)
     (L₀ : Y₀.Modules) [SheafOfModules.IsInvertible Y₀.toRingedSpace.presheaf
       (structureSheafRing Y₀.toRingedSpace).property L₀]
-    (hL₀ : Scheme.Modules.IsAmple Y₀ L₀)
+    (hL₀ : AlgebraicGeometry.Scheme.Modules.IsAmple Y₀ L₀)
     {P : Scheme.{u}} (q : P ⟶ Spec (.of S.R)) [IsProper q] (φ : S.X ⟶ P)
     (hφ : φ ≫ q = S.X_to_R) (A : P.Modules) [SheafOfModules.IsInvertible P.toRingedSpace.presheaf
       (structureSheafRing P.toRingedSpace).property A]
-    (hA : Scheme.Modules.IsAmple P A)
+    (hA : AlgebraicGeometry.Scheme.Modules.IsAmple P A)
     (α : (Scheme.Modules.pullback c₀).obj L₀ ≅
       (Scheme.Modules.pullback S.specialFiberι).obj ((Scheme.Modules.pullback φ).obj A))
     {Y : Scheme.{u}} (c : S.X ⟶ Y) (π : Y ⟶ P) (hcπ : c ≫ π = φ) [IsProper c] [IsFinite π]
     (_hsurj : Function.Surjective c)
     (_hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom)) :
-    ∃ h : Y₀ ⟶ pullback (π ≫ q) (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))),
+    ∃ h : Y₀ ⟶ Limits.pullback (π ≫ q) (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))),
       IsFinite h ∧
         c₀ ≫ h = S.specialFiberMap (π ≫ q) c (by rw [← Category.assoc, hcπ, hφ]) := by
   have hcq : c ≫ π ≫ q = S.X_to_R := by rw [← Category.assoc, hcπ, hφ]
@@ -74,16 +74,16 @@ theorem exists_isFinite_comp_eq_specialFiberMap
   have : IsClosedImmersion j := by dsimp [j]; infer_instance
   have : IsFinite (j ≫ π) := inferInstance
   have : IsProper gk := by dsimp [gk]; infer_instance
-  have : CompactSpace (pullback (π ≫ q) pk : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback (π ≫ q) pk : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace gk
-  have : (pullback (π ≫ q) pk).IsSeparated := ⟨by rw [← terminal.comp_from gk]; infer_instance⟩
+  have : (Limits.pullback (π ≫ q) pk).IsSeparated := ⟨by rw [← terminal.comp_from gk]; infer_instance⟩
   let L := (Scheme.Modules.pullback (j ≫ π)).obj A
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (pullback (π ≫ q) pk).toRingedSpace.presheaf
-      (structureSheafRing (pullback (π ≫ q) pk).toRingedSpace).property L :=
+      (Limits.pullback (π ≫ q) pk).toRingedSpace.presheaf
+      (structureSheafRing (Limits.pullback (π ≫ q) pk).toRingedSpace).property L :=
     Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback (j ≫ π).toLRSHom.toShHom A
-  have hL : Scheme.Modules.IsAmple _ L :=
-    Scheme.Modules.isAmple_pullback_of_isAffineHom (j ≫ π) A hA
+  have hL : AlgebraicGeometry.Scheme.Modules.IsAmple _ L :=
+    AlgebraicGeometry.Scheme.Modules.isAmple_pullback_of_isAffineHom (j ≫ π) A hA
   -- `c₀^*L₀ ≅ c_k^*L`
   have hcomp : S.specialFiberι ≫ φ = ck ≫ j ≫ π := by
     rw [reassoc_of% hckj, hcπ]
@@ -95,11 +95,11 @@ theorem exists_isFinite_comp_eq_specialFiberMap
   have : IsProper g₀ := hc₀.isProper
   have : IsProper c₀ := Stacks.AlgebraicGeometry.BirationalCurveFinite.isProper_of_comp_eq
     (p := g₀) hc₀.comp_eq
-  have : IsReduced Y₀ := hc₀.isReduced
+  have : AlgebraicGeometry.IsReduced Y₀ := hc₀.isReduced
   have happ : ∀ U : Y₀.Opens, IsIso (c₀.app U) := fun U =>
     Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c₀
       hc₀.isIso_unitToPushforwardObjUnit U
-  have : Surjective c₀ := c₀.surjective_of_isIso_app happ
+  have : Surjective c₀ := (AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app c₀ happ)
   obtain ⟨h, hh⟩ :=
     Stacks.ContractionComparison.exists_comp_eq_of_isAmple_of_isIso_unitToPushforwardObjUnit_left
       c₀ ck hc₀.isIso_unitToPushforwardObjUnit L₀ L φ' hL
@@ -119,7 +119,7 @@ theorem exists_isFinite_comp_eq_specialFiberMap
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ inferInstance
   obtain ⟨e⟩ := Stacks.PicardFibreTrivial.nonempty_iso_of_pullback_iso c₀ happ _ _ e₀
   have hdim : topologicalKrullDim Y₀ ≤ 1 := hc₀.topologicalKrullDim_eq.le
-  exact Scheme.Hom.isFinite_of_pullback_iso_of_isAmple S.k g₀ hdim h L L₀ hL₀ e
+  exact AlgebraicGeometry.Scheme.Hom.isFinite_of_pullback_iso_of_isAmple S.k g₀ hdim h L L₀ hL₀ e
 
 end Stacks.Models.RegularProperModelSituation
 

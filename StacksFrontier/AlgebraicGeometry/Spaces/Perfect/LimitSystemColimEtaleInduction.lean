@@ -99,6 +99,7 @@ and the site is closed under the limits it forms — not weakenings of the tag.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.ComplexesSituation.smallEtaleDerivedPullbackData_pull_commShift
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
@@ -108,11 +109,12 @@ attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleMo
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -121,7 +123,7 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
   CategoryTheory.Limits.comp_preservesFiniteColimits etaleModuleLowerShriek_additive
   preservesFiniteLimits_etaleModuleLowerShriek preservesFiniteColimits_etaleModuleLowerShriek
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The derived pullback of `𝒪`-modules along a morphism of algebraic spaces is additive, at the
 spelling `CategoryTheory.PullbackData.pull` of the pseudofunctor datum.
@@ -151,7 +153,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleDerivedPullbackData
 
 namespace DescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **The predicate of the dévissage of Stacks 09RI.**  For an étale morphism `w : W ⟶ X₀` of
@@ -202,7 +204,7 @@ theorem extendRestrictIsColim_of_eds {W : AlgebraicSpaces B S hS} (w : W ⟶ D.s
           ((etaleModuleLowerShriek B S hS w hw).mapDerivedCategory.obj
             ((etaleModuleExtendRestrict B S hS j hj).mapDerivedCategory.obj
               ((etaleModulePullback.{u, u} B S hS w hw).mapDerivedCategory.obj E₀))) K₀ :=
-    fun j hj h ↦ PullbackData.LimitSystem.ShiftedIsColim.of_iso hcoh
+    fun j hj h ↦ CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.of_iso hcoh
       ((etaleModuleLowerShriek B S hS w hw).mapDerivedCategory.mapIso
           ((Dualizing.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS w hw)
             (etaleModuleExtendRestrict B S hS j hj)).app E₀).symm ≪≫
@@ -212,12 +214,12 @@ theorem extendRestrictIsColim_of_eds {W : AlgebraicSpaces B S hS} (w : W ⟶ D.s
         (Dualizing.mapDerivedCategoryNatIso _ _
           (etaleModuleExtendRestrictCompIso B S hS j w hj hw
             (isEtale_comp B S hS hj hw))).app E₀).symm h
-  refine PullbackData.LimitSystem.ShiftedIsColim.of_iso hcoh
+  refine CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.of_iso hcoh
     ((Dualizing.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS w hw)
       (etaleModuleLowerShriek B S hS w hw)).app E₀).symm
-    (PullbackData.LimitSystem.ShiftedIsColim.obj₃ hcoh _ hT' K₀ ?_ ?_)
+    (CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.obj₃ hcoh _ hT' K₀ ?_ ?_)
   · exact f _ (isEtale_edsInterHom B S hS hsq) hP
-  · exact PullbackData.LimitSystem.ShiftedIsColim.obj₂ hcoh _
+  · exact CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.obj₂ hcoh _
       ((etaleModuleLowerShriek B S hS w hw).mapDerivedCategory.map_distinguished _
         (binaryBiproductTriangle_distinguished _ _)) K₀
       (f _ (isEtale_edsOpenHom B S hS hsq) hU) (f _ (isEtale_edsEtaleHom B S hS hsq) hV)
@@ -264,7 +266,7 @@ theorem isColim_of_extendRestrictIsColim_id {E₀ K₀ : derivedModules B S hS (
     (hE : D.ExtendRestrictIsColim E₀ K₀ (𝟙 (D.stage D.base)) h) :
     D.limitSystem.IsColim (smallEtaleDerivedPullbackData B S hS) E₀ K₀ := by
   have hcoh := smallEtaleDerivedPullbackData_isCoherent B S hS
-  exact (PullbackData.LimitSystem.ShiftedIsColim.of_iso hcoh
+  exact (CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim.of_iso hcoh
     ((Dualizing.mapDerivedCategoryNatIso _ _
       (etaleModuleExtendRestrictIdIso B S hS (D.stage D.base) h)).app E₀ ≪≫
       (Functor.mapDerivedCategoryIdIso
@@ -306,3 +308,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

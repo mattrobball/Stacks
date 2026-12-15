@@ -45,16 +45,18 @@ is an equivalence of spaces-étale sites (Stacks 05ZH).
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Unique extension of morphisms into a formally étale algebraic space, at the level of
 presheaves.** Let `f : X ⟶ Y` be a monomorphism whose range is an `n`th-order thickening of `Y`,
@@ -77,7 +79,7 @@ theorem existsUnique_hom_presheaf_of_isNthOrderThickening {n : ℕ}
   have hiso : IsPullback (inv (Subfunctor.toRange f.hom)) (Subfunctor.range f.hom).ι f.hom
       (𝟙 Y.obj) :=
     IsPullback.of_horiz_isIso ⟨by rwa [Category.comp_id]⟩
-  have hpaste := (Subfunctor.isPullback_preimage v (Subfunctor.range f.hom)).paste_horiz hiso
+  have hpaste := (CategoryTheory.Subfunctor.isPullback_preimage v (Subfunctor.range f.hom)).paste_horiz hiso
   rw [Category.comp_id] at hpaste
   obtain ⟨θ, hθiso, hθ⟩ :
       ∃ θ : H ⟶ ((Subfunctor.range f.hom).preimage v).toFunctor,
@@ -159,3 +161,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

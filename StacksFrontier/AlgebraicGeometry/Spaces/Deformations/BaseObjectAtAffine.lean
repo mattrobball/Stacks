@@ -16,23 +16,26 @@ instance, which the derived sections `RΓ(Spec Aₙ, -)` of
 * [Stacks Project, Tag 0DIK](https://stacks.math.columbia.edu/tag/0DIK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (F : ℕᵒᵖ ⥤ CommRingCat.{u}) (B : BigFppfSite.{u})
     (hS : B.Contains (limitBase F)) (hSn : ∀ n : ℕ, B.Contains (baseAt F n))
 
 /-- The underlying scheme of the affine base at level `n` is `Spec Aₙ`, an affine scheme. -/
 instance isAffine_toScheme_baseObjectAt (n : ℕ) :
-    IsAffine ((BigFppfOver.toScheme B (limitBase F) hS).obj (baseObjectAt F B hS hSn n)) :=
-  inferInstanceAs (IsAffine (baseAt F n))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (limitBase F) hS).obj (baseObjectAt F B hS hSn n)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (baseAt F n))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

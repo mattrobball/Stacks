@@ -61,13 +61,15 @@ equivalence.
 * [Stacks Project, Tag 058P](https://stacks.math.columbia.edu/tag/058P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x
 
 namespace Module
+open scoped _root_.Module
 
 /-- Injectivity of a base change is inherited by any precomposition with a surjection and any
 postcomposition with an injection. This is the shape in which a conjugated map's base change is
@@ -206,3 +208,4 @@ public theorem flat_of_middle_flat_of_rTensor_injective {R : Type u} [CommRing R
 end Module
 
 end
+end Stacks

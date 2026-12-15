@@ -43,9 +43,10 @@ composition laws with explicit arguments.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules (ofSheafHom hom_ext_moduleSheafFunctor
   moduleSheafFunctor_map_ofSheafHom)
@@ -53,6 +54,7 @@ open Stacks.Sheaves.RingedToposModules (ofSheafHom hom_ext_moduleSheafFunctor
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe cv₀ cv₁ cv₂ cu₀ cu₁ cu₂
 
@@ -65,7 +67,7 @@ isomorphism, the composite's transport is those two isomorphisms, whiskered. -/
 theorem eqToIso_comp_of_eqToIso {p p' : A₀ ⥤ A₁} {q q' : A₁ ⥤ A₂} {hp : p = p'} {hq : q = q'}
     {P : p ≅ p'} {Q : q ≅ q'} (hP : eqToIso hp = P) (hQ : eqToIso hq = Q)
     (h : p' ⋙ q' = p ⋙ q) :
-    eqToIso h = isoWhiskerRight P.symm q' ≪≫ isoWhiskerLeft p Q.symm := by
+    eqToIso h = Functor.isoWhiskerRight P.symm q' ≪≫ Functor.isoWhiskerLeft p Q.symm := by
   subst hP
   subst hQ
   subst hp
@@ -76,8 +78,9 @@ theorem eqToIso_comp_of_eqToIso {p p' : A₀ ⥤ A₁} {q q' : A₁ ⥤ A₂} {h
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The composition comparison for direct images is the geometric one -/
@@ -107,12 +110,12 @@ image of sheaves of sets as their underlying sheaf, and the natural isomorphism 
 identity there, read in the geometric spelling of that sheaf. -/
 theorem moduleSheafFunctor_map_modulePushforwardCompNatIso_hom_app' (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((modulePushforwardCompNatIso B S hS f g).hom.app F) =
       𝟙 ((smallToposMorphismTypeU B S hS g).pushforward.obj
         ((smallToposMorphismTypeU B S hS f).pushforward.obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) := by
-  refine Eq.trans (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) := by
+  refine Eq.trans (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
     (NatTrans.comp_app
       (Functor.isoWhiskerRight (pushforwardModulesIsoModulePushforward B S hS f).symm
         (modulePushforward B S hS g)).hom
@@ -131,7 +134,7 @@ theorem moduleSheafFunctor_map_modulePushforwardCompNatIso_hom_app' (f : X ⟶ Y
 `AlgebraicGeometry.Space.modulePushforwardCompNatIso`.** -/
 theorem eqToIso_modulePushforward_comp_eq (f : X ⟶ Y) (g : Y ⟶ Z) :
     eqToIso (modulePushforward_comp_eq B S hS f g) = modulePushforwardCompNatIso B S hS f g :=
-  Functor.eqToIso_comp_of_eqToIso
+  CategoryTheory.Functor.eqToIso_comp_of_eqToIso
     (eqToIso_pushforwardModules_eq_modulePushforward B S hS f)
     (eqToIso_pushforwardModules_eq_modulePushforward B S hS g)
     (modulePushforward_comp_eq B S hS f g)
@@ -179,11 +182,11 @@ theorem modulePushforwardCompIso_hom_app_eq_natIso (f : X ⟶ Y) (g : Y ⟶ Z)
 sheaves of sets: the geometric comparison, the fourth factor being the identity. -/
 private theorem moduleSheafFunctor_map_modulePushforwardCompIso_tail₂ (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((pushforwardModulesCompTransport B S hS f g).hom.app F ≫
           (pushforwardModulesIsoModulePushforward B S hS (f ≫ g)).hom.app F) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
   map_comp_eq_of_map_eq _
     (moduleSheafFunctor_map_pushforwardModulesCompTransport_hom_app B S hS f g F)
     (moduleSheafFunctor_map_pushforwardModulesIsoModulePushforward_hom_app B S hS (f ≫ g) F)
@@ -193,13 +196,13 @@ private theorem moduleSheafFunctor_map_modulePushforwardCompIso_tail₂ (f : X �
 sheaves of sets. -/
 private theorem moduleSheafFunctor_map_modulePushforwardCompIso_tail₁ (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS f)
             (smallEtaleRingedToposHom B S hS g)).inv.app F ≫
           ((pushforwardModulesCompTransport B S hS f g).hom.app F ≫
             (pushforwardModulesIsoModulePushforward B S hS (f ≫ g)).hom.app F)) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
   map_comp_eq_of_map_eq _ (moduleSheafFunctor_map_pushforwardModulesCompIso_inv_app B S hS f g F)
     (moduleSheafFunctor_map_modulePushforwardCompIso_tail₂ B S hS f g F) (Category.id_comp _)
 
@@ -209,25 +212,26 @@ the comparison `f_* ∘ g_* ≅ (f ≫ g)_*` acts by the geometric comparison
 `AlgebraicGeometry.Space.smallToposMorphismTypeU_comp` of Stacks 03G2, part (3). -/
 theorem moduleSheafFunctor_map_modulePushforwardCompIso_hom_app_apply (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) (V : (SmallEtale B S hS Z.obj)ᵒᵖ)
-    (s : ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj
+    (s : ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj
       ((modulePushforward B S hS f ⋙ modulePushforward B S hS g).obj F)).obj.obj V) :
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((modulePushforwardCompIso B S hS f g).hom.app F)).hom.app V s =
       ((smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)).hom.app V s :=
-  have key : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)).hom.app V s :=
+  have key : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((modulePushforwardCompIso B S hS f g).hom.app F) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) := by
-    refine Eq.trans (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) := by
+    refine Eq.trans (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
       (modulePushforwardCompIso_hom_app_eq_natIso B S hS f g F)) ?_
     refine map_comp_eq_of_map_eq _
       (moduleSheafFunctor_map_modulePushforwardCompNatIso_hom_app' B S hS f g F)
       (moduleSheafFunctor_map_modulePushforwardCompIso_tail₁ B S hS f g F) ?_
     exact Category.id_comp ((smallToposMorphismTypeU_comp B S hS f g).hom.app
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
   congrArg (fun m ↦ m.hom.app V s) key
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

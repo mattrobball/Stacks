@@ -79,15 +79,17 @@ hypothesis beyond its source's: the étale source locality of the Koszul propert
 * [Stacks Project, Tag 0CJ5](https://stacks.math.columbia.edu/tag/0CJ5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The composition argument of **Stacks 0CJ4**: given that the Koszul property of morphisms of
 algebraic spaces is smooth local on the source-and-target (`hlocal`, **Stacks 06FC** at that
@@ -125,3 +127,4 @@ theorem isLocalCompleteIntersection_comp
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

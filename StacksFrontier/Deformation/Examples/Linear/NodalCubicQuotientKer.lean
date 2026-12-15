@@ -41,6 +41,7 @@ a ring: extending the map past the localization and computing its kernel is enou
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -119,3 +120,4 @@ theorem ker_qOneToQuotOmega :
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

@@ -26,9 +26,10 @@ algebras is graded by the products of the pieces.
 * `ExternallyGradedAlgebra.mul_heq_mul`: the multiplication respects transport of degrees.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DirectSum
+open _root_.DirectSum
 
 universe u v w
 
@@ -125,6 +126,7 @@ end ExternallyGradedAlgebra
 /-! ### Finite products of graded algebras -/
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
 variable {R : Type u} [CommRing R] {ι : Type w} [Fintype ι] [DecidableEq ι]
   {S : ι → Type v} [∀ c, Ring (S c)] [∀ c, Algebra R (S c)]
@@ -208,3 +210,4 @@ instance pi : GradedRing (piGrade 𝒜) where
 end GradedAlgebra
 
 end
+end Stacks

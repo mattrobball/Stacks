@@ -64,20 +64,22 @@ goals left by `CategoryTheory.Limits.CategoricalPullback.Hom.ext` runs into the 
 * [Stacks Project, Tag 02XI](https://stacks.math.columbia.edu/tag/02XI)
 * [Stacks Project, Tag 004A](https://stacks.math.columbia.edu/tag/004A)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 attribute [local implicit_reducible] Bicategory.InducedBicategory Functor.Fiber
-  Functor.Fiber.fiberInclusion Functor.SplitFiber.restrict Functor.fiberMap
-  Deformation.Artin.fiberDiagram Functor.splitPresheaf Cat.asSmallFunctor
+  Functor.Fiber.fiberInclusion CategoryTheory.Functor.SplitFiber.restrict CategoryTheory.Functor.fiberMap
+  Deformation.Artin.fiberDiagram CategoryTheory.Functor.splitPresheaf Cat.asSmallFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
     (BigFppfOver B S hS))
   (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴)
 
@@ -103,65 +105,65 @@ noncomputable def splitFiberTwoFibreProductComparisonApp (V : BigFppfOver B S hS
     letI : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
-    (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.SplitFiber V ⥤
+    (CategoryTheory.Functor.SplitFiber (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p) V ⥤
       CategoricalPullback (splitFiberMap B S hS p V) (splitFiberMap B S hS q V) :=
   letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   letI : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
   letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
-  letI : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)).IsFibered :=
+  letI : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)).IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
   let hp := isFibredOneMorphism B S hS p
   let hq := isFibredOneMorphism B S hS q
   let tf := fun (U : BigFppfOver B S hS) =>
-    TwoFibreProductOver.toFiberPullback 𝒳.val.p 𝒵.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
+    CategoryTheory.TwoFibreProductOver.toFiberPullback 𝒳.val.p 𝒵.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
       hp.comp_eq hq.comp_eq U
   let af := fun {U V' : BigFppfOver B S hS}
-      (P : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor p)
-        (CatFiberedInGroupoids.homFunctor q)).Fiber U) (f : V' ⟶ U) =>
-    TwoFibreProductOver.pullbackFiberFstIsoOfFiberedInGroupoids 𝒳.val.p 𝒵.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
+      (P : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor q)).Fiber U) (f : V' ⟶ U) =>
+    CategoryTheory.TwoFibreProductOver.pullbackFiberFstIsoOfFiberedInGroupoids 𝒳.val.p 𝒵.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
       hp.comp_eq hq.comp_eq P f 𝒳.isFiberedInGroupoids
   let bf := fun {U V' : BigFppfOver B S hS}
-      (P : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor p)
-        (CatFiberedInGroupoids.homFunctor q)).Fiber U) (f : V' ⟶ U) =>
-    TwoFibreProductOver.pullbackFiberSndIsoOfFiberedInGroupoids 𝒳.val.p 𝒵.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
+      (P : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor q)).Fiber U) (f : V' ⟶ U) =>
+    CategoryTheory.TwoFibreProductOver.pullbackFiberSndIsoOfFiberedInGroupoids 𝒳.val.p 𝒵.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
       hp.comp_eq hq.comp_eq P f 𝒵.isFiberedInGroupoids
   { obj o :=
       {  fst := ⟨o.base, ((tf o.base).obj o.obj).fst, o.hom⟩
          snd := ⟨o.base, ((tf o.base).obj o.obj).snd, o.hom⟩
-         iso := Functor.SplitFiber.isoOfFiberIso
-           (Functor.pullbackFiberIso ((tf o.base).obj o.obj).iso o.hom) }
+         iso := CategoryTheory.Functor.SplitFiber.isoOfFiberIso
+           (CategoryTheory.Functor.pullbackFiberIso ((tf o.base).obj o.obj).iso o.hom) }
     map := fun {o o'} α =>
-      {  fst := Functor.SplitFiber.ofFiberHom
+      {  fst := CategoryTheory.Functor.SplitFiber.ofFiberHom
            ((af o.obj o.hom).inv ≫
-             ((tf V).map (Functor.SplitFiber.toFiberHom α)).fst ≫ (af o'.obj o'.hom).hom)
-         snd := Functor.SplitFiber.ofFiberHom
+             ((tf V).map (CategoryTheory.Functor.SplitFiber.toFiberHom α)).fst ≫ (af o'.obj o'.hom).hom)
+         snd := CategoryTheory.Functor.SplitFiber.ofFiberHom
            ((bf o.obj o.hom).inv ≫
-             ((tf V).map (Functor.SplitFiber.toFiberHom α)).snd ≫ (bf o'.obj o'.hom).hom)
-         w := Functor.SplitFiber.toFiberHom_injective
-           (TwoFibreProductOver.mapPullbackFiberIso_conj_w 𝒳.val.p 𝒵.val.p 𝒴.val.p
-             (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
+             ((tf V).map (CategoryTheory.Functor.SplitFiber.toFiberHom α)).snd ≫ (bf o'.obj o'.hom).hom)
+         w := CategoryTheory.Functor.SplitFiber.toFiberHom_injective
+           (CategoryTheory.TwoFibreProductOver.mapPullbackFiberIso_conj_w 𝒳.val.p 𝒵.val.p 𝒴.val.p
+             (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
              hp hq 𝒳.isFiberedInGroupoids 𝒵.isFiberedInGroupoids
-             o.obj o.hom o'.obj o'.hom (Functor.SplitFiber.toFiberHom α)) }
+             o.obj o.hom o'.obj o'.hom (CategoryTheory.Functor.SplitFiber.toFiberHom α)) }
     map_id o := CategoricalPullback.Hom.ext
-      (Functor.SplitFiber.toFiberHom_injective (isoConj_id (af o.obj o.hom)))
-      (Functor.SplitFiber.toFiberHom_injective (isoConj_id (bf o.obj o.hom)))
+      (CategoryTheory.Functor.SplitFiber.toFiberHom_injective (isoConj_id (af o.obj o.hom)))
+      (CategoryTheory.Functor.SplitFiber.toFiberHom_injective (isoConj_id (bf o.obj o.hom)))
     map_comp := fun {o o' o''} α β => CategoricalPullback.Hom.ext
-      (Functor.SplitFiber.toFiberHom_injective
+      (CategoryTheory.Functor.SplitFiber.toFiberHom_injective
         (isoConj_comp (af o.obj o.hom) (af o'.obj o'.hom) (af o''.obj o''.hom)
-          ((tf V).map (Functor.SplitFiber.toFiberHom α)).fst
-          ((tf V).map (Functor.SplitFiber.toFiberHom β)).fst))
-      (Functor.SplitFiber.toFiberHom_injective
+          ((tf V).map (CategoryTheory.Functor.SplitFiber.toFiberHom α)).fst
+          ((tf V).map (CategoryTheory.Functor.SplitFiber.toFiberHom β)).fst))
+      (CategoryTheory.Functor.SplitFiber.toFiberHom_injective
         (isoConj_comp (bf o.obj o.hom) (bf o'.obj o'.hom) (bf o''.obj o''.hom)
-          ((tf V).map (Functor.SplitFiber.toFiberHom α)).snd
-          ((tf V).map (Functor.SplitFiber.toFiberHom β)).snd)) }
+          ((tf V).map (CategoryTheory.Functor.SplitFiber.toFiberHom α)).snd
+          ((tf V).map (CategoryTheory.Functor.SplitFiber.toFiberHom β)).snd)) }
 
 /-- **The comparison is strictly natural in the base.** Restriction along `g : V' ⟶ V` is
 `h ↦ g ≫ h` on both sides, so the two composites agree on the nose, not merely up to
@@ -173,13 +175,13 @@ lemma splitFiberTwoFibreProductComparisonApp_naturality
     letI : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
-    Functor.SplitFiber.restrict
+    CategoryTheory.Functor.SplitFiber.restrict
           (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p g ⋙
         splitFiberTwoFibreProductComparisonApp B S hS 𝒳 𝒴 𝒵 p q V' =
       splitFiberTwoFibreProductComparisonApp B S hS 𝒳 𝒴 𝒵 p q V ⋙
-        CategoricalPullback.map (splitFiberMap B S hS p V) (splitFiberMap B S hS q V)
-          (Functor.SplitFiber.restrict 𝒳.val.p g) (Functor.SplitFiber.restrict 𝒵.val.p g)
-          (Functor.SplitFiber.restrict 𝒴.val.p g)
+        CategoryTheory.Limits.CategoricalPullback.map (splitFiberMap B S hS p V) (splitFiberMap B S hS q V)
+          (CategoryTheory.Functor.SplitFiber.restrict 𝒳.val.p g) (CategoryTheory.Functor.SplitFiber.restrict 𝒵.val.p g)
+          (CategoryTheory.Functor.SplitFiber.restrict 𝒴.val.p g)
           (splitFiberMap B S hS p V') (splitFiberMap B S hS q V')
           (eqToIso (splitFiberMap_naturality B S hS q g))
           (eqToIso (splitFiberMap_naturality B S hS p g).symm) := by
@@ -188,33 +190,33 @@ lemma splitFiberTwoFibreProductComparisonApp_naturality
   let : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
   let : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
-  let : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)).IsFibered :=
+  let : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒵.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)).IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
   refine CategoryTheory.Functor.ext (fun o => ?_) (fun o o' α => ?_)
-  · refine Cat.categoricalPullback_obj_ext rfl rfl ?_
-    simp only [Functor.comp_obj, CategoricalPullback.map_obj_iso_hom, eqToIso.inv, eqToHom_app]
-    refine Cat.eq_eqToHom_conj _ _ _ _ (heq_of_eq ?_)
-    refine Cat.eq_eqToHom_conj _ _ _ _ (heq_of_eq ?_)
-    exact Functor.SplitFiber.toFiberHom_injective
-      (TwoFibreProductOver.restrictHom_pullbackFiberHom
+  · refine CategoryTheory.Cat.categoricalPullback_obj_ext rfl rfl ?_
+    simp only [Functor.comp_obj, CategoryTheory.Limits.CategoricalPullback.map_obj_iso_hom, eqToIso.inv, eqToHom_app]
+    refine CategoryTheory.Cat.eq_eqToHom_conj _ _ _ _ (heq_of_eq ?_)
+    refine CategoryTheory.Cat.eq_eqToHom_conj _ _ _ _ (heq_of_eq ?_)
+    exact CategoryTheory.Functor.SplitFiber.toFiberHom_injective
+      (CategoryTheory.TwoFibreProductOver.restrictHom_pullbackFiberHom
         (p := 𝒴.val.p) _ o.hom g).symm
   · refine CategoricalPullback.Hom.ext ?_ ?_ <;>
       simp only [Functor.comp_map, CategoricalPullback.comp_fst, CategoricalPullback.comp_snd,
-        Cat.categoricalPullback_eqToHom_fst, Cat.categoricalPullback_eqToHom_snd,
-        CategoricalPullback.map_map_fst, CategoricalPullback.map_map_snd] <;>
-      refine Cat.eq_eqToHom_conj _ _ _ _ (heq_of_eq
-        (Functor.SplitFiber.toFiberHom_injective (Eq.symm ?_)))
-    · exact TwoFibreProductOver.restrictHom_conj_fst 𝒳.val.p 𝒵.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
+        CategoryTheory.Cat.categoricalPullback_eqToHom_fst, CategoryTheory.Cat.categoricalPullback_eqToHom_snd,
+        CategoryTheory.Limits.CategoricalPullback.map_map_fst, CategoryTheory.Limits.CategoricalPullback.map_map_snd] <;>
+      refine CategoryTheory.Cat.eq_eqToHom_conj _ _ _ _ (heq_of_eq
+        (CategoryTheory.Functor.SplitFiber.toFiberHom_injective (Eq.symm ?_)))
+    · exact CategoryTheory.TwoFibreProductOver.restrictHom_conj_fst 𝒳.val.p 𝒵.val.p 𝒴.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
         (isFibredOneMorphism B S hS p) (isFibredOneMorphism B S hS q)
         𝒳.isFiberedInGroupoids o.obj o.hom o'.obj o'.hom
-        (Functor.SplitFiber.toFiberHom α) g
-    · exact TwoFibreProductOver.restrictHom_conj_snd 𝒳.val.p 𝒵.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
+        (CategoryTheory.Functor.SplitFiber.toFiberHom α) g
+    · exact CategoryTheory.TwoFibreProductOver.restrictHom_conj_snd 𝒳.val.p 𝒵.val.p 𝒴.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
         (isFibredOneMorphism B S hS p) (isFibredOneMorphism B S hS q)
         𝒵.isFiberedInGroupoids o.obj o.hom o'.obj o'.hom
-        (Functor.SplitFiber.toFiberHom α) g
+        (CategoryTheory.Functor.SplitFiber.toFiberHom α) g
 
 variable {I : Type v} [Category.{w} I]
 
@@ -229,7 +231,7 @@ noncomputable def splitFiberTwoFibreProductComparisonStage (E : I ⥤ BigFppfOve
     letI : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
-    (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.SplitFiber (E.obj j.unop) ⥤
+    (CategoryTheory.Functor.SplitFiber (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p) (E.obj j.unop) ⥤
       CategoricalPullback
         ((fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E).app j).toFunctor
         ((fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E).app j).toFunctor :=
@@ -239,7 +241,7 @@ noncomputable def splitFiberTwoFibreProductComparisonStage (E : I ⥤ BigFppfOve
   letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
   splitFiberTwoFibreProductComparisonApp B S hS 𝒳 𝒴 𝒵 p q (E.obj j.unop) ⋙
-    CategoricalPullback.map (splitFiberMap B S hS p (E.obj j.unop))
+    CategoryTheory.Limits.CategoricalPullback.map (splitFiberMap B S hS p (E.obj j.unop))
       (splitFiberMap B S hS q (E.obj j.unop)) AsSmall.up AsSmall.up AsSmall.up
       ((fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E).app j).toFunctor
       ((fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E).app j).toFunctor
@@ -258,16 +260,16 @@ lemma splitFiberTwoFibreProductComparisonStage_naturality (E : I ⥤ BigFppfOver
     letI : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
-    Functor.SplitFiber.restrict
+    CategoryTheory.Functor.SplitFiber.restrict
           (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p (E.map s.unop) ⋙
         splitFiberTwoFibreProductComparisonStage B S hS 𝒳 𝒴 𝒵 p q E k =
       splitFiberTwoFibreProductComparisonStage B S hS 𝒳 𝒴 𝒵 p q E j ⋙
-        CategoricalPullback.map
+        CategoryTheory.Limits.CategoricalPullback.map
           (AsSmall.down ⋙ splitFiberMap B S hS p (E.obj j.unop) ⋙ AsSmall.up)
           (AsSmall.down ⋙ splitFiberMap B S hS q (E.obj j.unop) ⋙ AsSmall.up)
-          (AsSmall.down ⋙ Functor.SplitFiber.restrict 𝒳.val.p (E.map s.unop) ⋙ AsSmall.up)
-          (AsSmall.down ⋙ Functor.SplitFiber.restrict 𝒵.val.p (E.map s.unop) ⋙ AsSmall.up)
-          (AsSmall.down ⋙ Functor.SplitFiber.restrict 𝒴.val.p (E.map s.unop) ⋙ AsSmall.up)
+          (AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict 𝒳.val.p (E.map s.unop) ⋙ AsSmall.up)
+          (AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict 𝒵.val.p (E.map s.unop) ⋙ AsSmall.up)
+          (AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict 𝒴.val.p (E.map s.unop) ⋙ AsSmall.up)
           (AsSmall.down ⋙ splitFiberMap B S hS p (E.obj k.unop) ⋙ AsSmall.up)
           (AsSmall.down ⋙ splitFiberMap B S hS q (E.obj k.unop) ⋙ AsSmall.up)
           (eqToIso (congrArg (fun F => AsSmall.down ⋙ F ⋙ AsSmall.up)
@@ -281,7 +283,7 @@ lemma splitFiberTwoFibreProductComparisonStage_naturality (E : I ⥤ BigFppfOver
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
   Eq.trans
     (congrArg
-      (fun F => F ⋙ CategoricalPullback.map (splitFiberMap B S hS p (E.obj k.unop))
+      (fun F => F ⋙ CategoryTheory.Limits.CategoricalPullback.map (splitFiberMap B S hS p (E.obj k.unop))
         (splitFiberMap B S hS q (E.obj k.unop)) AsSmall.up AsSmall.up AsSmall.up
         ((fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E).app k).toFunctor
         ((fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E).app k).toFunctor
@@ -290,12 +292,12 @@ lemma splitFiberTwoFibreProductComparisonStage_naturality (E : I ⥤ BigFppfOver
       (splitFiberTwoFibreProductComparisonApp_naturality B S hS 𝒳 𝒴 𝒵 p q (E.map s.unop)))
     (congrArg
       (fun F => splitFiberTwoFibreProductComparisonApp B S hS 𝒳 𝒴 𝒵 p q (E.obj j.unop) ⋙ F)
-      (Cat.categoricalPullback_map_comp_asSmallMap
+      (CategoryTheory.Cat.categoricalPullback_map_comp_asSmallMap
         (splitFiberMap B S hS p (E.obj j.unop)) (splitFiberMap B S hS q (E.obj j.unop))
         (splitFiberMap B S hS p (E.obj k.unop)) (splitFiberMap B S hS q (E.obj k.unop))
-        (Functor.SplitFiber.restrict 𝒳.val.p (E.map s.unop))
-        (Functor.SplitFiber.restrict 𝒵.val.p (E.map s.unop))
-        (Functor.SplitFiber.restrict 𝒴.val.p (E.map s.unop))
+        (CategoryTheory.Functor.SplitFiber.restrict 𝒳.val.p (E.map s.unop))
+        (CategoryTheory.Functor.SplitFiber.restrict 𝒵.val.p (E.map s.unop))
+        (CategoryTheory.Functor.SplitFiber.restrict 𝒴.val.p (E.map s.unop))
         (splitFiberMap_naturality B S hS q (E.map s.unop))
         (splitFiberMap_naturality B S hS p (E.map s.unop))))
 
@@ -308,15 +310,15 @@ lemma twoFibreProductMap_fiberDiagramMap (E : I ⥤ BigFppfOver B S hS) {j k : I
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
-    Cat.twoFibreProductMap
+    CategoryTheory.Cat.twoFibreProductMap
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E)
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E) s =
-      CategoricalPullback.map
+      CategoryTheory.Limits.CategoricalPullback.map
         (AsSmall.down ⋙ splitFiberMap B S hS p (E.obj j.unop) ⋙ AsSmall.up)
         (AsSmall.down ⋙ splitFiberMap B S hS q (E.obj j.unop) ⋙ AsSmall.up)
-        (AsSmall.down ⋙ Functor.SplitFiber.restrict 𝒳.val.p (E.map s.unop) ⋙ AsSmall.up)
-        (AsSmall.down ⋙ Functor.SplitFiber.restrict 𝒵.val.p (E.map s.unop) ⋙ AsSmall.up)
-        (AsSmall.down ⋙ Functor.SplitFiber.restrict 𝒴.val.p (E.map s.unop) ⋙ AsSmall.up)
+        (AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict 𝒳.val.p (E.map s.unop) ⋙ AsSmall.up)
+        (AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict 𝒵.val.p (E.map s.unop) ⋙ AsSmall.up)
+        (AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict 𝒴.val.p (E.map s.unop) ⋙ AsSmall.up)
         (AsSmall.down ⋙ splitFiberMap B S hS p (E.obj k.unop) ⋙ AsSmall.up)
         (AsSmall.down ⋙ splitFiberMap B S hS q (E.obj k.unop) ⋙ AsSmall.up)
         (eqToIso (congrArg (fun F => AsSmall.down ⋙ F ⋙ AsSmall.up)
@@ -338,7 +340,7 @@ noncomputable def splitFiberTwoFibreProductComparison (E : I ⥤ BigFppfOver B S
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
     Deformation.Artin.fiberDiagram
         (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p E ⟶
-      Cat.twoFibreProductDiagram
+      CategoryTheory.Cat.twoFibreProductDiagram
         (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E)
         (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E) :=
   letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
@@ -388,7 +390,7 @@ lemma isEquivalence_splitFiberTwoFibreProductComparison_app (E : I ⥤ BigFppfOv
   let := h
   exact inferInstanceAs
     (((AsSmall.down ⋙ splitFiberTwoFibreProductComparisonApp B S hS 𝒳 𝒴 𝒵 p q (E.obj j.unop)) ⋙
-      CategoricalPullback.map (splitFiberMap B S hS p (E.obj j.unop))
+      CategoryTheory.Limits.CategoricalPullback.map (splitFiberMap B S hS p (E.obj j.unop))
         (splitFiberMap B S hS q (E.obj j.unop)) AsSmall.up AsSmall.up AsSmall.up
         (AsSmall.down ⋙ splitFiberMap B S hS p (E.obj j.unop) ⋙ AsSmall.up)
         (AsSmall.down ⋙ splitFiberMap B S hS q (E.obj j.unop) ⋙ AsSmall.up)
@@ -397,3 +399,4 @@ lemma isEquivalence_splitFiberTwoFibreProductComparison_app (E : I ⥤ BigFppfOv
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

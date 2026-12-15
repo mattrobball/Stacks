@@ -80,8 +80,8 @@ timeout.  Do not merge them.
 * [Stacks Project, Tag 07UK](https://stacks.math.columbia.edu/tag/07UK)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -192,8 +192,8 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (I : IdealSheaves B S hS X.obj X.property)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
 
 section LocalVanishing
 
@@ -201,18 +201,18 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}
 
 /-- A section lying in the zero submodule of a sheaf of modules is zero. -/
-private theorem eq_zero_of_mem_bot_obj {M : SheafOfModules.{w} R} {W : Cᵒᵖ} {y : M.val.obj W}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.eq_zero_of_mem_bot_obj {M : SheafOfModules.{w} R} {W : Cᵒᵖ} {y : M.val.obj W}
     (hy : y ∈ (⊥ : M.Submodule).obj W) : y = 0 :=
-  (_root_.Submodule.mem_bot _).1 ((SheafOfModules.Submodule.bot_obj M W).le hy)
+  (_root_.Submodule.mem_bot _).1 ((Stacks.SheafOfModules.Submodule.bot_obj M W).le hy)
 
 /-- The image in the ambient sheaf of modules of a section of a submodule is a section of that
 submodule. -/
-private theorem ι_app_mem {M : SheafOfModules.{w} R} (N : M.Submodule) (W : Cᵒᵖ)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.ι_app_mem {M : SheafOfModules.{w} R} (N : M.Submodule) (W : Cᵒᵖ)
     (y : N.toSheafOfModules.val.obj W) : (N.ι.val.app W).hom y ∈ N.obj W := y.property
 
 /-- The inclusion of a smaller submodule into a larger one does not change the image of a
 section in the ambient sheaf of modules, so membership there is unaffected. -/
-private theorem mem_of_ι_app_homOfLE_app {M : SheafOfModules.{w} R} {N₁ N₂ : M.Submodule}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.mem_of_ι_app_homOfLE_app {M : SheafOfModules.{w} R} {N₁ N₂ : M.Submodule}
     (h : N₁ ≤ N₂) {W : Cᵒᵖ} {y : N₁.toSheafOfModules.val.obj W} {P : M.Submodule}
     (hy : (N₁.ι.val.app W).hom y ∈ P.obj W) :
     (N₂.ι.val.app W).hom
@@ -220,23 +220,23 @@ private theorem mem_of_ι_app_homOfLE_app {M : SheafOfModules.{w} R} {N₁ N₂ 
 
 /-- The factorization of a morphism through a submodule, followed by the inclusion of that
 submodule, has the same values as the morphism, so membership there is unaffected. -/
-private theorem mem_of_ι_app_factorThru_app {M P : SheafOfModules.{w} R} (N : M.Submodule)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.mem_of_ι_app_factorThru_app {M P : SheafOfModules.{w} R} (N : M.Submodule)
     (f : P ⟶ M) (hf : ∀ (Y : Cᵒᵖ) (x : P.val.obj Y), (f.val.app Y).hom x ∈ N.obj Y)
     {W : Cᵒᵖ} {x : P.val.obj W} {Q : M.Submodule}
     (hx : (f.val.app W).hom x ∈ Q.obj W) :
-    (N.ι.val.app W).hom (((N.factorThru f hf).val.app W).hom x) ∈ Q.obj W := hx
+    (N.ι.val.app W).hom ((((Stacks.SheafOfModules.Submodule.factorThru N f hf)).val.app W).hom x) ∈ Q.obj W := hx
 
 /-- A section of a sheaf of modules restricting into the zero submodule along every arrow of a
 covering sieve is itself zero: the zero submodule has local membership. -/
-private theorem eq_zero_of_map_mem_bot {M : SheafOfModules.{w} R} {W : Cᵒᵖ}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.eq_zero_of_map_mem_bot {M : SheafOfModules.{w} R} {W : Cᵒᵖ}
     (s : M.val.obj W) {T : Sieve W.unop} (hT : T ∈ J W.unop)
     (hs : ∀ ⦃Y : C⦄ (f : Y ⟶ W.unop), T f →
       M.val.map f.op s ∈ (⊥ : M.Submodule).obj (op Y)) : s = 0 :=
-  eq_zero_of_mem_bot_obj
+  Stacks.AlgebraicGeometry.Space.eq_zero_of_mem_bot_obj
     ((⊥ : M.Submodule).isSheaf s (J.superset_covering (fun _ f hf => hs f hf) hT))
 
 /-- The zero morphism of sheaves of modules sends every section to zero. -/
-private theorem zero_val_app_apply {M N : SheafOfModules.{w} R} (W : Cᵒᵖ)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.zero_val_app_apply {M N : SheafOfModules.{w} R} (W : Cᵒᵖ)
     (z : M.val.obj W) : ((0 : M ⟶ N).val.app W).hom z = 0 := rfl
 
 end LocalVanishing
@@ -249,7 +249,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {O : S
 
 /-- A section of a submodule `N` whose image in the ambient sheaf of modules lies in the
 objectwise product `I · N` lies in the objectwise product of `I` with all of `N`. -/
-private theorem mem_presheafIdealSmul_top (K : Stacks.Sites.IdealSubsheaf O) (N : M.Submodule)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.mem_presheafIdealSmul_top (K : Stacks.Sites.IdealSubsheaf O) (N : M.Submodule)
     (Y : Cᵒᵖ) (y : N.toSheafOfModules.val.obj Y)
     (hy : (N.ι.val.app Y).hom y ∈ (Stacks.Sites.presheafIdealSmul K N.toSubmodule).obj Y) :
     y ∈ (Stacks.Sites.presheafIdealSmul K
@@ -270,7 +270,7 @@ private theorem mem_presheafIdealSmul_top (K : Stacks.Sites.IdealSubsheaf O) (N 
 
 /-- **Changing the ambient module in a power product.**  A section of a submodule `N` whose image
 in the ambient sheaf of modules lies in `Iᵏ · N` lies in `Iᵏ · N` read inside `N` itself. -/
-private theorem mem_idealPowSmul_top (I : Stacks.Sites.IdealSubsheaf O) (k : ℕ)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.mem_idealPowSmul_top (I : Stacks.Sites.IdealSubsheaf O) (k : ℕ)
     (N : M.Submodule) (W : Cᵒᵖ) (z : N.toSheafOfModules.val.obj W)
     (hz : (N.ι.val.app W).hom z ∈ (Stacks.Sites.idealPowSmul I k N).obj W) :
     z ∈ (Stacks.Sites.idealPowSmul I k (⊤ : N.toSheafOfModules.Submodule)).obj W := by
@@ -278,36 +278,36 @@ private theorem mem_idealPowSmul_top (I : Stacks.Sites.IdealSubsheaf O) (k : ℕ
   rw [Stacks.Sites.idealPowSmul_eq_sheafifySubmodule]
   obtain ⟨T, hT, hz⟩ := Stacks.SheafOfModules.exists_sieve_of_mem_sheafifySubmodule hz
   refine Stacks.SheafOfModules.mem_sheafifySubmodule_of_mem hT fun Y f hf => ?_
-  exact mem_presheafIdealSmul_top (Stacks.Sites.idealPow I k) N (op Y) _ (hz f hf)
+  exact Stacks.AlgebraicGeometry.Space.mem_presheafIdealSmul_top (Stacks.Sites.idealPow I k) N (op Y) _ (hz f hf)
 
 end AmbientChange
 
 /-- A chart `W` of `X` whose structure morphism factors through the open subspace `U = X ∖ V(ℐ)`
 is the chart of `X` underlying a chart of `U`. -/
-private theorem exists_pc_eq_of_factor {W : SmallEtale B S hS X.obj}
-    (k : yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj W) ⟶
-      (idealComplementSubfunctor B S hS X I).toFunctor)
-    (hk : k ≫ (idealComplementSubfunctor B S hS X I).ι = W.obj.hom) :
-    ∃ V' : SmallEtale B S hS (idealComplement B S hS X I).obj, pc B S hS X I V' = W := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_pc_eq_of_factor {W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
+    (k : yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj W) ⟶
+      (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS X I).toFunctor)
+    (hk : k ≫ (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS X I).ι = W.obj.hom) :
+    ∃ V' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj, Stacks.AlgebraicGeometry.Space.pc B S hS X I V' = W := by
   have hEtaleRespectsIso : MorphismProperty.RespectsIso
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso (P := @AlgebraicGeometry.Etale.{u})
   have hRespectsIso : MorphismProperty.RespectsIso
       (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)) :=
-    MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
-  have hk2 : k ≫ (idealComplementι B S hS X I).hom = W.obj.hom := hk
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
+    MorphismProperty.RespectsIso.inverseImage _ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+  have hk2 : k ≫ (Stacks.AlgebraicGeometry.Space.idealComplementι B S hS X I).hom = W.obj.hom := hk
   have hk' : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf k := by
-    refine MorphismProperty.relative_of_comp_mono yoneda _ k
-      (idealComplementSubfunctor B S hS X I).ι ?_
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf k := by
+    refine Stacks.CategoryTheory.MorphismProperty.relative_of_comp_mono yoneda _ k
+      (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS X I).ι ?_
     rw [hk]
     exact W.property
   refine ⟨⟨CostructuredArrow.mk k, hk'⟩, ?_⟩
   refine ObjectProperty.FullSubcategory.ext ?_
-  change CostructuredArrow.mk (k ≫ (idealComplementι B S hS X I).hom) = W.obj
+  change CostructuredArrow.mk (k ≫ (Stacks.AlgebraicGeometry.Space.idealComplementι B S hS X I).hom) = W.obj
   rw [hk2]
   exact (CostructuredArrow.eq_mk W.obj).symm
 
@@ -315,10 +315,10 @@ private theorem exists_pc_eq_of_factor {W : SmallEtale B S hS X.obj}
 
 /-- **A chart of `X` admitting a morphism to the chart of `X` underlying a chart of
 `U = X ∖ V(ℐ)` is itself the chart of `X` underlying a chart of `U`.** -/
-theorem exists_pc_eq {V : SmallEtale B S hS (idealComplement B S hS X I).obj}
-    {W : SmallEtale B S hS X.obj} (g : W ⟶ pc B S hS X I V) :
-    ∃ V' : SmallEtale B S hS (idealComplement B S hS X I).obj, pc B S hS X I V' = W :=
-  exists_pc_eq_of_factor B S hS X I (yoneda.map g.hom.left ≫ V.obj.hom)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_pc_eq {V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj}
+    {W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : W ⟶ Stacks.AlgebraicGeometry.Space.pc B S hS X I V) :
+    ∃ V' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj, Stacks.AlgebraicGeometry.Space.pc B S hS X I V' = W :=
+  Stacks.AlgebraicGeometry.Space.exists_pc_eq_of_factor B S hS X I (yoneda.map g.hom.left ≫ V.obj.hom)
     ((Category.assoc _ _ _).trans (CostructuredArrow.w g.hom))
 
 /-- **A module whose sections over every chart of `U = X ∖ V(ℐ)` vanish is supported in the zero
@@ -328,115 +328,115 @@ A chart `W` of `X` on which `ℐ` is the unit ideal has all of its points in the
 so its structure morphism factors through the open subspace `U`; the factored morphism is again a
 representable étale chart because the inclusion of `U` is a monomorphism, so `W` is the chart of
 `X` underlying a chart of `U` and the hypothesis applies to it. -/
-theorem supportOfSheaf_subset_idealZeroLocus_of_subsingleton_pc
-    (H : Modules.{u, u} B S hS X.obj X.property)
-    (hvanish : ∀ V : SmallEtale B S hS (idealComplement B S hS X I).obj,
-      Subsingleton (H.val.obj (op (pc B S hS X I V)))) :
-    supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj H) ⊆
-      idealZeroLocus B S hS X I := by
-  have key : ∀ W : SmallEtale B S hS X.obj, I.obj (op W) = ⊤ →
+theorem _root_.Stacks.AlgebraicGeometry.Space.supportOfSheaf_subset_idealZeroLocus_of_subsingleton_pc
+    (H : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hvanish : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj,
+      Subsingleton (H.val.obj (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I V)))) :
+    Stacks.AlgebraicGeometry.Space.supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj H) ⊆
+      Stacks.AlgebraicGeometry.Space.idealZeroLocus B S hS X I := by
+  have key : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, I.obj (op W) = ⊤ →
       Subsingleton (H.val.obj (op W)) := by
     intro W hW
-    have hunit : Set.range (pointsMap B S hS
-        (idealComplementSubfunctor B S hS X I).toFunctor
-        (idealComplementSubfunctor B S hS X I).ι) = idealUnitLocus B S hS X I :=
-      range_pointsMap_ι_openSubspaceOfPoints B S hS _
-    have hrange : Set.range (pointsMap B S hS
-        (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj W)) W.obj.hom) ⊆
-        Set.range (pointsMap B S hS (idealComplementSubfunctor B S hS X I).toFunctor
-          (idealComplementSubfunctor B S hS X I).ι) := by
+    have hunit : Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS
+        (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS X I).toFunctor
+        (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS X I).ι) = Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS X I :=
+      Stacks.AlgebraicGeometry.Space.range_pointsMap_ι_openSubspaceOfPoints B S hS _
+    have hrange : Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS
+        (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj W)) W.obj.hom) ⊆
+        Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS X I).toFunctor
+          (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS X I).ι) := by
       rw [hunit]
       rintro x ⟨y, rfl⟩
       exact ⟨W, hW, ⟨y, rfl⟩⟩
-    obtain ⟨k, hk⟩ := (factorsThrough_openSubspace_iff_points B S hS X.property
-      (isAlgebraicSpace_yoneda B S hS ((SmallEtale.toOver B S hS X.obj).obj W))
-      (idealComplementSubfunctor B S hS X I)
-      (isOpenSubspace_idealComplementSubfunctor B S hS X I) W.obj.hom).mpr hrange
-    obtain ⟨V', heq⟩ := exists_pc_eq_of_factor B S hS X I k hk
-    exact (congrArg (fun Z : SmallEtale B S hS X.obj => Subsingleton (H.val.obj (op Z))) heq).mp
+    obtain ⟨k, hk⟩ := (Stacks.AlgebraicGeometry.Space.factorsThrough_openSubspace_iff_points B S hS X.property
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj W))
+      (Stacks.AlgebraicGeometry.Space.idealComplementSubfunctor B S hS X I)
+      (Stacks.AlgebraicGeometry.Space.isOpenSubspace_idealComplementSubfunctor B S hS X I) W.obj.hom).mpr hrange
+    obtain ⟨V', heq⟩ := Stacks.AlgebraicGeometry.Space.exists_pc_eq_of_factor B S hS X I k hk
+    exact (congrArg (fun Z : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj => Subsingleton (H.val.obj (op Z))) heq).mp
       (hvanish V')
-  refine supportOfSheaf_subset_idealZeroLocus_of_forall_subsingleton B S hS X H I ?_
+  refine Stacks.AlgebraicGeometry.Space.supportOfSheaf_subset_idealZeroLocus_of_forall_subsingleton B S hS X H I ?_
   intro V hV W g
-  exact key W (SheafOfModules.Submodule.unit_obj_eq_top_of_map I (Quiver.Hom.op g) hV)
+  exact key W (Stacks.SheafOfModules.Submodule.unit_obj_eq_top_of_map I (Quiver.Hom.op g) hV)
 
 /-! #### The image of a morphism out of `ℐⁿ 𝒢` -/
 
 /-- The image of `φ : ℐⁿ 𝒢 ⟶ ℱ`: the smallest submodule of `ℱ` with local membership containing
 the objectwise ranges of `φ`. -/
-private noncomputable abbrev rangeSubmodule {G F : Modules.{u, u} B S hS X.obj X.property} {n : ℕ}
-    (φ : idealPowModule I n G ⟶ F) : F.Submodule :=
-  Stacks.SheafOfModules.sheafifySubmodule (PresheafOfModules.Submodule.range φ.val)
+private noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.rangeSubmodule {G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} {n : ℕ}
+    (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F) : F.Submodule :=
+  Stacks.SheafOfModules.sheafifySubmodule (Stacks.PresheafOfModules.Submodule.range φ.val)
 
 /-- Every value of `φ` is a section of the image of `φ`. -/
-private theorem app_mem_rangeSubmodule {G F : Modules.{u, u} B S hS X.obj X.property} {n : ℕ}
-    (φ : idealPowModule I n G ⟶ F) (W : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (x : (idealPowModule I n G).val.obj W) :
-    (φ.val.app W).hom x ∈ (rangeSubmodule B S hS X I φ).obj W :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.app_mem_rangeSubmodule {G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} {n : ℕ}
+    (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F) (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.idealPowModule I n G).val.obj W) :
+    (φ.val.app W).hom x ∈ (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).obj W :=
   Stacks.SheafOfModules.le_sheafifySubmodule _ W
-    ((PresheafOfModules.Submodule.range_obj φ.val W).ge (LinearMap.mem_range_self _ x))
+    ((Stacks.PresheafOfModules.Submodule.range_obj φ.val W).ge (LinearMap.mem_range_self _ x))
 
 /-- **The factorization of `φ` through its image is an epimorphism**: every section of the image
 is, along a covering sieve, in the range of `φ`. -/
-private theorem epi_factorThruRange {G F : Modules.{u, u} B S hS X.obj X.property} {n : ℕ}
-    (φ : idealPowModule I n G ⟶ F) :
-    Epi ((rangeSubmodule B S hS X I φ).factorThru φ
-      (app_mem_rangeSubmodule B S hS X I φ)) := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.epi_factorThruRange {G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} {n : ℕ}
+    (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F) :
+    Epi ((Stacks.SheafOfModules.Submodule.factorThru (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ) φ
+      (Stacks.AlgebraicGeometry.Space.app_mem_rangeSubmodule B S hS X I φ))) := by
   refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _ ⟨fun {W} s => ?_⟩
   obtain ⟨T, hT, hs⟩ := Stacks.SheafOfModules.exists_sieve_of_mem_sheafifySubmodule
-    (N := PresheafOfModules.Submodule.range φ.val) s.property
-  refine (SmallEtale.topology B S hS X.obj).superset_covering (fun Y g hg => ?_) hT
+    (N := Stacks.PresheafOfModules.Submodule.range φ.val) s.property
+  refine (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).superset_covering (fun Y g hg => ?_) hT
   obtain ⟨t, ht⟩ :=
-    (PresheafOfModules.Submodule.range_obj φ.val (op Y)).le (hs g hg)
+    (Stacks.PresheafOfModules.Submodule.range_obj φ.val (op Y)).le (hs g hg)
   exact ⟨t, Subtype.ext ht⟩
 
 /-! #### Vanishing over `U` and the key annihilation statement -/
 
 /-- A morphism `φ : ℐⁿ 𝒢 ⟶ ℱ` whose restriction to `U = X ∖ V(ℐ)` vanishes kills every section of
 `ℐⁿ 𝒢` over a chart of `U`. -/
-private theorem app_pc_eq_zero {G F : Modules.{u, u} B S hS X.obj X.property} {n : ℕ}
-    (φ : idealPowModule I n G ⟶ F) (hφ : homRestrict B S hS X I φ = 0)
-    (V : SmallEtale B S hS (idealComplement B S hS X I).obj)
-    (z : (idealPowModule I n G).val.obj (op (pc B S hS X I V))) :
-    (φ.val.app (op (pc B S hS X I V))).hom z = 0 := by
-  have h0 : (idealPowRestrictIso B S hS X I n G).inv ≫
-      (restrictToIdealComplement B S hS X I).map φ = 0 := hφ
-  have h1 : (restrictToIdealComplement B S hS X I).map φ = 0 := by
-    rw [← Iso.hom_inv_id_assoc (idealPowRestrictIso B S hS X I n G)
-      ((restrictToIdealComplement B S hS X I).map φ), h0, comp_zero]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.app_pc_eq_zero {G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} {n : ℕ}
+    (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F) (hφ : Stacks.AlgebraicGeometry.Space.homRestrict B S hS X I φ = 0)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj)
+    (z : (Stacks.AlgebraicGeometry.Space.idealPowModule I n G).val.obj (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I V))) :
+    (φ.val.app (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I V))).hom z = 0 := by
+  have h0 : (Stacks.AlgebraicGeometry.Space.idealPowRestrictIso B S hS X I n G).inv ≫
+      (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).map φ = 0 := hφ
+  have h1 : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).map φ = 0 := by
+    rw [← Iso.hom_inv_id_assoc (Stacks.AlgebraicGeometry.Space.idealPowRestrictIso B S hS X I n G)
+      ((Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).map φ), h0, comp_zero]
   have h2 := congrArg (fun ψ :
-      (restrictToIdealComplement B S hS X I).obj (idealPowModule I n G) ⟶
-        (restrictToIdealComplement B S hS X I).obj F =>
+      (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) ⟶
+        (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj F =>
       (ψ.val.app (op V)).hom z) h1
-  exact h2.trans (zero_val_app_apply
-    (M := (restrictToIdealComplement B S hS X I).obj (idealPowModule I n G))
-    (N := (restrictToIdealComplement B S hS X I).obj F) (op V) z)
+  exact h2.trans (Stacks.AlgebraicGeometry.Space.zero_val_app_apply
+    (M := (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj (Stacks.AlgebraicGeometry.Space.idealPowModule I n G))
+    (N := (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj F) (op V) z)
 
 /-- Over a chart of `U = X ∖ V(ℐ)` the image of a morphism `φ : ℐⁿ 𝒢 ⟶ ℱ` whose restriction to
 `U` vanishes has no nonzero sections. -/
-private theorem subsingleton_rangeSubmodule_pc {G F : Modules.{u, u} B S hS X.obj X.property}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_rangeSubmodule_pc {G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property}
     {n : ℕ}
-    (φ : idealPowModule I n G ⟶ F) (hφ : homRestrict B S hS X I φ = 0)
-    (V : SmallEtale B S hS (idealComplement B S hS X I).obj) :
-    Subsingleton ((rangeSubmodule B S hS X I φ).toSheafOfModules.val.obj
-      (op (pc B S hS X I V))) := by
-  have hzero : ∀ z : (rangeSubmodule B S hS X I φ).toSheafOfModules.val.obj
-      (op (pc B S hS X I V)), z = 0 := by
+    (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F) (hφ : Stacks.AlgebraicGeometry.Space.homRestrict B S hS X I φ = 0)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj) :
+    Subsingleton ((Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules.val.obj
+      (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I V))) := by
+  have hzero : ∀ z : (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules.val.obj
+      (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I V)), z = 0 := by
     intro z
     obtain ⟨T, hT, hz⟩ := Stacks.SheafOfModules.exists_sieve_of_mem_sheafifySubmodule
-      (N := PresheafOfModules.Submodule.range φ.val) z.property
-    refine Subtype.ext (eq_zero_of_map_mem_bot (M := F) z.val hT fun Y f hf => ?_)
-    obtain ⟨V', rfl⟩ := exists_pc_eq B S hS X I f
+      (N := Stacks.PresheafOfModules.Submodule.range φ.val) z.property
+    refine Subtype.ext (Stacks.AlgebraicGeometry.Space.eq_zero_of_map_mem_bot (M := F) z.val hT fun Y f hf => ?_)
+    obtain ⟨V', rfl⟩ := Stacks.AlgebraicGeometry.Space.exists_pc_eq B S hS X I f
     obtain ⟨t, ht⟩ :=
-      (PresheafOfModules.Submodule.range_obj φ.val (op (pc B S hS X I V'))).le (hz f hf)
-    refine (SheafOfModules.Submodule.bot_obj F (op (pc B S hS X I V'))).ge ?_
+      (Stacks.PresheafOfModules.Submodule.range_obj φ.val (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I V'))).le (hz f hf)
+    refine (Stacks.SheafOfModules.Submodule.bot_obj F (op (Stacks.AlgebraicGeometry.Space.pc B S hS X I V'))).ge ?_
     exact (_root_.Submodule.mem_bot _).2
-      (ht.symm.trans (app_pc_eq_zero B S hS X I φ hφ V' t))
+      (ht.symm.trans (Stacks.AlgebraicGeometry.Space.app_pc_eq_zero B S hS X I φ hφ V' t))
   exact ⟨fun a b => (hzero a).trans (hzero b).symm⟩
 
 /-- A morphism of `𝒪_X`-modules vanishing on every section over every chart is zero. -/
-private theorem hom_eq_zero_of_app_eq_zero {M M' : Modules.{u, u} B S hS X.obj X.property}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.hom_eq_zero_of_app_eq_zero {M M' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property}
     (ψ : M ⟶ M')
-    (h : ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ) (z : M.val.obj W), (ψ.val.app W).hom z = 0) :
+    (h : ∀ (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ) (z : M.val.obj W), (ψ.val.app W).hom z = 0) :
     ψ = 0 := by
   refine SheafOfModules.hom_ext (show ψ.val = 0 from ?_)
   ext W z
@@ -447,72 +447,72 @@ target is quasi-coherent.
 
 The image is an epimorphic image of `ℐⁿ 𝒢`, and it is quasi-coherent because it is a second
 epimorphism-monomorphism factorization of `φ`, hence isomorphic to the image of `φ`. -/
-private theorem isCoherent_rangeSubmodule
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    {G F : Modules.{u, u} B S hS X.obj X.property} [F.IsQuasicoherentOnSite] {n : ℕ}
-    (φ : idealPowModule I n G ⟶ F)
-    (hcohG : IsCoherent B S hS X.obj X.property (idealPowModule I n G)) :
-    IsCoherent B S hS X.obj X.property (rangeSubmodule B S hS X I φ).toSheafOfModules := by
-  have hqcG : (idealPowModule I n G).IsQuasicoherentOnSite := hcohG.toIsQuasicoherentOnSite
-  have hepi := epi_factorThruRange B S hS X I φ
-  have hstrong : StrongEpi ((rangeSubmodule B S hS X I φ).factorThru φ
-    (app_mem_rangeSubmodule B S hS X I φ)) := strongEpi_of_epi _
-  have hiso : image φ ≅ (rangeSubmodule B S hS X I φ).toSheafOfModules :=
-    (image.isoStrongEpiMono ((rangeSubmodule B S hS X I φ).factorThru φ
-        (app_mem_rangeSubmodule B S hS X I φ)) (rangeSubmodule B S hS X I φ).ι
-      ((rangeSubmodule B S hS X I φ).factorThru_ι φ
-        (app_mem_rangeSubmodule B S hS X I φ))).symm
-  have hqcH : (rangeSubmodule B S hS X I φ).toSheafOfModules.IsQuasicoherentOnSite :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_rangeSubmodule
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    {G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] {n : ℕ}
+    (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F)
+    (hcohG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.idealPowModule I n G)) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules := by
+  have hqcG : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I n G)) := hcohG.toIsQuasicoherentOnSite
+  have hepi := Stacks.AlgebraicGeometry.Space.epi_factorThruRange B S hS X I φ
+  have hstrong : StrongEpi ((Stacks.SheafOfModules.Submodule.factorThru (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ) φ
+    (Stacks.AlgebraicGeometry.Space.app_mem_rangeSubmodule B S hS X I φ))) := strongEpi_of_epi _
+  have hiso : image φ ≅ (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules :=
+    (image.isoStrongEpiMono ((Stacks.SheafOfModules.Submodule.factorThru (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ) φ
+        (Stacks.AlgebraicGeometry.Space.app_mem_rangeSubmodule B S hS X I φ))) (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).ι
+      ((Stacks.SheafOfModules.Submodule.factorThru_ι (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ) φ
+        (Stacks.AlgebraicGeometry.Space.app_mem_rangeSubmodule B S hS X I φ)))).symm
+  have hqcH : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules) :=
     ObjectProperty.prop_of_iso
-      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _) hiso
-      (isQuasicoherentOnSite_image_unconditional B S hS X.obj X.property φ hqcG inferInstance)
-  exact isCoherent_of_epi_of_isQuasicoherentOnSite B S hS X.obj X.property
-    ((rangeSubmodule B S hS X I φ).factorThru φ
-      (app_mem_rangeSubmodule B S hS X I φ)) hqcH hcohG
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _) hiso
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_image_unconditional B S hS X.obj X.property φ hqcG inferInstance)
+  exact Stacks.AlgebraicGeometry.Space.isCoherent_of_epi_of_isQuasicoherentOnSite B S hS X.obj X.property
+    ((Stacks.SheafOfModules.Submodule.factorThru (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ) φ
+      (Stacks.AlgebraicGeometry.Space.app_mem_rangeSubmodule B S hS X I φ))) hqcH hcohG
 
 /-- **A section of `ℐⁿ⁺ᵏ 𝒢`, read as a section of `ℐⁿ 𝒢`, lies in `ℐᵏ · (ℐⁿ 𝒢)`** — the
 Artin–Rees identity, with the ambient module changed from `𝒢` to `ℐⁿ 𝒢`. -/
-theorem idealPowModuleHomOfLE_app_mem_idealPowSmul_top
-    (G : Modules.{u, u} B S hS X.obj X.property) (n k : ℕ) (W : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (z : (idealPowModule I (n + k) G).val.obj W) :
-    ((idealPowModuleHomOfLE I G (Nat.le_add_right n k)).val.app W).hom z ∈
-      (Stacks.Sites.idealPowSmul I k (⊤ : (idealPowModule I n G).Submodule)).obj W := by
-  have hsum : Stacks.Sites.idealPowSmul I k (idealPowSubmodule I n G)
-      = idealPowSubmodule I (n + k) G := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE_app_mem_idealPowSmul_top
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (n k : ℕ) (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (z : (Stacks.AlgebraicGeometry.Space.idealPowModule I (n + k) G).val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G (Nat.le_add_right n k)).val.app W).hom z ∈
+      (Stacks.Sites.idealPowSmul I k (⊤ : (Stacks.AlgebraicGeometry.Space.idealPowModule I n G).Submodule)).obj W := by
+  have hsum : Stacks.Sites.idealPowSmul I k (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n G)
+      = Stacks.AlgebraicGeometry.Space.idealPowSubmodule I (n + k) G := by
     have h := Stacks.Sites.idealPowSmul_add I k n (⊤ : G.Submodule)
     rw [Nat.add_comm k n] at h
     exact h
-  have hz : ((idealPowModuleι I (n + k) G).val.app W).hom z ∈
-      (Stacks.Sites.idealPowSmul I k (idealPowSubmodule I n G)).obj W :=
+  have hz : ((Stacks.AlgebraicGeometry.Space.idealPowModuleι I (n + k) G).val.app W).hom z ∈
+      (Stacks.Sites.idealPowSmul I k (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n G)).obj W :=
     (congrArg (fun P : G.Submodule => P.obj W) hsum).ge
-      (ι_app_mem (idealPowSubmodule I (n + k) G) W z)
-  exact mem_idealPowSmul_top I k (idealPowSubmodule I n G) W _
-    (mem_of_ι_app_homOfLE_app (idealPowSubmodule_antitone I G (Nat.le_add_right n k)) hz)
+      (Stacks.AlgebraicGeometry.Space.ι_app_mem (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I (n + k) G) W z)
+  exact Stacks.AlgebraicGeometry.Space.mem_idealPowSmul_top I k (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n G) W _
+    (Stacks.AlgebraicGeometry.Space.mem_of_ι_app_homOfLE_app (Stacks.AlgebraicGeometry.Space.idealPowSubmodule_antitone I G (Nat.le_add_right n k)) hz)
 
 /-- **A morphism `φ : ℐⁿ 𝒢 ⟶ ℱ` whose image is annihilated by `ℐᵏ` vanishes on `ℐⁿ⁺ᵏ 𝒢`.**
 
 A section of `ℐⁿ⁺ᵏ 𝒢` lies in `ℐᵏ · (ℐⁿ 𝒢)`, so `φ` carries it into `ℐᵏ` times the image of `φ`;
 read inside that image the section is annihilated, hence zero, and the inclusion of the image is
 linear. -/
-private theorem idealPowModuleHomOfLE_comp_eq_zero
-    {G F : Modules.{u, u} B S hS X.obj X.property} {n k : ℕ} (φ : idealPowModule I n G ⟶ F)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE_comp_eq_zero
+    {G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} {n k : ℕ} (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F)
     (hk : Stacks.Sites.idealPowSmul I k
-      (⊤ : (rangeSubmodule B S hS X I φ).toSheafOfModules.Submodule) = ⊥) :
-    idealPowModuleHomOfLE I G (Nat.le_add_right n k) ≫ φ = 0 := by
-  refine hom_eq_zero_of_app_eq_zero B S hS X _ fun W z => ?_
-  have hz2 := idealPowModuleHomOfLE_app_mem_idealPowSmul_top B S hS X I G n k W z
+      (⊤ : (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules.Submodule) = ⊥) :
+    Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G (Nat.le_add_right n k) ≫ φ = 0 := by
+  refine Stacks.AlgebraicGeometry.Space.hom_eq_zero_of_app_eq_zero B S hS X _ fun W z => ?_
+  have hz2 := Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE_app_mem_idealPowSmul_top B S hS X I G n k W z
   have hz3 := Stacks.Sites.idealPowSmul_top_map_le φ I k W _ hz2
-  have hz3' := mem_of_ι_app_factorThru_app (rangeSubmodule B S hS X I φ) φ
-    (app_mem_rangeSubmodule B S hS X I φ) hz3
-  have hz4 := mem_idealPowSmul_top I k (rangeSubmodule B S hS X I φ) W _ hz3'
-  have hz5 := eq_zero_of_mem_bot_obj
-    ((congrArg (fun P : (rangeSubmodule B S hS X I φ).toSheafOfModules.Submodule =>
+  have hz3' := Stacks.AlgebraicGeometry.Space.mem_of_ι_app_factorThru_app (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ) φ
+    (Stacks.AlgebraicGeometry.Space.app_mem_rangeSubmodule B S hS X I φ) hz3
+  have hz4 := Stacks.AlgebraicGeometry.Space.mem_idealPowSmul_top I k (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ) W _ hz3'
+  have hz5 := Stacks.AlgebraicGeometry.Space.eq_zero_of_mem_bot_obj
+    ((congrArg (fun P : (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules.Submodule =>
       P.obj W) hk).le hz4)
-  have hι := congrArg (fun y : (rangeSubmodule B S hS X I φ).toSheafOfModules.val.obj W =>
-    ((rangeSubmodule B S hS X I φ).ι.val.app W).hom y) hz5
-  have hfac := congrArg (fun ψ : idealPowModule I n G ⟶ F => (ψ.val.app W).hom
-    (((idealPowModuleHomOfLE I G (Nat.le_add_right n k)).val.app W).hom z))
-    ((rangeSubmodule B S hS X I φ).factorThru_ι φ (app_mem_rangeSubmodule B S hS X I φ))
+  have hι := congrArg (fun y : (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules.val.obj W =>
+    ((Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).ι.val.app W).hom y) hz5
+  have hfac := congrArg (fun ψ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F => (ψ.val.app W).hom
+    (((Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G (Nat.le_add_right n k)).val.app W).hom z))
+    ((Stacks.SheafOfModules.Submodule.factorThru_ι (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ) φ (Stacks.AlgebraicGeometry.Space.app_mem_rangeSubmodule B S hS X I φ)))
   exact hfac.symm.trans (hι.trans (map_zero _))
 
 /-- **A morphism out of `ℐⁿ 𝒢` which vanishes over `U = X ∖ V(ℐ)` dies on a deeper step of the
@@ -520,24 +520,24 @@ filtration**: its restriction to `ℐⁿ⁺ᵏ 𝒢` is zero for some `k`.
 
 The image of `φ` is coherent and has no sections over any chart of `U`, so it is supported in
 `V(ℐ)`; by Stacks 07UK some power `ℐᵏ` annihilates it, and then `φ` vanishes on `ℐⁿ⁺ᵏ 𝒢`. -/
-private theorem exists_idealPowModuleHomOfLE_comp_eq_zero
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ X.obj)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
-    {G F : Modules.{u, u} B S hS X.obj X.property} (hG : IsCoherent B S hS X.obj X.property G)
-    [F.IsQuasicoherentOnSite] {n : ℕ} (φ : idealPowModule I n G ⟶ F)
-    (hφ : homRestrict B S hS X I φ = 0) :
-    ∃ k : ℕ, idealPowModuleHomOfLE I G (Nat.le_add_right n k) ≫ φ = 0 := by
-  have : Fact (HasEtaleLocalProperty B S hS X.obj
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_idealPowModuleHomOfLE_comp_eq_zero
+    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+    (hI : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    {G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property G)
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] {n : ℕ} (φ : Stacks.AlgebraicGeometry.Space.idealPowModule I n G ⟶ F)
+    (hφ : Stacks.AlgebraicGeometry.Space.homRestrict B S hS X I φ = 0) :
+    ∃ k : ℕ, Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G (Nat.le_add_right n k) ≫ φ = 0 := by
+  have : Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS X.obj
       (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
-  have hcohH : IsCoherent B S hS X.obj X.property (rangeSubmodule B S hS X I φ).toSheafOfModules :=
-    isCoherent_rangeSubmodule B S hS X I φ
-      (isCoherent_idealPowModule_of_isQuasicoherentOnSite B S hS X.obj X.property I n G hG hI)
-  obtain ⟨k, hk⟩ := (exists_idealPowSmul_eq_bot_iff_supportOfSheaf_subset_idealZeroLocus
-    B S hS hZ X hN (rangeSubmodule B S hS X I φ).toSheafOfModules hcohH I hI).2
-    (supportOfSheaf_subset_idealZeroLocus_of_subsingleton_pc B S hS X I
-      (rangeSubmodule B S hS X I φ).toSheafOfModules
-      (subsingleton_rangeSubmodule_pc B S hS X I φ hφ))
-  exact ⟨k, idealPowModuleHomOfLE_comp_eq_zero B S hS X I φ hk⟩
+  have hcohH : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_rangeSubmodule B S hS X I φ
+      (Stacks.AlgebraicGeometry.Space.isCoherent_idealPowModule_of_isQuasicoherentOnSite B S hS X.obj X.property I n G hG hI)
+  obtain ⟨k, hk⟩ := (Stacks.AlgebraicGeometry.Space.exists_idealPowSmul_eq_bot_iff_supportOfSheaf_subset_idealZeroLocus
+    B S hS hZ X hN (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules hcohH I hI).2
+    (Stacks.AlgebraicGeometry.Space.supportOfSheaf_subset_idealZeroLocus_of_subsingleton_pc B S hS X I
+      (Stacks.AlgebraicGeometry.Space.rangeSubmodule B S hS X I φ).toSheafOfModules
+      (Stacks.AlgebraicGeometry.Space.subsingleton_rangeSubmodule_pc B S hS X I φ hφ))
+  exact ⟨k, Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE_comp_eq_zero B S hS X I φ hk⟩
 
 /-- **Injectivity of the canonical map of [Stacks, Tag 07UM].**  For a Noetherian algebraic space
 `X` over `S`, a quasi-coherent sheaf of ideals `ℐ` with complement `U = X ∖ V(ℐ)`, a
@@ -548,27 +548,27 @@ coherent `𝒪_X`-module `𝒢` and a quasi-coherent `𝒪_X`-module `ℱ`, the 
 is injective.  Every element of the colimit is represented by some `φ : ℐⁿ 𝒢 ⟶ ℱ`, and a `φ`
 whose restriction to `U` vanishes already vanishes on `ℐⁿ⁺ᵏ 𝒢` for some `k`, hence represents
 zero. -/
-theorem canonicalMapToHomRestrict_injective
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ X.obj)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (G F : Modules.{u, u} B S hS X.obj X.property) (hG : IsCoherent B S hS X.obj X.property G)
-    [F.IsQuasicoherentOnSite] :
-    Function.Injective (canonicalMapToHomRestrict B S hS X I G F) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict_injective
+    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+    (hI : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property G)
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
+    Function.Injective (Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict B S hS X I G F) := by
   have hforget : PreservesFilteredColimitsOfSize.{0, 0} (forget AddCommGrpCat.{u + 1}) :=
     preservesSmallestFilteredColimits_of_preservesFilteredColimits _
   refine (injective_iff_map_eq_zero
-    (AddCommGrpCat.Hom.hom (canonicalMapToHomRestrict B S hS X I G F))).mpr fun z hz => ?_
-  obtain ⟨m, φ, rfl⟩ := Limits.Concrete.colimit_exists_rep (homSystem B S hS X I G F) z
-  obtain ⟨k, hk⟩ := exists_idealPowModuleHomOfLE_comp_eq_zero B S hS X I hZ hN hI hG φ
-    ((canonicalMapToHomRestrict_ι B S hS X I G F m φ).symm.trans hz)
-  calc Limits.colimit.ι (homSystem B S hS X I G F) m φ
-      = Limits.colimit.ι (homSystem B S hS X I G F) (m + k)
-          ((homSystem B S hS X I G F).map (homOfLE (Nat.le_add_right m k)) φ) := by
+    (AddCommGrpCat.Hom.hom (Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict B S hS X I G F))).mpr fun z hz => ?_
+  obtain ⟨m, φ, rfl⟩ := Limits.Concrete.colimit_exists_rep (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I G F) z
+  obtain ⟨k, hk⟩ := Stacks.AlgebraicGeometry.Space.exists_idealPowModuleHomOfLE_comp_eq_zero B S hS X I hZ hN hI hG φ
+    ((Stacks.AlgebraicGeometry.Space.canonicalMapToHomRestrict_ι B S hS X I G F m φ).symm.trans hz)
+  calc Limits.colimit.ι (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I G F) m φ
+      = Limits.colimit.ι (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I G F) (m + k)
+          ((Stacks.AlgebraicGeometry.Space.homSystem B S hS X I G F).map (homOfLE (Nat.le_add_right m k)) φ) := by
         rw [← ConcreteCategory.comp_apply, Limits.colimit.w]
-    _ = Limits.colimit.ι (homSystem B S hS X I G F) (m + k) 0 :=
+    _ = Limits.colimit.ι (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I G F) (m + k) 0 :=
         congrArg (ConcreteCategory.hom
-          (Limits.colimit.ι (homSystem B S hS X I G F) (m + k)))
-          (show (homSystem B S hS X I G F).map (homOfLE (Nat.le_add_right m k)) φ = 0 from hk)
+          (Limits.colimit.ι (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I G F) (m + k)))
+          (show (Stacks.AlgebraicGeometry.Space.homSystem B S hS X I G F).map (homOfLE (Nat.le_add_right m k)) φ = 0 from hk)
     _ = 0 := map_zero _
 
 end AlgebraicGeometry.Space

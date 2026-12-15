@@ -74,7 +74,7 @@ universe wA vA w v u
 
 namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry CategoryTheory.Sites.InverseSystem
 open Stacks.EtaleCohomology.QcSeparatedColimit (levelIndex levelToSmallEtale)
 
 /-- Composition in Mathlib's small étale site is composition of the underlying morphisms of

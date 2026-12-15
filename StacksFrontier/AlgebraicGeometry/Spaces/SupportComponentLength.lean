@@ -35,23 +35,25 @@ Stacks 0EDE needs, for the modules met in a dévissage of a coherent module supp
   one at every geometric point over the generic point of `W`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The length off the support is zero.**  At a geometric point over a point outside the
 support of a quasi-coherent module the geometric stalk is trivial, by Stacks 07TZ, so its length
 vanishes. -/
 theorem geometricLength_eq_zero_of_image_notMem (H : Modules.{u, u} B S hS X.obj X.property)
-    [H.IsQuasicoherentOnSite] (x : GeometricPoint B S hS X.obj)
+    [(SheafOfModules.IsQuasicoherentOnSite H)] (x : GeometricPoint B S hS X.obj)
     (hx : x.image ∉ moduleSupportSet B S hS X H) : geometricLength B S hS X x H = 0 := by
   rw [geometricLength, Module.length_eq_zero_iff, ← not_nontrivial_iff_subsingleton]
   exact fun h => hx ((mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk_of_liesOver
@@ -61,7 +63,7 @@ theorem geometricLength_eq_zero_of_image_notMem (H : Modules.{u, u} B S hS X.obj
 point lies over a point of the support exactly when the geometric stalk there is nontrivial, by
 Stacks 07TZ, which is exactly when its length is positive. -/
 theorem geometricLength_pos_iff_image_mem (H : Modules.{u, u} B S hS X.obj X.property)
-    [H.IsQuasicoherentOnSite] (x : GeometricPoint B S hS X.obj) :
+    [(SheafOfModules.IsQuasicoherentOnSite H)] (x : GeometricPoint B S hS X.obj) :
     0 < geometricLength B S hS X x H ↔ x.image ∈ moduleSupportSet B S hS X H := by
   rw [geometricLength, Module.length_pos_iff]
   exact (mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk_of_liesOver B S hS X H x x.image
@@ -76,7 +78,7 @@ component is a component of the support, which is a closed subset of `T`
 (`AlgebraicGeometry.Space.geometricLength_ne_top_and_pos_of_isGenericPoint_supportOfSheaf`)
 gives finiteness. -/
 theorem geometricLength_ne_top_of_isGenericPoint_component
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hdec : IsDecentSpace B S hS X.obj) {T : Set (points B S hS X.obj)}
     {C : Set T} (hC : C ∈ irreducibleComponents T) (x : GeometricPoint B S hS X.obj)
     (hx : IsGenericPoint x.image (Subtype.val '' C))
@@ -100,7 +102,7 @@ outer terms are supported in the support of the middle one, so all three lengths
 (`AlgebraicGeometry.Space.geometricLength_ne_top_of_isGenericPoint_component`), and on finite
 values `ENat.toNat` is additive. -/
 theorem toNat_geometricLength_add_of_shortExact
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hdec : IsDecentSpace B S hS X.obj) {T : Set (points B S hS X.obj)}
     {C : Set T} (hC : C ∈ irreducibleComponents T) (x : GeometricPoint B S hS X.obj)
     (hx : IsGenericPoint x.image (Subtype.val '' C))
@@ -155,3 +157,4 @@ theorem geometricLength_modulePushforward_unit_eq_one (Z : IntegralClosedSubspac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

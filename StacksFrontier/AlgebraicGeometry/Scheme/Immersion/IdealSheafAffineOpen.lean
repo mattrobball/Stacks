@@ -72,7 +72,7 @@ to see through it.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -224,7 +224,7 @@ presents the fibre `Y ×_X U` as `Spec (R ⧸ I)` over `Spec R` and for which th
 ideal sheaf of `f` to `U` is `I^~`, compatibly with the two inclusions into `𝒪_U`. -/
 theorem exists_ideal_idealSheaf_restrict_iso_tilde {Y X : Scheme.{u}} (f : Y ⟶ X)
     [AlgebraicGeometry.IsClosedImmersion f] (U : X.Opens) (hU : IsAffineOpen U) :
-    ∃ (I : Ideal Γ(X, U)) (e : pullback f U.ι ≅ Spec (CommRingCat.of (Γ(X, U) ⧸ I))),
+    ∃ (I : Ideal Γ(X, U)) (e : Limits.pullback f U.ι ≅ Spec (CommRingCat.of (Γ(X, U) ⧸ I))),
       pullback.snd f U.ι ≫ hU.isoSpec.hom =
           e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ∧
         ∃ φ : (Scheme.Modules.restrictFunctor U.ι).obj (idealSheaf f.toLRSHom.toShHom) ≅
@@ -264,7 +264,7 @@ schemes `Stacks.ClosedImmersion.sourceSchemeHom` with the same ideal sheaf, and 
 theorem exists_ideal_idealSheaf_restrict_iso_tilde_of_locallyRingedSpace (X : Scheme.{u})
     (Z : LocallyRingedSpace.{u}) (i : Z ⟶ X.toLocallyRingedSpace)
     [hi : IsClosedImmersion i.toShHom] (U : X.Opens) (hU : IsAffineOpen U) :
-    ∃ (I : Ideal Γ(X, U)) (e : pullback (sourceSchemeHom X Z i) U.ι ≅
+    ∃ (I : Ideal Γ(X, U)) (e : Limits.pullback (sourceSchemeHom X Z i) U.ι ≅
         Spec (CommRingCat.of (Γ(X, U) ⧸ I))),
       pullback.snd (sourceSchemeHom X Z i) U.ι ≫ hU.isoSpec.hom =
           e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ∧

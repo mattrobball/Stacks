@@ -31,6 +31,7 @@ sets.
 * [Stacks Project, Section 87.2 (Tag 0AHY)](https://stacks.math.columbia.edu/tag/0AHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
@@ -40,6 +41,7 @@ open scoped Topology
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}} {R : Type u} [Ring R] [TopologicalSpace R] [DiscreteTopology R]
 
@@ -306,3 +308,4 @@ noncomputable def pseudoDiscreteModuleSheafEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

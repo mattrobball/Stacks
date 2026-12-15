@@ -602,18 +602,20 @@ single named clause rather than a vague gap.  No statement below carries it as a
   étale charts, which the arrow identification needs for an arbitrary base `Bb`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' Bb Zs Zs' : AlgebraicSpaces B S hS}
 
 /-- **Stacks 05ZB, the global clause, as one statement.**  Let `Z ⊆ X` be a closed subspace of an
@@ -784,7 +786,7 @@ theorem conormalSequence_splitExact_of_etale (Z : ClosedSubspaces B S hS X.obj)
 /-- A short complex that is exact, has a split epimorphic second arrow and a monic first arrow
 admits a splitting. -/
 private theorem nonempty_splitting_of_exact_of_isSplitEpi {C : Type*} [Category C] [Preadditive C]
-    [Balanced C] (T : ShortComplex C) (hT : T.Exact) [IsSplitEpi T.g] (hmono : Mono T.f) :
+    [CategoryTheory.Balanced C] (T : ShortComplex C) (hT : T.Exact) [IsSplitEpi T.g] (hmono : Mono T.f) :
     Nonempty T.Splitting :=
   ⟨ShortComplex.Splitting.ofExactOfSection _ hT (section_ T.g) (IsSplitEpi.id T.g) hmono⟩
 
@@ -848,3 +850,4 @@ theorem nonempty_conormalSequence_splitting_iff_mono (Z : ClosedSubspaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

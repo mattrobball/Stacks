@@ -31,9 +31,10 @@ lowest term together with the resulting Hom-vanishing and bijectivity statements
 objects on which multiplication by an element is invertible or which are derived complete.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -162,7 +163,7 @@ noncomputable def homotopyAdjunction
       (HomotopyCategory.quotient D _) (HomotopyCategory.quotient C _)
       (G.mapHomotopyCategory (ComplexShape.up ℤ)) :=
     ⟨(G.mapHomotopyCategoryFactors _).symm⟩
-  exact (adj.mapHomologicalComplex (ComplexShape.up ℤ)).localization
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).localization
     (HomotopyCategory.quotient C _) (HomologicalComplex.homotopyEquivalences C _)
     (HomotopyCategory.quotient D _) (HomologicalComplex.homotopyEquivalences D _) _ _
 
@@ -351,7 +352,7 @@ private lemma homotopyAdjunction_counit_app
     (I : CochainComplex D ℤ) :
     (homotopyAdjunction adj).counit.app ((HomotopyCategory.quotient D _).obj I) =
       (HomotopyCategory.quotient D _).map
-        ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app I) := by
+        (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app I) := by
   simp only [homotopyAdjunction, Adjunction.localization_counit_app, Iso.symm_inv,
     Functor.mapHomotopyCategoryFactors, Quotient.lift.isLift_hom]
   dsimp only [Functor.comp_obj]
@@ -546,7 +547,7 @@ private theorem bijective_precomp_bottomProjection
     exact e.injective.subsingleton
 
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 private lemma subsingleton_hom_map_directSum
     {R : Type u} [CommRing R] {ι : Type v} [Finite ι]
@@ -591,7 +592,7 @@ private lemma subsingleton_hom_map_directSum
         rw [Subsingleton.elim (F.map (inc i) ≫ f) 0, comp_zero]
   exact (hz f).trans (hz g).symm
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 set_option backward.isDefEq.respectTransparency false in
 private lemma eq_zero_of_isIso_smul_of_isDerivedComplete
@@ -740,3 +741,4 @@ private theorem bijective_precomp_single_map_of_quasiIso
 end CompleteRestrictScalarsEquivalence
 
 end
+end Stacks

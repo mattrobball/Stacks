@@ -50,11 +50,11 @@ universe u
 
 namespace Stacks.Chow
 
-variable {W : Scheme.{u}} [IsIntegral W] {K : Type u} [Field K]
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] {K : Type u} [Field K]
   (e : ↥W.functionField ≃+* K)
 
 /-- A point of `W` whose local ring is a discrete valuation ring. -/
-abbrev DvrPoint (W : Scheme.{u}) [IsIntegral W] : Type u :=
+abbrev DvrPoint (W : Scheme.{u}) [AlgebraicGeometry.IsIntegral W] : Type u :=
   {z : W // IsDiscreteValuationRing ↥(W.presheaf.stalk z)}
 
 /-- A discrete-valuation point of `W` has coheight one. -/

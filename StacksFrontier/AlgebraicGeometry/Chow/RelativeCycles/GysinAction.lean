@@ -134,7 +134,7 @@ structure sheaves of `Z` and `W`. -/
 theorem schemeDeltaDimension_pullbackFst_comp_le (C : ChowSituation.{u}) {X Y Z W : Scheme.{u}}
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f] (r : ℕ) (e : ℤ)
     (i : Z ⟶ X) [IsClosedImmersion i]
-    (hZ : ∀ y : Y, topologicalKrullDim (pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
+    (hZ : ∀ y : Y, topologicalKrullDim (Limits.pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
     (j : W ⟶ Y) [IsClosedImmersion j]
     (hWe : schemeDeltaDimension C (j ≫ sY) ≤ (e : EInt)) :
     schemeDeltaDimension C ((pullback.fst (i ≫ f) j ≫ i) ≫ (f ≫ sY)) ≤
@@ -145,16 +145,16 @@ theorem schemeDeltaDimension_pullbackFst_comp_le (C : ChowSituation.{u}) {X Y Z 
   let G : Y.Modules := (Scheme.Modules.pushforward j).obj (Ample.unitModule W)
   have : F.IsFiniteType := isFiniteType_of_isCoherent F
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  let m : pullback (i ≫ f) j ⟶ X := pullback.fst (i ≫ f) j ≫ i
+  let m : Limits.pullback (i ≫ f) j ⟶ X := pullback.fst (i ≫ f) j ≫ i
   have hTdim := schemeDeltaDimension_tensorPullback_le C sY f r e F
     (topologicalKrullDim_supp_pullback_fiberι_le i f hZ) G
     (schemeDeltaDimension_reducedSupport_pushforwardStructureSheaf_le C sY j hWe)
-  have hsupp : SheafOfModules.supp (tensorPullback f F G) =
+  have hsupp : SheafOfModules.supp (AlgebraicGeometry.tensorPullback f F G) =
       Set.range (ConcreteCategory.hom m.base) := by
     rw [SheafOfModules.supp_eq_of_iso (tensorPullbackStructureSheavesIso i f j)]
     exact supp_pushforwardStructureSheaf m
   exact schemeDeltaDimension_le_of_forall_relativeDimension_le C (f ≫ sY) m fun q =>
-    relativeDimension_le_of_mem_supp C (f ≫ sY) (tensorPullback f F G) hTdim (hsupp ▸ ⟨q, rfl⟩)
+    relativeDimension_le_of_mem_supp C (f ≫ sY) (AlgebraicGeometry.tensorPullback f F G) hTdim (hsupp ▸ ⟨q, rfl⟩)
 
 /-- **Stacks Project, Lemma 0H51, restriction to open subschemes of the source and of the base.**
 For open immersions `j : U ⟶ X` and `i : V ⟶ S` with `j ≫ f = fU ≫ i`, the restriction to
@@ -203,9 +203,9 @@ private theorem zeroScheme_pullback_eq_comap_of_comp {X Y X' Y' : Scheme.{u}} (p
     (s' : Γ(L', ⊤))
     (hzero : Stacks.Divisors.zeroScheme X L' s' = (Stacks.Divisors.zeroScheme Y L s).comap p) :
     Stacks.Divisors.zeroScheme X' ((Scheme.Modules.pullback a).obj L')
-        (pullbackGlobalSections a L' s') =
+        (AlgebraicGeometry.pullbackGlobalSections a L' s') =
       (Stacks.Divisors.zeroScheme Y' ((Scheme.Modules.pullback b).obj L)
-        (pullbackGlobalSections b L s)).comap p' := by
+        (AlgebraicGeometry.pullbackGlobalSections b L s)).comap p' := by
   rw [Stacks.Divisors.zeroScheme_pullback, hzero, Stacks.Divisors.zeroScheme_pullback,
     ← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp, h]
 
@@ -269,8 +269,8 @@ pullback of the effective Cartier divisor `D ∩ W` of `W` along the flat projec
 subschemes `Z ×_Y (W ∩ D)` and `E ∩ (Z ×_Y W)` of `Z` agree. -/
 theorem cap_gysin_familyAssociatedToClosedSubscheme {Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] [Flat (i ≫ p)]
-    (hZ : ∀ y : Y, topologicalKrullDim (pullback i (p.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
-    (W : Y.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hZ : ∀ y : Y, topologicalKrullDim (Limits.pullback i (p.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
+    (W : Y.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hWd : schemeDeltaDimension C (W.subschemeι ≫ sY) = ((e + 1 : ℤ) : EInt)) :
     cap C sY p (familyAssociatedToClosedSubscheme p i r)
         (gysinCycleMapPushforward C sY e L s htriv
@@ -291,7 +291,7 @@ theorem cap_gysin_familyAssociatedToClosedSubscheme {Z : Scheme.{u}} (i : Z ⟶ 
   -- the delta-dimension of `W ∩ D`
   have hWe : schemeDeltaDimension C
       (((W.comap D.subschemeι).subschemeι ≫ D.subschemeι) ≫ sY) ≤ (e : EInt) := by
-    have : IsIntegral W.subscheme := hW
+    have : AlgebraicGeometry.IsIntegral W.subscheme := hW
     have h := schemeDeltaDimension_isEffectiveCartierDivisor_le C (W.subschemeι ≫ sY)
       (D.comap W.subschemeι) hG
     have hr : Set.range ((W.comap D.subschemeι).subschemeι ≫ D.subschemeι) =
@@ -327,7 +327,7 @@ theorem cap_gysin_familyAssociatedToClosedSubscheme {Z : Scheme.{u}} (i : Z ⟶ 
   rw [h1, gysinCycleMapPushforward_properPushforward C (p ≫ sY) ((r : ℤ) + e) L' s' htriv'
     (i ≫ p ≫ sY) i rfl]
   have hEZ : Stacks.Divisors.zeroScheme Z ((Scheme.Modules.pullback i).obj L')
-      (pullbackGlobalSections i L' s') = D.comap g := by
+      (AlgebraicGeometry.pullbackGlobalSections i L' s') = D.comap g := by
     rw [Stacks.Divisors.zeroScheme_pullback i L' s', hzero, hg,
       Scheme.IdealSheafData.comap_comp]
   have hTdim : schemeDeltaDimension C ((W.comap g).subschemeι ≫ i ≫ p ≫ sY) ≤
@@ -345,7 +345,7 @@ theorem cap_gysin_familyAssociatedToClosedSubscheme {Z : Scheme.{u}} (i : Z ⟶ 
     ring
   have hcart : Stacks.Divisors.IsEffectiveCartierDivisor
       ((Stacks.Divisors.zeroScheme Z ((Scheme.Modules.pullback i).obj L')
-        (pullbackGlobalSections i L' s')).comap (W.comap g).subschemeι) := by
+        (AlgebraicGeometry.pullbackGlobalSections i L' s')).comap (W.comap g).subschemeι) := by
     rw [hEZ]
     set qw := (W.comapIso g).hom ≫ pullback.snd g W.subschemeι with hqw
     have hcomm : (W.comap g).subschemeι ≫ g = qw ≫ W.subschemeι := by
@@ -374,7 +374,7 @@ theorem capCommutesWithGysin_cycleClassMap [CompactSpace Y] [LocallyOfFinitePres
     CapCommutesWithGysin C sY p r e L s htriv L' s' htriv' (cycleClassMap p r c) := by
   let R := (gysinCycleMapPushforward C (p ≫ sY) ((r : ℤ) + e) L' s' htriv').comp
     (cycleGroupCongr C (p ≫ sY) (show (r : ℤ) + (e + 1) = (r : ℤ) + e + 1 by ring)).toAddMonoidHom
-  have hprime : ∀ (W : Y.IdealSheafData) (hW : IsIntegral W.subscheme)
+  have hprime : ∀ (W : Y.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hWd : schemeDeltaDimension C (W.subschemeι ≫ sY) = ((e + 1 : ℤ) : EInt)),
       cap C sY p (cycleClassMap p r c) (gysinCycleMapPushforward C sY e L s htriv
           (cycleAssociatedToClosedSubscheme C sY W.subschemeι (e + 1))) =
@@ -425,12 +425,12 @@ Every cycle on `Y` is `g_* β'` because `g` is completely decomposed, and the id
 from `Y'` to `Y` by Stacks 0H6B (twice) and Stacks 0H6D (twice), in the form
 `Stacks.Chow.gysinCycleMapPushforward_properPushforward`. -/
 theorem capCommutesWithGysin_of_envelope {Y' : Scheme.{u}} (g : Y' ⟶ Y) [IsProper g]
-    (hcd : IsCompletelyDecomposed g) (α : FamilyOfCycles p r)
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed g) (α : FamilyOfCycles p r)
     (h' : CapCommutesWithGysin C (g ≫ sY) (pullback.snd p g) r e
-      ((Scheme.Modules.pullback g).obj L) (pullbackGlobalSections g L s)
+      ((Scheme.Modules.pullback g).obj L) (AlgebraicGeometry.pullbackGlobalSections g L s)
       (Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections g L s htriv)
       ((Scheme.Modules.pullback (pullback.fst p g)).obj L')
-      (pullbackGlobalSections (pullback.fst p g) L' s')
+      (AlgebraicGeometry.pullbackGlobalSections (pullback.fst p g) L' s')
       (Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections
         (pullback.fst p g) L' s' htriv')
       (baseChangeFamily p g r α)) :
@@ -458,7 +458,7 @@ by `Stacks.Chow.capCommutesWithGysin_of_envelope`. -/
 theorem capCommutesWithGysin_of_exists_envelope [CompactSpace Y]
     [LocallyOfFinitePresentation p] [QuasiCompact p] (α : FamilyOfCycles p r)
     (h59 : ∃ (Y' : Scheme.{u}) (g : Y' ⟶ Y), IsProper g ∧ PullbackInCycleClassImage p r α g ∧
-      IsCompletelyDecomposed g) :
+      AlgebraicGeometry.IsCompletelyDecomposed g) :
     CapCommutesWithGysin C sY p r e L s htriv L' s' htriv' α := by
   obtain ⟨Y', g, hprop, ⟨c, hc⟩, hcd⟩ := h59
   have := hprop
@@ -501,14 +501,14 @@ theorem capCommutesWithGysin_of_isRelativeCycle (α : FamilyOfCycles p r)
   let : IsAffine U.toScheme := hU
   let : IsAffine V.toScheme := hV
   let : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-  let : IsNoetherian V.toScheme := ⟨⟩
+  let : AlgebraicGeometry.IsNoetherian V.toScheme := ⟨⟩
   let : QuasiCompact fU := inferInstance
   set αU := (restrictedFamily p fU U.ι V.ι hsq r α).val with hαU_def
   have hαU : IsRelativeCycle fU r αU := isRelativeCycle_restrictedFamily p fU U.ι V.ι hsq r hα
   have hzloc : Stacks.Divisors.zeroScheme U ((Scheme.Modules.pullback U.ι).obj L')
-      (pullbackGlobalSections U.ι L' s') =
+      (AlgebraicGeometry.pullbackGlobalSections U.ι L' s') =
       (Stacks.Divisors.zeroScheme V ((Scheme.Modules.pullback V.ι).obj L)
-        (pullbackGlobalSections V.ι L s)).comap fU := by
+        (AlgebraicGeometry.pullbackGlobalSections V.ι L s)).comap fU := by
     exact zeroScheme_pullback_eq_comap_of_comp p _ _ _ hsq L s L' s' hzero
   have hloc := capCommutesWithGysin_of_exists_envelope C (V.ι ≫ sY) fU r e _ _
     (Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections V.ι L s htriv) _ _
@@ -599,7 +599,7 @@ theorem cap_baseChangeFamily_gysinCycleMap (C : ChowSituation.{u}) {X Y : Scheme
       gysinCycleMapAlong C (p ≫ sY)
         (pullback.snd p (Stacks.Divisors.zeroScheme Y L s).subschemeι ≫
           (Stacks.Divisors.zeroScheme Y L s).subschemeι ≫ sY) ((r : ℤ) + e)
-        ((Scheme.Modules.pullback p).obj L) (pullbackGlobalSections p L s)
+        ((Scheme.Modules.pullback p).obj L) (AlgebraicGeometry.pullbackGlobalSections p L s)
         (pullback.fst p (Stacks.Divisors.zeroScheme Y L s).subschemeι)
         (Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections p L s htriv)
         (by rw [← Category.assoc, pullback.condition, Category.assoc])
@@ -607,13 +607,13 @@ theorem cap_baseChangeFamily_gysinCycleMap (C : ChowSituation.{u}) {X Y : Scheme
         (cycleGroupCongr C (p ≫ sY) (by ring) (cap C sY p α β)) := by
   set D := Stacks.Divisors.zeroScheme Y L s with hD
   set E := Stacks.Divisors.zeroScheme X ((Scheme.Modules.pullback p).obj L)
-    (pullbackGlobalSections p L s) with hE
+    (AlgebraicGeometry.pullbackGlobalSections p L s) with hE
   have htriv' := Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections p L s htriv
   have hq : pullback.fst p D.subschemeι ≫ p ≫ sY =
       pullback.snd p D.subschemeι ≫ D.subschemeι ≫ sY := by
     rw [← Category.assoc, pullback.condition, Category.assoc]
   have hM := capCommutesWithGysin_of_isRelativeCycle C sY p r e L s htriv
-    ((Scheme.Modules.pullback p).obj L) (pullbackGlobalSections p L s) htriv'
+    ((Scheme.Modules.pullback p).obj L) (AlgebraicGeometry.pullbackGlobalSections p L s) htriv'
     (Stacks.Divisors.zeroScheme_pullback p L s) α hα β
   apply properPushforward_injective_of_isClosedImmersion C _ (p ≫ sY)
     (pullback.fst p D.subschemeι) hq ((r : ℤ) + e)
@@ -629,7 +629,7 @@ theorem cap_baseChangeFamily_gysinCycleMap (C : ChowSituation.{u}) {X Y : Scheme
   have h1 := congrFun (properPushforward_comp C _ _ (p ≫ sY) eiso.hom E.subschemeι
     (by rw [← Category.assoc, he, hq]) rfl ((r : ℤ) + e))
     (gysinCycleMapAlong C (p ≫ sY) (pullback.snd p D.subschemeι ≫ D.subschemeι ≫ sY)
-      ((r : ℤ) + e) ((Scheme.Modules.pullback p).obj L) (pullbackGlobalSections p L s)
+      ((r : ℤ) + e) ((Scheme.Modules.pullback p).obj L) (AlgebraicGeometry.pullbackGlobalSections p L s)
       (pullback.fst p D.subschemeι) htriv' hq (Stacks.Divisors.zeroScheme_pullback p L s).symm
       (cycleGroupCongr C (p ≫ sY) (by ring) (cap C sY p α β)))
   simp only [Function.comp_apply] at h1

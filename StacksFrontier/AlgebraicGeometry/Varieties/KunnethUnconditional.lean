@@ -78,16 +78,18 @@ Write `A = Γ(Spec k, 𝒪)`, which is isomorphic to `k` but not equal to it.
 * [Stacks Project, Tag 05TD](https://stacks.math.columbia.edu/tag/05TD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
-open scoped DirectSum TensorProduct
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
+open scoped _root_.DirectSum _root_.TensorProduct
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
@@ -98,8 +100,8 @@ open Stacks.Cohomology.GlobalKunneth (baseRing tensorBase sectionsOverBase)
 
 /-- `Γ(Spec k, 𝒪)` is isomorphic to `k`, as a ring. -/
 def gammaSectionsRingEquiv (k : Type u) [Field k] :
-    (baseRing (Spec (.of k)).toRingedSpace : Type u) ≃+* k :=
-  (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv
+    (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u) ≃+* k :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv
 
 /-- **`Γ(Spec k, 𝒪)` is a field**, being isomorphic to `k`.  It is not introduced as an instance:
 its `CommRing` structure is the one `CommRingCat` carries, and a second path to that structure
@@ -107,19 +109,19 @@ through this field would make instance search pick a `Semiring` that the modules
 `ModuleCat ↥Γ(Spec k, 𝒪)` are not stated at. -/
 @[instance_reducible]
 def gammaSectionsField (k : Type u) [Field k] :
-    Field (baseRing (Spec (.of k)).toRingedSpace : Type u) :=
+    Field (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u) :=
   ((gammaSectionsRingEquiv k).toMulEquiv.isField (Field.toIsField k)).toField
 
 /-- `k ⟶ Γ(Spec k, 𝒪)` on global sections. -/
 abbrev gammaSectionsInv (k : Type u) [Field k] :
-    k →+* (baseRing (Spec (.of k)).toRingedSpace : Type u) :=
-  ((gammaSectionsRingEquiv k).symm : k →+* (baseRing (Spec (.of k)).toRingedSpace : Type u))
+    k →+* (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u) :=
+  ((gammaSectionsRingEquiv k).symm : k →+* (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u))
 
 /-! ### The cohomology of derived sections over the base -/
 
 section Base
 
-variable {V S : Scheme.{u}} (c : V ⟶ S)
+variable {V S : AlgebraicGeometry.Scheme.{u}} (c : V ⟶ S)
 
 /-- `Γ(S, 𝒪_S) ⟶ Γ(V, 𝒪_V)` on global sections, as a ring homomorphism. -/
 abbrev structureSheafGlobalHom : (baseRing S.toRingedSpace : Type u) →+*
@@ -154,7 +156,11 @@ every degree. -/
 def homologyPlusIso_sectionsOverBase (n : ℤ) :
     DerivedCategory.singleFunctor V.Modules 0 ⋙ sectionsOverBase c.toLRSHom.toShHom ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S.toRingedSpace)) n ≅
-      (preimageSections c.toLRSHom.toShHom ⊤).rightDerivedPlus n :=
+      (let F := preimageSections c.toLRSHom.toShHom ⊤
+       @Stacks.CategoryTheory.Functor.rightDerivedPlus
+         V.Modules (ModuleCat.{u} (baseRing S.toRingedSpace))
+         inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance F
+         (Stacks.Cohomology.DerivedSectionsLeray.preimageSections_additive _ _) inferInstance n) :=
   haveI : (preimageSections c.toLRSHom.toShHom (⊤ : Opens S.carrier)).Additive :=
     Stacks.Cohomology.DerivedSectionsLeray.preimageSections_additive _ _
   Functor.isoWhiskerRight (Stacks.DerivedFunctor.singleIsoResCompQh (A := V.Modules))
@@ -193,11 +199,11 @@ end Base
 
 section Main
 
-variable (k : Type u) [Field k] {X Y : Scheme.{u}}
+variable (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- `RΓ(X, ℱ[0])`, an object of `D(Γ(Spec k, 𝒪))`. -/
-abbrev baseSectionsSingle (f : X ⟶ Spec (.of k)) (F : X.Modules) :
-    DerivedCategory (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) :=
+abbrev baseSectionsSingle (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) :
+    DerivedCategory (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) :=
   (sectionsOverBase f.toLRSHom.toShHom).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F)
 
 /-- **The derived global Künneth comparison of [Stacks, Tag 0FLQ] at two quasi-coherent modules
@@ -208,15 +214,15 @@ The isomorphism is the global Künneth morphism of [Stacks, Tag 0G7V], invertibl
 `Stacks.Cohomology.DerivedKunneth.isIso_kunnethGlobalMapScheme`, followed by
 `AlgebraicGeometry.derivedExternalTensorSingleIso`, which identifies the derived external tensor
 product of two modules in degree zero with their external tensor product in degree zero. -/
-theorem nonempty_kunnethBaseIso (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+theorem nonempty_kunnethBaseIso (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] :
-    Nonempty (((tensorBase (Spec (.of k)).toRingedSpace).obj (baseSectionsSingle k f F)).obj
+    Nonempty (((tensorBase (AlgebraicGeometry.Spec (.of k)).toRingedSpace).obj (baseSectionsSingle k f F)).obj
         (baseSectionsSingle k g G) ≅
       (sectionsOverBase (pullback.fst f g ≫ f).toLRSHom.toShHom).obj
-        ((DerivedCategory.singleFunctor (pullback f g).Modules 0).obj
+        ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
           (externalTensorSheaf f g F G))) := by
-  have hQ : ∀ (W : Scheme.{u}) (M : W.Modules), M.IsQuasicoherent →
+  have hQ : ∀ (W : AlgebraicGeometry.Scheme.{u}) (M : W.Modules), M.IsQuasicoherent →
       IsQCohAll ((DerivedCategory.singleFunctor W.Modules 0).obj M) := by
     intro W M hM j
     have hcz : (SheafOfModules.isQuasicoherent W.ringCatSheaf).ContainsZero :=
@@ -248,19 +254,19 @@ end Main
 /-- The structure morphism on global sections, read through `Γ(Spec k, 𝒪) ≅ k`: the ring
 homomorphism `k ⟶ Γ(X, 𝒪_X)` defining the `k`-structure of
 `AlgebraicGeometry.cohomologyOverField` factors through `Γ(Spec k, 𝒪)`. -/
-lemma structureRingHom_eq (k : Type u) [Field k] {X : Scheme.{u}} (h : X ⟶ Spec (.of k))
+lemma structureRingHom_eq (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ AlgebraicGeometry.Spec (.of k))
     (hle : (⊤ : X.Opens) ≤ h ⁻¹ᵁ ⊤) :
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ h.appLE ⊤ ⊤ hle).hom =
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ h.appLE ⊤ ⊤ hle).hom =
       (structureSheafGlobalHom h).comp (gammaSectionsInv k) := by
-  have hA : h.appLE (⊤ : (Spec (.of k)).Opens) (⊤ : X.Opens) hle = h.app ⊤ :=
+  have hA : h.appLE (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens) (⊤ : X.Opens) hle = h.app ⊤ :=
     h.appLE_eq_app (U := ⊤)
   rw [hA]
   rfl
 
 /-- **`Hⁿ(X, 𝒩)` as a `k`-module is `Rⁿ Γ(X, -)` with its scalars restricted first to
 `Γ(Spec k, 𝒪)` and then to `k`.** -/
-lemma cohomologyOverField_eq_restrictScalars (k : Type u) [Field k] {X : Scheme.{u}}
-    (h : X ⟶ Spec (.of k)) (N : X.Modules) (n : ℕ) :
+lemma cohomologyOverField_eq_restrictScalars (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (h : X ⟶ AlgebraicGeometry.Spec (.of k)) (N : X.Modules) (n : ℕ) :
     cohomologyOverField k h N n =
       (ModuleCat.restrictScalars.{u} (gammaSectionsInv k)).obj
         ((ModuleCat.restrictScalars.{u} (structureSheafGlobalHom h)).obj
@@ -276,23 +282,23 @@ ring structure that `CommRingCat` carries.  The field structure of
 `AlgebraicGeometry.gammaSectionsField` is introduced only inside the proof, so that it does not
 enter the statement, where it would compete with the `CommRingCat` one. -/
 theorem nonempty_derivedTensorHomologyNatIso_base (k : Type u) [Field k]
-    (K L : DerivedCategory (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)))
+    (K L : DerivedCategory (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)))
     (hK : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj K))
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj K))
     (hL : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj L)) (n : ℕ) :
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj L)) (n : ℕ) :
     Nonempty
       ((DerivedCategory.homologyFunctor
-            (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) (n : ℤ)).obj
+            (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) (n : ℤ)).obj
           (((CochainComplex.DerivedTensor.canonicalDerivedTensorProductFunctor
-            (baseRing (Spec (.of k)).toRingedSpace : Type u)).obj K).obj L) ≅
-        ModuleCat.of (baseRing (Spec (.of k)).toRingedSpace : Type u)
+            (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u)).obj K).obj L) ≅
+        ModuleCat.of (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u)
           (⨁ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n},
-            TensorProduct (baseRing (Spec (.of k)).toRingedSpace : Type u)
+            TensorProduct (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u)
               ((DerivedCategory.homologyFunctor
-                (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) (pq.val.1 : ℤ)).obj K)
+                (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) (pq.val.1 : ℤ)).obj K)
               ((DerivedCategory.homologyFunctor
-                (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace))
+                (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace))
                   (pq.val.2 : ℤ)).obj L))) := by
   let := gammaSectionsField k
   exact CochainComplex.Kunneth.nonempty_derivedTensorHomologyNatIso K L hK hL n
@@ -300,13 +306,13 @@ theorem nonempty_derivedTensorHomologyNatIso_base (k : Type u) [Field k]
 /-- A family of isomorphisms induces one of the direct sums of the termwise tensor products,
 over `Γ(Spec k, 𝒪)`. -/
 theorem nonempty_directSumTensorIso_base (k : Type u) [Field k]
-    {ι : Type v} (P P' Q Q' : ι → ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace))
+    {ι : Type v} (P P' Q Q' : ι → ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace))
     (hP : ∀ i, Nonempty (P i ≅ P' i)) (hQ : ∀ i, Nonempty (Q i ≅ Q' i)) :
     Nonempty
-      (ModuleCat.of (baseRing (Spec (.of k)).toRingedSpace : Type u)
-          (⨁ i, TensorProduct (baseRing (Spec (.of k)).toRingedSpace : Type u) (P i) (Q i)) ≅
-        ModuleCat.of (baseRing (Spec (.of k)).toRingedSpace : Type u)
-          (⨁ i, TensorProduct (baseRing (Spec (.of k)).toRingedSpace : Type u)
+      (ModuleCat.of (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u)
+          (⨁ i, TensorProduct (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u) (P i) (Q i)) ≅
+        ModuleCat.of (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u)
+          (⨁ i, TensorProduct (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace : Type u)
             (P' i) (Q' i))) := by
   let := gammaSectionsField k
   exact CochainComplex.Kunneth.nonempty_directSumTensorIso_of_familyIso P P' Q Q' hP hQ
@@ -314,15 +320,15 @@ theorem nonempty_directSumTensorIso_base (k : Type u) [Field k]
 /-! ### The Künneth formula over a field, with nothing carried -/
 
 /-- `Hⁿ(RΓ(X, ℱ[0]))`, over `Γ(Spec k, 𝒪)`. -/
-private abbrev baseHomology (k : Type u) [Field k] {X : Scheme.{u}} (h : X ⟶ Spec (.of k))
-    (N : X.Modules) (n : ℕ) : ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace) :=
+private abbrev baseHomology (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (N : X.Modules) (n : ℕ) : ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace) :=
   (DerivedCategory.homologyFunctor
-    (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) (n : ℤ)).obj
+    (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) (n : ℤ)).obj
       (baseSectionsSingle k h N)
 
 /-- `Rⁿ Γ(X, -)` at `𝒩`, with scalars restricted along `h^♯` to `Γ(Spec k, 𝒪)`. -/
-private abbrev baseCohomology (k : Type u) [Field k] {X : Scheme.{u}} (h : X ⟶ Spec (.of k))
-    (N : X.Modules) (n : ℕ) : ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace) :=
+private abbrev baseCohomology (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (N : X.Modules) (n : ℕ) : ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace) :=
   (ModuleCat.restrictScalars.{u} (structureSheafGlobalHom h)).obj
     (((sectionsOverOpen X.toRingedSpace ⊤).rightDerived n).obj N)
 
@@ -338,8 +344,8 @@ stands for is the second conclusion of [Stacks, Tag 0FLQ], which holds with no h
 the tag's own.  No tag is registered here because the conclusion is `Nonempty (… ≅ …)` and the
 source asserts a canonical isomorphism; the module docstring says which single link of the chain
 is the non-canonical one. -/
-theorem nonempty_kunnethIso_of_quasiSeparated (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+theorem nonempty_kunnethIso_of_quasiSeparated (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] (n : ℕ) :
     Nonempty
@@ -375,7 +381,7 @@ theorem nonempty_kunnethIso_of_quasiSeparated (k : Type u) [Field k] {X Y : Sche
       (((homologyIso_sectionsOverBase (pullback.fst f g ≫ f) n).app
         (externalTensorSheaf f g F G)).symm ≪≫
       ((DerivedCategory.homologyFunctor
-        (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) (n : ℤ)).mapIso eG).symm ≪≫
+        (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) (n : ℤ)).mapIso eG).symm ≪≫
       eK ≪≫ eS) ≪≫
     Stacks.ModuleCat.RingIsoTransport.restrictDirectSumTensorIso
       (gammaSectionsRingEquiv k).symm _ _ ≪≫ eF⟩
@@ -383,3 +389,4 @@ theorem nonempty_kunnethIso_of_quasiSeparated (k : Type u) [Field k] {X Y : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

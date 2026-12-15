@@ -52,6 +52,7 @@ scalars to `T`, the comparison map being surjective because it is an isomorphism
 * [Stacks Project, Tag 02QH](https://stacks.math.columbia.edu/tag/02QH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -93,3 +94,4 @@ theorem Module.length_eq_of_isLocalization_of_isLocalizedModule
     (Module.length_eq_of_surjective hsurj)
 
 end
+end Stacks

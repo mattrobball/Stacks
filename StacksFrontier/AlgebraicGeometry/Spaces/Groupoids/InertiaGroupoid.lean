@@ -60,17 +60,19 @@ a point of `R' = R ×_{s, U} G` lies over the source of its arrow coordinate, he
 * [Stacks Project, Tag 06PB](https://stacks.math.columbia.edu/tag/06PB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] toGroupoidInFunctors AlgebraicSpaces.fiberProduct
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this). -/
@@ -958,3 +960,4 @@ noncomputable def inertiaForgetful
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

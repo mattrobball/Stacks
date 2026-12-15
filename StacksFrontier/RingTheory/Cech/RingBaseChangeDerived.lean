@@ -236,12 +236,12 @@ theorem modBaseChangeEquiv_symm_modMapAlg (s : Finset (Fin r)) (y : Cech.cechMod
 /-- **Change of rings on the degree-`p` term, for the ambient `A`-module structure.** This is
 `Stacks.CechRingBaseChange.termMap` of `algebraMap A B`, repackaged as in
 `Stacks.CechRingBaseChange.modMapAlg`. -/
-def termMapAlg (p : ℕ) : Cech.cechTerm f A p →ₗ[A] Cech.cechTerm (gfun f B) B p where
+def termMapAlg (p : ℕ) : Root.Cech.cechTerm f A p →ₗ[A] Root.Cech.cechTerm (gfun f B) B p where
   toFun z := termMap (algebraMap A B) f p z
   map_add' z w := map_add (termMap (algebraMap A B) f p) z w
   map_smul' a z := by
     rw [RingHom.id_apply, ← algebraMap_smul B a
-      (show Cech.cechTerm (gfun f B) B p from termMap (algebraMap A B) f p z)]
+      (show Root.Cech.cechTerm (gfun f B) B p from termMap (algebraMap A B) f p z)]
     exact map_smul (termMap (algebraMap A B) f p) a z
 
 /-- `Stacks.CechRingBaseChange.termMapAlg` acts on the summand indexed by `s` as
@@ -257,12 +257,12 @@ theorem termMapAlg_lof (p : ℕ) (s : {t : Finset (Fin r) // t.card = p})
 /-- **The degreewise base-change comparison** `B ⊗_A C^p(f; A) → C^p(g; B)`: it sends `b ⊗ z` to
 `b` times the change of rings of `z`. -/
 def termBaseChange (p : ℕ) :
-    TensorProduct A B (Cech.cechTerm f A p) →ₗ[B] Cech.cechTerm (gfun f B) B p :=
+    TensorProduct A B (Root.Cech.cechTerm f A p) →ₗ[B] Root.Cech.cechTerm (gfun f B) B p :=
   LinearMap.liftBaseChange B (termMapAlg f B p)
 
 /-- `Stacks.CechRingBaseChange.termBaseChange` sends `b ⊗ z` to `b • termMapAlg f B p z`. -/
 @[simp]
-theorem termBaseChange_tmul (p : ℕ) (b : B) (z : Cech.cechTerm f A p) :
+theorem termBaseChange_tmul (p : ℕ) (b : B) (z : Root.Cech.cechTerm f A p) :
     termBaseChange f B p (b ⊗ₜ z) = b • termMapAlg f B p z :=
   LinearMap.liftBaseChange_tmul _ _ _ _
 
@@ -280,7 +280,7 @@ theorem termBaseChange_one_tmul_lof (p : ℕ) (s : {t : Finset (Fin r) // t.card
 `Stacks.CechRingBaseChange.modBaseChangeEquiv` followed by the base change of the inclusion of
 that summand. -/
 def termBaseChangeInv (p : ℕ) :
-    Cech.cechTerm (gfun f B) B p →ₗ[B] TensorProduct A B (Cech.cechTerm f A p) :=
+    Root.Cech.cechTerm (gfun f B) B p →ₗ[B] TensorProduct A B (Root.Cech.cechTerm f A p) :=
   DirectSum.toModule B {t : Finset (Fin r) // t.card = p} _ (fun s =>
     (LinearMap.baseChange B (DirectSum.lof A {t : Finset (Fin r) // t.card = p}
       (fun t => Cech.cechMod f A t.val) s)).comp (modBaseChangeEquiv f B s.val).symm.toLinearMap)
@@ -337,11 +337,11 @@ theorem termBaseChange_bijective (p : ℕ) : Function.Bijective (termBaseChange 
 
 /-- **The degreewise base-change isomorphism** `B ⊗_A C^p(f; A) ≅ C^p(g; B)`. -/
 def termBaseChangeEquiv (p : ℕ) :
-    TensorProduct A B (Cech.cechTerm f A p) ≃ₗ[B] Cech.cechTerm (gfun f B) B p :=
+    TensorProduct A B (Root.Cech.cechTerm f A p) ≃ₗ[B] Root.Cech.cechTerm (gfun f B) B p :=
   LinearEquiv.ofBijective (termBaseChange f B p) (termBaseChange_bijective f B p)
 
 /-- The degreewise base-change isomorphism sends `1 ⊗ z` to the change of rings of `z`. -/
-theorem termBaseChangeEquiv_one_tmul (p : ℕ) (z : Cech.cechTerm f A p) :
+theorem termBaseChangeEquiv_one_tmul (p : ℕ) (z : Root.Cech.cechTerm f A p) :
     termBaseChangeEquiv f B p ((1 : B) ⊗ₜ z) = termMap (algebraMap A B) f p z := by
   change termBaseChange f B p ((1 : B) ⊗ₜ z) = _
   rw [termBaseChange_tmul, one_smul]
@@ -358,15 +358,15 @@ variable {A B : Type u} [CommRing A] [CommRing B] {r : ℕ}
 /-- **The degreewise base-change isomorphism**, in the `ModuleCat` spelling of extension of
 scalars: `B ⊗_A C^p(f; A) ≅ C^p(g; B)`. -/
 def termExtendScalarsIso (φ : A →+* B) (f : Fin r → A) (p : ℕ) :
-    (ModuleCat.extendScalars.{u, u, u} φ).obj ((Cech.cechComplex f A).X p) ≅
-      (Cech.cechComplex (mapFamily φ f) B).X p :=
+    (ModuleCat.extendScalars.{u, u, u} φ).obj ((Root.Cech.cechComplex f A).X p) ≅
+      (Root.Cech.cechComplex (mapFamily φ f) B).X p :=
   let _ := φ.toAlgebra
   (termBaseChangeEquiv f B p).toModuleIso
 
 /-- `Stacks.CechRingBaseChange.termExtendScalarsIso` sends `1 ⊗ z` to the change of rings
 `termMap φ f p z`. -/
 theorem termExtendScalarsIso_hom_one_tmul (φ : A →+* B) (f : Fin r → A) (p : ℕ)
-    (z : Cech.cechTerm f A p) :
+    (z : Root.Cech.cechTerm f A p) :
     (termExtendScalarsIso φ f p).hom ((1 : B) ⊗ₜ[A,φ] z) = termMap φ f p z := by
   let _ := φ.toAlgebra
   change termBaseChangeEquiv f B p ((1 : B) ⊗ₜ[A] z) = _
@@ -389,8 +389,8 @@ theorem isIso_homEquiv_symm (φ : A →+* B) {X : ModuleCat.{u} A} {Y : ModuleCa
 `B ⊗_A C^p(f; A) → C^p(g; B)`, `b ⊗ x ↦ b · (change of rings)(x)`, is invertible. -/
 theorem isIso_transpose_termMap (φ : A →+* B) (f : Fin r → A) (p : ℕ) :
     IsIso (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ).homEquiv
-        ((Cech.cechComplex f A).X p)
-        ((Cech.cechComplex (mapFamily φ f) B).X p)).symm ((complexMap φ f).f p)) :=
+        ((Root.Cech.cechComplex f A).X p)
+        ((Root.Cech.cechComplex (mapFamily φ f) B).X p)).symm ((complexMap φ f).f p)) :=
   isIso_homEquiv_symm φ _ (termExtendScalarsIso φ f p)
     (termExtendScalarsIso_hom_one_tmul φ f p)
 
@@ -399,12 +399,12 @@ alternating Čech complexes are indexed by `ℕ`; `Stacks.LocalCohomology.derive
 about complexes indexed by `ℤ`, and this is `Stacks.CechRingBaseChange.complexMap` transported
 along `ComplexShape.embeddingUpNat`, extension commuting with restriction of scalars. -/
 def extendedComplexMap (φ : A →+* B) (f : Fin r → A) :
-    (Cech.cechComplex f A).extend ComplexShape.embeddingUpNat ⟶
+    (Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat ⟶
       ((ModuleCat.restrictScalars φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        ((Cech.cechComplex (mapFamily φ f) B).extend ComplexShape.embeddingUpNat) :=
+        ((Root.Cech.cechComplex (mapFamily φ f) B).extend ComplexShape.embeddingUpNat) :=
   HomologicalComplex.extendMap (complexMap φ f) ComplexShape.embeddingUpNat ≫
     (HomologicalComplex.mapHomologicalComplexExtendIso (ModuleCat.restrictScalars φ)
-      (Cech.cechComplex (mapFamily φ f) B) ComplexShape.embeddingUpNat).hom
+      (Root.Cech.cechComplex (mapFamily φ f) B) ComplexShape.embeddingUpNat).hom
 
 /-- The transpose of a map of complexes is, in each degree, the transpose of its component: the
 degreewise adjunction has the degreewise unit and counit. -/
@@ -412,8 +412,8 @@ theorem transpose_mapHomologicalComplex_f (φ : A →+* B)
     {K : CochainComplex (ModuleCat.{u} A) ℤ} {L : CochainComplex (ModuleCat.{u} B) ℤ}
     (u : K ⟶ ((ModuleCat.restrictScalars.{u, u, u} φ).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj L) (i : ℤ) :
-    ((((ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ).mapHomologicalComplex
-          (ComplexShape.up ℤ)).homEquiv K L).symm u).f i =
+    ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ)
+          (ComplexShape.up ℤ))).homEquiv K L).symm u).f i =
       ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ).homEquiv (K.X i) (L.X i)).symm
         (u.f i) := by
   rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit]
@@ -426,10 +426,10 @@ theorem isIso_transpose_of_degreewise (φ : A →+* B)
       (ComplexShape.up ℤ)).obj L)
     (h : ∀ i : ℤ, IsIso (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ).homEquiv
       (K.X i) (L.X i)).symm (u.f i))) :
-    IsIso ((((ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ).mapHomologicalComplex
-      (ComplexShape.up ℤ)).homEquiv K L).symm u) := by
-  have : ∀ i : ℤ, IsIso (((((ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ).mapHomologicalComplex
-      (ComplexShape.up ℤ)).homEquiv K L).symm u).f i) := fun i => by
+    IsIso ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ)
+      (ComplexShape.up ℤ))).homEquiv K L).symm u) := by
+  have : ∀ i : ℤ, IsIso (((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ)
+      (ComplexShape.up ℤ))).homEquiv K L).symm u).f i) := fun i => by
     rw [transpose_mapHomologicalComplex_f]
     exact h i
   exact HomologicalComplex.Hom.isIso_of_components _
@@ -439,27 +439,27 @@ coming from the Čech complex it is the degreewise base-change isomorphism, read
 canonical identifications of the extended complexes with their terms; in the remaining degrees
 both complexes are zero, and so is their extension of scalars. -/
 theorem isIso_transpose_extendedComplexMap (φ : A →+* B) (f : Fin r → A) :
-    IsIso ((((ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv
-        ((Cech.cechComplex f A).extend ComplexShape.embeddingUpNat)
-        ((Cech.cechComplex (mapFamily φ f) B).extend ComplexShape.embeddingUpNat)).symm
+    IsIso ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} φ)
+        (ComplexShape.up ℤ))).homEquiv
+        ((Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat)
+        ((Root.Cech.cechComplex (mapFamily φ f) B).extend ComplexShape.embeddingUpNat)).symm
       (extendedComplexMap φ f)) := by
   refine isIso_transpose_of_degreewise φ _ fun i => ?_
   cases hi : ComplexShape.embeddingUpNat.r i with
   | none =>
       have hz : IsZero ((ModuleCat.extendScalars.{u, u, u} φ).obj
-          (((Cech.cechComplex f A).extend ComplexShape.embeddingUpNat).X i)) :=
-        Functor.map_isZero _ ((Cech.cechComplex f A).isZero_extend_X' _ i hi)
-      have hz' : IsZero (((Cech.cechComplex (mapFamily φ f) B).extend
+          (((Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat).X i)) :=
+        Functor.map_isZero _ ((Root.Cech.cechComplex f A).isZero_extend_X' _ i hi)
+      have hz' : IsZero (((Root.Cech.cechComplex (mapFamily φ f) B).extend
           ComplexShape.embeddingUpNat).X i) :=
-        (Cech.cechComplex (mapFamily φ f) B).isZero_extend_X' _ i hi
+        (Root.Cech.cechComplex (mapFamily φ f) B).isZero_extend_X' _ i hi
       exact ⟨⟨(hz.iso hz').inv, hz.eq_of_src _ _, hz'.eq_of_src _ _⟩⟩
   | some n =>
       have hf : ComplexShape.embeddingUpNat.f n = i :=
         ComplexShape.Embedding.f_eq_of_r_eq_some _ hi
       have := isIso_transpose_termMap φ f n
       rw [extendedComplexMap, HomologicalComplex.extendMap_mapHomologicalComplexExtendIso_f
-        (ModuleCat.restrictScalars φ) (Cech.cechComplex (mapFamily φ f) B) (complexMap φ f)
+        (ModuleCat.restrictScalars φ) (Root.Cech.cechComplex (mapFamily φ f) B) (complexMap φ f)
         ComplexShape.embeddingUpNat hf, Adjunction.homEquiv_naturality_left_symm,
         Adjunction.homEquiv_naturality_right_symm]
       infer_instance
@@ -514,7 +514,7 @@ def complexAdj :
       (ModuleCat.restrictScalars φ).mapHomologicalComplex (ComplexShape.up ℤ) :=
   letI : (ModuleCat.extendScalars φ).Additive :=
     (ModuleCat.extendRestrictScalarsAdj φ).left_adjoint_additive
-  (ModuleCat.extendRestrictScalarsAdj φ).mapHomologicalComplex (ComplexShape.up ℤ)
+  (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj φ)) (ComplexShape.up ℤ)
 
 /-- The model of derived extension of scalars that `Stacks.LocalCohomology.derivedBaseChange`
 is stated for. -/

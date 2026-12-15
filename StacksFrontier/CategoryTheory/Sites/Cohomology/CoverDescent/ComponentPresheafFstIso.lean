@@ -37,9 +37,9 @@ variable {𝒞 𝒜 ℬ 𝒮 : Type (v + 1)} [Category.{v} 𝒞] [Category.{v} �
 
 /-- **`Ψ_𝒜(fst) ≅ eA^* Ψ_𝒮(eB)`** for morphisms `eA` and `eB` of categories fibred in groupoids:
 the comparison `componentPresheafFstHom` as an isomorphism. -/
-def componentPresheafFstIso (hA : pA.IsFiberedInGroupoids) (hB : pB.IsFiberedInGroupoids)
-    (hS : pS.IsFiberedInGroupoids) (hpA : eA ⋙ pS = pA) (hpB : eB ⋙ pS = pB) :
-    componentPresheaf (TwoFibreProductOver.fst pA pB pS eA eB) ≅ eA.op ⋙ componentPresheaf eB :=
+def componentPresheafFstIso (hA : (CategoryTheory.Functor.IsFiberedInGroupoids pA)) (hB : (CategoryTheory.Functor.IsFiberedInGroupoids pB))
+    (hS : (CategoryTheory.Functor.IsFiberedInGroupoids pS)) (hpA : eA ⋙ pS = pA) (hpB : eB ⋙ pS = pB) :
+    componentPresheaf (CategoryTheory.TwoFibreProductOver.fst pA pB pS eA eB) ≅ eA.op ⋙ componentPresheaf eB :=
   haveI : IsIso (componentPresheafFstHom pA pB pS eA eB) :=
     @NatIso.isIso_of_isIso_app _ _ _ _ _ _ (componentPresheafFstHom pA pB pS eA eB)
       fun a => (isIso_iff_bijective _).2

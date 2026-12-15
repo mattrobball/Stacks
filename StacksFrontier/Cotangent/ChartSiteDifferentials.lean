@@ -69,16 +69,18 @@ which is a sheaf isomorphic to `𝒪` rather than `𝒪` itself.
   right-hand side is formed from `Ω_{𝒪/Λ̲}` and `i^*Ω_{𝒪/Λ̲}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-    (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+    (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-! ### Sheafification of abelian presheaves on the chart site -/
 
@@ -87,7 +89,7 @@ site is essentially small there, since that universe contains both its objects a
 morphisms. -/
 theorem hasSheafify_addCommGrpCat_topology :
     HasSheafify (topology Λ X structureMap) AddCommGrpCat.{max w (u + 1)} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max w (u + 1), u, u + 1}
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max w (u + 1), u, u + 1}
     (topology Λ X structureMap)
 
 /-- On the chart site, the maps that sheafification of abelian presheaves inverts in the
@@ -170,3 +172,4 @@ theorem horizontalModuleInverseImage_additive :
 end AlgebraicGeometry.PolynomialChart
 
 end
+end Stacks

@@ -53,9 +53,10 @@ the identification through the hom-set bijection of `f^* ⊣ f_*` in both variab
 * [Stacks Project, Tag 0H79](https://stacks.math.columbia.edu/tag/0H79)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 -- the structure map `h⁻¹𝒪_S ⟶ 𝒪_X` of a morphism of ringed spaces; the rest of
 -- `Stacks.Sheaves.RingedSpaceDifferentials` is named in full below, to keep its
 -- `moduleOfDifferentials` and `universalDerivation` apart from the corepresentable ones
@@ -64,6 +65,7 @@ open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageStructureMap)
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X' X Y S' S : AlgebraicGeometry.RingedSpace.{u, u}}
 
@@ -169,3 +171,4 @@ theorem differentialMap_eq_sectionwise (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -29,7 +29,7 @@ and, through `Lj^* ≅ D(j^*)`, to `Φ_U ≅ Φ_X ⋙ Lj^*`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 
 universe u
@@ -120,7 +120,7 @@ def pullbackTensorComplexRestrictIso
     ((modulePullback a).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((pullbackTensorComplexFunctor f G).obj K) ≅
       (pullbackTensorComplexFunctor (a ≫ f) (pullbackComplex a G)).obj K :=
-  Functor.mapBifunctorTotalIso (pullbackTensorBifunctor f) (pullbackTensorBifunctor (a ≫ f))
+  CategoryTheory.Functor.mapBifunctorTotalIso (pullbackTensorBifunctor f) (pullbackTensorBifunctor (a ≫ f))
     (𝟭 _) (modulePullback a) (modulePullback a) (pullbackTensorBifunctorRestrictIso a f)
     (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
     (pullbackTensorBifunctorRestrictIso_naturality_left a f)
@@ -132,7 +132,7 @@ def pullbackTensorComplexRestrictNatIso :
         (modulePullback a).mapHomologicalComplex (ComplexShape.up ℤ) ≅
       pullbackTensorComplexFunctor (a ≫ f) (pullbackComplex a G) :=
   NatIso.ofComponents (pullbackTensorComplexRestrictIso a f G) fun {K K'} u => by
-    have h := Functor.mapBifunctorTotalIso_hom_naturality (pullbackTensorBifunctor f)
+    have h := CategoryTheory.Functor.mapBifunctorTotalIso_hom_naturality (pullbackTensorBifunctor f)
       (pullbackTensorBifunctor (a ≫ f)) (𝟭 _) (modulePullback a) (modulePullback a)
       (pullbackTensorBifunctorRestrictIso a f) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (c := ComplexShape.up ℤ) (pullbackTensorBifunctorRestrictIso_naturality_left a f)

@@ -35,58 +35,61 @@ image under the degree-zero identification
 * [Stacks Project, Tag 0FLB](https://stacks.math.columbia.edu/tag/0FLB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FormsTraceRule
 
 /-- **Stacks 0FLC (1) for any rule with condition (1) of 0FLB**: under the degree-zero
 identifications `Ω^0 ≅ 𝒪`, the map `Θ^0_{Y/X}` is the trace `Trace_f : f_*𝒪_Y ⟶ 𝒪_X`. -/
 theorem IsTrace.comp_relativeDifferentialFormsZeroIso {Θ : FormsTraceRule.{u}} (h : Θ.IsTrace)
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] (hf : Syntomic f) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] (hf : Syntomic f) :
     haveI := AlgebraicGeometry.flat hf
     haveI := AlgebraicGeometry.locallyOfFinitePresentation hf
-    Θ f hf 0 ≫ (Scheme.Hom.relativeDifferentialFormsZeroIso X.toSpecZ).hom =
-      (Scheme.Modules.pushforward f).map
-          (Scheme.Hom.relativeDifferentialFormsZeroIso Y.toSpecZ).hom ≫ f.finiteTrace := by
+    Θ f hf 0 ≫ (Scheme.Hom.relativeDifferentialFormsZeroIso (AlgebraicGeometry.Scheme.toSpecZ X)).hom =
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).map
+          (Scheme.Hom.relativeDifferentialFormsZeroIso (AlgebraicGeometry.Scheme.toSpecZ Y)).hom ≫ (AlgebraicGeometry.Scheme.Hom.finiteTrace f) := by
   have := AlgebraicGeometry.flat hf
   have := AlgebraicGeometry.locallyOfFinitePresentation hf
-  refine Scheme.Modules.hom_ext _ _ fun U => ?_
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun U => ?_
   ext x
-  change (Scheme.Hom.relativeDifferentialFormsZeroIso X.toSpecZ).hom.val.app (op U)
+  change (Scheme.Hom.relativeDifferentialFormsZeroIso (AlgebraicGeometry.Scheme.toSpecZ X)).hom.val.app (op U)
       ((Θ f hf 0).app U x) =
-    f.finiteTrace.app U
-      ((Scheme.Hom.relativeDifferentialFormsZeroIso Y.toSpecZ).hom.val.app (op (f ⁻¹ᵁ U)) x)
+    (AlgebraicGeometry.Scheme.Hom.finiteTrace f).app U
+      ((Scheme.Hom.relativeDifferentialFormsZeroIso (AlgebraicGeometry.Scheme.toSpecZ Y)).hom.val.app (op (f ⁻¹ᵁ U)) x)
   obtain ⟨r, hr⟩ : ∃ r : Γ(Y, f ⁻¹ᵁ U),
-      (Scheme.Hom.relativeDifferentialFormsZeroIso Y.toSpecZ).hom.val.app (op (f ⁻¹ᵁ U)) x = r :=
+      (Scheme.Hom.relativeDifferentialFormsZeroIso (AlgebraicGeometry.Scheme.toSpecZ Y)).hom.val.app (op (f ⁻¹ᵁ U)) x = r :=
     ⟨_, rfl⟩
-  have hx := (Scheme.Hom.deRhamAlgebras Y.toSpecZ).exteriorPieceZeroIsoUnit_smul_one
+  have hx := (Scheme.Hom.deRhamAlgebras (AlgebraicGeometry.Scheme.toSpecZ Y)).exteriorPieceZeroIsoUnit_smul_one
     (op (f ⁻¹ᵁ U)) x r hr
   have hΘ := h.apply_smul_unitForm f hf U r
   rw [hr, ← hx]
   refine (congrArg (ConcreteCategory.hom
-    ((Scheme.Hom.relativeDifferentialFormsZeroIso X.toSpecZ).hom.val.app (op U))) hΘ).trans ?_
-  exact (Scheme.Hom.deRhamAlgebras X.toSpecZ).exteriorPieceZeroIsoUnit_hom_smul_one (op U) _
+    ((Scheme.Hom.relativeDifferentialFormsZeroIso (AlgebraicGeometry.Scheme.toSpecZ X)).hom.val.app (op U))) hΘ).trans ?_
+  exact (Scheme.Hom.deRhamAlgebras (AlgebraicGeometry.Scheme.toSpecZ X)).exteriorPieceZeroIsoUnit_hom_smul_one (op U) _
 
 end FormsTraceRule
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Stacks 0FLC (1): in degree `0` the trace maps on forms are the trace.** Under the
 degree-zero identifications `Ω^0_{X/ℤ} ≅ 𝒪_X` and `Ω^0_{Y/ℤ} ≅ 𝒪_Y`, the map
 `Θ^0_{Y/X} : f_*Ω^0_{Y/ℤ} ⟶ Ω^0_{X/ℤ}` of a finite syntomic `f : Y ⟶ X` is
 `Trace_f : f_*𝒪_Y ⟶ 𝒪_X`. -/
-theorem formsTrace_zero {X Y : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] (hf : Syntomic f) :
+theorem formsTrace_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] (hf : Syntomic f) :
     haveI := AlgebraicGeometry.flat hf
     haveI := AlgebraicGeometry.locallyOfFinitePresentation hf
-    f.formsTrace hf 0 ≫ (relativeDifferentialFormsZeroIso X.toSpecZ).hom =
-      (Scheme.Modules.pushforward f).map (relativeDifferentialFormsZeroIso Y.toSpecZ).hom ≫
-        f.finiteTrace :=
+    (formsTrace f hf 0) ≫ (relativeDifferentialFormsZeroIso (toSpecZ X)).hom =
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).map (relativeDifferentialFormsZeroIso (toSpecZ Y)).hom ≫
+        (finiteTrace f) :=
   formsTraceRule_isTrace.comp_relativeDifferentialFormsZeroIso f hf
 
 end Scheme.Hom
@@ -94,3 +97,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

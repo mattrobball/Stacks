@@ -89,15 +89,17 @@ to untouched.
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₀ u₀ u
 
 /-! ### Beck–Chevalley for slice categories -/
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u₀} [Category.{v₀} C] {X X' Y Y' : C} {i : X' ⟶ X} {f' : X' ⟶ Y'}
   {f : X ⟶ Y} {g : Y' ⟶ Y}
@@ -134,8 +136,9 @@ end CategoryTheory.Over
 /-! ### Postcomposition is left adjoint to base change -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03LP and 03G2, part (1), as an adjoint pair of functors of sites.**
@@ -263,3 +266,4 @@ noncomputable def smallToposMorphism_inverseImage_obj_obj (h : U ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

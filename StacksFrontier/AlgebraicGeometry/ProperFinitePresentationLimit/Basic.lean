@@ -86,9 +86,10 @@ hypothesis deleted and nothing else changed.
 * [Stacks Project, Tag 01TX](https://stacks.math.columbia.edu/tag/01TX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.Flatness
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry Stacks.Flatness
 
 universe u
 
@@ -222,3 +223,4 @@ theorem exists_isProper_finitePresentation_isLimit_of_isLocallyNoetherian (f : X
 end AlgebraicGeometry
 
 end
+end Stacks

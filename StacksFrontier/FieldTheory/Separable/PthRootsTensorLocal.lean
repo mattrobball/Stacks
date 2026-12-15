@@ -3,6 +3,7 @@ module
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import StacksFrontier.FieldTheory.Separable.TFAE
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -35,6 +36,7 @@ maximal ideal acts as zero without being zero itself is faithfully flat, hence i
 open scoped TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable (k K : Type*) [Field k] [Field K] [Algebra k K] (p : ℕ) [ExpChar k p]
 
@@ -120,3 +122,4 @@ theorem isTranscendentalSeparable_of_flat_isReduced (S : Type*) [CommRing S] [No
 end Algebra
 
 end
+end Stacks

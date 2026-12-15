@@ -47,15 +47,17 @@ attached to a neighbourhood of the relocalized point.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS) {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
 
 /-- The value of the extension of a chart `b : h_U ⟶ F` on a morphism `g` into `U` viewed over
@@ -77,7 +79,7 @@ section the chart names there, with the structure morphism as factorization. -/
 theorem relocalizeChart_app_overMap {U Y : BigFppfOver B W hW} (b : yoneda.obj U ⟶ F)
     (k : Y ⟶ U) :
     (relocalizeChart B W S hW hS h b).app (op ((Over.map h).obj Y)) ((Over.map h).map k) =
-      OverShriek.relocalizeMk h F (W := op ((Over.map h).obj Y)) Y.hom (b.app (op Y) k) rfl := by
+      CategoryTheory.OverShriek.relocalizeMk h F (W := op ((Over.map h).obj Y)) Y.hom (b.app (op Y) k) rfl := by
   apply Subtype.ext
   rw [relocalizeChart_app_fst]
   change (⟨k.left ≫ U.hom, b.app (op (Over.mk (k.left ≫ U.hom))) (Over.homMk k.left rfl)⟩ :
@@ -88,11 +90,11 @@ theorem relocalizeChart_app_overMap {U Y : BigFppfOver B W hW} (b : yoneda.obj U
     rw [yonedaEquiv_naturality']
     rfl
   rw [e (Over.mk (k.left ≫ U.hom)) (Over.homMk k.left rfl), e Y k]
-  exact OverShriek.sigmaMk_eq F (yonedaEquiv b) _ _ rfl
+  exact CategoryTheory.OverShriek.sigmaMk_eq F (yonedaEquiv b) _ _ rfl
 
 /-- A geometric point of `F`, read as a geometric point of `Λ_h F`. -/
 def GeometricPoint.relocalizeSE (p : GeometricPoint B W hW F) :
-    GeometricPoint B S hS ((OverShriek.relocalizePresheafFunctor h).obj F) :=
+    GeometricPoint B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F) :=
   ⟨FieldValuedPoint.relocalize B W S hW hS h F p.val, p.property⟩
 
 /-- The relocalized geometric point lies over the relocalized point. -/
@@ -170,11 +172,11 @@ theorem SmallEtaleNeighborhood.point_left_comp_relocalizeChartBase
 underlying morphism factors the descended structure morphism: it is the section named by the
 descended chart of `F`. -/
 theorem relocalizeChart_app_eq_relocalizeMk_descent
-    (V : CostructuredArrow yoneda ((OverShriek.relocalizePresheafFunctor h).obj F))
+    (V : CostructuredArrow yoneda ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
     {Y : BigFppfOver B W hW} (k : (Over.map h).obj Y ⟶ V.left)
     (hk : k.left ≫ relocalizeChartBase B W S hW hS h V = Y.hom) :
     V.hom.app (op ((Over.map h).obj Y)) k =
-      OverShriek.relocalizeMk h F (W := op ((Over.map h).obj Y)) Y.hom
+      CategoryTheory.OverShriek.relocalizeMk h F (W := op ((Over.map h).obj Y)) Y.hom
         ((relocalizeChartDescent B W S hW hS h V).app (op Y) (Over.homMk k.left hk)) rfl := by
   have hspec := congrArg (fun a => a.app (op ((Over.map h).obj Y)) k)
     (relocalizeChartDescent_spec B W S hW hS h V)
@@ -246,7 +248,7 @@ instance (p : GeometricPoint B W hW F) :
 /-- **The stalk of a presheaf on `Λ_h F` at the relocalized point is the stalk of its
 restriction to `F`.** -/
 def stalkSetRelocalizeEquivSE (p : GeometricPoint B W hW F)
-    (P : (SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))ᵒᵖ ⥤ Type v) :
+    (P : (SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))ᵒᵖ ⥤ Type v) :
     stalkSet p ((SmallEtale.relocalizeEquivalence B W S hW hS h F).functor.op ⋙ P) ≃
       stalkSet (p.relocalizeSE B W S hW hS h) P :=
   Equiv.ofBijective
@@ -254,14 +256,14 @@ def stalkSetRelocalizeEquivSE (p : GeometricPoint B W hW F)
       (SmallEtaleNeighborhood.sections (x := p.relocalizeSE B W S hW hS h) P))
     (Functor.bijective_colimitTypePrecomp _ _)
 
-variable (hF' : IsAlgebraicSpace B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+variable (hF' : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
 
 include hF' in
 /-- **The support of an abelian sheaf on `Λ_h F`, read on `F`.** A point of `F` lies in the
 support of the restriction of `M` to the small étale site of `F` exactly when the corresponding
 point of `Λ_h F` lies in the support of `M`. -/
 theorem supportOfSheaf_relocalizeSE
-    (M : Sheaf (SmallEtale.topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+    (M : Sheaf (SmallEtale.topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
       AddCommGrpCat.{v}) :
     supportOfSheaf B W hW F
         (((SmallEtale.relocalizeEquivalence B W S hW hS h F).functor.sheafPushforwardContinuous
@@ -290,7 +292,7 @@ include hF' in
 /-- **The support of an abelian sheaf on `Λ_h F` is the image of the support of its restriction
 to `F`.** -/
 theorem supportOfSheaf_relocalize_eq_imageSE
-    (M : Sheaf (SmallEtale.topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+    (M : Sheaf (SmallEtale.topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
       AddCommGrpCat.{v}) :
     supportOfSheaf B S hS _ M = pointsRelocalize B W S hW hS h F ''
       supportOfSheaf B W hW F
@@ -303,3 +305,4 @@ theorem supportOfSheaf_relocalize_eq_imageSE
 end AlgebraicGeometry.Space
 
 end
+end Stacks

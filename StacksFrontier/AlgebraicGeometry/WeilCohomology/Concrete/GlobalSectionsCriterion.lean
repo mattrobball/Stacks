@@ -161,8 +161,8 @@ theorem zeroCycleToCodimension_integralComponentAt (c : ℤ) :
       pointCycleClass hx c := by
   have := isClosed_singleton_iff_isClosedImmersion.mp hx
   have := isIntegral_integralComponentAt x
-  have : IsIntegral (Spec (.of (X.obj.left.residueField x))) :=
-    inferInstanceAs (IsIntegral (Spec (.of (X.obj.left.residueField x))))
+  have : AlgebraicGeometry.IsIntegral (Spec (.of (X.obj.left.residueField x))) :=
+    inferInstanceAs (AlgebraicGeometry.IsIntegral (Spec (.of (X.obj.left.residueField x))))
   have hgen : cycleAssociatedToClosedSubscheme (fieldChowSituation k) X.obj.hom
       (integralComponentAt x).subschemeι 0 =
       cycleAssociatedToClosedSubscheme (fieldChowSituation k) X.obj.hom
@@ -264,7 +264,7 @@ theorem pointClassesGenerate_of_separablePointsDetectH0 [CharZero F] (hA : W.Poi
     rwa [aeval_algHom_apply]
   apply hf0
   have ha : a = 0 := by
-    have := hinj (a₁ := ⟨a.val, a.property⟩) (a₂ := 0) (funext fun i ↦ Subtype.ext (by
+    have := hinj (a₁ := ⟨a.val, a.property⟩) (a₂ := 0) (_root_.funext fun i ↦ Subtype.ext (by
       change W.pull _ a.val = W.pull _ 0
       rw [map_zero]
       exact congrArg Subtype.val (hpt i)))
@@ -345,7 +345,7 @@ theorem separablePointsDetectH0_of_pointClassesGenerate [CharZero F] (hA : W.Poi
 /-- **(1) ⇔ (3) of Stacks 0FI0**, for `X` equidimensional of dimension `d` (possibly empty). -/
 theorem separablePointsDetectH0_iff_pointClassesGenerate [CharZero F] (hA : W.PoincareDuality)
     (hB : W.Kunneth) (hC : W.CycleClassAxiom hA.perfectPairing)
-    {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ} (hd : RelativeDimension X.obj.hom d) :
+    {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     W.SeparablePointsDetectH0 X ↔ W.PointClassesGenerate X d := by
   rcases isEmpty_or_nonempty X.obj.left with hX | hX
   · have := W.subsingleton_of_isEmpty hB.kunnethIsomorphism hC.pullback hC.mul hC.point X
@@ -421,7 +421,7 @@ theorem globalSections_criterion [CharZero F] (hA : W.PoincareDuality) (hB : W.K
     (W.SeparablePointsDetectH0 X ↔ Function.Bijective (W.pullDeg (toSpecGlobalSections X) 0)) ∧
       (Function.Bijective (W.pullDeg (toSpecGlobalSections X) 0) →
         FiniteDimensional F (W.H0 X) ∧ Algebra.IsSeparable F (W.H0 X)) ∧
-      ∀ d : ℕ, RelativeDimension X.obj.hom d →
+      ∀ d : ℕ, AlgebraicGeometry.RelativeDimension X.obj.hom d →
         (W.SeparablePointsDetectH0 X ↔ W.PointClassesGenerate X d) :=
   ⟨separablePointsDetectH0_iff_bijective hA hB hC X,
     finiteDimensional_isSeparable_H0_of_bijective hA hB hC X,

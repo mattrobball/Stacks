@@ -382,9 +382,9 @@ add_to_sga "4½ Arcata 2.4.3" "special case"
 add_to_sga "4½ Arcata 2.4.3" "special case"
   CommAlgCat.instIsEquivalenceOppositeFiniteEtaleFintypeCatFiniteSpecOfIsSepClosed
 add_to_sga "4½ Arcata 3.1.1" Algebra.IsCentral
-add_to_sga "4½ Arcata 3.1.1" "(a) ⇒ (b)" Algebra.IsCentralSimple.exists_finite_galois_split
-add_to_sga "4½ Arcata 3.1.1" "(b) ⇒ (a)" Algebra.IsSplit.finite_central_simple
-add_to_sga "4½ Arcata 3.1.1" "special case" Algebra.IsSplit.of_isAlgClosed
+add_to_sga "4½ Arcata 3.1.1" "(a) ⇒ (b)" Stacks.Algebra.IsCentralSimple.exists_finite_galois_split
+add_to_sga "4½ Arcata 3.1.1" "(b) ⇒ (a)" Stacks.Algebra.IsSplit.finite_central_simple
+add_to_sga "4½ Arcata 3.1.1" "special case" Stacks.Algebra.IsSplit.of_isAlgClosed
 add_to_sga "4½ Arcata 3.1.1" CSA
 add_to_sga "4½ Arcata 3.1.1" IsSimpleRing
 add_to_sga "4½ Arcata 3.1.2" Matrix.GeneralLinearGroup
@@ -396,10 +396,10 @@ add_to_sga "4½ Arcata 3.1.2" "exactness of (*) at GL(n" Matrix.ProjGenLinGroup.
 add_to_sga "4½ Arcata 3.1.2" "composite K̄× → GL(n" Matrix.ProjGenLinGroup.mk_scalar
 add_to_sga "4½ Arcata 3.1.2" "partial" Matrix.ProjGenLinGroup.mk_surjective
 add_to_sga "4½ Arcata 3.1.2" "partial" Module.End.mulSemiringActionToAlgEquiv_conjAct_surjective
-add_to_sga "4½ Arcata 3.1.2" "more general" skolemNoether
-add_to_sga "4½ Arcata 3.1.2" "more general" skolemNoether'
-add_to_sga "4½ Arcata 3.2.2" "special case" BrauerGroup.eq_one_of_isAlgClosed
-add_to_sga "4½ Arcata 3.2.2" "special case" BrauerGroup.instUniqueOfIsAlgClosed
+add_to_sga "4½ Arcata 3.1.2" "more general" Stacks.skolemNoether
+add_to_sga "4½ Arcata 3.1.2" "more general" Stacks.skolemNoether'
+add_to_sga "4½ Arcata 3.2.2" "special case" Stacks.BrauerGroup.eq_one_of_isAlgClosed
+add_to_sga "4½ Arcata 3.2.2" "special case" Stacks.BrauerGroup.instUniqueOfIsAlgClosed
 add_to_sga "4½ Arcata 3.4.1" "partial" Algebra.adjoin
 add_to_sga "4½ Arcata 3.4.1" "partial" AlgebraicGeometry.specOverSpec
 add_to_sga "4½ Arcata 4.3" AlgebraicGeometry.IsNoetherian

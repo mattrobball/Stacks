@@ -24,6 +24,7 @@ the two factors of a composite are switched.
 * [Stacks Project, Tag 0FJF](https://stacks.math.columbia.edu/tag/0FJF)
 -/
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 section
@@ -419,7 +420,7 @@ section
 
 universe u v
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
 private theorem exteriorPower_eq_common_kernel_of_finBasis {R : Type u} [CommRing R]
     {M : Type v} [AddCommGroup M] [Module R M] {n : ℕ}
@@ -811,3 +812,4 @@ public theorem det_one_add_comp_comm
 end
 
 end ProjectiveDeterminant
+end Stacks

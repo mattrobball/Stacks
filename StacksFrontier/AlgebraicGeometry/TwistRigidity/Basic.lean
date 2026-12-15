@@ -107,19 +107,19 @@ variable {𝒜}
 
 /-- The family respects the canonical product of local sections of the twists, on every open
 and in all integer degrees. -/
-public def IsMultiplicative (α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n) : Prop :=
+public def IsMultiplicative (α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) : Prop :=
   ∀ (i j : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 i).val.obj (op V)) (b : (twistingSheaf 𝒜 j).val.obj (op V)),
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op V)) (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op V)),
     (α (i + j)).val.app (op V) (absoluteTwistProduct 𝒜 i j V a b) =
       absoluteTwistProduct 𝒜 i j V ((α i).val.app (op V) a) ((α j).val.app (op V) b)
 
 /-- The family fixes the global section of `𝒪(k)` attached to each homogeneous element of
 degree `k`. -/
-public def FixesDegreeSections (α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n) : Prop :=
+public def FixesDegreeSections (α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) : Prop :=
   ∀ (k : ℕ) (c : 𝒜 k),
-    (α (k : ℤ)).val.app (op ⊤) (degreeSection 𝒜 k c) = degreeSection 𝒜 k c
+    (α (k : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k c) = ProjectiveSpectrum.Proj.degreeSection 𝒜 k c
 
-variable {α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n}
+variable {α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n}
 
 /-! ### From `degreeSection` to an arbitrary constant fraction -/
 
@@ -131,13 +131,13 @@ This is where the natural-number degree of `a` and the integer index of the twis
 identified, and the identification is made by substituting into the free integer index `m`. -/
 public theorem app_eq_self_of_values_mkOne (hfix : FixesDegreeSections α)
     {m : ℤ} {N : ℕ} (hm : (N : ℤ) = m) {a : S} (ha : a ∈ 𝒜 N)
-    (V : Opens (ProjectiveSpectrum.top 𝒜)) (s : (twistingSheaf 𝒜 m).val.obj (op V))
+    (V : Opens (ProjectiveSpectrum.top 𝒜)) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op V))
     (hs : ∀ y : V,
       s.val y = LocalizedModule.mk a (1 : y.val.asHomogeneousIdeal.toIdeal.primeCompl)) :
     (α m).val.app (op V) s = s := by
   subst hm
-  have hres : (twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE (le_top : V ≤ ⊤)).op
-      (degreeSection 𝒜 N ⟨a, ha⟩) = s :=
+  have hres : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (N : ℤ)).val.map (homOfLE (le_top : V ≤ ⊤)).op
+      (ProjectiveSpectrum.Proj.degreeSection 𝒜 N ⟨a, ha⟩) = s :=
     Subtype.ext (funext fun y =>
       (degreeSection_apply 𝒜 N ⟨a, ha⟩ ⟨y.val, trivial⟩).trans (hs y).symm)
   rw [← hres, PresheafOfModules.naturality_apply, hfix]
@@ -149,7 +149,7 @@ public theorem app_degreeSectionOn (hfix : FixesDegreeSections α) (k : ℕ) {c 
     (hc : c ∈ 𝒜 k) (V : Opens (ProjectiveSpectrum.top 𝒜)) :
     (α (k : ℤ)).val.app (op V) (degreeSectionOn 𝒜 k hc V) = degreeSectionOn 𝒜 k hc V := by
   refine Eq.trans (PresheafOfModules.naturality_apply (α (k : ℤ)).val
-    (homOfLE (le_top : V ≤ ⊤)).op (degreeSection 𝒜 k ⟨c, hc⟩)) ?_
+    (homOfLE (le_top : V ≤ ⊤)).op (ProjectiveSpectrum.Proj.degreeSection 𝒜 k ⟨c, hc⟩)) ?_
   rw [hfix]
   rfl
 
@@ -159,7 +159,7 @@ degree is fixed: multiplying by the homogeneous section of `c` clears the denomi
 result is fixed because its values are all `β / 1`, and the unit `c / 1` cancels. -/
 public theorem app_eq_self_of_isFraction_nonneg (hmul : IsMultiplicative α)
     (hfix : FixesDegreeSections α) (n : ℤ) (V : Opens (ProjectiveSpectrum.top 𝒜))
-    (t : (twistingSheaf 𝒜 n).val.obj (op V)) {K N : ℕ} {β c : S}
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) {K N : ℕ} {β c : S}
     (hN : (N : ℤ) = (K : ℤ) + n) (hβ : β ∈ 𝒜 N) (hc : c ∈ 𝒜 K)
     (hnv : ∀ y : V, c ∉ y.val.asHomogeneousIdeal)
     (hval : ∀ y : V, t.val y = LocalizedModule.mk β ⟨c, hnv y⟩) :
@@ -173,7 +173,7 @@ public theorem app_eq_self_of_isFraction_nonneg (hmul : IsMultiplicative α)
   have hmul' := hmul (K : ℤ) n V (degreeSectionOn 𝒜 K hc V) t
   rw [app_degreeSectionOn hfix K hc V] at hmul'
   refine Subtype.ext (funext fun y => ?_)
-  have hprod : ∀ u : (twistingSheaf 𝒜 n).val.obj (op V),
+  have hprod : ∀ u : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V),
       (absoluteTwistProduct 𝒜 (K : ℤ) n V (degreeSectionOn 𝒜 K hc V) u).val y =
         LocalizedModule.mk c (1 : y.val.asHomogeneousIdeal.toIdeal.primeCompl) * u.val y := fun u =>
     (absoluteTwistProduct_apply 𝒜 (K : ℤ) n V (degreeSectionOn 𝒜 K hc V) u y).trans
@@ -196,17 +196,17 @@ of its open by a single homogeneous fraction `β / c` is fixed. If the numerator
 in the remaining case this is `app_eq_self_of_isFraction_nonneg`. -/
 public theorem app_eq_self_of_isFraction (hmul : IsMultiplicative α)
     (hfix : FixesDegreeSections α) (n : ℤ) (V : Opens (ProjectiveSpectrum.top 𝒜))
-    (t : (twistingSheaf 𝒜 n).val.obj (op V)) {K : ℕ} {β c : S}
-    (hβ : β ∈ twistGrading (S := S) 𝒜 n (K : ℤ)) (hc : c ∈ 𝒜 K)
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) {K : ℕ} {β c : S}
+    (hβ : β ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 n (K : ℤ)) (hc : c ∈ 𝒜 K)
     (hnv : ∀ y : V, c ∉ y.val.asHomogeneousIdeal)
     (hval : ∀ y : V, t.val y = LocalizedModule.mk β ⟨c, hnv y⟩) :
     (α n).val.app (op V) t = t := by
-  have hmem : β ∈ integerGrading (S := S) 𝒜 ((K : ℤ) + n) := hβ
+  have hmem : β ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒜 ((K : ℤ) + n) := hβ
   rcases le_or_gt 0 ((K : ℤ) + n) with hKn | hKn
-  · have hβ' : β ∈ 𝒜 ((K : ℤ) + n).toNat := by simpa [integerGrading, hKn] using hmem
+  · have hβ' : β ∈ 𝒜 ((K : ℤ) + n).toNat := by simpa [ProjectiveSpectrum.Proj.integerGrading, hKn] using hmem
     exact app_eq_self_of_isFraction_nonneg hmul hfix n V t
       (Int.toNat_of_nonneg hKn) hβ' hc hnv hval
-  · have hβ0 : β = 0 := by simpa [integerGrading, not_le.mpr hKn] using hmem
+  · have hβ0 : β = 0 := by simpa [ProjectiveSpectrum.Proj.integerGrading, not_le.mpr hKn] using hmem
     have ht0 : t = 0 := by
       refine Subtype.ext (funext fun y => ?_)
       exact show t.val y = 0 by rw [hval y, hβ0]; simp
@@ -218,22 +218,22 @@ public theorem app_eq_self_of_isFraction (hmul : IsMultiplicative α)
 the homogeneous sections fixes every local section. -/
 public theorem app_eq_self (hmul : IsMultiplicative α)
     (hfix : FixesDegreeSections α) (n : ℤ) (V : Opens (ProjectiveSpectrum.top 𝒜))
-    (t : (twistingSheaf 𝒜 n).val.obj (op V)) :
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) :
     (α n).val.app (op V) t = t := by
   refine Subtype.ext (funext fun x => ?_)
   obtain ⟨V', hxV', i, K, β, c, hβ, hc, hnv, heq⟩ := t.property x
   have hval : ∀ y : V',
-      ((twistingSheaf 𝒜 n).val.map i.op t).val y = LocalizedModule.mk β ⟨c, hnv y⟩ :=
+      ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.map i.op t).val y = LocalizedModule.mk β ⟨c, hnv y⟩ :=
     heq
-  have hnat : (α n).val.app (op V') ((twistingSheaf 𝒜 n).val.map i.op t) =
-      (twistingSheaf 𝒜 n).val.map i.op ((α n).val.app (op V) t) :=
+  have hnat : (α n).val.app (op V') ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.map i.op t) =
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.map i.op ((α n).val.app (op V) t) :=
     PresheafOfModules.naturality_apply (α n).val i.op t
   calc ((α n).val.app (op V) t).val x
-      = ((twistingSheaf 𝒜 n).val.map i.op
+      = ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.map i.op
           ((α n).val.app (op V) t)).val ⟨x.val, hxV'⟩ := rfl
-    _ = ((α n).val.app (op V') ((twistingSheaf 𝒜 n).val.map i.op t)).val
+    _ = ((α n).val.app (op V') ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.map i.op t)).val
           ⟨x.val, hxV'⟩ := twist_val_congr 𝒜 hnat.symm _
-    _ = ((twistingSheaf 𝒜 n).val.map i.op t).val ⟨x.val, hxV'⟩ :=
+    _ = ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.map i.op t).val ⟨x.val, hxV'⟩ :=
           twist_val_congr 𝒜 (app_eq_self_of_isFraction hmul hfix n V' _ hβ hc hnv hval) _
     _ = t.val x := rfl
 
@@ -241,7 +241,7 @@ public theorem app_eq_self (hmul : IsMultiplicative α)
 fixes the global section attached to every homogeneous element is the identity in every integer
 degree. -/
 public theorem eq_id (hmul : IsMultiplicative α)
-    (hfix : FixesDegreeSections α) (n : ℤ) : α n = 𝟙 (twistingSheaf 𝒜 n) :=
+    (hfix : FixesDegreeSections α) (n : ℤ) : α n = 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) :=
   SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun V =>
     ModuleCat.hom_ext (LinearMap.ext fun t => app_eq_self hmul hfix n V.unop t))
 

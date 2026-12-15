@@ -52,7 +52,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 /-- In a distinguished triangle whose first vertex is bounded below by `n`, the second morphism
 is invertible on cohomology in every degree `i` with `i + 1 < n`. -/
-theorem isIso_homologyMap_mor₂_of_isGE₁ (T : Triangle (DerivedCategory C))
+theorem _root_.Stacks.DerivedCategory.isIso_homologyMap_mor₂_of_isGE₁ (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang (DerivedCategory C)) (i n : ℤ) (hGE : T.obj₁.IsGE n) (hi : i + 1 < n) :
     IsIso ((homologyFunctor C i).map T.mor₂) := by
   have := hGE
@@ -66,7 +66,7 @@ theorem isIso_homologyMap_mor₂_of_isGE₁ (T : Triangle (DerivedCategory C))
 
 /-- The third vertex of a distinguished triangle whose first morphism is invertible on
 cohomology in every degree `> m` and epimorphic in degree `m` is bounded above by `m - 1`. -/
-theorem isLE_three_of_homologyMap_mor₁ (T : Triangle (DerivedCategory C))
+theorem _root_.Stacks.DerivedCategory.isLE_three_of_homologyMap_mor₁ (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang (DerivedCategory C)) (m : ℤ)
     (hiso : ∀ i : ℤ, m < i → IsIso ((homologyFunctor C i).map T.mor₁))
     (hepi : Epi ((homologyFunctor C m).map T.mor₁)) :
@@ -91,13 +91,13 @@ theorem isLE_three_of_homologyMap_mor₁ (T : Triangle (DerivedCategory C))
 /-- A morphism of complexes and its image in the derived category induce the same map on
 cohomology, up to the identifications `homologyFunctorFactors`: one is invertible exactly when
 the other is. -/
-theorem isIso_homologyFunctor_map_Q_map_iff {K L : CochainComplex C ℤ} (f : K ⟶ L) (i : ℤ) :
+theorem _root_.Stacks.DerivedCategory.isIso_homologyFunctor_map_Q_map_iff {K L : CochainComplex C ℤ} (f : K ⟶ L) (i : ℤ) :
     IsIso ((homologyFunctor C i).map (Q.map f)) ↔ IsIso (HomologicalComplex.homologyMap f i) :=
   NatIso.isIso_map_iff (homologyFunctorFactors C i) f
 
 /-- A morphism of complexes and its image in the derived category: one induces an epimorphism on
 cohomology exactly when the other does. -/
-theorem epi_homologyFunctor_map_Q_map_iff {K L : CochainComplex C ℤ} (f : K ⟶ L) (i : ℤ) :
+theorem _root_.Stacks.DerivedCategory.epi_homologyFunctor_map_Q_map_iff {K L : CochainComplex C ℤ} (f : K ⟶ L) (i : ℤ) :
     Epi ((homologyFunctor C i).map (Q.map f)) ↔ Epi (HomologicalComplex.homologyMap f i) := by
   have := (homologyFunctorFactors C i).hom.naturality f
   rw [← epi_comp_iff_of_isIso _ ((homologyFunctorFactors C i).hom.app L)]
@@ -112,14 +112,14 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- Let `A ⟶ K ⟶ C ⟶ A[1]` be a distinguished triangle of `D(O)` with `C` bounded above by `n`,
 and let `M` be bounded below by `a`. Then the map `RSheafHom(K, M) ⟶ RSheafHom(A, M)` induced by
 `A ⟶ K` is invertible on cohomology in every degree `j` with `j + 1 < a - n`. -/
-theorem isIso_homologyMap_derivedSheafHom_map_of_isLE₃
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_derivedSheafHom_map_of_isLE₃
     (T : Triangle
       (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (hT : T ∈ distTriang
@@ -129,10 +129,10 @@ theorem isIso_homologyMap_derivedSheafHom_map_of_isLE₃
     (a : ℤ)
     (hM : M.IsGE a) (j : ℤ) (hj : j + 1 < a - n) :
     IsIso ((DerivedCategory.homologyFunctor _ j).map
-      (((derivedSheafHomBifunctor X).flip.obj M).map T.mor₁.op)) := by
-  obtain ⟨δ, hδ⟩ := exists_distinguished_derivedSheafHom X M T hT
-  exact DerivedCategory.isIso_homologyMap_mor₂_of_isGE₁ _ hδ j (a - n)
-    (isGE_derivedSheafHom X T.obj₃ M n a hC hM) hj
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj M).map T.mor₁.op)) := by
+  obtain ⟨δ, hδ⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_distinguished_derivedSheafHom X M T hT
+  exact Stacks.DerivedCategory.isIso_homologyMap_mor₂_of_isGE₁ _ hδ j (a - n)
+    (Stacks.AlgebraicGeometry.RingedSite.isGE_derivedSheafHom X T.obj₃ M n a hC hM) hj
 
 end AlgebraicGeometry.RingedSite
 

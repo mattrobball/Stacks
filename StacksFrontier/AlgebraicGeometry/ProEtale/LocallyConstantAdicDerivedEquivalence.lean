@@ -46,26 +46,28 @@ is `AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf_additive` and
 * [Stacks Project, Tag 093T](https://stacks.math.columbia.edu/tag/093T)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.ProEtale.moduleSheafOverConstantCoefficientsFunctor_additive
 attribute [local instance] AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable (X : Scheme.{u}) (Λ : Type r) [CommRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [CommRing Λ]
 
 /-- **The constant coefficients equivalence on cochain complexes.** A cochain complex of sheaves
 of modules over the constant coefficient ring sheaf is the same thing as a cochain complex of
@@ -84,7 +86,7 @@ category of sheaves of modules over the constant coefficient ring sheaf, is equi
 derived category of sheaves of `Λ`-modules on the small pro-étale site. -/
 def derivedCoefficientModuleSheafEquivalence :
     DerivedSheaves.{u, r, w} X Λ ≌
-      DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :=
+      DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :=
   StacksDraft.DerivedRingIso.mapDerivedCategoryEquivalence
     (toCoefficientModuleSheaf.{u, r, w} X Λ)
     (moduleSheafOverConstantCoefficientsFunctor.{u, r, w} X Λ)
@@ -101,3 +103,4 @@ theorem derivedCoefficientModuleSheafEquivalence_functor :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

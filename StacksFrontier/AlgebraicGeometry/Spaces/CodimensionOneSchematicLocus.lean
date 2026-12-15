@@ -87,15 +87,17 @@ induction on `d`, that the point `z` lies in an open subspace which is a scheme:
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The source of an open immersion into a separated, locally Noetherian algebraic space is
 separated and locally Noetherian. -/
@@ -103,9 +105,9 @@ private theorem isAbsolutelySeparated_and_isLocallyNoetherian_of_isOpenImmersion
     {F Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hZ : IsAlgebraicSpace B S hS Z) (f : F ⟶ Z) (hf : IsOpenImmersion B S hS f)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal Z)
-    (hnoeth : HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hnoeth : HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     IsAbsolutelySeparated B S hS B.contains_terminal F ∧
-      HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
   ⟨isAbsolutelySeparated_of_isSeparated B S hS B.contains_terminal hsep
       (isSeparated_of_mono f (mono_of_presheaf_isOpenImmersion hf)),
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hF hZ f
@@ -161,7 +163,7 @@ surjective over it. Stacks 0ABI then gives an open `H ∋ z` and a finite surjec
 theorem exists_isOpenSubspace_isRepresentable_of_chart_rank_le (d : ℕ) :
     ∀ {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_ : IsAlgebraicSpace B S hS Z)
       (_ : IsAbsolutelySeparated B S hS B.contains_terminal Z)
-      (_ : HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (_ : HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
       (z : points B S hS Z) (_ : localRingDimension B S hS z ≤ 1)
       (V : BigFppfOver B S hS) (_ : CompactSpace ((BigFppfOver.toScheme B S hS).obj V))
       (v : yoneda.obj V ⟶ Z) (_ : IsEtale B S hS v)
@@ -219,7 +221,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_chart_rank_le (d : ℕ) :
       exact ⟨hzZ₁, hzv⟩
     set Y₁ := Z₁'.preimage p with hY₁def
     set p₁ := Z₁'.fromPreimage p with hp₁def
-    have hsq : IsPullback p₁ Y₁.ι Z₁'.ι p := Subfunctor.isPullback_preimage p Z₁'
+    have hsq : IsPullback p₁ Y₁.ι Z₁'.ι p := CategoryTheory.Subfunctor.isPullback_preimage p Z₁'
     have hY₁ : IsOpenSubspace B S hS Y₁ := isOpenSubspace_preimage B S hS p Z₁' hZ hY hZ₁'
     have hp₁fin : IsFinite B S hS p₁ := by
       have hk : IsPullback (pullback.lift Y₁.ι (p₁ ≫ Subfunctor.homOfLe hle)
@@ -287,7 +289,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_chart_rank_le (d : ℕ) :
       localRingDimension_le_one_of_isOpenImmersion B S hS hZ₂.1 hZ ι₂ hι₂
         (by rw [hι₂def, pointsMap_comp_apply, hz₂, hz₁]) hdim
     have := hrep₂
-    set e := (pullback p₁ Z₂.ι).reprW with he
+    set e := (Limits.pullback p₁ Z₂.ι).reprW with he
     have hgpb : IsPullback (e.hom ≫ pullback.fst p₁ Z₂.ι) (e.hom ≫ pullback.snd p₁ Z₂.ι)
         p₁ Z₂.ι :=
       IsPullback.of_iso_pullback ⟨by simp [pullback.condition]⟩ e rfl rfl
@@ -341,7 +343,7 @@ the fibres of `V ⟶ Z₀` at field-valued points have bounded degree, and
 theorem exists_isOpenSubspace_isRepresentable_of_localRingDimension_le_one
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (hdim : localRingDimension B S hS x ≤ 1) :
     ∃ G : Subfunctor X, IsOpenSubspace B S hS G ∧ G.toFunctor.IsRepresentable ∧
       x ∈ Set.range (pointsMap B S hS G.toFunctor G.ι) := by
@@ -401,3 +403,4 @@ theorem exists_isOpenSubspace_isRepresentable_of_localRingDimension_le_one
   exact mem_range_pointsMap_comp B S hS _ _ hg₀ hx₀
 
 end AlgebraicGeometry.Space
+end Stacks

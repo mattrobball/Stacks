@@ -39,9 +39,10 @@ that finite module, which is what makes the left-hand side of local duality
 * [Stacks Project, Tag 0A7C](https://stacks.math.columbia.edu/tag/0A7C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -74,7 +75,7 @@ public theorem finite_ext_of_isDualizingComplex [IsNoetherianRing A]
     (hK : ∀ j : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) j).obj K))
     (i : ℤ) :
-    Module.Finite A (DerivedCategory.Ext K ω i) :=
+    Module.Finite A (CategoryTheory.DerivedCategory.Ext K ω i) :=
   (dualizingDerivedHom_finiteCohomology.{u, v} A ω hω K hK i).equiv
     (extDerivedHomLinearEquiv.{u, v} A ω i K).symm
 
@@ -85,7 +86,7 @@ right-hand side one in the universe of its objects; the completion is transporte
 public def adicCompletionExtLinearEquiv (I : Ideal A)
     (ω : DerivedCategory (ModuleCat.{max u v} A)) (i : ℤ)
     (K : DerivedCategory (ModuleCat.{max u v} A)) :
-    AdicCompletion I (DerivedCategory.Ext K ω i) ≃ₗ[A]
+    AdicCompletion I (CategoryTheory.DerivedCategory.Ext K ω i) ≃ₗ[A]
       AdicCompletion I
         ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) i).obj
           ((dualizingDerivedHomFunctor.{u, v} A ω).obj (.op K))) :=
@@ -94,3 +95,4 @@ public def adicCompletionExtLinearEquiv (I : Ideal A)
 end Dualizing
 
 end
+end Stacks

@@ -114,7 +114,7 @@ relativization of [Stacks, Tag 0D66] part (2) — and not a clause of any tag's 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.UnboundedHigherDirectImage (preimageRestrict
   derivedPreimageCohomologyPresheaf derivedPreimageHomPresheafValueEquiv
   derivedPreimageHomPresheafValueEquiv_map isSheaf_derivedPreimageHomPresheaf)
@@ -274,17 +274,17 @@ theorem exists_unique_restrictDerivedHom_on_subfamily
     (V₀ : Opens Y.carrier) (hV₀ : V₀ = sSup {V | V ∈ B' ∧ V ≤ V₀})
     (φ : ∀ V ∈ B', V ≤ V₀ → ((preimageRestrict f V).obj K ⟶ (preimageRestrict f V).obj L))
     (hφ : ∀ (V V' : Opens Y.carrier) (hV : V ∈ B') (hV' : V' ∈ B') (hle : V' ≤ V) (hVV₀ : V ≤ V₀),
-      RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hle.hom) K L
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hle.hom) K L
           (φ V hV hVV₀) = φ V' hV' (hle.trans hVV₀)) :
     ∃! ψ : (preimageRestrict f V₀).obj K ⟶ (preimageRestrict f V₀).obj L,
       ∀ (V : Opens Y.carrier) (hV : V ∈ B') (hVV₀ : V ≤ V₀),
-        RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hVV₀.hom) K L ψ =
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hVV₀.hom) K L ψ =
           φ V hV hVV₀ :=
   Stacks.Cohomology.BasisGluing.exists_unique_gluing_of_sSup_covered_equiv
     (derivedPreimageCohomologyPresheaf f (homSheafObject X.sheaf K L) 0).presheaf
     (isSheaf_derivedPreimageHomPresheaf hB f K L hExt) hinter hV₀
     (fun V => (derivedPreimageHomPresheafValueEquiv f K L V).toEquiv)
-    (fun _ _ h => RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map h.hom) K L)
+    (fun _ _ h => AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map h.hom) K L)
     (fun _ _ h s => derivedPreimageHomPresheafValueEquiv_map f K L h s) φ hφ
 
 end Stacks.Cohomology.UnboundedHigherDirectImage
@@ -397,12 +397,12 @@ theorem exists_unique_restrictDerivedHom_on_subcollection
       ((SheafOfModules.overFunctor.{u} (structureSheafRing X) U).mapDerivedCategory.obj K ⟶
         (SheafOfModules.overFunctor.{u} (structureSheafRing X) U).mapDerivedCategory.obj L))
     (hφ : ∀ (U U' : Opens X.carrier) (hU : U ∈ 𝒟) (hU' : U' ∈ 𝒟) (hle : U' ≤ U) (hUO : U ≤ O),
-      RingedSite.restrictDerivedHom (ringedSite X.sheaf) hle.hom K L (φ U hU hUO) =
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) hle.hom K L (φ U hU hUO) =
         φ U' hU' (hle.trans hUO)) :
     ∃! ψ : (SheafOfModules.overFunctor.{u} (structureSheafRing X) O).mapDerivedCategory.obj K ⟶
         (SheafOfModules.overFunctor.{u} (structureSheafRing X) O).mapDerivedCategory.obj L,
       ∀ (U : Opens X.carrier) (hU : U ∈ 𝒟) (hUO : U ≤ O),
-        RingedSite.restrictDerivedHom (ringedSite X.sheaf) hUO.hom K L ψ = φ U hU hUO := by
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) hUO.hom K L ψ = φ U hU hUO := by
   classical
   obtain ⟨Z, base, imageOpen, himage, hbasis⟩ := exists_coarsening ℬ hcover hinter
   obtain ⟨gD, himageD, hdownD⟩ : ∃ gD : 𝒟 → Opens Z,
@@ -436,7 +436,7 @@ theorem exists_unique_restrictDerivedHom_on_subcollection
     rwa [← heqB V hV] at h
   have hφB : ∀ (V V' : Opens Z) (hV : V ∈ Set.range gD) (hV' : V' ∈ Set.range gD) (hle : V' ≤ V)
       (hVV₀ : V ≤ V₀),
-      RingedSite.restrictDerivedHom (ringedSite X.sheaf)
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf)
           ((opensMap (pushforwardRingedMap base)).map hle.hom) K L
           (homCastOpen K L (heq V hV).symm
               (φ (hV.choose).val (hV.choose).property (hleO V hV hVV₀))) =

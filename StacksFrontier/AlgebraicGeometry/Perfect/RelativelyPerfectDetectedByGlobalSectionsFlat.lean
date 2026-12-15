@@ -30,13 +30,15 @@ in `StacksFrontier.AlgebraicGeometry.Perfect.RelativelyPerfectFromGlobalSections
 * [Stacks Project, Tag 0GET](https://stacks.math.columbia.edu/tag/0GET)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -44,7 +46,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 section Objective
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
   [HasSheafify (Opens.grothendieckTopology X.toPresheafedSpace.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology X.toPresheafedSpace.carrier).WEqualsLocallyBijective
     AddCommGrpCat.{u}]
@@ -66,8 +68,8 @@ public theorem eventually_subsingleton_ext_of_derivedGlobalSections_isPerfect_of
     [∀ V : Opens X.toPresheafedSpace.carrier,
       ((Opens.grothendieckTopology X.toPresheafedSpace.carrier).over V).WEqualsLocallyBijective
         AddCommGrpCat.{u}]
-    (f : X ⟶ Spec (CommRingCat.of A)) [IsSeparated f] [QuasiCompact f] [Flat f]
-    [LocallyOfFinitePresentation f]
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (G K : DerivedCategory (StructureSheafModules X.sheaf))
     (hG : (ringedSite X.sheaf).IsPerfect G)
     (hGdual : (ringedSite X.sheaf).IsPerfect (derivedDual X.sheaf G))
@@ -83,10 +85,10 @@ public theorem eventually_subsingleton_ext_of_derivedGlobalSections_isPerfect_of
           Nonempty ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
               (((derivedTensor X.sheaf).obj K).obj E) ≅
             (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).mapDerivedCategory.obj M)) :
-    (∃ N : ℤ, ∀ i ≤ N, Subsingleton (DerivedCategory.Ext G K i)) ∧
+    (∃ N : ℤ, ∀ i ≤ N, Subsingleton (CategoryTheory.DerivedCategory.Ext G K i)) ∧
       ∃ N : ℤ, ∀ i ≤ N, Subsingleton (G⟦-i⟧ ⟶ K) :=
   eventually_subsingleton_ext_of_derivedGlobalSections_isPerfect f
-    (QuasiCompact.compactSpace_of_compactSpace f) (quasiSeparatedSpace_of_quasiSeparated f)
+    (AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f) (AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f)
     G K hG hGdual hgen hK
     (fun i => isIso_derivedTensorDualToSheafHom_of_isPerfect X.sheaf G (K⟦i⟧) hG) hperf
 
@@ -106,7 +108,7 @@ itself, the isomorphism being
 So the hypothesis of Stacks 0GET, stated in `D(A)`, implies the `D(Ab)`-valued hypothesis of
 `AlgebraicGeometry.eventually_subsingleton_ext_of_derivedGlobalSections_isPerfect`. -/
 public theorem exists_isPerfect_mapDerivedCategory_of_isPerfect_derivedGlobalSectionsOver
-    (f : X ⟶ Spec (CommRingCat.of A))
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
     (T : DerivedCategory (StructureSheafModules X.sheaf))
     (h : StacksDraft.Perfect.IsPerfect ((derivedGlobalSectionsOver f).obj T)) :
     ∃ M : DerivedCategory (ModuleCat.{u} A), StacksDraft.Perfect.IsPerfect M ∧
@@ -120,3 +122,4 @@ end Objective
 end AlgebraicGeometry
 
 end
+end Stacks

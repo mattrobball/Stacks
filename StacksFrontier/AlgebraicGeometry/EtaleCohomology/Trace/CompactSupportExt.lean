@@ -57,7 +57,7 @@ abelian groups. The left side is the `i`-th cohomology of the derived global sec
 placed in degree zero. -/
 def etaleModuleRightDerivedPlusIsoExt (M : EtaleModules.{u, 0} Λ Y) (i : ℕ) :
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).obj
-        (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj M) ≅
+        (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj M) ≅
       (extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         Y.smallEtaleTopology) i).obj M :=
   (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).mapIso
@@ -71,7 +71,7 @@ end Ext
 section CompactSupport
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- A functor preserving zero morphisms carries a sheaf placed in degree zero to its image placed
@@ -90,8 +90,8 @@ def compactSupportFrobeniusSingleIso (K : EtaleModules.{u, 0} Λ X) (i : ℤ) :
     (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i).obj
         ((compactSupportFrobeniusFunctor.{u, 0} Λ f j kbar).obj
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj K)) ≅
-      ((etaleModuleGlobalSections.{u, 0} Λ
-          (fieldBaseChange (Over.mk j.toBase) kbar)).rightDerivedPlus i).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+          (fieldBaseChange (Over.mk j.toBase) kbar)) i)).obj
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) :=
   let π := pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)

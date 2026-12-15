@@ -89,6 +89,7 @@ Item (07JB) is not an input: it follows from (2).
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -98,8 +99,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -153,9 +154,9 @@ theorem isPAdicallyComplete_sections_of_ker (F : QuasiCoherentCrystal S) (N : �
         (⊤ : Submodule (D : Type u) (L.sections F))) :
     IsPAdicallyComplete p (D : Type u) (L.sections F) :=
   L.isPAdicallyComplete_sections p F N fun e x ↦ by
-    have hbot := _root_.Crystalline.pow_smul_top_eq_bot_of_ker_proj (L.levelSections F) N
+    have hbot := pow_smul_top_eq_bot_of_ker_proj (L.levelSections F) N
       (L.levelComponent F) hsurj hker e
-    exact (_root_.Crystalline.pAdicIdeal_pow_smul_top_eq_bot_iff p (D : Type u)
+    exact (pAdicIdeal_pow_smul_top_eq_bot_iff p (D : Type u)
       (L.levelSections F) N (n := e)).1 hbot x
 
 /-! ### The completed comparison datum on the limit module -/
@@ -362,7 +363,7 @@ def levelCompletedComparison07JGOfLevelwise (L : LevelScalars07JG S D) (N : ℕ)
     L.completedComparisonOfLevels_naturality psi N _ _ _ _ _ _ _ _ (fun e x ↦ hnat psi e x) m
   isPAdicallyComplete F := L.isPAdicallyComplete_sections_of_ker F N (hsurj F) (hker F)
   hasCoordinateOperators F :=
-    _root_.Crystalline.hasCoordinateOperators_of_basis p (D : Type u) Omega
+    hasCoordinateOperators_of_basis p (D : Type u) Omega
       (dx := dx) (fun G : QuasiCoherentCrystal S ↦ L.sections G)
       (fun G ↦ (L.completedComparisonOfLevels G N (hsurj G) (hker G) (c G)
         (hc G)).completedConnection) b hdx
@@ -373,3 +374,4 @@ def levelCompletedComparison07JGOfLevelwise (L : LevelScalars07JG S D) (N : ℕ)
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

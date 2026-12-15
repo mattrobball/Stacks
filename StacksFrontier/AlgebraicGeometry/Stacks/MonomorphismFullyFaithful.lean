@@ -102,11 +102,13 @@ the `𝒳`-component of the isomorphism is the preimage of `f` sought.
 * [Stacks Project, Tag 0BPP](https://stacks.math.columbia.edu/tag/0BPP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -117,7 +119,7 @@ subsingleton over an object at which the presheaf is one: an object of that fibr
 over the object itself, read as an object of a discrete category. -/
 private theorem subsingleton_presheafOfCategories_fiber
     {C : Type*} [Category C] (F : Cᵒᵖ ⥤ Type*) (U : C) [Subsingleton (F.obj (op U))] :
-    Subsingleton ((presheafOfCategories (F ⋙ typeToCat)).p.Fiber U) := by
+    Subsingleton ((CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.Fiber U) := by
   constructor
   rintro ⟨⟨V, x⟩, hx⟩ ⟨⟨W, y⟩, hy⟩
   obtain rfl : V = U := hx
@@ -131,16 +133,16 @@ presheaf's category of discrete groupoids is a subsingleton, and the representin
 fully faithful, so the resulting equality of objects lifts to a morphism over the identity. -/
 private theorem nonempty_fiber_hom_of_equivalenceOver
     {C D : Type*} [Category C] [Category D] {p : D ⥤ C} (F : Cᵒᵖ ⥤ Type*)
-    (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+    (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (U : C) [Subsingleton (F.obj (op U))] (a b : p.Fiber U) : Nonempty (a ⟶ b) := by
-  let q := (presheafOfCategories (F ⋙ typeToCat)).p
+  let q := (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p
   let H := Stacks.RepresentableMorphism.inducedFiberFunctor p q e.hom.functor e.hom.w U
   have _ := subsingleton_presheafOfCategories_fiber F U
   let f : H.obj a ⟶ H.obj b := eqToHom (Subsingleton.elim _ _)
   let ff := e.toEquivalence.fullyFaithfulFunctor
   let g := ff.preimage (Fiber.fiberInclusion.map f)
   have hg : p.IsHomLift (𝟙 U) g := by
-    apply (isHomLift_map_iff_of_comp_eq p q e.hom.functor e.hom.w (𝟙 U) g).mp
+    apply (CategoryTheory.Functor.isHomLift_map_iff_of_comp_eq p q e.hom.functor e.hom.w (𝟙 U) g).mp
     rw [show e.hom.functor.map g = Fiber.fiberInclusion.map f from ff.map_preimage _]
     exact f.property
   exact ⟨⟨g, hg⟩⟩
@@ -148,7 +150,7 @@ private theorem nonempty_fiber_hom_of_equivalenceOver
 /-- An algebraic space over `U` whose structural morphism is a monomorphism has at most one
 section over the terminal object of `(Sch/U)_fppf`. -/
 theorem subsingleton_obj_of_mono_algebraicSpaceMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hm : Mono (algebraicSpaceMap B S hS U
@@ -159,7 +161,7 @@ theorem subsingleton_obj_of_mono_algebraicSpaceMap
   have hinj : Function.Injective (m.hom.app (op U)) :=
     (mono_iff_injective _).mp ((NatTrans.mono_iff_mono_app _).mp hm (op U))
   let secRel (s : F.obj (op (Over.mk (𝟙 U.left) : BigFppfOver B U.left.obj U.left.property))) :
-      ((OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (op U) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (op U) := by
     change {z // _}
     exact ⟨⟨𝟙 U.left, s⟩, by
       change 𝟙 U.left ≫ U.hom = U.hom
@@ -174,16 +176,16 @@ theorem subsingleton_obj_of_mono_algebraicSpaceMap
     simpa using congrArg (iSpace.hom.app (op U)) (hinj ((hmap s₁).trans (hmap s₂).symm))
   exact eq_of_heq (Sigma.mk.inj (congrArg Subtype.val h)).2
 
-private theorem map_hom_obj_mk_id (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private theorem map_hom_obj_mk_id (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS) :
     (Over.map U.hom).obj (Over.mk (𝟙 U.left) : BigFppfOver B U.left.obj U.left.property) = U := by
   change Over.mk (𝟙 U.left ≫ U.hom) = U
   simp only [Category.id_comp]
   rfl
 
-private theorem isHomLift_id_map_iteratedSliceBackward (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
-    (U : BigFppfOver B S hS) (c : 𝒴.val.p.ChoiceOfPullbacks) (y : 𝒴.val.p.Fiber U) :
+private theorem isHomLift_id_map_iteratedSliceBackward (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (U : BigFppfOver B S hS) (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p)) (y : 𝒴.val.p.Fiber U) :
     𝒴.val.p.IsHomLift (𝟙 U) (c.map (U.iteratedSliceBackward.obj
       (Over.mk (𝟙 U.left) : BigFppfOver B U.left.obj U.left.property)).hom y) := by
   let f₀ := (U.iteratedSliceBackward.obj
@@ -200,8 +202,8 @@ private theorem isHomLift_id_map_iteratedSliceBackward (B : BigFppfSite.{u}) (S 
 `j` along a scheme-valued point of `𝒴` has monomorphism structural morphism, then the functor
 induced by `j` on the fibre over `U` is full. -/
 theorem full_fiber_mapOfComp_of_mono_representingMaps
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
     (hj : IsRepresentableByAlgebraicSpaces B S hS j.hom)
     (hmono : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -209,21 +211,21 @@ theorem full_fiber_mapOfComp_of_mono_representingMaps
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor j))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor j))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Mono (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom)
     (U : BigFppfOver B S hS) :
-    (Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor j)
-      (CatFiberedInGroupoids.homFunctor_comp_p j) U).Full := by
+    (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor j)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j) U).Full := by
   have _ : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  let c : 𝒴.val.p.ChoiceOfPullbacks := Functor.chosenPullbacks 𝒴.val.p
+  let c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p) := CategoryTheory.Functor.chosenPullbacks 𝒴.val.p
   refine ⟨fun {a b} f => ?_⟩
-  let Fg := CatFiberedInGroupoids.homFunctor j
+  let Fg := CategoryTheory.CatFiberedInGroupoids.homFunctor j
   let y : 𝒴.val.p.Fiber U :=
     ⟨Fg.obj (Fiber.fiberInclusion.obj a),
-      (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p j)
+      (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
         (Fiber.fiberInclusion.obj a)).trans a.property⟩
   let G := U.iteratedSliceBackward ⋙ c.sliceFunctor y
   have hG : G ⋙ 𝒴.val.p = Over.map U.hom := by
@@ -240,7 +242,7 @@ theorem full_fiber_mapOfComp_of_mono_representingMaps
     φ₁ ≫ Fiber.fiberInclusion.map f
   have hφ₂ : 𝒴.val.p.IsHomLift (𝟙 U) φ₂ := @IsHomLift.comp_lift_id_right _ _ _ _ 𝒴.val.p _ _ _
     U U (𝟙 U) φ₁ hφ₁ (Fiber.fiberInclusion.map f) f.property
-  let Fst := TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p G Fg
+  let Fst := CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p G Fg
   let mkObj (z : 𝒳.val.p.Fiber U) (φ : (c.obj f₀.hom y).val ⟶ Fg.obj (Fiber.fiberInclusion.obj z))
       (hφ : 𝒴.val.p.IsHomLift (𝟙 U) φ) : Fst.Fiber v₀ :=
     ⟨{ base := U, x := v₀, y := z.val, hx := map_hom_obj_mk_id B S hS U, hy := z.property,
@@ -254,7 +256,7 @@ theorem full_fiber_mapOfComp_of_mono_representingMaps
     have h : k.val.a = 𝟙 v₀ ≫ 𝟙 v₀ ≫ 𝟙 v₀ := IsHomLift.fac' Fst (𝟙 v₀) k.val
     simpa only [Category.id_comp] using h
   have hbase : k.val.hbase = 𝟙 U := by
-    rw [TwoFibreProductOver.Hom.hbase_eq, hk]
+    rw [CategoryTheory.TwoFibreProductOver.Hom.hbase_eq, hk]
     simp [A, D, mkObj]
   have := 𝒴.isFiberedInGroupoids.isIso_of_isHomLift_id φ₁ hφ₁
   refine ⟨⟨k.val.b, hbase ▸ k.val.hb⟩, Fiber.hom_ext ((cancel_epi φ₁).1 ?_)⟩
@@ -275,8 +277,8 @@ has at most one section there because its structural morphism is injective on se
 objects are isomorphic and the `𝒳`-component of the isomorphism is the preimage sought. -/
 @[stacks 05UK]
 theorem full_and_faithful_homFunctor_of_mono_representingMaps
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
     (hj : IsRepresentableByAlgebraicSpaces B S hS j.hom)
     (hmono : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -284,20 +286,20 @@ theorem full_and_faithful_homFunctor_of_mono_representingMaps
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor j))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor j))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Mono (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩)).hom) :
-    (CatFiberedInGroupoids.homFunctor j).Full ∧
-      (CatFiberedInGroupoids.homFunctor j).Faithful := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful := by
   have _ : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   have hcriterion := (AlgebraicGeometry.isRepresentableByAlgebraicSpaces_iff_associatedMap
-    B S hS j (Functor.chosenPullbacks 𝒴.val.p)).mp hj
-  exact (Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber 𝒳.val.p 𝒴.val.p
-    𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor j)
-    (CatFiberedInGroupoids.homFunctor_comp_p j)).mpr fun U =>
+    B S hS j (CategoryTheory.Functor.chosenPullbacks 𝒴.val.p)).mp hj
+  exact (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber 𝒳.val.p 𝒴.val.p
+    𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor j)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)).mpr fun U =>
       ⟨full_fiber_mapOfComp_of_mono_representingMaps B S hS j hj hmono U, hcriterion.1 U⟩
 
 /-- **A closed immersion of categories fibred in groupoids is fully faithful.** A closed immersion
@@ -306,12 +308,12 @@ representing structural morphisms of a closed immersion in the sense of Stacks 0
 monomorphisms and `AlgebraicGeometry.Stack.full_and_faithful_homFunctor_of_mono_representingMaps`
 applies. -/
 theorem full_and_faithful_homFunctor_of_isClosedImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
     (hj : IsRepresentableByAlgebraicSpaces B S hS j.hom)
     (hci : IsClosedImmersion B S hS j) :
-    (CatFiberedInGroupoids.homFunctor j).Full ∧
-      (CatFiberedInGroupoids.homFunctor j).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful :=
   full_and_faithful_homFunctor_of_mono_representingMaps B S hS j hj
     fun U y hy F hF he =>
       Space.mono_of_isImmersion B S hS
@@ -319,7 +321,7 @@ theorem full_and_faithful_homFunctor_of_isClosedImmersion
 
 namespace AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **The implication (1) ⟹ (2) of Stacks 04ZZ: a monomorphism of algebraic stacks is fully
@@ -334,8 +336,8 @@ which **Stacks 042M** turns into monomorphy of the underlying morphism of preshe
 @[stacks 04ZZ "the implication (1) ⟹ (2): a monomorphism of algebraic stacks is fully faithful"]
 theorem full_and_faithful_homFunctor_of_isMonomorphism (f : 𝒳 ⟶ 𝒴)
     (hf : IsMonomorphism B S hS f) :
-    (CatFiberedInGroupoids.homFunctor f.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
   Stack.full_and_faithful_homFunctor_of_mono_representingMaps B S hS f.hom hf.1
     fun U z hz H hH he => (Space.mono_hom_iff_mono B S hS _).2 (hf.2 U z hz H hH he)
 
@@ -346,8 +348,8 @@ sense of Stacks 04ZZ part (2). This is
 conjunct of **Stacks 04YL** part (2). -/
 theorem full_and_faithful_homFunctor_of_isClosedImmersion (f : 𝒳 ⟶ 𝒴)
     (hf : IsClosedImmersion B S hS f) :
-    (CatFiberedInGroupoids.homFunctor f.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
   Stack.full_and_faithful_homFunctor_of_isClosedImmersion B S hS f.hom hf.1 hf.2
 
 /-- **A closed immersion of algebraic stacks is injective on points.** It is fully faithful, and
@@ -379,14 +381,14 @@ cospan, and this compares two cospans whose apexes are equivalent — for instan
 `𝒵 ×_𝒴 𝒳` and `𝒵 ×_{𝒴'} 𝒳` identified by
 `CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase` when `𝒴 ⟶ 𝒴'` is fully faithful. -/
 theorem bijective_pointsMap_of_isEquivalence (f : 𝒳 ⟶ 𝒴)
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor f.hom)] :
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)] :
     Function.Bijective (AlgebraicStacks.pointsMap B S hS f) := by
   refine ⟨Stack.pointsMap_injective_of_fullyFaithful B S hS f, ?_⟩
   intro q
   obtain ⟨P, hP⟩ := Quotient.exists_rep q
-  let G := CatFiberedInGroupoids.homFunctor f.hom
-  have hG : G ⋙ 𝒴.val.val.p = 𝒳.val.val.p := CatFiberedInGroupoids.homFunctor_comp_p f.hom
-  have hX : 𝒳.val.val.p.IsFiberedInGroupoids := Classical.choose 𝒳.property
+  let G := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
+  have hG : G ⋙ 𝒴.val.val.p = 𝒳.val.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom
+  have hX : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.val.p) := Classical.choose 𝒳.property
   let x₀ := G.objPreimage P.obj
   let e : G.obj x₀ ≅ P.obj := G.objObjPreimageIso P.obj
   have hbase : 𝒴.val.val.p.obj (G.obj x₀) = 𝒳.val.val.p.obj x₀ := Functor.congr_obj hG x₀
@@ -413,3 +415,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

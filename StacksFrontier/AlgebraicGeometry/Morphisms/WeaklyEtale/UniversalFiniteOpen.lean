@@ -46,37 +46,39 @@ source yields `Y_univ`.
 * [Stacks Project, Tag 0F3N](https://stacks.math.columbia.edu/tag/0F3N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct Algebra.TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct _root_.Algebra.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open subscheme that is finite over a separated morphism is also closed. This is the
 bridge from an open subset of a fibre product to an idempotent of its coordinate algebra. -/
-private lemma isClopen_of_isFinite_opens {Z T : Scheme.{u}} (p : Z ⟶ T)
-    [IsSeparated p] (U : Z.Opens) (hU : IsFinite (U.ι ≫ p)) : IsClopen (U : Set Z) := by
+private lemma isClopen_of_isFinite_opens {Z T : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ T)
+    [AlgebraicGeometry.IsSeparated p] (U : Z.Opens) (hU : AlgebraicGeometry.IsFinite (U.ι ≫ p)) : IsClopen (U : Set Z) := by
   refine ⟨?_, U.is_open'⟩
-  let : IsFinite (U.ι ≫ p) := hU
-  let : IsFinite U.ι := IsFinite.of_comp U.ι p
-  let : IsClosedImmersion U.ι :=
-    (IsClosedImmersion.iff_isFinite_and_mono U.ι).2 ⟨inferInstance, inferInstance⟩
-  rw [← Scheme.Opens.range_ι U]
+  let : AlgebraicGeometry.IsFinite (U.ι ≫ p) := hU
+  let : AlgebraicGeometry.IsFinite U.ι := AlgebraicGeometry.IsFinite.of_comp U.ι p
+  let : AlgebraicGeometry.IsClosedImmersion U.ι :=
+    (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono U.ι).2 ⟨inferInstance, inferInstance⟩
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι U]
   exact U.ι.isClosedMap.isClosed_range
 
 /-- Finiteness over `T` of an open immersion with range `V`, composed with `q`, can be tested on
 the inclusion of `V`. -/
-private lemma isFinite_opens_ι_comp_iff {U Z T : Scheme.{u}} (f : U ⟶ Z) [IsOpenImmersion f]
+private lemma isFinite_opens_ι_comp_iff {U Z T : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ Z) [AlgebraicGeometry.IsOpenImmersion f]
     (V : Z.Opens) (hV : f.opensRange = V) (q : Z ⟶ T) :
-    IsFinite (V.ι ≫ q) ↔ IsFinite (f ≫ q) := by
+    AlgebraicGeometry.IsFinite (V.ι ≫ q) ↔ AlgebraicGeometry.IsFinite (f ≫ q) := by
   subst hV
   have h : f ≫ q = f.isoOpensRange.hom ≫ f.opensRange.ι ≫ q := by simp
-  have : MorphismProperty.RespectsIso (@IsFinite : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.RespectsIso.mk _ (by intros; infer_instance) (by intros; infer_instance)
   rw [h]
-  exact (MorphismProperty.cancel_left_of_respectsIso (P := @IsFinite) _ _).symm
+  exact (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsFinite) _ _).symm
 
 /-- A ring map whose comap is an open embedding and which becomes bijective after inverting any
 element whose basic open lies in the image induces an open immersion on spectra. -/
@@ -87,29 +89,29 @@ private lemma isOpenImmersion_specMap_of_isOpenEmbedding_comap
       (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum A)) ⊆
         Set.range (PrimeSpectrum.comap f.hom) →
           Function.Bijective (Localization.awayMap f.hom g)) :
-    IsOpenImmersion (Spec.map f) := by
-  apply IsOpenImmersion.of_forall_source_exists (Spec.map f) hOpen.injective
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f) := by
+  apply AlgebraicGeometry.IsOpenImmersion.of_forall_source_exists (AlgebraicGeometry.Spec.map f) hOpen.injective
   intro q
   let p := PrimeSpectrum.comap f.hom q
   have hpRange : p ∈ Set.range (PrimeSpectrum.comap f.hom) := ⟨q, rfl⟩
   have hpOpen : IsOpen (Set.range (PrimeSpectrum.comap f.hom)) := hOpen.isOpen_range
   obtain ⟨_, ⟨g, rfl⟩, hpg, hsub⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.isOpen_iff.mp hpOpen p hpRange
-  let U : (Spec B).Opens := PrimeSpectrum.basicOpen (f.hom g)
-  let V : (Spec A).Opens := PrimeSpectrum.basicOpen g
-  let iU : U.toScheme ⟶ Spec B := U.ι
-  let iV : V.toScheme ⟶ Spec A := V.ι
+  let U : (AlgebraicGeometry.Spec B).Opens := PrimeSpectrum.basicOpen (f.hom g)
+  let V : (AlgebraicGeometry.Spec A).Opens := PrimeSpectrum.basicOpen g
+  let iU : U.toScheme ⟶ AlgebraicGeometry.Spec B := U.ι
+  let iV : V.toScheme ⟶ AlgebraicGeometry.Spec A := V.ι
   have hqU : q ∈ U := by
     change g ∉ Ideal.comap f.hom q.asIdeal
     exact (PrimeSpectrum.mem_basicOpen g p).mp hpg
-  have hrange : Set.range (iU ≫ Spec.map f) ⊆ Set.range iV := by
+  have hrange : Set.range (iU ≫ AlgebraicGeometry.Spec.map f) ⊆ Set.range iV := by
     intro x hx
     obtain ⟨y, rfl⟩ := hx
-    refine ⟨⟨(Spec.map f).base (iU.base y), ?_⟩, rfl⟩
-    change iU.base y ∈ (Spec.map f) ⁻¹ᵁ V
-    rw [SpecMap_preimage_basicOpen]
+    refine ⟨⟨(AlgebraicGeometry.Spec.map f).base (iU.base y), ?_⟩, rfl⟩
+    change iU.base y ∈ (AlgebraicGeometry.Spec.map f) ⁻¹ᵁ V
+    rw [AlgebraicGeometry.SpecMap_preimage_basicOpen]
     exact y.property
-  let j : U.toScheme ⟶ V.toScheme := IsOpenImmersion.lift iV (iU ≫ Spec.map f) hrange
+  let j : U.toScheme ⟶ V.toScheme := AlgebraicGeometry.IsOpenImmersion.lift iV (iU ≫ AlgebraicGeometry.Spec.map f) hrange
   let ρ : CommRingCat.of (Localization.Away g) ⟶
       CommRingCat.of (Localization.Away (f.hom g)) :=
     CommRingCat.ofHom (Localization.awayMap f.hom g)
@@ -119,62 +121,62 @@ private lemma isOpenImmersion_specMap_of_isOpenEmbedding_comap
       CommRingCat.of (Localization.Away (f.hom g)) :=
     RingEquiv.toCommRingCatIso eRing
   let k : U.toScheme ⟶ V.toScheme :=
-    (basicOpenIsoSpecAway (f.hom g)).hom ≫
-      (Scheme.Spec.mapIso eAway.op).hom ≫
-        (basicOpenIsoSpecAway g).inv
-  have hki : k ≫ iV = iU ≫ Spec.map f := by
+    (AlgebraicGeometry.basicOpenIsoSpecAway (f.hom g)).hom ≫
+      (AlgebraicGeometry.Scheme.Spec.mapIso eAway.op).hom ≫
+        (AlgebraicGeometry.basicOpenIsoSpecAway g).inv
+  have hki : k ≫ iV = iU ≫ AlgebraicGeometry.Spec.map f := by
     change
-      (basicOpenIsoSpecAway (f.hom g)).hom ≫
-        (Scheme.Spec.mapIso eAway.op).hom ≫
-          (basicOpenIsoSpecAway g).inv ≫
-            Scheme.Opens.ι (X := Spec A) (PrimeSpectrum.basicOpen g) =
-        Scheme.Opens.ι (X := Spec B) (PrimeSpectrum.basicOpen (f.hom g)) ≫ Spec.map f
-    rw [← basicOpenIsoSpecAway_hom_SpecMap g]
+      (AlgebraicGeometry.basicOpenIsoSpecAway (f.hom g)).hom ≫
+        (AlgebraicGeometry.Scheme.Spec.mapIso eAway.op).hom ≫
+          (AlgebraicGeometry.basicOpenIsoSpecAway g).inv ≫
+            AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec A) (PrimeSpectrum.basicOpen g) =
+        AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec B) (PrimeSpectrum.basicOpen (f.hom g)) ≫ AlgebraicGeometry.Spec.map f
+    rw [← AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap g]
     rw [Iso.inv_hom_id_assoc]
-    rw [← basicOpenIsoSpecAway_hom_SpecMap (f.hom g)]
+    rw [← AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap (f.hom g)]
     change
-      (basicOpenIsoSpecAway (f.hom g)).hom ≫
-          ((Scheme.Spec.mapIso eAway.op).hom ≫
-            Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g)))) =
-      (basicOpenIsoSpecAway (f.hom g)).hom ≫
-          (Spec.map (CommRingCat.ofHom
-            (algebraMap B (Localization.Away (f.hom g)))) ≫ Spec.map f)
+      (AlgebraicGeometry.basicOpenIsoSpecAway (f.hom g)).hom ≫
+          ((AlgebraicGeometry.Scheme.Spec.mapIso eAway.op).hom ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g)))) =
+      (AlgebraicGeometry.basicOpenIsoSpecAway (f.hom g)).hom ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+            (algebraMap B (Localization.Away (f.hom g)))) ≫ AlgebraicGeometry.Spec.map f)
     have htail :
-        (Scheme.Spec.mapIso eAway.op).hom ≫
-            Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g))) =
-          Spec.map (CommRingCat.ofHom
-            (algebraMap B (Localization.Away (f.hom g)))) ≫ Spec.map f := by
-      change Spec.map eAway.op.hom.unop ≫
-          Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g))) =
-        Spec.map (CommRingCat.ofHom
-          (algebraMap B (Localization.Away (f.hom g)))) ≫ Spec.map f
-      rw [← Spec.map_comp, ← Spec.map_comp]
-      apply congrArg Spec.map
+        (AlgebraicGeometry.Scheme.Spec.mapIso eAway.op).hom ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g))) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+            (algebraMap B (Localization.Away (f.hom g)))) ≫ AlgebraicGeometry.Spec.map f := by
+      change AlgebraicGeometry.Spec.map eAway.op.hom.unop ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g))) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap B (Localization.Away (f.hom g)))) ≫ AlgebraicGeometry.Spec.map f
+      rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+      apply congrArg AlgebraicGeometry.Spec.map
       apply CommRingCat.hom_ext
       ext a
       change Localization.awayMap f.hom g (algebraMap A (Localization.Away g) a) =
         algebraMap B (Localization.Away (f.hom g)) (f.hom a)
       rw [Localization.awayMap, IsLocalization.Away.map, IsLocalization.map_eq]
-    exact congrArg (fun t => (basicOpenIsoSpecAway (f.hom g)).hom ≫ t) htail
+    exact congrArg (fun t => (AlgebraicGeometry.basicOpenIsoSpecAway (f.hom g)).hom ≫ t) htail
   have hjk : j = k := by
     apply (cancel_mono iV).1
-    rw [IsOpenImmersion.lift_fac]
+    rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
     exact hki.symm
   have hkIso : IsIso k := by dsimp [k]; infer_instance
   have hjIso : IsIso j := hjk ▸ hkIso
   refine ⟨U.toScheme, iU, inferInstance, ?_, ?_⟩
-  · simpa only [iU, Scheme.Opens.opensRange_ι] using hqU
-  · rw [← IsOpenImmersion.lift_fac iV (iU ≫ Spec.map f) hrange]
+  · simpa only [iU, AlgebraicGeometry.Scheme.Opens.opensRange_ι] using hqU
+  · rw [← AlgebraicGeometry.IsOpenImmersion.lift_fac iV (iU ≫ AlgebraicGeometry.Spec.map f) hrange]
     infer_instance
 
 /-- A quasi-compact locally quasi-finite morphism has fibres of dimension at most zero, the
 empty fibres included. -/
-private lemma fiberDimension_le_zero_of_locallyQuasiFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyQuasiFinite f] [QuasiCompact f] (y : Y) :
-    f.fiberDimension y ≤ (0 : WithBot ℕ∞) := by
-  let : IsArtinianScheme (f.fiber y) := inferInstance
+private lemma fiberDimension_le_zero_of_locallyQuasiFinite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.QuasiCompact f] (y : Y) :
+    (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (0 : WithBot ℕ∞) := by
+  let : AlgebraicGeometry.IsArtinianScheme (f.fiber y) := inferInstance
   let : DiscreteTopology (f.fiber y) :=
-    (IsArtinianScheme.iff_isNoetherian_and_discreteTopology).mp ‹_› |>.2
+    (AlgebraicGeometry.IsArtinianScheme.iff_isNoetherian_and_discreteTopology).mp ‹_› |>.2
   exact topologicalKrullDim_zero_of_discreteTopology _
 
 /-- The fibres of a morphism locally of finite type are locally Noetherian, being of finite type
@@ -184,33 +186,33 @@ private alias fiber_isLocallyNoetherian := isLocallyNoetherian_fiber_of_locallyO
 /-- A morphism locally of finite type whose fibres all have dimension at most zero is locally
 quasi-finite. This is the converse direction of Tag 0397 in the form needed here, where the
 empty fibres are allowed. -/
-private lemma locallyQuasiFinite_of_fiberDimension_le_zero {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (h : ∀ y, f.fiberDimension y ≤ (0 : WithBot ℕ∞)) :
-    LocallyQuasiFinite f := by
-  rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
+private lemma locallyQuasiFinite_of_fiberDimension_le_zero {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (h : ∀ y, (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (0 : WithBot ℕ∞)) :
+    AlgebraicGeometry.LocallyQuasiFinite f := by
+  rw [AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
   intro y
-  let : IsLocallyNoetherian (f.fiber y) := fiber_isLocallyNoetherian f y
-  let : IsLocallyArtinian (f.fiber y) :=
-    IsLocallyArtinian.of_topologicalKrullDim_le_zero (h y)
+  let : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) := fiber_isLocallyNoetherian f y
+  let : AlgebraicGeometry.IsLocallyArtinian (f.fiber y) :=
+    AlgebraicGeometry.IsLocallyArtinian.of_topologicalKrullDim_le_zero (h y)
   exact _root_.isDiscrete_iff_discreteTopology.mpr <|
     (f.fiberHomeo y).discreteTopology_iff.mp inferInstance
 
 /-- The coordinate ring of the base of an affine finite-type model is Noetherian, being of finite
 type over `ℤ`. -/
 private lemma isNoetherianRing_base_of_finiteTypeAffineModel
-    {P : MorphismProperty Scheme.{u}} {X S : Scheme.{u}} {f : X ⟶ S}
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (m : FiniteTypeAffineModel P f) : IsNoetherianRing Γ(m.S₀, ⊤) := by
-  let : IsAffine m.S₀ := m.base_affine
-  let : LocallyOfFiniteType (terminal.from m.S₀) := m.base_locallyOfFiniteType
-  let e : Spec (.of (ULift.{u} ℤ)) ≅ ⊤_ Scheme.{u} :=
-    specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
-  let g : m.S₀ ⟶ Spec (.of (ULift.{u} ℤ)) := terminal.from m.S₀ ≫ e.inv
-  let : LocallyOfFiniteType g := by dsimp [g]; infer_instance
+  let : AlgebraicGeometry.IsAffine m.S₀ := m.base_affine
+  let : AlgebraicGeometry.LocallyOfFiniteType (terminal.from m.S₀) := m.base_locallyOfFiniteType
+  let e : AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) ≅ ⊤_ AlgebraicGeometry.Scheme.{u} :=
+    AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
+  let g : m.S₀ ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) := terminal.from m.S₀ ≫ e.inv
+  let : AlgebraicGeometry.LocallyOfFiniteType g := by dsimp [g]; infer_instance
   let : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ (ULift.ringEquiv (R := ℤ)).symm
-  let : IsLocallyNoetherian m.S₀ := LocallyOfFiniteType.isLocallyNoetherian g
-  exact IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+  let : AlgebraicGeometry.IsLocallyNoetherian m.S₀ := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
 
 /-- Zariski's main theorem for a quasi-finite algebra over a Noetherian ring, in the form of a
 finite and finitely presented subalgebra whose spectrum receives the spectrum of the given algebra
@@ -240,43 +242,43 @@ every open subscheme of a base change along a morphism of affine schemes that is
 new base is the inverse image of this one. -/
 @[stacks 0F3N]
 theorem exists_universal_finite_open_subscheme
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
-    [LocallyQuasiFinite f] (hfp : FinitePresentation f) :
-    ∃ (Yuniv : Scheme.{u}) (g : Yuniv ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyQuasiFinite f] (hfp : FinitePresentation f) :
+    ∃ (Yuniv : AlgebraicGeometry.Scheme.{u}) (g : Yuniv ⟶ Y)
       (Uuniv : (pullback f g).Opens),
       FinitePresentation g ∧
-        IsFinite (Uuniv.ι ≫ pullback.snd f g) ∧
-      ∀ (Y' : Scheme.{u}) [IsAffine Y'] (g' : Y' ⟶ Y)
+        AlgebraicGeometry.IsFinite (Uuniv.ι ≫ pullback.snd f g) ∧
+      ∀ (Y' : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y'] (g' : Y' ⟶ Y)
           (U' : (pullback f g').Opens),
-          IsFinite (U'.ι ≫ pullback.snd f g') →
+          AlgebraicGeometry.IsFinite (U'.ι ≫ pullback.snd f g') →
             ∃ (h : Y' ⟶ Yuniv) (hh : h ≫ g = g'),
               (pullback.lift (pullback.fst f g')
                 (pullback.snd f g' ≫ h)
                 (by rw [Category.assoc, hh]; exact pullback.condition)) ⁻¹ᵁ Uuniv = U' := by
   classical
-  let : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
-  let : QuasiCompact f := hfp.quasiCompact
-  have hdim : ∀ y : Y, f.fiberDimension y ≤ (0 : WithBot ℕ∞) :=
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  let : AlgebraicGeometry.QuasiCompact f := hfp.quasiCompact
+  have hdim : ∀ y : Y, (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (0 : WithBot ℕ∞) :=
     fiberDimension_le_zero_of_locallyQuasiFinite f
   obtain ⟨m, hm⟩ := exists_finiteTypeAffineModel_fiberDimension_le f hfp 0 hdim
-  let : LocallyOfFiniteType m.f₀ := m.locallyOfFiniteType
-  let : QuasiCompact m.f₀ := m.quasiCompact
-  have hlqf : LocallyQuasiFinite m.f₀ :=
+  let : AlgebraicGeometry.LocallyOfFiniteType m.f₀ := m.locallyOfFiniteType
+  let : AlgebraicGeometry.QuasiCompact m.f₀ := m.quasiCompact
+  have hlqf : AlgebraicGeometry.LocallyQuasiFinite m.f₀ :=
     locallyQuasiFinite_of_fiberDimension_le_zero m.f₀ hm
-  let : IsAffine m.S₀ := m.base_affine
-  let : IsAffine m.X₀ := m.source_affine
+  let : AlgebraicGeometry.IsAffine m.S₀ := m.base_affine
+  let : AlgebraicGeometry.IsAffine m.X₀ := m.source_affine
   let A := Γ(m.S₀, ⊤)
   let B := Γ(m.X₀, ⊤)
   let : Algebra A B := m.f₀.appTop.hom.toAlgebra
   let : IsNoetherianRing A := isNoetherianRing_base_of_finiteTypeAffineModel m
   have hftRing : (algebraMap A B).FiniteType := by
     change (m.f₀.appTop).hom.FiniteType
-    exact HasRingHomProperty.appTop (P := @LocallyOfFiniteType) m.f₀ inferInstance
+    exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) m.f₀ inferInstance
   let : Algebra.FiniteType A B := (RingHom.finiteType_algebraMap).mp hftRing
   have hqfRing : RingHom.QuasiFinite (algebraMap A B) := by
     change RingHom.QuasiFinite (m.f₀.appTop).hom
-    exact (HasRingHomProperty.iff_of_isAffine
-      (P := @LocallyQuasiFinite) (f := m.f₀)).mp hlqf
+    exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine
+      (P := @AlgebraicGeometry.LocallyQuasiFinite) (f := m.f₀)).mp hlqf
   let : Algebra.QuasiFinite A B :=
     (RingHom.quasiFinite_algebraMap (R := A) (S := B)).mp hqfRing
   obtain ⟨C, hCfinite, hCfp, hCopen, hCaway⟩ :=
@@ -289,66 +291,66 @@ theorem exists_universal_finite_open_subscheme
   let : Algebra.FiniteType A Auniv := inferInstance
   let : IsNoetherianRing Auniv := Algebra.FiniteType.isNoetherianRing A Auniv
   let ιCB : CommRingCat.of C ⟶ CommRingCat.of B := CommRingCat.ofHom C.val.toRingHom
-  have hιCB : IsOpenImmersion (Spec.map ιCB) :=
+  have hιCB : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map ιCB) :=
     isOpenImmersion_specMap_of_isOpenEmbedding_comap ιCB hCopen hCaway
-  let SA : Scheme.{u} := Spec (CommRingCat.of A)
-  let SC : Scheme.{u} := Spec (CommRingCat.of C)
-  let SB : Scheme.{u} := Spec (CommRingCat.of B)
-  let fCA : SC ⟶ SA := Spec.map (CommRingCat.ofHom (algebraMap A C))
-  let fBA : SB ⟶ SA := Spec.map (CommRingCat.ofHom (algebraMap A B))
-  have hCBcomp : Spec.map ιCB ≫ fCA = fBA := by
-    rw [← Spec.map_comp]
-    change Spec.map (CommRingCat.ofHom (algebraMap A C) ≫ ιCB) =
-      Spec.map (CommRingCat.ofHom (algebraMap A B))
-    apply congrArg Spec.map
+  let SA : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of A)
+  let SC : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of C)
+  let SB : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of B)
+  let fCA : SC ⟶ SA := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))
+  let fBA : SB ⟶ SA := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+  have hCBcomp : AlgebraicGeometry.Spec.map ιCB ≫ fCA = fBA := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C) ≫ ιCB) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+    apply congrArg AlgebraicGeometry.Spec.map
     apply CommRingCat.hom_ext
     ext b
     rfl
-  let fUA : Spec (CommRingCat.of Auniv) ⟶ SA :=
-    Spec.map (CommRingCat.ofHom (algebraMap A Auniv))
+  let fUA : AlgebraicGeometry.Spec (CommRingCat.of Auniv) ⟶ SA :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Auniv))
   let Zbar := pullback fCA fUA
-  let Qbar := pullback (Spec.map ιCB) (pullback.fst fCA fUA)
-  let iCBbar : Qbar ⟶ Zbar := pullback.snd (Spec.map ιCB) (pullback.fst fCA fUA)
-  let : IsOpenImmersion (Spec.map ιCB) := hιCB
-  have hCBbar : IsOpenImmersion iCBbar := by infer_instance
-  let eZbar : Zbar ≅ Spec (CommRingCat.of (C ⊗[A] Auniv)) :=
-    pullbackSpecIso A C Auniv
+  let Qbar := pullback (AlgebraicGeometry.Spec.map ιCB) (pullback.fst fCA fUA)
+  let iCBbar : Qbar ⟶ Zbar := pullback.snd (AlgebraicGeometry.Spec.map ιCB) (pullback.fst fCA fUA)
+  let : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map ιCB) := hιCB
+  have hCBbar : AlgebraicGeometry.IsOpenImmersion iCBbar := by infer_instance
+  let eZbar : Zbar ≅ AlgebraicGeometry.Spec (CommRingCat.of (C ⊗[A] Auniv)) :=
+    AlgebraicGeometry.pullbackSpecIso A C Auniv
   let Vbar : Zbar.Opens := eZbar.hom ⁻¹ᵁ PrimeSpectrum.basicOpen eUniv
   have hVbarClopen : IsClopen (Vbar : Set Zbar) := by
     have hBasic : IsClopen
         (PrimeSpectrum.basicOpen eUniv).carrier :=
       PrimeSpectrum.isClopen_iff.mpr ⟨eUniv, hUnivIdem, rfl⟩
-    exact hBasic.preimage (Scheme.homeoOfIso eZbar).continuous
-  let fZbar : Zbar ⟶ Spec (CommRingCat.of Auniv) := pullback.snd fCA fUA
-  let : IsFinite fCA :=
-    (IsFinite.SpecMap_iff (CommRingCat.ofHom (algebraMap A C))).2
+    exact hBasic.preimage (AlgebraicGeometry.Scheme.homeoOfIso eZbar).continuous
+  let fZbar : Zbar ⟶ AlgebraicGeometry.Spec (CommRingCat.of Auniv) := pullback.snd fCA fUA
+  let : AlgebraicGeometry.IsFinite fCA :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff (CommRingCat.ofHom (algebraMap A C))).2
       (RingHom.finite_algebraMap.mpr hCfinite)
   let badZ : Set Zbar :=
     (Vbar : Set Zbar) ∩ (iCBbar.opensRange : Set Zbar)ᶜ
   have hbadZ : IsClosed badZ :=
     hVbarClopen.1.inter iCBbar.opensRange.is_open'.isClosed_compl
-  let bad : Set (Spec (CommRingCat.of Auniv)) := fZbar.base '' badZ
+  let bad : Set (AlgebraicGeometry.Spec (CommRingCat.of Auniv)) := fZbar.base '' badZ
   have hbad : IsClosed bad := fZbar.isClosedMap badZ hbadZ
-  let W : (Spec (CommRingCat.of Auniv)).Opens := ⟨badᶜ, hbad.isOpen_compl⟩
+  let W : (AlgebraicGeometry.Spec (CommRingCat.of Auniv)).Opens := ⟨badᶜ, hbad.isOpen_compl⟩
   let gW : W.toScheme ⟶ SA := W.ι ≫ fUA
   let : TopologicalSpace.NoetherianSpace W.toScheme :=
     Topology.IsInducing.subtypeVal.noetherianSpace
   have hfpUniv : (algebraMap A Auniv).FinitePresentation :=
     (RingHom.finitePresentation_algebraMap).mpr hAunivFp
-  let : LocallyOfFinitePresentation fUA :=
-    (LocallyOfFinitePresentation.SpecMap_iff (CommRingCat.ofHom (algebraMap A Auniv))).2
+  let : AlgebraicGeometry.LocallyOfFinitePresentation fUA :=
+    (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff (CommRingCat.ofHom (algebraMap A Auniv))).2
       hfpUniv
-  let : LocallyOfFinitePresentation W.ι := inferInstance
-  let : QuasiCompact W.ι := inferInstance
-  let : QuasiSeparated W.ι := inferInstance
-  let : QuasiCompact fUA := inferInstance
-  let : QuasiSeparated fUA := inferInstance
+  let : AlgebraicGeometry.LocallyOfFinitePresentation W.ι := inferInstance
+  let : AlgebraicGeometry.QuasiCompact W.ι := inferInstance
+  let : AlgebraicGeometry.QuasiSeparated W.ι := inferInstance
+  let : AlgebraicGeometry.QuasiCompact fUA := inferInstance
+  let : AlgebraicGeometry.QuasiSeparated fUA := inferInstance
   have hfpW : FinitePresentation gW := ⟨inferInstance, inferInstance, inferInstance⟩
   let ZW := pullback fCA gW
   let baseZW : ZW ⟶ Zbar :=
     pullback.map fCA gW fCA fUA (𝟙 _) W.ι (𝟙 _) (by simp) (by simp [gW])
-  let QW := pullback (Spec.map ιCB) (pullback.fst fCA gW)
-  let jW : QW ⟶ ZW := pullback.snd (Spec.map ιCB) (pullback.fst fCA gW)
+  let QW := pullback (AlgebraicGeometry.Spec.map ιCB) (pullback.fst fCA gW)
+  let jW : QW ⟶ ZW := pullback.snd (AlgebraicGeometry.Spec.map ιCB) (pullback.fst fCA gW)
   let pZW : ZW ⟶ W.toScheme := pullback.snd fCA gW
   have hBaseZWFst : baseZW ≫ pullback.fst fCA fUA = pullback.fst fCA gW := by
     dsimp [baseZW, pullback.map]
@@ -365,13 +367,13 @@ theorem exists_universal_finite_open_subscheme
     change baseZW z ∈ Vbar at hz
     have hzModel : z ∈ jW.opensRange := by
       by_contra hznotModel
-      rw [Scheme.Hom.opensRange_pullbackSnd] at hznotModel
-      change (pullback.fst fCA gW) z ∉ (Spec.map ιCB).opensRange at hznotModel
+      rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd] at hznotModel
+      change (pullback.fst fCA gW) z ∉ (AlgebraicGeometry.Spec.map ιCB).opensRange at hznotModel
       have hzoutBar : baseZW z ∉ iCBbar.opensRange := by
-        rw [Scheme.Hom.opensRange_pullbackSnd]
+        rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd]
         intro hzInBar
         change (pullback.fst fCA fUA) (baseZW z) ∈
-          (Spec.map ιCB).opensRange at hzInBar
+          (AlgebraicGeometry.Spec.map ιCB).opensRange at hzInBar
         have hproj : (pullback.fst fCA fUA) (baseZW z) =
             (pullback.fst fCA gW) z :=
           congrArg (fun h => h z) hBaseZWFst
@@ -381,7 +383,7 @@ theorem exists_universal_finite_open_subscheme
       have hbadMem : fZbar (baseZW z) ∈ bad := ⟨baseZW z, hzbad, rfl⟩
       let w := (pullback.snd fCA gW) z
       have hw : W.ι w ∈ W := by
-        simpa only [Scheme.Opens.opensRange_ι] using
+        simpa only [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using
           (show W.ι w ∈ W.ι.opensRange from ⟨w, rfl⟩)
       have hproj : fZbar (baseZW z) = W.ι w := by
         simpa [w, pZW] using congrArg (fun h => h z) hBaseZWSnd
@@ -391,37 +393,37 @@ theorem exists_universal_finite_open_subscheme
   have hVbarWClopen : IsClopen (VbarW : Set ZW) :=
     hVbarClopen.preimage baseZW.continuous
   have hVbarWClosedRange : IsClosed (Set.range VbarW.ι) := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hVbarWClopen.1
-  let : IsClosedImmersion VbarW.ι :=
-    IsClosedImmersion.of_isPreimmersion VbarW.ι hVbarWClosedRange
+  let : AlgebraicGeometry.IsClosedImmersion VbarW.ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion VbarW.ι hVbarWClosedRange
   have hRangeOpen : (Uuniv.ι ≫ jW).opensRange = VbarW := by
-    rw [Scheme.Hom.opensRange_comp, Scheme.Opens.opensRange_ι,
-      Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hVbarW_le]
-  have hUfiniteOverW : IsFinite (Uuniv.ι ≫ jW ≫ pZW) := by
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
+      AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hVbarW_le]
+  have hUfiniteOverW : AlgebraicGeometry.IsFinite (Uuniv.ι ≫ jW ≫ pZW) := by
     rw [← Category.assoc]
     exact (isFinite_opens_ι_comp_iff _ VbarW hRangeOpen pZW).1 inferInstance
-  let eS0 : m.S₀ ≅ SA := Scheme.isoSpec m.S₀
+  let eS0 : m.S₀ ≅ SA := AlgebraicGeometry.Scheme.isoSpec m.S₀
   let wS0 : W.toScheme ⟶ m.S₀ := gW ≫ eS0.inv
   let Yuniv := pullback wS0 m.toBase
   let g : Yuniv ⟶ Y := pullback.snd wS0 m.toBase
   have hwS0fp : FinitePresentation wS0 := by
-    let : LocallyOfFinitePresentation gW := hfpW.1
-    let : QuasiCompact gW := hfpW.2.1
-    let : QuasiSeparated gW := hfpW.2.2
-    let : LocallyOfFinitePresentation eS0.inv := inferInstance
-    let : QuasiCompact eS0.inv := inferInstance
-    let : QuasiSeparated eS0.inv := inferInstance
+    let : AlgebraicGeometry.LocallyOfFinitePresentation gW := hfpW.1
+    let : AlgebraicGeometry.QuasiCompact gW := hfpW.2.1
+    let : AlgebraicGeometry.QuasiSeparated gW := hfpW.2.2
+    let : AlgebraicGeometry.LocallyOfFinitePresentation eS0.inv := inferInstance
+    let : AlgebraicGeometry.QuasiCompact eS0.inv := inferInstance
+    let : AlgebraicGeometry.QuasiSeparated eS0.inv := inferInstance
     dsimp [wS0]
     exact ⟨inferInstance, inferInstance, inferInstance⟩
   have hgfp : FinitePresentation g := by
-    let : LocallyOfFinitePresentation wS0 := hwS0fp.1
-    let : QuasiCompact wS0 := hwS0fp.2.1
-    let : QuasiSeparated wS0 := hwS0fp.2.2
+    let : AlgebraicGeometry.LocallyOfFinitePresentation wS0 := hwS0fp.1
+    let : AlgebraicGeometry.QuasiCompact wS0 := hwS0fp.2.1
+    let : AlgebraicGeometry.QuasiSeparated wS0 := hwS0fp.2.2
     refine ⟨?_, ?_, ?_⟩
     · let : MorphismProperty.IsStableUnderBaseChangeAlong
-          (P := @LocallyOfFinitePresentation) m.toBase :=
-        ⟨fun pb h => locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback pb h⟩
+          (P := @AlgebraicGeometry.LocallyOfFinitePresentation) m.toBase :=
+        ⟨fun pb h => AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback pb h⟩
       exact MorphismProperty.pullback_snd wS0 m.toBase inferInstance
     · infer_instance
     · infer_instance
@@ -429,9 +431,9 @@ theorem exists_universal_finite_open_subscheme
   let yToS0 : Yuniv ⟶ m.S₀ := g ≫ m.toBase
   have hactualModel : IsPullback xToX0 (pullback.snd f g) m.f₀ yToS0 :=
     (IsPullback.of_hasPullback f g).paste_horiz m.isPullback
-  let eX0 : m.X₀ ≅ SB := Scheme.isoSpec m.X₀
+  let eX0 : m.X₀ ≅ SB := AlgebraicGeometry.Scheme.isoSpec m.X₀
   have hmodelComm : eX0.hom ≫ fBA = m.f₀ ≫ eS0.hom := by
-    rw [← Scheme.isoSpec_hom_naturality m.f₀]
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality m.f₀]
     rfl
   let yW : Yuniv ⟶ W.toScheme := pullback.fst wS0 m.toBase
   let gY : Yuniv ⟶ SA := yW ≫ gW
@@ -442,7 +444,7 @@ theorem exists_universal_finite_open_subscheme
         change pullback.snd wS0 m.toBase ≫ m.toBase ≫ eS0.hom = _
         rw [← pullback.condition_assoc]
       _ = gY := by simp [gY, wS0, yW, Category.assoc]
-  let fCBA : SB ⟶ SA := Spec.map ιCB ≫ fCA
+  let fCBA : SB ⟶ SA := AlgebraicGeometry.Spec.map ιCB ≫ fCA
   have hmodelComm' : m.f₀ ≫ eS0.hom = eX0.hom ≫ fCBA := by
     rw [← hmodelComm, ← hCBcomp]
   have hactualC : IsPullback (xToX0 ≫ eX0.hom) (pullback.snd f g)
@@ -455,7 +457,7 @@ theorem exists_universal_finite_open_subscheme
   let ZBW := pullback fCBA gW
   let pBW : ZBW ⟶ W.toScheme := pullback.snd fCBA gW
   let eQW : QW ≅ ZBW :=
-    pullbackRightPullbackFstIso fCA gW (Spec.map ιCB)
+    pullbackRightPullbackFstIso fCA gW (AlgebraicGeometry.Spec.map ιCB)
   let eAssoc : pullback pBW yW ≅ pullback fCBA gY :=
     pullbackLeftPullbackSndIso fCBA gW yW
   let eActual : pullback f g ≅ pullback pBW yW :=
@@ -472,25 +474,25 @@ theorem exists_universal_finite_open_subscheme
   have hOpenToY : iPBopen ≫ pullback.snd qWtoW yW =
       eAssocU.hom ≫ pullback.snd uToW yW := by
     simp [eAssocU, uToW, PBopen, iPBopen]
-  have hfinitePull : IsFinite (pullback.snd uToW yW) := by
-    let : IsFinite uToW := by
-      change IsFinite (Uuniv.ι ≫ jW ≫ pZW)
+  have hfinitePull : AlgebraicGeometry.IsFinite (pullback.snd uToW yW) := by
+    let : AlgebraicGeometry.IsFinite uToW := by
+      change AlgebraicGeometry.IsFinite (Uuniv.ι ≫ jW ≫ pZW)
       exact hUfiniteOverW
     let : MorphismProperty.IsStableUnderBaseChangeAlong
-        (P := @IsFinite) yW :=
+        (P := @AlgebraicGeometry.IsFinite) yW :=
       ⟨fun pb h =>
-        (inferInstance : MorphismProperty.IsStableUnderBaseChange @IsFinite)
+        (inferInstance : MorphismProperty.IsStableUnderBaseChange @AlgebraicGeometry.IsFinite)
           |>.of_isPullback pb h⟩
     exact MorphismProperty.pullback_snd uToW yW inferInstance
-  have hfiniteUQbase : IsFinite (UQbase.ι ≫ pullback.snd qWtoW yW) := by
+  have hfiniteUQbase : AlgebraicGeometry.IsFinite (UQbase.ι ≫ pullback.snd qWtoW yW) := by
     refine (isFinite_opens_ι_comp_iff iPBopen UQbase rfl _).2 ?_
     rw [hOpenToY]
     infer_instance
   have hQWoverW : qWtoW = eQW.hom ≫ pBW := by
     change jW ≫ pZW =
-      (pullbackRightPullbackFstIso fCA gW (Spec.map ιCB)).hom ≫
+      (pullbackRightPullbackFstIso fCA gW (AlgebraicGeometry.Spec.map ιCB)).hom ≫
         pullback.snd fCBA gW
-    exact (pullbackRightPullbackFstIso_hom_snd fCA gW (Spec.map ιCB)).symm
+    exact (pullbackRightPullbackFstIso_hom_snd fCA gW (AlgebraicGeometry.Spec.map ιCB)).symm
   let eQBaseHom : PBQW ⟶ pullback pBW yW :=
     pullback.map qWtoW yW pBW yW eQW.hom (𝟙 Yuniv) (𝟙 W.toScheme)
       hQWoverW (by simp)
@@ -526,10 +528,10 @@ theorem exists_universal_finite_open_subscheme
         rw [Category.assoc, pullbackLeftPullbackSndIso_inv_snd_snd]
       _ = pullback.snd f g := IsPullback.isoPullback_hom_snd hactualC
   have hRangeOpenActual : (Uactual.ι ≫ eActualToQ.hom).opensRange = UQbase := by
-    rw [Scheme.Hom.opensRange_comp, Scheme.Opens.opensRange_ι,
-      Scheme.Hom.image_preimage_eq_opensRange_inf]
-    rw [Scheme.Hom.opensRange_of_isIso, top_inf_eq]
-  have hUactualFinite : IsFinite (Uactual.ι ≫ pullback.snd f g) := by
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
+      AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_of_isIso, top_inf_eq]
+  have hUactualFinite : AlgebraicGeometry.IsFinite (Uactual.ι ≫ pullback.snd f g) := by
     rw [← hActualOver, ← Category.assoc]
     exact (isFinite_opens_ι_comp_iff _ UQbase hRangeOpenActual _).1 hfiniteUQbase
   refine ⟨Yuniv, g, Uactual, hgfp, hUactualFinite, ?_⟩
@@ -540,11 +542,11 @@ theorem exists_universal_finite_open_subscheme
     (IsPullback.of_hasPullback f g').paste_horiz m.isPullback
   let A' := Γ(Y', ⊤)
   let : Algebra (↑A) A' := (gS0'.appTop).hom.toAlgebra
-  let gA' : Spec (CommRingCat.of A') ⟶ SA :=
-    Spec.map (CommRingCat.ofHom (algebraMap (↑A) A'))
-  let eY' : Y' ≅ Spec (CommRingCat.of A') := Scheme.isoSpec Y'
+  let gA' : AlgebraicGeometry.Spec (CommRingCat.of A') ⟶ SA :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (↑A) A'))
+  let eY' : Y' ≅ AlgebraicGeometry.Spec (CommRingCat.of A') := AlgebraicGeometry.Scheme.isoSpec Y'
   have hBaseComm : eY'.hom ≫ gA' = gS0' ≫ eS0.hom := by
-    rw [← Scheme.isoSpec_hom_naturality gS0']
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality gS0']
     rfl
   have hModelPSpec : IsPullback (xToX0' ≫ eX0.hom)
       (pullback.snd f g' ≫ eY'.hom) fCBA gA' := by
@@ -556,54 +558,54 @@ theorem exists_universal_finite_open_subscheme
   let ePmodel' : pullback f g' ≅ pullback fCBA gA' := hModelPSpec.isoPullback
   let ZB' := pullback fCBA gA'
   let ZC' := pullback fCA gA'
-  let Q' := pullback (Spec.map ιCB) (pullback.fst fCA gA')
-  let j' : Q' ⟶ ZC' := pullback.snd (Spec.map ιCB) (pullback.fst fCA gA')
-  have hj' : IsOpenImmersion j' := by infer_instance
+  let Q' := pullback (AlgebraicGeometry.Spec.map ιCB) (pullback.fst fCA gA')
+  let j' : Q' ⟶ ZC' := pullback.snd (AlgebraicGeometry.Spec.map ιCB) (pullback.fst fCA gA')
+  have hj' : AlgebraicGeometry.IsOpenImmersion j' := by infer_instance
   let eQB : Q' ≅ pullback fCBA gA' :=
-    pullbackRightPullbackFstIso fCA gA' (Spec.map ιCB)
+    pullbackRightPullbackFstIso fCA gA' (AlgebraicGeometry.Spec.map ιCB)
   let kBtoC : pullback fCBA gA' ⟶ ZC' := eQB.inv ≫ j'
-  have hkBtoC : IsOpenImmersion kBtoC := by infer_instance
+  have hkBtoC : AlgebraicGeometry.IsOpenImmersion kBtoC := by infer_instance
   let Umodel' : (pullback fCBA gA').Opens := ePmodel'.hom ''ᵁ U'
   let UC' : ZC'.Opens := kBtoC ''ᵁ Umodel'
-  let qB' : pullback fCBA gA' ⟶ Spec (CommRingCat.of A') :=
+  let qB' : pullback fCBA gA' ⟶ AlgebraicGeometry.Spec (CommRingCat.of A') :=
     pullback.snd fCBA gA'
-  let qC' : ZC' ⟶ Spec (CommRingCat.of A') := pullback.snd fCA gA'
+  let qC' : ZC' ⟶ AlgebraicGeometry.Spec (CommRingCat.of A') := pullback.snd fCA gA'
   have hBtoCbase : kBtoC ≫ qC' = qB' := by
     calc
       kBtoC ≫ qC' = eQB.inv ≫ (j' ≫ qC') := rfl
       _ = eQB.inv ≫ (eQB.hom ≫ qB') := by
-        rw [← pullbackRightPullbackFstIso_hom_snd fCA gA' (Spec.map ιCB)]
+        rw [← pullbackRightPullbackFstIso_hom_snd fCA gA' (AlgebraicGeometry.Spec.map ιCB)]
       _ = pullback.snd fCBA gA' := by simp [qB']
   have hRangeOpenModel' : (U'.ι ≫ ePmodel'.hom).opensRange = Umodel' := by
-    rw [Scheme.Hom.opensRange_comp, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   have hQMap' : ePmodel'.hom ≫ qB' =
       pullback.snd f g' ≫ eY'.hom :=
     IsPullback.isoPullback_hom_snd hModelPSpec
-  have hUmodelFinite : IsFinite (Umodel'.ι ≫ qB') := by
+  have hUmodelFinite : AlgebraicGeometry.IsFinite (Umodel'.ι ≫ qB') := by
     refine (isFinite_opens_ι_comp_iff (U'.ι ≫ ePmodel'.hom) Umodel' hRangeOpenModel' qB').2 ?_
     rw [Category.assoc, hQMap', ← Category.assoc]
-    let : IsFinite (U'.ι ≫ pullback.snd f g') := hU'finite
+    let : AlgebraicGeometry.IsFinite (U'.ι ≫ pullback.snd f g') := hU'finite
     infer_instance
-  have hUCfinite : IsFinite (UC'.ι ≫ qC') := by
+  have hUCfinite : AlgebraicGeometry.IsFinite (UC'.ι ≫ qC') := by
     refine (isFinite_opens_ι_comp_iff (Umodel'.ι ≫ kBtoC) UC' ?_ qC').2 ?_
-    · rw [Scheme.Hom.opensRange_comp, Scheme.Opens.opensRange_ι]
+    · rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     · rw [Category.assoc, hBtoCbase]
       exact hUmodelFinite
-  let : IsSeparated qC' := inferInstance
+  let : AlgebraicGeometry.IsSeparated qC' := inferInstance
   have hUCclopen : IsClopen (UC' : Set ZC') :=
     isClopen_of_isFinite_opens qC' UC' hUCfinite
-  let eZ' : ZC' ≅ Spec (CommRingCat.of (C ⊗[A] A')) :=
-    pullbackSpecIso A C A'
-  let V' : (Spec (CommRingCat.of (C ⊗[A] A'))).Opens := eZ'.inv ⁻¹ᵁ UC'
-  have hV'clopen : IsClopen (V' : Set (Spec (CommRingCat.of (C ⊗[A] A')))) :=
-    hUCclopen.preimage (Scheme.homeoOfIso eZ').symm.continuous
+  let eZ' : ZC' ≅ AlgebraicGeometry.Spec (CommRingCat.of (C ⊗[A] A')) :=
+    AlgebraicGeometry.pullbackSpecIso A C A'
+  let V' : (AlgebraicGeometry.Spec (CommRingCat.of (C ⊗[A] A'))).Opens := eZ'.inv ⁻¹ᵁ UC'
+  have hV'clopen : IsClopen (V' : Set (AlgebraicGeometry.Spec (CommRingCat.of (C ⊗[A] A')))) :=
+    hUCclopen.preimage (AlgebraicGeometry.Scheme.homeoOfIso eZ').symm.continuous
   obtain ⟨e', he', hEq'⟩ := PrimeSpectrum.isClopen_iff.mp hV'clopen
   obtain ⟨φAlg, hRepresentIdem⟩ := hRepresent (↑A') e' he'
-  let φ : Spec (CommRingCat.of (↑A')) ⟶ Spec (CommRingCat.of Auniv) :=
-    Spec.map (CommRingCat.ofHom φAlg.toRingHom)
+  let φ : AlgebraicGeometry.Spec (CommRingCat.of (↑A')) ⟶ AlgebraicGeometry.Spec (CommRingCat.of Auniv) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φAlg.toRingHom)
   have hφbase : φ ≫ fUA = gA' := by
-    rw [← Spec.map_comp]
-    apply congrArg Spec.map
+    rw [← AlgebraicGeometry.Spec.map_comp]
+    apply congrArg AlgebraicGeometry.Spec.map
     ext a
     exact φAlg.commutes a
   let tAlg : C ⊗[A] Auniv →ₐ[A] C ⊗[A] (↑A') :=
@@ -618,21 +620,21 @@ theorem exists_universal_finite_open_subscheme
     apply CommRingCat.hom_ext
     ext a
     simp [incU, incA', tRing, tAlg, Algebra.TensorProduct.includeRight_apply]
-  let qScheme : ZC' ⟶ Zbar := eZ'.hom ≫ Spec.map tRing ≫ eZbar.inv
+  let qScheme : ZC' ⟶ Zbar := eZ'.hom ≫ AlgebraicGeometry.Spec.map tRing ≫ eZbar.inv
   have hqSchemeBase : qScheme ≫ fZbar = qC' ≫ φ := by
     dsimp [qScheme, fZbar, qC', eZ', eZbar]
-    rw [Category.assoc, Category.assoc, pullbackSpecIso_inv_snd, ← Spec.map_comp]
-    change eZ'.hom ≫ Spec.map (incU ≫ tRing) = qC' ≫ φ
-    rw [hInc, Spec.map_comp]
-    change eZ'.hom ≫ (Spec.map incA' ≫ φ) = qC' ≫ φ
+    rw [Category.assoc, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd, ← AlgebraicGeometry.Spec.map_comp]
+    change eZ'.hom ≫ AlgebraicGeometry.Spec.map (incU ≫ tRing) = qC' ≫ φ
+    rw [hInc, AlgebraicGeometry.Spec.map_comp]
+    change eZ'.hom ≫ (AlgebraicGeometry.Spec.map incA' ≫ φ) = qC' ≫ φ
     rw [← Category.assoc]
-    change ((pullbackSpecIso A C A').hom ≫
-      Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom)) ≫ φ = _
-    exact congrArg (fun morphism => morphism ≫ φ) (pullbackSpecIso_hom_snd A C A')
+    change ((AlgebraicGeometry.pullbackSpecIso A C A').hom ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom)) ≫ φ = _
+    exact congrArg (fun morphism => morphism ≫ φ) (AlgebraicGeometry.pullbackSpecIso_hom_snd A C A')
   have hOpenQ : qScheme ⁻¹ᵁ Vbar = UC' := by
-    have hBasic : (Spec.map tRing) ⁻¹ᵁ
+    have hBasic : (AlgebraicGeometry.Spec.map tRing) ⁻¹ᵁ
         (PrimeSpectrum.basicOpen eUniv) = PrimeSpectrum.basicOpen (tAlg eUniv) := by
-      rw [SpecMap_preimage_basicOpen]
+      rw [AlgebraicGeometry.SpecMap_preimage_basicOpen]
       rfl
     have hRepOpen : PrimeSpectrum.basicOpen (tAlg eUniv) =
         PrimeSpectrum.basicOpen e' := by rw [hRepresentIdem]
@@ -641,14 +643,14 @@ theorem exists_universal_finite_open_subscheme
     have hUCopen : UC' = eZ'.hom ⁻¹ᵁ PrimeSpectrum.basicOpen e' := by
       have hhV := congrArg (fun U => eZ'.hom ⁻¹ᵁ U) hV'open
       rw [show V' = eZ'.inv ⁻¹ᵁ UC' from rfl,
-        ← Scheme.Hom.comp_preimage, Iso.hom_inv_id,
-        Scheme.Hom.id_preimage] at hhV
+        ← AlgebraicGeometry.Scheme.Hom.comp_preimage, Iso.hom_inv_id,
+        AlgebraicGeometry.Scheme.Hom.id_preimage] at hhV
       exact hhV
     rw [hUCopen]
     ext z
-    change eZbar.hom (eZbar.inv ((Spec.map tRing) (eZ'.hom z))) ∈
+    change eZbar.hom (eZbar.inv ((AlgebraicGeometry.Spec.map tRing) (eZ'.hom z))) ∈
       PrimeSpectrum.basicOpen eUniv ↔ eZ'.hom z ∈ PrimeSpectrum.basicOpen e'
-    rw [Scheme.inv_hom_apply]
+    rw [AlgebraicGeometry.Scheme.inv_hom_apply]
     exact SetLike.ext_iff.mp (hBasic.trans hRepOpen) (eZ'.hom z)
   let incCU : CommRingCat.of C ⟶ CommRingCat.of (C ⊗[A] Auniv) :=
     CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom
@@ -660,8 +662,8 @@ theorem exists_universal_finite_open_subscheme
     simp [incCU, incC', tRing, tAlg, Algebra.TensorProduct.includeLeftRingHom]
   have hqSchemeFst : qScheme ≫ pullback.fst fCA fUA = pullback.fst fCA gA' := by
     dsimp [qScheme, eZ', eZbar]
-    rw [Category.assoc, Category.assoc, pullbackSpecIso_inv_fst,
-      ← Spec.map_comp, hIncC, pullbackSpecIso_hom_fst]
+    rw [Category.assoc, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst,
+      ← AlgebraicGeometry.Spec.map_comp, hIncC, AlgebraicGeometry.pullbackSpecIso_hom_fst]
   have hqPullback : IsPullback qScheme qC' fZbar φ := by
     have hWhole : IsPullback (qScheme ≫ pullback.fst fCA fUA) qC'
         fCA (φ ≫ fUA) := by
@@ -669,14 +671,14 @@ theorem exists_universal_finite_open_subscheme
       exact IsPullback.of_hasPullback fCA gA'
     exact hWhole.of_right hqSchemeBase (IsPullback.of_hasPullback fCA fUA)
   have hkRange : kBtoC.opensRange =
-      (pullback.fst fCA gA') ⁻¹ᵁ (Spec.map ιCB).opensRange := by
+      (pullback.fst fCA gA') ⁻¹ᵁ (AlgebraicGeometry.Spec.map ιCB).opensRange := by
     dsimp [kBtoC, j']
-    rw [Scheme.Hom.opensRange_comp, Scheme.Hom.opensRange_of_isIso]
-    rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.opensRange_pullbackSnd]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp, AlgebraicGeometry.Scheme.Hom.opensRange_of_isIso]
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd]
   have hRangeQ : qScheme ⁻¹ᵁ iCBbar.opensRange = kBtoC.opensRange := by
     rw [hkRange]
     dsimp [iCBbar]
-    rw [Scheme.Hom.opensRange_pullbackSnd, ← Scheme.Hom.comp_preimage, hqSchemeFst]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hqSchemeFst]
   have hbadPreimage : qScheme.base ⁻¹' badZ = ∅ := by
     apply Set.eq_empty_iff_forall_notMem.mpr
     intro z hz
@@ -684,25 +686,25 @@ theorem exists_universal_finite_open_subscheme
       rw [← hOpenQ]
       exact hz.1
     have hzRange : z ∈ kBtoC.opensRange :=
-      Scheme.Hom.image_le_opensRange kBtoC Umodel' hzU
+      AlgebraicGeometry.Scheme.Hom.image_le_opensRange kBtoC Umodel' hzU
     have hzRangeQ : qScheme z ∈ iCBbar.opensRange := by
       change z ∈ qScheme ⁻¹ᵁ iCBbar.opensRange
       rw [hRangeQ]
       exact hzRange
     exact hz.2 hzRangeQ
   have hφRange : Set.range φ ⊆ Set.range W.ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨y, rfl⟩
     change φ y ∉ bad
-    have himage := Scheme.image_preimage_eq_of_isPullback hqPullback badZ
+    have himage := AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback hqPullback badZ
     rw [hbadPreimage, Set.image_empty] at himage
     have hy : y ∉ φ.base ⁻¹' bad := by
       rw [← himage]
       exact Set.notMem_empty y
     exact hy
-  let φW : Spec (CommRingCat.of (↑A')) ⟶ W.toScheme :=
-    IsOpenImmersion.lift W.ι φ hφRange
-  have hφW : φW ≫ W.ι = φ := IsOpenImmersion.lift_fac W.ι φ hφRange
+  let φW : AlgebraicGeometry.Spec (CommRingCat.of (↑A')) ⟶ W.toScheme :=
+    AlgebraicGeometry.IsOpenImmersion.lift W.ι φ hφRange
+  have hφW : φW ≫ W.ι = φ := AlgebraicGeometry.IsOpenImmersion.lift_fac W.ι φ hφRange
   let hW : Y' ⟶ W.toScheme := eY'.hom ≫ φW
   have hhW : hW ≫ wS0 = g' ≫ m.toBase := by
     apply (cancel_mono eS0.hom).mp
@@ -718,7 +720,7 @@ theorem exists_universal_finite_open_subscheme
       (by rw [Category.assoc, hh]; exact pullback.condition)
   have hUQbase : UQbase = (pullback.fst qWtoW yW) ⁻¹ᵁ Uuniv := by
     dsimp [UQbase, iPBopen]
-    rw [Scheme.Hom.opensRange_pullbackSnd, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   let universalEnvelopeMap : pullback f g ⟶ Zbar :=
     eActualToQ.hom ≫ pullback.fst qWtoW yW ≫ jW ≫ baseZW
   have hUactualOpen : Uactual = universalEnvelopeMap ⁻¹ᵁ Vbar := by
@@ -734,17 +736,17 @@ theorem exists_universal_finite_open_subscheme
     change eQBase.inv ≫ eQBase.hom ≫ pullback.fst pBW yW = _
     simp
   have hQWfst : jW ≫ pullback.fst fCA gW =
-      eQW.hom ≫ pullback.fst fCBA gW ≫ Spec.map ιCB := by
+      eQW.hom ≫ pullback.fst fCBA gW ≫ AlgebraicGeometry.Spec.map ιCB := by
     dsimp [jW, eQW]
     rw [pullbackRightPullbackFstIso_hom_fst_assoc]
-    exact (pullback.condition (f := Spec.map ιCB) (g := pullback.fst fCA gW)).symm
+    exact (pullback.condition (f := AlgebraicGeometry.Spec.map ιCB) (g := pullback.fst fCA gW)).symm
   have hUniversalFst : universalEnvelopeMap ≫ pullback.fst fCA fUA =
-      xToX0 ≫ eX0.hom ≫ Spec.map ιCB := by
+      xToX0 ≫ eX0.hom ≫ AlgebraicGeometry.Spec.map ιCB := by
     dsimp [universalEnvelopeMap]
     simp only [Category.assoc]
     rw [hBaseZWFst, hQWfst]
     change eActual.hom ≫ eQBase.inv ≫ pullback.fst qWtoW yW ≫
-      eQW.hom ≫ pullback.fst fCBA gW ≫ Spec.map ιCB = _
+      eQW.hom ≫ pullback.fst fCBA gW ≫ AlgebraicGeometry.Spec.map ιCB = _
     rw [reassoc_of% hQBaseInvFst]
     dsimp [eActual, eAssoc]
     simp only [Category.assoc]
@@ -760,9 +762,9 @@ theorem exists_universal_finite_open_subscheme
     rw [pullback.condition_assoc, ← Category.assoc eActualToQ.hom,
       hActualOver]
   have hModelEnvelopeFst : kBtoC ≫ pullback.fst fCA gA' =
-      pullback.fst fCBA gA' ≫ Spec.map ιCB := by
+      pullback.fst fCBA gA' ≫ AlgebraicGeometry.Spec.map ιCB := by
     dsimp [kBtoC, j', eQB]
-    exact pullbackRightPullbackFstIso_inv_snd_fst fCA gA' (Spec.map ιCB)
+    exact pullbackRightPullbackFstIso_inv_snd_fst fCA gA' (AlgebraicGeometry.Spec.map ιCB)
   have hLiftEnvelope : liftActual ≫ universalEnvelopeMap =
       ePmodel'.hom ≫ kBtoC ≫ qScheme := by
     apply pullback.hom_ext
@@ -788,13 +790,14 @@ theorem exists_universal_finite_open_subscheme
       simp only [Category.assoc]
       rw [hφW]
   change liftActual ⁻¹ᵁ Uactual = U'
-  rw [hUactualOpen, ← Scheme.Hom.comp_preimage, hLiftEnvelope]
-  rw [Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage, hOpenQ]
+  rw [hUactualOpen, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hLiftEnvelope]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.comp_preimage, hOpenQ]
   change ePmodel'.hom ⁻¹ᵁ kBtoC ⁻¹ᵁ (kBtoC ''ᵁ Umodel') = U'
-  rw [Scheme.Hom.preimage_image_eq]
+  rw [AlgebraicGeometry.Scheme.Hom.preimage_image_eq]
   change ePmodel'.hom ⁻¹ᵁ (ePmodel'.hom ''ᵁ U') = U'
-  exact Scheme.Hom.preimage_image_eq _ _
+  exact AlgebraicGeometry.Scheme.Hom.preimage_image_eq _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

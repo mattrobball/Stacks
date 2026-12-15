@@ -44,11 +44,13 @@ stated for the underlying morphisms of presheaves of modules because that is the
 
 @[expose] public section
 
-open CategoryTheory PresheafOfModules TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory PresheafOfModules TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}} {O₁ O₂ : TopCat.Sheaf CommRingCat.{max u v} X} {φ : O₁ ⟶ O₂}
 
@@ -122,3 +124,4 @@ theorem eq_uniqueIso (h : IsUniversal.{u, v, w} d) (h' : IsUniversal.{u, v, w} d
 end IsUniversal
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

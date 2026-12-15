@@ -44,7 +44,7 @@ open _root_.Stacks.ProjectiveExtension.C1573
 /-- Precomposing with the inclusion of a scheme-theoretically dense open does not change the
 kernel of a morphism of schemes. -/
 theorem C1573.ker_ι_comp {Y Z : Scheme.{u}} (W : Y.Opens)
-    (hW : Scheme.Opens.IsSchemeTheoreticallyDense W) (q : Y ⟶ Z) : (W.ι ≫ q).ker = q.ker := by
+    (hW : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense W) (q : Y ⟶ Z) : (W.ι ≫ q).ker = q.ker := by
   have : IsSchemeTheoreticallyDominant W.ι := by
     let i : (⊤ : Y.Opens).toScheme ⟶ Y := (⊤ : Y.Opens).ι
     have : IsIso i := by change IsIso (Scheme.topIso Y).hom; infer_instance
@@ -60,7 +60,7 @@ theorem C1573.ker_ι_comp {Y Z : Scheme.{u}} (W : Y.Opens)
 /-- A morphism whose restriction to a scheme-theoretically dense open factors through a closed
 immersion factors through it. -/
 theorem C1573.exists_lift_of_isClosedImmersion {Y Z P : Scheme.{u}} (c : P ⟶ Z)
-    [IsClosedImmersion c] (q : Y ⟶ Z) (W : Y.Opens) (hW : Scheme.Opens.IsSchemeTheoreticallyDense W)
+    [IsClosedImmersion c] (q : Y ⟶ Z) (W : Y.Opens) (hW : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense W)
     (a : W.toScheme ⟶ P) (ha : W.ι ≫ q = a ≫ c) : ∃ h : Y ⟶ P, h ≫ c = q := by
   have hker : c.ker ≤ q.ker := by
     rw [← ker_ι_comp W hW q, ha]
@@ -77,7 +77,7 @@ centre is the rational map. -/
 theorem C1573.preimage_ι_comp_eq (π : Q ⟶ V)
     (hgU : Ideal.span (Set.range fun j => U.topIso.inv (g j)) = ⊤)
     (hg' : Ideal.span (Set.range fun j => (π ⁻¹ᵁ U).topIso.inv (π.app U (g j))) = ⊤)
-    (f : Q ⟶ projectiveSpaceAtUniverse.{u} m)
+    (f : Q ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m)
     (hf : (π ⁻¹ᵁ U).ι ≫ f = toProjectiveSpaceAtUniverse _ hg') :
     (π ⁻¹ᵁ U).ι ≫ f = (π ∣_ U) ≫ toProjectiveSpaceAtUniverse (fun j => U.topIso.inv (g j)) hgU := by
   rw [hf, Stacks.ProjGlobalSectionsAppTop.hasPullbackNaturality (π ∣_ U) _ hgU
@@ -87,12 +87,12 @@ theorem C1573.preimage_ι_comp_eq (π : Q ⟶ V)
 
 /-- An endomorphism of the blowup over the base is the identity, by the universal property. -/
 private theorem eq_id_of_comp_blowUpToBase {X : Scheme.{u}} {I : X.IdealSheafData}
-    {hI : Stacks.Blowup.IsCartierOver I (Over.mk (blowUpToBase I))}
-    (term : IsTerminal (⟨Over.mk (blowUpToBase I), hI⟩ : Stacks.Blowup.CartierOver I))
-    (e : blowUp I ⟶ blowUp I) (he : e ≫ blowUpToBase I = blowUpToBase I) : e = 𝟙 _ :=
+    {hI : Stacks.Blowup.IsCartierOver I (Over.mk (AlgebraicGeometry.blowUpToBase I))}
+    (term : IsTerminal (⟨Over.mk (AlgebraicGeometry.blowUpToBase I), hI⟩ : Stacks.Blowup.CartierOver I))
+    (e : AlgebraicGeometry.blowUp I ⟶ AlgebraicGeometry.blowUp I) (he : e ≫ AlgebraicGeometry.blowUpToBase I = AlgebraicGeometry.blowUpToBase I) : e = 𝟙 _ :=
   congrArg (fun m => m.hom.left) (term.hom_ext
     (ObjectProperty.homMk (Over.homMk e he) :
-      (⟨Over.mk (blowUpToBase I), hI⟩ : Stacks.Blowup.CartierOver I) ⟶ ⟨_, hI⟩) (𝟙 _))
+      (⟨Over.mk (AlgebraicGeometry.blowUpToBase I), hI⟩ : Stacks.Blowup.CartierOver I) ⟶ ⟨_, hI⟩) (𝟙 _))
 
 open Stacks.SectionsToProjectiveSpace in
 /-- **The blowup in the centre of a rational map is the blowup of its graph closure.** Let
@@ -106,16 +106,16 @@ theorem C1573.exists_iso_blowUp_comap_centreSheaf {T : Scheme.{u}} (hU : IsCompa
     (hIU : ∀ x ∈ U, ∃ f ∈ I, x ∈ V.basicOpen f) (hg : Ideal.span (Set.range g) = ⊤)
     (hgU : Ideal.span (Set.range fun j => U.topIso.inv (g j)) = ⊤)
     (t : T ⟶ V)
-    (c : T ⟶ pullback (terminal.from V) (terminal.from (projectiveSpaceAtUniverse.{u} m)))
+    (c : T ⟶ Limits.pullback (terminal.from V) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m)))
     [IsClosedImmersion c] (hct : c ≫ pullback.fst _ _ = t) [IsIso (t ∣_ U)]
     (hcg : (t ⁻¹ᵁ U).ι ≫ c ≫ pullback.snd _ _ =
       (t ∣_ U) ≫ toProjectiveSpaceAtUniverse (fun j => U.topIso.inv (g j)) hgU) :
-    ∃ e : blowUp ((centreSheaf U I g).comap t) ≅ blowUp (centreSheaf U I g),
-      e.hom ≫ blowUpToBase (centreSheaf U I g) =
-        blowUpToBase ((centreSheaf U I g).comap t) ≫ t := by
+    ∃ e : AlgebraicGeometry.blowUp ((centreSheaf U I g).comap t) ≅ AlgebraicGeometry.blowUp (centreSheaf U I g),
+      e.hom ≫ AlgebraicGeometry.blowUpToBase (centreSheaf U I g) =
+        AlgebraicGeometry.blowUpToBase ((centreSheaf U I g).comap t) ≫ t := by
   set J := centreSheaf U I g
-  set π := blowUpToBase J
-  set p := blowUpToBase (J.comap t)
+  set π := AlgebraicGeometry.blowUpToBase J
+  set p := AlgebraicGeometry.blowUpToBase (J.comap t)
   obtain ⟨hJπ, ⟨termJ⟩⟩ := Stacks.Blowup.isTerminal_blowUp J
   obtain ⟨hJp, ⟨termJt⟩⟩ := Stacks.Blowup.isTerminal_blowUp (J.comap t)
   obtain ⟨hWπ, hg', f, hf⟩ :=
@@ -129,14 +129,14 @@ theorem C1573.exists_iso_blowUp_comap_centreSheaf {T : Scheme.{u}} (hU : IsCompa
       toProjectiveSpaceAtUniverse (fun j => U.topIso.inv (g j)) hgU := by
     rw [hσ, Category.assoc, hcg, IsIso.inv_hom_id_assoc]
   -- the morphism `Bl_J V ⟶ V × ℙᵐ`
-  set q : blowUp J ⟶ pullback (terminal.from V) (terminal.from (projectiveSpaceAtUniverse.{u} m)) :=
+  set q : AlgebraicGeometry.blowUp J ⟶ Limits.pullback (terminal.from V) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m)) :=
     pullback.lift π f (terminal.hom_ext _ _)
   have hqU : (π ⁻¹ᵁ U).ι ≫ q = ((π ∣_ U) ≫ σ) ≫ c := by
     apply pullback.hom_ext
     · rw [Category.assoc, pullback.lift_fst, Category.assoc, Category.assoc, hct, hσt,
         morphismRestrict_ι]
     · rw [Category.assoc, pullback.lift_snd, hf', Category.assoc, Category.assoc, hσc]
-  have hdense : (π ⁻¹ᵁ U).IsSchemeTheoreticallyDense :=
+  have hdense : (AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (π ⁻¹ᵁ U)) :=
     hWπ ▸ Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor _ hJπ
   obtain ⟨h, hh⟩ := exists_lift_of_isClosedImmersion c q (π ⁻¹ᵁ U) hdense _ hqU
   have hht : h ≫ t = π := by rw [← hct, ← Category.assoc, hh, pullback.lift_fst]
@@ -149,18 +149,18 @@ theorem C1573.exists_iso_blowUp_comap_centreSheaf {T : Scheme.{u}} (hU : IsCompa
     change Stacks.Divisors.IsEffectiveCartierDivisor (J.comap (p ≫ t))
     rw [Scheme.IdealSheafData.comap_comp]
     exact hJp
-  set h' : blowUp J ⟶ blowUp (J.comap t) :=
+  set h' : AlgebraicGeometry.blowUp J ⟶ AlgebraicGeometry.blowUp (J.comap t) :=
     (termJt.from (⟨Over.mk h, hcH⟩ : Stacks.Blowup.CartierOver (J.comap t))).hom.left
   have hh' : h' ≫ p = h :=
     Over.w (termJt.from (⟨Over.mk h, hcH⟩ : Stacks.Blowup.CartierOver (J.comap t))).hom
-  set k : blowUp (J.comap t) ⟶ blowUp J :=
+  set k : AlgebraicGeometry.blowUp (J.comap t) ⟶ AlgebraicGeometry.blowUp J :=
     (termJ.from (⟨Over.mk (p ≫ t), hcK⟩ : Stacks.Blowup.CartierOver J)).hom.left
   have hk : k ≫ π = p ≫ t :=
     Over.w (termJ.from (⟨Over.mk (p ≫ t), hcK⟩ : Stacks.Blowup.CartierOver J)).hom
   have e1 : h' ≫ k = 𝟙 _ := eq_id_of_comp_blowUpToBase termJ _
     (by rw [Category.assoc, hk, ← Category.assoc, hh', hht])
   -- `k ≫ h = p`, checked after the closed immersion `c`
-  have hYdense : ((p ≫ t) ⁻¹ᵁ U).IsSchemeTheoreticallyDense := by
+  have hYdense : (AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense ((p ≫ t) ⁻¹ᵁ U)) := by
     have heq : (p ≫ t) ⁻¹ᵁ U = (J.comap (p ≫ t)).support.compl := by
       ext y
       change (p ≫ t) y ∈ U ↔ y ∉ (J.comap (p ≫ t)).support

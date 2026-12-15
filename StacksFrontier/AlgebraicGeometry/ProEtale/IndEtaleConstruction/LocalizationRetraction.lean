@@ -42,11 +42,13 @@ quantified étale algebras contains both the original ring and its localization.
 * [Stacks Project, Tag 097W](https://stacks.math.columbia.edu/tag/097W)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open scoped TensorProduct
 
@@ -450,3 +452,4 @@ theorem etale_faithfullyFlat_retracts_localizationRing
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

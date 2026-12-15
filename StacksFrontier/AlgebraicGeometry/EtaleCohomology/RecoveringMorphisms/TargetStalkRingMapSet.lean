@@ -63,14 +63,14 @@ on underlying sets.**  Both sides are read through the comparison of the `CommRi
 stalk of a presheaf of commutative rings with the stalk of its underlying sheaf of sets. -/
 theorem commRingStalkEquiv_ringStalkComparison
     (x : (Ψ.sheafFiber (A := Type w)).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     commRingStalkEquiv f Φ Ψ e
         ((Stacks.commRingPresheafFiberIso Ψ Y.O.obj).ringCatIsoToRingEquiv
           (Stacks.Sheaves.StalkTransport.ringStalkComparison Ψ
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) x)) =
       (Stacks.commRingPresheafFiberIso Φ (inverseImageStructure f)).ringCatIsoToRingEquiv
         (Stacks.Sheaves.StalkTransport.ringStalkComparison Φ (inverseImageStructureRing f)
-          (e.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) x)) := by
+          (e.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) x)) := by
   rw [commRingStalkEquiv]
   refine Eq.trans (congrArg
     (fun z => (Stacks.commRingPresheafFiberIso Φ (inverseImageStructure f)).ringCatIsoToRingEquiv
@@ -96,7 +96,7 @@ it turns a statement about `Stacks.Sheaves.StalkPullback.stalkRingMap` into a st
 computable. -/
 theorem stalkRingMap_ringStalkComparison'
     (x : (Ψ.sheafFiber (A := Type w)).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     stalkRingMap f Φ Ψ e
         ((Stacks.commRingPresheafFiberIso Ψ Y.O.obj).ringCatIsoToRingEquiv
           (Stacks.Sheaves.StalkTransport.ringStalkComparison Ψ
@@ -106,16 +106,16 @@ theorem stalkRingMap_ringStalkComparison'
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           ((Φ.sheafFiber (A := Type w)).map
             ((sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImage)
-            (e.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) x))) :=
+            (e.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) x))) :=
   (congrArg (fSharpStalk f Φ) (commRingStalkEquiv_ringStalkComparison f Φ Ψ e x)).trans
     (fSharpStalk_commRingPresheafFiberIso_ringStalkComparison f Φ
-      (e.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) x))
+      (e.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) x))
 
 end Stacks.Sheaves.StalkPullback
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -129,9 +129,9 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
 sets.**  It is the identification `𝒪'_Ψ ≅ (f⁻¹𝒪')_Φ` of stalk functors on sheaves of sets that
 `AlgebraicGeometry.RingedToposHom.targetSitePointIso` provides, followed by the stalk at `Φ` of
 the inverse-image form of the structure map of `f`. -/
-theorem targetStalkRingMap_ringStalkComparison (f : RingedToposHom X Y) (Φ : X.J.Point.{w})
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.targetStalkRingMap_ringStalkComparison (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (Φ : X.J.Point.{w})
     (x : ((f.targetSitePoint Φ).sheafFiber (A := Type w)).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
+      (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     f.targetStalkRingMap Φ
         ((Stacks.commRingPresheafFiberIso (f.targetSitePoint Φ) Y.O.obj).ringCatIsoToRingEquiv
           (Stacks.Sheaves.StalkTransport.ringStalkComparison (f.targetSitePoint Φ)
@@ -143,7 +143,7 @@ theorem targetStalkRingMap_ringStalkComparison (f : RingedToposHom X Y) (Φ : X.
             ((sheafCompose X.J (forget RingCat.{w})).map
               f.toRingedToposModulesHom.fSharpInverseImage)
             ((f.targetSitePointIso Φ).hom.app
-              (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) x))) :=
+              (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) x))) :=
   Stacks.Sheaves.StalkPullback.stalkRingMap_ringStalkComparison'
     f.toRingedToposModulesHom Φ (f.targetSitePoint Φ) (f.targetSitePointIso Φ) x
 
@@ -159,7 +159,7 @@ applied to that naming morphism.
 This is `CategoryTheory.PointOfTopos.sheafFiberIsoInverseImage_hom_app_toPresheafFiber_sheafHom`
 at the point of the topos obtained by composing `Φ` with `f`, which is how
 `AlgebraicGeometry.RingedToposHom.targetSitePointIso` is defined. -/
-theorem targetSitePointIso_hom_app_toPresheafFiber (f : RingedToposHom X Y) (Φ : X.J.Point.{w})
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.targetSitePointIso_hom_app_toPresheafFiber (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (Φ : X.J.Point.{w})
     (F : Sheaf Y.J (Type w)) (V : Y.C) (y : (f.targetSitePoint Φ).fiber.obj V)
     (z : F.obj.obj (Opposite.op V)) :
     (f.targetSitePointIso Φ).hom.app F
@@ -167,7 +167,7 @@ theorem targetSitePointIso_hom_app_toPresheafFiber (f : RingedToposHom X Y) (Φ 
       (f.toToposHom.inverseImage ⋙ Φ.sheafFiber (A := Type w)).map
         ((presheafToSheaf Y.J (Type w)).map (shrinkYonedaEquiv.symm z) ≫
           (sheafificationAdjunction Y.J (Type w)).counit.app F) y :=
-  (f.toposPointComp Φ).sheafFiberIsoInverseImage_hom_app_toPresheafFiber_sheafHom F V y z
+  (_root_.Stacks.CategoryTheory.PointOfTopos.sheafFiberIsoInverseImage_hom_app_toPresheafFiber_sheafHom (f.toposPointComp Φ)) F V y z
 
 end AlgebraicGeometry.RingedToposHom
 

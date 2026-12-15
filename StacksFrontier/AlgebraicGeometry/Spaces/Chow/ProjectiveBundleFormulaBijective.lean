@@ -45,13 +45,15 @@ modules. In rank `0` the projective bundle has no points and both sides vanish.
 * [Stacks Project, Tag 0ERV](https://stacks.math.columbia.edu/tag/0ERV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -65,9 +67,9 @@ variable (D : BaseSpaceDimensionSituation.{u})
 
 section RankZero
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y : AlgebraicSpaces B S hS} (F : Modules.{u, u} B S hS Y.obj
-      Y.property) [hF : F.IsQuasicoherentOnSite]
+      Y.property) [hF : (SheafOfModules.IsQuasicoherentOnSite F)]
   (hr0 : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS Y.obj Y.property) F 0)
 
 include hr0 in
@@ -219,8 +221,8 @@ split quotient `ℰ → ℰ'`: for `e : ℰ ≅ ℰ'` that morphism is the isomo
 theorem projectiveBundleFormulaHolds_of_iso_of_twist
     (htwist : ∀ (U : AlgebraicSpaces D.site D.base D.base_mem)
       (F F' : Modules.{u, u} D.site D.base D.base_mem U.obj U.property)
-          (hF : F.IsQuasicoherentOnSite)
-      (hF' : F'.IsQuasicoherentOnSite) (v : F ⟶ F') (σ : F' ⟶ F) (hσ : σ ≫ v = 𝟙 F')
+          (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+      (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (v : F ⟶ F') (σ : F' ⟶ F) (hσ : σ ≫ v = 𝟙 F')
       (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite F)
       (hfree' : SheafOfModules.IsFiniteLocallyFreeOnSite F'),
       Nonempty ((modulePullback D.site D.base D.base_mem
@@ -258,8 +260,8 @@ gives both the twist along the hyperplane at infinity of `𝐏(F_m ⊕ 𝒪)` (t
 theorem bijective_bundleFormulaMap_projectiveBundle_of_twist
     (htwist : ∀ (U : AlgebraicSpaces D.site D.base D.base_mem)
       (F F' : Modules.{u, u} D.site D.base D.base_mem U.obj U.property)
-          (hF : F.IsQuasicoherentOnSite)
-      (hF' : F'.IsQuasicoherentOnSite) (v : F ⟶ F') (σ : F' ⟶ F) (hσ : σ ≫ v = 𝟙 F')
+          (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+      (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (v : F ⟶ F') (σ : F' ⟶ F) (hσ : σ ≫ v = 𝟙 F')
       (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite F)
       (hfree' : SheafOfModules.IsFiniteLocallyFreeOnSite F'),
       Nonempty ((modulePullback D.site D.base D.base_mem
@@ -337,7 +339,7 @@ theorem bijective_projectiveBundleFormulaMapOfRank_zero
       (smallEtaleRingedSite D.site D.base D.base_mem X.obj X.property) F 0)
     (N : ℤ) (d : Fin 0 → ℤ) (hd : ∀ i : Fin 0, d i + (((0 : ℕ) : ℤ) - 1) = N + (i : ℕ)) :
     Function.Bijective (projectiveBundleFormulaMapOfRank D sX hX F 0 hF N d hd) := by
-  have : F.IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite F) :=
     (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank X.property hF)
   have := subsingleton_chowGroupCanonical_of_isEmpty_points D _
     (@isGood_projectiveBundleProj_comp D X.obj sX hX F
@@ -354,8 +356,8 @@ algebraic space `X` with projective bundle `(π : P → X, 𝒪_P(1))`, the map
 theorem bijective_projectiveBundleFormulaMapOfRank_of_twist
     (htwist : ∀ (U : AlgebraicSpaces D.site D.base D.base_mem)
       (F F' : Modules.{u, u} D.site D.base D.base_mem U.obj U.property)
-          (hF : F.IsQuasicoherentOnSite)
-      (hF' : F'.IsQuasicoherentOnSite) (v : F ⟶ F') (σ : F' ⟶ F) (hσ : σ ≫ v = 𝟙 F')
+          (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+      (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (v : F ⟶ F') (σ : F' ⟶ F) (hσ : σ ≫ v = 𝟙 F')
       (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite F)
       (hfree' : SheafOfModules.IsFiniteLocallyFreeOnSite F'),
       Nonempty ((modulePullback D.site D.base D.base_mem
@@ -461,3 +463,4 @@ def projectiveBundleFormulaEquiv (F : Modules.{u, u} D.site D.base D.base_mem X.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

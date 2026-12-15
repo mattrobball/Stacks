@@ -33,19 +33,21 @@ stated for, so the two gradings have the same homogeneous elements and the decom
 transported without change.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory Category MonoidalCategory Opposite _root_.TopologicalSpace
 open Stacks.GradedSections (powSections sectionRing mul mulMap)
 open Stacks.SectionProduct (globalSection)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.GradedSectionRingMap (degreeZeroHom)
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -59,7 +61,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
 
 attribute [local implicit_reducible] Stacks.TensorPowers.natTensorPow
 
-variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
+variable {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 
 /-- **A degree-zero element times a homogeneous element is their composite**, in every degree: the
 product in the other order is `a ≫ mulMap s 0 = a ≫ s` by definition, and the ring is
@@ -91,7 +93,7 @@ theorem globalSection_unitScalarEquiv_symm_comp (r : Γ(X, ⊤)) {m : ℕ} (s : 
     r • Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv X _ s
   rw [Stacks.SectionRingGeometric.globalSection_unitComp, h1]
 
-variable (k : Type u) [Field k] [X.Over (Spec (.of k))]
+variable (k : Type u) [Field k] [X.Over (AlgebraicGeometry.Spec (.of k))]
 
 open Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections (baseRingHom)
 
@@ -126,7 +128,7 @@ instance gradedMonoid : SetLike.GradedMonoid (gradingK L k) where
   mul_mem := SetLike.GradedMul.mul_mem (A := Stacks.AmpleFiniteAvoidance.grading L)
 
 /-- **The `k`-submodules grade `Γ_*(X, L)`.** -/
-noncomputable instance gradedAlgebra : GradedAlgebra (gradingK L k) where
+noncomputable instance gradedAlgebra : _root_.GradedAlgebra (gradingK L k) where
   toGradedMonoid := gradedMonoid L k
   toDecomposition := (show DirectSum.IsInternal (gradingK L k) from
     DirectSum.Decomposition.isInternal (Stacks.AmpleFiniteAvoidance.grading L)).chooseDecomposition
@@ -134,3 +136,4 @@ noncomputable instance gradedAlgebra : GradedAlgebra (gradingK L k) where
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

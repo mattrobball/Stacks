@@ -74,9 +74,10 @@ typecheck across them, which is also why the last step of `componentModuleTransi
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 universe u
@@ -133,8 +134,8 @@ noncomputable def componentModuleTransition :
     S.componentModuleRestriction (S.totalRingSheaf O) m ⋙
         (S.transitionRingedToposHom O φ).toModulesHom.pullbackModules ⟶
       S.componentModuleRestriction (S.totalRingSheaf O) n :=
-  (S.transitionRingedToposHom O φ).pullbackAdjPushforwardModules.mateNatTrans _ _
-    (S.restrictTransitionModules O φ)
+  (Adjunction.mateNatTrans (S.transitionRingedToposHom O φ).pullbackAdjPushforwardModules _ _
+    (S.restrictTransitionModules O φ))
 
 /-- At a sheaf of `O`-modules the pullback transition of restriction functors is the map
 `f_φ^*ℱ_m ⟶ ℱ_n` of Stacks 09WF. -/
@@ -164,3 +165,4 @@ theorem componentModuleTransition_comp {l m n : SimplexCategory} (ψ : l ⟶ m) 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

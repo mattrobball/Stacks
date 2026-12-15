@@ -78,6 +78,7 @@ section: `SeparableExtension`, `WeaklyEtaleTFAE` and `StructureOverField`.
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
+namespace Stacks
 universe u v w
 
 section SeparableExtension
@@ -104,7 +105,7 @@ end SeparableExtension
 
 section WeaklyEtaleTFAE
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section Colimit
 
@@ -382,7 +383,7 @@ end WeaklyEtaleTFAE
 
 section StructureOverField
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 private lemma weaklyEtale_of_fg_etale
     (K : Type u) (C : Type v) [Field K] [CommRing C] [Algebra K C]
@@ -596,3 +597,4 @@ theorem structure_of_weaklyEtale_over_field
     fun B' _ _ _ => Algebra.WeaklyEtale.trans K B (B ⊗[K] B')⟩
 
 end StructureOverField
+end Stacks

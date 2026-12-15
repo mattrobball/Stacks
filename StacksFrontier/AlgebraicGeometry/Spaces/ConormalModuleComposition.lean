@@ -134,15 +134,17 @@ is, and that it is no longer in this law.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' X'' : AlgebraicSpaces B S hS} (g : X ⟶ X') (g' : X' ⟶ X'')
 
 /-- Equal morphisms of modules on the small étale site of an algebraic space agree on every
@@ -211,7 +213,7 @@ structure map `g^♯ : 𝒪_{X'} ⟶ g_*𝒪_X`. -/
 theorem moduleSheafFunctor_map_homEquiv_structureModulePullbackMap :
     (show structureSetSheaf B S hS X' ⟶
         (smallEtaleDirectImage B S hS g).obj (structureSetSheaf B S hS X) from
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
         ((modulePullbackAdjunction B S hS g).homEquiv _ _
           (structureModulePullbackMap B S hS g))) =
       structureSharpSet B S hS g := by
@@ -222,7 +224,7 @@ theorem moduleSheafFunctor_map_homEquiv_structureModulePullbackMap :
 /-- The direct image along `g'` of the transpose of the comparison `g^*𝒪_{X'} ⟶ 𝒪_X` is, on
 underlying sheaves of sets, the direct image along `g'` of the structure map `g^♯`. -/
 private theorem moduleSheafFunctor_map_modulePushforward_map_homEquiv :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X'')).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X'')).map
         ((modulePushforward B S hS g').map ((modulePullbackAdjunction B S hS g).homEquiv _ _
           (structureModulePullbackMap B S hS g))) =
       (smallEtaleDirectImage B S hS g').map (structureSharpSet B S hS g) :=
@@ -238,14 +240,14 @@ private theorem modulePushforward_map_homEquiv_val_app
     ((modulePushforward B S hS g').map ((modulePullbackAdjunction B S hS g).homEquiv _ _
         (structureModulePullbackMap B S hS g))).val.app W x =
       ((smallEtaleDirectImage B S hS g').map (structureSharpSet B S hS g)).hom.app W x :=
-  Sheaf.hom_congr_app_apply
+  CategoryTheory.Sheaf.hom_congr_app_apply
     (moduleSheafFunctor_map_modulePushforward_map_homEquiv B S hS g g') W x
 
 /-- The composition comparison of direct images of [Stacks Project, Tag 03LU] at the structure
 sheaf, in its transported form, is the geometric comparison of [Stacks Project, Tag 03G2],
 part (3), on underlying sheaves of sets. -/
 private theorem moduleSheafFunctor_map_compIsoCongr_hom_app_unit :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X'')).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X'')).map
         ((CategoryTheory.Functor.compIsoCongr
           (pushforwardModules_eq_modulePushforward B S hS g)
           (pushforwardModules_eq_modulePushforward B S hS g')
@@ -253,7 +255,7 @@ private theorem moduleSheafFunctor_map_compIsoCongr_hom_app_unit :
           (pushforwardModulesCompAt B S hS g g')).hom.app
             (SheafOfModules.unit (structureRingSheaf B S hS X))) =
       (smallToposMorphismTypeU_comp B S hS g g').hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
           (SheafOfModules.unit (structureRingSheaf B S hS X))) :=
   moduleSheafFunctor_map_compIsoCongr_hom_app B S hS g g'
     (SheafOfModules.unit (structureRingSheaf B S hS X))
@@ -268,11 +270,11 @@ private theorem modulePushforwardCompIso_hom_app_unit_val_app
     ((modulePushforwardCompIso B S hS g g').hom.app
         (SheafOfModules.unit (structureRingSheaf B S hS X))).val.app W z =
       ((smallToposMorphismTypeU_comp B S hS g g').hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
           (SheafOfModules.unit (structureRingSheaf B S hS X)))).hom.app W z :=
   (val_app_congr B S hS (modulePushforwardCompIso_hom_app_eq B S hS g g'
       (SheafOfModules.unit (structureRingSheaf B S hS X))) W z).trans
-    (Sheaf.hom_congr_app_apply
+    (CategoryTheory.Sheaf.hom_congr_app_apply
       (moduleSheafFunctor_map_compIsoCongr_hom_app_unit B S hS g g') W z)
 
 /-! ### The composition law for the comparison of structure sheaves -/
@@ -294,7 +296,7 @@ private theorem homEquiv_structureModulePullbackMap_comp_val_app
             (((modulePullbackAdjunction B S hS g').homEquiv _ _
               (structureModulePullbackMap B S hS g')).val.app W r)) := by
   refine Eq.trans (homEquiv_structureModulePullbackMap_val_app B S hS (g ≫ g') W r) ?_
-  refine Eq.trans (Sheaf.hom_congr_app_apply
+  refine Eq.trans (CategoryTheory.Sheaf.hom_congr_app_apply
     (structureSharpSet_comp B S hS g g') W r).symm ?_
   refine Eq.trans (congrArg (((smallToposMorphismTypeU_comp B S hS g g').hom.app
       (structureSetSheaf B S hS X)).hom.app W)
@@ -840,3 +842,4 @@ end Conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

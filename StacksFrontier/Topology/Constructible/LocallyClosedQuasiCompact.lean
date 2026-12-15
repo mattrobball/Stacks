@@ -62,6 +62,7 @@ is constructible.
 @[expose] public section
 
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A subset `E ⊆ X` is *constructible* if it can be written as a finite union
@@ -168,3 +169,4 @@ theorem main_theorem0F2K
     simp only [Set.mem_inter_iff, Set.mem_compl_iff, not_and, not_not]
     exact ⟨fun hxT => ⟨hscover hxT, fun _ => hxT⟩, fun ⟨hxU₀, h⟩ => h hxU₀⟩
 
+end Stacks

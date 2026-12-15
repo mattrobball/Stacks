@@ -66,6 +66,7 @@ unfold.
 * [Stacks Project, Tag 03EJ](https://stacks.math.columbia.edu/tag/03EJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -73,6 +74,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe m w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{max u v m}]
@@ -140,7 +142,7 @@ theorem extensionByZero_exact :
   have hadj := extensionByZeroAdjunction.{m, w, v, u} R U
   rw [exactFunctor_iff]
   refine ⟨?_, ?_⟩
-  · have hover : (overFunctor.{max u v m} R U).Additive := by
+  · have hover : (SheafOfModules.overFunctor.{max u v m} R U).Additive := by
       constructor
       intro X Y f g
       ext V x
@@ -160,3 +162,4 @@ theorem extensionByZero_exact :
 end SheafOfModules
 
 end
+end Stacks

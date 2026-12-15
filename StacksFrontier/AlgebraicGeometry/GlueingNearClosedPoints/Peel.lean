@@ -39,13 +39,15 @@ when [Stacks, Tag 0BPA] applies there.
 * [Stacks Project, Lemma 32.14.1 (0BPA)](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Assembling families indexed by `Option` -/
 
@@ -97,7 +99,7 @@ theorem optionHom_eq {J : Type u} {C : Option J → Type*} [∀ i, Category.{v} 
 
 section Assemble
 
-variable {U W : Scheme.{u}} {J : Type u} {L O : Option J → Scheme.{u}} (cUW : U ⟶ W)
+variable {U W : AlgebraicGeometry.Scheme.{u}} {J : Type u} {L O : Option J → AlgebraicGeometry.Scheme.{u}} (cUW : U ⟶ W)
   (d₀ : L none ⟶ W) (a : ∀ i, O i ⟶ U) (b : ∀ i, O i ⟶ L i)
   (h₀ : a none ≫ cUW = b none ≫ d₀)
 
@@ -287,3 +289,4 @@ end Assemble
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,15 +41,17 @@ those pieces the square is checked to be cartesian with `g` separated and étale
 * [Stacks Project, Tag 0DUV](https://stacks.math.columbia.edu/tag/0DUV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DUV.** Let `h : 𝒳' ⟶ 𝒳` be a 1-morphism of algebraic stacks. Assume that the
 inertia `I_𝒳 ⟶ 𝒳` is finite, and that `h` is étale, separated, and induces isomorphisms between
@@ -70,9 +72,9 @@ theorem exists_isTwoFibreProduct_keelMoriModuliSpace_of_isEtale_of_isSeparated
       (f' : 𝒳' ⟶ algebraicSpaceStack.{u, w} B S hS M'.obj M'.property) (g : M' ⟶ M)
       (hcomm : f'.hom ≫ (associatedMap B S hS g.hom).val = h.hom ≫ f.hom),
       Space.IsEtale B S hS g.hom ∧ Space.IsSeparated B S hS g.hom ∧
-      Nonempty (Bicategory.IsTwoFibreProduct
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
         (⟨𝒳'.val, f'.hom, h.hom, eqToIso hcomm⟩ :
-          Bicategory.TwoCommSq (associatedMap B S hS g.hom).val f.hom)) ∧
+          CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS g.hom).val f.hom)) ∧
       (IsUniformCategoricalModuliSpace B S hS M f.hom ∧ AlgebraicStacks.IsSeparated B S hS f ∧
         IsQuasiCompactMorphism.{u, w} B S hS f ∧ UniversalHomeomorphism B S hS f) ∧
       (IsUniformCategoricalModuliSpace B S hS M' f'.hom ∧ AlgebraicStacks.IsSeparated B S hS f' ∧
@@ -90,3 +92,4 @@ theorem exists_isTwoFibreProduct_keelMoriModuliSpace_of_isEtale_of_isSeparated
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

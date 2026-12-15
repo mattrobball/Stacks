@@ -49,9 +49,10 @@ the `ℤˣ`-scalar is pulled through `F.map` by `Functor.map_units_smul`, availa
 additive functor is `ℤ`-linear.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits MonoidalCategory
+open _root_.CategoryTheory Category Limits MonoidalCategory
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe v v' u u'
@@ -59,6 +60,7 @@ universe v v' u u'
 attribute [local instance] CochainComplex.symmetricCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C] [SymmetricCategory C] [HasZeroObject C]
@@ -86,6 +88,7 @@ public lemma ιTensorObj_braiding (K L : CochainComplex C ℤ) (p q n : ℤ) (h 
 end CochainComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [MonoidalCategory C] [MonoidalCategory D] [Preadditive C] [Preadditive D]
@@ -138,3 +141,4 @@ public lemma mapHomologicalComplexTensorator_braiding (K L : CochainComplex C �
 end CategoryTheory.Functor
 
 end
+end Stacks

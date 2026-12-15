@@ -31,7 +31,7 @@ systems `(𝓘^n M)` and `(𝓙^n N)` of `Stacks.Duality.idealPowerSystem` are p
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open InverseSequence
+open _root_.Stacks.InverseSequence
 
 universe v v' u u' w
 
@@ -45,7 +45,7 @@ variable (I : X.IdealSheafData) (F : CochainComplex X.Modules ℤ) (p : ℤ)
 
 /-- **Comparing ideals with nested vanishing loci.** On a Noetherian scheme, if the vanishing locus
 of `𝓙` is contained in that of `𝓘`, then `𝓘^c ⊆ 𝓙` for some `c`. -/
-lemma exists_pow_le_of_support_le [IsNoetherian X] {I J : X.IdealSheafData}
+lemma exists_pow_le_of_support_le [AlgebraicGeometry.IsNoetherian X] {I J : X.IdealSheafData}
     (h : J.support ≤ I.support) : ∃ c : ℕ, I ^ c ≤ J := by
   have hrad : I ≤ J.radical := by
     rw [← Scheme.IdealSheafData.vanishingIdeal_support]
@@ -86,16 +86,16 @@ def idealPowerMultipleMapOfLE {I J : X.IdealSheafData} {M N : X.Modules} (f : M 
       Stacks.Algebraization.idealPowerMultiple J m N) :
     ((Stacks.Algebraization.idealPowerMultiple I n M).toSheafOfModules : X.Modules) ⟶
       ((Stacks.Algebraization.idealPowerMultiple J m N).toSheafOfModules : X.Modules) :=
-  sheafSubmoduleMap f (Stacks.Algebraization.idealPowerMultiple I n M)
-    (Stacks.Algebraization.idealPowerMultiple J m N) (idealPowerMultiple_le_comap I n f _ h)
+  AlgebraicGeometry.sheafSubmoduleMap f (Stacks.Algebraization.idealPowerMultiple I n M)
+    (Stacks.Algebraization.idealPowerMultiple J m N) (AlgebraicGeometry.idealPowerMultiple_le_comap I n f _ h)
 
 /-- The restriction of `f` to ideal-power subsheaves is compatible with the inclusions. -/
 lemma idealPowerMultipleMapOfLE_subι {I J : X.IdealSheafData} {M N : X.Modules} (f : M ⟶ N)
     {n m : ℕ} (h : Stacks.Algebraization.idealPowerMultiple I n N ≤
       Stacks.Algebraization.idealPowerMultiple J m N) :
-    idealPowerMultipleMapOfLE f h ≫ subι (Stacks.Algebraization.idealPowerMultiple J m N) =
-      subι (Stacks.Algebraization.idealPowerMultiple I n M) ≫ f :=
-  sheafSubmoduleMap_comp_subι _ _ _ _
+    idealPowerMultipleMapOfLE f h ≫ AlgebraicGeometry.subι (Stacks.Algebraization.idealPowerMultiple J m N) =
+      AlgebraicGeometry.subι (Stacks.Algebraization.idealPowerMultiple I n M) ≫ f :=
+  AlgebraicGeometry.sheafSubmoduleMap_comp_subι _ _ _ _
 
 /-- Restrictions of composable maps to ideal-power subsheaves compose. -/
 lemma idealPowerMultipleMapOfLE_comp {I J K : X.IdealSheafData} {M N P : X.Modules}
@@ -108,7 +108,7 @@ lemma idealPowerMultipleMapOfLE_comp {I J K : X.IdealSheafData} {M N P : X.Modul
       Stacks.Algebraization.idealPowerMultiple K k P) :
     idealPowerMultipleMapOfLE f h₁ ≫ idealPowerMultipleMapOfLE g h₂ =
       idealPowerMultipleMapOfLE (f ≫ g) h₃ :=
-  cancel_subι _ _ _ <|
+  AlgebraicGeometry.cancel_subι _ _ _ <|
     (Category.assoc _ _ _).trans <|
       (congrArg (idealPowerMultipleMapOfLE f h₁ ≫ ·) (idealPowerMultipleMapOfLE_subι g h₂)).trans <|
         (Category.assoc _ _ _).symm.trans <|
@@ -119,10 +119,10 @@ lemma idealPowerMultipleMapOfLE_comp {I J K : X.IdealSheafData} {M N P : X.Modul
 lemma idealPowerMultipleMapOfLE_id {I J : X.IdealSheafData} {M : X.Modules} {n m : ℕ}
     (h : Stacks.Algebraization.idealPowerMultiple I n M ≤
       Stacks.Algebraization.idealPowerMultiple J m M) :
-    idealPowerMultipleMapOfLE (𝟙 M) h = subHom h :=
-  cancel_subι _ _ _ <|
+    idealPowerMultipleMapOfLE (𝟙 M) h = AlgebraicGeometry.subHom h :=
+  AlgebraicGeometry.cancel_subι _ _ _ <|
     (idealPowerMultipleMapOfLE_subι (𝟙 M) h).trans <|
-      (Category.comp_id _).trans (homOfLE_comp_subι h).symm
+      (Category.comp_id _).trans (AlgebraicGeometry.homOfLE_comp_subι h).symm
 
 /-- Restrictions of maps to ideal-power subsheaves compose, when the composite is known. -/
 private theorem idealPowerMultipleMapOfLE_comp_of_eq {I J K : X.IdealSheafData}
@@ -141,7 +141,7 @@ private theorem idealPowerMultipleMapOfLE_comp_of_eq {I J K : X.IdealSheafData}
 /-- **Changing the ideal and the module in an ideal-power system.** On a Noetherian scheme, two
 quasi-coherent sheaves of ideals `𝓘` and `𝓙` with the same vanishing locus and an isomorphism
 `M ≅ N` of sheaves of modules give pro-isomorphic inverse systems `(𝓘^n M)` and `(𝓙^n N)`. -/
-theorem nonempty_proIso_idealPowerSystem [IsNoetherian X] {I J : X.IdealSheafData}
+theorem nonempty_proIso_idealPowerSystem [AlgebraicGeometry.IsNoetherian X] {I J : X.IdealSheafData}
     (hIJ : I.support = J.support) {M N : X.Modules} (e : M ≅ N) :
     Nonempty (ProIso (idealPowerSystem I M) (idealPowerSystem J N)) := by
   obtain ⟨c, hc⟩ := exists_pow_le_of_support_le hIJ.ge
@@ -149,7 +149,7 @@ theorem nonempty_proIso_idealPowerSystem [IsNoetherian X] {I J : X.IdealSheafDat
   have hle : ∀ {I J : X.IdealSheafData} {c : ℕ}, I ^ c ≤ J → ∀ (m : ℕ) (P : X.Modules),
       Stacks.Algebraization.idealPowerMultiple I ((c + 1) * m) P ≤
         Stacks.Algebraization.idealPowerMultiple J m P := fun h m P =>
-    (idealPowerMultiple_antitone _ P (Nat.mul_le_mul_right m (Nat.le_succ _))).trans
+    (AlgebraicGeometry.idealPowerMultiple_antitone _ P (Nat.mul_le_mul_right m (Nat.le_succ _))).trans
       (idealPowerMultiple_mul_le h m P)
   refine ⟨{
     α := fun m => (c + 1) * m
@@ -167,14 +167,14 @@ theorem nonempty_proIso_idealPowerSystem [IsNoetherian X] {I J : X.IdealSheafDat
   · intro m m' h
     rw [tr_idealPowerSystem, tr_idealPowerSystem, ← idealPowerMultipleMapOfLE_id,
       ← idealPowerMultipleMapOfLE_id]
-    have h₃ := (idealPowerMultiple_antitone I N (Nat.mul_le_mul_left (c + 1) h)).trans
+    have h₃ := (AlgebraicGeometry.idealPowerMultiple_antitone I N (Nat.mul_le_mul_left (c + 1) h)).trans
       (hle hc m N)
     exact (idealPowerMultipleMapOfLE_comp_of_eq _ _ e.hom (Category.id_comp _) _ _ h₃).trans
       (idealPowerMultipleMapOfLE_comp_of_eq _ _ e.hom (Category.comp_id _) _ _ h₃).symm
   · intro m m' h
     rw [tr_idealPowerSystem, tr_idealPowerSystem, ← idealPowerMultipleMapOfLE_id,
       ← idealPowerMultipleMapOfLE_id]
-    have h₃ := (idealPowerMultiple_antitone J M (Nat.mul_le_mul_left (d + 1) h)).trans
+    have h₃ := (AlgebraicGeometry.idealPowerMultiple_antitone J M (Nat.mul_le_mul_left (d + 1) h)).trans
       (hle hd m M)
     exact (idealPowerMultipleMapOfLE_comp_of_eq _ _ e.inv (Category.id_comp _) _ _ h₃).trans
       (idealPowerMultipleMapOfLE_comp_of_eq _ _ e.inv (Category.comp_id _) _ _ h₃).symm

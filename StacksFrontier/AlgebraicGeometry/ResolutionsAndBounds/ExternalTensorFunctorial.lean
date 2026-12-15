@@ -117,9 +117,10 @@ category, and the morphisms being scaled live in
 * [Stacks Project, Tag 0G0A](https://stacks.math.columbia.edu/tag/0G0A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
@@ -127,30 +128,31 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-attribute [local implicit_reducible] Scheme.Modules
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 /-- Sheafification of presheaves of modules on a ringed space is a left adjoint. -/
-instance sheafifyFunctor_isLeftAdjoint (Z : RingedSpace.{u, u}) :
+instance sheafifyFunctor_isLeftAdjoint (Z : AlgebraicGeometry.RingedSpace.{u, u}) :
     (sheafifyFunctor Z).IsLeftAdjoint :=
   ⟨_, ⟨PresheafOfModules.sheafificationAdjunction (𝟙 (structureSheafRing Z).obj)⟩⟩
 
 /-- The map of presheaf tensor products induced by a pair of zero maps is zero: on a local pure
 tensor it is `m ⊗ n ↦ 0 ⊗ 0 = 0`. -/
-theorem presheafTensorMap_zero_zero (Z : RingedSpace.{u, u})
+theorem presheafTensorMap_zero_zero (Z : AlgebraicGeometry.RingedSpace.{u, u})
     {A B C D : PresheafOfModules.{u} (O Z)} :
     (PresheafOfModules.tensorHom (O := (Z).presheaf) ((0 : A ⟶ C)) ((0 : B ⟶ D))) = 0 :=
   PresheafOfModules.tensorHom_zero_left (0 : B ⟶ D)
 
 /-- The map of presheaf tensor products induced by a pair of identities is the identity. -/
-theorem presheafTensorMap_id (Z : RingedSpace.{u, u}) (A B : PresheafOfModules.{u} (O Z)) :
+theorem presheafTensorMap_id (Z : AlgebraicGeometry.RingedSpace.{u, u}) (A B : PresheafOfModules.{u} (O Z)) :
     (PresheafOfModules.tensorHom (O := (Z).presheaf) ((𝟙 A)) ((𝟙 B))) =
         𝟙 ((PresheafOfModules.tensorObj (O := (Z).presheaf) (A) (B))) :=
   PresheafOfModules.tensorHom_id A B
 
 /-- **The map of tensor products of modules on a ringed space induced by a pair of zero maps is
 zero.** -/
-theorem tensorSheafMap_zero_zero (Z : RingedSpace.{u, u})
+theorem tensorSheafMap_zero_zero (Z : AlgebraicGeometry.RingedSpace.{u, u})
     {A B C D : SheafOfModules.{u} (structureSheafRing Z)} :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((Z)).presheaf, ((Z)).IsSheaf⟩)).map (((0 : A ⟶ C), (0 : B ⟶ D)) : (_, _) ⟶ (_, _))) = 0 :=
@@ -162,7 +164,7 @@ theorem tensorSheafMap_zero_zero (Z : RingedSpace.{u, u})
 
 /-- **The map of tensor products of modules on a ringed space induced by a pair of identities is
 the identity.** -/
-theorem tensorSheafMap_id (Z : RingedSpace.{u, u})
+theorem tensorSheafMap_id (Z : AlgebraicGeometry.RingedSpace.{u, u})
     (A B : SheafOfModules.{u} (structureSheafRing Z)) :
     ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Z)).presheaf, ((Z)).IsSheaf⟩)).map
@@ -182,7 +184,7 @@ open Stacks.RegularSequence (globalSmulCenter)
 function on the tensor product.** On a local pure tensor it is `m ⊗ n ↦ m ⊗ (r n) = r (m ⊗ n)`,
 the scalar passing through the canonical map from the presheaf tensor product because that map
 is linear. -/
-theorem tensorSheafMap_globalSmulCenter_right (Z : Scheme.{u}) (r : Γ(Z, ⊤))
+theorem tensorSheafMap_globalSmulCenter_right (Z : AlgebraicGeometry.Scheme.{u}) (r : Γ(Z, ⊤))
     (A B : SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)) :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩)).map
@@ -214,7 +216,7 @@ function on the tensor product.** On a local pure tensor the scalar is moved to 
 by `TensorProduct.smul_tmul`, the two factors being modules over the same commutative ring of
 local functions, and then out by `AlgebraicGeometry.tensorSheafMap_globalSmulCenter_right`'s
 computation. -/
-theorem tensorSheafMap_globalSmulCenter_left (Z : Scheme.{u}) (r : Γ(Z, ⊤))
+theorem tensorSheafMap_globalSmulCenter_left (Z : AlgebraicGeometry.Scheme.{u}) (r : Γ(Z, ⊤))
     (A B : SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)) :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩)).map
@@ -249,7 +251,7 @@ section Bilinear
 
 open Stacks.RegularSequence (globalSmulCenter)
 
-variable (R : Type u) [CommRing R] (W : Over (Spec (.of R)))
+variable (R : Type u) [CommRing R] (W : Over (AlgebraicGeometry.Spec (.of R)))
 
 /-- The image of the base ring among the global functions of an `R`-scheme. This is the ring
 morphism whose multiplication operators are the scalar action of
@@ -257,7 +259,7 @@ morphism whose multiplication operators are the scalar action of
 restriction to an open. -/
 abbrev baseRingToGlobalSections : R →+* Γ(W.left, ⊤) :=
   ((forget₂ CommRingCat RingCat).map
-    ((Scheme.ΓSpecIso (.of R)).inv ≫ W.hom.appTop)).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ W.hom.appTop)).hom
 
 /-- **The base scalar acts by multiplication by a global function.** The centre element of
 `AlgebraicGeometry.modulesLinear` attached to `c : R` is multiplication by the image of `c` among
@@ -323,30 +325,30 @@ end Bilinear
 
 /-- The external tensor product of maps is the tensor map of the left pullback, followed by the
 tensor map of the right pullback. -/
-private theorem externalTensorProductMap_eq_app_comp_map {X Y S : Scheme.{u}} (f : X ⟶ S)
+private theorem externalTensorProductMap_eq_app_comp_map {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (g : Y ⟶ S) {E E' : X.Modules} {G G' : Y.Modules} (φ : E ⟶ E') (ψ : G ⟶ G') :
     externalTensorProductMap f g φ ψ =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(pullback f g).toRingedSpace.presheaf, (pullback f g).toRingedSpace.IsSheaf⟩).map
-          ((Scheme.Modules.pullback (pullback.fst f g)).map φ)).app
-          ((Scheme.Modules.pullback (pullback.snd f g)).obj G) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map φ)).app
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(pullback f g).toRingedSpace.presheaf, (pullback f g).toRingedSpace.IsSheaf⟩).obj
-            ((Scheme.Modules.pullback (pullback.fst f g)).obj E')).map
-          ((Scheme.Modules.pullback (pullback.snd f g)).map ψ) :=
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E')).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).map ψ) :=
   rfl
 
 /-! ### The external tensor product of maps over an affine base is bilinear -/
 
 section ExternalBilinear
 
-variable (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
+variable (R : Type u) [CommRing R] (X Y : Over (AlgebraicGeometry.Spec (.of R)))
 
 /-- The fibre product `X ×_{Spec R} Y` as an `R`-scheme, through the first projection followed by
 the structure morphism of `X`. This is the `R`-scheme whose modules the external tensor product
 lives on, and it is what supplies the `R`-linear structure on the target of
 `AlgebraicGeometry.externalTensorProductMap`. -/
-abbrev externalTensorOver : Over (Spec (.of R)) :=
+abbrev externalTensorOver : Over (AlgebraicGeometry.Spec (.of R)) :=
   Over.mk (pullback.fst X.hom Y.hom ≫ X.hom)
 
 /-- The first projection of `X ×_{Spec R} Y`, as a morphism of `R`-schemes. -/
@@ -372,11 +374,11 @@ theorem externalTensorProductMap_smul_left (c : R) {E E' : X.left.Modules}
   let : Linear R X.left.Modules := modulesLinear R X
   let : Linear R (pullback X.hom Y.hom).Modules :=
     modulesLinear R (externalTensorOver R X Y)
-  have : (Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).Linear R :=
+  have : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).Linear R :=
     over_pullback_linear R (externalTensorOverFst R X Y)
   have key := tensorSheafMap_smul_left R (externalTensorOver R X Y) c
-    ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).map φ)
-    ((Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).map ψ)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).map φ)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).map ψ)
   refine Eq.trans ?_ key
   dsimp only [externalTensorProductMap]
   erw [Functor.map_smul]
@@ -394,11 +396,11 @@ theorem externalTensorProductMap_smul_right (c : R) {E E' : X.left.Modules}
   let : Linear R Y.left.Modules := modulesLinear R Y
   let : Linear R (pullback X.hom Y.hom).Modules :=
     modulesLinear R (externalTensorOver R X Y)
-  have : (Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).Linear R :=
+  have : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).Linear R :=
     over_pullback_linear R (externalTensorOverSnd R X Y)
   have key := tensorSheafMap_smul_right R (externalTensorOver R X Y) c
-    ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).map φ)
-    ((Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).map ψ)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).map φ)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).map ψ)
   refine Eq.trans ?_ key
   dsimp only [externalTensorProductMap]
   erw [Functor.map_smul]
@@ -420,31 +422,31 @@ theorem externalTensorProductMap_smul_left_eq_smul_right (c : R) {E E' : X.left.
 
 end ExternalBilinear
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The external tensor product of a pair of zero maps is zero.** -/
 theorem externalTensorProductMap_zero_zero {E E' : X.Modules} {G G' : Y.Modules} :
     externalTensorProductMap f g (0 : E ⟶ E') (0 : G ⟶ G') = 0 := by
-  have h₁ : (Scheme.Modules.pullback (pullback.fst f g)).map (0 : E ⟶ E') = 0 :=
+  have h₁ : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map (0 : E ⟶ E') = 0 :=
     Functor.map_zero _ _ _
-  have h₂ : (Scheme.Modules.pullback (pullback.snd f g)).map (0 : G ⟶ G') = 0 :=
+  have h₂ : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).map (0 : G ⟶ G') = 0 :=
     Functor.map_zero _ _ _
   exact (congrArg ((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(pullback f g).toRingedSpace.presheaf,
           (pullback f g).toRingedSpace.IsSheaf⟩)).map
-      (X := ((Scheme.Modules.pullback (pullback.fst f g)).obj E,
-        (Scheme.Modules.pullback (pullback.snd f g)).obj G))
-      (Y := ((Scheme.Modules.pullback (pullback.fst f g)).obj E',
-        (Scheme.Modules.pullback (pullback.snd f g)).obj G')))
+      (X := ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E,
+        (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G))
+      (Y := ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E',
+        (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G')))
       (Prod.ext h₁ h₂)).trans
     (tensorSheafMap_zero_zero _)
 
 /-- **The external tensor product of a pair of identities is the identity.** -/
 theorem externalTensorProductMap_id (E : X.Modules) (G : Y.Modules) :
     externalTensorProductMap f g (𝟙 E) (𝟙 G) = 𝟙 (externalTensorProduct f g E G) :=
-  (Functor.prod (Scheme.Modules.pullback (pullback.fst f g))
-    (Scheme.Modules.pullback (pullback.snd f g)) ⋙
+  (Functor.prod (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g))
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)) ⋙
       Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(pullback f g).toRingedSpace.presheaf,
           (pullback f g).toRingedSpace.IsSheaf⟩)).map_id (E, G)
@@ -454,8 +456,8 @@ theorem externalTensorProductMap_comp {E₁ E₂ E₃ : X.Modules} {G₁ G₂ G�
     (a : E₁ ⟶ E₂) (b : E₂ ⟶ E₃) (c : G₁ ⟶ G₂) (d : G₂ ⟶ G₃) :
     externalTensorProductMap f g a c ≫ externalTensorProductMap f g b d
       = externalTensorProductMap f g (a ≫ b) (c ≫ d) :=
-  ((Functor.prod (Scheme.Modules.pullback (pullback.fst f g))
-    (Scheme.Modules.pullback (pullback.snd f g)) ⋙
+  ((Functor.prod (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g))
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)) ⋙
       Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(pullback f g).toRingedSpace.presheaf,
           (pullback f g).toRingedSpace.IsSheaf⟩)).map_comp
@@ -476,7 +478,7 @@ theorem externalTensorProductMap_add_left {E E' : X.Modules} {G G' : Y.Modules}
   by
   rw [externalTensorProductMap_eq_app_comp_map, externalTensorProductMap_eq_app_comp_map,
     externalTensorProductMap_eq_app_comp_map,
-    Functor.map_add (Scheme.Modules.pullback (pullback.fst f g))]
+    Functor.map_add (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g))]
   erw [Functor.map_add, NatTrans.app_add, Preadditive.add_comp]
   rfl
 
@@ -492,12 +494,12 @@ theorem externalTensorProductMap_add_right {E E' : X.Modules} {G G' : Y.Modules}
       = externalTensorProductMap f g φ ψ + externalTensorProductMap f g φ ψ' :=
   have : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨(pullback f g).toRingedSpace.presheaf, (pullback f g).toRingedSpace.IsSheaf⟩).obj
-          ((Scheme.Modules.pullback (pullback.fst f g)).obj E')).Additive :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E')).Additive :=
     Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive _ _
   by
   rw [externalTensorProductMap_eq_app_comp_map, externalTensorProductMap_eq_app_comp_map,
     externalTensorProductMap_eq_app_comp_map,
-    Functor.map_add (Scheme.Modules.pullback (pullback.snd f g))]
+    Functor.map_add (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g))]
   erw [Functor.map_add, Preadditive.comp_add]
   rfl
 
@@ -520,3 +522,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

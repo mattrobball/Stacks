@@ -67,8 +67,8 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [CharP K p] [ExpChar (ResidueField B) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal B) B]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     [Module.Finite L M] [IsGalois L M]
     (hweak : IsDiscreteValuationRing.IsWeaklyUnramified A B)
     (hepp : EppCondition A B p)
@@ -88,7 +88,7 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
       ∃ y : ResidueField B, y ^ (p ^ m) = coeff k) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂,
         D.IsWeakSolution := by
   classical
   let : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
@@ -127,12 +127,12 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
     charP_of_injective_algebraMap (algebraMap K K₁).injective p
   let : HenselianLocalRing B := henselianLocalRing_of_isAdicComplete_maximalIdeal B
   let : IsAdicComplete (IsLocalRing.maximalIdeal C) C := by
-    let : IsIntegralClosure C B M := isIntegralClosure_of_isAdicComplete B C L M
+    let : IsIntegralClosure C B M := IsDiscreteValuationRing.isIntegralClosure_of_isAdicComplete B C L M
     let : Module.Finite B (integralClosure B M) :=
-      (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
+      (IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
     let : Module.Finite B C := Module.Finite.equiv
       (IsIntegralClosure.equiv B (integralClosure B M) M C).toLinearEquiv
-    exact isAdicComplete_of_finite B C
+    exact IsDiscreteValuationRing.isAdicComplete_of_finite B C
   let : HenselianLocalRing C := henselianLocalRing_of_isAdicComplete_maximalIdeal C
   apply exists_finite_extension_isWeakSolution_of_forall_individualFactorSolutions
     A C K M K₁ R
@@ -174,7 +174,7 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
         rw [IsScalarTower.algebraMap_apply K M (F i),
           IsScalarTower.algebraMap_apply K L M]
         rfl
-    obtain ⟨D⟩ := nonempty_integralClosureBaseChange A B K L K₁
+    obtain ⟨D⟩ := IsDiscreteValuationRing.nonempty_integralClosureBaseChange A B K L K₁
     let := D.commRingL₁
     let := D.algebraKL₁
     let := D.algebraLL₁
@@ -196,12 +196,12 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
     let : Algebra K₁ (L ⊗[K] K₁) := Algebra.TensorProduct.rightAlgebra
     let : Algebra K₁ (ReducedTensorTower.Reduction (L ⊗[K] K₁)) :=
       Ideal.Quotient.algebra K₁
-    let eH' := reducedTensorFactorsEquiv K L K₁ D.L₁ H D.eL₁ eH D.eL₁_right heH
+    let eH' := IsDiscreteValuationRing.reducedTensorFactorsEquiv K L K₁ D.L₁ H D.eL₁ eH D.eL₁_right heH
     have heHleft (j : Fin n) (x : L) :
         eH' (Ideal.Quotient.mk _
           ((Algebra.TensorProduct.includeLeft : L →ₐ[K] L ⊗[K] K₁) x)) j =
             algebraMap L (H j) x :=
-      reducedTensorFactorsEquiv_left K L K₁ D.L₁ H D.eL₁ eH
+      IsDiscreteValuationRing.reducedTensorFactorsEquiv_left K L K₁ D.L₁ H D.eL₁ eH
         D.eL₁_right heH D.eL₁_left x j
     have heHright (j : Fin n) (x : K₁) :
         eH' (Ideal.Quotient.mk _
@@ -246,7 +246,7 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
         ⟨Pi.single i x, by simp⟩
       exact hev.comp (decomp.surjective.comp Ideal.Quotient.mk_surjective)
     have hfac (i : Fin m) :=
-      exists_fieldFactor_normal_and_finrank_le K L M K₁ (F i) H eH' heHleft
+      IsDiscreteValuationRing.exists_fieldFactor_normal_and_finrank_le K L M K₁ (F i) H eH' heHleft
         (phi i) (hphi i) (hphisurj i)
     choose j g hLHF hfinHF hnormalHF hboundHF using hfac
     let : ∀ i, Algebra (H (j i)) (F i) := fun i => (g i).toRingHom.toAlgebra
@@ -311,8 +311,8 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
       rw [← IsScalarTower.algebraMap_apply A B E,
         ← IsScalarTower.algebraMap_apply A R K₁,
         ← IsScalarTower.algebraMap_apply A K₁ E]
-    obtain ⟨_, _, _, hScomplete, _⟩ := integralClosure_isCompleteDVR B L E
-    let : IsAdicComplete (maximalIdeal S) S := hScomplete
+    obtain ⟨_, _, _, hScomplete, _⟩ := IsDiscreteValuationRing.integralClosure_isCompleteDVR B L E
+    let : IsAdicComplete (IsLocalRing.maximalIdeal S) S := hScomplete
     let : IsDiscreteValuationRing T := isDiscreteValuationRing_integralClosure_factor C M FF
     let : FaithfulSMul R FF :=
       (faithfulSMul_iff_algebraMap_injective R FF).mpr
@@ -341,7 +341,7 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
         ← IsScalarTower.algebraMap_apply R K₁ E,
         IsScalarTower.algebraMap_apply R S E]
     let : IsScalarTower R S FF := hRSFFTower
-    let algST : Algebra S T := (mapIntegralClosureOfTower B C E FF).toRingHom.toAlgebra
+    let algST : Algebra S T := (IsDiscreteValuationRing.mapIntegralClosureOfTower B C E FF).toRingHom.toAlgebra
     let : Algebra S T := algST
     let hSTFFTower : IsScalarTower S T FF := IsScalarTower.of_algebraMap_eq fun x => by
       change algebraMap E FF x.val = algebraMap E FF x.val
@@ -353,9 +353,9 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
         ((@IsScalarTower.algebraMap_apply R S FF _ _ _ _ _ _ hRSFFTower r).trans
           (@IsScalarTower.algebraMap_apply S T FF _ _ _ _ _ _ hSTFFTower _))
     let : IsDiscreteValuationRing.IsExtension S T :=
-      (integralClosure_factor_isExtension B C L M E FF).choose_spec.choose_spec.1
-    obtain ⟨_, _, _, hTcomplete, _⟩ := integralClosure_isCompleteDVR C M FF
-    let : IsAdicComplete (maximalIdeal T) T := hTcomplete
+      (IsDiscreteValuationRing.integralClosure_factor_isExtension B C L M E FF).choose_spec.choose_spec.1
+    obtain ⟨_, _, _, hTcomplete, _⟩ := IsDiscreteValuationRing.integralClosure_isCompleteDVR C M FF
+    let : IsAdicComplete (IsLocalRing.maximalIdeal T) T := hTcomplete
     let : IsLocalHom (algebraMap B S) := inferInstance
     let : IsLocalHom (algebraMap A S) := by
       rw [IsScalarTower.algebraMap_eq A B S]
@@ -380,8 +380,8 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
         _ hSTFFTower hSEFFTower
         _ _ _ _ _ _ _
         hweakRS hdegreeOne
-      exact ⟨canonicalBaseChange R T K₁ FF K₁,
-        isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField R T K₁ FF K₁ _ hweakRT⟩
+      exact ⟨IsDiscreteValuationRing.canonicalBaseChange R T K₁ FF K₁,
+        IsDiscreteValuationRing.isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField R T K₁ FF K₁ _ hweakRT⟩
     · let : Algebra S T := algST
       let : IsScalarTower S T FF := hSTFFTower
       let : IsGalois E FF := hgalEF
@@ -439,21 +439,21 @@ theorem exists_finite_extension_isWeakSolution_of_wild_charP
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [CharP K p] [ExpChar (ResidueField B) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal B) B]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     [Module.Finite L M] [IsGalois L M]
     (hweak : IsDiscreteValuationRing.IsWeaklyUnramified A B)
     (hepp : EppCondition A B p)
     (hdegree : Module.finrank L M = p) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂,
         D.IsWeakSolution := by
   classical
   let : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
   by_cases hram : ∀ (η : L) (w : M), w ^ p - w = algebraMap L M η →
       Algebra.adjoin L {w} = ⊤ → η ∉ (algebraMap B L).range
-  · rcases exists_finite_extension_isWeakSolution_or_constant_laurent_of_charP
+  · rcases IsDiscreteValuationRing.exists_finite_extension_isWeakSolution_or_constant_laurent_of_charP
         A B C K L M p hp hdegree hweak hram with hsol | hconstant
     · exact hsol
     · rcases hconstant with
@@ -466,13 +466,13 @@ theorem exists_finite_extension_isWeakSolution_of_wild_charP
     obtain ⟨xi, z, hz, hgen, hxi⟩ := hram
     obtain ⟨b, hb⟩ := hxi
     have hweakBC : IsDiscreteValuationRing.IsWeaklyUnramified B C :=
-      isWeaklyUnramified_of_artinSchreier_integral B C L M p hp hdegree
+      IsDiscreteValuationRing.isWeaklyUnramified_of_artinSchreier_integral B C L M p hp hdegree
         xi z hz hgen ⟨b, hb.symm⟩
     have hweakAC : IsDiscreteValuationRing.IsWeaklyUnramified A C :=
-      isWeaklyUnramified_trans A B C hweak hweakBC
+      IsDiscreteValuationRing.isWeaklyUnramified_trans A B C hweak hweakBC
     refine ⟨K, inferInstance, inferInstance, inferInstance, inferInstance,
-      Module.Finite.self K, canonicalBaseChange A C K M K, ?_⟩
-    exact isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField
+      Module.Finite.self K, IsDiscreteValuationRing.canonicalBaseChange A C K M K, ?_⟩
+    exact IsDiscreteValuationRing.isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField
       A C K M K _ hweakAC
 
 end Stacks.EppTheorem

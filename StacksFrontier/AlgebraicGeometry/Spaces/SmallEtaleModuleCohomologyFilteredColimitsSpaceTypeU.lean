@@ -112,12 +112,12 @@ is not an enumerated part of the tag.
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_inverse_isContinuous
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_inverse_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -211,25 +211,25 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (hZ : B.Contains (⊤_ Scheme.{u}))
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-! ### Forgetting the scalars on global sections -/
 
 /-- Global sections of `𝒪_F`-modules at module universe `u`, read as abelian groups. They lie in
 `Type (u + 1)`: a compatible family is indexed by the objects of the small étale site, which lie
 one universe above the sections themselves. -/
-abbrev smallEtaleGlobalSectionsForget :
+abbrev _root_.Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget :
     ModuleCat.{u + 1} (RingCat.sectionsSubring
-      (ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj) ⥤ Ab.{u + 1} :=
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj) ⥤ Ab.{u + 1} :=
   forget₂ _ _
 
 /-- Global sections of modules on the equi-universe model, read as abelian groups. On the model
 everything lies in `Type u`. -/
-abbrev smallEtaleModelGlobalSectionsForget :
+abbrev _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelGlobalSectionsForget :
     ModuleCat.{u} (RingCat.sectionsSubring
-      (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O).obj) ⥤ Ab.{u} :=
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O).obj) ⥤ Ab.{u} :=
   forget₂ _ _
 
 /-- Forgetting the scalars on the global sections of `𝒪_F`-modules preserves colimits of a given
@@ -238,55 +238,55 @@ shape in the universe of the schemes.
 Stated rather than inferred: the ambient instance of Mathlib concludes for
 `ModuleCat.{max w w'}`, and matching that against the concrete module universe `u + 1` sets
 instance search the constraint `max (u + 1) ?w =?= u + 1`, which it does not solve. -/
-theorem preservesColimitsOfShape_smallEtaleGlobalSectionsForget
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesColimitsOfShape_smallEtaleGlobalSectionsForget
     (I : Type u) [Category.{u} I] :
-    PreservesColimitsOfShape I (smallEtaleGlobalSectionsForget B S hS F hF) :=
+    PreservesColimitsOfShape I (Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF) :=
   ModuleCat.forget₂PreservesColimitsOfShape _ _
 
 /-- Forgetting the scalars on the global sections of `𝒪_F`-modules preserves finite colimits. -/
-theorem preservesFiniteColimits_smallEtaleGlobalSectionsForget :
-    PreservesFiniteColimits (smallEtaleGlobalSectionsForget B S hS F hF) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_smallEtaleGlobalSectionsForget :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF) :=
   ⟨fun _ _ _ ↦ ModuleCat.forget₂PreservesColimitsOfShape _ _⟩
 
 /-- Forgetting the scalars on the global sections of `𝒪_F`-modules preserves finite limits. -/
-theorem preservesFiniteLimits_smallEtaleGlobalSectionsForget :
-    PreservesFiniteLimits (smallEtaleGlobalSectionsForget B S hS F hF) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_smallEtaleGlobalSectionsForget :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF) :=
   ⟨fun _ _ _ ↦ inferInstance⟩
 
 /-- The model counterpart of
 `AlgebraicGeometry.Space.preservesColimitsOfShape_smallEtaleGlobalSectionsForget`. -/
-theorem preservesColimitsOfShape_smallEtaleModelGlobalSectionsForget
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesColimitsOfShape_smallEtaleModelGlobalSectionsForget
     (I : Type u) [Category.{u} I] :
-    PreservesColimitsOfShape I (smallEtaleModelGlobalSectionsForget B S hS F hF) :=
+    PreservesColimitsOfShape I (Stacks.AlgebraicGeometry.Space.smallEtaleModelGlobalSectionsForget B S hS F hF) :=
   ModuleCat.forget₂PreservesColimitsOfShape _ _
 
 /-- The model counterpart of
 `AlgebraicGeometry.Space.preservesFiniteColimits_smallEtaleGlobalSectionsForget`. -/
-theorem preservesFiniteColimits_smallEtaleModelGlobalSectionsForget :
-    PreservesFiniteColimits (smallEtaleModelGlobalSectionsForget B S hS F hF) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_smallEtaleModelGlobalSectionsForget :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.smallEtaleModelGlobalSectionsForget B S hS F hF) :=
   ⟨fun _ _ _ ↦ ModuleCat.forget₂PreservesColimitsOfShape _ _⟩
 
 /-- The model counterpart of
 `AlgebraicGeometry.Space.preservesFiniteLimits_smallEtaleGlobalSectionsForget`. -/
-theorem preservesFiniteLimits_smallEtaleModelGlobalSectionsForget :
-    PreservesFiniteLimits (smallEtaleModelGlobalSectionsForget B S hS F hF) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_smallEtaleModelGlobalSectionsForget :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.smallEtaleModelGlobalSectionsForget B S hS F hF) :=
   ⟨fun _ _ _ ↦ inferInstance⟩
 
 /-- Transport of `𝒪_F`-modules to the equi-universe model is an additive functor: on underlying
 presheaves it is restriction along the equivalence, which does not touch the addition. -/
-theorem additive_modulesEquivModelModules_functor :
-    (modulesEquivModelModules B S hS F hF).functor.Additive :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.additive_modulesEquivModelModules_functor :
+    (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.Additive :=
   ⟨rfl⟩
 
 /-! ### The abelian-group comparison of global sections with the model -/
 
-attribute [local instance] preservesColimitsOfShape_smallEtaleGlobalSectionsForget
-  preservesFiniteColimits_smallEtaleGlobalSectionsForget
-  preservesFiniteLimits_smallEtaleGlobalSectionsForget
-  preservesColimitsOfShape_smallEtaleModelGlobalSectionsForget
-  preservesFiniteColimits_smallEtaleModelGlobalSectionsForget
-  preservesFiniteLimits_smallEtaleModelGlobalSectionsForget
-  additive_modulesEquivModelModules_functor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesColimitsOfShape_smallEtaleGlobalSectionsForget
+  Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_smallEtaleGlobalSectionsForget
+  Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_smallEtaleGlobalSectionsForget
+  Stacks.AlgebraicGeometry.Space.preservesColimitsOfShape_smallEtaleModelGlobalSectionsForget
+  Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_smallEtaleModelGlobalSectionsForget
+  Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_smallEtaleModelGlobalSectionsForget
+  Stacks.AlgebraicGeometry.Space.additive_modulesEquivModelModules_functor
 
 /-- **Global sections of `𝒪_F`-modules, read in abelian groups, are the global sections of their
 transports to the equi-universe model, lifted to the universe of the objects of the small étale
@@ -296,20 +296,20 @@ The content is
 `Stacks.Cohomology.SiteModules.ModelComparison.sectionsRestrictUliftAddEquiv`; everything else is
 the observation that both sides are the compatible families of sections with their pointwise
 addition, so the comparison is natural on the nose. -/
-def smallEtaleGlobalSectionsForgetModelIso :
+def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForgetModelIso :
     globalSectionsFunctor.{u + 1, u, u, u}
-          (ringSheaf (smallEtaleRingedSite B S hS F hF).O) ⋙
-        smallEtaleGlobalSectionsForget B S hS F hF ≅
-      (modulesEquivModelModules B S hS F hF).functor ⋙
+          (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF ≅
+      (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor ⋙
         globalSectionsFunctor.{u, u, u, u}
-            (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) ⋙
-          smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
+            (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O) ⋙
+          Stacks.AlgebraicGeometry.Space.smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
             AddCommGrpCat.uliftFunctor.{u + 1, u} :=
   NatIso.ofComponents
     (fun M ↦ AddEquiv.toAddCommGrpIso
-      (ModelComparison.sectionsRestrictUliftAddEquiv (smallEtaleModelTopology B S hS F)
-        (smallEtaleModelEquivalence B S hS F)
-        (ringSheaf (smallEtaleRingedSite B S hS F hF).O) M))
+      (ModelComparison.sectionsRestrictUliftAddEquiv (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F)
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) M))
     (by intro M N f; rfl)
 
 /-! ### Stacks 073E at module universe `u` on the small étale site -/
@@ -324,42 +324,42 @@ moved past `CategoryTheory.Functor.rightDerived` by
 `Stacks.Cohomology.ColimitsOfCohomology.rightDerivedCompExactIso`, and the precomposition by the
 equivalence `AlgebraicGeometry.Space.modulesEquivModelModules` by
 `Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso`. -/
-def smallEtaleDerivedGlobalSectionsForgetModelIso (p : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS F hF
+def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedGlobalSectionsForgetModelIso (p : ℕ) :
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS F hF
     letI : Abelian (SheafOfModules.{u}
-        (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O)) :=
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O)) :=
       moduleSheavesAbelian.{u, u, u, u} _
     letI : EnoughInjectives (SheafOfModules.{u}
-        (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O)) :=
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O)) :=
       moduleSheavesEnoughInjectives.{u, u, u, u} _
     (globalSectionsFunctor.{u + 1, u, u, u}
-          (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).rightDerived p ⋙
-        smallEtaleGlobalSectionsForget B S hS F hF ≅
-      (modulesEquivModelModules B S hS F hF).functor ⋙
+          (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).rightDerived p ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF ≅
+      (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor ⋙
         globalModuleCohomology.{u, u, u, u}
-            (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) p ⋙
-          smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
+            (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O) p ⋙
+          Stacks.AlgebraicGeometry.Space.smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
             AddCommGrpCat.uliftFunctor.{u + 1, u} := by
-  have := hasInjectiveResolutions_modules B S hS F hF
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS F hF
   letI : Abelian (SheafOfModules.{u}
-      (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O)) :=
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O)) :=
     moduleSheavesAbelian.{u, u, u, u} _
   letI : EnoughInjectives (SheafOfModules.{u}
-      (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O)) :=
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O)) :=
     moduleSheavesEnoughInjectives.{u, u, u, u} _
   refine (Stacks.Cohomology.ColimitsOfCohomology.rightDerivedCompExactIso
       (globalSectionsFunctor.{u + 1, u, u, u}
-        (ringSheaf (smallEtaleRingedSite B S hS F hF).O))
-      (smallEtaleGlobalSectionsForget B S hS F hF) p).symm ≪≫ ?_
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF) p).symm ≪≫ ?_
   refine Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
-      (smallEtaleGlobalSectionsForgetModelIso B S hS F hF) p ≪≫ ?_
+      (Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForgetModelIso B S hS F hF) p ≪≫ ?_
   refine Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso
-      (modulesEquivModelModules B S hS F hF).functor _ p ≪≫ ?_
+      (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor _ p ≪≫ ?_
   exact Functor.isoWhiskerLeft _
     (Stacks.Cohomology.ColimitsOfCohomology.rightDerivedCompExactIso
       (globalSectionsFunctor.{u, u, u, u}
-        (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O))
-      (smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
         AddCommGrpCat.uliftFunctor.{u + 1, u}) p)
 
 /-- **Stacks 073E at module coefficients, in the universe `u` of the structure rings, on the small
@@ -372,67 +372,67 @@ equi-universe model is
 `AlgebraicGeometry.Space.isIso_colimit_post_globalModuleCohomology_smallEtaleModel`, and the
 passage back is `AlgebraicGeometry.Space.smallEtaleDerivedGlobalSectionsForgetModelIso` together
 with the fact that `forget₂ (ModuleCat _) AddCommGrpCat` reflects isomorphisms. -/
-theorem isIso_colimit_post_smallEtaleModuleCohomology_typeU
-    (hqc : IsQuasiCompactSpace B S hS F)
-    (hqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_colimit_post_smallEtaleModuleCohomology_typeU
+    (hqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS F)
+    (hqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ F)
     (p : ℕ) {I : Type u} [SmallCategory I] [IsFiltered I]
-    (D : I ⥤ Modules.{u, u} B S hS F hF) :
-    have := hasInjectiveResolutions_modules B S hS F hF
+    (D : I ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) :
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS F hF
     IsIso (colimit.post D
       ((globalSectionsFunctor.{u + 1, u, u, u}
-        (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).rightDerived p)) := by
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).rightDerived p)) := by
   intro _
   let : Abelian (SheafOfModules.{u}
-      (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O)) :=
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O)) :=
     moduleSheavesAbelian.{u, u, u, u} _
   let : EnoughInjectives (SheafOfModules.{u}
-      (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O)) :=
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O)) :=
     moduleSheavesEnoughInjectives.{u, u, u, u} _
-  have hmo := isIso_colimit_post_globalModuleCohomology_smallEtaleModel.{u, u}
-    B S hS hZ F hF hqc hqs p (D ⋙ (modulesEquivModelModules B S hS F hF).functor)
-  have hΦ : IsIso (colimit.post D (modulesEquivModelModules B S hS F hF).functor) :=
+  have hmo := Stacks.AlgebraicGeometry.Space.isIso_colimit_post_globalModuleCohomology_smallEtaleModel.{u, u}
+    B S hS hZ F hF hqc hqs p (D ⋙ (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor)
+  have hΦ : IsIso (colimit.post D (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor) :=
     inferInstance
-  have hE : IsIso (colimit.post (D ⋙ (modulesEquivModelModules B S hS F hF).functor)
+  have hE : IsIso (colimit.post (D ⋙ (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor)
       (globalModuleCohomology.{u, u, u, u}
-          (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) p ⋙
-        smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
+          (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O) p ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
           AddCommGrpCat.uliftFunctor.{u + 1, u})) := by
     rw [← colimit.post_post]
     infer_instance
-  have hD : IsIso (colimit.post D ((modulesEquivModelModules B S hS F hF).functor ⋙
+  have hD : IsIso (colimit.post D ((Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor ⋙
       globalModuleCohomology.{u, u, u, u}
-          (ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) p ⋙
-        smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
+          (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O) p ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtaleModelGlobalSectionsForget B S hS F hF ⋙
           AddCommGrpCat.uliftFunctor.{u + 1, u})) :=
     Stacks.Cohomology.ColimitsOfCohomology.isIso_colimit_post_of_equivalence_comp D
-      (modulesEquivModelModules B S hS F hF) _
+      (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF) _
   have hforget : IsIso (colimit.post D
       ((globalSectionsFunctor.{u + 1, u, u, u}
-            (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).rightDerived p ⋙
-        smallEtaleGlobalSectionsForget B S hS F hF)) :=
+            (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).rightDerived p ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF)) :=
     Stacks.Cohomology.isIso_colimit_post_of_natIso D _ _
-      (smallEtaleDerivedGlobalSectionsForgetModelIso B S hS F hF p).symm
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedGlobalSectionsForgetModelIso B S hS F hF p).symm
   rw [← colimit.post_post] at hforget
-  have : IsIso ((smallEtaleGlobalSectionsForget B S hS F hF).map
+  have : IsIso ((Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF).map
       (colimit.post D ((globalSectionsFunctor.{u + 1, u, u, u}
-        (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).rightDerived p))) :=
-    IsIso.of_isIso_comp_left (colimit.post (D ⋙ _) (smallEtaleGlobalSectionsForget B S hS F hF)) _
-  exact isIso_of_reflects_iso _ (smallEtaleGlobalSectionsForget B S hS F hF)
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).rightDerived p))) :=
+    IsIso.of_isIso_comp_left (colimit.post (D ⋙ _) (Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF)) _
+  exact isIso_of_reflects_iso _ (Stacks.AlgebraicGeometry.Space.smallEtaleGlobalSectionsForget B S hS F hF)
 
 /-- **Stacks 073E at module coefficients, in the universe `u` of the structure rings**, as
 preservation of the colimit. This is the form a consumer that needs the colimit cocone uses; the
 content is `AlgebraicGeometry.Space.isIso_colimit_post_smallEtaleModuleCohomology_typeU`. -/
-theorem preservesColimit_smallEtaleModuleCohomology_typeU
-    (hqc : IsQuasiCompactSpace B S hS F)
-    (hqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesColimit_smallEtaleModuleCohomology_typeU
+    (hqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS F)
+    (hqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ F)
     (p : ℕ) {I : Type u} [SmallCategory I] [IsFiltered I]
-    (D : I ⥤ Modules.{u, u} B S hS F hF) :
-    have := hasInjectiveResolutions_modules B S hS F hF
+    (D : I ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) :
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS F hF
     PreservesColimit D
       ((globalSectionsFunctor.{u + 1, u, u, u}
-        (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).rightDerived p) :=
-  have := hasInjectiveResolutions_modules B S hS F hF
-  have := isIso_colimit_post_smallEtaleModuleCohomology_typeU B S hS hZ F hF hqc hqs p D
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).rightDerived p) :=
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS F hF
+  have := Stacks.AlgebraicGeometry.Space.isIso_colimit_post_smallEtaleModuleCohomology_typeU B S hS hZ F hF hqc hqs p D
   preservesColimit_of_isIso_post _ _
 
 end AlgebraicGeometry.Space

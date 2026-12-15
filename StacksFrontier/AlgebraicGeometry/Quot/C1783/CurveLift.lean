@@ -58,14 +58,16 @@ Neither flatness nor finite presentation of `f'` is used.
 * [Stacks Project, Tag 09MW](https://stacks.math.columbia.edu/tag/09MW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AffineBase (isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup)
 
 universe u
 
 namespace AlgebraicGeometry.C1783
+open scoped _root_.AlgebraicGeometry
 
 
 attribute [local instance] Stacks.Thickenings.hasExtAbelianSheaf
@@ -75,11 +77,11 @@ attribute [local instance] Stacks.Thickenings.hasExtAbelianSheaf
 Then the second cohomology of the ideal sheaf of `i`, restricted to `X`, vanishes: the ideal sheaf
 is a quasi-coherent `𝒪_{X'}`-module, and quasi-coherent cohomology vanishes above the fibre
 dimension ([Stacks, Tag 0E7D]). -/
-private theorem forall_eq_zero_cohomology_two_idealAddSheafOnSub {X X' T' : Scheme.{u}} (i : X ⟶ X')
-    (hi : Stacks.Thickenings.IsFirstOrderThickening i) (f' : X' ⟶ T') [IsAffine T']
-    [IsProper f'] (hdim : ∀ t : T', topologicalKrullDim (f'.fiber t) ≤ 1)
+private theorem forall_eq_zero_cohomology_two_idealAddSheafOnSub {X X' T' : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ X')
+    (hi : Stacks.Thickenings.IsFirstOrderThickening i) (f' : X' ⟶ T') [AlgebraicGeometry.IsAffine T']
+    [AlgebraicGeometry.IsProper f'] (hdim : ∀ t : T', topologicalKrullDim (f'.fiber t) ≤ 1)
     (x : Sheaf.H.{u} (Stacks.Thickenings.idealAddSheafOnSub i) 2) : x = 0 := by
-  have : IsClosedImmersion i := hi.1
+  have : AlgebraicGeometry.IsClosedImmersion i := hi.1
   have := Stacks.AlgebraicGeometry.ClosedImmersionTFAE.isQuasicoherent_idealSheaf i
   have hdim' : ∀ t : T', topologicalKrullDim (f'.fiber t) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
     simpa using hdim
@@ -94,12 +96,12 @@ private theorem forall_eq_zero_cohomology_two_idealAddSheafOnSub {X X' T' : Sche
 If `i : X ⟶ X'` is a first-order thickening whose ideal sheaf has vanishing second cohomology,
 every invertible `𝒪_X`-module is the pullback of an invertible `𝒪_{X'}`-module
 ([Stacks, Tag 0C6R]). -/
-private theorem exists_isInvertibleModule_pullback_iso {X X' : Scheme.{u}} (i : X ⟶ X')
+private theorem exists_isInvertibleModule_pullback_iso {X X' : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsFirstOrderThickening i)
     (h2 : ∀ x : Sheaf.H.{u} (Stacks.Thickenings.idealAddSheafOnSub i) 2, x = 0)
     (L : X.Modules) [hL : Stacks.Ample.IsInvertibleModule X L] :
     ∃ (L' : X'.Modules) (_ : Stacks.Ample.IsInvertibleModule X' L'),
-      Nonempty ((Scheme.Modules.pullback i).obj L' ≅ L) := by
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L' ≅ L) := by
   obtain ⟨c, hc⟩ :=
     Stacks.PuncturedSpectrumPicard.surjective_schemePullbackClass_of_forall_eq_zero i hi h2
       (Stacks.SheafOfModules.picardClass X.presheaf
@@ -109,12 +111,12 @@ private theorem exists_isInvertibleModule_pullback_iso {X X' : Scheme.{u}} (i : 
     (Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ _ _).1 hc⟩
 
 /-- Pulling back along `g` and then `h`, for `g ≫ h = k`, is pulling back along `k`. -/
-private noncomputable def pullbackCompEqIso {A B C : Scheme.{u}} (g : A ⟶ B) (h : B ⟶ C) (k : A ⟶ C)
+private noncomputable def pullbackCompEqIso {A B C : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B) (h : B ⟶ C) (k : A ⟶ C)
     (e : g ≫ h = k) (M : C.Modules) :
     (modulePullback g.toLRSHom.toShHom).obj ((modulePullback h.toLRSHom.toShHom).obj M) ≅
       (modulePullback k.toLRSHom.toShHom).obj M :=
-  (Scheme.Modules.pullbackComp g h).app M ≪≫
-    eqToIso (congrArg (fun q : A ⟶ C => (Scheme.Modules.pullback q).obj M) e)
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp g h).app M ≪≫
+    eqToIso (congrArg (fun q : A ⟶ C => (AlgebraicGeometry.Scheme.Modules.pullback q).obj M) e)
 
 /-- **Relative ampleness descends along a thickening.** Let `i : X ⟶ X'` be a closed immersion
 which is surjective, let `f' : X' ⟶ S` be quasi-compact, and let `L'` be an invertible
@@ -122,10 +124,10 @@ which is surjective, let `f' : X' ⟶ S` be quasi-compact, and let `L'` be an in
 relative to `i ≫ f'`. Then `L'` is ample relative to `f'`. Over an affine open `V` of `S` the
 restriction of `i` to the preimages of `V` is a surjective closed immersion, and ampleness ascends
 along it ([Stacks, Tag 09MW]). -/
-private theorem isRelativelyAmple_of_pullback_iso {X X' S : Scheme.{u}} (i : X ⟶ X')
-    [IsClosedImmersion i] [Surjective i] (f' : X' ⟶ S) [QuasiCompact f'] (L' : X'.Modules)
+private theorem isRelativelyAmple_of_pullback_iso {X X' S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ X')
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.Surjective i] (f' : X' ⟶ S) [AlgebraicGeometry.QuasiCompact f'] (L' : X'.Modules)
     [Stacks.Ample.IsInvertibleModule X' L'] (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
-    (e : (Scheme.Modules.pullback i).obj L' ≅ L)
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback i).obj L' ≅ L)
     (hL : Stacks.RelativeAmple.IsRelativelyAmple (i ≫ f') L) :
     Stacks.RelativeAmple.IsRelativelyAmple f' L' := by
   refine ⟨inferInstance, fun V hV => ?_⟩
@@ -133,14 +135,14 @@ private theorem isRelativelyAmple_of_pullback_iso {X X' S : Scheme.{u}} (i : X �
   have hhomeo : IsHomeomorph (i ∣_ W).base := by
     rw [isHomeomorph_iff_isEmbedding_surjective]
     exact ⟨(i ∣_ W).isClosedEmbedding.isEmbedding,
-      (IsZariskiLocalAtTarget.restrict (P := @Surjective) ‹Surjective i› W).surj⟩
+      (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.Surjective) ‹AlgebraicGeometry.Surjective i› W).surj⟩
   refine Stacks.AmpleThickeningLimit.isAmple_of_isAmple_modulePullback_of_isHomeomorph (i ∣_ W)
     _ hhomeo ?_
   have h := hL.2 V hV
   change Stacks.Ample.IsAmple (i ⁻¹ᵁ W).toScheme
     ((modulePullback (i ⁻¹ᵁ W).ι.toLRSHom.toShHom).obj L) at h
   refine (Stacks.RelativeVeryAmple.isAmple_congr _ _ ?_).mpr h
-  exact pullbackCompEqIso (i ∣_ W) W.ι ((i ⁻¹ᵁ W).ι ≫ i) (morphismRestrict_ι i W) L' ≪≫
+  exact pullbackCompEqIso (i ∣_ W) W.ι ((i ⁻¹ᵁ W).ι ≫ i) (AlgebraicGeometry.morphismRestrict_ι i W) L' ≪≫
     (pullbackCompEqIso (i ⁻¹ᵁ W).ι i _ rfl L').symm ≪≫
     (modulePullback (i ⁻¹ᵁ W).ι.toLRSHom.toShHom).mapIso e
 
@@ -150,16 +152,16 @@ the core of [Stacks, Tag 0DPJ]. Let `i : X ⟶ X'` be a first-order thickening a
 most one. Then every invertible `𝒪_X`-module `L` ample relative to `i ≫ f'` is, up to
 isomorphism, the pullback `i^* L'` of an invertible `𝒪_{X'}`-module `L'` ample relative to
 `f'`. -/
-theorem exists_lift_isRelativelyAmple_of_isFirstOrderThickening {X X' T' : Scheme.{u}}
+theorem exists_lift_isRelativelyAmple_of_isFirstOrderThickening {X X' T' : AlgebraicGeometry.Scheme.{u}}
     (i : X ⟶ X') (hi : Stacks.Thickenings.IsFirstOrderThickening i) (f' : X' ⟶ T')
-    [IsAffine T'] [IsProper f'] (hdim : ∀ t : T', topologicalKrullDim (f'.fiber t) ≤ 1)
+    [AlgebraicGeometry.IsAffine T'] [AlgebraicGeometry.IsProper f'] (hdim : ∀ t : T', topologicalKrullDim (f'.fiber t) ≤ 1)
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hL : Stacks.RelativeAmple.IsRelativelyAmple (i ≫ f') L) :
     ∃ (L' : X'.Modules) (_ : Stacks.Ample.IsInvertibleModule X' L'),
-      Nonempty ((Scheme.Modules.pullback i).obj L' ≅ L) ∧
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L' ≅ L) ∧
         Stacks.RelativeAmple.IsRelativelyAmple f' L' := by
-  have : IsClosedImmersion i := hi.1
-  have : Surjective i := ⟨hi.isThickening.2⟩
+  have : AlgebraicGeometry.IsClosedImmersion i := hi.1
+  have : AlgebraicGeometry.Surjective i := ⟨hi.isThickening.2⟩
   obtain ⟨L', hL', ⟨e⟩⟩ := exists_isInvertibleModule_pullback_iso i hi
     (forall_eq_zero_cohomology_two_idealAddSheafOnSub i hi f' hdim) L
   exact ⟨L', hL', ⟨e⟩, isRelativelyAmple_of_pullback_iso i f' L' L e hL⟩
@@ -167,3 +169,4 @@ theorem exists_lift_isRelativelyAmple_of_isFirstOrderThickening {X X' T' : Schem
 end AlgebraicGeometry.C1783
 
 end
+end Stacks

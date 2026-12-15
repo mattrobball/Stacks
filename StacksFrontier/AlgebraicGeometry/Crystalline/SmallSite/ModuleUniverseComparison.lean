@@ -176,6 +176,7 @@ What is **not** proved:
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -186,8 +187,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u₁ v₁ r m t u
 
@@ -373,7 +374,7 @@ in the module universe, so only the universe of the module changes. -/
 structure IsFiniteLocallyFreeQuasicoherentCrystal (M : SmallSite.ModuleSheaf S) : Prop where
   /-- The module is quasi-coherent, which is what it is for it to be a crystal in quasi-coherent
   modules. -/
-  isQuasicoherentOnSite : M.IsQuasicoherentOnSite
+  isQuasicoherentOnSite : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)
   /-- The module is finite locally free. -/
   isFiniteLocallyFree : SheafOfModules.IsFiniteLocallyFreeOnSite M
 
@@ -388,7 +389,7 @@ sections commutes with restriction to a slice site, so the covering on whose mem
 is globally presented serves for the lift as well; this is
 `SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'`. -/
 theorem isQuasicoherentOnSite_moduleULift {F : SheafOfModules.{u} (structureSheaf S)}
-    (h : F.IsQuasicoherentOnSite) : ((moduleULift S).obj F).IsQuasicoherentOnSite :=
+    (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((moduleULift S).obj F)) :=
   SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'.{u + 1, u, u, u, u + 1} h
 
 /-- **Finite local freeness transfers along the comparison functor.**  On the members of a
@@ -433,3 +434,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

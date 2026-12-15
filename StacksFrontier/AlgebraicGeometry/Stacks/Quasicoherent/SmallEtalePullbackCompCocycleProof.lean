@@ -99,13 +99,15 @@ transposes are.
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -280,7 +282,7 @@ public theorem smallEtalePullbackFactoredCompIso_assoc :
         isoWhiskerRight (smallEtalePullbackFactoredCompIso B b c bc hbc)
             (SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)) ≪≫
           smallEtalePullbackFactoredCompIso B a bc abc habc := by
-  have key := Adjunction.leftAdjointUniq_ofNatIsoRight_comp_assoc
+  have key := CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp_assoc
     (SheafOfModules.pullbackPushforwardAdjunction.{u} (smallEtaleStructureMapRing B c))
     (SheafOfModules.pullbackPushforwardAdjunction.{u} (smallEtaleStructureMapRing B b))
     (SheafOfModules.pullbackPushforwardAdjunction.{u} (smallEtaleStructureMapRing B a))
@@ -292,7 +294,7 @@ public theorem smallEtalePullbackFactoredCompIso_assoc :
     (smallEtalePushforwardRightCompIso B ab c abc habc')
     (smallEtalePushforwardRightCompIso B a bc abc habc)
     (smallEtalePushforwardRightCompIso_assoc B a b c bc hbc ab hab abc habc habc')
-  simp only [Adjunction.leftAdjointUniq_ofNatIsoRight_comp,
+  simp only [CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp,
     ← smallEtalePullbackFactoredCompIso_eq_leftAdjointCompIso] at key
   exact key
 
@@ -321,3 +323,4 @@ end Cocycle
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

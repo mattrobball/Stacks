@@ -47,13 +47,15 @@ Noetherian space apply; Tag 0556 and Tag 054I carry the conclusion back.
 
 public section
 
-open CategoryTheory Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-open TopologicalSpace Limits
+open _root_.TopologicalSpace Limits
 
 noncomputable section
 
@@ -61,18 +63,18 @@ noncomputable section
 finite presentation over a Noetherian affine base: write the ring as the filtered colimit of
 the subalgebras generated over `ℤ` by its finite subsets, each of which is Noetherian, and
 descend the morphism to a finite stage. -/
-theorem exists_noetherian_model {X : Scheme.{u}} (R : CommRingCat.{u})
-    (f : X ⟶ Spec R) (hf : AlgebraicGeometry.FinitePresentation f) :
-    ∃ (Y₀ X₀ : Scheme.{u}) (g : Spec R ⟶ Y₀) (f₀ : X₀ ⟶ Y₀),
+theorem exists_noetherian_model {X : AlgebraicGeometry.Scheme.{u}} (R : CommRingCat.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec R) (hf : AlgebraicGeometry.FinitePresentation f) :
+    ∃ (Y₀ X₀ : AlgebraicGeometry.Scheme.{u}) (g : AlgebraicGeometry.Spec R ⟶ Y₀) (f₀ : X₀ ⟶ Y₀),
       TopologicalSpace.NoetherianSpace Y₀ ∧ AlgebraicGeometry.FinitePresentation f₀ ∧
       Nonempty (Over.mk f ≅ (Over.pullback g).obj (Over.mk f₀)) := by
-  let D := R.finiteSubalgebras.op ⋙ Scheme.Spec
-  let cBase := Scheme.Spec.mapCone R.finiteSubalgebrasCocone.op
-  let c : Cone D := { pt := Spec R, π := cBase.π }
+  let D := (Stacks.CommRingCat.finiteSubalgebras R).op ⋙ AlgebraicGeometry.Scheme.Spec
+  let cBase := AlgebraicGeometry.Scheme.Spec.mapCone (Stacks.CommRingCat.finiteSubalgebrasCocone R).op
+  let c : Cone D := { pt := AlgebraicGeometry.Spec R, π := cBase.π }
   have hc : IsLimit c := by
     change IsLimit cBase
-    exact isLimitOfPreserves _ R.finiteSubalgebrasIsColimit.op
-  let : ∀ i, IsAffine (D.obj i) := fun i => inferInstanceAs (IsAffine (Spec _))
+    exact isLimitOfPreserves _ (Stacks.CommRingCat.finiteSubalgebrasIsColimit R).op
+  let : ∀ i, AlgebraicGeometry.IsAffine (D.obj i) := fun i => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   obtain ⟨i, Xi, hXi, e⟩ :=
     LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc (Over.mk f) hf
   refine ⟨D.obj i, Xi.left, c.π.app i, Xi.hom, ?_, hXi, e⟩
@@ -80,20 +82,20 @@ theorem exists_noetherian_model {X : Scheme.{u}} (R : CommRingCat.{u})
     (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset _)
   let := Algebra.FiniteType.isNoetherianRing ℤ (Algebra.adjoin ℤ (i.unop : Set R))
   change TopologicalSpace.NoetherianSpace
-    (Spec (CommRingCat.of (Algebra.adjoin ℤ (i.unop : Set R))))
+    (AlgebraicGeometry.Spec (CommRingCat.of (Algebra.adjoin ℤ (i.unop : Set R))))
   infer_instance
 
-private theorem componentCount_eq_of_iso {Y : Scheme.{u}} {X X' : Over Y} (e : X ≅ X') :
+private theorem componentCount_eq_of_iso {Y : AlgebraicGeometry.Scheme.{u}} {X X' : Over Y} (e : X ≅ X') :
     geometricIrreducibleComponentCount X.hom =
       geometricIrreducibleComponentCount X'.hom := by
   funext y
   let K := SeparableClosure (Y.residueField y)
   let e₁ := (Over.pullback (Y.fromSpecResidueField y)).mapIso e
-  let e₂ := (Over.pullback (Spec.map (CommRingCat.ofHom
+  let e₂ := (Over.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap (Y.residueField y) K)))).mapIso e₁
   let e₃ : geometricFiber X.hom y K ≅ geometricFiber X'.hom y K :=
     (Over.forget _).mapIso e₂
-  let h := Scheme.homeoOfIso e₃
+  let h := AlgebraicGeometry.Scheme.homeoOfIso e₃
   apply Set.encard_congr; apply Equiv.symm
   exact (irreducibleComponentsEquivOfIsPreirreducibleFiber h h.continuous h.isOpenMap
     (fun y => (Set.subsingleton_singleton.preimage h.injective).isPreirreducible)
@@ -101,8 +103,8 @@ private theorem componentCount_eq_of_iso {Y : Scheme.{u}} {X X' : Over Y} (e : X
 
 private theorem isLocallyConstructible_componentCount_spec
     (H0554 : IrreducibleComponentsLowerBoundAfterShrinking.{u})
-    (H0559 : GeometricallyIrreducibleAfterShrinking.{u}) {X : Scheme.{u}}
-    (R : CommRingCat.{u}) (f : X ⟶ Spec R) (hf : AlgebraicGeometry.FinitePresentation f) (n : ℕ∞) :
+    (H0559 : GeometricallyIrreducibleAfterShrinking.{u}) {X : AlgebraicGeometry.Scheme.{u}}
+    (R : CommRingCat.{u}) (f : X ⟶ AlgebraicGeometry.Spec R) (hf : AlgebraicGeometry.FinitePresentation f) (n : ℕ∞) :
     IsLocallyConstructible {y | geometricIrreducibleComponentCount f y = n} := by
   obtain ⟨Y₀, X₀, g, f₀, hY₀, hf₀, ⟨e⟩⟩ := exists_noetherian_model R f hf
   have := hY₀
@@ -125,7 +127,7 @@ statement does not have. Discharging both turns this into Tag 055B. -/
 public theorem isLocallyConstructible_geometricIrreducibleComponentCount_fiber
     (H0554 : IrreducibleComponentsLowerBoundAfterShrinking.{u})
     (H0559 : GeometricallyIrreducibleAfterShrinking.{u})
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : AlgebraicGeometry.FinitePresentation f) (n : ℕ∞) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hf : AlgebraicGeometry.FinitePresentation f) (n : ℕ∞) :
     IsLocallyConstructible {y : Y | geometricIrreducibleComponentCount f y = n} := by
   have := hf.1
   have := hf.2.1
@@ -153,9 +155,10 @@ public theorem isLocallyConstructible_geometricIrreducibleComponentCount_fiber
     (geometricIrreducibleComponentCount f
       ((Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y)) = n)
   have he := congrArg (fun k : (Y.affineCover.f i).opensRange.toScheme ⟶ Y => k y)
-    (Scheme.Hom.isoOpensRange_inv_comp (Y.affineCover.f i))
+    (AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp (Y.affineCover.f i))
   rw [show (Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y) = y.val from he]
 
 end
 
 end AlgebraicGeometry
+end Stacks

@@ -37,11 +37,13 @@ Finally `Spec (κ(p) ⊗[R] Ω)` is the fibre of `Spec Ω ⟶ Spec R` over `p`, 
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **One prime after a field base change of a purely inseparable fibre.**  Let `C` be an
 `R`-algebra whose only prime over the prime `p` of `R` is `r`, with `κ(r)/κ(p)` purely
@@ -91,3 +93,4 @@ theorem subsingleton_primeSpectrum_tensorProduct_field_of_isPurelyInseparable
   exact congrArg Subtype.val h
 
 end Algebra
+end Stacks

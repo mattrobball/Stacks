@@ -35,15 +35,17 @@ corresponding law for the direct images, which is what
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Functor
+open _root_.CategoryTheory Functor
 
 universe u
 
 namespace CategoryTheory
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- Transporting the third adjunction of `Adjunction.leftAdjointCompIso` along an equality of
 indices: the transport of the left adjoints on one side matches the transport of the right
@@ -53,8 +55,8 @@ theorem leftAdjointCompIso_congr {C₀ C₁ C₂ : Type*} [Category* C₀] [Cate
     {F₀₁ : C₀ ⥤ C₁} {F₁₂ : C₁ ⥤ C₂} {G₁₀ : C₁ ⥤ C₀} {G₂₁ : C₂ ⥤ C₁}
     (adj₀₁ : F₀₁ ⊣ G₁₀) (adj₁₂ : F₁₂ ⊣ G₂₁)
     {a₁ a₂ : α} (h : a₁ = a₂) (e : G₂₁ ⋙ G₁₀ ≅ R a₁) :
-    leftAdjointCompIso adj₀₁ adj₁₂ (adj a₁) e ≪≫ eqToIso (congrArg L h) =
-      leftAdjointCompIso adj₀₁ adj₁₂ (adj a₂) (e ≪≫ eqToIso (congrArg R h)) := by
+    Adjunction.leftAdjointCompIso adj₀₁ adj₁₂ (adj a₁) e ≪≫ eqToIso (congrArg L h) =
+      Adjunction.leftAdjointCompIso adj₀₁ adj₁₂ (adj a₂) (e ≪≫ eqToIso (congrArg R h)) := by
   subst h
   simp
 
@@ -134,3 +136,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

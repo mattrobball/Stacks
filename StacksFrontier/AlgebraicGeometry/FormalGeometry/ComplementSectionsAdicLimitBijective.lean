@@ -89,7 +89,7 @@ exactness of the top row at `M` enters only through `r ∘ i = 0`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -250,8 +250,8 @@ public theorem exact_lim_adicLocalCohomologyZero_restriction [Module.Finite A M]
       (adicComplementRestrictionNat A I J hJ D M)
       zero_comp
       (adicLocalCohomologyZeroNat_comp_restriction A I J hJ D M)
-      (ShortComplex.exact_of_exact_evaluation _ fun n => ?_)
-      (ShortComplex.exact_of_exact_evaluation _
+      (CategoryTheory.ShortComplex.exact_of_exact_evaluation _ fun n => ?_)
+      (CategoryTheory.ShortComplex.exact_of_exact_evaluation _
         (exact_evaluation_adicLocalCohomologyZeroNat A I J hJ D M))
       (isMittagLeffler_forget_adicQuotientLocalCohomologySystem A I J M hV 0))
   rw [ShortComplex.moduleCat_exact_iff]

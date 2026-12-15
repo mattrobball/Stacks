@@ -47,7 +47,7 @@ finishes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules Opposite
 
 universe u
@@ -123,33 +123,33 @@ theorem pointMatrix_conj_natTensorPowEndConj (T : Scheme.{u}) (n : ℕ)
         (ULift.up.{u, 0} c, ULift.up.{u, 0} e) (ULift.up.{u, 0} k) (ULift.up.{u, 0} l)
       = ∏ j, pointMatrix Ψ.hom (ULift.up.{u, 0} (c j), ULift.up.{u, 0} (e j))
           (ULift.up.{u, 0} (k j)) (ULift.up.{u, 0} (l j)) := by
-  have hstep₁ : MonoidalClosed.pointMap
+  have hstep₁ : CategoryTheory.MonoidalClosed.pointMap
         (endAlgebraCongr (natTensorPowFreeIso T (n + 1) (n + 1))).inv
         (MonoidalClosed.uncurry' (matIncl (S := T)
           (ULift.up.{u, 0} c, ULift.up.{u, 0} e)))
       = natTensorPowFam (n + 1) fun j => MonoidalClosed.uncurry' (matIncl (S := T)
           (ULift.up.{u, 0} (c j), ULift.up.{u, 0} (e j))) := by
-    rw [endAlgebraCongr, MonoidalClosed.internalEndCongr_inv,
-      MonoidalClosed.pointMap_internalEndCongr]
+    rw [endAlgebraCongr, CategoryTheory.MonoidalClosed.internalEndCongr_inv,
+      CategoryTheory.MonoidalClosed.pointMap_internalEndCongr]
     exact conj_natTensorPowFreeIso_uncurry'_matIncl T (n + 1) (n + 1) c e
   have hstep₂ := pointMap_natTensorPowEndConj
     (isFiniteLocallyFree_free (S := T) (ULift.{u, 0} (Fin (n + 1)))) Ψ n
     (fun j => MonoidalClosed.uncurry' (matIncl (S := T)
       (ULift.up.{u, 0} (c j), ULift.up.{u, 0} (e j))))
-  have hmain : MonoidalClosed.pointMap (natTensorPowEndConjFree T n Ψ).hom
+  have hmain : CategoryTheory.MonoidalClosed.pointMap (natTensorPowEndConjFree T n Ψ).hom
         (MonoidalClosed.uncurry' (matIncl (S := T)
           (ULift.up.{u, 0} c, ULift.up.{u, 0} e)))
       = (natTensorPowFreeIso T (n + 1) (n + 1)).inv ≫ (natTensorPowFam (n + 1)
-          fun j => MonoidalClosed.pointMap Ψ.hom (MonoidalClosed.uncurry' (matIncl (S := T)
+          fun j => CategoryTheory.MonoidalClosed.pointMap Ψ.hom (MonoidalClosed.uncurry' (matIncl (S := T)
             (ULift.up.{u, 0} (c j), ULift.up.{u, 0} (e j))))) ≫
           (natTensorPowFreeIso T (n + 1) (n + 1)).hom := by
-    change MonoidalClosed.pointMap
+    change CategoryTheory.MonoidalClosed.pointMap
         ((endAlgebraCongr (natTensorPowFreeIso T (n + 1) (n + 1))).inv ≫
           (natTensorPowEndConj (isFiniteLocallyFree_free
             (ULift.{u, 0} (Fin (n + 1)))) Ψ n).hom ≫
           (endAlgebraCongr (natTensorPowFreeIso T (n + 1) (n + 1))).hom) _ = _
-    rw [MonoidalClosed.pointMap_trans, MonoidalClosed.pointMap_trans, hstep₁, hstep₂,
-      endAlgebraCongr, MonoidalClosed.pointMap_internalEndCongr]
+    rw [CategoryTheory.MonoidalClosed.pointMap_trans, CategoryTheory.MonoidalClosed.pointMap_trans, hstep₁, hstep₂,
+      endAlgebraCongr, CategoryTheory.MonoidalClosed.pointMap_internalEndCongr]
   rw [pointMatrix, hmain, freeDualMatrix_eq_freeEndMatrixEquiv T (Fin (n + 1) → Fin (n + 1)),
     freeEndMatrixEquiv_natTensorPowFam T (n + 1) (n + 1) _ k l]
   refine Finset.prod_congr rfl fun j _ => ?_
@@ -159,7 +159,7 @@ theorem pointMatrix_conj_natTensorPowEndConj (T : Scheme.{u}) (n : ℕ)
 `Mat_{n+1}(𝒪_T)` fixes Saltman's projector.** -/
 theorem pointMap_natTensorPowEndConj_altProjFree (T : Scheme.{u}) (n : ℕ)
     (Ψ : matrixAlgebra T (n + 1) ≅ matrixAlgebra T (n + 1)) :
-    MonoidalClosed.pointMap (natTensorPowEndConjFree T n Ψ).hom (altProjFree T (n + 1))
+    CategoryTheory.MonoidalClosed.pointMap (natTensorPowEndConjFree T n Ψ).hom (altProjFree T (n + 1))
       = altProjFree T (n + 1) := by
   refine freeDualMatrix_injective ?_
   rw [freeDualMatrix_pointMap]

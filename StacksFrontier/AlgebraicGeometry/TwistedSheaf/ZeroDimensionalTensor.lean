@@ -120,7 +120,7 @@ namespace TensorProduct
 /-- **Tensoring with a basis of a free rank-one module is bijective.** If `c ↦ c • b` is a
 bijection `R → B` then `x ↦ x ⊗ b` is a bijection `A → A ⊗[R] B`, being the right unitor
 `A ≅ A ⊗[R] R` followed by that bijection in the second factor. -/
-theorem bijective_tmul_right {R A B : Type u} [CommRing R] [AddCommGroup A] [Module R A]
+theorem _root_.Stacks.TensorProduct.bijective_tmul_right {R A B : Type u} [CommRing R] [AddCommGroup A] [Module R A]
     [AddCommGroup B] [Module R B] (b : B) (hb : Function.Bijective fun c : R => c • b) :
     Function.Bijective fun x : A => x ⊗ₜ[R] b := by
   let e : R ≃ₗ[R] B := LinearEquiv.ofBijective (LinearMap.toSpanSingleton R B b) hb
@@ -259,7 +259,7 @@ variable {X : Scheme.{u}}
 
 /-- The sections of a sheaf of modules over an open set form a module over the sections of the
 structure sheaf over that open set. -/
-noncomputable local instance (moduleSheaf : X.Modules) (openSet : X.Opens) :
+noncomputable local instance _root_.Stacks.AlgebraicGeometry.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpCarrierCarrierRingCatObjFunctorIsSheafGrothendieckTopologyRingCatSheafObjVal_stacksFrontier (moduleSheaf : X.Modules) (openSet : X.Opens) :
     Module (X.presheaf.obj (op openSet)) (moduleSheaf.val.obj (op openSet)) :=
   (moduleSheaf.val.obj (op openSet)).isModule
 
@@ -270,15 +270,15 @@ declared type is `AlgebraicGeometry.Scheme.Modules`, which makes the section not
 and the module structure on sections available on it. A bare ascription
 `(tensorSheaf X.toRingedSpace G M : X.Modules)` is forgotten before the `Γ` notation is
 resolved. -/
-noncomputable abbrev tensorModules (G M : X.Modules) : X.Modules :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.tensorModules (G M : X.Modules) : X.Modules :=
   (((Stacks.SheafOfModules.Tensor.sheafTensor
     ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (G)).obj (M))
 
 /-! ### The support of a tensor product -/
 
 /-- Off the support of a sheaf of modules its stalk has no nonzero element. -/
-theorem SheafOfModules.subsingleton_stalk_of_notMem_supp (G : X.Modules) {y : X}
-    (hy : y ∉ SheafOfModules.supp G) : Subsingleton (grpStalk X.toRingedSpace G.val y) :=
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.subsingleton_stalk_of_notMem_supp (G : X.Modules) {y : X}
+    (hy : y ∉ Stacks.SheafOfModules.supp G) : Subsingleton (grpStalk X.toRingedSpace G.val y) :=
   have h : ∀ z : grpStalk X.toRingedSpace G.val y, z = 0 := fun z => by
     by_contra hne
     exact hy ⟨z, hne⟩
@@ -287,37 +287,37 @@ theorem SheafOfModules.subsingleton_stalk_of_notMem_supp (G : X.Modules) {y : X}
 /-- **The support of a tensor product is contained in the support of either factor.** The stalk
 of the tensor product at `y` is the tensor product of the stalks (Tag 01CB), which has no
 nonzero element once one factor has none. -/
-theorem notMem_supp_tensorSheaf_of_notMem_supp (G M : X.Modules) {y : X}
-    (hy : y ∉ SheafOfModules.supp G) :
-    y ∉ SheafOfModules.supp (tensorModules G M) := by
+theorem _root_.Stacks.AlgebraicGeometry.notMem_supp_tensorSheaf_of_notMem_supp (G M : X.Modules) {y : X}
+    (hy : y ∉ Stacks.SheafOfModules.supp G) :
+    y ∉ Stacks.SheafOfModules.supp (Stacks.AlgebraicGeometry.tensorModules G M) := by
   intro ⟨c, hc⟩
   exact hc ((subsingleton_grpStalk_tensorSheaf G M y
-    (SheafOfModules.subsingleton_stalk_of_notMem_supp G hy)).elim _ _)
+    (Stacks.AlgebraicGeometry.SheafOfModules.subsingleton_stalk_of_notMem_supp G hy)).elim _ _)
 
 /-! ### Tensoring a section with a fixed section of the second factor -/
 
 /-- **Tensoring with a fixed section of `M`.** For a section `a` of `M` over `W` and an open
 `V ≤ W`, this is the map `s ↦ s ⊗ a|_V` on sections, landing in the sheafified tensor
 product. -/
-noncomputable def tmulSection (G M : X.Modules) (W : X.Opens) (a : Γ(M, W))
-    (V : X.Opens) (hVW : V ≤ W) (s : Γ(G, V)) : Γ(tensorModules G M, V) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.tmulSection (G M : X.Modules) (W : X.Opens) (a : Γ(M, W))
+    (V : X.Opens) (hVW : V ≤ W) (s : Γ(G, V)) : Γ(Stacks.AlgebraicGeometry.tensorModules G M, V) :=
   toTensorSheafSection X.toRingedSpace G M (op V)
     (s ⊗ₜ[X.presheaf.obj (op V)] ((M.val).restrictₛₗ ((homOfLE hVW).op)) a)
 
 /-- Tensoring with a fixed section `a` of `M` is additive in the section of `G`. -/
-theorem tmulSection_add (G M : X.Modules) (W : X.Opens) (a : Γ(M, W))
+theorem _root_.Stacks.AlgebraicGeometry.tmulSection_add (G M : X.Modules) (W : X.Opens) (a : Γ(M, W))
     (V : X.Opens) (hVW : V ≤ W) (s s' : Γ(G, V)) :
-    tmulSection G M W a V hVW (s + s')
-      = tmulSection G M W a V hVW s + tmulSection G M W a V hVW s' :=
+    Stacks.AlgebraicGeometry.tmulSection G M W a V hVW (s + s')
+      = Stacks.AlgebraicGeometry.tmulSection G M W a V hVW s + Stacks.AlgebraicGeometry.tmulSection G M W a V hVW s' :=
   (congrArg (toTensorSheafSection X.toRingedSpace G M (op V))
       (TensorProduct.add_tmul s s' (((M.val).restrictₛₗ ((homOfLE hVW).op)) a))).trans
     (toTensorSheafSection_add X.toRingedSpace G M (op V) _ _)
 
 /-- Tensoring with a fixed section `a` of `M` is linear over the sections of the structure
 sheaf. -/
-theorem tmulSection_smul (G M : X.Modules) (W : X.Opens) (a : Γ(M, W))
+theorem _root_.Stacks.AlgebraicGeometry.tmulSection_smul (G M : X.Modules) (W : X.Opens) (a : Γ(M, W))
     (V : X.Opens) (hVW : V ≤ W) (r : Γ(X, V)) (s : Γ(G, V)) :
-    tmulSection G M W a V hVW (r • s) = r • tmulSection G M W a V hVW s :=
+    Stacks.AlgebraicGeometry.tmulSection G M W a V hVW (r • s) = r • Stacks.AlgebraicGeometry.tmulSection G M W a V hVW s :=
   (congrArg (toTensorSheafSection X.toRingedSpace G M (op V))
       (TensorProduct.smul_tmul' (R := X.presheaf.obj (op V)) r s
         (((M.val).restrictₛₗ ((homOfLE hVW).op)) a))).trans
@@ -325,22 +325,22 @@ theorem tmulSection_smul (G M : X.Modules) (W : X.Opens) (a : Γ(M, W))
       (s ⊗ₜ[X.presheaf.obj (op V)] ((M.val).restrictₛₗ ((homOfLE hVW).op)) a))
 
 /-- Tensoring with a fixed section `a` of `M` commutes with restriction along `V ≤ V'`. -/
-theorem tmulSection_map (G M : X.Modules) (W : X.Opens) (a : Γ(M, W))
+theorem _root_.Stacks.AlgebraicGeometry.tmulSection_map (G M : X.Modules) (W : X.Opens) (a : Γ(M, W))
     (V V' : X.Opens) (hVV' : V ≤ V') (hV'W : V' ≤ W) (s : Γ(G, V')) :
-    tmulSection G M W a V (hVV'.trans hV'W) (G.presheaf.map (homOfLE hVV').op s)
-      = (tensorModules G M).presheaf.map (homOfLE hVV').op
-          (tmulSection G M W a V' hV'W s) :=
+    Stacks.AlgebraicGeometry.tmulSection G M W a V (hVV'.trans hV'W) (G.presheaf.map (homOfLE hVV').op s)
+      = (Stacks.AlgebraicGeometry.tensorModules G M).presheaf.map (homOfLE hVV').op
+          (Stacks.AlgebraicGeometry.tmulSection G M W a V' hV'W s) :=
   have hcomp := secRestr_secRestr (X := X.toRingedSpace) M.val hV'W hVV' a
   have key : (((G.val).restrictₛₗ ((homOfLE hVV').op)) s)
         ⊗ₜ[X.presheaf.obj (op V)]
         (((M.val).restrictₛₗ ((homOfLE (hVV'.trans hV'W)).op)) a)
-      = ((PresheafOfModules.tensorObj (O := (X.toRingedSpace).presheaf) (G.val)
+      = ((Stacks.PresheafOfModules.tensorObj (O := (X.toRingedSpace).presheaf) (G.val)
             (M.val)).restrictₛₗ ((homOfLE hVV').op)).toAddMonoidHom
           (s ⊗ₜ[X.presheaf.obj (op V')]
             ((M.val).restrictₛₗ ((homOfLE hV'W).op)) a) :=
     (congrArg (fun z => (((G.val).restrictₛₗ ((homOfLE hVV').op)) s)
         ⊗ₜ[X.presheaf.obj (op V)] z) hcomp).trans
-      (PresheafOfModules.tensorObj_restrictₛₗ_tmul
+      (Stacks.PresheafOfModules.tensorObj_restrictₛₗ_tmul
         (O := X.toRingedSpace.presheaf) (F := G.val) (G := M.val) (homOfLE hVV').op s
         (((M.val).restrictₛₗ ((homOfLE hV'W).op)) a)).symm
   (congrArg (toTensorSheafSection X.toRingedSpace G M (op V)) key).trans
@@ -356,23 +356,23 @@ on the sections over every open inside `W i`.
 The agreement condition the glueing needs is free: over an open inside two distinct members the
 sections of `G ⊗ M` form a subsingleton, the support of `G ⊗ M` being contained in that of
 `G`. -/
-theorem exists_hom_app_eq_tmulSection (G M : X.Modules) {ι : Type u} (W : ι → X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.exists_hom_app_eq_tmulSection (G M : X.Modules) {ι : Type u} (W : ι → X.Opens)
     (hW : ∀ x : X, ∃ i, x ∈ W i) (a : ∀ i, Γ(M, W i))
-    (hdisj : ∀ i j, i ≠ j → ∀ y : X, y ∈ W i → y ∈ W j → y ∉ SheafOfModules.supp G) :
-    ∃ φ : G ⟶ tensorModules G M, ∀ (i : ι) (V : X.Opens) (h : V ≤ W i) (s : Γ(G, V)),
-      φ.app V s = tmulSection G M (W i) (a i) V h s := by
+    (hdisj : ∀ i j, i ≠ j → ∀ y : X, y ∈ W i → y ∈ W j → y ∉ Stacks.SheafOfModules.supp G) :
+    ∃ φ : G ⟶ Stacks.AlgebraicGeometry.tensorModules G M, ∀ (i : ι) (V : X.Opens) (h : V ≤ W i) (s : Γ(G, V)),
+      φ.app V s = Stacks.AlgebraicGeometry.tmulSection G M (W i) (a i) V h s := by
   refine Stacks.AlgebraicGeometry.ModuleLimits.exists_hom_app_eq_of_cover W hW
-    (fun i V h => tmulSection G M (W i) (a i) V h)
-    (fun i V h => tmulSection_add G M (W i) (a i) V h)
-    (fun i V h => tmulSection_smul G M (W i) (a i) V h)
-    (fun i V V' h hV' => tmulSection_map G M (W i) (a i) V V' h hV') ?_
+    (fun i V h => Stacks.AlgebraicGeometry.tmulSection G M (W i) (a i) V h)
+    (fun i V h => Stacks.AlgebraicGeometry.tmulSection_add G M (W i) (a i) V h)
+    (fun i V h => Stacks.AlgebraicGeometry.tmulSection_smul G M (W i) (a i) V h)
+    (fun i V V' h hV' => Stacks.AlgebraicGeometry.tmulSection_map G M (W i) (a i) V V' h hV') ?_
   intro i j V hi hj m
   by_cases hij : i = j
   · subst hij
     rfl
-  · have : Subsingleton Γ(tensorModules G M, V) :=
-      subsingleton_sections_of_avoiding_support (tensorModules G M) V fun y hy =>
-        notMem_supp_tensorSheaf_of_notMem_supp G M (hdisj i j hij y (hi hy) (hj hy))
+  · have : Subsingleton Γ(Stacks.AlgebraicGeometry.tensorModules G M, V) :=
+      Stacks.AlgebraicGeometry.subsingleton_sections_of_avoiding_support (Stacks.AlgebraicGeometry.tensorModules G M) V fun y hy =>
+        Stacks.AlgebraicGeometry.notMem_supp_tensorSheaf_of_notMem_supp G M (hdisj i j hij y (hi hy) (hj hy))
     exact Subsingleton.elim _ _
 
 /-! ### An invertible sheaf has a local basis -/
@@ -383,21 +383,21 @@ stalk: `Stacks.SheafOfModules.exists_tensorPairing_eq_unitSection` produces the 
 pair of sections and
 `Stacks.SheafOfModules.bijective_smul_germ_of_tensorPairing_eq_unitSection` reads off the
 germ. -/
-theorem exists_germ_basis_of_isInvertible
-    (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_germ_basis_of_isInvertible
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] (x : X) :
     ∃ (W : X.Opens) (hx : x ∈ W) (a : M.val.obj (op W)),
       Function.Bijective fun c : ringStalk X.toRingedSpace x =>
         c • grpGerm X.toRingedSpace M.val x W hx a := by
   have hloc : ∀ z : X.toRingedSpace.carrier, IsLocalRing (ringStalk X.toRingedSpace z) :=
     fun z => X.isLocalRing z
   have hM : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property M :=
+      (Stacks.structureSheafRing X.toRingedSpace).property M :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property M).2 ‹_›
+      (Stacks.structureSheafRing X.toRingedSpace).property M).2 ‹_›
   obtain ⟨N, ⟨ψ⟩⟩ := (Stacks.SheafOfModules.isInvertible_iff_exists_tensor_iso_unit
     (O := X.toRingedSpace.presheaf)
-    (hO := (structureSheafRing X.toRingedSpace).property) M).mp hM
+    (hO := (Stacks.structureSheafRing X.toRingedSpace).property) M).mp hM
   obtain ⟨W, hxW, a, b, hab⟩ := Stacks.SheafOfModules.exists_tensorPairing_eq_unitSection ψ x
   exact ⟨W, hxW, a, (Stacks.SheafOfModules.bijective_smul_germ_of_tensorPairing_eq_unitSection
     ψ a b hab x hxW).2⟩
@@ -407,24 +407,24 @@ theorem exists_germ_basis_of_isInvertible
 /-- **An invertible sheaf does not move a coherent sheaf with zero-dimensional support**:
 `ℱ ⊗_{𝒪_X} ℳ ≅ ℱ`. This is [Stacks, Tag 0AYT] at rank one, which is what the base case of Tag
 0BEM's induction asks for; see the module docstring for the construction. -/
-theorem nonempty_tensorModulesIso_of_topologicalKrullDim_supp_le_zero [IsLocallyNoetherian X]
-    (G : X.Modules) [G.IsCoherent]
-    (hG : topologicalKrullDim (SheafOfModules.supp G) ≤ 0) (M : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] :
-    Nonempty (tensorModules G M ≅ G) := by
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_tensorModulesIso_of_topologicalKrullDim_supp_le_zero [IsLocallyNoetherian X]
+    (G : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent G)]
+    (hG : topologicalKrullDim (Stacks.SheafOfModules.supp G) ≤ 0) (M : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] :
+    Nonempty (Stacks.AlgebraicGeometry.tensorModules G M ≅ G) := by
   classical
-  choose N hxN hN using fun x : ↥(SheafOfModules.supp G) =>
-    exists_open_neighborhood_meets_support_singleton G hG x
-  choose T hxT a hbasis using fun x : ↥(SheafOfModules.supp G) =>
-    exists_germ_basis_of_isInvertible M (x : X)
-  have : G.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
-  let C : X.Opens := ⟨(SheafOfModules.supp G)ᶜ, (SheafOfModules.isClosed_supp G).isOpen_compl⟩
-  let W : Option ↥(SheafOfModules.supp G) → X.Opens := fun i => i.elim C fun x => N x ⊓ T x
+  choose N hxN hN using fun x : ↥(Stacks.SheafOfModules.supp G) =>
+    Stacks.AlgebraicGeometry.exists_open_neighborhood_meets_support_singleton G hG x
+  choose T hxT a hbasis using fun x : ↥(Stacks.SheafOfModules.supp G) =>
+    Stacks.AlgebraicGeometry.exists_germ_basis_of_isInvertible M (x : X)
+  have : G.IsFiniteType := Stacks.Root.SheafOfModules.IsCoherent.isFiniteType
+  let C : X.Opens := ⟨(Stacks.SheafOfModules.supp G)ᶜ, (Stacks.SheafOfModules.isClosed_supp G).isOpen_compl⟩
+  let W : Option ↥(Stacks.SheafOfModules.supp G) → X.Opens := fun i => i.elim C fun x => N x ⊓ T x
   have hW : ∀ y : X, ∃ i, y ∈ W i := fun y => by
-    by_cases hy : y ∈ SheafOfModules.supp G
+    by_cases hy : y ∈ Stacks.SheafOfModules.supp G
     · exact ⟨some ⟨y, hy⟩, hxN ⟨y, hy⟩, hxT ⟨y, hy⟩⟩
     · exact ⟨none, hy⟩
-  have hdisj : ∀ i j, i ≠ j → ∀ y : X, y ∈ W i → y ∈ W j → y ∉ SheafOfModules.supp G := by
+  have hdisj : ∀ i j, i ≠ j → ∀ y : X, y ∈ W i → y ∈ W j → y ∉ Stacks.SheafOfModules.supp G := by
     intro i j hij y hi hj hys
     match i, j with
     | none, _ => exact hi hys
@@ -432,20 +432,20 @@ theorem nonempty_tensorModulesIso_of_topologicalKrullDim_supp_le_zero [IsLocally
     | some x, some x' =>
       exact hij (congrArg some (Subtype.ext
         ((hN x y hi.1 hys).symm.trans (hN x' y hj.1 hys))))
-  obtain ⟨φ, hφ⟩ := exists_hom_app_eq_tmulSection G M W hW
+  obtain ⟨φ, hφ⟩ := Stacks.AlgebraicGeometry.exists_hom_app_eq_tmulSection G M W hW
     (fun i => match i with
       | none => 0
       | some x => M.presheaf.map (homOfLE (inf_le_right : N x ⊓ T x ≤ T x)).op (a x)) hdisj
   have hiso : IsIso φ := by
     refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_stalk φ fun y => ?_
     rw [ConcreteCategory.isIso_iff_bijective]
-    by_cases hy : y ∈ SheafOfModules.supp G
+    by_cases hy : y ∈ Stacks.SheafOfModules.supp G
     · refine bijective_stalkMapL_of_germ_basis G M φ (W (some ⟨y, hy⟩)) _
         (fun V h s => hφ (some ⟨y, hy⟩) V h s) y ⟨hxN ⟨y, hy⟩, hxT ⟨y, hy⟩⟩ ?_
       exact (grpGerm_restrictₛₗ M (inf_le_right : N ⟨y, hy⟩ ⊓ T ⟨y, hy⟩ ≤ T ⟨y, hy⟩) y
         ⟨hxN ⟨y, hy⟩, hxT ⟨y, hy⟩⟩ (a ⟨y, hy⟩)) ▸ hbasis ⟨y, hy⟩
     · exact bijective_stalkMapL_of_subsingleton G M φ y
-        (SheafOfModules.subsingleton_stalk_of_notMem_supp G hy)
+        (Stacks.AlgebraicGeometry.SheafOfModules.subsingleton_stalk_of_notMem_supp G hy)
   exact ⟨(asIso φ).symm⟩
 
 /-- **The base case of Tag 0BEM's induction, discharged.** This is
@@ -455,25 +455,25 @@ shape the hypothesis `hbase` of
 descent measure is `AlgebraicGeometry.natDimSupp`, and vanishing of it forces the dimension of
 the support to be at most zero, because a scheme proper over a field has finite dimension
 (`AlgebraicGeometry.coe_natDimSupp_eq`). -/
-noncomputable def tensorInvertibleIso_of_natDimSupp (k : Type u) [Field k] {X : Scheme.{u}}
+noncomputable def _root_.Stacks.AlgebraicGeometry.tensorInvertibleIso_of_natDimSupp (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (G : X.Modules)
-    (hG : SheafOfModules.IsCoherent G) (hG0 : natDimSupp G = 0) (M : X.Modules)
-    (hM : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M) :
+    (hG : Stacks.Root.SheafOfModules.IsCoherent G) (hG0 : Stacks.AlgebraicGeometry.natDimSupp G = 0) (M : X.Modules)
+    (hM : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M) :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
           (X.ringCatSheaf.property)⟩).obj (G)).obj (M)) :
       X.Modules) ≅ G := by
-  have : G.IsCoherent := hG
-  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M := hM
+  have : (Stacks.Root.SheafOfModules.IsCoherent G) := hG
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M := hM
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hdim : topologicalKrullDim (SheafOfModules.supp G) ≤ 0 := by
-    by_cases hsupp : SheafOfModules.supp G = ∅
-    · rw [(topologicalKrullDim_supp_eq_bot_iff G).2 hsupp]
+  have hdim : topologicalKrullDim (Stacks.SheafOfModules.supp G) ≤ 0 := by
+    by_cases hsupp : Stacks.SheafOfModules.supp G = ∅
+    · rw [(Stacks.AlgebraicGeometry.topologicalKrullDim_supp_eq_bot_iff G).2 hsupp]
       exact bot_le
-    · rw [← coe_natDimSupp_eq k f G hsupp, hG0]
+    · rw [← Stacks.AlgebraicGeometry.coe_natDimSupp_eq k f G hsupp, hG0]
       simp
   exact Classical.choice
-    (nonempty_tensorModulesIso_of_topologicalKrullDim_supp_le_zero G hdim M)
+    (Stacks.AlgebraicGeometry.nonempty_tensorModulesIso_of_topologicalKrullDim_supp_le_zero G hdim M)
 
 /-- **[Stacks, Tag 0BEM] from `hstep` alone.** The Euler characteristics of the twists
 `ℱ ⊗ 𝓛_1^{⊗ n_1} ⊗ ⋯ ⊗ 𝓛_r^{⊗ n_r}` of a coherent sheaf on a proper scheme over a field are the
@@ -484,33 +484,33 @@ This is `AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_natDimSupp` wi
 hypothesis `hbase` discharged by `AlgebraicGeometry.tensorInvertibleIso_of_natDimSupp`. The
 remaining hypothesis `hstep` is the source's own first-difference identity, which it obtains
 from a regular meromorphic section of `𝓛_i` and its ideal of denominators. -/
-theorem exists_eulerPolynomial_twistedSheaf_of_hstep (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_hstep (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ} (L : Fin r → X.Modules)
-    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
-    (hstep : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), natDimSupp G ≠ 0 →
+    [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
+    (hstep : ∀ (G : X.Modules) (hG : Stacks.Root.SheafOfModules.IsCoherent G), Stacks.AlgebraicGeometry.natDimSupp G ≠ 0 →
       ∀ i : Fin r,
-      ∃ (G₁ G₂ : X.Modules) (hG₁ : SheafOfModules.IsCoherent G₁)
-        (hG₂ : SheafOfModules.IsCoherent G₂),
-        natDimSupp G₁ < natDimSupp G ∧ natDimSupp G₂ < natDimSupp G ∧
+      ∃ (G₁ G₂ : X.Modules) (hG₁ : Stacks.Root.SheafOfModules.IsCoherent G₁)
+        (hG₂ : Stacks.Root.SheafOfModules.IsCoherent G₂),
+        Stacks.AlgebraicGeometry.natDimSupp G₁ < Stacks.AlgebraicGeometry.natDimSupp G ∧ Stacks.AlgebraicGeometry.natDimSupp G₂ < Stacks.AlgebraicGeometry.natDimSupp G ∧
         ∀ n : Fin r → ℤ,
-          (@eulerCharacteristic k _ X f _ (twistedSheaf G L (Function.update n i (n i + 1)))
-              (@twistedSheaf_isCoherent X r G L _ hG _) : ℚ)
-            - (@eulerCharacteristic k _ X f _ (twistedSheaf G L n)
-                (@twistedSheaf_isCoherent X r G L _ hG n) : ℚ)
-            = (@eulerCharacteristic k _ X f _ (twistedSheaf G₁ L n)
-                (@twistedSheaf_isCoherent X r G₁ L _ hG₁ n) : ℚ)
-              - (@eulerCharacteristic k _ X f _ (twistedSheaf G₂ L n)
-                  (@twistedSheaf_isCoherent X r G₂ L _ hG₂ n) : ℚ))
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F) :
+          (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf G L (Function.update n i (n i + 1)))
+              (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r G L _ hG _) : ℚ)
+            - (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf G L n)
+                (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r G L _ hG n) : ℚ)
+            = (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf G₁ L n)
+                (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r G₁ L _ hG₁ n) : ℚ)
+              - (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf G₂ L n)
+                  (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r G₂ L _ hG₂ n) : ℚ))
+    (F : X.Modules) (hF : Stacks.Root.SheafOfModules.IsCoherent F) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
-        topologicalKrullDim (SheafOfModules.supp F)) ∧
+        topologicalKrullDim (Stacks.SheafOfModules.supp F)) ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
-        = (@eulerCharacteristic k _ X f _ (twistedSheaf F L n)
-            (@twistedSheaf_isCoherent X r F L _ hF n) : ℚ) :=
-  exists_eulerPolynomial_twistedSheaf_of_tensorInvertibleIso L k f natDimSupp
-    (fun G hG hG0 M hM => tensorInvertibleIso_of_natDimSupp k f G hG hG0 M hM)
-    hstep F hF fun hsupp => le_of_eq (coe_natDimSupp_eq k f F hsupp)
+        = (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf F L n)
+            (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r F L _ hF n) : ℚ) :=
+  Stacks.AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_tensorInvertibleIso L k f Stacks.AlgebraicGeometry.natDimSupp
+    (fun G hG hG0 M hM => Stacks.AlgebraicGeometry.tensorInvertibleIso_of_natDimSupp k f G hG hG0 M hM)
+    hstep F hF fun hsupp => le_of_eq (Stacks.AlgebraicGeometry.coe_natDimSupp_eq k f F hsupp)
 
 end AlgebraicGeometry
 

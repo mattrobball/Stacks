@@ -40,13 +40,15 @@ compatibility hypothesis here.
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Smoothness at a point of a scheme over an affine base, from an adically formally smooth
 localization of the base ring.**  Let `g : Y ⟶ Spec R` be flat and locally of finite
@@ -61,13 +63,13 @@ base supplied: the prime below is the contraction of `q`
 (`AlgebraicGeometry.asIdeal_base_eq_comap_of_ringEquiv_localizationAtPrime`), and the local ring
 of `Spec R` there is the localization of `R`. -/
 theorem smoothAt_of_formallySmoothNAdic_localizationAtPrime_germ {R : CommRingCat.{u}}
-    {Y : Scheme.{u}} (g : Y ⟶ Spec R) [LocallyOfFinitePresentation g] [Flat g] (y : Y)
-    [IsDomain ((Spec R).presheaf.stalk (g.base y))]
-    [IsDiscreteValuationRing ((Spec R).presheaf.stalk (g.base y))]
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.Flat g] (y : Y)
+    [IsDomain ((AlgebraicGeometry.Spec R).presheaf.stalk (g.base y))]
+    [IsDiscreteValuationRing ((AlgebraicGeometry.Spec R).presheaf.stalk (g.base y))]
     [IsDomain (Y.presheaf.stalk y)] [IsDiscreteValuationRing (Y.presheaf.stalk y)]
     {T : Type v} [CommRing T] [Algebra R T] {q : Ideal T} [q.IsPrime]
     (φ : Y.presheaf.stalk y ≃+* Localization.AtPrime q)
-    (hφ : ∀ r : R, φ (((Scheme.ΓSpecIso R).inv ≫ g.appTop ≫
+    (hφ : ∀ r : R, φ (((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ g.appTop ≫
         Y.presheaf.germ ⊤ y trivial).hom r) =
       algebraMap T (Localization.AtPrime q) (algebraMap R T r))
     (hsm : RingHom.FormallySmoothNAdic.{u, u, v}
@@ -91,7 +93,7 @@ theorem smoothAt_of_formallySmoothNAdic_localizationAtPrime_germ {R : CommRingCa
       (Localization.AtPrime (q.comap (algebraMap R T)))
       (Localization.AtPrime (g.base y).asIdeal)
   refine smoothAt_of_formallySmoothNAdic_localRingHom g y rfl
-    (eloc.toRingEquiv.trans (Spec.stalkIso R (g.base y)).commRingCatIsoToRingEquiv.symm)
+    (eloc.toRingEquiv.trans (AlgebraicGeometry.Spec.stalkIso R (g.base y)).commRingCatIsoToRingEquiv.symm)
     φ.symm (fun a => ?_) hsm
   have hgerm := DFunLike.congr_fun
     (CommRingCat.hom_ext_iff.mp (germ_structureMap_eq g y)) a
@@ -105,3 +107,4 @@ theorem smoothAt_of_formallySmoothNAdic_localizationAtPrime_germ {R : CommRingCa
 end AlgebraicGeometry
 
 end
+end Stacks

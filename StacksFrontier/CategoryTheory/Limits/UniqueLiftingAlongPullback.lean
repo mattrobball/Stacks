@@ -33,11 +33,13 @@ or only faithful and full on morphisms over `Z`, and preserves pullbacks.
   pullbacks which is full on morphisms over the target.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory.Limits
 
 universe v u v' u'
 
@@ -68,17 +70,17 @@ private theorem lifting_cond_of_isos {A B V A' B' PA PB : C} (εA : A' ≅ PA) (
   · rw [Category.assoc, Category.assoc, Category.assoc, Iso.eq_inv_comp]
 
 /-- Unique lifting along `w` may be checked on the chosen pullbacks. -/
-theorem of_pullback [HasPullback p w] [HasPullback q w]
-    (h : ∀ φ : pullback p w ⟶ pullback q w, φ ≫ pullback.snd q w = pullback.snd p w →
-      ∃! ψ : X ⟶ Y, ψ ≫ q = p ∧ pullback.fst p w ≫ ψ = φ ≫ pullback.fst q w) :
+theorem of_pullback [Limits.HasPullback p w] [Limits.HasPullback q w]
+    (h : ∀ φ : Limits.pullback p w ⟶ Limits.pullback q w, φ ≫ Limits.pullback.snd q w = Limits.pullback.snd p w →
+      ∃! ψ : X ⟶ Y, ψ ≫ q = p ∧ Limits.pullback.fst p w ≫ ψ = φ ≫ Limits.pullback.fst q w) :
     UniqueLiftingAlong w p q := by
   intro X' Y' a p' b q' hX hY φ hφ
   let εX := hX.isoPullback
   let εY := hY.isoPullback
-  have hεXf : εX.hom ≫ pullback.fst p w = a := hX.isoPullback_hom_fst
-  have hεXs : εX.hom ≫ pullback.snd p w = p' := hX.isoPullback_hom_snd
-  have hεYf : εY.hom ≫ pullback.fst q w = b := hY.isoPullback_hom_fst
-  have hεYs : εY.hom ≫ pullback.snd q w = q' := hY.isoPullback_hom_snd
+  have hεXf : εX.hom ≫ Limits.pullback.fst p w = a := hX.isoPullback_hom_fst
+  have hεXs : εX.hom ≫ Limits.pullback.snd p w = p' := hX.isoPullback_hom_snd
+  have hεYf : εY.hom ≫ Limits.pullback.fst q w = b := hY.isoPullback_hom_fst
+  have hεYs : εY.hom ≫ Limits.pullback.snd q w = q' := hY.isoPullback_hom_snd
   obtain ⟨hcond, key⟩ := lifting_cond_of_isos εX εY hεXf hεXs hεYf hεYs hφ
   obtain ⟨ψ, ⟨hψ₁, hψ₂⟩, huniq⟩ := h _ hcond
   exact ⟨ψ, ⟨hψ₁, (key ψ).2 hψ₂⟩, fun χ hχ ↦ huniq χ ⟨hχ.1, (key χ).1 hχ.2⟩⟩
@@ -115,34 +117,34 @@ theorem of_iso_of_eq (h : UniqueLiftingAlong w p q) {X₁ Y₁ : C} (eX : X₁ �
 
 /-- Unique lifting along `w` transports along a fully faithful functor which preserves the
 relevant pullbacks. -/
-theorem map [HasPullback p w] [HasPullback q w] (F : C ⥤ D) [F.Full] [F.Faithful]
-    [PreservesLimit (cospan p w) F] [PreservesLimit (cospan q w) F]
+theorem map [Limits.HasPullback p w] [Limits.HasPullback q w] (F : C ⥤ D) [F.Full] [F.Faithful]
+    [Limits.PreservesLimit (Limits.cospan p w) F] [Limits.PreservesLimit (Limits.cospan q w) F]
     (h : UniqueLiftingAlong w p q) :
     UniqueLiftingAlong (F.map w) (F.map p) (F.map q) := by
   intro X' Y' a p' b q' hX hY φ hφ
-  have PX : IsPullback (F.map (pullback.fst p w)) (F.map (pullback.snd p w)) (F.map p)
+  have PX : IsPullback (F.map (Limits.pullback.fst p w)) (F.map (Limits.pullback.snd p w)) (F.map p)
       (F.map w) := (IsPullback.of_hasPullback p w).map F
-  have PY : IsPullback (F.map (pullback.fst q w)) (F.map (pullback.snd q w)) (F.map q)
+  have PY : IsPullback (F.map (Limits.pullback.fst q w)) (F.map (Limits.pullback.snd q w)) (F.map q)
       (F.map w) := (IsPullback.of_hasPullback q w).map F
   let εX := hX.isoIsPullback _ _ PX
   let εY := hY.isoIsPullback _ _ PY
-  have hεXf : εX.hom ≫ F.map (pullback.fst p w) = a := hX.isoIsPullback_hom_fst _ _ PX
-  have hεXs : εX.hom ≫ F.map (pullback.snd p w) = p' := hX.isoIsPullback_hom_snd _ _ PX
-  have hεYf : εY.hom ≫ F.map (pullback.fst q w) = b := hY.isoIsPullback_hom_fst _ _ PY
-  have hεYs : εY.hom ≫ F.map (pullback.snd q w) = q' := hY.isoIsPullback_hom_snd _ _ PY
+  have hεXf : εX.hom ≫ F.map (Limits.pullback.fst p w) = a := hX.isoIsPullback_hom_fst _ _ PX
+  have hεXs : εX.hom ≫ F.map (Limits.pullback.snd p w) = p' := hX.isoIsPullback_hom_snd _ _ PX
+  have hεYf : εY.hom ≫ F.map (Limits.pullback.fst q w) = b := hY.isoIsPullback_hom_fst _ _ PY
+  have hεYs : εY.hom ≫ F.map (Limits.pullback.snd q w) = q' := hY.isoIsPullback_hom_snd _ _ PY
   let φ'' := F.preimage (εX.inv ≫ φ ≫ εY.hom)
   have hφ''map : F.map φ'' = εX.inv ≫ φ ≫ εY.hom := F.map_preimage _
   obtain ⟨hcond', key'⟩ := lifting_cond_of_isos εX εY hεXf hεXs hεYf hεYs hφ
   rw [← hφ''map] at hcond' key'
-  have hcond : φ'' ≫ pullback.snd q w = pullback.snd p w := F.map_injective (by simpa using hcond')
+  have hcond : φ'' ≫ Limits.pullback.snd q w = Limits.pullback.snd p w := F.map_injective (by simpa using hcond')
   obtain ⟨ψ, ⟨hψ₁, hψ₂⟩, huniq⟩ :=
     h _ _ _ _ (IsPullback.of_hasPullback p w) (IsPullback.of_hasPullback q w) φ'' hcond
   have key : ∀ χ : X ⟶ Y, (a ≫ F.map χ = φ ≫ b ↔
-      pullback.fst p w ≫ χ = φ'' ≫ pullback.fst q w) := fun χ ↦
+      Limits.pullback.fst p w ≫ χ = φ'' ≫ Limits.pullback.fst q w) := fun χ ↦
     (key' (F.map χ)).trans <| by rw [← F.map_comp, ← F.map_comp, F.map_injective.eq_iff]
   refine ⟨F.map ψ, ⟨by rw [← F.map_comp, hψ₁], (key ψ).2 hψ₂⟩, fun χ hχ ↦ ?_⟩
   have hχ₁ : F.preimage χ ≫ q = p := F.map_injective (by rw [F.map_comp, F.map_preimage, hχ.1])
-  have hχ₂ : pullback.fst p w ≫ F.preimage χ = φ'' ≫ pullback.fst q w :=
+  have hχ₂ : Limits.pullback.fst p w ≫ F.preimage χ = φ'' ≫ Limits.pullback.fst q w :=
     (key _).1 (by rw [F.map_preimage]; exact hχ.2)
   rw [← huniq _ ⟨hχ₁, hχ₂⟩, F.map_preimage]
 
@@ -171,3 +173,4 @@ end UniqueLiftingAlong
 end CategoryTheory.Limits
 
 end
+end Stacks

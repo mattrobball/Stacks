@@ -91,15 +91,17 @@ them.
 * [Stacks Project, Tag 050N](https://stacks.math.columbia.edu/tag/050N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Being DM over a larger base implies being DM over the base.** If Construction A of `𝒳`
@@ -118,12 +120,12 @@ theorem isDMOver_of_isDMOver_changeBase
     (Stack.structureMorphism B S hS 𝒳), ?_⟩
   intro U y hy F hF he
   obtain ⟨e⟩ := he
-  obtain ⟨y', hy', he'⟩ := TwoFibreProductOver.representedFibre_structure_absolute
+  obtain ⟨y', hy', he'⟩ := CategoryTheory.TwoFibreProductOver.representedFibre_structure_absolute
     𝒳.val.val.p g U
     (Stack.structureMorphism B S hS 𝒳).hom.hom.w
     (Stack.structureMorphism B S' hS'
       (Stack.changeBaseAlgebraicStack B S S' hS hS' g 𝒳)).hom.hom.w
-    y hy (presheafOfCategories (F ⋙ typeToCat)).p e
+    y hy (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p e
   have hprop := h𝒳.2 (Over.mk (U.hom ≫ g)) y' hy' F hF he'
   exact (Space.holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_iff B U.left.obj S
       U.left.property hS
@@ -144,12 +146,12 @@ theorem isQuasiDMOver_of_isQuasiDMOver_changeBase
     Stack.IsQuasiDMOver B S hS 𝒳 := by
   intro U y hy F hF he
   obtain ⟨e⟩ := he
-  obtain ⟨y', hy', he'⟩ := TwoFibreProductOver.representedFibre_structure_absolute
+  obtain ⟨y', hy', he'⟩ := CategoryTheory.TwoFibreProductOver.representedFibre_structure_absolute
     𝒳.val.val.p g U
     (Stack.structureMorphism B S hS 𝒳).hom.hom.w
     (Stack.structureMorphism B S' hS'
       (Stack.changeBaseAlgebraicStack B S S' hS hS' g 𝒳)).hom.hom.w
-    y hy (presheafOfCategories (F ⋙ typeToCat)).p e
+    y hy (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p e
   have hprop := h𝒳 (Over.mk (U.hom ≫ g)) y' hy' F hF he'
   exact (Space.holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_iff B U.left.obj S
       U.left.property hS
@@ -170,12 +172,12 @@ theorem isSeparatedOver_of_isSeparatedOver_changeBase
     Stack.IsSeparatedOver B S hS 𝒳 := by
   intro U y hy F hF he
   obtain ⟨e⟩ := he
-  obtain ⟨y', hy', he'⟩ := TwoFibreProductOver.representedFibre_structure_absolute
+  obtain ⟨y', hy', he'⟩ := CategoryTheory.TwoFibreProductOver.representedFibre_structure_absolute
     𝒳.val.val.p g U
     (Stack.structureMorphism B S hS 𝒳).hom.hom.w
     (Stack.structureMorphism B S' hS'
       (Stack.changeBaseAlgebraicStack B S S' hS hS' g 𝒳)).hom.hom.w
-    y hy (presheafOfCategories (F ⋙ typeToCat)).p e
+    y hy (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p e
   have hprop := h𝒳 (Over.mk (U.hom ≫ g)) y' hy' F hF he'
   exact Space.isProper_spacesOverSmallerBaseFunctor_of B U.left.obj S U.left.property hS
     U.hom S' hS' g _ rfl F hF hprop
@@ -186,10 +188,10 @@ DM-ness over the terminal scheme `Spec ℤ` after `𝒳` has been viewed over it
 this is `AlgebraicGeometry.Stack.AlgebraicStacks.isDMOver_of_isDMOver_changeBase` at
 `S' = Spec ℤ`. The converse is not proved here. -/
 theorem isDMOver_of_isAbsolutelyDM
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : IsAbsolutelyDM B S hS hZ 𝒳) :
     Stack.IsDMOver B S hS 𝒳 :=
-  isDMOver_of_isDMOver_changeBase B S (⊤_ Scheme.{u}) hS hZ
+  isDMOver_of_isDMOver_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳 h𝒳
 
 /-- **A quasi-DM algebraic stack is quasi-DM over its base.** This is part (6) of Stacks 050D
@@ -197,10 +199,10 @@ implying part (2), the forward implication of the quasi-DM assertion of Stacks 0
 from `AlgebraicGeometry.Stack.AlgebraicStacks.isQuasiDMOver_of_isQuasiDMOver_changeBase` at
 `S' = Spec ℤ`. The converse is not proved here. -/
 theorem isQuasiDMOver_of_isAbsolutelyQuasiDM
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : IsAbsolutelyQuasiDM B S hS hZ 𝒳) :
     Stack.IsQuasiDMOver B S hS 𝒳 :=
-  isQuasiDMOver_of_isQuasiDMOver_changeBase B S (⊤_ Scheme.{u}) hS hZ
+  isQuasiDMOver_of_isQuasiDMOver_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳 h𝒳
 
 /-- **Stacks 050N, the separated assertion: a separated algebraic stack is separated over its
@@ -211,12 +213,13 @@ Construction A, so this is
 `S' = Spec ℤ`. -/
 @[stacks 050N "separated_base"]
 theorem isSeparatedOver_of_isAbsolutelySeparated
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : IsAbsolutelySeparated B S hS hZ 𝒳) :
     Stack.IsSeparatedOver B S hS 𝒳 :=
-  isSeparatedOver_of_isSeparatedOver_changeBase B S (⊤_ Scheme.{u}) hS hZ
+  isSeparatedOver_of_isSeparatedOver_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳 h𝒳
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

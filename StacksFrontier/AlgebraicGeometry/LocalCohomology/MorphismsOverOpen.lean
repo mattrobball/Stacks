@@ -114,7 +114,7 @@ public theorem isIso_restrict_submodule_ι {G : X.Modules} (P : G.Submodule) (V 
 The isomorphism of `Stacks.LocalCohomology.isIso_restrict_submodule_ι`, packaged. -/
 public noncomputable def restrictSubmoduleIso {G : X.Modules} (P : G.Submodule) (V : X.Opens)
     (hP : ∀ W : X.Opens, W ≤ V → P.toSubmodule.obj (op W) = ⊤) :
-    P.toModules.restrict V.ι ≅ G.restrict V.ι :=
+    (AlgebraicGeometry.SheafOfModules.Submodule.toModules P).restrict V.ι ≅ G.restrict V.ι :=
   let := isIso_restrict_submodule_ι P V hP
   asIso ((Scheme.Modules.restrictFunctor V.ι).map P.ι)
 

@@ -30,22 +30,24 @@ global functions is the base ring.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace ModuleCat
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.ModuleCat _root_.Stacks.CategoryTheory.ModuleCat
 open Stacks.Cech
 
 universe u
 
 namespace AlgebraicGeometry.TopDegreeDifferential
+open scoped _root_.AlgebraicGeometry
 
 /-- **Reduction of the top de Rham differential to bases of finite type over `ℤ`.** If
 `d : Hⁿ(Y, Ω^{n-1}_{Y/R}) ⟶ Hⁿ(Y, Ω^n_{Y/R})` vanishes for every proper `Y ⟶ Spec R` smooth of
 relative dimension `n` with `R` of finite type over `ℤ`, then it vanishes for every proper
 `X ⟶ Spec A` smooth of relative dimension `n`. -/
 theorem topDifferentialVanishes_of_finiteType (n : ℕ)
-    (h : ∀ (R : CommRingCat.{u}), Algebra.FiniteType ℤ R → ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec R)
-      [IsProper g] [SmoothOfRelativeDimension n g], TopDifferentialVanishes g n)
-    {A : CommRingCat.{u}} {X : Scheme.{u}} (f : X ⟶ Spec A) [IsProper f]
-    [SmoothOfRelativeDimension n f] : TopDifferentialVanishes f n := by
+    (h : ∀ (R : CommRingCat.{u}), Algebra.FiniteType ℤ R → ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec R)
+      [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.SmoothOfRelativeDimension n g], TopDifferentialVanishes g n)
+    {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec A) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension n f] : TopDifferentialVanishes f n := by
   cases n with
   | zero => exact topDifferentialVanishes_zero f
   | succ e =>
@@ -54,21 +56,21 @@ theorem topDifferentialVanishes_of_finiteType (n : ℕ)
     exists_isPullback_specAdjoin_smoothOfRelativeDimension A f (e + 1)
   let R₀ : Subalgebra ℤ A := Algebra.adjoin ℤ (t : Set A)
   have : Algebra.FiniteType ℤ R₀ := finiteType_adjoinFinset_int A t
-  let h₀ : Y ⟶ Spec (.of R₀) := h₁
-  have : IsProper h₀ := hprop
-  have : SmoothOfRelativeDimension (e + 1) h₀ := hsm
-  have : Smooth h₀ := SmoothOfRelativeDimension.smooth (e + 1) h₀
+  let h₀ : Y ⟶ AlgebraicGeometry.Spec (.of R₀) := h₁
+  have : AlgebraicGeometry.IsProper h₀ := hprop
+  have : AlgebraicGeometry.SmoothOfRelativeDimension (e + 1) h₀ := hsm
+  have : AlgebraicGeometry.Smooth h₀ := AlgebraicGeometry.SmoothOfRelativeDimension.smooth (e + 1) h₀
   have : IsNoetherianRing R₀ := Algebra.FiniteType.isNoetherianRing ℤ R₀
   let ι : R₀ →+* A := R₀.val.toRingHom
-  have hsq : IsPullback q' f h₀ (Spec.map (CommRingCat.ofHom ι)) := hpb
-  have : IsAffineHom q' := MorphismProperty.of_isPullback hsq.flip inferInstance
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace h₀
+  have hsq : IsPullback q' f h₀ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι)) := hpb
+  have : AlgebraicGeometry.IsAffineHom q' := MorphismProperty.of_isPullback hsq.flip inferInstance
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace h₀
   obtain ⟨s, hs⟩ :=
     Stacks.AlgebraicGeometry.Tag01PFAffineExtend.exists_finset_affineOpens_iSup_eq_top (X := Y)
   let : LinearOrder s := linearOrderOfSTO WellOrderingRel
   let U : s → Y.Opens := fun i => i.val.val
   have hU : (⊤ : Y.Opens) = ⨆ i, U i := hs.symm.trans iSup_subtype'
-  have hUaff : ∀ i, IsAffineOpen (U i) := fun i => i.val.property
+  have hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i) := fun i => i.val.property
   -- the vanishing over `R₀`, on Čech complexes
   have hvan : HomologicalComplex.homologyMap
       (alternatingCechModulePush h₀ U (Scheme.Hom.deRhamPresheafD h₀ e)
@@ -77,14 +79,14 @@ theorem topDifferentialVanishes_of_finiteType (n : ℕ)
       (h (.of R₀) inferInstance Y h₀)
   -- the Čech complexes of `Ω^e_{Y/R₀}` are flat, bounded, with no cohomology above `e + 1`
   have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms h₀ e
-  have hflat : IsFlatOver h₀.toLRSHom.toShHom (h₀.relativeDifferentialForms (e : ℤ)) :=
+  have hflat : IsFlatOver h₀.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h₀ (e : ℤ))) :=
     have := ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms h₀ e
     VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree h₀ _
   have := Scheme.Hom.isCoherent_relativeDifferentialForms h₀ e
   have : ∀ i, Module.Flat R₀
-      ((alternatingCechModuleComplex h₀ U (h₀.relativeDifferentialForms (e : ℤ))).X i) :=
+      ((alternatingCechModuleComplex h₀ U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms h₀ (e : ℤ)))).X i) :=
     alternatingCechModuleComplex_flat h₀ U _ hUaff hflat
-  have hfib : ∀ t : Spec (.of R₀),
+  have hfib : ∀ t : AlgebraicGeometry.Spec (.of R₀),
       topologicalKrullDim (h₀.fiber t) ≤ ((e + 1 : ℕ) : WithBot ℕ∞) := by
     intro t
     have hsmt := smoothOfRelativeDimension_fiberToSpecResidueField h₀ (e + 1) t
@@ -100,8 +102,8 @@ theorem topDifferentialVanishes_of_finiteType (n : ℕ)
     (fun i hi => isZero_homology_alternatingCechModuleComplex h₀ U hU _ hUaff hfib hi) hvan ι
   -- read back on `X`
   have hU' : (⊤ : X.Opens) = ⨆ i, q' ⁻¹ᵁ U i := by
-    rw [← Scheme.Hom.preimage_iSup, ← hU, Scheme.Hom.preimage_top]
-  have : IsSeparated f := inferInstance
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, ← hU, AlgebraicGeometry.Scheme.Hom.preimage_top]
+  have : AlgebraicGeometry.IsSeparated f := inferInstance
   exact (rightDerived_map_deRham_d_eq_zero_iff_homologyMap f (fun i => q' ⁻¹ᵁ U i) hU'
     (fun i => (hUaff i).preimage q') e e).2
     ((homologyMap_extendScalars_deRham_eq_zero_iff ι h₀ f q' hsq U hUaff e (e + 1)).1 hmain)
@@ -118,11 +120,11 @@ for every proper `Y ⟶ Spec B` smooth of relative dimension `n` with `B` of fin
 with a section and with `B ⟶ Γ(Y, 𝒪_Y)` bijective, then it vanishes for every proper `Y ⟶ Spec A`
 smooth of relative dimension `n`. -/
 theorem topDifferentialVanishes_of_section_of_finiteType (n : ℕ)
-    (h : ∀ (B : CommRingCat.{u}), Algebra.FiniteType ℤ B → ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec B)
-      [IsProper g] [SmoothOfRelativeDimension n g] [IsIso g.appTop] (σ : Spec B ⟶ Y),
+    (h : ∀ (B : CommRingCat.{u}), Algebra.FiniteType ℤ B → ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec B)
+      [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.SmoothOfRelativeDimension n g] [IsIso g.appTop] (σ : AlgebraicGeometry.Spec B ⟶ Y),
       σ ≫ g = 𝟙 _ → TopDifferentialVanishes g n)
-    {A : CommRingCat.{u}} {Y : Scheme.{u}} (g : Y ⟶ Spec A) [IsProper g]
-    [SmoothOfRelativeDimension n g] : TopDifferentialVanishes g n :=
+    {A : CommRingCat.{u}} {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec A) [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.SmoothOfRelativeDimension n g] : TopDifferentialVanishes g n :=
   topDifferentialVanishes_of_finiteType n
     (fun _ hR _ g' _ _ => topDifferentialVanishes_of_section_of_affine_of_mem
       (fun B => Algebra.FiniteType ℤ B) (fun φ hA hφ => finiteType_int_of_finiteType φ hA hφ) n
@@ -131,6 +133,7 @@ theorem topDifferentialVanishes_of_section_of_finiteType (n : ℕ)
 end AlgebraicGeometry.TopDegreeDifferential
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 open TopDegreeDifferential in
 /-- **Reduction of [Stacks, Tag 0G8J] to proper smooth schemes with a section over an affine
@@ -140,12 +143,13 @@ de Rham differential vanishes on `H^n(Y, -)` for every proper `Y ⟶ Spec B` smo
 dimension `n` with `B` of finite type over `ℤ`, with a section and with `B ⟶ Γ(Y, 𝒪_Y)`
 bijective. -/
 theorem higherDirectImage_map_deRham_d_eq_zero_of_section (D : RelativeDualitySituation.{u})
-    (h : ∀ (B : CommRingCat.{u}), Algebra.FiniteType ℤ B → ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec B)
-      [IsProper g] [SmoothOfRelativeDimension D.n g] [IsIso g.appTop] (σ : Spec B ⟶ Y),
+    (h : ∀ (B : CommRingCat.{u}), Algebra.FiniteType ℤ B → ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec B)
+      [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.SmoothOfRelativeDimension D.n g] [IsIso g.appTop] (σ : AlgebraicGeometry.Spec B ⟶ Y),
       σ ≫ g = 𝟙 _ → TopDifferentialVanishes g D.n) :
     (Stacks.Cohomology.AbelianSheaf.higherDirectImage D.f.base D.n).map
-      ((SheafOfModules.toSheaf _).map (D.f.deRhamComplex.d (D.n - 1) D.n)) = 0 :=
+      ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f).d (D.n - 1) D.n)) = 0 :=
   D.higherDirectImage_map_deRham_d_eq_zero_of_affine fun _ _ _ g _ _ _ =>
     topDifferentialVanishes_of_section_of_finiteType D.n h g
 
 end AlgebraicGeometry.RelativeDualitySituation
+end Stacks

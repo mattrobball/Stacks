@@ -146,24 +146,24 @@ theorem universallyInjective_of_comp_of_surjective {A B C : Scheme.{u}} (h : A �
 /-- Being a universal homeomorphism is stable under base change: any morphism fitting into a
 cartesian square over a universal homeomorphism is again one. -/
 theorem universalHomeomorphism_of_isPullback {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y}
-    [UniversalHomeomorphism f] {i₁ : X' ⟶ X} {i₂ : Y' ⟶ Y} {f' : X' ⟶ Y'}
-    (h : IsPullback f' i₁ i₂ f) : UniversalHomeomorphism f' := by
+    [AlgebraicGeometry.UniversalHomeomorphism f] {i₁ : X' ⟶ X} {i₂ : Y' ⟶ Y} {f' : X' ⟶ Y'}
+    (h : IsPullback f' i₁ i₂ f) : AlgebraicGeometry.UniversalHomeomorphism f' := by
   constructor
   intro A B j₁ j₂ g hg
-  exact UniversalHomeomorphism.universally_isHomeomorph _ _ _
+  exact AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph _ _ _
     (hg.flip.paste_horiz h.flip).flip
 
 /-- A universal homeomorphism is universally injective. -/
 theorem universallyInjective_of_universalHomeomorphism' {V V' : Scheme.{u}} (π : V' ⟶ V)
-    [UniversalHomeomorphism π] : UniversallyInjective π := by
+    [AlgebraicGeometry.UniversalHomeomorphism π] : UniversallyInjective π := by
   rw [universallyInjective_iff]
   intro X' Y' i₁ i₂ f' hf'
-  exact (UniversalHomeomorphism.universally_isHomeomorph i₁ i₂ f' hf').injective
+  exact (AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph i₁ i₂ f' hf').injective
 
 /-- A universal homeomorphism is surjective. -/
 theorem surjective_of_universalHomeomorphism' {V V' : Scheme.{u}} (π : V' ⟶ V)
-    [UniversalHomeomorphism π] : Surjective π :=
-  ⟨(UniversalHomeomorphism.universally_isHomeomorph _ _ _ IsPullback.of_id_snd).surjective⟩
+    [AlgebraicGeometry.UniversalHomeomorphism π] : Surjective π :=
+  ⟨(AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph _ _ _ IsPullback.of_id_snd).surjective⟩
 
 /-- **A section of an étale morphism descends along a universal homeomorphism.** Let
 `π : V' ⟶ V` be a universal homeomorphism and let `q : E ⟶ V` be étale. A morphism
@@ -172,12 +172,12 @@ restriction along `π` of a section of `q` itself.
 
 This is the geometric heart of Stacks Project, Tag 0BTY. -/
 theorem exists_section_of_universalHomeomorphism {V V' E : Scheme.{u}} (π : V' ⟶ V)
-    [UniversalHomeomorphism π] (q : E ⟶ V) [Etale q] (s : V' ⟶ E) (hs : s ≫ q = π) :
+    [AlgebraicGeometry.UniversalHomeomorphism π] (q : E ⟶ V) [Etale q] (s : V' ⟶ E) (hs : s ≫ q = π) :
     ∃ t : V ⟶ E, t ≫ q = 𝟙 V ∧ π ≫ t = s := by
   have hπinj : UniversallyInjective π := universallyInjective_of_universalHomeomorphism' π
   have hπsurj : Surjective π := surjective_of_universalHomeomorphism' π
   have hρ : IsHomeomorph (pullback.fst q π).base :=
-    UniversalHomeomorphism.universally_isHomeomorph _ _ _ (IsPullback.of_hasPullback q π)
+    AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph _ _ _ (IsPullback.of_hasPullback q π)
   obtain ⟨σ, hσρ, hσq⟩ : ∃ σ : V' ⟶ pullback q π,
       σ ≫ pullback.fst q π = s ∧ σ ≫ pullback.snd q π = 𝟙 V' :=
     ⟨pullback.lift s (𝟙 V') (by simpa using hs), pullback.lift_fst _ _ _,
@@ -223,10 +223,10 @@ theorem exists_section_of_universalHomeomorphism {V V' E : Scheme.{u}} (π : V' 
 This is the surjectivity half of Stacks Project, Tag 0BTY. Note that `v` is not assumed étale
 and that no compatibility condition is imposed on `α`. -/
 theorem exists_hom_of_pullbackHom_of_universalHomeomorphism {X Y V W : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] (v : V ⟶ Y) (w : W ⟶ Y) [Etale w]
+    [AlgebraicGeometry.UniversalHomeomorphism f] (v : V ⟶ Y) (w : W ⟶ Y) [Etale w]
     (α : pullback v f ⟶ pullback w f) (hα : α ≫ pullback.snd w f = pullback.snd v f) :
     ∃ b : V ⟶ W, b ≫ w = v ∧ pullback.fst v f ≫ b = α ≫ pullback.fst w f := by
-  have hπ : UniversalHomeomorphism (pullback.fst v f) :=
+  have hπ : AlgebraicGeometry.UniversalHomeomorphism (pullback.fst v f) :=
     universalHomeomorphism_of_isPullback (IsPullback.of_hasPullback v f)
   have hcomm : (α ≫ pullback.fst w f) ≫ w = pullback.fst v f ≫ v := by
     calc (α ≫ pullback.fst w f) ≫ w = α ≫ pullback.snd w f ≫ f := by
@@ -254,7 +254,7 @@ Injectivity holds for any surjective `f`, by
   sga "1 IX 4.10" "full faithfulness",
   sga "3 X 2.0" "full faithfulness"]
 theorem bijective_pullbackHom_of_universalHomeomorphism {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] (A B : Over Y) [Etale A.hom] :
+    [AlgebraicGeometry.UniversalHomeomorphism f] (A B : Over Y) [Etale A.hom] :
     Function.Bijective (fun h : B ⟶ A => (Over.pullback f).map h) := by
   refine ⟨injective_baseChange_hom_of_universalHomeomorphism f A B, ?_⟩
   intro α

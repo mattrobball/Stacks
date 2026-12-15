@@ -54,9 +54,10 @@ No `@[stacks]` attribute is attached: this is a step inside the proof of Tag 0FD
 * [Stacks Project, Tag 00NQ](https://stacks.math.columbia.edu/tag/00NQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -216,3 +217,4 @@ theorem smoothAt_fiberι_of_notMem_maximalSqSmul {Y S : Scheme.{u}} (g : Y ⟶ S
 end AlgebraicGeometry
 
 end
+end Stacks

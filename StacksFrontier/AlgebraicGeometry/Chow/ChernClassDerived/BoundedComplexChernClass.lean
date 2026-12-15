@@ -241,7 +241,7 @@ theorem complexChernBounded_congr_rank (ρ σ : ℤ →₀ ℕ)
   rcases isEmpty_or_nonempty Y with hY | ⟨⟨y⟩⟩
   · exact (TotalChowClass.subsingleton_of_isEmpty sY).elim _ _
   · obtain rfl : ρ = σ := Finsupp.ext fun n ↦
-      Scheme.Modules.isFiniteLocallyFreeOfRank_unique (P.X n) (hP n) (hσ n) y
+      AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique (P.X n) (hP n) (hσ n) y
     rfl
 
 /-- **Invariance under isomorphism**: complexes with isomorphic terms have the same total Chern

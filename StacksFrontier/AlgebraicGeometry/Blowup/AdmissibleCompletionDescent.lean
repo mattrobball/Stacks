@@ -219,7 +219,7 @@ private theorem isAdmissibleBlowup_blowUpToBase_ofIdealTop
     change IsLocalRing.closedPoint A ∈
       ({IsLocalRing.closedPoint A}ᶜ : Set (PrimeSpectrum A)) at hxU
     exact hxU (Set.mem_singleton _)
-  have hCfp : FinitePresentation C.subschemeι :=
+  have hCfp : AlgebraicGeometry.FinitePresentation C.subschemeι :=
     (Stacks.Flatness.finitePresentation_subschemeι_iff C).mpr fun U ↦ by
       have : IsNoetherianRing Γ(X₀, U.val) := IsLocallyNoetherian.component_noetherian U
       exact Ideal.fg_of_isNoetherianRing (C.ideal U)

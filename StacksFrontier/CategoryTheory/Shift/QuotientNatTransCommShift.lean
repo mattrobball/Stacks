@@ -15,17 +15,19 @@ commutation isomorphism of the quotient functor, which is invertible.
 * `CategoryTheory.NatTrans.commShift_of_whiskerLeft_quotientFunctor`
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory _root_.CategoryTheory.NatTrans
 
-open CategoryTheory Category
+open CategoryTheory _root_.CategoryTheory Category
 
 universe v v' u u' w
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] {r : HomRel C}
   (M : Type w) [AddMonoid M] [HasShift C M] [HasShift D M] [r.IsCompatibleWithShift M]
-  {G₁ G₂ : Quotient r ⥤ D} [G₁.CommShift M] [G₂.CommShift M] (τ : G₁ ⟶ G₂)
+  {G₁ G₂ : CategoryTheory.Quotient r ⥤ D} [G₁.CommShift M] [G₂.CommShift M] (τ : G₁ ⟶ G₂)
 
 /-- **A transformation of functors out of a quotient category commutes with the shift as soon as
 its restriction along the quotient functor does.** -/
@@ -35,7 +37,7 @@ theorem commShift_of_whiskerLeft_quotientFunctor
   refine ⟨fun a => Quotient.natTrans_ext _ _ (NatTrans.ext (funext fun X => ?_))⟩
   have key := NatTrans.shift_app_comm (Functor.whiskerLeft (Quotient.functor r) τ) a X
   have hnat : G₁.map (((Quotient.functor r).commShiftIso a).hom.app X) ≫
-        τ.app ((shiftFunctor (Quotient r) a).obj ((Quotient.functor r).obj X)) =
+        τ.app ((shiftFunctor (CategoryTheory.Quotient r) a).obj ((Quotient.functor r).obj X)) =
       τ.app ((Quotient.functor r).obj ((shiftFunctor C a).obj X)) ≫
         G₂.map (((Quotient.functor r).commShiftIso a).hom.app X) :=
     τ.naturality (((Quotient.functor r).commShiftIso a).hom.app X)
@@ -50,3 +52,4 @@ theorem commShift_of_whiskerLeft_quotientFunctor
 end CategoryTheory.NatTrans
 
 end
+end Stacks

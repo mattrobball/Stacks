@@ -48,7 +48,8 @@ of morphisms of sheaves, so it already includes compatibility with all restricti
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -194,3 +195,4 @@ theorem existsUnique_lift_toLocalizationSheaf (S : MultiplicativeSubpresheaf X)
 end MultiplicativeSubpresheaf
 
 end AlgebraicGeometry.RingedSite
+end Stacks

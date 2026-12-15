@@ -27,9 +27,10 @@ rings is a commutative ring.
 * [Stacks Project, Tag 01CB](https://stacks.math.columbia.edu/tag/01CB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
@@ -77,3 +78,4 @@ end StacksDraft.StalkTensor
 end
 
 end
+end Stacks

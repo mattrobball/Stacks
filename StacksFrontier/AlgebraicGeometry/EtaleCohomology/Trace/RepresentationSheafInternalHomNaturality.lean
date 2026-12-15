@@ -10,13 +10,15 @@ The isomorphism `AlgebraicGeometry.representationSheafModuleSheafHomIso` of
 finite `Λ`-module `M` with continuous `π₁(X, x)`-action.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.ConstantSheaf Stacks.GroupCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
@@ -310,7 +312,7 @@ lemma internalHomRepresentationSmallIso_naturality
         (internalHomRepresentationSmallIso B X x Λ n M' W).hom =
       (internalHomRepresentationSmallIso B X x Λ n M W).hom ≫
         (finiteLocallyConstantAbelianSheafEquivalence B X x).inverse.map
-          (ContinuousGAddCommGrp.homIsFiniteMap
+          (CategoryTheory.ContinuousGAddCommGrp.homIsFiniteMap
             ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).map f)
             (𝟙 _)) :=
   internalHomTransportCongrIso_naturality (SmallEtale.topology B X.obj X.property)
@@ -328,7 +330,7 @@ lemma homIsFiniteForgetAbelianIso_naturality
     {M M' : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)}
     (f : M' ⟶ M)
     (W : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod n) (EtaleFundamentalGroup X.obj x)) :
-    ContinuousGAddCommGrp.homIsFiniteMap
+    CategoryTheory.ContinuousGAddCommGrp.homIsFiniteMap
         ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).map f) (𝟙 _) ≫
         (homIsFiniteForgetAbelianIso B X x Λ n M' W).hom =
       (homIsFiniteForgetAbelianIso B X x Λ n M W).hom ≫
@@ -345,7 +347,7 @@ lemma homIsFiniteForgetAbelianIso_smul
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
     (W : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod n) (EtaleFundamentalGroup X.obj x))
     (r : Λ) :
-    ContinuousGAddCommGrp.homIsFiniteMap
+    CategoryTheory.ContinuousGAddCommGrp.homIsFiniteMap
         ((finiteContinuousScalarFunctor Λ (EtaleFundamentalGroup X.obj x) M).map
           (show SingleObj.star Λ ⟶ SingleObj.star Λ from r)) (𝟙 _) ≫
         (homIsFiniteForgetAbelianIso B X x Λ n M W).hom =
@@ -375,7 +377,7 @@ lemma internalHomRepresentationSmallIso_comm
         (internalHomRepresentationSmallIso B X x Λ n M' W).hom =
       (internalHomRepresentationSmallIso B X x Λ n M W).hom ≫
         (finiteLocallyConstantAbelianSheafEquivalence B X x).inverse.map
-          (ContinuousGAddCommGrp.homIsFiniteMap ū (𝟙 _)) :=
+          (CategoryTheory.ContinuousGAddCommGrp.homIsFiniteMap ū (𝟙 _)) :=
   internalHomTransportCongrIso_naturality (SmallEtale.topology B X.obj X.property)
     (finiteLocallyConstantSetsEquivalence' B X x) (representationAbelianSheafSmall B X x (ZMod n) W)
     (isFiniteLocallyConstantAbelianSheaf_internalHomSheaf_representation B X x Λ n M W)
@@ -406,7 +408,7 @@ lemma internalHomRepresentationSmallDualIso_comm
     (h₂ : (finiteLocallyConstantAbelianSheafEquivalence B X x).functor.map w ≫
         (representationAbelianCounitIso B X x Λ M).hom =
       (representationAbelianCounitIso B X x Λ M').hom ≫ ū)
-    (h₃ : ContinuousGAddCommGrp.homIsFiniteMap ū (𝟙 _) ≫
+    (h₃ : CategoryTheory.ContinuousGAddCommGrp.homIsFiniteMap ū (𝟙 _) ≫
         (homIsFiniteForgetAbelianIso B X x Λ n M' W).hom =
       (homIsFiniteForgetAbelianIso B X x Λ n M W).hom ≫ d)
     (h₅ : (finiteLocallyConstantAbelianSheafEquivalence B X x).functor.map y ≫
@@ -469,7 +471,7 @@ theorem internalHomRepresentationSheafForgetIso_comm
     (h₂ : (finiteLocallyConstantAbelianSheafEquivalence B X x).functor.map w ≫
         (representationAbelianCounitIso B X x Λ M).hom =
       (representationAbelianCounitIso B X x Λ M').hom ≫ ū)
-    (h₃ : ContinuousGAddCommGrp.homIsFiniteMap ū (𝟙 _) ≫
+    (h₃ : CategoryTheory.ContinuousGAddCommGrp.homIsFiniteMap ū (𝟙 _) ≫
         (homIsFiniteForgetAbelianIso B X x Λ n M' W).hom =
       (homIsFiniteForgetAbelianIso B X x Λ n M W).hom ≫ d)
     (h₄ : z ≫ (representationSheafForgetIso B X x Λᵐᵒᵖ
@@ -567,3 +569,4 @@ end Small
 end AlgebraicGeometry
 
 end
+end Stacks

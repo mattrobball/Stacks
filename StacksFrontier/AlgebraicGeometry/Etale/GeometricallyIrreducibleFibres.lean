@@ -63,6 +63,7 @@ application the morphism is affine, hence separated.
 * [Stacks Project, Tag 05I5](https://stacks.math.columbia.edu/tag/05I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -70,8 +71,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **An étale separated morphism with geometrically irreducible fibres over a one-point base is
 an isomorphism.** The diagonal is an open immersion because the morphism is étale and a closed
@@ -79,12 +81,12 @@ immersion because it is separated, so its range is a nonempty clopen subset of t
 scheme `X ×_S X`, hence all of it; the morphism is therefore a monomorphism, and a flat
 monomorphism locally of finite presentation is an open immersion. Geometric irreducibility
 supplies the surjectivity. -/
-theorem isIso_of_etale_of_isSeparated_of_subsingleton (f : X ⟶ S) [Etale f] [IsSeparated f]
-    [GeometricallyIrreducible f] [Subsingleton S] [Nonempty S] : IsIso f := by
-  have hirrX : IrreducibleSpace X := GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
+theorem isIso_of_etale_of_isSeparated_of_subsingleton (f : X ⟶ S) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] [Subsingleton S] [Nonempty S] : IsIso f := by
+  have hirrX : IrreducibleSpace X := AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
   have hirrP : IrreducibleSpace ↥(pullback f f) :=
-    GeometricallyIrreducible.irreducibleSpace (pullback.snd f f) (pullback.snd f f).isOpenMap
-  have hsurj : Surjective (pullback.diagonal f) := by
+    AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace (pullback.snd f f) (pullback.snd f f).isOpenMap
+  have hsurj : AlgebraicGeometry.Surjective (pullback.diagonal f) := by
     refine ⟨?_⟩
     have hcl : IsClopen (Set.range (pullback.diagonal f).base) :=
       ⟨(pullback.diagonal f).isClosedEmbedding.isClosed_range,
@@ -92,36 +94,36 @@ theorem isIso_of_etale_of_isSeparated_of_subsingleton (f : X ⟶ S) [Etale f] [I
     rw [← Set.range_eq_univ]
     exact hcl.eq_univ ⟨pullback.diagonal f (Nonempty.some hirrX.toNonempty), ⟨_, rfl⟩⟩
   have : Mono f := (pullback.isIso_diagonal_iff f).mp
-    ((isIso_iff_isOpenImmersion_and_surjective _).2 ⟨inferInstance, hsurj⟩)
-  exact (isIso_iff_isOpenImmersion_and_surjective f).mpr
-    ⟨IsOpenImmersion.of_flat_of_mono f, inferInstance⟩
+    ((AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).2 ⟨inferInstance, hsurj⟩)
+  exact (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective f).mpr
+    ⟨AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono f, inferInstance⟩
 
 /-- **The fibres of an étale separated morphism with geometrically irreducible fibres are the
 spectra of the residue fields of their image points.** The fibre morphism is a base change of
 `f`, so it is again étale and separated and geometrically irreducible, and its target is a
 one-point scheme. -/
-theorem isIso_fiberToSpecResidueField_of_etale_of_isSeparated (f : X ⟶ S) [Etale f]
-    [IsSeparated f] [GeometricallyIrreducible f] (s : S) :
+theorem isIso_fiberToSpecResidueField_of_etale_of_isSeparated (f : X ⟶ S) [AlgebraicGeometry.Etale f]
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.GeometricallyIrreducible f] (s : S) :
     IsIso (f.fiberToSpecResidueField s) := by
   have hpb : IsPullback (f.fiberι s) (f.fiberToSpecResidueField s) f
       (S.fromSpecResidueField s) := IsPullback.of_hasPullback _ _
-  have : Etale (f.fiberToSpecResidueField s) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb ‹Etale f›
-  have : IsSeparated (f.fiberToSpecResidueField s) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb ‹IsSeparated f›
+  have : AlgebraicGeometry.Etale (f.fiberToSpecResidueField s) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb ‹AlgebraicGeometry.Etale f›
+  have : AlgebraicGeometry.IsSeparated (f.fiberToSpecResidueField s) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb ‹AlgebraicGeometry.IsSeparated f›
   exact isIso_of_etale_of_isSeparated_of_subsingleton (f.fiberToSpecResidueField s)
 
 /-- Each fibre of an étale separated morphism with geometrically irreducible fibres has at most
 one point. -/
-theorem subsingleton_fiber_of_etale_of_isSeparated (f : X ⟶ S) [Etale f] [IsSeparated f]
-    [GeometricallyIrreducible f] (s : S) : Subsingleton (f.fiber s) :=
+theorem subsingleton_fiber_of_etale_of_isSeparated (f : X ⟶ S) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] (s : S) : Subsingleton (f.fiber s) :=
   have := isIso_fiberToSpecResidueField_of_etale_of_isSeparated f s
   ⟨fun _ _ => (f.fiberToSpecResidueField s).injective (Subsingleton.elim _ _)⟩
 
 /-- An étale separated morphism with geometrically irreducible fibres is injective on points: two
 points with the same image lie in the same fibre, which has at most one point. -/
-theorem injective_of_etale_of_isSeparated_of_geometricallyIrreducible (f : X ⟶ S) [Etale f]
-    [IsSeparated f] [GeometricallyIrreducible f] : Function.Injective f := by
+theorem injective_of_etale_of_isSeparated_of_geometricallyIrreducible (f : X ⟶ S) [AlgebraicGeometry.Etale f]
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.GeometricallyIrreducible f] : Function.Injective f := by
   intro x₁ x₂ hx
   obtain ⟨w₁, hw₁⟩ : x₁ ∈ Set.range (f.fiberι (f x₁)) := by
     rw [f.range_fiberι]
@@ -147,18 +149,18 @@ theorem isIso_residueFieldMap_of_isIso_fiberToSpecResidueField (f : X ⟶ S) (x 
     isIso_residueFieldMap_of_isPreimmersion _ _
   have hRHS : IsIso ((f.fiberToSpecResidueField (f x) ≫
       S.fromSpecResidueField (f x)).residueFieldMap (f.asFiber x)) := by
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso' h₂ inferInstance
-  rw [← Scheme.Hom.fiber_fac f (f x), Scheme.residueFieldMap_comp] at hRHS
+  rw [← AlgebraicGeometry.Scheme.Hom.fiber_fac f (f x), AlgebraicGeometry.Scheme.residueFieldMap_comp] at hRHS
   have hfin : IsIso (f.residueFieldMap (f.fiberι (f x) (f.asFiber x))) :=
     @IsIso.of_isIso_comp_right _ _ _ _ _ _ ((f.fiberι (f x)).residueFieldMap (f.asFiber x))
       h₁ hRHS
-  rwa [Scheme.Hom.fiberι_asFiber] at hfin
+  rwa [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] at hfin
 
 /-- An étale separated morphism with geometrically irreducible fibres induces isomorphisms on
 residue fields. -/
 theorem isIso_residueFieldMap_of_etale_of_isSeparated_of_geometricallyIrreducible
-    (f : X ⟶ S) [Etale f] [IsSeparated f] [GeometricallyIrreducible f] (x : X) :
+    (f : X ⟶ S) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.GeometricallyIrreducible f] (x : X) :
     IsIso (f.residueFieldMap x) :=
   have := isIso_fiberToSpecResidueField_of_etale_of_isSeparated f (f x)
   isIso_residueFieldMap_of_isIso_fiberToSpecResidueField f x
@@ -179,23 +181,23 @@ private theorem isPurelyInseparable_of_bijective {F E : Type u} [Field F] [Field
 injective.** This is condition (3) of Stacks 01S4: it is injective on points, and its residue
 field extensions are trivial, hence purely inseparable. -/
 theorem universallyInjective_of_etale_of_isSeparated_of_geometricallyIrreducible
-    (f : X ⟶ S) [Etale f] [IsSeparated f] [GeometricallyIrreducible f] :
-    UniversallyInjective f := by
+    (f : X ⟶ S) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.GeometricallyIrreducible f] :
+    AlgebraicGeometry.UniversallyInjective f := by
   have hc : Function.Injective f ∧
       ∀ x : X, (f.residueFieldMap x).hom.IsPurelyInseparable := by
     refine ⟨injective_of_etale_of_isSeparated_of_geometricallyIrreducible f, fun x => ?_⟩
     have := isIso_residueFieldMap_of_etale_of_isSeparated_of_geometricallyIrreducible f x
     exact isPurelyInseparable_of_bijective _
       ((ConcreteCategory.isIso_iff_bijective (f.residueFieldMap x)).mp inferInstance)
-  exact ((tfae_universallyInjective f).out 3 1).mp hc
+  exact ((AlgebraicGeometry.tfae_universallyInjective f).out 3 1).mp hc
 
 /-- **An étale separated morphism with geometrically irreducible fibres is an isomorphism.** It
 is universally injective, hence an open immersion by Stacks 02LC, and geometric irreducibility of
 the fibres makes it surjective. -/
-theorem isIso_of_etale_of_isSeparated_of_geometricallyIrreducible (f : X ⟶ S) [Etale f]
-    [IsSeparated f] [GeometricallyIrreducible f] : IsIso f :=
+theorem isIso_of_etale_of_isSeparated_of_geometricallyIrreducible (f : X ⟶ S) [AlgebraicGeometry.Etale f]
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.GeometricallyIrreducible f] : IsIso f :=
   have := universallyInjective_of_etale_of_isSeparated_of_geometricallyIrreducible f
-  (isIso_iff_isOpenImmersion_and_surjective f).mpr ⟨inferInstance, inferInstance⟩
+  (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective f).mpr ⟨inferInstance, inferInstance⟩
 
 /-- **The base case of the induction in the first proof of Stacks 05I5.** A morphism of affine
 schemes which is smooth of relative dimension `0` and has geometrically integral fibres is an
@@ -208,15 +210,16 @@ geometrically integral fibres recorded fibre by fibre. Smoothness of relative di
 étaleness, affineness of source and target makes the morphism affine hence separated, and
 geometric integrality of every fibre is geometric integrality of the morphism. -/
 theorem isIso_of_smoothOfRelativeDimension_zero_of_geometricallyIntegral_fibers
-    (f : X ⟶ S) [SmoothOfRelativeDimension 0 f] [IsAffine X] [IsAffine S]
-    (hfib : ∀ s : S, GeometricallyIntegral (f.fiberToSpecResidueField s)) : IsIso f := by
-  have : Etale f := (Etale.iff_smoothOfRelativeDimension_zero f).mpr inferInstance
-  have : GeometricallyIntegral f :=
-    (GeometricallyIntegral.iff_geometricallyIntegral_fiber f).mpr hfib
-  have : IsAffineHom f := inferInstance
-  have : IsSeparated f := inferInstance
+    (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 0 f] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    (hfib : ∀ s : S, AlgebraicGeometry.GeometricallyIntegral (f.fiberToSpecResidueField s)) : IsIso f := by
+  have : AlgebraicGeometry.Etale f := (AlgebraicGeometry.Etale.iff_smoothOfRelativeDimension_zero f).mpr inferInstance
+  have : AlgebraicGeometry.GeometricallyIntegral f :=
+    (AlgebraicGeometry.GeometricallyIntegral.iff_geometricallyIntegral_fiber f).mpr hfib
+  have : AlgebraicGeometry.IsAffineHom f := inferInstance
+  have : AlgebraicGeometry.IsSeparated f := inferInstance
   exact isIso_of_etale_of_isSeparated_of_geometricallyIrreducible f
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -81,17 +81,20 @@ not an isomorphism does not commute with taking a stalk. The isomorphism-of-sche
 transport stalks, but through the map on points, and that comparison is not stated here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y Z : Scheme.{u}}
+variable {Y Z : AlgebraicGeometry.Scheme.{u}}
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The transpose of an identification of an inverse image.** For an isomorphism of schemes
 `d : Y ≅ Z`, a module `F` on `Z` and a module `G` on `Y`, an identification `d^* F ≅ G` of `G`
@@ -99,10 +102,10 @@ with the inverse image of `F` is the same thing as an identification `F ≅ d_* 
 direct image of `G`: the direct image of the inverse image along an isomorphism is the module
 itself, by `Stacks.Cohomology.SchemeIso.pushforwardPullbackIso`. -/
 def pushforwardIsoOfPullbackIso (d : Y ≅ Z) {F : Z.Modules} {G : Y.Modules}
-    (e : (Scheme.Modules.pullback d.hom).obj F ≅ G) :
-    F ≅ (Scheme.Modules.pushforward d.hom).obj G :=
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback d.hom).obj F ≅ G) :
+    F ≅ (AlgebraicGeometry.Scheme.Modules.pushforward d.hom).obj G :=
   (Stacks.Cohomology.SchemeIso.pushforwardPullbackIso d F).symm ≪≫
-    (Scheme.Modules.pushforward d.hom).mapIso e
+    (AlgebraicGeometry.Scheme.Modules.pushforward d.hom).mapIso e
 
 /-- **Global sections transported along a morphism of schemes.** Let `f : Y ⟶ Z` be a morphism of
 schemes, `F` a module on `Z` and `G` a module on `Y`, and let `F ≅ f_* G` identify `F` with the
@@ -113,28 +116,28 @@ The comparison is the given isomorphism read on sections over `⊤`. The restric
 the statement is free: evaluation over `⊤` of a direct image **is** evaluation over `⊤` followed
 by restriction of scalars, by `AlgebraicGeometry.pushforward_comp_evaluation_top`. -/
 def pushforwardSectionsTopIso (f : Y ⟶ Z) {F : Z.Modules} {G : Y.Modules}
-    (φ : F ≅ (Scheme.Modules.pushforward f).obj G) :
-    (SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).obj F ≅
+    (φ : F ≅ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj G) :
+    (_root_.SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).obj F ≅
       (ModuleCat.restrictScalars f.appTop.hom).obj
-        ((SheafOfModules.evaluation Y.ringCatSheaf (op (⊤ : Y.Opens))).obj G) :=
-  (SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).mapIso φ
+        ((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op (⊤ : Y.Opens))).obj G) :=
+  (_root_.SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).mapIso φ
 
 /-- **Global sections transported along an isomorphism of schemes and an isomorphism of
 modules.** For `d : Y ≅ Z`, a module `F` on `Z` and a module `G` on `Y` identified with the
 inverse image `d^* F`, the global sections of `F` are the global sections of `G`, over `Γ(Z, ⊤)`
 acting through `d`. -/
 def pullbackSectionsTopIso (d : Y ≅ Z) {F : Z.Modules} {G : Y.Modules}
-    (e : (Scheme.Modules.pullback d.hom).obj F ≅ G) :
-    (SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).obj F ≅
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback d.hom).obj F ≅ G) :
+    (_root_.SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).obj F ≅
       (ModuleCat.restrictScalars d.hom.appTop.hom).obj
-        ((SheafOfModules.evaluation Y.ringCatSheaf (op (⊤ : Y.Opens))).obj G) :=
+        ((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op (⊤ : Y.Opens))).obj G) :=
   pushforwardSectionsTopIso d.hom (pushforwardIsoOfPullbackIso d e)
 
 /-- `AlgebraicGeometry.Scheme.Modules.pullbackSectionsTopIso` as a linear equivalence of the
 modules of sections themselves, `Γ(Z, ⊤)` acting on the sections of `G` through `d` on global
 sections. -/
 def pullbackSectionsTopLinearEquiv (d : Y ≅ Z) {F : Z.Modules} {G : Y.Modules}
-    (e : (Scheme.Modules.pullback d.hom).obj F ≅ G) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback d.hom).obj F ≅ G) :
     letI : Module Γ(Z, ⊤) Γ(G, ⊤) := Module.compHom _ d.hom.appTop.hom
     Γ(F, ⊤) ≃ₗ[Γ(Z, ⊤)] Γ(G, ⊤) :=
   (pullbackSectionsTopIso d e).toLinearEquiv
@@ -153,17 +156,17 @@ one coherence `ModuleCat.restrictScalarsComp'App` between restricting along `g` 
 `f` and restricting along `h` in one step; on sections it is the identity, so the naturality
 square is a definitional identity. -/
 def globalSectionsOverPushforwardNatIso {A : Type u} [CommRing A] (f : Y ⟶ Z)
-    (g : Z ⟶ Spec (.of A)) (h : Y ⟶ Spec (.of A)) (hfg : f ≫ g = h) :
-    Scheme.Modules.pushforward f ⋙ globalSectionsOver g ≅ globalSectionsOver h :=
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of A)) (h : Y ⟶ AlgebraicGeometry.Spec (.of A)) (hfg : f ≫ g = h) :
+    AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ globalSectionsOver g ≅ globalSectionsOver h :=
   NatIso.ofComponents
     (fun G => (ModuleCat.restrictScalarsComp'App
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom f.appTop.hom
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ h.appTop).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom f.appTop.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ h.appTop).hom
       (by
         rw [← CommRingCat.hom_comp]
         refine congrArg CommRingCat.Hom.hom ?_
-        rw [Category.assoc, ← Scheme.Hom.comp_appTop, hfg])
-      ((SheafOfModules.evaluation Y.ringCatSheaf (op (⊤ : Y.Opens))).obj G)).symm)
+        rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hfg])
+      ((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op (⊤ : Y.Opens))).obj G)).symm)
     (fun _ => rfl)
 
 /-- **`A`-linear global sections transported along a morphism of schemes over `A`.** Let
@@ -175,8 +178,8 @@ sections.
 This is the given identification read on `A`-linear global sections, followed by
 `AlgebraicGeometry.globalSectionsOverPushforwardNatIso` at `G`. -/
 def globalSectionsOverPushforwardIso {A : Type u} [CommRing A] (f : Y ⟶ Z)
-    (g : Z ⟶ Spec (.of A)) (h : Y ⟶ Spec (.of A)) (hfg : f ≫ g = h)
-    {F : Z.Modules} {G : Y.Modules} (φ : F ≅ (Scheme.Modules.pushforward f).obj G) :
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of A)) (h : Y ⟶ AlgebraicGeometry.Spec (.of A)) (hfg : f ≫ g = h)
+    {F : Z.Modules} {G : Y.Modules} (φ : F ≅ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj G) :
     (globalSectionsOver g).obj F ≅ (globalSectionsOver h).obj G :=
   (globalSectionsOver g).mapIso φ ≪≫ (globalSectionsOverPushforwardNatIso f g h hfg).app G
 
@@ -187,11 +190,12 @@ with the inverse image `d^* F`, the `A`-linear global sections of `F` and of `G`
 This is the form in which a module on a *model* `Y` of `Z`, given as the inverse image of the
 module that is understood on `Z`, has its sections read on `Z`. -/
 def globalSectionsOverPullbackIso {A : Type u} [CommRing A] (d : Y ≅ Z)
-    (g : Z ⟶ Spec (.of A)) (h : Y ⟶ Spec (.of A)) (hdg : d.hom ≫ g = h)
-    {F : Z.Modules} {G : Y.Modules} (e : (Scheme.Modules.pullback d.hom).obj F ≅ G) :
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of A)) (h : Y ⟶ AlgebraicGeometry.Spec (.of A)) (hdg : d.hom ≫ g = h)
+    {F : Z.Modules} {G : Y.Modules} (e : (AlgebraicGeometry.Scheme.Modules.pullback d.hom).obj F ≅ G) :
     (globalSectionsOver g).obj F ≅ (globalSectionsOver h).obj G :=
   globalSectionsOverPushforwardIso d.hom g h hdg (Scheme.Modules.pushforwardIsoOfPullbackIso d e)
 
 end AlgebraicGeometry
 
 end
+end Stacks

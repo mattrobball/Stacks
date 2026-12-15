@@ -97,17 +97,19 @@ stack is a stack.
 * [Stacks Project, Tag 05UK](https://stacks.math.columbia.edu/tag/05UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **An object of the target in the essential image of a 1-morphism of categories fibred in
 groupoids is vertically isomorphic to an object of the image.** The essential image is taken with
@@ -120,17 +122,17 @@ This is the forward direction of
 is the identity of the target. -/
 theorem exists_fiber_iso_of_essImage
     {𝒵 𝒳 : BasedCategory.{u + 1, u + 1} (BigFppfOver C S hS)} (f : 𝒵 ⥤ᵇ 𝒳)
-    (h𝒵 : 𝒵.p.IsFiberedInGroupoids) (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p)) (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     [𝒵.p.IsFibered] {V : BigFppfOver C S hS} (y : 𝒳.p.Fiber V)
     (hy : f.toFunctor.essImage y.val) :
     ∃ z : 𝒵.p.Fiber V,
-      Nonempty ((Functor.Fiber.mapOfComp 𝒵.p 𝒳.p f.toFunctor f.w V).obj z ≅ y) := by
+      Nonempty ((CategoryTheory.Functor.Fiber.mapOfComp 𝒵.p 𝒳.p f.toFunctor f.w V).obj z ≅ y) := by
   obtain ⟨yo, hyo⟩ := y
   obtain ⟨P, hP⟩ :=
-    (TwoFibreProductOver.essImage_obj_iff_exists_x_eq (BasedFunctor.id 𝒳) f h𝒵 h𝒳 yo).mp hy
+    (CategoryTheory.TwoFibreProductOver.essImage_obj_iff_exists_x_eq (BasedFunctor.id 𝒳) f h𝒵 h𝒳 yo).mp hy
   subst hP
   have hbase : P.base = V := P.hx.symm.trans hyo
-  refine ⟨⟨P.y, P.hy.trans hbase⟩, ⟨Functor.Fiber.isoMk P.iso.symm ?_⟩⟩
+  refine ⟨⟨P.y, P.hy.trans hbase⟩, ⟨CategoryTheory.Functor.Fiber.isoMk P.iso.symm ?_⟩⟩
   have hv : 𝒳.p.IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
   have hinv : 𝒳.p.IsHomLift (𝟙 P.base) P.iso.inv := by
     simpa using IsHomLift.inv 𝒳.p (𝟙 P.base) P.iso.hom
@@ -141,13 +143,13 @@ variable {B : AlgebraicSpaces C S hS}
 /-- The underlying functor of a 1-morphism `i : 𝒵 ⟶ [U/R]` of categories fibred in groupoids is
 a fibred 1-morphism. -/
 private theorem isFibredOneMorphism_homFunctor
-    {𝒵 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)}
     {G : GroupoidInAlgebraicSpaces C S hS B}
-    (i : 𝒵 ⟶ CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)) :
-    Functor.IsFibredOneMorphism 𝒵.val.p (quotientStack G).p
-      (CatFiberedInGroupoids.homFunctor i) :=
-  Functor.IsFiberedInGroupoids.isFibredOneMorphism (isFiberedInGroupoids_quotientStack G)
-    (CatFiberedInGroupoids.homFunctor_comp_p i)
+    (i : 𝒵 ⟶ CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)) :
+    CategoryTheory.Functor.IsFibredOneMorphism 𝒵.val.p (quotientStack G).p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.isFibredOneMorphism (isFiberedInGroupoids_quotientStack G)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p i)
 
 /-- **Membership in the essential image of a fully faithful 1-morphism into a quotient stack is
 local on the big fppf site.** Let `i : 𝒵 ⟶ [U/R]` be a 1-morphism of categories fibred in
@@ -161,23 +163,23 @@ hypothesis by `AlgebraicGeometry.Stack.isStack_quotientStack`. The local hypothe
 from the essential-image form to the fibrewise form by
 `AlgebraicGeometry.Stack.exists_fiber_iso_of_essImage`. -/
 theorem essImage_of_locally_essImage
-    {𝒵 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)}
     {G : GroupoidInAlgebraicSpaces C S hS B}
-    (i : 𝒵 ⟶ CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
-    (h𝒵 : 𝒵.val.p.IsStack (BigFppfOver.topology C S hS))
-    (hfull : (CatFiberedInGroupoids.homFunctor i).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor i).Faithful)
+    (i : 𝒵 ⟶ CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (h𝒵 : (CategoryTheory.Functor.IsStack 𝒵.val.p (BigFppfOver.topology C S hS)))
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor i).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor i).Faithful)
     {V : BigFppfOver C S hS} (x : (quotientStack G).p.Fiber V)
     {R : Sieve V} (hR : R ∈ BigFppfOver.topology C S hS V)
     (hloc : ∀ ⦃V' : BigFppfOver C S hS⦄ (k : V' ⟶ V), R.arrows k →
-      (CatFiberedInGroupoids.homFunctor i).essImage
-        (Functor.pullbackFiber (quotientStack G).p x k).val) :
-    (CatFiberedInGroupoids.homFunctor i).essImage x.val := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage
+        (CategoryTheory.Functor.pullbackFiber (quotientStack G).p x k).val) :
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage x.val := by
   have hFib𝒵 : 𝒵.val.p.IsFibered := h𝒵.isFibered
   have hF := isFibredOneMorphism_homFunctor i
   have _h1 := hfull
   have _h2 := hfaithful
-  obtain ⟨x₁, ⟨e⟩⟩ := Functor.exists_iso_of_locally_essImage hF h𝒵.hasEffectiveDescent
+  obtain ⟨x₁, ⟨e⟩⟩ := CategoryTheory.Functor.exists_iso_of_locally_essImage hF h𝒵.hasEffectiveDescent
     ((isStack_quotientStack G).isMorSheaf V) x hR
     (fun {V'} k hk => exists_fiber_iso_of_essImage i.hom 𝒵.property
       (isFiberedInGroupoids_quotientStack G) _ (hloc k hk))
@@ -195,9 +197,9 @@ private theorem subfunctor_eq_of_mem_iff {D : Type w} [Category.{t} D] {F : Dᵒ
 
 section Restriction
 
-variable {𝒵 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)}
+variable {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)}
   {G : GroupoidInAlgebraicSpaces C S hS B}
-  (i : 𝒵 ⟶ CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+  (i : 𝒵 ⟶ CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
   (Z : Subfunctor G.objects.obj) (hZalg : IsAlgebraicSpace C S hS Z.toFunctor)
 
 /-- The map on objects of the canonical morphism from the restriction of `G` to a subspace `Z` of
@@ -216,11 +218,11 @@ point lies in `Z`, which is by hypothesis the locus whose image in `[U/R]` is in
 image of `i`. -/
 theorem essImage_quotientStackMap_quotientStackProjection
     (hmem : ∀ (W : (BigFppfOver C S hS)ᵒᵖ) (u : G.objects.obj.obj W),
-      u ∈ Z.obj W ↔ (CatFiberedInGroupoids.homFunctor i).essImage
+      u ∈ Z.obj W ↔ (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage
         ((quotientStackProjection G).obj ⟨W.unop, Discrete.mk u⟩))
     (x₀ : (fibredCategory C S hS
       (G.restrict (subspaceInclusion G Z hZalg)).groupoid.objects.obj).val.obj) :
-    (CatFiberedInGroupoids.homFunctor i).essImage
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage
       ((quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom).obj
         ((quotientStackProjection
           (G.restrict (subspaceInclusion G Z hZalg)).groupoid).obj x₀)) := by
@@ -231,7 +233,7 @@ theorem essImage_quotientStackMap_quotientStackProjection
       Z.obj (Opposite.op x₀.base) := mapObjects_restrict_mem Z hZalg _ _
   have hess := (hmem (Opposite.op x₀.base)
     (f.toGroupoidHom.mapObjects.app (Opposite.op x₀.base) x₀.fiber.as)).mp hmemx
-  refine (CatFiberedInGroupoids.homFunctor i).essImage.prop_of_iso ?_ hess
+  refine (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage.prop_of_iso ?_ hess
   refine (eqToIso (congrArg (quotientStackProjection G).obj hobj)).symm ≪≫ hcell.symm
 
 /-- **The 1-morphism `[Z/R_Z] ⟶ [U/R]` lands in the essential image of `i`.** Every object of
@@ -242,16 +244,16 @@ in the essential image of `i` by
 that essential image is local by
 `AlgebraicGeometry.Stack.essImage_of_locally_essImage`. -/
 theorem essImage_quotientStackMap_restrict
-    (h𝒵 : 𝒵.val.p.IsStack (BigFppfOver.topology C S hS))
-    (hfull : (CatFiberedInGroupoids.homFunctor i).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor i).Faithful)
+    (h𝒵 : (CategoryTheory.Functor.IsStack 𝒵.val.p (BigFppfOver.topology C S hS)))
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor i).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor i).Faithful)
     (hmem : ∀ (W : (BigFppfOver C S hS)ᵒᵖ) (u : G.objects.obj.obj W),
-      u ∈ Z.obj W ↔ (CatFiberedInGroupoids.homFunctor i).essImage
+      u ∈ Z.obj W ↔ (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage
         ((quotientStackProjection G).obj ⟨W.unop, Discrete.mk u⟩))
     (w : (quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid).obj) :
-    (CatFiberedInGroupoids.homFunctor i).essImage
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage
       ((quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom).obj w) := by
-  have hj : Functor.IsFibredOneMorphism
+  have hj : CategoryTheory.Functor.IsFibredOneMorphism
       (quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid).p
       (quotientStack G).p
       (quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom).toFunctor :=
@@ -260,7 +262,7 @@ theorem essImage_quotientStackMap_restrict
     (G.restrict (subspaceInclusion G Z hZalg)).groupoid
     ((quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid).p.obj w) ⟨w, rfl⟩
   refine essImage_of_locally_essImage i h𝒵 hfull hfaithful
-    ((Functor.fiberFunctorOfCompEq hj.comp_eq
+    ((CategoryTheory.Functor.fiberFunctorOfCompEq hj.comp_eq
       ((quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid).p.obj w)).obj
       ⟨w, rfl⟩) hR ?_
   intro V' k hk
@@ -268,7 +270,7 @@ theorem essImage_quotientStackMap_restrict
   have e1 := hj.mapPullbackFiberIso (⟨w, rfl⟩ :
     (quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid).p.Fiber
       ((quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid).p.obj w)) k
-  refine (CatFiberedInGroupoids.homFunctor i).essImage.prop_of_iso
+  refine (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage.prop_of_iso
     ((quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom).toFunctor.mapIso
         (Functor.Fiber.fiberInclusion.mapIso e0) ≪≫
       (Functor.Fiber.fiberInclusion.mapIso e1).symm)
@@ -290,14 +292,14 @@ of `i` then transports the identification back to `𝒵`, and
 
 This is the hypothesis of **Stacks 046N** for `k`. -/
 theorem locallyEssSurjOnFibers_comparison
-    (hfull : (CatFiberedInGroupoids.homFunctor i).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor i).Faithful)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor i).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor i).Faithful)
     (hmem : ∀ (W : (BigFppfOver C S hS)ᵒᵖ) (u : G.objects.obj.obj W),
-      u ∈ Z.obj W ↔ (CatFiberedInGroupoids.homFunctor i).essImage
+      u ∈ Z.obj W ↔ (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage
         ((quotientStackProjection G).obj ⟨W.unop, Discrete.mk u⟩))
     (k : quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid ⥤ᵇ 𝒵.val)
     (γ : k.comp i.hom ≅ quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom) :
-    Functor.LocallyEssSurjOnFibers 𝒵.property.isFibered k.w
+    CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒵.property.isFibered k.w
       (BigFppfOver.topology C S hS) := by
   have _h1 := hfull
   have _h2 := hfaithful
@@ -305,7 +307,7 @@ theorem locallyEssSurjOnFibers_comparison
   have hFi := isFibredOneMorphism_homFunctor i
   intro U x
   obtain ⟨R, hR, hess⟩ := essImage_quotientStackProjectionHom G U
-    ((Functor.fiberFunctorOfCompEq hFi.comp_eq U).obj x)
+    ((CategoryTheory.Functor.fiberFunctorOfCompEq hFi.comp_eq U).obj x)
   refine ⟨R, hR, ?_⟩
   intro V kk hkk
   obtain ⟨zl, ⟨e0⟩⟩ := hess hkk
@@ -316,14 +318,14 @@ theorem locallyEssSurjOnFibers_comparison
   -- the comparison, in `[U/R]`, of the image of the chosen pullback with the image of a point
   -- of `U`
   have ecmp : (quotientStackProjection G).obj ((objectSpaceLiftDown G).obj zl.val) ≅
-      (CatFiberedInGroupoids.homFunctor i).obj (Functor.pullbackFiber 𝒵.val.p x kk).val :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i).obj (CategoryTheory.Functor.pullbackFiber 𝒵.val.p x kk).val :=
     Functor.Fiber.fiberInclusion.mapIso e0 ≪≫ Functor.Fiber.fiberInclusion.mapIso e1
   -- that point lies in `Z`
   have hmemu : ((objectSpaceLiftDown G).obj zl.val).fiber.as ∈
       Z.obj (Opposite.op ((objectSpaceLiftDown G).obj zl.val).base) :=
     (hmem (Opposite.op ((objectSpaceLiftDown G).obj zl.val).base)
       ((objectSpaceLiftDown G).obj zl.val).fiber.as).mpr
-      ⟨(Functor.pullbackFiber 𝒵.val.p x kk).val, ⟨ecmp.symm⟩⟩
+      ⟨(CategoryTheory.Functor.pullbackFiber 𝒵.val.p x kk).val, ⟨ecmp.symm⟩⟩
   -- the point of `Z` above it, and the object of `[Z/R_Z]` it presents
   have hmapζ : (G.restrict (subspaceInclusion G Z hZalg)).hom.toGroupoidHom.mapObjects.app
       (Opposite.op ((objectSpaceLiftDown G).obj zl.val).base)
@@ -346,7 +348,7 @@ theorem locallyEssSurjOnFibers_comparison
   refine ⟨(quotientStackProjection (G.restrict (subspaceInclusion G Z hZalg)).groupoid).obj
     ⟨((objectSpaceLiftDown G).obj zl.val).base,
       Discrete.mk ⟨((objectSpaceLiftDown G).obj zl.val).fiber.as, hmemu⟩⟩, ⟨?_⟩⟩
-  refine (CatFiberedInGroupoids.homFunctor i).preimageIso ?_
+  refine (CategoryTheory.CatFiberedInGroupoids.homFunctor i).preimageIso ?_
   exact ((BasedNatTrans.forgetful
       (quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid)
       (quotientStack G)).mapIso γ).app _ ≪≫
@@ -372,11 +374,11 @@ It is fully faithful because `[Z/R_Z] ⟶ [U/R]` is (**Stacks 046S**,
 site by **Stacks 046N** together with
 `AlgebraicGeometry.Stack.locallyEssSurjOnFibers_comparison`. -/
 theorem exists_equivalenceOver_quotientStack_restrict
-    (h𝒵 : 𝒵.val.p.IsStack (BigFppfOver.topology C S hS))
-    (hfull : (CatFiberedInGroupoids.homFunctor i).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor i).Faithful)
+    (h𝒵 : (CategoryTheory.Functor.IsStack 𝒵.val.p (BigFppfOver.topology C S hS)))
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor i).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor i).Faithful)
     (hmem : ∀ (W : (BigFppfOver C S hS)ᵒᵖ) (u : G.objects.obj.obj W),
-      u ∈ Z.obj W ↔ (CatFiberedInGroupoids.homFunctor i).essImage
+      u ∈ Z.obj W ↔ (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage
         ((quotientStackProjection G).obj ⟨W.unop, Discrete.mk u⟩)) :
     ∃ e : StacksRepresentableCFG.EquivalenceOver
         (quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid).p 𝒵.val.p,
@@ -387,17 +389,17 @@ theorem exists_equivalenceOver_quotientStack_restrict
   have _h1 := hfull
   have _h2 := hfaithful
   obtain ⟨K, η, ε, hη, hε⟩ :=
-    CatFiberedInGroupoids.exists_inverse_toEssImageBased i hfull hfaithful
-  have hιfull : ((CatFiberedInGroupoids.homFunctor i).essImage).ι.Full :=
-    CatFiberedInGroupoids.full_essImage_ι i
-  have hιfaithful : ((CatFiberedInGroupoids.homFunctor i).essImage).ι.Faithful :=
-    CatFiberedInGroupoids.faithful_essImage_ι i
+    CategoryTheory.CatFiberedInGroupoids.exists_inverse_toEssImageBased i hfull hfaithful
+  have hιfull : ((CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage).ι.Full :=
+    CategoryTheory.CatFiberedInGroupoids.full_essImage_ι i
+  have hιfaithful : ((CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage).ι.Faithful :=
+    CategoryTheory.CatFiberedInGroupoids.faithful_essImage_ι i
   have hland := essImage_quotientStackMap_restrict i Z hZalg h𝒵 hfull hfaithful hmem
   -- the factorization of `[Z/R_Z] ⟶ [U/R]` through the essential image of `i`
   let jSub : quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid ⥤ᵇ
-      CatFiberedInGroupoids.fullSubcategoryBased _
-        (CatFiberedInGroupoids.homFunctor i).essImage :=
-    ⟨((CatFiberedInGroupoids.homFunctor i).essImage).lift
+      CategoryTheory.CatFiberedInGroupoids.fullSubcategoryBased _
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage :=
+    ⟨((CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage).lift
         (quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom).toFunctor
         hland,
       (quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom).w⟩
@@ -405,51 +407,51 @@ theorem exists_equivalenceOver_quotientStack_restrict
       (quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom).toFunctor :=
     (fullyFaithful_quotientStackMap_restrict G (subspaceInclusion G Z hZalg)).some
   have hjSubff : jSub.toFunctor.FullyFaithful :=
-    CatFiberedInGroupoids.fullyFaithful_lift_essImage i
+    CategoryTheory.CatFiberedInGroupoids.fullyFaithful_lift_essImage i
       (quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom)
       hland hjff
   have _h3 : jSub.toFunctor.Full := hjSubff.full
   have _h4 : jSub.toFunctor.Faithful := hjSubff.faithful
   have hKequiv : K.toFunctor.IsEquivalence :=
     (CategoryTheory.Equivalence.mk K.toFunctor
-      (CatFiberedInGroupoids.toEssImageBased i).toFunctor ε.symm η).isEquivalence_functor
+      (CategoryTheory.CatFiberedInGroupoids.toEssImageBased i).toFunctor ε.symm η).isEquivalence_functor
   have _h6 : (jSub.toFunctor ⋙ K.toFunctor).Full := inferInstance
   have _h7 : (jSub.toFunctor ⋙ K.toFunctor).Faithful := inferInstance
   -- the comparison and the triangle
   let k : quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid ⥤ᵇ 𝒵.val :=
     jSub.comp K
-  have hbase : ∀ w, (CatFiberedInGroupoids.fullSubcategoryBased _
-        (CatFiberedInGroupoids.homFunctor i).essImage).p.obj (jSub.toFunctor.obj w) =
+  have hbase : ∀ w, (CategoryTheory.CatFiberedInGroupoids.fullSubcategoryBased _
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage).p.obj (jSub.toFunctor.obj w) =
       (quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid).p.obj w :=
     fun w => Functor.congr_obj
       (quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom).w w
   let φ : (k.comp i.hom).toFunctor ≅
       (quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom).toFunctor :=
     Functor.isoWhiskerLeft jSub.toFunctor
-      (Functor.isoWhiskerRight ε ((CatFiberedInGroupoids.homFunctor i).essImage).ι)
+      (Functor.isoWhiskerRight ε ((CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage).ι)
   have hφapp : ∀ w, φ.hom.app w =
-      ((CatFiberedInGroupoids.homFunctor i).essImage).ι.map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage).ι.map
         (ε.hom.app (jSub.toFunctor.obj w)) := fun _ => rfl
   have γ : k.comp i.hom ≅
       quotientStackMap (G.restrict (subspaceInclusion G Z hZalg)).hom :=
     BasedNatIso.mkNatIso φ (by
       intro w
       have hv : Functor.IsHomLift
-          (((CatFiberedInGroupoids.homFunctor i).essImage).ι ⋙ (quotientStack G).p)
-          (𝟙 ((CatFiberedInGroupoids.fullSubcategoryBased _
-            (CatFiberedInGroupoids.homFunctor i).essImage).p.obj (jSub.toFunctor.obj w)))
+          (((CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage).ι ⋙ (quotientStack G).p)
+          (𝟙 ((CategoryTheory.CatFiberedInGroupoids.fullSubcategoryBased _
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage).p.obj (jSub.toFunctor.obj w)))
           (ε.hom.app (jSub.toFunctor.obj w)) := hε (jSub.toFunctor.obj w)
       rw [hbase w] at hv
       have := hv
       rw [hφapp w]
-      exact Functor.isHomLift_map_of_comp_eq rfl _ _)
+      exact CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl _ _)
   -- Stacks 046N
-  have hFk : Functor.IsFibredOneMorphism
+  have hFk : CategoryTheory.Functor.IsFibredOneMorphism
       (quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid).p 𝒵.val.p k.toFunctor :=
-    Functor.IsFiberedInGroupoids.isFibredOneMorphism 𝒵.property k.w
+    CategoryTheory.Functor.IsFiberedInGroupoids.isFibredOneMorphism 𝒵.property k.w
   have _h8 : k.toFunctor.Full := _h6
   have _h9 : k.toFunctor.Faithful := _h7
-  obtain ⟨E⟩ := (Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers
+  obtain ⟨E⟩ := (CategoryTheory.Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers
     (isStack_quotientStack (G.restrict (subspaceInclusion G Z hZalg)).groupoid) h𝒵 hFk).mpr
     (locallyEssSurjOnFibers_comparison i Z hZalg hfull hfaithful hmem k γ)
   exact ⟨StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver k.w E, ⟨γ⟩⟩
@@ -458,7 +460,7 @@ end Restriction
 
 section Main
 
-variable {𝒵 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)}
+variable {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver C S hS)}
 
 /-- **Stacks 0505.** Let `G = (U, R, s, t, c)` be a smooth groupoid in algebraic spaces over a
 scheme `S` of a big fppf site, and let `i : 𝒵 ⟶ [U/R]` be an immersion — a 1-morphism
@@ -493,8 +495,8 @@ triangle over [U/R], and Z closed (resp. open) when i is a closed (resp. open) i
 theorem exists_isInvariantLocallyClosed_groupoidPresentation_of_isImmersion
     (G : GroupoidInAlgebraicSpaces C S hS (baseSpace C S hS))
     (hG : GroupoidInAlgebraicSpaces.IsSmooth C S hS G)
-    (h𝒵 : 𝒵.val.p.IsStack (BigFppfOver.topology C S hS))
-    (i : 𝒵 ⟶ CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (h𝒵 : (CategoryTheory.Functor.IsStack 𝒵.val.p (BigFppfOver.topology C S hS)))
+    (i : 𝒵 ⟶ CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
     (hi : IsRepresentableByAlgebraicSpaces C S hS i.hom)
     (himm : IsImmersion C S hS i) :
     ∃ (Z : Subfunctor G.objects.obj) (hZ : IsInvariantLocallyClosed G Z)
@@ -507,7 +509,7 @@ theorem exists_isInvariantLocallyClosed_groupoidPresentation_of_isImmersion
               GroupoidPresentation C S hS 𝒵.val)).comp i.hom ≅
           quotientStackMap (G.restrict (subspaceInclusion G Z hZ.1.1)).hom) ∧
         (∀ (W : (BigFppfOver C S hS)ᵒᵖ) (u : G.objects.obj.obj W),
-          u ∈ Z.obj W ↔ (CatFiberedInGroupoids.homFunctor i).essImage
+          u ∈ Z.obj W ↔ (CategoryTheory.CatFiberedInGroupoids.homFunctor i).essImage
             ((quotientStackProjection G).obj ⟨W.unop, Discrete.mk u⟩)) ∧
         (IsClosedImmersion C S hS i → Space.IsClosedSubspace C S hS Z) ∧
         (IsOpenImmersion C S hS i → Space.IsOpenSubspace C S hS Z) := by
@@ -535,3 +537,4 @@ end Main
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -38,15 +38,17 @@ locally quasi-finite presentation it provides to an affine open neighbourhood of
   quasi-finiteness (Stacks 04XB) of a chart passes to its restriction to an open subscheme.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The Yoneda image of an open immersion of the site is locally quasi-finite. -/
 theorem isLocallyQuasiFinite_yoneda_map_of_isOpenImmersion {V W : BigFppfOver B S hS}
@@ -82,7 +84,7 @@ theorem isLocallyQuasiFinite_schemeStackMap_comp {V W : BigFppfOver B S hS} (i :
       (Space.locallyQuasiFiniteProperty B S hS) i
       (isLocallyQuasiFinite_yoneda_map_of_isOpenImmersion B S hS i)) hf
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **An affine flat, locally quasi-finite chart through a point of a quasi-DM stack.** For an
 algebraic stack `𝒳` over `S` which is quasi-DM (Stacks 050D) and a point `x ∈ |𝒳|`, there are an
@@ -96,7 +98,7 @@ theorem exists_isAffine_chart (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiDM B S hS hZ 𝒳)
     (x : AlgebraicStacks.points B S hS 𝒳) :
     ∃ (U : BigFppfOver B S hS) (f : schemeStack.{u, w} B S hS U ⟶ 𝒳),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ AlgebraicStacks.IsFlat B S hS f ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ AlgebraicStacks.IsFlat B S hS f ∧
         AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f ∧
           IsLocallyQuasiFinite B S hS f.hom ∧
             x ∈ Set.range (AlgebraicStacks.pointsMap B S hS f) := by
@@ -104,7 +106,7 @@ theorem exists_isAffine_chart (𝒳 : AlgebraicStacks.{u, w} B S hS)
     hasQuasiDMPresentation_of_isAbsolutelyQuasiDM.{u, w} B S hS hZ 𝒳 h𝒳
   obtain ⟨p, rfl⟩ := hsurj x
   set w₀ := pointsHomeomorphScheme B S hS W p
-  obtain ⟨Q, hQ, hw₀Q, -⟩ := exists_isAffineOpen_mem_and_subset (x := w₀)
+  obtain ⟨Q, hQ, hw₀Q, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := w₀)
     (U := (⊤ : ((BigFppfOver.toScheme B S hS).obj W).Opens)) trivial
   let U := BigFppfOver.openSubObj B S hS W Q
   let i : U ⟶ W := BigFppfOver.openSubHom B S hS W Q
@@ -120,7 +122,7 @@ theorem exists_isAffine_chart (𝒳 : AlgebraicStacks.{u, w} B S hS)
   · let := pointTopology B S hS (schemeFibredCategory B S hS U)
     let := pointTopology B S hS (schemeFibredCategory B S hS W)
     obtain ⟨u, hu⟩ : w₀ ∈ Set.range ((BigFppfOver.toScheme B S hS).map i).base := by
-      rwa [Space.openSubHom_toScheme, Scheme.Opens.range_ι]
+      rwa [Space.openSubHom_toScheme, AlgebraicGeometry.Scheme.Opens.range_ι]
     let p' := (pointsHomeomorphScheme B S hS U).symm u
     refine ⟨p', ?_⟩
     rw [AlgebraicStacks.pointsMap_comp, Function.comp_apply]
@@ -219,9 +221,9 @@ theorem isLocallyQuasiFinite_imageChart (hlqf : IsLocallyQuasiFinite B S hS f.ho
     (relativeProperty_baseChange.{u, u, u + 1} B S hS (Space.locallyQuasiFiniteProperty B S hS)
       (schemeStack.{u, w} B S hS U).val 𝒳.val (imageSubstack f hflat hlfp).toAlgebraicStack.val
       f.hom (imageSubstack f hflat hlfp).inclusion.hom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (imageSubstack f hflat hlfp).inclusion.hom f.hom)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (imageSubstack f hflat hlfp).inclusion.hom f.hom) hlqf)
 
 /-- On points, the image chart followed by the inclusion of the image substack is the chart
@@ -295,7 +297,7 @@ theorem isRepresentable_pullback_yoneda_map {X Y Z : BigFppfOver B S hS} (a : X 
 theorem isRepresentable_objectPairs_pointGroupoid (Rsp : AlgebraicSpaces B S hS)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProduct B S hS f f).val.val.p
-      (presheafOfCategories (Rsp.obj ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Rsp.obj ⋙ typeToCat)).p) :
     (GroupoidInAlgebraicSpaces.objectPairs
       (SelfIntersection.pointGroupoid B S hS U f Rsp eR)).obj.IsRepresentable := by
   let G := SelfIntersection.pointGroupoid B S hS U f Rsp eR
@@ -317,7 +319,7 @@ theorem exists_representation_relation (hQ : IsQuasiDMOver B S hS 𝒳)
     ∃ V : BigFppfOver B S hS, Nonempty (StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val
         f.hom.hom).val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) := by
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) := by
   obtain ⟨Robj, hRobj, ⟨eR₀⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack
       B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val f.hom.hom 𝒳.property
@@ -332,10 +334,11 @@ theorem exists_representation_relation (hQ : IsQuasiDMOver B S hS 𝒳)
       (isRepresentable_objectPairs_pointGroupoid f Rsp eR₀)
       (SelfIntersection.isLocallyQuasiFinite_sourceTarget_pointGroupoid B S hS U f Rsp eR₀ hQ)
       (SelfIntersection.isSeparated_sourceTarget_pointGroupoid B S hS U f Rsp eR₀ hΔ)
-  exact ⟨Robj.reprX, ⟨eR₀.trans (PresheafOfCategories.equivalenceOverOfIso Robj.reprW.symm)⟩⟩
+  exact ⟨Robj.reprX, ⟨eR₀.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso Robj.reprW.symm)⟩⟩
 
 end Relation
 
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 end
+end Stacks

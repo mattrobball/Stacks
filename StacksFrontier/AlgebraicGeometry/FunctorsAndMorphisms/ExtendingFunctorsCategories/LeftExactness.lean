@@ -57,11 +57,13 @@ to match `ModuleCat.FGFilteredColimitExtension`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w x s p
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 private lemma filteredColimit_preservesKernels_univIndep
     {R : Type w} [Ring R]
@@ -271,3 +273,4 @@ theorem fgFilteredColimitExtension_preservesFiniteLimits
     (F ⋙ forget₂ (FGModuleCat.{v} B) (ModuleCat.{v} B)) E.functor E.iso
 
 end ModuleCat
+end Stacks

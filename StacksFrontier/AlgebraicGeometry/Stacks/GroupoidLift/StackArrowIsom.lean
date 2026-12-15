@@ -31,18 +31,20 @@ isomorphisms of the cartesian arrows `ξ (h ∘ vᵢ) ⟶ xᵢ` and the chosen p
   `AlgebraicGeometry.Stack.GroupoidLift.StackChart.pairOverMap`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
 
@@ -86,9 +88,9 @@ noncomputable abbrev pairOver {C : SmallAlg (ringOf B S hS T') B.cutoff}
 noncomputable def pairCmp {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (h : (pairAlg P).obj →ₐ[ringOf B S hS T'] C.obj)
     (u : P.obj →ₐ[ringOf B S hS T'] (pairAlg P).obj) :
-    ξF a ι (h.comp u) ≅ Functor.pullbackFiber 𝒳.val.p (ξF a ι u) (pairOver P h).hom :=
-  Functor.fiberIsoOfCartesian (p := 𝒳.val.p) (z := ξF a ι (h.comp u))
-    (z' := Functor.pullbackFiber 𝒳.val.p (ξF a ι u) (pairOver P h).hom)
+    ξF a ι (h.comp u) ≅ CategoryTheory.Functor.pullbackFiber 𝒳.val.p (ξF a ι u) (pairOver P h).hom :=
+  CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒳.val.p) (z := ξF a ι (h.comp u))
+    (z' := CategoryTheory.Functor.pullbackFiber 𝒳.val.p (ξF a ι u) (pairOver P h).hom)
     (specOverMap (SmallAlg.homMk h))
     (trans a ι (SmallAlg.homMk h) u)
     (Functor.IsPreFibered.pullbackMap (ξ_obj a ι u) (specOverMap (SmallAlg.homMk h)))
@@ -102,8 +104,8 @@ theorem pairCmp_hom_fac {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (pairCmp a ι h u).hom.val ≫
       Functor.IsPreFibered.pullbackMap (ξ_obj a ι u) (specOverMap (SmallAlg.homMk h)) =
       trans a ι (SmallAlg.homMk h) u :=
-  Functor.fiberIsoOfCartesian_hom_fac (p := 𝒳.val.p) (z := ξF a ι (h.comp u))
-    (z' := Functor.pullbackFiber 𝒳.val.p (ξF a ι u) (pairOver P h).hom)
+  CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (p := 𝒳.val.p) (z := ξF a ι (h.comp u))
+    (z' := CategoryTheory.Functor.pullbackFiber 𝒳.val.p (ξF a ι u) (pairOver P h).hom)
     (specOverMap (SmallAlg.homMk h)) _ _ inferInstance
     (Functor.IsPreFibered.pullbackMap.IsCartesian (ξ_obj a ι u) _)
 
@@ -114,22 +116,22 @@ theorem pairCmp_inv_fac {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (u : P.obj →ₐ[ringOf B S hS T'] (pairAlg P).obj) :
     (pairCmp a ι h u).inv.val ≫ trans a ι (SmallAlg.homMk h) u =
       Functor.IsPreFibered.pullbackMap (ξ_obj a ι u) (specOverMap (SmallAlg.homMk h)) :=
-  Functor.fiberIsoOfCartesian_inv_fac (p := 𝒳.val.p) (z := ξF a ι (h.comp u))
-    (z' := Functor.pullbackFiber 𝒳.val.p (ξF a ι u) (pairOver P h).hom)
+  CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac (p := 𝒳.val.p) (z := ξF a ι (h.comp u))
+    (z' := CategoryTheory.Functor.pullbackFiber 𝒳.val.p (ξF a ι u) (pairOver P h).hom)
     (specOverMap (SmallAlg.homMk h)) _ _ inferInstance
     (Functor.IsPreFibered.pullbackMap.IsCartesian (ξ_obj a ι u) _)
 
 /-- **A section of `Mor(x₀, x₁)` over `Spec h` as an arrow of the groupoid of the chart.** -/
 noncomputable def morToArr {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (h : (pairAlg P).obj →ₐ[ringOf B S hS T'] C.obj)
-    (m : Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
-        Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom) : Arr a ι C where
+    (m : CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
+        CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom) : Arr a ι C where
   src := h.comp (vtx₀ P)
   tgt := h.comp (vtx₁ P)
   hom := ((pairCmp a ι h (vtx₀ P)).hom ≫ m ≫ (pairCmp a ι h (vtx₁ P)).inv).val
   lift := ((pairCmp a ι h (vtx₀ P)).hom ≫ m ≫ (pairCmp a ι h (vtx₁ P)).inv).property
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 variable (P) in
 /-- A map out of `P ⊗ P` is determined by its two vertices. -/
 theorem pair_ext {C : SmallAlg (ringOf B S hS T') B.cutoff}
@@ -137,7 +139,7 @@ theorem pair_ext {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (h₁ : h.comp (vtx₁ P) = h'.comp (vtx₁ P)) : h = h' :=
   Algebra.TensorProduct.ext h₁ h₀
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 variable (P) in
 /-- Every pair of points of `P` is the pair of vertices of a map out of `P ⊗ P`. -/
 theorem exists_pair {C : SmallAlg (ringOf B S hS T') B.cutoff}
@@ -149,22 +151,22 @@ theorem exists_pair {C : SmallAlg (ringOf B S hS T') B.cutoff}
 /-- The source of `morToArr h m` is the point `h ∘ v₀` of `P`. -/
 theorem morToArr_src {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (h : (pairAlg P).obj →ₐ[ringOf B S hS T'] C.obj)
-    (m : Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
-        Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom) :
+    (m : CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
+        CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom) :
     (morToArr a ι h m).src = h.comp (vtx₀ P) := rfl
 
 /-- The target of `morToArr h m` is the point `h ∘ vₗ` of `P`. -/
 theorem morToArr_tgt {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (h : (pairAlg P).obj →ₐ[ringOf B S hS T'] C.obj)
-    (m : Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
-        Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom) :
+    (m : CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
+        CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom) :
     (morToArr a ι h m).tgt = h.comp (vtx₁ P) := rfl
 
 /-- **The identification is injective** on the sections over a fixed point of `P ⊗ P`. -/
 theorem morToArr_injective {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (h : (pairAlg P).obj →ₐ[ringOf B S hS T'] C.obj)
-    {m m' : Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
-        Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom}
+    {m m' : CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
+        CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom}
     (e : morToArr a ι h m = morToArr a ι h m') : m = m' := by
   unfold morToArr at e
   obtain ⟨-, -, hhom⟩ := Arr.mk.inj e
@@ -176,8 +178,8 @@ theorem morToArr_injective {C : SmallAlg (ringOf B S hS T') B.cutoff}
 /-- **The identification is surjective.** -/
 theorem exists_morToArr_eq {C : SmallAlg (ringOf B S hS T') B.cutoff} (g : Arr a ι C) :
     ∃ (h : (pairAlg P).obj →ₐ[ringOf B S hS T'] C.obj)
-      (m : Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
-        Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom),
+      (m : CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
+        CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom),
       morToArr a ι h m = g := by
   obtain ⟨s, t, φ, hl⟩ := g
   obtain ⟨h, rfl, rfl⟩ := exists_pair P s t
@@ -199,7 +201,7 @@ theorem pairCmp_naturality {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C �
     (h : (pairAlg P).obj →ₐ[ringOf B S hS T'] C.obj)
     (u : P.obj →ₐ[ringOf B S hS T'] (pairAlg P).obj) :
     (pairCmp a ι (f.hom.hom.comp h) u).hom.val ≫
-        Functor.pullbackFiberMap 𝒳.val.p (ξF a ι u) (pairOverMap f h) =
+        CategoryTheory.Functor.pullbackFiberMap 𝒳.val.p (ξF a ι u) (pairOverMap f h) =
       trans a ι f (h.comp u) ≫ (pairCmp a ι h u).hom.val := by
   have := 𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift (specOverMap (SmallAlg.homMk h))
     (Functor.IsPreFibered.pullbackMap (ξ_obj a ι u) (specOverMap (SmallAlg.homMk h)))
@@ -208,9 +210,9 @@ theorem pairCmp_naturality {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C �
   have i₃ : 𝒳.val.p.IsHomLift (𝟙 (specOver C)) (pairCmp a ι h u).hom.val :=
     (pairCmp a ι h u).hom.property
   have j₁ : 𝒳.val.p.IsHomLift (specOverMap f) ((pairCmp a ι (f.hom.hom.comp h) u).hom.val ≫
-      Functor.pullbackFiberMap 𝒳.val.p (ξF a ι u) (pairOverMap f h)) :=
+      CategoryTheory.Functor.pullbackFiberMap 𝒳.val.p (ξF a ι u) (pairOverMap f h)) :=
     @IsHomLift.comp_lift_id_left _ _ _ _ 𝒳.val.p _ _ _ _ _ (specOverMap f) _
-      (Functor.pullbackFiberMap_isHomLift 𝒳.val.p (ξF a ι u) (pairOverMap f h)) _ i₂
+      (CategoryTheory.Functor.pullbackFiberMap_isHomLift 𝒳.val.p (ξF a ι u) (pairOverMap f h)) _ i₂
   have j₂ : 𝒳.val.p.IsHomLift (specOverMap f)
       (trans a ι f (h.comp u) ≫ (pairCmp a ι h u).hom.val) :=
     @IsHomLift.comp_lift_id_right _ _ _ _ 𝒳.val.p _ _ _ _ _ (specOverMap f) _ inferInstance _ i₃
@@ -219,7 +221,7 @@ theorem pairCmp_naturality {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C �
     (Functor.IsPreFibered.pullbackMap (ξ_obj a ι u) (specOverMap (SmallAlg.homMk h)))
     inferInstance _ _ (specOverMap f) _ _ j₁ j₂ ?_
   refine ((Category.assoc _ _ _).trans ((congrArg ((pairCmp a ι (f.hom.hom.comp h) u).hom.val ≫ ·)
-    (Functor.pullbackFiberMap_fac 𝒳.val.p (ξF a ι u) (pairOverMap f h))).trans
+    (CategoryTheory.Functor.pullbackFiberMap_fac 𝒳.val.p (ξF a ι u) (pairOverMap f h))).trans
     (pairCmp_hom_fac a ι (f.hom.hom.comp h) u))).trans ?_
   refine Eq.trans ?_ ((Category.assoc _ _ _).trans
     (congrArg (trans a ι f (h.comp u) ≫ ·) (pairCmp_hom_fac a ι h u))).symm
@@ -229,15 +231,15 @@ theorem pairCmp_naturality {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C �
 restricting the arrow along `f`. -/
 theorem map_morToArr {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C ⟶ D)
     (h : (pairAlg P).obj →ₐ[ringOf B S hS T'] C.obj)
-    (m : Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
-        Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom) :
+    (m : CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₀ a ι) (pairOver P h).hom ⟶
+        CategoryTheory.Functor.pullbackFiber 𝒳.val.p (pairObj₁ a ι) (pairOver P h).hom) :
     Arr.map a ι f (morToArr a ι h m) = morToArr a ι (f.hom.hom.comp h)
-      (Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m) := by
+      (CategoryTheory.Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m) := by
   refine Arr.map_eq_mk f (morToArr a ι h m) (morToArr a ι (f.hom.hom.comp h)
-    (Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m)).hom
+    (CategoryTheory.Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m)).hom
     (morToArr a ι (f.hom.hom.comp h) _).lift ?_
   have k₁ : 𝒳.val.p.IsHomLift (specOverMap f) ((morToArr a ι (f.hom.hom.comp h)
-      (Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m)).hom ≫
+      (CategoryTheory.Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m)).hom ≫
       trans a ι f (h.comp (vtx₁ P))) :=
     @IsHomLift.comp_lift_id_left _ _ _ _ 𝒳.val.p _ _ _ _ _ (specOverMap f) _
       (trans_isHomLift a ι f (h.comp (vtx₁ P))) _ (morToArr a ι (f.hom.hom.comp h) _).lift
@@ -249,7 +251,7 @@ theorem map_morToArr {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C ⟶ D)
     (specOverMap (SmallAlg.homMk h)) (trans a ι (SmallAlg.homMk h) (vtx₁ P))
     inferInstance _ _ (specOverMap f) _ _ k₁ k₂ ?_
   change (((pairCmp a ι (f.hom.hom.comp h) (vtx₀ P)).hom.val ≫
-      (Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m).val ≫
+      (CategoryTheory.Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m).val ≫
       (pairCmp a ι (f.hom.hom.comp h) (vtx₁ P)).inv.val) ≫ trans a ι f (h.comp (vtx₁ P))) ≫
       trans a ι (SmallAlg.homMk h) (vtx₁ P) =
     (trans a ι f (h.comp (vtx₀ P)) ≫ (pairCmp a ι h (vtx₀ P)).hom.val ≫ m.val ≫
@@ -259,14 +261,14 @@ theorem map_morToArr {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C ⟶ D)
     (congrArg ((pairCmp a ι (f.hom.hom.comp h) (vtx₀ P)).hom.val ≫ ·)
       (Category.assoc _ _ _)))).trans ?_
   refine (congrArg (fun t => (pairCmp a ι (f.hom.hom.comp h) (vtx₀ P)).hom.val ≫
-    (Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m).val ≫
+    (CategoryTheory.Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m).val ≫
     (pairCmp a ι (f.hom.hom.comp h) (vtx₁ P)).inv.val ≫ t)
     (trans_comp a ι (SmallAlg.homMk h) f (vtx₁ P)).symm).trans ?_
   refine (congrArg (fun t => (pairCmp a ι (f.hom.hom.comp h) (vtx₀ P)).hom.val ≫
-    (Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m).val ≫ t)
+    (CategoryTheory.Functor.morRestrict 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m).val ≫ t)
     (pairCmp_inv_fac a ι (f.hom.hom.comp h) (vtx₁ P))).trans ?_
   refine (congrArg (fun t => (pairCmp a ι (f.hom.hom.comp h) (vtx₀ P)).hom.val ≫ t)
-    (Functor.morRestrict_fac 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m)).trans ?_
+    (CategoryTheory.Functor.morRestrict_fac 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι) (pairOverMap f h) m)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ m.val ≫ Functor.IsPreFibered.pullbackMap (pairObj₁ a ι).property
     (pairOver P h).hom) (pairCmp_naturality a ι f h (vtx₀ P))).trans ?_
@@ -279,3 +281,4 @@ end StackChart
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

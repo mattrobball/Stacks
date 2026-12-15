@@ -34,26 +34,28 @@ turns that extension into the dotted arrow.
 * [Stacks Project, Tag 0DNZ](https://stacks.math.columbia.edu/tag/0DNZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 namespace GroupoidLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **An object of a smooth algebraic stack over an affine `T'` lying over a square-zero
 thickening `T ⟶ T'` of affines extends over `T'`**, to an object with image the identity. -/
 theorem exists_lift_of_isSmooth_of_isAlgebraicStack (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (f : 𝒳 ⟶ schemeFibredCategory B S hS T')
     (hf : HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ g => Space.IsSmooth B S hS g) f)
-    {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (i : T ⟶ T')
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (i : T ⟶ T')
     (hi : Space.IsSquareZeroClosedImmersion B S hS i) (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x = T) (hfx : imageOf f x hx = i) :
     ∃ (z : 𝒳.val.obj) (hz : 𝒳.val.p.obj z = T') (φ : x ⟶ z),
@@ -78,7 +80,7 @@ theorem exists_lift_of_isSmooth_of_isAlgebraicStack (h𝒳 : IsAlgebraicStack.{u
   let 𝒳' : AlgebraicStacks.{u, w} B S hS := ⟨𝒳, h𝒳⟩
   let a' : schemeStack.{u, w} B S hS U₀ ⟶ 𝒳' := Bicategory.InducedBicategory.mkHom a
   let f' : 𝒳' ⟶ schemeStack.{u, w} B S hS T' := Bicategory.InducedBicategory.mkHom f
-  have hsm : Smooth ((BigFppfOver.toScheme B S hS).map
+  have hsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map
       (schemeMapOfFunctor B S hS (a ≫ f).hom)) :=
     smooth_siteMap_of_isSmooth B S hS (a' ≫ f')
       (AlgebraicStacks.isSmooth_comp B S hS a' f' ha hf)
@@ -97,7 +99,7 @@ end GroupoidLift
 
 section DottedArrow
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Any two based natural transformations between based functors into the category
 `Over T`, based over `C` via `Over.forget T`, are equal. -/
@@ -119,12 +121,12 @@ theorem basedNatTrans_eq_of_over_forget
 transformation `G ⟶ H`. -/
 theorem exists_basedNatTrans_of_hom_mk_id
     {C : Type*} [Category C] {X : Type*} [Category X]
-    (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C)
+    (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (U : C)
     (G H : BasedCategory.ofFunctor (Over.forget U) ⥤ᵇ BasedCategory.ofFunctor p)
     (φ : G.obj (Over.mk (𝟙 U)) ⟶ H.obj (Over.mk (𝟙 U)))
     (hφ : p.IsHomLift (𝟙 U) φ) : Nonempty (G ⟶ H) := by
-  let E := Functor.twoYonedaEvaluation p U
-  let : E.Full := Functor.twoYonedaEvaluation_full p hp U
+  let E := CategoryTheory.Functor.twoYonedaEvaluation p U
+  let : E.Full := CategoryTheory.Functor.twoYonedaEvaluation_full p hp U
   exact ⟨E.preimage (Functor.Fiber.homMk p U φ)⟩
 
 /-- An object `Z` of `Over X` with `Z.left = Y` whose structure morphism, transported along this
@@ -143,7 +145,7 @@ theorem over_eq_mk_of_eqToHom_comp_eq {C : Type*} [Category C]
 /-- **A dotted arrow from an extension of the object over the thickening.** -/
 theorem exists_dottedArrow_of_cartesian_lift
     {T T' : BigFppfOver B S hS} (i : T ⟶ T')
-    (X : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (X : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (f : X ⟶ schemeFibredCategory B S hS T')
     (x : schemeFibredCategory B S hS T ⟶ X)
     (γ : ((Bicategory.InducedBicategory.mkHom { toFunctor := Over.map i, w := rfl } :
@@ -152,12 +154,12 @@ theorem exists_dottedArrow_of_cartesian_lift
     (hfz : f.hom.obj z = Over.mk (𝟙 T'))
     (φ : x.hom.obj (Over.mk (𝟙 T)) ⟶ z)
     (hφ : X.val.p.IsStronglyCartesian i φ) :
-    Nonempty (DottedArrow x (Bicategory.InducedBicategory.mkHom
+    Nonempty (CategoryTheory.DottedArrow x (Bicategory.InducedBicategory.mkHom
       { toFunctor := Over.map i, w := rfl }) f (𝟙 _) γ) := by
   set j' : schemeFibredCategory B S hS T ⟶ schemeFibredCategory B S hS T' :=
     Bicategory.InducedBicategory.mkHom { toFunctor := Over.map i, w := rfl }
-  let E := Functor.twoYonedaEvaluation X.val.p T'
-  let : E.IsEquivalence := Functor.twoYonedaEvaluation_isEquivalence X.val.p X.property T'
+  let E := CategoryTheory.Functor.twoYonedaEvaluation X.val.p T'
+  let : E.IsEquivalence := CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence X.val.p X.property T'
   let zF : X.val.p.Fiber T' := ⟨z, hz⟩
   let aB := E.objPreimage zF
   let e := E.objObjPreimageIso zF
@@ -168,7 +170,7 @@ theorem exists_dottedArrow_of_cartesian_lift
   let t : j'.hom.obj (Over.mk (𝟙 T)) ⟶ Over.mk (𝟙 T') :=
     Over.mkIdTerminal.from _
   have hmap : X.val.p.IsHomLift i (aB.map t) := by
-    simpa [t, j'] using Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal X.val.p T' aB
+    simpa [t, j'] using CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal X.val.p T' aB
       (j'.hom.obj (Over.mk (𝟙 T)))
   have hc : X.val.p.IsHomLift i (aB.map t ≫ ε) :=
     @IsHomLift.comp_lift_id_right _ _ _ _ X.val.p _ _ _ _ _ i (aB.map t) hmap ε hε
@@ -185,11 +187,11 @@ theorem exists_dottedArrow_of_cartesian_lift
     rw [hε'def]
     exact IsHomLift.comp_lift_id_right (Over.forget T') (𝟙 T') (f.hom.map ε) (eqToHom hfz)
   have hiso : IsIso ε' := by
-    have := (Functor.IsFiberedInGroupoids.over_forget T').isStronglyCartesian_homLift
+    have := (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget T').isStronglyCartesian_homLift
       (𝟙 T') ε'
     exact Functor.IsStronglyCartesian.isIso_of_base_isIso (Over.forget T') (𝟙 T') ε'
   obtain ⟨β⟩ := exists_basedNatTrans_of_hom_mk_id (Over.forget T')
-    (Functor.IsFiberedInGroupoids.over_forget T') T' (BasedFunctor.id _) (a ≫ f).hom
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget T') T' (BasedFunctor.id _) (a ≫ f).hom
     (@inv _ _ _ _ ε' hiso)
     (@IsHomLift.lift_id_inv_isIso _ _ _ _ (Over.forget T') T' _ _ ε' hiso hε'l)
   exact ⟨⟨a, Bicategory.InducedBicategory.Hom₂.mk α, Bicategory.InducedBicategory.Hom₂.mk β,
@@ -202,13 +204,13 @@ induced by the thickening). Then there is a morphism `x' : T' ⟶ 𝒳` over `T'
 a dotted arrow for the square `(x, j, f, 𝟙)`. -/
 @[stacks 0DNZ]
 theorem exists_dottedArrow_of_isSmooth_of_isFirstOrderThickening
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T T' : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (i : T ⟶ T')
     (hi : Stacks.Thickenings.IsFirstOrderThickening (B.inclusion.map i.left))
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (f : 𝒳 ⟶ schemeFibredCategory B S hS T')
     (hf : HasPropertyOnSomeSmoothDiagram B S hS
@@ -217,10 +219,10 @@ theorem exists_dottedArrow_of_isSmooth_of_isFirstOrderThickening
     (hj : j.hom.toFunctor = Over.map i)
     (x : schemeFibredCategory B S hS T ⟶ 𝒳)
     (γ : (j ≫ 𝟙 _) ⟶ (x ≫ f)) :
-    Nonempty (DottedArrow x j f (𝟙 _) γ) := by
+    Nonempty (CategoryTheory.DottedArrow x j f (𝟙 _) γ) := by
   obtain rfl : j = (Bicategory.InducedBicategory.mkHom { toFunctor := Over.map i, w := rfl } :
       schemeFibredCategory B S hS T ⟶ schemeFibredCategory B S hS T') :=
-    Bicategory.InducedBicategory.Hom.ext (BasedCategory.BasedFunctor.ext' hj)
+    Bicategory.InducedBicategory.Hom.ext (CategoryTheory.BasedCategory.BasedFunctor.ext' hj)
   have hxT : 𝒳.val.p.obj (x.hom.obj (Over.mk (𝟙 T))) = T := BasedFunctor.w_obj x.hom _
   have hfx : GroupoidLift.imageOf f (x.hom.obj (Over.mk (𝟙 T))) hxT = i := by
     have hl : (Over.forget T').IsHomLift (𝟙 T) (γ.hom.app (Over.mk (𝟙 T))) :=
@@ -247,3 +249,4 @@ end DottedArrow
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

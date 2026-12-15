@@ -40,6 +40,7 @@ it.
 * [Stacks 09YP](https://stacks.math.columbia.edu/tag/09YP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -47,6 +48,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u w
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 variable {K : Type u} [Category.{v} K] [IsFiltered K] {F : K ⥤ AddCommGrpCat.{w}} (c : Cocone F)
   (hsurj : ∀ x : c.pt, ∃ (k : K) (y : F.obj k), c.ι.app k y = x)
@@ -97,3 +99,4 @@ def isColimit_of_jointlySurjective_of_separated : IsColimit c := by
 end AddCommGrpCat
 
 end
+end Stacks

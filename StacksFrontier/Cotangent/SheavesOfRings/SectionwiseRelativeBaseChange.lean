@@ -31,11 +31,13 @@ define it, and assembles the complexes `Ω[R̄_•(U)⁄B(U)] ⊗ D(U)` into a c
 * [Stacks Project, Tag 08SZ](https://stacks.math.columbia.edu/tag/08SZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -502,3 +504,4 @@ noncomputable def sectionwiseRelativeBaseChangeLeg :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

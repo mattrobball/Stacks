@@ -26,20 +26,22 @@ Both are used in the proof of [Stacks, Tag 0EYJ].
 * [Stacks Project, Tag 0EYJ](https://stacks.math.columbia.edu/tag/0EYJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point whose local ring is one-dimensional is the generic point of a prime divisor. -/
-lemma exists_primeDivisor_genericPoint_eq {X : Scheme.{u}} (x : X)
+lemma exists_primeDivisor_genericPoint_eq {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (hx : ringKrullDim (X.presheaf.stalk x) = 1) :
     ∃ Z : PrimeDivisor X, Z.genericPoint = x := by
   have hco : Order.coheight x = 1 := by
-    rw [ringKrullDim_stalk_eq_coheight] at hx
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hx
     exact_mod_cast hx
   exact ⟨PrimeDivisor.ofCoheightOne x hco, PrimeDivisor.genericPoint_ofCoheightOne x hco⟩
 
@@ -47,14 +49,14 @@ lemma exists_primeDivisor_genericPoint_eq {X : Scheme.{u}} (x : X)
 a locally Noetherian scheme `X` and the local rings outside `U` are regular, then restriction of
 finite étale covers from `X` to `U` is fully faithful. -/
 @[sga "7 II 2.3.1" "partial"]
-lemma fullyFaithful_finiteEtaleBaseChange_of_isRegularLocalRing {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (U : X.Opens) (hdense : Dense (U : Set X))
+lemma fullyFaithful_finiteEtaleBaseChange_of_isRegularLocalRing {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hdense : Dense (U : Set X))
     (hreg : ∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x)) :
     Nonempty (finiteEtaleBaseChange U.ι).FullyFaithful := by
   have hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite := by
     intro V hV
     have : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hV
-    have : IsNoetherian V.toScheme := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian V.toScheme := ⟨⟩
     exact TopologicalSpace.NoetherianSpace.finite_irreducibleComponents (α := V.toScheme)
   refine fullyFaithful_finiteEtaleBaseChange_of_finite_irreducibleComponents _ _ hfinite hdense ?_
   intro p hp
@@ -69,3 +71,4 @@ lemma fullyFaithful_finiteEtaleBaseChange_of_isRegularLocalRing {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

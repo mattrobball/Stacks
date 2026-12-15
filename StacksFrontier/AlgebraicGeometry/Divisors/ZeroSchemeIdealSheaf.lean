@@ -92,16 +92,18 @@ module. The local computations below all take place over such an open.
 * [Stacks Project, Tag 02OR](https://stacks.math.columbia.edu/tag/02OR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The dual `L^∨` of an `𝒪_X`-module, read in the category of sheaves of modules over the
 structure sheaf of the underlying ringed space.** `AlgebraicGeometry.Scheme.Modules` has its own
@@ -173,7 +175,7 @@ def dualEvalHom (L : X.Modules) (s : Γ(L, (⊤ : X.Opens))) :
 /-- Evaluation at a global section, read off on sections over an open. -/
 theorem dualEvalHom_app (L : X.Modules) (s : Γ(L, (⊤ : X.Opens))) (U : X.Opens)
     (t : Γ(dualSheaf L, U)) :
-    Scheme.Modules.Hom.app (dualEvalHom L s) U t =
+    AlgebraicGeometry.Scheme.Modules.Hom.app (dualEvalHom L s) U t =
       evalAt L t (L.presheaf.map (homOfLE le_top).op s) := rfl
 
 /-! ### Gluing preimages under an injective morphism -/
@@ -182,9 +184,9 @@ theorem dualEvalHom_app (L : X.Modules) (s : Γ(L, (⊤ : X.Opens))) (U : X.Open
 restriction of `m` to a smaller open has image the restriction of `n` there. -/
 private theorem app_resLE_of_app_eq {T : TopCat.{u}} {O : (Opens T)ᵒᵖ ⥤ RingCat.{u}}
     {M N : PresheafOfModules.{u} O} (φ : M ⟶ N) {V W : Opens T} (hWV : W ≤ V)
-    {n : N.obj (op V)} {m : M.obj (op W)} (hm : φ.app (op W) m = N.resLE hWV n)
+    {n : N.obj (op V)} {m : M.obj (op W)} (hm : φ.app (op W) m = (Stacks.PresheafOfModules.resLE N hWV n))
     {Z : Opens T} (hZ : Z ≤ W) :
-    φ.app (op Z) (M.resLE hZ m) = N.resLE (hZ.trans hWV) n := by
+    φ.app (op Z) ((Stacks.PresheafOfModules.resLE M hZ m)) = (Stacks.PresheafOfModules.resLE N (hZ.trans hWV) n) := by
   rw [PresheafOfModules.app_resLE φ hZ m, hm, PresheafOfModules.resLE_resLE]
 
 /-- **A morphism of sheaves of modules which is injective on sections, and which hits a section
@@ -201,7 +203,7 @@ theorem exists_app_eq_of_locally {T : TopCat.{u}} {O : (Opens T)ᵒᵖ ⥤ RingC
     (φ : M ⟶ N) (hinj : ∀ V : Opens T, Function.Injective fun m => φ.app (op V) m)
     {V : Opens T} (n : N.obj (op V))
     (hloc : ∀ y ∈ V, ∃ (W : Opens T) (hWV : W ≤ V), y ∈ W ∧
-      ∃ m : M.obj (op W), φ.app (op W) m = N.resLE hWV n) :
+      ∃ m : M.obj (op W), φ.app (op W) m = (Stacks.PresheafOfModules.resLE N hWV n)) :
     ∃ m : M.obj (op V), φ.app (op V) m = n := by
   classical
   choose W hWV hyW m hm using hloc
@@ -210,8 +212,8 @@ theorem exists_app_eq_of_locally {T : TopCat.{u}} {O : (Opens T)ᵒᵖ ⥤ RingC
   have hW'V : ∀ k, W' k ≤ V := fun k => hWV k.val k.property
   have hcov : V ≤ ⨆ k, W' k := fun y hy =>
     TopologicalSpace.Opens.mem_iSup.2 ⟨⟨y, hy⟩, hyW y hy⟩
-  have hcompat : ∀ k l : K, M.resLE (inf_le_left : W' k ⊓ W' l ≤ W' k) (m k.val k.property) =
-      M.resLE (inf_le_right : W' k ⊓ W' l ≤ W' l) (m l.val l.property) :=
+  have hcompat : ∀ k l : K, (Stacks.PresheafOfModules.resLE M (inf_le_left : W' k ⊓ W' l ≤ W' k) (m k.val k.property)) =
+      (Stacks.PresheafOfModules.resLE M (inf_le_right : W' k ⊓ W' l ≤ W' l) (m l.val l.property)) :=
     fun k l => hinj (W' k ⊓ W' l)
       ((app_resLE_of_app_eq φ (hW'V k) (hm k.val k.property) inf_le_left).trans
         (app_resLE_of_app_eq φ (hW'V l) (hm l.val l.property) inf_le_right).symm)
@@ -386,10 +388,10 @@ variable {V : X.Opens}
 section of a rank-one dual basis. -/
 theorem toDoubleDual_pairing_smul (c : Γ(X, V)) (W : Over V) (lam : Γ(dualSheaf L, W.left)) :
     dualPairing (dualSheaf L)
-        (Scheme.Modules.Hom.app (toDoubleDual L) V (c • dualBasisSection L b)) W lam =
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual L) V (c • dualBasisSection L b)) W lam =
       X.presheaf.map (homOfLE (leOfHom W.hom)).op c *
         evalAt L lam (dualBasisSection L (b.restrict (homOfLE (leOfHom W.hom)))) := by
-  rw [toDoubleDual_dualPairing, presheaf_map_hom_eq L _ W, Scheme.Modules.map_smul]
+  rw [toDoubleDual_dualPairing, presheaf_map_hom_eq L _ W, AlgebraicGeometry.Scheme.Modules.map_smul]
   exact (evalAt_smul_right L _ lam _).trans (smul_eq_mul _ _)
 
 /-- **A functional on `L^∨|_V` is determined by its value on the dual coordinate** of a rank-one
@@ -412,7 +414,7 @@ theorem dualPairing_eq_mul_evalAt (μ : Γ(dualSheaf (dualSheaf L), V)) (W : Ove
 surjective on sections**: the functional `μ` is the image of its value on the dual coordinate
 times the basis section. -/
 theorem toDoubleDual_app_smul_dualBasisSection (μ : Γ(dualSheaf (dualSheaf L), V)) :
-    Scheme.Modules.Hom.app (toDoubleDual L) V
+    AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual L) V
       (evalAt (dualSheaf L) μ (dualBasisCoord L b) • dualBasisSection L b) = μ := by
   refine dualPairing_ext (F := dualSheaf L) fun W lam => ?_
   rw [toDoubleDual_pairing_smul, dualPairing_eq_mul_evalAt L b μ W lam, mul_comm]
@@ -425,7 +427,7 @@ variable [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
 over a trivializing open its coordinate in a rank-one dual basis is one of the values that are
 killed. -/
 theorem eq_zero_of_toDoubleDual_eq_zero {U : X.Opens} (x : Γ(L, U))
-    (h : Scheme.Modules.Hom.app (toDoubleDual L) U x = 0) : x = 0 := by
+    (h : AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual L) U x = 0) : x = 0 := by
   refine Stacks.SheafOfModules.eq_zero_of_locally_zero' L x fun y hy => ?_
   obtain ⟨V, hyV, hVU, ⟨b⟩⟩ := exists_affineOpen_dualBasisOne_of_isInvertible L y hy
   refine ⟨(V : X.Opens), homOfLE hVU, hyV, ?_⟩
@@ -437,8 +439,8 @@ theorem eq_zero_of_toDoubleDual_eq_zero {U : X.Opens} (x : Γ(L, U))
 /-- The canonical map of an invertible module to its double dual is injective on sections over
 every open. -/
 theorem injective_toDoubleDual_app (U : X.Opens) :
-    Function.Injective fun x : Γ(L, U) => Scheme.Modules.Hom.app (toDoubleDual L) U x := by
-  exact (injective_iff_map_eq_zero (Scheme.Modules.Hom.app (toDoubleDual L) U).hom).2
+    Function.Injective fun x : Γ(L, U) => AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual L) U x := by
+  exact (injective_iff_map_eq_zero (AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual L) U).hom).2
     (eq_zero_of_toDoubleDual_eq_zero L)
 
 /-- **An invertible module is reflexive**: the canonical map `L ⟶ L^∨∨` is an isomorphism.
@@ -449,7 +451,7 @@ both `L` and `L^∨∨` are free of rank one on matching generators; the local p
 so they glue. -/
 @[ega "IV 18.5.1" "special case"]
 theorem isIso_toDoubleDual_of_isInvertible : IsIso (toDoubleDual L) := by
-  refine Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun U => ?_
+  refine AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun U => ?_
   refine (ConcreteCategory.isIso_iff_bijective _).mpr
     ⟨injective_toDoubleDual_app L U, fun μ => ?_⟩
   refine exists_app_eq_of_locally L.isSheaf (dualSheaf (dualSheaf L)).isSheaf
@@ -482,7 +484,7 @@ theorem evalAt_mem_zeroScheme_ideal (V : X.affineOpens)
 theorem subschemeι_app_dualEvalHom_app_eq_zero (V : X.affineOpens)
     (t : Γ(dualSheaf L, (V : X.Opens))) :
     (zeroScheme X L s).subschemeι.app (V : X.Opens)
-        (Scheme.Modules.Hom.app (dualEvalHom L s) (V : X.Opens) t) = 0 :=
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (dualEvalHom L s) (V : X.Opens) t) = 0 :=
   (Stacks.Divisors.subschemeι_app_eq_zero_iff_exists_idealSheafSection _ _).2
     ((Stacks.Divisors.mem_ideal_iff_exists_idealSheafSection _ V _).1
       (evalAt_mem_zeroScheme_ideal L s V t))
@@ -521,7 +523,7 @@ theorem dualEvalHom_comp_subschemeStructureHom :
   refine SheafOfModules.Hom.ext (PresheafOfModules.hom_ext fun U =>
     ModuleCat.hom_ext (LinearMap.ext fun t => ?_))
   change (Stacks.Divisors.subschemeStructureHom (zeroScheme X L s)).val.app U
-      (Scheme.Modules.Hom.app (dualEvalHom L s) U.unop t) = 0
+      (AlgebraicGeometry.Scheme.Modules.Hom.app (dualEvalHom L s) U.unop t) = 0
   obtain ⟨y, hy⟩ := exists_idealSheafSection_evalAt L s U.unop t
   exact (congrArg (fun r : Γ(X, U.unop) =>
       (Stacks.Divisors.subschemeStructureHom (zeroScheme X L s)).val.app U r) hy).symm.trans
@@ -652,7 +654,7 @@ theorem surjective_zeroSchemeIdealHom_app (U : X.Opens) :
   obtain ⟨V, hV⟩ := V
   refine ⟨V, hVU, hzV, ?_⟩
   have hmem : Stacks.Divisors.idealSheafSection (zeroScheme X L s)
-      ((Stacks.Divisors.idealSheafOfModules (zeroScheme X L s)).val.resLE hVU y) ∈
+      ((Stacks.PresheafOfModules.resLE (Stacks.Divisors.idealSheafOfModules (zeroScheme X L s)).val hVU y)) ∈
       (zeroScheme X L s).ideal ⟨V, hV⟩ :=
     (Stacks.Divisors.mem_ideal_iff_exists_idealSheafSection _ ⟨V, hV⟩ _).2 ⟨_, rfl⟩
   obtain ⟨d, hd⟩ := Ideal.mem_span_singleton.1
@@ -689,7 +691,7 @@ def zeroSchemeIdealModuleHom : dualSheaf L ⟶ idealSheafModule (zeroScheme X L 
 /-- The factorization composed with the inclusion of the ideal sheaf is evaluation at `s`. -/
 theorem idealSheafSection_zeroSchemeIdealModuleHom (U : X.Opens) (t : Γ(dualSheaf L, U)) :
     Stacks.Divisors.idealSheafSection (zeroScheme X L s)
-        (Scheme.Modules.Hom.app (zeroSchemeIdealModuleHom L s) U t) =
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (zeroSchemeIdealModuleHom L s) U t) =
       evalAt L t (L.presheaf.map (homOfLE le_top).op s) :=
   idealSheafSection_zeroSchemeIdealHom L s U t
 
@@ -697,7 +699,7 @@ include hreg in
 /-- **The dual of an invertible module is the ideal sheaf of the zero scheme of a nonzerodivisor
 section**, in the spelling of `AlgebraicGeometry.Scheme.Modules`. -/
 theorem isIso_zeroSchemeIdealModuleHom : IsIso (zeroSchemeIdealModuleHom L s) :=
-  Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun U =>
+  AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun U =>
     (ConcreteCategory.isIso_iff_bijective _).mpr
       ⟨injective_zeroSchemeIdealHom_app L s hreg U, surjective_zeroSchemeIdealHom_app L s hreg U⟩
 
@@ -708,12 +710,12 @@ theorem dualMap_toDoubleDual_pairing {I : X.IdealSheafData}
     (ι : idealSheafModule I ⟶ dualSheaf L) (W : Over (⊤ : X.Opens))
     (y : Γ(idealSheafModule I, W.left)) :
     dualPairing (idealSheafModule I)
-        (Scheme.Modules.Hom.app (toDoubleDual L ≫ dualMap ι) ⊤ s) W y =
-      evalAt L (Scheme.Modules.Hom.app ι W.left y)
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual L ≫ dualMap ι) ⊤ s) W y =
+      evalAt L (AlgebraicGeometry.Scheme.Modules.Hom.app ι W.left y)
         (L.presheaf.map (homOfLE le_top).op s) := by
-  refine (dualPairing_dualMap ι (Scheme.Modules.Hom.app (toDoubleDual L) ⊤ s) W y).trans ?_
+  refine (dualPairing_dualMap ι (AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual L) ⊤ s) W y).trans ?_
   exact congrArg (fun z : Γ(L, W.left) =>
-    evalAt L (Scheme.Modules.Hom.app ι W.left y) z) (presheaf_map_hom_eq L s W)
+    evalAt L (AlgebraicGeometry.Scheme.Modules.Hom.app ι W.left y) z) (presheaf_map_hom_eq L s W)
 
 /-- **The section identity.** If `ι : ℐ_{Z(s)} ⟶ L^∨` is a section of the factorization of
 evaluation at `s`, then the composite `L ⟶ L^∨∨ ⟶ 𝒪_X(Z(s))` carries `s` to the canonical
@@ -722,16 +724,16 @@ section `1_{Z(s)}`: the value of the image of `s` on a section `y` of the ideal 
 theorem toDoubleDual_dualMap_eq_canonicalSection
     (ι : idealSheafModule (zeroScheme X L s) ⟶ dualSheaf L)
     (hι : ι ≫ zeroSchemeIdealModuleHom L s = 𝟙 _) :
-    Scheme.Modules.Hom.app (toDoubleDual L ≫ dualMap ι) ⊤ s =
+    AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual L ≫ dualMap ι) ⊤ s =
       (Stacks.Divisors.canonicalSection' (zeroScheme X L s)).val (op ⊤) := by
   refine dualPairing_ext (F := idealSheafModule (zeroScheme X L s)) fun W y => ?_
-  have h := congrArg (fun φ => Scheme.Modules.Hom.app φ W.left y) hι
-  have h4 : Scheme.Modules.Hom.app (zeroSchemeIdealModuleHom L s) W.left
-      (Scheme.Modules.Hom.app ι W.left y) = y := h
+  have h := congrArg (fun φ => AlgebraicGeometry.Scheme.Modules.Hom.app φ W.left y) hι
+  have h4 : AlgebraicGeometry.Scheme.Modules.Hom.app (zeroSchemeIdealModuleHom L s) W.left
+      (AlgebraicGeometry.Scheme.Modules.Hom.app ι W.left y) = y := h
   refine (dualMap_toDoubleDual_pairing L s ι W y).trans ?_
   rw [dualPairing_canonicalSection]
   exact (idealSheafSection_zeroSchemeIdealModuleHom L s W.left
-      (Scheme.Modules.Hom.app ι W.left y)).symm.trans
+      (AlgebraicGeometry.Scheme.Modules.Hom.app ι W.left y)).symm.trans
     (congrArg (Stacks.Divisors.idealSheafSection (zeroScheme X L s)) h4)
 
 include hreg in
@@ -748,7 +750,7 @@ include hreg in
 /-- **Under `AlgebraicGeometry.invertibleSheafIsoZeroScheme` the section `s` becomes the
 canonical section `1_{Z(s)}`.** -/
 theorem invertibleSheafIsoZeroScheme_section :
-    Scheme.Modules.Hom.app (invertibleSheafIsoZeroScheme L s hreg).hom ⊤ s =
+    AlgebraicGeometry.Scheme.Modules.Hom.app (invertibleSheafIsoZeroScheme L s hreg).hom ⊤ s =
       (Stacks.Divisors.canonicalSection' (zeroScheme X L s)).val (op ⊤) :=
   have _h1 := isIso_toDoubleDual_of_isInvertible L
   have _h2 := isIso_zeroSchemeIdealModuleHom L s hreg
@@ -795,7 +797,7 @@ becomes the canonical section of the invertible sheaf of its zero scheme.** This
 isomorphism together are the existence half of the regular-section clause of
 [Stacks, Tag 01X0]; see that declaration for why no attribute is attached. -/
 theorem invertibleSheafIsoZeroSchemeOfIsRegularSection_section :
-    Scheme.Modules.Hom.app
+    AlgebraicGeometry.Scheme.Modules.Hom.app
         (invertibleSheafIsoZeroSchemeOfIsRegularSection M t ht).hom ⊤ (t.eval (op ⊤)) =
       (Stacks.Divisors.canonicalSection' (zeroScheme X M (t.eval (op ⊤)))).val (op ⊤) :=
   invertibleSheafIsoZeroScheme_section M (t.eval (op ⊤))
@@ -806,3 +808,4 @@ end RegularSection
 end AlgebraicGeometry
 
 end
+end Stacks

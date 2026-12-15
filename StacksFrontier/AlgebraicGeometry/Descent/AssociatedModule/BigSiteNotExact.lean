@@ -76,23 +76,25 @@ to them, and over the empty open the sections are subsingleton.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.AssociatedModuleNotExact
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two schemes -/
 
 /-- `Spec(ℤ)`, with `ℤ` placed in the universe of the schemes of a big site. -/
-public def specInt : Scheme.{u} := Spec (.of (ULift.{u} ℤ))
+public def specInt : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))
 
 /-- `Spec(𝔽₂)`, with `𝔽₂` placed in the universe of the schemes of a big site. -/
-public def specFTwo : Scheme.{u} := Spec (.of (ULift.{u} (ZMod 2)))
+public def specFTwo : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (ULift.{u} (ZMod 2)))
 
 /-- `Spec(ℤ)` lies in every big fppf site: its size is `ℵ₀`, below every cutoff. -/
 public theorem contains_specInt (B : BigFppfSite.{u}) : B.Contains specInt.{u} := by
@@ -116,7 +118,7 @@ public def intToFTwo : CommRingCat.of (ULift.{u} ℤ) ⟶ CommRingCat.of (ULift.
       ((Int.castRingHom (ZMod 2)).comp (ULift.ringEquiv (R := ℤ) : ULift.{u} ℤ →+* ℤ)))
 
 /-- `Spec(𝔽₂) → Spec(ℤ)`. -/
-public def specFTwoOver : specFTwo.{u} ⟶ specInt.{u} := Spec.map intToFTwo.{u}
+public def specFTwoOver : specFTwo.{u} ⟶ specInt.{u} := AlgebraicGeometry.Spec.map intToFTwo.{u}
 
 /-- `Spec(𝔽₂) → Spec(ℤ)` as an object of the big site over `Spec(ℤ)`.  This is the object the
 source's proof evaluates the sheaves at. -/
@@ -133,14 +135,14 @@ private theorem map_two_nsmul_id {C D : Type*} [Category C] [Category D] [Preadd
 /-! ### `2` is a monomorphism on `𝒪_{Spec(ℤ)}` -/
 
 /-- `Spec(ℤ)` is an integral scheme. -/
-public instance isIntegral_specInt : IsIntegral specInt.{u} := by
+public instance isIntegral_specInt : AlgebraicGeometry.IsIntegral specInt.{u} := by
   rw [specInt]
   infer_instance
 
 /-- The global sections of `𝒪_{Spec(ℤ)}` are `ℤ`. -/
 public def gammaTopRingEquiv : (Γ(specInt.{u}, ⊤) : Type u) ≃+* ℤ := by
   rw [specInt]
-  exact (Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ))).commRingCatIsoToRingEquiv.trans
+  exact (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ))).commRingCatIsoToRingEquiv.trans
     (ULift.ringEquiv (R := ℤ))
 
 /-- `2 ≠ 0` in the global sections of `𝒪_{Spec(ℤ)}`. -/
@@ -156,7 +158,7 @@ public theorem two_ne_zero_sections (U : specInt.{u}.Opens) (x : specInt.{u}) (h
     (2 : (Γ(specInt.{u}, U) : Type u)) ≠ 0 := by
   have : Nonempty U := ⟨⟨x, hx⟩⟩
   intro h
-  refine two_ne_zero_gammaTop.{u} (map_injective_of_isIntegral
+  refine two_ne_zero_gammaTop.{u} (AlgebraicGeometry.map_injective_of_isIntegral
     (X := specInt.{u}) (homOfLE (le_top (a := U))) ?_)
   rw [map_ofNat, map_zero]
   exact h
@@ -215,7 +217,7 @@ that with `𝔽₂`. -/
 public def sectionsRingEquiv :
     ((bigStructureSheaf B τ).obj.obj (op (ftwoObject B)) : Type u) ≃+* ULift.{u} (ZMod 2) :=
   ((forget₂ CommRingCat.{u} RingCat.{u}).mapIso
-      (Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} (ZMod 2))))).ringCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} (ZMod 2))))).ringCatIsoToRingEquiv
 
 /-- **`2 : 𝒪 → 𝒪` is not a monomorphism of `𝒪`-modules on `(Sch/Spec(ℤ))_τ`.**  A monomorphism of
 sheaves of modules is injective on the sections over every object of the site, and over
@@ -224,9 +226,9 @@ public theorem not_mono_two_nsmul_unitBig :
     ¬ Mono (2 • 𝟙 (SheafOfModules.unit (bigStructureSheaf B τ))) := by
   rw [two_nsmul]
   intro h
-  have : (SheafOfModules.evaluation (bigStructureSheaf B τ) (op (ftwoObject B))).Additive :=
+  have : (_root_.SheafOfModules.evaluation (bigStructureSheaf B τ) (op (ftwoObject B))).Additive :=
     ⟨rfl⟩
-  have h2 : Mono ((SheafOfModules.evaluation (bigStructureSheaf B τ)
+  have h2 : Mono ((_root_.SheafOfModules.evaluation (bigStructureSheaf B τ)
       (op (ftwoObject B))).map
       (𝟙 (SheafOfModules.unit (bigStructureSheaf B τ)) + 𝟙 _)) := inferInstance
   rw [CategoryTheory.Functor.map_add, CategoryTheory.Functor.map_id,
@@ -354,3 +356,4 @@ end AlgebraicGeometry.AssociatedModuleNotExact
 end
 
 end
+end Stacks

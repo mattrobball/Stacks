@@ -42,6 +42,7 @@ sections of `F` over the Čech system `openSystem07Q9` of `W` (for the tautologi
 * [Stacks Project, Tag 07IS](https://stacks.math.columbia.edu/tag/07IS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,7 +57,7 @@ attribute [local instance high]
 
 universe v₃ v₄ u₃ u₄ u
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 noncomputable section
 
@@ -255,3 +256,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

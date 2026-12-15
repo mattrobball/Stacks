@@ -110,7 +110,7 @@ positive `Ext` out of `L X`, then `P` is `Ext`-acyclic for `F ⊣ G`:
 
 The first and third identifications are `ModuleSheafCohomology.extComparisonIso`, the third
 because `Gab`, a right adjoint of a functor preserving monomorphisms, preserves injectives. -/
-theorem extAcyclic_of_corepresentation (adj : F ⊣ G)
+theorem _root_.Stacks.CategoryTheory.Adjunction.extAcyclic_of_corepresentation (adj : F ⊣ G)
     (ΦC : MC ⥤ AC) [ΦC.Additive] [PreservesFiniteLimits ΦC] [PreservesFiniteColimits ΦC]
     (ΦD : MD ⥤ AD) (Gab : AD ⥤ AC) [Gab.Additive] [PreservesFiniteLimits Gab]
     [PreservesFiniteColimits Gab]
@@ -121,11 +121,11 @@ theorem extAcyclic_of_corepresentation (adj : F ⊣ G)
       ΦC ⋙ preadditiveCoyoneda.obj (Opposite.op X))
     (hX : ∀ (I : MC) [Injective I] (n : ℕ) (x : Ext X (ΦC.obj I) (n + 1)), x = 0)
     (hLX : ∀ (I : MD) [Injective I] (n : ℕ) (x : Ext (L.obj X) (ΦD.obj I) (n + 1)), x = 0) :
-    adj.extAcyclic P := by
+    (Stacks.CategoryTheory.Adjunction.extAcyclic adj P) := by
   intro I hI n hn
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  have e₁ := (ModuleSheafCohomology.extComparisonIso ΦC X P hX eP (m + 1)).app (G.obj I)
-  have e₃ := (ModuleSheafCohomology.extComparisonIso Gab X (L.obj X)
+  have e₁ := (Stacks.ModuleSheafCohomology.extComparisonIso ΦC X P hX eP (m + 1)).app (G.obj I)
+  have e₃ := (Stacks.ModuleSheafCohomology.extComparisonIso Gab X (L.obj X)
     (fun J _ k x => by
       have : Injective (Gab.obj J) := Injective.injective_of_adjoint adjab J
       exact Ext.eq_zero_of_injective x)
@@ -137,10 +137,10 @@ theorem extAcyclic_of_corepresentation (adj : F ⊣ G)
 
 omit [HasExt.{v} AC] [HasExt.{v} AD] [EnoughInjectives AD] [Abelian MD] [EnoughInjectives MD] in
 /-- The `Ext`-acyclic class of an adjunction is closed under binary direct sums. -/
-theorem extAcyclic_biprod (adj : F ⊣ G) {X Y : MC} (hX : adj.extAcyclic X)
-    (hY : adj.extAcyclic Y) : adj.extAcyclic (X ⊞ Y) :=
-  adj.extAcyclic_of_iso (biprod.isoCoprod X Y).symm
-    (adj.extAcyclic_coproduct (pairFunction X Y) (fun j => by cases j <;> assumption))
+theorem _root_.Stacks.CategoryTheory.Adjunction.extAcyclic_biprod (adj : F ⊣ G) {X Y : MC} (hX : (Stacks.CategoryTheory.Adjunction.extAcyclic adj X))
+    (hY : (Stacks.CategoryTheory.Adjunction.extAcyclic adj Y)) : (Stacks.CategoryTheory.Adjunction.extAcyclic adj (X ⊞ Y)) :=
+  (Stacks.CategoryTheory.Adjunction.extAcyclic_of_iso adj (biprod.isoCoprod X Y).symm
+    ((Stacks.CategoryTheory.Adjunction.extAcyclic_coproduct adj (pairFunction X Y) (fun j => by cases j <;> assumption))))
 
 end Adjunction
 
@@ -150,7 +150,7 @@ variable {M : Type u₁} [Category.{v} M] [Preadditive M] {A : Type u₂} [Categ
 /-- **A corepresenting object maps epimorphically when the morphism it names does.** If `P`
 corepresents `Hom(X, Φ -)` along a faithful functor `Φ`, then the morphism `P ⟶ N` corresponding
 to an epimorphism `X ⟶ Φ N` is an epimorphism. -/
-theorem epi_of_corepresentation (Φ : M ⥤ A) [Φ.Faithful] {P : M} {X : A}
+theorem _root_.Stacks.CategoryTheory.epi_of_corepresentation (Φ : M ⥤ A) [Φ.Faithful] {P : M} {X : A}
     (eP : preadditiveCoyoneda.obj (Opposite.op P) ≅ Φ ⋙ preadditiveCoyoneda.obj (Opposite.op X))
     {N : M} (x : X ⟶ Φ.obj N) [Epi x] : Epi ((eP.inv.app N) x) := by
   refine ⟨fun {Z} f g h => Φ.map_injective ?_⟩
@@ -304,7 +304,7 @@ def freeCoverπ (M : SheafOfModules.{max r t} R) : freeCover J R M ⟶ M :=
 
 /-- The map `freeCoverπ` is an epimorphism of sheaves of modules. -/
 instance (M : SheafOfModules.{max r t} R) : Epi (freeCoverπ J R M) :=
-  epi_of_corepresentation (SheafOfModules.toSheaf R) (freeCoverCorepresentation J R M) _
+  CategoryTheory.epi_of_corepresentation (SheafOfModules.toSheaf R) (freeCoverCorepresentation J R M) _
 
 end FreeCover
 
@@ -336,12 +336,12 @@ adjoint: the free cover `Stacks.Cohomology.ExactAbelianLowerShriek.freeCover` is
 torsion-free abelian sheaves that occur. -/
 theorem exists_epi_extAcyclic [HasExt.{max u v r t} (SheafOfModules.{max u v r t} R)]
     (M : SheafOfModules.{max u v r t} R) :
-    ∃ (P : SheafOfModules.{max u v r t} R) (_ : adj.extAcyclic P) (p : P ⟶ M), Epi p := by
+    ∃ (P : SheafOfModules.{max u v r t} R) (_ : (CategoryTheory.Adjunction.extAcyclic adj P)) (p : P ⟶ M), Epi p := by
   let := Stacks.SheafOfModules.sheafModulesGrothendieck.{u, v, r, t} J R
   let := Stacks.SheafOfModules.sheafModulesGrothendieck.{u, v, r, t} K O
-  let := Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{max u v r t,
+  let := CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{max u v r t,
     max u v r t, v, max u v r t + 1, u} J Ab.{max u v r t}
-  let := Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{max u v r t,
+  let := CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall_of_hasSheafify.{max u v r t,
     max u v r t, v, max u v r t + 1, u} K Ab.{max u v r t}
   let : HasExt.{max u v r t} (Sheaf J Ab.{max u v r t}) :=
     hasExt_of_enoughInjectives.{max u v r t} _
@@ -364,9 +364,9 @@ theorem exists_epi_extAcyclic [HasExt.{max u v r t} (SheafOfModules.{max u v r t
       Stacks.SheafOfModules.ext_eq_zero_of_isTorsionFree.{max u v r t, max u v t, r, v, u}
       K O I _ hLX n x
   exact ⟨freeCover.{max u v t} J R M,
-    adj.extAcyclic_of_corepresentation (SheafOfModules.toSheaf R)
+    (CategoryTheory.Adjunction.extAcyclic_of_corepresentation adj (SheafOfModules.toSheaf R)
       (SheafOfModules.toSheaf O) Gab e adjab _ _ (freeCoverCorepresentation.{max u v t} J R M)
-      h₁ h₂, freeCoverπ.{max u v t} J R M, inferInstance⟩
+      h₁ h₂), freeCoverπ.{max u v t} J R M, inferInstance⟩
 
 variable {B : Type*} [Category B] [Abelian B] [HasDerivedCategory B] [HasColimitsOfShape ℕ B]
   [HasExactColimitsOfShape ℕ B] (F' : SheafOfModules.{max u v r t} R ⥤ B) [F'.Additive]
@@ -382,7 +382,7 @@ functor: `F'` carries a bounded above acyclic complex with `Ext`-acyclic terms t
 complex. -/
 theorem map_acyclic [HasExt.{max u v r t} (SheafOfModules.{max u v r t} R)] (a : ℤ)
     (Lc : CochainComplex (SheafOfModules.{max u v r t} R) ℤ) (hLc : Lc.IsStrictlyLE a)
-    (hP : ∀ n, adj.extAcyclic (Lc.X n)) (hac : Lc.Acyclic) :
+    (hP : ∀ n, (CategoryTheory.Adjunction.extAcyclic adj (Lc.X n))) (hac : Lc.Acyclic) :
     ((F'.mapHomologicalComplex (ComplexShape.up ℤ)).obj Lc).Acyclic := by
   let := Stacks.SheafOfModules.sheafModulesGrothendieck.{u, v, r, t} K O
   have := adj.rightAdjoint_preservesLimits.{0, 0}
@@ -390,7 +390,7 @@ theorem map_acyclic [HasExt.{max u v r t} (SheafOfModules.{max u v r t} R)] (a :
   have : F.Additive := adj.left_adjoint_additive
   have : PreservesFiniteColimits F :=
     (adj.leftAdjoint_preservesColimits.{0, 0}).preservesFiniteColimits
-  have hF := adj.map_acyclic_of_extAcyclic Lc a hac hP
+  have hF := (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic adj Lc a hac hP)
   have hFH : ((H.mapHomologicalComplex (ComplexShape.up ℤ)).obj
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj Lc)).Acyclic := by
     intro i
@@ -421,8 +421,8 @@ theorem hasPointwiseLeftDerivedFunctor :
       (HomotopyCategory.quasiIso (SheafOfModules.{max u v r t} R) (ComplexShape.up ℤ)) := by
   let := Stacks.SheafOfModules.sheafModulesGrothendieck.{u, v, r, t} K O
   obtain ⟨_, _, _⟩ := hasExt_and_hasExactColimitsOfShape_nat.{t, r, v, u} J R
-  exact Functor.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex F' adj.extAcyclic
-    (fun _ _ => adj.extAcyclic_biprod) (exists_epi_extAcyclic.{t, r, v, u} adj Gab e adjab)
+  exact CategoryTheory.Functor.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex F' (CategoryTheory.Adjunction.extAcyclic adj)
+    (fun _ _ => (CategoryTheory.Adjunction.extAcyclic_biprod adj)) (exists_epi_extAcyclic.{t, r, v, u} adj Gab e adjab)
     (fun a Lc hLc hP hac => map_acyclic.{t, r, v, u} adj F' H eF a Lc hLc hP hac)
 
 include adj e adjab eF in
@@ -441,8 +441,8 @@ theorem isLeftDerivedFunctor_comp
       (HomotopyCategory.quasiIso (SheafOfModules.{max u v r t} R) (ComplexShape.up ℤ)) := by
   let := Stacks.SheafOfModules.sheafModulesGrothendieck.{u, v, r, t} K O
   obtain ⟨_, _, _⟩ := hasExt_and_hasExactColimitsOfShape_nat.{t, r, v, u} J R
-  exact Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex F' adj.extAcyclic
-    (fun _ _ => adj.extAcyclic_biprod) (exists_epi_extAcyclic.{t, r, v, u} adj Gab e adjab)
+  exact CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex F' (CategoryTheory.Adjunction.extAcyclic adj)
+    (fun _ _ => (CategoryTheory.Adjunction.extAcyclic_biprod adj)) (exists_epi_extAcyclic.{t, r, v, u} adj Gab e adjab)
     (fun a Lc hLc hP hac => map_acyclic.{t, r, v, u} adj F' H eF a Lc hLc hP hac)
     DerivedCategory.Qh LF α G'
 

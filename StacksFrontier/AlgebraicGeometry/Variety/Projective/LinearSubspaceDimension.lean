@@ -64,9 +64,10 @@ adds overrun the instance-search budget of unrelated typeclass goals.
 * [Stacks Project, Tag 0B1R](https://stacks.math.columbia.edu/tag/0B1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 namespace SymPow
 
@@ -185,3 +186,4 @@ public theorem topologicalKrullDim_linearSubspace_lineSubmodule [IsAlgClosed k]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

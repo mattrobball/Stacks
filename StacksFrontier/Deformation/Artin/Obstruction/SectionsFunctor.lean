@@ -50,9 +50,10 @@ characterizes when an object of `𝒳` lifts across a deformation situation.
 * [Stacks Project, Tag 04TM](https://stacks.math.columbia.edu/tag/04TM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,23 +109,23 @@ theorem sectionsPresheaf_obj (T : AlgebraicGeometry.BigFppfOver B S hS) :
 big fppf site over `S`. Its fibre over `T` is `H⁰(W_T, 𝓕_T)`, so it is fibred in sets and hence
 in groupoids. -/
 abbrev sectionsFibredCategory :=
-  PresheafOfCategories.discreteProjection (sectionsPresheaf q 𝓕 B hS)
+  CategoryTheory.PresheafOfCategories.discreteProjection (sectionsPresheaf q 𝓕 B hS)
 
 /-- An object of `𝒳` over `Spec A`, that is, a section of `𝓕_A` on `W_A`, lifts across a
 deformation situation `A' → A`, in the sense of `Deformation.Artin.AffineObject.HasLift`, exactly
 when the section it names is the restriction of a section of `𝓕_{A'}` on `W_{A'}`. -/
 theorem hasLift_iff_exists_section_sectionsPresheaf
     (Q : Deformation.Artin.AffineObject B S hS
-      (PresheafOfCategories.discreteProjection (sectionsPresheaf q 𝓕 B hS)))
+      (CategoryTheory.PresheafOfCategories.discreteProjection (sectionsPresheaf q 𝓕 B hS)))
     (t : Deformation.Artin.DeformationSituation B S hS Q.alg) :
     Deformation.Artin.AffineObject.HasLift
-        (Functor.IsFiberedInSets.isFiberedInGroupoids
-          (PresheafOfCategories.discreteProjection (sectionsPresheaf q 𝓕 B hS))) Q t ↔
+        (CategoryTheory.Functor.IsFiberedInSets.isFiberedInGroupoids
+          (CategoryTheory.PresheafOfCategories.discreteProjection (sectionsPresheaf q 𝓕 B hS))) Q t ↔
       ∃ s' : (sectionsPresheaf q 𝓕 B hS).obj (op t.top.over),
         (sectionsPresheaf q 𝓕 B hS).map t.hom.specMap.op s' =
-          PresheafOfCategories.discreteFiberEquiv
+          CategoryTheory.PresheafOfCategories.discreteFiberEquiv
             (sectionsPresheaf q 𝓕 B hS) Q.alg.over Q.obj :=
-  PresheafOfCategories.nonempty_iso_pullbackFunctor_obj_iff
+  CategoryTheory.PresheafOfCategories.nonempty_iso_pullbackFunctor_obj_iff
     (sectionsPresheaf q 𝓕 B hS) t.hom.specMap Q.obj
 
 end Site
@@ -132,3 +133,4 @@ end Site
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

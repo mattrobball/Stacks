@@ -39,11 +39,13 @@ groupoid in algebraic spaces and its inverse image have the same groupoids of po
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -56,7 +58,7 @@ private theorem sheafHom_congr_app {𝒞 : Type (u + 1)} [Category.{u} 𝒞]
 private theorem congr_hom_apply {A C : Type u} {a b : A ⟶ C} (hab : a = b) (x : A) :
     ConcreteCategory.hom a x = ConcreteCategory.hom b x := by rw [hab]
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **The unit of the inverse-image adjunction is an isomorphism.** Restricting the inverse
@@ -135,3 +137,4 @@ theorem changeBigSiteSectionEquiv_restrict (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry
 
 end
+end Stacks

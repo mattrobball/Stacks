@@ -34,9 +34,11 @@ not merely isomorphic (`Module.compHom_localizedModule_eq`).
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 /-- A localization of a module which is flat over a base ring is again flat over that base
 ring. -/
@@ -90,3 +92,4 @@ public theorem flat_localizedModule_atPrime_congr {R : Type*} {D : Type*} {M N :
     (LocalizedModule.mkLinearMap p.primeCompl N) (Localization.AtPrime p) e).restrictScalars R)
 
 end Module
+end Stacks

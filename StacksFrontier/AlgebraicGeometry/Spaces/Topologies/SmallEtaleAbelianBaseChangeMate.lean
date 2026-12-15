@@ -102,11 +102,11 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 identification of the inverse and direct images of abelian sheaves with the geometric ones. -/
 theorem mateEquiv_abelianInverseImage_forgetIso_inv :
     mateEquiv (abelianInverseImageAdjPushforward J f) f.adj
-        (TwoSquare.mk _ _ _ _ (Sites.abelianInverseImage_forgetIso f).inv) =
+        (TwoSquare.mk _ _ _ _ (CategoryTheory.Sites.abelianInverseImage_forgetIso f).inv) =
       TwoSquare.mk _ _ _ _ (abelianPushforward_forgetIso J f).hom := by
   refine (Equiv.eq_symm_apply _).mp (NatTrans.ext (funext fun c => ?_))
   have hu := abelianInverseImageAdjPushforward_unit_forget J f c
-  simp only [Sites.abelianInverseImage_forgetIso, abelianPushforward_forgetIso, Iso.refl_inv,
+  simp only [CategoryTheory.Sites.abelianInverseImage_forgetIso, abelianPushforward_forgetIso, Iso.refl_inv,
     Iso.refl_hom, NatTrans.id_app, mateEquiv, Equiv.coe_fn_symm_mk, NatTrans.comp_app,
     Functor.comp_obj, Functor.id_obj, Functor.leftUnitor_inv_app, Functor.whiskerRight_app,
     Functor.associator_inv_app, Functor.associator_hom_app, Functor.whiskerLeft_app,
@@ -152,13 +152,13 @@ coefficient categories, is the comparison at abelian coefficients. -/
 theorem abelianPushforward_coefficientCube_eq
     (α : p.pushforward ⋙ q.pushforward ≅ r.pushforward ⋙ s.pushforward) :
     (((mateEquiv (abelianInverseImageAdjPushforward J₁ p) p.adj
-              (TwoSquare.mk _ _ _ _ (Sites.abelianInverseImage_forgetIso p).inv)).vComp
+              (TwoSquare.mk _ _ _ _ (CategoryTheory.Sites.abelianInverseImage_forgetIso p).inv)).vComp
             (TwoSquare.mk _ _ _ _ α.hom)).whiskerRight
           (abelianPushforward_forgetIso J₂ q).hom).whiskerLeft
         (abelianPushforward_forgetIso J₁ r).inv =
       (TwoSquare.mk _ _ _ _ (abelianPushforwardSquareIso p q r s α).hom).vComp
         (mateEquiv (abelianInverseImageAdjPushforward J₄ s) s.adj
-          (TwoSquare.mk _ _ _ _ (Sites.abelianInverseImage_forgetIso s).inv)) := by
+          (TwoSquare.mk _ _ _ _ (CategoryTheory.Sites.abelianInverseImage_forgetIso s).inv)) := by
   rw [mateEquiv_abelianInverseImage_forgetIso_inv, mateEquiv_abelianInverseImage_forgetIso_inv]
   refine NatTrans.ext (funext fun F => ?_)
   refine Eq.trans (rfl : _ = q.pushforward.map (𝟙 _) ≫
@@ -196,29 +196,29 @@ with `R` and `R'` exact, `R` carrying injective objects to injective objects, an
 `α : F ⋙ R' ⟶ R ⋙ F'`, the degree-`n` comparison `R^n F ⋙ R' ⟶ R ⋙ R^n F'`: the composite of
 the identification `R^n F ⋙ R' ≅ R^n (F ⋙ R')`, the map `R^n α`, and the identification
 `R^n (R ⋙ F') ≅ R ⋙ R^n F'`. -/
-noncomputable def rightDerivedBaseChangeMap [HasInjectiveResolutions A]
+noncomputable def _root_.Stacks.StacksTag03LR.rightDerivedBaseChangeMap [HasInjectiveResolutions A]
     [HasInjectiveResolutions A'] (R : A ⥤ A') [R.Additive] [PreservesFiniteLimits R]
     [PreservesFiniteColimits R] [R.PreservesInjectiveObjects] (F : A ⥤ D) [F.Additive]
     (F' : A' ⥤ D') [F'.Additive] (R' : D ⥤ D') [R'.Additive] [PreservesFiniteLimits R']
     [PreservesFiniteColimits R'] (α : F ⋙ R' ⟶ R ⋙ F') (n : ℕ) :
     F.rightDerived n ⋙ R' ⟶ R ⋙ F'.rightDerived n :=
   letI : R'.PreservesHomology := Functor.preservesHomologyOfExact R'
-  (Functor.rightDerivedCompIso F R' n).inv ≫ NatTrans.rightDerived α n ≫
+  (Stacks.CategoryTheory.Functor.rightDerivedCompIso F R' n).inv ≫ NatTrans.rightDerived α n ≫
     (Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso R F' n).hom
 
 /-- **An invertible degree-zero base-change comparison has invertible higher comparisons**: if
 `α` is an isomorphism, so is `StacksTag03LR.rightDerivedBaseChangeMap R F F' R' α n` for every
 `n`. -/
-theorem isIso_rightDerivedBaseChangeMap [HasInjectiveResolutions A]
+theorem _root_.Stacks.StacksTag03LR.isIso_rightDerivedBaseChangeMap [HasInjectiveResolutions A]
     [HasInjectiveResolutions A'] (R : A ⥤ A') [R.Additive] [PreservesFiniteLimits R]
     [PreservesFiniteColimits R] [R.PreservesInjectiveObjects] (F : A ⥤ D) [F.Additive]
     (F' : A' ⥤ D') [F'.Additive] (R' : D ⥤ D') [R'.Additive] [PreservesFiniteLimits R']
     [PreservesFiniteColimits R'] (α : F ⋙ R' ⟶ R ⋙ F') [IsIso α] (n : ℕ) :
-    IsIso (rightDerivedBaseChangeMap R F F' R' α n) := by
+    IsIso (Stacks.StacksTag03LR.rightDerivedBaseChangeMap R F F' R' α n) := by
   let : R'.PreservesHomology := Functor.preservesHomologyOfExact R'
   have : IsIso (NatTrans.rightDerived α n) :=
-    inferInstanceAs (IsIso (Functor.rightDerivedIsoOfNatIso (asIso α) n).hom)
-  change IsIso ((Functor.rightDerivedCompIso F R' n).inv ≫ NatTrans.rightDerived α n ≫
+    inferInstanceAs (IsIso (Stacks.CategoryTheory.Functor.rightDerivedIsoOfNatIso (asIso α) n).hom)
+  change IsIso ((Stacks.CategoryTheory.Functor.rightDerivedCompIso F R' n).inv ≫ NatTrans.rightDerived α n ≫
     (Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso R F' n).hom)
   infer_instance
 
@@ -232,8 +232,8 @@ open Stacks.Topos.AbelianPushforward
 
 universe uu
 
-variable (B : BigFppfSite.{uu}) (S : Scheme.{uu}) (hS : B.Contains S)
-    {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{uu}) (S : Scheme.{uu}) (hS : B.Contains S)
+    {X X' Y Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
 /-- **The canonical base-change 2-cell of a cartesian square, for abelian sheaves.**  The
 adjunctions of the abelian inverse and direct images of `i` and of `g` turn the direct-image
@@ -243,70 +243,70 @@ comparison `i_* f_* ≅ f'_* g_*` of the square into a 2-cell
 
 of functors on abelian sheaves, its mate; the abelian counterpart of
 `AlgebraicGeometry.Space.properBaseChangeMap`. -/
-noncomputable def smallEtaleAbelianBaseChangeMap (sq : IsPullback i f' f g) :
-    abelianPushforward (SmallEtale.topology B S hS X.obj) (smallToposMorphism B S hS f) ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS g) ⟶
-      Sites.abelianInverseImage (smallToposMorphism B S hS i) ⋙
-        abelianPushforward (SmallEtale.topology B S hS X'.obj) (smallToposMorphism B S hS f') :=
-  (mateEquiv (abelianInverseImageAdjPushforward (SmallEtale.topology B S hS X'.obj)
-        (smallToposMorphism B S hS i))
-      (abelianInverseImageAdjPushforward (SmallEtale.topology B S hS Y'.obj)
-        (smallToposMorphism B S hS g))).symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleAbelianBaseChangeMap (sq : IsPullback i f' f g) :
+    abelianPushforward (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f) ⋙
+        Stacks.CategoryTheory.Sites.abelianInverseImage (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g) ⟶
+      Stacks.CategoryTheory.Sites.abelianInverseImage (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i) ⋙
+        abelianPushforward (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj) (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f') :=
+  (mateEquiv (abelianInverseImageAdjPushforward (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i))
+      (abelianInverseImageAdjPushforward (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g))).symm
     (TwoSquare.mk _ _ _ _
-      (smallEtaleAbelianPushforwardCommSquareIso B S hS i f' f g sq.w).hom)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleAbelianPushforwardCommSquareIso B S hS i f' f g sq.w).hom)
 
 /-- The cube identity of
 `Stacks.Topos.AbelianPushforward.abelianPushforward_coefficientCube_eq` at the morphisms of small
 étale topoi of the square. -/
-private theorem smallEtaleAbelian_coefficientCube_eq (sq : IsPullback i f' f g) :
-    (((mateEquiv (abelianInverseImageAdjPushforward (SmallEtale.topology B S hS X'.obj)
-              (smallToposMorphism B S hS i))
-            (smallToposMorphism B S hS i).adj
+private theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleAbelian_coefficientCube_eq (sq : IsPullback i f' f g) :
+    (((mateEquiv (abelianInverseImageAdjPushforward (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
+              (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i))
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i).adj
             (TwoSquare.mk _ _ _ _
-              (Sites.abelianInverseImage_forgetIso (smallToposMorphism B S hS i)).inv)).vComp
+              (Stacks.CategoryTheory.Sites.abelianInverseImage_forgetIso (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i)).inv)).vComp
           (TwoSquare.mk _ _ _ _
-            (smallEtalePushforwardCommSquareIso B S hS i f' f g sq.w).hom)).whiskerRight
-        (abelianPushforward_forgetIso (SmallEtale.topology B S hS X.obj)
-          (smallToposMorphism B S hS f)).hom).whiskerLeft
-      (abelianPushforward_forgetIso (SmallEtale.topology B S hS X'.obj)
-        (smallToposMorphism B S hS f')).inv =
+            (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardCommSquareIso B S hS i f' f g sq.w).hom)).whiskerRight
+        (abelianPushforward_forgetIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f)).hom).whiskerLeft
+      (abelianPushforward_forgetIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f')).inv =
     (TwoSquare.mk _ _ _ _
-          (smallEtaleAbelianPushforwardCommSquareIso B S hS i f' f g sq.w).hom).vComp
-      (mateEquiv (abelianInverseImageAdjPushforward (SmallEtale.topology B S hS Y'.obj)
-          (smallToposMorphism B S hS g))
-        (smallToposMorphism B S hS g).adj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleAbelianPushforwardCommSquareIso B S hS i f' f g sq.w).hom).vComp
+      (mateEquiv (abelianInverseImageAdjPushforward (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g))
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g).adj
         (TwoSquare.mk _ _ _ _
-          (Sites.abelianInverseImage_forgetIso (smallToposMorphism B S hS g)).inv)) :=
+          (Stacks.CategoryTheory.Sites.abelianInverseImage_forgetIso (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g)).inv)) :=
   abelianPushforward_coefficientCube_eq
-    (smallToposMorphism B S hS i) (smallToposMorphism B S hS f)
-    (smallToposMorphism B S hS f') (smallToposMorphism B S hS g)
-    (smallEtalePushforwardCommSquareIso B S hS i f' f g sq.w)
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i) (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f') (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardCommSquareIso B S hS i f' f g sq.w)
 
 /-- **The abelian base-change 2-cell of a cartesian square with étale bottom arrow is an
 isomorphism.** -/
-theorem isIso_smallEtaleAbelianBaseChangeMap (sq : IsPullback i f' f g)
-    (hg : IsEtale B S hS g.hom) :
-    IsIso (smallEtaleAbelianBaseChangeMap B S hS i f' f g sq) := by
-  have : IsIso ((mateEquiv (smallToposMorphism B S hS i).adj
-      (smallToposMorphism B S hS g).adj).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_smallEtaleAbelianBaseChangeMap (sq : IsPullback i f' f g)
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom) :
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleAbelianBaseChangeMap B S hS i f' f g sq) := by
+  have : IsIso ((mateEquiv (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i).adj
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g).adj).symm
       (TwoSquare.mk _ _ _ _
-        (smallEtalePushforwardCommSquareIso B S hS i f' f g sq.w).hom)) :=
-    isIso_properBaseChangeMap B S hS i f' f g sq hg
+        (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardCommSquareIso B S hS i f' f g sq.w).hom)) :=
+    Stacks.AlgebraicGeometry.Space.isIso_properBaseChangeMap B S hS i f' f g sq hg
   exact Stacks.CategoryTheory.isIso_mateEquiv_symm_of_reflectsIsomorphisms
-    (abelianInverseImageAdjPushforward _ (smallToposMorphism B S hS i))
-    (abelianInverseImageAdjPushforward _ (smallToposMorphism B S hS g))
-    (smallToposMorphism B S hS i).adj (smallToposMorphism B S hS g).adj
+    (abelianInverseImageAdjPushforward _ (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i))
+    (abelianInverseImageAdjPushforward _ (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g))
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i).adj (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g).adj
     (TwoSquare.mk _ _ _ _
-      (Sites.abelianInverseImage_forgetIso (smallToposMorphism B S hS i)).inv)
+      (Stacks.CategoryTheory.Sites.abelianInverseImage_forgetIso (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i)).inv)
     (TwoSquare.mk _ _ _ _
-      (Sites.abelianInverseImage_forgetIso (smallToposMorphism B S hS g)).inv)
-    (abelianPushforward_forgetIso _ (smallToposMorphism B S hS f)).hom
-    (abelianPushforward_forgetIso _ (smallToposMorphism B S hS f')).inv
+      (Stacks.CategoryTheory.Sites.abelianInverseImage_forgetIso (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g)).inv)
+    (abelianPushforward_forgetIso _ (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f)).hom
+    (abelianPushforward_forgetIso _ (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f')).inv
     (TwoSquare.mk _ _ _ _
-      (smallEtaleAbelianPushforwardCommSquareIso B S hS i f' f g sq.w).hom)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleAbelianPushforwardCommSquareIso B S hS i f' f g sq.w).hom)
     (TwoSquare.mk _ _ _ _
-      (smallEtalePushforwardCommSquareIso B S hS i f' f g sq.w).hom)
-    (smallEtaleAbelian_coefficientCube_eq B S hS i f' f g sq)
+      (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardCommSquareIso B S hS i f' f g sq.w).hom)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleAbelian_coefficientCube_eq B S hS i f' f g sq)
 
 /-- **The canonical comparison of higher direct images of a cartesian square, for abelian
 sheaves.**  In degree `n` it is
@@ -316,20 +316,20 @@ sheaves.**  In degree `n` it is
 naturally in the abelian sheaf `ℱ`: the degree-`n` comparison
 `StacksTag03LR.rightDerivedBaseChangeMap` of the degree-zero 2-cell
 `AlgebraicGeometry.Space.smallEtaleAbelianBaseChangeMap`. -/
-noncomputable def smallEtaleAbelianHigherBaseChangeMap (sq : IsPullback i f' f g)
-    (hg : IsEtale B S hS g.hom) (n : ℕ) :
-    (abelianPushforward (SmallEtale.topology B S hS X.obj)
-          (smallToposMorphism B S hS f)).rightDerived n ⋙
-        Sites.abelianInverseImage (smallToposMorphism B S hS g) ⟶
-      Sites.abelianInverseImage (smallToposMorphism B S hS i) ⋙
-        (abelianPushforward (SmallEtale.topology B S hS X'.obj)
-          (smallToposMorphism B S hS f')).rightDerived n :=
-  haveI := preservesInjectiveObjects_abelianInverseImage B S hS i
-    (isEtale_of_isPullback B S hS f' i g f sq.flip hg)
-  haveI := StacksTag03LR.abelianInverseImage_additive (smallToposMorphism B S hS i)
-  haveI := StacksTag03LR.abelianInverseImage_additive (smallToposMorphism B S hS g)
-  StacksTag03LR.rightDerivedBaseChangeMap _ _ _ _
-    (smallEtaleAbelianBaseChangeMap B S hS i f' f g sq) n
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleAbelianHigherBaseChangeMap (sq : IsPullback i f' f g)
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom) (n : ℕ) :
+    (abelianPushforward (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f)).rightDerived n ⋙
+        Stacks.CategoryTheory.Sites.abelianInverseImage (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g) ⟶
+      Stacks.CategoryTheory.Sites.abelianInverseImage (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i) ⋙
+        (abelianPushforward (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f')).rightDerived n :=
+  haveI := Stacks.AlgebraicGeometry.Space.preservesInjectiveObjects_abelianInverseImage B S hS i
+    (Stacks.AlgebraicGeometry.Space.isEtale_of_isPullback B S hS f' i g f sq.flip hg)
+  haveI := Stacks.StacksTag03LR.abelianInverseImage_additive (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i)
+  haveI := Stacks.StacksTag03LR.abelianInverseImage_additive (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g)
+  Stacks.StacksTag03LR.rightDerivedBaseChangeMap _ _ _ _
+    (Stacks.AlgebraicGeometry.Space.smallEtaleAbelianBaseChangeMap B S hS i f' f g sq) n
 
 /-- **Étale base change for higher direct images.**  For a cartesian square of algebraic spaces
 over `S`
@@ -345,16 +345,16 @@ sheaves on the small étale sites is an isomorphism: `R^n f'_{small,*}(ℱ|_{X'}
 `(R^n f_{small,*} ℱ)|_{Y'}` are identified by it, naturally in the abelian sheaf `ℱ`. -/
 @[stacks 03LR "part (2): for every abelian sheaf and every degree n, the canonical comparison
 (R^n f_{small,*} F)|_{Y'} ⟶ R^n f'_{small,*}(F|_{X'}) of higher direct images is an isomorphism"]
-theorem isIso_smallEtaleAbelianHigherBaseChangeMap (sq : IsPullback i f' f g)
-    (hg : IsEtale B S hS g.hom) (n : ℕ) :
-    IsIso (smallEtaleAbelianHigherBaseChangeMap B S hS i f' f g sq hg n) := by
-  have := preservesInjectiveObjects_abelianInverseImage B S hS i
-    (isEtale_of_isPullback B S hS f' i g f sq.flip hg)
-  have := StacksTag03LR.abelianInverseImage_additive (smallToposMorphism B S hS i)
-  have := StacksTag03LR.abelianInverseImage_additive (smallToposMorphism B S hS g)
-  have := isIso_smallEtaleAbelianBaseChangeMap B S hS i f' f g sq hg
-  exact StacksTag03LR.isIso_rightDerivedBaseChangeMap _ _ _ _
-    (smallEtaleAbelianBaseChangeMap B S hS i f' f g sq) n
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_smallEtaleAbelianHigherBaseChangeMap (sq : IsPullback i f' f g)
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom) (n : ℕ) :
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleAbelianHigherBaseChangeMap B S hS i f' f g sq hg n) := by
+  have := Stacks.AlgebraicGeometry.Space.preservesInjectiveObjects_abelianInverseImage B S hS i
+    (Stacks.AlgebraicGeometry.Space.isEtale_of_isPullback B S hS f' i g f sq.flip hg)
+  have := Stacks.StacksTag03LR.abelianInverseImage_additive (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i)
+  have := Stacks.StacksTag03LR.abelianInverseImage_additive (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g)
+  have := Stacks.AlgebraicGeometry.Space.isIso_smallEtaleAbelianBaseChangeMap B S hS i f' f g sq hg
+  exact Stacks.StacksTag03LR.isIso_rightDerivedBaseChangeMap _ _ _ _
+    (Stacks.AlgebraicGeometry.Space.smallEtaleAbelianBaseChangeMap B S hS i f' f g sq) n
 
 /-- **Étale base change on the small étale sites.**  For a cartesian square of algebraic spaces
 over `S`
@@ -380,17 +380,17 @@ i.e. f'_* (F|_X') = (f_* F)|_Y'; \
 its inverse-image footnote, (f')^{-1}(G|_Y') = (f^{-1} G)|_X'; and part (2), that for every degree \
 n the canonical comparison (R^n f_* F)|_Y' -> R^n f'_* (F|_X') of higher direct images of abelian \
 sheaves is an isomorphism"]
-theorem smallEtalePushforwardEtaleBaseChange_allParts (sq : IsPullback i f' f g)
-    (hg : IsEtale B S hS g.hom) :
-    IsIso (properBaseChangeMap B S hS f g f' i sq) ∧
-      Nonempty ((smallToposMorphism B S hS g).inverseImage ⋙
-            (smallToposMorphism B S hS f').inverseImage ≅
-          (smallToposMorphism B S hS f).inverseImage ⋙
-            (smallToposMorphism B S hS i).inverseImage) ∧
-      ∀ n : ℕ, IsIso (smallEtaleAbelianHigherBaseChangeMap B S hS i f' f g sq hg n) :=
-  ⟨isIso_properBaseChangeMap B S hS i f' f g sq hg,
-    ⟨smallEtaleInverseImageSquareIso B S hS i f' f g sq⟩,
-    fun n => isIso_smallEtaleAbelianHigherBaseChangeMap B S hS i f' f g sq hg n⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtalePushforwardEtaleBaseChange_allParts (sq : IsPullback i f' f g)
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom) :
+    IsIso (Stacks.AlgebraicGeometry.Space.properBaseChangeMap B S hS f g f' i sq) ∧
+      Nonempty ((Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS g).inverseImage ⋙
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f').inverseImage ≅
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS f).inverseImage ⋙
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS i).inverseImage) ∧
+      ∀ n : ℕ, IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleAbelianHigherBaseChangeMap B S hS i f' f g sq hg n) :=
+  ⟨Stacks.AlgebraicGeometry.Space.isIso_properBaseChangeMap B S hS i f' f g sq hg,
+    ⟨Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageSquareIso B S hS i f' f g sq⟩,
+    fun n => Stacks.AlgebraicGeometry.Space.isIso_smallEtaleAbelianHigherBaseChangeMap B S hS i f' f g sq hg n⟩
 
 end AlgebraicGeometry.Space
 

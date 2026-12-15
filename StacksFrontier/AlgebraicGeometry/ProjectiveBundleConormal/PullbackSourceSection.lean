@@ -213,7 +213,7 @@ pullback along `σ` of its pullback along `π`. This is
 theorem pullbackSectionNatIso_hom_app_val_app (F : X.Modules) (W : X.Opens)
     (s : F.val.obj (op W)) :
     ((pullbackSectionNatIso E hσ).hom.app F).val.app (op W) s =
-      Scheme.Modules.pullbackSection σ
+      AlgebraicGeometry.Scheme.Modules.pullbackSection σ
         ((Scheme.Modules.pullback (bundle E).toBase).obj F)
         ((bundle E).toBase ⁻¹ᵁ W) W (preimage_toBase_preimage E hσ W).ge
         (unitSection (bundle E).toBase F W s) :=
@@ -235,7 +235,7 @@ theorem pullbackSectionNatIso_hom_app_val_app_le (F : X.Modules) (W : X.Opens)
     (V : (bundle E).scheme.Opens) (hV : V ≤ (bundle E).toBase ⁻¹ᵁ W) (hWV : W ≤ σ ⁻¹ᵁ V)
     (s : F.val.obj (op W)) :
     ((pullbackSectionNatIso E hσ).hom.app F).val.app (op W) s =
-      Scheme.Modules.pullbackSection σ
+      AlgebraicGeometry.Scheme.Modules.pullbackSection σ
         ((Scheme.Modules.pullback (bundle E).toBase).obj F) V W hWV
         (((Scheme.Modules.pullback (bundle E).toBase).obj F).val.map (homOfLE hV).op
           (unitSection (bundle E).toBase F W s)) :=
@@ -283,12 +283,12 @@ theorem pullbackSourceIso_inv_tensorSectionsAt (W : X.Opens)
       Q.L (-1)).val.obj (op W))
     (w₀ : (inverseTautologicalTwist E).val.obj (op V))
     (hw : (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-      Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) V W hWV w₀) :
+      AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) V W hWV w₀) :
     (pullbackSourceIso E Q hσ e).inv.val.app (op W)
         (tensorSectionsAt X.presheaf X.ringCatSheaf.property (op W) (kernel Q.q)
           (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property Q.L (-1))
           κ w) =
-      Scheme.Modules.pullbackSection σ
+      AlgebraicGeometry.Scheme.Modules.pullbackSection σ
         ((Scheme.Modules.pullback (bundle E).toBase).obj (kernel Q.q) ⊗
           inverseTautologicalTwist E) V W hWV
         (tensorSectionsAt (bundle E).scheme.presheaf (bundle E).scheme.ringCatSheaf.property (op V)
@@ -340,7 +340,7 @@ theorem pullbackSourceIso_inv_tensorSectionsAt (W : X.Opens)
           ((Scheme.Modules.pullback σ).obj
             ((Scheme.Modules.pullback (bundle E).toBase).obj (kernel Q.q)))
           ((Scheme.Modules.pullback σ).obj (inverseTautologicalTwist E))
-          (Scheme.Modules.pullbackSection σ
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ
             ((Scheme.Modules.pullback (bundle E).toBase).obj (kernel Q.q)) V W hWV
             (((Scheme.Modules.pullback (bundle E).toBase).obj (kernel Q.q)).val.map
               (homOfLE hV).op (unitSection (bundle E).toBase (kernel Q.q) W κ))) y))
@@ -382,7 +382,7 @@ theorem conormalCanonicalMap_val_app_tensorSectionsAt (W : X.Opens)
       Q.L (-1)).val.obj (op W))
     (w₀ : (inverseTautologicalTwist E).val.obj (op V))
     (hw : (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-      Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) V W hWV w₀)
+      AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) V W hWV w₀)
     (y : (kernel (structureSheafUnit σ)).val.obj (op V))
     (hy : (kernel.ι (structureSheafUnit σ)).val.app (op V) y =
       (kernelTautologicalMapTwisted E Q).val.app (op V)
@@ -396,7 +396,7 @@ theorem conormalCanonicalMap_val_app_tensorSectionsAt (W : X.Opens)
           (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property Q.L (-1))
           κ w) =
       (Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv.val.app (op W)
-        (Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ)) V W hWV y) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ)) V W hWV y) := by
   refine Eq.trans (SheafOfModules.comp_val_app_apply (pullbackSourceIso E Q hσ e).inv
     ((Scheme.Modules.pullback σ).map (idealSheafLift E Q hσ e hqe) ≫
       (Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv) (op W) _) ?_
@@ -412,10 +412,10 @@ theorem conormalCanonicalMap_val_app_tensorSectionsAt (W : X.Opens)
   refine Eq.trans (congrArg (fun z : ((Scheme.Modules.pullback σ).obj
         (kernel (structureSheafUnit σ))).val.obj (op W) =>
       (Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv.val.app (op W) z)
-    (Scheme.Modules.pullbackSection_naturality σ (idealSheafLift E Q hσ e hqe) V W hWV _)) ?_
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality σ (idealSheafLift E Q hσ e hqe) V W hWV _)) ?_
   exact congrArg (fun z : (kernel (structureSheafUnit σ)).val.obj (op V) =>
     (Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv.val.app (op W)
-      (Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ)) V W hWV z))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ)) V W hWV z))
     (idealSheafLift_val_app_eq_of_ι E Q hσ e hqe V _ y hy)
 
 include hσ e hqe in
@@ -449,7 +449,7 @@ theorem exists_conormalCanonicalMap_val_app_tensorSectionsAt (W : X.Opens)
       Q.L (-1)).val.obj (op W))
     (w₀ : (inverseTautologicalTwist E).val.obj (op V))
     (hw : (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-      Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) V W hWV w₀) :
+      AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) V W hWV w₀) :
     ∃ y : (kernel (structureSheafUnit σ)).val.obj (op V),
       (kernel.ι (structureSheafUnit σ)).val.app (op V) y =
           Stacks.SheafOfModules.Invertible.sectionMulNegOne (bundle E).scheme.presheaf
@@ -463,7 +463,7 @@ theorem exists_conormalCanonicalMap_val_app_tensorSectionsAt (W : X.Opens)
                   Q.L (-1))
               κ w) =
           (Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv.val.app (op W)
-            (Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ)) V W hWV y) := by
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ)) V W hWV y) := by
   obtain ⟨y, hy⟩ := exists_idealSheaf_section_kernelTautologicalMapTwisted E Q hσ e hqe V
     (tensorSectionsAt (bundle E).scheme.presheaf (bundle E).scheme.ringCatSheaf.property (op V)
       ((Scheme.Modules.pullback (bundle E).toBase).obj (kernel Q.q))
@@ -483,13 +483,13 @@ private theorem exists_conormalCanonicalMap_val_app_tensorSectionsAt_chart_of_ex
         (-1), W))
     (h : ∃ w₀ : Γ(inverseTautologicalTwist E, tautologicalChart E W s),
       (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-        Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
+        AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
           (tautologicalChart E W s) W
           (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) w₀) :
     ∃ (w₀ : Γ(inverseTautologicalTwist E, tautologicalChart E W s))
       (y : Γ(kernel (structureSheafUnit σ), tautologicalChart E W s)),
       (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-          Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
+          AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
             (tautologicalChart E W s) W
             (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) w₀ ∧
         (kernel.ι (structureSheafUnit σ)).val.app (op (tautologicalChart E W s)) y =
@@ -505,7 +505,7 @@ private theorem exists_conormalCanonicalMap_val_app_tensorSectionsAt_chart_of_ex
                 (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property
                   Q.L (-1)) κ w) =
             (Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv.val.app (op W)
-              (Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
                 (tautologicalChart E W s) W
                 (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) y) := by
   obtain ⟨w₀, hw⟩ := h
@@ -553,7 +553,7 @@ theorem exists_conormalCanonicalMap_val_app_tensorSectionsAt_chart (W : X.Opens)
     ∃ (w₀ : Γ(inverseTautologicalTwist E, tautologicalChart E W s))
       (y : Γ(kernel (structureSheafUnit σ), tautologicalChart E W s)),
       (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-          Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
+          AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
             (tautologicalChart E W s) W
             (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) w₀ ∧
         (kernel.ι (structureSheafUnit σ)).val.app (op (tautologicalChart E W s)) y =
@@ -569,7 +569,7 @@ theorem exists_conormalCanonicalMap_val_app_tensorSectionsAt_chart (W : X.Opens)
                 (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property
                   Q.L (-1)) κ w) =
             (Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv.val.app (op W)
-              (Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
                 (tautologicalChart E W s) W
                 (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) y) := by
   exact exists_conormalCanonicalMap_val_app_tensorSectionsAt_chart_of_exists E Q hσ e hqe W s hW
@@ -612,7 +612,7 @@ theorem exists_conormalCanonicalMap_val_app_tensorSectionsAt_chart_unit (W : X.O
     ∃ (w₀ : Γ(inverseTautologicalTwist E, tautologicalChart E W s))
       (y : Γ(kernel (structureSheafUnit σ), tautologicalChart E W s)),
       (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-          Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
+          AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
             (tautologicalChart E W s) W
             (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) w₀ ∧
         (kernel.ι (structureSheafUnit σ)).val.app (op (tautologicalChart E W s)) y =
@@ -628,7 +628,7 @@ theorem exists_conormalCanonicalMap_val_app_tensorSectionsAt_chart_unit (W : X.O
                 (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property
                   Q.L (-1)) κ w) =
             (Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv.val.app (op W)
-              (Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
                 (tautologicalChart E W s) W
                 (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) y) := by
   exact exists_conormalCanonicalMap_val_app_tensorSectionsAt_chart_of_exists E Q hσ e hqe W s hW

@@ -121,60 +121,60 @@ universe u v w
 
 attribute [local instance] Stacks.Cohomology.AcyclicCover.evaluation_additive
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
 
 section
 
-variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The structure sheaf of rings on the *étale* site of a category fibred in groupoids: the sheaf
 of **Stacks 06TV** at the étale topology.  It has the same underlying presheaf as
 `AlgebraicGeometry.Stack.fppfSiteRingSheaf`, only a weaker sheaf condition. -/
-abbrev etaleSiteRingSheaf :
-    Sheaf (BigFppfOver.associatedTopology B S hS p .etale) RingCat.{u} :=
-  FibredSite.ringStructureSheafCore B S hS p hp .etale
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.etaleSiteRingSheaf :
+    Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale) RingCat.{u} :=
+  Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .etale
 
 /-- The identity functor on `𝒳` is continuous from the étale associated topology to the fppf one:
 every fppf sheaf is an étale sheaf.  This is the underlying functor of the comparison morphism
 `ε : 𝒳_fppf ⟶ 𝒳_étale` of **Stacks 06TU**. -/
-instance isContinuous_id_etale_fppf :
-    (Functor.id 𝒳).IsContinuous (BigFppfOver.associatedTopology B S hS p .etale)
-      (BigFppfOver.associatedTopology B S hS p .fppf) :=
+instance _root_.Stacks.AlgebraicGeometry.Stack.isContinuous_id_etale_fppf :
+    (Functor.id 𝒳).IsContinuous (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf) :=
   Stacks.SheafOfModules.isContinuous_id_of_le
-    (BigFppfOver.associatedTopology_le_fppf B S hS p .etale)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS p .etale)
 
 /-- **The morphism of structure sheaves of rings underlying the comparison morphism
 `ε : 𝒳_fppf ⟶ 𝒳_étale`.**  All five associated topologies of a category fibred in groupoids have
 the same underlying category and the same structure presheaf, so this morphism is the identity;
 what it records is that `ε` is a morphism of *ringed* sites. -/
-def etaleComparisonRingMap :
-    etaleSiteRingSheaf B S hS p hp ⟶
+def _root_.Stacks.AlgebraicGeometry.Stack.etaleComparisonRingMap :
+    Stacks.AlgebraicGeometry.Stack.etaleSiteRingSheaf B S hS p hp ⟶
       ((Functor.id 𝒳).sheafPushforwardContinuous RingCat.{u}
-          (BigFppfOver.associatedTopology B S hS p .etale)
-          (BigFppfOver.associatedTopology B S hS p .fppf)).obj (fppfSiteRingSheaf B S hS p hp) :=
+          (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+          (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf)).obj (Stacks.AlgebraicGeometry.Stack.fppfSiteRingSheaf B S hS p hp) :=
   ⟨𝟙 _⟩
 
 /-- **The direct image `ε_*` of the comparison morphism `ε : 𝒳_fppf ⟶ 𝒳_étale` on sheaves of
 `𝒪_𝒳`-modules.**  It reads a sheaf of modules on the fppf site of `𝒳` as a sheaf of modules on
 the étale site, changing neither the underlying presheaf nor the scalars. -/
-abbrev etaleComparisonPushforward :
-    fppfSiteModules B S hS p hp ⥤ SheafOfModules.{u} (etaleSiteRingSheaf B S hS p hp) :=
-  SheafOfModules.pushforward.{u} (etaleComparisonRingMap B S hS p hp)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward :
+    Stacks.AlgebraicGeometry.Stack.fppfSiteModules B S hS p hp ⥤ SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.etaleSiteRingSheaf B S hS p hp) :=
+  SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Stack.etaleComparisonRingMap B S hS p hp)
 
 /-- **`ε_*` is the comparison pushforward the library already has.**  Neither functor changes the
 underlying presheaf of modules, so the two are equal on the nose. -/
-theorem etaleComparisonPushforward_eq_comparisonPushforward :
-    etaleComparisonPushforward B S hS p hp =
+theorem _root_.Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward_eq_comparisonPushforward :
+    Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward B S hS p hp =
       Stacks.SheafOfModules.comparisonPushforward.{v, w, u, u}
-        (BigFppfOver.associatedTopology_le_fppf B S hS p .etale)
-        (fppfSiteRingSheaf B S hS p hp) :=
+        (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS p .etale)
+        (Stacks.AlgebraicGeometry.Stack.fppfSiteRingSheaf B S hS p hp) :=
   rfl
 
-variable [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
-  [(BigFppfOver.associatedTopology B S hS p .fppf).WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [EnoughInjectives (fppfSiteModules B S hS p hp)]
+variable [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
+  [(Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [EnoughInjectives (Stacks.AlgebraicGeometry.Stack.fppfSiteModules B S hS p hp)]
 
 /-- **The reduction of Stacks 075R (1) to the affine-object vanishing.**  Let `𝒳` be a category
 fibred in groupoids over the big fppf site of `S`, let `ε : 𝒳_fppf ⟶ 𝒳_étale` be the comparison
@@ -197,26 +197,26 @@ small category fibred in groupoids whose morphisms lie in the universe of the sc
 proved (`AlgebraicGeometry.Stack.hasAffineAcyclicLqcFbcModules`,
 `AlgebraicGeometry.Stack.exists_affine_ofArrows_etale`), and Stacks 075R (1) is
 `AlgebraicGeometry.Stack.isZero_rightDerived_etaleComparisonPushforward_lqcFbcModule`. -/
-theorem isZero_rightDerived_etaleComparisonPushforward_of_lqcFbc
-    [HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) AddCommGrpCat.{u}]
-    [(BigFppfOver.associatedTopology B S hS p .etale).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (hB : (BigFppfOver.associatedTopology B S hS p .etale).HasEnoughObjects
-      (fun x => IsAffineOver B S hS (p.obj x)))
-    (hvan : HasAffineAcyclicLqcFbcModules B E h S hS p hp)
-    (ℱ : fppfSiteModules B S hS p hp)
-    (hℱ : IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp ℱ.val)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isZero_rightDerived_etaleComparisonPushforward_of_lqcFbc
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale) AddCommGrpCat.{u}]
+    [(Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    (hB : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughObjects (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
+      (fun x => Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj x))))
+    (hvan : Stacks.AlgebraicGeometry.Stack.HasAffineAcyclicLqcFbcModules B E h S hS p hp)
+    (ℱ : Stacks.AlgebraicGeometry.Stack.fppfSiteModules B S hS p hp)
+    (hℱ : Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp ℱ.val)
     (i : ℕ) (hi : 0 < i) :
-    IsZero (((etaleComparisonPushforward B S hS p hp).rightDerived i).obj ℱ) := by
-  set Je := BigFppfOver.associatedTopology B S hS p .etale
-  set R := fppfSiteRingSheaf B S hS p hp
-  set Re := etaleSiteRingSheaf B S hS p hp
-  set φ := etaleComparisonRingMap B S hS p hp
-  set P := cohPresheafModule (Functor.id 𝒳) R Re φ i ℱ
+    IsZero (((Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward B S hS p hp).rightDerived i).obj ℱ) := by
+  set Je := Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale
+  set R := Stacks.AlgebraicGeometry.Stack.fppfSiteRingSheaf B S hS p hp
+  set Re := Stacks.AlgebraicGeometry.Stack.etaleSiteRingSheaf B S hS p hp
+  set φ := Stacks.AlgebraicGeometry.Stack.etaleComparisonRingMap B S hS p hp
+  set P := Stacks.cohPresheafModule (Functor.id 𝒳) R Re φ i ℱ
   -- Stacks 072W: the higher direct image is the sheafification of the cohomology presheaf.
-  obtain ⟨e⟩ := higherDirectImage_iso_sheafify_cohomologyPresheaf (Functor.id 𝒳) R Re φ i ℱ
+  obtain ⟨e⟩ := Stacks.higherDirectImage_iso_sheafify_cohomologyPresheaf (Functor.id 𝒳) R Re φ i ℱ
   refine IsZero.of_iso ?_ e
-  have hPzero (V : 𝒳) (hV : IsAffineOver B S hS (p.obj V)) : IsZero (P.obj (op V)) := by
-    obtain ⟨eV⟩ := cohPresheafModule_evaluation_iso (Functor.id 𝒳) R Re φ i ℱ V
+  have hPzero (V : 𝒳) (hV : Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj V)) : IsZero (P.obj (op V)) := by
+    obtain ⟨eV⟩ := Stacks.cohPresheafModule_evaluation_iso (Functor.id 𝒳) R Re φ i ℱ V
     refine IsZero.of_iso ?_ eV
     exact Functor.map_isZero _ (hvan ℱ hℱ V hV i hi)
   refine Stacks.Cohomology.ModuleLocalVanishing.isZero_sheafification_of_locallyZero _ P

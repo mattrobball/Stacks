@@ -76,9 +76,10 @@ spelling, fixed by an explicit type ascription on the `let` that introduces it.
 * [Stacks Project, Tag 0H18](https://stacks.math.columbia.edu/tag/0H18)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local implicit_reducible] CategoryTheory.Bicategory.InducedBicategory
   CategoryTheory.BasedCategory.ofFunctor CategoryTheory.BasedFunctor.comp
@@ -92,6 +93,7 @@ attribute [local implicit_reducible] CategoryTheory.Bicategory.InducedBicategory
   AlgebraicGeometry.Stack.schemeFibredCategoryMap AlgebraicGeometry.Stack.objectMorphism
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -132,29 +134,29 @@ private theorem comp_five_eq_of_factorisations {C : Type*} [Category C] {a b c d
   rw [h1, ← Category.assoc D u v, h2, ← Category.assoc Cm t v, h3,
     ← Category.assoc A q v, h4, Category.assoc, h5, Category.comp_id]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The 2-morphism between two 1-morphisms out of the fibred category represented by `U` induced,
 through fullness of the 2-Yoneda evaluation functor, by a morphism of the fibre objects they
 evaluate to. -/
 noncomputable def pointHom₂ (U : BigFppfOver B S hS)
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {a b : schemeFibredCategory B S hS U ⟶ 𝒴}
-    (φ : (Functor.twoYonedaEvaluation 𝒴.val.p U).obj a.hom ⟶
-      (Functor.twoYonedaEvaluation 𝒴.val.p U).obj b.hom) : a ⟶ b :=
-  (CatFiberedInGroupoids.homEquivBasedNatTrans a b).symm
-    (Functor.TwoYoneda.hom₂OfFiberHom 𝒴.val.p 𝒴.isFiberedInGroupoids U φ)
+    (φ : (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p U).obj a.hom ⟶
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p U).obj b.hom) : a ⟶ b :=
+  (CategoryTheory.CatFiberedInGroupoids.homEquivBasedNatTrans a b).symm
+    (CategoryTheory.Functor.TwoYoneda.hom₂OfFiberHom 𝒴.val.p 𝒴.isFiberedInGroupoids U φ)
 
 /-- The component at the terminal object of the slice of
 `AlgebraicGeometry.Stack.pointHom₂` is the morphism of fibre objects it was built from. -/
 theorem pointHom₂_app_unit (U : BigFppfOver B S hS)
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {a b : schemeFibredCategory B S hS U ⟶ 𝒴}
-    (φ : (Functor.twoYonedaEvaluation 𝒴.val.p U).obj a.hom ⟶
-      (Functor.twoYonedaEvaluation 𝒴.val.p U).obj b.hom) :
+    (φ : (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p U).obj a.hom ⟶
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p U).obj b.hom) :
     (pointHom₂ B S hS U 𝒴 φ).hom.toNatTrans.app (Over.mk (𝟙 U)) =
       Functor.Fiber.fiberInclusion.map φ :=
-  Functor.TwoYoneda.hom₂OfFiberHom_app_unit 𝒴.val.p 𝒴.isFiberedInGroupoids U φ
+  CategoryTheory.Functor.TwoYoneda.hom₂OfFiberHom_app_unit 𝒴.val.p 𝒴.isFiberedInGroupoids U φ
 
 variable {B S hS}
 
@@ -169,10 +171,10 @@ object and the fibre object of the image — which holds by `rfl` — is visible
 tactics. -/
 @[implicit_reducible]
 noncomputable def fiberMapOfHom
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
     (U : BigFppfOver B S hS) : 𝒳.val.p.Fiber U ⥤ 𝒴.val.p.Fiber U :=
-  Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor p)
-    (CatFiberedInGroupoids.homFunctor_comp_p p) U
+  CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) U
 
 /-- The inclusion of a fibre sends a composite of four morphisms, grouped as a triple followed by
 one, to the corresponding composite of the images. -/
@@ -189,19 +191,19 @@ private theorem pasting_app_unit {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f 
     {T T' : BigFppfOver B S hS} (i : T ⟶ T') {x : schemeFibredCategory B S hS T ⟶ 𝒳.val}
     {y : schemeFibredCategory B S hS T' ⟶ 𝒴.val} {a : schemeFibredCategory B S hS T' ⟶ 𝒳.val}
     (α : schemeFibredCategoryMap B S hS i ≫ a ⟶ x) (β : y ⟶ a ≫ f.hom) :
-    (CatFiberedInGroupoids.homEquivBasedNatTrans
+    (CategoryTheory.CatFiberedInGroupoids.homEquivBasedNatTrans
         (schemeFibredCategoryMap B S hS i ≫ y) (x ≫ f.hom)
         (Bicategory.whiskerLeft (schemeFibredCategoryMap B S hS i) β ≫
           (Bicategory.associator (schemeFibredCategoryMap B S hS i) a f.hom).inv ≫
             Bicategory.whiskerRight α f.hom)).app (Over.mk (𝟙 T)) =
       β.hom.toNatTrans.app (Over.mk i) ≫
-        (CatFiberedInGroupoids.homFunctor f.hom).map
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           (α.hom.toNatTrans.app (Over.mk (𝟙 T))) := by
   have hassoc : (Bicategory.associator (schemeFibredCategoryMap B S hS i).hom a.hom
       f.hom.hom).inv.toNatTrans.app (Over.mk (𝟙 T)) = 𝟙 _ := rfl
   change β.hom.toNatTrans.app (Over.mk i) ≫ (Bicategory.associator
     (schemeFibredCategoryMap B S hS i).hom a.hom f.hom.hom).inv.toNatTrans.app (Over.mk (𝟙 T)) ≫
-      (CatFiberedInGroupoids.homFunctor f.hom).map (α.hom.toNatTrans.app (Over.mk (𝟙 T))) = _
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map (α.hom.toNatTrans.app (Over.mk (𝟙 T))) = _
   rw [hassoc]
   exact congrArg (fun z => β.hom.toNatTrans.app (Over.mk i) ≫ z) (Category.id_comp _)
 
@@ -217,54 +219,54 @@ private theorem nonempty_dottedArrow_aux
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (h : IsFormallySmoothOnObjects B S hS 𝒳.val 𝒴.val f.hom)
     {T T' : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (i : T ⟶ T')
     (hth : Stacks.Thickenings.IsFirstOrderThickening (B.inclusion.map i.left))
     (x : schemeFibredCategory B S hS T ⟶ 𝒳.val)
     (y : schemeFibredCategory B S hS T' ⟶ 𝒴.val)
     (γd : (schemeFibredCategoryMap B S hS i ≫ y) ⟶ (x ≫ f.hom)) :
-    Nonempty (DottedArrow x (schemeFibredCategoryMap B S hS i) f.hom y γd) := by
+    Nonempty (CategoryTheory.DottedArrow x (schemeFibredCategoryMap B S hS i) f.hom y γd) := by
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   have : 𝒴.val.val.p.IsFibered := 𝒴.val.isFiberedInGroupoids.isFibered
   unfold IsFormallySmoothOnObjects at h
   -- the value of `y` at the object `(T, i)` of the slice is a chosen pullback of `y` at `T'`
-  let hcy : 𝒴.val.val.p.pullbackFiber ((Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj y.hom) i ≅
-      (Functor.twoYonedaEvaluation 𝒴.val.val.p T).obj (schemeFibredCategoryMap B S hS i ≫ y).hom :=
-    Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒴.val.val.p
+  let hcy : (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p ((CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj y.hom) i) ≅
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T).obj (schemeFibredCategoryMap B S hS i ≫ y).hom :=
+    CategoryTheory.Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids i y.hom
-  let γEval := (Functor.twoYonedaEvaluation 𝒴.val.val.p T).mapIso
-    (CatFiberedInGroupoids.basedIsoOfHom₂ γd)
-  let γ₀ : (fiberMapOfHom f.hom T).obj ((Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj x.hom) ≅
-      𝒴.val.val.p.pullbackFiber
-        ((Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj y.hom) i :=
+  let γEval := (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T).mapIso
+    (CategoryTheory.CatFiberedInGroupoids.basedIsoOfHom₂ γd)
+  let γ₀ : (fiberMapOfHom f.hom T).obj ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj x.hom) ≅
+      (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj y.hom) i) :=
     γEval.symm ≪≫ hcy.symm
   obtain ⟨x', β, γ', hsq⟩ := h T T' i hT hT' hth
-    ((Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj x.hom)
-    ((Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj y.hom) γ₀
-  have hx' : (Functor.twoYonedaEvaluation 𝒳.val.val.p T').obj
+    ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj x.hom)
+    ((CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj y.hom) γ₀
+  have hx' : (CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T').obj
       (objectMorphism B S hS 𝒳.val x').hom ≅ x' :=
-    Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.val.p
+    CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids T' x'
-  let hcx : 𝒳.val.val.p.pullbackFiber
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p T').obj
-          (objectMorphism B S hS 𝒳.val x').hom) i ≅
-      (Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj
+  let hcx : (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T').obj
+          (objectMorphism B S hS 𝒳.val x').hom) i) ≅
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj
         (schemeFibredCategoryMap B S hS i ≫ objectMorphism B S hS 𝒳.val x').hom :=
-    Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒳.val.val.p
+    CategoryTheory.Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids i (objectMorphism B S hS 𝒳.val x').hom
-  let αEvalIso : (Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj
+  let αEvalIso : (CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj
         (schemeFibredCategoryMap B S hS i ≫ objectMorphism B S hS 𝒳.val x').hom ≅
-      (Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj x.hom :=
-    hcx.symm ≪≫ Functor.pullbackFiberIso hx' i ≪≫ β
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj x.hom :=
+    hcx.symm ≪≫ CategoryTheory.Functor.pullbackFiberIso hx' i ≪≫ β
   let αH := pointHom₂ B S hS T 𝒳.val αEvalIso.hom
   -- the image under `f` of that comparison, read in the fibre of `𝒴` over `T'`
-  let hxF : (Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
+  let hxF : (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
         ((objectMorphism B S hS 𝒳.val x') ≫ f.hom).hom ≅
       (fiberMapOfHom f.hom T').obj x' :=
     (fiberMapOfHom f.hom T').mapIso hx'
-  let βEvalIso : (Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj y.hom ≅
-      (Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
+  let βEvalIso : (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj y.hom ≅
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
         ((objectMorphism B S hS 𝒳.val x') ≫ f.hom).hom :=
     γ'.symm ≪≫ hxF.symm
   let βH := pointHom₂ B S hS T' 𝒴.val βEvalIso.hom
@@ -274,126 +276,126 @@ private theorem nonempty_dottedArrow_aux
       (objectMorphism B S hS 𝒳.val x') f.hom).inv ≫
       Bicategory.whiskerRight αH f.hom
   have hmapCart' : 𝒴.val.val.p.IsCartesian i
-      ((CatFiberedInGroupoids.homFunctor f.hom).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
         (Functor.IsPreFibered.pullbackMap x'.property i)) := by
     have hxLift : 𝒳.val.val.p.IsHomLift i
       (Functor.IsPreFibered.pullbackMap x'.property i) := inferInstance
-    have := CatFiberedInGroupoids.isStronglyCartesian_map f.hom i
+    have := CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map f.hom i
       (Functor.IsPreFibered.pullbackMap x'.property i)
     infer_instance
   -- the comparison between the image of a chosen pullback and the chosen pullback of the image
-  let compareI := Functor.fiberIsoOfCartesian (p := 𝒴.val.val.p)
-    (z := 𝒴.val.val.p.pullbackFiber ((fiberMapOfHom f.hom T').obj x') i)
-    (z' := (fiberMapOfHom f.hom T).obj (𝒳.val.val.p.pullbackFiber x' i)) i
+  let compareI := CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒴.val.val.p)
+    (z := (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p ((fiberMapOfHom f.hom T').obj x') i))
+    (z' := (fiberMapOfHom f.hom T).obj ((CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x' i))) i
     (Functor.IsPreFibered.pullbackMap ((fiberMapOfHom f.hom T').obj x').property i)
-    ((CatFiberedInGroupoids.homFunctor f.hom).map
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
       (Functor.IsPreFibered.pullbackMap x'.property i))
     (by infer_instance) hmapCart'
   have hsq' : (compareI.hom ≫ (fiberMapOfHom f.hom T).map β.hom) ≫ γ₀.hom =
-      Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.hom i := hsq
+      CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.hom i := hsq
   have hsqInv : γ₀.inv =
-      Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.inv i ≫
+      CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.inv i ≫
         compareI.hom ≫ (fiberMapOfHom f.hom T).map β.hom := by
     apply (cancel_mono γ₀.hom).1
     calc
       γ₀.inv ≫ γ₀.hom = 𝟙 _ := γ₀.inv_hom_id
-      _ = (Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.inv i ≫
+      _ = (CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.inv i ≫
           compareI.hom ≫ (fiberMapOfHom f.hom T).map β.hom) ≫ γ₀.hom := by
             simp [Category.assoc, hsq']
   have hgammaEval : γEval.hom =
-      hcy.inv ≫ Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.inv i ≫
+      hcy.inv ≫ CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.inv i ≫
         compareI.hom ≫ (fiberMapOfHom f.hom T).map β.hom := by
     rw [← hsqInv]
     exact (Iso.inv_hom_id_assoc hcy γEval.hom).symm
   -- the comparison of the two cartesian lifts of `i` at the image of `x'`
-  let cFX : 𝒴.val.val.p.pullbackFiber
-        ((Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
-          (objectMorphism B S hS 𝒳.val x' ≫ f.hom).hom) i ≅
+  let cFX : (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
+          (objectMorphism B S hS 𝒳.val x' ≫ f.hom).hom) i) ≅
       (fiberMapOfHom f.hom T).obj
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T).obj
           (schemeFibredCategoryMap B S hS i ≫ objectMorphism B S hS 𝒳.val x').hom) :=
-    Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒴.val.val.p
+    CategoryTheory.Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids i ((objectMorphism B S hS 𝒳.val x') ≫ f.hom).hom
   have hrhs : Functor.Fiber.fiberInclusion.map
-        (Functor.pullbackFiberHom (p := 𝒴.val.val.p)
+        (CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p)
             hxF.inv i ≫ cFX.hom ≫
           (fiberMapOfHom f.hom T).map hcx.inv ≫
           (fiberMapOfHom f.hom T).map
-            (Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i)) ≫
-      (CatFiberedInGroupoids.homFunctor f.hom).map
+            (CategoryTheory.Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i)) ≫
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
         (Functor.IsPreFibered.pullbackMap x'.property i) =
       Functor.IsPreFibered.pullbackMap ((fiberMapOfHom f.hom T').obj x').property i := by
     rw [Functor.map_comp, Functor.map_comp, Functor.map_comp]
     simp only [Category.assoc]
     -- the image under `f` of the defining factorisation of the chosen pullback of the lift
     have s1 : Functor.Fiber.fiberInclusion.map ((fiberMapOfHom f.hom T).map
-          (Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i)) ≫
-        (CatFiberedInGroupoids.homFunctor f.hom).map
+          (CategoryTheory.Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i)) ≫
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           (Functor.IsPreFibered.pullbackMap x'.property i) =
-        (CatFiberedInGroupoids.homFunctor f.hom).map
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
             (Functor.IsPreFibered.pullbackMap
-              ((Functor.twoYonedaEvaluation 𝒳.val.val.p T').obj
+              ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T').obj
                 (objectMorphism B S hS 𝒳.val x').hom).property i) ≫
           Functor.Fiber.fiberInclusion.map hxF.hom := by
-      change (CatFiberedInGroupoids.homFunctor f.hom).map
+      change (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           (Functor.Fiber.fiberInclusion.map
-            (Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i)) ≫
-          (CatFiberedInGroupoids.homFunctor f.hom).map
+            (CategoryTheory.Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i)) ≫
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
             (Functor.IsPreFibered.pullbackMap x'.property i) = _
-      rw [← Functor.map_comp, Functor.pullbackFiberHom_fac, Functor.map_comp]
+      rw [← Functor.map_comp, CategoryTheory.Functor.pullbackFiberHom_fac, Functor.map_comp]
       rfl
     -- the image under `f` of the comparison of the two cartesian lifts in `𝒳`
     have s2 : Functor.Fiber.fiberInclusion.map ((fiberMapOfHom f.hom T).map hcx.inv) ≫
-        (CatFiberedInGroupoids.homFunctor f.hom).map
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           (Functor.IsPreFibered.pullbackMap
-            ((Functor.twoYonedaEvaluation 𝒳.val.val.p T').obj
+            ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p T').obj
               (objectMorphism B S hS 𝒳.val x').hom).property i) =
-        (CatFiberedInGroupoids.homFunctor f.hom).map
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           ((objectMorphism B S hS 𝒳.val x').hom.map
-            (Functor.TwoYoneda.sliceToTerminal i)) := by
-      change (CatFiberedInGroupoids.homFunctor f.hom).map
+            (CategoryTheory.Functor.TwoYoneda.sliceToTerminal i)) := by
+      change (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           (Functor.Fiber.fiberInclusion.map hcx.inv) ≫ _ = _
       rw [← Functor.map_comp]
-      exact congrArg _ (Functor.fiberIsoOfCartesian_inv_fac i _ _ _ _)
+      exact congrArg _ (CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac i _ _ _ _)
     -- the defining factorisation of the comparison in `𝒴`
     have s3 : Functor.Fiber.fiberInclusion.map cFX.hom ≫
-        (CatFiberedInGroupoids.homFunctor f.hom).map
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           ((objectMorphism B S hS 𝒳.val x').hom.map
-            (Functor.TwoYoneda.sliceToTerminal i)) =
+            (CategoryTheory.Functor.TwoYoneda.sliceToTerminal i)) =
         Functor.IsPreFibered.pullbackMap
-          ((Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
+          ((CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
             ((objectMorphism B S hS 𝒳.val x') ≫ f.hom).hom).property i :=
-      Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _
+      CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _
     -- the defining factorisation of the chosen pullback of the image comparison
     have s4 : Functor.Fiber.fiberInclusion.map
-          (Functor.pullbackFiberHom (p := 𝒴.val.val.p) hxF.inv i) ≫
+          (CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) hxF.inv i) ≫
         Functor.IsPreFibered.pullbackMap
-          ((Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
+          ((CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').obj
             ((objectMorphism B S hS 𝒳.val x') ≫ f.hom).hom).property i =
         Functor.IsPreFibered.pullbackMap ((fiberMapOfHom f.hom T').obj x').property i ≫
           Functor.Fiber.fiberInclusion.map hxF.inv :=
-      Functor.pullbackFiberHom_fac hxF.inv i
+      CategoryTheory.Functor.pullbackFiberHom_fac hxF.inv i
     have s5 : Functor.Fiber.fiberInclusion.map hxF.inv ≫
         Functor.Fiber.fiberInclusion.map hxF.hom = 𝟙 _ := by
       rw [← Functor.map_comp, hxF.inv_hom_id, CategoryTheory.Functor.map_id]
     exact comp_five_eq_of_factorisations _ _ _ _ _ _ _ _ _ _ _ s1 s2 s3 s4 s5
-  have hcore : compareI.hom = Functor.pullbackFiberHom (p := 𝒴.val.val.p)
+  have hcore : compareI.hom = CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p)
         hxF.inv i ≫ cFX.hom ≫
         (fiberMapOfHom f.hom T).map hcx.inv ≫
         (fiberMapOfHom f.hom T).map
-          (Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i) :=
-    Functor.fiber_hom_ext_of_cartesian i
-      ((CatFiberedInGroupoids.homFunctor f.hom).map
+          (CategoryTheory.Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i) :=
+    CategoryTheory.Functor.fiber_hom_ext_of_cartesian i
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
         (Functor.IsPreFibered.pullbackMap x'.property i)) hmapCart' _ _
-      ((Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _).trans hrhs.symm)
-  have hkey : hcy.inv ≫ Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.inv i ≫
+      ((CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _).trans hrhs.symm)
+  have hkey : hcy.inv ≫ CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.inv i ≫
         compareI.hom ≫ (fiberMapOfHom f.hom T).map β.hom =
-      (hcy.inv ≫ Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEvalIso.hom i ≫ cFX.hom) ≫
+      (hcy.inv ≫ CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEvalIso.hom i ≫ cFX.hom) ≫
         (fiberMapOfHom f.hom T).map αEvalIso.hom := by
     have hβhom : βEvalIso.hom = γ'.inv ≫ hxF.inv := rfl
     have hαhom : αEvalIso.hom =
-        hcx.inv ≫ Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i ≫ β.hom := rfl
-    rw [hβhom, hαhom, Functor.pullbackFiberHom_comp, Functor.map_comp, Functor.map_comp,
+        hcx.inv ≫ CategoryTheory.Functor.pullbackFiberHom (p := 𝒳.val.val.p) hx'.hom i ≫ β.hom := rfl
+    rw [hβhom, hαhom, CategoryTheory.Functor.pullbackFiberHom_comp, Functor.map_comp, Functor.map_comp,
       hcore]
     simp [Category.assoc]
   have hAlphaApp : αH.hom.toNatTrans.app (Over.mk (𝟙 T)) =
@@ -402,23 +404,23 @@ private theorem nonempty_dottedArrow_aux
   have hBetaAtI : βH.hom.toNatTrans.app (Over.mk i) =
       Functor.Fiber.fiberInclusion.map hcy.inv ≫
         Functor.Fiber.fiberInclusion.map
-          (Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEvalIso.hom i) ≫
+          (CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEvalIso.hom i) ≫
           Functor.Fiber.fiberInclusion.map cFX.hom := by
-    have hmap : (Functor.twoYonedaEvaluation 𝒴.val.val.p T').map βH.hom = βEvalIso.hom :=
-      Functor.TwoYoneda.twoYonedaEvaluation_map_hom₂OfFiberHom 𝒴.val.val.p
+    have hmap : (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p T').map βH.hom = βEvalIso.hom :=
+      CategoryTheory.Functor.TwoYoneda.twoYonedaEvaluation_map_hom₂OfFiberHom 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids T' βEvalIso.hom
-    have hcomp := Functor.TwoYoneda.twoYonedaEvaluation_app_eq_comp 𝒴.val.val.p
+    have hcomp := CategoryTheory.Functor.TwoYoneda.twoYonedaEvaluation_app_eq_comp 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids i y.hom ((objectMorphism B S hS 𝒳.val x') ≫ f.hom).hom βH.hom
     rwa [hmap] at hcomp
-  have hGammaApp : (CatFiberedInGroupoids.homEquivBasedNatTrans
+  have hGammaApp : (CategoryTheory.CatFiberedInGroupoids.homEquivBasedNatTrans
         (schemeFibredCategoryMap B S hS i ≫ y) (x ≫ f.hom) γd).app
       (Over.mk (𝟙 T)) = Functor.Fiber.fiberInclusion.map γEval.hom :=
-    (Functor.twoYonedaEvaluation_map 𝒴.val.val.p T
-      (CatFiberedInGroupoids.homEquivBasedNatTrans
+    (CategoryTheory.Functor.twoYonedaEvaluation_map 𝒴.val.val.p T
+      (CategoryTheory.CatFiberedInGroupoids.homEquivBasedNatTrans
         (schemeFibredCategoryMap B S hS i ≫ y) (x ≫ f.hom) γd)).symm
-  apply (CatFiberedInGroupoids.homEquivBasedNatTrans
+  apply (CategoryTheory.CatFiberedInGroupoids.homEquivBasedNatTrans
     (schemeFibredCategoryMap B S hS i ≫ y) (x ≫ f.hom)).injective
-  refine Functor.TwoYoneda.hom_ext_of_app_unit 𝒴.val.val.p
+  refine CategoryTheory.Functor.TwoYoneda.hom_ext_of_app_unit 𝒴.val.val.p
     𝒴.val.isFiberedInGroupoids _ _ ?_
   rw [pasting_app_unit f i αH βH, hGammaApp, hgammaEval, hBetaAtI, hAlphaApp]
   rw [hkey]
@@ -432,12 +434,12 @@ private theorem nonempty_dottedArrow_of_isFormallySmoothOnObjects
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (h : IsFormallySmoothOnObjects B S hS 𝒳.val 𝒴.val f.hom)
     (d : InfinitesimalLiftingDiagram B S hS 𝒳 𝒴 f) :
-    Nonempty (DottedArrow d.x d.j f.hom d.y d.γ) := by
+    Nonempty (CategoryTheory.DottedArrow d.x d.j f.hom d.y d.γ) := by
   obtain ⟨T, T', hT, hT', i, hth, j, hj, x, y, γd⟩ := d
-  change Nonempty (DottedArrow x j f.hom y γd)
+  change Nonempty (CategoryTheory.DottedArrow x j f.hom y γd)
   obtain rfl : j = schemeFibredCategoryMap B S hS i :=
-    (CatFiberedInGroupoids.homEquivBasedFunctor _ _).injective
-      (BasedCategory.BasedFunctor.ext' hj)
+    (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).injective
+      (CategoryTheory.BasedCategory.BasedFunctor.ext' hj)
   exact nonempty_dottedArrow_aux f h hT hT' i hth x y _
 
 /-- **Stacks 0DNY**, backward half: if every infinitesimal lifting diagram admits a dotted
@@ -449,53 +451,53 @@ a dotted arrow for that diagram evaluates back to a solution of the lifting prob
 private theorem isFormallySmoothOnObjects_of_nonempty_dottedArrow
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (h : ∀ d : InfinitesimalLiftingDiagram B S hS 𝒳 𝒴 f,
-      Nonempty (DottedArrow d.x d.j f.hom d.y d.γ)) :
+      Nonempty (CategoryTheory.DottedArrow d.x d.j f.hom d.y d.γ)) :
     IsFormallySmoothOnObjects B S hS 𝒳.val 𝒴.val f.hom := by
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   have : 𝒴.val.val.p.IsFibered := 𝒴.val.isFiberedInGroupoids.isFibered
   change ∀ (U U' : BigFppfOver B S hS) (i : U ⟶ U'),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U') →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U') →
     Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i) →
     ∀ (x : 𝒳.val.val.p.Fiber U) (y : 𝒴.val.val.p.Fiber U')
-      (γ : (fiberMapOfHom f.hom U).obj x ≅ Functor.pullbackFiber 𝒴.val.val.p y i),
+      (γ : (fiberMapOfHom f.hom U).obj x ≅ CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p y i),
       ∃ (x' : 𝒳.val.val.p.Fiber U')
-        (β : Functor.pullbackFiber 𝒳.val.val.p x' i ≅ x)
+        (β : CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x' i ≅ x)
         (γ' : (fiberMapOfHom f.hom U').obj x' ≅ y),
-        ((Functor.fiberIsoOfCartesian (p := 𝒴.val.val.p) i
+        ((CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒴.val.val.p) i
               (Functor.IsPreFibered.pullbackMap ((fiberMapOfHom f.hom U').obj x').property i)
-              ((CatFiberedInGroupoids.homFunctor f.hom).map
+              ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
                 (Functor.IsPreFibered.pullbackMap x'.property i))
               (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)
               (@Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian
                 _ _ _ _ _ _ _ _ _ _ _
-                (CatFiberedInGroupoids.isStronglyCartesian_map f.hom i
+                (CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map f.hom i
                   (Functor.IsPreFibered.pullbackMap x'.property i)))).hom ≫
           (fiberMapOfHom f.hom U).map β.hom) ≫ γ.hom =
-          Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.hom i
+          CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) γ'.hom i
   intro U U' i hU hU' hth x y γ
   -- the points of `𝒳` and `𝒴` named by the two fibre objects
-  have hx : (Functor.twoYonedaEvaluation 𝒳.val.val.p U).obj
+  have hx : (CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U).obj
       (objectMorphism B S hS 𝒳.val x).hom ≅ x :=
-    Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.val.p
+    CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids U x
-  have hy : (Functor.twoYonedaEvaluation 𝒴.val.val.p U').obj
+  have hy : (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p U').obj
       (objectMorphism B S hS 𝒴.val y).hom ≅ y :=
-    Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p
+    CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids U' y
-  let hcy : 𝒴.val.val.p.pullbackFiber
-        ((Functor.twoYonedaEvaluation 𝒴.val.val.p U').obj
-          (objectMorphism B S hS 𝒴.val y).hom) i ≅
-      (Functor.twoYonedaEvaluation 𝒴.val.val.p U).obj
+  let hcy : (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p U').obj
+          (objectMorphism B S hS 𝒴.val y).hom) i) ≅
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p U).obj
         (schemeFibredCategoryMap B S hS i ≫ objectMorphism B S hS 𝒴.val y).hom :=
-    Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒴.val.val.p
+    CategoryTheory.Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids i (objectMorphism B S hS 𝒴.val y).hom
   -- the 2-commutativity datum of the diagram the two points form
-  let hδ : (Functor.twoYonedaEvaluation 𝒴.val.val.p U).obj
+  let hδ : (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p U).obj
         (schemeFibredCategoryMap B S hS i ≫ objectMorphism B S hS 𝒴.val y).hom ≅
-      (Functor.twoYonedaEvaluation 𝒴.val.val.p U).obj
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p U).obj
         (objectMorphism B S hS 𝒳.val x ≫ f.hom).hom :=
-    hcy.symm ≪≫ Functor.pullbackFiberIso hy i ≪≫ γ.symm ≪≫
+    hcy.symm ≪≫ CategoryTheory.Functor.pullbackFiberIso hy i ≪≫ γ.symm ≪≫
       (fiberMapOfHom f.hom U).mapIso hx.symm
   let d : InfinitesimalLiftingDiagram B S hS 𝒳 𝒴 f :=
     { T := U, T' := U', affine_T := hU, affine_T' := hU', i := i, thickening := hth
@@ -504,58 +506,58 @@ private theorem isFormallySmoothOnObjects_of_nonempty_dottedArrow
       γ := pointHom₂ B S hS U 𝒴.val hδ.hom }
   obtain ⟨a⟩ := h d
   -- the dotted arrow evaluates back to a solution of the lifting problem
-  let hcxA : 𝒳.val.val.p.pullbackFiber
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom) i ≅
-      (Functor.twoYonedaEvaluation 𝒳.val.val.p U).obj
+  let hcxA : (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom) i) ≅
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U).obj
         (schemeFibredCategoryMap B S hS i ≫ a.a).hom :=
-    Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒳.val.val.p
+    CategoryTheory.Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids i a.a.hom
-  let αEval := (Functor.twoYonedaEvaluation 𝒳.val.val.p U).mapIso
-    (CatFiberedInGroupoids.basedIsoOfHom₂ a.α)
-  let βEval := (Functor.twoYonedaEvaluation 𝒴.val.val.p U').mapIso
-    (CatFiberedInGroupoids.basedIsoOfHom₂ a.β)
-  let βfs : 𝒳.val.val.p.pullbackFiber
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom) i ≅ x :=
+  let αEval := (CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U).mapIso
+    (CategoryTheory.CatFiberedInGroupoids.basedIsoOfHom₂ a.α)
+  let βEval := (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p U').mapIso
+    (CategoryTheory.CatFiberedInGroupoids.basedIsoOfHom₂ a.β)
+  let βfs : (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom) i) ≅ x :=
     hcxA ≪≫ αEval ≪≫ hx
   let γfs : (fiberMapOfHom f.hom U').obj
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom) ≅ y :=
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom) ≅ y :=
     βEval.symm ≪≫ hy
-  refine ⟨(Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom, βfs, γfs, ?_⟩
+  refine ⟨(CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom, βfs, γfs, ?_⟩
   -- the comparison between the image of a chosen pullback and the chosen pullback of the image
   have hmapCart2 : 𝒴.val.val.p.IsCartesian i
-      ((CatFiberedInGroupoids.homFunctor f.hom).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
         (Functor.IsPreFibered.pullbackMap
-          ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom).property i)) :=
+          ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom).property i)) :=
     @Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian
       _ _ _ _ _ _ _ _ _ _ _
-      (CatFiberedInGroupoids.isStronglyCartesian_map f.hom i
+      (CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map f.hom i
         (Functor.IsPreFibered.pullbackMap
-          ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom).property i))
-  let CI := Functor.fiberIsoOfCartesian (p := 𝒴.val.val.p)
-    (z := 𝒴.val.val.p.pullbackFiber
+          ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom).property i))
+  let CI := CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒴.val.val.p)
+    (z := (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p
       ((fiberMapOfHom f.hom U').obj
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom)) i)
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom)) i))
     (z' := (fiberMapOfHom f.hom U).obj
-      (𝒳.val.val.p.pullbackFiber
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom) i)) i
+      ((CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom) i))) i
     (Functor.IsPreFibered.pullbackMap
       ((fiberMapOfHom f.hom U').obj
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom)).property i)
-    ((CatFiberedInGroupoids.homFunctor f.hom).map
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom)).property i)
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
       (Functor.IsPreFibered.pullbackMap
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom).property i))
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom).property i))
     (by infer_instance) hmapCart2
   -- the comparison of the two cartesian lifts of `i` at the image of the diagonal
-  let cA : 𝒴.val.val.p.pullbackFiber
-        ((Functor.twoYonedaEvaluation 𝒴.val.val.p U').obj (a.a ≫ f.hom).hom) i ≅
+  let cA : (CategoryTheory.Functor.pullbackFiber 𝒴.val.val.p
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p U').obj (a.a ≫ f.hom).hom) i) ≅
       (fiberMapOfHom f.hom U).obj
-        ((Functor.twoYonedaEvaluation 𝒳.val.val.p U).obj
+        ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U).obj
           (schemeFibredCategoryMap B S hS i ≫ a.a).hom) :=
-    Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒴.val.val.p
+    CategoryTheory.Functor.TwoYoneda.pullbackFiberTwoYonedaIso 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids i (a.a ≫ f.hom).hom
   have hcompat : Functor.Fiber.fiberInclusion.map hδ.hom =
       a.β.hom.toNatTrans.app (Over.mk i) ≫
-        (CatFiberedInGroupoids.homFunctor f.hom).map
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           (a.α.hom.toNatTrans.app (Over.mk (𝟙 U))) :=
     ((pointHom₂_app_unit B S hS U 𝒴.val hδ.hom).symm.trans
       (congrArg (fun z => z.hom.toNatTrans.app (Over.mk (𝟙 U))) a.compat)).trans
@@ -563,67 +565,67 @@ private theorem isFormallySmoothOnObjects_of_nonempty_dottedArrow
   have hβAtI : a.β.hom.toNatTrans.app (Over.mk i) =
       Functor.Fiber.fiberInclusion.map hcy.inv ≫
         Functor.Fiber.fiberInclusion.map
-          (Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i) ≫
+          (CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i) ≫
           Functor.Fiber.fiberInclusion.map cA.hom :=
-    Functor.TwoYoneda.twoYonedaEvaluation_app_eq_comp 𝒴.val.val.p
+    CategoryTheory.Functor.TwoYoneda.twoYonedaEvaluation_app_eq_comp 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids i (objectMorphism B S hS 𝒴.val y).hom
       (a.a ≫ f.hom).hom a.β.hom
   have hαApp : a.α.hom.toNatTrans.app (Over.mk (𝟙 U)) =
       Functor.Fiber.fiberInclusion.map αEval.hom :=
-    (Functor.twoYonedaEvaluation_map 𝒳.val.val.p U a.α.hom).symm
+    (CategoryTheory.Functor.twoYonedaEvaluation_map 𝒳.val.val.p U a.α.hom).symm
   -- the compatibility triangle of the dotted arrow, in the fibre of `𝒴` over `U`
   have hδfib : hδ.hom =
-      (hcy.inv ≫ Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i ≫ cA.hom) ≫
+      (hcy.inv ≫ CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i ≫ cA.hom) ≫
         (fiberMapOfHom f.hom U).map αEval.hom := by
     apply Functor.Fiber.hom_ext
     rw [hcompat, hβAtI, hαApp]
     exact (fiberInclusion_map_comp_triple_comp hcy.inv
-      (Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i) cA.hom
+      (CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i) cA.hom
       ((fiberMapOfHom f.hom U).map αEval.hom)).symm
-  have hδhom : hδ.hom = hcy.inv ≫ Functor.pullbackFiberHom (p := 𝒴.val.val.p) hy.hom i ≫
+  have hδhom : hδ.hom = hcy.inv ≫ CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) hy.hom i ≫
       γ.inv ≫ (fiberMapOfHom f.hom U).map hx.inv := rfl
-  have hkey3 : Functor.pullbackFiberHom (p := 𝒴.val.val.p) hy.hom i ≫
+  have hkey3 : CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) hy.hom i ≫
         γ.inv ≫ (fiberMapOfHom f.hom U).map hx.inv =
-      Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i ≫ cA.hom ≫
+      CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i ≫ cA.hom ≫
         (fiberMapOfHom f.hom U).map αEval.hom := by
     refine (cancel_epi hcy.inv).mp ?_
     rw [← hδhom, hδfib]
     simp only [Category.assoc]
   -- base change along `i` of the two composites of the evaluated `β`
-  have h5 : Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.inv i ≫
-      Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i = 𝟙 _ := by
-    rw [← Functor.pullbackFiberHom_comp, βEval.inv_hom_id, Functor.pullbackFiberHom_id]
+  have h5 : CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.inv i ≫
+      CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.hom i = 𝟙 _ := by
+    rw [← CategoryTheory.Functor.pullbackFiberHom_comp, βEval.inv_hom_id, CategoryTheory.Functor.pullbackFiberHom_id]
   -- the image of the 2-Yoneda comparison in `𝒳` is the 2-Yoneda comparison of the composite
   have hcore2 : CI.hom ≫ (fiberMapOfHom f.hom U).map hcxA.hom = cA.hom := by
-    have t1 : (CatFiberedInGroupoids.homFunctor f.hom).map
+    have t1 : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           (Functor.Fiber.fiberInclusion.map hcxA.hom) ≫
-        (CatFiberedInGroupoids.homFunctor f.hom).map
-          (a.a.hom.map (Functor.TwoYoneda.sliceToTerminal i)) =
-        (CatFiberedInGroupoids.homFunctor f.hom).map
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
+          (a.a.hom.map (CategoryTheory.Functor.TwoYoneda.sliceToTerminal i)) =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map
           (Functor.IsPreFibered.pullbackMap
-            ((Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom).property i) :=
+            ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.val.p U').obj a.a.hom).property i) :=
       (Functor.map_comp _ _ _).symm.trans
-        (congrArg _ (Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _))
+        (congrArg _ (CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _))
     have t3 : Functor.Fiber.fiberInclusion.map cA.hom ≫
-        (a.a ≫ f.hom).hom.map (Functor.TwoYoneda.sliceToTerminal i) =
+        (a.a ≫ f.hom).hom.map (CategoryTheory.Functor.TwoYoneda.sliceToTerminal i) =
         Functor.IsPreFibered.pullbackMap
-          ((Functor.twoYonedaEvaluation 𝒴.val.val.p U').obj (a.a ≫ f.hom).hom).property i :=
-      Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _
-    refine Functor.fiber_hom_ext_of_cartesian i
-      ((a.a ≫ f.hom).hom.map (Functor.TwoYoneda.sliceToTerminal i))
-      (Functor.TwoYoneda.isCartesian_map_sliceToTerminal 𝒴.val.val.p
+          ((CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.val.p U').obj (a.a ≫ f.hom).hom).property i :=
+      CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _
+    refine CategoryTheory.Functor.fiber_hom_ext_of_cartesian i
+      ((a.a ≫ f.hom).hom.map (CategoryTheory.Functor.TwoYoneda.sliceToTerminal i))
+      (CategoryTheory.Functor.TwoYoneda.isCartesian_map_sliceToTerminal 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids i (a.a ≫ f.hom).hom) _ _ ?_
     exact (congrArg (fun z => z ≫ (a.a ≫ f.hom).hom.map
-          (Functor.TwoYoneda.sliceToTerminal i))
+          (CategoryTheory.Functor.TwoYoneda.sliceToTerminal i))
         (Functor.map_comp Functor.Fiber.fiberInclusion CI.hom
           ((fiberMapOfHom f.hom U).map hcxA.hom))).trans
       ((comp_three_eq_of_factorisations _ _ _ _ _ t1
-        (Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _)).trans t3.symm)
+        (CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac i _ _ _ _)).trans t3.symm)
   have hbf : βfs.hom = hcxA.hom ≫ αEval.hom ≫ hx.hom := rfl
-  have hg2 : Functor.pullbackFiberHom (p := 𝒴.val.val.p) γfs.hom i =
-      Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.inv i ≫
-        Functor.pullbackFiberHom (p := 𝒴.val.val.p) hy.hom i :=
-    Functor.pullbackFiberHom_comp βEval.inv hy.hom i
+  have hg2 : CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) γfs.hom i =
+      CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) βEval.inv i ≫
+        CategoryTheory.Functor.pullbackFiberHom (p := 𝒴.val.val.p) hy.hom i :=
+    CategoryTheory.Functor.pullbackFiberHom_comp βEval.inv hy.hom i
   rw [hbf, Functor.map_comp, Functor.map_comp, hg2]
   exact comp_eq_of_cancel_iso _ _ _ ((fiberMapOfHom f.hom U).mapIso hx) γ _ _ _ _
     h5 hcore2 hkey3
@@ -639,10 +641,11 @@ theorem isFormallySmoothOnObjects_iff_nonempty_dottedArrow
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) :
     IsFormallySmoothOnObjects B S hS 𝒳.val 𝒴.val f.hom ↔
       ∀ d : InfinitesimalLiftingDiagram B S hS 𝒳 𝒴 f,
-        Nonempty (DottedArrow d.x d.j f.hom d.y d.γ) :=
+        Nonempty (CategoryTheory.DottedArrow d.x d.j f.hom d.y d.γ) :=
   ⟨nonempty_dottedArrow_of_isFormallySmoothOnObjects f,
     isFormallySmoothOnObjects_of_nonempty_dottedArrow f⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -51,6 +51,7 @@ decomposition of `G_{Spec ℤ}` again disjoint unions.
 * [Stacks Project, Tag 07S1](https://stacks.math.columbia.edu/tag/07S1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
@@ -60,8 +61,9 @@ open scoped CategoryTheory.MonObj CategoryTheory.Obj
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (G : Type v) [Small.{u} G] [Group G] (S : Scheme.{u})
+variable (G : Type v) [Small.{u} G] [Group G] (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The underlying scheme over `S` of the constant group scheme `G_S`: the base change of
 `G_{Spec ℤ}` to `S`. It is `(constantGroupScheme G S).X`, with the same group structure. -/
@@ -93,7 +95,7 @@ private theorem constantComponent_one :
     rw [Hom.mul_def, lift_constantComponent_mul, one_mul]
   rw [mul_eq_left.mp h, Hom.one_def]
   exact (congrArg (· ≫ η[constantSchemeOverIntegersObj G])
-    (toUnit_unique (toUnit (𝟙_ (Over (⊤_ Scheme.{u})))) (𝟙 _))).trans (Category.id_comp _)
+    (toUnit_unique (toUnit (𝟙_ (Over (⊤_ AlgebraicGeometry.Scheme.{u})))) (𝟙 _))).trans (Category.id_comp _)
 
 /-- The image of a product of global points under a monoidal functor. -/
 private theorem lift_ε_map_μ {C D : Type*} [Category C] [Category D]
@@ -129,7 +131,7 @@ the `g`-th summand. -/
 theorem constantGroupSchemePoint_left_fst (g : G) :
     (constantGroupSchemePoint G S g).left ≫
         pullback.fst (constantSchemeOverIntegersObj G).hom (terminal.from S) =
-      terminal.from S ≫ Sigma.ι (fun _ : G ↦ ⊤_ Scheme.{u}) g := by
+      terminal.from S ≫ Sigma.ι (fun _ : G ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) g := by
   have hmap : ((Over.pullback (terminal.from S)).map (constantComponent G g)).left ≫
       pullback.fst (constantSchemeOverIntegersObj G).hom (terminal.from S) =
       pullback.fst _ _ ≫ (constantComponent G g).left :=
@@ -150,7 +152,7 @@ theorem constantGroupSchemePoint_left_snd (g : G) :
 of `G_{Spec ℤ}`, disjoint unions of schemes being universal. -/
 def isColimit_constantGroupSchemeCofan : IsColimit (constantGroupSchemeCofan G S) := by
   refine isColimitCofanOfIsColimitLeft _ (Classical.choice ?_)
-  refine isUniversalColimit_sigmaCofan (fun _ : G ↦ ⊤_ Scheme.{u})
+  refine isUniversalColimit_sigmaCofan (fun _ : G ↦ ⊤_ AlgebraicGeometry.Scheme.{u})
     (Cofan.mk (constantGroupSchemeObj G S).left
       (fun g ↦ (constantGroupSchemePoint G S g).left))
     (Discrete.natTrans fun _ ↦ terminal.from S)
@@ -160,10 +162,10 @@ def isColimit_constantGroupSchemeCofan : IsColimit (constantGroupSchemeCofan G S
     exact (constantGroupSchemePoint_left_fst G S g).symm
   · refine IsPullback.of_right ?_ (constantGroupSchemePoint_left_fst G S g)
       (IsPullback.of_hasPullback (constantSchemeOverIntegersObj G).hom (terminal.from S)).flip
-    have h₁ : Sigma.ι (fun _ : G ↦ ⊤_ Scheme.{u}) g ≫ (constantSchemeOverIntegersObj G).hom =
+    have h₁ : Sigma.ι (fun _ : G ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) g ≫ (constantSchemeOverIntegersObj G).hom =
         𝟙 _ := terminal.hom_ext _ _
     change IsPullback ((constantGroupSchemePoint G S g).left ≫ _) (terminal.from S)
-      (terminal.from S) (Sigma.ι (fun _ : G ↦ ⊤_ Scheme.{u}) g ≫ _)
+      (terminal.from S) (Sigma.ι (fun _ : G ↦ ⊤_ AlgebraicGeometry.Scheme.{u}) g ≫ _)
     rw [constantGroupSchemePoint_left_snd, h₁]
     exact IsPullback.id_horiz _
 
@@ -378,7 +380,7 @@ theorem isFreeAction_constantGroupSchemeModObj (U : Over S) (a : G →* Aut U)
     pullback_fst_comp_point (p ≫ n) h
   rcases isEmpty_or_nonempty (pullback (p ≫ n) (constantGroupSchemePoint G S h)).left with
     hE | hE
-  · exact Over.OverMorphism.ext (isInitialOfIsEmpty.hom_ext _ _)
+  · exact Over.OverMorphism.ext (AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _)
   · have hx := congrArg ((q ≫ p) ≫ ·) hmn
     simp only [ModObj.comp_smul, Category.assoc, hm, hn, constantGroupSchemePoint_smul] at hx
     obtain rfl := ha _ hE (q ≫ p ≫ x) g h (by simpa only [Category.assoc] using hx)
@@ -396,10 +398,11 @@ theorem exists_smul_eq_constantGroupSchemeModObj (U : Over S) (a : G →* Aut U)
   intro inst
   obtain ⟨g, hg⟩ := ha u v
   refine ⟨(constantGroupSchemeLeg U g).left u, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, ← Over.comp_left, constantGroupSchemeLeg_snd]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, constantGroupSchemeLeg_snd]
     rfl
-  · rwa [← Scheme.Hom.comp_apply, ← Over.comp_left, constantGroupSchemeLeg_smul]
+  · rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, constantGroupSchemeLeg_smul]
 
 end AlgebraicGeometry
 
 end
+end Stacks

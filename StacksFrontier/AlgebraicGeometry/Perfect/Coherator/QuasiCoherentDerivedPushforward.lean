@@ -66,41 +66,43 @@ them is made explicit.
 * [Stacks Project, Tag 08D5](https://stacks.math.columbia.edu/tag/08D5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.ClosedSupportPerfect (pullbackOpenRestrictionIso
   derivedRestrictionAlongOpen_isRightDerived)
 open Stacks.Cohomology.HigherDirectImage (moduleRestriction)
-open StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
+open _root_.Stacks.StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A pullback square of schemes along an open immersion remains a pullback square of the
 underlying sheafed spaces. -/
 private lemma isPullback_toShHom
-    {X Y X' Y' : Scheme.{u}} (i : X' ⟶ X) (g : X' ⟶ Y')
-    (f : X ⟶ Y) (j : Y' ⟶ Y) [IsOpenImmersion j]
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (i : X' ⟶ X) (g : X' ⟶ Y')
+    (f : X ⟶ Y) (j : Y' ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
     (h : IsPullback i g f j) :
     IsPullback i.toLRSHom.toShHom g.toLRSHom.toShHom
       f.toLRSHom.toShHom j.toLRSHom.toShHom := by
   have hL : IsPullback i.toLRSHom g.toLRSHom f.toLRSHom j.toLRSHom :=
-    have : PreservesLimit (cospan f j) Scheme.forgetToLocallyRingedSpace := inferInstance
-    h.map Scheme.forgetToLocallyRingedSpace
+    have : PreservesLimit (cospan f j) AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace := inferInstance
+    h.map AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace
   have : PreservesLimit (cospan f.toLRSHom j.toLRSHom)
-      LocallyRingedSpace.forgetToSheafedSpace :=
-    LocallyRingedSpace.IsOpenImmersion.forget_preservesPullback_of_right j.toLRSHom f.toLRSHom
-  exact hL.map LocallyRingedSpace.forgetToSheafedSpace
+      AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace :=
+    AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.forget_preservesPullback_of_right j.toLRSHom f.toLRSHom
+  exact hL.map AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace
 
 /-- The statement that `Rf_*` preserves quasi-coherent cohomology, for every quasi-compact and
 quasi-separated morphism of schemes whose target is quasi-compact and quasi-separated. -/
 public abbrev PreservesQuasicoherentOnCompactTarget : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S), QuasiCompact f → QuasiSeparated f →
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S), AlgebraicGeometry.QuasiCompact f → AlgebraicGeometry.QuasiSeparated f →
     CompactSpace S → QuasiSeparatedSpace S →
     ∀ E : QuasicoherentDerivedCategory X,
       DerivedCategoryB.derivedCategoryB
@@ -115,7 +117,7 @@ This is the form the reduction below actually consumes, and it is a weaker hypot
 target, so the morphism it applies the hypothesis to has affine — not merely quasi-compact and
 quasi-separated — target. -/
 public abbrev PreservesQuasicoherentOnAffineTarget : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S), QuasiCompact f → QuasiSeparated f → IsAffine S →
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S), AlgebraicGeometry.QuasiCompact f → AlgebraicGeometry.QuasiSeparated f → AlgebraicGeometry.IsAffine S →
     ∀ E : QuasicoherentDerivedCategory X,
       DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent S.ringCatSheaf)
@@ -127,30 +129,30 @@ public theorem PreservesQuasicoherentOnAffineTarget.of_compactTarget
     (hbase : PreservesQuasicoherentOnCompactTarget.{u}) :
     PreservesQuasicoherentOnAffineTarget.{u} := by
   intro X S f hqc hqs hS E
-  have : IsAffine S := hS
-  exact hbase f hqc hqs (Scheme.compactSpace_of_isAffine S) inferInstance E
+  have : AlgebraicGeometry.IsAffine S := hS
+  exact hbase f hqc hqs (AlgebraicGeometry.Scheme.compactSpace_of_isAffine S) inferInstance E
 
 /-- Pullback of modules along the inclusion of an open subscheme preserves finite limits. -/
-private instance preservesFiniteLimits_modulePullback_ι {X : Scheme.{u}} (W : X.Opens) :
+private instance preservesFiniteLimits_modulePullback_ι {X : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) :
     PreservesFiniteLimits (modulePullback W.ι.toLRSHom.toShHom) :=
   inferInstanceAs (PreservesFiniteLimits
     (modulePullback (X.toRingedSpace.ofRestrict W.isOpenEmbedding)))
 
 /-- Pullback of modules along the inclusion of an open subscheme preserves finite colimits. -/
-private instance preservesFiniteColimits_modulePullback_ι {X : Scheme.{u}} (W : X.Opens) :
+private instance preservesFiniteColimits_modulePullback_ι {X : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) :
     PreservesFiniteColimits (modulePullback W.ι.toLRSHom.toShHom) :=
   inferInstanceAs (PreservesFiniteColimits
     (modulePullback (X.toRingedSpace.ofRestrict W.isOpenEmbedding)))
 
 /-- Restricting a complex with quasi-coherent cohomology to an open subscheme keeps its
 cohomology quasi-coherent. -/
-private lemma isQuasicoherent_homology_mapDerivedCategory_restrict {X : Scheme.{u}} (W : X.Opens)
+private lemma isQuasicoherent_homology_mapDerivedCategory_restrict {X : AlgebraicGeometry.Scheme.{u}} (W : X.Opens)
     (E : QuasicoherentDerivedCategory X) (k : ℤ) :
     ((DerivedCategory.homologyFunctor W.toScheme.Modules k).obj
       ((modulePullback W.ι.toLRSHom.toShHom).mapDerivedCategory.obj E.obj)).IsQuasicoherent := by
   have : ((DerivedCategory.homologyFunctor X.Modules k).obj E.obj).IsQuasicoherent :=
     E.property k
-  have hrest : ((Scheme.Modules.restrictFunctor W.ι).obj
+  have hrest : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj
       ((DerivedCategory.homologyFunctor X.Modules k).obj E.obj)).IsQuasicoherent :=
     inferInstance
   have hlocal : ((moduleRestriction X.toRingedSpace W).obj
@@ -166,19 +168,19 @@ private lemma isQuasicoherent_homology_mapDerivedCategory_restrict {X : Scheme.{
 target. -/
 private theorem isQuasicoherent_derivedPushforward_restrict_affine
     (hbase : PreservesQuasicoherentOnAffineTarget.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (E : QuasicoherentDerivedCategory X) (V : S.affineOpens) (n : ℤ) :
-    (((Scheme.Modules.restrictFunctor V.val.ι).obj
+    (((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.val.ι).obj
       ((DerivedCategory.homologyFunctor S.Modules n).obj
         ((RingedSpace.derivedPushforward f.toLRSHom.toShHom).obj E.obj)))).IsQuasicoherent := by
   let U : S.Opens := V.val
   let W : X.Opens := f ⁻¹ᵁ U
-  let X' : Scheme := W.toScheme
-  let S' : Scheme := U.toScheme
+  let X' : AlgebraicGeometry.Scheme := W.toScheme
+  let S' : AlgebraicGeometry.Scheme := U.toScheme
   let i : X' ⟶ X := W.ι
   let j : S' ⟶ S := U.ι
   let g : X' ⟶ S' := f ∣_ U
-  have hsquare : IsPullback i g f j := (isPullback_morphismRestrict f U).flip
+  have hsquare : IsPullback i g f j := (AlgebraicGeometry.isPullback_morphismRestrict f U).flip
   let fR := f.toLRSHom.toShHom
   let gR := g.toLRSHom.toShHom
   let iR := i.toLRSHom.toShHom
@@ -200,10 +202,10 @@ private theorem isQuasicoherent_derivedPushforward_restrict_affine
     (derivedRestrictionAlongOpen_isRightDerived S.toRingedSpace U)
   let E' : QuasicoherentDerivedCategory X' :=
     ⟨Ri.obj E.obj, isQuasicoherent_homology_mapDerivedCategory_restrict W E⟩
-  have : IsAffine S' := inferInstance
-  have : CompactSpace S' := Scheme.compactSpace_of_isAffine S'
-  have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace g
-  have : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated g
+  have : AlgebraicGeometry.IsAffine S' := inferInstance
+  have : CompactSpace S' := AlgebraicGeometry.Scheme.compactSpace_of_isAffine S'
+  have : CompactSpace X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+  have : QuasiSeparatedSpace X' := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated g
   have htarget : ((DerivedCategory.homologyFunctor S'.Modules n).obj
       (Rj.obj (Df.obj E.obj))).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent S'.ringCatSheaf).prop_of_iso
@@ -221,7 +223,7 @@ with affine target, it holds for every quasi-compact and quasi-separated morphis
 schemes. -/
 public theorem isQuasicoherent_derivedPushforward_of_affineTarget
     (hbase : PreservesQuasicoherentOnAffineTarget.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (E : QuasicoherentDerivedCategory X) :
     DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent S.ringCatSheaf)
@@ -235,7 +237,7 @@ is quasi-compact and quasi-separated, so `PreservesQuasicoherentOnCompactTarget`
 hypothesis of `AlgebraicGeometry.isQuasicoherent_derivedPushforward_of_affineTarget`. -/
 public theorem isQuasicoherent_derivedPushforward_of_compactTarget
     (hbase : PreservesQuasicoherentOnCompactTarget.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (E : QuasicoherentDerivedCategory X) :
     DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent S.ringCatSheaf)
@@ -253,7 +255,7 @@ defining `AlgebraicGeometry.QuasicoherentDerivedCategory`; the two spellings of 
 image are the same total right derived functor of degreewise pushforward, and the derived
 categories on both sides are at `CategoryTheory.HasDerivedCategory.standard`. -/
 public theorem isQuasicoherent_derivedPushforward_of_isAffineHom
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f] (E : QuasicoherentDerivedCategory X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f] (E : QuasicoherentDerivedCategory X) :
     DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent S.ringCatSheaf)
       ((RingedSpace.derivedPushforward f.toLRSHom.toShHom).obj E.obj) := by
@@ -263,3 +265,4 @@ public theorem isQuasicoherent_derivedPushforward_of_isAffineHom
 end AlgebraicGeometry
 
 end
+end Stacks

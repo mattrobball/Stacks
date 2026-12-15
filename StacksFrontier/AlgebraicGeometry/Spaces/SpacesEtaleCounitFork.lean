@@ -108,13 +108,15 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03MH](https://stacks.math.columbia.edu/tag/03MH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v v' w w' u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- The commutation that a fork built from a cartesian square of a morphism with itself asks
 for: if `p, q : Z ⟶ Y` exhibit `Z` as the fibre product of `g : Y ⟶ X` with itself, then for
@@ -134,8 +136,9 @@ theorem fork_condition_of_isPullback {C : Type v} [Category.{v'} C] {A : Type w}
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : AlgebraicSpaces B S hS} {A : Type w} [Category.{w'} A]
 
 /-! ### The counit is a one-element covering -/
@@ -188,7 +191,7 @@ noncomputable def isLimitForkCounit (P : (SpacesEtale B S hS V)ᵒᵖ ⥤ A)
       ((spacesEtalePostcompBaseChangeAdjunction B S hS h hh).counit.app W)) :
     IsLimit (Fork.ofι
       (P.map ((spacesEtalePostcompBaseChangeAdjunction B S hS h hh).counit.app W).op)
-      (Presheaf.fork_condition_of_isPullback P hpb)) :=
+      (CategoryTheory.Presheaf.fork_condition_of_isPullback P hpb)) :=
   isLimitForkOfSurjectiveSingleton B S hS P hP
     (isSurjective_toSpaces_map_spacesEtalePostcompBaseChangeAdjunction_counit B S hS h hh
       hsurj W) hpb _
@@ -196,3 +199,4 @@ noncomputable def isLimitForkCounit (P : (SpacesEtale B S hS V)ᵒᵖ ⥤ A)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

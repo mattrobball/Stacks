@@ -21,11 +21,13 @@ group homomorphisms `Fˣ →* RingAut F[X]_X` and `RingAut F →* RingAut F[X]_X
   formula.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open _root_.CategoryTheory Polynomial
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable (F : Type*) [Field F]
 
@@ -169,3 +171,4 @@ theorem coeffAut_mul_scaleAut_mul_inv (σ : RingAut F) (c : Fˣ) :
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

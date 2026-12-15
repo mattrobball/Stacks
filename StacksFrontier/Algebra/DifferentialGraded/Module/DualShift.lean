@@ -72,15 +72,17 @@ stated at a generic left module, where no such term can appear, applied here. `d
 * [Stacks Project, Tag 09JL](https://stacks.math.columbia.edu/tag/09JL), the shift.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
 namespace Int
+open scoped _root_.Int
 
 /-- `(-1)^e · (-1)^{n+e} = (-1)^n`: the two copies of `e` contribute an even amount. -/
 theorem negOnePow_mul_negOnePow_add (n e : ℤ) :
@@ -330,3 +332,4 @@ def productDualShiftsShiftIso (A : DifferentialGradedAlgebra R) {ι : Type u} [D
 end DifferentialGradedModule
 
 end
+end Stacks

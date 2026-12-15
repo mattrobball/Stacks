@@ -48,13 +48,15 @@ This file iterates both facts to the `s`-fold cap product.
 * [Stacks Project, Tag 0EQY](https://stacks.math.columbia.edu/tag/0EQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Rule
 
@@ -236,3 +238,4 @@ end Closed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

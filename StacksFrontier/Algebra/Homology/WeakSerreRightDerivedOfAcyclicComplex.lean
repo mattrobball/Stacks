@@ -147,7 +147,7 @@ lemma isIso_δ_cyclesSES (k j : ℕ) (hj : 1 ≤ j) :
 
 section CoEdge
 
-variable (P : ObjectProperty D) (Q : ObjectProperty E) [Q.IsWeakSerreClass]
+variable (P : ObjectProperty D) (Q : ObjectProperty E) [(CategoryTheory.ObjectProperty.IsWeakSerreClass Q)]
 
 include hX hK in
 /-- **`RʲT(Zᵏ)` lies in `Q` for `j ≥ 1` and `j + k ≤ n + 1`**, when the cohomology objects of
@@ -179,14 +179,14 @@ theorem prop_rightDerived_cycles (n : ℕ) (hP : ∀ q ≤ n, P (K.homology q))
       rw [← cancel_epi ((T.rightDerived 0).map (boundariesToCycles K k (k + 1))),
         ← Functor.map_comp, boundariesToCycles_comp_homologyπ, Functor.map_zero, comp_zero]
     have hmono : Mono ((rδ T).δ hB 0) := ((rδ T).exact_δ₁ hB 0).mono_g hzero
-    exact ObjectProperty.prop_mid_of_exact₄ (P := Q) (fun S hS => Q.prop_obj₂_of_exact S hS)
+    exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (P := Q) (fun S hS => (CategoryTheory.ObjectProperty.prop_obj₂_of_exact Q S hS))
       (f₀ := (0 : (0 : E) ⟶ (T.rightDerived 0).obj (K.homology (k + 1))))
       zero_comp ((rδ T).δ_map_f hB 0) ((rδ T).map_f_comp_map_g 1)
       ((ShortComplex.exact_iff_mono _ rfl).2 hmono) e₁ e₂
       (Q.prop_of_isZero (isZero_zero E)) (hQ 0 (by omega) _ (hP _ (by omega)))
       (Q.prop_of_isZero (isZero_rightDerived_one_cycles T hX hK (k + 1)))
       (hQ 1 (by omega) _ (hP _ (by omega)))
-  · exact ObjectProperty.prop_mid_of_exact₄ (P := Q) (fun S hS => Q.prop_obj₂_of_exact S hS)
+  · exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (P := Q) (fun S hS => (CategoryTheory.ObjectProperty.prop_obj₂_of_exact Q S hS))
       ((rδ T).map_g_δ hB (m + 1)) ((rδ T).δ_map_f hB (m + 1))
       ((rδ T).map_f_comp_map_g (m + 2)) ((rδ T).exact_δ₁ hB (m + 1)) e₁ e₂
       (ih (m + 1) (by omega) (k + 1) (by omega) (by omega))
@@ -209,7 +209,7 @@ end CoEdge
 
 section DimensionShifting
 
-variable (Q : ObjectProperty E) [Q.IsWeakSerreClass]
+variable (Q : ObjectProperty E) [(CategoryTheory.ObjectProperty.IsWeakSerreClass Q)]
 
 /-- If `g ≫ δ = 0` is exact in the middle and `δ ≫ a = 0`, then it stays exact when `δ` is
 corestricted to `kernel a`. -/
@@ -240,7 +240,7 @@ theorem prop_kernel_rightDerived_succ_map_f {S : ShortComplex D} (hS : S.ShortEx
     kernel.lift ((T.rightDerived (n + 1)).map S.f) δ' hδ
   have hl : Epi l := e₂.epi_kernelLift
   have e₁' := exact_mk_kernel_lift _ hδ hgδ e₁
-  exact ObjectProperty.prop_mid_of_exact₄ (P := Q) (fun S hS => Q.prop_obj₂_of_exact S hS)
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (P := Q) (fun S hS => (CategoryTheory.ObjectProperty.prop_obj₂_of_exact Q S hS))
     (f₂ := (0 : _ ⟶ (0 : E))) (f₃ := (0 : (0 : E) ⟶ 0)) _ comp_zero comp_zero e₁'
     ((ShortComplex.exact_iff_epi _ rfl).2 hl)
     (ShortComplex.exact_of_isZero_X₂ _ (isZero_zero E)) h₂ h₃
@@ -292,7 +292,7 @@ theorem prop_rightDerived_succ_of_shortExact (P : ObjectProperty D) (n : ℕ)
   let l : (T.rightDerived (n + 1)).obj M ⟶ kernel b := kernel.lift b a hab
   have hl : Epi l := e₃.epi_kernelLift
   have e₂' := exact_mk_kernel_lift b hab hδ e₂
-  exact ObjectProperty.prop_mid_of_exact₄ (P := Q) (fun S hS => Q.prop_obj₂_of_exact S hS)
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (P := Q) (fun S hS => (CategoryTheory.ObjectProperty.prop_obj₂_of_exact Q S hS))
     (f₃ := (0 : kernel b ⟶ (0 : E))) hgδ _ comp_zero e₁ e₂'
     ((ShortComplex.exact_iff_epi _ rfl).2 hl) hN (hn _ hM') hkb
     (Q.prop_of_isZero (isZero_zero E))
@@ -306,7 +306,7 @@ section Embedding
 variable {C : Type u₃} [Category.{v₃} C] [Abelian C] [EnoughInjectives C]
   (G : C ⥤ D) [G.Additive] [PreservesFiniteLimits G] [G.PreservesInjectiveObjects]
   (PC : ObjectProperty C) (P : ObjectProperty D) [P.IsClosedUnderIsomorphisms]
-  (Q : ObjectProperty E) [Q.IsWeakSerreClass]
+  (Q : ObjectProperty E) [(CategoryTheory.ObjectProperty.IsWeakSerreClass Q)]
 
 /-- **`Rⁿ⁺¹T(G H)` lies in `Q`**, when every `RᵠG(H)` satisfies `P`, the composite `G ⋙ T` has
 vanishing higher right derived functors at `H`, and `RⁱT` carries `P` into `Q` for `i ≤ n`. -/

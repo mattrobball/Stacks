@@ -38,6 +38,7 @@ of a ring `D` this gives item (07JB) of [Stacks, Tag 07JG] for a tower of `D`-mo
 * [Stacks Project, Tag 0G1Q](https://stacks.math.columbia.edu/tag/0G1Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w
@@ -158,3 +159,4 @@ end PAdic
 end Crystalline
 
 end
+end Stacks

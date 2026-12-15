@@ -56,9 +56,10 @@ directly rather than from images of affine opens of their sources, as in
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w vC uC u
 
@@ -73,7 +74,7 @@ so that it can be substituted; destructuring
 private lemma exists_combEquiv_factor {C : Type uC} [CategoryTheory.Category.{vC} C]
     {P : Covering.{uC, vC, w} C → Prop} {U V : C} (hUV : U = V)
     {E : PreZeroHypercover.{w} U} {F : PreZeroHypercover.{w} V} (hP : P ⟨V, F⟩)
-    (h : (hUV ▸ E).CombinatoriallyEquivalent F) :
+    (h : (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (hUV ▸ E) F)) :
     ∃ G : PreZeroHypercover.{w} U, P ⟨U, G⟩ ∧
       ∃ (β : G.I₀ → E.I₀) (hX : ∀ j, G.X j = E.X (β j)),
         ∀ j, G.f j = eqToHom (hX j) ≫ E.f (β j) := by
@@ -81,6 +82,7 @@ private lemma exists_combEquiv_factor {C : Type uC} [CategoryTheory.Category.{vC
   exact ⟨F, hP, h.2⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A quasi-compact scheme is a quasi-compact object of a big fppf site** (Stacks 090H).
 
@@ -90,7 +92,7 @@ quasi-compact `X`, and the finite subfamily they form refines the given covering
 finitely many of its members. -/
 public theorem BigFppfSite.isQuasiCompactObject_of_compactSpace (B : BigFppfSite.{u})
     (X : B.Schemes) (hX : CompactSpace (B.inclusion.obj X)) :
-    B.topology.IsQuasiCompactObject X := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject B.topology X) := by
   classical
   intro 𝒰 h𝒰
   obtain ⟨E, hE, hle⟩ := B.exists_isCovering_sieve₀_le h𝒰
@@ -101,9 +103,9 @@ public theorem BigFppfSite.isQuasiCompactObject_of_compactSpace (B : BigFppfSite
     (fun x _ => Set.mem_iUnion.mpr (hjfl.1 x))
   have hfppf : IsFppfCovering (κ := B.cutoff) ⟨X, E.restrictIndex ((↑) : T → E.I₀)⟩ := by
     rw [IsFppfCovering, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map,
-      show Scheme.fppfPrecoverage =
-        Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation) from rfl,
-      Scheme.ofArrows_mem_precoverage_iff]
+      show AlgebraicGeometry.Scheme.fppfPrecoverage =
+        AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) from rfl,
+      AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x => ?_, fun (i : ↥T) => hjfl.2 i.val⟩
     obtain ⟨i, hi, hx⟩ := Set.mem_iUnion₂.mp (hT (Set.mem_univ x))
     exact ⟨⟨i, hi⟩, hx⟩
@@ -128,20 +130,21 @@ topology, so this is `AlgebraicGeometry.BigFppfSite.isQuasiCompactObject_of_comp
 transported along `CategoryTheory.GrothendieckTopology.isQuasiCompactObject_over`. -/
 @[sga "4 VI 1.6.2" "partial"]
 public theorem BigFppfOver.isQuasiCompactObject_of_compactSpace (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (X : BigFppfOver B S hS)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : BigFppfOver B S hS)
     (hX : CompactSpace ((BigFppfOver.toScheme B S hS).obj X)) :
-    (BigFppfOver.topology B S hS).IsQuasiCompactObject X :=
-  GrothendieckTopology.isQuasiCompactObject_over _ X
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (BigFppfOver.topology B S hS) X) :=
+  CategoryTheory.GrothendieckTopology.isQuasiCompactObject_over _ X
     (B.isQuasiCompactObject_of_compactSpace X.left hX)
 
 /-- **The terminal object of the big fppf site of a quasi-compact scheme is a quasi-compact
 object** (Stacks 090H). This is the object at which the sections functor of Stacks 0935 is
 evaluated to compute the global sections of a sheaf of modules on the big fppf site of `S`. -/
-public theorem BigFppfOver.isQuasiCompactObject_top (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem BigFppfOver.isQuasiCompactObject_top (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hcomp : CompactSpace S) :
-    (BigFppfOver.topology B S hS).IsQuasiCompactObject (Over.mk (𝟙 (B.obj hS))) :=
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (BigFppfOver.topology B S hS) (Over.mk (𝟙 (B.obj hS)))) :=
   BigFppfOver.isQuasiCompactObject_of_compactSpace B S hS _ hcomp
 
 end AlgebraicGeometry
 
 end
+end Stacks

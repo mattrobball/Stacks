@@ -57,7 +57,7 @@ arguments.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace MonoidalCategory
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 open scoped CategoryTheory.Prod
 
 universe u

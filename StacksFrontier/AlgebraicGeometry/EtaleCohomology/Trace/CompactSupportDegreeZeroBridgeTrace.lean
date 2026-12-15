@@ -38,9 +38,10 @@ and `ρ_μ`, on which `π₁(X_k̄)` acts trivially, the twisted trace of the im
 * `AlgebraicGeometry.compactSupportCyclotomicTrace_restrictScalarsMapOfBar`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.AlgebraicGeometry Stacks.Frobenius
 
 universe u
 
@@ -98,7 +99,7 @@ theorem exists_eq_normalCoinvariantsQuotient_comp
     (θ : letI := connectedSpace_of_isCurve B X f
       haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
       (etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
-          (pullback j.toBase (specAlgebraMap k kbar))).obj
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
             ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
@@ -111,7 +112,7 @@ theorem exists_eq_normalCoinvariantsQuotient_comp
             (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))))) :
     letI := connectedSpace_of_isCurve B X f
     ∃ θ', θ = (etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
-          (pullback j.toBase (specAlgebraMap k kbar))).map
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).map
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).map
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map
             ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
@@ -243,7 +244,7 @@ theorem geometricCyclotomicDualInvariantsToHom_geometricCyclotomicDualHomEquiv
     (φ : letI := connectedSpace_of_isCurve B X f
       haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
       ((etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
-            (pullback f (specAlgebraMap k kbar))).obj
+            (Limits.pullback f (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
             ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
               (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ)) ⟶
@@ -280,7 +281,7 @@ theorem geometricCyclotomicDualInvariantsLift_map_normalCoinvariantsQuotient
     (φ' : letI := connectedSpace_of_isCurve B X f
       haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
       ((etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
-            (pullback f (specAlgebraMap k kbar))).obj
+            (Limits.pullback f (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
             ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
               (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj
@@ -338,8 +339,144 @@ theorem rootsOfUnityCardZModAddEquiv_symm_comp (n : ℕ) [NeZero n] :
         (rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom = AddMonoidHom.id _ :=
   AddMonoidHom.ext fun w => (rootsOfUnityCardZModAddEquiv kbar n).symm_apply_apply w
 
+set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
--- The kernel's check of the `rw` chain and the final `rfl` exceeds the default limit.
+-- The statement is large: unifying it with the lemma it comes from needs a deep recursion.
+/-- Pointwise form of `compactSupportTrivialTwistEquiv_restrictScalarsMapOfBar` at
+`c = (rootsOfUnityCardZModAddEquiv kbar #Λ).symm`. -/
+theorem compactSupportTrivialTwistEquiv_restrictScalarsMapOfBar_apply_cyclotomic
+    (ρ : letI := connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
+        (y.map (fieldBaseChangeObjProj B X f kbar
+          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
+    (θ' : letI := connectedSpace_of_isCurve B X f
+      haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
+      (etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
+        ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
+          ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
+            ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
+              (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj
+              (geometricNormalCoinvariants B X f kbar Λ y ρ)))) ⟶
+      (etaleModuleInverseImage.{u, 0} (ZMod (Fintype.card Λ))
+          (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
+        ((etaleModuleExtensionByZero.{u, 0} (ZMod (Fintype.card Λ)) j.immersion).obj
+          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
+              (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) (ZMod (Fintype.card Λ))).obj
+            (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)))))
+    (x : letI := connectedSpace_of_isCurve B X f
+      galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
+        ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
+          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
+            (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj
+            (geometricNormalCoinvariants B X f kbar Λ y ρ))) ((2 : ℕ) : ℤ)) 
+    (w : Additive ↥(_root_.rootsOfUnity (Fintype.card (ZMod (Fintype.card Λ))) kbar)) :
+    letI := connectedSpace_of_isCurve B X f
+    haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
+    (compactSupportTrivialTwistEquiv B X f kbar (ZMod (Fintype.card Λ)) y j
+          (isUnit_card_zmod kbar _ hn)
+          (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))
+          (cyclotomicContinuousModule_representation_map_eq_one B X f kbar y (Fintype.card Λ))
+          (galoisCompactSupportRestrictScalarsMapOfBar f j kbar
+            (algebraMap (ZMod (Fintype.card Λ)) Λ) _ _ θ' x)) w =
+      (geometricGlobalSectionsTrivialEquivPullback B X f kbar (ZMod (Fintype.card Λ)) y
+            (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))
+            (cyclotomicContinuousModule_representation_map_eq_one B X f kbar y
+              (Fintype.card Λ))).toLinearMap.toAddMonoidHom
+          ((globalSectionsRestrictScalarsAddHom (algebraMap (ZMod (Fintype.card Λ)) Λ) _ _ _
+              (compactSupportOpenRestriction f j kbar (algebraMap (ZMod (Fintype.card Λ)) Λ) _ _
+                θ'))
+            ((geometricGlobalSectionsTrivialEquivPullback B X f kbar Λ y
+              (geometricNormalCoinvariants B X f kbar Λ y ρ)
+              (geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y
+                ρ)).symm.toLinearMap.toAddMonoidHom
+              (compactSupportTrivialTwistEquiv B X f kbar Λ y j hn
+                (geometricNormalCoinvariants B X f kbar Λ y ρ)
+                (geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y ρ) x
+                ((rootsOfUnityCardZModAddEquiv kbar (Fintype.card Λ)).symm w)))) := by
+  let := connectedSpace_of_isCurve B X f
+  let := connectedSpace_fieldBaseChange f kbar
+  have : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
+  exact DFunLike.congr_fun
+    (compactSupportTrivialTwistEquiv_restrictScalarsMapOfBar B X f kbar
+      (algebraMap (ZMod (Fintype.card Λ)) Λ) y j hn
+      (isUnit_card_zmod kbar _ hn) (ZMod.card _) (geometricNormalCoinvariants B X f kbar Λ y ρ)
+      (geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y ρ)
+      (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))
+      (cyclotomicContinuousModule_representation_map_eq_one B X f kbar y (Fintype.card Λ)) θ' x
+      (rootsOfUnityCardZModAddEquiv kbar (Fintype.card Λ)).symm.toAddMonoidHom
+      (fun _ => rfl)) w
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1000000 in
+-- The statement is large: unifying it with the goal needs a deep recursion.
+/-- The last step of `compactSupportCyclotomicTrace_restrictScalarsMapOfBar`. -/
+theorem compactSupportTrivialTwistEquiv_restrictScalarsMapOfBar_comp_cancel
+    (ρ : letI := connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
+        (y.map (fieldBaseChangeObjProj B X f kbar
+          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
+    (θ' : letI := connectedSpace_of_isCurve B X f
+      haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
+      (etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
+        ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
+          ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
+            ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
+              (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj
+              (geometricNormalCoinvariants B X f kbar Λ y ρ)))) ⟶
+      (etaleModuleInverseImage.{u, 0} (ZMod (Fintype.card Λ))
+          (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
+        ((etaleModuleExtensionByZero.{u, 0} (ZMod (Fintype.card Λ)) j.immersion).obj
+          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
+              (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) (ZMod (Fintype.card Λ))).obj
+            (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)))))
+    (x : letI := connectedSpace_of_isCurve B X f
+      galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
+        ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
+          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
+            (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj
+            (geometricNormalCoinvariants B X f kbar Λ y ρ))) ((2 : ℕ) : ℤ)) :
+    letI := connectedSpace_of_isCurve B X f
+    haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
+    ((AddEquiv.ulift : ULift.{u + 1} (Additive (_root_.rootsOfUnity (Fintype.card Λ) kbar)) ≃+
+          _).toAddMonoidHom.comp
+        (compactSupportTrivialTwistEquiv B X f kbar (ZMod (Fintype.card Λ)) y j
+          (isUnit_card_zmod kbar _ hn)
+          (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))
+          (cyclotomicContinuousModule_representation_map_eq_one B X f kbar y (Fintype.card Λ))
+          (galoisCompactSupportRestrictScalarsMapOfBar f j kbar
+            (algebraMap (ZMod (Fintype.card Λ)) Λ) _ _ θ' x))).comp
+        (rootsOfUnityCardZModAddEquiv kbar (Fintype.card Λ)).toAddMonoidHom =
+      ((AddEquiv.ulift : ULift.{u + 1} (Additive (_root_.rootsOfUnity (Fintype.card Λ) kbar)) ≃+
+          _).toAddMonoidHom.comp
+        ((geometricGlobalSectionsTrivialEquivPullback B X f kbar (ZMod (Fintype.card Λ)) y
+            (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))
+            (cyclotomicContinuousModule_representation_map_eq_one B X f kbar y
+              (Fintype.card Λ))).toLinearMap.toAddMonoidHom.comp
+          ((globalSectionsRestrictScalarsAddHom (algebraMap (ZMod (Fintype.card Λ)) Λ) _ _ _
+              (compactSupportOpenRestriction f j kbar (algebraMap (ZMod (Fintype.card Λ)) Λ) _ _
+                θ')).comp
+            (geometricGlobalSectionsTrivialEquivPullback B X f kbar Λ y
+              (geometricNormalCoinvariants B X f kbar Λ y ρ)
+              (geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y
+                ρ)).symm.toLinearMap.toAddMonoidHom))).comp
+        (compactSupportTrivialTwistEquiv B X f kbar Λ y j hn
+          (geometricNormalCoinvariants B X f kbar Λ y ρ)
+          (geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y ρ) x) := by
+  let := connectedSpace_of_isCurve B X f
+  let := connectedSpace_fieldBaseChange f kbar
+  have : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
+  refine AddMonoidHom.ext fun z => ?_
+  have hp := compactSupportTrivialTwistEquiv_restrictScalarsMapOfBar_apply_cyclotomic B X f kbar Λ
+    y j hn ρ θ' x ((rootsOfUnityCardZModAddEquiv kbar (Fintype.card Λ)) z)
+  rw [AddEquiv.symm_apply_apply] at hp
+  exact congrArg (AddEquiv.ulift : ULift.{u + 1} (Additive (_root_.rootsOfUnity (Fintype.card Λ)
+    kbar)) ≃+ _).toAddMonoidHom hp
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 1000000 in
+-- The rewriting chain over this large statement exceeds the default limit.
 /-- **The trace of the map on `H²_c` induced by `θ` is the degree-zero pairing with the class of
 `θ`.** Let `n = #Λ`, `ψ : ℤ/n → Λ`, `θ : res_ψ((j_! ℱ_ρ)|_{X̄_k̄}) ⟶ (j_! ℱ_μ)|_{X̄_k̄}` and `α ∈
 H²_c(X_k̄, ℱ_ρ)`. Then `tr : H²_c(X_k̄, ℱ_μ) → ℚ/ℤ`
@@ -357,7 +494,7 @@ theorem compactSupportCyclotomicTrace_restrictScalarsMapOfBar
     (θ : letI := connectedSpace_of_isCurve B X f
       haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
       (etaleModuleRestrictScalars (algebraMap (ZMod (Fintype.card Λ)) Λ)
-          (pullback j.toBase (specAlgebraMap k kbar))).obj
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
             ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
@@ -397,23 +534,23 @@ theorem compactSupportCyclotomicTrace_restrictScalarsMapOfBar
     ← galoisCompactSupportRestrictScalarsMapOfBar_map_left,
     ← AddMonoidHom.comp_assoc (rootsOfUnityCardZModAddEquiv kbar (Fintype.card Λ)).toAddMonoidHom,
     cyclotomicNormalCoinvariantsAddHom_comp_compactSupportCanonicalTwistEquiv B X f kbar y
-      (Fintype.card Λ) j hn,
-    compactSupportTrivialTwistEquiv_restrictScalarsMapOfBar B X f kbar
-      (algebraMap (ZMod (Fintype.card Λ)) Λ) y j hn
-      (isUnit_card_zmod kbar _ hn) (ZMod.card _) (geometricNormalCoinvariants B X f kbar Λ y ρ)
-      (geometricNormalCoinvariants_representation_map_eq_one B X f kbar Λ y ρ)
-      (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))
-      (cyclotomicContinuousModule_representation_map_eq_one B X f kbar y (Fintype.card Λ)) θ' _
-      (rootsOfUnityCardZModAddEquiv kbar (Fintype.card Λ)).symm.toAddMonoidHom (fun _ => rfl),
+      (Fintype.card Λ) j hn
+      (galoisCompactSupportRestrictScalarsMapOfBar f j kbar
+        (algebraMap (ZMod (Fintype.card Λ)) Λ) _ _ θ' _),
     compactSupportCanonicalTwistEquiv_apply, compactSupportNormalCoinvariantsEquiv_apply]
   refine congrArg (fun φ => Stacks.CharacterModule.zmodToRatCircle (Fintype.card Λ)
     (Stacks.CharacterModule.cyclicEndScalar (natCard_additive_rootsOfUnity_card kbar Λ hn) φ)) ?_
-  refine (addMonoidHom_comp_comp_comp_cancel _ _ _ _ _
-    (rootsOfUnityCardZModAddEquiv_symm_comp kbar (Fintype.card Λ))).trans ?_
-  with_reducible rfl
+  exact compactSupportTrivialTwistEquiv_restrictScalarsMapOfBar_comp_cancel B X f kbar Λ y j hn ρ θ' ((ModuleCat.Hom.hom
+        ((DerivedCategory.Plus.homologyFunctor (ModuleCat Λ) ((2 : ℕ) : ℤ)).map
+          (galoisCompactSupportCohomologyMap Λ f j kbar
+            ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map
+              ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
+                (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map
+                (geometricNormalCoinvariantsQuotient B X f kbar Λ y ρ)))))) α)
 
 end Final
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,15 +53,17 @@ groupoid `G(T)` to one of the evaluated groupoid of the base change as soon as t
 * [Stacks Project, Tag 0DTG](https://stacks.math.columbia.edu/tag/0DTG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 section BaseChange
@@ -101,7 +103,7 @@ theorem full_baseChangeQuotientStackComparison_of_morPresheafMap
                   G XtoB X'toB g hg φ hφB hφ)).morPresheafMap x y)) :
     (baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ).Full := by
   have hfib := isFibered_baseChangeTwoFibreProduct G XtoB g φ hφB hφ
-  exact Functor.Stackification.full_of_extension
+  exact CategoryTheory.Functor.Stackification.full_of_extension
     (isFibredOneMorphism_toQuotientStack (invariantBaseChangeGroupoid G XtoB g φ hφB hφ))
     (isFibredOneMorphism_baseChangeQuotientStackComparison.{u, w} G XtoB X'toB g hg φ hφB hφ)
     (BigFppfOver.topology C S hS)
@@ -116,3 +118,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -17,6 +17,7 @@ disconnected, and such a space is a cofiltered limit of finite discrete spaces (
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- **Stacks 08ZY.** For a topological space `X` the following are equivalent: (1) `X` is a
@@ -37,3 +38,4 @@ theorem isProfiniteStacks_iff_t2_compact_totallyDisconnected_and_isProfinite
     exact ⟨inferInstance, inferInstance, inferInstance⟩
   · obtain ⟨_, _, _⟩ := h.1 hX
     exact isProfinite_of_t2_compact_totallyDisconnected X
+end Stacks

@@ -66,22 +66,25 @@ the universes of a functor's source and target no more than `Functor.IsFibered` 
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{v₂} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮]
 
 namespace Comma
+open scoped _root_.CategoryTheory.Comma
 
 variable (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟)
 
 /-- When `p` is fibred in groupoids, a morphism of `u_pp 𝒮` belongs to the set `R` of Stacks 04WF
 as soon as its `𝒟`-component is an identity: the second requirement, that the `𝒮`-component be
 strongly cartesian, is automatic by Stacks 003V. -/
-lemma idBaseStronglyCartesian_of_left_eqToHom (hp : p.IsFiberedInGroupoids)
-    {X Y : Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y) (h : X.left = Y.left) (hl : f.left = eqToHom h) :
+lemma idBaseStronglyCartesian_of_left_eqToHom (hp : (Functor.IsFiberedInGroupoids p))
+    {X Y : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y) (h : X.left = Y.left) (hl : f.left = CategoryTheory.eqToHom h) :
     idBaseStronglyCartesian p u f :=
   ⟨⟨h, hl⟩, hp.isStronglyCartesian f.right⟩
 
@@ -94,82 +97,82 @@ variable [HasNonemptyFiniteLimits 𝒞]
 `Comma.idBaseStronglyCartesian_of_left_eqToHom` — followed by the reindexing morphism
 `Comma.baseChangeHom`, whose image is strongly cartesian over the `𝒟`-component by Stacks 04WG and
 hence invertible. -/
-lemma isIso_Q_map_of_isIso_left (hp : p.IsFiberedInGroupoids)
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u)
-    {Z X : Comma (𝟭 𝒟) (p ⋙ u)} (f : Z ⟶ X) [IsIso f.left] :
-    IsIso ((idBaseStronglyCartesian p u).Q.map f) := by
+lemma isIso_Q_map_of_isIso_left (hp : (Functor.IsFiberedInGroupoids p))
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u)
+    {Z X : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)} (f : Z ⟶ X) [CategoryTheory.IsIso f.left] :
+    CategoryTheory.IsIso ((idBaseStronglyCartesian p u).Q.map f) := by
   have := hp.isFibered
   obtain ⟨g, hgl, hgf⟩ :
-      ∃ g : Z ⟶ Comma.mk Z.left X.right (f.left ≫ X.hom),
+      ∃ g : Z ⟶ CategoryTheory.Comma.mk Z.left X.right (f.left ≫ X.hom),
         g.left = 𝟙 Z.left ∧ g ≫ baseChangeHom p u X f.left = f := by
-    refine ⟨⟨𝟙 Z.left, f.right, by simpa using f.w⟩, rfl, Comma.hom_ext _ _ ?_ ?_⟩
+    refine ⟨⟨𝟙 Z.left, f.right, by simpa using f.w⟩, rfl, CategoryTheory.Comma.hom_ext _ _ ?_ ?_⟩
     · simp
     · simp
   have hgR : idBaseStronglyCartesian p u g :=
     idBaseStronglyCartesian_of_left_eqToHom p u hp g rfl (by rw [hgl]; simp)
-  have h₁ : IsIso ((idBaseStronglyCartesian p u).Q.map g) :=
-    Localization.inverts _ (idBaseStronglyCartesian p u) _ hgR
+  have h₁ : CategoryTheory.IsIso ((idBaseStronglyCartesian p u).Q.map g) :=
+    CategoryTheory.Localization.inverts _ (idBaseStronglyCartesian p u) _ hgR
   have := isStronglyCartesian_Q_baseChangeHom p u hu X f.left
-  have h₂ : IsIso ((idBaseStronglyCartesian p u).Q.map (baseChangeHom p u X f.left)) :=
-    Functor.IsStronglyCartesian.isIso_of_base_isIso (p := pullbackProj p u) (f := f.left) _
-  have hcomp : IsIso ((idBaseStronglyCartesian p u).Q.map (g ≫ baseChangeHom p u X f.left)) := by
-    rw [Functor.map_comp]; infer_instance
+  have h₂ : CategoryTheory.IsIso ((idBaseStronglyCartesian p u).Q.map (baseChangeHom p u X f.left)) :=
+    CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso (p := pullbackProj p u) (f := f.left) _
+  have hcomp : CategoryTheory.IsIso ((idBaseStronglyCartesian p u).Q.map (g ≫ baseChangeHom p u X f.left)) := by
+    rw [CategoryTheory.Functor.map_comp]; infer_instance
   rwa [hgf] at hcomp
 
 /-- **Every morphism of `u_p 𝒮` lying over an isomorphism of `𝒟` is an isomorphism**, when `p` is
 fibred in groupoids. Writing the morphism as a right fraction `Q(s)⁻¹ ∘ Q(f)` (Stacks 04WF), the
 `𝒟`-component of the numerator `f` is invertible, so `Q(f)` is invertible by
 `Comma.isIso_Q_map_of_isIso_left`. -/
-lemma isIso_of_isIso_map_pullbackProj (hp : p.IsFiberedInGroupoids)
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u)
-    {a b : pullbackLocalization p u} (χ : a ⟶ b) [IsIso ((pullbackProj p u).map χ)] :
-    IsIso χ := by
+lemma isIso_of_isIso_map_pullbackProj (hp : (Functor.IsFiberedInGroupoids p))
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u)
+    {a b : pullbackLocalization p u} (χ : a ⟶ b) [CategoryTheory.IsIso ((pullbackProj p u).map χ)] :
+    CategoryTheory.IsIso χ := by
   have := hp.isFibered
   have := hasRightCalculusOfFractions_idBaseStronglyCartesian p u hu
   have hQ : ∀ c, ∃ Z, (idBaseStronglyCartesian p u).Q.obj Z = c := fun c =>
-    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ c⟩
+    ⟨_, CategoryTheory.Localization.Construction.objEquiv_apply_symm_apply _ c⟩
   obtain ⟨Z, rfl⟩ := hQ a
   obtain ⟨X, rfl⟩ := hQ b
-  obtain ⟨ϕ, hϕ⟩ := Localization.exists_rightFraction
+  obtain ⟨ϕ, hϕ⟩ := CategoryTheory.Localization.exists_rightFraction
     (idBaseStronglyCartesian p u).Q (idBaseStronglyCartesian p u) χ
   have hϕs : (idBaseStronglyCartesian p u).Q.map ϕ.s ≫ χ =
       (idBaseStronglyCartesian p u).Q.map ϕ.f := by
-    rw [hϕ]; exact MorphismProperty.RightFraction.map_s_comp_map ϕ _ _
-  have hsiso : IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.s) :=
-    Localization.inverts _ (idBaseStronglyCartesian p u) _ ϕ.hs
+    rw [hϕ]; exact CategoryTheory.MorphismProperty.RightFraction.map_s_comp_map ϕ _ _
+  have hsiso : CategoryTheory.IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.s) :=
+    CategoryTheory.Localization.inverts _ (idBaseStronglyCartesian p u) _ ϕ.hs
   -- `p_p(Q(ϕ.f)) = p_p(Q(ϕ.s)) ≫ p_p(χ)` is an isomorphism, and it is the arrow `ϕ.f.left`.
-  have hfleft : IsIso ϕ.f.left := by
+  have hfleft : CategoryTheory.IsIso ϕ.f.left := by
     have h := pullbackProj_map p u ϕ.f
-    rw [← hϕs, Functor.map_comp] at h
-    exact (Arrow.isIso_iff_isIso_of_isIso (eqToHom h)).1 inferInstance
-  have hfiso : IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.f) :=
+    rw [← hϕs, CategoryTheory.Functor.map_comp] at h
+    exact (CategoryTheory.Arrow.isIso_iff_isIso_of_isIso (CategoryTheory.eqToHom h)).1 inferInstance
+  have hfiso : CategoryTheory.IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.f) :=
     isIso_Q_map_of_isIso_left p u hp hu ϕ.f
-  have : IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.s ≫ χ) := by rw [hϕs]; infer_instance
-  exact IsIso.of_isIso_comp_left ((idBaseStronglyCartesian p u).Q.map ϕ.s) χ
+  have : CategoryTheory.IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.s ≫ χ) := by rw [hϕs]; infer_instance
+  exact CategoryTheory.IsIso.of_isIso_comp_left ((idBaseStronglyCartesian p u).Q.map ϕ.s) χ
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **The fibres of `p_p : u_p 𝒮 ⥤ 𝒟` are groupoids**, when `p` is fibred in groupoids: a morphism
 of the fibre over `V` lies over `𝟙 V`, hence over an isomorphism, hence is an isomorphism of
 `u_p 𝒮` by `Comma.isIso_of_isIso_map_pullbackProj`; its inverse again lies over `𝟙 V`, so it is a
 morphism of the fibre. -/
-lemma isGroupoid_fiber_pullbackProj (hp : p.IsFiberedInGroupoids)
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u)
-    (V : 𝒟) : IsGroupoid ((pullbackProj p u).Fiber V) where
+lemma isGroupoid_fiber_pullbackProj (hp : (Functor.IsFiberedInGroupoids p))
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u)
+    (V : 𝒟) : CategoryTheory.IsGroupoid ((pullbackProj p u).Fiber V) where
   all_isIso {x y} χ := by
-    have hmap : IsIso ((pullbackProj p u).map (Functor.Fiber.fiberInclusion.map χ)) := by
-      rw [IsHomLift.fac' (pullbackProj p u) (𝟙 V) (Functor.Fiber.fiberInclusion.map χ)]
+    have hmap : CategoryTheory.IsIso ((pullbackProj p u).map (CategoryTheory.Functor.Fiber.fiberInclusion.map χ)) := by
+      rw [CategoryTheory.IsHomLift.fac' (pullbackProj p u) (𝟙 V) (CategoryTheory.Functor.Fiber.fiberInclusion.map χ)]
       infer_instance
-    have hiso : IsIso (Functor.Fiber.fiberInclusion.map χ) :=
+    have hiso : CategoryTheory.IsIso (CategoryTheory.Functor.Fiber.fiberInclusion.map χ) :=
       isIso_of_isIso_map_pullbackProj p u hp hu _
-    refine ⟨⟨⟨inv (Functor.Fiber.fiberInclusion.map χ), inferInstance⟩, ?_, ?_⟩⟩
+    refine ⟨⟨⟨CategoryTheory.inv (CategoryTheory.Functor.Fiber.fiberInclusion.map χ), inferInstance⟩, ?_, ?_⟩⟩
     all_goals
-      apply Functor.Fiber.fiberInclusion.map_injective
-      simp only [Functor.map_comp, Functor.map_id]
-    · exact IsIso.hom_inv_id _
-    · exact IsIso.inv_hom_id _
+      apply CategoryTheory.Functor.Fiber.fiberInclusion.map_injective
+      simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_id]
+    · exact CategoryTheory.IsIso.hom_inv_id _
+    · exact CategoryTheory.IsIso.inv_hom_id _
 
 /-- **`u_p 𝒮` is fibred in groupoids over `𝒟`** (Stacks 04WH). With notation and assumptions as in
 Stacks 04WG — `u : 𝒞 ⥤ 𝒟` a functor commuting with nonempty finite limits, `𝒞` with nonempty finite
@@ -180,10 +183,10 @@ of Stacks 04WF, regarded as a category over `𝒟` through `p_p = Comma.pullback
 By Stacks 04WG the functor `p_p` is fibred, and its fibres are groupoids
 (`Comma.isGroupoid_fiber_pullbackProj`), so this is Stacks 003V. -/
 @[stacks 04WH]
-theorem isFiberedInGroupoids_pullbackProj (hp : p.IsFiberedInGroupoids)
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u) :
-    (pullbackProj p u).IsFiberedInGroupoids := by
+theorem isFiberedInGroupoids_pullbackProj (hp : (Functor.IsFiberedInGroupoids p))
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u) :
+    (Functor.IsFiberedInGroupoids (pullbackProj p u)) := by
   have := hp.isFibered
   have := isFibered_pullbackProj p u hu
   exact Functor.IsFiberedInGroupoids.mk' (isGroupoid_fiber_pullbackProj p u hp hu)
@@ -193,3 +196,4 @@ end
 end Comma
 
 end CategoryTheory
+end Stacks

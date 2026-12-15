@@ -36,15 +36,17 @@ The proof is the source's, run over `Y`.
 * `AlgebraicGeometry.Stack.isProper_of_universalHomeomorphism_of_isProper_comp`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphism of algebraic spaces under a proper 1-morphism, through a universal
 homeomorphism, is proper when it is locally of finite type.** Let `f : 𝒳 ⟶ M` be a universal
@@ -118,3 +120,4 @@ theorem isProper_of_universalHomeomorphism_of_isProper_comp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

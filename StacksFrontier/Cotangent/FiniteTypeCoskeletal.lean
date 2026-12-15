@@ -40,13 +40,15 @@ a finite product of finite type algebras onto each of whose factors it surjects.
 * [Stacks Project, Tag 08PW](https://stacks.math.columbia.edu/tag/08PW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
@@ -230,3 +232,4 @@ theorem finiteType_succ_of_trivialKanFibration_of_isCoskeletal
 end CommAlgCat
 
 end
+end Stacks

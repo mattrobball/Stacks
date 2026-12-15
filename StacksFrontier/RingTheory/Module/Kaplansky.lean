@@ -70,6 +70,7 @@ proof of 0592 shows a matrix is invertible *because its determinant is a unit*.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-! ## Stacks 0591: a countably generated module with property (P) is free -/
@@ -623,3 +624,4 @@ public theorem Module.free_of_projective_of_isLocalRing {R : Type u} {P : Type v
   (Module.forall_free_of_projective_iff_forall_free_of_projective_of_countable_span R).mpr
     (fun _ _ _ _ hcg => countablyGenerated_propertyP_free hcg propertyP_of_projective) P
     ‹Module.Projective R P›
+end Stacks

@@ -65,7 +65,7 @@ and `bijective_one_tmul_of_bijective_algebraMap` turns an invertible germ map in
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopCat
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

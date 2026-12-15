@@ -49,13 +49,15 @@ change for restriction of sheaves of modules.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change along equal morphisms -/
 
@@ -279,3 +281,4 @@ instance isIso_chartSquareMate : IsIso (chartSquareMate B S hS f hf V) := by
       (Category.comp_id _)))
 
 end AlgebraicGeometry.Space
+end Stacks

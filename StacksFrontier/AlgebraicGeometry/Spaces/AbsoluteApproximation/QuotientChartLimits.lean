@@ -51,9 +51,10 @@ flat quasi-compact morphisms of schemes (Stacks 02L4), which brings the limit ba
 * [Stacks Project, Tag 02L4](https://stacks.math.columbia.edu/tag/02L4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -119,6 +120,7 @@ noncomputable def isLimitOfIsPullbackOverStage {C : Type*} [Category* C] [HasPul
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Limits of schemes descend along surjective flat quasi-compact base changes.** Let `G` be a
 cofiltered diagram of schemes over a quasi-compact quasi-separated base `U` (for instance an
@@ -128,18 +130,18 @@ cone over `G` over `U`. Let `g : P ⟶ U` be surjective, flat and locally of fin
 changes `G j ×_U P`, and let `c'` be a cone over `G'` whose apex is the base change
 `c.pt ×_U P`, compatibly with the projections. If `c'` is a limit, then so is `c`. -/
 theorem isLimit_of_isLimit_of_isPullback {K : Type*} [Category* K] [IsCofiltered K]
-    {U P : Scheme.{u}} [CompactSpace U] [QuasiSeparatedSpace U] (g : P ⟶ U) [Surjective g] [Flat g]
-    [LocallyOfFinitePresentation g]
-    (G : K ⥤ Scheme.{u}) [HasLimit G] (π : G ⟶ (Functor.const K).obj U)
+    {U P : AlgebraicGeometry.Scheme.{u}} [CompactSpace U] [QuasiSeparatedSpace U] (g : P ⟶ U) [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    (G : K ⥤ AlgebraicGeometry.Scheme.{u}) [HasLimit G] (π : G ⟶ (Functor.const K).obj U)
     (c : Cone G) (πc : c.pt ⟶ U) (hπc : ∀ j, c.π.app j ≫ π.app j = πc)
-    (G' : K ⥤ Scheme.{u}) (α : G' ⟶ G) (β : G' ⟶ (Functor.const K).obj P)
+    (G' : K ⥤ AlgebraicGeometry.Scheme.{u}) (α : G' ⟶ G) (β : G' ⟶ (Functor.const K).obj P)
     (hαβ : ∀ j, IsPullback (α.app j) (β.app j) (π.app j) g)
     (c' : Cone G') (hc' : IsLimit c') (αL : c'.pt ⟶ c.pt) (βL : c'.pt ⟶ P)
     (hL : IsPullback αL βL πc g)
     (hα : ∀ j, c'.π.app j ≫ α.app j = αL ≫ c.π.app j)
     (hβ : ∀ j, c'.π.app j ≫ β.app j = βL) :
     Nonempty (IsLimit c) := by
-  have : IsConnected K := IsCofiltered.isConnected K
+  have : CategoryTheory.IsConnected K := IsCofiltered.isConnected K
   have hπnat : ∀ {j k : K} (f : j ⟶ k), G.map f ≫ π.app k = π.app j := fun f => by simp
   let Gh : K ⥤ Over U := G.toOver U π.app hπnat
   let ch : Cone Gh :=
@@ -186,12 +188,12 @@ theorem isLimit_of_isLimit_of_isPullback {K : Type*} [Category* K] [IsCofiltered
   obtain ⟨W : P.Opens, hW, hWsurj⟩ :=
     g.isOpenMap.exists_opens_image_eq_of_prespectralSpace g.continuous (by simp) isOpen_univ
       isCompact_univ
-  have : CompactSpace (Scheme.Opens.toScheme W) := isCompact_iff_compactSpace.mp hW
-  let g' : Scheme.Opens.toScheme W ⟶ U := W.ι ≫ g
-  have : Surjective g' := ⟨fun y ↦ by
+  have : CompactSpace (AlgebraicGeometry.Scheme.Opens.toScheme W) := isCompact_iff_compactSpace.mp hW
+  let g' : AlgebraicGeometry.Scheme.Opens.toScheme W ⟶ U := W.ι ≫ g
+  have : AlgebraicGeometry.Surjective g' := ⟨fun y ↦ by
     obtain ⟨x, hxW, hxy⟩ : y ∈ g.base '' W := by rw [hWsurj]; trivial
     exact ⟨⟨x, hxW⟩, hxy⟩⟩
-  have : QuasiCompact g' := quasiCompact_of_compactSpace g'
+  have : AlgebraicGeometry.QuasiCompact g' := AlgebraicGeometry.quasiCompact_of_compactSpace g'
   have hpb' : IsLimit ((Over.pullback g').mapCone ch) :=
     (IsLimit.mapConeEquiv (Over.pullbackComp W.ι g).symm)
       (isLimitOfPreserves (Over.pullback W.ι) hpb)
@@ -215,11 +217,11 @@ theorem isLimit_of_isLimit_of_isPullback {K : Type*} [Category* K] [IsCofiltered
     · exact (pullback.lift_fst _ _ _).symm
   have hψ : IsIso ψ.hom.left :=
     MorphismProperty.of_isPullback_of_descendsAlong
-      (P := MorphismProperty.isomorphisms Scheme.{u})
-      (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hsq
-      ⟨⟨(inferInstance : Surjective (pullback.fst (limit Gh).hom g')),
-        (inferInstance : Flat (pullback.fst (limit Gh).hom g'))⟩,
-        (inferInstance : QuasiCompact (pullback.fst (limit Gh).hom g'))⟩ hisoL
+      (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
+      (Q := @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) hsq
+      ⟨⟨(inferInstance : AlgebraicGeometry.Surjective (pullback.fst (limit Gh).hom g')),
+        (inferInstance : AlgebraicGeometry.Flat (pullback.fst (limit Gh).hom g'))⟩,
+        (inferInstance : AlgebraicGeometry.QuasiCompact (pullback.fst (limit Gh).hom g'))⟩ hisoL
   have : IsIso ((Over.forget U).map ψ.hom) := hψ
   have : IsIso ψ.hom := isIso_of_reflects_iso ψ.hom (Over.forget U)
   have : IsIso ψ := Cone.cone_iso_of_hom_iso ψ
@@ -232,6 +234,7 @@ theorem isLimit_of_isLimit_of_isPullback {K : Type*} [Category* K] [IsCofiltered
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pasting cartesian squares in presheaves: a cartesian square `γ, β, s, b` of the site, a
 cartesian square `m, yoneda.map s, r, tq` of presheaves, and a cartesian square `ts, yoneda.map h,
@@ -258,7 +261,7 @@ private theorem exists_isPullback_of_paste {C : Type*} [Category C]
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 namespace EtaleRelationSystem
@@ -291,7 +294,7 @@ theorem chartLimitsInSchemes
     (hcomp : ∀ j : Over i₀, yoneda.map (c.π.app j).left ≫ toStage j =
       p ≫ limit.π E.quotient j.left) :
     Nonempty (IsLimit ((Over.forget U' ⋙ BigFppfOver.toScheme B S hS).mapCone c)) := by
-  have : IsConnected J := IsCofiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have hV' : IsLimit cV := BigFppfOver.isLimit_of_isLimit_toScheme B S hS hV
   let T := BigFppfOver.toScheme B S hS
   -- the surjective étale chart `P = U₀ ×_{V_{i₀}/R_{i₀}} V_{i₀} ⟶ U₀`
@@ -303,9 +306,9 @@ theorem chartLimitsInSchemes
   have hb : yoneda.map b = hrep.fst q₀ := Functor.map_preimage _ _
   have hsqP : IsPullback (yoneda.map b) (yoneda.map a) (E.toQuotient.app i₀) q₀ :=
     hb ▸ hrep.isPullback q₀
-  have hsurj : Surjective (T.map a) :=
+  have hsurj : AlgebraicGeometry.Surjective (T.map a) :=
     (quotientMap_surjective_unconditional B S hS (E.s.app i₀) (E.t.app i₀)).property q₀ _ a hsqP
-  have hetale : Etale (T.map a) :=
+  have hetale : AlgebraicGeometry.Etale (T.map a) :=
     (quotientMap_etale_unconditional B S hS (E.s.app i₀) (E.t.app i₀)).property q₀ _ a hsqP
   -- the base changed chart system `P ×_{V_{i₀}} V_j`, in the site
   let G' : Over i₀ ⥤ BigFppfOver B S hS := Over.post E.obj ⋙ Over.pullback b ⋙ Over.forget P
@@ -376,7 +379,7 @@ theorem chartLimitsInSchemes
         (E.isAlgebraicSpace_quotient_obj _) (E.isAlgebraicSpace_quotient_obj _)).out 2 1).mp
           (E.isAffineHom_quotient_map hobj j.hom)
       exact h.2.property q₀ (toStage j) (F.obj j).hom (hpb j)
-  let G : Over i₀ ⥤ Scheme.{u} := F ⋙ Over.forget U' ⋙ T
+  let G : Over i₀ ⥤ AlgebraicGeometry.Scheme.{u} := F ⋙ Over.forget U' ⋙ T
   have : ∀ j, _root_.AlgebraicGeometry.IsAffineHom
       ((fun j : Over i₀ => T.map (F.obj j).hom : ∀ j, G.obj j ⟶ T.obj U') j) := hFaff
   have : HasLimit G := CofilteredLimit.hasLimit_of_isAffineHom_of_isCofiltered
@@ -390,7 +393,7 @@ theorem chartLimitsInSchemes
         simp only [Functor.comp_map, Functor.const_obj_map, Category.comp_id,
           ← T.map_comp, β.naturality f, Functor.const_obj_obj] }
   have hc' : IsLimit (T.mapCone c') :=
-    isLimitOfIsPullbackOverStage (E.obj ⋙ T) (T.mapCone cV) hV i₀ (T.obj P) (T.map b)
+    CategoryTheory.Limits.isLimitOfIsPullbackOverStage (E.obj ⋙ T) (T.mapCone cV) hV i₀ (T.obj P) (T.map b)
       (G' ⋙ T) (T.mapCone c') γT βT (fun j => (hγβ j).map T) (T.map γL) (T.map βL)
       ((IsPullback.of_hasPullback (cV.π.app i₀) b).map T)
       (fun j => (T.map_comp _ _).symm.trans ((congrArg T.map (hcγ j)).trans (T.map_comp _ _)))
@@ -423,7 +426,7 @@ theorem affineChartLimitsInSchemes
     (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cV)) :
     AffineChartLimitsInSchemes B S hS E.quotient := by
   intro i₀ U₀ q₀ F toStage hnat hpb c p hp hcomp
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U₀)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U₀)) :=
     U₀.property
   exact E.chartLimitsInSchemes hobj cV hV i₀ _ q₀ F toStage hnat hpb c p hp hcomp
 
@@ -432,3 +435,4 @@ end EtaleRelationSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

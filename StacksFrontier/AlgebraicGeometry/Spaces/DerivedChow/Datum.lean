@@ -43,6 +43,7 @@ a point `w ∈ |W|`; its image in `|Z|` is the `z` of the source.
 * [Stacks Project, Tag 0CTR](https://stacks.math.columbia.edu/tag/0CTR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -51,27 +52,28 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
-local instance hasPullbacks_presheaf_Datum (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance hasPullbacks_presheaf_Datum (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_Datum {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 namespace DerivedChow
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of an algebraic space over `S`, to the representable algebraic space
 of the base. -/
@@ -131,7 +133,7 @@ end DerivedChow
 
 open DerivedChow
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The data of the derived Chow lemma (Stacks 0CTR)** at a point `x` of an algebraic space `X`
 over `S`: an `n ≥ 0`, a closed subspace `i : Z ⟶ X ×_S ℙⁿ_S`, a point `w` of `W = c⁻¹(V)`, an
@@ -181,3 +183,4 @@ structure DerivedChowDatum (X : AlgebraicSpaces B S hS) (x : points B S hS X.obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

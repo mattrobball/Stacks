@@ -179,73 +179,73 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 
 /-- `secsOver f` preserves finite limits, being `globalSectionsOver f` (whose definition and
 `Additive` instance live in `StacksFrontier.AlgebraicGeometry.GlobalSectionsOverRingCatSheaf`). -/
-public instance : PreservesFiniteLimits (secsOver f) :=
-  inferInstanceAs (PreservesFiniteLimits (globalSectionsOver f))
+public instance _root_.Stacks.AlgebraicGeometry.instPreservesFiniteLimitsSheafOfModulesOpensCarrierCarrierCommRingCatRingCatSheafModuleCatSecsOver : PreservesFiniteLimits (Stacks.AlgebraicGeometry.secsOver f) :=
+  inferInstanceAs (PreservesFiniteLimits (Stacks.AlgebraicGeometry.globalSectionsOver f))
 /-- `secsOver f` preserves products indexed by `ℕ`, being `globalSectionsOver f`. -/
-public instance : PreservesLimitsOfShape (Discrete ℕ) (secsOver f) :=
-  inferInstanceAs (PreservesLimitsOfShape (Discrete ℕ) (globalSectionsOver f))
+public instance _root_.Stacks.AlgebraicGeometry.instPreservesLimitsOfShapeSheafOfModulesOpensCarrierCarrierCommRingCatRingCatSheafModuleCatDiscreteNatSecsOver : PreservesLimitsOfShape (Discrete ℕ) (Stacks.AlgebraicGeometry.secsOver f) :=
+  inferInstanceAs (PreservesLimitsOfShape (Discrete ℕ) (Stacks.AlgebraicGeometry.globalSectionsOver f))
 /-- `secsOver f` has a pointwise right derived functor on the bounded-below homotopy category,
 read in `D⁺(A)`. -/
-public instance : ((secsOver f).mapHomotopyCategoryPlus ⋙
+public instance _root_.Stacks.AlgebraicGeometry.instHasPointwiseRightDerivedFunctorPlusSheafOfModulesOpensCarrierCarrierCommRingCatRingCatSheafPlusModuleCatCompMapHomotopyCategoryPlusSecsOverQhQuasiIso : ((Stacks.AlgebraicGeometry.secsOver f).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso (SheafOfModules.{u} X.ringCatSheaf)) :=
   (HomotopyCategory.Plus.localizerMorphism_derives _).hasPointwiseRightDerivedFunctor
 
 /-- Termwise global sections over `Spec A` on the homotopy category of complexes of
 `𝒪_X`-modules, followed by the localization functor to `D(A)`. -/
-public abbrev homSecs : HomotopyCategory (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ) ⥤
+public abbrev _root_.Stacks.AlgebraicGeometry.homSecs : HomotopyCategory (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ) ⥤
     DerivedCategory (ModuleCat.{u} A) :=
-  (secsOver f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
+  (Stacks.AlgebraicGeometry.secsOver f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- `homSecs f` has a total right derived functor along the quasi-isomorphisms. -/
-public instance : (homSecs f).HasRightDerivedFunctor
+public instance _root_.Stacks.AlgebraicGeometry.instHasRightDerivedFunctorHomotopyCategoryIntSheafOfModulesOpensCarrierCarrierCommRingCatRingCatSheafUpDerivedCategoryModuleCatHomSecsQuasiIso : (Stacks.AlgebraicGeometry.homSecs f).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ)) :=
-  Scheme.Modules.hasRightDerivedFunctor X _
+  Stacks.AlgebraicGeometry.Scheme.Modules.hasRightDerivedFunctor X _
 
 /-- The unbounded derived global sections `RΓ(X, -) : D(𝒪_X) ⥤ D(A)`, at the standard model of
 the derived category: the total right derived functor of `homSecs f`. -/
-public abbrev derSecs : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) ⥤
+public abbrev _root_.Stacks.AlgebraicGeometry.derSecs : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) ⥤
     DerivedCategory (ModuleCat.{u} A) :=
-  (homSecs f).totalRightDerived DerivedCategory.Qh
+  (Stacks.AlgebraicGeometry.homSecs f).totalRightDerived DerivedCategory.Qh
     (HomotopyCategory.quasiIso (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ))
 
 /-- The structure map `homSecs f ⟶ Qh ⋙ derSecs f` of the total right derived functor. -/
-public abbrev derSecsUnit : homSecs f ⟶ DerivedCategory.Qh ⋙ derSecs f :=
-  (homSecs f).totalRightDerivedUnit DerivedCategory.Qh
+public abbrev _root_.Stacks.AlgebraicGeometry.derSecsUnit : Stacks.AlgebraicGeometry.homSecs f ⟶ DerivedCategory.Qh ⋙ Stacks.AlgebraicGeometry.derSecs f :=
+  (Stacks.AlgebraicGeometry.homSecs f).totalRightDerivedUnit DerivedCategory.Qh
     (HomotopyCategory.quasiIso (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ))
 
 /-- Termwise global sections on the homotopy category, read in `D(A)`, is termwise global
 sections followed by localization. -/
-private def secsFactors :
+private def _root_.Stacks.AlgebraicGeometry.secsFactors :
     HomotopyCategory.quotient (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ) ⋙
-        homSecs f ≅
-      (secsOver f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q :=
+        Stacks.AlgebraicGeometry.homSecs f ≅
+      (Stacks.AlgebraicGeometry.secsOver f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q :=
   (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight ((secsOver f).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
+    Functor.isoWhiskerRight ((Stacks.AlgebraicGeometry.secsOver f).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
       DerivedCategory.Qh ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (DerivedCategory.quotientCompQhIso (ModuleCat.{u} A))
 
 variable {K L : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ}
 
-private theorem isIso_homGam_map_quot_map_iff (φ : K ⟶ L) :
-    IsIso ((homSecs f).map
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_homGam_map_quot_map_iff (φ : K ⟶ L) :
+    IsIso ((Stacks.AlgebraicGeometry.homSecs f).map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map φ)) ↔
-      QuasiIso (((secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
-  rw [show (homSecs f).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map φ) =
-      (HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙ homSecs f).map φ from rfl,
-    NatIso.isIso_map_iff (secsFactors f)]
+      QuasiIso (((Stacks.AlgebraicGeometry.secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
+  rw [show (Stacks.AlgebraicGeometry.homSecs f).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map φ) =
+      (HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙ Stacks.AlgebraicGeometry.homSecs f).map φ from rfl,
+    NatIso.isIso_map_iff (Stacks.AlgebraicGeometry.secsFactors f)]
   exact DerivedCategory.isIso_Q_map_iff_quasiIso (C := ModuleCat.{u} A) _
 
-private theorem isIso_homologyFunctor_homGam_map_quot_map_iff (φ : K ⟶ L) (i : ℤ) :
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyFunctor_homGam_map_quot_map_iff (φ : K ⟶ L) (i : ℤ) :
     IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-        ((homSecs f).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map φ))) ↔
-      QuasiIsoAt (((secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) i := by
+        ((Stacks.AlgebraicGeometry.homSecs f).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map φ))) ↔
+      QuasiIsoAt (((Stacks.AlgebraicGeometry.secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) i := by
   rw [show (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-        ((homSecs f).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map φ)) =
-      ((HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙ homSecs f) ⋙
+        ((Stacks.AlgebraicGeometry.homSecs f).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map φ)) =
+      ((HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙ Stacks.AlgebraicGeometry.homSecs f) ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map φ from rfl,
-    NatIso.isIso_map_iff (Functor.isoWhiskerRight (secsFactors f)
+    NatIso.isIso_map_iff (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.secsFactors f)
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i))]
   exact isIso_homologyFunctor_map_Q_map_iff _ i
 
@@ -253,80 +253,80 @@ private theorem isIso_homologyFunctor_homGam_map_quot_map_iff (φ : K ⟶ L) (i 
 
 /-- **Serre vanishing in the form needed for 08D4.** On an affine scheme, the higher right
 derived functors of `secsOver f` vanish on a quasi-coherent module. -/
-public theorem isZero_rightDerivedPlus_gam [IsAffine X] (M : SheafOfModules.{u} X.ringCatSheaf)
+public theorem _root_.Stacks.AlgebraicGeometry.isZero_rightDerivedPlus_gam [IsAffine X] (M : SheafOfModules.{u} X.ringCatSheaf)
     (hM : M.IsQuasicoherent) (p : ℤ) (hp : 0 < p) :
-    IsZero (((secsOver f).rightDerivedPlus p).obj M) := by
-  have hac : (secsOver f).rightAcyclic M := by
-    refine (Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived (secsOver f) M).2 fun q hq => ?_
+    IsZero (((Stacks.CategoryTheory.Functor.rightDerivedPlus (Stacks.AlgebraicGeometry.secsOver f) p)).obj M) := by
+  have hac : (Stacks.CategoryTheory.Functor.rightAcyclic (Stacks.AlgebraicGeometry.secsOver f) M) := by
+    refine (Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived (Stacks.AlgebraicGeometry.secsOver f) M).2 fun q hq => ?_
     have := hM
-    exact isZero_rightDerived_globalSectionsOver_of_isQuasicoherent f M q hq
-  exact ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-    (secsOver f) M).2 inferInstance).1 hac p hp
+    exact Stacks.AlgebraicGeometry.isZero_rightDerived_globalSectionsOver_of_isQuasicoherent f M q hq
+  exact ((Stacks.CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    (Stacks.AlgebraicGeometry.secsOver f) M).2 inferInstance).1 hac p hp
 
-private theorem isIso_dGamUnit_app_isKInjective
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_dGamUnit_app_isKInjective
     (I : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ) (hI : I.IsKInjective) :
-    IsIso ((derSecsUnit f).app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-  Stacks.Perfect.CechAugmentation.isIso_app_quotient_obj_of_isKInjective (secsOver f) (derSecs f)
-    (derSecsUnit f) Stacks.Perfect.CechAugmentation.exists_isKInjective_quasiIso I hI
+    IsIso ((Stacks.AlgebraicGeometry.derSecsUnit f).app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
+  Stacks.Perfect.CechAugmentation.isIso_app_quotient_obj_of_isKInjective (Stacks.AlgebraicGeometry.secsOver f) (Stacks.AlgebraicGeometry.derSecs f)
+    (Stacks.AlgebraicGeometry.derSecsUnit f) Stacks.Perfect.CechAugmentation.exists_isKInjective_quasiIso I hI
 
-private theorem isIso_homologyFunctor_dGam_map_truncGEπ [IsAffine X]
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyFunctor_dGam_map_truncGEπ [IsAffine X]
     (E : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} X.ringCatSheaf) i).obj E).IsQuasicoherent) (i : ℤ) :
     IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-      ((derSecs f).map ((DerivedCategory.TStructure.t.truncGEπ i).app E))) := by
-  have h := isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_of_isZero_rightDerivedPlus
-    X (secsOver f) (derSecs f) (derSecsUnit f) 1
-    (fun M hM p hp => isZero_rightDerivedPlus_gam f M hM p (by exact_mod_cast hp))
+      ((Stacks.AlgebraicGeometry.derSecs f).map ((DerivedCategory.TStructure.t.truncGEπ i).app E))) := by
+  have h := Stacks.AlgebraicGeometry.isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_of_isZero_rightDerivedPlus
+    X (Stacks.AlgebraicGeometry.secsOver f) (Stacks.AlgebraicGeometry.derSecs f) (Stacks.AlgebraicGeometry.derSecsUnit f) 1
+    (fun M hM p hp => Stacks.AlgebraicGeometry.isZero_rightDerivedPlus_gam f M hM p (by exact_mod_cast hp))
     E hE i i le_rfl
   have e : i - ((1 : ℕ) : ℤ) + 1 = i := by push_cast; ring
   rw [e] at h
   exact h
 
-private theorem isIso_homologyFunctor_dGam_map_truncLEι
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyFunctor_dGam_map_truncLEι
     (E : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} X.ringCatSheaf) i).obj E).IsQuasicoherent) (i : ℤ) :
     IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-      ((derSecs f).map ((DerivedCategory.TStructure.t.truncLEι i).app E))) :=
+      ((Stacks.AlgebraicGeometry.derSecs f).map ((DerivedCategory.TStructure.t.truncLEι i).app E))) :=
   -- `secsOver f` is spelled with source `SheafOfModules X.ringCatSheaf`, whose `Preadditive`
   -- instance is declared separately from that of the definitionally equal `X.Modules` the
   -- library statement uses, so the additivity instance is transferred across by ascription.
-  @isIso_homologyFunctor_map_rightDerivedFunctor_truncLEι X _ _ _ _ _ (secsOver f)
-    (inferInstanceAs (secsOver f).Additive) (derSecs f) (derSecsUnit f)
-    (inferInstanceAs ((derSecs f).IsRightDerivedFunctor (derSecsUnit f)
+  @Stacks.AlgebraicGeometry.isIso_homologyFunctor_map_rightDerivedFunctor_truncLEι X _ _ _ _ _ (Stacks.AlgebraicGeometry.secsOver f)
+    (inferInstanceAs (Stacks.AlgebraicGeometry.secsOver f).Additive) (Stacks.AlgebraicGeometry.derSecs f) (Stacks.AlgebraicGeometry.derSecsUnit f)
+    (inferInstanceAs ((Stacks.AlgebraicGeometry.derSecs f).IsRightDerivedFunctor (Stacks.AlgebraicGeometry.derSecsUnit f)
       (HomotopyCategory.quasiIso (SheafOfModules.{u} X.ringCatSheaf) (ComplexShape.up ℤ))))
     E hE i i le_rfl
 
 /-! ### The bounded below case -/
 
-private theorem quasiIso_gam_map_of_plus [IsAffine X]
+private theorem _root_.Stacks.AlgebraicGeometry.quasiIso_gam_map_of_plus [IsAffine X]
     (M : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
     (hM : CochainComplex.plus _ M) (hqc : ∀ n : ℤ, (M.X n).IsQuasicoherent)
     {I : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ} (s : M ⟶ I)
     (hI : I.IsKInjective) (hs : QuasiIso s) :
-    QuasiIso (((secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map s) :=
-  (isIso_globalSectionsComplexComparison_iff f s hI hs).1
-    (isIso_globalSectionsComplexComparison_of_plus_of_isQuasicoherent f M hM hqc)
+    QuasiIso (((Stacks.AlgebraicGeometry.secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map s) :=
+  (Stacks.AlgebraicGeometry.isIso_globalSectionsComplexComparison_iff f s hI hs).1
+    (Stacks.AlgebraicGeometry.isIso_globalSectionsComplexComparison_of_plus_of_isQuasicoherent f M hM hqc)
 
-private theorem isIso_dGamUnit_app_of_plus [IsAffine X]
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_dGamUnit_app_of_plus [IsAffine X]
     (M : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
     (hM : CochainComplex.plus _ M) (hqc : ∀ n : ℤ, (M.X n).IsQuasicoherent) :
-    IsIso ((derSecsUnit f).app
+    IsIso ((Stacks.AlgebraicGeometry.derSecsUnit f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj M)) := by
   obtain ⟨I, s, hI, hs⟩ :=
     Stacks.Perfect.CechAugmentation.exists_isKInjective_quasiIso
       (C := SheafOfModules.{u} X.ringCatSheaf) M
   refine (Stacks.SmallDerivedCategory.isIso_rightDerivedUnit_app_quotient_iff
     (A := SheafOfModules.{u} X.ringCatSheaf)
-    Stacks.Perfect.CechAugmentation.exists_isKInjective_quasiIso (homSecs f) (derSecs f)
-    (derSecsUnit f) s hI hs).2 ?_
-  exact (isIso_homGam_map_quot_map_iff f s).2 (quasiIso_gam_map_of_plus f M hM hqc s hI hs)
+    Stacks.Perfect.CechAugmentation.exists_isKInjective_quasiIso (Stacks.AlgebraicGeometry.homSecs f) (Stacks.AlgebraicGeometry.derSecs f)
+    (Stacks.AlgebraicGeometry.derSecsUnit f) s hI hs).2 ?_
+  exact (Stacks.AlgebraicGeometry.isIso_homGam_map_quot_map_iff f s).2 (Stacks.AlgebraicGeometry.quasiIso_gam_map_of_plus f M hM hqc s hI hs)
 
 /-! ### The factorization through the truncation -/
 
 /-- The cohomology of a complex, read in the derived category. -/
-private def homologyFunctorObjQhQuotIso (K : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
+private def _root_.Stacks.AlgebraicGeometry.homologyFunctorObjQhQuotIso (K : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
     (n : ℤ) :
     (DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) n).obj
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) ≅
@@ -335,12 +335,12 @@ private def homologyFunctorObjQhQuotIso (K : CochainComplex (SheafOfModules.{u} 
       ((DerivedCategory.quotientCompQhIso (SheafOfModules.{u} X.ringCatSheaf)).app K) ≪≫
     (DerivedCategory.homologyFunctorFactors (SheafOfModules.{u} X.ringCatSheaf) n).app K
 
-private theorem isIso_homologyFunctor_dGam_map_Qh_quot_map [IsAffine X]
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyFunctor_dGam_map_Qh_quot_map [IsAffine X]
     {K L : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ} (i : ℤ)
     (hK : ∀ n : ℤ, (K.homology n).IsQuasicoherent) (hL : L.IsStrictlyGE i)
     (π : K ⟶ L) (hπ : ∀ j : ℤ, i ≤ j → QuasiIsoAt π j) :
     IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-      ((derSecs f).map (DerivedCategory.Qh.map
+      ((Stacks.AlgebraicGeometry.derSecs f).map (DerivedCategory.Qh.map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map π)))) := by
   have := hL
   set P := SheafOfModules.isQuasicoherent X.ringCatSheaf with hP
@@ -353,7 +353,7 @@ private theorem isIso_homologyFunctor_dGam_map_Qh_quot_map [IsAffine X]
   have hE : ∀ n : ℤ, P ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} X.ringCatSheaf) n).obj E) := by
     intro n
-    exact P.prop_of_iso (homologyFunctorObjQhQuotIso K n).symm (hK n)
+    exact P.prop_of_iso (Stacks.AlgebraicGeometry.homologyFunctorObjQhQuotIso K n).symm (hK n)
   have hGE : EL.IsGE i :=
     DerivedCategory.TStructure.t.isGE_of_iso
       ((DerivedCategory.quotientCompQhIso (SheafOfModules.{u} X.ringCatSheaf)).app L).symm i
@@ -370,7 +370,7 @@ private theorem isIso_homologyFunctor_dGam_map_Qh_quot_map [IsAffine X]
     · have h1 : IsIso ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u} X.ringCatSheaf) j).map
             ((DerivedCategory.TStructure.t.truncGEπ i).app E)) :=
-        DerivedCategory.isIso_homologyFunctor_map_truncGEπ i j hj E
+        Stacks.DerivedCategory.isIso_homologyFunctor_map_truncGEπ i j hj E
       have h2 : IsIso ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u} X.ringCatSheaf) j).map u) :=
         (isIso_homologyFunctor_map_Qh_quot_map_iff π j).2 (hπ j hj)
@@ -392,72 +392,72 @@ private theorem isIso_homologyFunctor_dGam_map_Qh_quot_map [IsAffine X]
           (SheafOfModules.{u} X.ringCatSheaf) j).obj EL) := EL.isZero_of_isGE i j hj
       exact ⟨⟨0, hz1.eq_of_src _ _, hz2.eq_of_src _ _⟩⟩
   have h4 : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-      ((derSecs f).map ((DerivedCategory.TStructure.t.truncGEπ i).app E))) :=
-    isIso_homologyFunctor_dGam_map_truncGEπ f E hE i
+      ((Stacks.AlgebraicGeometry.derSecs f).map ((DerivedCategory.TStructure.t.truncGEπ i).app E))) :=
+    Stacks.AlgebraicGeometry.isIso_homologyFunctor_dGam_map_truncGEπ f E hE i
   have := hg
   rw [← hfac, Functor.map_comp, Functor.map_comp]
   infer_instance
 
 /-! ### Unbounded affine vanishing -/
 
-private theorem isIso_dGamUnit_app_of_truncations [IsAffine X]
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_dGamUnit_app_of_truncations [IsAffine X]
     (K : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
     (hK : ∀ n : ℤ, (K.homology n).IsQuasicoherent)
     (hdata : ∀ i : ℤ, ∃ (L : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
       (π : K ⟶ L), L.IsStrictlyGE i ∧ (∀ n : ℤ, (L.X n).IsQuasicoherent) ∧
       (∀ j : ℤ, i ≤ j → QuasiIsoAt π j) ∧
-      QuasiIsoAt (((secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map π) i) :
-    IsIso ((derSecsUnit f).app
+      QuasiIsoAt (((Stacks.AlgebraicGeometry.secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map π) i) :
+    IsIso ((Stacks.AlgebraicGeometry.derSecsUnit f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) := by
   rw [DerivedCategory.isIso_iff]
   intro i
   obtain ⟨L, π, hL, hLqc, hπ, hΓπ⟩ := hdata i
-  have hnat := (derSecsUnit f).naturality
+  have hnat := (Stacks.AlgebraicGeometry.derSecsUnit f).naturality
     ((HomotopyCategory.quotient (SheafOfModules.{u} X.ringCatSheaf)
       (ComplexShape.up ℤ)).map π)
   have ha : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-      ((homSecs f).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map π))) :=
-    (isIso_homologyFunctor_homGam_map_quot_map_iff f π i).2 hΓπ
-  have hb : IsIso ((derSecsUnit f).app
+      ((Stacks.AlgebraicGeometry.homSecs f).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map π))) :=
+    (Stacks.AlgebraicGeometry.isIso_homologyFunctor_homGam_map_quot_map_iff f π i).2 hΓπ
+  have hb : IsIso ((Stacks.AlgebraicGeometry.derSecsUnit f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L)) :=
-    isIso_dGamUnit_app_of_plus f L ⟨i, hL⟩ hLqc
+    Stacks.AlgebraicGeometry.isIso_dGamUnit_app_of_plus f L ⟨i, hL⟩ hLqc
   have hd : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-      ((derSecs f).map (DerivedCategory.Qh.map
+      ((Stacks.AlgebraicGeometry.derSecs f).map (DerivedCategory.Qh.map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map π)))) :=
-    isIso_homologyFunctor_dGam_map_Qh_quot_map f i hK hL π hπ
+    Stacks.AlgebraicGeometry.isIso_homologyFunctor_dGam_map_Qh_quot_map f i hK hL π hπ
   have key : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-        ((derSecsUnit f).app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) ≫
+        ((Stacks.AlgebraicGeometry.derSecsUnit f).app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) ≫
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-        ((DerivedCategory.Qh ⋙ derSecs f).map
+        ((DerivedCategory.Qh ⋙ Stacks.AlgebraicGeometry.derSecs f).map
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map π))) := by
     rw [← Functor.map_comp, ← hnat, Functor.map_comp]
     infer_instance
   have hd' : IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-      ((DerivedCategory.Qh ⋙ derSecs f).map
+      ((DerivedCategory.Qh ⋙ Stacks.AlgebraicGeometry.derSecs f).map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map π))) := hd
   exact IsIso.of_isIso_comp_right _
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).map
-      ((DerivedCategory.Qh ⋙ derSecs f).map
+      ((DerivedCategory.Qh ⋙ Stacks.AlgebraicGeometry.derSecs f).map
         ((HomotopyCategory.quotient (SheafOfModules.{u} X.ringCatSheaf)
           (ComplexShape.up ℤ)).map π)))
 
 /-! ### The affine case -/
 
 /-- The terms of the degreewise sheafification of a complex of `R`-modules are quasi-coherent. -/
-private theorem isQuasicoherent_X_tilde (R : CommRingCat.{u})
+private theorem _root_.Stacks.AlgebraicGeometry.isQuasicoherent_X_tilde (R : CommRingCat.{u})
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
     ((((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M).X n).IsQuasicoherent :=
   inferInstanceAs ((tilde.functor R).obj (M.X n)).IsQuasicoherent
 
 /-- The cohomology sheaves of the degreewise sheafification of a complex of `R`-modules are
 quasi-coherent: the terms are, and quasi-coherence is closed under kernels and cokernels. -/
-private theorem isQuasicoherent_homology_tilde (R : CommRingCat.{u})
+private theorem _root_.Stacks.AlgebraicGeometry.isQuasicoherent_homology_tilde (R : CommRingCat.{u})
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
     ((((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M).homology
       n).IsQuasicoherent :=
   Stacks.DerivedQCoh.prop_homology (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)
     (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
-    (isQuasicoherent_X_tilde R M) n
+    (Stacks.AlgebraicGeometry.isQuasicoherent_X_tilde R M) n
 
 /-- **Unbounded affine vanishing for the complexes `M̃^•`, [Stacks, Tag 08D4] at `N = 1`.** Let
 `M^•` be a cochain complex of `R`-modules and let `s : M̃^• ⟶ I` be a quasi-isomorphism into a
@@ -473,24 +473,24 @@ truncation `(τ_{≥ i}M)^~` is an isomorphism by [Stacks, Tag 08D4] part (2), t
 bounded below with quasi-coherent terms so Leray's acyclicity lemma computes its derived global
 sections termwise, and `Γ ∘ (-)^~` is the identity. No derived category occurs in the statement,
 which is what lets it be read at the locally small model; see the implementation notes. -/
-public theorem quasiIso_globalSectionsOver_map_tilde (R : CommRingCat.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.quasiIso_globalSectionsOver_map_tilde (R : CommRingCat.{u})
     (M : CochainComplex (ModuleCat.{u} R) ℤ)
     {I : CochainComplex (Spec R).Modules ℤ}
     (s : ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M ⟶ I)
     (hI : I.IsKInjective) (hs : QuasiIso s) :
-    QuasiIso (((globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
+    QuasiIso (((Stacks.AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
       (ComplexShape.up ℤ)).map s) := by
-  have hunit : IsIso ((derSecsUnit (𝟙 (Spec R))).app
+  have hunit : IsIso ((Stacks.AlgebraicGeometry.derSecsUnit (𝟙 (Spec R))).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))) := by
-    refine isIso_dGamUnit_app_of_truncations (𝟙 (Spec R)) _
-      (fun n => isQuasicoherent_homology_tilde R M n) fun i => ?_
+    refine Stacks.AlgebraicGeometry.isIso_dGamUnit_app_of_truncations (𝟙 (Spec R)) _
+      (fun n => Stacks.AlgebraicGeometry.isQuasicoherent_homology_tilde R M n) fun i => ?_
     have h1 : CochainComplex.IsStrictlyGE
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (M.truncGE i)) i :=
       inferInstance
     have h2 : ∀ n : ℤ, ((((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (M.truncGE i)).X n).IsQuasicoherent :=
-      isQuasicoherent_X_tilde R _
+      Stacks.AlgebraicGeometry.isQuasicoherent_X_tilde R _
     have h3 : ∀ j : ℤ, i ≤ j → QuasiIsoAt
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (M.πTruncGE i)) j := by
@@ -498,47 +498,47 @@ public theorem quasiIso_globalSectionsOver_map_tilde (R : CommRingCat.{u})
       have := M.quasiIsoAt_πTruncGE i j hj
       infer_instance
     exact ⟨_, _, h1, h2, h3,
-      quasiIsoAt_globalSectionsOver_map_tilde_map_πTruncGE R M i i le_rfl⟩
-  exact (isIso_homGam_map_quot_map_iff (𝟙 (Spec R)) s).1
+      Stacks.AlgebraicGeometry.quasiIsoAt_globalSectionsOver_map_tilde_map_πTruncGE R M i i le_rfl⟩
+  exact (Stacks.AlgebraicGeometry.isIso_homGam_map_quot_map_iff (𝟙 (Spec R)) s).1
     ((Stacks.SmallDerivedCategory.isIso_rightDerivedUnit_app_quotient_iff
       (A := SheafOfModules.{u} (Spec R).ringCatSheaf)
       Stacks.Perfect.CechAugmentation.exists_isKInjective_quasiIso
-      (homSecs (𝟙 (Spec R))) (derSecs (𝟙 (Spec R))) (derSecsUnit (𝟙 (Spec R))) s hI hs).1 hunit)
+      (Stacks.AlgebraicGeometry.homSecs (𝟙 (Spec R))) (Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))) (Stacks.AlgebraicGeometry.derSecsUnit (𝟙 (Spec R))) s hI hs).1 hunit)
 
 /-! ### Derived global sections detects the zero object -/
 
 /-- The image of a complex under `RΓ` at the standard model is the complex of global sections of
 any K-injective resolution. -/
-private def derSecsObjIso {K I : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ} (s : K ⟶ I)
+private def _root_.Stacks.AlgebraicGeometry.derSecsObjIso {K I : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ} (s : K ⟶ I)
     (hI : I.IsKInjective) (hs : QuasiIso s) :
-    (derSecs f).obj (DerivedCategory.Qh.obj
+    (Stacks.AlgebraicGeometry.derSecs f).obj (DerivedCategory.Qh.obj
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) ≅
-      DerivedCategory.Q.obj (((secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
+      DerivedCategory.Q.obj (((Stacks.AlgebraicGeometry.secsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   haveI := isIso_Qh_quot_map s hs
-  haveI := isIso_dGamUnit_app_isKInjective f I hI
-  (derSecs f).mapIso (asIso (DerivedCategory.Qh.map
+  haveI := Stacks.AlgebraicGeometry.isIso_dGamUnit_app_isKInjective f I hI
+  (Stacks.AlgebraicGeometry.derSecs f).mapIso (asIso (DerivedCategory.Qh.map
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map s))) ≪≫
-    (asIso ((derSecsUnit f).app
+    (asIso ((Stacks.AlgebraicGeometry.derSecsUnit f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))).symm ≪≫
-    (secsFactors f).app I
+    (Stacks.AlgebraicGeometry.secsFactors f).app I
 
 /-- At the standard model, `H^i(RΓ(Spec R, M^~[-i]))` is `M`. -/
-private def homologySecsSingleIso (R : CommRingCat.{u}) (i : ℤ) (N : ModuleCat.{u} R) :
+private def _root_.Stacks.AlgebraicGeometry.homologySecsSingleIso (R : CommRingCat.{u}) (i : ℤ) (N : ModuleCat.{u} R) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
-        ((derSecs (𝟙 (Spec R))).obj ((DerivedCategory.singleFunctor
+        ((Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).obj ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} (Spec R).ringCatSheaf) i).obj ((tilde.functor R).obj N))) ≅ N := by
   set Scx : CochainComplex (SheafOfModules.{u} (Spec R).ringCatSheaf) ℤ :=
     ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       ((CochainComplex.singleFunctor (ModuleCat.{u} R) i).obj N) with hScx
-  have hterm : ∀ n : ℤ, (Scx.X n).IsQuasicoherent := isQuasicoherent_X_tilde R _
+  have hterm : ∀ n : ℤ, (Scx.X n).IsQuasicoherent := Stacks.AlgebraicGeometry.isQuasicoherent_X_tilde R _
   have h0 : CochainComplex.IsStrictlyGE
       ((CochainComplex.singleFunctor (ModuleCat.{u} R) i).obj N) i := inferInstance
   have hS : Scx.IsStrictlyGE i := by
     rw [hScx]
     exact (CochainComplex.isStrictlyGE_mapHomologicalComplex_obj_iff _ (tilde.functor R)
       i).2 h0
-  haveI hL := isIso_dGamUnit_app_of_plus (𝟙 (Spec R)) Scx ⟨i, hS⟩ hterm
-  haveI : IsIso ((tildeGlobalSectionsComplexUnit R).app
+  haveI hL := Stacks.AlgebraicGeometry.isIso_dGamUnit_app_of_plus (𝟙 (Spec R)) Scx ⟨i, hS⟩ hterm
+  haveI : IsIso ((Stacks.AlgebraicGeometry.tildeGlobalSectionsComplexUnit R).app
     ((CochainComplex.singleFunctor (ModuleCat.{u} R) i).obj N)) := NatIso.isIso_app_of_isIso _ _
   let eSingle : (CochainComplex.singleFunctor (SheafOfModules.{u} (Spec R).ringCatSheaf) i).obj
       ((tilde.functor R).obj N) ≅ Scx :=
@@ -552,19 +552,19 @@ private def homologySecsSingleIso (R : CommRingCat.{u}) (i : ℤ) (N : ModuleCat
       DerivedCategory.Q.mapIso eSingle ≪≫
       ((DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (Spec R).ringCatSheaf)).app
         Scx).symm
-  let e2 : (derSecs (𝟙 (Spec R))).obj (DerivedCategory.Qh.obj
+  let e2 : (Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).obj (DerivedCategory.Qh.obj
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj Scx)) ≅
       DerivedCategory.Q.obj
-        (((secsOver (𝟙 (Spec R))).mapHomologicalComplex (ComplexShape.up ℤ)).obj Scx) :=
-    (asIso ((derSecsUnit (𝟙 (Spec R))).app
+        (((Stacks.AlgebraicGeometry.secsOver (𝟙 (Spec R))).mapHomologicalComplex (ComplexShape.up ℤ)).obj Scx) :=
+    (asIso ((Stacks.AlgebraicGeometry.derSecsUnit (𝟙 (Spec R))).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj Scx))).symm ≪≫
-      (secsFactors (𝟙 (Spec R))).app Scx
-  let e3 : ((secsOver (𝟙 (Spec R))).mapHomologicalComplex (ComplexShape.up ℤ)).obj Scx ≅
+      (Stacks.AlgebraicGeometry.secsFactors (𝟙 (Spec R))).app Scx
+  let e3 : ((Stacks.AlgebraicGeometry.secsOver (𝟙 (Spec R))).mapHomologicalComplex (ComplexShape.up ℤ)).obj Scx ≅
       (CochainComplex.singleFunctor (ModuleCat.{u} R) i).obj N :=
-    (asIso ((tildeGlobalSectionsComplexUnit R).app
+    (asIso ((Stacks.AlgebraicGeometry.tildeGlobalSectionsComplexUnit R).app
       ((CochainComplex.singleFunctor (ModuleCat.{u} R) i).obj N))).symm
   exact (DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).mapIso
-      ((derSecs (𝟙 (Spec R))).mapIso e1 ≪≫ e2 ≪≫ DerivedCategory.Q.mapIso e3 ≪≫
+      ((Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).mapIso e1 ≪≫ e2 ≪≫ DerivedCategory.Q.mapIso e3 ≪≫
         ((DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} R) i).app N).symm) ≪≫
     (DerivedCategory.singleFunctorCompHomologyFunctorIso (ModuleCat.{u} R) i).app N
 
@@ -580,12 +580,12 @@ of [Stacks, Tag 08D4] identify `Hⁱ(RΓ(E))` with `Hⁱ(RΓ(τ_{≥ i}τ_{≤ i
 quasi-coherent module `M^~` in degree `i`, and Leray's acyclicity lemma computes its derived global
 sections as `M`. A quasi-coherent module with vanishing global sections is zero, `(-)^~` being an
 equivalence onto the quasi-coherent modules. -/
-public theorem isZero_homology_of_isZero_homology_globalSectionsOver (R : CommRingCat.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.isZero_homology_of_isZero_homology_globalSectionsOver (R : CommRingCat.{u})
     (K : CochainComplex (SheafOfModules.{u} (Spec R).ringCatSheaf) ℤ)
     (hK : ∀ n : ℤ, (K.homology n).IsQuasicoherent)
     {I : CochainComplex (SheafOfModules.{u} (Spec R).ringCatSheaf) ℤ} (s : K ⟶ I)
     (hI : I.IsKInjective) (hs : QuasiIso s)
-    (hac : ∀ n : ℤ, IsZero ((((globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
+    (hac : ∀ n : ℤ, IsZero ((((Stacks.AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj I).homology n)) (i : ℤ) :
     IsZero (K.homology i) := by
   set P := SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf with hP
@@ -594,38 +594,38 @@ public theorem isZero_homology_of_isZero_homology_globalSectionsOver (R : CommRi
       (ComplexShape.up ℤ)).obj K) with hEdef
   have hE : ∀ n : ℤ, P ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (Spec R).ringCatSheaf) n).obj E) := fun n =>
-    P.prop_of_iso (homologyFunctorObjQhQuotIso K n).symm (hK n)
+    P.prop_of_iso (Stacks.AlgebraicGeometry.homologyFunctorObjQhQuotIso K n).symm (hK n)
   -- `H^i(RΓ(E)) = 0`
   have hz0 : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
-      ((derSecs (𝟙 (Spec R))).obj E)) := by
+      ((Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).obj E)) := by
     refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).mapIso
-      (derSecsObjIso (𝟙 (Spec R)) s hI hs))
+      (Stacks.AlgebraicGeometry.derSecsObjIso (𝟙 (Spec R)) s hI hs))
     exact IsZero.of_iso (hac i)
       ((DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) i).app _)
   -- truncate from above
-  have h1 := isIso_homologyFunctor_dGam_map_truncLEι (𝟙 (Spec R)) E hE i
+  have h1 := Stacks.AlgebraicGeometry.isIso_homologyFunctor_dGam_map_truncLEι (𝟙 (Spec R)) E hE i
   have hz1 : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
-      ((derSecs (𝟙 (Spec R))).obj ((DerivedCategory.TStructure.t.truncLE i).obj E))) :=
+      ((Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).obj ((DerivedCategory.TStructure.t.truncLE i).obj E))) :=
     IsZero.of_iso hz0 (asIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).map
-      ((derSecs (𝟙 (Spec R))).map ((DerivedCategory.TStructure.t.truncLEι i).app E))))
+      ((Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).map ((DerivedCategory.TStructure.t.truncLEι i).app E))))
   have hE₁ : ∀ n : ℤ, P ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (Spec R).ringCatSheaf) n).obj
         ((DerivedCategory.TStructure.t.truncLE i).obj E)) := fun n =>
     Stacks.SmallDerivedCategory.prop_homologyFunctor_truncLE_obj P E hE i n
   -- truncate from below
-  have h2 := isIso_homologyFunctor_dGam_map_truncGEπ (𝟙 (Spec R))
+  have h2 := Stacks.AlgebraicGeometry.isIso_homologyFunctor_dGam_map_truncGEπ (𝟙 (Spec R))
     ((DerivedCategory.TStructure.t.truncLE i).obj E) hE₁ i
   have hz2 : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
-      ((derSecs (𝟙 (Spec R))).obj ((DerivedCategory.TStructure.t.truncGE i).obj
+      ((Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).obj ((DerivedCategory.TStructure.t.truncGE i).obj
         ((DerivedCategory.TStructure.t.truncLE i).obj E)))) :=
     IsZero.of_iso hz1 (asIso ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).map
-      ((derSecs (𝟙 (Spec R))).map ((DerivedCategory.TStructure.t.truncGEπ i).app
+      ((Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).map ((DerivedCategory.TStructure.t.truncGEπ i).app
         ((DerivedCategory.TStructure.t.truncLE i).obj E))))).symm
   -- the doubly truncated object is a single quasi-coherent module
   obtain ⟨Y, ⟨e⟩⟩ := DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE
     ((DerivedCategory.TStructure.t.truncGE i).obj
       ((DerivedCategory.TStructure.t.truncLE i).obj E)) i
-  have hg2 := DerivedCategory.isIso_homologyFunctor_map_truncGEπ i i le_rfl
+  have hg2 := Stacks.DerivedCategory.isIso_homologyFunctor_map_truncGEπ i i le_rfl
     ((DerivedCategory.TStructure.t.truncLE i).obj E)
   have hl1 := Stacks.SmallDerivedCategory.isIso_homologyFunctor_map_truncLEι E i i le_rfl
   have eY : Y ≅ K.homology i :=
@@ -640,18 +640,18 @@ public theorem isZero_homology_of_isZero_homology_globalSectionsOver (R : CommRi
       asIso ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} (Spec R).ringCatSheaf) i).map
           ((DerivedCategory.TStructure.t.truncLEι i).app E)) ≪≫
-        homologyFunctorObjQhQuotIso K i
+        Stacks.AlgebraicGeometry.homologyFunctorObjQhQuotIso K i
   have hY : P Y := P.prop_of_iso eY.symm (hK i)
   obtain ⟨N, ⟨eN⟩⟩ : (tilde.functor R).essImage Y := by
     rw [essImage_tilde]
     exact hY
   have hz3 : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
-      ((derSecs (𝟙 (Spec R))).obj ((DerivedCategory.singleFunctor
+      ((Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).obj ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Spec R).ringCatSheaf) i).obj ((tilde.functor R).obj N)))) :=
     IsZero.of_iso hz2 ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).mapIso
-      ((derSecs (𝟙 (Spec R))).mapIso (e ≪≫ (DerivedCategory.singleFunctor
+      ((Stacks.AlgebraicGeometry.derSecs (𝟙 (Spec R))).mapIso (e ≪≫ (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Spec R).ringCatSheaf) i).mapIso eN.symm))).symm
-  have hzN : IsZero N := IsZero.of_iso hz3 (homologySecsSingleIso R i N).symm
+  have hzN : IsZero N := IsZero.of_iso hz3 (Stacks.AlgebraicGeometry.homologySecsSingleIso R i N).symm
   have hz4 : IsZero ((tilde.functor R).obj N) := by
     rw [IsZero.iff_id_eq_zero, ← (tilde.functor R).map_id,
       hzN.eq_of_src (𝟙 N) 0, (tilde.functor R).map_zero]

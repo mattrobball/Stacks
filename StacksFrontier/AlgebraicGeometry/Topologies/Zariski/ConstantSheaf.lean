@@ -39,17 +39,19 @@ of the two sites is assembled here.
 * [Stacks Project, Tag 03P5](https://stacks.math.columbia.edu/tag/03P5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A covering family of the chosen big category gives a covering family of the big Zariski
 category of `S`, with the same underlying schemes. -/
-public theorem bigZariskiOver_cover_sieve (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public theorem bigZariskiOver_cover_sieve (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (T : BigZariskiOver B S hS) (V : PreZeroHypercover.{u + 1} T.left)
     (hV : B.IsCovering ⟨T.left, V⟩) :
     ∃ (W : V.I₀ → BigZariskiOver B S hS) (a : ∀ i, W i ⟶ T)
@@ -66,7 +68,7 @@ public theorem bigZariskiOver_cover_sieve (B : BigZariskiSite.{u}) (S : Scheme.{
   exact (BigZariskiOver.precoverage B S hS).generate_mem_toGrothendieck ⟨E, rfl, hV⟩
 
 /-- A morphism that factors through a member of the open cover attached to `U` lands in `U`. -/
-private theorem apply_mem_of_comp_openCoverOfIsOpenCover {X Y : Scheme.{u}}
+private theorem apply_mem_of_comp_openCoverOfIsOpenCover {X Y : AlgebraicGeometry.Scheme.{u}}
     (U : X → X.Opens) (hU : TopologicalSpace.IsOpenCover U) {b : X}
     (e : Y ≅ (X.openCoverOfIsOpenCover U hU).X b) (g : Y ⟶ X)
     (h : e.hom ≫ (X.openCoverOfIsOpenCover U hU).f b = g) (y : Y) : g y ∈ U b := by
@@ -75,7 +77,7 @@ private theorem apply_mem_of_comp_openCoverOfIsOpenCover {X Y : Scheme.{u}}
 
 /-- Every open cover of the scheme underlying an object of the big Zariski site of `S` is
 refined by a covering family of that site. -/
-public theorem bigZariskiOver_openCoverData (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public theorem bigZariskiOver_openCoverData (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : BigZariskiOver B S hS}
       (U : (BigZariskiOver.toScheme B S hS).obj T →
@@ -104,7 +106,7 @@ public theorem bigZariskiOver_openCoverData (B : BigZariskiSite.{u}) (S : Scheme
 
 /-- An object of the big Zariski site of `S` with empty underlying scheme is covered by the
 empty family. -/
-public theorem bigZariskiOver_bottom_cover (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public theorem bigZariskiOver_bottom_cover (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : BigZariskiOver B S hS},
       IsEmpty ((BigZariskiOver.toScheme B S hS).obj T) →
@@ -132,11 +134,11 @@ public theorem bigZariskiOver_bottom_cover (B : BigZariskiSite.{u}) (S : Scheme.
 
 /-- A covering family of the chosen big category by open immersions into an object of the small
 Zariski site of `S` gives a covering family of that site, with the same underlying schemes. -/
-public theorem smallZariski_cover_sieve (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public theorem smallZariski_cover_sieve (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (T : SmallZariski B S hS)
     (V : PreZeroHypercover.{u + 1} ((SmallZariski.inclusion B S hS).obj T).left)
     (hV : B.IsCovering ⟨((SmallZariski.inclusion B S hS).obj T).left, V⟩)
-    (hVopen : ∀ i, IsOpenImmersion (B.inclusion.map (V.f i))) :
+    (hVopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (V.f i))) :
     ∃ (W : V.I₀ → SmallZariski B S hS) (a : ∀ i, W i ⟶ T)
       (hobj : ∀ i, (SmallZariski.toScheme B S hS).obj (W i) = B.inclusion.obj (V.X i)),
       Sieve.ofArrows W a ∈ SmallZariski.topology B S hS T ∧
@@ -155,11 +157,11 @@ public theorem smallZariski_cover_sieve (B : BigZariskiSite.{u}) (S : Scheme.{u}
     simp [W', a', BigZariskiOver.toScheme, BigZariskiOver.inclusion]
   have hWopen : ∀ i, IsOpenOver B S hS (W' i) := by
     intro i
-    change IsOpenImmersion (B.inclusion.map (V.f i ≫ T'.hom))
+    change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (V.f i ≫ T'.hom))
     rw [Functor.map_comp]
-    have : IsOpenImmersion (B.inclusion.map (V.f i)) := hVopen i
-    have : IsOpenImmersion (B.inclusion.map T'.hom) := T.property
-    exact IsOpenImmersion.comp (B.inclusion.map (V.f i)) (B.inclusion.map T'.hom)
+    have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (V.f i)) := hVopen i
+    have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map T'.hom) := T.property
+    exact AlgebraicGeometry.IsOpenImmersion.comp (B.inclusion.map (V.f i)) (B.inclusion.map T'.hom)
   let W : V.I₀ → SmallZariski B S hS := fun i => ⟨W' i, hWopen i⟩
   let a : ∀ i, W i ⟶ T := fun i => (SmallZariski.inclusion B S hS).preimage (a' i)
   let E : PreZeroHypercover T := { I₀ := V.I₀, X := W, f := a }
@@ -189,7 +191,7 @@ public theorem smallZariski_cover_sieve (B : BigZariskiSite.{u}) (S : Scheme.{u}
 
 /-- Every open cover of the scheme underlying an object of the small Zariski site of `S` is
 refined by a covering family of that site. -/
-public theorem smallZariski_openCoverData (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public theorem smallZariski_openCoverData (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : SmallZariski B S hS}
       (U : (SmallZariski.toScheme B S hS).obj T →
@@ -208,9 +210,9 @@ public theorem smallZariski_openCoverData (B : BigZariskiSite.{u}) (S : Scheme.{
     BigZariskiSite.exists_isCovering_tautologicallyEquivalent_openCover B T'.left O
   rcases hEq.2 with ⟨β, hβ⟩
   choose e he using hβ
-  have hVopen : ∀ i, IsOpenImmersion ((B.inclusion.map (V.f i))) := by
+  have hVopen : ∀ i, AlgebraicGeometry.IsOpenImmersion ((B.inclusion.map (V.f i))) := by
     intro i
-    have h : IsOpenImmersion ((e i).hom ≫ O.f (β i)) := by infer_instance
+    have h : AlgebraicGeometry.IsOpenImmersion ((e i).hom ≫ O.f (β i)) := by infer_instance
     rwa [he i] at h
   obtain ⟨W, a, hobj, hcover, hpoint⟩ := smallZariski_cover_sieve B S hS T V hV hVopen
   refine ⟨V.I₀, W, a, β, hcover, fun i y => ?_⟩
@@ -219,7 +221,7 @@ public theorem smallZariski_openCoverData (B : BigZariskiSite.{u}) (S : Scheme.{
 
 /-- Locally constant `G`-valued maps form a sheaf on the big Zariski site of `S`. -/
 public theorem locallyConstantMaps_isSheaf_bigZariski (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf (BigZariskiOver.topology B S hS)
       ((BigZariskiOver.toScheme B S hS).op ⋙
         locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
@@ -228,7 +230,7 @@ public theorem locallyConstantMaps_isSheaf_bigZariski (B : BigZariskiSite.{u})
 
 /-- Locally constant `G`-valued maps form a sheaf on the small Zariski site of `S`. -/
 public theorem locallyConstantMaps_isSheaf_smallZariski (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf (SmallZariski.topology B S hS)
       ((SmallZariski.toScheme B S hS).op ⋙
         locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
@@ -238,7 +240,7 @@ public theorem locallyConstantMaps_isSheaf_smallZariski (B : BigZariskiSite.{u})
 /-- Constant sheaves on the chosen big Zariski site have locally constant sections. -/
 @[stacks 03P5 "big Zariski site"]
 public def constantSheafIsoLocallyConstantMaps_bigZariski (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf (BigZariskiOver.topology B S hS)
       (Type (max (u + 1) v))).obj G).obj ≅
     ((BigZariskiOver.toScheme B S hS).op ⋙
@@ -250,7 +252,7 @@ public def constantSheafIsoLocallyConstantMaps_bigZariski (B : BigZariskiSite.{u
 /-- Constant sheaves on the chosen small Zariski site have locally constant sections. -/
 @[stacks 03P5 "small Zariski site"]
 public def constantSheafIsoLocallyConstantMaps_smallZariski (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf (SmallZariski.topology B S hS) (Type (max (u + 1) v))).obj G).obj ≅
     ((SmallZariski.toScheme B S hS).op ⋙
       locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
@@ -263,7 +265,7 @@ public def constantSheafIsoLocallyConstantMaps_smallZariski (B : BigZariskiSite.
 /-- The big Zariski identification preserves constant sections. -/
 @[stacks 03P5 "unit on the big Zariski site"]
 public theorem constantSheafIsoLocallyConstantMaps_bigZariski_unit (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (BigZariskiOver.toScheme B S hS)
       (BigZariskiOver.topology B S hS) G
       (constantSheafIsoLocallyConstantMaps_bigZariski B S hS G) :=
@@ -274,7 +276,7 @@ public theorem constantSheafIsoLocallyConstantMaps_bigZariski_unit (B : BigZaris
 /-- The small Zariski identification preserves constant sections. -/
 @[stacks 03P5 "unit on the small Zariski site"]
 public theorem constantSheafIsoLocallyConstantMaps_smallZariski_unit (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (SmallZariski.toScheme B S hS)
       (SmallZariski.topology B S hS) G
       (constantSheafIsoLocallyConstantMaps_smallZariski B S hS G) :=
@@ -287,7 +289,7 @@ public theorem constantSheafIsoLocallyConstantMaps_smallZariski_unit (B : BigZar
 /-- Representation of the constant group sheaf on the chosen big Zariski site. -/
 @[stacks 03P5 "group-valued representation on the big Zariski site"]
 public def constantGroupSheafRepresentedByConstantGroupScheme_bigZariski
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S (Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion)
       (BigZariskiOver.topology B S hS) G := by
@@ -306,7 +308,7 @@ public def constantGroupSheafRepresentedByConstantGroupScheme_bigZariski
 /-- Representation of the constant group sheaf on the chosen small Zariski site. -/
 @[stacks 03P5 "group-valued representation on the small Zariski site"]
 public def constantGroupSheafRepresentedByConstantGroupScheme_smallZariski
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S
       (SmallZariski.inclusion B S hS ⋙
@@ -328,3 +330,4 @@ public def constantGroupSheafRepresentedByConstantGroupScheme_smallZariski
 end AlgebraicGeometry
 
 end
+end Stacks

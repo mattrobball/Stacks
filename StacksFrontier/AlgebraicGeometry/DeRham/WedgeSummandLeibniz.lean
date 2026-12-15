@@ -59,18 +59,20 @@ expects a sheaf on the site of opens — so the associativities are applied as t
 * [Stacks Project, Tag 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct _root_.DirectSum
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
   (P : CochainComplex (_root_.SheafOfModules.{u} (underlyingRingSheaf A)) ℕ)
@@ -169,3 +171,4 @@ theorem summandOfEq_d (i j m : ℕ) (h : i + j = m) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

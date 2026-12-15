@@ -86,9 +86,10 @@ a reformulation: it is stronger than the equivalence of topoi it produces.
 * [Stacks Project, Tag 09YZ](https://stacks.math.columbia.edu/tag/09YZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace MorphismOfTopoi
 
@@ -104,6 +105,7 @@ public theorem isEquivalence_pushforward (g : MorphismOfTopoi E F)
 end MorphismOfTopoi
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -153,3 +155,4 @@ public theorem smallProetaleInverseImage_isEquivalence_of_isDenseSubsite
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

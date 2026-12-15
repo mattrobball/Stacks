@@ -73,13 +73,15 @@ algebraic spaces read off from the proper morphism of schemes by Stacks 03KY, ex
 * [Stacks Project, Tag 0507](https://stacks.math.columbia.edu/tag/0507)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -171,8 +173,8 @@ morphism. -/
 @[stacks 0DZV "part (2), on the open substack Curves^{lci} of the algebraic stack of curves"]
 theorem factorsThrough_curvesLci_over_field_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
     (z : BigFppfOver B W.left.obj W.left.property ⥤
       (curvesAlgebraicStack B hZ
@@ -228,8 +230,8 @@ theorem exists_openSubstack_curvesLci :
             Space.IsLocalCompleteIntersection B integerBase hZ X.toBase.hom,
             Space.IsSyntomic B integerBase hZ X.toBase.hom]) ∧
       ∀ {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-        (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-        (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+        (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+        (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
         (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
         (z : BigFppfOver B W.left.obj W.left.property ⥤
           (curvesAlgebraicStack B hZ
@@ -256,3 +258,4 @@ theorem exists_openSubstack_curvesLci :
 end AlgebraicGeometry
 
 end
+end Stacks

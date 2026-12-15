@@ -41,6 +41,7 @@ multiplication map, i.e. the two fields of Mathlib's `Algebra.WeaklyEtale`.
 * [Stacks Project, Tag 097N](https://stacks.math.columbia.edu/tag/097N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -60,3 +61,4 @@ theorem IsWContractible.nonempty_algHom_of_indEtale {A : Type u} [CommRing A]
 end ProetaleWContractible
 
 end
+end Stacks

@@ -183,7 +183,7 @@ If `S` is a smooth `R`-algebra and `σ : S →ₐ[R] R`, then the conormal modul
   sga "6 VII 1.6" "special case",
   sga "6 VIII 2.4" "special case",
   sga "6 X 7.1" "special case"]
-theorem conormal_finite_projective (h : Algebra.Smooth R S) :
+theorem _root_.Stacks.conormal_finite_projective (h : Algebra.Smooth R S) :
     Module.Finite R (RingHom.ker σ).Cotangent ∧
       Module.Projective R (RingHom.ker σ).Cotangent := by
   let := σ.toAlgebra
@@ -218,14 +218,14 @@ theorem conormal_finite_projective (h : Algebra.Smooth R S) :
 open MvPolynomial in
 /-- When the conormal module `I/I²` of `I = RingHom.ker σ` is free, there is a tuple
 `t : Fin d → S`, `d = Module.finrank R (I/I²)`, of elements of `I` whose classes form a basis. -/
-private theorem exists_cotangentBasis_lift (h : Algebra.Smooth R S)
+private theorem _root_.Stacks.exists_cotangentBasis_lift (h : Algebra.Smooth R S)
     (hfree : Module.Free R (RingHom.ker σ).Cotangent) :
     ∃ (b : Module.Basis (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
             (RingHom.ker σ).Cotangent)
       (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S),
       ∀ i, ∃ hi : t i ∈ RingHom.ker σ,
         (RingHom.ker σ).toCotangent ⟨t i, hi⟩ = b i := by
-  have : Module.Finite R (RingHom.ker σ).Cotangent := (conormal_finite_projective σ h).left
+  have : Module.Finite R (RingHom.ker σ).Cotangent := (Stacks.conormal_finite_projective σ h).left
   obtain hR | hR := subsingleton_or_nontrivial R
   · have : Subsingleton (RingHom.ker σ).Cotangent := Module.subsingleton R _
     let b : Module.Basis (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
@@ -246,7 +246,7 @@ private theorem exists_cotangentBasis_lift (h : Algebra.Smooth R S)
 open MvPolynomial in
 /-- Evaluation `X i ↦ t i` at elements `t i` of `I = RingHom.ker σ` carries the `n`-th power of
 the ideal of variables into `Iⁿ`. -/
-private theorem comparisonMap_pow_le
+private theorem _root_.Stacks.comparisonMap_pow_le
     (d : ℕ) (t : Fin d → S) (htI : ∀ i, t i ∈ RingHom.ker σ) (n : ℕ) :
     (idealOfVars (Fin d) R) ^ n ≤
       Ideal.comap (MvPolynomial.aeval (R := R) (fun i => t i) : MvPolynomial (Fin d) R →ₐ[R] S)
@@ -260,13 +260,13 @@ private theorem comparisonMap_pow_le
 
 open MvPolynomial in
 /-- The comparison map `P ⧸ J⁰ → S ⧸ I⁰` is bijective, both quotients being the zero ring. -/
-private theorem quotientComparison_bijective_zero
+private theorem _root_.Stacks.quotientComparison_bijective_zero
     (d : ℕ) (t : Fin d → S) (htI : ∀ i, t i ∈ RingHom.ker σ) :
     Function.Bijective
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ 0)
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin d) R →ₐ[R] S)
-        (comparisonMap_pow_le σ d t htI 0)) := by
+        (Stacks.comparisonMap_pow_le σ d t htI 0)) := by
   have hP : Subsingleton (MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ 0) := by
     rw [pow_zero, Ideal.Quotient.subsingleton_iff, Ideal.one_eq_top]
   have hS : Subsingleton (S ⧸ (RingHom.ker σ) ^ 0) := by
@@ -275,7 +275,7 @@ private theorem quotientComparison_bijective_zero
 
 /-- A polynomial whose evaluation at elements `t i` of `I = RingHom.ker σ` lies in `I` has
 vanishing constant term. -/
-private theorem constantCoeff_eq_zero_of_aeval_mem_ker
+private theorem _root_.Stacks.constantCoeff_eq_zero_of_aeval_mem_ker
     {d : ℕ} (t : Fin d → S) (htI : ∀ i, t i ∈ RingHom.ker σ) {p : MvPolynomial (Fin d) R}
     (hp : MvPolynomial.aeval (R := R) (fun i => t i) p ∈ RingHom.ker σ) :
     MvPolynomial.constantCoeff p = 0 := by
@@ -291,23 +291,23 @@ private theorem constantCoeff_eq_zero_of_aeval_mem_ker
 open MvPolynomial in
 /-- The comparison map `P ⧸ J → S ⧸ I` is bijective: under the augmentation `P ⧸ J ≅ R` and the
 identification `S ⧸ I ≅ R` induced by `σ` it is the identity of `R`. -/
-private theorem quotientComparison_bijective_one
+private theorem _root_.Stacks.quotientComparison_bijective_one
     (d : ℕ) (t : Fin d → S) (htI : ∀ i, t i ∈ RingHom.ker σ) :
     Function.Bijective
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ 1)
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin d) R →ₐ[R] S)
-        (comparisonMap_pow_le σ d t htI 1)) := by
+        (Stacks.comparisonMap_pow_le σ d t htI 1)) := by
   set Ψ : MvPolynomial (Fin d) R →ₐ[R] S := MvPolynomial.aeval (fun i => t i) with hΨ
   refine ⟨?_, ?_⟩
   · rw [injective_iff_map_eq_zero]
     intro x hx
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
-    rw [show (Ideal.quotientMapₐ ((RingHom.ker σ) ^ 1) Ψ (comparisonMap_pow_le σ d t htI 1))
+    rw [show (Ideal.quotientMapₐ ((RingHom.ker σ) ^ 1) Ψ (Stacks.comparisonMap_pow_le σ d t htI 1))
           (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk _ (Ψ p) by
         simp [Ideal.quotientMapₐ, Ideal.quotientMap_mk]] at hx
     rw [Ideal.Quotient.eq_zero_iff_mem, pow_one] at hx
-    have hc := constantCoeff_eq_zero_of_aeval_mem_ker σ t htI hx
+    have hc := Stacks.constantCoeff_eq_zero_of_aeval_mem_ker σ t htI hx
     rw [Ideal.Quotient.eq_zero_iff_mem]
     rw [MvPolynomial.mem_pow_idealOfVars_iff']
     intro x hxdeg
@@ -317,7 +317,7 @@ private theorem quotientComparison_bijective_one
   · intro y
     obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective y
     refine ⟨Ideal.Quotient.mk _ (MvPolynomial.C (σ s)), ?_⟩
-    rw [show (Ideal.quotientMapₐ ((RingHom.ker σ) ^ 1) Ψ (comparisonMap_pow_le σ d t htI 1))
+    rw [show (Ideal.quotientMapₐ ((RingHom.ker σ) ^ 1) Ψ (Stacks.comparisonMap_pow_le σ d t htI 1))
           (Ideal.Quotient.mk _ (MvPolynomial.C (σ s)))
           = Ideal.Quotient.mk _ (Ψ (MvPolynomial.C (σ s))) by
         simp [Ideal.quotientMapₐ, Ideal.quotientMap_mk]]
@@ -330,7 +330,7 @@ private theorem quotientComparison_bijective_one
 open MvPolynomial in
 /-- Elements `t i` of `I = RingHom.ker σ` whose classes form a basis of the conormal module
 `I/I²` satisfy `I ≤ Ideal.span (Set.range t) + I²`. -/
-private theorem ker_le_span_sup_sq
+private theorem _root_.Stacks.ker_le_span_sup_sq
     (b : Module.Basis (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
             (RingHom.ker σ).Cotangent)
     (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
@@ -375,7 +375,7 @@ private theorem ker_le_span_sup_sq
     exact (b.sum_repr ((RingHom.ker σ).toCotangent ⟨x, hx⟩)).symm
 
 /-- For ideals `K ≤ I` with `I ≤ K + I²`, one has `Iⁿ ≤ Kⁿ + Iⁿ⁺¹` for every `n`. -/
-private theorem gen_fact_pow_abstract {S : Type*} [CommRing S] {I K : Ideal S} (hKI : K ≤ I)
+private theorem _root_.Stacks.gen_fact_pow_abstract {S : Type*} [CommRing S] {I K : Ideal S} (hKI : K ≤ I)
     (hbase : I ≤ K ⊔ I ^ 2) (n : ℕ) :
     I ^ n ≤ K ^ n ⊔ I ^ (n + 1) := by
   induction n with
@@ -403,14 +403,14 @@ private theorem gen_fact_pow_abstract {S : Type*} [CommRing S] {I K : Ideal S} (
 open MvPolynomial in
 /-- For `a` in the `n`-th power of `Ideal.span (Set.range t)`, the class of `a` in `S ⧸ Iⁿ⁺¹` lies
 in the range of the comparison map `P ⧸ Jⁿ⁺¹ → S ⧸ Iⁿ⁺¹`. -/
-private theorem quotientComparison_graded_range_mem
+private theorem _root_.Stacks.quotientComparison_graded_range_mem
     (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
     (htI : ∀ i, t i ∈ RingHom.ker σ) (n : ℕ)
     (a : S) (ha : a ∈ (Ideal.span (Set.range t)) ^ n) :
     ∃ q, (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1))
             (MvPolynomial.aeval (R := R) (fun i => t i) :
               MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-            (comparisonMap_pow_le σ _ t htI (n + 1))) q
+            (Stacks.comparisonMap_pow_le σ _ t htI (n + 1))) q
           = Ideal.Quotient.mk ((RingHom.ker σ) ^ (n + 1)) a := by
   classical
   let Ψ : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S :=
@@ -418,7 +418,7 @@ private theorem quotientComparison_graded_range_mem
   let J : Ideal (MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) :=
     idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
   let qm := Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1)) Ψ
-    (comparisonMap_pow_le σ _ t htI (n + 1))
+    (Stacks.comparisonMap_pow_le σ _ t htI (n + 1))
   have hqmmk : ∀ p : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R,
       qm (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk ((RingHom.ker σ) ^ (n + 1)) (Ψ p) := by
     intro p
@@ -468,7 +468,7 @@ private theorem quotientComparison_graded_range_mem
 open MvPolynomial in
 /-- If the comparison map `P ⧸ Jⁿ → S ⧸ Iⁿ` is bijective, then `P ⧸ Jⁿ⁺¹ → S ⧸ Iⁿ⁺¹` is
 surjective. -/
-private theorem quotientComparison_step_surjective
+private theorem _root_.Stacks.quotientComparison_step_surjective
     (b : Module.Basis (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
             (RingHom.ker σ).Cotangent)
     (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
@@ -479,23 +479,23 @@ private theorem quotientComparison_step_surjective
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ n)
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI n))) :
+        (Stacks.comparisonMap_pow_le σ _ t htI n))) :
     Function.Surjective
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1))
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI (n + 1))) := by
+        (Stacks.comparisonMap_pow_le σ _ t htI (n + 1))) := by
   classical
   set K : Ideal S := Ideal.span (Set.range t) with hKdef
   have hKI : K ≤ RingHom.ker σ := by
     rw [hKdef]; apply Ideal.span_le.mpr; rintro _ ⟨i, rfl⟩; exact htI i
   have hgen : (RingHom.ker σ) ^ n ≤ K ^ n ⊔ (RingHom.ker σ) ^ (n + 1) :=
-    gen_fact_pow_abstract hKI (ker_le_span_sup_sq σ b t htI ht) n
+    Stacks.gen_fact_pow_abstract hKI (Stacks.ker_le_span_sup_sq σ b t htI ht) n
   have hΨn1mk : ∀ p : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R,
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1))
           (MvPolynomial.aeval (R := R) (fun i => t i) :
             MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-          (comparisonMap_pow_le σ _ t htI (n + 1))) (Ideal.Quotient.mk _ p)
+          (Stacks.comparisonMap_pow_le σ _ t htI (n + 1))) (Ideal.Quotient.mk _ p)
         = Ideal.Quotient.mk ((RingHom.ker σ) ^ (n + 1))
             (MvPolynomial.aeval (R := R) (fun i => t i) p) := by
     intro p; simp [Ideal.quotientMapₐ, Ideal.quotientMap_mk]
@@ -506,7 +506,7 @@ private theorem quotientComparison_step_surjective
   have hΨnmk : (Ideal.quotientMapₐ ((RingHom.ker σ) ^ n)
       (MvPolynomial.aeval (R := R) (fun i => t i) :
         MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-      (comparisonMap_pow_le σ _ t htI n))
+      (Stacks.comparisonMap_pow_le σ _ t htI n))
       (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk ((RingHom.ker σ) ^ n)
         (MvPolynomial.aeval (R := R) (fun i => t i) p) := by
     simp [Ideal.quotientMapₐ, Ideal.quotientMap_mk]
@@ -516,7 +516,7 @@ private theorem quotientComparison_step_surjective
           = -(MvPolynomial.aeval (R := R) (fun i => t i) p - s) by ring]
     exact neg_mem (Ideal.Quotient.eq.mp hxn)
   obtain ⟨a, haK, r, hrI, hsum⟩ := Submodule.mem_sup.mp (hgen hdiff)
-  obtain ⟨q, hq⟩ := quotientComparison_graded_range_mem σ t htI n a haK
+  obtain ⟨q, hq⟩ := Stacks.quotientComparison_graded_range_mem σ t htI n a haK
   refine ⟨Ideal.Quotient.mk _ p + q, ?_⟩
   rw [map_add, hΨn1mk, hq, ← map_add]
   refine Ideal.Quotient.eq.mpr ?_
@@ -527,7 +527,7 @@ open MvPolynomial in
 /-- The comparison map `P ⧸ J² → S ⧸ I²` is injective: a polynomial killed by it has vanishing
 constant term, and the coefficients of its linear part are the coordinates of `0` in the basis `b`
 of `I/I²`. -/
-private theorem quotientComparison_two_injective
+private theorem _root_.Stacks.quotientComparison_two_injective
     (b : Module.Basis (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
             (RingHom.ker σ).Cotangent)
     (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
@@ -537,20 +537,20 @@ private theorem quotientComparison_two_injective
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (1 + 1))
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI (1 + 1))) := by
+        (Stacks.comparisonMap_pow_le σ _ t htI (1 + 1))) := by
   classical
   rw [injective_iff_map_eq_zero]
   intro x hx
   obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
   rw [show (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (1+1))
-        (MvPolynomial.aeval (R := R) (fun i => t i)) (comparisonMap_pow_le σ _ t htI (1+1)))
+        (MvPolynomial.aeval (R := R) (fun i => t i)) (Stacks.comparisonMap_pow_le σ _ t htI (1+1)))
         (Ideal.Quotient.mk _ p)
         = Ideal.Quotient.mk _ (MvPolynomial.aeval (R := R) (fun i => t i) p) by
       simp [Ideal.quotientMapₐ, Ideal.quotientMap_mk]] at hx
   rw [Ideal.Quotient.eq_zero_iff_mem] at hx
   set a : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → R :=
     fun i => p.coeff (Finsupp.single i 1) with ha
-  have hcc := constantCoeff_eq_zero_of_aeval_mem_ker σ _ htI ((Ideal.pow_le_self (by norm_num)) hx)
+  have hcc := Stacks.constantCoeff_eq_zero_of_aeval_mem_ker σ _ htI ((Ideal.pow_le_self (by norm_num)) hx)
   set lin : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R :=
     Finset.univ.sum fun i => a i • MvPolynomial.X i with hlin
   have hcoeff_lin : ∀ (y : Fin (Module.finrank R (RingHom.ker σ).Cotangent) →₀ ℕ),
@@ -591,7 +591,7 @@ private theorem quotientComparison_two_injective
       change p.coeff (Finsupp.single j 1) - a j = 0
       rw [ha]; simp
   have haeval_q : (MvPolynomial.aeval (fun i => t i)) (p - lin) ∈ (RingHom.ker σ)^(1+1) := by
-    have := comparisonMap_pow_le σ _ t htI (1+1) hqmem
+    have := Stacks.comparisonMap_pow_le σ _ t htI (1+1) hqmem
     rwa [Ideal.mem_comap] at this
   have haeval_lin : (MvPolynomial.aeval (fun i => t i)) lin ∈ (RingHom.ker σ)^(1+1) := by
     have hrw : (MvPolynomial.aeval (fun i => t i)) lin
@@ -636,7 +636,7 @@ private theorem quotientComparison_two_injective
 
 open MvPolynomial in
 /-- Helper: a polynomial with zero constant term lies in the variable ideal. -/
-private theorem mem_idealOfVars_of_aeval_zero {k : ℕ}
+private theorem _root_.Stacks.mem_idealOfVars_of_aeval_zero {k : ℕ}
     (p : MvPolynomial (Fin k) R)
     (hp : (MvPolynomial.aeval (0 : Fin k → R)) p = 0) :
     p ∈ idealOfVars (Fin k) R := by
@@ -650,7 +650,7 @@ private theorem mem_idealOfVars_of_aeval_zero {k : ℕ}
 
 /-- A ring endomorphism congruent to the identity modulo `Jⁿ`, where `2 ≤ n` and `Jⁿ⁺¹ = 0`,
 fixes `Jⁿ` pointwise. -/
-private theorem RingHom.eq_self_of_sub_mem_pow {A F' : Type*} [CommRing A] [FunLike F' A A]
+private theorem _root_.Stacks.RingHom.eq_self_of_sub_mem_pow {A F' : Type*} [CommRing A] [FunLike F' A A]
     [RingHomClass F' A A] (F : F') {J : Ideal A}
     {n : ℕ} (hn : 2 ≤ n) (hJ : J ^ (n + 1) = ⊥) (hF : ∀ z, F z - z ∈ J ^ n)
     {x : A} (hx : x ∈ J ^ n) : F x = x := by
@@ -677,7 +677,7 @@ surjection `q : P ⧸ Jⁿ⁺¹ → P ⧸ Jⁿ`, and the lift descends to `Θ : 
 carries `I` into the ideal of variables. The composite of `Θ` with the comparison map differs from
 the identity by an element of `Ker q`, so it fixes `Ker q` pointwise: `Ker q` is the `n`-th power
 of an ideal whose `(n+1)`-st power vanishes, and `2n ≥ n + 1`. -/
-private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S)
+private theorem _root_.Stacks.quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S)
     (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
     (htI : ∀ i, t i ∈ RingHom.ker σ)
     (n : ℕ) (hn : 2 ≤ n)
@@ -685,19 +685,19 @@ private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ n)
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI n))) :
+        (Stacks.comparisonMap_pow_le σ _ t htI n))) :
     Function.Injective
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1))
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI (n + 1))) := by
+        (Stacks.comparisonMap_pow_le σ _ t htI (n + 1))) := by
   classical
   have : Algebra.FormallySmooth R S := h.formallySmooth
   set Ψ : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S :=
     MvPolynomial.aeval (fun i => t i) with hΨ
-  set Ψn := Ideal.quotientMapₐ ((RingHom.ker σ) ^ n) Ψ (comparisonMap_pow_le σ _ t htI n) with hΨn
+  set Ψn := Ideal.quotientMapₐ ((RingHom.ker σ) ^ n) Ψ (Stacks.comparisonMap_pow_le σ _ t htI n) with hΨn
   set Ψn1 := Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1)) Ψ
-    (comparisonMap_pow_le σ _ t htI (n + 1)) with hΨn1
+    (Stacks.comparisonMap_pow_le σ _ t htI (n + 1)) with hΨn1
   set q : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
         ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ (n + 1)
       →ₐ[R] MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
@@ -810,7 +810,7 @@ private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S
     have hp0 :
         (MvPolynomial.aeval (0 : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → R)) p = 0 := by
       rwa [hεn1, Ideal.Quotient.liftₐ_apply] at hval
-    exact Ideal.mem_map_of_mem _ (mem_idealOfVars_of_aeval_zero p hp0)
+    exact Ideal.mem_map_of_mem _ (Stacks.mem_idealOfVars_of_aeval_zero p hp0)
   set Jbar : Ideal (MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
         ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ (n + 1)) :=
     Ideal.map (Ideal.Quotient.mk _) (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent))
@@ -880,7 +880,7 @@ private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S
     rw [RingHom.mem_ker, map_sub, sub_eq_zero]
     exact AlgHom.congr_fun hqF z
   have hFid : ∀ x ∈ RingHom.ker q, F x = x := fun x hx ↦
-    RingHom.eq_self_of_sub_mem_pow F hn hJbarpow
+    Stacks.RingHom.eq_self_of_sub_mem_pow F hn hJbarpow
       (fun z ↦ by rw [← hkerq]; exact hFsub z) (by rwa [hkerq] at hx)
   rw [injective_iff_map_eq_zero]
   intro x hx
@@ -895,7 +895,7 @@ private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S
 open MvPolynomial in
 /-- For `n ≥ 1`, if the comparison map `P ⧸ Jⁿ → S ⧸ Iⁿ` is bijective then `P ⧸ Jⁿ⁺¹ → S ⧸ Iⁿ⁺¹`
 is injective. -/
-private theorem quotientComparison_step_injective (h : Algebra.Smooth R S)
+private theorem _root_.Stacks.quotientComparison_step_injective (h : Algebra.Smooth R S)
     (b : Module.Basis (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
             (RingHom.ker σ).Cotangent)
     (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
@@ -906,24 +906,24 @@ private theorem quotientComparison_step_injective (h : Algebra.Smooth R S)
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ n)
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI n))) :
+        (Stacks.comparisonMap_pow_le σ _ t htI n))) :
     Function.Injective
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1))
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI (n + 1))) := by
+        (Stacks.comparisonMap_pow_le σ _ t htI (n + 1))) := by
   obtain rfl | ⟨m, rfl⟩ : n = 1 ∨ ∃ m, n = m + 2 := by
     rcases n with _ | _ | m
     · exact absurd hn (by norm_num)
     · exact Or.inl rfl
     · exact Or.inr ⟨m, rfl⟩
-  · exact quotientComparison_two_injective σ b t htI ht
-  · exact quotientComparison_step_injective_ge_two σ h t htI (m + 2)
+  · exact Stacks.quotientComparison_two_injective σ b t htI ht
+  · exact Stacks.quotientComparison_step_injective_ge_two σ h t htI (m + 2)
       (by omega) hind
 
 open MvPolynomial in
 /-- Every truncated comparison map `P ⧸ Jⁿ → S ⧸ Iⁿ` is bijective. -/
-private theorem quotientComparison_bijective (h : Algebra.Smooth R S)
+private theorem _root_.Stacks.quotientComparison_bijective (h : Algebra.Smooth R S)
     (b : Module.Basis (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
             (RingHom.ker σ).Cotangent)
     (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
@@ -934,19 +934,19 @@ private theorem quotientComparison_bijective (h : Algebra.Smooth R S)
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ n)
         (MvPolynomial.aeval (R := R) (fun i => t i) :
           MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI n)) := by
+        (Stacks.comparisonMap_pow_le σ _ t htI n)) := by
   rcases n with _ | n
-  · exact quotientComparison_bijective_zero σ _ t htI
+  · exact Stacks.quotientComparison_bijective_zero σ _ t htI
   · induction n with
-    | zero => exact quotientComparison_bijective_one σ _ t htI
+    | zero => exact Stacks.quotientComparison_bijective_one σ _ t htI
     | succ k ih =>
-        exact ⟨quotientComparison_step_injective σ h b t htI ht (k + 1) (Nat.le_add_left 1 k) ih,
-          quotientComparison_step_surjective σ b t htI ht (k + 1) ih⟩
+        exact ⟨Stacks.quotientComparison_step_injective σ h b t htI ht (k + 1) (Nat.le_add_left 1 k) ih,
+          Stacks.quotientComparison_step_surjective σ b t htI ht (k + 1) ih⟩
 
 open MvPolynomial in
 /-- The truncated comparison maps are `R`-algebra isomorphisms `P ⧸ Jⁿ ≃ₐ[R] S ⧸ Iⁿ` compatible
 with the transition maps of the two towers of quotients. -/
-private theorem quotientPow_compatible_algEquiv (h : Algebra.Smooth R S)
+private theorem _root_.Stacks.quotientPow_compatible_algEquiv (h : Algebra.Smooth R S)
     (b : Module.Basis (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
             (RingHom.ker σ).Cotangent)
     (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
@@ -964,9 +964,9 @@ private theorem quotientPow_compatible_algEquiv (h : Algebra.Smooth R S)
   let Ψn : ∀ n, (MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
       ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ n)
       →ₐ[R] (S ⧸ (RingHom.ker σ) ^ n) :=
-    fun n => Ideal.quotientMapₐ ((RingHom.ker σ) ^ n) Ψ (comparisonMap_pow_le σ _ t htI n)
+    fun n => Ideal.quotientMapₐ ((RingHom.ker σ) ^ n) Ψ (Stacks.comparisonMap_pow_le σ _ t htI n)
   have hbij : ∀ n, Function.Bijective (Ψn n) :=
-    fun n => quotientComparison_bijective σ h b t htI (fun i => (ht i).choose_spec) n
+    fun n => Stacks.quotientComparison_bijective σ h b t htI (fun i => (ht i).choose_spec) n
   refine ⟨fun n => AlgEquiv.ofBijective (Ψn n) (hbij n), ?_⟩
   intro m n hmn
   apply Ideal.Quotient.algHom_ext R
@@ -982,7 +982,7 @@ private theorem quotientPow_compatible_algEquiv (h : Algebra.Smooth R S)
 
 /-- A family of `R`-algebra maps `P ⧸ Jⁿ → S ⧸ Iⁿ` compatible with the transition maps of the two
 towers of quotients assembles into an `R`-algebra map of the `J`-adic and `I`-adic completions. -/
-private theorem exists_adicCompletion_algHom_of_quotientPow
+private theorem _root_.Stacks.exists_adicCompletion_algHom_of_quotientPow
     {P S : Type*} [CommRing P] [CommRing S] [Algebra R P] [Algebra R S]
     (J : Ideal P) (I : Ideal S) (f : ∀ n, (P ⧸ J ^ n) →ₐ[R] (S ⧸ I ^ n))
     (hcompat : ∀ {m n : ℕ} (hmn : m ≤ n),
@@ -1010,7 +1010,7 @@ private theorem exists_adicCompletion_algHom_of_quotientPow
 /-- A family of `R`-algebra isomorphisms `P ⧸ Jⁿ ≃ₐ[R] S ⧸ Iⁿ` compatible with the transition
 maps of the two towers of quotients assembles into an `R`-algebra isomorphism of the `J`-adic and
 the `I`-adic completion. -/
-private theorem adicCompletion_algEquiv_of_quotientPow
+private theorem _root_.Stacks.adicCompletion_algEquiv_of_quotientPow
     {P S : Type*} [CommRing P] [CommRing S] [Algebra R P] [Algebra R S]
     (J : Ideal P) (I : Ideal S)
     (e : ∀ n, (P ⧸ J ^ n) ≃ₐ[R] (S ⧸ I ^ n))
@@ -1019,8 +1019,8 @@ private theorem adicCompletion_algEquiv_of_quotientPow
         = (e m).toAlgHom.comp (Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right hmn))) :
     Nonempty (AdicCompletion J P ≃ₐ[R] AdicCompletion I S) := by
   obtain ⟨F, hF⟩ :=
-    exists_adicCompletion_algHom_of_quotientPow J I (fun n => (e n).toAlgHom) hcompat
-  obtain ⟨G, hG⟩ := exists_adicCompletion_algHom_of_quotientPow I J
+    Stacks.exists_adicCompletion_algHom_of_quotientPow J I (fun n => (e n).toAlgHom) hcompat
+  obtain ⟨G, hG⟩ := Stacks.exists_adicCompletion_algHom_of_quotientPow I J
     (fun n => (e n).symm.toAlgHom) fun {m n} hmn ↦ AlgHom.ext fun x ↦ by
       apply (e m).injective
       simpa using (AlgHom.congr_fun (hcompat hmn) ((e n).symm x)).symm
@@ -1031,7 +1031,7 @@ open MvPolynomial in
 /-- Evaluation `X i ↦ t i` at lifts `t` of an `R`-basis of `I/I²` induces an `R`-algebra
 isomorphism from the completion of `MvPolynomial (Fin d) R` at the ideal of variables to the
 `I`-adic completion of `S`. -/
-private theorem adicCompletion_polynomial_algEquiv (h : Algebra.Smooth R S)
+private theorem _root_.Stacks.adicCompletion_polynomial_algEquiv (h : Algebra.Smooth R S)
     (b : Module.Basis (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
             (RingHom.ker σ).Cotangent)
     (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
@@ -1042,8 +1042,8 @@ private theorem adicCompletion_polynomial_algEquiv (h : Algebra.Smooth R S)
           (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R)
           (MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R)
         ≃ₐ[R] AdicCompletion (RingHom.ker σ) S) := by
-  obtain ⟨e, hcompat⟩ := quotientPow_compatible_algEquiv σ h b t ht
-  exact adicCompletion_algEquiv_of_quotientPow _ _ e (fun {m n} hmn => hcompat hmn)
+  obtain ⟨e, hcompat⟩ := Stacks.quotientPow_compatible_algEquiv σ h b t ht
+  exact Stacks.adicCompletion_algEquiv_of_quotientPow _ _ e (fun {m n} hmn => hcompat hmn)
 
 open MvPolynomial in
 /-- Part (2) of Stacks tag 05D5: the completion is a power series ring when the conormal
@@ -1061,13 +1061,13 @@ series `R`-algebra in `d` variables `R[[t_1, …, t_d]]`. -/
   sga "1 III 1.5" "necessity, special case",
   sga "3 VIIB 5.5.2" "partial",
   sga "3 XI 1.2" "(ii), special case"]
-theorem adicCompletion_algEquiv_mvPowerSeries (h : Algebra.Smooth R S)
+theorem _root_.Stacks.adicCompletion_algEquiv_mvPowerSeries (h : Algebra.Smooth R S)
     (hfree : Module.Free R (RingHom.ker σ).Cotangent) :
     Nonempty (AdicCompletion (RingHom.ker σ) S ≃ₐ[R]
       MvPowerSeries (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) := by
   set d := Module.finrank R (RingHom.ker σ).Cotangent with hd
-  obtain ⟨b, t, ht⟩ := exists_cotangentBasis_lift σ h hfree
-  obtain ⟨e⟩ := adicCompletion_polynomial_algEquiv σ h b t ht
+  obtain ⟨b, t, ht⟩ := Stacks.exists_cotangentBasis_lift σ h hfree
+  obtain ⟨e⟩ := Stacks.adicCompletion_polynomial_algEquiv σ h b t ht
   let eMv : MvPowerSeries (Fin d) R ≃ₐ[R]
       AdicCompletion (idealOfVars (Fin d) R) (MvPolynomial (Fin d) R) :=
     (MvPowerSeries.toAdicCompletionAlgEquiv (Fin d) R).restrictScalars R
@@ -1084,7 +1084,7 @@ open scoped TensorProduct
 nilpotent kernel, that is, every surjection `g : B →ₐ[R] S` with `RingHom.ker g` nilpotent admits
 an `R`-algebra section. Mathlib's `Algebra.FormallySmooth.iff_split_surjection` is the
 corresponding equivalence, whose converse direction assumes `B` formally smooth over `R`. -/
-private theorem Algebra.FormallySmooth.exists_section_of_isNilpotent_ker {R B S : Type*}
+private theorem _root_.Stacks.Algebra.FormallySmooth.exists_section_of_isNilpotent_ker {R B S : Type*}
     [CommRing R] [CommRing B] [CommRing S] [Algebra R B] [Algebra R S]
     [Algebra.FormallySmooth R S] (g : B →ₐ[R] S) (hg : Function.Surjective g)
     (hg' : IsNilpotent (RingHom.ker g.toRingHom)) : ∃ s : S →ₐ[R] B, g.comp s = AlgHom.id R S :=
@@ -1103,13 +1103,13 @@ injectivity and the splitting. See the module docstring.",
   ega "IV 17.2.5" "injectivity, affine",
   ega "0 22.4.6" "(22.4.6.1)",
   sga "3 III 4.25" "(ii) inj. + splitting", ega "0 22.4.4.2" "partial"]
-public theorem KaehlerDifferential.exists_retraction_kerCotangentToTensor (R P S : Type*)
+public theorem _root_.Stacks.KaehlerDifferential.exists_retraction_kerCotangentToTensor (R P S : Type*)
     [CommRing R] [CommRing P] [CommRing S] [Algebra R P] [Algebra P S] [Algebra R S]
     [IsScalarTower R P S] [Algebra.FormallySmooth R S]
     (hf : Function.Surjective (algebraMap P S)) :
     ∃ l : S ⊗[P] Ω[P⁄R] →ₗ[P] (RingHom.ker (algebraMap P S)).Cotangent,
-      l ∘ₗ kerCotangentToTensor R P S = LinearMap.id := by
-  obtain ⟨g, hg⟩ := Algebra.FormallySmooth.exists_section_of_isNilpotent_ker
+      l ∘ₗ KaehlerDifferential.kerCotangentToTensor R P S = LinearMap.id := by
+  obtain ⟨g, hg⟩ := Stacks.Algebra.FormallySmooth.exists_section_of_isNilpotent_ker
     (IsScalarTower.toAlgHom R P S).kerSquareLift
     (fun x ↦ by obtain ⟨y, rfl⟩ := hf x; exact ⟨Ideal.Quotient.mk _ y, rfl⟩)
     (by rw [AlgHom.ker_kerSquareLift]; exact ⟨2, Ideal.cotangentIdeal_square _⟩)
@@ -1121,18 +1121,18 @@ admits an `S`-linear section. This is the splitting lemma, so no smoothness is i
 remaining thirds of exactness hold for every surjection `P → S`. The retraction is `P`-linear and
 so is the section it produces, which is upgraded to an `S`-linear one along the surjection
 `P → S`. -/
-private theorem KaehlerDifferential.split_exact_of_retraction_kerCotangentToTensor (R P S : Type*)
+private theorem _root_.Stacks.KaehlerDifferential.split_exact_of_retraction_kerCotangentToTensor (R P S : Type*)
     [CommRing R] [CommRing P] [CommRing S] [Algebra R P] [Algebra P S] [Algebra R S]
     [IsScalarTower R P S] (hf : Function.Surjective (algebraMap P S))
     {l : S ⊗[P] Ω[P⁄R] →ₗ[P] (RingHom.ker (algebraMap P S)).Cotangent}
-    (hl : l ∘ₗ kerCotangentToTensor R P S = LinearMap.id) :
-    Function.Injective (kerCotangentToTensor R P S) ∧
-      ∃ σ : Ω[S⁄R] →ₗ[S] S ⊗[P] Ω[P⁄R], mapBaseChange R P S ∘ₗ σ = LinearMap.id := by
-  have hinj : Function.Injective (kerCotangentToTensor R P S) :=
+    (hl : l ∘ₗ KaehlerDifferential.kerCotangentToTensor R P S = LinearMap.id) :
+    Function.Injective (KaehlerDifferential.kerCotangentToTensor R P S) ∧
+      ∃ σ : Ω[S⁄R] →ₗ[S] S ⊗[P] Ω[P⁄R], KaehlerDifferential.mapBaseChange R P S ∘ₗ σ = LinearMap.id := by
+  have hinj : Function.Injective (KaehlerDifferential.kerCotangentToTensor R P S) :=
     Function.LeftInverse.injective (g := l) (LinearMap.congr_fun hl)
-  have hsplit := ((exact_kerCotangentToTensor_mapBaseChange R P S hf).split_tfae
-    (g := (mapBaseChange R P S).restrictScalars P) hinj
-    (mapBaseChange_surjective R P S hf)).out 2 1
+  have hsplit := ((KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange R P S hf).split_tfae
+    (g := (KaehlerDifferential.mapBaseChange R P S).restrictScalars P) hinj
+    (KaehlerDifferential.mapBaseChange_surjective R P S hf)).out 2 1
   obtain ⟨σ, hσ⟩ := hsplit.mp ⟨l, hl⟩
   exact ⟨hinj, LinearMap.extendScalarsOfSurjective hf σ,
     LinearMap.ext fun x ↦ LinearMap.congr_fun hσ x⟩
@@ -1153,20 +1153,20 @@ map together with an `S`-linear section of the right hand map, the exactness of 
   ega "IV 17.2.5" "affine case",
   sga "3 III 4.25" "(ii) inj. + splitting",
   ega "0 20.6.22" "partial", ega "0 22.4.4.2" "partial"]
-theorem KaehlerDifferential.split_exact_kerCotangentToTensor_mapBaseChange
+theorem _root_.Stacks.KaehlerDifferential.split_exact_kerCotangentToTensor_mapBaseChange
     (R P S : Type*) [CommRing R] [CommRing P] [CommRing S] [Algebra R P] [Algebra P S]
     [Algebra R S] [IsScalarTower R P S] [Algebra.FormallySmooth R S]
     (hf : Function.Surjective (algebraMap P S)) :
-    Function.Injective (kerCotangentToTensor R P S) ∧
-      ∃ σ : Ω[S⁄R] →ₗ[S] S ⊗[P] Ω[P⁄R], mapBaseChange R P S ∘ₗ σ = LinearMap.id :=
-  (exists_retraction_kerCotangentToTensor R P S hf).elim fun _ hl ↦
-    split_exact_of_retraction_kerCotangentToTensor R P S hf hl
+    Function.Injective (KaehlerDifferential.kerCotangentToTensor R P S) ∧
+      ∃ σ : Ω[S⁄R] →ₗ[S] S ⊗[P] Ω[P⁄R], KaehlerDifferential.mapBaseChange R P S ∘ₗ σ = LinearMap.id :=
+  (Stacks.KaehlerDifferential.exists_retraction_kerCotangentToTensor R P S hf).elim fun _ hl ↦
+    Stacks.KaehlerDifferential.split_exact_of_retraction_kerCotangentToTensor R P S hf hl
 
 /-- If `σ : B →ₐ[A] A ⧸ I ^ 2` carries the ideal `J ≤ B` into `I ⧸ I²`, then the map it induces on
 conormal modules retracts `Ideal.mapCotangent I J (Algebra.ofId A B) : I/I² → J/J²`. No
 compatibility between `σ` and `A → B` is assumed beyond `σ` being a map of `A`-algebras, which is
 exactly what forces the composite to be the identity. -/
-private theorem Ideal.exists_retraction_mapCotangent_of_algHom
+private theorem _root_.Stacks.Ideal.exists_retraction_mapCotangent_of_algHom
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] (I : Ideal A) (J : Ideal B)
     (hIJ : I ≤ J.comap (Algebra.ofId A B)) (σ : B →ₐ[A] A ⧸ I ^ 2)
     (hσ : J ≤ I.cotangentIdeal.comap σ) :
@@ -1193,7 +1193,7 @@ private theorem Ideal.exists_retraction_mapCotangent_of_algHom
 /-- **The lifting step of Stacks 06A7.** If `A → B` is formally smooth and `A → C` is surjective
 with kernel `I`, then the `A`-algebra map `B → C` lifts along the square-zero surjection
 `A ⧸ I² → C` to an `A`-algebra map `B → A ⧸ I²`. -/
-private theorem Algebra.FormallySmooth.exists_algHom_quotient_kerSq
+private theorem _root_.Stacks.Algebra.FormallySmooth.exists_algHom_quotient_kerSq
     (A B C : Type*) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra B C]
     [Algebra A C] [IsScalarTower A B C] [Algebra.FormallySmooth A B]
     (h : Function.Surjective (algebraMap A C)) :
@@ -1218,7 +1218,7 @@ smoothness of `A → B` is used. -/
 following by `Function.LeftInverse.injective`. Exactness at `J/J²` and surjectivity of
 `KaehlerDifferential.kerCotangentToTensor A B C` are the neighbouring tag 065V and are not
 restated. See the module docstring."]
-theorem Algebra.FormallySmooth.exists_leftInverse_mapCotangent
+theorem _root_.Stacks.Algebra.FormallySmooth.exists_leftInverse_mapCotangent
     (A B C : Type*) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra B C]
     [Algebra A C] [IsScalarTower A B C] [Algebra.FormallySmooth A B]
     (h : Function.Surjective (algebraMap A C)) :
@@ -1229,11 +1229,11 @@ theorem Algebra.FormallySmooth.exists_leftInverse_mapCotangent
         (((RingHom.comap_ker (algebraMap B C) (algebraMap A B)).trans
           (congrArg RingHom.ker (IsScalarTower.algebraMap_eq A B C).symm)).ge) =
         LinearMap.id := by
-  obtain ⟨s, hs⟩ := Algebra.FormallySmooth.exists_algHom_quotient_kerSq A B C h
+  obtain ⟨s, hs⟩ := Stacks.Algebra.FormallySmooth.exists_algHom_quotient_kerSq A B C h
   have hker : RingHom.ker (algebraMap (A ⧸ RingHom.ker (algebraMap A C) ^ 2) C)
       = (RingHom.ker (algebraMap A C)).cotangentIdeal :=
     AlgHom.ker_kerSquareLift (Algebra.ofId A C)
-  refine Ideal.exists_retraction_mapCotangent_of_algHom _ _ _ s fun x hx ↦ ?_
+  refine Stacks.Ideal.exists_retraction_mapCotangent_of_algHom _ _ _ s fun x hx ↦ ?_
   rw [Ideal.mem_comap, ← hker, RingHom.mem_ker, hs x]
   exact hx
 
@@ -1304,7 +1304,7 @@ its kernel is `J.cotangentIdeal` (`AlgHom.ker_kerSquareLift`), which squares to 
 (`Ideal.cotangentIdeal_square`). Mathlib's `Algebra.FormallySmooth.iff_split_surjection` is the
 corresponding equivalence, whose converse direction assumes `P` formally smooth over `R`. -/
 @[ega "0 19.3.10.1" "special case", ega "0 22.2.1" "more general"]
-private theorem Algebra.FormallySmooth.exists_kerSquareLift_comp_eq_id {R P S : Type*}
+private theorem _root_.Stacks.Algebra.FormallySmooth.exists_kerSquareLift_comp_eq_id {R P S : Type*}
     [CommRing R] [CommRing P] [CommRing S] [Algebra R P] [Algebra R S]
     [Algebra.FormallySmooth R S] (f : P →ₐ[R] S) (hf : Function.Surjective f) :
     ∃ g : S →ₐ[R] P ⧸ RingHom.ker f ^ 2, f.kerSquareLift.comp g = AlgHom.id R S :=
@@ -1453,7 +1453,7 @@ reuses the `A`-linearity Mathlib established for `Ideal.mapCotangent`. The side 
 
 /-- Two elements of a square-zero ideal annihilate each other: the elementwise form of
 `K ^ 2 = ⊥`, which is what `Ideal.Cotangent.lift` asks of a map defined on `K`. -/
-private theorem Ideal.mul_eq_zero_of_sq_eq_bot {R : Type*} [CommRing R] {K : Ideal R}
+private theorem _root_.Stacks.Ideal.mul_eq_zero_of_sq_eq_bot {R : Type*} [CommRing R] {K : Ideal R}
     (hK : K ^ 2 = ⊥) (x y : K) : (x * y : K) = 0 :=
   Subtype.ext <| by simpa [hK] using (pow_two K).ge (Ideal.mul_mem_mul x.property y.property)
 
@@ -1461,14 +1461,14 @@ private theorem Ideal.mul_eq_zero_of_sq_eq_bot {R : Type*} [CommRing R] {K : Ide
 kernel `I`, then the `A`-algebra map `B → C` lifts along the square-zero surjection `A ⧸ I² → C` to
 an `A`-algebra map `σ : B → A ⧸ I²`; such a lift carries `ker (B → C)` into `I ⧸ I²`, which is the
 only property of it that Stacks 06A7 uses. -/
-private theorem Algebra.FormallySmooth.exists_algHom_ker_le_comap_cotangentIdeal
+private theorem _root_.Stacks.Algebra.FormallySmooth.exists_algHom_ker_le_comap_cotangentIdeal
     (A B C : Type*) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra B C]
     [Algebra A C] [IsScalarTower A B C] [Algebra.FormallySmooth A B]
     (h : Function.Surjective (algebraMap A C)) :
     ∃ σ : B →ₐ[A] A ⧸ RingHom.ker (algebraMap A C) ^ 2,
       RingHom.ker (algebraMap B C) ≤
         (RingHom.ker (algebraMap A C)).cotangentIdeal.comap σ := by
-  obtain ⟨s, hs⟩ := Algebra.FormallySmooth.exists_algHom_quotient_kerSq A B C h
+  obtain ⟨s, hs⟩ := Stacks.Algebra.FormallySmooth.exists_algHom_quotient_kerSq A B C h
   have hker : RingHom.ker (algebraMap (A ⧸ RingHom.ker (algebraMap A C) ^ 2) C)
       = (RingHom.ker (algebraMap A C)).cotangentIdeal :=
     AlgHom.ker_kerSquareLift (Algebra.ofId A C)
@@ -1595,7 +1595,7 @@ Stacks 065V admits a retraction; in particular `ι` is injective, so that the se
 that single datum is at once its injectivity and the splitting. Exactness at `J/J²` and surjectivity
 of `KaehlerDifferential.kerCotangentToTensor A B C` are 065V, hold with no hypothesis on `A → B`,
 and are not restated. See the module docstring."]
-public theorem Algebra.FormallySmooth.exists_retraction_mapCotangent
+public theorem _root_.Stacks.Algebra.FormallySmooth.exists_retraction_mapCotangent
     (A B C : Type*) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra B C]
     [Algebra A C] [IsScalarTower A B C] [Algebra.FormallySmooth A B]
     (h : Function.Surjective (algebraMap A C)) :

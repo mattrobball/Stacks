@@ -111,7 +111,7 @@ two projections, is the same up to heterogeneous equality. -/
 theorem properChowPushforward_heq_of_pullback_eq {X' A T : Scheme.{u}} {sX' : X' ⟶ C.S}
     [LocallyOfFiniteType sX'] {sA : A ⟶ C.S} [LocallyOfFiniteType sA] {t : T ⟶ X}
     [LocallyOfFiniteType t] {f₁ f₂ : X' ⟶ X} [LocallyOfFiniteType f₁] [LocallyOfFiniteType f₂]
-    (e : f₁ = f₂) (u₁ : A ⟶ pullback f₁ t) (u₂ : A ⟶ pullback f₂ t) [IsProper u₁] [IsProper u₂]
+    (e : f₁ = f₂) (u₁ : A ⟶ Limits.pullback f₁ t) (u₂ : A ⟶ Limits.pullback f₂ t) [IsProper u₁] [IsProper u₂]
     (h₁ : u₁ ≫ pullback.fst f₁ t = u₂ ≫ pullback.fst f₂ t)
     (h₂ : u₁ ≫ pullback.snd f₁ t = u₂ ≫ pullback.snd f₂ t) {k : ℤ}
     (hu₁ : u₁ ≫ (pullback.fst f₁ t ≫ sX') = sA) (hu₂ : u₂ ≫ (pullback.fst f₂ t ≫ sX') = sA)
@@ -277,9 +277,9 @@ theorem BivariantClass.cap_firstChernClassCapChow
     (c : BivariantClass C (gysinSystemOfInvertible C) sX' sX g hg q)
     {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    (L' : (pullback g t).Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback g t).sheaf.obj
-      (pullback g t).ringCatSheaf.property L']
+    (L' : (Limits.pullback g t).Modules)
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback g t).sheaf.obj
+      (Limits.pullback g t).ringCatSheaf.property L']
     (eL : L' ≅ (Scheme.Modules.pullback (pullback.snd g t)).obj L) (k : ℤ)
     (α : chowGroup C (t ≫ sX) (k + 1)) (β : chowGroup C (pullback.fst g t ≫ sX') (k - q + 1))
     (hβ : β ≍ c.cap t (k + 1) α) :
@@ -288,7 +288,7 @@ theorem BivariantClass.cap_firstChernClassCapChow
   have := GenuineChern.isInvertible_pullback (pullback.snd g t) L
   rw [firstChernClassCapChow_congr C _ (k - q) eL]
   set D := Stacks.Divisors.zeroScheme T L (0 : Γ(L, ⊤))
-  set E := Stacks.Divisors.zeroScheme (pullback g t)
+  set E := Stacks.Divisors.zeroScheme (Limits.pullback g t)
     ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
     (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L 0)
   -- Stacks 02T9 on `T`

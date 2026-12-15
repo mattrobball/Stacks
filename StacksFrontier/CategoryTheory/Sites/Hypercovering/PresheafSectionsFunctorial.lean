@@ -70,8 +70,8 @@ variable {W : Type u} [Category.{v} W] [Preadditive W]
 /-- **An isomorphism of chain complexes induces an isomorphism of the functors of morphisms out
 of them**, contravariantly.  This is what transports [Stacks, Tag 01GX] between the two spellings
 of the complex of free abelian sheaves of a hypercovering. -/
-noncomputable def homComplexFunctorIsoOfIso {R R' : ChainComplex W ℕ} (e : R ≅ R') :
-    homComplexFunctor R' ≅ homComplexFunctor R :=
+noncomputable def _root_.Stacks.ChainComplex.homComplexFunctorIsoOfIso {R R' : ChainComplex W ℕ} (e : R ≅ R') :
+    Stacks.ChainComplex.homComplexFunctor R' ≅ Stacks.ChainComplex.homComplexFunctor R :=
   NatIso.ofComponents
     (fun F ↦ ((preadditiveYoneda.obj F).mapHomologicalComplex (ComplexShape.down ℕ).symm).mapIso
       ((HomologicalComplex.opFunctor W (ComplexShape.down ℕ)).mapIso e.op))
@@ -84,11 +84,11 @@ chain complexes.**  Given a commuting square of chain complexes whose vertical e
 isomorphisms, the two Hom complexes transport the two precomposition maps into one another.  This
 is what lets the comparison of [Stacks, Tag 01GX] be read through the two spellings of the complex
 of free abelian sheaves of a hypercovering of a presheaf. -/
-theorem homComplexFunctorPrecomp_comp_homComplexFunctorIsoOfIso
+theorem _root_.Stacks.ChainComplex.homComplexFunctorPrecomp_comp_homComplexFunctorIsoOfIso
     {R R' S S' : ChainComplex W ℕ} (c : R ⟶ S) (c' : R' ⟶ S') (e : R ≅ R') (e' : S ≅ S')
     (h : c ≫ e'.hom = e.hom ≫ c') :
-    (homComplexFunctorIsoOfIso e').hom ≫ homComplexFunctorPrecomp c =
-      homComplexFunctorPrecomp c' ≫ (homComplexFunctorIsoOfIso e).hom := by
+    (Stacks.ChainComplex.homComplexFunctorIsoOfIso e').hom ≫ Stacks.ChainComplex.homComplexFunctorPrecomp c =
+      Stacks.ChainComplex.homComplexFunctorPrecomp c' ≫ (Stacks.ChainComplex.homComplexFunctorIsoOfIso e).hom := by
   refine NatTrans.ext (funext fun F ↦ HomologicalComplex.hom_ext _ _ fun n ↦ ?_)
   have hn : c.f n ≫ e'.hom.f n = e.hom.f n ≫ c'.f n :=
     congrArg (fun t ↦ HomologicalComplex.Hom.f t n) h

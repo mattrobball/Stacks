@@ -65,13 +65,15 @@ same arrangement as in `StacksDraft.Ch21.Sec34.DerivedInternalHomTensorSource`.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- In the homotopy category of cochain complexes in an abelian category there is at most one
 morphism from an acyclic complex into a K-injective complex, namely zero.
@@ -84,7 +86,7 @@ theorem subsingleton_homotopyCategory_hom_of_acyclic_of_isKInjective
     Subsingleton
       ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj T ⟶
         (HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj J) :=
-  subsingleton_of_forall_eq 0 fun g => IsKInjective.rightOrthogonal J g
+  subsingleton_of_forall_eq 0 fun g => CochainComplex.IsKInjective.rightOrthogonal J g
     ((HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_acyclic T).2 hT)
 
 end CochainComplex
@@ -180,3 +182,4 @@ theorem isKInjective_sheafHomComplex_of_curryIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

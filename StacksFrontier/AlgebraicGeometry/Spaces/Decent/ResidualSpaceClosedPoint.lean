@@ -50,15 +50,17 @@ the statement here discharges it.
 * [Stacks Project, Tag 0H1U](https://stacks.math.columbia.edu/tag/0H1U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 attribute [local instance] pointTopology
@@ -77,7 +79,7 @@ immersion is invariant under such an isomorphism. -/
 @[stacks 0H1U "stated for any residual space of `X` at `x`"]
 theorem IsResidualSpaceAt.isClosed_singleton_iff_isClosedImmersion
     (hX : IsAlgebraicSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     {x : points B S hS X} {f : Z ⟶ X} (hf : IsResidualSpaceAt B S hS X x f) :
     _root_.IsClosed ({x} : Set (points B S hS X)) ↔ IsClosedImmersion B S hS f :=
   isClosed_singleton_iff_isClosedImmersion_of_isResidualSpaceAt B S hS hX hN x f hf
@@ -86,3 +88,4 @@ theorem IsResidualSpaceAt.isClosed_singleton_iff_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

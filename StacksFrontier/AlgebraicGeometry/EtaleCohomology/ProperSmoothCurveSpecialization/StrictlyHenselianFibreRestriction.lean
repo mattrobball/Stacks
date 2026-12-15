@@ -69,7 +69,7 @@ private theorem isProper_and_smooth_and_isIntegral_of_isPullback [IsProper p]
     [GeometricallyConnected p] (n : ℕ) [SmoothOfRelativeDimension n p]
     {K : Type u} [Field K] [IsAlgClosed K] (x : Spec (.of K) ⟶ Spec (.of R))
     {Z : Scheme.{u}} {h : Z ⟶ Y} {g : Z ⟶ Spec (.of K)} (sq : IsPullback h g p x) :
-    IsProper g ∧ SmoothOfRelativeDimension n g ∧ Smooth g ∧ ConnectedSpace Z ∧ IsIntegral Z := by
+    IsProper g ∧ SmoothOfRelativeDimension n g ∧ Smooth g ∧ ConnectedSpace Z ∧ AlgebraicGeometry.IsIntegral Z := by
   have : IsProper g := MorphismProperty.of_isPullback sq inferInstance
   have : SmoothOfRelativeDimension n g :=
     have := smoothOfRelativeDimension_isStableUnderBaseChange (n := n)
@@ -86,10 +86,10 @@ theorem isCurve_of_isPullback [IsProper p] [GeometricallyConnected p]
     [SmoothOfRelativeDimension 1 p]
     {K : Type u} [Field K] [IsAlgClosed K] (x : Spec (.of K) ⟶ Spec (.of R))
     {Z : Scheme.{u}} {h : Z ⟶ Y} {g : Z ⟶ Spec (.of K)} (sq : IsPullback h g p x) :
-    IsCurve K g ∧ Smooth g ∧ IsProper g ∧ ConnectedSpace Z := by
+    AlgebraicGeometry.IsCurve K g ∧ Smooth g ∧ IsProper g ∧ ConnectedSpace Z := by
   obtain ⟨_, _, _, _, _⟩ := isProper_and_smooth_and_isIntegral_of_isPullback p 1 x sq
-  have : GeometricallyIrreducible g :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed K Z g
+  have : AlgebraicGeometry.GeometricallyIrreducible g :=
+    AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed K Z g
   exact ⟨Stacks.Chow.isCurve_of_smoothOfRelativeDimension_one g, inferInstance, inferInstance,
     inferInstance⟩
 
@@ -107,7 +107,7 @@ theorem exists_constantExtRestriction_two_ne_zero [StrictlyHenselianLocalRing R]
   obtain ⟨hcurve, hsm, hpr, hconn⟩ := isCurve_of_isPullback p x sq
   -- a section
   obtain ⟨y, hy⟩ := p.surjective (IsLocalRing.closedPoint R)
-  obtain ⟨σ, hσ⟩ := exists_section_of_smooth_of_strictlyHenselian R p ⟨y, hy⟩
+  obtain ⟨σ, hσ⟩ := AlgebraicGeometry.exists_section_of_smooth_of_strictlyHenselian R p ⟨y, hy⟩
   -- separated roots of unity
   obtain ⟨ζ, hζ, hsep⟩ :=
     Stacks.Kummer.OverRing.exists_separated_root_of_henselianLocalRing R hℓ
@@ -174,20 +174,20 @@ theorem bijective_constantExtRestriction_of_smoothOfRelativeDimension_one
   have hℓs := isUnit_natCast_of_spec xs hℓ
   have hℓt := isUnit_natCast_of_spec xt hℓ
   have hdiv : ∀ {K : Type u} [Field K] [IsAlgClosed K] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of K))
-      [IsCurve K g] [Smooth g] [IsProper g], IsUnit (ℓ : K) → ∀ L : Stacks.Picard.ofScheme Z,
-        Stacks.Picard.picardDegree g (IsCurve.topologicalKrullDim_eq_one (f := g)).le L = 0 →
+      [AlgebraicGeometry.IsCurve K g] [Smooth g] [IsProper g], IsUnit (ℓ : K) → ∀ L : Stacks.Picard.ofScheme Z,
+        Stacks.Picard.picardDegree g (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := g)).le L = 0 →
           ∃ M : Stacks.Picard.ofScheme Z, ℓ • M = L :=
     fun g _ _ _ hu L hL => Stacks.Picard.exists_nsmul_eq_of_picardDegree_eq_zero g _ hu L hL
   have hs1 := Stacks.Kummer.natCard_ext_one_constantModuleSheaf_of_smoothProperCurve gs hℓs
   have ht1 := Stacks.Kummer.natCard_ext_one_constantModuleSheaf_of_smoothProperCurve gt hℓt
   have : Finite (H ℓ Zs 1) := Nat.finite_of_card_ne_zero (by
     show Nat.card (H ℓ Zs 1) ≠ 0
-    rw [show Nat.card (H ℓ Zs 1) = ℓ ^ (2 * genus gs) from hs1]
+    rw [show Nat.card (H ℓ Zs 1) = ℓ ^ (2 * AlgebraicGeometry.genus gs) from hs1]
     exact pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero)
-  have hgenus : genus gs = genus gt :=
-    genus_eq_of_isPullback_of_smooth_of_isProper p xs xt i gs sqs h gt sqt
-      (IsCurve.topologicalKrullDim_eq_one (f := gs)).le
-      (IsCurve.topologicalKrullDim_eq_one (f := gt)).le
+  have hgenus : AlgebraicGeometry.genus gs = AlgebraicGeometry.genus gt :=
+    AlgebraicGeometry.genus_eq_of_isPullback_of_smooth_of_isProper p xs xt i gs sqs h gt sqt
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := gs)).le
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := gt)).le
   exact bijective_constantExtRestriction_of_curves hi
     (Stacks.Kummer.subsingleton_ext_constantModuleSheaf_of_smoothCurve gs hℓs)
     (Stacks.Kummer.subsingleton_ext_constantModuleSheaf_of_smoothCurve gt hℓt)
@@ -198,8 +198,8 @@ theorem bijective_constantExtRestriction_of_smoothOfRelativeDimension_one
     (exists_constantExtRestriction_two_ne_zero p hℓ xt sqt)
     (by
       show Nat.card (H ℓ Zs 1) = Nat.card (H ℓ Zt 1)
-      rw [show Nat.card (H ℓ Zs 1) = ℓ ^ (2 * genus gs) from hs1,
-        show Nat.card (H ℓ Zt 1) = ℓ ^ (2 * genus gt) from ht1, hgenus])
+      rw [show Nat.card (H ℓ Zs 1) = ℓ ^ (2 * AlgebraicGeometry.genus gs) from hs1,
+        show Nat.card (H ℓ Zt 1) = ℓ ^ (2 * AlgebraicGeometry.genus gt) from ht1, hgenus])
     (Stacks.EtaleCohomology.ExtensionTorsor.exists_comp_ne_zero_of_ne_zero gs hℓs)
     q
 
@@ -213,8 +213,8 @@ theorem connectedSpace_and_subsingleton_of_smoothOfRelativeDimension_zero [IsPro
     ConnectedSpace Z ∧ ∀ q, 0 < q → Subsingleton (H ℓ Z q) := by
   obtain ⟨_, _, _, _, _⟩ := isProper_and_smooth_and_isIntegral_of_isPullback p 0 x sq
   have hdim : topologicalKrullDim Z = 0 := by
-    exact_mod_cast topologicalKrullDim_eq_of_smoothOfRelativeDimension g 0
-  have : IsNoetherian Z := isNoetherian_of_locallyOfFiniteType g
+    exact_mod_cast AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension g 0
+  have : AlgebraicGeometry.IsNoetherian Z := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType g
   have : Finite Z := Set.finite_univ_iff.1
     (Stacks.Topology.Dimension.finite_of_topologicalKrullDim_le_zero hdim.le)
   obtain ⟨hA, hcl, hsep⟩ :=
@@ -242,7 +242,7 @@ theorem bijective_constantExtRestriction_of_strictlyHenselian
     {h : Zt ⟶ Y} {gt : Zt ⟶ Spec (.of Kt)} (sqt : IsPullback h gt p xt)
     (hi : ∀ q, Function.Bijective (constantExtRestriction (ZMod ℓ) i q)) (q : ℕ) :
     Function.Bijective (constantExtRestriction (ZMod ℓ) h q) := by
-  rcases smoothOfRelativeDimension_zero_or_one p hd with h0 | h1
+  rcases AlgebraicGeometry.smoothOfRelativeDimension_zero_or_one p hd with h0 | h1
   · obtain ⟨hcs, hss⟩ := connectedSpace_and_subsingleton_of_smoothOfRelativeDimension_zero
       (ℓ := ℓ) p xs sqs
     obtain ⟨hct, hst⟩ := connectedSpace_and_subsingleton_of_smoothOfRelativeDimension_zero

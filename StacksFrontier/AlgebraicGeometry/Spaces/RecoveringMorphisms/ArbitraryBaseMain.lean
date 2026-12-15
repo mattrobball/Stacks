@@ -42,15 +42,17 @@ which are not morphisms over `L`.
 * [Stacks Project, Tag 04M6](https://stacks.math.columbia.edu/tag/04M6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.uniqueInverseImageTerminal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace OverBase
 
@@ -58,7 +60,7 @@ namespace OverBase
 
 section Recovered
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
   {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
   (hb : IsChartOverBase g)
@@ -67,7 +69,7 @@ attribute [local instance] smallEtaleTopology_subcanonical
 
 /-- For an affine étale chart `V` of `Y`, the map of sheaves `g⁻¹h_V ⟶ Ŷ` sending a section `s`
 over `U` to the composite `U ⟶ V ⟶ Y`, the first map being `f_s`. -/
-def chartPointMap (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)] :
+def chartPointMap (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)] :
     invRep g V ⟶ chartPointSheaf X Y :=
   ⟨{ app U := ↾fun s ↦ Y.obj.map (chartOverHom hb V U.unop s).op (yonedaEquiv V.obj.hom)
      naturality U U' i := by
@@ -79,15 +81,15 @@ def chartPointMap (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)] :
       rfl }⟩
 
 /-- The value of `g⁻¹h_V ⟶ Ŷ` at a section `s`: the composite of `f_s` with the chart `V`. -/
-theorem chartPointMap_app (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem chartPointMap_app (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (U : SmallEtale B S hS X.obj) (s : (invRep g V).obj.obj (op U)) :
     (chartPointMap hb V).hom.app (op U) s =
       Y.obj.map (chartOverHom hb V U s).op (yonedaEquiv V.obj.hom) :=
   rfl
 
 /-- The maps `g⁻¹h_V ⟶ Ŷ` are natural in the affine chart `V`. -/
-theorem map_comp_chartPointMap {V V' : SmallEtale B S hS Y.obj} [IsAffine (chartSch V)]
-    [IsAffine (chartSch V')] (c : V' ⟶ V) :
+theorem map_comp_chartPointMap {V V' : SmallEtale B S hS Y.obj} [AlgebraicGeometry.IsAffine (chartSch V)]
+    [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V) :
     g.toToposHom.inverseImage.map ((SmallEtale.topology B S hS Y.obj).yoneda.map c) ≫
       chartPointMap hb V = chartPointMap hb V' := by
   apply Sheaf.hom_ext
@@ -100,14 +102,14 @@ theorem map_comp_chartPointMap {V V' : SmallEtale B S hS Y.obj} [IsAffine (chart
   exact CostructuredArrow.w c.hom
 
 /-- The section of `g_*Ŷ` over an affine chart `V` of `Y` adjoint to `g⁻¹h_V ⟶ Ŷ`. -/
-def chartPointSection (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)] :
+def chartPointSection (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)] :
     (g.toToposHom.pushforward.obj (chartPointSheaf X Y)).obj.obj (op V) :=
   (SmallEtale.topology B S hS Y.obj).yonedaEquiv
     (g.toToposHom.adj.homEquiv _ _ (chartPointMap hb V))
 
 /-- The sections of `g_*Ŷ` over the affine charts are compatible with restriction. -/
-theorem chartPointSection_restrict {V V' : SmallEtale B S hS Y.obj} [IsAffine (chartSch V)]
-    [IsAffine (chartSch V')] (c : V' ⟶ V) :
+theorem chartPointSection_restrict {V V' : SmallEtale B S hS Y.obj} [AlgebraicGeometry.IsAffine (chartSch V)]
+    [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V) :
     (g.toToposHom.pushforward.obj (chartPointSheaf X Y)).obj.map c.op
       (chartPointSection hb V) = chartPointSection hb V' := by
   rw [chartPointSection, GrothendieckTopology.yonedaEquiv_naturality,
@@ -122,12 +124,12 @@ def chartPointSectionsAffine :
       (AffineEtale.inclusion B S hS Y.obj).op ⋙
         (g.toToposHom.pushforward.obj (chartPointSheaf X Y)).obj where
   app V := ↾fun _ ↦
-    haveI : IsAffine (chartSch V.unop.obj) := V.unop.property
+    haveI : AlgebraicGeometry.IsAffine (chartSch V.unop.obj) := V.unop.property
     chartPointSection hb V.unop.obj
   naturality V V' c := by
     ext x
-    have : IsAffine (chartSch V.unop.obj) := V.unop.property
-    have : IsAffine (chartSch V'.unop.obj) := V'.unop.property
+    have : AlgebraicGeometry.IsAffine (chartSch V.unop.obj) := V.unop.property
+    have : AlgebraicGeometry.IsAffine (chartSch V'.unop.obj) := V'.unop.property
     exact (chartPointSection_restrict hb c.unop.hom).symm
 
 /-- The global section of `g_*Ŷ` glued from the sections over the affine charts of `Y`. -/
@@ -142,7 +144,7 @@ def chartPointGlobalSection :
   ⟨Functor.IsCoverDense.restrictHomEquivHom (chartPointSectionsAffine hb)⟩
 
 /-- Over an affine chart, the glued global section is the section attached to that chart. -/
-theorem chartPointGlobalSection_app (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem chartPointGlobalSection_app (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (x : (⊤_ Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)).obj.obj (op V)) :
     (chartPointGlobalSection hb).hom.app (op V) x = chartPointSection hb V := by
   have := (AffineEtale.inclusion_isSpecialCocontinuous B S hS Y.obj Y.property).2
@@ -154,7 +156,7 @@ theorem chartPointGlobalSection_app (V : SmallEtale B S hS Y.obj) [IsAffine (cha
     (G := AffineEtale.inclusion B S hS Y.obj)
     (ℱ' := g.toToposHom.pushforward.obj (chartPointSheaf X Y))).symm_apply_apply
       (chartPointSectionsAffine hb))
-    (op (⟨V, (inferInstance : IsAffine (chartSch V))⟩ : AffineEtale B S hS Y.obj))
+    (op (⟨V, (inferInstance : AlgebraicGeometry.IsAffine (chartSch V))⟩ : AffineEtale B S hS Y.obj))
   exact ConcreteCategory.congr_hom h x
 
 /-- The map from the terminal sheaf to `Ŷ` adjoint to the glued global section. -/
@@ -184,7 +186,7 @@ theorem recoveredPoint_restrict {U U' : SmallEtale B S hS X.obj} (i : U' ⟶ U) 
 
 /-- **The recovered point over `U` is the composite `U ⟶ V ⟶ Y` for every section `s` over
 `U` of `g⁻¹h_V`**, `V` an affine étale chart of `Y`. -/
-theorem recoveredPoint_eq (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem recoveredPoint_eq (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (U : SmallEtale B S hS X.obj) (s : (invRep g V).obj.obj (op U)) :
     recoveredPoint hb U = (chartPointMap hb V).hom.app (op U) s := by
   let k := terminal.from ((SmallEtale.topology B S hS Y.obj).yoneda.obj V)
@@ -235,15 +237,15 @@ attribute [local instance] smallEtaleTopology_subcanonical
 over the base, whose stalk comparisons have the Hensel lifting property and its uniqueness, and for
 which the stalks of the inverse images of representable sheaves lift to affine opens and do not all
 vanish, is 2-isomorphic to `(f_small, f♯)` for the recovered morphism `f`. -/
-theorem nonempty_twoIso_recoveredHom {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem nonempty_twoIso_recoveredHom {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
     {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
     (hb : IsChartOverBase g)
     (hRS : ∀ (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-      [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀),
+      [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀),
       RelSurjAt x (isChartCompatible_recoveredHom hb) c)
     (hRI : ∀ (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-      [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀),
+      [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀),
       RelInjAt x (isChartCompatible_recoveredHom hb) c)
     (hT1 : ∀ (x : GeometricPoint B S hS X.obj) (P : SmallEtale B S hS Y.obj)
       (τ : (invStalk g x).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj P)),
@@ -253,7 +255,7 @@ theorem nonempty_twoIso_recoveredHom {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
         (invStalk g x).map ((SmallEtale.topology B S hS Y.obj).yoneda.map
           (chartOpenRestrictionHom B S hS Y.obj P O.val)) τ' = τ)
     (hT6 : ∀ x : GeometricPoint B S hS X.obj, ∃ (V₀ : SmallEtale B S hS Y.obj)
-      (_ : IsAffine (chartSch V₀)),
+      (_ : AlgebraicGeometry.IsAffine (chartSch V₀)),
       Nonempty ((invStalk g x).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V₀))) :
     Nonempty (RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} g
       (smallEtaleRingedToposHom B S hS (recoveredHom hb))) :=
@@ -264,13 +266,13 @@ theorem nonempty_twoIso_recoveredHom {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
 
 /-- The Hensel lifting property of the stalk comparison along every morphism of affine charts,
 for a morphism of locally ringed topoi. -/
-theorem relSurjAt_of_isLocallyRinged {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem relSurjAt_of_isLocallyRinged {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
     {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
     {hb : IsChartOverBase g}
     (hg : g.IsLocallyRinged) {f : X ⟶ Y} (hf : IsChartCompatible hb f)
     (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-    [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀) :
+    [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀) :
     RelSurjAt x hf c := by
   obtain ⟨n, P, ⟨pres⟩, hP⟩ := Stacks.EtaleCohomology.exists_standardPresentationOver
     ((BigFppfOver.toScheme B S hS).map c.hom.left)
@@ -279,13 +281,13 @@ theorem relSurjAt_of_isLocallyRinged {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
 
 /-- The uniqueness of the Hensel lift along every morphism of affine charts, for a morphism of
 locally ringed topoi. -/
-theorem relInjAt_of_isLocallyRinged {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem relInjAt_of_isLocallyRinged {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
     {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
     {hb : IsChartOverBase g}
     (hg : g.IsLocallyRinged) {f : X ⟶ Y} (hf : IsChartCompatible hb f)
     (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-    [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀) :
+    [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀) :
     RelInjAt x hf c := by
   obtain ⟨n, P, ⟨pres⟩, hP⟩ := Stacks.EtaleCohomology.exists_standardPresentationOver
     ((BigFppfOver.toScheme B S hS).map c.hom.left)
@@ -300,7 +302,7 @@ attribute [local instance] smallEtaleTopology_subcanonical
 of their small étale ringed topoi whose chart morphisms are over `S`
 (`AlgebraicGeometry.Space.IsChartOverBase`). Then there is a unique morphism of algebraic spaces
 `f : X ⟶ Y` over `S` with `(g, g♯)` 2-isomorphic to `(f_small, f♯)`. -/
-theorem existsUnique_spaceHom_twoIso_of_isChartOverBase {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem existsUnique_spaceHom_twoIso_of_isChartOverBase {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
     {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
     (hb : IsChartOverBase g) (hg : g.IsLocallyRinged) :
@@ -315,3 +317,5 @@ theorem existsUnique_spaceHom_twoIso_of_isChartOverBase {B : BigFppfSite.{u}} {S
   exact eq_of_twoIso_of_twoIso g f _ t t'
 
 end AlgebraicGeometry.Space
+end
+end Stacks

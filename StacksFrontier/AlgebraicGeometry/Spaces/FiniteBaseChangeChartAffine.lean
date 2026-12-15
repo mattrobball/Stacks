@@ -63,15 +63,17 @@ Stacks 03ZQ.
 * [Stacks Project, Tag 0EQ4](https://stacks.math.columbia.edu/tag/0EQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The chart base change of a finite morphism of algebraic spaces is an affine scheme.** For
@@ -83,10 +85,10 @@ The projection `V ×_Y X ⟶ V` is a finite morphism of schemes by
 affine scheme is affine. -/
 theorem isAffine_chartScheme_baseChangeChart_of_isFinite (f : X ⟶ Y)
     (hrep : yoneda.relativelyRepresentable f.hom) (hf : IsFinite B S hS f.hom)
-    (V : SmallEtale B S hS Y.obj) [IsAffine (chartScheme V)] :
-    IsAffine (chartScheme (baseChangeChart B S hS f hrep V)) :=
+    (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartScheme V)] :
+    AlgebraicGeometry.IsAffine (chartScheme (baseChangeChart B S hS f hrep V)) :=
   have := isFinite_baseChangeChartHom B S hS f hrep hf V
-  isAffine_of_isAffineHom
+  AlgebraicGeometry.isAffine_of_isAffineHom
     ((BigFppfOver.toScheme B S hS).map (baseChangeChartHom B S hS f hrep V))
 
 /-- **The ring of the base-changed chart is a finite module over the ring of the chart.** For
@@ -107,14 +109,15 @@ Artinian, hence a product of the function fields of the components of `V ×_Y X`
 branch. -/
 theorem finite_appTop_baseChangeChartHom (f : X ⟶ Y)
     (hrep : yoneda.relativelyRepresentable f.hom) (hf : IsFinite B S hS f.hom)
-    (V : SmallEtale B S hS Y.obj) [IsAffine (chartScheme V)] :
+    (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartScheme V)] :
     RingHom.Finite
       ((BigFppfOver.toScheme B S hS).map (baseChangeChartHom B S hS f hrep V)).appTop.hom :=
   have := isFinite_baseChangeChartHom B S hS f hrep hf V
   _root_.AlgebraicGeometry.IsFinite.finite_app
     ((BigFppfOver.toScheme B S hS).map (baseChangeChartHom B S hS f hrep V)) ⊤
-    (isAffineOpen_top (chartScheme V))
+    (AlgebraicGeometry.isAffineOpen_top (chartScheme V))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -37,13 +37,15 @@ site whose objects lie in a universe larger than the sections, as for an algebra
 do not reach the section universe.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v v₁ u u₁
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] [EssentiallySmall.{v} C] (R : Cᵒᵖ ⥤ RingCat.{u})
 
@@ -81,6 +83,7 @@ theorem wellPowered_of_essentiallySmall :
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] [EssentiallySmall.{v} C] {J : GrothendieckTopology C}
   (R : Sheaf J RingCat.{u})
@@ -89,10 +92,10 @@ variable {C : Type u₁} [Category.{v₁} C] [EssentiallySmall.{v} C] {J : Groth
 their sections. -/
 theorem wellPowered_of_essentiallySmall :
     letI := PresheafOfModules.locallySmall_of_essentiallySmall.{v} R.obj
-    letI := locallySmall_of_faithful (forget R)
+    letI := locallySmall_of_faithful (SheafOfModules.forget R)
     WellPowered.{v} (SheafOfModules.{v} R) :=
   let := PresheafOfModules.locallySmall_of_essentiallySmall.{v} R.obj
-  let := locallySmall_of_faithful (forget R)
+  let := locallySmall_of_faithful (SheafOfModules.forget R)
   { subobject_small := fun M =>
       have := PresheafOfModules.small_submodule_of_essentiallySmall M.val
       small_of_injective (subobjectSubmodule M).injective }
@@ -100,3 +103,4 @@ theorem wellPowered_of_essentiallySmall :
 end SheafOfModules
 
 end
+end Stacks

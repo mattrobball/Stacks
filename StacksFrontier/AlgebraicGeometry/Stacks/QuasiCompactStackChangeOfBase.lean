@@ -39,11 +39,13 @@ algebraic stack (**Stacks 04YB**) is unchanged by that view, in both directions.
 * [Stacks Project, Tag 04ZS](https://stacks.math.columbia.edu/tag/04ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t v' t' v'' t'' w
 
@@ -51,12 +53,12 @@ universe u v t v' t' v'' t'' w
 
 /-- **A composite of two 1-morphisms surjective on the points of Stacks 04XG is surjective on
 points.** -/
-theorem pointsMap_surjective_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem pointsMap_surjective_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
     {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)}
     {𝒵 : BasedCategory.{v'', t''} (BigFppfOver B S hS)}
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
-    (h𝒵 : 𝒵.p.IsFiberedInGroupoids) (F : 𝒳 ⥤ᵇ 𝒴) (G : 𝒴 ⥤ᵇ 𝒵)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p)) (F : 𝒳 ⥤ᵇ 𝒴) (G : 𝒴 ⥤ᵇ 𝒵)
     (hF : Function.Surjective (pointsMap B S hS 𝒳 h𝒳 h𝒴 F))
     (hG : Function.Surjective (pointsMap B S hS 𝒴 h𝒴 h𝒵 G)) :
     Function.Surjective (pointsMap B S hS 𝒳 h𝒳 h𝒵 (F.comp G)) := by
@@ -65,17 +67,17 @@ theorem pointsMap_surjective_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
   obtain ⟨w', rfl⟩ := hF w
   exact ⟨w', (pointsMap_comp B S hS 𝒳 h𝒳 h𝒴 h𝒵 F G w').symm⟩
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- Precomposing with a 1-morphism whose underlying functor is an equivalence keeps a map
 surjective on points. -/
-private theorem pointsMap_surjective_comp_of_isEquivalence (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem pointsMap_surjective_comp_of_isEquivalence (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
     {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)}
     {𝒵 : BasedCategory.{v'', t''} (BigFppfOver B S hS)}
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
-    (h𝒵 : 𝒵.p.IsFiberedInGroupoids) (F : 𝒳 ⥤ᵇ 𝒴) (hF : F.toFunctor.IsEquivalence) (G : 𝒴 ⥤ᵇ 𝒵)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p)) (F : 𝒳 ⥤ᵇ 𝒴) (hF : F.toFunctor.IsEquivalence) (G : 𝒴 ⥤ᵇ 𝒵)
     (hG : Function.Surjective (pointsMap B S hS 𝒴 h𝒴 h𝒵 G)) :
     Function.Surjective (pointsMap B S hS 𝒳 h𝒳 h𝒵 (F.comp G)) := by
   have := hF
@@ -138,7 +140,7 @@ theorem hasCommonExtension_unchangeBaseFieldValuedPoint
 quotients of Stacks 04XF by `AlgebraicGeometry.Stack.changeBaseFieldValuedPoint` and
 `AlgebraicGeometry.Stack.unchangeBaseFieldValuedPoint`. -/
 noncomputable def changeBasePointsEquiv (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS))
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) :
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) :
     points B S hS 𝒳 h𝒳 ≃
       points B S' hS' (changeBase B S S' hS hS' g 𝒳)
         ((isFiberedInGroupoids_changeBase_iff B S S' hS hS' g 𝒳).2 h𝒳) where
@@ -155,8 +157,8 @@ noncomputable def changeBasePointsEquiv (𝒳 : BasedCategory.{v, t} (BigFppfOve
 
 /-- The bijection of `AlgebraicGeometry.Stack.changeBasePointsEquiv` commutes with the map on
 points of a 1-morphism and of Construction A of it. -/
-theorem changeBasePointsEquiv_pointsMap (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    (h𝒴 : 𝒴.p.IsFiberedInGroupoids) (F : 𝒳 ⥤ᵇ 𝒴) (x : points B S hS 𝒳 h𝒳) :
+theorem changeBasePointsEquiv_pointsMap (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p)) (F : 𝒳 ⥤ᵇ 𝒴) (x : points B S hS 𝒳 h𝒳) :
     changeBasePointsEquiv B S S' hS hS' g 𝒴 h𝒴 (pointsMap B S hS 𝒳 h𝒳 h𝒴 F x) =
       pointsMap B S' hS' (changeBase B S S' hS hS' g 𝒳)
         ((isFiberedInGroupoids_changeBase_iff B S S' hS hS' g 𝒳).2 h𝒳)
@@ -168,8 +170,8 @@ theorem changeBasePointsEquiv_pointsMap (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
 
 /-- **A 1-morphism over the big fppf site of `S` is surjective on the points of Stacks 04XG
 exactly when Construction A of it is.** -/
-theorem pointsMap_surjective_changeBaseFunctor_iff (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    (h𝒴 : 𝒴.p.IsFiberedInGroupoids) (F : 𝒳 ⥤ᵇ 𝒴) :
+theorem pointsMap_surjective_changeBaseFunctor_iff (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p)) (F : 𝒳 ⥤ᵇ 𝒴) :
     Function.Surjective (pointsMap B S' hS' (changeBase B S S' hS hS' g 𝒳)
         ((isFiberedInGroupoids_changeBase_iff B S S' hS hS' g 𝒳).2 h𝒳)
         ((isFiberedInGroupoids_changeBase_iff B S S' hS hS' g 𝒴).2 h𝒴)
@@ -195,7 +197,7 @@ end Points
 descends to a 1-morphism to `𝒳` out of the slice of the site of `S` at an object with the same
 underlying scheme as `U'`, keeping surjectivity on points.** -/
 theorem exists_affine_presentation_of_changeBase
-    (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)) (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
+    (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)) (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (U' : BigFppfOver B S' hS')
     (a : (schemeFibredCategory B S' hS' U').based ⥤ᵇ changeBase B S S' hS hS' g 𝒳)
     (ha : Function.Surjective (pointsMap B S' hS' (schemeFibredCategory B S' hS' U').based
@@ -216,7 +218,7 @@ theorem exists_affine_presentation_of_changeBase
       (Over.iteratedSliceBackward U' ⋙ a.toFunctor)) ⋙ 𝒳.p =
         Over.forget (Over.mk h₀) :=
     (congrArg (fun F => Over.iteratedSliceForward (Over.mk h₀) ⋙ F) hy₀).trans
-      (Over.iteratedSliceForward_comp_map (Over.mk h₀))
+      (CategoryTheory.Over.iteratedSliceForward_comp_map (Over.mk h₀))
   refine ⟨h₀,
     { toFunctor := Over.iteratedSliceForward (Over.mk h₀) ⋙
         (Over.iteratedSliceBackward U' ⋙ a.toFunctor)
@@ -237,7 +239,7 @@ theorem exists_affine_presentation_of_changeBase
 /-- **An algebraic stack with a 1-morphism from the slice at an affine object of the site which is
 surjective on points is quasi-compact.** -/
 theorem isQuasiCompactStack_of_pointsMap_surjective_affine (𝒳 : AlgebraicStacks.{u, w} B S hS)
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (a : (schemeFibredCategory B S hS V).val ⥤ᵇ 𝒳.val.val)
     (ha : Function.Surjective (pointsMap B S hS (schemeFibredCategory B S hS V).val
       (schemeFibredCategory B S hS V).isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids a)) :
@@ -252,7 +254,7 @@ site which is surjective on points.** -/
 theorem exists_pointsMap_surjective_affine_of_isQuasiCompactStack
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property) :
-    ∃ (V : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    ∃ (V : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
       (a : (schemeFibredCategory B S hS V).val ⥤ᵇ 𝒳.val.val),
       Function.Surjective (pointsMap B S hS (schemeFibredCategory B S hS V).val
         (schemeFibredCategory B S hS V).isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids a) := by
@@ -298,3 +300,4 @@ theorem isQuasiCompactStack_changeBaseAlgebraicStack_iff (𝒳 : AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

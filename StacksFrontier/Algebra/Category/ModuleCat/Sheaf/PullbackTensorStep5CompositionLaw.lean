@@ -104,7 +104,7 @@ comparison and are stated at three independent section universes.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.SheafOfModules
@@ -128,7 +128,7 @@ private theorem homEquiv_symm_of_eq_leftAdjointUniq {D : Type u} [Category.{v} D
     (he : e = Adjunction.leftAdjointUniq adj1 adj2) {x : D} {y : E} (t : x ⟶ R.obj y) :
     (adj1.homEquiv x y).symm t = e.hom.app x ≫ (adj2.homEquiv x y).symm t := by
   subst he
-  exact (Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm'' adj1 adj2 t).symm
+  exact (CategoryTheory.Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm'' adj1 adj2 t).symm
 
 end Transpose
 
@@ -254,8 +254,8 @@ end ExtendScalarsTranspose
 
 section Step5
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
-  {Z : RingedSite.{u'', v'', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

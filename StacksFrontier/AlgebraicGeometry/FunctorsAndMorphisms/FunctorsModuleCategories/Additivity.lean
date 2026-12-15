@@ -42,11 +42,13 @@ stage of the target.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w x z
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 section Ring
 
@@ -172,13 +174,13 @@ public lemma extension_preserves_discrete_coproducts
       (isColimitOfPreserves E.functor
         (CoproductsFromFiniteFiltered.isColimitFiniteSubproductsCocone f))
     have : HasColimit D' := ⟨⟨cD, hcD⟩⟩
-    let ctgt := finiteSubsetCoproductCocone K'
+    let ctgt := CategoryTheory.Limits.finiteSubsetCoproductCocone K'
     let cCoprod : Cocone K := Cofan.mk (∐ f) (Sigma.ι f)
     have hmap : IsColimit (E.functor.mapCocone cCoprod) := by
       let e := hcD.coconePointUniqueUpToIso (colimit.isColimit D')
       apply IsColimit.ofIsoColimit ctgt.isColimit
       refine Cocone.ext (show ctgt.cocone.pt ≅ (E.functor.mapCocone cCoprod).pt from ?_) ?_
-      · simpa [ctgt, finiteSubsetCoproductCocone, finiteSubsetCoconeOfColimit, D', cCoprod,
+      · simpa [ctgt, CategoryTheory.Limits.finiteSubsetCoproductCocone, CategoryTheory.Limits.finiteSubsetCoconeOfColimit, D', cCoprod,
           cD, cE, csrc, CoproductsFromFiniteFiltered.finiteSubcoproductsCocone] using e.symm
       intro j
       have hleg : colimit.ι D' {j} ≫ e.inv = cD.ι.app {j} :=
@@ -228,3 +230,4 @@ public lemma filteredColimitExtension_preservesCoproducts
 end CommRing
 
 end ModuleCat
+end Stacks

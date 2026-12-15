@@ -37,7 +37,8 @@ of `g` along the square; it is functorial in the square.
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+namespace Stacks
+open _root_.CategoryTheory DifferentialGradedModule
 
 universe u
 
@@ -414,7 +415,7 @@ theorem tensorSquareMap_comp_plainTranspose (θ : B.Hom B') (ψ : B.Hom D) (ψ' 
     (hk : ∀ x, k'.toFun (r.toFun x) = k.toFun x) :
     tensorSquareMap θ ψ ψ' (DifferentialGradedAlgebra.Hom.id D) h r ≫ restrictScalarsIdHom _ ≫
       plainTranspose ψ' k' = plainTranspose ψ k := by
-  refine _root_.DifferentialGradedModule.Hom.ext
+  refine Stacks.DifferentialGradedModule.Hom.ext
     (tensorObj_linearMap_ext_homogeneous (regular ψ) X _ _ fun p x c => ?_)
   change (plainTranspose ψ' k').toFun ((tensorSquareMap θ ψ ψ' _ h r).toFun
       ((tensorPure (regular ψ) X).toLinearMap (x : X.M) c)) =
@@ -436,7 +437,7 @@ theorem plainTranspose_comp_restrict (ψ : B.Hom D) (χ : D.Hom D') (ψ' : B.Hom
     plainTranspose ψ k ≫ ρ =
       tensorSquareMap (DifferentialGradedAlgebra.Hom.id B) ψ ψ' χ h (restrictScalarsIdInv X) ≫
         (restrictScalarsFunctor χ).map (plainTranspose ψ' k') := by
-  refine _root_.DifferentialGradedModule.Hom.ext
+  refine Stacks.DifferentialGradedModule.Hom.ext
     (tensorObj_linearMap_ext_homogeneous (regular ψ) X _ _ fun p x c => ?_)
   change ρ.toFun ((plainTranspose ψ k).toFun
       ((tensorPure (regular ψ) X).toLinearMap (x : X.M) c)) =
@@ -564,3 +565,4 @@ end Regular
 end Comp
 
 end DifferentialGraded.Bimodule
+end Stacks

@@ -34,13 +34,15 @@ This is how the proof of Stacks 0D1R moves an invertible module on an algebraiza
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Fully faithful functors preserving a unit object -/
 
@@ -78,7 +80,7 @@ end FullyFaithful
 
 section Iso
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {V V' T : AlgebraicSpaces B S hS} (ψ : V ≅ V') (g : V' ⟶
       T) (M : Modules.{u, u} B S hS T.obj T.property)
 
@@ -127,7 +129,7 @@ end Iso
 
 section Relocalize
 
-variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) {Y Z : AlgebraicSpaces B W hW} (ι : Z ⟶ Y)
   (hι : yoneda.relativelyRepresentable ι.hom) (L : Modules.{u, u} B W hW Y.obj Y.property)
 
@@ -225,3 +227,4 @@ end Relocalize
 end AlgebraicGeometry.Space
 
 end
+end Stacks

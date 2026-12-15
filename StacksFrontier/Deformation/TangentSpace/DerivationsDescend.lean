@@ -16,9 +16,10 @@ and let `D : R → k` be a `Λ`-derivation, where `R` acts on `k` through the au
   into `k` vanishing on `m_R` factors through the augmentation.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace Deformation
 
@@ -94,3 +95,4 @@ end
 end Deformation
 
 end
+end Stacks

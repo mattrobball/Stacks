@@ -53,13 +53,14 @@ cohomology is stated.
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
@@ -79,10 +80,11 @@ theorem ModuleCat.finrank_restrictScalars_uliftFunctor {R : Type*} [Ring R] {k :
       right_inv := fun _ => rfl }
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Cohomology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 attribute [local instance] hasInjectiveResolutions_modules
@@ -135,7 +137,7 @@ end Cohomology
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- **The projection `X_T ⟶ T` is quasi-compact**, being a base change of the quasi-compact
 morphism `f : X ⟶ Y` (Stacks 03HF). -/
@@ -155,7 +157,7 @@ end CoherentSituation
 
 namespace CoherentHom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {A A' : CoherentObject D}
 
 /-- **The morphism `Spec κ(t) ⟶ Spec κ(h(t))` is flat**: it is the spectrum of a homomorphism of
@@ -163,8 +165,8 @@ fields, and every module over a field is flat. -/
 theorem isFlat_pointSchemeMap (m : CoherentHom A A') (t : A.testScheme) :
     IsFlat B S hS ((schemeSpaceFunctor B S hS).map (m.pointSchemeMap t)).hom := by
   refine isFlat_yoneda_map B S hS (m.pointSchemeMap t) ?_
-  change Flat (Spec.map (m.baseScheme.residueFieldMap t))
-  rw [Flat.SpecMap_iff]
+  change AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (m.baseScheme.residueFieldMap t))
+  rw [AlgebraicGeometry.Flat.SpecMap_iff]
   algebraize [(m.baseScheme.residueFieldMap t).hom]
   exact (RingHom.flat_algebraMap_iff).2 inferInstance
 
@@ -172,12 +174,12 @@ end CoherentHom
 
 namespace CoherentObject
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- **The fibre `𝓕_t` of an object of `Coh_{X/B}` is quasi-coherent**: it is the pullback of a
 quasi-coherent module (Stacks 03GA). -/
 theorem isQuasicoherentOnSite_fibreModule (A : CoherentObject D) (t : A.testScheme) :
-    (A.fibreModule t).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (A.fibreModule t)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ A.F A.quasicoherent
 
 /-- **The twisted module `𝓕_t ⊗ M_t` is quasi-coherent** for every invertible `𝒪_X`-module `M`:
@@ -188,11 +190,11 @@ theorem isQuasicoherentOnSite_fibreTwistedModule (A : CoherentObject D) (t : A.t
     [Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property M] :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
+    (SheafOfModules.IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
       (smallEtaleRingedSite B S hS (A.fibreSpace t).obj (A.fibreSpace t).property).O).obj
         (A.fibreModule t)).obj
       ((modulePullback B S hS
-        (baseChangeProjection D.f (A.pointTest t))).obj M)).IsQuasicoherentOnSite := by
+        (baseChangeProjection D.f (A.pointTest t))).obj M))) := by
   have := A.isQuasicoherentOnSite_fibreModule t
   have := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (baseChangeProjection D.f (A.pointTest t)) M
@@ -207,3 +209,4 @@ end CoherentObject
 end AlgebraicGeometry.Space
 
 end
+end Stacks

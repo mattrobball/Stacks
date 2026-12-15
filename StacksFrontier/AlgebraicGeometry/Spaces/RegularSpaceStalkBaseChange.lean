@@ -35,21 +35,23 @@ over `T`. The base change of the atlas is an étale surjective atlas of `G ×_V 
   a flat preimmersion `T ⟶ V` with `T` locally Noetherian is regular.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Regularity along isomorphisms of local rings.** A locally Noetherian scheme `Y` with a
 morphism `i : Y ⟶ X` to a regular scheme which induces an isomorphism on every local ring is
 regular: its local rings are those of `X`. -/
-theorem isRegular_of_isIso_stalkMap {X Y : Scheme.{u}} (i : Y ⟶ X)
-    (hi : ∀ y : Y, IsIso (i.stalkMap y)) (hY : IsLocallyNoetherian Y) (hX : IsRegular X) :
+theorem isRegular_of_isIso_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    (hi : ∀ y : Y, IsIso (i.stalkMap y)) (hY : AlgebraicGeometry.IsLocallyNoetherian Y) (hX : IsRegular X) :
     IsRegular Y := by
-  have hiff (W : Scheme.{u}) : IsRegular W ↔ IsLocallyNoetherian W ∧
+  have hiff (W : AlgebraicGeometry.Scheme.{u}) : IsRegular W ↔ AlgebraicGeometry.IsLocallyNoetherian W ∧
       ∀ x : W, IsRegularLocalRing (W.presheaf.stalk x) :=
     (isRegular_tfae W).out 1 2 (by simp) (by simp)
   obtain ⟨-, hregX⟩ := (hiff X).mp hX
@@ -62,7 +64,7 @@ namespace Space
 
 attribute [local instance] preservesLimitsOfShape_walkingCospan_toScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Regularity under base change along a flat preimmersion.** Let `G` be a regular algebraic
 space over `S`, let `q : G ⟶ V` be locally of finite type with `V` an object of the site, and let
@@ -77,12 +79,12 @@ base change of `ρ`, which is locally of finite type, so `Q ×_V T` is locally N
 theorem hasEtaleLocalProperty_isRegular_pullback_of_flat_isPreimmersion
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hG : IsAlgebraicSpace B S hS G)
     {V T : BigFppfOver B S hS} (q : G ⟶ yoneda.obj V) (hq : IsLocallyOfFiniteType B S hS q)
-    (τ : T ⟶ V) [Flat ((BigFppfOver.toScheme B S hS).map τ)]
-    [IsPreimmersion ((BigFppfOver.toScheme B S hS).map τ)]
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
-    (hreg : HasEtaleLocalProperty B S hS G (fun Z : Scheme.{u} => IsRegular Z)) :
+    (τ : T ⟶ V) [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map τ)]
+    [AlgebraicGeometry.IsPreimmersion ((BigFppfOver.toScheme B S hS).map τ)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+    (hreg : HasEtaleLocalProperty B S hS G (fun Z : AlgebraicGeometry.Scheme.{u} => IsRegular Z)) :
     HasEtaleLocalProperty B S hS (pullback q (yoneda.map τ))
-      (fun Z : Scheme.{u} => IsRegular Z) := by
+      (fun Z : AlgebraicGeometry.Scheme.{u} => IsRegular Z) := by
   let := B.hasPullbacks_schemes
   let Tsch := BigFppfOver.toScheme B S hS
   obtain ⟨Q, a, hsurj, het, hQ⟩ := hreg
@@ -117,21 +119,22 @@ theorem hasEtaleLocalProperty_isRegular_pullback_of_flat_isPreimmersion
   -- the scheme `Q ×_V T` is regular
   have hsch : IsPullback (Tsch.map (pullback.fst ρ τ)) (Tsch.map (pullback.snd ρ τ))
       (Tsch.map ρ) (Tsch.map τ) := (IsPullback.of_hasPullback ρ τ).map Tsch
-  have hρlft : LocallyOfFiniteType (Tsch.map ρ) :=
+  have hρlft : AlgebraicGeometry.LocallyOfFiniteType (Tsch.map ρ) :=
     hq Q V a (𝟙 _) ρ het ((isEtale_iff_presheaf_of_yoneda B S hS _).mp (isEtale_id B S hS _))
       (by rw [Category.comp_id, hρ])
-  have : Flat (Tsch.map (pullback.fst ρ τ)) :=
-    MorphismProperty.of_isPullback (P := @Flat) hsch.flip inferInstance
-  have : IsPreimmersion (Tsch.map (pullback.fst ρ τ)) :=
-    MorphismProperty.of_isPullback (P := @IsPreimmersion) hsch.flip inferInstance
-  have : LocallyOfFiniteType (Tsch.map (pullback.snd ρ τ)) :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) hsch hρlft
+  have : AlgebraicGeometry.Flat (Tsch.map (pullback.fst ρ τ)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hsch.flip inferInstance
+  have : AlgebraicGeometry.IsPreimmersion (Tsch.map (pullback.fst ρ τ)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsPreimmersion) hsch.flip inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (Tsch.map (pullback.snd ρ τ)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType) hsch hρlft
   exact isRegular_of_isIso_stalkMap (Tsch.map (pullback.fst ρ τ))
     (fun y => isIso_stalkMap_of_flat_isPreimmersion _ y)
-    (LocallyOfFiniteType.isLocallyNoetherian (Tsch.map (pullback.snd ρ τ))) hQ
+    (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Tsch.map (pullback.snd ρ τ))) hQ
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

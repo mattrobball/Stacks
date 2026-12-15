@@ -22,16 +22,18 @@ of base changes agree; by the faithfulness clause for those systems they hold at
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hL : HasSiteLimit B S hS D)
@@ -108,7 +110,7 @@ section Triple
 
 /-- The triple product `U_m ×_{X_m} U_m ×_{X_m} U_m` of the chart of a stage. -/
 noncomputable abbrev chartTriple : AlgebraicSpaces B S hS :=
-  ⟨pullback (stageChartPairSnd B S hS D hD C m).hom (stageChartPairFst B S hS D hD C m).hom,
+  ⟨Limits.pullback (stageChartPairSnd B S hS D hD C m).hom (stageChartPairFst B S hS D hD C m).hom,
     isAlgebraicSpace_pullback B S hS _ _ (stageChartPair B S hS D hD C m).property
       (stageChartPair B S hS D hD C m).property (schemeSpace (C.siteDiagram.obj m)).property⟩
 
@@ -378,7 +380,7 @@ theorem exists_stage_cocycle
     (hψ : IsTwistedTransition (chartLimitMap B S hS D hL C L) π η
       (stageChartPairFst B S hS D hD C m) (stageChartPairSnd B S hS D hD C m)
       (schemeSpaceMap (coneLeg B S hS C.siteDiagram L.cone m)) u hπ ψ)
-    (hG : G.IsFinitePresentationOnSite) {R : AlgebraicSpaces B S hS}
+    (hG : (SheafOfModules.IsFinitePresentationOnSite G)) {R : AlgebraicSpaces B S hS}
     (hRqc : IsQuasiCompactSpace B S hS R.obj)
     (r : R ⟶ stageAlgebraicSpace B S hS D hD m.left) (x y z : R ⟶ schemeSpace (C.siteDiagram.obj m))
     (hx : x ≫ chartStageMap B S hS D hD U₀ f₀ C m = r)
@@ -420,7 +422,7 @@ theorem exists_stage_diag
     (hψ : IsTwistedTransition (chartLimitMap B S hS D hL C L) π η
       (stageChartPairFst B S hS D hD C m) (stageChartPairSnd B S hS D hD C m)
       (schemeSpaceMap (coneLeg B S hS C.siteDiagram L.cone m)) u hπ ψ)
-    (hG : G.IsFinitePresentationOnSite) {R : AlgebraicSpaces B S hS}
+    (hG : (SheafOfModules.IsFinitePresentationOnSite G)) {R : AlgebraicSpaces B S hS}
     (hRqc : IsQuasiCompactSpace B S hS R.obj)
     (r : R ⟶ stageAlgebraicSpace B S hS D hD m.left) (x : R ⟶ schemeSpace (C.siteDiagram.obj m))
     (hx : x ≫ chartStageMap B S hS D hD U₀ f₀ C m = r) :
@@ -447,3 +449,4 @@ end StageCocycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,12 +46,14 @@ identified with the invariants of `I` on the factor containing `q`.
 * [Stacks Project, Tag 0BST](https://stacks.math.columbia.edu/tag/0BST)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MulSemiringAction
+open scoped _root_.MulSemiringAction
 
 open scoped Pointwise
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 section
 
@@ -264,7 +266,7 @@ private lemma etale_localization_fixedPoints_of_orthogonalIdempotents
     hcid heqmap hsur
   exact Algebra.Etale.of_isLocalizationAway c
 
-open AlgebraicGeometry CategoryTheory in
+open _root_.AlgebraicGeometry _root_.CategoryTheory in
 /-- In a tower `A → B → T` with both `A → T` and `B → T` étale, the map `A → B` is étale at the
 contraction to `B` of any prime of `T`. -/
 private lemma exists_etale_localization_of_etale_tower
@@ -1073,3 +1075,4 @@ public theorem exists_etale_away_fixedPoints_inertia (q : Ideal R) [q.IsPrime] :
 end MulSemiringAction
 
 end
+end Stacks

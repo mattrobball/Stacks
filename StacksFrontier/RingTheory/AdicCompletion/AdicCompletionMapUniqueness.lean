@@ -40,6 +40,7 @@ needed on the target side, and that inclusion holds with no finiteness hypothesi
 isolated as `evalₐ_eq_zero_of_mem_map_algebraMap` precisely so that `I.FG` is not required.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -160,3 +161,4 @@ theorem sub_mem_of_apply_algebraMap_sub_mem {A C : Type u} [CommRing A] [CommRin
     (hbase a)
 
 end
+end Stacks

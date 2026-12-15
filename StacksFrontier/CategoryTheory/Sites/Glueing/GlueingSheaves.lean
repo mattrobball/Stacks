@@ -95,13 +95,15 @@ same functor and tag 04TS the resulting equivalence of categories.
 -/
 
 
+namespace Stacks
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
 section
 
 universe t v' u' v u w
-open CategoryTheory Limits
-open CategoryTheory Limits Opposite Pseudofunctor.LocallyDiscreteOpToCat
+open CategoryTheory _root_.CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits Opposite Pseudofunctor.LocallyDiscreteOpToCat
 
 namespace Stacks.SheafGluing.DescentDataEssSurj
 
@@ -911,12 +913,13 @@ faithfulness) and tag 04TR (essential surjectivity).
 
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
 section
 
 universe t v' u' v u w₁ w₂
-open CategoryTheory Limits
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits Opposite
 
 namespace Stacks.SheafGluing.DescentEquivalence
 
@@ -1050,3 +1053,4 @@ end
 end
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

@@ -62,25 +62,27 @@ be closed, and the set-theoretic fibre over a point is closed exactly when the p
 * [Stacks Project, Tag 0B2L](https://stacks.math.columbia.edu/tag/0B2L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Set TopologicalSpace
+open _root_.CategoryTheory _root_.Set _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The dimension of a reduced induced subscheme -/
 
 /-- The dimension of the reduced induced subscheme on a closed subset is the dimension of that
 subset. -/
-public theorem topologicalKrullDim_subscheme_vanishingIdeal {X : Scheme.{u}}
+public theorem topologicalKrullDim_subscheme_vanishingIdeal {X : AlgebraicGeometry.Scheme.{u}}
     (Z : Closeds X) :
-    topologicalKrullDim (Scheme.IdealSheafData.vanishingIdeal Z).subscheme =
+    topologicalKrullDim (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subscheme =
       topologicalKrullDim (Z : Set X) := by
   rw [Stacks.Chow.topologicalKrullDim_subscheme]
   exact congrArg (fun s : Set X => topologicalKrullDim (↥s))
-    (Scheme.IdealSheafData.coe_support_vanishingIdeal Z)
+    (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal Z)
 
 /-! ### Bookkeeping between `WithBot ℕ∞` and `ℕ` -/
 
@@ -170,35 +172,35 @@ morphism of schemes of finite type over a field with `Y` irreducible of dimensio
 `C ⊆ X` be irreducible closed of dimension at most `m`. Then over a nonempty open subset of `Y`
 the piece `C` meets every fibre in dimension at most `m - n`, stated additively. -/
 public theorem exists_nonempty_open_topologicalKrullDim_inter_fiber_le
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY] [CompactSpace X] [IrreducibleSpace Y]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY] [CompactSpace X] [IrreducibleSpace Y]
     (g : X ⟶ Y) (hg : g ≫ pY = pX) {C : Set X} (hCcl : IsClosed C) (hCirr : IsIrreducible C)
     {m n : ℕ} (hC : topologicalKrullDim C ≤ (m : WithBot ℕ∞))
     (hY : topologicalKrullDim Y = (n : WithBot ℕ∞)) :
     ∃ U : Set Y, IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U,
       topologicalKrullDim (C ∩ g.base ⁻¹' {p} : Set X) + (n : WithBot ℕ∞) ≤
         (m : WithBot ℕ∞) := by
-  have : LocallyOfFiniteType (g ≫ pY) := hg ▸ inferInstance
-  have : LocallyOfFiniteType g := locallyOfFiniteType_of_comp g pY
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ pY) := hg ▸ inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := AlgebraicGeometry.locallyOfFiniteType_of_comp g pY
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   -- the reduced induced structure on the piece
-  set I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨C, hCcl⟩ with hI
-  set D : Scheme.{u} := I.subscheme with hD
+  set I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨C, hCcl⟩ with hI
+  set D : AlgebraicGeometry.Scheme.{u} := I.subscheme with hD
   set ι : D ⟶ X := I.subschemeι with hιdef
   have hrange : Set.range ι.base = C :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal ⟨C, hCcl⟩
-  have : IsClosedImmersion ι := inferInstanceAs (IsClosedImmersion I.subschemeι)
+  have : AlgebraicGeometry.IsClosedImmersion ι := inferInstanceAs (AlgebraicGeometry.IsClosedImmersion I.subschemeι)
   have : IrreducibleSpace D :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme X I (hrange ▸ hCirr)
   have : CompactSpace D := StacksTag09NX.compactSpace_of_isClosedImmersion ι
-  have : IsNoetherian D := StacksTag09NX.isNoetherian_subscheme I
-  set pD : D ⟶ Spec (.of k) := ι ≫ pX with hpD
-  have : LocallyOfFiniteType pD := by rw [hpD]; infer_instance
+  have : AlgebraicGeometry.IsNoetherian D := StacksTag09NX.isNoetherian_subscheme I
+  set pD : D ⟶ AlgebraicGeometry.Spec (.of k) := ι ≫ pX with hpD
+  have : AlgebraicGeometry.LocallyOfFiniteType pD := by rw [hpD]; infer_instance
   set gD : D ⟶ Y := ι ≫ g with hgD
   have hgDbase : gD ≫ pY = pD := by rw [hgD, hpD, Category.assoc, hg]
-  have : LocallyOfFiniteType gD := by rw [hgD]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType gD := by rw [hgD]; infer_instance
   have hdimD : topologicalKrullDim D ≤ (m : WithBot ℕ∞) := by
     rw [hD, hI, topologicalKrullDim_subscheme_vanishingIdeal]
     exact hC
@@ -213,7 +215,7 @@ public theorem exists_nonempty_open_topologicalKrullDim_inter_fiber_le
     rw [hpre, Set.image_preimage_eq_inter_range, hrange, Set.inter_comm]
   by_cases hdom : closure (Set.range gD.base) = Set.univ
   · -- the piece dominates the target: Tag 0B2L gives the generic fibre, Tag 05F7 the open
-    have : QuasiCompact gD := inferInstance
+    have : AlgebraicGeometry.QuasiCompact gD := inferInstance
     set η : D := genericPoint D with hη
     have hηspec : IsGenericPoint η Set.univ := genericPoint_spec D
     have himg : IsGenericPoint (gD.base η) Set.univ := by
@@ -229,7 +231,7 @@ public theorem exists_nonempty_open_topologicalKrullDim_inter_fiber_le
       simp only [Closeds.coe_closure, Closeds.coe_top, Set.mem_univ, iff_true]
       rw [hdom]; trivial
     have hdimimg : topologicalKrullDim
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure (Set.range gD.base))).subscheme = (n : WithBot ℕ∞) := by
       rw [hclosedsEq, topologicalKrullDim_subscheme_vanishingIdeal]
       refine Eq.trans ?_ hY
@@ -247,9 +249,9 @@ public theorem exists_nonempty_open_topologicalKrullDim_inter_fiber_le
       rw [hdom, topologicalKrullDim_univ, hY] at hle
       exact le_toNat_unbotD hle hdimD
     have hnn : (WithBot.unbotD 0 ((n : ℕ) : WithBot ℕ∞)).toNat = n := by simp
-    have hgen' : gD.fiberDimension (gD.base η) ≤ ((d - n : ℕ) : WithBot ℕ∞) := by
+    have hgen' : (Scheme.Hom.fiberDimension gD (gD.base η)) ≤ ((d - n : ℕ) : WithBot ℕ∞) := by
       refine le_of_eq ?_
-      rw [show gD.fiberDimension (gD.base η) =
+      rw [show (Scheme.Hom.fiberDimension gD) (gD.base η) =
         topologicalKrullDim (gD.fiber (gD.base η)) from rfl, hgen, hnn]
     obtain ⟨W, hWne, hWdim⟩ :=
       exists_nonempty_open_fiberDimension_le gD (d - n) (gD.base η) himg hgen'
@@ -276,9 +278,9 @@ public theorem exists_nonempty_open_topologicalKrullDim_inter_fiber_le
 subset of an irreducible target of dimension `n`, every fibre of a morphism from a quasi-compact
 source of finite type and dimension at most `m` has dimension at most `m - n`. -/
 public theorem exists_nonempty_open_topologicalKrullDim_fiber_le
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY] [CompactSpace X] [IrreducibleSpace Y]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY] [CompactSpace X] [IrreducibleSpace Y]
     (g : X ⟶ Y) (hg : g ≫ pY = pX)
     {m n : ℕ} (hX : topologicalKrullDim X ≤ (m : WithBot ℕ∞))
     (hY : topologicalKrullDim Y = (n : WithBot ℕ∞)) :
@@ -288,8 +290,8 @@ public theorem exists_nonempty_open_topologicalKrullDim_fiber_le
         topologicalKrullDim (C ∩ g.base ⁻¹' {p} : Set X) + (n : WithBot ℕ∞) ≤
           (m : WithBot ℕ∞) := by
   classical
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨S, hSfin, hScl, hSirr, hSuniv⟩ :=
     NoetherianSpace.exists_finite_set_isClosed_irreducible (isClosed_univ (X := X))
   -- one nonempty open for each piece
@@ -314,9 +316,9 @@ dimension at most `m` and `Y` irreducible of dimension `n`. Then over a nonempty
 `Y` the closure of the image under `h` of the fibre of `g` over a closed point has dimension at
 most `m - n`. -/
 public theorem exists_nonempty_open_topologicalKrullDim_closure_image_fiber_le
-    (k : Type u) [Field k] {X Y W : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pW : W ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY] [LocallyOfFiniteType pW]
+    (k : Type u) [Field k] {X Y W : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pW : W ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.LocallyOfFiniteType pW]
     [CompactSpace X] [IrreducibleSpace Y]
     (g : X ⟶ Y) (hg : g ≫ pY = pX) (h : X ⟶ W) (hh : h ≫ pW = pX)
     {m n : ℕ} (hX : topologicalKrullDim X ≤ (m : WithBot ℕ∞))
@@ -324,8 +326,8 @@ public theorem exists_nonempty_open_topologicalKrullDim_closure_image_fiber_le
     ∃ U : Set Y, IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, IsClosed ({p} : Set Y) →
       topologicalKrullDim (closure (h.base '' (g.base ⁻¹' {p})) : Set W) +
         (n : WithBot ℕ∞) ≤ (m : WithBot ℕ∞) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨U, hUopen, hUne, S, hSfin, hScl, hSuniv, hdim⟩ :=
     exists_nonempty_open_topologicalKrullDim_fiber_le k pX pY g hg hX hY
   refine ⟨U, hUopen, hUne, fun p hp hpcl => ?_⟩
@@ -345,9 +347,10 @@ public theorem exists_nonempty_open_topologicalKrullDim_closure_image_fiber_le
     (closure_minimal (Set.singleton_subset_iff.mpr hyC) isClosed_closure))
     (le_refl ((n : ℕ) : WithBot ℕ∞))) ?_
   exact le_trans (add_le_add (topologicalKrullDim_closure_image_le k h pX pW hh
-    ((hScl C hCS).inter (hpcl.preimage (Scheme.Hom.continuous g))))
+    ((hScl C hCS).inter (hpcl.preimage (AlgebraicGeometry.Scheme.Hom.continuous g))))
     (le_refl ((n : ℕ) : WithBot ℕ∞))) (hdim p hp C hCS)
 
 end AlgebraicGeometry
 
 end
+end Stacks

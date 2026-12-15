@@ -87,7 +87,7 @@ theorem torsionSheafProperty_etaleModuleForget_obj_of_isTorsionEtaleModule
 end Torsion
 
 variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **Part (3) of Stacks 0G2A on `D⁺_tors`, upper bound.** If `Y` is quasi-compact there is `N`
 such that `Rf_!` carries every object of `D⁺(X_étale, Λ)` with torsion cohomology sheaves vanishing

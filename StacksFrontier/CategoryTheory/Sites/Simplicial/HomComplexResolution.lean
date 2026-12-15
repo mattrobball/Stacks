@@ -47,13 +47,15 @@ of `T[0]`, the two being identified by
 `Stacks.Cohomology.Locality.homComplexSingleIsoCoyoneda`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
   (P : ChainComplex A ℕ) (T : A) (ε : P ⟶ (ChainComplex.single₀ A).obj T)
@@ -99,7 +101,7 @@ precomposition with the augmentation of the resolution, read through the identif
 complex out of the resolution with the product total complex of the double complex
 `Hom(P_p, I^q)`. -/
 def resolutionToProductTotal (I : CochainComplex A ℤ) :
-    coyonedaComplex T I ⟶ (homProductDoubleComplex P I).productTotal :=
+    coyonedaComplex T I ⟶ (HomologicalComplex₂.productTotal (homProductDoubleComplex P I)) :=
   (Stacks.Cohomology.Locality.homComplexSingleIsoCoyoneda T I).inv ≫
     CochainComplex.HomComplex.homComplexMap (resolutionCochainAugmentation P T ε) (𝟙 I) ≫
       (homProductTotalIso P I).hom
@@ -118,3 +120,4 @@ instance quasiIso_resolutionToProductTotal [QuasiIso ε] (I : CochainComplex A �
 end CochainComplex
 
 end
+end Stacks

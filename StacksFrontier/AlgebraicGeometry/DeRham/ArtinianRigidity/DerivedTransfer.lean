@@ -29,13 +29,13 @@ sections over a basis of opens.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open Stacks.DeRhamDirectImage Stacks.DeRhamSmooth Stacks.DeRhamPullback RingedSpaceModuleAdjunction
+open Stacks.DeRhamDirectImage Stacks.DeRhamSmooth Stacks.DeRhamPullback _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.HigherDirectImage Stacks.Cohomology.ModulePushforwardComparison
 open Stacks.Cohomology.LerayLowDegree
 
@@ -48,12 +48,12 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 
 /-- The direct image of sheaves of modules along a morphism of ringed spaces is additive. -/
 local instance pushforward_additive' {A B : RingedSpace.{u}} (φ : A ⟶ B) :
-    (_root_.pushforward φ).Additive :=
+    (pushforward φ).Additive :=
   Stacks.Cohomology.DerivedDirectImageComposition.pushforward_additive φ
 
 /-- The direct image of sheaves of modules is left exact. -/
 local instance pushforward_preservesFiniteLimits' {A B : RingedSpace.{u}} (φ : A ⟶ B) :
-    PreservesFiniteLimits (_root_.pushforward φ) :=
+    PreservesFiniteLimits (pushforward φ) :=
   Stacks.Cohomology.ModulePushforwardComparison.modulePushforward_preservesFiniteLimits φ
 
 /-- A faithful functor preserving zero morphisms reflects zero objects. -/
@@ -68,34 +68,34 @@ variable {W X S : Scheme.{u}} (q : W ⟶ X) (f : X ⟶ S)
 /-- **The terms of the de Rham complex of `W` are acyclic for the direct image along
 `(W, (q ≫ f)^{-1}𝒪_S) ⟶ (X, f^{-1}𝒪_S)`** when `q` is affine. -/
 theorem rightAcyclic_pushforward_relativeBase [IsAffineHom q] (n : ℕ) :
-    (_root_.pushforward (relativeBase q f)).rightAcyclic
-      ((Scheme.Hom.deRhamComplex (q ≫ f)).X n) := by
+    (CategoryTheory.Functor.rightAcyclic (pushforward (relativeBase q f))
+      ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (q ≫ f)).X n)) := by
   refine (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived _ _).2
     fun p hp => ?_
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (q ≫ f) n
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (q ≫ f) n
   have hab := (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived _ _).1
     (rightAcyclic_abelianPushforward_toSheaf_of_isAffineHom
-      q (Scheme.Hom.relativeDifferentialForms (q ≫ f) (n : ℤ))) p hp
+      q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (q ≫ f) (n : ℤ))) p hp
   have hiso := (rightDerived_modulePushforward_forget_iso
-    (relativeBase q f) p).app ((Scheme.Hom.deRhamComplex (q ≫ f)).X n)
+    (relativeBase q f) p).app ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (q ≫ f)).X n)
   have hz := IsZero.of_iso hab hiso
   exact isZero_of_faithful (SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f))) hz
 
 /-- The direct image of the extended de Rham complex is the extension of the direct image. -/
 def pushforwardExtendIso :
-    (HomologicalComplex.extend (((_root_.pushforward (relativeBase q f)).mapHomologicalComplex
-      (ComplexShape.up ℕ)).obj (Scheme.Hom.deRhamComplex (q ≫ f))) ComplexShape.embeddingUpNat) ≅
-      ((_root_.pushforward (relativeBase q f)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+    (HomologicalComplex.extend (((pushforward (relativeBase q f)).mapHomologicalComplex
+      (ComplexShape.up ℕ)).obj (AlgebraicGeometry.Scheme.Hom.deRhamComplex (q ≫ f))) ComplexShape.embeddingUpNat) ≅
+      ((pushforward (relativeBase q f)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (deRhamCochainComplex (q ≫ f)) :=
-  HomologicalComplex.mapHomologicalComplexExtendIso (_root_.pushforward (relativeBase q f))
+  HomologicalComplex.mapHomologicalComplexExtendIso (pushforward (relativeBase q f))
     (show CochainComplex (Modules (inverseImageBase (q ≫ f))) ℕ from
-      Scheme.Hom.deRhamComplex (q ≫ f)) ComplexShape.embeddingUpNat
+      AlgebraicGeometry.Scheme.Hom.deRhamComplex (q ≫ f)) ComplexShape.embeddingUpNat
 
 /-- The de Rham complex of `X` over `S` mapped to the direct image of the de Rham complex of `W`,
 as `ℤ`-indexed complexes of `f^{-1}𝒪_S`-modules. -/
 def deRhamPushforwardInt :
     deRhamCochainComplex f ⟶
-      ((_root_.pushforward (relativeBase q f)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      ((pushforward (relativeBase q f)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (deRhamCochainComplex (q ≫ f)) :=
   HomologicalComplex.extendMap (deRhamPushforwardChain q f) ComplexShape.embeddingUpNat ≫
     (pushforwardExtendIso q f).hom
@@ -112,7 +112,7 @@ theorem quasiIso_deRhamPushforwardInt (h : QuasiIso (deRhamPushforwardChain q f)
 /-- Every term of the direct image complex is acyclic: the terms of the `ℤ`-indexed de Rham
 complex of `W` are acyclic for the direct image along `relativeBase q f`. -/
 theorem rightAcyclic_pushforward_relativeBase_int [IsAffineHom q] (n : ℤ) :
-    (_root_.pushforward (relativeBase q f)).rightAcyclic ((deRhamCochainComplex (q ≫ f)).X n) := by
+    (CategoryTheory.Functor.rightAcyclic (pushforward (relativeBase q f)) ((deRhamCochainComplex (q ≫ f)).X n)) := by
   rcases Int.lt_or_le n 0 with hn | hn
   · exact Stacks.RightAcyclicProduct.rightAcyclic_of_isZero _
       (HomologicalComplex.isZero_extend_X _ _ n (fun i hi => by
@@ -130,8 +130,8 @@ def relativePushforwardCompIso (g : inverseImageBase (q ≫ f) ⟶ S.toRingedSpa
     (hg : relativeBase q f ≫ inverseImageBaseProjection f = g)
     (Y : DerivedCategory.Plus (Modules (inverseImageBase (q ≫ f)))) :
     (relativePushforward f).rightDerivedFunctorPlus.obj
-        ((_root_.pushforward (relativeBase q f)).rightDerivedFunctorPlus.obj Y) ≅
-      (_root_.pushforward g).rightDerivedFunctorPlus.obj Y := by
+        ((pushforward (relativeBase q f)).rightDerivedFunctorPlus.obj Y) ≅
+      (pushforward g).rightDerivedFunctorPlus.obj Y := by
   subst hg
   exact (higherDirectImagesCompIso (relativeBase q f) (inverseImageBaseProjection f)).app Y
 
@@ -141,7 +141,7 @@ abbrev deRhamPlus : CochainComplex.Plus (Modules (inverseImageBase (q ≫ f))) :
 
 /-- The direct image of the de Rham complex of `W`, as a bounded below complex. -/
 abbrev deRhamPushforwardPlus : CochainComplex.Plus (Modules (inverseImageBase f)) :=
-  ⟨((_root_.pushforward (relativeBase q f)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+  ⟨((pushforward (relativeBase q f)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
     (deRhamCochainComplex (q ≫ f)), 0, inferInstance⟩
 
 /-- The de Rham complex of `X` as a bounded below complex. -/
@@ -166,12 +166,12 @@ theorem isIso_Q_map_deRhamPushforwardInt (h : QuasiIso (deRhamPushforwardChain q
 category, localized. -/
 def qPushforwardIso :
     DerivedCategory.Plus.Q.obj (deRhamPushforwardPlus q f) ≅
-      ((_root_.pushforward (relativeBase q f)).mapHomotopyCategoryPlus ⋙
+      ((pushforward (relativeBase q f)).mapHomotopyCategoryPlus ⋙
         DerivedCategory.Plus.Qh).obj
         ((HomotopyCategory.Plus.quotient _).obj (deRhamPlus q f)) :=
   DerivedCategory.Plus.ι.preimageIso
     ((DerivedCategory.quotientCompQhIso _).app
-      (((_root_.pushforward (relativeBase q f)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      (((pushforward (relativeBase q f)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (deRhamCochainComplex (q ≫ f)))).symm
 
 /-- The localization of a bounded below complex through the homotopy category. -/
@@ -187,7 +187,7 @@ theorem quasiIso_deRhamPushforwardChain_of_sections {𝔅 : Set X.Opens}
     (h𝔅 : TopologicalSpace.Opens.IsBasis 𝔅)
     (hcomm : q ≫ f = (q ≫ f) ≫ 𝟙 S)
     (h : ∀ U ∈ 𝔅, QuasiIso (((abelianSections.{u, u} X.carrier U).mapHomologicalComplex
-      (ComplexShape.up ℕ)).map (Scheme.Hom.deRhamAbelianPushforwardMap q f (q ≫ f) (𝟙 S) hcomm))) :
+      (ComplexShape.up ℕ)).map (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap q f (q ≫ f) (𝟙 S) hcomm))) :
     QuasiIso (deRhamPushforwardChain q f) := by
   have hab := Stacks.AbelianSheaves.quasiIso_of_forall_sections_quasiIso_nat _ h𝔅 h
   rw [deRhamAbelianPushforwardMap_eq_toSheaf_map] at hab
@@ -199,7 +199,7 @@ variable [IsAffineHom q]
 `relativeBase q f` is an isomorphism at the de Rham complex of `W`, i.e. `q_*Ω^•_{W/S}` computes
 `Rq_*Ω^•_{W/S}`. -/
 theorem isIso_unit_deRhamPlus :
-    IsIso ((_root_.pushforward (relativeBase q f)).rightDerivedFunctorPlusUnith.app
+    IsIso ((pushforward (relativeBase q f)).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient _).obj (deRhamPlus q f))) :=
   CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _
     (rightAcyclic_pushforward_relativeBase_int q f)
@@ -215,9 +215,9 @@ def derivedDeRhamDirectImageIsoOfQuasiIso (h : QuasiIso (deRhamPushforwardChain 
       (asIso (DerivedCategory.Plus.Q.map (X := deRhamPlusBase f) (Y := deRhamPushforwardPlus q f)
           (ObjectProperty.homMk (deRhamPushforwardInt q f))) ≪≫
         qPushforwardIso q f ≪≫
-        asIso ((_root_.pushforward (relativeBase q f)).rightDerivedFunctorPlusUnith.app
+        asIso ((pushforward (relativeBase q f)).rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.quotient _).obj (deRhamPlus q f))) ≪≫
-        (_root_.pushforward (relativeBase q f)).rightDerivedFunctorPlus.mapIso
+        (pushforward (relativeBase q f)).rightDerivedFunctorPlus.mapIso
           (qhQuotientIso (deRhamPlus q f))) ≪≫
     relativePushforwardCompIso q f _ (relativeBase_comp_inverseImageBaseProjection q f)
       (DerivedCategory.Plus.Q.obj (deRhamPlus q f))

@@ -52,15 +52,17 @@ is `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_precomp_iso`, quasi-compactne
 * [Stacks Project, Tag 03XP](https://stacks.math.columbia.edu/tag/03XP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inclusion of a closed subscheme of a representable algebraic space is of finite
 presentation**, when the closed immersion of schemes it comes from is.
@@ -89,3 +91,4 @@ theorem isFinitePresentation_ι_range_yoneda_map {W V : BigFppfOver B S hS} (j :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

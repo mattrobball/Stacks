@@ -47,11 +47,13 @@ tests (2) on `S ⊗[R] S`, which has to fit.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TensorProduct
 
 universe u v
 
 namespace Algebra.IsEpi
+open scoped _root_.Algebra _root_.Algebra.IsEpi
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.IsEpi R S]
   {N₁ N₂ : Type*} [AddCommGroup N₁] [AddCommGroup N₂] [Module R N₁] [Module R N₂]
@@ -101,6 +103,7 @@ theorem Module.Injective.of_isEpi (R : Type*) {S E : Type*} [CommRing R] [CommRi
     exact ⟨{ φ with map_smul' := Algebra.IsEpi.map_smul_of_linearMap φ }, hφ⟩
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
 
@@ -176,3 +179,4 @@ theorem epi_tfae_restrictScalars :
   tfae_finish
 
 end CommRingCat
+end Stacks

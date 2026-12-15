@@ -82,7 +82,7 @@ theorem quasiIso_whiskerRight_extendScalars_of_restrictKFlat (ψ : S →+* R) (h
   obtain ⟨V', q, hV', -, hq, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{u, u} V
   have := hq
   let ext := CochainComplex.extendScalarsLarge.{u, u, u} ψ
-  have hV'R : CochainComplex.KFlat.{u, u} (ext.obj V') := _root_.kFlat_baseChange ψ V' hV'
+  have hV'R : CochainComplex.KFlat.{u, u} (ext.obj V') := kFlat_baseChange ψ V' hV'
   have h1 : QuasiIso (p ▷ ext.obj V') :=
     CochainComplex.DerivedTensor.quasiIso_tright_map.{u, u} (ext.obj V') hV'R p
   have : (ModuleCat.extendScalars.{u, u, u} ψ).PreservesHomology :=

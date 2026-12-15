@@ -58,7 +58,8 @@ proved in `SiteRestriction.EssSurj` and `SiteRestriction.Equivalence`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -94,7 +95,7 @@ private theorem siteObjectOver_post
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {Z : Scheme.{u}} (f : Z ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] :
     AlgebraicGeometry.BigFppfOver B S hS :=
-  siteObjectOver B S hS (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS) f
+  siteObjectOver B S hS (AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS) f
 
 private theorem siteObjectOverFiniteType_post
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -102,7 +103,7 @@ private theorem siteObjectOverFiniteType_post
     (Over.post (X := B.obj hS) B.inclusion).obj
       (siteObjectOverFiniteType B S hS f) = Over.mk f :=
   siteObjectOver_post B S hS
-    (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS) f
+    (AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS) f
 
 private theorem contains_domain_of_post_eq
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -312,7 +313,7 @@ private structure ChosenCartesianLift
 
 @[implicit_reducible] private noncomputable def chosenCartesianLift
     {A : Type*} [Category A] {C : Type*} [Category C]
-    (p : A ⥤ C) (hp : p.IsFiberedInGroupoids)
+    (p : A ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {V U : C} (f : V ⟶ U) (x : A) (hx : p.obj x = U) :
     ChosenCartesianLift p f x hx := by
   let y := Classical.choose (hp.exists_lift f x hx)
@@ -346,7 +347,7 @@ private theorem schemeMap_eq_iff {C : Type*} [Category C] {S : Scheme.{u}}
 
 private theorem cartesian_cancel
     {C : Type*} [Category C] {D : Type*} [Category D]
-    (p : C ⥤ D) (hp : p.IsFiberedInGroupoids)
+    (p : C ⥤ D) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {x y z : C} (r : y ⟶ z) {f g : x ⟶ y}
     (hb : p.map f = p.map g) (h : f ≫ r = g ≫ r) : f = g := by
   have : p.IsStronglyCartesian (p.map r) r := hp.isStronglyCartesian_homLift _ _
@@ -614,7 +615,7 @@ private theorem contains_changedBase
       (Spec.map (CommRingCat.ofHom (deformationProjection T iΛ B hS p x₀ hx₀ a))) := hfinite.1
   have : QuasiCompact
       (Spec.map (CommRingCat.ofHom (deformationProjection T iΛ B hS p x₀ hx₀ a))) := hfinite.2
-  exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+  exact AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
     (Spec.map (CommRingCat.ofHom (deformationProjection T iΛ B hS p x₀ hx₀ a))) hZ₀
 
 @[implicit_reducible] private noncomputable def siteObjectOverChangedBase
@@ -663,7 +664,7 @@ private theorem siteObjectOverChangedBase_post
       (contains_changedBase T iΛ B hS p x₀ hx₀ a) hZ₀ fₗ f₀ g hg ≫ e.hom
 
 @[implicit_reducible] private noncomputable def changedBaseLift
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (a : Deformation.ChangeOfFieldsCategory T
       (Deformation.Artin.predeformationCategory iΛ
         (p ⋙ Over.post B.inclusion) x₀ hx₀).projection) :
@@ -677,7 +678,7 @@ private theorem siteObjectOverChangedBase_post
       (p ⋙ Over.post B.inclusion) x₀ hx₀).objects a.fst).point rfl
 
 private theorem changedBaseLift_base
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (a : Deformation.ChangeOfFieldsCategory T
       (Deformation.Artin.predeformationCategory iΛ
         (p ⋙ Over.post B.inclusion) x₀ hx₀).projection) :
@@ -790,3 +791,4 @@ private theorem extendedPointToChangedBase_base
 end Construction
 
 end Deformation.Artin.Site
+end Stacks

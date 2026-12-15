@@ -44,9 +44,9 @@ variable (Z : RingedSpace.{u, u})
 
 /-- **The transpose of `x : C ⟶ R𝓗om(K, K)` is an isomorphism** as soon as `φ ↦ x ≫ R𝓗om(K, φ)`
 is a bijection onto every target. -/
-theorem isIso_sheafHomEvalEquiv_of_bijective {C K : DerivedCategory (Mod Z.sheaf)}
+theorem isIso_sheafHomEvalEquiv_of_bijective {C K : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)}
     (x : C ⟶ sheafHomObj Z K K)
-    (hx : ∀ T : DerivedCategory (Mod Z.sheaf), Function.Bijective (fun φ : K ⟶ T =>
+    (hx : ∀ T : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf), Function.Bijective (fun φ : K ⟶ T =>
       x ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op K)).map φ)) :
     IsIso (sheafHomEvalEquiv Z C K K x) := by
   refine isIso_of_coyoneda_map_bijective _ fun T => ?_
@@ -59,7 +59,7 @@ theorem isIso_sheafHomEvalEquiv_of_bijective {C K : DerivedCategory (Mod Z.sheaf
 
 /-- **If the transpose of `s : C ⟶ R𝓗om(Z₀, Z₀)` is an isomorphism, `χ ↦ s ≫ R𝓗om(Z₀, χ)` is
 injective**: its transpose is the transpose of `s` followed by `χ`. -/
-theorem injective_comp_map_of_isIso {C Z₀ Z' : DerivedCategory (Mod Z.sheaf)}
+theorem injective_comp_map_of_isIso {C Z₀ Z' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)}
     (s : C ⟶ sheafHomObj Z Z₀ Z₀) (hs : IsIso (sheafHomEvalEquiv Z C Z₀ Z₀ s)) :
     Function.Injective (fun χ : Z₀ ⟶ Z' =>
       s ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op Z₀)).map χ) := by
@@ -69,7 +69,7 @@ theorem injective_comp_map_of_isIso {C Z₀ Z' : DerivedCategory (Mod Z.sheaf)}
   exact (cancel_epi _).1 h'
 
 /-- Postcomposition with `R𝓗om(Z₀, -)` after a fixed morphism is additive. -/
-theorem comp_map_add {C Z₀ Z' : DerivedCategory (Mod Z.sheaf)} (s : C ⟶ sheafHomObj Z Z₀ Z₀)
+theorem comp_map_add {C Z₀ Z' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (s : C ⟶ sheafHomObj Z Z₀ Z₀)
     (χ χ' : Z₀ ⟶ Z') :
     s ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op Z₀)).map (χ + χ') =
       s ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op Z₀)).map χ +
@@ -80,7 +80,7 @@ theorem comp_map_add {C Z₀ Z' : DerivedCategory (Mod Z.sheaf)} (s : C ⟶ shea
   rw [Functor.map_add, Preadditive.comp_add]
 
 /-- The flip of the middle two factors is an isomorphism. -/
-instance isIso_middleFour (H G A B : DerivedCategory (Mod Z.sheaf)) :
+instance isIso_middleFour (H G A B : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     IsIso (middleFour Z H G A B) := by
   let := canonicalDerivedMonoidal Z.sheaf
   let := canonicalDerivedSymmetric Z.sheaf
@@ -104,8 +104,8 @@ transposes and an isomorphism `u : E ⟶ Lp^*C ⊗^𝐋 Lq^*D`, the transpose of
 `u ≫ (Lp^*x ⊗ Lq^*y) ≫ boxSheafHomMap` is an isomorphism.  By
 `Stacks.Cohomology.DerivedKunnethExt.sheafHomEvalEquiv_tensorMap_comp_boxSheafHomMap` it is a
 composite of isomorphisms. -/
-theorem isIso_sheafHomEvalEquiv_boxSheafHomMap {C K : DerivedCategory (Mod X.sheaf)}
-    {D M : DerivedCategory (Mod Y.sheaf)} {E : DerivedCategory (Mod W.sheaf)}
+theorem isIso_sheafHomEvalEquiv_boxSheafHomMap {C K : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)}
+    {D M : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)} {E : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod W.sheaf)}
     (x : C ⟶ sheafHomObj X K K) (y : D ⟶ sheafHomObj Y M M)
     (u : E ⟶ tensorObj W ((derivedPullbackFunctor p).obj C) ((derivedPullbackFunctor q).obj D))
     [IsIso u] [IsIso (sheafHomEvalEquiv X C K K x)] [IsIso (sheafHomEvalEquiv Y D M M y)] :
@@ -125,16 +125,16 @@ and `y : D ⟶ R𝓗om(M, M)` on `Y` such that `φ ↦ x ≫ R𝓗om(K, φ)` and
 bijections onto every target, and an isomorphism `u`, the map
 `χ ↦ (u ≫ (Lp^*x ⊗ Lq^*y) ≫ boxSheafHomMap) ≫ R𝓗om(K ⊠ M, χ)` is injective.  The statement
 mentions only composites, so it can be read at any spelling of the objects. -/
-theorem injective_comp_map_boxSheafHomMap {C K : DerivedCategory (Mod X.sheaf)}
-    {D M : DerivedCategory (Mod Y.sheaf)} {E : DerivedCategory (Mod W.sheaf)}
+theorem injective_comp_map_boxSheafHomMap {C K : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)}
+    {D M : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)} {E : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod W.sheaf)}
     (x : C ⟶ sheafHomObj X K K) (y : D ⟶ sheafHomObj Y M M)
     (u : E ⟶ tensorObj W ((derivedPullbackFunctor p).obj C) ((derivedPullbackFunctor q).obj D))
     (hu : IsIso u)
-    (hx : ∀ T : DerivedCategory (Mod X.sheaf), Function.Bijective (fun φ : K ⟶ T =>
+    (hx : ∀ T : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf), Function.Bijective (fun φ : K ⟶ T =>
       x ≫ ((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op K)).map φ))
-    (hy : ∀ T : DerivedCategory (Mod Y.sheaf), Function.Bijective (fun ψ : M ⟶ T =>
+    (hy : ∀ T : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf), Function.Bijective (fun ψ : M ⟶ T =>
       y ≫ ((Stacks.SheafOfModules.derivedSheafHom Y.sheaf).obj (op M)).map ψ))
-    (Z' : DerivedCategory (Mod W.sheaf)) :
+    (Z' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod W.sheaf)) :
     Function.Injective (fun χ : boxProd p q K M ⟶ Z' =>
       (u ≫ tensorMap W ((derivedPullbackFunctor p).map x) ((derivedPullbackFunctor q).map y) ≫
         boxSheafHomMap p q K K M M) ≫
@@ -148,8 +148,8 @@ theorem injective_comp_map_boxSheafHomMap {C K : DerivedCategory (Mod X.sheaf)}
 `u ≫ (Lp^*x ⊗ Lq^*y) ≫ boxSheafHomMap` with `R𝓗om(K ⊠ M, φ ⊠ ψ)` moves `φ` and `ψ` onto `x` and
 `y`: this is the naturality of `boxSheafHomMap` in its targets
 (`Stacks.Cohomology.DerivedKunnethExt.boxSheafHomMap_naturality_target`). -/
-theorem comp_boxSheafHomMap_map {C K K' : DerivedCategory (Mod X.sheaf)}
-    {D M M' : DerivedCategory (Mod Y.sheaf)} {E : DerivedCategory (Mod W.sheaf)}
+theorem comp_boxSheafHomMap_map {C K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)}
+    {D M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)} {E : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod W.sheaf)}
     (x : C ⟶ sheafHomObj X K K) (y : D ⟶ sheafHomObj Y M M)
     (u : E ⟶ tensorObj W ((derivedPullbackFunctor p).obj C) ((derivedPullbackFunctor q).obj D))
     (φ : K ⟶ K') (ψ : M ⟶ M') :
@@ -167,8 +167,8 @@ theorem comp_boxSheafHomMap_map {C K K' : DerivedCategory (Mod X.sheaf)}
 
 /-- `comp_boxSheafHomMap_map` with the two composites `x ≫ R𝓗om(K, φ)` and `y ≫ R𝓗om(M, ψ)`
 named. -/
-theorem comp_boxSheafHomMap_map_of_eq {C K K' : DerivedCategory (Mod X.sheaf)}
-    {D M M' : DerivedCategory (Mod Y.sheaf)} {E : DerivedCategory (Mod W.sheaf)}
+theorem comp_boxSheafHomMap_map_of_eq {C K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)}
+    {D M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)} {E : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod W.sheaf)}
     (x : C ⟶ sheafHomObj X K K) (y : D ⟶ sheafHomObj Y M M)
     (u : E ⟶ tensorObj W ((derivedPullbackFunctor p).obj C) ((derivedPullbackFunctor q).obj D))
     (φ : K ⟶ K') (ψ : M ⟶ M') (x' : C ⟶ sheafHomObj X K K') (y' : D ⟶ sheafHomObj Y M M')

@@ -37,6 +37,7 @@ Mathlib.
 * `CochainComplex.isKInjective_reindexBy`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits CategoryTheory.Pretriangulated
@@ -44,6 +45,7 @@ open CategoryTheory Limits CategoryTheory.Pretriangulated
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -58,7 +60,7 @@ the retraction and using the retract identity brings it back. -/
 theorem isKInjective_of_retract {L L' : CochainComplex C ℤ} (ρ : Retract L L')
     [L'.IsKInjective] : L.IsKInjective where
   nonempty_homotopy_zero {_} f hK := by
-    obtain ⟨h⟩ := IsKInjective.nonempty_homotopy_zero (f ≫ ρ.i) hK
+    obtain ⟨h⟩ := _root_.CochainComplex.IsKInjective.nonempty_homotopy_zero (f ≫ ρ.i) hK
     refine ⟨(Homotopy.ofEq ?_).trans ((h.compRight ρ.r).trans (Homotopy.ofEq (zero_comp)))⟩
     rw [Category.assoc, ρ.retract, Category.comp_id]
 
@@ -69,11 +71,11 @@ to the distinguished triangle of the degreewise splitting. -/
 theorem isKInjective_X₂_of_degreewiseSplit (S : ShortComplex (CochainComplex C ℤ))
     (σ : ∀ n, (S.map (HomologicalComplex.eval C (ComplexShape.up ℤ) n)).Splitting)
     [S.X₁.IsKInjective] [S.X₃.IsKInjective] : S.X₂.IsKInjective := by
-  rw [isKInjective_iff_rightOrthogonal]
+  rw [_root_.CochainComplex.isKInjective_iff_rightOrthogonal]
   have h := ObjectProperty.ext_of_isTriangulatedClosed₂'
     (HomotopyCategory.subcategoryAcyclic C).rightOrthogonal
-    (trianglehOfDegreewiseSplit S σ) (trianglehOfDegreewiseSplit_distinguished S σ)
-    (IsKInjective.rightOrthogonal S.X₁) (IsKInjective.rightOrthogonal S.X₃)
+    (_root_.CochainComplex.trianglehOfDegreewiseSplit S σ) (_root_.CochainComplex.trianglehOfDegreewiseSplit_distinguished S σ)
+    (_root_.CochainComplex.IsKInjective.rightOrthogonal S.X₁) (_root_.CochainComplex.IsKInjective.rightOrthogonal S.X₃)
   rwa [ObjectProperty.isoClosure_eq_self] at h
 
 /-- The short complex `X ⟶ X ⊞ Y ⟶ Y` given by the inclusion of the first summand and the
@@ -106,8 +108,9 @@ theorem isKInjective_biprod (L L' : CochainComplex C ℤ) [L.IsKInjective] [L'.I
 to a shift of it. -/
 theorem isKInjective_reindexBy (L : CochainComplex C ℤ) [L.IsKInjective] (k : ℤ) :
     (reindexBy L k).IsKInjective :=
-  isKInjective_of_iso (reindexByIsoShift L k).symm
+  _root_.CochainComplex.isKInjective_of_iso (reindexByIsoShift L k).symm
 
 end CochainComplex
 
 end
+end Stacks

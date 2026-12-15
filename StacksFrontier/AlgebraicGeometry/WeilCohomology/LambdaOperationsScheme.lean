@@ -67,9 +67,10 @@ classes (Tag 0FDK).
 * [Stacks Project, Tag 01CJ](https://stacks.math.columbia.edu/tag/01CJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FiniteLocallyFree
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FiniteLocallyFree
 
 attribute [local instance] SheafOfModules.monoidalSheaves
 attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
@@ -78,8 +79,9 @@ attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 universe u
 
 namespace AlgebraicGeometry.VectorBundleKZero
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {E F G : X.Modules} (f : E ⟶ F) (g : F ⟶ G) (w : f ≫ g = 0)
+variable {X : AlgebraicGeometry.Scheme.{u}} {E F G : X.Modules} (f : E ⟶ F) (g : F ⟶ G) (w : f ≫ g = 0)
 
 /-- **A short exact sequence of `𝒪_X`-modules with finite locally free quotient splits over an
 open neighbourhood of every point**, in the open-subspace spelling of restriction that the
@@ -88,18 +90,18 @@ globalized comparisons of the wedge filtration consume. -/
 theorem exists_nonempty_splitting_openSubspaceShortComplex
     (hS : (ShortComplex.mk f g w).ShortExact)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) G) (x : X) :
-    ∃ U : X.Opens, x ∈ U ∧ Nonempty (_root_.SheafOfModules.openSubspaceShortComplex
+    ∃ U : X.Opens, x ∈ U ∧ Nonempty (SheafOfModules.openSubspaceShortComplex
       (X := X.toRingedSpace) U (T := ShortComplex.mk f g w)).Splitting := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
       (ShortComplex.mk f g w).X₃ := isFiniteLocallyFree_toSheaf hG
   exact (Scheme.Modules.exists_nonempty_splitting_restrict_of_isFiniteLocallyFree _ hS x).imp
     fun U h => ⟨h.1, h.2.map fun sp =>
-      _root_.SheafOfModules.openSubspaceShortComplexSplittingOfRestrictFunctor U sp⟩
+      SheafOfModules.openSubspaceShortComplexSplittingOfRestrictFunctor U sp⟩
 
 /-- The `(p, q)` wedge-product morphism `⋀ᵖ ℰ ⊗ ⋀^q ℱ ⟶ ⋀^{p+q} ℱ` along `f` and the identity of
 `ℱ`, for the chosen packages of exterior algebras. -/
 abbrev exteriorFiltrationWedgeHom (p q : ℕ) :=
-  _root_.SheafOfModules.prodWedgeHom (SheafOfModules.algebras _ E) (SheafOfModules.algebras _ F)
+  SheafOfModules.prodWedgeHom (SheafOfModules.algebras _ E) (SheafOfModules.algebras _ F)
     (SheafOfModules.algebras _ F) f (𝟙 F) p q
 
 /-- The image of `exteriorFiltrationWedgeHom f p q`, the step `Fᵖ` of the filtration of
@@ -135,15 +137,15 @@ theorem exteriorFiltrationStep_succ (k m : ℕ) (hS : (ShortComplex.mk f g w).Sh
         classOf X (exteriorFiltrationStep f (k + 1) m) +
         classOf X (Scheme.Modules.exteriorPower E (k : ℤ)) *
           classOf X (Scheme.Modules.exteriorPower G ((m + 1 : ℕ) : ℤ)) := by
-  have hle := _root_.SheafOfModules.imageSubobject_prodWedgeHom_succ_le
+  have hle := SheafOfModules.imageSubobject_prodWedgeHom_succ_le
     (SheafOfModules.algebras _ E) (SheafOfModules.algebras _ F) f k m
-  have hiso := _root_.SheafOfModules.isIso_exteriorGradedQuotientComparison_of_locally_split
+  have hiso := SheafOfModules.isIso_exteriorGradedQuotientComparison_of_locally_split
     (T := ShortComplex.mk f g w)
     (SheafOfModules.algebras _ E) (SheafOfModules.algebras _ G) (SheafOfModules.algebras _ F)
     hS.exact hS.epi_g k m (exists_nonempty_splitting_openSubspaceShortComplex f g w hS hG)
-  let e := _root_.SheafOfModules.cokernelOfLEIsoExteriorGraded
+  let e := SheafOfModules.cokernelOfLEIsoExteriorGraded
     (SheafOfModules.algebras _ E) (SheafOfModules.algebras _ F) f k m ≪≫
-    (@asIso _ _ _ _ (_root_.SheafOfModules.exteriorGradedQuotientComparison
+    (@asIso _ _ _ _ (SheafOfModules.exteriorGradedQuotientComparison
       (T := ShortComplex.mk f g w)
       (SheafOfModules.algebras _ E) (SheafOfModules.algebras _ G) (SheafOfModules.algebras _ F)
       hS.exact hS.epi_g k m) hiso).symm
@@ -182,7 +184,7 @@ theorem exteriorFiltrationStep_zero_right (n : ℕ) (hS : (ShortComplex.mk f g w
       classOf X (exteriorFiltrationStep f n 0) =
         classOf X (Scheme.Modules.exteriorPower E (n : ℤ)) := by
   have hmono : Mono (exteriorFiltrationWedgeHom f n 0) :=
-    _root_.SheafOfModules.mono_prodWedgeHom_id_right_of_locally_split (T := ShortComplex.mk f g w)
+    SheafOfModules.mono_prodWedgeHom_id_right_of_locally_split (T := ShortComplex.mk f g w)
       (SheafOfModules.algebras _ E) (SheafOfModules.algebras _ F) n 0 rfl
       (exists_nonempty_splitting_openSubspaceShortComplex f g w hS hG)
   let c : exteriorFiltrationStep f n 0 ≅ _ :=
@@ -205,7 +207,7 @@ theorem exteriorFiltrationStep_zero_left (n : ℕ)
       classOf X (exteriorFiltrationStep f 0 n) =
         classOf X (Scheme.Modules.exteriorPower F (n : ℤ)) := by
   have h₁ : Epi (C := X.Modules) (exteriorFiltrationWedgeHom f 0 n) :=
-    _root_.SheafOfModules.epi_prodWedgeHom_zero_left _ _ f n
+    SheafOfModules.epi_prodWedgeHom_zero_left _ _ f n
   have h₂ : Epi (C := X.Modules) (exteriorFiltrationStepSubobject f 0 n).arrow :=
     @epi_of_epi_fac X.Modules _ _ _ _ _ _ _ h₁
       (imageSubobject_arrow_comp (exteriorFiltrationWedgeHom f 0 n))
@@ -264,7 +266,7 @@ theorem classOf_exteriorPower_shortExact_of_isFiniteLocallyFree (f : E ⟶ F) (g
 /-- **The geometric input of Tag 0FIC holds on every scheme**: its single field is
 `classOf_exteriorPower_shortExact_of_isFiniteLocallyFree`. -/
 @[sga "6 V 2.2.1" "special case"]
-theorem exteriorPowersData (X : Scheme.{u}) : ExteriorPowersData X :=
+theorem exteriorPowersData (X : AlgebraicGeometry.Scheme.{u}) : ExteriorPowersData X :=
   ⟨fun f g w hE hF hG hmono hepi hex n =>
     classOf_exteriorPower_shortExact_of_isFiniteLocallyFree f g w hE hF hG hmono hepi hex n⟩
 
@@ -288,11 +290,11 @@ constructed in `StacksFrontier.AlgebraicGeometry.Chow.VectorBundleKZeroPullback`
   `λ^r (f^* a) = f^* (λ^r a)` for every morphism `f : Y ⟶ X`, `f^*` being `pullbackRingHom f`",
   sga "6 X 1.2" "clause (1.2.1)"]
 theorem exists_lambdaOperations_pullbackRingHom :
-    ∃ lam : ∀ X : Scheme.{u}, ℕ → VectorBundleKZero X → VectorBundleKZero X,
-      (∀ (X : Scheme.{u}) (r : ℕ) (E : X.Modules),
+    ∃ lam : ∀ X : AlgebraicGeometry.Scheme.{u}, ℕ → VectorBundleKZero X → VectorBundleKZero X,
+      (∀ (X : AlgebraicGeometry.Scheme.{u}) (r : ℕ) (E : X.Modules),
           IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
             lam X r (classOf X E) = classOf X (Scheme.Modules.exteriorPower E (r : ℤ))) ∧
-        (∀ {X Y : Scheme.{u}} (f : Y ⟶ X) (r : ℕ) (a : VectorBundleKZero X),
+        (∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (r : ℕ) (a : VectorBundleKZero X),
           lam Y r (pullbackRingHom f a) = pullbackRingHom f (lam X r a)) :=
   ⟨fun X => lambdaOperation (exteriorPowersData X),
     fun X r E hE => lambdaOperation_classOf (exteriorPowersData X) r E hE,
@@ -302,3 +304,4 @@ theorem exists_lambdaOperations_pullbackRingHom :
 end AlgebraicGeometry.VectorBundleKZero
 
 end
+end Stacks

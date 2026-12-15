@@ -33,8 +33,8 @@ formula being Proposition 0FMT; Proposition 0FI5 then gives the unique rule.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -58,21 +58,21 @@ theorem bijective_sum_cup_bundle_picardClassOf {X S : Scheme.{u}} (g : X ⟶ S) 
     letI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E r
     ∀ hL : AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.Chow.bundle E).presheaf
         (Stacks.Chow.bundle E).ringCatSheaf.property (Stacks.Chow.bundleTwist E),
-      Function.Bijective (fun a : ∀ i : Fin r, SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras g)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g))
+      Function.Bijective (fun a : ∀ i : Fin r, AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g))
           (k - ((2 * (i : ℕ) : ℕ) : ℤ)) =>
-        ∑ i : Fin r, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-            (Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ g))
-            (SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ g))))
+        ∑ i : Fin r, (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ g))
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ g))))
             (add_sub_cancel ((2 * (i : ℕ) : ℕ) : ℤ) k))).hom
-          (SheafOfModules.deRhamCohomologyCup _ _ ((2 * (i : ℕ) : ℕ) : ℤ)
+          (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ ((2 * (i : ℕ) : ℕ) : ℤ)
             (k - ((2 * (i : ℕ) : ℕ) : ℤ))
-            (SheafOfModules.deRhamCohomologyPow _ _ 2
+            (AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2
               (deRhamFirstChernClassPicard (Stacks.Chow.bundleProj E ≫ g)
                 (picardClassOf _ (Stacks.Chow.bundleTwist E) hL)) i)
-            (DeRhamKatzOdaCech.deRhamPullbackModule (Stacks.Chow.bundleProj E) g
+            (AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule (Stacks.Chow.bundleProj E) g
               (k - ((2 * (i : ℕ) : ℕ) : ℤ)) (a i)))) := by
   let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E r
   have := Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
@@ -116,7 +116,7 @@ morphism f : X -> X' of quasi-compact and quasi-separated schemes, \
 (3) c^dR([L]) = 1 + c_1^dR(L) for L in Pic(X)"]
 theorem existsUnique_deRhamTotalChernClass :
     ∃! c : ∀ X : (QCQSScheme (Spec (CommRingCat.of ℤ))).FullSubcategory,
-        VectorBundleKZero ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left → ℕ →
+        AlgebraicGeometry.VectorBundleKZero ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left → ℕ →
           evenDeRhamRing ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).hom,
       IsDeRhamTotalChernClass (QCQSScheme (Spec (CommRingCat.of ℤ))).ι c :=
   existsUnique_isDeRhamTotalChernClass_of_bundleFormula _

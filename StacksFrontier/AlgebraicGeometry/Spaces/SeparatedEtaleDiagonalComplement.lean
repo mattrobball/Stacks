@@ -55,17 +55,19 @@ order of the underlying decomposition lemma.
 * [Stacks Project, Tag 04CD](https://stacks.math.columbia.edu/tag/04CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -101,11 +103,11 @@ image of the relative diagonal and that of the first is its complement. -/
 theorem exists_diagonalComplement_decomposition (hV : IsAlgebraicSpace B S hS V)
     (hW : IsAlgebraicSpace B S hS W) (f : V ⟶ W) (hf : IsEtale B S hS f)
     (hsep : IsSeparated B S hS f) :
-    ∃ C D : Subfunctor (pullback f f),
+    ∃ C D : Subfunctor (Limits.pullback f f),
       IsOpenSubspace B S hS C ∧ IsClosedSubspace B S hS C ∧
       IsOpenSubspace B S hS D ∧ IsClosedSubspace B S hS D ∧
       (C ⊔ D).sheafify (BigFppfOver.topology B S hS) = ⊤ ∧
-      C ⊓ D = (⊥ : Subfunctor (pullback f f)).sheafify (BigFppfOver.topology B S hS) ∧
+      C ⊓ D = (⊥ : Subfunctor (Limits.pullback f f)).sheafify (BigFppfOver.topology B S hS) ∧
       Set.range (pointsMap B S hS D.toFunctor D.ι) =
         Set.range (pointsMap B S hS V (pullback.diagonal f)) ∧
       Set.range (pointsMap B S hS C.toFunctor C.ι) =
@@ -117,3 +119,4 @@ theorem exists_diagonalComplement_decomposition (hV : IsAlgebraicSpace B S hS V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

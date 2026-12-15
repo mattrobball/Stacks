@@ -112,7 +112,7 @@ instances are re-exports stated for it, so instance search does not see through 
 generic `SheafOfModules` ones. `SheafOfModules.Submodule.toSheafOfModules` lands at the generic
 spelling, so none of those instances apply to it; being an `abbrev` at `X.Modules`, this does
 not have that defect. -/
-public noncomputable abbrev toModules {X : Scheme.{u}} {M : X.Modules}
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.toModules {X : Scheme.{u}} {M : X.Modules}
     (N : SheafOfModules.Submodule M) : X.Modules :=
   N.toSheafOfModules
 
@@ -314,7 +314,7 @@ public lemma ofOpSequence_map_comp
 transition maps. -/
 public def idealPowerSystem {X : Scheme.{u}} (I : X.IdealSheafData) (M : X.Modules) :
     ℕᵒᵖ ⥤ X.Modules :=
-  Functor.ofOpSequence (X := fun n => (idealPowerMultiple I n M).toModules)
+  Functor.ofOpSequence (X := fun n => (AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I n M)))
     (fun n => idealPowerMultipleMap I M (Nat.le_succ n))
 
 /-- The direct system `n ↦ Hom(I ^ n • G, F)` of homomorphisms out of the ideal-power subsheaves
@@ -335,7 +335,7 @@ public lemma idealPowerSystem_map_comp_ι {X : Scheme.{u}}
     (I : X.IdealSheafData) (M : X.Modules) (n m : ℕ) (h : n ≤ m) :
     (idealPowerSystem I M).map (homOfLE h).op ≫ (idealPowerMultiple I n M).ι =
       (idealPowerMultiple I m M).ι :=
-  ofOpSequence_map_comp (fun r => (idealPowerMultiple I r M).toModules)
+  ofOpSequence_map_comp (fun r => (AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I r M)))
     (fun r => idealPowerMultipleMap I M (Nat.le_succ r)) M
     (fun r => (idealPowerMultiple I r M).ι)
     (fun r => idealPowerMultipleMap_comp_ι I M (Nat.le_succ r)) n m h
@@ -420,7 +420,7 @@ public lemma one_mem_idealPowerMultiple_of_le_complement
 `I ^ n • 𝒪_X`. -/
 public def complementUnitLift {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ) (V : X.Opens)
     (hV : V ≤ idealComplement I) :
-    ((idealPowerMultiple I n (unitModule X)).toModules).val.obj (op V) :=
+    ((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I n (unitModule X)))).val.obj (op V) :=
   ⟨(show Γ(unitModule X, V) from (1 : Γ(X, V))),
     one_mem_idealPowerMultiple_of_le_complement I n V hV⟩
 
@@ -435,7 +435,7 @@ public lemma complementUnitLift_spec {X : Scheme.{u}}
 public lemma complementUnitLift_restrict {X : Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) (V W : X.Opens)
     (hV : V ≤ idealComplement I) (hW : W ≤ idealComplement I) (hWV : W ≤ V) :
-    ((((idealPowerMultiple I n (unitModule X)).toModules).val.presheaf.map
+    ((((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I n (unitModule X)))).val.presheaf.map
       (homOfLE hWV).op).hom (complementUnitLift I n V hV)) = complementUnitLift I n W hW :=
   Subtype.ext (map_one (X.presheaf.map (homOfLE hWV).op).hom)
 
@@ -473,7 +473,7 @@ public def canonicalMapToSections {X : Scheme.{u}} (I : X.IdealSheafData) (F : X
             (complementUnitLift I (n + 1) (idealComplement I) le_rfl)) =
           complementUnitLift I n (idealComplement I) le_rfl :=
       Subtype.ext <| congrArg
-        (fun t : (idealPowerMultiple I (n + 1) (unitModule X)).toModules ⟶ unitModule X =>
+        (fun t : (AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I (n + 1) (unitModule X))) ⟶ unitModule X =>
           (t.val.app (op (idealComplement I))).hom
             (complementUnitLift I (n + 1) (idealComplement I) le_rfl))
         (idealPowerSystem_map_comp_ι I (unitModule X) n (n + 1) (Nat.le_succ n))
@@ -494,7 +494,7 @@ public def canonicalMapToSections {X : Scheme.{u}} (I : X.IdealSheafData) (F : X
   dsimp [c, eval, D, idealPowerHom]
   let g : op (idealComplement I) ⟶ op V := (homOfLE hV).op
   have hs' :
-      ((((idealPowerMultiple I n (unitModule X)).toModules).val.presheaf.map g).hom
+      ((((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple I n (unitModule X)))).val.presheaf.map g).hom
         (complementUnitLift I n (idealComplement I) le_rfl)) = s :=
     Subtype.ext ((map_one (X.presheaf.map g).hom).trans hs.symm)
   change (F.presheaf.map g).hom ((φ.val.app (op (idealComplement I))).hom

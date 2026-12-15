@@ -35,9 +35,10 @@ automorphisms of the proof of Stacks 08W8.
 * [Stacks Project, Tag 08W8](https://stacks.math.columbia.edu/tag/08W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -48,10 +49,11 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe e u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' : SchemesOver D.Y} {h : ξ.T ⟶ T'}
 
 /-- **The automorphisms of a lift of `ξ`**: the automorphisms of the lifted module compatible
@@ -164,3 +166,4 @@ end ThickeningLift
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

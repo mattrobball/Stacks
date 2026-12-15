@@ -34,15 +34,17 @@ itself is already done inside the proof of the key compatibility and is not repe
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU), clause (4).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
 
 /-- **The unit of the associated-module adjunction carries `d_{X/Y}` to `d^a`.**  Postcomposing
 the universal relative derivation `d_{X/Y}` of `Ω_{X/Y}` with the unit
@@ -94,3 +96,4 @@ theorem associatedModuleAdjunction_unit_app_universalRelativeDerivation_d
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

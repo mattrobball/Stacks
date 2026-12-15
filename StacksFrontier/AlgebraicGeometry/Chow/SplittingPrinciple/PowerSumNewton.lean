@@ -40,6 +40,7 @@ generating series `A(t) = ∑ a_n t^n`: Newton's identities say `t A'(t) = L_a(t
 * [Stacks Project, Tag 0F9C](https://stacks.math.columbia.edu/tag/0F9C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
@@ -201,3 +202,4 @@ theorem map_coe_powerSumEval_closure {A B : Type*} [Ring A] [Ring B] (φ : A →
 end AlgebraicGeometry
 
 end
+end Stacks

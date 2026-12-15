@@ -55,15 +55,17 @@ canonically isomorphic to these and the general declarations upstream apply to t
 * [Stacks Project, Tag 0AIN](https://stacks.math.columbia.edu/tag/0AIN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 0DEA: the three étale sites of a formal algebraic space -/
 
@@ -143,8 +145,8 @@ induces a morphism of sites
 @[stacks 0DEC "(1) the induced morphism of sites `f_spaces,étale`"]
 theorem spacesBaseChange_isMorphismOfSites (hX : IsFormalAlgebraicSpace B S hS X)
     (hY : IsFormalAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    (spacesBaseChange B S hS hX hY f).functor.IsMorphismOfSites
-      (spacesEtaleTopology B S hS Y hY) (spacesEtaleTopology B S hS X hX) :=
+    (CategoryTheory.Functor.IsMorphismOfSites (spacesBaseChange B S hS hX hY f).functor
+      (spacesEtaleTopology B S hS Y hY) (spacesEtaleTopology B S hS X hX)) :=
   (reduction B S hS X hX).spacesBaseChange_isMorphismOfSites (reduction B S hS Y hY) f
 
 /-- **Stacks 0DEC, part (2).** The rule `f ↦ f_{spaces, étale}` is compatible with composition:
@@ -205,3 +207,4 @@ noncomputable def smallToposMorphismComp (hX : IsFormalAlgebraicSpace B S hS X)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

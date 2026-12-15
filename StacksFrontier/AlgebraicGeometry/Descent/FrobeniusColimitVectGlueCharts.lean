@@ -39,14 +39,16 @@ is made about that witness.
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The conjugation identity used for restricting a conjugate of a morphism of free modules,
 in an arbitrary category: if `t ≫ a = P b ≫ c` at both ends then
@@ -81,20 +83,20 @@ private theorem conj_comp_conj {𝒞 : Type*} [Category 𝒞] {A B C A' B' C' : 
     (a.hom ≫ f ≫ b.inv) ≫ (b.hom ≫ g ≫ c.inv) = a.hom ≫ f ≫ g ≫ c.inv := by
   simp
 
-variable (p : ℕ) [Fact p.Prime] {X : Scheme.{u}} (hX : IsInCharacteristic X p)
+variable (p : ℕ) [Fact p.Prime] {X : AlgebraicGeometry.Scheme.{u}} (hX : IsInCharacteristic X p)
 
 local notation "F[" U ", " n "]" =>
   frobeniusColimitFreeVectorBundle p (isInCharacteristic_toScheme hX U) n
 local notation "FX[" n "]" => frobeniusColimitFreeVectorBundle p hX n
 
 local notation "FI[" V ", " n "]" =>
-  frobeniusColimitFreeVectorBundlePullbackIso p (Scheme.Opens.ι V)
+  frobeniusColimitFreeVectorBundlePullbackIso p (AlgebraicGeometry.Scheme.Opens.ι V)
     (isInCharacteristic_toScheme hX V) hX n
 local notation "E[" V "]" =>
   frobeniusColimitPullbackHomEquivOver X p hX V (isInCharacteristic_toScheme hX V)
 
 local notation "PV[" V "]" =>
-  frobeniusColimitVectorBundlesPullback p (Scheme.Opens.ι V) (isInCharacteristic_toScheme hX V) hX
+  frobeniusColimitVectorBundlesPullback p (AlgebraicGeometry.Scheme.Opens.ι V) (isInCharacteristic_toScheme hX V) hX
 
 /-- `frobeniusColimitPullbackHomEquivOver` on the finite locally free modules. -/
 noncomputable def frobeniusColimitVectHomEquivOver (V : X.Opens)
@@ -150,10 +152,10 @@ private theorem inv_hom_of_hom_hom {𝒞 : Type*} [Category 𝒞] (P : ObjectPro
   congrArg Iso.inv ((Iso.ext h : (ObjectProperty.ι P).mapIso e = e'))
 
 local notation "TR[" h "]" =>
-  frobeniusColimitVectorBundlesPullbackTriangleIso p (Scheme.homOfLE _ h)
-  (Scheme.Opens.ι _) (Scheme.Opens.ι _) (isInCharacteristic_toScheme hX _)
-  (isInCharacteristic_toScheme hX _) hX (Scheme.homOfLE_ι _ h)
-local notation "PH[" h "]" => frobeniusColimitVectorBundlesPullback p (Scheme.homOfLE _ h)
+  frobeniusColimitVectorBundlesPullbackTriangleIso p (AlgebraicGeometry.Scheme.homOfLE _ h)
+  (AlgebraicGeometry.Scheme.Opens.ι _) (AlgebraicGeometry.Scheme.Opens.ι _) (isInCharacteristic_toScheme hX _)
+  (isInCharacteristic_toScheme hX _) hX (AlgebraicGeometry.Scheme.homOfLE_ι _ h)
+local notation "PH[" h "]" => frobeniusColimitVectorBundlesPullback p (AlgebraicGeometry.Scheme.homOfLE _ h)
   (isInCharacteristic_toScheme hX _) (isInCharacteristic_toScheme hX _)
 
 /-- The free identifications are compatible with the triangle comparison for `W ≤ V`. -/
@@ -164,7 +166,7 @@ private theorem free_triangle {V W : X.Opens} (h : W ≤ V) (n : ℕ) :
           (isInCharacteristic_toScheme hX W) (isInCharacteristic_toScheme hX V) n).hom :=
   frobeniusColimitFreeVectorBundlePullbackIso_triangle p (X.homOfLE h) V.ι W.ι
     (isInCharacteristic_toScheme hX W) (isInCharacteristic_toScheme hX V) hX
-    (Scheme.homOfLE_ι X h) n
+    (AlgebraicGeometry.Scheme.homOfLE_ι X h) n
 
 /-- **The bijection with the transitions is compatible with passing to a smaller open.** -/
 theorem frobeniusColimitVectHomEquivOver_overMap {V W : X.Opens} (h : W ≤ V)
@@ -178,14 +180,14 @@ theorem frobeniusColimitVectHomEquivOver_overMap {V W : X.Opens} (h : W ≤ V)
     (isInCharacteristic_toScheme hX W) φ).trans ?_
   have h₁ := frobeniusColimitVectorBundlesPullbackTriangleIso_hom_app_hom p (X.homOfLE h) V.ι W.ι
     (isInCharacteristic_toScheme hX W) (isInCharacteristic_toScheme hX V) hX
-    (Scheme.homOfLE_ι X h) N
+    (AlgebraicGeometry.Scheme.homOfLE_ι X h) N
   have h₂ := inv_hom_of_hom_hom _ ((TR[h]).app M)
     ((frobeniusColimitPullbackTriangleIso p (X.homOfLE h) V.ι W.ι
       (isInCharacteristic_toScheme hX W) (isInCharacteristic_toScheme hX V) hX
-      (Scheme.homOfLE_ι X h)).app M.obj)
+      (AlgebraicGeometry.Scheme.homOfLE_ι X h)).app M.obj)
     (frobeniusColimitVectorBundlesPullbackTriangleIso_hom_app_hom p (X.homOfLE h) V.ι W.ι
       (isInCharacteristic_toScheme hX W) (isInCharacteristic_toScheme hX V) hX
-      (Scheme.homOfLE_ι X h) M)
+      (AlgebraicGeometry.Scheme.homOfLE_ι X h) M)
   exact (congrArg₂ (fun a c => a ≫ _ ≫ c) h₂ h₁).symm
 
 /-- **The slice morphism attached to a morphism of free modules over `V` restricts, over
@@ -370,3 +372,4 @@ theorem exists_frobeniusColimitVectorBundle_glue {J : Type u} (V : J → X.Opens
 end AlgebraicGeometry
 
 end
+end Stacks

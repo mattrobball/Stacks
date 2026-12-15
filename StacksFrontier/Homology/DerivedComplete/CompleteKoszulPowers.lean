@@ -41,6 +41,7 @@ coordinate by `f i ^ (m - n)`; its compatibility with the Koszul differential is
 * [Stacks Project, Tag 0BKC](https://stacks.math.columbia.edu/tag/0BKC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -498,3 +499,4 @@ public theorem choose_koszulPowerComplexes_form_inverseSystem_eq {A : Type u} [C
   exact transition_eq_of_ιMulti f m n h _ (hformula m n h)
 
 end
+end Stacks

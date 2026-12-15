@@ -40,16 +40,18 @@ with the open `U.ι ''ᵁ V` of `X`, over which those sections generate `M`.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.SheafOfModules TopologicalSpace
 open Stacks.AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Being of finite type is local on the base.** A module on a scheme whose restriction to
 every member of an open covering is of finite type is of finite type.
@@ -71,24 +73,25 @@ theorem isFiniteType_of_restrict (M : X.Modules) {I : Type*} (U : I → X.Opens)
   -- the open of `X` cut out by `V`, and the identification of the two open subschemes
   let W : X.Opens := (U i).ι ''ᵁ V
   let φ : V.toScheme ≅ W.toScheme := (U i).ι.isoImage V
-  have hcomp : V.ι ≫ (U i).ι = φ.hom ≫ W.ι := (Scheme.Hom.isoImage_hom_ι _ _).symm
+  have hcomp : V.ι ≫ (U i).ι = φ.hom ≫ W.ι := (AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι _ _).symm
   have heq : φ.inv ≫ (φ.hom ≫ W.ι) = W.ι := by rw [Iso.inv_hom_id_assoc]
   -- transport the generators from the slice presentation to `M.restrict W.ι`
   let τ₀ : ((M.restrict (U i).ι).restrict V.ι).GeneratingSections :=
     Stacks.AlgebraicGeometry.CoherentFinite.generatingSectionsOfOver V (M.restrict (U i).ι) σ
   let τ₁ : (M.restrict (V.ι ≫ (U i).ι)).GeneratingSections :=
     (GeneratingSections.equivOfIso
-      ((Scheme.Modules.restrictFunctorComp V.ι (U i).ι).app M)).symm τ₀
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp V.ι (U i).ι).app M)).symm τ₀
   let τ₂ : (M.restrict (φ.hom ≫ W.ι)).GeneratingSections :=
-    GeneratingSections.equivOfIso ((Scheme.Modules.restrictFunctorCongr hcomp).app M) τ₁
+    GeneratingSections.equivOfIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hcomp).app M) τ₁
   let τ₃ : ((M.restrict (φ.hom ≫ W.ι)).restrict φ.inv).GeneratingSections :=
     CoherentTFAE.generatingSectionsRestrict φ.inv τ₂
   let τ₄ : (M.restrict W.ι).GeneratingSections :=
     (GeneratingSections.equivOfIso
-      (((Scheme.Modules.restrictFunctorCongr heq).app M).symm ≪≫
-        (Scheme.Modules.restrictFunctorComp φ.inv (φ.hom ≫ W.ι)).app M)).symm τ₃
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr heq).app M).symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp φ.inv (φ.hom ≫ W.ι)).app M)).symm τ₃
   exact ⟨W, ⟨⟨x, hxi⟩, hxV, rfl⟩, CoherentTFAE.generatingSectionsOver W M τ₄, ⟨hσ.finite⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

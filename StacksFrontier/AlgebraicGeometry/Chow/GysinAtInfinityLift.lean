@@ -190,7 +190,7 @@ instance locallyOfFiniteType_terminalFrom_specPolynomial :
 
 /-- The projection `Spec ℤ[T] ⟶ Spec ℤ` has relative dimension one. -/
 theorem relativeDimension_terminalFrom_specPolynomial :
-    RelativeDimension (terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ))))) 1 := by
+    AlgebraicGeometry.RelativeDimension (terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ))))) 1 := by
   have : IsIso (terminal.from (Spec (CommRingCat.of (ULift.{u} ℤ)))) :=
     isIso_of_isTerminal specULiftZIsTerminal.{u} terminalIsTerminal _
   have sq : IsPullback (𝟙 _) (terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ)))))
@@ -202,7 +202,7 @@ theorem relativeDimension_terminalFrom_specPolynomial :
       LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R))) :=
     fun _ ↦ inferInstance
   have := hL (CommRingCat.of (ULift.{u} ℤ))
-  exact RelativeDimension.of_isPullback sq (relativeDimension_specMap_C _)
+  exact AlgebraicGeometry.RelativeDimension.of_isPullback sq (relativeDimension_specMap_C _)
 
 end AffineChart
 
@@ -371,7 +371,7 @@ base-changed fibre at infinity `W_∞ ×_X T`. -/
 def modificationInfinityZeroSchemeIso :
     (Stacks.Divisors.zeroScheme (modificationBaseChange f b g) (modificationInfinityModule f b g)
         (modificationInfinitySection f b g)).subscheme ≅
-      pullback (modificationProjectionAtInfinity f b) g :=
+      Limits.pullback (modificationProjectionAtInfinity f b) g :=
   (isoSubschemeOfKer (modificationInfinityBaseChange f b g) _
     (zeroScheme_modificationInfinitySection f b g).symm).symm
 
@@ -426,7 +426,7 @@ theorem isIso_modificationFibreAtZeroProjection
         (pullback.snd b (zeroSection f) ≫ affineLineZeroSection X) (by
           rw [pullback.condition, Category.assoc,
             affineLineZeroSection_comp_projectiveLineAffineChart]) :
-        pullback b (zeroSection f) ⟶ pullback b (projectiveLineAffineChart f))
+        Limits.pullback b (zeroSection f) ⟶ Limits.pullback b (projectiveLineAffineChart f))
       (pullback.snd b (zeroSection f)) (pullback.snd b (projectiveLineAffineChart f))
       (affineLineZeroSection X) := by
     refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _)
@@ -514,7 +514,7 @@ variable {X S W T : Scheme.{u}} (f : X ⟶ S) (b : W ⟶ projectiveLineProduct f
 
 /-- The inverse image `b^{-1}(𝐀¹_X) ×_X T` of the affine chart in `W ×_X T`. -/
 abbrev modificationAffineChart : Scheme.{u} :=
-  pullback (modificationBaseChangeToLine f b g) (projectiveLineAffineChart f)
+  Limits.pullback (modificationBaseChangeToLine f b g) (projectiveLineAffineChart f)
 
 /-- The open immersion `b^{-1}(𝐀¹_X) ×_X T ⟶ W ×_X T`. -/
 abbrev modificationAffineChartι : modificationAffineChart f b g ⟶ modificationBaseChange f b g :=
@@ -541,7 +541,7 @@ theorem isPullback_modificationAffineChartProjection
       (modificationAffineChartProjection f b g)
       (pullback.fst (terminal.from X) (terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ))))))
       g := by
-  let a : modificationAffineChart f b g ⟶ pullback b (projectiveLineAffineChart f) :=
+  let a : modificationAffineChart f b g ⟶ Limits.pullback b (projectiveLineAffineChart f) :=
     pullback.lift (modificationAffineChartι f b g ≫ pullback.fst (modificationProjection f b) g)
       (pullback.snd _ _) (by rw [Category.assoc]; exact pullback.condition)
   have hleft : IsPullback a (modificationAffineChartι f b g)
@@ -574,8 +574,8 @@ variable [IsProper b]
 /-- The projection of the chart over `𝐀¹_X` to the test scheme has relative dimension one. -/
 theorem relativeDimension_modificationAffineChartProjection
     (hA : IsIso (pullback.snd b (projectiveLineAffineChart f))) :
-    RelativeDimension (modificationAffineChartProjection f b g) 1 :=
-  RelativeDimension.of_isPullback (isPullback_modificationAffineChartProjection f b g hA)
+    AlgebraicGeometry.RelativeDimension (modificationAffineChartProjection f b g) 1 :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_modificationAffineChartProjection f b g hA)
     (relativeDimension_affineLineOver_fst _)
 
 end AffineChartBaseChange

@@ -27,41 +27,41 @@ variable {S : Scheme.{u}}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
-local instance hasPullbacks_presheaf_RestrictionIdentityInverse (C : BigFppfSite.{u})
+local instance hasPullbacks_presheaf_RestrictionIdentityInverse (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) :
-    HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) := inferInstance
+    HasPullbacks ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_RestrictionIdentityInverse
-    (C : BigFppfSite.{u}) (hS : C.Contains S) {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) {X Y Z : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 /-- The morphism to the object space of the realization of a groupoid scheme represented by a
 morphism of schemes over `S` to its object scheme. -/
-noncomputable abbrev realizationMap (G : GroupoidScheme S) (C : BigFppfSite.{u})
+noncomputable abbrev realizationMap (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
     (p : X ⟶ G.objects) : siteSchemeSpace C hS hX ⟶ (G.realization C hS hU hR hP).objects :=
   siteSchemeSpaceMap C hS hX hU p
 
 /-- The first projection of the arrow scheme of a restriction: an arrow together with the lift
 of its target. -/
 noncomputable abbrev restrictionArrowsFst (G : GroupoidScheme S) {X : Over S}
-    (p : X ⟶ G.objects) : AlgebraicGeometry.restrictionArrows G p ⟶ pullback p G.target :=
+    (p : X ⟶ G.objects) : AlgebraicGeometry.restrictionArrows G p ⟶ Limits.pullback p G.target :=
   pullback.fst (pullback.snd p G.target) (pullback.fst G.source p)
 
 /-- The second projection of the arrow scheme of a restriction: an arrow together with the lift
 of its source. -/
 noncomputable abbrev restrictionArrowsSnd (G : GroupoidScheme S) {X : Over S}
-    (p : X ⟶ G.objects) : AlgebraicGeometry.restrictionArrows G p ⟶ pullback G.source p :=
+    (p : X ⟶ G.objects) : AlgebraicGeometry.restrictionArrows G p ⟶ Limits.pullback G.source p :=
   pullback.snd (pullback.snd p G.target) (pullback.fst G.source p)
 
 /-- Yoneda carries the square exhibiting the arrow scheme of a restriction as an iterated fibre
 product to a cartesian square of presheaves. -/
-theorem isPullback_restrictionArrowsSite (G : GroupoidScheme S) (C : BigFppfSite.{u})
+theorem isPullback_restrictionArrowsSite (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) (hR : C.Contains G.arrows.left) {X : Over S} (p : X ⟶ G.objects)
-    (hA : C.Contains (pullback p G.target).left) (hB : C.Contains (pullback G.source p).left)
+    (hA : C.Contains (Limits.pullback p G.target).left) (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left) :
     IsPullback
       (yoneda.map (schemeSiteMap C hS hRA hA (restrictionArrowsFst G p)))
@@ -81,9 +81,9 @@ theorem isPullback_restrictionArrowsSite (G : GroupoidScheme S) (C : BigFppfSite
 /-- The cartesian square of `Stacks.Groupoids.GroupoidScheme.isPullback_restrictionArrowsSite`,
 read on the cospan which defines the arrow space of the restriction of the realization. -/
 theorem isPullback_restrictionArrowsRealization (G : GroupoidScheme S)
-    (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
     (hR : C.Contains G.arrows.left) {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-    (hA : C.Contains (pullback p G.target).left) (hB : C.Contains (pullback G.source p).left)
+    (hA : C.Contains (Limits.pullback p G.target).left) (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left) :
     IsPullback
       (yoneda.map (schemeSiteMap C hS hRA hA (restrictionArrowsFst G p)) ≫
@@ -103,13 +103,13 @@ theorem isPullback_restrictionArrowsRealization (G : GroupoidScheme S)
 the realization of a groupoid scheme along a represented morphism is the space represented by
 the arrow scheme of the restriction of the groupoid scheme. -/
 noncomputable def restrictionArrowsRealizationIso (G : GroupoidScheme S)
-    (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
     (hR : C.Contains G.arrows.left) {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-    (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left) :
     yoneda.obj (schemeSiteObject C hS hRA) ≅
-      pullback
+      Limits.pullback
         (pullback.snd (yoneda.map (schemeSiteMap C hS hX hU p))
           (yoneda.map (schemeSiteMap C hS hR hU G.target)))
         (pullback.fst (yoneda.map (schemeSiteMap C hS hR hU G.source))
@@ -119,13 +119,13 @@ noncomputable def restrictionArrowsRealizationIso (G : GroupoidScheme S)
 
 /-- The arrow space of the restriction of a realization along a represented morphism is the
 iterated fibre product of the Yoneda images of the structure morphisms. -/
-theorem restrictionArrows_realizationMap_obj (G : GroupoidScheme S) (C : BigFppfSite.{u})
+theorem restrictionArrows_realizationMap_obj (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
     (p : X ⟶ G.objects) :
-    (GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP)
+    (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hX p)).obj =
-      pullback
+      Limits.pullback
         (pullback.snd (yoneda.map (schemeSiteMap C hS hX hU p))
           (yoneda.map (schemeSiteMap C hS hR hU G.target)))
         (pullback.fst (yoneda.map (schemeSiteMap C hS hR hU G.source))
@@ -136,10 +136,10 @@ theorem restrictionArrows_realizationMap_obj (G : GroupoidScheme S) (C : BigFppf
 space-level iterated fibre product to the Yoneda image of the first projection of the arrow
 scheme. -/
 theorem restrictionArrowsRealizationIso_hom_comp_fst (G : GroupoidScheme S)
-    (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
     (hR : C.Contains G.arrows.left) {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-    (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left) :
     (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).hom ≫
         pullback.fst
@@ -157,10 +157,10 @@ theorem restrictionArrowsRealizationIso_hom_comp_fst (G : GroupoidScheme S)
 space-level iterated fibre product to the Yoneda image of the second projection of the arrow
 scheme. -/
 theorem restrictionArrowsRealizationIso_hom_comp_snd (G : GroupoidScheme S)
-    (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
     (hR : C.Contains G.arrows.left) {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-    (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left) :
     (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).hom ≫
         pullback.snd
@@ -177,7 +177,7 @@ theorem restrictionArrowsRealizationIso_hom_comp_snd (G : GroupoidScheme S)
 /-- If a projection `a` is carried by `h` to the Yoneda image of `f` followed by `i`, and `i`
 followed by `k` is the Yoneda image of `g`, then `a ≫ k` is carried to the Yoneda image of
 `f ≫ g`. -/
-private theorem comp_comp_eq_yoneda_map_schemeSiteMap_comp (C : BigFppfSite.{u})
+private theorem comp_comp_eq_yoneda_map_schemeSiteMap_comp (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) {X Y Z : Over S} (hX : C.Contains X.left) (hY : C.Contains Y.left)
     (hZ : C.Contains Z.left) {f : X ⟶ Y} {g : Y ⟶ Z} {B B'}
     {h : yoneda.obj (schemeSiteObject C hS hX) ⟶ B} {a : B ⟶ B'}
@@ -192,14 +192,14 @@ private theorem comp_comp_eq_yoneda_map_schemeSiteMap_comp (C : BigFppfSite.{u})
 projection of the restricted arrow space to the arrow space of the realization to the Yoneda
 image of the corresponding projection of arrow schemes. -/
 theorem restrictionArrowsRealizationIso_hom_comp_arrowsToArrows (G : GroupoidScheme S)
-    (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
-    (hR : C.Contains G.arrows.left) (hP : C.Contains (pullback G.source G.target).left)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
+    (hR : C.Contains G.arrows.left) (hP : C.Contains (Limits.pullback G.source G.target).left)
     {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-    (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left) :
     (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).hom ≫
-        (GroupoidInAlgebraicSpaces.restrictionArrowsToArrows (G.realization C hS hU hR hP)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows (G.realization C hS hU hR hP)
           (realizationMap G C hS hU hR hP hX p)).hom =
       yoneda.map (schemeSiteMap C hS hRA hR
         (AlgebraicGeometry.restrictionArrowsToArrows G p)) :=
@@ -211,14 +211,14 @@ theorem restrictionArrowsRealizationIso_hom_comp_arrowsToArrows (G : GroupoidSch
 the restricted realization to the Yoneda image of the source of the restricted groupoid
 scheme. -/
 theorem restrictionArrowsRealizationIso_hom_comp_source (G : GroupoidScheme S)
-    (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
-    (hR : C.Contains G.arrows.left) (hP : C.Contains (pullback G.source G.target).left)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
+    (hR : C.Contains G.arrows.left) (hP : C.Contains (Limits.pullback G.source G.target).left)
     {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-    (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left) :
     (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).hom ≫
-        (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
           (realizationMap G C hS hU hR hP hX p)).hom =
       yoneda.map (schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionSource G p)) :=
   comp_comp_eq_yoneda_map_schemeSiteMap_comp C hS hRA hB hX
@@ -229,14 +229,14 @@ theorem restrictionArrowsRealizationIso_hom_comp_source (G : GroupoidScheme S)
 the restricted realization to the Yoneda image of the target of the restricted groupoid
 scheme. -/
 theorem restrictionArrowsRealizationIso_hom_comp_target (G : GroupoidScheme S)
-    (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
-    (hR : C.Contains G.arrows.left) (hP : C.Contains (pullback G.source G.target).left)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
+    (hR : C.Contains G.arrows.left) (hP : C.Contains (Limits.pullback G.source G.target).left)
     {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-    (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left) :
     (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).hom ≫
-        (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
           (realizationMap G C hS hU hR hP hX p)).hom =
       yoneda.map (schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionTarget G p)) :=
   comp_comp_eq_yoneda_map_schemeSiteMap_comp C hS hRA hA hX
@@ -248,13 +248,13 @@ theorem restrictionArrowsRealizationIso_hom_comp_target (G : GroupoidScheme S)
 /-- The target-lift component of the identity arrow of a restriction: the point itself, together
 with the identity arrow of `G` at its image. -/
 noncomputable def restrictionIdentityTargetLift (G : GroupoidScheme S) {X : Over S}
-    (p : X ⟶ G.objects) : X ⟶ pullback p G.target :=
+    (p : X ⟶ G.objects) : X ⟶ Limits.pullback p G.target :=
   pullback.lift (𝟙 X) (p ≫ G.identity)
     (by rw [Category.id_comp, Category.assoc, G.target_identity, Category.comp_id])
 
 /-- The source-lift component of the identity arrow of a restriction. -/
 noncomputable def restrictionIdentitySourceLift (G : GroupoidScheme S) {X : Over S}
-    (p : X ⟶ G.objects) : X ⟶ pullback G.source p :=
+    (p : X ⟶ G.objects) : X ⟶ Limits.pullback G.source p :=
   pullback.lift (p ≫ G.identity) (𝟙 X)
     (by rw [Category.id_comp, Category.assoc, G.source_identity, Category.comp_id])
 
@@ -361,7 +361,7 @@ theorem eq_restrictionIdentity_of_spec (G : GroupoidScheme S) {X : Over S}
 together with the inverse in `G` of the underlying arrow. -/
 noncomputable def restrictionInverseTargetLift (G : GroupoidScheme S) {X : Over S}
     (p : X ⟶ G.objects) :
-    AlgebraicGeometry.restrictionArrows G p ⟶ pullback p G.target :=
+    AlgebraicGeometry.restrictionArrows G p ⟶ Limits.pullback p G.target :=
   pullback.lift (AlgebraicGeometry.restrictionSource G p)
     (AlgebraicGeometry.restrictionArrowsToArrows G p ≫ G.inverse)
     (by
@@ -372,7 +372,7 @@ noncomputable def restrictionInverseTargetLift (G : GroupoidScheme S) {X : Over 
 the underlying arrow, together with the OLD target lift. -/
 noncomputable def restrictionInverseSourceLift (G : GroupoidScheme S) {X : Over S}
     (p : X ⟶ G.objects) :
-    AlgebraicGeometry.restrictionArrows G p ⟶ pullback G.source p :=
+    AlgebraicGeometry.restrictionArrows G p ⟶ Limits.pullback G.source p :=
   pullback.lift (AlgebraicGeometry.restrictionArrowsToArrows G p ≫ G.inverse)
     (AlgebraicGeometry.restrictionTarget G p)
     (by

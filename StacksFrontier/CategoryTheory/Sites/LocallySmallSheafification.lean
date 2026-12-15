@@ -52,6 +52,7 @@ unchanged for abelian presheaves once these colimits and multiequalizers are ava
 * [Stacks Project, Tag 00WM](https://stacks.math.columbia.edu/tag/00WM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -90,6 +91,7 @@ theorem Sieve.small_of_essentiallySmall_over (X : C) [EssentiallySmall.{u} (Over
   exact Set.ext_iff.1 h _
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable (J : GrothendieckTopology C)
 
@@ -104,14 +106,14 @@ theorem small_cover_of_essentiallySmall_over (X : C) [EssentiallySmall.{u} (Over
 `u`-small is an essentially `u`-small category. -/
 theorem essentiallySmall_cover_op_of_essentiallySmall_over (X : C)
     [EssentiallySmall.{u} (Over X)] : EssentiallySmall.{u} (J.Cover X)ᵒᵖ :=
-  have := J.small_cover_of_essentiallySmall_over.{u} X
+  have := (GrothendieckTopology.small_cover_of_essentiallySmall_over.{u} J X)
   inferInstance
 
 /-- On an object whose slice is essentially `u`-small, colimits over the opposite of the poset of
 covering sieves exist in the category of abelian groups in `Type u`. -/
 theorem hasColimitsOfShape_cover_op_addCommGrpCat (X : C) [EssentiallySmall.{u} (Over X)] :
     HasColimitsOfShape (J.Cover X)ᵒᵖ AddCommGrpCat.{u} :=
-  have := J.essentiallySmall_cover_op_of_essentiallySmall_over.{u} X
+  have := (GrothendieckTopology.essentiallySmall_cover_op_of_essentiallySmall_over.{u} J X)
   hasColimitsOfShape_of_essentiallySmall _ _
 
 /-- On an object whose slice is essentially `u`-small, the forgetful functor from abelian groups
@@ -120,7 +122,7 @@ being filtered and essentially `u`-small. -/
 theorem preservesColimitsOfShape_cover_op_forget_addCommGrpCat (X : C)
     [EssentiallySmall.{u} (Over X)] :
     PreservesColimitsOfShape (J.Cover X)ᵒᵖ (forget AddCommGrpCat.{u}) :=
-  have := J.essentiallySmall_cover_op_of_essentiallySmall_over.{u} X
+  have := (GrothendieckTopology.essentiallySmall_cover_op_of_essentiallySmall_over.{u} J X)
   have : IsFiltered (SmallModel.{u} (J.Cover X)ᵒᵖ) :=
     IsFiltered.of_equivalence (equivSmallModel.{u} (J.Cover X)ᵒᵖ)
   preservesColimitsOfShape_of_equiv (equivSmallModel.{u} (J.Cover X)ᵒᵖ).symm _
@@ -141,7 +143,7 @@ theorem hasMultiequalizer_index_addCommGrpCat {X : C} [EssentiallySmall.{u} (Ove
     have h : S.val (e.inverse.obj (e.functor.obj (Over.mk I.f))).hom :=
       (sieve_apply_iff_of_iso S.val i).1 I.hf
     let I' : S.Arrow := ⟨_, _, h⟩
-    let r : S.Relation := Cover.Relation.mk' (fst := I) (snd := I')
+    let r : S.Relation := GrothendieckTopology.Cover.Relation.mk' (fst := I) (snd := I')
       { Z := I.Y, g₁ := 𝟙 _, g₂ := i.hom.left, w := by simp [I'] }
     have key (x : ((S.index P).multicospan ⋙ forget AddCommGrpCat).sections) :
         x.val (.left I) = P.map i.hom.left.op (x.val (.left I')) := by
@@ -149,7 +151,7 @@ theorem hasMultiequalizer_index_addCommGrpCat {X : C} [EssentiallySmall.{u} (Ove
         (x.property (WalkingMulticospan.Hom.fst r)).trans (x.property
             (WalkingMulticospan.Hom.snd r)).symm
       change P.map (𝟙 I.Y).op (x.val (.left I)) = P.map i.hom.left.op (x.val (.left I')) at h₁
-      simp only [op_id, Functor.map_id] at h₁
+      simp only [op_id, CategoryTheory.Functor.map_id] at h₁
       exact h₁
     rw [key s, key t]
     exact congrArg _ (congr_fun (congr_fun hst _) h)
@@ -169,7 +171,7 @@ attribute [local instance] hasColimitsOfShape_cover_op_addCommGrpCat
 
 /-- The opposite of the poset of covering sieves is `u`-small, as a type. -/
 private theorem small_cover_op (X : C) : Small.{u} (J.Cover X)ᵒᵖ :=
-  have := J.small_cover_of_essentiallySmall_over.{u} X
+  have := (GrothendieckTopology.small_cover_of_essentiallySmall_over.{u} J X)
   small_of_injective (f := Opposite.unop) Opposite.unop_injective
 
 attribute [local instance] small_cover_op
@@ -182,7 +184,7 @@ in `Type u` admit a sheafification, and it preserves finite limits. -/
 theorem hasSheafify_addCommGrpCat_of_essentiallySmall_over : HasSheafify J AddCommGrpCat.{u} :=
   inferInstance
 
-open Presheaf Plus
+open Presheaf _root_.CategoryTheory.GrothendieckTopology.Plus
 
 /-- The map to the plus construction of a presheaf of abelian groups in `Type u` on a site with
 essentially `u`-small slices is locally injective. -/
@@ -214,30 +216,30 @@ on `C` of abelian groups in `Type u` becomes an isomorphism after sheafification
 is locally injective and locally surjective. -/
 theorem wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over :
     J.WEqualsLocallyBijective AddCommGrpCat.{u} := by
-  have := J.hasSheafify_addCommGrpCat_of_essentiallySmall_over
+  have := (GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall_over J)
   have hinj (P : Cᵒᵖ ⥤ AddCommGrpCat.{u}) :
       IsLocallyInjective J (CategoryTheory.toSheafify J P) := by
-    have := J.isLocallyInjective_toPlus_addCommGrpCat P
-    have := J.isLocallyInjective_toPlus_addCommGrpCat (J.plusObj P)
+    have := (GrothendieckTopology.isLocallyInjective_toPlus_addCommGrpCat J P)
+    have := (GrothendieckTopology.isLocallyInjective_toPlus_addCommGrpCat J (J.plusObj P))
     have : IsLocallyInjective J (J.toSheafify P) := by
       dsimp [GrothendieckTopology.toSheafify]
-      rw [plusMap_toPlus]
+      rw [GrothendieckTopology.plusMap_toPlus]
       exact (isLocallyInjective_comp J _ _ :
         IsLocallyInjective J (J.toPlus P ≫ J.toPlus (J.plusObj P)))
     rw [← toSheafify_plusPlusIsoSheafify_hom]
     infer_instance
   have hsurj (P : Cᵒᵖ ⥤ AddCommGrpCat.{u}) :
       IsLocallySurjective J (CategoryTheory.toSheafify J P) := by
-    have := J.isLocallySurjective_toPlus_addCommGrpCat P
-    have := J.isLocallySurjective_toPlus_addCommGrpCat (J.plusObj P)
+    have := (GrothendieckTopology.isLocallySurjective_toPlus_addCommGrpCat J P)
+    have := (GrothendieckTopology.isLocallySurjective_toPlus_addCommGrpCat J (J.plusObj P))
     have : IsLocallySurjective J (J.toSheafify P) := by
       dsimp [GrothendieckTopology.toSheafify]
-      rw [plusMap_toPlus]
+      rw [GrothendieckTopology.plusMap_toPlus]
       exact (isLocallySurjective_comp J _ _ :
         IsLocallySurjective J (J.toPlus P ≫ J.toPlus (J.plusObj P)))
     rw [← toSheafify_plusPlusIsoSheafify_hom]
     infer_instance
-  exact WEqualsLocallyBijective.mk' J AddCommGrpCat.{u}
+  exact GrothendieckTopology.WEqualsLocallyBijective.mk' J AddCommGrpCat.{u}
 
 end Sheafification
 
@@ -246,3 +248,4 @@ end GrothendieckTopology
 end CategoryTheory
 
 end
+end Stacks

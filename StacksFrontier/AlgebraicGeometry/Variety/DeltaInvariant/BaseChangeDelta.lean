@@ -32,8 +32,8 @@ invariant of `A` is the length of `A'/A`, where `A' = integralClosure A (Fractio
 
 namespace Stacks.Curves
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v
 

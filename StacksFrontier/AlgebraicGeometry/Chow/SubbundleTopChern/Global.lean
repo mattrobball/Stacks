@@ -58,9 +58,9 @@ the dual base-change map `g^*(ℳ^∨) ≅ (g^*ℳ)^∨` in `ℳ`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules (vectorBundleMap vectorBundleMap_comp
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (vectorBundleMap vectorBundleMap_comp
   vectorBundleMap_pullback_comp_vectorBundleBaseChangeMap vectorBundleBaseChangeMap)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open scoped TensorProduct
 
@@ -188,7 +188,7 @@ theorem isClopenDecomposition_opensRange_dualBundleBaseChangeMap (hU : IsClopenD
   have h : (fun i ↦ (dualBundleBaseChangeMap (U i).ι F).opensRange) =
       fun i ↦ dualVectorBundleToBase F ⁻¹ᵁ U i := by
     funext i
-    rw [← preimage_opensRange_of_isPullback (isPullback_dualBundleBaseChangeMap (U i).ι F),
+    rw [← AlgebraicGeometry.preimage_opensRange_of_isPullback (isPullback_dualBundleBaseChangeMap (U i).ι F),
       Scheme.Opens.opensRange_ι]
   rw [h]
   exact hU.preimage _

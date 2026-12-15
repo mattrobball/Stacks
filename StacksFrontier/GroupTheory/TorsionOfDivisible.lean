@@ -36,9 +36,11 @@ that no module structure over `𝐙/m𝐙` has to be carried along the induction
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open Finset AddSubgroup
 
 namespace AddCommGroup
+open scoped _root_.AddCommGroup
 
 variable {G : Type*} [AddCommGroup G] {N : ℕ}
 
@@ -263,3 +265,4 @@ theorem nonempty_torsionBy_addEquiv_of_divisible_of_card {n : ℕ} (hn : n ≠ 0
   ⟨ha.addEquiv.symm⟩
 
 end AddCommGroup
+end Stacks

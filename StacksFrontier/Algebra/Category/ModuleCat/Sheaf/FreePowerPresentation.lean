@@ -98,7 +98,7 @@ those three files decline it. The module-level analogue of this statement is
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf AlgebraicGeometry
-  TopologicalSpace RingedSpaceModuleAdjunction
+  TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -108,7 +108,7 @@ section General
 
 variable {X : RingedSpace.{u, u}}
   {S : ShortComplex (SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf))}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf))}
 
 /-- **An exact presentation by free sheaves of modules presents every positive symmetric power
 by free sheaves of modules.** For `n ≥ 1` the complex of Tag 01CJ
@@ -119,18 +119,18 @@ is exact at the middle term, its second map is an epimorphism, and its first two
 sheaves of modules — of finite rank when `I₂` and `I₁` are finite, which is recorded as an
 implication so that the statement itself needs no finiteness hypothesis. -/
 theorem exists_free_symmetricPower_presentation (hS : S.Exact) (hg : Epi S.g)
-    (A₂ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A₂ : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) S.X₂)
-    (A₃ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A₃ : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) S.X₃)
     (I₂ I₁ : Type u)
     (e₂ : S.X₁ ≅ _root_.SheafOfModules.free
-      (R := toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) I₂)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) I₂)
     (e₁ : S.X₂ ≅ _root_.SheafOfModules.free
-      (R := toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) I₁)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) I₁)
     (n : ℕ) (hn : 1 ≤ n) :
     ∃ (T : ShortComplex (SheafOfModules.{u}
-        (toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf))) (J K : Type u),
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf))) (J K : Type u),
       (Finite I₂ → Finite I₁ → Finite J) ∧ (Finite I₁ → Finite K) ∧
       T.X₁ = ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf, (X).IsSheaf⟩).obj S.X₁).obj
           (A₂.symmetricPower (n - 1)) ∧
@@ -138,13 +138,13 @@ theorem exists_free_symmetricPower_presentation (hS : S.Exact) (hg : Epi S.g)
       T.X₃ = A₃.symmetricPower n ∧
       T.Exact ∧ Epi T.g ∧
       Nonempty (T.X₁ ≅ _root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) J) ∧
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) J) ∧
       Nonempty (T.X₂ ≅ _root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) K) := by
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) K) := by
   classical
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = m + 1 := ⟨n - 1, by omega⟩
   have _ := hg
-  have hex := _root_.SheafOfModules.SymPresentation.symmetricPresentation_exact
+  have hex := SymPresentation.symmetricPresentation_exact
     (A' := A₂.symmetric) (B' := A₃.symmetric) A₂.symmetricGenerator A₃.symmetricGenerator
     A₂.symmetric_isSymmetricAlgebra A₃.symmetric_isSymmetricAlgebra S.f S.g S.zero hS m
   refine ⟨_, I₂ × ↥{d : I₁ →₀ ℕ | d.degree = m}, ↥{d : I₁ →₀ ℕ | d.degree = m + 1},
@@ -170,18 +170,18 @@ free sheaves of modules.** The exterior half of
 of Tag 01CJ is exact at the middle term, its second map is an epimorphism, and its first two
 terms are free. -/
 theorem exists_free_exteriorPower_presentation (hS : S.Exact) (hg : Epi S.g)
-    (A₂ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A₂ : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) S.X₂)
-    (A₃ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A₃ : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) S.X₃)
     (I₂ I₁ : Type u)
     (e₂ : S.X₁ ≅ _root_.SheafOfModules.free
-      (R := toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) I₂)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) I₂)
     (e₁ : S.X₂ ≅ _root_.SheafOfModules.free
-      (R := toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) I₁)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) I₁)
     (n : ℕ) (hn : 1 ≤ n) :
     ∃ (T : ShortComplex (SheafOfModules.{u}
-        (toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf))) (J K : Type u),
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf))) (J K : Type u),
       (Finite I₂ → Finite I₁ → Finite J) ∧ (Finite I₁ → Finite K) ∧
       T.X₁ = ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf, (X).IsSheaf⟩).obj S.X₁).obj
           (A₂.exteriorPower (n - 1)) ∧
@@ -189,14 +189,14 @@ theorem exists_free_exteriorPower_presentation (hS : S.Exact) (hg : Epi S.g)
       T.X₃ = A₃.exteriorPower n ∧
       T.Exact ∧ Epi T.g ∧
       Nonempty (T.X₁ ≅ _root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) J) ∧
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) J) ∧
       Nonempty (T.X₂ ≅ _root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) K) := by
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf) K) := by
   classical
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = m + 1 := ⟨n - 1, by omega⟩
   have _ := hg
   let _ : LinearOrder I₁ := IsWellOrder.linearOrder WellOrderingRel
-  have hex := _root_.SheafOfModules.ExtPresentation.exteriorPresentation_exact
+  have hex := ExtPresentation.exteriorPresentation_exact
     (A' := A₂.exterior) (B' := A₃.exterior) A₂.exteriorGenerator A₃.exteriorGenerator
     A₂.exterior_isExteriorAlgebra A₃.exterior_isExteriorAlgebra S.g S.f S.zero hS m
   refine ⟨_, I₂ × ↥(Set.powersetCard I₁ m), ↥(Set.powersetCard I₁ (m + 1)),
@@ -230,16 +230,16 @@ theorem symmetricPower_freePresentation (hS : S.Exact) (hg : Epi S.g) (I₂ I₁
     (n : ℕ) (hn : 1 ≤ n) :
     ∃ (T : ShortComplex (SheafOfModules.{u} (structureSheafRing X))) (J K : Type u),
       T.X₁ = ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf, (X).IsSheaf⟩).obj S.X₁).obj
-          ((_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂).symmetricPower (n - 1)) ∧
-      T.X₂ = (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂).symmetricPower n ∧
-      T.X₃ = (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₃).symmetricPower n ∧
+          ((ringedSpaceAlgebras X S.X₂).symmetricPower (n - 1)) ∧
+      T.X₂ = (ringedSpaceAlgebras X S.X₂).symmetricPower n ∧
+      T.X₃ = (ringedSpaceAlgebras X S.X₃).symmetricPower n ∧
       T.Exact ∧ Epi T.g ∧
       Nonempty (T.X₁ ≅ _root_.SheafOfModules.free (R := structureSheafRing X) J) ∧
       Nonempty (T.X₂ ≅ _root_.SheafOfModules.free (R := structureSheafRing X) K) := by
   obtain ⟨T, J, K, -, -, h₁, h₂, h₃, hex, hepi, hJ, hK⟩ :=
     exists_free_symmetricPower_presentation hS hg
-      (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₃) I₂ I₁ e₂ e₁ n hn
+      (ringedSpaceAlgebras X S.X₂)
+      (ringedSpaceAlgebras X S.X₃) I₂ I₁ e₂ e₁ n hn
   exact ⟨T, J, K, h₁, h₂, h₃, hex, hepi, hJ, hK⟩
 
 /-- **The exterior powers of a sheaf of modules with a free presentation have free presentations
@@ -251,16 +251,16 @@ theorem exteriorPower_freePresentation (hS : S.Exact) (hg : Epi S.g) (I₂ I₁ 
     (n : ℕ) (hn : 1 ≤ n) :
     ∃ (T : ShortComplex (SheafOfModules.{u} (structureSheafRing X))) (J K : Type u),
       T.X₁ = ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf, (X).IsSheaf⟩).obj S.X₁).obj
-          ((_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂).exteriorPower (n - 1)) ∧
-      T.X₂ = (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂).exteriorPower n ∧
-      T.X₃ = (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₃).exteriorPower n ∧
+          ((ringedSpaceAlgebras X S.X₂).exteriorPower (n - 1)) ∧
+      T.X₂ = (ringedSpaceAlgebras X S.X₂).exteriorPower n ∧
+      T.X₃ = (ringedSpaceAlgebras X S.X₃).exteriorPower n ∧
       T.Exact ∧ Epi T.g ∧
       Nonempty (T.X₁ ≅ _root_.SheafOfModules.free (R := structureSheafRing X) J) ∧
       Nonempty (T.X₂ ≅ _root_.SheafOfModules.free (R := structureSheafRing X) K) := by
   obtain ⟨T, J, K, -, -, h₁, h₂, h₃, hex, hepi, hJ, hK⟩ :=
     exists_free_exteriorPower_presentation hS hg
-      (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₃) I₂ I₁ e₂ e₁ n hn
+      (ringedSpaceAlgebras X S.X₂)
+      (ringedSpaceAlgebras X S.X₃) I₂ I₁ e₂ e₁ n hn
   exact ⟨T, J, K, h₁, h₂, h₃, hex, hepi, hJ, hK⟩
 
 /-- **A finite free presentation gives finite free symmetric-power presentations in every
@@ -273,16 +273,16 @@ theorem symmetricPower_finiteFreePresentation (hS : S.Exact) (hg : Epi S.g) (I�
     ∃ (T : ShortComplex (SheafOfModules.{u} (structureSheafRing X))) (J K : Type u),
       Finite J ∧ Finite K ∧
       T.X₁ = ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf, (X).IsSheaf⟩).obj S.X₁).obj
-          ((_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂).symmetricPower (n - 1)) ∧
-      T.X₂ = (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂).symmetricPower n ∧
-      T.X₃ = (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₃).symmetricPower n ∧
+          ((ringedSpaceAlgebras X S.X₂).symmetricPower (n - 1)) ∧
+      T.X₂ = (ringedSpaceAlgebras X S.X₂).symmetricPower n ∧
+      T.X₃ = (ringedSpaceAlgebras X S.X₃).symmetricPower n ∧
       T.Exact ∧ Epi T.g ∧
       Nonempty (T.X₁ ≅ _root_.SheafOfModules.free (R := structureSheafRing X) J) ∧
       Nonempty (T.X₂ ≅ _root_.SheafOfModules.free (R := structureSheafRing X) K) := by
   obtain ⟨T, J, K, hJfin, hKfin, h₁, h₂, h₃, hex, hepi, hJ, hK⟩ :=
     exists_free_symmetricPower_presentation hS hg
-      (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₃) I₂ I₁ e₂ e₁ n hn
+      (ringedSpaceAlgebras X S.X₂)
+      (ringedSpaceAlgebras X S.X₃) I₂ I₁ e₂ e₁ n hn
   exact ⟨T, J, K, hJfin inferInstance inferInstance, hKfin inferInstance,
     h₁, h₂, h₃, hex, hepi, hJ, hK⟩
 
@@ -296,16 +296,16 @@ theorem exteriorPower_finiteFreePresentation (hS : S.Exact) (hg : Epi S.g) (I₂
     ∃ (T : ShortComplex (SheafOfModules.{u} (structureSheafRing X))) (J K : Type u),
       Finite J ∧ Finite K ∧
       T.X₁ = ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf, (X).IsSheaf⟩).obj S.X₁).obj
-          ((_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂).exteriorPower (n - 1)) ∧
-      T.X₂ = (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂).exteriorPower n ∧
-      T.X₃ = (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₃).exteriorPower n ∧
+          ((ringedSpaceAlgebras X S.X₂).exteriorPower (n - 1)) ∧
+      T.X₂ = (ringedSpaceAlgebras X S.X₂).exteriorPower n ∧
+      T.X₃ = (ringedSpaceAlgebras X S.X₃).exteriorPower n ∧
       T.Exact ∧ Epi T.g ∧
       Nonempty (T.X₁ ≅ _root_.SheafOfModules.free (R := structureSheafRing X) J) ∧
       Nonempty (T.X₂ ≅ _root_.SheafOfModules.free (R := structureSheafRing X) K) := by
   obtain ⟨T, J, K, hJfin, hKfin, h₁, h₂, h₃, hex, hepi, hJ, hK⟩ :=
     exists_free_exteriorPower_presentation hS hg
-      (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₂)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X S.X₃) I₂ I₁ e₂ e₁ n hn
+      (ringedSpaceAlgebras X S.X₂)
+      (ringedSpaceAlgebras X S.X₃) I₂ I₁ e₂ e₁ n hn
   exact ⟨T, J, K, hJfin inferInstance inferInstance, hKfin inferInstance,
     h₁, h₂, h₃, hex, hepi, hJ, hK⟩
 

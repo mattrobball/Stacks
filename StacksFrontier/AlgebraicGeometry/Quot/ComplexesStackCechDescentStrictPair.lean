@@ -36,6 +36,7 @@ of Stacks 0GMF on the strict components. Its content is the pseudonaturality of 
 * [Stacks Project, Tag 0DLA](https://stacks.math.columbia.edu/tag/0DLA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -49,7 +50,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -247,6 +248,7 @@ theorem hypercoverPullTriangle_rfl_inv_app {𝒜 : Type*} [Category 𝒜] {D : �
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -261,7 +263,7 @@ attribute [local instance]
 
 attribute [local implicit_reducible] AlgebraicGeometry.RingedToposHom.comp MorphismOfTopoi.comp
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-- The square of derived pullbacks of the strict components is the square of derived pullbacks
@@ -328,14 +330,14 @@ theorem spacesEtaleDerivedPullbackCompIso_hom_eq {Y Y' Z : AlgebraicSpaces B S h
 isomorphism of `spacesEtaleCompTwoIsoOfEq`. -/
 theorem hypercoverPullTriangle_inv_app_spacesEtale {Y Y' Z : AlgebraicSpaces B S hS} (f : Y ⟶ Y')
     (g : Y' ⟶ Z) {k : Y ⟶ Z} (hk : f ≫ g = k) (M : spacesEtaleDerivedModules B S hS Z) :
-    (@hypercoverPullTriangle _ _ (spacesEtaleDerivedModules B S hS) (fun _ => inferInstance)
+    (@CategoryTheory.hypercoverPullTriangle _ _ (spacesEtaleDerivedModules B S hS) (fun _ => inferInstance)
         (fun f => spacesEtaleDerivedPull B S hS f)
         (fun f g => spacesEtaleDerivedPullComp B S hS f g) _ _ _ _ _ _ hk).inv.app M =
       (derivedPullbackCompIso (spacesEtaleRingedToposHom f)
           (spacesEtaleRingedToposHom g)).hom.app M ≫
         (derivedPullbackIsoOfTwoIso (spacesEtaleCompTwoIsoOfEq f g hk)).inv.app M := by
   subst hk
-  refine (hypercoverPullTriangle_rfl_inv_app _ _ f g M).trans
+  refine (CategoryTheory.hypercoverPullTriangle_rfl_inv_app _ _ f g M).trans
     ((congrArg (fun t ↦ t.app M) (spacesEtaleDerivedPullbackCompIso_hom_eq f g)).trans ?_)
   rfl
 
@@ -355,7 +357,7 @@ theorem strictComponentDerivedRealize_map_derivedModulePasteIso_hom {l m n : Sim
           (derivedPullbackIsoOfTwoIso ((strictSituation X).transitionRingedToposHomCompTwoIso
             (strictStructureSheaf X) ψ φ)).hom.app Y) :=
   congrArg (fun t ↦ (strictComponentDerivedRealize X n).map (t.app Y))
-    (SimplicialSiteSituation.derivedTransitionCompComparison_eq_twoIso (strictSituation X)
+    (CategoryTheory.SimplicialSiteSituation.derivedTransitionCompComparison_eq_twoIso (strictSituation X)
       (strictStructureSheaf X) ψ φ)
 
 /-- `derivedPullbackTwoIsoSquare_pasting` for the squares of the strict components. -/
@@ -434,7 +436,7 @@ theorem strictComponentDerivedTransitionIso_comp_hypercoverPullTriangle {l m n :
           (((strictSituation X).derivedTransitionPullback (strictStructureSheaf X) ψ).obj Y) ≫
         (spacesEtaleDerivedPull B S hS (X.map φ.op)).map
           ((strictComponentDerivedTransitionIso X ψ).hom.app Y) ≫
-        (@hypercoverPullTriangle _ _ (spacesEtaleDerivedModules B S hS) (fun _ => inferInstance)
+        (@CategoryTheory.hypercoverPullTriangle _ _ (spacesEtaleDerivedModules B S hS) (fun _ => inferInstance)
           (fun f => spacesEtaleDerivedPull B S hS f)
           (fun f g => spacesEtaleDerivedPullComp B S hS f g) _ _ _ _ _ _ hk).inv.app
           ((strictComponentDerivedRealize X l).obj Y) :=
@@ -463,12 +465,12 @@ theorem strictComponentDerivedTransitionIso_compOfEq {l m n : SimplexCategory} (
           (((strictSituation X).derivedTransitionPullback (strictStructureSheaf X) ψ).obj Y) ≫
         (spacesEtaleDerivedPull B S hS (X.map φ.op)).map
           ((strictComponentDerivedTransitionIso X ψ).hom.app Y) ≫
-        (@hypercoverPullTriangle _ _ (spacesEtaleDerivedModules B S hS) (fun _ => inferInstance)
+        (@CategoryTheory.hypercoverPullTriangle _ _ (spacesEtaleDerivedModules B S hS) (fun _ => inferInstance)
           (fun f => spacesEtaleDerivedPull B S hS f)
           (fun f g => spacesEtaleDerivedPullComp B S hS f g) _ _ _ _ _ _ hk).inv.app
           ((strictComponentDerivedRealize X l).obj Y) := by
   subst h
-  rw [SimplicialSiteSituation.derivedModulePasteIsoOfEq_rfl]
+  rw [CategoryTheory.SimplicialSiteSituation.derivedModulePasteIsoOfEq_rfl]
   exact
   (congrArg₂ (· ≫ ·) (strictComponentDerivedRealize_map_derivedModulePasteIso_hom X ψ φ Y)
     (strictComponentDerivedTransitionIso_hom_app X (ψ ≫ φ) Y)).trans
@@ -483,3 +485,4 @@ theorem strictComponentDerivedTransitionIso_compOfEq {l m n : SimplexCategory} (
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

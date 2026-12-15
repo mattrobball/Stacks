@@ -73,15 +73,17 @@ tags of the pieces it composes already sit on those pieces. In particular `@[sta
 * [Stacks Project, Tag 03KC](https://stacks.math.columbia.edu/tag/03KC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
 
 /-- **The base change along the morphism out of a finite coproduct chart is representable with
@@ -100,9 +102,9 @@ immersions on underlying schemes covering `c`, so the restricted data are repres
 subfunctors of `X ×[Y] yoneda.obj c` covering it, and Tag 01JJ glues them. The property is then
 recovered on the glued morphism by
 `AlgebraicGeometry.Space.presheaf_of_coveringSieve_of_descendsAlong`. -/
-theorem presheaf_pullback_snd_cofanDesc_of_finite {P : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+theorem presheaf_pullback_snd_cofanDesc_of_finite {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
     {a : BigFppfOver B S hS} (h : yoneda.obj a ⟶ Y)
@@ -132,15 +134,15 @@ theorem presheaf_pullback_snd_cofanDesc_of_finite {P : MorphismProperty Scheme.{
     intro i
     rw [← he' i]
     infer_instance
-  have hsurj : ∀ y : (∐ fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i) : Scheme.{u}),
+  have hsurj : ∀ y : (∐ fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i) : AlgebraicGeometry.Scheme.{u}),
       ∃ i : ι, y ∈ Set.range (Sigma.ι (fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i)) i) :=
-    fun y ↦ (sigmaOpenCover _).exists_eq y
+    fun y ↦ (AlgebraicGeometry.sigmaOpenCover _).exists_eq y
   have hinjcov : ∀ y : (BigFppfOver.toScheme B S hS).obj c,
       ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (inj i)).base := by
     intro y
     obtain ⟨i, z, hz⟩ := hsurj (e.inv.base y)
     refine ⟨i, z, ?_⟩
-    rw [← he' i, Scheme.Hom.comp_apply, hz, ← Scheme.Hom.comp_apply, e.inv_hom_id]
+    rw [← he' i, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]
     rfl
   -- the datum over each member, read over the coproduct
   have hpieces : ∀ i, (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -161,13 +163,13 @@ theorem presheaf_pullback_snd_cofanDesc_of_finite {P : MorphismProperty Scheme.{
   have hI : #(ULift.{u} (Fin n)) < B.cutoff :=
     Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff
   have hμ : (Finset.univ.sup fun j =>
-      ((BigFppfOver.toScheme B S hS).obj (W' (ρ j))).size) < B.cutoff := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W' (ρ j))))) < B.cutoff := by
     refine (Finset.sup_lt_iff ?_).2 fun j _ => (W' (ρ j)).left.property
     exact lt_of_le_of_lt bot_le B.aleph0_lt_cutoff
-  have hWμ : ∀ j, ((BigFppfOver.toScheme B S hS).obj (W' (ρ j))).size ≤
-      Finset.univ.sup fun j => ((BigFppfOver.toScheme B S hS).obj (W' (ρ j))).size :=
+  have hWμ : ∀ j, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W' (ρ j)))) ≤
+      Finset.univ.sup fun j => (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W' (ρ j)))) :=
     fun j => Finset.le_sup (f := fun j : ULift.{u} (Fin n) =>
-      ((BigFppfOver.toScheme B S hS).obj (W' (ρ j))).size) (Finset.mem_univ j)
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W' (ρ j))))) (Finset.mem_univ j)
   have hcovρ : ∀ y : (BigFppfOver.toScheme B S hS).obj c, ∃ j,
       y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (inj (ρ j))).base := by
     intro y
@@ -203,3 +205,4 @@ theorem presheaf_pullback_snd_cofanDesc_of_finite {P : MorphismProperty Scheme.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

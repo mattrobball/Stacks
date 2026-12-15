@@ -133,7 +133,7 @@ We say `g` *dominates* `f` if for every `R`-module `Q` we have
 `Ker(f ⊗_R id_Q) ⊆ Ker(g ⊗_R id_Q)` as submodules of `M ⊗_R Q`. -/
 @[stacks 059B "Domination is spelled out as containment of the kernels of the two maps
   tensored with the identity of the test module."]
-public def Dominates {R : Type u} [CommSemiring R] {M : Type v} {N : Type w} {M' : Type w'}
+public def _root_.Stacks.LinearMap.Dominates {R : Type u} [CommSemiring R] {M : Type v} {N : Type w} {M' : Type w'}
     [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [AddCommMonoid M']
     [Module R M'] (g : M →ₗ[R] M') (f : M →ₗ[R] N) : Prop :=
   ∀ (Q : Type u) [AddCommMonoid Q] [Module R Q],
@@ -208,7 +208,7 @@ namespace Stacks.Modules.Domination
 
 
 
-open TensorProduct LinearMap
+open TensorProduct _root_.LinearMap
 
 section Helpers
 
@@ -339,9 +339,9 @@ all universes at once; the containment of kernels it asserts there holds at a te
 arbitrary universe. The same descent as above: an element of `Ker(f ⊗ id_Q)` comes from an element
 of `Ker(f ⊗ id_A)` for a finitely presented `A` mapping to `Q`, and that `A` is produced in the
 universe of `R`, so domination applies to it with no smallness hypothesis and no `Shrink` step. -/
-public theorem _root_.LinearMap.Dominates.ker_rTensor_le {M : Type v} {N : Type w} {M' : Type w'}
+public theorem _root_.Stacks.LinearMap.Dominates.ker_rTensor_le {M : Type v} {N : Type w} {M' : Type w'}
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
-    {g : M →ₗ[R] M'} {f : M →ₗ[R] N} (hdom : g.Dominates f) (Q : Type t) [AddCommGroup Q]
+    {g : M →ₗ[R] M'} {f : M →ₗ[R] N} (hdom : (LinearMap.Dominates g f)) (Q : Type t) [AddCommGroup Q]
     [Module R Q] :
     ker (f.rTensor Q) ≤ ker (g.rTensor Q) :=
   ker_rTensor_le_of_forall_finitePresentation_type g f (fun A _ _ _ ↦ hdom A) Q
@@ -353,7 +353,7 @@ finitely presented `R`-module `Q`. -/
 public theorem solution {R : Type u} [CommRing R] [Small.{v} R] {M : Type v} {N : Type w}
     {M' : Type w'} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup M']
     [Module R M'] (g : M →ₗ[R] M') (f : M →ₗ[R] N) :
-    g.Dominates f ↔
+    (LinearMap.Dominates g f) ↔
       ∀ (Q : Type v) [AddCommGroup Q] [Module R Q] [Module.FinitePresentation R Q],
         LinearMap.ker (f.rTensor Q) ≤ LinearMap.ker (g.rTensor Q) := by
   refine ⟨fun hdom Q _ _ _ ↦ ?_, fun h Q _ _ ↦ ?_⟩
@@ -448,11 +448,11 @@ side is vacuously true, and the equivalence has content in both directions.
 `Ker(f ⊗_R id_Q) ⊆ Ker(g ⊗_R id_Q)` for every finitely presented `R`-module `Q`. -/
 @[stacks 059C "Domination is the project's `LinearMap.Dominates`; the containment of kernels is
   the containment of the kernels of the maps tensored with the identity of the test module."]
-public theorem LinearMap.dominates_iff_forall_finitePresentation {R : Type u} [CommRing R]
+public theorem _root_.Stacks.LinearMap.dominates_iff_forall_finitePresentation {R : Type u} [CommRing R]
     [Small.{v} R] {M : Type v} {N : Type w} {M' : Type w'} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M'] (g : M →ₗ[R] M')
     (f : M →ₗ[R] N) :
-    g.Dominates f ↔
+    (Stacks.LinearMap.Dominates g f) ↔
       ∀ (Q : Type v) [AddCommGroup Q] [Module R Q] [Module.FinitePresentation R Q],
         LinearMap.ker (f.rTensor Q) ≤ LinearMap.ker (g.rTensor Q) :=
           by apply Stacks.Modules.Domination.solution
@@ -501,7 +501,7 @@ variable {R : Type u} [CommRing R]
 
 /-- The submodule `K = { (g x, -f x) : x ∈ M } ⊆ M' × N` defining the pushout. -/
 @[ega "0 18.2.7" "special case"]
-def pushoutRel {M N M' : Type u} [AddCommGroup M] [Module R M]
+def _root_.Stacks.pushoutRel {M N M' : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
     (f : M →ₗ[R] N) (g : M →ₗ[R] M') : Submodule R (M' × N) :=
   LinearMap.range (g.prod (-f))
@@ -509,38 +509,38 @@ def pushoutRel {M N M' : Type u} [AddCommGroup M] [Module R M]
 /-- The pushout module `N' = (M' × N) / K`, formed from a span of module maps
 `M' ←g— M —f→ N`. -/
 @[ega "0 18.2.7" "special case", ega "0 18.2.8" "partial"]
-abbrev moduleMapPushout {M N M' : Type u} [AddCommGroup M] [Module R M]
+abbrev _root_.Stacks.moduleMapPushout {M N M' : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
     (f : M →ₗ[R] N) (g : M →ₗ[R] M') : Type u :=
-  (M' × N) ⧸ pushoutRel f g
+  (M' × N) ⧸ Stacks.pushoutRel f g
 
 /-- The pushout map `f' : M' → N', m' ↦ ⟨(m', 0)⟩`. -/
 @[ega "0 18.2.7" "canonical map j₁"]
-def pushoutInl {M N M' : Type u} [AddCommGroup M] [Module R M]
+def _root_.Stacks.pushoutInl {M N M' : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
-    (f : M →ₗ[R] N) (g : M →ₗ[R] M') : M' →ₗ[R] moduleMapPushout f g :=
-  (pushoutRel f g).mkQ ∘ₗ LinearMap.inl R M' N
+    (f : M →ₗ[R] N) (g : M →ₗ[R] M') : M' →ₗ[R] Stacks.moduleMapPushout f g :=
+  (Stacks.pushoutRel f g).mkQ ∘ₗ LinearMap.inl R M' N
 
 /-- The pushout map `g' : N → N', n ↦ ⟨(0, n)⟩`. -/
 @[ega "0 18.2.7" "canonical map j₂"]
-def pushoutInr {M N M' : Type u} [AddCommGroup M] [Module R M]
+def _root_.Stacks.pushoutInr {M N M' : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
-    (f : M →ₗ[R] N) (g : M →ₗ[R] M') : N →ₗ[R] moduleMapPushout f g :=
-  (pushoutRel f g).mkQ ∘ₗ LinearMap.inr R M' N
+    (f : M →ₗ[R] N) (g : M →ₗ[R] M') : N →ₗ[R] Stacks.moduleMapPushout f g :=
+  (Stacks.pushoutRel f g).mkQ ∘ₗ LinearMap.inr R M' N
 
 /-- The pushout square commutes: `f' ∘ g = g' ∘ f`. -/
-theorem pushout_comm {M N M' : Type u} [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.pushout_comm {M N M' : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
     (f : M →ₗ[R] N) (g : M →ₗ[R] M') :
-    (pushoutInl f g) ∘ₗ g = (pushoutInr f g) ∘ₗ f := by
+    (Stacks.pushoutInl f g) ∘ₗ g = (Stacks.pushoutInr f g) ∘ₗ f := by
   ext x
-  simp only [LinearMap.coe_comp, Function.comp_apply, pushoutInl, pushoutInr,
+  simp only [LinearMap.coe_comp, Function.comp_apply, Stacks.pushoutInl, Stacks.pushoutInr,
     LinearMap.inl_apply, LinearMap.inr_apply]
   rw [← sub_eq_zero, ← map_sub, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact ⟨x, by simp⟩
 
 /-- An element of `(M' × N) ⊗[R] Q` is determined by its two projections. -/
-theorem rTensor_prod_ext {M' N Q : Type u} [AddCommGroup M'] [Module R M']
+theorem _root_.Stacks.rTensor_prod_ext {M' N Q : Type u} [AddCommGroup M'] [Module R M']
     [AddCommGroup N] [Module R N] [AddCommGroup Q] [Module R Q]
     {x y : TensorProduct R (M' × N) Q}
     (hfst : (LinearMap.fst R M' N).rTensor Q x = (LinearMap.fst R M' N).rTensor Q y)
@@ -561,24 +561,24 @@ theorem rTensor_prod_ext {M' N Q : Type u} [AddCommGroup M'] [Module R M']
 
 /-- Tensoring the exact sequence `M → M' × N → N'` defining the pushout with `Q` keeps
 it exact. -/
-theorem rTensor_pushoutRel_exact {M N M' : Type u} [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.rTensor_pushoutRel_exact {M N M' : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
     (f : M →ₗ[R] N) (g : M →ₗ[R] M') (Q : Type u) [AddCommGroup Q] [Module R Q] :
-    Function.Exact ((g.prod (-f)).rTensor Q) ((pushoutRel f g).mkQ.rTensor Q) :=
+    Function.Exact ((g.prod (-f)).rTensor Q) ((Stacks.pushoutRel f g).mkQ.rTensor Q) :=
   rTensor_exact Q (by rw [LinearMap.exact_iff, Submodule.ker_mkQ]; rfl)
-    (pushoutRel f g).mkQ_surjective
+    (Stacks.pushoutRel f g).mkQ_surjective
 
 /-- If `g` dominates `f`, then the pushout map `f'` is universally injective. -/
-theorem pushoutInl_universallyInjective_of_dominates
+theorem _root_.Stacks.pushoutInl_universallyInjective_of_dominates
     {M N M' : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
-    {f : M →ₗ[R] N} {g : M →ₗ[R] M'} (hdom : Dominates.{u, u, u, u, u} f g) :
-    UniversallyInjective (pushoutInl f g) := by
+    {f : M →ₗ[R] N} {g : M →ₗ[R] M'} (hdom : Stacks.Dominates.{u, u, u, u, u} f g) :
+    Stacks.UniversallyInjective (Stacks.pushoutInl f g) := by
   intro Q _ _
   rw [injective_iff_map_eq_zero]
   intro u hu
-  rw [pushoutInl, LinearMap.rTensor_comp, LinearMap.coe_comp, Function.comp_apply] at hu
-  obtain ⟨z, hz⟩ := (rTensor_pushoutRel_exact f g Q _).mp hu
+  rw [Stacks.pushoutInl, LinearMap.rTensor_comp, LinearMap.coe_comp, Function.comp_apply] at hu
+  obtain ⟨z, hz⟩ := (Stacks.rTensor_pushoutRel_exact f g Q _).mp hu
   have hg : g.rTensor Q z = u := by
     have h1 := congrArg ((LinearMap.fst R M' N).rTensor Q) hz
     simpa only [← LinearMap.rTensor_comp_apply, LinearMap.fst_comp_prod, LinearMap.fst_comp_inl,
@@ -592,37 +592,37 @@ theorem pushoutInl_universallyInjective_of_dominates
   exact hdom Q hf
 
 /-- If the pushout map `f'` is universally injective, then `g` dominates `f`. -/
-theorem dominates_of_pushoutInl_universallyInjective
+theorem _root_.Stacks.dominates_of_pushoutInl_universallyInjective
     {M N M' : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
-    {f : M →ₗ[R] N} {g : M →ₗ[R] M'} (huniv : UniversallyInjective (pushoutInl f g)) :
-    Dominates.{u, u, u, u, u} f g := by
+    {f : M →ₗ[R] N} {g : M →ₗ[R] M'} (huniv : Stacks.UniversallyInjective (Stacks.pushoutInl f g)) :
+    Stacks.Dominates.{u, u, u, u, u} f g := by
   intro Q _ _ z hzker
   rw [LinearMap.mem_ker] at hzker ⊢
   have hz : f.rTensor Q z = 0 := hzker
   change g.rTensor Q z = 0
   have hkey : (LinearMap.inl R M' N).rTensor Q (g.rTensor Q z) = (g.prod (-f)).rTensor Q z := by
-    apply rTensor_prod_ext (R := R) (Q := Q)
+    apply Stacks.rTensor_prod_ext (R := R) (Q := Q)
     · simp only [← LinearMap.rTensor_comp_apply, ← LinearMap.comp_assoc,
         LinearMap.fst_comp_inl, LinearMap.fst_comp_prod, LinearMap.id_comp]
     · simp only [← LinearMap.rTensor_comp_apply, ← LinearMap.comp_assoc,
         LinearMap.snd_comp_inl, LinearMap.snd_comp_prod, LinearMap.zero_comp,
         LinearMap.rTensor_zero, LinearMap.zero_apply, LinearMap.rTensor_neg,
         LinearMap.neg_apply, hz, neg_zero]
-  have h0 := (rTensor_pushoutRel_exact f g Q _).mpr ⟨z, hkey.symm⟩
+  have h0 := (Stacks.rTensor_pushoutRel_exact f g Q _).mpr ⟨z, hkey.symm⟩
   refine (injective_iff_map_eq_zero _).mp (huniv Q) _ ?_
-  rw [pushoutInl, LinearMap.rTensor_comp]
+  rw [Stacks.pushoutInl, LinearMap.rTensor_comp]
   simpa using h0
 
 /-- Let `f : M → N` and `g : M → M'` be maps of `R`-modules, and form the pushout
 square `f' : M' → N'`, `g' : N → N'`. Then `g` dominates `f` if and only if `f'`
 is universally injective. -/
 @[stacks 0AUM]
-theorem dominates_iff_pushoutInl_universallyInjective
+theorem _root_.Stacks.dominates_iff_pushoutInl_universallyInjective
     {M N M' : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M']
     (f : M →ₗ[R] N) (g : M →ₗ[R] M') :
-    Dominates.{u, u, u, u, u} f g ↔ UniversallyInjective (pushoutInl f g) :=
-  ⟨pushoutInl_universallyInjective_of_dominates, dominates_of_pushoutInl_universallyInjective⟩
+    Stacks.Dominates.{u, u, u, u, u} f g ↔ Stacks.UniversallyInjective (Stacks.pushoutInl f g) :=
+  ⟨Stacks.pushoutInl_universallyInjective_of_dominates, Stacks.dominates_of_pushoutInl_universallyInjective⟩
 
 end

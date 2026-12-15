@@ -70,9 +70,10 @@ proved here: morphisms of `D_QCoh` are a one-field structure over those of `D`
 * [Stacks Project, Tag 0AWP](https://stacks.math.columbia.edu/tag/0AWP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
@@ -206,3 +207,4 @@ def moduleSpecΓHomLinearEquiv (A B : (Spec (CommRingCat.of k)).Modules)
 end AlgebraicGeometry.CurveDuality
 
 end
+end Stacks

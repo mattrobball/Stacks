@@ -123,14 +123,14 @@ theorem properChowPushforward_firstChernComponentClass_eq_zero (C : ChowSituatio
     {X X' : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (p' : X' ⟶ C.S)
     [LocallyOfFiniteType p'] (k : ℤ) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    {f : X' ⟶ X} (hf : f ≫ p = p') (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    {f : X' ⟶ X} (hf : f ≫ p = p') (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hlt : schemeDeltaDimension C (W.subschemeι ≫ p) < ((k + 1 : ℤ) : EInt))
-    (W' : X'.IdealSheafData) (hW' : IsIntegral W'.subscheme)
+    (W' : X'.IdealSheafData) (hW' : AlgebraicGeometry.IsIntegral W'.subscheme)
     (hDim' : schemeDeltaDimension C (W'.subschemeι ≫ p') = ((k + 1 : ℤ) : EInt))
     (π : W'.subscheme ⟶ W.subscheme) [IsProper π] [IsDominant π]
     (hπ : π ≫ W.subschemeι = W'.subschemeι ≫ f) :
-    letI : IsIntegral W.subscheme := hW
-    letI : IsIntegral W'.subscheme := hW'
+    letI : AlgebraicGeometry.IsIntegral W.subscheme := hW
+    letI : AlgebraicGeometry.IsIntegral W'.subscheme := hW'
     properChowPushforward C (W'.subschemeι ≫ p') (W.subschemeι ≫ p) π
         (componentSquare_comp hf hπ) k
         (properPushforwardFactorsThroughRationalEquivalence C (W'.subschemeι ≫ p')
@@ -168,9 +168,9 @@ theorem properChowPushforward_firstChernComponentClass_eq_zero (C : ChowSituatio
   set τ := genericStalkPullback π M σ with hτdef
   have hτ : τ ≠ 0 := genericStalkPullback_ne_zero π hMtriv hσ
   set e := componentPullbackModuleIso f L hπ with hedef
-  set t := stalkLinearMap R Q e.hom (genericPoint W'.subscheme) τ with htdef
+  set t := Root.AlgebraicGeometry.stalkLinearMap R Q e.hom (genericPoint W'.subscheme) τ with htdef
   have ht : t ≠ 0 := fun h =>
-    hτ ((bijective_stalkLinearMap R Q e.hom (genericPoint W'.subscheme)).1
+    hτ ((AlgebraicGeometry.bijective_stalkLinearMap R Q e.hom (genericPoint W'.subscheme)).1
       (h.trans (map_zero _).symm))
   -- Stacks 02SJ (2): the rule on `W'` is the class of the divisor cycle of the chosen section
   have hstep1 :
@@ -471,7 +471,7 @@ theorem isRationallyEquivalentToZeroWithin_gysinComponentDifference (n : ℤ) (x
       have hDim' := schemeDeltaDimension_integralComponentAt_of_eq C p' hx'
       let _ : Algebra (integralComponentAt (f.base x')).subscheme.functionField
           (integralComponentAt x').subscheme.functionField :=
-        (dominantFunctionFieldMap (integralComponentMap f x')).toAlgebra
+        (AlgebraicGeometry.dominantFunctionFieldMap (integralComponentMap f x')).toAlgebra
       have hwt : pushforwardWeight C p' p f x' =
           (Module.finrank (integralComponentAt (f.base x')).subscheme.functionField
             (integralComponentAt x').subscheme.functionField : ℤ) :=

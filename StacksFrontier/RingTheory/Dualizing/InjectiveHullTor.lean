@@ -61,9 +61,10 @@ The dimension enters as a natural number `d` with `ringKrullDim A = d`, as in
 * [Stacks Project, Tag 0EBT](https://stacks.math.columbia.edu/tag/0EBT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -207,7 +208,7 @@ private def torDerivedTensorHomologyIso
   let κ₀ := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj κ
   let : QuasiIso Q.π' := inferInstance
   let : P.IsStrictlyLE 0 := inferInstance
-  have hP : P.KFlat := _root_.CochainComplex.KFlat.kFlat_projectiveResolution Q
+  have hP : (CochainComplex.KFlat P) := CochainComplex.KFlat.kFlat_projectiveResolution Q
   have hbounded : ∃ n : ℤ, ∀ j : ℤ, n < j → IsZero (P.X j) :=
     ⟨0, fun j hj => CochainComplex.isZero_of_isStrictlyLE P 0 j hj⟩
   have hflat : ∀ j : ℤ, Module.Flat A (P.X j) := by
@@ -407,3 +408,4 @@ theorem tor_injectiveHull_residueField_iso_of_eq_dimension
 end Dualizing.LocalDuality
 
 end
+end Stacks

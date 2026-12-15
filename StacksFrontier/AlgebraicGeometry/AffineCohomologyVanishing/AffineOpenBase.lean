@@ -70,7 +70,7 @@ This is `rightAcyclic_moduleGlobalSections` with the open left general — both 
 `S`**, only of `V`. -/
 public theorem rightAcyclic_sectionsOverOpen_of_isAffineOpen (S : AlgebraicGeometry.Scheme.{u})
     {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (F : S.Modules) [F.IsQuasicoherent] :
-    (sectionsOverOpen S.toSheafedSpace V).rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic (sectionsOverOpen S.toSheafedSpace V) F) := by
   refine (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat
     (sectionsOverOpen S.toSheafedSpace V) F).2 fun n hn => ?_
   refine module_isZero_of_forget₂_isZero _ (IsZero.of_iso ?_
@@ -102,13 +102,13 @@ public theorem preservesLeftHomology_pushforward_injectiveResolution_of_isAffine
   let T := sectionsOverOpen S.toSheafedSpace V
   let I := injectiveResolution F
   let K := (P.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex
-  have hX : ∀ i, T.rightAcyclic (K.X i) := fun i =>
+  have hX : ∀ i, (CategoryTheory.Functor.rightAcyclic T (K.X i)) := fun i =>
     @Stacks.Cohomology.PushforwardAcyclic.pushforward_injective_rightAcyclic _ _
       (asRingedSpaceHom f) (I.cocomplex.X i) (I.injective i) V
-  have hH : ∀ i, T.rightAcyclic (K.homology i) := fun i =>
-    T.rightAcyclic.prop_of_iso (I.isoRightDerivedObj P i)
+  have hH : ∀ i, (CategoryTheory.Functor.rightAcyclic T (K.homology i)) := fun i =>
+    (CategoryTheory.Functor.rightAcyclic T).prop_of_iso (I.isoRightDerivedObj P i)
       (rightAcyclic_sectionsOverOpen_of_isAffineOpen S hV ((P.rightDerived i).obj F))
-  exact (T.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc K hX hH n).2
+  exact ((CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf_sc T K hX hH n)).2
 
 end Stacks.Cohomology.AffineBase
 

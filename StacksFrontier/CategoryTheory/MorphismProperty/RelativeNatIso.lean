@@ -23,38 +23,42 @@ along `CategoryTheory.yoneda`, through `CategoryTheory.uliftYonedaIsoYoneda`.
   `P.presheaf` is `P.relative uliftYoneda.{0}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 namespace MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- `P.relative F` only depends on the functor `F` up to isomorphism. -/
-theorem relative_of_iso (P : MorphismProperty C) {F F' : C ⥤ D} (e : F ≅ F') {X Y : D}
+theorem relative_of_iso (P : CategoryTheory.MorphismProperty C) {F F' : C ⥤ D} (e : F ≅ F') {X Y : D}
     {f : X ⟶ Y} (hf : P.relative F f) : P.relative F' f := by
   refine ⟨Functor.relativelyRepresentable_of_iso e hf.1, fun a b g fst snd h => ?_⟩
   refine hf.2 (e.hom.app a ≫ g) (e.hom.app b ≫ fst) snd ?_
-  exact h.of_iso (e.symm.app b) (Iso.refl _) (e.symm.app a) (Iso.refl _)
+  exact h.of_iso (e.symm.app b) (CategoryTheory.Iso.refl _) (e.symm.app a) (CategoryTheory.Iso.refl _)
     (by simp) (by simp) (by simp) (by simp)
 
 /-- `P.relative F` and `P.relative F'` agree for isomorphic functors `F ≅ F'`. -/
-theorem relative_iff_of_iso (P : MorphismProperty C) {F F' : C ⥤ D} (e : F ≅ F') {X Y : D}
+theorem relative_iff_of_iso (P : CategoryTheory.MorphismProperty C) {F F' : C ⥤ D} (e : F ≅ F') {X Y : D}
     (f : X ⟶ Y) : P.relative F f ↔ P.relative F' f :=
   ⟨relative_of_iso P e, relative_of_iso P e.symm⟩
 
 /-- For presheaves of types on a category, representability by morphisms with `P` along the
 Yoneda embedding is representability along its universe lift by the trivial universe. -/
-theorem presheaf_iff_relative_uliftYoneda {C : Type u₁} [Category.{v₁} C]
-    (P : MorphismProperty C) {X Y : Cᵒᵖ ⥤ Type v₁} (f : X ⟶ Y) :
-    P.presheaf f ↔ P.relative uliftYoneda.{0} f :=
-  relative_iff_of_iso P uliftYonedaIsoYoneda.{0}.symm f
+theorem presheaf_iff_relative_uliftYoneda {C : Type u₁} [CategoryTheory.Category.{v₁} C]
+    (P : CategoryTheory.MorphismProperty C) {X Y : Cᵒᵖ ⥤ Type v₁} (f : X ⟶ Y) :
+    P.presheaf f ↔ P.relative CategoryTheory.uliftYoneda.{0} f :=
+  relative_iff_of_iso P CategoryTheory.uliftYonedaIsoYoneda.{0}.symm f
 
 end MorphismProperty
 
 end CategoryTheory
 
 end
+end Stacks

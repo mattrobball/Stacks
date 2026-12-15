@@ -48,6 +48,7 @@ what the induction needs of them is exactly that they are varieties.
 * [Stacks Project, Tag 0B0E](https://stacks.math.columbia.edu/tag/0B0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -55,14 +56,15 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The scheme-theoretic image of an irreducible scheme is irreducible.** The morphism onto the
 scheme-theoretic image of a quasi-compact morphism is dominant, and the closure of the image of an
 irreducible space is irreducible. -/
 @[ega "I 9.5.9" "(ii), irreducible case"]
-public instance irreducibleSpace_image (f : X ⟶ Y) [IrreducibleSpace X] [QuasiCompact f] :
+public instance irreducibleSpace_image (f : X ⟶ Y) [IrreducibleSpace X] [AlgebraicGeometry.QuasiCompact f] :
     IrreducibleSpace f.image := by
   refine (irreducibleSpace_def _).mpr ?_
   rw [Set.top_eq_univ, ← f.toImage.denseRange.closure_range]
@@ -74,9 +76,9 @@ public instance irreducibleSpace_image (f : X ⟶ Y) [IrreducibleSpace X] [Quasi
 `AlgebraicGeometry.Scheme.Hom.isReduced_image` and irreducible by
 `AlgebraicGeometry.Scheme.Hom.irreducibleSpace_image`. -/
 @[ega "I 9.5.9" "(ii), integral case"]
-public instance isIntegral_image (f : X ⟶ Y) [IsIntegral X] [QuasiCompact f] :
-    IsIntegral f.image :=
-  isIntegral_of_irreducibleSpace_of_isReduced _
+public instance isIntegral_image (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.IsIntegral f.image :=
+  AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- **The scheme-theoretic image of an integral scheme is a variety.** Let `f : X ⟶ Y` be
 quasi-compact with `X` integral and let `Y` be separated and of finite type over a field `k`.
@@ -87,11 +89,12 @@ Integrality of the image is `AlgebraicGeometry.Scheme.Hom.isIntegral_image`; the
 conditions pass from the structure morphism of `Y` to that of the image along the closed immersion
 `AlgebraicGeometry.Scheme.Hom.imageι`. -/
 @[ega "I 9.5.9" "(ii), integral case"]
-public theorem isVariety_image (k : Type u) [Field k] (f : X ⟶ Y) (gS : Y ⟶ Spec (.of k))
-    [IsIntegral X] [QuasiCompact f] [IsSeparated gS] [LocallyOfFiniteType gS] [QuasiCompact gS] :
+public theorem isVariety_image (k : Type u) [Field k] (f : X ⟶ Y) (gS : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated gS] [AlgebraicGeometry.LocallyOfFiniteType gS] [AlgebraicGeometry.QuasiCompact gS] :
     IsVariety k (f.imageι ≫ gS) :=
   IsVariety.mk
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

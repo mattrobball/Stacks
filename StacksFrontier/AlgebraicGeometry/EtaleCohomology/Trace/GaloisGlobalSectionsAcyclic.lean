@@ -59,9 +59,9 @@ variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] (Y : Over (Spec (.of k)))
 
 /-- **A sheaf whose restriction to `Y_K` is `Γ(Y_K, -)`-acyclic is `Γ^Gal`-acyclic.** -/
 theorem rightAcyclic_galoisGlobalSections_of_fieldBaseChange (H : EtaleModules.{u, 0} Λ Y.left)
-    (h : (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)).rightAcyclic
-      ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).obj H)) :
-    (galoisGlobalSections Λ Y kbar).rightAcyclic H := by
+    (h : (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar))
+      ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)).obj H))) :
+    (CategoryTheory.Functor.rightAcyclic (galoisGlobalSections Λ Y kbar) H) := by
   let U := Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k] kbar)
   let res := etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar)
   let Γ := etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y kbar)
@@ -72,18 +72,18 @@ theorem rightAcyclic_galoisGlobalSections_of_fieldBaseChange (H : EtaleModules.{
     inferInstanceAs (PreservesFiniteLimits (res ⋙ Γ))
   have : PreservesFiniteLimits (galoisGlobalSections Λ Y kbar) :=
     preservesFiniteLimits_of_reflects_of_preserves _ U
-  have hΓ := ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus Γ
+  have hΓ := ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus Γ
     (res.obj H)).2 inferInstance).1 h
-  refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+  refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (galoisGlobalSections Λ Y kbar) H).2 inferInstance).2 fun i hi => ?_
-  let Z := ((galoisGlobalSections Λ Y kbar).rightDerivedPlus i).obj H
+  let Z := ((CategoryTheory.Functor.rightDerivedPlus (galoisGlobalSections Λ Y kbar) i)).obj H
   have hU : IsZero (U.obj Z) := (hΓ i hi).of_iso <|
-    ((U.mapDerivedCategoryHomologyIso i).app (DerivedCategory.Plus.ι.obj
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso U i)).app (DerivedCategory.Plus.ι.obj
         ((galoisDerivedGlobalSections Λ Y kbar).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj H)))).symm ≪≫
       (DerivedCategory.Plus.homologyFunctor _ i).mapIso
         ((galoisDerivedGlobalSectionsForgetIso Λ Y kbar).app _ ≪≫
-          Γ.rightDerivedFunctorPlus.mapIso (Functor.mapDerivedCategoryPlusObjSingleIso res H))
+          Γ.rightDerivedFunctorPlus.mapIso (CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso res H))
   rw [IsZero.iff_id_eq_zero] at hU ⊢
   exact U.map_injective (by rw [U.map_id, hU, U.map_zero])
 

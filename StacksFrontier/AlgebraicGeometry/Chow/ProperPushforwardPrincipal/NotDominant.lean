@@ -99,7 +99,7 @@ where a dimension function vanishes and which is nonnegative everywhere has no p
 specialisation. -/
 theorem eq_genericPoint_or_isClosed (C : ChowSituation.{u})
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsIntegral X]
+    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral X]
     (hdim : schemeDeltaDimension C sX = (1 : EInt)) (x : X) :
     x = genericPoint X ∨ IsClosed ({x} : Set X) := by
   obtain ⟨d, hd⟩ :=
@@ -135,7 +135,7 @@ would be everything. So it is a closed point, and the whole range, being contain
 closure of that image, is that single point. -/
 theorem constant_of_not_isDominant (C : ChowSituation.{u})
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
     (hdim : schemeDeltaDimension C sY = (1 : EInt))
     (f : X ⟶ Y) (hf : ¬ IsDominant f) (x : X) :
@@ -171,7 +171,7 @@ misses the generic point of `X`. Then the pullback of `D` is the empty closed su
 A point of the pullback lies in its support, so its image lies in the support of `D`; but that
 image is the image of the generic point, so the generic point would lie in the support of the
 pullback. -/
-theorem isEmpty_subscheme_comap_of_constant {X Y : Scheme.{u}} [IsIntegral X] (q : X ⟶ Y)
+theorem isEmpty_subscheme_comap_of_constant {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (q : X ⟶ Y)
     (hq : ∀ x : X, q.base x = q.base (genericPoint X)) (D : Y.IdealSheafData)
     (hη : genericPoint X ∉ ((D.comap q).support : Set X)) :
     IsEmpty (D.comap q).subscheme := by
@@ -199,15 +199,15 @@ constant in `k^*` the graph is horizontal and `q` is constant. The complementary
 push-pull formula of Stacks 02RH. -/
 theorem principalDivisorCycle_eq_zero_of_not_isDominant (C : ChowSituation.{u})
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsIntegral X]
-    [IsIntegral (relativeProjectiveLine C.S)]
+    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral (relativeProjectiveLine C.S)]
     (hPdim : schemeDeltaDimension C (relativeProjectiveLine C.S ↘ C.S) = (1 : EInt))
     (U : X.Opens) (g : (Γ(X, U))ˣ) [QuasiCompact U.ι] (n : ℤ)
     (hn : schemeDeltaDimension C sX = (n : EInt))
     (f : (rationalFunctions X)ˣ) (hU : Dense (U : Set X))
     (hf : ofSection X ⟨U, hU⟩ ↑g = (f : rationalFunctions X))
     (hd : GraphPreimageDense sX U ↑g)
-    (hYint : IsIntegral (graphClosure sX U ↑g))
+    (hYint : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g))
     (hYft : LocallyOfFiniteType (graphBaseMorphism sX U ↑g))
     (hp : IsProper (graphProjection sX U ↑g))
     (hYdim : schemeDeltaDimension C (graphBaseMorphism sX U ↑g) = (n : EInt))

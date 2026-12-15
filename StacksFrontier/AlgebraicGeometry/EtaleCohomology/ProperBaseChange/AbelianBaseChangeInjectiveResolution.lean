@@ -26,8 +26,8 @@ instantiates this statement at a given universe rather than elaborating it there
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -82,8 +82,8 @@ theorem exists_resolution_quasiIso_etaleAbelianBaseChange {X Y X' Y' : Scheme.{u
     exact (NatTrans.isIso_app_iff_of_iso _ ((DerivedCategory.singleFunctorIsoCompQ _ 0).app G ≪≫
       asIso (DerivedCategory.Q.map i) ≪≫ ((DerivedCategory.quotientCompQhIso _).app I).symm)).1 hG₀
   have hφ := isIso_Q_map_etaleAbelianBaseChange_comp_of_quasiIso.{u, w} f g g' f' sq.w I ⟨0, hI⟩
-    (fun n => Functor.rightAcyclic_of_injective _ _) L ⟨0, hL⟩
-    (fun n => Functor.rightAcyclic_of_injective _ _) q h₀
+    (fun n => CategoryTheory.Functor.rightAcyclic_of_injective _ _) L ⟨0, hL⟩
+    (fun n => CategoryTheory.Functor.rightAcyclic_of_injective _ _) q h₀
   exact ⟨I, i, hi, hIinj, hI, L, q, hq, hLinj, hL,
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).1 hφ⟩
 

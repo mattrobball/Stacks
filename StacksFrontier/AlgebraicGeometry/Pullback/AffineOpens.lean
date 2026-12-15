@@ -60,6 +60,7 @@ The covering statement asks only that the square commute, not that it be cartesi
 `X'` has an image in `S` computed either way round, and that is all the proof uses.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -67,22 +68,23 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X' X S' S : Scheme.{u}} {f : X' ⟶ X} {p : X ⟶ S} {p' : X' ⟶ S'} {g : S' ⟶ S}
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}} {f : X' ⟶ X} {p : X ⟶ S} {p' : X' ⟶ S'} {g : S' ⟶ S}
   {V : S.Opens} {U : X.Opens} {V' : S'.Opens} {U' : X'.Opens}
 
 /-- **In a cartesian square of schemes, the intersection of the preimages of two affine opens
 over a common affine open of the base is affine.** It is the fibre product of the two over that
 common open, and a fibre product of affine schemes is affine. -/
 theorem IsAffineOpen.inf_preimage_of_isPullback (H : IsPullback f p' p g)
-    (hV : IsAffineOpen V) (hU : IsAffineOpen U) (hUV : U ≤ p ⁻¹ᵁ V)
-    (hV' : IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ p ⁻¹ᵁ V)
+    (hV' : AlgebraicGeometry.IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
     (hU' : U' = f ⁻¹ᵁ U ⊓ p' ⁻¹ᵁ V') :
-    IsAffineOpen U' := by
-  have : IsAffine V.toScheme := hV
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V'.toScheme := hV'
-  exact IsAffine.of_isPullback (Scheme.Hom.isPullback_resLE H hV'V hUV hU')
+    AlgebraicGeometry.IsAffineOpen U' := by
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V'.toScheme := hV'
+  exact AlgebraicGeometry.IsAffine.of_isPullback (AlgebraicGeometry.Scheme.Hom.isPullback_resLE H hV'V hUV hU')
 
 /-- **In a cartesian square of schemes, the rings of sections over a product of affine opens
 form a pushout square.** For `V` affine in `S`, `U ≤ p ⁻¹ᵁ V` affine in `X`, `V' ≤ g ⁻¹ᵁ V`
@@ -97,18 +99,18 @@ affine in `S'` and `U' = f ⁻¹ᵁ U ⊓ p' ⁻¹ᵁ V'`, the square
 
 of maps on sections is a pushout square of commutative rings. -/
 theorem isPushout_appLE_of_isPullback (H : IsPullback f p' p g)
-    (hV : IsAffineOpen V) (hU : IsAffineOpen U) (hUV : U ≤ p ⁻¹ᵁ V)
-    (hV' : IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ p ⁻¹ᵁ V)
+    (hV' : AlgebraicGeometry.IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
     (hU' : U' = f ⁻¹ᵁ U ⊓ p' ⁻¹ᵁ V') :
     IsPushout (p.appLE V U hUV) (g.appLE V V' hV'V)
       (f.appLE U U' (hU'.le.trans inf_le_left)) (p'.appLE V' U' (hU'.le.trans inf_le_right)) := by
-  have : IsAffine V.toScheme := hV
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V'.toScheme := hV'
-  refine (isPushout_appTop_of_isPullback
-    (Scheme.Hom.isPullback_resLE H hV'V hUV hU')).of_iso V.topIso U.topIso V'.topIso U'.topIso
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V'.toScheme := hV'
+  refine (AlgebraicGeometry.isPushout_appTop_of_isPullback
+    (AlgebraicGeometry.Scheme.Hom.isPullback_resLE H hV'V hUV hU')).of_iso V.topIso U.topIso V'.topIso U'.topIso
       ?_ ?_ ?_ ?_ <;>
-    simp only [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top, Category.assoc, Iso.inv_hom_id,
+    simp only [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top, Category.assoc, Iso.inv_hom_id,
       Category.comp_id]
 
 /-- A ring map equal to the structure map of an algebra is the `ofHom` of its `algebraMap`. -/
@@ -121,8 +123,8 @@ tensor product of the sections over the two factors.** This is
 `AlgebraicGeometry.isPushout_appLE_of_isPullback` read as `Algebra.IsPushout`, for algebra
 structures pinned to the maps on sections. -/
 theorem algebra_isPushout_appLE_of_isPullback (H : IsPullback f p' p g)
-    (hV : IsAffineOpen V) (hU : IsAffineOpen U) (hUV : U ≤ p ⁻¹ᵁ V)
-    (hV' : IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ p ⁻¹ᵁ V)
+    (hV' : AlgebraicGeometry.IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
     (hU' : U' = f ⁻¹ᵁ U ⊓ p' ⁻¹ᵁ V')
     [Algebra Γ(S, V) Γ(X, U)] [Algebra Γ(S, V) Γ(S', V')] [Algebra Γ(X, U) Γ(X', U')]
     [Algebra Γ(S', V') Γ(X', U')] [Algebra Γ(S, V) Γ(X', U')]
@@ -152,8 +154,8 @@ When the square is cartesian each member is affine with the expected ring of sec
 `AlgebraicGeometry.IsAffineOpen.inf_preimage_of_isPullback` and
 `AlgebraicGeometry.isPushout_appLE_of_isPullback`. -/
 theorem isOpenCover_inf_preimage (hcomm : f ≫ p = p' ≫ g) :
-    IsOpenCover (fun t : {t : S.Opens × X.Opens × S'.Opens // IsAffineOpen t.1 ∧
-        IsAffineOpen t.2.1 ∧ t.2.1 ≤ p ⁻¹ᵁ t.1 ∧ IsAffineOpen t.2.2 ∧ t.2.2 ≤ g ⁻¹ᵁ t.1} =>
+    IsOpenCover (fun t : {t : S.Opens × X.Opens × S'.Opens // AlgebraicGeometry.IsAffineOpen t.1 ∧
+        AlgebraicGeometry.IsAffineOpen t.2.1 ∧ t.2.1 ≤ p ⁻¹ᵁ t.1 ∧ AlgebraicGeometry.IsAffineOpen t.2.2 ∧ t.2.2 ≤ g ⁻¹ᵁ t.1} =>
       f ⁻¹ᵁ t.val.2.1 ⊓ p' ⁻¹ᵁ t.val.2.2) := by
   refine IsOpenCover.mk (top_le_iff.1 fun x _ => ?_)
   rw [Opens.mem_iSup]
@@ -171,3 +173,4 @@ theorem isOpenCover_inf_preimage (hcomm : f ≫ p = p' ≫ g) :
 end AlgebraicGeometry
 
 end
+end Stacks

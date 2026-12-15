@@ -26,27 +26,27 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)]
   [∀ U : X.C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
 
@@ -54,11 +54,11 @@ attribute [local instance] sliceTensorAdditive sliceTensorObjAdditive sliceHasMa
   OfEssentiallySmall.sliceTensorAdditive OfEssentiallySmall.sliceTensorObjAdditive
   OfEssentiallySmall.sliceHasMapBifunctor
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max c u, u, u} (X.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
   OfEssentiallySmall.sliceHasDerivedCategory
 
 open Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall (restriction restrictionComplex) in
@@ -69,32 +69,32 @@ over `U`. -/
 theorem isZero_homology_tensorModule_restriction_of_isZero_homology
     (T : DerivedTensorProduct.{c, u, u, d} X) (U : X.C)
     (TU : DerivedTensorProduct.{max c u, u, u, d} (X.over U))
-    (E : RingedSite.DerivedModules.{c, u, u, d} X)
-    (G : RingedSite.Modules.{c, u, u} X) (i : ℤ)
-    (h : IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules.{c, u, u} X) i).obj
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X)
+    (G : AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) (i : ℤ)
+    (h : IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) i).obj
       ((T.tensor.obj E).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules.{c, u, u} X) 0).obj G)))) :
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) 0).obj G)))) :
     IsZero ((DerivedCategory.homologyFunctor
-        (RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
-      ((TU.tensor.obj ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj E)).obj
+        (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
+      ((TU.tensor.obj ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj E)).obj
         ((DerivedCategory.singleFunctor
-            (RingedSite.Modules.{max c u, u, u} (X.over U)) 0).obj
+            (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) 0).obj
           ((restriction X U).obj G)))) := by
   obtain ⟨A, pr, hA, hqi⟩ := Stacks.SheafOfModules.KFlatResolution.exists_kFlat_quasiIso_ofSize
     X.O (DerivedCategory.Q.objPreimage E)
   have _ := hqi
   have eA : DerivedCategory.Q.obj A ≅ E :=
     asIso (DerivedCategory.Q.map pr) ≪≫ DerivedCategory.Q.objObjPreimageIso E
-  have eR : (RingedSite.derivedRestriction.{c, u, u, d} X U).obj E ≅
+  have eR : (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj E ≅
       DerivedCategory.Q.obj ((restrictionComplex X U).obj A) :=
-    (RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso eA.symm ≪≫
+    (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso eA.symm ≪≫
       (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O) U).mapDerivedCategoryFactors.app A
   have hres : IsZero ((DerivedCategory.homologyFunctor
-      (RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
-        ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj
+      (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
+        ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj
           ((T.tensor.obj (DerivedCategory.Q.obj A)).obj
-            ((DerivedCategory.singleFunctor (RingedSite.Modules.{c, u, u} X) 0).obj G)))) := by
+            ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) 0).obj G)))) := by
     refine IsZero.of_iso ?_ ((StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
       (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O) U) i).app _)

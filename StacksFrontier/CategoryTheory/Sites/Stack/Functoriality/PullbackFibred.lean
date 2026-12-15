@@ -81,23 +81,25 @@ universes of a functor's source and target. The general helper
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- Two morphisms `χ₁, χ₂ : L(Z) ⟶ L(Y)` of a localization at a morphism property with right
 calculus of fractions can be written as right fractions with a *common* denominator: there is a
 single `σ : T ⟶ Z` in `W` with `L(σ) ≫ χᵢ = L(hᵢ)` for morphisms `hᵢ : T ⟶ Y` of the original
 category. This is Categories 04VI of the source. -/
-lemma Localization.exists_common_denominator {C : Type u₄} [Category.{v₄} C] {D : Type u₅}
-    [Category.{v₅} D] (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W]
+lemma Localization.exists_common_denominator {C : Type u₄} [CategoryTheory.Category.{v₄} C] {D : Type u₅}
+    [CategoryTheory.Category.{v₅} D] (L : C ⥤ D) (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W]
     [W.HasRightCalculusOfFractions] {Z Y : C} (χ₁ χ₂ : L.obj Z ⟶ L.obj Y) :
     ∃ (T : C) (σ : T ⟶ Z) (_ : W σ) (h₁ h₂ : T ⟶ Y),
       L.map σ ≫ χ₁ = L.map h₁ ∧ L.map σ ≫ χ₂ = L.map h₂ := by
-  obtain ⟨ϕ₁, hϕ₁⟩ := Localization.exists_rightFraction L W χ₁
-  obtain ⟨ϕ₂, hϕ₂⟩ := Localization.exists_rightFraction L W χ₂
+  obtain ⟨ϕ₁, hϕ₁⟩ := CategoryTheory.Localization.exists_rightFraction L W χ₁
+  obtain ⟨ϕ₂, hϕ₂⟩ := CategoryTheory.Localization.exists_rightFraction L W χ₂
   obtain ⟨ψ, hψ⟩ :=
-    (MorphismProperty.LeftFraction.mk (W := W) ϕ₁.s ϕ₂.s ϕ₂.hs).exists_rightFraction
+    (CategoryTheory.MorphismProperty.LeftFraction.mk (W := W) ϕ₁.s ϕ₂.s ϕ₂.hs).exists_rightFraction
   replace hψ : ψ.s ≫ ϕ₁.s = ψ.f ≫ ϕ₂.s := hψ
   refine ⟨ψ.X', ψ.s ≫ ϕ₁.s, W.comp_mem _ _ ψ.hs ϕ₁.hs, ψ.s ≫ ϕ₁.f, ψ.f ≫ ϕ₂.f, ?_, ?_⟩
   · rw [hϕ₁]
@@ -105,18 +107,19 @@ lemma Localization.exists_common_denominator {C : Type u₄} [Category.{v₄} C]
   · rw [hϕ₂, hψ]
     simp
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{v₂} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮]
 
 namespace Comma
+open scoped _root_.CategoryTheory.Comma
 
 /-- The set `R` of Stacks 04WF as a morphism property on `u_pp 𝒮 = Comma (𝟭 𝒟) (p ⋙ u)`: the
 morphisms `(a, id_V, α)` whose `𝒟`-component is an identity and whose `𝒮`-component `α` is
 strongly cartesian. This is the property whose right calculus of fractions is
 `Comma.hasRightCalculusOfFractions_stronglyCartesianOver`. -/
 def idBaseStronglyCartesian (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟) :
-    MorphismProperty (Comma (𝟭 𝒟) (p ⋙ u)) :=
-  fun X Y f => (∃ h : X.left = Y.left, f.left = eqToHom h) ∧ stronglyCartesianOver p f.right
+    CategoryTheory.MorphismProperty (CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) :=
+  fun X Y f => (∃ h : X.left = Y.left, f.left = CategoryTheory.eqToHom h) ∧ stronglyCartesianOver p f.right
 
 variable (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟)
 
@@ -128,10 +131,10 @@ abbrev pullbackLocalization := (idBaseStronglyCartesian p u).Localization
 /-- The structure functor `p_pp : u_pp 𝒮 ⥤ 𝒟` sends every element of `R` to an isomorphism: its
 `𝒟`-component is an `eqToHom`. -/
 lemma isInvertedBy_fst :
-    (idBaseStronglyCartesian p u).IsInvertedBy (Comma.fst (𝟭 𝒟) (p ⋙ u)) := by
+    (idBaseStronglyCartesian p u).IsInvertedBy (CategoryTheory.Comma.fst (𝟭 𝒟) (p ⋙ u)) := by
   intro X Y f hf
   obtain ⟨⟨h, hl⟩, -⟩ := hf
-  rw [show (Comma.fst (𝟭 𝒟) (p ⋙ u)).map f = f.left from rfl, hl]
+  rw [show (CategoryTheory.Comma.fst (𝟭 𝒟) (p ⋙ u)).map f = f.left from rfl, hl]
   infer_instance
 
 /-- **The structure functor `p_p : u_p 𝒮 ⥤ 𝒟`**, the extension of `p_pp` to the localization
@@ -139,62 +142,62 @@ lemma isInvertedBy_fst :
 regarded as a category over `𝒟`. -/
 @[stacks 04WG]
 noncomputable def pullbackProj : pullbackLocalization p u ⥤ 𝒟 :=
-  Localization.Construction.lift (Comma.fst (𝟭 𝒟) (p ⋙ u)) (isInvertedBy_fst p u)
+  CategoryTheory.Localization.Construction.lift (CategoryTheory.Comma.fst (𝟭 𝒟) (p ⋙ u)) (isInvertedBy_fst p u)
 
 /-- `p_p` extends `p_pp` along the localization functor. -/
 lemma pullbackProj_fac :
-    (idBaseStronglyCartesian p u).Q ⋙ pullbackProj p u = Comma.fst (𝟭 𝒟) (p ⋙ u) :=
-  Localization.Construction.fac _ (isInvertedBy_fst p u)
+    (idBaseStronglyCartesian p u).Q ⋙ pullbackProj p u = CategoryTheory.Comma.fst (𝟭 𝒟) (p ⋙ u) :=
+  CategoryTheory.Localization.Construction.fac _ (isInvertedBy_fst p u)
 
 /-- `p_p` is the *only* functor on `u_p 𝒮` extending `p_pp`, so the way `u_p 𝒮` is regarded as a
 category over `𝒟` is forced by `p_pp` and not a choice. -/
 lemma pullbackProj_uniq (F : pullbackLocalization p u ⥤ 𝒟)
-    (hF : (idBaseStronglyCartesian p u).Q ⋙ F = Comma.fst (𝟭 𝒟) (p ⋙ u)) :
+    (hF : (idBaseStronglyCartesian p u).Q ⋙ F = CategoryTheory.Comma.fst (𝟭 𝒟) (p ⋙ u)) :
     F = pullbackProj p u :=
-  Localization.Construction.uniq _ _ (by rw [hF, pullbackProj_fac])
+  CategoryTheory.Localization.Construction.uniq _ _ (by rw [hF, pullbackProj_fac])
 
 /-- `p_p` sends the image of an object `X` of `u_pp 𝒮` in `u_p 𝒮` to `X.left`. -/
 @[simp]
-lemma pullbackProj_obj (X : Comma (𝟭 𝒟) (p ⋙ u)) :
+lemma pullbackProj_obj (X : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) :
     (pullbackProj p u).obj ((idBaseStronglyCartesian p u).Q.obj X) = X.left :=
-  Functor.congr_obj (pullbackProj_fac p u) X
+  CategoryTheory.Functor.congr_obj (pullbackProj_fac p u) X
 
 /-- `p_p` sends the image of a morphism `f` of `u_pp 𝒮` in `u_p 𝒮` to `f.left`. The two morphisms
 have equal sources and equal targets by `pullbackProj_obj`, which are not definitionally equal
 since the localization is opaque, so this is an equality of arrows; `isHomLift_Q_map` says the
 same in the language of fibred categories. -/
 @[simp]
-lemma pullbackProj_map {X Y : Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y) :
-    Arrow.mk ((pullbackProj p u).map ((idBaseStronglyCartesian p u).Q.map f)) = Arrow.mk f.left :=
-  congrArg (fun F ↦ Arrow.mk (F.map f)) (pullbackProj_fac p u)
+lemma pullbackProj_map {X Y : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y) :
+    CategoryTheory.Arrow.mk ((pullbackProj p u).map ((idBaseStronglyCartesian p u).Q.map f)) = CategoryTheory.Arrow.mk f.left :=
+  congrArg (fun F ↦ CategoryTheory.Arrow.mk (F.map f)) (pullbackProj_fac p u)
 
 /-- The image `Q(f)` in `u_p 𝒮` of a morphism `f` of `u_pp 𝒮` lies over `f.left`. -/
-instance isHomLift_Q_map {X Y : Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y) :
+instance isHomLift_Q_map {X Y : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y) :
     (pullbackProj p u).IsHomLift f.left ((idBaseStronglyCartesian p u).Q.map f) := by
-  obtain ⟨hX, hY, h⟩ := (Arrow.mk_eq_mk_iff _ _).1 (pullbackProj_map p u f)
-  exact IsHomLift.of_fac' _ _ _ hX hY h
+  obtain ⟨hX, hY, h⟩ := (CategoryTheory.Arrow.mk_eq_mk_iff _ _).1 (pullbackProj_map p u f)
+  exact CategoryTheory.IsHomLift.of_fac' _ _ _ hX hY h
 
 /-- The morphism `(id_U, β, id_x) : (U, φ ∘ β : V' ⟶ u(U), x) ⟶ (U, φ : V ⟶ u(U), x)` of
 `u_pp 𝒮` reindexing the `𝒟`-component of an object along `β : V' ⟶ V`. -/
-def baseChangeHom (X : Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' ⟶ X.left) :
-    Comma.mk V' X.right (β ≫ X.hom) ⟶ X where
+def baseChangeHom (X : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' ⟶ X.left) :
+    CategoryTheory.Comma.mk V' X.right (β ≫ X.hom) ⟶ X where
   left := β
   right := 𝟙 X.right
   w := by simp
 
 /-- The `𝒟`-component of `baseChangeHom p u X β` is `β`. -/
 @[simp]
-lemma baseChangeHom_left (X : Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' ⟶ X.left) :
+lemma baseChangeHom_left (X : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' ⟶ X.left) :
     (baseChangeHom p u X β).left = β := rfl
 
 /-- The `𝒮`-component of `baseChangeHom p u X β` is the identity of `X.right`. -/
 @[simp]
-lemma baseChangeHom_right (X : Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' ⟶ X.left) :
+lemma baseChangeHom_right (X : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' ⟶ X.left) :
     (baseChangeHom p u X β).right = 𝟙 X.right := rfl
 
 /-- Applying `p_p` to `Q(s) ≫ χ = Q(f)` gives `s.left ≫ g = f.left`, where `g` is the morphism
 of `𝒟` that `χ` lies over. -/
-private theorem left_comp_pullbackProj_map {X Y Z : Comma (𝟭 𝒟) (p ⋙ u)} {s : X ⟶ Y} {f : X ⟶ Z}
+private theorem left_comp_pullbackProj_map {X Y Z : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)} {s : X ⟶ Y} {f : X ⟶ Z}
     {χ : (idBaseStronglyCartesian p u).Q.obj Y ⟶ (idBaseStronglyCartesian p u).Q.obj Z}
     {g : Y.left ⟶ Z.left} [(pullbackProj p u).IsHomLift g χ]
     (h : (idBaseStronglyCartesian p u).Q.map s ≫ χ = (idBaseStronglyCartesian p u).Q.map f) :
@@ -202,14 +205,14 @@ private theorem left_comp_pullbackProj_map {X Y Z : Comma (𝟭 𝒟) (p ⋙ u)}
   have : (pullbackProj p u).IsHomLift (s.left ≫ g) ((idBaseStronglyCartesian p u).Q.map f) := by
     rw [← h]
     infer_instance
-  exact (IsHomLift.fac (pullbackProj p u) (s.left ≫ g)
+  exact (CategoryTheory.IsHomLift.fac (pullbackProj p u) (s.left ≫ g)
     ((idBaseStronglyCartesian p u).Q.map f)).trans
-      (IsHomLift.fac (pullbackProj p u) f.left ((idBaseStronglyCartesian p u).Q.map f)).symm
+      (CategoryTheory.IsHomLift.fac (pullbackProj p u) f.left ((idBaseStronglyCartesian p u).Q.map f)).symm
 
 /-- Every object of `u_p 𝒮` is the image of an object of `u_pp 𝒮`. -/
 private theorem exists_Q_obj_eq (a : pullbackLocalization p u) :
     ∃ X, (idBaseStronglyCartesian p u).Q.obj X = a :=
-  ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ a⟩
+  ⟨_, CategoryTheory.Localization.Construction.objEquiv_apply_symm_apply _ a⟩
 
 section
 
@@ -217,8 +220,8 @@ variable [p.IsFibered] [HasNonemptyFiniteLimits 𝒞]
 
 /-- Stacks 04WF, restated for `Comma.idBaseStronglyCartesian`. -/
 lemma hasRightCalculusOfFractions_idBaseStronglyCartesian
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u) :
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u) :
     (idBaseStronglyCartesian p u).HasRightCalculusOfFractions :=
   Comma.hasRightCalculusOfFractions_stronglyCartesianOver p u hu
 
@@ -231,11 +234,11 @@ the numerators `h₁, h₂` have equal `𝒟`-components and that `Q(h₁ ∘ f�
 gives (Categories 04VJ) an `r ∈ R` with `r ∘ h₁ ∘ f₀ = r ∘ h₂ ∘ f₀`, whose `𝒮`-component is
 `r ∘ h₁ = r ∘ h₂` on the nose because the `𝒮`-component of `f₀` is an identity. -/
 lemma hom_ext_of_baseChange
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u)
-    {X : Comma (𝟭 𝒟) (p ⋙ u)} {V' : 𝒟} (β : V' ⟶ X.left) {Z : Comma (𝟭 𝒟) (p ⋙ u)}
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u)
+    {X : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)} {V' : 𝒟} (β : V' ⟶ X.left) {Z : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)}
     (χ₁ χ₂ : (idBaseStronglyCartesian p u).Q.obj Z ⟶
-      (idBaseStronglyCartesian p u).Q.obj (Comma.mk V' X.right (β ≫ X.hom)))
+      (idBaseStronglyCartesian p u).Q.obj (CategoryTheory.Comma.mk V' X.right (β ≫ X.hom)))
     (hmap : (pullbackProj p u).map χ₁ = (pullbackProj p u).map χ₂)
     (hcomp : χ₁ ≫ (idBaseStronglyCartesian p u).Q.map (baseChangeHom p u X β) =
       χ₂ ≫ (idBaseStronglyCartesian p u).Q.map (baseChangeHom p u X β)) :
@@ -243,23 +246,23 @@ lemma hom_ext_of_baseChange
   have := hasRightCalculusOfFractions_idBaseStronglyCartesian p u hu
   obtain ⟨T, σ, hσ, h₁, h₂, e₁, e₂⟩ := Localization.exists_common_denominator
     (idBaseStronglyCartesian p u).Q (idBaseStronglyCartesian p u) χ₁ χ₂
-  have : IsIso ((idBaseStronglyCartesian p u).Q.map σ) :=
-    Localization.inverts _ (idBaseStronglyCartesian p u) _ hσ
-  have hl : h₁.left = h₂.left := (Arrow.mk_inj _ _).1 <| by
-    rw [← pullbackProj_map p u h₁, ← pullbackProj_map p u h₂, ← e₁, ← e₂, Functor.map_comp,
-      Functor.map_comp, hmap]
+  have : CategoryTheory.IsIso ((idBaseStronglyCartesian p u).Q.map σ) :=
+    CategoryTheory.Localization.inverts _ (idBaseStronglyCartesian p u) _ hσ
+  have hl : h₁.left = h₂.left := (CategoryTheory.Arrow.mk_inj _ _).1 <| by
+    rw [← pullbackProj_map p u h₁, ← pullbackProj_map p u h₂, ← e₁, ← e₂, CategoryTheory.Functor.map_comp,
+      CategoryTheory.Functor.map_comp, hmap]
   have hQ : (idBaseStronglyCartesian p u).Q.map (h₁ ≫ baseChangeHom p u X β) =
       (idBaseStronglyCartesian p u).Q.map (h₂ ≫ baseChangeHom p u X β) := by
-    rw [Functor.map_comp, Functor.map_comp, ← e₁, ← e₂, Category.assoc, Category.assoc, hcomp]
-  rw [MorphismProperty.map_eq_iff_precomp (idBaseStronglyCartesian p u).Q
+    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, ← e₁, ← e₂, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hcomp]
+  rw [CategoryTheory.MorphismProperty.map_eq_iff_precomp (idBaseStronglyCartesian p u).Q
     (idBaseStronglyCartesian p u)] at hQ
   obtain ⟨T', r, hr, hrfac⟩ := hQ
-  rw [← cancel_epi ((idBaseStronglyCartesian p u).Q.map σ), e₁, e₂,
-    MorphismProperty.map_eq_iff_precomp (idBaseStronglyCartesian p u).Q
+  rw [← CategoryTheory.cancel_epi ((idBaseStronglyCartesian p u).Q.map σ), e₁, e₂,
+    CategoryTheory.MorphismProperty.map_eq_iff_precomp (idBaseStronglyCartesian p u).Q
       (idBaseStronglyCartesian p u)]
-  refine ⟨T', r, hr, Comma.hom_ext _ _ ?_ ?_⟩
+  refine ⟨T', r, hr, CategoryTheory.Comma.hom_ext _ _ ?_ ?_⟩
   · simp [hl]
-  · simpa using congrArg CommaMorphism.right hrfac
+  · simpa using congrArg CategoryTheory.CommaMorphism.right hrfac
 
 /-- **The reindexing morphism `(id_U, β, id_x)` becomes strongly cartesian in `u_p 𝒮`.** This is
 the case `α = id` of the claim of Stacks 04WG, and it is the case the source uses to conclude.
@@ -269,9 +272,9 @@ For existence, a morphism `φ' : Q(Z) ⟶ Q(X)` is `Q(s)⁻¹ ∘ Q(f₂)` for s
 the `𝒟`-component prescribed by the required image in `𝒟` and the same `𝒮`-component as `f₂`; no
 fibre product is needed because the `𝒞`-part of the object is not changed. -/
 lemma isStronglyCartesian_Q_baseChangeHom
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u)
-    (X : Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' ⟶ X.left) :
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u)
+    (X : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' ⟶ X.left) :
     (pullbackProj p u).IsStronglyCartesian β
       ((idBaseStronglyCartesian p u).Q.map (baseChangeHom p u X β)) := by
   have := hasRightCalculusOfFractions_idBaseStronglyCartesian p u hu
@@ -279,61 +282,61 @@ lemma isStronglyCartesian_Q_baseChangeHom
   intro a' g φ' hφ'
   obtain ⟨Z, rfl⟩ := exists_Q_obj_eq p u a'
   -- `g` is, up to `pullbackProj_obj`, an arrow `g₀ : Z.left ⟶ V'`, and `φ'` lies over `g₀ ≫ β`.
-  obtain ⟨g₀, rfl⟩ : ∃ g₀ : Z.left ⟶ V', eqToHom (pullbackProj_obj p u Z) ≫ g₀ = g :=
-    ⟨eqToHom (pullbackProj_obj p u Z).symm ≫ g, by simp⟩
+  obtain ⟨g₀, rfl⟩ : ∃ g₀ : Z.left ⟶ V', CategoryTheory.eqToHom (pullbackProj_obj p u Z) ≫ g₀ = g :=
+    ⟨CategoryTheory.eqToHom (pullbackProj_obj p u Z).symm ≫ g, by simp⟩
   have : (pullbackProj p u).IsHomLift (g₀ ≫ β) φ' := by simpa using hφ'
   -- Write `φ'` as a right fraction.
-  obtain ⟨ϕ, hϕ⟩ := Localization.exists_rightFraction
+  obtain ⟨ϕ, hϕ⟩ := CategoryTheory.Localization.exists_rightFraction
     (idBaseStronglyCartesian p u).Q (idBaseStronglyCartesian p u) φ'
   have hϕs : (idBaseStronglyCartesian p u).Q.map ϕ.s ≫ φ' =
       (idBaseStronglyCartesian p u).Q.map ϕ.f := by
     rw [hϕ]
-    exact MorphismProperty.RightFraction.map_s_comp_map ϕ _ _
+    exact CategoryTheory.MorphismProperty.RightFraction.map_s_comp_map ϕ _ _
   obtain ⟨⟨hsl, hsleft⟩, -⟩ := ϕ.hs
-  have hstar : eqToHom hsl ≫ g₀ ≫ β = ϕ.f.left := by
+  have hstar : CategoryTheory.eqToHom hsl ≫ g₀ ≫ β = ϕ.f.left := by
     rw [← hsleft]
     exact left_comp_pullbackProj_map p u hϕs
   -- The numerator of the lift.
   obtain ⟨χ₂, hχ₂left, hχ₂right⟩ :
-      ∃ χ₂ : ϕ.X' ⟶ Comma.mk V' X.right (β ≫ X.hom),
-        χ₂.left = eqToHom hsl ≫ g₀ ∧ χ₂.right = ϕ.f.right := by
-    have hst : (eqToHom hsl ≫ g₀) ≫ β = ϕ.f.left := by rw [Category.assoc]; exact hstar
-    refine ⟨⟨eqToHom hsl ≫ g₀, ϕ.f.right, ?_⟩, rfl, rfl⟩
-    calc (𝟭 𝒟).map (eqToHom hsl ≫ g₀) ≫ (Comma.mk V' X.right (β ≫ X.hom)).hom
-        = ((eqToHom hsl ≫ g₀) ≫ β) ≫ X.hom := by simp
+      ∃ χ₂ : ϕ.X' ⟶ CategoryTheory.Comma.mk V' X.right (β ≫ X.hom),
+        χ₂.left = CategoryTheory.eqToHom hsl ≫ g₀ ∧ χ₂.right = ϕ.f.right := by
+    have hst : (CategoryTheory.eqToHom hsl ≫ g₀) ≫ β = ϕ.f.left := by rw [CategoryTheory.Category.assoc]; exact hstar
+    refine ⟨⟨CategoryTheory.eqToHom hsl ≫ g₀, ϕ.f.right, ?_⟩, rfl, rfl⟩
+    calc (𝟭 𝒟).map (CategoryTheory.eqToHom hsl ≫ g₀) ≫ (CategoryTheory.Comma.mk V' X.right (β ≫ X.hom)).hom
+        = ((CategoryTheory.eqToHom hsl ≫ g₀) ≫ β) ≫ X.hom := by simp
       _ = ϕ.f.left ≫ X.hom := by rw [hst]
       _ = ϕ.X'.hom ≫ (p ⋙ u).map ϕ.f.right := ϕ.f.w
   have hχ₂f₀ : χ₂ ≫ baseChangeHom p u X β = ϕ.f := by
-    refine Comma.hom_ext _ _ ?_ ?_
-    · rw [Comma.comp_left, hχ₂left, baseChangeHom_left, Category.assoc]
+    refine CategoryTheory.Comma.hom_ext _ _ ?_ ?_
+    · rw [CategoryTheory.Comma.comp_left, hχ₂left, baseChangeHom_left, CategoryTheory.Category.assoc]
       exact hstar
     · simp [hχ₂right]
   -- The lift itself, as the right fraction with numerator `χ₂` and denominator `ϕ.s`.
   obtain ⟨χ, hχs⟩ : ∃ χ, (idBaseStronglyCartesian p u).Q.map ϕ.s ≫ χ =
       (idBaseStronglyCartesian p u).Q.map χ₂ :=
-    ⟨_, MorphismProperty.RightFraction.map_s_comp_map
-      (MorphismProperty.RightFraction.mk ϕ.s ϕ.hs χ₂) _ (Localization.inverts _ _)⟩
-  have : IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.s) :=
-    Localization.inverts _ (idBaseStronglyCartesian p u) _ ϕ.hs
+    ⟨_, CategoryTheory.MorphismProperty.RightFraction.map_s_comp_map
+      (CategoryTheory.MorphismProperty.RightFraction.mk ϕ.s ϕ.hs χ₂) _ (CategoryTheory.Localization.inverts _ _)⟩
+  have : CategoryTheory.IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.s) :=
+    CategoryTheory.Localization.inverts _ (idBaseStronglyCartesian p u) _ ϕ.hs
   -- `χ = Q(ϕ.s)⁻¹ ≫ Q(χ₂)` lies over `(eqToHom hsl)⁻¹ ≫ χ₂.left = g₀`.
   have hgχ : (pullbackProj p u).IsHomLift g₀ χ := by
-    have : (pullbackProj p u).IsHomLift (eqToHom hsl)
+    have : (pullbackProj p u).IsHomLift (CategoryTheory.eqToHom hsl)
         ((idBaseStronglyCartesian p u).Q.map ϕ.s) := by
       rw [← hsleft]
       infer_instance
-    have : (pullbackProj p u).IsHomLift (inv (eqToHom hsl) ≫ χ₂.left)
-        (inv ((idBaseStronglyCartesian p u).Q.map ϕ.s) ≫ (idBaseStronglyCartesian p u).Q.map χ₂) :=
+    have : (pullbackProj p u).IsHomLift (CategoryTheory.inv (CategoryTheory.eqToHom hsl) ≫ χ₂.left)
+        (CategoryTheory.inv ((idBaseStronglyCartesian p u).Q.map ϕ.s) ≫ (idBaseStronglyCartesian p u).Q.map χ₂) :=
       inferInstance
-    rwa [← hχs, IsIso.inv_hom_id_assoc, hχ₂left, IsIso.inv_hom_id_assoc] at this
+    rwa [← hχs, CategoryTheory.IsIso.inv_hom_id_assoc, hχ₂left, CategoryTheory.IsIso.inv_hom_id_assoc] at this
   have hχf : χ ≫ (idBaseStronglyCartesian p u).Q.map (baseChangeHom p u X β) = φ' := by
-    rw [← cancel_epi ((idBaseStronglyCartesian p u).Q.map ϕ.s), hϕs, ← Category.assoc, hχs,
-      ← Functor.map_comp, hχ₂f₀]
-  refine ⟨χ, ⟨(IsHomLift.lift_eqToHom_comp_iff (pullbackProj p u) _ _ _).2 hgχ, hχf⟩, ?_⟩
+    rw [← CategoryTheory.cancel_epi ((idBaseStronglyCartesian p u).Q.map ϕ.s), hϕs, ← CategoryTheory.Category.assoc, hχs,
+      ← CategoryTheory.Functor.map_comp, hχ₂f₀]
+  refine ⟨χ, ⟨(CategoryTheory.IsHomLift.lift_eqToHom_comp_iff (pullbackProj p u) _ _ _).2 hgχ, hχf⟩, ?_⟩
   rintro y ⟨hy1, hy2⟩
   have : (pullbackProj p u).IsHomLift g₀ y :=
-    (IsHomLift.lift_eqToHom_comp_iff (pullbackProj p u) _ _ _).1 hy1
+    (CategoryTheory.IsHomLift.lift_eqToHom_comp_iff (pullbackProj p u) _ _ _).1 hy1
   exact hom_ext_of_baseChange p u hu β y χ
-    ((IsHomLift.fac' (pullbackProj p u) g₀ y).trans (IsHomLift.fac' (pullbackProj p u) g₀ χ).symm)
+    ((CategoryTheory.IsHomLift.fac' (pullbackProj p u) g₀ y).trans (CategoryTheory.IsHomLift.fac' (pullbackProj p u) g₀ χ).symm)
     (by rw [hy2, hχf])
 
 /-- **`u_p 𝒮` is a fibred category over `𝒟`** (Stacks 04WG). Let `u : 𝒞 ⥤ 𝒟` be a functor, let
@@ -344,10 +347,10 @@ category: every morphism `β : V' ⟶ V` of `𝒟` and every object of `u_p 𝒮
 strongly cartesian lift, namely the image of the reindexing morphism `(id_U, β, id_x)`. -/
 @[stacks 04WG]
 theorem isFibered_pullbackProj
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u) :
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u) :
     (pullbackProj p u).IsFibered := by
-  refine Functor.IsFibered.of_exists_isStronglyCartesian fun a V' => ?_
+  refine CategoryTheory.Functor.IsFibered.of_exists_isStronglyCartesian fun a V' => ?_
   obtain ⟨X, rfl⟩ := exists_Q_obj_eq p u a
   rw [pullbackProj_obj p u X]
   exact fun β ↦ ⟨_, _, isStronglyCartesian_Q_baseChangeHom p u hu X β⟩
@@ -357,3 +360,4 @@ end
 end Comma
 
 end CategoryTheory
+end Stacks

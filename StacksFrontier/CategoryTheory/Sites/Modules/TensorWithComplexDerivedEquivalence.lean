@@ -28,16 +28,18 @@ of `D(E, d)` with `𝒬`.
   K-injective, where that hypothesis is 09MD.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated DifferentialGradedModule
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated DifferentialGradedModule
 
 universe u v w t s
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory
@@ -94,7 +96,7 @@ def IsRelativelyCompactShifts : Prop :=
     ∀ {ι : Type (max u v w t s)} [DecidableEq ι]
       (Z : ι → DerivedCategory (TensorModO.{u, v, w, t, s} X)), (∀ i, 𝒬 (Z i)) →
     ∀ {T : DerivedCategory (TensorModO.{u, v, w, t, s} X)} (j : ∀ i, Z i ⟶ T),
-      IsColimit (Cofan.mk T j) → Function.Bijective (cofanMap A j)
+      IsColimit (Cofan.mk T j) → Function.Bijective (CategoryTheory.cofanMap A j)
 
 /-- **Full faithfulness of `- ⊗_E^𝐋 K` for `K` compact relative to `𝒬`.** This is Tag 09LZ with
 compactness of `K` in `D(O)` replaced by compactness relative to `𝒬`, a triangulated subcategory
@@ -117,7 +119,7 @@ def tensorWithComplexDerived_fullyFaithful_of_ext_of_isRelativelyCompactShifts
   letI := tensorWithComplexDerived_signTwist_isTriangulated.{u, v, w, t, s} X K
   letI : (CategoryTheory.signTwist (DerivedCategory (TensorModO.{u, v, w, t, s} X)) ⋙
       derivedHomWithComplex.{u, v, w, t, s} X K).IsTriangulated :=
-    adj.compSignTwist.isTriangulated_rightAdjoint
+    (CategoryTheory.Adjunction.compSignTwist adj).isTriangulated_rightAdjoint
   letI : IsGrothendieckAbelian.{max u v w t s} (TensorModO.{u, v, w, t, s} X) :=
     Stacks.SheafOfModules.sheafModulesGrothendieck.{u, v, w, max t s} X.J
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
@@ -139,11 +141,11 @@ def tensorWithComplexDerived_fullyFaithful_of_ext_of_isRelativelyCompactShifts
   show (tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K ⋙
       CategoryTheory.signTwist
         (DerivedCategory (TensorModO.{u, v, w, t, s} X))).FullyFaithful from
-    CategoryTheory.Adjunction.fullyFaithfulL_of_devissage_of_preservesColimit adj.compSignTwist
+    CategoryTheory.Adjunction.fullyFaithfulL_of_devissage_of_preservesColimit (CategoryTheory.Adjunction.compSignTwist adj)
       (fun {ι} Z => by
         classical
         exact CategoryTheory.Pretriangulated.preservesColimit_discrete_of_bijective_cofanMap
-          adj.compSignTwist (repRegularDerived.{u, v, w, t, s} X K) (
+          (CategoryTheory.Adjunction.compSignTwist adj) (repRegularDerived.{u, v, w, t, s} X K) (
           Stacks.AlgebraicGeometry.ProjectiveGenerator.isWeakTriangulatedGenerator_q_regularModule.{
             0, max u v w t s} (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
           (General.isCompactObject_q_regularModule_arbitraryUniverse.{max u v w t s, 0,
@@ -206,7 +208,7 @@ def tensorWithComplexDerivedEquivalenceOfExt
   letI := tensorWithComplexDerived_signTwist_isTriangulated.{u, v, w, t, s} X K
   letI : (CategoryTheory.signTwist (DerivedCategory (TensorModO.{u, v, w, t, s} X)) ⋙
       derivedHomWithComplex.{u, v, w, t, s} X K).IsTriangulated :=
-    adj.compSignTwist.isTriangulated_rightAdjoint
+    (CategoryTheory.Adjunction.compSignTwist adj).isTriangulated_rightAdjoint
   let hff :=
     tensorWithComplexDerived_fullyFaithful_of_ext_of_isRelativelyCompactShifts.{u, v, w, t, s}
       X K 𝒬 hcoprod hK hcompact hExt
@@ -246,13 +248,13 @@ def tensorWithComplexDerivedEquivalenceOfExt
     simpa using congrArg (e.inv ≫ ·) h0
   let F' := 𝒬.lift (tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K) hF
   haveI : F'.EssSurj := ⟨fun L => by
-    have := _root_.isIso_counit_app_of_fullyFaithful_of_ker_eq_zero
+    have := isIso_counit_app_of_fullyFaithful_of_ker_eq_zero
       (tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K ⋙
         CategoryTheory.signTwist (DerivedCategory (TensorModO.{u, v, w, t, s} X)))
       (CategoryTheory.signTwist (DerivedCategory (TensorModO.{u, v, w, t, s} X)) ⋙
-        derivedHomWithComplex.{u, v, w, t, s} X K) adj.compSignTwist 𝒬 hF hker L.obj L.property
+        derivedHomWithComplex.{u, v, w, t, s} X K) (CategoryTheory.Adjunction.compSignTwist adj) 𝒬 hF hker L.obj L.property
     exact ⟨(derivedHomWithComplex.{u, v, w, t, s} X K).obj L.obj,
-      ⟨ObjectProperty.isoMk _ (@asIso _ _ _ _ (adj.compSignTwist.counit.app L.obj) this)⟩⟩⟩
+      ⟨ObjectProperty.isoMk _ (@asIso _ _ _ _ ((CategoryTheory.Adjunction.compSignTwist adj).counit.app L.obj) this)⟩⟩⟩
   haveI : F'.IsEquivalence := { }
   exact F'.asEquivalence
 
@@ -297,3 +299,4 @@ def tensorWithComplexDerivedEquivalence
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

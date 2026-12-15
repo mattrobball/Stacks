@@ -75,7 +75,7 @@ private theorem moduleCat_hasFunctorialInjectiveEmbeddings
   · intro X hX
     have h : Subsingleton (vR.obj X) := ModuleCat.isZero_iff_subsingleton.mp hX
     exact ModuleCat.isZero_iff_subsingleton.mpr (show Subsingleton X from h)
-  · exact _root_.moduleCat_hasFunctorialInjectiveEmbeddings'.{0, max u w} (R := ℤ)
+  · exact moduleCat_hasFunctorialInjectiveEmbeddings'.{0, max u w} (R := ℤ)
 
 private def coindLinear (R : Type u) [Ring R] (G : Type (max u w)) [Group G]
     (M : ModuleCat.{max u w} R) (g : G) : (G → M) →ₗ[R] (G → M) where

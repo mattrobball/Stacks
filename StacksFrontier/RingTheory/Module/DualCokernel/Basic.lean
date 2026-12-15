@@ -42,11 +42,13 @@ form on `S^r` factors through `Q`.
 
 @[expose] public noncomputable section
 
-open Module
+namespace Stacks
+open _root_.Module
 
 universe u
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {S : Type u} [CommRing S] {M N : Type u} [AddCommGroup M] [Module S M]
   [AddCommGroup N] [Module S N]
@@ -54,16 +56,16 @@ variable {S : Type u} [CommRing S] {M N : Type u} [AddCommGroup M] [Module S M]
 /-- **The dual cokernel of a linear map.** For `d : M →ₗ[S] N`, the cokernel of the transpose
 `d^∨ : N^∨ ⟶ M^∨`. -/
 @[ega "III 7.6.11"]
-abbrev DualCoker (d : M →ₗ[S] N) : Type _ := Dual S M ⧸ range d.dualMap
+abbrev DualCoker (d : M →ₗ[S] N) : Type _ := Dual S M ⧸ LinearMap.range d.dualMap
 
 /-- The kernel of `d`, carried into the double dual, is the annihilator of the image of the
 transpose. -/
 theorem map_ker_evalEquiv [IsReflexive S M] [Projective S N] (d : M →ₗ[S] N) :
-    (ker d).map (evalEquiv S M : M →ₗ[S] Dual S (Dual S M)) =
-      (range d.dualMap).dualAnnihilator := by
+    (LinearMap.ker d).map (evalEquiv S M : M →ₗ[S] Dual S (Dual S M)) =
+      (LinearMap.range d.dualMap).dualAnnihilator := by
   ext ψ
-  simp only [Submodule.mem_map, mem_ker, LinearEquiv.coe_toLinearMap, Submodule.mem_dualAnnihilator,
-    mem_range, forall_exists_index, forall_apply_eq_imp_iff]
+  simp only [Submodule.mem_map, LinearMap.mem_ker, LinearEquiv.coe_toLinearMap, Submodule.mem_dualAnnihilator,
+    LinearMap.mem_range, forall_exists_index, forall_apply_eq_imp_iff]
   constructor
   · rintro ⟨m, hm, rfl⟩ φ
     simp [hm]
@@ -72,16 +74,16 @@ theorem map_ker_evalEquiv [IsReflexive S M] [Projective S N] (d : M →ₗ[S] N)
     refine (forall_dual_apply_eq_zero_iff S _).1 fun φ => ?_
     have := h φ
     rwa [← (evalEquiv S M).apply_symm_apply ψ, evalEquiv_apply, Dual.eval_apply,
-      dualMap_apply] at this
+      LinearMap.dualMap_apply] at this
 
 /-- **The kernel of `d` is the dual of the dual cokernel.** For `M` reflexive and `N` projective,
 evaluation identifies `ker d` with the linear forms on `M^∨` vanishing on the image of `d^∨`. -/
 @[ega "III 7.6.11" "partial"]
 def kerEquivDualDualCoker [IsReflexive S M] [Projective S N] (d : M →ₗ[S] N) :
-    ker d ≃ₗ[S] Dual S (DualCoker d) :=
-  (LinearEquiv.ofSubmodules (evalEquiv S M) (ker d) (range d.dualMap).dualAnnihilator
+    LinearMap.ker d ≃ₗ[S] Dual S (DualCoker d) :=
+  (LinearEquiv.ofSubmodules (evalEquiv S M) (LinearMap.ker d) (LinearMap.range d.dualMap).dualAnnihilator
       (map_ker_evalEquiv d)).trans
-    (Submodule.dualQuotEquivDualAnnihilator (range d.dualMap)).symm
+    (Submodule.dualQuotEquivDualAnnihilator (LinearMap.range d.dualMap)).symm
 
 /-- **McCoy's theorem.** A surjection `π : S^r ↠ Q` onto a module whose dual is free of rank `r`
 is injective. -/
@@ -92,7 +94,7 @@ theorem injective_of_surjective_of_dual_equiv {Q : Type*} [AddCommGroup Q] [Modu
   let c : Dual S (Fin r → S) ≃ₗ[S] (Fin r → S) := (Pi.basisFun S (Fin r)).dualBasis.equivFun
   let ι : (Fin r → S) →ₗ[S] (Fin r → S) := c.toLinearMap ∘ₗ π.dualMap ∘ₗ e.symm.toLinearMap
   have hι : Function.Injective ι :=
-    c.injective.comp ((dualMap_injective_of_surjective hπ).comp e.symm.injective)
+    c.injective.comp ((LinearMap.dualMap_injective_of_surjective hπ).comp e.symm.injective)
   let A : Matrix (Fin r) (Fin r) S := LinearMap.toMatrix' ι
   have hmv (w : Fin r → S) : ι w = A.mulVec w := (LinearMap.toMatrix'_mulVec ι w).symm
   have hA : Function.Injective A.mulVec := fun v w h =>
@@ -100,7 +102,7 @@ theorem injective_of_surjective_of_dual_equiv {Q : Type*} [AddCommGroup Q] [Modu
   have hdet : A.det ∈ nonZeroDivisors S :=
     Matrix.nonsingular_iff_det_mem_nonZeroDivisors.1
       (Matrix.linearIndependent_col_iff.1 (Matrix.mulVec_injective_iff.1 hA))
-  have hrange (v : Fin r → S) : A.det • v ∈ range ι := by
+  have hrange (v : Fin r → S) : A.det • v ∈ LinearMap.range ι := by
     refine ⟨(Matrix.adjugate A).mulVec v, ?_⟩
     rw [hmv, Matrix.mulVec_mulVec, Matrix.mul_adjugate, Matrix.smul_mulVec, Matrix.one_mulVec]
   rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
@@ -110,7 +112,7 @@ theorem injective_of_surjective_of_dual_equiv {Q : Type*} [AddCommGroup Q] [Modu
   have h1 : (A.det • (LinearMap.proj i : Dual S (Fin r → S))) = π.dualMap (e.symm w) :=
     c.injective ((map_smul c _ _).trans hw.symm)
   have h2 := congrArg (fun φ : Dual S (Fin r → S) => φ x) h1
-  simp only [dualMap_apply, mem_ker.1 hx, map_zero] at h2
+  simp only [LinearMap.dualMap_apply, LinearMap.mem_ker.1 hx, map_zero] at h2
   exact (mem_nonZeroDivisors_iff_right.1 hdet) _ (by rwa [mul_comm])
 
 section BaseChange
@@ -143,10 +145,10 @@ theorem dualBaseChangeEquiv_comp_baseChange_dualMap (d : M →ₗ[S] N) :
   have h {P : Type u} [AddCommGroup P] [Module S P] (p : P) :
       (t' ⊗ₜ[S] p : T ⊗[S] P) = t' • (1 ⊗ₜ[S] p) := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-  simp only [coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, baseChange_tmul,
-    dualMap_apply]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearMap.baseChange_tmul,
+    LinearMap.dualMap_apply]
   rw [h m, map_smul, h (d m), map_smul, dualBaseChangeEquiv_tmul_tmul,
-    dualBaseChangeEquiv_tmul_tmul, dualMap_apply]
+    dualBaseChangeEquiv_tmul_tmul, LinearMap.dualMap_apply]
 
 /-- **The dual cokernel commutes with base change.** For finite free `M` and `N`, the dual
 cokernel of `d ⊗ T` is `T ⊗` the dual cokernel of `d`. -/
@@ -178,21 +180,21 @@ def dualCokerBaseChangeEquiv (d : M →ₗ[S] N) :
 /-- **Over a field the kernel and the dual cokernel have the same dimension.** -/
 @[ega "III 7.6.11" "partial"]
 theorem finrank_ker_baseChange_eq (K : Type u) [Field K] [Algebra S K] (d : M →ₗ[S] N) :
-    finrank K (ker (d.baseChange K)) = finrank K (K ⊗[S] DualCoker d) := by
+    finrank K (LinearMap.ker (d.baseChange K)) = finrank K (K ⊗[S] DualCoker d) := by
   rw [(kerEquivDualDualCoker (d.baseChange K)).finrank_eq, Subspace.dual_finrank_eq,
     (dualCokerBaseChangeEquiv K d).finrank_eq]
 
 /-- The dual of the base changed dual cokernel is the kernel of the base change. -/
 @[ega "III 7.6.11" "partial"]
 def dualBaseChangeDualCokerEquivKer (d : M →ₗ[S] N) :
-    Dual T (T ⊗[S] DualCoker d) ≃ₗ[T] ker (d.baseChange T) :=
+    Dual T (T ⊗[S] DualCoker d) ≃ₗ[T] LinearMap.ker (d.baseChange T) :=
   (Module.Dual.congr (dualCokerBaseChangeEquiv T d)).symm.trans
     (kerEquivDualDualCoker (d.baseChange T)).symm
 
 /-- **Over a local ring, a free kernel of rank `r` and a fibre of the dual cokernel of dimension
 at most `r` make the dual cokernel free of rank `r`.** -/
 theorem nonempty_baseChange_dualCoker_equiv_of_isLocalRing [IsLocalRing T] (d : M →ₗ[S] N)
-    {r : ℕ} (e : ker (d.baseChange T) ≃ₗ[T] (Fin r → T))
+    {r : ℕ} (e : LinearMap.ker (d.baseChange T) ≃ₗ[T] (Fin r → T))
     (h : finrank (IsLocalRing.ResidueField T)
         (IsLocalRing.ResidueField T ⊗[T] (T ⊗[S] DualCoker d)) ≤ r) :
     Nonempty ((T ⊗[S] DualCoker d) ≃ₗ[T] (Fin r → T)) := by
@@ -220,7 +222,7 @@ theorem nonempty_baseChange_dualCoker_equiv_of_isLocalRing [IsLocalRing T] (d : 
 the base change to `T'` of the kernel of `d ⊗ T`. -/
 def kerBaseChangeEquiv (T' : Type u) [CommRing T'] [Algebra T T'] [Algebra S T']
     [IsScalarTower S T T'] [Module.Flat T T'] (d : M →ₗ[S] N) :
-    T' ⊗[T] ker (d.baseChange T) ≃ₗ[T'] ker (d.baseChange T') :=
+    T' ⊗[T] LinearMap.ker (d.baseChange T) ≃ₗ[T'] LinearMap.ker (d.baseChange T') :=
   (LinearMap.tensorKerEquiv T' T' (d.baseChange T)).trans
     (LinearEquiv.ofSubmodules (AlgebraTensorModule.cancelBaseChange S T T' T' M) _ _ (by
       have hc : AlgebraTensorModule.lTensor T' T' (d.baseChange T) =
@@ -232,7 +234,7 @@ def kerBaseChangeEquiv (T' : Type u) [CommRing T'] [Algebra T T'] [Algebra S T']
         Submodule.map_comap_eq_of_surjective (LinearEquiv.surjective _)]))
 
 /-- A family generating the unit ideal has a member outside any proper ideal. -/
-private theorem _root_.Ideal.exists_notMem_of_span_range_eq_top {R ι : Type*} [CommSemiring R]
+private theorem _root_.Stacks.Ideal.exists_notMem_of_span_range_eq_top {R ι : Type*} [CommSemiring R]
     {f : ι → R} (hf : Ideal.span (Set.range f) = ⊤) {p : Ideal R} (hp : p ≠ ⊤) :
     ∃ i, f i ∉ p := by
   by_contra! h
@@ -266,13 +268,13 @@ variable [Module.Free S M] [Module.Finite S M] [Module.Free S N] [Module.Finite 
 /-- For `M` and `N` finite free, the dual cokernel of `d : M →ₗ[S] N` is finitely presented. -/
 instance (d : M →ₗ[S] N) : Module.FinitePresentation S (DualCoker d) :=
   haveI := Module.finitePresentation_of_projective S (Dual S M)
-  Module.finitePresentation_of_surjective (range d.dualMap).mkQ (Submodule.mkQ_surjective _)
+  Module.finitePresentation_of_surjective (LinearMap.range d.dualMap).mkQ (Submodule.mkQ_surjective _)
     (by
       rw [Submodule.ker_mkQ, LinearMap.range_eq_map]
       exact Module.Finite.fg_top.map _)
 
 /-- A finite locally free module of rank `r` is finite and flat. -/
-theorem _root_.Module.IsFiniteLocallyFreeOfRank.finite_flat {T K : Type u} [CommRing T]
+theorem _root_.Stacks.Module.IsFiniteLocallyFreeOfRank.finite_flat {T K : Type u} [CommRing T]
     [AddCommGroup K] [Module T K] {r : ℕ} (h : Module.IsFiniteLocallyFreeOfRank T K r) :
     Module.Finite T K ∧ Module.Flat T K := by
   obtain ⟨ι, f, hspan, hbasis⟩ := h
@@ -288,7 +290,7 @@ theorem _root_.Module.IsFiniteLocallyFreeOfRank.finite_flat {T K : Type u} [Comm
 
 /-- **The localization at a prime of a finite locally free module of rank `r` is free of rank
 `r`.** -/
-theorem _root_.Module.IsFiniteLocallyFreeOfRank.nonempty_localizedModule_equiv {T K : Type u}
+theorem _root_.Stacks.Module.IsFiniteLocallyFreeOfRank.nonempty_localizedModule_equiv {T K : Type u}
     [CommRing T] [AddCommGroup K] [Module T K] {r : ℕ}
     (h : Module.IsFiniteLocallyFreeOfRank T K r) (p : Ideal T) [p.IsPrime] :
     Nonempty (LocalizedModule p.primeCompl K ≃ₗ[Localization.AtPrime p]
@@ -297,7 +299,7 @@ theorem _root_.Module.IsFiniteLocallyFreeOfRank.nonempty_localizedModule_equiv {
   have : Module.Free (Localization.AtPrime p) (LocalizedModule p.primeCompl K) :=
     Module.free_of_flat_of_isLocalRing
   have hrank : finrank (Localization.AtPrime p) (LocalizedModule p.primeCompl K) = r :=
-    rankAtStalk_eq_of_isFiniteLocallyFreeOfRank r h ⟨p, inferInstance⟩
+    Stacks.Module.rankAtStalk_eq_of_isFiniteLocallyFreeOfRank r h ⟨p, inferInstance⟩
   exact ⟨(Module.finBasisOfFinrankEq _ _ hrank).equivFun⟩
 
 variable (T : Type u) [CommRing T] [Algebra S T]
@@ -306,16 +308,16 @@ variable (T : Type u) [CommRing T] [Algebra S T]
 finite locally free of rank `r` and the kernels of the base changes to the residue fields at the
 maximal ideals have dimension at most `r`.** -/
 theorem isFiniteLocallyFreeOfRank_baseChange_dualCoker (d : M →ₗ[S] N) {r : ℕ}
-    (hker : Module.IsFiniteLocallyFreeOfRank T (ker (d.baseChange T)) r)
+    (hker : Module.IsFiniteLocallyFreeOfRank T (LinearMap.ker (d.baseChange T)) r)
     (hfib : ∀ (p : Ideal T) [p.IsMaximal],
-      finrank p.ResidueField (ker (d.baseChange p.ResidueField)) ≤ r) :
+      finrank p.ResidueField (LinearMap.ker (d.baseChange p.ResidueField)) ≤ r) :
     Module.IsFiniteLocallyFreeOfRank T (T ⊗[S] DualCoker d) r := by
   refine Module.isFiniteLocallyFreeOfRank_of_forall_isMaximal r fun p hp => ?_
   set Tp := Localization.AtPrime p
   obtain ⟨eK⟩ := hker.nonempty_localizedModule_equiv p
-  have eker : ker (d.baseChange Tp) ≃ₗ[Tp] (Fin r → Tp) :=
+  have eker : LinearMap.ker (d.baseChange Tp) ≃ₗ[Tp] (Fin r → Tp) :=
     (kerBaseChangeEquiv T Tp d).symm.trans
-      (((LocalizedModule.isBaseChange p.primeCompl (ker (d.baseChange T))).equiv).trans eK)
+      (((LocalizedModule.isBaseChange p.primeCompl (LinearMap.ker (d.baseChange T))).equiv).trans eK)
   have hfib' : finrank (IsLocalRing.ResidueField Tp)
       (IsLocalRing.ResidueField Tp ⊗[Tp] (Tp ⊗[S] DualCoker d)) ≤ r := by
     rw [(AlgebraTensorModule.cancelBaseChange S Tp p.ResidueField p.ResidueField
@@ -337,17 +339,17 @@ theorem isFiniteLocallyFreeOfRank_baseChange_dualCoker (d : M →ₗ[S] N) {r : 
 If `T ⊗ DualCoker d` is finite locally free of rank `r` over `T`, so is the kernel of `d ⊗ T`. -/
 theorem isFiniteLocallyFreeOfRank_ker_baseChange (d : M →ₗ[S] N) {r : ℕ}
     (hQ : Module.IsFiniteLocallyFreeOfRank T (T ⊗[S] DualCoker d) r) :
-    Module.IsFiniteLocallyFreeOfRank T (ker (d.baseChange T)) r := by
+    Module.IsFiniteLocallyFreeOfRank T (LinearMap.ker (d.baseChange T)) r := by
   classical
   refine Module.isFiniteLocallyFreeOfRank_of_forall_isMaximal r fun p hp => ?_
   obtain ⟨g, hg, ⟨e1⟩⟩ := exists_away_baseChange_equiv_aux T hQ p
   let Tg := Localization.Away g
   let c : Dual Tg (Fin r → Tg) ≃ₗ[Tg] (Fin r → Tg) := (Pi.basisFun Tg (Fin r)).dualBasis.equivFun
-  let ek : ker (d.baseChange Tg) ≃ₗ[Tg] (Fin r → Tg) :=
+  let ek : LinearMap.ker (d.baseChange Tg) ≃ₗ[Tg] (Fin r → Tg) :=
     (dualBaseChangeDualCokerEquivKer Tg d).symm.trans
       ((Module.Dual.congr e1).trans c)
-  let eL : LocalizedModule (Submonoid.powers g) (ker (d.baseChange T)) ≃ₗ[Tg] (Fin r → Tg) :=
-    (LocalizedModule.isBaseChange (Submonoid.powers g) (ker (d.baseChange T))).equiv.symm.trans
+  let eL : LocalizedModule (Submonoid.powers g) (LinearMap.ker (d.baseChange T)) ≃ₗ[Tg] (Fin r → Tg) :=
+    (LocalizedModule.isBaseChange (Submonoid.powers g) (LinearMap.ker (d.baseChange T))).equiv.symm.trans
       ((kerBaseChangeEquiv T Tg d).trans ek)
   exact ⟨g, hg, ⟨Basis.ofEquivFun eL⟩⟩
 
@@ -370,7 +372,7 @@ theorem baseChange_eq_zero_of_dualCoker_equiv (d : M →ₗ[S] N) {r : ℕ}
   have hπ : Function.Injective π := by
     intro x y hxy
     have h := @hinj (eD x) (eD y) (by
-      simp only [coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearEquiv.symm_apply_apply]
       rw [hxy])
     exact eD.injective h
@@ -385,7 +387,7 @@ end Local
 open TensorProduct in
 /-- **A base change which is finite locally free of rank `r` is free of rank `r` on a principal
 open around each prime.** -/
-theorem _root_.Module.IsFiniteLocallyFreeOfRank.exists_away_baseChange_equiv
+theorem _root_.Stacks.Module.IsFiniteLocallyFreeOfRank.exists_away_baseChange_equiv
     {S : Type u} [CommRing S] {Q : Type u} [AddCommGroup Q] [Module S Q] (T : Type u)
     [CommRing T] [Algebra S T] {r : ℕ}
     (h : Module.IsFiniteLocallyFreeOfRank T (T ⊗[S] Q) r) (p : Ideal T) [p.IsPrime] :
@@ -394,3 +396,4 @@ theorem _root_.Module.IsFiniteLocallyFreeOfRank.exists_away_baseChange_equiv
   exact exists_away_baseChange_equiv_aux T h p
 
 end LinearMap
+end Stacks

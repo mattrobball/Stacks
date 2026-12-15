@@ -37,22 +37,24 @@ same indexing size.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w w' z
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 049J.** A presheaf of sets preserves inverse limits of affine
 schemes as filtered colimits of sets, relative to its underlying-scheme functor. -/
 @[stacks 049J "part (1)", sga "3 XI 3.2" "definition of (*)"]
 abbrev LimitPreserving {C : Type z} [Category C]
-    (toScheme : C ⥤ Scheme.{u}) (F : Cᵒᵖ ⥤ Type v) : Prop :=
+    (toScheme : C ⥤ AlgebraicGeometry.Scheme.{u}) (F : Cᵒᵖ ⥤ Type v) : Prop :=
   ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I] (D : I ⥤ C) (c : Cone D),
-    IsLimit (toScheme.mapCone c) → (∀ i, IsAffine (toScheme.obj (D.obj i))) →
-      IsAffine (toScheme.obj c.pt) → Nonempty (IsColimit (F.mapCocone c.op))
+    IsLimit (toScheme.mapCone c) → (∀ i, AlgebraicGeometry.IsAffine (toScheme.obj (D.obj i))) →
+      AlgebraicGeometry.IsAffine (toScheme.obj c.pt) → Nonempty (IsColimit (F.mapCocone c.op))
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presheaf of lifts through `a` of a section `y` over `X`, on schemes over `X`. -/
 @[implicit_reducible]
@@ -84,3 +86,4 @@ abbrev RelativelyLimitPreserving
       (sectionFiber B S hS a X y)
 
 end AlgebraicGeometry
+end Stacks

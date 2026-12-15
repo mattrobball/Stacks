@@ -36,14 +36,16 @@ transported diagram a functor with a colimit cocone.
 * [Stacks Project, Tag 096R](https://stacks.math.columbia.edu/tag/096R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 open CategoryTheory Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- Two morphisms out of a commutative algebra whose structure map is surjective agree. -/
 private lemma commAlgCat_hom_ext_of_surjective {R : Type*} [CommRing R] {X Y : CommAlgCat R}
@@ -167,3 +169,4 @@ theorem isIndZariski_of_left_of_comp (A : Type u) (B : Type v) (C : Type w)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -25,6 +25,7 @@ the source.
   returns the original ideal sheaf.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -32,6 +33,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 /-- **Pushforward along a closed immersion is a section of pullback.** For a closed immersion
 `f : X ⟶ Y` and a quasi-coherent ideal sheaf `I` on `X`, the inverse image along `f` of the
@@ -42,15 +44,16 @@ The general inequality `(I.map f).comap f ≤ I` is
 and it uses that `f` is a monomorphism: the closed subscheme of `I` sits in the fibre product of
 `f` with `I.subschemeι ≫ f` as an isomorphism onto the first projection, whose defining ideal is
 `(I.map f).comap f`. -/
-theorem comap_map_of_isClosedImmersion {X Y : Scheme.{u}} (I : X.IdealSheafData) (f : X ⟶ Y)
-    [IsClosedImmersion f] : (I.map f).comap f = I := by
+theorem comap_map_of_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (f : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion f] : (I.map f).comap f = I := by
   have hpb : IsPullback I.subschemeι (𝟙 I.subscheme) f (I.subschemeι ≫ f) :=
     IsPullback.of_vert_isIso_mono ⟨by simp⟩
   have hker : (pullback.fst f (I.subschemeι ≫ f)).ker = I := by
-    rw [← Scheme.Hom.ker_comp_of_isIso hpb.isoPullback.hom, hpb.isoPullback_hom_fst,
+    rw [← AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso hpb.isoPullback.hom, hpb.isoPullback_hom_fst,
       I.ker_subschemeι]
-  simpa only [ker_fst_of_isClosedImmersion, map] using hker
+  simpa only [AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, AlgebraicGeometry.Scheme.IdealSheafData.map] using hker
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

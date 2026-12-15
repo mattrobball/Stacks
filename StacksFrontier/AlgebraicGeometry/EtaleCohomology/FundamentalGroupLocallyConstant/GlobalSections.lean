@@ -79,71 +79,71 @@ end Stacks.GroupCohomology
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
-  (x : GeometricPoint X.obj) (Λ : Type r) [Ring Λ] [Finite Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
+  (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj) (Λ : Type r) [Ring Λ] [Finite Λ]
 
 /-- Global sections of a finite type locally constant sheaf of `Λ`-modules on `X_étale`: its
 sections over the final object of the small étale site. -/
-abbrev finiteTypeLocallyConstantModuleSheafSections :
+abbrev _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafSections :
     ObjectProperty.FullSubcategory
-        (fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
-          IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property) F) ⥤
+        (fun F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
+          IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F) ⥤
       ModuleCat.{u + 1} Λ :=
   ObjectProperty.ι _ ⋙ sheafToPresheaf _ _ ⋙
-    (CategoryTheory.evaluation _ _).obj (op (SmallEtale.final B X.obj X.property))
+    (CategoryTheory.evaluation _ _).obj (op (Stacks.AlgebraicGeometry.SmallEtale.final B X.obj X.property))
 
 /-- The abelian sheaf underlying a finite type locally constant sheaf of `Λ`-modules, as a finite
 locally constant abelian sheaf. -/
-abbrev finiteTypeLocallyConstantModuleSheafAbelian
+abbrev _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelian
     (F : ObjectProperty.FullSubcategory
-        (fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
-          IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property) F)) :
+        (fun F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
+          IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F)) :
     (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.obj X.property)).FullSubcategory :=
-  ((finiteLocallyConstantModuleSheafScalarActionEquivalence (SmallEtale.topology B X.obj X.property)
-    Λ).functor.obj ((finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.obj F)).obj.obj
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).FullSubcategory :=
+  ((finiteLocallyConstantModuleSheafScalarActionEquivalence (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    Λ).functor.obj ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.obj F)).obj.obj
       (SingleObj.star Λ)
 
 /-- The abelian group isomorphism `Γ(X, ℱ) ≅ M^{π₁(X, x)}` on the underlying abelian sheaf. -/
-abbrev finiteTypeLocallyConstantModuleSheafAbelianIso
+abbrev _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelianIso
     (F : ObjectProperty.FullSubcategory
-        (fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
-          IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property) F)) :=
-  (finiteLocallyConstantAbelianSectionsIsoInvariants (SmallEtale.topology B X.obj X.property)
-    (SmallEtale.finalIsTerminal B X.obj X.property) (EtaleFundamentalGroup X.obj x)
-    (finiteLocallyConstantSetsEquivalence' B X x)).app
-      (finiteTypeLocallyConstantModuleSheafAbelian B X Λ F)
+        (fun F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
+          IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F)) :=
+  (finiteLocallyConstantAbelianSectionsIsoInvariants (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
+    (Stacks.AlgebraicGeometry.finiteLocallyConstantSetsEquivalence' B X x)).app
+      (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelian B X Λ F)
 
 /-- The abelian isomorphism `finiteTypeLocallyConstantModuleSheafAbelianIso` is `Λ`-linear. -/
-theorem finiteTypeLocallyConstantModuleSheafAbelianIso_hom_smul
+theorem _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelianIso_hom_smul
     (F : ObjectProperty.FullSubcategory
-        (fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
-          IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property) F))
-    (a : Λ) (y : (finiteTypeContinuousModuleInvariants Λ (EtaleFundamentalGroup X.obj x)).obj
-      ((finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor.obj F)) :
-    (finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F).hom (a • y) =
-      a • (show (finiteTypeLocallyConstantModuleSheafSections B X Λ).obj F from
-        (finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F).hom y) := by
+        (fun F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
+          IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F))
+    (a : Λ) (y : (finiteTypeContinuousModuleInvariants Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj
+      ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor.obj F)) :
+    (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F).hom (a • y) =
+      a • (show (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafSections B X Λ).obj F from
+        (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F).hom y) := by
   have h := ConcreteCategory.congr_hom
-    ((finiteLocallyConstantAbelianSectionsIsoInvariants (SmallEtale.topology B X.obj X.property)
-      (SmallEtale.finalIsTerminal B X.obj X.property) (EtaleFundamentalGroup X.obj x)
-      (finiteLocallyConstantSetsEquivalence' B X x)).hom.naturality
+    ((finiteLocallyConstantAbelianSectionsIsoInvariants (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
+      (Stacks.AlgebraicGeometry.finiteLocallyConstantSetsEquivalence' B X x)).hom.naturality
         ((((finiteLocallyConstantModuleSheafScalarActionEquivalence
-          (SmallEtale.topology B X.obj X.property) Λ).functor.obj
-            ((finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.obj F)).obj.map
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ).functor.obj
+            ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.obj F)).obj.map
             (show SingleObj.star Λ ⟶ SingleObj.star Λ from a)))) y
   exact h
 
 /-- The `Λ`-linear isomorphism `M^{π₁(X, x)} ≃ Γ(X, ℱ)` at one sheaf. -/
-def finiteTypeLocallyConstantModuleSheafSectionsLinearEquiv
+def _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafSectionsLinearEquiv
     (F : ObjectProperty.FullSubcategory
-        (fun F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
-          IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property) F)) :
-    (finiteTypeContinuousModuleInvariants Λ (EtaleFundamentalGroup X.obj x)).obj
-        ((finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor.obj F) ≃ₗ[Λ]
-      (finiteTypeLocallyConstantModuleSheafSections B X Λ).obj F :=
-  { (finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F).addCommGroupIsoToAddEquiv with
-    map_smul' := finiteTypeLocallyConstantModuleSheafAbelianIso_hom_smul B X x Λ F }
+        (fun F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ↦
+          IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F)) :
+    (finiteTypeContinuousModuleInvariants Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj
+        ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor.obj F) ≃ₗ[Λ]
+      (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafSections B X Λ).obj F :=
+  { (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F).addCommGroupIsoToAddEquiv with
+    map_smul' := Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelianIso_hom_smul B X x Λ F }
 
 /-- **Global sections of a finite type locally constant sheaf of `Λ`-modules are the invariants
 of the corresponding `π₁(X, x)`-module.** For a connected scheme `X` with a geometric point `x`
@@ -151,37 +151,37 @@ and a finite ring `Λ`, the global sections `Γ(X, ℱ)` of a finite type locall
 `Λ`-modules `ℱ` on `X_étale` are, as a `Λ`-module and naturally in `ℱ`, the invariants
 `M^{π₁(X, x)}` of the finite `Λ`-module `M` with continuous `π₁(X, x)`-action that Tag 0DV5 (3)
 attaches to `ℱ`. -/
-def finiteTypeLocallyConstantModuleSheafSectionsIsoInvariants :
-    (finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
-        finiteTypeContinuousModuleInvariants Λ (EtaleFundamentalGroup X.obj x) ≅
-      finiteTypeLocallyConstantModuleSheafSections B X Λ :=
+def _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafSectionsIsoInvariants :
+    (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
+        finiteTypeContinuousModuleInvariants Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x) ≅
+      Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafSections B X Λ :=
   NatIso.ofComponents
-    (fun F ↦ (finiteTypeLocallyConstantModuleSheafSectionsLinearEquiv B X x Λ F).toModuleIso)
+    (fun F ↦ (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafSectionsLinearEquiv B X x Λ F).toModuleIso)
     (fun {F F'} f ↦ by
       ext y
       have h := ConcreteCategory.congr_hom
-        ((finiteLocallyConstantAbelianSectionsIsoInvariants (SmallEtale.topology B X.obj X.property)
-          (SmallEtale.finalIsTerminal B X.obj X.property) (EtaleFundamentalGroup X.obj x)
-          (finiteLocallyConstantSetsEquivalence' B X x)).hom.naturality
+        ((finiteLocallyConstantAbelianSectionsIsoInvariants (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+          (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
+          (Stacks.AlgebraicGeometry.finiteLocallyConstantSetsEquivalence' B X x)).hom.naturality
             (((finiteLocallyConstantModuleSheafScalarActionEquivalence
-              (SmallEtale.topology B X.obj X.property) Λ).functor.map
-                ((finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.map f)).hom.app
+              (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ).functor.map
+                ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.map f)).hom.app
                   (SingleObj.star Λ))) y
-      have hl : ((finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
-          finiteTypeContinuousModuleInvariants Λ (EtaleFundamentalGroup X.obj x)).map f y =
+      have hl : ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
+          finiteTypeContinuousModuleInvariants Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).map f y =
           ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence
-            (SmallEtale.topology B X.obj X.property) (EtaleFundamentalGroup X.obj x)
-            (finiteLocallyConstantSetsEquivalence' B X x)).functor ⋙
-              ContinuousGAddCommGrp.finiteInvariants (EtaleFundamentalGroup X.obj x)).map
+            (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
+            (Stacks.AlgebraicGeometry.finiteLocallyConstantSetsEquivalence' B X x)).functor ⋙
+              Stacks.CategoryTheory.ContinuousGAddCommGrp.finiteInvariants (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).map
             (((finiteLocallyConstantModuleSheafScalarActionEquivalence
-              (SmallEtale.topology B X.obj X.property) Λ).functor.map
-                ((finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.map f)).hom.app
+              (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ).functor.map
+                ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.map f)).hom.app
                   (SingleObj.star Λ)) y := rfl
-      change (finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F').hom
-          (((finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
-            finiteTypeContinuousModuleInvariants Λ (EtaleFundamentalGroup X.obj x)).map f y) =
-        (finiteTypeLocallyConstantModuleSheafSections B X Λ).map f
-          ((finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F).hom y)
+      change (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F').hom
+          (((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
+            finiteTypeContinuousModuleInvariants Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).map f y) =
+        (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafSections B X Λ).map f
+          ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafAbelianIso B X x Λ F).hom y)
       rw [hl]
       exact h)
 

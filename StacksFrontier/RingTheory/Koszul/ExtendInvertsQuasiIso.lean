@@ -28,7 +28,8 @@ categories.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks Stacks.ChaoticSite
+namespace Stacks
+open _root_.CategoryTheory Opposite Stacks Stacks.ChaoticSite
 
 universe u
 
@@ -55,21 +56,22 @@ theorem extendInvertsQuasiIso : ExtendInvertsQuasiIso (liftedPowSheafAlgebra f) 
   rw [HomotopyCategory.quasiIso_eq_quasiIso_map_quotient, MorphismProperty.IsInvertedBy.map_iff]
   intro K L g hg
   have : QuasiIso g := hg
-  have h : (_root_.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u}
+  have h : (SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u}
       (liftedPowSheafAlgebra f))
-      ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient
+      ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient
         (liftedPowSheafAlgebra f)).map ((extendFunctor (liftedPowAlg f)).map g)) :=
-    (_root_.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms_quotient_map_iff _).2
+    (SheafOfModules.DifferentialGradedModule.quasiIsomorphisms_quotient_map_iff _).2
       (quasiIso_extendFunctor_map f g)
   have e : (HomotopyCategory.quotient (ModuleCat.{u} R) (ComplexShape.up ℤ) ⋙
       homotopyExtend' (liftedPowSheafAlgebra f)).map g =
-      (_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient
+      (SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient
         (liftedPowSheafAlgebra f)).map ((extendFunctor (liftedPowAlg f)).map g) :=
     Functor.congr_hom (quotient_comp_homotopyExtend (castAlg (liftedPowSheafAlgebra f))) g
-  change IsIso ((_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
+  change IsIso ((SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u}
     (liftedPowSheafAlgebra f)).map ((HomotopyCategory.quotient (ModuleCat.{u} R)
       (ComplexShape.up ℤ) ⋙ homotopyExtend' (liftedPowSheafAlgebra f)).map g))
   rw [e]
   exact Localization.inverts _ _ _ h
 
 end Koszul
+end Stacks

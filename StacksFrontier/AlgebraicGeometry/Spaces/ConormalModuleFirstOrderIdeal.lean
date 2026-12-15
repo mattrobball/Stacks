@@ -151,16 +151,18 @@ what the inclusions are to be used through.
 * [Stacks Project, Tag 08M3](https://stacks.math.columbia.edu/tag/08M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The direct image of sheaves of sets along a thickening is an equivalence -/
 
@@ -404,3 +406,4 @@ theorem firstOrderConormalModuleIso_hom_comp_firstOrderConormalModuleι
 end AlgebraicGeometry.Space
 
 end
+end Stacks

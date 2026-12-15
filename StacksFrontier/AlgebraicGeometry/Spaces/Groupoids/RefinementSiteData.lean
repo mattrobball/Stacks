@@ -52,13 +52,15 @@ be as large as the set of points of that scheme.
 * [Stacks Project, Tag 04N0](https://stacks.math.columbia.edu/tag/04N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Monomorphisms of a slice category -/
 
@@ -91,10 +93,10 @@ the index type, since `#I ≤ #Y ≤ 2 ^ #Y`.  So the open-cover estimate
 `AlgebraicGeometry.schemeSize_coproduct_le` applies at that cardinal, which lies below `κ` by
 `AlgebraicGeometry.Scheme.max_two_pow_mk_size_lt_of_isStrongPrelimit`. -/
 theorem Scheme.size_sigma_lt_of_mono {κ : Cardinal.{u}} (hsl : Cardinal.IsStrongPrelimit κ)
-    {Y : Scheme.{u}} (hY : Y.size < κ) {I : Type u} (V : I → Scheme.{u})
+    {Y : AlgebraicGeometry.Scheme.{u}} (hY : (size Y) < κ) {I : Type u} (V : I → AlgebraicGeometry.Scheme.{u})
     (g : ∀ i, V i ⟶ Y) (hg : ∀ i, Mono (g i)) (hI : #I ≤ #(Y : Type u)) :
-    (∐ V).size < κ := by
-  refine (schemeSize_coproduct_le V (max (2 ^ #(Y : Type u)) Y.size)
+    (size (∐ V)) < κ := by
+  refine (schemeSize_coproduct_le V (max (2 ^ #(Y : Type u)) (size Y))
     (le_max_of_le_right (Scheme.aleph0_le_size Y))
     (le_max_of_le_left (hI.trans (Cardinal.cantor _).le)) fun j => ?_).trans_lt
     (Scheme.max_two_pow_mk_size_lt_of_isStrongPrelimit hsl hY)
@@ -114,7 +116,7 @@ monomorphism itself.
 This is what makes the source of the reach map of Step 3 of the proof of
 [Stacks Project, Tag 0489] an object of the site: that source is `U' ×_{g, U, t} R`. -/
 theorem BigFppfSite.contains_arrows_of_isEquivalenceRelation (B : BigFppfSite.{u})
-    {S : Scheme.{u}} (G : GroupoidScheme S)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     [CategoryTheory.IsEquivalenceRelation G.target G.source]
     (hU : B.Contains G.objects.left) : B.Contains G.arrows.left := by
   have hrel : CategoryTheory.IsEquivalenceRelation (groupoidPreRelation G).target
@@ -135,7 +137,7 @@ theorem BigFppfSite.contains_arrows_of_isEquivalenceRelation (B : BigFppfSite.{u
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the big fppf site over `S` which is surjective, flat and locally of finite
 presentation as a morphism of schemes generates a covering sieve.
@@ -144,9 +146,9 @@ This is `AlgebraicGeometry.Space.singleton_mem_bigFppf_topology_of_flat` read th
 localization `BigFppfOver.topology B S hS = B.topology.over (B.obj hS)`: a sieve of the slice
 covers exactly when its image sieve does. -/
 theorem singleton_mem_bigFppfOver_topology_of_flat {X Y : BigFppfOver B S hS} (a : X ⟶ Y)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map a))
-    (hflat : Flat ((BigFppfOver.toScheme B S hS).map a))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map a)) :
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map a))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map a))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map a)) :
     Sieve.generate (Presieve.singleton a) ∈ BigFppfOver.topology B S hS Y := by
   change Sieve.generate (Presieve.singleton a) ∈ B.topology.over (B.obj hS) Y
   rw [B.topology.mem_over_iff, Sieve.overEquiv_generate,
@@ -159,3 +161,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

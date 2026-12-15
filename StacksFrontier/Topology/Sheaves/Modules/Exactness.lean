@@ -35,6 +35,7 @@ induced short complex of stalks is exact at every point of `X`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
@@ -43,6 +44,7 @@ add_to_stacks 01AG "the category of sheaves of modules is abelian"
   SheafOfModules.instAbelian
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (𝒪 : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
@@ -84,3 +86,4 @@ theorem exact_iff_stalkShortComplex_exact
       (@ShortComplex.map _ _ _ _ _ _ S F (inferInstance : F.PreservesZeroMorphisms)))
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

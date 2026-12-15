@@ -76,9 +76,9 @@ open Stacks.Sheaves.ToposPullback Stacks.Sheaves.RingedToposModules
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 attribute [local instance]
-  AlgebraicGeometry.Space.preservesFiniteProducts_smallBaseChange_sheafPushforwardContinuous
+  Stacks.AlgebraicGeometry.Space.preservesFiniteProducts_smallBaseChange_sheafPushforwardContinuous
 
 namespace Stacks.Sheaves.ToposPullback
 
@@ -98,7 +98,7 @@ module over `G X` as their sections over `X`, and
 `Stacks.Sheaves.ToposPullback.restrictionModuleIso` only reads the transported module structure
 as the original one. -/
 lemma moduleSheafFunctor_map_restrictionModuleIso_hom_app (F : SheafOfModules.{ww} O) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) O)).map
         ((restrictionModuleIso J K G O).hom.app F) = 𝟙 _ :=
   rfl
@@ -124,12 +124,12 @@ lemma moduleSheafFunctor_map_pullbackModuleMapOfNatTrans_comp
     (e : Φ ⟶ G.sheafPushforwardContinuous (Type ww) J K)
     (β : pullbackRingSheaf J Φ O ⟶
       pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) O)
-    (hβ : (sheafCompose J (forget RingCat.{ww})).map β = e.app (Sheaf.ringSheaf O))
+    (hβ : (sheafCompose J (forget RingCat.{ww})).map β = e.app (CategoryTheory.Sheaf.ringSheaf O))
     (F : SheafOfModules.{ww} O) :
-    (Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map
         (pullbackModuleMapOfNatTrans J O e β hβ F ≫
           (SheafOfModules.restrictScalars β).map ((restrictionModuleIso J K G O).hom.app F)) =
-      e.app (Sheaf.moduleSheaf O F) := by
+      e.app (CategoryTheory.Sheaf.moduleSheaf O F) := by
   refine (Functor.map_comp _ _ _).trans ?_
   refine (congrArg (CategoryStruct.comp _)
     ((moduleSheafFunctor_map_restrictScalars_map β _).trans
@@ -141,52 +141,52 @@ end Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The sheaf of sets underlying the direct image of an `𝒪_X`-module along base change of étale
 scheme charts is the restriction, along that base change, of the sheaf of sets underlying the
 module: over an étale chart `V` of `Y` both are the sections of the module over `V ×_Y X`. -/
-theorem moduleSheaf_smallBaseChangeModulePushforward (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (M : Modules.{u, u} B S hS X.obj X.property) :
-    Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y)
-        ((smallBaseChangeModulePushforward.{u, u} B S hS f hf).obj M) =
-      ((smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
-          (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)).obj
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheaf_smallBaseChangeModulePushforward (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)
+        ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS f hf).obj M) =
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) M) :=
   rfl
 
 /-- The three steps out of which `AlgebraicGeometry.Space.modulePushforwardChartIso` is built,
 written out at a module: the transport along the comparison of the direct images of sheaves of
 sets, the identification of the inverse image along base change of charts with restriction, and
 the collapse of the three restrictions of scalars into one. -/
-private theorem modulePushforwardChartIso_hom_app_eq (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (M : Modules.{u, u} B S hS X.obj X.property) :
-    (modulePushforwardChartIso B S hS f hf).hom.app M =
-      (SheafOfModules.restrictScalars (structureSharp B S hS f)).map
-          (pullbackModuleMapOfNatTrans (SmallEtale.topology B S hS Y.obj)
-              (structureRingSheaf B S hS X)
-              (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom
-              (chartRingSheafMap B S hS f hf)
-              (ringSheafMap_pullbackRingSheafMapOfNatTrans (SmallEtale.topology B S hS Y.obj)
-                (structureRingSheaf B S hS X)
-                (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom) M ≫
-            (SheafOfModules.restrictScalars (chartRingSheafMap B S hS f hf)).map
-              ((restrictionModuleIso (SmallEtale.topology B S hS Y.obj)
-                  (SmallEtale.topology B S hS X.obj) (smallBaseChange B S hS f hf)
-                  (structureRingSheaf B S hS X)).hom.app M)) ≫
-        (eqToHom (smallBaseChangeModulePushforward_eq B S hS f hf)).app M :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_hom_app_eq (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.app M =
+      (SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f)).map
+          (pullbackModuleMapOfNatTrans (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+              (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom
+              (Stacks.AlgebraicGeometry.Space.chartRingSheafMap B S hS f hf)
+              (ringSheafMap_pullbackRingSheafMapOfNatTrans (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+                (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom) M ≫
+            (SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.chartRingSheafMap B S hS f hf)).map
+              ((restrictionModuleIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+                  (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf)
+                  (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).hom.app M)) ≫
+        (eqToHom (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward_eq B S hS f hf)).app M :=
   rfl
 
 /-- The identification of functors which collapses the three restrictions of scalars is the
 identity on underlying sheaves of sets: the scalars being forgotten, the two functors agree on
 the nose, so the `CategoryTheory.eqToHom` it induces is an identity. -/
-private theorem moduleSheafFunctor_map_eqToHom_smallBaseChangeModulePushforward (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (M : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map
-        ((eqToHom (smallBaseChangeModulePushforward_eq B S hS f hf)).app M) = 𝟙 _ :=
-  ((congrArg (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map
-      (eqToHom_app (smallBaseChangeModulePushforward_eq B S hS f hf) M)).trans
+private theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_eqToHom_smallBaseChangeModulePushforward (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)).map
+        ((eqToHom (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward_eq B S hS f hf)).app M) = 𝟙 _ :=
+  ((congrArg (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)).map
+      (eqToHom_app (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward_eq B S hS f hf) M)).trans
     (eqToHom_map _ _)).trans rfl
 
 /-- The first two of the three steps out of which
@@ -203,27 +203,27 @@ it abbreviates, and that of the two spellings of the small étale topology, are 
 their own heartbeat budget rather than under the one that the conversions of
 `AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforwardChartIso_hom_app` have already
 spent. -/
-private theorem moduleSheafFunctor_map_pullbackModuleMapOfNatTrans_comp_chart (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (M : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheafDirectImage B S hS f)).map
-        (pullbackModuleMapOfNatTrans (SmallEtale.topology B S hS Y.obj)
-            (structureRingSheaf B S hS X)
-            (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom
-            (chartRingSheafMap B S hS f hf)
-            (ringSheafMap_pullbackRingSheafMapOfNatTrans (SmallEtale.topology B S hS Y.obj)
-              (structureRingSheaf B S hS X)
-              (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom) M ≫
-          (SheafOfModules.restrictScalars (chartRingSheafMap B S hS f hf)).map
-            ((restrictionModuleIso (SmallEtale.topology B S hS Y.obj)
-                (SmallEtale.topology B S hS X.obj) (smallBaseChange B S hS f hf)
-                (structureRingSheaf B S hS X)).hom.app M)) =
-      (chartComparison B S hS f hf).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M) :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_pullbackModuleMapOfNatTrans_comp_chart (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f)).map
+        (pullbackModuleMapOfNatTrans (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom
+            (Stacks.AlgebraicGeometry.Space.chartRingSheafMap B S hS f hf)
+            (ringSheafMap_pullbackRingSheafMapOfNatTrans (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+              (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom) M ≫
+          (SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.chartRingSheafMap B S hS f hf)).map
+            ((restrictionModuleIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+                (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf)
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).hom.app M)) =
+      (Stacks.AlgebraicGeometry.Space.chartComparison B S hS f hf).hom.app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) M) :=
   moduleSheafFunctor_map_pullbackModuleMapOfNatTrans_comp
-    (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)
-    (smallBaseChange B S hS f hf) (structureRingSheaf B S hS X)
-    (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom
-    (chartRingSheafMap B S hS f hf) _ M
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom
+    (Stacks.AlgebraicGeometry.Space.chartRingSheafMap B S hS f hf) _ M
 
 /-- **The comparison of the two direct images of `𝒪_X`-modules along a representable morphism is
 the comparison of the direct images of sheaves of sets.**  On underlying sheaves of sets
@@ -231,37 +231,37 @@ the comparison of the direct images of sheaves of sets.**  On underlying sheaves
 `AlgebraicGeometry.Space.chartComparison`: the direct image of modules of Stacks 03LU and the
 direct image along base change of étale scheme charts have the same sections, and the comparison
 only carries the module structure across them. -/
-theorem moduleSheafFunctor_map_modulePushforwardChartIso_hom_app (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (M : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map
-        ((modulePushforwardChartIso B S hS f hf).hom.app M) =
-      (chartComparison B S hS f hf).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M) := by
-  refine (congrArg (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map
-    (modulePushforwardChartIso_hom_app_eq B S hS f hf M)).trans ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforwardChartIso_hom_app (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)).map
+        ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.app M) =
+      (Stacks.AlgebraicGeometry.Space.chartComparison B S hS f hf).hom.app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) M) := by
+  refine (congrArg (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)).map
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_hom_app_eq B S hS f hf M)).trans ?_
   refine (Functor.map_comp
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)) _
-    ((eqToHom (smallBaseChangeModulePushforward_eq B S hS f hf)).app M)).trans ?_
-  simp only [moduleSheafFunctor_map_eqToHom_smallBaseChangeModulePushforward]
-  exact moduleSheafFunctor_map_pullbackModuleMapOfNatTrans_comp_chart B S hS f hf M
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)) _
+    ((eqToHom (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward_eq B S hS f hf)).app M)).trans ?_
+  simp only [Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_eqToHom_smallBaseChangeModulePushforward]
+  exact Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_pullbackModuleMapOfNatTrans_comp_chart B S hS f hf M
 
 /-- **The comparison of the two direct images of `𝒪_X`-modules, on sections over an étale scheme
 chart `V` of `Y`.**  The sections over `V` of the direct image of Stacks 03LU are the limit of
 the sections of the module over the étale scheme charts of `X` above the algebraic space
 `X ×_Y V`, and the comparison is the projection of that limit to its initial index, the
 base-changed chart `V ×_Y X`. -/
-theorem modulePushforwardChartIso_hom_app_val_app_apply (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (V : SmallEtale B S hS Y.obj)
-    (m : ((modulePushforward B S hS f).obj M).val.obj (op V)) :
-    (((modulePushforwardChartIso B S hS f hf).hom.app M).val.app (op V)).hom m =
-      chartRanApp B S hS f hf
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M).obj V
-        (((smallEtaleDirectImageRanIso B S hS f).hom.app
-            (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_hom_app_val_app_apply (f : X ⟶ Y)
+    (hf : yoneda.relativelyRepresentable f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (m : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj M).val.obj (op V)) :
+    (((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.app M).val.app (op V)).hom m =
+      Stacks.AlgebraicGeometry.Space.chartRanApp B S hS f hf
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) M).obj V
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).hom.app
+            (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) M)).hom.app
           (op V) m) :=
   congrArg (fun t => t.hom.app (op V) m)
-    (moduleSheafFunctor_map_modulePushforwardChartIso_hom_app B S hS f hf M)
+    (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforwardChartIso_hom_app B S hS f hf M)
 
 end AlgebraicGeometry.Space
 

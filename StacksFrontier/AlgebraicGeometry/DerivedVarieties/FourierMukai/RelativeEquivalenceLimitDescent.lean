@@ -99,14 +99,16 @@ fails (`AlgebraicGeometry.DescentSituation.exists_not_isHomColimit`).
 * [Stacks Project, Tag 069H](https://stacks.math.columbia.edu/tag/069H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -116,13 +118,13 @@ universe u
 
 section Perfect
 
-variable {S X Y : Scheme.{u}}
+variable {S X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The diagonal of a smooth morphism is perfect**: it is a section of the smooth first
 projection, hence a regular immersion ([Stacks, Tag 067R]), hence a local complete intersection
 morphism ([Stacks, Tag 069L]), hence perfect ([Stacks, Tag 069H]). -/
-theorem perfect_diagonal_of_smooth (f : X ⟶ S) [Smooth f] : Perfect (pullback.diagonal f) := by
-  have : Smooth (pullback.fst f f) := MorphismProperty.IsStableUnderBaseChange.of_isPullback
+theorem perfect_diagonal_of_smooth (f : X ⟶ S) [AlgebraicGeometry.Smooth f] : Perfect (pullback.diagonal f) := by
+  have : AlgebraicGeometry.Smooth (pullback.fst f f) := MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback f f).flip inferInstance
   exact perfect_of_isLocalCompleteIntersectionMorphism
     (isLocalCompleteIntersectionMorphism_of_isRegularImmersion (pullback.diagonal f)
@@ -132,8 +134,8 @@ theorem perfect_diagonal_of_smooth (f : X ⟶ S) [Smooth f] : Perfect (pullback.
 /-- **The diagonal kernel of a smooth separated morphism is perfect.** The diagonal is a perfect
 closed immersion, so `Δ_*𝒪_X` is perfect by [Stacks, Tag 0G2E], and it is the diagonal kernel
 `RΔ_*𝒪_X` because derived and ordinary pushforward agree along a closed immersion. -/
-theorem isPerfect_diagonalKernel (f : X ⟶ S) [Smooth f] [IsSeparated f] :
-    IsPerfect (X := (pullback f f).toRingedSpace) (diagonalKernel f) := by
+theorem isPerfect_diagonalKernel (f : X ⟶ S) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsSeparated f] :
+    IsPerfect (X := (Limits.pullback f f).toRingedSpace) (diagonalKernel f) := by
   have := perfect_diagonal_of_smooth f
   exact Stacks.Perfect.BoundedLocallyFreeComplexes.isPerfect_of_iso
     (diagonalKernelIsoDiagonalModule f).symm
@@ -141,16 +143,16 @@ theorem isPerfect_diagonalKernel (f : X ⟶ S) [Smooth f] [IsSeparated f] :
 
 /-- The derived direct image along a morphism of schemes, in the spelling of the convolution
 kernel, is the one of `AlgebraicGeometry.derivedPushforwardModules`. -/
-theorem dpush_obj_eq_derivedPushforwardModules_obj {V W : Scheme.{u}} (p : V ⟶ W)
+theorem dpush_obj_eq_derivedPushforwardModules_obj {V W : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ W)
     (M : DerivedCategory V.Modules) : (dpush p).obj M = (derivedPushforwardModules p).obj M :=
   rfl
 
 /-- **The complex `L pr_{12}^*K ⊗^𝐋 L pr_{23}^*K'` of two perfect kernels is perfect**, by
 [Stacks, Tag 09UA] and [Stacks, Tag 09JB]. -/
 theorem isPerfect_fourierMukaiConvolutionTensor (f : X ⟶ S) (g : Y ⟶ S)
-    (K : DerivedCategory (pullback f g).Modules) (K' : DerivedCategory (pullback g f).Modules)
-    (hK : IsPerfect (X := (pullback f g).toRingedSpace) K)
-    (hK' : IsPerfect (X := (pullback g f).toRingedSpace) K') :
+    (K : DerivedCategory (Limits.pullback f g).Modules) (K' : DerivedCategory (Limits.pullback g f).Modules)
+    (hK : IsPerfect (X := (Limits.pullback f g).toRingedSpace) K)
+    (hK' : IsPerfect (X := (Limits.pullback g f).toRingedSpace) K') :
     IsPerfect (X := (fourierMukaiTripleProduct f g f).toRingedSpace)
       (fourierMukaiConvolutionTensor f g f K K') :=
   RingedSpace.isPerfect_canonicalDerivedTensorProduct
@@ -167,18 +169,18 @@ proper and of finite presentation. The complex `L pr_{12}^*K ⊗^𝐋 L pr_{23}^
 (`AlgebraicGeometry.isPerfect_fourierMukaiConvolutionTensor`), hence perfect relative to the flat
 morphism `pr_{13}` ([Stacks, Tag 0DI4]), and `pr_{13}`, a base change of `g`, is flat, proper and
 of finite presentation, so its derived direct image is perfect by [Stacks, Tag 0DJT]. -/
-theorem isPerfect_fourierMukaiConvolution (f : X ⟶ S) (g : Y ⟶ S) [Flat g] [IsProper g]
-    [LocallyOfFinitePresentation g] (K : DerivedCategory (pullback f g).Modules)
-    (K' : DerivedCategory (pullback g f).Modules)
-    (hK : IsPerfect (X := (pullback f g).toRingedSpace) K)
-    (hK' : IsPerfect (X := (pullback g f).toRingedSpace) K') :
-    IsPerfect (X := (pullback f f).toRingedSpace) (fourierMukaiConvolution f g f K K') := by
+theorem isPerfect_fourierMukaiConvolution (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.LocallyOfFinitePresentation g] (K : DerivedCategory (Limits.pullback f g).Modules)
+    (K' : DerivedCategory (Limits.pullback g f).Modules)
+    (hK : IsPerfect (X := (Limits.pullback f g).toRingedSpace) K)
+    (hK' : IsPerfect (X := (Limits.pullback g f).toRingedSpace) K') :
+    IsPerfect (X := (Limits.pullback f f).toRingedSpace) (fourierMukaiConvolution f g f K K') := by
   have hsq := isPullback_fourierMukaiPr12_pr13 f g f
-  have : Flat (fourierMukaiPr13 f g f) :=
+  have : AlgebraicGeometry.Flat (fourierMukaiPr13 f g f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
-  have : IsProper (fourierMukaiPr13 f g f) :=
+  have : AlgebraicGeometry.IsProper (fourierMukaiPr13 f g f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
-  have : LocallyOfFinitePresentation (fourierMukaiPr13 f g f) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (fourierMukaiPr13 f g f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
   rw [fourierMukaiConvolution, dpush_obj_eq_derivedPushforwardModules_obj]
   exact open Stacks.AlgebraicGeometry.RelativelyPerfectProperPushforward in
@@ -209,7 +211,7 @@ variable {S S₁ X Y X₁ Y₁ : C} {f : X ⟶ S} {g : Y ⟶ S} {s : S₁ ⟶ S}
 
 /-- The comparison from the fibre product of two base changes to the original fibre product. -/
 private abbrev prodMap (hX : IsPullback cX f₁ f s) (hY : IsPullback cY g₁ g s) :
-    pullback f₁ g₁ ⟶ pullback f g :=
+    Limits.pullback f₁ g₁ ⟶ Limits.pullback f g :=
   pullback.map f₁ g₁ f g cX cY s hX.w.symm hY.w.symm
 
 @[reassoc (attr := simp)]
@@ -251,7 +253,7 @@ variable {S S₁ X Y X₁ Y₁ : C} {f : X ⟶ S} {g : Y ⟶ S} {s : S₁ ⟶ S}
 
 /-- The projection `pr₁₃` of the left-associated triple fibre product `X ×_S Y ×_S X`. -/
 private def tripleP13 (f : X ⟶ S) (g : Y ⟶ S) :
-    pullback (pullback.snd f g ≫ g) f ⟶ pullback f f :=
+    Limits.pullback (pullback.snd f g ≫ g) f ⟶ Limits.pullback f f :=
   pullback.lift (pullback.fst (pullback.snd f g ≫ g) f ≫ pullback.fst f g)
     (pullback.snd (pullback.snd f g ≫ g) f)
     (by
@@ -286,10 +288,10 @@ end Squares
 
 section BaseChange
 
-variable {V W : Scheme.{u}}
+variable {V W : AlgebraicGeometry.Scheme.{u}}
 
 /-- `pr₁₃` of the triple fibre product is `AlgebraicGeometry.fourierMukaiPr13`. -/
-private lemma tripleP13_eq {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) :
+private lemma tripleP13_eq {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) :
     tripleP13 f g = fourierMukaiPr13 f g f := by
   apply pullback.hom_ext <;> simp [tripleP13, fourierMukaiPr13]
 
@@ -308,12 +310,12 @@ private def dpullUnitIso (p : V ⟶ W) :
 /-- **Tor independence for the diagonal square** ([Stacks, Tag 0CTA]): for `f` flat, `X` and
 `X₁ ×_{S₁} X₁` are Tor independent over `X ×_S X`, for any cartesian square exhibiting `X₁` as
 the base change of `X` along `S₁ ⟶ S`. -/
-private lemma torIndependent_diagonal_prodMap {S X S₁ X₁ : Scheme.{u}} {f : X ⟶ S}
-    {f₁ : X₁ ⟶ S₁} {cX : X₁ ⟶ X} {s : S₁ ⟶ S} (hX : IsPullback cX f₁ f s) [Flat f] :
+private lemma torIndependent_diagonal_prodMap {S X S₁ X₁ : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {f₁ : X₁ ⟶ S₁} {cX : X₁ ⟶ X} {s : S₁ ⟶ S} (hX : IsPullback cX f₁ f s) [AlgebraicGeometry.Flat f] :
     TorIndependent (pullback.diagonal f) (prodMap hX hX) := by
   have h0 : TorIndependent (fourierMukaiBaseChangeMap f f s) (pullback.diagonal f) :=
     torIndependent_pullback_product_of_flat s f f (𝟙 X) (𝟙 X) rfl
-  let e₀ : pullback f₁ f₁ ⟶ pullback (pullback.snd f s) (pullback.snd f s) :=
+  let e₀ : Limits.pullback f₁ f₁ ⟶ Limits.pullback (pullback.snd f s) (pullback.snd f s) :=
     pullback.map f₁ f₁ (pullback.snd f s) (pullback.snd f s) hX.isoPullback.hom
       hX.isoPullback.hom (𝟙 S₁) (by simp) (by simp)
   have : IsIso e₀ := by
@@ -327,9 +329,9 @@ private lemma torIndependent_diagonal_prodMap {S X S₁ X₁ : Scheme.{u}} {f : 
 
 /-- [Stacks, Tag 08IB] on the cartesian square carrying the two diagonals, at `𝒪_X` in degree
 zero. -/
-private lemma isIso_derivedBaseChangeMap_diagonal {S X S₁ X₁ : Scheme.{u}} {f : X ⟶ S}
+private lemma isIso_derivedBaseChangeMap_diagonal {S X S₁ X₁ : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {f₁ : X₁ ⟶ S₁} {cX : X₁ ⟶ X} {s : S₁ ⟶ S} (hX : IsPullback cX f₁ f s)
-    [IsSeparated f] [Flat f] :
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.Flat f] :
     IsIso (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap cX.toLRSHom.toShHom
       (pullback.diagonal f₁).toLRSHom.toShHom (pullback.diagonal f).toLRSHom.toShHom
       (prodMap hX hX).toLRSHom.toShHom (shHom_comp_eq (isPullback_prodMap_diagonal hX).w)
@@ -344,9 +346,9 @@ private lemma isIso_derivedBaseChangeMap_diagonal {S X S₁ X₁ : Scheme.{u}} {
 as the base change of `X` along `S₁ ⟶ S`, for `f` flat and separated: [Stacks, Tag 08IB] on the
 cartesian square carrying the two diagonals, whose Tor independence is
 [Stacks, Tag 0CTA]. -/
-private def diagonalKernelBaseChangeIso {S X S₁ X₁ : Scheme.{u}} {f : X ⟶ S}
+private def diagonalKernelBaseChangeIso {S X S₁ X₁ : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {f₁ : X₁ ⟶ S₁} {cX : X₁ ⟶ X} {s : S₁ ⟶ S} (hX : IsPullback cX f₁ f s)
-    [IsSeparated f] [Flat f] :
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.Flat f] :
     (dpull (prodMap hX hX)).obj (diagonalKernel f) ≅ diagonalKernel f₁ :=
   @asIso _ _ _ _ _ (isIso_derivedBaseChangeMap_diagonal hX) ≪≫
     (dpush (pullback.diagonal f₁)).mapIso (dpullUnitIso cX)
@@ -355,12 +357,12 @@ private def diagonalKernelBaseChangeIso {S X S₁ X₁ : Scheme.{u}} {f : X ⟶ 
 and `Y₁` as base changes of `X` and `Y` along `S₁ ⟶ S`, for `g` flat: [Stacks, Tag 08IB] on the
 cartesian square carrying `pr₁₃`, which is flat, then the monoidality of derived pullback and
 the composition isomorphisms. -/
-private def convolutionBaseChangeIso {S X Y S₁ X₁ Y₁ : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+private def convolutionBaseChangeIso {S X Y S₁ X₁ Y₁ : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
     {f₁ : X₁ ⟶ S₁} {g₁ : Y₁ ⟶ S₁} {cX : X₁ ⟶ X} {cY : Y₁ ⟶ Y} {s : S₁ ⟶ S}
     (hX : IsPullback cX f₁ f s) (hY : IsPullback cY g₁ g s)
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g] [Flat g]
-    {K : DerivedCategory (pullback f g).Modules} (hK : IsQCohAll K)
-    {K' : DerivedCategory (pullback g f).Modules} (hK' : IsQCohAll K') :
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g] [AlgebraicGeometry.Flat g]
+    {K : DerivedCategory (Limits.pullback f g).Modules} (hK : IsQCohAll K)
+    {K' : DerivedCategory (Limits.pullback g f).Modules} (hK' : IsQCohAll K') :
     (dpull (prodMap hX hX)).obj (fourierMukaiConvolution f g f K K') ≅
       fourierMukaiConvolution f₁ g₁ f₁ ((dpull (prodMap hX hY)).obj K)
         ((dpull (prodMap hY hX)).obj K') := by
@@ -369,7 +371,7 @@ private def convolutionBaseChangeIso {S X Y S₁ X₁ Y₁ : Scheme.{u}} {f : X 
     rw [← tripleP13_eq, ← tripleP13_eq]
     exact isPullback_tripleP13 hX hY
   have hsq := shHom_comp_eq hA1.w
-  haveI : Flat (fourierMukaiPr13 f g f) :=
+  haveI : AlgebraicGeometry.Flat (fourierMukaiPr13 f g f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (isPullback_fourierMukaiPr12_pr13 f g f) inferInstance
   have htor : TorIndependent (fourierMukaiPr13 f g f) (prodMap hX hX) :=
@@ -401,7 +403,7 @@ private def convolutionBaseChangeIso {S X Y S₁ X₁ Y₁ : Scheme.{u}} {f : X 
 
 /-- **The stage `X₀ ×_{S₀} T'` is the base change of the stage `X₀ ×_{S₀} T` along `T' ⟶ T`**,
 by pasting cartesian squares. -/
-theorem isPullback_baseChangeStage {S₀ X₀ T T' : Scheme.{u}} (x : X₀ ⟶ S₀) {s : T ⟶ S₀}
+theorem isPullback_baseChangeStage {S₀ X₀ T T' : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ S₀) {s : T ⟶ S₀}
     {s' : T' ⟶ S₀} {u : T' ⟶ T} (hu : u ≫ s = s') :
     IsPullback (baseChangeStage x hu) (pullback.snd x s') (pullback.snd x s) u := by
   refine IsPullback.of_right ?_ (baseChangeStage_snd x hu) (IsPullback.of_hasPullback x s)
@@ -425,14 +427,14 @@ end BaseChange
 
 section TowerIso
 
-variable {S₀ X₀ Y₀ T T' : Scheme.{u}} (x : X₀ ⟶ S₀) (y : Y₀ ⟶ S₀)
+variable {S₀ X₀ Y₀ T T' : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ S₀) (y : Y₀ ⟶ S₀)
 
 /-- The structure morphism `X₀ ×_{S₀} Y₀ ⟶ S₀`. -/
-abbrev productToBase : pullback x y ⟶ S₀ := pullback.fst x y ≫ x
+abbrev productToBase : Limits.pullback x y ⟶ S₀ := pullback.fst x y ≫ x
 
 /-- The comparison `X_T ×_T Y_T ⟶ T ×_{S₀} (X₀ ×_{S₀} Y₀)`. -/
 def towerProductHom (s : T ⟶ S₀) :
-    pullback (pullback.snd x s) (pullback.snd y s) ⟶ pullback s (productToBase x y) :=
+    Limits.pullback (pullback.snd x s) (pullback.snd y s) ⟶ Limits.pullback s (productToBase x y) :=
   pullback.lift (pullback.fst _ _ ≫ pullback.snd x s)
     (pullback.lift (pullback.fst _ _ ≫ pullback.fst x s) (pullback.snd _ _ ≫ pullback.fst y s)
       (by
@@ -445,7 +447,7 @@ def towerProductHom (s : T ⟶ S₀) :
 
 /-- The comparison `T ×_{S₀} (X₀ ×_{S₀} Y₀) ⟶ X_T ×_T Y_T`. -/
 def towerProductInv (s : T ⟶ S₀) :
-    pullback s (productToBase x y) ⟶ pullback (pullback.snd x s) (pullback.snd y s) :=
+    Limits.pullback s (productToBase x y) ⟶ Limits.pullback (pullback.snd x s) (pullback.snd y s) :=
   pullback.lift
     (pullback.lift (pullback.snd _ _ ≫ pullback.fst x y) (pullback.fst _ _)
       (by
@@ -516,7 +518,7 @@ lemma towerProductInv_snd_snd (s : T ⟶ S₀) :
 /-- **The canonical isomorphism `X_T ×_T Y_T ≅ T ×_{S₀} (X₀ ×_{S₀} Y₀)`** for a scheme `T` over
 `S₀`, where `X_T = X₀ ×_{S₀} T` and `Y_T = Y₀ ×_{S₀} T`. -/
 def towerProductIso (s : T ⟶ S₀) :
-    pullback (pullback.snd x s) (pullback.snd y s) ≅ pullback s (productToBase x y) where
+    Limits.pullback (pullback.snd x s) (pullback.snd y s) ≅ Limits.pullback s (productToBase x y) where
   hom := towerProductHom x y s
   inv := towerProductInv x y s
   hom_inv_id := by
@@ -565,12 +567,12 @@ end TowerIso
 section Tower
 
 variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation.{u, u} I)
-  {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
+  {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
 
 /-- **The tower of fibre products** `i ↦ X_i ×_{S_i} Y_i` over the stages `i ≥ 0`, with the
 comparison morphisms `AlgebraicGeometry.baseChangeProduct` as transition morphisms. -/
-def towerDiagram : D.Stagesᵒᵖ ⥤ Scheme.{u} where
-  obj k := pullback (pullback.snd x (D.transition k.unop.property))
+def towerDiagram : D.Stagesᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} where
+  obj k := Limits.pullback (pullback.snd x (D.transition k.unop.property))
     (pullback.snd y (D.transition k.unop.property))
   map {k k'} e := baseChangeProduct x y
     (D.transition_comp_transition k'.unop.property
@@ -583,7 +585,7 @@ def towerDiagram : D.Stagesᵒᵖ ⥤ Scheme.{u} where
 /-- **The cone of the tower with apex `X ×_S Y`**, whose legs are the comparison morphisms from
 the limit. -/
 def towerCone : Cone (towerDiagram D x y) where
-  pt := pullback (pullback.snd x (D.projection D.base)) (pullback.snd y (D.projection D.base))
+  pt := Limits.pullback (pullback.snd x (D.projection D.base)) (pullback.snd y (D.projection D.base))
   π :=
     { app k := baseChangeProduct x y (D.projection_comp_transition k.unop.property)
       naturality {k k'} e := by
@@ -644,7 +646,7 @@ def isLimitTowerCone : IsLimit (towerCone D x y) :=
   (IsLimit.equivOfNatIsoOfIso (towerDiagramIso D x y) _ _ (towerConeIso D x y)).symm
     (isLimitDirectedBaseChangeCone D.system D.base (productToBase x y) D.limitCone D.isLimit)
 
-variable [QuasiCompact x] [QuasiSeparated x] [QuasiCompact y] [QuasiSeparated y]
+variable [AlgebraicGeometry.QuasiCompact x] [AlgebraicGeometry.QuasiSeparated x] [AlgebraicGeometry.QuasiCompact y] [AlgebraicGeometry.QuasiSeparated y]
 
 /-- **The tower of fibre products `X_i ×_{S_i} Y_i`, `i ≥ 0`, as a situation of
 [Stacks, Tag 09RD].** Its transitions are affine, being base changes of the transitions of the
@@ -657,42 +659,42 @@ def towerSituation : DescentSituation.{u, u} D.Stages where
       (show k'.unop.val ≤ k.unop.val from leOfHom e.unop)
     have sq := isPullback_prodMap_base (isPullback_baseChangeStage x hu)
       (isPullback_baseChangeStage y hu)
-    have : IsAffineHom (D.transition (show k'.unop.val ≤ k.unop.val from leOfHom e.unop)) :=
+    have : AlgebraicGeometry.IsAffineHom (D.transition (show k'.unop.val ≤ k.unop.val from leOfHom e.unop)) :=
       D.transition_affine _
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip inferInstance
   quasiCompact k := by
-    change CompactSpace (pullback (pullback.snd x (D.transition k.property))
-      (pullback.snd y (D.transition k.property)) : Scheme.{u})
+    change CompactSpace (Limits.pullback (pullback.snd x (D.transition k.property))
+      (pullback.snd y (D.transition k.property)) : AlgebraicGeometry.Scheme.{u})
     have := D.quasiCompact k.val
-    have : QuasiCompact (pullback.snd x (D.transition k.property)) :=
+    have : AlgebraicGeometry.QuasiCompact (pullback.snd x (D.transition k.property)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback x (D.transition k.property)) inferInstance
-    have : QuasiCompact (pullback.snd y (D.transition k.property)) :=
+    have : AlgebraicGeometry.QuasiCompact (pullback.snd y (D.transition k.property)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback y (D.transition k.property)) inferInstance
-    have : QuasiCompact (pullback.snd (pullback.snd x (D.transition k.property))
+    have : AlgebraicGeometry.QuasiCompact (pullback.snd (pullback.snd x (D.transition k.property))
         (pullback.snd y (D.transition k.property))) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback _ _) inferInstance
-    exact QuasiCompact.compactSpace_of_compactSpace
+    exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       (pullback.snd (pullback.snd x (D.transition k.property))
           (pullback.snd y (D.transition k.property)) ≫
         pullback.snd y (D.transition k.property))
   quasiSeparated k := by
-    change QuasiSeparatedSpace (pullback (pullback.snd x (D.transition k.property))
-      (pullback.snd y (D.transition k.property)) : Scheme.{u})
+    change QuasiSeparatedSpace (Limits.pullback (pullback.snd x (D.transition k.property))
+      (pullback.snd y (D.transition k.property)) : AlgebraicGeometry.Scheme.{u})
     have := D.quasiSeparated k.val
-    have : QuasiSeparated (pullback.snd x (D.transition k.property)) :=
+    have : AlgebraicGeometry.QuasiSeparated (pullback.snd x (D.transition k.property)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback x (D.transition k.property)) inferInstance
-    have : QuasiSeparated (pullback.snd y (D.transition k.property)) :=
+    have : AlgebraicGeometry.QuasiSeparated (pullback.snd y (D.transition k.property)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback y (D.transition k.property)) inferInstance
-    have : QuasiSeparated (pullback.snd (pullback.snd x (D.transition k.property))
+    have : AlgebraicGeometry.QuasiSeparated (pullback.snd (pullback.snd x (D.transition k.property))
         (pullback.snd y (D.transition k.property))) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback _ _) inferInstance
-    exact quasiSeparatedSpace_of_quasiSeparated
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
       (pullback.snd (pullback.snd x (D.transition k.property))
           (pullback.snd y (D.transition k.property)) ≫
         pullback.snd y (D.transition k.property))
@@ -752,13 +754,13 @@ other side, which differs by the symmetry of the fibre product. -/
 @[stacks 0G0L]
 theorem exists_isRelativeEquivalenceKernel_of_limit {I : Type u} [Preorder I]
     [IsDirected I (· ≤ ·)] (D : DescentSituation.{u, u} I)
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y]
-    {K : DerivedCategory (pullback (pullback.snd x (D.projection D.base))
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y]
+    {K : DerivedCategory (Limits.pullback (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base))).Modules}
     (hK : IsRelativeEquivalenceKernel (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base)) K) :
-    ∃ (i : I) (hi : D.base ≤ i) (Ki : DerivedCategory (pullback
+    ∃ (i : I) (hi : D.base ≤ i) (Ki : DerivedCategory (Limits.pullback
       (pullback.snd x (D.transition hi)) (pullback.snd y (D.transition hi))).Modules),
       IsRelativeEquivalenceKernel (pullback.snd x (D.transition hi))
         (pullback.snd y (D.transition hi)) Ki :=
@@ -769,3 +771,4 @@ theorem exists_isRelativeEquivalenceKernel_of_limit {I : Type u} [Preorder I]
 end AlgebraicGeometry
 
 end
+end Stacks

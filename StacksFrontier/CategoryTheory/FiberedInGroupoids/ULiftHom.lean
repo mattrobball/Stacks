@@ -33,20 +33,22 @@ without such a repackaging.
 * [Stacks Project, Tag 02XS](https://stacks.math.columbia.edu/tag/02XS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- A morphism of `𝒮`, read as a morphism of `CategoryTheory.ULiftHom 𝒮`, lies over the same
 morphism of the base: the repackaged structure functor has the same value on it. -/
 theorem Functor.IsHomLift.uliftHomDown (p : 𝒮 ⥤ 𝒞) {R S : 𝒞} {a b : 𝒮}
     (f : R ⟶ S) (φ : a ⟶ b) (h : p.IsHomLift f φ) :
-    ((ULiftHom.down : ULiftHom.{w} 𝒮 ⥤ 𝒮) ⋙ p).IsHomLift f
-      (ULift.up φ : ULiftHom.objUp a ⟶ ULiftHom.objUp b) := by
+    ((CategoryTheory.ULiftHom.down : CategoryTheory.ULiftHom.{w} 𝒮 ⥤ 𝒮) ⋙ p).IsHomLift f
+      (ULift.up φ : CategoryTheory.ULiftHom.objUp a ⟶ CategoryTheory.ULiftHom.objUp b) := by
   obtain ⟨⟩ := h
   exact .map _
 
@@ -57,11 +59,11 @@ over `𝒞` with its morphism universe raised.
 Lifts are transported by wrapping them with `ULift.up`, and the existence and uniqueness of
 fill-ins by unwrapping with `ULift.down`; the base morphisms are untouched. -/
 theorem Functor.IsFiberedInGroupoids.uliftHomDown {p : 𝒮 ⥤ 𝒞}
-    (h : p.IsFiberedInGroupoids) :
-    ((ULiftHom.down : ULiftHom.{w} 𝒮 ⥤ 𝒮) ⋙ p).IsFiberedInGroupoids where
+    (h : (IsFiberedInGroupoids p)) :
+    (IsFiberedInGroupoids ((CategoryTheory.ULiftHom.down : CategoryTheory.ULiftHom.{w} 𝒮 ⥤ 𝒮) ⋙ p)) where
   exists_lift {_V _U} f x hx := by
-    obtain ⟨y, φ, hφ⟩ := h.exists_lift f (ULiftHom.objDown x) hx
-    exact ⟨ULiftHom.objUp y, ULift.up φ, Functor.IsHomLift.uliftHomDown p f φ hφ⟩
+    obtain ⟨y, φ, hφ⟩ := h.exists_lift f (CategoryTheory.ULiftHom.objDown x) hx
+    exact ⟨CategoryTheory.ULiftHom.objUp y, ULift.up φ, Functor.IsHomLift.uliftHomDown p f φ hφ⟩
   unique_lift {_x _y _z} φ ψ f hf := by
     obtain ⟨χ, ⟨hmap, hfac⟩, huniq⟩ := h.unique_lift φ.down ψ.down f hf
     refine ⟨ULift.up χ, ⟨hmap, congrArg ULift.up hfac⟩, fun χ' hχ' ↦ ?_⟩
@@ -70,3 +72,4 @@ theorem Functor.IsFiberedInGroupoids.uliftHomDown {p : 𝒮 ⥤ 𝒞}
 end CategoryTheory
 
 end
+end Stacks

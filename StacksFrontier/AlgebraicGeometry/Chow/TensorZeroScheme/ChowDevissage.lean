@@ -300,7 +300,7 @@ in `D₁`, then
 
 which is the identity of the tag. -/
 theorem gysinChowBranch₁_flatPullbackChowProj_of_primeCycle
-    (hW : ∀ (W : Y.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hW : ∀ (W : Y.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt)),
       Stacks.Chow.IsRationallyEquivalentToZeroWithin C
         (R.normalize.D₁.subschemeι ≫ R.normalize.p ≫ sY) (k + 1)

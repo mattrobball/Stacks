@@ -32,6 +32,7 @@ Let `Y` be an affine algebraic space and `P` a perfect object of `D(𝒪_Y)` wit
   vanishing above, for an affine algebraic space.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
@@ -43,11 +44,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
@@ -55,7 +57,7 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 a degree `n` with `E^n = 0` is zero. -/
 theorem Q_obj_hom_singleFunctor_obj_eq_zero (E : CochainComplex C ℤ) (b : ℤ) [E.IsStrictlyLE b]
     [∀ i, Projective (E.X i)] (n : ℤ) (hn : IsZero (E.X n)) (A : C)
-    (φ : Q.obj E ⟶ (singleFunctor C n).obj A) : φ = 0 := by
+    (φ : DerivedCategory.Q.obj E ⟶ (DerivedCategory.singleFunctor C n).obj A) : φ = 0 := by
   have := CochainComplex.isKProjective_of_projective E b
   obtain ⟨c, rfl⟩ := StacksDraft.Perfect.map_surjective_of_isKProjective E
     ((CochainComplex.singleFunctor C n).obj A) φ
@@ -70,6 +72,7 @@ theorem Q_obj_hom_singleFunctor_obj_eq_zero (E : CochainComplex C ℤ) (b : ℤ)
 end DerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- `SheafOfModules.hasBinBiprod`, universe-polymorphic in the module universe, gives a second
 -- route to the biproducts of sheaves of modules, and the derived tensor product of the small étale
@@ -83,7 +86,7 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Derived pullback along an identity and along an isomorphism -/
 
@@ -113,7 +116,7 @@ theorem faithful_smallEtaleDerivedModulePullback_of_iso {X Y : AlgebraicSpaces B
 /-- On a represented affine algebraic space `Spec A`, a morphism from a perfect object with Tor
 amplitude in `[a, b]` to `𝒪[-n]` vanishes for `n < a`. -/
 theorem hom_singleFunctor_structureModule_eq_zero_of_hasTorAmplitude_yoneda
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (P : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)))
     (hP : (smallEtaleRingedSite B S hS (yoneda.obj U)
@@ -200,3 +203,4 @@ theorem hom_singleFunctor_structureModule_eq_zero_of_hasTorAmplitude
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,12 +48,14 @@ flat over `A` when `g` is flat (the projection `U ×_𝒳 U ⟶ U` is a base cha
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 universe u w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- For an `R`-algebra `C`, the extension of scalars `(extendScalars (algebraMap R C)).obj M`
 (built on `C` with `R` acting through `algebraMap`) is `C ⊗[R] M`, `C`-linearly. -/
@@ -77,8 +79,9 @@ def extendScalarsAlgebraMapEquiv {R : Type u} {C : Type u} [CommRing R] [CommRin
 end ModuleCat
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : IsAffineHom B S hS g)
 
@@ -132,9 +135,9 @@ theorem smul_eq_selfFibreRingHom (a : schemeGlobalRing U)
 omit hg in
 /-- The point `g(U)` lies over an affine scheme when `U` is affine. -/
 theorem isAffine_toScheme_p_obj_siteTop (hU : IsAffineOver B S hS U) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (𝒳.val.val.p.obj (g.hom.hom.toFunctor.obj (siteTop.{u, w} U)))) :=
-  (congrArg (fun T => IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  (congrArg (fun T => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Functor.congr_obj g.hom.hom.w (siteTop.{u, w} U))).mpr hU
 
 /-- **`A ⟶ 𝒪_U(r (g U)) = Γ(U ×_𝒳 U)` is flat** for `g` flat: it lies over the projection
@@ -149,8 +152,8 @@ theorem flat_selfFibreRingHom (hfl : IsFlat B S hS g) (hU : IsAffineOver B S hS 
     (g.hom.hom.toFunctor.obj (siteTop.{u, w} U))
   have hεa := isAffineHom_map_affineAdjunction_counit g hg
     (g.hom.hom.toFunctor.obj (siteTop.{u, w} U))
-  have hsrc := @isAffine_of_isAffineHom _ _ _ hεa hx
-  have h2 := @HasRingHomProperty.appTop @Flat RingHom.Flat _ _ _ _ hε hsrc hx
+  have hsrc := @AlgebraicGeometry.isAffine_of_isAffineHom _ _ _ hεa hx
+  have h2 := @AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Flat RingHom.Flat _ _ _ _ hε hsrc hx
   rw [selfFibreRingHom_eq]
   refine RingHom.Flat.comp (RingHom.Flat.of_bijective h1) ?_
   change RingHom.Flat (((Functor.whiskerRight (NatTrans.op (affineAdjunction g hg).counit)
@@ -348,8 +351,9 @@ end Theta
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳)
 
@@ -357,24 +361,24 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 def chartPointIso (hU : IsAffineOver B S hS U) :
     (BigFppfOver.toScheme B S hS).obj
         (𝒳.val.val.p.obj (g.hom.hom.toFunctor.obj (siteTop.{u, w} U))) ≅
-      Spec (CommRingCat.of (schemeGlobalRing U)) :=
+      AlgebraicGeometry.Spec (CommRingCat.of (schemeGlobalRing U)) :=
   eqToIso (congrArg (BigFppfOver.toScheme B S hS).obj
       (Functor.congr_obj g.hom.hom.w (siteTop.{u, w} U))) ≪≫
-    @Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj U) hU
+    @AlgebraicGeometry.Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj U) hU
 
 /-- `Γ(Spec Γ(X)) ≅ Γ(T)` along `T = X ≅ Spec Γ(X)` is the transport `eqToHom`. -/
-theorem _root_.AlgebraicGeometry.Scheme.ΓSpecIso_symm_trans_mapIso_eqToIso_isoSpec
-    {T X : Scheme.{u}}
-    (h : T = X) [IsAffine X] :
-    ((Scheme.ΓSpecIso (CommRingCat.of Γ(X, ⊤))).symm ≪≫
-      Scheme.Γ.mapIso (eqToIso h ≪≫ X.isoSpec).op).hom =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ΓSpecIso_symm_trans_mapIso_eqToIso_isoSpec
+    {T X : AlgebraicGeometry.Scheme.{u}}
+    (h : T = X) [AlgebraicGeometry.IsAffine X] :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ(X, ⊤))).symm ≪≫
+      AlgebraicGeometry.Scheme.Γ.mapIso (eqToIso h ≪≫ X.isoSpec).op).hom =
         eqToHom (by subst h; rfl) := by
   cases h
   refine Eq.trans ?_ (eqToHom_refl (CommRingCat.of Γ(T, ⊤)) rfl).symm
   ext a
-  change (T.toSpecΓ.appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of Γ(T, ⊤))).inv.hom a) = a
-  rw [Scheme.toSpecΓ_appTop]
-  exact congrArg (fun f => CommRingCat.Hom.hom f a) (Scheme.ΓSpecIso Γ(T, ⊤)).inv_hom_id
+  change (T.toSpecΓ.appTop).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ(T, ⊤))).inv.hom a) = a
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+  exact congrArg (fun f => CommRingCat.Hom.hom f a) (AlgebraicGeometry.Scheme.ΓSpecIso Γ(T, ⊤)).inv_hom_id
 
 /-- The ring map `A ⟶ 𝒪_𝒳(g U)` of the chart point is the identification `𝒪_U(U) = 𝒪_𝒳(g U)`. -/
 theorem pointRingHom_chartPointIso (hU : IsAffineOver B S hS U) :
@@ -423,10 +427,10 @@ variable (hg : IsAffineHom B S hS g) {R : Type u} [CommRing R]
   [PreservesFiniteColimits F] [∀ J : Type u, PreservesColimitsOfShape (Discrete J) F]
   (hU : IsAffineOver B S hS U) {y : 𝒳.val.val.obj}
   (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅
-    Spec (CommRingCat.of (affineTensorAlgebra g hg F)))
+    AlgebraicGeometry.Spec (CommRingCat.of (affineTensorAlgebra g hg F)))
   (ψ : y ⟶ g.hom.hom.toFunctor.obj (siteTop.{u, w} U))
   (hψ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ψ) ≫ (chartPointIso g hU).hom =
-    ey.hom ≫ Spec.map (CommRingCat.ofHom (affineTensorRingHom g hg F)))
+    ey.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (affineTensorRingHom g hg F)))
 
 /-- **`θ : F(-) ⊗_R C ≅ y^*`** (Stacks 0GRQ, proof) for a point `y` over `Spec C` lying over the
 chart point `g(U)` along `Spec C ⟶ Spec A = U`: the comparison
@@ -443,3 +447,4 @@ def pointPullbackTensorIso :
 end Point
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

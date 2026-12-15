@@ -26,6 +26,7 @@ level `e` (`(p^e) ⊆ I` preserved by `γ`), the divided power morphism `(S₀, 
   of `(S₀ ⟶ S_e, 𝟙_X)`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -35,8 +36,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -112,3 +113,5 @@ abbrev trivialBaseLevelChangeBase {e : ℕ} (he : S.IsLevel e) :
     (S.trivialBaseToLevel_condition he)
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

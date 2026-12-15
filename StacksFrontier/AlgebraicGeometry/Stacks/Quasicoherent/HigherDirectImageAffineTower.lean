@@ -30,9 +30,10 @@ same induction, one level per diagonal.
   a quasi-compact source over an affine scheme with affine relative diagonal.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t
 
@@ -66,11 +67,11 @@ theorem isAffineRepresentable_schemeStack_of_isAffine {X : BigFppfOver B S hS}
 /-- Representability by an affine scheme is invariant under a 1-morphism whose functor is an
 equivalence. -/
 theorem isAffineRepresentable_iff_of_isEquivalence {𝒜 𝒦 : AlgebraicStacks.{u, t} B S hS}
-    (e : 𝒜 ⟶ 𝒦) (he : (CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence) :
+    (e : 𝒜 ⟶ 𝒦) (he : (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence) :
     IsAffineRepresentable B S hS 𝒜 ↔ IsAffineRepresentable B S hS 𝒦 := by
   obtain ⟨E⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
-    𝒜.val.isFiberedInGroupoids 𝒦.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor e.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p e.hom) he
+    𝒜.val.isFiberedInGroupoids 𝒦.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p e.hom) he
   constructor <;> rintro ⟨A, hA, ⟨EA⟩⟩
   · exact ⟨A, hA, ⟨E.symm.trans EA⟩⟩
   · exact ⟨A, hA, ⟨E.trans EA⟩⟩
@@ -158,3 +159,4 @@ end StackEtaleModuleRule
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

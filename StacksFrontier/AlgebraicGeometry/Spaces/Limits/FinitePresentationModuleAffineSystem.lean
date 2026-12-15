@@ -48,6 +48,7 @@ algebraic spaces `h_{E j}`, by reading them as Zariski modules on the underlying
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
@@ -55,7 +56,7 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -159,8 +160,9 @@ theorem compat_of_compat' (Λe : A ⋙ Pe ≅ Ze ⋙ A') (Λk : A' ⋙ Pk ≅ Zk
 end CategoryTheory.CompareIso
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison of Zariski modules with étale modules on a represented space -/
 
@@ -169,7 +171,7 @@ underlying `U` to `𝒪`-modules on the small étale site of the algebraic space
 noncomputable def representedZariskiToEtale (U : BigFppfOver B S hS) :
     ((BigFppfOver.toScheme B S hS).obj U).Modules ⥤
       Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property :=
-  _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS U).functor
 
@@ -204,19 +206,19 @@ morphism `g : T' ⟶ T` of the site, `h_g^* (𝓕^a) ≅ (g^* 𝓕)^a`. -/
 noncomputable def representedZariskiToEtalePullbackIso {T' T : BigFppfOver B S hS}
     (g : T' ⟶ T) :
     representedZariskiToEtale B S hS T ⋙ modulePullback B S hS (representedSpaceMap B S hS g) ≅
-      Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙
+      AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙
         representedZariskiToEtale B S hS T' := by
-  let A := _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  let A := AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property
-  let A' := _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  let A' := AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T') T'.left.property
   let E' := representedSmallEtaleModuleEquivalence B S hS T'
   let j1 := Functor.isoWhiskerLeft A (representedSmallEtalePullbackIso B S hS g)
   let j2 : (A ⋙ SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g)) ⋙
       E'.functor ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙ A') ⋙ E'.functor :=
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙ A') ⋙ E'.functor :=
     Functor.isoWhiskerRight
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+      (AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
         (associatedBigEtaleSite B) g.left).symm E'.functor
   exact Functor.associator _ _ _ ≪≫ j1 ≪≫ (Functor.associator _ _ _).symm ≪≫ j2 ≪≫
     Functor.associator _ _ _
@@ -226,7 +228,7 @@ algebraic spaces written as `AlgebraicGeometry.schemeSpaceMap`. -/
 noncomputable def representedZariskiToEtalePullbackIso' {T' T : BigFppfOver B S hS}
     (g : T' ⟶ T) :
     representedZariskiToEtale B S hS T ⋙ modulePullback B S hS (schemeSpaceMap g) ≅
-      Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙
+      AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙
         representedZariskiToEtale B S hS T' :=
   representedZariskiToEtalePullbackIso B S hS g
 
@@ -269,7 +271,7 @@ theorem representedZariskiToEtale_map_surjective
 module. -/
 theorem exists_representedZariskiToEtale_iso
     (M : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     ∃ F : ((BigFppfOver.toScheme B S hS).obj U).Modules, SheafOfModules.IsQuasicoherent F ∧
       Nonempty ((representedZariskiToEtale B S hS U).obj F ≅ M) := by
   let e := representedQuasicoherentSchemeEquivalence B S hS U
@@ -281,13 +283,13 @@ theorem exists_representedZariskiToEtale_iso
 /-- The comparison of a quasi-coherent Zariski module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_representedZariskiToEtale
     {F : ((BigFppfOver.toScheme B S hS).obj U).Modules} (hF : SheafOfModules.IsQuasicoherent F) :
-    ((representedZariskiToEtale B S hS U).obj F).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((representedZariskiToEtale B S hS U).obj F)) :=
   ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨F, hF⟩).property
 
 /-- Finite presentation on the site and finite presentation agree for `𝒪`-modules on `h_U`. -/
 private theorem isFinitePresentationOnSite_iff_isFinitePresentation
     (M : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property) :
-    M.IsFinitePresentationOnSite ↔ M.IsFinitePresentation := by
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite M) ↔ M.IsFinitePresentation := by
   let (V : SmallEtale B S hS (yoneda.obj U)) :
       HasSheafify ((SmallEtale.topology B S hS (yoneda.obj U)).over V) AddCommGrpCat.{u} :=
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
@@ -307,15 +309,15 @@ private theorem isFinitePresentationOnSite_iff_isFinitePresentation
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   exact ⟨fun _ =>
     Stacks.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite_of_small _,
-    fun _ => SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M⟩
+    fun _ => Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M⟩
 
 /-- A Zariski module whose comparison is of finite presentation on the site is of finite
 presentation. -/
 theorem isFinitePresentation_of_representedZariskiToEtale
     {F : ((BigFppfOver.toScheme B S hS).obj U).Modules} (hF : SheafOfModules.IsQuasicoherent F)
-    (hM : ((representedZariskiToEtale B S hS U).obj F).IsFinitePresentationOnSite) :
+    (hM : (Stacks.SheafOfModules.IsFinitePresentationOnSite ((representedZariskiToEtale B S hS U).obj F))) :
     F.IsFinitePresentation :=
-  (_root_.AlgebraicGeometry.SmallEtale.isFinitePresentation_associatedModule_iff
+  (AlgebraicGeometry.SmallEtale.isFinitePresentation_associatedModule_iff
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property F hF).2
     ((isFinitePresentation_representedSmallEtaleModule_iff B S hS U _).2
       ((isFinitePresentationOnSite_iff_isFinitePresentation B S hS U _).1 hM))
@@ -323,7 +325,7 @@ theorem isFinitePresentation_of_representedZariskiToEtale
 /-- **The comparison of a finitely presented Zariski module is finitely presented on the site.** -/
 theorem isFinitePresentationOnSite_representedZariskiToEtale
     {F : ((BigFppfOver.toScheme B S hS).obj U).Modules} (hF : F.IsFinitePresentation) :
-    ((representedZariskiToEtale B S hS U).obj F).IsFinitePresentationOnSite :=
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite ((representedZariskiToEtale B S hS U).obj F)) :=
   (isFinitePresentationOnSite_iff_isFinitePresentation B S hS U _).2
     ((isFinitePresentation_representedSmallEtaleModule_iff B S hS U _).1
       (AlgebraicGeometry.SmallEtale.isFinitePresentation_associatedModule_of_isFinitePresentation
@@ -333,7 +335,7 @@ theorem isFinitePresentationOnSite_representedZariskiToEtale
 module. -/
 theorem exists_representedZariskiToEtale_iso_of_isFinitePresentationOnSite
     (M : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property)
-    (hM : M.IsFinitePresentationOnSite) :
+    (hM : (Stacks.SheafOfModules.IsFinitePresentationOnSite M)) :
     ∃ F : ((BigFppfOver.toScheme B S hS).obj U).Modules, SheafOfModules.IsQuasicoherent F ∧
       F.IsFinitePresentation ∧ Nonempty ((representedZariskiToEtale B S hS U).obj F ≅ M) := by
   obtain ⟨F, hF, ⟨e⟩⟩ := exists_representedZariskiToEtale_iso B S hS U M
@@ -371,8 +373,8 @@ theorem eventualModuleMapEqOverAffineSystem : EventualModuleMapEqOverAffineSyste
           ((representedZariskiToEtale B S hS _).map x) =
         (modulePullback B S hS (schemeSpaceMap g)).map
           ((representedZariskiToEtale B S hS _).map y) ↔
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map x =
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map y) := by
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map x =
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map y) := by
     intro k t g X Y x y hX hY
     constructor
     · intro hxy
@@ -387,12 +389,12 @@ theorem eventualModuleMapEqOverAffineSystem : EventualModuleMapEqOverAffineSyste
         (representedZariskiToEtalePullbackIso' B S hS g).symm
         (f := x) (g := y) (congrArg (representedZariskiToEtale B S hS t).map hxy)
   let D := E ⋙ BigFppfOver.toScheme B S hS
-  have : ∀ k, IsAffine (D.obj k) := hE
+  have : ∀ k, AlgebraicGeometry.IsAffine (D.obj k) := hE
   have key : ∀ {t : BigFppfOver B S hS} (g : t ⟶ E.obj j),
       (modulePullback B S hS (schemeSpaceMap g)).map φ =
           (modulePullback B S hS (schemeSpaceMap g)).map ψ ↔
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map a =
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map b := by
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map a =
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map b := by
     intro t g
     rw [← hW t g a b hF hG, ha, hb, Functor.map_comp, Functor.map_comp, Functor.map_comp,
       Functor.map_comp, ← Functor.mapIso_hom, ← Functor.mapIso_inv, Iso.cancel_iso_hom_left,
@@ -414,7 +416,7 @@ local instance isMulCommutative_smallEtaleRingSheaf (X : AlgebraicSpaces B S hS)
 /-- The comparison followed by an inverse image is a left adjoint. -/
 theorem isLeftAdjoint_representedZariskiToEtale_comp {V U : BigFppfOver B S hS} (g : V ⟶ U) :
     (representedZariskiToEtale B S hS U ⋙ modulePullback B S hS (schemeSpaceMap g)).IsLeftAdjoint :=
-  ((((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+  ((((AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).comp
     (representedSmallEtaleModuleEquivalence B S hS U).toAdjunction).comp
     (modulePullbackAdjunction B S hS (schemeSpaceMap g)))).isLeftAdjoint
@@ -423,7 +425,7 @@ theorem isLeftAdjoint_representedZariskiToEtale_comp {V U : BigFppfOver B S hS} 
 at two quasi-coherent modules on an affine scheme**: at such modules it is multiplication by a
 single global section. -/
 theorem natEnd_app_comp_of_isAffine {V U : BigFppfOver B S hS} (g : V ⟶ U)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (δ : representedZariskiToEtale B S hS U ⋙ modulePullback B S hS (schemeSpaceMap g) ⟶
       representedZariskiToEtale B S hS U ⋙ modulePullback B S hS (schemeSpaceMap g))
     {F G : ((BigFppfOver.toScheme B S hS).obj U).Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
@@ -489,11 +491,11 @@ theorem schemeSpaceMap_π_comp {j k : J} (e : k ⟶ j) :
 
 /-- The canonical identification of iterated Zariski inverse images along a cone. -/
 noncomputable def zariskiConeCompIso {j k : J} (e : k ⟶ j) :
-    Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e)) ⋙
-        Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c k)) ≅
-      Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c j)) :=
-  Scheme.Modules.pullbackComp _ _ ≪≫
-    Scheme.Modules.pullbackCongr (by rw [← Functor.map_comp, coneLeg_w])
+    AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e)) ⋙
+        AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c k)) ≅
+      AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c j)) :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp _ _ ≪≫
+    AlgebraicGeometry.Scheme.Modules.pullbackCongr (by rw [← Functor.map_comp, coneLeg_w])
 
 /-- The identification of iterated inverse images along a cone obtained by reading the Zariski
 one through the comparison with étale modules. -/
@@ -524,21 +526,21 @@ theorem zariskiConeCompIso_hom_app {j k : J} (e : k ⟶ j)
 /-- Stacks 01ZR (2) for the underlying affine schemes, with the canonical identification written
 through `AlgebraicGeometry.Space.zariskiConeCompIso`. -/
 theorem exists_zariski_compat [IsCofiltered J]
-    (hE : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)))
+    (hE : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)))
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) (b : J)
     (F G : ((BigFppfOver.toScheme B S hS).obj (E.obj b)).Modules)
     [F.IsFinitePresentation] [G.IsFinitePresentation]
-    (φ₀ : (Scheme.Modules.pullback
+    (φ₀ : (AlgebraicGeometry.Scheme.Modules.pullback
         ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c b))).obj F ⟶
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c b))).obj G) :
-    ∃ (l : J) (e : l ⟶ b) (ψ₀ : (Scheme.Modules.pullback
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c b))).obj G) :
+    ∃ (l : J) (e : l ⟶ b) (ψ₀ : (AlgebraicGeometry.Scheme.Modules.pullback
         ((BigFppfOver.toScheme B S hS).map (E.map e))).obj F ⟶
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e))).obj G),
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c l))).map ψ₀ ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e))).obj G),
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c l))).map ψ₀ ≫
           (zariskiConeCompIso B S hS E c e).hom.app G =
         (zariskiConeCompIso B S hS E c e).hom.app F ≫ φ₀ := by
   let D := E ⋙ BigFppfOver.toScheme B S hS
-  have : ∀ k, IsAffine (D.obj k) := hE
+  have : ∀ k, AlgebraicGeometry.IsAffine (D.obj k) := hE
   obtain ⟨l, e, ψ₀, h₀⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_map_of_pullback_canonical_of_isAffine'
       D (schemeCone B S hS E c) (isLimitSchemeCone B S hS E c hc) b F G φ₀
@@ -547,7 +549,7 @@ theorem exists_zariski_compat [IsCofiltered J]
 
 /-- The assembly of the fullness clause for a system of affine schemes from its Zariski form. -/
 theorem moduleHomRestrict_eq_of_zariski_compat {l b : J} (e : l ⟶ b)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj b))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj b))]
     {M N : Modules.{u, u} B S hS (schemeSpace (E.obj b)).obj (schemeSpace (E.obj b)).property}
     {F G : ((BigFppfOver.toScheme B S hS).obj (E.obj b)).Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent]
@@ -555,17 +557,17 @@ theorem moduleHomRestrict_eq_of_zariski_compat {l b : J} (e : l ⟶ b)
     (eG : (representedZariskiToEtale B S hS (E.obj b)).obj G ≅ N)
     (φ : (modulePullback B S hS (schemeSpaceMap (coneLeg B S hS E c b))).obj M ⟶
       (modulePullback B S hS (schemeSpaceMap (coneLeg B S hS E c b))).obj N)
-    (φ₀ : (Scheme.Modules.pullback
+    (φ₀ : (AlgebraicGeometry.Scheme.Modules.pullback
         ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c b))).obj F ⟶
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c b))).obj G)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c b))).obj G)
     (hφ₀ : (representedZariskiToEtale B S hS c.pt).map φ₀ =
       (representedZariskiToEtalePullbackIso' B S hS (coneLeg B S hS E c b)).inv.app F ≫
         ((modulePullback B S hS (schemeSpaceMap (coneLeg B S hS E c b))).map eF.hom ≫ φ ≫
           (modulePullback B S hS (schemeSpaceMap (coneLeg B S hS E c b))).map eG.inv) ≫
         (representedZariskiToEtalePullbackIso' B S hS (coneLeg B S hS E c b)).hom.app G)
-    (ψ₀ : (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e))).obj F ⟶
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e))).obj G)
-    (h₀ : (Scheme.Modules.pullback
+    (ψ₀ : (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e))).obj F ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e))).obj G)
+    (h₀ : (AlgebraicGeometry.Scheme.Modules.pullback
           ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c l))).map ψ₀ ≫
           (zariskiConeCompIso B S hS E c e).hom.app G =
         (zariskiConeCompIso B S hS E c e).hom.app F ≫ φ₀) :
@@ -577,15 +579,15 @@ theorem moduleHomRestrict_eq_of_zariski_compat {l b : J} (e : l ⟶ b)
           (representedZariskiToEtalePullbackIso' B S hS (E.map e)).inv.app G) ≫
         (modulePullback B S hS (schemeSpaceMap (E.map e))).map eG.hom) = φ := by
   rw [moduleHomRestrict_eq_compIso]
-  exact CompareIso.compat_of_compat' (A := representedZariskiToEtale B S hS (E.obj b))
+  exact CategoryTheory.CompareIso.compat_of_compat' (A := representedZariskiToEtale B S hS (E.obj b))
     (A' := representedZariskiToEtale B S hS (E.obj l))
     (A'' := representedZariskiToEtale B S hS c.pt)
     (Pe := modulePullback B S hS (schemeSpaceMap (E.map e)))
     (Pk := modulePullback B S hS (schemeSpaceMap (coneLeg B S hS E c l)))
     (Pj := modulePullback B S hS (schemeSpaceMap (coneLeg B S hS E c b)))
-    (Ze := Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e)))
-    (Zk := Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c l)))
-    (Zj := Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c b)))
+    (Ze := AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (E.map e)))
+    (Zk := AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c l)))
+    (Zj := AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (coneLeg B S hS E c b)))
     (representedZariskiToEtalePullbackIso' B S hS (E.map e))
     (representedZariskiToEtalePullbackIso' B S hS (coneLeg B S hS E c l))
     (representedZariskiToEtalePullbackIso' B S hS (coneLeg B S hS E c b))
@@ -600,10 +602,10 @@ canonical identification of Stacks 03LU: a morphism between the inverse images t
 two finitely presented modules on a stage is, at a later stage, the restriction of a morphism
 between their inverse images there. -/
 theorem exists_homRestrict_eq_of_isAffine [IsCofiltered J]
-    (hE : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)))
+    (hE : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)))
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) (b : J)
     (M N : Modules.{u, u} B S hS (schemeSpace (E.obj b)).obj (schemeSpace (E.obj b)).property)
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite)
+    (hM : (Stacks.SheafOfModules.IsFinitePresentationOnSite M)) (hN : (Stacks.SheafOfModules.IsFinitePresentationOnSite N))
     (φ : (modulePullback B S hS (schemeSpaceMap (coneLeg B S hS E c b))).obj M ⟶
       (modulePullback B S hS (schemeSpaceMap (coneLeg B S hS E c b))).obj N) :
     ∃ (l : J) (e : l ⟶ b) (ψ : (modulePullback B S hS (schemeSpaceMap (E.map e))).obj M ⟶
@@ -633,21 +635,21 @@ theorem exists_homRestrict_eq_of_isAffine [IsCofiltered J]
 finitely presented `𝒪`-module on the limit is the inverse image of a finitely presented
 `𝒪`-module on a stage. -/
 theorem exists_iso_modulePullback_of_isAffine [IsCofiltered J]
-    (hE : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)))
+    (hE : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)))
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
     (P : Modules.{u, u} B S hS (schemeSpace c.pt).obj (schemeSpace c.pt).property)
-    (hP : P.IsFinitePresentationOnSite) :
+    (hP : (Stacks.SheafOfModules.IsFinitePresentationOnSite P)) :
     ∃ (l : J) (Q : Modules.{u, u} B S hS (schemeSpace (E.obj l)).obj
         (schemeSpace (E.obj l)).property),
-      Q.IsFinitePresentationOnSite ∧
+      (Stacks.SheafOfModules.IsFinitePresentationOnSite Q) ∧
         Nonempty (P ≅ (modulePullback B S hS (schemeSpaceMap (coneLeg B S hS E c l))).obj Q) := by
   obtain ⟨F₀, hF₀, hF₀fp, ⟨eP⟩⟩ :=
     exists_representedZariskiToEtale_iso_of_isFinitePresentationOnSite B S hS _ P hP
   have : F₀.IsFinitePresentation := hF₀fp
   let D := E ⋙ BigFppfOver.toScheme B S hS
-  have : ∀ k, IsAffine (D.obj k) := hE
+  have : ∀ k, AlgebraicGeometry.IsAffine (D.obj k) := hE
   have : ∀ {i j : J} (f : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom (D.map f) := fun f =>
-    isAffineHom_of_isAffine _
+    AlgebraicGeometry.isAffineHom_of_isAffine _
   obtain ⟨j₀⟩ := IsCofiltered.nonempty (C := J)
   open Stacks.AlgebraicGeometry.ModuleLimits in
   obtain ⟨l, G₀, hG₀, ⟨eG⟩⟩ :=
@@ -663,3 +665,4 @@ end Fullness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

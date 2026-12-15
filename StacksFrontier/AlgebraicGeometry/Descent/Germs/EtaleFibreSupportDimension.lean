@@ -55,40 +55,42 @@ whenever `u` is, being the base change of `u` up to an isomorphism of pullbacks.
 * [Stacks Project, Tag 056J](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Preimages of closed subsets -/
 
 /-- The preimage of a closed subset along an étale morphism has the same local dimension at a
 point as the subset has at the image of that point. -/
-theorem topologicalKrullDimAt_preimage_eq_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f]
+theorem topologicalKrullDimAt_preimage_eq_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f]
     (C : Set Y) (hC : IsClosed C) (x : f ⁻¹' C) :
     topologicalKrullDimAt (f ⁻¹' C) x = topologicalKrullDimAt C ⟨f x, x.property⟩ := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (⟨C, hC⟩ : TopologicalSpace.Closeds Y)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨C, hC⟩ : TopologicalSpace.Closeds Y)
   have hI : Set.range I.subschemeι = C := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
-    exact Scheme.IdealSheafData.coe_support_vanishingIdeal _
-  let a : pullback f I.subschemeι ⟶ X := pullback.fst f I.subschemeι
-  let d : pullback f I.subschemeι ⟶ I.subscheme := pullback.snd f I.subschemeι
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
+    exact AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _
+  let a : Limits.pullback f I.subschemeι ⟶ X := pullback.fst f I.subschemeι
+  let d : Limits.pullback f I.subschemeι ⟶ I.subscheme := pullback.snd f I.subschemeι
   have ha : Set.range a = f ⁻¹' C := by
-    rw [Scheme.Pullback.range_fst, hI]
-  let eX : (pullback f I.subschemeι : Scheme.{u}) ≃ₜ (f ⁻¹' C) :=
-    (IsClosedImmersion.isClosedEmbedding a).isEmbedding.toHomeomorph.trans
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst, hI]
+  let eX : (Limits.pullback f I.subschemeι : AlgebraicGeometry.Scheme.{u}) ≃ₜ (f ⁻¹' C) :=
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding a).isEmbedding.toHomeomorph.trans
       (Homeomorph.setCongr ha)
-  let eY : (I.subscheme : Scheme.{u}) ≃ₜ C :=
-    (IsClosedImmersion.isClosedEmbedding I.subschemeι).isEmbedding.toHomeomorph.trans
+  let eY : (I.subscheme : AlgebraicGeometry.Scheme.{u}) ≃ₜ C :=
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding I.subschemeι).isEmbedding.toHomeomorph.trans
       (Homeomorph.setCongr hI)
   have hx : a (eX.symm x) = x.val := congrArg Subtype.val (eX.apply_symm_apply x)
   have he : eY (d (eX.symm x)) = ⟨f x, x.property⟩ := by
     apply Subtype.ext
     change I.subschemeι (d (eX.symm x)) = f x
-    rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply, hx]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply, hx]
   calc
     topologicalKrullDimAt (f ⁻¹' C) x = topologicalKrullDimAt _ (eX.symm x) :=
       topologicalKrullDimAt_eq_of_homeomorph eX.symm x
@@ -101,7 +103,7 @@ theorem topologicalKrullDimAt_preimage_eq_of_etale {X Y : Scheme.{u}} (f : X ⟶
 /-- If the dimension of a closed subset is attained as a local dimension at the image of a point
 of the preimage along an étale morphism, then the preimage has the same dimension, and attains it
 at that point. -/
-theorem topologicalKrullDim_preimage_eq_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f]
+theorem topologicalKrullDim_preimage_eq_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f]
     (C : Set Y) (hC : IsClosed C) (x : f ⁻¹' C)
     (hx : topologicalKrullDimAt C ⟨f x, x.property⟩ = topologicalKrullDim C) :
     topologicalKrullDim (f ⁻¹' C) = topologicalKrullDim C ∧
@@ -109,9 +111,9 @@ theorem topologicalKrullDim_preimage_eq_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y
   have hlocal := (topologicalKrullDimAt_preimage_eq_of_etale f C hC x).trans hx
   have hdim : topologicalKrullDim (f ⁻¹' C) = topologicalKrullDim C := by
     refine le_antisymm ?_ ?_
-    · rw [topologicalKrullDim_eq_iSup_localKrullDim]
+    · rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
       refine iSup_le fun p => ?_
-      rw [← topologicalKrullDimAt_eq_localKrullDim,
+      rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
         topologicalKrullDimAt_preimage_eq_of_etale f C hC p]
       exact topologicalKrullDimAt_le_topologicalKrullDim _
     · rw [← hlocal]
@@ -122,7 +124,7 @@ theorem topologicalKrullDim_preimage_eq_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y
 
 /-- The fibre of `u ≫ g` over a point is the base change of `u` along the inclusion of the fibre
 of `g` over that point, with `AlgebraicGeometry.Scheme.Hom.fiberMapComp` as the projection. -/
-theorem isPullback_fiberMapComp {X Y S : Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S) (s : S) :
+theorem isPullback_fiberMapComp {X Y S : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S) (s : S) :
     IsPullback ((u ≫ g).fiberι s) (Scheme.Hom.fiberMapComp u g s) u (g.fiberι s) := by
   refine IsPullback.of_iso_pullback ⟨(Scheme.Hom.fiberMapComp_fiberι u g s).symm⟩
     (pullbackRightPullbackFstIso g (S.fromSpecResidueField s) u).symm ?_ rfl
@@ -133,30 +135,30 @@ theorem isPullback_fiberMapComp {X Y S : Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S)
 
 /-- The comparison morphism from the fibre of `u ≫ g` to the fibre of `g` is étale when `u`
 is. -/
-instance etale_fiberMapComp {X Y S : Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S) (s : S) [Etale u] :
-    Etale (Scheme.Hom.fiberMapComp u g s) :=
+instance etale_fiberMapComp {X Y S : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S) (s : S) [AlgebraicGeometry.Etale u] :
+    AlgebraicGeometry.Etale (Scheme.Hom.fiberMapComp u g s) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (self := Etale.etale_isStableUnderBaseChange) (isPullback_fiberMapComp u g s) ‹Etale u›
+    (self := AlgebraicGeometry.Etale.etale_isStableUnderBaseChange) (isPullback_fiberMapComp u g s) ‹AlgebraicGeometry.Etale u›
 
 /-- The comparison morphism of fibres carries the canonical point of the fibre of `u ≫ g`
 through a point of the source to the canonical point of the fibre of `g`. -/
-private lemma fiberMapComp_asFiber {X Y S : Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S) (x : X) :
+private lemma fiberMapComp_asFiber {X Y S : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S) (x : X) :
     Scheme.Hom.fiberMapComp u g (g (u x)) ((u ≫ g).asFiber x) = g.asFiber (u x) :=
   Scheme.Hom.fiberMapComp_asFiberAt u g x (g (u x)) rfl
 
 /-- For an étale `u` over `g`, with both composites having geometrically irreducible fibres, the
 fibres of `u ≫ g` and of `g` over a point have the same dimension. -/
-theorem topologicalKrullDim_fiber_comp_eq_of_etale {X Y S : Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S)
-    [Etale u] [LocallyOfFiniteType g] [GeometricallyIrreducible g]
-    [GeometricallyIrreducible (u ≫ g)] (s : S) :
+theorem topologicalKrullDim_fiber_comp_eq_of_etale {X Y S : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.Etale u] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.GeometricallyIrreducible g]
+    [AlgebraicGeometry.GeometricallyIrreducible (u ≫ g)] (s : S) :
     topologicalKrullDim ((u ≫ g).fiber s) = topologicalKrullDim (g.fiber s) := by
   let a := Scheme.Hom.fiberMapComp u g s
   let x : (u ≫ g).fiber s := Classical.choice inferInstance
-  have : LocallyOfFiniteType (g.fiberToSpecResidueField s) := by
-    change LocallyOfFiniteType (pullback.snd g (S.fromSpecResidueField s))
+  have : AlgebraicGeometry.LocallyOfFiniteType (g.fiberToSpecResidueField s) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd g (S.fromSpecResidueField s))
     infer_instance
-  have : LocallyOfFiniteType ((u ≫ g).fiberToSpecResidueField s) := by
-    change LocallyOfFiniteType (pullback.snd (u ≫ g) (S.fromSpecResidueField s))
+  have : AlgebraicGeometry.LocallyOfFiniteType ((u ≫ g).fiberToSpecResidueField s) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd (u ≫ g) (S.fromSpecResidueField s))
     infer_instance
   rw [topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible (S.residueField s) _
       ((u ≫ g).fiberToSpecResidueField s) x,
@@ -170,34 +172,34 @@ theorem topologicalKrullDim_fiber_comp_eq_of_etale {X Y S : Scheme.{u}} (u : X �
 with the support of `N` the preimage of the support of `F`, and let `x : X`. If the support of
 `F` on the fibre of `g` through `u x` has its dimension attained at `u x`, then the same holds
 for `N` on the fibre of `u ≫ g` through `x`, and the two dimensions agree. -/
-theorem exists_mem_supp_fiber_dimension_of_etale {X Y S : Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S)
-    [Etale u] (F : Y.Modules) (N : X.Modules) [F.IsFiniteType] [N.IsFiniteType]
+theorem exists_mem_supp_fiber_dimension_of_etale {X Y S : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.Etale u] (F : Y.Modules) (N : X.Modules) [F.IsFiniteType] [N.IsFiniteType]
     (hN : SheafOfModules.supp N = u ⁻¹' SheafOfModules.supp F) (x : X)
     (hx : g.asFiber (u x) ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F))
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F))
     (hd : topologicalKrullDimAt
-        (SheafOfModules.supp ((Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F))
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F))
         ⟨g.asFiber (u x), hx⟩ =
       topologicalKrullDim
-        (SheafOfModules.supp ((Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F))) :
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F))) :
     ∃ hx' : (u ≫ g).asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N),
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N),
       topologicalKrullDim
-          (SheafOfModules.supp ((Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N)) =
+          (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N)) =
         topologicalKrullDim
-          (SheafOfModules.supp ((Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F)) ∧
+          (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F)) ∧
       topologicalKrullDimAt
-          (SheafOfModules.supp ((Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N))
+          (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N))
           ⟨(u ≫ g).asFiber x, hx'⟩ =
         topologicalKrullDim
           (SheafOfModules.supp
-            ((Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N)) := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N)) := by
   let a := Scheme.Hom.fiberMapComp u g (g (u x))
-  let C := SheafOfModules.supp ((Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F)
-  have : ((Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F).IsFiniteType :=
+  let C := SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F)
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback (g.fiberι (g (u x)))).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType (g.fiberι (g (u x))).toLRSHom.toShHom F
   have hs : SheafOfModules.supp
-      ((Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N) = a ⁻¹' C := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((u ≫ g).fiberι ((u ≫ g) x))).obj N) = a ⁻¹' C := by
     dsimp only [C]
     rw [Stacks.Modules.supp_pullback, Stacks.Modules.supp_pullback, hN]
     ext p
@@ -221,3 +223,4 @@ theorem exists_mem_supp_fiber_dimension_of_etale {X Y S : Scheme.{u}} (u : X ⟶
 end AlgebraicGeometry
 
 end
+end Stacks

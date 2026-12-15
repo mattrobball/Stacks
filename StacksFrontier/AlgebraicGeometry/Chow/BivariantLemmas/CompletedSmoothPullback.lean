@@ -54,32 +54,32 @@ variable {P Y : Scheme.{u}} [IsLocallyNoetherian P] [IsLocallyNoetherian Y] (g :
 
 /-- A connected component of a locally Noetherian scheme is a preconnected space. -/
 instance preconnectedSpace_connectedComponentOpens (a : _root_.ConnectedComponents P) :
-    PreconnectedSpace (P.connectedComponentOpens a) := by
+    PreconnectedSpace ((AlgebraicGeometry.Scheme.connectedComponentOpens P a)) := by
   obtain ⟨x, rfl⟩ := _root_.ConnectedComponents.surjective_coe a
-  have hcc : (P.connectedComponentOpens (_root_.ConnectedComponents.mk x) : Set P) =
+  have hcc : ((AlgebraicGeometry.Scheme.connectedComponentOpens P (_root_.ConnectedComponents.mk x)) : Set P) =
       connectedComponent x := by
-    rw [Scheme.coe_connectedComponentOpens, connectedComponents_preimage_singleton]
+    rw [AlgebraicGeometry.Scheme.coe_connectedComponentOpens, connectedComponents_preimage_singleton]
   exact Subtype.preconnectedSpace (hcc ▸ isPreconnected_connectedComponent)
 
 /-- The restriction of a smooth morphism to a connected component of its source is smooth. -/
-instance _root_.AlgebraicGeometry.Scheme.Hom.smooth_resConnectedComponent [Smooth g]
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.smooth_resConnectedComponent [Smooth g]
     (a : _root_.ConnectedComponents P) :
-    Smooth (g.resConnectedComponent a) :=
+    Smooth ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a)) :=
   inferInstanceAs (Smooth (g.resLE _ _ _))
 
 /-- The relative dimension of a smooth morphism `g : P ⟶ Y` on a connected component `P_a` of its
 source: the pure relative dimension of the restriction `P_a ⟶ Y_{g(a)}`. -/
 def smoothComponentRelativeDimension [Smooth g] (a : _root_.ConnectedComponents P) : ℕ :=
-  (exists_relativeDimension_of_smooth_of_preconnectedSpace (g.resConnectedComponent a)).choose
+  (AlgebraicGeometry.exists_relativeDimension_of_smooth_of_preconnectedSpace ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a))).choose
 
 /-- The restriction of a smooth morphism to a connected component of its source has pure
 relative dimension `Stacks.Chow.smoothComponentRelativeDimension`. -/
 @[sga "4½ Th_finitude 2.2" "Clause a)"]
 theorem relativeDimension_smoothComponentRelativeDimension [Smooth g]
     (a : _root_.ConnectedComponents P) :
-    AlgebraicGeometry.RelativeDimension (g.resConnectedComponent a)
+    AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a))
       (smoothComponentRelativeDimension g a) :=
-  (exists_relativeDimension_of_smooth_of_preconnectedSpace (g.resConnectedComponent a)).choose_spec
+  (AlgebraicGeometry.exists_relativeDimension_of_smooth_of_preconnectedSpace ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a))).choose_spec
 
 end Smooth
 
@@ -98,9 +98,9 @@ def completedFlatPullbackOfSmooth :
   letI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian sP
   letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   fun a ↦ DirectSum.of _ (-(smoothComponentRelativeDimension g a : ℤ))
-    (flatPullbackBivariantClassOfInvertible C ((P.connectedComponentOpens a).ι ≫ sP)
-        ((Y.connectedComponentOpens (g.continuous.connectedComponentsMap a)).ι ≫ sY)
-        (g.resConnectedComponent a) (g.resConnectedComponent_comp_ι_comp hg a)
+    (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens P a)).ι ≫ sP)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap a))).ι ≫ sY)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg a)
         (smoothComponentRelativeDimension g a)
         (relativeDimension_smoothComponentRelativeDimension g a))
 
@@ -110,9 +110,9 @@ theorem completedFlatPullbackOfSmooth_apply [IsLocallyNoetherian P] [IsLocallyNo
     (a : _root_.ConnectedComponents P) :
     completedFlatPullbackOfSmooth C sP sY g hg a =
       DirectSum.of _ (-(smoothComponentRelativeDimension g a : ℤ))
-        (flatPullbackBivariantClassOfInvertible C ((P.connectedComponentOpens a).ι ≫ sP)
-            ((Y.connectedComponentOpens (g.continuous.connectedComponentsMap a)).ι ≫ sY)
-            (g.resConnectedComponent a) (g.resConnectedComponent_comp_ι_comp hg a)
+        (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens P a)).ι ≫ sP)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap a))).ι ≫ sY)
+            ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg a)
             (smoothComponentRelativeDimension g a)
             (relativeDimension_smoothComponentRelativeDimension g a)) :=
   rfl

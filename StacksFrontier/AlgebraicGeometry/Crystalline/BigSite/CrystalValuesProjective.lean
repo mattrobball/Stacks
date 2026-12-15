@@ -47,6 +47,7 @@ flatness are local for such a covering, and a finitely presented flat module is 
 * [Stacks Project, Tag 00NX](https://stacks.math.columbia.edu/tag/00NX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -59,12 +60,13 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct
 
 universe w m u₁ v₁ u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
@@ -115,7 +117,7 @@ end SheafOfModules
 
 namespace Crystalline.GlobalCrystallineSituation
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 variable {S : GlobalCrystallineSituation.{u}} {M : SheafOfModules.{u} (crystallineStructureSheaf S)}
 
@@ -267,7 +269,7 @@ theorem IsFiniteLocallyFreeQuasicoherentCrystal.flat_bigModuleULift_val_obj
 `Crystalline.GlobalCrystallineSituation.extensionSectionsLinearEquivAlong`. -/
 noncomputable def extensionSectionsULiftLinearEquivAlong {A A' : Thickening S} (g : A' ⟶ A)
     [IsAffine A.thickening.target.scheme] [IsAffine A'.thickening.target.scheme]
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     ringAlong g ⊗[crysSheafRing S A] ULift.{u + 1} (M.val.obj (op A)) ≃ₗ[ringAlong g]
       ULift.{u + 1} (M.val.obj (op A')) :=
   (TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl (ringAlong g) (ringAlong g))
@@ -279,9 +281,11 @@ noncomputable def extensionSectionsULiftLinearEquivAlong {A A' : Thickening S} (
 tensor. -/
 theorem extensionSectionsULiftLinearEquivAlong_tmul {A A' : Thickening S} (g : A' ⟶ A)
     [IsAffine A.thickening.target.scheme] [IsAffine A'.thickening.target.scheme]
-    (hM : M.IsQuasicoherentOnSite) (t : ringAlong g) (x : ULift.{u + 1} (M.val.obj (op A))) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (t : ringAlong g) (x : ULift.{u + 1} (M.val.obj (op A))) :
     extensionSectionsULiftLinearEquivAlong g hM (t ⊗ₜ[crysSheafRing S A] x) =
       ULift.up (siteRingAlong g t • moduleSiteRestrict M g x.down) :=
   rfl
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

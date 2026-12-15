@@ -136,7 +136,7 @@ namespace Stacks.Cech.CupProductSquare
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] ModuleCat.hasLimitsOfSize ModuleCat.hasColimitsOfSize
 
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp
   canonicalDerivedToTensorComp_paste)
 open Stacks.Cohomology.DerivedGlobalCupProduct (globalCupProduct canonicalOnePointComparison
   globalCupProduct_naturality)

@@ -71,11 +71,11 @@ theorem isIso_derivedLowerShriekUnboundedTensorMap (Λ : Type) [CommRing Λ] (n 
     (hΛ : (n : Λ) = 0) {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace X] [QuasiSeparatedSpace X]
     [CompactSpace Y] [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] :
-    (∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
-      ∀ (j : CompactificationOf (Over.mk f)) (E : DerivedCategory (EtaleModules.{u, 0} Λ X))
+    (∃ j : AlgebraicGeometry.CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
+      ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (E : DerivedCategory (EtaleModules.{u, 0} Λ X))
         (K : DerivedCategory (EtaleModules.{u, 0} Λ Y)),
         IsIso (derivedLowerShriekUnboundedTensorMap.{u, 0} Λ j E K) :=
-  ⟨hasCompactification_of_compactSpace_quasiSeparatedSpace f, fun j E K =>
+  ⟨AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f, fun j E K =>
     (isIso_derivedLowerShriekUnboundedTensorMap_iff.{u, 0} Λ j E K).2
       ((isIso_etaleDerivedPushforwardTensorMap_iff.{u, 0} Λ j.toBase _ K).2
         ((isIso_etalePushforwardProjectionMap_iff.{u, 0} Λ j.toBase _ K).1

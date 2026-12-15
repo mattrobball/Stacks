@@ -55,7 +55,7 @@ namespace Stacks.EtaleCohomology
 /-- **A weak Serre class is closed under retracts**: a retract `X` of `Y` is the kernel of the
 idempotent `𝟙 - r ∘ i` of `Y`. -/
 theorem prop_of_retract_of_isWeakSerreClass {C : Type*} [Category C] [Abelian C]
-    (P : ObjectProperty C) [P.IsWeakSerreClass] {X Y : C} (i : X ⟶ Y) (r : Y ⟶ X)
+    (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {X Y : C} (i : X ⟶ Y) (r : Y ⟶ X)
     (h : i ≫ r = 𝟙 X) (hY : P Y) : P X := by
   have w : i ≫ (𝟙 Y - r ≫ i) = 0 := by
     rw [Preadditive.comp_sub, Category.comp_id, ← Category.assoc, h, Category.id_comp, sub_self]
@@ -76,7 +76,7 @@ immersion into a scheme finite over `X̄`. -/
 theorem nonempty_compactificationOf_comp {T U Y : Scheme.{u}} (g : T ⟶ U) [IsSeparated g]
     [LocallyQuasiFinite g] [QuasiCompact g] [LocallyOfFinitePresentation g] (f : U ⟶ Y)
     [QuasiCompact f] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (j : CompactificationOf (Over.mk f)) : Nonempty (CompactificationOf (Over.mk (g ≫ f))) := by
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ f))) := by
   have : IsProper j.toBase := j.property.2
   have : UniversallyClosed j.toBase := IsProper.toUniversallyClosed
   have : QuasiCompact j.toBase := instQuasiCompactOfUniversallyClosed j.toBase
@@ -93,35 +93,35 @@ theorem nonempty_compactificationOf_comp {T U Y : Scheme.{u}} (g : T ⟶ U) [IsS
   have : IsFinite π := hπ
   have : IsProper π := inferInstance
   have : IsProper (π ≫ j.toBase) := inferInstance
-  exact ⟨CompactificationOf.ofFactor (X₀ := Over.mk (g ≫ f)) j' (π ≫ j.toBase) (g ≫ f) (by
-    rw [← Category.assoc, ← hfac, Category.assoc, CompactificationOf.immersion_toBase])⟩
+  exact ⟨AlgebraicGeometry.CompactificationOf.ofFactor (X₀ := Over.mk (g ≫ f)) j' (π ≫ j.toBase) (g ≫ f) (by
+    rw [← Category.assoc, ← hfac, Category.assoc, AlgebraicGeometry.CompactificationOf.immersion_toBase])⟩
 
 /-- **Composing with a quasi-finite morphism does not raise the dimension of the fibres.** -/
 theorem topologicalKrullDim_fiber_comp_le_of_locallyQuasiFinite {T U Y : Scheme.{u}}
     (g : T ⟶ U) [LocallyOfFiniteType g] [LocallyQuasiFinite g] (f : U ⟶ Y)
     [LocallyOfFiniteType f] {d : ℕ} (hdim : ∀ s, topologicalKrullDim (f.fiber s) ≤ d) (s : Y) :
     topologicalKrullDim ((g ≫ f).fiber s) ≤ d := by
-  change (g ≫ f).fiberDimension s ≤ d
-  refine (Scheme.Hom.fiberDimension_le_iff _ _ _).mpr fun x _ => ?_
-  refine (topologicalKrullDimAt_fiber_comp_le_add g f x).trans ?_
-  calc _ ≤ ((0 : ℕ) : WithBot ℕ∞) + f.fiberDimension (f (g x)) :=
+  change (AlgebraicGeometry.Scheme.Hom.fiberDimension (g ≫ f) s) ≤ d
+  refine (AlgebraicGeometry.Scheme.Hom.fiberDimension_le_iff _ _ _).mpr fun x _ => ?_
+  refine (AlgebraicGeometry.topologicalKrullDimAt_fiber_comp_le_add g f x).trans ?_
+  calc _ ≤ ((0 : ℕ) : WithBot ℕ∞) + (AlgebraicGeometry.Scheme.Hom.fiberDimension f (f (g x))) :=
         add_le_add (Stacks.Chow.relativeDimensionLE_zero_of_locallyQuasiFinite g x)
-          (Scheme.Hom.topologicalKrullDimAt_fiber_le_fiberDimension f (x := g x) rfl)
+          (AlgebraicGeometry.Scheme.Hom.topologicalKrullDimAt_fiber_le_fiberDimension f (x := g x) rfl)
     _ ≤ d := by rw [Nat.cast_zero, zero_add]; exact hdim _
 
 section Triangle
 
 open Stacks.DerivedFunctor
 
-attribute [local instance] HasDerivedCategory.standard Functor.commShiftRightDerivedFunctorPlus
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] HasDerivedCategory.standard DerivedIndexing.commShiftRightDerivedFunctorPlus
+  DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 /-- **`Rf_!` along a short exact sequence of sheaves.** A weak Serre class containing every
 cohomology sheaf of `Rf_! X₁` and `Rf_! X₃` contains those of `Rf_! X₂`, for a short exact sequence
 `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of sheaves placed in degree `0`. -/
 theorem prop_homology_derivedLowerShriek_singleFunctor_of_shortExact {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (j : CompactificationOf (Over.mk f)) (Λ : Type) [Ring Λ]
-    (P : ObjectProperty (EtaleModules.{u, 0} Λ Y)) [P.IsWeakSerreClass]
+    (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [Ring Λ]
+    (P : ObjectProperty (EtaleModules.{u, 0} Λ Y)) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (S : ShortComplex (EtaleModules.{u, 0} Λ X)) (hS : S.ShortExact)
     (h₁ : ∀ q : ℤ, P ((DerivedCategory.Plus.homologyFunctor _ q).obj
       ((derivedLowerShriek.{u, 0} f j Λ).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj S.X₁))))
@@ -138,8 +138,8 @@ theorem prop_homology_derivedLowerShriek_singleFunctor_of_shortExact {X Y : Sche
 end Triangle
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **`Rg_*` of a sheaf placed in degree `0`, for `g` integral.** Direct image along an integral
 morphism is exact (Stacks 095U), so `Rg_*(G[0]) ≅ (g_* G)[0]`. -/
@@ -150,12 +150,12 @@ theorem nonempty_derivedDirectImage_singleFunctor_iso_of_isIntegralHom {T U : Sc
       (DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleDirectImage.{u, 0} Λ g).obj G)) := by
   let e₁ : DerivedCategory.Plus.ι.obj
-        ((etaleModuleDirectImage.{u, 0} Λ g).mapDerivedCategoryPlus.obj
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleDirectImage.{u, 0} Λ g)).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj G)) ≅
       DerivedCategory.Plus.ι.obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleDirectImage.{u, 0} Λ g).obj G)) :=
     ((etaleModuleDirectImage.{u, 0} Λ g).mapDerivedCategorySingleFunctor 0).app G
-  exact ⟨((etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus).app
+  exact ⟨((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleDirectImage.{u, 0} Λ g))).app
       _ ≪≫ DerivedCategory.Plus.ι.preimageIso e₁⟩
 
 /-- A sheaf of `Λ`-modules on `X_étale` is killed by the integer `c`, as a morphism `c • 𝟙`,
@@ -192,14 +192,14 @@ for a prime `ℓ`. Then every cohomology sheaf of `Rf_! F` is constructible.
 
 `h0GKV` is Stacks 0GKV. -/
 theorem isConstructible_homology_derivedLowerShriek_of_isFiniteTypeLocallyConstant_of_unibranch
-    (B : BigEtaleSite.{u}) (Y : B.Scheme) [IsNoetherian Y.obj] {U : Scheme.{u}}
-    [IrreducibleSpace U] (hU : IsGeometricallyUnibranch U) (f : U ⟶ Y.obj) [IsSeparated f]
-    (hf : FinitePresentation f) (hdim : ∀ s, topologicalKrullDim (f.fiber s) ≤ 1)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] {U : Scheme.{u}}
+    [IrreducibleSpace U] (hU : AlgebraicGeometry.IsGeometricallyUnibranch U) (f : U ⟶ Y.obj) [IsSeparated f]
+    (hf : AlgebraicGeometry.FinitePresentation f) (hdim : ∀ s, topologicalKrullDim (f.fiber s) ≤ 1)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
     (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0) {ℓ n : ℕ} (hℓ : ℓ.Prime) (hn : 1 ≤ n)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (F : EtaleModules.{u, 0} Λ U)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ U.smallEtaleTopology F)
@@ -228,7 +228,7 @@ theorem isConstructible_homology_derivedLowerShriek_of_isFiniteTypeLocallyConsta
   obtain ⟨j'⟩ := nonempty_compactificationOf_comp g f j
   have hQ := isWeakSerreClass_isBigSiteConstructibleEtaleModule B Y Λ
   have : QuasiSeparated f := hf.2.2
-  have hgf : FinitePresentation (g ≫ f) :=
+  have hgf : AlgebraicGeometry.FinitePresentation (g ≫ f) :=
     ⟨inferInstance, inferInstance, MorphismProperty.comp_mem @QuasiSeparated _ _ ‹_› ‹_›⟩
   have : IsSeparated (g ≫ f) := inferInstance
   have hdimgf := topologicalKrullDim_fiber_comp_le_of_locallyQuasiFinite g f (d := 1) hdim
@@ -287,14 +287,14 @@ without the hypothesis that `F` is killed by a power of a prime: `F` is killed b
 prime `ℓ ∣ m` the short exact sequence `0 → F[ℓ] → F → F/F[ℓ] → 0` has finite type locally
 constant terms (Stacks 093U) killed by `ℓ` and by `m / ℓ`. `h0GKV` is Stacks 0GKV. -/
 theorem isConstructible_homology_derivedLowerShriek_of_isFiniteTypeLocallyConstant_of_geomUnibranch
-    (B : BigEtaleSite.{u}) (Y : B.Scheme) [IsNoetherian Y.obj] {U : Scheme.{u}}
-    [IrreducibleSpace U] (hU : IsGeometricallyUnibranch U) (f : U ⟶ Y.obj) [IsSeparated f]
-    (hf : FinitePresentation f) (hdim : ∀ s, topologicalKrullDim (f.fiber s) ≤ 1)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] {U : Scheme.{u}}
+    [IrreducibleSpace U] (hU : AlgebraicGeometry.IsGeometricallyUnibranch U) (f : U ⟶ Y.obj) [IsSeparated f]
+    (hf : AlgebraicGeometry.FinitePresentation f) (hdim : ∀ s, topologicalKrullDim (f.fiber s) ≤ 1)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
     (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (F : EtaleModules.{u, 0} Λ U)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ U.smallEtaleTopology F) (k : ℤ) :

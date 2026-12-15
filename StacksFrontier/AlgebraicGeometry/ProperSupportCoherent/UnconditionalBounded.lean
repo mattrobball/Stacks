@@ -36,17 +36,17 @@ omit [IsLocallyNoetherian S] in
 and `E` an object of `D^b_Coh(𝒪_X)` such that the support of `H^i(E)` is proper over `S` for all
 `i`. Then `Rf_*E` is an object of `D^b_Coh(𝒪_S)`. -/
 @[stacks 08E2]
-theorem derivedCategoryBBounded_derivedPushforward [IsNoetherian S]
+theorem derivedCategoryBBounded_derivedPushforward [AlgebraicGeometry.IsNoetherian S]
     (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
     (a b : ℤ) (hGE : E.IsGE a) (hLE : E.IsLE b) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) :=
   derivedCategoryBBounded_derivedPushforward_of_isProperOver_supp f E hcoh hsupp
-    _root_.AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase
+    ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase
     a b hGE hLE
 
 end Stacks.AlgebraicGeometry.ProperSupportCoherent

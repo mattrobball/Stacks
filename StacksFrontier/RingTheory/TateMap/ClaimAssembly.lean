@@ -71,14 +71,14 @@ theorem presRel_side {n d : ℕ} [NeZero d] (k : MvPolynomial (Fin n) (univBase.
     intro i
     rw [map_globalRelations, hH]
     congr 1
-    exact funext hfa
+    exact _root_.funext hfa
   have hfb : ∀ c, MvPolynomial.map ε (sideRel n d k eE m eψ Empty eV c) =
       graphRelations eV eV 1 (globalRelations H f) ψ 0 c := by
     intro c
     rw [sideRel, map_graphRelations, map_one]
     congr 1
-    · exact funext hgl
-    · exact funext hψ'
+    · exact _root_.funext hgl
+    · exact _root_.funext hψ'
   have : IsScalarTower A (localizedCompleteIntersection A n H f) B :=
     IsScalarTower.of_algebraMap_eq fun a ↦ (e₁.symm.commutes a).symm
   have : IsScalarTower A (localizedCompleteIntersection A N 1
@@ -109,15 +109,15 @@ theorem presRel_side {n d : ℕ} [NeZero d] (k : MvPolynomial (Fin n) (univBase.
   have hgr := lciGraphEquiv_symm_natural' ε eV eV 1 (globalRelations (sideH n d k eE m eψ Empty)
     (sideF n d eE m eψ Empty)) (sideψ n d eE m eψ Empty) 0 (map_one _) hgl hψ'
     (χ.comp (lciGlobalEquiv _ _).symm.toRingEquiv.toRingHom)
-    (e₁.symm.toRingHom.comp (lciGlobalEquiv H f).symm.toRingEquiv.toRingHom) hglob (X j)
+    (e₁.symm.toRingHom.comp (lciGlobalEquiv H f).symm.toRingEquiv.toRingHom) hglob (_root_.MvPolynomial.X j)
   rw [MvPolynomial.map_X] at hgr
   simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     AlgEquiv.coe_toRingEquiv] at hgr
   have hR : algebraMap (localizedCompleteIntersection A N 1
-      (graphRelations eV eV 1 (globalRelations H f) ψ 0)) B (lciMk _ _ (X j)) =
+      (graphRelations eV eV 1 (globalRelations H f) ψ 0)) B (lciMk _ _ (_root_.MvPolynomial.X j)) =
       e₁.symm ((lciGlobalEquiv _ _).symm ((lciGraphEquiv eV eV 1 _ ψ 0).symm
-        (lciMk _ _ (X j)))) := by
-    change ((globalGraphEquiv eV _ _ ψ).symm.trans e₁.symm) (lciMk _ _ (X j)) = _
+        (lciMk _ _ (_root_.MvPolynomial.X j)))) := by
+    change ((globalGraphEquiv eV _ _ ψ).symm.trans e₁.symm) (lciMk _ _ (_root_.MvPolynomial.X j)) = _
     rw [AlgEquiv.trans_apply, globalGraphEquiv_symm_lciMk]
   rw [sideθ_symm_lciMk, hR]
   exact hgr
@@ -151,8 +151,8 @@ theorem tateOf_eq_classificationOf_self {n d : ℕ} (k : MvPolynomial (Fin n) (u
     [IsScalarTower A (localizedCompleteIntersection A n H f) B]
     (g : MvPolynomial (Fin n) A) [IsLocalization.Away (algebraMap (MvPolynomial (Fin n) A)
       (localizedCompleteIntersection A n H f) g) B]
-    (hX : ∀ i, algebraMap _ B (lciMk k (univPoly n d) (X i)) =
-      algebraMap (localizedCompleteIntersection A n H f) B (lciMk H f (X i)))
+    (hX : ∀ i, algebraMap _ B (lciMk k (univPoly n d) (_root_.MvPolynomial.X i)) =
+      algebraMap (localizedCompleteIntersection A n H f) B (lciMk H f (_root_.MvPolynomial.X i)))
     (hk : IsUnit (algebraMap (localizedCompleteIntersection A n H f) B
       (algebraMap (MvPolynomial (Fin n) A) _ (MvPolynomial.map φ k))))
     (G : FiniteOpenFactorization.{u, u, u} A B) :

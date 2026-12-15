@@ -30,17 +30,19 @@ Proposition 0H0L: `QC(𝒳)` is canonically equivalent to the category `D_comp(A
   derived complete.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w' t u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
   [TopologicalSpace A] [IsTopologicalRing A] {I : Ideal A} (D : QuotientSystem B S hS A)
   (hA : TopologicalRing.IsAdic A) (hI : TopologicalRing.IsIdealOfDefinition I)
   [HasDerivedCategory.{w'} (ModuleCat.{max (u + 1) t} A)]
@@ -248,3 +250,4 @@ end Main
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

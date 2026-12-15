@@ -62,11 +62,13 @@ synthesizable here.
 * [Stacks Project, Tag 004B](https://stacks.math.columbia.edu/tag/004B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor.TwoYoneda
+open scoped _root_.CategoryTheory.Functor
 
 universe u₁ u₂ v₁ v₂
 
@@ -88,7 +90,7 @@ def sliceObjFiber (p : S ⥤ C) {U U' : C} (i : U ⟶ U')
 /-- The image under a functor over `C` on the slice `C/U'` of the arrow to the terminal object is
 a cartesian lift of `i`: it is even strongly cartesian, by
 `CategoryTheory.Functor.TwoYoneda.isStronglyCartesian_map_from_mkIdTerminal`. -/
-lemma isCartesian_map_sliceToTerminal (p : S ⥤ C) (hp : p.IsFiberedInGroupoids)
+lemma isCartesian_map_sliceToTerminal (p : S ⥤ C) (hp : (IsFiberedInGroupoids p))
     {U U' : C} (i : U ⟶ U')
     (G : BasedCategory.ofFunctor (Over.forget U') ⥤ᵇ BasedCategory.ofFunctor p) :
     p.IsCartesian i (G.map (sliceToTerminal i)) :=
@@ -99,9 +101,9 @@ lemma isCartesian_map_sliceToTerminal (p : S ⥤ C) (hp : p.IsFiberedInGroupoids
 `i` of its value at the terminal object: both are cartesian lifts of `i` at the same object, so
 they are canonically isomorphic in the fibre of `p` over `U`. -/
 noncomputable def pullbackFiberTwoYonedaIso (p : S ⥤ C) [p.IsPreFibered]
-    (hp : p.IsFiberedInGroupoids) {U U' : C} (i : U ⟶ U')
+    (hp : (IsFiberedInGroupoids p)) {U U' : C} (i : U ⟶ U')
     (G : BasedCategory.ofFunctor (Over.forget U') ⥤ᵇ BasedCategory.ofFunctor p) :
-    p.pullbackFiber ((Functor.twoYonedaEvaluation p U').obj G) i ≅ sliceObjFiber p i G :=
+    (pullbackFiber p ((Functor.twoYonedaEvaluation p U').obj G) i) ≅ sliceObjFiber p i G :=
   Functor.fiberIsoOfCartesian (p := p) i
     (Functor.IsPreFibered.pullbackMap ((Functor.twoYonedaEvaluation p U').obj G).property i)
     (G.map (sliceToTerminal i))
@@ -117,7 +119,7 @@ private theorem map_comp_comp {D E : Type*} [Category D] [Category E] (F : D ⥤
 through `CategoryTheory.Functor.TwoYoneda.pullbackFiberTwoYonedaIso`, the morphism of chosen
 pullbacks induced by its component at the terminal object. -/
 lemma twoYonedaEvaluation_app_eq_pullbackFiberHom (p : S ⥤ C) [p.IsPreFibered]
-    (hp : p.IsFiberedInGroupoids) {U U' : C} (i : U ⟶ U')
+    (hp : (IsFiberedInGroupoids p)) {U U' : C} (i : U ⟶ U')
     (G G' : BasedCategory.ofFunctor (Over.forget U') ⥤ᵇ BasedCategory.ofFunctor p)
     (η : G ⟶ G') :
     η.app (Over.mk i) =
@@ -171,7 +173,7 @@ lemma twoYonedaEvaluation_app_eq_pullbackFiberHom (p : S ⥤ C) [p.IsPreFibered]
 /-- `CategoryTheory.Functor.TwoYoneda.twoYonedaEvaluation_app_eq_pullbackFiberHom` with the
 comparison split into its three factors. -/
 lemma twoYonedaEvaluation_app_eq_comp (p : S ⥤ C) [p.IsPreFibered]
-    (hp : p.IsFiberedInGroupoids) {U U' : C} (i : U ⟶ U')
+    (hp : (IsFiberedInGroupoids p)) {U U' : C} (i : U ⟶ U')
     (G G' : BasedCategory.ofFunctor (Over.forget U') ⥤ᵇ BasedCategory.ofFunctor p)
     (η : G ⟶ G') :
     η.app (Over.mk i) =
@@ -201,3 +203,4 @@ lemma twoYonedaEvaluation_preimage_app (p : S ⥤ C) (U : C)
 end CategoryTheory.Functor.TwoYoneda
 
 end
+end Stacks

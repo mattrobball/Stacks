@@ -33,22 +33,24 @@ steps of the proof of injectivity in Stacks Tag 0BTX.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism `g : X' ⟶ X` **dominates finite étale covers** if every finite étale cover of `X'`
 maps monomorphically into the base change of a finite étale cover of `X`. -/
-def DominatesFiniteEtale {X' X : Scheme.{u}} (g : X' ⟶ X) : Prop :=
+def DominatesFiniteEtale {X' X : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) : Prop :=
   ∀ V : FiniteEtaleOver X', ∃ (U : FiniteEtaleOver X)
     (j : V ⟶ (finiteEtaleBaseChange g).obj U), Mono j.left
 
 /-- A morphism of pullbacks over the same second factor which is compatible with a monomorphism
 of the first factors and with the second projections is a monomorphism. -/
-lemma mono_of_comp_pullback_fst {Y Z A A' : Scheme.{u}} {f : A ⟶ Z} {f' : A' ⟶ Z} {g : Y ⟶ Z}
-    (φ : pullback f g ⟶ pullback f' g) (a : A ⟶ A') [Mono a]
+lemma mono_of_comp_pullback_fst {Y Z A A' : AlgebraicGeometry.Scheme.{u}} {f : A ⟶ Z} {f' : A' ⟶ Z} {g : Y ⟶ Z}
+    (φ : Limits.pullback f g ⟶ Limits.pullback f' g) (a : A ⟶ A') [Mono a]
     (h₁ : φ ≫ pullback.fst f' g = pullback.fst f g ≫ a)
     (h₂ : φ ≫ pullback.snd f' g = pullback.snd f g) : Mono φ := by
   constructor
@@ -59,7 +61,7 @@ lemma mono_of_comp_pullback_fst {Y Z A A' : Scheme.{u}} {f : A ⟶ Z} {f' : A' �
   · rw [← h₂, ← Category.assoc, h, Category.assoc]
 
 /-- Base change along a morphism preserves monomorphisms between finite étale covers. -/
-lemma mono_finiteEtaleBaseChange_map_left {X' X : Scheme.{u}} (g : X' ⟶ X)
+lemma mono_finiteEtaleBaseChange_map_left {X' X : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X)
     {U U' : FiniteEtaleOver X} (j : U ⟶ U') [Mono j.left] :
     Mono ((finiteEtaleBaseChange g).map j).left :=
   mono_of_comp_pullback_fst (f := U.hom) (f' := U'.hom) _ j.left
@@ -68,7 +70,7 @@ lemma mono_finiteEtaleBaseChange_map_left {X' X : Scheme.{u}} (g : X' ⟶ X)
 
 /-- An isomorphism of finite étale covers has an invertible, hence monomorphic, underlying
 morphism. -/
-lemma mono_left_of_iso {X : Scheme.{u}} {V W : FiniteEtaleOver X} (e : V ≅ W) :
+lemma mono_left_of_iso {X : AlgebraicGeometry.Scheme.{u}} {V W : FiniteEtaleOver X} (e : V ≅ W) :
     Mono e.hom.left :=
   have : IsIso e.hom.left := ⟨e.inv.left, congrArg (·.left) e.hom_inv_id,
     congrArg (·.left) e.inv_hom_id⟩
@@ -76,7 +78,7 @@ lemma mono_left_of_iso {X : Scheme.{u}} {V W : FiniteEtaleOver X} (e : V ≅ W) 
 
 /-- A monomorphism into a base change, followed by the base change of a monomorphism and the
 composition isomorphism, is a monomorphism. -/
-private theorem mono_left_comp_map_baseChangeComp {S T U : Scheme.{u}} (f : S ⟶ T) (g : T ⟶ U)
+private theorem mono_left_comp_map_baseChangeComp {S T U : AlgebraicGeometry.Scheme.{u}} (f : S ⟶ T) (g : T ⟶ U)
     (fg : S ⟶ U) (hfg : fg = f ≫ g) {V : FiniteEtaleOver S} {B : FiniteEtaleOver T}
     {A : FiniteEtaleOver U} (a : V ⟶ (finiteEtaleBaseChange f).obj B) [Mono a.left]
     (j : B ⟶ (finiteEtaleBaseChange g).obj A) [Mono j.left] :
@@ -89,12 +91,12 @@ private theorem mono_left_comp_map_baseChangeComp {S T U : Scheme.{u}} (f : S �
 
 /-- **Finite étale morphisms dominate finite étale covers.** A finite étale cover `V` of `X'` is a
 finite étale cover of `X` by composition, and its graph `V ⟶ V ×_X X'` is a monomorphism. -/
-theorem dominatesFiniteEtale_of_finiteEtale {X' X : Scheme.{u}} (g : X' ⟶ X) [IsFinite g]
-    [Etale g] : DominatesFiniteEtale g := by
+theorem dominatesFiniteEtale_of_finiteEtale {X' X : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) [AlgebraicGeometry.IsFinite g]
+    [AlgebraicGeometry.Etale g] : DominatesFiniteEtale g := by
   intro V
   have hV : finiteEtale V.hom := V.prop
-  have : IsFinite V.hom := hV.1
-  have : Etale V.hom := hV.2
+  have : AlgebraicGeometry.IsFinite V.hom := hV.1
+  have : AlgebraicGeometry.Etale V.hom := hV.2
   let U : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ (V.hom ≫ g) ⟨inferInstance, inferInstance⟩
   let j : V ⟶ (finiteEtaleBaseChange g).obj U :=
     MorphismProperty.Over.homMk (pullback.lift (𝟙 V.left) V.hom (by exact Category.id_comp _))
@@ -105,14 +107,14 @@ theorem dominatesFiniteEtale_of_finiteEtale {X' X : Scheme.{u}} (g : X' ⟶ X) [
 
 /-- **Universal homeomorphisms dominate finite étale covers**: every finite étale cover of the
 source is a base change (Stacks Tag 0BQN). -/
-theorem dominatesFiniteEtale_of_universalHomeomorphism {X' X : Scheme.{u}} (g : X' ⟶ X)
+theorem dominatesFiniteEtale_of_universalHomeomorphism {X' X : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X)
     [UniversalHomeomorphism g] : DominatesFiniteEtale g := by
   intro V
   obtain ⟨U, ⟨e⟩⟩ := exists_finiteEtaleBaseChange_iso_of_universalHomeomorphism g V
   exact ⟨U, e.inv, mono_left_of_iso e.symm⟩
 
 /-- **Domination is stable under composition.** -/
-theorem DominatesFiniteEtale.comp {X'' X' X : Scheme.{u}} {g₁ : X'' ⟶ X'} {g₂ : X' ⟶ X}
+theorem DominatesFiniteEtale.comp {X'' X' X : AlgebraicGeometry.Scheme.{u}} {g₁ : X'' ⟶ X'} {g₂ : X' ⟶ X}
     (h₁ : DominatesFiniteEtale g₁) (h₂ : DominatesFiniteEtale g₂) :
     DominatesFiniteEtale (g₁ ≫ g₂) := by
   intro V
@@ -121,21 +123,21 @@ theorem DominatesFiniteEtale.comp {X'' X' X : Scheme.{u}} {g₁ : X'' ⟶ X'} {g
   exact ⟨U₂, _, mono_left_comp_map_baseChangeComp g₁ g₂ _ rfl j₁ j₂⟩
 
 /-- Domination only depends on the morphism up to equality. -/
-theorem DominatesFiniteEtale.of_eq {X' X : Scheme.{u}} {g g' : X' ⟶ X}
+theorem DominatesFiniteEtale.of_eq {X' X : AlgebraicGeometry.Scheme.{u}} {g g' : X' ⟶ X}
     (h : DominatesFiniteEtale g) (hgg' : g = g') : DominatesFiniteEtale g' :=
   hgg' ▸ h
 
 section Limit
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-  [IsCofiltered I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+  [IsCofiltered I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
   [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 /-- **Domination passes to limits.** Let `X' = lim Xᵢ` be the limit of a cofiltered system of
 quasi-compact and quasi-separated schemes with affine transition morphisms, over a scheme `X`
 through morphisms `pᵢ : Xᵢ ⟶ X`. If every `pᵢ` dominates finite étale covers, so does
 `X' ⟶ X`: a finite étale cover of `X'` comes from a stage (Stacks Tag 0BTV). -/
-theorem dominatesFiniteEtale_of_isLimit (hc : IsLimit c) {X : Scheme.{u}} (g : c.pt ⟶ X)
+theorem dominatesFiniteEtale_of_isLimit (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}} (g : c.pt ⟶ X)
     (p : ∀ i, D.obj i ⟶ X) (hp : ∀ i, c.π.app i ≫ p i = g)
     (hdom : ∀ i, DominatesFiniteEtale (p i)) : DominatesFiniteEtale g := by
   intro V
@@ -148,9 +150,10 @@ end Limit
 
 /-- **Injectivity from domination.** A morphism of connected schemes that dominates finite étale
 covers induces an injective homomorphism of étale fundamental groups. -/
-theorem injective_etaleFundamentalGroupMap_of_dominatesFiniteEtale {X' X : Scheme.{u}}
+theorem injective_etaleFundamentalGroupMap_of_dominatesFiniteEtale {X' X : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X'] [ConnectedSpace X] (g : X' ⟶ X) (x : GeometricPoint X')
     (h : DominatesFiniteEtale g) : Function.Injective (etaleFundamentalGroupMap g x) :=
   injective_etaleFundamentalGroupMap_of_forall_exists_mono g x h
 
 end AlgebraicGeometry
+end Stacks

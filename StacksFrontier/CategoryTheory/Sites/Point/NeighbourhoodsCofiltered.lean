@@ -23,7 +23,8 @@ exact.
 
 @[expose] public section
 
-open CategoryTheory CategoryOfElements Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryOfElements Limits
 
 universe w
 
@@ -124,3 +125,4 @@ theorem sheafStalkFunctor_preservesFiniteLimits
   exact comp_preservesFiniteLimits _ _
 
 end StacksStalk
+end Stacks

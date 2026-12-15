@@ -94,10 +94,10 @@ factorization domain, so this is Tag 0BDA. It is the opening step of Tag 0BXJ. -
 @[ega "I 2.4.8"]
 theorem subsingleton_picardGroup_basicOpen_X [IsDomain R] [UniqueFactorizationMonoid R] :
     Subsingleton (PicardGroup
-      (Proj.basicOpen (homogeneousSubmodule σ R) (X i)).toScheme.presheaf
-      (Proj.basicOpen (homogeneousSubmodule σ R) (X i)).toScheme.ringCatSheaf.property) :=
+      (Proj.basicOpen (homogeneousSubmodule σ R) (MvPolynomial.X i)).toScheme.presheaf
+      (Proj.basicOpen (homogeneousSubmodule σ R) (MvPolynomial.X i)).toScheme.ringCatSheaf.property) :=
   Stacks.PicardGroup.subsingleton_of_iso
-    (Proj.basicOpenIsoSpec (homogeneousSubmodule σ R) (X i)
+    (Proj.basicOpenIsoSpec (homogeneousSubmodule σ R) (MvPolynomial.X i)
       (Stacks.SymmetricAway.X_mem_homogeneousSubmodule_one i) Nat.one_pos).symm
     (subsingleton_picardGroup_spectrum (Stacks.SymmetricAway.chartRing R i))
 

@@ -23,15 +23,17 @@ relative morphism functor `Mor_{T₀}(Z, X)` of Stacks 05Y3, part (1), read at `
 * [Stacks Project, Tag 05Y3](https://stacks.math.columbia.edu/tag/05Y3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Equal pairs of Stacks 05Y1 have equal second components, read through any lift into the two
 fibre products. -/
@@ -128,7 +130,7 @@ theorem exists_hom_of_local (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSp
         pullback.lift (pullback.fst (yoneda.map gi ≫ yoneda.map (v i)) z ≫ yoneda.map gj)
           (pullback.snd _ _) (by rw [Category.assoc, ← hbase, pullback.condition]) := by
       apply pullback.hom_ext
-      · simp only [Category.assoc, pullback.map_fst, pullback.congrHom_hom, pullback.lift_fst_assoc]
+      · simp only [Category.assoc, CategoryTheory.Limits.pullback.map_fst, pullback.congrHom_hom, pullback.lift_fst_assoc]
         exact (pullback.lift_fst _ _ _).symm
       · simp only [Category.assoc, Category.comp_id, pullback.congrHom_hom,
           pullback.lift_snd]
@@ -170,3 +172,4 @@ theorem exists_hom_of_local (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSp
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

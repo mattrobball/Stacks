@@ -97,18 +97,20 @@ any kind is used anywhere in this file.
 * [Stacks Project, Tag 0GW3](https://stacks.math.columbia.edu/tag/0GW3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -132,7 +134,7 @@ presheaf of the fibre product, whose scheme is compact because its projection is
 of the given quasi-compact morphism over an affine scheme. -/
 theorem Space.isQuasiCompact_yoneda_map_of_quasiCompact
     {U V : BigFppfOver B S hS} (g : U ⟶ V)
-    (hg : QuasiCompact ((BigFppfOver.toScheme B S hS).map g)) :
+    (hg : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g)) :
     Space.IsQuasiCompact B S hS (yoneda.map g) := by
   have hps : Limits.PreservesLimitsOfShape Limits.WalkingCospan
       (BigFppfOver.toScheme B S hS) :=
@@ -146,15 +148,15 @@ theorem Space.isQuasiCompact_yoneda_map_of_quasiCompact
   subst hh
   have hsq : IsPullback (Limits.pullback.fst h₀ g) (Limits.pullback.snd h₀ g) h₀ g :=
     IsPullback.of_hasPullback _ _
-  have hqcfst : QuasiCompact
+  have hqcfst : AlgebraicGeometry.QuasiCompact
       ((BigFppfOver.toScheme B S hS).map (Limits.pullback.fst h₀ g)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (hsq.map (BigFppfOver.toScheme B S hS)).flip hg
-  have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
+  have hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
   have hTc : CompactSpace ((BigFppfOver.toScheme B S hS).obj T) := inferInstance
   have hcompact : CompactSpace
       ((BigFppfOver.toScheme B S hS).obj (Limits.pullback h₀ g)) :=
-    QuasiCompact.compactSpace_of_compactSpace
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       ((BigFppfOver.toScheme B S hS).map (Limits.pullback.fst h₀ g))
   refine Space.isQuasiCompactSpace_of_iso B S hS
     ((hsq.map yoneda).isoIsPullback _ _
@@ -166,14 +168,15 @@ theorem Space.isQuasiCompact_yoneda_map_of_quasiCompact
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- G2: naturality of the field-valued-point morphism. -/
 noncomputable def fieldValuedPointMorphism_comp_iso
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : 𝒳.val ⥤ᵇ 𝒴.val) (p : FieldValuedPoint B S hS 𝒳.val) :
     BasedFunctor.comp (fieldValuedPointMorphism B S hS 𝒳 p).hom F ≅
       (fieldValuedPointMorphism B S hS 𝒴 (fieldValuedPointMap B S hS 𝒳.val F p)).hom := by
@@ -184,11 +187,11 @@ noncomputable def fieldValuedPointMorphism_comp_iso
   let qObj : q₀.Fiber U := Functor.Fiber.mk
     (a := F.toFunctor.obj p.obj) ((F.w_obj p.obj).trans p.over)
   let a := Over.mk (𝟙 U)
-  let lp := Functor.TwoYoneda.chosenLift p₀ 𝒳.isFiberedInGroupoids U pObj a
-  let lq := Functor.TwoYoneda.chosenLift q₀ 𝒴.isFiberedInGroupoids U qObj a
-  let e := Functor.twoYonedaEvaluation q₀ U
+  let lp := CategoryTheory.Functor.TwoYoneda.chosenLift p₀ 𝒳.isFiberedInGroupoids U pObj a
+  let lq := CategoryTheory.Functor.TwoYoneda.chosenLift q₀ 𝒴.isFiberedInGroupoids U qObj a
+  let e := CategoryTheory.Functor.twoYonedaEvaluation q₀ U
   have : e.IsEquivalence :=
-    Functor.twoYonedaEvaluation_isEquivalence q₀ 𝒴.isFiberedInGroupoids U
+    CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence q₀ 𝒴.isFiberedInGroupoids U
   have : IsGroupoid (q₀.Fiber U) := 𝒴.isFiberedInGroupoids.fiber_isGroupoid U
   have : p₀.IsHomLift (𝟙 U) lp.φ := by
     simpa [a] using lp.isStronglyCartesian.toIsHomLift
@@ -232,7 +235,7 @@ def FieldValuedPoint.atBase {𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS
 stack of its base to the point it represents: the chosen lift at the identity is an arrow to the
 point's own object, so the two field-valued points have a common refinement. -/
 theorem pointClass_fieldValuedPointMap_atBase
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (p : FieldValuedPoint B S hS 𝒳.val) :
     pointClass B S hS 𝒳.val 𝒳.isFiberedInGroupoids
         (fieldValuedPointMap B S hS (schemeFibredCategory B S hS p.base).val
@@ -240,7 +243,7 @@ theorem pointClass_fieldValuedPointMap_atBase
       = pointClass B S hS 𝒳.val 𝒳.isFiberedInGroupoids p := by
   refine (class_eq_class_iff_hasCommonExtension B S hS 𝒳.val
     𝒳.isFiberedInGroupoids _ _).2 ⟨_, ⟨𝟙 _⟩, ⟨?_⟩⟩
-  exact (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids p.base
+  exact (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids p.base
     (Functor.Fiber.mk (a := p.obj) p.over) (Over.mk (𝟙 p.base))).φ
 
 end AlgebraicGeometry.Stack
@@ -248,7 +251,7 @@ end AlgebraicGeometry.Stack
 /-- G1: a 2-Yoneda lift into a slice is the `Over.map` of the point's structure morphism. -/
 noncomputable def CategoryTheory.Functor.TwoYoneda.liftBased_overMap_iso
     {C : Type*} [Category C] {U V : C} (point : (Over.forget V).Fiber U)
-    (hcategory : (Over.forget V).IsFiberedInGroupoids) :
+    (hcategory : (Functor.IsFiberedInGroupoids (Over.forget V))) :
     Functor.TwoYoneda.liftBased (Over.forget V) hcategory U point ≅
       (show BasedCategory.ofFunctor (Over.forget U) ⥤ᵇ
         BasedCategory.ofFunctor (Over.forget V) from
@@ -286,10 +289,11 @@ noncomputable def CategoryTheory.Functor.TwoYoneda.liftBased_overMap_iso
   exact asIso comparisonFiber
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The identity based functor is an equivalence. -/
 private theorem isEquivalence_basedFunctor_id (𝒜 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)) :
@@ -333,7 +337,7 @@ theorem isQuasiCompactFieldValuedPoint_schemeFibredCategory {T : BigFppfOver B S
 /-- Representability by algebraic spaces transfers along an isomorphism of based functors:
 **Stacks 0457** at the identity equivalences. -/
 theorem isRepresentableByAlgebraicSpaces_of_basedIso
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (u v : 𝒜 ⟶ ℬ) (e : u.hom ≅ v.hom)
     (hu : IsRepresentableByAlgebraicSpaces B S hS u.hom) :
     IsRepresentableByAlgebraicSpaces B S hS v.hom := by
@@ -347,7 +351,7 @@ morphisms of algebraic spaces) is invariant under an isomorphism of the underlyi
 of two 1-morphisms of categories fibred in groupoids: **Stacks 0459** at the identity
 equivalences. -/
 theorem isQuasiCompact_congr_basedIso
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (u v : 𝒜 ⟶ ℬ) (e : u.hom ≅ v.hom)
     (hu : IsRepresentableByAlgebraicSpaces B S hS u.hom)
     (hv : IsRepresentableByAlgebraicSpaces B S hS v.hom)
@@ -364,7 +368,7 @@ theorem isQuasiCompact_congr_basedIso
 /-- `AlgebraicGeometry.Stack.IsQuasiCompact` transported along an equivalence on the target:
 **Stacks 0459** with the identity on the source. -/
 theorem isQuasiCompact_of_equivalenceTarget
-    {𝒜 ℬ 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (u : 𝒜 ⟶ ℬ) (v : 𝒜 ⟶ 𝒞) (b : ℬ.val ⥤ᵇ 𝒞.val)
     (hb : Functor.IsEquivalence b.toFunctor)
     (e : v.hom ≅ BasedFunctor.comp u.hom b)
@@ -385,7 +389,7 @@ subset of it is compact. -/
 theorem quasiCompact_toScheme_map_of_fieldValuedPointBase
     {𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)} (p : FieldValuedPoint B S hS 𝒳)
     {V : BigFppfOver B S hS} (arrow : p.base ⟶ V) :
-    QuasiCompact ((BigFppfOver.toScheme B S hS).map arrow) := by
+    AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map arrow) := by
   have hfinite : Finite ((BigFppfOver.toScheme B S hS).obj p.base) :=
     Finite.of_injective p.isSpec.hom.homeomorph p.isSpec.hom.homeomorph.injective
   constructor
@@ -445,7 +449,7 @@ theorem isDecent_of_representable_or_quasiSeparated
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (h𝒴 : IsDecent B S hS 𝒴.val)
     (hf : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) ∨
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) ∨
       (IsRepresentableByAlgebraicSpaces B S hS f.hom.hom ∧
         AlgebraicStacks.IsQuasiSeparated B S hS f)) :
     IsDecent B S hS 𝒳.val := by
@@ -460,7 +464,7 @@ theorem isDecent_of_representable_or_quasiSeparated
   have hP := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f
   have hsnd : IsQuasiCompactMorphism B S hS P.snd :=
     isQuasiCompactMorphism_baseChange B S hS g f P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hgQC
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hgQC
   have hz : pointsMap B S hS (schemeStack.{u, w} B S hS q.base).val.val
       (schemeStack.{u, w} B S hS q.base).val.isFiberedInGroupoids
       𝒴.val.isFiberedInGroupoids g.hom.hom
@@ -484,9 +488,9 @@ theorem isDecent_of_representable_or_quasiSeparated
           (eqv : P.pt.val ⟶ schemeFibredCategory B S hS W),
           Functor.IsEquivalence eqv.hom.toFunctor := by
         let instTFP : Category.{u, u + 1}
-            (TwoFibreProductOver (Over.forget q.base) 𝒳.val.val.p 𝒴.val.val.p
-              g.hom.hom.toFunctor (CatFiberedInGroupoids.homFunctor f.hom)) :=
-          TwoFibreProductOver.instCategory
+            (CategoryTheory.TwoFibreProductOver (Over.forget q.base) 𝒳.val.val.p 𝒴.val.val.p
+              g.hom.hom.toFunctor (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)) :=
+          CategoryTheory.TwoFibreProductOver.instCategory
         have hEeq : E.IsEquivalence :=
           Stacks.RepresentableMorphism.SliceEquivalence.isEquivalence_of_isEquivalenceOver _ V E hE
         refine ⟨V.left, Bicategory.InducedBicategory.mkHom
@@ -494,7 +498,7 @@ theorem isDecent_of_representable_or_quasiSeparated
             w := by
               change E ⋙ (Over.forget V ⋙ Over.forget q.base) = _
               rw [← Functor.assoc, hE.isCartesianFunctor.comm]
-              exact TwoFibreProductOver.fst_comp_eq }, ?_⟩
+              exact CategoryTheory.TwoFibreProductOver.fst_comp_eq }, ?_⟩
         exact Functor.isEquivalence_trans E (Over.iteratedSliceEquiv V).functor
       refine (isQuasiCompact_iff_baseChange_quasiCompact B S hS
         (fieldValuedPointStackMorphism B S hS P.pt p) hprep).1 ?_
@@ -512,7 +516,7 @@ theorem isDecent_of_representable_or_quasiSeparated
     · -- the quasi-separated case
       have hfstQS : AlgebraicStacks.IsQuasiSeparated B S hS P.fst :=
         AlgebraicStacks.isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS f g P.swap
-          (Bicategory.isTwoFibreProduct_swap hP) hqs
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hqs
       have hcomp := (isQuasiCompactMorphism_comp_fieldValuedPointStackMorphism_iff B S hS
         P.fst p).2 (isQuasiCompactFieldValuedPoint_schemeFibredCategory_of_base B S hS _)
       exact isQuasiCompactMorphism_of_comp_of_isQuasiSeparated B S hS _ _ hcomp hfstQS
@@ -523,3 +527,4 @@ theorem isDecent_of_representable_or_quasiSeparated
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

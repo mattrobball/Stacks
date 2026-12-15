@@ -22,6 +22,7 @@ the statement is Mathlib's `AlgebraicGeometry.Scheme.Hom.resLE_app_top` at the i
 two containment proofs agreeing because the opens of `X` form a partial order.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -29,18 +30,20 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The identification of the sections on an open with the global sections of the corresponding
 open subscheme is natural in the open. -/
-lemma opens_topIso_naturality {X : Scheme.{u}} {U V : X.Opens} (h : U ≤ V) :
+lemma opens_topIso_naturality {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (h : U ≤ V) :
     V.topIso.inv ≫ (X.homOfLE h).appTop ≫ U.topIso.hom =
       X.presheaf.map (homOfLE h).op := by
-  have := Scheme.Hom.resLE_app_top (𝟙 X) (show U ≤ (𝟙 X) ⁻¹ᵁ V from h)
-  rw [Scheme.Hom.resLE_id h] at this
-  rw [Scheme.Hom.appTop, this]
+  have := AlgebraicGeometry.Scheme.Hom.resLE_app_top (𝟙 X) (show U ≤ (𝟙 X) ⁻¹ᵁ V from h)
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_id h] at this
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, this]
   simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
   rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

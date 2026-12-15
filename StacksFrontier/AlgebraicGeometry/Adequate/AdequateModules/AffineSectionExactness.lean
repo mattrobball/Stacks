@@ -161,13 +161,13 @@ open scoped ZeroObject
 
 /-- A zero module-valued functor on any domain of algebras is adequate: it is the kernel of the
 identity of the zero module. -/
-public lemma isAdequate_of_isZero {A : Type u} [CommRing A] {C : Type u₁} [Category.{v₁} C]
-    (ι : C ⥤ CommAlgCat.{max u v} A) {F : ModuleValuedFunctorOn.{w} ι} (hF : IsZero F) :
-    IsAdequate ι F := by
+public lemma _root_.Stacks.AdequateFunctor.isAdequate_of_isZero {A : Type u} [CommRing A] {C : Type u₁} [Category.{v₁} C]
+    (ι : C ⥤ CommAlgCat.{max u v} A) {F : Stacks.AdequateFunctor.ModuleValuedFunctorOn.{w} ι} (hF : IsZero F) :
+    Stacks.AdequateFunctor.IsAdequate ι F := by
   let M : ModuleCat.{max u v w} A := 0
   refine ⟨M, M, 𝟙 M, ⟨IsZero.iso (Functor.map_isZero _ hF) ?_⟩⟩
-  have : Mono ((moduleExtensionFunctorOn ι).map (𝟙 M)) := by
-    rw [(moduleExtensionFunctorOn ι).map_id]; infer_instance
+  have : Mono ((Stacks.AdequateFunctor.moduleExtensionFunctorOn ι).map (𝟙 M)) := by
+    rw [(Stacks.AdequateFunctor.moduleExtensionFunctorOn ι).map_id]; infer_instance
   exact isZero_kernel_of_mono _
 
 end AdequateFunctor
@@ -176,7 +176,7 @@ namespace Stacks.Adequate
 
 open scoped ZeroObject
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-! ### The affine-section functor -/
 
@@ -211,9 +211,9 @@ affine-section functor of an adequate sheaf of modules is adequate at every affi
 the site over `S`. -/
 public abbrev AffineLocalAdequacy : Prop :=
   ∀ F : SheafOfModules.{max u m} B.structureSheaf, IsAdequate B F →
-    ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), schemeSizeBelow B.cutoff (Spec A) →
+    ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
         (affineSectionFunctor B F A f)
 
 /-! ### Exactness on the algebras of the site -/
@@ -221,41 +221,41 @@ public abbrev AffineLocalAdequacy : Prop :=
 /-- Adequacy of module-valued functors on the algebras of the site over an affine scheme of the
 site is closed under kernels: [Stacks, Tag 06V3] on the site's domain of algebras. -/
 public abbrev AffineAdequateKernels : Prop :=
-  ∀ (A : CommRingCat.{u}), schemeSizeBelow B.cutoff (Spec A) →
+  ∀ (A : CommRingCat.{u}), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
     ∀ {F G : AdequateFunctor.ModuleValuedFunctorOn.{max u m}
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))} (φ : F ⟶ G),
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))} (φ : F ⟶ G),
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) F →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) F →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) G →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) G →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) (kernel φ)
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (kernel φ)
 
 /-- Adequacy of module-valued functors on the algebras of the site over an affine scheme of the
 site is closed under cokernels: [Stacks, Tag 06V2] on the site's domain of algebras. -/
 public abbrev AffineAdequateCokernels : Prop :=
-  ∀ (A : CommRingCat.{u}), schemeSizeBelow B.cutoff (Spec A) →
+  ∀ (A : CommRingCat.{u}), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
     ∀ {F G : AdequateFunctor.ModuleValuedFunctorOn.{max u m}
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))} (φ : F ⟶ G),
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))} (φ : F ⟶ G),
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) F →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) F →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) G →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) G →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) (cokernel φ)
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (cokernel φ)
 
 /-- Adequacy of module-valued functors on the algebras of the site over an affine scheme of the
 site is closed under finite products: [Stacks, Tag 06VB] on the site's domain of algebras. -/
 public abbrev AffineAdequateFiniteProducts : Prop :=
-  ∀ (A : CommRingCat.{u}), schemeSizeBelow B.cutoff (Spec A) →
+  ∀ (A : CommRingCat.{u}), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
     ∀ (J : Type) (_ : Finite J)
       (K : Discrete J ⥤ AdequateFunctor.ModuleValuedFunctorOn.{max u m}
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)))
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)))
       (c : Cone K), IsLimit c →
       (∀ j, AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) (K.obj j)) →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (K.obj j)) →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) c.pt
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) c.pt
 
 /-- `Stacks.Adequate.AffineAdequateFiniteProducts` holds: adequacy of module-valued functors on
 the algebras of the site is closed under finite products. A kernel presentation of each factor
@@ -279,22 +279,22 @@ public theorem BigSite.cutoff_isStrongPrelimit : Cardinal.IsStrongPrelimit B.cut
   · subst he; exact C.cutoff_isStrongPrelimit
 
 /-- The cutoff of a big site exceeds `ℵ₀` once it bounds the size of some affine scheme. -/
-private theorem aleph0_lt_cutoff {A : CommRingCat.{u}} (hA : schemeSizeBelow B.cutoff (Spec A)) :
+private theorem aleph0_lt_cutoff {A : CommRingCat.{u}} (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A)) :
     Cardinal.aleph0 < B.cutoff :=
-  lt_of_le_of_lt (Scheme.aleph0_le_size (Spec A)) hA
+  lt_of_le_of_lt (AlgebraicGeometry.Scheme.aleph0_le_size (Spec A)) hA
 
 /-- `Stacks.Adequate.AffineAdequateKernels` holds whenever the source of the morphism is
 *linearly* adequate: [Stacks, Tag 06V3] on the site's domain of algebras in that case. -/
 public theorem affineAdequateKernels_of_isLinearlyAdequate (A : CommRingCat.{u})
-    (hA : schemeSizeBelow B.cutoff (Spec A))
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
     {F G : AdequateFunctor.ModuleValuedFunctorOn.{max u m}
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))} (φ : F ⟶ G)
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))} (φ : F ⟶ G)
     (hF : AdequateFunctor.IsLinearlyAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) F)
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) F)
     (hG : AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) G) :
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) G) :
     AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) (kernel φ) :=
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (kernel φ) :=
   AdequateFunctor.isAdequate_kernel_of_isLinearlyAdequate_site
     (aleph0_lt_cutoff B hA)
     B.cutoff_isStrongPrelimit A hA φ hF hG
@@ -320,29 +320,29 @@ public theorem affineAdequateCokernels : AffineAdequateCokernels.{u, m} B := by
 /-- Adequacy of module-valued functors on the algebras of the site over an affine scheme of the
 site is closed under extensions: [Stacks, Tag 06V8] on the site's domain of algebras. -/
 public abbrev AffineAdequateExtensions : Prop :=
-  ∀ (A : CommRingCat.{u}), schemeSizeBelow B.cutoff (Spec A) →
+  ∀ (A : CommRingCat.{u}), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
     ∀ T : ShortComplex (AdequateFunctor.ModuleValuedFunctorOn.{max u m}
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))),
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))),
       T.ShortExact →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) T.X₁ →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) T.X₁ →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) T.X₃ →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) T.X₃ →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) T.X₂
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) T.X₂
 
 /-- Adequacy of module-valued functors on the algebras of the site over an affine scheme of the
 site is closed under colimits of shape `J`: [Stacks, Tag 06V4] on the site's domain of
 algebras. -/
 public abbrev AffineAdequateColimits (J : Type (max u m)) [Category.{max u m} J] : Prop :=
-  ∀ (A : CommRingCat.{u}), schemeSizeBelow B.cutoff (Spec A) →
+  ∀ (A : CommRingCat.{u}), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
     ∀ (K : J ⥤ AdequateFunctor.ModuleValuedFunctorOn.{max u m}
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)))
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)))
       (c : Cocone K), IsColimit c →
       (∀ j, AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) (K.obj j)) →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) (K.obj j)) →
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) c.pt
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) c.pt
 
 end Stacks.Adequate
 

@@ -289,7 +289,7 @@ namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 open Stacks.AffineAlgebraEquivalence Stacks.RelativeSpec.AlgebraSheaf
 
-attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback structureSheafRing
+attribute [local implicit_reducible] Stacks.StacksDraft.KFlat.modulePullback Stacks.structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 section
@@ -297,20 +297,20 @@ section
 variable {X : Scheme.{u}} (A : Stacks.RelativeSpec.AlgebraSheaf X)
 
 /-- The sections of the module underlying an algebra sheaf form a commutative ring. -/
-local instance sectionsCommRing' (U : (X.Opens)ᵒᵖ) :
+local instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.sectionsCommRing' (U : (X.Opens)ᵒᵖ) :
     CommRing ((moduleOfAlgebra A).val.obj U) :=
   inferInstanceAs (CommRing (A.right.obj.obj U))
 
 /-- On sections, the multiplication of `A` sends the image of `a ⊗ₜ b` under the
 sheafification unit to `a * b`. -/
-theorem algebraSheaf_mul_unit_tmul (U : (X.Opens)ᵒᵖ) (a b : (moduleOfAlgebra A).val.obj U) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.algebraSheaf_mul_unit_tmul (U : (X.Opens)ᵒᵖ) (a b : (moduleOfAlgebra A).val.obj U) :
     PresheafOfModules.Hom.app (mul A).val U
       (PresheafOfModules.Hom.app
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.sheaf).unit.app
-        (PresheafOfModules.tensorObj (moduleOfAlgebra A).val (moduleOfAlgebra A).val)) U
+        (Stacks.PresheafOfModules.tensorObj (moduleOfAlgebra A).val (moduleOfAlgebra A).val)) U
         (a ⊗ₜ b)) = a * b := by
-  have h2 := (PresheafOfModules.hom_congr_apply' (sheafificationHomEquiv_mul A) U (a ⊗ₜ b)).trans
-    (PresheafOfModules.ofBilinear_tmul _ U a b)
+  have h2 := (Stacks.PresheafOfModules.hom_congr_apply' (sheafificationHomEquiv_mul A) U (a ⊗ₜ b)).trans
+    (Stacks.PresheafOfModules.ofBilinear_tmul _ U a b)
   refine Eq.trans ?_ (h2.trans ?_)
   · rfl
   · rfl
@@ -324,53 +324,53 @@ variable {X W X' W' : Scheme.{u}} {Δ : X ⟶ W} {Δ' : X' ⟶ W'} (g : W' ⟶ W
 
 /-- The map of `𝒪_W`-algebras `Δ_*𝒪_X ⟶ (Δ' ≫ g)_*𝒪_{X'}` induced by `j`, for a commutative
 square `Δ' ≫ g = j ≫ Δ`. -/
-def pushforwardAlgebraPullMap : pushforwardAlgebra Δ ⟶ pushforwardAlgebra (Δ' ≫ g) :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardAlgebraPullMap : pushforwardAlgebra Δ ⟶ pushforwardAlgebra (Δ' ≫ g) :=
   pushforwardAlgebraMapAux Δ j ≫ eqToHom (congrArg pushforwardAlgebra w.symm)
 
 /-- `Δ_*𝒪_X ⟶ g_*Δ'_*𝒪_{X'}`, the underlying map of `𝒪_W`-modules of
 `pushforwardAlgebraPullMap`. -/
-def pushforwardModulePullMap : underlyingModule (pushforwardAlgebra Δ) ⟶
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap : underlyingModule (pushforwardAlgebra Δ) ⟶
     (Scheme.Modules.pushforward g).obj (underlyingModule (pushforwardAlgebra Δ')) :=
-  underlyingModuleMap (pushforwardAlgebraPullMap g j w)
+  underlyingModuleMap (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardAlgebraPullMap g j w)
 
 include w in
 /-- For a commutative square `Δ' ≫ g = j ≫ Δ`, `(Δ' ≫ g)⁻¹(U) ≤ j⁻¹(Δ⁻¹(U))`. -/
-theorem preimage_comp_le_of_comm (U : W.Opens) : (Δ' ≫ g) ⁻¹ᵁ U ≤ j ⁻¹ᵁ Δ ⁻¹ᵁ U :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.preimage_comp_le_of_comm (U : W.Opens) : (Δ' ≫ g) ⁻¹ᵁ U ≤ j ⁻¹ᵁ Δ ⁻¹ᵁ U :=
   (congrArg (fun φ : X' ⟶ W => φ ⁻¹ᵁ U) w).le
 
 /-- On sections over `U`, `pushforwardModulePullMap` is
 `j.appLE : 𝒪_X(Δ⁻¹U) ⟶ 𝒪_{X'}((Δ' ≫ g)⁻¹U)`. -/
-theorem pushforwardModulePullMap_app (U : W.Opens) (x) :
-    (pushforwardModulePullMap g j w).app U x = (j.appLE (Δ ⁻¹ᵁ U) ((Δ' ≫ g) ⁻¹ᵁ U)
-        (preimage_comp_le_of_comm g j w U)) x := by
-  change ((pushforwardAlgebraPullMap g j w).right.hom.app (op U)) x = _
-  rw [pushforwardAlgebraPullMap, pushforwardAlgebraMapAux_app Δ j _ w.symm U
-      (preimage_comp_le_of_comm g j w U)]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap_app (U : W.Opens) (x) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w).app U x = (j.appLE (Δ ⁻¹ᵁ U) ((Δ' ≫ g) ⁻¹ᵁ U)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.preimage_comp_le_of_comm g j w U)) x := by
+  change ((Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardAlgebraPullMap g j w).right.hom.app (op U)) x = _
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardAlgebraPullMap, pushforwardAlgebraMapAux_app Δ j _ w.symm U
+      (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.preimage_comp_le_of_comm g j w U)]
   rfl
 
 variable [IsOpenImmersion g]
 
 /-- `g^*(Δ_*𝒪_X) ⟶ Δ'_*𝒪_{X'}`, the adjoint transpose of `pushforwardModulePullMap`. -/
-def pullPushforwardModuleHom : (Scheme.Modules.pullback g).obj (underlyingModule
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom : (Scheme.Modules.pullback g).obj (underlyingModule
     (pushforwardAlgebra Δ)) ⟶
     underlyingModule (pushforwardAlgebra Δ') :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _).symm (pushforwardModulePullMap g
+  ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _).symm (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g
       j w)
 
 /-- `pullPushforwardModuleHom` is the comparison of the left adjoints of `g_*`, followed by the
 transpose of `pushforwardModulePullMap` along `Scheme.Modules.restrictAdjunction g`. -/
-theorem pullPushforwardModuleHom_eq : pullPushforwardModuleHom g j w =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom_eq : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w =
     (Adjunction.leftAdjointUniq (Scheme.Modules.pullbackPushforwardAdjunction g)
       (Scheme.Modules.restrictAdjunction g)).hom.app _ ≫
-      ((Scheme.Modules.restrictAdjunction g).homEquiv _ _).symm (pushforwardModulePullMap g j w) :=
+      ((Scheme.Modules.restrictAdjunction g).homEquiv _ _).symm (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w) :=
           by
-  unfold pullPushforwardModuleHom
+  unfold Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom
   rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, ← Category.assoc,
     ← (Adjunction.leftAdjointUniq _ _).hom.naturality, Category.assoc,
     Adjunction.leftAdjointUniq_hom_app_counit]
 
 /-- For an open immersion `j`, `j.appLE U V` is an isomorphism when `U` is the image of `V`. -/
-theorem isIso_appLE_of_image_eq [IsOpenImmersion j] {U : X.Opens} {V : X'.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_appLE_of_image_eq [IsOpenImmersion j] {U : X.Opens} {V : X'.Opens}
     (hU : j ''ᵁ V = U) (h : V ≤ j ⁻¹ᵁ U) : IsIso (j.appLE U V h) := by
   subst hU
   rw [← Scheme.Hom.appIso_hom']
@@ -378,7 +378,7 @@ theorem isIso_appLE_of_image_eq [IsOpenImmersion j] {U : X.Opens} {V : X'.Opens}
 
 include w in
 /-- For a commutative square `Δ' ≫ g = j ≫ Δ`, `Δ'⁻¹(V) ≤ j⁻¹(Δ⁻¹(g(V)))`. -/
-theorem preimage_le_preimage_image_of_comm (V : W'.Opens) : Δ' ⁻¹ᵁ V ≤ j ⁻¹ᵁ Δ ⁻¹ᵁ (g ''ᵁ V) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.preimage_le_preimage_image_of_comm (V : W'.Opens) : Δ' ⁻¹ᵁ V ≤ j ⁻¹ᵁ Δ ⁻¹ᵁ (g ''ᵁ V) := by
   intro x hx
   change Δ.base (j.base x) ∈ g ''ᵁ V
   rw [← Scheme.Hom.comp_apply, ← w, Scheme.Hom.comp_apply]
@@ -386,122 +386,122 @@ theorem preimage_le_preimage_image_of_comm (V : W'.Opens) : Δ' ⁻¹ᵁ V ≤ j
 
 /-- On sections over `V`, the transpose of `pushforwardModulePullMap` along
 `Scheme.Modules.restrictAdjunction g` is `j.appLE : 𝒪_X(Δ⁻¹(gV)) ⟶ 𝒪_{X'}(Δ'⁻¹V)`. -/
-theorem pullPushforwardTranspose_app (V : W'.Opens) (x) : (((Scheme.Modules.restrictAdjunction
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardTranspose_app (V : W'.Opens) (x) : (((Scheme.Modules.restrictAdjunction
     g).homEquiv _ _).symm
-    (pushforwardModulePullMap g j w)).app V x = (j.appLE (Δ ⁻¹ᵁ (g ''ᵁ V)) (Δ' ⁻¹ᵁ V)
-        (preimage_le_preimage_image_of_comm g j w V)) x := by
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w)).app V x = (j.appLE (Δ ⁻¹ᵁ (g ''ᵁ V)) (Δ' ⁻¹ᵁ V)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.preimage_le_preimage_image_of_comm g j w V)) x := by
   rw [Adjunction.homEquiv_counit, Scheme.Modules.Hom.comp_app]
   rw [ConcreteCategory.comp_apply, Scheme.Modules.restrictAdjunction_counit_app_app]
   exact (congrArg (fun y => (X'.presheaf.map ((TopologicalSpace.Opens.map Δ'.base).op.map
-    (eqToHom (g.preimage_image_eq V).symm).op)) y) (pushforwardModulePullMap_app g j w (g ''ᵁ V)
+    (eqToHom (g.preimage_image_eq V).symm).op)) y) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap_app g j w (g ''ᵁ V)
         x)).trans
     ((ConcreteCategory.comp_apply (j.appLE _ _ _) (X'.presheaf.map _) x).symm.trans
       (ConcreteCategory.congr_hom (j.appLE_map _ _) x))
 
 /-- For a cartesian square, the transpose of `pushforwardModulePullMap` along
 `Scheme.Modules.restrictAdjunction g` is an isomorphism. -/
-theorem isIso_pullPushforwardTranspose [IsOpenImmersion j] (hsq : IsPullback Δ' j g Δ) :
-    IsIso (((Scheme.Modules.restrictAdjunction g).homEquiv _ _).symm (pushforwardModulePullMap g j
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_pullPushforwardTranspose [IsOpenImmersion j] (hsq : IsPullback Δ' j g Δ) :
+    IsIso (((Scheme.Modules.restrictAdjunction g).homEquiv _ _).symm (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j
         hsq.w)) := by
   rw [Scheme.Modules.Hom.isIso_iff_isIso_app]
   intro V
   have hU : j ''ᵁ (Δ' ⁻¹ᵁ V) = Δ ⁻¹ᵁ (g ''ᵁ V) :=
     IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback hsq V
-  have := isIso_appLE_of_image_eq j hU (preimage_le_preimage_image_of_comm g j hsq.w V)
-  have hb := ConcreteCategory.bijective_of_isIso (j.appLE _ _ (preimage_le_preimage_image_of_comm g
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_appLE_of_image_eq j hU (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.preimage_le_preimage_image_of_comm g j hsq.w V)
+  have hb := ConcreteCategory.bijective_of_isIso (j.appLE _ _ (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.preimage_le_preimage_image_of_comm g
       j hsq.w V))
   rw [ConcreteCategory.isIso_iff_bijective]
   have hf : ⇑(ConcreteCategory.hom ((((Scheme.Modules.restrictAdjunction g).homEquiv _ _).symm
-      (pushforwardModulePullMap g j hsq.w)).app V)) =
-      ⇑(ConcreteCategory.hom (j.appLE _ _ (preimage_le_preimage_image_of_comm g j hsq.w V))) :=
-    funext (pullPushforwardTranspose_app g j hsq.w V)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j hsq.w)).app V)) =
+      ⇑(ConcreteCategory.hom (j.appLE _ _ (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.preimage_le_preimage_image_of_comm g j hsq.w V))) :=
+    funext (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardTranspose_app g j hsq.w V)
   rw [hf]
   exact hb
 
 /-- **`g^*(Δ_*𝒪_X) ⟶ Δ'_*𝒪_{X'}` is an isomorphism** when the square is cartesian. -/
-theorem isIso_pullPushforwardModuleHom [IsOpenImmersion j] (hsq : IsPullback Δ' j g Δ) : IsIso
-    (pullPushforwardModuleHom g j hsq.w) := by
-  rw [pullPushforwardModuleHom_eq]
-  have := isIso_pullPushforwardTranspose g j hsq
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_pullPushforwardModuleHom [IsOpenImmersion j] (hsq : IsPullback Δ' j g Δ) : IsIso
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j hsq.w) := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom_eq]
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_pullPushforwardTranspose g j hsq
   infer_instance
 
 /-- The sections of the module underlying an algebra sheaf on `W'` form a commutative ring. -/
-local instance sectionsCommRing'' (A : Stacks.RelativeSpec.AlgebraSheaf W') (U : (W'.Opens)ᵒᵖ) :
+local instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.sectionsCommRing'' (A : Stacks.RelativeSpec.AlgebraSheaf W') (U : (W'.Opens)ᵒᵖ) :
     CommRing ((moduleOfAlgebra A).val.obj U) :=
   inferInstanceAs (CommRing (A.right.obj.obj U))
 
 omit [IsOpenImmersion g] in
 /-- `pushforwardModulePullMap` is multiplicative on sections. -/
-theorem pushforwardModulePullMap_mul (U : (W.Opens)ᵒᵖ) (x y : (moduleOfAlgebra (pushforwardAlgebra
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap_mul (U : (W.Opens)ᵒᵖ) (x y : (moduleOfAlgebra (pushforwardAlgebra
     Δ)).val.obj U) :
-    PresheafOfModules.Hom.app (pushforwardModulePullMap g j w).val U (x * y) =
+    PresheafOfModules.Hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w).val U (x * y) =
       (show (moduleOfAlgebra (pushforwardAlgebra Δ')).val.obj (op (g ⁻¹ᵁ U.unop)) from
-          PresheafOfModules.Hom.app (pushforwardModulePullMap g j w).val U x) *
+          PresheafOfModules.Hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w).val U x) *
         (show (moduleOfAlgebra (pushforwardAlgebra Δ')).val.obj (op (g ⁻¹ᵁ U.unop)) from
-          PresheafOfModules.Hom.app (pushforwardModulePullMap g j w).val U y) :=
-  map_mul ((ringSheafMap (pushforwardAlgebraPullMap g j w)).hom.app U).hom x y
+          PresheafOfModules.Hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w).val U y) :=
+  map_mul ((ringSheafMap (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardAlgebraPullMap g j w)).hom.app U).hom x y
 
 omit [IsOpenImmersion g] in
 /-- **The identification `g^*(Δ_*𝒪_X) ≅ Δ'_*𝒪_{X'}` is multiplicative**: it carries the
 pullback of the multiplication of `Δ_*𝒪_X`, read through the comparison of Stacks 01CD, to the
 multiplication of `Δ'_*𝒪_{X'}`. -/
-theorem pullPushforwardModuleHom_mul :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom_mul :
     Stacks.RingedSpace.comparison g.toLRSHom.toShHom (moduleOfAlgebra (pushforwardAlgebra Δ))
         (moduleOfAlgebra (pushforwardAlgebra Δ)) ≫
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨W'.toRingedSpace.presheaf, W'.toRingedSpace.IsSheaf⟩)).map
-          ((pullPushforwardModuleHom g j w, pullPushforwardModuleHom g j w) : ((_, _) : _ × _) ⟶
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w, Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w) : ((_, _) : _ × _) ⟶
               (_, _)) ≫
         mul (pushforwardAlgebra Δ') =
     (Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).map (mul (pushforwardAlgebra Δ)) ≫
-      pullPushforwardModuleHom g j w := by
+      Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w := by
   apply ((Stacks.RingedSpace.pullbackAdjunction g.toLRSHom.toShHom).homEquiv _ _).injective
   rw [Adjunction.homEquiv_naturality_right, Stacks.RingedSpace.homEquiv_comparison]
   have hψ : (Stacks.RingedSpace.pullbackAdjunction g.toLRSHom.toShHom).homEquiv _ _
-      (pullPushforwardModuleHom g j w) =
-      pushforwardModulePullMap g j w :=
+      (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w :=
     Equiv.apply_symm_apply _ _
   refine Eq.trans ?_ ((Adjunction.homEquiv_naturality_left _ (mul (pushforwardAlgebra Δ))
-    (pullPushforwardModuleHom g j w)).trans (congrArg (fun φ => mul (pushforwardAlgebra Δ) ≫ φ)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w)).trans (congrArg (fun φ => mul (pushforwardAlgebra Δ) ≫ φ)
         hψ)).symm
   refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext
-    (PresheafOfModules.tensorObj_hom_ext fun U x y ↦ ?_)
+    (Stacks.PresheafOfModules.tensorObj_hom_ext fun U x y ↦ ?_)
   have h1 := Stacks.RingedSpace.comparisonTranspose_unit_tmul g.toLRSHom.toShHom
     (moduleOfAlgebra (pushforwardAlgebra Δ)) (moduleOfAlgebra (pushforwardAlgebra Δ)) U x y
   have h2 := Stacks.RingedSpace.tensorSheaf_map_unit_tmul W'.toRingedSpace
-      (pullPushforwardModuleHom g j w) (pullPushforwardModuleHom g j w)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w)
     (op (g ⁻¹ᵁ U.unop))
     (Stacks.RingedSpace.pullbackUnit g.toLRSHom.toShHom (moduleOfAlgebra (pushforwardAlgebra Δ)) U
         x)
     (Stacks.RingedSpace.pullbackUnit g.toLRSHom.toShHom (moduleOfAlgebra (pushforwardAlgebra Δ)) U
         y)
-  have h4 : ∀ z, PresheafOfModules.Hom.app (pullPushforwardModuleHom g j w).val (op (g ⁻¹ᵁ U.unop))
+  have h4 : ∀ z, PresheafOfModules.Hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w).val (op (g ⁻¹ᵁ U.unop))
       (Stacks.RingedSpace.pullbackUnit g.toLRSHom.toShHom (moduleOfAlgebra (pushforwardAlgebra Δ))
-        U z) = PresheafOfModules.Hom.app (pushforwardModulePullMap g j w).val U z := fun z =>
-    (Stacks.RingedSpace.homEquiv_val_app g.toLRSHom.toShHom _ _ (pullPushforwardModuleHom g j w) U
+        U z) = PresheafOfModules.Hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w).val U z := fun z =>
+    (Stacks.RingedSpace.homEquiv_val_app g.toLRSHom.toShHom _ _ (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w) U
         z).symm.trans
-      (PresheafOfModules.hom_congr_apply' (congrArg SheafOfModules.Hom.val hψ) U z)
-  have h3 := algebraSheaf_mul_unit_tmul (pushforwardAlgebra Δ') (op (g ⁻¹ᵁ U.unop))
-    (PresheafOfModules.Hom.app (pushforwardModulePullMap g j w).val U x)
-    (PresheafOfModules.Hom.app (pushforwardModulePullMap g j w).val U y)
-  have h5 := algebraSheaf_mul_unit_tmul (pushforwardAlgebra Δ) U x y
-  have h6 := pushforwardModulePullMap_mul g j w U x y
+      (Stacks.PresheafOfModules.hom_congr_apply' (congrArg SheafOfModules.Hom.val hψ) U z)
+  have h3 := Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.algebraSheaf_mul_unit_tmul (pushforwardAlgebra Δ') (op (g ⁻¹ᵁ U.unop))
+    (PresheafOfModules.Hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w).val U x)
+    (PresheafOfModules.Hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j w).val U y)
+  have h5 := Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.algebraSheaf_mul_unit_tmul (pushforwardAlgebra Δ) U x y
+  have h6 := Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap_mul g j w U x y
   exact (congrArg (fun t => PresheafOfModules.Hom.app (mul (pushforwardAlgebra Δ')).val
       (op (g ⁻¹ᵁ U.unop)) (PresheafOfModules.Hom.app ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
           ⟨W'.toRingedSpace.presheaf, W'.toRingedSpace.IsSheaf⟩)).map
-          ((pullPushforwardModuleHom g j w, pullPushforwardModuleHom g j w) : ((_, _) : _ × _) ⟶
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w, Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j w) : ((_, _) : _ × _) ⟶
               (_, _))).val (op (g ⁻¹ᵁ U.unop)) t)) h1).trans
     ((congrArg (PresheafOfModules.Hom.app (mul (pushforwardAlgebra Δ')).val
       (op (g ⁻¹ᵁ U.unop))) h2).trans
     ((congrArg (fun t => PresheafOfModules.Hom.app (mul (pushforwardAlgebra Δ')).val
       (op (g ⁻¹ᵁ U.unop)) (PresheafOfModules.Hom.app
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction W'.toRingedSpace.sheaf).unit.app
-        (PresheafOfModules.tensorObj (O := W'.toRingedSpace.sheaf.obj)
+        (Stacks.PresheafOfModules.tensorObj (O := W'.toRingedSpace.sheaf.obj)
           (moduleOfAlgebra (pushforwardAlgebra Δ')).val
           (moduleOfAlgebra (pushforwardAlgebra Δ')).val)) (op (g ⁻¹ᵁ U.unop)) t))
       (congrArg₂ (· ⊗ₜ ·) (h4 x) (h4 y))).trans
-    (h3.trans (h6.symm.trans (congrArg (PresheafOfModules.Hom.app (pushforwardModulePullMap g j
+    (h3.trans (h6.symm.trans (congrArg (PresheafOfModules.Hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pushforwardModulePullMap g j
         w).val U) h5.symm)))))
 
 section Complex
@@ -514,25 +514,25 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 
 /-- The pullback of sheaves of modules along `g`, between the categories of modules over
 `Tensor.ringSheaf`. -/
-abbrev pullModules : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf W.sheaf) ⥤
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullModules : SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf W.sheaf) ⥤
     SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf W'.sheaf) :=
-  StacksDraft.KFlat.modulePullback g.toLRSHom.toShHom
+  Stacks.StacksDraft.KFlat.modulePullback g.toLRSHom.toShHom
 
 /-- Pullback of sheaves of modules is additive. -/
-instance pullModules_additive : (pullModules g).Additive :=
-  RingedSpaceModuleAdjunction.modulePullback_additive g.toLRSHom.toShHom
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullModules_additive : (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullModules g).Additive :=
+  Stacks.RingedSpaceModuleAdjunction.modulePullback_additive g.toLRSHom.toShHom
 
 /-- Degreewise pullback of complexes along `g`. -/
-abbrev pullComplexes := (pullModules g).mapHomologicalComplex (ComplexShape.up ℤ)
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullComplexes := (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullModules g).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- `g^*(Δ_*𝒪_X) ≅ Δ'_*𝒪_{X'}`. -/
-def pullPushforwardModuleIso : (pullModules g).obj (moduleOfAlgebra (pushforwardAlgebra Δ)) ≅
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleIso : (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullModules g).obj (moduleOfAlgebra (pushforwardAlgebra Δ)) ≅
     moduleOfAlgebra (pushforwardAlgebra Δ') :=
-  @asIso _ _ _ _ (pullPushforwardModuleHom g j hsq.w) (isIso_pullPushforwardModuleHom g j hsq)
+  @asIso _ _ _ _ (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom g j hsq.w) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_pullPushforwardModuleHom g j hsq)
 
 /-- `g^*(Δ_*𝒪_X[0]) ≅ Δ'_*𝒪_{X'}[0]`. -/
-def pullSingleIso := Stacks.Duality.RelativeDualizingRestrictDiagonal.singleTransportIso
-    (pullModules g) (pullPushforwardModuleIso g j hsq)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullSingleIso := Stacks.Duality.RelativeDualizingRestrictDiagonal.singleTransportIso
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullModules g) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleIso g j hsq)
 
 end Complex
 
@@ -553,36 +553,36 @@ attribute [local instance]
 
 section One
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+variable {X S : Scheme.{u}} {f : X ⟶ S} (D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f)
 
 /-- The total complex `Tot(Δ_*𝒪_X[0] ⊗ Δ_*𝒪_X[0])`, as an object of `D(𝒪_W)`. -/
-abbrev diagonalTotObject : Std D.W :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotObject : Std D.W :=
   DerivedCategory.Q.obj (((Stacks.SheafOfModules.Tensor.tensorComplex D.W.sheaf).obj
     (single D.diagonalAlgebra)).obj (single D.diagonalAlgebra))
 
 /-- The canonical map `Δ_*𝒪_X ⊗ᴸ Δ_*𝒪_X ⟶ Tot(Δ_*𝒪_X[0] ⊗ Δ_*𝒪_X[0])`. -/
-def diagonalToTensor : ((tensor D.W).obj D.diagonalObject).obj D.diagonalObject ⟶
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalToTensor : ((tensor D.W).obj D.diagonalObject).obj D.diagonalObject ⟶
     D.diagonalTotObject :=
   (Stacks.SheafOfModules.canonicalDerivedTensorProduct
     (Stacks.SheafOfModules.ringedSite D.W.sheaf)).toTensor (single D.diagonalAlgebra)
       (single D.diagonalAlgebra)
 
 /-- The multiplication of complexes, in `D(𝒪_W)`. -/
-def diagonalTotMul : D.diagonalTotObject ⟶ D.diagonalObject :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotMul : D.diagonalTotObject ⟶ D.diagonalObject :=
   DerivedCategory.Q.map (singleMul D.diagonalAlgebra)
 
 /-- The derived multiplication is `diagonalToTensor` followed by `diagonalTotMul`. -/
-theorem diagonalMul_eq_toTensor_comp : D.diagonalMul = D.diagonalToTensor ≫ D.diagonalTotMul := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalMul_eq_toTensor_comp : D.diagonalMul = D.diagonalToTensor ≫ D.diagonalTotMul := rfl
 
 /-- The canonical map of the ringed-site derived tensor product. -/
-def diagonalToTensorRingedSite : ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalToTensorRingedSite : ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
     D.W.sheaf).obj
       D.diagonalObject).obj D.diagonalObject ⟶ D.diagonalTotObject :=
   (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct D.W.sheaf).toTensor
     (single D.diagonalAlgebra) (single D.diagonalAlgebra)
 
 /-- `standardTensorIso` followed by `diagonalToTensor` is `diagonalToTensorRingedSite`. -/
-theorem standardTensorIso_hom_diagonalToTensor :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.standardTensorIso_hom_diagonalToTensor :
     ((Stacks.Duality.ProjectionFormulaLocallySmall.standardTensorIso D.W).hom.app
       D.diagonalObject).app D.diagonalObject ≫ D.diagonalToTensor = D.diagonalToTensorRingedSite :=
   Stacks.Duality.ProjectionFormulaLocallySmall.standardTensorIso_hom_app_app_toTensor D.W
@@ -590,7 +590,7 @@ theorem standardTensorIso_hom_diagonalToTensor :
 
 /-- The inverse of `standardTensorIso` followed by `diagonalToTensorRingedSite` is
 `diagonalToTensor`. -/
-theorem standardTensorIso_inv_diagonalToTensorRingedSite :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.standardTensorIso_inv_diagonalToTensorRingedSite :
     ((Stacks.Duality.ProjectionFormulaLocallySmall.standardTensorIso D.W).inv.app
       D.diagonalObject).app D.diagonalObject ≫ D.diagonalToTensorRingedSite = D.diagonalToTensor :=
   (Iso.inv_comp_eq (((Stacks.Duality.ProjectionFormulaLocallySmall.standardTensorIso
@@ -599,54 +599,54 @@ theorem standardTensorIso_inv_diagonalToTensorRingedSite :
 
 end One
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'} (D : DiagonalOpen f)
-  (D' : DiagonalOpen f') (g : D'.W ⟶ D.W) [IsOpenImmersion g] (j : X' ⟶ X) [IsOpenImmersion j]
+variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'} (D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f)
+  (D' : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f') (g : D'.W ⟶ D.W) [IsOpenImmersion g] (j : X' ⟶ X) [IsOpenImmersion j]
   (hsq : IsPullback D'.diag j g D.diag)
 
 /-- `g^*(Δ_*𝒪_X[0])`, the degreewise pullback. -/
-abbrev diagonalPullSingle : CochainComplex
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle : CochainComplex
     (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf D'.W.sheaf)) ℤ :=
-  (pullComplexes g).obj ((CochainComplex.singleFunctor
+  (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullComplexes g).obj ((CochainComplex.singleFunctor
     (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf D.W.sheaf)) 0).obj
       (moduleOfAlgebra D.diagonalAlgebra))
 
 /-- `Lg^*(Δ_*𝒪_X) ⟶ g^*(Δ_*𝒪_X)`. -/
-def diagonalPullComparison : (pull g).obj D.diagonalObject ⟶ (DerivedCategory.Q.obj
-    (diagonalPullSingle D D' g) : Std D'.W) :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullComparison : (pull g).obj D.diagonalObject ⟶ (DerivedCategory.Q.obj
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g) : Std D'.W) :=
   (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackNatTrans g.toLRSHom.toShHom).app
     (single D.diagonalAlgebra)
 
 /-- Along an open immersion the derived pullback of `Δ_*𝒪_X` is its degreewise pullback. -/
-theorem isIso_diagonalPullComparison : IsIso (diagonalPullComparison D D' g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullComparison D D' g) :=
   Stacks.Cohomology.BaseChangeCover.isIso_derivedPullbackNatTrans_app_of_isOpenImmersion
     g.toLRSHom.toShHom (single D.diagonalAlgebra)
 
-attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison
 
 /-- `g^*(Δ_*𝒪_X) ⟶ Δ'_*𝒪_{X'}` in `D(𝒪_{W'})`. -/
-def diagonalPullSingleMap : (DerivedCategory.Q.obj (diagonalPullSingle D D' g) : Std D'.W) ⟶
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingleMap : (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g) : Std D'.W) ⟶
     D'.diagonalObject :=
-  DerivedCategory.Q.map (pullSingleIso g j hsq).hom
+  DerivedCategory.Q.map (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullSingleIso g j hsq).hom
 
 /-- `diagonalPullSingleMap` is an isomorphism. -/
-theorem isIso_diagonalPullSingleMap : IsIso (diagonalPullSingleMap D D' g j hsq) := by
-  unfold diagonalPullSingleMap; infer_instance
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingleMap D D' g j hsq) := by
+  unfold Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingleMap; infer_instance
 
-attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap
 
 /-- **`Lg^*(Δ_*𝒪_X) ≅ Δ'_*𝒪_{X'}`.** -/
-def diagonalObjectPullIso : (pull g).obj D.diagonalObject ≅ D'.diagonalObject :=
-  asIso (diagonalPullComparison D D' g) ≪≫ asIso (diagonalPullSingleMap D D' g j hsq)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalObjectPullIso : (pull g).obj D.diagonalObject ≅ D'.diagonalObject :=
+  asIso (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullComparison D D' g) ≪≫ asIso (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingleMap D D' g j hsq)
 
 /-- `Tot(g^*Δ_*𝒪_X[0] ⊗ g^*Δ_*𝒪_X[0])`. -/
-abbrev diagonalTotPullObject : Std D'.W :=
-  DerivedCategory.Q.obj (HomologicalComplex.mapBifunctor (diagonalPullSingle D D' g)
-      (diagonalPullSingle D D' g)
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotPullObject : Std D'.W :=
+  DerivedCategory.Q.obj (HomologicalComplex.mapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D'.W.sheaf) (ComplexShape.up ℤ))
 
 /-- `g^*Tot(Δ_*𝒪_X[0] ⊗ Δ_*𝒪_X[0])`. -/
-abbrev diagonalPullTotObject : Std D'.W :=
-  DerivedCategory.Q.obj ((pullComplexes g).obj (HomologicalComplex.mapBifunctor
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotObject : Std D'.W :=
+  DerivedCategory.Q.obj ((Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullComplexes g).obj (HomologicalComplex.mapBifunctor
     ((CochainComplex.singleFunctor
       (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf D.W.sheaf)) 0).obj
         (moduleOfAlgebra D.diagonalAlgebra))
@@ -656,36 +656,36 @@ abbrev diagonalPullTotObject : Std D'.W :=
             u} D.W.sheaf) (ComplexShape.up ℤ)))
 
 /-- The canonical map of the ringed-site derived tensor product at `g^*Δ_*𝒪_X`. -/
-def diagonalPullToTensorRingedSite : ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullToTensorRingedSite : ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
     D'.W.sheaf).obj
-      (DerivedCategory.Q.obj (diagonalPullSingle D D' g) : Std D'.W)).obj
-      (DerivedCategory.Q.obj (diagonalPullSingle D D' g) : Std D'.W) ⟶ diagonalTotPullObject D D' g
+      (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g) : Std D'.W)).obj
+      (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g) : Std D'.W) ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotPullObject D D' g
           :=
   (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct D'.W.sheaf).toTensor
-    (diagonalPullSingle D D' g) (diagonalPullSingle D D' g)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g)
 
 /-- `Tot(pullSingleIso ⊗ pullSingleIso)`. -/
-def diagonalTotPullMap : diagonalTotPullObject D D' g ⟶ D'.diagonalTotObject :=
-  DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (pullSingleIso g j hsq).hom
-      (pullSingleIso g j hsq).hom
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotPullMap : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotPullObject D D' g ⟶ D'.diagonalTotObject :=
+  DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullSingleIso g j hsq).hom
+      (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullSingleIso g j hsq).hom
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D'.W.sheaf) (ComplexShape.up ℤ))
 
 /-- Naturality of the canonical map of the ringed-site derived tensor product along
 `diagonalPullSingleMap`: it is carried to `diagonalTotPullMap`. -/
-theorem diagonalToTensorRingedSite_naturality :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalToTensorRingedSite_naturality :
     (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor D'.W.sheaf).map
-        (diagonalPullSingleMap D D' g j hsq)).app (DerivedCategory.Q.obj (diagonalPullSingle D D'
+        (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingleMap D D' g j hsq)).app (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D'
             g) : Std D'.W) ≫
       ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor D'.W.sheaf).obj
-        D'.diagonalObject).map (diagonalPullSingleMap D D' g j hsq)) ≫
+        D'.diagonalObject).map (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingleMap D D' g j hsq)) ≫
             D'.diagonalToTensorRingedSite =
-      diagonalPullToTensorRingedSite D D' g ≫ diagonalTotPullMap D D' g j hsq := by
+      Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullToTensorRingedSite D D' g ≫ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotPullMap D D' g j hsq := by
   rw [Category.assoc]
   exact (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
-    D'.W.sheaf).toTensor_naturality (pullSingleIso g j hsq).hom (pullSingleIso g j hsq).hom
+    D'.W.sheaf).toTensor_naturality (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullSingleIso g j hsq).hom (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullSingleIso g j hsq).hom
 
 /-- The comparison of Stacks 079U at `Δ_*𝒪_X`, for the ringed-site derived tensor product. -/
-def diagonalPullTensorComparison : (pull g).obj
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTensorComparison : (pull g).obj
       (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor D.W.sheaf).obj
         D.diagonalObject).obj D.diagonalObject) ⟶
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor D'.W.sheaf).obj
@@ -696,20 +696,20 @@ def diagonalPullTensorComparison : (pull g).obj
 omit [IsOpenImmersion g] in
 /-- At `Δ_*𝒪_X`, `pullTensorIso` is `diagonalPullTensorComparison` conjugated by
 `standardTensorIso`. -/
-theorem pullTensorIso_hom_diagonal : (pullTensorIso g D.diagonalObject D.diagonalObject).hom =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullTensorIso_hom_diagonal : (pullTensorIso g D.diagonalObject D.diagonalObject).hom =
     (pull g).map (((Stacks.Duality.ProjectionFormulaLocallySmall.standardTensorIso D.W).inv.app
-      D.diagonalObject).app D.diagonalObject) ≫ diagonalPullTensorComparison D D' g ≫
+      D.diagonalObject).app D.diagonalObject) ≫ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTensorComparison D D' g ≫
       ((Stacks.Duality.ProjectionFormulaLocallySmall.standardTensorIso D'.W).hom.app
         ((pull g).obj D.diagonalObject)).app ((pull g).obj D.diagonalObject) := rfl
 
 /-- `Lg^*Tot(Δ_*𝒪_X[0] ⊗ Δ_*𝒪_X[0]) ⟶ g^*Tot(Δ_*𝒪_X[0] ⊗ Δ_*𝒪_X[0])`. -/
-def diagonalPullTotComparison : (pull g).obj D.diagonalTotObject ⟶ diagonalPullTotObject D D' g :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotComparison : (pull g).obj D.diagonalTotObject ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotObject D D' g :=
   (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackNatTrans g.toLRSHom.toShHom).app
     (((Stacks.SheafOfModules.Tensor.tensorComplex D.W.sheaf).obj (single D.diagonalAlgebra)).obj
       (single D.diagonalAlgebra))
 
 /-- The comparison of total complexes of Stacks 01CD at `Δ_*𝒪_X[0]`. -/
-def diagonalTotTransport : (pullComplexes g).obj (HomologicalComplex.mapBifunctor
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport : (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullComplexes g).obj (HomologicalComplex.mapBifunctor
       ((CochainComplex.singleFunctor
         (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf D.W.sheaf)) 0).obj
           (moduleOfAlgebra D.diagonalAlgebra))
@@ -717,7 +717,7 @@ def diagonalTotTransport : (pullComplexes g).obj (HomologicalComplex.mapBifuncto
         (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf D.W.sheaf)) 0).obj
           (moduleOfAlgebra D.diagonalAlgebra)) (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u,
               u, u} D.W.sheaf) (ComplexShape.up ℤ)) ⟶
-    HomologicalComplex.mapBifunctor (diagonalPullSingle D D' g) (diagonalPullSingle D D' g)
+    HomologicalComplex.mapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g)
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D'.W.sheaf) (ComplexShape.up ℤ) :=
   (Stacks.Cohomology.DerivedPullbackTensor.pullbackTensorComplexNatIso
     g.toLRSHom.toShHom).hom.app (single D.diagonalAlgebra, single D.diagonalAlgebra)
@@ -725,23 +725,23 @@ def diagonalTotTransport : (pullComplexes g).obj (HomologicalComplex.mapBifuncto
 omit [IsOpenImmersion g] in
 /-- Stacks 0FP0 at `Δ_*𝒪_X`: `diagonalPullTensorComparison` is compatible with the canonical maps
 to total complexes through `diagonalPullTotComparison` and `diagonalTotTransport`. -/
-theorem diagonalPullTensorComparison_toTensor :
-    diagonalPullTensorComparison D D' g ≫
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTensorComparison_toTensor :
+    Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTensorComparison D D' g ≫
       (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor D'.W.sheaf).map
-        (diagonalPullComparison D D' g)).app ((pull g).obj D.diagonalObject) ≫
+        (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullComparison D D' g)).app ((pull g).obj D.diagonalObject) ≫
         ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor D'.W.sheaf).obj
-          (DerivedCategory.Q.obj (diagonalPullSingle D D' g) : Std D'.W)).map
-              (diagonalPullComparison D D' g)) ≫
-      diagonalPullToTensorRingedSite D D' g =
-    (pull g).map D.diagonalToTensorRingedSite ≫ diagonalPullTotComparison D D' g ≫
-        DerivedCategory.Q.map (diagonalTotTransport D D' g) :=
+          (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g) : Std D'.W)).map
+              (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullComparison D D' g)) ≫
+      Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullToTensorRingedSite D D' g =
+    (pull g).map D.diagonalToTensorRingedSite ≫ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotComparison D D' g ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport D D' g) :=
   Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso_toTensor_comm
     g.toLRSHom.toShHom (single D.diagonalAlgebra) (single D.diagonalAlgebra)
 
 /-- `g^*` of the multiplication of complexes. -/
-def diagonalPullTotMul : diagonalPullTotObject D D' g ⟶ (DerivedCategory.Q.obj (diagonalPullSingle
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotMul : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotObject D D' g ⟶ (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle
     D D' g) : Std D'.W) :=
-  DerivedCategory.Q.map ((pullComplexes g).map ((HomologicalComplex.mapBifunctorSingleIso
+  DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullComplexes g).map ((Stacks.HomologicalComplex.mapBifunctorSingleIso
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D.W.sheaf) (moduleOfAlgebra
         D.diagonalAlgebra) (moduleOfAlgebra D.diagonalAlgebra)).hom ≫
       (CochainComplex.singleFunctor
@@ -750,15 +750,15 @@ def diagonalPullTotMul : diagonalPullTotObject D D' g ⟶ (DerivedCategory.Q.obj
 
 omit [IsOpenImmersion g] in
 /-- Naturality of `Lg^*(Q-) ⟶ Q(g^*-)` along the multiplication of complexes. -/
-theorem pull_diagonalTotMul_comparison : (pull g).map D.diagonalTotMul ≫ diagonalPullComparison D
-    D' g = diagonalPullTotComparison D D' g ≫ diagonalPullTotMul D D' g :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pull_diagonalTotMul_comparison : (pull g).map D.diagonalTotMul ≫ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullComparison D
+    D' g = Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotComparison D D' g ≫ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotMul D D' g :=
   (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackNatTrans g.toLRSHom.toShHom).naturality
     (singleMul D.diagonalAlgebra)
 
 omit [IsOpenImmersion g] in
 /-- On the summand `(0, 0)`, `diagonalTotTransport` is the comparison `comparisonAppIso`. -/
-theorem diagonalTotTransport_ι :
-    (pullModules g).map (HomologicalComplex.ιMapBifunctor
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport_ι :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullModules g).map (HomologicalComplex.ιMapBifunctor
         ((CochainComplex.singleFunctor
           (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf D.W.sheaf)) 0).obj
             (moduleOfAlgebra D.diagonalAlgebra))
@@ -766,7 +766,7 @@ theorem diagonalTotTransport_ι :
           (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf D.W.sheaf)) 0).obj
             (moduleOfAlgebra D.diagonalAlgebra)) (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u,
                 u, u, u} D.W.sheaf) (ComplexShape.up ℤ) 0 0 0
-          (by simp)) ≫ (diagonalTotTransport D D' g).f 0 =
+          (by simp)) ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport D D' g).f 0 =
       (Stacks.Cohomology.DerivedPullbackTensor.comparisonAppIso g.toLRSHom.toShHom
         (((CochainComplex.singleFunctor
           (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf D.W.sheaf)) 0).obj
@@ -774,15 +774,15 @@ theorem diagonalTotTransport_ι :
         (((CochainComplex.singleFunctor
           (SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf D.W.sheaf)) 0).obj
             (moduleOfAlgebra D.diagonalAlgebra)).X 0)).hom ≫
-        HomologicalComplex.ιMapBifunctor (diagonalPullSingle D D' g) (diagonalPullSingle D D' g)
+        HomologicalComplex.ιMapBifunctor (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingle D D' g)
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D'.W.sheaf) (ComplexShape.up ℤ)
               0 0 0 (by simp) :=
-  Functor.ι_mapBifunctorTotalIso_hom
+  Stacks.CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D.W.toRingedSpace.sheaf)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D'.W.toRingedSpace.sheaf)
-    (StacksDraft.KFlat.modulePullback g.toLRSHom.toShHom)
-    (StacksDraft.KFlat.modulePullback g.toLRSHom.toShHom)
-    (StacksDraft.KFlat.modulePullback g.toLRSHom.toShHom)
+    (Stacks.StacksDraft.KFlat.modulePullback g.toLRSHom.toShHom)
+    (Stacks.StacksDraft.KFlat.modulePullback g.toLRSHom.toShHom)
+    (Stacks.StacksDraft.KFlat.modulePullback g.toLRSHom.toShHom)
     (Stacks.Cohomology.DerivedPullbackTensor.comparisonAppIso g.toLRSHom.toShHom) _ _
     (Stacks.Cohomology.DerivedPullbackTensor.comparisonAppIso_naturality_left g.toLRSHom.toShHom)
     (Stacks.Cohomology.DerivedPullbackTensor.comparisonAppIso_naturality_right
@@ -790,26 +790,26 @@ theorem diagonalTotTransport_ι :
 
 /-- `diagonalTotTransport`, followed by `diagonalTotPullMap` and the multiplication of complexes
 of `Δ'_*𝒪_{X'}`, is `diagonalPullTotMul` followed by `diagonalPullSingleMap`. -/
-theorem diagonalTotTransport_mul :
-    DerivedCategory.Q.map (diagonalTotTransport D D' g) ≫ diagonalTotPullMap D D' g j hsq ≫
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport_mul :
+    DerivedCategory.Q.map (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport D D' g) ≫ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotPullMap D D' g j hsq ≫
         D'.diagonalTotMul =
-      diagonalPullTotMul D D' g ≫ diagonalPullSingleMap D D' g j hsq :=
+      Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotMul D D' g ≫ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingleMap D D' g j hsq :=
   Stacks.Duality.RelativeDualizingRestrictDiagonal.map_comp_comp_eq DerivedCategory.Q
     (Stacks.Duality.RelativeDualizingRestrictDiagonal.single_transport_mul
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D.W.sheaf)
-      (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D'.W.sheaf) (pullModules g)
+      (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D'.W.sheaf) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullModules g)
       (Stacks.Cohomology.DerivedPullbackTensor.comparisonAppIso g.toLRSHom.toShHom)
       (Stacks.Cohomology.DerivedPullbackTensor.comparisonAppIso_naturality_left
         g.toLRSHom.toShHom)
       (Stacks.Cohomology.DerivedPullbackTensor.comparisonAppIso_naturality_right
         g.toLRSHom.toShHom)
-      (mul D.diagonalAlgebra) (mul D'.diagonalAlgebra) (pullPushforwardModuleIso g j hsq)
-          (diagonalTotTransport D D' g)
-      (diagonalTotTransport_ι D D' g) (pullPushforwardModuleHom_mul g j hsq.w))
+      (mul D.diagonalAlgebra) (mul D'.diagonalAlgebra) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleIso g j hsq)
+          (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport D D' g)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport_ι D D' g) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullPushforwardModuleHom_mul g j hsq.w))
 
 /-- The identification of the diagonal objects carries `Lg^*` of the derived multiplication
 to the derived multiplication, read through Stacks 079U. -/
-theorem diagonalObjectPullIso_key :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalObjectPullIso_key :
     (pullTensorIso g D.diagonalObject D.diagonalObject).hom ≫
       (((tensor D'.W).map (D.diagonalObjectPullIso D' g j hsq).hom).app
           ((pull g).obj D.diagonalObject) ≫
@@ -819,23 +819,23 @@ theorem diagonalObjectPullIso_key :
   Stacks.Duality.RelativeDualizingRestrictDiagonal.derived_chase (pull g)
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor D'.W.sheaf) (tensor D'.W)
     (Stacks.Duality.ProjectionFormulaLocallySmall.standardTensorIso D'.W)
-    _ (diagonalPullTensorComparison D D' g) _ (pullTensorIso_hom_diagonal D D' g)
-    _ (diagonalPullComparison D D' g) (diagonalPullSingleMap D D' g j hsq) rfl
+    _ (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTensorComparison D D' g) _ (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullTensorIso_hom_diagonal D D' g)
+    _ (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullComparison D D' g) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullSingleMap D D' g j hsq) rfl
     _ D'.diagonalToTensor D'.diagonalTotMul D'.diagonalMul_eq_toTensor_comp
         D'.diagonalToTensorRingedSite D'.standardTensorIso_hom_diagonalToTensor
-    (diagonalPullToTensorRingedSite D D' g) (diagonalTotPullMap D D' g j hsq)
-        (diagonalToTensorRingedSite_naturality D D' g j hsq)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullToTensorRingedSite D D' g) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotPullMap D D' g j hsq)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalToTensorRingedSite_naturality D D' g j hsq)
     D.diagonalToTensorRingedSite D.diagonalToTensor
         D.standardTensorIso_inv_diagonalToTensorRingedSite
-    (diagonalPullTotComparison D D' g) (DerivedCategory.Q.map (diagonalTotTransport D D' g))
-        (diagonalPullTensorComparison_toTensor D D' g)
-    _ D.diagonalTotMul D.diagonalMul_eq_toTensor_comp (diagonalPullTotMul D D' g)
-        (pull_diagonalTotMul_comparison D D' g)
-    (diagonalTotTransport_mul D D' g j hsq)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotComparison D D' g) (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport D D' g))
+        (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTensorComparison_toTensor D D' g)
+    _ D.diagonalTotMul D.diagonalMul_eq_toTensor_comp (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalPullTotMul D D' g)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pull_diagonalTotMul_comparison D D' g)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalTotTransport_mul D D' g j hsq)
 
 /-- **`Lg^*(Δ_*𝒪_X) ≅ Δ'_*𝒪_{X'}` carries the derived multiplication of `Δ_*𝒪_X` to that of
 `Δ'_*𝒪_{X'}`**, in the shape of the hypothesis `hmul` of `isIso_diagonalAction_transport`. -/
-theorem diagonalObjectPullIso_mul :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.diagonalObjectPullIso_mul :
     D'.diagonalMul ≫ (D.diagonalObjectPullIso D' g j hsq).inv =
       ((tensor D'.W).map (D.diagonalObjectPullIso D' g j hsq).inv).app D'.diagonalObject ≫
         ((tensor D'.W).obj ((pull g).obj D.diagonalObject)).map
@@ -848,9 +848,9 @@ theorem diagonalObjectPullIso_mul :
 
 end Derived
 
-attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison
 
-attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap
 
 section Restrict
 
@@ -858,19 +858,19 @@ open Stacks.Duality.TwistedInverseImageDuality
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f) {Y : Scheme.{u}} (j : Y ⟶ X)
+variable {X S : Scheme.{u}} {f : X ⟶ S} (D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f) {Y : Scheme.{u}} (j : Y ⟶ X)
   [IsOpenImmersion j]
 
 /-- **`Lj_W^*(Δ_*𝒪_X) ≅ Δ_{Y*}𝒪_Y`** for the restriction of a diagonal open along an open
 immersion `j : Y ⟶ X`: `diagonalObjectPullIso` at the cartesian square
 `isPullback_restrictDiag`. -/
-def restrictDiagonalObjectIso :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictDiagonalObjectIso :
     (pull (D.restrictInclusion j)).obj D.diagonalObject ≅ (D.restrict j).diagonalObject :=
   D.diagonalObjectPullIso (D.restrict j) (D.restrictInclusion j) j (D.isPullback_restrictDiag j)
 
 /-- `restrictDiagonalObjectIso` is compatible with the derived multiplications, in the shape
 of the hypothesis `hmul` of `IsRelativeDualizingComplex.restrict_of`. -/
-theorem restrictDiagonalObjectIso_mul :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictDiagonalObjectIso_mul :
     (D.restrict j).diagonalMul ≫ (D.restrictDiagonalObjectIso j).inv =
       ((tensor (D.restrict j).W).map (D.restrictDiagonalObjectIso j).inv).app
           (D.restrict j).diagonalObject ≫
@@ -884,7 +884,7 @@ theorem restrictDiagonalObjectIso_mul :
 
 /-- **The restriction of `ξ`** along an open immersion `j`:
 `Δ_{Y*}𝒪_Y ≅ Lj_W^*(Δ_*𝒪_X) ⟶ Lj_W^*(L pr₁^*K|_W) ≅ L pr₁^*(Lj^*K)|_{W_Y}`. -/
-def restrictXi (K : Std X) (ξ : (D.diagonalObject : Std D.W) ⟶ (pull D.proj).obj K) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictXi (K : Std X) (ξ : (D.diagonalObject : Std D.W) ⟶ (pull D.proj).obj K) :
     ((D.restrict j).diagonalObject : Std (D.restrict j).W) ⟶
       (pull (D.restrict j).proj).obj ((pull j).obj K) :=
   D.restrictXiOf j (D.restrictDiagonalObjectIso j) K ξ
@@ -893,33 +893,33 @@ end Restrict
 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
-attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison
 
-attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
-  {D : DiagonalOpen f} {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
+  {D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f} {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
   {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
 
 /-- **Stacks 0E2X, first step: the restriction of a relative dualizing complex to an open is a
 relative dualizing complex.** For an open immersion `j : Y ⟶ X`, `(Lj^*K, ξ|_Y)` is a relative
 dualizing complex for `j ≫ f` relative to the restricted diagonal open, with no further
 hypothesis. Relative perfectness is read at the canonical families of certificates. -/
-theorem IsRelativeDualizingComplex.restrict
-    (hK : IsRelativeDualizingComplex f
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.restrict
+    (hK : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
     {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j] :
-    IsRelativeDualizingComplex (j ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (j ≫ f).base)) (D.restrict j)
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (j ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (j ≫ f).base)) (D.restrict j)
       ((derivedPullback j.toLRSHom.toShHom).obj K) (D.restrictXi j K ξ) :=
   hK.restrict_of j (D.restrictDiagonalObjectIso j) (D.restrictDiagonalObjectIso_mul j)
 

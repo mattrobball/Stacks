@@ -28,12 +28,14 @@ inhabits `AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.PullbackKFlatInput`
 * [Stacks Project, Tag 079W](https://stacks.math.columbia.edu/tag/079W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 open StrictlyPerfect RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -65,3 +67,4 @@ theorem pullbackKFlatInput : PullbackKFlatInput.{u} where
 end AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 end
+end Stacks

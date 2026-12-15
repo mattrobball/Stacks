@@ -75,9 +75,10 @@ here as `SheafOfGroups.map_inv`.
 * [Stacks Project, Tag 04UL](https://stacks.math.columbia.edu/tag/04UL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -255,7 +256,7 @@ variable {C : Type u} [Category.{v} C] {U : C} (J : GrothendieckTopology C)
 equivalence, hence is monoidal for the two cartesian monoidal structures. -/
 @[instance_reducible]
 noncomputable def overShriekMonoidal (U : C) :
-    (OverShriek.presheafFunctorToOver (U := U)).Monoidal :=
+    (CategoryTheory.OverShriek.presheafFunctorToOver (U := U)).Monoidal :=
   .ofChosenFiniteProducts _
 
 attribute [local instance] overShriekMonoidal
@@ -265,41 +266,41 @@ variable {𝒢 : SheafOfGroups.{v} (C := Over U) (J.over U)}
 /-- The group object of `PSh(C)/h_U` carried over from the sheaf of groups of a pseudo-torsor
 on the localized site: the coproduct presheaf `V ↦ ∐_{a : V ⟶ U} 𝒢(V, a)` over `h_U`. -/
 noncomputable def overYonedaGrp (_F : PseudoTorsor.{v} 𝒢) : Over (yoneda.obj U) :=
-  OverShriek.presheafFunctorToOver.obj 𝒢.presheaf
+  CategoryTheory.OverShriek.presheafFunctorToOver.obj 𝒢.presheaf
 
 /-- The acted-on object of `PSh(C)/h_U` carried over from a pseudo-torsor on the localized
 site: the coproduct presheaf `V ↦ ∐_{a : V ⟶ U} F(V, a)` over `h_U`. -/
 noncomputable def overYonedaObj (F : PseudoTorsor.{v} 𝒢) : Over (yoneda.obj U) :=
-  OverShriek.presheafFunctorToOver.obj F.presheaf
+  CategoryTheory.OverShriek.presheafFunctorToOver.obj F.presheaf
 
 /-- The underlying presheaf of `overYonedaGrp` is the coproduct presheaf of the sheaf of groups. -/
 theorem overYonedaGrp_left (F : PseudoTorsor.{v} 𝒢) :
-    (F.overYonedaGrp (J := J)).left = OverShriek.presheaf 𝒢.presheaf :=
+    (F.overYonedaGrp (J := J)).left = CategoryTheory.OverShriek.presheaf 𝒢.presheaf :=
   rfl
 
 /-- The underlying presheaf of `overYonedaObj` is the coproduct presheaf of the pseudo-torsor. -/
 theorem overYonedaObj_left (F : PseudoTorsor.{v} 𝒢) :
-    (F.overYonedaObj (J := J)).left = OverShriek.presheaf F.presheaf :=
+    (F.overYonedaObj (J := J)).left = CategoryTheory.OverShriek.presheaf F.presheaf :=
   rfl
 
 /-- The structure morphism of `overYonedaObj` is the projection of the coproduct presheaf of the
 pseudo-torsor to `h_U`. -/
 theorem overYonedaObj_hom (F : PseudoTorsor.{v} 𝒢) :
-    (F.overYonedaObj (J := J)).hom = OverShriek.presheafToYoneda F.presheaf :=
+    (F.overYonedaObj (J := J)).hom = CategoryTheory.OverShriek.presheafToYoneda F.presheaf :=
   rfl
 
 /-- The carried group object is a group object: the equivalence of Stacks 00Y1 preserves finite
 products, so it carries group objects to group objects. -/
 noncomputable instance overYonedaGrpObj (F : PseudoTorsor.{v} 𝒢) :
     GrpObj (F.overYonedaGrp (J := J)) :=
-  ((OverShriek.presheafFunctorToOver (U := U)).mapGrp.obj (.mk 𝒢.presheaf)).grp
+  ((CategoryTheory.OverShriek.presheafFunctorToOver (U := U)).mapGrp.obj (.mk 𝒢.presheaf)).grp
 
 /-- **The action morphism, manufactured.** The carried acted-on object is a module object over
 the carried group object, the action being the image of the section-wise action read through
 the product comparison of the equivalence of Stacks 00Y1. -/
 noncomputable instance overYonedaModObj (F : PseudoTorsor.{v} 𝒢) :
     ModObj (F.overYonedaGrp (J := J)) (F.overYonedaObj (J := J)) :=
-  Functor.LaxMonoidal.modObj (OverShriek.presheafFunctorToOver (U := U))
+  CategoryTheory.Functor.LaxMonoidal.modObj (CategoryTheory.OverShriek.presheafFunctorToOver (U := U))
     (overYonedaGrpObj J F).toMonObj rfl rfl
 
 /-- **The carried action is a pseudo-torsor.** Its shear map is the image of the shear map of
@@ -310,17 +311,17 @@ theorem isIso_leftSMul_overYoneda (F : PseudoTorsor.{v} 𝒢) :
     IsIso (ModObj.leftSMul (F.overYonedaGrp (J := J)) (F.overYonedaObj (J := J))) := by
   have hshear := F.isIso_leftSMul
   have key : ModObj.leftSMul (F.overYonedaGrp (J := J)) (F.overYonedaObj (J := J)) =
-      (prodComparisonIso (OverShriek.presheafFunctorToOver (U := U)) 𝒢.presheaf F.presheaf).inv ≫
-        OverShriek.presheafFunctorToOver.map (ModObj.leftSMul 𝒢.presheaf F.presheaf) ≫
-          (prodComparisonIso (OverShriek.presheafFunctorToOver (U := U)) F.presheaf
+      (prodComparisonIso (CategoryTheory.OverShriek.presheafFunctorToOver (U := U)) 𝒢.presheaf F.presheaf).inv ≫
+        CategoryTheory.OverShriek.presheafFunctorToOver.map (ModObj.leftSMul 𝒢.presheaf F.presheaf) ≫
+          (prodComparisonIso (CategoryTheory.OverShriek.presheafFunctorToOver (U := U)) F.presheaf
             F.presheaf).hom :=
-    Functor.LaxMonoidal.mapModObj_leftSMul (OverShriek.presheafFunctorToOver (U := U))
+    CategoryTheory.Functor.LaxMonoidal.mapModObj_leftSMul (CategoryTheory.OverShriek.presheafFunctorToOver (U := U))
       (X := F.presheaf) (overYonedaGrpObj J F).toMonObj rfl rfl
-  have h1 : IsIso (OverShriek.presheafFunctorToOver.map
+  have h1 : IsIso (CategoryTheory.OverShriek.presheafFunctorToOver.map
       (ModObj.leftSMul 𝒢.presheaf F.presheaf)) := inferInstance
-  have h2 : IsIso (prodComparisonIso (OverShriek.presheafFunctorToOver (U := U)) 𝒢.presheaf
+  have h2 : IsIso (prodComparisonIso (CategoryTheory.OverShriek.presheafFunctorToOver (U := U)) 𝒢.presheaf
       F.presheaf).inv := inferInstance
-  have h3 : IsIso (prodComparisonIso (OverShriek.presheafFunctorToOver (U := U)) F.presheaf
+  have h3 : IsIso (prodComparisonIso (CategoryTheory.OverShriek.presheafFunctorToOver (U := U)) F.presheaf
       F.presheaf).hom := inferInstance
   rw [key]
   exact IsIso.comp_isIso' h2 (IsIso.comp_isIso' h1 h3)
@@ -333,7 +334,7 @@ theorem isSheaf_overYonedaObj (F : PseudoTorsor.{v} 𝒢)
     (hU : Presheaf.IsSheaf J (yoneda.obj U)) :
     Presheaf.IsSheaf J (F.overYonedaObj (J := J)).left := by
   rw [isSheaf_iff_isSheaf_of_type]
-  exact OverShriek.isSheaf_presheaf J F.presheaf ((isSheaf_iff_isSheaf_of_type _ _).1 hU)
+  exact CategoryTheory.OverShriek.isSheaf_presheaf J F.presheaf ((isSheaf_iff_isSheaf_of_type _ _).1 hU)
     ((isSheaf_iff_isSheaf_of_type _ _).1 F.isSheaf)
 
 /-- The group object carried over from a sheaf of groups on the localized site is a sheaf on
@@ -342,7 +343,7 @@ theorem isSheaf_overYonedaGrp (F : PseudoTorsor.{v} 𝒢)
     (hU : Presheaf.IsSheaf J (yoneda.obj U)) :
     Presheaf.IsSheaf J (F.overYonedaGrp (J := J)).left := by
   rw [isSheaf_iff_isSheaf_of_type]
-  exact OverShriek.isSheaf_presheaf J 𝒢.presheaf ((isSheaf_iff_isSheaf_of_type _ _).1 hU)
+  exact CategoryTheory.OverShriek.isSheaf_presheaf J 𝒢.presheaf ((isSheaf_iff_isSheaf_of_type _ _).1 hU)
     ((isSheaf_iff_isSheaf_of_type _ _).1 𝒢.isSheaf)
 
 /-- **Local nonemptiness becomes local surjectivity.** A torsor on the localized site has
@@ -389,15 +390,16 @@ theorem isLocallySurjective_overYonedaObj_hom_shrink (F : PseudoTorsor.{t} 𝒢)
 are the sections of the sheaf of groups over `(V, a)`. This is the unit of Stacks 00Y1 at the
 presheaf level. -/
 def sliceIsoGrp (F : PseudoTorsor.{v} 𝒢) :
-    𝒢.presheaf ≅ OverShriek.fiber (𝟙 (yoneda.obj U)) (F.overYonedaGrp (J := J)).hom :=
-  OverShriek.presheafUnitIsoApp 𝒢.presheaf
+    𝒢.presheaf ≅ CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj U)) (F.overYonedaGrp (J := J)).hom :=
+  CategoryTheory.OverShriek.presheafUnitIsoApp 𝒢.presheaf
 
 /-- The sections of the carried acted-on object over an object `(V, a)` of `C/U` lying over `a`
 are the sections of the pseudo-torsor over `(V, a)`. -/
 def sliceIsoObj (F : PseudoTorsor.{v} 𝒢) :
-    F.presheaf ≅ OverShriek.fiber (𝟙 (yoneda.obj U)) (F.overYonedaObj (J := J)).hom :=
-  OverShriek.presheafUnitIsoApp F.presheaf
+    F.presheaf ≅ CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj U)) (F.overYonedaObj (J := J)).hom :=
+  CategoryTheory.OverShriek.presheafUnitIsoApp F.presheaf
 
 end PseudoTorsor
 
 end
+end Stacks

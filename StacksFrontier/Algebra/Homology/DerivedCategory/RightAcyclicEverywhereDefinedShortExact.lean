@@ -31,11 +31,13 @@ read off it through [Stacks, Tag 015C].
 * [Stacks, Tag 015C], [Stacks, Tag 05TD], [Stacks, Tag 0152], [Stacks, Tag 05SV]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+open _root_.CategoryTheory Limits Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open _root_.DerivedCategory
 
@@ -83,14 +85,14 @@ attribute [local instance] natTransCommShiftTotalRightDerivedUnit
 
 /-- An everywhere defined `RF` is an exact functor. -/
 private lemma isTriangulated_totalRightDerived
-    (hF : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) :
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) :
     ((F.mapHomotopyCategoryPlus ⋙ Plus.Qh).totalRightDerived Plus.Qh
       (HomotopyCategory.Plus.quasiIso C)).IsTriangulated := by
   have : (HomotopyCategory.Plus.quasiIso C).IsCompatibleWithTriangulation := by
     rw [HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]
     infer_instance
-  have hsat : (HomotopyCategory.Plus.quasiIso C).IsSaturated := by
+  have hsat : (MorphismProperty.IsSaturated (HomotopyCategory.Plus.quasiIso C)) := by
     have hleft : (HomotopyCategory.Plus.quasiIso C).HasLeftCalculusOfFractions := by
       rw [HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]
       infer_instance
@@ -115,9 +117,9 @@ private lemma isTriangulated_totalRightDerived
 `H ⁰` of the unit of `RF` at the complexes `A[0]`, conjugated by the identifications of its source
 with `F` and of its target with `R ⁰ F`. -/
 private noncomputable def isoTotalRightDerivedPlusHomologyZero [PreservesFiniteLimits F]
-    (hF : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C)) :
-    F ≅ F.totalRightDerivedPlusHomology 0 :=
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C))) :
+    F ≅ (totalRightDerivedPlusHomology F 0) :=
   haveI : IsIso (Functor.whiskerRight (Functor.whiskerLeft
       (HomotopyCategory.Plus.singleFunctor C 0)
       ((F.mapHomotopyCategoryPlus ⋙ Plus.Qh).totalRightDerivedUnit Plus.Qh
@@ -129,7 +131,7 @@ private noncomputable def isoTotalRightDerivedPlusHomologyZero [PreservesFiniteL
       fun A ↦ isIso_homologyFunctor_map_app_of_isRightDerivable F _ _ hF A
     NatIso.isIso_of_isIso_app _
   (Functor.isoWhiskerRight (mapSingleFunctorCompQhIso F) (Plus.homologyFunctor D 0) ≪≫
-      Functor.isoWhiskerLeft F (Plus.singleFunctorCompHomologyFunctorIso 0) ≪≫
+      Functor.isoWhiskerLeft F (DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso 0) ≪≫
       F.rightUnitor).symm ≪≫
     asIso (Functor.whiskerRight (Functor.whiskerLeft (HomotopyCategory.Plus.singleFunctor C 0)
       ((F.mapHomotopyCategoryPlus ⋙ Plus.Qh).totalRightDerivedUnit Plus.Qh
@@ -139,8 +141,8 @@ private noncomputable def isoTotalRightDerivedPlusHomologyZero [PreservesFiniteL
         (HomotopyCategory.Plus.quasiIso C) ⋙ Plus.homologyFunctor D 0)).symm
 
 variable {S : ShortComplex C} (hS : S.ShortExact)
-  (hF : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivable
-    (HomotopyCategory.Plus.quasiIso C))
+  (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+    (HomotopyCategory.Plus.quasiIso C)))
 
 include hS hF
 
@@ -161,18 +163,18 @@ private lemma exists_derivedTriangle :
 
 /-- Exactness at `R ⁱ F(B)`: if `R ⁱ F(A) = 0` and `R ⁱ F(C) = 0` then `R ⁱ F(B) = 0`. -/
 private lemma isZero_X₂ (i : ℤ)
-    (h₁ : IsZero ((F.totalRightDerivedPlusHomology i).obj S.X₁))
-    (h₃ : IsZero ((F.totalRightDerivedPlusHomology i).obj S.X₃)) :
-    IsZero ((F.totalRightDerivedPlusHomology i).obj S.X₂) := by
+    (h₁ : IsZero (((totalRightDerivedPlusHomology F i)).obj S.X₁))
+    (h₃ : IsZero (((totalRightDerivedPlusHomology F i)).obj S.X₃)) :
+    IsZero (((totalRightDerivedPlusHomology F i)).obj S.X₂) := by
   obtain ⟨δ, hT⟩ := exists_derivedTriangle F hS hF
   exact ((Plus.homologyFunctor D 0).homologySequence_exact₂ _ hT i).isZero_X₂_iff.2
     ⟨h₁.eq_of_src _ _, h₃.eq_of_tgt _ _⟩
 
 /-- Exactness at `R ⁱ F(C)`: if `R ⁱ F(B) = 0` and `R ⁱ⁺¹ F(A) = 0` then `R ⁱ F(C) = 0`. -/
 private lemma isZero_X₃ (i : ℤ)
-    (h₂ : IsZero ((F.totalRightDerivedPlusHomology i).obj S.X₂))
-    (h₁ : IsZero ((F.totalRightDerivedPlusHomology (i + 1)).obj S.X₁)) :
-    IsZero ((F.totalRightDerivedPlusHomology i).obj S.X₃) := by
+    (h₂ : IsZero (((totalRightDerivedPlusHomology F i)).obj S.X₂))
+    (h₁ : IsZero (((totalRightDerivedPlusHomology F (i + 1))).obj S.X₁)) :
+    IsZero (((totalRightDerivedPlusHomology F i)).obj S.X₃) := by
   obtain ⟨δ, hT⟩ := exists_derivedTriangle F hS hF
   exact ((Plus.homologyFunctor D 0).homologySequence_exact₃ _ hT i (i + 1) rfl).isZero_X₂_iff.2
     ⟨h₂.eq_of_src _ _, h₁.eq_of_tgt _ _⟩
@@ -180,9 +182,9 @@ private lemma isZero_X₃ (i : ℤ)
 /-- `R ⁿ F(B) ⟶ R ⁿ F(C)` is epi exactly when the connecting morphism `R ⁿ F(C) ⟶ R ⁿ⁺¹ F(A)`
 of the long exact sequence vanishes, and then `R ⁿ⁺¹ F(B) = 0` forces `R ⁿ⁺¹ F(A) = 0`. -/
 private lemma isZero_X₁ (n : ℤ)
-    (hg : Epi ((F.totalRightDerivedPlusHomology n).map S.g))
-    (h₂ : IsZero ((F.totalRightDerivedPlusHomology (n + 1)).obj S.X₂)) :
-    IsZero ((F.totalRightDerivedPlusHomology (n + 1)).obj S.X₁) := by
+    (hg : Epi (((totalRightDerivedPlusHomology F n)).map S.g))
+    (h₂ : IsZero (((totalRightDerivedPlusHomology F (n + 1))).obj S.X₂)) :
+    IsZero (((totalRightDerivedPlusHomology F (n + 1))).obj S.X₁) := by
   obtain ⟨δ, hT⟩ := exists_derivedTriangle F hS hF
   exact ((Plus.homologyFunctor D 0).homologySequence_exact₁ _ hT n (n + 1) rfl).isZero_X₂_iff.2
     ⟨((Plus.homologyFunctor D 0).homologySequence_epi_shift_map_mor₂_iff _ hT n (n + 1) rfl).1 hg,
@@ -190,8 +192,8 @@ private lemma isZero_X₁ (n : ℤ)
 
 /-- `R ⁿ F(B) ⟶ R ⁿ F(C)` is epi as soon as `R ⁿ⁺¹ F(A) = 0`. -/
 private lemma epi_map_g (n : ℤ)
-    (h₁ : IsZero ((F.totalRightDerivedPlusHomology (n + 1)).obj S.X₁)) :
-    Epi ((F.totalRightDerivedPlusHomology n).map S.g) := by
+    (h₁ : IsZero (((totalRightDerivedPlusHomology F (n + 1))).obj S.X₁)) :
+    Epi (((totalRightDerivedPlusHomology F n)).map S.g) := by
   obtain ⟨δ, hT⟩ := exists_derivedTriangle F hS hF
   exact ((Plus.homologyFunctor D 0).homologySequence_epi_shift_map_mor₂_iff _ hT n (n + 1)
     rfl).2 (h₁.eq_of_tgt _ _)
@@ -220,22 +222,22 @@ public theorem rightAcyclic_and_shortExact_map_of_shortExact_of_isRightDerivable
     [PreservesFiniteLimits F]
     [(F.mapHomotopyCategoryPlus ⋙ Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso C)]
-    (hF : (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).IsRightDerivable
-      (HomotopyCategory.Plus.quasiIso C))
+    (hF : (IsRightDerivable (F.mapHomotopyCategoryPlus ⋙ Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso C)))
     (S : ShortComplex C) (hS : S.ShortExact) :
-    (F.rightAcyclic S.X₁ → F.rightAcyclic S.X₃ →
-        F.rightAcyclic S.X₂ ∧ (S.map F).ShortExact) ∧
-      (F.rightAcyclic S.X₁ → F.rightAcyclic S.X₂ →
-        F.rightAcyclic S.X₃ ∧ (S.map F).ShortExact) ∧
-      (F.rightAcyclic S.X₂ → F.rightAcyclic S.X₃ → Epi (F.map S.g) →
-        F.rightAcyclic S.X₁ ∧ (S.map F).ShortExact) := by
+    ((rightAcyclic F S.X₁) → (rightAcyclic F S.X₃) →
+        (rightAcyclic F S.X₂) ∧ (S.map F).ShortExact) ∧
+      ((rightAcyclic F S.X₁) → (rightAcyclic F S.X₂) →
+        (rightAcyclic F S.X₃) ∧ (S.map F).ShortExact) ∧
+      ((rightAcyclic F S.X₂) → (rightAcyclic F S.X₃) → Epi (F.map S.g) →
+        (rightAcyclic F S.X₁) ∧ (S.map F).ShortExact) := by
   -- [Stacks, Tag 015C] part (2): for a left exact `F`, right acyclicity is the vanishing of
   -- `R ⁱ F` in positive degrees.
   have hac := fun A : C ↦
     (rightAcyclic_iff_isIso_and_isZero_totalRightDerivedPlusHomology F hF A).2 ‹_›
   have he := isoTotalRightDerivedPlusHomologyZero F hF
   -- `F(B) ⟶ F(C)` is epi as soon as `R ¹ F(A) = 0`.
-  have hepi : IsZero ((F.totalRightDerivedPlusHomology 1).obj S.X₁) → Epi (F.map S.g) :=
+  have hepi : IsZero (((totalRightDerivedPlusHomology F 1)).obj S.X₁) → Epi (F.map S.g) :=
     fun h ↦ (epi_map_iff_of_natIso' he S.g).2 (epi_map_g F hS hF 0 h)
   -- A left exact `F` takes `S` to a short exact sequence as soon as `F(B) ⟶ F(C)` is epi.
   have shortExact_map : Epi (F.map S.g) → (S.map F).ShortExact := fun hg ↦
@@ -257,3 +259,4 @@ public theorem rightAcyclic_and_shortExact_map_of_shortExact_of_isRightDerivable
 end CategoryTheory.Functor
 
 end
+end Stacks

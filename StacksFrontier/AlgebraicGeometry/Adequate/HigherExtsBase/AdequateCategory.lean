@@ -41,9 +41,10 @@ the inclusion exact, is not asserted here.
 * [Stacks Project, Tag 06V3](https://stacks.math.columbia.edu/tag/06V3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped ZeroObject
 
 universe u v w
@@ -96,3 +97,4 @@ public instance preservesMonomorphisms_ι_adequate :
 end AdequateFunctor
 
 end
+end Stacks

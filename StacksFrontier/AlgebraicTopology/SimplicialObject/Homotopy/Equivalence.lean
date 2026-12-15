@@ -73,6 +73,7 @@ a homotopy equivalence.
 * [Stacks, Tag 019N](https://stacks.math.columbia.edu/tag/019N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
@@ -106,8 +107,9 @@ its complement, with the face and degeneracy identities between them. They are M
 cut point. -/
 
 namespace SSet.IntervalSimplex
+open scoped _root_.SSet
 
-open CategoryTheory Opposite Simplicial SSet
+open _root_.CategoryTheory Opposite Simplicial SSet _root_.SSet
 
 /-- The vertex `Fin.succAbove i k` as a natural number: `k` below `i`, and `k + 1` from `i` on. -/
 public lemma val_succAbove {n : ℕ} (i : Fin (n + 2)) (k : Fin (n + 1)) :
@@ -266,7 +268,7 @@ end SSet.IntervalSimplex
 
 section Cylinder
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet SSet.IntervalSimplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial SSet _root_.SSet SSet.IntervalSimplex
 
 /-! #### Pointwise operations on the simplices of `Δ[1]` -/
 
@@ -464,6 +466,7 @@ private noncomputable def cylinderHomotopy (o : Fin 2 →o Fin 2 →o Fin 2) (f 
 end
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C] {U X : SimplicialObject C}
 
@@ -495,7 +498,7 @@ public theorem homotopyEquivalence_proj_cylinder
     (he₀ : ∀ m : SimplexCategoryᵒᵖ, e₀.app m = ι m (stdSimplex.const 1 0 m))
     (he₁ : ∀ m : SimplexCategoryᵒᵖ, e₁.app m = ι m (stdSimplex.const 1 1 m)) :
     (e₀ ≫ π = 𝟙 U ∧ e₁ ≫ π = 𝟙 U) ∧
-      Nonempty (Homotopy (π ≫ e₀) (𝟙 X)) ∧ Nonempty (Homotopy (𝟙 X) (π ≫ e₁)) := by
+      Nonempty (CategoryTheory.SimplicialObject.Homotopy (π ≫ e₀) (𝟙 X)) ∧ Nonempty (CategoryTheory.SimplicialObject.Homotopy (𝟙 X) (π ≫ e₁)) := by
   refine ⟨⟨?_, ?_⟩,
     ⟨cylinderHomotopy (ι := ι) (hX := hX) (hι := hι) (o := minHom)
       (f := π ≫ e₀) (g := 𝟙 X) ?_ ?_⟩,
@@ -521,7 +524,7 @@ end Cylinder
 
 section CechNerve
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet.IntervalSimplex
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial SSet.IntervalSimplex
 
 /-! #### The two morphisms attached to the vertices of the interval -/
 
@@ -569,14 +572,14 @@ private lemma selfMap_π {n : ℕ} (α : Fin (n + 1) → Fin 2) (i : Fin (n + 1)
 
 /-- The self map attached to the constant function `0` is the identity. -/
 private lemma selfMap_const_zero {n : ℕ} : selfMap F hF (fun _ : Fin (n + 1) => 0) = 𝟙 _ := by
-  refine WidePullback.hom_ext_of_π _ _ fun i => ?_
+  refine Limits.WidePullback.hom_ext_of_π _ _ fun i => ?_
   rw [selfMap_π, Category.id_comp, leg_zero, Category.comp_id]
 
 /-- The self map attached to the constant function `1` is the degree `n` component of the
 morphism of Čech nerves induced by `F`. -/
 private lemma selfMap_const_one {n : ℕ} :
     selfMap F hF (fun _ : Fin (n + 1) => 1) = (Arrow.mapCechNerve F).app (op ⦋n⦌) := by
-  refine WidePullback.hom_ext_of_π _ _ fun i => ?_
+  refine Limits.WidePullback.hom_ext_of_π _ _ fun i => ?_
   rw [selfMap_π, leg_one, Arrow.mapCechNerve_app, WidePullback.lift_π]
 
 /-- Reindexing the Čech nerve along `φ` turns the self map attached to `α` into the one
@@ -585,7 +588,7 @@ private lemma selfMap_comp_map {n m : ℕ} (φ : (⦋m⦌ : SimplexCategory) ⟶
     (α : Fin (n + 1) → Fin 2) :
     selfMap F hF α ≫ f.cechNerve.map φ.op
       = f.cechNerve.map φ.op ≫ selfMap F hF (α ∘ φ.toOrderHom) := by
-  refine WidePullback.hom_ext_of_π _ _ fun i => ?_
+  refine Limits.WidePullback.hom_ext_of_π _ _ fun i => ?_
   simp [Arrow.cechNerve_map, selfMap_π]
 
 private lemma selfMap_comp_δ {n : ℕ} (i : Fin (n + 2)) (α : Fin (n + 2) → Fin 2) :
@@ -706,6 +709,7 @@ private noncomputable def cechHomotopy :
 end
 
 namespace CategoryTheory.Arrow
+open scoped _root_.CategoryTheory.Arrow
 
 variable {C : Type u} [Category.{v} C]
 
@@ -725,7 +729,7 @@ endomorphism of the arrow `f` with `f ≫ F.right = f`, so that the induced self
 public theorem nonempty_homotopy_mapCechNerve_id {f : Arrow C}
     [∀ n : ℕ, HasWidePullback f.right (fun _ : Fin (n + 1) => f.left) fun _ => f.hom]
     (F : f ⟶ f) (hF : f.hom ≫ F.right = f.hom) :
-    Nonempty (SimplicialObject.Homotopy (mapCechNerve F) (𝟙 f.cechNerve)) :=
+    Nonempty (SimplicialObject.Homotopy (CategoryTheory.Arrow.mapCechNerve F) (𝟙 f.cechNerve)) :=
   ⟨cechHomotopy F hF⟩
 
 /-- **Stacks 019P.** Let `f : Y ⟶ X` be an arrow of a category `C` whose iterated fibre products
@@ -752,17 +756,17 @@ public theorem nonempty_homotopy_mapCechNerve_id_and_homotopyEquivalences {f : A
     [∀ n : ℕ, HasWidePullback f.right (fun _ : Fin (n + 1) => f.left) fun _ => f.hom]
     (s : f.right ⟶ f.left) (hs : s ≫ f.hom = 𝟙 f.right) :
     (∀ (n : ℕ) (i : Fin (n + 1)),
-      (mapCechNerve (homMk (f.hom ≫ s) (𝟙 f.right) (by simp [hs]))).app (op ⦋n⦌) ≫
+      (CategoryTheory.Arrow.mapCechNerve (CategoryTheory.Arrow.homMk (f.hom ≫ s) (𝟙 f.right) (by simp [hs]))).app (op ⦋n⦌) ≫
           WidePullback.π (fun _ : Fin (n + 1) => f.hom) i =
         WidePullback.π (fun _ : Fin (n + 1) => f.hom) i ≫ f.hom ≫ s) ∧
       Nonempty (SimplicialObject.Homotopy
-        (mapCechNerve (homMk (f.hom ≫ s) (𝟙 f.right) (by simp [hs]))) (𝟙 f.cechNerve)) ∧
+        (CategoryTheory.Arrow.mapCechNerve (CategoryTheory.Arrow.homMk (f.hom ≫ s) (𝟙 f.right) (by simp [hs]))) (𝟙 f.cechNerve)) ∧
       SimplicialObject.homotopyEquivalences C f.augmentedCechNerve.hom := by
   refine ⟨fun n i => ?_,
-    nonempty_homotopy_mapCechNerve_id (homMk (f.hom ≫ s) (𝟙 f.right) (by simp [hs])) (by simp), ?_⟩
-  · rw [mapCechNerve_app, WidePullback.lift_π]
+    nonempty_homotopy_mapCechNerve_id (CategoryTheory.Arrow.homMk (f.hom ≫ s) (𝟙 f.right) (by simp [hs])) (by simp), ?_⟩
+  · rw [CategoryTheory.Arrow.mapCechNerve_app, WidePullback.lift_π]
     rfl
-  · let ed := AugmentedCechNerve.extraDegeneracy f ⟨s, hs⟩
+  · let ed := CategoryTheory.Arrow.AugmentedCechNerve.extraDegeneracy f ⟨s, hs⟩
     exact ⟨ed.section_, Relation.EqvGen.rel _ _ ⟨ed.homotopy⟩, ed.section_comp_hom ▸ .refl _⟩
 
 end CategoryTheory.Arrow
@@ -773,7 +777,7 @@ end CechNerve
 
 section StdSimplexContraction
 
-open CategoryTheory MonoidalCategory Opposite Simplicial SSet.stdSimplex
+open CategoryTheory _root_.CategoryTheory MonoidalCategory Opposite Simplicial _root_.SSet.stdSimplex
 
 /-- The contraction of `Δ[m]` onto its last vertex: the morphism `Δ[m] ⊗ Δ[1] ⟶ Δ[m]` sending
 a pair `(φ, α)` of maps `⦋n⦌ ⟶ ⦋m⦌`, `⦋n⦌ ⟶ ⦋1⦌` to `k ↦ if α k = 0 then φ k else m`. -/
@@ -825,6 +829,7 @@ private noncomputable def lastVertexHomotopy (m : ℕ) : SSet.Homotopy (𝟙 (Δ
     exact z.1.property.elim
 
 namespace SSet.stdSimplex
+open scoped _root_.SSet
 
 /-- The standard simplex `Δ[m]` is homotopy equivalent to `Δ[0]`. The unique morphism
 `f : Δ[m] ⟶ Δ[0]` is a homotopy equivalence of simplicial objects ([Stacks, Tag 019N]): a
@@ -853,7 +858,7 @@ end StdSimplexContraction
 
 section Products
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 section
 
@@ -1021,6 +1026,7 @@ private lemma eqvGen_piMap_comp_id [Finite T] (p : ∀ t, P ⟶ X t) (q : ∀ t,
 end
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -1048,10 +1054,10 @@ public theorem nonempty_homotopy_and_homotopyEquivalences_of_isLimit
     (hQ : ∀ n : SimplexCategoryᵒᵖ, IsLimit (Fan.mk (Q.obj n) fun t => (q t).app n))
     {a b : ∀ t, X t ⟶ Y t} {f g : P ⟶ Q}
     (hf : ∀ t, f ≫ q t = p t ≫ a t) (hg : ∀ t, g ≫ q t = p t ≫ b t) :
-    ((∀ t, Nonempty (Homotopy (a t) (b t))) → Nonempty (Homotopy f g)) ∧
+    ((∀ t, Nonempty (CategoryTheory.SimplicialObject.Homotopy (a t) (b t))) → Nonempty (CategoryTheory.SimplicialObject.Homotopy f g)) ∧
       ({t | a t ≠ b t}.Finite →
-        (∀ t, Relation.EqvGen (fun u v : X t ⟶ Y t => Nonempty (Homotopy u v)) (a t) (b t)) →
-          Relation.EqvGen (fun u v : P ⟶ Q => Nonempty (Homotopy u v)) f g) ∧
+        (∀ t, Relation.EqvGen (fun u v : X t ⟶ Y t => Nonempty (CategoryTheory.SimplicialObject.Homotopy u v)) (a t) (b t)) →
+          Relation.EqvGen (fun u v : P ⟶ Q => Nonempty (CategoryTheory.SimplicialObject.Homotopy u v)) f g) ∧
       (Finite T → (∀ t, homotopyEquivalences C (a t)) → homotopyEquivalences C f) := by
   have hfa : f = piMap p q hQ a := eq_piMap p q hQ hf
   have hgb : g = piMap p q hQ b := eq_piMap p q hQ hg
@@ -1069,3 +1075,4 @@ end CategoryTheory.SimplicialObject
 end Products
 
 end
+end Stacks

@@ -97,7 +97,7 @@ theorem isIso_of_bijective_chowMap_tensorHom_h {M N : ChowMotiveCat k} (c : M ‚ü
   -- `MonoidalCategoryStruct`; the statement elaborates it through the direct instance. The two
   -- are the same by definition, and rewriting first keeps the unifier from unfolding tensors.
   rw [show (MonoidalCategory.toMonoidalCategoryStruct : MonoidalCategoryStruct (ChowMotiveCat k)) =
-    GradedCategory.TwistedKaroubi.monoidalCategoryStruct from rfl]
+    CategoryTheory.GradedCategory.TwistedKaroubi.monoidalCategoryStruct from rfl]
   exact hc X i
 
 end Stacks.WeilCohomology.ChowMotiveCat

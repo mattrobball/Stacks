@@ -107,7 +107,7 @@ It is irreducible so that downstream definitional unfolding stops at it; use
 `universalCohomologyDeltaFunctor_eq` to unfold it. -/
 @[irreducible]
 def universalCohomologyDeltaFunctor (R : Sheaf J RingCat.{u}) :
-    DeltaFunctor (SheafOfModules.{u} R)
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} R)
       (ModuleCat.{u} (RingCat.sectionsSubring R.obj)) :=
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives (globalSectionsFunctor R)
 
@@ -131,7 +131,7 @@ theorem universalCohomologyDeltaFunctor_functor (R : Sheaf J RingCat.{u}) (n : �
 `δ`-functor of global sections along the identification of its functors gives the canonical
 connecting map. -/
 private theorem transported_δ_eq_canonical (R : Sheaf J RingCat.{u})
-    (H : DeltaFunctor (SheafOfModules.{u} R) (ModuleCat.{u} (RingCat.sectionsSubring R.obj)))
+    (H : CategoryTheory.DeltaFunctor (SheafOfModules.{u} R) (ModuleCat.{u} (RingCat.sectionsSubring R.obj)))
     (hH : H = Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
       (globalSectionsFunctor R))
     (hf : ∀ n, H.functor n = cohomologyFunctor R n)
@@ -156,7 +156,7 @@ def cohomologyZeroMap (R : Sheaf J RingCat.{u}) :
 /-- The cohomological `δ`-functor `n ↦ Ext^n(O, -)` on sheaves of modules, with the Yoneda
 connecting maps. -/
 def extDeltaFunctorForUnit (R : Sheaf J RingCat.{u}) :
-    DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} where
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} where
   functor n := extFunctorObj (SheafOfModules.unit R) n
   δ hS n := AddCommGrpCat.ofHom
     ((hS.map_of_exact (𝟭 (SheafOfModules.{u} R))).extClass.postcomp
@@ -245,7 +245,7 @@ instance moduleToLiftedAddCommGrp_preservesFiniteColimits (R : Sheaf J RingCat.{
 /-- The cohomology `δ`-functor of Stacks 071H, pushed forward into abelian groups one universe
 up so that it can be compared with `Ext`. -/
 def cohomologyDeltaFunctorAddCommGrp (R : Sheaf J RingCat.{u}) :
-    DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} where
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} where
   functor n := (universalCohomologyDeltaFunctor R).functor n ⋙ moduleToLiftedAddCommGrp R
   additive n := by
     have := (universalCohomologyDeltaFunctor R).additive n
@@ -287,7 +287,7 @@ def cohomologyDeltaFunctorAddCommGrp (R : Sheaf J RingCat.{u}) :
 /-- `Ext^n(O, -)` vanishes on injectives for `n > 0`, so it is a universal `δ`-functor. -/
 theorem extDeltaFunctorForUnit_isUniversal (R : Sheaf J RingCat.{u}) :
     (extDeltaFunctorForUnit R).IsUniversal := by
-  apply DeltaFunctor.isUniversal_of_isZero_injective
+  apply CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective
   intro n I hI
   exact AddCommGrpCat.isZero_iff_subsingleton.mpr
     (subsingleton_of_forall_eq 0 (fun e => Ext.eq_zero_of_injective e))
@@ -295,7 +295,7 @@ theorem extDeltaFunctorForUnit_isUniversal (R : Sheaf J RingCat.{u}) :
 /-- Higher cohomology vanishes on injectives, so the cohomology `δ`-functor is universal. -/
 theorem cohomologyDeltaFunctorAddCommGrp_isUniversal (R : Sheaf J RingCat.{u}) :
     (cohomologyDeltaFunctorAddCommGrp R).IsUniversal := by
-  apply DeltaFunctor.isUniversal_of_isZero_injective
+  apply CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective
   intro n I hI
   change IsZero ((moduleToLiftedAddCommGrp R).obj
     (((universalCohomologyDeltaFunctor R).functor (n + 1)).obj I))
@@ -393,11 +393,11 @@ def extCohomologyDeltaIso (R : Sheaf J RingCat.{u}) :
     extDeltaFunctorForUnit R ≅ cohomologyDeltaFunctorAddCommGrp R := by
   have := extDeltaFunctorForUnit_isUniversal R
   have := cohomologyDeltaFunctorAddCommGrp_isUniversal R
-  exact DeltaFunctor.IsUniversal.isoOfIso (extCohomologyDeltaZeroIso R)
+  exact CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (extCohomologyDeltaZeroIso R)
 
 /-- Evaluating a `δ`-functor in degree one at a fixed object. -/
 def deltaFunctorEvalOne (R : Sheaf J RingCat.{u}) (M : SheafOfModules.{u} R) :
-    DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} ⥤
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} ⥤
       AddCommGrpCat.{u + 1} where
   obj F := (F.functor 1).obj M
   map η := (η.app 1).app M
@@ -451,7 +451,7 @@ theorem extOneEquivFirstCohomology_extClass (R : Sheaf J RingCat.{u})
     have := cohomologyDeltaFunctorAddCommGrp_isUniversal R
     have hd0 : d.hom.app 0 = (extCohomologyDeltaZeroIso R).hom := by
       dsimp [d, extCohomologyDeltaIso]
-      exact DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
+      exact CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
     rw [hd0]
     have hExt : Ext.addEquiv₀ (Ext.mk₀ (𝟙 (SheafOfModules.unit R))) =
         𝟙 (SheafOfModules.unit R) := by
@@ -520,7 +520,7 @@ theorem extOneEquivFirstCohomology_unique (R : Sheaf J RingCat.{u})
     e = extOneEquivFirstCohomology R M := by
   ext ξ
   obtain ⟨E, f, g, w, hS, hξ⟩ :=
-    (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (SheafOfModules.{u} R) (SheafOfModules.unit R) M).1 ξ
   rw [← hξ]
   exact (he E f g w hS).trans (extOneEquivFirstCohomology_extClass R M E f g w hS).symm
@@ -562,7 +562,7 @@ theorem extOneEquivFirstCohomology_unique_coboundary (R : Sheaf J RingCat.{u})
     e = extOneEquivFirstCohomology R M := by
   ext ξ
   obtain ⟨E, f, g, w, hS, hξ⟩ :=
-    (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (SheafOfModules.{u} R) (SheafOfModules.unit R) M).1 ξ
   rw [← hξ]
   exact (he E f g w hS).trans

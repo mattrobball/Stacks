@@ -39,15 +39,17 @@ diagonal property under isomorphisms.
 * [Stacks Project, Tag 03HL](https://stacks.math.columbia.edu/tag/03HL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
     {f : X ⟶ Y}
 
 namespace HilbertPresheafModel
@@ -70,7 +72,7 @@ theorem isSeparated_toBase_iff (M : HilbertPresheafModel f) :
     IsSeparated B S hS M.toBase ↔ IsSeparatedULift.{u + 1} B S hS (hilbertPresheafToBase f) := by
   rw [← isSeparatedULift_whiskerRight_iff.{u + 1} B S hS M.toBase, M.whiskerRight_toBase]
   exact ((MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}).diagonal.cancel_left_of_respectsIso
       M.iso.hom (hilbertPresheafToBase f)
 
@@ -79,3 +81,4 @@ end HilbertPresheafModel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

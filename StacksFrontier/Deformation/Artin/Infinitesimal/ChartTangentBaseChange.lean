@@ -23,10 +23,11 @@ groupoid of the chart through the identity of `w` (as produced, after a refineme
 This is Stacks 0DNT at a chart point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open scoped _root_.TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 open AlgebraicGeometry.Stack.GroupoidLift AlgebraicGeometry.Space.ChartDescent
 open AlgebraicGeometry.Stack.GroupoidLift.StackChart
 
@@ -34,10 +35,10 @@ namespace Deformation.Artin.ChartLift
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-  {U₀ : BigFppfOver B S hS} {a : Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
+  {U₀ : AlgebraicGeometry.BigFppfOver B S hS} {a : AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
   {Q : SmallAlg (ringOf B S hS T') B.cutoff} {b : Chart (stackArr a ι) Q.obj}
   {sV tV : P.obj →ₐ[ringOf B S hS T'] Q.obj}
@@ -66,7 +67,7 @@ theorem rel_iff_of_chart {X : SmallAlg (ringOf B S hS T') B.cutoff}
     (hv : b.app X v = Arr.idt w) (M : SiteModule X.obj B)
     {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] (sqzAlgOf X M).obj}
     (h₁ : (sqzEOf X M).q.hom.hom.comp ℓ₁ = w) :
-    Rel (stackGroupoid a ι) (sqzEOf X M) w ℓ₁ ℓ₂ ↔ ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
+    AlgebraicGeometry.Stack.GroupoidLift.Rel (stackGroupoid a ι) (sqzEOf X M) w ℓ₁ ℓ₂ ↔ ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
       AlgebraicGeometry.Stack.GroupoidLift.S (stackGroupoid a ι) (sqzEOf X M) w :=
   rel_iff_mem_S (G := stackGroupoid a ι) b hb sV tV hsV htV hv h₁
 
@@ -138,7 +139,7 @@ section BaseChange
 
 variable {X Y : SmallAlg (ringOf B S hS T') B.cutoff} {w : P.obj →ₐ[ringOf B S hS T'] X.obj}
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- The first coordinate of `sqzTensorLift` on a pure tensor. -/
 theorem fst_sqzTensorLift_tmul (g : X ⟶ Y) {M : ModuleCat.{u} X.obj} {N : ModuleCat.{u} Y.obj}
     (ψ : M ⟶ (ModuleCat.restrictScalars (g.hom.hom : X.obj →+* Y.obj)).obj N)
@@ -170,14 +171,14 @@ theorem isTangentBaseChangeIso_chart_of_algebraMap (g : X ⟶ Y) [Algebra X.obj 
     (hψa : ∀ m, (ψa.hom m : N.obj) = ψ.hom m)
     (hf : Spec.map (CommRingCat.ofHom (algebraMap X.obj Y.obj)) ≫ toSOf X = toSOf Y)
     (hφ : 𝒳.val.p.IsHomLift (algebraOverMapOfRingHom (algebraMap X.obj Y.obj) B S hS (toSOf X)
-      (toSOf Y) (contains_spec X) (contains_spec Y) hf) (trans a ι g w))
+      (toSOf Y) (contains_spec X) (contains_spec Y) hf) (StackChart.trans a ι g w))
     {F : Type u} [CommRing F] [Algebra (ringOf B S hS T') F] [Module.Flat (ringOf B S hS T') F]
     (j : F →ₐ[ringOf B S hS T'] Y.obj)
     (hL : Function.Bijective (sqzTensorLift g ψ (card_sqz_lt M) (card_sqz_lt N) j))
     [Module.FinitePresentation P.obj Ω[P.obj⁄ringOf B S hS T']]
     [Module.FinitePresentation Q.obj Ω[Q.obj⁄ringOf B S hS T']]
     {v : Q.obj →ₐ[ringOf B S hS T'] X.obj} (hv : b.app X v = Arr.idt w)
-    (ha : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
+    (ha : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
     (hι : ∀ {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
       (m' : specOver C' ⟶ U₀) (u : P.obj →ₐ[ringOf B S hS T'] C.obj),
       specOverMap e.q ≫ m' = specOverMap (SmallAlg.homMk u) ≫ ι →
@@ -187,7 +188,7 @@ theorem isTangentBaseChangeIso_chart_of_algebraMap (g : X ⟶ Y) [Algebra X.obj 
       (ξ_obj a ι w))
     (Gy : TangentFunctorData Y.obj B S hS (toSOf Y) (contains_spec Y) 𝒳.val.p
       (ξ a ι (g.hom.hom.comp w)) (ξ_obj a ι (g.hom.hom.comp w))) :
-    IsTangentBaseChangeIso 𝒳.property hf (trans a ι g w) hφ Fx Gy ψa := by
+    IsTangentBaseChangeIso 𝒳.property hf (StackChart.trans a ι g w) hφ Fx Gy ψa := by
   have hrel := fun M {ℓ₁ ℓ₂} h₁ ↦ Function.const ((sqzEOf X M).q.hom.hom.comp ℓ₂ = w)
     (rel_iff_of_chart hb hsV htV hv M (ℓ₁ := ℓ₁) (ℓ₂ := ℓ₂) h₁)
   have hrel' := fun N {ℓ₁ ℓ₂} h₁ ↦
@@ -200,23 +201,23 @@ theorem isTangentBaseChangeIso_chart_of_algebraMap (g : X ⟶ Y) [Algebra X.obj 
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   let μ : ↥(Fx.functor.obj M) →ₗ[X.obj] ↥(Gy.functor.obj N) :=
     { toFun := tangentPullbackHom (algebraMap X.obj Y.obj) hf 𝒳.property
-        (trans a ι g w) hφ Fx Gy ψa
-      map_add' := map_add _
+        (StackChart.trans a ι g w) hφ Fx Gy ψa
+      map_add' := _root_.map_add _
       map_smul' := fun r t ↦ (tangentPullbackHom (algebraMap X.obj Y.obj) hf
-        𝒳.property (trans a ι g w) hφ Fx Gy ψa).map_smulₛₗ r t }
+        𝒳.property (StackChart.trans a ι g w) hφ Fx Gy ψa).map_smulₛₗ r t }
   -- `T_x` as an `A'`-module, and its identification with `Mod w` as an `A'`-linear equivalence.
   let : Module (ringOf B S hS T') ↥(Fx.functor.obj M) :=
     Module.compHom _ (algebraMap (ringOf B S hS T') X.obj)
   let Φx := tangentToMod M hrel ha hι Fx
   let Φy := tangentToMod N hrel' ha hι Gy
-  let ΦxA : ↥(Fx.functor.obj M) ≃ₗ[ringOf B S hS T'] Mod (stackGroupoid a ι) (sqzEOf X M) w :=
+  let ΦxA : ↥(Fx.functor.obj M) ≃ₗ[ringOf B S hS T'] AlgebraicGeometry.Stack.GroupoidLift.Mod (stackGroupoid a ι) (sqzEOf X M) w :=
     { Φx with
       map_add' := tangentToMod_add M hrel ha hι Fx
       map_smul' := fun r z ↦ by
         change Φx (algebraMap (ringOf B S hS T') X.obj r • z) = r • Φx z
         rw [tangentToMod_smul]
         rfl }
-  let ΦyA : ↥(Gy.functor.obj N) ≃+ Mod (stackGroupoid a ι) (sqzEOf Y N) (g.hom.hom.comp w) :=
+  let ΦyA : ↥(Gy.functor.obj N) ≃+ AlgebraicGeometry.Stack.GroupoidLift.Mod (stackGroupoid a ι) (sqzEOf Y N) (g.hom.hom.comp w) :=
     { Φy with map_add' := tangentToMod_add N hrel' ha hι Gy }
   have : IsScalarTower (ringOf B S hS T') X.obj ↥(Fx.functor.obj M) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
@@ -254,7 +255,7 @@ theorem isTangentBaseChangeIso_chart_of_algebraMap (g : X ⟶ Y) [Algebra X.obj 
     intro f t
     refine ΦyA.symm_apply_eq.mpr ?_
     change β (f ⊗ₜ Φx t) = Φy (j f • tangentPullbackFun (algebraMap X.obj Y.obj) hf
-      𝒳.property (trans a ι g w) hφ Fx Gy ψa t)
+      𝒳.property (StackChart.trans a ι g w) hφ Fx Gy ψa t)
     have hc := tangentPullbackFun_congr 𝒳.property Fx Gy hg hf (toSOf_comp g) rfl hφ
       (trans_isHomLift a ι g w) ψa ψ hψa t
     exact (hβf f (Φx t)).trans (((congrArg (sqzInl Y N.obj (card_sqz_lt N) (j f) • ·)
@@ -277,7 +278,7 @@ theorem isTangentBaseChangeIso_chart (g : X ⟶ Y) {M : SiteModule X.obj B}
     [Module.FinitePresentation P.obj Ω[P.obj⁄ringOf B S hS T']]
     [Module.FinitePresentation Q.obj Ω[Q.obj⁄ringOf B S hS T']]
     {v : Q.obj →ₐ[ringOf B S hS T'] X.obj} (hv : b.app X v = Arr.idt w)
-    (ha : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
+    (ha : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
     (hι : ∀ {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
       (m' : specOver C' ⟶ U₀) (u : P.obj →ₐ[ringOf B S hS T'] C.obj),
       specOverMap e.q ≫ m' = specOverMap (SmallAlg.homMk u) ≫ ι →
@@ -288,7 +289,7 @@ theorem isTangentBaseChangeIso_chart (g : X ⟶ Y) {M : SiteModule X.obj B}
     (Gy : TangentFunctorData Y.obj B S hS (toSOf Y) (contains_spec Y) 𝒳.val.p
       (ξ a ι (g.hom.hom.comp w)) (ξ_obj a ι (g.hom.hom.comp w))) :
     letI : Algebra X.obj Y.obj := (g.hom.hom : X.obj →+* Y.obj).toAlgebra
-    IsTangentBaseChangeIso 𝒳.property (toSOf_comp g) (trans a ι g w) (trans_isHomLift a ι g w)
+    IsTangentBaseChangeIso 𝒳.property (toSOf_comp g) (StackChart.trans a ι g w) (trans_isHomLift a ι g w)
       Fx Gy ψ :=
   let : Algebra X.obj Y.obj := (g.hom.hom : X.obj →+* Y.obj).toAlgebra
   isTangentBaseChangeIso_chart_of_algebraMap hb hsV htV g rfl ψ ψ (fun _ ↦ rfl) (toSOf_comp g)
@@ -420,3 +421,4 @@ end SqzTensor
 end Deformation.Artin.ChartLift
 
 end
+end Stacks

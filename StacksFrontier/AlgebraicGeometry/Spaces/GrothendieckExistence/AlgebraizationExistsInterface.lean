@@ -20,20 +20,23 @@ here by `AlgebraicGeometry.Space.exists_algebraization`.
 * [Stacks Project, Tag 08BB](https://stacks.math.columbia.edu/tag/08BB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The interface statement `AlgebraicGeometry.Space.CompletionAlgebraizationExists` of the
 existence half of Stacks 08BB holds for every algebraic space. -/
-theorem completionAlgebraizationExists (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem completionAlgebraizationExists (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) : CompletionAlgebraizationExists hZ X :=
   fun hN 𝓘 hI _ _ _ α hα => exists_algebraization B S hS X.obj X.property 𝓘 hI hZ hN α hα
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,7 +39,8 @@ the shape in which the graded pieces of one map assemble into the map itself.
 
 @[expose] public section
 
-open CategoryTheory TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.TensorProduct
 
 namespace Deformation.Examples
 
@@ -174,3 +175,4 @@ public theorem homPiece_isBaseChange
 end ProjectiveGradedAlgebra
 
 end Deformation.Examples
+end Stacks

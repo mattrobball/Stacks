@@ -187,7 +187,7 @@ public def localDegreeOne (m : Γ(F, V)) :
     (schemeSheafGradedAlgebra F (isQuasicoherentPieces_of_isQuasicoherent F)).grading V 1 :=
   ⟨DirectSum.of ((schemeSheafGradedAlgebra F
       (isQuasicoherentPieces_of_isQuasicoherent F)).sectionPieces V) 1
-      ((symmetricAlgebraGen X F).val.app (op V) m),
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F).val.app (op V) m),
     SheafGradedAlgebra.of_mem_grading _ V _⟩
 
 /-- **The dehomogenisation, in degree one, is the trivialised quotient.** This is the dictionary
@@ -469,10 +469,10 @@ public theorem pullbackCongr_hom_pullbackSection_chartDegreeOneSection {Y : Sche
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
             ((schemeSheafGradedAlgebra F
               (isQuasicoherentPieces_of_isQuasicoherent F)).grading V) 1)).val.app (op W)
-        (Scheme.Modules.pullbackSection h _ ⊤ W hW
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection h _ ⊤ W hW
           (Stacks.ProjectiveBundleConormal.chartDegreeOneSection F
             (isQuasicoherentPieces_of_isQuasicoherent F) hV m))
-      = Scheme.Modules.pullbackSection
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection
           (toProj _ (chartFactor _ (localDegreeOne V m₀).property h hg))
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
             ((schemeSheafGradedAlgebra F
@@ -483,9 +483,9 @@ public theorem pullbackCongr_hom_pullbackSection_chartDegreeOneSection {Y : Sche
   (congrArg
       (fun z => ((Scheme.Modules.pullbackCongr
             (toProj_chartFactor _ (localDegreeOne V m₀).property h hg).symm).hom.app _).val.app
-        (op W) (Scheme.Modules.pullbackSection h _ ⊤ W hW z))
+        (op W) (AlgebraicGeometry.Scheme.Modules.pullbackSection h _ ⊤ W hW z))
       (chartDegreeOneSection_eq_degreeSection_localDegreeOne V hV m)).trans
-    (Scheme.Modules.pullbackSection_congr
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection_congr
       (toProj_chartFactor _ (localDegreeOne V m₀).property h hg).symm _ ⊤ W hW hW' _)
 
 end Stacks.RelativeProj

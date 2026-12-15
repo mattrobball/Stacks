@@ -50,9 +50,10 @@ hypothesis `hsm` of the theorems below.
 * [Stacks Project, Tag 0BCL](https://stacks.math.columbia.edu/tag/0BCL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Picard (ofScheme)
 open Stacks.AlgebraicGeometry.ComponentDegrees
   (discreteTopology_of_isProper_of_topologicalKrullDim_le_zero)
@@ -60,6 +61,7 @@ open Stacks.AlgebraicGeometry.ComponentDegrees
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AddSubgroup.torsionBy.zmodModule
 
@@ -68,7 +70,7 @@ attribute [local instance] AddSubgroup.torsionBy.zmodModule
 /-- **The `ℓ`-torsion of the Picard group of a proper scheme of dimension at most zero over a
 field is zero-dimensional**, and in particular finite-dimensional. -/
 theorem finrank_picardTorsion_eq_zero_of_topologicalKrullDim_le_zero (k : Type u) [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     (hdim : topologicalKrullDim (X : Type u) ≤ 0) (ℓ : ℕ) [Fact ℓ.Prime] :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ∧
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) = 0 := by
@@ -106,20 +108,20 @@ theorem finiteDimensional_finrank_torsionBy_of_addEquiv {A : Type*} [AddCommGrou
 an algebraically closed field `K`**, given `Pic(C)[ℓ] ≅ (ℤ/ℓℤ)^{⊕2g(C)}` for every smooth
 projective curve `C` over `K` (`hsm`), `ℓ` being a prime invertible in `K`. -/
 theorem finrank_picardTorsion_eq_two_mul_genus_of_isNormal (K : Type u) [Field K]
-    [IsAlgClosed K] {N : Scheme.{u}} (q : N ⟶ Spec (.of K)) [IsProper q] [IsNormal N]
+    [IsAlgClosed K] {N : AlgebraicGeometry.Scheme.{u}} (q : N ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper q] [IsNormal N]
     (hdim : topologicalKrullDim (N : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : K))
-    (hsm : ∀ (C : Scheme.{u}) (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
+    (hsm : ∀ (C : AlgebraicGeometry.Scheme.{u}) (c : C ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K c] [AlgebraicGeometry.Smooth c]
       [IsProjectiveVariety K c], IsUnit (ℓ : K) →
       Nonempty (Submodule.torsionBy ℤ (ofScheme C) (ℓ : ℤ) ≃+ (Fin (2 * genus c) → ZMod ℓ))) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme N) (ℓ : ℤ)) ∧
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme N) (ℓ : ℤ)) = 2 * genus q := by
   classical
-  have : IsNoetherian N :=
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian q
-      toCompactSpace := QuasiCompact.compactSpace_of_compactSpace q }
+  have : AlgebraicGeometry.IsNoetherian N :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+      toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q }
   have : NoetherianSpace (N : Type u) := inferInstance
   have : Finite (_root_.ConnectedComponents (N : Type u)) :=
-    NoetherianSpace.finite_connectedComponents (N : Type u)
+    TopologicalSpace.NoetherianSpace.finite_connectedComponents (N : Type u)
   let : Fintype (_root_.ConnectedComponents (N : Type u)) := Fintype.ofFinite _
   obtain ⟨U, hUclopen, hUconn, hUmem, hUmk⟩ :
       ∃ U : _root_.ConnectedComponents (N : Type u) → N.Opens,
@@ -127,28 +129,28 @@ theorem finrank_picardTorsion_eq_two_mul_genus_of_isNormal (K : Type u) [Field K
           (∀ x : N, x ∈ U (_root_.ConnectedComponents.mk x)) ∧
           ∀ (c) (x : N), x ∈ U c → _root_.ConnectedComponents.mk x = c :=
     ⟨fun c ↦ ⟨connectedComponent c.out,
-        (isClopen_connectedComponent_of_finite_connectedComponents c.out).2⟩,
-      fun c ↦ isClopen_connectedComponent_of_finite_connectedComponents c.out,
+        (TopologicalSpace.isClopen_connectedComponent_of_finite_connectedComponents c.out).2⟩,
+      fun c ↦ TopologicalSpace.isClopen_connectedComponent_of_finite_connectedComponents c.out,
       fun _ ↦ isConnected_connectedComponent,
       fun _ ↦ _root_.ConnectedComponents.coe_eq_coe'.mp (Quotient.out_eq _).symm,
       fun c _ hx ↦ (_root_.ConnectedComponents.coe_eq_coe'.mpr hx).trans (Quotient.out_eq c)⟩
-  have hci : ∀ c, IsClosedImmersion (U c).ι := fun c ↦
-    IsClosedImmersion.of_isPreimmersion (U c).ι (by
-      rw [Scheme.Opens.range_ι]; exact (hUclopen c).1)
-  have hfin : ∀ c, IsFinite (U c).ι := fun c ↦
-    (IsClosedImmersion.iff_isFinite_and_mono (U c).ι).mp (hci c) |>.1
-  have hpi : ∀ c, IsProper ((U c).ι ≫ q) := fun _ ↦ inferInstance
+  have hci : ∀ c, AlgebraicGeometry.IsClosedImmersion (U c).ι := fun c ↦
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion (U c).ι (by
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact (hUclopen c).1)
+  have hfin : ∀ c, AlgebraicGeometry.IsFinite (U c).ι := fun c ↦
+    (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono (U c).ι).mp (hci c) |>.1
+  have hpi : ∀ c, AlgebraicGeometry.IsProper ((U c).ι ≫ q) := fun _ ↦ inferInstance
   have hconn : ∀ c, ConnectedSpace ((U c).toScheme : Type u) := fun c ↦
     isConnected_iff_connectedSpace.mp (hUconn c)
   have hUdim : ∀ c, topologicalKrullDim ((U c).toScheme : Type u) ≤ 1 := fun c ↦
     (U c).ι.isOpenEmbedding.isEmbedding.isInducing.topologicalKrullDim_le.trans hdim
   have hcover : IsOpenCover U :=
     eq_top_iff.mpr fun x _ ↦ Opens.mem_iSup.mpr ⟨_root_.ConnectedComponents.mk x, hUmem x⟩
-  have hdisj : Pairwise (Function.onFun Disjoint U) := fun c d hcd ↦
+  have hdisj : _root_.Pairwise (Function.onFun Disjoint U) := fun c d hcd ↦
     disjoint_iff.mpr (eq_bot_iff.mpr fun x hx ↦
       absurd ((hUmk c x hx.1).symm.trans (hUmk d x hx.2)) hcd)
-  have hrange : ∀ c, Set.range (U c).ι.base = (U c : Set N) := fun c ↦ Scheme.Opens.range_ι _
-  have hdisjset : Pairwise fun c d ↦
+  have hrange : ∀ c, Set.range (U c).ι.base = (U c : Set N) := fun c ↦ AlgebraicGeometry.Scheme.Opens.range_ι _
+  have hdisjset : _root_.Pairwise fun c d ↦
       Disjoint (Set.range (U c).ι.base) (Set.range (U d).ι.base) := by
     intro c d hcd
     simp only [hrange]
@@ -166,12 +168,12 @@ theorem finrank_picardTorsion_eq_two_mul_genus_of_isNormal (K : Type u) [Field K
       exact finrank_picardTorsion_eq_zero_of_topologicalKrullDim_le_zero K ((U c).ι ≫ q) hz ℓ
     · have hone : topologicalKrullDim ((U c).toScheme : Type u) = 1 :=
         le_antisymm (hUdim c) ((WithBot.one_le_iff_pos _).mpr (lt_of_not_ge hz))
-      have : IsLocallyNoetherian (U c).toScheme :=
-        LocallyOfFiniteType.isLocallyNoetherian ((U c).ι ≫ q)
-      have : IsIntegral (U c).toScheme := Stacks.Chow.isIntegral_of_connectedSpace_of_isNormal
-      have hp : IsProper ((U c).ι ≫ q) := hpi c
+      have : AlgebraicGeometry.IsLocallyNoetherian (U c).toScheme :=
+        AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((U c).ι ≫ q)
+      have : AlgebraicGeometry.IsIntegral (U c).toScheme := Stacks.Chow.isIntegral_of_connectedSpace_of_isNormal
+      have hp : AlgebraicGeometry.IsProper ((U c).ι ≫ q) := hpi c
       have := hp.toUniversallyClosed
-      have hqc : QuasiCompact ((U c).ι ≫ q) :=
+      have hqc : AlgebraicGeometry.QuasiCompact ((U c).ι ≫ q) :=
         AlgebraicGeometry.instQuasiCompactOfUniversallyClosed _
       have : IsVariety K ((U c).ι ≫ q) :=
         { toIsIntegral := inferInstance
@@ -179,7 +181,7 @@ theorem finrank_picardTorsion_eq_two_mul_genus_of_isNormal (K : Type u) [Field K
           toLocallyOfFiniteType := hp.toLocallyOfFiniteType
           toQuasiCompact := hqc }
       have : IsCurve K ((U c).ι ≫ q) := { topologicalKrullDim_eq_one := hone }
-      have : Smooth ((U c).ι ≫ q) := smooth_of_isRegular_of_perfectField K _
+      have : AlgebraicGeometry.Smooth ((U c).ι ≫ q) := smooth_of_isRegular_of_perfectField K _
         (isRegular_of_isNormal_of_topologicalKrullDim_le_one _ hone.le)
       have : IsProjectiveVariety K ((U c).ι ≫ q) :=
         { isProjective := (isProjectiveMorphism_iff_isHQuasiProjective_and_isProper
@@ -201,18 +203,18 @@ over an algebraically closed field `K` and its normalization `Z^ν`, given
 `Pic(C)[ℓ] ≅ (ℤ/ℓℤ)^{⊕2g(C)}` for every smooth projective curve `C` over `K` (`hsm`), `ℓ` being a
 prime invertible in `K`. -/
 theorem rank_picardTorsion_normalizationSchemeOverField_eq_two_mul_geometricGenus (K : Type u)
-    [Field K] [IsAlgClosed K] {Z : Scheme.{u}} (r : Z ⟶ Spec (.of K)) [IsProper r]
+    [Field K] [IsAlgClosed K] {Z : AlgebraicGeometry.Scheme.{u}} (r : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper r]
     (hdim : topologicalKrullDim (Z : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : K))
-    (hsm : ∀ (C : Scheme.{u}) (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
+    (hsm : ∀ (C : AlgebraicGeometry.Scheme.{u}) (c : C ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K c] [AlgebraicGeometry.Smooth c]
       [IsProjectiveVariety K c], IsUnit (ℓ : K) →
       Nonempty (Submodule.torsionBy ℤ (ofScheme C) (ℓ : ℤ) ≃+ (Fin (2 * genus c) → ZMod ℓ))) :
     Module.rank (ZMod ℓ) (AddSubgroup.torsionBy
         (ofScheme (normalizationSchemeOverField K r)) (ℓ : ℤ)) =
       ((2 * geometricGenus K r : ℕ) : Cardinal.{u + 1}) := by
-  have : LocallyOfFiniteType r := IsProper.toLocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType r := AlgebraicGeometry.IsProper.toLocallyOfFiniteType
   have := isFinite_normalizationOverField K r
   have := isDominant_normalizationOverField K r
-  have : IsProper (normalizationOverField K r ≫ r) := isProper_normalizationOverField_comp K r
+  have : AlgebraicGeometry.IsProper (normalizationOverField K r ≫ r) := isProper_normalizationOverField_comp K r
   have : IsNormal (normalizationSchemeOverField K r) :=
     Scheme.isNormal_normalizationScheme Z (finite_irreducibleComponents_of_locallyOfFiniteType K r)
   have hdimN : topologicalKrullDim (normalizationSchemeOverField K r : Type u) ≤ 1 :=
@@ -225,3 +227,4 @@ theorem rank_picardTorsion_normalizationSchemeOverField_eq_two_mul_geometricGenu
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -106,7 +106,7 @@ element of degree `n d`, read along `Stacks.GradedSections.powPowIso` as a secti
 
 This is the definition of the datum unwound: it *is* a section composed with the inverse of the
 identification, so composing with the identification cancels. -/
-theorem powPowIso_hom_app_toFun (n : ℕ) (z : grading L (n * d)) (s : powSections L (d * n))
+theorem powPowIso_hom_app_toFun (n : ℕ) (z : AmpleFiniteAvoidance.grading L (n * d)) (s : powSections L (d * n))
     (hs : DirectSum.of (powSections L) (d * n) s = (z : sectionRing L)) :
     (Stacks.GradedSections.powPowIso L d n).hom.app ⊤ ((sectionRingVeronese L d).toFun n z)
       = globalSection X (natTensorPow L (d * n)) s := by
@@ -175,12 +175,12 @@ theorem lift_eq_chartRingMap (a : powSections L d) (hd : 0 < d) {V : X.Opens}
       = Stacks.SectionRingChartMap.chartRingMap L a hV := by
   set hf := Stacks.ExternalGrading.of_mem_summand d a with hfdef
   set hW := le_nonvanishingOpen_pow_one L d a hV with hWdef
-  refine Stacks.ProjGlobalSectionsAppTop.away_ringHom_ext (grading L) hf fun n x hx => ?_
-  have hxm : x ∈ grading L (n * d) := by simpa [smul_eq_mul] using hx
+  refine Stacks.ProjGlobalSectionsAppTop.away_ringHom_ext (AmpleFiniteAvoidance.grading L) hf fun n x hx => ?_
+  have hxm : x ∈ AmpleFiniteAvoidance.grading L (n * d) := by simpa [smul_eq_mul] using hx
   -- name the numerator as a section of `L ^⊗ (d n)`
   set s : powSections L (d * n) :=
     (Stacks.ExternalGrading.summandEquiv (powSections L) (n * d)).symm
-        (⟨x, hxm⟩ : grading L (n * d))
+        (⟨x, hxm⟩ : AmpleFiniteAvoidance.grading L (n * d))
       ≫ powCongr L (Nat.mul_comm n d) with hsdef
   have hs : DirectSum.of (powSections L) (d * n) s = x := by
     rw [hsdef, Stacks.ChartDegreeEqualisation.of_comp_powCongr]
@@ -189,7 +189,7 @@ theorem lift_eq_chartRingMap (a : powSections L d) (hd : 0 < d) {V : X.Opens}
   set c : Γ(X, V) :=
     (sectionRingVeronese L d).ratio hf hW n ((sectionRingVeronese L d).toFun n ⟨x, hxm⟩) with hcdef
   have hlift : ((sectionRingVeronese L d).homogeneousRatios hf hW).lift hd
-      (Away.mk (grading L) hf n x hx) = c :=
+      (Away.mk (AmpleFiniteAvoidance.grading L) hf n x hx) = c :=
     ((sectionRingVeronese L d).homogeneousRatios hf hW).lift_mk hd n x hx ⟨x, hxm⟩ rfl
   have hdiv : resTop (natTensorPow (natTensorPow L d) n)
         ((sectionRingVeronese L d).toFun n ⟨x, hxm⟩) V

@@ -71,9 +71,10 @@ underlying sheaf of sets; this is `CategoryTheory.AbelianSheafReading.endofuncto
 * [Stacks Project, Tag 0D8F](https://stacks.math.columbia.edu/tag/0D8F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -297,3 +298,4 @@ end SemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

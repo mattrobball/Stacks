@@ -53,9 +53,10 @@ in groupoids every morphism is cartesian over its image.
 * [Stacks Project, Tag 07Y8](https://stacks.math.columbia.edu/tag/07Y8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -137,49 +138,49 @@ structure FiberBaseChange {A A' : 𝒞} (e : A ⟶ A') where
 namespace FiberBaseChange
 
 variable {q} {A A' : 𝒞} {e : A ⟶ A'} (F : FiberBaseChange q e)
-  (c : q.ChoiceOfPullbacks)
+  (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 
 /-- In a category fibred in groupoids the comparison of a base-change functor is cartesian. -/
-theorem comparison_isCartesian (hq : q.IsFiberedInGroupoids) (x : q.Fiber A') :
+theorem comparison_isCartesian (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (x : q.Fiber A') :
     q.IsCartesian e (F.comparison.app x) :=
   have := F.comparison_isHomLift x
   (hq.isStronglyCartesian_homLift e _).isCartesian_of_isStronglyCartesian
 
 /-- A base-change functor is canonically isomorphic to the pullback functor of a choice of
 pullbacks: both send an object to the source of a cartesian morphism into it over `e`. -/
-def isoPullbackFunctor (hq : q.IsFiberedInGroupoids) : F.functor ≅ c.pullbackFunctor e :=
+def isoPullbackFunctor (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) : F.functor ≅ c.pullbackFunctor e :=
   NatIso.ofComponents
-    (fun x => fiberIsoOfCartesian e (F.comparison.app x) (c.map e x)
+    (fun x => CategoryTheory.Functor.fiberIsoOfCartesian e (F.comparison.app x) (c.map e x)
       (F.comparison_isCartesian hq x)
       (c.isStronglyCartesian e x).isCartesian_of_isStronglyCartesian)
     (fun {x x'} α => by
-      apply fiber_hom_ext_of_cartesian e (c.map e x')
+      apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian e (c.map e x')
         (c.isStronglyCartesian e x').isCartesian_of_isStronglyCartesian
       change Fiber.fiberInclusion.map (F.functor.map α ≫ _) ≫ c.map e x' =
         Fiber.fiberInclusion.map (_ ≫ c.homMap e α) ≫ c.map e x'
       rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
-        fiberIsoOfCartesian_hom_fac, ChoiceOfPullbacks.homMap_fac,
-        fiberIsoOfCartesian_hom_fac_assoc]
+        CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac, CategoryTheory.Functor.ChoiceOfPullbacks.homMap_fac,
+        CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac_assoc]
       exact F.comparison.naturality α)
 
 /-- The comparison isomorphism carries the chosen cartesian lift to the given comparison. -/
 @[reassoc (attr := simp)]
-theorem isoPullbackFunctor_hom_app_fac (hq : q.IsFiberedInGroupoids) (x : q.Fiber A') :
+theorem isoPullbackFunctor_hom_app_fac (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (x : q.Fiber A') :
     Fiber.fiberInclusion.map ((F.isoPullbackFunctor c hq).hom.app x) ≫ c.map e x =
       F.comparison.app x :=
-  fiberIsoOfCartesian_hom_fac _ _ _ _ _
+  CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- The inverse comparison isomorphism carries the given comparison to the chosen cartesian
 lift. -/
 @[reassoc (attr := simp)]
-theorem isoPullbackFunctor_inv_app_fac (hq : q.IsFiberedInGroupoids) (x : q.Fiber A') :
+theorem isoPullbackFunctor_inv_app_fac (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (x : q.Fiber A') :
     Fiber.fiberInclusion.map ((F.isoPullbackFunctor c hq).inv.app x) ≫ F.comparison.app x =
       c.map e x :=
-  fiberIsoOfCartesian_inv_fac _ _ _ _ _
+  CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 /-- Pulling back along `f` a morphism into a base change, followed by the chosen cartesian
 lifts, is the chosen lift along `f` followed by the morphism and the comparison. -/
-private theorem homMap_isoPullbackFunctor_hom_app_fac (hq : q.IsFiberedInGroupoids) {U : 𝒞}
+private theorem homMap_isoPullbackFunctor_hom_app_fac (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {U : 𝒞}
     (f : U ⟶ A) {s : q.Fiber A'} {y : q.Fiber A} (ρ : y ⟶ F.functor.obj s) :
     Fiber.fiberInclusion.map (c.homMap f (ρ ≫ (F.isoPullbackFunctor c hq).hom.app s)) ≫
         c.map f (c.obj e s) ≫ c.map e s =
@@ -193,7 +194,7 @@ end FiberBaseChange
 comparison of a square of fibres with a restriction functor, after the chosen cartesian lifts
 to the fourth corner. -/
 private theorem fiberSquareComparison_iso_fac_of_restriction
-    (hq : q.IsFiberedInGroupoids) (c : q.ChoiceOfPullbacks)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     {U V W Z : 𝒞} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (w : f ≫ i = g ≫ j)
     (Ff : FiberBaseChange q f) (Fg : FiberBaseChange q g)
     (Fi : FiberBaseChange q i) (Fj : FiberBaseChange q j)
@@ -239,7 +240,7 @@ product of `Ff` and `Fg` whose two projections are `Fi` and `Fj`, compatibly wit
 an equivalence, then so is the canonical comparison `Deformation.Artin.fiberSquareComparison`
 of any choice of pullbacks. -/
 theorem isEquivalence_fiberSquareComparison_of_restriction
-    (hq : q.IsFiberedInGroupoids) (c : q.ChoiceOfPullbacks)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     {U V W Z : 𝒞} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (w : f ≫ i = g ≫ j)
     (Ff : FiberBaseChange q f) (Fg : FiberBaseChange q g)
     (Fi : FiberBaseChange q i) (Fj : FiberBaseChange q j)
@@ -261,7 +262,7 @@ theorem isEquivalence_fiberSquareComparison_of_restriction
       fiberSquareComparison q c f g i j w :=
     NatIso.ofComponents
       (fun s => CategoricalPullback.mkIso ((ρ₁ ≪≫ νi).app s) ((ρ₂ ≪≫ νj).app s) (by
-        apply fiber_hom_ext_of_cartesian (g ≫ j) _ (hcart s)
+        apply CategoryTheory.Functor.fiber_hom_ext_of_cartesian (g ≫ j) _ (hcart s)
         exact fiberSquareComparison_iso_fac_of_restriction q hq c f g i j w Ff Fg Fi Fj θ hθ R
           ρ₁ ρ₂ hρ s))
       (fun α => by
@@ -273,3 +274,4 @@ theorem isEquivalence_fiberSquareComparison_of_restriction
 end Deformation.Artin
 
 end
+end Stacks

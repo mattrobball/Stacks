@@ -38,14 +38,14 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
 
 /-- The composite `Spec 𝒪_{X,x} ⟶ X ⟶ Spec k` is induced by the ring map `k → 𝒪_{X,x}`. -/
 theorem fromSpecStalk_comp_eq_specMap_fieldToStalk (x : X) :
-    X.fromSpecStalk x ≫ p = Spec.map (fieldToStalk p x) := by
+    X.fromSpecStalk x ≫ p = Spec.map (AlgebraicGeometry.fieldToStalk p x) := by
   have h : p = X.toSpecΓ ≫ Spec.map p.appTop ≫ Spec.map (Scheme.ΓSpecIso (.of k)).inv := by
     rw [← Scheme.toSpecΓ_naturality_assoc, toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
   conv_lhs => rw [h]
   rw [← Category.assoc, Scheme.fromSpecStalk_toSpecΓ, ← Spec.map_comp, ← Spec.map_comp,
-    fieldToStalk, Category.assoc]
+    AlgebraicGeometry.fieldToStalk, Category.assoc]
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 /-- **The valuative criterion on the function field.** Let `X` be integral and universally closed
 over `k`, and let `V` be a valuation subring of `R(X)` containing (the image of) `k`. Then there
@@ -53,11 +53,11 @@ is a point `x` of `X` and a local homomorphism `𝒪_{X,x} → V` through which 
 `𝒪_{X,x} → R(X)` factors. -/
 theorem exists_isLocalHom_stalk_valuationSubring [UniversallyClosed p]
     (V : ValuationSubring X.functionField)
-    (hk : ∀ c : k, (fieldToStalk p (genericPoint X)).hom c ∈ V) :
+    (hk : ∀ c : k, (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c ∈ V) :
     ∃ (x : X) (φ : X.presheaf.stalk x →+* V), IsLocalHom φ ∧
       ∀ a, (φ a : X.functionField) = algebraMap (X.presheaf.stalk x) X.functionField a := by
   let : Algebra k V :=
-    ((fieldToStalk p (genericPoint X)).hom.codRestrict V.toSubring hk).toAlgebra
+    ((AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom.codRestrict V.toSubring hk).toAlgebra
   have hex : ValuativeCriterion.Existence p := by
     have h : (ValuativeCriterion.Existence ⊓ @QuasiCompact) p := by
       rw [← UniversallyClosed.eq_valuativeCriterion]
@@ -100,10 +100,10 @@ theorem algebraMap_stalk_genericPoint (a : X.presheaf.stalk (genericPoint X)) :
 Let `X` be an integral curve, universally closed over `k`, whose local rings at the points of
 codimension one are discrete valuation rings. A valuation subring `V ≠ R(X)` containing `k` is
 the image of `𝒪_{X,P}` for a place `P`. -/
-theorem exists_curvePlace_mem_iff [UniversallyClosed p] [IsCurve k p]
+theorem exists_curvePlace_mem_iff [UniversallyClosed p] [AlgebraicGeometry.IsCurve k p]
     (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
     (V : ValuationSubring X.functionField)
-    (hk : ∀ c : k, (fieldToStalk p (genericPoint X)).hom c ∈ V) (hV : V ≠ ⊤) :
+    (hk : ∀ c : k, (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c ∈ V) (hV : V ≠ ⊤) :
     ∃ P : CurvePlace X, ∀ f : X.functionField,
       f ∈ V ↔ ∃ a : X.presheaf.stalk P.val, algebraMap _ X.functionField a = f := by
   obtain ⟨x, φ, hloc, hφ⟩ := exists_isLocalHom_stalk_valuationSubring p V hk
@@ -136,7 +136,7 @@ theorem exists_curvePlace_mem_iff [UniversallyClosed p] [IsCurve k p]
     have h' : (φ g⁻¹) = ⟨g⁻¹, hgV'⟩ := Subtype.ext ha
     rw [h'] at hu'
     exact hgV (by simpa using hinv g⁻¹ hgV' hu')
-  have hcoh : coheight x = 1 := IsCurve.coheight_eq_one p hx
+  have hcoh : coheight x = 1 := AlgebraicGeometry.IsCurve.coheight_eq_one p hx
   have := hdvr x hcoh
   refine ⟨⟨x, hcoh⟩, fun f => ⟨fun hf => ?_, ?_⟩⟩
   · rcases ValuationRing.isInteger_or_isInteger (X.presheaf.stalk x) f with ⟨a, ha⟩ | ⟨a, ha⟩

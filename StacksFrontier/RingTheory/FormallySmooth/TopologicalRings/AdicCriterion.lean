@@ -93,11 +93,11 @@ section
 is continuous and every compatible square-zero lifting problem with a discrete
 target ring has a continuous lift. -/
 @[stacks 07EB, ega "0 19.3.1" "linearly topologized"]
-def IsFormallySmooth.{u, v, w} {R : Type v} {S : Type w}
+def _root_.Stacks.IsFormallySmooth.{u, v, w} {R : Type v} {S : Type w}
     [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsLinearTopology R R]
     [CommRing S] [TopologicalSpace S] [IsTopologicalRing S] [IsLinearTopology S S]
     (φ : R →+* S) : Prop :=
-  Continuous φ ∧ RingHom.FormallySmoothTop.{u, v, w} φ
+  Continuous φ ∧ Stacks.RingHom.FormallySmoothTop.{u, v, w} φ
 
 end
 
@@ -178,7 +178,7 @@ map from a linearly topologized ring to a pre-adic ring. Moreover, for ideals
 smooth if and only if it is formally smooth with the discrete topology on
 `R`. -/
 @[stacks 07EC]
-public theorem isFormallySmooth_of_formallySmooth_and_isAdic_and_iff_discrete.{u, v, w}
+public theorem _root_.Stacks.isFormallySmooth_of_formallySmooth_and_isAdic_and_iff_discrete.{u, v, w}
     {R : Type v} {S : Type w} [CommRing R] [CommRing S] (φ : R →+* S) :
     (∀ (tR : TopologicalSpace R) (tS : TopologicalSpace S),
       letI := tR
@@ -187,7 +187,7 @@ public theorem isFormallySmooth_of_formallySmooth_and_isAdic_and_iff_discrete.{u
         [IsTopologicalRing S] [IsLinearTopology S S],
         (∃ n : Ideal S, IsAdic n) →
           @Algebra.FormallySmooth R S _ _ φ.toAlgebra → Continuous φ →
-            IsFormallySmooth.{u} φ) ∧
+            Stacks.IsFormallySmooth.{u} φ) ∧
       ∀ (m : Ideal R) (n : Ideal S),
         (letI := m.adicTopology
          letI : IsTopologicalRing R := m.ringFilterBasis.isTopologicalRing
@@ -200,13 +200,13 @@ public theorem isFormallySmooth_of_formallySmooth_and_isAdic_and_iff_discrete.{u
             letI := n.adicTopology
             letI : IsTopologicalRing S := n.ringFilterBasis.isTopologicalRing
             letI : IsLinearTopology S S := n.isLinearTopology
-            IsFormallySmooth.{u} φ) ↔
+            Stacks.IsFormallySmooth.{u} φ) ↔
            (letI : TopologicalSpace R := ⊥
             letI : DiscreteTopology R := ⟨rfl⟩
             letI := n.adicTopology
             letI : IsTopologicalRing S := n.ringFilterBasis.isTopologicalRing
             letI : IsLinearTopology S S := n.isLinearTopology
-            IsFormallySmooth.{u} φ)) := by
+            Stacks.IsFormallySmooth.{u} φ)) := by
   constructor
   · intro tR tS _ _ _ _ ⟨n, hn⟩ hfs hcont
     exact ⟨hcont, formallySmoothTop_of_formallySmooth_of_isAdic φ n hn hfs⟩
@@ -220,11 +220,11 @@ public theorem isFormallySmooth_of_formallySmooth_and_isAdic_and_iff_discrete.{u
       infer_instance
     change
       (@Continuous R S m.adicTopology n.adicTopology φ ∧
-        @RingHom.FormallySmoothTop R S _ m.adicTopology
+        @Stacks.RingHom.FormallySmoothTop R S _ m.adicTopology
         m.ringFilterBasis.isTopologicalRing _ n.adicTopology
         n.ringFilterBasis.isTopologicalRing φ) ↔
       (@Continuous R S ⊥ n.adicTopology φ ∧
-        @RingHom.FormallySmoothTop R S _ ⊥ discreteRing _ n.adicTopology
+        @Stacks.RingHom.FormallySmoothTop R S _ ⊥ discreteRing _ n.adicTopology
           n.ringFilterBasis.isTopologicalRing φ)
     constructor
     · rintro ⟨_, hsmooth⟩
@@ -232,7 +232,7 @@ public theorem isFormallySmooth_of_formallySmooth_and_isAdic_and_iff_discrete.{u
         n.adicTopology φ, ?_⟩
       intro A _ _ _ J hJ f _ gbar hgbar hcomm
       have hf : @Continuous R A m.adicTopology _ f := by
-        obtain ⟨a, ha, haφ⟩ := (RingHom.continuous_adic_iff φ m n).1 hφ
+        obtain ⟨a, ha, haφ⟩ := (Stacks.RingHom.continuous_adic_iff φ m n).1 hφ
         let : DiscreteTopology (A ⧸ J) :=
           QuotientAddGroup.discreteTopology (isOpen_discrete (J : Set A))
         obtain ⟨b, hb, hbg⟩ := exists_pow_map_eq_zero_of_continuous n gbar hgbar

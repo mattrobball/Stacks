@@ -116,24 +116,26 @@ products live in different categories.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 section Sheafification
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Weak equivalences of abelian presheaves on an associated site of a category fibred in groupoids
 are the locally bijective maps, since every slice is essentially small. -/
 private theorem wEqualsLocallyBijective_associatedTopology_of_isFiberedInGroupoids
-    (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     (BigFppfOver.associatedTopology B S hS p τ).WEqualsLocallyBijective AddCommGrpCat.{u} :=
   have : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := essentiallySmall_over B S hS p hp
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over _
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over _
 
 /-- The sheaves of modules on an associated site of a category fibred in groupoids have all
 colimits indexed by categories in the universe of the schemes. -/
@@ -147,9 +149,9 @@ end Sheafification
 
 section Colimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Restriction of sheaves of modules from an associated site of `𝒳` to its slice at an object
 preserves colimits; this is Modules on Sites, Lemma 03DC, for the localization `𝒳_τ/x`. -/
@@ -191,7 +193,7 @@ theorem isClosedUnderColimitsOfShape_isQuasicoherentOnSite_siteKind (τ : SiteKi
     have := preservesColimitsOfShape_overFunctor_siteKind B S hS p hp τ x K
     infer_instance
   refine ⟨fun M hM => ?_⟩
-  change M.IsQuasicoherentOnSite
+  change (SheafOfModules.IsQuasicoherentOnSite M)
   rw [Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite M]
   refine ⟨ULift.{u + 1} 𝒳, fun i => i.down,
     Stacks.SheafOfModules.coversTop_ulift_self _, fun i => ?_⟩
@@ -238,7 +240,7 @@ theorem preservesColimitsOfShape_toSiteModules (τ : SiteKind) (K : Type u) [Cat
   have := isClosedUnderColimitsOfShape_isQuasicoherentOnSite_siteKind B S hS p hp τ K
   refine ⟨fun {D} => ?_⟩
   let T := toSiteModules.{u, u + 1, u, u} B S hS p hp τ
-  have hL : (colimit (D ⋙ T)).IsQuasicoherentOnSite :=
+  have hL : (SheafOfModules.IsQuasicoherentOnSite (colimit (D ⋙ T))) :=
     ObjectProperty.prop_colimit _ _ (fun k =>
       quasicoherentOnSiteOfLeFppf_siteKind B S hS p hp τ (D.obj k).obj (D.obj k).property)
   have hsh := isSheafFppfOfQuasicoherentOnSite_siteKind B S hS p hp τ _ hL
@@ -304,9 +306,9 @@ end Colimits
 
 section FiniteLocallyFree
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A quasi-coherent module which is finite locally free for the fppf topology is finite
 locally free for each coarser inherited topology.**
@@ -317,7 +319,7 @@ scheme `U`, the restriction is the module `x^*𝓕` on `(Sch/U)_τ`, which is th
 its reading is finite locally free by the parenthetical of Descent, Lemma 0GNE (3). -/
 theorem isFiniteLocallyFreeOnSite_comparisonPushforward (τ : SiteKind)
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) (hF : SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hF : SheafOfModules.IsFiniteLocallyFreeOnSite M) :
     SheafOfModules.IsFiniteLocallyFreeOnSite
       ((Stacks.SheafOfModules.comparisonPushforward.{u + 1, u, u, u}
         (BigFppfOver.associatedTopology_le_fppf B S hS p τ)
@@ -396,7 +398,7 @@ theorem internalHomSheaf_quasicoherent_siteAgreement
           ((ringedSite B S hS p hp .fppf).internalHomSheaf F.obj G.obj)) ∧
     (∀ τ : SiteKind,
       SheafOfModules.IsFiniteLocallyFreeOnSite ((toSiteModules B S hS p hp τ).obj F) →
-        ((ringedSite B S hS p hp .fppf).internalHomSheaf F.obj G.obj).IsQuasicoherentOnSite) :=
+        (SheafOfModules.IsQuasicoherentOnSite ((ringedSite B S hS p hp .fppf).internalHomSheaf F.obj G.obj))) :=
   ⟨fun τ => isFiniteLocallyFreeOnSite_toSiteModules_iff B S hS p hp τ F,
     fun τ => internalHomSheaf_toSiteModules B S hS p hp τ F G,
     fun τ hF => internalHomSheaf_isQuasicoherent B S hS p hp F G
@@ -406,9 +408,9 @@ end FiniteLocallyFree
 
 section Tensor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The tensor product of sheaves of modules on the associated `τ`-site of `𝒳`: the
 sheafification of the objectwise tensor product of the underlying presheaves of modules. -/
@@ -418,7 +420,7 @@ noncomputable abbrev sheafTensor (τ : SiteKind) :
         SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ) :=
   letI := Stack.hasSheafify_associatedTopology_siteKind B S hS p hp τ
   letI := (haveI : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := essentiallySmall_over B S hS p hp
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
       (BigFppfOver.associatedTopology B S hS p τ))
   Stacks.SheafOfModules.Tensor.sheafTensor.{v, w, u, u, u} (structureSheaf B S hS p hp τ)
 
@@ -426,8 +428,8 @@ noncomputable abbrev sheafTensor (τ : SiteKind) :
 Modules on Sites, Lemma 03L6, which holds on any ringed site. -/
 theorem isQuasicoherentOnSite_sheafTensor (τ : SiteKind)
     (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ))
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) :
-    (((sheafTensor B S hS p hp τ).obj F).obj G).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((sheafTensor B S hS p hp τ).obj F).obj G)) :=
   let := Stack.hasSheafify_associatedTopology_siteKind B S hS p hp τ
   let := wEqualsLocallyBijective_associatedTopology_of_isFiberedInGroupoids B S hS p hp τ
   @Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isQuasicoherentOnSite _ _ _ _ _ _
@@ -450,11 +452,11 @@ noncomputable def sheafTensorSiteAgreement (τ : SiteKind)
         ((toSiteModules B S hS p hp τ).obj G) := by
   letI := Stack.hasSheafify_associatedTopology_siteKind B S hS p hp τ
   letI := (haveI : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := essentiallySmall_over B S hS p hp
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
       (BigFppfOver.associatedTopology B S hS p τ))
   letI := Stack.hasSheafify_associatedTopology_siteKind B S hS p hp .fppf
   letI := (haveI : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := essentiallySmall_over B S hS p hp
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
       (BigFppfOver.associatedTopology B S hS p .fppf))
   have hle := BigFppfOver.associatedTopology_le_fppf B S hS p τ
   refine Stacks.SheafOfModules.tensorLeftAgreement.{v, w, u, u} hle
@@ -464,8 +466,8 @@ noncomputable def sheafTensorSiteAgreement (τ : SiteKind)
     (quasicoherentOnSiteOfLeFppf_siteKind B S hS p hp τ F.obj F.property)
     (quasicoherentOnSiteOfLeFppf_siteKind B S hS p hp τ G.obj G.property)
   have hsh := isSheafFppfOfQuasicoherentOnSite_siteKind B S hS p hp τ _ hT
-  exact (Stacks.SheafOfModules.comparisonAdjunction.{v, w, u, u} hle _
-    ).isIso_unit_app_of_iso_rightObj
+  exact (CategoryTheory.Adjunction.isIso_unit_app_of_iso_rightObj (Stacks.SheafOfModules.comparisonAdjunction.{v, w, u, u} hle _
+    ))
     (Stacks.SheafOfModules.comparisonPushforwardFullyFaithful.{v, w, u, u} hle _)
     (Y := ⟨_, hsh⟩) (Iso.refl _)
 
@@ -484,10 +486,10 @@ theorem sheafTensor_quasicoherent_siteAgreement
         (((sheafTensor B S hS p hp .fppf).obj F.obj).obj G.obj) ≅
       ((sheafTensor B S hS p hp τ).obj ((toSiteModules B S hS p hp τ).obj F)).obj
         ((toSiteModules B S hS p hp τ).obj G))) ∧
-    (((sheafTensor B S hS p hp .fppf).obj F.obj).obj G.obj).IsQuasicoherentOnSite ∧
-    (∀ τ : SiteKind, (((sheafTensor B S hS p hp τ).obj
+    (SheafOfModules.IsQuasicoherentOnSite (((sheafTensor B S hS p hp .fppf).obj F.obj).obj G.obj)) ∧
+    (∀ τ : SiteKind, (SheafOfModules.IsQuasicoherentOnSite (((sheafTensor B S hS p hp τ).obj
       ((toSiteModules B S hS p hp τ).obj F)).obj
-        ((toSiteModules B S hS p hp τ).obj G)).IsQuasicoherentOnSite) :=
+        ((toSiteModules B S hS p hp τ).obj G)))) :=
   ⟨fun τ => ⟨sheafTensorSiteAgreement B S hS p hp τ F G⟩,
     isQuasicoherentOnSite_sheafTensor B S hS p hp .fppf F.obj G.obj F.property G.property,
     fun τ => isQuasicoherentOnSite_sheafTensor B S hS p hp τ _ _
@@ -497,3 +499,4 @@ theorem sheafTensor_quasicoherent_siteAgreement
 end Tensor
 
 end AlgebraicGeometry.FibredSite
+end Stacks

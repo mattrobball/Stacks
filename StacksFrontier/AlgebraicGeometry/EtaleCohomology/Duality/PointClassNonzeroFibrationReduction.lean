@@ -59,8 +59,8 @@ variable (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] {k : Type u} [Field k] {U S :
   (g : U ⟶ S) (q : S ⟶ Spec (.of k))
   [CompactSpace U] [QuasiSeparatedSpace U] [CompactSpace S] [QuasiSeparatedSpace S]
   [IsSeparated g] [LocallyOfFiniteType g] [IsSeparated q] [LocallyOfFiniteType q]
-  (jg : CompactificationOf (Over.mk g)) (jS : CompactificationOf (Over.mk q))
-  (jU : CompactificationOf (Over.mk (g ≫ q)))
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (jS : AlgebraicGeometry.CompactificationOf (Over.mk q))
+  (jU : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ q)))
   (hf : ∀ y : S, topologicalKrullDim (jg.toBase.fiber y) ≤ 1)
   (ν : etaleModuleInverseImage.{u, 0} (ZMod ℓ) g ⋙ DerivedCategory.Plus.singleFunctor _ 0 ⋙
     derivedLowerShriek.{u, 0} g jg (ZMod ℓ) ⋙ DerivedCategory.Plus.homologyFunctor _ 2 ≅
@@ -95,7 +95,7 @@ in `H^{2e}_c(S)`, and some `δ ∈ Ext²_U(p_* Λ_P, g⁻¹ i'_* Λ_P)` has `t �
 class of `p : P → U` is nonzero in `H^{2e+2}_c(U)`. -/
 theorem pointClassNonzeroAt_of_fibration_of_section (e : ℕ) {P : Scheme.{u}} (p : P ⟶ U)
     (i' : P ⟶ S) (hS : PointClassNonzeroAt ℓ e q jS (𝟙 S) i')
-    (δ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := P) ℓ))
+    (δ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := P) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) g).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i').obj (unitSheaf (X := P) ℓ))) 2)
     (σ : (DerivedCategory.singleFunctor _ 0).obj
@@ -117,7 +117,7 @@ theorem pointClassNonzeroAt_of_fibration_of_section (e : ℕ) {P : Scheme.{u}} (
     (etaleModuleInverseImageConstantIso.{u, 0} (ZMod ℓ) g).app
       (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ)))
   let gβ := β.mapExactFunctor (etaleModuleInverseImage.{u, 0} (ZMod ℓ) g)
-  let γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := P) ℓ))
+  let γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := P) ℓ))
       (unitSheaf (X := U) ℓ) (2 * (e + 1)) :=
     δ.comp (gβ.comp (Ext.mk₀ ηU.hom) (add_zero _)) (by omega)
   let A := (DerivedCategory.Plus.singleFunctor _ 0).obj

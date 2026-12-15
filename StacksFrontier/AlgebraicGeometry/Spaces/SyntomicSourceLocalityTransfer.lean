@@ -88,15 +88,17 @@ base-change clause itself.
 * [Stacks Project, Tag 0DFB](https://stacks.math.columbia.edu/tag/0DFB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -168,9 +170,9 @@ theorem etale_atlases_comp_isSyntomicCovering {I : Type v} (Z : I → AlgebraicS
     (V : AlgebraicSpaces B S hS) (g : ∀ i, Z i ⟶ V)
     (hbase : Topology.IsCovering .syntomic B S hS (fun i => (Z i).obj) (fun i => (g i).hom))
     (U : I → BigFppfOver B S hS) (a : ∀ i, yoneda.obj (U i) ⟶ (Z i).obj)
-    (hsurj : ∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i))
-    (hetale : ∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i)) :
     Topology.IsCovering .syntomic B S hS
       (fun p : Σ _ : I, PUnit.{v + 1} => yoneda.obj (U p.1))
@@ -197,15 +199,15 @@ theorem exists_syntomic_scheme_refinement_of_chart {I : Type v} {X : AlgebraicSp
       (wi : ∀ i, yoneda.obj (Wi i) ⟶ (Ai i).obj) (d : ∀ i, Wi i ⟶ U),
         (∀ i, IsPullback (qi i) (projZ i)
           (ObjectProperty.homMk a : representedAlgebraicSpace B S hS U ⟶ X) (gi i)) ∧
-        (∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (wi i)) ∧
-        (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (wi i)) ∧
         (∀ i, yoneda.map (d i) = wi i ≫ (qi i).hom) ∧
         Presieve.ofArrows
           (fun p : Σ _ : I, PUnit.{v + 1} => (BigFppfOver.toScheme B S hS).obj (Wi p.1))
           (fun p => (BigFppfOver.toScheme B S hS).map (d p.1)) ∈
-            Scheme.precoverage (@Syntomic.{u}) ((BigFppfOver.toScheme B S hS).obj U) := by
+            AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u}) ((BigFppfOver.toScheme B S hS).obj U) := by
   obtain ⟨Ai, qi, projZ, hAi, hpb⟩ :=
     isSyntomicCovering_baseChange_of_chart B S hS Zi gi hcover U a
   choose Wi wi hsurjWi hetaleWi using fun i => (Ai i).property.exists_atlas
@@ -241,9 +243,9 @@ private theorem etale_and_comm_of_refinement_chart {X Y Z A : AlgebraicSpaces B 
     (p : A ⟶ Z) (w : yoneda.obj W ⟶ A.obj) (d : W ⟶ U)
     (hpb : IsPullback q p
       (ObjectProperty.homMk a : representedAlgebraicSpace B S hS U ⟶ X) g)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hw : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hw : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (hd : yoneda.map d = w ≫ q.hom) (hcomm : yoneda.map k ≫ b = a ≫ f.hom) :
     IsEtale B S hS (w ≫ p.hom) ∧
@@ -256,9 +258,9 @@ private theorem etale_and_comm_of_refinement_chart {X Y Z A : AlgebraicSpaces B 
 
 /-- The forward implication of the syntomic case of Stacks 06ER: if `f` satisfies the property
 of Stacks 03MJ, then so does its composite with every member of a syntomic covering. -/
-theorem holdsOnEveryEtaleChart_comp_of_isSyntomicCovering (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_comp_of_isSyntomicCovering (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    [hlocal : P.IsLocalAtSource (Scheme.precoverage (@Syntomic.{u}))] {I : Type v}
+    [hlocal : P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u}))] {I : Type v}
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (Zi : I → AlgebraicSpaces B S hS)
     (gi : ∀ i, Zi i ⟶ X)
     (hcover : Topology.IsCovering .syntomic B S hS (fun i => (Zi i).obj) (fun i => (gi i).hom))
@@ -289,8 +291,8 @@ theorem holdsOnEveryEtaleChart_comp_of_isSyntomicCovering (P : MorphismProperty 
 
 /-- The backward implication of the syntomic case of Stacks 06ER: if the composite of `f` with
 every member of a syntomic covering satisfies the property of Stacks 03MJ, then so does `f`. -/
-theorem holdsOnEveryEtaleChart_of_comp_isSyntomicCovering (P : MorphismProperty Scheme.{u})
-    [hlocal : P.IsLocalAtSource (Scheme.precoverage (@Syntomic.{u}))] {I : Type v}
+theorem holdsOnEveryEtaleChart_of_comp_isSyntomicCovering (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [hlocal : P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u}))] {I : Type v}
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (Zi : I → AlgebraicSpaces B S hS)
     (gi : ∀ i, Zi i ⟶ X)
     (hcover : Topology.IsCovering .syntomic B S hS (fun i => (Zi i).obj) (fun i => (gi i).hom))
@@ -318,9 +320,9 @@ Deliberately untagged: Stacks 06ER asserts this for all five topologies of Stack
 and only the syntomic case is proved here; the fpqc case is
 `AlgebraicGeometry.Space.isLocalAtSource_fpqc_of_schemes` and the étale case is
 `AlgebraicGeometry.Space.isLocalAtSource_etale_of_schemes`. -/
-theorem isLocalAtSource_syntomic_of_schemes (P : MorphismProperty Scheme.{u})
+theorem isLocalAtSource_syntomic_of_schemes (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    [P.IsLocalAtSource (Scheme.precoverage (@Syntomic.{u}))] :
+    [P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u}))] :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart B S hS P f.hom)
@@ -351,9 +353,10 @@ instance syntomic_isLocalAtSource_syntomic :
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsSyntomic B S hS f.hom)
       (Topology.precoverage.{u, v} .syntomic B S hS) :=
   isLocalAtSource_syntomic_of_schemes B S hS
-    (@_root_.AlgebraicGeometry.Syntomic.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.syntomic_isEtaleLocalOnSourceAndTarget
+    (@AlgebraicGeometry.Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    syntomic_isEtaleLocalOnSourceAndTarget
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

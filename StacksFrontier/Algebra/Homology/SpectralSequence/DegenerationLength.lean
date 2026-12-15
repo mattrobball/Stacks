@@ -41,14 +41,15 @@ cohomology forces the Hodge-to-de Rham spectral sequence to degenerate at `E_1`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
 variable {C : Type*} [Category* C] [Abelian C] {ℓ : C → ℕ∞}
 
 /-- In `ℕ∞`, `a = a + b` with `a` finite forces `b = 0`. -/
-lemma _root_.ENat.eq_zero_of_eq_add_right {a b : ℕ∞} (ha : a ≠ ⊤) (h : a = a + b) : b = 0 := by
+lemma _root_.Stacks.ENat.eq_zero_of_eq_add_right {a b : ℕ∞} (ha : a ≠ ⊤) (h : a = a + b) : b = 0 := by
   lift a to ℕ using ha
   induction b using ENat.recTopCoe with
   | top => simp at h
@@ -57,6 +58,7 @@ lemma _root_.ENat.eq_zero_of_eq_add_right {a b : ℕ∞} (ha : a ≠ ⊤) (h : a
     omega
 
 namespace Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 section Length
 
@@ -227,7 +229,7 @@ end Length
 
 /-- If `f ≤ g` pointwise on a finite set, `g` takes finite values there and the sums agree, then
 `f = g` on that set. -/
-lemma _root_.ENat.eq_of_sum_eq_sum_of_le {ι : Type*} {s : Finset ι} {f g : ι → ℕ∞}
+lemma _root_.Stacks.ENat.eq_of_sum_eq_sum_of_le {ι : Type*} {s : Finset ι} {f g : ι → ℕ∞}
     (hle : ∀ i ∈ s, f i ≤ g i) (hfin : ∀ i ∈ s, g i ≠ ⊤)
     (hsum : ∑ i ∈ s, f i = ∑ i ∈ s, g i) : ∀ i ∈ s, f i = g i := by
   have hf : ∀ i ∈ s, f i = ((f i).toNat : ℕ∞) := fun i hi =>
@@ -243,6 +245,7 @@ lemma _root_.ENat.eq_of_sum_eq_sum_of_le {ι : Type*} {s : Finset ι} {f g : ι 
 end Abelian
 
 namespace SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 open Abelian
 
@@ -264,44 +267,44 @@ lemma length_page_le_of_additive (r r' : ℤ) (hr : r₀ ≤ r) (hrr' : r ≤ r'
     ℓ ((E.page r' (by omega)).X pq) ≤ ℓ ((E.page r).X pq) := by
   induction r', hrr' using Int.leInduction with
   | base => exact le_rfl
-  | succ r' hr' ih => exact (E.length_page_succ_le_of_additive hℓ hℓ0 r' (by omega) pq).trans ih
+  | succ r' hr' ih => exact ((SpectralSequence.length_page_succ_le_of_additive E hℓ hℓ0 r' (by omega) pq)).trans ih
 
 /-- The infinity page has the length of the page `max r (rMin pq)`, from which it is reached. -/
-private lemma length_pageInfinity_eq_page_max (pq : ℤ × ℤ) [E.HasPageInfinityAt pq] (r : ℤ)
+private lemma length_pageInfinity_eq_page_max (pq : ℤ × ℤ) [(HasPageInfinityAt E pq)] (r : ℤ)
     (hr : r₀ ≤ r) :
-    ℓ (E.pageInfinity pq) = ℓ ((E.page (max r (E.rMin pq)) (by omega)).X pq) := by
-  have := E.hasEdgeMonoAtFrom_of_GE pq (E.rMin pq) (max r (E.rMin pq)) (le_max_right _ _)
-  have := E.hasEdgeEpiAtFrom_of_GE pq (E.rMin pq) (max r (E.rMin pq)) (le_max_right _ _)
-  exact length_eq_of_iso hℓ hℓ0 (E.pageInfinityIso pq (max r (E.rMin pq)))
+    ℓ ((pageInfinity E pq)) = ℓ ((E.page (max r ((rMin E pq))) (by omega)).X pq) := by
+  have := (hasEdgeMonoAtFrom_of_GE E pq ((rMin E pq)) (max r ((rMin E pq))) (le_max_right _ _))
+  have := (hasEdgeEpiAtFrom_of_GE E pq ((rMin E pq)) (max r ((rMin E pq))) (le_max_right _ _))
+  exact length_eq_of_iso hℓ hℓ0 ((pageInfinityIso E pq (max r ((rMin E pq)))))
 
 /-- The length of the infinity page is at most the length of any page. -/
-lemma length_pageInfinity_le_of_additive (pq : ℤ × ℤ) [E.HasPageInfinityAt pq] (r : ℤ)
+lemma length_pageInfinity_le_of_additive (pq : ℤ × ℤ) [(HasPageInfinityAt E pq)] (r : ℤ)
     (hr : r₀ ≤ r) :
-    ℓ (E.pageInfinity pq) ≤ ℓ ((E.page r).X pq) := by
-  rw [E.length_pageInfinity_eq_page_max hℓ hℓ0 pq r hr]
-  exact E.length_page_le_of_additive hℓ hℓ0 r _ hr (le_max_left _ _) pq
+    ℓ ((pageInfinity E pq)) ≤ ℓ ((E.page r).X pq) := by
+  rw [(SpectralSequence.length_pageInfinity_eq_page_max E hℓ hℓ0 pq r hr)]
+  exact (SpectralSequence.length_page_le_of_additive E hℓ hℓ0 r _ hr (le_max_left _ _) pq)
 
 /-- The infinity page has the length of every page from which it is reached. -/
-lemma length_pageInfinity_eq (pq : ℤ × ℤ) [E.HasPageInfinityAt pq] (r : ℤ)
-    [E.HasEdgeMonoAtFrom pq r] [E.HasEdgeEpiAtFrom pq r] :
-    ℓ (E.pageInfinity pq) = ℓ ((E.page r (E.le₀_of_hasEdgeEpiAtFrom pq r)).X pq) :=
-  length_eq_of_iso hℓ hℓ0 (E.pageInfinityIso pq r)
+lemma length_pageInfinity_eq (pq : ℤ × ℤ) [(HasPageInfinityAt E pq)] (r : ℤ)
+    [(HasEdgeMonoAtFrom E pq r)] [(HasEdgeEpiAtFrom E pq r)] :
+    ℓ ((pageInfinity E pq)) = ℓ ((E.page r ((le₀_of_hasEdgeEpiAtFrom E pq r))).X pq) :=
+  length_eq_of_iso hℓ hℓ0 ((pageInfinityIso E pq r))
 
 omit hℓ hℓ0 in
 include hℓ hℓ0 in
 /-- **The length of the abutment is the sum of the lengths of the infinity page.** If `E` abuts
 to `H`, then `ℓ(H^n) = ∑_p ℓ(E_∞^{p, n - p})`. -/
-lemma AbutsTo.length_eq_finsum {H : ℤ → C} (hE : E.AbutsTo H) (n : ℤ) :
-    ℓ (H n) = ∑ᶠ p : ℤ, ℓ (E.pageInfinity (p, n - p)) := by
+lemma AbutsTo.length_eq_finsum {H : ℤ → C} (hE : (AbutsTo E H)) (n : ℤ) :
+    ℓ (H n) = ∑ᶠ p : ℤ, ℓ ((pageInfinity E (p, n - p))) := by
   obtain ⟨hinf, F, hF, hbounds, hgr⟩ := hE
   obtain ⟨a, b, hab, ha, hb⟩ := hbounds n
   rw [length_eq_finsum_of_antitone hℓ hℓ0 (F n) (hF n) hab ha hb]
   refine finsum_congr fun p => ?_
-  have : E.HasPageInfinityAt (p, n - p) := hinf p (n - p)
-  have key : ∀ m : ℤ, m = n → ∀ e : E.pageInfinity (p, n - p) ≅
+  have : (HasPageInfinityAt E (p, n - p)) := hinf p (n - p)
+  have key : ∀ m : ℤ, m = n → ∀ e : (pageInfinity E (p, n - p)) ≅
       cokernel (Subobject.ofLE (F m (p + 1)) (F m p) (hF m (by omega))),
       ℓ (cokernel (Subobject.ofLE (F n (p + 1)) (F n p) (hF n (by omega)))) =
-        ℓ (E.pageInfinity (p, n - p)) := by
+        ℓ ((pageInfinity E (p, n - p))) := by
     rintro m rfl e
     exact (length_eq_of_iso hℓ hℓ0 e).symm
   exact key (p + (n - p)) (by omega) (hgr p (n - p)).some
@@ -311,14 +314,14 @@ exactly on zero objects. Let `E` be a bounded spectral sequence abutting to `H`,
 page all of whose terms have finite length. Then all the differentials `d_r` with `r ≥ r₁` vanish
 (the spectral sequence degenerates at `E_{r₁}`) if and only if for every `n`
 $$\ell(H^n) = \sum_{p + q = n} \ell(E_{r_1}^{p, q}).$$ -/
-theorem degeneratesFrom_iff_length_eq_finsum {H : ℤ → C} (hE : E.AbutsTo H)
+theorem degeneratesFrom_iff_length_eq_finsum {H : ℤ → C} (hE : (AbutsTo E H))
     (hb : IsBounded E) (r₁ : ℤ) (hr₁ : r₀ ≤ r₁) (hfin : ∀ pq, ℓ ((E.page r₁).X pq) ≠ ⊤) :
     (∀ (r : ℤ) (hr : r₁ ≤ r) (pq pq' : ℤ × ℤ), (E.page r (by omega)).d pq pq' = 0) ↔
       ∀ n : ℤ, ℓ (H n) = ∑ᶠ p : ℤ, ℓ ((E.page r₁).X (p, n - p)) := by
   refine ⟨fun hd n => ?_, fun hsum r hr pq pq' => ?_⟩
   · rw [AbutsTo.length_eq_finsum E hℓ hℓ0 hE n]
     refine finsum_congr fun p => ?_
-    have : E.HasPageInfinityAt (p, n - p) := hE.1 p (n - p)
+    have : (HasPageInfinityAt E (p, n - p)) := hE.1 p (n - p)
     -- all pages from `r₁` on have the same length at `(p, n - p)`
     have hconst : ∀ r (hr : r₁ ≤ r),
         ℓ ((E.page r (by omega)).X (p, n - p)) = ℓ ((E.page r₁).X (p, n - p)) := by
@@ -328,7 +331,7 @@ theorem degeneratesFrom_iff_length_eq_finsum {H : ℤ → C} (hE : E.AbutsTo H)
       | succ r hr ih =>
         rw [← ih, ← length_eq_of_iso hℓ hℓ0 (E.iso r (r + 1) (p, n - p))]
         exact length_homology_eq_of_d_eq_zero hℓ hℓ0 _ _ (hd r hr _) (fun j => hd r hr j _)
-    rw [E.length_pageInfinity_eq_page_max hℓ hℓ0 (p, n - p) r₁ hr₁]
+    rw [(SpectralSequence.length_pageInfinity_eq_page_max E hℓ hℓ0 (p, n - p) r₁ hr₁)]
     exact hconst _ (le_max_left _ _)
   · obtain ⟨p, q⟩ := pq
     set n := p + q with hn
@@ -341,34 +344,35 @@ theorem degeneratesFrom_iff_length_eq_finsum {H : ℤ → C} (hE : E.AbutsTo H)
         refine length_eq_zero_of_isZero hℓ0 ?_
         by_contra hz
         exact hp' (by rw [← Finset.mem_coe, hT]; exact hz)
-      exact le_antisymm (h0 ▸ E.length_page_le_of_additive hℓ hℓ0 r₀ r le_rfl hr _) bot_le
-    have hinf : ∀ p', E.HasPageInfinityAt (p', n - p') := fun p' => hE.1 p' (n - p')
-    have hle : ∀ p', ℓ (E.pageInfinity (p', n - p')) ≤ ℓ ((E.page r₁).X (p', n - p')) :=
+      exact le_antisymm (h0 ▸ (SpectralSequence.length_page_le_of_additive E hℓ hℓ0 r₀ r le_rfl hr _)) bot_le
+    have hinf : ∀ p', (HasPageInfinityAt E (p', n - p')) := fun p' => hE.1 p' (n - p')
+    have hle : ∀ p', ℓ ((pageInfinity E (p', n - p'))) ≤ ℓ ((E.page r₁).X (p', n - p')) :=
       fun p' => by
         have := hinf p'
-        exact E.length_pageInfinity_le_of_additive hℓ hℓ0 _ r₁ hr₁
+        exact (SpectralSequence.length_pageInfinity_le_of_additive E hℓ hℓ0 _ r₁ hr₁)
     have hsuppE : Function.support (fun p' => ℓ ((E.page r₁).X (p', n - p'))) ⊆ (T : Set ℤ) :=
       Function.support_subset_iff'.2 fun p' h => hvan p' h r₁ hr₁
-    have hsuppI : Function.support (fun p' => ℓ (E.pageInfinity (p', n - p'))) ⊆ (T : Set ℤ) :=
+    have hsuppI : Function.support (fun p' => ℓ ((pageInfinity E (p', n - p')))) ⊆ (T : Set ℤ) :=
       Function.support_subset_iff'.2 fun p' h =>
         le_antisymm ((hle p').trans (hvan p' h r₁ hr₁).le) bot_le
     have heq := (AbutsTo.length_eq_finsum E hℓ hℓ0 hE n).symm.trans (hsum n)
     rw [finsum_eq_sum_of_support_subset _ hsuppI, finsum_eq_sum_of_support_subset _ hsuppE] at heq
-    have hpt : ℓ (E.pageInfinity (p, n - p)) = ℓ ((E.page r₁).X (p, n - p)) := by
+    have hpt : ℓ ((pageInfinity E (p, n - p))) = ℓ ((E.page r₁).X (p, n - p)) := by
       by_cases hpT : p ∈ T
       · exact ENat.eq_of_sum_eq_sum_of_le (fun i _ => hle i) (fun i _ => hfin _) heq p hpT
       · exact le_antisymm (hle p) ((hvan p hpT r₁ hr₁).le.trans bot_le)
     rw [hq] at hpt
     have hfin' : ℓ ((E.page r (by omega)).X (p, q)) ≠ ⊤ :=
-      ne_top_of_le_ne_top (hfin _) (E.length_page_le_of_additive hℓ hℓ0 r₁ r hr₁ hr _)
+      ne_top_of_le_ne_top (hfin _) ((SpectralSequence.length_page_le_of_additive E hℓ hℓ0 r₁ r hr₁ hr _))
     have h1 : ℓ ((E.page (r + 1) (by omega)).X (p, q)) = ℓ ((E.page r (by omega)).X (p, q)) := by
-      have : E.HasPageInfinityAt (p, q) := hE.1 p q
-      have hI := hpt ▸ E.length_pageInfinity_le_of_additive hℓ hℓ0 (p, q) (r + 1) (by omega)
-      exact le_antisymm (E.length_page_succ_le_of_additive hℓ hℓ0 r (by omega) _)
-        ((E.length_page_le_of_additive hℓ hℓ0 r₁ r hr₁ hr _).trans hI)
+      have : (HasPageInfinityAt E (p, q)) := hE.1 p q
+      have hI := hpt ▸ (SpectralSequence.length_pageInfinity_le_of_additive E hℓ hℓ0 (p, q) (r + 1) (by omega))
+      exact le_antisymm ((SpectralSequence.length_page_succ_le_of_additive E hℓ hℓ0 r (by omega) _))
+        (((SpectralSequence.length_page_le_of_additive E hℓ hℓ0 r₁ r hr₁ hr _)).trans hI)
     rw [← length_eq_of_iso hℓ hℓ0 (E.iso r (r + 1) (p, q))] at h1
     exact (d_eq_zero_of_length_homology_eq hℓ hℓ0 _ _ hfin' h1).1 pq'
 
 end SpectralSequence
 
 end CategoryTheory
+end Stacks

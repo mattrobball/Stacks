@@ -67,17 +67,19 @@ Stacks 04ZN asserts that the square is a 2-fibre product when the square formed 
 * [Stacks Project, Tag 04ZN](https://stacks.math.columbia.edu/tag/04ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### The filler of the square -/
@@ -162,17 +164,17 @@ of Stacks 046Q, as a 2-commutative square of stacks in groupoids over the big fp
 filler is `AlgebraicGeometry.Stack.functorialityProjectionCellLifted`. -/
 noncomputable def functorialitySquare (φ : Hom G G') :
     let J := BigFppfOver.topology C S hS
-    let X : StackInGroupoids (BigFppfOver C S hS) J :=
+    let X : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨quotientStack G, isStackInGroupoids_quotientStack G⟩
-    let Y : StackInGroupoids (BigFppfOver C S hS) J :=
+    let Y : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨quotientStack G', isStackInGroupoids_quotientStack G'⟩
-    let V : StackInGroupoids (BigFppfOver C S hS) J :=
+    let V : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨liftedFibredCategory G'.objects, isStackInGroupoids_liftedFibredCategory G'.objects⟩
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom (quotientStackMap φ) : X ⟶ Y)
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G') : V ⟶ Y) := by
   let J := BigFppfOver.topology C S hS
-  let W : StackInGroupoids (BigFppfOver C S hS) J :=
+  let W : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
     ⟨liftedFibredCategory G.objects, isStackInGroupoids_liftedFibredCategory G.objects⟩
   exact {
     pt := W
@@ -191,7 +193,7 @@ object `T` it is the triple consisting of the object `π(u)` of `[U/R]`, the poi
 `U'` and the component of the filler at `u`. -/
 noncomputable def functorialityComparison (φ : Hom G G') :
     (liftedFibredCategory G.objects).obj ⥤ functorialityTwoFibreProductObj φ :=
-  TwoFibreProductOver.lift (quotientStack G).p (liftedFibredCategory G'.objects).p
+  CategoryTheory.TwoFibreProductOver.lift (quotientStack G).p (liftedFibredCategory G'.objects).p
     (quotientStack G').p (quotientStackMap φ).toFunctor
     (liftedQuotientStackProjection G').toFunctor
     (liftedFibredCategory G.objects).p
@@ -204,11 +206,11 @@ noncomputable def functorialityComparison (φ : Hom G G') :
 theorem functorialityComparison_comp (φ : Hom G G') :
     functorialityComparison φ ⋙ functorialityTwoFibreProduct φ =
       (liftedFibredCategory G.objects).p :=
-  TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _
 
 /-- **The comparison 1-morphism is a 1-morphism of fibred categories over the big fppf site.** -/
 theorem isFibredOneMorphism_functorialityComparison (φ : Hom G G') :
-    Functor.IsFibredOneMorphism (liftedFibredCategory G.objects).p
+    CategoryTheory.Functor.IsFibredOneMorphism (liftedFibredCategory G.objects).p
       (functorialityTwoFibreProduct φ) (functorialityComparison φ) :=
   (isFiberedInGroupoids_functorialityTwoFibreProduct φ).isFibredOneMorphism
     (functorialityComparison_comp φ)
@@ -222,3 +224,4 @@ theorem functorialityComparison_faithful (φ : Hom G G') :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

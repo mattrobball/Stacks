@@ -56,6 +56,7 @@ isomorphism.
 * [Stacks Project, Tag 0GY4](https://stacks.math.columbia.edu/tag/0GY4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial TensorProduct CategoryTheory CategoryTheory.Limits
@@ -64,6 +65,7 @@ open Polynomial TensorProduct CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace AlgebraicGeometry.MultiplicativeDeformation
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A]
 
@@ -408,7 +410,7 @@ private noncomputable def polynomialKernelAlgEquiv_pi (hℓ : ℓ.Prime) (hζ : 
     (Polynomial A ⧸ Ideal.span {isogenyPolynomial ℓ ζ}) ≃ₐ[A] (ZMod ℓ → A) := by
   classical
   let I : ZMod ℓ → Ideal A[X] := fun i => Ideal.span {(X - C (sigmaPoint ℓ ζ i))}
-  have hcop : Pairwise fun i j => IsCoprime (I i) (I j) := by
+  have hcop : _root_.Pairwise fun i j => IsCoprime (I i) (I j) := by
     intro i j hij
     change IsCoprime (Ideal.span {(X - C (sigmaPoint ℓ ζ i))})
       (Ideal.span {(X - C (sigmaPoint ℓ ζ j))})
@@ -730,3 +732,4 @@ theorem isogeny_faithfullyFlat : (isogeny ℓ ζ hsplit).toRingHom.FaithfullyFla
 end AlgebraicGeometry.MultiplicativeDeformation
 
 end
+end Stacks

@@ -23,15 +23,18 @@ proper dominant morphism.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism to an integral scheme is an alteration if it is proper and dominant, its
 source is integral, and its restriction over some nonempty open of the target is finite. -/
 @[stacks 0AB0]
-public abbrev IsAlteration {Y X : Scheme.{u}} [IsIntegral X] (f : Y ⟶ X) : Prop :=
-  IsProper f ∧ IsDominant f ∧ IsIntegral Y ∧
-    ∃ U : X.Opens, Nonempty U ∧ IsFinite (f ∣_ U)
+public abbrev IsAlteration {Y X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : Y ⟶ X) : Prop :=
+  AlgebraicGeometry.IsProper f ∧ AlgebraicGeometry.IsDominant f ∧ AlgebraicGeometry.IsIntegral Y ∧
+    ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.IsFinite (f ∣_ U)
 
 end AlgebraicGeometry
+end Stacks

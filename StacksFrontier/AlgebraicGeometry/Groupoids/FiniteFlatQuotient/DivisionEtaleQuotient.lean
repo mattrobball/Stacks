@@ -48,43 +48,45 @@ of invariants.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Groupoids.GroupoidScheme
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Groupoids.GroupoidScheme
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {G H : Stacks.Groupoids.GroupoidScheme S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {G H : Stacks.Groupoids.GroupoidScheme S}
   {i : Stacks.Groupoids.GroupoidScheme.Hom H G} {hobj : H.objects = G.objects}
 
 /-- Flatness of the source map of the quotient groupoid: it descends from the source map of the
 ambient groupoid along the finite locally free surjection `U ⟶ Ū`. -/
-theorem Division.flat_descended_source (D : Division G H i hobj) [Flat G.source.left] :
-    Flat D.descended.source.left := by
+theorem Division.flat_descended_source (D : Division G H i hobj) [AlgebraicGeometry.Flat G.source.left] :
+    AlgebraicGeometry.Flat D.descended.source.left := by
   let := D.surjective_descend_mapObjects
   let := D.flat_descend_mapObjects
   let := D.locallyOfFinitePresentation_descend_mapObjects
-  let : MorphismProperty.IsLocalAtSource (@Flat : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtSource.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
-  let : MorphismProperty.IsLocalAtTarget (@Flat : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
-  exact Bootstrap04S6.property_source_of_fppf_fullyFaithful_groupoid (@Flat) D.descend
+  let : MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtSource.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  let : MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  exact Bootstrap04S6.property_source_of_fppf_fullyFaithful_groupoid (@AlgebraicGeometry.Flat) D.descend
     D.descend_fullyFaithful inferInstance
 
 /-- Local finite presentation of the source map of the quotient groupoid: it descends from the
 source map of the ambient groupoid along the finite locally free surjection `U ⟶ Ū`. -/
 theorem Division.locallyOfFinitePresentation_descended_source (D : Division G H i hobj)
-    [LocallyOfFinitePresentation G.source.left] :
-    LocallyOfFinitePresentation D.descended.source.left := by
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left] :
+    AlgebraicGeometry.LocallyOfFinitePresentation D.descended.source.left := by
   let := D.surjective_descend_mapObjects
   let := D.flat_descend_mapObjects
   let := D.locallyOfFinitePresentation_descend_mapObjects
   let : MorphismProperty.IsLocalAtTarget
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
-  exact Bootstrap04S6.property_source_of_fppf_fullyFaithful_groupoid (@LocallyOfFinitePresentation)
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  exact Bootstrap04S6.property_source_of_fppf_fullyFaithful_groupoid (@AlgebraicGeometry.LocallyOfFinitePresentation)
     D.descend D.descend_fullyFaithful inferInstance
 
 /-- **The source map of the quotient groupoid is étale.**  If the subgroupoid divided out has an
@@ -96,15 +98,15 @@ The identity of the quotient groupoid is an open immersion by
 local finite presentation of `s̄` descend from `s`; **Stacks 047W** at unramifiedness then makes
 `s̄` unramified, and a flat formally unramified morphism is étale. -/
 theorem Division.etale_descended_source (D : Division G H i hobj)
-    [IsOpenImmersion i.mapArrows.left] [Flat G.source.left]
-    [LocallyOfFinitePresentation G.source.left] : Etale D.descended.source.left := by
+    [AlgebraicGeometry.IsOpenImmersion i.mapArrows.left] [AlgebraicGeometry.Flat G.source.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left] : AlgebraicGeometry.Etale D.descended.source.left := by
   let := D.isOpenImmersion_descended_identity
   let := D.flat_descended_source
   let := D.locallyOfFinitePresentation_descended_source
-  let : LocallyOfFiniteType D.descended.source.left := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType D.descended.source.left := inferInstance
   let := D.descended.isIso_inverse
   let : IsIso D.descended.inverse.left := (Over.forget S).map_isIso D.descended.inverse
-  let : LocallyOfFiniteType D.descended.target.left := by
+  let : AlgebraicGeometry.LocallyOfFiniteType D.descended.target.left := by
     have h : D.descended.target.left = D.descended.inverse.left ≫ D.descended.source.left :=
       congrArg Over.Hom.left D.descended.source_inverse.symm
     rw [h]
@@ -114,8 +116,8 @@ theorem Division.etale_descended_source (D : Division G H i hobj)
 /-- **The target map of the quotient groupoid is étale.**  The inverse of the quotient groupoid
 carries its target to its source and is an isomorphism. -/
 theorem Division.etale_descended_target (D : Division G H i hobj)
-    [IsOpenImmersion i.mapArrows.left] [Flat G.source.left]
-    [LocallyOfFinitePresentation G.source.left] : Etale D.descended.target.left := by
+    [AlgebraicGeometry.IsOpenImmersion i.mapArrows.left] [AlgebraicGeometry.Flat G.source.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left] : AlgebraicGeometry.Etale D.descended.target.left := by
   let := D.etale_descended_source
   let := D.descended.isIso_inverse
   let : IsIso D.descended.inverse.left := (Over.forget S).map_isIso D.descended.inverse
@@ -125,3 +127,4 @@ theorem Division.etale_descended_target (D : Division G H i hobj)
   infer_instance
 
 end AlgebraicGeometry.GroupoidScheme
+end Stacks

@@ -124,8 +124,8 @@ localization of the finitely presented `R_p`-algebra `R_p ⊗[R] S`. -/
 @[ega "IV 1.3.10" "partial"]
 private lemma essentiallyOfFinitePresentation_atPrime {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] (q : Ideal S) [q.IsPrime] :
-    (algebraMap (Localization.AtPrime (q.under R))
-      (Localization.AtPrime q)).EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap (Localization.AtPrime (q.under R))
+      (Localization.AtPrime q))) := by
   classical
   let p := q.under R
   let Rp := Localization.AtPrime p

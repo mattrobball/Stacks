@@ -26,24 +26,26 @@ fppf site `B` lies in `B`.
 
 @[expose] public section
 
-open CategoryTheory Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue fields of a scheme are no larger than its size. -/
-theorem Scheme.mk_residueField_le_size (Z : Scheme.{u}) (z : Z) :
-    Cardinal.mk (Z.residueField z) ≤ Z.size :=
+theorem Scheme.mk_residueField_le_size (Z : AlgebraicGeometry.Scheme.{u}) (z : Z) :
+    Cardinal.mk (Z.residueField z) ≤ (size Z) :=
   (Cardinal.mk_le_of_surjective (IsLocalRing.residue_surjective
-    (R := Z.presheaf.stalk z))).trans (Z.mk_stalk_le_size z)
+    (R := Z.presheaf.stalk z))).trans ((mk_stalk_le_size Z z))
 
 /-- **The spectrum of an Artinian local ring with a small residue field lies in the site.** If
 the residue field of an Artinian local ring `D` is no larger than a scheme of a big fppf site
 `B`, then `Spec D` lies in `B`. -/
-theorem BigFppfSite.contains_spec_of_isArtinianRing (B : BigFppfSite.{u}) {X : Scheme.{u}}
+theorem BigFppfSite.contains_spec_of_isArtinianRing (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) (D : CommRingCat.{u}) [IsLocalRing D] [IsArtinianRing D]
-    (h : Cardinal.mk (IsLocalRing.ResidueField D) ≤ X.size) : B.Contains (Spec D) := by
+    (h : Cardinal.mk (IsLocalRing.ResidueField D) ≤ (AlgebraicGeometry.Scheme.size X)) : B.Contains (AlgebraicGeometry.Spec D) := by
   apply Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hX
   have hquot : ∀ {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
       (N : Submodule R M), Cardinal.mk M ≤ Cardinal.mk (M ⧸ N) * Cardinal.mk N := by
@@ -71,27 +73,28 @@ theorem BigFppfSite.contains_spec_of_isArtinianRing (B : BigFppfSite.{u}) {X : S
           _ = κ ^ (1 + ℵ₀) := (Cardinal.power_add κ 1 ℵ₀).symm
           _ = κ ^ ℵ₀ := congrArg (fun α : Cardinal => κ ^ α) (Cardinal.nat_add_aleph0 (1 : ℕ))
   exact (hlenb ((isArtinianRing_iff_isFiniteLength D).mp inferInstance)).trans
-    (Cardinal.power_le_power_right (max_le X.aleph0_le_size h))
+    (Cardinal.power_le_power_right (max_le (AlgebraicGeometry.Scheme.aleph0_le_size X) h))
 
 /-- The residue field of a local ring has the cardinality of the residue field of its spectrum
 at the closed point. -/
 theorem Scheme.mk_residueField_closedPoint (D : CommRingCat.{u}) [IsLocalRing D] :
-    Cardinal.mk ((Spec D).residueField (IsLocalRing.closedPoint D)) =
+    Cardinal.mk ((AlgebraicGeometry.Spec D).residueField (IsLocalRing.closedPoint D)) =
       Cardinal.mk (IsLocalRing.ResidueField D) := by
   let e : D ≃+* Localization.AtPrime (IsLocalRing.maximalIdeal D) :=
     (IsLocalization.atUnits D (IsLocalRing.maximalIdeal D).primeCompl
       (S := Localization.AtPrime (IsLocalRing.maximalIdeal D))
       (fun x hx => by simpa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] using! hx)).toRingEquiv
-  refine (Cardinal.mk_congr (Spec.residueFieldIso D
+  refine (Cardinal.mk_congr (AlgebraicGeometry.Scheme.Spec.residueFieldIso D
     (IsLocalRing.closedPoint D)).commRingCatIsoToRingEquiv.toEquiv).trans ?_
   exact (Cardinal.mk_congr (IsLocalRing.ResidueField.mapEquiv e).toEquiv).symm
 
 /-- A version of `AlgebraicGeometry.BigFppfSite.contains_spec_of_isArtinianRing` bounding the
 residue field of the spectrum at its closed point. -/
-theorem BigFppfSite.contains_spec_of_isArtinianRing' (B : BigFppfSite.{u}) {X : Scheme.{u}}
+theorem BigFppfSite.contains_spec_of_isArtinianRing' (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) (D : CommRingCat.{u}) [IsLocalRing D] [IsArtinianRing D]
-    (h : Cardinal.mk ((Spec D).residueField (IsLocalRing.closedPoint D)) ≤ X.size) :
-    B.Contains (Spec D) :=
+    (h : Cardinal.mk ((AlgebraicGeometry.Spec D).residueField (IsLocalRing.closedPoint D)) ≤ (AlgebraicGeometry.Scheme.size X)) :
+    B.Contains (AlgebraicGeometry.Spec D) :=
   B.contains_spec_of_isArtinianRing hX D (Scheme.mk_residueField_closedPoint D ▸ h)
 
 end AlgebraicGeometry
+end Stacks

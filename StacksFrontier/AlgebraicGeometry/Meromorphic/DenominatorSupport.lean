@@ -89,7 +89,7 @@ universe v u
 namespace PresheafOfModules
 
 /-- Restricting twice is restricting along the composite. -/
-theorem restrictₛₗ_restrictₛₗ {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
+theorem _root_.Stacks.PresheafOfModules.restrictₛₗ_restrictₛₗ {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
     (M : PresheafOfModules.{u} R) {U V W : Cᵒᵖ} (i : U ⟶ V) (j : V ⟶ W) (x : M.obj U) :
     M.restrictₛₗ j (M.restrictₛₗ i x) = M.restrictₛₗ (i ≫ j) x :=
   (PresheafOfModules.map_comp_apply M i j x).symm
@@ -105,7 +105,7 @@ open CategoryTheory.ConcreteCategory
 category which preserves the pullback of `g` and `h`. An element of `G.obj B` is the image of
 an element of `G.obj (pullback g h)` under the second projection exactly when it agrees, after
 `G.map h`, with the image of some element of `G.obj A` under `G.map g`. -/
-theorem exists_map_pullback_snd_eq_iff {C : Type*} [Category C] {D : Type*} [Category.{v} D]
+theorem _root_.Stacks.CategoryTheory.Limits.exists_map_pullback_snd_eq_iff {C : Type*} [Category C] {D : Type*} [Category.{v} D]
     {FD : D → D → Type*} {DD : D → Type v} [∀ X Y, FunLike (FD X Y) (DD X) (DD Y)]
     [ConcreteCategory.{v} D FD]
     (G : C ⥤ D) {A B S : C} (g : A ⟶ S) (h : B ⟶ S)
@@ -181,40 +181,40 @@ namespace AlgebraicGeometry
 variable (X : Scheme.{u})
 
 /-- The germ of a restricted section is the germ of the section. -/
-theorem sectionGerm_val_map (F : SheafOfModules.{u}
+theorem _root_.Stacks.AlgebraicGeometry.sectionGerm_val_map (F : SheafOfModules.{u}
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf))
     {U V : X.Opens} (hle : V ≤ U) (x : X) (hx : x ∈ V)
     (t : F.val.obj (op U)) :
-    (⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).sectionGerm V x hx
+    (⟨F.val, F.isSheaf⟩ : Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace).sectionGerm V x hx
         ((F.val.map (homOfLE hle).op).hom t)
-      = (⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).sectionGerm U x
+      = (⟨F.val, F.isSheaf⟩ : Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace).sectionGerm U x
           (hle hx) t :=
   TopCat.Presheaf.germ_res_apply (C := AddCommGrpCat.{u}) F.val.presheaf (homOfLE hle) x hx t
 
 /-- **The support of a cokernel is contained in the locus where the map is not locally
 surjective.** If every point outside `Z` has a neighbourhood `W` such that `f` is surjective on
 sections over every open inside `W`, then the support of `cokernel f` is contained in `Z`. -/
-theorem supp_cokernel_subset {M N : SheafOfModules.{u}
+theorem _root_.Stacks.AlgebraicGeometry.supp_cokernel_subset {M N : SheafOfModules.{u}
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf)}
     (f : M ⟶ N) (Z : Set X)
     (h : ∀ x : X, x ∉ Z → ∃ W : X.Opens, x ∈ W ∧
       ∀ V : X.Opens, V ≤ W → Function.Surjective ((f.val.app (op V)).hom)) :
     (⟨(cokernel f).val, (cokernel f).isSheaf⟩ :
-      RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp ⊆ Z := by
+      Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp ⊆ Z := by
   intro x hx
-  rw [RingedSpace.ModuleSheaf.mem_supp_iff] at hx
+  rw [Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf.mem_supp_iff] at hx
   obtain ⟨U, t, hxU, hne⟩ := hx
   by_contra hxZ
   obtain ⟨W, hxW, hsurj⟩ := h x hxZ
   obtain ⟨V, hVU, hxV, hzero⟩ := Stacks.Meromorphic.exists_nhds_map_cokernel_eq_zero
     f W hsurj U t x hxU hxW
-  refine hne ((sectionGerm_val_map X (cokernel f) hVU x hxV t).symm.trans ?_)
+  refine hne ((Stacks.AlgebraicGeometry.sectionGerm_val_map X (cokernel f) hVU x hxV t).symm.trans ?_)
   rw [hzero]
   exact map_zero _
 
 /-- A point of an affine open lies in the closure of the part of it where a nonzerodivisor is
 invertible. -/
-theorem mem_closure_inf_basicOpen_of_mem_nonZeroDivisors {U : X.Opens} (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.mem_closure_inf_basicOpen_of_mem_nonZeroDivisors {U : X.Opens} (hU : IsAffineOpen U)
     {b : Γ(X, U)} (hb : b ∈ (Γ(X, U))⁰) {y : X} (hy : y ∈ U) :
     y ∈ closure ((U ⊓ X.basicOpen b : X.Opens) : Set X) := by
   rw [mem_closure_iff]
@@ -224,11 +224,11 @@ theorem mem_closure_inf_basicOpen_of_mem_nonZeroDivisors {U : X.Opens} (hU : IsA
     (Opens.ne_bot_iff_nonempty _).mpr ⟨y, hyO, hy⟩
   obtain ⟨z, hzW, hzb⟩ :=
     (Opens.ne_bot_iff_nonempty _).mp
-      (inf_basicOpen_ne_bot_of_mem_nonZeroDivisors hU hb hWU hWne)
+      (Stacks.AlgebraicGeometry.inf_basicOpen_ne_bot_of_mem_nonZeroDivisors hU hb hWU hWne)
   exact ⟨z, hzW.1, hzW.2, hzb⟩
 
 /-- The complement of a dense open set is nowhere dense. -/
-theorem isNowhereDense_compl_of_dense {Z : Set X} (hZ : IsOpen Z) (hd : Dense Z) :
+theorem _root_.Stacks.AlgebraicGeometry.isNowhereDense_compl_of_dense {Z : Set X} (hZ : IsOpen Z) (hd : Dense Z) :
     IsNowhereDense Zᶜ := by
   rw [(hZ.isClosed_compl).isNowhereDense_iff, interior_compl, hd.closure_eq, Set.compl_univ]
 
@@ -236,7 +236,7 @@ theorem isNowhereDense_compl_of_dense {Z : Set X} (hZ : IsOpen Z) (hd : Dense Z)
 `V = ⊤` is `Stacks.RelativeSpec.isUnit_res_of_le_basicOpen`
 (`StacksFrontier/AlgebraicGeometry/RelativeSpecRepresentability/Basic.lean`), which this
 generalizes; the name here differs so that the two do not read as one declaration. -/
-theorem isUnit_presheaf_map_of_le_basicOpen {V U : X.Opens} (b : Γ(X, V))
+theorem _root_.Stacks.AlgebraicGeometry.isUnit_presheaf_map_of_le_basicOpen {V U : X.Opens} (b : Γ(X, V))
     (hUb : U ≤ X.basicOpen b) (hUV : U ≤ V) :
     IsUnit (X.presheaf.map (homOfLE hUV).op b) := by
   have h0 : IsUnit (X.presheaf.map (homOfLE (X.basicOpen_le b)).op b) :=
@@ -246,47 +246,47 @@ theorem isUnit_presheaf_map_of_le_basicOpen {V U : X.Opens} (b : Γ(X, V))
 
 variable (L : SheafOfModules.{u}
     (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf))
-  (s : MeromorphicSection X.sheaf L)
+  (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf L)
 
 /-- A denominator of `s` over `V` restricts to a denominator over every smaller open. -/
-theorem meromorphicSectionMul_app_res_eq {V U : X.Opens} (hUV : U ≤ V) (b : Γ(X, V))
+theorem _root_.Stacks.AlgebraicGeometry.meromorphicSectionMul_app_res_eq {V U : X.Opens} (hUV : U ≤ V) (b : Γ(X, V))
     (t : L.val.obj (op V))
-    (ht : ((meromorphicSectionMul X L s).val.app (op V)).hom b
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom t) :
-    ((meromorphicSectionMul X L s).val.app (op U)).hom
+    (ht : ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op V)).hom b
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom t) :
+    ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op U)).hom
         (X.presheaf.map (homOfLE hUV).op b)
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom
           (L.val.restrictₛₗ (homOfLE hUV).op t) :=
-  (PresheafOfModules.naturality_apply (meromorphicSectionMul X L s).val
+  (PresheafOfModules.naturality_apply (Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val
       (homOfLE hUV).op b).trans
-    ((congrArg (fun z : (meromorphicSectionSheafAsModule X L).val.obj (op V) =>
-        (((meromorphicSectionSheafAsModule X L).val.map (homOfLE hUV).op).hom z)) ht).trans
-      (PresheafOfModules.naturality_apply (toMeromorphicSectionSheafAsModule X L).val
+    ((congrArg (fun z : (Stacks.AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.obj (op V) =>
+        (((Stacks.AlgebraicGeometry.meromorphicSectionSheafAsModule X L).val.map (homOfLE hUV).op).hom z)) ht).trans
+      (PresheafOfModules.naturality_apply (Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val
         (homOfLE hUV).op t).symm)
 
 /-- A denominator `b` with `b · s = t` gives the denominator `c * b` with `(c * b) · s = c • t`. -/
-private theorem meromorphicSectionMul_app_mul_eq (U : X.Opens)
+private theorem _root_.Stacks.AlgebraicGeometry.meromorphicSectionMul_app_mul_eq (U : X.Opens)
     (b c : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj (op U))
     (t : L.val.obj (op U))
-    (heq : ((meromorphicSectionMul X L s).val.app (op U)).hom b
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom t) :
-    ((meromorphicSectionMul X L s).val.app (op U)).hom (c * b)
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom (c • t) := by
-  have h1 := ((meromorphicSectionMul X L s).val.app (op U)).hom.map_smul c b
-  have h2 := ((toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom.map_smul c t
+    (heq : ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op U)).hom b
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom t) :
+    ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op U)).hom (c * b)
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom (c • t) := by
+  have h1 := ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op U)).hom.map_smul c b
+  have h2 := ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom.map_smul c t
   rw [h2, ← heq, ← h1]
   rfl
 
 /-- **Where a denominator of `s` is invertible, the inclusion of the ideal of denominators is
 surjective on sections.** -/
-theorem surjective_denominatorIdealIota_app (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.surjective_denominatorIdealIota_app (U : X.Opens)
     (b : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj (op U))
     (hunit : IsUnit b) (t : L.val.obj (op U))
-    (heq : ((meromorphicSectionMul X L s).val.app (op U)).hom b
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom t) :
-    Function.Surjective ((denominatorIdealι X L s).val.app (op U)).hom := by
+    (heq : ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op U)).hom b
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom t) :
+    Function.Surjective ((Stacks.AlgebraicGeometry.denominatorIdealι X L s).val.app (op U)).hom := by
   intro g
   obtain ⟨v, hv⟩ := hunit.exists_left_inv
   obtain ⟨c, hc⟩ : ∃ c : (Stacks.Sheaves.Differentials.ringSheaf
@@ -295,27 +295,27 @@ theorem surjective_denominatorIdealIota_app (U : X.Opens)
         X.sheaf).obj.obj (op U) from g :=
     ⟨(show (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj (op U) from g) * v, by rw [mul_assoc, hv, mul_one]⟩
-  refine (exists_denominatorIdeal_inclusion_app_eq_iff X L s U g).mpr ⟨c • t, ?_⟩
-  rw [← meromorphicSectionMul_app_mul_eq X L s U b c t heq, hc]
+  refine (Stacks.AlgebraicGeometry.exists_denominatorIdeal_inclusion_app_eq_iff X L s U g).mpr ⟨c • t, ?_⟩
+  rw [← Stacks.AlgebraicGeometry.meromorphicSectionMul_app_mul_eq X L s U b c t heq, hc]
 
 /-- `AlgebraicGeometry.surjective_denominatorIdealIota_app` with the denominator given over a
 larger open set and the open set taken inside its basic open set. -/
-theorem surjective_denominatorIdealIota_app_of_le_basicOpen {V : X.Opens} (b : Γ(X, V))
+theorem _root_.Stacks.AlgebraicGeometry.surjective_denominatorIdealIota_app_of_le_basicOpen {V : X.Opens} (b : Γ(X, V))
     (t : L.val.obj (op V))
-    (ht : ((meromorphicSectionMul X L s).val.app (op V)).hom b
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom t)
+    (ht : ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op V)).hom b
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom t)
     {U : X.Opens} (hUb : U ≤ X.basicOpen b) :
-    Function.Surjective ((denominatorIdealι X L s).val.app (op U)).hom :=
-  surjective_denominatorIdealIota_app X L s U
+    Function.Surjective ((Stacks.AlgebraicGeometry.denominatorIdealι X L s).val.app (op U)).hom :=
+  Stacks.AlgebraicGeometry.surjective_denominatorIdealIota_app X L s U
     (X.presheaf.map (homOfLE (hUb.trans (X.basicOpen_le b))).op b)
-    (isUnit_presheaf_map_of_le_basicOpen X b hUb _)
+    (Stacks.AlgebraicGeometry.isUnit_presheaf_map_of_le_basicOpen X b hUb _)
     (L.val.restrictₛₗ (homOfLE (hUb.trans (X.basicOpen_le b))).op t)
-    (meromorphicSectionMul_app_res_eq X L s (hUb.trans (X.basicOpen_le b)) b t ht)
+    (Stacks.AlgebraicGeometry.meromorphicSectionMul_app_res_eq X L s (hUb.trans (X.basicOpen_le b)) b t ht)
 
 /-- If a map of sheaves of modules is surjective on sections over every open inside
 `V y ⊓ X.basicOpen (c y)`, for affine neighbourhoods `V y` of `y` and nonzerodivisors `c y`, then
 its cokernel is supported on a closed nowhere dense set. -/
-private theorem exists_isClosed_isNowhereDense_supp_cokernel_subset {M N : SheafOfModules.{u}
+private theorem _root_.Stacks.AlgebraicGeometry.exists_isClosed_isNowhereDense_supp_cokernel_subset {M N : SheafOfModules.{u}
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf)}
     (f : M ⟶ N) (V : X → X.Opens) (c : ∀ x, Γ(X, V x)) (hxV : ∀ x, x ∈ V x)
     (hVaff : ∀ x, IsAffineOpen (V x)) (hc : ∀ x, c x ∈ (Γ(X, V x))⁰)
@@ -323,14 +323,14 @@ private theorem exists_isClosed_isNowhereDense_supp_cokernel_subset {M N : Sheaf
       Function.Surjective ((f.val.app (op U)).hom)) :
     ∃ T : Set X, IsClosed T ∧ IsNowhereDense T ∧
       (⟨(cokernel f).val, (cokernel f).isSheaf⟩ :
-        RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp ⊆ T := by
+        Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp ⊆ T := by
   refine ⟨((⨆ y : X, (V y ⊓ X.basicOpen (c y)) : X.Opens) : Set X)ᶜ,
     (Opens.isOpen _).isClosed_compl, ?_, ?_⟩
-  · refine isNowhereDense_compl_of_dense X (Opens.isOpen _) fun y => ?_
+  · refine Stacks.AlgebraicGeometry.isNowhereDense_compl_of_dense X (Opens.isOpen _) fun y => ?_
     exact closure_mono
       (fun z hz => le_iSup (fun x : X => V x ⊓ X.basicOpen (c x)) y hz)
-      (mem_closure_inf_basicOpen_of_mem_nonZeroDivisors X (hVaff y) (hc y) (hxV y))
-  · refine supp_cokernel_subset X f _ fun x hx => ?_
+      (Stacks.AlgebraicGeometry.mem_closure_inf_basicOpen_of_mem_nonZeroDivisors X (hVaff y) (hc y) (hxV y))
+  · refine Stacks.AlgebraicGeometry.supp_cokernel_subset X f _ fun x hx => ?_
     rw [Set.notMem_compl_iff] at hx
     obtain ⟨y, hy⟩ := Opens.mem_iSup.mp hx
     exact ⟨V y ⊓ X.basicOpen (c y), hy, hsurj y⟩
@@ -347,39 +347,39 @@ consists of denominators, because `b` lies in the ideal and is a unit, so the co
 sections there; and the union is dense because the vanishing locus of a nonzerodivisor on an
 affine open is nowhere dense. -/
 @[stacks 02P0 "support of the first cokernel"]
-theorem denominatorIdeal_inclusion_support
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
+theorem _root_.Stacks.AlgebraicGeometry.denominatorIdeal_inclusion_support
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L) :
     ∃ T : Set X, IsClosed T ∧ IsNowhereDense T ∧
-      (⟨(cokernel (denominatorIdealι X L s)).val,
-        (cokernel (denominatorIdealι X L s)).isSheaf⟩ :
-          RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp ⊆ T := by
+      (⟨(cokernel (Stacks.AlgebraicGeometry.denominatorIdealι X L s)).val,
+        (cokernel (Stacks.AlgebraicGeometry.denominatorIdealι X L s)).isSheaf⟩ :
+          Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp ⊆ T := by
   choose V hxV hVaff b hb hnd t ht using fun x : X =>
-    exists_isAffineOpen_nhds_isNowhereDense_denominator X L hL s x
-  exact exists_isClosed_isNowhereDense_supp_cokernel_subset X (denominatorIdealι X L s) V b hxV
+    Stacks.AlgebraicGeometry.exists_isAffineOpen_nhds_isNowhereDense_denominator X L hL s x
+  exact Stacks.AlgebraicGeometry.exists_isClosed_isNowhereDense_supp_cokernel_subset X (Stacks.AlgebraicGeometry.denominatorIdealι X L s) V b hxV
     hVaff hb fun y U hU =>
-      surjective_denominatorIdealIota_app_of_le_basicOpen X L s (b y) (t y) (ht y)
+      Stacks.AlgebraicGeometry.surjective_denominatorIdealIota_app_of_le_basicOpen X L s (b y) (t y) (ht y)
         (hU.trans inf_le_right)
 
 /-- `AlgebraicGeometry.oneTmulMeromorphicSectionSheaf_app_apply` on a scalar multiple, with the
 multiplicand rewritten along the way. -/
-theorem oneTmulMeromorphicSectionSheaf_app_smul (V : (Opens X)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.oneTmulMeromorphicSectionSheaf_app_smul (V : (Opens X)ᵒᵖ)
     (c : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj V)
     {y y' : L.val.obj V} (hy : y = y') :
-    ((oneTmulMeromorphicSectionSheaf X L).app V).hom (c • y)
-      = ((toMeromorphicSectionSheafAsModule X L).val.app V).hom (c • y') := by
+    ((Stacks.AlgebraicGeometry.oneTmulMeromorphicSectionSheaf X L).app V).hom (c • y)
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app V).hom (c • y') := by
   subst hy
-  exact oneTmulMeromorphicSectionSheaf_app_apply X L V _
+  exact Stacks.AlgebraicGeometry.oneTmulMeromorphicSectionSheaf_app_apply X L V _
 
 /-- **An invertible sheaf of modules on a scheme has a single generator near every point**, one
 whose restriction to every smaller open generates there as well. This is the converse half of
 Tag 0B8M, read in the spelling the ideal of denominators is stated with; it strengthens
 `AlgebraicGeometry.exists_nhds_forall_surjective_smul_of_isInvertible`, whose generators are
 chosen separately on each open. -/
-theorem exists_nhds_section_forall_surjective_smul_of_isInvertible
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
+theorem _root_.Stacks.AlgebraicGeometry.exists_nhds_section_forall_surjective_smul_of_isInvertible
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L) (x : X) :
     ∃ (W : X.Opens) (_ : x ∈ W) (g : L.val.obj (op W)),
@@ -391,7 +391,7 @@ theorem exists_nhds_section_forall_surjective_smul_of_isInvertible
       IsLocalRing (Stacks.SheafOfModules.TensorStalkRingedSpace.ringStalk X.toRingedSpace y) :=
     fun y => X.isLocalRing y
   have hinv : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L :=
+      (Stacks.structureSheafRing X.toRingedSpace).property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr hL
   obtain ⟨W, hxW, g, hbij⟩ := Stacks.SheafOfModules.exists_bijective_smul_of_isInvertible
     (X := X.toRingedSpace) L x
@@ -399,8 +399,8 @@ theorem exists_nhds_section_forall_surjective_smul_of_isInvertible
 
 /-- A generator of `L` and a representative of `s` in the presheaf `K_X ⊗_{𝒪_X} L`, the second
 on a neighbourhood inside the domain of the first. -/
-theorem exists_nhds_generator_and_representative
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
+theorem _root_.Stacks.AlgebraicGeometry.exists_nhds_generator_and_representative
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L) (x : X) :
     ∃ (W₀ : X.Opens) (g : L.val.obj (op W₀)),
@@ -409,13 +409,13 @@ theorem exists_nhds_generator_and_representative
           X.sheaf).obj.obj
           (op V) => c • (L.val.restrictₛₗ (homOfLE hVW).op g))) ∧
       ∃ (W : X.Opens) (_ : W ≤ W₀), x ∈ W ∧
-        ∃ z : (meromorphicTensorPresheaf X L).obj (op W),
-          ((toSheafifyMeromorphicTensor X L).app (op W)).hom z = s.eval (op W) := by
-  have h1 := exists_nhds_section_forall_surjective_smul_of_isInvertible X L hL x
-  have h2 := exists_nhds_toSheafifyMeromorphicTensor_app_eq X L s x
+        ∃ z : (Stacks.AlgebraicGeometry.meromorphicTensorPresheaf X L).obj (op W),
+          ((Stacks.AlgebraicGeometry.toSheafifyMeromorphicTensor X L).app (op W)).hom z = s.eval (op W) := by
+  have h1 := Stacks.AlgebraicGeometry.exists_nhds_section_forall_surjective_smul_of_isInvertible X L hL x
+  have h2 := Stacks.AlgebraicGeometry.exists_nhds_toSheafifyMeromorphicTensor_app_eq X L s x
   obtain ⟨W₀, hxW₀, g₀, hsurj⟩ := h1
   obtain ⟨W₁, hxW₁, z, hz⟩ := h2
-  have h3 := toSheafifyMeromorphicTensor_app_restrict_eq X L s
+  have h3 := Stacks.AlgebraicGeometry.toSheafifyMeromorphicTensor_app_restrict_eq X L s
     (inf_le_right : W₀ ⊓ W₁ ≤ W₁) z hz
   exact ⟨W₀, g₀, hsurj, W₀ ⊓ W₁, inf_le_left, ⟨hxW₀, hxW₁⟩, _, h3⟩
 
@@ -426,8 +426,8 @@ sections of `L` over every open inside `V`, a nonzerodivisor `b ∈ Γ(X, V)` an
 02P0 reduces to; it refines
 `AlgebraicGeometry.exists_isAffineOpen_nhds_toMeromorphicSectionSheafAsModule_eq` by keeping
 the numerator and the generator. -/
-theorem exists_isAffineOpen_nhds_denominator_numerator
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAffineOpen_nhds_denominator_numerator
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L) (x : X) :
     ∃ V : X.Opens, x ∈ V ∧ IsAffineOpen V ∧ ∃ g : L.val.obj (op V),
@@ -438,58 +438,58 @@ theorem exists_isAffineOpen_nhds_denominator_numerator
       ∃ b ∈ (Γ(X, V))⁰,
         ∃ a : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
           X.sheaf).obj.obj (op V),
-          ((meromorphicSectionMul X L s).val.app (op V)).hom b
-            = ((toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom (a • g) := by
-  have h0 := exists_nhds_generator_and_representative X L s hL x
+          ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op V)).hom b
+            = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom (a • g) := by
+  have h0 := Stacks.AlgebraicGeometry.exists_nhds_generator_and_representative X L s hL x
   obtain ⟨W₀, g₀, hsurj, W, hWW₀, hxW, z, hz⟩ := h0
   have h1 := Stacks.Meromorphic.exists_forall_smul_eval_eq_oneTmul
-    (Opens.grothendieckTopology X) X.toTotalQuotientSheaf.hom
+    (Opens.grothendieckTopology X) (Stacks.AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom
     (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-      X.totalQuotientSheaf).property
+      (Stacks.AlgebraicGeometry.Scheme.totalQuotientSheaf X)).property
     L.val (L.val.restrictₛₗ (homOfLE hWW₀).op g₀) (hsurj W hWW₀) z s hz
   obtain ⟨u, hgen⟩ := h1
-  have h2 := X.exists_isAffineOpen_nhds_isFraction_totalQuotientSheaf (U := W) u hxW
+  have h2 := (Stacks.AlgebraicGeometry.Scheme.exists_isAffineOpen_nhds_isFraction_totalQuotientSheaf X (U := W) u hxW)
   obtain ⟨V, hVW, hVaff, hxV, a, b, hb, hbu, heq⟩ := h2
   refine ⟨V, hxV, hVaff, L.val.restrictₛₗ (homOfLE (hVW.trans hWW₀)).op g₀,
     fun U hUV => ?_, b, hb, a, ?_⟩
-  · rw [PresheafOfModules.restrictₛₗ_restrictₛₗ]
+  · rw [Stacks.PresheafOfModules.restrictₛₗ_restrictₛₗ]
     exact hsurj U (hUV.trans (hVW.trans hWW₀))
   · have h3 := hgen (op V) (homOfLE hVW).op b a heq
     have hrest : ((L.val.map (homOfLE hVW).op).hom
           (L.val.restrictₛₗ (homOfLE hWW₀).op g₀) : L.val.obj (op V))
         = L.val.restrictₛₗ (homOfLE (hVW.trans hWW₀)).op g₀ :=
-      PresheafOfModules.restrictₛₗ_restrictₛₗ L.val _ _ g₀
-    refine ((meromorphicSectionMul_val_app X L s (op V) b).trans
+      Stacks.PresheafOfModules.restrictₛₗ_restrictₛₗ L.val _ _ g₀
+    refine ((Stacks.AlgebraicGeometry.meromorphicSectionMul_val_app X L s (op V) b).trans
       ((Stacks.Meromorphic.unitHomEquiv_symm_val_app_apply _ _ s (op V) _).trans
         (h3.trans ?_)))
-    exact oneTmulMeromorphicSectionSheaf_app_smul X L (op V) a hrest
+    exact Stacks.AlgebraicGeometry.oneTmulMeromorphicSectionSheaf_app_smul X L (op V) a hrest
 
 /-- For a regular meromorphic section, multiplication by it is injective on the sections of the
 structure sheaf over every open set. -/
-theorem meromorphicSectionMul_app_injective
-    (hs : IsRegularMeromorphicSection X.sheaf L s) (V : (Opens X)ᵒᵖ) :
-    Function.Injective ((meromorphicSectionMul X L s).val.app V).hom := fun p q hpq =>
-  toTotalQuotientSheaf_app_injective X V.unop
-    (SheafOfModules.app_injective_of_mono hs V
-      ((meromorphicSectionMul_val_app X L s V p).symm.trans
-        (hpq.trans (meromorphicSectionMul_val_app X L s V q))))
+theorem _root_.Stacks.AlgebraicGeometry.meromorphicSectionMul_app_injective
+    (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) (V : (Opens X)ᵒᵖ) :
+    Function.Injective ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app V).hom := fun p q hpq =>
+  Stacks.AlgebraicGeometry.toTotalQuotientSheaf_app_injective X V.unop
+    (Stacks.CategoryTheory.SheafOfModules.app_injective_of_mono hs V
+      ((Stacks.AlgebraicGeometry.meromorphicSectionMul_val_app X L s V p).symm.trans
+        (hpq.trans (Stacks.AlgebraicGeometry.meromorphicSectionMul_val_app X L s V q))))
 
 /-- **The numerator of a regular meromorphic section is a nonzerodivisor.** If `b` is a
 nonzerodivisor with `b · s = a · g`, then `a` is a nonzerodivisor: for `c · a = 0` the section
 `c · b` multiplies `s` to zero, so `c · b = 0` by regularity and `c = 0` because `b` is a
 nonzerodivisor. This is the only use of regularity in this file, and it is the step the source
 records by saying that `a` and `b` may both be taken to be nonzerodivisors. -/
-theorem numerator_mem_nonZeroDivisors (hs : IsRegularMeromorphicSection X.sheaf L s)
+theorem _root_.Stacks.AlgebraicGeometry.numerator_mem_nonZeroDivisors (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
     {V : X.Opens} {b : Γ(X, V)} (hb : b ∈ (Γ(X, V))⁰)
     {a : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj (op V)}
     {g : L.val.obj (op V)}
-    (heq : ((meromorphicSectionMul X L s).val.app (op V)).hom b
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom (a • g)) :
+    (heq : ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op V)).hom b
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom (a • g)) :
     (show Γ(X, V) from a) ∈ (Γ(X, V))⁰ := by
   refine mem_nonZeroDivisors_iff_right.mpr fun c hc => ?_
   refine mem_nonZeroDivisors_iff_right.mp hb c ?_
-  refine meromorphicSectionMul_app_injective X L s hs (op V) ?_
+  refine Stacks.AlgebraicGeometry.meromorphicSectionMul_app_injective X L s hs (op V) ?_
   have h3 : ((show (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
     X.sheaf).obj.obj
         (op V) from c) • (a • g) : L.val.obj (op V)) = 0 := by
@@ -497,7 +497,7 @@ theorem numerator_mem_nonZeroDivisors (hs : IsRegularMeromorphicSection X.sheaf 
       show (show (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
         X.sheaf).obj.obj
         (op V) from c) * a = 0 from hc, zero_smul]
-  refine (meromorphicSectionMul_app_mul_eq X L s V b (show (Stacks.Sheaves.Differentials.ringSheaf
+  refine (Stacks.AlgebraicGeometry.meromorphicSectionMul_app_mul_eq X L s V b (show (Stacks.Sheaves.Differentials.ringSheaf
     (J := Opens.grothendieckTopology X) X.sheaf).obj.obj (op V) from c) _ heq).trans ?_
   rw [h3, map_zero]
   exact (map_zero _).symm
@@ -505,24 +505,24 @@ theorem numerator_mem_nonZeroDivisors (hs : IsRegularMeromorphicSection X.sheaf 
 /-- A section of `L` over `V` is the product of `s` with a denominator exactly when it is in the
 image of multiplication by `s` on the ideal of denominators. This is the second-projection
 companion of `AlgebraicGeometry.exists_denominatorIdeal_inclusion_app_eq_iff`. -/
-theorem exists_denominatorIdealMul_app_eq_iff (V : Opens X) (t : L.val.obj (op V)) :
-    (∃ d : (denominatorIdeal X L s).val.obj (op V),
-      (denominatorIdealMul X L s).val.app (op V) d = t) ↔
+theorem _root_.Stacks.AlgebraicGeometry.exists_denominatorIdealMul_app_eq_iff (V : Opens X) (t : L.val.obj (op V)) :
+    (∃ d : (Stacks.AlgebraicGeometry.denominatorIdeal X L s).val.obj (op V),
+      (Stacks.AlgebraicGeometry.denominatorIdealMul X L s).val.app (op V) d = t) ↔
     (∃ f : (SheafOfModules.unit
         (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
           X.sheaf)).val.obj (op V),
-      (meromorphicSectionMul X L s).val.app (op V) f =
-        (toMeromorphicSectionSheafAsModule X L).val.app (op V) t) :=
-  exists_map_pullback_snd_eq_iff
+      (Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op V) f =
+        (Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V) t) :=
+  Stacks.CategoryTheory.Limits.exists_map_pullback_snd_eq_iff
     (SheafOfModules.evaluation
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf) (op V))
-    (meromorphicSectionMul X L s) (toMeromorphicSectionSheafAsModule X L) t
+    (Stacks.AlgebraicGeometry.meromorphicSectionMul X L s) (Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L) t
 
 /-- **Where the numerator is invertible, multiplication by the section is surjective on the
 sections of the ideal of denominators.** If `b · s = a · g` with `g` a generator of `L(U)` and
 `a` a unit, then every section of `L` over `U` is `d · s` for a denominator `d`: for
 `l = e · g` take `d = e a⁻¹ b`. -/
-theorem surjective_denominatorIdealMul_app (U : Opens X)
+theorem _root_.Stacks.AlgebraicGeometry.surjective_denominatorIdealMul_app (U : Opens X)
     (b : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj (op U))
     (a : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
@@ -532,36 +532,36 @@ theorem surjective_denominatorIdealMul_app (U : Opens X)
       (fun c : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
         X.sheaf).obj.obj (op U)
         => c • g))
-    (heq : ((meromorphicSectionMul X L s).val.app (op U)).hom b
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom (a • g)) :
-    Function.Surjective ((denominatorIdealMul X L s).val.app (op U)).hom := by
+    (heq : ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op U)).hom b
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom (a • g)) :
+    Function.Surjective ((Stacks.AlgebraicGeometry.denominatorIdealMul X L s).val.app (op U)).hom := by
   intro l
   obtain ⟨e, he⟩ := hg l
   obtain ⟨v, hv⟩ := hau.exists_left_inv
-  refine (exists_denominatorIdealMul_app_eq_iff X L s U l).mpr ⟨e * v * b, ?_⟩
+  refine (Stacks.AlgebraicGeometry.exists_denominatorIdealMul_app_eq_iff X L s U l).mpr ⟨e * v * b, ?_⟩
   have h3 : ((e * v) • (a • g) : L.val.obj (op U)) = l := by
     rw [smul_smul, mul_assoc, hv, mul_one]
     exact he
   rw [← h3]
-  exact meromorphicSectionMul_app_mul_eq X L s U b (e * v) _ heq
+  exact Stacks.AlgebraicGeometry.meromorphicSectionMul_app_mul_eq X L s U b (e * v) _ heq
 
 /-- `AlgebraicGeometry.meromorphicSectionMul_app_res_eq` in the normal form `b · s = a · g`:
 restricting the equation multiplies the restricted generator by the restricted numerator. -/
-theorem meromorphicSectionMul_app_res_smul_eq {V U : X.Opens} (hUV : U ≤ V) (b : Γ(X, V))
+theorem _root_.Stacks.AlgebraicGeometry.meromorphicSectionMul_app_res_smul_eq {V U : X.Opens} (hUV : U ≤ V) (b : Γ(X, V))
     (a : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj (op V))
     (g : L.val.obj (op V))
-    (ht : ((meromorphicSectionMul X L s).val.app (op V)).hom b
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom (a • g)) :
-    ((meromorphicSectionMul X L s).val.app (op U)).hom
+    (ht : ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op V)).hom b
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V)).hom (a • g)) :
+    ((Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op U)).hom
         (X.presheaf.map (homOfLE hUV).op b)
-      = ((toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom
+      = ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom
           (((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
             X.sheaf).obj.map
               (homOfLE hUV).op a) • (L.val.restrictₛₗ (homOfLE hUV).op g)) :=
-  (meromorphicSectionMul_app_res_eq X L s hUV b (a • g) ht).trans
+  (Stacks.AlgebraicGeometry.meromorphicSectionMul_app_res_eq X L s hUV b (a • g) ht).trans
     (congrArg (fun y : L.val.obj (op U) =>
-        ((toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom y)
+        ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op U)).hom y)
       (PresheafOfModules.map_smul L.val (homOfLE hUV).op a g))
 
 /-- **Stacks Project, Tag 02P0**, the support of the second cokernel. For an invertible sheaf of
@@ -577,30 +577,30 @@ union is dense because `a` is a nonzerodivisor
 (`AlgebraicGeometry.numerator_mem_nonZeroDivisors`, which is where regularity of `s` enters)
 and the vanishing locus of a nonzerodivisor on an affine open is nowhere dense. -/
 @[stacks 02P0 "support of the second cokernel"]
-theorem denominatorIdeal_section_support
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
+theorem _root_.Stacks.AlgebraicGeometry.denominatorIdeal_section_support
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     ∃ T : Set X, IsClosed T ∧ IsNowhereDense T ∧
-      (⟨(cokernel (denominatorIdealMul X L s)).val,
-        (cokernel (denominatorIdealMul X L s)).isSheaf⟩ :
-          RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp ⊆ T := by
+      (⟨(cokernel (Stacks.AlgebraicGeometry.denominatorIdealMul X L s)).val,
+        (cokernel (Stacks.AlgebraicGeometry.denominatorIdealMul X L s)).isSheaf⟩ :
+          Stacks.AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp ⊆ T := by
   choose V hxV hVaff g hgsurj b hb a heq using fun x : X =>
-    exists_isAffineOpen_nhds_denominator_numerator X L s hL x
+    Stacks.AlgebraicGeometry.exists_isAffineOpen_nhds_denominator_numerator X L s hL x
   have ha : ∀ x : X, (show Γ(X, V x) from a x) ∈ (Γ(X, V x))⁰ := fun x =>
-    numerator_mem_nonZeroDivisors X L s hs (hb x) (heq x)
-  refine exists_isClosed_isNowhereDense_supp_cokernel_subset X (denominatorIdealMul X L s) V
+    Stacks.AlgebraicGeometry.numerator_mem_nonZeroDivisors X L s hs (hb x) (heq x)
+  refine Stacks.AlgebraicGeometry.exists_isClosed_isNowhereDense_supp_cokernel_subset X (Stacks.AlgebraicGeometry.denominatorIdealMul X L s) V
     (fun x => show Γ(X, V x) from a x) hxV hVaff ha fun y U hU => ?_
-  exact surjective_denominatorIdealMul_app X L s U
+  exact Stacks.AlgebraicGeometry.surjective_denominatorIdealMul_app X L s U
     (X.presheaf.map (homOfLE (hU.trans inf_le_left)).op (b y))
     (((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).obj.map
       (homOfLE (hU.trans inf_le_left)).op) (a y))
-    (isUnit_presheaf_map_of_le_basicOpen X (show Γ(X, V y) from a y) (hU.trans inf_le_right)
+    (Stacks.AlgebraicGeometry.isUnit_presheaf_map_of_le_basicOpen X (show Γ(X, V y) from a y) (hU.trans inf_le_right)
       (hU.trans inf_le_left))
     (L.val.restrictₛₗ (homOfLE (hU.trans inf_le_left)).op (g y))
     (hgsurj y U (hU.trans inf_le_left))
-    (meromorphicSectionMul_app_res_smul_eq X L s (hU.trans inf_le_left)
+    (Stacks.AlgebraicGeometry.meromorphicSectionMul_app_res_smul_eq X L s (hU.trans inf_le_left)
       (b y) (a y) (g y) (heq y))
 
 end AlgebraicGeometry

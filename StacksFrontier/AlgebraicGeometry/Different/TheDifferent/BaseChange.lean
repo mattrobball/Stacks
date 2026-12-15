@@ -86,11 +86,11 @@ matches; the chart of `Y'` is identified with `Spec(A' ⊗_A B)` through
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped AlgebraicGeometry TensorProduct
 
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
-  PresheafOfModules.presheaf structureSheafRing Scheme.Modules
+  PresheafOfModules.presheaf Stacks.structureSheafRing Scheme.Modules
 
 universe u
 
@@ -316,7 +316,7 @@ def differentIdealSheaf (ω : RelativeDualizingModuleData f) (τ : RelativeTrace
     (traceCoker ω τ)
   haveI := hqf.1
   haveI := hqf.2
-  annihilatorIdeal' (traceCoker ω τ)
+  AlgebraicGeometry.annihilatorIdeal' (traceCoker ω τ)
 
 /-- The ideal-sheaf data of the different has the sections of the different as its ideals. -/
 theorem differentIdealSheaf_ideal (ω : RelativeDualizingModuleData f)
@@ -329,7 +329,7 @@ theorem differentIdealSheaf_ideal (ω : RelativeDualizingModuleData f)
   have := hqf.1
   have := hqf.2
   rw [different_sections_eq_annihilator ω τ V]
-  exact annihilatorIdeal_ideal (traceCoker ω τ) V
+  exact AlgebraicGeometry.annihilatorIdeal_ideal (traceCoker ω τ) V
 
 /-- The ideals of the different on an affine chart, in algebraic terms. -/
 theorem differentIdealSheaf_ideal_eq_cokerSpanIdeal (ω : RelativeDualizingModuleData f)
@@ -405,7 +405,7 @@ theorem ideal_comap_affine {X Y : Scheme.{u}} (I : Y.IdealSheafData) (p : X ⟶ 
     refine le_antisymm (le_inf (fun z hz ↦ ?_) le_rfl) inf_le_right
     change j ((pullback.snd p j) z) ∈ V.val
     rw [← show p ((pullback.fst p j) z) = j ((pullback.snd p j) z) from
-      congrArg (fun a : pullback p j ⟶ Y ↦ a z) (pullback.condition (f := p) (g := j))]
+      congrArg (fun a : Limits.pullback p j ⟶ Y ↦ a z) (pullback.condition (f := p) (g := j))]
     exact hWV hz
   have hpo := (isIso_pushoutSection_iff (IsPullback.of_hasPullback p j).flip hWV le_rfl hW).mp
     (isIso_pushoutSection_of_isAffineOpen (IsPullback.of_hasPullback p j).flip hWV le_rfl hW
@@ -446,16 +446,16 @@ theorem exists_affine_subset {Y : Scheme.{u}} (y : Y) (O : Y.Opens) (hy : y ∈ 
 affine open `U` of the base, affine opens `V` over `U` in one factor and `U'` over `U` in the
 other, and the affine open of the fibre product they cut out. -/
 theorem exists_affine_pullback_chart {X X' Y : Scheme.{u}} (f : Y ⟶ X) (g : X' ⟶ X)
-    (z : (pullback f g : Scheme.{u})) :
+    (z : (Limits.pullback f g : Scheme.{u})) :
     ∃ (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens)
-      (_ : V.val ≤ f ⁻¹ᵁ U.val) (_ : U'.val ≤ g ⁻¹ᵁ U.val) (W : (pullback f g).affineOpens),
+      (_ : V.val ≤ f ⁻¹ᵁ U.val) (_ : U'.val ≤ g ⁻¹ᵁ U.val) (W : (Limits.pullback f g).affineOpens),
       W.val = pullback.fst f g ⁻¹ᵁ V.val ⊓ pullback.snd f g ⁻¹ᵁ U'.val ∧ z ∈ W.val := by
   obtain ⟨U, hzU, -⟩ := exists_affine_subset (f ((pullback.fst f g) z)) ⊤ trivial
   obtain ⟨V, hzV, hV⟩ := exists_affine_subset ((pullback.fst f g) z) (f ⁻¹ᵁ U.val) hzU
   have hzU' : (pullback.snd f g) z ∈ g ⁻¹ᵁ U.val := by
     change g ((pullback.snd f g) z) ∈ U.val
     rw [← show f ((pullback.fst f g) z) = g ((pullback.snd f g) z) from
-      congrArg (fun a : pullback f g ⟶ X ↦ a z) (pullback.condition (f := f) (g := g))]
+      congrArg (fun a : Limits.pullback f g ⟶ X ↦ a z) (pullback.condition (f := f) (g := g))]
     exact hzU
   obtain ⟨U', hzU'mem, hU'⟩ := exists_affine_subset ((pullback.snd f g) z) (g ⁻¹ᵁ U.val) hzU'
   have : IsAffine U.val.toScheme := U.property
@@ -483,13 +483,13 @@ theorem differentIdealSheaf_ideal_pullback_chart (ω : RelativeDualizingModuleDa
     (ω' : RelativeDualizingModuleData (pullback.snd f g))
     (τ' : RelativeTraceSection ω')
     (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens)
-    (hV : V.val ≤ f ⁻¹ᵁ U.val) (hU' : U'.val ≤ g ⁻¹ᵁ U.val) (W : (pullback f g).affineOpens)
+    (hV : V.val ≤ f ⁻¹ᵁ U.val) (hU' : U'.val ≤ g ⁻¹ᵁ U.val) (W : (Limits.pullback f g).affineOpens)
     (hW : W.val = pullback.fst f g ⁻¹ᵁ V.val ⊓ pullback.snd f g ⁻¹ᵁ U'.val) :
     Ideal.map ((pullback.fst f g).appLE V W (hW.le.trans inf_le_left)).hom
         ((differentIdealSheaf ω τ).ideal V) ≤
         (differentIdealSheaf ω' τ').ideal W ∧
       PrimeSpectrum.zeroLocus
-          ((differentIdealSheaf ω' τ').ideal W : Set Γ(pullback f g, W.val)) =
+          ((differentIdealSheaf ω' τ').ideal W : Set Γ(Limits.pullback f g, W.val)) =
         PrimeSpectrum.comap ((pullback.fst f g).appLE V W (hW.le.trans inf_le_left)).hom ⁻¹'
           PrimeSpectrum.zeroLocus ((differentIdealSheaf ω τ).ideal V : Set Γ(Y, V.val)) ∧
       ((Flat g ∨ Module.Invertible Γ(Y, V.val) Γ(ω.sheaf, V.val)) →
@@ -498,26 +498,26 @@ theorem differentIdealSheaf_ideal_pullback_chart (ω : RelativeDualizingModuleDa
           (differentIdealSheaf ω' τ').ideal W) := by
   let : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U V hV).hom.toAlgebra
   let : Algebra Γ(X, U.val) Γ(X', U'.val) := (g.appLE U U' hU').hom.toAlgebra
-  let : Algebra Γ(Y, V.val) Γ(pullback f g, W.val) :=
+  let : Algebra Γ(Y, V.val) Γ(Limits.pullback f g, W.val) :=
     ((pullback.fst f g).appLE V W (hW.le.trans inf_le_left)).hom.toAlgebra
-  let : Algebra Γ(X', U'.val) Γ(pullback f g, W.val) :=
+  let : Algebra Γ(X', U'.val) Γ(Limits.pullback f g, W.val) :=
     ((pullback.snd f g).appLE U' W (hW.le.trans inf_le_right)).hom.toAlgebra
-  let : Algebra Γ(X, U.val) Γ(pullback f g, W.val) :=
-    ((algebraMap Γ(Y, V.val) Γ(pullback f g, W.val)).comp
+  let : Algebra Γ(X, U.val) Γ(Limits.pullback f g, W.val) :=
+    ((algebraMap Γ(Y, V.val) Γ(Limits.pullback f g, W.val)).comp
       (algebraMap Γ(X, U.val) Γ(Y, V.val))).toAlgebra
-  have : IsScalarTower Γ(X, U.val) Γ(Y, V.val) Γ(pullback f g, W.val) :=
+  have : IsScalarTower Γ(X, U.val) Γ(Y, V.val) Γ(Limits.pullback f g, W.val) :=
     IsScalarTower.of_algebraMap_eq' rfl
   have hpo := (isIso_pushoutSection_iff (IsPullback.of_hasPullback f g) hU' hV hW).mp
     (isIso_pushoutSection_of_isAffineOpen (IsPullback.of_hasPullback f g) hU' hV hW
       U.property U'.property V.property)
-  have : IsScalarTower Γ(X, U.val) Γ(X', U'.val) Γ(pullback f g, W.val) :=
+  have : IsScalarTower Γ(X, U.val) Γ(X', U'.val) Γ(Limits.pullback f g, W.val) :=
     IsScalarTower.of_algebraMap_eq' (congrArg CommRingCat.Hom.hom hpo.w)
-  have : Algebra.IsPushout Γ(X, U.val) Γ(X', U'.val) Γ(Y, V.val) Γ(pullback f g, W.val) :=
+  have : Algebra.IsPushout Γ(X, U.val) Γ(X', U'.val) Γ(Y, V.val) Γ(Limits.pullback f g, W.val) :=
     CommRingCat.isPushout_iff_isPushout.mp hpo.flip
   have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
   have : IsNoetherianRing Γ(Y, V.val) := IsLocallyNoetherian.component_noetherian V
   have : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
-  have : IsNoetherianRing Γ(pullback f g, W.val) :=
+  have : IsNoetherianRing Γ(Limits.pullback f g, W.val) :=
     IsLocallyNoetherian.component_noetherian W
   have : Module.Flat Γ(X, U.val) Γ(Y, V.val) :=
     RingHom.flat_algebraMap_iff.mp (f.flat_appLE U.property V.property hV)
@@ -526,17 +526,17 @@ theorem differentIdealSheaf_ideal_pullback_chart (ω : RelativeDualizingModuleDa
   have : Algebra.QuasiFinite Γ(X, U.val) Γ(Y, V.val) :=
     RingHom.quasiFinite_algebraMap.mp (LocallyQuasiFinite.quasiFinite_appLE U.property
         V.property hV)
-  have : Module.Flat Γ(X', U'.val) Γ(pullback f g, W.val) :=
+  have : Module.Flat Γ(X', U'.val) Γ(Limits.pullback f g, W.val) :=
     RingHom.flat_algebraMap_iff.mp
       ((pullback.snd f g).flat_appLE U'.property W.property (hW.le.trans inf_le_right))
-  have : Algebra.QuasiFinite Γ(X', U'.val) Γ(pullback f g, W.val) :=
+  have : Algebra.QuasiFinite Γ(X', U'.val) Γ(Limits.pullback f g, W.val) :=
     RingHom.quasiFinite_algebraMap.mp
       (LocallyQuasiFinite.quasiFinite_appLE U'.property W.property (hW.le.trans inf_le_right))
   obtain ⟨F⟩ := ω.factorization U V hV
   obtain ⟨G⟩ := ω'.factorization U' W (hW.le.trans inf_le_right)
   have h := cokerSpanIdeal_traceElement_pushout
-    (Algebra.IsPushout.equiv Γ(X, U.val) Γ(X', U'.val) Γ(Y, V.val) Γ(pullback f g, W.val))
-    (algebraMap Γ(Y, V.val) Γ(pullback f g, W.val))
+    (Algebra.IsPushout.equiv Γ(X, U.val) Γ(X', U'.val) Γ(Y, V.val) Γ(Limits.pullback f g, W.val))
+    (algebraMap Γ(Y, V.val) Γ(Limits.pullback f g, W.val))
     (fun b ↦ by simp [Algebra.IsPushout.equiv_tmul]) F G
   rw [differentIdealSheaf_ideal_eq_cokerSpanIdeal ω τ U V hV F,
     differentIdealSheaf_ideal_eq_cokerSpanIdeal ω' τ' U' W (hW.le.trans inf_le_right) G]
@@ -640,7 +640,7 @@ theorem exists_bijectiveClosedImmersion_of_ker {Y Y' R R' : Scheme.{u}} (p : Y' 
     rw [hsupp, Scheme.IdealSheafData.support_comap]
     change p ((pullback.snd i p) z) ∈ i.ker.support
     rw [show p ((pullback.snd i p) z) = i ((pullback.fst i p) z) from
-      congrArg (fun a : pullback i p ⟶ Y ↦ a z) (pullback.condition (f := i) (g := p)).symm]
+      congrArg (fun a : Limits.pullback i p ⟶ Y ↦ a z) (pullback.condition (f := i) (g := p)).symm]
     exact i.range_subset_ker_support (Set.mem_range_self _)
   rw [← closedImmersion_range_eq_support] at hz
   obtain ⟨r, hr⟩ := hz
@@ -671,7 +671,7 @@ variable {X X' Y : Scheme.{u}} (f : Y ⟶ X) (g : X' ⟶ X)
 
 variable {R R' : Scheme.{u}} (ω : RelativeDualizingModuleData f) (τ : RelativeTraceSection ω)
   (ω' : RelativeDualizingModuleData (pullback.snd f g)) (τ' : RelativeTraceSection ω')
-  (i : R ⟶ Y) (i' : R' ⟶ pullback f g) [IsClosedImmersion i] [IsClosedImmersion i']
+  (i : R ⟶ Y) (i' : R' ⟶ Limits.pullback f g) [IsClosedImmersion i] [IsClosedImmersion i']
 
 /-- **[Stacks, Tag 0BW7].** Consider a cartesian diagram of locally Noetherian schemes with
 `f : Y ⟶ X` flat and locally quasi-finite, let `R ⊆ Y` and `R' ⊆ Y'` be the closed subschemes

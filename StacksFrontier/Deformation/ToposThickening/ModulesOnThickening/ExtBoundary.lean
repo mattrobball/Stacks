@@ -49,15 +49,17 @@ exact functor descends.
 * [Stacks Project, Tag 08MF](https://stacks.math.columbia.edu/tag/08MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe e eY v u v' u'
 
 namespace CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒜 : Type u} [Category.{v, u} 𝒜] [Abelian 𝒜] [HasExt.{e} 𝒜]
   {ℬ : Type u'} [Category.{v', u'} ℬ] [Abelian ℬ] [HasExt.{eY} ℬ]
@@ -105,6 +107,7 @@ lemma mapExtAddHom_extClass_of_yoneda_iso (R : 𝒜 ⥤ ℬ) [R.Additive] [Prese
 end Functor
 
 namespace Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {𝒜 : Type u} [Category.{v, u} 𝒜] [Abelian 𝒜]
 
@@ -187,7 +190,7 @@ lemma shortExact_pullback {S : ShortComplex 𝒜} (hS : S.ShortExact) {M : 𝒜}
       (pullback.lift_fst _ _ _)).ShortExact := by
   have := hS.mono_f
   have := hS.epi_g
-  have hm : Mono (pullback.lift (0 : S.X₁ ⟶ M) S.f (by simp) : _ ⟶ pullback φ S.g) :=
+  have hm : Mono (pullback.lift (0 : S.X₁ ⟶ M) S.f (by simp) : _ ⟶ Limits.pullback φ S.g) :=
     mono_of_mono_fac (pullback.lift_snd _ _ _)
   refine { exact := ?_, mono_f := hm, epi_g := inferInstance }
   rw [ShortComplex.exact_iff_exact_up_to_refinements]
@@ -265,7 +268,7 @@ lemma boundary_eq_zero_iff_exists_action [HasExt.{e} 𝒜] {ℬ : Type u'} [Cate
       rw [Abelian.Ext.comp_assoc_of_second_deg_zero, Abelian.Ext.mk₀_comp_mk₀, ← R.map_comp,
         S.zero, R.map_zero, Abelian.Ext.mk₀_zero, Abelian.Ext.comp_zero]
     apply (extensionClass_boundary_eq_zero_iff_lifts hS y).2
-    refine ⟨η, R.extMap_injective_of_fullyFaithful F S.X₃ ?_⟩
+    refine ⟨η, (Functor.extMap_injective_of_fullyFaithful R F S.X₃) ?_⟩
     rw [Functor.mapExtAddHom_comp_mk₀ R η S.g, hη]
     dsimp only [δ, xP]
     simp only [sub_eq_add_neg, Abelian.Ext.add_comp, Abelian.Ext.neg_comp, hxy, hzP, neg_zero,
@@ -276,3 +279,4 @@ end Abelian
 end CategoryTheory
 
 end
+end Stacks

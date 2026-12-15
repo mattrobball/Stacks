@@ -50,6 +50,7 @@ relation is `a^{-1} + h^0 ∘ d_M^{-1} = 0` with `h^0 : M^0 → K^{-1}` and
 `d_M^{-1} : M^{-1} → M^0`. We adopt this corrected formula.
 -/
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace TwoTermComplexExt
@@ -648,3 +649,4 @@ theorem forall_Q_map_comp_eq_zero_iff
    fun ⟨h0, hh0⟩ => Q_map_comp_eq_zero_of_nullHomotopy M K hM_pos hM0 hK hK0 a h0 hh0⟩
 
 end TwoTermComplexExt
+end Stacks

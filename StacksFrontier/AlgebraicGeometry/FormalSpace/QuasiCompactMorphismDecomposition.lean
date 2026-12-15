@@ -103,15 +103,17 @@ under base change and under composition, the latter being exactly what
 * [Stacks Project, Tag 03FR](https://stacks.math.columbia.edu/tag/03FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The representable sheaf of an étale morphism of the site -/
 
@@ -164,15 +166,15 @@ theorem isQuasiCompactSpace_of_finite_isRepresentableEtale_cover {X : FppfSheaf 
     (hXi : ∀ i, IsQuasiCompactSpace B S hS (Xi i))
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc c)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc c)) :
     IsQuasiCompactSpace B S hS X := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   choose Z z hZaff hzet hzsurj using fun i => (hXi i).2
   have hzepi : ∀ i, Epi (z i) := fun i => (Sheaf.isLocallySurjective_iff_epi _).mp (hzsurj i)
-  have hcepi : Epi (Sigma.desc c) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
-  have hfac : (Sigma.desc fun i => z i ≫ c i) = Limits.Sigma.map z ≫ Sigma.desc c :=
+  have hcepi : Epi (Limits.Sigma.desc c) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
+  have hfac : (Limits.Sigma.desc fun i => z i ≫ c i) = Limits.Sigma.map z ≫ Limits.Sigma.desc c :=
     Sigma.hom_ext _ _ fun i => by simp
-  have hdsurj : Sheaf.IsLocallySurjective (Sigma.desc fun i => z i ≫ c i) :=
+  have hdsurj : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i => z i ≫ c i) :=
     isLocallySurjective_of_eq_comp_of_epi B S hS hfac
   have hdet : ∀ i, IsRepresentableEtale B S hS (z i ≫ c i) := fun i =>
     IsRepresentableEtale.comp B S hS (hzet i) (hc i)
@@ -211,46 +213,46 @@ theorem IsQuasiCompact.isQuasiCompactOnSchemeBaseChanges {X Y : FppfSheaf B S hS
   have hγet : ∀ i, IsRepresentableEtale B S hS (γ i) := fun i =>
     isRepresentableEtale_yonedaSheafMap B S hS (v i.down)
       (by have := hVopen i.down; infer_instance)
-  have hγsurj : Sheaf.IsLocallySurjective (Sigma.desc γ) := by
-    rw [Sheaf.isLocallySurjective_sigmaDesc_iff]
+  have hγsurj : Sheaf.IsLocallySurjective (Limits.Sigma.desc γ) := by
+    rw [CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff]
     intro W s
     refine ⟨Sieve.pullback s.down (Sieve.ofArrows V v),
       (BigFppfOver.topology B S hS).pullback_stable _ hcov, ?_⟩
     rintro Z g ⟨Wi, b, c, ⟨i⟩, hfac⟩
     exact ⟨ULift.up i, ULift.up b, congrArg ULift.up hfac⟩
-  obtain ⟨l, hl₁, hl₂, ⟨hlcol⟩⟩ := Sheaf.exists_isColimit_cofan_pullback_of_comp
-    (BigFppfOver.topology B S hS) (Sigma.ι F) (coproductIsCoproduct F) (Sigma.desc γ) p
+  obtain ⟨l, hl₁, hl₂, ⟨hlcol⟩⟩ := CategoryTheory.Sheaf.exists_isColimit_cofan_pullback_of_comp
+    (BigFppfOver.topology B S hS) (Sigma.ι F) (coproductIsCoproduct F) (Limits.Sigma.desc γ) p
   refine isQuasiCompactSpace_of_finite_isRepresentableEtale_cover B S hS
-    (fun i => pullback p (Sigma.ι F i ≫ Sigma.desc γ))
-    (fun i => pullback.fst p (Sigma.ι F i ≫ Sigma.desc γ)) (fun i => ?_) (fun i => ?_) ?_
+    (fun i => Limits.pullback p (Sigma.ι F i ≫ Limits.Sigma.desc γ))
+    (fun i => pullback.fst p (Sigma.ι F i ≫ Limits.Sigma.desc γ)) (fun i => ?_) (fun i => ?_) ?_
   · exact isRepresentableEtale_of_isPullback B S hS
-      (IsPullback.of_hasPullback p (Sigma.ι F i ≫ Sigma.desc γ)).flip
+      (IsPullback.of_hasPullback p (Sigma.ι F i ≫ Limits.Sigma.desc γ)).flip
       (by rw [Sigma.ι_comp_desc]; exact hγet i)
-  · exact h (V i.down) (hVaff i.down) ((Sigma.ι F i ≫ Sigma.desc γ) ≫ g) _
-      (pullback.snd p (Sigma.ι F i ≫ Sigma.desc γ))
-      (pullback.fst p (Sigma.ι F i ≫ Sigma.desc γ) ≫ q)
-      ((IsPullback.of_hasPullback p (Sigma.ι F i ≫ Sigma.desc γ)).flip.paste_vert sq)
-  · have hfstsurj : Sheaf.IsLocallySurjective (pullback.fst p (Sigma.desc γ)) := by
+  · exact h (V i.down) (hVaff i.down) ((Sigma.ι F i ≫ Limits.Sigma.desc γ) ≫ g) _
+      (pullback.snd p (Sigma.ι F i ≫ Limits.Sigma.desc γ))
+      (pullback.fst p (Sigma.ι F i ≫ Limits.Sigma.desc γ) ≫ q)
+      ((IsPullback.of_hasPullback p (Sigma.ι F i ≫ Limits.Sigma.desc γ)).flip.paste_vert sq)
+  · have hfstsurj : Sheaf.IsLocallySurjective (pullback.fst p (Limits.Sigma.desc γ)) := by
       have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
           ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).map
-            (Sigma.desc γ)) := hγsurj
-      exact Presheaf.isLocallySurjective_of_isPullback (J := BigFppfOver.topology B S hS)
-        ((IsPullback.of_hasPullback p (Sigma.desc γ)).map
+            (Limits.Sigma.desc γ)) := hγsurj
+      exact CategoryTheory.Presheaf.isLocallySurjective_of_isPullback (J := BigFppfOver.topology B S hS)
+        ((IsPullback.of_hasPullback p (Limits.Sigma.desc γ)).map
           (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))))
-    have : Epi (pullback.fst p (Sigma.desc γ)) :=
+    have : Epi (pullback.fst p (Limits.Sigma.desc γ)) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp hfstsurj
     set e := (coproductIsCoproduct
-      (fun i => pullback p (Sigma.ι F i ≫ Sigma.desc γ))).coconePointUniqueUpToIso hlcol
+      (fun i => Limits.pullback p (Sigma.ι F i ≫ Limits.Sigma.desc γ))).coconePointUniqueUpToIso hlcol
       with hedef
-    have he : e.hom ≫ pullback.fst p (Sigma.desc γ) =
-        Sigma.desc fun i => pullback.fst p (Sigma.ι F i ≫ Sigma.desc γ) := by
+    have he : e.hom ≫ pullback.fst p (Limits.Sigma.desc γ) =
+        Limits.Sigma.desc fun i => pullback.fst p (Sigma.ι F i ≫ Limits.Sigma.desc γ) := by
       refine Sigma.hom_ext _ _ fun i => ?_
       have hcomp := IsColimit.comp_coconePointUniqueUpToIso_hom
-        (coproductIsCoproduct fun i => pullback p (Sigma.ι F i ≫ Sigma.desc γ)) hlcol
+        (coproductIsCoproduct fun i => Limits.pullback p (Sigma.ι F i ≫ Limits.Sigma.desc γ)) hlcol
         (Discrete.mk i)
       simp only [Cofan.mk_ι_app] at hcomp
       rw [← Category.assoc, hedef, hcomp, hl₁ i]
-      exact (Sigma.ι_comp_desc (fun i => pullback.fst p (Sigma.ι F i ≫ Sigma.desc γ)) i).symm
+      exact (Sigma.ι_comp_desc (fun i => pullback.fst p (Sigma.ι F i ≫ Limits.Sigma.desc γ)) i).symm
     exact isLocallySurjective_of_eq_comp_of_epi B S hS he.symm
 
 /-- **Stacks 0AJB, the equivalence of conditions (2) and (3).** For a morphism of fppf sheaves
@@ -271,3 +273,4 @@ theorem isQuasiCompact_iff_isQuasiCompactOnSchemeBaseChanges {X Y : FppfSheaf B 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

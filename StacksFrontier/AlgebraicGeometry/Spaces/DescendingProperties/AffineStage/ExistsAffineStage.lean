@@ -8,22 +8,24 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.DescendingProperties.Affin
 Stacks 07SQ, over a terminal base, over an arbitrary base and for an index set in an arbitrary
 universe, and Stacks 0A0R.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace DescentSituation
 
 section ChartModels
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-! ### Stacks 07SQ -/
@@ -171,8 +173,8 @@ situation is reindexed, and the case of an index set in that universe is
 size cutoff, the form the convention of Section 70.2 takes in this size model; without it the \
 statement is false here (a system of projective lines over fields of sizes cofinal in the \
 cutoff has empty, hence affine, limit)"]
-theorem DescentSituation.exists_isAffineSpace_system_obj {B : BigFppfSite.{u}} {S : Scheme.{u}}
-    {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I]
+theorem DescentSituation.exists_isAffineSpace_system_obj {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
+    {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I]
     [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
     (hI : Cardinal.lift.{u} #I < Cardinal.lift.{v} B.cutoff.ord.cof)
     (hX : IsAffineSpace B S hS D.limitCone.pt) :
@@ -187,8 +189,8 @@ theorem DescentSituation.exists_isAffineSpace_system_obj {B : BigFppfSite.{u}} {
 
 section AffineOverBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u})) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- **Stacks 0A0R.** Let `Y` be a quasi-compact and quasi-separated algebraic space over `S` and
@@ -225,3 +227,4 @@ end AffineOverBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

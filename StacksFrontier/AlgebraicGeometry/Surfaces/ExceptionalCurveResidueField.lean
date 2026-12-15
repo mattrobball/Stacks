@@ -34,21 +34,23 @@ so the residue ring `A / I₁` is a field.
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
 
 /-- The ring isomorphism `Γ(E, 𝒪_E) ≅ Γ(𝐏¹_k, 𝒪) ≅ k` for a closed subscheme `E` isomorphic to
 the projective line over a field `k`. -/
 public def sectionsSubschemeRingEquivOfIso (e : projectiveLineProj k ≅ D.subscheme) :
     Γ(D.subscheme, ⊤) ≃+* k :=
-  (Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv.trans
+  (AlgebraicGeometry.Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv.trans
     (Stacks.ProjectiveSpace.Cohomology.coeffRingEquivGlobalSections k 1).symm
 
 /-- The global functions on a closed subscheme isomorphic to the projective line over a field
@@ -87,3 +89,4 @@ public theorem isField_quotient_of_isExceptionalCurveOfFirstKind
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

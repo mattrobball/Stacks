@@ -137,9 +137,10 @@ Stacks 050L and 050N rather than a lemma of its own.
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
@@ -164,8 +165,9 @@ local instance (priority := high) hasLimitsOfShape_discrete_presheaf_properSmall
   Limits.functorCategoryHasLimitsOfShape
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-! ### A relatively representable property of an arbitrary morphism -/
@@ -179,16 +181,16 @@ theorem isPullback_of_isPullback_relocalizeMap
     {T V : BigFppfOver B W hW} {p : yoneda.obj T ⟶ X} {e : yoneda.obj V ⟶ Y} {r : T ⟶ V}
     (hp : IsPullback (relocalizeChart B W S hW hS h p)
       (yoneda.map ((Over.map h).map r))
-      ((OverShriek.relocalizePresheafFunctor h).map k)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)
       (relocalizeChart B W S hW hS h e)) :
     IsPullback p (yoneda.map r) k e := by
-  have _ : ReflectsLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor h) :=
+  have _ : ReflectsLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor h) :=
     relocalizePresheaf_reflectsPullbacks h
   have _ := relocalizePresheaf_faithful h
-  have key : IsPullback ((OverShriek.relocalizePresheafFunctor h).map p)
-      ((OverShriek.relocalizePresheafFunctor h).map (yoneda.map r))
-      ((OverShriek.relocalizePresheafFunctor h).map k)
-      ((OverShriek.relocalizePresheafFunctor h).map e) := by
+  have key : IsPullback ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map p)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (yoneda.map r))
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map e) := by
     refine hp.of_iso
       (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h T).symm
       (Iso.refl _)
@@ -201,8 +203,8 @@ theorem isPullback_of_isPullback_relocalizeMap
       simp
     · simp
     · simp [relocalizeChart]
-  exact IsPullback.of_map (OverShriek.relocalizePresheafFunctor h)
-    ((OverShriek.relocalizePresheafFunctor h).map_injective
+  exact IsPullback.of_map (CategoryTheory.OverShriek.relocalizePresheafFunctor h)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map_injective
       (by simpa only [Functor.map_comp] using key.w)) key
 
 /-- **A property of an arbitrary morphism of presheaves, tested on representable base changes, is
@@ -210,11 +212,11 @@ inherited from its lower-shriek extension.** This is
 `AlgebraicGeometry.presheaf_relocalizeChart_iff` with the chart replaced by an arbitrary morphism:
 every chart of the extension of the source is the extension of a chart, the representable base
 changes correspond, and corresponding base changes have the same underlying morphism of schemes. -/
-theorem presheaf_relocalizeMap_of (Q : MorphismProperty Scheme.{u})
+theorem presheaf_relocalizeMap_of (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.RespectsIso Q]
     {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
     (hk : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
-      ((OverShriek.relocalizePresheafFunctor h).map k)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B W hW)).presheaf k := by
   have _ := relocalizePresheaf_faithful h
   refine MorphismProperty.relative.of_exists (F := yoneda) ?_
@@ -232,16 +234,16 @@ theorem presheaf_relocalizeMap_of (Q : MorphismProperty Scheme.{u})
       snd' ≫ relocalizeOverHom B W S hW hS h V₀ := by
     apply yoneda.map_injective
     have hA : yoneda.map (ι ≫ relocalizeOverHom B W S hW hS h (Over.mk ψ)) =
-        fst' ≫ OverShriek.relocalizeToYoneda h X := by
+        fst' ≫ CategoryTheory.OverShriek.relocalizeToYoneda h X := by
       rw [yoneda.map_comp, ← relocalizeChart_comp_relocalizeToYoneda B W S hW hS h fst₀,
         hfe, Category.assoc]
     have hB : yoneda.map (snd' ≫ relocalizeOverHom B W S hW hS h V₀) =
         yoneda.map snd' ≫ relocalizeChart B W S hW hS h e₀ ≫
-          OverShriek.relocalizeToYoneda h Y := by
+          CategoryTheory.OverShriek.relocalizeToYoneda h Y := by
       rw [yoneda.map_comp, relocalizeChart_comp_relocalizeToYoneda]
-    have hC : fst' ≫ OverShriek.relocalizeToYoneda h X =
+    have hC : fst' ≫ CategoryTheory.OverShriek.relocalizeToYoneda h X =
         yoneda.map snd' ≫ relocalizeChart B W S hW hS h e₀ ≫
-          OverShriek.relocalizeToYoneda h Y := by
+          CategoryTheory.OverShriek.relocalizeToYoneda h Y := by
       rw [← relocalizeToYoneda_naturality B W S hW hS h k, ← Category.assoc, hpull'.w,
         Category.assoc]
     exact hA.trans (hC.trans hB.symm)
@@ -256,7 +258,7 @@ theorem presheaf_relocalizeMap_of (Q : MorphismProperty Scheme.{u})
     exact Category.id_comp _
   have hsqS : IsPullback (relocalizeChart B W S hW hS h fst₀)
       (yoneda.map ((Over.map h).map snd₀))
-      ((OverShriek.relocalizePresheafFunctor h).map k)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)
       (relocalizeChart B W S hW hS h e₀) := by
     refine hpull'.of_iso (yoneda.mapIso (asIso ι)) (Iso.refl _) (Iso.refl _) (Iso.refl _)
       ?_ ?_ ?_ ?_
@@ -275,41 +277,41 @@ namespace Space
 
 /-- **Being a closed immersion is inherited from the lower-shriek extension.** -/
 theorem isClosedImmersion_of_relocalizeMap {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
-    (hk : IsClosedImmersion B S hS ((OverShriek.relocalizePresheafFunctor h).map k)) :
+    (hk : IsClosedImmersion B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)) :
     IsClosedImmersion B W hW k :=
   presheaf_relocalizeMap_of B W S hW hS h
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) k hk
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) k hk
 
 /-- Being separated respects isomorphisms: it is the diagonal of a base-change-stable property of
 morphisms of presheaves. -/
 theorem isSeparated_respectsIso :
     MorphismProperty.RespectsIso (@Space.IsSeparated B S hS) := by
   have h₁ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have h₂ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact MorphismProperty.IsStableUnderBaseChange.respectsIso
     (P := (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).diagonal)
 
 /-- **Stacks 03HL part (1) is inherited from the lower-shriek extension.** Separatedness is the
 relative diagonal being a closed immersion, and the extension of the diagonal *is* the diagonal of
 the extension, because the extension preserves fibre products. -/
 theorem isSeparated_of_relocalizeMap {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
-    (hk : IsSeparated B S hS ((OverShriek.relocalizePresheafFunctor h).map k)) :
+    (hk : IsSeparated B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)) :
     IsSeparated B W hW k := by
-  have _ : PreservesLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor h) :=
+  have _ : PreservesLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor h) :=
     relocalizePresheaf_preservesConnectedLimits h
   have hiso : MorphismProperty.RespectsIso (@Space.IsSeparated B S hS) :=
     isSeparated_respectsIso B S hS
-  have hdiag : (OverShriek.relocalizePresheafFunctor h).map (pullback.diagonal k) ≫
-      (PreservesPullback.iso (OverShriek.relocalizePresheafFunctor h) k k).hom =
-        pullback.diagonal ((OverShriek.relocalizePresheafFunctor h).map k) := by
+  have hdiag : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (pullback.diagonal k) ≫
+      (PreservesPullback.iso (CategoryTheory.OverShriek.relocalizePresheafFunctor h) k k).hom =
+        pullback.diagonal ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k) := by
     apply pullback.hom_ext
     · simp only [Category.assoc, PreservesPullback.iso_hom_fst, ← Functor.map_comp,
         pullback.diagonal_fst, CategoryTheory.Functor.map_id]
@@ -318,7 +320,7 @@ theorem isSeparated_of_relocalizeMap {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type 
   refine isClosedImmersion_of_relocalizeMap B W S hW hS h (pullback.diagonal k) ?_
   refine (MorphismProperty.cancel_right_of_respectsIso
     (@Space.IsClosedImmersion B S hS) _
-    (PreservesPullback.iso (OverShriek.relocalizePresheafFunctor h) k k).hom).1 ?_
+    (PreservesPullback.iso (CategoryTheory.OverShriek.relocalizePresheafFunctor h) k k).hom).1 ?_
   rwa [hdiag]
 
 /-! ### Universal closedness and a change of base -/
@@ -374,36 +376,36 @@ theorem universallyClosed_respectsIso :
 is pushed forward by the extension, which preserves algebraicity (Stacks 03I5 part (2)) and fibre
 products, and closedness on points is inherited. -/
 theorem universallyClosed_of_relocalizeMap {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
-    (hk : UniversallyClosed B S hS ((OverShriek.relocalizePresheafFunctor h).map k)) :
+    (hk : UniversallyClosed B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)) :
     UniversallyClosed B W hW k := by
-  have _ : PreservesLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor h) :=
+  have _ : PreservesLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor h) :=
     relocalizePresheaf_preservesConnectedLimits h
   have hiso : MorphismProperty.RespectsIso (@Space.IsClosedMorphism B S hS) :=
     isClosedMorphism_respectsIso B S hS
   intro Z hZ γ
   refine isClosedMorphism_of_relocalizeMap B W S hW hS h (pullback.fst γ k) ?_
   have hcm := hk _ (isAlgebraicSpace_viewOver B W S hW hS h Z hZ)
-    ((OverShriek.relocalizePresheafFunctor h).map γ)
-  rw [← PreservesPullback.iso_hom_fst (OverShriek.relocalizePresheafFunctor h) γ k]
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map γ)
+  rw [← PreservesPullback.iso_hom_fst (CategoryTheory.OverShriek.relocalizePresheafFunctor h) γ k]
   exact MorphismProperty.RespectsIso.precomp _ _ _ hcm
 
 /-! ### Change of base scheme -/
 
 section ChangeOfBase
 
-variable (S' : Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
+variable (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
 
 /-- A property of morphisms of presheaves which respects isomorphisms, and holds for the structural
 morphism over `S'` of the extension along `h ≫ g`, holds for the extension along `g` of the
 structural morphism of the extension along `h`. -/
 private theorem map_relocalizeToYoneda_of_comp (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)
     (P : MorphismProperty ((BigFppfOver B S' hS')ᵒᵖ ⥤ Type u)) [P.RespectsIso]
-    (hF : P (OverShriek.relocalizeToYoneda (h ≫ g) F)) :
-    P ((OverShriek.relocalizePresheafFunctor g).map (OverShriek.relocalizeToYoneda h F)) := by
-  have h1 : P (OverShriek.relocalizeToYoneda (h ≫ g) F ≫
-      (OverShriek.relocalizeYonedaComp h g).hom) :=
+    (hF : P (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F)) :
+    P ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (CategoryTheory.OverShriek.relocalizeToYoneda h F)) := by
+  have h1 : P (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F ≫
+      (CategoryTheory.OverShriek.relocalizeYonedaComp h g).hom) :=
     (MorphismProperty.cancel_right_of_respectsIso P _ _).2 hF
-  rw [OverShriek.relocalizeToYoneda_comp_relocalizeYonedaComp h g F] at h1
+  rw [CategoryTheory.OverShriek.relocalizeToYoneda_comp_relocalizeYonedaComp h g F] at h1
   exact (MorphismProperty.cancel_left_of_respectsIso P _ _).1 h1
 
 /-- A property of morphisms of presheaves which is stable under composing with an isomorphism on
@@ -415,7 +417,7 @@ private theorem spacesOverSmallerBaseFunctor_hom_iff
       P (e ≫ q) ↔ P q)
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F) :
     P (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom) ↔
-      P (OverShriek.relocalizeToYoneda h F) := by
+      P (CategoryTheory.OverShriek.relocalizeToYoneda h F) := by
   rw [← hP ((spacesOverSmallerBaseFunctorForgetIso B W S hW hS h).inv.app ⟨F, hF⟩)
     (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom),
     Space.relocalizeToYoneda_eq B W S hW hS h ⟨F, hF⟩]
@@ -424,8 +426,8 @@ private theorem spacesOverSmallerBaseFunctor_hom_iff
 base.** -/
 theorem isSeparated_relocalizeToYoneda_comp_of
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)
-    (hF : IsSeparated B S' hS' (OverShriek.relocalizeToYoneda (h ≫ g) F)) :
-    IsSeparated B S hS (OverShriek.relocalizeToYoneda h F) := by
+    (hF : IsSeparated B S' hS' (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F)) :
+    IsSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) := by
   have _ := isSeparated_respectsIso B S' hS'
   exact isSeparated_of_relocalizeMap B S S' hS hS' g _
     (map_relocalizeToYoneda_of_comp B W S hW hS h S' hS' g F _ hF)
@@ -434,8 +436,8 @@ theorem isSeparated_relocalizeToYoneda_comp_of
 on the base.** -/
 theorem universallyClosed_relocalizeToYoneda_comp_of
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)
-    (hF : UniversallyClosed B S' hS' (OverShriek.relocalizeToYoneda (h ≫ g) F)) :
-    UniversallyClosed B S hS (OverShriek.relocalizeToYoneda h F) := by
+    (hF : UniversallyClosed B S' hS' (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F)) :
+    UniversallyClosed B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) := by
   have _ := universallyClosed_respectsIso B S' hS'
   exact universallyClosed_of_relocalizeMap B S S' hS hS' g _
     (map_relocalizeToYoneda_of_comp B W S hW hS h S' hS' g F _ hF)
@@ -519,7 +521,7 @@ arrows. -/
 noncomputable def pullbackSelfIsoOfArrowIso (f : X ⟶ Y) (f' : X' ⟶ Y') (e₁ : X ⟶ X')
     (e₂ : Y ⟶ Y') [IsIso e₁] [IsIso e₂] (w : e₁ ≫ f' = f ≫ e₂)
     [HasPullback f f] [HasPullback f' f'] :
-    pullback f f ≅ pullback f' f' :=
+    Limits.pullback f f ≅ Limits.pullback f' f' :=
   (isPullback_pullback_comp_of_arrowIso f f' e₁ e₂ w).isoPullback
 
 /-- The comparison isomorphism `pullbackSelfIsoOfArrowIso` followed by the first projection is
@@ -555,6 +557,7 @@ theorem pullback_diagonal_eq_of_arrowIso (f : X ⟶ Y) (f' : X' ⟶ Y') (e₁ : 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -562,7 +565,7 @@ attribute [local instance] pointTopology
 
 section ArrowIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Quasi-compactness of a morphism is unchanged by composing with an isomorphism of its
@@ -602,7 +605,7 @@ theorem isQuasiSeparated_of_arrowIso (e₁ : X ⟶ X') (e₂ : Y ⟶ Y') [IsIso 
     (w : e₁ ≫ f' = f ≫ e₂) (hf : IsQuasiSeparated B S hS f) :
     IsQuasiSeparated B S hS f' := by
   change IsQuasiCompact B S hS (pullback.diagonal f')
-  rw [pullback_diagonal_eq_of_arrowIso f f' e₁ e₂ w]
+  rw [CategoryTheory.Limits.pullback_diagonal_eq_of_arrowIso f f' e₁ e₂ w]
   exact isQuasiCompact_isIso_comp B S hS (inv e₁)
     ((isQuasiCompact_comp_isIso_iff B S hS (pullback.diagonal f) _).2 hf)
 
@@ -610,7 +613,7 @@ theorem isQuasiSeparated_of_arrowIso (e₁ : X ⟶ X') (e₂ : Y ⟶ Y') [IsIso 
 theorem isSeparated_of_arrowIso (e₁ : X ⟶ X') (e₂ : Y ⟶ Y') [IsIso e₁] [IsIso e₂]
     (w : e₁ ≫ f' = f ≫ e₂) (hf : IsSeparated B S hS f) : IsSeparated B S hS f' := by
   change IsClosedImmersion B S hS (pullback.diagonal f')
-  rw [pullback_diagonal_eq_of_arrowIso f f' e₁ e₂ w]
+  rw [CategoryTheory.Limits.pullback_diagonal_eq_of_arrowIso f f' e₁ e₂ w]
   exact MorphismProperty.RespectsIso.precomp _ (inv e₁) _
     (MorphismProperty.RespectsIso.postcomp _ _ _ hf)
 
@@ -653,7 +656,7 @@ end ArrowIso
 
 section Iso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Quasi-separatedness of a morphism is unchanged by composing with an isomorphism of its
@@ -714,8 +717,8 @@ end Iso
 
 section Relocalize
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (S' : Scheme.{u}) (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
 
 /-- **Quasi-compactness of an algebraic space is unchanged by the lower-shriek extension of
 Stacks 03I5 part (2).** A quasi-compact surjective étale atlas out of a representable presheaf is
@@ -724,7 +727,7 @@ underlying scheme; conversely every chart of the extension is the extension of a
 (`AlgebraicGeometry.exists_relocalizeChart`), and surjectivity and étaleness are unchanged
 (`AlgebraicGeometry.presheaf_relocalizeChart_iff`). No algebraicity is needed. -/
 theorem isQuasiCompactSpace_relocalize_iff (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    IsQuasiCompactSpace B S' hS' ((OverShriek.relocalizePresheafFunctor k).obj F) ↔
+    IsQuasiCompactSpace B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).obj F) ↔
       IsQuasiCompactSpace B S hS F := by
   have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -764,14 +767,14 @@ the test object being covered by the fibre product over the representable source
 with the test morphism is a chart, hence the extension of a chart over `S` by
 `AlgebraicGeometry.exists_relocalizeChart`. -/
 theorem isQuasiCompact_relocalize_iff {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
-    IsQuasiCompact B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) ↔
+    IsQuasiCompact B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) ↔
       IsQuasiCompact B S hS f := by
   have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  set Λ := OverShriek.relocalizePresheafFunctor k
+  set Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor k
   constructor
   · intro hbig Z hZ hqc g
-    refine (isQuasiCompactSpace_relocalize_iff B S hS S' hS' k (pullback g f)).1
+    refine (isQuasiCompactSpace_relocalize_iff B S hS S' hS' k (Limits.pullback g f)).1
       (IsQuasiCompactSpace.of_iso B S' hS'
         (hbig (Λ.obj Z) (isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hS') k Z hZ)
           ((isQuasiCompactSpace_relocalize_iff B S hS S' hS' k Z).2 hqc) (Λ.map g))
@@ -795,7 +798,7 @@ theorem isQuasiCompact_relocalize_iff {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
       infer_instance
     have hb' : a' ≫ g' = e ≫ Λ.map b := by
       rw [hb, he, relocalizeChart, Category.assoc]
-    have hQ : IsQuasiCompactSpace B S hS (pullback b f) :=
+    have hQ : IsQuasiCompactSpace B S hS (Limits.pullback b f) :=
       hsmall (yoneda.obj (Over.mk ψ)) (isAlgebraicSpace_yoneda B S hS (Over.mk ψ))
         (isQuasiCompactSpace_yoneda_obj B S hS hU') b
     have hsq : IsPullback (Λ.map (pullback.fst b f) ≫ inv e) (Λ.map (pullback.snd b f))
@@ -805,7 +808,7 @@ theorem isQuasiCompact_relocalize_iff {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
       simp only [Iso.symm_hom, asIso_inv, Iso.refl_hom, Category.comp_id]
       rw [hb', ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
     exact IsQuasiCompactSpace.of_iso B S' hS'
-      ((isQuasiCompactSpace_relocalize_iff B S hS S' hS' k (pullback b f)).2 hQ)
+      ((isQuasiCompactSpace_relocalize_iff B S hS S' hS' k (Limits.pullback b f)).2 hQ)
       hsq.isoPullback
 
 /-- **Quasi-separatedness is unchanged by the lower-shriek extension.** The extension carries the
@@ -813,24 +816,24 @@ relative diagonal to the relative diagonal
 (`CategoryTheory.OverShriek.relocalize_map_diagonal`), and quasi-compactness of a morphism is
 unchanged by `AlgebraicGeometry.Space.isQuasiCompact_relocalize_iff`. -/
 theorem isQuasiSeparated_relocalize_iff {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
-    IsQuasiSeparated B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) ↔
+    IsQuasiSeparated B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) ↔
       IsQuasiSeparated B S hS f := by
   change IsQuasiCompact B S' hS'
-      (pullback.diagonal ((OverShriek.relocalizePresheafFunctor k).map f)) ↔ _
-  rw [← OverShriek.relocalize_map_diagonal, isQuasiCompact_comp_isIso_iff]
+      (pullback.diagonal ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f)) ↔ _
+  rw [← CategoryTheory.OverShriek.relocalize_map_diagonal, isQuasiCompact_comp_isIso_iff]
   exact isQuasiCompact_relocalize_iff B S hS S' hS' k (pullback.diagonal f)
 
 /-- **Being locally of finite type is unchanged by the lower-shriek extension**, being an
 étale-chart condition. -/
 theorem isLocallyOfFiniteType_relocalize_iff {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) :
-    IsLocallyOfFiniteType B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) ↔
+    IsLocallyOfFiniteType B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) ↔
       IsLocallyOfFiniteType B S hS f :=
   holdsOnEveryEtaleChart_relocalizeMap_iff B S S' hS hS' k _ f
 
 /-- **Being of finite type is unchanged by the lower-shriek extension.** -/
 theorem isFiniteType_relocalize_iff {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
-    IsFiniteType B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) ↔
+    IsFiniteType B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) ↔
       IsFiniteType B S hS f :=
   and_congr (isLocallyOfFiniteType_relocalize_iff B S hS S' hS' k f)
     (isQuasiCompact_relocalize_iff B S hS S' hS' k f)
@@ -869,7 +872,7 @@ are bijective and induce the two point topologies, so the conjugation which carr
 forward carries one back. -/
 theorem isClosedMorphism_of_relocalize (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hf : IsClosedMorphism B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f)) :
+    (hf : IsClosedMorphism B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f)) :
     IsClosedMorphism B S hS f :=
   isClosedMap_of_isClosedMap_of_topology_eq_induced (relocalizedPointsMap B S S' hS hS' k X)
     (relocalizedPointsMap B S S' hS hS' k Y)
@@ -882,7 +885,7 @@ theorem isClosedMorphism_of_relocalize (hX : IsAlgebraicSpace B S hS X)
 /-- **Closedness of a morphism of algebraic spaces does not depend on the base scheme.** -/
 theorem isClosedMorphism_relocalize_iff (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    IsClosedMorphism B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) ↔
+    IsClosedMorphism B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) ↔
       IsClosedMorphism B S hS f :=
   ⟨isClosedMorphism_of_relocalize B S hS S' hS' k hX hY f,
     isClosedMorphism_relocalize B S hS S' hS' k hX hY f⟩
@@ -893,9 +896,9 @@ becomes the test morphism `Λ_k g` over `S'`, and the extension preserves the fi
 the base change in question is the extension of the base change of `f` along `g`. -/
 theorem universallyClosed_of_relocalize (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hf : UniversallyClosed B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f)) :
+    (hf : UniversallyClosed B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f)) :
     UniversallyClosed B S hS f := by
-  set Λ := OverShriek.relocalizePresheafFunctor k
+  set Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor k
   intro Z hZ g
   refine isClosedMorphism_of_relocalize B S hS S' hS' k
     (isAlgebraicSpace_pullback B S hS g f hZ hX hY) hZ _ ?_
@@ -909,7 +912,7 @@ theorem universallyClosed_of_relocalize (hX : IsAlgebraicSpace B S hS X)
 /-- **Universal closedness does not depend on the base scheme.** -/
 theorem universallyClosed_relocalize_iff (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    UniversallyClosed B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) ↔
+    UniversallyClosed B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) ↔
       UniversallyClosed B S hS f :=
   ⟨universallyClosed_of_relocalize B S hS S' hS' k hX hY f,
     universallyClosed_relocalize B S hS S' hS' k hX hY f⟩
@@ -921,7 +924,7 @@ separatedness — proved in both directions, as
 closedness. -/
 theorem isProper_relocalize_iff (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    IsProper B S' hS' ((OverShriek.relocalizePresheafFunctor k).map f) ↔
+    IsProper B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) ↔
       IsProper B S hS f :=
   and_congr
     ⟨fun hsep => isSeparated_of_relocalize B S hS hS' k
@@ -936,14 +939,14 @@ end Relocalize
 
 section Structural
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- **Quasi-compactness of the structural morphism of a lower-shriek extension does not depend on
 the base.** It is quasi-compactness, over `W` itself, of the structural morphism of `F` to the
 terminal object of the big fppf site of `W`. -/
 theorem isQuasiCompact_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    IsQuasiCompact B S hS (OverShriek.relocalizeToYoneda h F) ↔
+    IsQuasiCompact B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) ↔
       IsQuasiCompact B W hW (toYonedaId B W hW F) := by
   have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
   rw [← relocalizeToYoneda_eq_map_toYonedaId B W S hW hS h F, isQuasiCompact_comp_isIso_iff]
@@ -952,7 +955,7 @@ theorem isQuasiCompact_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ �
 /-- **Quasi-separatedness of the structural morphism of a lower-shriek extension does not depend
 on the base.** -/
 theorem isQuasiSeparated_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    IsQuasiSeparated B S hS (OverShriek.relocalizeToYoneda h F) ↔
+    IsQuasiSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) ↔
       IsQuasiSeparated B W hW (toYonedaId B W hW F) := by
   have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
   rw [← relocalizeToYoneda_eq_map_toYonedaId B W S hW hS h F, isQuasiSeparated_comp_isIso_iff]
@@ -962,7 +965,7 @@ theorem isQuasiSeparated_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ 
 base.** -/
 theorem isProper_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B W hW F) :
-    IsProper B S hS (OverShriek.relocalizeToYoneda h F) ↔
+    IsProper B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) ↔
       IsProper B W hW (toYonedaId B W hW F) := by
   have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
   rw [← relocalizeToYoneda_eq_map_toYonedaId B W S hW hS h F, isProper_comp_isIso_iff]
@@ -973,7 +976,7 @@ theorem isProper_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type
 the base.** -/
 theorem isSeparated_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B W hW F) :
-    IsSeparated B S hS (OverShriek.relocalizeToYoneda h F) ↔
+    IsSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) ↔
       IsSeparated B W hW (toYonedaId B W hW F) := by
   have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
   rw [← relocalizeToYoneda_eq_map_toYonedaId B W S hW hS h F, isSeparated_comp_isIso_iff]
@@ -984,27 +987,27 @@ theorem isSeparated_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ T
 /-- **Being of finite type is a property of the structural morphism of a lower-shriek extension
 which does not depend on the base.** -/
 theorem isFiniteType_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    IsFiniteType B S hS (OverShriek.relocalizeToYoneda h F) ↔
+    IsFiniteType B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) ↔
       IsFiniteType B W hW (toYonedaId B W hW F) := by
   have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
   rw [← relocalizeToYoneda_eq_map_toYonedaId B W S hW hS h F, isFiniteType_comp_isIso_iff]
   exact isFiniteType_relocalize_iff B W hW S hS h (toYonedaId B W hW F)
 
-variable (S' : Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
+variable (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Quasi-compactness of the structural morphism of an algebraic space over `W` does not change
 when the base is enlarged.** Both sides are the condition over `W` itself. -/
 theorem isQuasiCompact_relocalizeToYoneda_comp_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    IsQuasiCompact B S' hS' (OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
-      IsQuasiCompact B S hS (OverShriek.relocalizeToYoneda h F) :=
+    IsQuasiCompact B S' hS' (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
+      IsQuasiCompact B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) :=
   (isQuasiCompact_relocalizeToYoneda_iff B W S' hW hS' (h ≫ g) F).trans
     (isQuasiCompact_relocalizeToYoneda_iff B W S hW hS h F).symm
 
 /-- **Quasi-separatedness of the structural morphism of an algebraic space over `W` does not
 change when the base is enlarged.** -/
 theorem isQuasiSeparated_relocalizeToYoneda_comp_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    IsQuasiSeparated B S' hS' (OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
-      IsQuasiSeparated B S hS (OverShriek.relocalizeToYoneda h F) :=
+    IsQuasiSeparated B S' hS' (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
+      IsQuasiSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) :=
   (isQuasiSeparated_relocalizeToYoneda_iff B W S' hW hS' (h ≫ g) F).trans
     (isQuasiSeparated_relocalizeToYoneda_iff B W S hW hS h F).symm
 
@@ -1012,8 +1015,8 @@ theorem isQuasiSeparated_relocalizeToYoneda_comp_iff (F : (BigFppfOver B W hW)�
 the base is enlarged.** -/
 theorem isProper_relocalizeToYoneda_comp_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B W hW F) :
-    IsProper B S' hS' (OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
-      IsProper B S hS (OverShriek.relocalizeToYoneda h F) :=
+    IsProper B S' hS' (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
+      IsProper B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) :=
   (isProper_relocalizeToYoneda_iff B W S' hW hS' (h ≫ g) F hF).trans
     (isProper_relocalizeToYoneda_iff B W S hW hS h F hF).symm
 
@@ -1080,3 +1083,4 @@ end Structural
 end AlgebraicGeometry.Space
 
 end
+end Stacks

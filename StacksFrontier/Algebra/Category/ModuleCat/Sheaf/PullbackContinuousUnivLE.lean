@@ -80,16 +80,16 @@ variable {C : Type u} [Category.{w} C] {D : Type u'} [Category.{w'} D]
 adjoint**, at the shape Mathlib's sheaf-level instance resolves against, and with the
 universes of the two sites, of their morphisms, of the sheaves of rings and of the module
 sections independent. -/
-instance presheafPushforward_isRightAdjoint_of_univLE :
+instance _root_.Stacks.SheafOfModules.presheafPushforward_isRightAdjoint_of_univLE :
     (PresheafOfModules.pushforward.{v} φ.hom).IsRightAdjoint :=
-  PresheafOfModules.isRightAdjoint_pushforward_of_univLE.{v} φ.hom
+  Stacks.PresheafOfModules.isRightAdjoint_pushforward_of_univLE.{v} φ.hom
 
 variable [HasWeakSheafify K AddCommGrpCat.{v}] [K.WEqualsLocallyBijective AddCommGrpCat.{v}]
 
 /-- **Pushforward of sheaves of modules along a continuous functor of sites and a morphism of
 sheaves of rings always has a left adjoint**, with the universes of the two sites, of their
 morphisms, of the sheaves of rings and of the module sections independent. -/
-instance pushforward_isRightAdjoint_of_univLE :
+instance _root_.Stacks.SheafOfModules.pushforward_isRightAdjoint_of_univLE :
     (SheafOfModules.pushforward.{v} φ).IsRightAdjoint :=
   inferInstance
 
@@ -99,7 +99,7 @@ morphism of sheaves of rings, pullback of sheaves of modules is left adjoint to 
 The adjunction supplies the natural bijection between morphisms out of a pullback and
 morphisms into a pushforward. -/
 @[stacks 03D7 "ringed sites, at independent universes"]
-def pullbackPushforwardAdjunctionUnivLE :
+def _root_.Stacks.SheafOfModules.pullbackPushforwardAdjunctionUnivLE :
     SheafOfModules.pullback.{v} φ ⊣ SheafOfModules.pushforward.{v} φ :=
   SheafOfModules.pullbackPushforwardAdjunction.{v} φ
 
@@ -111,14 +111,14 @@ namespace CategoryTheory
 object of `C/U` is an object of `C` together with a morphism to `U`. The objects of `C/U` lie
 in `max u w` for a site `C : Type u` with `Category.{w} C`, so this does not follow from
 `Small.{v} C` alone, and it is what makes the coproducts indexing extension by zero exist. -/
-instance small_over {C : Type u} [Category.{w} C] (U : C) [Small.{v} C] [LocallySmall.{v} C] :
+instance _root_.Stacks.CategoryTheory.small_over {C : Type u} [Category.{w} C] (U : C) [Small.{v} C] [LocallySmall.{v} C] :
     Small.{v} (Over U) :=
   small_of_surjective (f := fun p : Σ X : C, (X ⟶ U) ↦ Over.mk p.2)
     (fun A ↦ ⟨⟨A.left, A.hom⟩, rfl⟩)
 
 /-- A slice category is locally `v`-small as soon as its base is: a morphism of `C/U` is a
 morphism of `C` together with a commutation property. -/
-instance locallySmall_over {C : Type u} [Category.{w} C] (U : C) [LocallySmall.{v} C] :
+instance _root_.Stacks.CategoryTheory.locallySmall_over {C : Type u} [Category.{w} C] (U : C) [LocallySmall.{v} C] :
     LocallySmall.{v} (Over U) :=
   ⟨fun _ _ ↦ small_of_injective (f := fun f ↦ f.left) (fun _ _ h ↦ Over.OverMorphism.ext h)⟩
 

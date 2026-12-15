@@ -63,16 +63,18 @@ the systems of finitely presented algebras which detect local finite presentatio
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -105,7 +107,7 @@ theorem relativelyLimitPreserving_of_qcqsLimitSquare_of_convention (f : X ⟶ Y)
     RelativelyLimitPreserving.{u, u, u, u} B S hS f := by
   refine (relativelyLimitPreserving_iff_affineLimit_isPullback.{u, u, u, u} B S hS f).mpr
     fun I _ _ D c hsl hAff hAffpt => ?_
-  have _ : IsConnected I := IsCofiltered.isConnected I
+  have _ : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   have hc : IsLimit c := BigFppfOver.isLimit_of_isLimit_toScheme B S hS hsl
   let D' : I ⥤ BigAffineFppf B S hS := ObjectProperty.lift _ D hAff
   let c' : Cone D' :=
@@ -177,3 +179,4 @@ theorem isLocallyOfFinitePresentation_tfae_qcqsLimitSquare (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

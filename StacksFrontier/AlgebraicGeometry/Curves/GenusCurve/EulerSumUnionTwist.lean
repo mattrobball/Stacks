@@ -43,19 +43,21 @@ and the intersection `V(I ⊔ J)` is a `k`-rational point this reads
 * [Stacks Project, Tag 0AYT](https://stacks.math.columbia.edu/tag/0AYT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.Scheme.IdealSheafData
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData
 open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
 namespace AlgebraicGeometry.EulerSumUnionTwist
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Tensoring on the right with a fixed module `ℋ`, `𝒢 ↦ 𝒢 ⊗_{𝒪_X} ℋ`: the functor whose
 exactness is the flatness of `ℋ`. -/
@@ -66,28 +68,28 @@ noncomputable abbrev twistFunctor (H : X.Modules) : X.Modules ⥤ X.Modules :=
 `X` with inclusion `i`, `i_* 𝒪_Z ⊗_{𝒪_X} ℋ ≅ i_*(i^* ℋ)`.  This is the projection formula for a
 closed immersion followed by the left unitor on `Z`. -/
 noncomputable def twistClosedSubschemeStructureSheafIso (K : X.IdealSheafData) (H : X.Modules) :
-    (twistFunctor H).obj (closedSubschemeStructureSheaf K) ≅
-      (Scheme.Modules.pushforward K.subschemeι).obj
-        ((Scheme.Modules.pullback K.subschemeι).obj H) :=
+    (twistFunctor H).obj (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf K) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward K.subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback K.subschemeι).obj H) :=
   Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso K.subschemeι
       (SheafOfModules.unit K.subscheme.ringCatSheaf) H ≪≫
-    (Scheme.Modules.pushforward K.subschemeι).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward K.subschemeι).mapIso
       (SheafOfModules.tensorSheafUnitLeftIso K.subscheme.toRingedSpace
-        ((Scheme.Modules.pullback K.subschemeι).obj H))
+        ((AlgebraicGeometry.Scheme.Modules.pullback K.subschemeι).obj H))
 
 /-- The Euler characteristic of a module pushed forward along a closed immersion is that of the
 module. -/
-theorem eulerSum_pushforward_of_isClosedImmersion {Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (G : Z.Modules) :
-    eulerSum k g ((Scheme.Modules.pushforward i).obj G) = eulerSum k (i ≫ g) G :=
+theorem eulerSum_pushforward_of_isClosedImmersion {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (G : Z.Modules) :
+    eulerSum k g ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) = eulerSum k (i ≫ g) G :=
   finsum_congr fun n => by
     rw [(cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i g G n).toLinearEquiv.finrank_eq]
 
 /-- The Euler characteristic of the twist of the structure sheaf of a closed subscheme is the
 Euler characteristic of the restriction of the twisting module to that subscheme. -/
 theorem eulerSum_twist_closedSubschemeStructureSheaf (K : X.IdealSheafData) (H : X.Modules) :
-    eulerSum k g ((twistFunctor H).obj (closedSubschemeStructureSheaf K)) =
-      eulerSum k (K.subschemeι ≫ g) ((Scheme.Modules.pullback K.subschemeι).obj H) :=
+    eulerSum k g ((twistFunctor H).obj (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf K)) =
+      eulerSum k (K.subschemeι ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback K.subschemeι).obj H) :=
   (eulerSum_congr k g (twistClosedSubschemeStructureSheafIso K H)).trans
     (eulerSum_pushforward_of_isClosedImmersion k g K.subschemeι _)
 
@@ -98,25 +100,25 @@ include H in
 finite-dimensional ([Stacks, Tag 02O6] on the subscheme, carried across the closed
 immersion). -/
 theorem finiteDimensional_cohomologyOverField_twist (K : X.IdealSheafData)
-    [IsProper (K.subschemeι ≫ g)] (n : ℕ) :
+    [AlgebraicGeometry.IsProper (K.subschemeι ≫ g)] (n : ℕ) :
     FiniteDimensional k (cohomologyOverField k g
-      ((twistFunctor H).obj (closedSubschemeStructureSheaf K)) n) := by
-  have : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pullback K.subschemeι).obj H) :=
+      ((twistFunctor H).obj (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf K)) n) := by
+  have : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback K.subschemeι).obj H) :=
     SheafOfModules.isCoherent_of_isInvertible k (K.subschemeι ≫ g) _
   have h := finiteDimensional_cohomologyOverField_pushforward_of_isClosedImmersion k
-    K.subschemeι g ((Scheme.Modules.pullback K.subschemeι).obj H) n
+    K.subschemeι g ((AlgebraicGeometry.Scheme.Modules.pullback K.subschemeι).obj H) n
     (finiteDimensional_cohomologyOverField_of_isProper k (K.subschemeι ≫ g)
-      ((Scheme.Modules.pullback K.subschemeι).obj H) n)
+      ((AlgebraicGeometry.Scheme.Modules.pullback K.subschemeι).obj H) n)
   exact Module.Finite.equiv
     (cohomologyOverFieldIso k g (twistClosedSubschemeStructureSheafIso K H) n).symm.toLinearEquiv
 
 /-- The cohomology of the twist of the structure sheaf of a closed subscheme proper over `k`
 vanishes in all large degrees. -/
 theorem exists_isZero_cohomologyOverField_twist (K : X.IdealSheafData)
-    [IsProper (K.subschemeι ≫ g)] :
+    [AlgebraicGeometry.IsProper (K.subschemeι ≫ g)] :
     ∃ N : ℕ, ∀ n, N ≤ n → IsZero (cohomologyOverField k g
-      ((twistFunctor H).obj (closedSubschemeStructureSheaf K)) n) := by
-  have : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pullback K.subschemeι).obj H) :=
+      ((twistFunctor H).obj (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf K)) n) := by
+  have : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback K.subschemeι).obj H) :=
     SheafOfModules.isCoherent_of_isInvertible k (K.subschemeι ≫ g) _
   obtain ⟨N, hN⟩ := exists_isZero_cohomologyOverField_of_isProper k (K.subschemeι ≫ g)
   refine ⟨N, fun n hn => ?_⟩
@@ -144,12 +146,12 @@ theorem shortExact_map_twistFunctor {S : ShortComplex X.Modules} (hS : S.ShortEx
 /-- Additivity of the Euler characteristic along the twist of the union–intersection sequence
 `0 ⟶ 𝒪_{V(I ⊓ J)} ⟶ 𝒪_{V(I)} ⊞ 𝒪_{V(J)} ⟶ 𝒪_{V(I ⊔ J)} ⟶ 0` of [Stacks, Tag 0C4J]. -/
 theorem eulerSum_twist_biprod_eq_inf_add_sup (I J : X.IdealSheafData)
-    [IsProper ((I ⊓ J).subschemeι ≫ g)] [IsProper ((I ⊔ J).subschemeι ≫ g)] :
+    [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ g)] [AlgebraicGeometry.IsProper ((I ⊔ J).subschemeι ≫ g)] :
     eulerSum k g ((twistFunctor H).obj
-        (closedSubschemeStructureSheaf I ⊞ closedSubschemeStructureSheaf J)) =
-      eulerSum k g ((twistFunctor H).obj (closedSubschemeStructureSheaf (I ⊓ J))) +
-        eulerSum k g ((twistFunctor H).obj (closedSubschemeStructureSheaf (I ⊔ J))) := by
-  obtain ⟨hw, hSE⟩ := unionIntersection_shortExact I J
+        (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I ⊞ AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf J)) =
+      eulerSum k g ((twistFunctor H).obj (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (I ⊓ J))) +
+        eulerSum k g ((twistFunctor H).obj (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (I ⊔ J))) := by
+  obtain ⟨hw, hSE⟩ := AlgebraicGeometry.Scheme.IdealSheafData.unionIntersection_shortExact I J
   obtain ⟨N₁, hN₁⟩ := exists_isZero_cohomologyOverField_twist k g H (I ⊓ J)
   obtain ⟨N₂, hN₂⟩ := exists_isZero_cohomologyOverField_twist k g H (I ⊔ J)
   have hT := shortExact_map_twistFunctor H hSE
@@ -163,15 +165,15 @@ theorem eulerSum_twist_biprod_eq_inf_add_sup (I J : X.IdealSheafData)
 /-- Additivity of the Euler characteristic along the twist of the split sequence
 `0 ⟶ 𝒪_{V(I)} ⟶ 𝒪_{V(I)} ⊞ 𝒪_{V(J)} ⟶ 𝒪_{V(J)} ⟶ 0`. -/
 theorem eulerSum_twist_biprod_eq_add (I J : X.IdealSheafData)
-    [IsProper (I.subschemeι ≫ g)] [IsProper (J.subschemeι ≫ g)] :
+    [AlgebraicGeometry.IsProper (I.subschemeι ≫ g)] [AlgebraicGeometry.IsProper (J.subschemeι ≫ g)] :
     eulerSum k g ((twistFunctor H).obj
-        (closedSubschemeStructureSheaf I ⊞ closedSubschemeStructureSheaf J)) =
-      eulerSum k g ((twistFunctor H).obj (closedSubschemeStructureSheaf I)) +
-        eulerSum k g ((twistFunctor H).obj (closedSubschemeStructureSheaf J)) := by
+        (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I ⊞ AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf J)) =
+      eulerSum k g ((twistFunctor H).obj (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I)) +
+        eulerSum k g ((twistFunctor H).obj (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf J)) := by
   obtain ⟨N₃, hN₃⟩ := exists_isZero_cohomologyOverField_twist k g H I
   obtain ⟨N₄, hN₄⟩ := exists_isZero_cohomologyOverField_twist k g H J
   have hT := shortExact_map_twistFunctor H (biprodShortComplexSplitting
-      (closedSubschemeStructureSheaf I) (closedSubschemeStructureSheaf J)).shortExact
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf I) (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf J)).shortExact
   have e := finsum_alternating_finrank_cohomologyOverField_add_of_shortExact_of_outer k g
     hT (max N₃ N₄)
     (fun n _ => finiteDimensional_cohomologyOverField_twist k g H I n)
@@ -188,17 +190,17 @@ over `k`, and an invertible `𝒪_X`-module `ℋ`,
 each `χ` being `AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.eulerSum` of the
 restriction of `ℋ` to the closed subscheme.  No dimension hypothesis is needed. -/
 theorem eulerSum_pullback_inf_add_eulerSum_pullback_sup (I J : X.IdealSheafData)
-    [IsProper ((I ⊓ J).subschemeι ≫ g)] :
-    eulerSum k ((I ⊓ J).subschemeι ≫ g) ((Scheme.Modules.pullback (I ⊓ J).subschemeι).obj H) +
+    [AlgebraicGeometry.IsProper ((I ⊓ J).subschemeι ≫ g)] :
+    eulerSum k ((I ⊓ J).subschemeι ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback (I ⊓ J).subschemeι).obj H) +
         eulerSum k ((I ⊔ J).subschemeι ≫ g)
-          ((Scheme.Modules.pullback (I ⊔ J).subschemeι).obj H) =
-      eulerSum k (I.subschemeι ≫ g) ((Scheme.Modules.pullback I.subschemeι).obj H) +
-        eulerSum k (J.subschemeι ≫ g) ((Scheme.Modules.pullback J.subschemeι).obj H) := by
-  have : IsProper (I.subschemeι ≫ g) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback (I ⊔ J).subschemeι).obj H) =
+      eulerSum k (I.subschemeι ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback I.subschemeι).obj H) +
+        eulerSum k (J.subschemeι ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback J.subschemeι).obj H) := by
+  have : AlgebraicGeometry.IsProper (I.subschemeι ≫ g) :=
     isProper_subschemeι_comp_of_le k g (inf_le_left : I ⊓ J ≤ I)
-  have : IsProper (J.subschemeι ≫ g) :=
+  have : AlgebraicGeometry.IsProper (J.subschemeι ≫ g) :=
     isProper_subschemeι_comp_of_le k g (inf_le_right : I ⊓ J ≤ J)
-  have : IsProper ((I ⊔ J).subschemeι ≫ g) :=
+  have : AlgebraicGeometry.IsProper ((I ⊔ J).subschemeι ≫ g) :=
     isProper_subschemeι_comp_of_le k g (inf_le_left.trans le_sup_left : I ⊓ J ≤ I ⊔ J)
   rw [← eulerSum_twist_closedSubschemeStructureSheaf k g (I ⊓ J) H,
     ← eulerSum_twist_closedSubschemeStructureSheaf k g (I ⊔ J) H,
@@ -210,13 +212,13 @@ omit H in
 /-- **The Euler characteristic of an invertible module on a rational point is one.**  If the
 structure morphism `e : Z ⟶ Spec k` is an isomorphism, every invertible `𝒪_Z`-module `ℳ` is
 trivial ([Stacks, Tag 0AYT] at rank one: `Z` is a point) and `χ(Z, ℳ) = h⁰(Z, 𝒪_Z) = 1`. -/
-theorem eulerSum_eq_one_of_isIso {Z : Scheme.{u}} (e : Z ⟶ Spec (.of k)) [IsIso e]
+theorem eulerSum_eq_one_of_isIso {Z : AlgebraicGeometry.Scheme.{u}} (e : Z ⟶ AlgebraicGeometry.Spec (.of k)) [IsIso e]
     (M : Z.Modules) [SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property M] :
     eulerSum k e M = 1 := by
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian e
-  have : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k e
-  have : Subsingleton Z := (Scheme.homeoOfIso (asIso e)).injective.subsingleton
+  have : Subsingleton Z := (AlgebraicGeometry.Scheme.homeoOfIso (asIso e)).injective.subsingleton
   have hdim : topologicalKrullDim
       (SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) ≤ 0 :=
     topologicalKrullDim_zero_of_discreteTopology _
@@ -225,7 +227,7 @@ theorem eulerSum_eq_one_of_isIso {Z : Scheme.{u}} (e : Z ⟶ Spec (.of k)) [IsIs
   have eM : M ≅ SheafOfModules.unit Z.ringCatSheaf :=
     (SheafOfModules.tensorSheafUnitLeftIso Z.toRingedSpace M).symm ≪≫ e₀
   rw [eulerSum_congr k e eM]
-  have : IsAffine Z := IsAffine.of_isIso e
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.IsAffine.of_isIso e
   have hvan : ∀ m, 0 < m →
       IsZero (cohomologyOverField k e (SheafOfModules.unit Z.ringCatSheaf) m) :=
     fun m hm => isZero_cohomologyOverField_pos_of_isAffine k e _ m hm
@@ -250,14 +252,14 @@ morphism to `Spec k` is an isomorphism.  Then for every invertible `𝒪_X`-modu
 This is `AlgebraicGeometry.EulerSumUnionTwist.eulerSum_pullback_inf_add_eulerSum_pullback_sup`
 with the union identified with `X` and the point contributing
 `AlgebraicGeometry.EulerSumUnionTwist.eulerSum_eq_one_of_isIso`. -/
-theorem eulerSum_add_one_of_inf_eq_bot_of_isIso_sup [IsProper g] (I J : X.IdealSheafData)
+theorem eulerSum_add_one_of_inf_eq_bot_of_isIso_sup [AlgebraicGeometry.IsProper g] (I J : X.IdealSheafData)
     (hIJ : I ⊓ J = ⊥) (hpt : IsIso ((I ⊔ J).subschemeι ≫ g)) :
     eulerSum k g H + 1 =
-      eulerSum k (I.subschemeι ≫ g) ((Scheme.Modules.pullback I.subschemeι).obj H) +
-        eulerSum k (J.subschemeι ≫ g) ((Scheme.Modules.pullback J.subschemeι).obj H) := by
+      eulerSum k (I.subschemeι ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback I.subschemeι).obj H) +
+        eulerSum k (J.subschemeι ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback J.subschemeι).obj H) := by
   have key := eulerSum_pullback_inf_add_eulerSum_pullback_sup k g H I J
   have hbot : ∀ K : X.IdealSheafData, K = ⊥ →
-      eulerSum k (K.subschemeι ≫ g) ((Scheme.Modules.pullback K.subschemeι).obj H) =
+      eulerSum k (K.subschemeι ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback K.subschemeι).obj H) =
         eulerSum k g H := by
     rintro K rfl
     exact finsum_congr fun n => by
@@ -268,3 +270,4 @@ theorem eulerSum_add_one_of_inf_eq_bot_of_isIso_sup [IsProper g] (I J : X.IdealS
 end AlgebraicGeometry.EulerSumUnionTwist
 
 end
+end Stacks

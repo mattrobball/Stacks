@@ -45,9 +45,10 @@ t-structure.
 * [Stacks Project, Tag 0A6A](https://stacks.math.columbia.edu/tag/0A6A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -142,3 +143,4 @@ theorem isIso_derivedHomBaseChange_app_of_isModulePseudoCoherent_of_finiteTorDim
 end Dualizing
 
 end
+end Stacks

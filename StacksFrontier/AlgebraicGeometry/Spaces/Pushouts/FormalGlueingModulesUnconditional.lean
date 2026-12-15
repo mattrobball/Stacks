@@ -38,18 +38,20 @@ theorems of `FormalGlueingModulesQuasicoherence.lean`. The adjunction is
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS)
 
 /-- The functor `QCoh(𝒪_X) ⥤ QCoh(Y → X, Z)` of formal glueing: a quasi-coherent `𝒪_X`-module
@@ -82,9 +84,9 @@ theorem glueingModulesFunctor_map_hom
 /-- The module `glueingKernelDiagram.obj t` attached to a glueing triple `t` with
 quasi-coherent components is quasi-coherent. -/
 theorem isQuasicoherentOnSite_glueingKernelDiagram_obj_of_quasicoherent
-    (t : D.moduleGlueingComma) (hleft : t.left.IsQuasicoherentOnSite)
-    (hright : t.right.IsQuasicoherentOnSite) :
-    (D.glueingKernelDiagram.obj t).IsQuasicoherentOnSite :=
+    (t : D.moduleGlueingComma) (hleft : (SheafOfModules.IsQuasicoherentOnSite t.left))
+    (hright : (SheafOfModules.IsQuasicoherentOnSite t.right)) :
+    (SheafOfModules.IsQuasicoherentOnSite (D.glueingKernelDiagram.obj t)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (D.glueingKernelDiagramObjIso t).symm
     (D.hasQuasicoherentKernels_spaceX (D.glueingKernelMap.app t)
       (D.isQuasicoherentOnSite_directImageSum_obj
@@ -119,7 +121,7 @@ theorem glueingKernelFunctor_map_hom {t s : D.moduleGlueingData} (a : t ⟶ s) :
 `glueingKernelFunctor`. -/
 @[stacks 0AEY "with no hypothesis"]
 def glueingAdjunction : D.glueingModulesFunctor ⊣ D.glueingKernelFunctor :=
-  Adjunction.toCommaPullbackAdjunctionRestrict
+  CategoryTheory.Adjunction.toCommaPullbackAdjunctionRestrict
     (modulePullbackAdjunction B S hS D.openImmersion)
     (modulePullbackAdjunction B S hS D.ambientMorphism)
     (modulePullbackAdjunction B S hS D.overlapRestriction)
@@ -142,3 +144,4 @@ def glueingAdjunction : D.glueingModulesFunctor ⊣ D.glueingKernelFunctor :=
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

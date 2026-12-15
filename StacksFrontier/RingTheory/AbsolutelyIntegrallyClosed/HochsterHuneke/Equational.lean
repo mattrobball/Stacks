@@ -44,7 +44,8 @@ chain of submodules of `T/(x^N, y^N)` spanned by the classes of the `v_j` stabil
 
 @[expose] public section
 
-open Polynomial Finset
+namespace Stacks
+open _root_.Polynomial Finset
 
 namespace IsAbsolutelyIntegrallyClosed
 
@@ -394,3 +395,4 @@ theorem mem_span_pair_of_mul_eq (hB : IsAbsolutelyIntegrallyClosed B) [IsNoether
 end Noetherian
 
 end IsAbsolutelyIntegrallyClosed
+end Stacks

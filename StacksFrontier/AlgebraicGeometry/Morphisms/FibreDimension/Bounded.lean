@@ -38,24 +38,26 @@ has finite dimension.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme of finite type over a field has finite local dimension at every point. -/
-theorem exists_topologicalKrullDimAt_le (Z : Scheme.{u}) (k : Type u) [Field k]
-    (g : Z ⟶ Spec (.of k)) [LocallyOfFiniteType g] (z : Z) :
+theorem exists_topologicalKrullDimAt_le (Z : AlgebraicGeometry.Scheme.{u}) (k : Type u) [Field k]
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType g] (z : Z) :
     ∃ n : ℕ, topologicalKrullDimAt Z z ≤ n := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hzV, -⟩ :=
     Z.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ z) isOpen_univ
-  let _ : Field Γ(Spec (.of k), ⊤) := IsField.toField <|
-    (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+  let _ : Field Γ(AlgebraicGeometry.Spec (.of k), ⊤) := IsField.toField <|
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
       (Field.toIsField k)
   let φ := g.appLE ⊤ V (by simp)
   have hft : φ.hom.FiniteType :=
-    g.finiteType_appLE (isAffineOpen_top _) hV (by simp)
+    g.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hV (by simp)
   algebraize [φ.hom]
   have hlocal : topologicalKrullDimAt Z z ≤ ringKrullDim Γ(Z, V) := by
     refine (topologicalKrullDimAt_isLeast Z z).2 ⟨V, hzV, V.is_open', ?_⟩
@@ -63,7 +65,7 @@ theorem exists_topologicalKrullDimAt_le (Z : Scheme.{u}) (k : Type u) [Field k]
     exact (IsHomeomorph.topologicalKrullDim_eq _
       hV.isoSpec.hom.homeomorph.isHomeomorph).symm
   have hdim : ringKrullDim Γ(Z, V) ≠ ⊤ :=
-    ringKrullDim_ne_top_of_finiteType (κ := Γ(Spec (.of k), ⊤))
+    ringKrullDim_ne_top_of_finiteType (κ := Γ(AlgebraicGeometry.Spec (.of k), ⊤))
   generalize hr : ringKrullDim Γ(Z, V) = d at hlocal hdim
   cases d with
   | bot => exact ⟨0, hlocal.trans bot_le⟩
@@ -76,16 +78,16 @@ theorem exists_topologicalKrullDimAt_le (Z : Scheme.{u}) (k : Type u) [Field k]
 quasi-compact scheme are bounded by a single natural number. -/
 @[stacks 0A3V]
 public theorem exists_topologicalKrullDim_fiber_le
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     [CompactSpace Y] :
     ∃ n : ℕ, ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ n := by
-  have := QuasiCompact.compactSpace_of_compactSpace f
+  have := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   let U : ℕ → Set X := fun n ↦
     {x | topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ n}
   have hUcover : (Set.univ : Set X) ⊆ ⋃ n, U n := by
     intro x _
-    have hg : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
-      locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
+    have hg : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
+      AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback f (Y.fromSpecResidueField (f x))) inferInstance
     obtain ⟨n, hn⟩ := exists_topologicalKrullDimAt_le
       (f.fiber (f x)) (Y.residueField (f x))
@@ -94,11 +96,11 @@ public theorem exists_topologicalKrullDim_fiber_le
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover U
     (fun n ↦ isOpen_setOf_fiberDimensionAt_le f n) hUcover
   refine ⟨t.sup id, fun y ↦ ?_⟩
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z ↦ ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   have hxy : f (f.fiberι y z) = y := by
-    simpa [Scheme.Hom.comp_apply] using congrArg (fun q : f.fiber y ⟶ Y ↦ q z) (f.fiber_fac y)
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun q : f.fiber y ⟶ Y ↦ q z) (f.fiber_fac y)
   obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ (f.fiberι y z)))
   let x := f.fiberι y z
   let e : f.fiber y ≃ₜ f.fiber (f x) :=
@@ -111,3 +113,4 @@ public theorem exists_topologicalKrullDim_fiber_le
   exact le_trans hxi (by exact_mod_cast Finset.le_sup (f := id) hi)
 
 end AlgebraicGeometry
+end Stacks

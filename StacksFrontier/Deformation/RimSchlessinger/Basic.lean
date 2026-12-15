@@ -55,12 +55,13 @@ requiring the image of the limiting pullback cone to be limiting.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Condition (RS) for a category cofibered in groupoids -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v w u₁ v₁
 
 /-- Condition (RS): every cospan over a cospan of Artinian local algebras whose second
@@ -78,7 +79,7 @@ end
 /-! ### Fibre squares for condition (RS) -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v w u₁ v₁
 
 /-- Under condition (RS), a square over a pullback square is a pullback square when the
@@ -121,7 +122,7 @@ end
 /-! ### Deformation categories -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁
 
 /-- A predeformation category over `𝒞_Λ` satisfying condition (RS). -/
@@ -141,7 +142,7 @@ end
 /-! ### Deformation functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w t
 
 /-- A set-valued functor is a deformation functor if its value at the residue
@@ -176,7 +177,7 @@ end
 /-! ### Rim–Schlessinger condition for a localized deformation category -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v w v₁ u₁
 
 /-- The category localized at an object of the special fibre inherits the
@@ -259,8 +260,8 @@ end
 /-! ### Condition (RS) implies Schlessinger's conditions (S1) and (S2) -/
 
 section
-open CategoryTheory
-open CategoryTheory.Limits
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits
 universe u v w u₁ v₁
 
 
@@ -376,3 +377,4 @@ public theorem schlessingerConditionS2_of_satisfiesRS
 end
 
 end Deformation
+end Stacks

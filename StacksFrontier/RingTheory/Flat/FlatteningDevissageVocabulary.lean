@@ -54,15 +54,17 @@ Nothing here carries a Stacks tag: this is an input to Stacks Tag 05PG, not a pr
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x y z
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 variable {S : FlatAtPointSituation.{u, v, w}} {C : Type y} [CommRing C] [Algebra S.A C]
   [Algebra C S.B] [IsScalarTower S.A C S.B] (q₁ : Ideal C) [q₁.IsPrime]
@@ -211,3 +213,4 @@ end Translation
 end Module.FlatAtPointSituation
 
 end
+end Stacks

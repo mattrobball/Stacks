@@ -33,39 +33,41 @@ presentation, so the perfectness half of [Stacks, Tag 0B91] (1) applies
 * [Stacks Project, Tag 0B91](https://stacks.math.columbia.edu/tag/0B91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 section Perfect
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- **The convolution of two perfect kernels is perfect over an arbitrary base**: for `g : Y ⟶ S`
 flat, proper and of finite presentation and perfect `K` on `X ×_S Y` and `M` on `Y ×_S Z`, the
 convolution `R pr_{13,*}(L pr_{12}^*K ⊗^𝐋 L pr_{23}^*M)` of [Stacks, Tag 0FYS] is perfect on
 `X ×_S Z`. -/
 theorem isPerfect_fourierMukaiConvolution_triple
-    [Flat g] [IsProper g] [LocallyOfFinitePresentation g]
-    {K : DerivedCategory (pullback f g).Modules}
-    (hK : IsPerfect (X := (pullback f g).toRingedSpace) K)
-    {M : DerivedCategory (pullback g h).Modules}
-    (hM : IsPerfect (X := (pullback g h).toRingedSpace) M) :
-    IsPerfect (X := (pullback f h).toRingedSpace) (fourierMukaiConvolution f g h K M) := by
-  have i1 : Flat (fourierMukaiPr13 f g h) :=
-    fourierMukaiPr13_of_isPullback f g h @Flat inferInstance
-  have i2 : IsProper (fourierMukaiPr13 f g h) :=
-    fourierMukaiPr13_of_isPullback f g h @IsProper inferInstance
-  have i3 : LocallyOfFinitePresentation (fourierMukaiPr13 f g h) :=
-    fourierMukaiPr13_of_isPullback f g h @LocallyOfFinitePresentation inferInstance
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    {K : DerivedCategory (Limits.pullback f g).Modules}
+    (hK : IsPerfect (X := (Limits.pullback f g).toRingedSpace) K)
+    {M : DerivedCategory (Limits.pullback g h).Modules}
+    (hM : IsPerfect (X := (Limits.pullback g h).toRingedSpace) M) :
+    IsPerfect (X := (Limits.pullback f h).toRingedSpace) (fourierMukaiConvolution f g h K M) := by
+  have i1 : AlgebraicGeometry.Flat (fourierMukaiPr13 f g h) :=
+    fourierMukaiPr13_of_isPullback f g h @AlgebraicGeometry.Flat inferInstance
+  have i2 : AlgebraicGeometry.IsProper (fourierMukaiPr13 f g h) :=
+    fourierMukaiPr13_of_isPullback f g h @AlgebraicGeometry.IsProper inferInstance
+  have i3 : AlgebraicGeometry.LocallyOfFinitePresentation (fourierMukaiPr13 f g h) :=
+    fourierMukaiPr13_of_isPullback f g h @AlgebraicGeometry.LocallyOfFinitePresentation inferInstance
   have h12 : IsPerfect (X := (fourierMukaiTripleProduct f g h).toRingedSpace)
       ((dpull (fourierMukaiPr12 f g h)).obj K) :=
     RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ K hK
@@ -86,9 +88,9 @@ namespace FourierMukaiKernelObj
 convolution of two perfect kernels between proper smooth schemes over any base `S` is perfect,
 which is the perfectness claim of clause (3) of [Stacks, Tag 0G0F]. -/
 theorem isPerfect_convolution
-    {S : Scheme.{u}} {X Y Z : FourierMukaiKernelObj S} (K : PerfectKernel X Y)
+    {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : FourierMukaiKernelObj S} (K : PerfectKernel X Y)
     (K' : PerfectKernel Y Z) :
-    IsPerfect (X := (pullback X.f Z.f).toRingedSpace)
+    IsPerfect (X := (Limits.pullback X.f Z.f).toRingedSpace)
       (fourierMukaiConvolution X.f Y.f Z.f K.obj K'.obj) :=
   isPerfect_fourierMukaiConvolution_triple X.f Y.f Z.f K.property K'.property
 
@@ -97,3 +99,4 @@ end FourierMukaiKernelObj
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,13 +49,15 @@ suitable big ph site.
 * [Stacks Project, Tag 0F0I](https://stacks.math.columbia.edu/tag/0F0I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ComparingTopologies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.ComparingTopologies
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -119,12 +121,12 @@ public def phEtaleTorsionDerivedCohomologyIso
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).obj
         ((Stacks.globalSectionsOver (phEtaleTorsionComparison B).fineCoverage.toGrothendieck
             X).rightDerivedFunctorPlus.obj
-          ((abelianComparisonPullback (phEtaleTorsionComparison B).fineCoverage
-              (phEtaleTorsionComparison B).coarseCoverage X).mapDerivedCategoryPlus.obj
-            (((SmallEtale.inclusion (phAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback (phEtaleTorsionComparison B).fineCoverage
+              (phEtaleTorsionComparison B).coarseCoverage X)).obj
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion (phAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
               AddCommGrpCat.{u + 1}
               (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property)
-              ((phAssociatedBigEtaleSite B).topology.over X)).mapDerivedCategoryPlus.obj K))) :=
+              ((phAssociatedBigEtaleSite B).topology.over X))).obj K))) :=
   phCohomologyComparisonPlusIso B
     (fun f g g' f' sq _ =>
       Stacks.EtaleCohomology.isIso_smallEtaleSetBaseChange_of_isProper f g g' f' sq)
@@ -155,3 +157,4 @@ public def phEtaleTorsionConstantCohomologyIso (A : AddCommGrpCat.{u + 1}) (hA :
 end AlgebraicGeometry
 
 end
+end Stacks

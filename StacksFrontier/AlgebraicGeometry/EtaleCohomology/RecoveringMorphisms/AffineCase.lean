@@ -249,7 +249,7 @@ This is one of the two identifications with which the proof of Stacks 04I6 begin
 definitional unfolding, since the structure presheaf of the small étale site sends an étale
 chart to its ring of global functions and the terminal chart is `𝟙 S`. -/
 theorem smallEtaleRingedSite_structureSheaf_obj_final :
-    (smallEtaleRingedSite B S hS).O.obj.obj (Opposite.op (SmallEtale.final B S hS)) =
+    (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj.obj (Opposite.op (AlgebraicGeometry.SmallEtale.final B S hS)) =
       Γ(S, ⊤) :=
   rfl
 
@@ -273,8 +273,8 @@ This produces the candidate morphism `f = Spec φ` of Stacks 04I6 and shows it i
 theorem existsUnique_schemeHom_appTop_eq_of_smallEtaleGlobalSections
     (B : AlgebraicGeometry.BigEtaleSite.{u}) (X Y : Scheme.{u})
     (hX : B.Contains X) (hY : B.Contains Y) [IsAffine Y]
-    (φ : (smallEtaleRingedSite B Y hY).O.obj.obj (Opposite.op (SmallEtale.final B Y hY)) ⟶
-      (smallEtaleRingedSite B X hX).O.obj.obj (Opposite.op (SmallEtale.final B X hX))) :
+    (φ : (AlgebraicGeometry.smallEtaleRingedSite B Y hY).O.obj.obj (Opposite.op (AlgebraicGeometry.SmallEtale.final B Y hY)) ⟶
+      (AlgebraicGeometry.smallEtaleRingedSite B X hX).O.obj.obj (Opposite.op (AlgebraicGeometry.SmallEtale.final B X hX))) :
     ∃! f : X ⟶ Y, f.appTop = φ :=
   existsUnique_schemeHom_appTop_eq X Y φ
 
@@ -308,11 +308,11 @@ module docstring. -/
 theorem existsUnique_schemeHom_appTop_eq_globalSectionsMap (X Y : Scheme.{u})
     (hX : B.Contains X) (hY : B.Contains Y) [IsAffine Y]
     (g : AlgebraicGeometry.RingedToposHom
-      (RingedSite.toRingedTopos (smallEtaleRingedSite B X hX))
-      (RingedSite.toRingedTopos (smallEtaleRingedSite B Y hY))) :
+      (AlgebraicGeometry.RingedSite.toRingedTopos (AlgebraicGeometry.smallEtaleRingedSite B X hX))
+      (AlgebraicGeometry.RingedSite.toRingedTopos (AlgebraicGeometry.smallEtaleRingedSite B Y hY))) :
     ∃! f : X ⟶ Y, f.appTop =
-      g.globalSectionsMap (SmallEtale.finalIsTerminal B X hX)
-        (SmallEtale.finalIsTerminal B Y hY) :=
+      g.globalSectionsMap (AlgebraicGeometry.SmallEtale.finalIsTerminal B X hX)
+        (AlgebraicGeometry.SmallEtale.finalIsTerminal B Y hY) :=
   existsUnique_schemeHom_appTop_eq_of_smallEtaleGlobalSections B X Y hX hY _
 
 end RingedSite

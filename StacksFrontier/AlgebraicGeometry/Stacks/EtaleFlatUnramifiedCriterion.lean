@@ -123,15 +123,17 @@ a 2-isomorphism is needed.
 * [Stacks Project, Tag 0CJ1](https://stacks.math.columbia.edu/tag/0CJ1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The left leg of an étale-smooth diagram is smooth.** Let
 
@@ -159,17 +161,17 @@ theorem isRelativelySmooth_of_etaleSmoothDiagram
     (h : U ⟶ V)
     (η : (associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom)
     (hb : IsRelativelySmooth B S hS b.hom)
-    (hk : ∀ (Q : Bicategory.TwoCommSq b.hom f.hom)
-      (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η) Q),
+    (hk : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom)
+      (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η) Q),
         IsRelativelyEtale B S hS k.hom) :
     IsRelativelySmooth B S hS a.hom :=
   isRelativelySmooth_comp B S hS _ _
     (isRelativelySmooth_of_isRelativelyEtale B S hS _
-      (hk (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (hk (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           b.hom f.hom)
-        (CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom f.hom
+        (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom f.hom
           (diagramCone B S hS f.hom a.hom b.hom h η))))
     (isRelativelySmooth_twoFibreProductSnd B S hS b.hom f.hom hb)
 
@@ -252,9 +254,9 @@ theorem isEtale_of_isLocallyOfFinitePresentation_of_isFlat_of_isUnramified
   refine ⟨hunr.1, fun U V hU hV a b h η hb hk => ?_⟩
   have hasm : Stack.IsRelativelySmooth B S hS a.hom :=
     Stack.isRelativelySmooth_of_etaleSmoothDiagram B S hS f hU hV a b h η hb hk
-  have hksm : ∀ (Q : Bicategory.TwoCommSq b.hom f.hom)
-      (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (k : Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom a.hom b.hom h η) Q),
+  have hksm : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom)
+      (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom a.hom b.hom h η) Q),
         Stack.IsRelativelySmooth B S hS k.hom :=
     fun Q hQ k => Stack.isRelativelySmooth_of_isRelativelyEtale B S hS _ (hk Q hQ k)
   exact Space.isEtale_of_isFlat_of_isUnramified B S hS hU hV h
@@ -267,3 +269,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

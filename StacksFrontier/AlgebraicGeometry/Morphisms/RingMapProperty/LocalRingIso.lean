@@ -32,11 +32,13 @@ property out inline, so that each reads independently of the others; the auxilia
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A ring homomorphism induces an isomorphism on the local rings at every prime of its
 target. -/
@@ -392,3 +394,4 @@ theorem localRingHom_bijective_stableUnderComposition :
   exact localRingHom_bijective_comp (q.comap f) q r f g rfl rfl (hf q) (hg r)
 
 end RingHom
+end Stacks

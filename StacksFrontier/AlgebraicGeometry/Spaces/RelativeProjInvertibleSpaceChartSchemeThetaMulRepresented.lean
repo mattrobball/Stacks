@@ -41,9 +41,10 @@ square.  `CategoryTheory.yoneda` is locally irreducible.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -52,6 +53,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -175,3 +177,4 @@ end RelativeProjSituation.InvertibleTwistingRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

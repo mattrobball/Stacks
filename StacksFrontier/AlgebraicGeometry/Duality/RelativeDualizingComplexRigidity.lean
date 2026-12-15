@@ -40,7 +40,7 @@ side is quadratic in `ω`, the left-hand side linear.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -113,7 +113,7 @@ def twistedInverseImageStructureSheafBaseChangeIso {X' X Y' Y : Scheme.{u}}
   haveI : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
   haveI : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
   haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-    (torIndependent_of_flat_left f g)
+    (AlgebraicGeometry.torIndependent_of_flat_left f g)
   haveI := isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat sq
     (derivedStructureSheaf Y)
   (twistedInverseImage f' (isQuasicoherent_homology_derivedPushforward_of_qcqs f')).mapIso
@@ -138,9 +138,9 @@ composition. -/
 def twistedInverseImagePullbackFstCompDiagonalIso :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+    haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-    haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+    haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
       (pullback.fst f f)
     twistedInverseImage (pullback.fst f f)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs (pullback.fst f f)) ⋙
@@ -149,9 +149,9 @@ def twistedInverseImagePullbackFstCompDiagonalIso :
       𝟭 (quasiCoherentDerivedCategory X) :=
   haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+  haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-  haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+  haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
     (pullback.fst f f)
   (twistedInverseImageCompIso (pullback.diagonal f) (pullback.fst f f)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _)
@@ -167,9 +167,9 @@ diagonal is the identity**: `pr₂ ∘ Δ = id_X`. -/
 def twistedInverseImagePullbackSndCompDiagonalIso :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+    haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-    haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+    haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
       (pullback.fst f f)
     twistedInverseImage (pullback.snd f f)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs (pullback.snd f f)) ⋙
@@ -178,9 +178,9 @@ def twistedInverseImagePullbackSndCompDiagonalIso :
       𝟭 (quasiCoherentDerivedCategory X) :=
   haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+  haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-  haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+  haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
     (pullback.fst f f)
   (twistedInverseImageCompIso (pullback.diagonal f) (pullback.snd f f)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _)
@@ -200,9 +200,9 @@ diagonal `Δ : X ⟶ X ×_Y X`. With `b'` the twisted inverse image of `pr₂`, 
 def structureSheafIsoDiagonalTwistedInverseImagePullbackFst :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+    haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-    haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+    haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
       (pullback.fst f f)
     derivedStructureSheaf X ≅
       (twistedInverseImage (pullback.diagonal f)
@@ -212,9 +212,9 @@ def structureSheafIsoDiagonalTwistedInverseImagePullbackFst :
             (derivedStructureSheaf Y))) :=
   haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+  haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-  haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+  haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
     (pullback.fst f f)
   ((twistedInverseImagePullbackSndCompDiagonalIso f).app (derivedStructureSheaf X)).symm ≪≫
     (twistedInverseImage (pullback.diagonal f)
@@ -229,9 +229,9 @@ flat base change. -/
 def structureSheafIsoDiagonalTwistedInverseImagePullbackSnd :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+    haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-    haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+    haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
       (pullback.fst f f)
     derivedStructureSheaf X ≅
       (twistedInverseImage (pullback.diagonal f)
@@ -241,9 +241,9 @@ def structureSheafIsoDiagonalTwistedInverseImagePullbackSnd :
             (derivedStructureSheaf Y))) :=
   haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+  haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-  haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+  haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
     (pullback.fst f f)
   ((twistedInverseImagePullbackFstCompDiagonalIso f).app (derivedStructureSheaf X)).symm ≪≫
     (twistedInverseImage (pullback.diagonal f)
@@ -261,15 +261,15 @@ inverse image of the diagonal `Δ : X ⟶ X ×_Y X`. With `b` the twisted invers
 def relativeDualizingComplexRigidityIso :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+    haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-    haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+    haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
       (pullback.fst f f)
     (twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
         (derivedStructureSheaf Y) ≅
       (twistedInverseImage (pullback.diagonal f)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs (pullback.diagonal f))).obj
-        (((quasiCoherentDerivedTensor (pullback f f : Scheme.{u})).obj
+        (((quasiCoherentDerivedTensor (Limits.pullback f f : Scheme.{u})).obj
           ((quasiCoherentDerivedPullback' (pullback.fst f f)).obj
             ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
               (derivedStructureSheaf Y)))).obj
@@ -278,9 +278,9 @@ def relativeDualizingComplexRigidityIso :
               (derivedStructureSheaf Y)))) :=
   haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+  haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst f f)
-  haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
+  haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) := quasiSeparatedSpace_of_quasiSeparated
     (pullback.fst f f)
   haveI : IsProper (pullback.fst f f) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f f).flip inferInstance
@@ -294,7 +294,7 @@ def relativeDualizingComplexRigidityIso :
     (twistedInverseImage (pullback.diagonal f)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (pullback.diagonal f))).mapIso
       ((twistedInverseImageTensorIsoOfFlat (pullback.fst f f) _).symm ≪≫
-        ((quasiCoherentDerivedTensor (pullback f f : Scheme.{u})).obj
+        ((quasiCoherentDerivedTensor (Limits.pullback f f : Scheme.{u})).obj
           ((quasiCoherentDerivedPullback' (pullback.fst f f)).obj
             ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
               (derivedStructureSheaf Y)))).mapIso

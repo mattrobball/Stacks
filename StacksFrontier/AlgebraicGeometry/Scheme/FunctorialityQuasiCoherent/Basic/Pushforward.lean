@@ -26,21 +26,23 @@ Part 4 of the proof of `AlgebraicGeometry.pushforward_isQuasicoherent`.
 
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.AlgebraicGeometry
 
 universe u
 
 
 namespace AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 section BasicOpenPresentationDescent
 
-open CategoryTheory Limits TopologicalSpace Topology
+open _root_.CategoryTheory Limits TopologicalSpace _root_.Topology
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
@@ -148,10 +150,10 @@ public theorem exists_pow_smul_res_eq_zero_of_isCompact
     refine ⟨max n₁ n₂, ?_⟩
     refine section_eq_of_res_eq_sup M (le_sup_left : S ≤ S ⊔ V.val) le_sup_right le_rfl ?_ ?_
     · -- on S
-      rw [map_zero, map_smul, map_pow, resRing_res hUW le_sup_left hSW g, ← hxS,
+      rw [map_zero, AlgebraicGeometry.Scheme.Modules.map_smul, map_pow, resRing_res hUW le_sup_left hSW g, ← hxS,
         ← Nat.sub_add_cancel (le_max_left n₁ n₂), pow_add, mul_smul, hn₁, smul_zero]
     · -- on V
-      rw [map_zero, map_smul, map_pow, resRing_res hUW le_sup_right hVW g, ← hgV,
+      rw [map_zero, AlgebraicGeometry.Scheme.Modules.map_smul, map_pow, resRing_res hUW le_sup_right hVW g, ← hgV,
         ← hxV, ← Nat.sub_add_cancel (le_max_right n₁ n₂), pow_add, mul_smul, hcV, smul_zero]
 
 /-- **Surjectivity half of qcqs section localization** (Stacks 01P0-style, `surj` engine).
@@ -222,13 +224,13 @@ public theorem exists_res_eq_pow_smul_of_isCompact
     have hS' : M.presheaf.map (homOfLE (inf_le_left : S ⊓ X.basicOpen g ≤ S)).op xS'
         = X.presheaf.map (homOfLE ((inf_le_left : S ⊓ X.basicOpen g ≤ S).trans hSW)).op g ^ n
           • yS := by
-      rw [hxS', map_smul, map_pow,
+      rw [hxS', AlgebraicGeometry.Scheme.Modules.map_smul, map_pow,
         resRing_res hSW (inf_le_left : S ⊓ X.basicOpen g ≤ S)
           ((inf_le_left : S ⊓ X.basicOpen g ≤ S).trans hSW) g,
         hn₁, ← mul_smul, ← pow_add, Nat.sub_add_cancel (le_max_left n₁ n₂)]
     have hV' : M.presheaf.map (homOfLE (X.basicOpen_le gV)).op xV'
         = X.presheaf.map (homOfLE hB1W).op g ^ n • yV := by
-      rw [hxV', map_smul, map_pow, hres, ← hcV, ← mul_smul, ← pow_add,
+      rw [hxV', AlgebraicGeometry.Scheme.Modules.map_smul, map_pow, hres, ← hcV, ← mul_smul, ← pow_add,
         Nat.sub_add_cancel (le_max_right n₁ n₂)]
     clear_value xS' xV'
     -- the overlap `O = S ⊓ V` is quasi-compact inside the quasi-separated `W`
@@ -260,7 +262,7 @@ public theorem exists_res_eq_pow_smul_of_isCompact
           (inf_le_left : S ⊓ X.basicOpen g ≤ S)
           (inf_le_inf inf_le_left le_rfl :
             (S ⊓ V.val) ⊓ X.basicOpen g ≤ S ⊓ X.basicOpen g)
-          ((inf_le_inf inf_le_left le_rfl).trans inf_le_left), hS', map_smul, map_pow,
+          ((inf_le_inf inf_le_left le_rfl).trans inf_le_left), hS', AlgebraicGeometry.Scheme.Modules.map_smul, map_pow,
           resRing_res (inf_le_left.trans hSW) (inf_le_inf inf_le_left le_rfl)
             (inf_le_left.trans hOW) g, hyS, res_res M _ _ ((inf_le_inf inf_le_left le_rfl).trans
               (inf_le_inf le_sup_left le_rfl))]
@@ -277,7 +279,7 @@ public theorem exists_res_eq_pow_smul_of_isCompact
           ((inf_le_left : (S ⊓ V.val) ⊓ X.basicOpen g ≤ S ⊓ V.val).trans inf_le_right), ← res_res M
           (X.basicOpen_le gV) hODB1
           ((inf_le_left : (S ⊓ V.val) ⊓ X.basicOpen g ≤ S ⊓ V.val).trans inf_le_right), hV',
-          map_smul, map_pow,
+          AlgebraicGeometry.Scheme.Modules.map_smul, map_pow,
           resRing_res hB1W hODB1 (inf_le_left.trans hOW) g, hyV,
           res_res M hB1A hODB1 ((inf_le_inf inf_le_left le_rfl).trans
             (inf_le_inf le_sup_left le_rfl))]
@@ -298,12 +300,12 @@ public theorem exists_res_eq_pow_smul_of_isCompact
             (X.presheaf.map (homOfLE hSW).op g ^ m • xS')
           = X.presheaf.map (homOfLE hOW).op g ^ m
             • M.presheaf.map (homOfLE (inf_le_left : S ⊓ V.val ≤ S)).op xS' := by
-        rw [map_smul, map_pow, resRing_res hSW (inf_le_left : S ⊓ V.val ≤ S) hOW g]
+        rw [AlgebraicGeometry.Scheme.Modules.map_smul, map_pow, resRing_res hSW (inf_le_left : S ⊓ V.val ≤ S) hOW g]
       have hR : M.presheaf.map (homOfLE (inf_le_right : S ⊓ V.val ≤ V.val)).op
             (gV ^ m • xV')
           = X.presheaf.map (homOfLE hOW).op g ^ m
             • M.presheaf.map (homOfLE (inf_le_right : S ⊓ V.val ≤ V.val)).op xV' := by
-        rw [map_smul, map_pow,
+        rw [AlgebraicGeometry.Scheme.Modules.map_smul, map_pow,
           (congrArg (X.presheaf.map (homOfLE (inf_le_right : S ⊓ V.val ≤ V.val)).op) hgV).trans
             (resRing_res hVW (inf_le_right : S ⊓ V.val ≤ V.val) hOW g)]
       rw [hL, hR]
@@ -365,10 +367,10 @@ public theorem exists_res_eq_pow_smul_of_isCompact
           (inf_le_left : S ⊓ X.basicOpen g ≤ S) (inf_le_left.trans le_sup_left)]
       rw [show M.presheaf.map (homOfLE (le_sup_left : S ≤ S ⊔ V.val)).op x'
         = X.presheaf.map (homOfLE hSW).op g ^ m • xS' from hxS'']
-      rw [map_smul, map_pow,
+      rw [AlgebraicGeometry.Scheme.Modules.map_smul, map_pow,
         resRing_res hSW (inf_le_left : S ⊓ X.basicOpen g ≤ S)
           ((inf_le_left : S ⊓ X.basicOpen g ≤ S).trans hSW) g,
-        hS', ← mul_smul, ← pow_add, map_smul, map_pow,
+        hS', ← mul_smul, ← pow_add, AlgebraicGeometry.Scheme.Modules.map_smul, map_pow,
         resRing_res ((inf_le_left : (S ⊔ V.val) ⊓ X.basicOpen g ≤ S ⊔ V.val).trans hUW)
           (inf_le_inf le_sup_left le_rfl)
           ((inf_le_left : S ⊓ X.basicOpen g ≤ S).trans hSW) g, ← hyS, Nat.add_comm m n]
@@ -384,7 +386,7 @@ public theorem exists_res_eq_pow_smul_of_isCompact
           ((X.basicOpen_le gV).trans le_sup_right)]
       rw [show M.presheaf.map (homOfLE (le_sup_right : V.val ≤ S ⊔ V.val)).op x'
         = gV ^ m • xV' from hxV'']
-      rw [map_smul, map_pow, hres, hV', ← mul_smul, ← pow_add, map_smul, map_pow,
+      rw [AlgebraicGeometry.Scheme.Modules.map_smul, map_pow, hres, hV', ← mul_smul, ← pow_add, AlgebraicGeometry.Scheme.Modules.map_smul, map_pow,
         resRing_res ((inf_le_left : (S ⊔ V.val) ⊓ X.basicOpen g ≤ S ⊔ V.val).trans hUW) hB1A
           hB1W g, ← hyV, Nat.add_comm m n]
 
@@ -465,7 +467,7 @@ theorem isLocalizedModule_basicOpen_of_isCompact
       rfl
     have e2 := congrArg (M.presheaf.map (homOfLE hDW).op) hx
     rw [res_res M (inf_le_left : W ⊓ X.basicOpen g ≤ W) hDW (X.basicOpen_le g) x,
-      map_smul, map_pow,
+      AlgebraicGeometry.Scheme.Modules.map_smul, map_pow,
       resRing_res ((inf_le_left : W ⊓ X.basicOpen g ≤ W).trans le_rfl) hDW
         (X.basicOpen_le g) g,
       res_res M (inf_le_right : W ⊓ X.basicOpen g ≤ X.basicOpen g) hDW le_rfl y,
@@ -602,9 +604,9 @@ private theorem isIso_fromTildeΓ_pullback_fromSpec_of_isLocalizedModule
   have he₁ : ∀ (a : Γ(Y, U)) (x : ToType Γ(N, U)),
       E₁ (a • x) = a • E₁ x := by
     intro a x
-    have hN : (N.resAddEquivOfEq eT.symm) (a • x)
+    have hN : ((Modules.resAddEquivOfEq N eT.symm)) (a • x)
         = (gammaImageRingEquiv j ⊤) ((Scheme.ΓSpecIso Γ(Y, U)).inv a)
-          • (N.resAddEquivOfEq eT.symm) x := by
+          • ((Modules.resAddEquivOfEq N eT.symm)) x := by
       change N.presheaf.map (homOfLE eT.le).op (a • x)
         = _ • N.presheaf.map (homOfLE eT.le).op x
       rw [Scheme.Modules.map_smul N (homOfLE eT.le) a x, C1 a]
@@ -636,12 +638,12 @@ private theorem isIso_fromTildeΓ_pullback_fromSpec_of_isLocalizedModule
   have he₂ : ∀ (a : Γ(Y, U)) (x : ToType Γ(N, Y.basicOpen f')),
       E₂ (a • x) = a • E₂ x := by
     intro a x
-    have hN : (N.resAddEquivOfEq eB.symm) (a • x)
+    have hN : ((Modules.resAddEquivOfEq N eB.symm)) (a • x)
         = (gammaImageRingEquiv j (PrimeSpectrum.basicOpen f'))
             ((Spec Γ(Y, U)).presheaf.map
               (homOfLE (le_top : PrimeSpectrum.basicOpen f' ≤ ⊤)).op
               ((Scheme.ΓSpecIso Γ(Y, U)).inv a))
-          • (N.resAddEquivOfEq eB.symm) x := by
+          • ((Modules.resAddEquivOfEq N eB.symm)) x := by
       change N.presheaf.map (homOfLE eB.le).op
           ((Y.presheaf.map (homOfLE (Y.basicOpen_le f')).op a) • x)
         = _ • N.presheaf.map (homOfLE eB.le).op x
@@ -662,7 +664,7 @@ private theorem isIso_fromTildeΓ_pullback_fromSpec_of_isLocalizedModule
       (gammaPullbackImageIso_hom_naturality j N
         (homOfLE (le_top : PrimeSpectrum.basicOpen f' ≤ ⊤)))
       (((gammaPullbackImageIso j N ⊤).addCommGroupIsoToAddEquiv.symm
-        ((N.resAddEquivOfEq eT.symm) x)))
+        (((Modules.resAddEquivOfEq N eT.symm)) x)))
     -- No `simp only [comp_apply] at hn`: `hn` is not type-correct at `implicit` transparency, so
     -- `simp` refuses silently. `refine hn.trans ?_` below unfolds the composition in its own
     -- defeq check instead.
@@ -671,7 +673,7 @@ private theorem isIso_fromTildeΓ_pullback_fromSpec_of_isLocalizedModule
         (PrimeSpectrum.basicOpen f')).addCommGroupIsoToAddEquiv (h (E₁ x))
         = N.presheaf.map (homOfLE (leOfHom (j.opensFunctor.map
             (homOfLE (le_top : PrimeSpectrum.basicOpen f' ≤ ⊤))))).op
-          ((N.resAddEquivOfEq eT.symm) x) := by
+          (((Modules.resAddEquivOfEq N eT.symm)) x) := by
       refine hn.trans ?_
       rw [hsub]
       exact congrArg _ ((gammaPullbackImageIso j
@@ -679,7 +681,7 @@ private theorem isIso_fromTildeΓ_pullback_fromSpec_of_isLocalizedModule
     have hR : (gammaPullbackImageIso j N
         (PrimeSpectrum.basicOpen f')).addCommGroupIsoToAddEquiv
           (E₂ (restrictBasicOpenₗ N f' x))
-        = (N.resAddEquivOfEq eB.symm) (restrictBasicOpenₗ N f' x) := by
+        = ((Modules.resAddEquivOfEq N eB.symm)) (restrictBasicOpenₗ N f' x) := by
       simp only [E₂]
       exact (gammaPullbackImageIso j N
         (PrimeSpectrum.basicOpen f')).addCommGroupIsoToAddEquiv.apply_symm_apply _
@@ -909,3 +911,4 @@ public instance pushforward_isQuasicoherent
     (AlgebraicGeometry.Scheme.Modules.coversTop_affineOpens S)
 
 end AlgebraicGeometry
+end Stacks

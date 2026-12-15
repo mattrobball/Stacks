@@ -42,10 +42,11 @@ and a coproduct-of-affines target `x`, is represented by a scheme whose size is 
 affine opens of the target.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u v w u'
 
@@ -181,7 +182,7 @@ private lemma presheaf_isOpenImmersion_relativeHomPostcomp
 
 private lemma isOpenImmersion_finite_coproduct_inclusion
     {I : Type u} (X : I → Scheme.{u}) (E : Finset I) :
-    IsOpenImmersion (Sigma.desc (fun i : E => Sigma.ι X i)) := by
+    IsOpenImmersion (Limits.Sigma.desc (fun i : E => Sigma.ι X i)) := by
   apply isOpenImmersion_sigmaDesc
   intro i j hij
   apply Set.disjoint_left.mpr
@@ -330,11 +331,11 @@ variable (R : CommRingCat.{u}) {S : Scheme.{u}}
 private lemma relativeHom_representable_of_bounded_algebra_universal
     (A B : CommAlgCat.{u} R) {ι : Type u} [Finite ι] (b : Module.Basis ι R B)
     (hFaff : ∀ C, IsAffine (F.obj (op C)).left)
-    (hFsize : ∀ C, (F.obj (op C)).left.size = max Cardinal.aleph0 (Cardinal.mk C))
+    (hFsize : ∀ C, (AlgebraicGeometry.Scheme.size (F.obj (op C)).left) = max Cardinal.aleph0 (Cardinal.mk C))
     (hFess : ∀ T : Over S, IsAffine T.left →
       ∃ C : CommAlgCat.{u} R, Nonempty (F.obj (op C) ≅ T)) :
     ∃ W : Over S, IsAffine W.left ∧
-      W.left.size ≤ max (max (Cardinal.mk R) (Cardinal.mk (A × ι))) Cardinal.aleph0 ∧ Nonempty
+      (AlgebraicGeometry.Scheme.size W.left) ≤ max (max (Cardinal.mk R) (Cardinal.mk (A × ι))) Cardinal.aleph0 ∧ Nonempty
       (((prod.functor.obj (F.obj (op B))).op ⋙ yoneda.obj (F.obj (op A))).RepresentableBy W) := by
   classical
   obtain ⟨Q, _, _, e, hQ, he⟩ := exists_bounded_universal_tensor_hom_right R A B b
@@ -371,7 +372,7 @@ lemma relativeHom_representableBy_affine_size_le
       Module.Finite Γ(S, ⊤) Γ(Z, ⊤))
     (hfree : letI := f.appTop.hom.toAlgebra
       Module.Free Γ(S, ⊤) Γ(Z, ⊤)) :
-    ∃ W : Over S, IsAffine W.left ∧ W.left.size ≤ max S.size X.size ∧
+    ∃ W : Over S, IsAffine W.left ∧ (AlgebraicGeometry.Scheme.size W.left) ≤ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X) ∧
       Nonempty
         (((Limits.prod.functor.obj (Over.mk f)).op ⋙ yoneda.obj (Over.mk g)).RepresentableBy W) :=
   by
@@ -401,12 +402,12 @@ lemma relativeHom_representableBy_affine_size_le
     let eX : F.obj (op A) ≅ Over.mk g :=
       Over.isoMk X.isoSpec.symm (by exact (arrowIsoSpecΓOfIsAffine g).inv.w)
     refine ⟨W, hW, ?_, ⟨h.ofIso ?_⟩⟩
-    · have hR : Cardinal.mk R ≤ max S.size X.size :=
+    · have hR : Cardinal.mk R ≤ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X) :=
         (Scheme.mk_sections_le_size S ⟨⊤, isAffineOpen_top S⟩).trans (le_max_left _ _)
-      have hA : Cardinal.mk A ≤ max S.size X.size :=
+      have hA : Cardinal.mk A ≤ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X) :=
         (Scheme.mk_sections_le_size X ⟨⊤, isAffineOpen_top X⟩).trans (le_max_right _ _)
-      have hℵ : Cardinal.aleph0 ≤ max S.size X.size :=
-        S.aleph0_le_size.trans (le_max_left _ _)
+      have hℵ : Cardinal.aleph0 ≤ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X) :=
+        (AlgebraicGeometry.Scheme.aleph0_le_size S).trans (le_max_left _ _)
       refine hsize.trans (max_le (max_le hR ?_) hℵ)
       simp only [Cardinal.mk_prod, Cardinal.lift_id]
       exact (Cardinal.mul_le_max _ _).trans
@@ -429,7 +430,7 @@ private lemma exists_affineOpen_of_isCompact_in_coproduct
       intro x hx
       obtain ⟨⟨i, y⟩, rfl⟩ := (sigmaMk X).surjective x
       exact Set.mem_iUnion.mpr ⟨i, y, (sigmaMk_mk X i y).symm⟩)
-  let j := Sigma.desc (fun i : E => Sigma.ι X i)
+  let j := Limits.Sigma.desc (fun i : E => Sigma.ι X i)
   have : IsOpenImmersion j := isOpenImmersion_finite_coproduct_inclusion X E
   refine ⟨j.opensRange, isAffineOpen_opensRange j, ?_⟩
   intro x hx
@@ -478,13 +479,13 @@ private lemma relativeHom_size_le_of_affine_charts
     [UniversallyClosed Z.hom]
     (r : ((prod.functor.obj Z).op ⋙ yoneda.obj X).RepresentableBy W)
     (hcharts : ∀ U : X.left.affineOpens, ∃ V : Over S,
-      V.left.size ≤ max S.size X.left.size ∧ Nonempty
+      (AlgebraicGeometry.Scheme.size V.left) ≤ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X.left) ∧ Nonempty
         (((prod.functor.obj Z).op ⋙
           yoneda.obj (Over.mk (U.val.ι ≫ X.hom))).RepresentableBy V))
     (hfactor : ∀ (T : Over S), IsAffine T.left → ∀ b : Z ⨯ T ⟶ X,
       ∃ (U : X.left.affineOpens) (c : Z ⨯ T ⟶ Over.mk (U.val.ι ≫ X.hom)),
         c ≫ (Over.homMk U.val.ι rfl : Over.mk (U.val.ι ≫ X.hom) ⟶ X) = b) :
-    W.left.size ≤ max S.size X.left.size := by
+    (AlgebraicGeometry.Scheme.size W.left) ≤ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X.left) := by
   classical
   choose V hsize rV using hcharts
   let j (U : X.left.affineOpens) : V U ⟶ W := representedHomMap (rV U).some r
@@ -547,7 +548,7 @@ private lemma relativeHom_exists_factor_affineOpen_coproduct
       rwa [Scheme.Opens.range_ι])
   exact ⟨⟨U, hU⟩, c, hc⟩
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 private noncomputable def finiteFreeSectionsIso
     {C : Type v} [Category C] {J : GrothendieckTopology C}
@@ -557,7 +558,7 @@ private noncomputable def finiteFreeSectionsIso
     (SheafOfModules.free.{u} (R := R) I).val.obj (op U) ≅
       ModuleCat.of (R.obj.obj (op U)) (I → R.obj.obj (op U)) := by
   classical
-  let F := SheafOfModules.evaluation.{u} R (op U)
+  let F := _root_.SheafOfModules.evaluation.{u} R (op U)
   have : HasBiproduct (fun _ : I => SheafOfModules.unit.{u} R) :=
     HasBiproduct.of_hasProduct _
   exact F.mapIso (biproductIso (fun _ : I => SheafOfModules.unit.{u} R)).symm ≪≫
@@ -577,7 +578,7 @@ private lemma exists_affine_free_sections
   obtain ⟨i, ⟨g⟩⟩ := (Sieve.mem_ofObjects_iff q.X f).mp hf
   obtain ⟨U, hU, hsU, hUi⟩ := exists_isAffineOpen_mem_and_subset (g.le hsV)
   let T : Over (q.X i) := Over.mk (homOfLE hUi)
-  let F := SheafOfModules.evaluation (S.ringCatSheaf.over (q.X i)) (op T)
+  let F := _root_.SheafOfModules.evaluation (S.ringCatSheaf.over (q.X i)) (op T)
   have : IsIso (q.generators i).π := hq.isIso i
   have : (q.generators i).IsFiniteType := hqfin.isFiniteType i
   have : Finite (q.generators i).I := inferInstance
@@ -720,7 +721,7 @@ private noncomputable def relativeHomRepresentableBy_restrictOpen {S : Scheme.{u
 private lemma relativeHom_size_le_of_isAffineHom {S : Scheme.{u}}
     (Z X W : Over S) [Stacks.Morphisms.IsFiniteLocallyFree Z.hom] [IsAffineHom X.hom]
     (r : ((prod.functor.obj Z).op ⋙ yoneda.obj X).RepresentableBy W) :
-    W.left.size ≤ max S.size X.left.size := by
+    (AlgebraicGeometry.Scheme.size W.left) ≤ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size X.left) := by
   classical
   let P (U : S.affineOpens) : Prop :=
     let := (Z.hom ∣_ U.val).appTop.hom.toAlgebra
@@ -764,7 +765,7 @@ lemma relativeHom_representableBy_coproduct_size_le
     {I : Type u} (X : I → Scheme.{u}) [∀ i, IsAffine (X i)]
     {S Z : Scheme.{u}} [S.IsSeparated]
     (z : Z ⟶ S) (x : (∐ X) ⟶ S) [Stacks.Morphisms.IsFiniteLocallyFree z] :
-    ∃ W : Over S, W.left.size ≤ max S.size (∐ X).size ∧ Nonempty
+    ∃ W : Over S, (AlgebraicGeometry.Scheme.size W.left) ≤ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size (∐ X)) ∧ Nonempty
       (((prod.functor.obj (Over.mk z)).op ⋙ yoneda.obj (Over.mk x)).RepresentableBy W) := by
   have : IsFinite z :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
@@ -796,3 +797,4 @@ lemma relativeHom_representableBy_coproduct_size_le
 end AlgebraicGeometry.RelativeHomAffineTarget
 
 end
+end Stacks

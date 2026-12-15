@@ -121,11 +121,11 @@ theorem nonempty_localPresentation_unit (X : Scheme.{u}) (x : X) :
 `AlgebraicGeometry.exists_isFinitePresentation_pullback_of_isAffine`, applied to `F = 𝒪_S`. -/
 theorem exists_isFinitePresentation_pullback_unit_of_isAffine (S : Scheme.{u}) [IsAffine S] :
     ∃ (T : Scheme.{u}) (q : S ⟶ T) (G : T.Modules),
-      IsAffine T ∧ IsNoetherian T ∧ LocallyOfFiniteType (terminal.from T) ∧
+      IsAffine T ∧ AlgebraicGeometry.IsNoetherian T ∧ LocallyOfFiniteType (terminal.from T) ∧
         G.IsFinitePresentation ∧
           Nonempty ((SheafOfModules.unit S.ringCatSheaf : S.Modules) ≅
             (Scheme.Modules.pullback q).obj G) :=
-  _root_.AlgebraicGeometry.exists_isFinitePresentation_pullback_of_isAffine S
+  exists_isFinitePresentation_pullback_of_isAffine S
     (SheafOfModules.unit S.ringCatSheaf)
 
 end Stacks.AlgebraicGeometry.FinitePresentationWitness

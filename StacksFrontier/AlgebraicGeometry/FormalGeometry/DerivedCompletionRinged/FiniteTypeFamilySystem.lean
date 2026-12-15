@@ -41,13 +41,15 @@ itself: that is what makes it stable under restriction with no appeal to the she
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   (ℐ : SheafOfModules.Submodule
@@ -85,7 +87,7 @@ theorem exists_mem_sieve_span_le_of_generatesFamilySystem {V : X.Cᵒᵖ}
       Ideal.span (Set.range (Stacks.CechFamilySystem.FamilySystem.Gen.map b.op y).elts) ≤
         Ideal.span (Set.range (Stacks.CechFamilySystem.FamilySystem.Gen.map b.op x).elts) := by
   choose S hS hSmem using fun j : Fin y.arity => x.mem.2 (𝟙 V.unop) (y.elts j) (y.mem.1 j)
-  refine ⟨⨅ j, S j, X.J.finite_iInf_covering S hS, fun W b hb => Ideal.span_le.2 ?_⟩
+  refine ⟨⨅ j, S j, (CategoryTheory.GrothendieckTopology.finite_iInf_covering X.J S hS), fun W b hb => Ideal.span_le.2 ?_⟩
   rintro _ ⟨j, rfl⟩
   have h := hSmem j b (iInf_le S j b hb)
   rw [Category.comp_id] at h
@@ -102,7 +104,7 @@ theorem exists_mem_sieve_span_eq_of_mem {V : X.Cᵒᵖ}
           Ideal.span (Set.range (Stacks.CechFamilySystem.FamilySystem.Gen.map b.op y).elts) := by
   choose S hS hSmem using fun p : (T ×ˢ T : Finset _) =>
     exists_mem_sieve_span_le_of_generatesFamilySystem p.val.1 p.val.2
-  refine ⟨⨅ p, S p, X.J.finite_iInf_covering S hS, fun W b hb x hx y hy => le_antisymm ?_ ?_⟩
+  refine ⟨⨅ p, S p, (CategoryTheory.GrothendieckTopology.finite_iInf_covering X.J S hS), fun W b hb x hx y hy => le_antisymm ?_ ?_⟩
   · let p : (T ×ˢ T : Finset _) := ⟨(y, x), Finset.mem_product.2 ⟨hy, hx⟩⟩
     exact hSmem p b (iInf_le S p b hb)
   · let p : (T ×ˢ T : Finset _) := ⟨(x, y), Finset.mem_product.2 ⟨hx, hy⟩⟩
@@ -112,7 +114,7 @@ theorem exists_mem_sieve_span_eq_of_mem {V : X.Cᵒᵖ}
 sections `g_1, …, g_s` of the slice `𝒪_U` generate the restriction `ℐ|_U`, then over every object
 `V ⟶ U` of the slice their values form a family of local generators of `ℐ` over `V`. -/
 theorem mem_generatesFamilySystem_of_eq (U : X.C) {s : ℕ}
-    (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
+    (g : Fin s → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
     (hg : idealOfGlobalSections (X.over U) g = overIdeal ℐ U) (V' : (Over U)ᵒᵖ) :
     (generatesFamilySystem X ℐ).Mem (V := op V'.unop.left)
       (fun i => globalSectionVal (g i) V') := by
@@ -160,3 +162,4 @@ theorem idealOfGlobalSections_eq_overIdeal_of_mem (U : X.C) {n : ℕ}
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

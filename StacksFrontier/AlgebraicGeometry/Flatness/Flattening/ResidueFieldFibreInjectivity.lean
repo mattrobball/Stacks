@@ -60,11 +60,13 @@ from the corresponding annihilator submodule.
 * [Stacks Project, Tag 0AT9](https://stacks.math.columbia.edu/tag/0AT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A representative of the base change of the standing situation of Stacks 0AT6 to a
 quotient of the local ring at a prime. -/
@@ -128,7 +130,7 @@ structure LocalQuotientBaseChange
   moduleBaseChange : IsBaseChange Y.Bₛ moduleMap
 
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- Injectivity after tensoring with a base change `S ⊗[R] N → S ⊗[R] M` of `f`, tested against
 an `S`-module `Q`, is injectivity of `f ⊗ id_Q`. -/
@@ -1000,3 +1002,4 @@ theorem universallyInjective_of_rTensor_residueField_injective_of_pureSpreadout
 end AlgebraicGeometry
 
 end
+end Stacks

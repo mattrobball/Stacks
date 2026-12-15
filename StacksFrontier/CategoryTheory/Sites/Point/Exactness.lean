@@ -45,17 +45,20 @@ of `u_s` itself.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite GrothendieckTopology
+open _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.GrothendieckTopology
 
 universe u
 
 namespace GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology.Point
 
-variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
+variable {C : Type u} [CategoryTheory.Category.{u} C] {J : CategoryTheory.GrothendieckTopology C}
 
-variable {D : Type u} [Category.{u} D] {K : GrothendieckTopology D}
+variable {D : Type u} [CategoryTheory.Category.{u} D] {K : CategoryTheory.GrothendieckTopology D}
 
 /-- The skyscraper sheaf functor of a point `Ψ` of `(C, J)` whose fiber is `u ⋙ Φ.fiber`
 agrees on the nose with `q_* ∘ u^s`, where `q` is the point `Φ` of `(D, K)`.
@@ -83,18 +86,19 @@ left adjoints. -/
 noncomputable def sheafFiberIsoOfFiberEq (Φ : Point.{u} K) (u : C ⥤ D)
     [u.IsContinuous J K] (Ψ : Point.{u} J) (h : Ψ.fiber = u ⋙ Φ.fiber) :
     Ψ.sheafFiber (A := Type u) ≅ u.sheafPullback (Type u) J K ⋙ Φ.sheafFiber :=
-  (conjugateIsoEquiv ((u.sheafAdjunctionContinuous (Type u) J K).comp
+  (CategoryTheory.conjugateIsoEquiv ((u.sheafAdjunctionContinuous (Type u) J K).comp
       Φ.skyscraperSheafAdjunction) Ψ.skyscraperSheafAdjunction).symm
-    (eqToIso (Φ.skyscraperSheafFunctor_eq_of_fiber_eq u Ψ h))
+    (CategoryTheory.eqToIso ((CategoryTheory.GrothendieckTopology.Point.skyscraperSheafFunctor_eq_of_fiber_eq Φ u Ψ h)))
 
 end GrothendieckTopology.Point
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
-  {J : GrothendieckTopology C} {K : GrothendieckTopology D}
+variable {C : Type u} [CategoryTheory.SmallCategory C] {D : Type u} [CategoryTheory.SmallCategory D]
+  {J : CategoryTheory.GrothendieckTopology C} {K : CategoryTheory.GrothendieckTopology D}
   (u : C ⥤ D) [u.IsContinuous J K]
-  {P : ObjectProperty (Point.{u} K)}
+  {P : CategoryTheory.ObjectProperty (Point.{u} K)}
 
 /-- **Stacks 0F4G**, the exactness step. If `{(q_i, v_i)}` is a conservative family of points
 of `(D, K)` and each composite `u_i = v_i ∘ u` is the fiber of a point `Ψ i` of `(C, J)`, then
@@ -113,14 +117,14 @@ theorem preservesFiniteLimits_sheafPullback_of_points
   have hcomp : ∀ Φ : P.FullSubcategory,
       PreservesFiniteLimits (u.sheafPullback (Type u) J K ⋙
         Φ.obj.sheafFiber (A := Type u)) := fun Φ =>
-    preservesFiniteLimits_of_natIso (Φ.obj.sheafFiberIsoOfFiberEq u (Ψ Φ) (hΨ Φ))
+    preservesFiniteLimits_of_natIso ((CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfFiberEq Φ.obj u (Ψ Φ) (hΨ Φ)))
   refine ⟨fun T _ _ => ⟨fun {Gd} => ⟨fun {c} hc => ?_⟩⟩⟩
   -- `Sh(D)` has the limit of the transported diagram, ...
   have : HasLimit (Gd ⋙ u.sheafPullback (Type u) J K) :=
     (hasLimitsOfShape_of_hasFiniteLimits _ T).has_limit _
   -- ... and each composite `u_s ⋙ (q_i)`-stalk sends the limit cone `c` to a limit cone,
   -- so joint reflection of limits shows `u_s` maps `c` to a limit cone.
-  refine ⟨JointlyReflectIsomorphisms.jointlyReflectsLimit
+  refine ⟨CategoryTheory.JointlyReflectIsomorphisms.jointlyReflectsLimit
     (F := fun Φ : P.FullSubcategory => Φ.obj.sheafFiber (A := Type u))
     hP.jointlyReflectIsomorphisms_type (fun Φ => ?_)⟩
   have hpres : PreservesLimit Gd (u.sheafPullback (Type u) J K ⋙
@@ -136,10 +140,11 @@ theorem isMorphismOfSites_of_points
     (hP : P.IsConservativeFamilyOfPoints)
     (Ψ : P.FullSubcategory → Point.{u} J)
     (hΨ : ∀ Φ : P.FullSubcategory, (Ψ Φ).fiber = u ⋙ Φ.obj.fiber) :
-    u.IsMorphismOfSites J K :=
-  (u.isMorphismOfSites_iff_preservesFiniteLimits J K).2
-    (u.preservesFiniteLimits_sheafPullback_of_points hP Ψ hΨ)
+    (IsMorphismOfSites u J K) :=
+  ((isMorphismOfSites_iff_preservesFiniteLimits u J K)).2
+    ((preservesFiniteLimits_sheafPullback_of_points u hP Ψ hΨ))
 
 end Functor
 
 end CategoryTheory
+end Stacks

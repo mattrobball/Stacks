@@ -39,11 +39,13 @@ Tag 09LK) through an identification of the two vertices that is known leg by leg
   object, whose cocones these are.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -65,7 +67,7 @@ theorem derivedUnitCocone_ι_app_comp_rightDerivedDesc_app (X : C) (s : W.Under 
     (derivedUnitCocone F W L RF α X).ι.app s ≫ (RF.rightDerivedDesc α W G β).app (L.obj X) =
       (derivedUnitCocone F W L G β X).ι.app s := by
   dsimp
-  rw [assoc, (RF.rightDerivedDesc α W G β).naturality, ← assoc, rightDerived_fac_app]
+  rw [assoc, (RF.rightDerivedDesc α W G β).naturality, ← assoc, Functor.rightDerived_fac_app]
 
 /-- **The canonical comparison is invertible at `L X` whenever both comparison cocones compute
 the ind-object at `X`.** Two colimit cocones on one and the same diagram have canonically
@@ -91,3 +93,4 @@ theorem isIso_rightDerivedDesc_app_of_isColimit (X : C)
 end CategoryTheory.Functor
 
 end
+end Stacks

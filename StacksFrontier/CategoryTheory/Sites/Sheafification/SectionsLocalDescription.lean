@@ -24,6 +24,7 @@ injective (`locallyAgreeOnOverlaps_of_matchingOnOverlaps`).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.GrothendieckTopology CategoryTheory.Limits Opposite
 
 universe v u
@@ -50,7 +51,7 @@ covering there is a covering `R` of the fibre product `I.Y ×_U I'.Y` on each le
 pullbacks of `s_ I` and `s_ I'` agree in `P`. -/
 def LocallyAgreeOnOverlaps {U : C} (𝒰 : J.Cover U)
     (s_ : ∀ I : 𝒰.Arrow, P.obj (op I.Y)) : Prop :=
-  ∀ I I' : 𝒰.Arrow, ∃ R : J.Cover (pullback I.f I'.f), ∀ K : R.Arrow,
+  ∀ I I' : 𝒰.Arrow, ∃ R : J.Cover (Limits.pullback I.f I'.f), ∀ K : R.Arrow,
     P.map (K.f ≫ pullback.fst I.f I'.f).op (s_ I) =
       P.map (K.f ≫ pullback.snd I.f I'.f).op (s_ I')
 
@@ -109,7 +110,7 @@ private theorem matching_relation {U : C} (𝒰 : J.Cover U)
     (I₁ I₂ : 𝒰.Arrow) (r : I₁.Relation I₂) :
     (J.sheafify P).map r.g₁.op ((J.toSheafify P).app (op I₁.Y) (s_ I₁)) =
       (J.sheafify P).map r.g₂.op ((J.toSheafify P).app (op I₂.Y) (s_ I₂)) := by
-  set l : r.Z ⟶ pullback I₁.f I₂.f := pullback.lift r.g₁ r.g₂ r.w with hl
+  set l : r.Z ⟶ Limits.pullback I₁.f I₂.f := pullback.lift r.g₁ r.g₂ r.w with hl
   have e1 : r.g₁ = l ≫ pullback.fst I₁.f I₂.f := by simp [hl]
   have e2 : r.g₂ = l ≫ pullback.snd I₁.f I₂.f := by simp [hl]
   rw [e1, e2, op_comp, op_comp, Functor.map_comp_apply, Functor.map_comp_apply, h I₁ I₂]
@@ -227,3 +228,4 @@ theorem sheafify_local_description :
         ∃! s : (J.sheafify P).obj (op U), IsLocalDescription J P 𝒰 s s_) :=
   ⟨fun s => exists_isLocalDescription_locallyAgreeOnOverlaps J P s,
     fun 𝒰 s_ h => existsUnique_isLocalDescription_of_locallyAgreeOnOverlaps J P 𝒰 s_ h⟩
+end Stacks

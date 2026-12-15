@@ -35,9 +35,10 @@ finite coproduct.  The pieces may be non-reduced; the geometric genus does not s
 * [Stacks Project, Tag 0CE5](https://stacks.math.columbia.edu/tag/0CE5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe v u
 
@@ -54,6 +55,7 @@ public theorem IsPreirreducible.subset_of_isClopen {X : Type u} [TopologicalSpac
     exact absurd hxU (h hxZ)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of an irreducible component under an embedding whose range is clopen is an
 irreducible component. -/
@@ -66,7 +68,7 @@ public theorem image_mem_irreducibleComponents_of_isClopen_range
     (hZ.1.image f hf.continuous.continuousOn)
   obtain ⟨x, hx⟩ := hZ.1.1
   have hne : (E ∩ Set.range f).Nonempty := ⟨f x, hZE ⟨x, hx, rfl⟩, ⟨x, rfl⟩⟩
-  have hEr : E ⊆ Set.range f := hE.1.2.subset_of_isClopen hr hne
+  have hEr : E ⊆ Set.range f := (Stacks.IsPreirreducible.subset_of_isClopen hE.1.2 hr hne)
   have hpre : f ⁻¹' E ∈ irreducibleComponents A :=
     preimage_mem_irreducibleComponents hE ⟨hf, hr.isOpen⟩ hne
   have heq : Z = f ⁻¹' E :=
@@ -84,7 +86,7 @@ public alias exists_vanishingIdeal_subschemeIso_of_image_eq := exists_subschemeI
 taken with its reduced structure, with the geometric genus of the corresponding irreducible
 component of its target. -/
 public theorem geometricGenus_image_irreducibleComponentIdeal {k : Type u} [Field k]
-    {A Y : Scheme.{u}} (p : Y ⟶ Spec (.of k)) [IsProper p] (f : A ⟶ Y) [IsClosedImmersion f]
+    {A Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (f : A ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f]
     (D : irreducibleComponents A) (E : irreducibleComponents Y)
     (hE : f.base '' (D : Set A) = E) :
     geometricGenus k ((irreducibleComponentIdeal D).subschemeι ≫ f ≫ p) =
@@ -97,8 +99,8 @@ public theorem geometricGenus_image_irreducibleComponentIdeal {k : Type u} [Fiel
 
 /-- The geometric genus of a proper scheme over a field is invariant under an isomorphism over
 that field. -/
-public theorem geometricGenus_eq_of_iso {k : Type u} [Field k] {X Y : Scheme.{u}}
-    {p : X ⟶ Spec (.of k)} [IsProper p] (q : Y ⟶ Spec (.of k)) [IsProper q] (e : X ≅ Y)
+public theorem geometricGenus_eq_of_iso {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    {p : X ⟶ AlgebraicGeometry.Spec (.of k)} [AlgebraicGeometry.IsProper p] (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper q] (e : X ≅ Y)
     (he : e.hom ≫ q = p) : geometricGenus k p = geometricGenus k q := by
   subst he
   exact geometricGenus_eq_of_surjective_isClosedImmersion q e.hom
@@ -106,30 +108,30 @@ public theorem geometricGenus_eq_of_iso {k : Type u} [Field k] {X Y : Scheme.{u}
 /-! ### Additivity over a partition into clopen pieces -/
 
 /-- A scheme proper over a field is Noetherian. -/
-private theorem isNoetherian_of_isProper_spec {k : Type u} [Field k] {Z : Scheme.{u}}
-    (q : Z ⟶ Spec (.of k)) [IsProper q] : IsNoetherian Z :=
-  { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian q
-    toCompactSpace := QuasiCompact.compactSpace_of_compactSpace q }
+private theorem isNoetherian_of_isProper_spec {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (q : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper q] : AlgebraicGeometry.IsNoetherian Z :=
+  { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+    toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q }
 
 /-- **Additivity of the geometric genus over a finite partition into clopen pieces.**  Let `X` be
 a proper scheme over a field `k` and let `f i : A i ⟶ X` be finitely many closed immersions whose
 ranges are open, pairwise disjoint and cover `X`.  Then the geometric genus of `X` over `k` is the
 sum of the geometric genera of the `A i`. -/
-public theorem geometricGenus_eq_sum_of_isClopen_cover {k : Type u} [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsProper g] {ι : Type*} [Fintype ι] {A : ι → Scheme.{u}}
-    (f : ∀ i, A i ⟶ X) [∀ i, IsClosedImmersion (f i)]
+public theorem geometricGenus_eq_sum_of_isClopen_cover {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] {ι : Type*} [Fintype ι] {A : ι → AlgebraicGeometry.Scheme.{u}}
+    (f : ∀ i, A i ⟶ X) [∀ i, AlgebraicGeometry.IsClosedImmersion (f i)]
     (hopen : ∀ i, IsOpen (Set.range (f i).base))
-    (hdisj : Pairwise fun i j ↦ Disjoint (Set.range (f i).base) (Set.range (f j).base))
+    (hdisj : _root_.Pairwise fun i j ↦ Disjoint (Set.range (f i).base) (Set.range (f j).base))
     (hcover : ∀ x : X, ∃ i, x ∈ Set.range (f i).base) :
     geometricGenus k g = ∑ i, geometricGenus k (f i ≫ g) := by
   classical
   have hXnoeth := isNoetherian_of_isProper_spec g
   have hAnoeth (i : ι) := isNoetherian_of_isProper_spec (f i ≫ g)
   have : Finite (irreducibleComponents X) :=
-    (finite_irreducibleComponents_of_isNoetherian (X := X)).to_subtype
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := X)).to_subtype
   let : Fintype (irreducibleComponents X) := Fintype.ofFinite _
   have (i : ι) : Finite (irreducibleComponents (A i)) :=
-    (finite_irreducibleComponents_of_isNoetherian (X := A i)).to_subtype
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := A i)).to_subtype
   let (i : ι) : Fintype (irreducibleComponents (A i)) := Fintype.ofFinite _
   have hclopen (i : ι) : IsClopen (Set.range (f i).base) :=
     ⟨(f i).isClosedEmbedding.isClosed_range, hopen i⟩
@@ -155,7 +157,7 @@ public theorem geometricGenus_eq_sum_of_isClopen_cover {k : Type u} [Field k] {X
       obtain ⟨y, hy⟩ := E.property.1.1
       obtain ⟨i, hi⟩ := hcover y
       have hEr : (E : Set X) ⊆ Set.range (f i).base :=
-        E.property.1.2.subset_of_isClopen (hclopen i) ⟨y, hy, hi⟩
+        (Stacks.IsPreirreducible.subset_of_isClopen E.property.1.2 (hclopen i) ⟨y, hy, hi⟩)
       exact ⟨⟨i, ⟨(f i).base ⁻¹' (E : Set X), preimage_mem_irreducibleComponents E.property
         ⟨(f i).isClosedEmbedding.isEmbedding, hopen i⟩ ⟨y, hy, hi⟩⟩⟩,
         Subtype.ext (Set.image_preimage_eq_of_subset hEr)⟩
@@ -172,3 +174,4 @@ public theorem geometricGenus_eq_sum_of_isClopen_cover {k : Type u} [Field k] {X
 end AlgebraicGeometry
 
 end
+end Stacks

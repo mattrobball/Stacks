@@ -46,6 +46,7 @@ which keeps the statement free of the identifications between a fibre and a pull
 * [Stacks Project, Tag 04HH](https://stacks.math.columbia.edu/tag/04HH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -53,69 +54,71 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace IsZariskiLocalAtTarget
+open scoped _root_.AlgebraicGeometry.IsZariskiLocalAtTarget
 
 /-- A property of morphisms of schemes which is local at the target and holds for the restriction
 of a morphism over an open set holds for the restriction over any smaller open set. -/
-public theorem restrict_of_le {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
-    {X Y : Scheme.{u}} {f : X ⟶ Y} {U V : Y.Opens} (hUV : U ≤ V) (hf : P (f ∣_ V)) :
+public theorem restrict_of_le {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {U V : Y.Opens} (hUV : U ≤ V) (hf : P (f ∣_ V)) :
     P (f ∣_ U) := by
   have himage : V.ι ''ᵁ (V.ι ⁻¹ᵁ U) = U := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact inf_eq_right.mpr hUV
-  exact (P.arrow_mk_iso_iff (morphismRestrictRestrict f V (V.ι ⁻¹ᵁ U) ≪≫
-    morphismRestrictEq f himage)).mp (IsZariskiLocalAtTarget.restrict hf _)
+  exact (P.arrow_mk_iso_iff (AlgebraicGeometry.morphismRestrictRestrict f V (V.ι ⁻¹ᵁ U) ≪≫
+    AlgebraicGeometry.morphismRestrictEq f himage)).mp (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hf _)
 
 end IsZariskiLocalAtTarget
 
 /-- Equal morphisms of schemes agree on points. -/
-private theorem hom_apply_congr {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (x : X) :
+private theorem hom_apply_congr {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (x : X) :
     f x = g x := by
   rw [h]
 
 /-- An affine open `U` of the source lying over an affine open `V` of the target on which the map
 of sections is unramified is unramified over the target: the composite `U ⟶ X ⟶ S` is an
 unramified morphism. -/
-private theorem unramified_ι_comp_of_appLE {X S : Scheme.{u}} (f : X ⟶ S) {U : X.Opens}
-    {V : S.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
+private theorem unramified_ι_comp_of_appLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {U : X.Opens}
+    {V : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
     (hAlg : letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       Algebra.Unramified Γ(S, V) Γ(X, U)) :
     Unramified (U.ι ≫ f) := by
   have hι : Unramified V.ι := by
     rw [unramified_iff_locallyOfFiniteType_and_formallyUnramified]
     exact ⟨inferInstance, inferInstance⟩
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   have hres : Unramified (f.resLE V U e) := by
     rw [unramified_iff_locallyOfFiniteType_and_formallyUnramified]
-    exact ⟨(HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).2
+    exact ⟨(AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).2
         ((RingHom.finiteType_respectsIso.arrow_mk_iso_iff
-          (arrowResLEAppIso f V U e)).2 hAlg.finiteType),
-      (HasRingHomProperty.iff_of_isAffine (P := @FormallyUnramified)).2
+          (AlgebraicGeometry.arrowResLEAppIso f V U e)).2 hAlg.finiteType),
+      (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.FormallyUnramified)).2
         ((RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff
-          (arrowResLEAppIso f V U e)).2 hAlg.formallyUnramified)⟩
-  rw [← Scheme.Hom.resLE_comp_ι f e]
+          (AlgebraicGeometry.arrowResLEAppIso f V U e)).2 hAlg.formallyUnramified)⟩
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f e]
   exact MorphismProperty.comp_mem @Unramified _ _ hres hι
 
 /-- An open subscheme of the source all of whose points are points of unramifiedness is
 unramified over the target. In particular this applies to the open unramified locus
 `AlgebraicGeometry.isOpen_setOf_unramifiedAt`. -/
-public theorem unramified_ι_comp_of_forall_unramifiedAt {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem unramified_ι_comp_of_forall_unramifiedAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (W : X.Opens) (hW : ∀ x ∈ W, UnramifiedAt f x) : Unramified (W.ι ≫ f) := by
   classical
   choose A hA hAmem B hB hAB hAlg using fun y : W.toScheme => hW y.val y.property
-  have : IsZariskiLocalAtSource (@Unramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := _)
-  refine IsZariskiLocalAtSource.of_iSup_eq_top (P := @Unramified.{u})
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@Unramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := _)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := @Unramified.{u})
     (U := fun y : W.toScheme => W.ι ⁻¹ᵁ A y) ?_ fun y => ?_
   · exact top_le_iff.mp fun z _ => Opens.mem_iSup.mpr ⟨z, hAmem z⟩
   · have hrange : Set.range ((W.ι ⁻¹ᵁ A y).ι ≫ W.ι) ⊆ Set.range (A y).ι := by
       rintro - ⟨z, rfl⟩
       exact ⟨⟨W.ι ((W.ι ⁻¹ᵁ A y).ι z), z.property⟩, rfl⟩
-    rw [← Category.assoc, ← IsOpenImmersion.lift_fac (A y).ι _ hrange, Category.assoc]
-    exact IsZariskiLocalAtSource.comp
+    rw [← Category.assoc, ← AlgebraicGeometry.IsOpenImmersion.lift_fac (A y).ι _ hrange, Category.assoc]
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.comp
       (unramified_ι_comp_of_appLE f (hA y) (hB y) (hAB y) (hAlg y)) _
 
 /-- **Stacks Project, Tag 04HH.** After a single étale base change, finitely many distinct points
@@ -124,17 +127,17 @@ subschemes which are closed immersions over the new base, pass through the disti
 and pairwise avoid one another there. -/
 @[stacks 04HH]
 public theorem exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt
-    {X S : Scheme.{u}} (f : X ⟶ S) (n : ℕ) (x : Fin n → X) (s : S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (n : ℕ) (x : Fin n → X) (s : S)
     (hx : ∀ i, f (x i) = s) (hx_injective : Function.Injective x)
     (hunramified : ∀ i, UnramifiedAt f (x i)) :
     ∃ (U : EtaleNeighborhood S s) (m : Fin n → ℕ)
       (V : (Σ i, Fin (m i)) → (pullback f U.toBase).Opens),
-      (∀ a, IsClosedImmersion ((V a).ι ≫ pullback.snd f U.toBase) ∧
-        ∃ y : (pullback f U.toBase : Scheme.{u}),
+      (∀ a, AlgebraicGeometry.IsClosedImmersion ((V a).ι ≫ pullback.snd f U.toBase) ∧
+        ∃ y : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u}),
           y ∈ V a ∧ (pullback.snd f U.toBase) y = U.point) ∧
-      (∀ a b, a ≠ b → ∀ y : (pullback f U.toBase : Scheme.{u}),
+      (∀ a b, a ≠ b → ∀ y : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u}),
         y ∈ V a → y ∈ V b → (pullback.snd f U.toBase) y ≠ U.point) ∧
-      (∀ (i : Fin n) (y : (pullback f U.toBase : Scheme.{u})),
+      (∀ (i : Fin n) (y : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u})),
         (pullback.snd f U.toBase) y = U.point →
         (pullback.fst f U.toBase) y = x i →
         ∃ j : Fin (m i), y ∈ V ⟨i, j⟩) := by
@@ -146,7 +149,7 @@ public theorem exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt
   have : Unramified g := unramified_ι_comp_of_forall_unramifiedAt f W fun _ hz => hz
   let x' : Fin n → W.toScheme := fun i => ⟨x i, hW i⟩
   have hx'_isolated : ∀ i, IsIsolatedPoint (g.asFiber (x' i)) := fun i =>
-    Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (g.quasiFiniteAt (x' i))
+    AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (g.quasiFiniteAt (x' i))
   obtain ⟨U, m, V₀, v, hfinite, hinjective, hcover⟩ :=
     exists_etale_finite_opens_of_isolated_fiber_points g n s x' hx
       (fun i j hij => hx_injective (congrArg Subtype.val hij)) hx'_isolated
@@ -154,16 +157,16 @@ public theorem exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt
   let q := pullback.snd g U.toBase
   have hq : Unramified q :=
     unramified_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback g U.toBase) ‹_›
-  have : IsZariskiLocalAtSource (@Unramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := _)
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@Unramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := _)
   let A := Σ i : Fin n, Fin (m i)
   let gA (a : A) := (V₀ a.1 a.2).ι ≫ q
   -- Each `gA a` is finite and unramified with a single point over the distinguished point, so it
   -- is a closed immersion over some open neighbourhood `Oa a` of that point.
-  have hshrink (a : A) : ∃ O : U.scheme.Opens, U.point ∈ O ∧ IsClosedImmersion (gA a ∣_ O) := by
+  have hshrink (a : A) : ∃ O : U.scheme.Opens, U.point ∈ O ∧ AlgebraicGeometry.IsClosedImmersion (gA a ∣_ O) := by
     obtain ⟨hfin, hfiber, _, _, _, hpure⟩ := hfinite a.1 a.2
-    have : IsFinite (gA a) := hfin
-    have : Unramified (gA a) := IsZariskiLocalAtSource.comp hq (V₀ a.1 a.2).ι
+    have : AlgebraicGeometry.IsFinite (gA a) := hfin
+    have : Unramified (gA a) := AlgebraicGeometry.IsZariskiLocalAtSource.comp hq (V₀ a.1 a.2).ι
     exact exists_open_restrict_isClosedImmersion_of_finite_unramified_fiber_eq_singleton
       (gA a) U.point (v a.1 a.2) hfiber hpure
   choose Oa hOa hclosed using hshrink
@@ -195,10 +198,10 @@ public theorem exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt
   let k₀ (a : A) : pullback (gA a) O.ι ⟶ Pmid :=
     pullback.map (gA a) O.ι q O.ι (V₀ a.1 a.2).ι (𝟙 O.toScheme) (𝟙 U.scheme) (by simp [gA])
       (by simp)
-  have : ∀ a : A, IsOpenImmersion (k₀ a) := fun a => by dsimp [k₀]; infer_instance
-  have : IsOpenImmersion j₀ := by dsimp [j₀]; infer_instance
+  have : ∀ a : A, AlgebraicGeometry.IsOpenImmersion (k₀ a) := fun a => by dsimp [k₀]; infer_instance
+  have : AlgebraicGeometry.IsOpenImmersion j₀ := by dsimp [j₀]; infer_instance
   let k (a : A) : pullback (gA a) O.ι ⟶ Pfull := k₀ a ≫ eMid.hom ≫ j₀
-  have : ∀ a : A, IsOpenImmersion (k a) := fun a => by dsimp [k]; infer_instance
+  have : ∀ a : A, AlgebraicGeometry.IsOpenImmersion (k a) := fun a => by dsimp [k]; infer_instance
   let V : A → Pfull.Opens := fun a => (k a).opensRange
   -- The second projection of `Pfull` restricted to `V a` is the base change of `gA a` along
   -- `O.ι`, hence a closed immersion.
@@ -219,10 +222,10 @@ public theorem exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt
           (pullback.snd (gA a) O.ι) ?_ ≫
             pullback.snd (pullback.snd g U.toBase) O.ι = _
         exact pullback.lift_snd _ _ _
-  have hkclosed (a : A) : IsClosedImmersion (k a ≫ pullback.snd f Unew.toBase) := by
+  have hkclosed (a : A) : AlgebraicGeometry.IsClosedImmersion (k a ≫ pullback.snd f Unew.toBase) := by
     rw [hcomp]
-    refine (MorphismProperty.arrow_mk_iso_iff (P := @IsClosedImmersion)
-      (morphismRestrictOpensRange (gA a) O.ι)).mp ?_
+    refine (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsClosedImmersion)
+      (AlgebraicGeometry.morphismRestrictOpensRange (gA a) O.ι)).mp ?_
     exact IsZariskiLocalAtTarget.restrict_of_le (by simpa using iInf_le Oa a) (hclosed a)
   -- The point of `pullback (gA a) O.ι` above the chosen point `v a.1 a.2`, and the fact that it
   -- is the only point of that pullback over the distinguished point.
@@ -236,10 +239,10 @@ public theorem exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt
       change gA a (v a.1 a.2) ∈ (O : Set U.scheme)
       rw [hva]
       exact hO⟩
-    let z : ↥(pullback (gA a) O.ι) := (pullbackRestrictIsoRestrict (gA a) O).inv zpre
+    let z : ↥(pullback (gA a) O.ι) := (AlgebraicGeometry.pullbackRestrictIsoRestrict (gA a) O).inv zpre
     have hfst : pullback.fst (gA a) O.ι z = v a.1 a.2 := by
-      change ((pullbackRestrictIsoRestrict (gA a) O).inv ≫ pullback.fst (gA a) O.ι) zpre = _
-      rw [pullbackRestrictIsoRestrict_inv_fst]
+      change ((AlgebraicGeometry.pullbackRestrictIsoRestrict (gA a) O).inv ≫ pullback.fst (gA a) O.ι) zpre = _
+      rw [AlgebraicGeometry.pullbackRestrictIsoRestrict_inv_fst]
       rfl
     refine ⟨z, hfst, Subtype.ext ?_⟩
     change O.ι (pullback.snd (gA a) O.ι z) = U.point
@@ -297,7 +300,7 @@ public theorem exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt
   · have e' : Arrow.mk ((k a).opensRange.ι ≫ pullback.snd f Unew.toBase) ≅
         Arrow.mk (k a ≫ pullback.snd f Unew.toBase) :=
       Arrow.isoMk (asIso (k a).isoOpensRange.inv) (Iso.refl _) (by simp)
-    exact (MorphismProperty.arrow_mk_iso_iff (P := @IsClosedImmersion) e').mpr (hkclosed a)
+    exact (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsClosedImmersion) e').mpr (hkclosed a)
   · obtain ⟨z, -, hsnd⟩ := hz a
     refine ⟨k a z, ⟨z, rfl⟩, ?_⟩
     exact (hom_apply_congr (hcomp a) z).trans hsnd
@@ -319,13 +322,13 @@ public theorem exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt
       rw [hyx]
       exact hW i
     have hyQ : y ∈ Set.range (pullback.snd W.ι (pullback.fst f Unew.toBase)) := by
-      rw [IsOpenImmersion.range_pullbackSnd]
+      rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd]
       simpa using hyW
     obtain ⟨zQ, hzQ⟩ := hyQ
     let ynew : Pnew := eW.hom zQ
     have hyj₀ : j₀ ynew = y := by
       change (eW.inv ≫ pullback.snd W.ι (pullback.fst f Unew.toBase)) (eW.hom zQ) = y
-      simpa [Scheme.Hom.comp_apply] using hzQ
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using hzQ
     have hnewbase : pullback.snd g Unew.toBase ynew = Unew.point := by
       rw [← hyj₀] at hybase
       exact (hom_apply_congr hj₀snd ynew).symm.trans hybase
@@ -364,3 +367,4 @@ public theorem exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt
 end AlgebraicGeometry
 
 end
+end Stacks

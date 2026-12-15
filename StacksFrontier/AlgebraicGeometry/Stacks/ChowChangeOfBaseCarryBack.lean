@@ -30,15 +30,17 @@ reduction of Chow's lemma for algebraic stacks (Stacks 0CQ8) to the base `Spec �
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- The structural morphism of the image of `F` under the presheaf equivalence of Stacks 04SG is
@@ -47,7 +49,7 @@ the structural morphism of the lower-shriek extension, read through
 theorem smallerBasePresheafEquivalence_functor_obj_hom (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     ((smallerBasePresheafEquivalence B S S' hS hS' g).functor.obj F).hom =
       ((smallerBasePresheafForgetIso B S S' hS hS' g).hom.app F) ≫
-        OverShriek.viewStructureMap g F := by
+        CategoryTheory.OverShriek.viewStructureMap g F := by
   ext W s
   apply Over.OverMorphism.ext
   rfl
@@ -59,7 +61,7 @@ private theorem smallerBasePresheafEquivalence_map_left_comp {F G : (BigFppfOver
     ((smallerBasePresheafEquivalence B S S' hS hS' g).functor.map v).left ≫
         (smallerBasePresheafForgetIso B S S' hS hS' g).hom.app G =
       (smallerBasePresheafForgetIso B S S' hS hS' g).hom.app F ≫
-        (OverShriek.relocalizePresheafFunctor g).map v :=
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map v :=
   (smallerBasePresheafForgetIso B S S' hS hS' g).hom.naturality v
 
 /-- **The converse of Stacks 03I5 part (2).** If the lower-shriek extension of `F` along `g` is
@@ -69,16 +71,16 @@ the restriction of the extension with the representable presheaf of the identity
 Stacks 03I5 (1). -/
 theorem isAlgebraicSpace_of_isAlgebraicSpace_relocalizePresheaf
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (hΛ : IsAlgebraicSpace B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)) :
+    (hΛ : IsAlgebraicSpace B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)) :
     IsAlgebraicSpace B S hS F := by
   have hH : IsAlgebraicSpace B S hS
-      ((OverShriek.relocalizeRestrict g).obj (yoneda.obj (Over.mk g))) :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj (Over.mk g))) :=
     isAlgebraicSpace_relocalizeRestrict B S S' hS hS' g (yoneda.obj (Over.mk g))
       (isAlgebraicSpace_yoneda B S' hS' (Over.mk g))
   exact isAlgebraicSpace_of_isPullback
     (isAlgebraicSpace_relocalizeRestrict B S S' hS hS' g _ hΛ)
     (isAlgebraicSpace_yoneda B S hS (Over.mk (𝟙 (B.obj hS))))
-    hH.isSheaf hH.diagonal_representable (OverShriek.isPullback_relocalizeUnit g F)
+    hH.isSheaf hH.diagonal_representable (CategoryTheory.OverShriek.isPullback_relocalizeUnit g F)
 
 /-- **Stacks 04SG, essential surjectivity with algebraicity.** An algebraic space `Q` over `S'`
 with a morphism `π` to the representable presheaf of `g` is the lower-shriek extension of an
@@ -88,16 +90,16 @@ theorem exists_relocalize_iso_of_structureMap
     {Q : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u} (hQ : IsAlgebraicSpace B S' hS' Q)
     (π : Q ⟶ yoneda.obj (Over.mk g)) :
     ∃ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS F)
-      (e : (OverShriek.relocalizePresheafFunctor g).obj F ≅ Q),
-      e.hom ≫ π = OverShriek.viewStructureMap g F := by
+      (e : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ≅ Q),
+      e.hom ≫ π = CategoryTheory.OverShriek.viewStructureMap g F := by
   let E := smallerBasePresheafEquivalence B S S' hS hS' g
   let Qπ : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u) := Over.mk π
   let F := E.inverse.obj Qπ
   let c := E.counitIso.app Qπ
-  let e : (OverShriek.relocalizePresheafFunctor g).obj F ≅ Q :=
+  let e : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ≅ Q :=
     ((smallerBasePresheafForgetIso B S S' hS hS' g).app F).symm ≪≫
       (Over.forget (yoneda.obj (Over.mk g))).mapIso c
-  have he : e.hom ≫ π = OverShriek.viewStructureMap g F := by
+  have he : e.hom ≫ π = CategoryTheory.OverShriek.viewStructureMap g F := by
     have hc : c.hom.left ≫ π = (E.functor.obj F).hom := Over.w c.hom
     change ((smallerBasePresheafForgetIso B S S' hS hS' g).inv.app F ≫ c.hom.left) ≫ π = _
     rw [Category.assoc, hc, smallerBasePresheafEquivalence_functor_obj_hom,
@@ -110,10 +112,10 @@ compatible with their structural morphisms to the representable presheaf of `g` 
 of a morphism `v : F ⟶ G`: it is a morphism of the images of `F` and `G` under the presheaf
 equivalence `AlgebraicGeometry.smallerBasePresheafEquivalence`, which is fully faithful. -/
 theorem exists_relocalize_map_eq {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (u : (OverShriek.relocalizePresheafFunctor g).obj F ⟶
-      (OverShriek.relocalizePresheafFunctor g).obj G)
-    (hu : u ≫ OverShriek.viewStructureMap g G = OverShriek.viewStructureMap g F) :
-    ∃ v : F ⟶ G, (OverShriek.relocalizePresheafFunctor g).map v = u := by
+    (u : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ⟶
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj G)
+    (hu : u ≫ CategoryTheory.OverShriek.viewStructureMap g G = CategoryTheory.OverShriek.viewStructureMap g F) :
+    ∃ v : F ⟶ G, (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map v = u := by
   let E := smallerBasePresheafEquivalence B S S' hS hS' g
   let φ := smallerBasePresheafForgetIso B S S' hS hS' g
   let m : E.functor.obj F ⟶ E.functor.obj G :=
@@ -123,9 +125,9 @@ theorem exists_relocalize_map_eq {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   refine ⟨E.functor.preimage m, ?_⟩
   have hnat := smallerBasePresheafEquivalence_map_left_comp B S S' hS hS' g (E.functor.preimage m)
   rw [Functor.map_preimage] at hnat
-  calc (OverShriek.relocalizePresheafFunctor g).map (E.functor.preimage m)
+  calc (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (E.functor.preimage m)
       = φ.inv.app F ≫ φ.hom.app F ≫
-          (OverShriek.relocalizePresheafFunctor g).map (E.functor.preimage m) := by simp
+          (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (E.functor.preimage m) := by simp
     _ = φ.inv.app F ≫ m.left ≫ φ.hom.app G := by rw [hnat]
     _ = u := by simp [m]
 
@@ -133,8 +135,9 @@ end AlgebraicGeometry.Space
 
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The structure 1-morphism of Construction A of the stack of `F` is represented by the
@@ -147,11 +150,11 @@ theorem representingMap_changeBaseStructureHom (F : (BigFppfOver B S hS)ᵒᵖ �
     representingMap B S' hS'
         (changeBaseAlgebraicStack B S S' hS hS' g (algebraicSpaceStack.{u, w} B S hS F hF)).val
         (schemeFibredCategory B S' hS' (Over.mk g))
-        ((OverShriek.relocalizePresheafFunctor g).obj F) (yoneda.obj (Over.mk g))
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
-        (PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk g))
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) (yoneda.obj (Over.mk g))
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk g))
         (changeBaseStructureHom B S S' hS hS' g (algebraicSpaceStack.{u, w} B S hS F hF)) =
-      OverShriek.viewStructureMap g F :=
+      CategoryTheory.OverShriek.viewStructureMap g F :=
   morphismSpaceEquiv_eq_of_comp_eq B S' hS' _ _ _ _ _ _ _ _ rfl
 
 /-- The underlying morphism of a morphism of a slice conjugated by `eqToHom`s. -/
@@ -166,7 +169,7 @@ theorem over_left_eqToHom_comp_comp_eqToHom {C : Type*} [Category C] {U : C}
 of a slice are discrete, so a component lying over an identity is an identity, and the two
 underlying functors agree on objects and, both lying over the same functor to the site, on
 morphisms. -/
-theorem eq_of_iso_schemeFibredCategory {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+theorem eq_of_iso_schemeFibredCategory {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S' hS')} {U : BigFppfOver B S' hS'}
     {a b : 𝒜 ⟶ schemeFibredCategory B S' hS' U} (η : a ≅ b) : a = b := by
   have ha := a.hom.w
@@ -187,7 +190,7 @@ theorem eq_of_iso_schemeFibredCategory {𝒜 : CatFiberedInGroupoids.{u, u, u + 
       simp
     rw [hleft] at hw
     simpa using hw
-  refine Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext'
+  refine Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext'
     (CategoryTheory.Functor.ext hobj fun x y φ => ?_))
   apply Over.OverMorphism.ext
   have h' : a.hom.toFunctor ⋙ Over.forget U = b.hom.toFunctor ⋙ Over.forget U := ha.trans hb.symm
@@ -203,11 +206,11 @@ theorem representingMap_viewAlgebraicSpaceStackToRelocalized
     representingMap B S' hS'
         (changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g
           (algebraicSpaceStack.{u, w} B S hS F hF)).val
-        (algebraicSpaceStack.{u, w} B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)
+        (algebraicSpaceStack.{u, w} B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
           (isAlgebraicSpace_viewOver B S S' hS hS' g F hF)).val
-        ((OverShriek.relocalizePresheafFunctor g).obj F)
-        ((OverShriek.relocalizePresheafFunctor g).obj F)
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
         (StacksRepresentableCFG.EquivalenceOver.refl _)
         (viewAlgebraicSpaceStackToRelocalized.{u, w} B S S' hS hS' g F hF).hom = 𝟙 _ :=
   morphismSpaceEquiv_eq_of_comp_eq B S' hS' _ _ _ _ _ _ _ _ rfl
@@ -276,7 +279,7 @@ theorem changeBaseHom_comp_changeBaseStructureHom {𝒳 𝒴 : AlgebraicStacks.{
     (changeBaseHomAlgebraicStacks.{u, w, w} B S S' hS hS' g f).hom ≫
         changeBaseStructureHom B S S' hS hS' g 𝒴 =
       changeBaseStructureHom B S S' hS hS' g 𝒳 :=
-  Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext'
+  Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext'
     (show f.hom.hom.toFunctor ⋙ 𝒴.val.val.p ⋙ Over.iteratedSliceBackward (Over.mk g) =
         𝒳.val.val.p ⋙ Over.iteratedSliceBackward (Over.mk g) by
       rw [← Functor.assoc, f.hom.hom.w]))
@@ -301,12 +304,12 @@ theorem comp_changeBaseStructureHom_eq_of_representingMap
           (algebraicSpaceStack.{u, w} B S hS F hF)).val
         (changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g
           (algebraicSpaceStack.{u, w} B S hS Y hY)).val
-        ((OverShriek.relocalizePresheafFunctor g).obj F)
-        ((OverShriek.relocalizePresheafFunctor g).obj Y)
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
         (c ≫ changeBaseHomAlgebraicStacks.{u, w, w} B S S' hS hS' g f).hom ≫
-          OverShriek.viewStructureMap g Y = OverShriek.viewStructureMap g F) :
+          CategoryTheory.OverShriek.viewStructureMap g Y = CategoryTheory.OverShriek.viewStructureMap g F) :
     c.hom ≫ changeBaseStructureHom B S S' hS hS' g 𝒳 =
       changeBaseStructureHom B S S' hS hS' g (algebraicSpaceStack.{u, w} B S hS F hF) := by
   have hc : c.hom ≫ changeBaseStructureHom B S S' hS hS' g 𝒳 =
@@ -315,9 +318,9 @@ theorem comp_changeBaseStructureHom_eq_of_representingMap
     rw [← changeBaseHom_comp_changeBaseStructureHom B S S' hS hS' g f]
     rfl
   have hrep := representingMap_comp B S' hS' _ _ _
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
-    (PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk g))
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk g))
     (c ≫ changeBaseHomAlgebraicStacks.{u, w, w} B S S' hS hS' g f).hom
     (changeBaseStructureHom B S S' hS hS' g (algebraicSpaceStack.{u, w} B S hS Y hY))
   have hstr : ∀ (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hG : IsAlgebraicSpace B S hS G),
@@ -325,20 +328,20 @@ theorem comp_changeBaseStructureHom_eq_of_representingMap
         (changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g
           (algebraicSpaceStack.{u, w} B S hS G hG)).val
         (schemeFibredCategory B S' hS' (Over.mk g))
-        ((OverShriek.relocalizePresheafFunctor g).obj G) (yoneda.obj (Over.mk g))
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g G)
-        (PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk g))
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj G) (yoneda.obj (Over.mk g))
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g G)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk g))
         (changeBaseStructureHom B S S' hS hS' g (algebraicSpaceStack.{u, w} B S hS G hG)) =
-      OverShriek.viewStructureMap g G := fun G hG =>
+      CategoryTheory.OverShriek.viewStructureMap g G := fun G hG =>
     representingMap_changeBaseStructureHom.{u, w} B S S' hS hS' g G hG
   rw [hstr Y hY, h, ← hc, ← hstr F hF] at hrep
   obtain ⟨e⟩ := nonempty_unique_twoIso_of_representingMap_eq B S' hS'
     (changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g
       (algebraicSpaceStack.{u, w} B S hS F hF)).val
     (schemeFibredCategory B S' hS' (Over.mk g))
-    ((OverShriek.relocalizePresheafFunctor g).obj F) (yoneda.obj (Over.mk g))
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
-    (PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk g))
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) (yoneda.obj (Over.mk g))
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk g))
     (f := c.hom ≫ changeBaseStructureHom B S S' hS hS' g 𝒳)
     (g := changeBaseStructureHom B S S' hS hS' g (algebraicSpaceStack.{u, w} B S hS F hF)) hrep
   exact eq_of_iso_schemeFibredCategory B S' hS' e.default
@@ -346,15 +349,16 @@ theorem comp_changeBaseStructureHom_eq_of_representingMap
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The lower-shriek extension is faithful**: it is the presheaf equivalence of Stacks 04SG
 followed by the forgetful functor of a slice. -/
 theorem relocalize_map_injective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {v v' : F ⟶ G}
-    (h : (OverShriek.relocalizePresheafFunctor g).map v =
-      (OverShriek.relocalizePresheafFunctor g).map v') : v = v' := by
+    (h : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map v =
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map v') : v = v' := by
   let E := smallerBasePresheafEquivalence B S S' hS hS' g
   let φ := smallerBasePresheafForgetIso B S S' hS hS' g
   apply E.functor.map_injective
@@ -366,3 +370,4 @@ theorem relocalize_map_injective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {
 end AlgebraicGeometry.Space
 
 end
+end Stacks

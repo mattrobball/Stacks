@@ -47,6 +47,7 @@ equalities of structures; the alternative of a morphism out of the pullback of `
 makes the type of the lift depend on `x`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -363,3 +364,4 @@ end Diagram
 end CategoryTheory
 
 end
+end Stacks

@@ -75,10 +75,10 @@ variable {k : Type u} [Field k] [PerfectField k] {X : Scheme.{u}} (f : X ⟶ Spe
 /-- The diagonal `X ⟶ X ×ₖ X` of a nonsingular variety over a perfect field is a regular
 immersion. -/
 @[stacks 0B0Q "the diagonal is a regular immersion", sga "1 II 4.18" "variety over perfect fld"]
-theorem isRegularImmersion_diagonal [IsVariety k f] (hX : IsRegular X) :
+theorem isRegularImmersion_diagonal [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X) :
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion (pullback.diagonal f) := by
-  have hf : Smooth f := smooth_of_isRegular_over_perfectField f hX
-  have hp : Smooth (pullback.fst f f ≫ f) := smooth_pullback_of_isRegular f f hX hX
+  have hf : Smooth f := AlgebraicGeometry.smooth_of_isRegular_over_perfectField f hX
+  have hp : Smooth (pullback.fst f f ≫ f) := AlgebraicGeometry.smooth_pullback_of_isRegular f f hX hX
   have : Smooth (pullback.diagonal f ≫ (pullback.fst f f ≫ f)) := by
     rwa [← Category.assoc, pullback.diagonal_fst, Category.id_comp]
   exact Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_of_smooth
@@ -86,24 +86,24 @@ theorem isRegularImmersion_diagonal [IsVariety k f] (hX : IsRegular X) :
 
 /-- The sheaf of relative differentials of a nonsingular variety over a perfect field is finite
 locally free of rank the dimension of the variety. -/
-theorem isFiniteLocallyFreeOfRank_relativeDifferentials [IsVariety k f] (hX : IsRegular X)
+theorem isFiniteLocallyFreeOfRank_relativeDifferentials [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
     (n : ℕ) (hdim : topologicalKrullDim X = (n : WithBot ℕ∞)) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := X.ringCatSheaf)
-      (Scheme.Hom.relativeDifferentials f) n := by
-  have hf : Smooth f := smooth_of_isRegular_over_perfectField f hX
-  have hflf : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
-      (Scheme.Hom.relativeDifferentials f) :=
-    Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f
-  have hft : (Scheme.Hom.relativeDifferentials f).IsFiniteType :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := X.ringCatSheaf)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) n := by
+  have hf : Smooth f := AlgebraicGeometry.smooth_of_isRegular_over_perfectField f hX
+  have hflf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
+    AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f
+  have hft : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).IsFiniteType :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isFiniteType_of_isFiniteLocallyFree
-      (R := X.ringCatSheaf) (Scheme.Hom.relativeDifferentials f)
-  refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq _ n (genericPoint X) ?_
-  have hcast : ((Scheme.Modules.fiberRank (Scheme.Hom.relativeDifferentials f)
+      (R := X.ringCatSheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
+  refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq _ n (genericPoint X) ?_
+  have hcast : ((AlgebraicGeometry.Scheme.Modules.fiberRank (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
       (genericPoint X) : ℕ) : WithBot ℕ∞) = (n : WithBot ℕ∞) := by
-    rw [← hdim, topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f (genericPoint X),
-      topologicalKrullDimAt_eq_fiber_of_subsingleton f (genericPoint X),
-      ← finrank_stalk_relativeDifferentials_eq_fiberDimensionAt f (genericPoint X),
-      Scheme.Modules.fiberRank_genericPoint_eq_finrank_stalk (Scheme.Hom.relativeDifferentials f)]
+    rw [← hdim, AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f (genericPoint X),
+      AlgebraicGeometry.topologicalKrullDimAt_eq_fiber_of_subsingleton f (genericPoint X),
+      ← AlgebraicGeometry.finrank_stalk_relativeDifferentials_eq_fiberDimensionAt f (genericPoint X),
+      AlgebraicGeometry.Scheme.Modules.fiberRank_genericPoint_eq_finrank_stalk (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)]
     rfl
   exact_mod_cast hcast
 
@@ -111,11 +111,11 @@ theorem isFiniteLocallyFreeOfRank_relativeDifferentials [IsVariety k f] (hX : Is
 locally free of rank the dimension of the variety: the diagonal is a regular immersion of
 codimension `dim X`. -/
 @[stacks 0B0Q "the codimension of the diagonal is the dimension of the variety"]
-theorem isFiniteLocallyFreeOfRank_conormalSheaf_diagonal [IsVariety k f] (hX : IsRegular X)
+theorem isFiniteLocallyFreeOfRank_conormalSheaf_diagonal [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
     (n : ℕ) (hdim : topologicalKrullDim X = (n : WithBot ℕ∞)) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) n :=
-  SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal f)
     (isFiniteLocallyFreeOfRank_relativeDifferentials f hX n hdim)
 
@@ -127,13 +127,13 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- The codimension of the closure of a point is its coheight in the specialisation order. -/
 private lemma codimension_closureSingleton_eq_coheight {Y : Scheme.{u}} (y : Y) :
-    codimension (IrreducibleCloseds.closureSingleton y) = Order.coheight y := by
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton y) = Order.coheight y := by
   rw [codimension_eq_coheight]
   let e := irreducibleSetEquivPoints (α := Y)
-  have heq : e (IrreducibleCloseds.closureSingleton y) = y :=
-    ((IrreducibleCloseds.closureSingleton y).isIrreducible.isGenericPoint_genericPoint
-      (IrreducibleCloseds.closureSingleton y).isClosed).eq
-      (show IsGenericPoint y (IrreducibleCloseds.closureSingleton y : Set Y) from rfl)
+  have heq : e (TopologicalSpace.IrreducibleCloseds.closureSingleton y) = y :=
+    ((TopologicalSpace.IrreducibleCloseds.closureSingleton y).isIrreducible.isGenericPoint_genericPoint
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton y).isClosed).eq
+      (show IsGenericPoint y (TopologicalSpace.IrreducibleCloseds.closureSingleton y : Set Y) from rfl)
   rw [← Order.coheight_orderIso e, heq]
 
 /-- A closed immersion preserves the transcendence degree over the base field of the residue
@@ -215,7 +215,7 @@ subtract have to be known finite, and that happens outside this file. -/
 public alias trdeg_residueField_lt_aleph0_of_locallyOfFiniteType := trdeg_residueField_lt_aleph0
 
 /-- The dimension of a variety is a natural number. -/
-theorem exists_topologicalKrullDim_eq_natCast [IsVariety k f] :
+theorem exists_topologicalKrullDim_eq_natCast [AlgebraicGeometry.IsVariety k f] :
     ∃ n : ℕ, topologicalKrullDim X = (n : WithBot ℕ∞) := by
   let : Algebra k (X.residueField (genericPoint X)) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
@@ -223,18 +223,18 @@ theorem exists_topologicalKrullDim_eq_natCast [IsVariety k f] :
   have hne : Cardinal.toENat (Algebra.trdeg k (X.residueField (genericPoint X))) ≠ ⊤ :=
     (Cardinal.toENat_lt_top.2 (trdeg_residueField_lt_aleph0 f (genericPoint X))).ne
   refine ⟨(Cardinal.toENat (Algebra.trdeg k (X.residueField (genericPoint X)))).toNat, ?_⟩
-  rw [topologicalKrullDim_eq_trdeg_residueField k X f (genericPoint X) (genericPoint_spec X)]
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_trdeg_residueField k X f (genericPoint X) (genericPoint_spec X)]
   exact_mod_cast (ENat.natCast_toNat hne).symm
 
 /-- The image of the diagonal of a variety has codimension the dimension of the variety inside
 the product `X ×ₖ X`: the codimension of the closure of the image of the generic point is
 `dim X`. -/
 @[stacks 0B0Q "the codimension of the image of the diagonal is the dimension of the variety"]
-theorem codimension_diagonal_eq_topologicalKrullDim [IsVariety k f] :
-    (codimension (IrreducibleCloseds.closureSingleton
+theorem codimension_diagonal_eq_topologicalKrullDim [AlgebraicGeometry.IsVariety k f] :
+    (codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton
       (pullback.diagonal f (genericPoint X))) : WithBot ℕ∞) = topologicalKrullDim X := by
   set η : X := genericPoint X
-  set Z := (pullback f f : Scheme.{u})
+  set Z := (Limits.pullback f f : Scheme.{u})
   set p : Z ⟶ Spec (.of k) := pullback.fst f f ≫ f with hp
   set z : Z := pullback.diagonal f η
   let : IsClosedImmersion (pullback.diagonal f) := inferInstance
@@ -258,10 +258,10 @@ theorem codimension_diagonal_eq_topologicalKrullDim [IsVariety k f] :
       (Cardinal.toENat (Algebra.trdeg k (Z.residueField z)) : WithBot ℕ∞) +
         ringKrullDim (Z.presheaf.stalk z) :=
     (show topologicalKrullDimAt Z z = _ by
-      rw [topologicalKrullDimAt_pullback k f f z, hzfst, hzsnd,
-        ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f η]).symm.trans
-      (topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k Z p z)
-  have hdimGeneric := topologicalKrullDim_eq_trdeg_residueField k X g η (genericPoint_spec X)
+      rw [AlgebraicGeometry.topologicalKrullDimAt_pullback k f f z, hzfst, hzsnd,
+        ← AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f η]).symm.trans
+      (AlgebraicGeometry.topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k Z p z)
+  have hdimGeneric := AlgebraicGeometry.topologicalKrullDim_eq_trdeg_residueField k X g η (genericPoint_spec X)
   rw [htrZ, ← hdimGeneric, ringKrullDim_stalk_eq_coheight z] at hsum
   obtain ⟨n, hn⟩ := exists_topologicalKrullDim_eq_natCast f
   rw [hn] at hsum

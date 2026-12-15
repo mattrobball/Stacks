@@ -19,17 +19,19 @@ structure sheaf, the canonical identification: read through `𝒪_T ≅ R_T 𝒪
 * `AlgebraicGeometry.Space.zariskiReadingPullbackHom_app_unit`: **the unit law**.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The Zariski reading of a morphism into a direct image, preceded by `𝒪_T ⟶ R_T 𝒪` and
 followed by the identification of sections of the direct image, on sections. -/
@@ -44,8 +46,8 @@ theorem zariskiReadingUnitHom_comp_map_comp_zariskiDirectImageNatTrans_val_app
         (zariskiDirectImageNatTrans τ).app N).val.app O r =
       directImageSelfOpensModuleSection τ O.unop N
         (g.val.app _ ((selfOpensStructureMap B S hS T).hom.app O r)) := by
-  refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  exact (SheafOfModules.comp_val_app_apply _ _ _ _)
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  exact (Root.SheafOfModules.comp_val_app_apply _ _ _ _)
 
 /-- The identification of sections of a direct image, at the structure map of `φ`. -/
 theorem directImageSelfOpensModuleSection_pushforwardStructureProjection
@@ -117,7 +119,7 @@ theorem zariskiReadingPullbackHom_unit_transpose {T T' : BigFppfOver B S hS} (τ
     ((selfOpensStructureMap B S hS T).hom.app O r)
   refine (congrArg (directImageSelfOpensModuleSection τ O.unop _) key).trans ?_
   refine (directImageSelfOpensModuleSection_pushforwardStructureProjection τ O.unop r).trans ?_
-  exact (SheafOfModules.comp_val_app_apply (RingedSpaceModuleAdjunction.structureSheafModuleHom
+  exact (Root.SheafOfModules.comp_val_app_apply (RingedSpaceModuleAdjunction.structureSheafModuleHom
     (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ)))
     ((Stacks.RingedSpace.pushforwardFunctor
       (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).map
@@ -151,3 +153,4 @@ theorem zariskiReadingPullbackHom_app_unit {T T' : BigFppfOver B S hS} (τ : T' 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

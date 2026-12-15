@@ -38,7 +38,8 @@ universes of the ring and of the modules independent.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -120,3 +121,4 @@ noncomputable def localCohomologyAdjunction
   (localCohomologyRightAdjoint A I hI).2
 
 end Dualizing
+end Stacks

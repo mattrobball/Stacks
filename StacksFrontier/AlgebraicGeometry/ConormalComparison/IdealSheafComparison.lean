@@ -121,7 +121,7 @@ forced by `RingedSpaceModuleAdjunction`, whose module pullback exists only for `
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

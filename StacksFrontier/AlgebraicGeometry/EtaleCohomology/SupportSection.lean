@@ -43,7 +43,8 @@ with a combinatorially equivalent family.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u v
 
@@ -221,3 +222,4 @@ public theorem zero_restrict_iff_image_le_zeroOpen (B : BigEtaleSite.{u})
         (Rsmall.f i ≫ f) (hrange (α i) (Rsmall.f i) _ hg)
 
 end AlgebraicGeometry
+end Stacks

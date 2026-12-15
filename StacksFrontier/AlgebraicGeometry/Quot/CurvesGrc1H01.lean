@@ -57,17 +57,19 @@ and of parts (2) and (3) of Stacks 0E1J enter as the explicit hypotheses `hconst
 * [Stacks Project, Tag 0E1I](https://stacks.math.columbia.edu/tag/0E1I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The fibre over a field-valued point -/
@@ -85,7 +87,7 @@ theorem isGeometricallyConnected_fibreOverFieldValuedPoint (f : X ⟶ Y)
     (p : FieldValuedPoint B S hS Y) :
     IsGeometricallyConnected B p.carrier p.contained (fibreOverFieldValuedPoint B S hS f p) := by
   let K := AlgebraicClosure p.carrier
-  have hK : B.Contains (Spec (.of K)) := B.contains_spec_algebraicClosure p.carrier p.contained
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) := B.contains_spec_algebraicClosure p.carrier p.contained
   let g : B.obj hK ⟶ B.obj p.contained := fieldExtensionMap B p.carrier K p.contained hK
   let q : FieldValuedPoint B S hS Y :=
     { carrier := K
@@ -93,34 +95,34 @@ theorem isGeometricallyConnected_fibreOverFieldValuedPoint (f : X ⟶ Y)
       toBase := (g ≫ (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hS)).hom
       value := Y.map (Over.homMk g rfl : Over.mk (g ≫ (⟨p.toBase⟩ : B.obj p.contained ⟶
         B.obj hS)) ⟶ p.siteObject).op p.value }
-  have hXp : IsAlgebraicSpace B (Spec (.of p.carrier)) p.contained
+  have hXp : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
       (fiberOverField B S hS f p) := fiberOverField_isAlgebraicSpace B S hS hX hY f p
   change IsGeometricallyConnected B p.carrier p.contained (fiberOverField B S hS f p)
   rw [isGeometricallyConnected_iff_relocalizeRestrict B p.carrier K p.contained hK _ hXp,
     isGeometricallyConnected_iff_connectedSpace_of_isSepClosed B K hK _
-      (isAlgebraicSpace_relocalizeRestrict B (Spec (.of K)) (Spec (.of p.carrier)) hK
+      (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of p.carrier)) hK
         p.contained g _ hXp)]
   let e := fiberOverFieldBaseChangeIso B S hS f p q g rfl rfl
   have h1 := numberGeometricConnectedComponents_eq B S hS hX hY f
     (⟨q, inferInstanceAs (IsAlgClosed K)⟩ : GeometricPoint B S hS Y)
   rw [h, geometricFiberComponentCount_eq_overField B S hS hX hY f q] at h1
-  have hc : @ConnectedSpace (points B (Spec (.of K)) hK (fiberOverField B S hS f q))
-      (pointTopology B (Spec (.of K)) hK _) :=
+  have hc : @ConnectedSpace (points B (AlgebraicGeometry.Spec (.of K)) hK (fiberOverField B S hS f q))
+      (pointTopology B (AlgebraicGeometry.Spec (.of K)) hK _) :=
     (@connectedSpace_iff_cardinalMk_connectedComponents_eq_one _
-      (pointTopology B (Spec (.of K)) hK _)).mpr (Cardinal.toENat_eq_one.mp h1.symm)
-  exact connectedSpace_points_of_iso B (Spec (.of K)) hK e.symm hc
+      (pointTopology B (AlgebraicGeometry.Spec (.of K)) hK _)).mpr (Cardinal.toENat_eq_one.mp h1.symm)
+  exact connectedSpace_points_of_iso B (AlgebraicGeometry.Spec (.of K)) hK e.symm hc
 
 /-- The structural morphism of the fibre over a field-valued point, viewed again over `S`, is the
 second projection of the fibre product: the comparison
 `AlgebraicGeometry.Space.extendFiberOverFieldIso` lies over the point. -/
 theorem extendFiberOverFieldIso_hom_snd (f : X ⟶ Y) (p : FieldValuedPoint B S hS Y) :
     (extendFiberOverFieldIso B S hS f p).hom ≫ pullback.snd f (yonedaEquiv.symm p.value) =
-      OverShriek.relocalizeToYoneda p.siteObject.hom (fiberOverField B S hS f p) := by
+      CategoryTheory.OverShriek.relocalizeToYoneda p.siteObject.hom (fiberOverField B S hS f p) := by
   unfold extendFiberOverFieldIso
   refine (IsPullback.isoPullback_hom_snd _).trans ?_
   ext V x
   exact Over.OverMorphism.ext ((Category.comp_id _).symm.trans (Over.w (
-    (pullback.snd ((OverShriek.relocalizeRestrict p.siteObject.hom).map f) _).app _ x.val.2)))
+    (pullback.snd ((CategoryTheory.OverShriek.relocalizeRestrict p.siteObject.hom).map f) _).app _ x.val.2)))
 
 /-- **The fibre of a proper morphism over a field-valued point is proper over the field.** Its
 lower-shriek extension to `S` is the base change of `f` along `Spec k ⟶ Y`, and properness of
@@ -128,13 +130,13 @@ the structural morphism of a lower-shriek extension does not depend on the base.
 theorem isProper_toYonedaId_fibreOverFieldValuedPoint (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (hf : IsProper B S hS f)
     (p : FieldValuedPoint B S hS Y) :
-    IsProper B (Spec (.of p.carrier)) p.contained
-      (toYonedaId B (Spec (.of p.carrier)) p.contained (fibreOverFieldValuedPoint B S hS f p)) := by
-  have hXp : IsAlgebraicSpace B (Spec (.of p.carrier)) p.contained
+    IsProper B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
+      (toYonedaId B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained (fibreOverFieldValuedPoint B S hS f p)) := by
+  have hXp : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
       (fiberOverField B S hS f p) := fiberOverField_isAlgebraicSpace B S hS hX hY f p
-  change IsProper B (Spec (.of p.carrier)) p.contained
-    (toYonedaId B (Spec (.of p.carrier)) p.contained (fiberOverField B S hS f p))
-  rw [← isProper_relocalizeToYoneda_iff B (Spec (.of p.carrier)) S p.contained hS
+  change IsProper B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
+    (toYonedaId B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained (fiberOverField B S hS f p))
+  rw [← isProper_relocalizeToYoneda_iff B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS
       p.siteObject.hom _ hXp, ← extendFiberOverFieldIso_hom_snd,
     isProper_isIso_comp_iff, ← pullbackSymmetry_hom_comp_fst, isProper_isIso_comp_iff]
   exact isProper_pullback_fst B S hS hX hY (isAlgebraicSpace_yoneda B S hS _) f _ hf
@@ -160,12 +162,12 @@ section Inputs
 -- Stacks 0DMY, part (7), for algebraic spaces: a proper algebraic space over a field `k` which is
 -- geometrically reduced (Stacks 0DMQ) and geometrically connected (Stacks 0A0Z) has
 -- `k = H⁰(X, 𝒪_X)`.
-variable (hconst : ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))), Space.IsProper B (Spec (.of k)) hk f →
+variable (hconst : ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))), Space.IsProper B (AlgebraicGeometry.Spec (.of k)) hk f →
       Space.IsGeometricallyReduced k B hk X hX → Space.IsGeometricallyConnected B k hk X →
-      Function.Bijective (algebraMap k (Space.globalFunctions B (Spec (.of k)) hk X)))
+      Function.Bijective (algebraMap k (Space.globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X)))
 
 include hconst
 
@@ -176,7 +178,7 @@ geometrically reduced and geometrically connected over `k`, so its global functi
 theorem CurveFamily.bijective_algebraMap_fibre_of_isGrc1CurveFamily_of {X : CurveFamily B hZ}
     (hX : IsGrc1CurveFamily B hZ X)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj) :
-    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier))
+    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier))
       p.contained (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom p))) :=
   hconst p.carrier p.contained _
     (Space.isAlgebraicSpace_fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom X.total.property
@@ -221,7 +223,7 @@ theorem isGrc1CurveFamily_le_isH01CurveFamily_of_structureSharp
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -256,3 +258,4 @@ end Inputs
 end AlgebraicGeometry
 
 end
+end Stacks

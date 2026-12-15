@@ -31,23 +31,25 @@ morphism typeclasses `AlgebraicGeometry.IsIntegralHom` and `AlgebraicGeometry.Su
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The dimension of an affine open equals the Krull dimension of its ring of sections. -/
-private lemma topologicalKrullDim_affineOpen_eq_ringKrullDim {X : Scheme.{u}}
-    (U : X.Opens) (hU : IsAffineOpen U) :
+private lemma topologicalKrullDim_affineOpen_eq_ringKrullDim {X : AlgebraicGeometry.Scheme.{u}}
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     topologicalKrullDim (↥U) = ringKrullDim Γ(X, U) := by
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
   exact IsHomeomorph.topologicalKrullDim_eq _ hU.isoSpec.hom.homeomorph.isHomeomorph
 
 /-- The dimension of the source of an integral morphism is at most the dimension of its target. -/
 @[stacks 0ECG "dimension inequality", ega "0 16.1.5" "dim(B) ≤ dim(A)"]
-lemma topologicalKrullDim_le_of_isIntegralHom {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegralHom f] :
+lemma topologicalKrullDim_le_of_isIntegralHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegralHom f] :
     topologicalKrullDim X ≤ topologicalKrullDim Y := by
   rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x ↦ ?_
@@ -65,12 +67,13 @@ lemma topologicalKrullDim_le_of_isIntegralHom {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- A surjective integral morphism has source and target of the same dimension. -/
 @[stacks 0ECG "surjective case", ega "0 16.1.5" "equality case"]
-lemma topologicalKrullDim_eq_of_isIntegralHom_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegralHom f] [Surjective f] :
+lemma topologicalKrullDim_eq_of_isIntegralHom_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.Surjective f] :
     topologicalKrullDim X = topologicalKrullDim Y :=
   le_antisymm (topologicalKrullDim_le_of_isIntegralHom f)
     (Topology.topologicalKrullDim_le_of_surjective_of_specializingMap_or_generalizingMap
-      (f : X → Y) f.continuous ((surjective_iff f).mp inferInstance)
+      (f : X → Y) f.continuous ((AlgebraicGeometry.surjective_iff f).mp inferInstance)
       (Or.inl f.isClosedMap.specializingMap))
 
 end AlgebraicGeometry
+end Stacks

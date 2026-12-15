@@ -34,13 +34,13 @@ namespace CategoryTheory.MonoidalCategory
 
 /-- The braiding of a re-seated monoidal structure is the given braiding conjugated by the
 re-seating isomorphism. -/
-private theorem reseatBraided_braiding_hom_aux {C : Type*} [Category C] [MonoidalCategory C]
+private theorem _root_.Stacks.CategoryTheory.MonoidalCategory.reseatBraided_braiding_hom_aux {C : Type*} [Category C] [MonoidalCategory C]
     {T : C ⥤ C ⥤ C} {U : C} [BraidedCategory C] (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U)
     (X Y : C) :
-    (@BraidedCategory.braiding C _ (reseat e ε) (reseatBraided e ε) X Y).hom =
-      (reseatIso e X Y).inv ≫ (β_ X Y).hom ≫ (reseatIso e Y X).hom :=
+    (@BraidedCategory.braiding C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e ε) (Stacks.CategoryTheory.MonoidalCategory.reseatBraided e ε) X Y).hom =
+      (Stacks.CategoryTheory.MonoidalCategory.reseatIso e X Y).inv ≫ (β_ X Y).hom ≫ (Stacks.CategoryTheory.MonoidalCategory.reseatIso e Y X).hom :=
   (𝟭 C).map_injective (by
-    unfold reseatBraided BraidedCategory.ofFullyFaithful BraidedCategory.ofFaithful
+    unfold Stacks.CategoryTheory.MonoidalCategory.reseatBraided BraidedCategory.ofFullyFaithful BraidedCategory.ofFaithful
     exact Functor.map_preimage (𝟭 C) _)
 
 end CategoryTheory.MonoidalCategory
@@ -77,12 +77,12 @@ theorem braiding_hom_naturality
       (T.braiding A B).hom ≫ (T.tensor.map b).app A ≫ (T.tensor.obj B').map a := by
   let := T.monoidal
   let : BraidedCategory (AlgebraicGeometry.RingedSite.DerivedModules.{w, u, u, d} Y) :=
-    @reseatBraided _ _ (DerivedMonoidalGeneral.derivedMonoidal Y.O) _ _
+    @CategoryTheory.MonoidalCategory.reseatBraided _ _ (DerivedMonoidalGeneral.derivedMonoidal Y.O) _ _
       (DerivedMonoidalGeneral.derivedSymmetric Y.O).toBraidedCategory T.monoidalTensorIso
       (DerivedMonoidalGeneral.canonicalUnitIso Y.O)
   have e (A B : AlgebraicGeometry.RingedSite.DerivedModules.{w, u, u, d} Y) :
       (T.braiding A B).hom = (β_ A B).hom :=
-    (@reseatBraided_braiding_hom_aux _ _ (DerivedMonoidalGeneral.derivedMonoidal Y.O) _ _
+    (@CategoryTheory.MonoidalCategory.reseatBraided_braiding_hom_aux _ _ (DerivedMonoidalGeneral.derivedMonoidal Y.O) _ _
       (DerivedMonoidalGeneral.derivedSymmetric Y.O).toBraidedCategory T.monoidalTensorIso
       (DerivedMonoidalGeneral.canonicalUnitIso Y.O) A B).symm
   rw [e, e]
@@ -116,7 +116,7 @@ theorem comparison_braiding
       (T.comparison K L hK hL).hom ≫ DerivedCategory.Q.map (β_ K L).hom := by
   have hb := DerivedMonoidalGeneral.kFlatComparison_braiding Y.O hK hL
   rw [T.comparison_eq K L hK hL, T.comparison_eq L K hL hK]
-  simp only [braiding, Iso.trans_hom, Iso.symm_hom, reseatIso]
+  simp only [braiding, Iso.trans_hom, Iso.symm_hom, CategoryTheory.MonoidalCategory.reseatIso]
   exact conj_comp_eq_of_comp_eq _ _ hb
 
 end Stacks.SheafOfModules.DerivedTensorProduct

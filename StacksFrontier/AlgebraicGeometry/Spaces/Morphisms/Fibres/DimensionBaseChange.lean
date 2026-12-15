@@ -27,15 +27,17 @@ spaces have the same dimension.
 * [Stacks Project, Tag 0D4N](https://stacks.math.columbia.edu/tag/0D4N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -58,7 +60,7 @@ theorem fiberDimension_pullback_snd {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     fiberDimension B S hS (pullback.snd f g) =
       fiberDimension B S hS f ∘ pointsMap B S hS Y' g := by
   classical
-  have hXY' : IsAlgebraicSpace B S hS (pullback f g) :=
+  have hXY' : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
     isAlgebraicSpace_pullback B S hS f g hX hY' hY
   have hfg : IsFiniteType B S hS (pullback.snd f g) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -87,3 +89,4 @@ theorem fiberDimension_pullback_snd {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,7 +47,7 @@ variable {k : Type u} [Field k]
 section ConstantDimension
 
 variable {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW]
-  [Smooth sW] {N : ℕ} (hN : RelativeDimension sW N)
+  [Smooth sW] {N : ℕ} (hN : AlgebraicGeometry.RelativeDimension sW N)
 
 /-- **The fundamental class is a right unit** for the intersection product on a scheme `W` smooth
 over `k` of constant dimension `N`: `β · [W]_N = β` in `CH_m(W)`. By the first clause of

@@ -5,7 +5,9 @@ public import Mathlib.RingTheory.Ideal.Colon
 public import Mathlib.RingTheory.IsTensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 
+namespace Stacks
 namespace Ideal.C1573
+open scoped _root_.Ideal
 end Ideal.C1573
 
 /-!
@@ -28,8 +30,9 @@ open scoped TensorProduct
 universe u v w x
 
 namespace Ideal
+open scoped _root_.Ideal
 
-open _root_.Ideal.C1573
+open _root_.Stacks.Ideal.C1573
 variable {R : Type u} {R' : Type v} {K : Type w} {K' : Type x} [CommRing R] [CommRing R']
   [Algebra R R'] [AddCommGroup K] [Module R K] [AddCommGroup K'] [Module R K'] [Module R' K']
   [IsScalarTower R R' K'] {ψ : K →ₗ[R] K'}
@@ -104,3 +107,4 @@ theorem C1573.map_colon_singleton_of_isBaseChange [Module.Flat R R'] (hψ : IsBa
 end Ideal
 
 end
+end Stacks

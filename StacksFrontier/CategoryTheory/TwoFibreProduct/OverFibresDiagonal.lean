@@ -57,9 +57,10 @@ whole cospan be written with one lift parameter.
 * [Stacks Project, Tag 0CMW](https://stacks.math.columbia.edu/tag/0CMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -69,6 +70,7 @@ attribute [local implicit_reducible] AsSmall AsSmall.up AsSmall.down
   Functor.Fiber Functor.Fiber.fiberInclusion
 
 namespace Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 variable {X : Type u₁} {Y : Type u₂} [Category.{v₁} X] [Category.{v₂} Y]
 
@@ -110,7 +112,7 @@ def asSmallFiberPullback (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴) (
         (AsSmall.down.{v₂, u₂, t} ⋙ Functor.fiberMap p𝒴 p𝒮 G hG U ⋙
           AsSmall.up.{v₂, u₂, t}) :=
   AsSmall.down ⋙ toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U ⋙
-    CategoricalPullback.map (Functor.fiberMap p𝒳 p𝒮 F hF U) (Functor.fiberMap p𝒴 p𝒮 G hG U)
+    Limits.CategoricalPullback.map (Functor.fiberMap p𝒳 p𝒮 F hF U) (Functor.fiberMap p𝒴 p𝒮 G hG U)
       AsSmall.up.{v₂, u₂, t} AsSmall.up.{v₂, u₂, t} AsSmall.up.{v₂, u₂, t}
       (AsSmall.down ⋙ Functor.fiberMap p𝒳 p𝒮 F hF U ⋙ AsSmall.up.{v₂, u₂, t})
       (AsSmall.down ⋙ Functor.fiberMap p𝒴 p𝒮 G hG U ⋙ AsSmall.up.{v₂, u₂, t})
@@ -124,7 +126,7 @@ instance isEquivalence_asSmallFiberPullback (hF : F ⋙ p𝒮 = p𝒳) (hG : G �
   letI : (toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U).IsEquivalence :=
     (fiberEquiv p𝒳 p𝒴 p𝒮 F G hF hG U).isEquivalence_functor
   inferInstanceAs ((AsSmall.down ⋙ toFiberPullback p𝒳 p𝒴 p𝒮 F G hF hG U ⋙
-    CategoricalPullback.map (Functor.fiberMap p𝒳 p𝒮 F hF U) (Functor.fiberMap p𝒴 p𝒮 G hG U)
+    Limits.CategoricalPullback.map (Functor.fiberMap p𝒳 p𝒮 F hF U) (Functor.fiberMap p𝒴 p𝒮 G hG U)
       AsSmall.up.{v₂, u₂, t} AsSmall.up.{v₂, u₂, t} AsSmall.up.{v₂, u₂, t}
       (AsSmall.down ⋙ Functor.fiberMap p𝒳 p𝒮 F hF U ⋙ AsSmall.up.{v₂, u₂, t})
       (AsSmall.down ⋙ Functor.fiberMap p𝒴 p𝒮 G hG U ⋙ AsSmall.up.{v₂, u₂, t})
@@ -142,7 +144,7 @@ variable {p𝒮 : 𝒮 ⥤ 𝒞} {p𝒮' : 𝒳 ⥤ 𝒞} {G : 𝒮 ⥤ 𝒳}
 lemma fiberFunctor_diagonal_comp_toFiberPullback (hG : G ⋙ p𝒮' = p𝒮) (U : 𝒞) :
     Functor.fiberFunctorOfCompEq (diagonal_comp_structureFunctor hG) U ⋙
         toFiberPullback p𝒮 p𝒮 p𝒮' G G hG hG U =
-      CategoricalPullback.diagonal (Functor.fiberMap p𝒮 p𝒮' G hG U) := rfl
+      Limits.CategoricalPullback.diagonal (Functor.fiberMap p𝒮 p𝒮' G hG U) := rfl
 
 /-- **The fibre of the diagonal is the diagonal of the fibre, after the universe lift.** This is
 the form in which the identification enters the square of Stacks 0CMR, whose corners are all
@@ -152,19 +154,19 @@ lemma fiberFunctor_diagonal_comp_asSmallFiberPullback (hG : G ⋙ p𝒮' = p𝒮
           Functor.fiberFunctorOfCompEq (diagonal_comp_structureFunctor hG) U ⋙
           AsSmall.up) ⋙
         asSmallFiberPullback.{t} p𝒮 p𝒮 p𝒮' G G hG hG U =
-      CategoricalPullback.diagonal
+      Limits.CategoricalPullback.diagonal
         (AsSmall.down.{v₂, u₂, t} ⋙ Functor.fiberMap p𝒮 p𝒮' G hG U ⋙
           AsSmall.up.{v₂, u₂, t}) :=
   congrArg (fun H => AsSmall.down.{v₂, u₂, t} ⋙ H)
     ((congrArg
-        (fun H => H ⋙ CategoricalPullback.map (Functor.fiberMap p𝒮 p𝒮' G hG U)
+        (fun H => H ⋙ Limits.CategoricalPullback.map (Functor.fiberMap p𝒮 p𝒮' G hG U)
           (Functor.fiberMap p𝒮 p𝒮' G hG U)
           AsSmall.up.{v₂, u₂, t} AsSmall.up.{v₂, u₂, t} AsSmall.up.{v₂, u₂, t}
           (AsSmall.down ⋙ Functor.fiberMap p𝒮 p𝒮' G hG U ⋙ AsSmall.up.{v₂, u₂, t})
           (AsSmall.down ⋙ Functor.fiberMap p𝒮 p𝒮' G hG U ⋙ AsSmall.up.{v₂, u₂, t})
           (eqToIso rfl) (eqToIso rfl))
         (fiberFunctor_diagonal_comp_toFiberPullback hG U)).trans
-      (CategoricalPullback.diagonal_comp_asSmallMap.{t} (Functor.fiberMap p𝒮 p𝒮' G hG U)))
+      (Limits.CategoricalPullback.diagonal_comp_asSmallMap.{t} (Functor.fiberMap p𝒮 p𝒮' G hG U)))
 
 end Diagonal
 
@@ -173,3 +175,4 @@ end TwoFibreProductOver
 end CategoryTheory
 
 end
+end Stacks

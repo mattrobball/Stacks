@@ -49,17 +49,19 @@ comparison of Stacks 09BB is stated in.
 * [Stacks Project, Tag 09BB](https://stacks.math.columbia.edu/tag/09BB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -73,9 +75,9 @@ quotient by `AlgebraicGeometry.Space.isCartesianOnAffineCharts_idealPowerQuotien
 cartesianness on affine charts implies quasi-coherence.  No Noetherian or coherence hypothesis is
 used. -/
 theorem isQuasicoherentOnSite_idealPowerQuotient
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (k : ℕ) :
-    (idealPowerQuotient B S hS X.obj X.property 𝓘 k M).IsQuasicoherentOnSite :=
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) (M : Modules.{u, u} B S hS X.obj X.property)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (k : ℕ) :
+    (SheafOfModules.IsQuasicoherentOnSite (idealPowerQuotient B S hS X.obj X.property 𝓘 k M)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_idealPowerQuotient B S hS X.obj X.property 𝓘
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite.{u} B S hS X.obj X.property _ hI) M
@@ -86,9 +88,9 @@ theorem isQuasicoherentOnSite_idealPowerQuotient
 The projection is surjective on the sections over an affine chart and its kernel there is
 `𝓘(V) ^ k · M(V)`, so the first isomorphism theorem identifies the two. -/
 def idealPowerQuotientChartSectionsLinearEquiv
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (k : ℕ) {V : SmallEtale B S hS X.obj}
-    (hV : IsAffine (chartScheme V)) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) (M : Modules.{u, u} B S hS X.obj X.property)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (k : ℕ) {V : SmallEtale B S hS X.obj}
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (M.val.obj (op V) ⧸ chartSectionIdeal B S hS X.obj X.property 𝓘 V ^ k •
           (⊤ : Submodule (chartRing B S hS X.obj X.property V) (M.val.obj (op V))))
         ≃ₗ[chartRing B S hS X.obj X.property V]
@@ -112,9 +114,9 @@ The affine-chart reading of a section of the internal Hom
 the sections of `N / 𝓘 ^ k N` over the chart, and those are the ordinary quotient by
 `AlgebraicGeometry.Space.idealPowerQuotientChartSectionsLinearEquiv`. -/
 def smallEtaleInternalHomAdicTargetChartEquiv
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) (M N : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (k : ℕ)
-    {V : SmallEtale B S hS X.obj} (hV : IsAffine (chartScheme V)) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) (M N : Modules.{u, u} B S hS X.obj X.property)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (k : ℕ)
+    {V : SmallEtale B S hS X.obj} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (smallEtaleInternalHom B S hS X.obj X.property M
         (idealPowerQuotient B S hS X.obj X.property 𝓘 k N)).val.obj (op V) ≃
       (M.val.obj (op V) →ₗ[chartRing B S hS X.obj X.property V]
@@ -135,3 +137,4 @@ def smallEtaleInternalHomAdicTargetChartEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

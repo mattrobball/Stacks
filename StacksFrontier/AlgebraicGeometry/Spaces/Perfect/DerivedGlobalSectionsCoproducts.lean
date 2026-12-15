@@ -35,17 +35,19 @@ exact left adjoint, so preserves K-injective complexes.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
@@ -53,7 +55,7 @@ attribute [local instance] hasCoproducts_derivedCategory_modules
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The unit exhibiting `Rw ∘ Ry_*` as a right derived functor of `y_* ⋙ w`: the unit of `Rw`
 at the image of `y_*`, followed by `Rw` applied to the unit of `Ry_*`. -/
@@ -99,7 +101,7 @@ theorem isRightDerivedFunctor_comp_derivedPushforward {Y Z : AlgebraicSpaces B S
   refine Stacks.Cohomology.UnboundedComplexes.isRightDerivedFunctor_of_isIso_app_isKInjective
     _ DerivedCategory.Qh (R ⋙ Rw) _ fun I hI ↦ ?_
   have hR : IsIso (αR.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((modulePushforward B S hS y).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh) (exists_quasiIso_isKInjective_modules B S hS Y.obj Y.property)).2
           DerivedCategory.Qh R αR I hI
@@ -110,7 +112,7 @@ theorem isRightDerivedFunctor_comp_derivedPushforward {Y Z : AlgebraicSpaces B S
       (etaleModulePullback.{u, u} B S hS y hy) (etaleModulePullbackAdjunction B S hS y hy) I
   have hw : IsIso (αw.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
       (((modulePushforward B S hS y).mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (w.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (exists_quasiIso_isKInjective_modules B S hS Z.obj Z.property)).2
         DerivedCategory.Qh Rw αw _ hyI
@@ -134,7 +136,7 @@ def pushforwardIdMapHomotopyCategoryIso (X : AlgebraicSpaces B S hS) :
        inv_hom_id := by
          rw [← NatTrans.mapHomotopyCategory_comp, Iso.inv_hom_id,
            NatTrans.mapHomotopyCategory_id] } ≪≫
-      Functor.mapHomotopyCategoryIdIso _ (ComplexShape.up ℤ)) DerivedCategory.Qh
+      CategoryTheory.Functor.mapHomotopyCategoryIdIso _ (ComplexShape.up ℤ)) DerivedCategory.Qh
 
 /-- **Stacks 08FB for the morphism from a quasi-compact quasi-separated algebraic space to a
 point.** Let `X` be a quasi-compact and quasi-separated algebraic space over `S`, and let `RΓ` be
@@ -142,7 +144,7 @@ a right derived functor of the global sections `Γ(X, −) : Mod(𝒪_X) ⥤ Ab`
 the small étale site through any ring map `φ : R →+* Γ(X, 𝒪_X)`). Then `RΓ` commutes with the
 direct sum of every family of objects of `D(𝒪_X)` with quasi-coherent cohomology. -/
 theorem isIso_sigmaComparison_rightDerived_baseRingGlobalSections
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
     (RΓ : DerivedCategory (Modules.{u, u} B S hS X.obj X.property) ⥤ DerivedCategory
@@ -181,3 +183,4 @@ theorem isIso_sigmaComparison_rightDerived_baseRingGlobalSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

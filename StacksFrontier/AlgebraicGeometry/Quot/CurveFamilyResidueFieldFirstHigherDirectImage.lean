@@ -29,13 +29,15 @@ In namespace `AlgebraicGeometry.CurveFamily`:
 * [Stacks Project, Tag 0E1J](https://stacks.math.columbia.edu/tag/0E1J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -44,8 +46,8 @@ namespace CurveFamily
 /-- Two field-valued points of a represented presheaf with the same field are equal once their
 underlying morphisms to the representing object agree: the structure map to the base is then
 determined. -/
-theorem fieldValuedPoint_yoneda_ext {S : Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
-    {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} (t₁ t₂ : Spec (.of k) ⟶ S)
+theorem fieldValuedPoint_yoneda_ext {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
+    {k : Type u} [Field k] {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} (t₁ t₂ : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (v₁ : Over.mk (⟨t₁⟩ : B.obj hk ⟶ B.obj hS) ⟶ U) (v₂ : Over.mk (⟨t₂⟩ : B.obj hk ⟶ B.obj hS) ⟶ U)
     (h : v₁.left = v₂.left) :
     (⟨k, hk, t₁, v₁⟩ : Space.FieldValuedPoint B S hS (yoneda.obj U)) = ⟨k, hk, t₂, v₂⟩ := by
@@ -67,11 +69,11 @@ theorem hasBijectiveFieldFibreGlobalFunctions_of_hasResidueFieldGlobalFunctions
   intro p
   obtain ⟨k, hk, toBase, value⟩ := p
   let T := X.base.left.obj
-  let φ : Spec (.of k) ⟶ T := value.left.hom
+  let φ : AlgebraicGeometry.Spec (.of k) ⟶ T := value.left.hom
   let s : T := φ.base (IsLocalRing.closedPoint k)
-  let σ : T.residueField s ⟶ CommRingCat.of k := T.descResidueField (Scheme.stalkClosedPointTo φ)
+  let σ : T.residueField s ⟶ CommRingCat.of k := T.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo φ)
   let : Algebra (T.residueField s) k := σ.hom.toAlgebra
-  have hs : B.Contains (Spec (.of (T.residueField s))) :=
+  have hs : B.Contains (AlgebraicGeometry.Spec (.of (T.residueField s))) :=
     B.residueField_spec_contains X.base.left.property s
   let r : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj :=
     { carrier := T.residueField s
@@ -80,7 +82,7 @@ theorem hasBijectiveFieldFibreGlobalFunctions_of_hasResidueFieldGlobalFunctions
       value := Space.residueFieldMap B integerBase hZ X.base s hs }
   -- the residue-field point
   have hr : Function.Bijective (algebraMap r.carrier (Space.globalFunctions B
-      (Spec (.of r.carrier)) r.contained
+      (AlgebraicGeometry.Spec (.of r.carrier)) r.contained
         (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom r))) :=
     Space.bijective_algebraMap_fibreOverFieldValuedPoint_of_bijective B integerBase hZ
       X.toBase.hom r X.total.property (schemeSpace X.base).property (hX s)
@@ -88,7 +90,7 @@ theorem hasBijectiveFieldFibreGlobalFunctions_of_hasResidueFieldGlobalFunctions
   have hp : (⟨k, hk, toBase, value⟩ : Space.FieldValuedPoint B integerBase hZ
       (schemeSpace X.base).obj) = r.extend B integerBase hZ k hk :=
     fieldValuedPoint_yoneda_ext _ _ _ _ (ObjectProperty.hom_ext _
-      (Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k T φ).symm)
+      (AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k T φ).symm)
   rw [hp]
   have hF := Space.isAlgebraicSpace_fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom
     X.total.property (schemeSpace X.base).property r
@@ -132,3 +134,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

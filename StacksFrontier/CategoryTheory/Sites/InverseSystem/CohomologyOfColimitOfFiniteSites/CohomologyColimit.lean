@@ -586,7 +586,7 @@ private def isColimitCohomologyCoconeEquiv
     {K : Precoverage C} {F : InverseSystemOfFiniteSites.AbelianSheafSystem.{v, u, w, t} D}
     {𝒢 : Sheaf K.toGrothendieck (Ab.{max u v w t})}
     {ι : ∀ j, (F.obj j).obj ⟶ (uC j).op ⋙ 𝒢.obj} {i : D.I} {X : D.C i} {p : ℕ}
-    (hf : ∀ j, (uC j).IsMorphismOfSites (D.J j) K.toGrothendieck)
+    (hf : ∀ j, (CategoryTheory.Functor.IsMorphismOfSites (uC j) (D.J j) K.toGrothendieck))
     (E E' : CohomologyCocone.{v, u, w, t} D uC hu K F 𝒢 ι i X p) :
     IsColimit E.cocone ≃ IsColimit E'.cocone := by
   let ht : ∀ {j k : D.I} (a : j ⟶ k),
@@ -1388,9 +1388,9 @@ variable [PreservesFiniteLimits Γ]
 /-- An injective object is right acyclic for a left exact additive `Γ`. -/
 private lemma rightAcyclic_of_injective
     [(Γ.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso 𝒜)] (A : 𝒜) [Injective A] : Γ.rightAcyclic A :=
-  ((Γ.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus A).2 inferInstance).2
-    (fun i hi => Γ.isZero_rightDerivedPlus_obj_injective i (by omega) A)
+      (HomotopyCategory.Plus.quasiIso 𝒜)] (A : 𝒜) [Injective A] : (CategoryTheory.Functor.rightAcyclic Γ A) :=
+  (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus Γ A)).2 inferInstance).2
+    (fun i hi => (CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective Γ i (by omega) A))
 
 omit [EnoughInjectives 𝒜] [PreservesFiniteLimits Γ] in
 /-- The terms of the extension by zero along `ℕ ↪ ℤ` of a complex of `Γ`-acyclic objects are
@@ -1399,12 +1399,12 @@ other degree gives a zero object. -/
 private lemma rightAcyclic_extend_X
     [(Γ.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso 𝒜)]
-    (hI₀ : ∀ {Z : 𝒜}, IsZero Z → Γ.rightAcyclic Z) (K : CochainComplex 𝒜 ℕ)
-    (hK : ∀ n, Γ.rightAcyclic (K.X n)) (i : ℤ) :
-    Γ.rightAcyclic ((K.extend ComplexShape.embeddingUpNat).X i) := by
+    (hI₀ : ∀ {Z : 𝒜}, IsZero Z → (CategoryTheory.Functor.rightAcyclic Γ Z)) (K : CochainComplex 𝒜 ℕ)
+    (hK : ∀ n, (CategoryTheory.Functor.rightAcyclic Γ (K.X n))) (i : ℤ) :
+    (CategoryTheory.Functor.rightAcyclic Γ ((K.extend ComplexShape.embeddingUpNat).X i)) := by
   by_cases hi : ∃ n : ℕ, ComplexShape.embeddingUpNat.f n = i
   · obtain ⟨n, rfl⟩ := hi
-    exact Γ.rightAcyclic.prop_of_iso (K.extendXIso _ rfl).symm (hK n)
+    exact (CategoryTheory.Functor.rightAcyclic Γ).prop_of_iso (K.extendXIso _ rfl).symm (hK n)
   · exact hI₀ (K.isZero_extend_X _ i (by simpa using hi))
 
 end Leray
@@ -1430,22 +1430,22 @@ private theorem isIso_homologyMap_map_of_rightAcyclic
   have : QuasiIso φ := by
     have : QuasiIso (ε ≫ φ) := by rw [hφ]; infer_instance
     exact quasiIso_of_comp_left ε φ
-  have hI₁ : ∀ A : 𝒜, ∃ (B : 𝒜) (_ : Γ.rightAcyclic B) (i : A ⟶ B), Mono i := fun A =>
+  have hI₁ : ∀ A : 𝒜, ∃ (B : 𝒜) (_ : (CategoryTheory.Functor.rightAcyclic Γ B)) (i : A ⟶ B), Mono i := fun A =>
     ⟨Injective.under A, rightAcyclic_of_injective Γ _, Injective.ι A, inferInstance⟩
-  have hI₂ : ∀ S : ShortComplex 𝒜, S.ShortExact → Γ.rightAcyclic S.X₁ →
-      Γ.rightAcyclic S.X₂ → Γ.rightAcyclic S.X₃ ∧ (S.map Γ).ShortExact :=
-    fun S hS h₁ h₂ => (Γ.rightAcyclic_and_shortExact_map_of_shortExact S hS).2.1 h₁ h₂
-  have hI₀ : ∀ {Z : 𝒜}, IsZero Z → Γ.rightAcyclic Z :=
-    Functor.RightAcyclicCriterion.zero_mem Γ Γ.rightAcyclic hI₁ hI₂
-  have hYac : ∀ n, Γ.rightAcyclic (Y.X n) := fun n =>
+  have hI₂ : ∀ S : ShortComplex 𝒜, S.ShortExact → (CategoryTheory.Functor.rightAcyclic Γ S.X₁) →
+      (CategoryTheory.Functor.rightAcyclic Γ S.X₂) → (CategoryTheory.Functor.rightAcyclic Γ S.X₃) ∧ (S.map Γ).ShortExact :=
+    fun S hS h₁ h₂ => ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact Γ S hS)).2.1 h₁ h₂
+  have hI₀ : ∀ {Z : 𝒜}, IsZero Z → (CategoryTheory.Functor.rightAcyclic Γ Z) :=
+    CategoryTheory.Functor.RightAcyclicCriterion.zero_mem Γ (CategoryTheory.Functor.rightAcyclic Γ) hI₁ hI₂
+  have hYac : ∀ n, (CategoryTheory.Functor.rightAcyclic Γ (Y.X n)) := fun n =>
     (Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived Γ (Y.X n)).2 (hY n)
-  have hJac : ∀ n, Γ.rightAcyclic (J.cocomplex.X n) := fun n => by
+  have hJac : ∀ n, (CategoryTheory.Functor.rightAcyclic Γ (J.cocomplex.X n)) := fun n => by
     have := J.injective n
     exact rightAcyclic_of_injective Γ _
   let e := ComplexShape.embeddingUpNat
   have hmain : QuasiIso ((Γ.mapHomologicalComplex (ComplexShape.up ℤ)).map
       (HomologicalComplex.extendMap φ e)) :=
-    Functor.RightAcyclicCriterion.map_quasiIso Γ Γ.rightAcyclic hI₁ hI₂ _
+    CategoryTheory.Functor.RightAcyclicCriterion.map_quasiIso Γ (CategoryTheory.Functor.rightAcyclic Γ) hI₁ hI₂ _
       ⟨0, inferInstance⟩ ⟨0, inferInstance⟩
       (rightAcyclic_extend_X Γ hI₀ Y hYac) (rightAcyclic_extend_X Γ hI₀ J.cocomplex hJac)
   have hext : QuasiIso (HomologicalComplex.extendMap
@@ -2321,7 +2321,7 @@ include hobj hhom hhom_inj hK e he in
 arrows `a : j ⟶ i` is a colimit cocone, for any presentation of that diagram: the degree-`p`
 homology of the diagram of complexes of sections of the pointwise injective resolution is. -/
 private theorem nonempty_isColimitCohomologyCoconeOfResolution (p : ℕ)
-    (hf : ∀ j, (uC j).IsMorphismOfSites (D.J j) K.toGrothendieck)
+    (hf : ∀ j, (CategoryTheory.Functor.IsMorphismOfSites (uC j) (D.J j) K.toGrothendieck))
     (E : CohomologyCocone.{v, u, max u v w, max u v w} D uC hu K F 𝒢 ι i X p) :
     Nonempty (IsColimit E.cocone) := by
   refine ⟨isColimitCohomologyCoconeEquiv hf
@@ -2370,7 +2370,7 @@ open CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites in
 /-- Each functor to the colimit site defines a morphism of sites (Stacks 0A35). The witness is
 a proposition, so it is extracted from the existential statement of Stacks 0A35 directly. -/
 private theorem isMorphismOfSites_colimitSite :
-    ∀ j, (uC j).IsMorphismOfSites (D.J j) K.toGrothendieck :=
+    ∀ j, (CategoryTheory.Functor.IsMorphismOfSites (uC j) (D.J j) K.toGrothendieck) :=
   (exists_isMorphismOfSites_sections_pullback_of_colimit
       D uC hu hobj hhom hhom_inj K hK).elim fun hf _ => hf
 
@@ -2530,7 +2530,7 @@ This is the shape in which a system is produced in practice: the direct images a
 functors along the transition functors of the system of sites, so a comparison of successive
 direct images with the direct image along a composite transition is available concretely,
 whereas the inverse images are only characterised as left adjoints. -/
-public def _root_.InverseSystemOfFiniteSites.systemOfPushforwardMaps
+public def _root_.Stacks.InverseSystemOfFiniteSites.systemOfPushforwardMaps
     (D : InverseSystemOfFiniteSites.{v, u, w})
     (F : ∀ i, Sheaf (D.J i) (Ab.{max u v w t}))
     (φ : ∀ {i j} (a : i ⟶ j), F j ⟶ (abelianSheafPushforward.{v, u, w, t} D a).obj (F i))

@@ -31,40 +31,42 @@ constant with value `Mₜ` and has derived limit `0` forces `Mₜ = 0`.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
-variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- **A compatible family of maps into an inverse system with zero derived limit vanishes.**
 The family is a map into `∏ Fₙ` killed by the difference map, so it factors through the derived
 limit, which is zero. -/
 theorem IsDerivedLimit.eq_zero_of_isZero {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ => F.obj ⟨n⟩]
     {K : D} (hK : IsDerivedLimit F K) (hz : IsZero K) {X : D} (p : ∀ n : ℕ, X ⟶ F.obj ⟨n⟩)
-    (hp : ∀ n : ℕ, p (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op = p n) (n : ℕ) :
+    (hp : ∀ n : ℕ, p (n + 1) ≫ F.map (CategoryTheory.homOfLE (Nat.le_succ n)).op = p n) (n : ℕ) :
     p n = 0 := by
   obtain ⟨q, δ, hT⟩ := hK
   have h0 : Pi.lift p ≫ (Pi.lift fun n : ℕ => Pi.π (fun n : ℕ => F.obj ⟨n⟩) n -
-      Pi.π (fun n : ℕ => F.obj ⟨n⟩) (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op) = 0 := by
+      Pi.π (fun n : ℕ => F.obj ⟨n⟩) (n + 1) ≫ F.map (CategoryTheory.homOfLE (Nat.le_succ n)).op) = 0 := by
     refine Pi.hom_ext _ _ fun m => ?_
-    simp only [Category.assoc, Pi.lift_comp_π, Preadditive.comp_sub, Pi.lift_comp_π_assoc, hp,
+    simp only [CategoryTheory.Category.assoc, Pi.lift_comp_π, CategoryTheory.Preadditive.comp_sub, Pi.lift_comp_π_assoc, hp,
       sub_self, zero_comp]
-  obtain ⟨g, hg⟩ := Triangle.coyoneda_exact₂ _ hT (Pi.lift p) h0
+  obtain ⟨g, hg⟩ := CategoryTheory.Pretriangulated.Triangle.coyoneda_exact₂ _ hT (Pi.lift p) h0
   have hzero : Pi.lift p = 0 := by
     rw [hg, hz.eq_of_tgt g 0, zero_comp]
   simpa only [Pi.lift_comp_π, zero_comp] using hzero =≫ Pi.π (fun n : ℕ => F.obj ⟨n⟩) n
 
-omit [HasZeroObject D] [HasShift D ℤ] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive]
-  [Pretriangulated D] in
+omit [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D] [∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated D] in
 /-- The transition map into the zeroth term of an inverse system indexed by `ℕ` factors through
 the previous one. -/
 theorem map_homOfLE_zero_succ (F : ℕᵒᵖ ⥤ D) (k : ℕ) :
-    F.map (homOfLE (Nat.zero_le (k + 1))).op =
-      F.map (homOfLE (Nat.le_succ k)).op ≫ F.map (homOfLE (Nat.zero_le k)).op := by
+    F.map (CategoryTheory.homOfLE (Nat.zero_le (k + 1))).op =
+      F.map (CategoryTheory.homOfLE (Nat.le_succ k)).op ≫ F.map (CategoryTheory.homOfLE (Nat.zero_le k)).op := by
   rw [← F.map_comp]
   rfl
 
@@ -73,15 +75,16 @@ isomorphisms has zero zeroth term.** The inverses of those transition maps form 
 family out of the zeroth term whose zeroth member is the identity. -/
 theorem IsDerivedLimit.isZero_obj_zero_of_isZero {F : ℕᵒᵖ ⥤ D}
     [HasProduct fun n : ℕ => F.obj ⟨n⟩] {K : D} (hK : IsDerivedLimit F K) (hz : IsZero K)
-    (hF : ∀ k : ℕ, IsIso (F.map (homOfLE (Nat.zero_le k)).op)) : IsZero (F.obj ⟨0⟩) := by
-  let p : ∀ k : ℕ, F.obj ⟨0⟩ ⟶ F.obj ⟨k⟩ := fun k => inv (F.map (homOfLE (Nat.zero_le k)).op)
-  have hp : ∀ k : ℕ, p (k + 1) ≫ F.map (homOfLE (Nat.le_succ k)).op = p k := by
+    (hF : ∀ k : ℕ, CategoryTheory.IsIso (F.map (CategoryTheory.homOfLE (Nat.zero_le k)).op)) : IsZero (F.obj ⟨0⟩) := by
+  let p : ∀ k : ℕ, F.obj ⟨0⟩ ⟶ F.obj ⟨k⟩ := fun k => CategoryTheory.inv (F.map (CategoryTheory.homOfLE (Nat.zero_le k)).op)
+  have hp : ∀ k : ℕ, p (k + 1) ≫ F.map (CategoryTheory.homOfLE (Nat.le_succ k)).op = p k := by
     intro k
     simp only [p]
-    rw [IsIso.inv_comp_eq, map_homOfLE_zero_succ F k, Category.assoc, IsIso.hom_inv_id,
-      Category.comp_id]
+    rw [CategoryTheory.IsIso.inv_comp_eq, map_homOfLE_zero_succ F k, CategoryTheory.Category.assoc, CategoryTheory.IsIso.hom_inv_id,
+      CategoryTheory.Category.comp_id]
   have hid : p 0 = 𝟙 _ := by simp [p]
   rw [IsZero.iff_id_eq_zero, ← hid]
   exact hK.eq_zero_of_isZero hz p hp 0
 
 end CategoryTheory.Pretriangulated
+end Stacks

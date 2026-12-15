@@ -5,6 +5,7 @@ import StacksCore.Tactic.StacksAttribute
 
 /-! # Operations on ideals -/
 
+namespace Stacks
 add_to_stacks 00DT "(1)" Ideal.prod_eq_iInf_of_pairwise_isCoprime
 add_to_stacks 00DT "(2)" Ideal.isCoprime_of_isMaximal
 add_to_stacks 00DT "(2)" Ideal.IsMaximal.coprime_of_ne
@@ -49,22 +50,22 @@ def Submonoid.addIdeal (S : Submonoid R) (I : Ideal R) : Submonoid R where
 
 @[simp]
 theorem Submonoid.mem_addIdeal {S : Submonoid R} {I : Ideal R} {x : R} :
-    x ∈ S.addIdeal I ↔ ∃ s ∈ S, ∃ i ∈ I, s + i = x := Set.mem_add
+    x ∈ (addIdeal S I) ↔ ∃ s ∈ S, ∃ i ∈ I, s + i = x := Set.mem_add
 
-theorem Submonoid.le_addIdeal (S : Submonoid R) (I : Ideal R) : S ≤ S.addIdeal I :=
+theorem Submonoid.le_addIdeal (S : Submonoid R) (I : Ideal R) : S ≤ (addIdeal S I) :=
   fun _ hs => ⟨_, hs, 0, I.zero_mem, by simp⟩
 
 /-- `S + I` absorbs `I` under addition. This is the property that makes it the right submonoid
 to localize at: it forces every `1 + i/t` to be a unit downstairs. -/
 theorem Submonoid.add_mem_addIdeal {S : Submonoid R} {I : Ideal R} {t : R}
-    (ht : t ∈ S.addIdeal I) {i : R} (hi : i ∈ I) : t + i ∈ S.addIdeal I := by
+    (ht : t ∈ (addIdeal S I)) {i : R} (hi : i ∈ I) : t + i ∈ (addIdeal S I) := by
   obtain ⟨s, hs, j, hj, rfl⟩ := Submonoid.mem_addIdeal.1 ht
   exact ⟨s, hs, j + i, I.add_mem hj hi, by ring⟩
 
 /-- In particular `1 + I ⊆ S + I`, since `1 ∈ S`. -/
 theorem Submonoid.one_add_mem_addIdeal (S : Submonoid R) {I : Ideal R} {i : R} (hi : i ∈ I) :
-    1 + i ∈ S.addIdeal I :=
-  Submonoid.add_mem_addIdeal (S.le_addIdeal I S.one_mem) hi
+    1 + i ∈ (addIdeal S I) :=
+  Submonoid.add_mem_addIdeal ((le_addIdeal S I S.one_mem)) hi
 
 end AddIdeal
 
@@ -192,3 +193,5 @@ theorem exists_add_mem_notMem' (a : ι) {s : Finset ι} {p : ι → Ideal R}
   exists_add_mem_notMem a hp fun i hi => fun hc => h i hi (vadd_coe_subset_iff.2 hc)
 
 end Ideal
+end
+end Stacks

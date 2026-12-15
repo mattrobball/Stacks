@@ -37,17 +37,19 @@ the affine chart system of an affine surjective étale chart of the stage `D i�
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points -/
 
@@ -132,7 +134,7 @@ theorem exists_stage_preimage_eq_univ (hSize : #I < B.cutoff.ord.cof)
     obtain ⟨y, hy⟩ := hsurj (pointsMap B S hS (D.obj j.left) (D.map j.hom) x)
     obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS (C.isPullback j) x y hy.symm
     exact ⟨w, hw⟩
-  have _ : ∀ j, IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
+  have _ : ∀ j, AlgebraicGeometry.IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
   have _ : ∀ j, CompactSpace (C.schemeDiagram.obj j) := fun j ↦ inferInstance
   have _ : ∀ {j k : Over i₀} (g : j ⟶ k),
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) := fun g ↦ C.isAffineHom_map g
@@ -192,3 +194,4 @@ theorem exists_stage_iUnion_preimage_eq_univ (hSize : #I < B.cutoff.ord.cof)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

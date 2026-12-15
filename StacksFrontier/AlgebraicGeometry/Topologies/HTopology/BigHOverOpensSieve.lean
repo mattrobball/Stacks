@@ -31,59 +31,61 @@ shape in which the gluing of sheaves along opens is available.
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe t u v' u'
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The isomorphism of a member of the big h category over `S` mapping by an open immersion to
 `U` onto its image, as a morphism of the site into the open of the image. -/
 noncomputable def toOpensRange {X U : BigHOver B S hS} (f : X ⟶ U)
-    [IsOpenImmersion ((toScheme B S hS).map f)] :
+    [AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map f)] :
     X ⟶ opensObj B S hS ((toScheme B S hS).map f).opensRange :=
   Over.homMk (ObjectProperty.homMk ((toScheme B S hS).map f).isoOpensRange.hom) (by
     apply ObjectProperty.hom_ext
     rw [ObjectProperty.FullSubcategory.comp_hom, opensObj_hom_hom, ← Category.assoc]
     change (((toScheme B S hS).map f).isoOpensRange.hom ≫ _) ≫ U.hom.hom = X.hom.hom
-    rw [Scheme.Hom.isoOpensRange_hom_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
     exact congrArg (fun k => k.hom) (Over.w f))
 
 /-- The inverse of `AlgebraicGeometry.BigHOver.toOpensRange`, as a morphism of the site. -/
 noncomputable def ofOpensRange {X U : BigHOver B S hS} (f : X ⟶ U)
-    [IsOpenImmersion ((toScheme B S hS).map f)] :
+    [AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map f)] :
     opensObj B S hS ((toScheme B S hS).map f).opensRange ⟶ X :=
   Over.homMk (ObjectProperty.homMk ((toScheme B S hS).map f).isoOpensRange.inv) (by
     apply ObjectProperty.hom_ext
     rw [ObjectProperty.FullSubcategory.comp_hom, opensObj_hom_hom]
     change _ = ((toScheme B S hS).map f).opensRange.ι ≫ U.hom.hom
-    rw [← Scheme.Hom.isoOpensRange_inv_comp, Category.assoc]
+    rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, Category.assoc]
     exact congrArg (fun k => ((toScheme B S hS).map f).isoOpensRange.inv ≫ k.hom) (Over.w f).symm)
 
 /-- A member mapping by an open immersion factors through the inclusion of its image. -/
 @[reassoc (attr := simp)]
 theorem toOpensRange_opensι {X U : BigHOver B S hS} (f : X ⟶ U)
-    [IsOpenImmersion ((toScheme B S hS).map f)] :
+    [AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map f)] :
     toOpensRange f ≫ opensι B S hS ((toScheme B S hS).map f).opensRange = f := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
   rw [Over.comp_left, ObjectProperty.FullSubcategory.comp_hom]
-  exact Scheme.Hom.isoOpensRange_hom_ι _
+  exact AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι _
 
 /-- The inclusion of the image of a member mapping by an open immersion factors through the
 member. -/
 @[reassoc (attr := simp)]
 theorem ofOpensRange_comp {X U : BigHOver B S hS} (f : X ⟶ U)
-    [IsOpenImmersion ((toScheme B S hS).map f)] :
+    [AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map f)] :
     ofOpensRange f ≫ f = opensι B S hS ((toScheme B S hS).map f).opensRange := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
   rw [Over.comp_left, ObjectProperty.FullSubcategory.comp_hom]
-  exact Scheme.Hom.isoOpensRange_inv_comp _
+  exact AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp _
 
 /-- **A pseudofunctor on the big h category over `S` is a stack for a Zariski family as soon as it
 is a stack for every family of opens of the base covering it.**
@@ -100,8 +102,8 @@ theorem isStackFor_of_isStackFor_opens
         (fun k => opensι B S hS (W k)))) :
     F.IsStackFor (Presieve.ofArrows X f) := by
   rw [BigHOver.zariskiPrecoverage_eq_comap, Precoverage.mem_comap_iff,
-    Presieve.map_ofArrows, Scheme.ofArrows_mem_precoverage_iff] at hf
-  have : ∀ i, IsOpenImmersion ((toScheme B S hS).map (f i)) := hf.2
+    Presieve.map_ofArrows, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hf
+  have : ∀ i, AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (f i)) := hf.2
   let T := {V : ((toScheme B S hS).obj U).Opens //
     ∃ i, V = ((toScheme B S hS).map (f i)).opensRange}
   let W : T → ((toScheme B S hS).obj U).Opens := Subtype.val
@@ -122,3 +124,4 @@ theorem isStackFor_of_isStackFor_opens
 end AlgebraicGeometry.BigHOver
 
 end
+end Stacks

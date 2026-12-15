@@ -374,7 +374,7 @@ finite `A`-module. -/
 private theorem finite_extensionSections_aux
     (G : Stacks.Coherent.CoherentAdicSystems (idealOnX S)) (j : ℕ) :
     Module.Finite S.A ((extensionSections S G).obj (op j)) := by
-  have hcoh : (G.obj.obj (op j)).IsCoherent := G.property.1 j
+  have hcoh : (Root.SheafOfModules.IsCoherent (G.obj.obj (op j))) := G.property.1 j
   have : Module.Finite Γ(S.X, ⊤) ((Stacks.Coherent.globalSectionsSystem G).obj (op j)) :=
     Stacks.Coherent.coherentAdicTerm_finiteSections S.X (G.obj.obj (op j))
   exact finite_restrictScalars (surjective_baseScalars S) _

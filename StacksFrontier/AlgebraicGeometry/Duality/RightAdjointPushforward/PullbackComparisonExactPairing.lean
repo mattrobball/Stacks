@@ -30,7 +30,7 @@ Declarations built on
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -88,12 +88,12 @@ theorem isIso_projectionMap_of_isIso_projectionFormulaMap
     [∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y),
       IsIso (projectionFormulaMap f hpush α E K)]
     (K : quasiCoherentDerivedCategory Y) (E : quasiCoherentDerivedCategory X) :
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      hpush).projectionMap K E) :=
-  ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      hpush).isIso_projectionMap_iff _
+    IsIso ((CategoryTheory.Adjunction.projectionMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      hpush) K E)) :=
+  ((CategoryTheory.Adjunction.isIso_projectionMap_iff (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      hpush) _
     (quasiCoherentDerivedTensorIsoCurriedTensor Y) _
-    (quasiCoherentDerivedTensorIsoCurriedTensor X) α hα E K).1
+    (quasiCoherentDerivedTensorIsoCurriedTensor X) α hα E K)).1
     (inferInstanceAs (IsIso (projectionFormulaMap f hpush α E K)))
 
 /-- **The comparison map of Equation 48.8.0.1 is the comparison map of the monoidal adjunction**
@@ -107,18 +107,18 @@ theorem compareWithPullbackTensor_eq_comparisonMap
     compareWithPullbackTensor f hpush α adj K L =
       ((quasiCoherentDerivedTensorIsoCurriedTensor X).hom.app
           ((quasiCoherentDerivedPullback' f).obj K)).app (a.obj L) ≫
-        (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-            hpush).comparisonMap adj K L ≫
+        (CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+            hpush) adj K L) ≫
           a.map (((quasiCoherentDerivedTensorIsoCurriedTensor Y).inv.app K).app L) := by
   have := isIso_projectionMap_of_isIso_projectionFormulaMap f hpush α hα
   have : ∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y),
-      IsIso (adjunctionTensorMap
+      IsIso (CategoryTheory.adjunctionTensorMap
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f) hpush)
         (quasiCoherentDerivedTensorSwap Y) (quasiCoherentDerivedTensorSwap X) α E K) :=
     fun E K => inferInstanceAs (IsIso (projectionFormulaMap f hpush α E K))
   unfold compareWithPullbackTensor projectionFormulaMap
-  exact (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      hpush).homEquiv_inv_adjunctionTensorMap_eq_comparisonMap
+  exact (CategoryTheory.Adjunction.homEquiv_inv_adjunctionTensorMap_eq_comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      hpush))
     _ (quasiCoherentDerivedTensorIsoCurriedTensor Y) _
     (quasiCoherentDerivedTensorIsoCurriedTensor X) α hα adj K L
 
@@ -131,8 +131,8 @@ theorem isIso_compareWithPullbackTensor_of_exactPairing
     [ExactPairing K K'] (L : quasiCoherentDerivedCategory Y) :
     IsIso (compareWithPullbackTensor f hpush α adj K L) := by
   have := isIso_projectionMap_of_isIso_projectionFormulaMap f hpush α hα
-  have := (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-    hpush).isIso_comparisonMap_of_exactPairing adj K K' L
+  have := (CategoryTheory.Adjunction.isIso_comparisonMap_of_exactPairing (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+    hpush) adj K K' L)
   rw [compareWithPullbackTensor_eq_comparisonMap f hpush α hα adj K L]
   infer_instance
 

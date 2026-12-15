@@ -92,16 +92,18 @@ elaborated unless they are given.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Restriction along the comparison functor of Stacks 03G1, at the universe of the structure
@@ -164,10 +166,10 @@ noncomputable def moduleDirectImage (f : X ⟶ Y) :
 /-- The sheaf of sets underlying the direct image of a module is the direct image of the sheaf of
 sets underlying the module: the direct image of modules only adds algebraic structure. -/
 theorem moduleSheaf_moduleDirectImage (f : X ⟶ Y) (M : Modules.{u, u} B S hS X.obj X.property) :
-    Sheaf.moduleSheaf (structureRingSheafDirectImage B S hS f)
+    CategoryTheory.Sheaf.moduleSheaf (structureRingSheafDirectImage B S hS f)
         ((moduleDirectImage B S hS f).obj M) =
       (smallEtaleDirectImage B S hS f).obj
-        (Sheaf.moduleSheaf.{u, u, u + 1}
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
               (smallEtaleRingedSite B S hS X.obj X.property).O)) M) :=
   rfl
@@ -198,3 +200,4 @@ noncomputable def modulePushforwardOfStructureMap (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -28,18 +28,18 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 /-- **`H¹(C, ℤ/ℓ^j)` has a class of order `ℓ^j`** for a smooth proper curve of positive genus over
 an algebraically closed field in which `ℓ` is invertible. -/
-theorem exists_sheafH_one_etaleConstantSheaf_dvd_of_nsmul_eq_zero (hg : 1 ≤ genus f) (ℓ j : ℕ)
+theorem exists_sheafH_one_etaleConstantSheaf_dvd_of_nsmul_eq_zero (hg : 1 ≤ AlgebraicGeometry.genus f) (ℓ j : ℕ)
     [NeZero ℓ] (hℓ : IsUnit (ℓ : k)) :
     ∃ z : Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} C (ZMod (ℓ ^ j))) 1,
       ∀ m : ℕ, m • z = 0 → ℓ ^ j ∣ m := by
   have hn : IsUnit ((ℓ ^ j : ℕ) : k) := by exact_mod_cast hℓ.pow j
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hn
   have hn0 := ne_zero_of_isUnit_natCast hn
-  have hdim : topologicalKrullDim C ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
+  have hdim : topologicalKrullDim C ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le
   have hX := isUnit_natCast_globalSections C (ℓ ^ j) f hn
   have hsurj := surjective_sheafH_map_powMap_zero.{u + 1, u, 0} C (n := ℓ ^ j)
     (exists_pow_eq_globalUnit C (ℓ ^ j) f (Nat.pos_of_ne_zero hn0))

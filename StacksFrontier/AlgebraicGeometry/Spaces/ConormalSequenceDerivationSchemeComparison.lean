@@ -122,13 +122,15 @@ assertion of any of those tags.  Stacks 04CS itself is registered on
   identification of the two first arrows serves.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 
@@ -153,8 +155,9 @@ theorem postcomp_differentialsIso_inv :
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -176,7 +179,7 @@ noncomputable def representedAssociatedDifferentialsIso (α : U ⟶ V) :
         (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map α)) :=
   schemeDifferentialsIso B S hS α ≪≫
     (representedModulePushforward B S hS U).mapIso
-      (_root_.AlgebraicGeometry.SmallEtale.differentialsIso (associatedBigEtaleSite B)
+      (SmallEtale.differentialsIso (associatedBigEtaleSite B)
         α.left).symm
 
 /-- **`d^a`, read on the small étale site of `yoneda.obj U` and over the spaces-level structure
@@ -199,16 +202,16 @@ noncomputable def transportedAssociatedDerivation (α : U ⟶ V) :
       (structureSharpInverseImage B S hS (schemeSpaceMap α)).hom :=
   Derivation'.ofChartPullback B S hS (schemeSpaceMap α)
     (transportDerivation B S hS U
-      (_root_.AlgebraicGeometry.SmallEtale.etaleStructureMap (associatedBigEtaleSite B)
+      (SmallEtale.etaleStructureMap (associatedBigEtaleSite B)
         α.left).hom
-      (_root_.AlgebraicGeometry.SmallEtale.etaleAssociatedDerivation (associatedBigEtaleSite B)
+      (SmallEtale.etaleAssociatedDerivation (associatedBigEtaleSite B)
         α.left))
     (transportDerivation_d_chartPullback_eq_zero B S hS α
-      (_root_.AlgebraicGeometry.SmallEtale.etaleAssociatedDerivation (associatedBigEtaleSite B)
+      (SmallEtale.etaleAssociatedDerivation (associatedBigEtaleSite B)
         α.left)
-      (fun W t => _root_.AlgebraicGeometry.SmallEtale.d_structureSharp_eq_zero
+      (fun W t => SmallEtale.d_structureSharp_eq_zero
         (associatedBigEtaleSite B) α.left
-        (_root_.AlgebraicGeometry.SmallEtale.etaleAssociatedDerivation
+        (SmallEtale.etaleAssociatedDerivation
           (associatedBigEtaleSite B) α.left)
         (fun _ s => PresheafOfModulesOfCommRing.Derivation'.d_app _ s) W t))
 
@@ -228,17 +231,17 @@ theorem postcomp_representedAssociatedDifferentialsIso (α : U ⟶ V) :
       transportedAssociatedDerivation B S hS α := by
   refine PresheafOfModulesOfCommRing.Derivation.ext (funext fun W => AddMonoidHom.ext fun x => ?_)
   change ((((representedModulePushforward B S hS U).map
-      (_root_.AlgebraicGeometry.SmallEtale.differentialsIso (associatedBigEtaleSite B)
+      (SmallEtale.differentialsIso (associatedBigEtaleSite B)
         α.left).inv).val.app W)).hom
       (((schemeDifferentialsHom B S hS α).val.app W).hom
         ((universalDerivation B S hS (schemeSpaceMap α)).d x)) = _
   refine Eq.trans (congrArg (fun y => ((((representedModulePushforward B S hS U).map
-      (_root_.AlgebraicGeometry.SmallEtale.differentialsIso (associatedBigEtaleSite B)
+      (SmallEtale.differentialsIso (associatedBigEtaleSite B)
         α.left).inv).val.app W)).hom y)
     (PresheafOfModulesOfCommRing.Derivation.congr_d (postcomp_schemeDifferentialsHom B S hS α)
       x)) ?_
   exact PresheafOfModulesOfCommRing.Derivation.congr_d
-    (_root_.AlgebraicGeometry.SmallEtale.postcomp_differentialsIso_inv (associatedBigEtaleSite B)
+    (SmallEtale.postcomp_differentialsIso_inv (associatedBigEtaleSite B)
       α.left)
     (X := op ((representedSmallEtaleEquivalence B S hS U).functor.obj W.unop)) x
 
@@ -300,3 +303,4 @@ theorem kernelIdealUnitDifferential_val_app_apply_representedAssociatedDifferent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,15 +47,17 @@ object `S` covers the final object of the big Zariski topos.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u t
 
 namespace AlgebraicGeometry.ZariskiCharts
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big Zariski topology of `B` localized at `S`, on the big fppf category of `S`. -/
 abbrev bigZariskiOverTopology : GrothendieckTopology (BigFppfOver B S hS) :=
@@ -135,7 +137,7 @@ instance smallAffineZariskiInclusion_preservesPullbacks :
 
 section Charts
 
-variable (p : BigFppfOver B S hS ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (p : BigFppfOver B S hS ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (hp1 : p = 𝟭 (BigFppfOver B S hS))
 
 include hp1 in
@@ -144,7 +146,7 @@ localized big Zariski topology. -/
 theorem associatedTopology_eq_bigZariski :
     Stack.associatedTopology B S hS p B.zariskiTopology = bigZariskiOverTopology B S hS := by
   subst hp1
-  exact Functor.inheritedTopology_id _
+  exact CategoryTheory.Functor.inheritedTopology_id _
 
 include hp1 in
 /-- The affine opens of `S`, as objects of the big fppf category over `S`, lie over affine
@@ -330,14 +332,14 @@ theorem smallZariskiIncl_isMorphismOfSites :
   let : EssentiallySmall.{u} (BigFppfOver B S hS) := inferInstanceAs
     (EssentiallySmall.{u} (Over (B.obj hS)))
   let : EssentiallySmall.{max (u + 1) t} (BigFppfOver B S hS) :=
-    essentiallySmall_lift.{max (u + 1) t, u} _
+    CategoryTheory.essentiallySmall_lift.{max (u + 1) t, u} _
   let : HasSheafify (bigZariskiOverTopology B S hS) (Type (max (u + 1) t)) :=
     hasSheafifyEssentiallySmallSite.{_, _, _, _, max (u + 1) t} _ _
   let : (bigZariskiOverTopology B S hS).WEqualsLocallyBijective (Type (max (u + 1) t)) :=
     .ofEssentiallySmall.{_, _, _, _, max (u + 1) t} _
   let (Y : (BigFppfOver B S hS)ᵒᵖ) : EssentiallySmall.{max (u + 1) t}
       (CostructuredArrow (smallZariskiIncl B S hS).op Y) :=
-    essentiallySmall_lift.{max (u + 1) t, u} _
+    CategoryTheory.essentiallySmall_lift.{max (u + 1) t, u} _
   let (Q : (SmallZariski B.toBigZariskiSite S (zariskiContains B S hS))ᵒᵖ ⥤
       Type (max (u + 1) t)) : (smallZariskiIncl B S hS).op.HasLeftKanExtension Q := by
     let (Y : (BigFppfOver B S hS)ᵒᵖ) : HasColimitsOfShape
@@ -388,3 +390,4 @@ theorem affineOpensInclusion_isMorphismOfSites :
 end Charts
 
 end AlgebraicGeometry.ZariskiCharts
+end Stacks

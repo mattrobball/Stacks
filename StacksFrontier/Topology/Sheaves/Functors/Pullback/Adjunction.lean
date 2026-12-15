@@ -74,7 +74,7 @@ under intersections. -/
 instance isCofiltered_nhdsOfImage (U : Opens X) : IsCofiltered (NhdsOfImage f U) where
   cone_objs V W := ⟨⟨V.val ⊓ W.val, Set.subset_inter V.property W.property⟩,
     homOfLE (show V.val ⊓ W.val ≤ V.val from inf_le_left),
-    homOfLE (show V.val ⊓ W.val ≤ W.val from inf_le_right), trivial⟩
+    homOfLE (show V.val ⊓ W.val ≤ W.val from inf_le_right), _root_.trivial⟩
   cone_maps _ _ _ _ := ⟨_, 𝟙 _, Subsingleton.elim _ _⟩
   nonempty := ⟨⟨⊤, Set.subset_univ _⟩⟩
 

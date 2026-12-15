@@ -67,7 +67,8 @@ of determinants, read through `ProjectiveDeterminant.baseChangeEquiv`.
 
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 namespace ProjectiveDeterminant
 
@@ -1017,3 +1018,4 @@ end Hom
 end Tower
 
 end TwoTermComplex
+end Stacks

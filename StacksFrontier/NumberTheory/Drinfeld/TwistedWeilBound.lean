@@ -34,7 +34,7 @@ every `m ≥ 1` the closed points of `X_Ω` fixed by `Φ ^ m` number `N m` with
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.WeilBound
+open CategoryTheory Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.WeilBound
 
 universe u
 
@@ -196,22 +196,22 @@ irreducible curve of genus `g` over a finite field `k` with `q` elements and `σ
 `X_Ω`, `Ω` an algebraic closure of `k`, fixed by `(Ψ ∘ σ_Ω) ^ m` number `N` with
 `|N - q ^ m - 1| ≤ 2 g √q ^ m`. -/
 theorem abs_natCard_fixed_twistedFrobenius_sub_le [IsProper f] [Smooth f]
-    [GeometricallyIrreducible f] [IsCurve k f] (p : ℕ) [Fact p.Prime] [CharP k p]
+    [AlgebraicGeometry.GeometricallyIrreducible f] [AlgebraicGeometry.IsCurve k f] (p : ℕ) [Fact p.Prime] [CharP k p]
     [CharP (AlgebraicClosure k) p] (e : ℕ) (hq : Fintype.card k = p ^ e) (σ : X ≅ X)
     (hσ : σ.hom ≫ f = f) {n : ℕ} (hn : 0 < n) (hσn : compPow σ.hom n = 𝟙 X) {m : ℕ}
     (hm : 0 < m) :
     |(twistedFixedCount (AlgebraicClosure k) p e hq σ hσ m : ℝ) - (Fintype.card k : ℝ) ^ m - 1| ≤
-      2 * genus f * Real.sqrt (Fintype.card k) ^ m := by
+      2 * AlgebraicGeometry.genus f * Real.sqrt (Fintype.card k) ^ m := by
   set Ω := AlgebraicClosure k
-  have : GeometricallyIntegral f := Stacks.AbelMap.geometricallyIntegral_of_smooth f
+  have : AlgebraicGeometry.GeometricallyIntegral f := Stacks.AbelMap.geometricallyIntegral_of_smooth f
   have hpb := IsPullback.of_hasPullback f (baseMap k Ω)
   set g := pullback.snd f (baseMap k Ω)
   have : IsProper g := Stacks.AbelMap.isProper_of_isPullback f _ _ hpb
-  have : IsCurve Ω g :=
+  have : AlgebraicGeometry.IsCurve Ω g :=
     { toIsIntegral := Stacks.AbelMap.isIntegral_of_isPullback f _ _ hpb
       topologicalKrullDim_eq_one :=
         Stacks.AbelMap.topologicalKrullDim_eq_one_of_isPullback f _ _ hpb }
-  have hgenus : genus g = genus f := genus_baseChange k Ω _ g f hpb
+  have hgenus : AlgebraicGeometry.genus g = AlgebraicGeometry.genus f := AlgebraicGeometry.genus_baseChange k Ω _ g f hpb
   have he : 0 < e := by
     rcases Nat.eq_zero_or_pos e with h | h
     · rw [h, pow_zero] at hq
@@ -236,9 +236,9 @@ theorem abs_natCard_fixed_twistedFrobenius_sub_le [IsProper f] [Smooth f]
     ring
   have hbound : ∀ m : ℕ, 1 ≤ m → n ∣ m →
       |(N m : ℝ) - (Fintype.card k : ℝ) ^ m - 1| ≤
-        (2 * genus f) * Real.sqrt (Fintype.card k) ^ m := by
+        (2 * AlgebraicGeometry.genus f) * Real.sqrt (Fintype.card k) ^ m := by
     rintro m hm ⟨j, rfl⟩
-    obtain ⟨K, _, _, _, hK⟩ := FrobeniusSplitting.exists_finrank_eq k (n := n * j) (by omega)
+    obtain ⟨K, _, _, _, hK⟩ := AlgebraicGeometry.FrobeniusSplitting.exists_finrank_eq k (n := n * j) (by omega)
     have hcardK : Fintype.card K = Fintype.card k ^ (n * j) := by
       rw [← hK]
       exact Module.card_eq_pow_finrank
@@ -326,14 +326,14 @@ irreducible curve of genus `g` over a finite field `k` with `q` elements, `σ` a
 `X` over `k` with `σ ^ n = 𝟙`, and `m = n j + 1` with `2 g √q ^ m < q ^ m`. Then some point
 `z ∈ X(Ω)`, `Ω` an algebraic closure of `k`, satisfies `z ∘ σ = Frob_{q^m} ∘ z`, in the form
 `Spec(Frob_{q^m}⁻¹) ≫ z ≫ σ = z`. -/
-theorem exists_fieldValuedPoint_twisted [IsProper f] [Smooth f] [GeometricallyIrreducible f]
-    [IsCurve k f] (p : ℕ) [Fact p.Prime] [CharP k p] [CharP (AlgebraicClosure k) p] (e : ℕ)
+theorem exists_fieldValuedPoint_twisted [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
+    [AlgebraicGeometry.IsCurve k f] (p : ℕ) [Fact p.Prime] [CharP k p] [CharP (AlgebraicClosure k) p] (e : ℕ)
     (hq : Fintype.card k = p ^ e) (σ : X ≅ X) (hσ : σ.hom ≫ f = f) {n : ℕ} (hn : 0 < n)
     (hσn : compPow σ.hom n = 𝟙 X) (j : ℕ)
-    (hlarge : 2 * genus f * Real.sqrt (Fintype.card k) ^ (n * j + 1) <
+    (hlarge : 2 * AlgebraicGeometry.genus f * Real.sqrt (Fintype.card k) ^ (n * j + 1) <
       (Fintype.card k : ℝ) ^ (n * j + 1)) :
     ∃ z : Stacks.EtaleCohomology.fieldValuedPoints f (AlgebraicClosure k),
-      fieldValuedPointsPrecomp f
+      AlgebraicGeometry.fieldValuedPointsPrecomp f
         ((frobeniusAlgEquiv (AlgebraicClosure k) p e hq).symm ^ (n * j + 1) :
           AlgebraicClosure k ≃ₐ[k] AlgebraicClosure k).toAlgHom
         ⟨z.val ≫ σ.hom, by rw [Category.assoc, hσ]; exact z.property⟩ = z := by

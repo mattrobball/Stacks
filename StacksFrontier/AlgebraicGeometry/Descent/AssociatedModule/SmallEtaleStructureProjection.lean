@@ -76,13 +76,15 @@ This is the same obstruction as in the implementation notes of
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -151,11 +153,11 @@ theorem unitToPushforwardObjUnit_comp_restrictModulePushforwardObjIso :
 /-- The inverse of `(ε_a)_*(𝓕^a) ≅ (r_*𝓕)^a`, written out: the associated module of the
 identification of the Zariski restriction of the direct image with `r_*𝓕`, followed by the counit
 of the associated-module adjunction of `Y_étale`. -/
-theorem pushforwardAssociatedModuleIso_inv [IsAffineHom (schemeHom B a)] (𝓕 : X.obj.Modules)
+theorem pushforwardAssociatedModuleIso_inv [AlgebraicGeometry.IsAffineHom (schemeHom B a)] (𝓕 : X.obj.Modules)
     (h𝓕 : SheafOfModules.IsQuasicoherent (R := X.obj.ringCatSheaf) 𝓕) :
     (pushforwardAssociatedModuleIso B a 𝓕 h𝓕).inv =
       (associatedModule B Y.obj Y.property).map
-          ((Scheme.Modules.pushforward (schemeHom B a)).map
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).map
               ((associatedModuleAdjunction B X.obj X.property).unit.app 𝓕) ≫
             (restrictModulePushforwardObjIso B a
               ((associatedModule B X.obj X.property).obj 𝓕)).inv) ≫
@@ -171,7 +173,7 @@ together with the unit of the adjunction of `X_étale` read at the structure she
 transpose of `CategoryTheory.SheafOfModules.pullbackObjUnitToUnit`. -/
 theorem unitToPushforwardObjUnit_toRingCatSheafHom_transpose :
     SheafOfModules.unitToPushforwardObjUnit (schemeHom B a).toRingCatSheafHom ≫
-        ((Scheme.Modules.pushforward (schemeHom B a)).map
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).map
             ((associatedModuleAdjunction B X.obj X.property).unit.app
               (SheafOfModules.unit X.obj.ringCatSheaf)) ≫
           (restrictModulePushforwardObjIso B a
@@ -191,7 +193,7 @@ theorem unitToPushforwardObjUnit_toRingCatSheafHom_transpose :
           (SheafOfModules.pullbackObjUnitToUnit.{u} (structureMap B X.obj X.property)) =
       SheafOfModules.unitToPushforwardObjUnit (structureMap B X.obj X.property) :=
     SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit _
-  have inner : ((Scheme.Modules.pushforward (schemeHom B a)).map
+  have inner : ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).map
             ((associatedModuleAdjunction B X.obj X.property).unit.app
               (SheafOfModules.unit X.obj.ringCatSheaf)) ≫
           (restrictModulePushforwardObjIso B a
@@ -200,7 +202,7 @@ theorem unitToPushforwardObjUnit_toRingCatSheafHom_transpose :
         (restrictModule B Y.obj Y.property).map
           ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).map
             (SheafOfModules.pullbackObjUnitToUnit.{u} (structureMap B X.obj X.property))) =
-      (Scheme.Modules.pushforward (schemeHom B a)).map
+      (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).map
           (SheafOfModules.unitToPushforwardObjUnit (structureMap B X.obj X.property)) ≫
         (restrictModulePushforwardObjIso B a
           (SheafOfModules.unit (structureSheaf B X.obj X.property))).inv := by
@@ -208,7 +210,7 @@ theorem unitToPushforwardObjUnit_toRingCatSheafHom_transpose :
     refine Eq.trans (whisker_eq _ hnat.symm) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     exact eq_whisker ((CategoryTheory.Functor.map_comp _ _ _).symm.trans
-      (congrArg (fun z ↦ (Scheme.Modules.pushforward (schemeHom B a)).map z) hunit)) _
+      (congrArg (fun z ↦ (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).map z) hunit)) _
   refine Eq.trans (whisker_eq _ inner) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (eq_whisker
@@ -233,7 +235,7 @@ quasi-coherent, and both ends by
 `CategoryTheory.SheafOfModules.pullbackObjUnitToUnit`, an isomorphism by
 `AlgebraicGeometry.SmallEtale.isIso_pullbackObjUnitToUnit`. -/
 theorem associatedModule_map_unitToPushforwardObjUnit_toRingCatSheafHom
-    [IsAffineHom (schemeHom B a)] :
+    [AlgebraicGeometry.IsAffineHom (schemeHom B a)] :
     (associatedModule B Y.obj Y.property).map
           (SheafOfModules.unitToPushforwardObjUnit (schemeHom B a).toRingCatSheafHom) ≫
         (pushforwardAssociatedModuleIso B a (SheafOfModules.unit X.obj.ringCatSheaf)
@@ -268,3 +270,4 @@ theorem associatedModule_map_unitToPushforwardObjUnit_toRingCatSheafHom
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

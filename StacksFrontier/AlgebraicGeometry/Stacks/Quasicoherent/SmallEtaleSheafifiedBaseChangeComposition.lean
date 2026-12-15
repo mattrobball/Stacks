@@ -101,21 +101,23 @@ proved; this file composes constructions of the library.
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 universe u v w v₁
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z) (hab : a ≫ b = ab)
 
 /-- `AlgebraicGeometry.Scheme.Modules.pullbackComp` at a morphism which is only provably the
 composite of the two given ones. -/
 public noncomputable def pullbackFactoredComp :
-    pullback b ⋙ pullback a ≅ pullback ab := by
-  subst hab; exact pullbackComp a b
+    AlgebraicGeometry.Scheme.Modules.pullback b ⋙ AlgebraicGeometry.Scheme.Modules.pullback a ≅ AlgebraicGeometry.Scheme.Modules.pullback ab := by
+  subst hab; exact AlgebraicGeometry.Scheme.Modules.pullbackComp a b
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -200,7 +202,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{v₁} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{v₁} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   {x y z : 𝒳} (φ : x ⟶ y) (ψ : y ⟶ z)
 
@@ -503,3 +505,4 @@ public theorem associatedModuleObjSmallEtaleBaseChangeIso_comp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -94,12 +94,12 @@ noncomputable abbrev coordinateAmbientToBase :
 
 /-- The blowup `L` of `X = 𝐀^{m+n}_S` along the coordinate subspace `Z = 𝐀^m_S`. -/
 noncomputable abbrev coordinateBlowup : Scheme.{u} :=
-  blowUp (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  AlgebraicGeometry.blowUp (Stacks.MoreMorphisms.coordinateIdeal R m n)
 
 /-- The blowing-up morphism `b : L ⟶ X`. -/
 noncomputable abbrev coordinateBlowupToAmbient :
     coordinateBlowup R m n ⟶ coordinateAmbient R m n :=
-  blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  AlgebraicGeometry.blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n)
 
 /-- The structure morphism `L ⟶ S` of the blowup. -/
 noncomputable abbrev coordinateBlowupToBase : coordinateBlowup R m n ⟶ coordinateBase R :=
@@ -107,7 +107,7 @@ noncomputable abbrev coordinateBlowupToBase : coordinateBlowup R m n ⟶ coordin
 
 /-- The exceptional divisor `E ⊆ L` of the coordinate blowup, as an ideal sheaf. -/
 noncomputable abbrev coordinateExceptional : (coordinateBlowup R m n).IdealSheafData :=
-  exceptionalIdeal (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  AlgebraicGeometry.exceptionalIdeal (Stacks.MoreMorphisms.coordinateIdeal R m n)
 
 /-- **Stacks Project, Tag 0G5G, the first canonical map.** The canonical map
 `b^*Ω^a_{X/S} ⟶ Ω^a_{L/S}` of the commutative square
@@ -130,9 +130,9 @@ tag is claimed here. -/
 @[stacks 0G5G "the first canonical map b^*Ω^a_{X/S} ⟶ Ω^a_{L/S}"]
 noncomputable def blowupFormsPullbackMap (a : ℕ) :
     (Scheme.Modules.pullback (coordinateBlowupToAmbient R m n)).obj
-        (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ⟶
-      Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) a :=
-  Scheme.Hom.relativeDifferentialFormsMap (coordinateBlowupToAmbient R m n)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) a :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (coordinateBlowupToAmbient R m n)
     (coordinateAmbientToBase R m n) (coordinateBlowupToBase R m n)
     (𝟙 (coordinateBase R)) (by simp) a
 
@@ -153,9 +153,9 @@ instance isEffectiveCartierDivisor_coordinateExceptional_pow (k : ℕ) :
 /-- The twist `b^*Ω^a_{X/S} ⊗_{𝒪_L} 𝒪_L((n-1)E)` of the pulled-back forms by the
 `(n-1)`-fold exceptional divisor. -/
 noncomputable abbrev blowupFormsExceptionalTwist (a : ℕ) : (coordinateBlowup R m n).Modules :=
-  Scheme.Modules.tensorObj
+  AlgebraicGeometry.Scheme.Modules.tensorObj
     ((Scheme.Modules.pullback (coordinateBlowupToAmbient R m n)).obj
-      (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a))
     (Stacks.Divisors.invertibleSheaf' (coordinateExceptional R m n ^ (n - 1)))
 
 /-- The map `b^*Ω^a_{X/S} ⟶ b^*Ω^a_{X/S} ⊗_{𝒪_L} 𝒪_L((n-1)E)` induced by the inclusion
@@ -163,7 +163,7 @@ noncomputable abbrev blowupFormsExceptionalTwist (a : ℕ) : (coordinateBlowup R
 composite that the two canonical maps of [Stacks, Tag 0G5G] have to produce. -/
 noncomputable abbrev blowupFormsCanonicalSection (a : ℕ) :
     (Scheme.Modules.pullback (coordinateBlowupToAmbient R m n)).obj
-        (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ⟶
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ⟶
       blowupFormsExceptionalTwist R m n a :=
   Stacks.Divisors.tensorCanonicalSection (coordinateExceptional R m n ^ (n - 1)) _
 
@@ -171,7 +171,7 @@ noncomputable abbrev blowupFormsCanonicalSection (a : ℕ) :
 
 section OneCoordinate
 
-open MvPolynomial Stacks.MoreMorphisms
+open _root_.MvPolynomial Stacks.MoreMorphisms
 
 /-- The `i`-th of the last `n` coordinates is a nonzerodivisor in the ring of global functions of
 affine `(m + n)`-space: multiplying by it shifts the exponent of `yᵢ` in every monomial, so it is
@@ -180,7 +180,7 @@ theorem coordinateSection_mem_nonZeroDivisors (i : Fin n) :
     coordinateSection R m n i ∈ nonZeroDivisors Γ(coordinateAmbient R m n, ⊤) := by
   rw [mem_nonZeroDivisors_iff_left]
   intro z hz
-  have h0 : (X (Sum.inr i) : MvPolynomial (Fin m ⊕ Fin n) R) * (gammaEquiv R m n).symm z = 0 := by
+  have h0 : (MvPolynomial.X (Sum.inr i) : MvPolynomial (Fin m ⊕ Fin n) R) * (gammaEquiv R m n).symm z = 0 := by
     simpa using congrArg (gammaEquiv R m n).symm hz
   have h1 : (gammaEquiv R m n).symm z = 0 := by
     refine MvPolynomial.ext _ _ fun d => ?_

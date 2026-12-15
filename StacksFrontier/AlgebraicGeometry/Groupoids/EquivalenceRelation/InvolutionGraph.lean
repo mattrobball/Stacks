@@ -59,7 +59,7 @@ variable {C : Type*} [Category C] {R U : C} {p q : R ⟶ U}
 /-- The relation which an internal equivalence relation induces on the morphisms from a fixed
 object to `U` is an equivalence relation. -/
 @[sga "3 IV 3.1.1" "more general"]
-theorem equivalence_rel (e : EquivalenceRelation p q) (T : C) :
+theorem _root_.Stacks.CategoryTheory.EquivalenceRelation.equivalence_rel (e : EquivalenceRelation p q) (T : C) :
     _root_.Equivalence (fun x y : T ⟶ U => ∃ r : T ⟶ R, r ≫ p = x ∧ r ≫ q = y) := by
   constructor
   · intro x
@@ -80,7 +80,7 @@ namespace AlgebraicGeometry
 
 /-- A pair of morphisms with a common source is jointly monic as soon as the morphism it induces
 to the product of its two targets is a monomorphism. -/
-theorem jointlyMono₂_of_mono_prodLift {C : Type*} [Category C] {R X₁ X₂ : C}
+theorem _root_.Stacks.AlgebraicGeometry.jointlyMono₂_of_mono_prodLift {C : Type*} [Category C] {R X₁ X₂ : C}
     (p₁ : R ⟶ X₁) (p₂ : R ⟶ X₂) [HasBinaryProduct X₁ X₂] (hmono : Mono (prod.lift p₁ p₂)) :
     JointlyMono₂ p₁ p₂ := by
   have := hmono
@@ -95,19 +95,19 @@ be a morphism carrying a self-map `τ'` of `V` to `τ`. If the pair `coprod.desc
 `coprod.desc (𝟙 U) (i ≫ τ)` is jointly monic — equivalently, by
 `AlgebraicGeometry.jointlyMono₂_of_mono_prodLift`, if the morphism it induces to a product
 `U ⨯ U` is a monomorphism — then that pair is an internal equivalence relation. -/
-theorem isEquivalenceRelation_coprodDesc_involutionGraph {U V : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isEquivalenceRelation_coprodDesc_involutionGraph {U V : Scheme.{u}}
     (i : V ⟶ U) (τ : U ⟶ U) (τ' : V ⟶ V) (hτ : τ ≫ τ = 𝟙 U) (hτ' : τ' ≫ i = i ≫ τ)
     (hjm : JointlyMono₂ (coprod.desc (𝟙 U) i) (coprod.desc (𝟙 U) (i ≫ τ))) :
     IsEquivalenceRelation (coprod.desc (𝟙 U) i) (coprod.desc (𝟙 U) (i ≫ τ)) :=
   have := hjm
-  isEquivalenceRelation_of_coprod_involution i τ τ' _ _ (coprod.inl_desc _ _)
+  Stacks.AlgebraicGeometry.isEquivalenceRelation_of_coprod_involution i τ τ' _ _ (coprod.inl_desc _ _)
     (coprod.inr_desc _ _) (coprod.inl_desc _ _) (coprod.inr_desc _ _) hτ' hτ
 
 end AlgebraicGeometry
 
 namespace Stacks.Groupoids
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- A pre-relation over a base scheme is an internal equivalence relation as soon as its two
 underlying morphisms of schemes are. -/
@@ -129,7 +129,7 @@ theorem isEquivalenceRelation_of_left {S : Scheme.{u}} {R U : Over S} (j : PreRe
       · have hw : r ≫ R.hom = T.hom := by
           rw [← Over.w j.target, ← Category.assoc, h₁, Over.w x]
         exact ⟨Over.homMk r hw, Over.OverMorphism.ext h₁, Over.OverMorphism.ext h₂⟩
-    have he := e.equivalence_rel T.left
+    have he := (CategoryTheory.EquivalenceRelation.equivalence_rel e T.left)
     exact ⟨fun x => (hrel x x).mpr (he.refl x.left),
       fun hxy => (hrel _ _).mpr (he.symm ((hrel _ _).mp hxy)),
       fun hxy hyz => (hrel _ _).mpr (he.trans ((hrel _ _).mp hxy) ((hrel _ _).mp hyz))⟩

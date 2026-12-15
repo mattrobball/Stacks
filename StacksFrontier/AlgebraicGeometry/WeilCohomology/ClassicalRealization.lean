@@ -86,14 +86,14 @@ private theorem degreeCast_eq_of_heq {R : Type v} [CommRing R] {X : ℤ → Type
 omit [CharZero F] in
 /-- In an externally graded algebra the unit acts trivially on the left of every piece, written
 without heterogeneous equality. -/
-theorem _root_.ExternallyGradedAlgebra.degreeCast_mul_one_left
+theorem _root_.Stacks.ExternallyGradedAlgebra.degreeCast_mul_one_left
     (A : ExternallyGradedAlgebra.{v, v} F) (i : ℤ) (a : A.piece i) :
     ExternallyGraded.degreeCast (R := F) (X := A.piece) (zero_add i) (A.mul 0 i A.one a) = a :=
   degreeCast_eq_of_heq (A.one_mul i a)
 
 omit [CharZero F] in
 /-- The unit of an externally graded algebra with nonzero degree zero piece is nonzero. -/
-theorem _root_.ExternallyGradedAlgebra.one_ne_zero_of_nontrivial
+theorem _root_.Stacks.ExternallyGradedAlgebra.one_ne_zero_of_nontrivial
     (A : ExternallyGradedAlgebra.{v, v} F) [Nontrivial (A.piece 0)] : A.one ≠ 0 := by
   intro h
   obtain ⟨a, ha⟩ := exists_ne (0 : A.piece 0)
@@ -148,7 +148,7 @@ end PoincarePairingSetup
 
 omit [CharZero F] in
 /-- A family of pieces indexed by equal degrees has equal dimensions. -/
-theorem _root_.ExternallyGradedAlgebra.finrank_piece_congr (A : ExternallyGradedAlgebra.{v, v} F)
+theorem _root_.Stacks.ExternallyGradedAlgebra.finrank_piece_congr (A : ExternallyGradedAlgebra.{v, v} F)
     {i j : ℤ} (h : i = j) : Module.finrank F (A.piece i) = Module.finrank F (A.piece j) := by
   subst h
   rfl
@@ -217,7 +217,7 @@ structure ClassicalMotiveRealization where
   G : ChowMotiveCat k ⥤ GradedObject ℤ (ModuleCat.{v} F)
   /-- `G` is a functor of symmetric monoidal categories, for the Koszul sign rule. -/
   braided : letI : BraidedCategory (GradedObject ℤ (ModuleCat.{v} F)) :=
-    GradedObject.koszulBraidedCategory
+    CategoryTheory.GradedObject.koszulBraidedCategory
     G.Braided
   /-- `G` is additive. -/
   additive : G.Additive
@@ -372,7 +372,7 @@ theorem finrank_eq (X : (SmoothProjective k).FullSubcategory) (i : ℤ) :
 the generic monoidal structure of twisted Karoubi envelopes, as there (comparing morphisms over the
 two instance paths makes `isDefEq` unfold correspondences). -/
 attribute [-instance] ChowMotiveCat.monoidalCategory ChowMotiveCat.braidedCategory
-  ChowMotiveCat.symmetricCategory GradedCategory.TwistedKaroubi.monoidalCategoryStruct in
+  ChowMotiveCat.symmetricCategory CategoryTheory.GradedCategory.TwistedKaroubi.monoidalCategoryStruct in
 /-- A comparison `H^*(X) ≅ G(h(X))` with a monoidal functor `G` is *multiplicative* when it
 identifies the unit and the cup product of `H^*(X)` with the unit and multiplication that
 `G(h(X))` inherits, through the monoidal structure of `G`, from the commutative monoid `h(X)`
@@ -382,7 +382,7 @@ structure IsMultiplicative [G.Monoidal] : Prop where
   /-- The unit of `H^*(X)` is the image of `1 ∈ F = G(𝟏)⁰` under `G(η) : G(𝟏) ⟶ G(h(X))`. -/
   iso_one : ∀ X : (SmoothProjective k).FullSubcategory,
     E.iso X 0 (S.H X).one =
-      ((G.map η[GradedCategory.TwistedKaroubi.ofObj (R := ℚ)
+      ((G.map η[CategoryTheory.GradedCategory.TwistedKaroubi.ofObj (R := ℚ)
           (GradedCompositionData.Obj.mk ((SmoothProjective.toSchemeCat k).obj X) :
             CorrespondenceCategory k)]) 0).hom
         ((Functor.LaxMonoidal.ε G 0).hom
@@ -392,7 +392,7 @@ structure IsMultiplicative [G.Monoidal] : Prop where
   iso_mul : ∀ (X : (SmoothProjective k).FullSubcategory) (i j : ℤ) (a : (S.H X).piece i)
     (b : (S.H X).piece j),
     E.iso X (i + j) ((S.H X).mul i j a b) =
-      ((G.map μ[GradedCategory.TwistedKaroubi.ofObj (R := ℚ)
+      ((G.map μ[CategoryTheory.GradedCategory.TwistedKaroubi.ofObj (R := ℚ)
           (GradedCompositionData.Obj.mk ((SmoothProjective.toSchemeCat k).obj X) :
             CorrespondenceCategory k)]) (i + j)).hom
         (((Functor.LaxMonoidal.μ G _ _) (i + j)).hom

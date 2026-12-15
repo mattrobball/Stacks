@@ -164,7 +164,7 @@ is the one piece of infrastructure between the definition below and clauses (3),
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
@@ -210,7 +210,7 @@ def IsDegreeOneTwist (A : SheafGradedAlgebra S) (M : (relativeProj A).scheme.Mod
     Nonempty
       ((Scheme.Modules.pullback
             (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom).obj
-          (twistingSheaf (A.grading V) 1) ≅
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1) ≅
         (Scheme.Modules.pullback ((relativeProj A).toBase ⁻¹ᵁ V).ι).obj M)
 
 /-- **The degree-one piece of a twist datum is a degree-one twist.** The witness is
@@ -295,7 +295,7 @@ theorem isBasisNonvanishing_preimage_of_isDegreeOneTwist {A : SheafGradedAlgebra
       letI := TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin
         (A.grading V) (hgen V hV) 1
       Stacks.AmpleTheory.IsBasisNonvanishing (AlgebraicGeometry.Proj (A.grading V))
-        (twistingSheaf (A.grading V) 1)) :
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1)) :
     letI : IsInvertibleModule ((relativeProj A).toBase ⁻¹ᵁ V).toScheme
         ((modulePullback ((relativeProj A).toBase ⁻¹ᵁ V).ι.toLRSHom.toShHom).obj M) :=
       Stacks.InvertiblePullback.isInvertibleModule_pullback
@@ -303,14 +303,14 @@ theorem isBasisNonvanishing_preimage_of_isDegreeOneTwist {A : SheafGradedAlgebra
     Stacks.AmpleTheory.IsBasisNonvanishing ((relativeProj A).toBase ⁻¹ᵁ V).toScheme
       ((modulePullback ((relativeProj A).toBase ⁻¹ᵁ V).ι.toLRSHom.toShHom).obj M) := by
   have : IsInvertibleModule (AlgebraicGeometry.Proj (A.grading V))
-      (twistingSheaf (A.grading V) 1) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1) :=
     TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin
       (A.grading V) (hgen V hV) 1
   have : IsInvertibleModule ((relativeProj A).toBase ⁻¹ᵁ V).toScheme
       ((Scheme.Modules.pullback (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom).obj
-        (twistingSheaf (A.grading V) 1)) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1)) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback
-      (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom (twistingSheaf (A.grading V) 1)
+      (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1)
   exact Tag01VNChartBasis.isBasisNonvanishing_of_iso (hdt V hV).some
     (Tag01VNChartBasis.isBasisNonvanishing_pullback_iso
       (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV) _ hbasis)

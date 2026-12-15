@@ -138,15 +138,15 @@ theorem rightAcyclic_sections_pullback_of_isFlasque (F : X.Sheaf AddCommGrpCat.{
     (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
       ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
     [HasDerivedCategory.{w}
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
     [HasDerivedCategory.{w'} AddCommGrpCat.{u}]
     [EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of Z))]
     [((sectionsFunctor (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso
-        (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}))] :
-    (sectionsFunctor (TopCat.of Z)).rightAcyclic
-      ((TopCat.Sheaf.pullback AddCommGrpCat.{u} (Stacks.subsetInclusion X Z)).obj F) := by
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}))] :
+    (CategoryTheory.Functor.rightAcyclic (sectionsFunctor (TopCat.of Z))
+      ((TopCat.Sheaf.pullback AddCommGrpCat.{u} (Stacks.subsetInclusion X Z)).obj F)) := by
   have : CompactSpace Z := isCompact_iff_compactSpace.mp hZ
   have : T2Space Z := t2Space_coe_of_pairwiseSeparated hSep
   exact rightAcyclic_sections_of_isSoft _ (isSoft_pullback_of_isFlasque F hZ hSep)

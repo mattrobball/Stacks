@@ -77,6 +77,7 @@ used to discharge `henselian_half` (L2) and `residue_sepClosed_half` (L1).
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial IsLocalRing
 
 /-- **L0 (shared engine).** Let `g : R[X]` be monic and let `Ω` be any field extension of
@@ -494,7 +495,7 @@ lemma Polynomial.exists_isRoot_of_isNilpotent_eval {R : Type*} [CommRing R] (f :
       -- Newton step
       obtain ⟨u, huinv⟩ := hub.exists_right_inv
       set a₁ := b - f.eval b * u with ha₁def
-      obtain ⟨c, hc2⟩ := f.newton_one_step b u huinv
+      obtain ⟨c, hc2⟩ := (newton_one_step f b u huinv)
       -- a₁ - b = -(f.eval b * u), a multiple of f.eval b
       have hincr : a₁ - b = -(f.eval b * u) := by rw [ha₁def]; ring
       have hincr_mem : a₁ - b ∈ Ideal.span {f.eval b} := by
@@ -554,9 +555,11 @@ theorem henselianLocalRing_of_krullDimLE_zero (R : Type*) [CommRing R] [IsLocalR
   have hnil : IsNilpotent (f.eval a₀) :=
     KrullDimLE0.isNilpotent_of_mem_maximalIdeal R hfa₀
   -- Newton convergence (fact C) yields a root with `a - a₀` a multiple of `f.eval a₀`.
-  obtain ⟨a, hroot, hmem⟩ := f.exists_isRoot_of_isNilpotent_eval a₀ hnil hderiv
+  obtain ⟨a, hroot, hmem⟩ := (Stacks.Polynomial.exists_isRoot_of_isNilpotent_eval f a₀ hnil hderiv)
   refine ⟨a, hroot, ?_⟩
   -- `a - a₀ ∈ span {f.eval a₀} ⊆ m`, since `f.eval a₀ ∈ m` and `m` is an ideal.
   have hsub : Ideal.span {f.eval a₀} ≤ maximalIdeal R :=
     (Ideal.span_singleton_le_iff_mem _).mpr hfa₀
   exact hsub hmem
+end
+end Stacks

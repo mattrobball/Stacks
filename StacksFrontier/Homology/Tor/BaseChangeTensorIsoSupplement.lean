@@ -22,13 +22,15 @@ Results about the objects of `StacksFrontier.Homology.Tor.BaseChangeTensorIso` t
 imports beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.LeftDerivedByResolutions
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -110,3 +112,4 @@ end Consequences
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

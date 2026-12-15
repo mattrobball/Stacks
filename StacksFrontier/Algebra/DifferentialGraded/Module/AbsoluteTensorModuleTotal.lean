@@ -53,10 +53,11 @@ following the encoding of Tag 09JJ used throughout this chapter.
   double complex.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -289,3 +290,4 @@ def absModTotalIso (L : DifferentialGradedModule.{u, u, u} A)
 end DifferentialGraded
 
 end
+end Stacks

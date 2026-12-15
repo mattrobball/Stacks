@@ -94,7 +94,7 @@ transport.** Inverse image along an isomorphism of schemes is injective. -/
 theorem eq_of_comap_blowUpIso_hom_eq {I J : (AlgebraicGeometry.blowUp ℐ).IdealSheafData}
     (h : I.comap (Stacks.Blowup.blowUpIso ℐ).hom = J.comap (Stacks.Blowup.blowUpIso ℐ).hom) :
     I = J :=
-  Scheme.IdealSheafData.comap_injective (Stacks.Blowup.blowUpIso ℐ).hom h
+  AlgebraicGeometry.Scheme.IdealSheafData.comap_injective (Stacks.Blowup.blowUpIso ℐ).hom h
 
 /-- **An inequality of ideal sheaves on `AlgebraicGeometry.blowUp ℐ` may be checked after
 transport.** Inverse image along an isomorphism of schemes is monotone, and is inverted by
@@ -106,7 +106,7 @@ theorem le_of_comap_blowUpIso_hom_le {I J : (AlgebraicGeometry.blowUp ℐ).Ideal
         (inv (Stacks.Blowup.blowUpIso ℐ).hom) ≤
       (J.comap (Stacks.Blowup.blowUpIso ℐ).hom).comap (inv (Stacks.Blowup.blowUpIso ℐ).hom) :=
     Scheme.IdealSheafData.comap_mono _ h
-  rwa [Scheme.IdealSheafData.comap_comap_inv, Scheme.IdealSheafData.comap_comap_inv] at h'
+  rwa [AlgebraicGeometry.Scheme.IdealSheafData.comap_comap_inv, AlgebraicGeometry.Scheme.IdealSheafData.comap_comap_inv] at h'
 
 /-- **Transport along the comparison isomorphism reflects inequalities as well as implying
 them**: an inequality of ideal sheaves on `AlgebraicGeometry.blowUp ℐ` holds exactly when it

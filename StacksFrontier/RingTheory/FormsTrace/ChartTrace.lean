@@ -22,7 +22,7 @@ finitely generated stages glue (`Stacks.FormsTrace.exists_isFormsTrace_universal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra
 
 universe u
 

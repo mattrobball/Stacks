@@ -125,12 +125,13 @@ uniqueness argument.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -179,11 +180,12 @@ public theorem map_comp_app_comp_map {C D E : Type*} [Category* C] [Category* D]
 end StacksDraft.AdjunctionTranspose
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The three factors of `AlgebraicGeometry.derivedStalkAffineSectionsIso`, as an equation of
 morphisms rather than of isomorphisms. -/
-public theorem derivedStalkAffineSectionsIso_hom {A : CommRingCat.{u}} {Z : Scheme.{u}}
-    (i : Spec A ⟶ Z) (y : Spec A) (K : DerivedCategory Z.Modules)
+public theorem derivedStalkAffineSectionsIso_hom {A : CommRingCat.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : AlgebraicGeometry.Spec A ⟶ Z) (y : AlgebraicGeometry.Spec A) (K : DerivedCategory Z.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor Z.Modules n).obj K).IsQuasicoherent) :
     (derivedStalkAffineSectionsIso i y K hK).hom =
       (derivedTildeStalkIso A y).hom.app ((affineDerivedSections i).obj K) ≫
@@ -193,7 +195,7 @@ public theorem derivedStalkAffineSectionsIso_hom {A : CommRingCat.{u}} {Z : Sche
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **The chart identification of Stacks 0DJ8 (2), before taking derived sections.** On a chart,
 the morphism
@@ -205,29 +207,29 @@ derived Spec–Γ counit at `K|_U` pulled back to `Spec 𝒪_{X'}(U')`, and the 
 isomorphisms of Stacks 0D5S for the two factorizations of `Spec 𝒪_{X'}(U') ⟶ X`. -/
 public def sectionsBaseChangeTildeMap (ch : BaseChangeChart f g f' g')
     (K : DerivedCategory X.Modules) :
-    (tilde.functor ch.A').mapDerivedCategory.obj
+    (AlgebraicGeometry.tilde.functor ch.A').mapDerivedCategory.obj
         ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           ch.c.hom).functor.obj ((affineDerivedSections ch.incU).obj K)) ⟶
       (Stacks.Duality.derivedPullback ch.incU').obj
         ((Stacks.Duality.derivedPullback g').obj K) :=
   (affinePullbackComparison ch.A ch.A' ch.c).inv.app
       ((affineDerivedSections ch.incU).obj K) ≫
-    (Stacks.Duality.derivedPullback (Spec.map ch.c)).map
+    (Stacks.Duality.derivedPullback (AlgebraicGeometry.Spec.map ch.c)).map
       ((derivedTildeCompι ch.A).inv.app ((affineDerivedSections ch.incU).obj K)) ≫
-    (Stacks.Duality.derivedPullback (Spec.map ch.c)).map
+    (Stacks.Duality.derivedPullback (AlgebraicGeometry.Spec.map ch.c)).map
       ((derivedTildeGlobalSectionsAdjunction ch.A).val.counit.app
         ((Stacks.Duality.derivedPullback ch.incU).obj K)) ≫
-    (Stacks.Duality.derivedPullbackCompIso (Spec.map ch.c) ch.incU).hom.app K ≫
+    (Stacks.Duality.derivedPullbackCompIso (AlgebraicGeometry.Spec.map ch.c) ch.incU).hom.app K ≫
     eqToHom (congrArg
-      (fun t : Spec ch.A' ⟶ X => (Stacks.Duality.derivedPullback t).obj K) ch.wU'U.symm) ≫
+      (fun t : AlgebraicGeometry.Spec ch.A' ⟶ X => (Stacks.Duality.derivedPullback t).obj K) ch.wU'U.symm) ≫
     (Stacks.Duality.derivedPullbackCompIso ch.incU' g').inv.app K
 
 /-- `sectionsBaseChangeTildeMap` read on the left adjoint `derivedTilde ⋙ ι` of the derived
 Spec–Γ adjunction of Stacks 06Z0, which is the shape the triangle identity consumes. -/
 public def sectionsBaseChangeSheafMap (ch : BaseChangeChart f g f' g')
     (K : DerivedCategory X.Modules) :
-    (derivedTilde ch.A' ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec ch.A').Modules)
-          (SheafOfModules.isQuasicoherent (Spec ch.A').ringCatSheaf)).ι).obj
+    (derivedTilde ch.A' ⋙ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec ch.A').Modules)
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec ch.A').ringCatSheaf)).ι).obj
         ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           ch.c.hom).functor.obj ((affineDerivedSections ch.incU).obj K)) ⟶
       (Stacks.Duality.derivedPullback ch.incU').obj
@@ -244,7 +246,7 @@ public theorem sectionsBaseChangeMap_eq_unit_comp (ch : BaseChangeChart f g f' g
       (derivedTildeGlobalSectionsAdjunction ch.A').val.unit.app
           ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
             ch.c.hom).functor.obj ((affineDerivedSections ch.incU).obj K)) ≫
-        (derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).map (ch.sectionsBaseChangeSheafMap K) := by
+        (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec ch.A'))).map (ch.sectionsBaseChangeSheafMap K) := by
   dsimp only [sectionsBaseChangeMap, sectionsBaseChangeSheafMap, sectionsBaseChangeTildeMap]
   simp only [Functor.map_comp]
 
@@ -257,8 +259,8 @@ this is what removes both Spec–Γ factors from the comparison of the chart ide
 derived-pullback stalk comparison. -/
 public theorem derivedTilde_map_sectionsBaseChangeMap_comp_counit
     (ch : BaseChangeChart f g f' g') (K : DerivedCategory X.Modules) :
-    (derivedTilde ch.A' ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec ch.A').Modules)
-          (SheafOfModules.isQuasicoherent (Spec ch.A').ringCatSheaf)).ι).map
+    (derivedTilde ch.A' ⋙ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec ch.A').Modules)
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec ch.A').ringCatSheaf)).ι).map
           (ch.sectionsBaseChangeMap K) ≫
         (derivedTildeGlobalSectionsAdjunction ch.A').val.counit.app
           ((Stacks.Duality.derivedPullback ch.incU').obj
@@ -279,7 +281,7 @@ public theorem tilde_map_sectionsBaseChangeMap_comp_tildeDerivedSectionsIso
     (ch : BaseChangeChart f g f' g') (K : DerivedCategory X.Modules)
     (hK' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X'.Modules n).obj
       ((Stacks.Duality.derivedPullback g').obj K)).IsQuasicoherent) :
-    (tilde.functor ch.A').mapDerivedCategory.map (ch.sectionsBaseChangeMap K) ≫
+    (AlgebraicGeometry.tilde.functor ch.A').mapDerivedCategory.map (ch.sectionsBaseChangeMap K) ≫
         (tildeDerivedSectionsIso ch.incU' ((Stacks.Duality.derivedPullback g').obj K) hK').hom =
       ch.sectionsBaseChangeTildeMap K :=
   StacksDraft.AdjunctionTranspose.map_comp_inv_comp_counit_of_eq_unit_comp
@@ -299,7 +301,7 @@ left mentions only derived pullbacks, derived sheafification and the stalk compa
 public theorem extendScalars_map_sectionsBaseChangeMap_comp
     (ch : BaseChangeChart f g f' g') (K : DerivedCategory X.Modules)
     (hK' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X'.Modules n).obj
-      ((Stacks.Duality.derivedPullback g').obj K)).IsQuasicoherent) (y : Spec ch.A') :
+      ((Stacks.Duality.derivedPullback g').obj K)).IsQuasicoherent) (y : AlgebraicGeometry.Spec ch.A') :
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (specGermRingHom ch.A' y)).functor.map (ch.sectionsBaseChangeMap K) ≫
         (derivedStalkAffineSectionsIso ch.incU' y
@@ -323,3 +325,4 @@ end BaseChangeChart
 end AlgebraicGeometry
 
 end
+end Stacks

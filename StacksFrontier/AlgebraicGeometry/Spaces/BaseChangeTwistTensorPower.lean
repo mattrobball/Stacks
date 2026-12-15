@@ -19,18 +19,20 @@ ampleness theory of schemes.  This is how the sections of `ℒ_y^{⊗ d}` on the
 the proof of Stacks 0D3A are read as sections of the twist that Stacks 0D39 lifts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`p^*(𝒪_X ⊗ ℒ^{⊗ (d+1)})` read on `U` is `ℒ_U^{⊗ (d+1)}`.** -/
 theorem nonempty_restrictToChartScheme_unit_tensor_tensorPow_iso {X : AlgebraicSpaces B S hS}
@@ -49,7 +51,7 @@ theorem nonempty_restrictToChartScheme_unit_tensor_tensorPow_iso {X : AlgebraicS
       Stacks.Ample.tensorPowModule ((BigFppfOver.toScheme B S hS).obj U)
         (baseChangeModule B S hS L U p) ((d + 1 : ℕ) : ℤ)) := by
   let P : representedAlgebraicSpace B S hS U ⟶ X := ObjectProperty.homMk p
-  have hL : L.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertible B S hS X L
+  have hL : (SheafOfModules.IsQuasicoherentOnSite L) := isQuasicoherentOnSite_of_isInvertible B S hS X L
     (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ L ‹_›)
   have hpL := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS P L hL
   have hpO := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS P
@@ -133,3 +135,4 @@ end Invertible
 end AlgebraicGeometry.Space
 
 end
+end Stacks

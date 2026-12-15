@@ -136,7 +136,7 @@ theorem mapHomotopyCategoryPlusSingleNatIso_hom_app (n : ℤ) (X : C) :
 isomorphism.**  The unit of `RF` is a natural transformation, and right acyclicity of every
 object of `𝒜` for `F` says exactly that each of its components at a complex `M[0]` is
 invertible. -/
-def rightDerivedFunctorPlusUnitSingleNatIso (hF : ∀ M : C, F.rightAcyclic M) :
+def rightDerivedFunctorPlusUnitSingleNatIso (hF : ∀ M : C, (CategoryTheory.Functor.rightAcyclic F M)) :
     HomotopyCategory.Plus.singleFunctor C 0 ⋙
         F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ≅
       HomotopyCategory.Plus.singleFunctor C 0 ⋙
@@ -166,21 +166,21 @@ def rightDerivedFunctorPlusUnitSingleNatIso (hF : ∀ M : C, F.rightAcyclic M) :
 itself, naturally in the object.**  This is the natural-isomorphism form of
 `Stacks.Cohomology.LerayDegreewise.rightDerivedFunctorPlusSingleObjIso`: the bounded below
 right derived functor `RF` carries `M[0]` to `F(M)[0]`, naturally in `M`. -/
-def rightDerivedFunctorPlusSingleNatIso (hF : ∀ M : C, F.rightAcyclic M) :
+def rightDerivedFunctorPlusSingleNatIso (hF : ∀ M : C, (CategoryTheory.Functor.rightAcyclic F M)) :
     DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus ≅
       F ⋙ DerivedCategory.Plus.singleFunctor D 0 :=
-  Functor.isoWhiskerRight (Functor.singleFunctorPlusIsoCompQh (A := C) 0)
+  Functor.isoWhiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0)
       F.rightDerivedFunctorPlus ≪≫
     (rightDerivedFunctorPlusUnitSingleNatIso F hF).symm ≪≫
     Functor.isoWhiskerRight (mapHomotopyCategoryPlusSingleNatIso F 0)
       DerivedCategory.Plus.Qh ≪≫
-    Functor.isoWhiskerLeft F (Functor.singleFunctorPlusIsoCompQh (A := D) 0).symm
+    Functor.isoWhiskerLeft F (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := D) 0).symm
 
 omit [EnoughInjectives D] in
 /-- The components of
 `Stacks.Cohomology.LerayDegreewise.rightDerivedFunctorPlusSingleNatIso` are the object-level
 isomorphisms `Stacks.Cohomology.LerayDegreewise.rightDerivedFunctorPlusSingleObjIso`. -/
-theorem rightDerivedFunctorPlusSingleNatIso_hom_app (hF : ∀ M : C, F.rightAcyclic M) (M : C) :
+theorem rightDerivedFunctorPlusSingleNatIso_hom_app (hF : ∀ M : C, (CategoryTheory.Functor.rightAcyclic F M)) (M : C) :
     (rightDerivedFunctorPlusSingleNatIso F hF).hom.app M =
       (rightDerivedFunctorPlusSingleObjIso F M (hF M)).hom :=
   rfl
@@ -192,8 +192,8 @@ acyclic for `G`, and every object of `𝒜` is right acyclic for `F`, then
 `R ⁿ(G ∘ F) ≅ F ⋙ R ⁿG` as functors `𝒜 ⥤ 𝒞`, in every degree `n`.  This is the
 natural-isomorphism form of
 `Stacks.Cohomology.LerayDegreewise.rightDerivedCompObjIso`. -/
-def rightDerivedCompNatIso (hFG : ∀ I : C, Injective I → G.rightAcyclic (F.obj I))
-    (hF : ∀ M : C, F.rightAcyclic M) (n : ℕ) :
+def rightDerivedCompNatIso (hFG : ∀ I : C, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    (hF : ∀ M : C, (CategoryTheory.Functor.rightAcyclic F M)) (n : ℕ) :
     (F ⋙ G).rightDerived n ≅ F ⋙ G.rightDerived n :=
   Stacks.DerivedIndexing.rightDerivedIso (F ⋙ G) n ≪≫
     Functor.isoWhiskerRight
@@ -211,8 +211,8 @@ comparison.**  Its component at an object `M` is
 `Stacks.Cohomology.LerayDegreewise.rightDerivedCompObjIso` at `M`, so every consumer of the
 object-level isomorphism may use the natural one. -/
 theorem rightDerivedCompNatIso_hom_app
-    (hFG : ∀ I : C, Injective I → G.rightAcyclic (F.obj I))
-    (hF : ∀ M : C, F.rightAcyclic M) (n : ℕ) (M : C) :
+    (hFG : ∀ I : C, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    (hF : ∀ M : C, (CategoryTheory.Functor.rightAcyclic F M)) (n : ℕ) (M : C) :
     (rightDerivedCompNatIso F G hFG hF n).hom.app M =
       (rightDerivedCompObjIso F G hFG M (hF M) n).hom :=
   rfl

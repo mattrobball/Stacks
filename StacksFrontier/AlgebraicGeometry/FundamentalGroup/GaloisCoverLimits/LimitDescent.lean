@@ -57,42 +57,44 @@ projection `Z ⟶ Vᵢ`.
 * [Stacks Project, Tag 081E](https://stacks.math.columbia.edu/tag/081E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GaloisCoverLimits
 
-variable {K : Type u} [Category.{u} K] (F : K ⥤ Scheme.{u}) (a : Cone F)
+variable {K : Type u} [Category.{u} K] (F : K ⥤ AlgebraicGeometry.Scheme.{u}) (a : Cone F)
 
 /-- The morphism from the vertex of a square over the limit to the base change of its right
 edge to a later stage. -/
-def stageLift {l d : K} (e : d ⟶ l) {W V : Scheme.{u}} (v : V ⟶ F.obj l) (P : W ⟶ V)
+def stageLift {l d : K} (e : d ⟶ l) {W V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) (P : W ⟶ V)
     (h : W ⟶ a.pt) (hP : P ≫ v = h ≫ a.π.app l) : W ⟶ pullback (F.map e) v :=
   pullback.lift (h ≫ a.π.app d) P (by rw [Category.assoc, a.w e, hP])
 
 /-- The first projection of `stageLift` is the composite of `h` with the projection of the limit
 to the later stage. -/
 @[reassoc (attr := simp)]
-theorem stageLift_fst {l d : K} (e : d ⟶ l) {W V : Scheme.{u}} (v : V ⟶ F.obj l) (P : W ⟶ V)
+theorem stageLift_fst {l d : K} (e : d ⟶ l) {W V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) (P : W ⟶ V)
     (h : W ⟶ a.pt) (hP : P ≫ v = h ≫ a.π.app l) :
     stageLift F a e v P h hP ≫ pullback.fst (F.map e) v = h ≫ a.π.app d :=
   pullback.lift_fst _ _ _
 
 /-- The second projection of `stageLift` is `P`. -/
 @[reassoc (attr := simp)]
-theorem stageLift_snd {l d : K} (e : d ⟶ l) {W V : Scheme.{u}} (v : V ⟶ F.obj l) (P : W ⟶ V)
+theorem stageLift_snd {l d : K} (e : d ⟶ l) {W V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) (P : W ⟶ V)
     (h : W ⟶ a.pt) (hP : P ≫ v = h ≫ a.π.app l) :
     stageLift F a e v P h hP ≫ pullback.snd (F.map e) v = P :=
   pullback.lift_snd _ _ _
 
 /-- A square over the base change `pullback.fst f v` is cartesian once its composite with
 `pullback.snd f v` is cartesian over `v`. -/
-private theorem isPullback_pullback_fst_of_comp_snd {X V Z A W : Scheme.{u}} {f : X ⟶ Z}
+private theorem isPullback_pullback_fst_of_comp_snd {X V Z A W : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Z}
     {v : V ⟶ Z} {s : A ⟶ X} {r : W ⟶ A} {m : W ⟶ pullback f v}
     (hm : m ≫ pullback.fst f v = r ≫ s) (ho : IsPullback (m ≫ pullback.snd f v) r v (s ≫ f)) :
     IsPullback m r (pullback.fst f v) s :=
@@ -100,7 +102,7 @@ private theorem isPullback_pullback_fst_of_comp_snd {X V Z A W : Scheme.{u}} {f 
 
 /-- A cartesian square over the limit restricts to a cartesian square over every later
 stage. -/
-theorem isPullback_stageLift {l d : K} (e : d ⟶ l) {W V : Scheme.{u}} (v : V ⟶ F.obj l)
+theorem isPullback_stageLift {l d : K} (e : d ⟶ l) {W V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l)
     (P : W ⟶ V) (h : W ⟶ a.pt) (hP : IsPullback P h v (a.π.app l)) :
     IsPullback (stageLift F a e v P h hP.w) h (pullback.fst (F.map e) v) (a.π.app d) :=
   isPullback_pullback_fst_of_comp_snd (stageLift_fst F a e v P h hP.w)
@@ -108,20 +110,20 @@ theorem isPullback_stageLift {l d : K} (e : d ⟶ l) {W V : Scheme.{u}} (v : V �
 
 /-- If the projections of the system are flat and surjective, the projection from a cartesian
 square over the limit to a stage is an epimorphism. -/
-theorem epi_stageLift [∀ i, Flat (a.π.app i)] [∀ i, Surjective (a.π.app i)]
-    {l d : K} (e : d ⟶ l) {W V : Scheme.{u}} (v : V ⟶ F.obj l) (P : W ⟶ V) (h : W ⟶ a.pt)
+theorem epi_stageLift [∀ i, AlgebraicGeometry.Flat (a.π.app i)] [∀ i, AlgebraicGeometry.Surjective (a.π.app i)]
+    {l d : K} (e : d ⟶ l) {W V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) (P : W ⟶ V) (h : W ⟶ a.pt)
     (hP : IsPullback P h v (a.π.app l)) : Epi (stageLift F a e v P h hP.w) := by
   have hpb := isPullback_stageLift F a e v P h hP
-  have h₁ : Flat (stageLift F a e v P h hP.w) :=
+  have h₁ : AlgebraicGeometry.Flat (stageLift F a e v P h hP.w) :=
     MorphismProperty.of_isPullback hpb.flip inferInstance
-  have h₂ : Surjective (stageLift F a e v P h hP.w) :=
+  have h₂ : AlgebraicGeometry.Surjective (stageLift F a e v P h hP.w) :=
     MorphismProperty.of_isPullback hpb.flip inferInstance
-  exact Flat.epi_of_flat_of_surjective _
+  exact AlgebraicGeometry.Flat.epi_of_flat_of_surjective _
 
 /-- The projection from the base change of `V` to a later stage onto its base change to an
 earlier one. -/
 def stageTransfer {l j d : K} (e : j ⟶ l) (e₂ : d ⟶ l) (k : d ⟶ j) (hk : k ≫ e = e₂)
-    {V : Scheme.{u}} (v : V ⟶ F.obj l) : pullback (F.map e₂) v ⟶ pullback (F.map e) v :=
+    {V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) : pullback (F.map e₂) v ⟶ pullback (F.map e) v :=
   pullback.lift (pullback.fst _ _ ≫ F.map k) (pullback.snd _ _) (by
     rw [Category.assoc, ← F.map_comp, hk, pullback.condition])
 
@@ -129,21 +131,21 @@ def stageTransfer {l j d : K} (e : j ⟶ l) (e₂ : d ⟶ l) (k : d ⟶ j) (hk :
 morphism `F.map k`. -/
 @[reassoc (attr := simp)]
 theorem stageTransfer_fst {l j d : K} (e : j ⟶ l) (e₂ : d ⟶ l) (k : d ⟶ j) (hk : k ≫ e = e₂)
-    {V : Scheme.{u}} (v : V ⟶ F.obj l) :
+    {V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) :
     stageTransfer F e e₂ k hk v ≫ pullback.fst (F.map e) v = pullback.fst (F.map e₂) v ≫ F.map k :=
   pullback.lift_fst _ _ _
 
 /-- The second projection of `stageTransfer` is the second projection. -/
 @[reassoc (attr := simp)]
 theorem stageTransfer_snd {l j d : K} (e : j ⟶ l) (e₂ : d ⟶ l) (k : d ⟶ j) (hk : k ≫ e = e₂)
-    {V : Scheme.{u}} (v : V ⟶ F.obj l) :
+    {V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) :
     stageTransfer F e e₂ k hk v ≫ pullback.snd (F.map e) v = pullback.snd (F.map e₂) v :=
   pullback.lift_snd _ _ _
 
 /-- Transferring in two steps is transferring along the composite. -/
 theorem stageTransfer_comp {l j d₁ d₂ : K} (e : j ⟶ l) (e₁ : d₁ ⟶ l) (e₂ : d₂ ⟶ l)
     (k₀ : d₁ ⟶ j) (hk₀ : k₀ ≫ e = e₁) (k₁ : d₂ ⟶ d₁) (hk₁ : k₁ ≫ e₁ = e₂)
-    (hk : (k₁ ≫ k₀) ≫ e = e₂) {V : Scheme.{u}} (v : V ⟶ F.obj l) :
+    (hk : (k₁ ≫ k₀) ≫ e = e₂) {V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) :
     stageTransfer F e e₂ (k₁ ≫ k₀) hk v =
       stageTransfer F e₁ e₂ k₁ hk₁ v ≫ stageTransfer F e e₁ k₀ hk₀ v := by
   apply pullback.hom_ext
@@ -152,7 +154,7 @@ theorem stageTransfer_comp {l j d₁ d₂ : K} (e : j ⟶ l) (e₁ : d₁ ⟶ l)
 
 /-- The base change to a later stage is the base change of the base change to an earlier one. -/
 theorem isPullback_stageTransfer {l j d : K} (e : j ⟶ l) (e₂ : d ⟶ l) (k : d ⟶ j)
-    (hk : k ≫ e = e₂) {V : Scheme.{u}} (v : V ⟶ F.obj l) :
+    (hk : k ≫ e = e₂) {V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) :
     IsPullback (stageTransfer F e e₂ k hk v) (pullback.fst (F.map e₂) v)
       (pullback.fst (F.map e) v) (F.map k) :=
   isPullback_pullback_fst_of_comp_snd (stageTransfer_fst F e e₂ k hk v) (by
@@ -161,7 +163,7 @@ theorem isPullback_stageTransfer {l j d : K} (e : j ⟶ l) (e₂ : d ⟶ l) (k :
 
 /-- The base change to a later stage of an endomorphism of a base change of `V`. -/
 def laterEndo {l j d : K} (e : j ⟶ l) (e₂ : d ⟶ l) (k : d ⟶ j) (hk : k ≫ e = e₂)
-    {V : Scheme.{u}} (v : V ⟶ F.obj l) (χ : pullback (F.map e) v ⟶ pullback (F.map e) v)
+    {V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l) (χ : pullback (F.map e) v ⟶ pullback (F.map e) v)
     (hχ : χ ≫ pullback.fst (F.map e) v = pullback.fst (F.map e) v) :
     pullback (F.map e₂) v ⟶ pullback (F.map e₂) v :=
   pullback.lift (pullback.fst _ _) (stageTransfer F e e₂ k hk v ≫ χ ≫ pullback.snd _ _) (by
@@ -171,7 +173,7 @@ def laterEndo {l j d : K} (e : j ⟶ l) (e₂ : d ⟶ l) (k : d ⟶ j) (hk : k �
 section LaterEndo
 
 variable {l j d : K} (e : j ⟶ l) (e₂ : d ⟶ l) (k : d ⟶ j) (hk : k ≫ e = e₂)
-  {V : Scheme.{u}} (v : V ⟶ F.obj l)
+  {V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l)
 
 /-- The base change `laterEndo` of an endomorphism is a morphism over the later stage. -/
 @[reassoc (attr := simp)]
@@ -222,7 +224,7 @@ theorem laterEndo_id (h : 𝟙 _ ≫ pullback.fst (F.map e) v = pullback.fst (F.
 /-- The projection from a square over the limit to a later stage, followed by the transfer, is
 the projection to the earlier stage. -/
 @[reassoc (attr := simp)]
-theorem stageLift_stageTransfer {W : Scheme.{u}} (P : W ⟶ V) (h : W ⟶ a.pt)
+theorem stageLift_stageTransfer {W : AlgebraicGeometry.Scheme.{u}} (P : W ⟶ V) (h : W ⟶ a.pt)
     (hP : P ≫ v = h ≫ a.π.app l) :
     stageLift F a e₂ v P h hP ≫ stageTransfer F e e₂ k hk v = stageLift F a e v P h hP := by
   apply pullback.hom_ext
@@ -231,7 +233,7 @@ theorem stageLift_stageTransfer {W : Scheme.{u}} (P : W ⟶ V) (h : W ⟶ a.pt)
 
 /-- An endomorphism intertwined with an endomorphism over the limit stays so after base change
 to a later stage. -/
-theorem stageLift_laterEndo {W : Scheme.{u}} (P : W ⟶ V) (h : W ⟶ a.pt)
+theorem stageLift_laterEndo {W : AlgebraicGeometry.Scheme.{u}} (P : W ⟶ V) (h : W ⟶ a.pt)
     (hP : P ≫ v = h ≫ a.π.app l) (ψ : W ⟶ W) (hψ : ψ ≫ h = h)
     (χ : pullback (F.map e) v ⟶ pullback (F.map e) v)
     (hχ : χ ≫ pullback.fst (F.map e) v = pullback.fst (F.map e) v)
@@ -246,7 +248,7 @@ theorem stageLift_laterEndo {W : Scheme.{u}} (P : W ⟶ V) (h : W ⟶ a.pt)
 end LaterEndo
 
 /-- Passing an intertwined endomorphism from one stage to a later one. -/
-theorem exists_endo_of_later {l j d : K} (e : j ⟶ l) (e' : d ⟶ j) {W V : Scheme.{u}}
+theorem exists_endo_of_later {l j d : K} (e : j ⟶ l) (e' : d ⟶ j) {W V : AlgebraicGeometry.Scheme.{u}}
     (v : V ⟶ F.obj l) (P : W ⟶ V) (h : W ⟶ a.pt) (hP : P ≫ v = h ≫ a.π.app l)
     (ψ : W ⟶ W) (hψ : ψ ≫ h = h)
     (χ : pullback (F.map e) v ⟶ pullback (F.map e) v)
@@ -260,7 +262,7 @@ theorem exists_endo_of_later {l j d : K} (e : j ⟶ l) (e' : d ⟶ j) {W V : Sch
 
 /-- The projection from a cartesian square over the limit to a stage factors through the
 isomorphism with the base change of the limit and the base change cone. -/
-private theorem stageLift_eq_isoPullback_hom_comp (l : K) {W V : Scheme.{u}} (v : V ⟶ F.obj l)
+private theorem stageLift_eq_isoPullback_hom_comp (l : K) {W V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l)
     (P : W ⟶ V) (h : W ⟶ a.pt) (hP : IsPullback P h v (a.π.app l)) (j : Over l) :
     stageLift F a j.hom v P h hP.w =
       hP.flip.isoPullback.hom ≫ (Scheme.baseChangeCone F l (Over.mk v) a).π.app j := by
@@ -275,7 +277,7 @@ private theorem stageLift_eq_isoPullback_hom_comp (l : K) {W V : Scheme.{u}} (v 
   · rw [stageLift_fst, Category.assoc, hπ₁, ← Category.assoc, hP.flip.isoPullback_hom_fst]
   · rw [stageLift_snd, Category.assoc, hπ₂, hP.flip.isoPullback_hom_snd]
 
-variable [IsCofiltered K] [∀ {i j : K} (g : i ⟶ j), IsAffineHom (F.map g)]
+variable [IsCofiltered K] [∀ {i j : K} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (F.map g)]
   [∀ i, CompactSpace (F.obj i)] [∀ i, QuasiSeparatedSpace (F.obj i)]
 
 /-- **Endomorphisms over the limit descend.** Let `W ⟶ a.pt` be the base change of a
@@ -283,8 +285,8 @@ quasi-compact and quasi-separated scheme `V` locally of finite presentation over
 An endomorphism `ψ` of `W` over `a.pt` comes from an endomorphism of the base change of `V` to
 every stage below some stage `j`: the projection to that base change intertwines them. -/
 @[ega "IV 8.8.3" "special case"]
-theorem exists_endo_descent (ha : IsLimit a) (l : K) {W V : Scheme.{u}} (v : V ⟶ F.obj l)
-    [LocallyOfFinitePresentation v] [QuasiCompact v] [QuasiSeparated v]
+theorem exists_endo_descent (ha : IsLimit a) (l : K) {W V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l)
+    [AlgebraicGeometry.LocallyOfFinitePresentation v] [AlgebraicGeometry.QuasiCompact v] [AlgebraicGeometry.QuasiSeparated v]
     (P : W ⟶ V) (h : W ⟶ a.pt) (hP : IsPullback P h v (a.π.app l))
     (ψ : W ⟶ W) (hψ : ψ ≫ h = h) :
     ∃ (j : K) (e : j ⟶ l), ∀ (d : K) (e'' : d ⟶ l) (e' : d ⟶ j), e' ≫ e = e'' →
@@ -295,14 +297,14 @@ theorem exists_endo_descent (ha : IsLimit a) (l : K) {W V : Scheme.{u}} (v : V �
   let G := Scheme.baseChangeDiagram F l X
   let c := Scheme.baseChangeCone F l X a
   have hc : IsLimit c := Scheme.isLimitBaseChangeCone F l X a ha
-  have hGaff {j k : Over l} (g : j ⟶ k) : IsAffineHom (G.map g) :=
+  have hGaff {j k : Over l} (g : j ⟶ k) : AlgebraicGeometry.IsAffineHom (G.map g) :=
     Scheme.isAffineHom_baseChangeDiagram_map F l X g
   have hGc : ∀ j : Over l, CompactSpace (G.obj j) := fun j ↦
-    inferInstanceAs (CompactSpace (pullback (F.map j.hom) v : Scheme.{u}))
+    inferInstanceAs (CompactSpace (pullback (F.map j.hom) v : AlgebraicGeometry.Scheme.{u}))
   have hGq : ∀ j : Over l, QuasiSeparatedSpace (G.obj j) := fun j ↦
-    have : QuasiSeparatedSpace (pullback (F.map j.hom) v : Scheme.{u}) :=
-      quasiSeparatedSpace_of_quasiSeparated (pullback.fst (F.map j.hom) v)
-    inferInstanceAs (QuasiSeparatedSpace (pullback (F.map j.hom) v : Scheme.{u}))
+    have : QuasiSeparatedSpace (pullback (F.map j.hom) v : AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst (F.map j.hom) v)
+    inferInstanceAs (QuasiSeparatedSpace (pullback (F.map j.hom) v : AlgebraicGeometry.Scheme.{u}))
   let ι : W ≅ pullback (a.π.app l) v := hP.flip.isoPullback
   have hι₂' : ι.inv ≫ P = pullback.snd (a.π.app l) v := hP.flip.isoPullback_inv_snd
   have hsv : pullback.snd (a.π.app l) v ≫ v = (ι.inv ≫ ψ ≫ P) ≫ v := by
@@ -312,7 +314,7 @@ theorem exists_endo_descent (ha : IsLimit a) (l : K) {W V : Scheme.{u}} (v : V �
       (Functor.const (Over l)).map ((ι.inv ≫ ψ ≫ P) ≫ v) := by
     ext j
     exact (Scheme.baseChangeCone_π_snd_assoc F l X a j v).trans hsv
-  obtain ⟨j, b, hb₁, hb₂⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation G
+  obtain ⟨j, b, hb₁, hb₂⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation G
     (Scheme.baseChangeStructureMap F l X) v c hc (ι.inv ≫ ψ ≫ P) hcone
   let πj : pullback (a.π.app l) v ⟶ pullback (F.map j.hom) v := c.π.app j
   let b' : pullback (F.map j.hom) v ⟶ V := b
@@ -335,7 +337,7 @@ theorem exists_endo_descent (ha : IsLimit a) (l : K) {W V : Scheme.{u}} (v : V �
 
 /-- The group action on a finite étale cover determined by endomorphisms satisfying the group
 laws. -/
-def actionOfEndos {T : Scheme.{u}} (V : FiniteEtaleOver T) {G : Type v} [Group G]
+def actionOfEndos {T : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver T) {G : Type v} [Group G]
     (χ : G → (V.left ⟶ V.left)) (hw : ∀ x, χ x ≫ V.hom = V.hom) (h1 : χ 1 = 𝟙 _)
     (hmul : ∀ x y, χ (x * y) = χ y ≫ χ x) : G →* Aut V :=
   (Aut.unitsEndEquivAut V).toMonoidHom.comp
@@ -345,7 +347,7 @@ def actionOfEndos {T : Scheme.{u}} (V : FiniteEtaleOver T) {G : Type v} [Group G
         map_mul' := fun x y ↦ End.ext (MorphismProperty.Over.Hom.ext (hmul x y)) })
 
 /-- The automorphism `actionOfEndos V χ hw h1 hmul x` has underlying morphism `χ x`. -/
-theorem actionOfEndos_hom_left {T : Scheme.{u}} (V : FiniteEtaleOver T) {G : Type v} [Group G]
+theorem actionOfEndos_hom_left {T : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver T) {G : Type v} [Group G]
     (χ : G → (V.left ⟶ V.left)) (hw : ∀ x, χ x ≫ V.hom = V.hom) (h1 : χ 1 = 𝟙 _)
     (hmul : ∀ x y, χ (x * y) = χ y ≫ χ x) (x : G) :
     (actionOfEndos V χ hw h1 hmul x).asIso.hom.left = χ x :=
@@ -355,8 +357,8 @@ omit [∀ i, QuasiSeparatedSpace (F.obj i)] in
 /-- **Equalities over the limit hold at a later stage.** Two endomorphisms of the base change of
 `V` to a stage which agree after composing with the projection from the square over the limit
 have equal base changes to every stage below some stage. -/
-theorem exists_laterEndo_eq (ha : IsLimit a) (l : K) {W V : Scheme.{u}} (v : V ⟶ F.obj l)
-    [LocallyOfFiniteType v] [QuasiCompact v]
+theorem exists_laterEndo_eq (ha : IsLimit a) (l : K) {W V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l)
+    [AlgebraicGeometry.LocallyOfFiniteType v] [AlgebraicGeometry.QuasiCompact v]
     (P : W ⟶ V) (h : W ⟶ a.pt) (hP : IsPullback P h v (a.π.app l)) (jj : Over l)
     (χ₁ χ₂ : pullback (F.map jj.hom) v ⟶ pullback (F.map jj.hom) v)
     (h₁ : χ₁ ≫ pullback.fst (F.map jj.hom) v = pullback.fst (F.map jj.hom) v)
@@ -369,10 +371,10 @@ theorem exists_laterEndo_eq (ha : IsLimit a) (l : K) {W V : Scheme.{u}} (v : V �
   let G := Scheme.baseChangeDiagram F l X
   let c := Scheme.baseChangeCone F l X a
   have hc : IsLimit c := Scheme.isLimitBaseChangeCone F l X a ha
-  have hGaff {j k : Over l} (g : j ⟶ k) : IsAffineHom (G.map g) :=
+  have hGaff {j k : Over l} (g : j ⟶ k) : AlgebraicGeometry.IsAffineHom (G.map g) :=
     Scheme.isAffineHom_baseChangeDiagram_map F l X g
   have hGc : ∀ j : Over l, CompactSpace (G.obj j) := fun j ↦
-    inferInstanceAs (CompactSpace (pullback (F.map j.hom) v : Scheme.{u}))
+    inferInstanceAs (CompactSpace (pullback (F.map j.hom) v : AlgebraicGeometry.Scheme.{u}))
   let ι : W ≅ pullback (a.π.app l) v := hP.flip.isoPullback
   let πj : pullback (a.π.app l) v ⟶ pullback (F.map jj.hom) v := c.π.app jj
   have hsl : stageLift F a jj.hom v P h hP.w = ι.hom ≫ πj :=
@@ -388,7 +390,7 @@ theorem exists_laterEndo_eq (ha : IsLimit a) (l : K) {W V : Scheme.{u}} (v : V �
         (χ ≫ pullback.snd (F.map jj.hom) v) ≫ v := by
     change pullback.snd (F.map jj.hom) v ≫ v = (χ ≫ pullback.snd (F.map jj.hom) v) ≫ v
     rw [Category.assoc, ← pullback.condition, ← Category.assoc, hχ]
-  obtain ⟨m, hm, hmeq⟩ := Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType G
+  obtain ⟨m, hm, hmeq⟩ := AlgebraicGeometry.Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType G
     (Scheme.baseChangeStructureMap F l X) v c hc (χ₁ ≫ pullback.snd (F.map jj.hom) v)
     (χ₂ ≫ pullback.snd (F.map jj.hom) v) (hw χ₁ h₁) (hw χ₂ h₂) hab
   let Gm : pullback (F.map m.hom) v ⟶ pullback (F.map jj.hom) v := G.map hm
@@ -416,8 +418,8 @@ theorem exists_laterEndo_eq (ha : IsLimit a) (l : K) {W V : Scheme.{u}} (v : V �
 `W ⟶ a.pt` of a quasi-compact and quasi-separated scheme `V` locally of finite presentation over
 a stage, by endomorphisms over `a.pt`, comes from an action by endomorphisms of the base change of
 `V` to a later stage, intertwined by the projection. -/
-private theorem exists_endos_descent (ha : IsLimit a) (l : K) {W V : Scheme.{u}} (v : V ⟶ F.obj l)
-    [LocallyOfFinitePresentation v] [QuasiCompact v] [QuasiSeparated v]
+private theorem exists_endos_descent (ha : IsLimit a) (l : K) {W V : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ F.obj l)
+    [AlgebraicGeometry.LocallyOfFinitePresentation v] [AlgebraicGeometry.QuasiCompact v] [AlgebraicGeometry.QuasiSeparated v]
     (P : W ⟶ V) (h : W ⟶ a.pt) (hP : IsPullback P h v (a.π.app l))
     {G : Type v} [Group G] [Finite G] (ψ : G → (W ⟶ W)) (hψ : ∀ g, ψ g ≫ h = h)
     (h1 : ψ 1 = 𝟙 _) (hmul : ∀ x y, ψ (x * y) = ψ y ≫ ψ x) :
@@ -473,30 +475,30 @@ private theorem exists_isIso_baseChange_galoisCoverComparisonOver (ha : IsLimit 
       IsIso ((Over.pullback (F.map g)).map (galoisCoverComparisonOver V.hom act)).left := by
   have hσA : finiteEtale (Limits.Sigma.desc fun _ : G ↦ V.hom) :=
     Stacks.FundamentalGroup.finiteEtale_sigmaDesc fun _ ↦ V.prop
-  have : IsFinite (Limits.Sigma.desc fun _ : G ↦ V.hom) := hσA.1
-  have : Etale (Limits.Sigma.desc fun _ : G ↦ V.hom) := hσA.2
-  have : IsFinite V.hom := V.prop.1
-  have : Etale V.hom := V.prop.2
+  have : AlgebraicGeometry.IsFinite (Limits.Sigma.desc fun _ : G ↦ V.hom) := hσA.1
+  have : AlgebraicGeometry.Etale (Limits.Sigma.desc fun _ : G ↦ V.hom) := hσA.2
+  have : AlgebraicGeometry.IsFinite V.hom := V.prop.1
+  have : AlgebraicGeometry.Etale V.hom := V.prop.2
   have : CompactSpace ((Functor.fromPUnit (F.obj i)).obj V.right) :=
     inferInstanceAs (CompactSpace (F.obj i))
   have : QuasiSeparatedSpace ((Functor.fromPUnit (F.obj i)).obj V.right) :=
     inferInstanceAs (QuasiSeparatedSpace (F.obj i))
   have : CompactSpace (Over.mk (X := F.obj i) (Limits.Sigma.desc fun _ : G ↦ V.hom)).left :=
-    QuasiCompact.compactSpace_of_compactSpace (Limits.Sigma.desc fun _ : G ↦ V.hom)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (Limits.Sigma.desc fun _ : G ↦ V.hom)
   have : QuasiSeparatedSpace (Over.mk (X := F.obj i) (Limits.Sigma.desc fun _ : G ↦ V.hom)).left :=
-    quasiSeparatedSpace_of_quasiSeparated (Limits.Sigma.desc fun _ : G ↦ V.hom)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (Limits.Sigma.desc fun _ : G ↦ V.hom)
   have : CompactSpace (Over.mk (X := F.obj i) (pullback.fst V.hom V.hom ≫ V.hom)).left :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst V.hom V.hom ≫ V.hom)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst V.hom V.hom ≫ V.hom)
   have : QuasiSeparatedSpace (Over.mk (X := F.obj i) (pullback.fst V.hom V.hom ≫ V.hom)).left :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst V.hom V.hom ≫ V.hom)
-  have : Etale (galoisCoverComparisonOver V.hom act).left := by
-    have : Etale ((galoisCoverComparisonOver V.hom act).left ≫
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst V.hom V.hom ≫ V.hom)
+  have : AlgebraicGeometry.Etale (galoisCoverComparisonOver V.hom act).left := by
+    have : AlgebraicGeometry.Etale ((galoisCoverComparisonOver V.hom act).left ≫
         pullback.fst V.hom V.hom ≫ V.hom) := by
-      change Etale (Stacks.Descent.galoisCoverComparison V.hom act ≫
+      change AlgebraicGeometry.Etale (Stacks.Descent.galoisCoverComparison V.hom act ≫
         pullback.fst V.hom V.hom ≫ V.hom)
       rw [galoisCoverComparison_fst_comp]
       infer_instance
-    exact Etale.of_comp _ (pullback.fst V.hom V.hom ≫ V.hom)
+    exact AlgebraicGeometry.Etale.of_comp _ (pullback.fst V.hom V.hom ≫ V.hom)
   exact exists_isIso_baseChange_of_isIso_limitBaseChange F a ha i
     (Over.mk (X := F.obj i) (Limits.Sigma.desc fun _ : G ↦ V.hom))
     (Over.mk (X := F.obj i) (pullback.fst V.hom V.hom ≫ V.hom))
@@ -509,7 +511,7 @@ private theorem exists_torsor_model_of_endos (ha : IsLimit a) {G : Type v} [Grou
     (Z : FiniteEtaleOver a.pt) (aZ : Gᵐᵒᵖ →* Aut Z)
     [IsIso (Stacks.Descent.galoisCoverComparison Z.hom
       (((MorphismProperty.Over.forget finiteEtale ⊤ _).mapAut Z).comp aZ))]
-    {l T : K} {Y : Scheme.{u}} (v : Y ⟶ F.obj l) [IsFinite v] [Etale v] (P : Z.left ⟶ Y)
+    {l T : K} {Y : AlgebraicGeometry.Scheme.{u}} (v : Y ⟶ F.obj l) [AlgebraicGeometry.IsFinite v] [AlgebraicGeometry.Etale v] (P : Z.left ⟶ Y)
     (hP : IsPullback P Z.hom v (a.π.app l)) (eT : T ⟶ l)
     (χT : Gᵐᵒᵖ → (pullback (F.map eT) v ⟶ pullback (F.map eT) v))
     (hχT₁ : ∀ g, χT g ≫ pullback.fst (F.map eT) v = pullback.fst (F.map eT) v)
@@ -572,8 +574,8 @@ theorem exists_torsor_model (ha : IsLimit a) {G : Type v} [Group G] [Finite G]
         IsIso (Stacks.Descent.galoisCoverComparison V.hom
           (((MorphismProperty.Over.forget finiteEtale ⊤ _).mapAut V).comp act)) := by
   obtain ⟨l, B, ⟨eB⟩⟩ := exists_finiteEtale_model F a ha Z
-  have hB₁ : IsFinite B.hom := B.prop.1
-  have hB₂ : Etale B.hom := B.prop.2
+  have hB₁ : AlgebraicGeometry.IsFinite B.hom := B.prop.1
+  have hB₂ : AlgebraicGeometry.Etale B.hom := B.prop.2
   let φ : Z.left ⟶ pullback B.hom (a.π.app l) := eB.hom.left
   let φ' : pullback B.hom (a.π.app l) ⟶ Z.left := eB.inv.left
   let eL : Z.left ≅ pullback B.hom (a.π.app l) :=
@@ -604,13 +606,13 @@ system of quasi-compact and quasi-separated schemes with affine transition morph
 surjective, quasi-compact projections, a finite étale Galois cover is the base change of a finite
 étale Galois cover of a stage, by a cartesian square whose top map is equivariant. -/
 theorem exists_galoisCover_model (ha : IsLimit a)
-    [∀ i, Flat (a.π.app i)] [∀ i, Surjective (a.π.app i)] [∀ i, QuasiCompact (a.π.app i)]
+    [∀ i, AlgebraicGeometry.Flat (a.π.app i)] [∀ i, AlgebraicGeometry.Surjective (a.π.app i)] [∀ i, AlgebraicGeometry.QuasiCompact (a.π.app i)]
     {G : Type v} [Group G] [Finite G] (Z : FiniteEtaleGaloisCover a.pt G) :
     ∃ (i : K) (V : FiniteEtaleGaloisCover (F.obj i) G) (P : Z.obj.left ⟶ V.obj.left),
       IsPullback P Z.obj.hom V.obj.hom (a.π.app i) ∧
         ∀ g, (Z.action g).asIso.hom.left ≫ P = P ≫ (V.action g).asIso.hom.left := by
   obtain ⟨i, V, act, P, hP, hact, hiso⟩ := exists_torsor_model F a ha Z.obj Z.action
-  have hPs : Surjective P := MorphismProperty.of_isPullback hP.flip inferInstance
+  have hPs : AlgebraicGeometry.Surjective P := MorphismProperty.of_isPullback hP.flip inferInstance
   have hconn : ConnectedSpace V.left :=
     Function.Surjective.connectedSpace hPs.surj P.continuous
   exact ⟨i, ⟨V, hconn, act, hiso⟩, P, hP, hact⟩
@@ -620,3 +622,4 @@ end GaloisCoverLimits
 end AlgebraicGeometry
 
 end
+end Stacks

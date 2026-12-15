@@ -47,9 +47,10 @@ base, which is `AlgebraicGeometry.derivedBaseChangeIsIsoOnQuasicoherent_of_overA
 * [Stacks Project, Tag 08IB](https://stacks.math.columbia.edu/tag/08IB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
@@ -127,3 +128,4 @@ theorem isIso_derivedBaseChangeMap_of_isIso_derivedPushforward_map
 end AlgebraicGeometry
 
 end
+end Stacks

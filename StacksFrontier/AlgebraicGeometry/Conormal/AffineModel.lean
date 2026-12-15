@@ -110,7 +110,7 @@ either `rfl` or a `congr(...)` congruence applied at default transparency.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TensorProduct
-open RingedSpaceModuleAdjunction Stacks.ClosedImmersion.IdealSheafAffine
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.ClosedImmersion.IdealSheafAffine
 open scoped ChangeOfRings
 
 universe u
@@ -153,7 +153,7 @@ def conormalTildeIso :
     conormalSheaf (quotImmersion R I).toLRSHom.toShHom ≅
       tilde ((ModuleCat.extendScalars (quotHom I).hom).obj (ModuleCat.of R I)) :=
   (Scheme.Modules.pullback (quotImmersion R I)).mapIso (tildeIdealSheafIso R I).symm ≪≫
-    (pullbackTildeIso R (quotRing I) (quotHom I)).app (ModuleCat.of R I)
+    (AlgebraicGeometry.pullbackTildeIso R (quotRing I) (quotHom I)).app (ModuleCat.of R I)
 
 /-- **The generator formula for the conormal sheaf of `Spec (R ⧸ I) ⟶ Spec R`.** The canonical
 map from the ideal sheaf to the pushforward of the conormal sheaf — the unit of `i^* ⊣ i_*` —
@@ -190,11 +190,11 @@ theorem conormalTildeIso_hom_unit_toOpen (x : ↥I) :
     congr($((Scheme.Modules.pullbackPushforwardAdjunction (quotImmersion R I)).unit.naturality
         (tildeIdealSheafIso R I).inv).val.app (.op ⊤)
       ((tildeIdealSheafIso R I).hom.val.app (.op ⊤) (tilde.toOpen (ModuleCat.of R I) ⊤ x)))
-  exact (congrArg (fun z => ((pullbackTildeIso R (quotRing I) (quotHom I)).hom.app
+  exact (congrArg (fun z => ((AlgebraicGeometry.pullbackTildeIso R (quotRing I) (quotHom I)).hom.app
       (ModuleCat.of R I)).val.app (.op ⊤) z) (hnat.symm.trans (congrArg
         (fun z => ((Scheme.Modules.pullbackPushforwardAdjunction (quotImmersion R I)).unit.app
           (tilde (ModuleCat.of R I))).val.app (.op ⊤) z) hinv))).trans
-    (pullbackTildeIso_hom_app_unit_toOpen R (quotRing I) (quotHom I) (ModuleCat.of R I) x)
+    (AlgebraicGeometry.pullbackTildeIso_hom_app_unit_toOpen R (quotRing I) (quotHom I) (ModuleCat.of R I) x)
 
 /-- **`I ⊗_R R/I = I/I²` on generators.** The equivalence
 `TensorProduct.quotTensorEquivQuotSMul` sends `1 ⊗ x` to the class of `x` in `Ideal.Cotangent I`.
@@ -221,7 +221,7 @@ def conormalΓIso :
       ModuleCat.of R I.Cotangent :=
   moduleSpecΓFunctor.mapIso
       ((Scheme.Modules.pushforward (quotImmersion R I)).mapIso (conormalTildeIso R I)) ≪≫
-    (pushforwardΓIso R (quotRing I) (quotHom I)).app
+    (AlgebraicGeometry.pushforwardΓIso R (quotRing I) (quotHom I)).app
       (tilde ((ModuleCat.extendScalars (quotHom I).hom).obj (ModuleCat.of R I))) ≪≫
     (ModuleCat.restrictScalars (quotHom I).hom).mapIso
       (tilde.isoTop ((ModuleCat.extendScalars (quotHom I).hom).obj (ModuleCat.of R I))).symm ≪≫

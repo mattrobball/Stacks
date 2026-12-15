@@ -91,25 +91,27 @@ reason that nothing in `StacksFrontier.AlgebraicGeometry.Spaces.NormalizationEta
 * [Stacks Project, Tag 0GMC](https://stacks.math.columbia.edu/tag/0GMC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Condition (2) of Tag 0BB1 ascends along an étale morphism.**  An étale scheme chart of the
 source of an étale morphism of algebraic spaces becomes, after composition with that morphism, an
 étale scheme chart of the target, and the condition is a condition on the étale scheme charts. -/
-theorem hasLocallyFiniteIrreducibleComponents_of_isEtale (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem hasLocallyFiniteIrreducibleComponents_of_isEtale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : HasLocallyFiniteIrreducibleComponents B S hS G) {φ : F ⟶ G}
     (hφ : IsEtale B S hS φ) : HasLocallyFiniteIrreducibleComponents B S hS F := fun U f hf ↦
   hG U (f ≫ φ) ((isEtale_iff_presheaf_of_yoneda B S hS _).mpr
     (hφ U f ((isEtale_iff_presheaf_of_yoneda B S hS f).mp hf)))
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -154,15 +156,15 @@ theorem isPullback_hom_of_isEtale (D : NormalizationData B S hS G)
     (D' : NormalizationData B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hF : IsAlgebraicSpace B S hS F) (φ : F ⟶ G) (hφ : IsEtale B S hS φ) :
     ∃ m : D'.space ⟶ D.space, IsPullback m D'.hom D.hom φ := by
-  have hN : IsAlgebraicSpace B S hS (pullback D.hom φ) :=
+  have hN : IsAlgebraicSpace B S hS (Limits.pullback D.hom φ) :=
     isAlgebraicSpace_pullback B S hS D.hom φ D.isAlgebraicSpace hF hG
   have hp : IsEtale B S hS (pullback.fst D.hom φ) :=
     isEtale_pullback_fst B S hS D.isAlgebraicSpace hG hF D.hom φ hφ
-  have hNn : Space.IsNormal B S hS (pullback D.hom φ) :=
+  have hNn : Space.IsNormal B S hS (Limits.pullback D.hom φ) :=
     hasEtaleLocalProperty_of_isEtale B S hS hN D.isAlgebraicSpace hp (D.isNormal hG)
   -- the first projection, followed by the normalization morphism of `G`, preserves codimension
   -- zero: it is flat, and the normalization morphism preserves codimension zero
-  have hgenP : ∀ z : points B S hS (pullback D.hom φ), localRingDimension B S hS z = 0 →
+  have hgenP : ∀ z : points B S hS (Limits.pullback D.hom φ), localRingDimension B S hS z = 0 →
       localRingDimension B S hS
         (pointsMap B S hS _ (pullback.fst D.hom φ ≫ D.hom) z) = 0 := by
     intro z hz
@@ -172,7 +174,7 @@ theorem isPullback_hom_of_isEtale (D : NormalizationData B S hS G)
         (isFlat_of_isEtale B S hS hp) z hz)
   -- hence so does the second projection, by the cartesian square and étale invariance of the
   -- dimension of the local ring
-  have hgenQ : ∀ z : points B S hS (pullback D.hom φ), localRingDimension B S hS z = 0 →
+  have hgenQ : ∀ z : points B S hS (Limits.pullback D.hom φ), localRingDimension B S hS z = 0 →
       localRingDimension B S hS (pointsMap B S hS _ (pullback.snd D.hom φ) z) = 0 := by
     intro z hz
     have h := hgenP z hz
@@ -188,7 +190,7 @@ theorem isPullback_hom_of_isEtale (D : NormalizationData B S hS G)
   obtain ⟨m, hm, -⟩ := D.existsUnique_lift_hom hG D'.isAlgebraicSpace
     (D'.hasEtaleLocalProperty_isNormal hF) (D'.hom ≫ φ) hgenM
   refine ⟨m, ?_⟩
-  set lift : D'.space ⟶ pullback D.hom φ := pullback.lift m D'.hom hm with hliftdef
+  set lift : D'.space ⟶ Limits.pullback D.hom φ := pullback.lift m D'.hom hm with hliftdef
   obtain ⟨u, hu, -⟩ := D'.existsUnique_lift_hom hF hN hNn (pullback.snd D.hom φ) hgenQ
   have hliftu : lift ≫ u = 𝟙 D'.space := by
     refine ExistsUnique.unique (D'.existsUnique_lift_hom hF D'.isAlgebraicSpace
@@ -199,7 +201,7 @@ theorem isPullback_hom_of_isEtale (D : NormalizationData B S hS G)
     refine ExistsUnique.unique (D.existsUnique_lift_hom hG hN hNn
       (pullback.fst D.hom φ ≫ D.hom) hgenP) ?_ rfl
     rw [Category.assoc, hm, ← Category.assoc, hu, pullback.condition]
-  have hulift : u ≫ lift = 𝟙 (pullback D.hom φ) := by
+  have hulift : u ≫ lift = 𝟙 (Limits.pullback D.hom φ) := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, hliftdef, pullback.lift_fst, hfst, Category.id_comp]
     · rw [Category.assoc, hliftdef, pullback.lift_snd, hu, Category.id_comp]
@@ -228,3 +230,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

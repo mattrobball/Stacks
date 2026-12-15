@@ -63,13 +63,15 @@ instead of as a hypothesis.
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Over every open, the `n`-th power of the ideal of sections of `I` annihilates the sections of
 the ideal-power annihilator subsheaf of Tag 01PQ. -/
@@ -90,7 +92,7 @@ quasi-coherent subsheaf `G` of a coherent sheaf `F` annihilated by `I ^ n` meets
 high ideal multiple of `F` in zero: there is an `m` with `I ^ m F ⊓ G = 0` on every affine open.
 
 Artin–Rees (Tag 01YA) gives a single `c` valid on all affine opens, and `m = n + c` works. -/
-theorem exists_idealPow_smul_inf_eq_bot [IsNoetherian X] (F : X.Modules) [F.IsCoherent]
+theorem exists_idealPow_smul_inf_eq_bot [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (G : F.Submodule) [G.toSheafOfModules.IsQuasicoherent]
     (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submodule)
     [I.toSheafOfModules.IsQuasicoherent] (n : ℕ)
@@ -113,8 +115,8 @@ theorem exists_idealPow_smul_inf_eq_bot [IsNoetherian X] (F : X.Modules) [F.IsCo
 /-- The separation step of Tag 01YB at the ideal-power annihilator subsheaf of Tag 01PQ: on a
 Noetherian scheme, if the subsheaf of sections of a coherent `F` annihilated by `I ^ n` is
 quasi-coherent, then a sufficiently high ideal multiple of `F` meets it in zero. -/
-theorem exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot [IsNoetherian X] (F : X.Modules)
-    [F.IsCoherent] (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submodule)
+theorem exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot [AlgebraicGeometry.IsNoetherian X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submodule)
     [I.toSheafOfModules.IsQuasicoherent] (n : ℕ) :
     ∃ m : ℕ, ∀ U : X.affineOpens,
       ((show Ideal Γ(X, U.val) from I.toSubmodule.obj (op U.val)) ^ m •
@@ -147,8 +149,8 @@ in order to replace `F` by `F'`.
 For `N ≥ n` this is the hypothesis `hstab`, and for `N ≤ n` it follows from monotonicity; the
 case `N = n` is `exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot`. Supplying `hstab` is the
 role of the ascending chain condition, Tag 01Y8. -/
-theorem exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot_of_stabilizes [IsNoetherian X]
-    (F : X.Modules) [F.IsCoherent]
+theorem exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot_of_stabilizes [AlgebraicGeometry.IsNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submodule)
     [I.toSheafOfModules.IsQuasicoherent] (n : ℕ)
     (hstab : ∀ N : ℕ, n ≤ N → ∀ U : X.affineOpens,
@@ -169,3 +171,4 @@ theorem exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot_of_stabilizes [IsN
   exact le_trans (inf_le_inf_left _ hle) (le_of_eq (hm U))
 
 end AlgebraicGeometry
+end Stacks

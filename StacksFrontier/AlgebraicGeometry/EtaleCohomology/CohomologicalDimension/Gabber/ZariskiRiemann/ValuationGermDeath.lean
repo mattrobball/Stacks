@@ -85,7 +85,7 @@ namespace Stacks.EtaleCohomology
 is an isomorphism on every stalk, the stalk functors preserving kernels, hence an isomorphism. -/
 public theorem eq_zero_of_forall_smallEtaleStalkAb_map_eq_zero {X : Scheme.{u}}
     {P Q : Sheaf (smallEtaleTopology X) Ab.{u + 1}} (φ : P ⟶ Q)
-    (h : ∀ s : GeometricPoint X, (smallEtaleStalkAb s.hom).map φ = 0) : φ = 0 := by
+    (h : ∀ s : AlgebraicGeometry.GeometricPoint X, (smallEtaleStalkAb s.hom).map φ = 0) : φ = 0 := by
   have hk : IsIso (kernel.ι φ) := by
     refine (isIso_iff_forall_isIso_smallEtaleStalkAb _).2 fun s => ?_
     have e : (smallEtaleStalkAb s.hom).map (kernel.ι φ) =
@@ -112,11 +112,11 @@ open Stacks.EtaleCohomology
 
 namespace ProperModel
 
-variable {B : Type u} [CommRing B] [IsDomain B] (M : ProperModel B)
+variable {B : Type u} [CommRing B] [IsDomain B] (M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B)
 
 /-- The point `j : η ⟶ Y` of a proper model is quasi-separated (its composite with `Y ⟶ Spec B`
 is a morphism of affine schemes). -/
-instance quasiSeparated_j : QuasiSeparated M.j := by
+instance _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.quasiSeparated_j : QuasiSeparated M.j := by
   have : QuasiSeparated (M.j ≫ M.f) := by rw [M.fac]; infer_instance
   exact QuasiSeparated.of_comp M.j M.f
 
@@ -124,15 +124,15 @@ instance quasiSeparated_j : QuasiSeparated M.j := by
 `R^q j_* F` at `s` is `H^q(η ×_Y Spec 𝒪^{sh}_{Y,s}, p⁻¹F)`, with
 `p : η ×_Y Spec 𝒪^{sh}_{Y,s} ⟶ η` the projection (the strict henselization taken in the big étale
 site `AlgebraicGeometry.BigEtaleSite.containing Y`). -/
-def stalkRightDerivedIsoStrictHenselization
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.stalkRightDerivedIsoStrictHenselization
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
-    (s : GeometricPoint M.Y) :
+    (s : Stacks.AlgebraicGeometry.GeometricPoint M.Y) :
     (smallEtaleStalkAb s.hom).obj (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F) ≅
-      ((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange
-          (BigEtaleSite.containing M.Y) (BigEtaleSite.contains_containing M.Y) M.j s))
+      ((Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselizationBaseChange
+          (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y) (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) M.j s))
           Ab.{u + 1}).rightDerived q).obj
-        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource
-          (BigEtaleSite.containing M.Y) (BigEtaleSite.contains_containing M.Y) M.j s)).obj F) :=
+        ((smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource
+          (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y) (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) M.j s)).obj F) :=
   letI := isGrothendieckAbelian_sheaf_smallEtale.{u, 0} (Spec (.of (FractionRing B)))
   (smallEtaleStalkAb s.hom).mapIso
       (Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIso (smallEtalePushforwardAb M.j)
@@ -145,7 +145,7 @@ def stalkRightDerivedIsoStrictHenselization
 /-- **The transition map of stalks along a refinement.** For a refinement `π : Y' ⟶ Y` and a
 geometric point `s'` of `Y'`, the map `(R^q j_* F)_{π s'} = (π⁻¹ R^q j_* F)_{s'} ⟶
 (R^q j'_* F)_{s'}`: the stalk of the base change map of the square `𝟙 ≫ j = j' ≫ π`. -/
-def Refinement.stalkTransition {M' M : ProperModel B} (φ : Refinement M' M)
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B} (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ M'.Y) :
     (smallEtaleStalkAb (s ≫ φ.π)).obj
@@ -161,16 +161,16 @@ omit [IsDomain B] in
 /-- **Killing is checked on stalks.** A refinement `π` kills `ι : K ⟶ R^q j_* F` exactly when
 `π⁻¹ ι` followed by the base change map vanishes on the stalk at every geometric point of
 `Y'`. -/
-theorem Refinement.kills_iff_forall_stalk {M' M : ProperModel B} (φ : Refinement M' M)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.kills_iff_forall_stalk {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B} (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     {K : Sheaf M.Y.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (ι : K ⟶ ((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F) :
-    φ.Kills F q ι ↔ ∀ s : GeometricPoint M'.Y,
+    φ.Kills F q ι ↔ ∀ s : Stacks.AlgebraicGeometry.GeometricPoint M'.Y,
       (smallEtaleStalkAb s.hom).map ((etaleAbelianInverseImage.{u, 0} φ.π).map ι ≫
         etaleAbelianInverseImageRightDerivedDirectImageBaseChange M.j φ.π (𝟙 _) M'.j
           (by rw [Category.id_comp, φ.fac]) F q) = 0 := by
   refine ⟨fun h s => ?_, eq_zero_of_forall_smallEtaleStalkAb_map_eq_zero _⟩
-  rw [Refinement.Kills] at h
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.Kills] at h
   rw [h, Functor.map_zero]
 
 end ProperModel
@@ -190,19 +190,19 @@ In the source: `colim_{Y'} (R^q j'_* F)_{v ≫ c_{Y'}} = colim H^q(η ×_{Y'} Sp
 strict henselization commuting with filtered colimits, Stacks 09YQ, and
 `AlgebraicGeometry.Scheme.isTorsionVanishingBound_spec_fractionRing_of_valuationRing` for the
 strictly henselian valuation ring `V^{sh}`, whose value group is that of `V`. -/
-def ValuationGermDeath (n : ℕ) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ValuationGermDeath (n : ℕ) : Prop :=
   ∀ (B : Type u) [CommRing B] [IsDomain B], IsUnit (n : B) →
     ∀ (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}),
       (∀ (T : (Spec (.of (FractionRing B))).Etale) (s : F.obj.obj (op T)), n • s = 0) →
-      ∀ (M : ProperModel B) (q : ℕ) (V : ValuationSubring (FractionRing B))
+      ∀ (M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (q : ℕ) (V : ValuationSubring (FractionRing B))
         (hV : ∀ b : B, algebraMap B (FractionRing B) b ∈ V),
-        IsLocalHom (valuationSubringBaseMap V hV) →
+        IsLocalHom (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.valuationSubringBaseMap V hV) →
         Module.rank ℤ (Additive (ValuationRing.ValueGroup V (FractionRing B))ˣ) < q →
         ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (v : Spec (.of Ω) ⟶ Spec (.of V)),
           v (default : Spec (.of Ω)) = IsLocalRing.closedPoint V →
           ∀ γ : (smallEtaleStalkAb (v ≫ M.center V hV)).obj
               (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F),
-            ∃ (M' : ProperModel B) (φ : ProperModel.Refinement M' M),
+            ∃ (M' : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M),
               (eqToHom (by rw [φ.center_eq hV, Category.assoc]) ≫
                 φ.stalkTransition F q (v ≫ M'.center V hV)) γ = 0
 
@@ -222,39 +222,39 @@ open subset of the Zariski–Riemann space, whose fibre over `y` is quasi-compac
 refinement `Y'` works at all points of `Y'` over `y` (points outside the closure of `j'(η)`
 having zero stalks); the support of the pulled back section is closed in `V ×_Y Y'` and its image
 in `V` is closed (`Y' ⟶ Y` is proper) and misses `w`. -/
-def CenteredGermDeath (n : ℕ) : Prop :=
-  ∀ (B : Type u) [CommRing B] [IsDomain B] [IsNoetherianRing B] [StrictlyHenselianLocalRing B],
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.CenteredGermDeath (n : ℕ) : Prop :=
+  ∀ (B : Type u) [CommRing B] [IsDomain B] [IsNoetherianRing B] [Stacks.StrictlyHenselianLocalRing B],
     IsUnit (n : B) →
     ∀ (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}),
       (∀ (T : (Spec (.of (FractionRing B))).Etale) (s : F.obj.obj (op T)), n • s = 0) →
-      ∀ (M : ProperModel B) (q : ℕ) (V : M.Y.Etale)
+      ∀ (M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (q : ℕ) (V : M.Y.Etale)
         (g : (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.obj (op V))
         (w : ↥V.left),
         M.f (V.hom w) = IsLocalRing.closedPoint B →
         (∀ (V' : ValuationSubring (FractionRing B))
             (hV' : ∀ b : B, algebraMap B (FractionRing B) b ∈ V'),
-            IsLocalHom (valuationSubringBaseMap V' hV') → M.centerPoint V' hV' = V.hom w →
+            IsLocalHom (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.valuationSubringBaseMap V' hV') → M.centerPoint V' hV' = V.hom w →
             Module.rank ℤ (Additive (ValuationRing.ValueGroup V' (FractionRing B))ˣ) < q) →
         ∃ (W : M.Y.Etale) (h : W ⟶ V) (w' : ↥W.left), h.left w' = w ∧
-          ∃ (M' : ProperModel B) (φ : ProperModel.Refinement M' M),
-            φ.Kills F q (ProperModel.germHom W
+          ∃ (M' : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M),
+            φ.Kills F q (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.germHom W
               ((((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.map h.op g))
 
 /-- The spectrum of a field has at most one point. -/
-private theorem subsingleton_spec_of_field (Ω : Type u) [Field Ω] :
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.subsingleton_spec_of_field (Ω : Type u) [Field Ω] :
     Subsingleton ↥(Spec (CommRingCat.of Ω)) :=
   inferInstanceAs (Subsingleton (PrimeSpectrum Ω))
 
 /-- A geometric point of a local ring over its closed point: `Spec Ω ⟶ Spec B` for an algebraic
 closure `Ω` of the residue field. -/
-theorem exists_geometricPoint_closedPoint (B : Type u) [CommRing B] [IsLocalRing B] :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.exists_geometricPoint_closedPoint (B : Type u) [CommRing B] [IsLocalRing B] :
     ∃ (Ω : Type u) (_ : Field Ω) (_ : IsAlgClosed Ω) (x : Spec (.of Ω) ⟶ Spec (.of B)),
       x (default : Spec (.of Ω)) = IsLocalRing.closedPoint B := by
   let Ω := AlgebraicClosure (IsLocalRing.ResidueField B)
   let φ : B →+* Ω := (algebraMap (IsLocalRing.ResidueField B) Ω).comp (IsLocalRing.residue B)
   have : IsLocalHom (CommRingCat.ofHom φ).hom := RingHom.isLocalHom_comp _ _
   refine ⟨Ω, inferInstance, inferInstance, Spec.map (CommRingCat.ofHom φ), ?_⟩
-  have := subsingleton_spec_of_field Ω
+  have := Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.subsingleton_spec_of_field Ω
   rw [Subsingleton.elim (default : Spec (.of Ω)) (IsLocalRing.closedPoint Ω)]
   exact Spec_closedPoint
 
@@ -264,12 +264,12 @@ on the geometric closed fibre
 every valuation ring centered at the image of a point of `Y_Ω` outside the locus
 `⋃ {E_a : a + q ≤ e, a + 1 ≤ e}` has rational rank `< q`, and a point of `W` over the image of
 `z` in `V` lifts to a point of `W ×_Y Y_Ω` over `z`. -/
-theorem pointwiseGermDeath_of_centeredGermDeath {n : ℕ} (h : CenteredGermDeath.{u} n) :
-    PointwiseGermDeath.{u} n := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.pointwiseGermDeath_of_centeredGermDeath {n : ℕ} (h : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.CenteredGermDeath.{u} n) :
+    Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.PointwiseGermDeath.{u} n := by
   intro B _ _ _ _ e he he0 hn F hF M q
-  obtain ⟨Ω, _, _, x, hx⟩ := exists_geometricPoint_closedPoint B
+  obtain ⟨Ω, _, _, x, hx⟩ := Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.exists_geometricPoint_closedPoint B
   refine ⟨Ω, inferInstance, inferInstance, x, hx, fun V g z hz => ?_⟩
-  have := subsingleton_spec_of_field Ω
+  have := Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.subsingleton_spec_of_field Ω
   set w := pullback.fst V.hom (pullback.fst M.f x) z with hw
   set yΩ := pullback.snd V.hom (pullback.fst M.f x) z with hyΩ
   have hwy : V.hom w = pullback.fst M.f x yΩ := by

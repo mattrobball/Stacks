@@ -114,11 +114,11 @@ heterogeneously the identity. -/
 theorem bivariantClassComponentCongr_heq_self {W Z : Scheme.{u}} {sW : W ⟶ C.S}
     [LocallyOfFiniteType sW] {sZ : Z ⟶ C.S} [LocallyOfFiniteType sZ] [LocallyConnectedSpace Z]
     {j₁ j₂ : _root_.ConnectedComponents Z} (hj : j₁ = j₂)
-    (u₁ : W ⟶ (Z.connectedComponentOpens j₁ : Scheme.{u})) [LocallyOfFiniteType u₁]
-    (u₂ : W ⟶ (Z.connectedComponentOpens j₂ : Scheme.{u})) [LocallyOfFiniteType u₂]
-    (hu : u₁ ≍ u₂) (h₁ : u₁ ≫ ((Z.connectedComponentOpens j₁).ι ≫ sZ) = sW)
-    (h₂ : u₂ ≫ ((Z.connectedComponentOpens j₂).ι ≫ sZ) = sW) (n : ℤ)
-    (c : BivariantClass C G sW ((Z.connectedComponentOpens j₁).ι ≫ sZ) u₁ h₁ n) :
+    (u₁ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁) : Scheme.{u})) [LocallyOfFiniteType u₁]
+    (u₂ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂) : Scheme.{u})) [LocallyOfFiniteType u₂]
+    (hu : u₁ ≍ u₂) (h₁ : u₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁)).ι ≫ sZ) = sW)
+    (h₂ : u₂ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₂)).ι ≫ sZ) = sW) (n : ℤ)
+    (c : BivariantClass C G sW (((AlgebraicGeometry.Scheme.connectedComponentOpens Z j₁)).ι ≫ sZ) u₁ h₁ n) :
     bivariantClassComponentCongr C G sW sZ hj u₁ u₂ hu h₁ h₂ n c ≍ c := by
   subst hj
   obtain rfl := eq_of_heq hu
@@ -229,8 +229,8 @@ variable {Z X : Scheme.{u}} {i : Z ⟶ X} [IsImmersion i] (𝒩 : VirtualNormalB
 
 /-- The class `c(Z ⟶ X, 𝒩)` does not depend on how the constant rank of `𝒩` is written. -/
 theorem virtualNormalClass_congr_rank {r r' : ℕ} (h : r = r')
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r'] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r'] :
     𝒩.virtualNormalClass C sX sZ hZ r =
       bivariantClassCongrDeg C (gysinSystemOfInvertible C) sZ sX i hZ (by rw [h])
         (𝒩.virtualNormalClass C sX sZ hZ r') := by
@@ -253,59 +253,59 @@ variable {Z X : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] (𝒩 : VirtualN
 
 /-- `ℰ|_{Z_k}` has constant rank the rank of `ℰ` on `Z_k`. -/
 instance isFiniteLocallyFreeOfRank_pullback_component :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback (Z.connectedComponentOpens k).ι).obj E)
-      (Scheme.Modules.rankOnConnectedComponent E k) :=
-  Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq E _ _ fun x hx => by
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).obj E)
+      (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k) :=
+  AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq E _ _ fun x hx => by
     rw [fiberRank_eq_moduleRank]
     obtain rfl : ConnectedComponents.mk x = k := hx
-    exact (Scheme.Modules.rankOnConnectedComponent_mk E x).symm
+    exact (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent_mk E x).symm
 
 /-- The map `𝒩|_{Z_k} ⟶ ℰ|_{Z_k}` of the restricted sequence. -/
 def componentProjection : (𝒩.restrictComponent k).bundle ⟶
-    (Scheme.Modules.pullback (Z.connectedComponentOpens k).ι).obj E :=
+    (Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).obj E :=
   (RingedSpaceModuleAdjunction.modulePullback
-      (Z.connectedComponentOpens k).ι.toLRSHom.toShHom).map pr ≫
-    (Stacks.ProjectiveBundleQuotients.pullbackIso (Z.connectedComponentOpens k).ι).inv.app E
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι.toLRSHom.toShHom).map pr ≫
+    (Stacks.ProjectiveBundleQuotients.pullbackIso ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).inv.app E
 
 /-- The map `𝒩'|_{Z_k} ⟶ 𝒩|_{Z_k}` of the restricted sequence. -/
 abbrev componentInclusion :
     ((𝒩.ofFactor N' inc σ' hσ).restrictComponent k).bundle ⟶ (𝒩.restrictComponent k).bundle :=
   (RingedSpaceModuleAdjunction.modulePullback
-    (Z.connectedComponentOpens k).ι.toLRSHom.toShHom).map inc
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι.toLRSHom.toShHom).map inc
 
-omit [SheafOfModules.IsFiniteLocallyFree E] in
+omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree E] in
 include w in
 /-- The composite `𝒩'|_{Z_k} ⟶ 𝒩|_{Z_k} ⟶ ℰ|_{Z_k}` of the restricted sequence is zero. -/
 theorem componentInclusion_comp_componentProjection :
     𝒩.componentInclusion N' inc σ' hσ k ≫ 𝒩.componentProjection E pr k = 0 := by
-  set e := Stacks.ProjectiveBundleQuotients.pullbackIso (Z.connectedComponentOpens k).ι
+  set e := Stacks.ProjectiveBundleQuotients.pullbackIso ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι
   have h1 : 𝒩.componentInclusion N' inc σ' hσ k ≫ 𝒩.componentProjection E pr k =
-      e.inv.app N' ≫ (Scheme.Modules.pullback (Z.connectedComponentOpens k).ι).map (inc ≫ pr) := by
+      e.inv.app N' ≫ (Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).map (inc ≫ pr) := by
     rw [componentProjection, Functor.map_comp, ← Category.assoc, ← e.inv.naturality inc,
       Category.assoc, ← e.inv.naturality pr, ← Category.assoc]
     rfl
   rw [h1, w, Functor.map_zero, comp_zero]
   rfl
 
-omit [SheafOfModules.IsFiniteLocallyFree E] in
+omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree E] in
 include hseq in
 /-- **The restricted sequence `0 ⟶ 𝒩'|_{Z_k} ⟶ 𝒩|_{Z_k} ⟶ ℰ|_{Z_k} ⟶ 0` is short exact**:
 restriction to the open `Z_k` is exact. -/
 theorem shortExact_component :
     (ShortComplex.mk (𝒩.componentInclusion N' inc σ' hσ k) (𝒩.componentProjection E pr k)
       (𝒩.componentInclusion_comp_componentProjection N' inc σ' hσ E pr w k)).ShortExact := by
-  set e := Stacks.ProjectiveBundleQuotients.pullbackIso (Z.connectedComponentOpens k).ι
-  let e1 : (Scheme.Modules.pullback (Z.connectedComponentOpens k).ι).obj N' ≅
+  set e := Stacks.ProjectiveBundleQuotients.pullbackIso ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι
+  let e1 : (Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).obj N' ≅
       ((𝒩.ofFactor N' inc σ' hσ).restrictComponent k).bundle := e.app N'
-  let e2 : (Scheme.Modules.pullback (Z.connectedComponentOpens k).ι).obj 𝒩.bundle ≅
+  let e2 : (Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).obj 𝒩.bundle ≅
       (𝒩.restrictComponent k).bundle := e.app 𝒩.bundle
   refine (ShortComplex.shortExact_iff_of_iso (ShortComplex.isoMk
-    (S₁ := (ShortComplex.mk inc pr w).map (Scheme.Modules.pullback (Z.connectedComponentOpens k).ι))
+    (S₁ := (ShortComplex.mk inc pr w).map (Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι))
     (S₂ := ShortComplex.mk (𝒩.componentInclusion N' inc σ' hσ k) (𝒩.componentProjection E pr k)
       (𝒩.componentInclusion_comp_componentProjection N' inc σ' hσ E pr w k))
     e1 e2 (Iso.refl _) ?_ ?_)).1
-    (GenuineChern.shortExact_map_pullback (Z.connectedComponentOpens k).ι _ hseq)
+    (GenuineChern.shortExact_map_pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι _ hseq)
   · exact (e.hom.naturality inc).symm
   · exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ e.inv.app E)
       (e.hom.naturality pr).symm).trans ((Category.assoc _ _ _).trans
@@ -316,9 +316,9 @@ include hseq in
 /-- On a connected component `Z_k`, the rank of `𝒩` is the sum of the ranks of `𝒩'` and `ℰ`. -/
 theorem componentRank_eq_add :
     𝒩.componentRank k = (𝒩.ofFactor N' inc σ' hσ).componentRank k +
-      Scheme.Modules.rankOnConnectedComponent E k := by
+      AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe k
-  have hx : x ∈ Z.connectedComponentOpens (ConnectedComponents.mk x) := rfl
+  have hx : x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Z (ConnectedComponents.mk x)) := rfl
   exact subbundleRank_add _ _ _ _ _ _ (𝒩.componentInclusion N' inc σ' hσ _)
     (𝒩.componentProjection E pr _) (𝒩.componentInclusion_comp_componentProjection N' inc σ' hσ E
       pr w _) (𝒩.shortExact_component N' inc σ' hσ E pr w hseq _) ⟨x, hx⟩
@@ -339,19 +339,19 @@ theorem componentClass_eq_composite :
           (comp_comp_structureMorphism_eq (Category.id_comp _)
             (baseChange_structure (isPullback_componentPiece i k) C sX sZ hZ))
           (baseChange_structure (isPullback_componentPiece i k) C sX sZ hZ) rfl
-          (bivariantCompositeOfInvertible C ((Z.connectedComponentOpens k).ι ≫ sZ)
-            ((Z.connectedComponentOpens k).ι ≫ sZ) ((componentAmbient i k).ι ≫ sX) (𝟙 _)
+          (bivariantCompositeOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ) ((componentAmbient i k).ι ≫ sX) (𝟙 _)
             (componentPiece i k) (Category.id_comp _)
             (baseChange_structure (isPullback_componentPiece i k) C sX sZ hZ)
-            (Scheme.Modules.rankOnConnectedComponent E k)
+            (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k)
             ((𝒩.ofFactor N' inc σ' hσ).componentRank k)
-            (GenuineChern.chernClass C ((Z.connectedComponentOpens k).ι ≫ sZ)
-              ((Scheme.Modules.pullback (Z.connectedComponentOpens k).ι).obj E)
-              (Scheme.Modules.rankOnConnectedComponent E k) (Fin.last _))
+            (GenuineChern.chernClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
+              ((Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).obj E)
+              (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k) (Fin.last _))
             ((𝒩.ofFactor N' inc σ' hσ).componentClass C sX sZ hZ k))) := by
   have hrank := 𝒩.componentRank_eq_add N' inc σ' hσ E pr w hseq k
   have := isFiniteLocallyFreeOfRank_middle _ _ _ ((𝒩.ofFactor N' inc σ' hσ).componentRank k)
-    (Scheme.Modules.rankOnConnectedComponent E k) (𝒩.componentInclusion N' inc σ' hσ k)
+    (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k) (𝒩.componentInclusion N' inc σ' hσ k)
     (𝒩.componentProjection E pr k)
     (𝒩.componentInclusion_comp_componentProjection N' inc σ' hσ E pr w k)
     (𝒩.shortExact_component N' inc σ' hσ E pr w hseq k)
@@ -361,9 +361,9 @@ theorem componentClass_eq_composite :
     ((𝒩.ofFactor N' inc σ' hσ).restrictComponent k).surjection
     (𝒩.dualMap_pullback_comp_baseChange_surjection N' inc σ' hσ (isPullback_componentPiece i k))
     C ((componentAmbient i k).ι ≫ sX) ((𝒩.ofFactor N' inc σ' hσ).componentRank k)
-    (Scheme.Modules.rankOnConnectedComponent E k) _ (𝒩.componentProjection E pr k)
+    (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k) _ (𝒩.componentProjection E pr k)
     (𝒩.componentInclusion_comp_componentProjection N' inc σ' hσ E pr w k)
-    (𝒩.shortExact_component N' inc σ' hσ E pr w hseq k) ((Z.connectedComponentOpens k).ι ≫ sZ)
+    (𝒩.shortExact_component N' inc σ' hσ E pr w hseq k) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
     (baseChange_structure (isPullback_componentPiece i k) C sX sZ hZ)
   rw [componentClass, (𝒩.restrictComponent k).virtualNormalClass_congr_rank C _ _ _ hrank, key]
   refine BivariantClass.ext C _ _ _ _ _ _ fun {T} t _ m α ↦ eq_of_heq ?_
@@ -448,43 +448,43 @@ theorem connectedComponentRestriction_composite_heq (e a : ℕ) (k : _root_.Conn
         (bivariantCompositeOfInvertible C sZ sZ sX (𝟙 Z) i (Category.id_comp sZ) hZ e a
           (topChernClassComponent C sZ E e)
           ((𝒩.ofFactor N' inc σ' hσ).degreeClass C sX sZ hZ a)) k ≍
-      bivariantCompositeOfInvertible C ((Z.connectedComponentOpens k).ι ≫ sZ)
-        ((Z.connectedComponentOpens
-          ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k)).ι ≫ sZ)
-        ((X.connectedComponentOpens (i.continuous.connectedComponentsMap
-          ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k))).ι ≫ sX)
-        (Scheme.Hom.resConnectedComponent (𝟙 Z) k)
-        (i.resConnectedComponent ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k))
-        (Scheme.Hom.resConnectedComponent_comp_ι_comp (𝟙 Z) (Category.id_comp sZ) k)
-        (i.resConnectedComponent_comp_ι_comp hZ _) e a
+      bivariantCompositeOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z
+          ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k))).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap
+          ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k)))).ι ≫ sX)
+        (AlgebraicGeometry.Scheme.Hom.resConnectedComponent (𝟙 Z) k)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k)))
+        (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (𝟙 Z) (Category.id_comp sZ) k)
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i) hZ _) e a
         ((topChernClassCompleted C sZ E).val k e)
         ((𝒩.ofFactor N' inc σ' hσ).completedClass C sX sZ hZ
           ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k) a) := by
   have := LocallyOfFiniteType.isLocallyNoetherian sZ
   have := LocallyOfFiniteType.isLocallyNoetherian sX
   refine (bivariantPieceRestriction_heq_of_index_eq C (gysinSystemOfInvertible C) sZ sX
-    Z.connectedComponentOpens X.connectedComponentOpens
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens X)
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) _ (𝟙 Z ≫ i) _
-    (funext fun k ↦ Scheme.Hom.connectedComponentsMap_comp (𝟙 Z) i k) _
-    (le_preimage_comp (𝟙 Z) i Z.connectedComponentOpens Z.connectedComponentOpens
-      X.connectedComponentOpens (Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap
-      i.continuous.connectedComponentsMap (Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z))
-      i.connectedComponentOpens_le_preimage) k _).trans ?_
+    (funext fun k ↦ AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp (𝟙 Z) i k) _
+    (le_preimage_comp (𝟙 Z) i (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens X) (Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap
+      i.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z))
+      (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i)) k _).trans ?_
   refine (heq_of_eq (bivariantPieceRestriction_bivariantComposite C (gysinSystemOfInvertible C)
     sZ sZ sX (𝟙 Z) i (Category.id_comp sZ) hZ e a (topChernClassComponent C sZ E e)
-    ((𝒩.ofFactor N' inc σ' hσ).degreeClass C sX sZ hZ a) Z.connectedComponentOpens
-    Z.connectedComponentOpens X.connectedComponentOpens
+    ((𝒩.ofFactor N' inc σ' hσ).degreeClass C sX sZ hZ a) (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens X)
     (Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap i.continuous.connectedComponentsMap
-    (Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z)) i.connectedComponentOpens_le_preimage
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z)) (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i)
     k (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
     (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
     (gysinSystemOfInvertible_isNaturalUnderPullbackCompPushforward C))).trans ?_
   refine (bivariantClassCongr_heq_self _ _ _ _ _).trans (heq_of_eq ?_)
   have h1 : (topChernClassCompleted C sZ E).val k e =
       bivariantPieceRestriction C (gysinSystemOfInvertible C) sZ sZ (𝟙 Z) (Category.id_comp sZ) e
-        Z.connectedComponentOpens Z.connectedComponentOpens
+        (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
         (Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap
-        (Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z)) k
+        (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z)) k
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (topChernClassComponent C sZ E e) :=
     completed_apply_eq_restriction (Category.id_comp sZ) _ e _
@@ -492,8 +492,8 @@ theorem connectedComponentRestriction_composite_heq (e a : ℕ) (k : _root_.Conn
   have h2 : (𝒩.ofFactor N' inc σ' hσ).completedClass C sX sZ hZ
         ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k) a =
       bivariantPieceRestriction C (gysinSystemOfInvertible C) sZ sX i hZ a
-        Z.connectedComponentOpens X.connectedComponentOpens
-        i.continuous.connectedComponentsMap i.connectedComponentOpens_le_preimage
+        (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+        i.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i)
         ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k)
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         ((𝒩.ofFactor N' inc σ' hσ).degreeClass C sX sZ hZ a) :=
@@ -507,16 +507,16 @@ omit [LocallyOfFiniteType sZ] [LocallyOfFiniteType sX] in
 /-- The restriction of `𝟙 Z ≫ i` to a piece is the restriction of `i`. -/
 theorem pieceMap_id_comp [IsLocallyNoetherian Z] [IsLocallyNoetherian X]
     (k : _root_.ConnectedComponents Z) :
-    pieceMap (𝟙 Z ≫ i) Z.connectedComponentOpens (componentAmbient i) id
-        (le_preimage_comp (𝟙 Z) i Z.connectedComponentOpens Z.connectedComponentOpens
-          (componentAmbient i) id id (opens_le_preimage_id Z.connectedComponentOpens)
+    pieceMap (𝟙 Z ≫ i) (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id
+        (le_preimage_comp (𝟙 Z) i (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+          (componentAmbient i) id id (opens_le_preimage_id (AlgebraicGeometry.Scheme.connectedComponentOpens Z))
           (le_preimage_componentAmbient i)) k =
       componentPiece i k := by
   refine (cancel_mono (componentAmbient i k).ι).1 ?_
-  refine (pieceMap_comp_ι (𝟙 Z ≫ i) Z.connectedComponentOpens (componentAmbient i) id _ k).trans
-    (Eq.trans ?_ (pieceMap_comp_ι i Z.connectedComponentOpens (componentAmbient i) id
+  refine (pieceMap_comp_ι (𝟙 Z ≫ i) (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id _ k).trans
+    (Eq.trans ?_ (pieceMap_comp_ι i (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id
       (le_preimage_componentAmbient i) k).symm)
-  exact congrArg ((Z.connectedComponentOpens k).ι ≫ ·) (Category.id_comp i)
+  exact congrArg (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ ·) (Category.id_comp i)
 
 /-- The family of the classes of the components, in the degree of the rank, is the class. -/
 theorem componentFamily_heq [IsLocallyNoetherian Z] [IsLocallyNoetherian X]
@@ -555,8 +555,8 @@ theorem completedClass_eq_topChernClassCompleted_comp :
   refine (𝒩.eq_completedClass_of_restriction C sX sZ hZ _ fun p k ↦ ?_).symm
   have hk : (Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k = k :=
     connectedComponentsMap_id_apply k
-  have HA := le_preimage_comp (𝟙 Z) i Z.connectedComponentOpens Z.connectedComponentOpens
-    (componentAmbient i) id id (opens_le_preimage_id Z.connectedComponentOpens)
+  have HA := le_preimage_comp (𝟙 Z) i (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+    (componentAmbient i) id id (opens_le_preimage_id (AlgebraicGeometry.Scheme.connectedComponentOpens Z))
     (le_preimage_componentAmbient i)
   set comp := completedBivariantCompositeOfInvertible C sZ sZ sX (𝟙 Z) i (Category.id_comp sZ) hZ
     (topChernClassCompleted C sZ E).val ((𝒩.ofFactor N' inc σ' hσ).completedClass C sX sZ hZ)
@@ -566,9 +566,9 @@ theorem completedClass_eq_topChernClassCompleted_comp :
     (gysinSystemOfInvertible_isNaturalUnderOpensRestriction C)
     (gysinSystemOfInvertible_isNaturalUnderPullbackComp C) comp p
   refine Eq.trans (congrArg (bivariantPieceRestrictionOfInvertible C sZ sX i hZ p
-    Z.connectedComponentOpens (componentAmbient i) id (le_preimage_componentAmbient i) k) hΦ) ?_
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id (le_preimage_componentAmbient i) k) hΦ) ?_
   refine eq_of_heq ((bivariantPieceRestriction_copy_heq C (gysinSystemOfInvertible C) sZ sX
-    Z.connectedComponentOpens (componentAmbient i)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i)
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) p (Category.id_comp i)
     (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) hZ id HA
     (le_preimage_componentAmbient i) k _).trans ?_)
@@ -576,20 +576,20 @@ theorem completedClass_eq_topChernClassCompleted_comp :
   have hak : (𝒩.ofFactor N' inc σ' hσ).componentRank k =
       ((𝒩.ofFactor N' inc σ' hσ).componentRank
         ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k)) := by rw [hk]
-  have hrk : (𝒩.componentRank k : ℤ) = ((Scheme.Modules.rankOnConnectedComponent E k) : ℤ) +
+  have hrk : (𝒩.componentRank k : ℤ) = ((AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k) : ℤ) +
       (((𝒩.ofFactor N' inc σ' hσ).componentRank
         ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k)) : ℤ) := by
     rw [𝒩.componentRank_eq_add N' inc σ' hσ E pr w hseq k, hak]; push_cast; ring
   -- `W_k` lies in the connected component of `X` that `Z_k` maps to
   have hle : componentAmbient i (id k) ≤
-      X.connectedComponentOpens ((Scheme.Hom.continuous (𝟙 Z ≫ i)).connectedComponentsMap k) := by
-    rw [Scheme.Hom.connectedComponentsMap_comp, hk]
+      (AlgebraicGeometry.Scheme.connectedComponentOpens X ((Scheme.Hom.continuous (𝟙 Z ≫ i)).connectedComponentsMap k)) := by
+    rw [AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp, hk]
     exact componentAmbient_le i k
   -- the restriction to `Z_k ⟶ X_{a(k)}` of the degree `p` part of the composite
   have hof := completedBivariantCompositeOfInvertible_of_of C sZ sZ sX (𝟙 Z) i
     (Category.id_comp sZ) hZ (topChernClassCompleted C sZ E).val
     ((𝒩.ofFactor N' inc σ' hσ).completedClass C sX sZ hZ) k
-    (Scheme.Modules.rankOnConnectedComponent E k)
+    (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k)
     ((𝒩.ofFactor N' inc σ' hσ).componentRank
       ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k))
     (topChernClassCompleted_apply_eq_of C sZ E k)
@@ -602,7 +602,7 @@ theorem completedClass_eq_topChernClassCompleted_comp :
         (𝟙 Z ≫ i) (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) q
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) v k →
       bivariantPieceRestriction C (gysinSystemOfInvertible C) sZ sX (𝟙 Z ≫ i)
-        (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) q Z.connectedComponentOpens
+        (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) q (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
         (componentAmbient i) id HA k (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (completedBivariantSequence C (gysinSystemOfInvertible C) sZ sX (𝟙 Z ≫ i)
           (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ)
@@ -610,60 +610,60 @@ theorem completedClass_eq_topChernClassCompleted_comp :
           (gysinSystemOfInvertible_isNaturalUnderOpensRestriction C)
           (gysinSystemOfInvertible_isNaturalUnderPullbackComp C) comp q) =
         bivariantPieceRestriction C (gysinSystemOfInvertible C) sZ sX (𝟙 Z ≫ i)
-          (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) q Z.connectedComponentOpens
+          (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) q (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
           (componentAmbient i) id HA k (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) v :=
     fun q v h ↦ bivariantPieceRestriction_eq_of_grow C (gysinSystemOfInvertible C) sZ sX (𝟙 Z ≫ i)
-      (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) _ Z.connectedComponentOpens
-      X.connectedComponentOpens (Scheme.Hom.continuous (𝟙 Z ≫ i)).connectedComponentsMap
-      (Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z ≫ i)) (componentAmbient i) id HA k hle
+      (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) _ (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens X) (Scheme.Hom.continuous (𝟙 Z ≫ i)).connectedComponentsMap
+      (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z ≫ i)) (componentAmbient i) id HA k hle
       (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) _ _
       ((restriction_completedBivariantSequence C (gysinSystemOfInvertible C) sZ sX (𝟙 Z ≫ i) _
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (gysinSystemOfInvertible_isNaturalUnderOpensRestriction C)
         (gysinSystemOfInvertible_isNaturalUnderPullbackComp C) comp q k).trans h)
-  by_cases hp : ((Scheme.Modules.rankOnConnectedComponent E k) : ℤ) +
+  by_cases hp : ((AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k) : ℤ) +
       (((𝒩.ofFactor N' inc σ' hσ).componentRank
         ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k)) : ℤ) = p
   · subst hp
     -- the restrictions to `Z_k ⟶ X_{a(k)}` of the degree part and of the composite agree
     have h2 := hgrow _ (bivariantCompositeOfInvertible C sZ sZ sX (𝟙 Z) i (Category.id_comp sZ) hZ
-        (Scheme.Modules.rankOnConnectedComponent E k)
+        (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k)
         ((𝒩.ofFactor N' inc σ' hσ).componentRank
           ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k))
-        (topChernClassComponent C sZ E (Scheme.Modules.rankOnConnectedComponent E k))
+        (topChernClassComponent C sZ E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k))
         ((𝒩.ofFactor N' inc σ' hσ).degreeClass C sX sZ hZ
           ((𝒩.ofFactor N' inc σ' hσ).componentRank
             ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k))))
       (eq_of_heq ((heq_of_eq (congrFun (congrArg DFunLike.coe hof) _)).trans
         ((directSum_of_apply_heq rfl _).trans ((bivariantClassComponentCongr_heq_self _ _ _ _ _ _
           _ _).trans (𝒩.connectedComponentRestriction_composite_heq N' inc σ' hσ E C sX sZ hZ
-            (Scheme.Modules.rankOnConnectedComponent E k)
+            (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k)
             ((𝒩.ofFactor N' inc σ' hσ).componentRank
               ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k)) k).symm))))
     refine (heq_of_eq h2).trans ?_
     -- restrict the composite to `Z_k ⟶ W_k` factor by factor
     refine (heq_of_eq (bivariantPieceRestriction_bivariantComposite C (gysinSystemOfInvertible C)
       sZ sZ sX (𝟙 Z) i
-      (Category.id_comp sZ) hZ (Scheme.Modules.rankOnConnectedComponent E k)
+      (Category.id_comp sZ) hZ (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k)
       ((𝒩.ofFactor N' inc σ' hσ).componentRank
         ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k))
-      (topChernClassComponent C sZ E (Scheme.Modules.rankOnConnectedComponent E k))
+      (topChernClassComponent C sZ E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k))
       ((𝒩.ofFactor N' inc σ' hσ).degreeClass C sX sZ hZ
         ((𝒩.ofFactor N' inc σ' hσ).componentRank
-          ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k))) Z.connectedComponentOpens
-      Z.connectedComponentOpens (componentAmbient i) id id
-      (opens_le_preimage_id Z.connectedComponentOpens) (le_preimage_componentAmbient i) k
+          ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k))) (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id id
+      (opens_le_preimage_id (AlgebraicGeometry.Scheme.connectedComponentOpens Z)) (le_preimage_componentAmbient i) k
       (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
       (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
       (gysinSystemOfInvertible_isNaturalUnderPullbackCompPushforward C))).trans ?_
     refine (bivariantClassCongr_heq_self _ _ _ _ _).trans ?_
     have hU := connectedComponentOpens_le_rankLocus E k
-    have hchern := pieceIdentityCongr_topChernClassComponent C sZ E Z.connectedComponentOpens k
-      (Scheme.Modules.rankOnConnectedComponent E k) hU
+    have hchern := pieceIdentityCongr_topChernClassComponent C sZ E (AlgebraicGeometry.Scheme.connectedComponentOpens Z) k
+      (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E k) hU
     have hfam := (𝒩.ofFactor N' inc σ' hσ).bivariantPieceRestrictionOfInvertible_degreeClass C sX
       sZ hZ ((𝒩.ofFactor N' inc σ' hσ).componentRank
         ((Scheme.Hom.continuous (𝟙 Z)).connectedComponentsMap k)) k
-    refine (bivariantComposite_heq_congr (pieceMap_id Z.connectedComponentOpens _ k) _
+    refine (bivariantComposite_heq_congr (pieceMap_id (AlgebraicGeometry.Scheme.connectedComponentOpens Z) _ k) _
       (Category.id_comp _) _ rfl (congrArg Nat.cast hak).symm
       ((bivariantClassCongr_heq_self _ _ _ _ _).symm.trans (heq_of_eq hchern))
       ((heq_of_eq hfam).trans ((𝒩.ofFactor N' inc σ' hσ).componentFamily_heq C sX sZ hZ
@@ -677,15 +677,15 @@ theorem completedClass_eq_topChernClassCompleted_comp :
       (BivariantClass.copy_heq_self _ _ _ _ _)).symm
   · have h2 := hgrow p 0 ((congrFun (congrArg DFunLike.coe hof) p).trans
       ((DirectSum.of_eq_of_ne (β := fun q ↦ BivariantClass C (gysinSystemOfInvertible C)
-        ((Z.connectedComponentOpens k).ι ≫ sZ)
-        ((X.connectedComponentOpens ((Scheme.Hom.continuous (𝟙 Z ≫ i)).connectedComponentsMap
-          k)).ι ≫ sX) (Scheme.Hom.resConnectedComponent (𝟙 Z ≫ i) k)
-        (Scheme.Hom.resConnectedComponent_comp_ι_comp (𝟙 Z ≫ i)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X ((Scheme.Hom.continuous (𝟙 Z ≫ i)).connectedComponentsMap
+          k))).ι ≫ sX) (AlgebraicGeometry.Scheme.Hom.resConnectedComponent (𝟙 Z ≫ i) k)
+        (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (𝟙 Z ≫ i)
           (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) k) q) _ _ _ (Ne.symm hp)).trans
         (bivariantPieceRestriction_zero C (gysinSystemOfInvertible C) sZ sX (𝟙 Z ≫ i)
-          (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) p Z.connectedComponentOpens
-          X.connectedComponentOpens (Scheme.Hom.continuous (𝟙 Z ≫ i)).connectedComponentsMap
-          (Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z ≫ i)) k
+          (comp_comp_structureMorphism_eq (Category.id_comp sZ) hZ) p (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+          (AlgebraicGeometry.Scheme.connectedComponentOpens X) (Scheme.Hom.continuous (𝟙 Z ≫ i)).connectedComponentsMap
+          (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 Z ≫ i)) k
           (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)).symm))
     refine (heq_of_eq (h2.trans (bivariantPieceRestriction_zero _ _ _ _ _ _ _ _ _ _ _ _ _))).trans
       (heq_of_eq ?_)

@@ -57,13 +57,15 @@ substituted, after which the presheaf of morphisms is computed directly.
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -93,7 +95,7 @@ public def smallEtalePullbackHomEquivSections (S : B.Scheme)
     ((bigEtaleToSmallEtaleMorphism B S.obj S.property).inverseImage.obj F).obj.obj (op T) :=
   (Iso.homFromEquiv (terminalIsTerminal.uniqueUpToIso
       (isTerminal_smallEtaleSheafPullback_terminal B T.hom)).symm).trans
-    ((Sheaf.ΓEquivHomTerminal.{u, u + 1, u + 1} _ _).symm.trans
+    ((CategoryTheory.Sheaf.ΓEquivHomTerminal.{u, u + 1, u + 1} _ _).symm.trans
       ((etaleInverseImageSectionsIso B S T).app F).symm.toEquiv)
 
 /-- `AlgebraicGeometry.smallEtalePullbackHomEquivSections` is natural along `g : T' ⟶ T.left`:
@@ -155,7 +157,7 @@ public theorem smallEtalePullbackHomEquivSections_naturality (S : B.Scheme)
       (smallEtaleMorphism_comp_inverseImageIso B T' (Over.left T) S g (Over.hom T)).hom.app F := by
     rw [he]
     rfl
-  refine Eq.trans ?_ (sheafPullbackSectionsRestriction_ΓEquivHomTerminal_symm
+  refine Eq.trans ?_ (CategoryTheory.sheafPullbackSectionsRestriction_ΓEquivHomTerminal_symm
     (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.left.obj T.left.property)
     (SmallEtale.topology B T'.obj T'.property) (smallEtaleBaseChange B T.hom)
     (smallEtaleBaseChange B g) (smallEtaleBaseChange B (g ≫ T.hom)) e F
@@ -325,3 +327,4 @@ public theorem isSheafFor_smallEtaleInverseImage_singleton_of_isEquivalence (S :
 end AlgebraicGeometry
 
 end
+end Stacks

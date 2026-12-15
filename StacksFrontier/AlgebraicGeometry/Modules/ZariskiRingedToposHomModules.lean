@@ -25,40 +25,43 @@ the morphism of Zariski ringed sites `AlgebraicGeometry.Scheme.Hom.zariskiRinged
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- The morphism of ringed topoi of `zariskiRingedSiteHom f` is `zariskiRingedToposHom f`. -/
 theorem zariskiRingedSiteHom_toRingedToposHom :
-    (zariskiRingedSiteHom f).toRingedToposHom = f.zariskiRingedToposHom :=
+    (zariskiRingedSiteHom f).toRingedToposHom = (zariskiRingedToposHom f) :=
   rfl
 
 /-- The direct image of sheaves of modules along `zariskiRingedSiteHom f`, presented by the
 functor of sites, is `Scheme.Modules.pushforward f`. -/
 def zariskiPushforwardToposIso :
     (zariskiRingedSiteHom f).toRingedToposSiteHom.pushforwardTopos ≅
-      Scheme.Modules.pushforward.{u} f :=
+      AlgebraicGeometry.Scheme.Modules.pushforward.{u} f :=
   Iso.refl _
 
 /-- **The direct image of modules along `f` read as a morphism of Zariski ringed topoi is
 `Scheme.Modules.pushforward f`.** -/
 def zariskiPushforwardModulesIsoSchemeModules :
-    f.zariskiRingedToposHom.pushforwardModules ≅
-      Scheme.Modules.pushforward.{u} f :=
+    (zariskiRingedToposHom f).pushforwardModules ≅
+      AlgebraicGeometry.Scheme.Modules.pushforward.{u} f :=
   (zariskiRingedSiteHom f).pushforwardToposIsoGeneral ≪≫ zariskiPushforwardToposIso f
 
 /-- **The pullback of modules along `f` read as a morphism of Zariski ringed topoi is
 `Scheme.Modules.pullback f`**: both are left adjoint to the direct image, and the two direct
 images agree by `zariskiPushforwardModulesIsoSchemeModules`. -/
 def zariskiPullbackModulesIsoSchemeModules :
-    f.zariskiRingedToposHom.toModulesHom.pullbackModules ≅ Scheme.Modules.pullback.{u} f :=
-  (f.zariskiRingedToposHom.pullbackAdjPushforwardModules.ofNatIsoRight
+    (zariskiRingedToposHom f).toModulesHom.pullbackModules ≅ AlgebraicGeometry.Scheme.Modules.pullback.{u} f :=
+  ((zariskiRingedToposHom f).pullbackAdjPushforwardModules.ofNatIsoRight
       (zariskiPushforwardModulesIsoSchemeModules f)).leftAdjointUniq
-    (Scheme.Modules.pullbackPushforwardAdjunction.{u} f)
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f)
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

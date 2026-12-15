@@ -82,13 +82,15 @@ divisor `div_{ℒ|_W}(s_W)` of a meromorphic section is the separate instantiati
 * [Stacks Project, Tag 0845](https://stacks.math.columbia.edu/tag/0845)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -175,7 +177,7 @@ section Nonvanishing
 Stacks 0846 (1) it suffices that the evaluation ideal of the zero section is the zero ideal on
 every affine étale chart, which is
 `AlgebraicGeometry.Space.sectionEvaluationIdealAt_eq_bot`. -/
-theorem top_le_zeroSchemeSubfunctor_zero (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem top_le_zeroSchemeSubfunctor_zero (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
     (M : Modules.{u, u} B S hS Y.obj Y.property) :
     (⊤ : Subfunctor Y.obj) ≤ zeroSchemeSubfunctor B S hS Y M 0 := by
@@ -508,3 +510,4 @@ end CapPushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,7 +36,9 @@ makes a single element work for every index.
 
 @[expose] public section
 
+namespace Stacks
 namespace Ring
+open scoped _root_.Ring
 
 universe u v
 
@@ -115,3 +117,4 @@ public theorem exists_ne_zero_inverse_mem_jacobson_of_tensorProduct_surjective
   simp only [Subring.coe_pow, hy i, ← pow_mul, ← hk, inv_pow]
 
 end Ring
+end Stacks

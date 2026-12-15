@@ -123,27 +123,29 @@ commutativity of the diagram is left to the reader" is the computation
 * [Stacks Project, Tag 03ZP](https://stacks.math.columbia.edu/tag/03ZP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Integral morphisms are affine -/
 
 /-- An integral morphism of algebraic spaces over `S` is affine: an integral morphism of
 schemes is affine, so the representative of a base change to an affine test object is affine
 over that test object. -/
-theorem isAffineHom_of_isIntegralHom {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isAffineHom_of_isIntegralHom {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : IsIntegralHom B S hS f) : IsAffineHom B S hS f := by
   refine (isAffineHom_iff_holdsOnAffineBaseChange f).2 fun Z hZ g => ?_
   obtain ⟨W, p, q, hpb, hW, hp⟩ := hf Z hZ g
   exact ⟨W, p, q, hpb, hW, hp.toIsAffineHom⟩
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y X X' X'' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : Y ⟶ X} {ν : X' ⟶ X} {f' : Y ⟶ X'}
 
 namespace IsRelativeNormalization
@@ -397,3 +399,4 @@ theorem isRelativeNormalization_toNormalizationIn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

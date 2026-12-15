@@ -144,7 +144,7 @@ end Extend
 variable {f} in
 /-- Restriction of scalars along a surjective ring map is full: a `Λ`-linear map between
 `S`-modules is `S`-linear. -/
-theorem _root_.ModuleCat.full_restrictScalars_of_surjective (hf : Function.Surjective f) :
+theorem _root_.Stacks.ModuleCat.full_restrictScalars_of_surjective (hf : Function.Surjective f) :
     (ModuleCat.restrictScalars.{w} f).Full where
   map_surjective {M N} g := by
     refine ⟨ModuleCat.ofHom
@@ -268,7 +268,7 @@ attribute [local instance] Sheaf.monoidalCategory
 
 /-- The projection formula for modules: for an `S`-module `V` and a `Λ`-module `W`,
 `V ⊗_S (S ⊗_Λ W) ≅ V ⊗_Λ W` as `Λ`-modules, naturally in both. -/
-def _root_.ModuleCat.restrictScalarsTensorExtendScalarsIso :
+def _root_.Stacks.ModuleCat.restrictScalarsTensorExtendScalarsIso :
     (𝟭 (ModuleCat.{w} S)).prod (ModuleCat.extendScalars.{w, w, w} f) ⋙ tensor _ ⋙
         ModuleCat.restrictScalars.{w} f ≅
       (ModuleCat.restrictScalars.{w} f).prod (𝟭 _) ⋙ tensor _ :=

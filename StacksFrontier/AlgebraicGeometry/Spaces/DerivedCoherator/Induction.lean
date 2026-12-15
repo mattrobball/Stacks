@@ -35,6 +35,7 @@ across elementary distinguished squares and on affine charts, and deduces that e
   coreflective, granted the affine case.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_spaceQuasicoherentProp
@@ -49,18 +50,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CategoryTheory.PushforwardMayerVietoris
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_modules
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The degreewise direct image of cochain complexes of modules along a morphism of algebraic
 spaces. -/
@@ -147,7 +149,7 @@ theorem coreflectivePushforward_of_isElementaryDistinguishedSquare
     (hsq : IsElementaryDistinguishedSquare B S hS W.property U f)
     (hU : CoreflectivePushforward B S hS X U.toFunctor (U.ι ≫ jW.hom))
     (hV : CoreflectivePushforward B S hS X V (f ≫ jW.hom))
-    (hP : CoreflectivePushforward B S hS X (pullback U.ι f) ((pullback.fst U.ι f ≫ U.ι) ≫ jW.hom))
+    (hP : CoreflectivePushforward B S hS X (Limits.pullback U.ι f) ((pullback.fst U.ι f ≫ U.ι) ≫ jW.hom))
     (I : CochainComplex (Modules.{u, u} B S hS W.obj W.property) ℤ) [I.IsKInjective] :
     spaceCoreflective B S hS X
       ((spaceDerivedQ B S hS X).obj ((complexPushforward B S hS jW).obj I)) := by
@@ -172,7 +174,7 @@ theorem coreflectivePushforward_of_isElementaryDistinguishedSquare
   let C := DerivedCategory.Q.obj ((edsRestrictPushEtale B S hS hsq).mapHomologicalComplex
     (ComplexShape.up ℤ) |>.obj I)
   have hmid : spaceCoreflective B S hS X ((spaceDerivedPushforward B S hS jW).obj (A ⊞ C)) :=
-    ObjectProperty.prop_of_iso _ ((spaceDerivedPushforward B S hS jW).biprodIsoOfAdditive A C).symm
+    ObjectProperty.prop_of_iso _ ((CategoryTheory.Functor.biprodIsoOfAdditive (spaceDerivedPushforward B S hS jW) A C)).symm
       (spaceCoreflective_biprod hUc hVc)
   exact (spaceCoreflective_derivedPushforward_iff jW I).1
     ((spaceCoreflective B S hS X).ext_of_isTriangulatedClosed₁ _ hT' hmid hPc)
@@ -183,7 +185,7 @@ cohomology.** For `f` affine and `C` a complex of quasi-coherent `𝒪_X`-module
 theorem spaceQuasicoherentProp_spaceDerivedPushforward_of_isAffineHom
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (C : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
-    (hC : ∀ n, (C.X n).IsQuasicoherentOnSite) :
+    (hC : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))) :
     spaceQuasicoherentProp B S hS Y
       ((spaceDerivedPushforward B S hS f).obj ((spaceDerivedQ B S hS X).obj C)) := by
   let := spaceHasDerivedCategory B S hS X
@@ -191,7 +193,7 @@ theorem spaceQuasicoherentProp_spaceDerivedPushforward_of_isAffineHom
   have : IsIso ((spaceDerivedPushforwardUnit B S hS f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)) :=
     isIso_derivedModulePushforwardUnit_app_of_isQuasicoherentOnSite B S hS f hf _ _ C hC
-  have hqc : ∀ n, (((complexPushforward B S hS f).obj C).X n).IsQuasicoherentOnSite :=
+  have hqc : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (((complexPushforward B S hS f).obj C).X n)) :=
     fun n => isQuasicoherentOnSite_modulePushforward_isAffineHom B S hS f hf _ (hC n)
   refine ObjectProperty.prop_of_iso _
     ((DerivedCategory.quotientCompQhIso _).app ((complexPushforward B S hS f).obj C)).symm ?_ |>
@@ -211,7 +213,7 @@ theorem spaceCoreflective_complexPushforward_of_isAffineHom {X V : AlgebraicSpac
     (hV : ∀ K, spaceCoreflective B S hS V K)
     (hrep : ∀ E, spaceQuasicoherentProp B S hS V E →
       ∃ (C : CochainComplex (Modules.{u, u} B S hS V.obj V.property) ℤ)
-        (_ : ∀ n, (C.X n).IsQuasicoherentOnSite), Nonempty ((spaceDerivedQ B S hS V).obj C ≅ E))
+        (_ : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))), Nonempty ((spaceDerivedQ B S hS V).obj C ≅ E))
     (I : CochainComplex (Modules.{u, u} B S hS V.obj V.property) ℤ) [I.IsKInjective] :
     spaceCoreflective B S hS X
       ((spaceDerivedQ B S hS X).obj ((complexPushforward B S hS j).obj I)) := by
@@ -228,7 +230,7 @@ theorem spaceCoreflective_complexPushforward_of_isAffineHom {X V : AlgebraicSpac
 space `X` all of whose affine étale objects map to `X` by affine morphisms, granted the affine
 case: on an affine algebraic space every object is coreflective and every object of `D_QCoh` is
 represented by a complex of quasi-coherent modules ([Stacks, Tag 0CR4]). -/
-theorem spaceCoreflective_of_affineCase (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem spaceCoreflective_of_affineCase (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hdiag : ∀ V : SpacesEtale B S hS X, IsAffineSpace B S hS V.obj.left.obj →
@@ -237,7 +239,7 @@ theorem spaceCoreflective_of_affineCase (hZ : B.Contains (⊤_ Scheme.{u}))
       (∀ K, spaceCoreflective B S hS Y K) ∧
       ∀ E, spaceQuasicoherentProp B S hS Y E →
         ∃ (C : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ)
-          (_ : ∀ n, (C.X n).IsQuasicoherentOnSite), Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ E))
+          (_ : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))), Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ E))
     (K : spaceDerivedCategory B S hS X) : spaceCoreflective B S hS X K := by
   have hself : CoreflectivePushforward B S hS X X.obj (𝟙 X.obj) := by
     refine qcqs_induction_on_self B S hS hZ X hXqc hXqs (CoreflectivePushforward B S hS X)
@@ -252,7 +254,7 @@ theorem spaceCoreflective_of_affineCase (hZ : B.Contains (⊤_ Scheme.{u}))
       have := hI
       have hV' : CoreflectivePushforward B S hS X V.obj.left.obj (f ≫ W.obj.hom.hom) := by
         rw [hf]; exact hV
-      have hP' : CoreflectivePushforward B S hS X (pullback U.ι f)
+      have hP' : CoreflectivePushforward B S hS X (Limits.pullback U.ι f)
           ((pullback.fst U.ι f ≫ U.ι) ≫ W.obj.hom.hom) := by
         rw [Category.assoc]; exact hP
       exact coreflectivePushforward_of_isElementaryDistinguishedSquare (X := X)
@@ -273,3 +275,4 @@ theorem spaceCoreflective_of_affineCase (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

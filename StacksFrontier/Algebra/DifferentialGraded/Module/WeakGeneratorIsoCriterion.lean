@@ -15,10 +15,11 @@ is the case of a generator consisting of one object.
 * `CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator.isIso_of_bijective_comp_shiftClosure`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 namespace CategoryTheory
 
@@ -40,7 +41,7 @@ factors through `X`, hence through `b`, hence through the zero composite `K ⟶ 
 receives only zero morphisms from the translates of `E`, so it vanishes and `b` is invertible. -/
 theorem ObjectProperty.IsWeakTriangulatedGenerator.isIso_of_bijective_comp_shiftClosure
     {G : ObjectProperty D}
-    (hE : G.IsWeakTriangulatedGenerator) {K X : D} (b : K ⟶ X)
+    (hE : (IsWeakTriangulatedGenerator G)) {K X : D} (b : K ⟶ X)
     (h : ∀ ⦃P : D⦄, (G.shiftClosure ℤ) P →
       Function.Bijective (fun f : P ⟶ K => f ≫ b)) :
     IsIso b := by
@@ -75,3 +76,4 @@ theorem ObjectProperty.IsWeakTriangulatedGenerator.isIso_of_bijective_comp_shift
 end CategoryTheory
 
 end
+end Stacks

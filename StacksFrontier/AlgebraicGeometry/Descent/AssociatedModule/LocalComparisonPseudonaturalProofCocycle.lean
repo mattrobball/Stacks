@@ -313,9 +313,9 @@ open Stacks.SheafOfModules
 /-- The adjunction `AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T` of restriction
 to an object `T` of the big fppf site is heterogeneously equal to
 `Stacks.SheafOfModules.overMapStarAdjunction` of the structure morphism `T.hom`. -/
-public theorem heq_objRestrictAdjunction (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (T : BigFppfOver B S hS) :
-    HEq (objRestrictAdjunction B S hS T)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.heq_objRestrictAdjunction (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    HEq (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T)
       (overMapStarAdjunction T.hom B.structureSheaf) :=
   heq_overMapStarAdjunction T.hom B.structureSheaf
 
@@ -326,15 +326,15 @@ adjunctions `AlgebraicGeometry.BigFppfOver.objRestrictAdjunction`, with
 `Stacks.SheafOfModules.overPullbackCongr`, `SheafOfModules.pushforwardCongr₂` along
 `CategoryTheory.Over.pullbackComp` and the inverse of `SheafOfModules.pushforwardComp`, followed
 by the inverses of the comparisons of right adjoints at `g` and at `T`. -/
-public theorem conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
-    conjugateIsoEquiv (objRestrictAdjunction B S hS T')
-        ((objRestrictAdjunction B S hS T).comp
-          (objRestrictAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction_eq
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
+    conjugateIsoEquiv (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T')
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T).comp
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
             (Over.mk g.left)))
-        (objRestrictComp B S hS g) =
-      objRestrictRightAdjointIso B S hS T' ≪≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g) =
+      Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T' ≪≫
         (overPullbackCongr B.structureSheaf (Over.w g).symm ≪≫
             (SheafOfModules.pushforwardCongr₂
                 (Sheaf.toPushforwardOverPullback B.structureSheaf (g.left ≫ T.hom))
@@ -343,11 +343,11 @@ public theorem conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction_eq
               (SheafOfModules.pushforwardComp
                 (Sheaf.toPushforwardOverPullback B.structureSheaf T.hom)
                 (Sheaf.toPushforwardOverPullback B.structureSheaf g.left)).symm)) ≪≫
-          (Functor.isoWhiskerRight (objRestrictRightAdjointIso B (objScheme B S hS T)
-                (contains_objScheme B S hS T) (Over.mk g.left)).symm
+          (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+                (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left)).symm
               (SheafOfModules.overPullback.{u} B.structureSheaf T.hom) ≪≫
-            Functor.isoWhiskerLeft _ (objRestrictRightAdjointIso B S hS T).symm) := by
-  rw [conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction B S hS g,
+            Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T).symm) := by
+  rw [Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction B S hS g,
     overPullbackComp_eq]
   rfl
 
@@ -356,14 +356,14 @@ adjunctions `AlgebraicGeometry.BigFppfOver.objRestrictAdjunction`, as in
 `AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction_eq`, with
 the comparison of right adjoints at `T'` replaced by
 `Stacks.SheafOfModules.overMapStarPushforwardIsoOverPullback T'.hom B.structureSheaf`. -/
-public theorem conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction_eq₂
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {T T' : BigFppfOver B S hS} (g : T' ⟶ T) :
-    conjugateIsoEquiv (objRestrictAdjunction B S hS T')
-        ((objRestrictAdjunction B S hS T).comp
-          (objRestrictAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction_eq₂
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T) :
+    conjugateIsoEquiv (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T')
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B S hS T).comp
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
             (Over.mk g.left)))
-        (objRestrictComp B S hS g) =
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g) =
       overMapStarPushforwardIsoOverPullback T'.hom B.structureSheaf ≪≫
         (overPullbackCongr B.structureSheaf (Over.w g).symm ≪≫
             (SheafOfModules.pushforwardCongr₂
@@ -373,12 +373,12 @@ public theorem conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction_eq₂
               (SheafOfModules.pushforwardComp
                 (Sheaf.toPushforwardOverPullback B.structureSheaf T.hom)
                 (Sheaf.toPushforwardOverPullback B.structureSheaf g.left)).symm)) ≪≫
-          (Functor.isoWhiskerRight (objRestrictRightAdjointIso B (objScheme B S hS T)
-                (contains_objScheme B S hS T) (Over.mk g.left)).symm
+          (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+                (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g.left)).symm
               (SheafOfModules.overPullback.{u} B.structureSheaf T.hom) ≪≫
-            Functor.isoWhiskerLeft _ (objRestrictRightAdjointIso B S hS T).symm) := by
-  rw [conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction_eq B S hS g,
-    objRestrictRightAdjointIso_eq B S hS T']
+            Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T).symm) := by
+  rw [Stacks.AlgebraicGeometry.BigFppfOver.conjugateIsoEquiv_objRestrictComp_objRestrictAdjunction_eq B S hS g,
+    Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso_eq B S hS T']
   rfl
 
 end AlgebraicGeometry.BigFppfOver

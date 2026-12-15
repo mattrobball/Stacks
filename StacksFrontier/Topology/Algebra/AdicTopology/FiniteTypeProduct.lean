@@ -28,6 +28,7 @@ is the induced map `B →+* ∀ i, A i` for the product ring and product topolog
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -271,3 +272,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

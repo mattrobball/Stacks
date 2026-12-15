@@ -28,9 +28,11 @@ Noetherian local rings.
 * [Stacks Project, Tag 0285](https://stacks.math.columbia.edu/tag/0285)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- A local ring `A` is *Cohen--Macaulay of dimension `d`* if its Krull dimension is `d` and
 there is a system of parameters `x₁, ..., x_d` such that every `xᵢ` is a nonzerodivisor on the
@@ -43,3 +45,4 @@ abbrev IsCohenMacaulayOfDimension (A : Type*) [CommRing A] [IsLocalRing A] (d : 
 end IsLocalRing
 
 end
+end Stacks

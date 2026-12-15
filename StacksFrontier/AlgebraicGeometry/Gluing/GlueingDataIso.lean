@@ -49,15 +49,17 @@ binder list of Tag 0E8Q with
 * [Stacks Project, Tag 0BPA](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- **An isomorphism of gluing data is a pair of isomorphisms and a commuting square.**  The
@@ -106,7 +108,7 @@ No tag attribute for 0E8Q's `equivalence` label is attached: the
 label is the single `IsEquivalence` assertion, and this theorem carries a
 hypothesis — `hes` — that the tag does not have. -/
 theorem isEquivalence_canonicalRestrictionFunctor_of_essSurj (hinj : Function.Injective s)
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι)
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι)
     (hes : (canonicalRestrictionFunctor s hs).EssSurj) :
     (canonicalRestrictionFunctor s hs).IsEquivalence where
   faithful := faithful_canonicalRestrictionFunctor s hs hqc
@@ -120,9 +122,9 @@ The example below is Tag 0E8Q's binder list verbatim and in the same order, with
 concluding the label's single assertion.  So the two
 constituents need no hypothesis beyond those of the tag, and once essential surjectivity is
 proved under these binders the label follows with nothing added. -/
-example {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+example {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
     (hs : ∀ i, s i ∈ closedPoints S) (hinj : Function.Injective s)
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι)
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι)
     (hes : (canonicalRestrictionFunctor s hs).EssSurj) :
     (canonicalRestrictionFunctor s hs).IsEquivalence :=
   isEquivalence_canonicalRestrictionFunctor_of_essSurj s hs hinj hqc hes
@@ -130,3 +132,4 @@ example {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
 end AlgebraicGeometry
 
 end
+end Stacks

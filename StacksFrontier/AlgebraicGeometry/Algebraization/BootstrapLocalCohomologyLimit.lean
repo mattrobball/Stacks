@@ -81,7 +81,7 @@ Noetherian local ring.
 open CategoryTheory CategoryTheory.Limits IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

@@ -110,7 +110,7 @@ namespace AlgebraicGeometry
 affine open of `S`: the whole of `Spec R` already lands in any affine open of `S` containing the
 image of the closed point, because the only open of `Spec R` containing the closed point is
 `Spec R` itself. -/
-theorem exists_isAffineOpen_range_comp_subset {S : Scheme.{u}} {R : Type u} [CommRing R]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAffineOpen_range_comp_subset {S : Scheme.{u}} {R : Type u} [CommRing R]
     [IsLocalRing R] (c : Spec (.of R) ⟶ S) (U' : (Spec (.of R)).Opens) :
     ∃ U : S.Opens, IsAffineOpen U ∧ Set.range (U'.ι ≫ c).base ⊆ (U : Set S) := by
   obtain ⟨U, hU, hmem, -⟩ :=
@@ -128,12 +128,12 @@ This is the case of Stacks 0ETY part (3) that the proof of Stacks 0H52 uses, and
 general statement it needs neither Stacks 0DBF part (2) nor Chow's lemma: by
 `AlgebraicGeometry.exists_isAffineOpen_range_comp_subset` the morphism is confined over the base,
 so `AlgebraicGeometry.isHCovering_pullback_of_forall_exists_isAffineOpen` applies. -/
-theorem isHCovering_pullback_of_isLocalRing {S : Scheme.{u}} {I : Type v} {S' : I → Scheme.{u}}
-    {g : ∀ i, S' i ⟶ S} (hg : IsHCovering S' g) {R : Type u} [CommRing R] [IsLocalRing R]
+theorem _root_.Stacks.AlgebraicGeometry.isHCovering_pullback_of_isLocalRing {S : Scheme.{u}} {I : Type v} {S' : I → Scheme.{u}}
+    {g : ∀ i, S' i ⟶ S} (hg : Stacks.AlgebraicGeometry.IsHCovering S' g) {R : Type u} [CommRing R] [IsLocalRing R]
     (c : Spec (.of R) ⟶ S) :
-    IsHCovering (fun i ↦ pullback (g i) c) (fun i ↦ pullback.snd (g i) c) :=
-  isHCovering_pullback_of_forall_exists_isAffineOpen hg c fun U' _ ↦
-    exists_isAffineOpen_range_comp_subset c U'
+    Stacks.AlgebraicGeometry.IsHCovering (fun i ↦ pullback (g i) c) (fun i ↦ pullback.snd (g i) c) :=
+  Stacks.AlgebraicGeometry.isHCovering_pullback_of_forall_exists_isAffineOpen hg c fun U' _ ↦
+    Stacks.AlgebraicGeometry.exists_isAffineOpen_range_comp_subset c U'
 
 /-! ### Valuation-ring lifting for a V covering of an affine scheme -/
 
@@ -144,11 +144,11 @@ This is the family form of the implication part (1) ⟹ part (2) of Stacks 0ETN:
 open `⊤` the covering is refined by a standard V covering, whose defining lifting property
 provides the extension and the lift, and the refinement carries the lift into a member of the
 original family. -/
-theorem exists_valuationRing_lift_of_isVCovering {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} (hV : IsVCovering X f)
+theorem _root_.Stacks.AlgebraicGeometry.exists_valuationRing_lift_of_isVCovering {T : Scheme.{u}} [IsAffine T] {I : Type v}
+    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} (hV : Stacks.AlgebraicGeometry.IsVCovering X f)
     (V : Type u) [CommRing V] [IsDomain V] [ValuationRing V] (c : Spec (.of V) ⟶ T) :
     ∃ (i : I) (W : Type u) (_ : CommRing W) (_ : IsDomain W) (_ : ValuationRing W) (e : V →+* W),
-      IsExtensionOfValuationRings e ∧
+      Stacks.AlgebraicGeometry.IsExtensionOfValuationRings e ∧
         ∃ q : Spec (.of W) ⟶ X i, Spec.map (CommRingCat.ofHom e) ≫ c = q ≫ f i := by
   classical
   obtain ⟨𝒰, hfinite, haffine, hstd, href⟩ := hV ⊤ (isAffineOpen_top T)
@@ -176,7 +176,7 @@ theorem exists_valuationRing_lift_of_isVCovering {T : Scheme.{u}} [IsAffine T] {
 
 /-! ### Generic and closed points under a morphism of spectra of local domains -/
 
-private theorem specMap_genericPoint_of_injective {A B : Type u} [CommRing A] [IsDomain A]
+private theorem _root_.Stacks.AlgebraicGeometry.specMap_genericPoint_of_injective {A B : Type u} [CommRing A] [IsDomain A]
     [CommRing B] [IsDomain B] (e : A →+* B) (he : Function.Injective e) :
     Spec.map (CommRingCat.ofHom e) (genericPoint (Spec (.of B))) =
       genericPoint (Spec (.of A)) := by
@@ -187,7 +187,7 @@ private theorem specMap_genericPoint_of_injective {A B : Type u} [CommRing A] [I
   change Ideal.comap e (⊥ : Ideal B) = (⊥ : Ideal A)
   exact (RingHom.injective_iff_ker_eq_bot e).mp he
 
-private theorem injective_of_specMap_genericPoint {A B : Type u} [CommRing A] [IsDomain A]
+private theorem _root_.Stacks.AlgebraicGeometry.injective_of_specMap_genericPoint {A B : Type u} [CommRing A] [IsDomain A]
     [CommRing B] [IsDomain B] (e : A →+* B)
     (he : Spec.map (CommRingCat.ofHom e) (genericPoint (Spec (.of B))) =
       genericPoint (Spec (.of A))) : Function.Injective e := by
@@ -197,13 +197,13 @@ private theorem injective_of_specMap_genericPoint {A B : Type u} [CommRing A] [I
     genericPoint_eq_bot_of_affine (CommRingCat.of A)] at he
   exact congrArg PrimeSpectrum.asIdeal he
 
-private theorem specMap_closedPoint_of_isLocalHom {A B : Type u} [CommRing A] [IsLocalRing A]
+private theorem _root_.Stacks.AlgebraicGeometry.specMap_closedPoint_of_isLocalHom {A B : Type u} [CommRing A] [IsLocalRing A]
     [CommRing B] [IsLocalRing B] (e : A →+* B) [IsLocalHom e] :
     Spec.map (CommRingCat.ofHom e) (IsLocalRing.closedPoint B) = IsLocalRing.closedPoint A := by
   change PrimeSpectrum.comap e (IsLocalRing.closedPoint B) = IsLocalRing.closedPoint A
   exact IsLocalRing.comap_closedPoint e
 
-private theorem isLocalHom_of_specMap_closedPoint {A B : Type u} [CommRing A] [IsLocalRing A]
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalHom_of_specMap_closedPoint {A B : Type u} [CommRing A] [IsLocalRing A]
     [CommRing B] [IsLocalRing B] (e : A →+* B)
     (he : Spec.map (CommRingCat.ofHom e) (IsLocalRing.closedPoint B) =
       IsLocalRing.closedPoint A) : IsLocalHom e := by
@@ -230,8 +230,8 @@ generic-to-closed specialization of that spectrum to a specialization of points 
 locally Noetherian because it is locally of finite type over the spectrum of a discrete valuation
 ring, so Stacks 054F realizes that specialization by the spectrum of a *discrete* valuation ring
 `R'`. The structure morphism `Spec R' ⟶ Spec R` of that realization is the one induced by `e`. -/
-theorem exists_isDiscreteValuationRing_lift_of_isHCovering {S : Scheme.{u}} {I : Type v}
-    {S' : I → Scheme.{u}} {g : ∀ i, S' i ⟶ S} (hg : IsHCovering S' g) (R : Type u) [CommRing R]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isDiscreteValuationRing_lift_of_isHCovering {S : Scheme.{u}} {I : Type v}
+    {S' : I → Scheme.{u}} {g : ∀ i, S' i ⟶ S} (hg : Stacks.AlgebraicGeometry.IsHCovering S' g) (R : Type u) [CommRing R]
     [IsDomain R] [IsDiscreteValuationRing R] (c : Spec (.of R) ⟶ S) :
     ∃ (i : I) (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : IsDiscreteValuationRing R')
       (e : R →+* R') (_ : Function.Injective e) (_ : IsLocalHom e) (c' : Spec (.of R') ⟶ S' i),
@@ -241,10 +241,10 @@ theorem exists_isDiscreteValuationRing_lift_of_isHCovering {S : Scheme.{u}} {I :
           Spec.map (CommRingCat.ofHom e) (IsLocalRing.closedPoint R') =
             IsLocalRing.closedPoint R := by
   classical
-  have hV : IsVCovering (fun i ↦ pullback (g i) c) (fun i ↦ pullback.snd (g i) c) :=
-    isVCovering_of_isPHCovering _ _ (isHCovering_pullback_of_isLocalRing hg c).2
+  have hV : Stacks.AlgebraicGeometry.IsVCovering (fun i ↦ pullback (g i) c) (fun i ↦ pullback.snd (g i) c) :=
+    Stacks.AlgebraicGeometry.isVCovering_of_isPHCovering _ _ (Stacks.AlgebraicGeometry.isHCovering_pullback_of_isLocalRing hg c).2
   obtain ⟨i, W, iW, iWd, iWv, e₀, hext, q, hq⟩ :=
-    exists_valuationRing_lift_of_isVCovering hV R (𝟙 _)
+    Stacks.AlgebraicGeometry.exists_valuationRing_lift_of_isVCovering hV R (𝟙 _)
   let _ : CommRing W := iW
   let _ : IsDomain W := iWd
   let _ : ValuationRing W := iWv
@@ -259,7 +259,7 @@ theorem exists_isDiscreteValuationRing_lift_of_isHCovering {S : Scheme.{u}} {I :
   have hspec : q (genericPoint (Spec (.of W))) ⤳ q (IsLocalRing.closedPoint W) :=
     (genericPoint_specializes (IsLocalRing.closedPoint W)).map q.continuous
   obtain ⟨R', iR', iR'd, iR'dvr, d, hdη, hd0⟩ :=
-    exists_dvr_morphism_of_specializes (pullback (g i) c : Scheme.{u}) hspec
+    Stacks.AlgebraicGeometry.exists_dvr_morphism_of_specializes (pullback (g i) c : Scheme.{u}) hspec
   let _ : CommRing R' := iR'
   let _ : IsDomain R' := iR'd
   let _ : IsDiscreteValuationRing R' := iR'dvr
@@ -269,7 +269,7 @@ theorem exists_isDiscreteValuationRing_lift_of_isHCovering {S : Scheme.{u}} {I :
   have hgen : Spec.map (CommRingCat.ofHom e) (genericPoint (Spec (.of R'))) =
       genericPoint (Spec (.of R)) := by
     rw [he, Scheme.Hom.comp_apply, hdη, ← Scheme.Hom.comp_apply, ← hq']
-    exact specMap_genericPoint_of_injective e₀ hext.1
+    exact Stacks.AlgebraicGeometry.specMap_genericPoint_of_injective e₀ hext.1
   have hcl : Spec.map (CommRingCat.ofHom e) (IsLocalRing.closedPoint R') =
       IsLocalRing.closedPoint R := by
     rw [he]
@@ -277,16 +277,16 @@ theorem exists_isDiscreteValuationRing_lift_of_isHCovering {S : Scheme.{u}} {I :
     rw [hd0]
     change (q ≫ pullback.snd (g i) c) (IsLocalRing.closedPoint W) = _
     rw [← hq']
-    exact specMap_closedPoint_of_isLocalHom e₀
+    exact Stacks.AlgebraicGeometry.specMap_closedPoint_of_isLocalHom e₀
   refine ⟨i, R', inferInstance, inferInstance, inferInstance, e,
-    injective_of_specMap_genericPoint e hgen, isLocalHom_of_specMap_closedPoint e hcl,
+    Stacks.AlgebraicGeometry.injective_of_specMap_genericPoint e hgen, Stacks.AlgebraicGeometry.isLocalHom_of_specMap_closedPoint e hcl,
     d ≫ pullback.fst (g i) c, ?_, hgen, hcl⟩
   rw [he, Category.assoc, ← pullback.condition, Category.assoc]
 
 /-- The members of an h covering of a locally Noetherian scheme are locally Noetherian: each is
 locally of finite presentation, hence locally of finite type, over the base. -/
-theorem IsHCovering.isLocallyNoetherian {S : Scheme.{u}} [IsLocallyNoetherian S] {I : Type v}
-    {S' : I → Scheme.{u}} {g : ∀ i, S' i ⟶ S} (hg : IsHCovering S' g) (i : I) :
+theorem _root_.Stacks.AlgebraicGeometry.IsHCovering.isLocallyNoetherian {S : Scheme.{u}} [IsLocallyNoetherian S] {I : Type v}
+    {S' : I → Scheme.{u}} {g : ∀ i, S' i ⟶ S} (hg : Stacks.AlgebraicGeometry.IsHCovering S' g) (i : I) :
     IsLocallyNoetherian (S' i) :=
   have : LocallyOfFinitePresentation (g i) := hg.1 i
   LocallyOfFiniteType.isLocallyNoetherian (g i)
@@ -325,7 +325,7 @@ factored through a member of the covering. The h-covering hypothesis is used the
 there. -/
 theorem isRelativeCycle_iff_forall_baseChangeFamily {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [IsLocallyNoetherian S] (r : ℕ) (α : FamilyOfCycles f r)
-    {I : Type v} (S' : I → Scheme.{u}) (g : ∀ i, S' i ⟶ S) (hg : IsHCovering S' g)
+    {I : Type v} (S' : I → Scheme.{u}) (g : ∀ i, S' i ⟶ S) (hg : AlgebraicGeometry.IsHCovering S' g)
     (htrans : ∀ (i : I) (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
       (c : Spec (.of R) ⟶ S' i),
       (specializationCycle (pullback.snd (pullback.snd f (g i)) c) r
@@ -352,7 +352,7 @@ theorem isRelativeCycle_iff_forall_baseChangeFamily {X S : Scheme.{u}} (f : X �
         (baseChangeFamily f (g i) r α) := by
   refine ⟨fun hα i R _ _ _ c ↦ (htrans i R c).2 (hα R (c ≫ g i)), fun hall R _ _ _ c ↦ ?_⟩
   obtain ⟨i, R', iR', iR'd, iR'dvr, e, hinje, hloce, c', hsq, -, -⟩ :=
-    exists_isDiscreteValuationRing_lift_of_isHCovering hg R c
+    AlgebraicGeometry.exists_isDiscreteValuationRing_lift_of_isHCovering hg R c
   let _ : CommRing R' := iR'
   let _ : IsDomain R' := iR'd
   let _ : IsDiscreteValuationRing R' := iR'dvr
@@ -366,7 +366,7 @@ theorem isRelativeCycle_iff_forall_baseChangeFamily {X S : Scheme.{u}} (f : X �
 covering lies in `z(X ×_S S' i / S' i, r)`. -/
 theorem mem_relativeCycles_iff_forall_baseChangeFamily {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [IsLocallyNoetherian S] (r : ℕ) (α : FamilyOfCycles f r)
-    {I : Type v} (S' : I → Scheme.{u}) (g : ∀ i, S' i ⟶ S) (hg : IsHCovering S' g)
+    {I : Type v} (S' : I → Scheme.{u}) (g : ∀ i, S' i ⟶ S) (hg : AlgebraicGeometry.IsHCovering S' g)
     (htrans : ∀ (i : I) (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
       (c : Spec (.of R) ⟶ S' i),
       (specializationCycle (pullback.snd (pullback.snd f (g i)) c) r
@@ -459,22 +459,22 @@ theorem specializationCycle_baseChangeFamily_of_isExtension {X S : Scheme.{u}} (
       toIsLocalHom := hloc }
   let β := baseChangeFamily f c r α
   have h' := (specializationCycle_baseChangeFamily_baseChangeFamily_iff f c r α R'
-    (specMapAlgebraMap R R')).mpr h
+    (AlgebraicGeometry.specMapAlgebraMap R R')).mpr h
   have hK := congrArg (fun F => F (β (genericPoint (Spec (.of R)))))
     (baseChangeFiberCycleOfEq_comp_specializationCycleHom R' (pullback.snd f c) r)
   simp only [AddMonoidHom.comp_apply] at hK
   change baseChangeSpecialFibreCycle R' (pullback.snd f c) r
       (specializationCycle (pullback.snd f c) r (β (genericPoint (Spec (.of R))))) =
-    specializationCycle (pullback.snd (pullback.snd f c) (specMapAlgebraMap R R')) r
+    specializationCycle (pullback.snd (pullback.snd f c) (AlgebraicGeometry.specMapAlgebraMap R R')) r
       (baseChangeGenericFibreCycle R' (pullback.snd f c) r (β (genericPoint (Spec (.of R)))))
     at hK
   rw [baseChangeFiberCycleOfEq_family] at hK
   have hcl : baseChangeSpecialFibreCycle R' (pullback.snd f c) r (β (IsLocalRing.closedPoint R)) =
-      baseChangeFamily (pullback.snd f c) (specMapAlgebraMap R R') r β
+      baseChangeFamily (pullback.snd f c) (AlgebraicGeometry.specMapAlgebraMap R R') r β
         (IsLocalRing.closedPoint R') :=
     baseChangeFiberCycleOfEq_family _ _ _ _ _
-  refine injective_baseChangeFiberCycleOfEq (pullback.snd f c) (specMapAlgebraMap R R')
-    (specMapAlgebraMap_closedPoint R R') r ?_
+  refine injective_baseChangeFiberCycleOfEq (pullback.snd f c) (AlgebraicGeometry.specMapAlgebraMap R R')
+    (AlgebraicGeometry.specMapAlgebraMap_closedPoint R R') r ?_
   change baseChangeSpecialFibreCycle R' (pullback.snd f c) r
       (specializationCycle (pullback.snd f c) r (β (genericPoint (Spec (.of R))))) =
     baseChangeSpecialFibreCycle R' (pullback.snd f c) r (β (IsLocalRing.closedPoint R))
@@ -496,7 +496,7 @@ extension of discrete valuation rings by
 @[stacks 0H52]
 theorem isRelativeCycle_iff_forall_isRelativeCycle_baseChangeFamily {X S : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian S] (r : ℕ) (α : FamilyOfCycles f r)
-    {I : Type v} (S' : I → Scheme.{u}) (g : ∀ i, S' i ⟶ S) (hg : IsHCovering S' g) :
+    {I : Type v} (S' : I → Scheme.{u}) (g : ∀ i, S' i ⟶ S) (hg : AlgebraicGeometry.IsHCovering S' g) :
     IsRelativeCycle f r α ↔
       ∀ i, @IsRelativeCycle _ _ (pullback.snd f (g i)) _ (hg.isLocallyNoetherian i) r
         (baseChangeFamily f (g i) r α) :=
@@ -516,8 +516,8 @@ theorem isRelativeCycle_of_isRelativeCycle_baseChangeFamily_of_isProper {X S S' 
     (h : @IsRelativeCycle _ _ (pullback.snd f g) _
       (LocallyOfFiniteType.isLocallyNoetherian g) r (baseChangeFamily f g r α)) :
     IsRelativeCycle f r α := by
-  have hg : IsHCovering (fun _ : Unit ↦ S') (fun _ ↦ g) :=
-    surjective_proper_isHCovering g ⟨inferInstance, inferInstance, inferInstance⟩
+  have hg : AlgebraicGeometry.IsHCovering (fun _ : Unit ↦ S') (fun _ ↦ g) :=
+    AlgebraicGeometry.surjective_proper_isHCovering g ⟨inferInstance, inferInstance, inferInstance⟩
   exact (isRelativeCycle_iff_forall_isRelativeCycle_baseChangeFamily f r α _ _ hg).mpr
     fun _ ↦ h
 

@@ -55,7 +55,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.RingedToposSiteHom
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -70,18 +70,18 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
-  (h : RingedToposSiteHom X Y)
+  (h : Stacks.AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy h).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
-  (hmos : h.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (Stacks.CategoryTheory.Functor.IsMorphismOfSites h.u Y.J X.J))
 
 /-- **Stacks 07A4 at the derived tensor products of Stacks 08J8.** The comparison
 `Lh^*(K ⊗^L L) ≅ Lh^*K ⊗^L Lh^*L` of `Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso`,
 read on both sides through `AlgebraicGeometry.RingedSite.derivedTensorFunctorIso` at the derived
 tensor product `Stacks.SheafOfModules.derivedTensorProductFunctor` that the derived internal Hom
 and the bijection of Stacks 08J8 are stated over. -/
-def derivedPullbackTensorIsoInternal :
+def _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackTensorIsoInternal :
     Functor.uncurry.obj
         (Stacks.SheafOfModules.derivedTensorProductFunctor Y) ⋙
         derivedPullback h ≅
@@ -89,52 +89,52 @@ def derivedPullbackTensorIsoInternal :
         Functor.uncurry.obj
           (Stacks.SheafOfModules.derivedTensorProductFunctor X) :=
   Functor.isoWhiskerRight
-      (Functor.uncurry.mapIso (RingedSite.derivedTensorFunctorIso Y))
+      (Functor.uncurry.mapIso (Stacks.AlgebraicGeometry.RingedSite.derivedTensorFunctorIso Y))
       (derivedPullback h) ≪≫
     Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso h hmos ≪≫
     Functor.isoWhiskerLeft ((derivedPullback h).prod (derivedPullback h))
       (Functor.uncurry.mapIso
-        (RingedSite.derivedTensorFunctorIso X)).symm
+        (Stacks.AlgebraicGeometry.RingedSite.derivedTensorFunctorIso X)).symm
 
 /-- Applying the underlying equivalence of an additive equivalence is applying it. Stated with
 the equivalence abstract, so that rewriting with it never compares the large types the
 bijection of Stacks 08J8 is stated between. -/
-private theorem toEquiv_apply' {α β : Type*} [Add α] [Add β] (e : α ≃+ β) (x : α) :
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.toEquiv_apply' {α β : Type*} [Add α] [Add β] (e : α ≃+ β) (x : α) :
     e.toEquiv x = e x := rfl
 
 /-- Applying the inverse of the underlying equivalence of an additive equivalence is applying its
 inverse; see `toEquiv_apply'`. -/
-private theorem toEquiv_symm_apply' {α β : Type*} [Add α] [Add β] (e : α ≃+ β) (y : β) :
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.toEquiv_symm_apply' {α β : Type*} [Add α] [Add β] (e : α ≃+ β) (y : β) :
     e.toEquiv.symm y = e.symm y := rfl
 
 /-- The inverse of `derivedPullbackTensorIsoInternal` at a pair of objects. -/
-theorem derivedPullbackTensorIsoInternal_inv_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackTensorIsoInternal_inv_app
     (A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    (derivedPullbackTensorIsoInternal h hmos).inv.app (A, B) =
-      (RingedSite.derivedTensorObjIso X
+    (Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackTensorIsoInternal h hmos).inv.app (A, B) =
+      (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso X
           ((derivedPullback h).obj A) ((derivedPullback h).obj B)).hom ≫
         ((Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso h hmos).app (A, B)).inv ≫
           (derivedPullback h).map
-            (RingedSite.derivedTensorObjIso Y A B).inv := by
-  simp only [derivedPullbackTensorIsoInternal, Iso.trans_inv, NatTrans.comp_app, Category.assoc]
+            (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso Y A B).inv := by
+  simp only [Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackTensorIsoInternal, Iso.trans_inv, NatTrans.comp_app, Category.assoc]
   rfl
 
 /-- The pairing of Stacks 08JF is the transpose datum of `Transpose.homComparison`. -/
-theorem derivedPullbackSheafHomPairing_eq_homComparisonDatum
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomPairing_eq_homComparisonDatum
     (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    derivedPullbackSheafHomPairing h hmos K L =
+    Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomPairing h hmos K L =
       Stacks.Cohomology.DerivedInternalHomPullback.Transpose.homComparisonDatum (derivedPullback h)
-        (RingedSite.derivedSheafHomBifunctor Y)
+        (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y)
         (Functor.uncurry.obj
           (Stacks.SheafOfModules.derivedTensorProductFunctor Y))
         (Functor.uncurry.obj
           (Stacks.SheafOfModules.derivedTensorProductFunctor X))
-        (fun A B C => (RingedSite.derivedCurryHomEquiv Y A B C).toEquiv)
-        (derivedPullbackTensorIsoInternal h hmos) K L := by
-  rw [derivedPullbackSheafHomPairing,
+        (fun A B C => (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Y A B C).toEquiv)
+        (Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackTensorIsoInternal h hmos) K L := by
+  rw [Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomPairing,
     Stacks.Cohomology.DerivedInternalHomPullback.Transpose.homComparisonDatum,
     Stacks.Cohomology.DerivedInternalHomPullback.Transpose.evaluation,
-    derivedPullbackTensorIsoInternal_inv_app, RingedSite.derivedSheafHomCounit, toEquiv_apply',
+    Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackTensorIsoInternal_inv_app, Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit, Stacks.AlgebraicGeometry.RingedToposSiteHom.toEquiv_apply',
     Category.assoc, Category.assoc, ← Functor.map_comp]
 
 /-- **The map of Stacks 08JF is a transpose comparison.** It is
@@ -142,21 +142,21 @@ theorem derivedPullbackSheafHomPairing_eq_homComparisonDatum
 the derived internal Homs of the two topoi, the tensor–internal-Hom bijections of Stacks 08J8
 on the two topoi, and the comparison of Stacks 07A4 read at the derived tensor products those
 bijections are stated over. -/
-theorem derivedPullbackSheafHomMap_eq_homComparison
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomMap_eq_homComparison
     (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    derivedPullbackSheafHomMap h hmos K L =
+    Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomMap h hmos K L =
       Stacks.Cohomology.DerivedInternalHomPullback.Transpose.homComparison (derivedPullback h)
-        (RingedSite.derivedSheafHomBifunctor Y)
-        (RingedSite.derivedSheafHomBifunctor X)
+        (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y)
+        (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X)
         (Functor.uncurry.obj
           (Stacks.SheafOfModules.derivedTensorProductFunctor Y))
         (Functor.uncurry.obj
           (Stacks.SheafOfModules.derivedTensorProductFunctor X))
-        (fun A B C => (RingedSite.derivedCurryHomEquiv Y A B C).toEquiv)
-        (fun A B C => (RingedSite.derivedCurryHomEquiv X A B C).toEquiv)
-        (derivedPullbackTensorIsoInternal h hmos) K L := by
-  rw [derivedPullbackSheafHomMap, derivedPullbackSheafHomPairing_eq_homComparisonDatum,
-    Stacks.Cohomology.DerivedInternalHomPullback.Transpose.homComparison, toEquiv_symm_apply']
+        (fun A B C => (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Y A B C).toEquiv)
+        (fun A B C => (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X A B C).toEquiv)
+        (Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackTensorIsoInternal h hmos) K L := by
+  rw [Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomMap, Stacks.AlgebraicGeometry.RingedToposSiteHom.derivedPullbackSheafHomPairing_eq_homComparisonDatum,
+    Stacks.Cohomology.DerivedInternalHomPullback.Transpose.homComparison, Stacks.AlgebraicGeometry.RingedToposSiteHom.toEquiv_symm_apply']
 
 end AlgebraicGeometry.RingedToposSiteHom
 

@@ -44,6 +44,7 @@ speak in.
 * [Stacks Project, Tag 0CYM](https://stacks.math.columbia.edu/tag/0CYM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -51,8 +52,9 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [CompactSpace S] (Z : Closeds X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [CompactSpace S] (Z : Closeds X)
 
 /-- The reduced induced closed subscheme on a closed subset proper over a quasi-compact base
 has compact underlying space.
@@ -60,10 +62,10 @@ has compact underlying space.
 Properness of a closed subset is properness of that subscheme over the base, a proper morphism
 is quasi-compact, and a scheme quasi-compact over a quasi-compact scheme is quasi-compact. -/
 public theorem compactSpace_subscheme_of_isProperOver (hZ : IsProperOver f Z) :
-    CompactSpace (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
-  have : IsProper ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f) := hZ
-  QuasiCompact.compactSpace_of_compactSpace
-    ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f)
+    CompactSpace (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
+  have : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f) := hZ
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f)
 
 /-- A closed subset of a scheme which is proper over a quasi-compact base is compact.
 
@@ -73,12 +75,13 @@ subscheme, and that subscheme has compact underlying space by
 public theorem isCompact_of_isProperOver (hZ : IsProperOver f Z) : IsCompact (Z : Set X) := by
   have := compactSpace_subscheme_of_isProperOver f Z hZ
   have hrange : (Z : Set X) =
-      Set.range (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι := by
-    rw [Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+      Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι := by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   rw [hrange]
-  exact isCompact_range (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.continuous
+  exact isCompact_range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.continuous
 
 end AlgebraicGeometry
 
 end
+end Stacks

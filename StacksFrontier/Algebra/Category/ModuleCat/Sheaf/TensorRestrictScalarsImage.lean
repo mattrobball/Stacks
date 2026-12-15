@@ -40,7 +40,7 @@ the sources.
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open PresheafOfModules (ringedSpaceOfSheaf)
+open _root_.Stacks.PresheafOfModules (ringedSpaceOfSheaf)
 
 noncomputable section
 

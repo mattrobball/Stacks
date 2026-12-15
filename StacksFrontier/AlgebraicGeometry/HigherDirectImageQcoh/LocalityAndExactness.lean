@@ -164,16 +164,16 @@ forming higher direct images commutes with restriction to an open of the base, w
 quasi-separatedness are what the hypothesis `h` needs, not what this deduction needs. -/
 theorem isQuasicoherent_rightDerivedPlus_of_affineOpens (f : X ⟶ S) (F : X.Modules) (p : ℤ)
     (h : ∀ V : S.affineOpens,
-      (((Scheme.Modules.pushforward (f ∣_ (V : S.Opens))).rightDerivedPlus p).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ (V : S.Opens))) p)).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (V : S.Opens)).ι).obj F)).IsQuasicoherent) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent := by
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsQuasicoherent := by
   rcases lt_or_ge p 0 with hp | hp
   · exact HigherDirectImage.isQuasicoherent_higherDirectImage_of_neg f F p hp
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) := ⟨p.toNat, (Int.toNat_of_nonneg hp).symm⟩
     refine QuasicoherentColimits.isQuasicoherent_of_restrict_affineOpens _ fun V => ?_
     have := h V
     exact (SheafOfModules.isQuasicoherent (V : S.Opens).toScheme.ringCatSheaf).prop_of_iso
-      (_root_.AlgebraicGeometry.ProjectiveCoherentImage.higherDirectImageRestrictObjIso f
+      (ProjectiveCoherentImage.higherDirectImageRestrictObjIso f
         (V : S.Opens) F n) inferInstance
 
 /-! ### The base case of the induction over quasi-compact opens -/
@@ -186,7 +186,7 @@ Both `W` and `S` are affine, so `W.ι ≫ f` is an affine morphism, and
 [Stacks, Tag 01XC] gives the conclusion in every integer degree. -/
 theorem isQuasicoherent_rightDerivedPlus_restrict_isAffineOpen (f : X ⟶ S) [IsAffine S]
     (F : X.Modules) [F.IsQuasicoherent] {W : X.Opens} (hW : IsAffineOpen W) (p : ℤ) :
-    (((Scheme.Modules.pushforward (W.ι ≫ f)).rightDerivedPlus p).obj
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (W.ι ≫ f)) p)).obj
       ((Scheme.Modules.restrictFunctor W.ι).obj F)).IsQuasicoherent := by
   have : IsAffine W.toScheme := hW
   have : ((Scheme.Modules.restrictFunctor W.ι).obj F).IsQuasicoherent := inferInstance

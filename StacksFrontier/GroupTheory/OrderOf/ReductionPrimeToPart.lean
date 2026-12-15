@@ -26,6 +26,7 @@ These are the group-theoretic steps of the reduction argument showing that torsi
 bounded degree of an abelian variety have bounded order.
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {M N : Type*} [AddCommGroup M] [AddCommGroup N]
@@ -116,3 +117,4 @@ theorem addOrderOf_le_mul_of_ordCompl_le {x : M} (hx : IsOfFinAddOrder x) {ℓ�
   le_mul_of_ordCompl_le hx.addOrderOf_pos.ne' h₁ h₂ hne hC₁ hC₂
 
 end
+end Stacks

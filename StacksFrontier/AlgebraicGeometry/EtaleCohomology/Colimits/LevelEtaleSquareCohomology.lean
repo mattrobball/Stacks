@@ -74,7 +74,7 @@ namespace Stacks.EtaleCohomology.TransitionBaseChange
 
 universe v u
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : Iᵒᵖ ⥤ Scheme.{max u v}} {c : Cone D}

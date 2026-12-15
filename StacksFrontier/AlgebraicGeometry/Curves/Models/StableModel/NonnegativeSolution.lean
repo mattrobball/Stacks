@@ -29,11 +29,13 @@ the intersection matrix of the special fibre of a model enters.
 * `Matrix.exists_pos_nat_finsetSum_mul_eq_neg_of_negDef`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Finset
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {ι : Type*} [Fintype ι]
 
@@ -171,3 +173,4 @@ theorem exists_pos_nat_finsetSum_mul_eq_neg_of_negDef (Q : ι → ι → ℤ)
 end Matrix
 
 end
+end Stacks

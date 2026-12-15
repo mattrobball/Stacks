@@ -96,18 +96,18 @@ theorem isPullback_zeroSchemePullbackHom :
   have hg : g ≫ i = i' ≫ f := zeroSchemePullbackHom_subschemeι f L s
   refine IsPullback.of_isLimit (c := PullbackCone.mk i' g hg.symm) ?_
   have hsection (c : PullbackCone f i) :
-      pullbackGlobalSections c.fst ((Scheme.Modules.pullback f).obj L)
-        (pullbackGlobalSections f L s) = 0 := by
-    have hcomposite : pullbackGlobalSections (c.fst ≫ f) L s = 0 := by
+      AlgebraicGeometry.pullbackGlobalSections c.fst ((Scheme.Modules.pullback f).obj L)
+        (AlgebraicGeometry.pullbackGlobalSections f L s) = 0 := by
+    have hcomposite : AlgebraicGeometry.pullbackGlobalSections (c.fst ≫ f) L s = 0 := by
       rw [c.condition,
         ← AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp c.snd i L s,
         (pullbackSection_eq_zero_iff_factorsThrough_zeroScheme X L s i).2 ⟨𝟙 _, by simp [i, D]⟩]
       simp
-    refine pullbackGlobalSections_injective_pullbackComp c.fst f L ?_
+    refine AlgebraicGeometry.pullbackGlobalSections_injective_pullbackComp c.fst f L ?_
     simpa [AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp c.fst f L s]
       using hcomposite
   have hfac (c : PullbackCone f i) := (pullbackSection_eq_zero_iff_factorsThrough_zeroScheme X'
-    ((Scheme.Modules.pullback f).obj L) (pullbackGlobalSections f L s) c.fst).mp (hsection c)
+    ((Scheme.Modules.pullback f).obj L) (AlgebraicGeometry.pullbackGlobalSections f L s) c.fst).mp (hsection c)
   let lift : ∀ c : PullbackCone f i, c.pt ⟶ D'.subscheme := fun c => (hfac c).choose
   have lift_fst (c : PullbackCone f i) : lift c ≫ i' = c.fst := (hfac c).choose_spec
   have lift_snd (c : PullbackCone f i) : lift c ≫ g = c.snd := by

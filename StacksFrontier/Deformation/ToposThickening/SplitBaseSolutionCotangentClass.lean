@@ -32,10 +32,11 @@ identifies the deformations of `X` over `A[M]` with `Ext¹(L_{X/A}, 𝒪_X ⊗_A
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe t u v' u'
 
@@ -48,7 +49,7 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', u}}
   [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [X.J.HasSheafCompose (forget CommRingCat.{u})] [(forget CommRingCat.{u}).ReflectsIsomorphisms]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
   (S : RingedToposExtensionProblem X B)
   (s : B.O ⟶ S.baseExtension) (hs : s ≫ S.baseReduction = 𝟙 B.O)
 
@@ -96,3 +97,4 @@ theorem splitSolutionClassesEquivCotangentExt_mk (P : S.CompatibleFirstOrderThic
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

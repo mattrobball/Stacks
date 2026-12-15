@@ -21,8 +21,8 @@ This is the last part of `StacksFrontier.RingTheory.Smoothing.InseparableResidue
 
 namespace Stacks.Smoothing
 
-open IsLocalRing MvPolynomial
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.MvPolynomial
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -347,7 +347,7 @@ private theorem isEssentiallySmooth_codRestrict_of_free {R B : Type u} [CommRing
     [Algebra.IsSeparable κ₀ κ₁] (j₀ : κ₀ ≃+* ResidueField R) (j₁ : κ₁ ≃+* ResidueField A)
     (hj : ∀ z : R, j₁ (algebraMap κ₀ κ₁ (j₀.symm (residue R z)))
       = residue A ⟨algebraMap R B z, huA z⟩) :
-    (RingHom.codRestrict (algebraMap R B) A huA).IsEssentiallySmooth := by
+    (RingHom.IsEssentiallySmooth (RingHom.codRestrict (algebraMap R B) A huA)) := by
   let instRA : Algebra R A := (RingHom.codRestrict (algebraMap R B) A huA).toAlgebra
   have halgRA : (algebraMap R A) = RingHom.codRestrict (algebraMap R B) A huA :=
     RingHom.algebraMap_toAlgebra _
@@ -489,7 +489,7 @@ private theorem exists_factorization_of_global_stage
       (∀ z, (a z : primePowerQuotient 𝔮 n) = u z) ∧
       (∀ x ∈ E, x ∈ D) ∧
       ∃ (_ : IsLocalRing D) (_ : IsArtinianRing D),
-        a.IsEssentiallySmooth ∧ D.subtype.Flat := by
+        (RingHom.IsEssentiallySmooth a) ∧ D.subtype.Flat := by
   classical
   have hartB : IsArtinianRing (primePowerQuotient 𝔮 n) := isArtinianRing_primePowerQuotient 𝔮
   have hGfg : G.FG := hG ▸ IntermediateField.fg_def.mpr ⟨_, S.finite_toSet.image _, rfl⟩
@@ -739,7 +739,7 @@ theorem exists_mvPolynomial_factorization_mem_isEssentiallySmooth_flat_of_charP
       (∀ z, (a z : primePowerQuotient 𝔮 n) = u z) ∧
       (∀ x ∈ E, x ∈ D) ∧
       ∃ (_ : IsLocalRing D) (_ : IsArtinianRing D),
-        a.IsEssentiallySmooth ∧ D.subtype.Flat := by
+        (RingHom.IsEssentiallySmooth a) ∧ D.subtype.Flat := by
   have hlocB : IsLocalRing (primePowerQuotient 𝔮 n) := isLocalRing_primePowerQuotient 𝔮 hn
   have hH1 : Module.Finite (ResidueField (primePowerQuotient 𝔮 n))
       (Algebra.H1Cotangent k (ResidueField (primePowerQuotient 𝔮 n))) :=
@@ -784,7 +784,7 @@ theorem exists_mvPolynomial_localArtinianFactorization_mem_of_charP {k Λ : Type
         (_ : IsLocalRing (primePowerQuotient 𝔮 n))
         (_ : IsArtinianRing (primePowerQuotient 𝔮 n))
         (_ : IsLocalRing D) (_ : IsArtinianRing D),
-        a.IsEssentiallySmooth ∧ D.subtype.Flat := by
+        (RingHom.IsEssentiallySmooth a) ∧ D.subtype.Flat := by
   obtain ⟨m, φ, g, u, D, a, hmap, hg, hgflat, hu, ha, hE, hlocD, hartD, hess, hflat⟩ :=
     exists_mvPolynomial_factorization_mem_isEssentiallySmooth_flat_of_charP (k := k) 𝔮 p hn E
   have hlocP : IsLocalRing (primePowerQuotient (Ideal.comap φ.toRingHom 𝔮) n) :=

@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 import StacksCore.Tactic.StacksAttribute
 
 /-! ## Submodules of localized modules -/
+namespace Stacks
 add_to_stacks 02C8 localizedQuotientEquiv
 
 @[expose] public section
@@ -14,15 +15,16 @@ variable {R : Type*} (S : Type*) {M N : Type*} [CommSemiring R] [CommSemiring S]
   (f : M →ₗ[R] N) [IsLocalizedModule p f]
 
 namespace Submodule
+open scoped _root_.Submodule
 
 @[stacks 00CU]
 theorem localized'_comap_restrictScalars (N' : Submodule S N) :
     ((N'.restrictScalars R).comap f).localized' S p f = N' :=
-  (localized'gi S p f).l_u_eq N'
+  (_root_.Submodule.localized'gi S p f).l_u_eq N'
 
 @[stacks 00CU "existence form"]
-theorem localized'_surjective : Function.Surjective (localized' S p f) :=
-  (localized'gi S p f).l_surjective
+theorem localized'_surjective : Function.Surjective (_root_.Submodule.localized' S p f) :=
+  (_root_.Submodule.localized'gi S p f).l_surjective
 
 section EqTop
 
@@ -61,7 +63,7 @@ theorem localized₀_eq_top_iff (M' : Submodule R M) :
 /-- The `localized'` form of `localized₀_eq_top_iff`. -/
 theorem localized'_eq_top_iff (M' : Submodule R M) :
     M'.localized' S p f = ⊤ ↔ ∀ m : M, ∃ t : p, (t : R) • m ∈ M' := by
-  rw [← Submodule.restrictScalars_eq_top_iff (S := R), restrictScalars_localized',
+  rw [← Submodule.restrictScalars_eq_top_iff (S := R), _root_.Submodule.restrictScalars_localized',
     localized₀_eq_top_iff]
 
 /-- The span-level face of `localized'_eq_top_iff`: a set spans the localization exactly when
@@ -71,8 +73,8 @@ This is the form that travels, because the right-hand side mentions neither the 
 nor the localization map — so a span statement about one localization can be moved to another
 just by rewriting through it in both directions. -/
 theorem span_image_eq_top_iff (t : Set M) :
-    span S (f '' t) = ⊤ ↔ ∀ m : M, ∃ x : p, (x : R) • m ∈ span R t := by
-  rw [← localized'_span S p f t, localized'_eq_top_iff]
+    _root_.Submodule.span S (f '' t) = ⊤ ↔ ∀ m : M, ∃ x : p, (x : R) • m ∈ _root_.Submodule.span R t := by
+  rw [← _root_.Submodule.localized'_span S p f t, localized'_eq_top_iff]
 
 variable {P : Type*} [AddCommMonoid P] [Module R P]
 variable (T : Type*) [CommSemiring T] [Algebra R T] [Module T P] [IsScalarTower R T P]
@@ -89,9 +91,9 @@ theorem localized'_eq_top_of_le (hpq : p ≤ q) {M' : Submodule R M}
 Used for Stacks 0GLX, where the hypothesis is about `S⁻¹(M/IM)` but the argument runs over the
 larger submonoid `S + I`. -/
 theorem span_image_eq_top_of_le (hpq : p ≤ q) (s : Set M)
-    (h : span S (f '' s) = ⊤) : span T (g '' s) = ⊤ := by
-  rw [← localized'_span S p f s] at h
-  rw [← localized'_span T q g s]
+    (h : _root_.Submodule.span S (f '' s) = ⊤) : _root_.Submodule.span T (g '' s) = ⊤ := by
+  rw [← _root_.Submodule.localized'_span S p f s] at h
+  rw [← _root_.Submodule.localized'_span T q g s]
   exact localized'_eq_top_of_le _ _ _ _ _ hpq h
 
 end EqTop
@@ -115,3 +117,5 @@ theorem image_toLocalizedQuotient' (K : Submodule A X) (t : Set X) :
 end Quotient
 
 end Submodule
+end
+end Stacks

@@ -55,9 +55,10 @@ everything happens in the coreflection model `RΓ_Z` of [Stacks, Tag 0A6Q], wher
 * [Stacks Project, Tag 0A6R](https://stacks.math.columbia.edu/tag/0A6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -292,3 +293,4 @@ noncomputable def localCohomologyCompIso (A : Type u) [CommRing A] (I J : Ideal 
 end Dualizing
 
 end
+end Stacks

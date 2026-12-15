@@ -36,28 +36,30 @@ pullbacks of sections over `Z`, and a sum is a generator at `x` only if a summan
   above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Stacks.SheafInternalHom.monoidalCategory
 
 /-- **A point of a flat scheme chart lies in the surjectivity locus of the map named by some
 global section of some tensor power.** See the module docstring. -/
 theorem exists_notMem_supp_cokernel_chartPullbackSchemeMap {Z : AlgebraicSpaces B S hS}
-    {T₀ T' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    {T₀ T' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     (π : Z ⟶ (⟨yoneda.obj T₀, isAlgebraicSpace_yoneda B S hS T₀⟩ : AlgebraicSpaces B S hS))
     (hqc : IsQuasiCompact B S hS π.hom) (hqs : IsQuasiSeparated B S hS π.hom)
-    (u : T' ⟶ T₀) (hu : Flat ((BigFppfOver.toScheme B S hS).map u)) (q : U ⟶ T')
+    (u : T' ⟶ T₀) (hu : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map u)) (q : U ⟶ T')
     (w : yoneda.obj U ⟶ Z.obj) (hsq : IsPullback w (yoneda.map q) π.hom (yoneda.map u))
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf
       (structureSheaf B S hS Z.obj Z.property).obj
@@ -78,8 +80,8 @@ theorem exists_notMem_supp_cokernel_chartPullbackSchemeMap {Z : AlgebraicSpaces 
           (structureSheaf B S hS Z.obj Z.property).obj
               (structureRingPresheaf_isSheaf B S hS Z.obj Z.property)))
         L n).sections,
-      x ∉ _root_.SheafOfModules.supp (cokernel (chartPullbackSchemeMap
-        (h𝓖 := SheafOfModules.isQuasicoherentOnSite_unit _)
+      x ∉ SheafOfModules.supp (cokernel (chartPullbackSchemeMap
+        (h𝓖 := Root.SheafOfModules.isQuasicoherentOnSite_unit _)
         (h𝓕 := isQuasicoherentOnSite_natTensorPow_of_isInvertible L n)
         ((SheafOfModules.unitHomEquiv _).symm σ) w)) := by
   obtain ⟨n, hn, s, O, hO, hxO, -⟩ := hamp.2 x
@@ -110,7 +112,7 @@ theorem exists_notMem_supp_cokernel_chartPullbackSchemeMap {Z : AlgebraicSpaces 
       (chartUnitQcoh U)).obj ⟶
         ((representedQuasicoherentSchemeEquivalence B S hS U).inverse.obj 𝓖q).obj :=
     (chartSchemeUnitIso U).inv ≫ Stacks.SheafOfModules.unitHom _ s ≫ θ.hom
-  have hφ₀ : x ∉ _root_.SheafOfModules.supp (cokernel φ₀) :=
+  have hφ₀ : x ∉ SheafOfModules.supp (cokernel φ₀) :=
     (Stacks.CokernelSupport.notMem_supp_cokernel_iso_comp_iff (chartSchemeUnitIso U).symm _ x).mpr
       ((Stacks.CokernelSupport.notMem_supp_cokernel_comp_iso_iff _ θ x).mpr
         (Stacks.CokernelSupport.notMem_supp_cokernel_unitHom s x (hO ▸ hxO)))
@@ -121,10 +123,10 @@ theorem exists_notMem_supp_cokernel_chartPullbackSchemeMap {Z : AlgebraicSpaces 
     IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ hsq.w) hsq
   have : IsIso (idEtaleChart B S hS T₀).obj.hom := inferInstanceAs (IsIso (𝟙 _))
   have : IsIso (idEtaleChart B S hS T').obj.hom := inferInstanceAs (IsIso (𝟙 _))
-  have : IsAffine (chartScheme (idEtaleChart B S hS T₀)) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
-  have : IsAffine (chartScheme (idEtaleChart B S hS T')) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+  have : AlgebraicGeometry.IsAffine (chartScheme (idEtaleChart B S hS T₀)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+  have : AlgebraicGeometry.IsAffine (chartScheme (idEtaleChart B S hS T')) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
   have hflat : IsFlat B S hS (representedSpaceMap B S hS u).hom :=
     holdsOnEveryEtaleChart_yoneda_map B S hS Flat.isEtaleLocalOnSourceAndTarget u hu
   have hspan := mem_span_range_pullbackSection hsq' Ln
@@ -136,9 +138,10 @@ theorem exists_notMem_supp_cokernel_chartPullbackSchemeMap {Z : AlgebraicSpaces 
   have hP := unitHomEquiv_symm_globalSectionsPullbackMap (chartSpaceMap w) Ln σ
   have h₁ := (congrArg (chartSectionMap (𝓐 := chartUnitQcoh U) (𝓖 := 𝓖q)) hP).trans
     (chartSectionMap_comp (𝓑 := @chartPullbackQcoh B S hS Z U w
-          (SheafOfModules.unit _) (SheafOfModules.isQuasicoherentOnSite_unit _)) _ _)
+          (SheafOfModules.unit _) (Root.SheafOfModules.isQuasicoherentOnSite_unit _)) _ _)
   exact ⟨σ, Stacks.CokernelSupport.notMem_supp_cokernel_of_comp _ _ x (h₁ ▸ hσ)⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

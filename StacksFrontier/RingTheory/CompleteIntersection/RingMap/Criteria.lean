@@ -48,6 +48,7 @@ public import StacksFrontier.RingTheory.Syntomic.SyntomicAt
 public import StacksFrontier.Topology.Dimension.Equidimensional
 import StacksFrontier.RingTheory.Koszul.H1RegularRingEquiv
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -144,13 +145,14 @@ glues the resulting local complete intersections.
 -/
 
 namespace RingHom
+open scoped _root_.RingHom
 
 section LocalOnTarget
 
 universe u v w x
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 /-- Finite type is local on the target: it is enough to check it after localizing away from each
 member of a family generating the unit ideal. -/
@@ -566,7 +568,7 @@ private theorem exists_notMem_of_span_range_eq_top
   rw [← hh i]
   exact Ideal.mem_map_of_mem f hmem
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 /-- If `J ⊆ P[T]` is Koszul-regular, contains `h * T - 1`, and maps to the extension of `I` in
 `P_h`, then `I` is Koszul-regular locally at every prime containing it and not containing `h`. -/
 private theorem exists_koszulRegular_of_map_presentation_away
@@ -735,7 +737,7 @@ section SyntomicCriterion
 
 universe u v w
 
-open MvPolynomial TensorProduct CategoryTheory
+open _root_.MvPolynomial _root_.TensorProduct _root_.CategoryTheory
 
 /-! ## Tag 07D2: the relations of a relative global complete intersection are Koszul-regular -/
 
@@ -821,7 +823,7 @@ private lemma map_noetherian_model_injective {R : Type*} [CommRing R]
 private lemma relation_fiber_dimension {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] {ι : Type*} [_root_.Finite ι] {c : ℕ}
     (P : Algebra.Presentation R S ι (Fin c))
-    (hP : P.IsRelativeGlobalCompleteIntersection) (p : Ideal R) [p.IsPrime]
+    (hP : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)) (p : Ideal R) [p.IsPrime]
     [Nontrivial (p.Fiber S)] :
     ringKrullDim
           (MvPolynomial ι p.ResidueField ⧸
@@ -891,7 +893,7 @@ section Heart
 
 variable {R₀ : Type*} [CommRing R₀] [IsNoetherianRing R₀] {ι : Type*} [_root_.Finite ι] {c : ℕ}
 
-open MvPolynomial.FiberAtPrime (mk residueMap basePrime algebra isLocalization
+open _root_.Stacks.MvPolynomial.FiberAtPrime (mk residueMap basePrime algebra isLocalization
   residueMap_mem_basePrime ofResidueField_residueMap) in
 private lemma isRegular_localization (f : Fin c → MvPolynomial ι R₀)
     (Q : Ideal (MvPolynomial ι R₀)) [Q.IsPrime] (hQ : Ideal.span (Set.range f) ≤ Q) (p₀ : Ideal R₀)
@@ -1026,7 +1028,7 @@ private lemma isRegular_localization_noetherian_model
     congr 1
     refine RingHom.ext fun r ↦ ?_
     simp [MvPolynomial.algebraMap_eq]
-  have hle := _root_.ringKrullDim_fiber_le_of_algebraMap' f₀ (Ideal.under R q) hdim
+  have hle := ringKrullDim_fiber_le_of_algebraMap' f₀ (Ideal.under R q) hdim
   exact isRegular_localization f₀ q₀ hq₀ _ hunder hle
 
 /-- A prime containing the relation ideal gives a point in the corresponding fibre. -/
@@ -1073,7 +1075,7 @@ private lemma relation_regular_at_prime_of_noetherian
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsNoetherianRing R]
     {ι : Type*} [_root_.Finite ι] {c : ℕ}
     (P : Algebra.Presentation R S ι (Fin c))
-    (hP : P.IsRelativeGlobalCompleteIntersection)
+    (hP : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P))
     (q : Ideal (MvPolynomial ι R)) [q.IsPrime]
     (hq : Ideal.span (Set.range P.relation) ≤ q) :
     RingTheory.Sequence.IsRegular (Localization.AtPrime q)
@@ -1094,8 +1096,8 @@ private lemma essentiallyOfFinitePresentation_atPrime_mvPolynomial
     (q : Ideal (MvPolynomial ι R)) [q.IsPrime] :
     let p := Ideal.under R q
     let := Localization.AtPrime.algebraOfLiesOver p q
-    (algebraMap (Localization.AtPrime p)
-      (Localization.AtPrime q)).EssentiallyOfFinitePresentation := by
+    (EssentiallyOfFinitePresentation (algebraMap (Localization.AtPrime p)
+      (Localization.AtPrime q))) := by
   let p := Ideal.under R q
   let := Localization.AtPrime.algebraOfLiesOver p q
   let := MvPolynomial.algebraMvPolynomial (σ := ι) (R := R) (S := Localization.AtPrime p)
@@ -1174,7 +1176,7 @@ private lemma isRegular_quotient_smul_top
         List.forall₂_same.mpr fun r _ => algebraMap_smul (A ⧸ J) r).mp h
   exact (e.isRegular_congr fs).mpr hregA
 
-open MvPolynomial.FiberAtPrime (mk residueMap basePrime algebra isLocalization
+open _root_.Stacks.MvPolynomial.FiberAtPrime (mk residueMap basePrime algebra isLocalization
   residueMap_mem_basePrime ofResidueField_residueMap) in
 private lemma isRegular_localization_general
     {R : Type*} [CommRing R] {ι : Type*} [_root_.Finite ι] {c : ℕ}
@@ -1196,8 +1198,8 @@ private lemma isRegular_localization_general
   let : Algebra (Localization.AtPrime p) (Localization.AtPrime q) :=
     Localization.AtPrime.algebraOfLiesOver p q
   obtain ⟨hlh, hflat⟩ := isLocalHom_and_flat_localization_atPrime q
-  have hEFP : (algebraMap (Localization.AtPrime p)
-      (Localization.AtPrime q)).EssentiallyOfFinitePresentation :=
+  have hEFP : (EssentiallyOfFinitePresentation (algebraMap (Localization.AtPrime p)
+      (Localization.AtPrime q))) :=
     essentiallyOfFinitePresentation_atPrime_mvPolynomial q
   refine
     (Module.Flat.isRegular_and_flat_quotient_ofList_smul_of_isRegular_maximalIdeal
@@ -1214,7 +1216,7 @@ private lemma relation_regular_at_prime
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {ι : Type*} [_root_.Finite ι] {c : ℕ}
     (P : Algebra.Presentation R S ι (Fin c))
-    (hP : P.IsRelativeGlobalCompleteIntersection)
+    (hP : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P))
     (q : Ideal (MvPolynomial ι R)) [q.IsPrime]
     (hq : Ideal.span (Set.range P.relation) ≤ q) :
     RingTheory.Sequence.IsRegular (Localization.AtPrime q)
@@ -1296,7 +1298,7 @@ Koszul-regular sequence in the polynomial ring. -/
 public theorem isKoszulRegular_relation_of_isRelativeGlobalCompleteIntersection
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     {ι : Type w} [_root_.Finite ι] {c : ℕ} (P : Algebra.Presentation R S ι (Fin c))
-    (hP : P.IsRelativeGlobalCompleteIntersection) :
+    (hP : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)) :
     Koszul.IsKoszulRegular P.relation := by
   refine isKoszulRegular_of_forall_atPrime P.relation ?_
   intro q hq
@@ -1530,8 +1532,8 @@ private theorem isLocalCompleteIntersection_of_isH1RegularIdeal
     {k : Type u} [Field k] {S : Type v} [CommRing S] [Algebra k S]
     {n : ℕ} (P : Algebra.Generators k S (Fin n))
     (hP : Ideal.IsH1Regular P.ker) :
-    _root_.IsLocalCompleteIntersection k S := by
-  let t : Set S := {g | _root_.IsGlobalCompleteIntersection k (Localization.Away g)}
+    Stacks.IsLocalCompleteIntersection k S := by
+  let t : Set S := {g | IsGlobalCompleteIntersection k (Localization.Away g)}
   refine ⟨t, ?_, fun g hg => hg⟩
   by_contra ht
   obtain ⟨q, hq, htq⟩ := Ideal.exists_le_maximal (Ideal.span t) ht
@@ -1539,10 +1541,10 @@ private theorem isLocalCompleteIntersection_of_isH1RegularIdeal
   let p := q.comap (algebraMap P.Ring S)
   have : p.IsPrime := Ideal.comap_isPrime _ _
   have hp : P.ker ≤ p := Ideal.ker_le_comap _
-  obtain ⟨c, hc⟩ := P.exists_height_comap_eq q
-  obtain ⟨g, hgq, hg⟩ := P.exists_isGlobalCompleteIntersection_away_of_exists_isRegular
+  obtain ⟨c, hc⟩ := (Stacks.Algebra.Generators.exists_height_comap_eq P q)
+  obtain ⟨g, hgq, hg⟩ := (Stacks.Algebra.Generators.exists_isGlobalCompleteIntersection_away_of_exists_isRegular (P := P)
     k S q c hc (Localization.AtPrime p)
-    (exists_isRegular_of_isH1RegularIdeal hP p hp)
+    (exists_isRegular_of_isH1RegularIdeal hP p hp))
   exact hgq (htq (Ideal.subset_span hg))
 
 /-- A flat quotient remains flat after localizing the ambient ring. -/
@@ -1614,7 +1616,7 @@ private theorem isLocalCompleteIntersection_baseChange_field
     {R : Type u} {S : Type v} {k : Type*} [CommRing R] [CommRing S] [Field k]
     [Algebra R S] [Algebra R k] [Module.Flat R S]
     (h : RingHom.IsLocalCompleteIntersection (algebraMap R S)) :
-    _root_.IsLocalCompleteIntersection k (k ⊗[R] S) := by
+    Stacks.IsLocalCompleteIntersection k (k ⊗[R] S) := by
   rw [RingHom.IsLocalCompleteIntersection, _root_.toAlgebra_algebraMap] at h
   obtain ⟨_, n, f, hf, hker⟩ := h
   let P := Algebra.Generators.ofAlgHom f hf
@@ -1679,7 +1681,7 @@ public theorem syntomic_of_algEquiv
   flat := Module.Flat.of_linearEquiv e.symm.toLinearEquiv
   finitePresentation := Algebra.FinitePresentation.equiv e
   isLocalCompleteIntersection_fiber p _ :=
-    _root_.lci_transport p.ResidueField
+    lci_transport p.ResidueField
       (Algebra.TensorProduct.congr (AlgEquiv.refl : p.ResidueField ≃ₐ[p.ResidueField]
         p.ResidueField) e)
       (Algebra.Syntomic.isLocalCompleteIntersection_fiber p)
@@ -1710,3 +1712,4 @@ end SyntomicCriterion
 end RingHom
 
 end
+end Stacks

@@ -32,6 +32,7 @@ of `x`, whose `[κ(y) : κ(x)]`-th power is the Frobenius of `y`.
   `det(1 - Ind ψ T ^ d) = det(1 - ψ T ^ (d (f + 1)))`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -290,3 +291,4 @@ end Cyclic
 end ProjectiveDeterminant
 
 end
+end Stacks

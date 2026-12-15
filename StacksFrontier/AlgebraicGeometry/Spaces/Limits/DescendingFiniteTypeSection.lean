@@ -38,17 +38,17 @@ these and on the declarations formalizing Tags 0CP9, 0CPA, 0CPC and 0CPD.
 @[expose] public section
 
 add_to_stacks 0CP8 "the diagram: X ⟶ W over B ⟶ B_i, W ⟶ B_i of finite type and
-  X ⟶ B ×_{B_i} W a closed immersion" AlgebraicGeometry.Space.GoodDiagram
+  X ⟶ B ×_{B_i} W a closed immersion" Stacks.AlgebraicGeometry.Space.GoodDiagram
 
-add_to_stacks 0CP5 "the situation" AlgebraicGeometry.Space.NoetherianLimitSystem
-add_to_stacks 0CP5 "the diagram" AlgebraicGeometry.Space.GoodDiagram
+add_to_stacks 0CP5 "the situation" Stacks.AlgebraicGeometry.Space.NoetherianLimitSystem
+add_to_stacks 0CP5 "the diagram" Stacks.AlgebraicGeometry.Space.GoodDiagram
 add_to_stacks 0CP5 "X is the limit of its scheme-theoretic images"
-  AlgebraicGeometry.Space.GoodDiagram.isLimit_imageCone
+  Stacks.AlgebraicGeometry.Space.GoodDiagram.isLimit_imageCone
 add_to_stacks 0CP5 "morphisms descend to the systems of images"
-  AlgebraicGeometry.Space.GoodDiagram.exists_systemMorphism
+  Stacks.AlgebraicGeometry.Space.GoodDiagram.exists_systemMorphism
 add_to_stacks 0CP5 "eventual uniqueness of the descended morphisms"
-  AlgebraicGeometry.Space.GoodDiagram.eventually_eq_systemMorphism
+  Stacks.AlgebraicGeometry.Space.GoodDiagram.eventually_eq_systemMorphism
 add_to_stacks 0CP5 "flatness descends"
-  AlgebraicGeometry.Space.GoodDiagram.SystemMorphism.exists_isFlat_isPullback
+  Stacks.AlgebraicGeometry.Space.GoodDiagram.SystemMorphism.exists_isFlat_isPullback
 add_to_stacks 0CP5 "smoothness descends"
-  AlgebraicGeometry.Space.GoodDiagram.SystemMorphism.exists_isSmooth
+  Stacks.AlgebraicGeometry.Space.GoodDiagram.SystemMorphism.exists_isSmooth

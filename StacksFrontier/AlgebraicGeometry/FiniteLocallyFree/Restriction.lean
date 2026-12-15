@@ -52,29 +52,31 @@ along which the free presentation is transported.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The restriction along an open immersion of a free sheaf of modules on a finite index type
 is free on the same index type. -/
 noncomputable def restrictFreeIso {X Y : Scheme.{u}} (g : X ⟶ Y) [IsOpenImmersion g]
     (I : Type u) :
-    SheafOfModules.free.{u} I ≅ (restrictFunctor g).obj (SheafOfModules.free.{u} I) :=
-  haveI hdisc : PreservesColimitsOfShape (Discrete I) (restrictFunctor g) := inferInstance
-  @SheafOfModules.mapFreeIso _ _ _ _ _ _ _ _ _ _ _ _ (restrictFunctor g) I hdisc
-    (restrictUnitIso g).symm
+    SheafOfModules.free.{u} I ≅ (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).obj (SheafOfModules.free.{u} I) :=
+  haveI hdisc : PreservesColimitsOfShape (Discrete I) (AlgebraicGeometry.Scheme.Modules.restrictFunctor g) := inferInstance
+  @SheafOfModules.mapFreeIso _ _ _ _ _ _ _ _ _ _ _ _ (AlgebraicGeometry.Scheme.Modules.restrictFunctor g) I hdisc
+    (AlgebraicGeometry.Scheme.Modules.restrictUnitIso g).symm
 
 /-- Finite local freeness depends only on the isomorphism class of a sheaf of modules. -/
 theorem IsFiniteLocallyFree.of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
     (h : IsFiniteLocallyFree M) : IsFiniteLocallyFree N := by
   intro x
   obtain ⟨U, hU, I, hIfin, ⟨ε⟩⟩ := h x
-  exact ⟨U, hU, I, hIfin, ⟨((restrictFunctor U.ι).mapIso e).symm ≪≫ ε⟩⟩
+  exact ⟨U, hU, I, hIfin, ⟨((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapIso e).symm ≪≫ ε⟩⟩
 
 /-- Finite local freeness is inherited by the restriction along an open immersion: a free
 presentation over an open `U` of the target restricts to one over the preimage of `U`. -/
@@ -83,10 +85,10 @@ theorem IsFiniteLocallyFree.restrict {X Y : Scheme.{u}} (g : X ⟶ Y) [IsOpenImm
   intro x
   obtain ⟨U, hU, I, hIfin, ⟨ε⟩⟩ := h (g.base x)
   refine ⟨g ⁻¹ᵁ U, hU, I, hIfin, ⟨?_⟩⟩
-  exact ((restrictFunctorComp (g ⁻¹ᵁ U).ι g).app M).symm ≪≫
-    ((restrictFunctorCongr (morphismRestrict_ι g U)).app M).symm ≪≫
-    (restrictFunctorComp (g ∣_ U) U.ι).app M ≪≫
-    (restrictFunctor (g ∣_ U)).mapIso ε ≪≫ (restrictFreeIso (g ∣_ U) I).symm
+  exact ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (g ⁻¹ᵁ U).ι g).app M).symm ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (morphismRestrict_ι g U)).app M).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (g ∣_ U) U.ι).app M ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (g ∣_ U)).mapIso ε ≪≫ (restrictFreeIso (g ∣_ U) I).symm
 
 /-- If two open immersions into `X` have the same range, the restriction of `M` along the first is
 the restriction along the comparison isomorphism of the restriction along the second. -/
@@ -94,8 +96,8 @@ private noncomputable def restrictIsoRestrictOfRangeEq {X A B : Scheme.{u}} (f :
     [IsOpenImmersion f] [IsOpenImmersion g] (h : Set.range f.base = Set.range g.base)
     (M : X.Modules) :
     M.restrict f ≅ (M.restrict g).restrict (IsOpenImmersion.isoOfRangeEq f g h).hom :=
-  (restrictFunctorCongr (IsOpenImmersion.isoOfRangeEq_hom_fac f g h).symm).app M ≪≫
-    (restrictFunctorComp (IsOpenImmersion.isoOfRangeEq f g h).hom g).app M
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (IsOpenImmersion.isoOfRangeEq_hom_fac f g h).symm).app M ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (IsOpenImmersion.isoOfRangeEq f g h).hom g).app M
 
 /-- A sheaf of modules whose restriction to each member of an open cover of the base is finite
 locally free is itself finite locally free. -/
@@ -109,9 +111,9 @@ theorem isFiniteLocallyFree_of_iSup_eq_top {X : Scheme.{u}} {M : X.Modules} {ι 
   have hrange : Set.range ((U i).ι ''ᵁ V).ι = Set.range (V.ι ≫ (U i).ι) := by
     simp [Set.range_comp]
   exact restrictIsoRestrictOfRangeEq ((U i).ι ''ᵁ V).ι (V.ι ≫ (U i).ι) hrange M ≪≫
-    (restrictFunctor
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (IsOpenImmersion.isoOfRangeEq ((U i).ι ''ᵁ V).ι (V.ι ≫ (U i).ι) hrange).hom).mapIso
-      ((restrictFunctorComp V.ι (U i).ι).app M ≪≫ ε) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp V.ι (U i).ι).app M ≪≫ ε) ≪≫
     (restrictFreeIso _ I).symm
 
 /-- **A sheaf of modules whose restriction along each member of a family of open immersions
@@ -133,17 +135,18 @@ theorem isFiniteLocallyFree_of_isOpenImmersion_cover {X : Scheme.{u}} {M : X.Mod
 /-- The direct image of a sheaf of modules along an isomorphism of schemes is the restriction
 along the inverse isomorphism. -/
 noncomputable def pushforwardIsoRestrict {S S' : Scheme.{u}} (e : S ≅ S') (N : S.Modules) :
-    (pushforward e.hom).obj N ≅ N.restrict e.inv :=
-  ((restrictFunctorAdjCounitIso e.inv).app ((pushforward e.hom).obj N)).symm ≪≫
-    (restrictFunctor e.inv).mapIso ((pushforwardComp e.hom e.inv).app N ≪≫
-      (pushforwardCongr e.hom_inv_id).app N ≪≫ (pushforwardId S).app N)
+    (AlgebraicGeometry.Scheme.Modules.pushforward e.hom).obj N ≅ N.restrict e.inv :=
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso e.inv).app ((AlgebraicGeometry.Scheme.Modules.pushforward e.hom).obj N)).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv).mapIso ((AlgebraicGeometry.Scheme.Modules.pushforwardComp e.hom e.inv).app N ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardCongr e.hom_inv_id).app N ≪≫ (AlgebraicGeometry.Scheme.Modules.pushforwardId S).app N)
 
 /-- Finite local freeness is preserved by the direct image along an isomorphism of schemes. -/
 theorem IsFiniteLocallyFree.pushforward_of_iso {S S' : Scheme.{u}} (e : S ≅ S')
     {N : S.Modules} (h : IsFiniteLocallyFree N) :
-    IsFiniteLocallyFree ((pushforward e.hom).obj N) :=
+    IsFiniteLocallyFree ((AlgebraicGeometry.Scheme.Modules.pushforward e.hom).obj N) :=
   .of_iso (pushforwardIsoRestrict e N).symm (h.restrict e.inv)
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -43,25 +43,25 @@ variable (A : Type u) [CommRing A] [IsLocalRing A]
 /-- The conormal sheaf of the exceptional curve is `𝒪_E(1)`: the identification
 `ℐ_E ≅ 𝒪_X(1)` of the ideal sheaf of the exceptional divisor with the first twist, restricted
 to `E`. -/
-def conormalSheafIso_unconditional : conormalSheaf A ≅ curveTwistSheaf A 1 :=
-  (Scheme.Modules.pullback (exceptionalImmersion A)).mapIso
-      (exceptionalIdealModuleIsoTwistSheaf A) ≪≫
-    pullbackTwistSheafIso A 1
+def _root_.Stacks.AlgebraicGeometry.BlowUpDualizing.conormalSheafIso_unconditional : Stacks.AlgebraicGeometry.BlowUpDualizing.conormalSheaf A ≅ Stacks.AlgebraicGeometry.BlowUpDualizing.curveTwistSheaf A 1 :=
+  (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion A)).mapIso
+      (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalIdealModuleIsoTwistSheaf A) ≪≫
+    Stacks.AlgebraicGeometry.BlowUpDualizing.pullbackTwistSheafIso A 1
 
 /-- `𝒪_E(-1)` is a tensor inverse of the conormal sheaf of the exceptional curve. -/
-def conormalTensorTwistNegOneIso_unconditional :
-    Stacks.RelativeVeryAmple.tensorModules (exceptionalCurve A) (curveTwistSheaf A (-1))
-        (conormalSheaf A) ≅
-      unitModule (exceptionalCurve A) :=
-  tensorModulesMapIso (exceptionalCurve A) (Iso.refl _) (conormalSheafIso_unconditional A) ≪≫
-    curveTwistSheafAddIso A (-1) 1 ≪≫
-    curveTwistSheafCongr A (show (-1 : ℤ) + 1 = 0 by ring) ≪≫ curveTwistSheafZeroIso A
+def _root_.Stacks.AlgebraicGeometry.BlowUpDualizing.conormalTensorTwistNegOneIso_unconditional :
+    Stacks.RelativeVeryAmple.tensorModules (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalCurve A) (Stacks.AlgebraicGeometry.BlowUpDualizing.curveTwistSheaf A (-1))
+        (Stacks.AlgebraicGeometry.BlowUpDualizing.conormalSheaf A) ≅
+      unitModule (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalCurve A) :=
+  tensorModulesMapIso (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalCurve A) (Iso.refl _) (Stacks.AlgebraicGeometry.BlowUpDualizing.conormalSheafIso_unconditional A) ≪≫
+    Stacks.AlgebraicGeometry.BlowUpDualizing.curveTwistSheafAddIso A (-1) 1 ≪≫
+    Stacks.AlgebraicGeometry.BlowUpDualizing.curveTwistSheafCongr A (show (-1 : ℤ) + 1 = 0 by ring) ≪≫ Stacks.AlgebraicGeometry.BlowUpDualizing.curveTwistSheafZeroIso A
 
 /-- The conormal sheaf of the exceptional curve is invertible: it is `𝒪_E(1)`. -/
-theorem isInvertibleModule_conormalSheaf_unconditional :
-    IsInvertibleModule (exceptionalCurve A) (conormalSheaf A) :=
+theorem _root_.Stacks.AlgebraicGeometry.BlowUpDualizing.isInvertibleModule_conormalSheaf_unconditional :
+    IsInvertibleModule (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalCurve A) (Stacks.AlgebraicGeometry.BlowUpDualizing.conormalSheaf A) :=
   Stacks.AlgebraicGeometry.ProjAmpleTwist.isInvertibleModule_of_iso
-    (conormalSheafIso_unconditional A).symm
+    (Stacks.AlgebraicGeometry.BlowUpDualizing.conormalSheafIso_unconditional A).symm
 
 variable {A}
 

@@ -63,6 +63,7 @@ universe `u`: the component sites of `CategoryTheory.SimplicialSiteSituation` ar
 * [Stacks Project, Tag 0D9W](https://stacks.math.columbia.edu/tag/0D9W)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -74,7 +75,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.DerivedPushforward
 open scoped Simplicial
 
@@ -119,7 +120,7 @@ theorem shift_hom_eq_zero_of_iso {𝒟 : Type*} [Category 𝒟] [Preadditive �
   have e : g = (shiftFunctor 𝒟 t).map a.hom ≫ ((shiftFunctor 𝒟 t).map a.inv ≫ g ≫ b.hom) ≫
       b.inv := by
     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, ← Functor.map_comp_assoc,
-      Iso.hom_inv_id, Functor.map_id, Category.id_comp]
+      Iso.hom_inv_id, CategoryTheory.Functor.map_id, Category.id_comp]
   rw [e, h, zero_comp, comp_zero]
 
 section Derived
@@ -259,9 +260,10 @@ variable [X.J.toCoverage.HasPullbacks]
 
 /-- The total simplicial site `(C/K)_total` of Remark 0D9W for `K = u(L)`, read as a
 simplicial-site situation in the sense of Stacks 09WE. -/
-def LocallyGiven.totalSituation : SimplicialSiteSituation.{u} :=
+def LocallyGiven.totalSituation : CategoryTheory.SimplicialSiteSituation.{u} :=
   CategoryTheory.SimplicialSemiRepresentable.situation X.J (G.image L)
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -45,7 +45,7 @@ lemma (`CategoryTheory.Functor.exists_natTrans_forall_of_isMittagLeffler`).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor Opposite
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor Opposite
 
 universe t t' w v u
 
@@ -55,7 +55,7 @@ attribute [local instance] Sheaf.monoidalCategory Sheaf.symmetricCategory monoid
   CochainComplex.braidedCategory derivedMonoidal
 
 /-- If the kernel of `e` is `𝔞ᵐ`, then `(e(𝔞))ᵐ = 0`. -/
-theorem _root_.Ideal.map_pow_eq_bot_of_ker_eq {A S : Type*} [CommRing A] [CommRing S]
+theorem _root_.Stacks.Ideal.map_pow_eq_bot_of_ker_eq {A S : Type*} [CommRing A] [CommRing S]
     (𝔞 : Ideal A) (e : A →+* S) {m : ℕ} (hker : RingHom.ker e = 𝔞 ^ m) :
     (𝔞.map e) ^ m = ⊥ := by
   rw [← Ideal.map_pow, ← hker]
@@ -63,7 +63,7 @@ theorem _root_.Ideal.map_pow_eq_bot_of_ker_eq {A S : Type*} [CommRing A] [CommRi
 
 /-- Termwise extension of scalars of a complex of projective modules is a complex of projective
 modules. -/
-theorem _root_.CochainComplex.projective_extendScalars_X {A S : Type w} [CommRing A] [CommRing S]
+theorem _root_.Stacks.CochainComplex.projective_extendScalars_X {A S : Type w} [CommRing A] [CommRing S]
     (e : A →+* S) (M : CochainComplex (ModuleCat.{w} A) ℤ)
     (hM : ∀ k, Module.Projective A (M.X k)) (k : ℤ) :
     Module.Projective S ((((ModuleCat.extendScalars.{w, w, w} e).mapHomologicalComplex
@@ -73,7 +73,7 @@ theorem _root_.CochainComplex.projective_extendScalars_X {A S : Type w} [CommRin
   exact (IsProjective.iff_projective (R := S) _).2 (Dualizing.projective_extendScalars e (M.X k))
 
 /-- Conjugating a commutative square by isomorphisms compatible with the horizontal maps. -/
-theorem _root_.CategoryTheory.comp_conj_eq_conj_comp {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟]
+theorem _root_.Stacks.CategoryTheory.comp_conj_eq_conj_comp {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟]
     (R : 𝒟 ⥤ 𝒞) {Y₁ Y₂ X₁ X₂ : 𝒞} {Y₁' Y₂' X₁' X₂' : 𝒟} {a : Y₁ ⟶ Y₂} {a' : Y₁' ⟶ Y₂'}
     {b : X₁ ⟶ X₂} {b' : X₁' ⟶ X₂'} {εY₁ : Y₁ ≅ R.obj Y₁'} {εY₂ : Y₂ ≅ R.obj Y₂'}
     {εX₁ : X₁ ≅ R.obj X₁'} {εX₂ : X₂ ≅ R.obj X₂'} {τ₁ : Y₁' ⟶ X₁'} {τ₂ : Y₂' ⟶ X₂'}
@@ -87,7 +87,7 @@ theorem _root_.CategoryTheory.comp_conj_eq_conj_comp {𝒞 𝒟 : Type*} [Catego
     R.map_comp_assoc]
 
 /-- A morphism in the homotopy category between acyclic complexes is a quasi-isomorphism. -/
-theorem _root_.HomotopyCategory.quasiIso_of_acyclic {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
+theorem _root_.Stacks.HomotopyCategory.quasiIso_of_acyclic {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
     {K L : CochainComplex 𝒜 ℤ} (hK : K.Acyclic) (hL : L.Acyclic)
     (φ : (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj K ⟶
       (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)).obj L) :
@@ -102,7 +102,7 @@ theorem _root_.HomotopyCategory.quasiIso_of_acyclic {𝒜 : Type*} [Category �
 
 /-- A morphism of towers in the homotopy category all of whose components are
 quasi-isomorphisms induces an isomorphism of the towers in the derived category. -/
-theorem _root_.DerivedCategory.nonempty_iso_of_natTrans_quasiIso {𝒜 : Type*} [Category 𝒜]
+theorem _root_.Stacks.DerivedCategory.nonempty_iso_of_natTrans_quasiIso {𝒜 : Type*} [Category 𝒜]
     [Abelian 𝒜] [HasDerivedCategory 𝒜] {ι : Type*} [Category ι] {F G : ι ⥤ CochainComplex 𝒜 ℤ}
     (φ : F ⋙ HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ) ⟶
       G ⋙ HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ))
@@ -185,7 +185,7 @@ theorem exists_quasiIso_rowAdicTower_le (n : ℕ)
           ((constantAdicQuotientTower J (S n) (𝔞.map (e n)) (ModuleCat.of (S n) (S n))).obj (op j)))
     change QuasiIso ((εY j hj).hom ≫ R.map (τ.app (op j)) ≫ (εX j hj).inv)
     infer_instance
-  · exact comp_conj_eq_conj_comp _ (hεY i j hij hjn) (hεX i j hij hjn)
+  · exact CategoryTheory.comp_conj_eq_conj_comp _ (hεY i j hij hjn) (hεX i j hij hjn)
       (τ.naturality (homOfLE hij).op)
 
 omit [IsNoetherianRing A] [∀ n, HasDerivedCategory.{t'} (Sheaf J (ModuleCat.{w} (S n)))] in
@@ -243,7 +243,7 @@ theorem quasiIso_of_quasiIso_reduction_rowAdicTower (n : ℕ)
   have hcomp : (rowAdicTower J 𝔞 cM).map (homOfLE h1n).op ≫ f₁ =
       f ≫ (rowAdicTower J 𝔞 P).map (homOfLE h1n).op := by
     rw [hf, ← hτ]
-    exact comp_conj_eq_conj_comp RC (hεY 1 (n + 1) h1n le_rfl) (hεX 1 (n + 1) h1n le_rfl)
+    exact CategoryTheory.comp_conj_eq_conj_comp RC (hεY 1 (n + 1) h1n le_rfl) (hεX 1 (n + 1) h1n le_rfl)
       (τ.naturality (homOfLE h1n).op)
   have hcone : (rowAdicTowerCone J 𝔞 cM).app (op (n + 1)) ≫
         (rowAdicTower J 𝔞 cM).map (homOfLE h1n).op =
@@ -297,7 +297,7 @@ theorem exists_natTrans_rowAdicTower_quasiIso
     (Functor.constComp ℕᵒᵖ cM q).inv ≫ Functor.whiskerRight (rowAdicTowerCone J 𝔞 cM) q
   have hpapp : ∀ j, p.app j = q.map ((rowAdicTowerCone J 𝔞 cM).app j) := fun j => by
     simp [p]
-  refine Functor.exists_natTrans_forall_of_isMittagLeffler (HomotopyCategory.quasiIso _ _) p
+  refine CategoryTheory.Functor.exists_natTrans_forall_of_isMittagLeffler (HomotopyCategory.quasiIso _ _) p
     (fun i j hij => ?_) (fun w hw => ?_) (fun n => ?_) ?_ 1 (fun j hj φ => ?_)
     (fun j hj φ ψ hψ hφψ => ?_)
   · simp only [hpapp]

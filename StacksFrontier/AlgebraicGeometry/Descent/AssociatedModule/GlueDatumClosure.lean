@@ -224,7 +224,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The cocycle for the functoriality of restriction to an object -/
 
@@ -247,34 +247,34 @@ single arrow of a site, with the three composites pinned by `CategoryTheory.Over
 along `AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap` by
 `Stacks.whiskerCocycle_of_heq`, the `HEq` characterisation
 `AlgebraicGeometry.BigFppfOver.objRestrictComp_heq` supplying the four comparisons. -/
-public theorem objRestrictComp_cocycle {T₁ Z Z' : BigFppfOver B S hS}
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_cocycle {T₁ Z Z' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (g₁ : Z ⟶ T₁) (g : Z' ⟶ Z) :
-    (Functor.associator (objRestrict B S hS T₁)
-            (objRestrict B (objScheme B S hS T₁) (contains_objScheme B S hS T₁)
+    (Functor.associator (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T₁)
+            (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T₁) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T₁)
               (Over.mk g₁.left))
-            (objRestrict B (objScheme B S hS Z) (contains_objScheme B S hS Z)
+            (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z)
               (Over.mk g.left))).symm ≪≫
-        Functor.isoWhiskerRight (objRestrictComp B S hS g₁)
-            (objRestrict B (objScheme B S hS Z) (contains_objScheme B S hS Z)
+        Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g₁)
+            (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z)
               (Over.mk g.left)) ≪≫
-          objRestrictComp B S hS g =
-      Functor.isoWhiskerLeft (objRestrict B S hS T₁)
-          (objRestrictComp B (objScheme B S hS T₁) (contains_objScheme B S hS T₁)
+          Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g =
+      Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T₁)
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T₁) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T₁)
             (Over.homMk (U := Over.mk (g ≫ g₁).left) (V := Over.mk g₁.left) g.left rfl)) ≪≫
-        objRestrictComp B S hS (g ≫ g₁) := by
+        Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS (g ≫ g₁) := by
   refine Stacks.whiskerCocycle_of_heq
-    (objRestrict_eq_overMap B S hS T₁)
-    (objRestrict_eq_overMap B (objScheme B S hS T₁) (contains_objScheme B S hS T₁)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T₁)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T₁) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T₁)
       (Over.mk g₁.left))
-    (objRestrict_eq_overMap B (objScheme B S hS Z) (contains_objScheme B S hS Z)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z)
       (Over.mk g.left))
-    (objRestrict_eq_overMap B S hS Z)
-    (objRestrict_eq_overMap B (objScheme B S hS T₁) (contains_objScheme B S hS T₁)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS Z)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T₁) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T₁)
       (Over.mk (g ≫ g₁).left))
-    (objRestrict_eq_overMap B S hS Z')
-    (objRestrictComp_heq B S hS g₁) (objRestrictComp_heq B S hS g)
-    (objRestrictComp_heq B (objScheme B S hS T₁) (contains_objScheme B S hS T₁) _)
-    (objRestrictComp_heq B S hS (g ≫ g₁)) ?_
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS Z')
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_heq B S hS g₁) (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_heq B S hS g)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_heq B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T₁) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T₁) _)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_heq B S hS (g ≫ g₁)) ?_
   exact Stacks.SheafOfModules.overMapCompIso_cocycle B.structureSheaf T₁.hom g₁.left g.left
     (Over.w g₁) (Over.w g) rfl (Over.w (g ≫ g₁))
 
@@ -283,18 +283,18 @@ public theorem objRestrictComp_cocycle {T₁ Z Z' : BigFppfOver B S hS}
 datum to the second followed by the transition from the second to the first is the identity:
 `AlgebraicGeometry.BigFppfOver.transitionIso_symm` identifies the second with the inverse of the
 first. -/
-public theorem transitionIso_hom_comp_hom_symm
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) {T₁ T₂ Z : BigFppfOver B S hS}
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.transitionIso_hom_comp_hom_symm
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)) {T₁ T₂ Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (g₁ : Z ⟶ T₁) (g₂ : Z ⟶ T₂)
-    {F₁ : (objScheme B S hS T₁).Modules} (hF₁ : F₁.IsQuasicoherent)
-    (e₁ : (associatedModule B (objScheme B S hS T₁) (contains_objScheme B S hS T₁)).obj F₁ ≅
-      (objRestrict B S hS T₁).obj G)
-    {F₂ : (objScheme B S hS T₂).Modules} (hF₂ : F₂.IsQuasicoherent)
-    (e₂ : (associatedModule B (objScheme B S hS T₂) (contains_objScheme B S hS T₂)).obj F₂ ≅
-      (objRestrict B S hS T₂).obj G) :
-    (transitionIso B S hS G g₁ g₂ hF₁ e₁ hF₂ e₂).hom ≫
-        (transitionIso B S hS G g₂ g₁ hF₂ e₂ hF₁ e₁).hom = 𝟙 _ := by
-  rw [← transitionIso_symm, Iso.inv_hom_id]
+    {F₁ : (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T₁).Modules} (hF₁ : F₁.IsQuasicoherent)
+    (e₁ : (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T₁) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T₁)).obj F₁ ≅
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T₁).obj G)
+    {F₂ : (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T₂).Modules} (hF₂ : F₂.IsQuasicoherent)
+    (e₂ : (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T₂) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T₂)).obj F₂ ≅
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T₂).obj G) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.transitionIso B S hS G g₁ g₂ hF₁ e₁ hF₂ e₂).hom ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.transitionIso B S hS G g₂ g₁ hF₂ e₂ hF₁ e₁).hom = 𝟙 _ := by
+  rw [← Stacks.AlgebraicGeometry.BigFppfOver.transitionIso_symm, Iso.inv_hom_id]
 
 end AlgebraicGeometry.BigFppfOver
 

@@ -14,11 +14,12 @@ localization `T[1 / f i]`.
 * `Rig.SquareZeroLift.GlueDatum.isLocalization_prV`: `V_{i}` is the localization of `T` at `f i`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift.GlueDatum
 
-open TensorProduct Cech FormalGlueing
+open _root_.TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -191,3 +192,4 @@ theorem isLocalization_prV [IsNoetherianRing S]
 end Rig.SquareZeroLift.GlueDatum
 
 end
+end Stacks

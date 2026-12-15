@@ -53,15 +53,17 @@ All names are in the namespace `AlgebraicGeometry.Space`.
   * `exists_isAffineSpace_system_obj_of_isSiteSmall`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -77,7 +79,7 @@ private instance (priority := high) hasLimit_cospan_presheaf_AffineStageSiteSmal
 
 section ModelSystem
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **Stacks 07SI for the structure sheaf, read on `u`-models.** The ring of global regular
@@ -131,7 +133,7 @@ end ModelSystem
 
 section ChartRestrictionCoherence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end ChartRestrictionCoherence
 
@@ -139,7 +141,7 @@ end ChartRestrictionCoherence
 
 section SpecIdentification
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end SpecIdentification
 
@@ -162,7 +164,7 @@ end Coordinates
 
 section HomExt
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end HomExt
 
@@ -170,8 +172,8 @@ end HomExt
 
 section MapLimit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- Pulling back the left leg of a Cartesian square along any map into its base corner gives a
 Cartesian square over the composite. -/
@@ -242,7 +244,7 @@ source of an affine morphism with affine target is affine. -/
 theorem MorphismDescentSituation.isAffineSpace_base_obj_of_isIso_mapAt
     (M : MorphismDescentSituation B S hS hZ I)
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (pZ : M.base.obj (op M.initial) ⟶ Z)
-    {W : BigFppfOver B S hS} (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    {W : BigFppfOver B S hS} (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (aW : yoneda.obj W ⟶ Z) (haWsurj : IsSurjective B S hS aW)
     (haWetale : IsEtale B S hS aW) (hZalg : IsAlgebraicSpace B S hS Z)
     (hZaff : IsAffineSpace B S hS Z) (q : M.target₀ ⟶ yoneda.obj W)
@@ -253,7 +255,7 @@ theorem MorphismDescentSituation.isAffineSpace_base_obj_of_isIso_mapAt
   have htgtAff : IsAffineSpace B S hS (M.targetAt k hk) :=
     hsrcAff.of_iso (asIso (M.mapAt k hk))
   have h4 := isPullback_pullback_fst_snd_comp (M.baseAtToInitial k hk) hq
-  have hpbAff : IsAffineSpace B S hS (pullback (M.baseAtToInitial k hk ≫ pZ) aW) :=
+  have hpbAff : IsAffineSpace B S hS (Limits.pullback (M.baseAtToInitial k hk ≫ pZ) aW) :=
     htgtAff.of_iso (h4.isoIsPullback _ _
       (IsPullback.of_hasPullback (M.baseAtToInitial k hk ≫ pZ) aW))
   exact (isAffineHom_of_isAffineSpace_pullback_of_etaleChart B S hS
@@ -268,8 +270,8 @@ namespace DescentSituation
 
 section ChartModels
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **Stacks 07SI for the structure sheaf on the `u`-models**, with both families read as ring
@@ -305,12 +307,12 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_siteContainsBaseChangeL
     (y : Fin n → Γ((LimitSituation.stagesSchemeDiagram D.toLimitSituation C).obj (op m), ⊤))
     (hyrel : ∀ l, MvPolynomial.eval₂ (D.stageChartHom C hchart m) y (g' l) = 0)
     {p : (D.stage m.val).obj ⟶ schemePoints B S hS
-      (Spec (CommRingCat.of (globalFunctionsModel B S hS (D.stage m.val))))}
+      (AlgebraicGeometry.Spec (CommRingCat.of (globalFunctionsModel B S hS (D.stage m.val))))}
     (hsq : (D.toLimitSituation.stagesEtaleChart C hchart m).obj.hom ≫ p
       = yonedaEquiv.symm (specMapOfGlobalHom (presentationAlgebra g')
           (coordinateHom g' (D.stageChartHom C hchart m) y hyrel))
         ≫ schemePointsMap B S hS
-          (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
     (hsrcPB : IsPullback L.toLimit
       (yoneda.map (L.cone.π.app
           ((LimitSituation.stagesOverEquivalence D.toLimitSituation).functor.obj (op m)))
@@ -318,28 +320,28 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_siteContainsBaseChangeL
             (coordinateHom g' (D.stageChartHom C hchart m) y hyrel)))
       (limit.π D.system (op m.val) ≫ p)
       (schemePointsMap B S hS
-        (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
-    (hCont : B.Contains (Spec (CommRingCat.of (presentationAlgebra g'))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
+    (hCont : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (presentationAlgebra g'))))
     (haWsurj : IsSurjective B S hS ((schemePointsIso B S hS hterminal hCont).hom ≫
-      schemePointsMap B S hS (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
+      schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
     (haWetale : IsEtale B S hS ((schemePointsIso B S hS hterminal hCont).hom ≫
-      schemePointsMap B S hS (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
+      schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
     (hfpres : RingHom.FinitePresentation (presentationStructureHom g')) :
     ∃ i, m.val ≤ i ∧ IsAffineSpace B S hS (D.system.obj (op i)) := by
   have ha : IsEtale B S hS (D.toLimitSituation.stagesEtaleChart C hchart m).obj.hom :=
     (isEtale_iff_presheaf_of_yoneda B S hS _).2
       (D.toLimitSituation.stagesEtaleChart C hchart m).property
-  have hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj
+  have hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj
       ((LimitSituation.stagesOverEquivalence D.toLimitSituation).functor.obj (op m)))) :=
     C.isAffine_obj _
   have hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj
       ((LimitSituation.stagesOverEquivalence D.toLimitSituation).functor.obj (op m)))) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj
       ((LimitSituation.stagesOverEquivalence D.toLimitSituation).functor.obj (op m)))) :=
     inferInstance
-  have hY₀alg : IsAlgebraicSpace B S hS (pullback p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) :=
+  have hY₀alg : IsAlgebraicSpace B S hS (Limits.pullback p (schemePointsMap B S hS
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) :=
     isAlgebraicSpace_pullback_schemePointsMap_Spec_map B S hS
       (CommRingCat.ofHom (presentationStructureHom g'))
       (RingHom.FiniteType.of_finitePresentation hfpres) (D.algebraicSpace m.val) p
@@ -348,7 +350,7 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_siteContainsBaseChangeL
     isFinitePresentation_etaleChart B S hS hZ (D.algebraicSpace m.val)
       (D.quasiSeparated m.val) hUqc hUqs ha
   have hY₀fp : IsFinitePresentation B S hS (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) :=
     isFinitePresentation_pullback_fst_schemePointsMap_Spec_map B S hS
       (CommRingCat.ofHom (presentationStructureHom g')) hfpres (D.algebraicSpace m.val) p
   set D' : DescentSituation B S hS hZ I := { D with base := m.val } with hD'def
@@ -356,7 +358,7 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_siteContainsBaseChangeL
     Over.mk (D.toLimitSituation.stagesEtaleChart C hchart m).obj.hom with hX₀def
   set Y₀ : Over (D'.system.obj (op D'.base)) :=
     Over.mk (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) with hY₀def
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) with hY₀def
   set f₀ : X₀ ⟶ Y₀ := Over.homMk (pullback.lift
       (D.toLimitSituation.stagesEtaleChart C hchart m).obj.hom
       (yonedaEquiv.symm (specMapOfGlobalHom (presentationAlgebra g')
@@ -373,7 +375,7 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_siteContainsBaseChangeL
     hX₀fp hY₀fp f₀ with hMdef
   have hisoML : IsIso M.mapLimit :=
     MorphismDescentSituation.isIso_mapLimit_of_isPullback M p
-      (schemePointsMap B S hS (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
+      (schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
       (pullback.snd p _) (IsPullback.of_hasPullback p _)
       (yonedaEquiv.symm (specMapOfGlobalHom (presentationAlgebra g')
         (coordinateHom g' (D.stageChartHom C hchart m) y hyrel)))
@@ -390,28 +392,28 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_siteContainsBaseChangeL
       (M.transition_affine _)).isAffineSpace_source
       (isAffineSpace_yoneda B S hS _ hWaff)
   have hZaff : IsAffineSpace B S hS (schemePoints B S hS
-      (Spec (CommRingCat.of (globalFunctionsModel B S hS (D.stage m.val))))) :=
+      (AlgebraicGeometry.Spec (CommRingCat.of (globalFunctionsModel B S hS (D.stage m.val))))) :=
     isAffineSpace_schemePoints B S hS hterminal
       (contains_spec_globalFunctionsModel B S hS (D.stage m.val))
   have hqSq : IsPullback M.targetToBase
       (pullback.snd p (schemePointsMap B S hS
-          (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
         ≫ (schemePointsIso B S hS hterminal hCont).inv) p
       ((schemePointsIso B S hS hterminal hCont).hom ≫ schemePointsMap B S hS
-        (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) := by
     refine (IsPullback.of_hasPullback p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))).of_iso (Iso.refl _)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))).of_iso (Iso.refl _)
       (Iso.refl _) (schemePointsIso B S hS hterminal hCont).symm (Iso.refl _) ?_ ?_ ?_ ?_
     · exact (Category.comp_id _).trans (Category.id_comp _).symm
     · exact (Category.id_comp _).symm
     · exact (Category.comp_id _).trans (Category.id_comp _).symm
     · simp
   exact MorphismDescentSituation.isAffineSpace_base_obj_of_isIso_mapAt M p
-    (show IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (show AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (terminalSiteObject B S hS hterminal hCont)) by
       rw [toScheme_terminalSiteObject]; infer_instance)
     ((schemePointsIso B S hS hterminal hCont).hom ≫ schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
     haWsurj haWetale hZaff.isAlgebraicSpace hZaff _ hqSq hk hsrcAff hkiso
 
 /-- **Stacks 07SQ, from a presentation at a stage.** Over a terminal base, suppose the limit of a
@@ -455,29 +457,29 @@ theorem exists_isAffineSpace_system_obj_of_presentation_of_siteContainsBaseChang
     (globalFunctionsModelEquiv B S hS D.limitSpace) hX
   have hfpres : RingHom.FinitePresentation (presentationStructureHom g') :=
     finitePresentation_presentationStructureHom g'
-  have : LocallyOfFiniteType
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType.{u})).mpr
+  have : AlgebraicGeometry.LocallyOfFiniteType
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})).mpr
       (RingHom.FiniteType.of_finitePresentation hfpres)
   have hetaleSpec : AlgebraicGeometry.Etale
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) :=
-    (HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale.{u})).mpr
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale.{u})).mpr
       (RingHom.etale_algebraMap.mpr hg'E)
   have hsurjSpec : AlgebraicGeometry.Surjective
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) := ⟨hg'S⟩
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) := ⟨hg'S⟩
   have haaEtale : IsEtale B S hS (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) :=
     isEtale_of_presheaf_etale B S hS (presheaf_inverseImage_schemePointsMap B S hS
       (@AlgebraicGeometry.Etale.{u}) _ hetaleSpec)
   have haaSurj : IsSurjective B S hS (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) :=
     isSurjective_of_presheafSurjective B S hS _ (presheaf_inverseImage_schemePointsMap B S hS
       (@AlgebraicGeometry.Surjective.{u}) _ hsurjSpec)
   have : Algebra.FinitePresentation (globalFunctionsModel B S hS (D.stage m.val))
       (presentationAlgebra g') := Algebra.FinitePresentation.quotient (fg_span_range g')
   have : Algebra.FiniteType (globalFunctionsModel B S hS (D.stage m.val))
       (presentationAlgebra g') := inferInstance
-  have hCont : B.Contains (Spec (CommRingCat.of (presentationAlgebra g'))) :=
+  have hCont : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (presentationAlgebra g'))) :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       (globalFunctionsModel B S hS (D.stage m.val)) (presentationAlgebra g')
       (contains_spec_globalFunctionsModel B S hS (D.stage m.val))
@@ -743,8 +745,8 @@ end DescentSituation
 
 section AffineOverBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u})) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /- Stacks 0A0R: for `X = lim X_i` a directed limit over `Y`, with affine transition morphisms,
@@ -757,3 +759,4 @@ end AffineOverBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

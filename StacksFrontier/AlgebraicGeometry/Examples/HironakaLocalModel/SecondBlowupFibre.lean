@@ -56,7 +56,7 @@ theorem originMap_surjective : Function.Surjective (originMap k) :=
   fun c => ⟨C c, by simp [originMap]⟩
 
 /-- Each coordinate `X i` lies in the ideal of the origin. -/
-private theorem X_mem_originIdeal (i : Fin 3) : (X i : MvPolynomial (Fin 3) k) ∈ originIdeal k := by
+private theorem X_mem_originIdeal (i : Fin 3) : (_root_.MvPolynomial.X i : MvPolynomial (Fin 3) k) ∈ originIdeal k := by
   fin_cases i <;> exact Ideal.subset_span (by simp)
 
 /-- **The origin is the closed point `(x, y, z)`.** -/
@@ -87,7 +87,7 @@ private theorem isPushout_fibre (φ : MvPolynomial (Fin 3) k →ₐ[k] MvPolynom
     · rw [RingHom.comp_apply, RingHom.comp_apply, RingHom.coe_coe, RingHom.coe_coe,
         MvPolynomial.algHom_C, MvPolynomial.algHom_C, Ideal.Quotient.mk_algebraMap]
       rfl
-    · have hφ : φ (X i) ∈ J := hJ ▸ Ideal.mem_map_of_mem _ (X_mem_originIdeal k i)
+    · have hφ : φ (_root_.MvPolynomial.X i) ∈ J := hJ ▸ Ideal.mem_map_of_mem _ (X_mem_originIdeal k i)
       simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe]
       rw [Ideal.Quotient.eq_zero_iff_mem.mpr hφ]
       simp [originMap]
@@ -98,9 +98,9 @@ private theorem isPushout_fibre (φ : MvPolynomial (Fin 3) k →ₐ[k] MvPolynom
 theorem isPullback_secondChartOne_origin :
     IsPullback
       (Spec.map (CommRingCat.ofHom
-        (Ideal.Quotient.mk (Ideal.span {X 1, X 0 * X 2} : Ideal (MvPolynomial (Fin 3) k)))))
+        (Ideal.Quotient.mk (Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 2} : Ideal (MvPolynomial (Fin 3) k)))))
       (Spec.map (CommRingCat.ofHom (algebraMap k
-        (MvPolynomial (Fin 3) k ⧸ (Ideal.span {X 1, X 0 * X 2} :
+        (MvPolynomial (Fin 3) k ⧸ (Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 2} :
           Ideal (MvPolynomial (Fin 3) k))))))
       (secondChartOne k ≫ secondBlowupToBase k)
       (Spec.map (CommRingCat.ofHom (originMap k : MvPolynomial (Fin 3) k →+* k))) := by
@@ -113,9 +113,9 @@ theorem isPullback_secondChartOne_origin :
 theorem isPullback_secondChartTwo_origin :
     IsPullback
       (Spec.map (CommRingCat.ofHom
-        (Ideal.Quotient.mk (Ideal.span {X 1, X 2} : Ideal (MvPolynomial (Fin 3) k)))))
+        (Ideal.Quotient.mk (Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 2} : Ideal (MvPolynomial (Fin 3) k)))))
       (Spec.map (CommRingCat.ofHom (algebraMap k
-        (MvPolynomial (Fin 3) k ⧸ (Ideal.span {X 1, X 2} : Ideal (MvPolynomial (Fin 3) k))))))
+        (MvPolynomial (Fin 3) k ⧸ (Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 2} : Ideal (MvPolynomial (Fin 3) k))))))
       (secondChartTwo k ≫ secondBlowupToBase k)
       (Spec.map (CommRingCat.ofHom (originMap k : MvPolynomial (Fin 3) k →+* k))) := by
   rw [secondChartTwo_secondBlowupToBase]
@@ -127,13 +127,13 @@ theorem isPullback_secondChartTwo_origin :
 theorem fibreIdeal_chartOne_eq_inf :
     (originIdeal k).map (((chartOneMap k).comp (towerMap k) : _ →ₐ[k] _) :
         MvPolynomial (Fin 3) k →+* MvPolynomial (Fin 3) k) =
-      Ideal.span {X 1, X 0} ⊓ Ideal.span {X 1, X 2} := by
+      Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 0} ⊓ Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 2} := by
   rw [fibreIdeal_chartOne, span_X_one_mul_eq_inf]
 
 /-- **The two lines of the fibre on the first chart meet in the reduced `k`-point
 `v = y = z₂ = 0`**: `(y, v) ⊔ (y, z₂) = (v, y, z₂)`, the kernel of the evaluation at the origin. -/
 theorem sup_fibreComponents_chartOne :
-    (Ideal.span {X 1, X 0} ⊔ Ideal.span {X 1, X 2} : Ideal (MvPolynomial (Fin 3) k)) =
+    (Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 0} ⊔ Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 2} : Ideal (MvPolynomial (Fin 3) k)) =
       RingHom.ker (originMap k : MvPolynomial (Fin 3) k →+* k) := by
   rw [ker_originMap, ← Ideal.span_union]
   congr 1
@@ -145,11 +145,11 @@ theorem sup_fibreComponents_chartOne :
 ideal of the origin to `(X a, X b)`. -/
 private theorem map_originIdeal_eq_span_pair (φ : MvPolynomial (Fin 3) k →+* MvPolynomial (Fin 3) k)
     (a b : Fin 3)
-    (h₀ : φ (X 0) ∈ (Ideal.span {X a, X b} : Ideal (MvPolynomial (Fin 3) k)))
-    (h₁ : φ (X 1) ∈ (Ideal.span {X a, X b} : Ideal (MvPolynomial (Fin 3) k)))
-    (h₂ : φ (X 2) ∈ (Ideal.span {X a, X b} : Ideal (MvPolynomial (Fin 3) k)))
-    (ha : φ (X a) = X a) (hb : φ (X b) = X b) :
-    (originIdeal k).map φ = Ideal.span {X a, X b} := by
+    (h₀ : φ (_root_.MvPolynomial.X 0) ∈ (Ideal.span {_root_.MvPolynomial.X a, _root_.MvPolynomial.X b} : Ideal (MvPolynomial (Fin 3) k)))
+    (h₁ : φ (_root_.MvPolynomial.X 1) ∈ (Ideal.span {_root_.MvPolynomial.X a, _root_.MvPolynomial.X b} : Ideal (MvPolynomial (Fin 3) k)))
+    (h₂ : φ (_root_.MvPolynomial.X 2) ∈ (Ideal.span {_root_.MvPolynomial.X a, _root_.MvPolynomial.X b} : Ideal (MvPolynomial (Fin 3) k)))
+    (ha : φ (_root_.MvPolynomial.X a) = _root_.MvPolynomial.X a) (hb : φ (_root_.MvPolynomial.X b) = _root_.MvPolynomial.X b) :
+    (originIdeal k).map φ = Ideal.span {_root_.MvPolynomial.X a, _root_.MvPolynomial.X b} := by
   refine le_antisymm ((Ideal.map_le_iff_le_comap).2 ?_) ?_
   · rw [Ideal.span_le]
     rintro _ (rfl | rfl | rfl)
@@ -163,7 +163,7 @@ private theorem map_originIdeal_eq_span_pair (φ : MvPolynomial (Fin 3) k →+* 
 chart**, is `{y = v = 0}`: the extension of `(v, y, z)` along `z ↦ v·z₂` is `(y, v)`. -/
 theorem map_originIdeal_chartOneMap :
     (originIdeal k).map (chartOneMap k : MvPolynomial (Fin 3) k →+* MvPolynomial (Fin 3) k) =
-      Ideal.span {X 1, X 0} := by
+      Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 0} := by
   refine map_originIdeal_eq_span_pair k _ 1 0 ?_ ?_ ?_ (by simp [blowupChartMap])
     (by simp [blowupChartMap])
   · exact Ideal.subset_span (by simp [blowupChartMap])
@@ -177,7 +177,7 @@ the whole fibre of the tower over the origin on that chart
 (`Stacks.Examples.HironakaLocalModel.fibreIdeal_chartTwo`). -/
 theorem map_originIdeal_chartTwoMap :
     (originIdeal k).map (chartTwoMap k : MvPolynomial (Fin 3) k →+* MvPolynomial (Fin 3) k) =
-      Ideal.span {X 1, X 2} := by
+      Ideal.span {_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 2} := by
   refine map_originIdeal_eq_span_pair k _ 1 2 ?_ ?_ ?_ (by simp [blowupChartMap])
     (by simp [blowupChartMap])
   · simp only [RingHom.coe_coe, blowupChartMap_X_self]

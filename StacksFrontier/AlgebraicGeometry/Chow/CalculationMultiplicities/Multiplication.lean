@@ -44,6 +44,7 @@ residue rings of primes, using additivity of both sides on short exact sequences
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open scoped BigOperators
 open scoped Pointwise
@@ -453,3 +454,4 @@ public theorem periodicLength_mul_eq_finsum_support
       rw [hPL, hsum, ih₁ x hM₁ hx₁, ih₃ x hM₃ hx₃]
 
 end AlgebraicGeometry
+end Stacks

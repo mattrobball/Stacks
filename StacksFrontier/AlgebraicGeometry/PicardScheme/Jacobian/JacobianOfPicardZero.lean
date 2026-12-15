@@ -56,7 +56,7 @@ attribute [-instance] AlgebraicGeometry.locallyOfFinitePresentation_of_pseudoCoh
   AlgebraicGeometry.perfect_of_flat_of_locallyOfFinitePresentation
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-  [IsProper f] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
+  [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
   (hdimX : topologicalKrullDim X ≤ 1)
   (hdim : ∀ s : Spec (.of K), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   (σ : Spec (.of K) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
@@ -65,20 +65,20 @@ variable {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec
 omit [IsAlgClosed K] [IsProper f] [SmoothOfRelativeDimension 1 f] in
 /-- A smooth geometrically irreducible morphism to the spectrum of a field is geometrically
 integral, being geometrically reduced. -/
-theorem geometricallyIntegral_of_smooth : GeometricallyIntegral f :=
-  have := geometricallyReduced_of_smooth f
+theorem geometricallyIntegral_of_smooth : AlgebraicGeometry.GeometricallyIntegral f :=
+  have := AlgebraicGeometry.geometricallyReduced_of_smooth f
   GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
 
 /-- The base change `X ×_K K` of `X` along `Stacks.Hilbert.fieldPoint K` is an integral
 scheme. -/
-instance isIntegral_bc_fieldPoint : IsIntegral (bc f (Stacks.Hilbert.fieldPoint K)) := by
+instance isIntegral_bc_fieldPoint : AlgebraicGeometry.IsIntegral (bc f (Stacks.Hilbert.fieldPoint K)) := by
   have := geometricallyIntegral_of_smooth f
-  have : GeometricallyIntegral (bcProj f (Stacks.Hilbert.fieldPoint K)) :=
-    inferInstanceAs (GeometricallyIntegral (pullback.snd f (𝟙 _)))
+  have : AlgebraicGeometry.GeometricallyIntegral (bcProj f (Stacks.Hilbert.fieldPoint K)) :=
+    inferInstanceAs (AlgebraicGeometry.GeometricallyIntegral (pullback.snd f (𝟙 _)))
   have : Subsingleton (Stacks.Hilbert.fieldPoint K).left :=
     inferInstanceAs (Subsingleton (Spec (.of K)))
-  have : IsIntegral (Stacks.Hilbert.fieldPoint K).left :=
-    inferInstanceAs (IsIntegral (Spec (.of K)))
+  have : AlgebraicGeometry.IsIntegral (Stacks.Hilbert.fieldPoint K).left :=
+    inferInstanceAs (AlgebraicGeometry.IsIntegral (Spec (.of K)))
   exact GeometricallyIntegral.isIntegral_of_subsingleton (bcProj f (Stacks.Hilbert.fieldPoint K))
 
 /-- The base change `X ×_K K` of `X` along `Stacks.Hilbert.fieldPoint K` has global sections
@@ -86,11 +86,11 @@ instance isIntegral_bc_fieldPoint : IsIntegral (bc f (Stacks.Hilbert.fieldPoint 
 instance isIso_globalSections_bc_fieldPoint :
     IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (bcProj f (Stacks.Hilbert.fieldPoint K)).appTop) := by
   have := geometricallyIntegral_of_smooth f
-  have : GeometricallyIntegral (bcProj f (Stacks.Hilbert.fieldPoint K)) :=
-    inferInstanceAs (GeometricallyIntegral (pullback.snd f (𝟙 _)))
-  exact isIso_globalSections_of_geometricallyIntegral K _
+  have : AlgebraicGeometry.GeometricallyIntegral (bcProj f (Stacks.Hilbert.fieldPoint K)) :=
+    inferInstanceAs (AlgebraicGeometry.GeometricallyIntegral (pullback.snd f (𝟙 _)))
+  exact AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral K _
 
-omit [IsAlgClosed K] [IsProper f] [Smooth f] [GeometricallyIrreducible f]
+omit [IsAlgClosed K] [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
   [SmoothOfRelativeDimension 1 f] in
 include hdimX in
 /-- The base change `X ×_K K` of `X` along `Stacks.Hilbert.fieldPoint K` has dimension at most
@@ -115,13 +115,13 @@ proper and connected; it is geometrically reduced because it is smooth. -/
 @[sga "6 XII 1.2" "special case"]
 theorem isAbelianVariety_of_iso_functorZero [Smooth A.X.hom] :
     AlgebraicGeometry.IsAbelianVariety K A.X := by
-  set n := genus (bcProj f (Stacks.Hilbert.fieldPoint K))
+  set n := AlgebraicGeometry.genus (bcProj f (Stacks.Hilbert.fieldPoint K))
   have : IsProper (fibrePower f n).hom :=
     @isProper_fibrePower_hom _ _ (inferInstanceAs (IsProper f)) n
   have : Smooth (Over.mk f).hom := inferInstanceAs (Smooth f)
-  have : GeometricallyIrreducible (Over.mk f).hom := inferInstanceAs (GeometricallyIrreducible f)
-  have : IsIntegral (fibrePower f n).left := Stacks.Scheme.isIntegral_fibrePower (Over.mk f) n
-  refine isAbelianVariety_of_forall_rationalPoint_lift A (fibrePower f n).hom
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk f).hom := inferInstanceAs (AlgebraicGeometry.GeometricallyIrreducible f)
+  have : AlgebraicGeometry.IsIntegral (fibrePower f n).left := Stacks.Scheme.isIntegral_fibrePower (Over.mk f) n
+  refine AlgebraicGeometry.isAbelianVariety_of_forall_rationalPoint_lift A (fibrePower f n).hom
     (abelPowerHom f hdim σ hσ e n).left (Over.w _) fun a ha => ?_
   obtain ⟨y, hy⟩ := exists_comp_abelPowerHom_eq f hdim σ hσ e
     (topologicalKrullDim_bc_fieldPoint_le f hdimX) (Over.homMk a ha)
@@ -140,11 +140,11 @@ def pointClass (g : Spec (.of K) ⟶ A.X.left) : Stacks.Picard.ofScheme X :=
       (representedClass f hdim σ hσ e (Over.homMk g h : Stacks.Hilbert.fieldPoint K ⟶ A.X))
   else 0
 
-omit [IsAlgClosed K] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [IsAlgClosed K] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 include hdimX in
 /-- Every Picard class of degree zero on `X` is the class of a rational point of `A`. -/
 theorem exists_pointClass_eq (c : Stacks.Picard.ofScheme X)
-    (hc : invertibleCurveDegreeHom K f hdimX c = 0) :
+    (hc : AlgebraicGeometry.invertibleCurveDegreeHom K f hdimX c = 0) :
     ∃ g : Spec (.of K) ⟶ A.X.left, g ≫ A.X.hom = 𝟙 _ ∧ pointClass f hdim σ hσ e g = c := by
   set p := pullback.fst f (𝟙 (Spec (.of K)))
   have hdim₀ := topologicalKrullDim_bc_fieldPoint_le f hdimX
@@ -159,7 +159,7 @@ theorem exists_pointClass_eq (c : Stacks.Picard.ofScheme X)
     rw [mem_groupZero_iff]
     intro t
     rw [degree_apply]
-    change relativeInvertibleDegreeHomAt _ _ t ((smallEquiv (bc f (Stacks.Hilbert.fieldPoint K)))
+    change AlgebraicGeometry.relativeInvertibleDegreeHomAt _ _ t ((smallEquiv (bc f (Stacks.Hilbert.fieldPoint K)))
       ((smallEquiv (bc f (Stacks.Hilbert.fieldPoint K))).symm c')) = 0
     rw [AddEquiv.apply_symm_apply,
       relativeInvertibleDegreeHomAt_eq_invertibleCurveDegreeHom _ _ hdim₀]
@@ -167,7 +167,7 @@ theorem exists_pointClass_eq (c : Stacks.Picard.ofScheme X)
       rw [pullback.condition, Category.comp_id]
       rfl
     have : IsIso p := inferInstance
-    rw [invertibleCurveDegreeHom_schemePullbackClass_of_isIso K p hw hdimX hdim₀]
+    rw [AlgebraicGeometry.invertibleCurveDegreeHom_schemePullbackClass_of_isIso K p hw hdimX hdim₀]
     exact hc
   set a := classifyingHom f hdim σ hσ e _ hmem0
   have hwa : a.left ≫ A.X.hom = 𝟙 (Spec (.of K)) := Over.w a
@@ -182,7 +182,7 @@ theorem exists_pointClass_eq (c : Stacks.Picard.ofScheme X)
   have hι : toBcFieldPoint f ≫ p = 𝟙 X := pullback.lift_fst _ _ _
   rw [hι, Stacks.Picard.schemePullbackClass_id]
 
-omit [IsAlgClosed K] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [IsAlgClosed K] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- The class of a rational point turns multiplication by `n` into multiplication by `n`. -/
 theorem pointClass_eq_zsmul (n : ℤ) (g g' : Spec (.of K) ⟶ A.X.left) (hg : g ≫ A.X.hom = 𝟙 _)
     (hg' : g' ≫ A.X.hom = 𝟙 _) (h : g' ≫ ((𝟙 A.X : A.X ⟶ A.X) ^ n).left = g) :
@@ -209,7 +209,7 @@ degree-zero rigidified Picard functor `Pic⁰_{X/K,σ}`. Then
 an abelian variety, and the classes of its rational points are exactly the degree-zero Picard
 classes of `X`, with multiplication by `n` on `A` becoming multiplication by `n`. -/
 theorem jacobianParametrization_of_iso_functorZero {K : Type u} [Field K] [IsAlgClosed K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsProper f] [Smooth f] [GeometricallyIrreducible f]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
     [SmoothOfRelativeDimension 1 f] (hdimX : topologicalKrullDim X ≤ 1)
     (hdim : ∀ s : Spec (.of K), topologicalKrullDim ↥(f.fiber s) ≤ 1)
     (σ : Spec (.of K) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (A : Grp (Over (Spec (.of K)))) [Smooth A.X.hom]

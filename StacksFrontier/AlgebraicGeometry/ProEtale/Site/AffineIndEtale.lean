@@ -46,10 +46,11 @@ the covering families rather than on the generated topology.
 * [Stacks Project, Tag 098X](https://stacks.math.columbia.edu/tag/098X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -93,7 +94,7 @@ variable (B : BigProetaleSite.{u}) (S : B.Scheme)
 /-- An object of the small pro-étale site of `S` is *affine ind-étale* when its underlying
 scheme is affine and its ring of global sections is ind-étale over that of `S`. -/
 abbrev IsAffineIndEtale : ObjectProperty (SmallProetale B S.obj S.property) :=
-  fun U ↦ IsAffine U.obj.left.obj ∧
+  fun U ↦ AlgebraicGeometry.IsAffine U.obj.left.obj ∧
     ObjectProperty.ind.{u} (fun C : Under Γ(S.obj, ⊤) ↦ C.hom.hom.Etale)
       (Under.mk (B.inclusion.map U.obj.hom).appTop)
 
@@ -107,11 +108,11 @@ abbrev inclusion : AffineIndEtaleProetale B S ⥤ SmallProetale B S.obj S.proper
   (IsAffineIndEtale B S).ι
 
 /-- The underlying scheme of an affine ind-étale object. -/
-abbrev toScheme : AffineIndEtaleProetale B S ⥤ Scheme.{u} :=
+abbrev toScheme : AffineIndEtaleProetale B S ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S ⋙ SmallProetale.toScheme B S.obj S.property
 
 /-- Every object of the affine ind-étale site has affine underlying scheme. -/
-instance isAffine_left (U : AffineIndEtaleProetale B S) : IsAffine U.obj.obj.left.obj :=
+instance isAffine_left (U : AffineIndEtaleProetale B S) : AlgebraicGeometry.IsAffine U.obj.obj.left.obj :=
   U.property.1
 
 /-- The map on global sections of an object of the affine ind-étale site is ind-étale. -/
@@ -146,11 +147,11 @@ end AffineIndEtaleProetale
 /-- A fibre product of two affine ind-étale objects over a third is ind-étale over the base
 `X`: on global sections the fibre product square is a pushout, so ind-étaleness of one factor
 base-changes along the other and composes with it. -/
-lemma indEtale_pullback_small {X : B.Scheme} [IsAffine X.obj]
+lemma indEtale_pullback_small {X : B.Scheme} [AlgebraicGeometry.IsAffine X.obj]
     {U V W : SmallProetale B X.obj X.property}
     (hU : IsAffineIndEtale B X U) (hV : IsAffineIndEtale B X V)
     (hW : IsAffineIndEtale B X W) (f : U ⟶ W) (g : V ⟶ W)
-    {P : B.Scheme} [IsAffine P.obj] (pU : P ⟶ U.obj.left) (pV : P ⟶ V.obj.left)
+    {P : B.Scheme} [AlgebraicGeometry.IsAffine P.obj] (pU : P ⟶ U.obj.left) (pV : P ⟶ V.obj.left)
     (hpb : IsPullback pU pV ((SmallProetale.inclusion B X.obj X.property).map f).left
       ((SmallProetale.inclusion B X.obj X.property).map g).left) :
     ObjectProperty.ind.{u} (fun C : Under Γ(X.obj, ⊤) ↦ C.hom.hom.Etale)
@@ -169,16 +170,16 @@ lemma indEtale_pullback_small {X : B.Scheme} [IsAffine X.obj]
   let xU := (B.inclusion.map U.obj.hom).appTop
   let xV := (B.inclusion.map V.obj.hom).appTop
   let xP := (B.inclusion.map (pV ≫ V.obj.hom)).appTop
-  have _ : IsAffine (B.inclusion.obj X) := ‹IsAffine X.obj›
-  have _ : IsAffine (B.inclusion.obj
+  have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj X) := ‹AlgebraicGeometry.IsAffine X.obj›
+  have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj
       ((SmallProetale.inclusion B X.obj X.property).obj W).left) := hW.1
-  have _ : IsAffine (B.inclusion.obj
+  have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj
       ((SmallProetale.inclusion B X.obj X.property).obj U).left) := hU.1
-  have _ : IsAffine (B.inclusion.obj
+  have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj
       ((SmallProetale.inclusion B X.obj X.property).obj V).left) := hV.1
-  have _ : IsAffine (B.inclusion.obj P) := ‹IsAffine P.obj›
+  have _ : AlgebraicGeometry.IsAffine (B.inclusion.obj P) := ‹AlgebraicGeometry.IsAffine P.obj›
   have hpush0 : IsPushout fR gR f'R g'R :=
-    isPushout_appTop_of_isPullback (hpb.map B.inclusion)
+    AlgebraicGeometry.isPushout_appTop_of_isPullback (hpb.map B.inclusion)
   have hwf : xW ≫ fR = xU := (congrArg (fun q => (B.inclusion.map q).appTop)
     (Over.w ((SmallProetale.inclusion B X.obj X.property).map f)) :)
   have hUoverW : ObjectProperty.ind.{u}
@@ -190,7 +191,7 @@ lemma indEtale_pullback_small {X : B.Scheme} [IsAffine X.obj]
   let _ : Algebra R T := g'R.hom.toAlgebra
   let _ : Algebra A T := (fR ≫ f'R).hom.toAlgebra
   have hfg : fR ≫ f'R = gR ≫ g'R := by
-    simpa [fR, gR, f'R, g'R, f0, g0, Scheme.Hom.comp_appTop] using
+    simpa [fR, gR, f'R, g'R, f0, g0, AlgebraicGeometry.Scheme.Hom.comp_appTop] using
       congrArg (fun q => (B.inclusion.map q).appTop) hpb.w
   have _ : IsScalarTower A S T := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun _ => rfl)
   have _ : IsScalarTower A R T := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun x =>
@@ -206,7 +207,7 @@ lemma indEtale_pullback_small {X : B.Scheme} [IsAffine X.obj]
   let _ : Algebra Γ(X.obj, ⊤) R := xV.hom.toAlgebra
   let _ : Algebra Γ(X.obj, ⊤) T := xP.hom.toAlgebra
   have hx : xV ≫ g'R = xP := by
-    simp only [xV, g'R, xP, Scheme.Hom.comp_appTop, Functor.map_comp]
+    simp only [xV, g'R, xP, AlgebraicGeometry.Scheme.Hom.comp_appTop, Functor.map_comp]
   have _ : IsScalarTower Γ(X.obj, ⊤) R T := IsScalarTower.of_algebraMap_eq' (RingHom.ext fun x =>
     congrArg (fun k : CommRingCat.of Γ(X.obj, ⊤) ⟶ CommRingCat.of T => k.hom x) hx)
   have hValg : (CommAlgCat.etale Γ(X.obj, ⊤)).ind (CommAlgCat.of Γ(X.obj, ⊤) R) :=
@@ -220,3 +221,4 @@ lemma indEtale_pullback_small {X : B.Scheme} [IsAffine X.obj]
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

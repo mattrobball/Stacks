@@ -61,7 +61,8 @@ The notions themselves — `IrreducibleClosedsCodim.topCodim`,
 
 @[expose] public section
 
-open TopologicalSpace
+namespace Stacks
+open _root_.TopologicalSpace
 
 open IrreducibleClosedsCodim
 
@@ -443,3 +444,4 @@ theorem isCatenarySpace_iff_codim_additive (X : Type*) [TopologicalSpace X] :
   rintro ⟨hFin, hAdd⟩ Y Y' hYY'
   exact ⟨hFin Y Y' hYY',
     fun p hmax => length_eq_topCodim_of_isMaximalChain hFin hAdd Y Y' hYY' p hmax⟩
+end Stacks

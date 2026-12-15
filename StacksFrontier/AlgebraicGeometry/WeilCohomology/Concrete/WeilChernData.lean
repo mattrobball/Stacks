@@ -79,7 +79,7 @@ rule with the properties of Tag 0FIE, which is unique
 def chernCharacterOf (hA1 : 𝔇.CoproductAxiom) (hA2 : 𝔇.PullbackAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (hA4 : 𝔇.DivisorAxiom) :
     ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+      AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
         ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n :=
   (𝔇.existsUnique_isCohomologicalChernCharacter hA1 hA2 hA3 hA4).exists.choose
 
@@ -93,7 +93,7 @@ theorem isCohomologicalChernCharacter_chernCharacterOf (hA1 : 𝔇.CoproductAxio
 theorem eq_chernCharacterOf (hA1 : 𝔇.CoproductAxiom) (hA2 : 𝔇.PullbackAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (hA4 : 𝔇.DivisorAxiom)
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+      AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
         ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
     (h : 𝔇.IsCohomologicalChernCharacter ch) : ch = 𝔇.chernCharacterOf hA1 hA2 hA3 hA4 :=
   (𝔇.existsUnique_isCohomologicalChernCharacter hA1 hA2 hA3 hA4).unique h
@@ -125,8 +125,8 @@ def DivisorTraceAxiomFor (hA5 : 𝔇.KunnethAxiom)
     e.hom ≫ D.subschemeι = (SmoothProjectiveScheme.toScheme k).map i →
     ∀ (lamX : tateTwist F 𝔇.tate (𝔇.grade X (2 * ((d + 1 : ℕ) : ℤ))) (d + 1 : ℕ) →ₗ[F] F)
       (lamY : tateTwist F 𝔇.tate (𝔇.grade Y (2 * (d : ℤ))) d →ₗ[F] F),
-      𝔇.traceContract hA5 X (d + 1) lamX (γ (prod X X) (d + 1) (diagonalClass X (d + 1))) = 1 →
-      𝔇.traceContract hA5 Y d lamY (γ (prod Y Y) d (diagonalClass Y d)) = 1 →
+      𝔇.traceContract hA5 X (d + 1) lamX (γ (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + 1) (diagonalClass X (d + 1))) = 1 →
+      𝔇.traceContract hA5 Y d lamY (γ (WeilCohomology.SmoothProjectiveScheme.prod Y Y) d (diagonalClass Y d)) = 1 →
       ∀ a : 𝔇.H X, a ∈ 𝔇.grade X (2 * (d : ℤ)) →
         𝔇.untwistTrace Y d lamY (𝔇.pull i a) =
           𝔇.untwistTrace X (d + 1) lamX (a * 𝔇.κ X 1 (𝔇.c₁ X (haveI := hD;
@@ -164,7 +164,7 @@ variable {k F} (𝔚 : WeilChernData k F)
 /-- The cohomological Chern character `ch^H` of Tag 0FIE. -/
 abbrev chernCharacter :
     ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+      AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
         ∀ n : ℕ, tateTwist F 𝔚.tate (𝔚.H X) n :=
   𝔚.chernCharacterOf 𝔚.coproduct 𝔚.pullback 𝔚.projectiveBundle 𝔚.divisor
 

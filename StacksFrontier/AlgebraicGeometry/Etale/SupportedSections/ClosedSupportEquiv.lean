@@ -14,18 +14,20 @@ branch, so the two constructions are mutually inverse; this is
 `AlgebraicGeometry.SmallEtale.supportedSectionsEquiv` (Stacks 0F6F).
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- A section restricts to zero on the open complement of a closed set `R` iff its support lies in
 `R`. -/
 private theorem restrict_compl_eq_zero_iff_supportSection_subset
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U : SmallEtale B S hS) (R : Set ((SmallEtale.toScheme B S hS).obj U)) (hR : IsClosed R)
     (x : F.obj.obj (op U)) :
@@ -36,7 +38,7 @@ private theorem restrict_compl_eq_zero_iff_supportSection_subset
 
 /-- A morphism factoring through the inclusion of a Zariski open lands in that open. -/
 private theorem comp_openObjectι_base_mem
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : SmallEtale B S hS) (O : ((SmallEtale.toScheme B S hS).obj X).Opens)
     {W : SmallEtale B S hS} (c : W ⟶ openObject B S hS X O)
     (y : (SmallEtale.toScheme B S hS).obj W) :
@@ -46,7 +48,7 @@ private theorem comp_openObjectι_base_mem
 /-- Sections supported in a closed set `R` are determined by their restriction along an étale
 map whose image contains `R`. -/
 private theorem eq_of_supportSection_subset_of_restrict_eq
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U W : SmallEtale B S hS) (f : W ⟶ U) (R : Set ((SmallEtale.toScheme B S hS).obj U))
     (hR : IsClosed R) (hf : R ⊆ Set.range ((SmallEtale.toScheme B S hS).map f).base)
@@ -75,7 +77,7 @@ private theorem eq_of_supportSection_subset_of_restrict_eq
 /-- Sections of `W` that are compatible over `U` and vanish where they meet the complement of the
 closed set `R` extend to a section over `U` supported in `R`. -/
 private theorem exists_supportSection_subset_of_compatible_restrict
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U W : SmallEtale B S hS) (f : W ⟶ U) (R : Set ((SmallEtale.toScheme B S hS).obj U))
     (hR : IsClosed R) (hf : R ⊆ Set.range ((SmallEtale.toScheme B S hS).map f).base)
@@ -118,11 +120,11 @@ private theorem exists_supportSection_subset_of_compatible_restrict
 
 
 private theorem supportedSection_restrict_eq_on_branch_overlap
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
-    (X U : SmallEtale B S hS) (q : X ⟶ U) (hq : Etale ((SmallEtale.toScheme B S hS).map q))
-    (Z : Scheme.{u}) (i : Z ⟶ (SmallEtale.toScheme B S hS).obj X)
-    [IsClosedImmersion i] [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map q)]
+    (X U : SmallEtale B S hS) (q : X ⟶ U) (hq : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map q))
+    (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ (SmallEtale.toScheme B S hS).obj X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map q)]
     (O : ((SmallEtale.toScheme B S hS).obj X).Opens)
     (hbranch : (O : Set ((SmallEtale.toScheme B S hS).obj X)) ∩
         ((SmallEtale.toScheme B S hS).map q).base ⁻¹'
@@ -146,9 +148,9 @@ private theorem supportedSection_restrict_eq_on_branch_overlap
   let A : Set ((SmallEtale.toScheme B S hS).obj W) := aS.base ⁻¹' Set.range iS.base
   let D : Set ((SmallEtale.toScheme B S hS).obj W) := bS.base ⁻¹' Set.range iS.base
   have hAclosed : IsClosed A :=
-    (IsClosedImmersion.isClosedEmbedding iS).isClosed_range.preimage aS.continuous
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding iS).isClosed_range.preimage aS.continuous
   have hDclosed : IsClosed D :=
-    (IsClosedImmersion.isClosedEmbedding iS).isClosed_range.preimage bS.continuous
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding iS).isClosed_range.preimage bS.continuous
   let N : ((SmallEtale.toScheme B S hS).obj W).Opens :=
     ⟨(A ∪ D)ᶜ, (hAclosed.union hDclosed).isOpen_compl⟩
   have hmap : aS ≫ qS = bS ≫ qS := by
@@ -156,7 +158,7 @@ private theorem supportedSection_restrict_eq_on_branch_overlap
       (SmallEtale.toScheme B S hS).map (b' ≫ q)
     exact congrArg (SmallEtale.toScheme B S hS).map (by simpa [a', b', jO] using hab)
   let k := pullback.lift aS bS hmap
-  have hdiag : IsOpenImmersion (pullback.diagonal qS) :=
+  have hdiag : AlgebraicGeometry.IsOpenImmersion (pullback.diagonal qS) :=
     AlgebraicGeometry.Unramified.section_isOpenImmersion _ _ (pullback.diagonal_fst qS)
   let E : ((SmallEtale.toScheme B S hS).obj W).Opens :=
     ⟨k.base ⁻¹' Set.range (pullback.diagonal qS).base,
@@ -177,7 +179,7 @@ private theorem supportedSection_restrict_eq_on_branch_overlap
     have hqax : qS.base (aS.base x) = gS.base z := by
       calc
         qS.base (aS.base x) = qS.base (bS.base x) := by
-          simpa only [← Scheme.Hom.comp_apply] using
+          simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using
             congrArg (fun f : (SmallEtale.toScheme B S hS).obj W ⟶
               (SmallEtale.toScheme B S hS).obj U => f.base x) hmap
         _ = qS.base (iS.base z) := congrArg qS.base hz.symm
@@ -204,7 +206,7 @@ private theorem supportedSection_restrict_eq_on_branch_overlap
       exact ⟨ULift.up false, y, hy⟩
     · obtain ⟨y, hy⟩ := (openObjectι_range B S hS W N).ge hx
       exact ⟨ULift.up true, y, hy⟩
-  have hetale : ∀ b, Etale ((SmallEtale.toScheme B S hS).map (p b)) := fun b =>
+  have hetale : ∀ b, AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map (p b)) := fun b =>
     etale_toScheme_map B S hS (p b)
   let sa := F.obj.map a'.op s
   let sb := F.obj.map b'.op s
@@ -217,7 +219,7 @@ private theorem supportedSection_restrict_eq_on_branch_overlap
         exact ⟨x, rfl⟩
       change k.base (((SmallEtale.toScheme B S hS).map jE).base x) ∈
         Set.range (pullback.diagonal qS).base at hxE
-      simpa only [← Scheme.Hom.comp_apply] using hxE
+      simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using hxE
     have hqeq : (SmallEtale.toScheme B S hS).map (jE ≫ a') =
         (SmallEtale.toScheme B S hS).map (jE ≫ b') := by
       have h := comp_fst_eq_comp_snd_of_range_subset_diagonal qS _ hsub
@@ -245,12 +247,12 @@ private theorem supportedSection_restrict_eq_on_branch_overlap
 
 /-- The image of the selected branch over the closed image contains that closed image. -/
 private theorem range_subset_range_selectedBranch_comp
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : Scheme.{u})
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
-    (hφ : Etale ((SmallEtale.toScheme B S hS).map φ))
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)] :
+    (hφ : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map φ))
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)] :
     Set.range (i ≫ (SmallEtale.toScheme B S hS).map φ).base ⊆
       Set.range ((SmallEtale.toScheme B S hS).map (openObjectι B S hS U'
         (selectedBranchOpen ((SmallEtale.toScheme B S hS).map φ) hφ
@@ -261,13 +263,13 @@ private theorem range_subset_range_selectedBranch_comp
   exact ⟨y, congrArg ((SmallEtale.toScheme B S hS).map φ).base hy⟩
 
 private theorem cut_supportedSection_exists
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
-    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : Scheme.{u})
+    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
-    (hφ : Etale ((SmallEtale.toScheme B S hS).map φ))
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
+    (hφ : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map φ))
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
     (s : F.obj.obj (op U))
     (hs : supportSection B S hS F U s ⊆
       Set.range (i ≫ (SmallEtale.toScheme B S hS).map φ).base) :
@@ -281,11 +283,11 @@ private theorem cut_supportedSection_exists
             (i ≫ (SmallEtale.toScheme B S hS).map φ) i rfl) ≫ φ).op s := by
   classical
   let φs := (SmallEtale.toScheme B S hS).map φ
-  let : Etale φs := hφ
+  let : AlgebraicGeometry.Etale φs := hφ
   let g := i ≫ φs
   let O := selectedBranchOpen φs this g i rfl
   let R : Set ((SmallEtale.toScheme B S hS).obj U') := Set.range i.base
-  have hR : IsClosed R := (IsClosedImmersion.isClosedEmbedding i).isClosed_range
+  have hR : IsClosed R := (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i).isClosed_range
   have hbranch : (O : Set ((SmallEtale.toScheme B S hS).obj U')) ∩
       (φs.base ⁻¹' Set.range g.base) = R :=
     selectedBranchOpen_inter_preimage φs this g i rfl
@@ -317,13 +319,13 @@ private theorem cut_supportedSection_exists
   simpa [Functor.map_comp] using hs'
 
 private theorem extend_supportedSection_exists
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
-    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : Scheme.{u})
+    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
-    (hφ : Etale ((SmallEtale.toScheme B S hS).map φ))
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
+    (hφ : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map φ))
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
     (s' : F.obj.obj (op U'))
     (hs' : supportSection B S hS F U' s' ⊆
       Set.range i.base) :
@@ -341,7 +343,7 @@ private theorem extend_supportedSection_exists
   let g := i ≫ φs
   let O := selectedBranchOpen φs hφ g i rfl
   let R : Set ((SmallEtale.toScheme B S hS).obj U) := Set.range g.base
-  have hR : IsClosed R := (IsClosedImmersion.isClosedEmbedding g).isClosed_range
+  have hR : IsClosed R := (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding g).isClosed_range
   let jO := openObjectι B S hS U' O
   let jC := openObjectι B S hS U ⟨Rᶜ, hR.isOpen_compl⟩
   exact exists_supportSection_subset_of_compatible_restrict B S hS F U
@@ -364,13 +366,13 @@ private theorem extend_supportedSection_exists
         section_restrict_zero_of_disjoint_support B S hS F U' Y (a ≫ jO) s' hdisj)
 
 private theorem section_eq_of_supported_branch_restriction
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
-    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : Scheme.{u})
+    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
-    (hφ : Etale ((SmallEtale.toScheme B S hS).map φ))
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
+    (hφ : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map φ))
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
     (s t : F.obj.obj (op U))
     (hs : supportSection B S hS F U s ⊆
       Set.range (i ≫ (SmallEtale.toScheme B S hS).map φ).base)
@@ -386,17 +388,17 @@ private theorem section_eq_of_supported_branch_restriction
             (i ≫ (SmallEtale.toScheme B S hS).map φ) i rfl) ≫ φ).op t) :
     s = t := by
   exact eq_of_supportSection_subset_of_restrict_eq B S hS F U _ _ _
-    (IsClosedImmersion.isClosedEmbedding (i ≫ (SmallEtale.toScheme B S hS).map φ)).isClosed_range
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding (i ≫ (SmallEtale.toScheme B S hS).map φ)).isClosed_range
     (range_subset_range_selectedBranch_comp B S hS U U' φ Z' i hφ) s t hs ht hrestr
 
 private theorem section_eq_of_supported_open_restriction
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
-    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : Scheme.{u})
+    (U U' : SmallEtale B S hS) (φ : U' ⟶ U) (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
-    (hφ : Etale ((SmallEtale.toScheme B S hS).map φ))
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
+    (hφ : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map φ))
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)]
     (s t : F.obj.obj (op U'))
     (hs : supportSection B S hS F U' s ⊆ Set.range i.base)
     (ht : supportSection B S hS F U' t ⊆ Set.range i.base)
@@ -412,20 +414,20 @@ private theorem section_eq_of_supported_open_restriction
   have hbranch := selectedBranchOpen_inter_preimage ((SmallEtale.toScheme B S hS).map φ) hφ
     (i ≫ (SmallEtale.toScheme B S hS).map φ) i rfl
   exact eq_of_supportSection_subset_of_restrict_eq B S hS F U' _ _ _
-    (IsClosedImmersion.isClosedEmbedding i).isClosed_range
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i).isClosed_range
     (fun x hx => (openObjectι_range B S hS U' _).ge (hbranch.ge hx).1) s t hs ht hrestr
 
 /-- The canonical bijection between sections supported on corresponding closed
 subschemes of two étale neighborhoods. -/
 @[stacks 0F6F "canonical bijection"]
 public noncomputable def supportedSectionsEquiv
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (U U' : SmallEtale B S hS) (φ : U' ⟶ U)
-    (Z' : Scheme.{u})
+    (Z' : AlgebraicGeometry.Scheme.{u})
     (i : Z' ⟶ (SmallEtale.toScheme B S hS).obj U')
-    [IsClosedImmersion i]
-    [IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)] :
+    [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion (i ≫ (SmallEtale.toScheme B S hS).map φ)] :
     {s : F.obj.obj (op U) //
         supportSection B S hS F U s ⊆
           Set.range (i ≫ (SmallEtale.toScheme B S hS).map φ).base} ≃
@@ -434,7 +436,7 @@ public noncomputable def supportedSectionsEquiv
           Set.range i.base} := by
   classical
   let φs := (SmallEtale.toScheme B S hS).map φ
-  have hφ : Etale φs := etale_toScheme_map B S hS φ
+  have hφ : AlgebraicGeometry.Etale φs := etale_toScheme_map B S hS φ
   let Src := {s : F.obj.obj (op U) //
     supportSection B S hS F U s ⊆
       Set.range (i ≫ φs).base}
@@ -479,3 +481,4 @@ public noncomputable def supportedSectionsEquiv
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

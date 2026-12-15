@@ -53,15 +53,17 @@ supplied explicitly throughout.
 * [Stacks Project, Tag 06UB](https://stacks.math.columbia.edu/tag/06UB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Discreteness on points is a property of the cospan.** Any two 2-fibre products of one
 cospan of categories fibred in groupoids over the big fppf site of `S` have discrete spaces of
@@ -69,9 +71,9 @@ points together, for the topology of **Stacks 04XL**: the comparison 1-morphism 
 homeomorphism on points, its two composites being 2-isomorphic to the identities while
 2-isomorphic 1-morphisms induce the same map on points. -/
 theorem discreteTopology_points_congr
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : @DiscreteTopology (points B S hS P.pt.val P.pt.property) (pointTopology B S hS P.pt)) :
     @DiscreteTopology (points B S hS Q.pt.val Q.pt.property) (pointTopology B S hS Q.pt) := by
   let _ := pointTopology B S hS P.pt
@@ -79,8 +81,8 @@ theorem discreteTopology_points_congr
   let _ := h
   let a := Quotient.out (hP.from Q)
   let c := Quotient.out (hQ.from P)
-  have key : ∀ {R R' : Bicategory.TwoCommSq g f} (a : R.PreHom R') (c : R'.PreHom R),
-      Bicategory.TwoCommSq.PreHom.Rel (a.comp c) (Bicategory.TwoCommSq.PreHom.id R) → ∀ x,
+  have key : ∀ {R R' : CategoryTheory.Bicategory.TwoCommSq g f} (a : R.PreHom R') (c : R'.PreHom R),
+      CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel (a.comp c) (CategoryTheory.Bicategory.TwoCommSq.PreHom.id R) → ∀ x,
       pointsMap B S hS _ R'.pt.property R.pt.property c.hom.hom
         (pointsMap B S hS _ R.pt.property R'.pt.property a.hom.hom x) = x := by
     rintro R R' a c ⟨θ, -, -⟩ x
@@ -110,20 +112,20 @@ points. -/
 @[stacks 06UB]
 theorem isLocallyQuasiFinite_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsLocallyQuasiFinite B S hS f) :
     IsLocallyQuasiFinite B S hS P.fst := by
   refine ⟨(isQuasiDMWithRepresentableDiagonal_iff_isQuasiDM B S hS P.fst).2
       (isQuasiDM_baseChange_of_isTwoFibreProduct B S hS f g P.swap
-        (Bicategory.isTwoFibreProduct_swap hP)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP)
         ((isQuasiDMWithRepresentableDiagonal_iff_isQuasiDM B S hS f).1 hf.1)),
     isLocallyOfFiniteType_baseChange B S hS f g P hP hf.2.1, ?_⟩
   intro k _ hk toBase g'
   set cmp := (canonicalPreHomAlgebraicStacks B S hS f g P.swap).hom with hcmp
   have hequiv : cmp.hom.hom.toFunctor.IsEquivalence :=
     isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS
-      (Bicategory.isTwoFibreProduct_swap hP)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP)
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g)
       (canonicalPreHomAlgebraicStacks B S hS f g P.swap)
   exact discreteTopology_points_congr B S hS
@@ -141,3 +143,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -61,18 +61,20 @@ morphisms are affine. A model `X'_k ⟶ B'_k` of `X'` then gives `W = X'_k` with
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace NoetherianLimitSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
   (D : NoetherianLimitSystem B S hS hZ I)
 
 /-- The members of the system are algebraic spaces, indexed by the opposite of the index set. -/
@@ -170,7 +172,7 @@ end NoetherianLimitSystem
 
 namespace GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
 
 /-- **Stacks 0CP7**, granted the held statement `h07SU`, the one input of the staged Stacks
@@ -183,11 +185,11 @@ theorem nonempty_goodDiagram_of_noetherianApproximation
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ D.limitCone.pt)
     (hX : IsAlgebraicSpace B S hS X)
     (hfqs : IsQuasiSeparated B S hS f) (hfft : IsFiniteType B S hS f)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
     Nonempty (GoodDiagram B S hS B.contains_terminal D f) := by
   classical
   have hB := D.limit_isAlgebraicSpace
@@ -215,7 +217,7 @@ theorem nonempty_goodDiagram_of_noetherianApproximation
     D.dominantSystem_isAffineHom D.dominantSystem_isQuasiCompactSpace
     D.dominantSystem_isAbsolutelyQuasiSeparated (Over.mk (f' ≫ e.hom)) hX' hfp
   let ιk := (coneImageStage D.limitCone k).ι
-  let φl : X' ≅ pullback Yk.hom (limit.π D.dominantSystem k) := (Over.forget _).mapIso φ
+  let φl : X' ≅ Limits.pullback Yk.hom (limit.π D.dominantSystem k) := (Over.forget _).mapIso φ
   have hφ : φl.hom ≫ pullback.snd Yk.hom (limit.π D.dominantSystem k) = f' ≫ e.hom :=
     Over.w φ.hom
   -- `X' = B ×_{B_k} W`, because `B'_k ⟶ B_k` is a monomorphism
@@ -258,3 +260,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

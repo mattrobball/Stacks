@@ -67,7 +67,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Opposite
 open Stacks.Cohomology.HypercohomologyEdge (derivedSections hypercohomologyEdge)
 open Stacks.SheafOfModules (opensRingedSite)
-open AlgebraicGeometry.RingedSite (adicReductionTower derivedCompletion derivedCompletionAdicFactor)
+open _root_.Stacks.AlgebraicGeometry.RingedSite (adicReductionTower derivedCompletion derivedCompletionAdicFactor)
 
 universe u
 
@@ -98,7 +98,7 @@ The remaining two hypotheses are unchanged, and both are genuinely open: `hlim` 
 formula for derived sections that the library does not have. The general form of the comparison
 is kept beside this one, since it applies at a `K` that is not pseudo-coherent. -/
 public theorem exists_isIso_comp_limit_sections_homology_adicReductionTower_of_isPseudoCoherent
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
     (V : X.affineOpens)
     (hlim : NoetherianAdicCompletion.IsDerivedLimitWithProjections
       (adicReductionTower (opensRingedSite X.sheaf) (idealSheafSiteSubmodule 𝓘) K)

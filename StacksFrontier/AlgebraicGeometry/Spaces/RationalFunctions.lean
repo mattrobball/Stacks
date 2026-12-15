@@ -110,13 +110,15 @@ versions and live in the `AlgebraicGeometry.Space` namespace, so no name is shad
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v' v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -126,7 +128,7 @@ private theorem homOfLe_comp_homOfLe {C : Type v} [Category.{v'} C] {F : C ⥤ T
     {G₁ G₂ G₃ : Subfunctor F} (h₁ : G₁ ≤ G₂) (h₂ : G₂ ≤ G₃) :
     Subfunctor.homOfLe h₁ ≫ Subfunctor.homOfLe h₂ = Subfunctor.homOfLe (h₁.trans h₂) := rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An open subspace whose underlying point set is dense in the source. -/
@@ -184,7 +186,7 @@ Transitivity restricts to the dense open subspace common to the two witnesses, w
 by `AlgebraicGeometry.Space.exists_isDenseOpenSubspace_le`. -/
 @[stacks 0EMM "part (1): equivalence relation", ega "I 7.1.1" "is an equivalence rel."]
 theorem equivalence_equivalent :
-    Equivalence (Equivalent B S hS (X := X) (Y := Y) (hX := hX)) := by
+    _root_.Equivalence (Equivalent B S hS (X := X) (Y := Y) (hX := hX)) := by
   refine ⟨fun f ↦ ⟨f.domain, f.dense_open_domain, le_rfl, le_rfl, rfl⟩,
     fun ⟨W, hW, hWf, hWg, h⟩ ↦ ⟨W, hW, hWg, hWf, h.symm⟩, ?_⟩
   rintro f g k ⟨W₁, hW₁, hW₁f, hW₁g, h₁⟩ ⟨W₂, hW₂, hW₂g, hW₂k, h₂⟩
@@ -213,7 +215,7 @@ representatives. -/
 @[stacks 0EMM "part (2): rational maps", ega "I 7.1.2" "rational map"]
 def RationalMap (hX : IsAlgebraicSpace B S hS X)
     (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Type _ :=
-  @Quotient (PartialMap B S hS hX Y) inferInstance
+  @_root_.Quotient (PartialMap B S hS hX Y) inferInstance
 
 namespace PartialMap
 
@@ -258,7 +260,7 @@ end RationalMap
 
 /-- The affine line over the base scheme. -/
 noncomputable abbrev affineLineOver : Over S :=
-  Over.mk (AffineSpace (ULift.{u} (Fin 1)) S ↘ S)
+  Over.mk (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin 1)) S ↘ S)
 
 /-- The relative Hom functor into the affine line. -/
 noncomputable abbrev affineLineFunctor :
@@ -270,14 +272,14 @@ noncomputable abbrev affineLineCoordinate
     (T : (BigFppfOver B S hS)ᵒᵖ)
     (f : (affineLineFunctor B S hS).obj T) :
     Γ((BigFppfOver.toScheme B S hS).obj T.unop, ⊤) :=
-  f.left.appTop (AffineSpace.coord S (ULift.up (0 : Fin 1)))
+  f.left.appTop (AlgebraicGeometry.AffineSpace.coord S (ULift.up (0 : Fin 1)))
 
 /-- The point of the relative affine line with a prescribed coordinate. -/
 public noncomputable def ofSection (T : (BigFppfOver B S hS)ᵒᵖ)
     (s : Γ((BigFppfOver.toScheme B S hS).obj T.unop, ⊤)) :
     (affineLineFunctor B S hS).obj T :=
-  Over.homMk (AffineSpace.homOfVector ((Over.post B.inclusion).obj T.unop).hom (fun _ ↦ s))
-    (AffineSpace.homOfVector_over _ _)
+  Over.homMk (AlgebraicGeometry.AffineSpace.homOfVector ((Over.post B.inclusion).obj T.unop).hom (fun _ ↦ s))
+    (AlgebraicGeometry.AffineSpace.homOfVector_over _ _)
 
 /-- The unique coordinate of the point of the relative affine line with prescribed coordinate
 `s` is `s`. -/
@@ -285,7 +287,7 @@ public noncomputable def ofSection (T : (BigFppfOver B S hS)ᵒᵖ)
 public theorem affineLineCoordinate_ofSection (T : (BigFppfOver B S hS)ᵒᵖ)
     (s : Γ((BigFppfOver.toScheme B S hS).obj T.unop, ⊤)) :
     affineLineCoordinate B S hS T (ofSection B S hS T s) = s :=
-  AffineSpace.homOfVector_appTop_coord _ _ _
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
 
 /-- The point of the relative affine line with a prescribed coordinate recovers the point it came
 from: the two components of a morphism to the relative affine line are its structure morphism over
@@ -293,14 +295,14 @@ the base and its unique coordinate. -/
 public theorem ofSection_affineLineCoordinate (T : (BigFppfOver B S hS)ᵒᵖ)
     (f : (affineLineFunctor B S hS).obj T) :
     ofSection B S hS T (affineLineCoordinate B S hS T f) = f := by
-  refine Over.OverMorphism.ext (AffineSpace.hom_ext ?_ ?_)
+  refine Over.OverMorphism.ext (AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_)
   · rw [ofSection]
-    exact (AffineSpace.homOfVector_over _ _).trans (Over.w f).symm
+    exact (AlgebraicGeometry.AffineSpace.homOfVector_over _ _).trans (Over.w f).symm
   · intro i
     have hi : i = ULift.up (0 : Fin 1) := Subsingleton.elim _ _
     subst hi
     simp only [ofSection, Over.homMk_left]
-    exact AffineSpace.homOfVector_appTop_coord _ _ _
+    exact AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
 
 /-- An affine-line-valued point is determined by its coordinate. -/
 public theorem affineLineCoordinate_injective (T : (BigFppfOver B S hS)ᵒᵖ)
@@ -314,7 +316,7 @@ public theorem affineLineCoordinate_map {T T' : (BigFppfOver B S hS)ᵒᵖ} (i :
     affineLineCoordinate B S hS T' ((affineLineFunctor B S hS).map i f) =
       ((BigFppfOver.toScheme B S hS).map i.unop).appTop (affineLineCoordinate B S hS T f) := by
   change (((Over.post B.inclusion).map i.unop).left ≫ f.left).appTop _ = _
-  rw [Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- The commutative ring of natural families of global sections on a presheaf over the big
@@ -376,7 +378,7 @@ isomorphism, hence an open immersion, and surjective on points. -/
 theorem isDenseOpenSubspace_top (hX : IsAlgebraicSpace B S hS X) :
     IsDenseOpenSubspace B S hS hX ⊤ := by
   refine ⟨⟨hX.of_iso (asIso (Subfunctor.ι (⊤ : Subfunctor X))).symm,
-    MorphismProperty.presheaf_of_isIso _ _⟩, ?_⟩
+    CategoryTheory.MorphismProperty.presheaf_of_isIso _ _⟩, ?_⟩
   have hsurj : Function.Surjective (pointsMap B S hS (⊤ : Subfunctor X).toFunctor
       (Subfunctor.ι (⊤ : Subfunctor X))) := by
     intro x
@@ -595,3 +597,4 @@ end Limit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

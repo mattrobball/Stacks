@@ -76,7 +76,7 @@ restriction `Stacks.Duality.OpenImmersion.quasiCoherentDerivedRestrict`, as in T
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -194,7 +194,7 @@ since `V ⟶ Y` is flat, the base change map `L(j')^* a(K) ⟶ a'(Lj^* K)` is th
 theorem torIndependentTwistedInverseImageBaseChange_restrict_app
     (K : quasiCoherentDerivedCategory Y) :
     (torIndependentTwistedInverseImageBaseChange (isPullback_morphismRestrict f V).flip
-        (torIndependent_of_flat_right f V.ι)).app K =
+        (AlgebraicGeometry.torIndependent_of_flat_right f V.ι)).app K =
       (quasiCoherentDerivedPullbackRestrictIso (f ⁻¹ᵁ V).ι).hom.app (a[f].obj K) ≫
         (qcqsTwistedInverseImageRestrictionMap f V).app K ≫
         a[f ∣_ V].map ((quasiCoherentDerivedPullbackRestrictIso V.ι).inv.app K) := by
@@ -212,7 +212,7 @@ private theorem qcqsTwistedInverseImageRestrictionMap_app_eq
     (qcqsTwistedInverseImageRestrictionMap f V).app K =
       (quasiCoherentDerivedPullbackRestrictIso (f ⁻¹ᵁ V).ι).inv.app (a[f].obj K) ≫
         (torIndependentTwistedInverseImageBaseChange (isPullback_morphismRestrict f V).flip
-          (torIndependent_of_flat_right f V.ι)).app K ≫
+          (AlgebraicGeometry.torIndependent_of_flat_right f V.ι)).app K ≫
         a[f ∣_ V].map ((quasiCoherentDerivedPullbackRestrictIso V.ι).hom.app K) := by
   rw [torIndependentTwistedInverseImageBaseChange_restrict_app]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc, map_inv_hom_app]
@@ -225,7 +225,7 @@ section Restriction
 variable {X' X Y' Y : Scheme.{u}} [CompactSpace X'] [QuasiSeparatedSpace X'] [CompactSpace X]
   [QuasiSeparatedSpace X] [CompactSpace Y'] [QuasiSeparatedSpace Y'] [CompactSpace Y]
   [QuasiSeparatedSpace Y] {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-  (sq : IsPullback g' f' f g) (hTor : TorIndependent f g) (V : Y.Opens) (V' : Y'.Opens)
+  (sq : IsPullback g' f' f g) (hTor : AlgebraicGeometry.TorIndependent f g) (V : Y.Opens) (V' : Y'.Opens)
   [CompactSpace V] [CompactSpace V'] (hVV' : V' ≤ g ⁻¹ᵁ V)
 
 /-- **The restriction of the base change map to `U'`, as a commutative square.** For a Tor
@@ -256,7 +256,7 @@ theorem torIndependentTwistedInverseImageBaseChange_restrict_comm
             (preimage_le_of_comm sq.w hVV')].map
           ((qcqsTwistedInverseImageRestrictionMap f V).app K) ≫
         (torIndependentTwistedInverseImageBaseChange (isPullback_restrictBasesSquare sq V hVV')
-          (torIndependent_morphismRestrict_resLE f g hTor hVV')).app (Rs[V.ι].obj K) := by
+          (AlgebraicGeometry.torIndependent_morphismRestrict_resLE f g hTor hVV')).app (Rs[V.ι].obj K) := by
   have hU := preimage_le_of_comm sq.w hVV'
   set g'U := g'.resLE (f ⁻¹ᵁ V) (f' ⁻¹ᵁ V') hU
   set gV := g.resLE V V' hVV'
@@ -266,16 +266,16 @@ theorem torIndependentTwistedInverseImageBaseChange_restrict_comm
   have sqR2 := (isPullback_restrictBasesSquare sq V hVV').paste_horiz
     (isPullback_morphismRestrict f V).flip
   have := isIso_twistedInverseImagePushforwardBaseChange_of_paste_horiz sq
-    (isPullback_morphismRestrict f' V').flip hTor (torIndependent_of_flat_right f' V'.ι)
+    (isPullback_morphismRestrict f' V').flip hTor (AlgebraicGeometry.torIndependent_of_flat_right f' V'.ι)
   have := isIso_twistedInverseImagePushforwardBaseChange_of_paste_horiz
     (isPullback_morphismRestrict f V).flip (isPullback_restrictBasesSquare sq V hVV')
-    (torIndependent_of_flat_right f V.ι) (torIndependent_morphismRestrict_resLE f g hTor hVV')
+    (AlgebraicGeometry.torIndependent_of_flat_right f V.ι) (AlgebraicGeometry.torIndependent_morphismRestrict_resLE f g hTor hVV')
   have hC := twistedInverseImageBaseChangeMap_congr_app ht hb sqR1 sqR2 K
   rw [twistedInverseImageBaseChangeMap_paste_horiz_app sq (isPullback_morphismRestrict f' V').flip
-      hTor (torIndependent_of_flat_right f' V'.ι) K,
+      hTor (AlgebraicGeometry.torIndependent_of_flat_right f' V'.ι) K,
     twistedInverseImageBaseChangeMap_paste_horiz_app (isPullback_morphismRestrict f V).flip
-      (isPullback_restrictBasesSquare sq V hVV') (torIndependent_of_flat_right f V.ι)
-      (torIndependent_morphismRestrict_resLE f g hTor hVV') K] at hC
+      (isPullback_restrictBasesSquare sq V hVV') (AlgebraicGeometry.torIndependent_of_flat_right f V.ι)
+      (AlgebraicGeometry.torIndependent_morphismRestrict_resLE f g hTor hVV') K] at hC
   have hstar := hC
   rw [← cancel_epi ((quasiCoherentDerivedPullbackCompIso (f' ⁻¹ᵁ V').ι g').hom.app
     (a[f].obj K))] at hstar
@@ -288,7 +288,7 @@ theorem torIndependentTwistedInverseImageBaseChange_restrict_comm
     map_hom_inv_app_assoc]
   have hnat := (torIndependentTwistedInverseImageBaseChange
     (isPullback_restrictBasesSquare sq V hVV')
-      (torIndependent_morphismRestrict_resLE f g hTor hVV')).naturality
+      (AlgebraicGeometry.torIndependent_morphismRestrict_resLE f g hTor hVV')).naturality
       ((quasiCoherentDerivedPullbackRestrictIso V.ι).hom.app K)
   simp only [Functor.comp_map] at hnat
   have hnat₂ := (quasiCoherentDerivedPullbackRestrictIso (f' ⁻¹ᵁ V').ι).inv.naturality
@@ -324,7 +324,7 @@ def torIndependentTwistedInverseImageBaseChangeRestrictArrowIso
     Arrow.mk (Rs[(f' ⁻¹ᵁ V').ι].map ((torIndependentTwistedInverseImageBaseChange sq hTor).app K)) ≅
       Arrow.mk ((torIndependentTwistedInverseImageBaseChange
         (isPullback_restrictBasesSquare sq V hVV')
-          (torIndependent_morphismRestrict_resLE f g hTor hVV')).app
+          (AlgebraicGeometry.torIndependent_morphismRestrict_resLE f g hTor hVV')).app
           (Rs[V.ι].obj K)) :=
   Arrow.isoMk
     ((quasiCoherentDerivedRestrictPullbackIso (f ⁻¹ᵁ V).ι (f' ⁻¹ᵁ V').ι

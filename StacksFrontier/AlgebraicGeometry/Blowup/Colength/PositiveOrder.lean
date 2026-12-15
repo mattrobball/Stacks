@@ -40,11 +40,11 @@ public theorem pos_order_of_le_center
     {X : Scheme} (M J : X.IdealSheafData) (d : ℕ)
     (hJ : J ≤ M)
     (horder :
-      let E := exceptionalIdeal M
-      (J.comap (blowUpToBase M) ≤ E ^ d) ∧
-        (∀ e : ℕ, J.comap (blowUpToBase M) ≤ E ^ e → e ≤ d)) :
+      let E := AlgebraicGeometry.exceptionalIdeal M
+      (J.comap (AlgebraicGeometry.blowUpToBase M) ≤ E ^ d) ∧
+        (∀ e : ℕ, J.comap (AlgebraicGeometry.blowUpToBase M) ≤ E ^ e → e ≤ d)) :
     0 < d :=
-  horder.2 1 (by rw [pow_one]; exact Scheme.IdealSheafData.comap_mono (blowUpToBase M) hJ)
+  horder.2 1 (by rw [pow_one]; exact Scheme.IdealSheafData.comap_mono (AlgebraicGeometry.blowUpToBase M) hJ)
 
 end Stacks.Blowup.Colength
 

@@ -168,11 +168,11 @@ end Stacks
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {I : Type w} (X : I → BigFppfOver B S hS) (G : SheafOfModules.{u} (structureSheaf B S hS))
-  (F : ∀ i, (objScheme B S hS (X i)).Modules) (hF : ∀ i, (F i).IsQuasicoherent)
-  (e : ∀ i, (associatedModule B (objScheme B S hS (X i))
-    (contains_objScheme B S hS (X i))).obj (F i) ≅ (objRestrict B S hS (X i)).obj G)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {I : Type w} (X : I → Stacks.AlgebraicGeometry.BigFppfOver B S hS) (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
+  (F : ∀ i, (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (X i)).Modules) (hF : ∀ i, (F i).IsQuasicoherent)
+  (e : ∀ i, (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (X i))
+    (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS (X i))).obj (F i) ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS (X i)).obj G)
 
 /-! ### The datum is effective -/
 
@@ -185,12 +185,12 @@ The fpqc hypothesis is stated on `AlgebraicGeometry.BigFppfOver.objHypercover`, 
 which `AlgebraicGeometry.BigFppfOver.AssociatedModuleRefinedDatum` carries it; it is the same
 hypothesis on the pinned family by
 `AlgebraicGeometry.BigFppfOver.memberHypercover_presieve₀`. -/
-public theorem isEffective_memberQcohDatum
-    (hfpqc : (objHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) :
-    (memberQcohDatum B S hS X G F hF e).IsEffective :=
-  QuasicoherentDescentData.isEffective_fpqcPrecoverage (memberHypercover B S hS X)
-    (by rw [memberHypercover_presieve₀]; exact hfpqc)
-    (memberHypercoverQcohDatum B S hS X G F hF e)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum
+    (hfpqc : (Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum B S hS X G F hF e).IsEffective :=
+  Stacks.AlgebraicGeometry.QuasicoherentDescentData.isEffective_fpqcPrecoverage (Stacks.AlgebraicGeometry.BigFppfOver.memberHypercover B S hS X)
+    (by rw [Stacks.AlgebraicGeometry.BigFppfOver.memberHypercover_presieve₀]; exact hfpqc)
+    (Stacks.AlgebraicGeometry.BigFppfOver.memberHypercoverQcohDatum B S hS X G F hF e)
 
 /-! ### The glued module and the local isomorphisms -/
 
@@ -198,24 +198,24 @@ public theorem isEffective_memberQcohDatum
 is membership in the essential image of `AlgebraicGeometry.canonicalDescentFunctor`, so a witness
 is a quasi-coherent module on `S` whose canonical descent datum is isomorphic to the datum; this
 is that module.  It is the `𝓕` of the source's proof of Stacks 03DX (1). -/
-public noncomputable def effectiveGlueModule
-    (heff : (memberQcohDatum B S hS X G F hF e).IsEffective) : S.Modules :=
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule
+    (heff : (Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum B S hS X G F hF e).IsEffective) : S.Modules :=
   heff.witness.obj
 
 /-- **The glued module is quasi-coherent**, the witness of the essential image being an object of
 the full subcategory of quasi-coherent modules. -/
-public theorem isQuasicoherent_effectiveGlueModule
-    (heff : (memberQcohDatum B S hS X G F hF e).IsEffective) :
-    (effectiveGlueModule B S hS X G F hF e heff).IsQuasicoherent :=
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isQuasicoherent_effectiveGlueModule
+    (heff : (Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum B S hS X G F hF e).IsEffective) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS X G F hF e heff).IsQuasicoherent :=
   heff.witness.property
 
 /-- **The isomorphism of descent data that effectivity supplies**, read after forgetting
 quasi-coherence: the canonical descent datum of the glued module is isomorphic to the datum of
 Stacks 03DX (1). -/
-public noncomputable def effectiveGlueDatumIso
-    (heff : (memberQcohDatum B S hS X G F hF e).IsEffective) :
-    ((canonicalDescentFunctor (memberStructureHom B S hS X)).obj heff.witness).obj ≅
-      memberDatum B S hS X G F hF e :=
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueDatumIso
+    (heff : (Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum B S hS X G F hF e).IsEffective) :
+    ((Stacks.AlgebraicGeometry.canonicalDescentFunctor (Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X)).obj heff.witness).obj ≅
+      Stacks.AlgebraicGeometry.BigFppfOver.memberDatum B S hS X G F hF e :=
   (ObjectProperty.ι _).mapIso heff.getIso
 
 /-- **The comparison of the pullback of the glued module with the local module at a member.**
@@ -227,11 +227,11 @@ of quasi-coherent modules on the scheme of `X i`: the component of the canonical
 the pullback of `𝓕` along the structure morphism, and the component of the datum of
 Stacks 03DX (1) is the local module `𝓕_i` itself by
 `AlgebraicGeometry.BigFppfOver.memberQcohDatum_component`. -/
-public noncomputable def effectiveGlueComponentIso
-    (heff : (memberQcohDatum B S hS X G F hF e).IsEffective) (i : I) :
-    (Scheme.Modules.pullback (objHom B S hS (X i))).obj
-        (effectiveGlueModule B S hS X G F hF e heff) ≅ F i :=
-  Stacks.descentDataIsoComponent (effectiveGlueDatumIso B S hS X G F hF e heff) i
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueComponentIso
+    (heff : (Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum B S hS X G F hF e).IsEffective) (i : I) :
+    (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS (X i))).obj
+        (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS X G F hF e heff) ≅ F i :=
+  Stacks.descentDataIsoComponent (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueDatumIso B S hS X G F hF e heff) i
 
 /-- **The local isomorphism of Stacks 03DX (1) in the `objRestrict` spelling.**
 
@@ -243,16 +243,16 @@ restriction of `𝓕^a` to the big fppf site of the scheme of `X i` with the ass
 the pullback of `𝓕` there, followed by the associated module of the comparison
 `AlgebraicGeometry.BigFppfOver.effectiveGlueComponentIso` and by the given local isomorphism
 `e i`. -/
-public noncomputable def effectiveGlueObjRestrictIso
-    (heff : (memberQcohDatum B S hS X G F hF e).IsEffective) (i : I) :
-    (objRestrict B S hS (X i)).obj
-        ((associatedModule B S hS).obj (effectiveGlueModule B S hS X G F hF e heff)) ≅
-      (objRestrict B S hS (X i)).obj G :=
-  ((associatedModuleObjRestrictNatIso B S hS (X i)).app
-      (effectiveGlueModule B S hS X G F hF e heff)).symm ≪≫
-    (associatedModule B (objScheme B S hS (X i))
-        (contains_objScheme B S hS (X i))).mapIso
-      (effectiveGlueComponentIso B S hS X G F hF e heff i) ≪≫ e i
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueObjRestrictIso
+    (heff : (Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum B S hS X G F hF e).IsEffective) (i : I) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS (X i)).obj
+        ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS X G F hF e heff)) ≅
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS (X i)).obj G :=
+  ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS (X i)).app
+      (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS X G F hF e heff)).symm ≪≫
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (X i))
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS (X i))).mapIso
+      (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueComponentIso B S hS X G F hF e heff i) ≪≫ e i
 
 /-! ### The gluing step over the agreement alone -/
 
@@ -273,27 +273,27 @@ relocalization spelling is `AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso
 assembly into a global isomorphism is
 `AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_forall_objRestrict`
 (Stacks 03EM). -/
-public theorem essImage_associatedModuleQcoh_of_agree
-    (hX : (topology B S hS).CoversTop X)
-    (hfpqc : (objHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
-    (hagree : ∀ i j, homRestr (commStructurePresheaf B S hS)
-          ((associatedModule B S hS).obj (effectiveGlueModule B S hS X G F hF e
-            (isEffective_memberQcohDatum B S hS X G F hF e hfpqc))).val G.val
-          (memberProdFst B S hS X i j)
-          (objRestrictPreimageIso B S hS (effectiveGlueObjRestrictIso B S hS X G F hF e
-            (isEffective_memberQcohDatum B S hS X G F hF e hfpqc) i)).hom.val =
-        homRestr (commStructurePresheaf B S hS)
-          ((associatedModule B S hS).obj (effectiveGlueModule B S hS X G F hF e
-            (isEffective_memberQcohDatum B S hS X G F hF e hfpqc))).val G.val
-          (memberProdSnd B S hS X i j)
-          (objRestrictPreimageIso B S hS (effectiveGlueObjRestrictIso B S hS X G F hF e
-            (isEffective_memberQcohDatum B S hS X G F hF e hfpqc) j)).hom.val) :
-    (associatedModuleQcoh B S hS).essImage G :=
-  let heff := isEffective_memberQcohDatum B S hS X G F hF e hfpqc
-  essImage_associatedModuleQcoh_of_forall_objRestrict B S hS G X hX
-    (effectiveGlueModule B S hS X G F hF e heff)
-    (isQuasicoherent_effectiveGlueModule B S hS X G F hF e heff)
-    (effectiveGlueObjRestrictIso B S hS X G F hF e heff) hagree
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_agree
+    (hX : (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).CoversTop X)
+    (hfpqc : (Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
+    (hagree : ∀ i j, Stacks.homRestr (Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B S hS)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS X G F hF e
+            (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS X G F hF e hfpqc))).val G.val
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i j)
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueObjRestrictIso B S hS X G F hF e
+            (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS X G F hF e hfpqc) i)).hom.val =
+        Stacks.homRestr (Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B S hS)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS X G F hF e
+            (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS X G F hF e hfpqc))).val G.val
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i j)
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueObjRestrictIso B S hS X G F hF e
+            (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS X G F hF e hfpqc) j)).hom.val) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleQcoh B S hS).essImage G :=
+  let heff := Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS X G F hF e hfpqc
+  Stacks.AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_forall_objRestrict B S hS G X hX
+    (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueModule B S hS X G F hF e heff)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isQuasicoherent_effectiveGlueModule B S hS X G F hF e heff)
+    (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueObjRestrictIso B S hS X G F hF e heff) hagree
 
 /-- **The gluing step of Stacks 03DX (1) over a single identity between module maps.**  This is
 `AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_agree` with its agreement
@@ -306,20 +306,20 @@ the component at `W` of the one coming from `X j`.
 Both components are maps between the *same* two modules — the sections of `𝓕^a` and of `𝒢` over
 `W` — because the two objects of the slices at `X i` and at `X j` that `W` is read as have the
 same underlying object of the site. -/
-public theorem essImage_associatedModuleQcoh_of_agree_app
-    (hX : (topology B S hS).CoversTop X)
-    (hfpqc : (objHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
-    (h : ∀ (i j : I) (A : (Over (memberProd B S hS X i j))ᵒᵖ),
-      (objRestrictPreimageIso B S hS (effectiveGlueObjRestrictIso B S hS X G F hF e
-            (isEffective_memberQcohDatum B S hS X G F hF e hfpqc) i)).hom.val.app
-          (op ((Over.map (memberProdFst B S hS X i j)).obj A.unop)) =
-        (objRestrictPreimageIso B S hS (effectiveGlueObjRestrictIso B S hS X G F hF e
-            (isEffective_memberQcohDatum B S hS X G F hF e hfpqc) j)).hom.val.app
-          (op ((Over.map (memberProdSnd B S hS X i j)).obj A.unop))) :
-    (associatedModuleQcoh B S hS).essImage G :=
-  essImage_associatedModuleQcoh_of_agree B S hS X G F hF e hX hfpqc fun i j =>
-    homRestr_objRestrictPreimageIso_eq_of_app B S hS (memberProdFst B S hS X i j)
-      (memberProdSnd B S hS X i j) _ _ (h i j)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_agree_app
+    (hX : (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).CoversTop X)
+    (hfpqc : (Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
+    (h : ∀ (i j : I) (A : (Over (Stacks.AlgebraicGeometry.BigFppfOver.memberProd B S hS X i j))ᵒᵖ),
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueObjRestrictIso B S hS X G F hF e
+            (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS X G F hF e hfpqc) i)).hom.val.app
+          (op ((Over.map (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i j)).obj A.unop)) =
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictPreimageIso B S hS (Stacks.AlgebraicGeometry.BigFppfOver.effectiveGlueObjRestrictIso B S hS X G F hF e
+            (Stacks.AlgebraicGeometry.BigFppfOver.isEffective_memberQcohDatum B S hS X G F hF e hfpqc) j)).hom.val.app
+          (op ((Over.map (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i j)).obj A.unop))) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleQcoh B S hS).essImage G :=
+  Stacks.AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_agree B S hS X G F hF e hX hfpqc fun i j =>
+    Stacks.AlgebraicGeometry.BigFppfOver.homRestr_objRestrictPreimageIso_eq_of_app B S hS (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i j)
+      (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i j) _ _ (h i j)
 
 end AlgebraicGeometry.BigFppfOver
 

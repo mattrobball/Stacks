@@ -32,6 +32,7 @@ inducing the prescribed map on the base ideal.
 * [Stacks Project, Tag 0D3P](https://stacks.math.columbia.edu/tag/0D3P)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,27 +42,28 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.AlgebraExtension
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.AlgebraExtension
 open Deformation.ToposThickening
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- Sheafification of sheaves of abelian groups on the small étale site of an algebraic space,
 at the universe of its rings of sections: the site is essentially small. -/
-local instance smallEtaleHasSheafifyAddCommGrpCat (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance smallEtaleHasSheafifyAddCommGrpCat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     HasSheafify (SmallEtale.topology B S hS F) AddCommGrpCat.{u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, _, _} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u, _, _} _
 
 /-- On the small étale site of an algebraic space, the weak equivalences of presheaves of abelian
 groups at the universe of its rings of sections are the locally bijective morphisms. -/
 local instance smallEtaleWEqualsLocallyBijectiveAddCommGrpCat (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     (SmallEtale.topology B S hS F).WEqualsLocallyBijective AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{_, _, _, _, u} _
 
@@ -78,7 +80,7 @@ local instance (priority := high) hasLimitsOfShape_discrete_sheaf_ThickenedBaseP
     HasLimitsOfShape (Discrete J) (Sheaf T (Type u)) :=
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape (sheafToPresheaf T (Type u))
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X D D' : AlgebraicSpaces B S hS} (f : X ⟶ D) (i : D ⟶ D')
 
 /-- **The base ring of the composite**: `(f ≫ i)⁻¹𝒪_{D'} ≅ f⁻¹𝒜` for a sheaf of rings `𝒜` on `D`
@@ -136,7 +138,7 @@ theorem isLocallySurjective_inverseImage_map {𝒜 𝒜' : Sheaf (SmallEtale.top
 
 /-- A quasi-coherent module in degree zero lies in `D_QCoh(𝒪_X)`. -/
 theorem qcohDerivedProp_singleFunctor_obj (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     qcohDerivedProp B S hS X ((DerivedCategory.singleFunctor
         (Modules.{u, u} B S hS X.obj X.property) 0).obj
       M) := by
@@ -157,22 +159,22 @@ theorem qcohDerivedProp_singleFunctor_obj (M : Modules.{u, u} B S hS X.obj X.pro
 /-- **Maps out of a quasi-coherent module do not see a map inverted by `DQ_X`**: if
 `DQ_X(ℱ) ⟶ DQ_X(𝒢)` is an isomorphism, post-composition with `φ : ℱ ⟶ 𝒢` is bijective on maps
 out of a quasi-coherent module. -/
-theorem bijective_comp_of_isIso_coherator_map (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem bijective_comp_of_isIso_coherator_map (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
     (hDQ : letI := quasicoherentDerivedInclusion_isLeftAdjoint_of_qcqs B S hS hZ X.obj
              X.property hXc hXs
       IsIso ((qcohDerivedProp B S hS X).ι.rightAdjoint.map
         ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).map φ)))
-    {Q : Modules.{u, u} B S hS X.obj X.property} (hQ : Q.IsQuasicoherentOnSite) :
+    {Q : Modules.{u, u} B S hS X.obj X.property} (hQ : (SheafOfModules.IsQuasicoherentOnSite Q)) :
     Function.Bijective (fun g : Q ⟶ M => g ≫ φ) := by
   let := quasicoherentDerivedInclusion_isLeftAdjoint_of_qcqs B S hS hZ X.obj X.property hXc hXs
   let L := DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0
   have := hDQ
-  exact (Functor.FullyFaithful.ofFullyFaithful L).bijective_comp_of_arrowIso
+  exact (CategoryTheory.Functor.FullyFaithful.bijective_comp_of_arrowIso (Functor.FullyFaithful.ofFullyFaithful L)
     φ (L.map φ) (Iso.refl _)
-    ((qcohDerivedProp B S hS X).bijective_comp_of_isIso_rightAdjoint_map
-      (qcohDerivedProp_singleFunctor_obj B S hS Q hQ) (L.map φ))
+    ((CategoryTheory.ObjectProperty.bijective_comp_of_isIso_rightAdjoint_map (qcohDerivedProp B S hS X)
+      (qcohDerivedProp_singleFunctor_obj B S hS Q hQ) (L.map φ))))
 
 /-- **Maps out of an inverse image are maps out of the pullback**: for an `𝒪_D`-module `𝒦` and an
 `𝒪_X`-module `ℳ`, `Hom_{f⁻¹𝒪_D}(f⁻¹𝒦, ℳ) ≅ Hom_{𝒪_D}(𝒦, f_*ℳ) ≅ Hom_{𝒪_X}(f^*𝒦, ℳ)`. -/
@@ -219,7 +221,7 @@ theorem inverseImageHomEquiv_comp (𝒦 : SheafOfModules.{u}
 /-- **Maps out of an inverse image of a quasi-coherent module do not see a map inverted by
 `DQ_X`**: if `𝒦` is a quasi-coherent `𝒪_D`-module and `DQ_X(ℱ) ⟶ DQ_X(𝒢)` is an isomorphism, then
 post-composition with `φ : ℱ ⟶ 𝒢` is injective on the maps `f⁻¹𝒦 ⟶ ℱ` of `f⁻¹𝒪_D`-modules. -/
-theorem inverseImage_comp_injective_of_isIso_coherator_map (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem inverseImage_comp_injective_of_isIso_coherator_map (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
     (hDQ : letI := quasicoherentDerivedInclusion_isLeftAdjoint_of_qcqs B S hS hZ X.obj
@@ -228,7 +230,7 @@ theorem inverseImage_comp_injective_of_isIso_coherator_map (hZ : B.Contains (⊤
         ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).map φ)))
     (𝒦 : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS D).O))
-    (h𝒦 : 𝒦.IsQuasicoherentOnSite)
+    (h𝒦 : (SheafOfModules.IsQuasicoherentOnSite 𝒦))
     (e₁ e₂ : (Stacks.Sheaves.RingedToposModules.inverseImageModules
         (smallEtaleRingedToposModulesHom B S hS f).toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS D).O)).obj 𝒦 ⟶
@@ -254,7 +256,7 @@ input.** Pushout of solutions over the thickened base `i⁻¹𝒪_{D'}` is an eq
 from the base ideal: by [Stacks Project, Tag 0D3P] for `X ⟶ D'`, applied to the pushout functor
 `AlgebraExtension.sitePushoutFunctor` of all extensions, restricted to the solutions. -/
 theorem isEquivalence_of_isKernelPushoutFunctor_of_injective
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (P : RingedToposExtensionProblem (smallEtaleRingedTopos B S hS X)
       (smallEtaleRingedTopos B S hS D))
@@ -308,3 +310,4 @@ theorem isEquivalence_of_isKernelPushoutFunctor_of_injective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

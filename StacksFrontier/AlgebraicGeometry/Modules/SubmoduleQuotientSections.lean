@@ -47,17 +47,19 @@ so a section of `ℱ` is in the range exactly when it lies in `𝒩`.
 * [Stacks Project, Tag 0ESU](https://stacks.math.columbia.edu/tag/0ESU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} {F : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules}
 
 /-- **The sections of a subsheaf over an open, as a submodule over `Γ(X, U)`.** This is
 `N.toSubmodule.obj (op U)` at the spelling of the scalar ring under which the quotient
@@ -94,3 +96,4 @@ def sectionsSubmoduleQuotientEquivOfAffineOpen (N : F.Submodule) [F.IsQuasicoher
 end AlgebraicGeometry
 
 end
+end Stacks

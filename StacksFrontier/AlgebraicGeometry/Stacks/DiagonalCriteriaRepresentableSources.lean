@@ -59,15 +59,17 @@ explicitly, which is all that is needed, since inside the wrapper the comparison
 * [Stacks Project, Tag 0457](https://stacks.math.columbia.edu/tag/0457)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁ t₁ t₂ t₃ s₁ s₂ s₃
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0457 for a precomposition.** Precomposing a 1-morphism with an equivalence of the
 source over the site does not change representability by algebraic spaces.
@@ -80,9 +82,9 @@ total categories involved are those of `CategoryTheory.BasedCategory`s built wit
 finds for the same type. The three categories fibred in groupoids are explicit arguments so that
 the 1-morphism may be given as an anonymous constructor. -/
 theorem isRepresentableByAlgebraicSpaces_comp_iff
-    (𝒳' : CatFiberedInGroupoids.{u, t₁, u + 1, s₁} (BigFppfOver B S hS))
-    (𝒳 : CatFiberedInGroupoids.{u, t₂, u + 1, s₂} (BigFppfOver B S hS))
-    (𝒴 : CatFiberedInGroupoids.{u, t₃, u + 1, s₃} (BigFppfOver B S hS))
+    (𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, t₁, u + 1, s₁} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, t₂, u + 1, s₂} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, t₃, u + 1, s₃} (BigFppfOver B S hS))
     (f : 𝒳.val ⥤ᵇ 𝒴.val) (a : 𝒳'.val ⥤ᵇ 𝒳.val) (hae : Functor.IsEquivalence a.toFunctor) :
     IsRepresentableByAlgebraicSpaces B S hS f ↔
       IsRepresentableByAlgebraicSpaces B S hS (BasedFunctor.comp a f) := by
@@ -90,7 +92,7 @@ theorem isRepresentableByAlgebraicSpaces_comp_iff
   exact isRepresentableByAlgebraicSpaces_iff_of_equivalence_source B S hS f
     (BasedFunctor.comp a f) a (Iso.refl _)
 
-variable (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
 
 /-- **Stacks 045G, the equivalence of conditions (3) and (5).** Every 1-morphism to `𝒳` from the
 category represented by a scheme over `S` is representable by algebraic spaces if and only if every
@@ -106,17 +108,17 @@ theorem isRepresentableFromSchemes_iff_isRepresentableFromRepresentableCategorie
       (h₃ X (BasedFunctor.comp ⟨G, hG.comm⟩ x))
   · intro h₅ U x
     refine (isRepresentableByAlgebraicSpaces_comp_iff B S hS
-      (CatFiberedInGroupoids.ulift.{u, u + 1, u, u + 1, v₁, w₁}
+      (CategoryTheory.CatFiberedInGroupoids.ulift.{u, u + 1, u, u + 1, v₁, w₁}
         (schemeFibredCategory B S hS U))
       (schemeFibredCategory B S hS U) 𝒳 x
-      ⟨BasedCategory.uliftDown (schemeFibredCategory B S hS U).val,
-        BasedCategory.uliftDown_comp (schemeFibredCategory B S hS U).val⟩
-      ((BasedCategory.uliftEquivalenceOver
+      ⟨CategoryTheory.BasedCategory.uliftDown (schemeFibredCategory B S hS U).val,
+        CategoryTheory.BasedCategory.uliftDown_comp (schemeFibredCategory B S hS U).val⟩
+      ((CategoryTheory.BasedCategory.uliftEquivalenceOver
         (schemeFibredCategory B S hS U).val).isEquivalence_hom_functor)).2 ?_
-    refine h₅ (CatFiberedInGroupoids.ulift.{u, u + 1, u, u + 1, v₁, w₁}
+    refine h₅ (CategoryTheory.CatFiberedInGroupoids.ulift.{u, u + 1, u, u + 1, v₁, w₁}
       (schemeFibredCategory B S hS U)) ?_ _
     exact Stacks.RepresentableMorphism.isRepresentableCFG_of_isRepresentable _
-      ⟨U, ⟨BasedCategory.uliftEquivalenceOver (schemeFibredCategory B S hS U).val⟩⟩
+      ⟨U, ⟨CategoryTheory.BasedCategory.uliftEquivalenceOver (schemeFibredCategory B S hS U).val⟩⟩
 
 /-- **Stacks 045G, the equivalence of conditions (4) and (5).** The 2-fibre product over `𝒳` of
 any two scheme-valued points of `𝒳` is representable by an algebraic space if and only if every
@@ -132,3 +134,4 @@ theorem hasAlgebraicSpaceSchemePointProducts_iff_isRepresentableFromRepresentabl
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

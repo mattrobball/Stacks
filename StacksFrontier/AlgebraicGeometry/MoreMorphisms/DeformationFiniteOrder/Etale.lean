@@ -61,9 +61,9 @@ private theorem etale_of_isPullback_of_flat {X Y X' Y' : Scheme.{u}} {i : X ⟶ 
     [Flat f'] [LocallyOfFinitePresentation f'] : Etale f' := by
   have : MorphismProperty.RespectsIso (@Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  refine etale_of_flat_of_fibers_finite_separable f' fun y' => ?_
+  refine AlgebraicGeometry.etale_of_flat_of_fibers_finite_separable f' fun y' => ?_
   obtain ⟨y, rfl⟩ := hj.2 y'
-  refine (etale_iff_iso_coproduct_spectra_finite_separable (Y'.residueField (j y))
+  refine (AlgebraicGeometry.etale_iff_iso_coproduct_spectra_finite_separable (Y'.residueField (j y))
     (f'.fiberToSpecResidueField (j y))).1 ?_
   exact (prop_fiberToSpecResidueField_iff_of_isPullback hj h (@Etale.{u}) y).1
     (MorphismProperty.of_isPullback
@@ -77,7 +77,7 @@ theorem FlatDeformationDiagram.etale_iff (D : FlatDeformationDiagram.{u}) :
   · intro hf
     have : LocallyOfFiniteType D.g' := D.finiteType_Y'
     have : LocallyOfFinitePresentation (D.f' ≫ D.g') := D.finitePresentation_X'
-    have : LocallyOfFinitePresentation D.f' := locallyOfFinitePresentation_of_comp D.f' D.g'
+    have : LocallyOfFinitePresentation D.f' := AlgebraicGeometry.locallyOfFinitePresentation_of_comp D.f' D.g'
     have : Flat D.f' := D.flat_iff.1 inferInstance
     exact etale_of_isPullback_of_flat D.iY_thickening D.isPullback_f hf
   · intro hf'

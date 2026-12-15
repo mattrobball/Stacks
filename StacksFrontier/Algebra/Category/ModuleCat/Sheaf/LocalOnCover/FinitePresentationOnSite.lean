@@ -69,14 +69,14 @@ theorem isFinitePresentationOnSite_iff_exists_cover_isFinitePresentationOnSite
       HasWeakSheafify ((J.over U).over V) AddCommGrpCat.{w}]
     [∀ (U : C), ∀ (V : Over U),
       ((J.over U).over V).WEqualsLocallyBijective AddCommGrpCat.{w}] :
-    M.IsFinitePresentationOnSite ↔
+    (IsFinitePresentationOnSite M) ↔
       ∃ (I : Type u) (U : I → C), J.CoversTop U ∧
-        ∀ i : I, (M.over (U i)).IsFinitePresentationOnSite := by
-  refine (_root_.SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation M).trans
+        ∀ i : I, (IsFinitePresentationOnSite (M.over (U i))) := by
+  refine (isFinitePresentationOnSite_iff_isFinitePresentation M).trans
     ((isFinitePresentation_iff_exists_cover_isFinitePresentation M).trans ?_)
   exact exists_congr fun I => exists_congr fun U => and_congr_right fun _ =>
     forall_congr' fun i =>
-      (_root_.SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation
+      (isFinitePresentationOnSite_iff_isFinitePresentation
         (M.over (U i))).symm
 
 /-- **Stacks 03DN(7), (a) ⟺ (c).** A sheaf of modules is of finite presentation in the sense of
@@ -84,10 +84,10 @@ Stacks 03DL(7) if and only if there is a family covering the final object such t
 restriction to a member of it has a finite global presentation. -/
 @[stacks 03DN "finite_presentation, (a) ⟺ (c)"]
 theorem isFinitePresentationOnSite_iff_exists_cover_finite_presentations :
-    M.IsFinitePresentationOnSite ↔
+    (IsFinitePresentationOnSite M) ↔
       ∃ (I : Type u) (U : I → C), J.CoversTop U ∧
         ∀ i : I, ∃ (p : (M.over (U i)).Presentation), p.IsFinite :=
-  (_root_.SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation M).trans
+  (isFinitePresentationOnSite_iff_isFinitePresentation M).trans
     (isFinitePresentation_iff_exists_cover_finite_presentations M)
 
 end Stacks.SheafOfModules

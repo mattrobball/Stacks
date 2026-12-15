@@ -537,8 +537,8 @@ public theorem exists_norm_sq_mul_pow_eq_of_monodromy [FiniteDimensional K V] (�
   have hlb := norm_inv_sq_mul_le_of_mem_range_pow_of_notMem ι hNF hq hGF hFG H' hv0 hNv hFv hi
     hi'
   have hα := ne_zero_of_apply_eq_smul hGF hv0 hFv
-  have hqn : 0 < ‖ι q‖ := norm_pos_iff.2 ((map_ne_zero ι).2 hq)
-  have han : 0 < ‖ι α‖ := norm_pos_iff.2 ((map_ne_zero ι).2 hα)
+  have hqn : 0 < ‖ι q‖ := norm_pos_iff.2 ((_root_.map_ne_zero ι).2 hq)
+  have han : 0 < ‖ι α‖ := norm_pos_iff.2 ((_root_.map_ne_zero ι).2 hα)
   set a := ‖ι α‖ ^ 2 * ‖ι q‖ ^ i
   have ha : 0 < a := by positivity
   have hinv : ‖ι (q ^ i * α)⁻¹‖ ^ 2 * ‖ι q‖ ^ i = a⁻¹ := by

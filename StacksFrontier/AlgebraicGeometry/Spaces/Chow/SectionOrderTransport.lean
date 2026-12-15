@@ -57,19 +57,21 @@ All in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology chartMeromorphicFunctionAlgebra chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Through every point of an algebraic space there is an affine étale chart on which an
 invertible module is free.** For a point `x` of `|X|` there is an étale chart `V` of `X` with
@@ -78,7 +80,7 @@ affine scheme, a point `v` of that scheme over `x`, and a compatible family of f
 theorem exists_affine_chart_free_of_point (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule X L)
     (x : points B S hS X.obj) :
-    ∃ (V : SmallEtale B S hS X.obj) (_ : IsAffine (chartScheme V)) (v : chartScheme V)
+    ∃ (V : SmallEtale B S hS X.obj) (_ : AlgebraicGeometry.IsAffine (chartScheme V)) (v : chartScheme V)
       (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
       (_ : ∀ (W₁ W₂ : SmallEtale B S hS X.obj) (k : W₁ ⟶ V) (g : W₂ ⟶ W₁),
         (L.val.map g.op).hom (e W₁ k) = e W₂ (g ≫ k))
@@ -104,7 +106,7 @@ section Module
 
 variable {X : AlgebraicSpaces B S hS} (hdec : IsDecentSpace B S hS X.obj)
     (Z : PrimeDivisor B S hS X.obj) (hInt : IsIntegralSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt hN in
 /-- **The order of vanishing of a meromorphic section is computed on any free affine chart.**
@@ -117,7 +119,7 @@ theorem PrimeDivisor.exists_orderOfVanishingSection_eq_ordTotalFracInt_chartRati
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule (B := B) X L)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -146,8 +148,8 @@ theorem PrimeDivisor.exists_orderOfVanishingSection_eq_ordTotalFracInt_chartRati
           (chartPointMeromorphicMap B S hS X V hV
             (isFractionRing_meromorphicFunctionSheaf_obj B S hS X hwa hfin V hV) v
             (chartRatio B S hS X.obj X.property L V e hecompat hebij t)) hc := by
-  have : IsLocallyNoetherian (chartScheme V) :=
-    (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : Scheme.{u} => IsLocallyNoetherian Y)
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) :=
+    (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y)
       X.property).mp hN V.obj.left V.obj.hom V.property
   have : IsNoetherianRing ((chartScheme V).presheaf.stalk v) := inferInstance
   have : Ring.KrullDimLE 1 ((chartScheme V).presheaf.stalk v) :=
@@ -263,8 +265,8 @@ theorem pullbacksMeromorphicSections_of_iso :
 
 variable (hdec : IsDecentSpace B S hS X.obj) (hdec' : IsDecentSpace B S hS X'.obj)
     (hInt : IsIntegralSpace B S hS X.obj) (hInt' : IsIntegralSpace B S hS X'.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
-    (hN' : HasEtaleLocalProperty B S hS X'.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
+    (hN' : HasEtaleLocalProperty B S hS X'.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt hN hInt' hN' in
 /-- **The order of vanishing is invariant under pullback along an isomorphism of algebraic
@@ -429,7 +431,7 @@ theorem PrimeDivisor.orderOfVanishingSection_canonicalLocalRatio_pullbackMeromor
           (chartDiagramRestrict B S hS φ.hom d₂ r) :=
       RingHom.congr_fun (chartMeromorphicFunctionPullback_algebraMap B S hS φ.hom hf d₂) r
     have h₂ : chartDiagramRestrict B S hS φ.hom d₂ r = r := by
-      change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 _)).op).hom r = r
+      change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 _)).op).hom r = r
       simp only [CategoryTheory.Functor.map_id, op_id, CategoryTheory.Functor.map_id]
       rfl
     change chartPointMeromorphicMap B S hS X Q hQ hK q (pb (algebraMap _ _ r)) =
@@ -453,3 +455,4 @@ end Iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

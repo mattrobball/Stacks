@@ -59,18 +59,18 @@ namespace NaiveCotangent
 variable {S : Type*} [CommRing S] (T : Type*) [CommRing T] [Algebra S T]
 
 /-- Base change of chain maps of two-term complexes commutes with composition. -/
-theorem ChainMap.baseChange_comp {X Y Z : TwoTerm S} (g : ChainMap Y Z) (f : ChainMap X Y) :
+theorem _root_.Stacks.NaiveCotangent.ChainMap.baseChange_comp {X Y Z : Stacks.NaiveCotangent.TwoTerm S} (g : Stacks.NaiveCotangent.ChainMap Y Z) (f : Stacks.NaiveCotangent.ChainMap X Y) :
     (g.comp f).baseChange T = (g.baseChange T).comp (f.baseChange T) :=
-  ChainMap.ext (LinearMap.baseChange_comp _ _) (LinearMap.baseChange_comp _ _)
+  Stacks.NaiveCotangent.ChainMap.ext (LinearMap.baseChange_comp _ _) (LinearMap.baseChange_comp _ _)
 
 /-- Base change of the identity chain map is the identity chain map. -/
-theorem ChainMap.baseChange_id (X : TwoTerm S) :
-    (ChainMap.id X).baseChange T = ChainMap.id (X.baseChange T) :=
-  ChainMap.ext (LinearMap.baseChange_id) (LinearMap.baseChange_id)
+theorem _root_.Stacks.NaiveCotangent.ChainMap.baseChange_id (X : Stacks.NaiveCotangent.TwoTerm S) :
+    (Stacks.NaiveCotangent.ChainMap.id X).baseChange T = Stacks.NaiveCotangent.ChainMap.id (X.baseChange T) :=
+  Stacks.NaiveCotangent.ChainMap.ext (LinearMap.baseChange_id) (LinearMap.baseChange_id)
 
 /-- Base change preserves homotopy of chain maps of two-term complexes. -/
-theorem Homotopic.baseChange {X Y : TwoTerm S} {f g : ChainMap X Y} (h : Homotopic f g) :
-    Homotopic (f.baseChange T) (g.baseChange T) := by
+theorem _root_.Stacks.NaiveCotangent.Homotopic.baseChange {X Y : Stacks.NaiveCotangent.TwoTerm S} {f g : Stacks.NaiveCotangent.ChainMap X Y} (h : Stacks.NaiveCotangent.Homotopic f g) :
+    Stacks.NaiveCotangent.Homotopic (f.baseChange T) (g.baseChange T) := by
   obtain ⟨k, h₁, h₀⟩ := h
   refine ⟨k.baseChange T, ?_, ?_⟩
   · change LinearMap.baseChange T f.f₁ - LinearMap.baseChange T g.f₁ =
@@ -81,13 +81,13 @@ theorem Homotopic.baseChange {X Y : TwoTerm S} {f g : ChainMap X Y} (h : Homotop
     rw [← LinearMap.baseChange_sub, h₀, LinearMap.baseChange_comp]
 
 /-- Base change preserves homotopy equivalences of two-term complexes. -/
-theorem IsHomotopyEquiv.baseChange {X Y : TwoTerm S} {f : ChainMap X Y}
-    (hf : IsHomotopyEquiv f) : IsHomotopyEquiv (f.baseChange T) := by
+theorem _root_.Stacks.NaiveCotangent.IsHomotopyEquiv.baseChange {X Y : Stacks.NaiveCotangent.TwoTerm S} {f : Stacks.NaiveCotangent.ChainMap X Y}
+    (hf : Stacks.NaiveCotangent.IsHomotopyEquiv f) : Stacks.NaiveCotangent.IsHomotopyEquiv (f.baseChange T) := by
   obtain ⟨g, h₁, h₂⟩ := hf
   refine ⟨g.baseChange T, ?_, ?_⟩
-  · rw [← ChainMap.baseChange_comp, ← ChainMap.baseChange_id]
+  · rw [← Stacks.NaiveCotangent.ChainMap.baseChange_comp, ← Stacks.NaiveCotangent.ChainMap.baseChange_id]
     exact h₁.baseChange T
-  · rw [← ChainMap.baseChange_comp, ← ChainMap.baseChange_id]
+  · rw [← Stacks.NaiveCotangent.ChainMap.baseChange_comp, ← Stacks.NaiveCotangent.ChainMap.baseChange_id]
     exact h₂.baseChange T
 
 end NaiveCotangent

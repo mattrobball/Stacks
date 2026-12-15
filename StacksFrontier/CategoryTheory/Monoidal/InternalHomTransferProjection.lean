@@ -23,9 +23,10 @@ internal hom through the map of [Stacks, Tag 08JF], with `E` extension by zero.
 * [Stacks Project, Tag 0GL1](https://stacks.math.columbia.edu/tag/0GL1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.InternalHomTransfer
 
@@ -83,3 +84,4 @@ theorem isIso_of_tensorHomBijective_of_isIso_projection
 end CategoryTheory.InternalHomTransfer
 
 end
+end Stacks

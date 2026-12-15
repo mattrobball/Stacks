@@ -46,17 +46,19 @@ system.
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace AffineChartSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {I : Type u} [Category.{u} I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {I : Type u} [Category.{u} I]
   {i₀ : I} {D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀}
   (C : AffineChartSystem B S hS i₀ D U₀ f₀)
@@ -88,7 +90,7 @@ theorem map_comp_baseMap {k l : Over i₀} (g : k ⟶ l) :
 
 end AffineChartSystem
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicSpaces B S hS)
@@ -228,13 +230,13 @@ theorem exists_changeBigSite_iso_limit (hSize' : #I < B'.cutoff.ord.cof)
   have hlim : IsLimit ((Cone.postcompose α.hom).obj
       ((BigFppfOver.toScheme B' S hS').mapCone L.cone)) :=
     (IsLimit.postcomposeHomEquiv α _).symm L.schemeIsLimit
-  have hLsize : ((BigFppfOver.toScheme B' S hS').obj L.cone.pt).size < B.cutoff :=
+  have hLsize : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B' S hS').obj L.cone.pt)) < B.cutoff :=
     hC ((Cone.postcompose α.hom).obj ((BigFppfOver.toScheme B' S hS').mapCone L.cone)) hlim
   let U : BigFppfOver B S hS := Over.mk (Y := B.obj hLsize) (X := B.obj hS) ⟨L.cone.pt.hom.hom⟩
   have hfE : IsEtaleChart B' S hS' (limit D') (CostructuredArrow.mk L.toLimit) :=
     presheaf_of_isPullback B' S hS' L.isPullback.flip hf₀'E
   have hfS : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B' S hS'))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B' S hS'))
       L.toLimit :=
     presheaf_of_isPullback B' S hS' L.isPullback.flip
       (presheaf_surjective_changeBigSiteChart B B' h S hS (D.obj i₀) hq₀S hq₀E')
@@ -275,7 +277,7 @@ noncomputable def isLimitChangeBigSiteMapCone (hSize' : #I < B'.cutoff.ord.cof)
       hasLimitsOfShape_of_essentiallySmall.{u} _ _
     change HasLimit (StructuredArrow.proj Y i.op ⋙ F)
     infer_instance
-  have hpullff := Functor.full_and_faithful_sheafPullback i (Type u) J K
+  have hpullff := CategoryTheory.Functor.full_and_faithful_sheafPullback i (Type u) J K
   let G := i.sheafPullback (Type u) J K
   let : G.Full := hpullff.1
   let : G.Faithful := hpullff.2
@@ -291,7 +293,7 @@ noncomputable def isLimitChangeBigSiteMapCone (hSize' : #I < B'.cutoff.ord.cof)
     (isLimitOfPreserves (sheafToPresheaf K (Type u)) (limit.isLimit (Ds ⋙ G)))
   have hmem : G.essImage (limit (Ds ⋙ G)) :=
     ⟨toSheaf.obj X, ⟨(fullyFaithfulSheafToPresheaf K (Type u)).preimageIso (e₁ ≪≫ e₂)⟩⟩
-  have : IsIso (limit.post Ds G) := adj.isIso_limit_post_of_mem_essImage Ds hmem
+  have : IsIso (limit.post Ds G) := (CategoryTheory.Adjunction.isIso_limit_post_of_mem_essImage adj Ds hmem)
   have : PreservesLimit Ds G := preservesLimit_of_isIso_post G Ds
   exact isLimitOfPreserves (sheafToPresheaf K (Type u))
     (isLimitOfPreserves G (isLimitOfReflects (sheafToPresheaf J (Type u)) hc :
@@ -300,3 +302,4 @@ noncomputable def isLimitChangeBigSiteMapCone (hSize' : #I < B'.cutoff.ord.cof)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

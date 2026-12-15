@@ -57,11 +57,13 @@ base change. A quotient of `F_T` is recorded by its kernel.
 * [Stacks Project, Tag 0CZJ](https://stacks.math.columbia.edu/tag/0CZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -72,12 +74,12 @@ attribute [local instance] pointTopology
 /-- A quotient situation — a morphism `f : X ⟶ B` of algebraic spaces over `S` together with a
 quasi-coherent `𝒪_X`-module `F` — whose morphism is moreover of finite presentation. -/
 @[stacks 09TR "the standing data"]
-structure QuotSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure QuotSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     extends QuotientSituation B S hS where
   /-- The morphism is of finite presentation (Stacks 03XP). -/
   finitePresentation : IsFinitePresentation B S hS f.hom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -160,3 +162,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

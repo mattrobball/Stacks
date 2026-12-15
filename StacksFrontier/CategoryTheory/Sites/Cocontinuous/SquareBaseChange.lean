@@ -37,6 +37,7 @@ exactly when the other is.
   commuting square of site functors are invertible together.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Adjunction
@@ -151,3 +152,4 @@ end Sites
 end CategoryTheory
 
 end
+end Stacks

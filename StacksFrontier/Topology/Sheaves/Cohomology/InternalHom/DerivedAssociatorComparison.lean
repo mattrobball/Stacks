@@ -115,7 +115,7 @@ theorem reseatIso_comp_derivedTensorComparisonHom
     (hK : KFlat Rc K) (hL : KFlat Rc L) :
     letI : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
       DerivedMonoidal.derivedMonoidal Rc
-    (reseatIso (derivedTensorMonoidalIso Rc) (DerivedCategory.Q.obj K)
+    (CategoryTheory.MonoidalCategory.reseatIso (derivedTensorMonoidalIso Rc) (DerivedCategory.Q.obj K)
           (DerivedCategory.Q.obj L)).hom ≫ derivedTensorComparisonHom Rc K L hK hL =
       (CochainComplex.KFlatMonoidal.derivedTensorIso (DerivedMonoidal.Mod Rc)
         (DerivedMonoidal.exists_kFlat_resolution Rc) hK hL).hom :=
@@ -208,7 +208,7 @@ theorem derivedAssociator_comparison (K L M : CochainComplex (StructureSheafModu
     DerivedAssociatorComparison Rc K L M hK hL hM :=
   let : MonoidalCategory (DerivedCategory (StructureSheafModules Rc)) :=
     DerivedMonoidal.derivedMonoidal Rc
-  reseat_associator_comp_of_eq (derivedTensorMonoidalIso Rc)
+  CategoryTheory.MonoidalCategory.reseat_associator_comp_of_eq (derivedTensorMonoidalIso Rc)
     (DerivedMonoidal.canonicalUnitIso Rc)
     (complexAssociatorHomSpace Rc K L M)
     (reseatIso_comp_derivedTensorComparisonHom Rc K L hK hL)

@@ -64,9 +64,9 @@ namespace Stacks.Chow
 to the free module on the empty type, both being zero. -/
 theorem isFiniteLocallyFreeOfRank_zero_of_isZero {X : Scheme.{u}} {M : X.Modules}
     (hM : IsZero M) : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 0 :=
-  (Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 0).mp fun _ ↦
+  (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 0).mp fun _ ↦
     ⟨⊤, trivial, ⟨(Functor.map_isZero (Scheme.Modules.restrictFunctor (⊤ : X.Opens).ι) hM).iso
-      (_root_.SheafOfModules.isZero_free_of_isEmpty _)⟩⟩
+      (Root.SheafOfModules.isZero_free_of_isEmpty _)⟩⟩
 
 /-! ### A filtration with invertible quotients, as a chain of short exact sequences -/
 

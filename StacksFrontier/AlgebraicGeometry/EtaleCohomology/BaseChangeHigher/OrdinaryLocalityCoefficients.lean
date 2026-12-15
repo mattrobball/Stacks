@@ -177,7 +177,7 @@ variable {Y T X S : Scheme.{u}}
 
 /-- Composition with an étale morphism does not change the underlying morphism of schemes. -/
 private lemma smallEtaleCompose_map_left {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
-    {A B : U.Etale} (z : A ⟶ B) : ((smallEtaleCompose j).map z).left = z.left :=
+    {A B : U.Etale} (z : A ⟶ B) : ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).map z).left = z.left :=
   rfl
 
 /-- The counit of the site-level adjunction `smallEtaleCompose e ⊣ smallEtaleBaseChange e` at a
@@ -185,7 +185,7 @@ base change, on underlying schemes: the projection of the fibre product to the f
 written with the structure morphism of the base change reduced. -/
 private lemma composeBaseChangeAdj_counit_left_baseChange (e : Y ⟶ T) [Etale e] (g : T ⟶ S)
     (W : S.Etale) :
-    ((smallEtaleComposeBaseChangeAdj e).counit.app ((smallEtaleBaseChange g).obj W)).left =
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e).counit.app ((smallEtaleBaseChange g).obj W)).left =
       pullback.fst (pullback.snd W.hom g) e :=
   rfl
 
@@ -193,14 +193,14 @@ private lemma composeBaseChangeAdj_counit_left_baseChange (e : Y ⟶ T) [Etale e
 underlying schemes: the morphism into the fibre product given by the identity and the structure
 morphism. -/
 private lemma composeBaseChangeAdj_unit_left (f : X ⟶ S) [Etale f] (V : X.Etale) :
-    ((smallEtaleComposeBaseChangeAdj f).unit.app V).left =
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f).unit.app V).left =
       pullback.lift (𝟙 V.left) V.hom (Category.id_comp _) :=
   rfl
 
 /-- The unit of the site-level adjunction, followed by the projection to `V`, is the identity. -/
 private lemma composeBaseChangeAdj_unit_left_fst (f : X ⟶ S) [Etale f] (V : X.Etale) :
-    ((smallEtaleComposeBaseChangeAdj f).unit.app V).left ≫
-      pullback.fst ((smallEtaleCompose f).obj V).hom f = 𝟙 V.left :=
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f).unit.app V).left ≫
+      pullback.fst ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj V).hom f = 𝟙 V.left :=
   pullback.lift_fst _ _ _
 
 /-- Base change of a morphism of the small étale site, followed by the projection to the base. -/
@@ -224,19 +224,19 @@ private lemma comp_rearrange {C : Type*} [Category* C] {a b c d m n : C}
 base: the component is the canonical morphism into the fibre product. -/
 private lemma siteMate_left_fst (e : Y ⟶ T) (h : Y ⟶ X) (g : T ⟶ S) (f : X ⟶ S)
     (w : e ≫ g = h ≫ f) [Etale e] [Etale f] (V : X.Etale) :
-    (((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-          (smallEtaleComposeBaseChangeAdj e)).symm (siteSquare e h g f w).hom).app V).left ≫
-        pullback.fst ((smallEtaleCompose f).obj V).hom g =
+    (((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+          (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm (siteSquare e h g f w).hom).app V).left ≫
+        pullback.fst ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj V).hom g =
       pullback.fst V.hom h := by
-  refine (congrArg (fun z : (smallEtaleBaseChange h ⋙ smallEtaleCompose e).obj V ⟶
-      (smallEtaleCompose f ⋙ smallEtaleBaseChange g).obj V =>
-    z.left ≫ pullback.fst ((smallEtaleCompose f).obj V).hom g)
-    (mate_symm_app_eq (smallEtaleComposeBaseChangeAdj f)
-      (smallEtaleComposeBaseChangeAdj e) (siteSquare e h g f w).hom V)).trans ?_
+  refine (congrArg (fun z : (smallEtaleBaseChange h ⋙ AlgebraicGeometry.Scheme.Etale.smallEtaleCompose e).obj V ⟶
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f ⋙ smallEtaleBaseChange g).obj V =>
+    z.left ≫ pullback.fst ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj V).hom g)
+    (mate_symm_app_eq (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e) (siteSquare e h g f w).hom V)).trans ?_
   rw [etaleOver_comp₃_left, smallEtaleCompose_map_left, smallEtaleCompose_map_left,
     composeBaseChangeAdj_counit_left_baseChange]
-  exact comp_rearrange (siteSquare_hom_fst e h g f w ((smallEtaleCompose f).obj V))
-    (baseChange_map_left_fst h ((smallEtaleComposeBaseChangeAdj f).unit.app V))
+  exact comp_rearrange (siteSquare_hom_fst e h g f w ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose f).obj V))
+    (baseChange_map_left_fst h ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f).unit.app V))
     (composeBaseChangeAdj_unit_left_fst f V)
 
 /-- The mate of the site comparison of a cartesian square is invertible: for a cartesian
@@ -245,10 +245,10 @@ square with `e` and `f` étale, the mate of `siteSquare` along the two site-leve
 canonical morphism `V ×_X Y ⟶ (V ⟶ S) ×_S T`, which is invertible. -/
 private lemma isIso_siteMate_of_isPullback (e : Y ⟶ T) (h : Y ⟶ X) (g : T ⟶ S) (f : X ⟶ S)
     (w : e ≫ g = h ≫ f) (sq : IsPullback e h g f) [Etale e] [Etale f] (V : X.Etale) :
-    IsIso (((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-      (smallEtaleComposeBaseChangeAdj e)).symm (siteSquare e h g f w).hom).app V) := by
-  set t := ((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-    (smallEtaleComposeBaseChangeAdj e)).symm (siteSquare e h g f w).hom).app V with hdef
+    IsIso (((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm (siteSquare e h g f w).hom).app V) := by
+  set t := ((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm (siteSquare e h g f w).hom).app V with hdef
   have hw : pullback.fst V.hom h ≫ (V.hom ≫ f) = (pullback.snd V.hom h ≫ e) ≫ g := by
     rw [Category.assoc, sq.w, ← pullback.condition_assoc]
   have ht : t.left = pullback.lift (pullback.fst V.hom h) (pullback.snd V.hom h ≫ e) hw :=
@@ -266,16 +266,16 @@ private lemma isIso_restrictionMate_of_isPullback (A : Type w) [Category.{t} A]
     (e : Y ⟶ T) (h : Y ⟶ X) (g : T ⟶ S) (f : X ⟶ S) (w : e ≫ g = h ≫ f)
     (sq : IsPullback e h g f) [Etale e] [Etale f] (F : Sheaf (smallEtaleTopology T) A) :
     IsIso (((mateEquiv
-      ((smallEtaleComposeBaseChangeAdj e).sheafPushforwardContinuous
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e).sheafPushforwardContinuous
         (E := A) (smallEtaleTopology Y) (smallEtaleTopology T))
-      ((smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous
         (E := A) (smallEtaleTopology X) (smallEtaleTopology S))).symm
       (smallEtaleSquarePushforwardIsoAt e h g f w A).hom).app F) := by
   rw [← ObjectProperty.isIso_hom_iff, NatTrans.isIso_iff_isIso_app]
   intro V
   have hsec := mate_sheafPushforward_app (smallEtaleTopology X) (smallEtaleTopology S)
     (smallEtaleTopology Y) (smallEtaleTopology T)
-    (smallEtaleComposeBaseChangeAdj f) (smallEtaleComposeBaseChangeAdj e)
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f) (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)
     (siteSquare e h g f w).hom (smallEtaleSquarePushforwardIsoAt e h g f w A).hom
     (fun F V => smallEtaleSquarePushforwardIsoAt_app A e h g f w F V) F V.unop
   change IsIso ((((mateEquiv _ _).symm
@@ -283,8 +283,8 @@ private lemma isIso_restrictionMate_of_isPullback (A : Type w) [Category.{t} A]
   rw [hsec]
   have hV := isIso_siteMate_of_isPullback e h g f w sq V.unop
   exact inferInstanceAs (IsIso (F.obj.mapIso (asIso
-    (((mateEquiv (smallEtaleComposeBaseChangeAdj f)
-      (smallEtaleComposeBaseChangeAdj e)).symm
+    (((mateEquiv (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e)).symm
         (siteSquare e h g f w).hom).app V.unop)).op).hom)
 
 /-- The base change map of a cartesian square with both inverse-image legs étale is invertible.
@@ -312,10 +312,10 @@ public theorem isIso_mate_smallEtaleSquarePushforwardIsoAt_of_isPullback
     IsIso (((mateEquiv adjE adjF).symm
       (smallEtaleSquarePushforwardIsoAt e h g f w A).hom).app F) := by
   refine (isIso_mate_symm_iff adjE
-    ((smallEtaleComposeBaseChangeAdj e).sheafPushforwardContinuous
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj e).sheafPushforwardContinuous
       (E := A) (smallEtaleTopology Y) (smallEtaleTopology T))
     adjF
-    ((smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj f).sheafPushforwardContinuous
       (E := A) (smallEtaleTopology X) (smallEtaleTopology S))
     (smallEtaleSquarePushforwardIsoAt e h g f w A).hom
     (smallEtaleSquarePushforwardIsoAt e h g f w A).hom (Iso.refl _) (Iso.refl _) ?_ F).mpr

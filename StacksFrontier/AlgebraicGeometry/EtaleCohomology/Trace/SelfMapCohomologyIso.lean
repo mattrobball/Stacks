@@ -29,7 +29,7 @@ constant sheaf.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -73,7 +73,7 @@ theorem perfectDerivedTrace_selfMapCohomologyEndo_eq_of_iso
         (DerivedCategory.Plus.ι.map (selfMapCohomologyEndo.{u, 0} Λ f φ w C₁)) =
       perfectDerivedTrace Λ ⟨_, h₂⟩
         (DerivedCategory.Plus.ι.map (selfMapCohomologyEndo.{u, 0} Λ f φ w C₂)) := by
-  refine Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_iso.{0, u + 1, u + 2, u + 1}
+  refine CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_iso.{0, u + 1, u + 2, u + 1}
     (etaleModuleDirectImage.{u, 0} Λ φ)
     (etaleModuleDirectImage.{u, 0} Λ f) (etaleModuleGlobalSections.{u, 0} Λ S)
     (selfMapDirectImageComp.{u, 0} Λ f φ w)
@@ -89,7 +89,7 @@ theorem isPerfect_selfMapCohomology_iff_of_iso
         (DerivedCategory.Plus.ι.obj (selfMapCohomology.{u, 0} Λ f C₁)) ↔
       StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2}
         (DerivedCategory.Plus.ι.obj (selfMapCohomology.{u, 0} Λ f C₂)) :=
-  Functor.isPerfect_iff_of_iso (DerivedCategory.Plus.ι.mapIso
+  CategoryTheory.Functor.isPerfect_iff_of_iso (DerivedCategory.Plus.ι.mapIso
     ((etaleModuleDerivedGlobalSections.{u, 0} Λ S).mapIso
       ((etaleModuleDerivedDirectImage.{u, 0} Λ f).mapIso (DerivedCategory.Plus.Q.mapIso
         ((etaleModuleInverseImage.{u, 0} Λ f).mapCochainComplexPlus.mapIso e)))))
@@ -122,7 +122,7 @@ theorem isPerfect_baseSectionsComplex_iff_of_iso
         (DerivedCategory.Q.obj (baseSectionsComplex Λ C₁)) ↔
       StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2}
         (DerivedCategory.Q.obj (baseSectionsComplex Λ C₂)) :=
-  Functor.isPerfect_iff_of_iso (DerivedCategory.Q.mapIso ((baseSectionsComplexFunctor Λ).mapIso e))
+  CategoryTheory.Functor.isPerfect_iff_of_iso (DerivedCategory.Q.mapIso ((baseSectionsComplexFunctor Λ).mapIso e))
 
 end SelfMapIso
 

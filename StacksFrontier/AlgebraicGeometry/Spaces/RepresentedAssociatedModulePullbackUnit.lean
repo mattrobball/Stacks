@@ -84,15 +84,17 @@ mentions it fails outright.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (hg : yoneda.relativelyRepresentable (yoneda.map g))
 
@@ -102,10 +104,10 @@ theorem representedAssociatedModulePullbackIso_hom
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj T).Modules) :
     (representedAssociatedModulePullbackIso B S hS g hg 𝓕).hom =
       (representedModuleObjPullbackIso B S hS g hg
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕)).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-          (_root_.AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso
+          (SmallEtale.associatedModuleObjBaseChangeIso
             (associatedBigEtaleSite B) g.left 𝓕).inv :=
   congrArg Iso.hom (representedAssociatedModulePullbackIso_eq B S hS g hg 𝓕)
 
@@ -117,22 +119,22 @@ canonical map and the canonical map of the source's own small étale site. -/
 theorem pullback_pullbackObjUnitToUnit_comp :
     (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g)).map
           (SheafOfModules.pullbackObjUnitToUnit
-            (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+            (SmallEtale.structureMap (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property)) ≫
         SheafOfModules.pullbackObjUnitToUnit (representedSchemeStructureMapRing B S hS g) =
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso
+      (SmallEtale.associatedModuleObjBaseChangeIso
             (associatedBigEtaleSite B) g.left
             (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)).inv ≫
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
               (SheafOfModules.pullbackObjUnitToUnit
-                (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                (SmallEtale.schemeHom (associatedBigEtaleSite B)
                   g.left).toRingCatSheafHom) ≫
             SheafOfModules.pullbackObjUnitToUnit
-              (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+              (SmallEtale.structureMap (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)) :=
   (Iso.eq_inv_comp _).mpr
-    (_root_.AlgebraicGeometry.SmallEtale.pullbackObjUnitToUnit_associatedModuleBaseChangeIso
+    (SmallEtale.pullbackObjUnitToUnit_associatedModuleBaseChangeIso
       (associatedBigEtaleSite B) g.left).symm
 
 /-- The naturality of the object form at the canonical map of [Stacks Project, Tag 03DU] (4),
@@ -146,26 +148,26 @@ theorem representedModuleObjPullbackIso_naturality_associatedModule :
     (modulePullback B S hS (representedSpaceMap B S hS g)).map
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.map
             (SheafOfModules.pullbackObjUnitToUnit
-              (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+              (SmallEtale.structureMap (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property))) ≫
         (representedModuleObjPullbackIso B S hS g hg
           (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T))).hom =
       (representedModuleObjPullbackIso B S hS g hg
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj
               (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf))).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.map
           ((SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g)).map
             (SheafOfModules.pullbackObjUnitToUnit
-              (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+              (SmallEtale.structureMap (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property))) :=
   @representedModuleObjPullbackIso_naturality B S hS T' T g hg
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj
       (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf))
     (SheafOfModules.unit (representedSchemeStructureSheaf B S hS T))
     (SheafOfModules.pullbackObjUnitToUnit
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+      (SmallEtale.structureMap (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property))
 
 /-- **The transport of the inverse image at an associated module carries the canonical map
@@ -183,19 +185,19 @@ theorem structureModulePullbackMap_representedAssociatedModulePullbackIso :
     (modulePullback B S hS (representedSpaceMap B S hS g)).map
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.map
             (SheafOfModules.pullbackObjUnitToUnit
-              (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+              (SmallEtale.structureMap (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property))) ≫
         structureModulePullbackMap B S hS (representedSpaceMap B S hS g) =
       (representedAssociatedModulePullbackIso B S hS g hg
             (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
                 (SheafOfModules.pullbackObjUnitToUnit
-                  (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                  (SmallEtale.schemeHom (associatedBigEtaleSite B)
                     g.left).toRingCatSheafHom) ≫
               SheafOfModules.pullbackObjUnitToUnit
-                (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+                (SmallEtale.structureMap (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)) :=
   Stacks.CategoryTheory.comp_eq_comp_of_glue
     (structureModulePullbackMap_representedModuleObjPullbackIso B S hS g hg)
@@ -209,3 +211,4 @@ theorem structureModulePullbackMap_representedAssociatedModulePullbackIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

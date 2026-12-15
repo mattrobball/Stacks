@@ -35,6 +35,7 @@ The sign is `(-1)` raised to the product of the local ranks, evaluated stratum b
 * [Stacks Project, Tag 0FJE](https://stacks.math.columbia.edu/tag/0FJE)
 -/
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 /-! ### Direct sums and the commutativity constraint -/
@@ -421,3 +422,4 @@ public theorem determinantTensorDeterminantEquiv_prodComm
 end
 
 end ProjectiveDeterminant
+end Stacks

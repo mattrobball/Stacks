@@ -204,16 +204,18 @@ Nothing in this file depends on which inverse is taken.
 * [Stacks Project, Tag 03WI](https://stacks.math.columbia.edu/tag/03WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The identity clause of Stacks 03G8 at the level of algebras -/
 
@@ -551,3 +553,4 @@ theorem boundedQcqsDirectImageFactorizationMap_factorization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

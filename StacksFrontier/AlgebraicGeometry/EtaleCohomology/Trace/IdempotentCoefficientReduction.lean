@@ -62,15 +62,15 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Identity
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [Finite Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [Finite Λ]
   [HasColimitsOfSize.{u, u} (ModuleCat.{max (u + 1) r} Λ)]
   [HasLimitsOfSize.{u, u} (ModuleCat.{max (u + 1) r} Λ)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{max (u + 1) r} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (ModuleCat.{max (u + 1) r} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [QuasiCompact f] (kbar : Type u) [Field kbar] [Algebra k kbar]
@@ -80,11 +80,11 @@ compactification `j` of `X` over `k` and one presentation `#k = p ^ q`: the comp
 `RΓ_c(X_k̄, F)` is perfect and
 `L(X, F) = det(1 - π_X^* T | RΓ_c(X_k̄, F))⁻¹` in `Λ⟦T⟧`. -/
 public def LFunctionCharSeriesIdentity
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) (j : CompactificationOf (Over.mk f))
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q) : Prop :=
   let K := (Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, r} Λ X.obj) 0).obj
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj F)
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj F)
   ∃ hperf : StacksDraft.Perfect.IsPerfect
       (DerivedCategory.Plus.ι.obj (compactSupportFrobeniusCohomology.{u, r} Λ f j kbar K)),
     constructibleFlatLFunction B X Λ F f hF =
@@ -157,12 +157,12 @@ public instance additive_singlePlusFunctor {C : Type*} [Category* C] [Abelian C]
 
 section Additive
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
-  Functor.natTransCommShiftRightDerivedFunctorPlusUnit
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] DerivedIndexing.commShiftRightDerivedFunctorPlus
+  DerivedIndexing.natTransCommShiftRightDerivedFunctorPlusUnit
+  DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {Y : Scheme.{u}}
-  (f : Y ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  (f : Y ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar]
 
 /-- **`RΓ_c(X_k̄, -)` is an additive functor**, a composite of additive functors. -/
@@ -195,7 +195,7 @@ private theorem comm_trans {C : Type*} [Category* C] {A A' A'' : C} (a : A ≅ A
 
 variable {Λ : Type} [CommRing Λ] {e : Λ} (he : IsIdempotentElem e)
   {k : Type u} [Field k] [Fintype k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- Restriction of scalars commutes with placing a sheaf in degree `0`. -/
@@ -254,7 +254,7 @@ public theorem compactSupportRestrictScalarsSingleIso_comm
             (EtaleModules.{u, 0} (Λ ⧸ Ideal.span {1 - e}) Y) 0).obj G)) ≫
         (compactSupportFrobeniusCohomologyRestrictScalarsIso ρ f j kbar _).inv =
       (compactSupportFrobeniusCohomologyRestrictScalarsIso ρ f j kbar _).inv ≫
-        (ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ)).map
           (canonicalCompactSupportFrobenius.{u, 0} (Λ ⧸ Ideal.span {1 - e}) f j kbar p q hcard
             ((Stacks.DerivedIndexing.singlePlusFunctor
               (EtaleModules.{u, 0} (Λ ⧸ Ideal.span {1 - e}) Y) 0).obj G)) := by
@@ -271,33 +271,33 @@ end Reduction
 
 section Summand
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {Λ : Type} [CommRing Λ] {e : Λ}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {Λ : Type} [CommRing Λ] {e : Λ}
   (he : IsIdempotentElem e)
   [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)]
   [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e}))]
   [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e}))]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
-  (j : CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
 /-- The summand of `RΓ_c(X_k̄, F)` cut out by `e`, compared with `RΓ_c(X_k̄, e F)`. -/
 public def compactSupportSummandIso
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :
     DerivedCategory.Plus.ι.obj ((compactSupportFrobeniusFunctor.{u, 0} Λ f j kbar).obj
         ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ X.obj) 0).obj
           ((IsIdempotentElem.sheafRestrictScalars.{u + 1} (e := e) X.obj.smallEtaleTopology).obj
-            ((he.sheafBaseChange.{u + 1} X.obj.smallEtaleTopology).obj
-              ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F))))) ≅
+            (((IsIdempotentElem.sheafBaseChange.{u + 1} he X.obj.smallEtaleTopology)).obj
+              ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F))))) ≅
       (ModuleCat.restrictScalars.{u + 1}
         (algebraMap Λ (Λ ⧸ Ideal.span {1 - e}))).mapDerivedCategory.obj
         (DerivedCategory.Plus.ι.obj ((compactSupportFrobeniusFunctor.{u, 0}
           (Λ ⧸ Ideal.span {1 - e}) f j kbar).obj
           ((Stacks.DerivedIndexing.singlePlusFunctor
             (EtaleModules.{u, 0} (Λ ⧸ Ideal.span {1 - e}) X.obj) 0).obj
-            ((SmallEtale.sheafEquiv B X.obj X.property
+            ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property
               (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e}))).functor.obj
-              ((he.sheafBaseChange.{u + 1} (SmallEtale.topology B X.obj X.property)).obj F))))) :=
+              (((IsIdempotentElem.sheafBaseChange.{u + 1} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F))))) :=
   compactSupportRestrictScalarsSingleIso f j kbar _ ≪≫
     (ModuleCat.restrictScalars.{u + 1}
       (algebraMap Λ (Λ ⧸ Ideal.span {1 - e}))).mapDerivedCategory.mapIso
@@ -310,12 +310,12 @@ omit [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)]
   [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e}))] in
 /-- **The comparison of the summand with `RΓ_c(X_k̄, e F)` commutes with `π_X^*`.** -/
 public theorem compactSupportSummandIso_comm
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :
     DerivedCategory.Plus.ι.map ((canonicalCompactSupportFrobeniusNatTrans.{u, 0} Λ f j kbar p q
         hcard).app ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ X.obj) 0).obj
           ((IsIdempotentElem.sheafRestrictScalars.{u + 1} (e := e) X.obj.smallEtaleTopology).obj
-            ((he.sheafBaseChange.{u + 1} X.obj.smallEtaleTopology).obj
-              ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F))))) ≫
+            (((IsIdempotentElem.sheafBaseChange.{u + 1} he X.obj.smallEtaleTopology)).obj
+              ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F))))) ≫
         (compactSupportSummandIso B X he f kbar j F).hom =
       (compactSupportSummandIso B X he f kbar j F).hom ≫
         (ModuleCat.restrictScalars.{u + 1}
@@ -324,9 +324,9 @@ public theorem compactSupportSummandIso_comm
             (Λ ⧸ Ideal.span {1 - e}) f j kbar p q hcard).app
             ((Stacks.DerivedIndexing.singlePlusFunctor
               (EtaleModules.{u, 0} (Λ ⧸ Ideal.span {1 - e}) X.obj) 0).obj
-              ((SmallEtale.sheafEquiv B X.obj X.property
+              ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property
                 (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e}))).functor.obj
-                ((he.sheafBaseChange.{u + 1} (SmallEtale.topology B X.obj X.property)).obj
+                (((IsIdempotentElem.sheafBaseChange.{u + 1} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj
                   F))))) := by
   refine comm_trans _ _ (compactSupportRestrictScalarsSingleIso_comm f j kbar p q hcard _) ?_
   have hn := (canonicalCompactSupportFrobeniusNatTrans.{u, 0} (Λ ⧸ Ideal.span {1 - e}) f j kbar p q
@@ -342,57 +342,57 @@ end Summand
 
 section TwoFactors
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {Λ : Type} [CommRing Λ] [Finite Λ] {e : Λ}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {Λ : Type} [CommRing Λ] [Finite Λ] {e : Λ}
   (he : IsIdempotentElem e)
   [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
+      (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
   [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e}))]
   [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e}))]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e})) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e})) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e}))]
   [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - (1 - e)}))]
   [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - (1 - e)}))]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - (1 - e)})) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - (1 - e)})) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - (1 - e)}))]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [QuasiCompact f] (kbar : Type u) [Field kbar] [Algebra k kbar]
-  (j : CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
 omit [Finite Λ] in
 /-- **The identity of Tag 03UZ for `e F` and `(1 - e) F` implies it for `F`.** Here `e F` is a
 sheaf of modules over `Λ ⧸ (1 - e)` and `(1 - e) F` one over `Λ ⧸ (e)`. -/
 public theorem lFunctionCharSeriesIdentity_of_isIdempotentElem
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F)
     (h₁ : LFunctionCharSeriesIdentity B X (Λ ⧸ Ideal.span {1 - e}) f kbar
-      ((he.sheafBaseChange.{u + 1} (SmallEtale.topology B X.obj X.property)).obj F)
+      (((IsIdempotentElem.sheafBaseChange.{u + 1} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F)
       (isConstructibleFlatModuleSheaf_sheafBaseChange B X he hF) j p q hcard)
     (h₂ : LFunctionCharSeriesIdentity B X (Λ ⧸ Ideal.span {1 - (1 - e)}) f kbar
-      ((he.one_sub.sheafBaseChange.{u + 1} (SmallEtale.topology B X.obj X.property)).obj F)
+      (((IsIdempotentElem.sheafBaseChange.{u + 1} he.one_sub (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F)
       (isConstructibleFlatModuleSheaf_sheafBaseChange B X he.one_sub hF) j p q hcard) :
     LFunctionCharSeriesIdentity B X Λ f kbar F hF j p q hcard := by
   obtain ⟨hp₁, hL₁⟩ := h₁
   obtain ⟨hp₂, hL₂⟩ := h₂
-  have := he.projective_quotient
-  have := he.one_sub.projective_quotient
-  let F' := (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F
-  let bS := he.sheafBinaryBicone.{u + 1} X.obj.smallEtaleTopology F'
+  have := (IsIdempotentElem.projective_quotient he)
+  have := (IsIdempotentElem.projective_quotient he.one_sub)
+  let F' := (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F
+  let bS := (IsIdempotentElem.sheafBinaryBicone.{u + 1} he X.obj.smallEtaleTopology F')
   let Φ := Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ X.obj) 0 ⋙
     compactSupportFrobeniusFunctor.{u, 0} Λ f j kbar ⋙ DerivedCategory.Plus.ι
   let τ : Φ ⟶ Φ := Functor.whiskerLeft _ (Functor.whiskerRight
@@ -400,16 +400,16 @@ public theorem lFunctionCharSeriesIdentity_of_isIdempotentElem
   let b := binaryBiconeMapIsos Φ bS (compactSupportSummandIso B X he f kbar j F)
     (compactSupportSummandIso B X he.one_sub f kbar j F)
   have htotal := binaryBiconeMapIsos_total Φ bS (compactSupportSummandIso B X he f kbar j F)
-    (compactSupportSummandIso B X he.one_sub f kbar j F) (he.sheafBinaryBicone_total _ F')
+    (compactSupportSummandIso B X he.one_sub f kbar j F) ((IsIdempotentElem.sheafBinaryBicone_total he _ F'))
   have hc₁ : τ.app ((IsIdempotentElem.sheafRestrictScalars.{u + 1} (e := e)
       X.obj.smallEtaleTopology).obj
-        ((he.sheafBaseChange.{u + 1} X.obj.smallEtaleTopology).obj F')) ≫
+        (((IsIdempotentElem.sheafBaseChange.{u + 1} he X.obj.smallEtaleTopology)).obj F')) ≫
         (compactSupportSummandIso B X he f kbar j F).hom =
       (compactSupportSummandIso B X he f kbar j F).hom ≫ _ :=
     compactSupportSummandIso_comm B X he f kbar j p q hcard F
   have hc₂ : τ.app ((IsIdempotentElem.sheafRestrictScalars.{u + 1} (e := 1 - e)
       X.obj.smallEtaleTopology).obj
-        ((he.one_sub.sheafBaseChange.{u + 1} X.obj.smallEtaleTopology).obj F')) ≫
+        (((IsIdempotentElem.sheafBaseChange.{u + 1} he.one_sub X.obj.smallEtaleTopology)).obj F')) ≫
         (compactSupportSummandIso B X he.one_sub f kbar j F).hom =
       (compactSupportSummandIso B X he.one_sub f kbar j F).hom ≫ _ :=
     compactSupportSummandIso_comm B X he.one_sub f kbar j p q hcard F
@@ -428,7 +428,7 @@ public theorem lFunctionCharSeriesIdentity_of_isIdempotentElem
   have k₁ := congrArg (fun x => (x⁻¹).val) hm₁
   have k₂ := congrArg (fun x => (x⁻¹).val) hm₂
   simp only [← map_inv, Units.coe_map] at k₁ k₂
-  refine ⟨hK, he.powerSeries_ext ?_ ?_⟩
+  refine ⟨hK, (IsIdempotentElem.powerSeries_ext he) ?_ ?_⟩
   · rw [map_constructibleFlatLFunction_sheafBaseChange B X he f F hF, hL₁]
     exact k₁.symm
   · rw [map_constructibleFlatLFunction_sheafBaseChange B X he.one_sub f F hF, hL₂]
@@ -440,10 +440,10 @@ end TwoFactors
 
 section Local
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [QuasiCompact f] (kbar : Type u) [Field kbar] [Algebra k kbar]
-  (j : CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
 /-- Over the zero ring every object of the derived category is perfect. -/
@@ -494,25 +494,25 @@ public theorem lFunctionCharSeriesIdentity_of_isLocalRing
       [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ')]
       [∀ (S T : B.Scheme) (g : T ⟶ S),
         ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-          (ModuleCat.{u + 1} Λ') (SmallEtale.topology B S.obj S.property)
-          (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-      [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-        HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ')],
+          (ModuleCat.{u + 1} Λ') (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+          (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+      [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+        HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ')],
       ((Nat.card Λ' : ℕ) : k) ≠ 0 →
-      ∀ (F' : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ'))
-        (hF' : IsConstructibleFlatModuleSheaf B X Λ' F'),
+      ∀ (F' : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ'))
+        (hF' : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ' F'),
         LFunctionCharSeriesIdentity B X Λ' f kbar F' hF' j p q hcard)
     (Λ : Type) [CommRing Λ] [Finite Λ]
     [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)]
     [∀ (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-        (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
+        (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
     (hΛ : ((Nat.card Λ : ℕ) : k) ≠ 0)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
     LFunctionCharSeriesIdentity B X Λ f kbar F hF j p q hcard := by
   induction h : Nat.card Λ using Nat.strong_induction_on generalizing Λ with
   | _ n ih =>
@@ -529,19 +529,19 @@ public theorem lFunctionCharSeriesIdentity_of_isLocalRing
   have (e : Λ) : HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} (Λ ⧸ Ideal.span {1 - e})) :=
     ModuleCat.hasLimitsOfSize.{u, u, u + 1}
   have := fun (e : Λ) (S T : B.Scheme) (g : T ⟶ S) =>
-    SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat.{0, 0, u} B
+    AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat.{0, 0, u} B
       (Λ ⧸ Ideal.span {1 - e}) S T g
-  have := fun (e : Λ) (T : B.Scheme) (V : SmallEtale B T.obj T.property) =>
-    SmallEtale.hasWeakSheafify_over_moduleCat.{0, 0, u} B (Λ ⧸ Ideal.span {1 - e}) T V
+  have := fun (e : Λ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property) =>
+    AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat.{0, 0, u} B (Λ ⧸ Ideal.span {1 - e}) T V
   have key : ∀ {e : Λ} (he : IsIdempotentElem e), 1 - e ≠ 0 →
       LFunctionCharSeriesIdentity B X (Λ ⧸ Ideal.span {1 - e}) f kbar
-        ((he.sheafBaseChange.{u + 1} (SmallEtale.topology B X.obj X.property)).obj F)
+        (((IsIdempotentElem.sheafBaseChange.{u + 1} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F)
         (isConstructibleFlatModuleSheaf_sheafBaseChange B X he hF) j p q hcard := by
     intro e he h1
     have : Finite (Λ ⧸ Ideal.span {1 - e}) := Finite.of_surjective _ Ideal.Quotient.mk_surjective
     exact ih _ (h ▸ card_quotient_lt (by rwa [Ne, Ideal.span_singleton_eq_bot]))
       (Λ ⧸ Ideal.span {1 - e}) (hdvd _)
-      ((he.sheafBaseChange.{u + 1} (SmallEtale.topology B X.obj X.property)).obj F)
+      (((IsIdempotentElem.sheafBaseChange.{u + 1} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F)
       (isConstructibleFlatModuleSheaf_sheafBaseChange B X he hF) rfl
   have h₁ := key he (sub_ne_zero.2 he1.symm)
   have h₂ := key he.one_sub (by rwa [sub_sub_cancel])

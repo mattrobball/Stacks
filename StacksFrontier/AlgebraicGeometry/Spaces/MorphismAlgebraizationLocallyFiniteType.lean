@@ -46,19 +46,21 @@ The index `n` stands for the source's `n + 1`: `X 0 = X_1`, `S 0 = S_1`.
 * [Stacks Project, Tag 0A4Z](https://stacks.math.columbia.edu/tag/0A4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- In an algebraic space, every quasi-compact set of points lies in a quasi-compact open set of
 points: cover it by finitely many quasi-compact open neighbourhoods (Stacks 04NN). -/
-private theorem exists_isOpen_isCompact_superset {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem exists_isOpen_isCompact_superset {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     {K : Set (points B S hS Y)} (hK : IsCompact K) :
     ∃ W : Set (points B S hS Y), IsOpen W ∧ IsCompact W ∧ K ⊆ W := by
@@ -73,8 +75,8 @@ private theorem exists_isOpen_isCompact_superset {B : BigFppfSite.{u}} {S : Sche
     hKt⟩
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
-  {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
+  {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
 
 /-- The transition map `X_n ⟶ X_{n+1}` between consecutive adic fibres of a presheaf over the
 base is surjective on points: it is a base change of `Spec (A / I^{n+1}) ⟶ Spec (A / I^{n+2})`,
@@ -85,7 +87,7 @@ theorem surjective_pointsMap_adicFibreSucc (fX : X ⟶ yoneda.obj (baseObject A 
   have hT : Function.Surjective (pointsMap B _ hS _
       (yoneda.map (adicThickeningSuccMap A I B hS hSn n))) :=
     (surjective_yonedaMap_iff_surjective_pointsMap B _ hS _).1
-      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B _ hS @Surjective _).2
+      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B _ hS @AlgebraicGeometry.Surjective _).2
         (surjective_adicThickeningSucc A I n))
   intro z
   obtain ⟨s, hs⟩ := hT (pointsMap B _ hS _
@@ -159,8 +161,8 @@ theorem exists_adicFibreMap_eq_of_forall_isOpenSubspace [IsNoetherianRing A]
         ∀ n, adicFibreMap A I B hS hSn φ hφ n = g' n) :
     ∃ φ : X ⟶ Y, ∃ hφ : φ ≫ fY = fX, ∀ n, adicFibreMap A I B hS hSn φ hφ n = g n := by
   have hbase := isAlgebraicSpace_yoneda B _ hS (baseObject A B hS)
-  have hSaff : IsAffine ((BigFppfOver.toScheme B _ hS).obj (baseObject A B hS)) := by
-    change IsAffine (Spec (.of A))
+  have hSaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hS).obj (baseObject A B hS)) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A))
     infer_instance
   -- The closed fibre `X_0` is quasi-compact.
   have hT0 : CompactSpace
@@ -301,3 +303,4 @@ theorem existsUnique_adicFibreMap_eq_of_isLocallyOfFiniteType [IsNoetherianRing 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

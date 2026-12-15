@@ -52,17 +52,19 @@ to the normalization of `X`.  This is [Stacks, Tag 0CE2], and
 * [Stacks Project, Tag 02UZ](https://stacks.math.columbia.edu/tag/02UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The genus of a proper scheme of dimension at most zero over a field vanishes. -/
 public theorem genus_eq_zero_of_topologicalKrullDim_le_zero (k : Type u) [Field k]
-    {Z : Scheme.{u}} (p : Z ⟶ Spec (.of k)) [IsProper p]
+    {Z : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
     (hdim : topologicalKrullDim (Z : Type u) ≤ (0 : WithBot ℕ∞)) :
     genus p = 0 := by
   have h1 : IsZero (cohomologyOverField k p (SheafOfModules.unit Z.ringCatSheaf) 1) :=
@@ -77,15 +79,15 @@ public theorem genus_eq_zero_of_topologicalKrullDim_le_zero (k : Type u) [Field 
 most one is the genus of its normalization. -/
 public theorem geometricGenus_eq_genus_normalizationOverField_of_dim_le_one
     (K : Type u) [Field K]
-    [IsAlgClosed K] {Z : Scheme.{u}} (q : Z ⟶ Spec (.of K)) [IsProper q]
+    [IsAlgClosed K] {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper q]
     (hdim : topologicalKrullDim (Z : Type u) ≤ 1) :
     geometricGenus K q = genus (normalizationOverField K q ≫ q) := by
   classical
-  have : IsNoetherian Z :=
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian q
-      toCompactSpace := QuasiCompact.compactSpace_of_compactSpace q }
+  have : AlgebraicGeometry.IsNoetherian Z :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+      toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q }
   have : Finite (irreducibleComponents Z) :=
-    (finite_irreducibleComponents_of_isNoetherian (X := Z)).to_subtype
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := Z)).to_subtype
   let : Fintype (irreducibleComponents Z) := Fintype.ofFinite _
   rw [geometricGenus_eq_sum_all_components q, genus_normalizationOverField_eq_sum_components K q]
   refine Finset.sum_congr rfl fun W _ ↦ ?_
@@ -100,7 +102,7 @@ public theorem geometricGenus_eq_genus_normalizationOverField_of_dim_le_one
     ((irreducibleComponentIdeal W).subschemeι ≫ q) hdimW]
   split_ifs with h
   · rfl
-  · have : IsProper (normalizationOverField K ((irreducibleComponentIdeal W).subschemeι ≫ q) ≫
+  · have : AlgebraicGeometry.IsProper (normalizationOverField K ((irreducibleComponentIdeal W).subschemeι ≫ q) ≫
         ((irreducibleComponentIdeal W).subschemeι ≫ q)) :=
       isProper_normalizationOverField_comp K _
     refine (genus_eq_zero_of_topologicalKrullDim_le_zero K _ ?_).symm
@@ -118,48 +120,48 @@ public theorem geometricGenus_eq_genus_normalizationOverField_of_dim_le_one
 dimension at most one over `k` and let `f : X' ⟶ X` be a birational proper morphism.  Then `X'`
 and `X` have the same geometric genus over `k`. -/
 public theorem geometricGenus_eq_of_isProper_of_isBirational {k : Type u} [Field k]
-    {X X' : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g] (f : X' ⟶ X) [IsProper f]
+    {X X' : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (f : X' ⟶ X) [AlgebraicGeometry.IsProper f]
     (hf : IsBirational f) (hX : topologicalKrullDim (X : Type u) ≤ 1) :
     geometricGenus k (f ≫ g) = geometricGenus k g := by
   classical
-  have hXnoeth : IsNoetherian X :=
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian g
-      toCompactSpace := QuasiCompact.compactSpace_of_compactSpace g }
-  have hffin : IsFinite f := isFinite_of_isProper_of_isBirational f hf hX
-  have hfdom : IsDominant f := hf.isDominant
+  have hXnoeth : AlgebraicGeometry.IsNoetherian X :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+      toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g }
+  have hffin : AlgebraicGeometry.IsFinite f := isFinite_of_isProper_of_isBirational f hf hX
+  have hfdom : AlgebraicGeometry.IsDominant f := hf.isDominant
   have hX' : topologicalKrullDim (X' : Type u) ≤ 1 := by
     rwa [topologicalKrullDim_eq_of_isFinite_of_isDominant f]
   obtain ⟨V, hVdense, hViso⟩ :=
     exists_dense_open_isIso_morphismRestrict_of_isBirational_of_isNoetherian f hf
   have hWpb := IsPullback.of_hasPullback g
-    (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
   have hVpb := IsPullback.of_hasPullback (f ≫ g)
-    (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
-  have hsflat : Flat (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) :=
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
+  have hsflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) :=
     flat_specMap_algebraMap k (AlgebraicClosure k)
-  have hpiflat : Flat (pullback.fst g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat) hWpb.flip hsflat
-  have hpiflat' : Flat (pullback.fst (f ≫ g)
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat) hVpb.flip hsflat
+  have hpiflat : AlgebraicGeometry.Flat (pullback.fst g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat) hWpb.flip hsflat
+  have hpiflat' : AlgebraicGeometry.Flat (pullback.fst (f ≫ g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat) hVpb.flip hsflat
   have hbp : NormalizedBaseChange.baseChangeMap hVpb hWpb ≫
-      pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) =
+      pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) =
       pullback.snd (f ≫ g)
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) :=
     NormalizedBaseChange.baseChangeMap_comp_snd hVpb hWpb
   have hbpb := NormalizedBaseChange.isPullback_baseChangeMap hVpb hWpb
   have hbiso : IsIso (NormalizedBaseChange.baseChangeMap hVpb hWpb ∣_
-      (pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) ⁻¹ᵁ V)) :=
+      (pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) ⁻¹ᵁ V)) :=
     NormalizedBaseChange.isIso_baseChangeMap_morphismRestrict hVpb hWpb V
   have hbbir : IsBirational (NormalizedBaseChange.baseChangeMap hVpb hWpb) := by
     refine isBirational_of_isIso_morphismRestrict _ _ hbiso ?_ ?_
     · intro x hx
-      have hxy : pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
+      have hxy : pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
           (NormalizedBaseChange.baseChangeMap hVpb hWpb x) =
           f (pullback.fst (f ≫ g)
-            (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) x) := by
-        rw [← Scheme.Hom.comp_apply, hbpb.w, Scheme.Hom.comp_apply]
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) x) := by
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hbpb.w, AlgebraicGeometry.Scheme.Hom.comp_apply]
       change pullback.fst g _ (NormalizedBaseChange.baseChangeMap hVpb hWpb x) ∈ V
       rw [hxy]
       exact mem_of_mem_genericPoints_of_dense V hVdense
@@ -167,19 +169,19 @@ public theorem geometricGenus_eq_of_isProper_of_isBirational {k : Type u} [Field
     · intro y hy
       exact mem_of_mem_genericPoints_of_dense V hVdense
         (Scheme.Hom.mem_genericPoints_of_flat _ hy)
-  have hdimXK : topologicalKrullDim (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) : Type u) ≤ 1 := by
+  have hdimXK : topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) : Type u) ≤ 1 := by
     rwa [topologicalKrullDim_baseChange k (AlgebraicClosure k) _ _ g (.of_hasPullback _ _)]
-  have hdimX'K : topologicalKrullDim (pullback (C := Scheme.{u}) (f ≫ g)
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) : Type u) ≤ 1 := by
+  have hdimX'K : topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) (f ≫ g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) : Type u) ≤ 1 := by
     rwa [topologicalKrullDim_baseChange k (AlgebraicClosure k) _ _ (f ≫ g) (.of_hasPullback _ _)]
   have hXKfin := finite_irreducibleComponents_of_locallyOfFiniteType (AlgebraicClosure k)
-    (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
-  have hX'Knoeth : IsNoetherian (pullback (C := Scheme.{u}) (f ≫ g)
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) := {}
-  have hX'Kcomp : Finite (irreducibleComponents (pullback (C := Scheme.{u}) (f ≫ g)
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) :=
-    finite_irreducibleComponents_of_isNoetherian.to_subtype
+    (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
+  have hX'Knoeth : AlgebraicGeometry.IsNoetherian (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) (f ≫ g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) := {}
+  have hX'Kcomp : Finite (irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) (f ≫ g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) :=
+    AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian.to_subtype
   obtain ⟨hX'Kfin, lift, e, hlift, he⟩ :=
     exists_normalizationFactorization_of_isIntegralHom_of_isBirational hXKfin
       (NormalizedBaseChange.baseChangeMap hVpb hWpb)
@@ -187,22 +189,22 @@ public theorem geometricGenus_eq_of_isProper_of_isBirational {k : Type u} [Field
         have := finite_irreducibleComponents_opens
           (NormalizedBaseChange.baseChangeMap hVpb hWpb ⁻¹ᵁ U)
         exact Set.toFinite _) hbbir
-  have hprop : IsProper (Scheme.normalization (pullback (C := Scheme.{u}) (f ≫ g)
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) hX'Kfin ≫
+  have hprop : AlgebraicGeometry.IsProper (Scheme.normalization (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) (f ≫ g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) hX'Kfin ≫
       pullback.snd (f ≫ g)
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) :=
     isProper_normalizationOverField_comp (AlgebraicClosure k) _
   have hcomm : e.hom ≫ (Scheme.normalization _ hX'Kfin ≫ pullback.snd (f ≫ g)
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) =
       Scheme.normalization _ hXKfin ≫ pullback.snd g
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) := by
     rw [← Category.assoc, he, ← hbp, ← Category.assoc, hlift]
   rw [geometricGenus_eq_geometricGenus_pullback_snd k (f ≫ g) hX',
     geometricGenus_eq_geometricGenus_pullback_snd k g hX,
     geometricGenus_eq_genus_normalizationOverField_of_dim_le_one (AlgebraicClosure k) _ hdimX'K,
     geometricGenus_eq_genus_normalizationOverField_of_dim_le_one (AlgebraicClosure k) _ hdimXK,
     ← genus_comp_iso_eq (AlgebraicClosure k) (Scheme.normalization _ hX'Kfin ≫ pullback.snd (f ≫ g)
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) e, hcomm]
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) e, hcomm]
 
 /-! ### All three clauses of the source -/
 
@@ -213,38 +215,39 @@ public theorem geometricGenus_eq_of_isProper_of_isBirational {k : Type u} [Field
 3. the normalization `X^ν` has the same geometric genus as `X`. -/
 @[stacks 0CE2]
 public theorem geometricGenus_reduction_birational_normalization {k : Type u} [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     (hX : topologicalKrullDim (X : Type u) ≤ 1) :
-    letI : IsProper (normalizationOverField k g ≫ g) :=
+    letI : AlgebraicGeometry.IsProper (normalizationOverField k g ≫ g) :=
       isProper_normalizationOverField_comp k g
-    geometricGenus k (X.reductionι ≫ g) = geometricGenus k g ∧
-      (∀ (X' : Scheme.{u}) (f : X' ⟶ X) [IsProper f], IsBirational f →
+    geometricGenus k ((AlgebraicGeometry.Scheme.reductionι X) ≫ g) = geometricGenus k g ∧
+      (∀ (X' : AlgebraicGeometry.Scheme.{u}) (f : X' ⟶ X) [AlgebraicGeometry.IsProper f], IsBirational f →
         geometricGenus k (f ≫ g) = geometricGenus k g) ∧
       geometricGenus k (normalizationOverField k g ≫ g) = geometricGenus k g := by
-  let : IsProper (normalizationOverField k g ≫ g) := isProper_normalizationOverField_comp k g
+  let : AlgebraicGeometry.IsProper (normalizationOverField k g ≫ g) := isProper_normalizationOverField_comp k g
   refine ⟨(geometricGenus_reduction g).symm, fun X' f _ hf ↦
     geometricGenus_eq_of_isProper_of_isBirational g f hf hX, ?_⟩
   have hXfin := finite_irreducibleComponents_of_locallyOfFiniteType k g
-  have hRfin := X.finite_irreducibleComponents_reduction hXfin
-  obtain ⟨e, he⟩ := X.exists_normalizationScheme_iso_reduction hXfin
+  have hRfin := (AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X hXfin)
+  obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.exists_normalizationScheme_iso_reduction X hXfin)
   have hdimR : topologicalKrullDim (X.nilradical.subscheme : Type u) ≤ 1 :=
     le_trans X.nilradical.subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le hX
-  have hνfin : IsFinite (X.nilradical.subscheme.normalization hRfin) :=
+  have hνfin : AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization X.nilradical.subscheme hRfin)) :=
     isFinite_normalizationOverField k (X.nilradical.subschemeι ≫ g)
-  have hRred : IsReduced X.nilradical.subscheme := inferInstanceAs (IsReduced X.reduction)
-  have hνbir : IsBirational (X.nilradical.subscheme.normalization hRfin) :=
+  have hRred : AlgebraicGeometry.IsReduced X.nilradical.subscheme := inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.reduction X))
+  have hνbir : IsBirational ((AlgebraicGeometry.Scheme.normalization X.nilradical.subscheme hRfin)) :=
     Scheme.isBirational_normalization X.nilradical.subscheme hRfin
-  have hfac : e.hom ≫ (X.nilradical.subscheme.normalization hRfin ≫
+  have hfac : e.hom ≫ ((AlgebraicGeometry.Scheme.normalization X.nilradical.subscheme hRfin) ≫
       X.nilradical.subschemeι) = normalizationOverField k g := he
   calc geometricGenus k (normalizationOverField k g ≫ g)
-      = geometricGenus k (X.nilradical.subscheme.normalization hRfin ≫
+      = geometricGenus k ((AlgebraicGeometry.Scheme.normalization X.nilradical.subscheme hRfin) ≫
           (X.nilradical.subschemeι ≫ g)) :=
         geometricGenus_eq_of_iso _ e (by rw [← hfac]; simp only [Category.assoc])
     _ = geometricGenus k (X.nilradical.subschemeι ≫ g) :=
         geometricGenus_eq_of_isProper_of_isBirational (X.nilradical.subschemeι ≫ g)
-          (X.nilradical.subscheme.normalization hRfin) hνbir hdimR
+          ((AlgebraicGeometry.Scheme.normalization X.nilradical.subscheme hRfin)) hνbir hdimR
     _ = geometricGenus k g := (geometricGenus_reduction g).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

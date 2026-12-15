@@ -41,6 +41,7 @@ lemmas below.
 * [Stacks Project, Tag 0CNB](https://stacks.math.columbia.edu/tag/0CNB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -48,93 +49,94 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem exists_stalk_residue_representative
     {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
-    (q : Spec (CommRingCat.of C))
-    (hres : IsIso ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap q))
+    (q : AlgebraicGeometry.Spec (CommRingCat.of C))
+    (hres : IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap q))
     (c : C) :
-    ∃ a : (Scheme.Spec.obj (Opposite.op (CommRingCat.of A))).presheaf.stalk
-        ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) q),
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).stalkMap q a -
-        (Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).presheaf.germ ⊤ q trivial
-          ((Scheme.ΓSpecIso (CommRingCat.of C)).inv c)) ∈
+    ∃ a : (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of A))).presheaf.stalk
+        ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) q),
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).stalkMap q a -
+        (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).presheaf.germ ⊤ q trivial
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).inv c)) ∈
       IsLocalRing.maximalIdeal
-        ((Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).presheaf.stalk q) := by
-  let f : Scheme.Spec.obj (Opposite.op (CommRingCat.of C)) ⟶
-      Scheme.Spec.obj (Opposite.op (CommRingCat.of A)) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
+        ((AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).presheaf.stalk q) := by
+  let f : AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C)) ⟶
+      AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of A)) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
   have : IsIso (f.residueFieldMap q) := hres
   let e := asIso (f.residueFieldMap q)
-  let rC := (Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q
-    ((Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).presheaf.germ ⊤ q trivial
-      ((Scheme.ΓSpecIso (CommRingCat.of C)).inv c))
+  let rC := (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q
+    ((AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).presheaf.germ ⊤ q trivial
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).inv c))
   let rA := e.inv rC
   obtain ⟨a, ha⟩ := IsLocalRing.residue_surjective rA
   refine ⟨a, ?_⟩
   have hm : f.residueFieldMap q
-      ((Scheme.Spec.obj (Opposite.op (CommRingCat.of A))).residue (f q) a) = rC := by
+      ((AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of A))).residue (f q) a) = rC := by
     calc
       _ = f.residueFieldMap q rA := congrArg (f.residueFieldMap q) ha
       _ = rC := by simp [rA, e]
-  have hval : (Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q
+  have hval : (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q
       (f.stalkMap q a) = rC := by
-    have h := congrArg (fun φ => φ a) (Scheme.residue_residueFieldMap f q)
+    have h := congrArg (fun φ => φ a) (AlgebraicGeometry.Scheme.residue_residueFieldMap f q)
     change f.residueFieldMap q
-        ((Scheme.Spec.obj (Opposite.op (CommRingCat.of A))).residue (f q) a) =
-      (Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q (f.stalkMap q a) at h
+        ((AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of A))).residue (f q) a) =
+      (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q (f.stalkMap q a) at h
     exact h.symm.trans hm
   rw [← IsLocalRing.residue_eq_zero_iff]
-  change (Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q
+  change (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q
       (f.stalkMap q a) -
-    (Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q
-      ((Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).presheaf.germ ⊤ q trivial
-        ((Scheme.ΓSpecIso (CommRingCat.of C)).inv c)) = 0
+    (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).residue q
+      ((AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of C))).presheaf.germ ⊤ q trivial
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).inv c)) = 0
   rw [hval]
   simp [rC]
 
 private theorem exists_localRingHom_sub_mem_maximalIdeal
     {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
-    (q : Spec (CommRingCat.of C)) [q.asIdeal.IsPrime]
-    (hres : IsIso ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap q))
+    (q : AlgebraicGeometry.Spec (CommRingCat.of C)) [q.asIdeal.IsPrime]
+    (hres : IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap q))
     (c : C) :
     ∃ aLoc : Localization.AtPrime (q.comap (algebraMap A C)).asIdeal,
       Localization.localRingHom (q.comap (algebraMap A C)).asIdeal q.asIdeal (algebraMap A C)
           rfl aLoc - algebraMap C (Localization.AtPrime q.asIdeal) c ∈
         IsLocalRing.maximalIdeal (Localization.AtPrime q.asIdeal) := by
   let p : PrimeSpectrum A := q.comap (algebraMap A C)
-  let f : Spec (CommRingCat.of C) ⟶ Spec (CommRingCat.of A) :=
+  let f : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
     AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))
   obtain ⟨aSt, haSt⟩ := exists_stalk_residue_representative q hres c
-  let iA := Spec.stalkIso (CommRingCat.of A) p
-  let iC := Spec.stalkIso (CommRingCat.of C) q
+  let iA := AlgebraicGeometry.Spec.stalkIso (CommRingCat.of A) p
+  let iC := AlgebraicGeometry.Spec.stalkIso (CommRingCat.of C) q
   let eC := iC.commRingCatIsoToRingEquiv
   let aLoc : Localization.AtPrime p.asIdeal := iA.hom.hom aSt
   let g : Localization.AtPrime p.asIdeal →+* Localization.AtPrime q.asIdeal :=
     Localization.localRingHom p.asIdeal q.asIdeal (algebraMap A C) rfl
   let d := f.stalkMap q aSt -
-    (Spec (CommRingCat.of C)).presheaf.germ ⊤ q trivial
-      ((Scheme.ΓSpecIso (CommRingCat.of C)).inv c)
+    (AlgebraicGeometry.Spec (CommRingCat.of C)).presheaf.germ ⊤ q trivial
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).inv c)
   have hdSt : d ∈ IsLocalRing.maximalIdeal
-      ((Spec (CommRingCat.of C)).presheaf.stalk q) := haSt
+      ((AlgebraicGeometry.Spec (CommRingCat.of C)).presheaf.stalk q) := haSt
   have hdLoc : eC d ∈ IsLocalRing.maximalIdeal (Localization.AtPrime q.asIdeal) := by
     have h := Ideal.mem_map_of_mem eC hdSt
     rwa [IsLocalRing.map_ringEquiv_maximalIdeal eC] at h
   have hEq : iC.inv.hom (g aLoc) = f.stalkMap q aSt :=
-    congrArg (fun k : (Spec (CommRingCat.of A)).presheaf.stalk p ⟶
-      (Spec (CommRingCat.of C)).presheaf.stalk q => k.hom aSt)
-      (Scheme.localRingHom_comp_stalkIso (CommRingCat.ofHom (algebraMap A C)) q)
+    congrArg (fun k : (AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk p ⟶
+      (AlgebraicGeometry.Spec (CommRingCat.of C)).presheaf.stalk q => k.hom aSt)
+      (AlgebraicGeometry.Scheme.localRingHom_comp_stalkIso (CommRingCat.ofHom (algebraMap A C)) q)
   have hst : iC.hom.hom (f.stalkMap q aSt) = g aLoc := by
     rw [← hEq]
     simp
-  have hgerm : iC.hom.hom ((Spec (CommRingCat.of C)).presheaf.germ ⊤ q trivial
-      ((Scheme.ΓSpecIso (CommRingCat.of C)).inv c)) =
+  have hgerm : iC.hom.hom ((AlgebraicGeometry.Spec (CommRingCat.of C)).presheaf.germ ⊤ q trivial
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).inv c)) =
       algebraMap C (Localization.AtPrime q.asIdeal) c := by
     have h := congrArg
-      (fun k : CommRingCat.of Γ(Spec (CommRingCat.of C), ⊤) ⟶
+      (fun k : CommRingCat.of Γ(AlgebraicGeometry.Spec (CommRingCat.of C), ⊤) ⟶
         CommRingCat.of (Localization.AtPrime q.asIdeal) =>
-          k.hom ((Scheme.ΓSpecIso (CommRingCat.of C)).inv c))
-      (Spec.germ_stalkMapIso_hom (R := CommRingCat.of C) q)
+          k.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of C)).inv c))
+      (AlgebraicGeometry.Spec.germ_stalkMapIso_hom (R := CommRingCat.of C) q)
     simpa [iC, CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] using h
   have heq : eC d = g aLoc - algebraMap C (Localization.AtPrime q.asIdeal) c := by
     change iC.hom.hom d = _
@@ -144,8 +146,8 @@ private theorem exists_localRingHom_sub_mem_maximalIdeal
 
 private theorem exists_numerator_mem_prime_of_residueFieldMap_isIso
     {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
-    (q : Spec (CommRingCat.of C)) [q.asIdeal.IsPrime]
-    (hres : IsIso ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap q))
+    (q : AlgebraicGeometry.Spec (CommRingCat.of C)) [q.asIdeal.IsPrime]
+    (hres : IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap q))
     (c : C) :
     ∃ (s : A) (a : A), s ∉ (q.comap (algebraMap A C)).asIdeal ∧
       algebraMap A C s * c - algebraMap A C a ∈ q.asIdeal := by
@@ -734,15 +736,15 @@ private lemma exists_sq_cube_mem_of_mem_radical
 
 private lemma exists_sq_cube_mem_of_finite_subalgebra
     {B : Type u} [CommRing B] (A : Subring B) (C : Subalgebra A B) [Module.Finite A C]
-    [UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)]
-    (hres : ∀ x : Spec (.of C),
-      IsIso ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap x))
+    [UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)]
+    (hres : ∀ x : AlgebraicGeometry.Spec (.of C),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap x))
     (hM : ¬ Subsingleton (C ⧸ (Algebra.linearMap A C).range)) :
     ∃ b : B, b ∉ A ∧ b ^ 2 ∈ A ∧ b ^ 3 ∈ A := by
   have : Module.Finite A (C ⧸ (Algebra.linearMap A C).range) := Module.Finite.quotient A _
   obtain ⟨p, hp, hmin⟩ := exists_minimal_mem_support (R := A) hM
   have hhomeo := universalHomeomorphism_isHomeomorph
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)
   obtain ⟨q, hq⟩ := hhomeo.surjective p
   change PrimeSpectrum.comap (algebraMap A C) q = p at hq
   have : q.asIdeal.IsPrime := q.isPrime
@@ -769,14 +771,14 @@ subring whose square and cube are in the subring. -/
 theorem exists_not_mem_and_sq_mem_and_cube_mem_of_universalHomeomorphism_of_residueFieldMap_isIso
     {B : Type u} [CommRing B] (A : Subring B)
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom A.subtype).op)]
-    (hres : ∀ x : Spec (CommRingCat.of B),
-      IsIso ((Scheme.Spec.map (CommRingCat.ofHom A.subtype).op).residueFieldMap x))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom A.subtype).op)]
+    (hres : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of B),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom A.subtype).op).residueFieldMap x))
     (hA : A ≠ ⊤) :
     ∃ b : B, b ∉ A ∧ b ^ 2 ∈ A ∧ b ^ 3 ∈ A := by
   have : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := by
-    change UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom A.subtype).op)
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := by
+    change UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom A.subtype).op)
     infer_instance
   have : Algebra.IsIntegral A B := universalHomeomorphism_algebra_isIntegral
   obtain ⟨b, hb⟩ : ∃ b : B, b ∉ A := by
@@ -800,3 +802,4 @@ theorem exists_not_mem_and_sq_mem_and_cube_mem_of_universalHomeomorphism_of_resi
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,7 +49,7 @@ morphism and dimension only up to equality. -/
 theorem selfIntersectionProduct_canonical_heq {W : Scheme.{u}}
     {sW sW' : W ⟶ (fieldChowSituation k).S}
     [LocallyOfFiniteType sW] [LocallyOfFiniteType sW'] [Smooth sW] [Smooth sW'] (hs : sW = sW')
-    {N N' : ℕ} (hNN : N = N') (hN : RelativeDimension sW N) (hN' : RelativeDimension sW' N')
+    {N N' : ℕ} (hNN : N = N') (hN : AlgebraicGeometry.RelativeDimension sW N) (hN' : AlgebraicGeometry.RelativeDimension sW' N')
     {a a' b b' : ℤ} (ha : a = a') (hb : b = b') {x : chowGroup (fieldChowSituation k) sW a}
     {x' : chowGroup (fieldChowSituation k) sW' a'} {y : chowGroup (fieldChowSituation k) sW b}
     {y' : chowGroup (fieldChowSituation k) sW' b'} (hx : x ≍ x') (hy : y ≍ y') :
@@ -67,11 +67,11 @@ theorem selfIntersectionProduct_canonical_heq {W : Scheme.{u}}
 /-- If `f : X ×_k Y ⟶ Z` restricts to a flat morphism `f'` of relative dimension `t` on
 `X_d ×_k Y_{n-d}`, then on this piece `f^!` is the flat pullback along `f'`. -/
 private theorem chowGroupRestrict_partProdIncl_codimensionGysin_of_comm {Z : Scheme.{u}}
-    (sZ : Z ⟶ (fieldChowSituation k).S) [Smooth sZ] {f : pullback sX sY ⟶ Z}
+    (sZ : Z ⟶ (fieldChowSituation k).S) [Smooth sZ] {f : Limits.pullback sX sY ⟶ Z}
     [LocallyOfFiniteType f] (hf : f ≫ sZ = prodBase sX sY) (n : ℕ) (d : Fin (n + 1)) (e t : ℕ)
-    (he : e + t = n) (f' : pullback (partBase sX d) (partBase sY (n - d)) ⟶ (dimPart sZ e).toScheme)
+    (he : e + t = n) (f' : Limits.pullback (partBase sX d) (partBase sY (n - d)) ⟶ (dimPart sZ e).toScheme)
     [LocallyOfFiniteType f'] [Flat f'] (hf' : f' ≫ partBase sZ e =
-      prodBase (partBase sX d) (partBase sY (n - d))) (ht : RelativeDimension f' t)
+      prodBase (partBase sX d) (partBase sY (n - d))) (ht : AlgebraicGeometry.RelativeDimension f' t)
     (hcomm : partProdIncl k sX sY n d ≫ (dimPart (prodBase sX sY) n).ι ≫ f =
       f' ≫ (dimPart sZ e).ι) (i : ℤ) (α : codimensionChowGroup k sZ i) :
     chowGroupRestrict (fieldChowSituation k) (partBase (prodBase sX sY) n)
@@ -179,7 +179,7 @@ theorem codimensionExteriorProduct_eq_codimensionIntersectionProduct (i j : ℤ)
   have hdn : (d : ℕ) ≤ n := Nat.lt_succ_iff.1 d.isLt
   rw [chowGroupClopenRestrictEquiv_apply, chowGroupClopenRestrictEquiv_apply]
   -- the left-hand side: only the summand of `X_d ×_k Y_{n-d}` survives
-  have hdisj : Pairwise fun a b : Fin (n + 1) ↦ Disjoint (Set.range (partProdIncl k sX sY n a).base)
+  have hdisj : _root_.Pairwise fun a b : Fin (n + 1) ↦ Disjoint (Set.range (partProdIncl k sX sY n a).base)
       (Set.range (partProdIncl k sX sY n b).base) := fun a b hab ↦ by
     have h := TopologicalSpace.Opens.coe_disjoint.2
       (hdec.disjoint ⟨a⟩ ⟨b⟩ (fun h ↦ hab (congrArg ULift.down h)))
@@ -191,7 +191,7 @@ theorem codimensionExteriorProduct_eq_codimensionIntersectionProduct (i j : ℤ)
     (fun d : Fin (n + 1) ↦ prodBase (partBase sX d) (partBase sY (n - d)))
     (fun d ↦ partProdIncl k sX sY n d) (fun d ↦ partProdIncl_comp_partBase k sX sY n d) hdisj]
   -- the right-hand side: the product restricts, and the Gysin maps become flat pullbacks
-  have hU : RelativeDimension (prodBase (partBase sX d) (partBase sY (n - d))) n := by
+  have hU : AlgebraicGeometry.RelativeDimension (prodBase (partBase sX d) (partBase sY (n - d))) n := by
     have h := Stacks.WeilCohomology.relativeDimension_prodBase k (partBase sX d)
       (partBase sY (n - d)) (relativeDimension_partBase sX d)
       (relativeDimension_partBase sY (n - d))

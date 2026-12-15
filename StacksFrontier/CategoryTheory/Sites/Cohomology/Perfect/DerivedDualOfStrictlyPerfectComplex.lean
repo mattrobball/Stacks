@@ -161,7 +161,7 @@ structures agreeing on every structural morphism; here it is carried to complexe
 def idComplexMonoidal :
     @Functor.Monoidal (Complexes R) _ (Strict.monoidalCategoryCochainComplex R)
       (Complexes R) _ _ ((𝟭 (Mod R)).mapHomologicalComplex (ComplexShape.up ℤ)) :=
-  @Functor.mapHomologicalComplexMonoidal
+  @CategoryTheory.Functor.mapHomologicalComplexMonoidal
     (Mod R) (Mod R) inferInstance inferInstance
     (Strict.monoidalUnderlyingRingSheaf R) (SheafOfModules.monoidalCategorySheafTensor R)
     inferInstance inferInstance inferInstance inferInstance
@@ -194,7 +194,7 @@ of [Stacks, Tag 0FPT] is built on. It is the image of the pairing under the iden
 def exactPairingSheafTensor (F G : Complexes R)
     (p : @ExactPairing (Complexes R) _ (Strict.monoidalCategoryCochainComplex R) F G) :
     ExactPairing F G :=
-  letI := @ExactPairing.map (Complexes R) (Complexes R) _ _
+  letI := @CategoryTheory.ExactPairing.map (Complexes R) (Complexes R) _ _
     (Strict.monoidalCategoryCochainComplex R) _
     ((𝟭 (Mod R)).mapHomologicalComplex (ComplexShape.up ℤ)) (idComplexMonoidal R) F G p
   exactPairingCongr
@@ -227,7 +227,7 @@ def exactPairingQ (F G : Complexes R)
     (p : @ExactPairing (Complexes R) _ (Strict.monoidalCategoryCochainComplex R) F G) :
     ExactPairing (DerivedCategory.Q.obj F) (DerivedCategory.Q.obj G) :=
   letI := exactPairingKFlatComplexes R F G hF hG p
-  ExactPairing.map (kFlatComplexQ R) ⟨F, hF⟩ ⟨G, hG⟩
+  CategoryTheory.ExactPairing.map (kFlatComplexQ R) ⟨F, hF⟩ ⟨G, hG⟩
 
 end Stacks.SheafOfModules.DerivedMonoidal
 
@@ -237,13 +237,13 @@ namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
-attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
-  SheafOfModules.symmetricCategorySheafTensor SheafOfModules.monoidalPreadditiveSheafTensor
-  SheafOfModules.monoidalClosedSheafTensor
-  SheafOfModules.preservesColimit_tensorRight_sheafTensor
-  CochainComplex.symmetricCategory
+attribute [local instance] Stacks.SheafOfModules.monoidalCategorySheafTensor
+  Stacks.SheafOfModules.symmetricCategorySheafTensor Stacks.SheafOfModules.monoidalPreadditiveSheafTensor
+  Stacks.SheafOfModules.monoidalClosedSheafTensor
+  Stacks.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+  Stacks.CochainComplex.symmetricCategory
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -251,11 +251,11 @@ variable (X : RingedSite.{u, u, u})
 K-flat complexes that the derived tensor product of [Stacks, Tag 0FPT] is built from reads
 K-flatness in. This is `AlgebraicGeometry.RingedSite.kFlat_of_isStrictlyPerfect`, the two
 spellings of K-flatness being the same proposition. -/
-theorem kFlatComplexes_of_isStrictlyPerfect
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.kFlatComplexes_of_isStrictlyPerfect
     (F : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O) ℤ)
-    (hF : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F) :
+    (hF : Stacks.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F) :
     Stacks.SheafOfModules.DerivedMonoidal.KFlatComplexes X.O F :=
-  kFlat_of_isStrictlyPerfect X F hF
+  Stacks.AlgebraicGeometry.RingedSite.kFlat_of_isStrictlyPerfect X F hF
 
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -277,15 +277,15 @@ The pairing is carried into `D(𝒪)` by
 `Stacks.SheafOfModules.DerivedMonoidal.exactPairingQ`, and the second assertion of
 [Stacks, Tag 0FPV] — `AlgebraicGeometry.RingedSite.derivedDualIsoLeftDual` — then identifies the
 derived dual with it. -/
-def derivedDualIsoQOfExactPairing
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedDualIsoQOfExactPairing
     (F G : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O) ℤ)
     (hF : Stacks.SheafOfModules.DerivedMonoidal.KFlatComplexes X.O F)
     (hG : Stacks.SheafOfModules.DerivedMonoidal.KFlatComplexes X.O G)
     (p : @ExactPairing _ _ (Stacks.SheafOfModules.Strict.monoidalCategoryCochainComplex X.O) F G) :
-    derivedDual X (DerivedCategory.Q.obj F) ≅ DerivedCategory.Q.obj G :=
+    Stacks.AlgebraicGeometry.RingedSite.derivedDual X (DerivedCategory.Q.obj F) ≅ DerivedCategory.Q.obj G :=
   letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O
   letI := Stacks.SheafOfModules.DerivedMonoidal.exactPairingQ X.O F G hF hG p
-  derivedDualIsoLeftDual (DerivedCategory.Q.obj F) (DerivedCategory.Q.obj G)
+  Stacks.AlgebraicGeometry.RingedSite.derivedDualIsoLeftDual (DerivedCategory.Q.obj F) (DerivedCategory.Q.obj G)
 
 /-- **The derived dual is computed by the dual complex of [Stacks, Tag 0FPR].** Let `ℱ^•` be a
 complex of `𝒪`-modules whose terms are, locally on the site, direct summands of finite free
@@ -296,7 +296,7 @@ complex of `𝒪`-modules whose terms are, locally on the site, direct summands 
 be the dual complex of [Stacks, Tag 0FPR], with its signed-transpose differential. If `ℱ^•` and
 `𝒢^•` are K-flat then the derived dual `ℱ^∨ = R𝑆heafHom_𝒪(ℱ^•, 𝒪)` of [Stacks, Tag 08JD] is
 `Q 𝒢^•`. -/
-def derivedDualIsoQDualComplex
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedDualIsoQDualComplex
     (F : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O) ℤ)
     (hterm : ∀ n : ℤ, Stacks.SheafOfModules.IsLocallyDirectSummandOfFiniteFree X.O.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.O) (F.X n))
@@ -304,9 +304,9 @@ def derivedDualIsoQDualComplex
     (hF : Stacks.SheafOfModules.DerivedMonoidal.KFlatComplexes X.O F)
     (hG : Stacks.SheafOfModules.DerivedMonoidal.KFlatComplexes X.O
       (Stacks.SheafOfModules.Strict.dualComplex X.O F hterm)) :
-    derivedDual X (DerivedCategory.Q.obj F) ≅
+    Stacks.AlgebraicGeometry.RingedSite.derivedDual X (DerivedCategory.Q.obj F) ≅
       DerivedCategory.Q.obj (Stacks.SheafOfModules.Strict.dualComplex X.O F hterm) :=
-  derivedDualIsoQOfExactPairing X F _ hF hG
+  Stacks.AlgebraicGeometry.RingedSite.derivedDualIsoQOfExactPairing X F _ hF hG
     (Stacks.SheafOfModules.Strict.exactPairingDualComplex X.O F hterm s hb)
 
 end AlgebraicGeometry.RingedSite

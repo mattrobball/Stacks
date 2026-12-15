@@ -64,6 +64,7 @@ performs in Tag 01JO without stating this consequence separately.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -72,12 +73,13 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {U X V Y : Scheme.{u}} {fst : U ⟶ V} {snd : U ⟶ X} {b : V ⟶ Y} {q : X ⟶ Y}
+variable {U X V Y : AlgebraicGeometry.Scheme.{u}} {fst : U ⟶ V} {snd : U ⟶ X} {b : V ⟶ Y} {q : X ⟶ Y}
 
 section
 
-variable [IsAffine X] [IsAffine V] [IsAffine Y]
+variable [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine Y]
 
 /-- **The affine base change on global sections.** For a cartesian square
 `fst ≫ b = snd ≫ q` of schemes with `X`, `V` and `Y` affine, the ring of global sections of the
@@ -89,7 +91,7 @@ def tensorProductΓEquivOfIsPullback (h : IsPullback fst snd b q) :
   letI : Algebra Γ(Y, ⊤) Γ(V, ⊤) := b.appTop.hom.toAlgebra
   letI : Algebra Γ(Y, ⊤) Γ(X, ⊤) := q.appTop.hom.toAlgebra
   ((CommRingCat.isPushout_tensorProduct Γ(Y, ⊤) Γ(V, ⊤) Γ(X, ⊤)).isoIsPushout _ _
-    (isPushout_appTop_of_isPullback h)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.isPushout_appTop_of_isPullback h)).commRingCatIsoToRingEquiv
 
 /-- The identification of `AlgebraicGeometry.tensorProductΓEquivOfIsPullback` carries
 `o ⊗ 1` to the restriction of `o` along the projection to `V`. -/
@@ -102,7 +104,7 @@ theorem tensorProductΓEquivOfIsPullback_tmul_one (h : IsPullback fst snd b q)
   let _ : Algebra Γ(Y, ⊤) Γ(X, ⊤) := q.appTop.hom.toAlgebra
   exact RingHom.congr_fun (congrArg CommRingCat.Hom.hom
     ((CommRingCat.isPushout_tensorProduct Γ(Y, ⊤) Γ(V, ⊤) Γ(X, ⊤)).inl_isoIsPushout_hom _ _
-      (isPushout_appTop_of_isPullback h))) o
+      (AlgebraicGeometry.isPushout_appTop_of_isPullback h))) o
 
 /-- The identification of `AlgebraicGeometry.tensorProductΓEquivOfIsPullback` carries
 `1 ⊗ x` to the restriction of `x` along the projection to `X`. -/
@@ -115,7 +117,7 @@ theorem tensorProductΓEquivOfIsPullback_one_tmul (h : IsPullback fst snd b q)
   let _ : Algebra Γ(Y, ⊤) Γ(X, ⊤) := q.appTop.hom.toAlgebra
   exact RingHom.congr_fun (congrArg CommRingCat.Hom.hom
     ((CommRingCat.isPushout_tensorProduct Γ(Y, ⊤) Γ(V, ⊤) Γ(X, ⊤)).inr_isoIsPushout_hom _ _
-      (isPushout_appTop_of_isPullback h))) x
+      (AlgebraicGeometry.isPushout_appTop_of_isPullback h))) x
 
 /-- The identification of `AlgebraicGeometry.tensorProductΓEquivOfIsPullback` carries a
 pure tensor `o ⊗ x` to the product of the restrictions of `o` and `x` along the two
@@ -138,7 +140,7 @@ end
 
 section Spec
 
-variable [IsAffine X] [IsAffine V] [IsAffine Y]
+variable [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine Y]
 
 /-- **The spectrum of `Γ(V) ⊗_{Γ(Y)} Γ(X)` is a fibre product of `V` and `X` over `Y`.** The
 two projections are the spectra of the two inclusions of the tensor product, followed by the
@@ -147,24 +149,24 @@ theorem isPullback_specTensorProduct (b : V ⟶ Y) (q : X ⟶ Y) :
     letI : Algebra Γ(Y, ⊤) Γ(V, ⊤) := b.appTop.hom.toAlgebra
     letI : Algebra Γ(Y, ⊤) Γ(X, ⊤) := q.appTop.hom.toAlgebra
     IsPullback
-      (Spec.map (CommRingCat.ofHom (S := CommRingCat.of (Γ(V, ⊤) ⊗[Γ(Y, ⊤)] Γ(X, ⊤)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (S := CommRingCat.of (Γ(V, ⊤) ⊗[Γ(Y, ⊤)] Γ(X, ⊤)))
         Algebra.TensorProduct.includeLeftRingHom) ≫ V.isoSpec.inv)
-      (Spec.map (CommRingCat.ofHom (S := CommRingCat.of (Γ(V, ⊤) ⊗[Γ(Y, ⊤)] Γ(X, ⊤)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (S := CommRingCat.of (Γ(V, ⊤) ⊗[Γ(Y, ⊤)] Γ(X, ⊤)))
         Algebra.TensorProduct.includeRight.toRingHom) ≫ X.isoSpec.inv) b q := by
   let _ : Algebra Γ(Y, ⊤) Γ(V, ⊤) := b.appTop.hom.toAlgebra
   let _ : Algebra Γ(Y, ⊤) Γ(X, ⊤) := q.appTop.hom.toAlgebra
-  refine (isPullback_SpecMap_of_isPushout _ _ _ _
+  refine (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_tensorProduct Γ(Y, ⊤) Γ(V, ⊤) Γ(X, ⊤))).of_iso'
       (Iso.refl _) V.isoSpec X.isoSpec Y.isoSpec (by simp) (by simp) ?_ ?_
-  · exact Scheme.isoSpec_hom_naturality b
-  · exact Scheme.isoSpec_hom_naturality q
+  · exact AlgebraicGeometry.Scheme.isoSpec_hom_naturality b
+  · exact AlgebraicGeometry.Scheme.isoSpec_hom_naturality q
 
 /-- **The fibre product of two affine schemes over an affine scheme is the spectrum of the
 tensor product of their rings of global sections.** -/
 def specTensorProductIsoPullback (b : V ⟶ Y) (q : X ⟶ Y) :
     letI : Algebra Γ(Y, ⊤) Γ(V, ⊤) := b.appTop.hom.toAlgebra
     letI : Algebra Γ(Y, ⊤) Γ(X, ⊤) := q.appTop.hom.toAlgebra
-    Spec (CommRingCat.of (Γ(V, ⊤) ⊗[Γ(Y, ⊤)] Γ(X, ⊤))) ≅ pullback b q :=
+    AlgebraicGeometry.Spec (CommRingCat.of (Γ(V, ⊤) ⊗[Γ(Y, ⊤)] Γ(X, ⊤))) ≅ pullback b q :=
   letI : Algebra Γ(Y, ⊤) Γ(V, ⊤) := b.appTop.hom.toAlgebra
   letI : Algebra Γ(Y, ⊤) Γ(X, ⊤) := q.appTop.hom.toAlgebra
   (isPullback_specTensorProduct b q).isoPullback
@@ -174,3 +176,4 @@ end Spec
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,11 +39,13 @@ an open `V ≤ U i` are the sections `M(V)`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X : TopCat.{u}} {ι : Type u} {U : ι → Opens X}
 
@@ -93,23 +95,23 @@ variable {𝒪 : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}
 /-! ### The functor from sheaves of `𝒪`-modules to glueing data -/
 
 /-- The restriction of a presheaf of `𝒪`-modules to the opens contained in `W`. -/
-noncomputable abbrev _root_.PresheafOfModules.toOModuleLocalPresheaf
+noncomputable abbrev _root_.Stacks.PresheafOfModules.toOModuleLocalPresheaf
     {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}} (M : PresheafOfModules.{u} 𝒪) (W : Opens X) :
     OModuleLocalPresheaf 𝒪 W where
   obj V _ := M.obj (op V)
-  map hWV := M.resLE hWV
+  map hWV := (Stacks.PresheafOfModules.resLE M hWV)
   map_id s := by
     rw [PresheafOfModules.resLE_apply,
       show (homOfLE (le_refl _) : _ ⟶ _).op = 𝟙 _ from Subsingleton.elim _ _,
       PresheafOfModules.map_id]
     rfl
-  map_map hWV hZW s := M.resLE_resLE hWV hZW s
+  map_map hWV hZW s := (Stacks.PresheafOfModules.resLE_resLE M hWV hZW s)
 
 /-- The restriction of a sheaf of `𝒪`-modules to an open `W` is a sheaf. -/
-theorem _root_.PresheafOfModules.isSheaf_toOModuleLocalPresheaf
+theorem _root_.Stacks.PresheafOfModules.isSheaf_toOModuleLocalPresheaf
     {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}} {M : PresheafOfModules.{u} 𝒪}
     (hM : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) M.presheaf)
-    (W : Opens X) : (M.toOModuleLocalPresheaf W).IsSheaf :=
+    (W : Opens X) : ((Stacks.PresheafOfModules.toOModuleLocalPresheaf M W)).IsSheaf :=
   TopCat.Presheaf.isSheaf_toLocalPresheaf
     (CategoryTheory.Presheaf.isSheaf_comp_of_isSheaf _ _
       (CategoryTheory.forget AddCommGrpCat.{u}) hM) W
@@ -119,7 +121,7 @@ variable (U) in
 family `U`. The comparison isomorphisms of the resulting glueing datum are the identity. -/
 noncomputable abbrev oModuleGlueDataFunctor : SheafOfModules.{u} 𝒪 ⥤ OModuleGlueData 𝒪.obj U where
   obj M :=
-    { sheaf := fun i => M.val.toOModuleLocalPresheaf (U i)
+    { sheaf := fun i => (Stacks.PresheafOfModules.toOModuleLocalPresheaf M.val (U i))
       isSheaf := fun i => PresheafOfModules.isSheaf_toOModuleLocalPresheaf M.isSheaf (U i)
       trans := fun _ _ _ _ _ => LinearEquiv.refl _ _
       trans_map := by intros; rfl
@@ -216,3 +218,4 @@ noncomputable def sheafOfModulesEquivGlueData (hU : ⨆ i, U i = ⊤) :
   (oModuleGlueDataFunctor U).asEquivalence
 
 end TopCat.Sheaf
+end Stacks

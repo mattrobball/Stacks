@@ -44,15 +44,17 @@ leaves `h` étale, and an étale morphism of schemes is smooth and hence flat.
 * [Stacks Project, Tag 0AJG](https://stacks.math.columbia.edu/tag/0AJG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves on the big fppf site of `S` which is étale in the sense of
 **Stacks 03FR** and whose target is a universe-lifted Yoneda presheaf is flat on every étale
@@ -65,8 +67,9 @@ alias holdsOnEveryEtaleChartULift_flat_of_isEtaleULift_of_uliftYoneda :=
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of fppf sheaves on the big fppf site of `S` which is representable by algebraic
 spaces and étale is representable flat: the morphism of algebraic spaces cut out by a
@@ -76,3 +79,4 @@ alias IsRepresentableFlat.of_isRepresentableEtale := isRepresentableFlat_of_isRe
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

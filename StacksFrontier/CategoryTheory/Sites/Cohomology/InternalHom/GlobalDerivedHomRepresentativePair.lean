@@ -46,9 +46,10 @@ reading of the global derived hom that the central clause of Tag 0CS6 consumes i
 * [Stacks Project, Tag 0A96](https://stacks.math.columbia.edu/tag/0A96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -178,3 +179,4 @@ theorem derivedSheafHomGlobalSectionsEquiv_eq_ofKFlat
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

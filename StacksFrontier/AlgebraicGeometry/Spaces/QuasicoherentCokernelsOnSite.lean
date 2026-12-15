@@ -185,16 +185,18 @@ step for an arbitrary site, `SheafOfModules.val_app_factorThruImage` and
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -214,18 +216,18 @@ theorem IsQuasicoherentOnSite.of_hasGlobalPresentation_pair_of_coverDense
     {D : Type u} [Category.{v} D] (G : D ⥤ C)
     (hG : ∀ U : C, Sieve.coverByImage G U ∈ J U)
     {M N T : SheafOfModules.{m} R}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (h : ∀ W : D, (M.over (G.obj W)).HasGlobalPresentation →
-      (N.over (G.obj W)).HasGlobalPresentation →
-        (T.over (G.obj W)).HasGlobalPresentation) :
-    T.IsQuasicoherentOnSite where
+    (hM : (IsQuasicoherentOnSite M)) (hN : (IsQuasicoherentOnSite N))
+    (h : ∀ W : D, (Stacks.SheafOfModules.HasGlobalPresentation (M.over (G.obj W))) →
+      (Stacks.SheafOfModules.HasGlobalPresentation (N.over (G.obj W))) →
+        (Stacks.SheafOfModules.HasGlobalPresentation (T.over (G.obj W)))) :
+    (IsQuasicoherentOnSite T) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I₁, V₁, p₁, hc₁, hM'⟩ := hM.locally_hasGlobalPresentation U
     obtain ⟨I₂, V₂, p₂, hc₂, hN'⟩ := hN.locally_hasGlobalPresentation U
     set S : Sieve U := Sieve.ofArrows V₁ p₁ ⊓ Sieve.ofArrows V₂ p₂
     have hS : S ∈ J U := J.intersection_covering hc₁ hc₂
     have hpres : ∀ {Z : C} (g : Z ⟶ U), S.arrows g →
-        (M.over Z).HasGlobalPresentation ∧ (N.over Z).HasGlobalPresentation := by
+        (Stacks.SheafOfModules.HasGlobalPresentation (M.over Z)) ∧ (Stacks.SheafOfModules.HasGlobalPresentation (N.over Z)) := by
       intro Z g hg
       obtain ⟨j₁, a₁, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg.1
       obtain ⟨j₂, a₂, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg.2
@@ -247,10 +249,10 @@ the identity functor, whose images are all the objects, so that the sieve of arr
 through one of them is the maximal sieve. -/
 theorem IsQuasicoherentOnSite.of_hasGlobalPresentation_pair
     {M N T : SheafOfModules.{m} R}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (h : ∀ V : C, (M.over V).HasGlobalPresentation → (N.over V).HasGlobalPresentation →
-      (T.over V).HasGlobalPresentation) :
-    T.IsQuasicoherentOnSite :=
+    (hM : (IsQuasicoherentOnSite M)) (hN : (IsQuasicoherentOnSite N))
+    (h : ∀ V : C, (Stacks.SheafOfModules.HasGlobalPresentation (M.over V)) → (Stacks.SheafOfModules.HasGlobalPresentation (N.over V)) →
+      (Stacks.SheafOfModules.HasGlobalPresentation (T.over V))) :
+    (IsQuasicoherentOnSite T) :=
   IsQuasicoherentOnSite.of_hasGlobalPresentation_pair_of_coverDense (𝟭 C)
     (fun U => J.superset_covering (fun _ f _ => Presieve.in_coverByImage (𝟭 C) f) (J.top_mem U))
     hM hN h
@@ -304,8 +306,9 @@ theorem exact_val_app_cokernel_π {M N : SheafOfModules.{m} R} (f : M ⟶ N)
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Cokernels of `𝒪_F`-modules exist.**  A morphism of sheaves of modules on the small étale
@@ -373,14 +376,14 @@ presentations, so does the restriction of the cokernel.  Everything else is disc
 cover density of the affine charts.  See the implementation notes for why `hlocal` is not formal
 and why no `@[stacks]` attribute is claimed. -/
 theorem isQuasicoherentOnSite_cokernel_of_affineCharts {M N : Modules.{u, u} B S hS F hF}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] (f : M ⟶ N)
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite N)] (f : M ⟶ N)
     (hlocal : ∀ V : (smallEtaleRingedSite B S hS F hF).C, IsAffineChart B S hS F V →
-      (M.over V).HasGlobalPresentation → (N.over V).HasGlobalPresentation →
-        ((cokernel f).over V).HasGlobalPresentation) :
-    (cokernel f).IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over V)) → (Stacks.SheafOfModules.HasGlobalPresentation (N.over V)) →
+        (Stacks.SheafOfModules.HasGlobalPresentation ((cokernel f).over V))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel f)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_hasGlobalPresentation_pair_of_coverDense
     (AffineEtale.inclusion B S hS F) (coverByImage_affineEtaleInclusion_mem B S hS F hF)
-    ‹M.IsQuasicoherentOnSite› ‹N.IsQuasicoherentOnSite›
+    ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite M)› ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite N)›
     fun W => hlocal _ W.property
 
 /-- **The cokernel of a morphism of quasi-coherent `𝒪_F`-modules is quasi-coherent, granted the
@@ -389,13 +392,13 @@ local cokernel step.**  The form of
 is asked of every étale chart; it is the weaker of the two statements, and is recorded because it
 is the shape of the statement of Stacks 03M1. -/
 theorem isQuasicoherentOnSite_cokernel {M N : Modules.{u, u} B S hS F hF}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] (f : M ⟶ N)
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite N)] (f : M ⟶ N)
     (hlocal : ∀ V : (smallEtaleRingedSite B S hS F hF).C,
-      (M.over V).HasGlobalPresentation → (N.over V).HasGlobalPresentation →
-        ((cokernel f).over V).HasGlobalPresentation) :
-    (cokernel f).IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over V)) → (Stacks.SheafOfModules.HasGlobalPresentation (N.over V)) →
+        (Stacks.SheafOfModules.HasGlobalPresentation ((cokernel f).over V))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel f)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_hasGlobalPresentation_pair
-    ‹M.IsQuasicoherentOnSite› ‹N.IsQuasicoherentOnSite› hlocal
+    ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite M)› ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite N)› hlocal
 
 /-! ### The second route: through the base change criterion -/
 
@@ -423,12 +426,12 @@ as much about them as `AlgebraicGeometry.Space.isQuasicoherentOnSite_cokernel_of
 theorem isQuasicoherentOnSite_cokernel_of_isCartesian {M N : Modules.{u, u} B S hS F hF}
     (f : M ⟶ N) (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
     (hpi : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective ((cokernel.π f).val.app (Opposite.op U)))
     (him : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective ((Abelian.factorThruImage f).val.app (Opposite.op U))) :
-    (cokernel f).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel f)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_cokernel f (cokernel.π f) hpi
       (fun U hU => SheafOfModules.exact_val_app_cokernel_π f (Opposite.op U) (him U hU)) hM hN)
@@ -468,19 +471,20 @@ here, so `hpi` is the genuinely open input and the one bespoke to this clause.
 Contrast `AlgebraicGeometry.Space.isQuasicoherentOnSite_cokernel_of_affineCharts`, which needs
 no cohomological input but owes the presentation step `hlocal` instead. -/
 theorem isQuasicoherentOnSite_cokernel_of_h03DX {M N : Modules.{u, u} B S hS F hF}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] (f : M ⟶ N)
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite N)] (f : M ⟶ N)
     (h03DX : ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G)
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → IsCartesianOnAffineCharts G)
     (hpi : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective ((cokernel.π f).val.app (Opposite.op U)))
     (him : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Function.Surjective ((Abelian.factorThruImage f).val.app (Opposite.op U))) :
-    (cokernel f).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel f)) :=
   isQuasicoherentOnSite_cokernel_of_isCartesian B S hS F hF f
-    (h03DX M ‹M.IsQuasicoherentOnSite›) (h03DX N ‹N.IsQuasicoherentOnSite›) hpi him
+    (h03DX M ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite M)›) (h03DX N ‹(Stacks.SheafOfModules.IsQuasicoherentOnSite N)›) hpi him
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

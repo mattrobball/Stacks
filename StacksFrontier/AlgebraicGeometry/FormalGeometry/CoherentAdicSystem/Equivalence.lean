@@ -72,7 +72,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -230,7 +230,7 @@ public theorem coherentSystem_completedGlobalSections_finite
       (AdicCompletion I (limit (globalSectionsSystem F) : ModuleCat Γ(X, ⊤))) := by
   let G := globalSectionsSystem F
   have hI : I.FG := I.fg_of_isNoetherianRing
-  have hcoh : (F.obj.obj (op 0)).IsCoherent := F.property.1 0
+  have hcoh : (Root.SheafOfModules.IsCoherent (F.obj.obj (op 0))) := F.property.1 0
   have hfin : Module.Finite Γ(X, ⊤) (G.obj (op 0)) :=
     coherentAdicTerm_finiteSections X (F.obj.obj (op 0))
   exact finite_adicCompletion_of_finite_reduction hI (limit G : ModuleCat Γ(X, ⊤))

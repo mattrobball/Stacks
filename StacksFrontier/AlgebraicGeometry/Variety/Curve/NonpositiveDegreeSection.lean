@@ -58,9 +58,10 @@ The elided prefix throughout is `AlgebraicGeometry`.
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules (nonvanishingLocus nonvanishingOpen sectionsOfTop
   modulePullbackSection)
 open Stacks.SheafOfModules.TensorStalkRingedSpace (grpGerm grpStalk ringStalk)
@@ -68,12 +69,13 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace (grpGerm grpStalk ringStalk)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Elementary facts about the nonvanishing locus of a global section -/
 
 section Locus
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The two spellings of the nonvanishing locus agree.** The locus computed in the stalk
 module of [Stacks, Tag 01CB] for the compatible family of restrictions of a global section `s` is
@@ -103,7 +105,7 @@ theorem eval_top_ne_zero_of_mem_nonvanishingLocus (L : X.Modules) (s : L.section
 
 /-- **On a reduced scheme the nonvanishing locus of a nonzero global section of an invertible
 module is nonempty.** -/
-theorem nonempty_nonvanishingLocus_of_ne_zero [IsReduced X] (L : X.Modules)
+theorem nonempty_nonvanishingLocus_of_ne_zero [AlgebraicGeometry.IsReduced X] (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (s : Γ(L, ⊤)) (hs : s ≠ 0) :
     (nonvanishingLocus (X := X.toRingedSpace) L (sectionsOfTop L s)).Nonempty := by
   rw [nonvanishingLocus_sectionsOfTop_eq, ← Set.ne_empty_iff_nonempty]
@@ -119,7 +121,7 @@ theorem nonempty_nonvanishingLocus_of_ne_zero [IsReduced X] (L : X.Modules)
       rfl
     rw [show L.presheaf.map (homOfLE (le_top (a := V x))).op s
         = Stacks.NonvanishingOpen.trivTop t s • Stacks.NonvanishingOpen.basis t from
-      Stacks.NonvanishingOpen.eq_triv_smul_basis t _, (basicOpen_eq_bot_iff _).mp hb, zero_smul]
+      Stacks.NonvanishingOpen.eq_triv_smul_basis t _, (AlgebraicGeometry.basicOpen_eq_bot_iff _).mp hb, zero_smul]
   refine hs (TopCat.Sheaf.eq_of_locally_eq'
     ((SheafOfModules.toSheaf X.ringCatSheaf).obj L) V ⊤ (fun x => homOfLE le_top)
     (by rw [hV]) s 0 fun x => ?_)
@@ -156,7 +158,7 @@ end Locus
 integral scheme of dimension at most one over `k`, a nonzero global section of an invertible
 module which vanishes at some point forces the degree of that module to be positive. -/
 def VanishingSectionDegreePos (k : Type u) [Field k] : Prop :=
-  ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of k)) (hg : IsProper g) (_ : IsIntegral Y)
+  ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (hg : AlgebraicGeometry.IsProper g) (_ : AlgebraicGeometry.IsIntegral Y)
     (hd : topologicalKrullDim (Y : Type u) ≤ 1) (M : Y.Modules)
     (hM : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M) (t : M.sections),
     t.eval (op ⊤) ≠ 0 →
@@ -171,7 +173,7 @@ theorem vanishingSectionDegreePos (k : Type u) [Field k] : VanishingSectionDegre
 
 /-! ### Stacks Tag 0E22 -/
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 /-- **An irreducible component meeting the nonvanishing locus of a global section is contained in
 it**, provided the degree of the module on that component is nonpositive. -/
@@ -181,33 +183,33 @@ theorem subset_nonvanishingLocus_of_mem_nonvanishingLocus
     {C : Set X} (hC : C ∈ irreducibleComponents (X : Type u))
     (hdeg :
       haveI : SheafOfModules.IsInvertible
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subscheme.presheaf
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subscheme.ringCatSheaf.property
           ((RingedSpaceModuleAdjunction.modulePullback
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι.toLRSHom.toShHom).obj
             L) :=
         RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme _ L
       invertibleCurveDegree k
-          ((Scheme.IdealSheafData.vanishingIdeal
+          ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι ≫ f)
           ((StacksTag09NX.topologicalKrullDim_le_of_isClosedImmersion
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι).trans hdim)
           ((RingedSpaceModuleAdjunction.modulePullback
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι.toLRSHom.toShHom).obj
             L) ≤ 0)
     (s : L.sections) {x : X} (hxC : x ∈ C)
     (hx : x ∈ nonvanishingLocus (X := X.toRingedSpace) L s) :
     C ⊆ nonvanishingLocus (X := X.toRingedSpace) L s := by
   set I : X.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩
   have hrange : Set.range I.subschemeι = C :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
-  have hint : IsIntegral I.subscheme :=
+  have hint : AlgebraicGeometry.IsIntegral I.subscheme :=
     StacksTag09NX.isIntegral_subscheme_vanishingIdeal_of_isIrreducible _ hC.1
   have hMinv : SheafOfModules.IsInvertible I.subscheme.presheaf I.subscheme.ringCatSheaf.property
       ((RingedSpaceModuleAdjunction.modulePullback I.subschemeι.toLRSHom.toShHom).obj L) :=
@@ -235,29 +237,29 @@ theorem subset_nonvanishingLocus_of_mem_nonvanishingLocus
 equidimensional of dimension one, and let `ℒ` be an invertible `𝒪_X`-module whose restriction to
 every irreducible component of `X` has degree `≤ 0`. Then either `H⁰(X, ℒ) = 0` or `ℒ ≅ 𝒪_X`. -/
 @[stacks 0E22]
-theorem subsingleton_globalSections_or_isTrivial_of_invertibleCurveDegree_nonpos [IsReduced X]
+theorem subsingleton_globalSections_or_isTrivial_of_invertibleCurveDegree_nonpos [AlgebraicGeometry.IsReduced X]
     [ConnectedSpace X] (_hequi : TopologicalSpace.Equidimensional (X : Type u))
     (hdim : topologicalKrullDim (X : Type u) = 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : ∀ (C : Set X) (hC : C ∈ irreducibleComponents (X : Type u)),
       haveI : SheafOfModules.IsInvertible
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subscheme.presheaf
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subscheme.ringCatSheaf.property
           ((RingedSpaceModuleAdjunction.modulePullback
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι.toLRSHom.toShHom).obj
             L) :=
         RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme _ L
       invertibleCurveDegree k
-          ((Scheme.IdealSheafData.vanishingIdeal
+          ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι ≫ f)
           ((StacksTag09NX.topologicalKrullDim_le_of_isClosedImmersion
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι).trans hdim.le)
           ((RingedSpaceModuleAdjunction.modulePullback
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩).subschemeι.toLRSHom.toShHom).obj
             L) ≤ 0) :
     Subsingleton Γ(L, ⊤) ∨ SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.property L := by
@@ -281,10 +283,10 @@ theorem subsingleton_globalSections_or_isTrivial_of_invertibleCurveDegree_nonpos
     fun x C hC hxC hxU => subset_nonvanishingLocus_of_mem_nonvanishingLocus k f hdim.le L hC
       (hdeg C hC) sf hxC hxU
   have hfin : (irreducibleComponents (X : Type u)).Finite := by
-    have _ : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
-    have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    have _ : IsNoetherian X := {}
-    exact finite_irreducibleComponents_of_isNoetherian
+    have _ : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+    have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+    have _ : AlgebraicGeometry.IsNoetherian X := {}
+    exact AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   have hUeq : U = ⋃₀ {C | C ∈ irreducibleComponents (X : Type u) ∧ C ⊆ U} := by
     refine Set.Subset.antisymm (fun x hx => ?_) (fun x hx => ?_)
     · obtain ⟨C, hC, hxC⟩ := Set.mem_sUnion.mp
@@ -302,3 +304,4 @@ theorem subsingleton_globalSections_or_isTrivial_of_invertibleCurveDegree_nonpos
 end AlgebraicGeometry
 
 end
+end Stacks

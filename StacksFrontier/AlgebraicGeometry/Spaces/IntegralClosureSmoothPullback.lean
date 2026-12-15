@@ -162,8 +162,8 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### Smoothness of the chart rings of an affine chart diagram -/
 
@@ -171,29 +171,29 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 algebra over the chart ring of its target.**  The vertical scheme morphism of a chart diagram
 over `f` is smooth when `f` is, and a smooth morphism of affine schemes is a smooth ring map on
 global sections. -/
-theorem smooth_chartDiagramRestrict (f : Y ⟶ X) (hf : IsSmooth B S hS f.hom)
-    (d : ChartDiagram B S hS Y.obj X.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
-    (chartDiagramRestrict B S hS f d).Smooth := by
-  let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
-    ((SmallEtale.toOver B S hS Y.obj).obj d.U)) := hU
-  let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
-    ((SmallEtale.toOver B S hS X.obj).obj d.V)) := hV
-  have hg : Smooth ((BigFppfOver.toScheme B S hS).map d.g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.smooth_chartDiagramRestrict (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.Space.IsSmooth B S hS f.hom)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS Y.obj X.obj f.hom)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.V)) :
+    (Stacks.AlgebraicGeometry.Space.chartDiagramRestrict B S hS f d).Smooth := by
+  let _ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj d.U)) := hU
+  let _ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj d.V)) := hV
+  have hg : Smooth ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map d.g) :=
     hf _ _ _ _ d.g d.U.property d.V.property d.comm.symm
-  exact HasRingHomProperty.appTop (P := @Smooth) ((BigFppfOver.toScheme B S hS).map d.g) hg
+  exact HasRingHomProperty.appTop (P := @Smooth) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map d.g) hg
 
 /-- The chart ring of the source of an affine chart diagram over a smooth morphism, as a smooth
 algebra over the chart ring of its target. -/
-theorem smooth_chartDiagramAlgebra (f : Y ⟶ X) (hf : IsSmooth B S hS f.hom)
-    (d : ChartDiagram B S hS Y.obj X.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
-    letI := chartDiagramAlgebra B S hS f d
-    Algebra.Smooth (chartRing B S hS X.obj X.property d.V) (chartRing B S hS Y.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.smooth_chartDiagramAlgebra (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.Space.IsSmooth B S hS f.hom)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS Y.obj X.obj f.hom)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.V)) :
+    letI := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS f d
+    Algebra.Smooth (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj
         Y.property d.U) :=
-  (smooth_chartDiagramRestrict B S hS f hf d hU hV).toAlgebra
+  (Stacks.AlgebraicGeometry.Space.smooth_chartDiagramRestrict B S hS f hf d hU hV).toAlgebra
 
 /-! ### Integral closure under a smooth base change, through two presentations -/
 
@@ -264,7 +264,7 @@ namespace AlgebraicGeometry.Space
 namespace AlgebraSheaf
 
 variable {B S hS}
-variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-! ### Comparing two subalgebras of an algebra sheaf -/
 
@@ -273,14 +273,14 @@ algebra sheaf, the second a monomorphism, is an isomorphism of algebra sheaves o
 
 The structure-algebra maps are carried along because the monomorphism is injective on the
 sections over each chart and both triangles commute. -/
-theorem exists_iso_of_right_iso {A C H : AlgebraSheaf.{u, u} B S hS F hF}
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.exists_iso_of_right_iso {A C H : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF}
     (i : A ⟶ H) (j : C ⟶ H) [Mono j.right] (e : A.right ≅ C.right)
     (he : e.hom ≫ j.right = i.right) : ∃ e' : A ≅ C, e'.hom ≫ j = i := by
-  have hj (U : (SmallEtale B S hS F)ᵒᵖ) :
+  have hj (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ) :
       Function.Injective ((j.right.hom.app U).hom) :=
     Stacks.Sites.injective_app_of_mono _ j.right _
-  have ecomm (U : (SmallEtale B S hS F)ᵒᵖ)
-      (r : (structureSheaf B S hS F hF).obj.obj U) :
+  have ecomm (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ)
+      (r : (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj.obj U) :
       (e.hom.hom.app U).hom (A.algebraMap U r) = C.algebraMap U r := by
     refine hj U ?_
     have hcomp := congrArg
@@ -288,8 +288,8 @@ theorem exists_iso_of_right_iso {A C H : AlgebraSheaf.{u, u} B S hS F hF}
     have hcomp' : (j.right.hom.app U).hom ((e.hom.hom.app U).hom (A.algebraMap U r)) =
         H.algebraMap U r := by simpa using hcomp.trans (i.comm U r)
     exact hcomp'.trans (j.comm U r).symm
-  have einvcomm (U : (SmallEtale B S hS F)ᵒᵖ)
-      (r : (structureSheaf B S hS F hF).obj.obj U) :
+  have einvcomm (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ)
+      (r : (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF).obj.obj U) :
       (e.inv.hom.app U).hom (C.algebraMap U r) = A.algebraMap U r := by
     have hbij : Function.Bijective ((e.hom.hom.app U).hom) :=
       (ConcreteCategory.isIso_iff_bijective _).mp inferInstance
@@ -299,8 +299,8 @@ theorem exists_iso_of_right_iso {A C H : AlgebraSheaf.{u, u} B S hS F hF}
       congrArg (fun q : C.right ⟶ C.right => (q.hom.app U).hom (C.algebraMap U r))
         e.inv_hom_id
     exact hleft.trans (ecomm U r).symm
-  refine ⟨⟨⟨e.hom, ecomm⟩, ⟨e.inv, einvcomm⟩, Hom.ext e.hom_inv_id, Hom.ext e.inv_hom_id⟩, ?_⟩
-  exact Hom.ext he
+  refine ⟨⟨⟨e.hom, ecomm⟩, ⟨e.inv, einvcomm⟩, Stacks.AlgebraicGeometry.Space.AlgebraSheaf.Hom.ext e.hom_inv_id, Stacks.AlgebraicGeometry.Space.AlgebraSheaf.Hom.ext e.inv_hom_id⟩, ?_⟩
+  exact Stacks.AlgebraicGeometry.Space.AlgebraSheaf.Hom.ext he
 
 /-- **Two subalgebras of an algebra sheaf with the same sections locally are isomorphic over
 it.**  If `i` and `j` are monomorphisms of the underlying sheaves of rings with the same image
@@ -310,11 +310,11 @@ as algebra sheaves over the common target.
 Both projections of the fibre product of `i` and `j` are isomorphisms, by
 `Stacks.Sites.isIso_pullback_fst_of_locally_range_subset` applied in both directions, so the
 composite of one with the inverse of the other is the required isomorphism. -/
-theorem exists_iso_of_locally_range_eq {A C H : AlgebraSheaf.{u, u} B S hS F hF}
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.exists_iso_of_locally_range_eq {A C H : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF}
     (i : A ⟶ H) (j : C ⟶ H) [Mono i.right] [Mono j.right]
-    (hr : ∀ U : SmallEtale B S hS F, ∃ R : Presieve U,
-      Sieve.generate R ∈ SmallEtale.topology B S hS F U ∧
-        ∀ (V : SmallEtale B S hS F) (g : V ⟶ U), R g →
+    (hr : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F, ∃ R : Presieve U,
+      Sieve.generate R ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F U ∧
+        ∀ (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (g : V ⟶ U), R g →
           Set.range ((i.right.hom.app (op V)).hom) =
             Set.range ((j.right.hom.app (op V)).hom)) :
     ∃ e : A ≅ C, e.hom ≫ j = i := by
@@ -324,24 +324,24 @@ theorem exists_iso_of_locally_range_eq {A C H : AlgebraSheaf.{u, u} B S hS F hF}
       ⟨R U, hR U, fun V g hg => (hrange U V g hg).le⟩
   have hsnd : IsIso (pullback.snd i.right j.right) := by
     have := Stacks.Sites.isIso_pullback_fst_of_locally_range_subset
-      (SmallEtale.topology B S hS F) j.right i.right fun U =>
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) j.right i.right fun U =>
         ⟨R U, hR U, fun V g hg => (hrange U V g hg).symm.le⟩
     rw [← pullbackSymmetry_hom_comp_fst]
     infer_instance
-  refine exists_iso_of_right_iso i j
+  refine Stacks.AlgebraicGeometry.Space.AlgebraSheaf.exists_iso_of_right_iso i j
     ((asIso (pullback.fst i.right j.right)).symm ≪≫ asIso (pullback.snd i.right j.right)) ?_
   simp only [Iso.trans_hom, Iso.symm_hom, asIso_inv, asIso_hom]
   rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]
 
 /-- The map on sections over a chart induced by a morphism of algebra sheaves, as a morphism of
 algebras over the chart ring. -/
-private noncomputable def sectionsAlgHom {A C : AlgebraSheaf.{u, u} B S hS F hF} (φ : A ⟶ C)
-    (U : SmallEtale B S hS F) :
-    letI := chartSectionsAlgebra A U
-    letI := chartSectionsAlgebra C U
-    A.right.obj.obj (op U) →ₐ[chartRing B S hS F hF U] C.right.obj.obj (op U) :=
-  letI := chartSectionsAlgebra A U
-  letI := chartSectionsAlgebra C U
+private noncomputable def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sectionsAlgHom {A C : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF} (φ : A ⟶ C)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra C U
+    A.right.obj.obj (op U) →ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U] C.right.obj.obj (op U) :=
+  letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A U
+  letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra C U
   { __ := (φ.right.hom.app (op U)).hom
     commutes' := φ.comm (op U) }
 
@@ -349,7 +349,7 @@ end AlgebraSheaf
 
 /-! ### The affine-chart tensor presentation of an algebra pullback -/
 
-variable (B S hS) {X Y : AlgebraicSpaces B S hS}
+variable (B S hS) {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The affine-chart tensor presentation of the algebra pullback along `f`.**  Over every
 diagram of affine étale charts over `f`, the sections of `f^*A` over the chart of `Y` are the
@@ -359,25 +359,25 @@ with a morphism of algebra sheaves on `X`.
 This is Descent, Proposition 03DX(2) read across `f`, the algebra counterpart of
 `AlgebraicGeometry.Space.IsCartesianOnAffineChartDiagrams`; it is Stacks 03GA for algebras, which
 this library does not prove, and it is therefore carried as a hypothesis. -/
-def HasAffineTensorPresentation (f : Y ⟶ X) : Prop :=
-  ∀ {A C : AlgebraSheaf.{u, u} B S hS X.obj X.property} (φ : A ⟶ C)
-    (d : ChartDiagram B S hS Y.obj X.obj f.hom),
-    IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-    IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
-      letI := chartDiagramAlgebra B S hS f d
-      letI := chartSectionsAlgebra A d.V
-      letI := chartSectionsAlgebra C d.V
-      letI := chartSectionsAlgebra ((algebraPullback B S hS f).obj A) d.U
-      letI := chartSectionsAlgebra ((algebraPullback B S hS f).obj C) d.U
-      ∃ (eA : TensorProduct (chartRing B S hS X.obj X.property d.V)
-          (chartRing B S hS Y.obj Y.property d.U)
-                (A.right.obj.obj (op d.V)) ≃ₐ[chartRing B S hS Y.obj Y.property d.U]
-              ((algebraPullback B S hS f).obj A).right.obj.obj (op d.U))
-        (eC : TensorProduct (chartRing B S hS X.obj X.property d.V)
-            (chartRing B S hS Y.obj Y.property d.U)
-                (C.right.obj.obj (op d.V)) ≃ₐ[chartRing B S hS Y.obj Y.property d.U]
-              ((algebraPullback B S hS f).obj C).right.obj.obj (op d.U)),
-        ∀ a, (((algebraPullback B S hS f).map φ).right.hom.app (op d.U)).hom (eA (1 ⊗ₜ a)) =
+def _root_.Stacks.AlgebraicGeometry.Space.HasAffineTensorPresentation (f : Y ⟶ X) : Prop :=
+  ∀ {A C : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS X.obj X.property} (φ : A ⟶ C)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS Y.obj X.obj f.hom),
+    IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.U) →
+    IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.V) →
+      letI := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS f d
+      letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A d.V
+      letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra C d.V
+      letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra ((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).obj A) d.U
+      letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra ((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).obj C) d.U
+      ∃ (eA : TensorProduct (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property d.V)
+          (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.U)
+                (A.right.obj.obj (op d.V)) ≃ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.U]
+              ((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).obj A).right.obj.obj (op d.U))
+        (eC : TensorProduct (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property d.V)
+            (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.U)
+                (C.right.obj.obj (op d.V)) ≃ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.U]
+              ((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).obj C).right.obj.obj (op d.U)),
+        ∀ a, (((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).map φ).right.hom.app (op d.U)).hom (eA (1 ⊗ₜ a)) =
           eC (1 ⊗ₜ ((φ.right.hom.app (op d.V)).hom a))
 
 /-! ### The sections of the pulled-back integral closure over an affine chart diagram -/
@@ -387,36 +387,36 @@ integral-closure inclusion is injective with image the integral closure.**  The 
 `Y` is a smooth algebra over the chart ring of `X`, the sections of `A'` over the chart of `X`
 are the integral closure there by Stacks 0820, and the two tensor presentations turn Stacks 03GG
 into the assertion over the chart of `Y`. -/
-theorem algebraPullback_integralClosure_affine_range (f : Y ⟶ X)
-    (hf : IsSmooth B S hS f.hom) (hpres : HasAffineTensorPresentation B S hS f)
-    (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
-    (d : ChartDiagram B S hS Y.obj X.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
-    letI := chartSectionsAlgebra ((algebraPullback B S hS f).obj A) d.U
-    Function.Injective ((((algebraPullback B S hS f).map
-          (AlgebraSheaf.integralClosureInclusion A)).right.hom.app (op d.U)).hom) ∧
-      Set.range ((((algebraPullback B S hS f).map
-          (AlgebraSheaf.integralClosureInclusion A)).right.hom.app (op d.U)).hom) =
-        (integralClosure (chartRing B S hS Y.obj Y.property d.U)
-          (((algebraPullback B S hS f).obj A).right.obj.obj (op d.U)) : Set _) := by
-  let _ := chartDiagramAlgebra B S hS f d
-  let _ := chartSectionsAlgebra A d.V
-  let _ := chartSectionsAlgebra (AlgebraSheaf.integralClosureSheaf A) d.V
-  let _ := chartSectionsAlgebra ((algebraPullback B S hS f).obj A) d.U
-  let _ := chartSectionsAlgebra
-    ((algebraPullback B S hS f).obj (AlgebraSheaf.integralClosureSheaf A)) d.U
-  have _ := smooth_chartDiagramAlgebra B S hS f hf d hU hV
-  obtain ⟨eD, eA, he⟩ := hpres (AlgebraSheaf.integralClosureInclusion A) d hU hV
-  have _ := AlgebraSheaf.mono_integralClosureInclusion_right A
-  have hr : Set.range (AlgebraSheaf.sectionsAlgHom (AlgebraSheaf.integralClosureInclusion A) d.V) =
-      (integralClosure (chartRing B S hS X.obj X.property d.V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.algebraPullback_integralClosure_affine_range (f : Y ⟶ X)
+    (hf : Stacks.AlgebraicGeometry.Space.IsSmooth B S hS f.hom) (hpres : Stacks.AlgebraicGeometry.Space.HasAffineTensorPresentation B S hS f)
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS Y.obj X.obj f.hom)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.V)) :
+    letI := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra ((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).obj A) d.U
+    Function.Injective ((((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).map
+          (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A)).right.hom.app (op d.U)).hom) ∧
+      Set.range ((((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).map
+          (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A)).right.hom.app (op d.U)).hom) =
+        (integralClosure (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.U)
+          (((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).obj A).right.obj.obj (op d.U)) : Set _) := by
+  let _ := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS f d
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A d.V
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureSheaf A) d.V
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra ((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).obj A) d.U
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra
+    ((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureSheaf A)) d.U
+  have _ := Stacks.AlgebraicGeometry.Space.smooth_chartDiagramAlgebra B S hS f hf d hU hV
+  obtain ⟨eD, eA, he⟩ := hpres (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A) d hU hV
+  have _ := Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mono_integralClosureInclusion_right A
+  have hr : Set.range (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sectionsAlgHom (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A) d.V) =
+      (integralClosure (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property d.V)
           (A.right.obj.obj (op d.V)) : Set _) :=
-    AlgebraSheaf.range_integralClosureInclusion_app_eq_integralClosure' A hA d.V hV
+    Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_integralClosureInclusion_app_eq_integralClosure' A hA d.V hV
   exact Stacks.injective_and_range_eq_integralClosure_of_tensor
-    (AlgebraSheaf.sectionsAlgHom (AlgebraSheaf.integralClosureInclusion A) d.V)
-    (Stacks.Sites.injective_app_of_mono _ (AlgebraSheaf.integralClosureInclusion A).right _)
-    hr eD eA (AlgebraSheaf.sectionsAlgHom
-      ((algebraPullback B S hS f).map (AlgebraSheaf.integralClosureInclusion A)) d.U) he
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sectionsAlgHom (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A) d.V)
+    (Stacks.Sites.injective_app_of_mono _ (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right _)
+    hr eD eA (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.sectionsAlgHom
+      ((Stacks.AlgebraicGeometry.Space.algebraPullback B S hS f).map (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A)) d.U) he
 
 end AlgebraicGeometry.Space

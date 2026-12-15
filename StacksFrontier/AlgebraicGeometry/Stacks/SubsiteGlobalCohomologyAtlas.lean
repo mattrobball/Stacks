@@ -36,15 +36,17 @@ subcategory whose 1-morphism `(Sch/U) ⟶ 𝒳` is smooth and surjective, is
 * [Stacks Project, Tag 0GR0](https://stacks.math.columbia.edu/tag/0GR0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A smooth surjective object -/
 
@@ -55,18 +57,18 @@ theorem isSurjective_objectMorphism_schemeStack_id (U : BigFppfOver B S hS) :
         (objectMorphism B S hS (schemeStack.{u, w} B S hS U).val
           (Functor.Fiber.mk (a := Over.mk (𝟙 U)) rfl)) :
       schemeStack.{u, w} B S hS U ⟶ schemeStack.{u, w} B S hS U) := by
-  refine isSurjective_of_isSurjective_representingMap B S hS (yoneda.obj U) (yoneda.obj U)
+  refine isSurjective_of_isSurjective_representingMap B S hS (CategoryTheory.yoneda.obj U) (CategoryTheory.yoneda.obj U)
     (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) _ ?_
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) _ ?_
   have heq := representingMap_eq_yoneda_map_baseMap B S hS
-    (Functor.TwoYoneda.liftBased (Over.forget U)
-      (Functor.IsFiberedInGroupoids.over_forget U) (Over.mk (𝟙 U)).left
+    (CategoryTheory.Functor.TwoYoneda.liftBased (Over.forget U)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U) (Over.mk (𝟙 U)).left
       (Functor.Fiber.mk (a := Over.mk (𝟙 U)) rfl))
   rw [baseMapOfBasedFunctor_liftBased] at heq
   refine (congrArg (fun f => Space.IsSurjective B S hS f) heq).mpr ?_
   refine Space.isSurjective_yoneda_map B S hS _ ?_
-  change Surjective ((BigFppfOver.toScheme B S hS).map (𝟙 U))
+  change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (𝟙 U))
   rw [CategoryTheory.Functor.map_id]
   infer_instance
 
@@ -75,7 +77,7 @@ identifying that scheme with an equal one. -/
 theorem isSurjective_of_isSurjective_eqToHom_comp {𝒳 : AlgebraicStacks.{u, w} B S hS}
     {U V : BigFppfOver B S hS} (e : U = V) (g : schemeStack.{u, w} B S hS V ⟶ 𝒳)
     (hg : IsSurjective B S hS (Bicategory.InducedBicategory.mkHom
-      (Bicategory.InducedBicategory.mkHom (eqToHom (congrArg (fun Z : CatFiberedInGroupoids
+      (Bicategory.InducedBicategory.mkHom (eqToHom (congrArg (fun Z : CategoryTheory.CatFiberedInGroupoids
           (BigFppfOver B S hS) => Z.val) (congrArg (schemeFibredCategory B S hS) e))) ≫
         g.hom) : schemeStack.{u, w} B S hS U ⟶ 𝒳)) :
     IsSurjective B S hS g := by
@@ -218,3 +220,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

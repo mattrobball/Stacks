@@ -40,29 +40,31 @@ an isomorphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.TateMap (ChartBaseChange)
 
 
 /-- The sections over an affine open `V` of the pullback of a quasi-coherent module along a
 morphism mapping `V` into an affine open `U`, as the base change `Γ(V) ⊗_{Γ(U)} Γ(F, U)`. -/
-def pullbackSectionsTensorEquiv {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+def pullbackSectionsTensorEquiv {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
     [F.IsQuasicoherent] (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
     Γ(Y, V.val) ⊗[Γ(X, U.val)] Γ(F, U.val) ≃ₗ[Γ(Y, V.val)]
-      Γ((Scheme.Modules.pullback f).obj F, V.val) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V.val) :=
   letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
-  letI : Module Γ(X, U.val) Γ((Scheme.Modules.pullback f).obj F, V.val) :=
+  letI : Module Γ(X, U.val) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V.val) :=
     Module.compHom _ (algebraMap Γ(X, U.val) Γ(Y, V.val))
-  haveI : IsScalarTower Γ(X, U.val) Γ(Y, V.val) Γ((Scheme.Modules.pullback f).obj F, V.val) :=
+  haveI : IsScalarTower Γ(X, U.val) Γ(Y, V.val) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V.val) :=
     IsScalarTower.of_compHom _ _ _
-  let ρ : Γ(F, U.val) →ₗ[Γ(X, U.val)] Γ((Scheme.Modules.pullback f).obj F, V.val) :=
+  let ρ : Γ(F, U.val) →ₗ[Γ(X, U.val)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V.val) :=
     { toFun := Scheme.Modules.pullbackSection f F U.val V.val hVU
       map_add' := fun a b ↦ map_add (pullbackSectionHom f F U.val V.val hVU).hom a b
       map_smul' := fun r a ↦ pullbackSectionHom_smul f F U.val V.val hVU r a }
@@ -71,18 +73,18 @@ def pullbackSectionsTensorEquiv {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
 
 /-- `AlgebraicGeometry.TateMap.pullbackSectionsTensorEquiv` sends `t ⊗ s` to `t` times the
 pullback of `s`. -/
-theorem pullbackSectionsTensorEquiv_tmul {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+theorem pullbackSectionsTensorEquiv_tmul {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
     [F.IsQuasicoherent] (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val)
     (t : Γ(Y, V.val)) (s : Γ(F, U.val)) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
     pullbackSectionsTensorEquiv f F U V hVU (t ⊗ₜ s) =
       t • pullbackSectionHom f F U.val V.val hVU s := by
   let : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
-  let : Module Γ(X, U.val) Γ((Scheme.Modules.pullback f).obj F, V.val) :=
+  let : Module Γ(X, U.val) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V.val) :=
     Module.compHom _ (algebraMap Γ(X, U.val) Γ(Y, V.val))
-  have : IsScalarTower Γ(X, U.val) Γ(Y, V.val) Γ((Scheme.Modules.pullback f).obj F, V.val) :=
+  have : IsScalarTower Γ(X, U.val) Γ(Y, V.val) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V.val) :=
     IsScalarTower.of_compHom _ _ _
-  let ρ : Γ(F, U.val) →ₗ[Γ(X, U.val)] Γ((Scheme.Modules.pullback f).obj F, V.val) :=
+  let ρ : Γ(F, U.val) →ₗ[Γ(X, U.val)] Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V.val) :=
     { toFun := Scheme.Modules.pullbackSection f F U.val V.val hVU
       map_add' := fun a b ↦ map_add (pullbackSectionHom f F U.val V.val hVU).hom a b
       map_smul' := fun r a ↦ pullbackSectionHom_smul f F U.val V.val hVU r a }
@@ -91,7 +93,7 @@ theorem pullbackSectionsTensorEquiv_tmul {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X
 
 /-- `AlgebraicGeometry.TateMap.pullbackSectionsTensorEquiv` sends `1 ⊗ s` to the pullback of
 `s`. -/
-theorem pullbackSectionsTensorEquiv_one_tmul {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+theorem pullbackSectionsTensorEquiv_one_tmul {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
     [F.IsQuasicoherent] (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val)
     (s : Γ(F, U.val)) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
@@ -99,11 +101,11 @@ theorem pullbackSectionsTensorEquiv_one_tmul {X Y : Scheme.{u}} (f : Y ⟶ X) (F
       Scheme.Modules.pullbackSection f F U.val V.val hVU s :=
   (pullbackSectionsTensorEquiv_tmul f F U V hVU 1 s).trans (one_smul _ _)
 
-variable {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'}
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'}
 
 section towers
 
-variable {S T : Scheme.{u}} (g : S ⟶ T)
+variable {S T : AlgebraicGeometry.Scheme.{u}} (g : S ⟶ T)
 
 /-- Restricting after a map on sections over a pair of opens is a scalar tower. -/
 theorem isScalarTower_appLE_restrict {O : T.Opens} {W W' : S.Opens} (e : W ≤ g ⁻¹ᵁ O)
@@ -117,7 +119,7 @@ theorem isScalarTower_appLE_restrict {O : T.Opens} {W W' : S.Opens} (e : W ≤ g
   let : Algebra Γ(T, O) Γ(S, W') := (g.appLE O W' (h.trans e)).hom.toAlgebra
   refine IsScalarTower.of_algebraMap_eq' ?_
   change (g.appLE O W' _).hom = (S.presheaf.map (homOfLE h).op).hom.comp (g.appLE O W e).hom
-  rw [← CommRingCat.hom_comp, Scheme.Hom.appLE_map]
+  rw [← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appLE_map]
 
 /-- A map on sections after restricting is a scalar tower. -/
 theorem isScalarTower_restrict_appLE {O O' : T.Opens} {W : S.Opens} (h : O' ≤ O)
@@ -131,7 +133,7 @@ theorem isScalarTower_restrict_appLE {O O' : T.Opens} {W : S.Opens} (h : O' ≤ 
   let : Algebra Γ(T, O) Γ(S, W) := (g.appLE O W (e.trans (g.preimage_mono h))).hom.toAlgebra
   refine IsScalarTower.of_algebraMap_eq' ?_
   change (g.appLE O W _).hom = (g.appLE O' W e).hom.comp (T.presheaf.map (homOfLE h).op).hom
-  rw [← CommRingCat.hom_comp, Scheme.Hom.map_appLE]
+  rw [← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.map_appLE]
 
 end towers
 
@@ -248,7 +250,7 @@ theorem exists_common_refinement (k l : sq.Chart) (y : Y') (hyk : y ∈ k.V'.val
   obtain ⟨a, c, b, d, hac, hbd, hyb, hba, -⟩ := exists_common_basicOpen f k.U l.U k.V l.V k.hVU
     l.hVU (sq.cover y) (k.hV'V hyk) (l.hV'V hyl) ⊤ trivial
   have hx : sq.base (f' y) ∈ X.basicOpen a := by
-    rw [← Scheme.Hom.comp_apply, ← sq.w, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← sq.w, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hba hyb
   obtain ⟨a', c', hac', hya', hle'⟩ := Stacks.Discriminant.exists_common_basicOpen_le k.U' l.U'
     (k.U'.val ⊓ l.U'.val ⊓ sq.base ⁻¹ᵁ X.basicOpen a) inf_le_left (f' y)
@@ -296,7 +298,7 @@ theorem OpenBaseChangeSquare.exists_iso_of_chart (sq : OpenBaseChangeSquare f f'
     ∃ c : M ≅ N, ∀ (k : sq.Chart) (s : Γ(M, k.V'.val)), c.hom.app k.V'.val s = e k s := by
   refine exists_iso_of_basis (fun k : sq.Chart ↦ k.V'.val)
     sq.exists_chart_le e fun k l hlk s ↦ ?_
-  refine (Scheme.Modules.isSheaf N).section_ext fun y hy ↦ ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isSheaf N).section_ext fun y hy ↦ ?_
   obtain ⟨m, a, b, a', b', c, d, c', d', ha, hb, ha', hb', hc, hd, hc', hd', hym⟩ :=
     Chart.exists_common_refinement k l y (hlk hy) hy
   have hml : m.V'.val ≤ l.V'.val := hd' ▸ Y'.basicOpen_le d'
@@ -307,3 +309,4 @@ theorem OpenBaseChangeSquare.exists_iso_of_chart (sq : OpenBaseChangeSquare f f'
   exact he k m a b a' b' ha hb ha' hb' (hml.trans hlk) s
 
 end AlgebraicGeometry.TateMap
+end Stacks

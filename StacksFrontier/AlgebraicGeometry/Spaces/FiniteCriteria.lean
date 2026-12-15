@@ -127,15 +127,17 @@ quantified over pullback squares, which is checked square by square.
 * [Stacks Project, Tag 03ZP](https://stacks.math.columbia.edu/tag/03ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open subobjects of the site -/
 
@@ -159,11 +161,11 @@ theorem toScheme_map_openObjHom (U : BigFppfOver B S hS)
 named because instance search does not find it without
 `set_option backward.isDefEq.respectTransparency.types false`. -/
 theorem isZariskiLocalAtTarget_locallyOfFiniteType :
-    IsZariskiLocalAtTarget
-      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _
-    (@HasRingHomProperty.HasAffineProperty _ _
-      instHasRingHomPropertyLocallyOfFiniteTypeFiniteType)
+    AlgebraicGeometry.IsZariskiLocalAtTarget
+      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+    (@AlgebraicGeometry.HasRingHomProperty.HasAffineProperty _ _
+      AlgebraicGeometry.instHasRingHomPropertyLocallyOfFiniteTypeFiniteType)
 
 /-! ### The affine criterion -/
 
@@ -180,7 +182,7 @@ morphism with `P`, then the canonical represented base change of `f` along `g` i
 Only the target of the represented base change is cut up, so no hypothesis on `a` is needed:
 the affine opens of its scheme cover it, and `P` is Zariski-local at the target. -/
 theorem property_snd_of_affineOpens
-    (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtTarget P]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable f) {a : BigFppfOver B S hS}
     (g : yoneda.obj a ⟶ Y)
@@ -190,9 +192,9 @@ theorem property_snd_of_affineOpens
           IsPullback i (yoneda.map p) f (yoneda.map (openObjHom B S hS a V.val) ≫ g)) :
     P ((BigFppfOver.toScheme B S hS).map (hrep.snd g)) := by
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top
     (fun V : ((BigFppfOver.toScheme B S hS).obj a).affineOpens => V.val)
-    (iSup_affineOpens_eq_top _) fun V => ?_
+    (AlgebraicGeometry.iSup_affineOpens_eq_top _) fun V => ?_
   obtain ⟨W, p, i, hP, hpb⟩ := haff V
   have hsq := hrep.isPullback g
   -- the affine datum over `V` is the base change of the canonical square along `V`
@@ -208,7 +210,7 @@ theorem property_snd_of_affineOpens
   -- `yoneda` reflects it, `toScheme` preserves it, and `V` is where it lands
   have hsch := (IsPullback.of_map yoneda hw key).map (BigFppfOver.toScheme B S hS)
   rw [toScheme_map_openObjHom] at hsch
-  have hres := isPullback_morphismRestrict
+  have hres := AlgebraicGeometry.isPullback_morphismRestrict
     ((BigFppfOver.toScheme B S hS).map (hrep.snd g)) V.val
   refine (P.arrow_mk_iso_iff (Arrow.isoMk (hsch.flip.isoIsPullback _ _ hres)
     (Iso.refl _) ?_)).mp hP
@@ -223,10 +225,10 @@ holds for every object of the site.
 The affine test is a hypothesis rather than the predicate itself, so that the one proof serves
 both `AlgebraicGeometry.Space.IsFinite` and `AlgebraicGeometry.Space.IsIntegralHom`. -/
 theorem presheaf_inverseImage_of_isAffine_test
-    (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtTarget P]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable f)
-    (haff : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (haff : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ (ξ : yoneda.obj U ⟶ Y), ∃ (V : BigFppfOver B S hS) (p : V ⟶ U) (i : yoneda.obj V ⟶ X),
         P ((BigFppfOver.toScheme B S hS).map p) ∧ IsPullback i (yoneda.map p) f ξ) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f :=
@@ -242,20 +244,20 @@ of the site which is again affine, by a morphism with `P`.
 Affineness of the representing object is not an extra hypothesis: it follows from `P`, since
 a scheme affine over an affine scheme is affine. -/
 theorem isAffine_test_of_presheaf_inverseImage
-    (P : MorphismProperty Scheme.{u})
-    (hPaff : ∀ {A C : Scheme.{u}} (q : A ⟶ C), P q → IsAffineHom q)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hPaff : ∀ {A C : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ C), P q → AlgebraicGeometry.IsAffineHom q)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (ξ : yoneda.obj U ⟶ Y) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ U) (i : yoneda.obj V ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
         P ((BigFppfOver.toScheme B S hS).map p) ∧ IsPullback i (yoneda.map p) f ξ := by
   obtain ⟨V, p, i, hpb⟩ := hf.rep ξ
   have hP : P ((BigFppfOver.toScheme B S hS).map p) := hf.property ξ i p hpb
   have _ := hPaff _ hP
   have _ := hU
-  exact ⟨V, p, i, isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map p), hP, hpb⟩
+  exact ⟨V, p, i, AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map p), hP, hpb⟩
 
 end Criterion
 
@@ -270,7 +272,7 @@ on the big fppf site over `S` which is relatively representable and whose repres
 changes are finite morphisms of schemes is a finite morphism of algebraic spaces. -/
 theorem isFinite_of_presheaf_isFinite
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsFinite B S hS f :=
   fun U hU ξ => isAffine_test_of_presheaf_inverseImage _
@@ -283,12 +285,12 @@ the affine ones. -/
 theorem presheaf_isFinite_of_isFinite
     (hrep : yoneda.relativelyRepresentable f) (h : IsFinite B S hS f) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   have _ := isZariskiLocalAtTarget_isIntegralHom.{u}
   have _ := isZariskiLocalAtTarget_locallyOfFiniteType.{u}
-  have aux : ∀ (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P],
-      (∀ {A C : Scheme.{u}} (q : A ⟶ C), AlgebraicGeometry.IsFinite q → P q) →
+  have aux : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtTarget P],
+      (∀ {A C : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ C), AlgebraicGeometry.IsFinite q → P q) →
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f := by
     intro P _ hP
     refine presheaf_inverseImage_of_isAffine_test _ hrep fun U hU ξ => ?_
@@ -311,7 +313,7 @@ theorem isFinite_iff_representable_of_relativelyRepresentable
     IsFinite B S hS f ↔
       (yoneda.relativelyRepresentable f ∧
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f) :=
   ⟨fun h => ⟨hrep, presheaf_isFinite_of_isFinite f hrep h⟩,
     fun h => isFinite_of_presheaf_isFinite f h.2⟩
@@ -327,7 +329,7 @@ theorem isFinite_iff_representable_iff :
     (IsFinite B S hS f ↔
         (yoneda.relativelyRepresentable f ∧
           (MorphismProperty.inverseImage
-            (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+            (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf f)) ↔
       (IsFinite B S hS f → yoneda.relativelyRepresentable f) :=
   ⟨fun hiff hfin => (hiff.1 hfin).1,
@@ -340,7 +342,7 @@ represented base changes are integral morphisms of schemes is an integral morphi
 algebraic spaces. -/
 theorem isIntegralHom_of_presheaf_isIntegralHom
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsIntegralHom B S hS f := by
   intro Z hZ g
@@ -355,7 +357,7 @@ the affine ones. -/
 theorem presheaf_isIntegralHom_of_isIntegralHom
     (hrep : yoneda.relativelyRepresentable f) (h : IsIntegralHom B S hS f) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   have _ := isZariskiLocalAtTarget_isIntegralHom.{u}
   refine presheaf_inverseImage_of_isAffine_test _ hrep fun U hU ξ => ?_
@@ -370,7 +372,7 @@ theorem isIntegralHom_iff_representable_of_relativelyRepresentable
     IsIntegralHom B S hS f ↔
       (yoneda.relativelyRepresentable f ∧
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f) :=
   ⟨fun h => ⟨hrep, presheaf_isIntegralHom_of_isIntegralHom f hrep h⟩,
     fun h => isIntegralHom_of_presheaf_isIntegralHom f h.2⟩
@@ -382,7 +384,7 @@ theorem isIntegralHom_iff_representable_iff :
     (IsIntegralHom B S hS f ↔
         (yoneda.relativelyRepresentable f ∧
           (MorphismProperty.inverseImage
-            (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+            (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf f)) ↔
       (IsIntegralHom B S hS f → yoneda.relativelyRepresentable f) :=
   ⟨fun hiff hint => (hiff.1 hint).1,
@@ -394,3 +396,4 @@ end Conditions
 end AlgebraicGeometry.Space
 
 end
+end Stacks

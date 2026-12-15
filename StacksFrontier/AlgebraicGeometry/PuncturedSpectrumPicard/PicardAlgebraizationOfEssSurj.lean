@@ -72,7 +72,7 @@ theorem exists_completion_iso_of_forall_isCompletionNearClosed [IsNoetherianRing
       (W.ι.base ⁻¹' Set.range (Stacks.Algebraization.closedImmersion A f).base) ⊆
           (V : Set W.toScheme) ∧
         ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules V.toScheme.ringCatSheaf,
-          Scheme.Modules.IsFiniteLocallyFree G.obj ∧
+          AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G.obj ∧
           Nonempty (((Stacks.Algebraization.completionFunctor V.toScheme
               ((Stacks.Cohomology.FormalFunctions.baseIdealSheaf A (Ideal.span {f}) W.ι).comap
                 V.ι)).obj G).obj ≅
@@ -115,7 +115,7 @@ theorem picardColimitSurjective_of_forall_isCompletionNearClosed [IsNoetherianRi
   intro c₀
   obtain ⟨d, hd0, hd⟩ := exists_compatible_idealPowerStages A f hf hreg hvanish3 c₀
   let L := stageModules A f d hd
-  have hfreeL : ∀ n, Scheme.Modules.IsFiniteLocallyFree (L.obj n) :=
+  have hfreeL : ∀ n, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (L.obj n) :=
     fun n => isFiniteLocallyFree_classModule (d n)
   obtain ⟨V, hV, G, hG, ⟨e⟩⟩ := exists_completion_iso_of_forall_isCompletionNearClosed A f hf hES
     (Stacks.Divisors.puncturedSpectrum A) (principalLocalSituation_U A f hf).symm L.adicSystem

@@ -22,18 +22,20 @@ groupoids.
 * `AlgebraicGeometry.C1590Private.isSpecialSquareZeroTowerEffectiveOnClasses_of_objects`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Deformation.Artin
 open Deformation.Artin.SquareZeroTower
 
 universe u v w
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 section Classes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
 
 /-- **Effectivity of special towers of objects.** For every special tower `⋯ → R₁ → R₀` of
@@ -44,12 +46,12 @@ def SpecialTowerObjectsEffective : Prop :=
   ∀ (R : ℕ → Type u) [∀ n, CommRing (R n)] (f : ∀ n, R (n + 1) →+* R n),
     (∀ n, Function.Surjective (f n)) → (∀ n, RingHom.ker (toBase f n) ^ 2 = ⊥) →
     IsSpecialTower f →
-    ∀ (toS : Spec (.of (R 0)) ⟶ S) (hA : B.Contains (Spec (.of (R 0))))
+    ∀ (toS : AlgebraicGeometry.Spec (.of (R 0)) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of (R 0))))
     (Λ : AugmentedSiteRing (R 0) B S hS toS hA) (β : ∀ n, Λ.ring →+* R n)
     (hβ : ∀ n, (f n).comp (β (n + 1)) = β n) (hβ0 : β 0 = Λ.aug)
-    (hR : ∀ n, B.Contains (Spec (.of (R n)))) (y : ℕ → X)
+    (hR : ∀ n, B.Contains (AlgebraicGeometry.Spec (.of (R n)))) (y : ℕ → X)
     (_ : ∀ n, p.obj (y n) = (level f Λ β hβ hβ0 hR n).siteOver) (t : ∀ n, y n ⟶ y (n + 1)),
-    (∀ n, p.IsHomLift (transition f Λ β hβ hβ0 hR n).toHom.right (t n)) →
+    (∀ n, p.IsHomLift (SquareZeroTower.transition f Λ β hβ hβ0 hR n).toHom.right (t n)) →
     ∃ (ŷ : X) (_ : p.obj ŷ = (limitRing f Λ β hβ hβ0 hR).siteOver) (ψ : ∀ n, y n ⟶ ŷ),
       (∀ n, p.IsHomLift (limitProj f Λ β hβ hβ0 hR n).toHom.right (ψ n)) ∧
         ∀ n, t n ≫ ψ (n + 1) = ψ n
@@ -74,7 +76,7 @@ theorem under_hom_eq {C : Type*} [Category C] {Y : C} {A A' : Under Y} (h : A = 
   simp
 
 /-- **Special towers are effective on lift classes once they are effective on objects.** -/
-theorem isSpecialSquareZeroTowerEffectiveOnClasses_of_objects (hp : p.IsFiberedInGroupoids)
+theorem isSpecialSquareZeroTowerEffectiveOnClasses_of_objects (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (h : SpecialTowerObjectsEffective B S hS p) :
     IsSpecialSquareZeroTowerEffectiveOnClasses B S hS p hp := by
   intro R _ f hf hsq hsp toS hA Λ β hβ hβ0 hR _ x hx b hb
@@ -87,11 +89,11 @@ theorem isSpecialSquareZeroTowerEffectiveOnClasses_of_objects (hp : p.IsFiberedI
   have hhom : ∀ n, p.map (d n).val.hom ≫ eqToHom (hy n) =
       eqToHom hx ≫ (level f Λ β hβ hβ0 hR n).toAffine.arrow := fun n => under_hom_eq (d n).property
   have htr : ∀ n, ∃ τ : (d n).val.right ⟶ (d (n + 1)).val.right,
-      p.IsHomLift (transition f Λ β hβ hβ0 hR n).toHom.right τ ∧
+      p.IsHomLift (SquareZeroTower.transition f Λ β hβ hβ0 hR n).toHom.right τ ∧
         (d n).val.hom ≫ τ = (d (n + 1)).val.hom := by
     intro n
     obtain ⟨e, φ, hφ, hw, hmap⟩ := AugmentedSiteRing.representative_map p x hx hp
-      (transition f Λ β hβ hβ0 hR n).toHom (d (n + 1))
+      (SquareZeroTower.transition f Λ β hβ hβ0 hR n).toHom (d (n + 1))
     have hen : (Quotient.mk _ e : BasedSiteRing.classes p x hx (level f Λ β hβ hβ0 hR n)) =
         Quotient.mk _ (d n) := by
       rw [← hmap, hd, hd]
@@ -102,7 +104,7 @@ theorem isSpecialSquareZeroTowerEffectiveOnClasses_of_objects (hp : p.IsFiberedI
     have := hφ.toIsHomLift
     have : p.IsHomLift (𝟙 (level f Λ β hβ hβ0 hR n).toAffine.under.right) ι.inv.val.right := h1
     refine ⟨ι.inv.val.right ≫ φ, ?_, ?_⟩
-    · simpa using (inferInstance : p.IsHomLift (𝟙 _ ≫ (transition f Λ β hβ hβ0 hR n).toHom.right)
+    · simpa using (inferInstance : p.IsHomLift (𝟙 _ ≫ (SquareZeroTower.transition f Λ β hβ hβ0 hR n).toHom.right)
         (ι.inv.val.right ≫ φ))
     · rw [← Category.assoc, Under.w ι.inv.val, hw]
   choose τ hτ hτd using htr
@@ -133,3 +135,4 @@ end Classes
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

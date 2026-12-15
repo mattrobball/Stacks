@@ -50,13 +50,15 @@ on each quotient stage of `C^`, as in the proof of Stacks 0AR4.
 * [Stacks Project, Tag 0GCZ](https://stacks.math.columbia.edu/tag/0GCZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étaleness at a point of a spectrum -/
 
@@ -66,26 +68,26 @@ morphism of spectra of a ring map `φ : R → R'` is étale at a point `x`, then
 the morphism is étale, so `Spec R'_c ⟶ Spec R` is étale and `R'_c` is étale over `R`. -/
 theorem mem_etaleLocus_of_etaleAt_specMap {R R' : Type u} [CommRing R] [CommRing R']
     (φ : R →+* R') (x : PrimeSpectrum R')
-    (hx : EtaleAt (Spec.map (CommRingCat.ofHom φ)) x) :
+    (hx : EtaleAt (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) x) :
     letI : Algebra R R' := φ.toAlgebra
     x ∈ Algebra.etaleLocus R R' := by
   let : Algebra R R' := φ.toAlgebra
   obtain ⟨U, hxU, hU⟩ := exists_open_etale_of_etaleAt _ hx
   obtain ⟨_, ⟨_, ⟨c, rfl⟩, rfl⟩, hxc, hcU⟩ :=
     PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open hxU U.isOpen
-  let j := Spec.map (CommRingCat.ofHom (algebraMap R' (Localization.Away c)))
+  let j := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' (Localization.Away c)))
   have hrange : Set.range j ⊆ Set.range U.ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     intro y hy
     exact hcU (PrimeSpectrum.localization_away_comap_range (Localization.Away c) c ▸ hy)
-  let j' := IsOpenImmersion.lift U.ι j hrange
-  have hfac : j' ≫ U.ι = j := IsOpenImmersion.lift_fac _ _ _
-  have het : Etale (j ≫ Spec.map (CommRingCat.ofHom φ)) := by
+  let j' := AlgebraicGeometry.IsOpenImmersion.lift U.ι j hrange
+  have hfac : j' ≫ U.ι = j := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have het : AlgebraicGeometry.Etale (j ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
     rw [← hfac, Category.assoc]
     infer_instance
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp] at het
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp] at het
   have hE : ((algebraMap R' (Localization.Away c)).comp φ).Etale :=
-    (HasRingHomProperty.Spec_iff (P := @Etale)).mp het
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp het
   have hE' : (algebraMap R (Localization.Away c)).Etale := by
     rw [IsScalarTower.algebraMap_eq R R' (Localization.Away c)]
     exact hE
@@ -97,7 +99,7 @@ theorem mem_etaleLocus_of_etaleAt_specMap {R R' : Type u} [CommRing R] [CommRing
 
 section Affine
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `J`-adic topology on the `J`-adic completion `AdicCompletion J R`. -/
 local instance instTopologicalSpaceAdicCompletionCharts {R : Type u} [CommRing R] (J : Ideal R) :
@@ -116,8 +118,8 @@ theorem mono_completionToUpliftedSheaf (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 /-- On the quotient stage `Spec (R ⧸ K)` of the formal spectrum of `R`, the formal spectrum map of
 `χ : A^ → R` followed by `(Spec A)_{/V(I)} ⟶ Spec A` is the ring map `A → A^ → R ⧸ K`. -/
 theorem formalSpectrumInclusion_comp_formalSpectrumMap_comp_completionComparison {A R : Type u}
-    [CommRing A] [CommRing R] [TopologicalSpace R] (hA : B.Contains (Spec (.of A)))
-    (s : Spec (.of A) ⟶ S) (I : Ideal A) (hI : I.FG) [IsTopologicalRing (AdicCompletion I A)]
+    [CommRing A] [CommRing R] [TopologicalSpace R] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (s : AlgebraicGeometry.Spec (.of A) ⟶ S) (I : Ideal A) (hI : I.FG) [IsTopologicalRing (AdicCompletion I A)]
     [IsLinearTopology (AdicCompletion I A) (AdicCompletion I A)]
     (hwA : TopologicalRing.IsWeaklyAdmissible (AdicCompletion I A)) {E : QuotientSystem B S hS R}
     (χ : ContinuousHom (adicQuotientSystem B S hS hA s I hI) E)
@@ -129,7 +131,7 @@ theorem formalSpectrumInclusion_comp_formalSpectrumMap_comp_completionComparison
           (quotientSystemCompatible_adicQuotientSystem B S hS hA s I hI) ≫
         completionToUpliftedSheaf (yoneda.obj (affineOver B S hS hA s))
           (isAlgebraicSpace_yoneda B S hS _) (zeroLocusPoints B S hS hA s I) =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (ULift.up ((BigAffineFppf.inclusion B S hS).map (χ.stageMap J K hJK) ≫
           quotientStageToAffine B S hS hA s I (adicQuotientSystem B S hS hA s I hI)
             (quotientSystemCompatible_adicQuotientSystem B S hS hA s I hI) J)) := by
@@ -139,14 +141,14 @@ theorem formalSpectrumInclusion_comp_formalSpectrumMap_comp_completionComparison
   let cmp := completionComparison B S hS hA s I D hD
   let ιX := completionToUpliftedSheaf (yoneda.obj X) (isAlgebraicSpace_yoneda B S hS X)
     (zeroLocusPoints B S hS hA s I)
-  let Yf := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Yf := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   exact (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ cmp ≫ ιX) (formalSpectrumMap_spec hwA χ J K hJK)).trans
       ((Category.assoc _ _ _).trans
         ((congrArg (Yf.map ((BigAffineFppf.inclusion B S hS).map (χ.stageMap J K hJK)) ≫ ·)
           (formalSpectrumInclusion_comp_completionComparison_comp_completionToUpliftedSheaf
             B S hS hA s I D hD J)).trans
-          (Sheaf.sectionEquiv_symm_map (BigFppfOver.topology B S hS)
+          (CategoryTheory.Sheaf.sectionEquiv_symm_map (BigFppfOver.topology B S hS)
             ((BigAffineFppf.inclusion B S hS).map (χ.stageMap J K hJK))
             (F := upliftedSheaf (yoneda.obj X) (isAlgebraicSpace_yoneda B S hS X))
             (ULift.up (quotientStageToAffine B S hS hA s I D hD J))).symm)))
@@ -161,10 +163,10 @@ Both sides are checked after the monomorphism `(Spec A)_{/V(I)} ⟶ Spec A`, on 
 stage `Spec (C^ ⧸ K)`, where both are the morphism `Spec (C^ ⧸ K) ⟶ Spec A` of the ring map
 `A → C → C^ ⧸ K`. -/
 theorem formalSpectrumMap_comp_completionComparison_eq {A C : Type u} [CommRing A] [CommRing C]
-    (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
-    (hC : B.Contains (Spec (.of C))) (sC : Spec (.of C) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of C))) (sC : AlgebraicGeometry.Spec (.of C) ⟶ S)
     (α : affineOver B S hS hC sC ⟶ affineOver B S hS hA s) (φ : A →+* C)
-    (hφ : (BigFppfOver.toScheme B S hS).map α = Spec.map (CommRingCat.ofHom φ))
+    (hφ : (BigFppfOver.toScheme B S hS).map α = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (I : Ideal A) (hI : I.FG) (hI' : (I.map φ).FG)
     [IsTopologicalRing (AdicCompletion I A)]
     [IsLinearTopology (AdicCompletion I A) (AdicCompletion I A)]
@@ -216,27 +218,27 @@ theorem formalSpectrumMap_comp_completionComparison_eq {A C : Type u} [CommRing 
       quotientStageToAffine B S hS hC sC I' D' hD' K ≫ α := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val χ.toRingHom hJw)) ≫
-        Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk Jw.val).comp (algebraMap A _))) =
-      Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp (algebraMap C _))) ≫
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val χ.toRingHom hJw)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk Jw.val).comp (algebraMap A _))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp (algebraMap C _))) ≫
         (BigFppfOver.toScheme B S hS).map α
-    rw [hφ, ← Spec.map_comp]
-    refine (congrArg Spec.map ?_).trans (Spec.map_comp _ _)
+    rw [hφ, ← AlgebraicGeometry.Spec.map_comp]
+    refine (congrArg AlgebraicGeometry.Spec.map ?_).trans (AlgebraicGeometry.Spec.map_comp _ _)
     rw [← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     congr 1
     ext r
     exact congrArg (Ideal.Quotient.mk K.val) (RingHom.congr_fun hχ r)
   have hr : formalSpectrumInclusion D' (OrderDual.toDual K) ≫ cmp' ≫ ιX' ≫ upl =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (ULift.up (quotientStageToAffine B S hS hC sC I' D' hD' K ≫ α)) :=
     (formalSpectrumInclusion_comp_completionComparison_comp_completionToUpliftedSheaf_assoc
       B S hS hC sC I' D' hD' K upl).trans
-      (Sheaf.sectionEquiv_symm_comp (BigFppfOver.topology B S hS) upl
+      (CategoryTheory.Sheaf.sectionEquiv_symm_comp (BigFppfOver.topology B S hS) upl
         (ULift.up (quotientStageToAffine B S hS hC sC I' D' hD' K))).symm
   calc formalSpectrumInclusion D' (OrderDual.toDual K) ≫ (formalSpectrumMap hwA χ ≫ cmp) ≫ ιX
       = formalSpectrumInclusion D' (OrderDual.toDual K) ≫ formalSpectrumMap hwA χ ≫
           cmp ≫ ιX := congrArg _ (Category.assoc _ _ _)
-    _ = (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+    _ = (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (ULift.up (quotientStageToAffine B S hS hC sC I' D' hD' K ≫ α)) :=
       (formalSpectrumInclusion_comp_formalSpectrumMap_comp_completionComparison B S hS hA s I hI
         hwA χ Jw K hJw).trans (congrArg _ (congrArg ULift.up hmor))
@@ -246,10 +248,10 @@ theorem formalSpectrumMap_comp_completionComparison_eq {A C : Type u} [CommRing 
 /-- For a morphism `α : Spec C ⟶ Spec A` of affine objects which is `Spec` of `φ : A → C`, a point
 `p` of `Spec C` maps into `V(I)` exactly when its prime pulls back along `φ` into `V(I)`. -/
 private theorem pointsMap_mem_zeroLocusPoints_iff {A C : Type u} [CommRing A] [CommRing C]
-    (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
-    (hC : B.Contains (Spec (.of C))) (sC : Spec (.of C) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of C))) (sC : AlgebraicGeometry.Spec (.of C) ⟶ S)
     (α : affineOver B S hS hC sC ⟶ affineOver B S hS hA s) (φ : A →+* C)
-    (hφ : (BigFppfOver.toScheme B S hS).map α = Spec.map (CommRingCat.ofHom φ)) (I : Ideal A)
+    (hφ : (BigFppfOver.toScheme B S hS).map α = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (I : Ideal A)
     (p : Space.points B S hS (yoneda.obj (affineOver B S hS hC sC))) :
     Space.pointsMap B S hS _ (yoneda.map α) p ∈ zeroLocusPoints B S hS hA s I ↔
       PrimeSpectrum.comap φ (Space.pointsToScheme B S hS _ p) ∈
@@ -263,10 +265,10 @@ private theorem pointsMap_mem_zeroLocusPoints_iff {A C : Type u} [CommRing A] [C
 /-- For a morphism `α : Spec C ⟶ Spec A` of affine objects which is `Spec` of `φ : A → C`, the
 inverse image of `V(I)` under `|α|` is `V(IC)`. -/
 theorem preimage_zeroLocusPoints_eq_zeroLocusPoints_map {A C : Type u} [CommRing A] [CommRing C]
-    (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
-    (hC : B.Contains (Spec (.of C))) (sC : Spec (.of C) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of C))) (sC : AlgebraicGeometry.Spec (.of C) ⟶ S)
     (α : affineOver B S hS hC sC ⟶ affineOver B S hS hA s) (φ : A →+* C)
-    (hφ : (BigFppfOver.toScheme B S hS).map α = Spec.map (CommRingCat.ofHom φ)) (I : Ideal A) :
+    (hφ : (BigFppfOver.toScheme B S hS).map α = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (I : Ideal A) :
     Space.pointsMap B S hS (yoneda.obj (affineOver B S hS hC sC)) (yoneda.map α) ⁻¹'
       zeroLocusPoints B S hS hA s I = zeroLocusPoints B S hS hC sC (I.map φ) := by
   ext x
@@ -277,10 +279,10 @@ theorem preimage_zeroLocusPoints_eq_zeroLocusPoints_map {A C : Type u} [CommRing
 /-- If `α : Spec C ⟶ Spec A`, which is `Spec` of `φ : A → C`, is étale at every point of
 `Spec C` lying over the complement of `V(I)`, then `C` is étale over `A` outside `V(I)`. -/
 theorem isEtaleOutside_of_etaleAt {A C : Type u} [CommRing A] [CommRing C]
-    (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
-    (hC : B.Contains (Spec (.of C))) (sC : Spec (.of C) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of C))) (sC : AlgebraicGeometry.Spec (.of C) ⟶ S)
     (α : affineOver B S hS hC sC ⟶ affineOver B S hS hA s) (φ : A →+* C)
-    (hφ : (BigFppfOver.toScheme B S hS).map α = Spec.map (CommRingCat.ofHom φ)) (I : Ideal A)
+    (hφ : (BigFppfOver.toScheme B S hS).map α = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (I : Ideal A)
     (het : ∀ p : Space.points B S hS (yoneda.obj (affineOver B S hS hC sC)),
       Space.pointsMap B S hS _ (yoneda.map α) p ∉ zeroLocusPoints B S hS hA s I →
         EtaleAt ((BigFppfOver.toScheme B S hS).map α)
@@ -301,10 +303,10 @@ adic and `χ : A^ → C^` is rig-étale, then `α_{/V(I)}` corresponds to a rig-
 `WAdm^{Noeth}`. -/
 theorem correspondsToRigEtaleMap_completionSheafMap_of_isRigEtaleHom {A C : Type u}
     [CommRing A] [CommRing C]
-    (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
-    (hC : B.Contains (Spec (.of C))) (sC : Spec (.of C) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of C))) (sC : AlgebraicGeometry.Spec (.of C) ⟶ S)
     (α : affineOver B S hS hC sC ⟶ affineOver B S hS hA s) (φ : A →+* C)
-    (hφ : (BigFppfOver.toScheme B S hS).map α = Spec.map (CommRingCat.ofHom φ))
+    (hφ : (BigFppfOver.toScheme B S hS).map α = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (I : Ideal A) (hI : I.FG) (hI' : (I.map φ).FG)
     [IsTopologicalRing (AdicCompletion I A)]
     [IsLinearTopology (AdicCompletion I A) (AdicCompletion I A)]
@@ -352,10 +354,10 @@ and `IC` (Stacks 0GBA (2)), `α_{/T}` is `Spf` of the completed map
 Stacks 0ALQ (`Rig.isRigEtaleHom_completionMap_of_isEtaleOutside`). -/
 theorem correspondsToRigEtaleMap_completionSheafMap_of_etaleAt {A C : Type u} [CommRing A]
     [IsNoetherianRing A] [CommRing C]
-    (hA : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
-    (hC : B.Contains (Spec (.of C))) (sC : Spec (.of C) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hC : B.Contains (AlgebraicGeometry.Spec (.of C))) (sC : AlgebraicGeometry.Spec (.of C) ⟶ S)
     (α : affineOver B S hS hC sC ⟶ affineOver B S hS hA s)
-    (hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α))
+    (hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α))
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hA s)))) (hT : IsClosed T)
     (het : ∀ p : Space.points B S hS (yoneda.obj (affineOver B S hS hC sC)),
       Space.pointsMap B S hS _ (yoneda.map α) p ∉ T →
@@ -365,17 +367,17 @@ theorem correspondsToRigEtaleMap_completionSheafMap_of_etaleAt {A C : Type u} [C
   classical
   obtain ⟨I, rfl⟩ := exists_zeroLocusPoints_eq_of_isClosed B S hS hA s T hT
   obtain ⟨φ, hφ⟩ : ∃ φ : A →+* C,
-      (BigFppfOver.toScheme B S hS).map α = Spec.map (CommRingCat.ofHom φ) :=
-    let g : Spec (CommRingCat.of C) ⟶ Spec (CommRingCat.of A) :=
+      (BigFppfOver.toScheme B S hS).map α = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) :=
+    let g : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
       (BigFppfOver.toScheme B S hS).map α
-    ⟨(Spec.preimage g).hom, by
+    ⟨(AlgebraicGeometry.Spec.preimage g).hom, by
       rw [CommRingCat.ofHom_hom]
-      exact (Spec.map_preimage g).symm⟩
+      exact (AlgebraicGeometry.Spec.map_preimage g).symm⟩
   let : Algebra A C := φ.toAlgebra
   have : Algebra.FiniteType A C := by
-    have h : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom φ)) := hφ ▸ hlft
+    have h : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := hφ ▸ hlft
     exact RingHom.finiteType_algebraMap.mp
-      ((HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp h)
+      ((AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp h)
   have : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing A C
   -- the completed map is étale off `V(I)`
   have hEt : Rig.IsEtaleOutside I C := isEtaleOutside_of_etaleAt B S hS hA s hC sC α φ hφ I het
@@ -389,7 +391,7 @@ theorem correspondsToRigEtaleMap_completionSheafMap_of_etaleAt {A C : Type u} [C
     Stacks.AdicCompletion.NoetherianRing.solution _
   obtain ⟨hcont, hrig⟩ :=
     Rig.isRigEtaleHom_completionMap_of_isEtaleOutside I hEt hJadic hJ'adic haA haC
-  have hsC : Spec.map (CommRingCat.ofHom φ) ≫ s = sC := by
+  have hsC : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s = sC := by
     rw [← hφ]
     exact congrArg (fun h ↦ h.hom) (Over.w α)
   let χ : ContinuousHom (adicQuotientSystem B S hS hA s I hI)
@@ -397,13 +399,13 @@ theorem correspondsToRigEtaleMap_completionSheafMap_of_etaleAt {A C : Type u} [C
     { toRingHom := (AdicCompletion.completionMap (B := C) I).toRingHom
       continuous := hcont
       overS := fun J K h ↦ by
-        change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val
             (AdicCompletion.completionMap (B := C) I).toRingHom h)) ≫
-            (Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp
               (algebraMap A (AdicCompletion I A)))) ≫ s) =
-          Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp
             (algebraMap C (AdicCompletion (I.map φ) C)))) ≫ sC
-        rw [← hsC, ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp,
+        rw [← hsC, ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp,
           ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
         congr 2 }
   exact correspondsToRigEtaleMap_completionSheafMap_of_isRigEtaleHom B S hS hA s hC sC α φ hφ I
@@ -416,7 +418,7 @@ end Affine
 
 section Global
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -430,15 +432,15 @@ local instance (priority := high) hasPullback_fppfSheaf_CompletionRigEtaleCharts
 
 /-- If `Spec C` is locally Noetherian then `C` is a Noetherian ring. -/
 private theorem isNoetherianRing_of_isLocallyNoetherian_spec {C : Type u} [CommRing C]
-    (h : _root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of C))) : IsNoetherianRing C :=
-  have : _root_.AlgebraicGeometry.IsNoetherian (Spec (.of C)) := ⟨⟩
-  isNoetherian_Spec.mp this
+    (h : _root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of C))) : IsNoetherianRing C :=
+  have : _root_.AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (.of C)) := ⟨⟩
+  AlgebraicGeometry.isNoetherian_Spec.mp this
 
 /-- The completion of a locally Noetherian affine object along a closed set of points is an affine
 formal algebraic space. -/
 theorem isAffineFormalAlgebraicSpace_completionSheaf_of_isLocallyNoetherian {C : Type u}
-    [CommRing C] {hC : B.Contains (Spec (.of C))} {sC : Spec (.of C) ⟶ S}
-    (hCN : _root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of C)))
+    [CommRing C] {hC : B.Contains (AlgebraicGeometry.Spec (.of C))} {sC : AlgebraicGeometry.Spec (.of C) ⟶ S}
+    (hCN : _root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of C)))
     {T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hC sC)))} (hT : IsClosed T) :
     IsAffineFormalAlgebraicSpace B S hS
       (Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hC sC)) T) := by
@@ -459,31 +461,31 @@ theorem isLocallySurjective_sigmaDesc_sheafifiedULiftMap_pullback_snd
     [HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS)]
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X' ⟶ X) {K : Type u}
     {Y : K → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : ∀ k, Y k ⟶ X)
-    (hcov : Sheaf.IsLocallySurjective (Sigma.desc fun j : ULift.{u + 1} K ↦
+    (hcov : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun j : ULift.{u + 1} K ↦
       Space.sheafifiedULiftMap B S hS (a j.down))) :
-    Sheaf.IsLocallySurjective (Sigma.desc fun j : ULift.{u + 1} K ↦
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun j : ULift.{u + 1} K ↦
       Space.sheafifiedULiftMap B S hS (pullback.snd (a j.down) f)) := by
-  have hbase := Sheaf.isLocallySurjective_sigmaDesc_pullback_snd
+  have hbase := CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd
     (Space.sheafifiedULiftMap B S hS f)
     (fun j : ULift.{u + 1} K ↦ Space.sheafifiedULiftMap B S hS (a j.down)) hcov
-  let e : ∀ j : ULift.{u + 1} K, Space.sheafifiedULift B S hS (pullback (a j.down) f) ≅
-      pullback (Space.sheafifiedULiftMap B S hS (a j.down))
+  let e : ∀ j : ULift.{u + 1} K, Space.sheafifiedULift B S hS (Limits.pullback (a j.down) f) ≅
+      Limits.pullback (Space.sheafifiedULiftMap B S hS (a j.down))
         (Space.sheafifiedULiftMap B S hS f) := fun j ↦
     (Space.isPullback_sheafifiedULiftMap_of_isPullback B S hS
       (IsPullback.of_hasPullback (a j.down) f)).isoPullback
-  let t : (∐ fun j : ULift.{u + 1} K ↦ Space.sheafifiedULift B S hS (pullback (a j.down) f)) ⟶
-      ∐ fun j : ULift.{u + 1} K ↦ pullback (Space.sheafifiedULiftMap B S hS (a j.down))
+  let t : (∐ fun j : ULift.{u + 1} K ↦ Space.sheafifiedULift B S hS (Limits.pullback (a j.down) f)) ⟶
+      ∐ fun j : ULift.{u + 1} K ↦ Limits.pullback (Space.sheafifiedULiftMap B S hS (a j.down))
         (Space.sheafifiedULiftMap B S hS f) :=
-    Sigma.desc fun j ↦ (e j).hom ≫ Sigma.ι (fun i : ULift.{u + 1} K ↦
-      pullback (Space.sheafifiedULiftMap B S hS (a i.down))
+    Limits.Sigma.desc fun j ↦ (e j).hom ≫ Sigma.ι (fun i : ULift.{u + 1} K ↦
+      Limits.pullback (Space.sheafifiedULiftMap B S hS (a i.down))
         (Space.sheafifiedULiftMap B S hS f)) j
   have hts : IsSplitEpi t :=
-    ⟨⟨Sigma.desc fun j ↦ (e j).inv ≫ Sigma.ι (fun i : ULift.{u + 1} K ↦
-        Space.sheafifiedULift B S hS (pullback (a i.down) f)) j,
+    ⟨⟨Limits.Sigma.desc fun j ↦ (e j).inv ≫ Sigma.ι (fun i : ULift.{u + 1} K ↦
+        Space.sheafifiedULift B S hS (Limits.pullback (a i.down) f)) j,
       Sigma.hom_ext _ _ fun j ↦ by simp [t]⟩⟩
-  have hfac : (Sigma.desc fun j : ULift.{u + 1} K ↦
+  have hfac : (Limits.Sigma.desc fun j : ULift.{u + 1} K ↦
       Space.sheafifiedULiftMap B S hS (pullback.snd (a j.down) f)) =
-      t ≫ Sigma.desc fun j : ULift.{u + 1} K ↦ pullback.snd
+      t ≫ Limits.Sigma.desc fun j : ULift.{u + 1} K ↦ pullback.snd
         (Space.sheafifiedULiftMap B S hS (a j.down)) (Space.sheafifiedULiftMap B S hS f) := by
     refine Sigma.hom_ext _ _ fun j ↦ ?_
     simp only [t, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Category.assoc]
@@ -491,7 +493,7 @@ theorem isLocallySurjective_sigmaDesc_sheafifiedULiftMap_pullback_snd
       (IsPullback.of_hasPullback (a j.down) f)).isoPullback_hom_snd).symm
   rw [hfac, Sheaf.isLocallySurjective_iff_epi]
   have : Epi t := hts.epi
-  have : Epi (Sigma.desc fun j : ULift.{u + 1} K ↦ pullback.snd
+  have : Epi (Limits.Sigma.desc fun j : ULift.{u + 1} K ↦ pullback.snd
       (Space.sheafifiedULiftMap B S hS (a j.down)) (Space.sheafifiedULiftMap B S hS f)) :=
     (Sheaf.isLocallySurjective_iff_epi _).mp hbase
   exact epi_comp _ _
@@ -504,17 +506,17 @@ theorem isLocallySurjective_sigmaDesc_completionSheafMap_comp_pullback_snd
     {Y : K → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : ∀ k, Y k ⟶ X)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun j : ULift.{u + 1} K ↦
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun j : ULift.{u + 1} K ↦
         Space.sheafifiedULiftMap B S hS (a j.down)))
     {L : K → Type u} {Z : ∀ k, L k → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (b : ∀ k l, Z k l ⟶ pullback (a k) f)
+    (b : ∀ k l, Z k l ⟶ Limits.pullback (a k) f)
     (hbcov : ∀ k, letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun l : ULift.{u + 1} (L k) ↦
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun l : ULift.{u + 1} (L k) ↦
         Space.sheafifiedULiftMap B S hS (b k l.down)))
     (T' : Set (Space.points B S hS X')) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc fun x : Σ j : ULift.{u + 1} K, ULift.{u + 1} (L j.down) ↦
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun x : Σ j : ULift.{u + 1} K, ULift.{u + 1} (L j.down) ↦
       Space.completionSheafMap B S hS (b x.1.down x.2.down ≫ pullback.snd (a x.1.down) f) T') := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine (Sheaf.isLocallySurjective_iff_epi _).mpr (epi_sigmaDesc_completionSheafMap T'
@@ -560,10 +562,10 @@ theorem correspondsToRigEtaleMap_completionSheafMap_chart
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (hXN : Space.IsLocallyNoetherian B S hS X) (hf : Space.IsLocallyOfFiniteType B S hS f)
     (het : Space.IsEtale B S hS (Space.openComplementRestriction B S hS f T))
-    {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))} {s : Spec (.of A) ⟶ S}
+    {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {s : AlgebraicGeometry.Spec (.of A) ⟶ S}
     (a : yoneda.obj (affineOver B S hS hA s) ⟶ X) (ha : Space.IsEtale B S hS a)
-    {C : Type u} [CommRing C] {hC : B.Contains (Spec (.of C))} {sC : Spec (.of C) ⟶ S}
-    (b : yoneda.obj (affineOver B S hS hC sC) ⟶ pullback a f) (hb : Space.IsEtale B S hS b) :
+    {C : Type u} [CommRing C] {hC : B.Contains (AlgebraicGeometry.Spec (.of C))} {sC : AlgebraicGeometry.Spec (.of C) ⟶ S}
+    (b : yoneda.obj (affineOver B S hS hC sC) ⟶ Limits.pullback a f) (hb : Space.IsEtale B S hS b) :
     CorrespondsToRigEtaleMap B S hS (Space.completionSheafMap B S hS
       (yoneda.map (yoneda.preimage (b ≫ pullback.fst a f)))
       (Space.pointsMap B S hS _ a ⁻¹' T)) := by
@@ -574,7 +576,7 @@ theorem correspondsToRigEtaleMap_completionSheafMap_chart
   have hpr : Space.IsEtale B S hS (b ≫ pullback.snd a f) :=
     Space.isEtale_comp B S hS hb
       (Space.isEtale_pullback_snd B S hS hX' hX (isAlgebraicSpace_yoneda B S hS _) a f ha)
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) :=
     hf _ _ _ a α ((Space.isEtale_iff_presheaf_of_yoneda B S hS _).1 hpr)
       ((Space.isEtale_iff_presheaf_of_yoneda B S hS _).1 ha) hsq.symm
   have : IsNoetherianRing A :=
@@ -608,20 +610,20 @@ theorem isRigEtale_completionSheafMap_of_charts {X' X : (BigFppfOver B S hS)ᵒ�
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (hXN : Space.IsLocallyNoetherian B S hS X) (hf : Space.IsLocallyOfFiniteType B S hS f)
     (het : Space.IsEtale B S hS (Space.openComplementRestriction B S hS f T))
-    {K : Type u} {A : K → Type u} [∀ k, CommRing (A k)] {hA : ∀ k, B.Contains (Spec (.of (A k)))}
-    {str : ∀ k, Spec (.of (A k)) ⟶ S} (a : ∀ k, yoneda.obj (affineOver B S hS (hA k) (str k)) ⟶ X)
+    {K : Type u} {A : K → Type u} [∀ k, CommRing (A k)] {hA : ∀ k, B.Contains (AlgebraicGeometry.Spec (.of (A k)))}
+    {str : ∀ k, AlgebraicGeometry.Spec (.of (A k)) ⟶ S} (a : ∀ k, yoneda.obj (affineOver B S hS (hA k) (str k)) ⟶ X)
     (haet : ∀ k, Space.IsEtale B S hS (a k))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun i : ULift.{u + 1} K ↦
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦
         Space.sheafifiedULiftMap B S hS (a i.down)))
     {L : K → Type u} {C : ∀ k, L k → Type u} [∀ k l, CommRing (C k l)]
-    {hC : ∀ k l, B.Contains (Spec (.of (C k l)))} {strC : ∀ k l, Spec (.of (C k l)) ⟶ S}
-    (b : ∀ k l, yoneda.obj (affineOver B S hS (hC k l) (strC k l)) ⟶ pullback (a k) f)
+    {hC : ∀ k l, B.Contains (AlgebraicGeometry.Spec (.of (C k l)))} {strC : ∀ k l, AlgebraicGeometry.Spec (.of (C k l)) ⟶ S}
+    (b : ∀ k l, yoneda.obj (affineOver B S hS (hC k l) (strC k l)) ⟶ Limits.pullback (a k) f)
     (hbet : ∀ k l, Space.IsEtale B S hS (b k l))
     (hbcov : ∀ k, letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun i : ULift.{u + 1} (L k) ↦
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i : ULift.{u + 1} (L k) ↦
         Space.sheafifiedULiftMap B S hS (b k i.down))) :
     IsRigEtale B S hS (Space.completionSheafMap B S hS f T) := by
   classical
@@ -717,3 +719,4 @@ end Global
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

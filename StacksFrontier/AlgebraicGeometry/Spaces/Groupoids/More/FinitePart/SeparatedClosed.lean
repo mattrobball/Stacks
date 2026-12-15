@@ -42,33 +42,35 @@ subspace inside `pullback a.hom f.hom` with the projection to `T` as the first o
 * [Stacks Project, Tag 04CD](https://stacks.math.columbia.edu/tag/04CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
-local instance (priority := high) (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+local instance (priority := high) (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
-local instance (priority := high) (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+local instance (priority := high) (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ W) (g : Z ⟶ W) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
 /-- **Stacks 04PH.** An open subspace of `T ×_Y X` which is finite over `T` is a closed
 subspace of `T ×_Y X`, provided `f : X ⟶ Y` is separated. -/
 @[stacks 04PH]
-theorem FiniteOpenSubspace.isClosedSubspace (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem FiniteOpenSubspace.isClosedSubspace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (T : AlgebraicSpaces B S hS) (Z : FiniteOpenSubspace B S hS f T)
     (hf : IsSeparated B S hS f.hom) :
     IsClosedSubspace B S hS Z.subspace := by
-  let W := pullback Z.toBase.hom f.hom
+  let W := Limits.pullback Z.toBase.hom f.hom
   let i : Z.subspace.toFunctor ⟶ W := Z.subspace.ι
   let p : W ⟶ T.obj := pullback.fst Z.toBase.hom f.hom
   have hW : IsAlgebraicSpace B S hS W :=
@@ -82,7 +84,7 @@ theorem FiniteOpenSubspace.isClosedSubspace (B : BigFppfSite.{u}) (S : Scheme.{u
       MorphismProperty.diagonal
         (MorphismProperty.presheaf
           (MorphismProperty.inverseImage
-            (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+            (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)))
     have hP : P.RespectsIso := by
       dsimp [P]
@@ -100,3 +102,4 @@ theorem FiniteOpenSubspace.isClosedSubspace (B : BigFppfSite.{u}) (S : Scheme.{u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

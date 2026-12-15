@@ -43,9 +43,10 @@ sheaf of ideals whose support is a finite set of closed points: the finite-suppo
 * [Stacks Project, Tag 01OG](https://stacks.math.columbia.edu/tag/01OG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -74,7 +75,7 @@ private theorem isIntegral_and_topologicalKrullDim_exceptional_blowUpSpec
   rw [Stacks.Blowup.ker_residuePoint]
   refine ⟨?_, ?_⟩
   · have : AlgebraicGeometry.IsIntegral
-        (Proj (MvPolynomial.homogeneousSubmodule (Fin 2) (A ⧸ IsLocalRing.maximalIdeal A))) :=
+        (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) (A ⧸ IsLocalRing.maximalIdeal A))) :=
       Stacks.AlgebraicGeometry.ProjPolyChart.isIntegral_proj _ 1
     exact IsIntegral.of_isIso ρ.inv
   · rw [IsHomeomorph.topologicalKrullDim_eq ρ.hom (Scheme.homeoOfIso ρ).isHomeomorph]
@@ -192,3 +193,4 @@ public theorem exists_finite_isClosed_support_of_maximal_order_blowUp
 end AlgebraicGeometry
 
 end
+end Stacks

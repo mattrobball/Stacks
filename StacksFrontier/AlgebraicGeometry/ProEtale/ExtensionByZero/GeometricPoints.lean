@@ -41,13 +41,15 @@ results reduce weak étaleness of the canonical morphism from the spectrum of a 
 * [Stacks Project, Tag 0F6C](https://stacks.math.columbia.edu/tag/0F6C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- A localization of a commutative ring is weakly étale over it. -/
 public theorem weaklyEtale_localization (R T : Type u) [CommRing R] [CommRing T]
@@ -61,44 +63,44 @@ public theorem weaklyEtale_localization (R T : Type u) [CommRing R] [CommRing T]
 /-- A morphism of affine schemes is weakly étale exactly when the corresponding ring map is. -/
 public theorem weaklyEtale_spec_iff (R S : Type u) [CommRing R] [CommRing S]
     (f : R →+* S) :
-    WeaklyEtale (Spec.map (CommRingCat.ofHom f)) ↔
+    AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) ↔
       @Algebra.WeaklyEtale R S _ _ f.toAlgebra := by
   let : Algebra R S := f.toAlgebra
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · refine ⟨(Flat.SpecMap_iff).mp h.flat, ?_⟩
+  · refine ⟨(AlgebraicGeometry.Flat.SpecMap_iff).mp h.flat, ?_⟩
     have hd := h.flat_diagonal
     rw [AlgebraicGeometry.diagonal_SpecMap] at hd
-    have hm : Flat (Spec.map (CommRingCat.ofHom
+    have hm : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.lmul' R (S := S)).toRingHom)) := by
       let e := AlgebraicGeometry.pullbackSpecIso R S S
-      have hdiag : Flat (Spec.map (CommRingCat.ofHom
+      have hdiag : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.lmul' R (S := S)).toRingHom) ≫ e.inv) := by
         simpa [e] using hd
-      have hcomp : Flat ((Spec.map (CommRingCat.ofHom
+      have hcomp : AlgebraicGeometry.Flat ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.lmul' R (S := S)).toRingHom) ≫ e.inv) ≫ e.hom) := by
         infer_instance
       simpa [e] using hcomp
-    exact (Flat.SpecMap_iff).mp hm
-  · refine ⟨(Flat.SpecMap_iff).mpr h.flat, ?_⟩
+    exact (AlgebraicGeometry.Flat.SpecMap_iff).mp hm
+  · refine ⟨(AlgebraicGeometry.Flat.SpecMap_iff).mpr h.flat, ?_⟩
     rw [AlgebraicGeometry.diagonal_SpecMap]
-    exact MorphismProperty.comp_mem @Flat _ _
-      ((Flat.SpecMap_iff).mpr h.flat_lmul') inferInstance
+    exact MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _
+      ((AlgebraicGeometry.Flat.SpecMap_iff).mpr h.flat_lmul') inferInstance
 
 /-- The map of stalks induced by a weakly étale morphism of schemes is weakly étale. -/
 public theorem weaklyEtale_stalkMap
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [WeaklyEtale f] (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.WeaklyEtale f] (x : X) :
     letI : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     Algebra.WeaklyEtale (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := by
   let g := f.stalkMap x
   apply (weaklyEtale_spec_iff _ _ _).mp
-  have : WeaklyEtale (X.fromSpecStalk x) := _root_.AlgebraicGeometry.weaklyEtale_fromSpecStalk X x
-  have : WeaklyEtale (Y.fromSpecStalk (f x)) :=
-    _root_.AlgebraicGeometry.weaklyEtale_fromSpecStalk Y (f x)
-  have : WeaklyEtale (Spec.map g ≫ Y.fromSpecStalk (f x)) := by
-    rw [Scheme.SpecMap_stalkMap_fromSpecStalk]
+  have : AlgebraicGeometry.WeaklyEtale (X.fromSpecStalk x) := weaklyEtale_fromSpecStalk X x
+  have : AlgebraicGeometry.WeaklyEtale (Y.fromSpecStalk (f x)) :=
+    weaklyEtale_fromSpecStalk Y (f x)
+  have : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map g ≫ Y.fromSpecStalk (f x)) := by
+    rw [AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk]
     infer_instance
-  exact WeaklyEtale.of_comp (Spec.map g) (Y.fromSpecStalk (f x))
+  exact AlgebraicGeometry.WeaklyEtale.of_comp (AlgebraicGeometry.Spec.map g) (Y.fromSpecStalk (f x))
 
 /-- The identification of residue fields of a local ring with the quotient by its maximal ideal
 sends the residue of `r` to the image of `r`. -/
@@ -113,24 +115,24 @@ private theorem equivQuotMaximalIdeal_residue {R : Type*} [CommRing R] [IsLocalR
 /-- A geometric point of a scheme lifts to a member of any pro-étale covering family. -/
 @[stacks 0F6C]
 theorem exists_geometricPoint_lift_of_proetaleCover
-    {S : Scheme.{u}} (s : AlgebraicGeometry.GeometricPoint S)
-    {I : Type v} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (h : Presieve.ofArrows X f ∈ Scheme.proetalePrecoverage S) :
+    {S : AlgebraicGeometry.Scheme.{u}} (s : AlgebraicGeometry.GeometricPoint S)
+    {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (h : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.proetalePrecoverage S) :
     ∃ i, ∃ t : AlgebraicGeometry.GeometricPoint (X i),
       t.map (f i) = s := by
   let K := s.residueField
   let y₀ : S := s.hom (IsLocalRing.closedPoint K)
-  have hcov := (Scheme.ofArrows_mem_precoverage_iff
-    (P := @WeaklyEtale) (X := X) (f := f)).1 h.2
+  have hcov := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := @AlgebraicGeometry.WeaklyEtale) (X := X) (f := f)).1 h.2
   obtain ⟨i, x, hx⟩ := hcov.1 y₀
   change f i x = y₀ at hx
-  have : WeaklyEtale (f i) := hcov.2 i
+  have : AlgebraicGeometry.WeaklyEtale (f i) := hcov.2 i
   obtain ⟨β, hβ⟩ : ∃ β : (X i).residueField x ⟶ CommRingCat.of K,
       (f i).residueFieldMap x ≫ β =
         (S.residueFieldCongr hx).hom ≫
-          S.descResidueField (Scheme.stalkClosedPointTo s.hom) := by
+          S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom) := by
     generalize (S.residueFieldCongr hx).hom ≫
-      S.descResidueField (Scheme.stalkClosedPointTo s.hom) = a
+      S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom) = a
     let A := S.presheaf.stalk (f i x)
     let B := (X i).presheaf.stalk x
     let p := IsLocalRing.maximalIdeal A
@@ -176,16 +178,17 @@ theorem exists_geometricPoint_lift_of_proetaleCover
       change α (eY z) = a.hom z
       simp [α]
     exact ⟨CommRingCat.ofHom β, CommRingCat.hom_ext hfac⟩
-  refine ⟨i, ⟨K, Spec.map β ≫ (X i).fromSpecResidueField x⟩, ?_⟩
-  have ht : Spec.map β ≫ (X i).fromSpecResidueField x ≫ f i = s.hom := by
+  refine ⟨i, ⟨K, AlgebraicGeometry.Spec.map β ≫ (X i).fromSpecResidueField x⟩, ?_⟩
+  have ht : AlgebraicGeometry.Spec.map β ≫ (X i).fromSpecResidueField x ≫ f i = s.hom := by
     rw [← (f i).SpecMap_residueFieldMap_fromSpecResidueField x, ← Category.assoc,
-      ← Spec.map_comp, hβ, Spec.map_comp, Category.assoc,
+      ← AlgebraicGeometry.Spec.map_comp, hβ, AlgebraicGeometry.Spec.map_comp, Category.assoc,
       S.residueFieldCongr_fromSpecResidueField hx]
-    exact (Scheme.SpecToEquivOfField K S).left_inv s.hom
-  change (⟨K, Spec.map β ≫ (X i).fromSpecResidueField x ≫ f i⟩ :
+    exact (AlgebraicGeometry.Scheme.SpecToEquivOfField K S).left_inv s.hom
+  change (⟨K, AlgebraicGeometry.Spec.map β ≫ (X i).fromSpecResidueField x ≫ f i⟩ :
     AlgebraicGeometry.GeometricPoint S) = ⟨K, s.hom⟩
   congr 1
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

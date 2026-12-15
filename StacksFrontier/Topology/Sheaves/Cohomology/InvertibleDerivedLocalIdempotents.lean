@@ -32,7 +32,7 @@ satisfies clause (2) of Stacks 0FPG.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
+open _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d
 
@@ -49,7 +49,7 @@ public abbrev resLE {V W : Opens X.carrier} (h : W ≤ V) (s : X.presheaf.obj (o
 of `𝒪_X(V)` summing to `1`, acting on the cohomology sheaves of `K` over `V` as the degree
 projections, faithfully, and such that over any global family of idempotents restricting to them
 the cohomology sheaves are invertible over the corners on `V`. -/
-public structure LocalSplitting (K K' : CochainComplex (Mod X.sheaf) ℤ) (V : Opens X.carrier) where
+public structure LocalSplitting (K K' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ) (V : Opens X.carrier) where
   /-- The degrees which occur over `V`. -/
   S : Finset ℤ
   /-- The idempotents. -/
@@ -78,13 +78,13 @@ public structure LocalSplitting (K K' : CochainComplex (Mod X.sheaf) ℤ) (V : O
     (∀ {W : Opens X.carrier} (hW : W ≤ V), globalRes e W = resLE hW (f n)) →
       letI := SheafOfModules.monoidalCategorySheafTensor X.sheaf
       Nonempty ((restrictModules X V).obj
-          (MonoidalCategory.tensorObj (K.homology n) (K'.homology (-n)) : Mod X.sheaf) ≅
-        (restrictModules X V).obj (splitObj (C := Mod X.sheaf)
+          (MonoidalCategory.tensorObj (K.homology n) (K'.homology (-n)) : SheafOfModules.DerivedMonoidal.Mod X.sheaf) ≅
+        (restrictModules X V).obj (splitObj (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)
           (smulHom e (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)))))
 
 namespace LocalSplitting
 
-variable {K K' : CochainComplex (Mod X.sheaf) ℤ}
+variable {K K' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ}
 
 /-- Restricting a section of `𝒪_X` from `V` to `W` and then to `W'` is restricting it from `V` to
 `W'`. -/
@@ -111,7 +111,7 @@ end LocalSplitting
 
 section Glue
 
-variable {K K' : CochainComplex (Mod X.sheaf) ℤ} (V : X.carrier → Opens X.carrier)
+variable {K K' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ} (V : X.carrier → Opens X.carrier)
   (hxV : ∀ x, x ∈ V x) (A : ∀ x, LocalSplitting K K' (V x))
 
 include hxV in
@@ -159,7 +159,7 @@ public def glueIdempotents : LocallyFiniteIdempotents X where
 
 /-- A section is acted on by the glued idempotent `e_n` as a given section `m'` as soon as this
 holds on each `W ⊓ V x`, where `e_n` restricts to `f n` of the splitting at `x`. -/
-private theorem globalRes_glueSplitting_smul_eq (n : ℤ) (M : Mod X.sheaf) (W : Opens X.carrier)
+private theorem globalRes_glueSplitting_smul_eq (n : ℤ) (M : SheafOfModules.DerivedMonoidal.Mod X.sheaf) (W : Opens X.carrier)
     (m m' : M.val.obj (op W))
     (h : ∀ x, ringSec (U := op (W ⊓ V x)) (resLE (inf_le_right : W ⊓ V x ≤ V x) ((A x).f n)) •
       M.val.map (homOfLE (inf_le_left : W ⊓ V x ≤ W)).op m =
@@ -193,7 +193,7 @@ public theorem actsAsOne_glueIdempotents_neg (n : ℤ) :
 include hxV A in
 /-- **Clause (2) of Stacks 0FPG from local splittings.** -/
 public theorem hasInvertibleModuleDecomposition_of_localSplitting
-    [HasDerivedCategory.{d} (Mod X.sheaf)] :
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] :
     HasInvertibleModuleDecomposition X (DerivedCategory.Q.obj K) := by
   let := SheafOfModules.monoidalCategorySheafTensor X.sheaf
   refine hasInvertibleModuleDecomposition_of_idempotents
@@ -208,7 +208,7 @@ public theorem hasInvertibleModuleDecomposition_of_localSplitting
         (LocallyFiniteIdempotents.factorModule (actsOnHomology_glueIdempotents V hxV A |>
           actsAsOne_homology <| n)))
       (((glueIdempotents V hxV A).productDecomposition.toOXMod n).obj
-        (LocallyFiniteIdempotents.factorModule hF')) : Mod X.sheaf) ≅
+        (LocallyFiniteIdempotents.factorModule hF')) : SheafOfModules.DerivedMonoidal.Mod X.sheaf) ≅
       MonoidalCategory.tensorObj (K.homology n) (K'.homology (-n)) :=
     MonoidalCategory.tensorIso (LocallyFiniteIdempotents.toOXModFactorModuleIso _)
       (LocallyFiniteIdempotents.toOXModFactorModuleIso hF')

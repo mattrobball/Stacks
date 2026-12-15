@@ -38,9 +38,10 @@ the cokernel: the maps `Φⱼ = Trace(bⱼ -)` and `Θⱼ = (- · eⱼ)` satisfy
 * [Stacks Project, Tag 089W](https://stacks.math.columbia.edu/tag/089W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -64,20 +65,21 @@ theorem Module.length_le_of_ker_le_torsionBy {R M P : Type*} [CommRing R] [AddCo
       (Submodule.inclusion_injective hker)
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of A)) (π : Y ⟶ X)
+variable {A : Type u} [CommRing A] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (π : Y ⟶ X)
 
 /-- The first cohomology on `X` of a sheaf of modules, as a module over `A`. -/
 abbrev firstCohomologyBase (F : X.Modules) : ModuleCat.{u} A :=
-  (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
+  (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
     (((Scheme.sectionsFunctor X).rightDerived 1).obj F)
 
 /-- **`H¹(Y, 𝒪_Y) = H¹(X, π_* 𝒪_Y)` as `A`-modules**, for an affine morphism `π`. -/
-def firstCohomologyPushforwardEquiv [IsAffineHom π] :
+def firstCohomologyPushforwardEquiv [AlgebraicGeometry.IsAffineHom π] :
     firstCohomologyAsBaseModule Y (π ≫ f) ≃ₗ[A]
-      firstCohomologyBase f ((Scheme.Modules.pushforward π).obj
+      firstCohomologyBase f ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj
         (SheafOfModules.unit Y.ringCatSheaf)) := by
   let e := Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward π
     (SheafOfModules.unit Y.ringCatSheaf) 1
@@ -94,12 +96,12 @@ def firstCohomologyPushforwardEquiv [IsAffineHom π] :
         rfl
       map_add' := fun x y => map_add e.hom.hom x y
       map_smul' := fun a x =>
-        e.hom.hom.map_smul (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom a) x }
+        e.hom.hom.map_smul (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom a) x }
 
 /-- The `A`-linear map `H¹(X, F) ⟶ H¹(X, G)` induced by a morphism of sheaves of modules. -/
 def firstCohomologyBaseMap {F G : X.Modules} (φ : F ⟶ G) :
     firstCohomologyBase f F →ₗ[A] firstCohomologyBase f G :=
-  ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map
+  ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map
     (((Scheme.sectionsFunctor X).rightDerived 1).map φ)).hom
 
 /-- The map `firstCohomologyBaseMap f φ` is the map induced by `φ` on first right derived functors
@@ -136,7 +138,7 @@ theorem firstCohomologyBaseMap_sum {F G : X.Modules} {ι : Type*}
     firstCohomologyBaseMap f (∑ i ∈ s, φ i) x = ∑ i ∈ s, firstCohomologyBaseMap f (φ i) x :=
   map_sum (firstCohomologyBaseEval f x) φ s
 
-variable [IsIntegral X] [IsIntegral Y] [IsFinite π] [Surjective π] [IsNormal X]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X]
 
 /-- **Stacks Project, Tag 0AXL, the cohomological step.** Let `π : Y ⟶ X` be a finite surjective
 morphism of integral schemes with `X` normal, over `f : X ⟶ Spec A`. If global functions
@@ -154,7 +156,7 @@ theorem length_firstCohomology_le {n : ℕ} (b e : Fin n → Γ(Y, ⊤)) (d : A)
     Module.length A (firstCohomologyAsBaseModule Y (π ≫ f)) ≤
       n * Module.length A (firstCohomologyAsBaseModule X f) +
         Module.length A (Submodule.torsionBy A (firstCohomologyAsBaseModule Y (π ≫ f)) d) := by
-  let F := (Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf)
+  let F := (AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf)
   let E := firstCohomologyPushforwardEquiv f π
   let φ : Fin n → (F ⟶ (SheafOfModules.unit X.ringCatSheaf : X.Modules)) := fun j =>
     pushMulHom π (b j) ≫ traceHom π
@@ -198,3 +200,4 @@ theorem length_firstCohomology_le {n : ℕ} (b e : Fin n → Γ(Y, ⊤)) (d : A)
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

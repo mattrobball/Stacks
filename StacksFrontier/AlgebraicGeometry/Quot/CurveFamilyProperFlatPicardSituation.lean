@@ -35,11 +35,13 @@ ample locus of the Picard stack with the polarized families holds at a family of
 * [Stacks Project, Tag 0DQ0](https://stacks.math.columbia.edu/tag/0DQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,7 +61,7 @@ family of `X ⟶ T`, that is, to the fibre of `𝒫olarized ⟶ 𝒮paces'_{fp, 
 def amplePolarizedEquivalence :
     (Space.picardAmple hc X.picardSituation).FullSubcategory ≌
       CostructuredArrow (forgetPolarization B) X.toCartesianProperFlat :=
-  _root_.AlgebraicGeometry.amplePolarizedEquivalence X.toCartesianProperFlat hc
+  AlgebraicGeometry.amplePolarizedEquivalence X.toCartesianProperFlat hc
 
 /-- **The moduli identification at a family of curves lies over the big fppf site of
 `Spec(ℤ)`**: an object `(T, ℒ)` of the ample locus lies over `T`, and so does the polarized
@@ -70,8 +72,9 @@ theorem amplePolarizedFunctor_comp_projection :
             forgetPolarization B ⋙ cartesianProperFlatProjection B integerBase hZ =
       (Space.picardAmple hc X.picardSituation).ι ⋙
         (Space.picardCFG hc X.picardSituation).val.p :=
-  _root_.AlgebraicGeometry.amplePolarizedFunctor_comp_projection X.toCartesianProperFlat hc
+  AlgebraicGeometry.amplePolarizedFunctor_comp_projection X.toCartesianProperFlat hc
 
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

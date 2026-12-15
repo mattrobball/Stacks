@@ -494,7 +494,7 @@ public theorem sectionsNearVanishing_map_comp_comparisonAt {V W : OpensNearVanis
     (sectionsNearVanishing A I a F).map g ≫ comparisonAt A I a F W = comparisonAt A I a F V :=
   (formalSectionsCocone A I a F).w g
 
-variable [IsNoetherianRing A] [F.IsCoherent]
+variable [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)]
 
 /-- **The comparison at a single neighbourhood is injective**, provided the closure of every
 associated point of `F` meets the formal locus `U ∩ V(I)`. This is the source's injectivity
@@ -518,7 +518,7 @@ public theorem injective_comparisonAt_of_associatedPoints_specializes_vanishing
   obtain ⟨y, hxy, hyI⟩ := hAss x hxass
   have hysupp : y ∈ (idealSheafNearVanishing A I a).support :=
     mem_support_baseIdealSheaf I (complementZeroLocus A a).ι hyI
-  exact germ_eq_zero_of_specializes F V.openSet
+  exact AlgebraicGeometry.germ_eq_zero_of_specializes F V.openSet
     (support_idealSheafNearVanishing_le A I a V hysupp) hx hxy s
     (germ_eq_zero_of_comparisonAt_apply_eq_zero A I a F V s hs hysupp)
 
@@ -529,7 +529,7 @@ variable (hinj : ∀ V : OpensNearVanishing A I a,
 
 include hinj hsurj
 
-omit [IsNoetherianRing A] [F.IsCoherent] in
+omit [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)] in
 /-- **Restriction below a neighbourhood at which the comparison is onto is an isomorphism.** If
 every comparison is injective and the comparison at `V` is onto, then for every `W` below `V`
 the restriction `Γ(V, F) ⟶ Γ(W, F)` is an isomorphism: it is injective because the comparison at
@@ -547,7 +547,7 @@ public theorem isIso_sectionsNearVanishing_map_of_surjective_comparisonAt
     refine ⟨t, hinj W ?_⟩
     rw [← ConcreteCategory.comp_apply, sectionsNearVanishing_map_comp_comparisonAt, ht]
 
-omit [IsNoetherianRing A] [F.IsCoherent] in
+omit [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)] in
 /-- **The colimit collapses onto the neighbourhood at which the comparison is onto.** Under the
 same hypotheses the colimit inclusion `Γ(V, F) ⟶ colim_W Γ(W, F)` is an isomorphism: a class in
 the colimit is a section on some `W`, which restricts to `V ⊓ W`, where restriction from `V` is
@@ -580,7 +580,7 @@ public theorem isIso_colimit_ι_of_surjective_comparisonAt :
       rw [← ConcreteCategory.comp_apply, colimit.w]
     rw [e V hgV, e W hgW, ht]
 
-omit [IsNoetherianRing A] [F.IsCoherent] in
+omit [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)] in
 /-- **The displayed map of Stacks 0DXR is an isomorphism once the comparison at one
 neighbourhood is onto.** Every element of `lim_n Γ(U, F / Iⁿ F)` is then the comparison of a
 section on `V`, hence of its class in the colimit; and the comparison map is injective because

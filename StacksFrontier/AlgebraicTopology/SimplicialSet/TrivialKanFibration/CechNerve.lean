@@ -73,11 +73,12 @@ and the two units `U ⟶ cosk_n sk_n U` and `V ⟶ cosk_n sk_n V` are isomorphis
 * [Stacks, Tag 01A6](https://stacks.math.columbia.edu/tag/01A6)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
 
-open CategoryTheory SSet Simplicial Opposite
+open _root_.CategoryTheory _root_.SSet Simplicial Opposite
 
 namespace SSet
 
@@ -121,7 +122,7 @@ private theorem stdSimplex_postcomp_injective {V U : SSet} (f : V ⟶ U) (k : �
     (hf : Function.Injective (f.app (op ⦋k⦌))) :
     Function.Injective (fun a : Δ[k] ⟶ V => a ≫ f) := by
   intro a b hab
-  refine yonedaEquiv.injective (hf ?_)
+  refine _root_.SSet.yonedaEquiv.injective (hf ?_)
   simp only [← SSet.yonedaEquiv_comp]
   exact congrArg _ hab
 
@@ -149,10 +150,10 @@ private theorem hasLiftingProperty_le {V U : SSet} (f : V ⟶ U) (n : ℕ)
     (eq_or_lt_of_le hmn).elim (fun h => h ▸ h2) fun h => (h1 _ h).surjective
   constructor
   intro α β sq
-  obtain ⟨y, hy⟩ := hsurj (yonedaEquiv β)
-  have hr : yonedaEquiv.symm y ≫ f = β :=
-    yonedaEquiv.injective (by rwa [SSet.yonedaEquiv_comp, Equiv.apply_symm_apply])
-  refine ⟨⟨⟨yonedaEquiv.symm y, ?_, hr⟩⟩⟩
+  obtain ⟨y, hy⟩ := hsurj (_root_.SSet.yonedaEquiv β)
+  have hr : _root_.SSet.yonedaEquiv.symm y ≫ f = β :=
+    _root_.SSet.yonedaEquiv.injective (by rwa [SSet.yonedaEquiv_comp, Equiv.apply_symm_apply])
+  refine ⟨⟨⟨_root_.SSet.yonedaEquiv.symm y, ?_, hr⟩⟩⟩
   apply boundary_postcomp_injective f n h1 m' hmn
   rw [Category.assoc, hr, sq.w]
 
@@ -284,9 +285,10 @@ universe u v
 
 section Coskeletal
 
-open CategoryTheory Opposite Simplicial MonoidalCategory SimplicialObject
+open _root_.CategoryTheory Opposite Simplicial MonoidalCategory SimplicialObject
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- A morphism of `SimplexCategory` which is not surjective factors through an object of strictly
 smaller length: the target has positive length, every morphism to `⦋0⦌` being surjective, and
@@ -312,17 +314,17 @@ variable {V U : SSet.{u}} (f₀ f₁ : V ⟶ U)
 `α : Δ ⟶ ⦋1⦌` go to `f₁(v)` if `α` is constant equal to `1`, and to `f₀(v)` otherwise. -/
 private def homotopyApp (Δ : SimplexCategory) (v : V.obj (op Δ))
     (α : (Δ[1] : SSet.{u}).obj (op Δ)) : U.obj (op Δ) :=
-  if ∀ k, (stdSimplex.objEquiv α).toOrderHom k = 1 then f₁.app (op Δ) v else f₀.app (op Δ) v
+  if ∀ k, (_root_.SSet.stdSimplex.objEquiv α).toOrderHom k = 1 then f₁.app (op Δ) v else f₀.app (op Δ) v
 
 /-- The prescription on an interval coordinate constant equal to `1` is `f₁`. -/
 private lemma homotopyApp_of_forall_eq_one {Δ : SimplexCategory} (v : V.obj (op Δ))
-    {α : (Δ[1] : SSet.{u}).obj (op Δ)} (hα : ∀ k, (stdSimplex.objEquiv α).toOrderHom k = 1) :
+    {α : (Δ[1] : SSet.{u}).obj (op Δ)} (hα : ∀ k, (_root_.SSet.stdSimplex.objEquiv α).toOrderHom k = 1) :
     homotopyApp f₀ f₁ Δ v α = f₁.app (op Δ) v :=
   ite_eq_left hα
 
 /-- The prescription on an interval coordinate constant equal to `0` is `f₀`. -/
 private lemma homotopyApp_of_forall_eq_zero {Δ : SimplexCategory} (v : V.obj (op Δ))
-    {α : (Δ[1] : SSet.{u}).obj (op Δ)} (hα : ∀ k, (stdSimplex.objEquiv α).toOrderHom k = 0) :
+    {α : (Δ[1] : SSet.{u}).obj (op Δ)} (hα : ∀ k, (_root_.SSet.stdSimplex.objEquiv α).toOrderHom k = 0) :
     homotopyApp f₀ f₁ Δ v α = f₀.app (op Δ) v :=
   ite_eq_right fun h1 ↦ absurd ((hα 0).symm.trans (h1 0)) (by decide)
 
@@ -333,10 +335,10 @@ exactly when `α` is; the interval coordinate of a pulled-back simplex is the co
 `SSet.stdSimplex.map_apply` read through `SSet.stdSimplex.objEquiv`. -/
 private lemma forall_eq_one_map_iff {Δ Δ' : SimplexCategory} {φ : Δ' ⟶ Δ}
     (hφ : Function.Surjective φ.toOrderHom) (α : (Δ[1] : SSet.{u}).obj (op Δ)) :
-    (∀ k, (stdSimplex.objEquiv ((Δ[1] : SSet.{u}).map φ.op α)).toOrderHom k = 1) ↔
-      ∀ j, (stdSimplex.objEquiv α).toOrderHom j = 1 := by
-  rw [stdSimplex.map_apply, Equiv.apply_symm_apply]
-  exact (hφ.forall (p := fun j ↦ (stdSimplex.objEquiv α).toOrderHom j = 1)).symm
+    (∀ k, (_root_.SSet.stdSimplex.objEquiv ((Δ[1] : SSet.{u}).map φ.op α)).toOrderHom k = 1) ↔
+      ∀ j, (_root_.SSet.stdSimplex.objEquiv α).toOrderHom j = 1 := by
+  rw [_root_.SSet.stdSimplex.map_apply, Equiv.apply_symm_apply]
+  exact (hφ.forall (p := fun j ↦ (_root_.SSet.stdSimplex.objEquiv α).toOrderHom j = 1)).symm
 
 section
 
@@ -414,7 +416,7 @@ No hypothesis on `V` is needed. -/
   `U ⟶ cosk_n sk_n U` being an isomorphism", sga "4 Vbis 3.0.2.4" "simplicial sets"]
 theorem nonempty_homotopy_of_app_eq_of_isCoskeletal {V U : SSet.{u}} (n : ℕ) [U.IsCoskeletal n]
     (f₀ f₁ : V ⟶ U) (h : ∀ i < n, f₀.app (op ⦋i⦌) = f₁.app (op ⦋i⦌)) :
-    Nonempty (Homotopy f₀ f₁) := by
+    Nonempty (_root_.SSet.Homotopy f₀ f₁) := by
   refine ⟨Homotopy.ofEnds (homotopyHom h) ?_ ?_⟩ <;>
     refine
       Functor.hom_ext_of_isRightKanExtension U (𝟙 ((SimplexCategory.Truncated.inclusion n).op ⋙ U))
@@ -429,7 +431,7 @@ end Coskeletal
 
 section CechNerve
 
-open CategoryTheory Limits Opposite SimplicialObject
+open _root_.CategoryTheory Limits Opposite SimplicialObject
 open scoped Simplicial
 
 /-- A map into the target of a surjection extends a prescribed lift along an injection: if
@@ -448,6 +450,7 @@ private lemma Function.Surjective.exists_extend {A B K L : Type*} {f : A → B} 
     exact (hf (b v)).choose_spec
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- Two morphisms from an augmented simplicial object to an augmented Čech nerve agree as soon as
 they agree on the point of the augmentation and their degree `0` components agree after composing
@@ -484,7 +487,7 @@ lemma hasLiftingProperty_augmentedCechNerve_hom (F : Arrow (Type u))
     have h₂ := ConcreteCategory.congr_hom (congr_app sq.w (op ⦋0⦌)) x
     simp only [NatTrans.comp_app, ConcreteCategory.comp_apply] at h₁ h₂
     exact h₁.trans h₂
-  obtain ⟨t, ht, hti⟩ := hF.exists_extend hi hu
+  obtain ⟨t, ht, hti⟩ := (Function.Surjective.exists_extend hF hi hu)
   let M : SimplicialObject.Augmented (Type u) := { left := L, right := F.right, hom := β }
   let N : SimplicialObject.Augmented (Type u) := { left := K, right := F.right, hom := i ≫ β }
   obtain ⟨G, hGl, hGr⟩ :
@@ -539,3 +542,4 @@ end CechNerve
 end
 
 end
+end Stacks

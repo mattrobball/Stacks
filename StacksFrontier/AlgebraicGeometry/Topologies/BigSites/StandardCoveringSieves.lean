@@ -114,11 +114,13 @@ implies equality of the generated presieves, so a `Type u`-indexed family is com
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The chosen covering families of a big site, uniformly in the topology -/
 
@@ -174,13 +176,13 @@ big sites. -/
 public theorem exists_isCovering_presieve₀_eq_aux {X : siteCategory B}
     (E : PreZeroHypercover.{u + 1} X)
     (hE : (E.map (schemeBelowInclusion (cutoff τ B))).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) X.obj) :
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) X.obj) :
     ∃ F : PreZeroHypercover.{u + 1} X,
       isCovering τ B ⟨X, F⟩ ∧ E.presieve₀ = F.presieve₀ := by
   suffices ∃ G : Covering (siteCategory B), isCovering τ B G ∧ Covering.CombEquiv ⟨X, E⟩ G by
     obtain ⟨⟨X', F⟩, hF, hX', hcomb⟩ := this
     cases hX'
-    exact ⟨F, hF, PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb⟩
+    exact ⟨F, hF, CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb⟩
   cases τ with
   | zariski => exact B.covering_representative ⟨X, E⟩ hE
   | etale => exact B.exists_covering_rep ⟨X, E⟩ hE
@@ -196,16 +198,16 @@ lower, which is the indexing of the Čech-vanishing criterion. -/
 public theorem exists_isCovering_presieve₀_eq {X : siteCategory B}
     (E : PreZeroHypercover.{u} X)
     (hE : (E.map (schemeBelowInclusion (cutoff τ B))).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) X.obj) :
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) X.obj) :
     ∃ F : PreZeroHypercover.{u + 1} X,
       isCovering τ B ⟨X, F⟩ ∧ E.presieve₀ = F.presieve₀ := by
   let E' : PreZeroHypercover.{u + 1} X :=
     { I₀ := ULift.{u + 1} E.I₀, X := fun i => E.X i.down, f := fun i => E.f i.down }
-  have hcomb : PreZeroHypercover.CombinatoriallyEquivalent E E' :=
+  have hcomb : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E E' :=
     ⟨⟨ULift.up, fun i => rfl, fun i => by simp [E']⟩,
       ⟨ULift.down, fun j => rfl, fun j => by simp [E']⟩⟩
   have hpre : E.presieve₀ = E'.presieve₀ :=
-    PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
+    CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
   obtain ⟨F, hF, hFeq⟩ := exists_isCovering_presieve₀_eq_aux τ B E' (by
     rw [PreZeroHypercover.presieve₀_map, ← hpre, ← PreZeroHypercover.presieve₀_map]
     exact hE)
@@ -215,7 +217,7 @@ public theorem exists_isCovering_presieve₀_eq {X : siteCategory B}
 public theorem mem_precoverage_of_isCovering {X : siteCategory B}
     (E : PreZeroHypercover.{u + 1} X) (hE : isCovering τ B ⟨X, E⟩) :
     (E.map (schemeBelowInclusion (cutoff τ B))).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) X.obj := by
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) X.obj := by
   cases τ with
   | zariski => exact hE.1
   | etale => exact hE.1
@@ -223,7 +225,7 @@ public theorem mem_precoverage_of_isCovering {X : siteCategory B}
   | syntomic => exact isSyntomicCovering_iff_mem_precoverage.mp hE.1
   | fppf =>
       have h : E.presieve₀.map (schemeBelowInclusion (cutoff CoveringTopology.fppf B)) ∈
-          Scheme.fppfPrecoverage
+          AlgebraicGeometry.Scheme.fppfPrecoverage
             ((schemeBelowInclusion (cutoff CoveringTopology.fppf B)).obj X) := hE.1
       rw [PreZeroHypercover.presieve₀_map]
       exact h
@@ -258,47 +260,47 @@ public theorem cutoff_isStrongPrelimit : Cardinal.IsStrongPrelimit (cutoff τ B)
 the big site: it is covered by the single affine open `⊤`, so
 `AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_affineCover` applies with a
 one-element index type. -/
-public theorem size_lt_cutoff_of_isAffine_of_locallyOfFiniteType {X : Scheme.{u}} [IsAffine X]
-    {Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (hY : Y.size < cutoff τ B) :
-    X.size < cutoff τ B := by
-  have hcov : (⨆ _ : ULift.{u} Unit, (⟨⊤, isAffineOpen_top X⟩ : X.affineOpens).val) = ⊤ := by
+public theorem size_lt_cutoff_of_isAffine_of_locallyOfFiniteType {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (hY : (AlgebraicGeometry.Scheme.size Y) < cutoff τ B) :
+    (AlgebraicGeometry.Scheme.size X) < cutoff τ B := by
+  have hcov : (⨆ _ : ULift.{u} Unit, (⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ : X.affineOpens).val) = ⊤ := by
     ext x; simp
-  have hI : Cardinal.mk (ULift.{u} Unit) ≤ Y.size ^ Cardinal.aleph0 :=
+  have hI : Cardinal.mk (ULift.{u} Unit) ≤ (AlgebraicGeometry.Scheme.size Y) ^ Cardinal.aleph0 :=
     calc
       Cardinal.mk (ULift.{u} Unit) ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0
-      _ ≤ Y.size := Scheme.aleph0_le_size _
-      _ ≤ Y.size ^ Cardinal.aleph0 := Cardinal.self_le_power _ (by simp)
+      _ ≤ (AlgebraicGeometry.Scheme.size Y) := Scheme.aleph0_le_size _
+      _ ≤ (AlgebraicGeometry.Scheme.size Y) ^ Cardinal.aleph0 := Cardinal.self_le_power _ (by simp)
   exact Scheme.size_lt_of_locallyOfFiniteType_of_affineCover (aleph0_lt_cutoff' τ B)
-    (cutoff_isStrongPrelimit τ B) f (fun _ => ⟨⊤, isAffineOpen_top X⟩) hcov hI hY
+    (cutoff_isStrongPrelimit τ B) f (fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩) hcov hI hY
 
 /-- A member of a standard `τ`-covering of an object of a big site is again an object of the
 big site.  For the four topologies other than Zariski the member is affine and locally of
 finite type over the target, and for the Zariski topology it is an open subscheme of it. -/
-public theorem size_lt_cutoff_of_isStandardCovering {T : Scheme.{u}} [IsAffine T]
-    {I : Type*} {U : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering τ U f)
-    (hT : T.size < cutoff τ B) (i : I) : (U i).size < cutoff τ B := by
-  have hU : IsAffine (U i) := h.affine_source i
+public theorem size_lt_cutoff_of_isStandardCovering {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {I : Type*} {U : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering τ U f)
+    (hT : (AlgebraicGeometry.Scheme.size T) < cutoff τ B) (i : I) : (AlgebraicGeometry.Scheme.size (U i)) < cutoff τ B := by
+  have hU : AlgebraicGeometry.IsAffine (U i) := h.affine_source i
   have hprop : coveringMorphismProperty τ (f i) :=
-    ((Scheme.ofArrows_mem_precoverage_iff (coveringMorphismProperty τ)).mp
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (coveringMorphismProperty τ)).mp
       (h.ofArrows_mem_precoverage τ U f)).2 i
   cases τ with
   | zariski => exact Scheme.size_lt_of_isOpenImmersion (f i) hT
   | fppf =>
-      let : Flat (f i) := hprop.1
-      let : LocallyOfFinitePresentation (f i) := hprop.2
-      let : LocallyOfFiniteType (f i) := inferInstance
+      let : AlgebraicGeometry.Flat (f i) := hprop.1
+      let : AlgebraicGeometry.LocallyOfFinitePresentation (f i) := hprop.2
+      let : AlgebraicGeometry.LocallyOfFiniteType (f i) := inferInstance
       exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType .fppf B (f i) hT
   | syntomic =>
-      let : LocallyOfFinitePresentation (f i) := locallyOfFinitePresentation hprop
-      let : LocallyOfFiniteType (f i) := inferInstance
+      let : AlgebraicGeometry.LocallyOfFinitePresentation (f i) := locallyOfFinitePresentation hprop
+      let : AlgebraicGeometry.LocallyOfFiniteType (f i) := inferInstance
       exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType .syntomic B (f i) hT
   | smooth =>
-      let : Smooth (f i) := hprop
-      let : LocallyOfFiniteType (f i) := inferInstance
+      let : AlgebraicGeometry.Smooth (f i) := hprop
+      let : AlgebraicGeometry.LocallyOfFiniteType (f i) := inferInstance
       exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType .smooth B (f i) hT
   | etale =>
-      let : Etale (f i) := hprop
-      let : LocallyOfFiniteType (f i) := inferInstance
+      let : AlgebraicGeometry.Etale (f i) := hprop
+      let : AlgebraicGeometry.LocallyOfFiniteType (f i) := inferInstance
       exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType .etale B (f i) hT
 
 end Size
@@ -307,8 +309,8 @@ end Size
 
 section Localized
 
-variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-  (hS : S.size < cutoff τ B)
+variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : AlgebraicGeometry.Scheme.{u})
+  (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
 
 /-- The topology of a localized big site is the localization of the topology of the big
 site. -/
@@ -344,7 +346,7 @@ affine total space and the family of schemes underlying it is a standard `τ`-co
 total space. -/
 public def IsOverStandardCovering {U : Over (base B S hS)} (E : PreZeroHypercover.{v} U) :
     Prop :=
-  ∃ h : IsAffine (overScheme τ B S hS U),
+  ∃ h : AlgebraicGeometry.IsAffine (overScheme τ B S hS U),
     @IsStandardCovering τ (overScheme τ B S hS U) h E.I₀
       (fun i => overScheme τ B S hS (E.X i))
       (fun i => (schemeBelowInclusion (cutoff τ B)).map (E.f i).left)
@@ -353,8 +355,8 @@ public def IsOverStandardCovering {U : Over (base B S hS)} (E : PreZeroHypercove
 space. -/
 public theorem IsOverStandardCovering.isAffine {U : Over (base B S hS)}
     {E : PreZeroHypercover.{v} U} (h : IsOverStandardCovering τ B S hS E) :
-    IsAffine (overScheme τ B S hS U) ∧
-      ∀ i, IsAffine (overScheme τ B S hS (E.X i)) := by
+    AlgebraicGeometry.IsAffine (overScheme τ B S hS U) ∧
+      ∀ i, AlgebraicGeometry.IsAffine (overScheme τ B S hS (E.X i)) := by
   obtain ⟨hT, hstd⟩ := h
   let := hT
   exact ⟨hT, hstd.affine_source⟩
@@ -390,7 +392,7 @@ underlying an object.  Each member of the covering is below the cutoff of the bi
 affine and locally of finite type over the target, or an open subscheme of it — so it is an
 object of the site, and the covering morphisms are morphisms over the object. -/
 public def standardOverHypercover {U : Over (base B S hS)}
-    [IsAffine (overScheme τ B S hS U)] {I : Type u} {V : I → Scheme.{u}}
+    [AlgebraicGeometry.IsAffine (overScheme τ B S hS U)] {I : Type u} {V : I → AlgebraicGeometry.Scheme.{u}}
     {g : ∀ i, V i ⟶ overScheme τ B S hS U} (hg : IsStandardCovering τ V g) :
     PreZeroHypercover.{u} U where
   I₀ := I
@@ -401,7 +403,7 @@ public def standardOverHypercover {U : Over (base B S hS)}
 
 /-- The family attached to a standard `τ`-covering is an over-standard `τ`-covering. -/
 public theorem isOverStandardCovering_standardOverHypercover {U : Over (base B S hS)}
-    [IsAffine (overScheme τ B S hS U)] {I : Type u} {V : I → Scheme.{u}}
+    [AlgebraicGeometry.IsAffine (overScheme τ B S hS U)] {I : Type u} {V : I → AlgebraicGeometry.Scheme.{u}}
     {g : ∀ i, V i ⟶ overScheme τ B S hS U} (hg : IsStandardCovering τ V g) :
     IsOverStandardCovering τ B S hS (standardOverHypercover τ B S hS hg) :=
   ⟨inferInstance, hg⟩
@@ -414,13 +416,13 @@ the site's chosen covering families, which pushes down to a `τ`-covering of the
 affine scheme; that is refined by a standard covering, whose members are again objects of the
 site. -/
 public theorem exists_isOverStandardCovering_sieve₀_le {U : Over (base B S hS)}
-    (hU : IsAffine (overScheme τ B S hS U)) {R : Sieve U}
+    (hU : AlgebraicGeometry.IsAffine (overScheme τ B S hS U)) {R : Sieve U}
     (hR : R ∈ overTopology τ B S hS U) :
     ∃ E : PreZeroHypercover.{u} U,
       IsOverStandardCovering τ B S hS E ∧ E.sieve₀ ≤ R := by
   classical
   let := hU
-  let : IsAffine ((schemeBelowInclusion (cutoff τ B)).obj U.left) := hU
+  let : AlgebraicGeometry.IsAffine ((schemeBelowInclusion (cutoff τ B)).obj U.left) := hU
   rw [mem_overTopology_iff] at hR
   obtain ⟨V, hV, hVR⟩ := exists_isCovering_refining_sieve τ B hR
   obtain ⟨W, r, hW⟩ := exists_standardCovering_refinement τ
@@ -459,7 +461,7 @@ public theorem exists_isOverStandardCovering_sieve₀_le {U : Over (base B S hS)
 /-- The objects of a localized big site with affine total space: the collection `B` of
 `Stacks.CechSite.sheafCohomology_isZero_of_cechCohomology_isZero_of_functor`. -/
 public def overAffineObjects : Set (Over (base B S hS)) :=
-  {U | IsAffine (overScheme τ B S hS U)}
+  {U | AlgebraicGeometry.IsAffine (overScheme τ B S hS U)}
 
 /-- Membership in `AlgebraicGeometry.overAffineObjects` is the affineness predicate
 `AlgebraicGeometry.overIsAffine` of the localized big site. -/
@@ -540,3 +542,4 @@ public theorem overStandardCoverings_cofinal :
 end Localized
 
 end AlgebraicGeometry
+end Stacks

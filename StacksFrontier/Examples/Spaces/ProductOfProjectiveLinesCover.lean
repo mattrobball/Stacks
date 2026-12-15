@@ -75,22 +75,24 @@ tag is `AlgebraicGeometry.ProjectiveLinePow.exists_fpqc_sheaf_not_isAlgebraicSpa
 * [Stacks Project, Tag 078F](https://stacks.math.columbia.edu/tag/078F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section AffinePow
 
-variable (ι : Type u) (X : Scheme.{u}) [IsAffine X]
+variable (ι : Type u) (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
 
 /-- Every object of the constant discrete diagram at an affine scheme is affine. -/
 instance isAffine_constDiscreteFunctor_obj (j : Discrete ι) :
-    IsAffine ((Discrete.functor fun (_ : ι) => X).obj j) :=
-  inferInstanceAs (IsAffine X)
+    AlgebraicGeometry.IsAffine ((Discrete.functor fun (_ : ι) => X).obj j) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine X)
 
 /-- The `ι`-fold product of an affine scheme, as a limit cone of the constant discrete diagram
 at it: such a limit exists for an arbitrary index type because every object of the diagram is
@@ -99,28 +101,28 @@ def affinePowCone : LimitCone (Discrete.functor fun (_ : ι) => X) :=
   Scheme.affineLimitCone _
 
 /-- The `ι`-fold product `X^ι` of an affine scheme `X`, for an arbitrary index type `ι`. -/
-def affinePow : Scheme.{u} := (affinePowCone ι X).cone.pt
+def affinePow : AlgebraicGeometry.Scheme.{u} := (affinePowCone ι X).cone.pt
 
 /-- The `ι`-fold product `X^ι` of an affine scheme `X` is affine. -/
-instance isAffine_affinePow : IsAffine (affinePow ι X) :=
+instance isAffine_affinePow : AlgebraicGeometry.IsAffine (affinePow ι X) :=
   Scheme.isAffine_affineLimitCone_pt _
 
 /-- The `i`-th projection `X^ι ⟶ X`. -/
 def affinePowπ (i : ι) : affinePow ι X ⟶ X := (affinePowCone ι X).cone.π.app ⟨i⟩
 
 /-- The morphism to `X^ι` determined by a family of morphisms to `X`. -/
-def affinePowLift {W : Scheme.{u}} (f : ι → (W ⟶ X)) : W ⟶ affinePow ι X :=
+def affinePowLift {W : AlgebraicGeometry.Scheme.{u}} (f : ι → (W ⟶ X)) : W ⟶ affinePow ι X :=
   (affinePowCone ι X).isLimit.lift (Fan.mk W f)
 
 /-- The morphism determined by a family of morphisms to `X` has that family as its
 components. -/
 @[reassoc (attr := simp)]
-lemma affinePowLift_π {W : Scheme.{u}} (f : ι → (W ⟶ X)) (i : ι) :
+lemma affinePowLift_π {W : AlgebraicGeometry.Scheme.{u}} (f : ι → (W ⟶ X)) (i : ι) :
     affinePowLift ι X f ≫ affinePowπ ι X i = f i :=
   (affinePowCone ι X).isLimit.fac (Fan.mk W f) ⟨i⟩
 
 /-- Two morphisms to `X^ι` with the same components agree. -/
-lemma affinePow_hom_ext {W : Scheme.{u}} {a b : W ⟶ affinePow ι X}
+lemma affinePow_hom_ext {W : AlgebraicGeometry.Scheme.{u}} {a b : W ⟶ affinePow ι X}
     (h : ∀ i, a ≫ affinePowπ ι X i = b ≫ affinePowπ ι X i) : a = b :=
   (affinePowCone ι X).isLimit.hom_ext fun ⟨i⟩ => h i
 
@@ -128,37 +130,37 @@ end AffinePow
 
 /-- The projection of a product of schemes to its second factor is quasi-compact as soon as the
 first factor is affine, being a base change of the structure morphism of that factor. -/
-lemma quasiCompact_prod_snd (U V : Scheme.{u}) [IsAffine U] :
-    QuasiCompact (prod.snd : U ⨯ V ⟶ V) := by
+lemma quasiCompact_prod_snd (U V : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine U] :
+    AlgebraicGeometry.QuasiCompact (prod.snd : U ⨯ V ⟶ V) := by
   have h := IsPullback.of_isLimit_binaryFan_of_isTerminal (prodIsProd U V) terminalIsTerminal
   simp only [BinaryFan.mk_fst, BinaryFan.mk_snd] at h
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback h inferInstance
 
 namespace powPresheaf
 
-variable {ι : Type u} {P : Scheme.{u}} [P.IsSeparated] {U V : Scheme.{u}} [IsAffine U]
+variable {ι : Type u} {P : AlgebraicGeometry.Scheme.{u}} [P.IsSeparated] {U V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
   (A : yoneda.obj U ⟶ powPresheaf ι P) (B : yoneda.obj V ⟶ powPresheaf ι P)
 
-omit [IsAffine U] in
+omit [AlgebraicGeometry.IsAffine U] in
 /-- The inclusion of the base change of two scheme-valued points into the product of their
 source schemes is a closed immersion. -/
-instance isClosedImmersion_fibreι : IsClosedImmersion (fibreι A B) :=
-  inferInstanceAs (IsClosedImmersion (interEqualizerι ..))
+instance isClosedImmersion_fibreι : AlgebraicGeometry.IsClosedImmersion (fibreι A B) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (interEqualizerι ..))
 
 /-- The base change of a scheme-valued point of `powPresheaf ι P` along another one is
 quasi-compact over the second one as soon as the first source scheme is affine: it is a closed
 subscheme of the product of the two sources, and the projection of that product away from an
 affine factor is quasi-compact. -/
-instance quasiCompact_fibreι_comp_snd : QuasiCompact (fibreι A B ≫ prod.snd) :=
-  have : QuasiCompact (fibreι A B) := inferInstance
-  have : QuasiCompact (prod.snd : U ⨯ V ⟶ V) := quasiCompact_prod_snd U V
+instance quasiCompact_fibreι_comp_snd : AlgebraicGeometry.QuasiCompact (fibreι A B ≫ prod.snd) :=
+  have : AlgebraicGeometry.QuasiCompact (fibreι A B) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact (prod.snd : U ⨯ V ⟶ V) := quasiCompact_prod_snd U V
   inferInstance
 
 end powPresheaf
 
 section PowCover
 
-variable {ι : Type u} {X P : Scheme.{u}} [IsAffine X] [P.IsSeparated] (q : X ⟶ P)
+variable {ι : Type u} {X P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [P.IsSeparated] (q : X ⟶ P)
 
 /-- The morphism of presheaves from the `ι`-fold product of an affine scheme `X` to
 `powPresheaf ι P` induced by a morphism `q : X ⟶ P`: its `i`-th component is the `i`-th
@@ -185,8 +187,8 @@ theorem relativelyRepresentable_powCover :
 quasi-compact: it is representable, and every base change of it along a scheme-valued point of
 `powPresheaf ι P` is a quasi-compact morphism of schemes. -/
 theorem quasiCompact_presheaf_powCover :
-    MorphismProperty.presheaf (C := Scheme.{u}) @QuasiCompact (powCover (ι := ι) q) :=
-  have : MorphismProperty.RespectsIso (@QuasiCompact : MorphismProperty Scheme.{u}) :=
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.QuasiCompact (powCover (ι := ι) q) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   MorphismProperty.relative.of_exists fun {_} B =>
     ⟨powPresheaf.fibre _ B, yoneda.map (powPresheaf.fibreι _ B ≫ prod.fst),
@@ -201,13 +203,13 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-- The standard affine chart of `ℙ¹`: the spectrum of the degree-zero part of the
 localization of `ℤ[T₀, T₁]` at the first homogeneous coordinate, that is, the complement of
 the hyperplane `T₀ = 0`. -/
-def projectiveLineChart : Scheme.{u} :=
-  Spec (.of <| HomogeneousLocalization.Away
+def projectiveLineChart : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of <| HomogeneousLocalization.Away
     (MvPolynomial.homogeneousSubmodule (Fin 2) (ULift.{u} ℤ)) (MvPolynomial.X 0))
 
 /-- The standard affine chart of `ℙ¹` is affine. -/
-instance isAffine_projectiveLineChart : IsAffine projectiveLineChart.{u} :=
-  inferInstanceAs (IsAffine (Spec _))
+instance isAffine_projectiveLineChart : AlgebraicGeometry.IsAffine projectiveLineChart.{u} :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- The first homogeneous coordinate of `ℤ[T₀, T₁]` is homogeneous of degree one. -/
 lemma mvPolynomialX_mem_homogeneousSubmodule_one :
@@ -218,12 +220,12 @@ lemma mvPolynomialX_mem_homogeneousSubmodule_one :
 /-- The standard affine chart of `ℙ¹` is an open subscheme of it: the first homogeneous
 coordinate is homogeneous of degree one, which is positive. -/
 def projectiveLineChartι : projectiveLineChart.{u} ⟶ projectiveSpaceAtUniverse.{u} 1 :=
-  Proj.awayι _ (MvPolynomial.X 0) mvPolynomialX_mem_homogeneousSubmodule_one.{u} Nat.one_pos
+  AlgebraicGeometry.Proj.awayι _ (MvPolynomial.X 0) mvPolynomialX_mem_homogeneousSubmodule_one.{u} Nat.one_pos
 
 /-- The inclusion of the standard affine chart of `ℙ¹` into `ℙ¹` is an open immersion. -/
 instance isOpenImmersion_projectiveLineChartι :
-    IsOpenImmersion projectiveLineChartι.{u} :=
-  inferInstanceAs (IsOpenImmersion (Proj.awayι ..))
+    AlgebraicGeometry.IsOpenImmersion projectiveLineChartι.{u} :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Proj.awayι ..))
 
 /-- The covering morphism of `(ℙ¹)^∞` attached to the standard affine chart of `ℙ¹`: the
 `ULift ℕ`-fold product of that chart, mapping to `(ℙ¹)^∞` by the chart inclusion in every
@@ -240,7 +242,7 @@ theorem relativelyRepresentable_projectiveLinePowCover :
 /-- That morphism is quasi-compact: every base change of it along a scheme-valued point of
 `(ℙ¹)^∞` is a quasi-compact morphism of schemes. -/
 theorem quasiCompact_presheaf_projectiveLinePowCover :
-    MorphismProperty.presheaf (C := Scheme.{u}) @QuasiCompact projectiveLinePowCover.{u} :=
+    MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.QuasiCompact projectiveLinePowCover.{u} :=
   quasiCompact_presheaf_powCover _
 
 end ProjectiveLinePow
@@ -248,3 +250,4 @@ end ProjectiveLinePow
 end AlgebraicGeometry
 
 end
+end Stacks

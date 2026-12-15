@@ -13,9 +13,10 @@ because a cone over the composites is a cone over the factorisations once the mo
 cancelled from the commuting condition.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -43,3 +44,4 @@ public theorem isPullback_comp_mono {C : Type*} [Category C] {P X Y Z Z' : C} {f
 end CategoryTheory
 
 end
+end Stacks

@@ -16,11 +16,13 @@ blowup at the origin `(x₁, x'₂/x₁, x'₃/x₁)` of the chart.
 * `AlgebraicGeometry.exists_quadraticRelation_vanishing_first_row_explicit`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type*} [CommRing A] [IsLocalRing A]
 
@@ -195,3 +197,4 @@ public theorem exists_quadraticRelation_vanishing_first_row_explicit (x : Fin 3 
 end AlgebraicGeometry
 
 end
+end Stacks

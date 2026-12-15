@@ -79,9 +79,10 @@ quasi-coherence, because there the second model is *defined* by its affine secti
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.AlgebraicGeometry
 
 universe u m
 
@@ -264,9 +265,9 @@ This is the statement whose absence the implementation notes of
 `StacksFrontier.AlgebraicGeometry.Spaces.CoherentAdicSystemProperSupport` record as the obstruction
 to the completion functor of Stacks 08B4. -/
 theorem isQuasicoherentOnSite_idealPowSubmodule (I : IdealSheaves B S hS F hF)
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) (n : ℕ) :
-    (idealPowModule I n M).IsQuasicoherentOnSite :=
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (n : ℕ) :
+    (SheafOfModules.IsQuasicoherentOnSite (idealPowModule I n M)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_idealPowSubmodule B S hS F hF I M
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF M hM)
@@ -304,9 +305,9 @@ theorem idealPowerMultiple_eq_idealPowSubmodule
 theorem isQuasicoherentOnSite_idealPowerMultiple
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) (n : ℕ) :
-    (idealPowerMultiple B S hS F hF 𝓘 n M).toSheafOfModules.IsQuasicoherentOnSite := by
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) (n : ℕ) :
+    (SheafOfModules.IsQuasicoherentOnSite (idealPowerMultiple B S hS F hF 𝓘 n M).toSheafOfModules) := by
   rw [idealPowerMultiple_eq_idealPowSubmodule B S hS F hF 𝓘 n M]
   exact isQuasicoherentOnSite_idealPowSubmodule B S hS F hF 𝓘 M hM hI n
 
@@ -318,7 +319,7 @@ theorem isCoherent_idealPowerMultiple
     [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) (M : Modules.{u, u} B S hS F hF)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) (M : Modules.{u, u} B S hS F hF)
     (hM : IsCoherent B S hS F hF M) (n : ℕ) :
     IsCoherent B S hS F hF (idealPowerMultiple B S hS F hF 𝓘 n M).toSheafOfModules :=
   isCoherent_of_mono_of_isQuasicoherentOnSite B S hS F hF
@@ -335,7 +336,7 @@ theorem isCoherent_idealPowerQuotient
     [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) (M : Modules.{u, u} B S hS F hF)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) (M : Modules.{u, u} B S hS F hF)
     (hM : IsCoherent B S hS F hF M) (n : ℕ) :
     IsCoherent B S hS F hF (idealPowerQuotient B S hS F hF 𝓘 n M) :=
   isCoherent_cokernel B S hS F hF
@@ -344,3 +345,4 @@ theorem isCoherent_idealPowerQuotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

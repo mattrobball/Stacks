@@ -199,12 +199,12 @@ def twistRight : (AlgebraicGeometry.Proj 𝒜).Modules ⥤ (AlgebraicGeometry.Pr
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u}
     ⟨(AlgebraicGeometry.Proj 𝒜).presheaf,
       Presheaf.isSheaf_of_isSheaf_comp _ ((AlgebraicGeometry.Proj 𝒜).presheaf)
-        (forget₂ CommRingCat RingCat) ((projSheafCond 𝒜))⟩).flip.obj ((twistingSheaf 𝒜 1)))
+        (forget₂ CommRingCat RingCat) ((projSheafCond 𝒜))⟩).flip.obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)))
 
 /-- The value of `twistRight` is the tensor product sheaf, definitionally. -/
 theorem twistRight_obj (A : (AlgebraicGeometry.Proj 𝒜).Modules) :
     (twistRight 𝒜).obj A =
-      Stacks.RelativeVeryAmple.tensorModules (AlgebraicGeometry.Proj 𝒜) A (twistingSheaf 𝒜 1) :=
+      Stacks.RelativeVeryAmple.tensorModules (AlgebraicGeometry.Proj 𝒜) A (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) :=
   rfl
 
 /-- **Under generation in degree one, tensoring by `𝒪(1)` is an equivalence.**
@@ -217,9 +217,9 @@ Tag 01CS class, and the crossing is
 theorem isEquivalence_twistRight (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤) :
     (twistRight 𝒜).IsEquivalence :=
   let : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒜).presheaf
-      (projSheafCond 𝒜) (twistingSheaf 𝒜 1) :=
+      (projSheafCond 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
-        (AlgebraicGeometry.Proj 𝒜).presheaf (projSheafCond 𝒜) (twistingSheaf 𝒜 1)).mpr
+        (AlgebraicGeometry.Proj 𝒜).presheaf (projSheafCond 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)).mpr
       (TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin 𝒜 hgen 1)
   Stacks.SheafOfModules.TensorPower.isEquivalence_tensorRightFunctor _ _ _
 
@@ -229,11 +229,11 @@ this is `ProjRepresentsF1.isIso_twistMultiplicationMap_of_adjoin` at `(n, 1)`, w
   (𝒪(n))`, which it is by `rfl`. -/
 @[ega "II 2.5.14" "special case"]
 def twistMulIso (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤) (n : ℤ) :
-    (twistRight 𝒜).obj (twistingSheaf 𝒜 n) ≅ twistingSheaf 𝒜 (n + 1) :=
+    (twistRight 𝒜).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≅ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n + 1) :=
   @asIso _ _ _ _ (ProjInvertibleLocus.twistMultiplicationMap 𝒜 n 1)
     (ProjRepresentsF1.isIso_twistMultiplicationMap_of_adjoin 𝒜 hgen n 1)
 
-variable [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1)]
+variable [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)]
 
 /-- **The successor law for the tensor powers of `𝒪(1)`**, in the same functor spelling: the
 addition law `Stacks.Ample.tensorPowModuleAddIso` at `(n, 1)`, with the second factor rewritten
@@ -243,14 +243,14 @@ The value of `twistRight` is reached through `twistRight_obj` rather than by def
 unfolding; see the implementation note on that below. -/
 def twistPowSuccIso (n : ℤ) :
     (twistRight 𝒜).obj
-        (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n) ≅
-      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) (n + 1) :=
+        (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n) ≅
+      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) (n + 1) :=
   eqToIso (twistRight_obj 𝒜
-      (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n)) ≪≫
+      (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n)) ≪≫
     (Stacks.RelativeVeryAmple.tensorModulesMapIso (AlgebraicGeometry.Proj 𝒜) (Iso.refl _)
         (Stacks.Ample.tensorPowModuleOneIso (AlgebraicGeometry.Proj 𝒜)
-          (twistingSheaf 𝒜 1)).symm ≪≫
-      Stacks.Ample.tensorPowModuleAddIso (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n 1)
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)).symm ≪≫
+      Stacks.Ample.tensorPowModuleAddIso (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n 1)
 
 /-! ### The identification -/
 
@@ -261,27 +261,27 @@ alike. -/
 @[ega "II 2.5.14" "(2.5.14.2)"]
 theorem nonempty_tensorPowModule_iso_twistingSheaf
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤) (n : ℤ) :
-    Nonempty (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n ≅
-      twistingSheaf 𝒜 n) :=
+    Nonempty (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n ≅
+      ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) :=
   let := isEquivalence_twistRight 𝒜 hgen
   nonempty_iso_of_shift (twistRight 𝒜)
-    (fun m => Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) m)
-    (fun m => twistingSheaf 𝒜 m) (fun m => twistPowSuccIso 𝒜 m) (fun m => twistMulIso 𝒜 hgen m)
+    (fun m => Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) m)
+    (fun m => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) (fun m => twistPowSuccIso 𝒜 m) (fun m => twistMulIso 𝒜 hgen m)
     (k := 1)
-    (Stacks.Ample.tensorPowModuleOneIso (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1)) n
+    (Stacks.Ample.tensorPowModuleOneIso (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)) n
 
 /-- `𝒪(1) ^⊗ n ≅ 𝒪(n)` as data. -/
 def tensorPowModuleIsoTwistingSheaf (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤) (n : ℤ) :
-    Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n ≅
-      twistingSheaf 𝒜 n :=
+    Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n ≅
+      ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n :=
   (nonempty_tensorPowModule_iso_twistingSheaf 𝒜 hgen n).some
 
 /-- **The `htw` hypothesis of the two Tag 0B5Q theorems, discharged.** Written in exactly the
 shape those theorems bind it, so that it can be passed to them without any transport. -/
 def htw_of_adjoin (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤) :
     ∀ n : ℤ,
-      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n ≅
-        twistingSheaf 𝒜 n :=
+      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n ≅
+        ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n :=
   tensorPowModuleIsoTwistingSheaf 𝒜 hgen
 
 /-- **`𝒪_X ≅ 𝒪(0)`**, the degree-zero case: `𝒪(1) ^⊗ 0` is the structure sheaf on the one side
@@ -289,8 +289,8 @@ and `𝒪(0)` on the other. Nothing in either tree proved this before — the mo
 `Stacks.AlgebraicGeometry.ProjTwistCompare.twistUnitMap` existed and was not known to be
 invertible — and it is an input the records asked for on its own. -/
 def unitModuleIsoTwistingSheafZero (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤) :
-    Stacks.Ample.unitModule (AlgebraicGeometry.Proj 𝒜) ≅ twistingSheaf 𝒜 0 :=
-  (Stacks.Ample.tensorPowModuleZeroIso (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1)).symm ≪≫
+    Stacks.Ample.unitModule (AlgebraicGeometry.Proj 𝒜) ≅ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0 :=
+  (Stacks.Ample.tensorPowModuleZeroIso (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)).symm ≪≫
     tensorPowModuleIsoTwistingSheaf 𝒜 hgen 0
 
 /-! ### Tag 0B5Q assertion (1) with `htw` removed -/
@@ -302,11 +302,11 @@ only hypothesis left beyond generation in degree one. -/
 theorem exists_epi_coproduct_twistingSheaf_of_isQuotientOfNegativeTwists_of_adjoin
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤)
     (hamp : Stacks.AmpleGlobalGeneration.IsQuotientOfNegativeTwists
-      (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1))
+      (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1))
     (F : (AlgebraicGeometry.Proj 𝒜).Modules)
     (hqc : F.IsQuasicoherent) (hft : SheafOfModules.IsFiniteType.{u, u, u} F) :
     ∃ (r : ℕ) (d : Fin r → ℤ),
-      ∃ φ : (∐ fun j : Fin r => twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ :=
+      ∃ φ : (∐ fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ :=
   Tag0B5QAmpleRoute.exists_epi_coproduct_twistingSheaf_of_isQuotientOfNegativeTwists 𝒜
     (htw_of_adjoin 𝒜 hgen) hamp F hqc hft
 
@@ -314,11 +314,11 @@ theorem exists_epi_coproduct_twistingSheaf_of_isQuotientOfNegativeTwists_of_adjo
 theorem exists_epi_coproduct_twistingSheaf_of_isCoherent_of_adjoin
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤)
     (hamp : Stacks.AmpleGlobalGeneration.IsQuotientOfNegativeTwists
-      (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1))
+      (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1))
     (F : (AlgebraicGeometry.Proj 𝒜).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ (r : ℕ) (d : Fin r → ℤ),
-      ∃ φ : (∐ fun j : Fin r => twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ :=
+      ∃ φ : (∐ fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ :=
   Tag0B5QAmpleRoute.exists_epi_coproduct_twistingSheaf_of_isCoherent 𝒜
     (htw_of_adjoin 𝒜 hgen) hamp F hF
 

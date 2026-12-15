@@ -42,7 +42,7 @@ is `Stacks.Algebraization.exists_chartCompletionBootstrap`), and dualizes by loc
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite IsLocalRing
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -127,7 +127,7 @@ end Levels
 
 section ChartPoint
 
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp)
 
 variable {S : AlgebraizationSituation.{u}} {f : S.A} (q : PrimeSpectrum (chartRing S f))

@@ -180,7 +180,7 @@ theorem isIso_leftSMul_op : IsIso (ModObj.leftSMul coordOp algOp) := by
 
 /-- The action of `G` on `P` is a pseudo-torsor: the shear map `(g, x) ↦ (g • x, x)` is an
 isomorphism, which says that the action is simply transitive. -/
-theorem isPseudoTorsor : IsPseudoTorsor groupObj torsorObj := by
+theorem isPseudoTorsor : AlgebraicGeometry.IsPseudoTorsor groupObj torsorObj := by
   have := isIso_leftSMul_op
   have h := CategoryTheory.Functor.LaxMonoidal.mapModObj_leftSMul specFunctor (X := algOp)
     monObjGroupObj specFunctor_one specFunctor_mul
@@ -194,7 +194,7 @@ theorem isPseudoTorsor : IsPseudoTorsor groupObj torsorObj := by
 
 /-- `P` is a principal homogeneous `G`-space: it is trivialized by the fpqc covering
 `{P → Spec ℚ}`, over which it has the diagonal as a section. -/
-theorem isFpqcTorsor : IsFpqcTorsor base groupObj torsorObj := by
+theorem isFpqcTorsor : AlgebraicGeometry.IsFpqcTorsor base groupObj torsorObj := by
   refine ⟨isPseudoTorsor, PUnit.{2}, fun _ => total, fun _ => proj, ?_, fun _ => ?_⟩
   · rw [Presieve.ofArrows_pUnit]
     exact singleton_proj_mem_fpqcPrecoverage
@@ -203,14 +203,14 @@ theorem isFpqcTorsor : IsFpqcTorsor base groupObj torsorObj := by
 /-- No fppf `G`-torsor is isomorphic to `P`: a trivializing fppf covering would give a morphism to
 `P` on each of its members, which `not_forall_nonempty_hom_of_fppf` excludes. -/
 private theorem false_of_isFppfTorsor_of_iso (Y : Over base) [ModObj groupObj Y]
-    (hY : IsFppfTorsor base groupObj Y) (e : torsorObj ≅ Y) : False := by
+    (hY : AlgebraicGeometry.IsFppfTorsor base groupObj Y) (e : torsorObj ≅ Y) : False := by
   obtain ⟨-, I, T, f, hf, hsec⟩ := hY
   refine not_forall_nonempty_hom_of_fppf T f hf fun i => ?_
   obtain ⟨s⟩ := hsec i
   exact ⟨(s ≫ (Over.pullback (f i)).map e.inv).left ≫ pullback.fst torsorObj.hom (f i)⟩
 
 /-- `P` is not an fppf `G`-torsor. -/
-theorem not_isFppfTorsor : ¬ IsFppfTorsor base groupObj torsorObj :=
+theorem not_isFppfTorsor : ¬ AlgebraicGeometry.IsFppfTorsor base groupObj torsorObj :=
   fun h => false_of_isFppfTorsor_of_iso torsorObj h (Iso.refl _)
 
 /-- Over `S = Spec ℚ` the group scheme `G = ∏ᵢ μ_{i+2}` has a principal homogeneous space, namely
@@ -220,9 +220,9 @@ surjectivity in the proof of Stacks 077B; the statement of Stacks 077B itself, a
 `G-Principal` and `G-Torsors` over the big fppf site, is
 `Stacks.Examples.RadicalTower.exists_not_isEquivalence_fppfTorsors_toPrincipal`. -/
 theorem fpqcTorsor_not_isomorphic_fppfTorsor :
-    IsFpqcTorsor base groupObj torsorObj ∧
+    AlgebraicGeometry.IsFpqcTorsor base groupObj torsorObj ∧
       ∀ (Y : Over base) (_ : ModObj groupObj Y),
-        IsFppfTorsor base groupObj Y → ¬ Nonempty (torsorObj ≅ Y) := by
+        AlgebraicGeometry.IsFppfTorsor base groupObj Y → ¬ Nonempty (torsorObj ≅ Y) := by
   exact ⟨isFpqcTorsor, fun Y _ hY ⟨e⟩ => false_of_isFppfTorsor_of_iso Y hY e⟩
 
 end Stacks.Examples.RadicalTower

@@ -25,13 +25,14 @@ Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` and `F` an `𝒪_X`
 * [Stacks Project, Tag 073H](https://stacks.math.columbia.edu/tag/073H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -40,8 +41,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- For `f : X ⟶ Y` and an `𝒪_X`-module `F` with `R^q f_* F = 0` for `q > 0`,
@@ -68,7 +70,7 @@ def cohomologyIsoOfIsZeroHigherDirectImages (f : X ⟶ Y) (F : Modules.{u, u} B 
 /-- For a finite morphism `f : X ⟶ Y` and a quasi-coherent `𝒪_X`-module `F`,
 `H^n(X, F) ≅ H^n(Y, f_* F)` over `Γ(Y, 𝒪_Y)`. -/
 def cohomologyIsoOfIsFinite (f : X ⟶ Y) (hf : IsFinite B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (n : ℕ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (n : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
     (globalSectionsRestrictScalars B S hS f).obj
@@ -84,3 +86,5 @@ def cohomologyIsoOfIsFinite (f : X ⟶ Y) (hf : IsFinite B S hS f.hom)
 end AlgebraicGeometry.Space
 
 end
+end
+end Stacks

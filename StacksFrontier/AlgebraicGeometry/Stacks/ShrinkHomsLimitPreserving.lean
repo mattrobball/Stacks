@@ -45,35 +45,37 @@ All declarations below are in the namespace `AlgebraicGeometry.Stack`.
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The small model of a locally small category fibred in groupoids**: its total category with
 the hom types replaced by their models in the universe of the site. -/
-def smallHomsModel (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
+def smallHomsModel (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS))
     [LocallySmall.{u} 𝒳.val.obj] :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk 𝒳.val.shrinkHoms
-    (BasedCategory.isFiberedInGroupoids_shrinkHoms 𝒳.val 𝒳.isFiberedInGroupoids)
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms 𝒳.val)
+    (CategoryTheory.BasedCategory.isFiberedInGroupoids_shrinkHoms 𝒳.val 𝒳.isFiberedInGroupoids)
 
 variable {B S hS}
 
 /-- **The 1-morphism of small models induced by a 1-morphism** of locally small categories
 fibred in groupoids: the given functor, read through the comparison equivalences of
 `CategoryTheory.ShrinkHoms`. -/
-def smallHomsModelMap {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
+def smallHomsModelMap {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
     [LocallySmall.{u} 𝒳.val.obj] [LocallySmall.{u} 𝒴.val.obj] (f : 𝒳 ⟶ 𝒴) :
     smallHomsModel B S hS 𝒳 ⟶ smallHomsModel B S hS 𝒴 :=
   Bicategory.InducedBicategory.mkHom
     (BasedFunctor.comp (BasedFunctor.comp ⟨ShrinkHoms.inverse.{u} 𝒳.val.obj, rfl⟩ f.hom)
-      ⟨ShrinkHoms.functor.{u} 𝒴.val.obj, BasedCategory.shrinkHoms_functor_comp 𝒴.val⟩)
+      ⟨ShrinkHoms.functor.{u} 𝒴.val.obj, CategoryTheory.BasedCategory.shrinkHoms_functor_comp 𝒴.val⟩)
 
 /-- The inverse of `ShrinkHoms.functor` undoes it on morphisms. -/
 private theorem map_inverse_map_shrinkHoms_functor {C : Type*} [Category C] [LocallySmall.{u} C]
@@ -83,22 +85,22 @@ private theorem map_inverse_map_shrinkHoms_functor {C : Type*} [Category C] [Loc
 
 /-- Morphisms over `g` in `𝒳` stay over `g` in the small model. -/
 private theorem isHomLift_map_shrinkHoms_functor
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
     [LocallySmall.{u} 𝒳.val.obj] {R R' : BigFppfOver B S hS} (g : R ⟶ R')
     {a b : 𝒳.val.obj} (φ : a ⟶ b) (h : 𝒳.val.p.IsHomLift g φ) :
     (smallHomsModel B S hS 𝒳).val.p.IsHomLift g ((ShrinkHoms.functor.{u} 𝒳.val.obj).map φ) :=
-  (Functor.isHomLift_comp_iff (ShrinkHoms.inverse.{u} 𝒳.val.obj) 𝒳.val.p g _).2
+  (CategoryTheory.Functor.isHomLift_comp_iff (ShrinkHoms.inverse.{u} 𝒳.val.obj) 𝒳.val.p g _).2
     (by rwa [map_inverse_map_shrinkHoms_functor])
 
 /-- Morphisms over `g` in `𝒳` become strongly cartesian in the small model. -/
 private theorem isStronglyCartesian_map_shrinkHoms_functor
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
     [LocallySmall.{u} 𝒳.val.obj] {R R' : BigFppfOver B S hS} (g : R ⟶ R')
     {a b : 𝒳.val.obj} (φ : a ⟶ b) (h : 𝒳.val.p.IsHomLift g φ) :
     (smallHomsModel B S hS 𝒳).val.p.IsStronglyCartesian g
       ((ShrinkHoms.functor.{u} 𝒳.val.obj).map φ) :=
   haveI := isHomLift_map_shrinkHoms_functor g φ h
-  Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
+  CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
     (smallHomsModel B S hS 𝒳).isFiberedInGroupoids _ _
 
 /-- **Limit preservation on objects passes to the small models.** If a 1-morphism `f : 𝒳 ⟶ 𝒴` of
@@ -109,7 +111,7 @@ and bijective on morphisms, descended there, and read back. Every morphism of a 
 in groupoids is strongly cartesian over its image (Stacks 003V), so only the lifting conditions
 need transporting. -/
 theorem isLimitPreservingOnObjects_smallHomsModelMap
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
     [LocallySmall.{u} 𝒳.val.obj] [LocallySmall.{u} 𝒴.val.obj] (f : 𝒳 ⟶ 𝒴)
     (hf : BigFppfOver.IsLimitPreservingOnObjects.{u, w, w'} B S hS 𝒳 𝒴 f) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, w, w'} B S hS (smallHomsModel B S hS 𝒳)
@@ -120,15 +122,15 @@ theorem isLimitPreservingOnObjects_smallHomsModelMap
   let iY := ShrinkHoms.inverse.{u} 𝒴.val.obj
   let jX := ShrinkHoms.functor.{u} 𝒳.val.obj
   let jY := ShrinkHoms.functor.{u} 𝒴.val.obj
-  have hX : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.isFiberedInGroupoids
-  have hY : 𝒴.val.p.IsFiberedInGroupoids := 𝒴.isFiberedInGroupoids
+  have hX : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p) := 𝒳.isFiberedInGroupoids
+  have hY : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p) := 𝒴.isFiberedInGroupoids
   let x₀ : 𝒳.val.p.Fiber (inc.obj c.pt) := ⟨iX.obj x.val, x.property⟩
   let y₀ : 𝒴.val.p.Fiber (inc.obj (D.obj i)) := ⟨iY.obj y.val, y.property⟩
-  let γ₀ : (CatFiberedInGroupoids.homFunctor f).obj x₀.val ⟶ y₀.val := iY.map γ
+  let γ₀ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x₀.val ⟶ y₀.val := iY.map γ
   have hγ₀ : 𝒴.val.p.IsStronglyCartesian (inc.map (c.π.app i)) γ₀ := by
     have : 𝒴.val.p.IsHomLift (inc.map (c.π.app i)) γ₀ :=
-      (Functor.isHomLift_comp_iff iY 𝒴.val.p _ γ).1 hγ.toIsHomLift
-    exact Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hY _ _
+      (CategoryTheory.Functor.isHomLift_comp_iff iY 𝒴.val.p _ γ).1 hγ.toIsHomLift
+    exact CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hY _ _
   obtain ⟨i', j, x', xU, δ, β, γ', hδ, hβ, hβiso, hγ', hcomm⟩ := hf I D c hc i y₀ x₀ γ₀ hγ₀
   have eY' : ∀ {a b : ShrinkHoms 𝒴.val.obj} (φ : a ⟶ b), jY.map (iY.map φ) = φ :=
     fun φ => (equivShrink _).apply_symm_apply φ
@@ -147,7 +149,7 @@ in groupoids which is limit preserving on objects (Stacks 06CU) has a small mode
 universal smooth-diagram test of Stacks 06FM at local finite presentation of morphisms of
 algebraic spaces, which is Stacks 06Q2, part (1). -/
 theorem hasPropertyOnEverySmoothDiagram_smallHomsModelMap_of_isLimitPreservingOnObjects
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)}
     [LocallySmall.{u} 𝒳.val.obj] [LocallySmall.{u} 𝒴.val.obj] (f : 𝒳 ⟶ 𝒴)
     (hf : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒳 𝒴 f) :
     HasPropertyOnEverySmoothDiagram B S hS
@@ -158,3 +160,4 @@ theorem hasPropertyOnEverySmoothDiagram_smallHomsModelMap_of_isLimitPreservingOn
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

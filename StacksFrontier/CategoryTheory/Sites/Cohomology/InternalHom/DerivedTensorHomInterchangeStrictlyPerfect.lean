@@ -70,9 +70,10 @@ every file of the derived internal Hom cluster.
 * [Stacks Project, Tag 0ATN](https://stacks.math.columbia.edu/tag/0ATN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -170,3 +171,4 @@ theorem isIso_derivedTensorHomInterchange_of_isFiniteFreeSummand
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

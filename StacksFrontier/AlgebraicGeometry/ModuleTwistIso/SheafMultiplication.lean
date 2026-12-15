@@ -64,7 +64,7 @@ rather than finding them, and the final step is an `exact` rather than a `rw`.
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -150,13 +150,13 @@ theorem isIso_restrict_twistSheafMultiplicationMap_basicOpen
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)))
     {g : S} {d : ℕ} (hg : g ∈ 𝒮 d) (n m : ℤ) :
     IsIso ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.Proj.basicOpen 𝒮 g).ι).map
-      (twistSheafMultiplicationMap 𝒮 F ((d : ℤ) * n) m)) := by
+      (ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F ((d : ℤ) * n) m)) := by
   have h1 : IsIso (Stacks.SheafOfModules.Invertible.tensorProductAssociator
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj
       (hO := ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).property)
-      (twistingSheaf 𝒮 ((d : ℤ) * n)) F (twistingSheaf 𝒮 m)).inv := inferInstance
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n)) F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m)).inv := inferInstance
   have h2 : IsIso (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨(((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
         (((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩)).map
@@ -165,7 +165,7 @@ theorem isIso_restrict_twistSheafMultiplicationMap_basicOpen
         (hO := ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
           (forget₂ CommRingCat.{u} RingCat.{u})).obj
           (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).property)
-        (twistingSheaf 𝒮 ((d : ℤ) * n)) F).hom, (𝟙 (twistingSheaf 𝒮 m))) : (_, _) ⟶ (_, _)))) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n)) F).hom, (𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m))) : (_, _) ⟶ (_, _)))) :=
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨(((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
         (((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩)).mapIso
@@ -174,14 +174,14 @@ theorem isIso_restrict_twistSheafMultiplicationMap_basicOpen
         (hO := ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
           (forget₂ CommRingCat.{u} RingCat.{u})).obj
           (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).property)
-        (twistingSheaf 𝒮 ((d : ℤ) * n)) F)
-      (Iso.refl (twistingSheaf 𝒮 m)))).isIso_hom
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n)) F)
+      (Iso.refl (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m)))).isIso_hom
   have h3 : IsIso (Stacks.SheafOfModules.Invertible.tensorProductAssociator
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj
       (hO := ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).property)
-      F (twistingSheaf 𝒮 ((d : ℤ) * n)) (twistingSheaf 𝒮 m)).hom := inferInstance
+      F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n)) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m)).hom := inferInstance
   have h4 : IsIso ((Scheme.Modules.restrictFunctor
       (AlgebraicGeometry.Proj.basicOpen 𝒮 g).ι).map
       (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor

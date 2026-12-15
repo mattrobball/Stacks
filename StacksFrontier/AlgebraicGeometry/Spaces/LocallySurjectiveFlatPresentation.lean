@@ -73,20 +73,22 @@ declaration is left unregistered here.
 * [Stacks Project, Tag 03XZ](https://stacks.math.columbia.edu/tag/03XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Bootstrap, Lemma 04S1.** A morphism of presheaves on the big fppf site of `S` which is
 representable by algebraic spaces and whose base change along every scheme-valued point of the
 target is surjective, flat and locally of finite presentation is surjective as a map of
 sheaves, that is, locally surjective for the big fppf topology. -/
 public theorem isLocallySurjective_of_isSurjective_isFlat_isLocallyOfFinitePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a)
     (hsurj : ∀ (U : BigFppfOver B S hS) (ξ : yoneda.obj U ⟶ G),
@@ -108,21 +110,21 @@ public theorem isLocallySurjective_of_isSurjective_isFlat_isLocallyOfFinitePrese
   set j : V ⟶ U := yoneda.preimage (φ ≫ p) with hjdef
   have hjm : yoneda.map j = φ ≫ p := yoneda.map_preimage _
   -- Its three properties, at the level of schemes.
-  have hmflat : Flat (B.inclusion.map j.left) := by
+  have hmflat : AlgebraicGeometry.Flat (B.inclusion.map j.left) := by
     refine (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       Flat.isEtaleLocalOnSourceAndTarget j).1 ?_
     rw [hjm]
     exact isFlat_comp B S hS hV hP hU φ p (isFlat_atlas B S hS hP hφE) (hflat U ξ)
-  have hmlfp : LocallyOfFinitePresentation (B.inclusion.map j.left) := by
+  have hmlfp : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map j.left) := by
     refine (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget j).1 ?_
     rw [hjm]
     exact isLocallyOfFinitePresentation_comp B S hS hV hP hU φ p
       (isLocallyOfFinitePresentation_atlas B S hS hP hφE) (hlfp U ξ)
-  have hmsurj : Surjective (B.inclusion.map j.left) := by
+  have hmsurj : AlgebraicGeometry.Surjective (B.inclusion.map j.left) := by
     refine (presheaf_yoneda_map_iff B S hS
       (inferInstance : MorphismProperty.IsStableUnderBaseChange
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})) j).1 ?_
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) j).1 ?_
     refine (surjective_yonedaMap_iff_surjective_pointsMap B S hS j).2 ?_
     rw [hjm]
     exact isSurjective_comp B S hS
@@ -159,3 +161,4 @@ public theorem isLocallySurjective_of_isSurjective_isFlat_isLocallyOfFinitePrese
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -155,8 +155,8 @@ theorem isDClosed_dClosure (A : Gens c K) : IsDClosed (dClosure A) := by
   rcases hs with (hA | ⟨m', s', -, rfl⟩) | rfl
   · exact Or.inl (Or.inr ⟨m, s, hA, rfl⟩)
   · refine Or.inr ?_
-    rw [← _root_.SheafOfModules.comp_val_app_apply, K.d_comp_d,
-      _root_.SheafOfModules.zero_val_app_apply]
+    rw [← Root.SheafOfModules.comp_val_app_apply, K.d_comp_d,
+      Root.SheafOfModules.zero_val_app_apply]
   · exact Or.inr (map_zero _)
 
 /-- The differential closure of a set of generators bounded by an infinite cardinal `ν` is bounded

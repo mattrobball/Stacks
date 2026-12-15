@@ -61,7 +61,7 @@ universe u
 /-- Definition 1. A cochain complex of `R`-modules indexed by `ℤ`, with differentials raising
 the degree by one and squaring to zero. -/
 @[ega "0 11.2.1" "special case", ega "0 13.2.3", sga "4 XVII 0.4" "special case"]
-structure ZComplex (R : Type u) [Ring R] where
+structure _root_.Stacks.ZComplex (R : Type u) [Ring R] where
   /-- The `R`-module in degree `n`. -/
   obj : ℤ → Type u
   /-- The additive group structure on `F^n`. -/
@@ -73,35 +73,35 @@ structure ZComplex (R : Type u) [Ring R] where
   /-- `d^{n+1} ∘ d^n = 0`. -/
   d_comp_d : ∀ n, ∀ x : obj n, d (n + 1) (d n x) = 0
 
-attribute [instance] ZComplex.addCommGroup ZComplex.module
+attribute [instance] Stacks.ZComplex.addCommGroup Stacks.ZComplex.«module»
 
 variable {R : Type u} [Ring R]
 
 /-- Definition 2. A subcomplex of a complex `F`: a family of `R`-submodules `G^n ⊆ F^n`
 closed under the differentials, i.e. `d_F^n(G^n) ⊆ G^{n+1}`. -/
-structure ZComplex.Subcomplex (F : ZComplex R) where
+structure _root_.Stacks.ZComplex.Subcomplex (F : Stacks.ZComplex R) where
   /-- The submodule of `F^n` in degree `n`. -/
   carrier : ∀ n, Submodule R (F.obj n)
   /-- The differential maps `G^n` into `G^{n+1}`. -/
   d_mem : ∀ n, ∀ x : F.obj n, x ∈ carrier n → F.d n x ∈ carrier (n + 1)
 
 /-- The restricted differential of a subcomplex, as an `R`-linear map between the carriers. -/
-def ZComplex.Subcomplex.d {F : ZComplex R} (G : F.Subcomplex) (n : ℤ) :
+def _root_.Stacks.ZComplex.Subcomplex.d {F : Stacks.ZComplex R} (G : F.Subcomplex) (n : ℤ) :
     G.carrier n →ₗ[R] G.carrier (n + 1) :=
   (F.d n).restrict (fun x hx => G.d_mem n x hx)
 
 /-- The restricted differential of a subcomplex agrees with the ambient differential. -/
-@[simp] theorem ZComplex.Subcomplex.coe_d {F : ZComplex R} (G : F.Subcomplex) (n : ℤ)
+@[simp] theorem _root_.Stacks.ZComplex.Subcomplex.coe_d {F : Stacks.ZComplex R} (G : F.Subcomplex) (n : ℤ)
     (x : G.carrier n) : (G.d n x : F.obj (n + 1)) = F.d n x := rfl
 
 /-- The restricted differential of a subcomplex squares to zero. -/
-theorem ZComplex.Subcomplex.d_comp_d {F : ZComplex R} (G : F.Subcomplex) (n : ℤ)
+theorem _root_.Stacks.ZComplex.Subcomplex.d_comp_d {F : Stacks.ZComplex R} (G : F.Subcomplex) (n : ℤ)
     (x : G.carrier n) : G.d (n + 1) (G.d n x) = 0 := by
   ext
   exact F.d_comp_d n (x : F.obj n)
 
 /-- A subcomplex, regarded as a complex in its own right via the restricted differentials. -/
-def ZComplex.Subcomplex.toZComplex {F : ZComplex R} (G : F.Subcomplex) : ZComplex R where
+def _root_.Stacks.ZComplex.Subcomplex.toZComplex {F : Stacks.ZComplex R} (G : F.Subcomplex) : Stacks.ZComplex R where
   obj n := G.carrier n
   addCommGroup _ := inferInstance
   module _ := inferInstance
@@ -111,52 +111,52 @@ def ZComplex.Subcomplex.toZComplex {F : ZComplex R} (G : F.Subcomplex) : ZComple
 /-- Definition 3. A complex `F` is bounded above if there is `b` with `F^n = 0` (i.e. trivial)
 for all `n > b`. -/
 @[ega "0 11.2.1" "bounded above", sga "4½ Etat_0 1.2.3" "special case"]
-def ZComplex.BoundedAbove (F : ZComplex R) : Prop :=
+def _root_.Stacks.ZComplex.BoundedAbove (F : Stacks.ZComplex R) : Prop :=
   ∃ b : ℤ, ∀ n : ℤ, b < n → Subsingleton (F.obj n)
 
 /-- Definition 6 (free version). A complex `F` consists of free `R`-modules if each `F^n` is a
 free `R`-module. -/
-def ZComplex.IsFree (F : ZComplex R) : Prop :=
+def _root_.Stacks.ZComplex.IsFree (F : Stacks.ZComplex R) : Prop :=
   ∀ n : ℤ, Module.Free R (F.obj n)
 
 /-- Definition 4. A subcomplex `G` is bounded if its carrier is `0` (`= ⊥`) outside a finite
 range `[a, b]`. -/
 @[sga "4½ Etat_0 1.2.3" "special case"]
-def ZComplex.Subcomplex.Bounded {F : ZComplex R} (G : F.Subcomplex) : Prop :=
+def _root_.Stacks.ZComplex.Subcomplex.Bounded {F : Stacks.ZComplex R} (G : F.Subcomplex) : Prop :=
   ∃ a b : ℤ, ∀ n : ℤ, (n < a ∨ b < n) → G.carrier n = ⊥
 
 /-- Definition 6 (finite free version). A subcomplex `G` consists of finite free `R`-modules if
 each `G^n` is a finite free `R`-module. -/
-def ZComplex.Subcomplex.FiniteFree {F : ZComplex R} (G : F.Subcomplex) : Prop :=
+def _root_.Stacks.ZComplex.Subcomplex.FiniteFree {F : Stacks.ZComplex R} (G : F.Subcomplex) : Prop :=
   ∀ n : ℤ, Module.Free R (G.carrier n) ∧ Module.Finite R (G.carrier n)
 
 
 @[deprecated (since := "2026-09-27"), ega "0 11.2.1" "bounded above"]
-alias ZComplex.IsBoundedAbove := ZComplex.BoundedAbove
+alias _root_.Stacks.ZComplex.IsBoundedAbove := Stacks.ZComplex.BoundedAbove
 
 @[deprecated (since := "2026-09-27")]
-alias ZComplex.Subcomplex.IsBounded := ZComplex.Subcomplex.Bounded
+alias _root_.Stacks.ZComplex.Subcomplex.IsBounded := Stacks.ZComplex.Subcomplex.Bounded
 
 @[deprecated (since := "2026-09-27")]
-alias ZComplex.Subcomplex.IsFiniteFree := ZComplex.Subcomplex.FiniteFree
+alias _root_.Stacks.ZComplex.Subcomplex.IsFiniteFree := Stacks.ZComplex.Subcomplex.FiniteFree
 /-- A bounded above complex admits a bound beyond which every term is trivial. -/
-theorem ZComplex.BoundedAbove.exists_bound {F : ZComplex R} (h : F.BoundedAbove) :
+theorem _root_.Stacks.ZComplex.BoundedAbove.exists_bound {F : Stacks.ZComplex R} (h : F.BoundedAbove) :
     ∃ b : ℤ, ∀ n : ℤ, b < n → Subsingleton (F.obj n) := h
 
 /-- A complex of free modules is free in each degree. -/
-theorem ZComplex.IsFree.free {F : ZComplex R} (h : F.IsFree) (n : ℤ) :
+theorem _root_.Stacks.ZComplex.IsFree.free {F : Stacks.ZComplex R} (h : F.IsFree) (n : ℤ) :
     Module.Free R (F.obj n) := h n
 
 /-- A bounded subcomplex admits a range outside of which its carrier vanishes. -/
-theorem ZComplex.Subcomplex.Bounded.exists_bounds {F : ZComplex R} {G : F.Subcomplex}
+theorem _root_.Stacks.ZComplex.Subcomplex.Bounded.exists_bounds {F : Stacks.ZComplex R} {G : F.Subcomplex}
     (h : G.Bounded) : ∃ a b : ℤ, ∀ n : ℤ, (n < a ∨ b < n) → G.carrier n = ⊥ := h
 
 /-- Each term of a finite free subcomplex is a free module. -/
-theorem ZComplex.Subcomplex.FiniteFree.free {F : ZComplex R} {G : F.Subcomplex}
+theorem _root_.Stacks.ZComplex.Subcomplex.FiniteFree.free {F : Stacks.ZComplex R} {G : F.Subcomplex}
     (h : G.FiniteFree) (n : ℤ) : Module.Free R (G.carrier n) := (h n).1
 
 /-- Each term of a finite free subcomplex is a finite module. -/
-theorem ZComplex.Subcomplex.FiniteFree.finite {F : ZComplex R} {G : F.Subcomplex}
+theorem _root_.Stacks.ZComplex.Subcomplex.FiniteFree.finite {F : Stacks.ZComplex R} {G : F.Subcomplex}
     (h : G.FiniteFree) (n : ℤ) : Module.Finite R (G.carrier n) := (h n).2
 
 -- Auxiliary constructions for the proof of `exists_subcomplex_bounded_finiteFree`.
@@ -354,7 +354,7 @@ there exists a subcomplex `G ⊆ F` such that:
 2. `G` is bounded; and
 3. `G` consists of finite free `R`-modules. -/
 @[stacks 0FNR]
-theorem exists_subcomplex_bounded_finiteFree (F : ZComplex R) (hFa : F.BoundedAbove) (hFfree :
+theorem _root_.Stacks.exists_subcomplex_bounded_finiteFree (F : Stacks.ZComplex R) (hFa : F.BoundedAbove) (hFfree :
   F.IsFree)
     {N : ℕ} (n : Fin N → ℤ) (f : ∀ i, F.obj (n i)) :
     ∃ G : F.Subcomplex,

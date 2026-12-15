@@ -85,9 +85,10 @@ taken from that remark, so all that is used of Theorem 07QZ is a map into `R^∧
 * [Stacks Project, Tag 07QZ](https://stacks.math.columbia.edu/tag/07QZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w
 
@@ -134,7 +135,7 @@ private theorem flat_of_isHenselization_algHom' {A : Type u} {Ah : Type v} {B : 
       change algebraMap A B x = f (algebraMap A Ah x)
       exact (f.commutes x).symm
   exact Module.Flat.ulift_left_iff.mp
-    (_root_.flat_restrictScalars_of_ind_etale A (ULift.{u} Ah) B
+    (flat_restrictScalars_of_ind_etale A (ULift.{u} Ah) B
       (IsHenselization.ind_etale (R := A) (L := ResidueField A) (Rh := Ah)))
 
 variable (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
@@ -472,3 +473,4 @@ end Conclusion
 end IsLocalRing
 
 end
+end Stacks

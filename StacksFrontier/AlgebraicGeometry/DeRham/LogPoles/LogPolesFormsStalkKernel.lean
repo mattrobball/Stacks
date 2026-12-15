@@ -68,14 +68,16 @@ performed here.
 * [Stacks Project, Tag 0FMW](https://stacks.math.columbia.edu/tag/0FMW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData) (p : ℕ) (x : X)
 
@@ -142,3 +144,4 @@ lemma coe_logPolesFormsStalkKerEquiv_apply [Stacks.Divisors.IsEffectiveCartierDi
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

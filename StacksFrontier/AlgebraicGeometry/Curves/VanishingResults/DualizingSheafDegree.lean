@@ -49,19 +49,21 @@ are not these statements.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **`dim_k H⁰(X, ω_X) = g`** for a proper curve `X` over `k` with `H⁰(X, 𝒪_X) = k`, where
 `ω_X = H^{-1}(f^×(𝒪_{Spec k}))`. Clause (5) of [Stacks, Tag 0BS2] at `ℱ = 𝒪_X` identifies
 `H⁰(X, ω_X) = Hom(𝒪_X, ω_X)` with the dual of `H¹(X, 𝒪_X)`. -/
 theorem finrank_cohomologyOverField_zero_dualizingSheafOverField_eq_genus [IsCurve k f]
-    [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
+    [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
     Module.finrank k (cohomologyOverField k f (Stacks.Duality.dualizingSheafOverField f) 0) =
       genus f :=
   (CohenMacaulayCurveSituation.finrank_cohomologyOverField_zero_dualizingSheaf_eq_finrank_unit_one
@@ -70,8 +72,8 @@ theorem finrank_cohomologyOverField_zero_dualizingSheafOverField_eq_genus [IsCur
 
 /-- **`χ(X, 𝒪_X) = 1 - g`** on a proper curve with `H⁰(X, 𝒪_X) = k`, written as the alternating
 sum of dimensions that defines the Euler characteristic. -/
-theorem finsum_alternating_finrank_unit_eq_one_sub_genus [IsCurve k f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
+theorem finsum_alternating_finrank_unit_eq_one_sub_genus [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
     (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k
         (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n) : ℤ)) =
       1 - (genus f : ℤ) := by
@@ -86,8 +88,8 @@ theorem finsum_alternating_finrank_unit_eq_one_sub_genus [IsCurve k f] [IsProper
 
 /-- **A smooth proper curve with `H⁰(X, 𝒪_X) = k` carries an invertible module with `g`
 independent global sections and degree `2g - 2`**: the dualizing sheaf `ω_X`. -/
-theorem exists_isInvertible_finrank_eq_genus_invertibleCurveDegree_eq [IsCurve k f] [Smooth f]
-    [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+theorem exists_isInvertible_finrank_eq_genus_invertibleCurveDegree_eq [IsCurve k f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X ≤ 1) :
     ∃ (L : X.Modules) (_ : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
       Module.finrank k (cohomologyOverField k f L 0) = genus f ∧
@@ -100,8 +102,8 @@ theorem exists_isInvertible_finrank_eq_genus_invertibleCurveDegree_eq [IsCurve k
 /-- **A smooth proper curve of genus `g ≥ 1` with `H⁰(X, 𝒪_X) = k` has a linear series
 `𝔤^{g-1}_{2g-2}`** ([Stacks, Tag 0CCN]): the dualizing sheaf `ω_X`, of degree `2g - 2`, with the
 whole of its `g`-dimensional space of global sections. -/
-theorem nonempty_linearSeries_dualizingSheafOverField [IsCurve k f] [Smooth f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem nonempty_linearSeries_dualizingSheafOverField [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (hg : 1 ≤ genus f) :
     Nonempty (LinearSeries k f hdim (2 * genus f - 2) (genus f - 1)) :=
   have := isInvertible_dualizingSheafOverField_of_isCurve f
@@ -116,3 +118,4 @@ theorem nonempty_linearSeries_dualizingSheafOverField [IsCurve k f] [Smooth f] [
        omega }⟩
 
 end AlgebraicGeometry
+end Stacks

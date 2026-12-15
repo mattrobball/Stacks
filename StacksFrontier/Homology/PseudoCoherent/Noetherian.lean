@@ -28,6 +28,7 @@ degree-`i` cohomology of this single complex with `E`.
 * [Stacks Project, Tag 0A7D](https://stacks.math.columbia.edu/tag/0A7D)
 -/
 
+namespace Stacks
 open CategoryTheory
 
 namespace StacksDraft.PseudoCoherence
@@ -126,3 +127,4 @@ public theorem exists_finite_module_detecting_homology_mod_ideal
     simpa [q, N] using hx
 
 end StacksDraft.PseudoCoherence
+end Stacks

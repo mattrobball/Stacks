@@ -125,18 +125,20 @@ to that decency condition is wanted as well.
 * [Stacks Project, Tag 03MX](https://stacks.math.columbia.edu/tag/03MX)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.CohomologyVanishingSituation.instCommRingGlobalFunctions
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A small model of the ring of global functions -/
 
@@ -150,7 +152,7 @@ structure GlobalFunctionsModel (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) where
   /-- The modelling ring, in the working universe. -/
   ring : CommRingCat.{u}
   /-- Its spectrum satisfies the size cutoff of the ambient big fppf site. -/
-  contains : B.Contains (Spec ring)
+  contains : B.Contains (AlgebraicGeometry.Spec ring)
   /-- The identification of the modelling ring with the global functions. -/
   equiv : ring ≃+* globalFunctions B S hS F
 
@@ -183,17 +185,17 @@ variable (X : AlgebraicSpaces B S hS) (M : GlobalFunctionsModel B S hS X.obj)
 site over the terminal base `S`.  Its structure morphism is the one the terminal base
 supplies. -/
 def specGlobalFunctions : BigFppfOver B S hS :=
-  Over.mk (B.inclusion.preimage (hterminal.from (Spec M.ring)) : B.obj M.contains ⟶ B.obj hS)
+  Over.mk (B.inclusion.preimage (hterminal.from (AlgebraicGeometry.Spec M.ring)) : B.obj M.contains ⟶ B.obj hS)
 
 /-- The scheme underlying `AlgebraicGeometry.Space.specGlobalFunctions` is the spectrum of the
 model. -/
 lemma toScheme_obj_specGlobalFunctions :
     (BigFppfOver.toScheme B S hS).obj (specGlobalFunctions B S hS X M hterminal) =
-      Spec M.ring := rfl
+      AlgebraicGeometry.Spec M.ring := rfl
 
 /-- The scheme underlying `AlgebraicGeometry.Space.specGlobalFunctions` is affine. -/
 instance isAffine_toScheme_obj_specGlobalFunctions :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (specGlobalFunctions B S hS X M hterminal)) := by
   rw [toScheme_obj_specGlobalFunctions]
   infer_instance
@@ -204,7 +206,7 @@ isomorphism. -/
 def specGlobalFunctionsGamma :
     Γ((BigFppfOver.toScheme B S hS).obj (specGlobalFunctions B S hS X M hterminal), ⊤) →+*
       globalFunctions B S hS X.obj :=
-  M.equiv.toRingHom.comp (Scheme.ΓSpecIso M.ring).hom.hom
+  M.equiv.toRingHom.comp (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom
 
 /-- **The canonical morphism `p : X ⟶ Spec(A)`.** It is the morphism of algebraic spaces which
 Stacks 05Z1 attaches to the canonical identification of the regular functions on `Spec A` with
@@ -243,7 +245,7 @@ lemma toSpecGlobalFunctions_chart (V : SmallEtale B S hS X.obj)
     (s : Γ((BigFppfOver.toScheme B S hS).obj
       (specGlobalFunctions B S hS X M hterminal), ⊤)) :
     (specGlobalFunctionsGamma B S hS X M hterminal s).val (op V) =
-      (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (yoneda.preimage
+      (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map (yoneda.preimage
         (V.obj.hom ≫ (toSpecGlobalFunctions B S hS X M hterminal).hom))))).hom s := by
   rw [← pullbackToGlobalFunctions_toSpecGlobalFunctions B S hS X M hterminal]
   exact (morphismToAffineEquiv B S hS X (specGlobalFunctions B S hS X M hterminal)
@@ -293,3 +295,4 @@ end CohomologyVanishingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

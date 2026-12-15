@@ -132,7 +132,7 @@ theorem Hom.comm_apply {S T : AdicTower.{u, v} R I} (φ : S ⟶ T) (n : ℕ) (y 
 /-! ### The limit of an adic tower -/
 
 /-- The adic tower read as a bundled inverse system in the sense of Stacks 09B8. -/
-def toInverseSystem (S : AdicTower.{u, v} R I) : InverseSystem.{u, v} I where
+def toInverseSystem (S : AdicTower.{u, v} R I) : AdicCompletion.InverseLimit.InverseSystem.{u, v} I where
   M n := S.M n
   π n := (S.π n).hom
   surjective := S.surjective

@@ -35,9 +35,11 @@ canonical comparison `G(H^n(X)) ⟶ H^n(G(X))`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D E : Type*} [Category C] [Category D] [Category E] [Abelian C] [Abelian D]
   [Abelian E]
@@ -54,14 +56,14 @@ def cyclesComparisonRightExactHomologyComparison :
 
 /-- The comparison on cycles followed by `Z^n(G(X)) ⟶ G(X)^n` is `G(Z^n(X) ⟶ X^n)`. -/
 @[reassoc (attr := simp)] private theorem cyclesComparison_comp_iCycles :
-    G.cyclesComparisonRightExactHomologyComparison X n ≫
+    (Functor.cyclesComparisonRightExactHomologyComparison G X n) ≫
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X).iCycles n = G.map (X.iCycles n) :=
   HomologicalComplex.liftCycles_i _ _ _ _ _
 
 /-- `G(X^{n-1} ⟶ Z^n(X))` followed by the comparison on cycles is the map
 `G(X^{n-1}) ⟶ Z^n(G(X))`. -/
 theorem map_toCycles_comp_cyclesComparison_rightExactHomologyComparison :
-    G.map (X.toCycles (n - 1) n) ≫ G.cyclesComparisonRightExactHomologyComparison X n =
+    G.map (X.toCycles (n - 1) n) ≫ (Functor.cyclesComparisonRightExactHomologyComparison G X n) =
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X).toCycles (n - 1) n := by
   apply (cancel_mono (((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X).iCycles n)).mp
   simp [← G.map_comp]
@@ -69,8 +71,8 @@ theorem map_toCycles_comp_cyclesComparison_rightExactHomologyComparison :
 /-- The comparison on cycles is natural in `X`. -/
 theorem cyclesComparison_naturality_rightExactHomologyComparison {X Y : CochainComplex C ℤ}
     (φ : X ⟶ Y) :
-    G.map (HomologicalComplex.cyclesMap φ n) ≫ G.cyclesComparisonRightExactHomologyComparison Y n =
-      G.cyclesComparisonRightExactHomologyComparison X n ≫
+    G.map (HomologicalComplex.cyclesMap φ n) ≫ (Functor.cyclesComparisonRightExactHomologyComparison G Y n) =
+      (Functor.cyclesComparisonRightExactHomologyComparison G X n) ≫
         HomologicalComplex.cyclesMap ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) n := by
   apply (cancel_mono (((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj Y).iCycles n)).mp
   rw [Category.assoc, Category.assoc, cyclesComparison_comp_iCycles, HomologicalComplex.cyclesMap_i,
@@ -83,13 +85,13 @@ theorem isIso_cyclesComparison_of_isLimit_rightExactHomologyComparison
     (hG : IsLimit (KernelFork.ofι (G.map (X.iCycles n))
       (show G.map (X.iCycles n) ≫ G.map (X.d n (n + 1)) = 0 by
         rw [← G.map_comp, HomologicalComplex.iCycles_d, G.map_zero]))) :
-    IsIso (G.cyclesComparisonRightExactHomologyComparison X n) := by
+    IsIso ((Functor.cyclesComparisonRightExactHomologyComparison G X n)) := by
   let Y := (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X
   obtain ⟨l, hl⟩ := KernelFork.IsLimit.lift' hG (Y.iCycles n) (Y.iCycles_d n (n + 1))
   have hl' : l ≫ G.map (X.iCycles n) = Y.iCycles n := hl
   refine ⟨l, ?_, ?_⟩
   · refine Fork.IsLimit.hom_ext hG ?_
-    change (G.cyclesComparisonRightExactHomologyComparison X n ≫ l) ≫ G.map (X.iCycles n) =
+    change ((Functor.cyclesComparisonRightExactHomologyComparison G X n) ≫ l) ≫ G.map (X.iCycles n) =
       𝟙 _ ≫ G.map (X.iCycles n)
     rw [Category.assoc, hl', cyclesComparison_comp_iCycles, Category.id_comp]
   · apply (cancel_mono (Y.iCycles n)).mp
@@ -100,7 +102,7 @@ theorem isIso_cyclesComparison_of_isLimit_rightExactHomologyComparison
 theorem isIso_cyclesComparison_of_splitting_rightExactHomologyComparison {K : C} (u : K ⟶ X.X n)
     (v : X.X n ⟶ K) (w : X.X (n + 1) ⟶ X.X n) (h₂ : u ≫ X.d n (n + 1) = 0)
     (h₃ : X.d n (n + 1) ≫ w + v ≫ u = 𝟙 _) :
-    IsIso (G.cyclesComparisonRightExactHomologyComparison X n) := by
+    IsIso ((Functor.cyclesComparisonRightExactHomologyComparison G X n)) := by
   let k := X.liftCycles u (n + 1) (by simp) h₂
   have hk : k ≫ X.iCycles n = u := X.liftCycles_i _ _ _ _
   have e₁ : X.iCycles n ≫ v ≫ k = 𝟙 _ := by
@@ -109,8 +111,8 @@ theorem isIso_cyclesComparison_of_splitting_rightExactHomologyComparison {K : C}
     simpa using X.iCycles n ≫= h₃
   have e₃ : X.d n (n + 1) ≫ w + (v ≫ k) ≫ X.iCycles n = 𝟙 _ := by
     rw [Category.assoc, hk, h₃]
-  exact G.isIso_cyclesComparison_of_isLimit_rightExactHomologyComparison X n
-    (isLimitMapKernelForkOfSplittingMatrixKernelSplitting G e₁ (X.iCycles_d n (n + 1)) e₃)
+  exact (isIso_cyclesComparison_of_isLimit_rightExactHomologyComparison G X n
+    (isLimitMapKernelForkOfSplittingMatrixKernelSplitting G e₁ (X.iCycles_d n (n + 1)) e₃))
 
 variable [PreservesFiniteColimits G]
 
@@ -125,8 +127,8 @@ def homologyIsCokernelMapRightExactHomologyComparison :
 /-- **The comparison** `G(H^n(X)) ⟶ H^n(G(X))`. -/
 def homologyComparisonRightExactHomologyComparison :
     G.obj (X.homology n) ⟶ ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X).homology n :=
-  (CokernelCofork.IsColimit.desc' (G.homologyIsCokernelMapRightExactHomologyComparison X n)
-    (G.cyclesComparisonRightExactHomologyComparison X n ≫
+  (CokernelCofork.IsColimit.desc' ((Functor.homologyIsCokernelMapRightExactHomologyComparison G X n))
+    ((Functor.cyclesComparisonRightExactHomologyComparison G X n) ≫
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X).homologyπ n)
     (by rw [← Category.assoc, map_toCycles_comp_cyclesComparison_rightExactHomologyComparison,
       HomologicalComplex.toCycles_comp_homologyπ])).val
@@ -135,27 +137,27 @@ def homologyComparisonRightExactHomologyComparison :
 `Z^n(G(X)) ⟶ H^n(G(X))`. -/
 @[reassoc (attr := simp)]
 theorem map_homologyπ_comp_homologyComparison_rightExactHomologyComparison :
-    G.map (X.homologyπ n) ≫ G.homologyComparisonRightExactHomologyComparison X n =
-      G.cyclesComparisonRightExactHomologyComparison X n ≫
+    G.map (X.homologyπ n) ≫ (Functor.homologyComparisonRightExactHomologyComparison G X n) =
+      (Functor.cyclesComparisonRightExactHomologyComparison G X n) ≫
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X).homologyπ n :=
   (CokernelCofork.IsColimit.desc'
-    (G.homologyIsCokernelMapRightExactHomologyComparison X n) _ _).property
+    ((Functor.homologyIsCokernelMapRightExactHomologyComparison G X n)) _ _).property
 
 /-- Two morphisms out of `G(H^n(X))` agree if they agree after composing with
 `G(Z^n(X) ⟶ H^n(X))`. -/
 theorem homologyComparison_hom_ext_rightExactHomologyComparison {W : D}
     {f g : G.obj (X.homology n) ⟶ W}
     (h : G.map (X.homologyπ n) ≫ f = G.map (X.homologyπ n) ≫ g) : f = g :=
-  Cofork.IsColimit.hom_ext (G.homologyIsCokernelMapRightExactHomologyComparison X n) h
+  Cofork.IsColimit.hom_ext ((Functor.homologyIsCokernelMapRightExactHomologyComparison G X n)) h
 
 /-- **The comparison is natural.** -/
 theorem homologyComparison_naturality_rightExactHomologyComparison {X Y : CochainComplex C ℤ}
     (φ : X ⟶ Y) :
     G.map (HomologicalComplex.homologyMap φ n) ≫
-        G.homologyComparisonRightExactHomologyComparison Y n =
-      G.homologyComparisonRightExactHomologyComparison X n ≫
+        (Functor.homologyComparisonRightExactHomologyComparison G Y n) =
+      (Functor.homologyComparisonRightExactHomologyComparison G X n) ≫
         HomologicalComplex.homologyMap ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) n := by
-  refine G.homologyComparison_hom_ext_rightExactHomologyComparison X n ?_
+  refine (Functor.homologyComparison_hom_ext_rightExactHomologyComparison G X n) ?_
   rw [← G.map_comp_assoc, HomologicalComplex.homologyπ_naturality, G.map_comp_assoc,
     map_homologyπ_comp_homologyComparison_rightExactHomologyComparison,
     map_homologyπ_comp_homologyComparison_rightExactHomologyComparison_assoc,
@@ -165,19 +167,19 @@ theorem homologyComparison_naturality_rightExactHomologyComparison {X Y : Cochai
 /-- **If the comparison on cycles is an isomorphism, so is the comparison on cohomology.** Both
 sides are cokernels of the map from the term in degree `n - 1` into the cycles. -/
 theorem isIso_homologyComparison_of_isIso_cyclesComparison_rightExactHomologyComparison
-    [IsIso (G.cyclesComparisonRightExactHomologyComparison X n)] :
-    IsIso (G.homologyComparisonRightExactHomologyComparison X n) := by
+    [IsIso ((Functor.cyclesComparisonRightExactHomologyComparison G X n))] :
+    IsIso ((Functor.homologyComparisonRightExactHomologyComparison G X n)) := by
   let Y := (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X
   let cY := Y.homologyIsCokernel (n - 1) n (by simp)
   obtain ⟨e', he'⟩ := CokernelCofork.IsColimit.desc' cY
-    (CategoryTheory.inv (G.cyclesComparisonRightExactHomologyComparison X n) ≫
+    (CategoryTheory.inv ((Functor.cyclesComparisonRightExactHomologyComparison G X n)) ≫
       G.map (X.homologyπ n))
     (by rw [← map_toCycles_comp_cyclesComparison_rightExactHomologyComparison, Category.assoc,
       IsIso.hom_inv_id_assoc, ← G.map_comp, HomologicalComplex.toCycles_comp_homologyπ,
       G.map_zero])
   rw [CokernelCofork.π_ofπ] at he'
   refine ⟨e', ?_, ?_⟩
-  · refine G.homologyComparison_hom_ext_rightExactHomologyComparison X n ?_
+  · refine (Functor.homologyComparison_hom_ext_rightExactHomologyComparison G X n) ?_
     rw [map_homologyπ_comp_homologyComparison_rightExactHomologyComparison_assoc, he',
       IsIso.hom_inv_id_assoc, Category.comp_id]
   · refine Cofork.IsColimit.hom_ext cY ?_
@@ -190,11 +192,11 @@ theorem isIso_homologyComparison_of_isIso_cyclesComparison_rightExactHomologyCom
 preserves finite limits. -/
 theorem isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison
     [PreservesFiniteLimits G] :
-    IsIso (G.homologyComparisonRightExactHomologyComparison X n) := by
-  have : IsIso (G.cyclesComparisonRightExactHomologyComparison X n) :=
-    G.isIso_cyclesComparison_of_isLimit_rightExactHomologyComparison X n
-      (isLimitForkMapOfIsLimit' G (X.iCycles_d n (n + 1)) (X.cyclesIsKernel n (n + 1) (by simp)))
-  exact G.isIso_homologyComparison_of_isIso_cyclesComparison_rightExactHomologyComparison X n
+    IsIso ((Functor.homologyComparisonRightExactHomologyComparison G X n)) := by
+  have : IsIso ((Functor.cyclesComparisonRightExactHomologyComparison G X n)) :=
+    (isIso_cyclesComparison_of_isLimit_rightExactHomologyComparison G X n
+      (isLimitForkMapOfIsLimit' G (X.iCycles_d n (n + 1)) (X.cyclesIsKernel n (n + 1) (by simp))))
+  exact (isIso_homologyComparison_of_isIso_cyclesComparison_rightExactHomologyComparison G X n)
 
 end
 
@@ -214,12 +216,12 @@ def mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison :
 /-- For `e : G₁ ⋙ G₂ ≅ G₃`, the comparison on cycles of `G₃` corresponds under `e` to the
 composite of `G₂` of the comparison on cycles of `G₁` and the comparison on cycles of `G₂`. -/
 theorem cyclesComparison_comp_rightExactHomologyComparison :
-    G₃.cyclesComparisonRightExactHomologyComparison X n ≫
+    (Functor.cyclesComparisonRightExactHomologyComparison G₃ X n) ≫
         HomologicalComplex.cyclesMap
           (mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison G₁ G₂ G₃ e X).hom n =
-      e.inv.app (X.cycles n) ≫ G₂.map (G₁.cyclesComparisonRightExactHomologyComparison X n) ≫
-        G₂.cyclesComparisonRightExactHomologyComparison
-          ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n := by
+      e.inv.app (X.cycles n) ≫ G₂.map ((Functor.cyclesComparisonRightExactHomologyComparison G₁ X n)) ≫
+        (Functor.cyclesComparisonRightExactHomologyComparison G₂
+          ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n) := by
   apply (cancel_mono (((G₂.mapHomologicalComplex (ComplexShape.up ℤ)).obj
     ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X)).iCycles n)).mp
   simp [mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison, ← G₂.map_comp]
@@ -229,13 +231,13 @@ variable [PreservesFiniteColimits G₁] [PreservesFiniteColimits G₂] [Preserve
 /-- For `e : G₁ ⋙ G₂ ≅ G₃`, the comparison of `G₃` corresponds under `e` to the composite of
 `G₂` of the comparison of `G₁` and the comparison of `G₂` at `G₁(X)`. -/
 theorem homologyComparison_comp_rightExactHomologyComparison :
-    G₃.homologyComparisonRightExactHomologyComparison X n ≫
+    (Functor.homologyComparisonRightExactHomologyComparison G₃ X n) ≫
         HomologicalComplex.homologyMap
           (mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison G₁ G₂ G₃ e X).hom n =
-      e.inv.app (X.homology n) ≫ G₂.map (G₁.homologyComparisonRightExactHomologyComparison X n) ≫
-        G₂.homologyComparisonRightExactHomologyComparison
-          ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n := by
-  refine G₃.homologyComparison_hom_ext_rightExactHomologyComparison X n ?_
+      e.inv.app (X.homology n) ≫ G₂.map ((Functor.homologyComparisonRightExactHomologyComparison G₁ X n)) ≫
+        (Functor.homologyComparisonRightExactHomologyComparison G₂
+          ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n) := by
+  refine (Functor.homologyComparison_hom_ext_rightExactHomologyComparison G₃ X n) ?_
   rw [map_homologyπ_comp_homologyComparison_rightExactHomologyComparison_assoc,
     HomologicalComplex.homologyπ_naturality, ← Category.assoc,
     cyclesComparison_comp_rightExactHomologyComparison, e.inv.naturality_assoc]
@@ -248,10 +250,10 @@ include e in
 `G₁(X)` an isomorphism, `G₂` of the comparison of `G₁` is an isomorphism exactly when the
 comparison of `G₃` is. -/
 theorem isIso_map_homologyComparison_iff_leftExactHomologyComparison
-    [IsIso (G₂.homologyComparisonRightExactHomologyComparison
-      ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n)] :
-    IsIso (G₂.map (G₁.homologyComparisonRightExactHomologyComparison X n)) ↔
-      IsIso (G₃.homologyComparisonRightExactHomologyComparison X n) := by
+    [IsIso ((Functor.homologyComparisonRightExactHomologyComparison G₂
+      ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n))] :
+    IsIso (G₂.map ((Functor.homologyComparisonRightExactHomologyComparison G₁ X n))) ↔
+      IsIso ((Functor.homologyComparisonRightExactHomologyComparison G₃ X n)) := by
   simpa using
     (congrArg IsIso (homologyComparison_comp_rightExactHomologyComparison G₁ G₂ G₃ e X n)).symm
 
@@ -259,12 +261,13 @@ include e in
 /-- If the comparisons of `G₁` at `X` and of `G₂` at `G₁(X)` are isomorphisms, so is the
 comparison of `G₃ ≅ G₁ ⋙ G₂`. -/
 theorem isIso_homologyComparison_of_comp_rightExactHomologyComparison
-    [IsIso (G₁.homologyComparisonRightExactHomologyComparison X n)]
-    [IsIso (G₂.homologyComparisonRightExactHomologyComparison
-      ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n)] :
-    IsIso (G₃.homologyComparisonRightExactHomologyComparison X n) :=
+    [IsIso ((Functor.homologyComparisonRightExactHomologyComparison G₁ X n))]
+    [IsIso ((Functor.homologyComparisonRightExactHomologyComparison G₂
+      ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) n))] :
+    IsIso ((Functor.homologyComparisonRightExactHomologyComparison G₃ X n)) :=
   (isIso_map_homologyComparison_iff_leftExactHomologyComparison G₁ G₂ G₃ e X n).1 inferInstance
 
 end Comp
 
 end CategoryTheory.Functor
+end Stacks

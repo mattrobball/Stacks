@@ -206,7 +206,7 @@ theorem exists_affineOpen_isWeaklyRegular_generators_of_isRegular_fibre [IsClose
         letI : Algebra Γ(S, W) Γ(Y, U) := (g.appLE W U hUW).hom.toAlgebra
         ∃ (r : ℕ) (f : Fin r → Γ(Y, U)),
           (∀ i, f i ∈ RingHom.ker (j.app U).hom) ∧
-          IsRegular (Localization.AtPrime q ⧸
+          RingTheory.Sequence.IsRegular (Localization.AtPrime q ⧸
               (q.comap (algebraMap Γ(S, W) Γ(Y, U))).map
                 (algebraMap Γ(S, W) (Localization.AtPrime q)))
             (List.ofFn fun i => algebraMap Γ(Y, U) (Localization.AtPrime q) (f i)) ∧
@@ -309,7 +309,7 @@ theorem isRegularIdealSheaf_definingIdealOfHom_of_isRegular_fibre [IsClosedImmer
         letI : Algebra Γ(S, W) Γ(Y, U) := (g.appLE W U hUW).hom.toAlgebra
         ∃ (r : ℕ) (f : Fin r → Γ(Y, U)),
           (∀ i, f i ∈ RingHom.ker (j.app U).hom) ∧
-          IsRegular (Localization.AtPrime q ⧸
+          RingTheory.Sequence.IsRegular (Localization.AtPrime q ⧸
               (q.comap (algebraMap Γ(S, W) Γ(Y, U))).map
                 (algebraMap Γ(S, W) (Localization.AtPrime q)))
             (List.ofFn fun i => algebraMap Γ(Y, U) (Localization.AtPrime q) (f i)) ∧

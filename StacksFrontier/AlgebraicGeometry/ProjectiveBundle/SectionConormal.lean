@@ -236,7 +236,7 @@ attached to the map below.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Divisors
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPowerSuccIso

@@ -115,7 +115,7 @@ theorem exists_isOpen_forall_isPullback_of_specialFibre {X Y S : Scheme.{u}} (f 
   have : IsProper f₁ := MorphismProperty.of_isPullback Hr inferInstance
   have he : H1'.isoPullback.hom ≫ fst₁ ≫ V.ι = b := by
     rw [← Category.assoc, IsPullback.isoPullback_hom_fst, hb']
-  let k : X' ⟶ pullback (f ∣_ V) fst₁ :=
+  let k : X' ⟶ Limits.pullback (f ∣_ V) fst₁ :=
     Hr.lift a (f' ≫ H1'.isoPullback.hom) (by rw [H2.w, Category.assoc, he])
   have H : IsPullback k f' f₁ H1'.isoPullback.hom :=
     IsPullback.of_right (by rwa [Hr.lift_fst, he]) (Hr.lift_snd _ _ _) Hr

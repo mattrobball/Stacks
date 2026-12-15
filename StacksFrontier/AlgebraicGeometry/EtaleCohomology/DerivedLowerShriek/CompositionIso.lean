@@ -101,7 +101,7 @@ def etaleModuleDerivedExtensionByZeroHomologyIso {U X : Scheme.{u}} (j : U ⟶ X
       (etaleModuleExtensionByZero.{u, 0} Λ j).obj
         ((DerivedCategory.Plus.homologyFunctor _ q).obj K) :=
   (DerivedCategory.Plus.homologyFunctor _ q).mapIso
-      ((Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
         (etaleModuleExtensionByZero.{u, 0} Λ j)).app K) ≪≫
     (Stacks.Homology.derivedHomologyIso (etaleModuleExtensionByZero.{u, 0} Λ j) q).app
       (DerivedCategory.Plus.ι.obj K)
@@ -162,10 +162,10 @@ variable {U X : Scheme.{u}} (j : U ⟶ X)
 and they agree on sheaves (`Stacks.EtaleCohomology.etaleModuleInverseImageRestrictionIso`). -/
 def etaleModuleDerivedRestrictionIsoInverseImagePlus [Etale j] :
     etaleModuleDerivedRestriction.{u, 0} Λ j ≅ etaleModuleDerivedInverseImagePlus.{u, 0} Λ j :=
-  Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ j) ≪≫
+  CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ j) ≪≫
     (Functor.rightUnitor _).symm ≪≫
-    Functor.isoWhiskerLeft _ Functor.mapDerivedCategoryPlusIdIso.symm ≪≫
-    Functor.mapDerivedCategoryPlusCompIsoh
+    Functor.isoWhiskerLeft _ CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.symm ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
       (Functor.rightUnitor _ ≪≫ (etaleModuleInverseImageRestrictionIso.{u, 0} Λ j).symm)
 
 /-- **Derived restriction undoes derived extension by zero along an open immersion**:
@@ -174,9 +174,9 @@ invertible. -/
 def etaleModuleDerivedExtensionByZeroCompRestrictionIso [IsOpenImmersion j] :
     etaleModuleDerivedExtensionByZero.{u, 0} Λ j ⋙ etaleModuleDerivedRestriction.{u, 0} Λ j ≅
       𝟭 _ :=
-  Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleExtensionByZero.{u, 0} Λ j)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleExtensionByZero.{u, 0} Λ j)
       (etaleModuleRestriction.{u, 0} Λ j) _ (Iso.refl _) ≪≫
-    Functor.rightDerivedFunctorPlusIdIsoOf _
+    CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf _
       (asIso (etaleModuleExtensionByZeroAdj.{u, 0} Λ j).unit).symm
 
 /-- The unit of `Rj_! ⊣ j^{-1}` on `D⁺` is invertible for an open immersion `j`. -/
@@ -342,7 +342,7 @@ derived direct image along the proper morphism `X̄ ⟶ Y`
 (`Stacks.EtaleCohomology.isTorsionPlus_etaleModuleDerivedDirectImage_obj`). This is what makes
 `Rg_! ∘ Rf_!` a functor on `D⁺_tors` in [Stacks, Tag 0F7J]. -/
 theorem isTorsionPlus_derivedLowerShriek_obj {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
     (hK : isTorsionPlus.{u, 0} Λ X K) :
     isTorsionPlus.{u, 0} Λ Y ((derivedLowerShriek.{u, 0} f j Λ).obj K) := by
   obtain ⟨_, _⟩ := quasiCompact_and_quasiSeparated_of_isProper j.toBase
@@ -357,16 +357,16 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 `X ⟶ X̄ ⟶ Ȳ ⟶ Z`. The open immersion case of [Stacks, Tag 0F7B]
 (`Stacks.EtaleCohomology.etaleModuleDerivedExtensionByZeroDirectImageIsoOfIsProper`) is the input
 of the assembly `Stacks.EtaleCohomology.derivedLowerShriekCompOverIsoOfBaseChange`. -/
-def derivedLowerShriekCompOverIso (jg : CompactificationOf (Over.mk g))
-    (jX : CompactificationOf (Over.mk (f ≫ jg.immersion))) :
+def derivedLowerShriekCompOverIso (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
+    (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion))) :
     (isTorsionPlus.{u, 0} Λ X).ι ⋙
-        derivedLowerShriek.{u, 0} (f ≫ g) (CompactificationOf.compOver jg jX) Λ ≅
+        derivedLowerShriek.{u, 0} (f ≫ g) (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ ≅
       (isTorsionPlus.{u, 0} Λ X).ι ⋙
-        derivedLowerShriek.{u, 0} f (CompactificationOf.restrictBase jg jX) Λ ⋙
+        derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) Λ ⋙
           derivedLowerShriek.{u, 0} g jg Λ :=
   derivedLowerShriekCompOverIsoOfBaseChange Λ jg jX
     (etaleModuleDerivedExtensionByZeroDirectImageIsoOfIsProper Λ jX.toBase jg.immersion
-      (CompactificationOf.restrictBaseι jg jX) (CompactificationOf.restrictBase jg jX).toBase
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase
       (IsPullback.of_hasPullback jX.toBase jg.immersion))
     (fun K hK => isTorsionPlus_etaleModuleDerivedExtensionByZero_obj Λ _ K hK)
 
@@ -375,8 +375,8 @@ quasi-compact quasi-separated `Z` and `f` separated of finite type with `X` quas
 theorem, [Stacks, Tag 0F41]. -/
 theorem nonempty_compactificationOf_comp_immersion [CompactSpace X] [QuasiSeparatedSpace Z]
     [CompactSpace Z] [IsSeparated f] [LocallyOfFiniteType f]
-    (jg : CompactificationOf (Over.mk g)) :
-    Nonempty (CompactificationOf (Over.mk (f ≫ jg.immersion))) := by
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) :
+    Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion))) := by
   obtain ⟨_, _⟩ := quasiCompact_and_quasiSeparated_of_isProper jg.toBase
   have : CompactSpace jg.space := QuasiCompact.compactSpace_of_compactSpace jg.toBase
   have : QuasiSeparatedSpace jg.space := quasiSeparatedSpace_of_quasiSeparated jg.toBase
@@ -400,18 +400,18 @@ independence of the choices made. `Rf_!` carries `D⁺_tors` into `D⁺_tors` by
 def derivedLowerShriekCompIso [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] [CompactSpace Z] [QuasiSeparatedSpace Z] [IsSeparated f]
     [LocallyOfFiniteType f] [IsSeparated g] [LocallyOfFiniteType g]
-    (jf : CompactificationOf (Over.mk f)) (jg : CompactificationOf (Over.mk g))
-    (j : CompactificationOf (Over.mk (f ≫ g))) :
+    (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) :
     (isTorsionPlus.{u, 0} Λ X).ι ⋙ derivedLowerShriek.{u, 0} (f ≫ g) j Λ ≅
       (isTorsionPlus.{u, 0} Λ X).ι ⋙ derivedLowerShriek.{u, 0} f jf Λ ⋙
         derivedLowerShriek.{u, 0} g jg Λ :=
   haveI : QuasiCompact f := quasiCompact_of_compactSpace f
   haveI : QuasiCompact (f ≫ g) := quasiCompact_of_compactSpace _
   let jX := (nonempty_compactificationOf_comp_immersion f g jg).some
-  derivedLowerShriekCompactificationIso (f ≫ g) j (CompactificationOf.compOver jg jX) Λ ≪≫
+  derivedLowerShriekCompactificationIso (f ≫ g) j (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ ≪≫
     derivedLowerShriekCompOverIso Λ f g jg jX ≪≫
     Functor.isoWhiskerRight
-      (derivedLowerShriekCompactificationIso f (CompactificationOf.restrictBase jg jX) jf Λ)
+      (derivedLowerShriekCompactificationIso f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) jf Λ)
       (derivedLowerShriek.{u, 0} g jg Λ)
 
 end Composition

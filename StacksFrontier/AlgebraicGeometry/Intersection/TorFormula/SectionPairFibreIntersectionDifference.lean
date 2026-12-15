@@ -38,7 +38,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -55,7 +55,7 @@ section PartThreePair
 
 section
 
-variable [AlgebraicGeometry.IsIntegral X] (hY : IsRegular (projectiveLineProduct p)) (k : ℤ)
+variable [AlgebraicGeometry.IsIntegral X] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ)
 
 /-- **The shape of Tag 0B07 part (3) at an arbitrary pair of sections.** A `k`-cycle `β` on `X`
 is of the form `pr_{X,*}(α · X × s₁ - α · X × s₂)` for a `(k + 1)`-cycle `α` on `X ×_S ℙ¹_S` no
@@ -100,7 +100,7 @@ theorem isSectionPairFibreIntersectionDifference_swap
 
 end
 
-variable (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (Kf : Type u) [Field Kf]
+variable (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (Kf : Type u) [Field Kf]
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
   [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
 

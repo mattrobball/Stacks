@@ -113,7 +113,7 @@ reassociation.
 
 Costs 24,651 heartbeats against the default budget of 200,000. -/
 theorem grMapπ_f_gradedPieceXIsoGradedTargetXAtCut_hom [Smooth f] (k : ℕ) :
-    (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+    (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
           (deRhamSmoothFiltration f g)).f (k : ℤ) ≫
         (gradedPieceXIsoGradedTargetXAtCut f g k).hom =
       (filtrationXIsoCutWedgeSource f g k).hom ≫
@@ -139,7 +139,7 @@ at the cut still owes is only the graded-piece side.
 
 Costs 33,620 heartbeats against the default budget of 200,000. -/
 theorem grMapπ_f_gradedPieceXIsoGradedTargetXAtCut_hom_comp_d [Smooth f] (k : ℕ) :
-    (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+    (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
           (deRhamSmoothFiltration f g)).f (k : ℤ) ≫
         ((gradedPieceXIsoGradedTargetXAtCut f g k).hom ≫
           (gradedTargetComplex f g k).d ((k : ℕ) : ℤ) ((k + 1 + 0 : ℕ) : ℤ)) =
@@ -192,7 +192,7 @@ theorem gradedPieceXIsoGradedTargetXAtCut_comm_of_step_square [Smooth f] (k : �
               (gradedTargetXIso f g k (0 + 1) (k + 1 + 0) (by omega)).inv =
       ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d
           ((k : ℕ) : ℤ) ((k + 1 + 0 : ℕ) : ℤ) ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + 0 : ℕ) : ℤ) ≫
           (gradedPieceXIsoGradedTargetX f g k 0).hom) :
     (gradedPieceXIsoGradedTargetXAtCut f g k).hom ≫
@@ -225,13 +225,13 @@ carries the differential of the step to the differential of the graded piece, wh
 
 Costs 16,274 heartbeats against the default budget of 200,000. -/
 theorem gradedPieceXIsoGradedTargetX_comm_of_step_square [Smooth f] (k j : ℕ)
-    (hsq : (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+    (hsq : (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + j : ℕ) : ℤ) ≫
         ((gradedPieceXIsoGradedTargetX f g k j).hom ≫
           (gradedTargetComplex f g k).d ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j + 1) : ℕ) : ℤ)) =
       ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d
           ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
           (gradedPieceXIsoGradedTargetX f g k (j + 1)).hom) :
     (gradedPieceXIsoGradedTargetX f g k j).hom ≫
@@ -239,12 +239,12 @@ theorem gradedPieceXIsoGradedTargetX_comm_of_step_square [Smooth f] (k j : ℕ)
       (gradedPiece (inverseImageBase (f ≫ g)) (k : ℤ) (deRhamSmoothFiltration f g)).d
           ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
         (gradedPieceXIsoGradedTargetX f g k (j + 1)).hom := by
-  have : Epi ((FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+  have : Epi ((CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
       (deRhamSmoothFiltration f g)).f ((k + 1 + j : ℕ) : ℤ)) :=
     ((HomologicalComplex.shortExact_iff_degreewise_shortExact _).1
-      (FilteredObject.stepShortComplex_shortExact (FilteredObject.succHom (k : ℤ))
+      (CategoryTheory.FilteredObject.stepShortComplex_shortExact (CategoryTheory.FilteredObject.succHom (k : ℤ))
         (deRhamSmoothFiltration f g)) ((k + 1 + j : ℕ) : ℤ)).epi_g
-  refine (cancel_epi ((FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+  refine (cancel_epi ((CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
     (deRhamSmoothFiltration f g)).f ((k + 1 + j : ℕ) : ℤ))).1 (Eq.trans hsq ?_)
   exact (HomologicalComplex.Hom.comm_assoc _ _ _ _).symm
 
@@ -330,16 +330,16 @@ def gradedPieceIsoGradedTargetComplexOfStepSquares [Smooth f] (k : ℕ)
               (gradedTargetXIso f g k (0 + 1) (k + 1 + 0) (by omega)).inv =
       ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d
           ((k : ℕ) : ℤ) ((k + 1 + 0 : ℕ) : ℤ) ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + 0 : ℕ) : ℤ) ≫
           (gradedPieceXIsoGradedTargetX f g k 0).hom)
-    (hup : ∀ j : ℕ, (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+    (hup : ∀ j : ℕ, (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + j : ℕ) : ℤ) ≫
         ((gradedPieceXIsoGradedTargetX f g k j).hom ≫
           (gradedTargetComplex f g k).d ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j + 1) : ℕ) : ℤ)) =
       ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).d
           ((k + 1 + j : ℕ) : ℤ) ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
             (deRhamSmoothFiltration f g)).f ((k + 1 + (j + 1) : ℕ) : ℤ) ≫
           (gradedPieceXIsoGradedTargetX f g k (j + 1)).hom) :
     gradedPiece (inverseImageBase (f ≫ g)) (k : ℤ) (deRhamSmoothFiltration f g) ≅

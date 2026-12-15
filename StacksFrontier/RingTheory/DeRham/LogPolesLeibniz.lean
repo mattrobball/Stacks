@@ -65,13 +65,13 @@ the relative `p`-forms. On the diagonal at a generator `t` of `I` it is `t` time
 differential of the log form `t⁻¹ φ t`. -/
 def logLeibniz {I : Ideal R} {p : ℕ} (φ : ↥I →ₗ[R] ⋀[R]^p (Ω[R⁄A])) (a b : ↥I) :
     ⋀[R]^(p + 1) (Ω[R⁄A]) :=
-  (a : R) • deRhamDifferential (A := A) p (φ b) -
+  (a : R) • KaehlerDifferential.deRhamDifferential (A := A) p (φ b) -
     exteriorPower.wedgeLeft (D A R (b : R)) p (φ a)
 
 /-- The Leibniz form `logLeibniz φ a b` equals `a · d(φ b) − db ∧ φ a`. -/
 theorem logLeibniz_eq_sub {I : Ideal R} {p : ℕ} (φ : ↥I →ₗ[R] ⋀[R]^p (Ω[R⁄A])) (a b : ↥I) :
     logLeibniz φ a b =
-      (a : R) • deRhamDifferential (A := A) p (φ b) -
+      (a : R) • KaehlerDifferential.deRhamDifferential (A := A) p (φ b) -
         exteriorPower.wedgeLeft (D A R (b : R)) p (φ a) := rfl
 
 /-- A linear map out of an ideal satisfies `a · φ b = b · φ a`: both sides are `φ (a b)`. -/
@@ -98,7 +98,7 @@ def logLeibnizBilin {I : Ideal R} {p : ℕ} (φ : ↥I →ₗ[R] ⋀[R]^p (Ω[R�
           (b : R) • exteriorPower.wedgeLeft (D A R c) p (φ a) := by
         simpa only [map_smul] using
           congrArg (exteriorPower.wedgeLeft (D A R c) p) (smul_apply_comm φ a b)
-      simp only [logLeibniz, SetLike.val_smul, smul_eq_mul, map_smul, deRhamDifferential_smul,
+      simp only [logLeibniz, SetLike.val_smul, smul_eq_mul, map_smul, KaehlerDifferential.deRhamDifferential_smul,
         Derivation.leibniz, exteriorPower.wedgeLeft_add, exteriorPower.wedgeLeft_smul,
         LinearMap.add_apply, LinearMap.smul_apply, smul_add, smul_sub, smul_comm (a : R) c]
       rw [key]
@@ -124,11 +124,11 @@ multiplication `(ω, η) ↦ t ω + dt ∧ η` of a log form by `t`, and `dα` f
 theorem smul_logPairMap_logPairD (A : Type u) [CommRing A] [Algebra A R] (t : R) (p : ℕ)
     (x : ⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])) :
     t • logPairMap A t (p + 1) (logPairD A p x) =
-      t • deRhamDifferential (A := A) (p + 1) (logPairMap A t p x) -
+      t • KaehlerDifferential.deRhamDifferential (A := A) (p + 1) (logPairMap A t p x) -
         exteriorPower.wedgeLeft (D A R t) (p + 1) (logPairMap A t p x) := by
   rw [logPairMap_apply, logPairMap_apply, logPairD_apply]
-  simp only [map_add, map_neg, map_smul, deRhamDifferential_smul,
-    deRhamDifferential_wedgeLeft_D, exteriorPower.wedgeLeft_wedgeLeft, smul_add, smul_neg,
+  simp only [map_add, map_neg, map_smul, KaehlerDifferential.deRhamDifferential_smul,
+    KaehlerDifferential.deRhamDifferential_wedgeLeft_D, exteriorPower.wedgeLeft_wedgeLeft, smul_add, smul_neg,
     add_zero]
   abel
 
@@ -170,7 +170,7 @@ nonzerodivisor on the forms of degree `p + 2` then `t · dα` is the unique form
 theorem eq_logPairMap_logPairD_of_smul_eq (A : Type u) [CommRing A] [Algebra A R] {t : R}
     {p : ℕ} (ht : IsSMulRegular (↥(⋀[R]^(p + 1 + 1) (Ω[R⁄A]))) t)
     (x : ⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])) (w : ⋀[R]^(p + 1 + 1) (Ω[R⁄A]))
-    (hw : t • w = t • deRhamDifferential (A := A) (p + 1) (logPairMap A t p x) -
+    (hw : t • w = t • KaehlerDifferential.deRhamDifferential (A := A) (p + 1) (logPairMap A t p x) -
       exteriorPower.wedgeLeft (D A R t) (p + 1) (logPairMap A t p x)) :
     w = logPairMap A t (p + 1) (logPairD A p x) :=
   ht (hw.trans (smul_logPairMap_logPairD A t p x).symm)
@@ -196,7 +196,7 @@ theorem existsUnique_smul_eq_leibniz (A : Type u) [CommRing A] [Algebra A R] {t 
     (hv : v ∈ LinearMap.ker (KaehlerDifferential.mapExteriorPower A R
       (R ⧸ Ideal.span {t}) (p + 1))) :
     ∃! w : ⋀[R]^(p + 1 + 1) (Ω[R⁄A]),
-      t • w = t • deRhamDifferential (A := A) (p + 1) v -
+      t • w = t • KaehlerDifferential.deRhamDifferential (A := A) (p + 1) v -
         exteriorPower.wedgeLeft (D A R t) (p + 1) v := by
   obtain ⟨x, rfl⟩ := (range_logPairMap (A := A) t p).ge hv
   exact ⟨logPairMap A t (p + 1) (logPairD A p x), smul_logPairMap_logPairD A t p x,

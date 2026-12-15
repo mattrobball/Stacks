@@ -63,9 +63,10 @@ public.
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite TopologicalSpace
 open scoped TensorProduct
 
 /-! ### Descent of a span along a faithfully flat extension -/
@@ -92,12 +93,13 @@ public theorem Submodule.eq_top_of_span_image_baseChange
   exact top_le_iff.1 fun x _ => by simpa using key (hT.ge Submodule.mem_top (x := e x))
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Degree-zero cohomology is global sections, `k`-linearly -/
 
@@ -106,7 +108,7 @@ functor that gives cohomology on a scheme over `k` its `k`-vector space structur
 `AlgebraicGeometry.cohomologyOverField`; it is `private` there, and is named here so that the
 `k`-module `Γ(ℱ, ⊤)` can be spoken of outside that file. -/
 public abbrev restrictScalarsOverBase : ModuleCat.{u} Γ(X, ⊤) ⥤ ModuleCat.{u} k :=
-  ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
+  ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
 
 /-- **`H⁰(X, ℱ)` is the module of global sections of `ℱ`, as an isomorphism of `k`-modules.**
 Global sections are left exact, so the zeroth right derived functor computing `H⁰` is the global
@@ -156,3 +158,4 @@ public theorem cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap {F G : X.
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -66,11 +66,12 @@ records only the structure morphisms *of the quotients*; see the implementation 
 * [Stacks Project, Tag 0AN0](https://stacks.math.columbia.edu/tag/0AN0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -105,9 +106,9 @@ public def restrictionCocone (D : QuotientSystem B S hS A)
     (X : BigFppfOver B S hS)
     (f : (Over.mk fA : Over S) ⟶ (Over.post B.inclusion).obj X) :
     Cocone (formalSpectrumDiagram D) where
-  pt := (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj X
+  pt := (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj X
   ι := {
-    app := fun J ↦ (Sheaf.sheafifiedYoneda
+    app := fun J ↦ (CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology B S hS)).map
         (stageRestriction D fA hcompat X f J)
     naturality := by
@@ -132,7 +133,7 @@ public def restrictToFormalSpectrum (D : QuotientSystem B S hS A)
     (X : BigFppfOver B S hS)
     (f : (Over.mk fA : Over S) ⟶ (Over.post B.inclusion).obj X) :
     formalSpectrum D ⟶
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj X :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj X :=
   colimit.desc _ (restrictionCocone D fA hcompat X f)
 
 /-- Restriction to the formal spectrum is characterized on each quotient
@@ -146,7 +147,7 @@ public theorem restrictToFormalSpectrum_spec
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
     formalSpectrumInclusion D (OrderDual.toDual J) ≫
         restrictToFormalSpectrum D fA hcompat X f =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (stageRestriction D fA hcompat X f J) :=
   colimit.ι_desc (restrictionCocone D fA hcompat X f) (OrderDual.toDual J)
 
@@ -183,11 +184,11 @@ public theorem exists_formalSpectrumToSpec
     (hcompat : ∀ J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I },
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ fA = D.overS J) :
     ∃ q : formalSpectrum D ⟶
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hAS fA)),
       ∀ J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I },
         formalSpectrumInclusion D (OrderDual.toDual J) ≫ q =
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
             ((BigAffineFppf.inclusion B S hS).map
               (stageToSpec D hAS fA J (hcompat J))) := by
   refine ⟨restrictToFormalSpectrum D fA hcompat (specOver hAS fA).obj
@@ -205,7 +206,7 @@ public def formalSpectrumToSpec
     (hcompat : ∀ J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I },
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ fA = D.overS J) :
     formalSpectrum D ⟶
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hAS fA)) :=
   Classical.choose (exists_formalSpectrumToSpec D hAS fA hcompat)
 
@@ -219,7 +220,7 @@ public theorem formalSpectrumToSpec_spec
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
     formalSpectrumInclusion D (OrderDual.toDual J) ≫
       formalSpectrumToSpec D hAS fA hcompat =
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map
             (stageToSpec D hAS fA J (hcompat J))) :=
   (Classical.choose_spec (exists_formalSpectrumToSpec D hAS fA hcompat)) J
@@ -236,7 +237,7 @@ public theorem restrictToFormalSpectrum_eq
     (f : (specOver hAS fA).obj ⟶ X) :
     restrictToFormalSpectrum D fA hcompat X ((Over.post B.inclusion).map f) =
       formalSpectrumToSpec D hAS fA hcompat ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f := by
   apply colimit.hom_ext
   intro J
   change formalSpectrumInclusion D J ≫ _ =
@@ -245,9 +246,9 @@ public theorem restrictToFormalSpectrum_eq
     ((Over.post B.inclusion).map f) J).trans ?_
   refine Eq.trans ?_ (Category.assoc _ _ _)
   refine Eq.trans ?_ (congrArg
-    (fun t => t ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f)
+    (fun t => t ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f)
     (formalSpectrumToSpec_spec D hAS fA hcompat J).symm)
-  exact (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp
+  exact (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp
     ((BigAffineFppf.inclusion B S hS).map (stageToSpec D hAS fA J (hcompat J))) f
 
 private theorem eq_of_weak_ideal_submem
@@ -506,8 +507,8 @@ public theorem bijective_map_into_affine
   classical
   let Jtop := BigFppfOver.topology B S hS
   have : Jtop.Subcanonical := bigFppfOver_subcanonical B S hS
-  have : (Sheaf.sheafifiedYoneda Jtop).Faithful :=
-    Sheaf.sheafifiedYoneda_faithful Jtop
+  have : (CategoryTheory.Sheaf.sheafifiedYoneda Jtop).Faithful :=
+    CategoryTheory.Sheaf.sheafifiedYoneda_faithful Jtop
   let XS := (BigAffineFppf.toScheme B S hS).obj X
   let e : XS ≅ Spec (.of (affineTargetRing X)) := Scheme.isoSpec XS
   refine ⟨fun f g hfg => ?_, fun φ => ?_⟩
@@ -524,9 +525,9 @@ public theorem bijective_map_into_affine
       restrictToFormalSpectrum_spec D fA hcompat
       ((BigAffineFppf.inclusion B S hS).obj X) g K] at hk
     exact congrArg (fun z => B.inclusion.map z.left ≫ e.hom)
-      ((Sheaf.sheafifiedYoneda Jtop).map_injective hk)
-  · let G := Sheaf.sheafifiedYoneda Jtop
-    have : G.Full := Sheaf.sheafifiedYoneda_full Jtop
+      ((CategoryTheory.Sheaf.sheafifiedYoneda Jtop).map_injective hk)
+  · let G := CategoryTheory.Sheaf.sheafifiedYoneda Jtop
+    have : G.Full := CategoryTheory.Sheaf.sheafifiedYoneda_full Jtop
     let m (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
         (BigAffineFppf.inclusion B S hS).obj (D.stage J) ⟶
           (BigAffineFppf.inclusion B S hS).obj X :=
@@ -603,3 +604,4 @@ public theorem bijective_map_into_affine
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

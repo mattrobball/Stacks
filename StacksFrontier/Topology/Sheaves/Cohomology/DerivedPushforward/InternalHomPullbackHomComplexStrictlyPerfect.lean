@@ -71,7 +71,7 @@ instance isEquivalence_tensorRightOf_shiftedUnitComplex (m : ℤ) :
       (totalComplexPair (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf))
       ((𝟙_ (CochainComplex
         (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z) ℤ))⟦m⟧)).IsEquivalence :=
-  Functor.isEquivalence_tensorRightOf_shiftedUnit
+  CategoryTheory.Functor.isEquivalence_tensorRightOf_shiftedUnit
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf).map₂CochainComplex) _
     (rightUnitorNatIsoComplex Z) m
 
@@ -98,7 +98,7 @@ instance isEquivalence_tensorRightOf_pullbackShiftedUnit (m : ℤ) :
       (totalComplexPair (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf))
       ((pullbackComplex h).obj ((𝟙_ (CochainComplex
         (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y) ℤ))⟦m⟧))).IsEquivalence :=
-  Functor.isEquivalence_tensorRightOf_of_iso
+  CategoryTheory.Functor.isEquivalence_tensorRightOf_of_iso
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).map₂HomologicalComplex
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     (pullbackShiftedUnitIso h m) inferInstance

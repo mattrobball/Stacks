@@ -67,7 +67,7 @@ universe a t u v w b c
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open scoped ChangeOfRings
 
 -- Transporting a family along `ULiftHom.up` and transporting the fibre products back along
@@ -457,7 +457,7 @@ private theorem injective_moduleCechCohomology_isZero_aux
   let M' : PresheafOfModules.{max a u v w t} R' := eMod.functor.obj M₀
   let : eMod.functor.IsEquivalence := eMod.isEquivalence_functor
   have : HasSheafify K AddCommGrpCat.{max a u v w t} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max a u v w t, v, u} K
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max a u v w t, v, u} K
   have : K.WEqualsLocallyBijective AddCommGrpCat.{max a u v w t} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max a u v w t, u, v}
       K
@@ -552,7 +552,7 @@ case `O = Stacks.SheafOfModules.Tensor.ringSheaf X.O`. -/
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open scoped ChangeOfRings
 
 -- Transporting a family along `ULiftHom.up` and transporting the fibre products back along

@@ -30,28 +30,31 @@ so the result applies directly to any such witness.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- A morphism of schemes admitting a relatively ample invertible sheaf is separated. -/
 @[stacks 01VI, ega "II 4.6.3"]
-theorem IsRelativelyAmple.isSeparated {X S : Scheme.{u}} {f : X ⟶ S} {L : X.Modules}
+theorem IsRelativelyAmple.isSeparated {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {L : X.Modules}
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : IsSeparated f := by
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsSeparated)
-    (fun V : S.affineOpens => V) (iSup_affineOpens_eq_top S)]
+    (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : AlgebraicGeometry.IsSeparated f := by
+  rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @AlgebraicGeometry.IsSeparated)
+    (fun V : S.affineOpens => V) (AlgebraicGeometry.iSup_affineOpens_eq_top S)]
   intro V
-  have : IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
   let := Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback
     (f ⁻¹ᵁ V.val).ι.toLRSHom.toShHom L
   have hsep : AlgebraicGeometry.Scheme.IsSeparated (f ⁻¹ᵁ V.val).toScheme :=
     IsAmple.isSeparated _
       ((Stacks.AmpleBridge.isAmple_iff_isAmple _ _).mp (hL.isAmple_preimage _ _ V.val V.property))
-  refine (IsSeparated.comp_iff (f := f ∣_ V.val) (g := Limits.terminal.from V.val.toScheme)).mp ?_
+  refine (AlgebraicGeometry.IsSeparated.comp_iff (f := f ∣_ V.val) (g := Limits.terminal.from V.val.toScheme)).mp ?_
   rw [Limits.terminal.comp_from]
   exact hsep.isSeparated_terminal_from
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

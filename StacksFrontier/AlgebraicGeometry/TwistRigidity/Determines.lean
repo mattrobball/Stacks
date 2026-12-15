@@ -107,11 +107,11 @@ public theorem fixesDegreeSections_chartEndo (D E : TwistData A) (e : D.algebra 
   refine mapSection_injective E.chartData U hU (k : ℤ) ⊤ ?_
   calc E.chartData.mapSection U hU (k : ℤ) ⊤
           ((chartEndo D E e U hU (k : ℤ)).val.app (op ⊤)
-            (degreeSection (A.grading U) k
+            (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
               ⟨DirectSum.of (A.sectionPieces U) k y, A.of_mem_grading U y⟩))
       = (e.hom.app (k : ℤ)).val.app (op (((relativeProj A).chart U hU) ''ᵁ ⊤))
           (D.chartData.mapSection U hU (k : ℤ) ⊤
-            (degreeSection (A.grading U) k
+            (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
               ⟨DirectSum.of (A.sectionPieces U) k y, A.of_mem_grading U y⟩)) :=
         mapSection_chartEndo D E e U hU (k : ℤ) ⊤ _
     _ = (e.hom.app (k : ℤ)).val.app (op (((relativeProj A).chart U hU) ''ᵁ ⊤))
@@ -123,7 +123,7 @@ public theorem fixesDegreeSections_chartEndo (D E : TwistData A) (e : D.algebra 
         app_eq_rec _ _ _
     _ = (E.chartData.chart_range U hU).symm ▸ ((E.ψ k).val.app (op U) y) := by rw [hek]
     _ = E.chartData.mapSection U hU (k : ℤ) ⊤
-          (degreeSection (A.grading U) k
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
             ⟨DirectSum.of (A.sectionPieces U) k y, A.of_mem_grading U y⟩) :=
         (E.ψ_chart U hU k y).symm
 
@@ -133,7 +133,7 @@ homogeneous-section maps determines every chart identification, in every integer
 public theorem determinesChartIso (A : SheafGradedAlgebra S) : DeterminesChartIso A := by
   intro D E e he U hU n
   let := D.chartData.chart_isOpenImmersion U hU
-  have hid : chartEndo D E e U hU n = 𝟙 (twistingSheaf (A.grading U) n) :=
+  have hid : chartEndo D E e U hU n = 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
     eq_id (isMultiplicative_chartEndo D E e U hU)
       (fixesDegreeSections_chartEndo D E e he U hU) n
   have hstep : (D.chartData.chartIso U hU n).hom ≫ chartEndo D E e U hU n =

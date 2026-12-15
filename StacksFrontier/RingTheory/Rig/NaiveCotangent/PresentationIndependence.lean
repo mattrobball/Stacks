@@ -64,6 +64,7 @@ public, in that module, and this file uses them.
 * [Stacks Project, Tag 0GAE](https://stacks.math.columbia.edu/tag/0GAE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -254,3 +255,4 @@ attribute [local instance] IsScalarTower.of_compHom SMulCommClass.of_commMonoid
 end Rig
 
 end
+end Stacks

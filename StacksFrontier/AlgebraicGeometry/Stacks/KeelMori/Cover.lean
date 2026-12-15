@@ -42,15 +42,17 @@ N i j ⟶ M i
 * `AlgebraicGeometry.Stack.KeelMoriCover.φ_comp_t`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale cover of an algebraic stack by well-nigh affine algebraic stacks** with all the
 properties listed in Stacks 0DUE: a family of 1-morphisms `map i : obj i ⟶ 𝒳`, indexed by a type
@@ -118,7 +120,7 @@ theorem isCategoricalModuliSpace_f (i : C.ι) :
 /-! ### The fibre product of two members -/
 
 /-- The canonical 2-fibre product square of the `i`-th and `j`-th members over `𝒳`. -/
-noncomputable abbrev pairSq (i j : C.ι) : Bicategory.TwoCommSq (C.map i) (C.map j) :=
+noncomputable abbrev pairSq (i j : C.ι) : CategoryTheory.Bicategory.TwoCommSq (C.map i) (C.map j) :=
   twoFibreProductSquareAlgebraicStacks B S hS (C.map i) (C.map j)
 
 /-- The 2-fibre product `𝒳 i ×_𝒳 𝒳 j`. -/
@@ -134,7 +136,7 @@ noncomputable abbrev pr₂ (i j : C.ι) : C.X i j ⟶ C.obj j := (C.pairSq i j).
 theorem isRelativelyEtale_pr₁ (i j : C.ι) : IsRelativelyEtale B S hS (C.pr₁ i j).hom :=
   isRelativelyEtale_baseChange B S hS _ _ _ (C.map j).hom (C.map i).hom
     (C.pairSq i j).underlying
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (C.map i).hom (C.map j).hom)
     (isRelativelyEtale_of_isEtale B S hS (C.map j) (C.rep j) (C.etale j))
 
@@ -146,7 +148,7 @@ theorem isEtale_pr₁ (i j : C.ι) : IsEtale B S hS (C.pr₁ i j) :=
 theorem isSeparated_pr₁ (i j : C.ι) : AlgebraicStacks.IsSeparated B S hS (C.pr₁ i j) :=
   AlgebraicStacks.isSeparated_baseChange_of_isTwoFibreProduct B S hS (C.map j) (C.map i)
     (C.pairSq i j).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (C.map i) (C.map j)))
     (C.separated j)
 
@@ -163,8 +165,8 @@ theorem inducesIsomorphismAt_pr₁ (i j : C.ι)
 theorem isRelativelyEtale_pr₂ (i j : C.ι) : IsRelativelyEtale B S hS (C.pr₂ i j).hom :=
   isRelativelyEtale_baseChange B S hS _ _ _ (C.map i).hom (C.map j).hom
     (C.pairSq i j).underlying.swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (C.map i).hom (C.map j).hom))
     (isRelativelyEtale_of_isEtale B S hS (C.map i) (C.rep i) (C.etale i))
 
@@ -185,7 +187,7 @@ theorem inducesIsomorphismAt_pr₂ (i j : C.ι)
     (q : points B S hS (C.X i j).val.val (C.X i j).val.isFiberedInGroupoids) :
     InducesIsomorphismAt B S hS (C.pr₂ i j) q :=
   inducesIsomorphismAt_baseChange B S hS (C.map i) (C.map j) (C.pairSq i j).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (C.map i) (C.map j))) q
     (C.inducesIso i _)
 
@@ -200,9 +202,9 @@ theorem exists_square (i j : C.ι) :
         algebraicSpaceStack.{u, w} B S hS (yoneda.obj M') (isAlgebraicSpace_yoneda B S hS M'))
       (g : M' ⟶ C.M i)
       (hcomm : f'.hom ≫ (associatedMap B S hS (yoneda.map g)).val = (C.pr₁ i j).hom ≫ (C.f i).hom),
-      Etale ((BigFppfOver.toScheme B S hS).map g) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) ∧
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g) ∧
-      Nonempty (Bicategory.IsTwoFibreProduct
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
         (ChartBaseChange.moduliSquare (C.pr₁ i j) g (C.f i).hom f'.hom hcomm)) :=
   exists_moduliSquare_of_isEtale_of_isSeparated B S hS (C.pr₁ i j) (C.wellNighAffine i)
     (C.isEtale_pr₁ i j) (C.isSeparated_pr₁ i j) (C.inducesIsomorphismAt_pr₁ i j) (C.M i) (C.f i)
@@ -232,7 +234,7 @@ theorem φ_comp_s (i j : C.ι) :
   (C.exists_square i j).choose_spec.choose_spec.choose_spec.choose
 
 /-- The morphism of schemes underlying `s i j` is étale. -/
-instance etale_s (i j : C.ι) : Etale ((BigFppfOver.toScheme B S hS).map (C.s i j)) :=
+instance etale_s (i j : C.ι) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (C.s i j)) :=
   (C.exists_square i j).choose_spec.choose_spec.choose_spec.choose_spec.1
 
 /-- The morphism of schemes underlying `s i j` is separated. -/
@@ -242,7 +244,7 @@ instance isSeparated_s (i j : C.ι) :
 
 /-- **The moduli square of a pair is 2-cartesian**: `𝒳 i ×_𝒳 𝒳 j = N i j ×_{M i} 𝒳 i`. -/
 noncomputable def isTwoFibreProduct_square (i j : C.ι) :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (ChartBaseChange.moduliSquare (C.pr₁ i j) (C.s i j) (C.f i).hom (C.φ i j).hom
         (C.φ_comp_s i j)) :=
   (C.exists_square i j).choose_spec.choose_spec.choose_spec.choose_spec.2.2.some
@@ -323,3 +325,4 @@ end KeelMoriCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

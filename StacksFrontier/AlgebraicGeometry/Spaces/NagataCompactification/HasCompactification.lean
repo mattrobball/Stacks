@@ -49,15 +49,17 @@ This is the analogue for algebraic spaces of `AlgebraicGeometry.HasCompactificat
 * [Stacks Project, Tag 0F4D](https://stacks.math.columbia.edu/tag/0F4D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`X` has a compactification over `Y`.** The morphism `f : X ⟶ Y` of algebraic spaces over
 `S` factors as a quasi-compact open immersion of `X` into an algebraic space proper over `Y`. -/
@@ -115,3 +117,4 @@ end HasCompactification
 end AlgebraicGeometry.Space
 
 end
+end Stacks

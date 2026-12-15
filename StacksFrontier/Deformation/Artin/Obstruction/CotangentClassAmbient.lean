@@ -38,9 +38,10 @@ algebra structures have the same structure map and are therefore equal by
 * [Stacks Project, Tag 07YX](https://stacks.math.columbia.edu/tag/07YX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -64,9 +65,9 @@ public theorem eq_algebraMap_of_comp_affineOpen {Λ A' : Type u} [CommRing Λ] [
 section Ambient
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 variable (sit : DualDeformationSituation A Λ B S hS toS hA X p)
 variable (ξ : (derivedTensorCohomology A sit.K 1).obj (derivedNaiveCotangentComplex Λ A))
 
@@ -210,3 +211,4 @@ end Ambient
 end Deformation.Artin
 
 end
+end Stacks

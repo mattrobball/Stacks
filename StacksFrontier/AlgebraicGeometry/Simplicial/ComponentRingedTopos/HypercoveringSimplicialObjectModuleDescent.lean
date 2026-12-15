@@ -82,9 +82,10 @@ being attached there as local instances they are not visible here, and are re-at
 * [Stacks Project, Section 85.21 (Tag 09X8)](https://stacks.math.columbia.edu/tag/09X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering
 
 attribute [local instance]
@@ -271,3 +272,4 @@ theorem isIso_pullbackAdjPushforwardModules_counit_app_simplicialObject
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -83,13 +83,15 @@ hypothesis weaker and the statement correspondingly stronger.
 * [Stacks Project, Tag 0BEM](https://stacks.math.columbia.edu/tag/0BEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A polynomial representing the twisted Euler characteristics is numerical**: it takes an
 integer value at every integer point, namely the Euler characteristic
@@ -99,14 +101,14 @@ This is the hypothesis that the integrality argument of Stacks 0BEQ needs of the
 polynomial of Stacks 0BEM, and it holds for any polynomial representing those Euler
 characteristics, with no assumption beyond the representation. -/
 public theorem exists_int_eval_of_eval_eq_eulerCharacteristic (k : Type u) [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     {d : ℕ} (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
     (P : MvPolynomial (Fin d) ℚ)
     (hP : ∀ n : Fin d → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((@eulerCharacteristic k _ Z (i ≫ f) inferInstance
         (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun j => (Scheme.Modules.pullback i).obj (L j)) n)
+          (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L j)) n)
         (isCoherent_twistedSheafUnitPullback k f i L n) : ℤ) : ℚ))
     (n : Fin d → ℤ) :
     ∃ m : ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P = (m : ℚ) :=
@@ -129,15 +131,15 @@ The proof is the source's: a polynomial representing the Euler characteristics i
 `n_1 ⋯ n_d` of a numerical polynomial of total degree at most `d` in `d` variables is an integer
 (`MvPolynomial.exists_int_coeff_one_of_totalDegree_le`). -/
 public theorem exists_int_coeff_one_of_eval_eq_eulerCharacteristic (k : Type u) [Field k]
-    {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (_hd : topologicalKrullDim Z ≤ d) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
     (P : MvPolynomial (Fin d) ℚ)
     (hP : ∀ n : Fin d → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((@eulerCharacteristic k _ Z (i ≫ f) inferInstance
         (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun j => (Scheme.Modules.pullback i).obj (L j)) n)
+          (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L j)) n)
         (isCoherent_twistedSheafUnitPullback k f i L n) : ℤ) : ℚ))
     (hdeg : P.totalDegree ≤ d) :
     ∃ m : ℤ, P.coeff (Finsupp.equivFunOnFinite.symm fun _ => 1) = (m : ℚ) :=
@@ -161,22 +163,22 @@ The integrality itself is
 `AlgebraicGeometry.exists_int_coeff_one_of_eval_eq_eulerCharacteristic`, which holds for every
 polynomial of total degree at most `d` representing those Euler characteristics. -/
 @[stacks 0BEQ]
-public theorem intersectionNumber_isInteger (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+public theorem intersectionNumber_isInteger (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z ≤ d) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)] :
     ∃ P : MvPolynomial (Fin d) ℚ,
       (∀ n : Fin d → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
         ((@eulerCharacteristic k _ Z (i ≫ f) inferInstance
           (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-            (fun j => (Scheme.Modules.pullback i).obj (L j)) n)
+            (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L j)) n)
           (isCoherent_twistedSheafUnitPullback k f i L n) : ℤ) : ℚ)) ∧
         P.totalDegree ≤ d ∧
         ∃ m : ℤ, P.coeff (Finsupp.equivFunOnFinite.symm fun _ => 1) = (m : ℚ) := by
-  have hunit : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf) :=
+  have hunit : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k (i ≫ f)
   obtain ⟨P, hdeg, hP⟩ := exists_eulerPolynomial_twistedSheaf_of_isProper k (i ≫ f)
-    (fun j => (Scheme.Modules.pullback i).obj (L j)) (SheafOfModules.unit Z.ringCatSheaf) hunit
+    (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L j)) (SheafOfModules.unit Z.ringCatSheaf) hunit
   have hPdeg : P.totalDegree ≤ d := by
     rcases hdeg with h | h
     · rw [h]
@@ -188,3 +190,4 @@ public theorem intersectionNumber_isInteger (k : Type u) [Field k] {X Z : Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

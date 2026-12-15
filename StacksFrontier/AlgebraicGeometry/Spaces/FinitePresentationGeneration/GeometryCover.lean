@@ -31,15 +31,17 @@ charts factoring through `U` or through `V` covering.
   member.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A chart through an étale morphism hitting a point.**  For an étale `g : Z ⟶ W` of
 algebraic spaces, an étale chart `T` of `W` and a point `x` of the scheme of `T` whose image in
@@ -63,7 +65,7 @@ theorem exists_hom_smallEtalePostcomp_of_mem_range {W Z : AlgebraicSpaces B S hS
   have hw : yoneda.map p ≫ P.obj.hom = yoneda.map q ≫ T.obj.hom := by
     rw [hp, Functor.relativelyRepresentable.map_fst']
     exact hrep.w T.obj.hom
-  have hqEtale : Etale ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
     P.property.property T.obj.hom (hrep.fst T.obj.hom) (hrep.snd T.obj.hom) (hrep.isPullback
         T.obj.hom)
   let Vc : SmallEtale B S hS W.obj :=
@@ -112,3 +114,4 @@ theorem mem_range_or_mem_range_of_isElementaryDistinguishedSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

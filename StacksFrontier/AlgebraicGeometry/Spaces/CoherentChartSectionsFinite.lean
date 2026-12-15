@@ -66,15 +66,17 @@ results below therefore carry no `@[stacks]` attribute of their own.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Faithful flatness along a finite affine covering family of charts -/
@@ -85,20 +87,20 @@ family of an affine chart by affine charts is faithfully flat over the ring of t
 No member of an étale covering family is surjective by itself, so no single ring of functions is
 faithfully flat over the base; the product is, and it is the product that descent along the
 family runs through. -/
-theorem faithfullyFlat_pi_chartRing {A : SmallEtale B S hS F} (hA : IsAffine (chartScheme A))
+theorem faithfullyFlat_pi_chartRing {A : SmallEtale B S hS F} (hA : AlgebraicGeometry.IsAffine (chartScheme A))
     {ι : Type*} [Finite ι] {z : ι → SmallEtale B S hS F} (φ : ∀ i, z i ⟶ A)
-    (hz : ∀ i, IsAffine (chartScheme (z i)))
+    (hz : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (z i)))
     (hcov : Presieve.ofArrows (fun i ↦ chartScheme (z i))
         (fun i ↦ (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map (φ i))) ∈
-      Scheme.etalePrecoverage (chartScheme A)) :
+      AlgebraicGeometry.Scheme.etalePrecoverage (chartScheme A)) :
     letI : ∀ i, Algebra (chartRing B S hS F hF A) (chartRing B S hS F hF (z i)) := fun i ↦
       chartAlgebra (hF := hF) (φ i)
     Module.FaithfullyFlat (chartRing B S hS F hF A)
       (∀ i, chartRing B S hS F hF (z i)) := by
   let _ : ∀ i, Algebra Γ(chartScheme A, ⊤) Γ(chartScheme (z i), ⊤) := fun i ↦
     chartAlgebra (hF := hF) (φ i)
-  have _ : IsAffine (chartScheme A) := hA
-  have _ : ∀ i, IsAffine (chartScheme (z i)) := hz
+  have _ : AlgebraicGeometry.IsAffine (chartScheme A) := hA
+  have _ : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (z i)) := hz
   exact AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage
     (fun i ↦ (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map (φ i)))
     (Scheme.etalePrecoverage_le_fppfPrecoverage _ hcov) fun _ ↦ rfl
@@ -159,10 +161,10 @@ Quasi-compactness of the affine chart cuts the covering sieve down to a finite f
 charts, and the product of their rings of functions is faithfully flat over the ring of `A`. -/
 theorem mem_of_locally_mem_span_restrict {M : Modules.{u, m} B S hS F hF}
     (hMcart : IsCartesianOnAffineCharts M)
-    {A : SmallEtale B S hS F} (hA : IsAffine (chartScheme A))
+    {A : SmallEtale B S hS F} (hA : AlgebraicGeometry.IsAffine (chartScheme A))
     (N : Submodule (chartRing B S hS F hF A) (M.val.obj (op A))) (t : M.val.obj (op A))
     {Sv : Sieve A} (hSv : Sv ∈ SmallEtale.topology B S hS F A)
-    (hloc : ∀ (w : SmallEtale B S hS F) (ρ : w ⟶ A), IsAffine (chartScheme w) → Sv ρ →
+    (hloc : ∀ (w : SmallEtale B S hS F) (ρ : w ⟶ A), AlgebraicGeometry.IsAffine (chartScheme w) → Sv ρ →
       chartRestrictLinear M ρ t ∈ Submodule.span (chartRing B S hS F hF w)
         (chartRestrictLinear M ρ '' (N : Set (M.val.obj (op A))))) :
     t ∈ N := by
@@ -207,7 +209,7 @@ Generation is a local condition; the passage to the chart itself is
 `AlgebraicGeometry.Space.mem_of_locally_mem_span_restrict`. -/
 theorem moduleFinite_sections_of_generates {M : Modules.{u, m} B S hS F hF}
     (hMcart : IsCartesianOnAffineCharts M)
-    {A : SmallEtale B S hS F} (hA : IsAffine (chartScheme A))
+    {A : SmallEtale B S hS F} (hA : AlgebraicGeometry.IsAffine (chartScheme A))
     {n : ℕ} {s : Fin n → M.val.obj (op A)}
     (hs : PresheafOfModules.Generates (smallEtaleRingedSite B S hS F hF).J M.val s) :
     Module.Finite (chartRing B S hS F hF A) (M.val.obj (op A)) := by
@@ -240,7 +242,7 @@ sections over the chart already generate there by the base change property, and
 theorem moduleFinite_sections_of_isFiniteType {M : Modules.{u, m} B S hS F hF}
     (hMcart : IsCartesianOnAffineCharts M)
     (hMft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J M.val)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     Module.Finite (chartRing B S hS F hF V) (M.val.obj (op V)) := by
   classical
   obtain ⟨I, U, hU, hgen⟩ := hMft.exists_generators
@@ -317,7 +319,7 @@ the base change property of the sections over an affine chart, and finite type t
 quasi-compactness of the chart gives finitely many generators there. -/
 theorem moduleFinite_sections_of_isCoherent (M : Modules.{u, u} B S hS F hF)
     (hM : IsCoherent B S hS F hF M)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     Module.Finite (chartRing B S hS F hF V) (M.val.obj (op V)) :=
   moduleFinite_sections_of_isFiniteType B S hS F hF
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF M
@@ -338,3 +340,4 @@ theorem moduleFinite_sections_of_isNoetherianAffineChart (M : Modules.{u, u} B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

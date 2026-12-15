@@ -61,18 +61,18 @@ variable {Y : Scheme.{u}} (L₁ L₂ : Y.Modules)
 
 /-- The join `D ⊔ I` is integral once the pullback of `D` to `I` is. -/
 private theorem isIntegral_sup_comap_of_isIntegral_comap {X : Scheme.{u}}
-    (I D : X.IdealSheafData) (h : IsIntegral (D.comap I.subschemeι).subscheme) :
-    IsIntegral (D ⊔ I).subscheme := by
+    (I D : X.IdealSheafData) (h : AlgebraicGeometry.IsIntegral (D.comap I.subschemeι).subscheme) :
+    AlgebraicGeometry.IsIntegral (D ⊔ I).subscheme := by
   rw [sup_comm]
-  exact IsIntegral.of_isIso (Scheme.IdealSheafData.supComapSubschemeIso I D).inv
+  exact IsIntegral.of_isIso (AlgebraicGeometry.Scheme.IdealSheafData.supComapSubschemeIso I D).inv
 
 include h₁ h₂ in
 /-- **The first branch `D₁ ⊔ p^{-1}(W)` over `W` is an integral closed subscheme of `L`**, for
 `W` an integral closed subscheme of `Y` contained in the divisor `D = Z(s)`. -/
 theorem isIntegral_sup_comap_proj_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme] :
-    IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme := by
-  have : IsIntegral
+    [AlgebraicGeometry.IsIntegral W.subscheme] :
+    AlgebraicGeometry.IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme := by
+  have : AlgebraicGeometry.IsIntegral
       (R.normalize.D₁.comap (W.comap R.normalize.p).subschemeι).subscheme := by
     rw [← comap_branch₁_decompositionComap L₁ L₂ s R W]
     exact Decomposition.isIntegral_D₁_subscheme_of_zeroIdeal_le L₁ L₂ s W hW
@@ -83,9 +83,9 @@ include h₁ h₂ in
 /-- **The second branch `D₂ ⊔ p^{-1}(W)` over `W` is an integral closed subscheme of `L`**, for
 `W` an integral closed subscheme of `Y` contained in the divisor `D = Z(s)`. -/
 theorem isIntegral_sup_comap_proj₂_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme] :
-    IsIntegral (R.normalize.D₂ ⊔ W.comap R.normalize.p).subscheme := by
-  have : IsIntegral
+    [AlgebraicGeometry.IsIntegral W.subscheme] :
+    AlgebraicGeometry.IsIntegral (R.normalize.D₂ ⊔ W.comap R.normalize.p).subscheme := by
+  have : AlgebraicGeometry.IsIntegral
       (R.normalize.D₂.comap (W.comap R.normalize.p).subschemeι).subscheme := by
     rw [← comap_branch₂_decompositionComap L₁ L₂ s R W]
     exact Decomposition.isIntegral_D₂_subscheme_of_zeroIdeal_le L₁ L₂ s W hW
@@ -145,7 +145,7 @@ end Bundle
 /-- A closed subscheme `J` of the total space of `R`, isomorphic over `D` to the branch bundle for
 `N`, has δ-dimension `k+2` over a `W` of δ-dimension `k+1`. -/
 private theorem schemeDeltaDimension_of_iso_branchSituation (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (R : Decomposition W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
@@ -195,7 +195,7 @@ include h₁ h₂ in
 `k+1` has δ-dimension `k+2`.** Here `q` is the structure morphism `R.p ≫ W.subschemeι ≫ sY` of
 the total space and `J` is the first branch `R.D₁`, each given up to an equality. -/
 theorem Decomposition.schemeDeltaDimension_D₁_of_zeroIdeal_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (R : Decomposition W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s))
@@ -215,7 +215,7 @@ include h₁ h₂ in
 `R.p ≫ W.subschemeι ≫ sY` of the total space and `J` is the second branch `R.D₂`, each given up
 to an equality. -/
 theorem Decomposition.schemeDeltaDimension_D₂_of_zeroIdeal_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (R : Decomposition W.subscheme ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s))
@@ -257,11 +257,11 @@ private theorem schemeDeltaDimension_sup_eq (C : Stacks.Chow.ChowSituation.{u}) 
   have hrange : Set.range (D ⊔ I).subschemeι = Set.range (I ⊔ D).subschemeι :=
     congrArg (fun J : X.IdealSheafData => Set.range J.subschemeι) (sup_comm _ _)
   refine (Stacks.Chow.schemeDeltaDimension_eq_of_equal_ranges C g _ _ hrange).trans ?_
-  have hι : (I ⊔ D).subschemeι = (Scheme.IdealSheafData.supComapSubschemeIso I D).hom ≫
+  have hι : (I ⊔ D).subschemeι = (AlgebraicGeometry.Scheme.IdealSheafData.supComapSubschemeIso I D).hom ≫
       (D.comap I.subschemeι).subschemeι ≫ I.subschemeι := by
-    rw [← Category.assoc, Scheme.IdealSheafData.supComapSubschemeIso_hom_subschemeι,
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.supComapSubschemeIso_hom_subschemeι,
       Scheme.IdealSheafData.inclusion_subschemeι]
-  have hfac : (I ⊔ D).subschemeι ≫ g = (I.supComapSubschemeIso D).hom ≫
+  have hfac : (I ⊔ D).subschemeι ≫ g = ((AlgebraicGeometry.Scheme.IdealSheafData.supComapSubschemeIso I D)).hom ≫
       (D.comap I.subschemeι).subschemeι ≫ I.subschemeι ≫ g := by
     simp only [hι, Category.assoc]
   exact (Stacks.Chow.schemeDeltaDimension_congr C hfac).trans
@@ -271,7 +271,7 @@ include h₁ h₂ in
 /-- **The first branch `D₁ ⊔ p^{-1}(W)` over `W` has δ-dimension exactly `k+2`**, for `W` an
 integral closed subscheme of `Y` of δ-dimension `k+1` contained in the divisor `D = Z(s)`. -/
 theorem schemeDeltaDimension_sup_comap_proj_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt)) :
     Stacks.Chow.schemeDeltaDimension C
         ((R.normalize.D₁ ⊔ W.comap R.normalize.p).subschemeι ≫ R.normalize.p ≫ sY) =
@@ -288,7 +288,7 @@ include h₁ h₂ in
 /-- **The second branch `D₂ ⊔ p^{-1}(W)` over `W` has δ-dimension exactly `k+2`**, for `W` an
 integral closed subscheme of `Y` of δ-dimension `k+1` contained in the divisor `D = Z(s)`. -/
 theorem schemeDeltaDimension_sup_comap_proj₂_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt)) :
     Stacks.Chow.schemeDeltaDimension C
         ((R.normalize.D₂ ⊔ W.comap R.normalize.p).subschemeι ≫ R.normalize.p ≫ sY) =
@@ -307,7 +307,7 @@ include h₁ h₂ in
 /-- **`D₁` does not contain the second branch `W₂ = D₂ ⊔ p^{-1}(W)` over `W`**, for `W` an
 integral closed subscheme of `Y` of δ-dimension `k+1` contained in the divisor `D = Z(s)`. -/
 theorem not_branch₁_le_branch₂_sup_comap_proj_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt)) :
     ¬ R.normalize.D₁ ≤ R.normalize.D₂ ⊔ W.comap R.normalize.p := by
   intro hcon

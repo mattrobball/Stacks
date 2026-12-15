@@ -66,7 +66,7 @@ the twist `C|_{Y_k̄} ⟶ π̄_*(C|_{Y_k̄})` given by the Frobenius base change
 lemma frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo
     (C : CochainComplex.Plus (EtaleModules.{u, r} Λ Y.left)) :
     frobeniusRestrictionCohomologyEndo.{u, r} Λ Y kbar p q hcard C =
-      Functor.derivedTwistEndo
+      CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
@@ -116,7 +116,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_X₂_eq_add
           (frobeniusRestrictionCohomologyEndo.{u, r} Λ Y kbar p q hcard ⟨S.X₁, h₁⟩)) +
         CategoryTheory.FilteredDerived.perfectDerivedTrace Λ ⟨_, hp₃⟩ (DerivedCategory.Plus.ι.map
           (frobeniusRestrictionCohomologyEndo.{u, r} Λ Y kbar p q hcard ⟨S.X₃, h₃⟩)) :=
-  Functor.perfectDerivedTrace_derivedTwistEndo_X₂_eq_add.{r, u + 1}
+  CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_X₂_eq_add.{r, u + 1}
     (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
@@ -138,7 +138,7 @@ end Frobenius
 section CompactSupport
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -203,7 +203,7 @@ theorem canonicalCompactSupportLefschetzNumber_X₂_eq_add [Finite Λ]
     canonicalCompactSupportLefschetzNumber.{u, r} Λ f j kbar p q hcard ⟨S.X₂, h₂⟩ hp₂ =
       canonicalCompactSupportLefschetzNumber.{u, r} Λ f j kbar p q hcard ⟨S.X₁, h₁⟩ hp₁ +
         canonicalCompactSupportLefschetzNumber.{u, r} Λ f j kbar p q hcard ⟨S.X₃, h₃⟩ hp₃ :=
-  Functor.perfectDerivedTrace_derivedTwistEndo_X₂_eq_add.{r, u + 1}
+  CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_X₂_eq_add.{r, u + 1}
     (etaleModuleDirectImage.{u, r} Λ
       (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
@@ -240,7 +240,7 @@ theorem isPerfect_compactSupportFrobeniusCohomology_X₂
       (compactSupportFrobeniusCohomology.{u, r} Λ f j kbar ⟨S.X₃, h₃⟩))) :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, r} Λ f j kbar ⟨S.X₂, h₂⟩)) :=
-  Functor.isPerfect_twistDerivedObj_X₂.{r, u + 1}
+  CategoryTheory.Functor.isPerfect_twistDerivedObj_X₂.{r, u + 1}
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
     (compactSupportShortComplex_shortExact.{u, r} Λ f j kbar hS)

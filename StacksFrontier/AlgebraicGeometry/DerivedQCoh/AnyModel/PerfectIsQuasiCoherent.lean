@@ -55,7 +55,7 @@ from the `OXMod` spelling for budget reasons.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u w
 

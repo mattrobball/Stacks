@@ -60,17 +60,19 @@ hypothesis is used here.
 * [Stacks Project, Tag 014A](https://stacks.math.columbia.edu/tag/014A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 universe v₁ v₂ u₁ u₂
 
 variable {C : Type u₁} [Category.{v₁} C] [HasShift C ℤ] [HasZeroObject C] [Preadditive C]
   [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
-  {S T : Triangle C}
+  {S T : Pretriangulated.Triangle C}
 
 /-- **The dotted arrow and the sandwich.** Let `φ : S ⟶ T` be a morphism of distinguished
 triangles whose first two components admit a common section: `a : T.obj₁ ⟶ S.obj₁` and
@@ -84,9 +86,9 @@ theorem exists_isIso_comp_hom₃ (hS : S ∈ distTriang C) (hT : T ∈ distTrian
     (a : T.obj₁ ⟶ S.obj₁) (b : T.obj₂ ⟶ S.obj₂) (comm : T.mor₁ ≫ b = a ≫ S.mor₁)
     (ha : a ≫ φ.hom₁ = 𝟙 T.obj₁) (hb : b ≫ φ.hom₂ = 𝟙 T.obj₂) :
     ∃ c : T.obj₃ ⟶ S.obj₃, IsIso (c ≫ φ.hom₃) := by
-  obtain ⟨c, hc₂, hc₃⟩ := complete_distinguished_triangle_morphism T S hT hS a b comm
+  obtain ⟨c, hc₂, hc₃⟩ := Pretriangulated.complete_distinguished_triangle_morphism T S hT hS a b comm
   have h {X : C} (f : X ⟶ X) (hf : f = 𝟙 X) : IsIso f := hf ▸ inferInstance
-  exact ⟨c, isIso₃_of_isIso₁₂ (Triangle.homMk T S a b c comm hc₂ hc₃ ≫ φ) hT hT
+  exact ⟨c, Pretriangulated.isIso₃_of_isIso₁₂ (Pretriangulated.Triangle.homMk T S a b c comm hc₂ hc₃ ≫ φ) hT hT
     (h _ ha) (h _ hb)⟩
 
 /-- **The third component of such a `φ` is epic under every functor.** The isomorphism
@@ -108,3 +110,4 @@ theorem epi_map_hom₃_of_section₁₂ {A : Type u₂} [Category.{v₂} A] (G :
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

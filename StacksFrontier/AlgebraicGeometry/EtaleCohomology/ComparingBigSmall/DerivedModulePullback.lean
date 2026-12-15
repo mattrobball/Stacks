@@ -104,13 +104,15 @@ deduced from this one by Stacks 0D6J.
 * [Stacks Project, Tag 0D6J](https://stacks.math.columbia.edu/tag/0D6J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -394,3 +396,4 @@ end Derived
 end AlgebraicGeometry
 
 end
+end Stacks

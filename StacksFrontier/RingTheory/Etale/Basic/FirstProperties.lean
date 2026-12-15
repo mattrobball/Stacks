@@ -111,6 +111,7 @@ two maps to `J`. The condition `J ^ 2 = ⊥` follows from `I ^ 2 = ⊥` and `J =
 * [StacksProject 0BUR](https://stacks.math.columbia.edu/tag/0BUR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -638,3 +639,4 @@ theorem Algebra.Etale.of_ker_sq_eq_bot_of_isBaseChange
   etale_of_sq_eq_bot_of_isBaseChange _ _ rfl rfl hA hB hI f hf hbc
 
 end
+end Stacks

@@ -38,8 +38,8 @@ tower of `F` is strict (`Stacks.EtaleCohomology.LAdicSheaf.padicTower_isStrict`)
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale GrothendieckTopology Stacks.InverseSystem
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale GrothendieckTopology Stacks.InverseSystem
 
 universe u
 
@@ -58,18 +58,18 @@ theorem neZero_natCast_pow (k : Type*) [Field k] (ℓ n : ℕ) [NeZero (ℓ : k)
 
 attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] (fX : X.obj ⟶ Spec (.of k)) [NeZero (ℓ : k)]
 
 variable (F : LAdicSheaf.{u, u + 1} B X ℓ)
@@ -114,7 +114,7 @@ theorem LAdicSheaf.twistNegOneTower_map_succ (n : ℕ) :
 
 /-- The levels of the twisted tower are killed by the powers of `ℓ`. -/
 theorem LAdicSheaf.twistNegOneTower_annihilated (n : ℕ) :
-    ℓ ^ (n + 1) • 𝟙 (towerObj (LAdicSheaf.twistNegOneTower fX F) n) = 0 := by
+    ℓ ^ (n + 1) • 𝟙 (CategoryTheory.towerObj (LAdicSheaf.twistNegOneTower fX F) n) = 0 := by
   let R := etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (n + 1)) X.obj
   change ℓ ^ (n + 1) • 𝟙 (R.obj (LAdicSheaf.twistNegOneLevel F n)) = 0
   rw [← R.map_id, ← R.map_nsmul,
@@ -379,15 +379,15 @@ theorem LAdicSheaf.twistNegOneTower_isStrict :
 /-! ### The ℓ-adic sheaf `F(-1)` -/
 
 /-- The identity of sections, from level `n` of the ℓ-adic sheaf of the twisted tower. -/
-def LAdicSheaf.strictTowerLevelTwistHomApp (n : ℕ) (U : (SmallEtale B X.obj X.property)ᵒᵖ) :
+def LAdicSheaf.strictTowerLevelTwistHomApp (n : ℕ) (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) :
     (strictTowerLevel (LAdicSheaf.twistNegOneTower fX F)
         (LAdicSheaf.twistNegOneTower_isStrict fX F) n).obj.obj U ⟶
-      ((SmallEtale.sheafEquiv B X.obj X.property
+      ((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).inverse.obj
           (LAdicSheaf.twistNegOneLevel F n)).obj.obj U :=
   ModuleCat.ofHom (X := (strictTowerLevel (LAdicSheaf.twistNegOneTower fX F)
         (LAdicSheaf.twistNegOneTower_isStrict fX F) n).obj.obj U)
-    (Y := ((SmallEtale.sheafEquiv B X.obj X.property
+    (Y := ((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).inverse.obj
           (LAdicSheaf.twistNegOneLevel F n)).obj.obj U)
     { toFun := fun x => x
@@ -395,18 +395,18 @@ def LAdicSheaf.strictTowerLevelTwistHomApp (n : ℕ) (U : (SmallEtale B X.obj X.
       map_smul' := fun c x =>
         (zmod_smul_eq_val_nsmul (M := ToType ((strictTowerLevel (LAdicSheaf.twistNegOneTower fX F)
         (LAdicSheaf.twistNegOneTower_isStrict fX F) n).obj.obj U)) c x).trans
-          (zmod_smul_eq_val_nsmul (M := ToType (((SmallEtale.sheafEquiv B X.obj X.property
+          (zmod_smul_eq_val_nsmul (M := ToType (((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).inverse.obj
           (LAdicSheaf.twistNegOneLevel F n)).obj.obj U)) c x).symm }
 
 /-- The identity of sections, to level `n` of the ℓ-adic sheaf of the twisted tower. -/
-def LAdicSheaf.strictTowerLevelTwistInvApp (n : ℕ) (U : (SmallEtale B X.obj X.property)ᵒᵖ) :
-    ((SmallEtale.sheafEquiv B X.obj X.property
+def LAdicSheaf.strictTowerLevelTwistInvApp (n : ℕ) (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) :
+    ((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).inverse.obj
           (LAdicSheaf.twistNegOneLevel F n)).obj.obj U ⟶
       (strictTowerLevel (LAdicSheaf.twistNegOneTower fX F)
         (LAdicSheaf.twistNegOneTower_isStrict fX F) n).obj.obj U :=
-  ModuleCat.ofHom (X := ((SmallEtale.sheafEquiv B X.obj X.property
+  ModuleCat.ofHom (X := ((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).inverse.obj
           (LAdicSheaf.twistNegOneLevel F n)).obj.obj U)
     (Y := (strictTowerLevel (LAdicSheaf.twistNegOneTower fX F)
@@ -414,7 +414,7 @@ def LAdicSheaf.strictTowerLevelTwistInvApp (n : ℕ) (U : (SmallEtale B X.obj X.
     { toFun := fun x => x
       map_add' := fun _ _ => rfl
       map_smul' := fun c x =>
-        (zmod_smul_eq_val_nsmul (M := ToType (((SmallEtale.sheafEquiv B X.obj X.property
+        (zmod_smul_eq_val_nsmul (M := ToType (((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).inverse.obj
           (LAdicSheaf.twistNegOneLevel F n)).obj.obj U)) c x).trans
           (zmod_smul_eq_val_nsmul (M := ToType ((strictTowerLevel (LAdicSheaf.twistNegOneTower fX F)
@@ -426,7 +426,7 @@ def LAdicSheaf.strictTowerLevelTwistInvApp (n : ℕ) (U : (SmallEtale B X.obj X.
 def LAdicSheaf.strictTowerLevelTwistIso (n : ℕ) :
     strictTowerLevel (LAdicSheaf.twistNegOneTower fX F)
         (LAdicSheaf.twistNegOneTower_isStrict fX F) n ≅
-      (SmallEtale.sheafEquiv B X.obj X.property
+      (sheafEquiv B X.obj X.property
           (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).inverse.obj
         (LAdicSheaf.twistNegOneLevel F n) where
   hom := ⟨{ app := LAdicSheaf.strictTowerLevelTwistHomApp fX F n
@@ -441,7 +441,7 @@ variable {F} in
 the site of Stacks 021B. -/
 theorem LAdicSheaf.isFiniteTypeLocallyConstant_strictTowerLevel_twist (hF : F.IsLisse) (n : ℕ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-      (SmallEtale.topology B X.obj X.property)
+      (topology B X.obj X.property)
       (strictTowerLevel (LAdicSheaf.twistNegOneTower fX F)
         (LAdicSheaf.twistNegOneTower_isStrict fX F) n) := by
   have : ∀ U : X.obj.Etale, HasWeakSheafify (X.obj.smallEtaleTopology.over U)
@@ -450,11 +450,11 @@ theorem LAdicSheaf.isFiniteTypeLocallyConstant_strictTowerLevel_twist (hF : F.Is
       X.obj.smallEtaleTopology (ZMod (ℓ ^ (n + 1))) U
     inferInstance
   have h1 := LAdicSheaf.isFiniteTypeLocallyConstant_level_of_isLisse F hF n
-  have h2 := (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B X
+  have h2 := (isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B X
     (ZMod (ℓ ^ (n + 1))) (F.level n)).2 h1
   have h3 := Stacks.Kummer.isFiniteTypeLocallyConstant_twistNegOneModule.{u, 0} fX (ℓ ^ (n + 1))
     _ h2
-  have h4 := (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B X
+  have h4 := (isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B X
     (ZMod (ℓ ^ (n + 1))) (LAdicSheaf.twistNegOneLevel F n)).2 h3
   exact Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.of_iso _ _
     (LAdicSheaf.strictTowerLevelTwistIso fX F n).symm h4
@@ -466,7 +466,7 @@ is invertible: the ℓ-adic sheaf of the strict tower `n ↦ 𝓗om(μ_{ℓⁿ�
 def LAdicSheaf.twistNegOne (hF : F.IsLisse) : LAdicSheaf.{u, u + 1} B X ℓ :=
   LAdicSheaf.ofStrictTower (LAdicSheaf.twistNegOneTower fX F)
     (LAdicSheaf.twistNegOneTower_isStrict fX F) (fun n =>
-      isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B X _ _
+      AlgebraicGeometry.isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B X _ _
         (LAdicSheaf.isFiniteTypeLocallyConstant_strictTowerLevel_twist fX hF n))
 
 variable {F} in

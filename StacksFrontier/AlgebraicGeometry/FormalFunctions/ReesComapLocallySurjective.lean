@@ -333,7 +333,7 @@ theorem isLocallySurjective_reesComapPullbackHom :
     CategoryTheory.Sheaf.IsLocallySurjective (reesComapPullbackHom g K).right := by
   refine ⟨fun {W} s => ?_⟩
   refine (Opens.grothendieckTopology (Z : TopCat)).superset_covering
-      ((Sieve.generate_le_iff _ _).2 ?_) (generate_affineOpensPresieve_mem Z W)
+      ((Sieve.generate_le_iff _ _).2 ?_) (AlgebraicGeometry.generate_affineOpensPresieve_mem Z W)
   intro V i hV
   exact surjective_reesComapPullbackHom_right_app_of_isAffineOpen g K hV
     (ConcreteCategory.hom ((reesAlgebraSheaf (K.comap g)).right.obj.map i.op) s)
@@ -383,7 +383,7 @@ theorem isCohomologyReesFiniteOfGradedModule_of_isCoherent [IsNoetherianRing A]
     (hqc : ∀ n : ℤ, (pieceModule M n).IsQuasicoherent)
     (hft : M.IsFiniteType)
     (hneg : ∀ n : ℤ, n < 0 → IsZero (M.piece n : X.left.Modules))
-    (F' : (reesRelativeSpec I X).left.Modules) [F'.IsCoherent]
+    (F' : (reesRelativeSpec I X).left.Modules) [(Root.SheafOfModules.IsCoherent F')]
     (cmp :
       letI := gradedCohomologySumModuleRees I X M p hneg
       gradedCohomologySum M p ≃ₗ[↥(reesAlgebra I)]

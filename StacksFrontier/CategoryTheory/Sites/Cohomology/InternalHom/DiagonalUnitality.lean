@@ -46,14 +46,16 @@ by restriction along `g` and evaluation at the unit section, is that isomorphism
 * [Stacks Project, Section 20.48 (Tag 06YM)](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 open Stacks.SheafOfModules.Tensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
   curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
@@ -315,3 +317,4 @@ theorem diagonalMap_comp_homMap_comp_homMap_comp_structureSheafHomEvaluation
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

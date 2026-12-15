@@ -41,51 +41,51 @@ universe u
 
 namespace Stacks.EtaleCohomology.SmoothBaseChange
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
-  (f : X ⟶ S) (x : GeometricPoint X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+  (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X)
 
 /-- **The geometric point of `X ×_S Spec 𝒪^{sh}_{S,f(x)}` determined by `x`** and the canonical
 geometric point of the strict henselization. -/
 def strictHenselizationBaseChangePoint :
-    GeometricPoint (pullback f (strictHenselizationToBase B S hS (x.map f))) :=
-  ⟨x.residueField, pullback.lift x.hom (geometricPointToStrictHenselization B S hS (x.map f))
-    (geometricPointToStrictHenselization_comp B S hS (x.map f)).symm⟩
+    AlgebraicGeometry.GeometricPoint (pullback f (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))) :=
+  ⟨x.residueField, pullback.lift x.hom (AlgebraicGeometry.geometricPointToStrictHenselization B S hS (x.map f))
+    (AlgebraicGeometry.geometricPointToStrictHenselization_comp B S hS (x.map f)).symm⟩
 
 include hX in
 /-- The base change `X ×_S Spec 𝒪^{sh}_{S,f(x)}` is contained in the big étale site. -/
 theorem contains_strictHenselizationBaseChange :
-    B.Contains (pullback f (strictHenselizationToBase B S hS (x.map f))) :=
-  Scheme.size_pullback_lt _ _ hX (contains_strictHenselization B S hS (x.map f))
+    B.Contains (pullback f (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))) :=
+  AlgebraicGeometry.Scheme.size_pullback_lt _ _ hX (AlgebraicGeometry.contains_strictHenselization B S hS (x.map f))
 
 /-- **The square of étale local rings of the base change to the strict henselization is a
 pushout** (Stacks 0GIP (2)): `Spec 𝒪^{sh}_{S,f(x)}` is the limit of the affine étale
 neighbourhoods of `f(x)`, which are étale, hence locally of finite type and locally
 quasi-finite, over `S`, with affine transition morphisms. -/
 theorem isPushout_strictHenselizationBaseChange :
-    IsPushout (CommRingCat.ofHom (baseChangeEtaleLocalRingHom B hS
-        (contains_strictHenselization B S hS (x.map f))
-        (IsPullback.of_hasPullback f (strictHenselizationToBase B S hS (x.map f)))
+    IsPushout (CommRingCat.ofHom (AlgebraicGeometry.baseChangeEtaleLocalRingHom B hS
+        (AlgebraicGeometry.contains_strictHenselization B S hS (x.map f))
+        (IsPullback.of_hasPullback f (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)))
         (strictHenselizationBaseChangePoint B hS f x)))
-      (CommRingCat.ofHom (etaleLocalRingHom B hX hS f
+      (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHom B hX hS f
         ((strictHenselizationBaseChangePoint B hS f x).map (pullback.fst _ _))))
-      (CommRingCat.ofHom (etaleLocalRingHom B (contains_strictHenselizationBaseChange B hX hS f x)
-        (contains_strictHenselization B S hS (x.map f)) (pullback.snd _ _)
+      (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHom B (contains_strictHenselizationBaseChange B hX hS f x)
+        (AlgebraicGeometry.contains_strictHenselization B S hS (x.map f)) (pullback.snd _ _)
         (strictHenselizationBaseChangePoint B hS f x)))
-      (CommRingCat.ofHom (etaleLocalRingHom B (contains_strictHenselizationBaseChange B hX hS f x)
+      (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHom B (contains_strictHenselizationBaseChange B hX hS f x)
         hX (pullback.fst _ _) (strictHenselizationBaseChangePoint B hS f x))) := by
   let s := x.map f
-  let p : ∀ a : etaleNeighborhoodAffineIndex B S hS s,
-      (etaleNeighborhoodAffineDiagram B S hS s).obj a ⟶ S :=
-    fun a => B.inclusion.map ((etaleNeighborhoodAffineInclusion B S hS s).obj a).obj.obj.hom
+  let p : ∀ a : AlgebraicGeometry.etaleNeighborhoodAffineIndex B S hS s,
+      (AlgebraicGeometry.etaleNeighborhoodAffineDiagram B S hS s).obj a ⟶ S :=
+    fun a => B.inclusion.map ((AlgebraicGeometry.etaleNeighborhoodAffineInclusion B S hS s).obj a).obj.obj.hom
   have : ∀ a, LocallyOfFiniteType (p a) := fun a => inferInstance
-  have : ∀ a, LocallyQuasiFinite (p a) := fun a => (locallyQuasiFinite_of_etale (p a)).2
-  exact isPushout_etaleLocalRingHom_of_limit B hX hS
-    (strictHenselizationAffineConeIsLimit B S hS s)
-    (contains_strictHenselization B S hS s) (contains_strictHenselizationBaseChange B hX hS f x)
-    (IsPullback.of_hasPullback f (strictHenselizationToBase B S hS s)) p
-    (strictHenselizationAffineCone_π_comp_hom_eq B S hS s)
+  have : ∀ a, LocallyQuasiFinite (p a) := fun a => (AlgebraicGeometry.locallyQuasiFinite_of_etale (p a)).2
+  exact AlgebraicGeometry.isPushout_etaleLocalRingHom_of_limit B hX hS
+    (AlgebraicGeometry.strictHenselizationAffineConeIsLimit B S hS s)
+    (AlgebraicGeometry.contains_strictHenselization B S hS s) (contains_strictHenselizationBaseChange B hX hS f x)
+    (IsPullback.of_hasPullback f (AlgebraicGeometry.strictHenselizationToBase B S hS s)) p
+    (AlgebraicGeometry.strictHenselizationAffineCone_π_comp_hom_eq B S hS s)
     (fun {i j} a => (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map
-      ((etaleNeighborhoodAffineInclusion B S hS s).map a).hom.hom.w))
+      ((AlgebraicGeometry.etaleNeighborhoodAffineInclusion B S hS s).map a).hom.hom.w))
     (strictHenselizationBaseChangePoint B hS f x)
 
 /-! ### The strict henselizations of the base agree -/
@@ -96,26 +96,26 @@ variable {B} {hS}
 
 /-- Transport of strict henselizations along an equality of geometric points lies over the
 base. -/
-theorem eqToHom_strictHenselizationToBase {a b : GeometricPoint S} (e : a = b) :
-    eqToHom (congrArg (strictHenselization B S hS) e) ≫ strictHenselizationToBase B S hS b =
-      strictHenselizationToBase B S hS a := by
+theorem eqToHom_strictHenselizationToBase {a b : AlgebraicGeometry.GeometricPoint S} (e : a = b) :
+    eqToHom (congrArg (AlgebraicGeometry.strictHenselization B S hS) e) ≫ AlgebraicGeometry.strictHenselizationToBase B S hS b =
+      AlgebraicGeometry.strictHenselizationToBase B S hS a := by
   subst e
   simp
 
 /-- Transport of strict henselizations along an equality of geometric points carries the
 canonical geometric point to the canonical geometric point. -/
-theorem geometricPointToStrictHenselization_eqToHom {a b : GeometricPoint S} (e : a = b) :
-    geometricPointToStrictHenselization B S hS a ≫
-        eqToHom (congrArg (strictHenselization B S hS) e) =
-      eqToHom (by rw [e]) ≫ geometricPointToStrictHenselization B S hS b := by
+theorem geometricPointToStrictHenselization_eqToHom {a b : AlgebraicGeometry.GeometricPoint S} (e : a = b) :
+    AlgebraicGeometry.geometricPointToStrictHenselization B S hS a ≫
+        eqToHom (congrArg (AlgebraicGeometry.strictHenselization B S hS) e) =
+      eqToHom (by rw [e]) ≫ AlgebraicGeometry.geometricPointToStrictHenselization B S hS b := by
   subst e
   simp
 
 /-- Invertibility of the spectrum of a transported homomorphism of étale local rings does not
 depend on the transport. -/
 theorem isIso_SpecMap_etaleLocalRingHomCongr_iff {T : Type u} [CommRing T]
-    {a b : GeometricPoint S} (e : a = b) (φ : ↥(etaleLocalRing B S hS a) →+* T) :
-    IsIso (Spec.map (CommRingCat.ofHom (etaleLocalRingHomCongr B hS e φ))) ↔
+    {a b : AlgebraicGeometry.GeometricPoint S} (e : a = b) (φ : ↥(AlgebraicGeometry.etaleLocalRing B S hS a) →+* T) :
+    IsIso (Spec.map (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHomCongr B hS e φ))) ↔
       IsIso (Spec.map (CommRingCat.ofHom φ)) := by
   subst e
   rfl
@@ -125,34 +125,34 @@ end Iso
 /-- **The strict henselization of the base change at `x₁` is the strict henselization of the base
 at `f(x)`.** The induced morphism of strict henselizations of the bases is an isomorphism. -/
 theorem isIso_baseChangeStrictHenselizationMap :
-    IsIso (baseChangeStrictHenselizationMap B hS (contains_strictHenselization B S hS (x.map f))
-      (IsPullback.of_hasPullback f (strictHenselizationToBase B S hS (x.map f)))
+    IsIso (AlgebraicGeometry.baseChangeStrictHenselizationMap B hS (AlgebraicGeometry.contains_strictHenselization B S hS (x.map f))
+      (IsPullback.of_hasPullback f (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)))
       (strictHenselizationBaseChangePoint B hS f x)) := by
   let s := x.map f
-  let π := strictHenselizationToBase B S hS s
-  let hS₁ := contains_strictHenselization B S hS s
+  let π := AlgebraicGeometry.strictHenselizationToBase B S hS s
+  let hS₁ := AlgebraicGeometry.contains_strictHenselization B S hS s
   let σ := (strictHenselizationBaseChangePoint B hS f x).map (pullback.snd f π)
-  have hσ : σ.hom = geometricPointToStrictHenselization B S hS s := pullback.lift_snd _ _ _
+  have hσ : σ.hom = AlgebraicGeometry.geometricPointToStrictHenselization B S hS s := pullback.lift_snd _ _ _
   have e : σ.map π = s :=
-    congrArg (fun m : Spec (.of x.residueField) ⟶ S => GeometricPoint.mk x.residueField m)
-      (hσ ▸ geometricPointToStrictHenselization_comp B S hS s)
-  have hθ : IsIso (strictHenselizationToBase B _ hS₁ σ) := by
-    refine isIso_strictHenselizationToBase_of_strictlyHenselian B _ hS₁ σ ?_
+    congrArg (fun m : Spec (.of x.residueField) ⟶ S => AlgebraicGeometry.GeometricPoint.mk x.residueField m)
+      (hσ ▸ AlgebraicGeometry.geometricPointToStrictHenselization_comp B S hS s)
+  have hθ : IsIso (AlgebraicGeometry.strictHenselizationToBase B _ hS₁ σ) := by
+    refine AlgebraicGeometry.isIso_strictHenselizationToBase_of_strictlyHenselian B _ hS₁ σ ?_
     change σ.hom default = _
     rw [hσ]
-    exact geometricPointToStrictHenselization_base_default B S hS s
-  have hsq : strictHenselizationSquareMap B hS₁ hS π σ =
-      strictHenselizationToBase B _ hS₁ σ ≫
-        eqToHom (congrArg (strictHenselization B S hS) e.symm) := by
-    refine (existsUnique_strictHenselizationSquareMap B hS₁ hS π σ).unique
-      ⟨strictHenselizationSquareMap_comp B hS₁ hS π σ,
-        geometricPointToStrictHenselization_strictHenselizationSquareMap B hS₁ hS π σ⟩ ⟨?_, ?_⟩
+    exact AlgebraicGeometry.geometricPointToStrictHenselization_base_default B S hS s
+  have hsq : AlgebraicGeometry.strictHenselizationSquareMap B hS₁ hS π σ =
+      AlgebraicGeometry.strictHenselizationToBase B _ hS₁ σ ≫
+        eqToHom (congrArg (AlgebraicGeometry.strictHenselization B S hS) e.symm) := by
+    refine (AlgebraicGeometry.existsUnique_strictHenselizationSquareMap B hS₁ hS π σ).unique
+      ⟨AlgebraicGeometry.strictHenselizationSquareMap_comp B hS₁ hS π σ,
+        AlgebraicGeometry.geometricPointToStrictHenselization_strictHenselizationSquareMap B hS₁ hS π σ⟩ ⟨?_, ?_⟩
     · rw [Category.assoc, eqToHom_strictHenselizationToBase e.symm]
-    · rw [← Category.assoc, geometricPointToStrictHenselization_comp, hσ]
+    · rw [← Category.assoc, AlgebraicGeometry.geometricPointToStrictHenselization_comp, hσ]
       exact (geometricPointToStrictHenselization_eqToHom (B := B) (hS := hS) e.symm).trans
-        ((congrArg (· ≫ geometricPointToStrictHenselization B S hS (σ.map π))
+        ((congrArg (· ≫ AlgebraicGeometry.geometricPointToStrictHenselization B S hS (σ.map π))
           (eqToHom_refl _ _)).trans (Category.id_comp _))
-  have : IsIso (strictHenselizationSquareMap B hS₁ hS π σ) := by
+  have : IsIso (AlgebraicGeometry.strictHenselizationSquareMap B hS₁ hS π σ) := by
     rw [hsq]
     infer_instance
   exact (isIso_SpecMap_etaleLocalRingHomCongr_iff _ _).2 this

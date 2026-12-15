@@ -27,15 +27,17 @@ intersections `W_i ∩ W_j ∩ W_k` and hence the scheme-theoretic density of `V
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeMerge
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section TwoCover
 
@@ -83,7 +85,7 @@ lemma isHomLift_twoCoverComponent (a : (fibredCategory B S hS Z).val.obj)
 instance isIso_twoCoverComponent (a : (fibredCategory B S hS Z).val.obj)
     (hi : a.fiber.as ∈ U₀.obj (op a.base)) (hj : a.fiber.as ∈ U₁.obj (op a.base)) :
     IsIso (twoCoverComponent U₀ U₁ h₀ h₁ h₀₁ y₀ y₁ e a hi hj) :=
-  Functor.IsFiberedInGroupoids.isIso_of_isHomLift_id 𝒳.val.isFiberedInGroupoids _
+  CategoryTheory.Functor.IsFiberedInGroupoids.isIso_of_isHomLift_id 𝒳.val.isFiberedInGroupoids _
     (isHomLift_twoCoverComponent U₀ U₁ h₀ h₁ h₀₁ y₀ y₁ e a hi hj)
 
 /-- The transition morphisms of the two-member family: identities, `e` and its inverse. -/
@@ -152,3 +154,4 @@ theorem exists_hom_of_twoCover {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeMerge
 
 end
+end Stacks

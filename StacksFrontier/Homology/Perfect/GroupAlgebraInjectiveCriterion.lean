@@ -38,7 +38,8 @@ proved in Step 7 of the proof of [Stacks, Tag 03UG]: the cocycle condition is th
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w
 
@@ -113,3 +114,4 @@ theorem isPerfect_of_injective_of_cocycle_zmod
     (isPerfect_of_projective_of_finite_homology (J.truncLE c) a c hproj hfE)
 
 end StacksDraft.Perfect
+end Stacks

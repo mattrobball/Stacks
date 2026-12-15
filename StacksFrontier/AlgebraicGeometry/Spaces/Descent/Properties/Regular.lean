@@ -51,47 +51,49 @@ from `AlgebraicGeometry.isRegular_isLocal_etale` and
 * [Stacks Project, Tag 06MK](https://stacks.math.columbia.edu/tag/06MK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Regularity passes from the source of a flat surjective morphism of algebraic spaces over
 `S` to its target, provided the target is locally Noetherian. -/
 theorem hasEtaleLocalProperty_isRegular_of_isSurjective_of_isFlat
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y)
     (hflat : IsFlat B S hS f)
     (hsurj : IsSurjective B S hS f)
-    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T)) :
-    HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsRegular T) := by
+    (hYnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
+    HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) := by
   let T := BigFppfOver.toScheme B S hS
   have hXall :=
-    (exists_atlas_iff_forall_etale B S hS X (fun Z : Scheme.{u} => IsRegular Z) hX).mp hreg
+    (exists_atlas_iff_forall_etale B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => IsRegular Z) hX).mp hreg
   have hYnoethAll :=
     (exists_atlas_iff_forall_etale B S hS Y
-      (fun Z : Scheme.{u} => IsLocallyNoetherian Z) hY).mp hYnoeth
+      (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z) hY).mp hYnoeth
   refine (exists_atlas_iff_forall_etale B S hS Y
-    (fun Z : Scheme.{u} => IsRegular Z) hY).mpr ?_
+    (fun Z : AlgebraicGeometry.Scheme.{u} => IsRegular Z) hY).mpr ?_
   intro V b hb
   obtain ⟨U, a, h, haE, hcomm, -, hhsurj⟩ :=
     exists_etale_chart_square_over B S hS hX hY f V b hb
-  have hhSurj : Surjective (T.map h) := hhsurj hsurj
-  have hhFlat : Flat (T.map h) := hflat U V a b h haE hb hcomm
-  have hVnoeth : IsLocallyNoetherian (T.obj V) := hYnoethAll V b hb
+  have hhSurj : AlgebraicGeometry.Surjective (T.map h) := hhsurj hsurj
+  have hhFlat : AlgebraicGeometry.Flat (T.map h) := hflat U V a b h haE hb hcomm
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian (T.obj V) := hYnoethAll V b hb
   refine ((isRegular_tfae (T.obj V)).out 1 2 rfl rfl).mpr ⟨hVnoeth, fun y => ?_⟩
   obtain ⟨x, hxy⟩ := hhSurj.surj y
   let R := (T.obj V).presheaf.stalk ((T.map h).base x)
   let Q := (T.obj U).presheaf.stalk x
   let _ : Algebra R Q := ((T.map h).stalkMap x).hom.toAlgebra
-  let _ : Module.Flat R Q := RingHom.flat_algebraMap_iff.mpr (Flat.stalkMap (T.map h) x)
+  let _ : Module.Flat R Q := RingHom.flat_algebraMap_iff.mpr (AlgebraicGeometry.Flat.stalkMap (T.map h) x)
   let _ : IsLocalHom (algebraMap R Q) := (T.map h).toLRSHom.prop x
   let _ : IsRegularLocalRing Q :=
     (((isRegular_tfae (T.obj U)).out 1 2 rfl rfl).mp (hXall U a haE)).2 x
@@ -107,7 +109,7 @@ Noetherianity of the source; Stacks 06MJ carries that to the target, and
   stacks 06QN "the same statement in the descent chapter",
   sga "1 I 9.2" "converse (X reg ⇒ Y reg)"]
 theorem hasEtaleLocalProperty_isRegular_of_isSurjective_of_isFlat_of_isLocallyOfFinitePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -115,11 +117,11 @@ theorem hasEtaleLocalProperty_isRegular_of_isSurjective_of_isFlat_of_isLocallyOf
     (hfp : IsLocallyOfFinitePresentation B S hS f)
     (hflat : IsFlat B S hS f)
     (hsurj : IsSurjective B S hS f)
-    (hreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T)) :
-    HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsRegular T) := by
+    (hreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
+    HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) := by
   obtain ⟨A, a, haSurj, haEtale, haReg⟩ := hreg
   have hXnoeth : HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     ⟨A, a, haSurj, haEtale,
       (((isRegular_tfae ((BigFppfOver.toScheme B S hS).obj A)).out 1 2 rfl rfl).mp haReg).1⟩
   exact hasEtaleLocalProperty_isRegular_of_isSurjective_of_isFlat B S hS hX hY f hflat hsurj
@@ -130,3 +132,4 @@ theorem hasEtaleLocalProperty_isRegular_of_isSurjective_of_isFlat_of_isLocallyOf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

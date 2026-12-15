@@ -49,32 +49,32 @@ attribute [local instance] HasDerivedCategory.standard
 /-- The morphism `Spec(𝒪^{sh}_{X,x̄}) ×_S T ⟶ Spec(𝒪^{sh}_{S,s̄}) ×_S T` induced by the canonical
 morphism of strict henselizations, for `f : X ⟶ S`, `g : T ⟶ S` and a geometric point `x̄` of `X`
 with image `s̄`. -/
-def strictHenselizationBaseChangeMap (B : BigEtaleSite.{u}) {X S T : Scheme.{u}}
-    (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (g : T ⟶ S) (x : GeometricPoint X) :
-    pullback (strictHenselizationToBase B X hX x ≫ f) g ⟶
-      pullback (strictHenselizationToBase B S hS (x.map f)) g :=
-  pullback.map _ _ _ _ (strictHenselizationSquareMap B hX hS f x) (𝟙 T) (𝟙 S)
-    (by rw [Category.comp_id, strictHenselizationSquareMap_comp]) (by simp)
+def strictHenselizationBaseChangeMap (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S T : Scheme.{u}}
+    (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (g : T ⟶ S) (x : AlgebraicGeometry.GeometricPoint X) :
+    Limits.pullback (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) g ⟶
+      Limits.pullback (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g :=
+  pullback.map _ _ _ _ (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) (𝟙 T) (𝟙 S)
+    (by rw [Category.comp_id, AlgebraicGeometry.strictHenselizationSquareMap_comp]) (by simp)
 
 /-- **The statement of Stacks 0EZU.** For a cartesian square of schemes with `g` quasi-compact and
 quasi-separated, an abelian sheaf `F` on `T_étale` and `q : ℕ`, the base change map
 `f⁻¹ R^q g_* F ⟶ R^q h_* e⁻¹ F` is an isomorphism if and only if, for every geometric point `x̄`
 of `X` with image `s̄`, the canonical map
 `H^q(Spec(𝒪^{sh}_{S,s̄}) ×_S T, F) ⟶ H^q(Spec(𝒪^{sh}_{X,x̄}) ×_S T, F)` is an isomorphism. -/
-def StrictHenselizationBaseChangeCriterion (B : BigEtaleSite.{u}) : Prop :=
+def StrictHenselizationBaseChangeCriterion (B : AlgebraicGeometry.BigEtaleSite.{u}) : Prop :=
   ∀ ⦃X Y S T : Scheme.{u}⦄ (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (h : Y ⟶ X)
     (e : Y ⟶ T) (g : T ⟶ S) (sq : IsPullback h e f g) [QuasiCompact g] [QuasiSeparated g]
     (F : Sheaf (smallEtaleTopology T) Ab.{u + 1}) (q : ℕ),
-    (∀ x : GeometricPoint X,
+    (∀ x : AlgebraicGeometry.GeometricPoint X,
       letI := smallEtaleGlobalSectionsAb_hasRightDerivedFunctor
-        (pullback (strictHenselizationToBase B S hS (x.map f)) g)
+        (Limits.pullback (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g)
       letI := smallEtaleGlobalSectionsAb_hasRightDerivedFunctor
-        (pullback (strictHenselizationToBase B X hX x ≫ f) g)
+        (Limits.pullback (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) g)
       IsIso ((DerivedCategory.homologyFunctor Ab.{u + 1} (q : ℤ)).map
         ((smallEtaleDerivedGlobalSectionsRestriction
           (strictHenselizationBaseChangeMap B hX hS f g x)).app
           ((smallEtaleDerivedPullbackAb
-            (pullback.snd (strictHenselizationToBase B S hS (x.map f)) g)).obj
+            (pullback.snd (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g)).obj
             ((DerivedCategory.singleFunctor (Sheaf (smallEtaleTopology T) Ab.{u + 1}) 0).obj
               F))))) ↔
       IsIso ((higherBaseChangeMapAb f g h e sq.w q).app F)

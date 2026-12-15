@@ -50,7 +50,7 @@ in the `AlgebraicGeometry.Scheme.Modules.restrictFunctor` spelling, and at `W.ι
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ModuleLimits
 open Stacks.Cohomology.DerivedOpenImmersion
 open Stacks.Cohomology.SupportedComplexes

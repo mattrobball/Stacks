@@ -53,9 +53,10 @@ open.
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids Stacks.Morphisms AlgebraicGeometry.GroupoidScheme
 
 noncomputable section
@@ -63,22 +64,23 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The finite flat quotient of an affine groupoid scheme: for a groupoid scheme over `S` with
 affine object and arrow schemes, finite locally free source and target maps and an equivalence
 relation for its pre-relation, the invariant spectrum, with its canonical projection, as a
 finite flat quotient in the sense of `Stacks.Groupoids.FiniteFlatQuotient`. -/
 @[sga "3 V 4.1" "special case"]
-def affineFiniteFlatQuotient {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [IsAffine G.arrows.left]
+def affineFiniteFlatQuotient {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     [IsEquivalenceRelation G.target G.source] : FiniteFlatQuotient G where
   space := quotientOver G
   quotientMap := quotientProjection G
   finiteLocallyFree := objectsToInvariantSpectrum_isFiniteLocallyFree G
   surjective := by
-    change Surjective (objectsToInvariantSpectrum G)
-    exact (surjective_iff _).2 (surjective_objectsToInvariantSpectrum G)
+    change AlgebraicGeometry.Surjective (objectsToInvariantSpectrum G)
+    exact (AlgebraicGeometry.surjective_iff _).2 (surjective_objectsToInvariantSpectrum G)
   kernelPair :=
     (isPullback_objectsToInvariantSpectrum G).of_map (Over.forget S)
       (Over.OverMorphism.ext (isPullback_objectsToInvariantSpectrum G).w)
@@ -92,30 +94,30 @@ def affineFiniteFlatQuotient {S : Scheme.{u}} (G : GroupoidScheme S)
 /-- A groupoid scheme with affine object and arrow schemes, finite locally free source and
 target maps and an equivalence relation for its pre-relation has a finite flat quotient. -/
 @[sga "3 V 4.1" "special case"]
-theorem nonempty_finiteFlatQuotient_of_isAffine {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [IsAffine G.arrows.left]
+theorem nonempty_finiteFlatQuotient_of_isAffine {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     [IsEquivalenceRelation G.target G.source] : Nonempty (FiniteFlatQuotient G) :=
   ⟨affineFiniteFlatQuotient G⟩
 
 /-- The size of the affine quotient `AlgebraicGeometry.quotientOver G` is at most the size of
 the object scheme. -/
-theorem size_quotientOver_le {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [IsAffine G.arrows.left]
+theorem size_quotientOver_le {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     [IsEquivalenceRelation G.target G.source] :
-    (quotientOver G).left.size ≤ G.objects.left.size := by
-  rw [show (quotientOver G).left = Spec (.of (invariantRing G)) from rfl,
+    (AlgebraicGeometry.Scheme.size (quotientOver G).left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) := by
+  rw [show (quotientOver G).left = AlgebraicGeometry.Spec (.of (invariantRing G)) from rfl,
     Scheme.size_of_isAffine, Scheme.size_of_isAffine G.objects.left]
   refine max_le_max le_rfl ?_
-  calc Cardinal.mk Γ(Spec (.of (invariantRing G)), ⊤) = Cardinal.mk (invariantRing G) :=
+  calc Cardinal.mk Γ(AlgebraicGeometry.Spec (.of (invariantRing G)), ⊤) = Cardinal.mk (invariantRing G) :=
         Cardinal.mk_congr
-          ((Scheme.ΓSpecIso (.of (invariantRing G))).commRingCatIsoToRingEquiv).toEquiv
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (invariantRing G))).commRingCatIsoToRingEquiv).toEquiv
     _ ≤ Cardinal.mk Γ(G.objects.left, ⊤) := Cardinal.mk_le_of_injective Subtype.val_injective
 
 /-- If the object scheme belongs to a big fppf site, so does the affine quotient. -/
-theorem contains_quotientOver {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [IsAffine G.arrows.left]
+theorem contains_quotientOver {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     [IsEquivalenceRelation G.target G.source] (B : BigFppfSite.{u})
     (hU : B.Contains G.objects.left) : B.Contains (quotientOver G).left :=
@@ -125,33 +127,33 @@ namespace Space
 
 /-- The ring of invariant functions of a finite locally free equivalence relation on an affine
 scheme with at most one point whose functions form a domain is a field. -/
-theorem isField_invariantRing {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.objects.left] [IsAffine G.arrows.left]
+theorem isField_invariantRing {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     [IsEquivalenceRelation G.target G.source]
     (hdom : IsDomain Γ(G.objects.left, ⊤)) (hsub : Subsingleton ↥G.objects.left) :
     IsField (invariantRing G) := by
   have _ : IsDomain Γ(G.objects.left, ⊤) := hdom
-  have h2 : Subsingleton ↥(Spec (CommRingCat.of (invariantRing G))) :=
+  have h2 : Subsingleton ↥(AlgebraicGeometry.Spec (CommRingCat.of (invariantRing G))) :=
     (surjective_objectsToInvariantSpectrum G).subsingleton
   exact PrimeSpectrum.subsingleton_iff_isField_of_isReduced.mp ⟨fun a b ↦ h2.elim a b⟩
 
 end Space
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
 
 /-- The restriction of `G` along an open immersion with affine source and invariant image has a
 finite flat quotient whose quotient scheme has size at most that of the source. -/
 private theorem exists_finiteFlatQuotient_size_le_of_restriction
     (R : GroupoidScheme.Restriction G g)
-    [IsOpenImmersion g.left] [IsAffine U'.left] [IsFiniteLocallyFree G.source.left]
+    [AlgebraicGeometry.IsOpenImmersion g.left] [AlgebraicGeometry.IsAffine U'.left] [IsFiniteLocallyFree G.source.left]
     [IsEquivalenceRelation G.target G.source]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
-    ∃ Q : FiniteFlatQuotient R.groupoid, Q.space.left.size ≤ U'.left.size := by
+    ∃ Q : FiniteFlatQuotient R.groupoid, (AlgebraicGeometry.Scheme.size Q.space.left) ≤ (AlgebraicGeometry.Scheme.size U'.left) := by
   have hobj : R.groupoid.objects.left = U'.left := congrArg Over.left R.objects_eq
-  have _ : IsAffine R.groupoid.objects.left := by rw [hobj]; infer_instance
-  have _ : IsAffine R.groupoid.arrows.left := restriction_isAffine_arrows G g R hinv
+  have _ : AlgebraicGeometry.IsAffine R.groupoid.objects.left := by rw [hobj]; infer_instance
+  have _ : AlgebraicGeometry.IsAffine R.groupoid.arrows.left := restriction_isAffine_arrows G g R hinv
   have _ : IsFiniteLocallyFree R.groupoid.source.left :=
     restriction_source_isFiniteLocallyFree G g R hinv
   have _ : IsFiniteLocallyFree R.groupoid.target.left :=
@@ -166,7 +168,7 @@ whose image is invariant: every arrow whose source lies in the image has its tar
 Then any groupoid scheme realizing the restriction of `G` along `g` has a finite flat
 quotient. -/
 theorem nonempty_finiteFlatQuotient_restriction (R : GroupoidScheme.Restriction G g)
-    [IsOpenImmersion g.left] [IsAffine U'.left] [IsFiniteLocallyFree G.source.left]
+    [AlgebraicGeometry.IsOpenImmersion g.left] [AlgebraicGeometry.IsAffine U'.left] [IsFiniteLocallyFree G.source.left]
     [IsEquivalenceRelation G.target G.source]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
@@ -176,7 +178,7 @@ theorem nonempty_finiteFlatQuotient_restriction (R : GroupoidScheme.Restriction 
 /-- The conclusion of `AlgebraicGeometry.nonempty_finiteFlatQuotient_restriction` for an open
 immersion with affine source whose image is an `R`-invariant open `V` of `U`. -/
 theorem nonempty_finiteFlatQuotient_restriction_of_isInvariantOpen
-    (R : GroupoidScheme.Restriction G g) [IsOpenImmersion g.left] [IsAffine U'.left]
+    (R : GroupoidScheme.Restriction G g) [AlgebraicGeometry.IsOpenImmersion g.left] [AlgebraicGeometry.IsAffine U'.left]
     [IsFiniteLocallyFree G.source.left] [IsEquivalenceRelation G.target G.source]
     {V : G.objects.left.Opens} (hV : IsInvariantOpen G V)
     (hg : Set.range g.left.base = (V : Set G.objects.left)) :
@@ -188,11 +190,11 @@ theorem nonempty_finiteFlatQuotient_restriction_of_isInvariantOpen
 finite flat quotient of the restriction can be chosen with quotient scheme of size at most that
 of `U'`. -/
 theorem exists_finiteFlatQuotient_restriction_size_le (R : GroupoidScheme.Restriction G g)
-    [IsOpenImmersion g.left] [IsAffine U'.left] [IsFiniteLocallyFree G.source.left]
+    [AlgebraicGeometry.IsOpenImmersion g.left] [AlgebraicGeometry.IsAffine U'.left] [IsFiniteLocallyFree G.source.left]
     [IsEquivalenceRelation G.target G.source]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
-    ∃ Q : FiniteFlatQuotient R.groupoid, Q.space.left.size ≤ U'.left.size :=
+    ∃ Q : FiniteFlatQuotient R.groupoid, (AlgebraicGeometry.Scheme.size Q.space.left) ≤ (AlgebraicGeometry.Scheme.size U'.left) :=
   exists_finiteFlatQuotient_size_le_of_restriction G g R hinv
 
 end AlgebraicGeometry
@@ -200,3 +202,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

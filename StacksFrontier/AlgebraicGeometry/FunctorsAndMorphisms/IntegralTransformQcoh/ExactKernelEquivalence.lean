@@ -29,10 +29,11 @@ arbitrary direct sums ([Stacks, Tag 0FZH]).
 * [Stacks Project, Tag 0FZH](https://stacks.math.columbia.edu/tag/0FZH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -46,7 +47,7 @@ transform of a kernel which is flat over `X` and has no positive higher direct i
 theorem exists_integralTransformExactKernel_iso
     (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left)
     (hF : exactLinearCoproductFunctor R X Y F) :
-    ∃ K : Scheme.QuasicoherentModules (pullback X.hom Y.hom),
+    ∃ K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom),
       integralTransformExactKernel R X Y K ∧
         Nonempty (F ≅ quasicoherentIntegralTransform R X Y K) := by
   have hF'' := exactLinearCoproductFunctor_le_rightExactLinearCoproductFunctor R X Y F hF
@@ -104,3 +105,4 @@ theorem integralTransformExactQcohEquivalence_functor_obj_obj
 end AlgebraicGeometry
 
 end
+end Stacks

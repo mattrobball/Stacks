@@ -80,7 +80,7 @@ theorem isIso_residueFieldMap_of_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- A birational morphism of integral schemes is an isomorphism on stalks at the generic point. -/
 private theorem isIso_stalkMap_genericPoint_of_isBirational {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsIntegral X] (hf : IsBirational f) : IsIso (f.stalkMap (genericPoint X)) :=
+    [AlgebraicGeometry.IsIntegral X] (hf : AlgebraicGeometry.IsBirational f) : IsIso (f.stalkMap (genericPoint X)) :=
   hf.2 _ (by rw [genericPoints_eq_singleton]; exact Set.mem_singleton _)
 
 /-- **A birational dominant morphism of integral schemes induces an isomorphism of function
@@ -88,8 +88,8 @@ fields.** The extension is the stalk map at the generic point, transported along
 identification of its image with the generic point of the target, and birationality says exactly
 that that stalk map is an isomorphism. -/
 theorem bijective_dominantFunctionFieldMap_of_isBirational {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsIntegral X] [IsIntegral S] [IsDominant f] (hf : IsBirational f) :
-    Function.Bijective (dominantFunctionFieldMap f) := by
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [IsDominant f] (hf : AlgebraicGeometry.IsBirational f) :
+    Function.Bijective (AlgebraicGeometry.dominantFunctionFieldMap f) := by
   have _ := isIso_stalkMap_genericPoint_of_isBirational f hf
   have key : ∀ (z : S) (h : f.base (genericPoint X) = z),
       Function.Bijective ((h ▸ f.stalkMap (genericPoint X)).hom) := by
@@ -119,20 +119,20 @@ theorem topologicalKrullDim_normalizationSchemeOverField {k : Type u} [Field k] 
     (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType p]
     [AlgebraicGeometry.IsIntegral X] {n : ℕ}
     (hdim : topologicalKrullDim X = (n : WithBot ℕ∞))
-    [AlgebraicGeometry.IsIntegral (normalizationSchemeOverField k p)] :
-    topologicalKrullDim (normalizationSchemeOverField k p) = (n : WithBot ℕ∞) := by
+    [AlgebraicGeometry.IsIntegral (AlgebraicGeometry.normalizationSchemeOverField k p)] :
+    topologicalKrullDim (AlgebraicGeometry.normalizationSchemeOverField k p) = (n : WithBot ℕ∞) := by
   let c : X ⟶ (fieldChowSituation k).S := p
   have _ : LocallyOfFiniteType c := inferInstanceAs (LocallyOfFiniteType p)
-  set Xν := normalizationSchemeOverField k p
-  set ν : Xν ⟶ X := normalizationOverField k p
-  have _ : IsDominant ν := isDominant_normalizationOverField k p
-  have _ : IsFinite ν := isFinite_normalizationOverField k p
+  set Xν := AlgebraicGeometry.normalizationSchemeOverField k p
+  set ν : Xν ⟶ X := AlgebraicGeometry.normalizationOverField k p
+  have _ : IsDominant ν := AlgebraicGeometry.isDominant_normalizationOverField k p
+  have _ : IsFinite ν := AlgebraicGeometry.isFinite_normalizationOverField k p
   have _ : LocallyOfFiniteType (ν ≫ c) := inferInstance
-  have hbir : IsBirational ν :=
-    Scheme.isBirational_normalization X
-      (finite_irreducibleComponents_of_locallyOfFiniteType k p)
+  have hbir : AlgebraicGeometry.IsBirational ν :=
+    AlgebraicGeometry.Scheme.isBirational_normalization X
+      (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k p)
   have hgen : ν.base (genericPoint Xν) = genericPoint X :=
-    ((tfae_isDominant_of_isIntegral ν).out 1 2).mp (inferInstance : IsDominant ν)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral ν).out 1 2).mp (inferInstance : IsDominant ν)
   have _ := isIso_stalkMap_genericPoint_of_isBirational ν hbir
   have _ : IsIso (ν.residueFieldMap (genericPoint Xν)) :=
     isIso_residueFieldMap_of_isIso_stalkMap ν (genericPoint Xν)
@@ -162,43 +162,43 @@ identifies `deg div_{X^ν}(F)` with `deg div_X(Nm(F)) = deg div_X(f)`. -/
 @[stacks 02RU "the displayed sum"]
 theorem principalDivisorDegree_eq_zero (k : Type u) [Field k] (X : Scheme.{u})
     [X.Over (AlgebraicGeometry.Spec (.of k))]
-    [IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))]
     [IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [IsLocallyNoetherian X]
     (f : X.functionField) (hf : f ≠ 0) :
     principalDivisorDegree (X ↘ AlgebraicGeometry.Spec (.of k)) f = 0 := by
   set p : X ⟶ AlgebraicGeometry.Spec (.of k) := X ↘ AlgebraicGeometry.Spec (.of k)
   have hdim : topologicalKrullDim X = ((1 : ℕ) : WithBot ℕ∞) :=
-    IsCurve.topologicalKrullDim_eq_one (k := k) (f := p)
+    AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := p)
   -- the structure morphism of `X`, read over the base of the situation
   let c : X ⟶ (fieldChowSituation k).S := p
   have _ : IsProper c := inferInstanceAs (IsProper p)
   have hcY : schemeDeltaDimension (fieldChowSituation k) c = ((1 : ℤ) : EInt) :=
     schemeDeltaDimension_fieldChowSituation_eq_of_topologicalKrullDim_eq c hdim
   -- the normalization
-  set Xν := normalizationSchemeOverField k p
-  set ν : Xν ⟶ X := normalizationOverField k p
-  have _ : IsFinite ν := isFinite_normalizationOverField k p
-  have _ : IsDominant ν := isDominant_normalizationOverField k p
-  have _ : IsVariety k (ν ≫ p) := isVariety_normalizationOverField k p
-  have _ : IsProper (ν ≫ p) := isProper_normalizationOverField_comp k p
-  have _ : IsNormal Xν :=
-    Scheme.isNormal_normalizationScheme X
-      (finite_irreducibleComponents_of_locallyOfFiniteType k p)
+  set Xν := AlgebraicGeometry.normalizationSchemeOverField k p
+  set ν : Xν ⟶ X := AlgebraicGeometry.normalizationOverField k p
+  have _ : IsFinite ν := AlgebraicGeometry.isFinite_normalizationOverField k p
+  have _ : IsDominant ν := AlgebraicGeometry.isDominant_normalizationOverField k p
+  have _ : AlgebraicGeometry.IsVariety k (ν ≫ p) := AlgebraicGeometry.isVariety_normalizationOverField k p
+  have _ : IsProper (ν ≫ p) := AlgebraicGeometry.isProper_normalizationOverField_comp k p
+  have _ : AlgebraicGeometry.IsNormal Xν :=
+    AlgebraicGeometry.Scheme.isNormal_normalizationScheme X
+      (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k p)
   have hνdim : topologicalKrullDim Xν = ((1 : ℕ) : WithBot ℕ∞) :=
     topologicalKrullDim_normalizationSchemeOverField p hdim
   let _ : Xν.Over (AlgebraicGeometry.Spec (.of k)) := ⟨ν ≫ p⟩
-  have _ : IsCurve k (Xν ↘ AlgebraicGeometry.Spec (.of k)) :=
-    { toIsVariety := inferInstanceAs (IsVariety k (ν ≫ p))
+  have _ : AlgebraicGeometry.IsCurve k (Xν ↘ AlgebraicGeometry.Spec (.of k)) :=
+    { toIsVariety := inferInstanceAs (AlgebraicGeometry.IsVariety k (ν ≫ p))
       topologicalKrullDim_eq_one := hνdim }
   have _ : IsProper (Xν ↘ AlgebraicGeometry.Spec (.of k)) :=
     inferInstanceAs (IsProper (ν ≫ p))
   have _ : IsLocallyNoetherian Xν := LocallyOfFiniteType.isLocallyNoetherian (ν ≫ p)
   -- the function field of the normalization is that of `X`
-  let _ : Algebra X.functionField Xν.functionField := (dominantFunctionFieldMap ν).toAlgebra
+  let _ : Algebra X.functionField Xν.functionField := (AlgebraicGeometry.dominantFunctionFieldMap ν).toAlgebra
   have hbijff : Function.Bijective (algebraMap X.functionField Xν.functionField) :=
     bijective_dominantFunctionFieldMap_of_isBirational ν
-      (Scheme.isBirational_normalization X
-        (finite_irreducibleComponents_of_locallyOfFiniteType k p))
+      (AlgebraicGeometry.Scheme.isBirational_normalization X
+        (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k p))
   have hFne : algebraMap X.functionField Xν.functionField f ≠ 0 :=
     (map_ne_zero_iff _ hbijff.1).2 hf
   have hνX : schemeDeltaDimension (fieldChowSituation k) (ν ≫ c) = ((1 : ℤ) : EInt) := by
@@ -218,7 +218,7 @@ principal divisor of a nonzero rational function on a proper integral curve vani
 @[stacks 02RU "the pushforward of the principal divisor"]
 theorem properPushforward_principalDivisorCycle_eq_zero_of_isCurve (k : Type u) [Field k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
-    [IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))]
     [IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [IsLocallyNoetherian X]
     (c : X ⟶ (fieldChowSituation k).S) [IsProper c]
     (hc : c = X ↘ AlgebraicGeometry.Spec (.of k))

@@ -128,15 +128,17 @@ a type in `Type (u + 1)` with hom-sets in `Type u`.
 * [Stacks Project, Tag 08K9](https://stacks.math.columbia.edu/tag/08K9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### A cancellation of transports -/
 
@@ -165,45 +167,45 @@ variable {s : PicardSituation B S hS}
 comparison of Stacks 03LU for the composite of the base maps. -/
 theorem comp_fibre {A C D : PicardObject s} (m : PicardHom A C) (n : PicardHom C D) :
     (PicardHom.comp m n).fibre =
-      Functor.fibreComp (baseChangeCompComparison s.f m.base n.base) m.fibre n.fibre :=
+      CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f m.base n.base) m.fibre n.fibre :=
   rfl
 
 /-- The data of a composite with an identity on the left, written out. -/
 private theorem comp_id_left_data {hc : ModulePushforwardCoherence B S hS}
     {A C : PicardObject s} (m : PicardHom A C) :
-    Functor.fibreComp (baseChangeCompComparison s.f (PicardHom.id hc A).base m.base)
+    CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f (PicardHom.id hc A).base m.base)
         (PicardHom.id hc A).fibre m.fibre =
-      Functor.fibreComp (baseChangeCompComparison s.f (𝟙 A.T) m.base)
+      CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f (𝟙 A.T) m.base)
         ((baseChangeIdComparison hc s.f A.T).hom.app A.lineBundle) m.fibre :=
   rfl
 
 /-- The data of a composite with an identity on the right, written out. -/
 private theorem comp_id_right_data {hc : ModulePushforwardCoherence B S hS}
     {A C : PicardObject s} (m : PicardHom A C) :
-    Functor.fibreComp (baseChangeCompComparison s.f m.base (PicardHom.id hc C).base) m.fibre
+    CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f m.base (PicardHom.id hc C).base) m.fibre
         (PicardHom.id hc C).fibre =
-      Functor.fibreComp (baseChangeCompComparison s.f m.base (𝟙 C.T)) m.fibre
+      CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f m.base (𝟙 C.T)) m.fibre
         ((baseChangeIdComparison hc s.f C.T).hom.app C.lineBundle) :=
   rfl
 
 /-- The data of a left-bracketed triple composite, written out. -/
 private theorem comp_assoc_left_data {A C D E : PicardObject s} (m : PicardHom A C)
     (n : PicardHom C D) (p : PicardHom D E) :
-    Functor.fibreComp (baseChangeCompComparison s.f (PicardHom.comp m n).base p.base)
-        (Functor.fibreComp (baseChangeCompComparison s.f m.base n.base) m.fibre n.fibre)
+    CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f (PicardHom.comp m n).base p.base)
+        (CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f m.base n.base) m.fibre n.fibre)
         p.fibre =
-      Functor.fibreComp (baseChangeCompComparison s.f (m.base ≫ n.base) p.base)
-        (Functor.fibreComp (baseChangeCompComparison s.f m.base n.base) m.fibre n.fibre)
+      CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f (m.base ≫ n.base) p.base)
+        (CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f m.base n.base) m.fibre n.fibre)
         p.fibre :=
   rfl
 
 /-- The data of a right-bracketed triple composite, written out. -/
 private theorem comp_assoc_right_data {A C D E : PicardObject s} (m : PicardHom A C)
     (n : PicardHom C D) (p : PicardHom D E) :
-    Functor.fibreComp (baseChangeCompComparison s.f m.base (PicardHom.comp n p).base) m.fibre
-        (Functor.fibreComp (baseChangeCompComparison s.f n.base p.base) n.fibre p.fibre) =
-      Functor.fibreComp (baseChangeCompComparison s.f m.base (n.base ≫ p.base)) m.fibre
-        (Functor.fibreComp (baseChangeCompComparison s.f n.base p.base) n.fibre p.fibre) :=
+    CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f m.base (PicardHom.comp n p).base) m.fibre
+        (CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f n.base p.base) n.fibre p.fibre) =
+      CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f m.base (n.base ≫ p.base)) m.fibre
+        (CategoryTheory.Functor.fibreComp (baseChangeCompComparison s.f n.base p.base) n.fibre p.fibre) :=
   rfl
 
 /-- The comparison of modules of a composite with the identity on the left is the one of the
@@ -213,7 +215,7 @@ theorem comp_id_left_fibre (hc : ModulePushforwardCoherence B S hS) {A C : Picar
     (PicardHom.comp (PicardHom.id hc A) m).fibre =
       (baseChangeMapComparison s.f (Category.id_comp m.base)).hom.app C.lineBundle ≫ m.fibre :=
   (comp_fibre _ m).trans ((comp_id_left_data m).trans
-    (Functor.fibreComp_id_left (baseChangeIdComparison hc s.f A.T)
+    (CategoryTheory.Functor.fibreComp_id_left (baseChangeIdComparison hc s.f A.T)
       (baseChangeCompComparison s.f (𝟙 A.T) m.base)
       (baseChangeMapComparison s.f (Category.id_comp m.base))
       (baseChangeIdComparison_comp_fac hc s.f m.base) m.fibre))
@@ -225,7 +227,7 @@ theorem comp_id_right_fibre (hc : ModulePushforwardCoherence B S hS) {A C : Pica
     (PicardHom.comp m (PicardHom.id hc C)).fibre =
       (baseChangeMapComparison s.f (Category.comp_id m.base)).hom.app C.lineBundle ≫ m.fibre :=
   (comp_fibre m _).trans ((comp_id_right_data m).trans
-    (Functor.fibreComp_id_right (baseChangeIdComparison hc s.f C.T)
+    (CategoryTheory.Functor.fibreComp_id_right (baseChangeIdComparison hc s.f C.T)
       (baseChangeCompComparison s.f m.base (𝟙 C.T))
       (baseChangeMapComparison s.f (Category.comp_id m.base))
       (baseChangeComp_idComparison_fac hc s.f m.base) m.fibre))
@@ -265,7 +267,7 @@ theorem comp_assoc (hc : ModulePushforwardCoherence B S hS) {A C D E : PicardObj
     PicardHom.comp (PicardHom.comp m n) p = PicardHom.comp m (PicardHom.comp n p) := by
   refine PicardHom.ext (Category.assoc m.base n.base p.base) ?_
   rw [comp_fibre (PicardHom.comp m n) p, comp_fibre m n, comp_assoc_left_data,
-    Functor.fibreComp_assoc (baseChangeCompComparison s.f m.base n.base)
+    CategoryTheory.Functor.fibreComp_assoc (baseChangeCompComparison s.f m.base n.base)
       (baseChangeCompComparison s.f (m.base ≫ n.base) p.base)
       (baseChangeCompComparison s.f n.base p.base)
       (baseChangeCompComparison s.f m.base (n.base ≫ p.base))
@@ -331,14 +333,14 @@ constructed here: the projection of `Picardstack_{X/B}` to the schemes of the bi
 fibred in groupoids. -/
 theorem picardBasedCategory_isFiberedInGroupoids (hc : ModulePushforwardCoherence B S hS)
     (s : PicardSituation B S hS) :
-    (picardBasedCategory hc s).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (picardBasedCategory hc s).p) :=
   picardProjection_isFiberedInGroupoids hc (picardCategoryData hc s)
 
 /-- **Stacks 04WN.**  `Picardstack_{X/B}` as an object of the 2-category of categories fibred in
 groupoids over the big fppf site of `S`. -/
 def picardCFG (hc : ModulePushforwardCoherence B S hS) (s : PicardSituation B S hS) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (picardBasedCategory hc s)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (picardBasedCategory hc s)
     (picardBasedCategory_isFiberedInGroupoids hc s)
 
 /-! ### The rigidified Picard category -/
@@ -413,7 +415,7 @@ theorem sectionedPicardProjection_isFiberedInGroupoids_schemesOver
     (hc : ModulePushforwardCoherence B S hS) (ht : SectionTransportCoherence hc σ hσ) :
     letI : Category.{u + 1} (PicardSituation.SectionedPicardObject σ hσ) :=
       sectionedPicardCategory hc ht
-    (sectionedPicardProjection hc ht).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (sectionedPicardProjection hc ht)) := by
   let _ : Category.{u + 1} (PicardSituation.SectionedPicardObject σ hσ) :=
     sectionedPicardCategory hc ht
   constructor
@@ -454,20 +456,20 @@ groupoids**: the relative statement composed with the projection of the test sch
 base to the schemes of the site. -/
 theorem sectionedPicardProjection_isFiberedInGroupoids
     (hc : ModulePushforwardCoherence B S hS) (ht : SectionTransportCoherence hc σ hσ) :
-    (sectionedPicardBasedCategory hc ht).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (sectionedPicardBasedCategory hc ht).p) :=
   let _ : Category.{u + 1} (PicardSituation.SectionedPicardObject σ hσ) :=
     sectionedPicardCategory hc ht
-  Functor.IsFiberedInGroupoids.comp (sectionedPicardProjection hc ht)
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp (sectionedPicardProjection hc ht)
     (CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base)
     (sectionedPicardProjection_isFiberedInGroupoids_schemesOver hc ht)
-    (Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) s.base)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) s.base)
 
 /-- **Stacks 0D29.**  `Picardstack_{X/B, σ}` as an object of the 2-category of categories fibred
 in groupoids over the big fppf site of `S`. -/
 def sectionedPicardCFG (hc : ModulePushforwardCoherence B S hS)
     (ht : SectionTransportCoherence hc σ hσ) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (sectionedPicardBasedCategory hc ht)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (sectionedPicardBasedCategory hc ht)
     (sectionedPicardProjection_isFiberedInGroupoids hc ht)
 
 /-! ### The 1-morphism forgetting the trivialisation -/
@@ -565,8 +567,8 @@ theorem forgetTrivialization_inducedFiberFunctor_faithful
     (U : BigFppfOver B S hS) :
     (Stacks.RepresentableMorphism.inducedFiberFunctor
         (sectionedPicardCFG hc ht).val.p (picardCFG hc s).val.p
-        (CatFiberedInGroupoids.homFunctor (forgetTrivialization hc ht))
-        (CatFiberedInGroupoids.homFunctor_comp_p (forgetTrivialization hc ht))
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (forgetTrivialization hc ht))
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (forgetTrivialization hc ht))
         U).Faithful :=
   Stacks.RepresentableMorphism.inducedFiberFunctor_faithful_of_fiberHom_injective _ _ _ _ U
     fun _ _ h ↦ PicardSituation.SectionedPicardHom.ext h
@@ -576,3 +578,4 @@ end Sectioned
 end AlgebraicGeometry.Space
 
 end
+end Stacks

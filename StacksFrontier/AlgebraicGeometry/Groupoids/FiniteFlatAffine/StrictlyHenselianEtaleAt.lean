@@ -49,9 +49,10 @@ stage (`StacksFrontier.AlgebraicGeometry.Groupoids.FiniteFlatAffine.EtaleInvaria
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 noncomputable section
 
@@ -141,3 +142,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

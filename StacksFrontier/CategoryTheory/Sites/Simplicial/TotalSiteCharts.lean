@@ -52,9 +52,10 @@ then records the two facts that descent arguments use:
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -330,3 +331,4 @@ theorem exists_fibre_glue_totalSiteCharts (G : Sheaf (situation J K).totalTopolo
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

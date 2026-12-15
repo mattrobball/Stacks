@@ -36,13 +36,15 @@ projective bundle, collected in `AlgebraicGeometry.Space.PrivateChern.Projective
 * W. Fulton, *Intersection theory*, Section 3.1 and 3.2.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) {X : D.Ambient}
 
@@ -105,3 +107,4 @@ end ProjectiveBundleDatum
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

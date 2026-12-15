@@ -197,13 +197,15 @@ components of `|X|` are locally finite by Stacks 0EE5.
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -900,3 +902,4 @@ end ZeroCycleOfSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

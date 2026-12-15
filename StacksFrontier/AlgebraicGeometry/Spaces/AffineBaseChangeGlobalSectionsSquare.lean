@@ -39,17 +39,19 @@ This file proves the morphism-level identity from which the two routes agree.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 
 /-- The comparison of **Stacks 0732** is natural, on sections. -/
@@ -120,3 +122,4 @@ theorem unit_comp_map_mate_comp_map (comm : g' ≫ f = f' ≫ g)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,13 +48,15 @@ stages all hold by construction.
 * [Stacks Project, Tag 0EX4](https://stacks.math.columbia.edu/tag/0EX4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : Type u) [CommRing R]
 
@@ -74,13 +76,14 @@ quasi-separated. The hypotheses that remain are the ones on `f₀` itself. -/
 theorem exists_isProper_baseChange_specAdjoinFinsetDiagram
     (i₀ : (Finset R)ᵒᵖ) (X₀ Y₀ : Over ((specAdjoinFinsetDiagram R).obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left] [IsSeparated f₀.left] [IsNoetherian Y₀.left]
-    [IsProper ((Over.pullback ((specAdjoinFinsetCone R).π.app i₀)).map f₀).left] :
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left] [AlgebraicGeometry.IsSeparated f₀.left] [AlgebraicGeometry.IsNoetherian Y₀.left]
+    [AlgebraicGeometry.IsProper ((Over.pullback ((specAdjoinFinsetCone R).π.app i₀)).map f₀).left] :
     ∃ (i : (Finset R)ᵒᵖ) (hi : i ⟶ i₀),
-      IsProper ((Over.pullback ((specAdjoinFinsetDiagram R).map hi)).map f₀).left :=
+      AlgebraicGeometry.IsProper ((Over.pullback ((specAdjoinFinsetDiagram R).map hi)).map f₀).left :=
   exists_isProper_baseChange_of_isLimit_of_isNoetherian (specAdjoinFinsetDiagram R)
     (specAdjoinFinsetCone R) (isLimit_specAdjoinFinsetCone R) i₀ X₀ Y₀ f₀
 
 end AlgebraicGeometry
 
 end
+end Stacks

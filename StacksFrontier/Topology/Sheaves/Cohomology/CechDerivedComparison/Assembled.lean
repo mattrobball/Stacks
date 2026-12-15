@@ -311,7 +311,7 @@ theorem rightDerivedPlusδ_eq_of_comm₃ {S : ShortComplex (Modules.{u, r, max u
             ((cechCohomologyZeroFunctor.{u, r, v, w} O 𝒰).rightDerivedFunctorPlus.obj
               ((DerivedCategory.Plus.singleFunctor (Modules.{u, r, max u r v w} O) 0).obj S.X₁)))
         (n : ℤ) ((n + 1 : ℕ) : ℤ) (by push_cast; ring) :=
-    Functor.comp_shiftMap DerivedCategory.Plus.ι _ _ _ _ _
+    CategoryTheory.Functor.comp_shiftMap DerivedCategory.Plus.ι _ _ _ _ _
   have key : (resolutionDerivedComparison (cechCohomologyZeroFunctor.{u, r, v, w} O 𝒰) J.J₃).inv ≫
       (DerivedCategory.Plus.ι.map
             ((CechDelta.derivedDeltaFunctorStructure

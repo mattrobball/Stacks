@@ -127,7 +127,7 @@ theorem isFiniteLocallyFree_of_shortExact_of_isLocallyNoetherian [IsLocallyNoeth
       ((DerivedCategory.singleFunctor X.Modules 0).obj S.X₃) (-1) 0) :
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) S.X₁ := by
   have := hS.mono_f
-  exact isFiniteLocallyFree_of_shortExact_hasTorAmplitude S hS h₂ h₃
+  exact AlgebraicGeometry.isFiniteLocallyFree_of_shortExact_hasTorAmplitude S hS h₂ h₃
     (isFinitePresentation_of_mono_of_isFiniteLocallyFree h₂ S.f)
 
 /-! ### The images of the differentials of a complex -/
@@ -256,7 +256,7 @@ theorem isFiniteLocallyFree_differentialImage [IsLocallyNoetherian X] (n : ℤ)
       (differentialImage P n) := by
   have := isQuasicoherent_of_stacks hX
   have := isQuasicoherent_of_stacks hX'
-  have : (differentialImage P n).IsQuasicoherent := isQuasicoherent_image _
+  have : (differentialImage P n).IsQuasicoherent := AlgebraicGeometry.isQuasicoherent_image _
   exact isFiniteLocallyFree_of_shortExact_of_isLocallyNoetherian _
     (shortExact_cohomologyShortComplex P n) hZ hH
 
@@ -276,7 +276,7 @@ theorem isFiniteLocallyFree_cycles [IsLocallyNoetherian X] (n : ℤ)
   exact isFiniteLocallyFree_of_shortExact_of_isLocallyNoetherian _
     (shortExact_termShortComplex P n) hX
     (FlatOpcycles.hasTorAmplitude_mono.{u, u + 1}
-      (hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree X _ hB)
+      (AlgebraicGeometry.hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree X _ hB)
       (show (-1 : ℤ) ≤ 0 by omega) le_rfl)
 
 /-- For a bounded above complex of finite locally free modules on a locally Noetherian scheme
@@ -422,7 +422,7 @@ theorem shortExact_cohomologyShortComplexOfIso (Q : CochainComplex X.Modules ℤ
 kernel of `Z_P ⊞ Z_Q ⟶ H`. -/
 abbrev schanuelModule (P Q : CochainComplex X.Modules ℤ) (n : ℤ)
     (e : Q.homology n ≅ P.homology n) : X.Modules :=
-  pullback (P.homologyπ n) (Q.homologyπ n ≫ e.hom)
+  Limits.pullback (P.homologyπ n) (Q.homologyπ n ≫ e.hom)
 
 /-- **Schanuel's lemma, Stacks 00O3, for finite locally free modules on a locally Noetherian
 scheme.** If the cycles of `P` and `Q` in degree `n` are finite locally free and the cohomology
@@ -448,7 +448,7 @@ theorem isFiniteLocallyFree_schanuelModule [IsLocallyNoetherian X]
         (Q.homologyπ n ≫ e.hom)) (biprod.desc (P.homologyπ n) (-(Q.homologyπ n ≫ e.hom)))
         (Abelian.PullbackToBiproductIsKernel.pullbackToBiproductFork (P.homologyπ n)
           (Q.homologyπ n ≫ e.hom)).condition).X₂ :=
-    SheafOfModules.isFiniteLocallyFree_biprod (P.cycles n) (Q.cycles n)
+    AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_biprod (P.cycles n) (Q.cycles n)
   have := isQuasicoherent_of_stacks hsum
   have iso := IsLimit.conePointUniqueUpToIso (kernelIsKernel _)
     (Abelian.PullbackToBiproductIsKernel.isLimitPullbackToBiproduct (P.homologyπ n)
@@ -471,7 +471,7 @@ abbrev schanuelShortComplexFirst (P Q : CochainComplex X.Modules ℤ) (n : ℤ)
 `Z^n_P ×_{H^n} Z^n_Q` is the kernel `B^n_P` of `Z^n_P ⟶ H^n`. -/
 theorem shortExact_schanuelShortComplexFirst (P Q : CochainComplex X.Modules ℤ) (n : ℤ)
     (e : Q.homology n ≅ P.homology n) : (schanuelShortComplexFirst P Q n e).ShortExact :=
-  (shortExact_cohomologyShortComplex P n).shortExact_pullbackSnd (Q.homologyπ n ≫ e.hom)
+  (CategoryTheory.ShortComplex.ShortExact.shortExact_pullbackSnd (shortExact_cohomologyShortComplex P n) (Q.homologyπ n ≫ e.hom))
 
 /-- The second Schanuel sequence `0 ⟶ B^n_Q ⟶ Z^n_P ×_{H^n} Z^n_Q ⟶ Z^n_P ⟶ 0`. -/
 abbrev schanuelShortComplexSecond (P Q : CochainComplex X.Modules ℤ) (n : ℤ)
@@ -485,7 +485,7 @@ abbrev schanuelShortComplexSecond (P Q : CochainComplex X.Modules ℤ) (n : ℤ)
 `Z^n_P ×_{H^n} Z^n_Q` is the kernel `B^n_Q` of `Z^n_Q ⟶ H^n`. -/
 theorem shortExact_schanuelShortComplexSecond (P Q : CochainComplex X.Modules ℤ) (n : ℤ)
     (e : Q.homology n ≅ P.homology n) : (schanuelShortComplexSecond P Q n e).ShortExact :=
-  Abelian.shortExact_pullback (shortExact_cohomologyShortComplexOfIso Q n e) (P.homologyπ n)
+  CategoryTheory.Abelian.shortExact_pullback (shortExact_cohomologyShortComplexOfIso Q n e) (P.homologyπ n)
 
 /-- **The comparison datum of two complexes with isomorphic cohomology.** For complexes `P` and
 `Q` of finite locally free modules on a locally Noetherian scheme, with terms vanishing outside

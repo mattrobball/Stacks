@@ -58,13 +58,15 @@ to supply one.
 * [Stacks Project, Tag 0E1B](https://stacks.math.columbia.edu/tag/0E1B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace Homeomorph
+open scoped _root_.Homeomorph
 
 /-- A homeomorphism induces a homeomorphism of the spaces of connected components: it is a
 quotient map, hence coinducing, and its fibres are singletons. -/
@@ -81,10 +83,11 @@ noncomputable def connectedComponentsCongr {X : Type u} {Y : Type v} [Topologica
 end Homeomorph
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Isomorphic presheaves on the big fppf site of `S` have equinumerous sets of connected
 components of points, their point spaces being homeomorphic. -/
@@ -92,7 +95,7 @@ theorem cardinalMk_connectedComponents_eq_of_iso
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) :
     Cardinal.mk (ConnectedComponents (points B S hS F)) =
       Cardinal.mk (ConnectedComponents (points B S hS G)) :=
-  Cardinal.mk_congr (pointsHomeomorphOfIso B S hS e).connectedComponentsCongr.toEquiv
+  Cardinal.mk_congr (Homeomorph.connectedComponentsCongr (pointsHomeomorphOfIso B S hS e)).toEquiv
 
 /-- The number of connected components of the fibre of a morphism of presheaves over a
 field-valued point of the target, with every infinite cardinality sent to `∞`.
@@ -141,3 +144,4 @@ theorem geometricFiberComponentCount_pullback_snd_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -78,7 +78,7 @@ namespace Koszul
 /-- The cone of a composite of two endomorphisms is homotopy equivalent to the cone of a map
 from the shifted cone of the first endomorphism to the cone of the second. -/
 @[stacks 062A]
-theorem exists_homotopyEquiv_mappingCone_comp
+theorem _root_.Stacks.Koszul.exists_homotopyEquiv_mappingCone_comp
     {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
     [HasBinaryBiproducts C]
     (A : CochainComplex C ℤ) (f g : A ⟶ A) :
@@ -140,7 +140,7 @@ variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
 /-- The degreewise comparison between the homotopy cofiber of `g : K ⟶ K` and the explicit cone
 complex of `g`: in degree `0` both are `K₀`, and in degree `n + 1` both are `K_{n+1} ⊕ Kₙ`, up to
 the order of the two summands. -/
-private noncomputable def cofiberToConeX
+private noncomputable def _root_.Stacks.Koszul.cofiberToConeX
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K) :
     (n : ℕ) → (HomologicalComplex.homotopyCofiber g).X n ≅
       (coneComplex K K g).X n
@@ -150,19 +150,19 @@ private noncomputable def cofiberToConeX
       (biprod.braiding (K.X n) (K.X (n + 1))) ≪≫
         (ModuleCat.biprodIsoProd (K.X (n + 1)) (K.X n))
 
-private theorem biprodIsoProd_hom_fst (M N : ModuleCat.{max u v} R) :
+private theorem _root_.Stacks.Koszul.biprodIsoProd_hom_fst (M N : ModuleCat.{max u v} R) :
     (ModuleCat.biprodIsoProd M N).hom ≫
       ModuleCat.ofHom (LinearMap.fst R M N) = biprod.fst := by
   apply (cancel_epi (ModuleCat.biprodIsoProd M N).inv).1
   simp
 
-private theorem biprodIsoProd_hom_snd (M N : ModuleCat.{max u v} R) :
+private theorem _root_.Stacks.Koszul.biprodIsoProd_hom_snd (M N : ModuleCat.{max u v} R) :
     (ModuleCat.biprodIsoProd M N).hom ≫
       ModuleCat.ofHom (LinearMap.snd R M N) = biprod.snd := by
   apply (cancel_epi (ModuleCat.biprodIsoProd M N).inv).1
   simp
 
-private theorem cofiber_XIsoBiprod_snd
+private theorem _root_.Stacks.Koszul.cofiber_XIsoBiprod_snd
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K)
     (i j : ℕ) (hij : (ComplexShape.down ℕ).Rel i j) :
     (HomologicalComplex.homotopyCofiber.XIsoBiprod g i j hij).hom ≫ biprod.snd =
@@ -170,26 +170,26 @@ private theorem cofiber_XIsoBiprod_snd
   obtain rfl := (ComplexShape.down ℕ).next_eq' hij
   simp only [HomologicalComplex.homotopyCofiber.sndX, dite_eq_left hij]
 
-private theorem cofiberToConeX_succ_fst
+private theorem _root_.Stacks.Koszul.cofiberToConeX_succ_fst
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K) (n : ℕ) :
-    (cofiberToConeX K g (n + 1)).hom ≫
+    (Stacks.Koszul.cofiberToConeX K g (n + 1)).hom ≫
       ModuleCat.ofHom (LinearMap.fst R (K.X (n + 1)) (K.X n)) =
       HomologicalComplex.homotopyCofiber.sndX g (n + 1) := by
-  simp only [cofiberToConeX, Iso.trans_hom, Category.assoc]
-  rw [biprodIsoProd_hom_fst]
+  simp only [Stacks.Koszul.cofiberToConeX, Iso.trans_hom, Category.assoc]
+  rw [Stacks.Koszul.biprodIsoProd_hom_fst]
   simp only [biprod.braiding_hom, biprod.lift_fst]
-  exact cofiber_XIsoBiprod_snd K g (n + 1) n (by simp)
+  exact Stacks.Koszul.cofiber_XIsoBiprod_snd K g (n + 1) n (by simp)
 
-private theorem cofiberToConeX_succ_snd
+private theorem _root_.Stacks.Koszul.cofiberToConeX_succ_snd
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K) (n : ℕ) :
-    (cofiberToConeX K g (n + 1)).hom ≫
+    (Stacks.Koszul.cofiberToConeX K g (n + 1)).hom ≫
       ModuleCat.ofHom (LinearMap.snd R (K.X (n + 1)) (K.X n)) =
       HomologicalComplex.homotopyCofiber.fstX g (n + 1) n (by simp) := by
-  simp only [cofiberToConeX, Iso.trans_hom, Category.assoc]
-  rw [biprodIsoProd_hom_snd]
+  simp only [Stacks.Koszul.cofiberToConeX, Iso.trans_hom, Category.assoc]
+  rw [Stacks.Koszul.biprodIsoProd_hom_snd]
   simp [biprod.braiding_hom, HomologicalComplex.homotopyCofiber.fstX]
 
-private theorem coneD0_formula
+private theorem _root_.Stacks.Koszul.coneD0_formula
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K) :
     (coneComplex K K g).d 1 0 =
       ModuleCat.ofHom (LinearMap.fst R (K.X 1) (K.X 0)) ≫ K.d 1 0 +
@@ -199,7 +199,7 @@ private theorem coneD0_formula
   change coneD0lin K K g x = _
   rfl
 
-private theorem coneDS_fst_formula
+private theorem _root_.Stacks.Koszul.coneDS_fst_formula
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K) (n : ℕ) :
     (coneComplex K K g).d (n + 1 + 1) (n + 1) ≫
         ModuleCat.ofHom (LinearMap.fst R (K.X (n + 1)) (K.X n)) =
@@ -211,7 +211,7 @@ private theorem coneDS_fst_formula
   change (coneDSlin K K g n x).1 = _
   rfl
 
-private theorem coneDS_snd_formula
+private theorem _root_.Stacks.Koszul.coneDS_snd_formula
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K) (n : ℕ) :
     (coneComplex K K g).d (n + 1 + 1) (n + 1) ≫
         ModuleCat.ofHom (LinearMap.snd R (K.X (n + 1)) (K.X n)) =
@@ -223,35 +223,35 @@ private theorem coneDS_snd_formula
   change (coneDSlin K K g n x).2 = _
   rfl
 
-private theorem cofiberToConeX_zero_hom
+private theorem _root_.Stacks.Koszul.cofiberToConeX_zero_hom
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K) :
-    (cofiberToConeX K g 0).hom =
+    (Stacks.Koszul.cofiberToConeX K g 0).hom =
       HomologicalComplex.homotopyCofiber.sndX g 0 := by
-  simp [cofiberToConeX, HomologicalComplex.homotopyCofiber.sndX]
+  simp [Stacks.Koszul.cofiberToConeX, HomologicalComplex.homotopyCofiber.sndX]
 
-private theorem cofiberToConeX_comm
+private theorem _root_.Stacks.Koszul.cofiberToConeX_comm
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K) (n : ℕ) :
-    (cofiberToConeX K g (n + 1)).hom ≫ (coneComplex K K g).d (n + 1) n =
+    (Stacks.Koszul.cofiberToConeX K g (n + 1)).hom ≫ (coneComplex K K g).d (n + 1) n =
       (HomologicalComplex.homotopyCofiber g).d (n + 1) n ≫
-        (cofiberToConeX K g n).hom := by
+        (Stacks.Koszul.cofiberToConeX K g n).hom := by
   cases n with
   | zero =>
-    rw [coneD0_formula]
+    rw [Stacks.Koszul.coneD0_formula]
     simp only [comp_add, ← Category.assoc]
-    rw [cofiberToConeX_succ_fst, cofiberToConeX_succ_snd, cofiberToConeX_zero_hom]
+    rw [Stacks.Koszul.cofiberToConeX_succ_fst, Stacks.Koszul.cofiberToConeX_succ_snd, Stacks.Koszul.cofiberToConeX_zero_hom]
     exact (add_comm _ _).trans
       (HomologicalComplex.homotopyCofiber.d_sndX g 1 0 (by simp)).symm
   | succ n =>
     have hf :
-        ((cofiberToConeX K g (n + 1 + 1)).hom ≫
+        ((Stacks.Koszul.cofiberToConeX K g (n + 1 + 1)).hom ≫
           (coneComplex K K g).d (n + 1 + 1) (n + 1)) ≫
             ModuleCat.ofHom (LinearMap.fst R (K.X (n + 1)) (K.X n)) =
         ((HomologicalComplex.homotopyCofiber g).d (n + 1 + 1) (n + 1) ≫
-          (cofiberToConeX K g (n + 1)).hom) ≫
+          (Stacks.Koszul.cofiberToConeX K g (n + 1)).hom) ≫
             ModuleCat.ofHom (LinearMap.fst R (K.X (n + 1)) (K.X n)) := by
-      rw [Category.assoc, coneDS_fst_formula]
+      rw [Category.assoc, Stacks.Koszul.coneDS_fst_formula]
       simp only [comp_add, ← Category.assoc]
-      rw [cofiberToConeX_succ_fst, cofiberToConeX_succ_snd]
+      rw [Stacks.Koszul.cofiberToConeX_succ_fst, Stacks.Koszul.cofiberToConeX_succ_snd]
       calc
         _ = HomologicalComplex.homotopyCofiber.fstX g (n + 1 + 1) (n + 1) (by simp) ≫
               g.f (n + 1) +
@@ -262,25 +262,25 @@ private theorem cofiberToConeX_comm
           (HomologicalComplex.homotopyCofiber.d_sndX g (n + 1 + 1) (n + 1)
             (by simp)).symm
         _ = _ := by
-          rw [← cofiberToConeX_succ_fst K g n]
+          rw [← Stacks.Koszul.cofiberToConeX_succ_fst K g n]
           rfl
     have hs :
-        ((cofiberToConeX K g (n + 1 + 1)).hom ≫
+        ((Stacks.Koszul.cofiberToConeX K g (n + 1 + 1)).hom ≫
           (coneComplex K K g).d (n + 1 + 1) (n + 1)) ≫
             ModuleCat.ofHom (LinearMap.snd R (K.X (n + 1)) (K.X n)) =
         ((HomologicalComplex.homotopyCofiber g).d (n + 1 + 1) (n + 1) ≫
-          (cofiberToConeX K g (n + 1)).hom) ≫
+          (Stacks.Koszul.cofiberToConeX K g (n + 1)).hom) ≫
             ModuleCat.ofHom (LinearMap.snd R (K.X (n + 1)) (K.X n)) := by
-      rw [Category.assoc, coneDS_snd_formula]
+      rw [Category.assoc, Stacks.Koszul.coneDS_snd_formula]
       simp only [comp_neg, ← Category.assoc]
-      rw [cofiberToConeX_succ_snd]
+      rw [Stacks.Koszul.cofiberToConeX_succ_snd]
       calc
         _ = HomologicalComplex.homotopyCofiber.d g (n + 1 + 1) (n + 1) ≫
             HomologicalComplex.homotopyCofiber.fstX g (n + 1) n (by simp) :=
           (HomologicalComplex.homotopyCofiber.d_fstX g (n + 1 + 1) (n + 1) n
             (by simp) (by simp)).symm
         _ = _ := by
-          rw [← cofiberToConeX_succ_snd K g n]
+          rw [← Stacks.Koszul.cofiberToConeX_succ_snd K g n]
           rfl
     apply ModuleCat.hom_ext
     ext x
@@ -293,44 +293,44 @@ private theorem cofiberToConeX_comm
         LinearMap.coe_comp, Function.comp_apply, LinearMap.snd_apply] using h
 
 /-- The homotopy cofiber of `g : K ⟶ K` is isomorphic to the explicit cone complex of `g`. -/
-private noncomputable def cofiberIsoCone
+private noncomputable def _root_.Stacks.Koszul.cofiberIsoCone
     (K : ChainComplex (ModuleCat.{max u v} R) ℕ) (g : K ⟶ K) :
     HomologicalComplex.homotopyCofiber g ≅ coneComplex K K g :=
-  HomologicalComplex.Hom.isoOfComponents (cofiberToConeX K g) (by
+  HomologicalComplex.Hom.isoOfComponents (Stacks.Koszul.cofiberToConeX K g) (by
     intro i j hij
     change j + 1 = i at hij
     subst i
-    exact cofiberToConeX_comm K g j)
+    exact Stacks.Koszul.cofiberToConeX_comm K g j)
 
 /-- The isomorphism of `Stacks.MappingCone.NatIndexed.koszulComplex_phiPrime_iso_cone`, without
 its degreewise components. -/
-private noncomputable def coneIsoKoszul (φ : Module.Dual R E) (f : R) :
-    coneComplex (Koszul.complex φ) (Koszul.complex φ)
-        (mulByF (Koszul.complex φ) f) ≅
-      Koszul.complex (phiPrime φ f) :=
+private noncomputable def _root_.Stacks.Koszul.coneIsoKoszul (φ : Module.Dual R E) (f : R) :
+    coneComplex (Stacks.Koszul.complex φ) (Stacks.Koszul.complex φ)
+        (mulByF (Stacks.Koszul.complex φ) f) ≅
+      Stacks.Koszul.complex (phiPrime φ f) :=
   (koszulComplex_phiPrime_iso_cone φ f).choose
 
 /-- Adjoining `f` to a linear functional `φ` turns its Koszul complex into the mapping cone of
 multiplication by `f` on `Koszul.complex φ`. -/
-theorem koszulComplex_coprod_smul_id_iso_homotopyCofiber
+theorem _root_.Stacks.Koszul.koszulComplex_coprod_smul_id_iso_homotopyCofiber
     (φ : E →ₗ[R] R) (f : R) :
     Nonempty
-      (Koszul.complex (φ.coprod (f • LinearMap.id)) ≅
-        HomologicalComplex.homotopyCofiber (f • 𝟙 (Koszul.complex φ))) := by
+      (Stacks.Koszul.complex (φ.coprod (f • LinearMap.id)) ≅
+        HomologicalComplex.homotopyCofiber (f • 𝟙 (Stacks.Koszul.complex φ))) := by
   have hφ : phiPrime φ f = φ.coprod (f • (LinearMap.id : R →ₗ[R] R)) := by
     apply LinearMap.ext
     rintro ⟨e, r⟩
     simp [phiPrime]
   rw [← hφ]
-  exact ⟨(coneIsoKoszul φ f).symm ≪≫
-    (cofiberIsoCone (Koszul.complex φ) (mulByF (Koszul.complex φ) f)).symm⟩
+  exact ⟨(Stacks.Koszul.coneIsoKoszul φ f).symm ≪≫
+    (Stacks.Koszul.cofiberIsoCone (Stacks.Koszul.complex φ) (mulByF (Stacks.Koszul.complex φ) f)).symm⟩
 
 end
 
 /-! ## Adjoining a product to a linear functional -/
 
 /-- The extension by zero of a chain complex vanishes in positive cohomological degrees. -/
-private lemma isZero_extend_X_of_pos {C : Type w} [Category C] [Preadditive C]
+private lemma _root_.Stacks.Koszul.isZero_extend_X_of_pos {C : Type w} [Category C] [Preadditive C]
     [HasZeroObject C] (K : ChainComplex C ℕ) (i : ℤ) (hi : 0 < i) :
     IsZero ((K.extend ComplexShape.embeddingDownNat).X i) :=
   K.isZero_extend_X _ _ fun m h => by
@@ -338,7 +338,7 @@ private lemma isZero_extend_X_of_pos {C : Type w} [Category C] [Preadditive C]
     omega
 
 /-- The degreewise comparison between extension of a cone and the cone of the extended map. -/
-private noncomputable def extendHomotopyCofiberXIso
+private noncomputable def _root_.Stacks.Koszul.extendHomotopyCofiberXIso
     {C : Type w} [Category C] [Preadditive C] [HasZeroObject C]
     [HasBinaryBiproducts C] (K L : ChainComplex C ℕ) (a : K ⟶ L) (i : ℤ) :
     ((HomologicalComplex.homotopyCofiber a).extend
@@ -353,15 +353,15 @@ private noncomputable def extendHomotopyCofiberXIso
         (HomologicalComplex.extendXIso L ComplexShape.embeddingDownNat
           (i := 0) (i' := 0) rfl).symm ≪≫
         isoZeroBiprod (by
-          exact isZero_extend_X_of_pos K 1 (by omega)) ≪≫
+          exact Stacks.Koszul.isZero_extend_X_of_pos K 1 (by omega)) ≪≫
         (HomologicalComplex.homotopyCofiber.XIsoBiprod
           (HomologicalComplex.extendMap a ComplexShape.embeddingDownNat) 0 1 rfl).symm
   | .ofNat (n + 1) =>
       exact IsZero.iso
-        (isZero_extend_X_of_pos _ _ (by simp only [Int.ofNat_eq_natCast]; omega))
+        (Stacks.Koszul.isZero_extend_X_of_pos _ _ (by simp only [Int.ofNat_eq_natCast]; omega))
         ((CochainComplex.mappingCone.isZero_X_iff _ _).2 ⟨
-          isZero_extend_X_of_pos K _ (by simp only [Int.ofNat_eq_natCast]; omega),
-          isZero_extend_X_of_pos L _ (by simp only [Int.ofNat_eq_natCast]; omega)⟩)
+          Stacks.Koszul.isZero_extend_X_of_pos K _ (by simp only [Int.ofNat_eq_natCast]; omega),
+          Stacks.Koszul.isZero_extend_X_of_pos L _ (by simp only [Int.ofNat_eq_natCast]; omega)⟩)
   | .negSucc n =>
       exact (HomologicalComplex.extendXIso _ ComplexShape.embeddingDownNat
         (i := n + 1) (i' := Int.negSucc n) rfl) ≪≫
@@ -377,50 +377,50 @@ private noncomputable def extendHomotopyCofiberXIso
             change Int.negSucc n + 1 = -(n : ℤ)
             omega)).symm
 
-private lemma inlX_extendHomotopyCofiberXIso_inv
+private lemma _root_.Stacks.Koszul.inlX_extendHomotopyCofiberXIso_inv
     {C : Type w} [Category C] [Preadditive C] [HasZeroObject C]
     [HasBinaryBiproducts C] (K L : ChainComplex C ℕ) (a : K ⟶ L) (n : ℕ) :
     HomologicalComplex.homotopyCofiber.inlX
         (HomologicalComplex.extendMap a ComplexShape.embeddingDownNat)
         (-(n : ℤ)) (.negSucc n) (by change Int.negSucc n + 1 = -(n : ℤ); omega) ≫
-      (extendHomotopyCofiberXIso K L a (.negSucc n)).inv =
+      (Stacks.Koszul.extendHomotopyCofiberXIso K L a (.negSucc n)).inv =
     (HomologicalComplex.extendXIso K ComplexShape.embeddingDownNat
       (i := n) (i' := -(n : ℤ)) rfl).hom ≫
       HomologicalComplex.homotopyCofiber.inlX a n (n + 1) (by simp) ≫
       (HomologicalComplex.extendXIso (HomologicalComplex.homotopyCofiber a)
         ComplexShape.embeddingDownNat (i := n + 1) (i' := Int.negSucc n) rfl).inv := by
-  simp [extendHomotopyCofiberXIso, Category.assoc, biprod.mapIso]
+  simp [Stacks.Koszul.extendHomotopyCofiberXIso, Category.assoc, biprod.mapIso]
 
-private lemma inrX_extendHomotopyCofiberXIso_inv_negSucc
+private lemma _root_.Stacks.Koszul.inrX_extendHomotopyCofiberXIso_inv_negSucc
     {C : Type w} [Category C] [Preadditive C] [HasZeroObject C]
     [HasBinaryBiproducts C] (K L : ChainComplex C ℕ) (a : K ⟶ L) (n : ℕ) :
     HomologicalComplex.homotopyCofiber.inrX
         (HomologicalComplex.extendMap a ComplexShape.embeddingDownNat) (.negSucc n) ≫
-      (extendHomotopyCofiberXIso K L a (.negSucc n)).inv =
+      (Stacks.Koszul.extendHomotopyCofiberXIso K L a (.negSucc n)).inv =
     (HomologicalComplex.extendXIso L ComplexShape.embeddingDownNat
       (i := n + 1) (i' := Int.negSucc n) rfl).hom ≫
       HomologicalComplex.homotopyCofiber.inrX a (n + 1) ≫
       (HomologicalComplex.extendXIso (HomologicalComplex.homotopyCofiber a)
         ComplexShape.embeddingDownNat (i := n + 1) (i' := Int.negSucc n) rfl).inv := by
-  simp [extendHomotopyCofiberXIso, Category.assoc, biprod.mapIso]
+  simp [Stacks.Koszul.extendHomotopyCofiberXIso, Category.assoc, biprod.mapIso]
 
-private lemma inrX_extendHomotopyCofiberXIso_inv_zero
+private lemma _root_.Stacks.Koszul.inrX_extendHomotopyCofiberXIso_inv_zero
     {C : Type w} [Category C] [Preadditive C] [HasZeroObject C]
     [HasBinaryBiproducts C] (K L : ChainComplex C ℕ) (a : K ⟶ L) :
     HomologicalComplex.homotopyCofiber.inrX
         (HomologicalComplex.extendMap a ComplexShape.embeddingDownNat) 0 ≫
-      (extendHomotopyCofiberXIso K L a 0).inv =
+      (Stacks.Koszul.extendHomotopyCofiberXIso K L a 0).inv =
     (HomologicalComplex.extendXIso L ComplexShape.embeddingDownNat (i := 0) (i' := 0) rfl).hom ≫
       HomologicalComplex.homotopyCofiber.inrX a 0 ≫
       (HomologicalComplex.extendXIso (HomologicalComplex.homotopyCofiber a)
         ComplexShape.embeddingDownNat (i := 0) (i' := 0) rfl).inv := by
-  simp only [extendHomotopyCofiberXIso, Iso.trans_inv, Iso.symm_inv, Category.assoc,
+  simp only [Stacks.Koszul.extendHomotopyCofiberXIso, Iso.trans_inv, Iso.symm_inv, Category.assoc,
     HomologicalComplex.homotopyCofiber.inrX_XIsoBiprod_hom_assoc, isoZeroBiprod_inv,
     biprod.inr_snd_assoc]
   simp [HomologicalComplex.homotopyCofiber.inrX]
 
 /-- Extension by zero from homological to cohomological degrees commutes with cones. -/
-private noncomputable def extendHomotopyCofiberIso
+private noncomputable def _root_.Stacks.Koszul.extendHomotopyCofiberIso
     {C : Type w} [Category C] [Preadditive C] [HasZeroObject C]
     [HasBinaryBiproducts C] (K L : ChainComplex C ℕ) (a : K ⟶ L) :
     (HomologicalComplex.homotopyCofiber a).extend
@@ -428,31 +428,31 @@ private noncomputable def extendHomotopyCofiberIso
       CochainComplex.mappingCone
         (HomologicalComplex.extendMap a ComplexShape.embeddingDownNat) :=
   (HomologicalComplex.Hom.isoOfComponents
-    (fun i => (extendHomotopyCofiberXIso K L a i).symm) (by
+    (fun i => (Stacks.Koszul.extendHomotopyCofiberXIso K L a i).symm) (by
     intro i j hij
     dsimp only [Iso.symm_hom, CochainComplex.mappingCone, HomologicalComplex.homotopyCofiber_d]
     change i + 1 = j at hij
     subst j
     cases i with
     | ofNat n =>
-        apply (isZero_extend_X_of_pos (HomologicalComplex.homotopyCofiber a) _
+        apply (Stacks.Koszul.isZero_extend_X_of_pos (HomologicalComplex.homotopyCofiber a) _
             (by simp only [Int.ofNat_eq_natCast]; omega)).eq_of_tgt
     | negSucc n =>
         cases n with
         | zero =>
-            change (extendHomotopyCofiberXIso K L a (-1)).inv ≫ _ =
-              _ ≫ (extendHomotopyCofiberXIso K L a 0).inv
+            change (Stacks.Koszul.extendHomotopyCofiberXIso K L a (-1)).inv ≫ _ =
+              _ ≫ (Stacks.Koszul.extendHomotopyCofiberXIso K L a 0).inv
             apply HomologicalComplex.homotopyCofiber.ext_from_X
               (HomologicalComplex.extendMap a ComplexShape.embeddingDownNat)
               0 (-1) (by simp)
             · simp only [← Category.assoc]
-              erw [inlX_extendHomotopyCofiberXIso_inv K L a 0]
+              erw [Stacks.Koszul.inlX_extendHomotopyCofiberXIso_inv K L a 0]
               erw [HomologicalComplex.homotopyCofiber.inlX_d
                 _ _ _ 1 (by simp) (by simp)]
               rw [HomologicalComplex.extend_d_from_eq_zero K
                 ComplexShape.embeddingDownNat 0 1 0 rfl (by simp)]
               simp only [neg_zero, zero_comp, zero_add, Category.assoc,
-                inrX_extendHomotopyCofiberXIso_inv_zero]
+                Stacks.Koszul.inrX_extendHomotopyCofiberXIso_inv_zero]
               erw [HomologicalComplex.extend_d_eq (HomologicalComplex.homotopyCofiber a)
                 ComplexShape.embeddingDownNat (i := 1) (j := 0)
                   (i' := Int.negSucc 0) (j' := 0) rfl rfl,
@@ -462,7 +462,7 @@ private noncomputable def extendHomotopyCofiberIso
                 HomologicalComplex.homotopyCofiber_d,
                 HomologicalComplex.homotopyCofiber.inlX_d'_assoc a 1 0 (by simp) (by simp)]
             · simp only [← Category.assoc]
-              erw [inrX_extendHomotopyCofiberXIso_inv_negSucc K L a 0]
+              erw [Stacks.Koszul.inrX_extendHomotopyCofiberXIso_inv_negSucc K L a 0]
               erw [HomologicalComplex.homotopyCofiber.inrX_d]
               erw [HomologicalComplex.extend_d_eq (HomologicalComplex.homotopyCofiber a)
                 ComplexShape.embeddingDownNat (i := 1) (j := 0)
@@ -472,7 +472,7 @@ private noncomputable def extendHomotopyCofiberIso
               simp only [Category.assoc, Iso.inv_hom_id_assoc,
                 HomologicalComplex.homotopyCofiber_d,
                 HomologicalComplex.homotopyCofiber.inrX_d_assoc]
-              erw [inrX_extendHomotopyCofiberXIso_inv_zero]
+              erw [Stacks.Koszul.inrX_extendHomotopyCofiberXIso_inv_zero]
               simp only [Iso.inv_hom_id_assoc]
         | succ n =>
             have hi : Int.negSucc (n + 1) + 1 = Int.negSucc n := by omega
@@ -483,7 +483,7 @@ private noncomputable def extendHomotopyCofiberIso
                 change Int.negSucc (n + 1) + 1 = Int.negSucc n
                 exact hi)
             · simp only [← Category.assoc]
-              erw [inlX_extendHomotopyCofiberXIso_inv K L a (n + 1)]
+              erw [Stacks.Koszul.inlX_extendHomotopyCofiberXIso_inv K L a (n + 1)]
               rw [HomologicalComplex.homotopyCofiber.inlX_d
                 _ _ _ (-(n : ℤ)) (by exact hi) (by change Int.negSucc n + 1 = -(n : ℤ); omega)]
               rw [HomologicalComplex.extend_d_eq (HomologicalComplex.homotopyCofiber a)
@@ -499,9 +499,9 @@ private noncomputable def extendHomotopyCofiberIso
                   (by simp) (by simp),
                 Preadditive.add_comp, Preadditive.comp_add,
                 Preadditive.neg_comp, Preadditive.comp_neg,
-                inlX_extendHomotopyCofiberXIso_inv,
-                inrX_extendHomotopyCofiberXIso_inv_negSucc]
-            · simp only [← Category.assoc, inrX_extendHomotopyCofiberXIso_inv_negSucc]
+                Stacks.Koszul.inlX_extendHomotopyCofiberXIso_inv,
+                Stacks.Koszul.inrX_extendHomotopyCofiberXIso_inv_negSucc]
+            · simp only [← Category.assoc, Stacks.Koszul.inrX_extendHomotopyCofiberXIso_inv_negSucc]
               rw [HomologicalComplex.homotopyCofiber.inrX_d]
               rw [HomologicalComplex.extend_d_eq (HomologicalComplex.homotopyCofiber a)
                 ComplexShape.embeddingDownNat (i := n + 2) (j := n + 1)
@@ -512,35 +512,35 @@ private noncomputable def extendHomotopyCofiberIso
               simp only [Category.assoc, Iso.inv_hom_id_assoc,
                 HomologicalComplex.homotopyCofiber_d,
                 HomologicalComplex.homotopyCofiber.inrX_d_assoc,
-                inrX_extendHomotopyCofiberXIso_inv_negSucc])).symm
+                Stacks.Koszul.inrX_extendHomotopyCofiberXIso_inv_negSucc])).symm
 
 /-- After adjoining `f * g` to a linear functional, its Koszul complex is homotopy equivalent to
 the mapping cone of a map from the shifted complex obtained by adjoining `f` to the complex
 obtained by adjoining `g`. -/
 @[stacks 062B]
-theorem exists_homotopyEquiv_koszulComplex_coprod_mul_mappingCone
+theorem _root_.Stacks.Koszul.exists_homotopyEquiv_koszulComplex_coprod_mul_mappingCone
     {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
     (φ : E →ₗ[R] R) (f g : R) :
     let K (a : R) : CochainComplex (ModuleCat.{max u v} R) ℤ :=
       (ComplexShape.embeddingDownNat.extendFunctor (ModuleCat.{max u v} R)).obj
-        (Koszul.complex (φ.coprod (a • LinearMap.id)))
+        (Stacks.Koszul.complex (φ.coprod (a • LinearMap.id)))
     ∃ ψ : (K f)⟦(-1 : ℤ)⟧ ⟶ K g,
       Nonempty (HomotopyEquiv (K (f * g)) (CochainComplex.mappingCone ψ)) := by
   dsimp
   let F := ComplexShape.embeddingDownNat.extendFunctor (ModuleCat.{max u v} R)
-  let A := F.obj (Koszul.complex φ)
-  let m (a : R) : A ⟶ A := F.map (a • 𝟙 (Koszul.complex φ))
+  let A := F.obj (Stacks.Koszul.complex φ)
+  let m (a : R) : A ⟶ A := F.map (a • 𝟙 (Stacks.Koszul.complex φ))
   have coneIso (a : R) : Nonempty
-      (F.obj (Koszul.complex (φ.coprod (a • LinearMap.id))) ≅
+      (F.obj (Stacks.Koszul.complex (φ.coprod (a • LinearMap.id))) ≅
         CochainComplex.mappingCone (m a)) := by
-    obtain ⟨e⟩ := koszulComplex_coprod_smul_id_iso_homotopyCofiber φ a
-    exact ⟨F.mapIso e ≪≫ extendHomotopyCofiberIso (Koszul.complex φ) (Koszul.complex φ)
-      (a • 𝟙 (Koszul.complex φ))⟩
+    obtain ⟨e⟩ := Stacks.Koszul.koszulComplex_coprod_smul_id_iso_homotopyCofiber φ a
+    exact ⟨F.mapIso e ≪≫ Stacks.Koszul.extendHomotopyCofiberIso (Stacks.Koszul.complex φ) (Stacks.Koszul.complex φ)
+      (a • 𝟙 (Stacks.Koszul.complex φ))⟩
   obtain ⟨ef⟩ := coneIso f
   obtain ⟨eg⟩ := coneIso g
   obtain ⟨efg⟩ := coneIso (f * g)
   obtain ⟨ψ₀, ⟨hψ₀⟩⟩ :=
-    exists_homotopyEquiv_mappingCone_comp A (m f) (m g)
+    Stacks.Koszul.exists_homotopyEquiv_mappingCone_comp A (m f) (m g)
   let ψ := ef.hom⟦(-1 : ℤ)⟧' ≫ ψ₀ ≫ eg.inv
   refine ⟨ψ, ⟨(HomotopyEquiv.ofIso efg).trans ?_⟩⟩
   have hsource : CochainComplex.mappingCone (m (f * g)) =
@@ -561,7 +561,7 @@ theorem exists_homotopyEquiv_koszulComplex_coprod_mul_mappingCone
 
 /-- Replacing the source and target of a morphism by isomorphic complexes replaces its mapping
 cone by an isomorphic one. -/
-private noncomputable def mappingConeIsoOfIso
+private noncomputable def _root_.Stacks.Koszul.mappingConeIsoOfIso
     {C : Type u} [Category C] [Preadditive C] [HasBinaryBiproducts C]
     {K₁ K₂ L₁ L₂ : CochainComplex C ℤ} (a : K₁ ≅ K₂) (b : L₁ ≅ L₂)
     (φ : K₁ ⟶ L₁) :
@@ -586,32 +586,32 @@ private noncomputable def mappingConeIsoOfIso
 /-- The Koszul complex on a finite sequence ending in `f * g` is homotopy equivalent to the mapping
 cone of a map from the shifted complex ending in `f` to the complex ending in `g`. -/
 @[stacks 062C]
-theorem exists_homotopyEquiv_koszulComplex_snoc_mul_mappingCone
+theorem _root_.Stacks.Koszul.exists_homotopyEquiv_koszulComplex_snoc_mul_mappingCone
     {R : Type u} [CommRing R] {n : ℕ} (s : Fin n → R) (f g : R) :
     let K (a : R) : CochainComplex (ModuleCat.{u} R) ℤ :=
       (ComplexShape.embeddingDownNat.extendFunctor (ModuleCat.{u} R)).obj
-        (Koszul.complex (Fintype.linearCombination R (Fin.snoc s a)))
+        (Stacks.Koszul.complex (Fintype.linearCombination R (Fin.snoc s a)))
     ∃ ψ : (K f)⟦(-1 : ℤ)⟧ ⟶ K g,
       Nonempty (HomotopyEquiv (K (f * g)) (CochainComplex.mappingCone ψ)) := by
   dsimp
   let E := ComplexShape.embeddingDownNat.extendFunctor (ModuleCat.{u} R)
-  let φ := Koszul.seqDual s
+  let φ := Stacks.Koszul.seqDual s
   let P (a : R) : CochainComplex (ModuleCat.{u} R) ℤ :=
-    E.obj (Koszul.complex (φ.coprod (a • LinearMap.id)))
+    E.obj (Stacks.Koszul.complex (φ.coprod (a • LinearMap.id)))
   let K (a : R) : CochainComplex (ModuleCat.{u} R) ℤ :=
-    E.obj (Koszul.complex (Fintype.linearCombination R (Fin.snoc s a)))
+    E.obj (Stacks.Koszul.complex (Fintype.linearCombination R (Fin.snoc s a)))
   have hchain (a : R) :
-      Koszul.complex (φ.coprod (a • LinearMap.id)) ≅
-        Koszul.complex (Fintype.linearCombination R (Fin.snoc s a)) := by
-    let h := complexLinearEquiv (snocLinearEquiv n)
-      (Koszul.seqDual (Fin.snoc s a))
-    rw [seqDual_comp_snocLinearEquiv] at h
+      Stacks.Koszul.complex (φ.coprod (a • LinearMap.id)) ≅
+        Stacks.Koszul.complex (Fintype.linearCombination R (Fin.snoc s a)) := by
+    let h := Stacks.Koszul.complexLinearEquiv (Stacks.Koszul.snocLinearEquiv n)
+      (Stacks.Koszul.seqDual (Fin.snoc s a))
+    rw [Stacks.Koszul.seqDual_comp_snocLinearEquiv] at h
     exact h
   let q (a : R) : P a ≅ K a := E.mapIso (hchain a)
   obtain ⟨ψ₀, ⟨hψ₀⟩⟩ :=
-    exists_homotopyEquiv_koszulComplex_coprod_mul_mappingCone φ f g
+    Stacks.Koszul.exists_homotopyEquiv_koszulComplex_coprod_mul_mappingCone φ f g
   let qf := (shiftFunctor (CochainComplex (ModuleCat.{u} R) ℤ) (-1 : ℤ)).mapIso (q f)
   exact ⟨qf.inv ≫ ψ₀ ≫ (q g).hom, ⟨(HomotopyEquiv.ofIso (q (f * g)).symm).trans
-    (hψ₀.trans (HomotopyEquiv.ofIso (mappingConeIsoOfIso qf (q g) ψ₀)))⟩⟩
+    (hψ₀.trans (HomotopyEquiv.ofIso (Stacks.Koszul.mappingConeIsoOfIso qf (q g) ψ₀)))⟩⟩
 
 end Koszul

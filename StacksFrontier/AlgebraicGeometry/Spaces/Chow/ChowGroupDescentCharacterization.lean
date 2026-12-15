@@ -52,13 +52,15 @@ The same statement for the refined Gysin map of Stacks 0ER1 is
 * [Stacks Project, Tag 0ER1](https://stacks.math.columbia.edu/tag/0ER1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -143,3 +145,4 @@ theorem exists_flatPullbackChowHom_iff (sX : X ⟶ D.space) (hX : D.IsGood sX) (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

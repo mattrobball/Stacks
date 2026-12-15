@@ -52,15 +52,17 @@ and Stacks 033E descends Noetherianity of `Γ(W, ⊤)` to `Γ(X, i)`. Noetherian
 * [Stacks Project, Tag 03MH](https://stacks.math.columbia.edu/tag/03MH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Local Noetherianity of algebraic spaces over `S` descends along a surjective, affine, flat
 morphism. -/
@@ -70,17 +72,17 @@ theorem hasEtaleLocalProperty_isLocallyNoetherian_of_surjective_affine_flat
     (hpSurjective : IsSurjective B S hS p) (hpAffine : IsAffineHom B S hS p)
     (hpFlat : IsFlat B S hS p)
     (hZNoetherian : HasEtaleLocalProperty B S hS Z
-      (fun W : Scheme.{u} => IsLocallyNoetherian W)) :
-    HasEtaleLocalProperty B S hS T (fun W : Scheme.{u} => IsLocallyNoetherian W) := by
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W)) :
+    HasEtaleLocalProperty B S hS T (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) := by
   obtain ⟨U, u, huSurjective, huEtale⟩ := hT.exists_atlas
   refine ⟨U, u, huSurjective, huEtale, ?_⟩
-  change IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)
+  change AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)
   set X := (BigFppfOver.toScheme B S hS).obj U
-  rw [isLocallyNoetherian_iff_of_iSup_eq_top (S := fun i : X.affineOpens => i)
-    (iSup_affineOpens_eq_top X)]
+  rw [AlgebraicGeometry.isLocallyNoetherian_iff_of_iSup_eq_top (S := fun i : X.affineOpens => i)
+    (AlgebraicGeometry.iSup_affineOpens_eq_top X)]
   intro i
   -- The affine open `i` of `X`, viewed as an object `V` of the big fppf site over `S`.
-  have hVcut : B.Contains ((i : X.Opens) : Scheme.{u}) :=
+  have hVcut : B.Contains ((i : X.Opens) : AlgebraicGeometry.Scheme.{u}) :=
     (Scheme.size_coe_opens_le X (i : X.Opens)).trans_lt U.left.property
   set ab : B.obj hVcut ⟶ U.left :=
     B.inclusion.preimage
@@ -89,36 +91,36 @@ theorem hasEtaleLocalProperty_isLocallyNoetherian_of_surjective_affine_flat
   set V : BigFppfOver B S hS := Over.mk (ab ≫ U.hom)
   set vU : V ⟶ U := Over.homMk ab rfl
   have hvUscheme : (BigFppfOver.toScheme B S hS).map vU = (i : X.Opens).ι := hab
-  have hvUEtale : Etale ((BigFppfOver.toScheme B S hS).map vU) := by
+  have hvUEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map vU) := by
     rw [hvUscheme]; infer_instance
   -- The resulting étale chart of `T` with affine source.
   set g : yoneda.obj V ⟶ T := yoneda.map vU ≫ u
   have hgEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g :=
     etale_comp_of_scheme B S hS vU u hvUEtale huEtale
-  have hVaffine : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := i.property
+  have hVaffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := i.property
   -- Affineness of `p` presents its base change along that chart.
   obtain ⟨W, wZ, q, sq⟩ := hpAffine ⟨V, hVaffine⟩ g
-  have hWaffine : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hWaffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj W)) := W.property
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj (⟨V, hVaffine⟩ : BigAffineFppf B S hS))) := hVaffine
   -- The projection to `Z` is an étale chart of `Z`, so its source is locally Noetherian.
   have _ := inverseImage_isStableUnderBaseChange B S hS
-    (Etale.etale_isStableUnderBaseChange.{u})
+    (AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.{u})
   have _ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hwZEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf wZ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip hgEtale
-  have hWnoetherian : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
+  have hWnoetherian : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj W)) :=
     (exists_atlas_iff_forall_etale B S hS Z
-      (fun W : Scheme.{u} => IsLocallyNoetherian W) hZ).1 hZNoetherian _ wZ hwZEtale
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) hZ).1 hZNoetherian _ wZ hwZEtale
   -- The presenting morphism `q` is surjective, by Tag 03MH on the square of algebraic spaces.
   have hsquare : IsPullback
       (ObjectProperty.homMk wZ :
@@ -133,25 +135,26 @@ theorem hasEtaleLocalProperty_isLocallyNoetherian_of_surjective_affine_flat
         (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨T, hT⟩) :=
     IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ sq.w) sq
-  have hqSurjective : Surjective ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqSurjective : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) :=
     (presheaf_yoneda_map_iff B S hS inferInstance q).1
       ((surjective_yonedaMap_iff_surjective_pointsMap B S hS q).mpr
         (isSurjective_of_isPullback B S hS hsquare hpSurjective))
   -- It is flat, being the morphism of charts in a commuting square of étale charts of `p`.
-  have hqFlat : Flat ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqFlat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) :=
     hpFlat _ _ wZ g q hwZEtale hgEtale sq.w.symm
   -- Faithfully flat descent of Noetherianity on global sections.
   have hff : ((BigFppfOver.toScheme B S hS).map q).appTop.hom.FaithfullyFlat :=
-    (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine
+    (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine
       ((BigFppfOver.toScheme B S hS).map q)).mp ⟨hqFlat, hqSurjective⟩
   have hWring : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj W), ⊤) :=
-    hWnoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
-  have hVring : IsNoetherianRing Γ(((i : X.Opens) : Scheme.{u}), ⊤) :=
+    hWnoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+  have hVring : IsNoetherianRing Γ(((i : X.Opens) : AlgebraicGeometry.Scheme.{u}), ⊤) :=
     descent_noetherian ((BigFppfOver.toScheme B S hS).map q).appTop.hom hff hWring
   exact isNoetherianRing_of_ringEquiv _
-    (Scheme.Opens.topIso (i : X.Opens)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.Opens.topIso (i : X.Opens)).commRingCatIsoToRingEquiv
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -77,6 +77,7 @@ generality.
 * [Stacks Project, Tag 08S7](https://stacks.math.columbia.edu/tag/08S7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -157,3 +158,4 @@ theorem hasFlatAlgebraLift_localization_iff_of_presentation
 end Deformation.Examples.CoprimeCover
 
 end
+end Stacks

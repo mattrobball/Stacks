@@ -60,29 +60,29 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
 zero submodule, so the only case with content is the one where both degrees are non-negative,
 where this is `SetLike.mul_mem_graded`. -/
 theorem mul_mem_integerGrading {i j : ℤ} {x y : S}
-    (hx : x ∈ integerGrading (S := S) 𝒜 i) (hy : y ∈ integerGrading (S := S) 𝒜 j) :
-    x * y ∈ integerGrading (S := S) 𝒜 (i + j) := by
+    (hx : x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒜 i) (hy : y ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒜 j) :
+    x * y ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒜 (i + j) := by
   rcases lt_or_ge i 0 with hi | hi
-  · rw [integerGrading_neg _ _ hi, Submodule.mem_bot] at hx
+  · rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg _ _ hi, Submodule.mem_bot] at hx
     rw [hx, zero_mul]
     exact zero_mem _
   rcases lt_or_ge j 0 with hj | hj
-  · rw [integerGrading_neg _ _ hj, Submodule.mem_bot] at hy
+  · rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg _ _ hj, Submodule.mem_bot] at hy
     rw [hy, mul_zero]
     exact zero_mem _
   lift i to ℕ using hi
   lift j to ℕ using hj
-  rw [integerGrading_natCast, mem_homogeneousSubmodule] at hx hy
-  rw [← Nat.cast_add, integerGrading_natCast, mem_homogeneousSubmodule]
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] at hx hy
+  rw [← Nat.cast_add, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
   exact SetLike.mul_mem_graded hx hy
 
 /-- **The product of two twisted fraction representatives is a twisted fraction
 representative**, of the sum of the degrees. -/
 theorem isModuleFraction_mul {p q : ℤ} {U : Opens (ProjectiveSpectrum.top 𝒜)}
-    {a b : ∀ x : U, ModuleFiber (M := S) 𝒜 x.val}
-    (ha : IsModuleFraction 𝒜 (twistGrading (S := S) 𝒜 p) a)
-    (hb : IsModuleFraction 𝒜 (twistGrading (S := S) 𝒜 q) b) :
-    IsModuleFraction 𝒜 (twistGrading (S := S) 𝒜 (p + q)) (fun x => a x * b x) := by
+    {a b : ∀ x : U, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x.val}
+    (ha : AlgebraicGeometry.ProjectiveSpectrum.Proj.IsModuleFraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 p) a)
+    (hb : AlgebraicGeometry.ProjectiveSpectrum.Proj.IsModuleFraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 q) b) :
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.IsModuleFraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 (p + q)) (fun x => a x * b x) := by
   obtain ⟨n₁, m₁, s₁, hm₁, hs₁, hns₁, ha⟩ := ha
   obtain ⟨n₂, m₂, s₂, hm₂, hs₂, hns₂, hb⟩ := hb
   refine ⟨n₁ + n₂, m₁ * m₂, s₁ * s₂, ?_, SetLike.mul_mem_graded hs₁ hs₂,
@@ -99,32 +99,32 @@ theorem isModuleFraction_mul {p q : ℤ} {U : Opens (ProjectiveSpectrum.top 𝒜
 degrees. The local-fraction predicate is checked near each point, and near a point both factors
 have fraction representatives. -/
 theorem mul_mem_moduleSections {p q : ℤ} {U : Opens (ProjectiveSpectrum.top 𝒜)}
-    (a : moduleSections 𝒜 (twistGrading (S := S) 𝒜 p) U)
-    (b : moduleSections 𝒜 (twistGrading (S := S) 𝒜 q) U) :
-    (fun x => a.val x * b.val x) ∈ moduleSections 𝒜 (twistGrading (S := S) 𝒜 (p + q)) U := by
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 p) U)
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 q) U) :
+    (fun x => a.val x * b.val x) ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 (p + q)) U := by
   intro x
   obtain ⟨V, hxV, iV, hfracV⟩ := a.property x
   obtain ⟨W, hxW, iW, hfracW⟩ := b.property x
   refine ⟨V ⊓ W, ⟨hxV, hxW⟩, Opens.infLELeft _ _ ≫ iV, ?_⟩
-  have hV := (moduleFractionPrelocal 𝒜 (twistGrading (S := S) 𝒜 p)).res
+  have hV := (AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleFractionPrelocal 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 p)).res
     (Opens.infLELeft V W) _ hfracV
-  have hW := (moduleFractionPrelocal 𝒜 (twistGrading (S := S) 𝒜 q)).res
+  have hW := (AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleFractionPrelocal 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 q)).res
     (Opens.infLERight V W) _ hfracW
   exact isModuleFraction_mul 𝒜 hV hW
 
 /-- **The product of twisted sections** `𝒪(p)(U) × 𝒪(q)(U) → 𝒪(p + q)(U)`, computed pointwise in
 the module fibres. -/
 def twistSectionsMul (p q : ℤ) (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a : moduleSections 𝒜 (twistGrading (S := S) 𝒜 p) U)
-    (b : moduleSections 𝒜 (twistGrading (S := S) 𝒜 q) U) :
-    moduleSections 𝒜 (twistGrading (S := S) 𝒜 (p + q)) U :=
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 p) U)
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 q) U) :
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 (p + q)) U :=
   ⟨fun x => a.val x * b.val x, mul_mem_moduleSections 𝒜 a b⟩
 
 /-- The value of the product of twisted sections at a point `x` is the product of their values
 at `x`. -/
 @[simp] theorem twistSectionsMul_apply (p q : ℤ) (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a : moduleSections 𝒜 (twistGrading (S := S) 𝒜 p) U)
-    (b : moduleSections 𝒜 (twistGrading (S := S) 𝒜 q) U) (x : U) :
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 p) U)
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒜 q) U) (x : U) :
     (twistSectionsMul 𝒜 p q U a b).val x = a.val x * b.val x := rfl
 
 end Stacks.ProjTwistMultiplication
@@ -143,7 +143,7 @@ variable {A B : Type u} {σ τ : Type u}
 homomorphism, and the module fibres of the twisting sheaves are the localizations of the ring
 itself. -/
 theorem fibreMap_mul (y : ProjectiveSpectrum ℬ)
-    (z w : ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    (z w : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
     fibreMap φ hφ y (z * w) = fibreMap φ hφ y z * fibreMap φ hφ y w :=
   map_mul (Localization.localRingHom _ _ φ.toRingHom rfl) z w
 
@@ -155,8 +155,8 @@ point. -/
 sections, i.e. with the pointwise product of fraction families; the compatibility with the \
 sheaf-level multiplication maps 𝒪(p) ⊗ 𝒪(q) ⟶ 𝒪(p + q) is not covered"]
 theorem sectionsMap_twistSectionsMul (p q : ℤ) (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a : moduleSections 𝒜 (twistGrading (S := A) 𝒜 p) U)
-    (b : moduleSections 𝒜 (twistGrading (S := A) 𝒜 q) U) :
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 p) U)
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 q) U) :
     sectionsMap φ hφ (p + q) U (twistSectionsMul 𝒜 p q U a b) =
       twistSectionsMul ℬ p q (U.comap (ProjectiveSpectrum.comap φ hφ))
         (sectionsMap φ hφ p U a) (sectionsMap φ hφ q U b) :=

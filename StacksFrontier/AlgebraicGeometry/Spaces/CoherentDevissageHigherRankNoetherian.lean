@@ -69,19 +69,21 @@ only corrects the empty case.
 * [Stacks Project, Tag 07UH](https://stacks.math.columbia.edu/tag/07UH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Hypothesis (2) of Stacks 08AN -/
 
@@ -101,7 +103,7 @@ integer `r > 0`, a nonzero quasi-coherent sheaf of ideals `I ⊆ 𝒪_Z` and an 
 coherent modules `φ : (i_*I)^{⊕ r} ⟶ F` whose cokernel `Q` has support strictly smaller than
 the support of `i_*I`, which is `|Z|`. -/
 theorem exists_mono_biproduct_idealPushforward_of_schemeTheoreticSupport_eq
-    (hZtop : B.Contains (⊤_ Scheme.{u}))
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     {Z : Subfunctor X.obj} (hZ : IsClosedSubspace B S hS Z) (hint : IsReducedIrreducible B S hS Z)
@@ -143,7 +145,7 @@ closed subspace with `|Z|` irreducible and let `I ⊆ 𝒪_Z` be quasi-coherent.
 `P` holds on zero modules, satisfies hypotheses (1), (2) and (3), and holds for every coherent
 module whose support is strictly smaller than that of `i_*I`, then it holds for `i_*I`. -/
 theorem property_idealPushforward_of_property_of_lt_of_isNoetherian
-    (hZtop : B.Contains (⊤_ Scheme.{u}))
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
     (hzero : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
@@ -186,7 +188,7 @@ theorem property_idealPushforward_of_property_of_lt_of_isNoetherian
 satisfies hypotheses (1), (2) and (3), then it holds for the direct image of every quasi-coherent
 sheaf of ideals on every reduced closed subspace with irreducible space of points, which is
 hypothesis (2) of Stacks 07US. -/
-theorem forall_property_idealPushforward_of_isNoetherian (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem forall_property_idealPushforward_of_isNoetherian (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
     (hzero : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
@@ -222,7 +224,7 @@ it when `X` has no points (`AlgebraicGeometry.Space.not_forall_false_of_isEmpty_
 `X` has a point it follows from (1) and (3), which is
 `AlgebraicGeometry.Space.property_of_integralWitness_and_twoOutOfThree_of_nonempty`. -/
 theorem property_of_integralWitness_and_twoOutOfThree_of_isNoetherian
-    (hZtop : B.Contains (⊤_ Scheme.{u}))
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
     (hzero : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
@@ -262,7 +264,7 @@ theorem forall_isZero_property_of_nonempty (X : AlgebraicSpaces B S hS)
 zero modules is needed, since (1) and (3) imply it there
 (`AlgebraicGeometry.Space.forall_isZero_property_of_nonempty`). -/
 theorem property_of_integralWitness_and_twoOutOfThree_of_nonempty
-    (hZtop : B.Contains (⊤_ Scheme.{u}))
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (hne : Nonempty (points B S hS X.obj)) (P : Modules.{u, u} B S hS X.obj X.property → Prop)
     (h1 : TwoOutOfThreeCoherent B S hS X P) (h2 : ClosedUnderCoherentDirectSumDescent B S hS X P)
@@ -296,7 +298,7 @@ space with a point `P` on zero modules follows from (1) and (3) by
 `AlgebraicGeometry.Space.forall_isZero_property_of_nonempty`. -/
 @[stacks 08AN "corrected: |X| is also required to be nonempty, or P to hold on zero modules; \
 without this the statement fails on an algebraic space with no points, for the property False"]
-theorem property_of_isCoherent_of_integralWitness (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem property_of_isCoherent_of_integralWitness (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
     (h0 : Nonempty (points B S hS X.obj) ∨ ∀ M : Modules.{u, u} B S hS X.obj X.property,
@@ -331,3 +333,4 @@ theorem not_forall_false_of_isEmpty_points (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

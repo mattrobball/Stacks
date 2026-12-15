@@ -118,8 +118,8 @@ def NonvanishingLocusDegreeSection : Prop :=
   ∀ {R : Type u} {σ : Type w} [CommRing R] [SetLike σ R] [AddSubgroupClass σ R]
     (𝒜 : ℕ → σ) [GradedRing 𝒜] (_hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set R)) = ⊤)
     (d : ℕ) (a : 𝒜 d),
-    Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ))
-        (degreeSection 𝒜 d a) =
+    Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))
+        (ProjectiveSpectrum.Proj.degreeSection 𝒜 d a) =
       (AlgebraicGeometry.Proj.basicOpen 𝒜 (a : R) : Set (AlgebraicGeometry.Proj 𝒜))
 
 variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClass σ S]
@@ -172,7 +172,7 @@ theorem mem_nonvanishingLocus_degreeSection_iff_of_eq {k d : ℕ} (hk : k = d * 
     {x : ProjectiveSpectrum.top 𝒜}
     (hx : x ∈ ProjInvertibleLocus.whereInvertible 𝒜 1) :
     x ∈ Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj 𝒜)
-        (twistingSheaf 𝒜 (k : ℤ)) (degreeSection 𝒜 k a) ↔
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a) ↔
       x ∈ AlgebraicGeometry.Proj.basicOpen 𝒜 (a : S) := by
   subst hk
   exact CommonDegreeTwist.mem_nonvanishingLocus_degreeSection_iff' 𝒜 1 d a hx
@@ -201,18 +201,18 @@ theorem projOneBasisClause_of_nonvanishingLocusDegreeSection
   obtain ⟨n, hn, a, hxa, haU⟩ := exists_pos_degree_basicOpen 𝒜 hgen x U hx
   let _inst := TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin 𝒜 hgen 1
   have key : Stacks.AmpleTheory.powNonvanishingOpen (AlgebraicGeometry.Proj 𝒜)
-        (twistingSheaf 𝒜 1) n
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n
         (((tensorPowModuleIsoTwistingSheaf 𝒜 hgen (n : ℤ)).symm.hom.app ⊤)
-          (degreeSection 𝒜 n a)) =
+          (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a)) =
       AlgebraicGeometry.Proj.basicOpen 𝒜 (a : R) :=
     TopologicalSpace.Opens.ext
       ((Stacks.Ample.nonvanishingLocus_congr (X := AlgebraicGeometry.Proj 𝒜)
-        (M := twistingSheaf 𝒜 (n : ℤ))
-        (N := Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n)
+        (M := ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))
+        (N := Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n)
         (tensorPowModuleIsoTwistingSheaf 𝒜 hgen (n : ℤ)).symm
-        (degreeSection 𝒜 n a)).trans (h 𝒜 hgen n a))
+        (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a)).trans (h 𝒜 hgen n a))
   exact ⟨n, hn,
-    ((tensorPowModuleIsoTwistingSheaf 𝒜 hgen (n : ℤ)).symm.hom.app ⊤) (degreeSection 𝒜 n a),
+    ((tensorPowModuleIsoTwistingSheaf 𝒜 hgen (n : ℤ)).symm.hom.app ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 n a),
     key ▸ hxa, key ▸ haU⟩
 
 /-- **Tag 01VN's remaining absolute input, unconditionally.** For a graded ring generated in

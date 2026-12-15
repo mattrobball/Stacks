@@ -56,7 +56,7 @@ namespace Stacks.RegularRing.FlatDescent
 
 
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- **Noetherianness descends along a faithfully flat ring map** (Stacks 033E). This is the
 ring-level shadow of Mathlib's module-level
 `Submodule.IsNoetherian.of_isNoetherian_tensorProduct_of_faithfullyFlat`, applied to `M = R`
@@ -170,7 +170,7 @@ map. If it is faithfully flat and `S` is a regular ring, then `R` is a regular r
   `Algebra R S` instance and its faithful flatness is `Module.FaithfullyFlat R S`, equal to \
   `(algebraMap R S).FaithfullyFlat` by `RingHom.faithfullyFlat_algebraMap_iff`. See the module \
   docstring."]
-public theorem IsRegularRing.of_faithfullyFlat {R : Type u} (S : Type v) [CommRing R] [CommRing S]
+public theorem _root_.Stacks.IsRegularRing.of_faithfullyFlat {R : Type u} (S : Type v) [CommRing R] [CommRing S]
     [Algebra R S] [Module.FaithfullyFlat R S] [IsRegularRing S] : IsRegularRing R :=
     by exact Stacks.RegularRing.FlatDescent.solution S
 

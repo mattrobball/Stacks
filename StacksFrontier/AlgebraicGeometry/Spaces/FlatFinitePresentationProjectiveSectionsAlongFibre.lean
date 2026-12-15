@@ -190,17 +190,19 @@ which the module of the conclusion can be named. It is the faithful one: `g` is 
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ W) (g : Z ⟶ W) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
@@ -216,13 +218,13 @@ The fibre is the image of the point space of the field fibre `X ×_Y Spec κ` by
 field fibre is a quasi-compact algebraic space because `Spec κ` is one and `f` is quasi-compact,
 and the image of a quasi-compact space under a continuous map is quasi-compact. -/
 theorem isCompact_setFibre_of_isQuasiCompact
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsQuasiCompact B S hS f) (p : FieldValuedPoint B S hS Y) :
     IsCompact (setFibre B S hS f p) := by
-  have hspec : IsAffine ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
+  have hspec : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have halg : IsAlgebraicSpace B S hS (fieldFibre B S hS f p) :=
     isAlgebraicSpace_pullback B S hS f (yonedaEquiv.symm p.value) hX
       (isAlgebraicSpace_yoneda B S hS p.siteObject) hY
@@ -265,14 +267,14 @@ and of the target with a morphism between them over f, through a point of the ta
 over y and with the source chart covering the fibre — and nothing of the projectivity of the \
 sections, which is the case of schemes, Tag 05KW"]
 theorem exists_isAffine_etale_chart_square_along_fibre
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsQuasiCompact B S hS f) (y : points B S hS Y) :
     ∃ (U : SmallEtale B S hS X) (V : SmallEtale B S hS Y)
       (k : (SmallEtale.toOver B S hS X).obj U ⟶ (SmallEtale.toOver B S hS Y).obj V)
       (y' : points B S hS (yoneda.obj ((SmallEtale.toOver B S hS Y).obj V))),
-      IsAffine (chartScheme U) ∧ IsAffine (chartScheme V) ∧
+      AlgebraicGeometry.IsAffine (chartScheme U) ∧ AlgebraicGeometry.IsAffine (chartScheme V) ∧
         U.obj.hom ≫ f = yoneda.map k ≫ V.obj.hom ∧
         pointsMap B S hS _ V.obj.hom y' = y ∧
         {x : points B S hS X | pointsMap B S hS X f x = y} ⊆
@@ -289,9 +291,9 @@ theorem exists_isAffine_etale_chart_square_along_fibre
   have hpvc : pv.class B S hS (yoneda.obj V₀) = v := hpv
   -- The base change of the chart along `f`.
   have sq : IsPullback (pullback.fst f b) (pullback.snd f b) f b := IsPullback.of_hasPullback f b
-  have hW : IsAlgebraicSpace B S hS (pullback f b) :=
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback f b) :=
     isAlgebraicSpace_pullback B S hS f b hX (isAlgebraicSpace_yoneda B S hS V₀) hY
-  have hpr₁E : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hpr₁E : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst f b) :=
     presheaf_of_isPullback B S hS sq.flip hbE
   have hpr₂qc : IsQuasiCompact B S hS (pullback.snd f b) :=
@@ -301,10 +303,10 @@ theorem exists_isAffine_etale_chart_square_along_fibre
     isCompact_setFibre_of_isQuasiCompact B S hS hW (isAlgebraicSpace_yoneda B S hS V₀)
       (pullback.snd f b) hpr₂qc pv
   obtain ⟨Z, c, hZaff, hcE, hcover⟩ :=
-    exists_affine_etale_chart_of_isCompact B S hS (pullback f b) hW hTcompact
+    exists_affine_etale_chart_of_isCompact B S hS (Limits.pullback f b) hW hTcompact
   -- The commuting square of étale charts it induces.
   have hmul := isMultiplicative_presheaf_etale B S hS
-  have hgE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hgE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (c ≫ pullback.fst f b) :=
     MorphismProperty.comp_mem _ _ _ hcE hpr₁E
   let k₀ : Z ⟶ V₀ := yoneda.preimage (c ≫ pullback.snd f b)
@@ -341,7 +343,7 @@ are affine, hence compact, so by Stacks 04T7
 of finite type — morphisms out of them do not raise the cardinal size past the site's cutoff,
 and both are objects of the site. Affineness of `D` and of `E` is not needed. -/
 theorem exists_isAffine_etale_hom_projective_sections_along_fibre
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D E : BigFppfOver B S hS) (h : D ⟶ E)
     (G : ((BigFppfOver.toScheme B S hS).obj D).Modules)
     (ε : (BigFppfOver.toScheme B S hS).obj E)
@@ -350,19 +352,19 @@ theorem exists_isAffine_etale_hom_projective_sections_along_fibre
     (hflat : ∀ δ : (BigFppfOver.toScheme B S hS).obj D,
       (BigFppfOver.toScheme B S hS).map h δ = ε →
       AlgebraicGeometry.IsFlatOverAt
-        (LocallyRingedSpace.forgetToSheafedSpace.map
+        (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
           ((BigFppfOver.toScheme B S hS).map h).toLRSHom) G δ) :
     ∃ (D' E' : BigFppfOver B S hS) (p : D' ⟶ D) (q : E' ⟶ E) (k : D' ⟶ E')
       (ε' : (BigFppfOver.toScheme B S hS).obj E'),
-      Etale ((BigFppfOver.toScheme B S hS).map p) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
       k ≫ q = p ≫ h ∧
       (BigFppfOver.toScheme B S hS).map q ε' = ε ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj D') ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj E') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E') ∧
       (BigFppfOver.toScheme B S hS).map h ⁻¹' {ε} ⊆
         Set.range ((BigFppfOver.toScheme B S hS).map p) ∧
-      (let M := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map p)).obj G
+      (let M := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map p)).obj G
        letI : Module Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) Γ(M, ⊤) :=
          Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map k).appTop.hom
        Module.Projective Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) Γ(M, ⊤)) := by
@@ -374,7 +376,7 @@ theorem exists_isAffine_etale_hom_projective_sections_along_fibre
         hflat _ (by
           have hx : ((BigFppfOver.toScheme B S hS).map h).fiberι ε x ∈
               (BigFppfOver.toScheme B S hS).map h ⁻¹' {ε} := by
-            rw [← Scheme.Hom.range_fiberι]
+            rw [← AlgebraicGeometry.Scheme.Hom.range_fiberι]
             exact Set.mem_range_self x
           exact hx)
   have := hNaff
@@ -410,7 +412,7 @@ theorem exists_isAffine_etale_hom_projective_sections_along_fibre
 /-- A scheme point `δ` of `U` mapping to the scheme point of `w` under `h : U ⟶ V` corresponds to
 a point of `yoneda.obj U` mapping to `w`. -/
 private theorem pointsMap_yoneda_symm_eq_of_map_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
     (h : U ⟶ V) (δ : (BigFppfOver.toScheme B S hS).obj U) (w : points B S hS (yoneda.obj V))
     (hδ : (BigFppfOver.toScheme B S hS).map h δ = pointsToScheme B S hS V w) :
     pointsMap B S hS (yoneda.obj U) (yoneda.map h) ((pointsEquivScheme B S hS U).symm δ) = w := by
@@ -454,7 +456,7 @@ projectivity of the sections — with quasi-coherence and the tag's conditions (
 the module in their étale-chartwise form, for a consumer holding chart data; the case of \
 schemes, Tag 05KW, is discharged inside the big fppf site"]
 theorem exists_isAffine_etale_charts_projective_sections_along_fibre
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (𝓕 : Modules.{u, u} B S hS X hX) (y : points B S hS Y)
@@ -467,7 +469,7 @@ theorem exists_isAffine_etale_charts_projective_sections_along_fibre
       U.obj.hom ≫ f = yoneda.map g ≫ V.obj.hom →
       pointsMap B S hS X f (pointsMap B S hS _ U.obj.hom x') = y →
       AlgebraicGeometry.IsFlatOverAt
-        (LocallyRingedSpace.forgetToSheafedSpace.map
+        (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
           ((BigFppfOver.toScheme B S hS).map g).toLRSHom)
         (restrictToChart B S hS hX 𝓕 U) (pointsToScheme B S hS _ x')) :
     ∃ (U : SmallEtale B S hS X) (V : SmallEtale B S hS Y)
@@ -475,17 +477,17 @@ theorem exists_isAffine_etale_charts_projective_sections_along_fibre
       (p : X' ⟶ (SmallEtale.toOver B S hS X).obj U)
       (q : Y' ⟶ (SmallEtale.toOver B S hS Y).obj V) (k : X' ⟶ Y')
       (y' : points B S hS (yoneda.obj Y')),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map p ≫ U.obj.hom) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ V.obj.hom) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj X') ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Y') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y') ∧
       (yoneda.map p ≫ U.obj.hom) ≫ f = yoneda.map k ≫ yoneda.map q ≫ V.obj.hom ∧
       pointsMap B S hS _ (yoneda.map q ≫ V.obj.hom) y' = y ∧
       {x : points B S hS X | pointsMap B S hS X f x = y} ⊆
         Set.range (pointsMap B S hS _ (yoneda.map p ≫ U.obj.hom)) ∧
-      (let M := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map p)).obj
+      (let M := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map p)).obj
            (restrictToChart B S hS hX 𝓕 U)
        letI : Module Γ((BigFppfOver.toScheme B S hS).obj Y', ⊤) Γ(M, ⊤) :=
          Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map k).appTop.hom
@@ -494,22 +496,22 @@ theorem exists_isAffine_etale_charts_projective_sections_along_fibre
   -- The unconditional diagram.
   obtain ⟨U, V, k₀, y₀, hUaff, hVaff, hsq, hy₀, -, hsharp⟩ :=
     exists_isAffine_etale_chart_square_along_fibre B S hS hX hY f hfp.2.1 y
-  have hUaff' : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hUaff' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS X).obj U)) := hUaff
-  have hVaff' : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hVaff' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS Y).obj V)) := hVaff
   -- Both charts being affine, the morphism of schemes is of finite presentation.
-  have hk₀lfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k₀) :=
+  have hk₀lfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k₀) :=
     hfp.1 _ _ U.obj.hom V.obj.hom k₀ U.property V.property hsq.symm
   have hk₀fp : FinitePresentation ((BigFppfOver.toScheme B S hS).map k₀) :=
-    ⟨hk₀lfp, (quasiCompact_iff_compactSpace _).mpr inferInstance, inferInstance⟩
+    ⟨hk₀lfp, (AlgebraicGeometry.quasiCompact_iff_compactSpace _).mpr inferInstance, inferInstance⟩
   set vs := pointsToScheme B S hS ((SmallEtale.toOver B S hS Y).obj V) y₀ with hvs
   -- Flatness holds along the whole fibre of that morphism of schemes.
   have hflatk : ∀ δ : (BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X).obj U),
       (BigFppfOver.toScheme B S hS).map k₀ δ = vs →
       AlgebraicGeometry.IsFlatOverAt
-        (LocallyRingedSpace.forgetToSheafedSpace.map
+        (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
           ((BigFppfOver.toScheme B S hS).map k₀).toLRSHom)
         (restrictToChart B S hS hX 𝓕 U) δ := by
     intro δ hδ
@@ -532,10 +534,10 @@ theorem exists_isAffine_etale_charts_projective_sections_along_fibre
     exists_isAffine_etale_hom_projective_sections_along_fibre B S hS _ _ k₀
       (restrictToChart B S hS hX 𝓕 U) vs hk₀fp (hqc U) (h𝓕fp U) hflatk
   -- The resulting diagram is the one asked for.
-  have hpEp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hpEp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map p ≫ U.obj.hom) :=
     etale_comp_of_scheme B S hS p U.obj.hom hpE U.property
-  have hqEq : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hqEq : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ V.obj.hom) :=
     etale_comp_of_scheme B S hS q V.obj.hom hqE V.property
   have hsqfin : (yoneda.map p ≫ U.obj.hom) ≫ f =
@@ -574,10 +576,10 @@ condition and the asserted one are membership of `x` in the relative flat locus 
 Stacks 0DLR, which names no chart. Quasi-coherence is the hypothesis of Stacks 05VP, which
 that equivalence rests on, and is the hypothesis Tag 0CVZ makes on `𝓕`. -/
 theorem isFlatOverAtOnChartDiagram_of_isFlatOverAtPoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (f : X ⟶ Y) (𝓕 : Modules.{u, u} B S hS X hX) (h𝓕 : 𝓕.IsQuasicoherentOnSite)
+    (f : X ⟶ Y) (𝓕 : Modules.{u, u} B S hS X hX) (h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕))
     {x : points B S hS X} (hx : IsFlatOverAtPoint B S hS hX f 𝓕 x)
     (d : ChartDiagram B S hS X Y f) (u : etaleChartScheme B S hS d.U)
     (hu : pointOfEtaleChart B S hS d.U u = x) :
@@ -617,12 +619,12 @@ quasi-coherent and of finite presentation on the small étale site, and conditio
 some-chart form which Stacks 05VV gives it; no chartwise condition on the module appears, and \
 the case of schemes, Tag 05KW, is discharged inside the big fppf site"]
 theorem exists_isAffine_etale_charts_projective_sections_along_fibre_of_isFlatOverAtPoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (𝓕 : Modules.{u, u} B S hS X hX) (y : points B S hS Y)
     (hfp : IsFinitePresentation B S hS f)
-    (hqc : 𝓕.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite 𝓕))
     (h𝓕fp : SheafOfModules.IsFinitePresentationOnSite 𝓕)
     (hflat : ∀ x : points B S hS X, pointsMap B S hS X f x = y →
       IsFlatOverAtPoint B S hS hX f 𝓕 x) :
@@ -631,17 +633,17 @@ theorem exists_isAffine_etale_charts_projective_sections_along_fibre_of_isFlatOv
       (p : X' ⟶ (SmallEtale.toOver B S hS X).obj U)
       (q : Y' ⟶ (SmallEtale.toOver B S hS Y).obj V) (k : X' ⟶ Y')
       (y' : points B S hS (yoneda.obj Y')),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map p ≫ U.obj.hom) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ V.obj.hom) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj X') ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Y') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y') ∧
       (yoneda.map p ≫ U.obj.hom) ≫ f = yoneda.map k ≫ yoneda.map q ≫ V.obj.hom ∧
       pointsMap B S hS _ (yoneda.map q ≫ V.obj.hom) y' = y ∧
       {x : points B S hS X | pointsMap B S hS X f x = y} ⊆
         Set.range (pointsMap B S hS _ (yoneda.map p ≫ U.obj.hom)) ∧
-      (let M := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map p)).obj
+      (let M := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map p)).obj
            (restrictToChart B S hS hX 𝓕 U)
        letI : Module Γ((BigFppfOver.toScheme B S hS).obj Y', ⊤) Γ(M, ⊤) :=
          Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map k).appTop.hom
@@ -661,3 +663,4 @@ theorem exists_isAffine_etale_charts_projective_sections_along_fibre_of_isFlatOv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

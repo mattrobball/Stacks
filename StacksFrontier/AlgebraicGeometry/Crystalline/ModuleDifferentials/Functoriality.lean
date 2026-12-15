@@ -69,9 +69,10 @@ identification unique.
 * [Stacks Project, Tag 07KK](https://stacks.math.columbia.edu/tag/07KK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -638,3 +639,4 @@ end Forms
 end Crystalline
 
 end
+end Stacks

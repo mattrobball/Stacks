@@ -42,14 +42,16 @@ quasi-compactness is étale local on the target (Stacks 03KG,
 * [Stacks Project, Tag 07ZX](https://stacks.math.columbia.edu/tag/07ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 
 universe u m
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, m})
 
@@ -78,3 +80,4 @@ theorem isQuasiCompact_π
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

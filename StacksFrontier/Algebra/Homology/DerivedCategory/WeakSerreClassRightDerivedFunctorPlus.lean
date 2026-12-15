@@ -28,13 +28,15 @@ of `D⁺(𝒜)` all of whose cohomology objects lie in `P`, all cohomology objec
 * [Stacks Project, Tag 015J](https://stacks.math.columbia.edu/tag/015J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w w' v v' u u'
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 /-- Every object of `D⁺(𝒜)` is isomorphic to the image of a bounded below cochain complex. -/
 theorem exists_iso_Q_obj {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
@@ -46,6 +48,7 @@ theorem exists_iso_Q_obj {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCa
 end DerivedCategory.Plus
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
   [EnoughInjectives A] {B : Type u'} [Category.{v'} B] [Abelian B] [HasDerivedCategory.{w'} B]
@@ -58,14 +61,14 @@ class of objects of `𝒜` and `Q` a weak Serre class of objects of `ℬ`, and a
 @[sga "4 Vbis 2.4.1.1" "more general"]
 theorem derivedCategoryBPlus_rightDerivedFunctorPlus_obj (F : A ⥤ B) [F.Additive]
     (P : ObjectProperty A) [P.IsClosedUnderIsomorphisms]
-    (Q : ObjectProperty B) [Q.IsWeakSerreClass]
+    (Q : ObjectProperty B) [(ObjectProperty.IsWeakSerreClass Q)]
     (hF : ∀ M : A, P M → ∀ p : ℕ, Q ((F.rightDerived p).obj M))
     (K : DerivedCategory.Plus A)
     (hK : ∀ q : ℤ, P ((DerivedCategory.Plus.homologyFunctor A q).obj K)) :
     DerivedCategoryB.derivedCategoryBPlus Q (F.rightDerivedFunctorPlus.obj K).obj := by
   obtain ⟨M, ⟨eM⟩⟩ := DerivedCategory.Plus.exists_iso_Q_obj K
   obtain ⟨n₀, _⟩ := M.property
-  obtain ⟨I, _⟩ := M.obj.exists_cartanEilenbergResolution n₀
+  obtain ⟨I, _⟩ := (CochainComplex.exists_cartanEilenbergResolution M.obj n₀)
   let L : HomologicalComplex₂ B (ComplexShape.up ℤ) (ComplexShape.up ℤ) :=
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj I.bicomplex
@@ -90,30 +93,30 @@ theorem derivedCategoryBPlus_rightDerivedFunctorPlus_obj (F : A ⥤ B) [F.Additi
       (DerivedCategory.Plus.isGE_ι_obj_iff zOut n).1 hn
     exact DerivedCategory.Plus.isZero_homology_of_isGE zOut n i hi
   refine ⟨hboundOut, fun n ↦ ?_⟩
-  let Fil : ∀ (_p n : ℤ), Subobject (L.totalFiltration₂.X.X n) :=
-    fun p n ↦ Subobject.mk ((L.totalFiltration₂.filtration.ι.app (op p)).f n)
-  let Z : ∀ (_r _p n : ℤ), Subobject (L.totalFiltration₂.X.X n) :=
-    fun r p n ↦ Fil p n ⊓ (Subobject.pullback (L.totalFiltration₂.X.d n (n + 1))).obj
+  let Fil : ∀ (_p n : ℤ), Subobject ((HomologicalComplex₂.totalFiltration₂ L).X.X n) :=
+    fun p n ↦ Subobject.mk (((HomologicalComplex₂.totalFiltration₂ L).filtration.ι.app (op p)).f n)
+  let Z : ∀ (_r _p n : ℤ), Subobject ((HomologicalComplex₂.totalFiltration₂ L).X.X n) :=
+    fun r p n ↦ Fil p n ⊓ (Subobject.pullback ((HomologicalComplex₂.totalFiltration₂ L).X.d n (n + 1))).obj
       (Fil (p + r) (n + 1))
-  let D : ∀ (_r _p n : ℤ), Subobject (L.totalFiltration₂.X.X n) :=
+  let D : ∀ (_r _p n : ℤ), Subobject ((HomologicalComplex₂.totalFiltration₂ L).X.X n) :=
     fun r p n ↦ Z (r - 1) (p + 1) n ⊔
-      (Subobject.«exists» (L.totalFiltration₂.X.d (n - 1) n)).obj
+      (Subobject.«exists» ((HomologicalComplex₂.totalFiltration₂ L).X.d (n - 1) n)).obj
         (Z (r - 1) (p - r + 1) (n - 1))
-  let FH : ∀ (n _p : ℤ), Subobject (L.totalFiltration₂.X.homology n) :=
+  let FH : ∀ (n _p : ℤ), Subobject ((HomologicalComplex₂.totalFiltration₂ L).X.homology n) :=
     fun n p ↦ imageSubobject
-      (HomologicalComplex.homologyMap (L.totalFiltration₂.filtration.ι.app (op p)) n)
+      (HomologicalComplex.homologyMap ((HomologicalComplex₂.totalFiltration₂ L).filtration.ι.app (op p)) n)
   obtain ⟨E, e, -, hδ, -, -, -⟩ :=
-    CochainComplex.exists_cohomologicalSpectralSequence L.totalFiltration₂ Fil
+    CochainComplex.exists_cohomologicalSpectralSequence (HomologicalComplex₂.totalFiltration₂ L) Fil
       (fun _ _ ↦ rfl) Z (fun _ _ _ ↦ rfl) D (fun _ _ _ ↦ rfl)
-  obtain ⟨-, -, hE2⟩ := L.exists_iso_pages_totalFiltration₂ Fil (fun _ _ ↦ rfl)
-    Z (fun _ _ _ ↦ rfl) D (fun _ _ _ ↦ rfl) E e hδ
-  have hconv := L.isBounded_and_converges_totalFiltration₂ hfin Fil (fun _ _ ↦ rfl)
-    Z (fun _ _ _ ↦ rfl) D (fun _ _ _ ↦ rfl) FH (fun _ _ ↦ rfl) E e
+  obtain ⟨-, -, hE2⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₂ L Fil (fun _ _ ↦ rfl)
+    Z (fun _ _ _ ↦ rfl) D (fun _ _ _ ↦ rfl) E e hδ)
+  have hconv := (HomologicalComplex₂.isBounded_and_converges_totalFiltration₂ L hfin Fil (fun _ _ ↦ rfl)
+    Z (fun _ _ _ ↦ rfl) D (fun _ _ _ ↦ rfl) FH (fun _ _ ↦ rfl) E e)
   have hPage : ∀ p q : ℤ, Q ((E.page 2 zero_le_two).X (p, q)) := by
     intro p q
     obtain ⟨e₂⟩ := hE2 p q
     obtain ⟨e₂'⟩ := h2 p q
-    have hmember : Q ((F.rightDerivedPlus p).obj (M.obj.homology q)) := by
+    have hmember : Q (((rightDerivedPlus F p)).obj (M.obj.homology q)) := by
       by_cases hp : p < 0
       · have hneg :=
           (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
@@ -133,3 +136,4 @@ theorem derivedCategoryBPlus_rightDerivedFunctorPlus_obj (F : A ⥤ B) [F.Additi
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -27,11 +27,13 @@ spaces gives an fpqc covering of the new target, and an isomorphism is an fpqc c
 * [Stacks Project, Tag 03MQ](https://stacks.math.columbia.edu/tag/03MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -40,7 +42,7 @@ back along a morphism `f : X ⟶ Y` of algebraic spaces gives an fpqc covering o
 projections of the fibre products of Stacks 02X2 form an fpqc covering. -/
 @[stacks 03MR "part (3): base change"]
 theorem isFpqcCovering_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {Y X : AlgebraicSpaces B S hS} {Yi : I → AlgebraicSpaces B S hS}
     (g : ∀ i, Yi i ⟶ Y) (f : X ⟶ Y)
     (hg : IsFpqcCovering B S hS (fun i => (g i).hom)) :
@@ -57,14 +59,14 @@ theorem isFpqcCovering_pullback
 point, is an fpqc covering. -/
 @[stacks 03MR "isomorphism"]
 theorem isFpqcCovering_of_isIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) [IsIso f] :
     IsFpqcCovering B S hS (fun _ : PUnit.{v + 1} => f) := by
   have hflat : IsFlat B S hS f := by
     simpa using (holdsOnEveryEtaleChart_iso_comp_iff B S hS
-        (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) f (𝟙 G)).mpr
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f (𝟙 G)).mpr
       (holdsOnEveryEtaleChart_id_presheaf B S hS
-        (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (by intro _ _ g hg; have : AlgebraicGeometry.Etale g := hg; infer_instance) G)
   refine ⟨fun _ => hflat, fun T h => ?_⟩
   refine ⟨PreZeroHypercover.singleton (𝟙 T), inferInstance, ?_, ?_⟩
@@ -79,3 +81,4 @@ theorem isFpqcCovering_of_isIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

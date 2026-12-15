@@ -67,10 +67,11 @@ listed conditions are about one fixed additive group.
   along a faithfully flat change of algebra
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w x y
 
@@ -80,21 +81,21 @@ weakly étale (Stacks 097N), and flatness over the base ascends along a weakly �
 (Stacks 092C). -/
 theorem Module.Flat.of_isHenselization {R : Type u} [CommRing R] [IsLocalRing R]
     {Rh : Type v} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    (L : Type w) [Field L] [Algebra (ResidueField R) L] [IsHenselization R L Rh]
+    (L : Type w) [Field L] [Algebra (ResidueField R) L] [Stacks.IsLocalRing.IsHenselization R L Rh]
     (M : Type x) [AddCommGroup M] [Module R M] [Module Rh M] [IsScalarTower R Rh M]
     [Module.Flat R M] : Module.Flat Rh M :=
   have : Algebra.WeaklyEtale R Rh :=
-    Algebra.weaklyEtale_of_ind_etale (IsHenselization.ind_etale (R := R) (L := L) (Rh := Rh))
+    Algebra.weaklyEtale_of_ind_etale (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := L) (Rh := Rh))
   flat_of_flat_of_mul_flat R Rh (Algebra.WeaklyEtale.flat_lmul' R Rh) M inferInstance
 
 /-- A module over a henselization is flat over the local ring if and only if it is flat over the
 henselization. -/
 private theorem flat_iff_of_isHenselization {R : Type u} [CommRing R] [IsLocalRing R]
     {Rh : Type v} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    (L : Type w) [Field L] [Algebra (ResidueField R) L] [IsHenselization R L Rh]
+    (L : Type w) [Field L] [Algebra (ResidueField R) L] [Stacks.IsLocalRing.IsHenselization R L Rh]
     (M : Type x) [AddCommGroup M] [Module R M] [Module Rh M] [IsScalarTower R Rh M] :
     Module.Flat R M ↔ Module.Flat Rh M :=
-  have : Module.Flat R Rh := IsHenselization.flat (L := L)
+  have : Module.Flat R Rh := Stacks.IsLocalRing.IsHenselization.flat (L := L)
   ⟨fun _ => Module.Flat.of_isHenselization (R := R) (Rh := Rh) L M,
     fun _ => Module.Flat.trans R Rh M⟩
 
@@ -115,9 +116,9 @@ private theorem isScalarTower_compHom_algebraMap {A B C : Type*} [CommRing A] [C
 variable {R : Type u} {Rh : Type v} {Rsh : Type w} [CommRing R] [IsLocalRing R]
   [CommRing Rh] [IsLocalRing Rh] [CommRing Rsh] [IsLocalRing Rsh]
   [Algebra R Rh] [Algebra Rh Rsh] [Algebra R Rsh] [IsScalarTower R Rh Rsh]
-  [IsHenselization R (ResidueField R) Rh]
+  [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh]
   {K : Type x} [Field K] [Algebra (ResidueField R) K]
-  [IsHenselization R K Rsh]
+  [Stacks.IsLocalRing.IsHenselization R K Rsh]
 
 include K
 
@@ -138,8 +139,8 @@ theorem flat_tfae_henselization {Msh : Type y} [AddCommGroup Msh] [Module Rsh Ms
   let : Module R Msh := Module.compHom Msh (algebraMap R Rsh)
   let : IsScalarTower R Rh Msh := isScalarTower_compHom_algebraMap Msh
   let : IsScalarTower R Rsh Msh := IsScalarTower.of_compHom R Rsh Msh
-  let : Module.Flat R Rh := IsHenselization.flat (L := ResidueField R)
-  let : Module.Flat R Rsh := IsHenselization.flat (L := K)
+  let : Module.Flat R Rh := Stacks.IsLocalRing.IsHenselization.flat (L := ResidueField R)
+  let : Module.Flat R Rsh := Stacks.IsLocalRing.IsHenselization.flat (L := K)
   tfae_have 1 ↔ 2 := flat_iff_of_isHenselization (Rh := Rh) (ResidueField R) Msh
   tfae_have 1 ↔ 3 := flat_iff_of_isHenselization (Rh := Rsh) K Msh
   tfae_finish
@@ -161,14 +162,14 @@ theorem flat_tfae_baseChange_henselization {Mh : Type y} [AddCommGroup Mh] [Modu
   let : Module Rh (Rsh ⊗[Rh] Mh) := Module.compHom (Rsh ⊗[Rh] Mh) (algebraMap Rh Rsh)
   let : Module R (Rsh ⊗[Rh] Mh) := Module.compHom (Rsh ⊗[Rh] Mh) (algebraMap R Rsh)
   let : IsScalarTower R Rh Mh := IsScalarTower.of_compHom R Rh Mh
-  let : Module.Flat R Rh := IsHenselization.flat (L := ResidueField R)
-  let : Module.Flat R Rsh := IsHenselization.flat (L := K)
-  let : IsLocalHom (algebraMap R Rsh) := IsHenselization.isLocalHom (L := K)
+  let : Module.Flat R Rh := Stacks.IsLocalRing.IsHenselization.flat (L := ResidueField R)
+  let : Module.Flat R Rsh := Stacks.IsLocalRing.IsHenselization.flat (L := K)
+  let : IsLocalHom (algebraMap R Rsh) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := K)
   let : IsLocalHom (algebraMap Rh Rsh) := by
     apply ((IsLocalRing.local_hom_tfae (algebraMap Rh Rsh)).out 3 1).mp
-    rw [← IsHenselization.map_maximalIdeal (R := R) (Rh := Rh) (L := ResidueField R),
+    rw [← Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (Rh := Rh) (L := ResidueField R),
       Ideal.map_map, ← IsScalarTower.algebraMap_eq R Rh Rsh,
-      IsHenselization.map_maximalIdeal (R := R) (Rh := Rsh) (L := K)]
+      Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (Rh := Rsh) (L := K)]
   let : Module.Flat Rh Rsh := Module.Flat.of_isHenselization (R := R) (Rh := Rh)
     (ResidueField R) Rsh
   let : Module.FaithfullyFlat Rh Rsh := Module.FaithfullyFlat.of_flat_of_isLocalHom
@@ -202,7 +203,7 @@ theorem flat_tfae_iteratedBaseChange_henselization {M : Type y} [AddCommGroup M]
     Module.compHom (Rsh ⊗[Rh] (Rh ⊗[R] M)) (algebraMap Rh Rsh)
   let : Module R (Rsh ⊗[Rh] (Rh ⊗[R] M)) :=
     Module.compHom (Rsh ⊗[Rh] (Rh ⊗[R] M)) (algebraMap R Rsh)
-  let : Module.FaithfullyFlat R Rh := IsHenselization.faithfullyFlat (L := ResidueField R)
+  let : Module.FaithfullyFlat R Rh := Stacks.IsLocalRing.IsHenselization.faithfullyFlat (L := ResidueField R)
   have h5 := flat_tfae_baseChange_henselization (R := R) (Rh := Rh) (Rsh := Rsh) (K := K)
     (Mh := Rh ⊗[R] M)
   tfae_have 1 ↔ 2 := h5.out 1 2
@@ -247,8 +248,8 @@ flatness of the fibre of a base-changed module over the fibre of a henselization
 
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w x y
 
@@ -462,7 +463,7 @@ The hypothesis `IsSepClosure (ResidueField A) L` is carried from
 public theorem Module.Flat.quotient_iff_of_isHenselization
     {A Ash : Type u} [CommRing A] [IsLocalRing A] [CommRing Ash] [IsLocalRing Ash]
     [Algebra A Ash] (L : Type v) [Field L] [Algebra (ResidueField A) L]
-    [IsHenselization A L Ash] [IsSepClosure (ResidueField A) L]
+    [Stacks.IsLocalRing.IsHenselization A L Ash] [IsSepClosure (ResidueField A) L]
     {I : Ideal A} (hI : I ≤ maximalIdeal A)
     (N : Type w) [AddCommGroup N] [Module (A ⧸ I) N]
     [Module (Ash ⧸ I.map (algebraMap A Ash)) N]
@@ -471,11 +472,11 @@ public theorem Module.Flat.quotient_iff_of_isHenselization
   let : IsLocalRing (A ⧸ I) :=
     IsLocalRing.isLocalRing_quotient_of_le_maximalIdeal_of_isHenselization hI
   let : IsLocalRing (Ash ⧸ I.map (algebraMap A Ash)) :=
-    IsHenselization.isLocalRing_quotient L hI
+    Stacks.IsLocalRing.IsHenselization.isLocalRing_quotient L hI
   let : IsLocalHom (algebraMap (A ⧸ I) (Ash ⧸ I.map (algebraMap A Ash))) :=
-    IsHenselization.isLocalHom_quotient L hI
-  let : IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
-      (Ash ⧸ I.map (algebraMap A Ash)) := IsHenselization.quotient L hI
+    Stacks.IsLocalRing.IsHenselization.isLocalHom_quotient L hI
+  let : Stacks.IsLocalRing.IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
+      (Ash ⧸ I.map (algebraMap A Ash)) := Stacks.IsLocalRing.IsHenselization.quotient L hI
   exact flat_iff_of_isHenselization (Rh := Ash ⧸ I.map (algebraMap A Ash))
     (ResidueField (Ash ⧸ I.map (algebraMap A Ash))) N
 
@@ -492,7 +493,7 @@ carried from `IsLocalRing.IsHenselization.quotient`. -/
 public theorem Module.Flat.quotSMul_baseChange_iff_of_isHenselization
     {A Ash : Type u} [CommRing A] [IsLocalRing A] [CommRing Ash] [IsLocalRing Ash]
     [Algebra A Ash] (L : Type v) [Field L] [Algebra (ResidueField A) L]
-    [IsHenselization A L Ash] [IsSepClosure (ResidueField A) L]
+    [Stacks.IsLocalRing.IsHenselization A L Ash] [IsSepClosure (ResidueField A) L]
     {I : Ideal A} (hI : I ≤ maximalIdeal A)
     {C : Type w} (Csh : Type x) [CommRing C] [CommRing Csh] [Algebra C Csh]
     [Module.FaithfullyFlat C Csh] (J : Ideal C) [Algebra (A ⧸ I) (C ⧸ J)]
@@ -568,3 +569,4 @@ public theorem Module.Flat.quotient_ringEquiv_iff {A A' : Type*} [CommRing A] [C
   Module.Flat.compHom_ringEquiv_iff_of_tower (Ideal.quotientEquiv I J e hJ) N
 
 end
+end Stacks

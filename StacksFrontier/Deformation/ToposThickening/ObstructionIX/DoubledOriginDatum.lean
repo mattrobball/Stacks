@@ -60,6 +60,7 @@ at `implicit` transparency, which is where instance search and the rewrite machi
 * [Stacks Project, Tag 01KL](https://stacks.math.columbia.edu/tag/01KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -67,6 +68,7 @@ noncomputable section
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -219,3 +221,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

@@ -232,7 +232,7 @@ theorem isIso_totalQuotientToPiStalkApp
     fun η ↦ X.presheaf.algebra_section_stalk ⟨η.val.val, η.property⟩
   have key : totalQuotientToPiStalkApp X (op U) ≫ piStalkRestrict X U =
       CommRingCat.ofHom
-        (totalQuotientObjAlgEquivPiStalk hass hU hfin).toRingEquiv.toRingHom := by
+        (GenericPointSheaf.totalQuotientObjAlgEquivPiStalk hass hU hfin).toRingEquiv.toRingHom := by
     refine hom_ext_totalQuotient X fun r ↦ ?_
     rw [ConcreteCategory.comp_apply, totalQuotientToPiStalkApp_apply_app]
     funext η
@@ -241,10 +241,10 @@ theorem isIso_totalQuotientToPiStalkApp
       ConcreteCategory.comp_apply, ← stalkSectionsIso_hom X η.val η.property, Iso.hom_inv_id_apply]
     exact (totalQuotientObjAlgEquivPiStalk_apply_algebraMap hass hU hfin r η).symm
   have hc : ∀ t, piStalkRestrict X U (totalQuotientToPiStalkApp X (op U) t) =
-      totalQuotientObjAlgEquivPiStalk hass hU hfin t :=
+      GenericPointSheaf.totalQuotientObjAlgEquivPiStalk hass hU hfin t :=
     fun t ↦ ConcreteCategory.congr_hom key t
   rw [ConcreteCategory.isIso_iff_bijective]
-  have he := (totalQuotientObjAlgEquivPiStalk hass hU hfin).bijective
+  have he := (GenericPointSheaf.totalQuotientObjAlgEquivPiStalk hass hU hfin).bijective
   refine ⟨fun a b hab ↦ he.1 ?_, fun w ↦ ?_⟩
   · rw [← hc a, ← hc b, hab]
   · obtain ⟨x, hx⟩ := he.2 (piStalkRestrict X U w)

@@ -39,6 +39,7 @@ localization at the contraction of `𝔮` to the localization at `𝔮`, and its
 * [Stacks Project, Tag 09QE](https://stacks.math.columbia.edu/tag/09QE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace LocalCompleteIntersection
@@ -302,7 +303,7 @@ private theorem exists_away_koszulRegular_generators_of_atPrime
     have hl : rs.map (D * ·) = List.ofFn (fun i : Fin n => D * x i) := by
       rw [← hxlist]
       simp [Function.comp_def]
-    exact hl ▸ hrs.map_mul_unit hD
+    exact hl ▸ (RingTheory.Sequence.IsRegular.map_mul_unit hrs hD)
   let xs : List R := List.ofFn F
   have hregAt : RingTheory.Sequence.IsRegular (Localization.AtPrime p)
       (xs.map (algebraMap R (Localization.AtPrime p))) := by
@@ -444,7 +445,7 @@ complete intersection homomorphism. -/
 public theorem isLocalCompleteIntersection_iff_forall_isCompleteIntersectionHom
     {A B : Type u} [CommRing A] [CommRing B] [IsNoetherianRing A]
     (f : A →+* B) (hf : f.FiniteType) :
-    f.IsLocalCompleteIntersection ↔
+    (RingHom.IsLocalCompleteIntersection f) ↔
       letI := f.toAlgebra
       letI : Algebra.FiniteType A B := hf
       letI : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing A B
@@ -525,3 +526,4 @@ public theorem isLocalCompleteIntersection_iff_forall_isCompleteIntersectionHom
 end LocalCompleteIntersection
 
 end
+end Stacks

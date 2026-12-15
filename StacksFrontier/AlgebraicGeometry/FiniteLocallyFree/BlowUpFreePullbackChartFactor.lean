@@ -40,15 +40,17 @@ mode.
 * [Stacks Project, Tag 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X X' : Scheme.{u}} (b : X' ⟶ X) {I : Type u} {G : X'.Modules}
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) {I : Type u} {G : X'.Modules}
   (α : _root_.SheafOfModules.free.{u} I ⟶ G)
 
 /-- **The trivialisation of the restriction of `b^*N` to the preimage of an open `W` of `X` on
@@ -60,12 +62,12 @@ This is `AlgebraicGeometry.pullbackFreeChartIso` with its last factor -- the com
 free module on `b ⁻¹ᵁ W` with the restriction of the free module on `X'` -- left off, so that it
 is a trivialisation by the free module on the open subscheme and not by a restriction. -/
 def pullbackFreeTrivIso (W : X.Opens) (N : X.Modules)
-    (τ : Scheme.Modules.restrict N W.ι ≅
+    (τ : AlgebraicGeometry.Scheme.Modules.restrict N W.ι ≅
       _root_.SheafOfModules.free (R := W.toScheme.ringCatSheaf) I) :
-    Scheme.Modules.restrict ((Scheme.Modules.pullback b).obj N) (b ⁻¹ᵁ W).ι ≅
+    AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pullback b).obj N) (b ⁻¹ᵁ W).ι ≅
       _root_.SheafOfModules.free (R := (b ⁻¹ᵁ W).toScheme.ringCatSheaf) I :=
   restrictPullbackPreimageIso b W N ≪≫
-    (Scheme.Modules.pullback (b ∣_ W)).mapIso τ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (b ∣_ W)).mapIso τ ≪≫
     Scheme.Modules.pullbackFreeIso (b ∣_ W) I
 
 /-- **The chart comparison is the trivialisation of `b^*N` over the preimage of `W` followed by
@@ -75,18 +77,19 @@ Both sides are the same five comparisons in the same order; the two sides differ
 trivialisation of `b^*N` is cut off from the trivialisation of `𝒢`, which is the inverse of
 `Stacks.Modules.restrictFreeIso` followed by the restriction of `α`. -/
 theorem pullbackFreeChartCompIso_eq (W : X.Opens) (N : X.Modules)
-    (τ : Scheme.Modules.restrict N W.ι ≅
+    (τ : AlgebraicGeometry.Scheme.Modules.restrict N W.ι ≅
       _root_.SheafOfModules.free (R := W.toScheme.ringCatSheaf) I)
-    (hα : IsIso ((Scheme.Modules.restrictFunctor (b ⁻¹ᵁ W).ι).map α)) :
+    (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (b ⁻¹ᵁ W).ι).map α)) :
     pullbackFreeChartCompIso b α W N τ hα =
       pullbackFreeTrivIso b W N τ ≪≫ (freeChartTargetIso α (b ⁻¹ᵁ W) hα).symm :=
   Iso.ext
     ((Category.assoc _ _ _).trans
       (congrArg ((restrictPullbackPreimageIso b W N).hom ≫ ·)
         ((Category.assoc _ _ _).trans
-          (congrArg ((Scheme.Modules.pullback (b ∣_ W)).map τ.hom ≫ ·)
+          (congrArg ((AlgebraicGeometry.Scheme.Modules.pullback (b ∣_ W)).map τ.hom ≫ ·)
             (Category.assoc _ _ _)))))
 
 end AlgebraicGeometry
 
 end
+end Stacks

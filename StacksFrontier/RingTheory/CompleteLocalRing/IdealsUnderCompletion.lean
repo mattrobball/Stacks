@@ -39,6 +39,7 @@ maximal ideal there.
 * [Stacks Project, Tag 0316](https://stacks.math.columbia.edu/tag/0316)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -242,6 +243,7 @@ end AtPrime
 end IsLocalRing
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- Extending ideals along the completion map of a Noetherian local ring is injective. -/
 theorem ideal_map_algebraMap_injective {R : Type u} [CommRing R] [IsNoetherianRing R]
@@ -268,3 +270,4 @@ theorem ideal_map_eq_maximalIdeal_iff {R : Type u} [CommRing R] [IsNoetherianRin
 end AdicCompletion
 
 end
+end Stacks

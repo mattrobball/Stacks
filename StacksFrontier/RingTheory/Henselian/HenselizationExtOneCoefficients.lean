@@ -58,9 +58,10 @@ presentation at the end, by `Deformation.Examples.bijective_conormalCokernelPush
 * [Stacks Project, Tag 00S1](https://stacks.math.columbia.edu/tag/00S1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe uk uB uN
 
@@ -193,3 +194,4 @@ end
 end Deformation.Examples
 
 end
+end Stacks

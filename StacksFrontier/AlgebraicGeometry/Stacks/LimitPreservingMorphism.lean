@@ -76,22 +76,24 @@ category.
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uX vX
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
 
 /-- The underlying functor of a 1-morphism of categories fibred in groupoids is a morphism of
 fibred categories over the big fppf category of `S`. -/
 theorem isFibredOneMorphism (f : 𝒳 ⟶ 𝒴) :
-    Functor.IsFibredOneMorphism 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f) :=
-  𝒴.property.isFibredOneMorphism (CatFiberedInGroupoids.homFunctor_comp_p f)
+    CategoryTheory.Functor.IsFibredOneMorphism 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f) :=
+  𝒴.property.isFibredOneMorphism (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
 
 /-- The functor on the strict split fibres of Stacks 004A induced by a 1-morphism of
 categories fibred in groupoids: an object of the split fibre of `𝒳` over `V` is an object of
@@ -101,25 +103,25 @@ the same `W` with the same morphism. -/
 noncomputable def splitFiberMap (f : 𝒳 ⟶ 𝒴) (V : BigFppfOver B S hS) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-    𝒳.val.p.SplitFiber V ⥤ 𝒴.val.p.SplitFiber V :=
+    (CategoryTheory.Functor.SplitFiber 𝒳.val.p V) ⥤ (CategoryTheory.Functor.SplitFiber 𝒴.val.p V) :=
   letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   let hF := isFibredOneMorphism B S hS f
   { obj := fun o => ⟨o.base,
-      (Functor.fiberFunctorOfCompEq hF.comp_eq o.base).obj o.obj, o.hom⟩
+      (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq o.base).obj o.obj, o.hom⟩
     map := fun {o o'} α =>
-      Functor.SplitFiber.ofFiberHom
+      CategoryTheory.Functor.SplitFiber.ofFiberHom
         ((hF.mapPullbackFiberIso o.obj o.hom).hom ≫
-          (Functor.fiberFunctorOfCompEq hF.comp_eq V).map
-            (Functor.SplitFiber.toFiberHom α) ≫
+          (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).map
+            (CategoryTheory.Functor.SplitFiber.toFiberHom α) ≫
           (hF.mapPullbackFiberIso o'.obj o'.hom).inv)
     map_id := by
       intro o
-      apply Functor.SplitFiber.toFiberHom_injective
+      apply CategoryTheory.Functor.SplitFiber.toFiberHom_injective
       simp
     map_comp := by
       intro o o' o'' α β
-      apply Functor.SplitFiber.toFiberHom_injective
+      apply CategoryTheory.Functor.SplitFiber.toFiberHom_injective
       simp [Category.assoc] }
 
 /-- **Stacks 0CMR.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over the big
@@ -150,8 +152,8 @@ abbrev IsLimitPreserving (f : 𝒳 ⟶ 𝒴) : Prop :=
         (η : (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙
             AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}) ⋙
             AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-            Functor.fiberFunctorOfCompEq
-              (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+            CategoryTheory.Functor.fiberFunctorOfCompEq
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
               AsSmall.up.{vX, uX, max v w vX (u + 1) uX u} ≅
           H ⋙ Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙
             AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}),
@@ -159,7 +161,7 @@ abbrev IsLimitPreserving (f : 𝒳 ⟶ 𝒴) : Prop :=
           (AsSmall.down ⋙ splitFiberMap B S hS f (E.obj i) ⋙
             AsSmall.up).toCatHom) ∧
           (H = (colimMap T).toFunctor) ∧
-          (∀ (i : I) (x : 𝒳.val.p.SplitFiber (E.obj i)),
+          (∀ (i : I) (x : (CategoryTheory.Functor.SplitFiber 𝒳.val.p (E.obj i))),
             HEq
               (AsSmall.down.map
                 ((η.app
@@ -168,16 +170,16 @@ abbrev IsLimitPreserving (f : 𝒳 ⟶ 𝒴) : Prop :=
                     (AsSmall.up.{vX, max (u + 1) uX, max v w}.obj x))).hom))
               ((isFibredOneMorphism B S hS f).mapPullbackFiberIso x.obj
                 (d.π.app i ≫ x.hom)).inv) ∧
-          Nonempty (Bicategory.IsTwoFibreProduct
+          Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
             ({ pt := (colimit (Deformation.Artin.fiberDiagram 𝒳.val.p E) : Cat)
                fst := (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙
                  AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
                snd := H.toCatHom
                iso := Cat.Hom.isoMk η } :
-              Bicategory.TwoCommSq
+              CategoryTheory.Bicategory.TwoCommSq
                 (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-                  Functor.fiberFunctorOfCompEq
-                  (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+                  CategoryTheory.Functor.fiberFunctorOfCompEq
+                  (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
                   AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
                 (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙
                   AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom))
@@ -185,3 +187,4 @@ abbrev IsLimitPreserving (f : 𝒳 ⟶ 𝒴) : Prop :=
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

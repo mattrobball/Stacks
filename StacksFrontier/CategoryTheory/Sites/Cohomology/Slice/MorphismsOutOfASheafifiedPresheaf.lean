@@ -72,9 +72,10 @@ ambient one is, as on the site universes of Stacks 0A90.
 * [Stacks Project, Tag 0A90](https://stacks.math.columbia.edu/tag/0A90)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe m u v w
 
@@ -191,3 +192,4 @@ lemma overSheafify_hom_ext {φ ψ : (sheafifyModules X P).over U ⟶ N}
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

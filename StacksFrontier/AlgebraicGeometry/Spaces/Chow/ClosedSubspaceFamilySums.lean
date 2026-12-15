@@ -66,13 +66,15 @@ morphism.
 * [Stacks Project, Tag 0EDZ](https://stacks.math.columbia.edu/tag/0EDZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -242,3 +244,4 @@ theorem cycleFamilySum_apply (sX : X ⟶ D.space) (hX : D.IsGood sX)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

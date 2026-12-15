@@ -52,52 +52,54 @@ that a closed immersion into an affine scheme is the one cut out by an ideal.
 * [Stacks Project, Tag 0986](https://stacks.math.columbia.edu/tag/0986)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The preimage of a retrocompact open subset along a morphism of schemes is retrocompact: an
 open subset is retrocompact exactly when its inclusion is a spectral map, which for an open
 immersion of schemes is quasi-compactness of that immersion, and quasi-compactness of a morphism
 is stable under base change. -/
-private theorem isRetrocompact_preimage_of_isOpen {X Y : Scheme.{u}} (f : X ⟶ Y) {s : Set Y}
+private theorem isRetrocompact_preimage_of_isOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {s : Set Y}
     (hs : IsOpen s) (hc : IsRetrocompact s) : IsRetrocompact (f ⁻¹' s) :=
   IsRetrocompact_iff_isSpectralMap_subtypeVal.mpr
-    (quasiCompact_iff_isSpectralMap.mp
-      (MorphismProperty.of_isPullback (P := @QuasiCompact)
-        (isPullback_morphismRestrict f ⟨s, hs⟩)
-        (quasiCompact_iff_isSpectralMap.mpr
+    (AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mp
+      (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
+        (AlgebraicGeometry.isPullback_morphismRestrict f ⟨s, hs⟩)
+        (AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mpr
           (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp hc))))
 
 /-- A closed immersion `p : P ⟶ W` into an affine scheme whose image has compact complement is
 cut out by an ideal `I` of `Γ(W, ⊤)` whose zero locus has compact complement. -/
 private theorem exists_ideal_isCompact_compl_zeroLocus_of_isClosedImmersion
-    {P W : Scheme.{u}} [IsAffine W] (p : P ⟶ W) [IsClosedImmersion p]
+    {P W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W] (p : P ⟶ W) [AlgebraicGeometry.IsClosedImmersion p]
     (hc : IsCompact (Set.range p.base)ᶜ) :
-    ∃ (I : Ideal Γ(W, ⊤)) (_ : P ≅ Spec (CommRingCat.of (Γ(W, ⊤) ⧸ I))),
+    ∃ (I : Ideal Γ(W, ⊤)) (_ : P ≅ AlgebraicGeometry.Spec (CommRingCat.of (Γ(W, ⊤) ⧸ I))),
       IsCompact (PrimeSpectrum.zeroLocus (I : Set Γ(W, ⊤)))ᶜ := by
-  let eW : ↥W ≃ₜ ↥(Spec Γ(W, ⊤)) := TopCat.homeoOfIso (Scheme.forgetToTop.mapIso W.isoSpec)
+  let eW : ↥W ≃ₜ ↥(AlgebraicGeometry.Spec Γ(W, ⊤)) := TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso W.isoSpec)
   obtain ⟨I, eP, hfac⟩ :=
-    (IsClosedImmersion.Spec_iff (f := p ≫ W.isoSpec.hom)).mp inferInstance
+    (AlgebraicGeometry.IsClosedImmersion.Spec_iff (f := p ≫ W.isoSpec.hom)).mp inferInstance
   refine ⟨I, eP, ?_⟩
   have hrq : Set.range (p ≫ W.isoSpec.hom).base =
-      (PrimeSpectrum.zeroLocus (I : Set ↥Γ(W, ⊤)) : Set ↥(Spec Γ(W, ⊤))) := by
-    rw [hfac, Scheme.Hom.comp_base]
-    change Set.range ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).base ∘
+      (PrimeSpectrum.zeroLocus (I : Set ↥Γ(W, ⊤)) : Set ↥(AlgebraicGeometry.Spec Γ(W, ⊤))) := by
+    rw [hfac, AlgebraicGeometry.Scheme.Hom.comp_base]
+    change Set.range ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).base ∘
       eP.hom.base) = _
     rw [Set.range_comp, Set.range_eq_univ.mpr (by
-      have _ : IsIso eP.hom.base := Scheme.forgetToTop.map_isIso eP.hom
+      have _ : IsIso eP.hom.base := AlgebraicGeometry.Scheme.forgetToTop.map_isIso eP.hom
       exact ((TopCat.isIso_iff_isHomeomorph _).mp inferInstance).surjective),
       Set.image_univ]
     change Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk I)) = _
     rw [_root_.range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective]
     simp [Ideal.mk_ker]
   have himage : Set.range (p ≫ W.isoSpec.hom).base = eW '' Set.range p.base := by
-    rw [Scheme.Hom.comp_base]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base]
     change Set.range (eW ∘ p.base) = _
     rw [Set.range_comp]
   have h : IsCompact (eW '' ((Set.range p.base)ᶜ)) := hc.image eW.continuous
@@ -114,39 +116,39 @@ is a quotient of a w-contractible ring with quasi-compact open complement of its
 is therefore w-contractible. -/
 theorem SmallProetale.isWContractibleObject_baseChange_of_isRetrocompact
     (B : BigProetaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-    [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (hi : IsRetrocompact ((Set.range (B.inclusion.map i).base)ᶜ))
     (U : SmallProetale B X.obj X.property)
     (hU : SmallProetale.IsWContractibleObject B X.obj X.property U) :
     SmallProetale.IsWContractibleObject B Z.obj Z.property
       ((smallProetaleBaseChange B Z X i).obj U) := by
   obtain ⟨haff, hwc⟩ := hU
-  have haffW : IsAffine (B.inclusion.obj U.obj.left) := haff
+  have haffW : AlgebraicGeometry.IsAffine (B.inclusion.obj U.obj.left) := haff
   have hpb : IsPullback (B.inclusion.map (pullback.fst U.obj.hom i))
       (B.inclusion.map (pullback.snd U.obj.hom i))
       (B.inclusion.map U.obj.hom) (B.inclusion.map i) :=
     (IsPullback.of_hasPullback U.obj.hom i).map B.inclusion
-  have hci : IsClosedImmersion (B.inclusion.map (pullback.fst U.obj.hom i)) :=
+  have hci : AlgebraicGeometry.IsClosedImmersion (B.inclusion.map (pullback.fst U.obj.hom i)) :=
     MorphismProperty.of_isPullback hpb.flip inferInstance
-  have haffP : IsAffine (B.inclusion.obj (pullback U.obj.hom i)) :=
-    isAffine_of_isAffineHom (B.inclusion.map (pullback.fst U.obj.hom i))
+  have haffP : AlgebraicGeometry.IsAffine (B.inclusion.obj (pullback U.obj.hom i)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.map (pullback.fst U.obj.hom i))
   refine ⟨haffP, ?_⟩
   change IsWContractible.{u, u} Γ(B.inclusion.obj (pullback U.obj.hom i), ⊤)
-  set W : Scheme.{u} := B.inclusion.obj U.obj.left
-  set P : Scheme.{u} := B.inclusion.obj (pullback U.obj.hom i)
+  set W : AlgebraicGeometry.Scheme.{u} := B.inclusion.obj U.obj.left
+  set P : AlgebraicGeometry.Scheme.{u} := B.inclusion.obj (pullback U.obj.hom i)
   set p : P ⟶ W := B.inclusion.map (pullback.fst U.obj.hom i) with hp
   have hcpt : IsCompact ((Set.range p.base)ᶜ) := by
     refine IsRetrocompact.isCompact ?_
-    have hr := Scheme.image_preimage_eq_of_isPullback hpb.flip Set.univ
+    have hr := AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback hpb.flip Set.univ
     simp only [Set.preimage_univ, Set.image_univ] at hr
     rw [hp, hr, ← Set.preimage_compl]
     exact isRetrocompact_preimage_of_isOpen (B.inclusion.map U.obj.hom)
-      (IsClosedImmersion.isClosedEmbedding (B.inclusion.map i)).isClosed_range.isOpen_compl hi
+      (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding (B.inclusion.map i)).isClosed_range.isOpen_compl hi
   obtain ⟨I, eP, hcptI⟩ := exists_ideal_isCompact_compl_zeroLocus_of_isClosedImmersion p hcpt
   have hwcW : IsWContractible.{u, u} ↥Γ(W, ⊤) := hwc
   exact isWContractible_of_ringEquiv
-    ((Scheme.ΓSpecIso (CommRingCat.of (↥Γ(W, ⊤) ⧸ I))).symm ≪≫
-      Scheme.Γ.mapIso eP.op).commRingCatIsoToRingEquiv.symm
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (↥Γ(W, ⊤) ⧸ I))).symm ≪≫
+      AlgebraicGeometry.Scheme.Γ.mapIso eP.op).commRingCatIsoToRingEquiv.symm
     (isWContractible_quotient_of_isCompact_compl_zeroLocus _ hwcW I hcptI)
 
 /-- **Stacks 09BM.** Let `i : Z → X` be a closed immersion of schemes whose open complement is
@@ -155,7 +157,7 @@ sites is exact. -/
 @[stacks 09BM]
 theorem exact_smallProetalePushforward_of_isRetrocompact_compl_range
     (B : BigProetaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-    [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (hi : IsRetrocompact ((Set.range (B.inclusion.map i).base)ᶜ)) :
     exactFunctor
       (Sheaf (SmallProetale.topology B Z.obj Z.property) AddCommGrpCat.{u + 1})
@@ -179,3 +181,4 @@ theorem exact_smallProetalePushforward_of_isRetrocompact_compl_range
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

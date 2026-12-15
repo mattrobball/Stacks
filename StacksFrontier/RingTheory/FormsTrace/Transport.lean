@@ -75,8 +75,8 @@ theorem formsMapEquiv_wedgeMul (φ : B ≃ₐ[A] B') (q p : ℕ) (x : ⋀[B']^q 
 
 /-- `formsMapEquiv` commutes with the de Rham differential. -/
 theorem formsMapEquiv_deRhamDifferential (φ : B ≃ₐ[A] B') (p : ℕ) (x : ⋀[B']^p Ω[B'⁄ℤ]) :
-    formsMapEquiv φ (p + 1) (deRhamDifferential p x) =
-      deRhamDifferential p (formsMapEquiv φ p x) := by
+    formsMapEquiv φ (p + 1) (KaehlerDifferential.deRhamDifferential p x) =
+      KaehlerDifferential.deRhamDifferential p (formsMapEquiv φ p x) := by
   let : Algebra B' B := φ.symm.toRingHom.toAlgebra
   rw [formsMapEquiv_apply, formsMapEquiv_apply]
   exact formsMap_deRhamDifferential p x

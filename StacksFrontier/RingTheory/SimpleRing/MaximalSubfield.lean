@@ -15,6 +15,7 @@ subfields are maximal commutative subalgebras, to which 074V applies.
 
 @[expose] public section
 
+namespace Stacks
 open scoped IsMulCommutative
 
 variable {k D : Type*} [Field k] [DivisionRing D] [Algebra k D]
@@ -23,7 +24,7 @@ variable {k D : Type*} [Field k] [DivisionRing D] [Algebra k D]
 commutative. -/
 theorem Subalgebra.isField_iff_isMulCommutative [FiniteDimensional k D] (L : Subalgebra k D) :
     IsField L ↔ IsMulCommutative L :=
-  ⟨fun h ↦ ⟨⟨h.mul_comm⟩⟩, fun _ ↦ letI := L.fieldOfIsMulCommutative; Field.toIsField L⟩
+  ⟨fun h ↦ ⟨⟨h.mul_comm⟩⟩, fun _ ↦ letI := (fieldOfIsMulCommutative L); Field.toIsField L⟩
 
 /-- **Stacks 074W**: the dimension of a finite-dimensional central division algebra `D` over
 `k` is the square of the dimension of any maximal subfield `K ⊆ D`.
@@ -40,9 +41,10 @@ theorem Subalgebra.finrank_eq_finrank_sq_of_maximal_isField [FiniteDimensional k
     (hK : Maximal (fun S : Subalgebra k D ↦ IsField S) K) :
     Module.finrank k D = Module.finrank k K ^ 2 := by
   have h : (fun S : Subalgebra k D ↦ IsField S) = fun S : Subalgebra k D ↦ IsMulCommutative S :=
-    funext fun S ↦ propext S.isField_iff_isMulCommutative
+    funext fun S ↦ propext (isField_iff_isMulCommutative S)
   rw [h] at hK
   have := hK.prop
-  let : Field ↥K := K.fieldOfIsMulCommutative
+  let : Field ↥K := (fieldOfIsMulCommutative K)
   rw [sq]
-  exact K.isMaximal_comm_iff_finrank.1 ((Subalgebra.maximal_comm_iff_self_centralizer K).1 hK)
+  exact (isMaximal_comm_iff_finrank K).1 ((Subalgebra.maximal_comm_iff_self_centralizer K).1 hK)
+end Stacks

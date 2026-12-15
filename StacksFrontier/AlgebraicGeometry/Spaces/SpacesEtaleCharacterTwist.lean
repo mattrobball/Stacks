@@ -59,24 +59,26 @@ independent of all of that: they hold for any action of any group on any object 
 * [Stacks Project, Tag 03G0](https://stacks.math.columbia.edu/tag/03G0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS} (W : SpacesEtale B S hS X)
     {G : Type v} [Group G] (act : G →* Aut W) (χ : G →* ℤˣ)
 
 /-- The composite of the identification of `j_{W!} ℤ` with the free abelian sheaf on the
 representable presheaf of `W` and the quotient map onto the twist. -/
 def extensionByZeroConstantCharacterTwistProjection :
-    extensionByZeroConstant B S hS X W ⟶ characterTwist W act χ (topology B S hS X) :=
+    extensionByZeroConstant B S hS X W ⟶ CategoryTheory.characterTwist W act χ (topology B S hS X) :=
   (extensionByZeroConstantFreeRepresentableIso B S hS X W).hom ≫
-    freeYonedaCharacterTwistProjection W act χ (topology B S hS X)
+    CategoryTheory.freeYonedaCharacterTwistProjection W act χ (topology B S hS X)
 
 /-- Transported along the identification of the free abelian sheaf on `W` with `j_{W!} ℤ`,
 the quotient map onto the twist is the sheafification of the quotient map of presheaves. -/
@@ -84,7 +86,7 @@ lemma freeRepresentableToExtensionByZeroConstant_comp_characterTwistProjection :
     freeRepresentableToExtensionByZeroConstant B S hS X W ≫
         extensionByZeroConstantCharacterTwistProjection W act χ =
       (presheafToSheaf (topology B S hS X) AddCommGrpCat.{u + 1}).map
-        (freeYonedaCharacterTwistProjectionPresheaf W act χ) :=
+        (CategoryTheory.freeYonedaCharacterTwistProjectionPresheaf W act χ) :=
   Iso.inv_hom_id_assoc (extensionByZeroConstantFreeRepresentableIso B S hS X W) _
 
 /-- The universal section of `j_{W!} ℤ` at `φ : V ⟶ W`, followed by the quotient map onto the
@@ -93,8 +95,8 @@ lemma extensionByZeroConstantCharacterTwistProjection_generator
     {V : SpacesEtale B S hS X} (φ : V ⟶ W) :
     ((extensionByZeroConstantCharacterTwistProjection W act χ).hom.app (op V))
         (extensionByZeroConstantGenerator B S hS X W V φ) =
-      (toSheafify (topology B S hS X) (characterTwistPresheaf W act χ)).app (op V)
-        (twistedGenerator W act χ φ) := by
+      (toSheafify (topology B S hS X) (CategoryTheory.characterTwistPresheaf W act χ)).app (op V)
+        (CategoryTheory.twistedGenerator W act χ φ) := by
   have hgen : (((freeAbelianRepresentableSheaf B S hS X).obj W).obj.map φ.op)
       (freeAbelianRepresentableGenerator B S hS X W) =
     (toSheafify (topology B S hS X) (yoneda.obj W ⋙ AddCommGrpCat.free)).app (op V)
@@ -111,14 +113,15 @@ lemma extensionByZeroConstantCharacterTwistProjection_generator
       ((extensionByZeroConstantCharacterTwistProjection W act χ).hom.app (op V))
           (((freeRepresentableToExtensionByZeroConstant B S hS X W).hom.app (op V)) y) =
         ((((presheafToSheaf (topology B S hS X) AddCommGrpCat.{u + 1}).map
-          (freeYonedaCharacterTwistProjectionPresheaf W act χ)).hom).app (op V)) y :=
+          (CategoryTheory.freeYonedaCharacterTwistProjectionPresheaf W act χ)).hom).app (op V)) y :=
     fun y => congrArg (fun k => (k.hom.app (op V)) y)
       (freeRepresentableToExtensionByZeroConstant_comp_characterTwistProjection W act χ)
   rw [← freeRepresentableToExtensionByZeroConstant_generatorAt B S hS X W V φ, key, hgen]
   exact (congrArg (fun k => (k.app (op V)) (FreeAddCommGroup.of φ))
     (toSheafify_naturality (topology B S hS X)
-      (freeYonedaCharacterTwistProjectionPresheaf W act χ))).symm
+      (CategoryTheory.freeYonedaCharacterTwistProjectionPresheaf W act χ))).symm
 
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

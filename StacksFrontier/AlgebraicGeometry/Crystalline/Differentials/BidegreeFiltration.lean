@@ -60,9 +60,10 @@ span of the summands with at least `k` in the first coordinate.
 * [Stacks Project, Tag 07HS](https://stacks.math.columbia.edu/tag/07HS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe uA uB uW uR uS uM
 
@@ -260,11 +261,11 @@ private theorem comap_equiv_eq_bot {R M N : Type*} [CommRing R] [AddCommGroup M]
 decomposition `Crystalline.DividedPowerPolynomial.dividedPowerPolynomialFormsEquiv`: the step `k`
 is the span of the forms with at least `k` coefficient differentials. -/
 public def polynomialFormsCoefficientFiltration (n k : ℕ) :
-    Submodule (setIndexedDividedPowerPolynomialAlgebra B W)
+    Submodule (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
       (dividedPowerDifferentialForms (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowers B W) n) :=
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n) :=
   Submodule.comap (dividedPowerPolynomialFormsEquiv A B W n).toLinearMap
-    (antidiagonalCoefficientFiltration (setIndexedDividedPowerPolynomialAlgebra B W) n
+    (antidiagonalCoefficientFiltration (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) n
       (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) k)
 
 /-- **The filtration by coefficient degree on `Ωⁿ_{P/A,δ'}` vanishes from `k = n + 1` on.** -/
@@ -276,7 +277,7 @@ public theorem polynomialFormsCoefficientFiltration_eq_bot {n k : ℕ} (hk : n <
 public theorem polynomialFormsCoefficientFiltration_zero (n : ℕ) :
     polynomialFormsCoefficientFiltration A B W n 0 = ⊤ := by
   rw [polynomialFormsCoefficientFiltration,
-    antidiagonalCoefficientFiltration_zero (setIndexedDividedPowerPolynomialAlgebra B W) n
+    antidiagonalCoefficientFiltration_zero (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) n
       (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2)]
   exact Submodule.comap_top _
 
@@ -312,3 +313,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

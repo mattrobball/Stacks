@@ -41,9 +41,10 @@ No Stacks tag is registered: the hypotheses are on `x`, not those of Tag 024Z.
 * [Stacks Project, Tag 024Z](https://stacks.math.columbia.edu/tag/024Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open NumberField Polynomial
+open _root_.NumberField _root_.Polynomial
 
 universe u
 
@@ -229,3 +230,4 @@ end NumberField
 end
 
 end
+end Stacks

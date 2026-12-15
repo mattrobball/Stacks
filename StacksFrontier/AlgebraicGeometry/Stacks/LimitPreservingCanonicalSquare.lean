@@ -62,19 +62,21 @@ morphisms of the slice, which is
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uX vX
 
 attribute [local implicit_reducible] Bicategory.InducedBicategory Functor.Fiber
-  Functor.Fiber.fiberInclusion Functor.SplitFiber.restrict
+  Functor.Fiber.fiberInclusion CategoryTheory.Functor.SplitFiber.restrict
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
 
 /-- **`AlgebraicGeometry.Stack.splitFiberMap` commutes with strict restriction.** Restricting an
 object of the split fibre of `𝒳` over `W` to `V` and then pushing it to `𝒴` is the same as
@@ -83,8 +85,8 @@ lemma splitFiberMap_naturality (f : 𝒳 ⟶ 𝒴)
     {V W : BigFppfOver B S hS} (g : V ⟶ W) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-    Functor.SplitFiber.restrict 𝒳.val.p g ⋙ splitFiberMap B S hS f V =
-      splitFiberMap B S hS f W ⋙ Functor.SplitFiber.restrict 𝒴.val.p g := by
+    CategoryTheory.Functor.SplitFiber.restrict 𝒳.val.p g ⋙ splitFiberMap B S hS f V =
+      splitFiberMap B S hS f W ⋙ CategoryTheory.Functor.SplitFiber.restrict 𝒴.val.p g := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   let hF := isFibredOneMorphism B S hS f
@@ -93,31 +95,31 @@ lemma splitFiberMap_naturality (f : 𝒳 ⟶ 𝒴)
     rfl
   intro a b α
   apply heq_of_eq
-  apply Functor.SplitFiber.toFiberHom_injective
-  dsimp only [Functor.comp_map, splitFiberMap, Functor.SplitFiber.restrict]
-  simp only [Functor.SplitFiber.toFiberHom_ofFiberHom]
-  apply Functor.SplitFiber.restrictHom_uniq
+  apply CategoryTheory.Functor.SplitFiber.toFiberHom_injective
+  dsimp only [Functor.comp_map, splitFiberMap, CategoryTheory.Functor.SplitFiber.restrict]
+  simp only [CategoryTheory.Functor.SplitFiber.toFiberHom_ofFiberHom]
+  apply CategoryTheory.Functor.SplitFiber.restrictHom_uniq
     (o := (splitFiberMap B S hS f W).obj a)
     (o' := (splitFiberMap B S hS f W).obj b) g
-  dsimp only [splitFiberMap, Functor.SplitFiber.proj]
+  dsimp only [splitFiberMap, CategoryTheory.Functor.SplitFiber.proj]
   have hn := hF.pullbackFiberMap_mapPullbackFiberIso_hom a.obj
     (g₁ := Over.mk (g ≫ a.hom)) (g₂ := Over.mk a.hom) (Over.homMk g rfl)
   simp only [Over.mk_hom] at hn
-  simp only [Functor.map_comp, Functor.fiberInclusion_map_fiberFunctorOfCompEq_map]
+  simp only [Functor.map_comp, CategoryTheory.Functor.fiberInclusion_map_fiberFunctorOfCompEq_map]
   rw [Category.assoc, Category.assoc,
-    Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac, ← Functor.map_comp,
-    Functor.SplitFiber.restrictHom_fac, Functor.map_comp, Functor.map_comp]
-  dsimp only [Functor.pullbackFiberProj]
+    CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac, ← Functor.map_comp,
+    CategoryTheory.Functor.SplitFiber.restrictHom_fac, Functor.map_comp, Functor.map_comp]
+  dsimp only [CategoryTheory.Functor.pullbackFiberProj]
   rw [← Category.assoc, ← hn, Category.assoc, Category.assoc]
-  dsimp only [Functor.SplitFiber.proj]
-  simp only [Category.assoc, Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac]
+  dsimp only [CategoryTheory.Functor.SplitFiber.proj]
+  simp only [Category.assoc, CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac]
 
 /-- The morphism of split presheaves of Stacks 004A induced by a 1-morphism of categories fibred
 in groupoids: at `V` it is `AlgebraicGeometry.Stack.splitFiberMap`. -/
 noncomputable def splitPresheafMap (f : 𝒳 ⟶ 𝒴) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-    Functor.splitPresheaf 𝒳.val.p ⟶ Functor.splitPresheaf 𝒴.val.p :=
+    CategoryTheory.Functor.splitPresheaf 𝒳.val.p ⟶ CategoryTheory.Functor.splitPresheaf 𝒴.val.p :=
   letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   { app := fun V => (splitFiberMap B S hS f V.unop).toCatHom
@@ -173,7 +175,7 @@ tactic working at `implicit` transparency cannot cross that gap on its own. -/
 lemma fiberDiagram_map_toFunctor (E : I ⥤ BigFppfOver B S hS) {j k : Iᵒᵖ} (s : j ⟶ k) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     ((Deformation.Artin.fiberDiagram 𝒳.val.p E).map s).toFunctor =
-      AsSmall.down ⋙ Functor.SplitFiber.restrict 𝒳.val.p (E.map s.unop) ⋙ AsSmall.up := rfl
+      AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict 𝒳.val.p (E.map s.unop) ⋙ AsSmall.up := rfl
 
 /-- **The 2-cell of the square of Stacks 0CMR at a stage.** Evaluating a split fibre of `𝒳` and
 then pushing it to `𝒴` is, up to the base-change comparison of the fibred 1-morphism, the same as
@@ -182,7 +184,7 @@ noncomputable def splitEvaluationIso (f : 𝒳 ⟶ 𝒴) (V : BigFppfOver B S hS
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     Deformation.Artin.evaluateSplitFiber 𝒳.val.p V ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) V ≅
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V ≅
       splitFiberMap B S hS f V ⋙ Deformation.Artin.evaluateSplitFiber 𝒴.val.p V := by
   letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
@@ -190,13 +192,13 @@ noncomputable def splitEvaluationIso (f : 𝒳 ⟶ 𝒴) (V : BigFppfOver B S hS
     (fun x => ((isFibredOneMorphism B S hS f).mapPullbackFiberIso x.obj x.hom).symm) ?_
   intro x y α
   dsimp [Deformation.Artin.evaluateSplitFiber, splitFiberMap]
-  simp [Functor.SplitFiber.toFiberHom]
+  simp [CategoryTheory.Functor.SplitFiber.toFiberHom]
 
 /-- **The 2-cell of `AlgebraicGeometry.Stack.splitEvaluationIso` at an object of the split
 fibre** is the inverse of the base-change comparison of the fibred 1-morphism there. -/
 lemma splitEvaluationIso_hom_app (f : 𝒳 ⟶ 𝒴) (V : BigFppfOver B S hS)
     (o : letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
-      𝒳.val.p.SplitFiber V) :
+      (CategoryTheory.Functor.SplitFiber 𝒳.val.p) V) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     (splitEvaluationIso B S hS f V).hom.app o =
@@ -205,7 +207,7 @@ lemma splitEvaluationIso_hom_app (f : 𝒳 ⟶ 𝒴) (V : BigFppfOver B S hS)
 /-- `AlgebraicGeometry.Stack.splitEvaluationIso_hom_app` on the inverse side. -/
 lemma splitEvaluationIso_inv_app (f : 𝒳 ⟶ 𝒴) (V : BigFppfOver B S hS)
     (o : letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
-      𝒳.val.p.SplitFiber V) :
+      (CategoryTheory.Functor.SplitFiber 𝒳.val.p) V) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     (splitEvaluationIso B S hS f V).inv.app o =
@@ -214,3 +216,4 @@ lemma splitEvaluationIso_inv_app (f : 𝒳 ⟶ 𝒴) (V : BigFppfOver B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

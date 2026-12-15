@@ -57,9 +57,10 @@ In Lemma 034Y the commutative diagram is the data `R → A₀ → A` with `IsSca
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A prime of `R'` whose image in `Spec R` lies in the image of `Spec S` lies itself in the image
 of `Spec S'`, for any pushout square `R → S`, `R' → S'`: the image of the base change is the
@@ -96,6 +97,7 @@ theorem PrimeSpectrum.mem_range_comap_of_isPushout {R S R' S' : Type*} [CommRing
   exact (Algebra.TensorProduct.comm R' S' _).injective.nontrivial
 
 namespace Algebra.FiniteTypeSystem
+open scoped _root_.Algebra
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -200,7 +202,7 @@ theorem Algebra.exists_faithfullyFlat_finitePresentation_model_int {A B : Type u
     Algebra.exists_subring_finiteType_int_isPushout_isBaseChange (R := A) (S := B) B
   obtain ⟨i, hi⟩ := exists_faithfullyFlat_stage B R₀ S₀
   have : IsNoetherianRing (Base R₀ i) := Algebra.FiniteType.isNoetherianRing ℤ _
-  exact ⟨Base R₀ i, Ring R₀ S₀ i, inferInstance, inferInstance, inferInstance, inferInstance,
+  exact ⟨Base R₀ i, FiniteTypeSystem.Ring R₀ S₀ i, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance,
     Algebra.FinitePresentation.of_finiteType.mp inferInstance, hi,
     Algebra.FinitePresentation.of_finiteType.mp inferInstance, ringToRing_isPushout R₀ S₀ i⟩
@@ -261,3 +263,4 @@ theorem Algebra.exists_faithfullyFlat_finitePresentation_model {R : Type v} {A B
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, ?_⟩
   exact (Algebra.IsPushout.comp_iff A' A₀ B' (T := A) (S' := B₀) (T' := B)).mp hpush
+end Stacks

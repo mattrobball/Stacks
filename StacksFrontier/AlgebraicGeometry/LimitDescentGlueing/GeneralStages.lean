@@ -115,20 +115,22 @@ of categories that the tag asserts.
 
 @[expose] public section
 
+namespace Stacks
 universe v uI u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.InitiallySmall _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 namespace LimitDescent
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 section
 
-variable [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+variable [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
 
 /-- **The local case of the essential surjectivity of Stacks Tag 0EY1, over arbitrary stages.**
 
@@ -141,47 +143,47 @@ presentation over a stage.
 The model is produced over the preimage of `A` in a later stage, where the restricted system has
 affine stages so that Tag 01ZM part (1) applies, and is then pushed to the stage itself
 along the open immersion. -/
-public theorem hasQcqsModel_of_preimage_isAffineOpen (hc : IsLimit c) {X : Scheme.{u}}
+public theorem hasQcqsModel_of_preimage_isAffineOpen (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] (f : X ⟶ c.pt)
-    (hf : LocallyOfFinitePresentation f) (i : I) (A : (D.obj i).Opens) (hA : IsAffineOpen A)
+    (hf : AlgebraicGeometry.LocallyOfFinitePresentation f) (i : I) (A : (D.obj i).Opens) (hA : AlgebraicGeometry.IsAffineOpen A)
     (V : c.pt.Opens) (hV : c.π.app i ⁻¹ᵁ A = V) (hfV : ∀ x, f.base x ∈ V) :
     HasQcqsModel' D c f := by
   subst hV
-  have : LocallyOfFinitePresentation f := hf
-  have : IsAffineHom (c.π.app i) := isAffineHom_π_app D c hc i
-  have hAlim : IsAffineOpen (c.π.app i ⁻¹ᵁ A) := hA.preimage _
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf
+  have : AlgebraicGeometry.IsAffineHom (c.π.app i) := AlgebraicGeometry.isAffineHom_π_app D c hc i
+  have hAlim : AlgebraicGeometry.IsAffineOpen (c.π.app i ⁻¹ᵁ A) := hA.preimage _
   -- the restricted system has affine, hence quasi-compact and quasi-separated, stages
-  have hst (j : Over i) : IsAffine ((opensDiagram D i A).obj j) := hA.preimage _
-  have : IsAffine (opensCone D c i A).pt := hAlim
+  have hst (j : Over i) : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D i A).obj j) := hA.preimage _
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.opensCone D c i A).pt := hAlim
   -- `f` factors through the preimage of `A`, which is the limit of the restricted system
-  obtain ⟨f', hpb0⟩ : ∃ f' : X ⟶ (opensCone D c i A).pt,
+  obtain ⟨f', hpb0⟩ : ∃ f' : X ⟶ (AlgebraicGeometry.opensCone D c i A).pt,
       IsPullback (𝟙 X) f' f (c.π.app i ⁻¹ᵁ A).ι := by
     have hr : Set.range f.base ⊆ Set.range (c.π.app i ⁻¹ᵁ A).ι.base := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       rintro - ⟨x, rfl⟩
       exact hfV x
-    exact ⟨_, (IsOpenImmersion.isPullback_lift_id f (c.π.app i ⁻¹ᵁ A).ι hr).flip⟩
+    exact ⟨_, (AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id f (c.π.app i ⁻¹ᵁ A).ι hr).flip⟩
   have hf' : f' ≫ (c.π.app i ⁻¹ᵁ A).ι = f := by simpa using hpb0.w.symm
-  have hfp' : LocallyOfFinitePresentation f' :=
+  have hfp' : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb0 inferInstance
-  obtain ⟨j, Y, p, g, hp, hpb⟩ := exists_isPullback_of_finitePresentation (opensDiagram D i A)
-    (opensCone D c i A) (isLimitOpensCone D c hc i A) f'
+  obtain ⟨j, Y, p, g, hp, hpb⟩ := exists_isPullback_of_finitePresentation (AlgebraicGeometry.opensDiagram D i A)
+    (AlgebraicGeometry.opensCone D c i A) (AlgebraicGeometry.isLimitOpensCone D c hc i A) f'
     (finitePresentation_of_compactSpace f' hfp')
   have := hst j
-  have h1 : QuasiCompact p := hp.2.1
-  have h2 : QuasiSeparated p := hp.2.2
+  have h1 : AlgebraicGeometry.QuasiCompact p := hp.2.1
+  have h2 : AlgebraicGeometry.QuasiSeparated p := hp.2.2
   have hr' : c.π.app j.left ⁻¹ᵁ (D.map j.hom ⁻¹ᵁ A) = c.π.app i ⁻¹ᵁ A := by
-    rw [← Scheme.Hom.comp_preimage, c.w]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]
   have hpb2 : IsPullback
       ((c.π.app j.left).resLE (D.map j.hom ⁻¹ᵁ A) (c.π.app i ⁻¹ᵁ A) hr'.ge)
       (c.π.app i ⁻¹ᵁ A).ι (D.map j.hom ⁻¹ᵁ A).ι (c.π.app j.left) :=
-    IsOpenImmersion.isPullback _ _ _ _ (by simp) (by simp [hr'])
+    AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (by simp) (by simp [hr'])
   -- the open immersion is locally of finite presentation; `inferInstance` cannot see this
   -- through `AlgebraicGeometry.opensDiagram`, whose unfolding is not reducible
-  have hι : LocallyOfFinitePresentation (Scheme.Opens.ι (D.map j.hom ⁻¹ᵁ A)) := inferInstance
+  have hι : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Scheme.Opens.ι (D.map j.hom ⁻¹ᵁ A)) := inferInstance
   refine ⟨j.left, Y, p ≫ (D.map j.hom ⁻¹ᵁ A).ι, g,
-    QuasiCompact.compactSpace_of_compactSpace p, quasiSeparatedSpace_of_quasiSeparated p,
-    MorphismProperty.comp_mem @LocallyOfFinitePresentation _ _ hp.1 hι, ?_⟩
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p, AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated p,
+    MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation _ _ hp.1 hι, ?_⟩
   have h := hpb.paste_vert hpb2
   rwa [hf'] at h
 
@@ -196,20 +198,20 @@ locally of finite presentation over a stage.
 Nothing is assumed of the stages, and nothing of `X`: the neighbourhood is chosen inside the
 preimage of an affine open of a stage, which is possible because those preimages form a basis of
 `S` by `AlgebraicGeometry.isBasis_preimage_isAffineOpen`. -/
-public theorem exists_isAffineOpen_hasQcqsModel_mem (hc : IsLimit c) {X : Scheme.{u}}
-    (f : X ⟶ c.pt) (hf : LocallyOfFinitePresentation f) (x : X) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ HasQcqsModel' D c (U.ι ≫ f) := by
-  have : LocallyOfFinitePresentation f := hf
+public theorem exists_isAffineOpen_hasQcqsModel_mem (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ c.pt) (hf : AlgebraicGeometry.LocallyOfFinitePresentation f) (x : X) :
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧ HasQcqsModel' D c (U.ι ≫ f) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf
   obtain ⟨B, ⟨i, A, hA, hBe⟩, hxB, -⟩ :=
-    TopologicalSpace.Opens.isBasis_iff_nbhd.mp (isBasis_preimage_isAffineOpen D c hc)
+    TopologicalSpace.Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.isBasis_preimage_isAffineOpen D c hc)
       (show f.base x ∈ (⊤ : c.pt.Opens) from trivial)
   obtain ⟨U, hU, hxU, hUle⟩ :=
     TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
       (show x ∈ (f ⁻¹ᵁ B : X.Opens) from hxB)
-  have hUa : IsAffineOpen U := hU
+  have hUa : AlgebraicGeometry.IsAffineOpen U := hU
   -- `U` is produced at `TopologicalSpace.Opens`, so the projections are named explicitly
-  have : IsAffine (Scheme.Opens.toScheme U) := hUa
-  exact ⟨U, hUa, hxU, hasQcqsModel_of_preimage_isAffineOpen D c hc (Scheme.Opens.ι U ≫ f)
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme U) := hUa
+  exact ⟨U, hUa, hxU, hasQcqsModel_of_preimage_isAffineOpen D c hc (AlgebraicGeometry.Scheme.Opens.ι U ≫ f)
     inferInstance i A hA B hBe fun y => hUle y.property⟩
 
 /-- **A quasi-compact scheme locally of finite presentation over a cofiltered limit of schemes
@@ -221,10 +223,10 @@ the glueing step, with no hypothesis on the stages: compare
 `AlgebraicGeometry.LimitDescent.exists_stage_isAffineModels`, which produces the same cover but
 needs the stages quasi-separated, the affine opens of `S` being descended there rather than chosen
 inside preimages. -/
-public theorem exists_finite_hasQcqsModel_cover (hc : IsLimit c) {X : Scheme.{u}} [CompactSpace X]
-    (f : X ⟶ c.pt) (hf : LocallyOfFinitePresentation f) :
+public theorem exists_finite_hasQcqsModel_cover (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
+    (f : X ⟶ c.pt) (hf : AlgebraicGeometry.LocallyOfFinitePresentation f) :
     ∃ (J : Type u) (_ : Finite J) (U : J → X.Opens), IsOpenCover U ∧
-      ∀ k, IsAffineOpen (U k) ∧ HasQcqsModel' D c ((U k).ι ≫ f) := by
+      ∀ k, AlgebraicGeometry.IsAffineOpen (U k) ∧ HasQcqsModel' D c ((U k).ι ≫ f) := by
   choose U hUaff hxU hUm using exists_isAffineOpen_hasQcqsModel_mem D c hc f hf
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x : X => (U x : Set X))
     (fun x => (U x).isOpen) fun x _ => Set.mem_iUnion.2 ⟨x, hxU x⟩
@@ -246,11 +248,11 @@ The cover is the one produced at the universe of the schemes for the reindexing 
 along `CategoryTheory.InitiallySmall.fromCofilteredInitialModel`, whose stages are stages of the
 original diagram; the opens of `X` are untouched. -/
 public theorem exists_finite_hasQcqsModel_cover_of_initiallySmall {J : Type uI} [Category.{v} J]
-    [IsCofiltered J] [LocallySmall.{u} J] [InitiallySmall.{u} J] (E : J ⥤ Scheme.{u}) (d : Cone E)
-    (hd : IsLimit d) [∀ {a b : J} (g : a ⟶ b), IsAffineHom (E.map g)] {X : Scheme.{u}}
-    [CompactSpace X] (f : X ⟶ d.pt) (hf : LocallyOfFinitePresentation f) :
+    [IsCofiltered J] [LocallySmall.{u} J] [InitiallySmall.{u} J] (E : J ⥤ AlgebraicGeometry.Scheme.{u}) (d : Cone E)
+    (hd : IsLimit d) [∀ {a b : J} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (E.map g)] {X : AlgebraicGeometry.Scheme.{u}}
+    [CompactSpace X] (f : X ⟶ d.pt) (hf : AlgebraicGeometry.LocallyOfFinitePresentation f) :
     ∃ (K : Type u) (_ : Finite K) (U : K → X.Opens), IsOpenCover U ∧
-      ∀ k, IsAffineOpen (U k) ∧ HasQcqsModel' E d ((U k).ι ≫ f) := by
+      ∀ k, AlgebraicGeometry.IsAffineOpen (U k) ∧ HasQcqsModel' E d ((U k).ι ≫ f) := by
   obtain ⟨K, hK, U, hcov, hall⟩ := exists_finite_hasQcqsModel_cover
     (fromCofilteredInitialModel.{u} J ⋙ E) (d.whisker (fromCofilteredInitialModel.{u} J))
     ((Functor.Initial.isLimitWhiskerEquiv (fromCofilteredInitialModel.{u} J) d).symm hd) f hf
@@ -271,10 +273,10 @@ The cover of `AlgebraicGeometry.LimitDescent.exists_finite_hasQcqsModel_cover` i
 removed in `AlgebraicGeometry.LimitDescent.hasQcqsModel'_of_finallySmall`. -/
 @[ega "IV 8.1.1" "more general", ega "IV 8.8.2" "more general", sga "3 VIB 10.0" "more general"]
 public theorem hasQcqsModel'_of_small {I : Type v} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] [Small.{u} I] (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] (c : Cone D) (hc : IsLimit c)
-    {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] (f : X ⟶ c.pt)
-    (hf : LocallyOfFinitePresentation f) : HasQcqsModel' D c f := by
+    [IsDirected I (· ≤ ·)] [Small.{u} I] (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] (c : Cone D) (hc : IsLimit c)
+    {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] (f : X ⟶ c.pt)
+    (hf : AlgebraicGeometry.LocallyOfFinitePresentation f) : HasQcqsModel' D c f := by
   have : InitiallySmall.{u} Iᵒᵖ := CategoryTheory.initiallySmall_of_small_of_locallySmall _
   obtain ⟨K, hK, U, hcov, hall⟩ :=
     exists_finite_hasQcqsModel_cover_of_initiallySmall D c hc f hf
@@ -290,10 +292,10 @@ weakened to `CategoryTheory.FinallySmall.{u}`, which is what the tag's directed 
 opposite into `Iᵒᵖ` is initial because `s` is cofinal and the order is thin, and so the restricted
 diagram has the same limit. -/
 public theorem hasQcqsModel'_of_finallySmall {I : Type v} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] [FinallySmall.{u} I] (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)] (c : Cone D) (hc : IsLimit c)
-    {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] (f : X ⟶ c.pt)
-    (hf : LocallyOfFinitePresentation f) : HasQcqsModel' D c f := by
+    [IsDirected I (· ≤ ·)] [FinallySmall.{u} I] (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)] (c : Cone D) (hc : IsLimit c)
+    {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] (f : X ⟶ c.pt)
+    (hf : AlgebraicGeometry.LocallyOfFinitePresentation f) : HasQcqsModel' D c f := by
   obtain ⟨s, hs, hsw⟩ :
       ∃ (s : Set I) (_ : Small.{u} s), ∀ i : I, ∃ j ∈ s, Nonempty (i ⟶ j) :=
     FinallySmall.exists_small_weakly_terminal_set I
@@ -350,13 +352,13 @@ index category at the scheme universe. -/
   sga "4 VII 5.2" "more general"]
 public theorem exists_model_of_locallyOfFinitePresentation
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [FinallySmall.{u} I]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : Iᵒᵖ} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
     (c : Cone D) (hc : IsLimit c) (X : Over c.pt)
     (hXqc : CompactSpace X.left) (hXqs : QuasiSeparatedSpace X.left)
-    (hX : LocallyOfFinitePresentation X.hom) :
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation X.hom) :
     ∃ (i : I) (Xᵢ : Over (D.obj (.op i))),
       CompactSpace Xᵢ.left ∧ QuasiSeparatedSpace Xᵢ.left ∧
-        LocallyOfFinitePresentation Xᵢ.hom ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom ∧
         Nonempty (X ≅ (Over.pullback (c.π.app (.op i))).obj Xᵢ) := by
   have := hXqc
   have := hXqs
@@ -366,3 +368,4 @@ public theorem exists_model_of_locallyOfFinitePresentation
 end LimitDescent
 
 end AlgebraicGeometry
+end Stacks

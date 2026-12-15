@@ -65,13 +65,15 @@ product of the given projections.
 * [Stacks Project, Tag 07KZ](https://stacks.math.columbia.edu/tag/07KZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
   [HasProductsOfShape ℕ A] [HasExactLimitsOfShape (Discrete ℕ) A]
@@ -215,3 +217,4 @@ theorem exists_milnor_shortExact_of_isDerivedLimitWithProjections
 end DerivedCategory
 
 end
+end Stacks

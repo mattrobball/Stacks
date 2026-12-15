@@ -53,17 +53,19 @@ projection `U' ⟶ U`.
 * [Stacks Project, Tag 048G](https://stacks.math.columbia.edu/tag/048G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (G U : Over Z) [GrpObj G] [ModObj G U]
   {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -549,3 +551,4 @@ theorem exists_inducedAction_of_baseChangedPreRelation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

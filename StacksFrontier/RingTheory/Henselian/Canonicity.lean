@@ -40,11 +40,12 @@ no chosen map, which is the form in which the canonicity of `R → R^h → R^{sh
 * [Stacks Project, Tag 04GN](https://stacks.math.columbia.edu/tag/04GN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- **The universal property of the henselization, in existential form** (Stacks 04GS). Let
 `(R, 𝔪, κ)` be a local ring, let `Rh` be a local `R`-algebra with `R → Rh` local which is a
 filtered colimit of étale `R`-algebras and has residue field `κ`, and let `Sh` be a henselian
@@ -68,3 +69,4 @@ public theorem HenselianLocalRing.existsUnique_isLocalHom_of_ind_etale
     fun f hf => HenselianLocalRing.indEtaleAlgHom_unique hind hres f hf⟩
 
 end
+end Stacks

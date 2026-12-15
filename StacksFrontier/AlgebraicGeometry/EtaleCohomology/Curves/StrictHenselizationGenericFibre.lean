@@ -64,11 +64,12 @@ No `@[stacks]` attribute is attached: this is a component of the stalk computati
 * [Stacks Project, Tag 0AP3](https://stacks.math.columbia.edu/tag/0AP3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -126,6 +127,7 @@ theorem isFractionRing_tensorProduct_of_isDiscreteValuationRing
 end IsLocalRing.IsHenselization
 
 namespace AlgebraicGeometry.IsCurve
+open scoped _root_.AlgebraicGeometry
 
 /-- **The generic fibre of the strict henselisation of a local ring of a smooth curve is the
 fraction field of that discrete valuation ring.** Let `k` be a field, let `X` be a curve over `k`
@@ -141,18 +143,19 @@ an integral scheme is the fraction field of each of its local rings; so this is
 `IsLocalRing.IsHenselization.isFractionRing_tensorProduct_of_isDiscreteValuationRing` read at
 `𝒪_{X, x}`. -/
 @[ega "IV 18.8.12" "(i), special case", ega "IV 18.8.15" "special case"]
-theorem isFractionRing_tensorProduct_functionField (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] {x : X} (hx : IsClosed ({x} : Set X))
+theorem isFractionRing_tensorProduct_functionField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f] {x : X} (hx : IsClosed ({x} : Set X))
     (Ash : Type u) [CommRing Ash] [IsLocalRing Ash] [Algebra (X.presheaf.stalk x) Ash]
     (ksep : Type v) [Field ksep] [Algebra (ResidueField (X.presheaf.stalk x)) ksep]
     [IsSepClosure (ResidueField (X.presheaf.stalk x)) ksep]
-    [IsHenselization (X.presheaf.stalk x) ksep Ash] :
+    [IsLocalRing.IsHenselization (X.presheaf.stalk x) ksep Ash] :
     ∃ _ : IsDomain Ash, IsDiscreteValuationRing Ash ∧
       IsFractionRing Ash (Ash ⊗[X.presheaf.stalk x] X.functionField) :=
   let := isDiscreteValuationRing_stalk_of_isClosed k f hx
-  IsHenselization.isFractionRing_tensorProduct_of_isDiscreteValuationRing
+  IsLocalRing.IsHenselization.isFractionRing_tensorProduct_of_isDiscreteValuationRing
     (X.presheaf.stalk x) X.functionField Ash ksep
 
 end AlgebraicGeometry.IsCurve
 
 end
+end Stacks

@@ -206,7 +206,7 @@ functor), and `Γ(X, -) ∘ j_*` is `Γ(η, -)`
 (`Stacks.EtaleCohomology.etaleAbelianDirectImageCompGlobalSectionsIso`). So
 `H^p(X, j_* 𝐆_{m,η}) ≅ H^p(η, 𝐆_m)`, which the second hypothesis kills. -/
 theorem subsingleton_sheafH_genericPointDirectImage_multiplicativeSheaf_of_isZero_rightDerived
-    {X : Scheme.{u}} [IsIntegral X]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (hR : ∀ q : ℕ, 0 < q →
       IsZero (((etaleAbelianDirectImage.{u, u + 1} (genericPointInclusion X)).rightDerived q).obj
         (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec X.functionField))))
@@ -249,14 +249,14 @@ field of `X` is
 @[stacks 03RK "vanishing of the positive-degree étale cohomology of the direct image of 𝐆_m
 along the generic point of a curve over an algebraically closed field"]
 theorem subsingleton_sheafH_genericPointDirectImage_multiplicativeSheaf {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g]
     (p : ℕ) (hp : 1 ≤ p) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} ((genericPointDirectImage.{u, u + 1} X).obj
       (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec X.functionField))) p) := by
-  let := functionFieldAlgebra k g
+  let := AlgebraicGeometry.functionFieldAlgebra k g
   exact subsingleton_sheafH_genericPointDirectImage_multiplicativeSheaf_of_isZero_rightDerived
     (isZero_rightDerived_genericPointDirectImage_multiplicativeSheaf_of_trdeg_eq_one k
-      (trdeg_functionField_eq_one k g))
+      (AlgebraicGeometry.trdeg_functionField_eq_one k g))
     (subsingleton_sheafH_multiplicativeSheaf_spec_functionField k g) p hp
 
 /-! ### Stacks 03RM: the cohomology of `𝐆_m` on a smooth curve -/
@@ -283,7 +283,7 @@ its first map is the comparison morphism
 `Stacks.EtaleCohomology.multiplicativeDirectImageComparison` along `j`, which restricts an
 invertible global function on an étale `X`-scheme `U` to the generic fibre `U ×_X η`. -/
 theorem subsingleton_sheafH_multiplicativeSheaf_smoothCurve {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     (d : (genericPointDirectImage.{u, u + 1} X).obj
           (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec X.functionField)) ⟶
         closedPointDivisorSheaf.{u, u + 1} X)

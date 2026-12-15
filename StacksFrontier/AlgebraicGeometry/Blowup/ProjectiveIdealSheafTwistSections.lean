@@ -105,7 +105,7 @@ coherence hypotheses cannot be handed to the projective-space statements.
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
 open Stacks.AlgebraicGeometry.ProjTwistDegreeOneStep (twistedSectionsAddHom)
 open Stacks.ProjectiveCohomology (polyGrading)
 
@@ -142,24 +142,24 @@ theorem epi_projSpaceQuotientMap : Epi (projSpaceQuotientMap x hx hspan) :=
 /-- **The direct image of the structure sheaf of the blowup is coherent on `𝐏`**, by
 [Stacks, Tag 087T]: `𝐏` is locally Noetherian and `i` is a closed immersion. -/
 theorem isCoherent_pushforward_unit_blowUpSpecToProjSpace :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward (blowUpSpecToProjSpace I x hx hspan)).obj
         (SheafOfModules.unit (blowUpSpec I).ringCatSheaf)) :=
   have : IsClosedImmersion (blowUpSpecToProjSpace I x hx hspan) :=
     isClosedImmersion_blowUpSpecToProjSpace I x hx hspan
   have : IsLocallyNoetherian (blowUpSpec I) :=
-    isLocallyNoetherian_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
-  have : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
+  have : Root.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit (blowUpSpec I)
-  isCoherent_pushforward_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
+  AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion (blowUpSpecToProjSpace I x hx hspan)
     (SheafOfModules.unit (blowUpSpec I).ringCatSheaf)
 
 /-- **The ideal sheaf of the blowup inside projective space is coherent.** It is the kernel of
 `𝒪_𝐏 ⟶ i_*𝒪_X`, and both of those are coherent — the structure sheaf because `𝐏` is locally
 Noetherian, its direct image by [Stacks, Tag 087T] — so [Stacks, Tag 01BY] part (3) applies. -/
 theorem isCoherent_kernel_projSpaceQuotientMap :
-    _root_.SheafOfModules.IsCoherent (kernel (projSpaceQuotientMap x hx hspan)) :=
-  have : _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent (kernel (projSpaceQuotientMap x hx hspan)) :=
+  have : Root.SheafOfModules.IsCoherent
       (SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading A m)).ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit
       (AlgebraicGeometry.Proj (polyGrading A m))

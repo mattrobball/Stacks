@@ -41,15 +41,17 @@ inclusion of the spaces-étale site as its functor.
 * [Stacks Project, Tag 0DGN](https://stacks.math.columbia.edu/tag/0DGN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
 
 variable (T X) in
 /-- **The morphism `a_X` of Stacks 0DGM as a morphism of ringed sites**
@@ -69,7 +71,7 @@ variable {U : BigFppfSpaceOver T X}
 /-- **On the affine schemes over `U`, a sheaf of modules identified with `M^a` on the slice at
 `U` is the base change presheaf `A ↦ 𝒪(A) ⊗ M`.** -/
 theorem nonempty_toOver_iso_baseChange (N : SheafOfModules.{u + 1} (bigFppfRingSheaf T X))
-    (W : T.Schemes) (hW : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W))
+    (W : T.Schemes) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W))
     (eW : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj W ≅ U.left)
     (M : ModuleCat.{u + 1} ((ringPresheaf (T := T) (V := U)).obj (op (ofIso W hW eW))))
     (e : N.over U ≅ (associatedSheaf W hW eW).obj M) :
@@ -94,7 +96,7 @@ theorem nonempty_toOver_iso_baseChange (N : SheafOfModules.{u + 1} (bigFppfRingS
 
 /-- The image in the slice at `U` of an affine scheme identified with `U` is terminal. -/
 noncomputable def isTerminal_toSlice_ofIso (W : T.Schemes)
-    (hW : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W))
     (eW : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj W ≅ U.left) :
     IsTerminal ((toSlice T U).obj (ofIso W hW eW)) :=
   Over.mkIdTerminal.ofIso
@@ -105,8 +107,8 @@ noncomputable def isTerminal_toSlice_ofIso (W : T.Schemes)
 /-- **A sheaf of modules on `(Spaces/X)_fppf` with a global presentation on the slice at `U` is a
 base change presheaf `A ↦ 𝒪(A) ⊗ M` on the affine schemes over `U`.** -/
 theorem exists_toOver_iso_baseChange_of_hasGlobalPresentation
-    (N : SheafOfModules.{u + 1} (bigFppfRingSheaf T X)) (hN : (N.over U).HasGlobalPresentation)
-    (W : T.Schemes) (hW : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W))
+    (N : SheafOfModules.{u + 1} (bigFppfRingSheaf T X)) (hN : (Stacks.SheafOfModules.HasGlobalPresentation (N.over U)))
+    (W : T.Schemes) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W))
     (eW : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj W ≅ U.left) :
     ∃ M : ModuleCat.{u + 1} ((ringPresheaf (T := T) (V := U)).obj (op (ofIso W hW eW))),
       Nonempty ((toOver T U).op ⋙ ((SheafOfModules.toSheaf _).obj N).obj ≅
@@ -124,10 +126,10 @@ attribute [local instance] hasExt_bigFppfSpaceOver in
 object over which the sheaf has a global presentation.** -/
 theorem isZero_H'_of_hasGlobalPresentation (N : SheafOfModules.{u + 1} (bigFppfRingSheaf T X))
     (U : Over X) (hU : BigFppfSpaceOver.IsAffineSchemeOver T X U)
-    (hN : (N.over U).HasGlobalPresentation) (p : ℕ) (hp : 0 < p) :
+    (hN : (Stacks.SheafOfModules.HasGlobalPresentation (N.over U))) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H' ((SheafOfModules.toSheaf _).obj N) p U) :=
   isZero_H'_of_baseChange
-    {U | BigFppfSpaceOver.IsAffineSchemeOver T X U ∧ (N.over U).HasGlobalPresentation}
+    {U | BigFppfSpaceOver.IsAffineSchemeOver T X U ∧ (Stacks.SheafOfModules.HasGlobalPresentation (N.over U))}
     (fun _ hU => hU.1)
     (fun f hU hU' =>
       ⟨hU', SheafOfModules.HasGlobalPresentation.overMap.{u + 1, u + 1, u + 1} N f hU.2⟩)
@@ -138,3 +140,4 @@ theorem isZero_H'_of_hasGlobalPresentation (N : SheafOfModules.{u + 1} (bigFppfR
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

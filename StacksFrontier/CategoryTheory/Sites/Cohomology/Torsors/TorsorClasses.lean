@@ -37,7 +37,8 @@ there is any equivariant morphism between them.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe t w v u
 
@@ -122,7 +123,7 @@ def torsorSetoid : Setoid {F : PseudoTorsor.{t} G // F.IsTorsor} where
 /-- **The first cohomology of a sheaf of groups.** The set `H¹(C, G)` of isomorphism classes of
 `G`-torsors, the torsors having their sections in the universe `t`. -/
 def TorsorClasses : Type _ :=
-  Quotient (torsorSetoid.{t} G)
+  _root_.Quotient (torsorSetoid.{t} G)
 
 variable {G}
 
@@ -149,3 +150,4 @@ theorem TorsorClasses.mk_eq_mk_of_hom {F F' : PseudoTorsor.{t} G} (hF : F.IsTors
   (TorsorClasses.mk_eq_mk_iff hF hF').2 ⟨e, e.isIso_of_isTorsor hF⟩
 
 end SheafOfGroups
+end Stacks

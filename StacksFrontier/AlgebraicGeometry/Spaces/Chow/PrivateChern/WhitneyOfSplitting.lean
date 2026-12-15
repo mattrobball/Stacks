@@ -35,15 +35,17 @@ Both are granted Stacks 0ES8 degree by degree on the space where the filtrations
 * [Stacks Project, Tag 0ESC](https://stacks.math.columbia.edu/tag/0ESC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}} {X : D.Ambient} {sX : X ⟶ D.space}
   {hX : D.IsGood sX}
@@ -83,11 +85,11 @@ theorem mk_chernCap_eq_mul_of_filtrations
     induction k using Fin.addCases with
     | left i => simpa [N] using hL i
     | right j => simpa [N] using hM j
-  rw [mk_chernCap_eq_prod_of_filtration x h8 S.X₂ h₂ N hN (Abelian.Subobject.concatFiltration F₁ F₃)
-      (Abelian.Subobject.monotone_concatFiltration hS hF₁ hF₃ h₁a h₃0)
-      (Abelian.Subobject.concatFiltration_zero hS h₁0 h₁a h₃0)
-      (Abelian.Subobject.concatFiltration_last h₃b)
-      (Abelian.Subobject.concatFiltrationSubquotientIso hS hF₁ hF₃ h₁a h₃0 L M e₁ e₃),
+  rw [mk_chernCap_eq_prod_of_filtration x h8 S.X₂ h₂ N hN (CategoryTheory.Abelian.Subobject.concatFiltration F₁ F₃)
+      (CategoryTheory.Abelian.Subobject.monotone_concatFiltration hS hF₁ hF₃ h₁a h₃0)
+      (CategoryTheory.Abelian.Subobject.concatFiltration_zero hS h₁0 h₁a h₃0)
+      (CategoryTheory.Abelian.Subobject.concatFiltration_last h₃b)
+      (CategoryTheory.Abelian.Subobject.concatFiltrationSubquotientIso hS hF₁ hF₃ h₁a h₃0 L M e₁ e₃),
     mk_chernCap_eq_prod_of_filtration x h8 S.X₁ h₁ L hL F₁ hF₁ h₁0 h₁a e₁,
     mk_chernCap_eq_prod_of_filtration x h8 S.X₃ h₃ M hM F₃ hF₃ h₃0 h₃b e₃, List.ofFn_add,
     List.prod_append]
@@ -147,3 +149,4 @@ theorem mk_chernCap_eq_mul_of_injective {P : D.Ambient} {sP : P ⟶ D.space} {hP
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

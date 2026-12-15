@@ -24,8 +24,8 @@ back, `ℤ ⟶ 𝔽_p` being surjective.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -80,34 +80,34 @@ theorem isIso_etaleModuleExtendScalarsAdj_counit_app (G : EtaleModules.{u, 0} Λ
 
 end Counit
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **A sheaf of `𝔽_p`-modules whose underlying abelian sheaf is constructible is
 constructible.** -/
-theorem isConstructibleEtaleModule_zmod_of_forget (B : BigEtaleSite.{u}) (T : B.Scheme) (p : ℕ)
+theorem isConstructibleEtaleModule_zmod_of_forget (B : AlgebraicGeometry.BigEtaleSite.{u}) (T : B.Scheme) (p : ℕ)
     [Fact p.Prime] (G : EtaleModules.{u, 0} (ZMod p) T.obj)
     (K : Sheaf T.obj.smallEtaleTopology AddCommGrpCat.{u + 1})
     (e : (etaleModuleForgetAb.{u, 0} (ZMod p) T.obj).obj G ≅ K)
-    (hK : IsConstructibleAbelianSheaf B T
-      ((SmallEtale.sheafEquiv B T.obj T.property AddCommGrpCat.{u + 1}).inverse.obj K)) :
+    (hK : AlgebraicGeometry.IsConstructibleAbelianSheaf B T
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B T.obj T.property AddCommGrpCat.{u + 1}).inverse.obj K)) :
     IsBigSiteConstructibleEtaleModule B T (ZMod p) G := by
   have := fun (S T : B.Scheme) (f : T ⟶ S) =>
-    SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B ℤ f
-  have := SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B ℤ
+    AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B ℤ f
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B ℤ
   let φ : ℤ →+* ZMod p := Int.castRingHom (ZMod p)
   let Gℤ := (etaleModuleRestrictScalars φ T.obj).obj G
-  let J := SmallEtale.topology B T.obj T.property
-  let E := Sheaf.coefficientEquivalence J AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
-  let inv := (SmallEtale.sheafEquiv B T.obj T.property AddCommGrpCat.{u + 1}).inverse
-  have hQ := isConstructibleModuleSheaf_moduleCatIntEquivalence B T _ hK
+  let J := AlgebraicGeometry.SmallEtale.topology B T.obj T.property
+  let E := CategoryTheory.Sheaf.coefficientEquivalence J AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
+  let inv := (AlgebraicGeometry.SmallEtale.sheafEquiv B T.obj T.property AddCommGrpCat.{u + 1}).inverse
+  have hQ := AlgebraicGeometry.isConstructibleModuleSheaf_moduleCatIntEquivalence B T _ hK
   let iso2 : inv.obj ((etaleModuleForgetAb.{u, 0} (ZMod p) T.obj).obj G) ≅
       E.inverse.obj ((etaleModulesToSmallEtale B T ℤ).obj Gℤ) :=
     (fullyFaithfulSheafToPresheaf _ _).preimageIso (Iso.refl _)
   let iso3 : E.functor.obj (inv.obj K) ≅ (etaleModulesToSmallEtale B T ℤ).obj Gℤ :=
     E.functor.mapIso (inv.mapIso e.symm ≪≫ iso2) ≪≫ E.counitIso.app _
   have hℤ : IsBigSiteConstructibleEtaleModule B T ℤ Gℤ :=
-    isConstructibleModuleSheaf_congr B ℤ T iso3 hQ
+    AlgebraicGeometry.isConstructibleModuleSheaf_congr B ℤ T iso3 hQ
   have h2 := isConstructibleEtaleModule_etaleModuleExtendScalars B T φ Gℤ hℤ
   have := isIso_etaleModuleExtendScalarsAdj_counit_app φ (ZMod.intCast_surjective) T.obj G
   exact IsBigSiteConstructibleEtaleModule.of_iso B (ZMod p)

@@ -58,7 +58,8 @@ applied to elements of the shift only later, which is what makes the right actio
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -206,3 +207,4 @@ theorem leftOrthogonal_shift_regularModule (A : DifferentialGradedAlgebra R) (k 
   fun _ f hN => isZero_hom_shift_regularModule A k hN f
 
 end DifferentialGradedModule
+end Stacks

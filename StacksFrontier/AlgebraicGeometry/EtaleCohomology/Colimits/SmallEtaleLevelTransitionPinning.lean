@@ -82,8 +82,8 @@ Tags covered: none.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -130,7 +130,7 @@ theorem systemDirTransition_hom_app (F : EtaleSheafSystem D AddCommGrpCat.{u + 1
     {i j : Iᵒᵖ} (a : i ⟶ j) (Z : (D.obj j).Etale) :
     (systemDirTransition D AddCommGrpCat.{u + 1} F a).hom.app (op Z) =
       etaleTransposeSection.{u + 1, u} (D.map a) (systemTransitionMap F a) Z := by
-  have key := Adjunction.homEquiv_leftAdjointUniq_hom_app_comp
+  have key := CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp
     (smallEtaleAdjunctionAb (D.map a))
     (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (D.map a)) (systemTransitionMap F a)
   have h0 : systemDirTransition D AddCommGrpCat.{u + 1} F a =
@@ -152,7 +152,7 @@ namespace AffineLimitCohomology
 section Level
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (D : Iᵒᵖ ⥤ Scheme.{max u v}) (c : Cone D) (B : BigEtaleSite.{max u v})
+  (D : Iᵒᵖ ⥤ Scheme.{max u v}) (c : Cone D) (B : AlgebraicGeometry.BigEtaleSite.{max u v})
   (hD : ∀ i, B.Contains (D.obj i)) (hX : B.Contains c.pt) (hc : IsLimit c)
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
   (F : EtaleSheafSystem D AddCommGrpCat.{max u v + 1})

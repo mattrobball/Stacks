@@ -51,7 +51,7 @@ excision for `ℋ ⁿ_Z` with both sides sheaves of modules on the ambient space
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

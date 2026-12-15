@@ -26,9 +26,10 @@ for `τ` followed by the two crossing legs `τ^*p'^*τ_{X,*}𝓕 ⟶ p^*𝓕` an
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction
 open Stacks.DeRhamDirectImage
@@ -119,25 +120,25 @@ theorem pullback_tensorMap_relativeInverseImageToPullbackOfFactors_counit
     (modulePullback (toInverseImageBase g)).map
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨(inverseImageBase g).presheaf, (inverseImageBase g).IsSheaf⟩)).map
-            (X := (((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+            (X := (((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
             ((pushforward (toInverseImageBase a)).obj F)),
-            ((_root_.pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
+            ((pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
             ((pushforward (toInverseImageBase b)).obj G))))
             (Y := (((pushforward (toInverseImageBase g)).obj
-            ((_root_.pullback p.toLRSHom.toShHom).obj F)),
-            ((pushforward (toInverseImageBase g)).obj ((_root_.pullback q.toLRSHom.toShHom).obj
+            ((pullback p.toLRSHom.toShHom).obj F)),
+            ((pushforward (toInverseImageBase g)).obj ((pullback q.toLRSHom.toShHom).obj
             G)))) ((relativeInverseImageToPullbackOfFactors p a g hp F),
             (relativeInverseImageToPullbackOfFactors q b g hq G)) ≫
-          inverseImageTensorLax g ((_root_.pullback p.toLRSHom.toShHom).obj F)
-              ((_root_.pullback q.toLRSHom.toShHom).obj G)) ≫
+          inverseImageTensorLax g ((pullback p.toLRSHom.toShHom).obj F)
+              ((pullback q.toLRSHom.toShHom).obj G)) ≫
       (modulePullbackPushforwardAdjunction (toInverseImageBase g)).counit.app
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).obj
-          (((_root_.pullback p.toLRSHom.toShHom).obj F),
-          ((_root_.pullback q.toLRSHom.toShHom).obj G))) =
+          (((pullback p.toLRSHom.toShHom).obj F),
+          ((pullback q.toLRSHom.toShHom).obj G))) =
     Stacks.RingedSpace.comparison (toInverseImageBase g)
-        ((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
-        ((pushforward (toInverseImageBase a)).obj F)) ((_root_.pullback
+        ((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+        ((pushforward (toInverseImageBase a)).obj F)) ((pullback
         (relativeInverseImageProjectionOfFactors q b g hq)).obj
         ((pushforward (toInverseImageBase b)).obj G)) ≫
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -145,42 +146,42 @@ theorem pullback_tensorMap_relativeInverseImageToPullbackOfFactors_counit
         (((Stacks.RingedSpace.pullbackFunctor (toInverseImageBase g)).map
             (relativeInverseImageToPullbackOfFactors p a g hp F) ≫
             (Stacks.RingedSpace.pullbackAdjunction (toInverseImageBase g)).counit.app
-            ((_root_.pullback p.toLRSHom.toShHom).obj F)) ×ₘ
+            ((pullback p.toLRSHom.toShHom).obj F)) ×ₘ
           ((Stacks.RingedSpace.pullbackFunctor (toInverseImageBase g)).map
               (relativeInverseImageToPullbackOfFactors q b g hq G) ≫
               (Stacks.RingedSpace.pullbackAdjunction (toInverseImageBase g)).counit.app
-              ((_root_.pullback q.toLRSHom.toShHom).obj G))) := by
-  have hL2 : inverseImageTensorLax g ((_root_.pullback p.toLRSHom.toShHom).obj F)
-      ((_root_.pullback q.toLRSHom.toShHom).obj G) =
+              ((pullback q.toLRSHom.toShHom).obj G))) := by
+  have hL2 : inverseImageTensorLax g ((pullback p.toLRSHom.toShHom).obj F)
+      ((pullback q.toLRSHom.toShHom).obj G) =
       Stacks.RingedSpace.comparisonTranspose (toInverseImageBase g)
-          ((pushforward (toInverseImageBase g)).obj ((_root_.pullback p.toLRSHom.toShHom).obj F))
-          ((pushforward (toInverseImageBase g)).obj ((_root_.pullback q.toLRSHom.toShHom).obj G)) ≫
+          ((pushforward (toInverseImageBase g)).obj ((pullback p.toLRSHom.toShHom).obj F))
+          ((pushforward (toInverseImageBase g)).obj ((pullback q.toLRSHom.toShHom).obj G)) ≫
         (Stacks.RingedSpace.pushforwardFunctor (toInverseImageBase g)).map
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
               ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
               ((Stacks.RingedSpace.pullbackAdjunction (toInverseImageBase g)).counit.app
-              ((_root_.pullback p.toLRSHom.toShHom).obj F) ×ₘ
+              ((pullback p.toLRSHom.toShHom).obj F) ×ₘ
               (Stacks.RingedSpace.pullbackAdjunction (toInverseImageBase g)).counit.app
-              ((_root_.pullback q.toLRSHom.toShHom).obj G))) :=
-    inverseImageTensorLax_eq_comparisonTranspose g ((_root_.pullback p.toLRSHom.toShHom).obj F)
-        ((_root_.pullback q.toLRSHom.toShHom).obj G)
+              ((pullback q.toLRSHom.toShHom).obj G))) :=
+    inverseImageTensorLax_eq_comparisonTranspose g ((pullback p.toLRSHom.toShHom).obj F)
+        ((pullback q.toLRSHom.toShHom).obj G)
   have hnat : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨(inverseImageBase g).presheaf, (inverseImageBase g).IsSheaf⟩)).map
-      (X := (((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+      (X := (((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
       ((pushforward (toInverseImageBase a)).obj F)),
-      ((_root_.pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
+      ((pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
       ((pushforward (toInverseImageBase b)).obj G))))
       (Y := (((pushforward (toInverseImageBase g)).obj
-      ((_root_.pullback p.toLRSHom.toShHom).obj F)),
-      ((pushforward (toInverseImageBase g)).obj ((_root_.pullback q.toLRSHom.toShHom).obj G))))
+      ((pullback p.toLRSHom.toShHom).obj F)),
+      ((pushforward (toInverseImageBase g)).obj ((pullback q.toLRSHom.toShHom).obj G))))
       ((relativeInverseImageToPullbackOfFactors p a g hp F),
       (relativeInverseImageToPullbackOfFactors q b g hq G)) ≫ Stacks.RingedSpace.comparisonTranspose
       (toInverseImageBase g) ((pushforward (toInverseImageBase g)).obj
-      ((_root_.pullback p.toLRSHom.toShHom).obj F)) ((pushforward (toInverseImageBase g)).obj
-      ((_root_.pullback q.toLRSHom.toShHom).obj G)) =
+      ((pullback p.toLRSHom.toShHom).obj F)) ((pushforward (toInverseImageBase g)).obj
+      ((pullback q.toLRSHom.toShHom).obj G)) =
       Stacks.RingedSpace.comparisonTranspose (toInverseImageBase g)
-          ((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
-          ((pushforward (toInverseImageBase a)).obj F)) ((_root_.pullback
+          ((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+          ((pushforward (toInverseImageBase a)).obj F)) ((pullback
           (relativeInverseImageProjectionOfFactors q b g hq)).obj
           ((pushforward (toInverseImageBase b)).obj G)) ≫
         (modulePushforward (toInverseImageBase g)).map
@@ -194,47 +195,47 @@ theorem pullback_tensorMap_relativeInverseImageToPullbackOfFactors_counit
         (relativeInverseImageToPullbackOfFactors p a g hp F)
         (relativeInverseImageToPullbackOfFactors q b g hq G)
   have hcomp := Stacks.RingedSpace.homEquiv_comparison (toInverseImageBase g)
-      ((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
-      ((pushforward (toInverseImageBase a)).obj F)) ((_root_.pullback
+      ((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+      ((pushforward (toInverseImageBase a)).obj F)) ((pullback
       (relativeInverseImageProjectionOfFactors q b g hq)).obj
       ((pushforward (toInverseImageBase b)).obj G))
-  exact chase_box2 (Q₁ := ((_root_.pullback p.toLRSHom.toShHom).obj F))
-      (Q₂ := ((_root_.pullback q.toLRSHom.toShHom).obj G))
+  exact chase_box2 (Q₁ := ((pullback p.toLRSHom.toShHom).obj F))
+      (Q₂ := ((pullback q.toLRSHom.toShHom).obj G))
       (P₁ := (Stacks.RingedSpace.pullbackFunctor (toInverseImageBase g)).obj
-      ((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+      ((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
       ((pushforward (toInverseImageBase a)).obj F)))
       (P₂ := (Stacks.RingedSpace.pullbackFunctor (toInverseImageBase g)).obj
-      ((_root_.pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
+      ((pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
       ((pushforward (toInverseImageBase b)).obj G)))
     (P₁' := (Stacks.RingedSpace.pullbackFunctor (toInverseImageBase g)).obj
-        ((pushforward (toInverseImageBase g)).obj ((_root_.pullback p.toLRSHom.toShHom).obj F)))
+        ((pushforward (toInverseImageBase g)).obj ((pullback p.toLRSHom.toShHom).obj F)))
         (P₂' := (Stacks.RingedSpace.pullbackFunctor (toInverseImageBase g)).obj
-        ((pushforward (toInverseImageBase g)).obj ((_root_.pullback q.toLRSHom.toShHom).obj G)))
+        ((pushforward (toInverseImageBase g)).obj ((pullback q.toLRSHom.toShHom).obj G)))
     (modulePullbackPushforwardAdjunction (toInverseImageBase g))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(inverseImageBase g).presheaf, (inverseImageBase g).IsSheaf⟩)).map
-        (X := (((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+        (X := (((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
         ((pushforward (toInverseImageBase a)).obj F)),
-        ((_root_.pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
+        ((pullback (relativeInverseImageProjectionOfFactors q b g hq)).obj
         ((pushforward (toInverseImageBase b)).obj G))))
         (Y := (((pushforward (toInverseImageBase g)).obj
-        ((_root_.pullback p.toLRSHom.toShHom).obj F)),
-        ((pushforward (toInverseImageBase g)).obj ((_root_.pullback q.toLRSHom.toShHom).obj G))))
+        ((pullback p.toLRSHom.toShHom).obj F)),
+        ((pushforward (toInverseImageBase g)).obj ((pullback q.toLRSHom.toShHom).obj G))))
         ((relativeInverseImageToPullbackOfFactors p a g hp F),
         (relativeInverseImageToPullbackOfFactors q b g hq G)))
-        (inverseImageTensorLax g ((_root_.pullback p.toLRSHom.toShHom).obj F)
-        ((_root_.pullback q.toLRSHom.toShHom).obj G))
+        (inverseImageTensorLax g ((pullback p.toLRSHom.toShHom).obj F)
+        ((pullback q.toLRSHom.toShHom).obj G))
     (Stacks.RingedSpace.comparisonTranspose (toInverseImageBase g)
-        ((pushforward (toInverseImageBase g)).obj ((_root_.pullback p.toLRSHom.toShHom).obj F))
-        ((pushforward (toInverseImageBase g)).obj ((_root_.pullback q.toLRSHom.toShHom).obj G)))
+        ((pushforward (toInverseImageBase g)).obj ((pullback p.toLRSHom.toShHom).obj F))
+        ((pushforward (toInverseImageBase g)).obj ((pullback q.toLRSHom.toShHom).obj G)))
     ((Stacks.RingedSpace.pullbackAdjunction (toInverseImageBase g)).counit.app
-        ((_root_.pullback p.toLRSHom.toShHom).obj F)) ((Stacks.RingedSpace.pullbackAdjunction
-        (toInverseImageBase g)).counit.app ((_root_.pullback q.toLRSHom.toShHom).obj G))
+        ((pullback p.toLRSHom.toShHom).obj F)) ((Stacks.RingedSpace.pullbackAdjunction
+        (toInverseImageBase g)).counit.app ((pullback q.toLRSHom.toShHom).obj G))
     (Stacks.RingedSpace.comparisonTranspose (toInverseImageBase g)
-        ((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
-        ((pushforward (toInverseImageBase a)).obj F)) ((_root_.pullback
+        ((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+        ((pushforward (toInverseImageBase a)).obj F)) ((pullback
         (relativeInverseImageProjectionOfFactors q b g hq)).obj
         ((pushforward (toInverseImageBase b)).obj G)))
     ((Stacks.RingedSpace.pullbackFunctor (toInverseImageBase g)).map
@@ -242,8 +243,8 @@ theorem pullback_tensorMap_relativeInverseImageToPullbackOfFactors_counit
         ((Stacks.RingedSpace.pullbackFunctor (toInverseImageBase g)).map
         (relativeInverseImageToPullbackOfFactors q b g hq G)) _ _
     (Stacks.RingedSpace.comparison (toInverseImageBase g)
-        ((_root_.pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
-        ((pushforward (toInverseImageBase a)).obj F)) ((_root_.pullback
+        ((pullback (relativeInverseImageProjectionOfFactors p a g hp)).obj
+        ((pushforward (toInverseImageBase a)).obj F)) ((pullback
         (relativeInverseImageProjectionOfFactors q b g hq)).obj
         ((pushforward (toInverseImageBase b)).obj G))) hL2 hnat rfl rfl hcomp
 
@@ -259,15 +260,15 @@ theorem relativeBoxComparisonLeg₁_eq_ofFactors (F : FiniteOrderDifferentialOpe
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨(inverseImageBase (pullback.fst a b ≫ a)).presheaf,
         (inverseImageBase (pullback.fst a b ≫ a)).IsSheaf⟩)).map
-        (X := ((_root_.pullback (relativeInverseImageProjectionOfFactors (pullback.fst a b) a
+        (X := ((pullback (relativeInverseImageProjectionOfFactors (pullback.fst a b) a
             (pullback.fst a b ≫ a) rfl)).obj ((pushforward (toInverseImageBase a)).obj F.module),
-          (_root_.pullback (relativeInverseImageProjectionOfFactors (pullback.snd a b) b
+          (pullback (relativeInverseImageProjectionOfFactors (pullback.snd a b) b
             (pullback.fst a b ≫ a) pullback.condition.symm)).obj
               ((pushforward (toInverseImageBase b)).obj G.module)))
         (Y := ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-            ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module),
+            ((pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module),
           (pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-            ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module)))
+            ((pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module)))
         (relativeInverseImageToPullbackOfFactors (pullback.fst a b) a (pullback.fst a b ≫ a) rfl
             F.module,
           relativeInverseImageToPullbackOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
@@ -277,3 +278,4 @@ theorem relativeBoxComparisonLeg₁_eq_ofFactors (F : FiniteOrderDifferentialOpe
 end AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 end
+end Stacks

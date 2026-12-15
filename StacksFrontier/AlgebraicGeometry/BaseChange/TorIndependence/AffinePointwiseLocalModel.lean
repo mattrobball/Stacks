@@ -24,13 +24,15 @@ becoming units in `B`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open scoped _root_.TensorProduct ChangeOfRings
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -82,7 +84,7 @@ local notation "B₀" => A ⊗[R] R₀
 
 variable {F : CochainComplex (ModuleCat.{u} R₀) ℤ}
   (ε : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R₀) 0).obj (ModuleCat.of R₀ R'))
-  [Module.Flat R R₀] (hF : F.KFlat) [QuasiIso ε] (n : ℤ)
+  [Module.Flat R R₀] (hF : (Stacks.CochainComplex.KFlat F)) [QuasiIso ε] (n : ℤ)
 
 include hF in
 /-- **The criterion of the model, at the units.** When `A'` is a localization of `A ⊗_R R'`,
@@ -240,7 +242,7 @@ theorem isIso_local_iff_isLocalizedModule_modelKappa (U : Submonoid R) [IsLocali
     (hsurj : Function.Surjective (algebraMap R₀ R'))
     {F : CochainComplex (ModuleCat.{u} R₀) ℤ}
     (ε : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R₀) 0).obj (ModuleCat.of R₀ R'))
-    (hF : F.KFlat) [QuasiIso ε]
+    (hF : (Stacks.CochainComplex.KFlat F)) [QuasiIso ε]
     (hloc₁ : letI := (baseChangeTensorRingMap (R := R₁) (A := A₁) (R' := R'₁) (A' := B)).toAlgebra
       ∃ S : Submonoid (A₁ ⊗[R₁] R'₁), IsLocalization S B)
     {N : CochainComplex (ModuleCat.{u} A) ℤ} {N₁ : CochainComplex (ModuleCat.{u} A₁) ℤ}
@@ -316,3 +318,4 @@ theorem isIso_local_iff_isLocalizedModule_modelKappa (U : Submonoid R) [IsLocali
 end Local
 
 end RingTheory.TorIndependence
+end Stacks

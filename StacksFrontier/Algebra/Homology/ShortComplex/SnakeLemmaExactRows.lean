@@ -32,9 +32,11 @@ with exact rows in an abelian category.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -53,11 +55,11 @@ with exact rows in an abelian category: the zeroth and third rows are the short 
 kernels and cokernels of the vertical maps. -/
 noncomputable def snakeInputOfExactRows (comm₁ : α ≫ k = f ≫ β) (comm₂ : β ≫ l = g ≫ γ)
     (hfg : f ≫ g = 0) (hkl : k ≫ l = 0) (h₁ : (ShortComplex.mk f g hfg).Exact) [Epi g]
-    (h₂ : (ShortComplex.mk k l hkl).Exact) [Mono k] : SnakeInput C where
-  L₀ := (ShortComplex.mk f g hfg).kernelShortComplex comm₁ comm₂
+    (h₂ : (ShortComplex.mk k l hkl).Exact) [Mono k] : ShortComplex.SnakeInput C where
+  L₀ := (kernelShortComplex (ShortComplex.mk f g hfg) comm₁ comm₂)
   L₁ := ShortComplex.mk f g hfg
   L₂ := ShortComplex.mk k l hkl
-  L₃ := (ShortComplex.mk k l hkl).cokernelShortComplex comm₁ comm₂
+  L₃ := (cokernelShortComplex (ShortComplex.mk k l hkl) comm₁ comm₂)
   v₀₁ :=
     { τ₁ := kernel.ι α
       τ₂ := kernel.ι β
@@ -133,3 +135,4 @@ theorem snake_lemma_of_exact_rows (comm₁ : α ≫ k = f ≫ β) (comm₂ : β 
 end SnakeLemma
 
 end CategoryTheory.ShortComplex
+end Stacks

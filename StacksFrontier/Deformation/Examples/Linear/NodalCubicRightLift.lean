@@ -36,6 +36,7 @@ over `A'` because `Q' ⧸ (x − t·z)` is isomorphic, as an `A'`-algebra, to
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -301,3 +302,4 @@ def qRedComparison :=
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

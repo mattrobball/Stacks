@@ -41,37 +41,40 @@ filtered colimits suffices.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 variable {C : Type u₁} {D : Type u₂} {H : Type u₃} {H' : Type u₄}
-  [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} H] [Category.{v₄} H']
+  [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} D] [CategoryTheory.Category.{v₃} H] [CategoryTheory.Category.{v₄} H']
 
 namespace LeftExtension
+open scoped _root_.CategoryTheory.Functor.LeftExtension
 
-variable {L : C ⥤ D} {F : C ⥤ H} (E : LeftExtension L F) (G : H ⥤ H')
+variable {L : C ⥤ D} {F : C ⥤ H} (E : CategoryTheory.Functor.LeftExtension L F) (G : H ⥤ H')
 
 /-- If `G` preserves colimits indexed by `CostructuredArrow L Y` and `E` is a pointwise left
 Kan extension at `Y`, then so is the left extension obtained from `E` by postcomposing with
 `G`. -/
 noncomputable def isPointwiseLeftKanExtensionAtPostcompose₂ (Y : D)
-    [PreservesColimitsOfShape (CostructuredArrow L Y) G]
+    [PreservesColimitsOfShape (CategoryTheory.CostructuredArrow L Y) G]
     (h : E.IsPointwiseLeftKanExtensionAt Y) :
-    ((LeftExtension.postcompose₂ L F G).obj E).IsPointwiseLeftKanExtensionAt Y :=
+    ((CategoryTheory.Functor.LeftExtension.postcompose₂ L F G).obj E).IsPointwiseLeftKanExtensionAt Y :=
   IsColimit.ofIsoColimit (isColimitOfPreserves G h)
-    (Cocone.ext (Iso.refl _) (fun _ => by simp [LeftExtension.postcompose₂]))
+    (Cocone.ext (CategoryTheory.Iso.refl _) (fun _ => by simp [CategoryTheory.Functor.LeftExtension.postcompose₂]))
 
 /-- If `G` preserves colimits indexed by the comma categories `CostructuredArrow L Y` and `E` is
 a pointwise left Kan extension, then so is the left extension obtained from `E` by
 postcomposing with `G`. -/
 noncomputable def isPointwiseLeftKanExtensionPostcompose₂
-    [∀ Y : D, PreservesColimitsOfShape (CostructuredArrow L Y) G]
+    [∀ Y : D, PreservesColimitsOfShape (CategoryTheory.CostructuredArrow L Y) G]
     (h : E.IsPointwiseLeftKanExtension) :
-    ((LeftExtension.postcompose₂ L F G).obj E).IsPointwiseLeftKanExtension :=
-  fun Y => E.isPointwiseLeftKanExtensionAtPostcompose₂ G Y (h Y)
+    ((CategoryTheory.Functor.LeftExtension.postcompose₂ L F G).obj E).IsPointwiseLeftKanExtension :=
+  fun Y => (Functor.LeftExtension.isPointwiseLeftKanExtensionAtPostcompose₂ E G Y (h Y))
 
 end LeftExtension
 
@@ -80,33 +83,33 @@ variable {L : C ⥤ D} {F : C ⥤ H}
 /-- Postcomposing a left Kan extension with a functor preserving the colimits which compute it
 again gives a left Kan extension. -/
 lemma isLeftKanExtension_comp_right (F' : D ⥤ H) (α : F ⟶ L ⋙ F')
-    [F'.IsLeftKanExtension α] (G : H ⥤ H') [HasPointwiseLeftKanExtension L F]
-    [∀ Y : D, PreservesColimitsOfShape (CostructuredArrow L Y) G] :
+    [F'.IsLeftKanExtension α] (G : H ⥤ H') [CategoryTheory.Functor.HasPointwiseLeftKanExtension L F]
+    [∀ Y : D, PreservesColimitsOfShape (CategoryTheory.CostructuredArrow L Y) G] :
     (F' ⋙ G).IsLeftKanExtension
-      (whiskerRight α G ≫ (Functor.associator L F' G).hom) :=
-  ((LeftExtension.isPointwiseLeftKanExtensionEquivOfIso
-      (LeftExtension.postcompose₂ObjMkIso G α))
-    ((LeftExtension.mk F' α).isPointwiseLeftKanExtensionPostcompose₂ G
-      (isPointwiseLeftKanExtensionOfIsLeftKanExtension F' α))).isLeftKanExtension
+      (CategoryTheory.Functor.whiskerRight α G ≫ (CategoryTheory.Functor.associator L F' G).hom) :=
+  ((CategoryTheory.Functor.LeftExtension.isPointwiseLeftKanExtensionEquivOfIso
+      (CategoryTheory.Functor.LeftExtension.postcompose₂ObjMkIso G α))
+    ((Functor.LeftExtension.isPointwiseLeftKanExtensionPostcompose₂ (CategoryTheory.Functor.LeftExtension.mk F' α) G
+      (CategoryTheory.Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension F' α)))).isLeftKanExtension
 
 section
 
-variable (L F) (G : H ⥤ H') [HasPointwiseLeftKanExtension L F]
-  [∀ Y : D, PreservesColimitsOfShape (CostructuredArrow L Y) G]
-  [∀ P : C ⥤ H, HasLeftKanExtension L P] [∀ P : C ⥤ H', HasLeftKanExtension L P]
+variable (L F) (G : H ⥤ H') [CategoryTheory.Functor.HasPointwiseLeftKanExtension L F]
+  [∀ Y : D, PreservesColimitsOfShape (CategoryTheory.CostructuredArrow L Y) G]
+  [∀ P : C ⥤ H, CategoryTheory.Functor.HasLeftKanExtension L P] [∀ P : C ⥤ H', CategoryTheory.Functor.HasLeftKanExtension L P]
 
 /-- The canonical isomorphism `Lan_L(F ⋙ G) ≅ (Lan_L F) ⋙ G`, for a functor `G` preserving the
 colimits which compute the left Kan extension of `F` along `L`. -/
 noncomputable def lanCompRightIso : L.lan.obj (F ⋙ G) ≅ L.lan.obj F ⋙ G :=
   have := isLeftKanExtension_comp_right (L := L) (F := F) (L.lan.obj F) (L.lanUnit.app F) G
-  leftKanExtensionUnique _ (L.lanUnit.app (F ⋙ G)) _
-    (whiskerRight (L.lanUnit.app F) G ≫ (Functor.associator L (L.lan.obj F) G).hom)
+  CategoryTheory.Functor.leftKanExtensionUnique _ (L.lanUnit.app (F ⋙ G)) _
+    (CategoryTheory.Functor.whiskerRight (L.lanUnit.app F) G ≫ (CategoryTheory.Functor.associator L (L.lan.obj F) G).hom)
 
 /-- The isomorphism `lanCompRightIso` is the unique morphism of left extensions under
 `F ⋙ G`. -/
 lemma lanUnit_app_whiskerLeft_lanCompRightIso_hom :
-    L.lanUnit.app (F ⋙ G) ≫ whiskerLeft L (lanCompRightIso L F G).hom =
-      whiskerRight (L.lanUnit.app F) G ≫ (Functor.associator L (L.lan.obj F) G).hom :=
+    L.lanUnit.app (F ⋙ G) ≫ CategoryTheory.Functor.whiskerLeft L (lanCompRightIso L F G).hom =
+      CategoryTheory.Functor.whiskerRight (L.lanUnit.app F) G ≫ (CategoryTheory.Functor.associator L (L.lan.obj F) G).hom :=
   have := isLeftKanExtension_comp_right (L := L) (F := F) (L.lan.obj F) (L.lanUnit.app F) G
   by simp [lanCompRightIso]
 
@@ -114,9 +117,10 @@ lemma lanUnit_app_whiskerLeft_lanCompRightIso_hom :
 lemma lanUnit_app_app_lanCompRightIso_hom_app (X : C) :
     (L.lanUnit.app (F ⋙ G)).app X ≫ (lanCompRightIso L F G).hom.app (L.obj X) =
       G.map ((L.lanUnit.app F).app X) := by
-  have h := NatTrans.congr_app (lanUnit_app_whiskerLeft_lanCompRightIso_hom L F G) X
+  have h := CategoryTheory.NatTrans.congr_app (lanUnit_app_whiskerLeft_lanCompRightIso_hom L F G) X
   simpa using h
 
 end
 
 end CategoryTheory.Functor
+end Stacks

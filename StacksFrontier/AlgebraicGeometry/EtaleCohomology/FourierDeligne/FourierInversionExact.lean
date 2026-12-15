@@ -55,7 +55,7 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
 section Stalks
 
-variable (Λ : Type) [Ring Λ] {X : Scheme.{u}}
+variable (Λ : Type) [_root_.Ring Λ] {X : Scheme.{u}}
 
 /-- **Finite geometric stalks pass to subsheaves.** -/
 theorem finite_globalSections_inverseImage_of_mono {A G : EtaleModules.{u, 0} Λ X}
@@ -96,37 +96,37 @@ theorem finite_globalSections_inverseImage_of_epi {G C : EtaleModules.{u, 0} Λ 
 end Stalks
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
 /-- **The Fourier transform commutes with the shift**: it is a composite of an inverse image, a
 tensor product and a lower shriek, each computed degreewise or as a right derived functor. -/
 @[instance_reducible]
-def fourierTransformCommShift (j : CompactificationOf (Over.mk 𝔸f)) :
+def fourierTransformCommShift (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) :
     (fourierTransform k Λ ψ B p₀ j).CommShift ℤ :=
   have h := isExactTensorRight_fourierKernel k Λ ψ B p₀
   have := h.1
   have := h.2.1
   have := h.2.2
   inferInstanceAs ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (pullback.fst 𝔸f 𝔸f) ⋙
-    (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
-      (affineLineArtinSchreierSheaf k Λ ψ B p₀))).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
+      (affineLineArtinSchreierSheaf k Λ ψ B p₀)))) ⋙
     derivedLowerShriek.{u, 0} (pullback.snd 𝔸f 𝔸f)
       (j.baseChange (IsPullback.of_hasPullback 𝔸f 𝔸f)) Λ).CommShift ℤ)
 
 attribute [local instance] fourierTransformCommShift in
 /-- **The Fourier transform is a triangulated functor.** -/
-theorem isTriangulated_fourierTransform (j : CompactificationOf (Over.mk 𝔸f)) :
+theorem isTriangulated_fourierTransform (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) :
     (fourierTransform k Λ ψ B p₀ j).IsTriangulated :=
   have h := isExactTensorRight_fourierKernel k Λ ψ B p₀
   have := h.1
   have := h.2.1
   have := h.2.2
   inferInstanceAs ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (pullback.fst 𝔸f 𝔸f) ⋙
-    (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
-      (affineLineArtinSchreierSheaf k Λ ψ B p₀))).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
+      (affineLineArtinSchreierSheaf k Λ ψ B p₀)))) ⋙
     derivedLowerShriek.{u, 0} (pullback.snd 𝔸f 𝔸f)
       (j.baseChange (IsPullback.of_hasPullback 𝔸f 𝔸f)) Λ).IsTriangulated)
 
@@ -137,8 +137,8 @@ section Exact
 so it kills the image of a morphism it kills. -/
 theorem eq_zero_of_homology_two_fourierTransform_comp_map_eq_zero
     (hψ : ∑ a : k, ψ a = 0) (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     {A C : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))} (f : A ⟶ C)
     (hA : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj
@@ -170,8 +170,8 @@ theorem eq_zero_of_homology_two_fourierTransform_comp_map_eq_zero
 `ℓᵉ • 𝟙 A = 0`. -/
 theorem eq_zero_of_fourierTransform_map_comp_mono_eq_zero
     (hψ : ∑ a : k, ψ a = 0) (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     {A G : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))} (α : A ⟶ G) [Mono α] (φ : A ⟶ A)
     (hG : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ Spec (.of (Polynomial k))),
       Finite ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of Ω))).obj

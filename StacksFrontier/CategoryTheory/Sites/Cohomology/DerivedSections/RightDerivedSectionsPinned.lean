@@ -67,8 +67,8 @@ variable [PreservesFiniteLimits G] (X : A) (α : extFunctorObj X 0 ≅ G)
 
 /-- The degree-zero comparison that `extDeltaFunctorIsoRightDerivedOfExtZeroIso` extends:
 `𝟭 A ⋙ Ext⁰(X, -) ≅ G ≅ R⁰G`. -/
-def extZeroIsoRightDerivedZero :
-    (extDeltaFunctor (𝟭 A) X).functor 0 ≅
+def _root_.Stacks.ModuleSheafCohomology.extZeroIsoRightDerivedZero :
+    (Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X).functor 0 ≅
       (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).functor 0 :=
   Functor.leftUnitor _ ≪≫ α ≪≫ G.rightDerivedZeroIsoSelf.symm
 
@@ -89,72 +89,72 @@ degree-zero component is `extZeroIsoRightDerivedZero`
 `CategoryTheory.DeltaFunctor.IsUniversal.iso_ext` then makes it the *unique* isomorphism of
 `δ`-functors with that degree-zero component. -/
 @[sga "3 XXIV 1.13" "more general", sga "4 V 2.1.1" "more general"]
-def extDeltaFunctorIsoRightDerivedOfExtZeroIso :
-    extDeltaFunctor (𝟭 A) X ≅
+def _root_.Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso :
+    Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X ≅
       Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G :=
-  letI : (extDeltaFunctor (𝟭 A) X).IsUniversal :=
-    extDeltaFunctor_isUniversal (𝟭 A) X fun _ _ _ e => Ext.eq_zero_of_injective e
+  letI : (Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X).IsUniversal :=
+    Stacks.ModuleSheafCohomology.extDeltaFunctor_isUniversal (𝟭 A) X fun _ _ _ e => Ext.eq_zero_of_injective e
   letI : (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).IsUniversal :=
-    DeltaFunctor.isUniversal_of_isZero_injective _
+    Stacks.CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _
       fun n I _ => G.isZero_rightDerived_obj_injective_succ n I
-  DeltaFunctor.IsUniversal.isoOfIso (extZeroIsoRightDerivedZero G X α)
+  Stacks.CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (Stacks.ModuleSheafCohomology.extZeroIsoRightDerivedZero G X α)
 
 /-- The degree-zero component of `extDeltaFunctorIsoRightDerivedOfExtZeroIso` is
 `extZeroIsoRightDerivedZero`. -/
-lemma extDeltaFunctorIsoRightDerivedOfExtZeroIso_hom_app_zero :
-    (extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom.app 0 =
-      (extZeroIsoRightDerivedZero G X α).hom :=
-  let : (extDeltaFunctor (𝟭 A) X).IsUniversal :=
-    extDeltaFunctor_isUniversal (𝟭 A) X fun _ _ _ e => Ext.eq_zero_of_injective e
+lemma _root_.Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso_hom_app_zero :
+    (Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom.app 0 =
+      (Stacks.ModuleSheafCohomology.extZeroIsoRightDerivedZero G X α).hom :=
+  let : (Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X).IsUniversal :=
+    Stacks.ModuleSheafCohomology.extDeltaFunctor_isUniversal (𝟭 A) X fun _ _ _ e => Ext.eq_zero_of_injective e
   let : (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).IsUniversal :=
-    DeltaFunctor.isUniversal_of_isZero_injective _
+    Stacks.CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _
       fun n I _ => G.isZero_rightDerived_obj_injective_succ n I
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (extZeroIsoRightDerivedZero G X α)
+  Stacks.CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (Stacks.ModuleSheafCohomology.extZeroIsoRightDerivedZero G X α)
 
 /-- The inverse of `extDeltaFunctorIsoRightDerivedOfExtZeroIso` in degree zero is the inverse of
 `extZeroIsoRightDerivedZero`. -/
-lemma extDeltaFunctorIsoRightDerivedOfExtZeroIso_inv_app_zero :
-    (extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).inv.app 0 =
-      (extZeroIsoRightDerivedZero G X α).inv := by
-  refine Iso.inv_ext' (f := extZeroIsoRightDerivedZero G X α) ?_
-  rw [← extDeltaFunctorIsoRightDerivedOfExtZeroIso_hom_app_zero]
-  exact congrArg (fun η ↦ η.app 0) (extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom_inv_id
+lemma _root_.Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso_inv_app_zero :
+    (Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).inv.app 0 =
+      (Stacks.ModuleSheafCohomology.extZeroIsoRightDerivedZero G X α).inv := by
+  refine Iso.inv_ext' (f := Stacks.ModuleSheafCohomology.extZeroIsoRightDerivedZero G X α) ?_
+  rw [← Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso_hom_app_zero]
+  exact congrArg (fun η ↦ η.app 0) (Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom_inv_id
 
 /-- The degree-`n` component of `extDeltaFunctorIsoRightDerivedOfExtZeroIso`, as an isomorphism
 of functors. This is `extFunctorObjIsoRightDerivedOfExtZeroIso` with the derived categories taken
 from the ambient instances rather than from `CategoryTheory.HasDerivedCategory.standard`. -/
-def extFunctorObjIsoRightDerivedApp (n : ℕ) : extFunctorObj X n ≅ G.rightDerived n :=
+def _root_.Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp (n : ℕ) : extFunctorObj X n ≅ G.rightDerived n :=
   (Functor.leftUnitor _).symm ≪≫
-    { hom := (extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom.app n
-      inv := (extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).inv.app n
+    { hom := (Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom.app n
+      inv := (Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).inv.app n
       hom_inv_id :=
-        congrArg (fun η ↦ η.app n) (extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom_inv_id
+        congrArg (fun η ↦ η.app n) (Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom_inv_id
       inv_hom_id :=
-        congrArg (fun η ↦ η.app n) (extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).inv_hom_id }
+        congrArg (fun η ↦ η.app n) (Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).inv_hom_id }
 
 /-- The forward map of `extFunctorObjIsoRightDerivedApp` is the inverse left unitor followed by
 the degree-`n` component of `extDeltaFunctorIsoRightDerivedOfExtZeroIso`. -/
-lemma extFunctorObjIsoRightDerivedApp_hom (n : ℕ) :
-    (extFunctorObjIsoRightDerivedApp G X α n).hom =
+lemma _root_.Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp_hom (n : ℕ) :
+    (Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp G X α n).hom =
       (Functor.leftUnitor (extFunctorObj X n)).inv ≫
-        (extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom.app n :=
+        (Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).hom.app n :=
   rfl
 
 /-- The inverse of `extFunctorObjIsoRightDerivedApp` is the degree-`n` component of the inverse of
 `extDeltaFunctorIsoRightDerivedOfExtZeroIso` followed by the left unitor. -/
-lemma extFunctorObjIsoRightDerivedApp_inv (n : ℕ) :
-    (extFunctorObjIsoRightDerivedApp G X α n).inv =
-      (extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).inv.app n ≫
+lemma _root_.Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp_inv (n : ℕ) :
+    (Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp G X α n).inv =
+      (Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso G X α).inv.app n ≫
         (Functor.leftUnitor (extFunctorObj X n)).hom :=
   rfl
 
 /-- In degree zero, `extFunctorObjIsoRightDerivedApp` is `α` followed by the inverse of
 `CategoryTheory.Functor.rightDerivedZeroIsoSelf`. -/
-lemma extFunctorObjIsoRightDerivedApp_hom_zero :
-    (extFunctorObjIsoRightDerivedApp G X α 0).hom =
+lemma _root_.Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp_hom_zero :
+    (Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp G X α 0).hom =
       α.hom ≫ G.rightDerivedZeroIsoSelf.inv := by
-  rw [extFunctorObjIsoRightDerivedApp_hom,
-    extDeltaFunctorIsoRightDerivedOfExtZeroIso_hom_app_zero]
+  rw [Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp_hom,
+    Stacks.ModuleSheafCohomology.extDeltaFunctorIsoRightDerivedOfExtZeroIso_hom_app_zero]
   exact (Functor.leftUnitor (extFunctorObj X 0)).inv_hom_id_assoc _
 
 end HasDerivedCategory
@@ -175,30 +175,30 @@ so this statement — like the `Nonempty` one it refines — carries no `HasDeri
 hypothesis: the universality argument of [Stacks, Tag 010U] uses the derived categories but the
 result does not mention them. -/
 @[sga "3 XXIV 1.13" "more general", sga "4 V 2.1.1" "more general"]
-def extFunctorObjIsoRightDerivedOfExtZeroIso (n : ℕ) :
+def _root_.Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedOfExtZeroIso (n : ℕ) :
     extFunctorObj X n ≅ G.rightDerived n :=
   letI := HasDerivedCategory.standard A
   letI := HasDerivedCategory.standard AddCommGrpCat.{w}
-  extFunctorObjIsoRightDerivedApp G X α n
+  Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp G X α n
 
 /-- `extFunctorObjIsoRightDerivedOfExtZeroIso` *is* the degree-`n` component of the `δ`-functor
 isomorphism, at the standard derived categories. -/
-lemma extFunctorObjIsoRightDerivedOfExtZeroIso_eq_app (n : ℕ) :
+lemma _root_.Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedOfExtZeroIso_eq_app (n : ℕ) :
     letI := HasDerivedCategory.standard A
     letI := HasDerivedCategory.standard AddCommGrpCat.{w}
-    extFunctorObjIsoRightDerivedOfExtZeroIso G X α n = extFunctorObjIsoRightDerivedApp G X α n :=
+    Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedOfExtZeroIso G X α n = Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp G X α n :=
   rfl
 
 /-- **The degree-zero normalisation of the pinned comparison**: in degree zero
 `extFunctorObjIsoRightDerivedOfExtZeroIso` is the given `α` followed by the inverse of
 `CategoryTheory.Functor.rightDerivedZeroIsoSelf` — equivalently, by
 `CategoryTheory.Functor.toRightDerivedZero`. -/
-lemma extFunctorObjIsoRightDerivedOfExtZeroIso_hom_zero :
-    (extFunctorObjIsoRightDerivedOfExtZeroIso G X α 0).hom =
+lemma _root_.Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedOfExtZeroIso_hom_zero :
+    (Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedOfExtZeroIso G X α 0).hom =
       α.hom ≫ G.rightDerivedZeroIsoSelf.inv :=
   let := HasDerivedCategory.standard A
   let := HasDerivedCategory.standard AddCommGrpCat.{w}
-  extFunctorObjIsoRightDerivedApp_hom_zero G X α
+  Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerivedApp_hom_zero G X α
 
 end Pinned
 

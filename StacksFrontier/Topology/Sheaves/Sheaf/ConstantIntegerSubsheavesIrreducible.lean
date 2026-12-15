@@ -165,7 +165,7 @@ private def sectionValueSubgroup (X : TopCat.{u}) [IrreducibleSpace X]
       ((α.app (op U)).hom s) = z}
   zero_mem' := by
     obtain ⟨x⟩ : Nonempty X := inferInstance
-    refine ⟨⊤, ⟨x, trivial⟩, 0, ?_⟩
+    refine ⟨⊤, ⟨x, _root_.trivial⟩, 0, ?_⟩
     simp
   add_mem' := by
     rintro a b ⟨U, hU, s, rfl⟩ ⟨V, hV, t, rfl⟩

@@ -56,14 +56,14 @@ instance compactSpace_puncturedSpectrum : CompactSpace (puncturedSpectrum A).toS
 /-- A coherent module on the punctured spectrum of a Noetherian local ring has finitely many
 associated points. -/
 theorem associatedPoints_finite_puncturedSpectrum
-    (F : (puncturedSpectrum A).toScheme.Modules) [F.IsCoherent] :
+    (F : (puncturedSpectrum A).toScheme.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     (associatedPoints F).Finite :=
   AlgebraicGeometry.associatedPoints_finite F
 
 /-- The points of the punctured spectrum of a Noetherian local ring associated to either of two
 coherent modules form a finite set. -/
 theorem associatedPoints_union_finite_puncturedSpectrum
-    (F G : (puncturedSpectrum A).toScheme.Modules) [F.IsCoherent] [G.IsCoherent] :
+    (F G : (puncturedSpectrum A).toScheme.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] :
     (associatedPoints F ∪ associatedPoints G).Finite :=
   (associatedPoints_finite_puncturedSpectrum A F).union
     (associatedPoints_finite_puncturedSpectrum A G)
@@ -72,7 +72,7 @@ theorem associatedPoints_union_finite_puncturedSpectrum
 function `f` and an exponent `k`, the points associated to `ℱ` or to the quotient `ℱ/fᵏℱ` form a
 finite set. Taking `k = 1` this is the finiteness of `Ass(ℱ) ∪ Ass(ℱ/fℱ)`. -/
 theorem associatedPoints_union_cokernel_smulPowHom_finite_puncturedSpectrum
-    (F : (puncturedSpectrum A).toScheme.Modules) [F.IsCoherent]
+    (F : (puncturedSpectrum A).toScheme.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (f : Γ((puncturedSpectrum A).toScheme, ⊤)) (k : ℕ) :
     (associatedPoints F ∪ associatedPoints (cokernel (smulPowHom F f k))).Finite :=
   AlgebraicGeometry.associatedPoints_union_cokernel_smulPowHom_finite F f k

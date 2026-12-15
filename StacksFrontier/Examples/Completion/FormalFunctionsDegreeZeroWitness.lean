@@ -37,7 +37,7 @@ trivial isomorphism between two zero objects.
 
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DerivedCategory PrincipalTorsionTower
+open CategoryTheory CategoryTheory.Limits DerivedCategory _root_.Stacks.PrincipalTorsionTower
 
 attribute [local instance] HasDerivedCategory.standard
 

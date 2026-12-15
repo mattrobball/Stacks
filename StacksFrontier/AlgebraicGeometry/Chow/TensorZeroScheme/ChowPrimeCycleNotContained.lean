@@ -76,7 +76,7 @@ its transversality hypotheses discharged: `D ∩ W` is an effective Cartier divi
 `Stacks.Chow.TensorZeroScheme.isEffectiveCartierDivisor_comap_branch₁_of_not_le`. The hypotheses
 are now exactly the source's. -/
 theorem leftRule_cycle_eq_rightRule_cycle_of_not_le
-    (W : Y.IdealSheafData) (hWint : IsIntegral W.subscheme)
+    (W : Y.IdealSheafData) (hWint : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (hle : ¬ zeroIdeal Y L₁ L₂ s ≤ W) :
     (leftRule C Y L₁ L₂ s R sY k).cycle W hWint hDim =

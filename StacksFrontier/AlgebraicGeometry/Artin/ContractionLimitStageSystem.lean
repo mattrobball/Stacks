@@ -24,19 +24,21 @@ transformation `α : A_k^∧ ⟶ C_k^∧`, and the maps to the rings `A^∧` and
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.LimitStages
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary FormalRing ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
@@ -48,10 +50,10 @@ instance isLocallyNoetherian_obj (X : LocallyNoetherianOver B S hS) :
 
 /-- **The fibres of a proper algebraic space over an affine object are quasi-compact.** -/
 theorem isQuasiCompactSpace_fibreSpace (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     {X : AlgebraicSpaces B S hS} (g : X.obj ⟶ yoneda.obj V) (hg : Space.IsProper B S hS g) (n : ℕ) :
-    IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj :=
+    Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj :=
   isQuasiCompactSpace_of_universallyClosed_of_isAffine B S hS V inferInstance
     (fibreSpace V I (spaceHom V g) n).property (isAlgebraicSpace_yoneda B S hS V) _
     (universallyClosed_comp B S hS X.property (isAlgebraicSpace_yoneda B S hS V) _ _
@@ -140,11 +142,11 @@ private theorem appTop_map_comp_of_comp_eq {V₁ V₂ V₃ : BigFppfOver B S hS}
     ((BigFppfOver.toScheme B S hS).map f).appTop.hom.comp
         ((BigFppfOver.toScheme B S hS).map g).appTop.hom =
       ((BigFppfOver.toScheme B S hS).map h).appTop.hom := by
-  rw [← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop, ← Functor.map_comp, e]
+  rw [← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, e]
 
 /-- **The space `V'_k = V_k ×_{V_{k₀}} V'_{k₀}`.** -/
 abbrev stageSpace (k : Over k₀) : AlgebraicSpaces B S hS :=
-  ⟨pullback (yoneda.map (D.map k.hom).hom) W.q, (W.baseChange k.hom).isAlgebraicSpace_Y⟩
+  ⟨Limits.pullback (yoneda.map (D.map k.hom).hom) W.q, (W.baseChange k.hom).isAlgebraicSpace_Y⟩
 
 /-- `q_k : V'_k ⟶ V_k`. -/
 abbrev stageQ (k : Over k₀) : (stageSpace W k).obj ⟶ yoneda.obj (D.obj k.left).obj :=
@@ -260,7 +262,7 @@ theorem limit_hZI (x : Space.points B S hS (yoneda.obj κ.pt.obj)) :
 
 section Rings
 
-variable (W) [hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
+variable (W) [hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
 
 omit hD in
 /-- The ring map `Γ(V_k, 𝒪) ⟶ Γ(V_k, 𝒪)` of the identity of `k` is the identity. -/
@@ -268,7 +270,7 @@ theorem appTop_map_id_eq (k : Over k₀) :
     ((BigFppfOver.toScheme B S hS).map (D.map (𝟙 k : k ⟶ k).left).hom).appTop.hom =
       RingHom.id _ := by
   rw [Over.id_left, D.map_id, ObjectProperty.FullSubcategory.id_hom, CategoryTheory.Functor.map_id,
-    Scheme.Hom.id_appTop, CommRingCat.hom_id]
+    AlgebraicGeometry.Scheme.Hom.id_appTop, CommRingCat.hom_id]
 
 omit hD in
 /-- The ring maps on global sections of the transitions `V_{k''} ⟶ V_{k'} ⟶ V_k` compose. -/
@@ -304,8 +306,8 @@ end Rings
 
 section Alpha
 
-variable (W) [hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
-  [hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
+variable (W) [hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
+  [hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
   {I₀ : Ideal Γ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj, ⊤)}
   (hZI₀ : ∀ x, x ∈ W.Z ↔ Space.pointsToScheme B S hS (D.obj k₀).obj x ∈
     ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj).zeroLocus
@@ -476,3 +478,4 @@ end Alpha
 end AlgebraicGeometry.Artin.LimitStages
 
 end
+end Stacks

@@ -87,13 +87,14 @@ is added anywhere here, and this demand is recorded rather than discharged.
   [Tag 09LC](https://stacks.math.columbia.edu/tag/09LC), the Yoneda lemma on cohomology.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v u r
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {R : Type r} [CommRing R] {C : DGCategory.{v, u} R}
 
@@ -117,3 +118,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

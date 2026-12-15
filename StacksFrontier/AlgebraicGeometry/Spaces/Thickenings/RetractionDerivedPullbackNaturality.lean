@@ -35,17 +35,19 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
 
 universe d d' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -266,8 +268,8 @@ end GenericChi
 
 section Naturality
 
-variable {k : Type u} [CommRing k] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {toS : Spec (.of k) ⟶ S} {hk : B.Contains (Spec (.of k))} {V W : SiteModule k B}
+variable {k : Type u} [CommRing k] {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {toS : AlgebraicGeometry.Spec (.of k) ⟶ S} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {V W : SiteModule k B}
   {X X'V X'W : AlgebraicSpaces B S hS} {p : X.obj ⟶ yoneda.obj (algebraOver k B S hS toS hk)}
   {iV : X ⟶ X'V} (hiV : IsThickeningHom B S hS iV)
   {qV : X'V ⟶ X} (hV : iV ≫ qV = 𝟙 X) {hqV : yoneda.relativelyRepresentable qV.hom}
@@ -731,3 +733,4 @@ end Naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

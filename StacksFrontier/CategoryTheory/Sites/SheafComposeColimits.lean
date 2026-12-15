@@ -54,6 +54,7 @@ budget.  Both are two lines on the sections, so they are proved inline below ins
 * [Stacks Project, Tag 00W1](https://stacks.math.columbia.edu/tag/00W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -103,6 +104,7 @@ end SheafCompose
 end CategoryTheory
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -127,3 +129,4 @@ public instance preservesSheafification_uliftFunctor :
 end AddCommGrpCat
 
 end
+end Stacks

@@ -45,23 +45,25 @@ adjoint mates of each other.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅ v₆ u₆ u
 
 /-! ### Generalities -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The component of a natural isomorphism obtained as the preimage under whiskering by an
 equivalence, read off at an object in the image of that equivalence. -/
 theorem preimageIso_whiskeringLeft_hom_app {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] {E : Type u₃} [Category.{v₃} E] (i : C ⥤ D) [i.IsEquivalence]
     {F G : D ⥤ E} (e : i ⋙ F ≅ i ⋙ G) (Z : C) :
-    (((whiskeringLeft _ _ _).obj i).preimageIso e).hom.app (i.obj Z) = e.hom.app Z :=
-  congrArg (fun t => t.app Z) (((whiskeringLeft _ _ _).obj i).map_preimage e.hom)
+    (((Functor.whiskeringLeft _ _ _).obj i).preimageIso e).hom.app (i.obj Z) = e.hom.app Z :=
+  congrArg (fun t => t.app Z) (((Functor.whiskeringLeft _ _ _).obj i).map_preimage e.hom)
 
 end CategoryTheory.Functor
 
@@ -137,8 +139,9 @@ theorem transport_comp_pushforward_comparison (φ : MorphismOfTopoi E F)
 end MorphismOfTopoi
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of étale scheme charts -/
 
@@ -343,7 +346,7 @@ noncomputable def smallBaseChange_pushforward_comparison {X Y : AlgebraicSpaces 
 @[stacks 03G2 "part (4), small-site morphism"]
 theorem smallBaseChange_isMorphismOfSites {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    _root_.IsMorphismOfSites.{u + 1} (smallBaseChange B S hS f hf)
+    IsMorphismOfSites.{u + 1} (smallBaseChange B S hS f hf)
       (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj) :=
   let := isContinuous_smallBaseChange B S hS f hf
   { toIsContinuous := isContinuous_smallBaseChange B S hS f hf
@@ -388,7 +391,7 @@ theorem smallBaseChange_topos_comparison {X Y : AlgebraicSpaces B S hS} (f : X �
       (smallBaseChange_pushforward_comparison B S hS f hf).hom.app F =
       (smallToposMorphism_comparison B S hS f).hom.app F := by
   dsimp only [smallBaseChange_topos]
-  rw [Functor.preimageIso_whiskeringLeft_hom_app]
+  rw [CategoryTheory.Functor.preimageIso_whiskeringLeft_hom_app]
   simp
 
 /-! ### Coherence of the composition isomorphisms -/
@@ -433,9 +436,10 @@ theorem smallToposMorphism_comp_mate {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶
       (MorphismOfTopoi.comp (smallToposMorphism B S hS g)
           (smallToposMorphism B S hS f)).adj.homEquiv F G h ≫
         (smallToposMorphism_comp B S hS f g).hom.app G :=
-  (Adjunction.homEquiv_leftAdjointUniq_hom_app_comp _ _ h).trans
+  (CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp _ _ h).trans
     (Adjunction.homEquiv_ofNatIsoRight_apply _ _ h)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

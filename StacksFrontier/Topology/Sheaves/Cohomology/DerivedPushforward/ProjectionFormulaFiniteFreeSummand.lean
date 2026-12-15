@@ -30,7 +30,7 @@ is an isomorphism, for an arbitrary morphism `f` and an arbitrary `E`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.StrictlyPerfect
 open Stacks.CategoryTheory.ComponentwiseInvertibility
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula

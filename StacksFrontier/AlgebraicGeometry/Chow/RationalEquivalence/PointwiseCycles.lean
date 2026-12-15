@@ -70,7 +70,7 @@ theorem mem_pointsOfDimension {k : ℤ} {x : X} :
 /-- **Stacks 0GU2.** The group of locally finite families of degree-zero Milnor K-classes at the
 points of relative dimension `k`: the pointwise description of the group of `k`-cycles. -/
 abbrev PointwiseCycleGroup (k : ℤ) : Type u :=
-  ↥(locallyFiniteDirectSum X (pointsOfDimension C p k)
+  ↥(AlgebraicGeometry.locallyFiniteDirectSum X (pointsOfDimension C p k)
     fun x ↦ MilnorKTheory (X.residueField x.val) 0)
 
 /-- The integer coefficient function of a pointwise family: the Milnor K-class at a point of

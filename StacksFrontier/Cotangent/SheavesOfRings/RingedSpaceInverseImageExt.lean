@@ -42,18 +42,20 @@ The model of the derived categories is `HasDerivedCategory.standard` as a local 
 model the derived pullback and its adjunction (Tags 06YJ and 079W) are stated for here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 
 /-- The morphism `ι : (X, 𝒪_X) ⟶ (X, f⁻¹𝒪_Y)`: the identity on spaces, with structure map the
 transpose `f⁻¹𝒪_Y ⟶ 𝒪_X` of `f♯`. -/
@@ -72,7 +74,7 @@ of its continuous map. -/
 theorem inverseImageSourceInclusion_comp_projection :
     inverseImageSourceInclusion f ≫ inverseImageProjection Y f.hom.base = f := by
   apply InducedCategory.hom_ext
-  refine PresheafedSpace.hext _ _ rfl ?_
+  refine AlgebraicGeometry.PresheafedSpace.hext _ _ rfl ?_
   exact heq_of_eq (Stacks.Cohomology.SupportedComplexes.inverseImageRingedSpaceLift_comp_c Y
     f.hom.base (Y := X) (𝟙 X.carrier) ⟨f.hom.c⟩)
 
@@ -221,3 +223,4 @@ theorem derivedPullbackExtEquivOfIso_naturality
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

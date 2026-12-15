@@ -94,16 +94,18 @@ construction asserts no tag.
 * [Stacks Project, Tag 08TQ](https://stacks.math.columbia.edu/tag/08TQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' Y' Bb : AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
   (hG : IsThickening B S hS X' G) (b' : X' ⟶ Y') (q : Y' ⟶ Bb)
 
@@ -238,3 +240,4 @@ theorem liftPairGlobalSectionOfDerivation_eq_of_transpose_app_d
 end AlgebraicGeometry.Space
 
 end
+end Stacks

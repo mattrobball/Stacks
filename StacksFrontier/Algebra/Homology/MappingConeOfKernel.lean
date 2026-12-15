@@ -77,6 +77,7 @@ The last step of `isIso_homologyMap_mapFromZero` is the two-term argument of
 general, lives in a file about the cotangent complex, which this file cannot import.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive
@@ -86,6 +87,7 @@ open scoped ZeroObject
 universe v u
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
 section Map
 
@@ -96,30 +98,30 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
 /-- The left inclusion followed by the morphism of cones induced by a commutative square. -/
 @[reassoc]
 lemma inl_v_comp_map_f (p q : ℤ) (hpq : p + (-1) = q) :
-    (inl φ₁).v p q hpq ≫ (map φ₁ φ₂ α β comm).f q = α.f p ≫ (inl φ₂).v p q hpq := by
-  simp [map]
+    (_root_.CochainComplex.mappingCone.inl φ₁).v p q hpq ≫ (_root_.CochainComplex.mappingCone.map φ₁ φ₂ α β comm).f q = α.f p ≫ (_root_.CochainComplex.mappingCone.inl φ₂).v p q hpq := by
+  simp [_root_.CochainComplex.mappingCone.map]
 
 /-- The right inclusion followed by the morphism of cones induced by a commutative square. -/
 @[reassoc]
 lemma inr_f_comp_map_f (p : ℤ) :
-    (inr φ₁).f p ≫ (map φ₁ φ₂ α β comm).f p = β.f p ≫ (inr φ₂).f p := by
-  simp [map]
+    (_root_.CochainComplex.mappingCone.inr φ₁).f p ≫ (_root_.CochainComplex.mappingCone.map φ₁ φ₂ α β comm).f p = β.f p ≫ (_root_.CochainComplex.mappingCone.inr φ₂).f p := by
+  simp [_root_.CochainComplex.mappingCone.map]
 
 /-- The morphism of cones induced by a commutative square, followed by the first projection. -/
 @[reassoc]
 lemma map_f_comp_fst_v (p q : ℤ) (hpq : p + 1 = q) :
-    (map φ₁ φ₂ α β comm).f p ≫ (fst φ₂).val.v p q hpq =
-      (fst φ₁).val.v p q hpq ≫ α.f q := by
-  refine ext_from φ₁ q p hpq ?_ ?_
+    (_root_.CochainComplex.mappingCone.map φ₁ φ₂ α β comm).f p ≫ (_root_.CochainComplex.mappingCone.fst φ₂).val.v p q hpq =
+      (_root_.CochainComplex.mappingCone.fst φ₁).val.v p q hpq ≫ α.f q := by
+  refine _root_.CochainComplex.mappingCone.ext_from φ₁ q p hpq ?_ ?_
   · simp [inl_v_comp_map_f_assoc]
   · simp [inr_f_comp_map_f_assoc]
 
 /-- The morphism of cones induced by a commutative square, followed by the second projection. -/
 @[reassoc]
 lemma map_f_comp_snd_v (p : ℤ) :
-    (map φ₁ φ₂ α β comm).f p ≫ (snd φ₂).v p p (add_zero p) =
-      (snd φ₁).v p p (add_zero p) ≫ β.f p := by
-  refine ext_from φ₁ (p + 1) p rfl ?_ ?_
+    (_root_.CochainComplex.mappingCone.map φ₁ φ₂ α β comm).f p ≫ (_root_.CochainComplex.mappingCone.snd φ₂).v p p (add_zero p) =
+      (_root_.CochainComplex.mappingCone.snd φ₁).v p p (add_zero p) ≫ β.f p := by
+  refine _root_.CochainComplex.mappingCone.ext_from φ₁ (p + 1) p rfl ?_ ?_
   · simp [inl_v_comp_map_f_assoc]
   · simp [inr_f_comp_map_f_assoc]
 
@@ -137,34 +139,34 @@ lemma isZero_zero_X (q : ℤ) : IsZero ((0 : CochainComplex C ℤ).X q) :=
 /-- The left inclusion of the cone of `Z ⟶ 0` is an isomorphism in every degree: the cone of a
 morphism to the zero complex is a shift of its source. -/
 instance isIso_inl_v_zero (p q : ℤ) (hpq : p + (-1) = q) :
-    IsIso ((inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v p q hpq) :=
+    IsIso ((_root_.CochainComplex.mappingCone.inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v p q hpq) :=
   isIso_inl_v _ p q hpq (isZero_zero_X q)
 
 /-- **The morphism from the cone of `Z ⟶ 0` to the cone of `φ`** induced by a morphism
 `a : Z ⟶ K` killed by `φ`. In degree `p - 1` it is `a` in degree `p`, landing in the `K` summand
 of the cone. -/
 def mapFromZero (a : Z ⟶ K) (φ : K ⟶ L) (h : a ≫ φ = 0) :
-    mappingCone (0 : Z ⟶ (0 : CochainComplex C ℤ)) ⟶ mappingCone φ :=
-  map _ φ a 0 (by simp [h])
+    _root_.CochainComplex.mappingCone (0 : Z ⟶ (0 : CochainComplex C ℤ)) ⟶ _root_.CochainComplex.mappingCone φ :=
+  _root_.CochainComplex.mappingCone.map _ φ a 0 (by simp [h])
 
 /-- The left inclusion of the cone of `Z ⟶ 0` followed by `mapFromZero a φ h` is `a` followed by
 the left inclusion of the cone of `φ`. -/
 @[reassoc]
 lemma inl_v_mapFromZero_f (a : Z ⟶ K) (φ : K ⟶ L) (h : a ≫ φ = 0)
     (p q : ℤ) (hpq : p + (-1) = q) :
-    (inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v p q hpq ≫ (mapFromZero a φ h).f q =
-      a.f p ≫ (inl φ).v p q hpq :=
+    (_root_.CochainComplex.mappingCone.inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v p q hpq ≫ (mapFromZero a φ h).f q =
+      a.f p ≫ (_root_.CochainComplex.mappingCone.inl φ).v p q hpq :=
   inl_v_comp_map_f _ p q hpq
 
 /-- **The first projection of the cone of `Z ⟶ 0` is a section of its left inclusion.** The
 second summand of that cone is a zero object, so the second term of
 `CochainComplex.mappingCone.id_X` vanishes. -/
 theorem fst_v_zero_comp_inl_v (p q : ℤ) (hpq : p + 1 = q) (hqp : q + (-1) = p) :
-    (fst (0 : Z ⟶ (0 : CochainComplex C ℤ))).val.v p q hpq ≫
-      (inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v q p hqp = 𝟙 _ := by
-  have h := id_X (0 : Z ⟶ (0 : CochainComplex C ℤ)) p q hpq
+    (_root_.CochainComplex.mappingCone.fst (0 : Z ⟶ (0 : CochainComplex C ℤ))).val.v p q hpq ≫
+      (_root_.CochainComplex.mappingCone.inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v q p hqp = 𝟙 _ := by
+  have h := _root_.CochainComplex.mappingCone.id_X (0 : Z ⟶ (0 : CochainComplex C ℤ)) p q hpq
   rwa [(isZero_zero_X p).eq_of_tgt
-      ((snd (0 : Z ⟶ (0 : CochainComplex C ℤ))).v p p (add_zero p)) 0,
+      ((_root_.CochainComplex.mappingCone.snd (0 : Z ⟶ (0 : CochainComplex C ℤ))).v p p (add_zero p)) 0,
     zero_comp, add_zero] at h
 
 variable (a : Z ⟶ K) (b : K ⟶ M) (u : M ⟶ L)
@@ -180,8 +182,8 @@ theorem comp_comp_id_comm : (b ≫ u) ≫ 𝟙 L = b ≫ u :=
 /-- **Degreewise, the two maps of the short complex of cones compose to zero.** -/
 theorem mapFromZero_f_comp_map_f (hab : a ≫ b = 0) (p : ℤ) :
     (mapFromZero a (b ≫ u) (comp_comp_eq_zero a b u hab)).f p ≫
-        (map (b ≫ u) u b (𝟙 L) (comp_comp_id_comm b u)).f p = 0 := by
-  refine ext_from _ (p + 1) p rfl ?_ ?_
+        (_root_.CochainComplex.mappingCone.map (b ≫ u) u b (𝟙 L) (comp_comp_id_comm b u)).f p = 0 := by
+  refine _root_.CochainComplex.mappingCone.ext_from _ (p + 1) p rfl ?_ ?_
   · rw [inl_v_mapFromZero_f_assoc, inl_v_comp_map_f, ← Category.assoc,
       ← HomologicalComplex.comp_f, hab]
     simp
@@ -192,9 +194,9 @@ followed by the split monomorphism `inl`, read through the isomorphism `inl` of 
 `Z ⟶ 0`, whose inverse is the first projection. -/
 theorem mono_mapFromZero_f (hab : a ≫ b = 0) (p : ℤ) (hmonoa : Mono (a.f (p + 1))) :
     Mono ((mapFromZero a (b ≫ u) (comp_comp_eq_zero a b u hab)).f p) := by
-  have hinl : Mono ((inl (b ≫ u)).v (p + 1) p (add_neg_cancel_right p 1)) :=
-    mono_of_mono_fac (inl_v_fst_v (b ≫ u) (p + 1) p rfl)
-  rw [← mono_comp_iff_of_isIso ((inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v (p + 1) p
+  have hinl : Mono ((_root_.CochainComplex.mappingCone.inl (b ≫ u)).v (p + 1) p (add_neg_cancel_right p 1)) :=
+    mono_of_mono_fac (_root_.CochainComplex.mappingCone.inl_v_fst_v (b ≫ u) (p + 1) p rfl)
+  rw [← mono_comp_iff_of_isIso ((_root_.CochainComplex.mappingCone.inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v (p + 1) p
     (add_neg_cancel_right p 1)), inl_v_mapFromZero_f]
   exact mono_comp _ _
 
@@ -202,16 +204,16 @@ theorem mono_mapFromZero_f (hab : a ≫ b = 0) (p : ℤ) (hmonoa : Mono (a.f (p 
 out of the cone of `u` killing it vanishes on the `L` summand because `inr` is carried to `inr`,
 and on the `M` summand because `b` is an epimorphism there. -/
 theorem epi_map_f_of_epi (p : ℤ) (hepib : Epi (b.f (p + 1))) :
-    Epi ((map (b ≫ u) u b (𝟙 L) (comp_comp_id_comm b u)).f p) := by
+    Epi ((_root_.CochainComplex.mappingCone.map (b ≫ u) u b (𝟙 L) (comp_comp_id_comm b u)).f p) := by
   rw [Preadditive.epi_iff_cancel_zero]
   intro T w hw
-  have h1 : (inl u).v (p + 1) p (add_neg_cancel_right p 1) ≫ w = 0 :=
+  have h1 : (_root_.CochainComplex.mappingCone.inl u).v (p + 1) p (add_neg_cancel_right p 1) ≫ w = 0 :=
     (cancel_epi (b.f (p + 1))).1 (by
       simpa [hw] using (inl_v_comp_map_f_assoc (comp_comp_id_comm b u) (p + 1) p
         (add_neg_cancel_right p 1) w).symm)
-  have h2 : (inr u).f p ≫ w = 0 := by
+  have h2 : (_root_.CochainComplex.mappingCone.inr u).f p ≫ w = 0 := by
     simpa [hw] using (inr_f_comp_map_f_assoc (comp_comp_id_comm b u) p w).symm
-  refine ext_from u (p + 1) p rfl ?_ ?_
+  refine _root_.CochainComplex.mappingCone.ext_from u (p + 1) p rfl ?_ ?_
   · rw [h1, comp_zero]
   · rw [h2, comp_zero]
 
@@ -229,20 +231,20 @@ def isLimitKernelForkMapFromZero (hab : a ≫ b = 0) (p : ℤ)
   haveI := mono_mapFromZero_f a b u hab p hmonoa
   refine KernelFork.IsLimit.ofι' _ _ ?_
   intro T k hk
-  have hsnd : k ≫ (snd (b ≫ u)).v p p (add_zero p) = 0 := by
-    simpa [map_f_comp_snd_v] using hk =≫ (snd u).v p p (add_zero p)
-  have hfst : (k ≫ (fst (b ≫ u)).val.v p (p + 1) rfl) ≫ b.f (p + 1) = 0 := by
-    simpa [map_f_comp_fst_v] using hk =≫ (fst u).val.v p (p + 1) rfl
+  have hsnd : k ≫ (_root_.CochainComplex.mappingCone.snd (b ≫ u)).v p p (add_zero p) = 0 := by
+    simpa [map_f_comp_snd_v] using hk =≫ (_root_.CochainComplex.mappingCone.snd u).v p p (add_zero p)
+  have hfst : (k ≫ (_root_.CochainComplex.mappingCone.fst (b ≫ u)).val.v p (p + 1) rfl) ≫ b.f (p + 1) = 0 := by
+    simpa [map_f_comp_fst_v] using hk =≫ (_root_.CochainComplex.mappingCone.fst u).val.v p (p + 1) rfl
   obtain ⟨w, hw⟩ := KernelFork.IsLimit.lift' hker _ hfst
-  refine ⟨w ≫ (inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v (p + 1) p
+  refine ⟨w ≫ (_root_.CochainComplex.mappingCone.inl (0 : Z ⟶ (0 : CochainComplex C ℤ))).v (p + 1) p
     (add_neg_cancel_right p 1), ?_⟩
-  have hid : (fst (b ≫ u)).val.v p (p + 1) rfl ≫
-      (inl (b ≫ u)).v (p + 1) p (add_neg_cancel_right p 1) =
-      𝟙 _ - (snd (b ≫ u)).v p p (add_zero p) ≫ (inr (b ≫ u)).f p := by
+  have hid : (_root_.CochainComplex.mappingCone.fst (b ≫ u)).val.v p (p + 1) rfl ≫
+      (_root_.CochainComplex.mappingCone.inl (b ≫ u)).v (p + 1) p (add_neg_cancel_right p 1) =
+      𝟙 _ - (_root_.CochainComplex.mappingCone.snd (b ≫ u)).v p p (add_zero p) ≫ (_root_.CochainComplex.mappingCone.inr (b ≫ u)).f p := by
     rw [eq_sub_iff_add_eq]
-    exact id_X _ p (p + 1) rfl
+    exact _root_.CochainComplex.mappingCone.id_X _ p (p + 1) rfl
   rw [Category.assoc, inl_v_mapFromZero_f, ← Category.assoc,
-    show w ≫ a.f (p + 1) = k ≫ (fst (b ≫ u)).val.v p (p + 1) rfl from hw, Category.assoc,
+    show w ≫ a.f (p + 1) = k ≫ (_root_.CochainComplex.mappingCone.fst (b ≫ u)).val.v p (p + 1) rfl from hw, Category.assoc,
     hid, Preadditive.comp_sub, Category.comp_id, ← Category.assoc, hsnd, zero_comp,
     sub_zero]
 
@@ -251,11 +253,11 @@ def isLimitKernelForkMapFromZero (hab : a ≫ b = 0) (p : ℤ)
 attached to a composable pair `a : Z ⟶ K`, `b : K ⟶ M` with `a ≫ b = 0` and a morphism
 `u : M ⟶ L`. -/
 def coneShortComplex (hab : a ≫ b = 0) : ShortComplex (CochainComplex C ℤ) where
-  X₁ := mappingCone (0 : Z ⟶ (0 : CochainComplex C ℤ))
-  X₂ := mappingCone (b ≫ u)
-  X₃ := mappingCone u
+  X₁ := _root_.CochainComplex.mappingCone (0 : Z ⟶ (0 : CochainComplex C ℤ))
+  X₂ := _root_.CochainComplex.mappingCone (b ≫ u)
+  X₃ := _root_.CochainComplex.mappingCone u
   f := mapFromZero a (b ≫ u) (comp_comp_eq_zero a b u hab)
-  g := map (b ≫ u) u b (𝟙 L) (comp_comp_id_comm b u)
+  g := _root_.CochainComplex.mappingCone.map (b ≫ u) u b (𝟙 L) (comp_comp_id_comm b u)
   zero := by
     ext p
     exact mapFromZero_f_comp_map_f a b u hab p
@@ -278,12 +280,12 @@ term**: so where the third term has no homology, neither has the cone. This is M
 `CochainComplex.mappingCone.quasiIso_descShortComplex`, read as a vanishing statement. -/
 theorem isZero_homology_mappingCone {pr : L ⟶ Q} (hupr : u ≫ pr = 0)
     (h₂ : (ShortComplex.mk u pr hupr).ShortExact) (n : ℤ) (hQ : IsZero (Q.homology n)) :
-    IsZero ((mappingCone u).homology n) := by
+    IsZero ((_root_.CochainComplex.mappingCone u).homology n) := by
   have : IsIso (HomologicalComplex.homologyMap
-      (descShortComplex (ShortComplex.mk u pr hupr)) n) :=
-    (quasiIsoAt_iff_isIso_homologyMap _ n).1 ((quasiIso_descShortComplex h₂).quasiIsoAt n)
+      (_root_.CochainComplex.mappingCone.descShortComplex (ShortComplex.mk u pr hupr)) n) :=
+    (quasiIsoAt_iff_isIso_homologyMap _ n).1 ((_root_.CochainComplex.mappingCone.quasiIso_descShortComplex h₂).quasiIsoAt n)
   exact hQ.of_iso (asIso (HomologicalComplex.homologyMap
-    (descShortComplex (ShortComplex.mk u pr hupr)) n))
+    (_root_.CochainComplex.mappingCone.descShortComplex (ShortComplex.mk u pr hupr)) n))
 
 /-- **The mapping cone of a morphism is the shift of its kernel, in a degree where its cokernel
 is acyclic.** Let `φ = b ≫ u` with `0 → Z → K → M → 0` and `0 → M → L → Q → 0` short exact, so
@@ -314,3 +316,4 @@ end Kernel
 end CochainComplex.mappingCone
 
 end
+end Stacks

@@ -71,7 +71,7 @@ theorem isRelativeCycle_familyAssociatedToModule_of_isFlatOver {X S : Scheme.{u}
   intro R _ _ _ g
   have hflat' : AlgebraicGeometry.IsFlatOver (pullback.snd f g).toLRSHom.toShHom
       ((Scheme.Modules.pullback (pullback.fst f g)).obj F) :=
-    @modulePullback_isFlatOver _ _ _ _ f g (pullback.fst f g) (pullback.snd f g)
+    @AlgebraicGeometry.modulePullback_isFlatOver _ _ _ _ f g (pullback.fst f g) (pullback.snd f g)
       (IsPullback.of_hasPullback f g) F hFq hflat
   rw [familyAssociatedToModule_baseChange_general f g F r hdim]
   exact specializationCycle_familyAssociatedToModule (pullback.snd f g)

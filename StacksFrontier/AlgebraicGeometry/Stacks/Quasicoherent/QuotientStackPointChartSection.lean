@@ -29,17 +29,19 @@ transition `α` drops out by the unit condition of Stacks 0441.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 open Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (M : Space.QuasicoherentModule C S hS G)
 
@@ -48,8 +50,8 @@ omit G in
 theorem comp₃_id_val_app_apply {Z : AlgebraicSpaces C S hS}
     {M₁ M₂ M₃ : Space.Modules.{u, u} C S hS Z.obj Z.property} (a : M₁ ⟶ M₂) (b : M₂ ⟶ M₃)
     (W : (Space.SmallEtale C S hS Z.obj)ᵒᵖ) (w : M₁.val.obj W) :
-    (comp₃ a b (𝟙 M₃)).val.app W w = b.val.app W (a.val.app W w) := by
-  unfold comp₃
+    (CategoryTheory.comp₃ a b (𝟙 M₃)).val.app W w = b.val.app W (a.val.app W w) := by
+  unfold CategoryTheory.comp₃
   rw [Category.comp_id]
   exact Space.comp_val_app_apply C S hS a b W w
 
@@ -59,7 +61,7 @@ theorem comp₃_id_val_app_eq {Z : AlgebraicSpaces C S hS}
     {M₁ M₂ M₃ : Space.Modules.{u, u} C S hS Z.obj Z.property} (a : M₁ ⟶ M₂) (b : M₂ ⟶ M₃)
     {W : (Space.SmallEtale C S hS Z.obj)ᵒᵖ} (w : M₁.val.obj W) (w' : M₂.val.obj W)
     (w'' : M₃.val.obj W) (ha : a.val.app W w = w') (hb : b.val.app W w' = w'') :
-    (comp₃ a b (𝟙 M₃)).val.app W w = w'' :=
+    (CategoryTheory.comp₃ a b (𝟙 M₃)).val.app W w = w'' :=
   (comp₃_id_val_app_apply a b W w).trans ((congrArg (b.val.app W) ha).trans hb)
 
 section ChartSections
@@ -111,7 +113,7 @@ theorem pullbackTransport_comp_chartSection :
 theorem chartRestrict_compIso_transport
     (φ : (Space.modulePullback C S hS f).obj ((Space.modulePullback C S hS a).obj N) ⟶
       (Space.modulePullback C S hS a').obj N)
-    (hφ : φ = comp₃ ((Space.modulePullbackCompIso C S hS f a).app N).hom
+    (hφ : φ = CategoryTheory.comp₃ ((Space.modulePullbackCompIso C S hS f a).app N).hom
       (Space.pullbackTransport N hfa) (𝟙 _)) :
     chartRestrict f ((Space.modulePullback C S hS a).obj N) ((Space.modulePullback C S hS a').obj N)
         φ ⟨U, V, g₁, h₁⟩ (Space.modulePullbackChartSection C S hS a N ⟨V, W, g₂, h₂⟩ x) =
@@ -188,3 +190,4 @@ theorem pointSectionRestrict_pointChartSection {X Y : PointwiseFibration G} (m :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

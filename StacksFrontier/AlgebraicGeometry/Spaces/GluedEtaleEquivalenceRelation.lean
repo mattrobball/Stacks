@@ -36,6 +36,7 @@ of absolute Noetherian approximation.
 * [Stacks Project, Tag 01JA](https://stacks.math.columbia.edu/tag/01JA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -44,11 +45,12 @@ universe u
 
 
 namespace AlgebraicGeometry.GluedRelation
+open scoped _root_.AlgebraicGeometry
 /-- **Morphisms into a jointly monic pair glue.** If `s, t : R ⇉ V` are jointly monic for test
 morphisms from all schemes, and a pair of morphisms `f₁, f₂ : T ⇉ V` lifts to `R` locally on
 `T`, then it lifts to `R`. -/
-theorem exists_lift_of_locally_lift {R V T : Scheme.{u}} (s t : R ⟶ V)
-    (hm : ∀ {Z : Scheme.{u}} (x y : Z ⟶ R), x ≫ s = y ≫ s → x ≫ t = y ≫ t → x = y)
+theorem exists_lift_of_locally_lift {R V T : AlgebraicGeometry.Scheme.{u}} (s t : R ⟶ V)
+    (hm : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (x y : Z ⟶ R), x ≫ s = y ≫ s → x ≫ t = y ≫ t → x = y)
     (f₁ f₂ : T ⟶ V)
     (H : ∀ τ : T, ∃ O : T.Opens, τ ∈ O ∧
       ∃ g : O.toScheme ⟶ R, g ≫ s = O.ι ≫ f₁ ∧ g ≫ t = O.ι ≫ f₂) :
@@ -59,7 +61,7 @@ theorem exists_lift_of_locally_lift {R V T : Scheme.{u}} (s t : R ⟶ V)
       X i := O i
       f i := (O i).ι
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         refine ⟨fun x ↦ ⟨x, by simpa using hO x⟩, inferInstance⟩ }
   have hcompat : ∀ i k, pullback.fst (𝒰.f i) (𝒰.f k) ≫ g i = pullback.snd (𝒰.f i) (𝒰.f k) ≫ g k :=
     fun i k => hm _ _
@@ -68,13 +70,13 @@ theorem exists_lift_of_locally_lift {R V T : Scheme.{u}} (s t : R ⟶ V)
       (by rw [Category.assoc, Category.assoc, hg₂, hg₂, ← Category.assoc, ← Category.assoc,
         pullback.condition])
   refine ⟨𝒰.glueMorphisms g hcompat, 𝒰.hom_ext _ _ fun i => ?_, 𝒰.hom_ext _ _ fun i => ?_⟩
-  · rw [Scheme.Cover.ι_glueMorphisms_assoc]
+  · rw [AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms_assoc]
     exact hg₁ i
-  · rw [Scheme.Cover.ι_glueMorphisms_assoc]
+  · rw [AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms_assoc]
     exact hg₂ i
 
-variable {V Y Q R : Scheme.{u}} {j : Y ⟶ V} [IsOpenImmersion j] {p₁ p₂ : Q ⟶ Y} {d : Y ⟶ Q}
-  [IsOpenImmersion d] (hd₁ : d ≫ p₁ = 𝟙 Y) (hd₂ : d ≫ p₂ = 𝟙 Y) {a : V ⟶ R} {b : Q ⟶ R}
+variable {V Y Q R : AlgebraicGeometry.Scheme.{u}} {j : Y ⟶ V} [AlgebraicGeometry.IsOpenImmersion j] {p₁ p₂ : Q ⟶ Y} {d : Y ⟶ Q}
+  [AlgebraicGeometry.IsOpenImmersion d] (hd₁ : d ≫ p₁ = 𝟙 Y) (hd₂ : d ≫ p₂ = 𝟙 Y) {a : V ⟶ R} {b : Q ⟶ R}
   (hR : IsPushout j d a b)
 
 include hd₁ in
@@ -87,33 +89,33 @@ include hd₂ in
 noncomputable def tgt : R ⟶ V :=
   hR.desc (𝟙 V) (p₂ ≫ j) (by rw [Category.comp_id, ← Category.assoc, hd₂, Category.id_comp])
 
-omit [IsOpenImmersion j] [IsOpenImmersion d] in
+omit [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion d] in
 /-- The first projection restricted to the chart `V` is the identity of `V`. -/
 @[reassoc (attr := simp)]
 theorem a_src : a ≫ src hd₁ hR = 𝟙 V := hR.inl_desc _ _ _
 
-omit [IsOpenImmersion j] [IsOpenImmersion d] in
+omit [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion d] in
 /-- The first projection restricted to the chart `Q` is `j ∘ p₁`. -/
 @[reassoc (attr := simp)]
 theorem b_src : b ≫ src hd₁ hR = p₁ ≫ j := hR.inr_desc _ _ _
 
-omit [IsOpenImmersion j] [IsOpenImmersion d] in
+omit [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion d] in
 /-- The second projection restricted to the chart `V` is the identity of `V`. -/
 @[reassoc (attr := simp)]
 theorem a_tgt : a ≫ tgt hd₂ hR = 𝟙 V := hR.inl_desc _ _ _
 
-omit [IsOpenImmersion j] [IsOpenImmersion d] in
+omit [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion d] in
 /-- The second projection restricted to the chart `Q` is `j ∘ p₂`. -/
 @[reassoc (attr := simp)]
 theorem b_tgt : b ≫ tgt hd₂ hR = p₂ ≫ j := hR.inr_desc _ _ _
 
 include hR in
 /-- The chart `a : V ⟶ R` is an open immersion. -/
-theorem isOpenImmersion_a : IsOpenImmersion a := isOpenImmersion_inl_of_isPushout hR
+theorem isOpenImmersion_a : AlgebraicGeometry.IsOpenImmersion a := isOpenImmersion_inl_of_isPushout hR
 
 include hR in
 /-- The chart `b : Q ⟶ R` is an open immersion. -/
-theorem isOpenImmersion_b : IsOpenImmersion b := isOpenImmersion_inr_of_isPushout hR
+theorem isOpenImmersion_b : AlgebraicGeometry.IsOpenImmersion b := isOpenImmersion_inr_of_isPushout hR
 
 include hR in
 /-- Every point of `R` lies in the image of `a` or in the image of `b`. -/
@@ -127,15 +129,15 @@ theorem mem_range_b_iff_src (x : R) :
     x ∈ Set.range b.base ↔ (src hd₁ hR).base x ∈ Set.range j.base := by
   constructor
   · rintro ⟨q, rfl⟩
-    exact ⟨p₁.base q, by rw [← Scheme.Hom.comp_apply, ← b_src hd₁ hR, Scheme.Hom.comp_apply]⟩
+    exact ⟨p₁.base q, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← b_src hd₁ hR, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
   · rintro ⟨y, hy⟩
     rcases mem_range_a_or_b hR x with ⟨v, rfl⟩ | hb
     · refine ⟨d.base y, ?_⟩
       have h1 : (src hd₁ hR).base (a.base v) = v := by
-        rw [← Scheme.Hom.comp_apply, a_src]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, a_src]
         rfl
       have hv : v = j.base y := by rw [← h1, hy]
-      rw [hv, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hR.w]
+      rw [hv, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hR.w]
     · exact hb
 
 include hd₂ in
@@ -148,17 +150,17 @@ theorem mem_range_b_iff_tgt (x : R) :
 /-- **The chart `Q` is the inverse image of `Y` under the first projection.** -/
 theorem isPullback_src : IsPullback b p₁ (src hd₁ hR) j := by
   have := isOpenImmersion_b hR
-  have hrange : ∀ {T : Scheme.{u}} (x : T ⟶ R) (y : T ⟶ Y), x ≫ src hd₁ hR = y ≫ j →
+  have hrange : ∀ {T : AlgebraicGeometry.Scheme.{u}} (x : T ⟶ R) (y : T ⟶ Y), x ≫ src hd₁ hR = y ≫ j →
       Set.range x.base ⊆ Set.range b.base := fun x y h => by
     rintro _ ⟨τ, rfl⟩
-    rw [mem_range_b_iff_src hd₁ hR, ← Scheme.Hom.comp_apply, h, Scheme.Hom.comp_apply]
+    rw [mem_range_b_iff_src hd₁ hR, ← AlgebraicGeometry.Scheme.Hom.comp_apply, h, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact ⟨_, rfl⟩
   refine IsPullback.of_isLimit' ⟨b_src hd₁ hR⟩ (PullbackCone.IsLimit.mk _
-    (fun s => IsOpenImmersion.lift b s.fst (hrange _ _ s.condition))
-    (fun s => IsOpenImmersion.lift_fac _ _ _) (fun s => ?_) (fun s m hm₁ _ => ?_))
-  · have hl := IsOpenImmersion.lift_fac b s.fst (hrange _ _ s.condition)
+    (fun s => AlgebraicGeometry.IsOpenImmersion.lift b s.fst (hrange _ _ s.condition))
+    (fun s => AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _) (fun s => ?_) (fun s m hm₁ _ => ?_))
+  · have hl := AlgebraicGeometry.IsOpenImmersion.lift_fac b s.fst (hrange _ _ s.condition)
     rw [← cancel_mono j, Category.assoc, ← b_src hd₁ hR, ← Category.assoc, hl, s.condition]
-  · have hl := IsOpenImmersion.lift_fac b s.fst (hrange _ _ s.condition)
+  · have hl := AlgebraicGeometry.IsOpenImmersion.lift_fac b s.fst (hrange _ _ s.condition)
     rw [← cancel_mono b, hl]
     exact hm₁
 
@@ -166,34 +168,34 @@ theorem isPullback_src : IsPullback b p₁ (src hd₁ hR) j := by
 theorem isPullback_tgt : IsPullback b p₂ (tgt hd₂ hR) j :=
   isPullback_src hd₂ hR
 
-omit [IsOpenImmersion d] in
+omit [AlgebraicGeometry.IsOpenImmersion d] in
 /-- A morphism into a scheme, restricted to the inverse image of the range of an open
 immersion, lands in that range. -/
-theorem range_restrict_subset {T X Z : Scheme.{u}} (x : T ⟶ Z) (f : X ⟶ Z) [IsOpenImmersion f]
+theorem range_restrict_subset {T X Z : AlgebraicGeometry.Scheme.{u}} (x : T ⟶ Z) (f : X ⟶ Z) [AlgebraicGeometry.IsOpenImmersion f]
     (O : T.Opens) (hO : O ≤ x ⁻¹ᵁ f.opensRange) :
     Set.range (O.ι ≫ x).base ⊆ Set.range f.base := by
   rintro _ ⟨o, rfl⟩
   have hmem : O.ι.base o ∈ (O : Set T) := by
-    rw [← Scheme.Opens.range_ι O]
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι O]
     exact ⟨o, rfl⟩
   have h : x.base (O.ι.base o) ∈ f.opensRange := hO hmem
-  rw [Scheme.Hom.comp_apply]
-  simpa [Scheme.Hom.coe_opensRange] using h
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
+  simpa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using h
 
 /-- Two morphisms into `Z` whose values at a point lie in the range of an open immersion `f`
 factor through `f` on a common open neighbourhood of that point. -/
-private theorem exists_opens_lift_of_mem_range {T X Z : Scheme.{u}} (x y : T ⟶ Z) (f : X ⟶ Z)
-    [IsOpenImmersion f] (τ : T) (hx : x.base τ ∈ Set.range f.base)
+private theorem exists_opens_lift_of_mem_range {T X Z : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ Z) (f : X ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion f] (τ : T) (hx : x.base τ ∈ Set.range f.base)
     (hy : y.base τ ∈ Set.range f.base) :
     ∃ O : T.Opens, τ ∈ O ∧ ∃ x' y' : O.toScheme ⟶ X, x' ≫ f = O.ι ≫ x ∧ y' ≫ f = O.ι ≫ y :=
   ⟨x ⁻¹ᵁ f.opensRange ⊓ y ⁻¹ᵁ f.opensRange,
-    ⟨by simpa [Scheme.Hom.coe_opensRange] using hx, by simpa [Scheme.Hom.coe_opensRange] using hy⟩,
-    _, _, IsOpenImmersion.lift_fac f _ (range_restrict_subset x f _ inf_le_left),
-    IsOpenImmersion.lift_fac f _ (range_restrict_subset y f _ inf_le_right)⟩
+    ⟨by simpa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hx, by simpa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hy⟩,
+    _, _, AlgebraicGeometry.IsOpenImmersion.lift_fac f _ (range_restrict_subset x f _ inf_le_left),
+    AlgebraicGeometry.IsOpenImmersion.lift_fac f _ (range_restrict_subset y f _ inf_le_right)⟩
 
 /-- Cancelling the monomorphism `j` turns equal composites with the charts' projections into
 equal composites with `p` and `p'`. -/
-private theorem comp_eq_comp_of_comp_chart_eq {T Y V Q R : Scheme.{u}} (j : Y ⟶ V)
+private theorem comp_eq_comp_of_comp_chart_eq {T Y V Q R : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ V)
     [Mono j] (b : Q ⟶ R) (s s' : R ⟶ V) (p p' : Q ⟶ Y) (hs : b ≫ s = p ≫ j)
     (hs' : b ≫ s' = p' ≫ j) (x y : T ⟶ Q) (h : (x ≫ b) ≫ s = (y ≫ b) ≫ s') :
     x ≫ p = y ≫ p' := by
@@ -204,14 +206,14 @@ private theorem comp_eq_comp_of_comp_chart_eq {T Y V Q R : Scheme.{u}} (j : Y �
 /-- **The two projections of the glued relation are jointly monic**, for test morphisms from
 arbitrary schemes, as soon as the two projections of `Q` are. -/
 theorem hom_ext_of_isPushout
-    (hQ : ∀ {T : Scheme.{u}} (x y : T ⟶ Q), x ≫ p₁ = y ≫ p₁ → x ≫ p₂ = y ≫ p₂ → x = y)
-    {T : Scheme.{u}} {x y : T ⟶ R} (hs : x ≫ src hd₁ hR = y ≫ src hd₁ hR)
+    (hQ : ∀ {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ Q), x ≫ p₁ = y ≫ p₁ → x ≫ p₂ = y ≫ p₂ → x = y)
+    {T : AlgebraicGeometry.Scheme.{u}} {x y : T ⟶ R} (hs : x ≫ src hd₁ hR = y ≫ src hd₁ hR)
     (ht : x ≫ tgt hd₂ hR = y ≫ tgt hd₂ hR) : x = y := by
   have := isOpenImmersion_a hR
   have := isOpenImmersion_b hR
   have hsrc : ∀ τ, (src hd₁ hR).base (x.base τ) = (src hd₁ hR).base (y.base τ) := fun τ => by
-    rw [← Scheme.Hom.comp_apply, hs, Scheme.Hom.comp_apply]
-  refine Scheme.hom_ext_of_forall x y fun τ => ?_
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hs, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  refine AlgebraicGeometry.Scheme.hom_ext_of_forall x y fun τ => ?_
   by_cases hx : x.base τ ∈ Set.range b.base
   · have hy : y.base τ ∈ Set.range b.base := by
       rw [mem_range_b_iff_src hd₁ hR] at hx ⊢
@@ -237,10 +239,10 @@ theorem hom_ext_of_isPushout
     rw [← Category.comp_id x', ← Category.comp_id y', ← a_src hd₁ hR, ← Category.assoc,
       ← Category.assoc, hx', hy', Category.assoc, Category.assoc, hs]
 
-omit [IsOpenImmersion j] [IsOpenImmersion d] in
+omit [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion d] in
 /-- **The glued relation is symmetric**, as soon as `Q` is. -/
 theorem exists_symm
-    (hQ : ∀ {T : Scheme.{u}} (x y : T ⟶ Q), x ≫ p₁ = y ≫ p₁ → x ≫ p₂ = y ≫ p₂ → x = y)
+    (hQ : ∀ {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ Q), x ≫ p₁ = y ≫ p₁ → x ≫ p₂ = y ≫ p₂ → x = y)
     (σ : Q ⟶ Q) (hσ₁ : σ ≫ p₁ = p₂) (hσ₂ : σ ≫ p₂ = p₁) :
     ∃ σR : R ⟶ R, σR ≫ src hd₁ hR = tgt hd₂ hR ∧ σR ≫ tgt hd₂ hR = src hd₁ hR := by
   have hdσ : d ≫ σ = d := hQ _ _ (by rw [Category.assoc, hσ₁, hd₁, hd₂])
@@ -254,8 +256,8 @@ theorem exists_symm
 
 /-- **The glued relation is transitive**, as soon as `Q` is. -/
 theorem exists_trans
-    (hQ : ∀ {T : Scheme.{u}} (x y : T ⟶ Q), x ≫ p₁ = y ≫ p₁ → x ≫ p₂ = y ≫ p₂ → x = y)
-    (hQt : ∀ {T : Scheme.{u}} (x y : T ⟶ Q), x ≫ p₂ = y ≫ p₁ →
+    (hQ : ∀ {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ Q), x ≫ p₁ = y ≫ p₁ → x ≫ p₂ = y ≫ p₂ → x = y)
+    (hQt : ∀ {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ Q), x ≫ p₂ = y ≫ p₁ →
       ∃ z : T ⟶ Q, z ≫ p₁ = x ≫ p₁ ∧ z ≫ p₂ = y ≫ p₂) :
     ∃ τR : pullback (tgt hd₂ hR) (src hd₁ hR) ⟶ R,
       τR ≫ src hd₁ hR = pullback.fst _ _ ≫ src hd₁ hR ∧
@@ -265,7 +267,7 @@ theorem exists_trans
   let x := pullback.fst (tgt hd₂ hR) (src hd₁ hR)
   let y := pullback.snd (tgt hd₂ hR) (src hd₁ hR)
   have hxy : x ≫ tgt hd₂ hR = y ≫ src hd₁ hR := pullback.condition
-  have hchart : ∀ {T : Scheme.{u}} (z : T ⟶ R) (z' : T ⟶ V), z' ≫ a = z →
+  have hchart : ∀ {T : AlgebraicGeometry.Scheme.{u}} (z : T ⟶ R) (z' : T ⟶ V), z' ≫ a = z →
       z ≫ src hd₁ hR = z ≫ tgt hd₂ hR := fun z z' h => by
     rw [← h, Category.assoc, Category.assoc, a_src, a_tgt]
   refine exists_lift_of_locally_lift _ _
@@ -305,7 +307,7 @@ noncomputable def openCover : R.OpenCover where
   mem₀ := by
     have := isOpenImmersion_a hR
     have := isOpenImmersion_b hR
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun i ↦ by cases i <;> dsimp <;> infer_instance⟩
     rcases mem_range_a_or_b hR x with ⟨y, rfl⟩ | ⟨y, rfl⟩
     · exact ⟨true, y, rfl⟩
@@ -313,9 +315,9 @@ noncomputable def openCover : R.OpenCover where
 
 /-- A property local at the source holds for the first projection of the glued relation if it
 holds for the identity of `V` and for `j ∘ p₁`. -/
-theorem src_of_isZariskiLocalAtSource (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P]
+theorem src_of_isZariskiLocalAtSource (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P]
     (h₁ : P (𝟙 V)) (h₂ : P (p₁ ≫ j)) : P (src hd₁ hR) :=
-  IsZariskiLocalAtSource.of_openCover (openCover hR) fun i => by
+  AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (openCover hR) fun i => by
     cases i
     · change P (b ≫ src hd₁ hR)
       rwa [b_src]
@@ -324,7 +326,7 @@ theorem src_of_isZariskiLocalAtSource (P : MorphismProperty Scheme.{u}) [IsZaris
 
 /-- A property local at the source holds for the second projection of the glued relation if it
 holds for the identity of `V` and for `j ∘ p₂`. -/
-theorem tgt_of_isZariskiLocalAtSource (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P]
+theorem tgt_of_isZariskiLocalAtSource (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P]
     (h₁ : P (𝟙 V)) (h₂ : P (p₂ ≫ j)) : P (tgt hd₂ hR) :=
   src_of_isZariskiLocalAtSource hd₂ hR P h₁ h₂
 
@@ -341,3 +343,4 @@ theorem compactSpace [CompactSpace V] [CompactSpace Q] : CompactSpace R := by
 end AlgebraicGeometry.GluedRelation
 
 end
+end Stacks

@@ -126,7 +126,7 @@ the ringed-space perfectness machinery.
 
 open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules.DerivedMonoidal Stacks.Cohomology.MonoidalDerived
-open Stacks.Cohomology.MonoidalComplexes StrictlyPerfect
+open Stacks.Cohomology.MonoidalComplexes _root_.Stacks.StrictlyPerfect
 
 universe u d d'
 
@@ -138,15 +138,15 @@ variable (X : RingedSpace.{u, u})
 complexes of `O_X`-modules — `unitComplex_eq_tensorUnit`, by `rfl` — and the complex that
 `Stacks.SheafOfModules.DerivedMonoidal.UnitIso` identifies the monoidal unit of `D(O_X)` with.
 It is written here without reference to the monoidal structure, which is not an instance. -/
-abbrev unitComplex : CochainComplex (Mod X.sheaf) ℤ :=
-  (CochainComplex.singleFunctor (Mod X.sheaf) 0).obj
+abbrev unitComplex : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ :=
+  (CochainComplex.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf))
 
 /-- **`unitComplex` is the monoidal unit of the complexes of `O_X`-modules**, for the monoidal
 structure of Stacks 0FP8. -/
 theorem unitComplex_eq_tensorUnit :
     letI := cochainComplexMonoidalCategory X
-    unitComplex X = 𝟙_ (CochainComplex (Mod X.sheaf) ℤ) :=
+    unitComplex X = 𝟙_ (CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ) :=
   rfl
 
 /-- **The structure sheaf in degree zero is a strictly perfect complex**, in the ringed-space
@@ -156,7 +156,7 @@ single degree is strictly perfect. -/
 theorem isStrictlyPerfect_unitComplex : IsStrictlyPerfect (unitComplex X) :=
   isStrictlyPerfect_single (isDirectSummandOfFiniteFree_structureModule X) 0
 
-variable [inst : HasDerivedCategory.{d} (Mod X.sheaf)]
+variable [inst : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
   [∀ U : Opens X.carrier,
     HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict U.isOpenEmbedding))]
 
@@ -169,17 +169,17 @@ exact functor `AlgebraicGeometry.RingedSpace.restrictModules X U`.
 This is `AlgebraicGeometry.RingedSpace.exists_local_complex_map_of_instances` with the strictly
 perfect source specialized to `unitComplex X`, which is strictly perfect by
 `isStrictlyPerfect_unitComplex`. -/
-theorem exists_local_complexMap_of_unitComplexHom (F : CochainComplex (Mod X.sheaf) ℤ)
+theorem exists_local_complexMap_of_unitComplexHom (F : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)
     (α : DerivedCategory.Q.obj (unitComplex X) ⟶ DerivedCategory.Q.obj F) (x : X.carrier) :
     letI : HasDerivedCategory.{d} (OXMod.{u, u} X) := inst
     ∃ U : Opens X.carrier, x ∈ U ∧
-      ∃ β : ((RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
+      ∃ β : ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj (unitComplex X) ⟶
-            ((RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
+            ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj F,
-        (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategory.map α ≫
-            (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app F =
-          (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app
+        (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategory.map α ≫
+            (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app F =
+          (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app
               (unitComplex X) ≫ DerivedCategory.Q.map β := by
   let : HasDerivedCategory.{d} (OXMod.{u, u} X) := inst
   exact AlgebraicGeometry.RingedSpace.exists_local_complex_map_of_instances
@@ -193,14 +193,14 @@ identification of the monoidal unit of `D(O_X)` with `Q(O_X[0])` and the identif
 `Q(O_X[0]) ⟶ Q(Tot(M^• ⊗ N^•))`.
 
 K-flatness of the two representatives is used exactly once, in the second comparison. -/
-def coevaluationUnitHom (Mc Nc : CochainComplex (Mod X.sheaf) ℤ)
+def coevaluationUnitHom (Mc Nc : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)
     (hM : KFlat X.sheaf Mc) (hN : KFlat X.sheaf Nc)
     (η : letI := derivedCategoryMonoidalCategory X
       𝟙_ (DerivedModules X.sheaf) ⟶
         DerivedCategory.Q.obj Mc ⊗ DerivedCategory.Q.obj Nc) :
     letI := cochainComplexMonoidalCategory X
     DerivedCategory.Q.obj (unitComplex X) ⟶
-      DerivedCategory.Q.obj ((Mc ⊗ Nc : CochainComplex (Mod X.sheaf) ℤ)) :=
+      DerivedCategory.Q.obj ((Mc ⊗ Nc : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)) :=
   letI := cochainComplexMonoidalCategory X
   letI := derivedCategoryMonoidalCategory X
   (symmetricMonoidalDerivedCategory X).unitIso.inv ≫ η ≫
@@ -222,7 +222,7 @@ This is the step of the proof of Stacks 0FPD, conclusion (a), at which the coeva
 dual becomes a chain-level datum, so that the sections `fᵢ` and `gᵢ` of the source's
 `η(1) = Σ fᵢ ⊗ gᵢ` can be extracted from it. It is a step of the proof and not a clause of the
 tag, so it carries no `@[stacks]` attribute. -/
-theorem exists_local_complexMap_coevaluation (Mc Nc : CochainComplex (Mod X.sheaf) ℤ)
+theorem exists_local_complexMap_coevaluation (Mc Nc : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)
     (hM : KFlat X.sheaf Mc) (hN : KFlat X.sheaf Nc)
     (η : letI := derivedCategoryMonoidalCategory X
       𝟙_ (DerivedModules X.sheaf) ⟶
@@ -231,15 +231,15 @@ theorem exists_local_complexMap_coevaluation (Mc Nc : CochainComplex (Mod X.shea
     letI : HasDerivedCategory.{d} (OXMod.{u, u} X) := inst
     letI := cochainComplexMonoidalCategory X
     ∃ U : Opens X.carrier, x ∈ U ∧
-      ∃ β : ((RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
+      ∃ β : ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj (unitComplex X) ⟶
-            ((RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
-                (ComplexShape.up ℤ)).obj ((Mc ⊗ Nc : CochainComplex (Mod X.sheaf) ℤ)),
-        (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategory.map
+            ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapHomologicalComplex
+                (ComplexShape.up ℤ)).obj ((Mc ⊗ Nc : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)),
+        (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategory.map
               (coevaluationUnitHom X Mc Nc hM hN η) ≫
-            (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app
-              ((Mc ⊗ Nc : CochainComplex (Mod X.sheaf) ℤ)) =
-          (RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app
+            (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app
+              ((Mc ⊗ Nc : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)) =
+          (AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app
               (unitComplex X) ≫ DerivedCategory.Q.map β :=
   exists_local_complexMap_of_unitComplexHom X _ (coevaluationUnitHom X Mc Nc hM hN η) x
 

@@ -55,17 +55,19 @@ because a precoverage carries no size restriction of its own.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of affine morphisms -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Affineness of a morphism of presheaves on the big fppf site of `S` is stable under base
 change: in a Cartesian square of presheaves whose right-hand column is affine, the left-hand
@@ -119,7 +121,7 @@ of `f` along `k`. -/
 def IsEffectiveAffineDescentAlongFpqc : Prop :=
   ∀ (Z : BigAffineFppf B S hS) (𝒰 : PreZeroHypercover.{u + 1} Z), Finite 𝒰.I₀ →
     Presieve.map (BigAffineFppf.toScheme B S hS) 𝒰.presieve₀ ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj Z) →
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj Z) →
     ∀ ⦃F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄, IsAlgebraicSpace B S hS F →
       IsAlgebraicSpace B S hS G → ∀ (f : F ⟶ G)
         (k : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z) ⟶ G),
@@ -142,7 +144,7 @@ objects of the site, affineness of morphisms of algebraic spaces over `S` is fpq
 base: a morphism of algebraic spaces is affine exactly when its base change to every member of
 some fpqc covering of its target is affine. -/
 theorem isAffineHom_isLocalAtTarget_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hdesc : IsEffectiveAffineDescentAlongFpqc B S hS) :
     MorphismProperty.IsLocalAtTarget
       (fun {X Y} (f : X ⟶ Y) => IsAffineHom B S hS f.hom :
@@ -164,3 +166,4 @@ theorem isAffineHom_isLocalAtTarget_fpqc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

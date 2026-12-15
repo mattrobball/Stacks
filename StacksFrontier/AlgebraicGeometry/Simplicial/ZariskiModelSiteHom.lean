@@ -73,21 +73,23 @@ local instances in the order the composite needs them, the functor being compose
 * [Stacks Project, Tag 09VN](https://stacks.math.columbia.edu/tag/09VN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.SmallModelSite
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {V U : SimplicialObject Scheme.{u}}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- The model equivalence of the total Zariski site of a simplicial scheme: the equivalence
 between the small model of the site, which is the underlying category of
 `AlgebraicGeometry.SimplicialScheme.zariskiModelRingedSite`, and the site itself. -/
-public noncomputable abbrev zariskiModelEquivalence (X : SimplicialObject Scheme.{u}) :
+public noncomputable abbrev zariskiModelEquivalence (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     SmallModel.{u} (ZariskiOpen X) ≌ ZariskiOpen X :=
   Stacks.SheafOfModules.SmallModelSite.equivalence.{u} (C := ZariskiOpen X)
 
@@ -114,7 +116,7 @@ public theorem zariskiModelPullback_isMorphismOfSites (f : V ⟶ U) :
   let _h2 : IsMorphismOfSites.{u} (zariskiPullback f) (zariskiTopology U)
       (zariskiTopology V) :=
     Stacks.Topology.Simplicial.SimplicialOpen.pullback_isMorphismOfSites_large.{u, u}
-      (Functor.whiskerRight f Scheme.forgetToTop)
+      (Functor.whiskerRight f AlgebraicGeometry.Scheme.forgetToTop)
   let _h3 : IsMorphismOfSites.{u} (zariskiModelEquivalence V).inverse (zariskiTopology V)
       (topology.{u} (zariskiTopology V)) :=
     @IsMorphismOfSites.ofIsDenseSubsite _ _ _ _ _ _ _
@@ -174,3 +176,4 @@ public theorem exists_hom_zariskiModelSiteHom (f : V ⟶ U) (A : (zariskiModelRi
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

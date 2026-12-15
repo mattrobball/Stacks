@@ -42,13 +42,13 @@ from the fourth assertion of [Stacks, Tag 08DQ], `H⁰(X, M ⊗^L E^∨) = Hom(E
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open Pretriangulated StrictlyPerfect
+open Pretriangulated _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.ExtProjectionDegreeIso (Kobj Nobj tensorK sectionsS H0 sourceSections DT)
 open Stacks.Cohomology.ExtProjectionAssembly (ModS qcModules Ψ)
 
@@ -128,8 +128,8 @@ lifted to the universe of morphisms of `D(𝒪_X)`) to `Hom_{D(𝒪_X)}(E, (𝒢
 connecting morphisms of a short exact sequence of quasi-coherent modules on the left to Yoneda
 composition with the connecting morphism of the triangle of
 `0 → 𝒢 ⊗ f^*ℱ₁ → 𝒢 ⊗ f^*ℱ₂ → 𝒢 ⊗ f^*ℱ₃ → 0` on the right. -/
-theorem exists_extIso_functor [IsNoetherian S] [LocallyOfFiniteType f]
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+theorem exists_extIso_functor [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hG : PerfectPushforward.FlatProperSupportComplex f G) :
     ∃ Φ : ∀ i : ℤ, (qcModules S).ι ⋙ DerivedCategory.singleFunctor (ModS S) 0 ⋙
           tensorSheafHomK f E G ⋙ sectionsS (S := S) ⋙ DerivedCategory.homologyFunctor _ i ⋙
@@ -148,7 +148,7 @@ theorem exists_extIso_functor [IsNoetherian S] [LocallyOfFiniteType f]
               ((tensorSheafHomK f E G).mapTriangle.obj hT.singleTriangle)) i (i + 1) rfl) ≫
           (Φ (i + 1)).hom.app ⟨T.X₁, h₁⟩ := by
   have hE' : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E := hE
-  have hD : RingedSpace.IsPerfect (X := X.toRingedSpace)
+  have hD : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace)
       (Stacks.Cohomology.PerfectDualExt.dual (X := X.toRingedSpace) E) :=
     Stacks.SheafOfModules.isPerfect_derivedDual_of_isPerfectSpace X.toRingedSpace E hE'
   obtain ⟨Φ', hΦ'⟩ := Stacks.Cohomology.ExtProjectionFormulaBoundary.extCohomologyIso_qcoh_boundary
@@ -165,7 +165,7 @@ theorem exists_extIso_functor [IsNoetherian S] [LocallyOfFiniteType f]
   have hβ := extIso_hom_app_comp_homologySequenceδ f.toLRSHom.toShHom E hE'
     (DerivedCategory.triangleOfSES
       (Stacks.Cohomology.ExtProjectionFormulaBoundary.shortExact_Ψ f G hG T hT)) i (i + 1) rfl
-  simp only [Functor.homologySequenceδ_leftComp] at hβ
+  simp only [CategoryTheory.Functor.homologySequenceδ_leftComp] at hβ
   have h3 := hΦ' T hT h₁ h₃ i
   have h4 := tensorKIso_homologySequenceδ f E G hE' hT.singleTriangle i (i + 1) rfl
   have inner := (Category.assoc _ _ _).trans ((whisker_eq _ h3).trans
@@ -205,8 +205,8 @@ their compatibility with the boundary maps of every short exact sequence of quas
 modules (with ℱ₂ an arbitrary O_S-module): the class of a boundary is the Yoneda composite \
 with the connecting morphism of the triangle of 0 → G ⊗ f^*F₁ → G ⊗ f^*F₂ → G ⊗ f^*F₃ → 0; \
 H^i(S, -) is H^i of unbounded RΓ(S, -) with its Γ(S, O_S)-module structure forgotten"]
-theorem extIso_qcoh_boundary [IsNoetherian S] [LocallyOfFiniteType f]
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+theorem extIso_qcoh_boundary [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hG : PerfectPushforward.FlatProperSupportComplex f G) :
     ∃ Φ : ∀ i : ℤ, (qcModules S).ι ⋙ DerivedCategory.singleFunctor (ModS S) 0 ⋙
           tensorSheafHomK f E G ⋙ sectionsS (S := S) ⋙ DerivedCategory.homologyFunctor _ i ⋙

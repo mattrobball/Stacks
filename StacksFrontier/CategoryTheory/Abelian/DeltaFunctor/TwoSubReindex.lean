@@ -40,7 +40,7 @@ namespace Stacks.CategoryHomology.HomologicalDeltaFunctor
 section Reindex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u'} [Category.{v'} B] [Abelian B]
-  (E : DeltaFunctor A B)
+  (E : CategoryTheory.DeltaFunctor A B)
 
 /-- The functors `Tᵢ = E²⁻ⁱ` for `i ≤ 2`, and `0` above. -/
 def twoSubFunctor : ℕ → A ⥤ B
@@ -158,7 +158,7 @@ theorem coeffaceable_ofDeltaFunctorTwoSub
 
 variable {E} in
 /-- The components of a morphism of cohomological δ-functors, reindexed: `ηᵢ = η²⁻ⁱ`. -/
-def twoSubFunctorMap {E' : DeltaFunctor A B} (η : E ⟶ E') :
+def twoSubFunctorMap {E' : CategoryTheory.DeltaFunctor A B} (η : E ⟶ E') :
     ∀ n : ℕ, twoSubFunctor E n ⟶ twoSubFunctor E' n
   | 0 => η.app 2
   | 1 => η.app 1
@@ -168,7 +168,7 @@ def twoSubFunctorMap {E' : DeltaFunctor A B} (η : E ⟶ E') :
 variable {E} in
 /-- **A morphism of cohomological δ-functors induces one of the reindexed homological
 δ-functors** `Tᵢ = E²⁻ⁱ`. -/
-def ofDeltaFunctorTwoSubMap {E' : DeltaFunctor A B} (η : E ⟶ E')
+def ofDeltaFunctorTwoSubMap {E' : CategoryTheory.DeltaFunctor A B} (η : E ⟶ E')
     (h3' : ∀ X : A, IsZero ((E'.functor 3).obj X)) :
     ofDeltaFunctorTwoSub E h3 ⟶ ofDeltaFunctorTwoSub E' h3' where
   app := twoSubFunctorMap η
@@ -180,21 +180,21 @@ def ofDeltaFunctorTwoSubMap {E' : DeltaFunctor A B} (η : E ⟶ E')
 
 /-- The component in degree `0` of the induced morphism is `η²`. -/
 @[simp]
-lemma ofDeltaFunctorTwoSubMap_app_zero {E' : DeltaFunctor A B} (η : E ⟶ E')
+lemma ofDeltaFunctorTwoSubMap_app_zero {E' : CategoryTheory.DeltaFunctor A B} (η : E ⟶ E')
     (h3' : ∀ X : A, IsZero ((E'.functor 3).obj X)) :
     (ofDeltaFunctorTwoSubMap h3 η h3').app 0 = η.app 2 :=
   rfl
 
 /-- The component in degree `1` of the induced morphism is `η¹`. -/
 @[simp]
-lemma ofDeltaFunctorTwoSubMap_app_one {E' : DeltaFunctor A B} (η : E ⟶ E')
+lemma ofDeltaFunctorTwoSubMap_app_one {E' : CategoryTheory.DeltaFunctor A B} (η : E ⟶ E')
     (h3' : ∀ X : A, IsZero ((E'.functor 3).obj X)) :
     (ofDeltaFunctorTwoSubMap h3 η h3').app 1 = η.app 1 :=
   rfl
 
 /-- The component in degree `2` of the induced morphism is `η⁰`. -/
 @[simp]
-lemma ofDeltaFunctorTwoSubMap_app_two {E' : DeltaFunctor A B} (η : E ⟶ E')
+lemma ofDeltaFunctorTwoSubMap_app_two {E' : CategoryTheory.DeltaFunctor A B} (η : E ⟶ E')
     (h3' : ∀ X : A, IsZero ((E'.functor 3).obj X)) :
     (ofDeltaFunctorTwoSubMap h3 η h3').app 2 = η.app 0 :=
   rfl

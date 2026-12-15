@@ -223,9 +223,9 @@ theorem isIso_derivedPowerTorsionCounit_app_of_isZero_idealLocalCohomology
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj N)) := by
   let P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
   let : P.IsSerreClass := Dualizing.powerTorsionModuleProperty_isSerreClass A I hI
-  let : PreservesFiniteLimits P.ι := ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+  let : PreservesFiniteLimits P.ι := CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
   let : PreservesFiniteColimits P.ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
   let X := (DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj N
   let RX := (Dualizing.derivedPowerTorsion.{u, v} A I hI).obj X
   let c := (Dualizing.powerTorsionComparisonCompInclusionIso A I hI).app RX
@@ -299,9 +299,9 @@ private lemma isZero_idealLocalCohomology_of_isZero (A : Type u) [CommRing A] (I
     IsZero ((idealLocalCohomology.{u, v} A I hI p).obj Q) := by
   let P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
   let : P.IsSerreClass := Dualizing.powerTorsionModuleProperty_isSerreClass A I hI
-  let : PreservesFiniteLimits P.ι := ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+  let : PreservesFiniteLimits P.ι := CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
   let : PreservesFiniteColimits P.ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
   let adj := Dualizing.derivedPowerTorsionAdjunction.{u, v} A I hI
   let : (Dualizing.derivedPowerTorsion.{u, v} A I hI).Additive := adj.right_adjoint_additive
   let X := (DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj Q

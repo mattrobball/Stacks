@@ -43,11 +43,13 @@ situation refers to them.
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u m
 
@@ -64,18 +66,18 @@ structure FormalFunctionsSituation where
   /-- The ambient big fppf site. -/
   site : BigFppfSite.{u}
   /-- The spectrum of the base ring belongs to the ambient big fppf site. -/
-  containsBase : site.Contains (Spec (.of ring))
+  containsBase : site.Contains (AlgebraicGeometry.Spec (.of ring))
   /-- The algebraic space over the base. -/
-  space : AlgebraicSpaces site (Spec (.of ring)) containsBase
+  space : AlgebraicSpaces site (AlgebraicGeometry.Spec (.of ring)) containsBase
   /-- The structure morphism to the base. -/
   structureMorphism : space.obj ⟶ yoneda.obj (baseObject ring site containsBase)
   /-- The structure morphism is proper. -/
-  proper : IsProper site (Spec (.of ring)) containsBase structureMorphism
+  proper : IsProper site (AlgebraicGeometry.Spec (.of ring)) containsBase structureMorphism
   /-- A module on the space. -/
-  coefficients : Modules.{u, m} site (Spec (.of ring)) containsBase space.obj space.property
+  coefficients : Modules.{u, m} site (AlgebraicGeometry.Spec (.of ring)) containsBase space.obj space.property
   /-- The module is coherent. -/
   [coherent :
-    IsCoherent site (Spec (.of ring)) containsBase space.obj space.property coefficients]
+    IsCoherent site (AlgebraicGeometry.Spec (.of ring)) containsBase space.obj space.property coefficients]
 
 attribute [instance] FormalFunctionsSituation.commRing FormalFunctionsSituation.noetherian
   FormalFunctionsSituation.coherent
@@ -83,3 +85,4 @@ attribute [instance] FormalFunctionsSituation.commRing FormalFunctionsSituation.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

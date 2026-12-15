@@ -38,7 +38,7 @@ pairings `Stacks.SheafOfModules.pullbackTensorBilinEquiv`,
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPushforward
 open Stacks.PresheafOfModules.ChangeOfRings
 
@@ -73,7 +73,7 @@ section Value
 
 universe w w' v u v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -92,17 +92,17 @@ omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCom
 product comparison of `f⁻¹`, followed by the inverse image of `b`, followed by the counit of
 `f⁻¹ ⊣ f_*`. -/
 theorem pullbackTensorStep3_apply_coe
-    (b : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
+    (b : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q }) :
     (pullbackTensorStep3 f F G N b).val =
       (PreservesLimitPair.iso f.toToposHom.inverseImage
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).inv ≫
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).inv ≫
         f.toToposHom.inverseImage.map b.val ≫
           f.toToposHom.adj.counit.app
-            (moduleSheaf (inverseImageRingSheaf f.toToposHom
+            (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
               ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj N)) :=
   inverseImageBilinearEquiv_symm_apply_coe_eq_comp_counit f.toToposHom
@@ -114,19 +114,19 @@ omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCo
 step 3 produces is the base change of `b` precomposed, in each variable, with the unit
 `ε : f⁻¹F ⟶ (f^*F)|` of the extension-restriction adjunction of Tag 03CZ. -/
 theorem pullbackTensorStep3_apply_coe_eq_prodMap_unit_comp
-    (b : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
+    (b : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q }) :
     (pullbackTensorStep3 f F G N b).val =
       prod.map
-          ((moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (commRingSheaf X.J (inverseImageStructureCommRing f)
                 (isSheaf_inverseImageStructureCommRing f))).map
             ((pullbackExtendAdj f).unit.app
               ((inverseImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))
-          ((moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (commRingSheaf X.J (inverseImageStructureCommRing f)
                 (isSheaf_inverseImageStructureCommRing f))).map
             ((pullbackExtendAdj f).unit.app
@@ -143,13 +143,13 @@ theorem pullbackTensorStep3_apply_coe_eq_prodMap_unit_comp
           (pullbackTensorExtendBilinEquiv f F G N (pullbackTensorStep3 f F G N b))).trans
       (congrArg
         (fun z ↦ prod.map
-              ((moduleSheafFunctor
+              ((CategoryTheory.Sheaf.moduleSheafFunctor
                   (commRingSheaf X.J (inverseImageStructureCommRing f)
                     (isSheaf_inverseImageStructureCommRing f))).map
                 ((pullbackExtendAdj f).unit.app
                   ((inverseImageModules f.toToposHom
                     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))
-              ((moduleSheafFunctor
+              ((CategoryTheory.Sheaf.moduleSheafFunctor
                   (commRingSheaf X.J (inverseImageStructureCommRing f)
                     (isSheaf_inverseImageStructureCommRing f))).map
                 ((pullbackExtendAdj f).unit.app
@@ -162,18 +162,18 @@ omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCo
 variable with the unit `ε : f⁻¹F ⟶ (f^*F)|` of Tag 03CZ is the inverse product comparison of
 `f⁻¹`, followed by the inverse image of `b`, followed by the counit of `f⁻¹ ⊣ f_*`. -/
 theorem prodMap_unit_comp_pullbackTensorBilinEquiv_apply_coe
-    (b : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
+    (b : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q }) :
     prod.map
-          ((moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (commRingSheaf X.J (inverseImageStructureCommRing f)
                 (isSheaf_inverseImageStructureCommRing f))).map
             ((pullbackExtendAdj f).unit.app
               ((inverseImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))
-          ((moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (commRingSheaf X.J (inverseImageStructureCommRing f)
                 (isSheaf_inverseImageStructureCommRing f))).map
             ((pullbackExtendAdj f).unit.app
@@ -181,11 +181,11 @@ theorem prodMap_unit_comp_pullbackTensorBilinEquiv_apply_coe
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G))) ≫
         (pullbackTensorBilinEquiv f F G N b).val =
       (PreservesLimitPair.iso f.toToposHom.inverseImage
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).inv ≫
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).inv ≫
         f.toToposHom.inverseImage.map b.val ≫
           f.toToposHom.adj.counit.app
-            (moduleSheaf (inverseImageRingSheaf f.toToposHom
+            (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
               ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj N)) :=
   (pullbackTensorStep3_apply_coe_eq_prodMap_unit_comp f F G N b).symm.trans
@@ -214,40 +214,40 @@ omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCo
 of the inverses of the two units of Tag 03CZ, the inverse product comparison of `f⁻¹`, the inverse
 image of `b`, and the counit of `f⁻¹ ⊣ f_*`. -/
 theorem pullbackTensorBilinEquiv_apply_coe [IsIso f.fSharpInverseImage]
-    (b : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
+    (b : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q }) :
     (pullbackTensorBilinEquiv f F G N b).val =
       prod.map
-          (inv ((moduleSheafFunctor
+          (inv ((CategoryTheory.Sheaf.moduleSheafFunctor
               (commRingSheaf X.J (inverseImageStructureCommRing f)
                 (isSheaf_inverseImageStructureCommRing f))).map
             ((pullbackExtendAdj f).unit.app
               ((inverseImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F))))
-          (inv ((moduleSheafFunctor
+          (inv ((CategoryTheory.Sheaf.moduleSheafFunctor
               (commRingSheaf X.J (inverseImageStructureCommRing f)
                 (isSheaf_inverseImageStructureCommRing f))).map
             ((pullbackExtendAdj f).unit.app
               ((inverseImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G)))) ≫
         (PreservesLimitPair.iso f.toToposHom.inverseImage
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).inv ≫
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).inv ≫
           f.toToposHom.inverseImage.map b.val ≫
             f.toToposHom.adj.counit.app
-              (moduleSheaf (inverseImageRingSheaf f.toToposHom
+              (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
                   (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
                 ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj N)) :=
   eq_prodMap_inv_comp
-    ((moduleSheafFunctor
+    ((CategoryTheory.Sheaf.moduleSheafFunctor
         (commRingSheaf X.J (inverseImageStructureCommRing f)
           (isSheaf_inverseImageStructureCommRing f))).map
       ((pullbackExtendAdj f).unit.app
         ((inverseImageModules f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))
-    ((moduleSheafFunctor
+    ((CategoryTheory.Sheaf.moduleSheafFunctor
         (commRingSheaf X.J (inverseImageStructureCommRing f)
           (isSheaf_inverseImageStructureCommRing f))).map
       ((pullbackExtendAdj f).unit.app

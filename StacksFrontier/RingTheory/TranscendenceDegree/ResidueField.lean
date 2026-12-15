@@ -190,7 +190,7 @@ where the right-hand side may itself be `0` and the hypothesis is then unsatisfi
 @[stacks 06RP "The residue field `κ(𝔮)` is Mathlib's `Ideal.ResidueField`, the fraction field of
 `S ⧸ 𝔮`, and the comparison is a strict inequality of `Cardinal`, both degrees being finite. See
 the module docstring."]
-public theorem Ideal.trdeg_residueField_lt_trdeg_residueField_of_lt
+public theorem _root_.Stacks.Ideal.trdeg_residueField_lt_trdeg_residueField_of_lt
     (k : Type u) [Field k] {S : Type v} [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
     {q q' : Ideal S} [q.IsPrime] [q'.IsPrime] (h : q < q') :
     Algebra.trdeg k q'.ResidueField < Algebra.trdeg k q.ResidueField :=

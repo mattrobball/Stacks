@@ -46,18 +46,20 @@ from `CategoryTheory.GrothendieckTopology.W_toSheafify`.
 * [Stacks Project, Tag 03CU](https://stacks.math.columbia.edu/tag/03CU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open Stacks.PresheafOfModules.ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The meromorphic sections over a chart as a module at the ringed-site spelling of the ring
@@ -107,3 +109,4 @@ theorem toMeromorphicSectionSheaf_smul
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -98,17 +98,17 @@ variable {A : Type u} [CommRing A] (B : Type u) [CommRing B] [Algebra A B]
   (M : Type u) [AddCommGroup M] [Module A M]
 
 /-- The base change homomorphism of symmetric algebras carries `1 ⊗ ι(m)` to `ι(1 ⊗ m)`. -/
-theorem symAlgBaseChangeHom_one_tmul_ι (m : M) :
-    symAlgBaseChangeHom B M ((1 : B) ⊗ₜ[A] SymmetricAlgebra.ι A M m) =
+theorem _root_.Stacks.SymPow.symAlgBaseChangeHom_one_tmul_ι (m : M) :
+    Stacks.SymPow.symAlgBaseChangeHom B M ((1 : B) ⊗ₜ[A] SymmetricAlgebra.ι A M m) =
       SymmetricAlgebra.ι B (B ⊗[A] M) ((1 : B) ⊗ₜ[A] m) := by
-  rw [symAlgBaseChangeHom_tmul, map_one, one_mul, SymmetricAlgebra.lift_ι_apply,
-    toSymBaseChange_apply]
+  rw [Stacks.SymPow.symAlgBaseChangeHom_tmul, map_one, one_mul, SymmetricAlgebra.lift_ι_apply,
+    Stacks.SymPow.toSymBaseChange_apply]
 
 /-- **The base change homomorphism of symmetric algebras on a product of degree-one
 generators.** With `SymmetricAlgebra.symmetricPower_eq_span_prod_ι` this determines
 `SymPow.baseChangeEquiv` on the degree-`n` piece. -/
-theorem symAlgBaseChangeHom_one_tmul_prod_ι {n : ℕ} (s : Fin n → M) :
-    symAlgBaseChangeHom B M
+theorem _root_.Stacks.SymPow.symAlgBaseChangeHom_one_tmul_prod_ι {n : ℕ} (s : Fin n → M) :
+    Stacks.SymPow.symAlgBaseChangeHom B M
         ((1 : B) ⊗ₜ[A] ∏ i : Fin n, SymmetricAlgebra.ι A M (s i)) =
       ∏ i : Fin n, SymmetricAlgebra.ι B (B ⊗[A] M) ((1 : B) ⊗ₜ[A] s i) := by
   have hprod : (1 : B) ⊗ₜ[A] ∏ i : Fin n, SymmetricAlgebra.ι A M (s i) =
@@ -117,7 +117,7 @@ theorem symAlgBaseChangeHom_one_tmul_prod_ι {n : ℕ} (s : Fin n → M) :
       SymmetricAlgebra A M →ₐ[A] B ⊗[A] SymmetricAlgebra A M)
       (fun i : Fin n => SymmetricAlgebra.ι A M (s i)) Finset.univ
   rw [hprod, map_prod]
-  exact Finset.prod_congr rfl fun i _ => symAlgBaseChangeHom_one_tmul_ι B M (s i)
+  exact Finset.prod_congr rfl fun i _ => Stacks.SymPow.symAlgBaseChangeHom_one_tmul_ι B M (s i)
 
 end SymPow
 

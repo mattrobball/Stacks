@@ -43,15 +43,16 @@ to one of `K` or zero — and a zero object lies in any weak Serre subcategory.
 * [Stacks Project, Tag 06UQ](https://stacks.math.columbia.edu/tag/06UQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v u
 
 namespace DerivedCategoryB
 
-open DerivedCategory ObjectProperty WeakSerre
+open _root_.DerivedCategory ObjectProperty WeakSerre
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -63,7 +64,7 @@ theorem derivedCategoryB_truncLT_obj (B : ObjectProperty A) (hB : IsWeakSerre B)
   intro i
   by_cases hi : i < c
   · exact hB.isClosedUnderIsomorphisms.of_iso
-      ((truncLTCompHomologyFunctorIso c i hi).app K).symm (hK i)
+      ((Stacks.DerivedCategory.truncLTCompHomologyFunctorIso c i hi).app K).symm (hK i)
   · exact zero_mem_of_isWeakSerre B hB _
       (isZero_of_isLE ((TStructure.t.truncLT c).obj K) (c - 1) i (by omega))
 
@@ -75,7 +76,7 @@ theorem derivedCategoryB_truncGE_obj (B : ObjectProperty A) (hB : IsWeakSerre B)
   intro i
   by_cases hi : c ≤ i
   · exact hB.isClosedUnderIsomorphisms.of_iso
-      ((truncGECompHomologyFunctorIso c i hi).app K) (hK i)
+      ((Stacks.DerivedCategory.truncGECompHomologyFunctorIso c i hi).app K) (hK i)
   · exact zero_mem_of_isWeakSerre B hB _
       (isZero_of_isGE ((TStructure.t.truncGE c).obj K) c i (by omega))
 
@@ -87,7 +88,7 @@ theorem isBounded_truncLT_obj (c : ℤ) (K : DerivedCategory A) (hK : IsBounded 
   obtain ⟨n₀, hn₀⟩ := hK.1
   refine ⟨⟨n₀, fun i hi => ?_⟩, ⟨c - 1, fun i hi => ?_⟩⟩
   · by_cases hic : i < c
-    · exact (hn₀ i hi).of_iso ((truncLTCompHomologyFunctorIso c i hic).app K)
+    · exact (hn₀ i hi).of_iso ((Stacks.DerivedCategory.truncLTCompHomologyFunctorIso c i hic).app K)
     · exact isZero_of_isLE ((TStructure.t.truncLT c).obj K) (c - 1) i (by omega)
   · exact isZero_of_isLE ((TStructure.t.truncLT c).obj K) (c - 1) i hi
 
@@ -100,7 +101,7 @@ theorem isBounded_truncGE_obj (c : ℤ) (K : DerivedCategory A) (hK : IsBounded 
   refine ⟨⟨c, fun i hi => ?_⟩, ⟨n₀, fun i hi => ?_⟩⟩
   · exact isZero_of_isGE ((TStructure.t.truncGE c).obj K) c i hi
   · by_cases hic : c ≤ i
-    · exact (hn₀ i hi).of_iso ((truncGECompHomologyFunctorIso c i hic).app K).symm
+    · exact (hn₀ i hi).of_iso ((Stacks.DerivedCategory.truncGECompHomologyFunctorIso c i hic).app K).symm
     · exact isZero_of_isGE ((TStructure.t.truncGE c).obj K) c i (by omega)
 
 /-- **`D^b_B(A)` is stable under `τ^{<c}`.** -/
@@ -124,7 +125,7 @@ content of `CategoryTheory.ObjectProperty.HasInducedTStructure.mk'`.
 The induced t-structure itself is `CategoryTheory.ObjectProperty.tStructure` applied to this
 instance. -/
 instance hasInducedTStructure_derivedCategoryBBounded (B : ObjectProperty A)
-    [B.IsWeakSerreClass] :
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] :
     (derivedCategoryBBounded B).HasInducedTStructure (DerivedCategory.TStructure.t (C := A)) :=
   have hB : IsWeakSerre B := isWeakSerre_of_isWeakSerreClass B
   HasInducedTStructure.mk' fun K hK n =>
@@ -134,3 +135,4 @@ instance hasInducedTStructure_derivedCategoryBBounded (B : ObjectProperty A)
 end DerivedCategoryB
 
 end
+end Stacks

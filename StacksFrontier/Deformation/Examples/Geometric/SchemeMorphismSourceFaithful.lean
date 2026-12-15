@@ -34,9 +34,10 @@ sections over each open.
 * [Stacks Project, Tag 0DY7](https://stacks.math.columbia.edu/tag/0DY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -124,10 +125,11 @@ theorem schemeMorphismSourceForgetful_faithful_of_mono_app
   have hs : h.left.source = h'.left.source := congrArg SchemeDeformationCategory.Hom.map heq
   refine Over.OverMorphism.ext (SchemeMorphismFamily.Hom.ext
     (congrArg SchemeDeformationCategory.Hom.base heq) hs
-    (Scheme.Hom.eq_of_comp_eq_of_mono_app Q.left.morphism (hmono Q)
+    (AlgebraicGeometry.Scheme.Hom.eq_of_comp_eq_of_mono_app Q.left.morphism (hmono Q)
       (target_base_eq f pX pY hf h h') ?_))
   rw [h.left.source_pullback.w, h'.left.source_pullback.w, hs]
 
 end Deformation.Examples
 
 end
+end Stacks

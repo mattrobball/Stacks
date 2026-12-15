@@ -98,12 +98,12 @@ morphism `a` is the `𝒪_S`-module `(a ≫ f)_* a^*M`, with the canonical restr
 quasi-coherent full subcategory removed. -/
 noncomputable def relativeCechPresheafAll (f : X ⟶ S) :
     X.Modules ⥤ ((Over X)ᵒᵖ ⥤ S.Modules) :=
-  (relativeMonad X ⋙ (Functor.whiskeringRight _ _ _).obj (pushforward f)).flip
+  (relativeMonad X ⋙ (Functor.whiskeringRight _ _ _).obj (Scheme.Modules.pushforward f)).flip
 
 /-- The value of the coefficient presheaf is the direct image of the restriction. -/
 theorem relativeCechPresheafAll_obj_obj (f : X ⟶ S) (M : X.Modules) (A : Over X) :
     ((relativeCechPresheafAll f).obj M).obj (op A)
-      = (pushforward (A.hom ≫ f)).obj ((Scheme.Modules.pullback A.hom).obj M) :=
+      = (Scheme.Modules.pushforward (A.hom ≫ f)).obj ((Scheme.Modules.pullback A.hom).obj M) :=
   rfl
 
 /-- On a quasi-coherent module the coefficient presheaf agrees with the one of
@@ -126,7 +126,7 @@ noncomputable def pushforwardPresheafAll (f : X ⟶ S) :
 /-- The value of the coefficient presheaf on the opens of `X`. -/
 theorem pushforwardPresheafAll_obj_obj (f : X ⟶ S) (M : X.Modules) (A : Over (⊤ : Opens X)) :
     ((pushforwardPresheafAll f).obj M).obj (op A)
-      = (pushforward (Scheme.Opens.ι (X := X) A.left ≫ f)).obj
+      = (Scheme.Modules.pushforward (Scheme.Opens.ι (X := X) A.left ≫ f)).obj
           ((Scheme.Modules.pullback (Scheme.Opens.ι (X := X) A.left)).obj M) :=
   rfl
 
@@ -149,8 +149,8 @@ instance relativeCechPresheafAll_additive (f : X ⟶ S) :
     -- the component at `A` is the image under the additive functor `(a ≫ f)_* a^*`.
     intro M N g h
     refine NatTrans.ext (funext fun A ↦ ?_)
-    exact ((Scheme.Modules.pullback A.unop.hom ⋙ pushforward A.unop.hom) ⋙
-      pushforward f).map_add
+    exact ((Scheme.Modules.pullback A.unop.hom ⋙ Scheme.Modules.pushforward A.unop.hom) ⋙
+      Scheme.Modules.pushforward f).map_add
 
 /-- The coefficient presheaf on the opens of `X` is an additive functor of the module. -/
 instance pushforwardPresheafAll_additive (f : X ⟶ S) :
@@ -205,7 +205,7 @@ noncomputable def hypercoveringPushforwardComplexAllXIso (f : X ⟶ S)
     (K : SimplicialObject (FormalCoproduct.{u} (Over (⊤ : Opens X)))) (M : X.Modules) (n : ℕ) :
     ((hypercoveringPushforwardComplexAll f K).obj M).X (n : ℤ) ≅
       ∏ᶜ (fun i : (K.obj (op ⦋n⦌)).I ↦
-        (pushforward (Scheme.Opens.ι (X := X) ((K.obj (op ⦋n⦌)).obj i).left ≫ f)).obj
+        (Scheme.Modules.pushforward (Scheme.Opens.ι (X := X) ((K.obj (op ⦋n⦌)).obj i).left ≫ f)).obj
           ((Scheme.Modules.pullback
             (Scheme.Opens.ι (X := X) ((K.obj (op ⦋n⦌)).obj i).left)).obj M)) :=
   HomologicalComplex.extendXIso _ ComplexShape.embeddingUpNat

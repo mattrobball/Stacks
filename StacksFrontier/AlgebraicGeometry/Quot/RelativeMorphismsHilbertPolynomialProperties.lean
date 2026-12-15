@@ -43,24 +43,26 @@ Stacks 0DPN, as in the first sentence of the proof of Stacks 0DPR:
 * [Stacks Project, Tag 0DNF](https://stacks.math.columbia.edu/tag/0DNF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Charts
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A property holding on every étale chart of `p` holds on every étale chart of `ι ≫ p` for an
 étale `ι`**: an étale chart of the source of `ι` composed with `ι` is an étale chart of the source
 of `p`. -/
-theorem holdsOnEveryEtaleChart_comp_of_presheaf_etale (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_comp_of_presheaf_etale (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (ι : F ⟶ G)
-    (hι : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hι : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ι) (p : G ⟶ H)
     (hp : HoldsOnEveryEtaleChart B S hS P p) : HoldsOnEveryEtaleChart B S hS P (ι ≫ p) := by
   intro U V a b h ha hb hsq
@@ -69,7 +71,7 @@ theorem holdsOnEveryEtaleChart_comp_of_presheaf_etale (P : MorphismProperty Sche
 
 end Charts
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -127,3 +129,4 @@ theorem isLocallyOfFinitePresentation_relativeHomHilbertPolynomial_comp :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

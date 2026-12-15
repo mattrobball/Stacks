@@ -51,13 +51,15 @@ No `@[stacks]` attribute appears: this is the transport of Stacks 03SA (3), not 
 * [Stacks Project, Tag 03SA](https://stacks.math.columbia.edu/tag/03SA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Forgetting the module structure is a left adjoint, Mathlib having its right adjoint only for
 `Λ = ℤ`: it preserves colimits and the category of modules has a separator. -/
@@ -210,3 +212,4 @@ public def moduleSheafToEtaleConstantIso :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

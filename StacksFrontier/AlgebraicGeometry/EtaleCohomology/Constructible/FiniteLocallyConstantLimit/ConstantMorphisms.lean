@@ -250,26 +250,26 @@ namespace AlgebraicGeometry
 
 section Diagonal
 
-variable (B : BigEtaleSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **The diagonal section.** For an object `V` of the small étale site of `S`, the final object
 of the small étale site of the scheme `V` maps to the base change of `V` along its own structure
 morphism, by the diagonal `V ⟶ V ×_S V`. -/
-public def smallEtaleFinalToBaseChangeSelf {S : B.Scheme} (V : SmallEtale B S.obj S.property) :
-    SmallEtale.final B V.obj.left.obj V.obj.left.property ⟶
-      (smallEtaleBaseChange B V.obj.hom).obj V :=
+public def _root_.Stacks.AlgebraicGeometry.smallEtaleFinalToBaseChangeSelf {S : B.Scheme} (V : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property) :
+    Stacks.AlgebraicGeometry.SmallEtale.final B V.obj.left.obj V.obj.left.property ⟶
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange B V.obj.hom).obj V :=
   ObjectProperty.homMk (Over.homMk (pullback.lift (𝟙 _) (𝟙 _) rfl) (pullback.lift_snd _ _ _))
 
 end Diagonal
 
 section Pullback
 
-variable (B : BigEtaleSite.{u}) (A : Type t) [Category.{v} A]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (A : Type t) [Category.{v} A]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous A
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (S : B.Scheme), HasWeakSheafify (SmallEtale.topology B S.obj S.property) A]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (S : B.Scheme), HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A]
 
 /-- **A morphism of constant sheaves constant over `V` has constant inverse image to `V`.** If a
 morphism `a` from the constant sheaf on `E` to the constant sheaf on `E'` on the small étale site
@@ -280,109 +280,109 @@ map attached to `g`, under `AlgebraicGeometry.smallEtaleConstantPullbackIso`.
 This is `Stacks.ConstantSheaf.sheafPullback_map_eq_of_toSheafify_app_comp_eq` for base change
 along the structure morphism of `V`, with the diagonal section
 `AlgebraicGeometry.smallEtaleFinalToBaseChangeSelf`. -/
-public theorem smallEtaleSheafPullback_map_eq_of_toSheafify_app_comp_eq {S : B.Scheme}
-    (V : SmallEtale B S.obj S.property) {E E' : A}
-    (a : (constantSheaf (SmallEtale.topology B S.obj S.property) A).obj E ⟶
-      (constantSheaf (SmallEtale.topology B S.obj S.property) A).obj E') (g : E ⟶ E')
-    (h : (toSheafify (SmallEtale.topology B S.obj S.property)
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullback_map_eq_of_toSheafify_app_comp_eq {S : B.Scheme}
+    (V : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property) {E E' : A}
+    (a : (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A).obj E ⟶
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A).obj E') (g : E ⟶ E')
+    (h : (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
           ((Functor.const _).obj E)).app (op V) ≫ a.hom.app (op V) =
-      g ≫ (toSheafify (SmallEtale.topology B S.obj S.property)
+      g ≫ (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
           ((Functor.const _).obj E')).app (op V)) :
-    (smallEtaleSheafPullback B A V.obj.hom).map a =
-      (smallEtaleConstantPullbackIso B A V.obj.hom E).hom ≫
-        (constantSheaf (SmallEtale.topology B V.obj.left.obj V.obj.left.property) A).map g ≫
-          (smallEtaleConstantPullbackIso B A V.obj.hom E').inv :=
+    (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A V.obj.hom).map a =
+      (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A V.obj.hom E).hom ≫
+        (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B V.obj.left.obj V.obj.left.property) A).map g ≫
+          (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A V.obj.hom E').inv :=
   Stacks.ConstantSheaf.sheafPullback_map_eq_of_toSheafify_app_comp_eq
-    (smallEtaleBaseChange B V.obj.hom) A _ _
-    (SmallEtale.finalIsTerminal B S.obj S.property)
-    (SmallEtale.finalIsTerminal B V.obj.left.obj V.obj.left.property)
-    (smallEtaleFinalBaseChangeIso B V.obj.hom) a g (smallEtaleFinalToBaseChangeSelf B V) h
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange B V.obj.hom) A _ _
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B V.obj.left.obj V.obj.left.property)
+    (Stacks.AlgebraicGeometry.smallEtaleFinalBaseChangeIso B V.obj.hom) a g (Stacks.AlgebraicGeometry.smallEtaleFinalToBaseChangeSelf B V) h
 
 /-- **Inverse image commutes with constant sheaf maps.** For `u : T ⟶ S` and `g : E ⟶ E'`, the
 inverse image along `u` of the constant sheaf map attached to `g` is the constant sheaf map
 attached to `g`, under `AlgebraicGeometry.smallEtaleConstantPullbackIso`: the latter is a
 component of a natural isomorphism. -/
-public theorem smallEtaleSheafPullback_map_constantSheaf_map {S T : B.Scheme} (u : T ⟶ S)
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullback_map_constantSheaf_map {S T : B.Scheme} (u : T ⟶ S)
     {E E' : A} (g : E ⟶ E') :
-    (smallEtaleSheafPullback B A u).map
-        ((constantSheaf (SmallEtale.topology B S.obj S.property) A).map g) =
-      (smallEtaleConstantPullbackIso B A u E).hom ≫
-        (constantSheaf (SmallEtale.topology B T.obj T.property) A).map g ≫
-          (smallEtaleConstantPullbackIso B A u E').inv := by
+    (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A u).map
+        ((constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A).map g) =
+      (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A u E).hom ≫
+        (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) A).map g ≫
+          (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A u E').inv := by
   rw [← Category.assoc, Iso.eq_comp_inv]
-  exact (smallEtaleSheafPullbackConstantSheafIso B u A).hom.naturality g
+  exact (Stacks.AlgebraicGeometry.smallEtaleSheafPullbackConstantSheafIso B u A).hom.naturality g
 
 end Pullback
 
 section Nonempty
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The members of a covering with nonempty underlying scheme still cover.** The members with
 empty underlying scheme are covered by the empty family
 (`AlgebraicGeometry.smallEtaleTopology_bot_mem`), so they can be dropped. -/
-public theorem smallEtale_sieve_ofArrows_nonempty_mem {X : SmallEtale B S hS} (R : Sieve X)
-    (hR : R ∈ SmallEtale.topology B S hS X) :
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtale_sieve_ofArrows_nonempty_mem {X : Stacks.AlgebraicGeometry.SmallEtale B S hS} (R : Sieve X)
+    (hR : R ∈ Stacks.AlgebraicGeometry.SmallEtale.topology B S hS X) :
     Sieve.ofArrows
-        (fun i : (Σ W : SmallEtale B S hS,
-          {f : W ⟶ X // R f ∧ Nonempty ((SmallEtale.toScheme B S hS).obj W)}) => i.1)
-        (fun i => i.2.val) ∈ SmallEtale.topology B S hS X := by
-  refine (SmallEtale.topology B S hS).transitive hR _ (fun W f hf => ?_)
-  by_cases hW : Nonempty ((SmallEtale.toScheme B S hS).obj W)
-  · refine (SmallEtale.topology B S hS).superset_covering (fun Z k _ => ?_)
-      ((SmallEtale.topology B S hS).top_mem W)
+        (fun i : (Σ W : Stacks.AlgebraicGeometry.SmallEtale B S hS,
+          {f : W ⟶ X // R f ∧ Nonempty ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W)}) => i.1)
+        (fun i => i.2.val) ∈ Stacks.AlgebraicGeometry.SmallEtale.topology B S hS X := by
+  refine (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).transitive hR _ (fun W f hf => ?_)
+  by_cases hW : Nonempty ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W)
+  · refine (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).superset_covering (fun Z k _ => ?_)
+      ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).top_mem W)
     exact (Sieve.ofArrows _ _).downward_closed
-      (Sieve.ofArrows_mk _ (fun i : (Σ W : SmallEtale B S hS,
-        {f : W ⟶ X // R f ∧ Nonempty ((SmallEtale.toScheme B S hS).obj W)}) => i.2.val)
+      (Sieve.ofArrows_mk _ (fun i : (Σ W : Stacks.AlgebraicGeometry.SmallEtale B S hS,
+        {f : W ⟶ X // R f ∧ Nonempty ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W)}) => i.2.val)
         ⟨W, f, hf, hW⟩) k
-  · exact (SmallEtale.topology B S hS).superset_covering bot_le
-      (smallEtaleTopology_bot_mem B S hS (not_nonempty_iff.mp hW))
+  · exact (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).superset_covering bot_le
+      (Stacks.AlgebraicGeometry.smallEtaleTopology_bot_mem B S hS (not_nonempty_iff.mp hW))
 
 variable {A : Type w} [Category.{t} A] {FA : A → A → Type*} {CA : A → Type*}
   [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]
-  [HasWeakSheafify (SmallEtale.topology B S hS) A]
+  [HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) A]
 
 /-- **Constants are separated over a nonempty étale `S`-scheme.** Over an object of the small
 étale site with nonempty underlying scheme, the constant sections of the constant sheaf on `E`
 are pairwise distinct: two constants with the same image agree on a covering sieve, and a
 geometric point of the object lifts through some member of that sieve, where the restriction of
 constants is the identity. -/
-public theorem injective_toSheafify_app_const_of_nonempty (E : A)
-    [Presheaf.IsLocallyInjective (SmallEtale.topology B S hS)
-      (toSheafify (SmallEtale.topology B S hS) ((Functor.const _).obj E))]
-    {W : SmallEtale B S hS} (hW : Nonempty ((SmallEtale.toScheme B S hS).obj W)) :
+public theorem _root_.Stacks.AlgebraicGeometry.injective_toSheafify_app_const_of_nonempty (E : A)
+    [Presheaf.IsLocallyInjective (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+      (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) ((Functor.const _).obj E))]
+    {W : Stacks.AlgebraicGeometry.SmallEtale B S hS} (hW : Nonempty ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W)) :
     Function.Injective
-      ((toSheafify (SmallEtale.topology B S hS) ((Functor.const _).obj E)).app (op W)) := by
+      ((toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) ((Functor.const _).obj E)).app (op W)) := by
   intro x y hxy
-  have hmem := Presheaf.equalizerSieve_mem (SmallEtale.topology B S hS)
-    (toSheafify (SmallEtale.topology B S hS) ((Functor.const _).obj E)) x y hxy
+  have hmem := Presheaf.equalizerSieve_mem (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+    (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) ((Functor.const _).obj E)) x y hxy
   obtain ⟨w⟩ := hW
-  let v := GeometricPoint.ofPoint _ w
-  let s : GeometricPoint S :=
+  let v := Stacks.AlgebraicGeometry.GeometricPoint.ofPoint _ w
+  let s : Stacks.AlgebraicGeometry.GeometricPoint S :=
     { residueField := v.residueField, hom := v.hom ≫ B.inclusion.map W.obj.hom }
-  let q : (geometricPointFiber B S hS s).obj W := ⟨v.hom, rfl⟩
-  obtain ⟨Y, f, hf, -, -⟩ := (geometricPointSitePoint B S hS s).jointly_surjective _ hmem q
+  let q : (Stacks.AlgebraicGeometry.geometricPointFiber B S hS s).obj W := ⟨v.hom, rfl⟩
+  obtain ⟨Y, f, hf, -, -⟩ := (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).jointly_surjective _ hmem q
   simpa [Presheaf.equalizerSieve] using hf
 
 /-- **The constant sheaf functor is faithful on a nonempty scheme.** Two maps `g g' : E ⟶ E'`
 with the same constant sheaf map agree after composition with the constant section map over the
 final object, which is injective because the final object has a point. -/
-public theorem smallEtale_constantSheaf_map_injective (hne : Nonempty S) {E E' : A}
-    [Presheaf.IsLocallyInjective (SmallEtale.topology B S hS)
-      (toSheafify (SmallEtale.topology B S hS) ((Functor.const _).obj E'))]
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtale_constantSheaf_map_injective (hne : Nonempty S) {E E' : A}
+    [Presheaf.IsLocallyInjective (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+      (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) ((Functor.const _).obj E'))]
     {g g' : E ⟶ E'}
-    (h : (constantSheaf (SmallEtale.topology B S hS) A).map g =
-      (constantSheaf (SmallEtale.topology B S hS) A).map g') : g = g' := by
-  have key : ∀ g : E ⟶ E', g ≫ (toSheafify (SmallEtale.topology B S hS)
-      ((Functor.const _).obj E')).app (op (SmallEtale.final B S hS)) =
-      (toSheafify (SmallEtale.topology B S hS) ((Functor.const _).obj E)).app
-        (op (SmallEtale.final B S hS)) ≫
-        ((constantSheaf (SmallEtale.topology B S hS) A).map g).hom.app
-          (op (SmallEtale.final B S hS)) := fun g =>
-    congrArg (fun φ => φ.app (op (SmallEtale.final B S hS)))
-      (toSheafify_naturality (SmallEtale.topology B S hS) ((Functor.const _).map g))
-  have hinj := injective_toSheafify_app_const_of_nonempty B S hS E'
-    (W := SmallEtale.final B S hS) hne
+    (h : (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) A).map g =
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) A).map g') : g = g' := by
+  have key : ∀ g : E ⟶ E', g ≫ (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+      ((Functor.const _).obj E')).app (op (Stacks.AlgebraicGeometry.SmallEtale.final B S hS)) =
+      (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) ((Functor.const _).obj E)).app
+        (op (Stacks.AlgebraicGeometry.SmallEtale.final B S hS)) ≫
+        ((constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) A).map g).hom.app
+          (op (Stacks.AlgebraicGeometry.SmallEtale.final B S hS)) := fun g =>
+    congrArg (fun φ => φ.app (op (Stacks.AlgebraicGeometry.SmallEtale.final B S hS)))
+      (toSheafify_naturality (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) ((Functor.const _).map g))
+  have hinj := Stacks.AlgebraicGeometry.injective_toSheafify_app_const_of_nonempty B S hS E'
+    (W := Stacks.AlgebraicGeometry.SmallEtale.final B S hS) hne
   refine ConcreteCategory.hom_ext _ _ (fun x => hinj ?_)
   have k := ConcreteCategory.congr_hom (key g) x
   have k' := ConcreteCategory.congr_hom (key g') x
@@ -394,14 +394,14 @@ end Nonempty
 
 section LocallyConstant
 
-variable (B : BigEtaleSite.{u}) {A : Type t} [Category.{v} A]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {A : Type t} [Category.{v} A]
   {FA : A → A → Type*} {CA : A → Type*}
   [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous A
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (S : B.Scheme), HasWeakSheafify (SmallEtale.topology B S.obj S.property) A]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (S : B.Scheme), HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A]
 
 /-- **Morphisms of constant sheaves are locally constant, for a general concrete coefficient
 category.** Let `a` be a morphism from the constant sheaf on `E` to the constant sheaf on `E'` on
@@ -416,48 +416,48 @@ The covering is a common refinement on which the finitely many sections `a(x j)`
 are separated (`AlgebraicGeometry.injective_toSheafify_app_const_of_nonempty`), which is where
 `hfac` produces `g k`. The passage to inverse images is
 `AlgebraicGeometry.smallEtaleSheafPullback_map_eq_of_toSheafify_app_comp_eq`. -/
-public theorem exists_cover_smallEtaleSheafPullback_map_eq {S : B.Scheme} {E E' : A}
-    [Presheaf.IsLocallySurjective (SmallEtale.topology B S.obj S.property)
-      (toSheafify (SmallEtale.topology B S.obj S.property) ((Functor.const _).obj E'))]
-    [Presheaf.IsLocallyInjective (SmallEtale.topology B S.obj S.property)
-      (toSheafify (SmallEtale.topology B S.obj S.property) ((Functor.const _).obj E'))]
-    (a : (constantSheaf (SmallEtale.topology B S.obj S.property) A).obj E ⟶
-      (constantSheaf (SmallEtale.topology B S.obj S.property) A).obj E')
+public theorem _root_.Stacks.AlgebraicGeometry.exists_cover_smallEtaleSheafPullback_map_eq {S : B.Scheme} {E E' : A}
+    [Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) ((Functor.const _).obj E'))]
+    [Presheaf.IsLocallyInjective (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) ((Functor.const _).obj E'))]
+    (a : (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A).obj E ⟶
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A).obj E')
     {ι : Type*} [Finite ι] (x : ι → ToType E)
     (hfac : ∀ {Q : A} (i : E' ⟶ Q) (φ : E ⟶ Q), Function.Injective i →
       (∀ j, ∃ m, i m = φ (x j)) → ∃ g : E ⟶ E', g ≫ i = φ) :
-    ∃ (I : Type (u + 1)) (V : I → SmallEtale B S.obj S.property),
-      Sieve.ofArrows V (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from (V k)) ∈
-        SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property) ∧
+    ∃ (I : Type (u + 1)) (V : I → Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property),
+      Sieve.ofArrows V (fun k => (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property).from (V k)) ∈
+        Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property (Stacks.AlgebraicGeometry.SmallEtale.final B S.obj S.property) ∧
       ∃ g : I → (E ⟶ E'), ∀ k,
-        (smallEtaleSheafPullback B A (V k).obj.hom).map a =
-          (smallEtaleConstantPullbackIso B A (V k).obj.hom E).hom ≫
-            (constantSheaf (SmallEtale.topology B (V k).obj.left.obj (V k).obj.left.property)
+        (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B A (V k).obj.hom).map a =
+          (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A (V k).obj.hom E).hom ≫
+            (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B (V k).obj.left.obj (V k).obj.left.property)
               A).map (g k) ≫
-            (smallEtaleConstantPullbackIso B A (V k).obj.hom E').inv := by
+            (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B A (V k).obj.hom E').inv := by
   obtain ⟨R, hR, hRx⟩ := Stacks.ConstantSheaf.exists_sieve_toSheafify_app_eq
-    (SmallEtale.topology B S.obj S.property) a x (SmallEtale.final B S.obj S.property)
-  let I := Σ W : SmallEtale B S.obj S.property, {f : W ⟶ SmallEtale.final B S.obj S.property //
-    R f ∧ Nonempty ((SmallEtale.toScheme B S.obj S.property).obj W)}
-  have hcov := smallEtale_sieve_ofArrows_nonempty_mem B S.obj S.property R hR
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) a x (Stacks.AlgebraicGeometry.SmallEtale.final B S.obj S.property)
+  let I := Σ W : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property, {f : W ⟶ Stacks.AlgebraicGeometry.SmallEtale.final B S.obj S.property //
+    R f ∧ Nonempty ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S.obj S.property).obj W)}
+  have hcov := Stacks.AlgebraicGeometry.smallEtale_sieve_ofArrows_nonempty_mem B S.obj S.property R hR
   have harr : (fun k : I => k.2.val) =
-      fun k : I => (SmallEtale.finalIsTerminal B S.obj S.property).from k.1 :=
-    funext fun k => (SmallEtale.finalIsTerminal B S.obj S.property).hom_ext _ _
+      fun k : I => (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property).from k.1 :=
+    funext fun k => (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property).hom_ext _ _
   have hg : ∀ k : I, ∃ g : E ⟶ E',
-      (toSheafify (SmallEtale.topology B S.obj S.property)
+      (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
           ((Functor.const _).obj E)).app (op k.1) ≫ a.hom.app (op k.1) =
-        g ≫ (toSheafify (SmallEtale.topology B S.obj S.property)
+        g ≫ (toSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
           ((Functor.const _).obj E')).app (op k.1) := by
     intro k
     obtain ⟨g, hg⟩ := hfac _ _
-      (injective_toSheafify_app_const_of_nonempty B S.obj S.property E' k.2.property.2)
+      (Stacks.AlgebraicGeometry.injective_toSheafify_app_const_of_nonempty B S.obj S.property E' k.2.property.2)
       (fun j => by
         obtain ⟨m, hm⟩ := hRx k.1 k.2.val k.2.property.1 j
         exact ⟨m, hm.trans (CategoryTheory.comp_apply _ _ _).symm⟩)
     exact ⟨g, hg.symm⟩
   choose g hg using hg
   refine ⟨I, fun k => k.1, ?_, g, fun k : I =>
-    smallEtaleSheafPullback_map_eq_of_toSheafify_app_comp_eq B A k.1 a (g k) (hg k)⟩
+    Stacks.AlgebraicGeometry.smallEtaleSheafPullback_map_eq_of_toSheafify_app_comp_eq B A k.1 a (g k) (hg k)⟩
   rw [← harr]
   exact hcov
 
@@ -465,7 +465,7 @@ end LocallyConstant
 
 section LocallyConstantInstances
 
-variable (B : BigEtaleSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
 
 /- `Stacks.ConstantSheaf.hasSheafify_moduleCat` at `ModuleCat.{max u v x}` leaves the universe
 constraint `u + 1 = max (u + 1) u ?x` unsolved; the `UnivLE` form is tried first. -/
@@ -474,20 +474,20 @@ attribute [local instance high] Stacks.ConstantSheaf.hasSheafify_moduleCat_of_un
 /-- Direct image of sheaves of sets along small étale base change is a right adjoint. Stated for
 an arbitrary morphism so that it can serve as a local instance: typeclass inference does not
 produce the family `∀ S T f, _` that `AlgebraicGeometry.smallEtaleConstantPullbackIso` takes. -/
-public theorem SmallEtale.isRightAdjointPushforward_type {S T : B.Scheme} (f : T ⟶ S) :
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous (Type (u + 1))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_type {S T : B.Scheme} (f : T ⟶ S) :
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (Type (u + 1))
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
   inferInstance
 
 /-- Direct image of abelian sheaves along small étale base change is a right adjoint. Stated for
 an arbitrary morphism so that it can serve as a local instance, as
 `AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_type`. -/
-public theorem SmallEtale.isRightAdjointPushforward_addCommGrpCat {S T : B.Scheme}
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_addCommGrpCat {S T : B.Scheme}
     (f : T ⟶ S) :
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
   inferInstance
 
 /-- Direct image of sheaves of `Λ`-modules along small étale base change is a right adjoint, at
@@ -495,16 +495,16 @@ the coefficient universe of the site. Stated for an arbitrary morphism so that i
 local instance, as `AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_type`; the
 universe-polymorphic `AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat` leaves a
 universe constraint `u + 1 = max (u + 1) ?w` that unification does not solve. -/
-public theorem SmallEtale.isRightAdjointPushforward_moduleCat_site (Λ : Type (u + 1))
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat_site (Λ : Type (u + 1))
     [CommRing Λ] {S T : B.Scheme} (f : T ⟶ S) :
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
   inferInstance
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_type
-  SmallEtale.isRightAdjointPushforward_addCommGrpCat
-  SmallEtale.isRightAdjointPushforward_moduleCat_site
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_type
+  Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_addCommGrpCat
+  Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat_site
 
 variable (S : B.Scheme)
 
@@ -512,20 +512,20 @@ variable (S : B.Scheme)
 from the constant sheaf on a finite set `E` to the constant sheaf on `E'` on the small étale site
 of `S` is, after inverse image to the members of an étale covering of `S`, the constant sheaf map
 attached to a map `E ⟶ E'`. -/
-public theorem exists_cover_smallEtaleSheafPullback_map_eq_type {E E' : Type (u + 1)}
+public theorem _root_.Stacks.AlgebraicGeometry.exists_cover_smallEtaleSheafPullback_map_eq_type {E E' : Type (u + 1)}
     [Finite E]
-    (a : (constantSheaf (SmallEtale.topology B S.obj S.property) (Type (u + 1))).obj E ⟶
-      (constantSheaf (SmallEtale.topology B S.obj S.property) (Type (u + 1))).obj E') :
-    ∃ (I : Type (u + 1)) (V : I → SmallEtale B S.obj S.property),
-      Sieve.ofArrows V (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from (V k)) ∈
-        SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property) ∧
+    (a : (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Type (u + 1))).obj E ⟶
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Type (u + 1))).obj E') :
+    ∃ (I : Type (u + 1)) (V : I → Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property),
+      Sieve.ofArrows V (fun k => (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property).from (V k)) ∈
+        Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property (Stacks.AlgebraicGeometry.SmallEtale.final B S.obj S.property) ∧
       ∃ g : I → (E ⟶ E'), ∀ k,
-        (smallEtaleSheafPullback B (Type (u + 1)) (V k).obj.hom).map a =
-          (smallEtaleConstantPullbackIso B (Type (u + 1)) (V k).obj.hom E).hom ≫
-            (constantSheaf (SmallEtale.topology B (V k).obj.left.obj (V k).obj.left.property)
+        (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B (Type (u + 1)) (V k).obj.hom).map a =
+          (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B (Type (u + 1)) (V k).obj.hom E).hom ≫
+            (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B (V k).obj.left.obj (V k).obj.left.property)
               (Type (u + 1))).map (g k) ≫
-            (smallEtaleConstantPullbackIso B (Type (u + 1)) (V k).obj.hom E').inv := by
-  refine exists_cover_smallEtaleSheafPullback_map_eq B a (ι := E) id ?_
+            (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B (Type (u + 1)) (V k).obj.hom E').inv := by
+  refine Stacks.AlgebraicGeometry.exists_cover_smallEtaleSheafPullback_map_eq B a (ι := E) id ?_
   intro Q i φ _ hφ
   choose m hm using hφ
   exact ⟨TypeCat.ofHom m, by ext e; exact hm e⟩
@@ -534,20 +534,20 @@ public theorem exists_cover_smallEtaleSheafPullback_map_eq_type {E E' : Type (u 
 morphism from the constant sheaf on a finite abelian group `E` to the constant sheaf on `E'` on
 the small étale site of `S` is, after inverse image to the members of an étale covering of `S`,
 the constant sheaf map attached to a homomorphism `E ⟶ E'`. -/
-public theorem exists_cover_smallEtaleSheafPullback_map_eq_addCommGrpCat
+public theorem _root_.Stacks.AlgebraicGeometry.exists_cover_smallEtaleSheafPullback_map_eq_addCommGrpCat
     {E E' : AddCommGrpCat.{u + 1}} [Finite E]
-    (a : (constantSheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}).obj E ⟶
-      (constantSheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}).obj E') :
-    ∃ (I : Type (u + 1)) (V : I → SmallEtale B S.obj S.property),
-      Sieve.ofArrows V (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from (V k)) ∈
-        SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property) ∧
+    (a : (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}).obj E ⟶
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}).obj E') :
+    ∃ (I : Type (u + 1)) (V : I → Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property),
+      Sieve.ofArrows V (fun k => (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property).from (V k)) ∈
+        Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property (Stacks.AlgebraicGeometry.SmallEtale.final B S.obj S.property) ∧
       ∃ g : I → (E ⟶ E'), ∀ k,
-        (smallEtaleSheafPullback B AddCommGrpCat.{u + 1} (V k).obj.hom).map a =
-          (smallEtaleConstantPullbackIso B AddCommGrpCat.{u + 1} (V k).obj.hom E).hom ≫
-            (constantSheaf (SmallEtale.topology B (V k).obj.left.obj (V k).obj.left.property)
+        (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B AddCommGrpCat.{u + 1} (V k).obj.hom).map a =
+          (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B AddCommGrpCat.{u + 1} (V k).obj.hom E).hom ≫
+            (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B (V k).obj.left.obj (V k).obj.left.property)
               AddCommGrpCat.{u + 1}).map (g k) ≫
-            (smallEtaleConstantPullbackIso B AddCommGrpCat.{u + 1} (V k).obj.hom E').inv := by
-  refine exists_cover_smallEtaleSheafPullback_map_eq B a (ι := E) id ?_
+            (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B AddCommGrpCat.{u + 1} (V k).obj.hom E').inv := by
+  refine Stacks.AlgebraicGeometry.exists_cover_smallEtaleSheafPullback_map_eq B a (ι := E) id ?_
   intro Q i φ hi hφ
   choose m hm using hφ
   simp only [id] at hm
@@ -563,21 +563,21 @@ constant.** A morphism from the constant sheaf on a finitely generated `Λ`-modu
 constant sheaf on `E'` on the small étale site of `S` is, after inverse image to the members of
 an étale covering of `S`, the constant sheaf map attached to a linear map `E ⟶ E'`. No finite
 presentation is needed: over a nonempty étale `S`-scheme constants are separated. -/
-public theorem exists_cover_smallEtaleSheafPullback_map_eq_moduleCat (Λ : Type (u + 1))
+public theorem _root_.Stacks.AlgebraicGeometry.exists_cover_smallEtaleSheafPullback_map_eq_moduleCat (Λ : Type (u + 1))
     [CommRing Λ] {E E' : ModuleCat.{u + 1} Λ} [Module.Finite Λ E]
-    (a : (constantSheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)).obj E ⟶
-      (constantSheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)).obj E') :
-    ∃ (I : Type (u + 1)) (V : I → SmallEtale B S.obj S.property),
-      Sieve.ofArrows V (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from (V k)) ∈
-        SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property) ∧
+    (a : (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)).obj E ⟶
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)).obj E') :
+    ∃ (I : Type (u + 1)) (V : I → Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property),
+      Sieve.ofArrows V (fun k => (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property).from (V k)) ∈
+        Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property (Stacks.AlgebraicGeometry.SmallEtale.final B S.obj S.property) ∧
       ∃ g : I → (E ⟶ E'), ∀ k,
-        (smallEtaleSheafPullback B (ModuleCat.{u + 1} Λ) (V k).obj.hom).map a =
-          (smallEtaleConstantPullbackIso B (ModuleCat.{u + 1} Λ) (V k).obj.hom E).hom ≫
-            (constantSheaf (SmallEtale.topology B (V k).obj.left.obj (V k).obj.left.property)
+        (Stacks.AlgebraicGeometry.smallEtaleSheafPullback B (ModuleCat.{u + 1} Λ) (V k).obj.hom).map a =
+          (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B (ModuleCat.{u + 1} Λ) (V k).obj.hom E).hom ≫
+            (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B (V k).obj.left.obj (V k).obj.left.property)
               (ModuleCat.{u + 1} Λ)).map (g k) ≫
-            (smallEtaleConstantPullbackIso B (ModuleCat.{u + 1} Λ) (V k).obj.hom E').inv := by
+            (Stacks.AlgebraicGeometry.smallEtaleConstantPullbackIso B (ModuleCat.{u + 1} Λ) (V k).obj.hom E').inv := by
   obtain ⟨s, hs⟩ := (Module.Finite.fg_top : (⊤ : Submodule Λ E).FG)
-  refine exists_cover_smallEtaleSheafPullback_map_eq B a (ι := s) Subtype.val ?_
+  refine Stacks.AlgebraicGeometry.exists_cover_smallEtaleSheafPullback_map_eq B a (ι := s) Subtype.val ?_
   intro Q i φ hi hφ
   have hle : LinearMap.range φ.hom ≤ LinearMap.range i.hom := by
     rw [LinearMap.range_eq_map, ← hs, Submodule.map_span, Submodule.span_le]
@@ -596,35 +596,35 @@ end LocallyConstantInstances
 
 section Faithful
 
-variable (B : BigEtaleSite.{u}) (S : B.Scheme)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : B.Scheme)
 
 /- `Stacks.ConstantSheaf.hasSheafify_moduleCat` at `ModuleCat.{max u v x}` leaves the universe
 constraint `u + 1 = max (u + 1) u ?x` unsolved; the `UnivLE` form is tried first. -/
 attribute [local instance high] Stacks.ConstantSheaf.hasSheafify_moduleCat_of_univLE
 
 /-- **Faithfulness of constant sheaves of sets on a nonempty scheme.** -/
-public theorem smallEtale_constantSheaf_map_injective_type (hne : Nonempty S.obj)
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtale_constantSheaf_map_injective_type (hne : Nonempty S.obj)
     {E E' : Type (u + 1)} {g g' : E ⟶ E'}
-    (h : (constantSheaf (SmallEtale.topology B S.obj S.property) (Type (u + 1))).map g =
-      (constantSheaf (SmallEtale.topology B S.obj S.property) (Type (u + 1))).map g') :
+    (h : (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Type (u + 1))).map g =
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Type (u + 1))).map g') :
     g = g' :=
-  smallEtale_constantSheaf_map_injective B S.obj S.property hne h
+  Stacks.AlgebraicGeometry.smallEtale_constantSheaf_map_injective B S.obj S.property hne h
 
 /-- **Faithfulness of constant sheaves of abelian groups on a nonempty scheme.** -/
-public theorem smallEtale_constantSheaf_map_injective_addCommGrpCat (hne : Nonempty S.obj)
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtale_constantSheaf_map_injective_addCommGrpCat (hne : Nonempty S.obj)
     {E E' : AddCommGrpCat.{u + 1}} {g g' : E ⟶ E'}
-    (h : (constantSheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}).map g =
-      (constantSheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}).map g') :
+    (h : (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}).map g =
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1}).map g') :
     g = g' :=
-  smallEtale_constantSheaf_map_injective B S.obj S.property hne h
+  Stacks.AlgebraicGeometry.smallEtale_constantSheaf_map_injective B S.obj S.property hne h
 
 /-- **Faithfulness of constant sheaves of modules on a nonempty scheme.** -/
-public theorem smallEtale_constantSheaf_map_injective_moduleCat (hne : Nonempty S.obj)
+public theorem _root_.Stacks.AlgebraicGeometry.smallEtale_constantSheaf_map_injective_moduleCat (hne : Nonempty S.obj)
     (Λ : Type (u + 1)) [CommRing Λ] {E E' : ModuleCat.{u + 1} Λ} {g g' : E ⟶ E'}
-    (h : (constantSheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)).map g =
-      (constantSheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)).map g') :
+    (h : (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)).map g =
+      (constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)).map g') :
     g = g' :=
-  smallEtale_constantSheaf_map_injective B S.obj S.property hne h
+  Stacks.AlgebraicGeometry.smallEtale_constantSheaf_map_injective B S.obj S.property hne h
 
 end Faithful
 

@@ -39,6 +39,7 @@ than is available from the componentwise data.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u v w
@@ -82,3 +83,4 @@ theorem isLocalizedModule_pi_of_isLocalization_pi [Finite ι] (S : Submonoid A)
   rw [isLocalizedModule_iff_isBaseChange S (∀ i, B i)]
   exact isBaseChange_pi_of_forall_isBaseChange f
     fun i ↦ (isLocalizedModule_iff_isBaseChange (Sb i) (B i) (f i)).mp inferInstance
+end Stacks

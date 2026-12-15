@@ -42,6 +42,7 @@ computes `M ⊗^L_R R'` because `N` is a bounded complex of projectives.
 * [Stacks Project, Tag 0DKY](https://stacks.math.columbia.edu/tag/0DKY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -52,21 +53,22 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
 
 /-- **Derived pullback of an associated complex between affine represented spaces, at the
 complex level.** For `g : U' ⟶ U` with affine underlying schemes and a bounded above complex
@@ -82,7 +84,7 @@ theorem nonempty_smallEtaleDerivedModulePullback_Q_representedAffineAssociated_i
       DerivedCategory.Q.obj (((representedAffineAssociated B S hS U').mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
         (((ModuleCat.extendScalars.{u, u, u}
-          (Scheme.Hom.appTop (B.inclusion.map g.left)).hom).mapHomologicalComplex
+          (AlgebraicGeometry.Scheme.Hom.appTop (B.inclusion.map g.left)).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj N))) := by
   let Φ₀ := representedAffineAssociated B S hS U
   let K := (Φ₀.mapHomologicalComplex (ComplexShape.up ℤ)).obj N
@@ -110,7 +112,7 @@ of `Φ_U(M)`. -/
 theorem nonempty_smallEtaleDerivedModulePullback_representedAffineDerivedAssociated_iso
     (g : U' ⟶ U)
     (D : CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars.{u, u, u}
-      (Scheme.Hom.appTop (B.inclusion.map g.left)).hom)
+      (AlgebraicGeometry.Scheme.Hom.appTop (B.inclusion.map g.left)).hom)
     (M : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)))
     (hM : StacksDraft.Perfect.IsPerfect M) :
     Nonempty ((smallEtaleDerivedModulePullback B S hS (schemeSpaceMap g)).obj
@@ -133,3 +135,4 @@ theorem nonempty_smallEtaleDerivedModulePullback_representedAffineDerivedAssocia
 end AlgebraicGeometry.Space
 
 end
+end Stacks

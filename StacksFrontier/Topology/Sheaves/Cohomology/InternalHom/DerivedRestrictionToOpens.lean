@@ -127,8 +127,8 @@ derived internal Hom `RSheafHom(K|_U, L|_U)` of the restrictions. -/
 @[stacks 08DL]
 def derivedSheafHomRestrictionIso (K L : DerivedCategory (StructureSheafModules Rc)) :
     (derivedRestrict Rc U).obj
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj L) ≅
-      ((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj L) ≅
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj
           (op ((derivedRestrict Rc U).obj K))).obj ((derivedRestrict Rc U).obj L) := by
   letI : PreservesFiniteLimits
       (SheafOfModules.overFunctor.{u} (Tensor.ringSheaf (ringedSite Rc).O) U) :=
@@ -136,7 +136,7 @@ def derivedSheafHomRestrictionIso (K L : DerivedCategory (StructureSheafModules 
   letI : PreservesFiniteColimits
       (SheafOfModules.overFunctor.{u} (Tensor.ringSheaf (ringedSite Rc).O) U) :=
     ‹PreservesFiniteColimits (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U)›
-  exact (RingedSite.derivedHomRestriction (ringedSite Rc) U).iso K L
+  exact (AlgebraicGeometry.RingedSite.derivedHomRestriction (ringedSite Rc) U).iso K L
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
     [HasSheafify ((Opens.grothendieckTopology X).over U) AddCommGrpCat.{u}]
@@ -167,12 +167,12 @@ attribute [local instance] Stacks.SheafOfModules.preservesFiniteColimits_overFun
 theorem derivedSheafHomRestrictionIso_natural_left
     {K K' L : DerivedCategory (StructureSheafModules Rc)} (f : K' ⟶ K) :
     (derivedRestrict Rc U).map
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).map f.op).app L) ≫
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).map f.op).app L) ≫
         (derivedSheafHomRestrictionIso Rc U K' L).hom =
       (derivedSheafHomRestrictionIso Rc U K L).hom ≫
-        ((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).map
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).map
           ((derivedRestrict Rc U).map f).op).app ((derivedRestrict Rc U).obj L) := by
-  exact (RingedSite.derivedHomRestriction (ringedSite Rc) U).natural_left f
+  exact (AlgebraicGeometry.RingedSite.derivedHomRestriction (ringedSite Rc) U).natural_left f
 
 /-- The comparison of Stacks 08DL is natural in the covariant variable: restricting the map
 `RSheafHom(K, L) ⟶ RSheafHom(K, L')` induced by `g : L ⟶ L'` gives the map induced by `g|_U`. -/
@@ -180,19 +180,19 @@ theorem derivedSheafHomRestrictionIso_natural_left
 theorem derivedSheafHomRestrictionIso_natural_right
     {K L L' : DerivedCategory (StructureSheafModules Rc)} (g : L ⟶ L') :
     (derivedRestrict Rc U).map
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).map g) ≫
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).map g) ≫
         (derivedSheafHomRestrictionIso Rc U K L').hom =
       (derivedSheafHomRestrictionIso Rc U K L).hom ≫
-        ((RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Rc).over U)).obj
           (op ((derivedRestrict Rc U).obj K))).map ((derivedRestrict Rc U).map g) := by
-  exact (RingedSite.derivedHomRestriction (ringedSite Rc) U).natural_right g
+  exact (AlgebraicGeometry.RingedSite.derivedHomRestriction (ringedSite Rc) U).natural_right g
 
 /-- The chain-level comparison underlying Stacks 08DL: the map of complexes of `O_U`-modules
 from the restriction of the internal Hom complex `SheafHom^•(A, B)` to the internal Hom complex
 `SheafHom^•(A|_U, B|_U)` of the restrictions. -/
 def sheafHomRestrictionComplexMap (A B : CochainComplex (StructureSheafModules Rc) ℤ) :
     restrictComplex Rc (sheafHomComplex Rc A B).obj U ⟶
-      (RingedSite.sheafHomComplex ((ringedSite Rc).over U)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex ((ringedSite Rc).over U)
         (restrictComplex Rc A U) (restrictComplex Rc B U)).obj := by
   letI : PreservesFiniteLimits
       (SheafOfModules.overFunctor.{u} (Tensor.ringSheaf (ringedSite Rc).O) U) :=
@@ -200,7 +200,7 @@ def sheafHomRestrictionComplexMap (A B : CochainComplex (StructureSheafModules R
   letI : PreservesFiniteColimits
       (SheafOfModules.overFunctor.{u} (Tensor.ringSheaf (ringedSite Rc).O) U) :=
     ‹PreservesFiniteColimits (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U)›
-  exact (RingedSite.derivedHomRestriction (ringedSite Rc) U).complexMap A B
+  exact (AlgebraicGeometry.RingedSite.derivedHomRestriction (ringedSite Rc) U).complexMap A B
 
 omit [HasSheafify ((Opens.grothendieckTopology X).over U) AddCommGrpCat.{u}] in
 /-- On every local homogeneous cochain, the chain-level comparison of Stacks 08DL is the
@@ -210,9 +210,9 @@ of `Opens X / V` with the opens contained in `V` inside `Opens X / U`. -/
 @[stacks 08DL "restriction of internal-Hom complexes"]
 theorem sheafHomRestrictionComplexMap_isRestriction
     (A B : CochainComplex (StructureSheafModules Rc) ℤ) :
-    RingedSite.IsInternalHomRestrictionMap (ringedSite Rc) U A B
+    AlgebraicGeometry.RingedSite.IsInternalHomRestrictionMap (ringedSite Rc) U A B
       (sheafHomRestrictionComplexMap Rc U A B) := by
-  exact RingedSite.derivedHomRestriction_complexMap_isRestriction (ringedSite Rc) U A B
+  exact AlgebraicGeometry.RingedSite.derivedHomRestriction_complexMap_isRestriction (ringedSite Rc) U A B
 
 /-- On the classes of complexes `A` and `B` with `B` K-injective, both sides of Stacks 08DL are
 the class of an internal Hom complex, and the comparison is the class of the chain-level
@@ -229,10 +229,10 @@ theorem derivedSheafHomRestrictionIso_model
       ‹PreservesFiniteColimits (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U)›
     (derivedSheafHomRestrictionIso Rc U
           (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)).hom ≫
-        (RingedSite.restrictionTargetComparison (ringedSite Rc) U A B).hom =
-      (RingedSite.restrictionSourceComparison (ringedSite Rc) U A B).hom ≫
+        (AlgebraicGeometry.RingedSite.restrictionTargetComparison (ringedSite Rc) U A B).hom =
+      (AlgebraicGeometry.RingedSite.restrictionSourceComparison (ringedSite Rc) U A B).hom ≫
         DerivedCategory.Q.map (sheafHomRestrictionComplexMap Rc U A B) := by
-  exact RingedSite.derivedHomRestriction_model (ringedSite Rc) U A B
+  exact AlgebraicGeometry.RingedSite.derivedHomRestriction_model (ringedSite Rc) U A B
 
 section OpenSubspace
 

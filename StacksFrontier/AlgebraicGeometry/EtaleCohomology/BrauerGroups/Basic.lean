@@ -46,15 +46,15 @@ isomorphism is expressed by bijectivity of its underlying function.
 
 @[expose] public section
 
-add_to_stacks 03R2 "the six equivalent characterizations" Algebra.isCentralSimple_tfae
+add_to_stacks 03R2 "the six equivalent characterizations" Stacks.Algebra.isCentralSimple_tfae
 
-add_to_stacks 03R2 "the integer d is the degree" Algebra.IsSplit.matrix_size_eq_degree
+add_to_stacks 03R2 "the integer d is the degree" Stacks.Algebra.IsSplit.matrix_size_eq_degree
 
-add_to_stacks 03R4 mulLeftRight_bijective_of_simple
+add_to_stacks 03R4 Stacks.mulLeftRight_bijective_of_simple
 
 add_to_stacks 03R5 BrauerGroup
-add_to_stacks 03R5 BrauerGroup.mk
-add_to_stacks 03R5 BrauerGroup.instCommGroup
-add_to_stacks 03R5 BrauerGroup.mk_mul_mk
-add_to_stacks 03R5 BrauerGroup.mk_self_eq_one
-add_to_stacks 03R5 BrauerGroup.mk_matrix_eq_one
+add_to_stacks 03R5 Stacks.BrauerGroup.mk
+add_to_stacks 03R5 Stacks.BrauerGroup.instCommGroup
+add_to_stacks 03R5 Stacks.BrauerGroup.mk_mul_mk
+add_to_stacks 03R5 Stacks.BrauerGroup.mk_self_eq_one
+add_to_stacks 03R5 Stacks.BrauerGroup.mk_matrix_eq_one

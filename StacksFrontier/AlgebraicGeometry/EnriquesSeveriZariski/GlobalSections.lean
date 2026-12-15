@@ -56,7 +56,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- The functor computes `AlgebraicGeometry.globalSectionsOverField` on objects. -/
 theorem globalSectionsFunctor_obj (F : X.Modules) :
-    (globalSectionsFunctor k f).obj F = globalSectionsOverField k f F :=
+    (globalSectionsFunctor k f).obj F = AlgebraicGeometry.globalSectionsOverField k f F :=
   rfl
 
 /-- A morphism acting injectively on sections over the whole space acts injectively on global
@@ -75,11 +75,11 @@ theorem injective_app_top_of_injective_globalSectionsFunctor_map {A B : X.Module
 
 /-- **The global sections of a coherent module on a proper scheme over a field are finite
 dimensional.** -/
-theorem finiteDimensional_globalSectionsOverField [IsProper f] (F : X.Modules) [F.IsCoherent] :
-    FiniteDimensional k (globalSectionsOverField k f F) :=
-  have : FiniteDimensional k (cohomologyOverField k f F 0) :=
-    finiteDimensional_cohomologyOverField_of_isProper k f F 0
-  LinearEquiv.finiteDimensional (cohomologyOverFieldZeroIso k f F).toLinearEquiv
+theorem finiteDimensional_globalSectionsOverField [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    FiniteDimensional k (AlgebraicGeometry.globalSectionsOverField k f F) :=
+  have : FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f F 0) :=
+    AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f F 0
+  LinearEquiv.finiteDimensional (AlgebraicGeometry.cohomologyOverFieldZeroIso k f F).toLinearEquiv
 
 /-! ### Two pieces of linear algebra -/
 

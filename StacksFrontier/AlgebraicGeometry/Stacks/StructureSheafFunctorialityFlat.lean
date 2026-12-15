@@ -81,11 +81,13 @@ triangle `Over.w i`.
 * [Stacks Project, Tag 04JB](https://stacks.math.columbia.edu/tag/04JB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -95,15 +97,16 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
-  (hF : p.IsFibredOneMorphism q F) [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} 𝒴]
+  (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F)) [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} 𝒴]
 
 /-- **Stacks 06TX.** The morphism of ringed topoi `f : Sh(𝒳_τ) → Sh(𝒴_τ)` induced by a 1-morphism
 of categories fibred in groupoids is flat: its structure map in inverse-image form is the
@@ -118,7 +121,7 @@ theorem isFlat_associatedRingedToposHom :
   have : IsIso (associatedRingedToposHom B S hS p q F hp hq τ hτ hF).fSharpInverseImage :=
     isIso_fSharpInverseImage_associatedRingedToposHom B S hS p q F hp hq τ hτ hF
   have : HasSheafify (associatedTopology B S hS p τ) AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, w, v} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, w, v} _
   have : (associatedTopology B S hS p τ).WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, v, w} _
   unfold RingedToposHom.IsFlat SheafOfModules.IsFlatMapULift
@@ -137,16 +140,16 @@ associated site of `(Sch/U)` *is* the big `τ`-site of `U`. -/
 theorem associatedTopology_overMap (U : BigFppfOver B S hS)
     (τ : GrothendieckTopology B.Schemes) :
     associatedTopology B S hS (Over.map U.hom) τ = τ.over U.left := by
-  have : (Over.map U.hom).IsFibered := (Functor.IsFiberedInGroupoids.over_map U.hom).isFibered
-  have : (𝟭 B.Schemes).IsFibered := Functor.isFiberedInGroupoids_id.isFibered
+  have : (Over.map U.hom).IsFibered := (CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom).isFibered
+  have : (𝟭 B.Schemes).IsFibered := CategoryTheory.Functor.isFiberedInGroupoids_id.isFibered
   calc associatedTopology B S hS (Over.map U.hom) τ
-      = (Over.map U.hom ⋙ Over.forget (B.obj hS)).inheritedTopology τ :=
-        (Functor.inheritedTopology_comp_overForget' (B.obj hS) (Over.map U.hom) τ).symm
-    _ = (Over.forget U.left ⋙ 𝟭 B.Schemes).inheritedTopology τ := by
+      = (CategoryTheory.Functor.inheritedTopology (Over.map U.hom ⋙ Over.forget (B.obj hS)) τ) :=
+        (CategoryTheory.Functor.inheritedTopology_comp_overForget' (B.obj hS) (Over.map U.hom) τ).symm
+    _ = (CategoryTheory.Functor.inheritedTopology (Over.forget U.left ⋙ 𝟭 B.Schemes) τ) := by
         rw [Functor.comp_id, Over.mapForget_eq]
-    _ = ((𝟭 B.Schemes).inheritedTopology τ).over U.left :=
-        Functor.inheritedTopology_overForget_comp _ τ U.left
-    _ = τ.over U.left := by rw [Functor.inheritedTopology_id]
+    _ = ((CategoryTheory.Functor.inheritedTopology (𝟭 B.Schemes) τ)).over U.left :=
+        CategoryTheory.Functor.inheritedTopology_overForget_comp _ τ U.left
+    _ = τ.over U.left := by rw [CategoryTheory.Functor.inheritedTopology_id]
 
 /-- Postcomposition with a morphism `i : X ⟶ Y` of schemes over `S` is a 1-morphism of the big
 fppf categories of `X` and of `Y`, read as categories fibred in groupoids over the big fppf
@@ -154,8 +157,8 @@ category of `S`. Being strictly over the base is `CategoryTheory.Over.mapComp_eq
 the triangle of `i`, and preservation of strongly cartesian morphisms is automatic because the
 target is fibred in groupoids. -/
 theorem isFibredOneMorphism_overMap :
-    (Over.map X.hom).IsFibredOneMorphism (Over.map Y.hom) (Over.map i.left) :=
-  Functor.isFibredOneMorphism_of_isFiberedInGroupoids (.over_map Y.hom)
+    (CategoryTheory.Functor.IsFibredOneMorphism (Over.map X.hom) (Over.map Y.hom) (Over.map i.left)) :=
+  CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids (.over_map Y.hom)
     (by rw [← Over.mapComp_eq, Over.w])
 
 variable [EssentiallySmall.{u} B.Schemes]
@@ -182,3 +185,4 @@ end SchemeSites
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

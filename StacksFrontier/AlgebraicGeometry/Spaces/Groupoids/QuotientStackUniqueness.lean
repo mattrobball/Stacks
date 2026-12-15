@@ -54,19 +54,21 @@ for its values.
 * [Stacks Project, Tag 044Q](https://stacks.math.columbia.edu/tag/044Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u u₄
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   {𝒳 : Type u₄} [Category.{u + 1} 𝒳] {q : 𝒳 ⥤ BigFppfOver C S hS} [q.IsFibered]
   {K : (quotientPrestack G).obj ⥤ 𝒳}
-  (hK : (quotientPrestack G).p.IsFibredOneMorphism q K)
+  (hK : (CategoryTheory.Functor.IsFibredOneMorphism (quotientPrestack G).p q K))
   (hKmor : ∀ (U : BigFppfOver C S hS) (a b : (quotientPrestack G).p.Fiber U),
     Presheaf.IsLocallyInjective ((BigFppfOver.topology C S hS).over U)
         (hK.morPresheafMap a b) ∧
@@ -74,8 +76,8 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
         (hK.morPresheafMap a b))
   (hKobj : ∀ (U : BigFppfOver C S hS) (x : q.Fiber U),
     ∃ R ∈ BigFppfOver.topology C S hS U, ∀ ⦃V : BigFppfOver C S hS⦄ ⦃f : V ⟶ U⦄, R.arrows f →
-      (Functor.fiberFunctorOfCompEq hK.comp_eq V).essImage (Functor.pullbackFiber q x f))
-  (hq : q.IsStack (BigFppfOver.topology C S hS))
+      (CategoryTheory.Functor.fiberFunctorOfCompEq hK.comp_eq V).essImage (CategoryTheory.Functor.pullbackFiber q x f))
+  (hq : (CategoryTheory.Functor.IsStack q (BigFppfOver.topology C S hS)))
 
 include hKmor hKobj hq
 
@@ -99,11 +101,11 @@ The two clauses for `AlgebraicGeometry.Stack.toQuotientStack` itself are
 Stacks 02ZN and 02ZP,
 `CategoryTheory.Functor.Stackification.nonempty_isEquivalenceOver_extend`. -/
 theorem nonempty_isEquivalenceOver_extend_toQuotientStack :
-    Nonempty (Functor.IsEquivalenceOver (quotientStack G).p q
-      (Functor.Stackification.extend (isFibredOneMorphism_toQuotientStack G) hK
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver (quotientStack G).p q
+      (CategoryTheory.Functor.Stackification.extend (isFibredOneMorphism_toQuotientStack G) hK
         (isLocallyBijective_toQuotientStack G) hq.isMorSheaf (essImage_toQuotientStack G)
         hq.hasEffectiveDescent)) :=
-  Functor.Stackification.nonempty_isEquivalenceOver_extend
+  CategoryTheory.Functor.Stackification.nonempty_isEquivalenceOver_extend
     (isFibredOneMorphism_toQuotientStack G) (BigFppfOver.topology C S hS) hK
     (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G) hKmor hKobj
     (isStack_quotientStack G) hq
@@ -111,3 +113,4 @@ theorem nonempty_isEquivalenceOver_extend_toQuotientStack :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

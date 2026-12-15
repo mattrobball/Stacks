@@ -25,4 +25,4 @@ beyond those of the source. This module registers it as Stacks 0872.
 add_to_stacks 0872 "a morphism of algebraic spaces over `S`, locally of finite type, with source
   and target quasi-compact and quasi-separated, is a closed immersion `i : X ⟶ X'` followed by a
   morphism of finite presentation `f' : X' ⟶ Y` with `i ≫ f' = f`"
-  AlgebraicGeometry.Space.exists_isClosedImmersion_isFinitePresentation_of_isLocallyOfFiniteType
+  Stacks.AlgebraicGeometry.Space.exists_isClosedImmersion_isFinitePresentation_of_isLocallyOfFiniteType

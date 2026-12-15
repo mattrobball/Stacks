@@ -64,17 +64,19 @@ Stacks 03E4 and Stacks 03BX.
 * [Stacks Project, Tag 040W](https://stacks.math.columbia.edu/tag/040W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology pointTopologyULift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The point space of a universe-lifted Yoneda presheaf -/
 
@@ -230,9 +232,9 @@ theorem exists_affine_chart_of_isQuasiCompactSpaceULift
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hF : IsAlgebraicSpaceULift.{w} B S hS F) (h : IsQuasiCompactSpaceULift.{w} B S hS F) :
     ∃ (U : BigFppfOver B S hS) (a : (uliftYoneda.{w}).obj U ⟶ F),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) a ∧
       IsEtaleULift.{w} B S hS a := by
   obtain ⟨F', ⟨e⟩⟩ := exists_uliftFunctor_iso_of_isAlgebraicSpaceULift.{w} B S hS hF
@@ -245,7 +247,7 @@ theorem exists_affine_chart_of_isQuasiCompactSpaceULift
   obtain ⟨U, a', hUaff, hsurj, hetale⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS F' hF').mp h'
   have hsurjL : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
         (Functor.whiskerRight a' uliftFunctor.{w}) :=
     (relative_comp_map_iff yoneda
@@ -264,3 +266,4 @@ theorem exists_affine_chart_of_isQuasiCompactSpaceULift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

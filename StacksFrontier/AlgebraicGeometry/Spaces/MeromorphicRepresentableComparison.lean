@@ -82,26 +82,28 @@ dense in the small étale site.
 * [Stacks Project, Tag 01SA](https://stacks.math.columbia.edu/tag/01SA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped nonZeroDivisors
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The sheaf of meromorphic functions of a scheme, read as a sheaf of algebras over the
 structure sheaf. -/
-public noncomputable abbrev schemeMeromorphicAlgebra (T : Scheme.{u}) :
+public noncomputable abbrev schemeMeromorphicAlgebra (T : AlgebraicGeometry.Scheme.{u}) :
     Stacks.RelativeSpec.AlgebraSheaf T :=
-  Under.mk T.toTotalQuotientSheaf
+  Under.mk (AlgebraicGeometry.Scheme.toTotalQuotientSheaf T)
 
 open Stacks.AlgebraicGeometry.MeromorphicQuasicoherent in
 /-- The sheaf of meromorphic functions of a scheme whose weakly associated points are generic
 points of irreducible components and whose quasi-compact opens have finitely many irreducible
 components is a quasi-coherent sheaf of algebras. -/
-public theorem isQuasicoherent_schemeMeromorphicAlgebra (T : Scheme.{u})
+public theorem isQuasicoherent_schemeMeromorphicAlgebra (T : AlgebraicGeometry.Scheme.{u})
     (hwa : Stacks.Divisors.schemeWeaklyAssociatedPoints T ⊆ genericPoints T)
     (hfin : ∀ V : T.Opens, IsCompact (V : Set T) → (irreducibleComponents V).Finite) :
     (schemeMeromorphicAlgebra T).IsQuasicoherent :=
@@ -110,12 +112,12 @@ public theorem isQuasicoherent_schemeMeromorphicAlgebra (T : Scheme.{u})
 /-- The scheme affine over `T` whose structure sheaf pushes forward to a quasi-coherent algebra
 `A` on `T`, the relative spectrum of `A`. -/
 @[ega "II 1.3.1"]
-public noncomputable def quasicoherentAlgebraSpec {T : Scheme.{u}}
+public noncomputable def quasicoherentAlgebraSpec {T : AlgebraicGeometry.Scheme.{u}}
     (A : Stacks.AffineAlgebraEquivalence.QuasicoherentAlgebra T) : Over T :=
   ((Stacks.AlgebraPullbackQcoh.affineEquivalenceAlgebras.equivalence T).inverse.obj A).unop.obj
 
 /-- The first projection `U ×_T Spec_T A ⟶ U`, natural in the scheme `U` over `T`. -/
-public noncomputable def associatedAlgebraProjection {T : Scheme.{u}} {C : Type v} [Category.{w} C]
+public noncomputable def associatedAlgebraProjection {T : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
     (P : C ⥤ Over T) (A : Stacks.AffineAlgebraEquivalence.QuasicoherentAlgebra T) :
     P ⋙ Over.pullback (quasicoherentAlgebraSpec A).hom ⋙
         Over.forget (quasicoherentAlgebraSpec A).left ⟶ P ⋙ Over.forget T where
@@ -129,12 +131,12 @@ public noncomputable def associatedAlgebraProjection {T : Scheme.{u}} {C : Type 
 schemes over `T`: its sections over `U ⟶ T` are the global functions on `U ×_T Spec_T A`, with
 restriction along the induced maps of fibre products and with the structural map from the global
 functions on `U` given by the first projection. -/
-public noncomputable def associatedAlgebraPresheaf {T : Scheme.{u}} {C : Type v} [Category.{w} C]
+public noncomputable def associatedAlgebraPresheaf {T : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
     (P : C ⥤ Over T) (A : Stacks.AffineAlgebraEquivalence.QuasicoherentAlgebra T) :
-    Under ((P ⋙ Over.forget T).op ⋙ Scheme.Γ) :=
-  Under.mk (Functor.whiskerRight (NatTrans.op (associatedAlgebraProjection P A)) Scheme.Γ)
+    Under ((P ⋙ Over.forget T).op ⋙ AlgebraicGeometry.Scheme.Γ) :=
+  Under.mk (Functor.whiskerRight (NatTrans.op (associatedAlgebraProjection P A)) AlgebraicGeometry.Scheme.Γ)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
 
 /-- The scheme map from an étale chart of an algebraic space represented by `T` to the scheme
@@ -173,7 +175,7 @@ public theorem isEtaleChart_of_isIso {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     rwa [h.isoIsPullback_hom_snd _ _ h'] at h2
   have _ : IsIso snd := isIso_of_reflects_iso snd yoneda
   have _ : IsIso ((BigFppfOver.toScheme B S hS).map snd) := inferInstance
-  change Etale ((BigFppfOver.toScheme B S hS).map snd)
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd)
   infer_instance
 
 /-- The étale chart of `X` presented by an isomorphism `X ≅ yoneda.obj T`: the representing
@@ -223,11 +225,11 @@ public noncomputable def representedMeromorphicPresheaf
 every étale chart of `X` with affine underlying scheme are a localization of `𝒪_X(U)` at the
 nonzerodivisors of `𝒪_X(U)`. -/
 public def IsLocalizedOnAffineCharts (D : Under (structurePresheaf B S hS X.obj)) : Prop :=
-  ∀ (U : SmallEtale B S hS X.obj), IsAffine (smallEtaleScheme B S hS X.obj U) →
+  ∀ (U : SmallEtale B S hS X.obj), AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U) →
     letI := (D.hom.app (op U)).hom.toAlgebra
     IsLocalization ((structurePresheaf B S hS X.obj).obj (op U))⁰ (D.right.obj (op U))
 
-open RingedSite.MultiplicativeSubpresheaf (isLocalization_localizationPresheaf_toAlgebra) in
+open _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf (isLocalization_localizationPresheaf_toAlgebra) in
 /-- **A presheaf of `𝒪_X`-algebras localized on the affine charts is a sheaf there.**  Its
 sections agree with those of the presheaf of sectionwise total fraction rings, by the universal
 property of localization, and that presheaf is a sheaf on the affine étale charts. -/
@@ -291,7 +293,7 @@ public noncomputable def representedMeromorphicAlgebra
 
 /-- The structure morphism of the relative spectrum of a quasi-coherent algebra is affine. -/
 @[sga "3 I 4.2"]
-public instance isAffineHom_quasicoherentAlgebraSpec {T : Scheme.{u}}
+public instance isAffineHom_quasicoherentAlgebraSpec {T : AlgebraicGeometry.Scheme.{u}}
     (A : Stacks.AffineAlgebraEquivalence.QuasicoherentAlgebra T) :
     _root_.AlgebraicGeometry.IsAffineHom (quasicoherentAlgebraSpec A).hom :=
   ((Stacks.AlgebraPullbackQcoh.affineEquivalenceAlgebras.equivalence T).inverse.obj A).unop.property
@@ -299,7 +301,7 @@ public instance isAffineHom_quasicoherentAlgebraSpec {T : Scheme.{u}}
 open Stacks.AlgebraPullbackQcoh in
 /-- The structure sheaf of the relative spectrum of a quasi-coherent algebra `A` pushes forward to
 `A`, as an algebra over the structure sheaf of the base. -/
-public noncomputable def pushforwardAlgebraSpecIso {T : Scheme.{u}}
+public noncomputable def pushforwardAlgebraSpecIso {T : AlgebraicGeometry.Scheme.{u}}
     (A : Stacks.AffineAlgebraEquivalence.QuasicoherentAlgebra T) :
     Stacks.AffineAlgebraEquivalence.pushforwardAlgebra (quasicoherentAlgebraSpec A).hom ≅ A.obj :=
   (affineEquivalenceAlgebras.pushforwardIso T
@@ -310,10 +312,10 @@ public noncomputable def pushforwardAlgebraSpecIso {T : Scheme.{u}}
 /-- Over an affine open `V` of a scheme satisfying hypotheses (a) and (b) of Stacks 0EN6, the
 sections of the relative spectrum of its meromorphic functions over the preimage of `V` form the
 total ring of fractions of `Γ(T, V)`. -/
-public theorem isLocalization_app_quasicoherentAlgebraSpec_meromorphic {T : Scheme.{u}}
+public theorem isLocalization_app_quasicoherentAlgebraSpec_meromorphic {T : AlgebraicGeometry.Scheme.{u}}
     (hwa : Stacks.Divisors.schemeWeaklyAssociatedPoints T ⊆ genericPoints T)
     (hfin : ∀ V : T.Opens, IsCompact (V : Set T) → (irreducibleComponents V).Finite)
-    (V : T.Opens) (hV : IsAffineOpen V) :
+    (V : T.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     letI := ((quasicoherentAlgebraSpec
       (⟨schemeMeromorphicAlgebra T, isQuasicoherent_schemeMeromorphicAlgebra T hwa hfin⟩ :
         Stacks.AffineAlgebraEquivalence.QuasicoherentAlgebra T)).hom.app V).hom.toAlgebra
@@ -334,7 +336,7 @@ public theorem isLocalization_app_quasicoherentAlgebraSpec_meromorphic {T : Sche
 variable {B S hS X T} in
 /-- The morphism from an étale chart of `X` to the scheme representing `X` is étale. -/
 public theorem etale_chartToRepresentingScheme (i : X.obj ≅ yoneda.obj T)
-    (U : SmallEtale B S hS X.obj) : Etale (chartToRepresentingScheme B S hS X T i U) := by
+    (U : SmallEtale B S hS X.obj) : AlgebraicGeometry.Etale (chartToRepresentingScheme B S hS X T i U) := by
   let f : U ⟶ representingChart B S hS X T i :=
     ObjectProperty.homMk (CostructuredArrow.homMk (yoneda.preimage (U.obj.hom ≫ i.hom))
       (by simp [representingChart]))
@@ -349,9 +351,9 @@ public theorem isLocalizedOnAffineCharts_representedMeromorphicPresheaf
     IsLocalizedOnAffineCharts B S hS X
       (representedMeromorphicPresheaf B S hS X T hwa hfin i) := by
   intro U hU
-  have : IsAffine
+  have : AlgebraicGeometry.IsAffine
       (unop ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).op.obj (op U))) := hU
-  have : Etale (chartToRepresentingScheme B S hS X T i U) :=
+  have : AlgebraicGeometry.Etale (chartToRepresentingScheme B S hS X T i U) :=
     etale_chartToRepresentingScheme i U
   exact isLocalization_appTop_of_isPullback_of_etale
     (schemeWeaklyAssociatedPoints_representing_subset_genericPoints B S hS X T hwa i)
@@ -387,3 +389,4 @@ public theorem nonempty_meromorphicFunctionSheaf_iso_representedMeromorphicAlgeb
 end AlgebraicGeometry.Space
 
 end
+end Stacks

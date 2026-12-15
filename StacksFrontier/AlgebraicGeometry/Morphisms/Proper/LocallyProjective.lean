@@ -25,30 +25,33 @@ and a closed immersion is proper.
 * [Stacks Project, Tag 01WC](https://stacks.math.columbia.edu/tag/01WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- **Stacks Project, Tag 01WC.** A locally projective morphism is proper.
 
 Tag 01WB turns local projectivity into local H-projectivity, and a locally H-projective
 morphism is proper. -/
 @[stacks 01WC]
-theorem isProper_of_isLocallyProjective (hf : IsLocallyProjective f) : IsProper f :=
+theorem isProper_of_isLocallyProjective (hf : IsLocallyProjective f) : AlgebraicGeometry.IsProper f :=
   isProper_of_isLocallyProjectiveMorphism f
     (Stacks.LocallyProjectiveHProjective.isLocallyProjective_iff_isLocallyProjectiveMorphism.mp hf)
 
 /-- **A projective morphism is proper.** A projective morphism is locally projective, by the
 covering of the base with the single open `⊤`. -/
-theorem IsProjective.isProper (hf : IsProjective f) : IsProper f :=
+theorem IsProjective.isProper (hf : IsProjective f) : AlgebraicGeometry.IsProper f :=
   isProper_of_isLocallyProjective hf.isLocallyProjective
 
 end AlgebraicGeometry
 
 end
+end Stacks

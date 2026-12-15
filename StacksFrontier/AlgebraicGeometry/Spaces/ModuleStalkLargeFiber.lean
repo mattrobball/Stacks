@@ -184,17 +184,17 @@ variable {Z : TopCat.{u}} (x : Z)
 /-- **The comparison of rings between the fibre of a sheaf of commutative rings at the point of
 the site of opens attached to `x` and the stalk of its ring sheaf at `x` is the identification
 of the two stalks**, once the fibre is identified with the `CommRingCat`-valued stalk. -/
-theorem commRingFiberStalkHom_pointFiberStalkIso_inv
+theorem _root_.Stacks.Opens.commRingFiberStalkHom_pointFiberStalkIso_inv
     [(Opens.grothendieckTopology Z).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     (c : TopCat.Presheaf.stalk (C := CommRingCat.{u}) O.obj x) :
-    commRingFiberStalkHom x O ((pointFiberStalkIso x O.obj).inv c) =
-      (SemilinearStalk.commStalkIso O.obj x).inv c := by
-  refine ((ConcreteCategory.congr_hom (SemilinearStalk.commStalkIso O.obj x).hom_inv_id
-    (commRingFiberStalkHom x O ((pointFiberStalkIso x O.obj).inv c))).symm.trans ?_)
-  refine congrArg (SemilinearStalk.commStalkIso O.obj x).inv ?_
-  refine (ConcreteCategory.congr_hom (commRingFiberStalkHom_comp_commStalkIso x O)
-    ((pointFiberStalkIso x O.obj).inv c)).trans ?_
-  exact ConcreteCategory.congr_hom (pointFiberStalkIso x O.obj).inv_hom_id c
+    Stacks.Opens.commRingFiberStalkHom x O ((Stacks.Opens.pointFiberStalkIso x O.obj).inv c) =
+      (Stacks.SemilinearStalk.commStalkIso O.obj x).inv c := by
+  refine ((ConcreteCategory.congr_hom (Stacks.SemilinearStalk.commStalkIso O.obj x).hom_inv_id
+    (Stacks.Opens.commRingFiberStalkHom x O ((Stacks.Opens.pointFiberStalkIso x O.obj).inv c))).symm.trans ?_)
+  refine congrArg (Stacks.SemilinearStalk.commStalkIso O.obj x).inv ?_
+  refine (ConcreteCategory.congr_hom (Stacks.Opens.commRingFiberStalkHom_comp_commStalkIso x O)
+    ((Stacks.Opens.pointFiberStalkIso x O.obj).inv c)).trans ?_
+  exact ConcreteCategory.congr_hom (Stacks.Opens.pointFiberStalkIso x O.obj).inv_hom_id c
 
 variable [(Opens.grothendieckTopology Z).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   (F : _root_.SheafOfModules.{u}
@@ -204,13 +204,13 @@ variable [(Opens.grothendieckTopology Z).HasSheafCompose (forget₂ CommRingCat.
 its underlying presheaf of abelian groups**, as a module over the fibre of the structure sheaf
 at that point with scalars restricted along
 `TopologicalSpace.Opens.commRingFiberStalkHom`. -/
-def moduleStalkLargeStalkIso :
+def _root_.Stacks.Opens.moduleStalkLargeStalkIso :
     Stacks.moduleStalkLarge.{u} (pointGrothendieckTopology x) O F ≅
-      (ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x O).hom).obj
-        ((AlgebraicGeometry.SheafOfModules.stalkFunctor
+      (ModuleCat.restrictScalars.{u} (Stacks.Opens.commRingFiberStalkHom x O).hom).obj
+        ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor
           (Stacks.commRingSheafToRingSheaf O) x).obj F) :=
   Stacks.moduleStalkLargeFiberIso (pointGrothendieckTopology x) O F ≪≫
-    (moduleFiberStalkFunctorIsoOfCommRing x O).app F
+    (Stacks.Opens.moduleFiberStalkFunctorIsoOfCommRing x O).app F
 
 end Opens
 

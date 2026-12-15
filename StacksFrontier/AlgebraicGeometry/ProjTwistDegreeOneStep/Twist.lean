@@ -71,9 +71,9 @@ theorem bijective_globalSections_twistMultiplicationMap
 is surjectivity of `AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection` in every natural
 degree, the nonnegative integers being the natural ones. -/
 theorem surjective_degreeZeroToGlobalSections_of_degreeSection
-    (h : ∀ k : ℕ, Function.Surjective (degreeSection 𝒮 k))
+    (h : ∀ k : ℕ, Function.Surjective (ProjectiveSpectrum.Proj.degreeSection 𝒮 k))
     (b : ℤ) (hb : 0 ≤ b) :
-    Function.Surjective (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 b)) := by
+    Function.Surjective (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)) := by
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, b = (k : ℤ) := ⟨b.toNat, (Int.toNat_of_nonneg hb).symm⟩
   intro s
   obtain ⟨a, ha⟩ := h k s
@@ -81,10 +81,10 @@ theorem surjective_degreeZeroToGlobalSections_of_degreeSection
 
 /-- Membership in the degree-zero part of the shift `S(m)` is membership in `𝒮 n` when `m = n`. -/
 private theorem mem_twistGrading_zero_iff (𝒯 : ℕ → σ) {m : ℤ} {n : ℕ} (h : m = n) (x : S) :
-    x ∈ twistGrading (S := S) 𝒯 m 0 ↔ x ∈ 𝒯 n := by
+    x ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒯 m 0 ↔ x ∈ 𝒯 n := by
   subst h
-  change x ∈ integerGrading (S := S) 𝒯 (0 + (n : ℤ)) ↔ _
-  rw [zero_add, integerGrading_natCast]
+  change x ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒯 (0 + (n : ℤ)) ↔ _
+  rw [zero_add, ProjectiveSpectrum.Proj.integerGrading_natCast]
   exact Iff.rfl
 
 /-- **The twisted global sections of a twisting sheaf are generated in degree one, degreewise.**
@@ -95,12 +95,12 @@ finite sum `∑ aⱼ · tⱼ` with `aⱼ ∈ 𝒮 1` and `tⱼ` a global section
 theorem exists_sum_homogeneousScalar_twistingSheaf
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤)
     (hsurj : ∀ b : ℤ, 0 ≤ b →
-      Function.Surjective (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 b)))
+      Function.Surjective (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b)))
     (e d : ℤ) (hed : 0 ≤ e + d)
-    (s : twistedSectionsComponent 𝒮 (twistingSheaf 𝒮 e) ((1 : ℤ) + d)) :
+    (s : twistedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) ((1 : ℤ) + d)) :
     ∃ (r : ℕ) (a : Fin r → 𝒮 1)
-      (t : Fin r → twistedSectionsComponent 𝒮 (twistingSheaf 𝒮 e) d),
-      s = ∑ j, homogeneousScalarTwistedSections 𝒮 (twistingSheaf 𝒮 e) 1 d (a j) (t j) := by
+      (t : Fin r → twistedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) d),
+      s = ∑ j, homogeneousScalarTwistedSections 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) 1 d (a j) (t j) := by
   classical
   have hek : ((1 : ℕ) : ℤ) + (e + d) = e + ((1 : ℤ) + d) := by push_cast; ring
   have hbij' := bijective_globalSections_twistMultiplicationMap 𝒮 hgen e ((1 : ℤ) + d)
@@ -110,30 +110,30 @@ theorem exists_sum_homogeneousScalar_twistingSheaf
   obtain ⟨cv, hcv⟩ := c
   have hcmem : cv ∈ 𝒮 ((e + d).toNat + 1) :=
     (mem_twistGrading_zero_iff 𝒮 (by push_cast; omega) cv).1 hcv
-  obtain ⟨r, a, b, hsum⟩ := exists_sum_degreeOne_mul 𝒮 hgen ((e + d).toNat) hcmem
-  have hbmem : ∀ j, (b j : S) ∈ twistGrading (S := S) 𝒮 (e + d) 0 := fun j =>
+  obtain ⟨r, a, b, hsum⟩ := ProjectiveSpectrum.Proj.exists_sum_degreeOne_mul 𝒮 hgen ((e + d).toNat) hcmem
+  have hbmem : ∀ j, (b j : S) ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + d) 0 := fun j =>
     (mem_twistGrading_zero_iff 𝒮 (by omega) _).2 (b j).property
   choose t ht using fun j : Fin r => hbij.surjective
-    (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (e + d)) ⟨(b j : S), hbmem j⟩)
-  have hnat : ∀ (j : Fin r) (z : twistedSectionsComponent 𝒮 (twistingSheaf 𝒮 e) d),
+    (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + d)) ⟨(b j : S), hbmem j⟩)
+  have hnat : ∀ (j : Fin r) (z : twistedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) d),
       ((twistMultiplicationMap 𝒮 e ((1 : ℤ) + d)).val.app (op ⊤)).hom
-          (homogeneousScalarTwistedSections 𝒮 (twistingSheaf 𝒮 e) 1 d (a j) z) =
+          (homogeneousScalarTwistedSections 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) 1 d (a j) z) =
         ((twistScalarSheafMap 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j)).val.app
           (op ⊤)).hom (((twistMultiplicationMap 𝒮 e d).val.app (op ⊤)).hom z) := fun j z =>
     congrArg
-      (fun F : twistSheafOfModules 𝒮 (twistingSheaf 𝒮 e) d ⟶
-          twistingSheaf 𝒮 (e + ((1 : ℤ) + d)) => (F.val.app (op ⊤)).hom z)
+      (fun F : ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) d ⟶
+          ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (e + ((1 : ℤ) + d)) => (F.val.app (op ⊤)).hom z)
       (mul_comp_twistMultiplicationMap 𝒮 e 1 d ((1 : ℤ) + d) rfl hek (a j))
   have hmul : ∀ j : Fin r,
       ((twistScalarSheafMap 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j)).val.app (op ⊤)).hom
-          (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (e + d))
+          (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + d))
             ⟨(b j : S), hbmem j⟩) =
-        degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))
+        degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))
           ⟨(a j : S) * (b j : S),
             homogeneousMul_mem_twistGrading 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j) 0
               (b j : S) (hbmem j)⟩ := fun j =>
     ProjStalkGlobalSections.degreeZeroToGlobalSections_naturality 𝒮
-      (twistGrading (S := S) 𝒮 (e + d)) (twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + d)) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))
       (LinearMap.mul S S (a j : S))
       (homogeneousMul_mem_twistGrading 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j))
       ⟨(b j : S), hbmem j⟩
@@ -141,20 +141,20 @@ theorem exists_sum_homogeneousScalar_twistingSheaf
   refine Eq.trans ?_ (map_sum
     ((twistMultiplicationMap 𝒮 e ((1 : ℤ) + d)).val.app (op ⊤)).hom
     (fun j : Fin r =>
-      homogeneousScalarTwistedSections 𝒮 (twistingSheaf 𝒮 e) 1 d (a j) (t j))
+      homogeneousScalarTwistedSections 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) 1 d (a j) (t j))
     Finset.univ).symm
   refine Eq.trans ?_ (Finset.sum_congr rfl fun j _ =>
     ((hnat j (t j)).trans ((congrArg
       (fun z => ((twistScalarSheafMap 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek
         (a j)).val.app (op ⊤)).hom z) (ht j)).trans (hmul j))).symm)
   refine Eq.trans (congrArg
-    (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))) ?_)
+    (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)))) ?_)
     (map_sum (degreeZeroToGlobalSections 𝒮
-      (twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d))))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d))))
       (fun j : Fin r => (⟨(a j : S) * (b j : S),
         homogeneousMul_mem_twistGrading 𝒮 1 (e + d) (e + ((1 : ℤ) + d)) hek (a j) 0
           (b j : S) (hbmem j)⟩ :
-        twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)) 0)) Finset.univ)
+        ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + ((1 : ℤ) + d)) 0)) Finset.univ)
   exact Subtype.ext (hsum.trans (by simp))
 
 end Stacks.AlgebraicGeometry.ProjTwistDegreeOneStep

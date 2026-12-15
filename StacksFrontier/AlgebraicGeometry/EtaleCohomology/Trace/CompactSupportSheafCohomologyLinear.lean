@@ -86,7 +86,7 @@ theorem rightDerivedFunctorPlus_linear_of_functorLinear (F : C ⥤ D) [F.Additiv
   have : Functor.Linear R F.mapHomotopyCategoryPlus :=
     functorLinear_of_map_smul_id R _ (HomotopyCategory.Plus.ι D) fun _ a =>
       (Functor.linear_iff (R := R) (F.mapHomotopyCategory (.up ℤ))).mp inferInstance _ a
-  exact Functor.linear_of_isRightDerivedFunctor R (HomotopyCategory.Plus.quasiIso C)
+  exact CategoryTheory.Functor.linear_of_isRightDerivedFunctor R (HomotopyCategory.Plus.quasiIso C)
     F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith
 
 /-- **The homology functors of `D⁺(C)` are `R`-linear.** -/
@@ -131,7 +131,7 @@ theorem sheafSingleComplex_functorLinear {X : Scheme.{u}} :
   · exact (HomologicalComplex.isZero_single_obj_X _ _ _ _ h).eq_of_src _ _
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 omit [Fintype k] in
 /-- **`RΓ_c(X_k̄, -)` is `Λ`-linear.** -/

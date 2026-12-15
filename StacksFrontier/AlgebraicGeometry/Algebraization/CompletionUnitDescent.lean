@@ -95,10 +95,10 @@ same Stacks 05E9 input, local cohomology at `𝔪` being `I`-power torsion — a
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 
@@ -229,15 +229,15 @@ public theorem isIso_derivedExtensionUnit_of_derivedPowerTorsion (I : Ideal A) (
   let : (ModuleCat.extendScalars.{u, u, u} (algebraMap A B)).Additive :=
     (ModuleCat.extendScalars.{u, u, u} (algebraMap A B)).additive_of_preserves_binary_products
   set adjM := ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap A B) with hadjM
-  have h1 : IsIso (adjM.mapDerivedCategory.unit.app X) :=
+  have h1 : IsIso ((CategoryTheory.Adjunction.mapDerivedCategory adjM).unit.app X) :=
     Dualizing.PowerTorsionBaseChange.mapDerivedAdjunction_unit_isIso adjM X fun i =>
       Dualizing.PowerTorsionBaseChange.extendRestrictScalars_unit_isIso_of_powerTorsion.{u, u, u}
         A B I hflat hquot _ (hX i)
-  have htr := Adjunction.unit_leftAdjointUniq_hom_app adjM.mapDerivedCategory
+  have htr := Adjunction.unit_leftAdjointUniq_hom_app (CategoryTheory.Adjunction.mapDerivedCategory adjM)
     (derivedExtendRestrictAdjunction A B) X
   rw [← htr]
   have h2 : IsIso ((derivedRestrictScalarsFunctor A B).map
-      ((Adjunction.leftAdjointUniq adjM.mapDerivedCategory
+      ((Adjunction.leftAdjointUniq (CategoryTheory.Adjunction.mapDerivedCategory adjM)
         (derivedExtendRestrictAdjunction A B)).hom.app X)) :=
     inferInstance
   exact IsIso.comp_isIso' h1 h2

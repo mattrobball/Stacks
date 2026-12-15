@@ -28,6 +28,7 @@ which is why the faces and degeneracies of `dec X` are those of `X` with their i
 and why `σ 0` of `X`, which no index shift reaches, is available as an extra degeneracy.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -37,12 +38,13 @@ open scoped Simplicial
 universe v u
 
 namespace SimplexCategory
+open scoped _root_.SimplexCategory
 
 /-- The functor `⦋n⦌ ↦ ⦋n + 1⦌` which adds a new initial vertex: a monotone map `f` is sent to
 the monotone map fixing the new vertex `0` and acting by `f`, shifted by one, elsewhere. -/
 public def shift : SimplexCategory ⥤ SimplexCategory where
   obj n := .mk (n.len + 1)
-  map {n m} f := Hom.mk
+  map {n m} f := _root_.SimplexCategory.Hom.mk
     { toFun := Fin.cases 0 fun i => (f.toOrderHom i).succ
       monotone' := by
         intro i j hij
@@ -69,10 +71,10 @@ public lemma shift_map_apply_succ {n m : SimplexCategory} (f : n ⟶ m)
     (shift.map f).toOrderHom i.succ = (f.toOrderHom i).succ := rfl
 
 private lemma δ_toOrderHom_apply {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) :
-    (δ i).toOrderHom j = i.succAbove j := rfl
+    (_root_.SimplexCategory.δ i).toOrderHom j = i.succAbove j := rfl
 
 private lemma σ_toOrderHom_apply {n : ℕ} (i : Fin (n + 1)) (j : Fin (n + 2)) :
-    (σ i).toOrderHom j = i.predAbove j := rfl
+    (_root_.SimplexCategory.σ i).toOrderHom j = i.predAbove j := rfl
 
 /-- A map `shift.obj n ⟶ shift.obj m` fixing `0` and acting by `f`, shifted by one, elsewhere
 is `shift.map f`. -/
@@ -84,16 +86,16 @@ private lemma shift_map_eq_of_apply {n m : SimplexCategory} (f : n ⟶ m)
   · exact h₀.symm
   · exact (h a).symm
 
-public lemma shift_map_δ {n : ℕ} (i : Fin (n + 2)) : shift.map (δ i) = δ i.succ :=
+public lemma shift_map_δ {n : ℕ} (i : Fin (n + 2)) : shift.map (_root_.SimplexCategory.δ i) = _root_.SimplexCategory.δ i.succ :=
   shift_map_eq_of_apply _ _ (Fin.succ_succAbove_zero i)
     (Fin.succ_succAbove_succ i)
 
-public lemma shift_map_σ {n : ℕ} (i : Fin (n + 1)) : shift.map (σ i) = σ i.succ :=
+public lemma shift_map_σ {n : ℕ} (i : Fin (n + 1)) : shift.map (_root_.SimplexCategory.σ i) = _root_.SimplexCategory.σ i.succ :=
   shift_map_eq_of_apply _ _ (Fin.predAbove_right_zero (i := i.succ))
     (Fin.succ_predAbove_succ i)
 
 /-- The zeroth face as a morphism `n ⟶ shift.obj n`, for an arbitrary object. -/
-public abbrev δ₀ (n : SimplexCategory) : n ⟶ shift.obj n := δ (n := n.len) 0
+public abbrev δ₀ (n : SimplexCategory) : n ⟶ shift.obj n := _root_.SimplexCategory.δ (n := n.len) 0
 
 public lemma δ₀_toOrderHom_apply (n : SimplexCategory) (i : Fin (n.len + 1)) :
     (δ₀ n).toOrderHom i = i.succ :=
@@ -109,26 +111,27 @@ public lemma δ₀_comp_shift_map {n m : SimplexCategory} (f : n ⟶ m) :
 /-- The new initial vertex is a natural transformation from the constant functor `⦋0⦌`
 to `shift`. -/
 public lemma const_zero_comp_shift_map {n m : SimplexCategory} (f : n ⟶ m) :
-    const ⦋0⦌ (shift.obj n) 0 ≫ shift.map f = const ⦋0⦌ (shift.obj m) 0 := by
-  rw [const_comp, shift_map_apply_zero]
+    _root_.SimplexCategory.const ⦋0⦌ (shift.obj n) 0 ≫ shift.map f = _root_.SimplexCategory.const ⦋0⦌ (shift.obj m) 0 := by
+  rw [_root_.SimplexCategory.const_comp, shift_map_apply_zero]
 
 /-- Precomposing a constant morphism with anything is constant. -/
 public lemma comp_const {x y z : SimplexCategory} (f : x ⟶ y) (i : Fin (z.len + 1)) :
-    f ≫ const y z i = const x z i := by
+    f ≫ _root_.SimplexCategory.const y z i = _root_.SimplexCategory.const x z i := by
   ext j : 3
   simp
 
-public lemma const_zero_eq_δ_one : const ⦋0⦌ ⦋1⦌ 0 = δ 1 := by
-  apply Hom.ext_zero_left
-  simp [δ]
+public lemma const_zero_eq_δ_one : _root_.SimplexCategory.const ⦋0⦌ ⦋1⦌ 0 = _root_.SimplexCategory.δ 1 := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left
+  simp [_root_.SimplexCategory.δ]
 
-public lemma const_one_eq_δ_zero : const ⦋0⦌ ⦋1⦌ 1 = δ 0 := by
-  apply Hom.ext_zero_left
-  simp [δ]
+public lemma const_one_eq_δ_zero : _root_.SimplexCategory.const ⦋0⦌ ⦋1⦌ 1 = _root_.SimplexCategory.δ 0 := by
+  apply _root_.SimplexCategory.Hom.ext_zero_left
+  simp [_root_.SimplexCategory.δ]
 
 end SimplexCategory
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -151,7 +154,7 @@ public lemma dec_σ (X : SimplicialObject C) {n : ℕ} (i : Fin (n + 1)) :
   rfl
 
 /-- The augmentation of the décalage over `X _⦋0⦌`, restriction along the new initial vertex. -/
-public def decAug (X : SimplicialObject C) : dec X ⟶ (const C).obj (X _⦋0⦌) where
+public def decAug (X : SimplicialObject C) : dec X ⟶ (CategoryTheory.SimplicialObject.const C).obj (X _⦋0⦌) where
   app n := X.map (SimplexCategory.const ⦋0⦌ (SimplexCategory.shift.obj n.unop) 0).op
   naturality n m f := by
     dsimp only [dec, Functor.comp_map, Functor.op_map]
@@ -215,3 +218,4 @@ public lemma decδ₀_app (X : SimplicialObject C) (n : ℕ) :
 end CategoryTheory.SimplicialObject
 
 end
+end Stacks

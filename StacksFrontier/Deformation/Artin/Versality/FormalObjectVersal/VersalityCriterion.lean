@@ -37,9 +37,10 @@ predeformation category realized by compatible restrictions
 (`Deformation.Artin.liftsAtResiduePoint_iff_isVersal_of_restrictions`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -71,7 +72,7 @@ public theorem liftsAtResiduePoint_iff_isVersal
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (U : Over S) (x : F)
     (hx : (p ⋙ Over.post B.inclusion).obj x = U)
     (u₀ : U.left)
@@ -294,7 +295,7 @@ public theorem isVersalAt_iff_isVersal
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (U : Over S) (x : F)
     (hx : (p ⋙ Over.post B.inclusion).obj x = U)
     (u₀ : U.left)
@@ -354,7 +355,7 @@ realizing `η`. -/
 public theorem liftsAtResiduePoint_iff_isVersal_of_restrictions
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     {iΛ : Spec (.of Λ) ⟶ S} {x₀ : F}
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
@@ -428,3 +429,4 @@ public theorem liftsAtResiduePoint_iff_isVersal_of_restrictions
 end Deformation.Artin
 
 end
+end Stacks

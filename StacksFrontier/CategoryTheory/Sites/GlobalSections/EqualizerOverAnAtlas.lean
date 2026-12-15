@@ -53,13 +53,15 @@ of that fibre product, available because the morphisms of the site are morphisms
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Presheaf
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {J : CategoryTheory.GrothendieckTopology C}
 
 /-- The value at an object `U` of a global section of a presheaf of sets, in the sense of
 Stacks 06UN: a global section is a compatible family of sections by
@@ -101,12 +103,12 @@ This is where the factorization property of the pair is used: compatibility quan
 *all* pairs of morphisms into `U`, and each such pair comes from `a, b`. -/
 theorem isCompatible_const_of_eq (hrel : FactorsPairs a b) {x : F.obj (op U)}
     (hx : F.map a.op x = F.map b.op x) :
-    FamilyOfElementsOnObjects.IsCompatible (F := F) (Y := fun _ : Unit => U) (fun _ => x) := by
+    CategoryTheory.Presheaf.FamilyOfElementsOnObjects.IsCompatible (F := F) (Y := fun _ : Unit => U) (fun _ => x) := by
   intro Z _ _ f g
   obtain ⟨h, rfl, rfl⟩ := hrel Z f g
-  simp only [op_comp, Functor.map_comp_apply, hx]
+  simp only [CategoryTheory.op_comp, CategoryTheory.Functor.map_comp_apply, hx]
 
-variable (hF : IsSheaf J F) (hU : J.CoversTop (fun _ : Unit => U))
+variable (hF : CategoryTheory.Presheaf.IsSheaf J F) (hU : J.CoversTop (fun _ : Unit => U))
 
 include hF hU
 
@@ -124,7 +126,7 @@ theorem exists_globalSectionsEval_eq (hrel : FactorsPairs a b) (x : F.obj (op U)
   refine ⟨(globalSectionsEquivSections F).symm
     ((isCompatible_const_of_eq F hrel hx).section_ hU hF), ?_⟩
   rw [globalSectionsEval_def, Equiv.apply_symm_apply]
-  exact FamilyOfElementsOnObjects.IsCompatible.section_apply _ hU hF ()
+  exact CategoryTheory.Presheaf.FamilyOfElementsOnObjects.IsCompatible.section_apply _ hU hF ()
 
 /-- **Global sections as an equalizer over a single covering object.** For a sheaf of sets `F`
 on a site `(C, J)`, an object `U` whose one-element family covers the final object, and a pair
@@ -153,3 +155,4 @@ noncomputable def globalSectionsEquivEqualizer (hrel : FactorsPairs a b) :
 end
 
 end CategoryTheory.Presheaf
+end Stacks

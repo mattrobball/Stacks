@@ -42,10 +42,11 @@ the case of Stacks 05Y7 in which everything is an object of the site, and Stacks
 algebraic spaces by base change to a representable base.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u v w u'
 
@@ -53,7 +54,7 @@ namespace AlgebraicGeometry.RelativeHomAffineTarget
 
 open MonoidalCategory CartesianMonoidalCategory
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-! ### From the slice to the relative morphism functor of Stacks 05Y2 -/
 
@@ -64,14 +65,14 @@ computed in presheaves. -/
 private noncomputable def relativeMorphismYonedaEquiv
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {T Z X Q : BigFppfOver B S hS} (z : Z ⟶ Q) (x : X ⟶ Q) :
-    (Σ a : T ⟶ Q, {b : pullback a z ⟶ X // b ≫ x = pullback.snd a z ≫ z}) ≃
+    (Σ a : T ⟶ Q, {b : Limits.pullback a z ⟶ X // b ≫ x = pullback.snd a z ≫ z}) ≃
       Space.RelativeMorphism B S hS (yoneda.obj Z) (yoneda.obj X)
         (yoneda.obj Q) (yoneda.map z) (yoneda.map x) (yoneda.obj T) :=
   by
   let e :
-      (Σ a : T ⟶ Q, {b : pullback a z ⟶ X // b ≫ x = pullback.snd a z ≫ z}) ≃
+      (Σ a : T ⟶ Q, {b : Limits.pullback a z ⟶ X // b ≫ x = pullback.snd a z ≫ z}) ≃
       (Σ a : yoneda.obj T ⟶ yoneda.obj Q,
-        {b : pullback a (yoneda.map z) ⟶ yoneda.obj X //
+        {b : Limits.pullback a (yoneda.map z) ⟶ yoneda.obj X //
           b ≫ yoneda.map x = pullback.snd a (yoneda.map z) ≫ yoneda.map z}) :=
     Equiv.sigmaCongr (Functor.FullyFaithful.ofFullyFaithful yoneda).homEquiv
       (fun a => pullbackHomEquiv yoneda a z x)
@@ -88,7 +89,7 @@ changing the second. -/
 private lemma relativeMorphismYonedaEquiv_natural
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {T T' Z X Q : BigFppfOver B S hS} (a : T ⟶ Q) (z : Z ⟶ Q)
-    (x : X ⟶ Q) (t : T' ⟶ T) (b : pullback a z ⟶ X)
+    (x : X ⟶ Q) (t : T' ⟶ T) (b : Limits.pullback a z ⟶ X)
     (hb : b ≫ x = pullback.snd a z ≫ z) :
     relativeMorphismYonedaEquiv B S hS z x
       ⟨t ≫ a, pullback.map (t ≫ a) z a z t (𝟙 Z) (𝟙 Q) (by simp) (by simp) ≫ b,
@@ -286,7 +287,7 @@ with `s ≫ z = z'`, the base change `T ×_{a, Q} Z'` maps to `T ×_{a, Q} Z`, b
 component. -/
 noncomputable def relativeMorphismSourceComparison (z : Z ⟶ Q) (z' : Z' ⟶ Q) (s : Z' ⟶ Z)
     (hs : s ≫ z = z')
-    {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : T ⟶ Q) : pullback a z' ⟶ pullback a z :=
+    {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : T ⟶ Q) : Limits.pullback a z' ⟶ Limits.pullback a z :=
   pullback.lift (pullback.fst a z') (pullback.snd a z' ≫ s)
     (by rw [Category.assoc, hs]; exact pullback.condition)
 
@@ -311,7 +312,7 @@ theorem relativeMorphismSourceComparison_snd (z : Z ⟶ Q) (z' : Z' ⟶ Q) (s : 
 that factors through it only up to a given equality. -/
 noncomputable def relativeMorphismBaseComparison (z' : Z' ⟶ Q)
     {T U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {a : U ⟶ Q} {b : T ⟶ Q} (t : U ⟶ T) (hab : a = t ≫ b) : pullback a z' ⟶ pullback b z' :=
+    {a : U ⟶ Q} {b : T ⟶ Q} (t : U ⟶ T) (hab : a = t ≫ b) : Limits.pullback a z' ⟶ Limits.pullback b z' :=
   pullback.lift (pullback.fst a z' ≫ t) (pullback.snd a z')
     (by rw [Category.assoc, ← hab]; exact pullback.condition)
 
@@ -474,7 +475,7 @@ theorem isAlgebraicSpace_relativeHom_of_isFiniteLocallyFree_of_fibreSections
     let : ∀ i, IsAffine (Y i) := hYaff
     exact isSeparated_of_coproduct_affine Y eV
   have hQ' : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
-  have hX' : IsAlgebraicSpace B S hS (pullback ξ x) :=
+  have hX' : IsAlgebraicSpace B S hS (Limits.pullback ξ x) :=
     isAlgebraicSpace_pullback B S hS ξ x hQ' hX hQ
   -- the base change of `z` is represented by an object of the site, finite locally free over `V`
   have hrep : yoneda.relativelyRepresentable
@@ -512,7 +513,7 @@ theorem isAlgebraicSpace_relativeHom_of_isFiniteLocallyFree_of_fibreSections
       hξetale' hξsurj').mp hz).2
   -- the reduction on the target over the representable base `h_V`
   obtain ⟨U, c, J, Yt, eU, hcsurj, hcetale, hYtaff, -⟩ :=
-    exists_etale_surjective_coproduct_affine_cover B S hS (pullback ξ x) hX'
+    exists_etale_surjective_coproduct_affine_cover B S hS (Limits.pullback ξ x) hX'
   have hU : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   set u : U ⟶ V := yoneda.preimage (c ≫ pullback.fst ξ x) with hudef
   have hu : yoneda.map u = c ≫ pullback.fst ξ x := yoneda.map_preimage _
@@ -521,32 +522,32 @@ theorem isAlgebraicSpace_relativeHom_of_isFiniteLocallyFree_of_fibreSections
         (yoneda.map p) (yoneda.map u) hW hU hQ') :=
     isAlgebraicSpace_relativeHom_of_coproductAffine B S hS W U V p u hpflf hVsep Yt hYtaff eU
   have hbc : IsAlgebraicSpace B S hS
-      (relativeHomData B S hS (yoneda.obj W) (pullback ξ x) (yoneda.obj V)
+      (relativeHomData B S hS (yoneda.obj W) (Limits.pullback ξ x) (yoneda.obj V)
         (yoneda.map p) (pullback.fst ξ x) hW hX' hQ').functor :=
     isAlgebraicSpace_relativeHom_of_etaleSurjectiveTarget
       (X' := (⟨yoneda.obj U, hU⟩ : AlgebraicSpaces B S hS))
-      (X := (⟨pullback ξ x, hX'⟩ : AlgebraicSpaces B S hS))
+      (X := (⟨Limits.pullback ξ x, hX'⟩ : AlgebraicSpaces B S hS))
       (Z := (⟨yoneda.obj W, hW⟩ : AlgebraicSpaces B S hS))
       (Q := (⟨yoneda.obj V, hQ'⟩ : AlgebraicSpaces B S hS))
       (x' := ObjectProperty.homMk (yoneda.map u)) (x := ObjectProperty.homMk (pullback.fst ξ x))
       (z := ObjectProperty.homMk (yoneda.map p))
       (relativeHomData B S hS (yoneda.obj W) (yoneda.obj U) (yoneda.obj V)
         (yoneda.map p) (yoneda.map u) hW hU hQ')
-      (relativeHomData B S hS (yoneda.obj W) (pullback ξ x) (yoneda.obj V)
+      (relativeHomData B S hS (yoneda.obj W) (Limits.pullback ξ x) (yoneda.obj V)
         (yoneda.map p) (pullback.fst ξ x) hW hX' hQ')
       (ObjectProperty.homMk c) hu.symm
       (isEtale_of_presheaf_etale B S hS hcetale)
       (isSurjective_of_presheafSurjective B S hS c hcsurj) hzW
       (h05XR (⟨yoneda.obj U, hU⟩ : AlgebraicSpaces B S hS)
-        (⟨pullback ξ x, hX'⟩ : AlgebraicSpaces B S hS)
+        (⟨Limits.pullback ξ x, hX'⟩ : AlgebraicSpaces B S hS)
         (⟨yoneda.obj W, hW⟩ : AlgebraicSpaces B S hS)
         (⟨yoneda.obj V, hQ'⟩ : AlgebraicSpaces B S hS)
         (ObjectProperty.homMk c) (ObjectProperty.homMk (yoneda.map p)))
-      (isSheaf_relativeHom B S hS (yoneda.obj W) (pullback ξ x) (yoneda.obj V)
+      (isSheaf_relativeHom B S hS (yoneda.obj W) (Limits.pullback ξ x) (yoneda.obj V)
         (yoneda.map p) (pullback.fst ξ x) hW hX' hQ') hchart
   -- transport the source along the identification of `Z_V` with `h_W`, and descend
   set H := relativeHomData B S hS Z X Q z x hZ hX hQ with hHdef
-  set H' := (relativeHomData B S hS (yoneda.obj W) (pullback ξ x) (yoneda.obj V)
+  set H' := (relativeHomData B S hS (yoneda.obj W) (Limits.pullback ξ x) (yoneda.obj V)
     (yoneda.map p) (pullback.fst ξ x) hW hX' hQ').ofSourceIso sq.flip.isoPullback
     sq.flip.isoPullback_hom_fst with hH'def
   have hbcs : (MorphismProperty.inverseImage
@@ -580,3 +581,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

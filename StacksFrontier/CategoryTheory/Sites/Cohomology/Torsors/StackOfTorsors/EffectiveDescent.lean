@@ -14,9 +14,10 @@ The presheaf glued from a descent datum for `p : 𝒢-Torsors ⥤ C` is a sheaf
 (Stacks 04UK).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t w v u
 
@@ -66,7 +67,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- **Glueing sections of the presheaf glued from a descent datum.** A family of sections
@@ -180,7 +181,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- **The presheaf glued from a descent datum is a sheaf on the localized site `C/U`.** A
@@ -276,7 +277,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- The action of `𝒢` on the sections of the presheaf glued from a descent datum: a section of
@@ -433,7 +434,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- **Being the matching family spread out from a section of a member of the descent datum.**
@@ -539,7 +540,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- Two elements of the total space of the glued torsor with the same base component whose
@@ -599,7 +600,7 @@ theorem projection_effectiveDescent {U : C} {I : Type s} (V : I → C) (f : ∀ 
     (hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j)
     (hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j)
     (hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k)
-    (D : Functor.DescentDatum (projection : Torsors.{max u v s t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+    (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{max u v s t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
       Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃) :
     D.IsEffective := by
   have hspread : ∀ (i : I) (Z : Cᵒᵖ) (p : (D.x i).Total Z),
@@ -717,7 +718,7 @@ over the site `(C, J)`: it is fibred in groupoids, its `Isom` presheaves are she
 descent datum relative to a covering family is effective. -/
 @[stacks 04UK, sga "3 IV 4.5.13" "special case"]
 theorem projection_isStackInGroupoids :
-    Functor.IsStackInGroupoids.{s} (projection : Torsors.{max u v s t} 𝒢 ⥤ C) J where
+    CategoryTheory.Functor.IsStackInGroupoids.{s} (projection : Torsors.{max u v s t} 𝒢 ⥤ C) J where
   isFiberedInGroupoids := projection_isFiberedInGroupoids
   isom_isSheaf := by
     intro W x y hx hy I V f hf Vij pr₁ pr₂ hVij xr yr xrij yrij
@@ -730,3 +731,4 @@ theorem projection_isStackInGroupoids :
 end SheafOfGroups.Torsors
 
 end
+end Stacks

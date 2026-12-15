@@ -36,49 +36,51 @@ stronger statement, so nothing beyond the inclusion of étale in smooth morphism
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ring of global sections of an affine regular scheme is a regular ring. -/
-private theorem isRegularRing_of_isRegular {X : Scheme.{u}} [IsAffine X] (h : IsRegular X) :
+private theorem isRegularRing_of_isRegular {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (h : IsRegular X) :
     IsRegularRing Γ(X, ⊤) :=
   (isLocally_iff_forall_affineOpens CommRing.isRegularRing_propertyIsLocal X).mp h
-    ⟨⊤, isAffineOpen_top X⟩
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
 
 /-- An affine scheme whose ring of global sections is regular is regular. -/
-private theorem isRegular_of_isRegularRing {X : Scheme.{u}} [IsAffine X]
+private theorem isRegular_of_isRegularRing {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (h : IsRegularRing Γ(X, ⊤)) : IsRegular X := fun _ =>
-  ⟨⟨⊤, isAffineOpen_top X⟩, trivial, h⟩
+  ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩, trivial, h⟩
 
 /-- **Stacks Project, Tag 036D.** Regularity of schemes is local for the smooth
 precoverage. -/
 @[stacks 036D]
 instance isRegular_isLocal_smooth :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsRegular X)
-      (Scheme.precoverage @Smooth) := by
-  have : ObjectProperty.IsLocal (fun X : Scheme.{u} => IsRegular X)
-      Scheme.zariskiPrecoverage :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X)
+      (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth) := by
+  have : ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X)
+      AlgebraicGeometry.Scheme.zariskiPrecoverage :=
     isLocally_isLocal_zariski CommRing.isRegularRing_propertyIsLocal
-  refine isLocal_smoothPrecoverage_of_affine (fun X : Scheme.{u} => IsRegular X) ?_ ?_
+  refine isLocal_smoothPrecoverage_of_affine (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X) ?_ ?_
   · intro X S hX hS f hsm hSreg
-    let : IsAffine X := hX
-    let : IsAffine S := hS
+    let : AlgebraicGeometry.IsAffine X := hX
+    let : AlgebraicGeometry.IsAffine S := hS
     have hmap : (f.appTop).hom.Smooth := by
-      simpa [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE] using
-        hsm.smooth_appLE (isAffineOpen_top S) (isAffineOpen_top X) le_rfl
+      simpa [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
+        hsm.smooth_appLE (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_rfl
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appTop).hom.toAlgebra
     let : Algebra.Smooth Γ(S, ⊤) Γ(X, ⊤) := RingHom.smooth_algebraMap.mp hmap
     let : IsRegularRing Γ(S, ⊤) := isRegularRing_of_isRegular hSreg
     exact isRegular_of_isRegularRing (Algebra.isRegularRing_of_smooth Γ(S, ⊤) Γ(X, ⊤))
   · intro X S hX hS f hsm hsurj hXreg
-    let : IsAffine X := hX
-    let : IsAffine S := hS
-    let : Smooth f := hsm
+    let : AlgebraicGeometry.IsAffine X := hX
+    let : AlgebraicGeometry.IsAffine S := hS
+    let : AlgebraicGeometry.Smooth f := hsm
     have hff : (f.appTop).hom.FaithfullyFlat :=
-      (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨inferInstance, hsurj⟩
+      (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨inferInstance, hsurj⟩
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appTop).hom.toAlgebra
     let : Module.FaithfullyFlat Γ(S, ⊤) Γ(X, ⊤) := by
       rw [← RingHom.faithfullyFlat_algebraMap_iff]
@@ -87,14 +89,15 @@ instance isRegular_isLocal_smooth :
     exact isRegular_of_isRegularRing (IsRegularRing.of_faithfullyFlat Γ(X, ⊤))
 
 /-- Every étale morphism of schemes is smooth. -/
-private theorem etale_le_smooth : (@Etale.{u} : MorphismProperty Scheme.{u}) ≤ @Smooth :=
-  fun _ _ f hf => by let : Etale f := hf; infer_instance
+private theorem etale_le_smooth : (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ @AlgebraicGeometry.Smooth :=
+  fun _ _ f hf => by let : AlgebraicGeometry.Etale f := hf; infer_instance
 
 /-- Regularity of schemes is local for the étale precoverage: a scheme is regular if and only
 if the members of an étale covering family are. Locality for a coarser precoverage is the
 stronger statement, so this follows from the smooth case. -/
 instance isRegular_isLocal_etale :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsRegular X) Scheme.etalePrecoverage :=
-  ObjectProperty.IsLocal.of_le (Scheme.precoverage_mono etale_le_smooth)
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X) AlgebraicGeometry.Scheme.etalePrecoverage :=
+  ObjectProperty.IsLocal.of_le (AlgebraicGeometry.Scheme.precoverage_mono etale_le_smooth)
 
 end AlgebraicGeometry
+end Stacks

@@ -81,17 +81,18 @@ unconditional version is `AlgebraicGeometry.BigFppfOver.associatedSheafFunctorUn
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-  (hS : S.size < cutoff τ B)
+variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : AlgebraicGeometry.Scheme.{u})
+  (hS : (Scheme.size S) < cutoff τ B)
 
 /-! ### Clause (1), uniform in `τ` -/
 
@@ -122,35 +123,35 @@ public theorem overStructureSheaf_obj :
 
 /-- At `τ = zariski` the uniform structure sheaf is
 `AlgebraicGeometry.BigZariskiOver.structureSheaf`. -/
-public theorem overStructureSheaf_zariski (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public theorem overStructureSheaf_zariski (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     overStructureSheaf .zariski B S hS = BigZariskiOver.structureSheaf B S hS :=
   rfl
 
 /-- At `τ = etale` the uniform structure sheaf is
 `AlgebraicGeometry.BigEtaleOver.structureSheaf`. -/
-public theorem overStructureSheaf_etale (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem overStructureSheaf_etale (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     overStructureSheaf .etale B S hS = BigEtaleOver.structureSheaf B S hS :=
   rfl
 
 /-- At `τ = smooth` the uniform structure sheaf is
 `AlgebraicGeometry.BigSmoothOver.structureSheaf`. -/
-public theorem overStructureSheaf_smooth (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) :
+public theorem overStructureSheaf_smooth (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (Scheme.size S) < B.cutoff) :
     overStructureSheaf .smooth B S hS = BigSmoothOver.structureSheaf B S hS :=
   rfl
 
 /-- At `τ = syntomic` the uniform structure sheaf is
 `AlgebraicGeometry.BigSyntomicOver.structureSheaf`. -/
-public theorem overStructureSheaf_syntomic (B : BigSyntomicSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) :
+public theorem overStructureSheaf_syntomic (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (Scheme.size S) < B.cutoff) :
     overStructureSheaf .syntomic B S hS = BigSyntomicOver.structureSheaf B S hS :=
   rfl
 
 /-- At `τ = fppf` the uniform structure sheaf is
 `AlgebraicGeometry.BigFppfOver.structureSheaf`. -/
-public theorem overStructureSheaf_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem overStructureSheaf_fppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     overStructureSheaf .fppf B S hS = BigFppfOver.structureSheaf B S hS :=
   rfl
@@ -193,9 +194,10 @@ are the global sections of the pullback of `F` to `T`. -/
 public theorem overAssociatedModule_presheaf_obj (T : (Over (base B S hS))ᵒᵖ) :
     (overAssociatedModule τ B S hS F).val.presheaf.obj T =
       AddCommGrpCat.of
-        Γ((Scheme.Modules.pullback ((overToSlice τ B S hS).obj T.unop).hom).obj F, ⊤) :=
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback ((overToSlice τ B S hS).obj T.unop).hom).obj F, ⊤) :=
   rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

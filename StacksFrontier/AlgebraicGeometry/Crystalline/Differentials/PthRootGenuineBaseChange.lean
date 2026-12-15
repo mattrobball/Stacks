@@ -37,6 +37,7 @@ own completion (`Crystalline.CompletedLevels.bijective_of_bijective_mapAddHom`).
 * [Stacks Project, Lemma 60.19.1, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,9 +47,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -80,7 +81,7 @@ theorem pow_nsmul_tensor_eq_zero_right {R : Type*} [CommRing R] {X Y : Type*} [A
 
 /-- `pⁿ` kills the level `pⁿ` of a module. -/
 theorem pow_nsmul_levelModule_eq_zero {R : Type*} [CommRing R] (p n : ℕ) {X : Type*}
-    [AddCommGroup X] [Module R X] (x : X ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) :
+    [AddCommGroup X] [Module R X] (x : X ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) :
     (p ^ n : ℕ) • x = 0 := by
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
@@ -92,19 +93,19 @@ theorem bijective_baseChangeValues_of_levels {R S : Type*} [CommRing R] [CommRin
     (p : ℕ) (N : Type*) [AddCommGroup N] [Module R N] (X Y : Type*) [AddCommGroup X] [Module R X]
     [AddCommGroup Y] [Module S Y] (g : X →ₛₗ[algebraMap R S] Y)
     (hlev : ∀ n : ℕ, Function.Bijective (Connection.baseChangeValues
-      (M := N ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R N)) g)) :
+      (M := N ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R N)) g)) :
     Function.Bijective (CompletedConnection.baseChangeValues p R S N
-      (AdicCompletion (pAdicIdeal (A := R) p) X) (AdicCompletion (pAdicIdeal (A := S) p) Y)
+      (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) (AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) Y)
       (adicCompletionMapₛₗ g (CompletedConnection.pAdicIdeal_map_le p R S))) := by
   refine adicCompletionMapₛₗ_bijective _ _ (fun n ↦ ?_)
-  set e₁ := (levelTensorEquiv (pAdicIdeal (A := S) p) n
+  set e₁ := (levelTensorEquiv (DividedPowers.pAdicIdeal (A := S) p) n
     (CompletedConnection.baseChangeCarrier p R S N) Y
     (CompletedConnection.pAdicIdeal_fg p S)).trans
     (TensorProduct.congr (baseChangeCarrierLevelEquiv p n N) (LinearEquiv.refl _ _)) with he₁
-  set e₂ := levelTensorEquiv (pAdicIdeal (A := R) p) n N X
+  set e₂ := levelTensorEquiv (DividedPowers.pAdicIdeal (A := R) p) n N X
     (CompletedConnection.pAdicIdeal_fg p R) with he₂
   have hfac : (e₁ ∘ (adicQuotientMap (CompletedConnection.baseChangeTensor p R S N
-      (AdicCompletion (pAdicIdeal (A := R) p) X) (AdicCompletion (pAdicIdeal (A := S) p) Y)
+      (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) (AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) Y)
       (adicCompletionMapₛₗ g (CompletedConnection.pAdicIdeal_map_le p R S)))
       (CompletedConnection.pAdicIdeal_map_le p R S) n)) =
       (Connection.baseChangeValues g) ∘ e₂ :=
@@ -188,7 +189,7 @@ variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A (B : Ty
 
 /-- **At every level, the base change of the values along `B' → D'` is bijective**, for a module
 killed by `pⁿ`. -/
-theorem bijective_genuineBaseChangeValues [Fact p.Prime] [Algebra (IntegersAtPrime p) A] (q n : ℕ)
+theorem bijective_genuineBaseChangeValues [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) A] (q n : ℕ)
     (P : Type u) [AddCommGroup P] [Module (primeRing B p lam) P] (hP : ∀ x : P, (p ^ n : ℕ) • x = 0)
         :
     Function.Bijective (Connection.baseChangeValues (M := P)
@@ -209,7 +210,7 @@ theorem bijective_genuineBaseChangeValues [Fact p.Prime] [Algebra (IntegersAtPri
 
 /-- **The base change of completed de Rham terms along `B' → D'` is bijective in every degree**,
 for any `B'`-module. -/
-theorem bijective_genuineBaseChangeValues_completed [Fact p.Prime] [Algebra (IntegersAtPrime p) A]
+theorem bijective_genuineBaseChangeValues_completed [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) A]
     (q : ℕ) (N : Type u) [AddCommGroup N] [Module (primeRing B p lam) N] :
     Function.Bijective (CompletedConnection.baseChangeValues p (primeRing B p lam)
       (completedPrimeRingSelf B p lam) N
@@ -225,3 +226,5 @@ end Bijective
 end PthRootExtension
 
 end Crystalline
+end
+end Stacks

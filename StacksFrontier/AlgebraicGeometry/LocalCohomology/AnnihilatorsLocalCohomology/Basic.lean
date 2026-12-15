@@ -34,7 +34,8 @@ along an ideal.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 open Stacks.LocalCohomology
 
 attribute [local instance] HasDerivedCategory.standard
@@ -42,6 +43,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u v
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 /-- The `I`-depth of a bounded-below derived object: the first degree of nonzero local
 cohomology, or infinity if local cohomology vanishes throughout. -/
@@ -55,3 +57,4 @@ noncomputable abbrev depth (A : Type u) [CommRing A]
           A (PrimeSpectrum.zeroLocus (I : Set A)) K i)})
 
 end DerivedCategory.Plus
+end Stacks

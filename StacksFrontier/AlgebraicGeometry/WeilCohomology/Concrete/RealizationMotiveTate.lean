@@ -41,42 +41,42 @@ line in a single degree `a` (it is invertible) and `G(𝟏(1)) ⊗ G(𝟏(-1)) �
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.Chow MonoidalCategory
-  CategoryTheory.GradedCategory Idempotents
+  _root_.Stacks.CategoryTheory.GradedCategory Idempotents
 open scoped TensorProduct
 
 universe u w
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
-variable {C : Type*} [Category C] [Preadditive C] [GradedCategory ℚ C] {𝒟 : Type*} [Category 𝒟]
+variable {C : Type*} [Category C] [Preadditive C] [Stacks.CategoryTheory.GradedCategory ℚ C] {𝒟 : Type*} [Category 𝒟]
   {G : TwistedKaroubi ℚ C ⥤ 𝒟} {F₀ : DegreeZero ℚ C ⥤ 𝒟}
 
 /-- If `G` restricts along `X ↦ (X, 1, 0)` to `F₀`, then `G` of `(X, p, 0)` is the image of
 `F₀(p)` on `F₀(X)`: it is isomorphic to any retract `U` of `F₀(X)` cutting out `F₀(p)`. -/
-def untwistedObjIsoOfRetract (φ : toKaroubi (DegreeZero ℚ C) ⋙ untwisted ℚ C ⋙ G ≅ F₀)
+def _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedObjIsoOfRetract (φ : toKaroubi (DegreeZero ℚ C) ⋙ Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G ≅ F₀)
     (P : Karoubi (DegreeZero ℚ C)) {U : 𝒟} (i : U ⟶ F₀.obj P.X) (e : F₀.obj P.X ⟶ U)
-    (hie : i ≫ e = 𝟙 U) (hei : e ≫ i = F₀.map P.p) : (untwisted ℚ C ⋙ G).obj P ≅ U where
-  hom := (untwisted ℚ C ⋙ G).map P.decompId_i ≫ φ.hom.app P.X ≫ e
-  inv := i ≫ φ.inv.app P.X ≫ (untwisted ℚ C ⋙ G).map P.decompId_p
+    (hie : i ≫ e = 𝟙 U) (hei : e ≫ i = F₀.map P.p) : (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).obj P ≅ U where
+  hom := (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map P.decompId_i ≫ φ.hom.app P.X ≫ e
+  inv := i ≫ φ.inv.app P.X ≫ (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map P.decompId_p
   hom_inv_id := by
     have h₁ : φ.hom.app P.X ≫ F₀.map P.p ≫ φ.inv.app P.X =
-        (untwisted ℚ C ⋙ G).map ((toKaroubi _).map P.p) :=
+        (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map ((toKaroubi _).map P.p) :=
       NatIso.naturality_2 φ P.p
-    have h₂ : (untwisted ℚ C ⋙ G).map P.decompId_i ≫ (untwisted ℚ C ⋙ G).map P.decompId_p =
+    have h₂ : (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map P.decompId_i ≫ (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map P.decompId_p =
         𝟙 _ := by
       rw [← Functor.map_comp, ← P.decompId, Functor.map_id]
-    calc _ = (untwisted ℚ C ⋙ G).map P.decompId_i ≫
-          (φ.hom.app P.X ≫ (e ≫ i) ≫ φ.inv.app P.X) ≫ (untwisted ℚ C ⋙ G).map P.decompId_p := by
+    calc _ = (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map P.decompId_i ≫
+          (φ.hom.app P.X ≫ (e ≫ i) ≫ φ.inv.app P.X) ≫ (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map P.decompId_p := by
           simp only [Category.assoc]
       _ = 𝟙 _ := by
         rw [hei, h₁, Karoubi.decomp_p, Functor.map_comp, Category.assoc,
-          ← Category.assoc ((untwisted ℚ C ⋙ G).map P.decompId_i), h₂, Category.id_comp]
+          ← Category.assoc ((Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map P.decompId_i), h₂, Category.id_comp]
   inv_hom_id := by
-    have h₁ : φ.inv.app P.X ≫ (untwisted ℚ C ⋙ G).map ((toKaroubi _).map P.p) ≫ φ.hom.app P.X =
+    have h₁ : φ.inv.app P.X ≫ (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map ((toKaroubi _).map P.p) ≫ φ.hom.app P.X =
         F₀.map P.p :=
       NatIso.naturality_1 φ P.p
-    calc _ = i ≫ (φ.inv.app P.X ≫ ((untwisted ℚ C ⋙ G).map P.decompId_p ≫
-          (untwisted ℚ C ⋙ G).map P.decompId_i) ≫ φ.hom.app P.X) ≫ e := by
+    calc _ = i ≫ (φ.inv.app P.X ≫ ((Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map P.decompId_p ≫
+          (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted ℚ C ⋙ G).map P.decompId_i) ≫ φ.hom.app P.X) ≫ e := by
           simp only [Category.assoc]
       _ = 𝟙 U := by
         rw [← Functor.map_comp, ← Karoubi.decomp_p, h₁, ← hei, Category.assoc,
@@ -101,13 +101,13 @@ private lemma not_isZero_tensorObj_apply (V W : GradedObject ℤ (ModuleCat.{w} 
   have h₁ : Module.finrank F (V a ⊗[F] W b) = 1 := by
     rw [Module.finrank_tensorProduct, ha, hb]
   have : Nontrivial (V a ⊗[F] W b) := Module.nontrivial_of_finrank_eq_succ h₁
-  have := (GradedObject.Monoidal.ιTensorObj_injective V W a b (a + b) rfl).nontrivial
+  have := (CategoryTheory.GradedObject.Monoidal.ιTensorObj_injective V W a b (a + b) rfl).nontrivial
   rwa [ModuleCat.isZero_iff_subsingleton, ← not_nontrivial_iff_subsingleton, not_not]
 
 section Braided
 
-attribute [local instance 10000] GradedObject.koszulBraidedCategory
-  GradedObject.koszulSymmetricCategory
+attribute [local instance 10000] CategoryTheory.GradedObject.koszulBraidedCategory
+  CategoryTheory.GradedObject.koszulSymmetricCategory
 
 attribute [local instance] motiveFunctorBraided
 
@@ -155,7 +155,7 @@ theorem motiveFunctor_tate_degree :
   have ha₂ : a + 2 = 0 := by
     by_contra h
     exact not_isZero_tensorObj_apply _ _ ha h₂
-      ((Functor.isZero_unit_apply h).of_iso ((GradedObject.eval _).mapIso e))
+      ((CategoryTheory.Functor.isZero_unit_apply h).of_iso ((GradedObject.eval _).mapIso e))
   exact fun i hi ↦ hz i (by omega)
 
 end Braided
@@ -183,8 +183,8 @@ theorem toWeilRealization_functor (T : WeilDataAxioms k F) :
 
 section Braided
 
-attribute [local instance 10000] GradedObject.koszulBraidedCategory
-  GradedObject.koszulSymmetricCategory
+attribute [local instance 10000] CategoryTheory.GradedObject.koszulBraidedCategory
+  CategoryTheory.GradedObject.koszulSymmetricCategory
 
 attribute [local instance] WeilData.corrFunctorBraided
 

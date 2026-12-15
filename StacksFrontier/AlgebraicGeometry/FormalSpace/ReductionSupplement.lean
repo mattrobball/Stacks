@@ -10,15 +10,17 @@ Representable thickenings of presheaves on the big fppf site are bijective on se
 objects whose underlying scheme is reduced, and hence on points; consequences for reductions.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Representable thickenings on reduced test objects
 
@@ -43,15 +45,15 @@ into a reduced scheme, hence an isomorphism, and the lift is built from its inve
 theorem existsUnique_comp_eq_of_isRepresentableThickeningULift
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {a : F ⟶ G}
     (h : Space.IsRepresentableThickeningULift.{u + 1} B S hS a)
-    (T : BigFppfOver B S hS) (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (v : G.obj (Opposite.op T)) :
     ∃! l : (uliftYoneda.{u + 1}).obj T ⟶ F, l ≫ a = uliftYonedaEquiv.{u + 1}.symm v := by
   obtain ⟨b, snd, fst, sq⟩ := h.1 (uliftYonedaEquiv.{u + 1}.symm v)
   obtain ⟨hclosed, hsurj⟩ := h.2 _ fst snd sq
-  have _ : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map snd) := ⟨hsurj⟩
+  have _ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) := ⟨hsurj⟩
   have _ : IsIso ((BigFppfOver.toScheme B S hS).map snd) :=
-    isIso_of_isClosedImmersion_of_surjective _
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   have _ : IsIso snd := isIso_of_reflects_iso snd (BigFppfOver.toScheme B S hS)
   refine ⟨inv ((uliftYoneda.{u + 1}).map snd) ≫ fst, ?_, ?_⟩
   · simp only [Category.assoc, sq.w, IsIso.inv_hom_id_assoc]
@@ -68,7 +70,7 @@ site.** -/
 theorem bijective_app_of_isRepresentableThickeningULift
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {a : F ⟶ G}
     (h : Space.IsRepresentableThickeningULift.{u + 1} B S hS a)
-    (T : BigFppfOver B S hS) (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T)) :
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T)) :
     Function.Bijective (a.app (Opposite.op T)) := by
   refine ⟨fun a₁ a₂ he ↦ ?_, fun v ↦ ?_⟩
   · apply uliftYonedaEquiv.{u + 1}.symm.injective
@@ -109,3 +111,4 @@ theorem bijective_pointsMapULift_of_isRepresentableThickeningULift
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -19,13 +19,15 @@ Stacks 0A89 form a natural transformation `𝟭 ⟶ D ∘ D` for the duality fun
 * [Stacks Project, Tag 0A89](https://stacks.math.columbia.edu/tag/0A89)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -60,3 +62,4 @@ theorem isIso_stdBiduality_app_iff (K L : StdDerived X) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

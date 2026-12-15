@@ -37,98 +37,98 @@ universe u
 
 namespace AlgebraicGeometry.CompactificationOf.SecondSlot
 
-variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {jG jG' : CompactificationOf (Over.mk g)}
-  (ψ : jG ⟶ jG') (jX : CompactificationOf (Over.mk (f ≫ jG.immersion)))
+variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {jG jG' : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk g)}
+  (ψ : jG ⟶ jG') (jX : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jG.immersion)))
 
 /-- `X ⟶ X̄ ⟶ Ȳ ⟶ Ȳ'`, through `ψ̄`, is `X ⟶ Y ⟶ Ȳ'`. -/
-lemma immersion_toBase_map :
-    jX.immersion ≫ (jX.toBase ≫ Hom.map ψ) = f ≫ jG'.immersion :=
-  (Category.assoc _ _ _).symm.trans ((eq_whisker (immersion_toBase jX) _).trans
-    ((Category.assoc _ _ _).trans (whisker_eq f (immersion_comp_map ψ))))
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.immersion_toBase_map :
+    jX.immersion ≫ (jX.toBase ≫ Stacks.AlgebraicGeometry.CompactificationOf.Hom.map ψ) = f ≫ jG'.immersion :=
+  (Category.assoc _ _ _).symm.trans ((eq_whisker (Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase jX) _).trans
+    ((Category.assoc _ _ _).trans (whisker_eq f (Stacks.AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ))))
 
 /-- `X̄` as a compactification of `X` over `Ȳ'`, through `ψ̄ : Ȳ ⟶ Ȳ'`. -/
-abbrev pushX : CompactificationOf (Over.mk (f ≫ jG'.immersion)) :=
-  ofFactor jX.immersion (jX.toBase ≫ Hom.map ψ) (f ≫ jG'.immersion) (immersion_toBase_map ψ jX)
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jG'.immersion)) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.ofFactor jX.immersion (jX.toBase ≫ Stacks.AlgebraicGeometry.CompactificationOf.Hom.map ψ) (f ≫ jG'.immersion) (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.immersion_toBase_map ψ jX)
 
 /-- The morphism `X̄ ×_Ȳ Y ⟶ X̄ ×_Ȳ' Y`. -/
-abbrev rmap : (restrictBase jG jX).space ⟶ (restrictBase jG' (pushX ψ jX)).space :=
-  pullback.lift (restrictBaseι jG jX) (pullback.snd jX.toBase jG.immersion)
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap : (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase jG jX).space ⟶ (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).space :=
+  pullback.lift (Stacks.AlgebraicGeometry.CompactificationOf.restrictBaseι jG jX) (pullback.snd jX.toBase jG.immersion)
     ((Category.assoc _ _ _).symm.trans ((eq_whisker pullback.condition _).trans
-      ((Category.assoc _ _ _).trans (whisker_eq _ (immersion_comp_map ψ)))))
+      ((Category.assoc _ _ _).trans (whisker_eq _ (Stacks.AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ)))))
 
 /-- `rmap ψ jX` commutes with the projections to `X̄`. -/
-lemma rmap_fst : rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX) = restrictBaseι jG jX :=
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_fst : Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ Stacks.AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX) = Stacks.AlgebraicGeometry.CompactificationOf.restrictBaseι jG jX :=
   pullback.lift_fst _ _ _
 
 /-- `rmap ψ jX` commutes with the projections to `Y`. -/
-lemma rmap_snd : rmap ψ jX ≫ (restrictBase jG' (pushX ψ jX)).toBase =
-    (restrictBase jG jX).toBase :=
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_snd : Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).toBase =
+    (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase :=
   pullback.lift_snd _ _ _
 
 /-- `rmap ψ jX` commutes with the open immersions of `X`. -/
-lemma immersion_rmap :
-    (restrictBase jG jX).immersion ≫ rmap ψ jX = (restrictBase jG' (pushX ψ jX)).immersion := by
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.immersion_rmap :
+    (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase jG jX).immersion ≫ Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX = (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).immersion := by
   refine pullback.hom_ext ?_ ?_
-  · exact (Category.assoc _ _ _).trans ((whisker_eq _ (rmap_fst ψ jX)).trans
-      ((restrictBase_immersion_restrictBaseι jG jX).trans
-        (restrictBase_immersion_restrictBaseι jG' (pushX ψ jX)).symm))
-  · exact (Category.assoc _ _ _).trans ((whisker_eq _ (rmap_snd ψ jX)).trans
-      ((baseChangeImmersion_snd (isPullback_id_comp_immersion jG) jX).trans
-        (baseChangeImmersion_snd (isPullback_id_comp_immersion jG') (pushX ψ jX)).symm))
+  · exact (Category.assoc _ _ _).trans ((whisker_eq _ (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_fst ψ jX)).trans
+      ((Stacks.AlgebraicGeometry.CompactificationOf.restrictBase_immersion_restrictBaseι jG jX).trans
+        (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase_immersion_restrictBaseι jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).symm))
+  · exact (Category.assoc _ _ _).trans ((whisker_eq _ (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_snd ψ jX)).trans
+      ((Stacks.AlgebraicGeometry.CompactificationOf.baseChangeImmersion_snd (Stacks.AlgebraicGeometry.CompactificationOf.isPullback_id_comp_immersion jG) jX).trans
+        (Stacks.AlgebraicGeometry.CompactificationOf.baseChangeImmersion_snd (Stacks.AlgebraicGeometry.CompactificationOf.isPullback_id_comp_immersion jG') (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).symm))
 
 /-- The comparison `X̄ ×_Ȳ Y ⟶ X̄ ×_Ȳ' Y` of compactifications of `f`. -/
-def r : restrictBase jG jX ⟶ restrictBase jG' (pushX ψ jX) :=
-  homOfSpaceMap _ _ (rmap ψ jX) (immersion_rmap ψ jX) (rmap_snd ψ jX)
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.r : Stacks.AlgebraicGeometry.CompactificationOf.restrictBase jG jX ⟶ Stacks.AlgebraicGeometry.CompactificationOf.restrictBase jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.homOfSpaceMap _ _ (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX) (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.immersion_rmap ψ jX) (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_snd ψ jX)
 
 include ψ in
 /-- The structure morphism `X̄ ⟶ Ȳ`, from the ambient scheme of `overBar jG' (pushX ψ jX)`. -/
-abbrev fbar' : (overBar jG' (pushX ψ jX)).space ⟶ jG.space := jX.toBase
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.fbar' : (Stacks.AlgebraicGeometry.CompactificationOf.overBar jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).space ⟶ jG.space := jX.toBase
 
 /-- `fbar' ψ jX` is proper, being the structure morphism of `jX`. -/
-instance isProper_fbar' : IsProper (fbar' ψ jX) := (inferInstance : IsProper jX.toBase)
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.isProper_fbar' : IsProper (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.fbar' ψ jX) := (inferInstance : IsProper jX.toBase)
 
 /-- `X̄`, with the open immersion of `X̄ ×_Ȳ' Y`, as a compactification of `X` over `Ȳ`. -/
-abbrev k₂ : CompactificationOf (Over.mk (f ≫ jG.immersion)) :=
-  ofFactor (overBar jG' (pushX ψ jX)).immersion (fbar' ψ jX) (f ≫ jG.immersion)
-    ((eq_whisker (restrictBase_immersion_restrictBaseι jG' (pushX ψ jX)) _).trans
-      (immersion_toBase jX))
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.k₂ : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jG.immersion)) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.ofFactor (Stacks.AlgebraicGeometry.CompactificationOf.overBar jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).immersion (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.fbar' ψ jX) (f ≫ jG.immersion)
+    ((eq_whisker (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase_immersion_restrictBaseι jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) _).trans
+      (Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase jX))
 
 /-- The comparison `overBar jG jX ⟶ k₂` (the identity of `X̄`). -/
-def c₀' : overBar jG jX ⟶ k₂ ψ jX :=
-  homOfSpaceMap _ _ (𝟙 _)
-    ((Category.comp_id _).trans ((restrictBase_immersion_restrictBaseι jG jX).trans
-      (restrictBase_immersion_restrictBaseι jG' (pushX ψ jX)).symm))
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.c₀' : Stacks.AlgebraicGeometry.CompactificationOf.overBar jG jX ⟶ Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.k₂ ψ jX :=
+  Stacks.AlgebraicGeometry.CompactificationOf.homOfSpaceMap _ _ (𝟙 _)
+    ((Category.comp_id _).trans ((Stacks.AlgebraicGeometry.CompactificationOf.restrictBase_immersion_restrictBaseι jG jX).trans
+      (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase_immersion_restrictBaseι jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).symm))
     (Category.id_comp _)
 
 /-- `overBar jG jX` read over `Ȳ'`. -/
-abbrev k₁ : CompactificationOf (Over.mk (f ≫ jG'.immersion)) :=
-  ofFactor (overBar jG jX).immersion ((overBar jG jX).toBase ≫ Hom.map ψ) (f ≫ jG'.immersion)
-    ((eq_whisker (restrictBase_immersion_restrictBaseι jG jX) _).trans
-      (immersion_toBase_map ψ jX))
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.k₁ : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jG'.immersion)) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.ofFactor (Stacks.AlgebraicGeometry.CompactificationOf.overBar jG jX).immersion ((Stacks.AlgebraicGeometry.CompactificationOf.overBar jG jX).toBase ≫ Stacks.AlgebraicGeometry.CompactificationOf.Hom.map ψ) (f ≫ jG'.immersion)
+    ((eq_whisker (Stacks.AlgebraicGeometry.CompactificationOf.restrictBase_immersion_restrictBaseι jG jX) _).trans
+      (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.immersion_toBase_map ψ jX))
 
 /-- The comparison `k₁ ⟶ overBar jG' (pushX ψ jX)` over `Ȳ'`, read from `c₀'` over `Ȳ`. -/
-abbrev c₀ : k₁ ψ jX ⟶ overBar jG' (pushX ψ jX) :=
-  ofFactorHom (Hom.map ψ) (f ≫ jG'.immersion) (c₀' ψ jX)
-    ((overBar jG jX).toBase ≫ Hom.map ψ) rfl ((k₂ ψ jX).toBase ≫ Hom.map ψ) rfl
-    (immersion_toBase (k₁ ψ jX)) (immersion_toBase (overBar jG' (pushX ψ jX)))
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.c₀ : Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.k₁ ψ jX ⟶ Stacks.AlgebraicGeometry.CompactificationOf.overBar jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.ofFactorHom (Stacks.AlgebraicGeometry.CompactificationOf.Hom.map ψ) (f ≫ jG'.immersion) (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.c₀' ψ jX)
+    ((Stacks.AlgebraicGeometry.CompactificationOf.overBar jG jX).toBase ≫ Stacks.AlgebraicGeometry.CompactificationOf.Hom.map ψ) rfl ((Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.k₂ ψ jX).toBase ≫ Stacks.AlgebraicGeometry.CompactificationOf.Hom.map ψ) rfl
+    (Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.k₁ ψ jX)) (Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase (Stacks.AlgebraicGeometry.CompactificationOf.overBar jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)))
 
 include ψ in
 /-- The structure morphism `X̄ ⟶ Z` of `compOver jG jX`, from the ambient scheme of `k₁`. -/
-abbrev bbar : (k₁ ψ jX).space ⟶ Z := jX.toBase ≫ jG.toBase
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.bbar : (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.k₁ ψ jX).space ⟶ Z := jX.toBase ≫ jG.toBase
 
 /-- `bbar ψ jX` is proper, as a composite of proper morphisms. -/
-instance isProper_bbar : IsProper (bbar ψ jX) := (inferInstance : IsProper (jX.toBase ≫ jG.toBase))
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.isProper_bbar : IsProper (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.bbar ψ jX) := (inferInstance : IsProper (jX.toBase ≫ jG.toBase))
 
 /-- `X̄ ⟶ Ȳ ⟶ Z` is the structure morphism `X̄ ⟶ Ȳ'` of `k₁` followed by `Ȳ' ⟶ Z`. -/
-lemma toBase_comp_map : bbar ψ jX = (k₁ ψ jX).toBase ≫ jG'.toBase :=
-  (whisker_eq _ (map_comp_toBase ψ).symm).trans (Category.assoc _ _ _).symm
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.toBase_comp_map : Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.bbar ψ jX = (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.k₁ ψ jX).toBase ≫ jG'.toBase :=
+  (whisker_eq _ (Stacks.AlgebraicGeometry.CompactificationOf.map_comp_toBase ψ).symm).trans (Category.assoc _ _ _).symm
 
 /-- The comparison `compOver jG jX ⟶ compOver jG' (pushX ψ jX)` over `Z` (the identity of `X̄`),
 read from `c₀` over `Ȳ'`. -/
-abbrev c : compOver jG jX ⟶ compOver jG' (pushX ψ jX) :=
-  ofFactorHom jG'.toBase (f ≫ g) (c₀ ψ jX) (bbar ψ jX) (toBase_comp_map ψ jX)
-    ((overBar jG' (pushX ψ jX)).toBase ≫ jG'.toBase) rfl (immersion_toBase (compOver jG jX))
-    (immersion_toBase (compOver jG' (pushX ψ jX)))
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.c : Stacks.AlgebraicGeometry.CompactificationOf.compOver jG jX ⟶ Stacks.AlgebraicGeometry.CompactificationOf.compOver jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.ofFactorHom jG'.toBase (f ≫ g) (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.c₀ ψ jX) (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.bbar ψ jX) (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.toBase_comp_map ψ jX)
+    ((Stacks.AlgebraicGeometry.CompactificationOf.overBar jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).toBase ≫ jG'.toBase) rfl (Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase (Stacks.AlgebraicGeometry.CompactificationOf.compOver jG jX))
+    (Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase (Stacks.AlgebraicGeometry.CompactificationOf.compOver jG' (Stacks.AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)))
 
 end AlgebraicGeometry.CompactificationOf.SecondSlot
 
@@ -148,7 +148,7 @@ variable (Y : Scheme.{u})
 def etaleModuleDerivedDirectImageIdFullyFaithful :
     (etaleModuleDerivedDirectImage.{u, 0} Λ (𝟙 Y)).FullyFaithful :=
   (Functor.FullyFaithful.id _).ofIso
-    (Functor.rightDerivedFunctorPlusIdIsoOf (etaleModuleDirectImage.{u, 0} Λ (𝟙 Y))
+    (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (etaleModuleDirectImage.{u, 0} Λ (𝟙 Y))
       (Functor.sheafPushforwardContinuousId' (smallEtaleBaseChangeId Y) _ _ :
         etaleModuleDirectImage.{u, 0} Λ (𝟙 Y) ≅ 𝟭 _)).symm
 
@@ -199,8 +199,8 @@ lemma etaleModuleDerivedDirectImageComp_id_right_hom_app {A : Scheme.{u}} (p : A
   exact (cancel_epi _).mp A
 
 /-- The trivial compactification `Y ⟶ Y ⟶ Y` of `𝟙_Y`. -/
-abbrev trivialIdCompactification : CompactificationOf (Over.mk (𝟙 Y)) :=
-  @CompactificationOf.ofFactor _ _ (Over.mk (𝟙 Y)) _ (𝟙 Y) (inferInstanceAs (IsOpenImmersion (𝟙 Y)))
+abbrev trivialIdCompactification : AlgebraicGeometry.CompactificationOf (Over.mk (𝟙 Y)) :=
+  @AlgebraicGeometry.CompactificationOf.ofFactor _ _ (Over.mk (𝟙 Y)) _ (𝟙 Y) (inferInstanceAs (IsOpenImmersion (𝟙 Y)))
     (𝟙 Y) (inferInstanceAs (IsProper (𝟙 Y))) (𝟙 Y) (Category.id_comp _)
 
 /-- **The map of [Stacks, Tag 0F7G] along the identity of the trivial compactification** is the
@@ -254,7 +254,7 @@ lemma idcube_chain {𝒞 : Type*} [Category* 𝒞] {A B A' B' B'' : 𝒞} (C : A
     _ = z ≫ (zinv ≫ C₂ ≫ y) ≫ yinv := by simp only [Category.assoc]
     _ = z ≫ yinv := by rw [(cancel_epi C).mp h2, Category.id_comp]
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (k : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (k : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The base change map of the identity cube of a compactification** is the identity, read
 through `(𝟙)^{-1} ≅ 𝟭`, at objects of the form `(𝟙_X)^{-1} N`. -/
@@ -304,20 +304,20 @@ end Restrict
 
 section RestrictTheta
 
-variable {Y Z : Scheme.{u}} {g : Y ⟶ Z} {jG jG' : CompactificationOf (Over.mk g)} (ψ : jG ⟶ jG')
+variable {Y Z : Scheme.{u}} {g : Y ⟶ Z} {jG jG' : AlgebraicGeometry.CompactificationOf (Over.mk g)} (ψ : jG ⟶ jG')
 
 /-- The square of `𝟙_Y` and the open immersion `Y ⟶ Ȳ` of a compactification of `g`, taken
 twice, is a pullback, the immersion being a monomorphism. -/
-lemma isPullback_id_id_immersion (j : CompactificationOf (Over.mk g)) :
+lemma isPullback_id_id_immersion (j : AlgebraicGeometry.CompactificationOf (Over.mk g)) :
     IsPullback (𝟙 Y) (trivialIdCompactification Y).immersion j.immersion j.immersion :=
   (mono_iff_isPullback j.immersion).1 inferInstance
 
 /-- The identity of the trivial compactification of `𝟙_Y` followed by `i' : Y ⟶ Ȳ'` is
 `i : Y ⟶ Ȳ` followed by `ψ̄`. -/
 lemma immersion_comp_map_id_trivial :
-    CompactificationOf.Hom.map (𝟙 (trivialIdCompactification Y)) ≫ jG'.immersion =
-      jG.immersion ≫ CompactificationOf.Hom.map ψ :=
-  (Category.id_comp _).trans (CompactificationOf.immersion_comp_map ψ).symm
+    AlgebraicGeometry.CompactificationOf.Hom.map (𝟙 (trivialIdCompactification Y)) ≫ jG'.immersion =
+      jG.immersion ≫ AlgebraicGeometry.CompactificationOf.Hom.map ψ :=
+  (Category.id_comp _).trans (AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ).symm
 
 /-- **The map `θ : i'_! ⟶ Rψ̄_* i_!` of [Stacks, Tag 0F7G] restricted to `Y`**: its inverse image
 along `i' : Y ⟶ Ȳ'` followed by the base change map of `ψ̄` along `i'` and `i` is the map of
@@ -326,12 +326,12 @@ isomorphisms of [Stacks, Tag 03S6]. -/
 theorem derivedRefinementComparison_restrict (N : DerivedCategory.Plus (EtaleModules.{u, 0} Λ Y)) :
     (etaleModuleDerivedInverseImagePlus.{u, 0} Λ jG'.immersion).map
         ((derivedRefinementComparison Λ ψ).app N) ≫
-      (etaleModuleDerivedBaseChange.{u, 0} Λ (CompactificationOf.Hom.map ψ)
-          (CompactificationOf.Hom.map (𝟙 (trivialIdCompactification Y))) jG'.immersion
+      (etaleModuleDerivedBaseChange.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)
+          (AlgebraicGeometry.CompactificationOf.Hom.map (𝟙 (trivialIdCompactification Y))) jG'.immersion
           jG.immersion (immersion_comp_map_id_trivial ψ)).app
         ((etaleModuleDerivedExtensionByZero.{u, 0} Λ jG.immersion).obj N) ≫
       (etaleModuleDerivedDirectImage.{u, 0} Λ
-          (CompactificationOf.Hom.map (𝟙 (trivialIdCompactification Y)))).map
+          (AlgebraicGeometry.CompactificationOf.Hom.map (𝟙 (trivialIdCompactification Y)))).map
         ((etaleModuleDerivedExtensionByZeroCubeIso Λ (isPullback_id_id_immersion jG)).inv.app N) =
     (etaleModuleDerivedExtensionByZeroCubeIso Λ (isPullback_id_id_immersion jG')).inv.app N ≫
       (derivedRefinementComparison Λ (𝟙 (trivialIdCompactification Y))).app
@@ -340,8 +340,8 @@ theorem derivedRefinementComparison_restrict (N : DerivedCategory.Plus (EtaleMod
     (𝟙 (trivialIdCompactification Y)) jG.immersion jG'.immersion
     (isPullback_id_id_immersion jG) (isPullback_id_id_immersion jG')
     (immersion_comp_map_id_trivial ψ)
-    (etaleModuleRefinementComparison_baseChange Λ (CompactificationOf.immersion_comp_map ψ)
-      (CompactificationOf.immersion_comp_map (𝟙 (trivialIdCompactification Y)))
+    (etaleModuleRefinementComparison_baseChange Λ (AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ)
+      (AlgebraicGeometry.CompactificationOf.immersion_comp_map (𝟙 (trivialIdCompactification Y)))
       (isPullback_id_id_immersion jG) (isPullback_id_id_immersion jG')
       (immersion_comp_map_id_trivial ψ))) N
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
@@ -368,8 +368,8 @@ theorem derivedRefinementComparison_restrict_counit
     (N : DerivedCategory.Plus (EtaleModules.{u, 0} Λ Y)) (hN : isTorsionPlus.{u, 0} Λ Y N) :
     (etaleModuleDerivedInverseImagePlus.{u, 0} Λ jG'.immersion).map
         ((derivedRefinementComparison Λ ψ).app N) ≫
-      (etaleModuleDerivedBaseChange.{u, 0} Λ (CompactificationOf.Hom.map ψ)
-          (CompactificationOf.Hom.map (𝟙 (trivialIdCompactification Y))) jG'.immersion
+      (etaleModuleDerivedBaseChange.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)
+          (AlgebraicGeometry.CompactificationOf.Hom.map (𝟙 (trivialIdCompactification Y))) jG'.immersion
           jG.immersion (immersion_comp_map_id_trivial ψ)).app
         ((etaleModuleDerivedExtensionByZero.{u, 0} Λ jG.immersion).obj N) ≫
       (etaleModuleDerivedDirectImage.{u, 0} Λ (𝟙 Y)).map
@@ -403,36 +403,36 @@ section SecondSlotY
 
 open CompactificationOf CompactificationOf.SecondSlot
 
-variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {jG jG' : CompactificationOf (Over.mk g)}
-  (ψ : jG ⟶ jG') (jX : CompactificationOf (Over.mk (f ≫ jG.immersion)))
+variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {jG jG' : AlgebraicGeometry.CompactificationOf (Over.mk g)}
+  (ψ : jG ⟶ jG') (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jG.immersion)))
 
 /-- The open immersions of `overBar jG jX` and `overBar jG' (pushX ψ jX)` agree, both being
 that of `jX`. -/
 lemma overBar_immersion_eq :
-    (overBar jG jX).immersion = (overBar jG' (pushX ψ jX)).immersion :=
-  (restrictBase_immersion_restrictBaseι jG jX).trans
-    (restrictBase_immersion_restrictBaseι jG' (pushX ψ jX)).symm
+    (AlgebraicGeometry.CompactificationOf.overBar jG jX).immersion = (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).immersion :=
+  (AlgebraicGeometry.CompactificationOf.restrictBase_immersion_restrictBaseι jG jX).trans
+    (AlgebraicGeometry.CompactificationOf.restrictBase_immersion_restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).symm
 
 /-- `X = X ×_{X̄ ×_Ȳ' Y} (X̄ ×_Ȳ Y)`. -/
-theorem isPullback_rmap : IsPullback (𝟙 X) (restrictBase jG jX).immersion
-    (restrictBase jG' (pushX ψ jX)).immersion (rmap ψ jX) := by
+theorem isPullback_rmap : IsPullback (𝟙 X) (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).immersion
+    (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).immersion (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX) := by
   have s := isPullback_restrictBase_overBar jG jX
-  rw [← rmap_fst ψ jX, overBar_immersion_eq ψ jX, ← Category.comp_id (𝟙 X)] at s
-  exact IsPullback.of_right s ((Category.id_comp _).trans (immersion_rmap ψ jX).symm)
-    (isPullback_restrictBase_overBar jG' (pushX ψ jX))
+  rw [← AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_fst ψ jX, overBar_immersion_eq ψ jX, ← Category.comp_id (𝟙 X)] at s
+  exact IsPullback.of_right s ((Category.id_comp _).trans (AlgebraicGeometry.CompactificationOf.SecondSlot.immersion_rmap ψ jX).symm)
+    (isPullback_restrictBase_overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
 
 /-- `rmap ψ jX` commutes with the projections to `Y`, as a square with `𝟙_Y`. -/
-lemma rmap_w : (restrictBase jG jX).toBase ≫ 𝟙 Y =
-    rmap ψ jX ≫ (restrictBase jG' (pushX ψ jX)).toBase :=
-  (Category.comp_id _).trans (rmap_snd ψ jX).symm
+lemma rmap_w : (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase ≫ 𝟙 Y =
+    AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).toBase :=
+  (Category.comp_id _).trans (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_snd ψ jX).symm
 
 /-- `X̄ ×_Ȳ Y ⟶ Y ⟶ Ȳ'` is `X̄ ×_Ȳ Y ⟶ X̄ ×_Ȳ' Y ⟶ X̄ ⟶ Ȳ'`. -/
-lemma rmap_w₃ : (restrictBase jG jX).toBase ≫ (𝟙 Y ≫ jG'.immersion) =
-    (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX)) ≫ (overBar jG' (pushX ψ jX)).toBase := by
-  calc (restrictBase jG jX).toBase ≫ (𝟙 Y ≫ jG'.immersion)
-      = (rmap ψ jX ≫ (restrictBase jG' (pushX ψ jX)).toBase) ≫ jG'.immersion := by
-        rw [Category.id_comp, rmap_snd]
-    _ = rmap ψ jX ≫ (restrictBaseι jG' (pushX ψ jX) ≫ (pushX ψ jX).toBase) := by
+lemma rmap_w₃ : (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase ≫ (𝟙 Y ≫ jG'.immersion) =
+    (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) ≫ (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).toBase := by
+  calc (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase ≫ (𝟙 Y ≫ jG'.immersion)
+      = (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).toBase) ≫ jG'.immersion := by
+        rw [Category.id_comp, AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_snd]
+    _ = AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ (AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX) ≫ (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX).toBase) := by
         rw [Category.assoc]; exact whisker_eq _ pullback.condition.symm
     _ = _ := (Category.assoc _ _ _).symm
 
@@ -455,18 +455,18 @@ lemma secondSlot_cube_chain {𝒞 : Type*} [Category* 𝒞] {a0 a1 a2 b0 b1 b3 b
 /-- **The base change map of `X̄ ⟶ Ȳ'` along `Y ⟶ Ȳ'`, through `X̄ ×_Ȳ Y`**, is that through
 `X̄ ×_Ȳ' Y` followed by the comparison of [Stacks, Tag 0F7I] along `X̄ ×_Ȳ Y ⟶ X̄ ×_Ȳ' Y`. -/
 theorem secondSlot_cube_rmap (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
-    (derivedLowerShriekBaseChangeCube Λ (overBar jG' (pushX ψ jX)) (restrictBase jG jX)
-        (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX))
-        ((isPullback_rmap ψ jX).paste_horiz (isPullback_restrictBase_overBar jG' (pushX ψ jX)))
+    (derivedLowerShriekBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) (AlgebraicGeometry.CompactificationOf.restrictBase jG jX)
+        (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
+        ((isPullback_rmap ψ jX).paste_horiz (isPullback_restrictBase_overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)))
         (rmap_w₃ ψ jX)).app K.obj ≫
-      (derivedLowerShriek.{u, 0} f (restrictBase jG jX) Λ).map
+      (derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG jX) Λ).map
         ((etaleModuleDerivedInverseImagePlusIdIso Λ X).hom.app K.obj) =
-    (derivedLowerShriekBaseChangeCube Λ (overBar jG' (pushX ψ jX)) (restrictBase jG' (pushX ψ jX))
-        (restrictBaseι jG' (pushX ψ jX)) (isPullback_restrictBase_overBar jG' (pushX ψ jX))
+    (derivedLowerShriekBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) (isPullback_restrictBase_overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
         pullback.condition.symm).app K.obj ≫
-      (derivedLowerShriek.{u, 0} f (restrictBase jG' (pushX ψ jX)) Λ).map
+      (derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) Λ).map
         ((etaleModuleDerivedInverseImagePlusIdIso Λ X).hom.app K.obj) ≫
-      (derivedLowerShriekHom Λ (r ψ jX)).app K.obj := by
+      (derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)).app K.obj := by
   let ιX := etaleModuleDerivedInverseImagePlusIdIso Λ X
   let ιY := etaleModuleDerivedInverseImagePlusIdIso Λ Y
   have hK1 : isTorsionPlus.{u, 0} Λ X
@@ -475,48 +475,48 @@ theorem secondSlot_cube_rmap (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
   have hK2 : isTorsionPlus.{u, 0} Λ X ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 X)).obj
       ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 X)).obj K.obj)) :=
     isTorsionPlus_etaleModuleDerivedInverseImagePlus_obj Λ (𝟙 X) _ hK1
-  have hcid : IsPullback (𝟙 X) (restrictBase jG jX).immersion (restrictBase jG jX).immersion
+  have hcid : IsPullback (𝟙 X) (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).immersion (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).immersion
       (𝟙 _) := IsPullback.of_horiz_isIso ⟨rfl⟩
   have P := NatTrans.congr_app (derivedLowerShriekBaseChangeCube_paste Λ
-    (overBar jG' (pushX ψ jX)) (restrictBase jG' (pushX ψ jX)) (restrictBase jG jX)
-    (restrictBaseι jG' (pushX ψ jX)) (rmap ψ jX) (isPullback_restrictBase_overBar jG' (pushX ψ jX))
+    (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) (AlgebraicGeometry.CompactificationOf.restrictBase jG jX)
+    (AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX) (isPullback_restrictBase_overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
     (isPullback_rmap ψ jX) pullback.condition.symm (rmap_w ψ jX) (rmap_w₃ ψ jX)) K.obj
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp] at P
-  have Nr := NatTrans.congr_app (derivedLowerShriekBaseChangeCube_naturality Λ (r ψ jX)
-    (𝟙 (restrictBase jG jX)) (𝟙 _) (rmap ψ jX) hcid (isPullback_rmap ψ jX) rfl
+  have Nr := NatTrans.congr_app (derivedLowerShriekBaseChangeCube_naturality Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)
+    (𝟙 (AlgebraicGeometry.CompactificationOf.restrictBase jG jX)) (𝟙 _) (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX) hcid (isPullback_rmap ψ jX) rfl
     ((Category.comp_id _).trans (Category.id_comp _).symm) (rmap_w ψ jX))
     ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 X)).obj K.obj)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at Nr
   have Nr' := Nr.trans ((whisker_eq _ (derivedLowerShriekHom_id_app Λ _ _ hK2)).trans
     (Category.comp_id _))
   have e1 := etaleModuleDerivedInverseImagePlusCompIso_id_left_hom_app Λ jG'.immersion
-    ((derivedLowerShriek.{u, 0} (f ≫ jG'.immersion) (overBar jG' (pushX ψ jX)) Λ).obj K.obj)
+    ((derivedLowerShriek.{u, 0} (f ≫ jG'.immersion) (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) Λ).obj K.obj)
   have e2 := etaleModuleDerivedInverseImagePlusCompIso_id_left_hom_app Λ (𝟙 X) K.obj
-  have n1 := ιY.inv.naturality ((derivedLowerShriekBaseChangeCube Λ (overBar jG' (pushX ψ jX))
-    (restrictBase jG' (pushX ψ jX)) (restrictBaseι jG' (pushX ψ jX))
-    (isPullback_restrictBase_overBar jG' (pushX ψ jX)) pullback.condition.symm).app K.obj)
+  have n1 := ιY.inv.naturality ((derivedLowerShriekBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
+    (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) (AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
+    (isPullback_restrictBase_overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) pullback.condition.symm).app K.obj)
   simp only [Functor.id_map] at n1
-  have n2 := ιY.hom.naturality ((derivedLowerShriekHom Λ (r ψ jX)).app
+  have n2 := ιY.hom.naturality ((derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)).app
     ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 X)).obj K.obj))
   simp only [Functor.id_map] at n2
   have n2' : ιY.inv.app _ ≫ (etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 Y)).map
-      ((derivedLowerShriekHom Λ (r ψ jX)).app
+      ((derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)).app
         ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 X)).obj K.obj)) ≫ ιY.hom.app _ =
-      (derivedLowerShriekHom Λ (r ψ jX)).app
+      (derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)).app
         ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 X)).obj K.obj) := by
     rw [n2, Iso.inv_hom_id_app_assoc]
-  have n3 := (derivedLowerShriekHom Λ (r ψ jX)).naturality (ιX.hom.app K.obj)
+  have n3 := (derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)).naturality (ιX.hom.app K.obj)
   have inv1 := (Functor.map_comp _ _ _).symm.trans
-    ((congrArg (derivedLowerShriek.{u, 0} f (restrictBase jG jX) Λ).map
+    ((congrArg (derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG jX) Λ).map
       (Iso.inv_hom_id_app ιX ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 X)).obj
         K.obj))).trans (CategoryTheory.Functor.map_id _ _))
   refine secondSlot_cube_chain _ _ _ _ _ (ιY.inv.app _) _ _ (ιY.hom.app _) _ _ _ (ιY.inv.app _)
-    _ _ _ _ P ?_ Nr' (derivedLowerShriekBaseChangeCube_id_app Λ (restrictBase jG jX) hcid
+    _ _ _ _ P ?_ Nr' (derivedLowerShriekBaseChangeCube_id_app Λ (AlgebraicGeometry.CompactificationOf.restrictBase jG jX) hcid
       ((Category.comp_id _).trans (Category.id_comp _).symm) K.obj) ?_ n1.symm n2' inv1 n3.symm
   · exact congrArg Iso.inv (Iso.ext (α := (etaleModuleDerivedInverseImagePlusCompIso Λ (𝟙 Y)
       jG'.immersion).app _) (β := ιY.app _) e1)
-  · exact congrArg (derivedLowerShriek.{u, 0} f (restrictBase jG jX) Λ).map e2
+  · exact congrArg (derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG jX) Λ).map e2
 
 /-- The cancellation pattern of `Stacks.EtaleCohomology.secondSlot_Ybar`, over plain objects. -/
 lemma secondSlot_Ybar_chain {𝒞 : Type*} [Category* 𝒞] (F : 𝒞 ⥤ 𝒞)
@@ -557,28 +557,28 @@ in `D⁺(Ȳ')`, `Rψ̄_*` of the isomorphism `Ψ : R(f ≫ i)_! ≅ i_! Rf_!` fo
 for `Y ⊂ Ȳ'` followed by the map `i'_! ⟶ Rψ̄_* i_!` of [Stacks, Tag 0F7G], read through the
 comparisons of [Stacks, Tag 0F7I]. -/
 theorem secondSlot_Ybar (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
-    (etaleModuleDerivedDirectImageComp.{u, 0} Λ jX.toBase (Hom.map ψ) (jX.toBase ≫ Hom.map ψ)
+    (etaleModuleDerivedDirectImageComp.{u, 0} Λ jX.toBase (AlgebraicGeometry.CompactificationOf.Hom.map ψ) (jX.toBase ≫ AlgebraicGeometry.CompactificationOf.Hom.map ψ)
         rfl).hom.app ((etaleModuleDerivedExtensionByZero.{u, 0} Λ
-          (overBar jG' (pushX ψ jX)).immersion).obj K.obj) ≫
-      (etaleModuleDerivedDirectImage.{u, 0} Λ (Hom.map ψ)).map
-        ((derivedLowerShriekHom Λ (c₀' ψ jX)).app K.obj ≫
+          (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).immersion).obj K.obj) ≫
+      (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)).map
+        ((derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.c₀' ψ jX)).app K.obj ≫
           (derivedLowerShriekRestrictBaseIso Λ jG jX).hom.app K) =
-    (derivedLowerShriekRestrictBaseIso Λ jG' (pushX ψ jX)).hom.app K ≫
+    (derivedLowerShriekRestrictBaseIso Λ jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).hom.app K ≫
       (derivedRefinementComparison Λ ψ).app
-        ((derivedLowerShriek.{u, 0} f (restrictBase jG' (pushX ψ jX)) Λ).obj K.obj) ≫
-      (etaleModuleDerivedDirectImage.{u, 0} Λ (Hom.map ψ)).map
+        ((derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) Λ).obj K.obj) ≫
+      (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)).map
         ((etaleModuleDerivedExtensionByZero.{u, 0} Λ jG.immersion).map
-          ((derivedLowerShriekHom Λ (r ψ jX)).app K.obj)) := by
-  let B := (derivedLowerShriek.{u, 0} f (restrictBase jG jX) Λ).obj K.obj
-  let B' := (derivedLowerShriek.{u, 0} f (restrictBase jG' (pushX ψ jX)) Λ).obj K.obj
+          ((derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)).app K.obj)) := by
+  let B := (derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG jX) Λ).obj K.obj
+  let B' := (derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) Λ).obj K.obj
   let M' : DerivedCategory.Plus (EtaleModules.{u, 0} Λ jX.space) :=
-    (etaleModuleDerivedExtensionByZero.{u, 0} Λ (overBar jG' (pushX ψ jX)).immersion).obj K.obj
+    (etaleModuleDerivedExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).immersion).obj K.obj
   let D' := etaleModuleDerivedInverseImagePlus.{u, 0} Λ jG'.immersion
   let ε := etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ jG.immersion
   let u := etaleModuleDerivedDirectImageIdUnit Λ Y
-  let Hr := (derivedLowerShriekHom Λ (r ψ jX)).app K.obj
-  let PB := etaleModuleDerivedBaseChange.{u, 0} Λ (Hom.map ψ)
-    (Hom.map (𝟙 (trivialIdCompactification Y))) jG'.immersion jG.immersion
+  let Hr := (derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)).app K.obj
+  let PB := etaleModuleDerivedBaseChange.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)
+    (AlgebraicGeometry.CompactificationOf.Hom.map (𝟙 (trivialIdCompactification Y))) jG'.immersion jG.immersion
     (immersion_comp_map_id_trivial ψ)
   have hB : isTorsionPlus.{u, 0} Λ Y B :=
     isTorsionPlus_derivedLowerShriek_obj Λ f _ K.obj K.property
@@ -607,58 +607,58 @@ theorem secondSlot_Ybar (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
   have Rσ' := derivedRefinementComparison_restrict_counit Λ ψ B' hB'
   have un := u.naturality Hr
   simp only [Functor.id_map] at un
-  have rc' := derivedLowerShriekRestrictBaseIso_restrict_cube Λ jG' (pushX ψ jX) K
+  have rc' := derivedLowerShriekRestrictBaseIso_restrict_cube Λ jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX) K
   -- the left side
-  have nat3 := PB.naturality ((derivedLowerShriekHom Λ (c₀' ψ jX)).app K.obj ≫
+  have nat3 := PB.naturality ((derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.c₀' ψ jX)).app K.obj ≫
     (derivedLowerShriekRestrictBaseIso Λ jG jX).hom.app K)
   simp only [Functor.comp_map] at nat3
   have rc := derivedLowerShriekRestrictBaseIso_restrict_cube Λ jG jX K
-  have hc₂ : IsPullback (𝟙 X) (restrictBase jG jX).immersion (k₂ ψ jX).immersion
-      (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX)) :=
-    (isPullback_rmap ψ jX).paste_horiz (isPullback_restrictBase_overBar jG' (pushX ψ jX))
-  have w₂ : (restrictBase jG jX).toBase ≫ jG.immersion =
-      (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX)) ≫ (k₂ ψ jX).toBase :=
-    pullback.condition.symm.trans (eq_whisker (rmap_fst ψ jX).symm _)
-  have nc := NatTrans.congr_app (derivedLowerShriekBaseChangeCube_naturality Λ (c₀' ψ jX)
-    (𝟙 (restrictBase jG jX)) (restrictBaseι jG jX) (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX))
+  have hc₂ : IsPullback (𝟙 X) (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).immersion (AlgebraicGeometry.CompactificationOf.SecondSlot.k₂ ψ jX).immersion
+      (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) :=
+    (isPullback_rmap ψ jX).paste_horiz (isPullback_restrictBase_overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
+  have w₂ : (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase ≫ jG.immersion =
+      (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) ≫ (AlgebraicGeometry.CompactificationOf.SecondSlot.k₂ ψ jX).toBase :=
+    pullback.condition.symm.trans (eq_whisker (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_fst ψ jX).symm _)
+  have nc := NatTrans.congr_app (derivedLowerShriekBaseChangeCube_naturality Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.c₀' ψ jX)
+    (𝟙 (AlgebraicGeometry.CompactificationOf.restrictBase jG jX)) (AlgebraicGeometry.CompactificationOf.restrictBaseι jG jX) (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
     (isPullback_restrictBase_overBar jG jX) hc₂
-    ((Category.id_comp _).trans ((rmap_fst ψ jX).trans (Category.comp_id _).symm))
+    ((Category.id_comp _).trans ((AlgebraicGeometry.CompactificationOf.SecondSlot.rmap_fst ψ jX).trans (Category.comp_id _).symm))
     pullback.condition.symm w₂) K.obj
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at nc
-  have hcX₂ : (derivedLowerShriekBaseChangeCube Λ (k₂ ψ jX) (restrictBase jG jX)
-      (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX)) hc₂ w₂).app K.obj =
-      (etaleModuleDerivedBaseChange.{u, 0} Λ jX.toBase (restrictBase jG jX).toBase jG.immersion
-        (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX)) w₂).app M' ≫
-      (etaleModuleDerivedDirectImage.{u, 0} Λ (restrictBase jG jX).toBase).map
+  have hcX₂ : (derivedLowerShriekBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.k₂ ψ jX) (AlgebraicGeometry.CompactificationOf.restrictBase jG jX)
+      (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) hc₂ w₂).app K.obj =
+      (etaleModuleDerivedBaseChange.{u, 0} Λ jX.toBase (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase jG.immersion
+        (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) w₂).app M' ≫
+      (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase).map
         ((etaleModuleDerivedExtensionByZeroCubeIso Λ hc₂).inv.app K.obj) := rfl
-  have hcX₃ : (derivedLowerShriekBaseChangeCube Λ (overBar jG' (pushX ψ jX)) (restrictBase jG jX)
-      (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX))
-      ((isPullback_rmap ψ jX).paste_horiz (isPullback_restrictBase_overBar jG' (pushX ψ jX)))
+  have hcX₃ : (derivedLowerShriekBaseChangeCube Λ (AlgebraicGeometry.CompactificationOf.overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) (AlgebraicGeometry.CompactificationOf.restrictBase jG jX)
+      (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))
+      ((isPullback_rmap ψ jX).paste_horiz (isPullback_restrictBase_overBar jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)))
       (rmap_w₃ ψ jX)).app K.obj =
-      (etaleModuleDerivedBaseChange.{u, 0} Λ (jX.toBase ≫ Hom.map ψ) (restrictBase jG jX).toBase
-        jG'.immersion (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX)) (rmap_w₃ ψ jX)).app M' ≫
-      (etaleModuleDerivedDirectImage.{u, 0} Λ (restrictBase jG jX).toBase).map
+      (etaleModuleDerivedBaseChange.{u, 0} Λ (jX.toBase ≫ AlgebraicGeometry.CompactificationOf.Hom.map ψ) (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase
+        jG'.immersion (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) (rmap_w₃ ψ jX)).app M' ≫
+      (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase).map
         ((etaleModuleDerivedExtensionByZeroCubeIso Λ hc₂).inv.app K.obj) := rfl
   have nc' := nc.trans ((whisker_eq _ (derivedLowerShriekHom_id_app Λ _ _ hK1)).trans
     (Category.comp_id _))
   have V := congrArg (fun t => NatTrans.app t M')
-    (etaleModuleDerivedBaseChange_comp Λ jX.toBase (Hom.map ψ)
-      (jX.toBase ≫ Hom.map ψ) rfl (restrictBase jG jX).toBase
-      (𝟙 Y) (restrictBase jG jX).toBase
-      (Category.comp_id _).symm (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX)) jG.immersion
-      jG'.immersion w₂ ((Category.id_comp _).trans (immersion_comp_map ψ).symm) (rmap_w₃ ψ jX))
+    (etaleModuleDerivedBaseChange_comp Λ jX.toBase (AlgebraicGeometry.CompactificationOf.Hom.map ψ)
+      (jX.toBase ≫ AlgebraicGeometry.CompactificationOf.Hom.map ψ) rfl (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase
+      (𝟙 Y) (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase
+      (Category.comp_id _).symm (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) jG.immersion
+      jG'.immersion w₂ ((Category.id_comp _).trans (AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ).symm) (rmap_w₃ ψ jX))
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp,
     Category.comp_id] at V
-  have Jc := etaleModuleDerivedDirectImageComp_id_right_hom_app Λ Y (restrictBase jG jX).toBase
+  have Jc := etaleModuleDerivedDirectImageComp_id_right_hom_app Λ Y (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase
     (Category.comp_id _).symm ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ
-      (rmap ψ jX ≫ restrictBaseι jG' (pushX ψ jX))).obj M')
+      (AlgebraicGeometry.CompactificationOf.SecondSlot.rmap ψ jX ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX))).obj M')
   have un2 := u.naturality ((etaleModuleDerivedDirectImage.{u, 0} Λ
-      (restrictBase jG jX).toBase).map ((etaleModuleDerivedExtensionByZeroCubeIso Λ hc₂).inv.app
-        K.obj) ≫ (derivedLowerShriek.{u, 0} f (restrictBase jG jX) Λ).map
+      (AlgebraicGeometry.CompactificationOf.restrictBase jG jX).toBase).map ((etaleModuleDerivedExtensionByZeroCubeIso Λ hc₂).inv.app
+        K.obj) ≫ (derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG jX) Λ).map
       ((etaleModuleDerivedInverseImagePlusIdIso Λ X).hom.app K.obj))
   simp only [Functor.id_map] at un2
-  refine (cancel_epi ((derivedLowerShriekRestrictBaseIso Λ jG' (pushX ψ jX)).inv.app K)).mp ?_
+  refine (cancel_epi ((derivedLowerShriekRestrictBaseIso Λ jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).inv.app K)).mp ?_
   refine eq_of_etaleModuleDerivedInverseImagePlus_map_eq_of_source Λ jG'.immersion _ _ ?_
   refine (D'.map_comp _ _).trans ((whisker_eq _ ?_).trans (D'.map_comp _ _).symm)
   have hσm : Mono σ := @IsIso.mono_of_iso _ _ _ _ σ hσ
@@ -707,36 +707,36 @@ isomorphism of [Stacks, Tag 0F7J] through `jG` and `X̄`, read through the compa
 [Stacks, Tag 0F7I], is that through `jG'` and `X̄` followed by the comparison
 `Rg_!^{jG'} ⟶ Rg_!^{jG}` along `ψ`. -/
 theorem secondSlot_core (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
-    (derivedLowerShriekHom Λ (c ψ jX)).app K.obj ≫
+    (derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.c ψ jX)).app K.obj ≫
         (derivedLowerShriekCompOverIso Λ f g jG jX).hom.app K =
-      (derivedLowerShriekCompOverIso Λ f g jG' (pushX ψ jX)).hom.app K ≫
+      (derivedLowerShriekCompOverIso Λ f g jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)).hom.app K ≫
         (derivedLowerShriekHom Λ ψ).app
-          ((derivedLowerShriek.{u, 0} f (restrictBase jG' (pushX ψ jX)) Λ).obj K.obj) ≫
-        (derivedLowerShriek.{u, 0} g jG Λ).map ((derivedLowerShriekHom Λ (r ψ jX)).app K.obj) := by
+          ((derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX)) Λ).obj K.obj) ≫
+        (derivedLowerShriek.{u, 0} g jG Λ).map ((derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)).app K.obj) := by
   let M : DerivedCategory.Plus (EtaleModules.{u, 0} Λ jX.space) :=
-    (etaleModuleDerivedExtensionByZero.{u, 0} Λ (overBar jG jX).immersion).obj K.obj
+    (etaleModuleDerivedExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar jG jX).immersion).obj K.obj
   let BC := derivedBaseComparison Λ ψ
   have : IsIso (BC.app ((etaleModuleDerivedExtensionByZero.{u, 0} Λ jG.immersion).obj
-      ((derivedLowerShriek.{u, 0} f (restrictBase jG jX) Λ).obj K.obj))) := inferInstance
-  have hBC : BC = (etaleModuleDerivedDirectImageComp.{u, 0} Λ (Hom.map ψ) jG'.toBase jG.toBase
-      (map_comp_toBase ψ).symm).hom :=
+      ((derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jG jX) Λ).obj K.obj))) := inferInstance
+  have hBC : BC = (etaleModuleDerivedDirectImageComp.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) jG'.toBase jG.toBase
+      (AlgebraicGeometry.CompactificationOf.map_comp_toBase ψ).symm).hom :=
     (etaleModuleDerivedDirectImageComp_hom_eq Λ _ _ _ _).symm
   have nBC1 := BC.naturality ((etaleModuleDerivedExtensionByZero.{u, 0} Λ jG.immersion).map
-    ((derivedLowerShriekHom Λ (r ψ jX)).app K.obj))
+    ((derivedLowerShriekHom Λ (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)).app K.obj))
   have nBC2 := BC.naturality ((derivedLowerShriekRestrictBaseIso Λ jG jX).hom.app K)
   simp only [Functor.comp_map] at nBC1 nBC2
   have A := congrArg (fun t => NatTrans.app t M) (etaleModuleDerivedDirectImageComp_assoc Λ
-    jX.toBase (Hom.map ψ) jG'.toBase (jX.toBase ≫ Hom.map ψ) rfl jG.toBase
-    (map_comp_toBase ψ).symm (jX.toBase ≫ jG.toBase) (toBase_comp_map ψ jX) rfl)
+    jX.toBase (AlgebraicGeometry.CompactificationOf.Hom.map ψ) jG'.toBase (jX.toBase ≫ AlgebraicGeometry.CompactificationOf.Hom.map ψ) rfl jG.toBase
+    (AlgebraicGeometry.CompactificationOf.map_comp_toBase ψ).symm (jX.toBase ≫ jG.toBase) (AlgebraicGeometry.CompactificationOf.SecondSlot.toBase_comp_map ψ jX) rfl)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at A
   rw [← hBC] at A
   exact secondSlot_core_chain (etaleModuleDerivedDirectImage.{u, 0} Λ jG'.toBase)
-    (etaleModuleDerivedDirectImage.{u, 0} Λ (Hom.map ψ))
+    (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ))
     (etaleModuleDerivedDirectImage.{u, 0} Λ jG.toBase) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     _ _ (derivedLowerShriekHom_ofFactorHom Λ _ _ _ _ _ _ _ _ _ _)
     (derivedLowerShriekHom_ofFactorHom Λ _ _ _ _ _ _ _ _ _ _)
     (derivedLowerShriekCompOverIso_hom_app Λ jG jX K)
-    (derivedLowerShriekCompOverIso_hom_app Λ jG' (pushX ψ jX) K)
+    (derivedLowerShriekCompOverIso_hom_app Λ jG' (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX) K)
     (derivedLowerShriekHom_app Λ ψ _) rfl nBC1 nBC2 A (Iso.inv_hom_id_app _ _)
     (Iso.inv_hom_id_app _ _) (NatTrans.congr_app (IsIso.inv_hom_id BC) _)
     (secondSlot_Ybar Λ ψ jX K) rfl
@@ -760,7 +760,7 @@ private instance quasiCompact_of_compactSpace_aux {A B : Scheme.{u}} (p : A ⟶ 
 lemma derivedLowerShriekCompactificationIso_hom_app_of_hom_comp {X Y : Scheme.{u}} (f : X ⟶ Y)
     [CompactSpace Y] [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory)
-    {j k l : CompactificationOf (Over.mk f)} (ψ : l ⟶ k) :
+    {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f)} (ψ : l ⟶ k) :
     (derivedLowerShriekCompactificationIso f j l Λ).hom.app K =
       (derivedLowerShriekCompactificationIso f j k Λ).hom.app K ≫
         (derivedLowerShriekHom Λ ψ).app K.obj := by
@@ -772,7 +772,7 @@ lemma derivedLowerShriekCompactificationIso_hom_app_of_hom_comp {X Y : Scheme.{u
 lemma derivedLowerShriekCompactificationIso_hom_app_span {X Y : Scheme.{u}} (f : X ⟶ Y)
     [CompactSpace Y] [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory)
-    {j k m : CompactificationOf (Over.mk f)} (ψ₁ : m ⟶ j) (ψ₂ : m ⟶ k) :
+    {j k m : AlgebraicGeometry.CompactificationOf (Over.mk f)} (ψ₁ : m ⟶ j) (ψ₂ : m ⟶ k) :
     (derivedLowerShriekCompactificationIso f j k Λ).hom.app K =
       (derivedLowerShriekHom Λ ψ₁).app K.obj ≫ (derivedLowerShriekHomIso Λ ψ₂).inv.app K := by
   rw [← derivedLowerShriekCompactificationIso_trans f Λ j m k,
@@ -809,26 +809,26 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [CompactSpace X] [Quas
 /-- **The isomorphism of [Stacks, Tag 0F7J] along a morphism of compactifications of `g`**: for
 `ψ : jG ⟶ jG'`, the isomorphism through `jG` is that through `jG'` followed by the comparison
 `Rg_!^{jG'} ⟶ Rg_!^{jG}` of [Stacks, Tag 0F7I]. -/
-theorem derivedLowerShriekCompIso_hom_app_of_hom (jf : CompactificationOf (Over.mk f))
-    {jG jG' : CompactificationOf (Over.mk g)} (ψ : jG ⟶ jG')
-    (j : CompactificationOf (Over.mk (f ≫ g))) (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
+theorem derivedLowerShriekCompIso_hom_app_of_hom (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    {jG jG' : AlgebraicGeometry.CompactificationOf (Over.mk g)} (ψ : jG ⟶ jG')
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
     (derivedLowerShriekCompIso Λ f g jf jG j).hom.app K =
       (derivedLowerShriekCompIso Λ f g jf jG' j).hom.app K ≫
         (derivedLowerShriekHom Λ ψ).app ((derivedLowerShriek.{u, 0} f jf Λ).obj K.obj) := by
   obtain ⟨jX⟩ := nonempty_compactificationOf_comp_immersion f g jG
   have hL := derivedLowerShriekCompIso_hom_app_eq Λ f g jf jG j jX K
-  have hR := derivedLowerShriekCompIso_hom_app_eq Λ f g jf jG' j (pushX ψ jX) K
+  have hR := derivedLowerShriekCompIso_hom_app_eq Λ f g jf jG' j (AlgebraicGeometry.CompactificationOf.SecondSlot.pushX ψ jX) K
   have i1 := derivedLowerShriekCompactificationIso_hom_app_of_hom_comp Λ (f ≫ g) K
-    (j := j) (c ψ jX)
-  have i2 := derivedLowerShriekCompactificationIso_hom_app_of_hom_source Λ f K (l := jf) (r ψ jX)
+    (j := j) (AlgebraicGeometry.CompactificationOf.SecondSlot.c ψ jX)
+  have i2 := derivedLowerShriekCompactificationIso_hom_app_of_hom_source Λ f K (l := jf) (AlgebraicGeometry.CompactificationOf.SecondSlot.r ψ jX)
   exact secondSlot_hom_chain (derivedLowerShriek.{u, 0} g jG Λ) (derivedLowerShriek.{u, 0} g jG' Λ)
     (derivedLowerShriekHom Λ ψ) _ _ _ _ _ _ _ _ _ _ hL hR i1 i2 (secondSlot_core Λ ψ jX K)
 
 /-- **The isomorphism of [Stacks, Tag 0F7J] does not depend on the compactification of `g`**: for
 two compactifications `jG` and `jG'` of `g`, the isomorphisms through them correspond under the
 comparison `Rg_!^{jG} ≅ Rg_!^{jG'}` of [Stacks, Tag 0F7I]. -/
-theorem derivedLowerShriekCompIso_hom_app_second (jf : CompactificationOf (Over.mk f))
-    (jG jG' : CompactificationOf (Over.mk g)) (j : CompactificationOf (Over.mk (f ≫ g)))
+theorem derivedLowerShriekCompIso_hom_app_second (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jG jG' : AlgebraicGeometry.CompactificationOf (Over.mk g)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g)))
     (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
     haveI : QuasiCompact g := quasiCompact_of_compactSpace g
     (derivedLowerShriekCompIso Λ f g jf jG' j).hom.app K =
@@ -850,8 +850,8 @@ theorem derivedLowerShriekCompIso_hom_app_second (jf : CompactificationOf (Over.
 
 /-- **The isomorphism of [Stacks, Tag 0F7J] along the comparisons of [Stacks, Tag 0F7I] for
 `g ∘ f`.** -/
-theorem derivedLowerShriekCompIso_hom_app_third (jf : CompactificationOf (Over.mk f))
-    (jg : CompactificationOf (Over.mk g)) (j j' : CompactificationOf (Over.mk (f ≫ g)))
+theorem derivedLowerShriekCompIso_hom_app_third (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (j j' : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g)))
     (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
     haveI : QuasiCompact (f ≫ g) := quasiCompact_of_compactSpace _
     (derivedLowerShriekCompIso Λ f g jf jg j').hom.app K =
@@ -865,8 +865,8 @@ theorem derivedLowerShriekCompIso_hom_app_third (jf : CompactificationOf (Over.m
 
 /-- **The isomorphism of [Stacks, Tag 0F7J] along the comparisons of [Stacks, Tag 0F7I] for
 `f`.** -/
-theorem derivedLowerShriekCompIso_hom_app_first (jf jf' : CompactificationOf (Over.mk f))
-    (jg : CompactificationOf (Over.mk g)) (j : CompactificationOf (Over.mk (f ≫ g)))
+theorem derivedLowerShriekCompIso_hom_app_first (jf jf' : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g)))
     (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
     haveI : QuasiCompact f := quasiCompact_of_compactSpace f
     (derivedLowerShriekCompIso Λ f g jf' jg j).hom.app K =
@@ -885,7 +885,7 @@ end Independence
 
 section Associativity
 
-open CompactificationOf.Tower
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower
 
 /-- The assembly of `Stacks.EtaleCohomology.derivedLowerShriekCompIso_assoc`, over plain
 objects. -/
@@ -921,10 +921,10 @@ compactification `Z̄` of `Z` (and of `X` over `Ȳ`) the statement is
 companions). The statement on the unbounded derived categories `D(X_étale, Λ)`, for a torsion
 ring `Λ`, is `Stacks.EtaleCohomology.derivedLowerShriekUnboundedCompIso_assoc`. -/
 @[stacks 0F7K "D⁺_tors(X_et, Λ)"]
-theorem derivedLowerShriekCompIso_assoc (jf : CompactificationOf (Over.mk f))
-    (jg : CompactificationOf (Over.mk g)) (jh : CompactificationOf (Over.mk h))
-    (jfg : CompactificationOf (Over.mk (f ≫ g))) (jgh : CompactificationOf (Over.mk (g ≫ h)))
-    (jfgh : CompactificationOf (Over.mk (f ≫ g ≫ h)))
+theorem derivedLowerShriekCompIso_assoc (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (jh : AlgebraicGeometry.CompactificationOf (Over.mk h))
+    (jfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) (jgh : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ h)))
+    (jfgh : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g ≫ h)))
     (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
     (derivedLowerShriekCompIso Λ f (g ≫ h) jf jgh jfgh).hom.app K ≫
         (derivedLowerShriekCompIso Λ g h jg jh jgh).hom.app
@@ -937,8 +937,8 @@ theorem derivedLowerShriekCompIso_assoc (jf : CompactificationOf (Over.mk f))
   let N : (isTorsionPlus.{u, 0} Λ Y).FullSubcategory :=
     ⟨(derivedLowerShriek.{u, 0} f jf Λ).obj K.obj,
       isTorsionPlus_derivedLowerShriek_obj Λ f jf K.obj K.property⟩
-  let jgh₀ := CompactificationOf.compOver jh jY
-  let jg₀ := CompactificationOf.restrictBase jh jY
+  let jgh₀ := AlgebraicGeometry.CompactificationOf.compOver jh jY
+  let jg₀ := AlgebraicGeometry.CompactificationOf.restrictBase jh jY
   have S1 := derivedLowerShriekCompIso_hom_app_second Λ f (g ≫ h) jf jgh₀ jgh jfgh K
   have S2 := derivedLowerShriekCompIso_hom_app_second Λ f g jf jg₀ jg jfg K
   have T3 := derivedLowerShriekCompIso_hom_app_third Λ g h jg jh jgh₀ jgh N

@@ -33,17 +33,19 @@ is reflexive, hence torsion free, so the extension of a linear map of generic st
 * [Stacks Project, Tag 0AY2](https://stacks.math.columbia.edu/tag/0AY2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- On an integral scheme a module has at most one section over an open set that misses the
 generic point. -/
@@ -51,7 +53,7 @@ alias subsingleton_sections_of_notMem_genericPoint := subsingleton_sections_of_n
 
 /-- A section of a torsion-free quasi-coherent module on an integral scheme is determined by
 its germ at the generic point. -/
-theorem injective_generic_germ_of_isTorsionFree [IsIntegral X]
+theorem injective_generic_germ_of_isTorsionFree [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) [F.IsQuasicoherent] (hF : IsTorsionFree F) {U : X.Opens}
     (hη : genericPoint X ∈ U) :
     Function.Injective (F.presheaf.germ U (genericPoint X) hη) := by
@@ -63,24 +65,24 @@ theorem injective_generic_germ_of_isTorsionFree [IsIntegral X]
 
 /-- A morphism of `𝒪_X`-modules on an integral scheme whose target is torsion free and
 quasi-coherent is determined by the map it induces on the stalks at the generic point. -/
-theorem hom_ext_of_generic_stalkFunctor_map_eq [IsIntegral X] {F G : X.Modules}
+theorem hom_ext_of_generic_stalkFunctor_map_eq [AlgebraicGeometry.IsIntegral X] {F G : X.Modules}
     [F.IsQuasicoherent] (hF : IsTorsionFree F) (e₁ e₂ : G ⟶ F)
     (h : ∀ m : G.presheaf.stalk (genericPoint X),
       ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-          (Scheme.Modules.Hom.mapPresheaf (X := X) e₁)) m =
+          (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X) e₁)) m =
         ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-          (Scheme.Modules.Hom.mapPresheaf (X := X) e₂)) m) :
+          (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X) e₂)) m) :
     e₁ = e₂ := by
-  refine Scheme.Modules.hom_ext_iff.mpr fun U ↦ ?_
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext_iff.mpr fun U ↦ ?_
   by_cases hη : genericPoint X ∈ U
   · ext m
     apply injective_generic_germ_of_isTorsionFree F hF hη
     have key : ∀ e : G ⟶ F,
-        F.presheaf.germ U (genericPoint X) hη (Scheme.Modules.Hom.app e U m) =
+        F.presheaf.germ U (genericPoint X) hη (AlgebraicGeometry.Scheme.Modules.Hom.app e U m) =
           ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-            (Scheme.Modules.Hom.mapPresheaf (X := X) e))
+            (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X) e))
             (G.presheaf.germ U (genericPoint X) hη m) := fun e ↦ by
-      rw [TopCat.Presheaf.stalkFunctor_map_germ_apply, Scheme.Modules.mapPresheaf_app]
+      rw [TopCat.Presheaf.stalkFunctor_map_germ_apply, AlgebraicGeometry.Scheme.Modules.mapPresheaf_app]
     rw [key e₁, key e₂, h]
   · have := subsingleton_sections_of_notMem_genericPoint F U hη
     ext m
@@ -88,16 +90,16 @@ theorem hom_ext_of_generic_stalkFunctor_map_eq [IsIntegral X] {F G : X.Modules}
 
 /-- The reflexive hull of a coherent module on an integral locally Noetherian scheme is
 torsion free. -/
-theorem isTorsionFree_reflexiveHull (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] : IsTorsionFree (reflexiveHull F) :=
+theorem isTorsionFree_reflexiveHull (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] : IsTorsionFree (reflexiveHull F) :=
   isTorsionFree_of_isReflexive _ (isReflexive_reflexiveHull X F)
 
 /-- On an integral locally Noetherian normal scheme, a linear map of generic stalks whose values
 at every point of codimension one stay inside the image of the target stalk extends to a map into
 the reflexive hull of its target in exactly one way. -/
-theorem existsUnique_lift_toReflexiveHull_of_codimension_one (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
+theorem existsUnique_lift_toReflexiveHull_of_codimension_one (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (F G : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
     (T : (G.presheaf.stalk (genericPoint X)) →ₗ[X.functionField]
       (F.presheaf.stalk (genericPoint X)))
     (hT : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 1 →
@@ -107,12 +109,12 @@ theorem existsUnique_lift_toReflexiveHull_of_codimension_one (X : Scheme.{u}) [I
     ∃! e : G ⟶ reflexiveHull F,
       ∀ m : G.presheaf.stalk (genericPoint X),
         ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-          (Scheme.Modules.Hom.mapPresheaf (X := X) e)) m =
+          (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X) e)) m =
           ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-            (Scheme.Modules.Hom.mapPresheaf (X := X)
+            (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X)
               (toReflexiveHull F).val)) (T m) := by
-  have hcoh : _root_.SheafOfModules.IsCoherent (reflexiveHull F) := isCoherent_doubleDual F
-  have : (reflexiveHull F).IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
+  have hcoh : Root.SheafOfModules.IsCoherent (reflexiveHull F) := isCoherent_doubleDual F
+  have : (reflexiveHull F).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   obtain ⟨e, he⟩ :=
     (exists_lift_toReflexiveHull_iff_codimension_one X F G T).mpr hT
   exact ⟨e, he, fun e' he' ↦ hom_ext_of_generic_stalkFunctor_map_eq
@@ -121,3 +123,4 @@ theorem existsUnique_lift_toReflexiveHull_of_codimension_one (X : Scheme.{u}) [I
 end AlgebraicGeometry
 
 end
+end Stacks

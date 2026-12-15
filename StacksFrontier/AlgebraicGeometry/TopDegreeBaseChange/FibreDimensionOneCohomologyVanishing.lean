@@ -102,7 +102,7 @@ for this clause and is not imposed. -/
 theorem isZero_higherDirectImage_of_one_lt_of_isProper {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsProper f] (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : 1 < p) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
   isZero_rightDerivedPlus_pushforward_of_forall_fiber_dim_le f hdim F p (by exact_mod_cast hp)
 
 /-- **[Stacks, Tag 0E7H] clause (3).** For a proper morphism `f : X ⟶ Y` onto an affine scheme
@@ -117,7 +117,7 @@ theorem isZero_cohomology_of_notMem_zero_one_of_isAffine {X Y : Scheme.{u}} (f :
     [IsProper f] [IsAffine Y]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : p ∉ ({0, 1} : Set ℤ)) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus p).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) p)).obj F) := by
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hp
   obtain ⟨hp0, hp1⟩ := hp
   rcases lt_or_gt_of_ne hp0 with h | h
@@ -132,7 +132,7 @@ private theorem isZero_cohomology_one_of_isZero_firstDirectImageStructureSheaf {
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (h0 : IsZero (firstDirectImageStructureSheaf f))
     (F : X.Modules) [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 1).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 1)).obj F) :=
   isZero_cohomology_one_of_generatingSections_of_fiber_dimension_le_one cohomologyVanishesAboveOne
     f hdim (isZero_cohomology_of_isZero_rightDerivedPlus_pushforward f 1
       (SheafOfModules.unit X.ringCatSheaf) h0) F σ
@@ -147,7 +147,7 @@ theorem isZero_cohomology_one_of_generatingSections_of_isFiniteType {X Y : Schem
     (hfib : ∀ y : Y, IsZero (firstCohomologyStructureSheaf (f.fiber y)))
     (hft : (firstDirectImageStructureSheaf f).IsFiniteType)
     (F : X.Modules) [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 1).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 1)).obj F) :=
   isZero_cohomology_one_of_isZero_firstDirectImageStructureSheaf f hdim
     (isZero_firstDirectImageStructureSheaf_of_isFiniteType f hdim hfib hft) F σ
 
@@ -159,7 +159,7 @@ theorem isZero_higherDirectImage_one_of_epi_pullback_of_isFiniteType {X Y : Sche
     (hft : (firstDirectImageStructureSheaf f).IsFiniteType)
     (F : X.Modules) [F.IsQuasicoherent] (G : Y.Modules) [G.IsQuasicoherent]
     (p : (Scheme.Modules.pullback f).obj G ⟶ F) (hp : Epi p) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus 1).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) 1)).obj F) := by
   have h0 := isZero_firstDirectImageStructureSheaf_of_isFiniteType f hdim hfib hft
   have hcov : ∀ y : Y, ∃ V : Y.Opens, y ∈ V ∧ IsAffineOpen V := fun y => by
     obtain ⟨-, ⟨V, hV, rfl⟩, hyV, -⟩ :=
@@ -174,13 +174,13 @@ theorem isZero_higherDirectImage_one_of_epi_pullback_of_isFiniteType {X Y : Sche
       topologicalKrullDim ((f ∣_ V y).fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞) :=
     topologicalKrullDim_fiber_morphismRestrict_le f (V y) 1 fun t _ => hdim t
   have hcohV : IsZero
-      (((Stacks.Cohomology.AffineBase.moduleGlobalSections (f ⁻¹ᵁ V y).toScheme).rightDerivedPlus
-        1).obj ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V y).ι).obj F)) :=
+      (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections (f ⁻¹ᵁ V y).toScheme)
+        1)).obj ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V y).ι).obj F)) :=
     isZero_cohomology_one_of_isZero_firstDirectImageStructureSheaf (f ∣_ V y) hdimV
       (isZero_firstDirectImage_structureSheaf_restrict f (V y) h0) _
       (generatingSectionsRestrictPreimage f (V y) G F p hp)
-  have hdirV : IsZero (((Scheme.Modules.pushforward (f ∣_ V y)).rightDerivedPlus
-      ((1 : ℕ) : ℤ)).obj ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V y).ι).obj F)) :=
+  have hdirV : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V y))
+      ((1 : ℕ) : ℤ))).obj ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V y).ι).obj F)) :=
     isZero_rightDerivedPlus_pushforward_of_isZero_cohomology (f ∣_ V y) 1 _ hcohV
   exact IsZero.of_iso hdirV
     (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f (V y) 1 F).symm
@@ -198,7 +198,7 @@ theorem isZero_cohomology_one_of_generatingSections_of_isAffine {X Y : Scheme.{u
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (hfib : ∀ y : Y, IsZero (firstCohomologyStructureSheaf (f.fiber y)))
     (F : X.Modules) [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 1).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 1)).obj F) :=
   isZero_cohomology_one_of_generatingSections_of_isFiniteType f hdim hfib
     (firstDirectImageFiniteTypeOfFibreDimensionOne f inferInstance hdim) F σ
 
@@ -213,7 +213,7 @@ theorem isZero_higherDirectImage_one_of_epi_pullback_of_isProper {X Y : Scheme.{
     (hfib : ∀ y : Y, IsZero (firstCohomologyStructureSheaf (f.fiber y)))
     (F : X.Modules) [F.IsQuasicoherent] (G : Y.Modules) [G.IsQuasicoherent]
     (p : (Scheme.Modules.pullback f).obj G ⟶ F) (hp : Epi p) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus 1).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) 1)).obj F) :=
   isZero_higherDirectImage_one_of_epi_pullback_of_isFiniteType f hdim hfib
     (firstDirectImageFiniteTypeOfFibreDimensionOne f inferInstance hdim) F G p hp
 

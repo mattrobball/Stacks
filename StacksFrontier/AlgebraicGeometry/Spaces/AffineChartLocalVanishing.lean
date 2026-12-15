@@ -40,28 +40,30 @@ of the quasi-coherent `Hⁱ(K)` over `D(g)` are the localization of those over `
 * [Stacks Project, Tag 0CX9](https://stacks.math.columbia.edu/tag/0CX9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasRightDerivedFunctor_chartSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A module over the sections of an affine chart, all of whose elements are killed by powers of
 `g`, has no sections over the basic open `D(g)` when it is the module of sections of a
 quasi-coherent module. -/
 theorem subsingleton_val_obj_openChart_basicOpen (X : AlgebraicSpaces B S hS)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (chartScheme U)) (g : chartRing B S hS X.obj
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (g : chartRing B S hS X.obj
         X.property U)
     (hg : ∀ y : M.val.obj (op U), ∃ k : ℕ, g ^ k • y = 0) :
     Subsingleton (M.val.obj (op (openChart B S hS X.obj U ((chartScheme U).basicOpen g)))) := by
@@ -78,7 +80,7 @@ theorem subsingleton_val_obj_openChart_basicOpen (X : AlgebraicSpaces B S hS)
 
 /-- **The local step of [Stacks, Tag 0CX9].** -/
 theorem exists_affineChart_vanishing_of_isRelativelyPseudoCoherent (X : AlgebraicSpaces B S hS)
-    {T T₀ : BigFppfOver B S hS} [hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {T T₀ : BigFppfOver B S hS} [hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (hX : X.obj ⟶ yoneda.obj T) (hf : IsLocallyOfFiniteType B S hS hX) (p₀ : T₀ ⟶ T)
     (hp₀ : Function.Surjective (representedAffineCommRingCatHom B S hS p₀).hom)
     (K : spaceDerivedCategory B S hS X) (hK : spaceQuasicoherentProp B S hS X K)
@@ -101,7 +103,7 @@ theorem exists_affineChart_vanishing_of_isRelativelyPseudoCoherent (X : Algebrai
       (∀ i : ℤ, i ≠ 0 → ∀ T' : SmallEtale B S hS X.obj, (T' ⟶ c) →
         IsZero (((spaceDerivedHomology B S hS X i).obj K).val.obj (op T'))) ∧
       (∀ T' : SmallEtale B S hS X.obj,
-        IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj T') →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj T') →
         (T' ⟶ c) → Module.FinitePresentation (chartRing B S hS X.obj X.property T')
           (((spaceDerivedHomology B S hS X 0).obj K).val.obj (op T'))) ∧
       (∀ i : ℤ, 0 < i → IsZero ((DerivedCategory.homologyFunctor _ i).obj
@@ -111,12 +113,12 @@ theorem exists_affineChart_vanishing_of_isRelativelyPseudoCoherent (X : Algebrai
   obtain ⟨U, hU, P, hP, hker, hpts⟩ :=
     exists_isAffineChart_prime_of_pointsMap_mem_range B S hS X hX p₀ x hx
   let V := selfChart B S hS T
-  have hV : IsAffine (chartScheme V) := hT
+  have hV : AlgebraicGeometry.IsAffine (chartScheme V) := hT
   -- the two consequences of relative pseudo-coherence at an affine chart `W`
-  have key : ∀ (W : SmallEtale B S hS X.obj) (hW : IsAffine (chartScheme W)),
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := hW
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
-      let : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have key : ∀ (W : SmallEtale B S hS X.obj) (hW : AlgebraicGeometry.IsAffine (chartScheme W)),
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := hW
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+      let : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (W.obj.hom ≫ hX))) :=
         hf _ _ W.obj.hom V.obj.hom _ W.property V.property
           ((Category.comp_id _).trans (yoneda.map_preimage _))
@@ -126,7 +128,7 @@ theorem exists_affineChart_vanishing_of_isRelativelyPseudoCoherent (X : Algebrai
             (yoneda.preimage (W.obj.hom ≫ hX))).appTop.hom).toAlgebra
       let : Algebra.FiniteType ((structurePresheaf B S hS (yoneda.obj T)).obj (op V))
           ((structurePresheaf B S hS X.obj).obj (op W)) :=
-        HasRingHomProperty.appTop (@LocallyOfFiniteType)
+        AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType)
           ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (W.obj.hom ≫ hX))) inferInstance
       (∀ (P : Ideal ((structurePresheaf B S hS X.obj).obj (op W))) [P.IsPrime],
         RingHom.ker (representedAffineCommRingCatHom B S hS p₀).hom ≤
@@ -143,7 +145,7 @@ theorem exists_affineChart_vanishing_of_isRelativelyPseudoCoherent (X : Algebrai
           ((DerivedCategory.homologyFunctor (ModuleCat (chartRing B S hS X.obj X.property W)) 0).obj
             (chartDerivedSections B S hS X.obj X.property W ⟨K, hK⟩))) := by
     intro W hW _ _ _ _ _
-    have h : ∀ m : ℤ, _root_.PseudoCoherence.IsRelativelyPseudoCoherentFrom
+    have h : ∀ m : ℤ, PseudoCoherence.IsRelativelyPseudoCoherentFrom
         (R := (structurePresheaf B S hS (yoneda.obj T)).obj (op V))
         (chartDerivedSections B S hS X.obj X.property W ⟨K, hK⟩) m := fun m =>
       hrel m W V (yoneda.preimage (W.obj.hom ≫ hX))
@@ -155,13 +157,13 @@ theorem exists_affineChart_vanishing_of_isRelativelyPseudoCoherent (X : Algebrai
       StacksDraft.Perfect.finitePresentation_homology_zero_of_isRelativelyPseudoCoherent
         (chartDerivedSections B S hS X.obj X.property W ⟨K, hK⟩) (h _)⟩
   -- spreading out the vanishing at `U`
-  have hU' : IsAffine (chartScheme U) := hU
+  have hU' : AlgebraicGeometry.IsAffine (chartScheme U) := hU
   obtain ⟨g, hgP, hg⟩ := @(key U hU').1 P hP hker
   let g' : chartRing B S hS X.obj X.property U := g
   let c := openChart B S hS X.obj U ((chartScheme U).basicOpen g')
-  have hc' : IsAffine (chartScheme c) :=
+  have hc' : AlgebraicGeometry.IsAffine (chartScheme c) :=
     isAffine_chartScheme_openChart_basicOpen B S hS X.obj U hU' g'
-  have hc : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj c) := hc'
+  have hc : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj c) := hc'
   -- the sections of `Hⁱ(K)`, `i > 0`, over `U` are killed by powers of `g`
   have hgU : ∀ i : ℤ, 0 < i → ∀ y : ((spaceDerivedHomology B S hS X i).obj K).val.obj (op U),
       ∃ k : ℕ, g' ^ k • y = 0 := by
@@ -182,7 +184,7 @@ theorem exists_affineChart_vanishing_of_isRelativelyPseudoCoherent (X : Algebrai
       (chartDerivedSectionsHomologyIso B S hS X K hK c hc i).symm
   refine ⟨c, hc, hpts g' hgP, fun i hi T' f => ?_, fun T' hT' f => ?_, hle⟩
   · rcases lt_or_gt_of_ne hi with hneg | hpos
-    · exact Functor.map_isZero (SheafOfModules.evaluation _ (op T')) (hKb i hneg)
+    · exact Functor.map_isZero (_root_.SheafOfModules.evaluation _ (op T')) (hKb i hneg)
     · have := subsingleton_val_obj_of_subsingleton_affineChart (hK i) hc (hsub i hpos) T' f
       exact ModuleCat.isZero_of_subsingleton _
   · have := (key c hc').2 hle
@@ -193,3 +195,4 @@ theorem exists_affineChart_vanishing_of_isRelativelyPseudoCoherent (X : Algebrai
 end AlgebraicGeometry.Space
 
 end
+end Stacks

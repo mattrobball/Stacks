@@ -51,15 +51,17 @@ Stacks 04WG. It is the right-hand side of Stacks 04WX.
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- A localized big fppf site has all limits of nonempty finite shape. -/
@@ -85,26 +87,26 @@ the localized inclusion of big fppf sites: `u_p [U/_p R]` is a fibred category o
 localized big fppf site, where `[U/_p R]` is the pointwise groupoid fibration whose
 stackification is the quotient stack `[U/R]` of Stacks 044Q. -/
 theorem isFibered_pullbackProj_quotientPrestack (G : GroupoidInAlgebraicSpaces B S hS Bs) :
-    (Comma.pullbackProj (quotientPrestack G).p (inclusionOver h S hS)).IsFibered :=
+    (CategoryTheory.Comma.pullbackProj (quotientPrestack G).p (inclusionOver h S hS)).IsFibered :=
   have : HasNonemptyFiniteLimits (BigFppfOver B S hS) :=
     hasNonemptyFiniteLimits_bigFppfOver S hS
-  Comma.isFibered_pullbackProj _ _ (inclusionOver_preservesLimitsOfShape_of_nonempty h S hS)
+  CategoryTheory.Comma.isFibered_pullbackProj _ _ (inclusionOver_preservesLimitsOfShape_of_nonempty h S hS)
 
 /-- **Stacks 04WG** for the quotient *stack* of a groupoid in algebraic spaces along the
 localized inclusion of big fppf sites: `u_p [U/R]` is a fibred category over the enlarged
 localized big fppf site. -/
 theorem isFibered_pullbackProj_quotientStack (G : GroupoidInAlgebraicSpaces B S hS Bs) :
-    (Comma.pullbackProj (quotientStack G).p (inclusionOver h S hS)).IsFibered :=
+    (CategoryTheory.Comma.pullbackProj (quotientStack G).p (inclusionOver h S hS)).IsFibered :=
   have : HasNonemptyFiniteLimits (BigFppfOver B S hS) :=
     hasNonemptyFiniteLimits_bigFppfOver S hS
-  Comma.isFibered_pullbackProj _ _ (inclusionOver_preservesLimitsOfShape_of_nonempty h S hS)
+  CategoryTheory.Comma.isFibered_pullbackProj _ _ (inclusionOver_preservesLimitsOfShape_of_nonempty h S hS)
 
 /-- The structure functor of `u_p [U/R]`, with its codomain written as the enlarged localized big
 fppf site rather than as the `CategoryTheory.Over` category that site unfolds to. -/
 noncomputable def pullbackQuotientStackProj (G : GroupoidInAlgebraicSpaces B S hS Bs) :
-    Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS) ⥤
+    CategoryTheory.Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS) ⥤
       BigFppfOver B' S (largerContains h hS) :=
-  Comma.pullbackProj (quotientStack G).p (inclusionOver h S hS)
+  CategoryTheory.Comma.pullbackProj (quotientStack G).p (inclusionOver h S hS)
 
 /-- **Stacks 04WG**, restated for `AlgebraicGeometry.Stack.pullbackQuotientStackProj`. -/
 instance isFibered_pullbackQuotientStackProj (G : GroupoidInAlgebraicSpaces B S hS Bs) :
@@ -116,32 +118,33 @@ stackification (`CategoryTheory.Functor.stageThreeProj`, Stacks 02ZN) of `u_p [U
 enlarged localized big fppf site, as in Stacks 04WJ. -/
 noncomputable def pullbackQuotientStack (G : GroupoidInAlgebraicSpaces B S hS Bs) :
     BasedCategory (BigFppfOver B' S (largerContains h hS)) :=
-  BasedCategory.ofFunctor ((pullbackQuotientStackProj h S hS G).stageThreeProj
-    (BigFppfOver.topology B' S (largerContains h hS)))
+  BasedCategory.ofFunctor ((CategoryTheory.Functor.stageThreeProj (pullbackQuotientStackProj h S hS G)
+    (BigFppfOver.topology B' S (largerContains h hS))))
 
 /-- `f⁻¹[U/R]` satisfies descent for the fppf topology of the enlarged localized big site. -/
 theorem isStack_pullbackQuotientStack (G : GroupoidInAlgebraicSpaces B S hS Bs) :
-    (pullbackQuotientStack h S hS G).p.IsStack
-      (BigFppfOver.topology B' S (largerContains h hS)) :=
-  Functor.isStack_stageThreeProj.{u, u, u + 1, u + 1} _ _
+    (CategoryTheory.Functor.IsStack (pullbackQuotientStack h S hS G).p
+      (BigFppfOver.topology B' S (largerContains h hS))) :=
+  CategoryTheory.Functor.isStack_stageThreeProj.{u, u, u + 1, u + 1} _ _
 
 /-- The canonical 1-morphism `u_p [U/R] ⥤ f⁻¹[U/R]` into the stackification. -/
 noncomputable def toPullbackQuotientStack (G : GroupoidInAlgebraicSpaces B S hS Bs) :
-    Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS) ⥤
+    CategoryTheory.Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS) ⥤
       (pullbackQuotientStack h S hS G).obj :=
-  (pullbackQuotientStackProj h S hS G).toStageThree
-    (BigFppfOver.topology B' S (largerContains h hS))
+  (CategoryTheory.Functor.toStageThree (pullbackQuotientStackProj h S hS G)
+    (BigFppfOver.topology B' S (largerContains h hS)))
 
 /-- The canonical 1-morphism into `f⁻¹[U/R]` is *strictly* over the enlarged localized big fppf
 site. -/
 theorem isFibredOneMorphism_toPullbackQuotientStack
     (G : GroupoidInAlgebraicSpaces B S hS Bs) :
-    (pullbackQuotientStackProj h S hS G).IsFibredOneMorphism
-      (pullbackQuotientStack h S hS G).p (toPullbackQuotientStack h S hS G) :=
-  Functor.isFibredOneMorphism_toStageThree _ _
+    (CategoryTheory.Functor.IsFibredOneMorphism (pullbackQuotientStackProj h S hS G)
+      (pullbackQuotientStack h S hS G).p (toPullbackQuotientStack h S hS G)) :=
+  CategoryTheory.Functor.isFibredOneMorphism_toStageThree _ _
 
 end Stack
 
 end AlgebraicGeometry
 
 end
+end Stacks

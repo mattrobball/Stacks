@@ -47,7 +47,7 @@ private theorem testPieceMap_comp_structureMorphism {Y Z : Scheme.{u}} {I J : Ty
 private theorem piecePullbackMap_comp_structureMorphism {X Y Z : Scheme.{u}}
     (f : X ⟶ Y) {I J : Type u} (UX : I → X.Opens) (UY : J → Y.Opens) (a : I → J)
     (ha : ∀ i, UX i ≤ f ⁻¹ᵁ UY (a i)) {T T' : Scheme.{u}} (g : T ⟶ Y) (h : T' ⟶ T)
-    (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (i : I) (q : X ⟶ Z) :
     piecePullbackMap f UX UY a ha g h h' hfst i ≫
       (pullback.fst (pieceMap f UX UY a ha i)
@@ -244,7 +244,7 @@ theorem bivariantPieceAssemblyCap_proper_naturality
       (pieceMap f UX UY a ha i)
       (pieceMap_comp_pieceStructureMorphism C sX sY f hf UX UY a ha i) p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ) :
     letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -326,7 +326,7 @@ theorem bivariantPieceAssemblyCap_flat_naturality
       (pieceMap_comp_pieceStructureMorphism C sX sY f hf UX UY a ha i) p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T)
     [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ) :
     letI : LocallyOfFiniteType h' :=
@@ -441,15 +441,15 @@ theorem bivariantPieceAssemblyCap_gysin_naturality
       (pieceMap_comp_pieceStructureMorphism C sX sY f hf UX UY a ha i) p)
     {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f g).sheaf.obj
-      (pullback f g).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f g).sheaf.obj
+      (Limits.pullback f g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd f g)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd f g)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s
-    let E := Stacks.Divisors.zeroScheme (pullback f g) L' s'
-    ∀ (e : pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback f g) L' s'
+    ∀ (e : Limits.pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap f g D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst f g ≫ sX) =
         pullback.fst f (D.subschemeι ≫ g) ≫ sX)
@@ -494,7 +494,7 @@ theorem bivariantPieceAssemblyCap_gysin_naturality
       zeroSchemePieceImmersion f UX UY a ha g L s i =
         pieceImmersion f UX UY a ha ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) i ≫
           e.hom := by
-    rw [← cancel_mono (Stacks.Divisors.zeroScheme (pullback f g)
+    rw [← cancel_mono (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι,
       Category.assoc, Category.assoc, he]
@@ -578,7 +578,7 @@ theorem bivariantPieceAssemblyCap_gysin_naturality
         ((Scheme.Modules.pullback (g ⁻¹ᵁ UY (a i)).ι).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (g ⁻¹ᵁ UY (a i)).ι L s)).hom ≫
       ((Stacks.Divisors.zeroScheme
-          (pullback (pieceMap f UX UY a ha i)
+          (Limits.pullback (pieceMap f UX UY a ha i)
             (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))
           ((Scheme.Modules.pullback (pullback.snd (pieceMap f UX UY a ha i)
             (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))).obj
@@ -742,7 +742,7 @@ theorem bivariantPieceAssemblyCap_gysin_naturality
         (pullback.fst (pieceMap f UX UY a ha i)
           (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) ≫ ((UX i).ι ≫ sX))) =
       (Stacks.Divisors.zeroScheme
-          (pullback (pieceMap f UX UY a ha i)
+          (Limits.pullback (pieceMap f UX UY a ha i)
             (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))
           ((Scheme.Modules.pullback (pullback.snd (pieceMap f UX UY a ha i)
             (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))).obj
@@ -759,7 +759,7 @@ theorem bivariantPieceAssemblyCap_gysin_naturality
   have heqvinv : eqToHom (congrArg Scheme.IdealSheafData.subscheme
         (zeroScheme_pieceTestProjection f UX UY a ha g L s i).symm) ≫
       ((Stacks.Divisors.zeroScheme
-          (pullback (pieceMap f UX UY a ha i)
+          (Limits.pullback (pieceMap f UX UY a ha i)
             (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))
           ((Scheme.Modules.pullback (pullback.snd (pieceMap f UX UY a ha i)
             (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl))).obj

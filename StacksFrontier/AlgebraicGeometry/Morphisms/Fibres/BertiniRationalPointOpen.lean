@@ -140,10 +140,10 @@ def rationalPointLinearForm
 zero scheme on `𝔸^r_k` of `∑ᵢ xᵢ · ψ(vᵢ)|_U`, pulled back along `𝔸^r_k → Spec k → U`. -/
 theorem universalDivisor_comap_rationalPointSection (x₀ : Spec (.of D.k) ⟶ U.toScheme) :
     D.universalDivisor.comap (D.rationalPointSection (x₀ ≫ U.ι)) =
-      zeroScheme D.parameterBase
+      AlgebraicGeometry.zeroScheme D.parameterBase
         ((Scheme.Modules.pullback (D.parameterBaseProjection ≫ x₀)).obj (D.restrictedModule U))
         (∑ i, AffineSpace.coord (Spec (.of D.k)) (ULift.up i) •
-          pullbackGlobalSections (D.parameterBaseProjection ≫ x₀) (D.restrictedModule U)
+          AlgebraicGeometry.pullbackGlobalSections (D.parameterBaseProjection ≫ x₀) (D.restrictedModule U)
             (D.restrictedSection U (D.basis i))) := by
   let := D.isInvertible
   have hp : AffineSpace.map D.basisIndex x₀ ≫ D.chartProjection U =
@@ -189,11 +189,11 @@ def rationalPointOpen
 theorem ΓIso_hom_rationalPointLinearForm
     (eU : D.restrictedModule U ≅ SheafOfModules.unit U.toScheme.ringCatSheaf)
     (x₀ : Spec (.of D.k) ⟶ U.toScheme) :
-    (AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom (rationalPointLinearForm eU x₀) =
+    (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom (rationalPointLinearForm eU x₀) =
       ∑ i, MvPolynomial.C (rationalPointCoeff eU x₀ i) * MvPolynomial.X (ULift.up i) := by
   rw [rationalPointLinearForm, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_mul, AffineSpace.ΓIso_hom_coord, AffineSpace.ΓIso_hom_appTop, mul_comm]
+  rw [map_mul, AlgebraicGeometry.AffineSpace.ΓIso_hom_coord, AlgebraicGeometry.AffineSpace.ΓIso_hom_appTop, mul_comm]
 
 /-- **The linear form is nonzero** as soon as one of the values `cᵢ = fᵢ(x)` is. -/
 theorem rationalPointLinearForm_ne_zero
@@ -272,10 +272,10 @@ nonzero.** -/
 theorem _root_.Stacks.Divisors.ne_zero_of_notMem_supportSet_comap {Y Z : Scheme.{u}}
     (M : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]
-    (s : Γ(M, ⊤)) (g : Z ⟶ Y) {z : Z} (hz : g.base z ∉ (zeroScheme Y M s).supportSet) :
-    pullbackGlobalSections g M s ≠ 0 := by
+    (s : Γ(M, ⊤)) (g : Z ⟶ Y) {z : Z} (hz : g.base z ∉ (AlgebraicGeometry.zeroScheme Y M s).supportSet) :
+    AlgebraicGeometry.pullbackGlobalSections g M s ≠ 0 := by
   intro hs
-  have hsupp : z ∈ ((zeroScheme Y M s).comap g).supportSet := by
+  have hsupp : z ∈ ((AlgebraicGeometry.zeroScheme Y M s).comap g).supportSet := by
     rw [← Stacks.Divisors.zeroScheme_pullback g M s, hs]
     have hbot : Stacks.Divisors.zeroScheme Z ((Scheme.Modules.pullback g).obj M) 0 = ⊥ := by
       ext V
@@ -293,7 +293,7 @@ theorem universalSection_fibre_ne_zero
     (x₀ : Spec (.of D.k) ⟶ U.toScheme)
     (hx : (x₀ ≫ U.ι) ≫ D.toBase = 𝟙 (Spec (.of D.k)))
     (u : D.parameterBase) (hu : u ∈ rationalPointOpen eU x₀) :
-    pullbackGlobalSections (D.parameterBaseMap.fiberι u)
+    AlgebraicGeometry.pullbackGlobalSections (D.parameterBaseMap.fiberι u)
       ((Scheme.Modules.pullback D.parameterProjection).obj D.L) D.universalSection ≠ 0 := by
   let := D.isInvertible
   have hmem : (D.rationalPointSection (x₀ ≫ U.ι)).base u ∈
@@ -316,7 +316,7 @@ theorem universalSection_restrict_fibre_ne_zero
     (x₀ : Spec (.of D.k) ⟶ U.toScheme)
     (hx : (x₀ ≫ U.ι) ≫ D.toBase = 𝟙 (Spec (.of D.k)))
     (u : (rationalPointOpen eU x₀ : D.parameterBase.Opens)) :
-    pullbackGlobalSections
+    AlgebraicGeometry.pullbackGlobalSections
         ((D.parameterBaseMap ∣_ rationalPointOpen eU x₀).fiberι u ≫
           (D.restrictedParameterSpace (rationalPointOpen eU x₀)).ι)
         ((Scheme.Modules.pullback D.parameterProjection).obj D.L) D.universalSection ≠ 0 := by

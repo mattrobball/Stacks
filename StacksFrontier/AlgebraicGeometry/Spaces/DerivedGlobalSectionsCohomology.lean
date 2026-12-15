@@ -18,6 +18,7 @@ morphisms `𝒪_X[0] ⟶ I[n]` of the homotopy category.
   `H^n(X, A) = 0` exactly when every morphism `𝒪_X[0] ⟶ A[n]` vanishes.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -29,17 +30,18 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Cohomology.SiteModules CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Cohomology.SiteModules _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] ModuleCat.hasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`H^n(X, A) = 0` exactly when `Hom(𝒪_X[0], A[n]) = 0`.** For `A` in `D(𝒪_X)` the degree-`n`
 cohomology of `RΓ(X, A)` vanishes if and only if every morphism `𝒪_X[0] ⟶ A⟦n⟧` of `D(𝒪_X)` is
@@ -118,3 +120,4 @@ theorem isZero_homology_derivedModuleGlobalSectionsSmallEtale_iff (Y : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

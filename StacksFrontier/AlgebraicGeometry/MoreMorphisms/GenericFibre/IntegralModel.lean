@@ -51,11 +51,12 @@ No Stacks tag is attached: Step D is not itself a tag of the source.
   proof
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct nonZeroDivisors
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v w
 
@@ -186,6 +187,7 @@ theorem isDomain_and_isFractionRing_quotient_of_monic {A : Type u} [CommRing A] 
 end MvPolynomial
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The integral model of Stacks Tag 0559.** Let `A` be a domain with fraction field `K`, let
 `L` be a finitely generated field extension of `K` which is geometrically reduced over `K`, and
@@ -203,7 +205,7 @@ theorem exists_integral_model_of_isDomain_tensor (A : Type u) [CommRing A] [IsDo
     (Kbar : Type w) [Field Kbar] [Algebra K Kbar] (hL : IsDomain (L ⊗[K] Kbar)) :
     ∃ (n : ℕ) (v : Fin (n + 1) → L) (P : MvPolynomial (Fin (n + 1)) A),
       IntermediateField.adjoin K (Set.range v) = ⊤ ∧
-      (finLastEquiv A n P).Monic ∧
+      (Stacks.MvPolynomial.finLastEquiv A n P).Monic ∧
       Irreducible (P.map ((algebraMap K Kbar).comp (algebraMap A K))) ∧
       RingHom.ker (aeval v : MvPolynomial (Fin (n + 1)) K →ₐ[K] L).toRingHom =
           Ideal.span {P.map (algebraMap A K)} ∧
@@ -223,3 +225,4 @@ theorem exists_integral_model_of_isDomain_tensor (A : Type u) [CommRing A] [IsDo
 end Algebra
 
 end
+end Stacks

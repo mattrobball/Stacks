@@ -49,6 +49,7 @@ statement, and would anyway only re-refute the source's own proof step, which
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -121,3 +122,4 @@ instance isScalarTower_NC_PRed_NC : IsScalarTower NC PRed NC :=
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

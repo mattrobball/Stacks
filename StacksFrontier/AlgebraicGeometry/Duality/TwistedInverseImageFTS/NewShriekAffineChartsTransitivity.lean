@@ -21,7 +21,7 @@ that of `H⁰(f_new^! 𝒪_Y)|_V`, restricted to `W`, followed by the one for `W
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -62,36 +62,36 @@ theorem homologyPullIsoOfOpenImmersion_comp {A B C : Scheme.{u}} (a : A ⟶ B) (
     homologyPullIsoOfOpenImmersion (a ≫ b) K ≪≫
         (Scheme.Modules.restrictFunctorComp a b).app _ =
       (@DerivedCategory.homologyFunctor A.Modules _ _
-        (PerfectApproximation.standardModel A) 0).mapIso
+        (AlgebraicGeometry.PerfectApproximation.standardModel A) 0).mapIso
           ((UpperShriekDuality.pullCompIso a b (a ≫ b) rfl).app K).symm ≪≫
         homologyPullIsoOfOpenImmersion a ((pull b).obj K) ≪≫
         (Scheme.Modules.restrictFunctor a).mapIso (homologyPullIsoOfOpenImmersion b K) := by
   ext1
   simp only [homologyPullIsoOfOpenImmersion, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom]
   exact homologyPullIsoOfOpenImmersion_comp_chase
-    (@DerivedCategory.homologyFunctor A.Modules _ _ (PerfectApproximation.standardModel A) 0)
-    (@DerivedCategory.homologyFunctor B.Modules _ _ (PerfectApproximation.standardModel B) 0)
+    (@DerivedCategory.homologyFunctor A.Modules _ _ (AlgebraicGeometry.PerfectApproximation.standardModel A) 0)
+    (@DerivedCategory.homologyFunctor B.Modules _ _ (AlgebraicGeometry.PerfectApproximation.standardModel B) 0)
     (Scheme.Modules.restrictFunctor a).mapDerivedCategory (Scheme.Modules.restrictFunctor a)
-    ((Scheme.Modules.derivedRestrictIsoDerivedPullback (a ≫ b)).app K)
-    (((Scheme.Modules.restrictFunctor (a ≫ b)).mapDerivedCategoryHomologyIso 0).app K)
+    ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback (a ≫ b)).app K)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor (a ≫ b)) 0)).app K)
     ((Scheme.Modules.restrictFunctorComp a b).hom.app _)
     ((UpperShriekDuality.pullCompIso a b (a ≫ b) rfl).app K)
     ((Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical a.toLRSHom.toShHom
       b.toLRSHom.toShHom).app K)
-    ((Scheme.Modules.derivedRestrictIsoDerivedPullback a).app ((pull b).obj K))
-    (((Scheme.Modules.restrictFunctor a).mapDerivedCategoryHomologyIso 0).app ((pull b).obj K))
-    ((Scheme.Modules.derivedRestrictIsoDerivedPullback b).app K)
-    (((Scheme.Modules.restrictFunctor b).mapDerivedCategoryHomologyIso 0).app K)
-    ((Functor.mapDerivedCategoryCompIsoOfCompIso
+    ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback a).app ((pull b).obj K))
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor a) 0)).app ((pull b).obj K))
+    ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback b).app K)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor b) 0)).app K)
+    ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Scheme.Modules.restrictFunctorComp a b).symm).hom.app K)
-    (((Scheme.Modules.restrictFunctor a).mapDerivedCategoryHomologyIso 0).app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor a) 0)).app
       ((Scheme.Modules.restrictFunctor b).mapDerivedCategory.obj K))
     ((Scheme.Modules.restrictFunctorComp a b).inv.app _)
     (pullCompIso_hom_app_rfl a b K)
-    (NatTrans.congr_app (Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_comp a b) K)
-    (Scheme.Modules.homologyFunctor_map_mapDerivedCategoryCompIso_restrictFunctorComp a b K)
+    (NatTrans.congr_app (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_comp a b) K)
+    (AlgebraicGeometry.Scheme.Modules.homologyFunctor_map_mapDerivedCategoryCompIso_restrictFunctorComp a b K)
     ((Scheme.Modules.restrictFunctorComp a b).inv_hom_id_app _)
-    (((Scheme.Modules.restrictFunctor a).mapDerivedCategoryHomologyIso 0).hom.naturality _)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor a) 0)).hom.naturality _)
 
 end Stacks.Duality
 
@@ -103,7 +103,7 @@ open _root_.AlgebraicGeometry Opposite
 
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Duality.UpperShriekDuality (pullCompIso)
-open CategoryTheory.MonoidalClosed (dualInto)
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed
@@ -112,7 +112,7 @@ variable {V X Y : Scheme.{u}} (ι : V ⟶ X) [IsOpenImmersion ι]
 
 /-- The components of `dualIntoMapIso`. -/
 theorem relativeDualMapIso_hom_app_eq {Z : Scheme.{u}} {ω ω' : Std Z} (e : ω ≅ ω') (P : (Std Z)ᵒᵖ) :
-    (dualIntoMapIso e).hom.app P = ((sheafHom Z).obj P).map e.hom :=
+    (dualIntoMapIso e).hom.app P = ((TwistedInverseImageDuality.sheafHom Z).obj P).map e.hom :=
   rfl
 
 /-- Two naturality squares pasted. -/
@@ -133,7 +133,7 @@ theorem fNewShriekRestrictIso_naturality_dualizing (f : X ⟶ Y) (k : V ⟶ Y) (
     relativeDualMapIso_hom_app_eq]
   rw [pullDualIso_hom_app, pullDualIso_hom_app]
   exact comp_comp_eq_comp_comp_of_naturality _ _ _ _ _ _ _
-    (pullSheafHomMap_naturality_right ι _ s.hom) (((sheafHom V).map _).naturality _)
+    (pullSheafHomMap_naturality_right ι _ s.hom) (((TwistedInverseImageDuality.sheafHom V).map _).naturality _)
 
 /-- Three images under a functor composed. -/
 theorem functor_map_comp₃_eq {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟] (F : 𝒞 ⥤ 𝒟) {a b c d : 𝒞}
@@ -184,15 +184,15 @@ theorem homologyPullIsoOfOpenImmersion_naturality_chase {𝒜 ℬ 𝒟 ℰ : Typ
 /-- `H⁰` commutes with restriction along an open immersion, naturally. -/
 theorem homologyPullIsoOfOpenImmersion_naturality {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     {K K' : Std X} (φ : K ⟶ K') :
-    (@DerivedCategory.homologyFunctor U.Modules _ _ (PerfectApproximation.standardModel U) 0).map
+    (@DerivedCategory.homologyFunctor U.Modules _ _ (AlgebraicGeometry.PerfectApproximation.standardModel U) 0).map
         ((pull j).map φ) ≫ (homologyPullIsoOfOpenImmersion j K').hom =
       (homologyPullIsoOfOpenImmersion j K).hom ≫ (Scheme.Modules.restrictFunctor j).map
         ((@DerivedCategory.homologyFunctor X.Modules _ _
-          (PerfectApproximation.standardModel X) 0).map φ) := by
+          (AlgebraicGeometry.PerfectApproximation.standardModel X) 0).map φ) := by
   simp only [homologyPullIsoOfOpenImmersion, Iso.trans_hom]
   exact homologyPullIsoOfOpenImmersion_naturality_chase _ _ _ _ _ φ _ _ _ _
-    ((Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.naturality φ)
-    (((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso 0).hom.naturality φ)
+    ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.naturality φ)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor j) 0)).hom.naturality φ)
 
 /-- `homologyPullIsoOfOpenImmersion_comp` along any `a ≫ b = k`. -/
 theorem homologyPullIsoOfOpenImmersion_comp' {A B C : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C)
@@ -201,13 +201,13 @@ theorem homologyPullIsoOfOpenImmersion_comp' {A B C : Scheme.{u}} (a : A ⟶ B) 
     homologyPullIsoOfOpenImmersion k K ≪≫ (Scheme.Modules.restrictFunctorCongr w).symm.app _ ≪≫
         (Scheme.Modules.restrictFunctorComp a b).app _ =
       (@DerivedCategory.homologyFunctor A.Modules _ _
-        (PerfectApproximation.standardModel A) 0).mapIso
+        (AlgebraicGeometry.PerfectApproximation.standardModel A) 0).mapIso
           ((UpperShriekDuality.pullCompIso a b k w).app K).symm ≪≫
         homologyPullIsoOfOpenImmersion a ((pull b).obj K) ≪≫
         (Scheme.Modules.restrictFunctor a).mapIso (homologyPullIsoOfOpenImmersion b K) := by
   subst w
   have hc : (Scheme.Modules.restrictFunctorCongr (rfl : a ≫ b = a ≫ b)).symm.app
-      ((@DerivedCategory.homologyFunctor C.Modules _ _ (PerfectApproximation.standardModel C) 0).obj
+      ((@DerivedCategory.homologyFunctor C.Modules _ _ (AlgebraicGeometry.PerfectApproximation.standardModel C) 0).obj
         K) = Iso.refl _ := by
     ext1
     refine Scheme.Modules.hom_ext _ _ (fun U => ?_)
@@ -228,7 +228,7 @@ open Stacks.Duality.TwistedInverseImageDuality (Std comparison plusCoh plusCoh_l
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S}
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -263,7 +263,7 @@ theorem newShriekStructureSheafZerothRestrictIso_trans_chase {𝒜 ℬ 𝒟 ℰ 
 
 omit [LocallyQuasiFinite f] in
 open UpperShriekDuality TwistedInverseImageDuality in
-open CategoryTheory.MonoidalClosed (dualInto) in
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto) in
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed in
 /-- **(G1) `H⁰(f_new^! 𝒪_Y)|_V ≅ H⁰((V → Y)_new^! 𝒪_Y)` is transitive** for `W ⊆ V`. -/
 theorem newShriekStructureSheafZerothRestrictIso_trans {V W : X.Opens} (hWV : W ≤ V) :
@@ -275,11 +275,11 @@ theorem newShriekStructureSheafZerothRestrictIso_trans {V W : X.Opens} (hWV : W 
         (newShriekStructureSheafZerothRestrictIso c f 𝒦X 𝒦Y V) ≪≫
       ((homologyPullIsoOfOpenImmersion (X.homOfLE hWV) _).symm ≪≫
         (@DerivedCategory.homologyFunctor W.toScheme.Modules _ _
-          (PerfectApproximation.standardModel W.toScheme) 0).mapIso
+          (AlgebraicGeometry.PerfectApproximation.standardModel W.toScheme) 0).mapIso
           ((fNewShriekRestrictIso (X.homOfLE hWV) (V.ι ≫ f) (W.ι ≫ f)
               (by rw [← Category.assoc, Scheme.homOfLE_ι]) (stdComplex c (𝒦X.restrict V))
               (stdComplex c 𝒦Y)).app (structureStd Y) ≪≫
-            (Functor.isoWhiskerLeft (dualInto (stdComplex c 𝒦Y)).rightOp
+            (Functor.isoWhiskerLeft (CategoryTheory.MonoidalClosed.dualInto (stdComplex c 𝒦Y)).rightOp
               (Functor.isoWhiskerLeft (pull (W.ι ≫ f)).op
                 (dualIntoMapIso (stdComplexRestrictLEIso c 𝒦X hWV).symm))).app
               (structureStd Y))) =
@@ -289,9 +289,9 @@ theorem newShriekStructureSheafZerothRestrictIso_trans {V W : X.Opens} (hWV : W 
     Functor.mapIso_hom, Iso.symm_hom, Iso.app_hom]
   refine newShriekStructureSheafZerothRestrictIso_trans_chase
     (@DerivedCategory.homologyFunctor W.toScheme.Modules _ _
-      (PerfectApproximation.standardModel W.toScheme) 0)
+      (AlgebraicGeometry.PerfectApproximation.standardModel W.toScheme) 0)
     (@DerivedCategory.homologyFunctor V.toScheme.Modules _ _
-      (PerfectApproximation.standardModel V.toScheme) 0)
+      (AlgebraicGeometry.PerfectApproximation.standardModel V.toScheme) 0)
     (Scheme.Modules.restrictFunctor (X.homOfLE hWV)) (pull (X.homOfLE hWV))
     ((Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι hWV)).inv.app
       (newShriekStructureSheafZeroth c f 𝒦X 𝒦Y))
@@ -301,7 +301,7 @@ theorem newShriekStructureSheafZerothRestrictIso_trans {V W : X.Opens} (hWV : W 
       ((fNewShriekStd f (stdComplex c 𝒦X) (stdComplex c 𝒦Y)).obj (structureStd Y)))
     ((fNewShriekRestrictIso V.ι f (V.ι ≫ f) rfl (stdComplex c 𝒦X) (stdComplex c 𝒦Y)).app
         (structureStd Y) ≪≫
-      (Functor.isoWhiskerLeft ((dualInto (stdComplex c 𝒦Y)).rightOp ⋙ (pull (V.ι ≫ f)).op)
+      (Functor.isoWhiskerLeft ((CategoryTheory.MonoidalClosed.dualInto (stdComplex c 𝒦Y)).rightOp ⋙ (pull (V.ι ≫ f)).op)
         (dualIntoMapIso (stdComplexRestrictIso c 𝒦X V).symm)).app (structureStd Y))
     (homologyPullIsoOfOpenImmersion (X.homOfLE hWV)
       ((fNewShriekStd (V.ι ≫ f) (stdComplex c (𝒦X.restrict V)) (stdComplex c 𝒦Y)).obj
@@ -309,14 +309,14 @@ theorem newShriekStructureSheafZerothRestrictIso_trans {V W : X.Opens} (hWV : W 
     ((fNewShriekRestrictIso (X.homOfLE hWV) (V.ι ≫ f) (W.ι ≫ f)
         (by rw [← Category.assoc, Scheme.homOfLE_ι]) (stdComplex c (𝒦X.restrict V))
         (stdComplex c 𝒦Y)).app (structureStd Y) ≪≫
-      (Functor.isoWhiskerLeft (dualInto (stdComplex c 𝒦Y)).rightOp
+      (Functor.isoWhiskerLeft (CategoryTheory.MonoidalClosed.dualInto (stdComplex c 𝒦Y)).rightOp
         (Functor.isoWhiskerLeft (pull (W.ι ≫ f)).op
           (dualIntoMapIso (stdComplexRestrictLEIso c 𝒦X hWV).symm))).app (structureStd Y))
     (homologyPullIsoOfOpenImmersion W.ι
       ((fNewShriekStd f (stdComplex c 𝒦X) (stdComplex c 𝒦Y)).obj (structureStd Y)))
     ((fNewShriekRestrictIso W.ι f (W.ι ≫ f) rfl (stdComplex c 𝒦X) (stdComplex c 𝒦Y)).app
         (structureStd Y) ≪≫
-      (Functor.isoWhiskerLeft ((dualInto (stdComplex c 𝒦Y)).rightOp ⋙ (pull (W.ι ≫ f)).op)
+      (Functor.isoWhiskerLeft ((CategoryTheory.MonoidalClosed.dualInto (stdComplex c 𝒦Y)).rightOp ⋙ (pull (W.ι ≫ f)).op)
         (dualIntoMapIso (stdComplexRestrictIso c 𝒦X W).symm)).app (structureStd Y))
     ((UpperShriekDuality.pullCompIso (X.homOfLE hWV) V.ι W.ι (X.homOfLE_ι hWV)).app
       ((fNewShriekStd f (stdComplex c 𝒦X) (stdComplex c 𝒦Y)).obj (structureStd Y)))

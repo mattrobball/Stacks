@@ -34,24 +34,26 @@ presentation (Stacks 0H96), hence quasi-coherent.
 * [Stacks Project, Tag 05UH](https://stacks.math.columbia.edu/tag/05UH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable {n r : ℕ}
 
 /-- The free module `𝒪^{⊕ r}` on `ℙⁿ_T` is of finite presentation. -/
-instance isFinitePresentation_freeModule (T : Scheme.{u}) :
+instance isFinitePresentation_freeModule (T : AlgebraicGeometry.Scheme.{u}) :
     (freeModule n r T).IsFinitePresentation :=
   Space.FpAssembly.isFinitePresentation_sigma
     (fun _ : Fin r => Scheme.unitModule (projectiveSpaceOver n T)) (fun _ => inferInstance)
 
 /-- The target of a Grassmannian presentation is of finite presentation. -/
-theorem isFinitePresentation_presentation_target {T : Scheme.{u}} {k N : ℕ}
+theorem isFinitePresentation_presentation_target {T : AlgebraicGeometry.Scheme.{u}} {k N : ℕ}
     (q : Grassmannian.QuotientPresentation T k N) : q.target.IsFinitePresentation :=
   have := q.finiteLocallyFree
   have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
@@ -59,7 +61,7 @@ theorem isFinitePresentation_presentation_target {T : Scheme.{u}} {k N : ℕ}
   Stacks.SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree q.target
 
 /-- **The kernel of a Grassmannian presentation is of finite type** (Stacks 01BP). -/
-instance isFiniteType_kernel_presentation {T : Scheme.{u}} {k N : ℕ}
+instance isFiniteType_kernel_presentation {T : AlgebraicGeometry.Scheme.{u}} {k N : ℕ}
     (q : Grassmannian.QuotientPresentation T k N) : (kernel q.map).IsFiniteType :=
   haveI := isFinitePresentation_presentation_target q
   haveI := q.map_epi
@@ -67,10 +69,10 @@ instance isFiniteType_kernel_presentation {T : Scheme.{u}} {k N : ℕ}
 
 /-- **`ℱ^{(m)}` is of finite presentation** (Stacks 0H96), where `ℱ^{(m)}` is the cokernel of
 `u_m : π^* ker(q) ⟶ 𝒪^{⊕ r}(m)`. -/
-instance isFinitePresentation_presentationCokernel (m : ℕ) {T : Scheme.{u}} {k : ℕ}
+instance isFinitePresentation_presentationCokernel (m : ℕ) {T : AlgebraicGeometry.Scheme.{u}} {k : ℕ}
     (q : Grassmannian.QuotientPresentation T k (freeRank.{u} n r m)) :
     (presentationCokernel m q).IsFinitePresentation :=
-  haveI : ((Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).obj
+  haveI : ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver n T ↘ T)).obj
       (kernel q.map)).IsFiniteType :=
     @Stacks.AlgebraicGeometry.FlatBaseChange.isFiniteType_pullback _ _ _ _
       (isFiniteType_kernel_presentation q)
@@ -79,7 +81,7 @@ instance isFinitePresentation_presentationCokernel (m : ℕ) {T : Scheme.{u}} {k
   Stacks.SheafOfModules.isFinitePresentation_cokernel (presentationTwistMap m q)
 
 /-- `ℱ^{(m)}` is quasi-coherent. -/
-instance isQuasicoherent_presentationCokernel (m : ℕ) {T : Scheme.{u}} {k : ℕ}
+instance isQuasicoherent_presentationCokernel (m : ℕ) {T : AlgebraicGeometry.Scheme.{u}} {k : ℕ}
     (q : Grassmannian.QuotientPresentation T k (freeRank.{u} n r m)) :
     (presentationCokernel m q).IsQuasicoherent :=
   Stacks.Modules.isQuasicoherent_of_isFinitePresentation _
@@ -87,3 +89,4 @@ instance isQuasicoherent_presentationCokernel (m : ℕ) {T : Scheme.{u}} {k : �
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

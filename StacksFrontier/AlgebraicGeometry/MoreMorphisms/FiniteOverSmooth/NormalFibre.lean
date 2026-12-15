@@ -41,16 +41,18 @@ that is `AlgebraicGeometry.Scheme.Hom.isGeometricallyNormalAt_asFiber` below.
 * [Stacks Project, Tag 033J](https://stacks.math.columbia.edu/tag/033J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Normality passes to the source of an open immersion, the stalks being unchanged. -/
-theorem isNormal_of_isOpenImmersion {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j]
+theorem isNormal_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
     [IsNormal Y] : IsNormal X := by
   refine (isNormal_iff_stalk_normal X).2 fun x ↦ ?_
   let e := (asIso (j.stalkMap x)).commRingCatIsoToRingEquiv
@@ -62,27 +64,28 @@ theorem isNormal_of_isOpenImmersion {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImme
 
 /-- The spectrum of an integrally closed domain is a normal scheme. -/
 theorem isNormal_spec_of_isIntegrallyClosed (R : Type u) [CommRing R] [IsDomain R]
-    [IsIntegrallyClosed R] : IsNormal (Spec (.of R)) :=
+    [IsIntegrallyClosed R] : IsNormal (AlgebraicGeometry.Spec (.of R)) :=
   isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed R)
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- A geometrically normal scheme over a field is geometrically reduced. -/
-theorem geometricallyReduced_of_isGeometricallyNormal {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (hf : IsGeometricallyNormal f) : GeometricallyReduced f :=
+theorem geometricallyReduced_of_isGeometricallyNormal {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (hf : IsGeometricallyNormal f) : AlgebraicGeometry.GeometricallyReduced f :=
   (geometricallyReduced_iff_forall_isGeometricallyReducedAt f).2
     fun x K _ _ x' hx' ↦ IsNormalRing.isReduced (hf x K x' hx')
 
 /-- Transporting the canonical point of a fibre along an equality of base points does not change
 its image in the total space. -/
-theorem fiberι_cast_asFiber {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) {y : Y} (hy : f x = y) :
+theorem fiberι_cast_asFiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) {y : Y} (hy : f x = y) :
     f.fiberι y (hy ▸ f.asFiber x) = x := by
   cases hy
   exact f.fiberι_asFiber x
 
 /-- The fibre condition in the definition of a normal morphism, read at an arbitrary point of an
 arbitrary fibre rather than at a point of the shape `f.asFiber x`. -/
-private theorem isGeometricallyNormalAt_of_fiberι {X S : Scheme.{u}} (f : X ⟶ S)
+private theorem isGeometricallyNormalAt_of_fiberι {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hf : IsNormal f) (x : X) (s : S) (hx : f x = s) :
     ∀ y : f.fiber s, f.fiberι s y = x →
       IsGeometricallyNormalAt (f.fiberToSpecResidueField s) y := by
@@ -96,18 +99,18 @@ private theorem isGeometricallyNormalAt_of_fiberι {X S : Scheme.{u}} (f : X ⟶
 /-- **Stacks Project, Tag 0390.** Every fibre of a normal morphism is geometrically normal over
 the residue field of its base point. -/
 @[ega "IV 6.8.4" "6.8.4(ii)"]
-theorem IsNormal.isGeometricallyNormal_fiber {X S : Scheme.{u}} {f : X ⟶ S} (hf : IsNormal f)
+theorem IsNormal.isGeometricallyNormal_fiber {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (hf : IsNormal f)
     (s : S) : IsGeometricallyNormal (f.fiberToSpecResidueField s) := fun y ↦
-  isGeometricallyNormalAt_of_fiberι f hf (f.fiberι s y) s (f.apply_fiberι s y) y rfl
+  isGeometricallyNormalAt_of_fiberι f hf (f.fiberι s y) s ((apply_fiberι f s y)) y rfl
 
 /-- **Stacks Project, Tag 0391**, in the direction needed here: a normal morphism is flat. -/
-theorem IsNormal.flat {X S : Scheme.{u}} {f : X ⟶ S} (hf : IsNormal f) : Flat f :=
-  Flat.of_stalkMap f fun x ↦ show IsFlatAt f.toLRSHom.toShHom x from (hf x).1
+theorem IsNormal.flat {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (hf : IsNormal f) : AlgebraicGeometry.Flat f :=
+  AlgebraicGeometry.Flat.of_stalkMap f fun x ↦ show IsFlatAt f.toLRSHom.toShHom x from (hf x).1
 
 /-- A normal morphism has geometrically reduced fibres. -/
-theorem IsNormal.geometricallyReduced {X S : Scheme.{u}} {f : X ⟶ S} (hf : IsNormal f) :
-    GeometricallyReduced f := by
-  rw [GeometricallyReduced.eq_geometrically, geometrically_iff_forall_fiberToSpecResidueField]
+theorem IsNormal.geometricallyReduced {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (hf : IsNormal f) :
+    AlgebraicGeometry.GeometricallyReduced f := by
+  rw [AlgebraicGeometry.GeometricallyReduced.eq_geometrically, AlgebraicGeometry.geometrically_iff_forall_fiberToSpecResidueField]
   exact fun s ↦ (geometricallyReduced_of_isGeometricallyNormal _
     (hf.isGeometricallyNormal_fiber s)).geometrically_isReduced
 
@@ -116,3 +119,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

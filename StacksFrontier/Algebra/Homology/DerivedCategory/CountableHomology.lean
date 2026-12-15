@@ -81,7 +81,7 @@ private theorem countable_X₂_of_exact {S : ShortComplex (ModuleCat.{u} R)} (hS
     (h₁ : Countable S.X₁) (h₃ : Countable S.X₃) : Countable S.X₂ :=
   have := h₁
   have := h₃
-  ShortComplex.countable_X₂ S hS
+  CategoryTheory.ShortComplex.countable_X₂ S hS
 
 /-- An object of the derived category of `R`-modules **has countable homology** when all of its
 homology modules are countable. -/

@@ -55,18 +55,20 @@ the admissible open is dense.
 * [Stacks Project, Tag 0F86](https://stacks.math.columbia.edu/tag/0F86)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfSite
 
 /-- **An admissible blowing up of a scheme contained in a big fppf site is contained in it.** -/
-theorem contains_of_isAdmissibleBlowup (B : BigFppfSite.{u}) {X X' : Scheme.{u}}
+theorem contains_of_isAdmissibleBlowup (B : BigFppfSite.{u}) {X X' : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) {U : X.Opens} {f : X' ⟶ X}
     (hf : Stacks.Blowup.IsAdmissibleBlowup U f) : B.Contains X' := by
   obtain ⟨I, -, -, e, -⟩ := (Stacks.Blowup.isAdmissibleBlowup_iff U f).mp hf
@@ -76,14 +78,14 @@ end BigFppfSite
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-compactness and quasi-separatedness of a scheme cover -/
 
 /-- **The scheme of a site object of finite presentation over a quasi-compact and absolutely
 quasi-separated algebraic space is quasi-compact and quasi-separated.** -/
 theorem compactSpace_and_quasiSeparatedSpace_of_isFinitePresentation
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X) (hX : IsAlgebraicSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
@@ -103,7 +105,7 @@ variable {B S hS}
 category over `S`.**  Its underlying scheme is the blown-up scheme itself, by
 `AlgebraicGeometry.Space.toScheme_obj_admissibleBlowupObj`; the structure morphism to `S` is the
 blowing-up morphism followed by that of `T`. -/
-def admissibleBlowupObj (T : BigFppfOver B S hS) {T' : Scheme.{u}}
+def admissibleBlowupObj (T : BigFppfOver B S hS) {T' : AlgebraicGeometry.Scheme.{u}}
     {U : ((BigFppfOver.toScheme B S hS).obj T).Opens}
     {f : T' ⟶ (BigFppfOver.toScheme B S hS).obj T}
     (hf : Stacks.Blowup.IsAdmissibleBlowup U f) : BigFppfOver B S hS :=
@@ -111,7 +113,7 @@ def admissibleBlowupObj (T : BigFppfOver B S hS) {T' : Scheme.{u}}
     (f ≫ B.inclusion.map T.hom)
 
 /-- The blowing-up morphism, as a morphism of the big fppf category over `S`. -/
-def admissibleBlowupObjHom (T : BigFppfOver B S hS) {T' : Scheme.{u}}
+def admissibleBlowupObjHom (T : BigFppfOver B S hS) {T' : AlgebraicGeometry.Scheme.{u}}
     {U : ((BigFppfOver.toScheme B S hS).obj T).Opens}
     {f : T' ⟶ (BigFppfOver.toScheme B S hS).obj T}
     (hf : Stacks.Blowup.IsAdmissibleBlowup U f) : admissibleBlowupObj T hf ⟶ T :=
@@ -119,7 +121,7 @@ def admissibleBlowupObjHom (T : BigFppfOver B S hS) {T' : Scheme.{u}}
 
 /-- The scheme underlying `AlgebraicGeometry.Space.admissibleBlowupObj` is the blown-up scheme
 itself. -/
-theorem toScheme_obj_admissibleBlowupObj (T : BigFppfOver B S hS) {T' : Scheme.{u}}
+theorem toScheme_obj_admissibleBlowupObj (T : BigFppfOver B S hS) {T' : AlgebraicGeometry.Scheme.{u}}
     {U : ((BigFppfOver.toScheme B S hS).obj T).Opens}
     {f : T' ⟶ (BigFppfOver.toScheme B S hS).obj T}
     (hf : Stacks.Blowup.IsAdmissibleBlowup U f) :
@@ -128,7 +130,7 @@ theorem toScheme_obj_admissibleBlowupObj (T : BigFppfOver B S hS) {T' : Scheme.{
 
 /-- The morphism of schemes underlying
 `AlgebraicGeometry.Space.admissibleBlowupObjHom` is the blowing-up morphism itself. -/
-theorem toScheme_map_admissibleBlowupObjHom (T : BigFppfOver B S hS) {T' : Scheme.{u}}
+theorem toScheme_map_admissibleBlowupObjHom (T : BigFppfOver B S hS) {T' : AlgebraicGeometry.Scheme.{u}}
     {U : ((BigFppfOver.toScheme B S hS).obj T).Opens}
     {f : T' ⟶ (BigFppfOver.toScheme B S hS).obj T}
     (hf : Stacks.Blowup.IsAdmissibleBlowup U f) :
@@ -137,7 +139,7 @@ theorem toScheme_map_admissibleBlowupObjHom (T : BigFppfOver B S hS) {T' : Schem
 
 /-- **An admissible blowing up of the scheme of a site object is proper as a morphism of
 algebraic spaces.** -/
-theorem isProper_yoneda_map_admissibleBlowupObjHom (T : BigFppfOver B S hS) {T' : Scheme.{u}}
+theorem isProper_yoneda_map_admissibleBlowupObjHom (T : BigFppfOver B S hS) {T' : AlgebraicGeometry.Scheme.{u}}
     {U : ((BigFppfOver.toScheme B S hS).obj T).Opens}
     {f : T' ⟶ (BigFppfOver.toScheme B S hS).obj T}
     (hf : Stacks.Blowup.IsAdmissibleBlowup U f) :
@@ -147,7 +149,7 @@ theorem isProper_yoneda_map_admissibleBlowupObjHom (T : BigFppfOver B S hS) {T' 
 /-- **An admissible blowing up of the scheme of a site object along a topologically dense open
 is surjective as a morphism of algebraic spaces.** -/
 theorem isSurjective_yoneda_map_admissibleBlowupObjHom (T : BigFppfOver B S hS)
-    {T' : Scheme.{u}} {U : ((BigFppfOver.toScheme B S hS).obj T).Opens}
+    {T' : AlgebraicGeometry.Scheme.{u}} {U : ((BigFppfOver.toScheme B S hS).obj T).Opens}
     {f : T' ⟶ (BigFppfOver.toScheme B S hS).obj T}
     (hf : Stacks.Blowup.IsAdmissibleBlowup U f)
     (hU : Dense (U : Set ((BigFppfOver.toScheme B S hS).obj T))) :
@@ -159,3 +161,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

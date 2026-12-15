@@ -36,9 +36,10 @@ in the form in which the twisting by `θ` has already been absorbed into `q`.
 * [Stacks Project, Tag 08UK](https://stacks.math.columbia.edu/tag/08UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.Conormal (kernelIdeal IdealRestriction presentationScalar)
 open Stacks.Sites.SqZeroPushout
@@ -259,3 +260,4 @@ end IsIso
 end Deformation.AlgebraExtension
 
 end
+end Stacks

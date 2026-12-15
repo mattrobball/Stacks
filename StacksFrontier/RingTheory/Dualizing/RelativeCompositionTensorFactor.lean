@@ -48,13 +48,14 @@ object `K_{A/R} ⊗ᴸ_A K_{B/A}`.
 * [Stacks Project, Tag 0E2H](https://stacks.math.columbia.edu/tag/0E2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory
+open _root_.CochainComplex CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -225,3 +226,4 @@ end Composite
 end Dualizing
 
 end
+end Stacks

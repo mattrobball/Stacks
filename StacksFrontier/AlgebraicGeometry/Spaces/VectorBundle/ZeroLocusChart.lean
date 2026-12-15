@@ -32,15 +32,17 @@ proves that the inverse image of the zero locus in `E ×_W V` is exactly that cl
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chart reading of the morphism of algebras given by `ε : 𝒜 ⟶ 𝒪_X`** is `ε` at the
 chart followed by pullback of functions along `v : T ⟶ V`. -/
@@ -57,14 +59,14 @@ theorem chartEval_augmentationPushforwardAlgebraHom {X : AlgebraicSpaces B S hS}
 
 variable (W : AlgebraicSpaces B S hS) (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F]
-  (V : SmallEtale B S hS W.obj) [IsAffine (chartScheme V)]
+  (V : SmallEtale B S hS W.obj) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- The augmentation `ε_V : Γ(V, Sym(ℰ)) ⟶ Γ(V, 𝒪)` on an étale chart. -/
 abbrev chartAugmentation :
     (symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V) ⟶ Γ(chartScheme V, ⊤) :=
   (vectorBundleAugmentation B S hS W F).right.hom.app (op V)
 
-omit [SheafOfModules.IsFiniteLocallyFree F] [IsAffine (chartScheme V)] in
+omit [SheafOfModules.IsFiniteLocallyFree F] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The augmentation is a retraction of the structure map. -/
 theorem chartAlgebraMap_comp_chartAugmentation :
     chartAlgebraMap B S hS (symmetricAlgebraSheaf B S hS W F) V ≫
@@ -76,11 +78,11 @@ omit [SheafOfModules.IsFiniteLocallyFree F] in
 /-- The composite of `V ≅ Spec Γ(V, 𝒪)`, the morphism `Spec ε_V` and the chart map
 `Spec Γ(V, Sym(ℰ)) ⟶ V` is the identity of `V`. -/
 theorem specChartMap_comp :
-    ((chartScheme V).isoSpec.hom ≫ Spec.map (chartAugmentation B S hS W F V)) ≫
+    ((chartScheme V).isoSpec.hom ≫ AlgebraicGeometry.Spec.map (chartAugmentation B S hS W F V)) ≫
         specChartMap B S hS (symmetricAlgebraSheaf B S hS W F) V =
       (BigFppfOver.toScheme B S hS).map (𝟙 V.obj.left) := by
-  rw [specChartMap, Category.assoc, ← Category.assoc (Spec.map _), ← Spec.map_comp,
-    chartAlgebraMap_comp_chartAugmentation, Spec.map_id, Category.id_comp, Iso.hom_inv_id,
+  rw [specChartMap, Category.assoc, ← Category.assoc (AlgebraicGeometry.Spec.map _), ← AlgebraicGeometry.Spec.map_comp,
+    chartAlgebraMap_comp_chartAugmentation, AlgebraicGeometry.Spec.map_id, Category.id_comp, Iso.hom_inv_id,
     CategoryTheory.Functor.map_id]
   rfl
 
@@ -90,17 +92,17 @@ def vectorBundleChartZeroSection : V.obj.left ⟶ vectorBundleChart B S hS W F V
   affineChartSpecLift B S hS (symmetricAlgebraSheaf B S hS W F)
     (sectionsBelowCutoff_symmetricAlgebraSheaf B S hS W F
       (SheafOfModules.IsQuasicoherentOnSite.of_isQuasicoherent F)
-      (_root_.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
+      (SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
         (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFiniteLocallyFree F
           inferInstance))) V (𝟙 V.obj.left)
-    ((chartScheme V).isoSpec.hom ≫ Spec.map (chartAugmentation B S hS W F V))
+    ((chartScheme V).isoSpec.hom ≫ AlgebraicGeometry.Spec.map (chartAugmentation B S hS W F V))
     (specChartMap_comp B S hS W F V)
 
 /-- The chart zero section, as a morphism of schemes, is `V ≅ Spec Γ(V, 𝒪)` followed by
 `Spec ε_V`. -/
 theorem toScheme_map_vectorBundleChartZeroSection :
     (BigFppfOver.toScheme B S hS).map (vectorBundleChartZeroSection B S hS W F V) =
-      (chartScheme V).isoSpec.hom ≫ Spec.map (chartAugmentation B S hS W F V) :=
+      (chartScheme V).isoSpec.hom ≫ AlgebraicGeometry.Spec.map (chartAugmentation B S hS W F V) :=
   toScheme_map_affineChartSpecLift B S hS _ _ V _ _ _
 
 /-- The chart zero section is a section of the chart projection. -/
@@ -112,17 +114,17 @@ theorem vectorBundleChartZeroSection_comp_hom :
 
 /-- **The chart zero section induces the augmentation on global functions.** -/
 theorem ΓSpecIso_inv_comp_appTop_vectorBundleChartZeroSection :
-    (Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv ≫
+    (AlgebraicGeometry.Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv ≫
         ((BigFppfOver.toScheme B S hS).map (vectorBundleChartZeroSection B S hS W F V)).appTop =
       chartAugmentation B S hS W F V := by
-  have h' : (chartScheme V).isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(chartScheme V, ⊤)).inv := by
-    rw [← Iso.comp_hom_eq_id, ← Scheme.toSpecΓ_appTop, ← Scheme.Hom.comp_appTop,
-      Scheme.toSpecΓ_isoSpec_inv, Scheme.Hom.id_appTop]
-  have h : (Scheme.ΓSpecIso Γ(chartScheme V, ⊤)).inv ≫ (chartScheme V).isoSpec.hom.appTop =
+  have h' : (chartScheme V).isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(chartScheme V, ⊤)).inv := by
+    rw [← Iso.comp_hom_eq_id, ← AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv, AlgebraicGeometry.Scheme.Hom.id_appTop]
+  have h : (AlgebraicGeometry.Scheme.ΓSpecIso Γ(chartScheme V, ⊤)).inv ≫ (chartScheme V).isoSpec.hom.appTop =
       𝟙 _ := by
-    rw [← h', ← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]
-  rw [toScheme_map_vectorBundleChartZeroSection, Scheme.Hom.comp_appTop, ← Category.assoc,
-    ← Scheme.ΓSpecIso_inv_naturality, Category.assoc, h, Category.comp_id]
+    rw [← h', ← AlgebraicGeometry.Scheme.Hom.comp_appTop, Iso.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
+  rw [toScheme_map_vectorBundleChartZeroSection, AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc,
+    ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc, h, Category.comp_id]
 
 /-- The point of `E` given by a point `t` of `E ×_W V`, read through the relative spectrum. -/
 theorem relativeSpecPointsEquiv_vectorBundleChartToTotal_app {T : BigFppfOver B S hS}
@@ -151,13 +153,13 @@ theorem yonedaEquiv_symm_map_affineChartSpecPoint_pt {T : BigFppfOver B S hS}
       yoneda.map (t ≫ vectorBundleChartHom B S hS W F V) ≫ V.obj.hom := by
   rw [map_affineChartSpecPoint_pt_eq, chart_hom_app_eq, Equiv.symm_apply_apply]
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The point of `W` given by `s : T ⟶ V` corresponds to the composite `T ⟶ V ⟶ W`. -/
 theorem yonedaEquiv_symm_hom_app {T : BigFppfOver B S hS} (s : T ⟶ V.obj.left) :
     yonedaEquiv.symm (V.obj.hom.app (op T) s) = yoneda.map s ≫ V.obj.hom := by
   rw [chart_hom_app_eq, Equiv.symm_apply_apply]
 
-omit [SheafOfModules.IsFiniteLocallyFree F] [IsAffine (chartScheme V)] in
+omit [SheafOfModules.IsFiniteLocallyFree F] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The chart reading of the point of `E` given by `s : T ⟶ V` and the zero section is the
 augmentation followed by pullback of functions along `s`. -/
 theorem chartEval_relativeSpecSectionPoint_vectorBundleAugmentation {T : BigFppfOver B S hS}
@@ -176,7 +178,7 @@ theorem chartEval_map_affineChartSpecPoint_vectorBundleChart {T : BigFppfOver B 
         (exists_chartEval_symmetricAlgebraSheaf_eq B S hS W F V)).map B S hS t).chartEval B S hS V
         (t ≫ vectorBundleChartHom B S hS W F V)
         (yonedaEquiv_symm_map_affineChartSpecPoint_pt B S hS W F V t) =
-      (Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv ≫
         ((BigFppfOver.toScheme B S hS).map t).appTop :=
   affineChartSpecPoint_map_chartEval B S hS _ _ V _ t _
 
@@ -184,10 +186,10 @@ theorem chartEval_map_affineChartSpecPoint_vectorBundleChart {T : BigFppfOver B 
 of functions along `s`, on global functions. -/
 private theorem ΓSpecIso_inv_comp_appTop_comp_vectorBundleChartZeroSection {T : BigFppfOver B S hS}
     (s : T ⟶ V.obj.left) :
-    (Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv ≫
+    (AlgebraicGeometry.Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V))).inv ≫
         ((BigFppfOver.toScheme B S hS).map (s ≫ vectorBundleChartZeroSection B S hS W F V)).appTop =
       chartAugmentation B S hS W F V ≫ ((BigFppfOver.toScheme B S hS).map s).appTop := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop, ← Category.assoc,
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc,
     ΓSpecIso_inv_comp_appTop_vectorBundleChartZeroSection]
 
 /-- A point of `E ×_W V` lying over the zero locus factors through the chart zero section. -/
@@ -259,3 +261,4 @@ theorem preimage_vectorBundleZeroLocus :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -72,29 +72,31 @@ Tags covered: none.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.LimitDescent
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change preserves the hypotheses on a model -/
 
 section BaseChangeHypotheses
 
-variable {S T : Scheme.{u}} (q : T ⟶ S) (X : Over S)
+variable {S T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S) (X : Over S)
 
 /-- Base change preserves being locally of finite presentation. -/
 private lemma locallyOfFinitePresentation_overPullback_hom
-    (hX : LocallyOfFinitePresentation X.hom) :
-    LocallyOfFinitePresentation ((Over.pullback q).obj X).hom := by
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation X.hom) :
+    AlgebraicGeometry.LocallyOfFinitePresentation ((Over.pullback q).obj X).hom := by
   have := hX
-  exact inferInstanceAs (LocallyOfFinitePresentation (pullback.snd X.hom q))
+  exact inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd X.hom q))
 
-variable [IsAffineHom q]
+variable [AlgebraicGeometry.IsAffineHom q]
 
 /-- The first projection of a base change along an affine morphism is affine. -/
-private lemma isAffineHom_pullback_fst : IsAffineHom (pullback.fst X.hom q) :=
+private lemma isAffineHom_pullback_fst : AlgebraicGeometry.IsAffineHom (pullback.fst X.hom q) :=
   MorphismProperty.of_isPullback (IsPullback.of_hasPullback X.hom q).flip inferInstance
 
 /-- Base change along an affine morphism preserves quasi-compactness of the source. -/
@@ -102,14 +104,14 @@ private lemma compactSpace_overPullback_left (hX : CompactSpace X.left) :
     CompactSpace ((Over.pullback q).obj X).left := by
   have := hX
   have := isAffineHom_pullback_fst q X
-  exact QuasiCompact.compactSpace_of_compactSpace (pullback.fst X.hom q)
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst X.hom q)
 
 /-- Base change along an affine morphism preserves quasi-separatedness of the source. -/
 private lemma quasiSeparatedSpace_overPullback_left (hX : QuasiSeparatedSpace X.left) :
     QuasiSeparatedSpace ((Over.pullback q).obj X).left := by
   have := hX
   have := isAffineHom_pullback_fst q X
-  exact quasiSeparatedSpace_of_quasiSeparated (pullback.fst X.hom q)
+  exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst X.hom q)
 
 end BaseChangeHypotheses
 
@@ -117,7 +119,7 @@ end BaseChangeHypotheses
 
 section Transport
 
-variable {S S' T : Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (r : S' ⟶ T) {X Y : Over T}
+variable {S S' T : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (r : S' ⟶ T) {X Y : Over T}
 
 /-- Two morphisms whose iterated base changes agree have equal direct base changes. -/
 private lemma overPullback_map_eq_of_comp_eq (h : q ≫ p = r) (u v : X ⟶ Y)
@@ -157,7 +159,7 @@ end Transport
 
 section Stages
 
-variable {I : Type v} [Preorder I] (D : Iᵒᵖ ⥤ Scheme.{u})
+variable {I : Type v} [Preorder I] (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- Transitivity of the order, read through the opposite category. -/
 private lemma homOfLE_op_comp {i j m : I} (hij : i ≤ j) (hjm : j ≤ m) :
@@ -173,7 +175,7 @@ private lemma map_homOfLE_op_comp {i j m : I} (hij : i ≤ j) (hjm : j ≤ m) :
 /-- Transporting a presentation of a scheme over the limit along two successive stages keeps its
 first pullback projection. -/
 private lemma overPullback_presentation_fst (c : Cone D) {i j m : I} (hij : i ≤ j) (hjm : j ≤ m)
-    (X : Over (D.obj (.op i))) {Z : Scheme.{u}} {fZ : Z ⟶ c.pt}
+    (X : Over (D.obj (.op i))) {Z : AlgebraicGeometry.Scheme.{u}} {fZ : Z ⟶ c.pt}
     (e : Over.mk fZ ≅ (Over.pullback (c.π.app (.op i))).obj X)
     (α : (Over.pullback (c.π.app (.op j))).obj ((Over.pullback (D.map (homOfLE hij).op)).obj X) ≅
       (Over.pullback (c.π.app (.op i))).obj X)
@@ -203,7 +205,7 @@ private lemma overPullback_presentation_fst (c : Cone D) {i j m : I} (hij : i �
 end Stages
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [Small.{u} I]
-  (D : Iᵒᵖ ⥤ Scheme.{u}) [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)]
+  (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)]
   (c : Cone D)
 
 /-- Two morphisms between quasi-compact, quasi-separated models locally of finite presentation
@@ -213,7 +215,7 @@ private lemma exists_isIso_baseChange_of_comp_eq_id_limit (hc : IsLimit c) (k : 
     (X Y : Over (D.obj (.op k)))
     (hXqc : CompactSpace X.left) (hXqs : QuasiSeparatedSpace X.left)
     (hYqc : CompactSpace Y.left) (hYqs : QuasiSeparatedSpace Y.left)
-    (hX : LocallyOfFinitePresentation X.hom) (hY : LocallyOfFinitePresentation Y.hom)
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation X.hom) (hY : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom)
     (u : X ⟶ Y) (v : Y ⟶ X)
     (huv : (Over.pullback (c.π.app (.op k))).map (u ≫ v) =
       (Over.pullback (c.π.app (.op k))).map (𝟙 _))
@@ -257,7 +259,7 @@ private lemma exists_isIso_baseChange_of_isIso_limit (hc : IsLimit c) (i : I)
     (X Y : Over (D.obj (.op i)))
     (hXqc : CompactSpace X.left) (hXqs : QuasiSeparatedSpace X.left)
     (hYqc : CompactSpace Y.left) (hYqs : QuasiSeparatedSpace Y.left)
-    (hX : LocallyOfFinitePresentation X.hom) (hY : LocallyOfFinitePresentation Y.hom)
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation X.hom) (hY : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom)
     (g : X ⟶ Y) (hg : IsIso ((Over.pullback (c.π.app (.op i))).map g)) :
     ∃ (m : I) (him : i ≤ m), IsIso ((Over.pullback (D.map (homOfLE him).op)).map g) := by
   have := hg
@@ -309,8 +311,8 @@ public theorem exists_iso_over_after_baseChange_of_small (hc : IsLimit c) (i : I
     (XA XB : Over (D.obj (.op i)))
     (hAqc : CompactSpace XA.left) (hAqs : QuasiSeparatedSpace XA.left)
     (hBqc : CompactSpace XB.left) (hBqs : QuasiSeparatedSpace XB.left)
-    (hA : LocallyOfFinitePresentation XA.hom) (hB : LocallyOfFinitePresentation XB.hom)
-    {Z : Scheme.{u}} (fZ : Z ⟶ c.pt)
+    (hA : AlgebraicGeometry.LocallyOfFinitePresentation XA.hom) (hB : AlgebraicGeometry.LocallyOfFinitePresentation XB.hom)
+    {Z : AlgebraicGeometry.Scheme.{u}} (fZ : Z ⟶ c.pt)
     (eA : Over.mk fZ ≅ (Over.pullback (c.π.app (.op i))).obj XA)
     (eB : Over.mk fZ ≅ (Over.pullback (c.π.app (.op i))).obj XB) :
     ∃ (m : I) (him : i ≤ m)
@@ -391,18 +393,18 @@ are all gone; it is the form a glueing induction over
 `AlgebraicGeometry.LimitDescent.HasQcqsModel'` consumes. -/
 @[ega "IV 8.8.2.5" "more general", sga "3 VIB 10.0" "(i), special case"]
 public theorem exists_iso_of_isPullback_of_isPullback_of_small (hc : IsLimit c) (i : I)
-    {YA YB Z : Scheme.{u}} {pA : YA ⟶ D.obj (.op i)} {pB : YB ⟶ D.obj (.op i)}
+    {YA YB Z : AlgebraicGeometry.Scheme.{u}} {pA : YA ⟶ D.obj (.op i)} {pB : YB ⟶ D.obj (.op i)}
     (hAqc : CompactSpace YA) (hAqs : QuasiSeparatedSpace YA)
     (hBqc : CompactSpace YB) (hBqs : QuasiSeparatedSpace YB)
-    (hpA : LocallyOfFinitePresentation pA) (hpB : LocallyOfFinitePresentation pB)
+    (hpA : AlgebraicGeometry.LocallyOfFinitePresentation pA) (hpB : AlgebraicGeometry.LocallyOfFinitePresentation pB)
     {fZ : Z ⟶ c.pt} {gA : Z ⟶ YA} {gB : Z ⟶ YB}
     (hA : IsPullback gA fZ pA (c.π.app (.op i)))
     (hB : IsPullback gB fZ pB (c.π.app (.op i))) :
-    ∃ (m : I) (him : i ≤ m) (YA' YB' : Scheme.{u}) (pA' : YA' ⟶ D.obj (.op m))
+    ∃ (m : I) (him : i ≤ m) (YA' YB' : AlgebraicGeometry.Scheme.{u}) (pA' : YA' ⟶ D.obj (.op m))
       (pB' : YB' ⟶ D.obj (.op m)) (rA : YA' ⟶ YA) (rB : YB' ⟶ YB) (gA' : Z ⟶ YA')
       (gB' : Z ⟶ YB') (φ : YA' ≅ YB'),
-      CompactSpace YA' ∧ QuasiSeparatedSpace YA' ∧ LocallyOfFinitePresentation pA' ∧
-      CompactSpace YB' ∧ QuasiSeparatedSpace YB' ∧ LocallyOfFinitePresentation pB' ∧
+      CompactSpace YA' ∧ QuasiSeparatedSpace YA' ∧ AlgebraicGeometry.LocallyOfFinitePresentation pA' ∧
+      CompactSpace YB' ∧ QuasiSeparatedSpace YB' ∧ AlgebraicGeometry.LocallyOfFinitePresentation pB' ∧
       IsPullback rA pA' pA (D.map (homOfLE him).op) ∧
       IsPullback rB pB' pB (D.map (homOfLE him).op) ∧
       IsPullback gA' fZ pA' (c.π.app (.op m)) ∧ IsPullback gB' fZ pB' (c.π.app (.op m)) ∧
@@ -434,3 +436,4 @@ public theorem exists_iso_of_isPullback_of_isPullback_of_small (hc : IsLimit c) 
     simp
 
 end AlgebraicGeometry.LimitDescent
+end Stacks

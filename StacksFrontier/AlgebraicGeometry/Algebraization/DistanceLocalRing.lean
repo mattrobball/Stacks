@@ -79,7 +79,7 @@ private theorem specPointToPrimeSpectrum_surjective {A : Type u} [CommRing A] :
 
 private theorem immediate_specPointToPrimeSpectrum
     {A : Type u} [CommRing A] (x y : Spec (.of A))
-    (h : IsImmediateSpecialization x y) :
+    (h : TopologicalSpace.IsImmediateSpecialization x y) :
     TopologicalSpace.IsImmediateSpecialization
       (specPointToPrimeSpectrum x) (specPointToPrimeSpectrum y) := by
   rcases (TopologicalSpace.isImmediateSpecialization_iff x y).mp h with
@@ -100,9 +100,9 @@ public theorem distanceFunction_closedPoint_eq_coheight
     distanceFunction (Spec (.of A))
       ⟨{IsLocalRing.closedPoint A}, IsLocalRing.isClosed_singleton_closedPoint A⟩ y =
         Order.coheight y := by
-  let δ : DimensionFunction (Spec (.of A)) := by
+  let δ : TopologicalSpace.DimensionFunction (Spec (.of A)) := by
     have hdim := (catenary_iff_isDimensionFunction A).mp
-      (_root_.isCatenaryRingSaturated_of_isCatenary hcat)
+      (isCatenaryRingSaturated_of_isCatenary hcat)
     refine ⟨fun x => deltaDim (specPointToPrimeSpectrum x), ?_, ?_⟩
     · intro x y hxy hne
       exact hdim.1 _ _ ((specializes_specPointToPrimeSpectrum_iff x y).mp hxy)
@@ -191,12 +191,12 @@ public theorem distanceFunction_closedPoint_eq_coheight
 /-- The singleton closure of a point, as an irreducible closed subset, is the image of that
 point under the inverse of the sobriety equivalence. -/
 private theorem closureSingleton_eq_symm {Y : Scheme.{u}} (x : Y) :
-    IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x :=
+    TopologicalSpace.IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x :=
   TopologicalSpace.IrreducibleCloseds.ext rfl
 
 /-- Singleton closures are strictly monotone for the specialization order. -/
 private theorem closureSingleton_lt_closureSingleton {Y : Scheme.{u}} {a b : Y} (h : a < b) :
-    IrreducibleCloseds.closureSingleton a < IrreducibleCloseds.closureSingleton b := by
+    TopologicalSpace.IrreducibleCloseds.closureSingleton a < TopologicalSpace.IrreducibleCloseds.closureSingleton b := by
   rw [closureSingleton_eq_symm, closureSingleton_eq_symm]
   exact (irreducibleSetEquivPoints (α := Y)).symm.lt_iff_lt.mpr h
 
@@ -205,11 +205,11 @@ outer two points. -/
 private theorem exists_chain_two_of_lt_lt {Y : Scheme.{u}} {a b c : Y}
     (h1 : a < b) (h2 : b < c) :
     ∃ p : LTSeries (IrreducibleCloseds Y),
-      p.head = IrreducibleCloseds.closureSingleton a ∧
-        p.last = IrreducibleCloseds.closureSingleton c ∧ p.length = 2 := by
-  refine ⟨⟨2, fun i => if i.val = 0 then IrreducibleCloseds.closureSingleton a
-    else if i.val = 1 then IrreducibleCloseds.closureSingleton b
-    else IrreducibleCloseds.closureSingleton c, ?_⟩, rfl, rfl, rfl⟩
+      p.head = TopologicalSpace.IrreducibleCloseds.closureSingleton a ∧
+        p.last = TopologicalSpace.IrreducibleCloseds.closureSingleton c ∧ p.length = 2 := by
+  refine ⟨⟨2, fun i => if i.val = 0 then TopologicalSpace.IrreducibleCloseds.closureSingleton a
+    else if i.val = 1 then TopologicalSpace.IrreducibleCloseds.closureSingleton b
+    else TopologicalSpace.IrreducibleCloseds.closureSingleton c, ?_⟩, rfl, rfl, rfl⟩
   intro i
   match i with
   | ⟨0, _⟩ => simpa using closureSingleton_lt_closureSingleton h1
@@ -219,7 +219,7 @@ private theorem exists_chain_two_of_lt_lt {Y : Scheme.{u}} {a b c : Y}
 irreducible closed subset. -/
 private theorem closureSingleton_le_of_isBot {Y : Scheme.{u}} {a : Y}
     (ha : ∀ x : Y, a ≤ x) (C : IrreducibleCloseds Y) :
-    IrreducibleCloseds.closureSingleton a ≤ C := by
+    TopologicalSpace.IrreducibleCloseds.closureSingleton a ≤ C := by
   rw [closureSingleton_eq_symm, ← (irreducibleSetEquivPoints (α := Y)).symm_apply_apply C]
   exact (irreducibleSetEquivPoints (α := Y)).symm.le_iff_le.mpr (ha _)
 
@@ -227,16 +227,16 @@ private theorem closureSingleton_le_of_isBot {Y : Scheme.{u}} {a : Y}
 private theorem eq_closureSingleton_of_subset_singleton {Y : Scheme.{u}} {a : Y}
     (ha : ∀ x : Y, a ≤ x) (C : IrreducibleCloseds Y)
     (hC : (C : Set Y) ⊆ ({a} : Set Y)) :
-    C = IrreducibleCloseds.closureSingleton a :=
+    C = TopologicalSpace.IrreducibleCloseds.closureSingleton a :=
   le_antisymm
     (by
-      rw [← SetLike.coe_subset_coe, IrreducibleCloseds.coe_closureSingleton]
+      rw [← SetLike.coe_subset_coe, TopologicalSpace.IrreducibleCloseds.coe_closureSingleton]
       exact hC.trans subset_closure)
     (closureSingleton_le_of_isBot ha C)
 
 /-- The weight of a system is at least the number of its descending legs plus the net
 ascending-minus-descending codimension from any index onwards. -/
-private theorem add_sub_le_weight {Y : Scheme.{u}} [IsNoetherian Y]
+private theorem add_sub_le_weight {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {y : Y} (s : DistanceSystem Y Z y) (i : Fin (s.k + 1)) :
     s.k + ((∑ j : Fin (s.k + 1), if i.val ≤ j.val then s.upCodimension j else 0) -
       (∑ j : Fin s.k, if i.val ≤ j.val then s.downCodimension j else 0)) ≤ s.weight :=
@@ -247,7 +247,7 @@ private theorem add_sub_le_weight {Y : Scheme.{u}} [IsNoetherian Y]
 
 /-- The weight of a system is at least the number of its descending legs plus the codimension
 of its last ascending leg: the summand at the last index carries no descending correction. -/
-private theorem add_upCodimension_last_le_weight {Y : Scheme.{u}} [IsNoetherian Y]
+private theorem add_upCodimension_last_le_weight {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {y : Y} (s : DistanceSystem Y Z y) :
     s.k + s.upCodimension (Fin.last s.k) ≤ s.weight := by
   have hup : (∑ j : Fin (s.k + 1),
@@ -270,25 +270,25 @@ two. One with a single descending leg either has a strict last ascending leg, co
 to the weight on top of its single descending leg, or else its middle lower endpoint is the
 closure of `yy` itself; concatenating the chain with one realizing the descending codimension
 then makes the first ascending codimension exceed the descending one by two. -/
-private theorem two_le_weight_of_chain_two {Y : Scheme.{u}} [IsNoetherian Y]
+private theorem two_le_weight_of_chain_two {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {m yy : Y} (hbot : ∀ x : Y, m ≤ x)
     {Z : Closeds Y} (hZ : (Z : Set Y) = ({m} : Set Y))
     (pch : LTSeries (IrreducibleCloseds Y))
-    (hchead : pch.head = IrreducibleCloseds.closureSingleton m)
-    (hchlast : pch.last = IrreducibleCloseds.closureSingleton yy)
+    (hchead : pch.head = TopologicalSpace.IrreducibleCloseds.closureSingleton m)
+    (hchlast : pch.last = TopologicalSpace.IrreducibleCloseds.closureSingleton yy)
     (hchlen : pch.length = 2)
     (s : DistanceSystem Y Z yy) : 2 ≤ s.weight := by
   classical
-  have hVzero : s.V ⟨0, Nat.zero_lt_succ s.k⟩ = IrreducibleCloseds.closureSingleton m :=
+  have hVzero : s.V ⟨0, Nat.zero_lt_succ s.k⟩ = TopologicalSpace.IrreducibleCloseds.closureSingleton m :=
     eq_closureSingleton_of_subset_singleton hbot _ (by rw [← hZ]; exact s.V_zero_subset)
-  have hWlast : s.W (Fin.last s.k) = IrreducibleCloseds.closureSingleton yy :=
+  have hWlast : s.W (Fin.last s.k) = TopologicalSpace.IrreducibleCloseds.closureSingleton yy :=
     s.W_last_eq_closureSingleton
   rcases Nat.lt_or_ge s.k 2 with hk2 | hk2
   · rcases Nat.lt_or_ge s.k 1 with hk1 | hk1
     · have hk0 : s.k = 0 := by omega
       have hlast0 : Fin.last s.k = (⟨0, Nat.zero_lt_succ s.k⟩ : Fin (s.k + 1)) :=
         Fin.ext (by simp [hk0])
-      have hVl : s.V (Fin.last s.k) = IrreducibleCloseds.closureSingleton m := by
+      have hVl : s.V (Fin.last s.k) = TopologicalSpace.IrreducibleCloseds.closureSingleton m := by
         rw [hlast0]; exact hVzero
       have hup : 2 ≤ s.upCodimension (Fin.last s.k) := by
         have h : ((2 : ℕ) : ℕ∞) ≤ ((s.upCodimension (Fin.last s.k) : ℕ) : ℕ∞) := by
@@ -300,7 +300,7 @@ private theorem two_le_weight_of_chain_two {Y : Scheme.{u}} [IsNoetherian Y]
       rcases Nat.lt_or_ge 0 (s.upCodimension (Fin.last s.k)) with hpos | hzero
       · exact le_trans (by omega) (add_upCodimension_last_le_weight s)
       · have hup1 : s.upCodimension (Fin.last s.k) = 0 := by omega
-        have hVi1 : s.V (Fin.last s.k) = IrreducibleCloseds.closureSingleton yy := by
+        have hVi1 : s.V (Fin.last s.k) = TopologicalSpace.IrreducibleCloseds.closureSingleton yy := by
           rcases eq_or_lt_of_le (s.V_le_W (Fin.last s.k)) with heq | hlt
           · rw [heq, hWlast]
           · exact absurd (s.upCodimension_pos_of_lt (Fin.last s.k) hlt) (by omega)
@@ -308,13 +308,13 @@ private theorem two_le_weight_of_chain_two {Y : Scheme.{u}} [IsNoetherian Y]
             (⟨0, Nat.zero_lt_succ s.k⟩ : Fin (s.k + 1)) := Fin.ext (by simp)
         have hsucc : Fin.succ (⟨0, by omega⟩ : Fin s.k) = Fin.last s.k :=
           Fin.ext (by simp [hk1'])
-        have hle : IrreducibleCloseds.closureSingleton yy ≤
+        have hle : TopologicalSpace.IrreducibleCloseds.closureSingleton yy ≤
             s.W (⟨0, Nat.zero_lt_succ s.k⟩ : Fin (s.k + 1)) := by
           have hnext := s.V_next_le_W (⟨0, by omega⟩ : Fin s.k)
           rw [hsucc, hcast, hVi1] at hnext
           exact hnext
         obtain ⟨p2, hp2head, hp2last, hp2len⟩ :=
-          exists_chain_length_eq_topCodim (IrreducibleCloseds.closureSingleton yy)
+          exists_chain_length_eq_topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton yy)
             (s.W (⟨0, Nat.zero_lt_succ s.k⟩ : Fin (s.k + 1))) hle (topCodim_ne_top Y _ _)
         have hdownval : s.downCodimension (⟨0, by omega⟩ : Fin s.k) = p2.length := by
           have h : ((s.downCodimension (⟨0, by omega⟩ : Fin s.k) : ℕ) : ℕ∞) =

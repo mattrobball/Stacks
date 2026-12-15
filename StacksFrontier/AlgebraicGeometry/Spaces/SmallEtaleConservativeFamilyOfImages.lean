@@ -24,15 +24,17 @@ already conservative.
 * [Stacks Project, Tag 00YK](https://stacks.math.columbia.edu/tag/00YK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- **A family of geometric points meeting every point of an algebraic space is a conservative
@@ -61,18 +63,19 @@ theorem isConservativeFamilyOfPoints_etaleSitePoint_of_forall_image {t : Type*}
   obtain ⟨V, g, hg, q', hq'⟩ := hR ⟨etaleSitePoint B S hS X (p k) hX,
     ObjectProperty.ofObj_apply (fun k : t => etaleSitePoint B S hS X (p k) hX) k⟩ ⟨w, hw⟩
   obtain ⟨ρ⟩ : Nonempty ((BigFppfOver.toScheme B S hS).obj r.val.siteObject) :=
-    inferInstanceAs (Nonempty (Spec (CommRingCat.of r.val.carrier)))
+    inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (CommRingCat.of r.val.carrier)))
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj x.val.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of x.val.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of x.val.carrier)))
   refine ⟨V, g, hg, (BigFppfOver.toScheme B S hS).map q'.val
     ((BigFppfOver.toScheme B S hS).map fy ρ), ?_⟩
   have hm : q'.val ≫ (SmallEtale.toOver B S hS X).map g = w := congrArg Subtype.val hq'
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hm, ← Scheme.Hom.comp_apply,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hm, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     ← Functor.map_comp, hcomp]
   change (BigFppfOver.toScheme B S hS).map (fx ≫ q.val) ρ = z
-  rwa [Functor.map_comp, Scheme.Hom.comp_apply, Subsingleton.elim
+  rwa [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, Subsingleton.elim
     ((BigFppfOver.toScheme B S hS).map fx ρ) z']
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

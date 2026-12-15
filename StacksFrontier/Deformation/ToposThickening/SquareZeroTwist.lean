@@ -70,9 +70,10 @@ is that the two computations are the same one.
 * [Stacks Project, Tag 08U8](https://stacks.math.columbia.edu/tag/08U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w
 
@@ -157,3 +158,4 @@ end LiftSquare
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -781,7 +781,7 @@ theorem isQuasicoherent_tailPiece (hqc : ∀ n : ℤ, ((A.piece n : S.Modules)).
     · rw [tailPiece_eq_piece A d₀ hd hnt]
       exact hqc n
     · rw [tailPiece_eq_zero A d₀ h0 hnt]
-      exact _root_.AlgebraicGeometry.isQuasicoherent_zero S
+      exact isQuasicoherent_zero S
 
 /-- **The tail truncation as sheaf-level graded algebra data on `S`**, the input of the relative
 `Proj` construction of Situation [Stacks, Tag 01NN]. -/

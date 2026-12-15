@@ -63,9 +63,10 @@ as for Stacks 0ET1 and 0ET2: the values of `F` lie in the universe of the object
 * [Stacks Project, Tag 06JM](https://stacks.math.columbia.edu/tag/06JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -169,3 +170,4 @@ theorem isProrepresentableULift_schemeMorphismIsomorphismClasses (hΛ : IsClassi
 end Deformation.Examples
 
 end
+end Stacks

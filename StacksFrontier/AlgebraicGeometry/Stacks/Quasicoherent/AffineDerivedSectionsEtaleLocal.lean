@@ -83,7 +83,7 @@ variable {C₁ C₂ C₃ : Type*} [Category* C₁] [Category* C₂] [Category* C
 transpose `L₂ Y ⟶ Z` of `f₂` is invertible, the transpose `L₁₂ X ⟶ Z` of `f₁₂` is invertible
 exactly when `L₂` of the transpose `L₁ X ⟶ Y` of `f₁` is: up to the canonical isomorphism
 `L₁₂ ≅ L₁ ⋙ L₂`, the first is `L₂(f₁^♭) ≫ f₂^♭`. -/
-theorem isIso_homEquiv_symm_iff_of_comp (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (adj₁₂ : L₁₂ ⊣ R₁₂)
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_of_comp (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (adj₁₂ : L₁₂ ⊣ R₁₂)
     (e : R₁₂ ≅ R₂ ⋙ R₁) {X : C₁} {Y : C₂} {Z : C₃} (f₁ : X ⟶ R₁.obj Y) (f₂ : Y ⟶ R₂.obj Z)
     (f₁₂ : X ⟶ R₁₂.obj Z) (h : f₁₂ ≫ e.hom.app Z = f₁ ≫ R₁.map f₂)
     (h₂ : IsIso ((adj₂.homEquiv Y Z).symm f₂)) :
@@ -110,17 +110,17 @@ being exact. -/
 @[ega "IV 2.2.7" "partial",
   ega "IV 2.5.8.7" "more general",
   sga "4½ Arcata 1.4.2" "Clause (i), special case"]
-theorem ModuleCat.isIso_of_isIso_extendScalars_of_faithfullyFlat_pi {A : Type uA} [CommRing A]
+theorem _root_.Stacks.ModuleCat.isIso_of_isIso_extendScalars_of_faithfullyFlat_pi {A : Type uA} [CommRing A]
     {ι : Type*} [Finite ι] {B : ι → Type uB} [∀ i, CommRing (B i)] (φ : ∀ i, A →+* B i)
     (hφ : ∀ i, (φ i).Flat) (h : (RingHom.pi φ).FaithfullyFlat) {M N : ModuleCat.{max uB m} A}
     (f : M ⟶ N) (hf : ∀ i, IsIso ((ModuleCat.extendScalars (φ i)).map f)) : IsIso f := by
   have hk : IsZero (kernel f) := by
-    refine ModuleCat.isZero_of_isZero_extendScalars_of_faithfullyFlat_pi φ h _ fun i => ?_
-    have := ModuleCat.extendScalars_preservesFiniteLimits_of_flat (φ i) (hφ i)
+    refine Stacks.ModuleCat.isZero_of_isZero_extendScalars_of_faithfullyFlat_pi φ h _ fun i => ?_
+    have := Stacks.ModuleCat.extendScalars_preservesFiniteLimits_of_flat (φ i) (hφ i)
     exact (isZero_kernel_of_mono ((ModuleCat.extendScalars (φ i)).map f)).of_iso
       (PreservesKernel.iso (ModuleCat.extendScalars (φ i)) f)
   have hc : IsZero (cokernel f) :=
-    ModuleCat.isZero_of_isZero_extendScalars_of_faithfullyFlat_pi φ h _ fun i =>
+    Stacks.ModuleCat.isZero_of_isZero_extendScalars_of_faithfullyFlat_pi φ h _ fun i =>
       (isZero_cokernel_of_epi ((ModuleCat.extendScalars (φ i)).map f)).of_iso
       (PreservesCokernel.iso (ModuleCat.extendScalars (φ i)) f)
   have := Preadditive.mono_of_isZero_kernel f hk
@@ -222,7 +222,7 @@ restriction of scalars of the termwise restriction along `u`. -/
 theorem homotopySectionsRestrict_comp_app {U V W : C} (u : U ⟶ V) (v : V ⟶ W)
     (X : HomotopyCategory (SheafOfModules.{wModule} O) (ComplexShape.up ℤ)) :
     (homotopySectionsRestrict O (u ≫ v)).app X ≫
-        (Functor.mapDerivedCategoryCompIsoOfCompIso
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
           (ModuleCat.restrictScalarsComp'.{wModule} (O.obj.map v.op).hom
             (O.obj.map u.op).hom (O.obj.map (u ≫ v).op).hom
             (by rw [op_comp, Functor.map_comp, RingCat.hom_comp])).symm).inv.app
@@ -239,7 +239,7 @@ theorem homotopySectionsRestrict_comp_app {U V W : C} (u : U ⟶ V) (v : V ⟶ W
     HomotopyCategory.quotient (ModuleCat.{wModule} R) (ComplexShape.up ℤ)
   let J := (q _).obj (((_root_.SheafOfModules.evaluation O (op U)).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj I)
-  have hci := Functor.mapDerivedCategoryCompIso_inv_app_Qh e J
+  have hci := CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Qh e J
   -- the termwise restrictions, on complexes
   have h₁ : (NatTrans.mapHomologicalComplex (sectionsRestrict O (u ≫ v))
         (ComplexShape.up ℤ)).app I ≫
@@ -288,7 +288,7 @@ restriction of scalars of the derived restriction along `u`. -/
 theorem derivedSectionsRestrict_comp_app {U V W : C} (u : U ⟶ V) (v : V ⟶ W)
     (K : DerivedCategory (SheafOfModules.{wModule} O)) :
     (derivedSectionsRestrict O (u ≫ v)).app K ≫
-        (Functor.mapDerivedCategoryCompIsoOfCompIso
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
           (ModuleCat.restrictScalarsComp'.{wModule} (O.obj.map v.op).hom
             (O.obj.map u.op).hom (O.obj.map (u ≫ v).op).hom
             (by rw [op_comp, Functor.map_comp, RingCat.hom_comp])).symm).inv.app
@@ -311,7 +311,7 @@ theorem derivedSectionsRestrict_comp_app {U V W : C} (u : U ⟶ V) (v : V ⟶ W)
     (O.obj.map u.op).hom (O.obj.map (u ≫ v).op).hom
     (by rw [op_comp, Functor.map_comp, RingCat.hom_comp])).symm
   have key : derivedSectionsRestrict O (u ≫ v) ≫
-      Functor.whiskerLeft (derivedSections O U) (Functor.mapDerivedCategoryCompIsoOfCompIso e).inv =
+      Functor.whiskerLeft (derivedSections O U) (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).inv =
       (derivedSectionsRestrict O v ≫ Functor.whiskerRight (derivedSectionsRestrict O u)
         (restrictScalarsDerived O v) : derivedSections O W ⟶ derivedSections O U ⋙
           ((ModuleCat.restrictScalars.{wModule} (O.obj.map u.op).hom).mapDerivedCategory ⋙
@@ -319,7 +319,7 @@ theorem derivedSectionsRestrict_comp_app {U V W : C} (u : U ⟶ V) (v : V ⟶ W)
     refine derivedSectionsRestrict_ext O _ _ ?_
     ext X
     exact comp_chase₂ (restrictScalarsDerived O v) _ _ _ _ _ (hfac (u ≫ v) X) _ _
-      ((Functor.mapDerivedCategoryCompIsoOfCompIso e).inv.naturality _)
+      ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).inv.naturality _)
       _ _ (homotopySectionsRestrict_comp_app O u v X) _ _ (hfac v X) _ (hfac u X)
   exact congrArg (fun τ => NatTrans.app τ K) key
 
@@ -335,47 +335,47 @@ open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange
 universe u w
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] hasSheafify_fppfTopology_largeSections
-  wEqualsLocallyBijective_fppfTopology_largeSections
-attribute [local instance] isGrothendieckAbelian_ambientModulesSucc
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_fppfTopology_largeSections
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_fppfTopology_largeSections
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.isGrothendieckAbelian_ambientModulesSucc
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : AlgebraicStacks.{u, w} B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Transitivity of the map of Stacks 0H15.** For `a : z ⟶ y` and `b : y ⟶ w` in `𝒳` such that
 `RΓ(y, K) ⊗^L_{𝒪(y)} 𝒪(z) ⟶ RΓ(z, K)` is a quasi-isomorphism, the map along `a ≫ b` is a
 quasi-isomorphism exactly when the base change along `𝒪(y) ⟶ 𝒪(z)` of the map along `b` is. -/
-theorem isIso_derivedSectionsBaseChange_comp_iff
-    (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_derivedSectionsBaseChange_comp_iff
+    (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)))
     {z y w : 𝒳.val.val.obj} (a : z ⟶ y) (b : y ⟶ w)
-    (ha : IsIso (derivedSectionsBaseChange B S hS 𝒳 a K)) :
-    IsIso (derivedSectionsBaseChange B S hS 𝒳 (a ≫ b) K) ↔
-      IsIso ((dBaseChange.{u, u + 1} ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op)
-        (ambientRingStructureSheaf_mul_comm B S hS 𝒳 y)
-        (ambientRingStructureSheaf_mul_comm B S hS 𝒳 z)).map
-          (derivedSectionsBaseChange B S hS 𝒳 b K)) :=
-  Adjunction.isIso_homEquiv_symm_iff_of_comp
-    (dBaseChangeAdj.{u, u + 1} ((ambientRingStructureSheaf B S hS 𝒳).obj.map b.op)
-      (ambientRingStructureSheaf_mul_comm B S hS 𝒳 w)
-      (ambientRingStructureSheaf_mul_comm B S hS 𝒳 y))
-    (dBaseChangeAdj.{u, u + 1} ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op)
-      (ambientRingStructureSheaf_mul_comm B S hS 𝒳 y)
-      (ambientRingStructureSheaf_mul_comm B S hS 𝒳 z))
-    (dBaseChangeAdj.{u, u + 1} ((ambientRingStructureSheaf B S hS 𝒳).obj.map (a ≫ b).op)
-      (ambientRingStructureSheaf_mul_comm B S hS 𝒳 w)
-      (ambientRingStructureSheaf_mul_comm B S hS 𝒳 z))
-    (Functor.mapDerivedCategoryCompIsoOfCompIso
+    (ha : IsIso (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳 a K)) :
+    IsIso (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳 (a ≫ b) K) ↔
+      IsIso ((dBaseChange.{u, u + 1} ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map a.op)
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 y)
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 z)).map
+          (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳 b K)) :=
+  Stacks.CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_of_comp
+    (dBaseChangeAdj.{u, u + 1} ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map b.op)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 w)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 y))
+    (dBaseChangeAdj.{u, u + 1} ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map a.op)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 y)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 z))
+    (dBaseChangeAdj.{u, u + 1} ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map (a ≫ b).op)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 w)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 z))
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (ModuleCat.restrictScalarsComp'.{u + 1}
-        ((ambientRingStructureSheaf B S hS 𝒳).obj.map b.op).hom
-        ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op).hom
-        ((ambientRingStructureSheaf B S hS 𝒳).obj.map (a ≫ b).op).hom
+        ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map b.op).hom
+        ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map a.op).hom
+        ((Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳).obj.map (a ≫ b).op).hom
         (by rw [op_comp, Functor.map_comp, RingCat.hom_comp])).symm).symm
     _ _ _ (derivedSectionsRestrict_comp_app.{_, _, _, u + 1, u + 1}
-      (ambientRingStructureSheaf B S hS 𝒳) a b K) ha
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳) a b K) ha
 
 section Covering
 
-variable (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 
 /-- **Stacks 0H15, second paragraph of the proof: the question is local.** Let `K` have cohomology
 sheaves in `LQCoh^fbc(𝒪_𝒳)` (module universe `u + 1`), let `a : x ⟶ x'` be a morphism of
@@ -389,26 +389,26 @@ flat arrows `y_k ⟶ x'` and `P_k ⟶ x` are quasi-isomorphisms by the flat case
 along `P_k ⟶ y_k` by hypothesis. By transitivity along `P_k ⟶ y_k ⟶ x'` and `P_k ⟶ x ⟶ x'`, the
 base change of the map along `a` to `𝒪(P_k)` is a quasi-isomorphism for each `k`, and
 `𝒪(x) ⟶ ∏ 𝒪(P_k)` is faithfully flat. -/
-theorem isIso_derivedSectionsBaseChange_of_covering
-    (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
-    (hK : DerivedCategoryB.derivedCategoryB (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
-    (τ : SiteKind) {x x' : AffineCategory B S hS 𝒳.val.val.p} (a : x ⟶ x') (T : Sieve x')
-    (hT : T ∈ associatedAffineTopology B S hS 𝒳.val.val.p
-      (BigAffineFppf.siteKindTopology B S hS τ) x')
-    (hloc : ∀ ⦃y : AffineCategory B S hS 𝒳.val.val.p⦄ (g : y ⟶ x'), T g →
-      ∀ ⦃z : AffineCategory B S hS 𝒳.val.val.p⦄ (b : z ⟶ y),
-        IsIso (derivedSectionsBaseChange B S hS 𝒳
-          ((AffineCategory.inclusion B S hS 𝒳.val.val.p).map b) K)) :
-    IsIso (derivedSectionsBaseChange B S hS 𝒳
-      ((AffineCategory.inclusion B S hS 𝒳.val.val.p).map a) K) := by
-  have hp : 𝒳.val.val.p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
-  let ι := AffineCategory.inclusion B S hS 𝒳.val.val.p
-  let L := AffineCategory.toScheme B S hS 𝒳.val.val.p
-  let O := ambientRingStructureSheaf B S hS 𝒳
-  have := AffineCategory.hasPullbacks B S hS 𝒳.val.val.p hp
-  have := AffineCategory.preservesPullbacks_toScheme B S hS 𝒳.val.val.p hp
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_derivedSectionsBaseChange_of_covering
+    (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)))
+    (hK : Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.Stack.FlatFppf.sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
+    (τ : Stacks.AlgebraicGeometry.SiteKind) {x x' : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS 𝒳.val.val.p} (a : x ⟶ x') (T : Sieve x')
+    (hT : T ∈ Stacks.AlgebraicGeometry.Stack.associatedAffineTopology B S hS 𝒳.val.val.p
+      (Stacks.AlgebraicGeometry.BigAffineFppf.siteKindTopology B S hS τ) x')
+    (hloc : ∀ ⦃y : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS 𝒳.val.val.p⦄ (g : y ⟶ x'), T g →
+      ∀ ⦃z : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS 𝒳.val.val.p⦄ (b : z ⟶ y),
+        IsIso (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳
+          ((Stacks.AlgebraicGeometry.Stack.AffineCategory.inclusion B S hS 𝒳.val.val.p).map b) K)) :
+    IsIso (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳
+      ((Stacks.AlgebraicGeometry.Stack.AffineCategory.inclusion B S hS 𝒳.val.val.p).map a) K) := by
+  have hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.val.p) := 𝒳.val.isFiberedInGroupoids
+  let ι := Stacks.AlgebraicGeometry.Stack.AffineCategory.inclusion B S hS 𝒳.val.val.p
+  let L := Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme B S hS 𝒳.val.val.p
+  let O := Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳
+  have := Stacks.AlgebraicGeometry.Stack.AffineCategory.hasPullbacks B S hS 𝒳.val.val.p hp
+  have := Stacks.AlgebraicGeometry.Stack.AffineCategory.preservesPullbacks_toScheme B S hS 𝒳.val.val.p hp
   obtain ⟨E', hfin, hflat, -, hle⟩ :=
-    AffineCategory.exists_finite_flat_covering B S hS 𝒳.val.val.p hp τ T hT
+    Stacks.AlgebraicGeometry.Stack.AffineCategory.exists_finite_flat_covering B S hS 𝒳.val.val.p hp τ T hT
   obtain ⟨hsurj, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff _).mp hflat
   -- the fibre products `P_k = x ×_{x'} y_k`, carried to fibre products of schemes
   have hsq : ∀ k, IsPullback (L.map (pullback.fst a (E'.f k))) (L.map (pullback.snd a (E'.f k)))
@@ -418,21 +418,21 @@ theorem isIso_derivedSectionsBaseChange_of_covering
   have hflfst : ∀ k, Flat (L.map (pullback.fst a (E'.f k))) := fun k =>
     MorphismProperty.of_isPullback (P := @Flat) (hsq k).flip (hflg k)
   -- the flat case of Stacks 0H15
-  have hP1 : ∀ {y z : AffineCategory B S hS 𝒳.val.val.p} (b : z ⟶ y), Flat (L.map b) →
-      IsIso (derivedSectionsBaseChange B S hS 𝒳 (ι.map b) K) := fun {y z} b hb =>
-    isIso_derivedSectionsBaseChange_of_flat B S hS 𝒳 E h K hK (ι.map b) z.property y.property hb
+  have hP1 : ∀ {y z : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS 𝒳.val.val.p} (b : z ⟶ y), Flat (L.map b) →
+      IsIso (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳 (ι.map b) K) := fun {y z} b hb =>
+    Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_derivedSectionsBaseChange_of_flat B S hS 𝒳 E h K hK (ι.map b) z.property y.property hb
   -- the base change of the map along `a` to each `𝒪(P_k)` is invertible
   have hk : ∀ k, IsIso ((dBaseChange.{u, u + 1} (O.obj.map (ι.map (pullback.fst a (E'.f k))).op)
-      (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x.obj)
-      (ambientRingStructureSheaf_mul_comm B S hS 𝒳 (pullback a (E'.f k)).obj)).map
-        (derivedSectionsBaseChange B S hS 𝒳 (ι.map a) K)) := fun k => by
-    have h₁ : IsIso (derivedSectionsBaseChange B S hS 𝒳
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x.obj)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 (pullback a (E'.f k)).obj)).map
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳 (ι.map a) K)) := fun k => by
+    have h₁ : IsIso (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳
         (ι.map (pullback.snd a (E'.f k)) ≫ ι.map (E'.f k)) K) :=
-      (isIso_derivedSectionsBaseChange_comp_iff B S hS 𝒳 K _ _
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_derivedSectionsBaseChange_comp_iff B S hS 𝒳 K _ _
         (hloc _ (hle _ (E'.sieve₀_f k)) _)).2
         (have := hP1 _ (hflg k); Functor.map_isIso _ _)
     rw [← ι.map_comp, ← pullback.condition, ι.map_comp] at h₁
-    exact (isIso_derivedSectionsBaseChange_comp_iff B S hS 𝒳 K _ _ (hP1 _ (hflfst k))).1 h₁
+    exact (Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_derivedSectionsBaseChange_comp_iff B S hS 𝒳 K _ _ (hP1 _ (hflfst k))).1 h₁
   -- the maps `P_k ⟶ x` form a finite flat covering of `x`
   let F : PreZeroHypercover.{u + 1} x := ⟨E'.I₀, fun k => pullback a (E'.f k),
     fun k => pullback.fst a (E'.f k)⟩
@@ -444,32 +444,32 @@ theorem isIso_derivedSectionsBaseChange_of_covering
     change ((hsq k).isoPullback.inv ≫ L.map (pullback.fst a (E'.f k))) ζ = ξ
     rwa [IsPullback.isoPullback_inv_fst]
   exact isIso_of_isIso_dBaseChange_map.{u, u + 1}
-    (ambientRingStructureSheaf_mul_comm B S hS 𝒳 x.obj)
-    (fun k => ambientRingStructureSheaf_mul_comm B S hS 𝒳 (pullback a (E'.f k)).obj)
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 x.obj)
+    (fun k => Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf_mul_comm B S hS 𝒳 (pullback a (E'.f k)).obj)
     (fun k => O.obj.map (ι.map (pullback.fst a (E'.f k))).op)
-    (fun k => flat_structureSheaf_map_of_flat B S hS 𝒳.val.val.p hp B.topology le_rfl
+    (fun k => Stacks.AlgebraicGeometry.Stack.flat_structureSheaf_map_of_flat B S hS 𝒳.val.val.p hp B.topology le_rfl
       (ι.map (pullback.fst a (E'.f k))) (hflfst k) (pullback a (E'.f k)).property x.property)
-    (AffineCategory.faithfullyFlat_pi_map B S hS 𝒳.val.val.p _ rfl F hfin hF)
-    (derivedSectionsBaseChange B S hS 𝒳 (ι.map a) K) hk
+    (Stacks.AlgebraicGeometry.Stack.AffineCategory.faithfullyFlat_pi_map B S hS 𝒳.val.val.p _ rfl F hfin hF)
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳 (ι.map a) K) hk
 
 /-- **Stacks 0H15, second paragraph of the proof**, globally: if every object `x'` of
 `𝒳_{affine}` has a covering sieve `T` (for one of the five topologies of `𝒳_{affine}`) such that
 the map of Stacks 0H15 is a quasi-isomorphism along every arrow `z ⟶ y` with `y ⟶ x'` in `T`,
 then `K` has the derived base change property of Stacks 0H15. -/
-theorem hasAffineDerivedSectionsBaseChange_of_covering
-    (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
-    (hK : DerivedCategoryB.derivedCategoryB (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
-    (τ : SiteKind)
-    (hloc : ∀ x' : AffineCategory B S hS 𝒳.val.val.p, ∃ T : Sieve x',
-      T ∈ associatedAffineTopology B S hS 𝒳.val.val.p (BigAffineFppf.siteKindTopology B S hS τ) x' ∧
-      ∀ ⦃y : AffineCategory B S hS 𝒳.val.val.p⦄ (g : y ⟶ x'), T g →
-        ∀ ⦃z : AffineCategory B S hS 𝒳.val.val.p⦄ (b : z ⟶ y),
-          IsIso (derivedSectionsBaseChange B S hS 𝒳
-            ((AffineCategory.inclusion B S hS 𝒳.val.val.p).map b) K)) :
-    HasAffineDerivedSectionsBaseChange B S hS 𝒳 K := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.hasAffineDerivedSectionsBaseChange_of_covering
+    (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)))
+    (hK : Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.Stack.FlatFppf.sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
+    (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (hloc : ∀ x' : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS 𝒳.val.val.p, ∃ T : Sieve x',
+      T ∈ Stacks.AlgebraicGeometry.Stack.associatedAffineTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.BigAffineFppf.siteKindTopology B S hS τ) x' ∧
+      ∀ ⦃y : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS 𝒳.val.val.p⦄ (g : y ⟶ x'), T g →
+        ∀ ⦃z : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS 𝒳.val.val.p⦄ (b : z ⟶ y),
+          IsIso (Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedSectionsBaseChange B S hS 𝒳
+            ((Stacks.AlgebraicGeometry.Stack.AffineCategory.inclusion B S hS 𝒳.val.val.p).map b) K)) :
+    Stacks.AlgebraicGeometry.Stack.FlatFppf.HasAffineDerivedSectionsBaseChange B S hS 𝒳 K := by
   intro x x' a hx hx'
   obtain ⟨T, hT, hT'⟩ := hloc ⟨x', hx'⟩
-  exact isIso_derivedSectionsBaseChange_of_covering B S hS 𝒳 E h K hK τ
+  exact Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_derivedSectionsBaseChange_of_covering B S hS 𝒳 E h K hK τ
     (x := ⟨x, hx⟩) (x' := ⟨x', hx'⟩) (ObjectProperty.homMk a) T hT hT'
 
 end Covering

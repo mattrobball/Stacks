@@ -26,9 +26,9 @@ that of `D(𝒪_X)` restricted.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,7 +49,7 @@ theorem commShift_rightUnitorNatIso_quasiCoherentDerivedMonoidal :
   have hu₁ : NatTrans.CommShift
       (quasiCoherentDerivedTensorFlipObjCompιIso X (𝟙_ (quasiCoherentDerivedCategory X))).hom ℤ :=
     Functor.CommShift.ofComp_compatibility _ _
-  let := Scheme.Modules.canonicalDerivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   let : (tensorUnitRight (DerivedCategory X.Modules)).CommShift ℤ :=
     commShiftDerivedTensorFlipObj X (𝟙_ (quasiCoherentDerivedCategory X)).obj
   have hD : NatTrans.CommShift (rightUnitorNatIso (DerivedCategory X.Modules)).hom ℤ :=
@@ -75,7 +75,7 @@ theorem commShift_rightUnitorNatIso_quasiCoherentDerivedMonoidal :
     hu₁ hu₂ hσ ?_
   ext K
   let := quasiCoherent_isMonoidal X
-  have hρ := @reseat_rightUnitor _ _ (ObjectProperty.fullMonoidalSubcategory _) _ _
+  have hρ := @CategoryTheory.MonoidalCategory.reseat_rightUnitor _ _ (ObjectProperty.fullMonoidalSubcategory _) _ _
     (quasiCoherentCurriedTensorIso X)
     (Iso.refl (DerivedPushforward.derivedStructureSheaf X)) K
   simp only [Functor.whiskerRight_app, rightUnitorNatIso_hom_app, NatTrans.comp_app,

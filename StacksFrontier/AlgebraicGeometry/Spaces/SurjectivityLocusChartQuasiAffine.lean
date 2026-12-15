@@ -27,16 +27,18 @@ on which the pullback of `σ` does not vanish, and that open subscheme is quasi-
   of the chart map, and that scheme is quasi-affine.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.TensorPowers (natTensorPow)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Stacks.SheafInternalHom.monoidalCategory
 
@@ -58,7 +60,7 @@ theorem range_pullback_eq_of_forall_exists_factor_iff {X : (BigFppfOver B S hS)�
     (congrArg (fun f : (BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS U O) ⟶
         (BigFppfOver.toScheme B S hS).obj U => Set.range ⇑f)
             (map_openSiteObjectHom B S hS U O)).trans
-      (Scheme.Opens.range_ι O)
+      (AlgebraicGeometry.Scheme.Opens.range_ι O)
   obtain ⟨k, hk⟩ := (h (openSiteObjectHom B S hS U O)).mpr hι.le
   have hfac : openSiteObjectHom B S hS U O = yoneda.preimage ((hV.2.rep.isPullback w).lift k
       (yoneda.map (openSiteObjectHom B S hS U O)) hk) ≫ hV.2.rep.snd w :=
@@ -73,12 +75,12 @@ def unitModuleIsoChartSchemeSource {Z : AlgebraicSpaces B S hS} {U : BigFppfOver
     (w : yoneda.obj U ⟶ Z.obj) :
     Stacks.Ample.unitModule ((BigFppfOver.toScheme B S hS).obj U) ≅
       chartSchemeSource (𝓖 := SheafOfModules.unit _)
-        (h𝓖 := SheafOfModules.isQuasicoherentOnSite_unit _) w :=
+        (h𝓖 := Root.SheafOfModules.isQuasicoherentOnSite_unit _) w :=
   chartSchemeUnitIso U ≪≫ (ObjectProperty.ι (SheafOfModules.isQuasicoherent _)).mapIso
     ((representedQuasicoherentSchemeEquivalence B S hS U).inverse.mapIso
       (ObjectProperty.isoMk _ (X := chartUnitQcoh U)
         (Y := @chartPullbackQcoh B S hS Z U w (SheafOfModules.unit _)
-          (SheafOfModules.isQuasicoherentOnSite_unit _))
+          (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
         (Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitIso
           (smallEtaleRingedToposModulesHom B S hS (chartSpaceMap w)))))
 
@@ -153,15 +155,15 @@ theorem range_eq_and_isQuasiAffine_pullback_surjectivityLocus {Z : AlgebraicSpac
             (structureRingPresheaf_isSheaf B S hS Z.obj Z.property))) L n)
             ((SheafOfModules.unitHomEquiv _).symm σ))) :
     Set.range ((BigFppfOver.toScheme B S hS).map (hV.2.rep.snd w)) =
-        (_root_.SheafOfModules.supp (cokernel (chartPullbackSchemeMap
-          (h𝓖 := SheafOfModules.isQuasicoherentOnSite_unit _)
+        (SheafOfModules.supp (cokernel (chartPullbackSchemeMap
+          (h𝓖 := Root.SheafOfModules.isQuasicoherentOnSite_unit _)
           (h𝓕 := isQuasicoherentOnSite_natTensorPow_of_isInvertible L n)
           ((SheafOfModules.unitHomEquiv (natTensorPow (C := SheafOfModules.{u}
       (Stacks.SheafOfModules.TensorSheafification.structureSheaf
         (structureSheaf B S hS Z.obj Z.property).obj
             (structureRingPresheaf_isSheaf B S hS Z.obj Z.property))) L
             n)).symm σ) w)))ᶜ ∧
-      Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj (hV.2.rep.pullback w)) := by
+      AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj (hV.2.rep.pullback w)) := by
   have hFq := isQuasicoherentOnSite_natTensorPow_of_isInvertible L n
   have := isInvertibleModule_chartSchemeTarget_natTensorPow L w n
   have : (chartSchemeTarget (𝓕 := natTensorPow (C := SheafOfModules.{u}
@@ -171,7 +173,7 @@ theorem range_eq_and_isQuasiAffine_pullback_surjectivityLocus {Z : AlgebraicSpac
             (h𝓕 := hFq) w).IsFiniteType :=
     Stacks.AmpleEventualGeneration.isFiniteType_of_isInvertibleModule _
   let c := unitModuleIsoChartSchemeSource (Z := Z) w
-  let φ := chartPullbackSchemeMap (h𝓖 := SheafOfModules.isQuasicoherentOnSite_unit _) (h𝓕 := hFq)
+  let φ := chartPullbackSchemeMap (h𝓖 := Root.SheafOfModules.isQuasicoherentOnSite_unit _) (h𝓕 := hFq)
     ((SheafOfModules.unitHomEquiv (natTensorPow (C := SheafOfModules.{u}
       (Stacks.SheafOfModules.TensorSheafification.structureSheaf
         (structureSheaf B S hS Z.obj Z.property).obj
@@ -191,13 +193,13 @@ theorem range_eq_and_isQuasiAffine_pullback_surjectivityLocus {Z : AlgebraicSpac
   let O := Stacks.NonvanishingOpen.nonvanishingOpen ((BigFppfOver.toScheme B S hS).obj U)
     (Stacks.Ample.tensorPowModule ((BigFppfOver.toScheme B S hS).obj U)
       (baseChangeModule B S hS L U w) (n : ℤ)) (θ'.hom.app ⊤ s)
-  have hOset : (_root_.SheafOfModules.supp (cokernel φ))ᶜ =
+  have hOset : (SheafOfModules.supp (cokernel φ))ᶜ =
       (O : Set ((BigFppfOver.toScheme B S hS).obj U)) :=
     (Stacks.CokernelSupport.compl_supp_cokernel_eq_nonvanishingLocus c φ).trans
       (Stacks.CokernelSupport.nonvanishingLocus_iso_app θ' s).symm
   have hrange := range_pullback_eq_of_forall_exists_factor_iff hV w O (fun r =>
     (exists_factor_surjectivityLocus_iff_range_subset (h𝓖 :=
-        SheafOfModules.isQuasicoherentOnSite_unit _)
+        Root.SheafOfModules.isQuasicoherentOnSite_unit _)
       (h𝓕 := hFq) ((SheafOfModules.unitHomEquiv _).symm σ) w
         (isFiniteTypeOnSite_natTensorPow L n) r).trans
       (iff_of_eq (congrArg (fun A => Set.range ⇑((BigFppfOver.toScheme B S hS).map r) ⊆ A)
@@ -205,14 +207,15 @@ theorem range_eq_and_isQuasiAffine_pullback_surjectivityLocus {Z : AlgebraicSpac
   have : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (hV.2.rep.snd w)) :=
     hV.2.property_snd w
-  have : (O : Scheme).IsQuasiAffine :=
+  have : (O : AlgebraicGeometry.Scheme).IsQuasiAffine :=
     Stacks.AmpleQuasiAffineCover.isQuasiAffine_nonvanishingOpen_of_isAmple
       (baseChangeModule B S hS L U w) hamp hn _
   exact ⟨hrange.trans hOset.symm, Scheme.IsQuasiAffine.of_iso
     (_root_.AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).map
         (hV.2.rep.snd w)) O.ι
-      (hrange.trans (Scheme.Opens.range_ι O).symm))⟩
+      (hrange.trans (AlgebraicGeometry.Scheme.Opens.range_ι O).symm))⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

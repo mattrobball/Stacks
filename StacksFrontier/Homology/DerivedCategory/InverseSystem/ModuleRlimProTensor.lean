@@ -47,13 +47,14 @@ module systems.
 -/
 
 
+namespace Stacks
 namespace ModuleSystemRlimProTensor
 
 section Definitions
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -220,7 +221,7 @@ section Construction
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DerivedCategory Opposite ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory Opposite ZeroObject
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -304,7 +305,7 @@ variable {𝒜 : Type uC} [Category.{vC} 𝒜] [Abelian 𝒜]
 
 private theorem isZero_of_isDerivedLimit_of_homology_proZero
     (F : ℕᵒᵖ ⥤ DerivedCategory 𝒜) [HasProduct fun n : ℕ => F.obj ⟨n⟩]
-    (K : DerivedCategory 𝒜) (hK : Pretriangulated.IsDerivedLimit F K)
+    (K : DerivedCategory 𝒜) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K)
     (hF : ∀ (r : ℤ) (n : ℕᵒᵖ), ∃ (m : ℕᵒᵖ) (f : m ⟶ n),
       (DerivedCategory.homologyFunctor 𝒜 r).map (F.map f) = 0) :
     IsZero K := by
@@ -656,3 +657,4 @@ end
 end Construction
 
 end ModuleSystemRlimProTensor
+end Stacks

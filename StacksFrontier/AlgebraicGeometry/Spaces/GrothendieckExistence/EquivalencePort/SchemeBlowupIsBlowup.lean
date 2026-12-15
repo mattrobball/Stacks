@@ -14,9 +14,12 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.EffectiveCartierEtaleChart
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.InvariantSubschemeDescent
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.Morphisms.SchemeTheoreticImageRepresented
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 namespace AlgebraicGeometry.Space.IsBlowupAlong.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.IsBlowupAlong.C1573
 
 /-!
@@ -53,27 +56,28 @@ All names below are in the namespace `AlgebraicGeometry.Space`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The relative `Proj` of the Rees algebra of an ideal sheaf of a locally Noetherian scheme of
 the site lies in the site: it is isomorphic to the blowup, which is proper, in particular of
 finite type and quasi-compact, over the base. -/
 theorem C1573.contains_relativeProj_reesSituation_of_contains_of_isLocallyNoetherian
-    {Y : Scheme.{u}} [IsLocallyNoetherian Y]
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y]
     (hY : B.Contains Y) (I : Y.IdealSheafData) :
     B.Contains (Stacks.Blowup.reesSituation I).relativeProj := by
   have : _root_.AlgebraicGeometry.IsProper (AlgebraicGeometry.blowUpToBase I) :=
     AlgebraicGeometry.isProper_blowUpToBase I
   have hb : B.Contains (AlgebraicGeometry.blowUp I) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (AlgebraicGeometry.blowUpToBase I) hY
-  change (Stacks.Blowup.reesSituation I).relativeProj.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Stacks.Blowup.reesSituation I).relativeProj) < B.cutoff
   rw [Scheme.size_congr (Stacks.Blowup.reesSituationBlowUpIso I)]
   exact hb
 
@@ -99,7 +103,7 @@ theorem C1573.contains_toScheme_obj (V : BigFppfOver B S hS) :
   V.left.property
 
 /-- The subobject of a scheme cut out by an ideal sheaf is an immersion. -/
-private theorem isImmersion_mk_subschemeι {X : Scheme.{u}} (J : X.IdealSheafData) :
+private theorem isImmersion_mk_subschemeι {X : AlgebraicGeometry.Scheme.{u}} (J : X.IdealSheafData) :
     _root_.AlgebraicGeometry.IsImmersion (Subobject.mk J.subschemeι).arrow := by
   rw [← Subobject.underlyingIso_hom_comp_eq_mk]
   infer_instance
@@ -127,17 +131,17 @@ a locally Noetherian scheme of the site and `Z` a closed subspace of the algebra
 represents. Then the relative `Proj` `P_V` of the Rees algebra of the ideal sheaf of `Z` on `V`
 lies in the site, and the algebraic space it represents is the blowup of `V` in `Z`. -/
 theorem C1573.exists_isBlowupAlong_reesProjChart (V : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (Z : ClosedSubspaces B S hS (schemeSpace V).obj) :
     ∃ hcU : B.Contains (reesChartSituation (centreIdeal Z)
         (isCartesianOnAffineCharts_centreIdeal Z) (selfPresentation B S hS V)).relativeProj,
       IsBlowupAlong B S hS Z
         (schemeSpaceMap (reesProjChartHom (centreIdeal Z)
           (isCartesianOnAffineCharts_centreIdeal Z) (selfPresentation B S hS V) hcU)) := by
-  have hRR : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
+  have hRR : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
       (presentationDouble (selfPresentation B S hS V))) := by
     have := etale_toScheme_map_presentationDoubleRho (selfPresentation B S hS V)
-    exact LocallyOfFiniteType.isLocallyNoetherian
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).map (presentationDoubleFst (selfPresentation B S hS V) ≫
         (selfPresentation B S hS V).source))
   have hcU := contains_relativeProj_reesSituation_of_contains_of_isLocallyNoetherian
@@ -172,7 +176,7 @@ ideal on it and `Z` the closed subspace of the algebraic space of `V` whose poin
 the closed subscheme `V(J)`. Then the blowup `AlgebraicGeometry.blowUp J` is, up to an isomorphism
 over `V`, an object of the site whose algebraic space is the blowup of `V` in `Z`. -/
 theorem C1573.exists_isBlowupAlong_blowUp (V : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (J : ((BigFppfOver.toScheme B S hS).obj V).IdealSheafData)
     (Z : ClosedSubspaces B S hS (schemeSpace V).obj)
     (hZ : Z.val = subschemePoints B S hS (Subobject.mk J.subschemeι)) :
@@ -220,10 +224,11 @@ theorem C1573.exists_idealSheafData_subschemePoints_eq (V : BigFppfOver B S hS)
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j') := by
     rw [hj'map]; infer_instance
   have hker : ((BigFppfOver.toScheme B S hS).map j').ker = J := by
-    rw [hj'map, Scheme.Hom.ker_comp_of_isIso, Scheme.IdealSheafData.ker_subschemeι]
+    rw [hj'map, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
   exact le_antisymm ((range_yoneda_map_le_iff_ker_le _ _ _ j' j inferInstance).2 hker.le)
     ((range_yoneda_map_le_iff_ker_le _ _ _ j j' inferInstance).2 hker.ge)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

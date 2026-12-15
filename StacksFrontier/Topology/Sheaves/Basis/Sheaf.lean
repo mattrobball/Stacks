@@ -54,6 +54,7 @@ Clause (1) is `SheafOnBasis`, a presheaf on `B` bundled with that condition; cla
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open TopologicalSpace
@@ -144,3 +145,4 @@ theorem main_theorem009J
       SheafOnBasisHom F G = PresheafOnBasisHom F.toPresheaf G.toPresheaf) :=
   ⟨F.isSheaf, fun _ => rfl⟩
 
+end Stacks

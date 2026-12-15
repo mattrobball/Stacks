@@ -43,9 +43,10 @@ covering set.
 * [Stacks Project, Tag 09WC](https://stacks.math.columbia.edu/tag/09WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
 
 universe u
 
@@ -95,7 +96,7 @@ private lemma isPullback_totalVertical_mk {C : SimplicialSite.{u}}
       Category.comp_id, eqToHom_naturality, Category.assoc, ← NatTrans.naturality_assoc,
       Functor.id_map, eqToHom_naturality_assoc, ← Cat.Hom₂.comp_app, Iso.inv_hom_id,
       Cat.Hom.toNatTrans_id, NatTrans.id_app, Functor.map_comp, mapComp_id_left_inv_app,
-      Bicategory.Strict.leftUnitor_eqToIso, ← Functor.map_comp_assoc, Functor.map_id,
+      Bicategory.Strict.leftUnitor_eqToIso, ← Functor.map_comp_assoc, CategoryTheory.Functor.map_id,
       Category.id_comp, eqToHom_trans] at hw ⊢
     rw [← Category.assoc, hw, Category.assoc]
   · intro T φ φ' hφ hψ
@@ -135,7 +136,7 @@ private lemma isPullback_totalVertical_mk {C : SimplicialSite.{u}}
       Functor.id_obj, Bicategory.Strict.leftUnitor_eqToIso, eqToIso.inv,
       PrelaxFunctor.map₂_eqToHom, Cat.Hom₂.eqToHom_toNatTrans, eqToHom_app, Category.assoc,
       ← Functor.map_comp_assoc, ← Cat.Hom₂.comp_app, Iso.inv_hom_id, Cat.Hom.toNatTrans_id,
-      NatTrans.id_app, Functor.map_id, Category.id_comp, eqToHom_naturality, Category.comp_id,
+      NatTrans.id_app, CategoryTheory.Functor.map_id, Category.id_comp, eqToHom_naturality, Category.comp_id,
       eqToHom_trans, eqToHom_refl] at hh
     have hfiber : φ.fiber ≫ (C.totalPseudofunctor.map φ.base.op.toLoc).toFunctor.map g =
         (bFiber ≫ (C.totalPseudofunctor.mapComp δ.op.toLoc
@@ -158,7 +159,7 @@ private lemma isPullback_totalVertical_mk {C : SimplicialSite.{u}}
         Bicategory.Strict.leftUnitor_eqToIso, eqToIso.inv, PrelaxFunctor.map₂_eqToHom,
         Cat.Hom₂.eqToHom_toNatTrans, eqToHom_app, Category.assoc, ← Functor.map_comp_assoc,
         ← Cat.Hom₂.comp_app, Iso.inv_hom_id, Cat.Hom.toNatTrans_id, NatTrans.id_app,
-        Functor.map_id, Category.id_comp, eqToHom_naturality, Category.comp_id]
+        CategoryTheory.Functor.map_id, Category.id_comp, eqToHom_naturality, Category.comp_id]
       rw [← Category.assoc, hl₁]
     · refine CoGrothendieck.Hom.ext _ _ rfl ?_
       simp only [CoGrothendieck.categoryStruct_comp_fiber, eqToHom_refl, Category.comp_id]
@@ -378,3 +379,4 @@ add_to_stacks 09WC "the composition axiom"
   CategoryTheory.SimplicialSite.totalCoverage_isStableUnderComposition
 
 end
+end Stacks

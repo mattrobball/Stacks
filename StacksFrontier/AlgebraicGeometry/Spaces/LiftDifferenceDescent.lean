@@ -161,8 +161,8 @@ statement of that tag is
   functors.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -782,21 +782,21 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Sites
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Y T : AlgebraicSpaces B S hS} (b : Y ⟶ T)
-  {A : Sheaf (SmallEtale.topology B S hS Y.obj) RingCat.{u}}
-  {q : A ⟶ structureRingSheaf B S hS Y} [Sheaf.IsLocallySurjective q]
-  {M : Modules B S hS Y.obj Y.property} (Δ : QuotientDerivation q M)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {Y T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (b : Y ⟶ T)
+  {A : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) RingCat.{u}}
+  {q : A ⟶ Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y} [Sheaf.IsLocallySurjective q]
+  {M : Stacks.AlgebraicGeometry.Space.Modules B S hS Y.obj Y.property} (Δ : QuotientDerivation q M)
 
 /-- **The descended `T`-derivation of `𝒪_Y`.**  A sectionwise derivation of a sheaf of rings
 `A` through a locally surjective `q : A ⟶ 𝒪_Y`, with values in an `𝒪_Y`-module `M`, which kills
 the sections killed by `q` and the sections coming from `b^{-1}𝒪_T`, descends to a
 `T`-derivation of `𝒪_Y` with values in `M`. -/
-noncomputable def descendedDerivation
-    (hzero : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-      (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-      Δ.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0) :
-    PresheafOfModulesOfCommRing.Derivation' M.val (structureSharpInverseImage B S hS b).hom where
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.descendedDerivation
+    (hzero : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+      (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+      Δ.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0) :
+    PresheafOfModulesOfCommRing.Derivation' M.val (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom where
   d := Δ.descend
   d_mul := Δ.descend_mul
   d_map := Δ.descend_map
@@ -804,169 +804,169 @@ noncomputable def descendedDerivation
 
 /-- The descended `T`-derivation of `𝒪_Y` is `QuotientDerivation.descend` on sections. -/
 @[simp]
-theorem descendedDerivation_d
-    (hzero : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-      (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-      Δ.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
-    {V : (SmallEtale B S hS Y.obj)ᵒᵖ} (t : (structureRingSheaf B S hS Y).obj.obj V) :
-    (descendedDerivation B S hS b Δ hzero).d t = Δ.descend t :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.descendedDerivation_d
+    (hzero : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+      (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+      Δ.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
+    {V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ} (t : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y).obj.obj V) :
+    (Stacks.AlgebraicGeometry.Space.descendedDerivation B S hS b Δ hzero).d t = Δ.descend t :=
   rfl
 
 section Differentials
 
-variable {X : AlgebraicSpaces B S hS} (a : X ⟶ Y) (C : Modules B S hS X.obj X.property)
-  (Δ : QuotientDerivation q ((modulePushforward B S hS a).obj C))
-  (hzero : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    Δ.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (a : X ⟶ Y) (C : Stacks.AlgebraicGeometry.Space.Modules B S hS X.obj X.property)
+  (Δ : QuotientDerivation q ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C))
+  (hzero : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    Δ.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
 
 /-- **The descent of the difference to an `𝒪_X`-linear map out of the pulled back
 differentials.**  The descended `T`-derivation of `𝒪_Y` with values in `a_*C` is, by Equation
 (0619), an `𝒪_X`-linear map `a^*Ω_{Y/T} ⟶ C`. -/
-noncomputable def descendedDifferentialsHom :
-    (modulePullback B S hS a).obj (sheafOfDifferentials B S hS b) ⟶ C :=
-  (derivationDirectImageEquiv B S hS a b C).symm (descendedDerivation B S hS b Δ hzero)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) ⟶ C :=
+  (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C).symm (Stacks.AlgebraicGeometry.Space.descendedDerivation B S hS b Δ hzero)
 
 /-- Equation (0619) at the descended derivation: the derivation attached to
 `AlgebraicGeometry.Space.descendedDifferentialsHom` is the descended derivation itself. -/
 @[simp]
-theorem derivationDirectImageEquiv_descendedDifferentialsHom :
-    derivationDirectImageEquiv B S hS a b C (descendedDifferentialsHom B S hS b a C Δ hzero) =
-      descendedDerivation B S hS b Δ hzero :=
-  (derivationDirectImageEquiv B S hS a b C).apply_symm_apply _
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv_descendedDifferentialsHom :
+    Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C (Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ hzero) =
+      Stacks.AlgebraicGeometry.Space.descendedDerivation B S hS b Δ hzero :=
+  (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C).apply_symm_apply _
 
 /-- **The characterizing equation of the descended linear map**, read on sections: the transpose
 of `θ` along `a^* ⊣ a_*` carries the universal differential `d_{Y/T}(t)` of a local section `t`
 of `𝒪_Y` to the value of the descended derivation at `t`. -/
-theorem descendedDifferentialsHom_spec {V : (SmallEtale B S hS Y.obj)ᵒᵖ}
-    (t : (structureRingSheaf B S hS Y).obj.obj V) :
-    (((modulePullbackAdjunction B S hS a).homEquiv (sheafOfDifferentials B S hS b) C
-          (descendedDifferentialsHom B S hS b a C Δ hzero)).val.app V).hom
-        ((universalDerivation B S hS b).d t) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom_spec {V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ}
+    (t : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y).obj.obj V) :
+    (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homEquiv (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) C
+          (Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ hzero)).val.app V).hom
+        ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS b).d t) =
       Δ.descend t :=
   PresheafOfModulesOfCommRing.Derivation.congr_d
-    (derivationDirectImageEquiv_descendedDifferentialsHom B S hS b a C Δ hzero) t
+    (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv_descendedDifferentialsHom B S hS b a C Δ hzero) t
 
 /-- **The descended linear map is the only one with that property.**  Equation (0619) is a
 bijection, so a morphism whose attached derivation is the descended derivation is the descended
 linear map. -/
-theorem eq_descendedDifferentialsHom
-    (θ : (modulePullback B S hS a).obj (sheafOfDifferentials B S hS b) ⟶ C)
-    (hθ : derivationDirectImageEquiv B S hS a b C θ = descendedDerivation B S hS b Δ hzero) :
-    θ = descendedDifferentialsHom B S hS b a C Δ hzero :=
-  (derivationDirectImageEquiv B S hS a b C).injective
-    (hθ.trans (derivationDirectImageEquiv_descendedDifferentialsHom B S hS b a C Δ hzero).symm)
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_descendedDifferentialsHom
+    (θ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) ⟶ C)
+    (hθ : Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C θ = Stacks.AlgebraicGeometry.Space.descendedDerivation B S hS b Δ hzero) :
+    θ = Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ hzero :=
+  (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C).injective
+    (hθ.trans (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv_descendedDifferentialsHom B S hS b a C Δ hzero).symm)
 
 /-- The sectionwise characterization determines the descended linear map. -/
-theorem eq_descendedDifferentialsHom_of_spec
-    (θ : (modulePullback B S hS a).obj (sheafOfDifferentials B S hS b) ⟶ C)
-    (hθ : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ) (t : (structureRingSheaf B S hS Y).obj.obj V),
-      (((modulePullbackAdjunction B S hS a).homEquiv (sheafOfDifferentials B S hS b) C
-          θ).val.app V).hom ((universalDerivation B S hS b).d t) = Δ.descend t) :
-    θ = descendedDifferentialsHom B S hS b a C Δ hzero := by
-  refine eq_descendedDifferentialsHom B S hS b a C Δ hzero θ ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_descendedDifferentialsHom_of_spec
+    (θ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) ⟶ C)
+    (hθ : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (t : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y).obj.obj V),
+      (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homEquiv (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) C
+          θ).val.app V).hom ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS b).d t) = Δ.descend t) :
+    θ = Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ hzero := by
+  refine Stacks.AlgebraicGeometry.Space.eq_descendedDifferentialsHom B S hS b a C Δ hzero θ ?_
   apply PresheafOfModulesOfCommRing.Derivation.ext
   ext V t
   exact hθ V t
 
 /-- **Existence and uniqueness of the descended linear map.** -/
-theorem existsUnique_descendedDifferentialsHom :
-    ∃! θ : (modulePullback B S hS a).obj (sheafOfDifferentials B S hS b) ⟶ C,
-      derivationDirectImageEquiv B S hS a b C θ = descendedDerivation B S hS b Δ hzero :=
-  ⟨descendedDifferentialsHom B S hS b a C Δ hzero,
-    derivationDirectImageEquiv_descendedDifferentialsHom B S hS b a C Δ hzero,
-    fun _ h => eq_descendedDifferentialsHom B S hS b a C Δ hzero _ h⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.existsUnique_descendedDifferentialsHom :
+    ∃! θ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) ⟶ C,
+      Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C θ = Stacks.AlgebraicGeometry.Space.descendedDerivation B S hS b Δ hzero :=
+  ⟨Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ hzero,
+    Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv_descendedDifferentialsHom B S hS b a C Δ hzero,
+    fun _ h => Stacks.AlgebraicGeometry.Space.eq_descendedDifferentialsHom B S hS b a C Δ hzero _ h⟩
 
 /-- **The direct image of modules along a morphism of algebraic spaces is additive.**  It is a
 right adjoint, hence preserves binary products and the zero morphisms. -/
-theorem additive_modulePushforward : (modulePushforward B S hS a).Additive :=
-  haveI : (modulePushforward B S hS a).IsRightAdjoint :=
-    ⟨_, ⟨modulePullbackAdjunction B S hS a⟩⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.additive_modulePushforward : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).Additive :=
+  haveI : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).IsRightAdjoint :=
+    ⟨_, ⟨Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a⟩⟩
   Functor.additive_of_preserves_binary_products _
 
-attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_modulePushforward
 
 /-- **The inverse image of modules along a morphism of algebraic spaces is additive**, being the
 left adjoint of an additive functor. -/
-theorem additive_modulePullback : (modulePullback B S hS a).Additive :=
-  Adjunction.left_adjoint_additive (modulePullbackAdjunction B S hS a)
+theorem _root_.Stacks.AlgebraicGeometry.Space.additive_modulePullback : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).Additive :=
+  Adjunction.left_adjoint_additive (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a)
 
-attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_modulePullback
 
 section Additivity
 
-variable {X : AlgebraicSpaces B S hS} (a : X ⟶ Y) (C : Modules B S hS X.obj X.property)
-  (Δ₁ Δ₂ Δ₃ : QuotientDerivation q ((modulePushforward B S hS a).obj C))
-  (hz₁ : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    Δ₁.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
-  (hz₂ : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    Δ₂.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
-  (hz₃ : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    Δ₃.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (a : X ⟶ Y) (C : Stacks.AlgebraicGeometry.Space.Modules B S hS X.obj X.property)
+  (Δ₁ Δ₂ Δ₃ : QuotientDerivation q ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C))
+  (hz₁ : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    Δ₁.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
+  (hz₂ : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    Δ₂.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
+  (hz₃ : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    Δ₃.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
 
 /-- **The descended linear maps add.**  If the derivation of the third datum is the sum of the
 other two on every section, then the three linear maps on differentials add up.  This is what
 makes the differences along a chain of three lifts add. -/
-theorem descendedDifferentialsHom_add
-    (hd : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ) (x : A.obj.obj V), Δ₃.d x = Δ₁.d x + Δ₂.d x) :
-    descendedDifferentialsHom B S hS b a C Δ₁ hz₁ +
-        descendedDifferentialsHom B S hS b a C Δ₂ hz₂ =
-      descendedDifferentialsHom B S hS b a C Δ₃ hz₃ := by
-  refine eq_descendedDifferentialsHom_of_spec B S hS b a C Δ₃ hz₃ _ ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom_add
+    (hd : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (x : A.obj.obj V), Δ₃.d x = Δ₁.d x + Δ₂.d x) :
+    Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ₁ hz₁ +
+        Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ₂ hz₂ =
+      Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ₃ hz₃ := by
+  refine Stacks.AlgebraicGeometry.Space.eq_descendedDifferentialsHom_of_spec B S hS b a C Δ₃ hz₃ _ ?_
   intro V t
-  have hadd : (modulePullbackAdjunction B S hS a).homEquiv (sheafOfDifferentials B S hS b) C
-        (descendedDifferentialsHom B S hS b a C Δ₁ hz₁ +
-          descendedDifferentialsHom B S hS b a C Δ₂ hz₂) =
-      (modulePullbackAdjunction B S hS a).homEquiv (sheafOfDifferentials B S hS b) C
-          (descendedDifferentialsHom B S hS b a C Δ₁ hz₁) +
-        (modulePullbackAdjunction B S hS a).homEquiv (sheafOfDifferentials B S hS b) C
-          (descendedDifferentialsHom B S hS b a C Δ₂ hz₂) :=
-    map_add ((modulePullbackAdjunction B S hS a).homAddEquiv
-      (sheafOfDifferentials B S hS b) C) _ _
-  rw [congrArg (fun m : sheafOfDifferentials B S hS b ⟶
-      (modulePushforward B S hS a).obj C =>
-    (m.val.app V).hom ((universalDerivation B S hS b).d t)) hadd]
-  exact (congrArg₂ (· + ·) (descendedDifferentialsHom_spec B S hS b a C Δ₁ hz₁ t)
-    (descendedDifferentialsHom_spec B S hS b a C Δ₂ hz₂ t)).trans
+  have hadd : (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homEquiv (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) C
+        (Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ₁ hz₁ +
+          Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ₂ hz₂) =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homEquiv (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) C
+          (Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ₁ hz₁) +
+        (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homEquiv (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) C
+          (Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ₂ hz₂) :=
+    map_add ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homAddEquiv
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) C) _ _
+  rw [congrArg (fun m : Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C =>
+    (m.val.app V).hom ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS b).d t)) hadd]
+  exact (congrArg₂ (· + ·) (Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom_spec B S hS b a C Δ₁ hz₁ t)
+    (Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom_spec B S hS b a C Δ₂ hz₂ t)).trans
       (QuotientDerivation.descend_add Δ₁ Δ₂ Δ₃ hd t).symm
 
 /-- **The descended linear map of the zero derivation is zero.**  This is what makes a lift
 differ from itself by the zero map. -/
-theorem descendedDifferentialsHom_eq_zero
-    (hd : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ) (x : A.obj.obj V), Δ₁.d x = 0) :
-    descendedDifferentialsHom B S hS b a C Δ₁ hz₁ = 0 := by
-  refine (eq_descendedDifferentialsHom_of_spec B S hS b a C Δ₁ hz₁ 0 ?_).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom_eq_zero
+    (hd : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (x : A.obj.obj V), Δ₁.d x = 0) :
+    Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C Δ₁ hz₁ = 0 := by
+  refine (Stacks.AlgebraicGeometry.Space.eq_descendedDifferentialsHom_of_spec B S hS b a C Δ₁ hz₁ 0 ?_).symm
   intro V t
-  have hz : (modulePullbackAdjunction B S hS a).homEquiv (sheafOfDifferentials B S hS b) C 0 = 0 :=
-    map_zero ((modulePullbackAdjunction B S hS a).homAddEquiv
-      (sheafOfDifferentials B S hS b) C)
-  rw [congrArg (fun m : sheafOfDifferentials B S hS b ⟶
-      (modulePushforward B S hS a).obj C =>
-    (m.val.app V).hom ((universalDerivation B S hS b).d t)) hz]
+  have hz : (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homEquiv (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) C 0 = 0 :=
+    map_zero ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homAddEquiv
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) C)
+  rw [congrArg (fun m : Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C =>
+    (m.val.app V).hom ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS b).d t)) hz]
   exact (QuotientDerivation.descend_eq_zero_of_d_eq_zero Δ₁ hd t).symm
 
 end Additivity
 
 section Lifts
 
-variable {X : AlgebraicSpaces B S hS} (a : X ⟶ Y) (C : Modules B S hS X.obj X.property)
-  {E : SquareZeroValues ((modulePushforward B S hS a).obj C)}
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (a : X ⟶ Y) (C : Stacks.AlgebraicGeometry.Space.Modules B S hS X.obj X.property)
+  {E : SquareZeroValues ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C)}
   (L L₁ L₂ L₃ : LiftDifferenceData q E)
-  (hz : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    L.toQuotientDerivation.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
-  (hz₁ : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    L₁.toQuotientDerivation.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
-  (hz₂ : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    L₂.toQuotientDerivation.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
-  (hz₃ : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    L₃.toQuotientDerivation.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
+  (hz : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    L.toQuotientDerivation.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
+  (hz₁ : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    L₁.toQuotientDerivation.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
+  (hz₂ : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    L₂.toQuotientDerivation.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
+  (hz₃ : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    L₃.toQuotientDerivation.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
 
 /-- **The difference of two lifts, descended to an `𝒪_X`-linear map out of the pulled back
 differentials.**  For two morphisms of sheaves of rings `f, g : A ⟶ 𝒜` on the small étale site
@@ -979,39 +979,39 @@ from `b^{-1}𝒪_T`, the difference `f - g` is an `𝒪_X`-linear map
 This is the descent that [Stacks Project, Tag 0618] asserts and Equation (0619) transposes: the
 difference is not merely a sectionwise derivation of `A`, but an honest `𝒪_X`-linear morphism
 out of the sheaf of relative differentials of `Y` over `T`. -/
-noncomputable def liftDifferenceDifferentialsHom :
-    (modulePullback B S hS a).obj (sheafOfDifferentials B S hS b) ⟶ C :=
-  descendedDifferentialsHom B S hS b a C L.toQuotientDerivation hz
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) ⟶ C :=
+  Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom B S hS b a C L.toQuotientDerivation hz
 
 /-- **The characterizing equation of the descended difference**, on sections of `𝒪_Y` in the
 image of `q`: the transpose of `θ` carries the universal differential `d_{Y/T}(q x)` to the
 difference `f x - g x`, read in the module. -/
-theorem liftDifferenceDifferentialsHom_spec {V : (SmallEtale B S hS Y.obj)ᵒᵖ}
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom_spec {V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ}
     (x : A.obj.obj V) :
-    (((modulePullbackAdjunction B S hS a).homEquiv (sheafOfDifferentials B S hS b) C
-          (liftDifferenceDifferentialsHom B S hS b a C L hz)).val.app V).hom
-        ((universalDerivation B S hS b).d (q.hom.app V x)) =
+    (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homEquiv (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) C
+          (Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a C L hz)).val.app V).hom
+        ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS b).d (q.hom.app V x)) =
       L.diff x :=
-  (descendedDifferentialsHom_spec B S hS b a C L.toQuotientDerivation hz _).trans
+  (Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom_spec B S hS b a C L.toQuotientDerivation hz _).trans
     (QuotientDerivation.descend_app L.toQuotientDerivation x)
 
 /-- **The descended differences add along a chain of three lifts.**  For three pairs of lifts
 into the same square-zero ideal whose maps are `(f₁, f₂)`, `(f₂, f₃)` and `(f₁, f₃)`, the first
 two linear maps add up to the third. -/
-theorem liftDifferenceDifferentialsHom_add
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom_add
     (h₁₂ : L₁.g = L₂.f) (h₁₃ : L₁.f = L₃.f) (h₂₃ : L₂.g = L₃.g) :
-    liftDifferenceDifferentialsHom B S hS b a C L₁ hz₁ +
-        liftDifferenceDifferentialsHom B S hS b a C L₂ hz₂ =
-      liftDifferenceDifferentialsHom B S hS b a C L₃ hz₃ :=
-  descendedDifferentialsHom_add B S hS b a C L₁.toQuotientDerivation
+    Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a C L₁ hz₁ +
+        Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a C L₂ hz₂ =
+      Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a C L₃ hz₃ :=
+  Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom_add B S hS b a C L₁.toQuotientDerivation
     L₂.toQuotientDerivation L₃.toQuotientDerivation hz₁ hz₂ hz₃
     fun _ x => (LiftDifferenceData.diff_add_diff L₁ L₂ L₃ h₁₂ h₁₃ h₂₃ x).symm
 
 /-- **A lift does not differ from itself.**  If the two maps are equal, the descended linear
 map is zero. -/
-theorem liftDifferenceDifferentialsHom_eq_zero (h : L.f = L.g) :
-    liftDifferenceDifferentialsHom B S hS b a C L hz = 0 :=
-  descendedDifferentialsHom_eq_zero B S hS b a C L.toQuotientDerivation hz
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom_eq_zero (h : L.f = L.g) :
+    Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a C L hz = 0 :=
+  Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom_eq_zero B S hS b a C L.toQuotientDerivation hz
     fun _ x => LiftDifferenceData.diff_eq_zero_of_eq L h x
 
 end Lifts

@@ -42,11 +42,13 @@ With no condition on `g` the statement fails:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedInternalHomPullback
 
@@ -54,7 +56,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local implicit_reducible] structureSheafRing
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **Base change for `R𝓗om` out of a pseudo-coherent object, along a flat `g`.** For a cartesian
 square of schemes with `g` flat, if the map of Stacks 0DJ7 at `(K, K', φ)` is an isomorphism at
@@ -68,7 +70,7 @@ corrected,
 the proof here is the direct one: `φ` is an isomorphism and the comparison is the map of
 Tag 08I3 along the flat `g'`. -/
 theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_isPseudoCoherent
-    (hpb : IsPullback g' f' f g) [Flat g] (E K : DerivedCategory X.Modules)
+    (hpb : IsPullback g' f' f g) [AlgebraicGeometry.Flat g] (E K : DerivedCategory X.Modules)
     (hE : AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherent (X := X.toRingedSpace) E)
     (hK : DerivedCategoryB.IsBoundedBelow K)
     (K' : DerivedCategory X'.Modules) (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
@@ -80,8 +82,8 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_isPseudoCo
         (op ((derivedPullback g'.toLRSHom.toShHom).obj E))).obj K')
       (Stacks.Cohomology.DerivedBaseChangeComparison.baseChangeSheafHomComparison
         g'.toLRSHom.toShHom E K K' φ) x' n) := by
-  have : Flat g' := MorphismProperty.of_isPullback hpb.flip ‹Flat g›
-  have hg' : AlgebraicGeometry.IsFlat g'.toLRSHom.toShHom := fun x => Flat.stalkMap g' x
+  have : AlgebraicGeometry.Flat g' := MorphismProperty.of_isPullback hpb.flip ‹AlgebraicGeometry.Flat g›
+  have hg' : AlgebraicGeometry.IsFlat g'.toLRSHom.toShHom := fun x => AlgebraicGeometry.Flat.stalkMap g' x
   have hKl : AlgebraicGeometry.RingedSpace.IsLocallyBoundedBelow X.toRingedSpace K := by
     obtain ⟨N, hN⟩ := hK
     exact fun x => ⟨⊤, trivial, N, fun i hi => Functor.map_isZero _ (hN i hi)⟩
@@ -95,3 +97,4 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_isPseudoCo
   exact isIso_baseChangeCohomologyMap_of_eq hpb.w _ _ _ _ (Category.id_comp _).symm x' n h1
 
 end AlgebraicGeometry
+end Stacks

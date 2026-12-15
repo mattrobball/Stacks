@@ -169,8 +169,8 @@ functor, whose triangulated structure has to be installed first. -/
 theorem additive_rightDerivedPlus {C D : Type*} [Category C] [Category D]
     [Abelian C] [Abelian D] [HasDerivedCategory C] [HasDerivedCategory D]
     (F : C ⥤ D) [F.Additive] [EnoughInjectives C] (i : ℤ) :
-    (F.rightDerivedPlus i).Additive := by
-  dsimp [Functor.rightDerivedPlus]
+    ((CategoryTheory.Functor.rightDerivedPlus F i)).Additive := by
+  dsimp [CategoryTheory.Functor.rightDerivedPlus]
   infer_instance
 
 /-- An additive functor applied to a sum of morphisms, conjugated by a morphism on either
@@ -274,11 +274,11 @@ variable (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules) (n : ℕ)
 
 /-- The source sheaf of conclusion (b): `R^n f_* F`. -/
 abbrev topDirectImage : Y.Modules :=
-  ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F
+  ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F
 
 /-- The target sheaf of conclusion (b): `R^n f_*(F ⊗ f^* G)`. -/
 abbrev topDirectImageTensor : Y.Modules :=
-  ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+  ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
     ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj
         ((Scheme.Modules.pullback f).obj G)))

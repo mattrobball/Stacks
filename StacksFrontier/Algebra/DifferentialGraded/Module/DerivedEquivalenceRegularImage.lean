@@ -62,9 +62,10 @@ additive or multiplicative structure in this development, so the identification
   conclusions match.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -101,9 +102,9 @@ theorem exists_dgModule_iso_obj_q_regularModule :
 an additive equivalence. -/
 @[stacks 09S9 "N = F(A) is a compact object of D(B, d)"]
 theorem isCompactObject_obj_q_regularModule [F.IsEquivalence] [F.Additive] :
-    IsCompactObject.{u}
+    CategoryTheory.IsCompactObject.{u}
       (F.obj ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A))) :=
-  (isCompactObject_iff_isCompactObject_obj F _).1 (isCompactObject_q_regularModule A)
+  (CategoryTheory.isCompactObject_iff_isCompactObject_obj F _).1 (isCompactObject_q_regularModule A)
 
 /-- **Stacks 09S9.** The image `N = F(A)` of the regular module under an additive equivalence
 `F : D(A, d) ⥤ D(B, d)` commuting with the translation generates `D(B, d)`: an object receiving
@@ -117,11 +118,11 @@ faithful. Then `F⁻¹K` is zero and so is `K`. -/
 @[stacks 09S9 "N = F(A) generates D(B, d)"]
 theorem isWeakTriangulatedGenerator_singleton_obj_q_regularModule
     [F.IsEquivalence] [F.Additive] [F.CommShift ℤ] :
-    ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+    CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
       (F.obj ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A)))) := by
-  rw [ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero]
+  rw [CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero]
   intro K hK
-  have hgen := (ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero
+  have hgen := (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero
     ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A))).1
       (isWeakTriangulatedGenerator_q_regularModule A)
   have hZ : IsZero (F.asEquivalence.inverse.obj K) := by
@@ -185,3 +186,4 @@ theorem eq_zero_of_hom_obj_q_regularModule_shift [F.Full] [F.Faithful] [F.CommSh
 end DifferentialGradedModule
 
 end
+end Stacks

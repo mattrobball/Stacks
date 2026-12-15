@@ -28,16 +28,18 @@ subfunctors of `U ×_X Y`) as algebraic spaces and feeds it to the explicit sect
 * [Stacks Project, Tag 0GUZ](https://stacks.math.columbia.edu/tag/0GUZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -166,3 +168,4 @@ theorem exists_etale_split_section_factorsThrough_idealSheafPow (m : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

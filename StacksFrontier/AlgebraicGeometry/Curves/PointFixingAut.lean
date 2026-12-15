@@ -57,13 +57,15 @@ scheme.
 * [Stacks Project, Tag 031T](https://stacks.math.columbia.edu/tag/031T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Automorphisms of a principal ideal ring -/
 
@@ -120,14 +122,14 @@ theorem exists_unit_mul_of_fractionRing_equiv {R K : Type*} [CommRing R] [IsDoma
 /-- **An element of the function field of an integral scheme which lies in every stalk is a
 global section.** The local representatives agree on overlaps because the germ map at the generic
 point of an integral scheme is injective, so they glue. -/
-theorem exists_globalSection_of_mem_stalks (X : Scheme.{u}) [IsIntegral X]
+theorem exists_globalSection_of_mem_stalks (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [Nonempty (⊤ : X.Opens)] (a : X.functionField)
     (ha : ∀ x : X, ∃ b : X.presheaf.stalk x,
       algebraMap (X.presheaf.stalk x) X.functionField b = a) :
     ∃ b : Γ(X, ⊤), X.germToFunctionField ⊤ b = a := by
   classical
   have hlocal (x : X) : ∃ (U : X.Opens) (hx : x ∈ U) (b : Γ(X, U)),
-      ∃ hU : Nonempty U, @Scheme.germToFunctionField X _ U hU b = a := by
+      ∃ hU : Nonempty U, @AlgebraicGeometry.Scheme.germToFunctionField X _ U hU b = a := by
     obtain ⟨b, hb⟩ := ha x
     obtain ⟨U, hx, c, hc⟩ := X.presheaf.exists_germ_eq b
     let : Nonempty U := ⟨⟨x, hx⟩⟩
@@ -140,7 +142,7 @@ theorem exists_globalSection_of_mem_stalks (X : Scheme.{u}) [IsIntegral X]
   have hcompat : TopCat.Presheaf.IsCompatible X.presheaf U b := by
     intro i j
     have hmem : genericPoint X ∈ U i ⊓ U j := ⟨hgen i, hgen j⟩
-    apply germ_injective_of_isIntegral X (U := U i ⊓ U j) (genericPoint X) hmem
+    apply AlgebraicGeometry.germ_injective_of_isIntegral X (U := U i ⊓ U j) (genericPoint X) hmem
     rw [X.presheaf.germ_res_apply, X.presheaf.germ_res_apply]
     exact (hb i).trans (hb j).symm
   obtain ⟨c, hc, -⟩ := X.sheaf.existsUnique_gluing' U ⊤
@@ -154,11 +156,11 @@ theorem exists_globalSection_of_mem_stalks (X : Scheme.{u}) [IsIntegral X]
 They are Noetherian local domains, integrally closed because the scheme is normal, and of Krull
 dimension at most one, which is one of the equivalent characterisations of a discrete valuation
 ring or a field. -/
-theorem isPrincipalIdealRing_stalk_of_normal_curve (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 1) (x : X) :
+theorem isPrincipalIdealRing_stalk_of_normal_curve (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 1) (x : X) :
     IsPrincipalIdealRing (X.presheaf.stalk x) := by
   have hdim : ringKrullDim (X.presheaf.stalk x) ≤ 1 := by
-    rw [ringKrullDim_stalk_eq_coheight]
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
     refine (Order.coheight_le_krullDim x).trans ?_
     rwa [← Order.krullDim_eq_of_orderIso (irreducibleSetEquivPoints (α := X))]
   let : Ring.KrullDimLE 1 (X.presheaf.stalk x) := Ring.krullDimLE_iff.mpr hdim
@@ -173,13 +175,13 @@ theorem isPrincipalIdealRing_stalk_of_normal_curve (X : Scheme.{u}) [IsIntegral 
 
 /-- The automorphism of the local ring at a point induced by an automorphism of a scheme which
 fixes every point of the underlying topological space. -/
-noncomputable def pointFixingStalkEquiv {X : Scheme.{u}} (f : X ⟶ X) [IsIso f]
+noncomputable def pointFixingStalkEquiv {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ X) [IsIso f]
     (h : ∀ x, f x = x) (x : X) : X.presheaf.stalk x ≃+* X.presheaf.stalk x :=
   (asIso (eqToHom (congrArg (fun z ↦ X.presheaf.stalk z) (h x).symm) ≫
     f.stalkMap x)).commRingCatIsoToRingEquiv
 
 /-- Comparison of the transport isomorphisms of two equal pairs of specializing points. -/
-private lemma stalkSpecializes_congr {X : Scheme.{u}} {x x' y y' : X} (hx : x' = x) (hy : y' = y)
+private lemma stalkSpecializes_congr {X : AlgebraicGeometry.Scheme.{u}} {x x' y y' : X} (hx : x' = x) (hy : y' = y)
     (hs : y ⤳ x) (hs' : y' ⤳ x') :
     eqToHom (congrArg (fun z ↦ X.presheaf.stalk z) hx.symm) ≫ X.presheaf.stalkSpecializes hs' =
       X.presheaf.stalkSpecializes hs ≫ eqToHom (congrArg (fun z ↦ X.presheaf.stalk z) hy.symm) := by
@@ -188,7 +190,7 @@ private lemma stalkSpecializes_congr {X : Scheme.{u}} {x x' y y' : X} (hx : x' =
 
 /-- The local automorphisms of `AlgebraicGeometry.pointFixingStalkEquiv` are compatible with the
 inclusions of the local rings into the function field. -/
-theorem pointFixingStalkEquiv_algebraMap {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ X) [IsIso f]
+theorem pointFixingStalkEquiv_algebraMap {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X ⟶ X) [IsIso f]
     (h : ∀ x, f x = x) (x : X) (a : X.presheaf.stalk x) :
     pointFixingStalkEquiv f h (genericPoint X)
         (algebraMap (X.presheaf.stalk x) X.functionField a) =
@@ -205,8 +207,8 @@ theorem pointFixingStalkEquiv_algebraMap {X : Scheme.{u}} [IsIntegral X] (f : X 
 a global section.** At each point the automorphism preserves the local ring, which is a principal
 ideal ring, so it multiplies the function by a unit there; the quotient lies in every stalk and is
 therefore a global section. -/
-theorem exists_globalSection_mul_eq_stalkEquiv (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] [Nonempty (⊤ : X.Opens)]
+theorem exists_globalSection_mul_eq_stalkEquiv (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] [Nonempty (⊤ : X.Opens)]
     (hX : topologicalKrullDim X ≤ 1) (f : X ⟶ X) [IsIso f] (h : ∀ x, f x = x)
     (a : X.functionField) :
     ∃ b : Γ(X, ⊤), X.germToFunctionField ⊤ b * a =
@@ -227,7 +229,7 @@ theorem exists_globalSection_mul_eq_stalkEquiv (X : Scheme.{u}) [IsIntegral X]
 
 /-- The subgroup of the automorphisms of a scheme over a base consisting of those which fix every
 point of the underlying topological space. -/
-def pointFixingAutSubgroup {X S : Scheme.{u}} (p : X ⟶ S) : Subgroup (Aut (Over.mk p)) where
+def pointFixingAutSubgroup {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) : Subgroup (Aut (Over.mk p)) where
   carrier := {a | ∀ x, a.asIso.hom.left x = x}
   one_mem' _ := rfl
   mul_mem' := by
@@ -243,7 +245,7 @@ def pointFixingAutSubgroup {X S : Scheme.{u}} (p : X ⟶ S) : Subgroup (Aut (Ove
     exact (ha _).symm.trans hi
 
 /-- The automorphism of the function field induced by a point-fixing automorphism. -/
-noncomputable def pointFixingAutFunctionField {X : Scheme.{u}} [IsIntegral X] {S : Scheme.{u}}
+noncomputable def pointFixingAutFunctionField {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {S : AlgebraicGeometry.Scheme.{u}}
     (p : X ⟶ S) (a : pointFixingAutSubgroup p) : X.functionField ≃+* X.functionField :=
   letI : IsIso a.val.asIso.hom := ⟨a.val.asIso.inv, a.val.asIso.hom_inv_id, a.val.asIso.inv_hom_id⟩
   letI : IsIso a.val.asIso.hom.left := (Over.forget S).map_isIso a.val.asIso.hom
@@ -251,46 +253,46 @@ noncomputable def pointFixingAutFunctionField {X : Scheme.{u}} [IsIntegral X] {S
 
 /-- Transporting the canonical morphism from the spectrum of a local ring along an equality of
 points. -/
-private lemma fromSpecStalk_congr {X : Scheme.{u}} {x y : X} (h : x = y) :
-    Spec.map (eqToHom (congrArg (fun z ↦ X.presheaf.stalk z) h)) ≫
+private lemma fromSpecStalk_congr {X : AlgebraicGeometry.Scheme.{u}} {x y : X} (h : x = y) :
+    AlgebraicGeometry.Spec.map (eqToHom (congrArg (fun z ↦ X.presheaf.stalk z) h)) ≫
       X.fromSpecStalk x = X.fromSpecStalk y := by
   subst y
   simp
 
 /-- The transport of `AlgebraicGeometry.pointFixingStalkEquiv` along the canonical morphism from
 the spectrum of the local ring. -/
-private lemma pointFixingStalkEquiv_fromSpecStalk {X : Scheme.{u}} (f : X ⟶ X) [IsIso f]
+private lemma pointFixingStalkEquiv_fromSpecStalk {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ X) [IsIso f]
     (h : ∀ x, f x = x) (x : X) :
-    Spec.map (CommRingCat.ofHom (pointFixingStalkEquiv f h x).toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pointFixingStalkEquiv f h x).toRingHom) ≫
       X.fromSpecStalk x = X.fromSpecStalk x ≫ f := by
   have hco : CommRingCat.ofHom (pointFixingStalkEquiv f h x).toRingHom =
       eqToHom (congrArg (fun z ↦ X.presheaf.stalk z) (h x).symm) ≫ f.stalkMap x := rfl
-  rw [hco, Spec.map_comp, Category.assoc, fromSpecStalk_congr (h x).symm,
-    Scheme.SpecMap_stalkMap_fromSpecStalk]
+  rw [hco, AlgebraicGeometry.Spec.map_comp, Category.assoc, fromSpecStalk_congr (h x).symm,
+    AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk]
 
 /-- The underlying morphism of schemes of an automorphism over the base is an isomorphism. -/
-private lemma isIso_hom_left {X S : Scheme.{u}} {p : X ⟶ S} (a : Aut (Over.mk p)) :
+private lemma isIso_hom_left {X S : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ S} (a : Aut (Over.mk p)) :
     IsIso a.asIso.hom.left :=
   haveI : IsIso a.asIso.hom := ⟨a.asIso.inv, a.asIso.hom_inv_id, a.asIso.inv_hom_id⟩
   (Over.forget S).map_isIso a.asIso.hom
 
 /-- A point-fixing automorphism of an integral scheme separated over the base is determined by
 the automorphism it induces on the function field. -/
-theorem pointFixingAutFunctionField_injective {X : Scheme.{u}} [IsIntegral X] {S : Scheme.{u}}
-    (p : X ⟶ S) [IsSeparated p] : Function.Injective (pointFixingAutFunctionField p) := by
+theorem pointFixingAutFunctionField_injective {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {S : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ S) [AlgebraicGeometry.IsSeparated p] : Function.Injective (pointFixingAutFunctionField p) := by
   intro a b hab
   apply Subtype.ext
   apply Aut.ext
   apply Iso.ext
   apply Over.OverMorphism.ext
-  let : IsDominant (X.fromSpecStalk (genericPoint X)) := isDominant_fromSpecStalk_genericPoint X
-  apply ext_of_isDominant_of_isSeparated p ((Over.w _).trans (Over.w _).symm)
+  let : AlgebraicGeometry.IsDominant (X.fromSpecStalk (genericPoint X)) := isDominant_fromSpecStalk_genericPoint X
+  apply AlgebraicGeometry.ext_of_isDominant_of_isSeparated p ((Over.w _).trans (Over.w _).symm)
     (X.fromSpecStalk (genericPoint X))
   have := isIso_hom_left a.val
   have := isIso_hom_left b.val
   exact (pointFixingStalkEquiv_fromSpecStalk (X := X) a.val.asIso.hom.left a.property
     (genericPoint X)).symm.trans ((congrArg (fun e : X.functionField ≃+* X.functionField ↦
-      Spec.map (CommRingCat.ofHom e.toRingHom) ≫ X.fromSpecStalk (genericPoint X)) hab).trans
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫ X.fromSpecStalk (genericPoint X)) hab).trans
         (pointFixingStalkEquiv_fromSpecStalk (X := X) b.val.asIso.hom.left b.property
           (genericPoint X)))
 
@@ -323,14 +325,14 @@ theorem finite_of_finite_range_ringEquiv (k A K : Type*) [CommRing k] [CommRing 
 
 /-- The ring of global sections of an integral scheme proper over a finite field is finite: it is
 a finite module over the finite ring of global sections of the base. -/
-theorem finite_globalSections_of_finite_field (k : Type u) [Field k] [Finite k] (X : Scheme.{u})
-    [IsIntegral X] (p : X ⟶ Spec (.of k)) [UniversallyClosed p] [LocallyOfFiniteType p] :
+theorem finite_globalSections_of_finite_field (k : Type u) [Field k] [Finite k] (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsIntegral X] (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.UniversallyClosed p] [AlgebraicGeometry.LocallyOfFiniteType p] :
     Finite Γ(X, ⊤) := by
-  let : Finite Γ(Spec (.of k), ⊤) :=
-    Finite.of_equiv k (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.toEquiv
-  let : Algebra Γ(Spec (.of k), ⊤) Γ(X, ⊤) := p.appTop.hom.toAlgebra
-  let : Module.Finite Γ(Spec (.of k), ⊤) Γ(X, ⊤) := finite_appTop_of_universallyClosed k p
-  exact Module.finite_of_finite (R := Γ(Spec (.of k), ⊤))
+  let : Finite Γ(AlgebraicGeometry.Spec (.of k), ⊤) :=
+    Finite.of_equiv k (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.toEquiv
+  let : Algebra Γ(AlgebraicGeometry.Spec (.of k), ⊤) Γ(X, ⊤) := p.appTop.hom.toAlgebra
+  let : Module.Finite Γ(AlgebraicGeometry.Spec (.of k), ⊤) Γ(X, ⊤) := AlgebraicGeometry.finite_appTop_of_universallyClosed k p
+  exact Module.finite_of_finite (R := Γ(AlgebraicGeometry.Spec (.of k), ⊤))
 
 /-- **The automorphisms of a normal proper curve over a finite field which fix every point of the
 underlying topological space form a finite group.**
@@ -343,26 +345,26 @@ number because the curve is proper over a finite field, the function field is th
 of an algebra of finite type over `k`, and an automorphism of the function field determines the
 automorphism of the curve. -/
 theorem finite_pointFixingAutSubgroup_of_normal_curve (k : Type u) [Field k] [Finite k]
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X] (p : X ⟶ Spec (.of k)) [IsProper p]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X] (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
     (hX : topologicalKrullDim X ≤ 1) : Finite (pointFixingAutSubgroup p) := by
   classical
-  let : LocallyOfFiniteType p := IsProper.toLocallyOfFiniteType
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
+  let : AlgebraicGeometry.LocallyOfFiniteType p := AlgebraicGeometry.IsProper.toLocallyOfFiniteType
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   let : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   let : Finite Γ(X, ⊤) := finite_globalSections_of_finite_field k X p
   obtain ⟨_, ⟨U, hU, rfl⟩, hx, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (genericPoint X)) isOpen_univ
   let : Nonempty U := ⟨⟨genericPoint X, hx⟩⟩
   let scalars : k →+* Γ(X, U) :=
-    (p.appLE ⊤ U (by simp)).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
+    (p.appLE ⊤ U (by simp)).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom
   let : Algebra k Γ(X, U) := scalars.toAlgebra
   have hf : (p.appLE ⊤ U (by simp)).hom.FiniteType :=
-    p.finiteType_appLE (isAffineOpen_top _) hU (by simp)
+    p.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) hU (by simp)
   let : Algebra.FiniteType k Γ(X, U) := RingHom.finiteType_algebraMap.mp
     (hf.comp (RingHom.FiniteType.of_surjective _
-      (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective))
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective))
   let : IsFractionRing Γ(X, U) X.functionField :=
-    functionField_isFractionRing_of_isAffineOpen X U hU
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
   apply finite_of_finite_range_ringEquiv k Γ(X, U) X.functionField (pointFixingAutFunctionField p)
     (pointFixingAutFunctionField_injective p)
   intro x
@@ -374,3 +376,4 @@ theorem finite_pointFixingAutSubgroup_of_normal_curve (k : Type u) [Field k] [Fi
 end AlgebraicGeometry
 
 end
+end Stacks

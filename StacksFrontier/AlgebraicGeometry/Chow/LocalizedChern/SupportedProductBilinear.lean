@@ -172,12 +172,12 @@ theorem tmul_eq_sum_rationalSupportedIntersectionMul_of_eq_sum_choose
     (P₁ : ∀ n : ℕ, BivariantClass C (gysinSystemOfInvertible C) (f₁ ≫ sX) sX f₁ rfl n)
     (P₂ : ∀ n : ℕ, BivariantClass C (gysinSystemOfInvertible C) (f₂ ≫ sX) sX f₂ rfl n)
     (P : ∀ n : ℕ, BivariantClass C (gysinSystemOfInvertible C) (iW ≫ sX) sX iW rfl n) (n : ℕ)
-    (h : P n = ∑ q ∈ (antidiagonal n).attach, (n.choose q.val.1 : ℤ) •
-      bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
+    (h : P n = ∑ q ∈ (HasAntidiagonal.antidiagonal n).attach, (n.choose q.val.1 : ℤ) •
+      bivariantClassDegreeCongr C _ _ _ _ rfl (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
         (supportedIntersectionMul C sX f₁ f₂ sq iW hW (P₁ q.val.1) (P₂ q.val.2))) :
-    ((n.factorial : ℚ)⁻¹ ⊗ₜ[ℤ] P n) = ∑ q ∈ (antidiagonal n).attach,
+    ((n.factorial : ℚ)⁻¹ ⊗ₜ[ℤ] P n) = ∑ q ∈ (HasAntidiagonal.antidiagonal n).attach,
       rationalBivariantClassDegreeCongr C _ _ _ _ rfl
-        (by have := mem_antidiagonal.1 q.property; omega)
+        (by have := HasAntidiagonal.mem_antidiagonal.1 q.property; omega)
         (rationalSupportedIntersectionMul C sX f₁ f₂ sq iW hW
           ((q.val.1.factorial : ℚ)⁻¹ ⊗ₜ[ℤ] P₁ q.val.1)
               ((q.val.2.factorial : ℚ)⁻¹ ⊗ₜ[ℤ] P₂ q.val.2)) := by
@@ -187,7 +187,7 @@ theorem tmul_eq_sum_rationalSupportedIntersectionMul_of_eq_sum_choose
     smul_tmul', zsmul_eq_mul]
   congr 1
   obtain ⟨⟨i, j⟩, hq⟩ := q
-  obtain rfl : i + j = n := mem_antidiagonal.1 hq
+  obtain rfl : i + j = n := HasAntidiagonal.mem_antidiagonal.1 hq
   have hi : (i.factorial : ℚ) ≠ 0 := by exact_mod_cast i.factorial_ne_zero
   have hj : (j.factorial : ℚ) ≠ 0 := by exact_mod_cast j.factorial_ne_zero
   have hij : ((i + j).factorial : ℚ) ≠ 0 := by exact_mod_cast (i + j).factorial_ne_zero

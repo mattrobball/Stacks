@@ -29,7 +29,7 @@ with the same trace on `V(I)`.
 open CategoryTheory CategoryTheory.Limits IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 
@@ -59,7 +59,7 @@ private theorem isIso_third_of_exact_of_epi
     simp
   exact ⟨⟨ψ, hleft, hright⟩⟩
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- Let `φ` be a map of distinguished triangles for which the first map of each triangle induces
 zero in degree `j = i + 1`. If `φ` is invertible on `H^i` of the second and third vertices, it is
 invertible on `H^j` of the first vertex. -/
@@ -112,7 +112,7 @@ private def triangleHomOfNatTrans
         Category.assoc, ← η.shift_app_comm]
       simp }
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- The previous lemma for the map of triangles given by a natural transformation `η` to a
 triangulated functor. -/
 private theorem isIso_homology_unit_of_zero_first_maps
@@ -135,7 +135,7 @@ private theorem isIso_homology_unit_of_zero_first_maps
     infer_instance
   exact isIso_homologyMap_first_of_zero_first_maps hT (F.map_distinguished T hT) φ i j hij hz hz'
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- A five-lemma for the second vertices of a map of distinguished triangles which is invertible
 on the first vertex and in two consecutive degrees on the third. -/
 private theorem isIso_homologyMap_second_of_isIso_first
@@ -175,7 +175,7 @@ private theorem isIso_homologyMap_second_of_isIso_first
     (by change IsIso ((H i).map φ.hom₃); infer_instance)
     (by change Mono ((H (i + 1)).map φ.hom₁); infer_instance)
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- The previous five-lemma for the map of triangles given by a natural transformation. -/
 private theorem isIso_homology_unit_second_of_isIso_first
     {C : Type*} [Category C] [Abelian C]
@@ -284,7 +284,7 @@ private instance completionFunctor_isTriangulated (I : Ideal A) (hI : I.FG) :
     adj.isTriangulated_leftAdjoint
   infer_instance
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- **The degree-raising step.** If the first map of a distinguished triangle induces zero on
 `H^j` before and after completion, and the unit is invertible on `H^i` at the second and third
 vertices, then it is invertible on `H^j` at the first. -/
@@ -306,7 +306,7 @@ private theorem completionUnit_isIso_homology_of_zero_first_maps (I : Ideal A) (
   exact isIso_homology_unit_of_zero_first_maps
     (adicCompletionFunctor A I hI) (adicCompletionUnit A I hI) T hT i j hij hz hz'
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- **The short-exact reduction step.** If the first vertex of a distinguished triangle is
 already derived complete and the unit is invertible on `H^{i-1}` and `H^i` at the third vertex,
 then it is invertible on `H^i` at the second. -/
@@ -467,7 +467,7 @@ section Complete
 
 variable {A : Type u} [CommRing A]
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- Derived completeness of `RΓ_{V(J)}` of the outer terms of a short exact sequence of modules
 passes to the middle term. -/
 theorem isDerivedComplete_localCohomology_of_shortExact (I J : Ideal A) (hJ : J.FG)
@@ -642,7 +642,7 @@ section Steps
 
 variable {A : Type u} [CommRing A]
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- **The reduction along a short exact sequence.** If `RΓ_{V(J)}` of the sub is already derived
 complete and the completion unit is invertible on `H^{i-1}` and `H^i` of `RΓ_{V(J)}` of the
 quotient, then it is invertible on `H^i` of `RΓ_{V(J)}` of the middle term. -/
@@ -670,7 +670,7 @@ theorem completionUnit_localCohomology_isIso_of_shortExact (I J : Ideal A) (hI :
   exact completionUnit_isIso_homology_second_of_complete_first I hI T
     ((R ⋙ P.ι).map_distinguished _ hS.singleTriangle_distinguished) i h₁
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- **The degree-raising step.** Let `a` be a nonzerodivisor on `M` annihilating `H^j_{V(J)}(M)`
 and `H^j(RΓ_{V(J)}(M)^∧)`. If the completion unit is invertible on `H^{j-1}` for `M` and for
 `M/aM`, it is invertible on `H^j` for `M`. -/

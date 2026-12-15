@@ -60,9 +60,10 @@ proof: an affine surjective étale chart of a quasi-compact reasonable space wit
 bounded fibres, presented by an étale groupoid (Stacks 03H6, Stacks 03JL).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -510,9 +511,9 @@ because isomorphic schemes have equal `Scheme.size`. -/
 local instance schemeCutoff_isClosedUnderIsomorphisms
     (B : AlgebraicGeometry.BigFppfSite.{u}) :
     ObjectProperty.IsClosedUnderIsomorphisms
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff) where
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) where
   of_iso {X Y} e h := by
-    change X.size < B.cutoff at h
+    change (AlgebraicGeometry.Scheme.size X) < B.cutoff at h
     rwa [← Scheme.size_congr e]
 
 /-- The size cutoff of a big fppf site is closed under pullbacks: a pullback of two schemes of size
@@ -520,7 +521,7 @@ below the cutoff again has size below the cutoff. -/
 local instance schemeCutoff_isClosedUnderLimitsOfShape_walkingCospan
     (B : AlgebraicGeometry.BigFppfSite.{u}) :
     ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff) WalkingCospan :=
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) WalkingCospan :=
   .mk' (by
     rintro _ ⟨F, hF⟩
     rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
@@ -794,3 +795,4 @@ end ReasonableApproximation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -144,14 +144,16 @@ depth appears, as in `AlgebraicGeometry.IsImprovement`.
 * [Stacks Project, Tag 0EI4](https://stacks.math.columbia.edu/tag/0EI4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The closure of a set of small depth, along a closed set of positive depth.**  Let `G` be a
 coherent module on a locally Noetherian scheme `X` and `Z ⊆ X` a closed subset at every point of
@@ -163,9 +165,9 @@ This is [Stacks, Tag 0DWY] in the form
 open neighbourhood `U ≅ Spec Γ(X, U)` of the point: an open set meets a closure in the closure
 taken inside it, and the depth of a stalk is the depth of the localized
 sections (`Stacks.ModuleStalkSpecialization.depth_stalk_eq_depth_localizedModule`). -/
-public theorem closure_subset_specializations_of_lowDepth {X : Scheme.{u}}
-    [IsLocallyNoetherian X]
-    (G : X.Modules) [G.IsCoherent] {Z : Set X} (hZ : IsClosed Z)
+public theorem closure_subset_specializations_of_lowDepth {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X]
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] {Z : Set X} (hZ : IsClosed Z)
     (hdepth : ∀ x ∈ Z,
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) :=
@@ -190,7 +192,7 @@ public theorem closure_subset_specializations_of_lowDepth {X : Scheme.{u}}
   obtain ⟨V, hV, hwV, -⟩ :=
     (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) (show w ∈ (⊤ : X.Opens) from trivial)
   let U : X.affineOpens := ⟨V, hV⟩
-  have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   have : Module.Finite Γ(X, U.val) Γ(G, U.val) :=
     Stacks.AlgebraicGeometry.CoherentFinite.finite_sections G U.property
   obtain ⟨f, hfemb, hfe, hfd⟩ :
@@ -232,12 +234,12 @@ public theorem closure_subset_specializations_of_lowDepth {X : Scheme.{u}}
 reached from outside `Z` for `F`, that is a point at which condition (2) of [Stacks, Tag 0DX5]
 is imposed.  At such a point of `Z` an improvement is forced to agree with the depth-one quotient
 of `F`, which is what refutes the existence clause of the source. -/
-public def GeneralizesReached {X : Scheme.{u}} (Z : Set X) (F : X.Modules) (x : X) : Prop :=
+public def GeneralizesReached {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X) (F : X.Modules) (x : X) : Prop :=
   ∃ z : X, z ∈ Z ∧ ReachedFromOutside Z F z ∧ x ⤳ z
 
 /-- The points of `Z` which generalize no point of `Z` reached from outside `Z` for `F`: the
 points at which the corrected conditions keep the source's depth-two condition (3). -/
-public def NotGeneralizingReached {X : Scheme.{u}} (Z : Set X) (F : X.Modules) : Set X :=
+public def NotGeneralizingReached {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X) (F : X.Modules) : Set X :=
   {x | x ∈ Z ∧ ¬ GeneralizesReached Z F x}
 
 /-- **The corrected conditions of [Stacks, Tag 0DX5].**  A map `φ : F ⟶ G` to a coherent module
@@ -253,9 +255,9 @@ Conditions (1), (2) and (3) are the source's, verbatim (`AlgebraicGeometry.IsImp
 that (3) is no longer imposed at the points of (2'), where
 `Stacks.ImprovementCounterexample.not_exists_isImprovement_cexSheaf` shows it cannot be imposed;
 (2') records what is forced there instead. -/
-public def IsCorrectedImprovement {X : Scheme.{u}} (Z : Set X) {F G : X.Modules} (φ : F ⟶ G) :
+public def IsCorrectedImprovement {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X) {F G : X.Modules} (φ : F ⟶ G) :
     Prop :=
-  G.IsCoherent ∧
+  (Root.SheafOfModules.IsCoherent G) ∧
     (∀ x : X, x ∉ Z →
       IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map φ.mapPresheaf)) ∧
     (∀ x : X, x ∈ Z → ReachedFromOutside Z F x →
@@ -286,7 +288,7 @@ public def IsCorrectedImprovement {X : Scheme.{u}} (Z : Set X) {F G : X.Modules}
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x))
 
 /-- A point of `Z` reached from outside `Z` generalizes a reached point, namely itself. -/
-public theorem generalizesReached_of_reachedFromOutside {X : Scheme.{u}} {Z : Set X}
+public theorem generalizesReached_of_reachedFromOutside {X : AlgebraicGeometry.Scheme.{u}} {Z : Set X}
     {F : X.Modules} {x : X} (hx : x ∈ Z) (hr : ReachedFromOutside Z F x) :
     GeneralizesReached Z F x :=
   ⟨x, hx, hr, specializes_rfl⟩
@@ -294,7 +296,7 @@ public theorem generalizesReached_of_reachedFromOutside {X : Scheme.{u}} {Z : Se
 /-- The corrected conditions along `Z` give an improvement along the nested pair
 `NotGeneralizingReached Z F ⊆ Z`: at the points of `Z` generalizing a reached point both (2) and
 (2') give surjectivity and depth at least one. -/
-public theorem isNestedImprovement_of_isCorrectedImprovement {X : Scheme.{u}} {Z : Set X}
+public theorem isNestedImprovement_of_isCorrectedImprovement {X : AlgebraicGeometry.Scheme.{u}} {Z : Set X}
     {F G : X.Modules} {φ : F ⟶ G} (h : IsCorrectedImprovement Z φ) :
     IsNestedImprovement Z (NotGeneralizingReached Z F) φ := by
   refine ⟨h.1, h.2.1, fun x hx hx' => ?_, fun x hx => h.2.2.2.2 x hx.1 hx.2⟩
@@ -305,8 +307,8 @@ public theorem isNestedImprovement_of_isCorrectedImprovement {X : Scheme.{u}} {Z
 
 /-- At a point of `T` reached from outside `T` and outside `T'`, a nested improvement is surjective
 on stalks and its target has depth exactly one. -/
-private theorem epi_and_depth_eq_one_of_isNestedImprovement {X : Scheme.{u}}
-    [IsLocallyNoetherian X] {T T' : Set X} {F G : X.Modules} {φ : F ⟶ G}
+private theorem epi_and_depth_eq_one_of_isNestedImprovement {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] {T T' : Set X} {F G : X.Modules} {φ : F ⟶ G}
     (h : IsNestedImprovement T T' φ) {x : X} (hx : x ∈ T) (hr : ReachedFromOutside T F x)
     (hx' : x ∉ T') :
     Epi ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map φ.mapPresheaf) ∧
@@ -316,15 +318,15 @@ private theorem epi_and_depth_eq_one_of_isNestedImprovement {X : Scheme.{u}}
           (R := X.presheaf) G.val x
       Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) = (1 : ℕ∞)) := by
-  have : G.IsCoherent := h.1
+  have : (Root.SheafOfModules.IsCoherent G) := h.1
   exact ⟨(h.2.2.1 x hx hx').1, le_antisymm
     (depth_stalk_le_one_of_reachedFromOutside φ h.2.1 x hr) (h.2.2.1 x hx hx').2⟩
 
 /-- Conversely, an improvement along the nested pair `NotGeneralizingReached Z F ⊆ Z` satisfies
 the corrected conditions: the depth at a reached point is at least one by the nested condition and
 at most one by `AlgebraicGeometry.depth_stalk_le_one_of_reachedFromOutside`. -/
-public theorem isCorrectedImprovement_of_isNestedImprovement {X : Scheme.{u}}
-    [IsLocallyNoetherian X] {Z : Set X} {F G : X.Modules} {φ : F ⟶ G}
+public theorem isCorrectedImprovement_of_isNestedImprovement {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] {Z : Set X} {F G : X.Modules} {φ : F ⟶ G}
     (h : IsNestedImprovement Z (NotGeneralizingReached Z F) φ) : IsCorrectedImprovement Z φ := by
   exact ⟨h.1, h.2.1, fun x hx hr => epi_and_depth_eq_one_of_isNestedImprovement h hx hr
       fun hc => hc.2 (generalizesReached_of_reachedFromOutside hx hr),
@@ -334,8 +336,8 @@ public theorem isCorrectedImprovement_of_isNestedImprovement {X : Scheme.{u}}
 the corrected conditions along a closed subset are isomorphic by a unique isomorphism under the
 module.  This is `AlgebraicGeometry.nestedImprovement_unique` for the nested pair
 `NotGeneralizingReached Z F ⊆ Z`; no hypothesis on `X` beyond Noetherianity is used. -/
-public theorem correctedImprovement_unique (X : Scheme.{u}) [IsNoetherian X] (Z : Set X)
-    (hZ : IsClosed Z) (F G H : X.Modules) [F.IsCoherent] (φ : F ⟶ G) (ψ : F ⟶ H)
+public theorem correctedImprovement_unique (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X)
+    (hZ : IsClosed Z) (F G H : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (φ : F ⟶ G) (ψ : F ⟶ H)
     (hφ : IsCorrectedImprovement Z φ) (hψ : IsCorrectedImprovement Z ψ) :
     ∃! e : G ≅ H, φ ≫ e.hom = ψ :=
   nestedImprovement_unique X Z (NotGeneralizingReached Z F) hZ.stableUnderSpecialization F G H φ ψ
@@ -351,12 +353,12 @@ of `F` along `Z`.
 The map is `F → F' → j_*(F'|_U)` with `U` the complement of the closure of the bad locus
 `{x ∈ NotGeneralizingReached Z F | depth(F'_x) ≤ 1}`; see the implementation notes of this
 module. -/
-public theorem exists_isCorrectedImprovement_and_depth_eq (X : Scheme.{u}) [IsNoetherian X]
-    (Z : Set X) (hZ : IsClosed Z) (F : X.Modules) [F.IsCoherent]
+public theorem exists_isCorrectedImprovement_and_depth_eq (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    (Z : Set X) (hZ : IsClosed Z) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsCorrectedImprovement Z φ ∧
       ∀ x : X, x ∈ Z → GeneralizesReached Z F x →
         letI : Module (X.presheaf.stalk x)
@@ -375,7 +377,7 @@ public theorem exists_isCorrectedImprovement_and_depth_eq (X : Scheme.{u}) [IsNo
               (depthOneQuotient X Z hZ.stableUnderSpecialization F).val.presheaf x) := by
   have hZs := hZ.stableUnderSpecialization
   have hq := depthOneQuotient_spec X Z hZs F
-  have : (depthOneQuotient X Z hZs F).IsCoherent := hq.1
+  have : (Root.SheafOfModules.IsCoherent (depthOneQuotient X Z hZs F)) := hq.1
   -- the points far from the reached points at which the depth-one quotient has small depth
   let B : Set X := {x | x ∈ NotGeneralizingReached Z F ∧
     let : Module (X.presheaf.stalk x)
@@ -428,18 +430,18 @@ public theorem exists_isCorrectedImprovement_and_depth_eq (X : Scheme.{u}) [IsNo
 point of `Y` reached from outside `f^{-1}(Z)` for `f^*F` lies over a point of `Z` generalizing a
 reached point: otherwise the pullback would have depth at least two there by the nested pullback,
 against the bound of one at a reached point. -/
-public theorem notMem_notGeneralizingReached_of_reachedFromOutside_pullback {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] {Z : Set X} {F G : X.Modules} (φ : F ⟶ G)
+public theorem notMem_notGeneralizingReached_of_reachedFromOutside_pullback {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] {Z : Set X} {F G : X.Modules} (φ : F ⟶ G)
     (hφ : IsCorrectedImprovement Z φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib)
-    (y : Y) (hr : ReachedFromOutside (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y) :
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f hfib))
+    (y : Y) (hr : ReachedFromOutside (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y) :
     f.base y ∉ NotGeneralizingReached Z F := by
   intro hfar
   have hn := isNestedImprovement_pullback φ (isNestedImprovement_of_isCorrectedImprovement hφ)
     f hfib hcm
-  have : ((Scheme.Modules.pullback f).obj G).IsCoherent := hn.1
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)) := hn.1
   exact absurd ((hn.2.2.2 y hfar).trans
-    (depth_stalk_le_one_of_reachedFromOutside ((Scheme.Modules.pullback f).map φ) hn.2.1 y hr))
+    (depth_stalk_le_one_of_reachedFromOutside ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) hn.2.1 y hr))
     (by norm_num)
 
 /-- **The Cohen–Macaulay pullback under the corrected conditions.**  Let `φ : F ⟶ G` satisfy the
@@ -463,57 +465,57 @@ existence clause is false, Stacks.ImprovementCounterexample.not_exists_isImprove
 the pullback of the corrected map along a Cohen-Macaulay morphism with Noetherian source \
 satisfies (1), (2) and the corrected surjectivity-and-depth-one condition along f^{-1}(Z), and the \
 depth-two condition on the inverse image of the points of Z generalizing no point as in (2)"]
-public theorem correctedImprovement_pullback {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] {Z : Set X} {F G : X.Modules} (φ : F ⟶ G)
+public theorem correctedImprovement_pullback {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] {Z : Set X} {F G : X.Modules} (φ : F ⟶ G)
     (hφ : IsCorrectedImprovement Z φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib) :
-    ((Scheme.Modules.pullback f).obj G).IsCoherent ∧
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f hfib)) :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)) ∧
       (∀ y : Y, y ∉ f.base ⁻¹' Z →
         IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} y).map
-          ((Scheme.Modules.pullback f).map φ).mapPresheaf)) ∧
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).mapPresheaf)) ∧
       (∀ y : Y, y ∈ f.base ⁻¹' Z →
-        ReachedFromOutside (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y →
+        ReachedFromOutside (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y →
         Epi ((TopCat.Presheaf.stalkFunctor Ab.{u} y).map
-          ((Scheme.Modules.pullback f).map φ).mapPresheaf) ∧
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).mapPresheaf) ∧
           (letI : Module (Y.presheaf.stalk y)
               (TopCat.Presheaf.stalk (C := Ab.{u})
-                ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+                ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
             PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-              (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+              (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
           Module.depth (Y.presheaf.stalk y) (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
             (TopCat.Presheaf.stalk (C := Ab.{u})
-              ((Scheme.Modules.pullback f).obj G).val.presheaf y) = (1 : ℕ∞))) ∧
+              ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) = (1 : ℕ∞))) ∧
       (∀ y : Y, y ∈ f.base ⁻¹' Z →
-        ¬ ReachedFromOutside (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y →
-        GeneralizesReached (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y →
+        ¬ ReachedFromOutside (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y →
+        GeneralizesReached (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y →
         Epi ((TopCat.Presheaf.stalkFunctor Ab.{u} y).map
-          ((Scheme.Modules.pullback f).map φ).mapPresheaf) ∧
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).mapPresheaf) ∧
           (letI : Module (Y.presheaf.stalk y)
               (TopCat.Presheaf.stalk (C := Ab.{u})
-                ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+                ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
             PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-              (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+              (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
           (1 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
             (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
             (TopCat.Presheaf.stalk (C := Ab.{u})
-              ((Scheme.Modules.pullback f).obj G).val.presheaf y))) ∧
+              ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y))) ∧
       (∀ y : Y, y ∈ f.base ⁻¹' Z → ¬ GeneralizesReached Z F (f.base y) →
         letI : Module (Y.presheaf.stalk y)
             (TopCat.Presheaf.stalk (C := Ab.{u})
-              ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+              ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
           PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-            (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+            (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
         (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
           (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
           (TopCat.Presheaf.stalk (C := Ab.{u})
-            ((Scheme.Modules.pullback f).obj G).val.presheaf y)) := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y)) := by
   have hn := isNestedImprovement_pullback φ (isNestedImprovement_of_isCorrectedImprovement hφ)
     f hfib hcm
-  have : ((Scheme.Modules.pullback f).obj G).IsCoherent := hn.1
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)) := hn.1
   -- a point of the inverse image generalizing a point reached upstairs lies over a point of `Z`
   -- generalizing a reached point
   have hnear : ∀ y : Y, y ∈ f.base ⁻¹' Z →
-      GeneralizesReached (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y →
+      GeneralizesReached (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y →
       f.base y ∉ NotGeneralizingReached Z F := by
     rintro y - ⟨y₀, hy₀Z, hr₀, hyy₀⟩ ⟨-, hfar⟩
     have h₀ := notMem_notGeneralizingReached_of_reachedFromOutside_pullback φ hφ f hfib hcm y₀ hr₀
@@ -527,9 +529,9 @@ public theorem correctedImprovement_pullback {X Y : Scheme.{u}} [IsNoetherian X]
 point of `Z` generalizing a reached point `z`, surjectivity is the surjectivity at `z` carried to
 the generalization by `Stacks.ImprovementCounterexample.epi_stalkFunctor_map_of_specializes`, and
 the depth is at least two, hence at least one, by condition (3). -/
-public theorem isCorrectedImprovement_of_isImprovement {X : Scheme.{u}} {Z : Set X}
+public theorem isCorrectedImprovement_of_isImprovement {X : AlgebraicGeometry.Scheme.{u}} {Z : Set X}
     {F G : X.Modules} {φ : F ⟶ G} (h : IsImprovement Z φ) : IsCorrectedImprovement Z φ := by
-  have : G.IsCoherent := h.1
+  have : (Root.SheafOfModules.IsCoherent G) := h.1
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   refine ⟨h.1, h.2.1, h.2.2.1, fun x hx hr ⟨z, hz, hrz, hxz⟩ => ⟨?_, ?_⟩,
     fun x hx hg => h.2.2.2 x hx fun hr => hg (generalizesReached_of_reachedFromOutside hx hr)⟩
@@ -558,12 +560,12 @@ Stacks.ImprovementCounterexample.not_exists_isImprovement_cexSheaf; with conditi
 points of Z which generalize a point as in (2) without being one replaced by surjectivity on \
 stalks and depth at least one, a map F -> F'' exists and is unique up to a unique isomorphism \
 under F, at exactly the source's hypotheses"]
-public theorem existsUnique_isCorrectedImprovement (X : Scheme.{u}) [IsNoetherian X]
-    (Z : Set X) (hZ : IsClosed Z) (F : X.Modules) [F.IsCoherent]
+public theorem existsUnique_isCorrectedImprovement (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    (Z : Set X) (hZ : IsClosed Z) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsCorrectedImprovement Z φ ∧
       ∀ (H : X.Modules) (ψ : F ⟶ H), IsCorrectedImprovement Z ψ →
         ∃! e : G ≅ H, φ ≫ e.hom = ψ := by
@@ -598,13 +600,13 @@ Stacks.ImprovementCounterexample.not_exists_isImprovement_cexSheaf): at exactly 
 hypotheses, a map F -> F'' satisfying (1), (2) and (3) exists if and only if the depth-one \
 quotient F' of Tag 0DX3 has depth at least two at every point of Z which generalizes a point as in \
 (2) without being one; uniqueness and the Cohen-Macaulay pullback hold as stated"]
-public theorem exists_isImprovement_iff_two_le_depth_depthOneQuotient (X : Scheme.{u})
-    [IsNoetherian X]
-    (Z : Set X) (hZ : IsClosed Z) (F : X.Modules) [F.IsCoherent]
+public theorem exists_isImprovement_iff_two_le_depth_depthOneQuotient (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian X]
+    (Z : Set X) (hZ : IsClosed Z) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
     (∃ (G : X.Modules) (φ : F ⟶ G), IsImprovement Z φ) ↔
       ∀ x : X, x ∈ Z → ¬ ReachedFromOutside Z F x → GeneralizesReached Z F x →
         letI : Module (X.presheaf.stalk x)
@@ -656,12 +658,12 @@ F' of Tag 0DX3 has depth at least two at every point of Z which generalizes a \
 point as in (2) without being one; uniqueness up to a unique isomorphism under F, and the \
 assertion that the pullback along a Cohen-Macaulay morphism with Noetherian source satisfies \
 (1), (2) and (3) with respect to the inverse image of Z, as printed"]
-public theorem exists_isImprovement_iff_and_unique_and_isImprovement_pullback (X : Scheme.{u})
-    [IsNoetherian X] (Z : Set X) (hZ : IsClosed Z) (F : X.Modules) [F.IsCoherent]
+public theorem exists_isImprovement_iff_and_unique_and_isImprovement_pullback (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian X] (Z : Set X) (hZ : IsClosed Z) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hX : Scheme.IsUniversallyCatenary X)
     (hFibres : ∀ z : X, ∀ q : PrimeSpectrum (X.presheaf.stalk z),
         HasSerreCondition
-          (X.completedLocalRing z ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
+          ((AlgebraicGeometry.Scheme.completedLocalRing X z) ⊗[X.presheaf.stalk z] q.asIdeal.ResidueField) 1) :
     ((∃ (G : X.Modules) (φ : F ⟶ G), IsImprovement Z φ) ↔
       ∀ x : X, x ∈ Z → ¬ ReachedFromOutside Z F x → GeneralizesReached Z F x →
         letI : Module (X.presheaf.stalk x)
@@ -676,9 +678,9 @@ public theorem exists_isImprovement_iff_and_unique_and_isImprovement_pullback (X
     (∀ (G H : X.Modules) (φ : F ⟶ G) (ψ : F ⟶ H), IsImprovement Z φ → IsImprovement Z ψ →
       ∃! e : G ≅ H, φ ≫ e.hom = ψ) ∧
     (∀ (G : X.Modules) (φ : F ⟶ G), IsImprovement Z φ →
-      ∀ (Y : Scheme.{u}) [IsNoetherian Y] (f : Y ⟶ X)
-        (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)), f.IsCohenMacaulay hfib →
-        IsImprovement (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).map φ)) :=
+      ∀ (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (f : Y ⟶ X)
+        (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)), (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f hfib) →
+        IsImprovement (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ)) :=
   ⟨exists_isImprovement_iff_two_le_depth_depthOneQuotient X Z hZ F hX hFibres,
     fun G H φ ψ hφ hψ => improvement_unique X Z hZ F G H φ ψ hφ hψ,
     fun _ φ hφ _ _ f hfib hcm => isImprovement_pullback φ hφ f hfib hcm⟩
@@ -686,3 +688,4 @@ public theorem exists_isImprovement_iff_and_unique_and_isImprovement_pullback (X
 end AlgebraicGeometry
 
 end
+end Stacks

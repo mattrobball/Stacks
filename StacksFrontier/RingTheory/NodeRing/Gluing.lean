@@ -33,6 +33,7 @@ Stacks, Example 10.55.5 (tag `00JG`).
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open Polynomial Matrix
 
 namespace NodeRing
@@ -219,7 +220,7 @@ theorem exists_matrix_eq_of_linearMap [DecidableEq ι] {φ : Matrix ι ι k} (h�
   have h1 : ∀ j i, f (e' j) i = X * g j i := by
     intro j i
     have key : sR • e' j = tR • e j := by
-      refine Subtype.ext (funext fun l => ?_)
+      refine Subtype.ext (_root_.funext fun l => ?_)
       rcases eq_or_ne l j with rfl | hl
       · simp [e, e', sR, tR, Subring.smul_def]; ring
       · simp [e, e', sR, tR, Subring.smul_def, hl]
@@ -239,7 +240,7 @@ theorem exists_matrix_eq_of_linearMap [DecidableEq ι] {φ : Matrix ι ι k} (h�
     let cR : ι → nodeRing k := fun j => Stacks.NodalCurve.constToNodeRing k (c j)
     have hcR : ∀ j, (cR j : k[X]) = C (c j) := fun j => rfl
     have hdecomp : sR • v = ∑ j, (r j • e j + cR j • e' j) := by
-      refine Subtype.ext (funext fun l => ?_)
+      refine Subtype.ext (_root_.funext fun l => ?_)
       simp only [SetLike.val_smul, Subring.smul_def, Submodule.coe_sum, Submodule.coe_add,
         Finset.sum_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, e, e', sR, r, hcR]
       rw [Finset.sum_eq_single l]
@@ -379,9 +380,9 @@ theorem exists_linearEquiv_glued (P : Type*) [AddCommGroup P] [Module (nodeRing 
   let E : Matrix (Fin m) (Fin m) k[X] := ER.map ι
   let incl : (Fin m → nodeRing k) → (Fin m → k[X]) := fun v i => (v i : k[X])
   have hincl_inj : Function.Injective incl := fun v w h =>
-    funext fun i => Subtype.ext (congrFun h i)
+    _root_.funext fun i => Subtype.ext (congrFun h i)
   have hincl01 : ∀ v, evalVec 0 (incl v) = evalVec 1 (incl v) := fun v =>
-    funext fun i => (mem_nodeRing_iff _).1 (v i).property
+    _root_.funext fun i => (mem_nodeRing_iff _).1 (v i).property
   have hE : ∀ v, E *ᵥ incl v = incl (σ (π v)) := by
     intro v; funext i
     rw [← hER]
@@ -496,7 +497,7 @@ lemma mem_glued_fromBlocks {φ : Matrix ι ι k} {ψ : Matrix ι' ι' k} {v : ι
   simp only [mem_glued, fromBlocks_mulVec, zero_mulVec, add_zero, zero_add]
   constructor
   · intro h
-    exact ⟨funext fun i => congrFun h (Sum.inl i), funext fun i => congrFun h (Sum.inr i)⟩
+    exact ⟨_root_.funext fun i => congrFun h (Sum.inl i), _root_.funext fun i => congrFun h (Sum.inr i)⟩
   · rintro ⟨h1, h2⟩
     funext i
     rcases i with i | i
@@ -510,7 +511,7 @@ def gluedFromBlocksEquiv (φ : Matrix ι ι k) (ψ : Matrix ι' ι' k) :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   invFun p := ⟨Sum.elim p.1.val p.2.val, mem_glued_fromBlocks.2 ⟨p.1.property, p.2.property⟩⟩
-  left_inv v := Subtype.ext (funext fun i => by rcases i with i | i <;> rfl)
+  left_inv v := Subtype.ext (_root_.funext fun i => by rcases i with i | i <;> rfl)
   right_inv p := rfl
 
 lemma isUnit_det_fromBlocks {φ : Matrix ι ι k} {ψ : Matrix ι' ι' k} [DecidableEq ι]
@@ -655,3 +656,4 @@ theorem exists_gluedEquiv_diagonal {n : ℕ} (φ : Matrix (Fin n) (Fin n) k) :
     mul_one, det_diagonal]
 
 end NodeRing
+end Stacks

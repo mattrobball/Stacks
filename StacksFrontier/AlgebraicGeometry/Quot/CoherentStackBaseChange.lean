@@ -130,19 +130,21 @@ That is the vocabulary in which the square is stated; the square is formed in th
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 * [Stacks Project, Tag 03XR](https://stacks.math.columbia.edu/tag/03XR)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The companion of `CategoryTheory.Functor.trans_isoWhiskerLeft_trans` for whiskering on the
 right. -/
 theorem trans_isoWhiskerRight_trans' {C : Type*} {D : Type*} {E : Type*} [Category* C]
     [Category* D] [Category* E] {G H K : C ⥤ D} (F : D ⥤ E) {X : C ⥤ E} (ξ : X ≅ G ⋙ F)
     (α : G ≅ H) (β : H ≅ K) :
-    (ξ ≪≫ isoWhiskerRight α F) ≪≫ isoWhiskerRight β F = ξ ≪≫ isoWhiskerRight (α ≪≫ β) F := by
-  rw [isoWhiskerRight_trans, Iso.trans_assoc]
+    (ξ ≪≫ Functor.isoWhiskerRight α F) ≪≫ Functor.isoWhiskerRight β F = ξ ≪≫ Functor.isoWhiskerRight (α ≪≫ β) F := by
+  rw [Functor.isoWhiskerRight_trans, Iso.trans_assoc]
 
 /-- The conjugate of a fibre morphism by a comparison of iterated functors over a square.
 
@@ -173,12 +175,12 @@ two ways round the square with the two identifications `γ'`, `γ` of the horizo
 the identity, then conjugating the component of `γ'` gives the component of `γ`. -/
 theorem conjFibre_id {𝒜 : Type*} {ℬ : Type*} [Category* 𝒜] [Category* ℬ] {Lp : 𝒜 ⥤ 𝒜}
     {Lq : ℬ ⥤ ℬ} {E : 𝒜 ⥤ ℬ} (σ : E ⋙ Lq ≅ Lp ⋙ E) (γ' : Lp ≅ 𝟭 𝒜) (γ : Lq ≅ 𝟭 ℬ)
-    (hfac : σ ≪≫ isoWhiskerRight γ' E ≪≫ leftUnitor E =
-      isoWhiskerLeft E γ ≪≫ rightUnitor E) (M : 𝒜) :
+    (hfac : σ ≪≫ Functor.isoWhiskerRight γ' E ≪≫ Functor.leftUnitor E =
+      Functor.isoWhiskerLeft E γ ≪≫ Functor.rightUnitor E) (M : 𝒜) :
     conjFibre σ (γ'.hom.app M) = γ.hom.app (E.obj M) := by
   have h := NatTrans.congr_app (congrArg Iso.hom hfac) M
-  simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerRight_hom, whiskerRight_app,
-    isoWhiskerLeft_hom, whiskerLeft_app, leftUnitor_hom_app, rightUnitor_hom_app] at h
+  simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
+    Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, Functor.leftUnitor_hom_app, Functor.rightUnitor_hom_app] at h
   simpa [conjFibre] using h
 
 /-- **The composition law for conjugation of fibre morphisms.**  If the comparison `σ` for a
@@ -191,13 +193,13 @@ theorem conjFibre_fibreComp {𝒜₀ : Type*} {𝒜₁ : Type*} {𝒜₂ : Type*
     {Lq₁ : ℬ₁ ⥤ ℬ₀} {Lq₂ : ℬ₂ ⥤ ℬ₁} {Lq : ℬ₂ ⥤ ℬ₀} (υ : Lq ≅ Lq₂ ⋙ Lq₁)
     {E₀ : 𝒜₀ ⥤ ℬ₀} {E₁ : 𝒜₁ ⥤ ℬ₁} {E₂ : 𝒜₂ ⥤ ℬ₂} (σ₁ : E₁ ⋙ Lq₁ ≅ Lp₁ ⋙ E₀)
     (σ₂ : E₂ ⋙ Lq₂ ≅ Lp₂ ⋙ E₁) (σ : E₂ ⋙ Lq ≅ Lp ⋙ E₀)
-    (hfac : σ ≪≫ isoWhiskerRight τ E₀ =
-      isoWhiskerLeft E₂ υ ≪≫ isoWhiskerRight σ₂ Lq₁ ≪≫ isoWhiskerLeft Lp₂ σ₁)
+    (hfac : σ ≪≫ Functor.isoWhiskerRight τ E₀ =
+      Functor.isoWhiskerLeft E₂ υ ≪≫ Functor.isoWhiskerRight σ₂ Lq₁ ≪≫ Functor.isoWhiskerLeft Lp₂ σ₁)
     {M : 𝒜₀} {M' : 𝒜₁} {M'' : 𝒜₂} (a : Lp₁.obj M' ⟶ M) (b : Lp₂.obj M'' ⟶ M') :
     conjFibre σ (fibreComp τ a b) = fibreComp υ (conjFibre σ₁ a) (conjFibre σ₂ b) := by
   have h := NatTrans.congr_app (congrArg Iso.hom hfac) M''
-  simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerRight_hom, whiskerRight_app,
-    isoWhiskerLeft_hom, whiskerLeft_app] at h
+  simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
+    Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app] at h
   have hn := σ₁.hom.naturality b
   dsimp at hn
   simp only [conjFibre, fibreComp, Functor.map_comp, Category.assoc]
@@ -205,7 +207,7 @@ theorem conjFibre_fibreComp {𝒜₀ : Type*} {𝒜₁ : Type*} {𝒜₂ : Type*
 
 /-- A morphism of a category fibred in groupoids lying over an identity is an isomorphism. -/
 theorem isIso_of_isHomLift_id' {𝒮 : Type*} {𝒞 : Type*} [Category* 𝒮] [Category* 𝒞] (p : 𝒮 ⥤ 𝒞)
-    (hp : p.IsFiberedInGroupoids) {U : 𝒞} {a b : 𝒮} (φ : a ⟶ b)
+    (hp : (IsFiberedInGroupoids p)) {U : 𝒞} {a b : 𝒮} (φ : a ⟶ b)
     (hφ : p.IsHomLift (𝟙 U) φ) : IsIso φ := by
   have : p.IsStronglyCartesian (𝟙 U) φ :=
     Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hp (𝟙 U) φ
@@ -256,12 +258,13 @@ theorem conjFibre_injective {𝒜₀ : Type*} {𝒜₁ : Type*} {ℬ₀ : Type*}
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The unit coherences of the comparisons of inverse images
 
@@ -318,7 +321,7 @@ theorem modulePullbackTriangle_id_left (hc : ModulePushforwardCoherence B S hS)
   have hk2 : 𝟙 V ≫ l = l := Category.id_comp _
   rw [modulePullbackTriangle_congr_left he hk hk1, modulePullbackTriangle_congr hk1 hk2 hkl,
     hc.modulePullbackTriangle_id hk2]
-  simp only [← Iso.trans_assoc, Functor.trans_isoWhiskerLeft_trans]
+  simp only [← Iso.trans_assoc, CategoryTheory.Functor.trans_isoWhiskerLeft_trans]
   rw [modulePullbackIdIso_symm_eqToIso_trans_eqToIso_trans hc he]
   simp
 
@@ -339,7 +342,7 @@ theorem modulePullbackTriangle_id_right (hc : ModulePushforwardCoherence B S hS)
   have hk2 : r ≫ 𝟙 W = r := Category.comp_id _
   rw [modulePullbackTriangle_congr_right hq hk hk1, modulePullbackTriangle_congr hk1 hk2 hkr,
     modulePullbackTriangle_comp_id hc hk2]
-  simp only [← Iso.trans_assoc, Functor.trans_isoWhiskerRight_trans']
+  simp only [← Iso.trans_assoc, CategoryTheory.Functor.trans_isoWhiskerRight_trans']
   rw [modulePullbackIdIso_symm_eqToIso_trans_eqToIso_trans hc hq]
   simp
 
@@ -523,7 +526,7 @@ theorem id_fibre (hc : ModulePushforwardCoherence B S hS) (A : CoherentObject D)
 comparisons along the comparison of Stacks 03LU for the composite. -/
 theorem comp_fibre {A A' A'' : CoherentObject D} (m : CoherentHom A A')
     (n : CoherentHom A' A'') :
-    (m.comp n).fibre = Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre :=
+    (m.comp n).fibre = CategoryTheory.Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre :=
   rfl
 
 end CoherentHom
@@ -698,3 +701,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,15 +56,17 @@ precisely the Yoneda precompositions of the original pair.
 * [Stacks Project, Tag 048R](https://stacks.math.columbia.edu/tag/048R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
 
 namespace PreRelation
@@ -105,7 +107,7 @@ abbrev orbit (j : PreRelation R U) (p : GeometricPoint B S hS Z)
   {y | j.Equivalent p.val x y}
 
 /-- For an equivalence relation, being joined by a chain of arrows is the same as a single arrow. -/
-private theorem eqvGen_iff_rel_symm {α : Type*} {r : α → α → Prop} (hr : Equivalence r) {x y : α} :
+private theorem eqvGen_iff_rel_symm {α : Type*} {r : α → α → Prop} (hr : _root_.Equivalence r) {x y : α} :
     Relation.EqvGen r x y ↔ r y x :=
   ⟨fun h ↦ hr.symm (hr.eqvGen_iff.mp h), fun h ↦ .rel _ _ (hr.symm h)⟩
 
@@ -144,3 +146,4 @@ end PreRelation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

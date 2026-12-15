@@ -53,7 +53,7 @@ variable {C D : Type*} [Category* C] [Category* D] {A : Type*} [AddMonoid A] [Ha
 
 /-- A `CategoryTheory.Functor.CommShift` structure is determined by its commutation
 isomorphisms. -/
-theorem ext_of_commShiftIso {F : C ⥤ D} {d d' : F.CommShift A}
+theorem _root_.Stacks.CategoryTheory.Functor.CommShift.ext_of_commShiftIso {F : C ⥤ D} {d d' : F.CommShift A}
     (h : ∀ a : A, @commShiftIso _ _ _ _ F A _ _ _ d a = @commShiftIso _ _ _ _ F A _ _ _ d' a) :
     d = d' := by
   cases d
@@ -64,10 +64,10 @@ theorem ext_of_commShiftIso {F : C ⥤ D} {d d' : F.CommShift A}
 /-- **Uniqueness of the transported shift structure.**  If `e : F ≅ G` is compatible with the
 shifts for a structure `d` on `G`, then `d` is the structure
 `CategoryTheory.Functor.CommShift.ofIso` transported along `e`. -/
-theorem ofIso_eq {F G : C ⥤ D} (e : F ≅ G) [F.CommShift A] (d : G.CommShift A)
+theorem _root_.Stacks.CategoryTheory.Functor.CommShift.ofIso_eq {F G : C ⥤ D} (e : F ≅ G) [F.CommShift A] (d : G.CommShift A)
     (he : @NatTrans.CommShift _ _ _ _ F G e.hom A _ _ _ _ d) :
     ofIso e A = d := by
-  refine ext_of_commShiftIso fun a => Iso.ext (NatTrans.ext (funext fun X => ?_))
+  refine Stacks.CategoryTheory.Functor.CommShift.ext_of_commShiftIso fun a => Iso.ext (NatTrans.ext (funext fun X => ?_))
   have hX := @NatTrans.shift_app_comm _ _ _ _ F G e.hom A _ _ _ _ d he a X
   rw [ofIso_commShiftIso_hom_app]
   rw [hX, Iso.inv_hom_id_app_assoc]
@@ -81,7 +81,7 @@ variable {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
 
 /-- A `CategoryTheory.Functor.CommShift₂` structure is determined by its two families of
 one-variable shift structures. -/
-theorem ext_of_commShiftObj {G : C₁ ⥤ C₂ ⥤ D} {h : CommShift₂Setup D M} {d d' : G.CommShift₂ h}
+theorem _root_.Stacks.CategoryTheory.Functor.CommShift₂.ext_of_commShiftObj {G : C₁ ⥤ C₂ ⥤ D} {h : CommShift₂Setup D M} {d d' : G.CommShift₂ h}
     (h₁ : ∀ X₁, commShiftObj (self := d) h X₁ = commShiftObj (self := d') h X₁)
     (h₂ : ∀ X₂, commShiftFlipObj (self := d) h X₂ = commShiftFlipObj (self := d') h X₂) :
     d = d' := by
@@ -94,18 +94,18 @@ theorem ext_of_commShiftObj {G : C₁ ⥤ C₂ ⥤ D} {h : CommShift₂Setup D M
 /-- **Uniqueness of the transported two-variable shift structure.**  If `e : G ≅ G'` is
 compatible with the shifts in both variables for a structure `d` on `G'`, then `d` is the
 structure `CategoryTheory.Functor.CommShift₂.ofIso` transported along `e`. -/
-theorem ofIso_eq {G G' : C₁ ⥤ C₂ ⥤ D} (e : G ≅ G') (h : CommShift₂Setup D M) [G.CommShift₂ h]
+theorem _root_.Stacks.CategoryTheory.Functor.CommShift₂.ofIso_eq {G G' : C₁ ⥤ C₂ ⥤ D} (e : G ≅ G') (h : CommShift₂Setup D M) [G.CommShift₂ h]
     (d : G'.CommShift₂ h) (he : @NatTrans.CommShift₂ _ _ _ _ _ _ M _ _ _ _ G G' e.hom h _ d) :
-    ofIso e h = d :=
-  ext_of_commShiftObj (fun X₁ => CommShift.ofIso_eq (e.app X₁) _ (he.commShift_app X₁))
-    (fun X₂ => CommShift.ofIso_eq ((flipIso e).app X₂) _ (he.commShift_flipApp X₂))
+    Stacks.CategoryTheory.Functor.CommShift₂.ofIso e h = d :=
+  Stacks.CategoryTheory.Functor.CommShift₂.ext_of_commShiftObj (fun X₁ => Stacks.CategoryTheory.Functor.CommShift.ofIso_eq (e.app X₁) _ (he.commShift_app X₁))
+    (fun X₂ => Stacks.CategoryTheory.Functor.CommShift.ofIso_eq ((Stacks.CategoryTheory.Functor.CommShift₂.flipIso e).app X₂) _ (he.commShift_flipApp X₂))
 
 end Functor.CommShift₂
 
 end CategoryTheory
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d u
 
@@ -145,9 +145,9 @@ theorem canonicalDerivedTensorProduct_commShift₂_eq :
     (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct R).commShift₂ =
       canonicalTensor_commShift₂Int R := by
   have key : ∀ T, T = Stacks.DerivedTensor.RingedSite.derivedTensorProductConstruction R →
-      T.commShift₂ = Functor.CommShift₂.ofIsoInt (derivedBifunctorTensorIso R T) := by
+      T.commShift₂ = CategoryTheory.Functor.CommShift₂.ofIsoInt (derivedBifunctorTensorIso R T) := by
     rintro T rfl
-    refine (Functor.CommShift₂.ofIso_eq _ _ _ ?_).symm
+    refine (CategoryTheory.Functor.CommShift₂.ofIso_eq _ _ _ ?_).symm
     rw [derivedBifunctorTensorIso_construction_hom]
     exact (inferInstance : NatTrans.CommShift₂ (𝟙 (derivedBifunctor (curriedTensor (Mod R))))
       CommShift₂Setup.int)
@@ -163,7 +163,7 @@ shifts of `CochainComplex.KFlatBifunctor.derivedBifunctor` can therefore be move
 theorem canonicalTensorIso_commShift₂ :
     NatTrans.CommShift₂Int (canonicalTensorIso R).hom :=
   (canonicalDerivedTensorProduct_commShift₂_eq R).symm ▸
-    Functor.CommShift₂.ofIsoInt_commShift₂ (canonicalTensorIso R)
+    CategoryTheory.Functor.CommShift₂.ofIsoInt_commShift₂ (canonicalTensorIso R)
 
 end Stacks.SheafOfModules.DerivedMonoidal
 

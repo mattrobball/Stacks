@@ -114,7 +114,7 @@ tagged declarations here are the unconditional ones.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry.Scheme.Hom
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 open Stacks.RingedSpace (pullbackUnit)
 
 universe u
@@ -175,44 +175,44 @@ variable {X Z S : Scheme.{u}} (i : Z ⟶ X) (π : X ⟶ S)
 algebra of `i^*Ω_{X/S}`. -/
 noncomputable abbrev formsPullbackIso :
     Stacks.PullbackExteriorAlgebra.ExteriorAlgebraPullbackIso i.toLRSHom.toShHom
-      (relativeDifferentialFormsAlgebra π)
-      (Scheme.Modules.exteriorGenerator (relativeDifferentials π))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π)
+      (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π))
       (pullbackFormsAlgebra i π) (pullbackFormsGenerator i π) :=
   Stacks.PullbackExteriorAlgebra.exteriorAlgebraPullbackIso i.toLRSHom.toShHom
-    (relativeDifferentialFormsAlgebra π)
-    (Scheme.Modules.exteriorGenerator (relativeDifferentials π))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π)
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π))
     (pullbackFormsAlgebra i π) (pullbackFormsGenerator i π)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
     (isExteriorAlgebra_pullbackFormsAlgebra i π)
 
 /-- The degree-`m` component of the comparison of [Stacks, Tag 01CI]:
 `i^*Ω^m_{X/S} ⟶ ⋀^m(i^*Ω_{X/S})`. -/
 noncomputable abbrev formsPullbackComparison (m : ℤ) :
-    (Scheme.Modules.pullback i).obj (relativeDifferentialForms π m) ⟶
+    (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m) ⟶
       (pullbackFormsAlgebra i π).piece m :=
   ((formsPullbackIso i π).app m).hom
 
 /-- The comparison of [Stacks, Tag 01CJ] on differential forms:
 `⋀^m(i^*Ω_{X/S}) ⟶ Ω^m_{Z/S}`. -/
 noncomputable abbrev formsComparison (m : ℤ) :
-    (pullbackFormsAlgebra i π).piece m ⟶ relativeDifferentialForms (i ≫ π) m :=
-  (Scheme.Hom.relativeDifferentialFormsComparison i π (i ≫ π) (𝟙 S) (by simp)).app m
+    (pullbackFormsAlgebra i π).piece m ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) m :=
+  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsComparison i π (i ≫ π) (𝟙 S) (by simp)).app m
 
 /-- **Restriction of `m`-forms to the closed subscheme, factored through the comparison of
 [Stacks, Tag 01CI] and that of [Stacks, Tag 01CJ].** -/
 theorem formRestriction_eq (m : ℤ) :
-    formRestriction i π m =
+    AlgebraicGeometry.Scheme.Hom.formRestriction i π m =
       (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-          (relativeDifferentialForms π m) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m) ≫
         (Scheme.Modules.pushforward i).map (formsPullbackComparison i π m) ≫
           (Scheme.Modules.pushforward i).map (formsComparison i π m) :=
   (congrArg
     (fun θ => (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-        (relativeDifferentialForms π m) ≫ (Scheme.Modules.pushforward i).map θ)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m) ≫ (Scheme.Modules.pushforward i).map θ)
     (relativeDifferentialFormsMap_eq i π m)).trans
     (congrArg
       (fun θ => (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-          (relativeDifferentialForms π m) ≫ θ)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m) ≫ θ)
       ((Scheme.Modules.pushforward i).map_comp (formsPullbackComparison i π m)
         (formsComparison i π m)))
 
@@ -226,21 +226,21 @@ along a closed immersion, by [Stacks, Tag 08KS], and the comparison of [Stacks, 
 isomorphism. -/
 instance epi_unit_comp_pushforward_formsPullbackComparison [IsClosedImmersion i] (m : ℤ) :
     Epi ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-        (relativeDifferentialForms π m) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m) ≫
       (Scheme.Modules.pushforward i).map (formsPullbackComparison i π m)) :=
-  haveI := Stacks.ClosedImmersion.epi_unit_app i (relativeDifferentialForms π m)
+  haveI := Stacks.ClosedImmersion.epi_unit_app i (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m)
   inferInstance
 
 /-- Restriction to `i_*⋀^•(i^*Ω_{X/S})` commutes with a transport of the degree. -/
 theorem unit_comp_pushforward_formsPullbackComparison_eqToHom {d d' : ℤ} (hd : d = d') :
     (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-          (relativeDifferentialForms π d) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d) ≫
         (Scheme.Modules.pushforward i).map (formsPullbackComparison i π d) ≫
           (Scheme.Modules.pushforward i).map
             (eqToHom (congrArg (pullbackFormsAlgebra i π).piece hd)) =
-      eqToHom (congrArg (relativeDifferentialForms π) hd) ≫
+      eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) hd) ≫
         (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-            (relativeDifferentialForms π d') ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d') ≫
           (Scheme.Modules.pushforward i).map (formsPullbackComparison i π d') := by
   subst hd
   have h0 : (Scheme.Modules.pushforward i).map
@@ -248,11 +248,11 @@ theorem unit_comp_pushforward_formsPullbackComparison_eqToHom {d d' : ℤ} (hd :
     (Scheme.Modules.pushforward i).map_id _
   refine Eq.trans (congrArg
     (fun θ => (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-        (relativeDifferentialForms π d) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d) ≫
       (Scheme.Modules.pushforward i).map (formsPullbackComparison i π d) ≫ θ) h0) ?_
   refine Eq.trans (congrArg
     (fun θ => (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-      (relativeDifferentialForms π d) ≫ θ) (Category.comp_id _)) ?_
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d) ≫ θ) (Category.comp_id _)) ?_
   exact (Category.id_comp _).symm
 
 /-! ### Degree zero -/
@@ -267,8 +267,8 @@ theorem isIso_formsComparison_of_eq_zero {m : ℤ} (hm : m = 0) :
   exact SheafOfModules.GradedAlgebra.isIso_unitalHom_app_zero
     (SheafOfModules.algebras _ (pulledBackDifferentials i π)).exteriorPieceZeroIsoUnit
     (SheafOfModules.algebras _ (pulledBackDifferentials i π)).exteriorPieceZeroIsoUnit_one
-    (SheafOfModules.algebras _ (relativeDifferentials (i ≫ π))).exteriorPieceZeroIsoUnit
-    (SheafOfModules.algebras _ (relativeDifferentials (i ≫ π))).exteriorPieceZeroIsoUnit_one _
+    (SheafOfModules.algebras _ (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ π))).exteriorPieceZeroIsoUnit
+    (SheafOfModules.algebras _ (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ π))).exteriorPieceZeroIsoUnit_one _
 
 /-! ### The pulled-back differential of an equation -/
 
@@ -281,27 +281,27 @@ noncomputable abbrev pullbackExactOneForm (b : Γ(X, ⊤)) :
 /-- **The pulled-back differential of a global function is the comparison of
 [Stacks, Tag 01CI] applied to the pullback of its exact one-form.** -/
 theorem pullbackExactOneForm_eval (b : Γ(X, ⊤)) (U : X.Opensᵒᵖ) :
-    (pullbackExactOneForm i π b).eval ((opensMap i.toLRSHom.toShHom).op.obj U) =
-      (formsPullbackComparison i π 1).val.app ((opensMap i.toLRSHom.toShHom).op.obj U)
-        (pullbackUnit i.toLRSHom.toShHom (relativeDifferentialForms π 1) U
-          ((exactOneFormSection π b).eval U)) := by
+    (pullbackExactOneForm i π b).eval ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U) =
+      (formsPullbackComparison i π 1).val.app ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U)
+        (pullbackUnit i.toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π 1) U
+          ((AlgebraicGeometry.Scheme.Hom.exactOneFormSection π b).eval U)) := by
   have hres : (Stacks.ConormalSequenceRight.pulledBackDifferential i π b).eval
-        ((opensMap i.toLRSHom.toShHom).op.obj U) =
-      pullbackUnit i.toLRSHom.toShHom (relativeDifferentials π) U
-        ((Scheme.Hom.universalRelativeDerivation π).d
+        ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U) =
+      pullbackUnit i.toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π) U
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d
           (X.presheaf.map (homOfLE (le_top : U.unop ≤ ⊤)).op b)) := by
     refine Eq.trans ((pulledBackDifferentials i π).val.congr_map_apply
-      (Subsingleton.elim _ ((opensMap i.toLRSHom.toShHom).op.map
+      (Subsingleton.elim _ ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.map
         (homOfLE (le_top : U.unop ≤ ⊤)).op)) _) ?_
     refine Eq.trans (Stacks.RingedSpace.pullbackUnit_restrict i.toLRSHom.toShHom
-      (relativeDifferentials π) (homOfLE (le_top : U.unop ≤ ⊤)).op _) ?_
-    exact congrArg (pullbackUnit i.toLRSHom.toShHom (relativeDifferentials π) U)
-      ((Scheme.Hom.universalRelativeDerivation π).d_map
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π) (homOfLE (le_top : U.unop ≤ ⊤)).op _) ?_
+    exact congrArg (pullbackUnit i.toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π) U)
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d_map
         (homOfLE (le_top : U.unop ≤ ⊤)).op b).symm
   refine Eq.trans (congrArg ((pullbackFormsGenerator i π).val.app
-    ((opensMap i.toLRSHom.toShHom).op.obj U)) hres) ?_
+    ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U)) hres) ?_
   exact ((formsPullbackIso i π).map_generator U
-    ((Scheme.Hom.universalRelativeDerivation π).d
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d
       (X.presheaf.map (homOfLE (le_top : U.unop ≤ ⊤)).op b))).symm
 
 /-- **Left multiplication by the pulled-back differential of an equation, read through
@@ -311,29 +311,29 @@ degrees `(1, k)`; it is the one place where the exterior algebra of the pullback
 the pullback of the exterior algebra. -/
 theorem unit_comp_pushforward_leftMul (b : Γ(X, ⊤)) (k : ℤ) :
     (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-          (relativeDifferentialForms π k) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k) ≫
         (Scheme.Modules.pushforward i).map (formsPullbackComparison i π k ≫
           (pullbackFormsAlgebra i π).leftMul 1 k (pullbackExactOneForm i π b)) =
-      formLeftWedgeHom π (exactOneFormSection π b) k ≫
+      AlgebraicGeometry.Scheme.Hom.formLeftWedgeHom π (AlgebraicGeometry.Scheme.Hom.exactOneFormSection π b) k ≫
         (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-            (relativeDifferentialForms π (1 + k)) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (1 + k)) ≫
           (Scheme.Modules.pushforward i).map (formsPullbackComparison i π (1 + k)) := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U =>
     ModuleCat.hom_ext (LinearMap.ext fun ω => ?_))
   refine Eq.trans ?_
-    ((formsPullbackIso i π).map_mul 1 k U ((exactOneFormSection π b).eval U) ω).symm
+    ((formsPullbackIso i π).map_mul 1 k U ((AlgebraicGeometry.Scheme.Hom.exactOneFormSection π b).eval U) ω).symm
   exact congrArg
     (fun z => ((pullbackFormsAlgebra i π).mul 1 k).app
-      ((opensMap i.toLRSHom.toShHom).op.obj U) z
-      ((formsPullbackComparison i π k).val.app ((opensMap i.toLRSHom.toShHom).op.obj U)
-        (pullbackUnit i.toLRSHom.toShHom (relativeDifferentialForms π k) U ω)))
+      ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U) z
+      ((formsPullbackComparison i π k).val.app ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U)
+        (pullbackUnit i.toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π k) U ω)))
     (pullbackExactOneForm_eval i π b U)
 
 /-- **A morphism out of `i_*i^*Ω^m_{X/S}` is one out of `i_*⋀^m(i^*Ω_{X/S})`**, the comparison of
 [Stacks, Tag 01CI] being an isomorphism. -/
 theorem exists_comp_formsPullbackComparison_eq (m : ℤ) {T : X.Modules}
     (ψ' : (Scheme.Modules.pushforward i).obj
-        ((Scheme.Modules.pullback i).obj (relativeDifferentialForms π m)) ⟶ T) :
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m)) ⟶ T) :
     ∃ Ψ : (Scheme.Modules.pushforward i).obj ((pullbackFormsAlgebra i π).piece m) ⟶ T,
       (Scheme.Modules.pushforward i).map (formsPullbackComparison i π m) ≫ Ψ = ψ' :=
   ⟨inv ((Scheme.Modules.pushforward i).map (formsPullbackComparison i π m)) ≫ ψ',
@@ -345,23 +345,23 @@ restriction to `i_*⋀^m(i^*Ω_{X/S})` and kills the kernel of the comparison of
 `i_*⋀^m(i^*Ω_{X/S})`, lands in that kernel. -/
 theorem kernel_ι_formRestriction_comp_eq_zero (m : ℤ) {T : X.Modules}
     (Ψ : (Scheme.Modules.pushforward i).obj ((pullbackFormsAlgebra i π).piece m) ⟶ T)
-    {ψ : relativeDifferentialForms π m ⟶ T}
+    {ψ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m ⟶ T}
     (hψeq : (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-          (relativeDifferentialForms π m) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m) ≫
         (Scheme.Modules.pushforward i).map (formsPullbackComparison i π m) ≫ Ψ = ψ)
     (hkey : Limits.kernel.ι ((Scheme.Modules.pushforward i).map (formsComparison i π m)) ≫
       Ψ = 0) :
-    Limits.kernel.ι (formRestriction i π m) ≫ ψ = 0 := by
-  have hv : (Limits.kernel.ι (formRestriction i π m) ≫
+    Limits.kernel.ι (AlgebraicGeometry.Scheme.Hom.formRestriction i π m) ≫ ψ = 0 := by
+  have hv : (Limits.kernel.ι (AlgebraicGeometry.Scheme.Hom.formRestriction i π m) ≫
         (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-            (relativeDifferentialForms π m) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m) ≫
           (Scheme.Modules.pushforward i).map (formsPullbackComparison i π m)) ≫
       (Scheme.Modules.pushforward i).map (formsComparison i π m) = 0 :=
     (assoc₃ _ _ _ _).trans
-      ((congrArg (fun θ => Limits.kernel.ι (formRestriction i π m) ≫ θ)
+      ((congrArg (fun θ => Limits.kernel.ι (AlgebraicGeometry.Scheme.Hom.formRestriction i π m) ≫ θ)
         (formRestriction_eq i π m).symm).trans (Limits.kernel.condition _))
   refine Eq.trans (congrArg
-    (fun θ => Limits.kernel.ι (formRestriction i π m) ≫ θ) hψeq.symm) ?_
+    (fun θ => Limits.kernel.ι (AlgebraicGeometry.Scheme.Hom.formRestriction i π m) ≫ θ) hψeq.symm) ?_
   exact (assoc₃ _ _ _ Ψ).symm.trans (comp_eq_zero_of_kernel _ hv Ψ hkey)
 
 /-! ### Reindexing the equations into the universe of the schemes -/
@@ -479,10 +479,10 @@ theorem kernel_ι_formsComparison_comp_eq_zero [IsClosedImmersion i]
     (hm : m = 0 ∨ ∃ k : ℕ, m = ((k + 1 : ℕ) : ℤ)) {T : X.Modules}
     (Ψ : (Scheme.Modules.pushforward i).obj ((pullbackFormsAlgebra i π).piece m) ⟶ T)
     (hwedge : ∀ (q : ℤ) (hq : q + 1 = m) (j : Fin c),
-      exactFormWedgeHom π (f j) q ≫
-        eqToHom (congrArg (relativeDifferentialForms π) hq) ≫
+      AlgebraicGeometry.Scheme.Hom.exactFormWedgeHom π (f j) q ≫
+        eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) hq) ≫
           ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-              (relativeDifferentialForms π m) ≫
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π m) ≫
             (Scheme.Modules.pushforward i).map (formsPullbackComparison i π m) ≫ Ψ) = 0) :
     Limits.kernel.ι ((Scheme.Modules.pushforward i).map (formsComparison i π m)) ≫ Ψ = 0 := by
   classical
@@ -519,7 +519,7 @@ theorem kernel_ι_formsComparison_comp_eq_zero [IsClosedImmersion i]
     refine map_comp₃_comp_eq_zero (Scheme.Modules.pushforward i) _ _ _ Ψ ?_
     refine zero_of_epi_comp
       ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-          (relativeDifferentialForms π (k : ℤ)) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (k : ℤ)) ≫
         (Scheme.Modules.pushforward i).map (formsPullbackComparison i π (k : ℤ))) ?_
     refine Eq.trans (comp_map_comp_map (Scheme.Modules.pushforward i) _ _ _ _) ?_
     refine Eq.trans (congrArg (fun θ => θ ≫ (Scheme.Modules.pushforward i).map
@@ -527,10 +527,10 @@ theorem kernel_ι_formsComparison_comp_eq_zero [IsClosedImmersion i]
       (unit_comp_pushforward_leftMul i π (f j.down) (k : ℤ))) ?_
     refine Eq.trans (assoc_shuffle _ _ _ _ Ψ) ?_
     refine Eq.trans (congrArg
-      (fun θ => formLeftWedgeHom π (exactOneFormSection π (f j.down)) (k : ℤ) ≫ θ ≫ Ψ)
+      (fun θ => AlgebraicGeometry.Scheme.Hom.formLeftWedgeHom π (AlgebraicGeometry.Scheme.Hom.exactOneFormSection π (f j.down)) (k : ℤ) ≫ θ ≫ Ψ)
       (unit_comp_pushforward_formsPullbackComparison_eqToHom i π hk)) ?_
     refine Eq.trans (assoc_shuffle₂ _ _ _ _ Ψ) ?_
-    exact formLeftWedgeHom_exactOneFormSection_comp_eq_zero π (f j.down) k hk hk₂ _
+    exact AlgebraicGeometry.Scheme.Hom.formLeftWedgeHom_exactOneFormSection_comp_eq_zero π (f j.down) k hk hk₂ _
       (hwedge (k : ℤ) hk₂ j.down)
 
 end Stacks.Gysin
@@ -549,22 +549,22 @@ unit of `i^* ⊣ i_*` and the comparison of [Stacks, Tag 01CI], use
 `Stacks.Gysin.exists_comp_unit_eq` to pass the morphism across the unit, and then kill the
 kernel of the comparison of [Stacks, Tag 01CJ] with
 `Stacks.Gysin.kernel_ι_formsComparison_comp_eq_zero`. -/
-theorem formKernelGeneratedByEquations_of_isCutOutByEquations (i : Z ⟶ X) [IsClosedImmersion i]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formKernelGeneratedByEquations_of_isCutOutByEquations (i : Z ⟶ X) [IsClosedImmersion i]
     (π : X ⟶ S) {c : ℕ} {f : Fin c → Γ(X, ⊤)}
     (hcut : Stacks.Gysin.IsCutOutByEquations i f) (p : ℕ) :
-    FormKernelGeneratedByEquations i π f (p : ℤ) := by
+    Stacks.AlgebraicGeometry.Scheme.Hom.FormKernelGeneratedByEquations i π f (p : ℤ) := by
   intro T ψ hsmul hwedge
   obtain ⟨ψ', hψ'⟩ :=
-    Stacks.Gysin.exists_comp_unit_eq i hcut (relativeDifferentialForms π (p : ℤ)) ψ hsmul
+    Stacks.Gysin.exists_comp_unit_eq i hcut (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ψ hsmul
   obtain ⟨Ψ, hΨ⟩ :=
     Stacks.Gysin.exists_comp_formsPullbackComparison_eq i π (p : ℤ) ψ'
   have hψeq : (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-        (relativeDifferentialForms π (p : ℤ)) ≫
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ≫
       (Scheme.Modules.pushforward i).map
         (Stacks.Gysin.formsPullbackComparison i π (p : ℤ)) ≫ Ψ = ψ :=
     (congrArg
       (fun θ => (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-        (relativeDifferentialForms π (p : ℤ)) ≫ θ) hΨ).trans hψ'
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ≫ θ) hΨ).trans hψ'
   have hm : (p : ℤ) = 0 ∨ ∃ k : ℕ, (p : ℤ) = ((k + 1 : ℕ) : ℤ) := by
     cases p with
     | zero => exact Or.inl (by simp)
@@ -572,8 +572,8 @@ theorem formKernelGeneratedByEquations_of_isCutOutByEquations (i : Z ⟶ X) [IsC
   exact Stacks.Gysin.kernel_ι_formRestriction_comp_eq_zero i π (p : ℤ) Ψ hψeq
     (Stacks.Gysin.kernel_ι_formsComparison_comp_eq_zero i π hcut hm Ψ
       fun q hq j => (congrArg
-        (fun θ => exactFormWedgeHom π (f j) q ≫
-          eqToHom (congrArg (relativeDifferentialForms π) hq) ≫ θ) hψeq).trans (hwedge q hq j))
+        (fun θ => Stacks.AlgebraicGeometry.Scheme.Hom.exactFormWedgeHom π (f j) q ≫
+          eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) hq) ≫ θ) hψeq).trans (hwedge q hq j))
 
 section FractionClass
 
@@ -601,14 +601,14 @@ the epimorphism `formRestriction`, taken constructively with
 @[stacks 0G83 "the Gysin map γ^p_{f_1, …, f_c}, for the closed subscheme cut out by the \
 equations: no hypothesis beyond the source's own, that the ideal sheaf of i is generated by \
 f_1, …, f_c."]
-def gysinMap (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.gysinMap (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin c → Γ(X, ⊤)) (p : ℕ)
     (hcut : Stacks.Gysin.IsCutOutByEquations i f) :
-    (Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
-      pushforwardLocalCohomology f
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
-  gysinMapOfFormKernel i π f p
-    (formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p)
+    (Scheme.Modules.pushforward i).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
+      Stacks.AlgebraicGeometry.Scheme.Hom.pushforwardLocalCohomology f
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.gysinMapOfFormKernel i π f p
+    (Stacks.AlgebraicGeometry.Scheme.Hom.formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p)
 
 /-- **Stacks Project, Tag 0G83: the formula for the Gysin map.** On the restriction `ω̃|_Z` of a
 local `p`-form `ω̃` on `X`, the Gysin map takes the value
@@ -616,11 +616,11 @@ local `p`-form `ω̃` on `X`, the Gysin map takes the value
 `gysinMap` because restriction to `Z` is an epimorphism. -/
 @[stacks 0G83 "the formula γ^p(ω) = c_{f_1, …, f_c}(ω̃|_Z) ∧ d f_1 ∧ ⋯ ∧ d f_c, for the closed \
 subscheme cut out by the equations, with no hypothesis beyond the source's own."]
-theorem formRestriction_comp_gysinMap (i : Z ⟶ X) [IsClosedImmersion i]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formRestriction_comp_gysinMap (i : Z ⟶ X) [IsClosedImmersion i]
     (π : X ⟶ S) {c : ℕ} (f : Fin c → Γ(X, ⊤)) (p : ℕ)
     (hcut : Stacks.Gysin.IsCutOutByEquations i f) :
-    formRestriction i π (p : ℤ) ≫ gysinMap i π f p hcut = gysinFormulaHom π f (p : ℤ) :=
-  formRestriction_comp_gysinMapOfFormKernel i π f p _
+    Stacks.AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ) ≫ Stacks.AlgebraicGeometry.Scheme.Hom.gysinMap i π f p hcut = Stacks.AlgebraicGeometry.Scheme.Hom.gysinFormulaHom π f (p : ℤ) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.formRestriction_comp_gysinMapOfFormKernel i π f p _
 
 end FractionClass
 

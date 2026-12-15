@@ -107,13 +107,15 @@ the two morphisms.
 * [Stacks Project, Tag 08DX](https://stacks.math.columbia.edu/tag/08DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -131,7 +133,7 @@ variable {S S₁ X Y X₁ Y₁ : C} {f : X ⟶ S} {g : Y ⟶ S} {s : S₁ ⟶ S}
 
 /-- The comparison from the fibre product of two base changes to the original fibre product. -/
 private def bcMap (hX : IsPullback cX f₁ f s) (hY : IsPullback cY g₁ g s) :
-    pullback f₁ g₁ ⟶ pullback f g :=
+    Limits.pullback f₁ g₁ ⟶ Limits.pullback f g :=
   pullback.map f₁ g₁ f g cX cY s hX.w.symm hY.w.symm
 
 @[reassoc (attr := simp)]
@@ -186,7 +188,7 @@ variable {S S₁ X Y Z X₁ Y₁ Z₁ : C} {f : X ⟶ S} {g : Y ⟶ S} {h : Z �
 
 /-- The projection `pr₁₃` of the left-associated triple fibre product. -/
 private def tripleP13 (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S) :
-    pullback (pullback.snd f g ≫ g) h ⟶ pullback f h :=
+    Limits.pullback (pullback.snd f g ≫ g) h ⟶ Limits.pullback f h :=
   pullback.lift (pullback.fst (pullback.snd f g ≫ g) h ≫ pullback.fst f g)
     (pullback.snd (pullback.snd f g ≫ g) h)
     (by
@@ -235,7 +237,7 @@ universe u
 
 section Identification
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 private lemma tripleP13_eq : tripleP13 f g h = fourierMukaiPr13 f g h := by
   apply pullback.hom_ext <;> simp [tripleP13, fourierMukaiPr13]
@@ -256,7 +258,7 @@ private alias torIndependent_symm := TorIndependent.symm
 
 section Notation
 
-variable {V W : Scheme.{u}}
+variable {V W : AlgebraicGeometry.Scheme.{u}}
 
 /-- The derived tensor product transported along isomorphisms in both factors. -/
 private def dtenRIso {A A' B B' : DerivedCategory W.Modules} (eA : A ≅ A') (eB : B ≅ B') :
@@ -301,16 +303,16 @@ section BaseChange
 /-- **The canonical comparison `X₁ ×_{S₁} Y₁ ⟶ X ×_S Y`** attached to a morphism `S₁ ⟶ S`,
 where `X₁ = X ×_S S₁` and `Y₁ = Y ×_S S₁` with their projections to `S₁`. This is the morphism
 along which [Stacks, Tag 0G0K] pulls a Fourier-Mukai kernel back. -/
-def fourierMukaiBaseChangeMap {S X Y S₁ : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S) :
-    pullback (pullback.snd f s) (pullback.snd g s) ⟶ pullback f g :=
+def fourierMukaiBaseChangeMap {S X Y S₁ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S) :
+    Limits.pullback (pullback.snd f s) (pullback.snd g s) ⟶ Limits.pullback f g :=
   pullback.map (pullback.snd f s) (pullback.snd g s) f g (pullback.fst f s) (pullback.fst g s) s
     pullback.condition.symm pullback.condition.symm
 
-private lemma fourierMukaiBaseChangeMap_eq {S X Y S₁ : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+private lemma fourierMukaiBaseChangeMap_eq {S X Y S₁ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (s : S₁ ⟶ S) : fourierMukaiBaseChangeMap f g s =
       bcMap (IsPullback.of_hasPullback f s) (IsPullback.of_hasPullback g s) := rfl
 
-private lemma diagonalKernel_eq {S X : Scheme.{u}} (f : X ⟶ S) :
+private lemma diagonalKernel_eq {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     diagonalKernel f = (dpush (pullback.diagonal f)).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf)) :=
   rfl
@@ -318,8 +320,8 @@ private lemma diagonalKernel_eq {S X : Scheme.{u}} (f : X ⟶ S) :
 /-- Derived base change along a Tor-independent cartesian square, as an isomorphism on a complex
 with quasi-coherent cohomology; this is [Stacks, Tag 08IB] in the form `h08IB`. -/
 private def dbaseChangeIso (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
-    {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
-    (hsqP : IsPullback g' f' f g) [QuasiCompact f] [QuasiSeparated f]
+    {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
+    (hsqP : IsPullback g' f' f g) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (htor : TorIndependent f g) {M : DerivedCategory X.Modules} (hM : IsQCohAll M) :
     (dpull g).obj ((dpush f).obj M) ≅ (dpush f').obj ((dpull g').obj M) :=
   haveI : IsIso ((dbaseChange g' f' f g (shHom_comp_eq hsqP.w)).app M) :=
@@ -335,7 +337,7 @@ Tor independent over `X ×_S X` by [Stacks, Tag 0CTA] applied to the square with
 `X, X, X, S`, and the derived pullback of `𝒪_X` in degree zero is `𝒪_{X₁}` in degree zero
 because `𝒪_X` is flat. -/
 private def diagonalKernelBaseChangeIso (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
-    {S X S₁ : Scheme.{u}} (f : X ⟶ S) (s : S₁ ⟶ S) [IsSeparated f] [Flat f] :
+    {S X S₁ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S₁ ⟶ S) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.Flat f] :
     (dpull (fourierMukaiBaseChangeMap f f s)).obj (diagonalKernel f) ≅
       diagonalKernel (pullback.snd f s) := by
   have hsqP : IsPullback (pullback.fst f s) (pullback.diagonal (pullback.snd f s))
@@ -349,10 +351,10 @@ private def diagonalKernelBaseChangeIso (h08IB : DerivedBaseChangeIsIsoOnQuasico
 
 /-- **The convolution kernel commutes with base change.** -/
 private def convolutionBaseChangeIso (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
-    {S X Y S₁ : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S)
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g] [Flat g]
-    {K : DerivedCategory (pullback f g).Modules} (hK : IsQCohAll K)
-    {K' : DerivedCategory (pullback g f).Modules} (hK' : IsQCohAll K') :
+    {S X Y S₁ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g] [AlgebraicGeometry.Flat g]
+    {K : DerivedCategory (Limits.pullback f g).Modules} (hK : IsQCohAll K)
+    {K' : DerivedCategory (Limits.pullback g f).Modules} (hK' : IsQCohAll K') :
     (dpull (fourierMukaiBaseChangeMap f f s)).obj (fourierMukaiConvolution f g f K K') ≅
       fourierMukaiConvolution (pullback.snd f s) (pullback.snd g s) (pullback.snd f s)
         ((dpull (fourierMukaiBaseChangeMap f g s)).obj K)
@@ -364,7 +366,7 @@ private def convolutionBaseChangeIso (h08IB : DerivedBaseChangeIsIsoOnQuasicoher
       (fourierMukaiPr13 f g f) (fourierMukaiBaseChangeMap f f s) := by
     rw [← tripleP13_eq, ← tripleP13_eq]
     exact isPullback_tripleP13 hX hY hX
-  haveI hfl : Flat (fourierMukaiPr13 f g f) := by
+  haveI hfl : AlgebraicGeometry.Flat (fourierMukaiPr13 f g f) := by
     rw [← tripleP13_eq]
     exact MorphismProperty.of_isPullback (isPullback_tripleP12_P13 f g f) inferInstance
   have htor : TorIndependent (fourierMukaiPr13 f g f) (fourierMukaiBaseChangeMap f f s) :=
@@ -428,10 +430,10 @@ argument `h08IB`, which `AlgebraicGeometry.derivedBaseChangeIsIsoOnQuasicoherent
 composite is `AlgebraicGeometry.isRelativeEquivalenceKernel_baseChange`. -/
 theorem isRelativeEquivalenceKernel_derivedPullback
     (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
-    {S X Y S₁ : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S)
-    [IsSeparated f] [IsSeparated g] [Flat f] [Flat g]
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
-    {K : DerivedCategory (pullback f g).Modules}
+    {S X Y S₁ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S)
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
+    {K : DerivedCategory (Limits.pullback f g).Modules}
     (hK : IsRelativeEquivalenceKernel f g K) :
     IsRelativeEquivalenceKernel (pullback.snd f s) (pullback.snd g s)
       ((derivedPullback (fourierMukaiBaseChangeMap f g s).toLRSHom.toShHom).obj K) := by
@@ -455,3 +457,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

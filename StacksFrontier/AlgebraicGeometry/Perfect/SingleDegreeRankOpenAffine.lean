@@ -96,11 +96,12 @@ of its statement.
 * [The Stacks Project, Lemma 36.21.1 (09UA)](https://stacks.math.columbia.edu/tag/09UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 universe u
 
@@ -197,6 +198,7 @@ theorem derivedFiberBetti_eq_fibreBetti_of_iso (R : CommRingCat.{u})
   congrFun (DerivedFibreBetti.derivedFiberBetti_eq_fibreBetti R E hPC j M e) q
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The affine step -/
 
@@ -270,7 +272,7 @@ def derivedRestrictCompIsoOfDerivedPullback {X Y Z : Scheme.{u}}
     (eN : (derivedPullback a.toLRSHom.toShHom).obj
           ((derivedPullback b.toLRSHom.toShHom).obj E) ≅
         (DerivedCategory.singleFunctor Y.Modules i).obj N) :
-    (restrictFunctor (a ≫ b)).mapDerivedCategory.obj E ≅
+    (Scheme.Modules.restrictFunctor (a ≫ b)).mapDerivedCategory.obj E ≅
       (DerivedCategory.singleFunctor Y.Modules i).obj N :=
   have hs : a.toLRSHom.toShHom ≫ b.toLRSHom.toShHom = (a ≫ b).toLRSHom.toShHom := by
     simp only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom]
@@ -346,3 +348,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

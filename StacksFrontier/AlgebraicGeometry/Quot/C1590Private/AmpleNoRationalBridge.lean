@@ -27,35 +27,37 @@ This is the half of Stacks 0E3P for rational bridges, in the converse direction.
 * [Stacks Project, Tag 0E64](https://stacks.math.columbia.edu/tag/0E64)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **A nodal curve with ample dualizing sheaf has no rational bridge.** -/
 theorem not_isRationalBridge_of_isAmple_dualizingSheafOverField (k : Type u) [Field k]
-    (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
+    (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))]
     (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))]
-    (hL : Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))
+      (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))]
+    (hL : Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))
     (C : X.IdealSheafData) : ¬ IsRationalBridge k X C := by
   intro hC
-  have : IsIntegral C.subscheme := hC.fst
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.fst
   have hCdim := Stacks.Curves.topologicalKrullDim_subscheme_eq_one_of_isRationalBridge k X hdim hC
   obtain ⟨e⟩ := nonempty_pullback_dualizingSheafOverField_iso_unit_of_isRationalBridge hdim
     hnodal C hC
-  let fC : C.subscheme ⟶ Spec (.of k) := C.subschemeι ≫ (X ↘ Spec (.of k))
+  let fC : C.subscheme ⟶ AlgebraicGeometry.Spec (.of k) := C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))
   have hpos := invertibleCurveDegree_pullback_pos_of_isAmple_of_isAffineHom k fC hCdim
     C.subschemeι _ hL
   let : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback C.subschemeι).obj
-        (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+        (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) :=
     Stacks.Modules.isInvertible_pullback C.subschemeι _
   rw [invertibleCurveDegree_eq_of_iso k fC hCdim.le e,
     invertibleCurveDegree_unit_eq_zero k fC hCdim.le] at hpos
@@ -64,3 +66,4 @@ theorem not_isRationalBridge_of_isAmple_dualizingSheafOverField (k : Type u) [Fi
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -43,18 +43,20 @@ the morphism of ringed topoi of **Stacks 0788** (2), with `g_! ⊣ g^{-1}` on sh
 * [Stacks Project, Tag 0789](https://stacks.math.columbia.edu/tag/0789)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
   hasSheafify_fppf_addCommGrpCat wEqualsLocallyBijective_fppf_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- `QCoh(𝒳_{flat,fppf}, 𝒪_{𝒳_{flat,fppf}})`: the quasi-coherent modules on the flat-fppf site. -/
@@ -143,7 +145,7 @@ variable (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 @[stacks 07B1 "part (2)(b): for F in LQCoh^fbc(𝒪_𝒳), g^{-1}F is in QCoh(𝒪_{𝒳_{flat,fppf}})"]
 theorem isQuasicoherentOnSite_modulePullback_of_lqcohSheafFbc (F : fppfModules B S hS 𝒳)
     (hF : lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳 F) :
-    ((modulePullback B S hS 𝒳).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS 𝒳).obj F)) :=
   isQuasicoherentOnSite_modulePullback_of_isCartesianAlongFlatAffine B S hS 𝒳 F
     (isCartesianAlongFlatAffine_of_lqcohSheafFbcFppfModules B E h S hS F hF)
 
@@ -206,3 +208,4 @@ def coheratorIsoLowerShriekModulePullback :
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

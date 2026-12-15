@@ -65,17 +65,19 @@ which a nonempty integral algebra has a retraction.
 * [Stacks Project, Tag 0CZG](https://stacks.math.columbia.edu/tag/0CZG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {Y X : AlgebraicSpaces B S hS}
 
@@ -183,3 +185,4 @@ theorem supportOfSheaf_subset_of_essImage_of_isIntegralHom (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

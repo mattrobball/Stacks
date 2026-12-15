@@ -30,9 +30,10 @@ the statement by `letI`, as in the implications of
 * [Stacks Project, Tag 0CSG](https://stacks.math.columbia.edu/tag/0CSG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 
@@ -45,6 +46,7 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
 namespace AlgebraicGeometry.ProjectiveSpacePseudoCoherent
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (n : ℕ)
 
@@ -59,38 +61,38 @@ are equivalent:
 5. `RΓ(ℙⁿ_A, K ⊗^𝐋 𝒪(d))` is a pseudo-coherent object of `D(A)` for `d = 0, 1, …, n`. -/
 @[stacks 0CSG]
 theorem isPseudoCoherent_tfae :
-    letI : HasDerivedCategory (Proj (polyGrading A n)).Modules := HasDerivedCategory.standard _
-    letI : HasDerivedCategory (StrictlyPerfect.OXMod (Proj (polyGrading A n)).toRingedSpace) :=
+    letI : HasDerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules := HasDerivedCategory.standard _
+    letI : HasDerivedCategory (StrictlyPerfect.OXMod (AlgebraicGeometry.Proj (polyGrading A n)).toRingedSpace) :=
       HasDerivedCategory.standard _
     letI : HasDerivedCategory
-        (Stacks.DerivedTensor.RingedSite.Modules (Proj (polyGrading A n)).sheaf) :=
+        (Stacks.DerivedTensor.RingedSite.Modules (AlgebraicGeometry.Proj (polyGrading A n)).sheaf) :=
       HasDerivedCategory.standard _
     letI : HasDerivedCategory (ModuleCat.{u} A) := HasDerivedCategory.standard _
-    ∀ K : DerivedCategory (Proj (polyGrading A n)).Modules, quasicoherentObject A n K →
+    ∀ K : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules, quasicoherentObject A n K →
       List.TFAE
-        [RingedSpace.IsPseudoCoherent (X := (Proj (polyGrading A n)).toRingedSpace) K,
-          ∀ E : DerivedCategory (Proj (polyGrading A n)).Modules,
-            RingedSpace.IsPseudoCoherent (X := (Proj (polyGrading A n)).toRingedSpace) E →
+        [RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Proj (polyGrading A n)).toRingedSpace) K,
+          ∀ E : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules,
+            RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Proj (polyGrading A n)).toRingedSpace) E →
               StacksDraft.PseudoCoherence.IsPseudoCoherent
                 ((derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
-                  (((derivedTensorProductFunctor (Proj (polyGrading A n)).sheaf).obj E).obj K)),
-          ∀ E : DerivedCategory (Proj (polyGrading A n)).Modules,
+                  (((derivedTensorProductFunctor (AlgebraicGeometry.Proj (polyGrading A n)).sheaf).obj E).obj K)),
+          ∀ E : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules,
             Stacks.Cohomology.PerfectComplexes.IsPerfect
-                (X := (Proj (polyGrading A n)).toRingedSpace) E →
+                (X := (AlgebraicGeometry.Proj (polyGrading A n)).toRingedSpace) E →
               StacksDraft.PseudoCoherence.IsPseudoCoherent
                 ((derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
-                  (((derivedTensorProductFunctor (Proj (polyGrading A n)).sheaf).obj E).obj K)),
-          ∀ E : DerivedCategory (Proj (polyGrading A n)).Modules,
+                  (((derivedTensorProductFunctor (AlgebraicGeometry.Proj (polyGrading A n)).sheaf).obj E).obj K)),
+          ∀ E : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules,
             Stacks.Cohomology.PerfectComplexes.IsPerfect
-                (X := (Proj (polyGrading A n)).toRingedSpace) E →
+                (X := (AlgebraicGeometry.Proj (polyGrading A n)).toRingedSpace) E →
               StacksDraft.PseudoCoherence.IsPseudoCoherent
                 ((derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
-                  (((Stacks.SheafOfModules.derivedSheafHom (Proj (polyGrading A n)).sheaf).obj
+                  (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Proj (polyGrading A n)).sheaf).obj
                     (Opposite.op E)).obj K)),
           ∀ d : Fin (n + 1), StacksDraft.PseudoCoherence.IsPseudoCoherent
             ((derivedGlobalSectionsOver (projToSpecCoeff A n)).obj
-              (((derivedTensorProductFunctor (Proj (polyGrading A n)).sheaf).obj K).obj
-                ((DerivedCategory.singleFunctor (Proj (polyGrading A n)).Modules 0).obj
+              (((derivedTensorProductFunctor (AlgebraicGeometry.Proj (polyGrading A n)).sheaf).obj K).obj
+                ((DerivedCategory.singleFunctor (AlgebraicGeometry.Proj (polyGrading A n)).Modules 0).obj
                   (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))))] := by
   intro K hK
   tfae_have 1 → 2 := isPseudoCoherent_tensor_of_isPseudoCoherent A n K
@@ -104,3 +106,4 @@ theorem isPseudoCoherent_tfae :
 end AlgebraicGeometry.ProjectiveSpacePseudoCoherent
 
 end
+end Stacks

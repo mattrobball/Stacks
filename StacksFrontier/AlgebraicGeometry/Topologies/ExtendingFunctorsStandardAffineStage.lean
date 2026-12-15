@@ -52,25 +52,27 @@ discharged by lemmas stated outside the case analysis on the topology.
 * [Stacks Project, Tag 03X9](https://stacks.math.columbia.edu/tag/03X9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Properties of morphisms under precomposition with an isomorphism -/
 
 /-- Flatness is invariant under precomposition with an isomorphism. -/
-lemma flat_isoComp {X Y Z : Scheme.{u}} (e : X ⟶ Y) [IsIso e] {g : Y ⟶ Z} (hg : Flat g) :
-    Flat (e ≫ g) :=
+lemma flat_isoComp {X Y Z : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [IsIso e] {g : Y ⟶ Z} (hg : AlgebraicGeometry.Flat g) :
+    AlgebraicGeometry.Flat (e ≫ g) :=
   have := hg
   inferInstance
 
 /-- Étaleness is invariant under precomposition with an isomorphism. -/
-lemma etale_isoComp {X Y Z : Scheme.{u}} (e : X ⟶ Y) [IsIso e] {g : Y ⟶ Z} (hg : Etale g) :
-    Etale (e ≫ g) :=
+lemma etale_isoComp {X Y Z : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [IsIso e] {g : Y ⟶ Z} (hg : AlgebraicGeometry.Etale g) :
+    AlgebraicGeometry.Etale (e ≫ g) :=
   have := hg
   inferInstance
 
@@ -79,17 +81,17 @@ lemma etale_isoComp {X Y Z : Scheme.{u}} (e : X ⟶ Y) [IsIso e] {g : Y ⟶ Z} (
 /-- **A standard covering is unchanged by replacing its sources by isomorphic schemes.** If
 `{f i : U i ⟶ T}` is a standard `τ`-covering and `e i : U' i ≅ U i`, then the family
 `{(e i).hom ≫ f i : U' i ⟶ T}` is a standard `τ`-covering. -/
-theorem IsStandardCovering.isoComp {τ : CoveringTopology} {T : Scheme.{u}} [IsAffine T]
-    {I : Type v} {U U' : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering τ U f)
+theorem IsStandardCovering.isoComp {τ : CoveringTopology} {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {I : Type v} {U U' : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering τ U f)
     (e : ∀ i, U' i ≅ U i) :
     IsStandardCovering τ U' (fun i => (e i).hom ≫ f i) := by
-  have haff : ∀ i, IsAffine (U' i) := fun i =>
+  have haff : ∀ i, AlgebraicGeometry.IsAffine (U' i) := fun i =>
     have := h.affine_source i
-    IsAffine.of_isIso (e i).hom
+    AlgebraicGeometry.IsAffine.of_isIso (e i).hom
   have hsurj : ∀ i, Function.Surjective ((e i).hom : U' i → U i) := fun i y =>
-    ⟨(e i).inv y, Scheme.inv_hom_apply (e i) y⟩
+    ⟨(e i).inv y, AlgebraicGeometry.Scheme.inv_hom_apply (e i) y⟩
   have hrange : ∀ i, Set.range ((e i).hom ≫ f i) = Set.range (f i) := fun i => by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
       Set.range_eq_univ.2 (hsurj i), Set.image_univ]
   refine ⟨h.finite_index, haff, Eq.trans (Set.iUnion_congr hrange) h.jointly_surjective, ?_⟩
   intro i
@@ -111,8 +113,8 @@ theorem IsStandardCovering.isoComp {τ : CoveringTopology} {T : Scheme.{u}} [IsA
 
 /-- **A standard covering is unchanged by replacing its sources by isomorphic schemes**, with the
 new family given rather than constructed. -/
-theorem IsStandardCovering.of_iso_source {τ : CoveringTopology} {T : Scheme.{u}} [IsAffine T]
-    {I : Type v} {U U' : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering τ U f)
+theorem IsStandardCovering.of_iso_source {τ : CoveringTopology} {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {I : Type v} {U U' : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering τ U f)
     (e : ∀ i, U' i ≅ U i) (f' : ∀ i, U' i ⟶ T) (hf' : ∀ i, f' i = (e i).hom ≫ f i) :
     IsStandardCovering τ U' f' := by
   obtain rfl : f' = fun i => (e i).hom ≫ f i := funext hf'
@@ -122,7 +124,7 @@ namespace ExtendingFunctors
 
 /-! ### Condition (c) read for the extension -/
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Condition (c) read for the extension.** Let `V` be an object of the full subcategory which
 is affine and of finite presentation over an affine open `U` of `S`, and let `{f i : W i ⟶ V}` be
@@ -142,7 +144,7 @@ theorem isSheafFor_extension_of_isStandardCovering (τ : CoveringTopology)
     (hP1 : HasAffineOpens P) (hP2 : HasFinitePresentationAffines P)
     (haF : IsZariskiSheafOnSubcategory P F) (hbF : PreservesAffineLimitsOnSubcategory P F)
     (hcF : IsStandardAffineSheafOnSubcategory.{max w (u + 1), u, v} τ P F)
-    {V : Over S} (hPV : P V) (hVaff : IsAffine V.left) (U : S.affineOpens)
+    {V : Over S} (hPV : P V) (hVaff : AlgebraicGeometry.IsAffine V.left) (U : S.affineOpens)
     (gV : V.left ⟶ U.val.toScheme) (hgV : gV ≫ U.val.ι = V.hom) (hgVfp : FinitePresentation gV)
     {ι : Type v} (W : ι → Over S) (f : ∀ i, W i ⟶ V)
     (hWmem : ∀ i, ∃ Z : Over S, P Z ∧ Nonempty (W i ≅ Z))
@@ -173,3 +175,4 @@ end ExtendingFunctors
 end AlgebraicGeometry
 
 end
+end Stacks

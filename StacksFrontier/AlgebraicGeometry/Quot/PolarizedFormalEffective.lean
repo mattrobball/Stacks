@@ -62,13 +62,15 @@ of the site, as `Spec ℤ` is, so `𝒫olarized` is read through
 * [Stacks Project, Tag 07X7](https://stacks.math.columbia.edu/tag/07X7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Deformation.Artin Opposite Stacks.Ample
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Deformation.Artin Opposite Stacks.Ample
 
 namespace AlgebraicGeometry.PolarizedFormal
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The inverse system of truncations of a complete ring -/
 
@@ -145,7 +147,7 @@ def powQuotientRingConeIsLimit : IsLimit (powQuotientRingCone A I) where
 
 end RingSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {hT : IsTerminal (B.obj hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hT : IsTerminal (B.obj hS)}
   (ξ : FormalObject B S hS (polarizedSliceProjection B hS hT))
 
 /-- The base of the `n`-th level of a formal object of `𝒫olarized` is the `n`-th infinitesimal
@@ -180,13 +182,13 @@ These are the "isomorphisms `X_n ≅ X ×_S S_n` and `ℒ_n ≅ ℒ|_{X_n}` comp
 `i_n` and `φ_n`" of Stacks 0D4T. -/
 structure Algebraization where
   /-- The total space. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism to the complete local base. -/
-  toBase : X ⟶ Spec (.of ξ.base.R)
+  toBase : X ⟶ AlgebraicGeometry.Spec (.of ξ.base.R)
   /-- The structure morphism is proper. -/
-  proper : IsProper toBase
+  proper : AlgebraicGeometry.IsProper toBase
   /-- The structure morphism is flat. -/
-  flat : Flat toBase
+  flat : AlgebraicGeometry.Flat toBase
   /-- The structure morphism is of finite presentation. -/
   finitePresentation : FinitePresentation toBase
   /-- The polarization. -/
@@ -203,16 +205,16 @@ structure Algebraization where
   /-- The maps from the levels are compatible with the transitions. -/
   transition_j : ∀ n, (ξ.transition n).totalMap ≫ j (n + 1) = j n
   /-- The comparisons of polarizations. -/
-  ψ : ∀ n, (Scheme.Modules.pullback (j n)).obj L ≅ (ξ.level n).lineBundle
+  ψ : ∀ n, (AlgebraicGeometry.Scheme.Modules.pullback (j n)).obj L ≅ (ξ.level n).lineBundle
   /-- The comparisons of polarizations are compatible with those of the transitions. -/
   transition_ψ : ∀ n,
-    (Scheme.Modules.pullbackComp (ξ.transition n).totalMap (j (n + 1))).symm.app L ≪≫
-      (Scheme.Modules.pullback (ξ.transition n).totalMap).mapIso (ψ (n + 1)) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (ξ.transition n).totalMap (j (n + 1))).symm.app L ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (ξ.transition n).totalMap).mapIso (ψ (n + 1)) ≪≫
         (ξ.transition n).lineBundleIso ≍ ψ n
 
 namespace Algebraization
 
-variable {ξ} (a : Algebraization ξ) (hA : B.Contains (Spec (.of ξ.base.R)))
+variable {ξ} (a : Algebraization ξ) (hA : B.Contains (AlgebraicGeometry.Spec (.of ξ.base.R)))
 
 /-- The polarized family of an algebraization, over the complete local base in the site. -/
 def family : PolarizedFamily B where
@@ -229,7 +231,7 @@ def family : PolarizedFamily B where
 /-- The polarized family of an algebraization lies over the complete local base. -/
 theorem obj_family :
     (polarizedSliceProjection B hS hT).obj (a.family hA) = baseOver B S hS ξ.base hA :=
-  (polarizedProjection B).sliceAtTerminal_obj_eq hT rfl
+  (CategoryTheory.Functor.sliceAtTerminal_obj_eq (polarizedProjection B) hT rfl)
 
 /-- The base map from the `n`-th level to the complete local base. -/
 def levelBaseMap (n : ℕ) : (ξ.level n).base ⟶ B.obj hA :=
@@ -315,7 +317,7 @@ theorem ker_ringSystem_map_le_nilradical (n : ℕ) :
 the inclusions of successive infinitesimal thickenings. -/
 theorem isPullback_transition (n : ℕ) :
     IsPullback (ξ.transition n).totalMap (levelToTruncation ξ n) (levelToTruncation ξ (n + 1))
-      (Spec.map ((ringSystem ξ).map (homOfLE (Nat.le_succ n)).op)) := by
+      (AlgebraicGeometry.Spec.map ((ringSystem ξ).map (homOfLE (Nat.le_succ n)).op)) := by
   refine (ξ.transition n).cartesian.of_iso (Iso.refl _) (Iso.refl _)
     (eqToIso (level_scheme_eq ξ n)) (eqToIso (level_scheme_eq ξ (n + 1))) ?_ ?_ ?_ ?_
   · simp
@@ -326,13 +328,13 @@ theorem isPullback_transition (n : ℕ) :
     rfl
 
 /-- The structure morphism of a level to its thickening is proper. -/
-instance isProper_levelToTruncation (n : ℕ) : IsProper (levelToTruncation ξ n) := by
+instance isProper_levelToTruncation (n : ℕ) : AlgebraicGeometry.IsProper (levelToTruncation ξ n) := by
   have := (ξ.level n).proper
   unfold levelToTruncation
   infer_instance
 
 /-- The structure morphism of a level to its thickening is flat. -/
-instance flat_levelToTruncation (n : ℕ) : Flat (levelToTruncation ξ n) := by
+instance flat_levelToTruncation (n : ℕ) : AlgebraicGeometry.Flat (levelToTruncation ξ n) := by
   have := (ξ.level n).flat
   unfold levelToTruncation
   infer_instance
@@ -355,8 +357,8 @@ theorem isAmple_level_zero :
     letI := isInvertibleModule_level ξ 0
     IsAmple (ξ.level 0).total (ξ.level 0).lineBundle := by
   let := isInvertibleModule_level ξ 0
-  have : IsAffine (B.inclusion.obj (ξ.level 0).base) :=
-    IsAffine.of_isIso (eqToHom (level_scheme_eq ξ 0))
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (ξ.level 0).base) :=
+    AlgebraicGeometry.IsAffine.of_isIso (eqToHom (level_scheme_eq ξ 0))
   exact (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple _ _).mp
     (ξ.level 0).relativelyAmple
 
@@ -369,22 +371,22 @@ variable {ξ}
 /-- **An algebraization over the limit of the truncations.** The data in the form in which
 Stacks 0D4T produces it, over `Spec (lim R ⧸ 𝔪 ^ (n + 1))` with the canonical maps from the
 truncations, transported to the complete local base `Spec R`. -/
-def ofLimit (X : Scheme.{u}) (f : X ⟶ Spec (limit (ringSystem ξ))) [IsProper f] [Flat f]
+def ofLimit (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (limit (ringSystem ξ))) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
     (hfp : FinitePresentation f) (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L)
     (j : ∀ n, (ξ.level n).total ⟶ X)
     (hj : ∀ n, IsPullback (j n) (levelToTruncation ξ n) f
-      (Spec.map (limit.π (ringSystem ξ) (op n))))
+      (AlgebraicGeometry.Spec.map (limit.π (ringSystem ξ) (op n))))
     (transition_j : ∀ n, (ξ.transition n).totalMap ≫ j (n + 1) = j n)
-    (ψ : ∀ n, (Scheme.Modules.pullback (j n)).obj L ≅ (ξ.level n).lineBundle)
+    (ψ : ∀ n, (AlgebraicGeometry.Scheme.Modules.pullback (j n)).obj L ≅ (ξ.level n).lineBundle)
     (transition_ψ : ∀ n,
-      (Scheme.Modules.pullbackComp (ξ.transition n).totalMap (j (n + 1))).symm.app L ≪≫
-        (Scheme.Modules.pullback (ξ.transition n).totalMap).mapIso (ψ (n + 1)) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (ξ.transition n).totalMap (j (n + 1))).symm.app L ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (ξ.transition n).totalMap).mapIso (ψ (n + 1)) ≪≫
           (ξ.transition n).lineBundleIso ≍ ψ n) :
     Algebraization ξ :=
   let e : CommRingCat.of ξ.base.R ≅ limit (ringSystem ξ) :=
     (ringSystemIsLimit ξ).conePointUniqueUpToIso (limit.isLimit _)
   { X := X
-    toBase := f ≫ Spec.map e.hom
+    toBase := f ≫ AlgebraicGeometry.Spec.map e.hom
     proper := inferInstance
     flat := inferInstance
     finitePresentation := by
@@ -395,15 +397,15 @@ def ofLimit (X : Scheme.{u}) (f : X ⟶ Spec (limit (ringSystem ξ))) [IsProper 
     relativelyAmple := (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple _ _).mpr hL
     j := j
     isPullback := fun n => by
-      refine (hj n).of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) (Scheme.Spec.mapIso e.op) ?_ ?_
+      refine (hj n).of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) (AlgebraicGeometry.Scheme.Spec.mapIso e.op) ?_ ?_
         ?_ ?_
       · simp
       · simp
       · simp
       · simp only [Iso.refl_hom, Category.id_comp, Functor.mapIso_hom, Iso.op_hom,
-          Scheme.Spec_map, Quiver.Hom.unop_op]
-        exact (Spec.map_comp e.hom (limit.π (ringSystem ξ) (op n))).symm.trans
-          (congrArg Spec.map
+          AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op]
+        exact (AlgebraicGeometry.Spec.map_comp e.hom (limit.π (ringSystem ξ) (op n))).symm.trans
+          (congrArg AlgebraicGeometry.Spec.map
             ((ringSystemIsLimit ξ).conePointUniqueUpToIso_hom_comp (limit.isLimit _) (op n)))
     transition_j := transition_j
     ψ := ψ
@@ -419,15 +421,15 @@ theorem isEffective_of_algebraization (a : Algebraization ξ) :
 
 /-- Two isomorphisms out of the pullbacks of a module along equal morphisms are heterogeneously
 equal once they agree through the identification of the two pullbacks. -/
-theorem heq_of_pullbackCongr_hom_app_comp {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g)
-    {L : Y.Modules} {M : X.Modules} (α : (Scheme.Modules.pullback f).obj L ≅ M)
-    (β : (Scheme.Modules.pullback g).obj L ≅ M)
-    (hαβ : (Scheme.Modules.pullbackCongr h).hom.app L ≫ β.hom = α.hom) : α ≍ β := by
+theorem heq_of_pullbackCongr_hom_app_comp {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g)
+    {L : Y.Modules} {M : X.Modules} (α : (AlgebraicGeometry.Scheme.Modules.pullback f).obj L ≅ M)
+    (β : (AlgebraicGeometry.Scheme.Modules.pullback g).obj L ≅ M)
+    (hαβ : (AlgebraicGeometry.Scheme.Modules.pullbackCongr h).hom.app L ≫ β.hom = α.hom) : α ≍ β := by
   subst h
   have : α = β := by
     ext1
     rw [← hαβ]
-    simp [Scheme.Modules.pullbackCongr]
+    simp [AlgebraicGeometry.Scheme.Modules.pullbackCongr]
   rw [this]
 
 /-- **Every formal object of `𝒫olarized` has an algebraization**, by Stacks 0D4T applied to its
@@ -444,13 +446,13 @@ theorem nonempty_algebraization : Nonempty (Algebraization ξ) := by
       (finitePresentation_levelToTruncation ξ) (isAmple_level_zero ξ)
   have := hproper
   have := hflat
-  let ψ : ∀ n, (Scheme.Modules.pullback (j n)).obj ℒ ≅ (ξ.level n).lineBundle :=
+  let ψ : ∀ n, (AlgebraicGeometry.Scheme.Modules.pullback (j n)).obj ℒ ≅ (ξ.level n).lineBundle :=
     fun n => @asIso _ _ _ _ (e n) (hiso n)
   refine ⟨Algebraization.ofLimit Y g hfp ℒ hample j hpb hj ψ fun n => ?_⟩
   refine heq_of_pullbackCongr_hom_app_comp (hj n) _ _ ?_
-  change (Scheme.Modules.pullbackCongr (hj n)).hom.app ℒ ≫ e n =
-    (Scheme.Modules.pullbackComp _ _).inv.app ℒ ≫
-      (Scheme.Modules.pullback (ξ.transition n).totalMap).map (e (n + 1)) ≫
+  change (AlgebraicGeometry.Scheme.Modules.pullbackCongr (hj n)).hom.app ℒ ≫ e n =
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).inv.app ℒ ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (ξ.transition n).totalMap).map (e (n + 1)) ≫
         (ξ.transition n).lineBundleIso.hom
   rw [← hcompat n, ← Category.assoc, ← NatTrans.comp_app, Iso.inv_hom_id, NatTrans.id_app,
     Category.id_comp]
@@ -463,6 +465,7 @@ theorem isEffective : FormalObject.IsEffective B S hS (polarizedSliceProjection 
 end AlgebraicGeometry.PolarizedFormal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open PolarizedFormal
 
@@ -472,7 +475,7 @@ restrictions to the infinitesimal thickenings `Spec(R / 𝔪^{n+1})` of a polari
 complete local base `Spec R`. -/
 @[stacks 0D4U]
 theorem polarizedFormalObject_isEffective (B : BigFppfSite.{u})
-    (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
+    (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
     (ξ : FormalObject B _ hZ (polarizedSliceProjection B hZ (isTerminal_obj_specULiftZ B hZ))) :
     FormalObject.IsEffective B _ hZ (polarizedSliceProjection B hZ (isTerminal_obj_specULiftZ B hZ))
       (polarizedProjection_isFiberedInGroupoids_unconditional.sliceAtTerminal
@@ -482,3 +485,4 @@ theorem polarizedFormalObject_isEffective (B : BigFppfSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -45,15 +45,17 @@ is cartesian, so `δ` is a closed immersion, and `Δ_{Y/S}` factors through the 
 * [Stacks Project, Lemma 48.28.11 (Tag 0E30)](https://stacks.math.columbia.edu/tag/0E30)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y S : Scheme.{u}} {g : X ⟶ S} {f : Y ⟶ X}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S} {f : Y ⟶ X}
 
 /-- A square stays cartesian when its two maps into the corner are both followed by the same
 monomorphism, read backwards. -/
@@ -82,9 +84,9 @@ theorem isPullback_compMap :
   pullback_map_diagonal_isPullback f f g
 
 /-- The map `j : Y ×_X Y ⟶ Y ×_S Y` is an immersion. -/
-instance : IsImmersion (compMap g f) :=
-  MorphismProperty.of_isPullback (P := @IsImmersion) (isPullback_compMap g f)
-    (inferInstance : IsImmersion (pullback.diagonal g))
+instance : AlgebraicGeometry.IsImmersion (compMap g f) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsImmersion) (isPullback_compMap g f)
+    (inferInstance : AlgebraicGeometry.IsImmersion (pullback.diagonal g))
 
 /-- `Δ_{Y/S} = j ∘ Δ_{Y/X}`. -/
 theorem diagonal_comp_compMap :
@@ -96,9 +98,9 @@ theorem diagonal_comp_compMap :
       pullback.diagonal_snd]
 
 /-- If `f` is flat, then so is `f × f : Y ×_S Y ⟶ X ×_S X`. -/
-theorem flat_prodMap [Flat f] : Flat (prodMap g f) :=
-  MorphismProperty.pullbackMap (P := @Flat) (inferInstanceAs (Flat f))
-    (inferInstanceAs (Flat f)) rfl rfl
+theorem flat_prodMap [AlgebraicGeometry.Flat f] : AlgebraicGeometry.Flat (prodMap g f) :=
+  MorphismProperty.pullbackMap (P := @AlgebraicGeometry.Flat) (inferInstanceAs (AlgebraicGeometry.Flat f))
+    (inferInstanceAs (AlgebraicGeometry.Flat f)) rfl rfl
 
 variable {g f} (Dg : DiagonalOpen g) (Df : DiagonalOpen f)
 
@@ -110,16 +112,16 @@ abbrev compBase : (pullback (f ≫ g) (f ≫ g)).Opens := prodMap g f ⁻¹ᵁ D
 /-- The preimage of `(f × f)⁻¹(W)` under `j : Y ×_X Y ⟶ Y ×_S Y` is all of `Y ×_X Y`. -/
 theorem compMap_preimage_compBase : compMap g f ⁻¹ᵁ Dg.compBase = ⊤ := by
   ext x
-  simp only [Opens.map_coe, Hom.coe_opensRange, Set.mem_preimage, Opens.coe_top, Set.mem_univ,
+  simp only [Opens.map_coe, AlgebraicGeometry.Scheme.Hom.coe_opensRange, Set.mem_preimage, Opens.coe_top, Set.mem_univ,
     iff_true]
   refine ⟨Dg.diag.base ((pullback.fst f f ≫ f).base x), ?_⟩
-  rw [← Scheme.Hom.comp_apply, Dg.fac, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Dg.fac, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     (isPullback_compMap g f).w]
 
 /-- There is an open of `Y ×_S Y` whose preimage under `j : Y ×_X Y ⟶ Y ×_S Y` is `V`. -/
 theorem exists_open_preimage_eq :
     ∃ U : (pullback (f ≫ g) (f ≫ g)).Opens, compMap g f ⁻¹ᵁ U = Df.ι.opensRange := by
-  obtain ⟨t, ht, hts⟩ := (Scheme.Hom.isEmbedding (compMap g f)).isInducing.isOpen_iff.1
+  obtain ⟨t, ht, hts⟩ := (AlgebraicGeometry.Scheme.Hom.isEmbedding (compMap g f)).isInducing.isOpen_iff.1
     Df.ι.opensRange.is_open'
   exact ⟨⟨t, ht⟩, Opens.ext hts⟩
 
@@ -130,7 +132,7 @@ def compOpen : (pullback (f ≫ g) (f ≫ g)).Opens :=
 
 /-- The preimage of `W'` under `j : Y ×_X Y ⟶ Y ×_S Y` is `V`. -/
 theorem compMap_preimage_compOpen : compMap g f ⁻¹ᵁ Dg.compOpen Df = Df.ι.opensRange := by
-  rw [compOpen, Scheme.Hom.preimage_inf, compMap_preimage_compBase, inf_top_eq]
+  rw [compOpen, AlgebraicGeometry.Scheme.Hom.preimage_inf, compMap_preimage_compBase, inf_top_eq]
   exact (exists_open_preimage_eq Df (g := g)).choose_spec
 
 /-- The open `W'` is contained in `(f × f)⁻¹(W)`. -/
@@ -140,20 +142,20 @@ theorem compOpen_le_compBase : Dg.compOpen Df ≤ Dg.compBase := inf_le_right
 theorem range_compMap_le : Set.range (Df.ι ≫ compMap g f).base ⊆
     Set.range (Dg.compOpen Df).ι.base := by
   rintro _ ⟨x, rfl⟩
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   have : Df.ι.base x ∈ compMap g f ⁻¹ᵁ Dg.compOpen Df := by
     rw [compMap_preimage_compOpen]; exact ⟨x, rfl⟩
   simpa using this
 
 /-- The closed immersion `δ : V ⟶ W'`. -/
 def compδ : Df.W ⟶ (Dg.compOpen Df).toScheme :=
-  IsOpenImmersion.lift (Dg.compOpen Df).ι (Df.ι ≫ compMap g f) (Dg.range_compMap_le Df)
+  AlgebraicGeometry.IsOpenImmersion.lift (Dg.compOpen Df).ι (Df.ι ≫ compMap g f) (Dg.range_compMap_le Df)
 
 /-- The map `δ : V ⟶ W'` followed by the inclusion of `W'` is the inclusion of `V` followed by
 `j : Y ×_X Y ⟶ Y ×_S Y`. -/
 @[reassoc (attr := simp)]
 theorem compδ_ι : Dg.compδ Df ≫ (Dg.compOpen Df).ι = Df.ι ≫ compMap g f :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The image of `W'` under `f × f : Y ×_S Y ⟶ X ×_S X` is contained in `W`. -/
 theorem range_compProd_le : Set.range ((Dg.compOpen Df).ι ≫ prodMap g f).base ⊆
@@ -164,13 +166,13 @@ theorem range_compProd_le : Set.range ((Dg.compOpen Df).ι ≫ prodMap g f).base
 
 /-- The map `f × f : W' ⟶ W`. -/
 def compProd : (Dg.compOpen Df).toScheme ⟶ Dg.W :=
-  IsOpenImmersion.lift Dg.ι ((Dg.compOpen Df).ι ≫ prodMap g f) (Dg.range_compProd_le Df)
+  AlgebraicGeometry.IsOpenImmersion.lift Dg.ι ((Dg.compOpen Df).ι ≫ prodMap g f) (Dg.range_compProd_le Df)
 
 /-- The map `f × f : W' ⟶ W` followed by the inclusion of `W` is the inclusion of `W'` followed by
 `f × f : Y ×_S Y ⟶ X ×_S X`. -/
 @[reassoc (attr := simp)]
 theorem compProd_ι : Dg.compProd Df ≫ Dg.ι = (Dg.compOpen Df).ι ≫ prodMap g f :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The map `m : V ⟶ X`. -/
 abbrev compBaseMap : Df.W ⟶ X := Df.ι ≫ pullback.fst f f ≫ f
@@ -179,25 +181,25 @@ abbrev compBaseMap : Df.W ⟶ X := Df.ι ≫ pullback.fst f f ≫ f
 theorem isPullback_compδ :
     IsPullback Df.compBaseMap (Dg.compδ Df) Dg.diag (Dg.compProd Df) := by
   have h₁ : IsPullback (Dg.compδ Df) Df.ι (Dg.compOpen Df).ι (compMap g f) :=
-    IsOpenImmersion.isPullback _ _ _ _ (by simp) (by
-      rw [Scheme.Opens.opensRange_ι]; exact Dg.compMap_preimage_compOpen Df)
+    AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (by simp) (by
+      rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]; exact Dg.compMap_preimage_compOpen Df)
   have h₂ := h₁.flip.paste_horiz (isPullback_compMap g f)
   refine isPullback_of_postcomp_mono Dg.ι ?_
   rw [Dg.fac, compProd_ι]
   exact h₂
 
 /-- The map `δ : V ⟶ W'` is a closed immersion. -/
-instance : IsClosedImmersion (Dg.compδ Df) :=
-  MorphismProperty.of_isPullback (P := @IsClosedImmersion) (Dg.isPullback_compδ Df)
-    (inferInstance : IsClosedImmersion Dg.diag)
+instance : AlgebraicGeometry.IsClosedImmersion (Dg.compδ Df) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion) (Dg.isPullback_compδ Df)
+    (inferInstance : AlgebraicGeometry.IsClosedImmersion Dg.diag)
 
 /-- If `f` is flat, then so is `f × f : W' ⟶ W`. -/
-theorem flat_compProd [Flat f] : Flat (Dg.compProd Df) := by
-  have : Flat (prodMap g f) := flat_prodMap g f
-  have hc : Flat (Dg.compProd Df ≫ Dg.ι) := by
-    rw [compProd_ι]; exact MorphismProperty.comp_mem @Flat _ _ inferInstance this
+theorem flat_compProd [AlgebraicGeometry.Flat f] : AlgebraicGeometry.Flat (Dg.compProd Df) := by
+  have : AlgebraicGeometry.Flat (prodMap g f) := flat_prodMap g f
+  have hc : AlgebraicGeometry.Flat (Dg.compProd Df ≫ Dg.ι) := by
+    rw [compProd_ι]; exact MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _ inferInstance this
   exact (MorphismProperty.IsStableUnderBaseChange.hasOfPostcompProperty_monomorphisms
-    (P := @Flat.{u})).of_postcomp _ Dg.ι (show Mono Dg.ι from inferInstance) hc
+    (P := @AlgebraicGeometry.Flat.{u})).of_postcomp _ Dg.ι (show Mono Dg.ι from inferInstance) hc
 
 /-- **The diagonal open of a composite**: `W' ⊆ Y ×_S Y`, through which `Δ_{Y/S}` factors as the
 closed immersion `δ ∘ Δ' : Y ⟶ W'`. -/
@@ -225,3 +227,4 @@ theorem comp_proj_comp : (Dg.comp Df).proj ≫ f = Dg.compProd Df ≫ Dg.proj :=
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

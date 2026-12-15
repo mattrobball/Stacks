@@ -28,7 +28,7 @@ of modules with sections in `w`.
 -/
 
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry Opposite
 universe u v w
 namespace Stacks.Cohomology.Torsors.Generators
 

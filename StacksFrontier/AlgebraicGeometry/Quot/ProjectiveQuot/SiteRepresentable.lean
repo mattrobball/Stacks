@@ -28,37 +28,39 @@ by this object, which is an algebraic space (Stacks 025Z) proper over the base.
   over `Spec ℤ` has a small model which is an algebraic space proper over the base.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Every morphism of schemes from a scheme proper over the terminal scheme to `Spec ℤ` is
 proper: it is the morphism to the terminal scheme followed by the isomorphism of the terminal
 scheme with `Spec ℤ`. -/
-theorem isProper_of_isProper_terminal_from {X : Scheme.{u}} (hX : IsProper (terminal.from X))
-    (g : X ⟶ integerBase.{u}) : IsProper g := by
-  let e : (⊤_ Scheme.{u}) ≅ integerBase.{u} :=
-    terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal
-  obtain rfl : terminal.from X ≫ e.hom = g := specULiftZIsTerminal.hom_ext _ _
-  exact MorphismProperty.comp_mem @IsProper (terminal.from X) e.hom hX inferInstance
+theorem isProper_of_isProper_terminal_from {X : AlgebraicGeometry.Scheme.{u}} (hX : AlgebraicGeometry.IsProper (terminal.from X))
+    (g : X ⟶ integerBase.{u}) : AlgebraicGeometry.IsProper g := by
+  let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ integerBase.{u} :=
+    terminalIsTerminal.uniqueUpToIso AlgebraicGeometry.specULiftZIsTerminal
+  obtain rfl : terminal.from X ≫ e.hom = g := AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.IsProper (terminal.from X) e.hom hX inferInstance
 
 /-- A scheme proper over the terminal scheme is contained in every big fppf site: it is of
 finite type and quasi-compact over `Spec ℤ`, which the site contains. -/
-theorem contains_of_isProper_terminal_from (B : BigFppfSite.{u}) {X : Scheme.{u}}
-    (hX : IsProper (terminal.from X)) : B.Contains X := by
+theorem contains_of_isProper_terminal_from (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
+    (hX : AlgebraicGeometry.IsProper (terminal.from X)) : B.Contains X := by
   let ν : X ⟶ (BigFppfOver.toScheme B integerBase B.contains_integerBase).obj (siteBase B) :=
-    specULiftZIsTerminal.from X
+    AlgebraicGeometry.specULiftZIsTerminal.from X
   have := isProper_of_isProper_terminal_from hX ν
   exact Space.contains_of_locallyOfFiniteType_of_quasiCompact B integerBase
     B.contains_integerBase ν
 
 /-- The morphisms in the big fppf site over `Spec ℤ` from an object `T` to a scheme `X` of the
 site are the morphisms of schemes from the underlying scheme of `T` to `X`. -/
-def homOfSchemeEquiv {B : BigFppfSite.{u}} {X : Scheme.{u}} (hX : B.Contains X)
+def homOfSchemeEquiv {B : BigFppfSite.{u}} {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
     (T : BigFppfOver B integerBase B.contains_integerBase) :
     (T ⟶ CurveFamily.ofScheme X hX) ≃
       ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj T ⟶ X) where
@@ -69,7 +71,7 @@ def homOfSchemeEquiv {B : BigFppfSite.{u}} {X : Scheme.{u}} (hX : B.Contains X)
 
 /-- The presheaf represented on the big fppf site over `Spec ℤ` by a scheme `X` of the site is
 the restriction to the site of the presheaf represented by `X` on all schemes. -/
-def yonedaOfSchemeIso {B : BigFppfSite.{u}} {X : Scheme.{u}} (hX : B.Contains X) :
+def yonedaOfSchemeIso {B : BigFppfSite.{u}} {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) :
     yoneda.obj (CurveFamily.ofScheme (hZ := B.contains_integerBase) X hX) ≅
       (BigFppfOver.toScheme B integerBase B.contains_integerBase).op ⋙ yoneda.obj X :=
   NatIso.ofComponents (fun T ↦ (homOfSchemeEquiv hX T.unop).toIso) fun f ↦ by
@@ -83,9 +85,9 @@ represented by a scheme `X` proper over the terminal scheme `Spec ℤ`.  Then `Q
 represented on the site by `X` itself. -/
 theorem exists_model_isAlgebraicSpace_isProper_of_iso (B : BigFppfSite.{u})
     (Q : (BigFppfOver B integerBase B.contains_integerBase)ᵒᵖ ⥤ Type (u + 1))
-    (F : Scheme.{u}ᵒᵖ ⥤ Type (u + 1))
+    (F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type (u + 1))
     (e : Q ≅ (BigFppfOver.toScheme B integerBase B.contains_integerBase).op ⋙ F)
-    (hrep : ∃ X : Scheme.{u}, IsProper (terminal.from X) ∧
+    (hrep : ∃ X : AlgebraicGeometry.Scheme.{u}, AlgebraicGeometry.IsProper (terminal.from X) ∧
       Nonempty (F ≅ yoneda.obj X ⋙ uliftFunctor.{u + 1})) :
     ∃ (M : (BigFppfOver B integerBase B.contains_integerBase)ᵒᵖ ⥤ Type u)
       (_ : M ⋙ uliftFunctor.{u + 1} ≅ Q),
@@ -108,3 +110,4 @@ theorem exists_model_isAlgebraicSpace_isProper_of_iso (B : BigFppfSite.{u})
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

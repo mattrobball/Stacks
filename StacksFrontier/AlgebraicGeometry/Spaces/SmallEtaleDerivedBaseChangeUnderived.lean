@@ -45,6 +45,7 @@ is invertible, so is the derived one, at every object.
   derived one.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
@@ -55,19 +56,20 @@ attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_ad
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward pullbackMapHomotopy
   pushforwardOnHomotopy sourceQuasiIso pushforwardMapHomotopy pullbackAdjPushforwardMapHomotopy)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Comparisons
 
@@ -411,3 +413,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

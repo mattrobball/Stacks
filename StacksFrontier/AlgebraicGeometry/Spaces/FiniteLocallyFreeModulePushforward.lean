@@ -29,15 +29,17 @@ Let `f : X ⟶ Y` be a finite locally free morphism of algebraic spaces over a s
 * [Stacks Project, Tag 03ZV](https://stacks.math.columbia.edu/tag/03ZV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **An affine chart above an affine chart, with bijective counit.**  For an affine `f : X ⟶ Y`
@@ -45,11 +47,11 @@ and an affine étale chart `V` of `Y` there is an affine étale chart `W` of `X`
 `W ⟶ V` over `f` whose cartesian form `W ⟶ V ×_Y X` is an isomorphism and over which the
 canonical map `(f_*F)(V) ⟶ F(W)` is bijective for every `𝒪_X`-module `F`. -/
 theorem exists_affine_chartDiagram_isIso_chartLift_bijective (f : X ⟶ Y)
-    (hf : IsAffineHom B S hS f.hom) (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V)) :
+    (hf : IsAffineHom B S hS f.hom) (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     ∃ (W : SmallEtale B S hS X.obj)
       (b : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
       (hb : W.obj.hom ≫ f.hom = yoneda.map b ≫ V.obj.hom),
-      IsAffine (chartScheme W) ∧ IsIso (chartLift B S hS f ⟨W, V, b, hb⟩) ∧
+      AlgebraicGeometry.IsAffine (chartScheme W) ∧ IsIso (chartLift B S hS f ⟨W, V, b, hb⟩) ∧
       ∀ F : Modules.{u, u} B S hS X.obj X.property,
         Function.Bijective (modulePushforwardCounitApp B S hS f F ⟨W, V, b, hb⟩) := by
   obtain ⟨W, b, hb, hWa, hiso⟩ := exists_affine_chart_isIso_chartLift f hf V hV
@@ -75,7 +77,7 @@ whose counit `(f_*𝒪_X)(V) ⟶ 𝒪_X(W)` is bijective, `𝒪_X(W)` is a finit
 `𝒪_Y(V)`-algebra under pullback of functions. -/
 theorem module_finite_projective_chartRing_of_isFiniteLocallyFree (f : X ⟶ Y)
     (hf : IsFiniteLocallyFree B S hS f) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hV : IsAffine (chartScheme d.V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (hbij : Function.Bijective (modulePushforwardCounitApp B S hS f
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O)) d)) :
@@ -123,3 +125,4 @@ theorem isFiniteLocallyFreeOnSite_modulePushforward_of_isFiniteLocallyFree (f : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,15 +38,17 @@ stack is an equivalence, by
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) {x : 𝒳.val.val.obj} {R : Type u} [CommRing R]
-  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R))
+  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
 
 /-- The pullback of quasi-coherent modules to a point over `Spec R` commutes with colimits. -/
 theorem preservesColimitsOfSize_pointPullback :
@@ -80,10 +82,11 @@ symmetric monoidal categories. -/
 theorem isEquivalence_pointPullback_schemeSliceStack (U : BigFppfOver B S hS)
     (e : (BigFppfOver.toScheme B S hS).obj
       ((schemeSliceStack.{u, w} B S hS U).val.val.p.obj (Over.mk (𝟙 U.left))) ≅
-        Spec (CommRingCat.of R)) :
+        AlgebraicGeometry.Spec (CommRingCat.of R)) :
     (pointPullback B S hS (schemeSliceStack.{u, w} B S hS U) (Over.mk (𝟙 U.left))
       e).IsEquivalence :=
   isEquivalence_pointPullback_of_isTerminal B S hS (schemeSliceStack.{u, w} B S hS U) e
     Over.mkIdTerminal
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

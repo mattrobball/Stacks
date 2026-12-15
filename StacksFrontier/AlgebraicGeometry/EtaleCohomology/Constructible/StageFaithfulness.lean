@@ -69,17 +69,19 @@ assertions reduce in the source to Tag 09Y9 and Theorem Tag 09YQ.
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Stalk
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Surjectivity of the map induced on a geometric stalk by a morphism of sheaves of sets does
 not depend on the geometric point chosen above a given point of the scheme. -/
@@ -190,7 +192,7 @@ variable (B : BigEtaleSite.{u}) {I : Type u} [Preorder I] [IsDirected I (· ≤ 
 over an inverse system of quasi-compact, quasi-separated schemes with affine transition morphisms
 inside a big étale site, read as a directed inverse system of schemes with a chosen index. -/
 public def descentSituationOfBigEtaleCone (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) (i : I) :
     DescentSituation.{u, u} I where
@@ -216,7 +218,7 @@ Tag 05F4 the image of a later stage, where Tag 03PU turns the inverse image of t
 an isomorphism. -/
 @[stacks 09YU "clause (1), the faithfulness assertion"]
 public theorem smallEtaleStagesFaithful_isConstructibleSetSheaf (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFaithful B (Type (u + 1)) Dg c hX
@@ -289,3 +291,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

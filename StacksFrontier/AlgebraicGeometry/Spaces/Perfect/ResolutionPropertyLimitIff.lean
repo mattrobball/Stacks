@@ -45,16 +45,18 @@ Noetherian case by absolute Noetherian approximation.
 * [Stacks Project, Tag 0GV1](https://stacks.math.columbia.edu/tag/0GV1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (hSize : #I < B.cutoff.ord.cof)
@@ -98,3 +100,4 @@ theorem hasResolutionProperty_limitAlgebraicSpace_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,26 +33,28 @@ glueing is the affine case of Stacks 0AF4.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_formalGlueingSpacesAffineCaseTriple
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- A pullback of presheaves on the big fppf site, found directly from `HasPullbacks`. -/
 local instance (priority := high) hasPullback_presheaf_formalGlueingSpacesAffineCaseTriple
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS) (G : (affineLegs D).FullSubcategory)
 
 /-- The space `U'` of a glueing triple. -/
@@ -113,8 +115,9 @@ abbrev moduleTripleOfAffineLegs : D.moduleGlueingData :=
       (modulePullbackPushforwardUnitIso (D.isPullback_affLegVY G) G.property.2.2).inv⟩,
     ⟨inferInstance,
       isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS _ G.property.1 _
-        (SheafOfModules.isQuasicoherentOnSite_unit _),
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _),
       isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS _ G.property.2.2 _
-        (SheafOfModules.isQuasicoherentOnSite_unit _)⟩⟩
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _)⟩⟩
 
 end AlgebraicGeometry.Space.FormalGlueingSituation
+end Stacks

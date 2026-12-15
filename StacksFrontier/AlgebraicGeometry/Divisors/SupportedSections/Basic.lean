@@ -64,12 +64,13 @@ of `g ^ n`, which kills the restricted section.
 * [Stacks Project, Tag 084L](https://stacks.math.columbia.edu/tag/084L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.Scheme.Modules
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
 
@@ -173,9 +174,9 @@ theorem mem_supportedSectionsSubmodule_iff_exists_pow_le_annihilator {X : Scheme
     {I : Ideal Γ(X, U)} (hIfg : I.FG)
     (hI : Z ∩ (U : Set X) = X.zeroLocus (U := U) (I : Set Γ(X, U)) ∩ (U : Set X))
     (s : Γ(F, U)) :
-    s ∈ (supportedSectionsSubmodule Z F).toSubmodule.obj (op U) ↔
+    s ∈ (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U) ↔
       ∃ n : ℕ, ∀ a ∈ I ^ n, a • s = 0 := by
-  rw [mem_supportedSectionsSubmodule_iff]
+  rw [AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff]
   constructor
   · intro hs
     set J : Ideal Γ(X, U) := LinearMap.ker (LinearMap.toSpanSingleton Γ(X, U) Γ(F, U) s) with hJ
@@ -216,3 +217,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

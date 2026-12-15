@@ -52,7 +52,7 @@ universe t v' u' v u
 
 namespace Stacks.Descent
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 section General
 

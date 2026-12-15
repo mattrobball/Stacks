@@ -48,17 +48,19 @@ being an effective Cartier divisor, are not proved here.
 * [Stacks Project, Tag 056S](https://stacks.math.columbia.edu/tag/056S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace IsCurve
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
 
 /-- **The local ring of a smooth curve at a non-generic point is a discrete valuation ring.** Let
 `k` be a field, let `X` be a curve over `k` which is smooth over `k`, and let `x` be a point of
@@ -70,12 +72,12 @@ ring. -/
 @[ega "II 7.1.6" "special case", ega "IV 21.9.8" "special case", sga "7 IX 3.2.1" "special case"]
 public theorem isDiscreteValuationRing_stalk {x : X} (hx : x ≠ genericPoint X) :
     IsDiscreteValuationRing (X.presheaf.stalk x) := by
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hdim : ringKrullDim (X.presheaf.stalk x) = 1 := by
-    rw [ringKrullDim_stalk_eq_coheight]
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
     exact_mod_cast IsCurve.coheight_eq_one f hx
   exact ((isDiscreteValuationRing_tfae_of_ringKrullDim_eq_one _ hdim).out 1 3).mp
-    (isRegularLocalRing_stalk_of_smooth_over_field f x)
+    (Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field f x)
 
 /-- **The local ring of a smooth curve at a closed point is a discrete valuation ring.** This is
 the implication (6) ⟹ (3) of [Stacks, Tag 0B8Y], read off the equivalence of its items (1) and
@@ -84,10 +86,11 @@ the implication (6) ⟹ (3) of [Stacks, Tag 0B8Y], read off the equivalence of i
 public theorem isDiscreteValuationRing_stalk_of_isClosed {x : X}
     (hx : IsClosed ({x} : Set X)) : IsDiscreteValuationRing (X.presheaf.stalk x) :=
   ((isDiscreteValuationRing_stalk_tfae_of_isCurve k f hx).out 1 3).mp
-    (isRegularLocalRing_stalk_of_smooth_over_field f x)
+    (Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field f x)
 
 end IsCurve
 
 end AlgebraicGeometry
 
 end
+end Stacks

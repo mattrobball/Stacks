@@ -45,6 +45,7 @@ the `T`-terms, and the boundary map `δ`.
 * [Stacks Project, Tag 06L5](https://stacks.math.columbia.edu/tag/06L5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -52,7 +53,7 @@ namespace Deformation
 /-! ### Classes in the associated functor -/
 
 section ClassOf
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v u₁ v₁
 
 variable {C : Type u} [Category.{v} C] (𝓕 : BasedCategory.{v₁, u₁} C)
@@ -75,7 +76,7 @@ end ClassOf
 /-! ### Functoriality of the tangent-space lift -/
 
 section TangentFunctoriality
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -232,7 +233,7 @@ end TangentFunctoriality
 /-! ### Functoriality of infinitesimal automorphisms, with the projections compared -/
 
 section InfinitesimalFunctoriality
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -301,7 +302,7 @@ end InfinitesimalFunctoriality
 /-! ### Composition of the induced `Inf`-linear map, with the projections compared -/
 
 section InfinitesimalFunctorialityComp
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -335,7 +336,7 @@ end InfinitesimalFunctorialityComp
 /-! ### The square-zero extension read on the nose in `𝒞_Λ` -/
 
 section Cross
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -392,7 +393,7 @@ end Cross
 /-! ### The boundary map of the six-term sequence -/
 
 section Boundary
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -535,7 +536,7 @@ public noncomputable def boundaryObject
     (PF : ChosenPushforwardsAt pF (f.obj y₀)) (hcofF : IsCofiberedInGroupoids pF)
     (M : FGModuleCat.{max v w} k)
     (α : Aut (PF.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) M))) :
-    TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g where
+    CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g where
   base := (squareZeroExtensionArtinian.{u, w, max v w} Λ k).obj M
   x := (PH.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) M)).val
   y := (PG.obj (squareZeroCrossUnder.{u, v, w} ((g ⋙ pF).obj z₀) M)).val
@@ -566,11 +567,11 @@ public noncomputable def boundaryClass
     (PH : ChosenPushforwardsAt (f ⋙ pF) y₀) (PG : ChosenPushforwardsAt (g ⋙ pF) z₀)
     (PF : ChosenPushforwardsAt pF (f.obj y₀)) (hcofF : IsCofiberedInGroupoids pF)
     (hcofW : IsCofiberedInGroupoids
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g))
     (M : FGModuleCat.{max v w} k)
     (α : Aut (PF.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) M))) :
     (isomorphismClasses (BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hcofW).obj
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hcofW).obj
       ((squareZeroExtensionArtinian.{u, w, max v w} Λ k).obj M) :=
   classOf _ hcofW ⟨boundaryObject.{u, v, w} f g hzy hcmp PH PG PF hcofF M α, rfl⟩
 
@@ -585,14 +586,14 @@ public noncomputable def boundaryFun
     (PF : ChosenPushforwardsAt pF (f.obj y₀)) (hcofF : IsCofiberedInGroupoids pF)
     (hpreW : IsPredeformationCategory.{u, v, w}
       (BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)).p)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)).p)
     (hS2W : SchlessingerConditionS2 (Functor.Elements.π (isomorphismClasses
       (BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hpreW.cofibered)))
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)) hpreW.cofibered)))
     (M : FGModuleCat.{max v w} k)
     (α : Aut (PF.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) M))) :
     ↥((associatedTangentSpaceModuleStructure.{u, v, w} (BasedCategory.ofFunctor
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g))
         hpreW hS2W).functor.obj M) :=
   cast (associatedTangentLift_carrier.{u, v, w} _ hpreW hS2W M).symm
     (boundaryClass.{u, v, w} f g hzy hcmp PH PG PF hcofF hpreW.cofibered M α)
@@ -603,3 +604,4 @@ end Deformation
 
 end
 
+end Stacks

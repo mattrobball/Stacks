@@ -63,15 +63,17 @@ conclusions of `AlgebraicGeometry.IsAlgebraicSpace.exists_affine_coproduct_atlas
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine étale chart through a prescribed point.** Every point of an algebraic space
 over `S` lies in the image on points of an étale morphism from an object of the big fppf site
@@ -86,8 +88,8 @@ arbitrary algebraic space and only a chart at the chosen point `y` of it is want
 theorem exists_affine_etale_chart_at_point (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (x : points B S hS F) :
     ∃ (W : BigFppfOver B S hS) (b : yoneda.obj W ⟶ F),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
       ∃ w : points B S hS (yoneda.obj W),
         pointsMap B S hS (yoneda.obj W) b w = x := by
@@ -109,3 +111,4 @@ theorem exists_affine_etale_chart_at_point (F : (BigFppfOver B S hS)ᵒᵖ ⥤ T
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,17 +61,19 @@ than finiteness over a neighbourhood of each point.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Finiteness
 
 /-- A birational morphism of integral schemes sends the generic point to the generic point. -/
-private theorem map_genericPoint_of_isBirational {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] (f : X ⟶ Y) (hf : IsBirational f) : f (genericPoint X) = genericPoint Y := by
+private theorem map_genericPoint_of_isBirational {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) (hf : IsBirational f) : f (genericPoint X) = genericPoint Y := by
   simpa only [genericPoints_eq_singleton, Set.mem_singleton_iff] using
     hf.bijOn.1 (show genericPoint X ∈ genericPoints X by simp [genericPoints_eq_singleton])
 
@@ -95,8 +97,8 @@ because it is an integrally closed Noetherian local domain of dimension at most 
 its field of fractions. The local ring of the source maps to `K` as well, compatibly, so the
 local subring of `K` it cuts out dominates the one cut out by `A`; valuation subrings are maximal
 for domination, so the two agree. -/
-private theorem isIso_stalkMap_of_isBirational_of_isNormal {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] [IsLocallyNoetherian Y] [IsNormal Y] (f : X ⟶ Y) (hf : IsBirational f)
+private theorem isIso_stalkMap_of_isBirational_of_isNormal {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y] [IsNormal Y] (f : X ⟶ Y) (hf : IsBirational f)
     (hY : topologicalKrullDim Y ≤ (1 : ℕ)) (x : X) : IsIso (f.stalkMap x) := by
   have hηX : genericPoint X ∈ genericPoints X := by simp [genericPoints_eq_singleton]
   have hη : f (genericPoint X) = genericPoint Y := map_genericPoint_of_isBirational f hf
@@ -124,7 +126,7 @@ private theorem isIso_stalkMap_of_isBirational_of_isNormal {X Y : Scheme.{u}} [I
     exact h₂.comp h₁
   have hcomm : g.hom.comp (f.stalkMap x).hom =
       algebraMap (Y.presheaf.stalk (f x)) Y.functionField := by
-    have hnat := Scheme.Hom.stalkSpecializes_stalkMap f (genericPoint X) x hspec
+    have hnat := AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap f (genericPoint X) x hspec
     have hsq : f.stalkMap x ≫ g = Y.presheaf.stalkSpecializes hspecY := by
       rw [show f.stalkMap x ≫ g =
         (f.stalkMap x ≫ X.presheaf.stalkSpecializes hspec) ≫
@@ -146,17 +148,17 @@ one is finite.
 This stands in for the finiteness criterion of [Stacks Project, Tag 0AB7]; delete it when that
 tag lands. -/
 private theorem isFinite_of_isProper_of_isBirational_of_topologicalKrullDim_le_one
-    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian Y] [IsNormal Y]
-    (f : X ⟶ Y) [IsProper f] (hf : IsBirational f)
-    (hY : topologicalKrullDim Y ≤ (1 : ℕ)) : IsFinite f := by
-  have : LocallyQuasiFinite f := by
-    rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y] [IsNormal Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (hf : IsBirational f)
+    (hY : topologicalKrullDim Y ≤ (1 : ℕ)) : AlgebraicGeometry.IsFinite f := by
+  have : AlgebraicGeometry.LocallyQuasiFinite f := by
+    rw [← AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus_eq_top_iff]
     refine le_antisymm le_top fun x _ => ?_
-    rw [Scheme.Hom.mem_quasiFiniteLocus]
+    rw [AlgebraicGeometry.Scheme.Hom.mem_quasiFiniteLocus]
     have := isIso_stalkMap_of_isBirational_of_isNormal f hf hY x
     exact RingHom.QuasiFinite.of_finite (RingHom.Finite.of_surjective _
       (ConcreteCategory.bijective_of_isIso (f.stalkMap x)).2)
-  exact IsFinite.of_isProper_of_locallyQuasiFinite f
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite f
 
 end Finiteness
 
@@ -166,10 +168,10 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 omit [IsDiscreteValuationRing R] in
 /-- The map `Spec K ⟶ Spec R` sends the generic point to the generic point. -/
 private theorem genericPoint_specMap_algebraMap :
-    (Spec.map (CommRingCat.ofHom (algebraMap R K)))
-      (genericPoint (Spec (.of K))) = genericPoint (Spec (.of R)) := by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))
+      (genericPoint (AlgebraicGeometry.Spec (.of K))) = genericPoint (AlgebraicGeometry.Spec (.of R)) := by
   apply PrimeSpectrum.ext
-  rw [genericPoint_eq_bot_of_affine, genericPoint_eq_bot_of_affine]
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   change Ideal.comap (algebraMap R K) (⊥ : Ideal K) = ⊥
   ext x
   simp only [Ideal.mem_comap, Ideal.mem_bot]
@@ -178,15 +180,15 @@ private theorem genericPoint_specMap_algebraMap :
 /-- A morphism from an integral scheme to the spectrum of a discrete valuation ring which sends
 the generic point to the generic point is flat: the local rings of the source are torsion-free
 over the local rings of `Spec R`, which are principal. -/
-private theorem flat_of_genericPoint_map {Z : Scheme.{u}} (q : Z ⟶ Spec (.of R)) [IsIntegral Z]
-    (hη : q (genericPoint Z) = genericPoint (Spec (.of R))) : Flat q := by
-  have hdom : IsDominant q :=
+private theorem flat_of_genericPoint_map {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsIntegral Z]
+    (hη : q (genericPoint Z) = genericPoint (AlgebraicGeometry.Spec (.of R))) : AlgebraicGeometry.Flat q := by
+  have hdom : AlgebraicGeometry.IsDominant q :=
     ((tfae_isDominant_of_isIntegral q).out 2 1).mp hη
   have hstalk : ∀ z : Z, Function.Injective (q.stalkMap z) :=
     ((tfae_isDominant_of_isIntegral q).out 1 6).mp hdom
-  rw [Flat.iff_flat_stalkMap]
+  rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
   intro z
-  let A := (Spec (.of R)).presheaf.stalk (q z)
+  let A := (AlgebraicGeometry.Spec (.of R)).presheaf.stalk (q z)
   let B := Z.presheaf.stalk z
   let φ : A →+* B := (q.stalkMap z).hom
   let p := (q z).asIdeal
@@ -239,70 +241,70 @@ private theorem flat_of_genericPoint_map {Z : Scheme.{u}} (q : Z ⟶ Spec (.of R
 
 /-- The structure morphism of a model sends the generic point of the total space to the generic
 point of `Spec R`, because the generic fibre is a dense open subscheme. -/
-private theorem model_genericPoint_map {C X : Scheme.{u}} [IsIntegral C] (p : X ⟶ Spec (.of R))
-    [IsIntegral X] (eX : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
-    p (genericPoint X) = genericPoint (Spec (.of R)) := by
-  let i := Spec.map (CommRingCat.ofHom (algebraMap R K))
+private theorem model_genericPoint_map {C X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral C] (p : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.IsIntegral X] (eX : C ≅ pullback p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
+    p (genericPoint X) = genericPoint (AlgebraicGeometry.Spec (.of R)) := by
+  let i := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))
   let P := pullback p i
   let a := pullback.fst p i
-  have : IsIntegral P := IsIntegral.of_isIso eX.hom
-  have : IsOpenImmersion i := Stacks.Models.genericFiberSpec_isOpenImmersion
-  have : IsOpenImmersion a := inferInstance
+  have : AlgebraicGeometry.IsIntegral P := AlgebraicGeometry.IsIntegral.of_isIso eX.hom
+  have : AlgebraicGeometry.IsOpenImmersion i := Stacks.Models.genericFiberSpec_isOpenImmersion
+  have : AlgebraicGeometry.IsOpenImmersion a := inferInstance
   have hne : (a.opensRange : Set X).Nonempty := by
     obtain ⟨z⟩ := (inferInstance : Nonempty P)
     exact ⟨a z, ⟨z, rfl⟩⟩
   have hdense : Dense (a.opensRange : Set X) :=
     (preirreducibleSpace_iff_open_dense X).mp inferInstance a.opensRange.is_open' hne
-  have ha : IsDominant a := by
-    rw [isDominant_iff, denseRange_iff_closure_range]
+  have ha : AlgebraicGeometry.IsDominant a := by
+    rw [AlgebraicGeometry.isDominant_iff, denseRange_iff_closure_range]
     change Dense (Set.range a) at hdense
     exact dense_iff_closure_eq.mp hdense
   have hηa : a (genericPoint P) = genericPoint X :=
     ((tfae_isDominant_of_isIntegral a).out 1 2).mp ha
   have hcommη : p (a (genericPoint P)) = i (pullback.snd p i (genericPoint P)) :=
-    congrArg (fun g : P ⟶ Spec (.of R) => g (genericPoint P))
+    congrArg (fun g : P ⟶ AlgebraicGeometry.Spec (.of R) => g (genericPoint P))
       (pullback.condition : a ≫ p = pullback.snd p i ≫ i)
-  have hηsnd : pullback.snd p i (genericPoint P) = genericPoint (Spec (.of K)) :=
+  have hηsnd : pullback.snd p i (genericPoint P) = genericPoint (AlgebraicGeometry.Spec (.of K)) :=
     Subsingleton.elim _ _
   rwa [hηa, hηsnd, genericPoint_specMap_algebraMap] at hcommη
 
 /-- **Stacks Project, Tag 0C2U.** A resolution of singularities of a model of a smooth curve is
 again a model of that curve. -/
 @[stacks 0C2U "resolution_is_model"]
-theorem isModel_comp_of_isResolution {C X Y : Scheme.{u}} (c : C ⟶ Spec (.of K)) [Smooth c]
-    [IsCurve K c] (p : X ⟶ Spec (.of R)) [IsIntegral X] [IsNoetherian X]
-    (eX : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+theorem isModel_comp_of_isResolution {C X Y : AlgebraicGeometry.Scheme.{u}} (c : C ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Smooth c]
+    [IsCurve K c] (p : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X]
+    (eX : C ≅ pullback p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : Stacks.Models.IsModel c p eX) (f : Y ⟶ X) (hf : IsResolution f) :
-    ∃ eY : C ≅ pullback (f ≫ p) (Spec.map (CommRingCat.ofHom (algebraMap R K))),
+    ∃ eY : C ≅ pullback (f ≫ p) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))),
       Stacks.Models.IsModel c (f ≫ p) eY := by
   have hbir := hf.1.1
-  have : IsProper f := hf.1.2.1
-  have : IsIntegral Y := hf.1.2.2
-  let i := Spec.map (CommRingCat.ofHom (algebraMap R K))
+  have : AlgebraicGeometry.IsProper f := hf.1.2.1
+  have : AlgebraicGeometry.IsIntegral Y := hf.1.2.2
+  let i := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))
   let PX := pullback p i
   let PY := pullback (f ≫ p) i
   let a := pullback.fst p i
   let b := pullback.fst (f ≫ p) i
   let Q := pullback f a
   let θ := pullbackRightPullbackFstIso p i f
-  have : IsOpenImmersion i := Stacks.Models.genericFiberSpec_isOpenImmersion
-  have : IsOpenImmersion a := inferInstance
-  have : IsOpenImmersion b := inferInstance
-  have hηX : p (genericPoint X) = genericPoint (Spec (.of R)) := model_genericPoint_map p eX
+  have : AlgebraicGeometry.IsOpenImmersion i := Stacks.Models.genericFiberSpec_isOpenImmersion
+  have : AlgebraicGeometry.IsOpenImmersion a := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion b := inferInstance
+  have hηX : p (genericPoint X) = genericPoint (AlgebraicGeometry.Spec (.of R)) := model_genericPoint_map p eX
   have hηY : f (genericPoint Y) = genericPoint X := map_genericPoint_of_isBirational f hbir
-  have hηf : (f ≫ p) (genericPoint Y) = genericPoint (Spec (.of R)) := by
-    rw [Scheme.Hom.comp_apply, hηY, hηX]
+  have hηf : (f ≫ p) (genericPoint Y) = genericPoint (AlgebraicGeometry.Spec (.of R)) := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hηY, hηX]
   have hηrange : (f ≫ p) (genericPoint Y) ∈ i.opensRange := by
     rw [hηf, ← genericPoint_specMap_algebraMap (R := R) (K := K)]
-    exact ⟨genericPoint (Spec (.of K)), rfl⟩
+    exact ⟨genericPoint (AlgebraicGeometry.Spec (.of K)), rfl⟩
   obtain ⟨z, -⟩ : genericPoint Y ∈ b.opensRange := by
-    rwa [Scheme.Hom.opensRange_pullbackFst]
+    rwa [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst]
   have : Nonempty PY := ⟨z⟩
-  have : IsIntegral C := inferInstance
-  have : IsIntegral PX := IsIntegral.of_isIso eX.hom
-  have : IsOpenImmersion (pullback.fst f a) := inferInstance
+  have : AlgebraicGeometry.IsIntegral C := inferInstance
+  have : AlgebraicGeometry.IsIntegral PX := AlgebraicGeometry.IsIntegral.of_isIso eX.hom
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.fst f a) := inferInstance
   have : Nonempty Q := Nonempty.map θ.inv inferInstance
-  have : IsIntegral Q := isIntegral_of_isOpenImmersion (pullback.fst f a)
+  have : AlgebraicGeometry.IsIntegral Q := AlgebraicGeometry.isIntegral_of_isOpenImmersion (pullback.fst f a)
   have hnormalC : IsNormal C := isNormal_of_isRegular C (isRegular_of_smooth_over_field c)
   have hnormalPX : IsNormal PX := by
     rw [isNormal_iff_stalk_normal]
@@ -322,9 +324,9 @@ theorem isModel_comp_of_isResolution {C X Y : Scheme.{u}} (c : C ⟶ Spec (.of K
     norm_num
   let q := pullback.snd f a
   have hηα : (pullback.fst f a) (genericPoint Q) = genericPoint Y :=
-    genericPoint_eq_of_isOpenImmersion (pullback.fst f a)
+    AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion (pullback.fst f a)
   have hηj : a (genericPoint PX) = genericPoint X :=
-    genericPoint_eq_of_isOpenImmersion a
+    AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion a
   have hpt : a (q (genericPoint Q)) = f ((pullback.fst f a) (genericPoint Q)) :=
     congrArg (fun g : Q ⟶ X => g (genericPoint Q))
       (pullback.condition (f := f) (g := a)).symm
@@ -335,7 +337,7 @@ theorem isModel_comp_of_isResolution {C X Y : Scheme.{u}} (c : C ⟶ Spec (.of K
       _ = genericPoint X := by rw [hηα, hηY]
       _ = a (genericPoint PX) := hηj.symm
   have hstalkq : IsIso (q.stalkMap (genericPoint Q)) := by
-    let H := Scheme.stalkMapIsoOfIsPullback
+    let H := AlgebraicGeometry.Scheme.stalkMapIsoOfIsPullback
       (IsPullback.of_isLimit (pullback.isLimit f a)) (genericPoint Q)
     have : IsIso (f.stalkMap ((pullback.fst f a) (genericPoint Q))) := by
       rw [hηα]
@@ -360,22 +362,23 @@ theorem isModel_comp_of_isResolution {C X Y : Scheme.{u}} (c : C ⟶ Spec (.of K
       rw [genericPoints_eq_singleton] at hx
       subst x
       exact hstalkq
-  have : IsLocallyNoetherian (Spec (.of K)) := inferInstance
-  have : LocallyOfFiniteType c := inferInstance
-  have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian c
-  have : IsLocallyNoetherian PX := isLocallyNoetherian_of_isOpenImmersion eX.inv
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of K)) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType c := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian C := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian c
+  have : AlgebraicGeometry.IsLocallyNoetherian PX := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion eX.inv
   have : IsNormal PX := hnormalPX
-  have : IsFinite q :=
+  have : AlgebraicGeometry.IsFinite q :=
     isFinite_of_isProper_of_isBirational_of_topologicalKrullDim_le_one q hbirq hdimPX
   have : IsIso q := isIso_of_isIntegralHom_of_isBirational_of_isNormal q hbirq
   let eY : C ≅ PY := eX ≪≫ (asIso q).symm ≪≫ θ
   refine ⟨eY, flat_of_genericPoint_map (f ≫ p) hηf, ?_, ?_, ?_⟩
-  · have : LocallyOfFiniteType p := hX.2.1
+  · have : AlgebraicGeometry.LocallyOfFiniteType p := hX.2.1
     infer_instance
-  · have : QuasiCompact p := hX.2.2.1
+  · have : AlgebraicGeometry.QuasiCompact p := hX.2.2.1
     infer_instance
   · change eY.hom ≫ pullback.snd (f ≫ p) i = c
     have hc : eX.hom ≫ pullback.snd p i = c := hX.2.2.2
     simp [eY, θ, q, Category.assoc, pullbackRightPullbackFstIso_hom_snd, hc]
 
 end AlgebraicGeometry
+end Stacks

@@ -44,20 +44,22 @@ reads the ratio.
 * [Stacks Project, Tag 0EPR](https://stacks.math.columbia.edu/tag/0EPR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X)
 
 section Generic
@@ -71,7 +73,7 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
     (IsLocalRing.ResidueField
       ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
         (Z.genericChart B S hS hX hdec).point)) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-! ### The ratio exists and is unique -/
 
@@ -273,3 +275,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

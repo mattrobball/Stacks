@@ -26,6 +26,6 @@ the space is decent. That assertion is the last one of Stacks 0DRF.
 
 add_to_stacks 0DRF
   "the remark's last assertion: for a decent space the two dimensions do coincide at every point"
-  AlgebraicGeometry.Space.topologicalKrullDimAt_points_eq_dimensionAtPoint_of_isDecentSpace
+  Stacks.AlgebraicGeometry.Space.topologicalKrullDimAt_points_eq_dimensionAtPoint_of_isDecentSpace
 
 end

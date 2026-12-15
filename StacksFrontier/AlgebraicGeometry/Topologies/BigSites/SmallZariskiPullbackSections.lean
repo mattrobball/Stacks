@@ -56,11 +56,13 @@ transported through the comparison isomorphisms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inclusion of the small Zariski site of `X` into the schemes over `X` is full. -/
 public instance smallSiteInSchemesOver_full (B : BigZariskiSite.{u}) (X : B.Schemes) :
@@ -123,7 +125,7 @@ public def zariskiPullbackSectionsRestriction (B : BigZariskiSite.{u}) (S : B.Sc
       (((smallZariskiBaseChange B Y.hom).sheafPullback (Type (u + 1))
         (SmallZariski.topology B S.obj S.property)
         (SmallZariski.topology B Y.left.obj Y.left.property)).obj F) :=
-  sheafPullbackSectionsRestriction
+  CategoryTheory.sheafPullbackSectionsRestriction
     (SmallZariski.topology B S.obj S.property)
     (SmallZariski.topology B X.left.obj X.left.property)
     (SmallZariski.topology B Y.left.obj Y.left.property)
@@ -144,7 +146,7 @@ public lemma zariskiOverHom_ext {X : BigZariskiOver B S.obj S.property}
     {U : SmallZariski B S.obj S.property} (p q : X ⟶ U.obj) : p = q := by
   apply (Over.post B.inclusion).map_injective
   apply Over.OverMorphism.ext
-  have : IsOpenImmersion (B.inclusion.map U.obj.hom) := U.property
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom) := U.property
   apply (cancel_mono (B.inclusion.map U.obj.hom)).mp
   exact (Over.w ((Over.post B.inclusion).map p)).trans
     (Over.w ((Over.post B.inclusion).map q)).symm
@@ -251,7 +253,7 @@ public def zariskiSmallPullbackIso (B : BigZariskiSite.{u}) (S : B.Schemes)
         (smallZariskiToBigZariskiFunctor B X.left S X.hom).sheafPushforwardContinuous
           (Type (u + 1)) (SmallZariski.topology B X.left.obj X.left.property)
           (BigZariskiOver.topology B S.obj S.property) :=
-  sheafPullbackIsoOfInitial
+  CategoryTheory.sheafPullbackIsoOfInitial
     (SmallZariski.topology B S.obj S.property)
     (SmallZariski.topology B X.left.obj X.left.property)
     (BigZariskiOver.topology B S.obj S.property)
@@ -274,7 +276,7 @@ public def zariskiInverseImageSectionsComparisonAt (B : BigZariskiSite.{u}) (S :
         (SmallZariski.topology B X.left.obj X.left.property) ⋙
       Sheaf.Γ (SmallZariski.topology B X.left.obj X.left.property)
         (Type (u + 1)) :=
-  sheafPullbackSectionsIso
+  CategoryTheory.sheafPullbackSectionsIso
     (SmallZariski.topology B S.obj S.property)
     (SmallZariski.topology B X.left.obj X.left.property)
     (BigZariskiOver.topology B S.obj S.property)
@@ -304,7 +306,7 @@ public noncomputable def zariskiInverseImageSectionsComparison
             (e Y).hom.app F } := by
   refine ⟨zariskiInverseImageSectionsComparisonAt B S, ?_⟩
   intro X Y g F
-  refine sheafPullbackSectionsIso_restriction
+  refine CategoryTheory.sheafPullbackSectionsIso_restriction
     (SmallZariski.topology B S.obj S.property)
     (SmallZariski.topology B X.left.obj X.left.property)
     (SmallZariski.topology B Y.left.obj Y.left.property)
@@ -322,7 +324,7 @@ public noncomputable def zariskiInverseImageSectionsComparison
     (smallZariskiBaseChange_finalIsTerminal B g.left)
     (SmallZariski.finalIsTerminal B Y.left.obj Y.left.property) g
     (zariskiTransition_final B S g) F ?_
-  exact sheafPullbackRestriction_comp
+  exact CategoryTheory.sheafPullbackRestriction_comp
     (SmallZariski.topology B S.obj S.property)
     (SmallZariski.topology B X.left.obj X.left.property)
     (SmallZariski.topology B Y.left.obj Y.left.property)
@@ -335,7 +337,7 @@ public noncomputable def zariskiInverseImageSectionsComparison
     (smallZariskiProjection B S).inverseImage (smallZariskiProjection B S).adj.unit
     (zariskiCounit B X.hom) (zariskiCounit B Y.hom)
     (zariskiSmallPullbackIso B S X).hom (zariskiSmallPullbackIso B S Y).hom
-    (sheafPullbackIsoOfInitial_unit
+    (CategoryTheory.sheafPullbackIsoOfInitial_unit
       (SmallZariski.topology B S.obj S.property)
       (SmallZariski.topology B X.left.obj X.left.property)
       (BigZariskiOver.topology B S.obj S.property)
@@ -344,7 +346,7 @@ public noncomputable def zariskiInverseImageSectionsComparison
       (SmallZariski.inclusion B S.obj S.property)
       (zariskiCounit B X.hom) (smallZariskiProjection B S).inverseImage
       (smallZariskiProjection B S).adj (zariskiCounitInitial B X.hom))
-    (sheafPullbackIsoOfInitial_unit
+    (CategoryTheory.sheafPullbackIsoOfInitial_unit
       (SmallZariski.topology B S.obj S.property)
       (SmallZariski.topology B Y.left.obj Y.left.property)
       (BigZariskiOver.topology B S.obj S.property)
@@ -389,3 +391,4 @@ public theorem zariskiInverseImageSectionsIso_naturality
   (zariskiInverseImageSectionsComparison B S).property g F
 
 end AlgebraicGeometry
+end Stacks

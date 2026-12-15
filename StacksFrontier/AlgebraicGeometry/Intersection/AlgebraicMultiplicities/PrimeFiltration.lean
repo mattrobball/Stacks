@@ -34,9 +34,11 @@ with nonzero coefficient have finite length. Prime ideals are represented by
 
 @[expose] public section
 
-open Filter Polynomial
+namespace Stacks
+open Filter _root_.Polynomial
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- The Hilbert–Samuel degree of a finite module for an ideal of definition does not depend on
 the ideal: it is the degree taken at the maximal ideal. -/
@@ -44,14 +46,14 @@ private lemma hilbertSamuelDegree_eq_module_hilbertSamuelDegree
     {R N : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [AddCommGroup N] [Module R N] [Module.Finite R N]
     (I : Ideal R) (hI : IsIdealOfDefinition I) :
-    I.hilbertSamuelDegree N = Module.hilbertSamuelDegree R N := by
+    (hilbertSamuelDegree I N) = Module.hilbertSamuelDegree R N := by
   obtain ⟨_de, e, he⟩ :=
     Ideal.exists_degree_eq_of_eventually_eval_eq_length_quotient_smul_pow (R := R) N
   obtain ⟨P, hP⟩ := exists_computesHilbertSamuelPoly I hI N
   obtain ⟨Q, hQ⟩ := exists_computesHilbertSamuelPoly (IsLocalRing.maximalIdeal R)
     ((IsLocalRing.maximalIdeal.isMaximal R).isPrime.radical) N
   rw [hilbertSamuelDegree_eq_degree_of_computes hP,
-    show Module.hilbertSamuelDegree R N = (IsLocalRing.maximalIdeal R).hilbertSamuelDegree N
+    show Module.hilbertSamuelDegree R N = (hilbertSamuelDegree (IsLocalRing.maximalIdeal R) N)
       from rfl,
     hilbertSamuelDegree_eq_degree_of_computes hQ, (he I hI P).2 hP,
     (he (IsLocalRing.maximalIdeal R)
@@ -68,7 +70,7 @@ private lemma hilbertSamuelMultiplicity_eq_zero_of_supportDim_lt
     {R N : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [AddCommGroup N] [Module R N] [Module.Finite R N]
     (I : Ideal R) (hI : IsIdealOfDefinition I) (d : ℕ)
-    (hd : Module.supportDim R N < d) : I.hilbertSamuelMultiplicity N d = 0 := by
+    (hd : Module.supportDim R N < d) : (hilbertSamuelMultiplicity I N d) = 0 := by
   obtain ⟨P, hP⟩ := exists_computesHilbertSamuelPoly I hI N
   rw [hilbertSamuelMultiplicity_eq_factorial_mul_coeff I N hP d,
     Polynomial.coeff_eq_zero_of_degree_lt, mul_zero]
@@ -83,7 +85,7 @@ private lemma hilbertSamuelMultiplicity_eq_zero_of_subsingleton
     {R N : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [AddCommGroup N] [Module R N] [Module.Finite R N] [Subsingleton N]
     (I : Ideal R) (hI : IsIdealOfDefinition I) (d : ℕ) :
-    I.hilbertSamuelMultiplicity N d = 0 :=
+    (hilbertSamuelMultiplicity I N d) = 0 :=
   hilbertSamuelMultiplicity_eq_zero_of_supportDim_lt I hI d (by
     simp [Module.supportDim, Module.support_eq_empty_iff.mpr ‹_›, Order.krullDim_eq_bot])
 
@@ -113,7 +115,7 @@ private lemma multiplicity_congr
     [AddCommGroup B] [Module R B] [Module.Finite R B]
     (I : Ideal R) (hI : IsIdealOfDefinition I) (d : ℕ) (e : A ≃ₗ[R] B)
     (hd : Module.supportDim R B ≤ d) :
-    I.hilbertSamuelMultiplicity A d = I.hilbertSamuelMultiplicity B d := by
+    (hilbertSamuelMultiplicity I A d) = (hilbertSamuelMultiplicity I B d) := by
   have h := hilbertSamuelMultiplicity_additive_of_exact I hI d
     (f := e.toLinearMap) (g := (0 : B →ₗ[R] (⊥ : Submodule R B))) e.injective
     (fun x => ⟨fun _ => ⟨e.symm x, by simp⟩, by rintro ⟨y, rfl⟩; simp⟩)
@@ -131,14 +133,14 @@ private lemma multiplicity_eq_sum_filtration
     (N : Fin (n + 1) → Submodule R M)
     (hle : ∀ i : Fin n, N i.castSucc ≤ N i.succ)
     (hbot : N 0 = ⊥) (htop : N (Fin.last n) = ⊤) :
-    I.hilbertSamuelMultiplicity M d =
-      ∑ i : Fin n, I.hilbertSamuelMultiplicity
-        (↥(N i.succ) ⧸ (N i.castSucc).submoduleOf (N i.succ)) d := by
+    (hilbertSamuelMultiplicity I M d) =
+      ∑ i : Fin n, (hilbertSamuelMultiplicity I
+        (↥(N i.succ) ⧸ (N i.castSucc).submoduleOf (N i.succ)) d) := by
   have hstep : ∀ i : Fin n,
-      I.hilbertSamuelMultiplicity (N i.succ) d =
-        I.hilbertSamuelMultiplicity (N i.castSucc) d +
-          I.hilbertSamuelMultiplicity
-            (↥(N i.succ) ⧸ (N i.castSucc).submoduleOf (N i.succ)) d := by
+      (hilbertSamuelMultiplicity I (N i.succ) d) =
+        (hilbertSamuelMultiplicity I (N i.castSucc) d) +
+          (hilbertSamuelMultiplicity I
+            (↥(N i.succ) ⧸ (N i.castSucc).submoduleOf (N i.succ)) d) := by
     intro i
     apply hilbertSamuelMultiplicity_additive_of_exact I hI d
       (Submodule.inclusion_injective (hle i))
@@ -155,9 +157,9 @@ private lemma multiplicity_eq_sum_filtration
       (Submodule.mkQ_surjective _)
     exact (supportDim_submodule_le _).trans hd
   have key := eq_add_sum_of_forall_succ_eq_add
-    (fun j => I.hilbertSamuelMultiplicity (N j) d)
-    (fun i => I.hilbertSamuelMultiplicity
-      (↥(N i.succ) ⧸ (N i.castSucc).submoduleOf (N i.succ)) d) hstep
+    (fun j => (hilbertSamuelMultiplicity I (N j) d))
+    (fun i => (hilbertSamuelMultiplicity I
+      (↥(N i.succ) ⧸ (N i.castSucc).submoduleOf (N i.succ)) d)) hstep
   rw [hbot, htop] at key
   simpa [hilbertSamuelMultiplicity_eq_zero_of_subsingleton (N := (⊥ : Submodule R M)) I hI d,
     multiplicity_congr I hI d (Submodule.topEquiv (R := R) (M := M)) hd] using key
@@ -226,10 +228,10 @@ private lemma sum_filter_eq_length_mul {R M : Type*} [CommRing R] [IsNoetherianR
     (hbot : N 0 = ⊥) (htop : N (Fin.last n) = ⊤)
     (hpdim : ∀ i, ringKrullDim (R ⧸ (p i).asIdeal) ≤ d) {q : PrimeSpectrum R}
     (hq : q ∈ Set.range p) (hqd : ringKrullDim (R ⧸ q.asIdeal) = d) :
-    ∑ i with p i = q, I.hilbertSamuelMultiplicity (R ⧸ (p i).asIdeal) d =
+    ∑ i with p i = q, (hilbertSamuelMultiplicity I (R ⧸ (p i).asIdeal) d) =
       ((Module.length (Localization.AtPrime q.asIdeal)
         (LocalizedModule q.asIdeal.primeCompl M)).toNat : ℚ) *
-        I.hilbertSamuelMultiplicity (R ⧸ q.asIdeal) d := by
+        (hilbertSamuelMultiplicity I) (R ⧸ q.asIdeal) d := by
   have hX := Module.setOf_minimal_range_eq_setOf_minimal_support_and_ncard_eq_length
     N p hle hquot hbot htop
   have hqmin : Minimal (· ∈ Module.support R M) q := by
@@ -242,7 +244,7 @@ private lemma sum_filter_eq_length_mul {R M : Type*} [CommRing R] [IsNoetherianR
   rw [← hl]
   calc
     _ = ∑ _i ∈ Finset.univ.filter (fun i => p i = q),
-        I.hilbertSamuelMultiplicity (R ⧸ q.asIdeal) d :=
+        (hilbertSamuelMultiplicity I (R ⧸ q.asIdeal) d) :=
       Finset.sum_congr rfl fun i hi => by rw [(Finset.mem_filter.mp hi).2]
     _ = _ := by
       rw [Finset.sum_const]
@@ -260,11 +262,11 @@ private lemma multiplicity_eq_finsum_of_filtration
     (hquot : ∀ i : Fin n,
       Nonempty ((↥(N i.succ) ⧸ (N i.castSucc).submoduleOf (N i.succ)) ≃ₗ[R] R ⧸ (p i).asIdeal))
     (hbot : N 0 = ⊥) (htop : N (Fin.last n) = ⊤) :
-    I.hilbertSamuelMultiplicity M d =
+    (hilbertSamuelMultiplicity I M d) =
       ∑ᶠ q : {q : PrimeSpectrum R // ringKrullDim (R ⧸ q.asIdeal) = d},
         ((Module.length (Localization.AtPrime q.val.asIdeal)
           (LocalizedModule q.val.asIdeal.primeCompl M)).toNat : ℚ) *
-          I.hilbertSamuelMultiplicity (R ⧸ q.val.asIdeal) d := by
+          (hilbertSamuelMultiplicity I) (R ⧸ q.val.asIdeal) d := by
   classical
   have hpdim i : ringKrullDim (R ⧸ (p i).asIdeal) ≤ d :=
     (ringKrullDim_quotient_le_supportDim (hquot i).some).trans hd
@@ -282,7 +284,7 @@ private lemma multiplicity_eq_finsum_of_filtration
       _ = ∑ q ∈ S with ringKrullDim (R ⧸ q.asIdeal) = d,
           ((Module.length (Localization.AtPrime q.asIdeal)
             (LocalizedModule q.asIdeal.primeCompl M)).toNat : ℚ) *
-            I.hilbertSamuelMultiplicity (R ⧸ q.asIdeal) d := by
+            (hilbertSamuelMultiplicity I) (R ⧸ q.asIdeal) d := by
         rw [Finset.sum_filter]
         refine Finset.sum_congr rfl fun q hq => ?_
         by_cases hqd : ringKrullDim (R ⧸ q.asIdeal) = d
@@ -310,14 +312,15 @@ theorem hilbertSamuelMultiplicity_eq_finsum_localizedLength_mul
     [AddCommGroup M] [Module R M] [Module.Finite R M]
     (I : Ideal R) (hI : IsIdealOfDefinition I) (d : ℕ)
     (hd : Module.supportDim R M ≤ d) :
-    I.hilbertSamuelMultiplicity M d =
+    (hilbertSamuelMultiplicity I M d) =
       ∑ᶠ p : {p : PrimeSpectrum R // ringKrullDim (R ⧸ p.asIdeal) = d},
         ((Module.length (Localization.AtPrime p.val.asIdeal)
           (LocalizedModule p.val.asIdeal.primeCompl M)).toNat : ℚ) *
-          I.hilbertSamuelMultiplicity (R ⧸ p.val.asIdeal) d := by
+          (hilbertSamuelMultiplicity I) (R ⧸ p.val.asIdeal) d := by
   obtain ⟨X, hbot, htop⟩ :=
     IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime R M
   exact multiplicity_eq_finsum_of_filtration I hI d hd X.toFun (fun i => (X.step i).2.choose)
     (fun i => (X.step i).1) (fun i => (X.step i).2.choose_spec) hbot htop
 
 end Ideal
+end Stacks

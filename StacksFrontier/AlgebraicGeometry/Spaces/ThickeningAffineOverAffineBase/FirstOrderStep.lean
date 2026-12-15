@@ -34,13 +34,15 @@ Then `U` is represented by a scheme, which is affine by Stacks 06AD.
 * `AlgebraicGeometry.Space.isAffineSpace_of_isFirstOrderThickening_pullback`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MvPolynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A submersive presentation with generic coefficients.**  An étale `C₀`-algebra `D₀` has a
 submersive presentation with as many relations as variables, whose relations are the
@@ -62,19 +64,19 @@ theorem exists_generic_presentation {A C₀ D₀ : Type u} [CommRing A] [CommRin
     lia
   let F := Σ j : σ, (P₀.relation j).support
   refine ⟨τ, σ, hτ, hσ, P₀, F, inferInstance, fun c ↦ (P₀.relation c.1).coeff c.2.val,
-    fun j ↦ ∑ d ∈ (P₀.relation j).support.attach, monomial d.val (X ⟨j, d⟩), hcard, fun j ↦ ?_⟩
+    fun j ↦ ∑ d ∈ (P₀.relation j).support.attach, monomial d.val (MvPolynomial.X ⟨j, d⟩), hcard, fun j ↦ ?_⟩
   rw [map_sum]
   simp only [map_monomial, eval₂Hom_X']
   conv_rhs => rw [(P₀.relation j).as_sum]
   exact Finset.sum_attach _ (fun d ↦ monomial d ((P₀.relation j).coeff d))
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The base change of a surjective morphism of the site along a morphism of presheaves into
 its target is surjective. -/
 theorem isSurjective_pullback_fst_yoneda {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) {T₀ T : BigFppfOver B S hS} (k : T₀ ⟶ T)
-    (hk : Surjective ((BigFppfOver.toScheme B S hS).map k)) (π : U ⟶ yoneda.obj T) :
+    (hk : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k)) (π : U ⟶ yoneda.obj T) :
     IsSurjective B S hS (pullback.fst π (yoneda.map k)) := by
   have hP := isAlgebraicSpace_pullback B S hS π (yoneda.map k) hU
     (isAlgebraicSpace_yoneda B S hS T₀) (isAlgebraicSpace_yoneda B S hS T)
@@ -92,15 +94,15 @@ theorem isSurjective_pullback_fst_yoneda {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 the base is affine is affine.** -/
 theorem isAffineSpace_of_isFirstOrderThickening_pullback {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) {T₀ T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (k : T₀ ⟶ T)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map k))
-    (π : U ⟶ yoneda.obj T) (hU₀ : IsAffineSpace B S hS (pullback π (yoneda.map k))) :
+    (π : U ⟶ yoneda.obj T) (hU₀ : IsAffineSpace B S hS (Limits.pullback π (yoneda.map k))) :
     IsAffineSpace B S hS U := by
   classical
   have hkth := hk.isThickening
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map k) := hk.1
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
   have hU₀alg := hU₀.isAlgebraicSpace
   have hfst := isSurjective_pullback_fst_yoneda B S hS hU k ⟨hkth.2⟩ π
   have hqc : IsQuasiCompactSpace B S hS U :=
@@ -111,8 +113,8 @@ theorem isAffineSpace_of_isFirstOrderThickening_pullback {U : (BigFppfOver B S h
   have hR := hws.rep.isPullback' w
   have hU₀' := hU₀
   obtain ⟨O₀, hO₀, ⟨e₀⟩⟩ := hU₀'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj O₀) := hO₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj O₀) := hO₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
   -- the thin point and the thin chart
   set x₀ : yoneda.obj O₀ ⟶ U := e₀.inv ≫ pullback.fst π (yoneda.map k)
   have hx₀ : IsSurjective B S hS x₀ := by
@@ -133,9 +135,9 @@ theorem isAffineSpace_of_isFirstOrderThickening_pullback {U : (BigFppfOver B S h
     infer_instance
   have hW₀sch := (IsPullback.of_hasPullback (levelChartBase π w) k).map
     (BigFppfOver.toScheme B S hS)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) := .of_isPullback hW₀sch
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) := .of_isPullback hW₀sch
   -- the thin chart is étale over the thin space
-  have hc₀et : Etale ((BigFppfOver.toScheme B S hS).map c₀) :=
+  have hc₀et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c₀) :=
     hwe.property x₀ (yoneda.map ι₀) c₀ hsq₀
   let : Algebra Γ((BigFppfOver.toScheme B S hS).obj O₀, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj W₀, ⊤) :=
@@ -143,7 +145,7 @@ theorem isAffineSpace_of_isFirstOrderThickening_pullback {U : (BigFppfOver B S h
   have : Algebra.Etale Γ((BigFppfOver.toScheme B S hS).obj O₀, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj W₀, ⊤) := by
     rw [← RingHom.etale_algebraMap]
-    exact (HasRingHomProperty.iff_of_isAffine (P := @Etale)).mp hc₀et
+    exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).mp hc₀et
   obtain ⟨τ, σ, hτ, hσ, P₀, F, hF, coef, g, hcard, hrel⟩ := exists_generic_presentation
     (D₀ := Γ((BigFppfOver.toScheme B S hS).obj W₀, ⊤))
     ((BigFppfOver.toScheme B S hS).map (levelChartBase π x₀)).appTop.hom
@@ -155,19 +157,19 @@ theorem isAffineSpace_of_isFirstOrderThickening_pullback {U : (BigFppfOver B S h
         ((BigFppfOver.toScheme B S hS).map (yoneda.preimage v)).appTop (coef c) := by
     intro c
     let ā := globalFunctionsMap B S hS
-      (V := ⟨pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩)
+      (V := ⟨Limits.pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩)
       (U := ⟨yoneda.obj O₀, isAlgebraicSpace_yoneda B S hS O₀⟩) (ObjectProperty.homMk e₀.hom)
       (representableGlobalFunction B S hS O₀ (coef c))
     obtain ⟨a, ha⟩ := surjective_globalFunctionsMap_pullback_of_isFirstOrderThickening B S hS hU
       k hk π hU₀ ā
     refine ⟨a, fun v ↦ ?_⟩
     have h1 := globalChartValue_globalFunctionsMap B S hS
-      (X := Usp) (Y := ⟨pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩)
+      (X := Usp) (Y := ⟨Limits.pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩)
       (ObjectProperty.homMk (pullback.fst π (yoneda.map k))) a (v ≫ e₀.inv)
     rw [ha] at h1
     have h2 := globalChartValue_globalFunctionsMap B S hS
       (X := ⟨yoneda.obj O₀, isAlgebraicSpace_yoneda B S hS O₀⟩)
-      (Y := ⟨pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩)
+      (Y := ⟨Limits.pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩)
       (ObjectProperty.homMk e₀.hom) (representableGlobalFunction B S hS O₀ (coef c)) (v ≫ e₀.inv)
     have hv : (v ≫ e₀.inv) ≫ e₀.hom = v := by rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
     rw [h2, globalChartValue_congr B S hS _ hv, globalChartValue_representableFunction] at h1
@@ -187,7 +189,7 @@ theorem isAffineSpace_of_isFirstOrderThickening_pullback {U : (BigFppfOver B S h
     apply MvPolynomial.ringHom_ext
     · intro r
       simp only [RingHom.comp_apply, θ, eval₂Hom_C, ← CommRingCat.comp_apply,
-        ← Scheme.Hom.comp_appTop, ← Functor.map_comp]
+        ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp]
       rw [← levelChartBase_comp, ← levelChartBase_comp, hR.w]
     · intro c
       simp only [RingHom.comp_apply, θ, eval₂Hom_X']
@@ -205,8 +207,8 @@ theorem isAffineSpace_of_isFirstOrderThickening_pullback {U : (BigFppfOver B S h
     · intro r
       simp only [RingHom.comp_apply, θ, eval₂Hom_C, coefSpecialization,
         RingHom.algebraMap_toAlgebra]
-      rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, ← Functor.map_comp, hbase,
-        Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+      rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, hbase,
+        Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
     · intro c
       simp only [RingHom.comp_apply, θ, eval₂Hom_X', coefSpecialization,
         RingHom.algebraMap_toAlgebra]
@@ -263,3 +265,4 @@ theorem isAffineSpace_of_isFirstOrderThickening_pullback {U : (BigFppfOver B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

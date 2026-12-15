@@ -35,7 +35,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {V W : Scheme.{u}} [IrreducibleSpace V] [IsIntegral W] (jW : V ⟶ W) [IsOpenImmersion jW]
+variable {V W : Scheme.{u}} [IrreducibleSpace V] [AlgebraicGeometry.IsIntegral W] (jW : V ⟶ W) [IsOpenImmersion jW]
   {y : W} (hy : jW.base (genericPoint V) ⤳ y)
 
 /-- The map `κ(η_W) → κ(η_V)` of function fields induced by an open immersion `V ⟶ W`, through
@@ -129,11 +129,11 @@ public theorem curveLocalFrobeniusData {k : Type u} [Field k] [Finite k] (fW : W
   let : Algebra A K := (curveLocalRingToFunctionField jW hy).hom.toAlgebra
   have : IsFractionRing A K := isFractionRing_curveLocalRingToFunctionField jW hy
   have : Nonempty W := ⟨y⟩
-  have : IsCurve k fW :=
+  have : AlgebraicGeometry.IsCurve k fW :=
     { topologicalKrullDim_eq_one :=
-        topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 fW }
+        AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 fW }
   have : Smooth fW := SmoothOfRelativeDimension.smooth 1 fW
-  have : IsDiscreteValuationRing A := IsCurve.isDiscreteValuationRing_stalk_of_isClosed k fW hyc
+  have : IsDiscreteValuationRing A := AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed k fW hyc
   have : Finite (IsLocalRing.ResidueField A) := finite_residueField fW y hyc
   let L : Type u := SeparableClosure K
   let Ω : Type u := AlgebraicClosure K

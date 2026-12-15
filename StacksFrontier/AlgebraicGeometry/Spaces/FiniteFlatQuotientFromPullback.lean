@@ -75,9 +75,10 @@ it does not edit `StacksFrontier/AlgebraicGeometry/Groupoids/Stabilizer/AffineQu
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Groupoids Stacks.Morphisms
 
 noncomputable section
@@ -85,6 +86,7 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite locally free surjection whose kernel pair is the given relation represents the
 fppf quotient sheaf.** Let `(U, R, s, t, c)` be a groupoid scheme over `S` and let `f : U ⟶ M` be
@@ -97,9 +99,9 @@ This is Tag 03C5 applied to `f`: it is a surjection of fppf sheaves because `f` 
 flat and locally of finite presentation, and the comparison `R ⟶ U ×_M U` is an isomorphism by
 the kernel-pair hypothesis, hence in particular a surjection of fppf sheaves. It is *not* Tag
 07S6, whose content is the construction of `f`. -/
-theorem quotientSheaf_isRepresented_of_isPullback {S : Scheme.{u}} (G : GroupoidScheme S)
+theorem quotientSheaf_isRepresented_of_isPullback {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {M : Over S} (f : G.objects ⟶ M)
-    (hflf : IsFiniteLocallyFree f.left) (hsurj : Surjective f.left)
+    (hflf : IsFiniteLocallyFree f.left) (hsurj : AlgebraicGeometry.Surjective f.left)
     (hpb : IsPullback G.target G.source f f)
     (B : BigFppfSite.{u}) (hS : B.Contains S)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)] :
@@ -118,9 +120,9 @@ theorem quotientSheaf_isRepresented_of_isPullback {S : Scheme.{u}} (G : Groupoid
   have hf : PreRelation.target j ≫ f = PreRelation.source j ≫ f := by
     rw [htgt, hsrc]; exact hpb.w
   have hπ := (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f.left).mp hflf
-  let _ : Flat f.left := hπ.2.1
-  let _ : LocallyOfFinitePresentation f.left := hπ.2.2
-  let _ : Surjective f.left := hsurj
+  let _ : AlgebraicGeometry.Flat f.left := hπ.2.1
+  let _ : AlgebraicGeometry.LocallyOfFinitePresentation f.left := hπ.2.2
+  let _ : AlgebraicGeometry.Surjective f.left := hsurj
   have hM : Presheaf.IsSheaf J (points F M) :=
     BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS M
   have hU := isLocallySurjective_points_map_of_fppf B S hS f
@@ -162,9 +164,9 @@ comparison `Stacks.Groupoids.exists_iso_sheafifyUlift_quotientPresheaf`.
 
 This is not an existence statement for finite flat quotients: the quotient scheme and the
 quotient map are inputs. -/
-def finiteFlatQuotientOfIsPullback {S : Scheme.{u}} (G : GroupoidScheme S)
+def finiteFlatQuotientOfIsPullback {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {M : Over S} (f : G.objects ⟶ M)
-    (hflf : IsFiniteLocallyFree f.left) (hsurj : Surjective f.left)
+    (hflf : IsFiniteLocallyFree f.left) (hsurj : AlgebraicGeometry.Surjective f.left)
     (hpb : IsPullback G.target G.source f f) : FiniteFlatQuotient G where
   space := M
   quotientMap := f
@@ -184,3 +186,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

@@ -51,6 +51,7 @@ containing the image of `Γ(X', I)`.  The vanishing of `H²(X, 𝒪_X)` forces `
 * [Stacks Project, Tag 02V7](https://stacks.math.columbia.edu/tag/02V7)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -62,11 +63,12 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A tower of two submodules read as a short exact sequence of quotients.**  Let `σ : R →+* S`,
 let `mh : N ⟶ M` be an injective `R`-linear map, and let `p₁ : N ⟶ W₁`, `p₂ : M ⟶ W₂` and
@@ -160,7 +162,7 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **Global sections of a short exact sequence whose subobject has no first cohomology.**  For a
 short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` of sheaves of modules on `Y` with `H¹(Y, A) = 0`, the
 map `Γ(Y, B) ⟶ Γ(Y, C)` is surjective and its kernel is the image of `Γ(Y, A)`. -/
-theorem sections_surjective_and_ker_eq_range_of_shortExact {Y : Scheme.{u}}
+theorem sections_surjective_and_ker_eq_range_of_shortExact {Y : AlgebraicGeometry.Scheme.{u}}
     {S : ShortComplex (SheafOfModules.{u} Y.ringCatSheaf)} (hS : S.ShortExact)
     (hA : IsZero (((Scheme.sectionsFunctor Y).rightDerived 1).obj S.X₁)) :
     Function.Surjective ((Scheme.sectionsFunctor Y).map S.g).hom ∧
@@ -202,7 +204,7 @@ theorem sections_surjective_and_ker_eq_range_of_shortExact {Y : Scheme.{u}}
 /-- **The connecting map of a short exact sequence whose middle term has no first cohomology.**
 For a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` of sheaves of modules on `Y` with `H¹(Y, B) = 0`
 there is a surjection `Γ(Y, C) ⟶ H¹(Y, A)` whose kernel is the image of `Γ(Y, B)`. -/
-theorem exists_surjective_firstCohomology_of_shortExact {Y : Scheme.{u}}
+theorem exists_surjective_firstCohomology_of_shortExact {Y : AlgebraicGeometry.Scheme.{u}}
     {S : ShortComplex (SheafOfModules.{u} Y.ringCatSheaf)} (hS : S.ShortExact)
     (hB : IsZero (((Scheme.sectionsFunctor Y).rightDerived 1).obj S.X₂)) :
     ∃ p : (Scheme.sectionsFunctor Y).obj S.X₃ →ₗ[Scheme.sectionsRing Y]
@@ -223,7 +225,7 @@ theorem exists_surjective_firstCohomology_of_shortExact {Y : Scheme.{u}}
 of modules over `Γ(X, 𝒪_X)`: the first map is injective and semilinear along `g^♯`, its image is
 the kernel of the second, and the second is surjective and carries the `g^♯`-twisted action to
 the action of `Γ(X, 𝒪_X)`.  Both maps come from one injective resolution step on `X'`. -/
-theorem exists_shortExact_firstCohomology_pushforward {X X' : Scheme.{u}} (g : X' ⟶ X)
+theorem exists_shortExact_firstCohomology_pushforward {X X' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X)
     [IsIso g.c]
     (hH2 : IsZero (((Scheme.sectionsFunctor X).rightDerived 2).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
@@ -232,7 +234,7 @@ theorem exists_shortExact_firstCohomology_pushforward {X X' : Scheme.{u}} (g : X
         ((Scheme.sectionsFunctor X').rightDerived 1).obj (SheafOfModules.unit X'.ringCatSheaf))
       (ψ : (((Scheme.sectionsFunctor X').rightDerived 1).obj
             (SheafOfModules.unit X'.ringCatSheaf)) →+
-        (Scheme.sectionsFunctor X).obj (((Scheme.Modules.pushforward g).rightDerived 1).obj
+        (Scheme.sectionsFunctor X).obj (((AlgebraicGeometry.Scheme.Modules.pushforward g).rightDerived 1).obj
           (SheafOfModules.unit X'.ringCatSheaf))),
       Function.Injective θ ∧
         (∀ (r : Scheme.sectionsRing X) y, ψ (SeparableGoUp.sectionsRingHom g r • y) = r • ψ y) ∧
@@ -251,9 +253,9 @@ theorem exists_shortExact_firstCohomology_pushforward {X X' : Scheme.{u}} (g : X
   have hS₂ : (ShortComplex.cokernelSequence ι).ShortExact :=
     { exact := ShortComplex.cokernelSequence_exact _
       mono_f := Injective.ι_mono G }
-  have : P.IsRightAdjoint := (Scheme.Modules.pullbackPushforwardAdjunction g).isRightAdjoint
+  have : P.IsRightAdjoint := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).isRightAdjoint
   have : PreservesFiniteLimits P := inferInstance
-  have : P.Additive := inferInstanceAs (Scheme.Modules.pushforward g).Additive
+  have : P.Additive := inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward g).Additive
   obtain ⟨hexactP, hmonoP⟩ :=
     (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono P).1 inferInstance _ hS₂
   have hS₁ : (ShortComplex.cokernelSequence (P.map ι)).ShortExact :=
@@ -380,7 +382,7 @@ theorem exists_shortExact_firstCohomology :
           (SheafOfModules.unit S.X'.ringCatSheaf))
       (ψ : (((Scheme.sectionsFunctor S.X').rightDerived 1).obj
             (SheafOfModules.unit S.X'.ringCatSheaf)) →+
-        (Scheme.sectionsFunctor S.X).obj (((Scheme.Modules.pushforward S.g).rightDerived 1).obj
+        (Scheme.sectionsFunctor S.X).obj (((AlgebraicGeometry.Scheme.Modules.pushforward S.g).rightDerived 1).obj
           (SheafOfModules.unit S.X'.ringCatSheaf))),
       Function.Injective θ ∧
         (∀ (r : Scheme.sectionsRing S.X) y,
@@ -395,3 +397,4 @@ end SemistableReduction.TwoModifications
 end AlgebraicGeometry
 
 end
+end Stacks

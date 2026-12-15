@@ -294,15 +294,15 @@ This is the unconditional form of the square the clauses `not_separated`, `quasi
 and `locally_separated` of Stacks 03FN consume; it carries no tag of its own because the
 tagged statement of Stacks 02WV is about the Yoneda spelling of the quotient map and needs
 the quotient to be an algebraic space. -/
-theorem isPullback_toQuotientSheaf_bigFppf (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_toQuotientSheaf_bigFppf (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
     {R U : Over S} (j : PreRelation R U) [IsEquivalenceRelation j.target j.source] :
     IsPullback (targetMap (Over.post B.inclusion) j) (sourceMap (Over.post B.inclusion) j)
-      (toQuotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j)
-      (toQuotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j) :=
+      (toQuotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j)
+      (toQuotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j) :=
   isPullback_toQuotientSheaf_self _ _ j
-    (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS R)
-    (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS U)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS R)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS U)
 
 /-- **The kernel-pair square for a relation in the big fppf category over `S`.** Let
 `s, t : R ⟶ U` be two jointly monic morphisms of the big fppf category over `S`, and let
@@ -311,15 +311,15 @@ related by `R` after restriction along a covering, then `h_R` represents the ker
 
 No sheaf condition on the representable presheaves of `R` and of `U` appears, the topology of
 the big fppf site over `S` being subcanonical. -/
-theorem isPullback_of_locallyRelated (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U R : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_of_locallyRelated (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U R : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (c : yoneda.obj U ⟶ F) (s t : R ⟶ U)
-    (hinj : ∀ ⦃T : BigFppfOver B S hS⦄ (r r' : T ⟶ R), r ≫ t = r' ≫ t →
+    (hinj : ∀ ⦃T : Stacks.AlgebraicGeometry.BigFppfOver B S hS⦄ (r r' : T ⟶ R), r ≫ t = r' ≫ t →
       r ≫ s = r' ≫ s → r = r')
     (hcomm : yoneda.map t ≫ c = yoneda.map s ≫ c)
-    (hloc : ∀ ⦃T : BigFppfOver B S hS⦄ (a b : T ⟶ U), c.app (op T) a = c.app (op T) b →
-      ∃ W : Sieve T, W ∈ BigFppfOver.topology B S hS T ∧
-        ∀ ⦃Y : BigFppfOver B S hS⦄ (f : Y ⟶ T), W f →
+    (hloc : ∀ ⦃T : Stacks.AlgebraicGeometry.BigFppfOver B S hS⦄ (a b : T ⟶ U), c.app (op T) a = c.app (op T) b →
+      ∃ W : Sieve T, W ∈ Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS T ∧
+        ∀ ⦃Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS⦄ (f : Y ⟶ T), W f →
           ∃ r : Y ⟶ R, r ≫ t = f ≫ a ∧ r ≫ s = f ≫ b) :
     IsPullback (yoneda.map t) (yoneda.map s) c c :=
   Stacks.Groupoids.isPullback_yoneda_of_locallyRelated _ t s c

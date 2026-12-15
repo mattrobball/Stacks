@@ -43,15 +43,17 @@ point as a point of its scheme.
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 include hX in
@@ -103,3 +105,4 @@ theorem exists_primeDivisor_genericPoint_eq_chartSchemeToPoints (W : SmallEtale 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

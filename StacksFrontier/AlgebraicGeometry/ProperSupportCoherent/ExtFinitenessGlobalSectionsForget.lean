@@ -138,7 +138,7 @@ whole space.** Global sections on a ringed site are the compatible families of
 value at `op ⊤`, and conversely a section over `⊤` restricts to a compatible family because every
 arrow of `(Opens X)ᵒᵖ` out of `op ⊤` is the unique one. -/
 def abelianGlobalSectionsTopIso :
-    _root_.AlgebraicGeometry.RingedSite.abelianGlobalSectionsFunctor
+    RingedSite.abelianGlobalSectionsFunctor
         (Stacks.SheafOfModules.ringedSite Rc) ≅
       (sheafSections (Opens.grothendieckTopology Y) AddCommGrpCat.{u}).obj (op ⊤) :=
   NatIso.ofComponents
@@ -177,7 +177,7 @@ end Terminal
 
 section Generic
 
-variable {Z : _root_.AlgebraicGeometry.RingedSite.{u, u, u}} {R : Type u} [CommRing R]
+variable {Z : RingedSite.{u, u, u}} {R : Type u} [CommRing R]
   (S : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) ⥤ ModuleCat.{u} R)
   [S.Additive]
 

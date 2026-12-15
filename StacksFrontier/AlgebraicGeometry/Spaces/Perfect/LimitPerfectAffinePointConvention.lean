@@ -50,6 +50,7 @@ strictly weaker than it: the system of finitely generated subrings of a large ri
 * [Stacks Project, Lemma 70.5.1 (Tag 07SF)](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -59,17 +60,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-! ### The convention and its inheritance -/
@@ -113,7 +115,7 @@ theorem siteContainsBaseChangeLimits_stagesBaseChangeAlong
 
 section AffinePoint
 
-variable {U : BigFppfOver B S hS} (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+variable {U : BigFppfOver B S hS} (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
   (u : yoneda.obj U ⟶ (stagesSystem D).obj (op (baseStage D)))
   (hconv : SiteContainsBaseChangeLimits B S hS D.system)
 
@@ -147,7 +149,7 @@ end AffinePoint
 
 section Model
 
-variable {D} {U : BigFppfOver B S hS} (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+variable {D} {U : BigFppfOver B S hS} (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
   (u : yoneda.obj U ⟶ (stagesSystem D).obj (op (baseStage D)))
   (hconv : SiteContainsBaseChangeLimits B S hS D.system)
 
@@ -157,7 +159,7 @@ def affineLimitModel : BigFppfOver B S hS :=
 
 /-- The chosen model `AlgebraicGeometry.Space.DescentSituation.affineLimitModel` is affine. -/
 instance isAffine_affineLimitModel :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (affineLimitModel hU u hconv)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affineLimitModel hU u hconv)) :=
   (isAffineSpace_affinePointSituation_limitCone_of_siteContainsBaseChangeLimits D hU u
     hconv).choose_spec.1
 
@@ -340,9 +342,9 @@ theorem exists_isPerfect_affineLimitModelStage
           (representedSpaceMap B S hS (affineLimitModelProj hU u hconv j))).obj Ej ≅ E) := by
   let := fun (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X) =>
     HasDerivedCategory.standard (Modules.{u, u} B S hS X hX)
-  have : ∀ j : D.Stages, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : ∀ j : D.Stages, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (unop ((affineModelDiagram hU u).obj j))) := fun j => isAffine_affineModel hU u j
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (unop (affineLimitModelCocone hU u hconv).pt)) := isAffine_affineLimitModel hU u hconv
   exact exists_isPerfect_representedAffineStage B S hS (affineModelDiagram hU u)
     (affineLimitModelCocone hU u hconv) (isColimit_mapCocone_affineLimitModelCocone hU u hconv) E hE
@@ -398,3 +400,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

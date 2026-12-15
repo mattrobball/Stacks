@@ -67,6 +67,7 @@ discharged by it in
 * [EGA III, Proposition 5.5.1]
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -74,17 +75,18 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Topological preliminaries -/
 
 /-- An open and closed subset of a scheme is the range of a morphism which is both an open and a
 closed immersion, namely the inclusion of the corresponding open subscheme. -/
-theorem exists_isOpenImmersion_isClosedImmersion_range_eq {X : Scheme.{u}} {U : Set X}
+theorem exists_isOpenImmersion_isClosedImmersion_range_eq {X : AlgebraicGeometry.Scheme.{u}} {U : Set X}
     (hU : IsClopen U) :
-    ∃ (W : Scheme.{u}) (w : W ⟶ X), IsOpenImmersion w ∧ IsClosedImmersion w ∧
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (w : W ⟶ X), AlgebraicGeometry.IsOpenImmersion w ∧ AlgebraicGeometry.IsClosedImmersion w ∧
       Set.range w = U := by
   let V : X.Opens := ⟨U, hU.isOpen⟩
-  refine ⟨V.toScheme, V.ι, inferInstance, IsClosedImmersion.of_isPreimmersion _ ?_, ?_⟩
+  refine ⟨V.toScheme, V.ι, inferInstance, AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ ?_, ?_⟩
   · simpa [V] using hU.isClosed
   · simp [V]
 
@@ -92,7 +94,7 @@ theorem exists_isOpenImmersion_isClosedImmersion_range_eq {X : Scheme.{u}} {U : 
 and closed, and the set is recovered as the preimage of its image. -/
 private theorem isClopen_image_and_preimage_image_eq {X S : Type*} [TopologicalSpace X]
     [TopologicalSpace S] (f : X → S) (hclosed : IsClosedMap f) (hsurj : Function.Surjective f)
-    (hconn : ∀ s, IsPreconnected (f ⁻¹' ({s} : Set S))) {U : Set X} (hU : IsClopen U) :
+    (hconn : ∀ s, _root_.IsPreconnected (f ⁻¹' ({s} : Set S))) {U : Set X} (hU : IsClopen U) :
     IsClopen (f '' U) ∧ f ⁻¹' (f '' U) = U := by
   have hdisj : Disjoint (f '' U) (f '' Uᶜ) := by
     rw [Set.disjoint_left]
@@ -182,7 +184,7 @@ theorem subset_of_isClosed_of_forall_mem_zeroLocus {A : Type u} [CommRing A]
 
 /-- The range of `Spec (A ⧸ I) ⟶ Spec A` is the closed fibre `V(I)`. -/
 theorem range_spec_map_quotient_mk {A : Type u} [CommRing A] (I : Ideal A) :
-    Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) =
+    Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) =
       PrimeSpectrum.zeroLocus (I : Set A) := by
   change Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk I)) = _
   rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker]
@@ -213,14 +215,14 @@ theorem exists_isClopen_preimage_eq_of_isIntegral_of_henselianPair (A : Type u) 
 
 /-- The morphism `W ×_S T ⟶ X ×_S T` induced by `w : W ⟶ X` over `S`, where `f : W ⟶ S` is the
 composite `w ≫ h`. -/
-noncomputable def pullbackMapOfFac {W X S T : Scheme.{u}} (w : W ⟶ X) (h : X ⟶ S) (f : W ⟶ S)
+noncomputable def pullbackMapOfFac {W X S T : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ X) (h : X ⟶ S) (f : W ⟶ S)
     (hw : w ≫ h = f) (q : T ⟶ S) : pullback f q ⟶ pullback h q :=
   pullback.lift (pullback.fst f q ≫ w) (pullback.snd f q)
     (by rw [Category.assoc, hw]; exact pullback.condition)
 
 /-- Base change of a subscheme is a base change:  the square formed by `pullbackMapOfFac` and the
 two first projections is cartesian over `w`. -/
-theorem isPullback_pullbackMapOfFac {W X S T : Scheme.{u}} (w : W ⟶ X) (h : X ⟶ S) (f : W ⟶ S)
+theorem isPullback_pullbackMapOfFac {W X S T : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ X) (h : X ⟶ S) (f : W ⟶ S)
     (hw : w ≫ h = f) (q : T ⟶ S) :
     IsPullback (pullbackMapOfFac w h f hw q) (pullback.fst f q) (pullback.fst h q) w := by
   subst hw
@@ -231,20 +233,20 @@ theorem isPullback_pullbackMapOfFac {W X S T : Scheme.{u}} (w : W ⟶ X) (h : X 
 
 /-- The range of one leg of a cartesian square of schemes is the preimage of the range of the
 opposite one. -/
-private theorem range_eq_preimage_range_of_isPullback {P X Y S : Scheme.{u}} {a : P ⟶ X}
+private theorem range_eq_preimage_range_of_isPullback {P X Y S : AlgebraicGeometry.Scheme.{u}} {a : P ⟶ X}
     {b : P ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S} (hp : IsPullback a b f g) :
     Set.range a = f ⁻¹' Set.range g := by
   rw [← hp.isoPullback_hom_fst]
   change Set.range (pullback.fst f g ∘ hp.isoPullback.hom) = _
   rw [Set.range_comp, hp.isoPullback.hom.surjective.range_eq, Set.image_univ,
-    Scheme.Pullback.range_fst]
+    AlgebraicGeometry.Scheme.Pullback.range_fst]
 
 /-! ### Lifting an open and closed subset off the closed fibre -/
 
 /-- If `j` is injective, the range of `a` is the preimage under `j` of the range of `a ≫ j`. -/
-private theorem range_eq_preimage_range_comp {P X Y : Scheme.{u}} (a : P ⟶ X) (j : X ⟶ Y)
+private theorem range_eq_preimage_range_comp {P X Y : AlgebraicGeometry.Scheme.{u}} (a : P ⟶ X) (j : X ⟶ Y)
     (hj : Function.Injective j) : Set.range a = j ⁻¹' Set.range (a ≫ j) := by
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hj.preimage_image]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hj.preimage_image]
 
 
 /-- **Lifting an open and closed subset off the closed fibre of an integral morphism.**  If
@@ -252,27 +254,27 @@ private theorem range_eq_preimage_range_comp {P X Y : Scheme.{u}} (a : P ⟶ X) 
 closed fibre `T ×_{Spec A} Spec (A ⧸ I)` is the restriction of an open and closed subset of
 `T`. -/
 theorem exists_isClopen_preimage_eq_of_isIntegralHom_of_henselianPair (A : Type u) [CommRing A]
-    (I : Ideal A) (hI : HenselianPair A I) {T : Scheme.{u}} (h : T ⟶ Spec (.of A))
-    [IsIntegralHom h]
-    {U : Set ↥(pullback h (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))}
+    (I : Ideal A) (hI : HenselianPair A I) {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsIntegralHom h]
+    {U : Set ↥(pullback h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))}
     (hU : IsClopen U) :
     ∃ V : Set T, IsClopen V ∧
-      pullback.fst h (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ⁻¹' V = U := by
-  let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
-  have : IsClosedImmersion q :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  have : IsAffine T := isAffine_of_isAffineHom h
+      pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ⁻¹' V = U := by
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  have : AlgebraicGeometry.IsClosedImmersion q :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have : AlgebraicGeometry.IsAffine T := AlgebraicGeometry.isAffine_of_isAffineHom h
   let B := Γ(T, ⊤)
-  let φ : CommRingCat.of A ⟶ B := Spec.preimage (T.isoSpec.inv ≫ h)
-  have hφ : Spec.map φ = T.isoSpec.inv ≫ h := Spec.map_preimage _
+  let φ : CommRingCat.of A ⟶ B := AlgebraicGeometry.Spec.preimage (T.isoSpec.inv ≫ h)
+  have hφ : AlgebraicGeometry.Spec.map φ = T.isoSpec.inv ≫ h := AlgebraicGeometry.Spec.map_preimage _
   let : Algebra A B := φ.hom.toAlgebra
-  have : IsIntegralHom (Spec.map φ) := hφ ▸ inferInstance
-  have : Algebra.IsIntegral A B := ⟨IsIntegralHom.SpecMap_iff.mp ‹_›⟩
+  have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map φ) := hφ ▸ inferInstance
+  have : Algebra.IsIntegral A B := ⟨AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp ‹_›⟩
   let j := pullback.fst h q ≫ T.isoSpec.hom
   have hr : Set.range j =
       Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk (I.map (algebraMap A B)))) := by
     change Set.range (T.isoSpec.hom ∘ pullback.fst h q) = _
-    rw [Set.range_comp, Scheme.Pullback.range_fst,
+    rw [Set.range_comp, AlgebraicGeometry.Scheme.Pullback.range_fst,
       show Set.range q = PrimeSpectrum.zeroLocus (I : Set A) from range_spec_map_quotient_mk I,
       range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker]
     ext b
@@ -281,7 +283,7 @@ theorem exists_isClopen_preimage_eq_of_isIntegralHom_of_henselianPair (A : Type 
       change I.map φ.hom ≤ (T.isoSpec.hom t).asIdeal
       rw [Ideal.map_le_iff_le_comap]
       change I ≤ (PrimeSpectrum.comap φ.hom (T.isoSpec.hom t)).asIdeal
-      have hh : (Spec.map φ) (T.isoSpec.hom t) = h t := by
+      have hh : (AlgebraicGeometry.Spec.map φ) (T.isoSpec.hom t) = h t := by
         rw [hφ]
         simp
       change I ≤ (h t).asIdeal at ht
@@ -291,7 +293,7 @@ theorem exists_isClopen_preimage_eq_of_isIntegralHom_of_henselianPair (A : Type 
       refine ⟨T.isoSpec.inv b, ?_, by simp⟩
       change I ≤ (h (T.isoSpec.inv b)).asIdeal
       have hh : h (T.isoSpec.inv b) = PrimeSpectrum.comap φ.hom b := by
-        change (T.isoSpec.inv ≫ h) b = (Spec.map φ) b
+        change (T.isoSpec.inv ≫ h) b = (AlgebraicGeometry.Spec.map φ) b
         rw [hφ]
       rw [hh]
       exact Ideal.map_le_iff_le_comap.mp hb
@@ -311,22 +313,22 @@ second factor, so the subset is pushed forward along the base change of the firs
 is legitimate because its fibres are connected — and lifted along the second factor by
 `AlgebraicGeometry.exists_isClopen_preimage_eq_of_isIntegralHom_of_henselianPair`. -/
 theorem exists_isClopen_preimage_eq_of_isProper_of_henselianPair (A : Type u) [CommRing A]
-    (I : Ideal A) (hI : HenselianPair A I) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
-    [GeometricallyConnected f.toNormalization]
-    {U : Set ↥(pullback f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))}
+    (I : Ideal A) (hI : HenselianPair A I) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.GeometricallyConnected f.toNormalization]
+    {U : Set ↥(pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))}
     (hU : IsClopen U) :
     ∃ V : Set X, IsClopen V ∧
-      pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ⁻¹' V = U := by
-  let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+      pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ⁻¹' V = U := by
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
   let g := f.toNormalization
   let h := f.fromNormalization
-  have hgf : g ≫ h = f := Scheme.Hom.toNormalization_fromNormalization f
-  have hgc : GeometricallyConnected g := ‹GeometricallyConnected f.toNormalization›
-  have hgp : IsProper g := Stacks.SteinFactorization.isProper_toNormalization f
+  have hgf : g ≫ h = f := AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization f
+  have hgc : AlgebraicGeometry.GeometricallyConnected g := ‹AlgebraicGeometry.GeometricallyConnected f.toNormalization›
+  have hgp : AlgebraicGeometry.IsProper g := Stacks.SteinFactorization.isProper_toNormalization f
   let g₀ := pullbackMapOfFac g h f hgf q
   have hg₀ := isPullback_pullbackMapOfFac g h f hgf q
-  have : IsProper g₀ := MorphismProperty.of_isPullback hg₀.flip hgp
-  have : GeometricallyConnected g₀ := MorphismProperty.of_isPullback hg₀.flip hgc
+  have : AlgebraicGeometry.IsProper g₀ := MorphismProperty.of_isPullback hg₀.flip hgp
+  have : AlgebraicGeometry.GeometricallyConnected g₀ := MorphismProperty.of_isPullback hg₀.flip hgc
   obtain ⟨himage, hpre⟩ := isClopen_image_and_preimage_image_eq g₀ g₀.isClosedMap g₀.surjective
     (fun z ↦ (g₀.isConnected_preimage_singleton z).isPreconnected) hU
   obtain ⟨V, hV, he⟩ :=
@@ -335,7 +337,7 @@ theorem exists_isClopen_preimage_eq_of_isProper_of_henselianPair (A : Type u) [C
   have hc : g₀ ≫ pullback.fst h q = pullback.fst f q ≫ g := pullback.lift_fst _ _ _
   ext x
   change g (pullback.fst f q x) ∈ V ↔ x ∈ U
-  rw [← Scheme.Hom.comp_apply, ← hc]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hc]
   change g₀ x ∈ pullback.fst h q ⁻¹' V ↔ x ∈ U
   rw [he]
   exact Set.ext_iff.mp hpre x
@@ -360,38 +362,38 @@ This is the second and third paragraphs of the proof of [Stacks, Tag 0CT9].  The
 the tag, with no compactification given, is
 `AlgebraicGeometry.exists_isClopen_isProper_of_henselianPair`. -/
 theorem exists_isClopen_isProper_of_henselianPair_of_compactification (A : Type u) [CommRing A]
-    (I : Ideal A) (hI : HenselianPair A I) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (hcpt : ∃ (P : Scheme.{u}) (j : X ⟶ P) (π : P ⟶ Spec (.of A)),
-      IsOpenImmersion j ∧ IsProper π ∧ j ≫ π = f)
-    (hconn : ∀ {P : Scheme.{u}} (π : P ⟶ Spec (.of A)) [IsProper π],
-      GeometricallyConnected π.toNormalization)
-    {Y : Scheme.{u}}
-    (i : Y ⟶ pullback f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))
-    [IsOpenImmersion i] [IsClosedImmersion i]
-    [IsProper (i ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))] :
-    ∃ (W : Scheme.{u}) (w : W ⟶ X) (_ : IsOpenImmersion w) (_ : IsClosedImmersion w)
-      (_ : IsProper (w ≫ f)),
-      let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+    (I : Ideal A) (hI : HenselianPair A I) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f]
+    (hcpt : ∃ (P : AlgebraicGeometry.Scheme.{u}) (j : X ⟶ P) (π : P ⟶ AlgebraicGeometry.Spec (.of A)),
+      AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.IsProper π ∧ j ≫ π = f)
+    (hconn : ∀ {P : AlgebraicGeometry.Scheme.{u}} (π : P ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper π],
+      AlgebraicGeometry.GeometricallyConnected π.toNormalization)
+    {Y : AlgebraicGeometry.Scheme.{u}}
+    (i : Y ⟶ pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsProper (i ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))] :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (w : W ⟶ X) (_ : AlgebraicGeometry.IsOpenImmersion w) (_ : AlgebraicGeometry.IsClosedImmersion w)
+      (_ : AlgebraicGeometry.IsProper (w ≫ f)),
+      let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
       let w₀ : pullback (w ≫ f) q ⟶ pullback f q :=
         pullback.lift (pullback.fst (w ≫ f) q ≫ w) (pullback.snd (w ≫ f) q)
           (by rw [Category.assoc]; exact pullback.condition)
       ∃ e : Y ≅ pullback (w ≫ f) q, e.hom ≫ w₀ = i := by
   classical
-  let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
   obtain ⟨P, j, π, hjo, hπp, hj⟩ := hcpt
-  have : IsOpenImmersion j := hjo
-  have : IsProper π := hπp
-  have : GeometricallyConnected π.toNormalization := hconn π
+  have : AlgebraicGeometry.IsOpenImmersion j := hjo
+  have : AlgebraicGeometry.IsProper π := hπp
+  have : AlgebraicGeometry.GeometricallyConnected π.toNormalization := hconn π
   -- The image of `Y` in the closed fibre of `P` is open and closed.
   let j₀ := pullbackMapOfFac j π f hj q
   have hj₀ := isPullback_pullbackMapOfFac j π f hj q
-  have : IsOpenImmersion j₀ := MorphismProperty.of_isPullback hj₀.flip ‹IsOpenImmersion j›
+  have : AlgebraicGeometry.IsOpenImmersion j₀ := MorphismProperty.of_isPullback hj₀.flip ‹AlgebraicGeometry.IsOpenImmersion j›
   have hj₀s : j₀ ≫ pullback.snd π q = pullback.snd f q := pullback.lift_snd _ _ _
-  have : IsProper ((i ≫ j₀) ≫ pullback.snd π q) := by
+  have : AlgebraicGeometry.IsProper ((i ≫ j₀) ≫ pullback.snd π q) := by
     rw [Category.assoc, hj₀s]
     infer_instance
-  have : IsProper (i ≫ j₀) := IsProper.of_comp _ (pullback.snd π q)
+  have : AlgebraicGeometry.IsProper (i ≫ j₀) := AlgebraicGeometry.IsProper.of_comp _ (pullback.snd π q)
   have hU : IsClopen (Set.range (i ≫ j₀)) :=
     ⟨(i ≫ j₀).isClosedMap.isClosed_range, (i ≫ j₀).isOpenEmbedding.isOpen_range⟩
   obtain ⟨V, hV, hV₀⟩ := exists_isClopen_preimage_eq_of_isProper_of_henselianPair A I hI π hU
@@ -400,7 +402,7 @@ theorem exists_isClopen_isProper_of_henselianPair_of_compactification (A : Type 
     refine subset_of_isClosed_of_forall_mem_zeroLocus I hI π π.isClosedMap hV.isClosed
       j.isOpenEmbedding.isOpen_range fun x hx hxV ↦ ?_
     obtain ⟨x₀, hx₀⟩ : x ∈ Set.range (pullback.fst π q) := by
-      rw [Scheme.Pullback.range_fst]
+      rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
       rwa [range_spec_map_quotient_mk I]
     have hx₀V : x₀ ∈ pullback.fst π q ⁻¹' V := by
       change pullback.fst π q x₀ ∈ V
@@ -416,20 +418,20 @@ theorem exists_isClopen_isProper_of_henselianPair_of_compactification (A : Type 
         rw [hy, hx₀]
   -- Cut `V` down to an open and closed subscheme of `X`.
   obtain ⟨W, v, hvOpen, hvClosed, hv⟩ := exists_isOpenImmersion_isClosedImmersion_range_eq hV
-  have : IsOpenImmersion v := hvOpen
+  have : AlgebraicGeometry.IsOpenImmersion v := hvOpen
   have hvj : Set.range v ⊆ Set.range j := hv ▸ hVj
-  let w := IsOpenImmersion.lift j v hvj
-  have hwj : w ≫ j = v := IsOpenImmersion.lift_fac j v hvj
+  let w := AlgebraicGeometry.IsOpenImmersion.lift j v hvj
+  have hwj : w ≫ j = v := AlgebraicGeometry.IsOpenImmersion.lift_fac j v hvj
   have hwRange : Set.range w = j ⁻¹' V := by
     rw [range_eq_preimage_range_comp w j j.isOpenEmbedding.injective, hwj, hv]
-  have : IsClosedImmersion w :=
-    IsClosedImmersion.of_isPreimmersion w (hwRange ▸ hV.isClosed.preimage j.continuous)
-  have : IsProper (w ≫ f) := by
+  have : AlgebraicGeometry.IsClosedImmersion w :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion w (hwRange ▸ hV.isClosed.preimage j.continuous)
+  have : AlgebraicGeometry.IsProper (w ≫ f) := by
     rw [← hj, ← Category.assoc, hwj]
     infer_instance
   refine ⟨W, w, inferInstance, inferInstance, inferInstance, ?_⟩
   change ∃ e : Y ≅ pullback (w ≫ f) q, e.hom ≫ pullbackMapOfFac w f (w ≫ f) rfl q = i
-  have : IsOpenImmersion (pullbackMapOfFac w f (w ≫ f) rfl q) :=
+  have : AlgebraicGeometry.IsOpenImmersion (pullbackMapOfFac w f (w ≫ f) rfl q) :=
     MorphismProperty.of_isPullback (isPullback_pullbackMapOfFac w f (w ≫ f) rfl q).flip
       inferInstance
   have hr : Set.range i = Set.range (pullbackMapOfFac w f (w ≫ f) rfl q) := by
@@ -438,11 +440,12 @@ theorem exists_isClopen_isProper_of_henselianPair_of_compactification (A : Type 
     rw [range_eq_preimage_range_comp i j₀ j₀.isOpenEmbedding.injective, ← hV₀]
     ext x₀
     change j₀ x₀ ∈ pullback.fst π q ⁻¹' V ↔ j (pullback.fst f q x₀) ∈ V
-    rw [← Scheme.Hom.comp_apply, ← hj₀.w]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hj₀.w]
     rfl
-  exact ⟨IsOpenImmersion.isoOfRangeEq i (pullbackMapOfFac w f (w ≫ f) rfl q) hr,
-    IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _⟩
+  exact ⟨AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq i (pullbackMapOfFac w f (w ≫ f) rfl q) hr,
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

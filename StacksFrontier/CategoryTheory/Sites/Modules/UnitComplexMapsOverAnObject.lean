@@ -73,13 +73,15 @@ other.
 * [Stacks Project, Tag 03EW](https://stacks.math.columbia.edu/tag/03EW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
   (O : Sheaf J RingCat.{u})
@@ -89,7 +91,7 @@ variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
 /-- **The morphism `O|_U ⟶ M|_U` sending `1` to a prescribed section of `M` over `U`.** -/
 def unitHomOver (M : SheafOfModules.{u} O) (U : C) (s : M.val.obj (op U)) :
     SheafOfModules.unit (O.over U) ⟶ M.over U :=
-  (unitHomEquiv (M.over U)).symm (overSections O M U s)
+  (_root_.SheafOfModules.unitHomEquiv (M.over U)).symm (overSections O M U s)
 
 omit [∀ V : C, HasSheafify (J.over V) AddCommGrpCat.{u}]
   [∀ V : C, (J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
@@ -109,10 +111,10 @@ theorem unitHom_ext_over {M : SheafOfModules.{u} O} {U : C}
     (h : f.val.app (op (Over.mk (𝟙 U))) (1 : (O.over U).obj.obj (op (Over.mk (𝟙 U)))) =
       g.val.app (op (Over.mk (𝟙 U))) (1 : (O.over U).obj.obj (op (Over.mk (𝟙 U))))) :
     f = g := by
-  refine (unitHomEquiv (M.over U)).injective ((overSectionsEquiv O M U).symm.injective ?_)
-  change (unitHomEquiv (M.over U) f).val (op (Over.mk (𝟙 U))) =
-    (unitHomEquiv (M.over U) g).val (op (Over.mk (𝟙 U)))
-  rw [unitHomEquiv_apply_coe, unitHomEquiv_apply_coe]
+  refine (_root_.SheafOfModules.unitHomEquiv (M.over U)).injective ((Root.SheafOfModules.overSectionsEquiv O M U).symm.injective ?_)
+  change (_root_.SheafOfModules.unitHomEquiv (M.over U) f).val (op (Over.mk (𝟙 U))) =
+    (_root_.SheafOfModules.unitHomEquiv (M.over U) g).val (op (Over.mk (𝟙 U)))
+  rw [_root_.SheafOfModules.unitHomEquiv_apply_coe, _root_.SheafOfModules.unitHomEquiv_apply_coe]
   exact h
 
 omit [∀ V : C, HasSheafify (J.over V) AddCommGrpCat.{u}]
@@ -121,7 +123,7 @@ omit [∀ V : C, HasSheafify (J.over V) AddCommGrpCat.{u}]
 section. -/
 theorem unitHomOver_comp {M N : SheafOfModules.{u} O} (U : C) (s : M.val.obj (op U))
     (g : M ⟶ N) :
-    unitHomOver O M U s ≫ (overFunctor O U).map g = unitHomOver O N U (g.val.app (op U) s) :=
+    unitHomOver O M U s ≫ (_root_.SheafOfModules.overFunctor O U).map g = unitHomOver O N U (g.val.app (op U) s) :=
   unitHom_ext_over O (by
     simp only [SheafOfModules.comp_val, PresheafOfModules.comp_app, unitHomOver_val_app_id]
     exact congrArg (fun t => g.val.app (op U) t) (unitHomOver_val_app_id O M U s))
@@ -141,25 +143,25 @@ strictly perfect complex that Stacks 08FR (1),
 the join that lets a morphism of `D(O|_U)` out of the structure sheaf be read, on a covering, as
 a section. -/
 def overFunctorUnitComplexIso (U : C) :
-    ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+    ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((HomologicalComplex.single (SheafOfModules.{u} O) (ComplexShape.up ℤ) 0).obj
           (SheafOfModules.unit O)) ≅
       unitComplexOver O U :=
-  (HomologicalComplex.singleMapHomologicalComplex (overFunctor O U) (ComplexShape.up ℤ) 0).app
+  (HomologicalComplex.singleMapHomologicalComplex (_root_.SheafOfModules.overFunctor O U) (ComplexShape.up ℤ) 0).app
       (SheafOfModules.unit O) ≪≫
     (HomologicalComplex.single (SheafOfModules.{u} (O.over U)) (ComplexShape.up ℤ) 0).mapIso
-      (overFunctorUnitIso O U)
+      (Root.SheafOfModules.overFunctorUnitIso O U)
 
 /-- **The morphism of complexes `O|_U[0] ⟶ A|_U` attached to a degree-zero cocycle section of
 `A` over `U`.** -/
 def cocycleHomOver (A : CochainComplex (SheafOfModules.{u} O) ℤ) (U : C)
     (s : (A.X 0).val.obj (op U)) (hs : (A.d 0 1).val.app (op U) s = 0) :
     unitComplexOver O U ⟶
-      ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A :=
+      ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A :=
   HomologicalComplex.mkHomFromSingle (unitHomOver O (A.X 0) U s) (fun k hk => by
     obtain rfl : k = 1 := by simpa using hk.symm
     refine unitHom_ext_over O ?_
-    change ((unitHomOver O (A.X 0) U s ≫ (overFunctor O U).map (A.d 0 1)).val.app
+    change ((unitHomOver O (A.X 0) U s ≫ (_root_.SheafOfModules.overFunctor O U).map (A.d 0 1)).val.app
       (op (Over.mk (𝟙 U)))) (1 : (O.over U).obj.obj (op (Over.mk (𝟙 U)))) = _
     rw [unitHomOver_comp, unitHomOver_val_app_id, hs]
     rfl)
@@ -177,7 +179,7 @@ theorem cocycleHomOver_f (A : CochainComplex (SheafOfModules.{u} O) ℤ) (U : C)
 sends `1` to.** -/
 def cocycleOfOver {A : CochainComplex (SheafOfModules.{u} O) ℤ} {U : C}
     (β : unitComplexOver O U ⟶
-      ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A) :
+      ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A) :
     (A.X 0).val.obj (op U) :=
   (((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
     (SheafOfModules.unit (O.over U))).inv ≫ β.f 0).val.app (op (Over.mk (𝟙 U))))
@@ -186,16 +188,16 @@ def cocycleOfOver {A : CochainComplex (SheafOfModules.{u} O) ℤ} {U : C}
 /-- **The section a morphism of complexes produces is a cocycle.** -/
 theorem cocycleOfOver_d {A : CochainComplex (SheafOfModules.{u} O) ℤ} {U : C}
     (β : unitComplexOver O U ⟶
-      ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A) :
+      ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A) :
     (A.d 0 1).val.app (op U) (cocycleOfOver O β) = 0 := by
   have hd : (unitComplexOver O U).d 0 1 = 0 :=
     HomologicalComplex.single_obj_d (V := SheafOfModules.{u} (O.over U))
       (c := ComplexShape.up ℤ) 0 (SheafOfModules.unit (O.over U)) 0 1
-  have h1 : β.f 0 ≫ (((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A).d 0 1
+  have h1 : β.f 0 ≫ (((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A).d 0 1
       = 0 := (β.comm 0 1).trans (by rw [hd, zero_comp])
   have h2 : (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
       (SheafOfModules.unit (O.over U))).inv ≫ β.f 0 ≫
-        (((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A).d 0 1 = 0 :=
+        (((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A).d 0 1 = 0 :=
     (congrArg (fun φ => (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
       (SheafOfModules.unit (O.over U))).inv ≫ φ) h1).trans comp_zero
   exact (congrArg (fun φ => φ.val.app (op (Over.mk (𝟙 U)))
@@ -212,7 +214,7 @@ theorem cocycleOfOver_cocycleHomOver (A : CochainComplex (SheafOfModules.{u} O) 
 section.** -/
 theorem eq_cocycleHomOver {A : CochainComplex (SheafOfModules.{u} O) ℤ} {U : C}
     (β : unitComplexOver O U ⟶
-      ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A) :
+      ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A) :
     β = cocycleHomOver O A U (cocycleOfOver O β) (cocycleOfOver_d O β) := by
   refine HomologicalComplex.from_single_hom_ext ?_
   rw [cocycleHomOver_f]
@@ -223,15 +225,15 @@ theorem eq_cocycleHomOver {A : CochainComplex (SheafOfModules.{u} O) ℤ} {U : C
 /-- **`cocycleOfOver` is natural in the complex.** -/
 theorem cocycleOfOver_comp {A B : CochainComplex (SheafOfModules.{u} O) ℤ} {U : C}
     (β : unitComplexOver O U ⟶
-      ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A) (g : A ⟶ B) :
+      ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).obj A) (g : A ⟶ B) :
     cocycleOfOver O
-        (β ≫ ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).map g) =
+        (β ≫ ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).map g) =
       (g.f 0).val.app (op U) (cocycleOfOver O β) := by
   have e : (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
         (SheafOfModules.unit (O.over U))).inv ≫
-          (β ≫ ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).map g).f 0 =
+          (β ≫ ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).map g).f 0 =
       ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-        (SheafOfModules.unit (O.over U))).inv ≫ β.f 0) ≫ (overFunctor O U).map (g.f 0) :=
+        (SheafOfModules.unit (O.over U))).inv ≫ β.f 0) ≫ (_root_.SheafOfModules.overFunctor O U).map (g.f 0) :=
     (Category.assoc _ _ _).symm
   exact (congrArg (fun φ : SheafOfModules.unit (O.over U) ⟶ (B.X 0).over U =>
     (φ.val.app (op (Over.mk (𝟙 U))))
@@ -240,3 +242,4 @@ theorem cocycleOfOver_comp {A B : CochainComplex (SheafOfModules.{u} O) ℤ} {U 
 end SheafOfModules
 
 end
+end Stacks

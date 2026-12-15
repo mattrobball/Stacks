@@ -134,27 +134,27 @@ universe u v
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
 /-- The augmentation of the standard resolution is surjective in every simplicial degree. -/
 theorem surjective_standardResolutionAugmentationHom (n : SimplexCategoryᵒᵖ) :
-    Function.Surjective (standardResolutionAugmentationHom A B n) := by
+    Function.Surjective (CommAlgCat.standardResolutionAugmentationHom A B n) := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = op ⦋m⦌ := ⟨n.unop.len, rfl⟩
   intro b
-  obtain ⟨p, hp⟩ := surjective_standardResolution_augmentation A B m b
-  exact ⟨p, by simpa [standardResolutionAugmentationHom] using hp⟩
+  obtain ⟨p, hp⟩ := CommAlgCat.surjective_standardResolution_augmentation A B m b
+  exact ⟨p, by simpa [CommAlgCat.standardResolutionAugmentationHom] using hp⟩
 
 /-- The term of the standard resolution in degree `n`, as an extension of `B` over `A`. -/
 def conormalExtension (n : SimplexCategoryᵒᵖ) : Algebra.Extension.{max u v} A B where
-  Ring := (standardResolution A B).left.obj n
-  algebra₂ := (standardResolutionAugmentationHom A B n).toAlgebra
+  Ring := (CommAlgCat.standardResolution A B).left.obj n
+  algebra₂ := (CommAlgCat.standardResolutionAugmentationHom A B n).toAlgebra
   isScalarTower :=
-    letI : Algebra ((standardResolution A B).left.obj n : Type (max u v))
-        (B : Type (max u v)) := (standardResolutionAugmentationHom A B n).toAlgebra
+    letI : Algebra ((CommAlgCat.standardResolution A B).left.obj n : Type (max u v))
+        (B : Type (max u v)) := (CommAlgCat.standardResolutionAugmentationHom A B n).toAlgebra
     IsScalarTower.of_algebraMap_eq (fun a =>
-      (((standardResolution A B).hom.app n).hom.commutes a).symm)
+      (((CommAlgCat.standardResolution A B).hom.app n).hom.commutes a).symm)
   σ := fun b => (surjective_standardResolutionAugmentationHom A B n b).choose
   algebraMap_σ := fun b => (surjective_standardResolutionAugmentationHom A B n b).choose_spec
 
@@ -162,15 +162,15 @@ def conormalExtension (n : SimplexCategoryᵒᵖ) : Algebra.Extension.{max u v} 
 theorem isPolynomialAlgebra_conormalExtension_ring (n : SimplexCategoryᵒᵖ) :
     Algebra.IsPolynomialAlgebra A (conormalExtension A B n).Ring := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = op ⦋m⦌ := ⟨n.unop.len, rfl⟩
-  exact standardResolution_obj_isPolynomialAlgebra A B _
+  exact CommAlgCat.standardResolution_obj_isPolynomialAlgebra A B _
 
 /-- A simplicial operator, read as a morphism of extensions. -/
 def conormalExtensionHom {i j : SimplexCategoryᵒᵖ} (f : i ⟶ j) :
     (conormalExtension A B i).Hom (conormalExtension A B j) where
-  toRingHom := ((standardResolution A B).left.map f).hom.toRingHom
-  toRingHom_algebraMap a := ((standardResolution A B).left.map f).hom.commutes a
+  toRingHom := ((CommAlgCat.standardResolution A B).left.map f).hom.toRingHom
+  toRingHom_algebraMap a := ((CommAlgCat.standardResolution A B).left.map f).hom.commutes a
   algebraMap_toRingHom x :=
-    RingHom.congr_fun (standardResolutionAugmentationHom_naturality A B f) x
+    RingHom.congr_fun (CommAlgCat.standardResolutionAugmentationHom_naturality A B f) x
 
 /-- The degree `n` term `(ker εₙ)/(ker εₙ)²` of the conormal simplicial module. -/
 abbrev conormalTerm (n : SimplexCategoryᵒᵖ) : ModuleCat.{max u v} B :=
@@ -186,16 +186,16 @@ theorem conormalExtensionHom_comp {i j k : SimplexCategoryᵒᵖ} (f : i ⟶ j) 
     conormalExtensionHom A B (f ≫ g) =
       (conormalExtensionHom A B g).comp (conormalExtensionHom A B f) := by
   apply Algebra.Extension.Hom.ext
-  change ((standardResolution A B).left.map (f ≫ g)).hom.toRingHom = _
-  rw [(standardResolution A B).left.map_comp]
+  change ((CommAlgCat.standardResolution A B).left.map (f ≫ g)).hom.toRingHom = _
+  rw [(CommAlgCat.standardResolution A B).left.map_comp]
   rfl
 
 /-- `conormalExtensionHom` sends the identity to the identity. -/
 theorem conormalExtensionHom_id (i : SimplexCategoryᵒᵖ) :
     conormalExtensionHom A B (𝟙 i) = Algebra.Extension.Hom.id (conormalExtension A B i) := by
   apply Algebra.Extension.Hom.ext
-  change ((standardResolution A B).left.map (𝟙 i)).hom.toRingHom = _
-  rw [(standardResolution A B).left.map_id]
+  change ((CommAlgCat.standardResolution A B).left.map (𝟙 i)).hom.toRingHom = _
+  rw [(CommAlgCat.standardResolution A B).left.map_id]
   rfl
 
 /-- The conormal simplicial `B`-module `n ↦ (ker εₙ)/(ker εₙ)²`, i.e. the sheaf `𝒥/𝒥²` of
@@ -217,19 +217,19 @@ def conormalSimplicialModule : SimplicialObject (ModuleCat.{max u v} B) where
 
 /-- The map `d : (ker εₙ)/(ker εₙ)² → Ω[Pₙ⁄A] ⊗[Pₙ] B` in simplicial degree `n`. -/
 def conormalToCotangentApp (n : SimplexCategoryᵒᵖ) :
-    conormalTerm A B n ⟶ cotangentTerm A B n := by
+    conormalTerm A B n ⟶ CommAlgCat.cotangentTerm A B n := by
   change conormalTerm A B n ⟶ ModuleCat.of B ((conormalExtension A B n).CotangentSpace)
   exact ModuleCat.ofHom (conormalExtension A B n).cotangentComplex
 
 /-- `d` sends the class of `x ∈ ker εₙ` to the pure differential `1 ⊗ d x`. -/
 theorem conormalToCotangentApp_mk (n : SimplexCategoryᵒᵖ) (x : (conormalExtension A B n).ker) :
     conormalToCotangentApp A B n (Algebra.Extension.Cotangent.mk x) =
-      cotangentTermDifferential A B n x.val := rfl
+      CommAlgCat.cotangentTermDifferential A B n x.val := rfl
 
 /-- The right-hand map `Ω[Pₙ⁄A] ⊗[Pₙ] B → Ω[B⁄A]` of the sequence of Stacks 09D5 in simplicial
 degree `n`. -/
 def cotangentTermToKaehler (n : SimplexCategoryᵒᵖ) :
-    cotangentTerm A B n ⟶ ModuleCat.of B (KaehlerDifferential A B) := by
+    CommAlgCat.cotangentTerm A B n ⟶ ModuleCat.of B (KaehlerDifferential A B) := by
   change ModuleCat.of B ((conormalExtension A B n).CotangentSpace) ⟶
     ModuleCat.of B (KaehlerDifferential A B)
   exact ModuleCat.ofHom (conormalExtension A B n).toKaehler
@@ -245,9 +245,9 @@ theorem toKaehler_one_tmul_D {R S : Type*} [CommRing R] [CommRing S] [Algebra R 
 
 /-- The right-hand map sends the pure differential `1 ⊗ d p` to `d (εₙ p)`. -/
 theorem cotangentTermToKaehler_D (n : SimplexCategoryᵒᵖ)
-    (p : (standardResolution A B).left.obj n) :
-    cotangentTermToKaehler A B n (cotangentTermDifferential A B n p) =
-      KaehlerDifferential.D A B (standardResolutionAugmentationHom A B n p) :=
+    (p : (CommAlgCat.standardResolution A B).left.obj n) :
+    cotangentTermToKaehler A B n (CommAlgCat.cotangentTermDifferential A B n p) =
+      KaehlerDifferential.D A B (CommAlgCat.standardResolutionAugmentationHom A B n p) :=
   toKaehler_one_tmul_D (conormalExtension A B n) p
 
 /-! ### The constant outer terms -/
@@ -276,32 +276,32 @@ def h1ToConormal : h1ConstSimplicialModule A B ⟶ conormalSimplicialModule A B 
 /-- The right-hand map `Ω ⟶ Ω[B⁄A]` as a morphism to a *constant* simplicial module: this is
 the second clause of `Stacks.Cotangent.outerTerms_constant`, read on the standard resolution. -/
 def cotangentToKaehlerConst :
-    (cotangentSimplicialModule A B).object ⟶ kaehlerConstSimplicialModule A B where
+    (CommAlgCat.cotangentSimplicialModule A B).object ⟶ kaehlerConstSimplicialModule A B where
   app n := cotangentTermToKaehler A B n
   naturality i j f := by
-    change cotangentMap A B f ≫ cotangentTermToKaehler A B j =
+    change CommAlgCat.cotangentMap A B f ≫ cotangentTermToKaehler A B j =
       cotangentTermToKaehler A B i ≫ 𝟙 _
     rw [Category.comp_id]
-    refine cotangentTerm_hom_ext A B i _ _ fun p => ?_
-    rw [ModuleCat.comp_apply, cotangentMap_D, cotangentTermToKaehler_D, cotangentTermToKaehler_D]
-    exact congrArg _ (RingHom.congr_fun (standardResolutionAugmentationHom_naturality A B f) p)
+    refine CommAlgCat.cotangentTerm_hom_ext A B i _ _ fun p => ?_
+    rw [ModuleCat.comp_apply, CommAlgCat.cotangentMap_D, cotangentTermToKaehler_D, cotangentTermToKaehler_D]
+    exact congrArg _ (RingHom.congr_fun (CommAlgCat.standardResolutionAugmentationHom_naturality A B f) p)
 
 /-- The morphism `d` of simplicial `B`-modules from `𝒥/𝒥²` to `Ω`, on the standard
 resolution. -/
 def conormalToCotangent :
-    conormalSimplicialModule A B ⟶ (cotangentSimplicialModule A B).object where
+    conormalSimplicialModule A B ⟶ (CommAlgCat.cotangentSimplicialModule A B).object where
   app n := conormalToCotangentApp A B n
   naturality i j f := by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
     obtain ⟨y, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective x
     change (conormalMap A B f ≫ conormalToCotangentApp A B j) _ =
-      (conormalToCotangentApp A B i ≫ cotangentMap A B f) _
+      (conormalToCotangentApp A B i ≫ CommAlgCat.cotangentMap A B f) _
     rw [ModuleCat.comp_apply, ModuleCat.comp_apply]
     change conormalToCotangentApp A B j (Algebra.Extension.Cotangent.map
         (conormalExtensionHom A B f) (Algebra.Extension.Cotangent.mk y)) = _
     rw [Algebra.Extension.Cotangent.map_mk, conormalToCotangentApp_mk,
       conormalToCotangentApp_mk]
-    exact (cotangentMap_D A B f y.val).symm
+    exact (CommAlgCat.cotangentMap_D A B f y.val).symm
 
 /-! ### The four-term exact sequence, read degreewise on the standard resolution -/
 
@@ -337,7 +337,7 @@ abbrev kaehlerConstMooreComplex : ChainComplex (ModuleCat.{max u v} B) ℕ :=
 
 /-- `d` on Moore complexes: the map `H_*(C_{B/A}, 𝒥/𝒥²) → H_*(L_{B/A})` of Stacks 09D5 is the
 map it induces on homology. -/
-def conormalToCotangentMoore : conormalMooreComplex A B ⟶ cotangentMooreComplex A B :=
+def conormalToCotangentMoore : conormalMooreComplex A B ⟶ CommAlgCat.cotangentMooreComplex A B :=
   (AlgebraicTopology.alternatingFaceMapComplex (ModuleCat.{max u v} B)).map
     (conormalToCotangent A B)
 
@@ -346,7 +346,7 @@ def h1ToConormalMoore : h1ConstMooreComplex A B ⟶ conormalMooreComplex A B :=
   (AlgebraicTopology.alternatingFaceMapComplex (ModuleCat.{max u v} B)).map (h1ToConormal A B)
 
 /-- The right-hand map on Moore complexes. -/
-def cotangentToKaehlerMoore : cotangentMooreComplex A B ⟶ kaehlerConstMooreComplex A B :=
+def cotangentToKaehlerMoore : CommAlgCat.cotangentMooreComplex A B ⟶ kaehlerConstMooreComplex A B :=
   (AlgebraicTopology.alternatingFaceMapComplex (ModuleCat.{max u v} B)).map
     (cotangentToKaehlerConst A B)
 
@@ -565,7 +565,7 @@ def conormalComplex : CochainComplex (ModuleCat.{max u v} B) ℤ :=
 
 /-- `d`, read as a morphism from the conormal complex to the cotangent complex `L_{B/A}` of
 Tag 08PN. -/
-def conormalToCotangentComplex : conormalComplex A B ⟶ cotangentComplex A B :=
+def conormalToCotangentComplex : conormalComplex A B ⟶ CommAlgCat.cotangentComplex A B :=
   HomologicalComplex.extendMap (conormalToCotangentMoore A B) (ComplexShape.embeddingUpIntLE 0)
 
 /-- **Stacks 09D5**, the map `H_n(C_{B/A}, 𝒥/𝒥²) → H_n(L_{B/A})` is an isomorphism for every

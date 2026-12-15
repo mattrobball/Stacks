@@ -79,11 +79,13 @@ target Stacks 06CU and Stacks 07XN name.
 * [Stacks Project, Tag 06CX](https://stacks.math.columbia.edu/tag/06CX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uC vC uX vX
 
@@ -101,8 +103,8 @@ private theorem exists_stage_fiber_iso (p : X ⥤ 𝒞) [p.IsFibered]
     [(Deformation.Artin.colimitComparison p E d).EssSurj]
     (x : p.Fiber d.pt) :
     ∃ (i₀ : I) (x₀ : p.Fiber (E.obj i₀)),
-      Nonempty ((Functor.chosenPullbacks p).obj (d.π.app i₀) x₀ ≅ x) := by
-  obtain ⟨io, a, ha⟩ := Cat.exists_stage_obj_of_colimit.{max vX uC uX vC, v, w}
+      Nonempty ((CategoryTheory.Functor.chosenPullbacks p).obj (d.π.app i₀) x₀ ≅ x) := by
+  obtain ⟨io, a, ha⟩ := CategoryTheory.Cat.exists_stage_obj_of_colimit.{max vX uC uX vC, v, w}
     (Deformation.Artin.fiberDiagram p E)
     ((Deformation.Artin.colimitComparison p E d).objPreimage x)
   exact ⟨io.unop, _,
@@ -136,41 +138,41 @@ private theorem exists_descent_of_essSurj (p : X ⥤ 𝒞) [p.IsFibered]
       (𝟭 𝒞).IsHomLift g (p.map φ) := fun {_ _ _ _ g φ} h =>
     IsHomLift.of_fac' (𝟭 𝒞) g _ (IsHomLift.domain_eq p g φ) (IsHomLift.codomain_eq p g φ)
       (IsHomLift.fac' p g φ)
-  have βf : (Functor.chosenPullbacks p).obj (d.π.app i')
-      ((Functor.chosenPullbacks p).obj (E.map j₀) x₀) ≅ x :=
-    ((Functor.chosenPullbacks p).objCompIso (d.π.app i') (E.map j₀) x₀).symm ≪≫
-      eqToIso (congrArg (fun g => (Functor.chosenPullbacks p).obj g x₀) (d.w j₀)) ≪≫ ex
+  have βf : (CategoryTheory.Functor.chosenPullbacks p).obj (d.π.app i')
+      ((CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀) ≅ x :=
+    ((CategoryTheory.Functor.chosenPullbacks p).objCompIso (d.π.app i') (E.map j₀) x₀).symm ≪≫
+      eqToIso (congrArg (fun g => (CategoryTheory.Functor.chosenPullbacks p).obj g x₀) (d.w j₀)) ≪≫ ex
   have hγ' : (𝟭 𝒞).IsHomLift (E.map j)
-      (eqToHom ((Functor.chosenPullbacks p).obj (E.map j₀) x₀).property ≫
+      (eqToHom ((CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀).property ≫
         E.map j ≫ eqToHom y.property.symm) :=
     IsHomLift.of_fac' (𝟭 𝒞) (E.map j) _
-      ((Functor.chosenPullbacks p).obj (E.map j₀) x₀).property y.property rfl
+      ((CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀).property y.property rfl
   have hδ : p.IsHomLift (d.π.app i')
-      ((Functor.chosenPullbacks p).map (d.π.app i')
-        ((Functor.chosenPullbacks p).obj (E.map j₀) x₀)) :=
-    ((Functor.chosenPullbacks p).isStronglyCartesian _ _).toIsHomLift
+      ((CategoryTheory.Functor.chosenPullbacks p).map (d.π.app i')
+        ((CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀)) :=
+    ((CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian _ _).toIsHomLift
   have hβ : p.IsHomLift (𝟙 d.pt) (Functor.Fiber.fiberInclusion.map βf.hom) := βf.hom.property
-  refine ⟨i', j, (Functor.chosenPullbacks p).obj (E.map j₀) x₀,
-    (Functor.chosenPullbacks p).obj (d.π.app i')
-      ((Functor.chosenPullbacks p).obj (E.map j₀) x₀),
-    (Functor.chosenPullbacks p).map (d.π.app i')
-      ((Functor.chosenPullbacks p).obj (E.map j₀) x₀),
+  refine ⟨i', j, (CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀,
+    (CategoryTheory.Functor.chosenPullbacks p).obj (d.π.app i')
+      ((CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀),
+    (CategoryTheory.Functor.chosenPullbacks p).map (d.π.app i')
+      ((CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀),
     Functor.Fiber.fiberInclusion.map βf.hom,
-    eqToHom ((Functor.chosenPullbacks p).obj (E.map j₀) x₀).property ≫ E.map j ≫
+    eqToHom ((CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀).property ≫ E.map j ≫
         eqToHom y.property.symm,
-    (Functor.chosenPullbacks p).isStronglyCartesian _ _, hβ,
+    (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian _ _, hβ,
     ⟨Functor.Fiber.fiberInclusion.map βf.inv,
       by rw [← CategoryTheory.Functor.map_comp, Iso.hom_inv_id,
         CategoryTheory.Functor.map_id]; rfl,
       by rw [← CategoryTheory.Functor.map_comp, Iso.inv_hom_id,
         CategoryTheory.Functor.map_id]; rfl⟩, ?_, ?_⟩
   · have := hγ'
-    exact Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
+    exact CategoryTheory.Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
   · refine eq_of_isHomLift_id (d.π.app i) _ _ ?_ ?_
     · have hcomp : (𝟭 𝒞).IsHomLift (d.π.app i' ≫ E.map j)
-          (p.map ((Functor.chosenPullbacks p).map (d.π.app i')
-              ((Functor.chosenPullbacks p).obj (E.map j₀) x₀)) ≫
-            (eqToHom ((Functor.chosenPullbacks p).obj (E.map j₀) x₀).property ≫
+          (p.map ((CategoryTheory.Functor.chosenPullbacks p).map (d.π.app i')
+              ((CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀)) ≫
+            (eqToHom ((CategoryTheory.Functor.chosenPullbacks p).obj (E.map j₀) x₀).property ≫
               E.map j ≫ eqToHom y.property.symm)) :=
         have := hγ'
         have := hlift hδ
@@ -182,8 +184,8 @@ private theorem exists_descent_of_essSurj (p : X ⥤ 𝒞) [p.IsFibered]
 
 end Descent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **A limit preserving category fibred in groupoids has limit preserving on objects structure
 morphism.** If the comparison `colim 𝒳_{Tᵢ} ⥤ 𝒳_T` is an equivalence for every cofiltered inverse
@@ -215,9 +217,9 @@ weakens from an equivalence of categories to essential surjectivity. The remaini
 Stacks 07XN are not proved here; see the implementation notes of this module. -/
 @[stacks 07XN "the implication (2) ⟹ (1)"]
 theorem isStackInSetoids_and_isLimitPreservingOnObjects_of_isLimitPreserving
-    (h : 𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ∧
+    (h : (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ∧
       Deformation.Artin.IsLimitPreserving.{u, v, w, u + 1, u} B S hS 𝒳) :
-    𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ∧
+    (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ∧
       BigFppfOver.IsLimitPreservingOnObjects.{u, v, w, u, u + 1} B S hS 𝒳
         (terminalCFG B S hS)
         (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳)) :=
@@ -226,3 +228,4 @@ theorem isStackInSetoids_and_isLimitPreservingOnObjects_of_isLimitPreserving
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

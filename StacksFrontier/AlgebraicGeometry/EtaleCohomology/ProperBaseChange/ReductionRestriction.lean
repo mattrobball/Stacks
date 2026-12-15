@@ -38,23 +38,23 @@ variable (k k' : Type u) [Field k] [Field k'] [Algebra k k'] {X : Scheme.{u}}
 
 /-- The unit `F ⟶ i_* i^{-1} F` along the reduction `i : X_red ⟶ X` is an isomorphism. -/
 theorem isIso_unit_reductionι (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :
-    IsIso ((etaleAbelianInverseImageDirectImageAdj.{u, 0} X.reductionι).unit.app F) := by
-  have : UniversalHomeomorphism X.reductionι :=
-    inferInstanceAs (UniversalHomeomorphism X.nilradical.subschemeι)
-  have := etaleAbelianInverseImage_isEquivalence_of_universalHomeomorphism.{u, 0} X.reductionι
+    IsIso ((etaleAbelianInverseImageDirectImageAdj.{u, 0} (AlgebraicGeometry.Scheme.reductionι X)).unit.app F) := by
+  have : AlgebraicGeometry.UniversalHomeomorphism (AlgebraicGeometry.Scheme.reductionι X) :=
+    inferInstanceAs (AlgebraicGeometry.UniversalHomeomorphism X.nilradical.subschemeι)
+  have := etaleAbelianInverseImage_isEquivalence_of_universalHomeomorphism.{u, 0} (AlgebraicGeometry.Scheme.reductionι X)
   infer_instance
 
 /-- The unit isomorphism `F ≅ i_* i^{-1} F` along the reduction `i : X_red ⟶ X`. -/
 private noncomputable def unitIsoReductionι (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :
-    F ≅ (etaleAbelianDirectImage.{u, 0} X.reductionι).obj
-      ((etaleAbelianInverseImage.{u, 0} X.reductionι).obj F) :=
+    F ≅ (etaleAbelianDirectImage.{u, 0} (AlgebraicGeometry.Scheme.reductionι X)).obj
+      ((etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.Scheme.reductionι X)).obj F) :=
   have := isIso_unit_reductionι F
-  asIso ((etaleAbelianInverseImageDirectImageAdj.{u, 0} X.reductionι).unit.app F)
+  asIso ((etaleAbelianInverseImageDirectImageAdj.{u, 0} (AlgebraicGeometry.Scheme.reductionι X)).unit.app F)
 
 variable [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
-  [HasExt.{w} (Sheaf X.reduction.smallEtaleTopology AddCommGrpCat.{u + 1})]
+  [HasExt.{w} (Sheaf (AlgebraicGeometry.Scheme.reduction X).smallEtaleTopology AddCommGrpCat.{u + 1})]
   [HasExt.{w} (Sheaf (scalarExtension k k' π).smallEtaleTopology AddCommGrpCat.{u + 1})]
-  [HasExt.{w} (Sheaf (scalarExtension k k' (X.reductionι ≫ π)).smallEtaleTopology
+  [HasExt.{w} (Sheaf (scalarExtension k k' ((AlgebraicGeometry.Scheme.reductionι X) ≫ π)).smallEtaleTopology
     AddCommGrpCat.{u + 1})]
 
 /-- **Surjectivity of restriction can be tested on the reduction.** -/
@@ -63,10 +63,10 @@ theorem surjective_etaleCohomologyRestrictionMap_iff_reduction
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, w} (scalarExtensionFst k k' π)
         F q) ↔
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, w}
-        (scalarExtensionFst k k' (X.reductionι ≫ π))
-        ((etaleAbelianInverseImage.{u, 0} X.reductionι).obj F) q) := by
+        (scalarExtensionFst k k' ((AlgebraicGeometry.Scheme.reductionι X) ≫ π))
+        ((etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.Scheme.reductionι X)).obj F) q) := by
   rw [← etaleCohomologyRestrictionMap_surjective_directImage_iff_of_isFinite.{u, w}
-    X.reductionι _ _ _ (isPullback_scalarExtension_closed k k' π X.reductionι)]
+    (AlgebraicGeometry.Scheme.reductionι X) _ _ _ (isPullback_scalarExtension_closed k k' π (AlgebraicGeometry.Scheme.reductionι X))]
   exact ⟨surjective_etaleCohomologyRestrictionMap_of_iso_objectUniverse.{u, w} _
     (unitIsoReductionι F) q,
     surjective_etaleCohomologyRestrictionMap_of_iso_objectUniverse.{u, w} _
@@ -78,10 +78,10 @@ theorem bijective_etaleCohomologyRestrictionMap_iff_reduction
     Function.Bijective (etaleCohomologyRestrictionMap.{u, 0, w} (scalarExtensionFst k k' π)
         F q) ↔
       Function.Bijective (etaleCohomologyRestrictionMap.{u, 0, w}
-        (scalarExtensionFst k k' (X.reductionι ≫ π))
-        ((etaleAbelianInverseImage.{u, 0} X.reductionι).obj F) q) := by
+        (scalarExtensionFst k k' ((AlgebraicGeometry.Scheme.reductionι X) ≫ π))
+        ((etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.Scheme.reductionι X)).obj F) q) := by
   rw [← etaleCohomologyRestrictionMap_bijective_directImage_iff_of_isFinite.{u, w}
-    X.reductionι _ _ _ (isPullback_scalarExtension_closed k k' π X.reductionι)]
+    (AlgebraicGeometry.Scheme.reductionι X) _ _ _ (isPullback_scalarExtension_closed k k' π (AlgebraicGeometry.Scheme.reductionι X))]
   exact ⟨bijective_etaleCohomologyRestrictionMap_of_iso.{u, w} _ (unitIsoReductionι F) q,
     bijective_etaleCohomologyRestrictionMap_of_iso.{u, w} _ (unitIsoReductionι F).symm q⟩
 

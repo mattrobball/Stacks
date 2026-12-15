@@ -47,7 +47,8 @@ open subsets of `X` with `W = ⋂ i, U i`.
 
 @[expose] public section
 
-open Topology CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.Topology CategoryTheory CategoryTheory.Limits
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -122,7 +123,7 @@ theorem exists_directed_qcOpen_iInter_specGen.{u} {X : Type u} [TopologicalSpace
   classical
   -- `E` is constructibly closed, hence compact, and so is its set of generalizations.
   have hWcompact : IsCompact (specGen E) :=
-    (IsConstructible.isClosed_constructibleTopology hE).isCompact_of_constructibleTopology.specGen
+    (Stacks.IsCompact.specGen (IsClosed.isCompact_of_constructibleTopology (IsConstructible.isClosed_constructibleTopology hE)))
   -- Index by the quasi-compact open neighborhoods of `specGen E`, ordered by
   -- inclusion (so the order is codirected with lower bound `V ∩ W`).
   let I := {V : Set X // IsOpen V ∧ IsCompact V ∧ specGen E ⊆ V}
@@ -370,3 +371,4 @@ theorem isSpectral_specGen_diff_constructible [SpectralSpace X] {E : Set X}
     exists_directed_qcOpen_iInter_specGen hE
   obtain ⟨hlim⟩ := isLimit_diffLimitCone U hmono hWeq
   exact spectralSpace_of_isLimit_diffDiagram U E hE hUopen hUcomp hmono _ hlim
+end Stacks

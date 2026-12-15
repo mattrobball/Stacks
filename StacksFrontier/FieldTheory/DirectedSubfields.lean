@@ -48,6 +48,7 @@ of a nonzero element of the intersection.
 
 @[expose] public section
 
+namespace Stacks
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
 /-! ### Coordinate subsets -/
@@ -81,6 +82,7 @@ theorem coordSubset_mono {n : ℕ} {F F' : IntermediateField k K} (hF : F ≤ F'
 /-! ### Auxiliary lemmas -/
 
 namespace IntermediateField
+open scoped _root_.IntermediateField
 
 /-- An element belongs to an infimum of a family of intermediate fields if and only if it
 belongs to every member of the family. -/
@@ -181,3 +183,4 @@ theorem intersection_subfields_07P3 {A : Type*} [Nonempty A]
   exact ⟨fun ⟨v, hv, hv0⟩ _ =>
       ⟨v, Set.inter_subset_inter subset_rfl (coordSubset_mono bot_le) hv, hv0⟩,
     exists_ne_zero_mem_coordSubset_bot Kα hinf hdir' V⟩
+end Stacks

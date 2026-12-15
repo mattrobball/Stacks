@@ -37,16 +37,18 @@ hypothetical specialization `u ⤳ u'` along the groupoid to contradict minimali
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Stacks.Groupoids
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Two points of the source of an integral morphism that lie in the same fibre and are related
 by specialization are equal, because the fibres of an integral morphism are discrete. -/
-private lemma eq_of_specializes_same_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegralHom f] {x y : X} (hxy : x ⤳ y) (hfy : f x = f y) : x = y := by
+private lemma eq_of_specializes_same_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegralHom f] {x y : X} (hxy : x ⤳ y) (hfy : f x = f y) : x = y := by
   let yF : f.fiber (f x) := (f.fiberHomeo (f x)).symm ⟨y, hfy.symm⟩
   have hF : f.asFiber x ⤳ yF := by
     change (f.fiberHomeo (f x)).symm ⟨x, rfl⟩ ⤳ yF
@@ -60,8 +62,8 @@ private lemma eq_of_specializes_same_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- Distinct points joined by an arrow of a groupoid scheme with finite source and target cannot
 be related by specialization. -/
 @[stacks 0ABG]
-theorem not_specialization_of_exists_arrow {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
+theorem not_specialization_of_exists_arrow {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
     {u u' : G.objects.left} (hne : u ≠ u')
     (horbit : ∃ r : G.arrows.left, G.source.left r = u ∧ G.target.left r = u') :
     ¬ (u ⤳ u') := by
@@ -100,3 +102,4 @@ theorem not_specialization_of_exists_arrow {S : Scheme.{u}} (G : GroupoidScheme 
   exact hvw_ne (le_antisymm (hvmin hw hvw) hvw)
 
 end AlgebraicGeometry
+end Stacks

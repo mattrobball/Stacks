@@ -192,12 +192,12 @@ omits a weakly associated point. -/
 @[stacks 084K]
 theorem exists_isSchemeTheoreticallyDense_open_notMem_weaklyAssociatedPoint :
     ∃ (X : Scheme.{u}) (U : X.Opens) (x : X),
-      IsReduced X ∧ Scheme.Opens.IsSchemeTheoreticallyDense U ∧
+      AlgebraicGeometry.IsReduced X ∧ AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense U ∧
         x ∈ Stacks.Divisors.schemeWeaklyAssociatedPoints X ∧ x ∉ (U : Set X) := by
   let X : Scheme.{u} := Spec (.of EventuallyConstantSeqRing.{u})
   have : _root_.IsReduced EventuallyConstantSeqRing.{u} :=
     isReduced_of_injective eventuallyConstantSeq.subtype Subtype.val_injective
-  have : IsReduced X :=
+  have : AlgebraicGeometry.IsReduced X :=
     (AlgebraicGeometry.affine_isReduced_iff (.of EventuallyConstantSeqRing.{u})).2 inferInstance
   let U : X.Opens := denseOpen
   have hU_dense : Dense (U : Set X) := by
@@ -218,7 +218,7 @@ theorem exists_isSchemeTheoreticallyDense_open_notMem_weaklyAssociatedPoint :
       change spike i ∉ RingHom.ker (evalRingHom i)
       simp [RingHom.mem_ker, evalRingHom, spike]
     exact ⟨y, hWV hyW, hyU⟩
-  have hU_st : Scheme.Opens.IsSchemeTheoreticallyDense U :=
+  have hU_st : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense U :=
     ((AlgebraicGeometry.dense_open_tfae U).out 1 3).mp hU_dense
   have hxnot : infinityPoint ∉ (U : Set X) := by
     intro hx

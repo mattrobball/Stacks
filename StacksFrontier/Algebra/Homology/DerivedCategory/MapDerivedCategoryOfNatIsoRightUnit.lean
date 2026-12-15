@@ -30,14 +30,16 @@ definitions rather than their unfolded bodies.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category
+open _root_.CategoryTheory.Category
 
-variable {A B : Type*} [Category A] [Abelian A] [HasDerivedCategory A] [Category B] [Abelian B]
+variable {A B : Type*} [CategoryTheory.Category A] [CategoryTheory.Abelian A] [HasDerivedCategory A] [CategoryTheory.Category B] [CategoryTheory.Abelian B]
   [HasDerivedCategory B] {F : A ⥤ B} {G : B ⥤ A} [F.Additive] [G.Additive]
-  [Limits.PreservesFiniteLimits F] [Limits.PreservesFiniteColimits F]
-  [Limits.PreservesFiniteLimits G] [Limits.PreservesFiniteColimits G]
+  [CategoryTheory.Limits.PreservesFiniteLimits F] [CategoryTheory.Limits.PreservesFiniteColimits F]
+  [CategoryTheory.Limits.PreservesFiniteLimits G] [CategoryTheory.Limits.PreservesFiniteColimits G]
 
 /-- **The unit of a transported degreewise derived adjunction, on the homotopy category.**  Let
 `adjD = adj₀.mapDerivedCategory.ofNatIsoRight ι.symm` and
@@ -51,7 +53,7 @@ theorem mapDerivedCategoryAdjunction_ofNatIsoRight_unit_app_Qh (adj₀ : F ⊣ G
     (c : DerivedCategory.Qh ⋙ L ⟶ hG ⋙ DerivedCategory.Qh)
     (hfac : ∀ N, ι.hom.app (DerivedCategory.Qh.obj N) ≫ G.mapDerivedCategoryFactorsh.hom.app N =
       c.app N ≫ DerivedCategory.Qh.map (ε.inv.app N))
-    (adjD : F.mapDerivedCategory ⊣ L) (hadjD : adjD = adj₀.mapDerivedCategory.ofNatIsoRight ι.symm)
+    (adjD : F.mapDerivedCategory ⊣ L) (hadjD : adjD = (Adjunction.mapDerivedCategory adj₀).ofNatIsoRight ι.symm)
     (hadj : F.mapHomotopyCategory (ComplexShape.up ℤ) ⊣ hG)
     (hhadj : hadj =
       (Adjunction.mapHomotopyCategoryAdjunction adj₀ (ComplexShape.up ℤ)).ofNatIsoRight ε)
@@ -63,13 +65,14 @@ theorem mapDerivedCategoryAdjunction_ofNatIsoRight_unit_app_Qh (adj₀ : F ⊣ G
   have hc : ∀ N, G.mapDerivedCategoryFactorsh.inv.app N ≫ ι.inv.app (DerivedCategory.Qh.obj N) ≫
       c.app N = DerivedCategory.Qh.map (ε.hom.app N) := by
     intro N
-    rw [← cancel_epi (G.mapDerivedCategoryFactorsh.hom.app N), Iso.hom_inv_id_app_assoc,
-      ← cancel_epi (ι.hom.app (DerivedCategory.Qh.obj N)), Iso.hom_inv_id_app_assoc,
-      reassoc_of% (hfac N), ← Functor.map_comp, Iso.inv_hom_id_app, Functor.map_id, comp_id]
+    rw [← CategoryTheory.cancel_epi (G.mapDerivedCategoryFactorsh.hom.app N), CategoryTheory.Iso.hom_inv_id_app_assoc,
+      ← CategoryTheory.cancel_epi (ι.hom.app (DerivedCategory.Qh.obj N)), CategoryTheory.Iso.hom_inv_id_app_assoc,
+      reassoc_of% (hfac N), ← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, comp_id]
   have hn := ι.inv.naturality (F.mapDerivedCategoryFactorsh.hom.app M)
   have hu := mapDerivedCategoryAdjunction_unit_app_Qh adj₀ M
-  rw [Adjunction.ofNatIsoRight_unit, Adjunction.ofNatIsoRight_unit, NatTrans.comp_app,
-    NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerLeft_app, Iso.symm_hom, assoc,
-    ← reassoc_of% hn, reassoc_of% hu, hc, Functor.map_comp]
+  rw [CategoryTheory.Adjunction.ofNatIsoRight_unit, CategoryTheory.Adjunction.ofNatIsoRight_unit, CategoryTheory.NatTrans.comp_app,
+    CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Iso.symm_hom, assoc,
+    ← reassoc_of% hn, reassoc_of% hu, hc, CategoryTheory.Functor.map_comp]
 
 end CategoryTheory
+end Stacks

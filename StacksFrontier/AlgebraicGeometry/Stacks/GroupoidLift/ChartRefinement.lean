@@ -20,27 +20,29 @@ and it is affine, so it is a chart by a single ring.
 * `AlgebraicGeometry.BigFppfOver.exists_affine_surjective_etale_refinement_factor`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of the site from an open piece `V` of `c` into an open piece `O` of `U`, lifting
 `k : c ⟶ U` when the image of `V` lands in that of `O`. -/
 theorem BigFppfOver.exists_restrict_hom {c U V O : BigFppfOver B S hS} (k : c ⟶ U)
-    (uc : V ⟶ c) (uU : O ⟶ U) (huU : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map uU))
+    (uc : V ⟶ c) (uU : O ⟶ U) (huU : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map uU))
     (hsub : Set.range ((BigFppfOver.toScheme B S hS).map (uc ≫ k)) ⊆
       Set.range ((BigFppfOver.toScheme B S hS).map uU)) :
     ∃ g : V ⟶ O, g ≫ uU = uc ≫ k := by
-  let g₀ := IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map uU)
+  let g₀ := AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map uU)
     ((BigFppfOver.toScheme B S hS).map (uc ≫ k)) hsub
   have hg₀ : g₀ ≫ (BigFppfOver.toScheme B S hS).map uU =
-      (BigFppfOver.toScheme B S hS).map (uc ≫ k) := IsOpenImmersion.lift_fac _ _ _
+      (BigFppfOver.toScheme B S hS).map (uc ≫ k) := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   refine ⟨Over.homMk (B.inclusion.preimage (X := V.left) (Y := O.left) g₀) ?_, ?_⟩
   · apply B.inclusion.map_injective
     rw [Functor.map_comp, B.inclusion.map_preimage]
@@ -58,7 +60,7 @@ theorem BigFppfOver.exists_restrict_hom {c U V O : BigFppfOver B S hS} (k : c �
 /-- A property of morphisms of schemes that respects isomorphisms holds for the image of `f`
 out of a coproduct `T` of pieces `T' j` as soon as it holds for the induced map on the coproduct
 of the images of the restrictions `p j` of `f`. -/
-private theorem BigFppfOver.map_of_sigmaDesc {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
+private theorem BigFppfOver.map_of_sigmaDesc {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso]
     {σ : Type u} {T' : σ → BigFppfOver B S hS} {T M : BigFppfOver B S hS} (c : ∀ j, T' j ⟶ T)
     (e : (∐ fun j ↦ (BigFppfOver.toScheme B S hS).obj (T' j)) ≅
       (BigFppfOver.toScheme B S hS).obj T)
@@ -79,15 +81,15 @@ a surjective étale `q : c ⟶ a` and a morphism `k : c ⟶ U` admit an affine `
 such that `r ≫ q` is surjective and étale, and an affine `W` étale over `U` by `s` through which
 `r ≫ k` factors. -/
 theorem BigFppfOver.exists_affine_surjective_etale_refinement_factor
-    {a c U : BigFppfOver B S hS} (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (q : c ⟶ a) (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q)) (k : c ⟶ U) :
+    {a c U : BigFppfOver B S hS} (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (q : c ⟶ a) (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) (k : c ⟶ U) :
     ∃ (c' W : BigFppfOver B S hS) (r : c' ⟶ c) (s : W ⟶ U) (m : c' ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c') ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map (r ≫ q)) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map (r ≫ q)) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map s) ∧ m ≫ s = r ≫ k := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (r ≫ q)) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (r ≫ q)) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) ∧ m ≫ s = r ≫ k := by
   classical
   have _ := ha
   have _ := hqe
@@ -105,7 +107,7 @@ theorem BigFppfOver.exists_affine_surjective_etale_refinement_factor
     intro j
     refine BigFppfOver.exists_restrict_hom k (uc j.val.1) (uU j.val.2) (huU j.val.2) ?_
     rintro _ ⟨z, rfl⟩
-    rw [huUrange j.val.2, Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [huUrange j.val.2, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact j.property (hucrange j.val.1 ▸ ⟨z, rfl⟩)
   choose g hg using hrest
   have hopen : ∀ j : J,
@@ -114,24 +116,24 @@ theorem BigFppfOver.exists_affine_surjective_etale_refinement_factor
   have hsub : (Set.univ : Set ((BigFppfOver.toScheme B S hS).obj a)) ⊆
       ⋃ j : J, Q.base '' (j.val.1.val : Set ((BigFppfOver.toScheme B S hS).obj c)) := by
     intro x _
-    obtain ⟨y, hy⟩ := Surjective.surj (f := Q) x
+    obtain ⟨y, hy⟩ := AlgebraicGeometry.Surjective.surj (f := Q) x
     have hy' : K.base y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy'
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy'
     obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.1 hy'
-    obtain ⟨V, hV, hyV, hVsub⟩ := exists_isAffineOpen_mem_and_subset (U := K ⁻¹ᵁ O.val) hO
+    obtain ⟨V, hV, hyV, hVsub⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := K ⁻¹ᵁ O.val) hO
     exact Set.mem_iUnion.2 ⟨⟨(⟨V, hV⟩, O), hVsub⟩, ⟨y, hyV, hy⟩⟩
   obtain ⟨t, ht⟩ := (CompactSpace.isCompact_univ
     (X := ((BigFppfOver.toScheme B S hS).obj a))).elim_finite_subcover _ hopen hsub
-  have _ : ∀ j : {j // j ∈ t}, IsAffine ((BigFppfOver.toScheme B S hS).obj (Vc j.val.val.1)) :=
+  have _ : ∀ j : {j // j ∈ t}, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Vc j.val.val.1)) :=
     fun j => hVcaff j.val.val.1
-  have _ : ∀ j : {j // j ∈ t}, IsAffine ((BigFppfOver.toScheme B S hS).obj (VU j.val.val.2)) :=
+  have _ : ∀ j : {j // j ∈ t}, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (VU j.val.val.2)) :=
     fun j => hVUaff j.val.val.2
-  have _ : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _ : MorphismProperty.RespectsIso (@Etale.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _ : IsZariskiLocalAtSource (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
   obtain ⟨c', inj, e, he, hdesc⟩ :=
     BigFppfOver.exists_coproduct_of_mk_le_aleph0 (σ := {j // j ∈ t})
       (Cardinal.mk_le_aleph0) (fun j => Vc j.val.val.1)
@@ -150,26 +152,26 @@ theorem BigFppfOver.exists_affine_surjective_etale_refinement_factor
     rw [← cancel_epi e.hom]
     refine Sigma.hom_ext _ _ fun j => ?_
     rw [← Category.assoc, ← Category.assoc, he j, ← Functor.map_comp, ← Functor.map_comp, h j]
-  refine ⟨c', W, r, s, m, IsAffine.of_isIso e.inv, IsAffine.of_isIso eW.inv, ?_, ?_, ?_, ?_⟩
-  · refine BigFppfOver.map_of_sigmaDesc (P := @Surjective.{u}) inj e he (r ≫ q)
+  refine ⟨c', W, r, s, m, AlgebraicGeometry.IsAffine.of_isIso e.inv, AlgebraicGeometry.IsAffine.of_isIso eW.inv, ?_, ?_, ?_, ?_⟩
+  · refine BigFppfOver.map_of_sigmaDesc (P := @AlgebraicGeometry.Surjective.{u}) inj e he (r ≫ q)
       (fun j => uc j.val.val.1 ≫ q) (fun j => by rw [← Category.assoc, hr j]) ?_
     simp only [Functor.map_comp]
-    refine Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_univ_subset ?_)
+    refine AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_univ_subset ?_)
     refine ht.trans (Set.iUnion₂_subset fun j hj => ?_)
     refine Set.subset_iUnion_of_subset ⟨j, hj⟩ ?_
     rintro _ ⟨y, hyU, rfl⟩
     obtain ⟨z, hz⟩ : y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (uc j.val.1)) := by
       rwa [hucrange j.val.1]
-    exact ⟨z, by rw [Scheme.Hom.comp_apply, hz]⟩
-  · refine BigFppfOver.map_of_sigmaDesc (P := @Etale.{u}) inj e he (r ≫ q)
+    exact ⟨z, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz]⟩
+  · refine BigFppfOver.map_of_sigmaDesc (P := @AlgebraicGeometry.Etale.{u}) inj e he (r ≫ q)
       (fun j => uc j.val.val.1 ≫ q) (fun j => by rw [← Category.assoc, hr j]) ?_
-    refine IsZariskiLocalAtSource.sigmaDesc fun j => ?_
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun j => ?_
     have _ := huc j.val.val.1
     rw [Functor.map_comp]
     infer_instance
-  · refine BigFppfOver.map_of_sigmaDesc (P := @Etale.{u}) injW eW heW s
+  · refine BigFppfOver.map_of_sigmaDesc (P := @AlgebraicGeometry.Etale.{u}) injW eW heW s
       (fun j => uU j.val.val.2) hs ?_
-    refine IsZariskiLocalAtSource.sigmaDesc fun j => ?_
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun j => ?_
     have _ := huU j.val.val.2
     infer_instance
   · refine hext _ _ fun j => ?_
@@ -178,3 +180,4 @@ theorem BigFppfOver.exists_affine_surjective_etale_refinement_factor
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,9 +33,10 @@ as `StacksRepresentableCFG.EquivalenceOver`s between the first projections:
   factor induced by an equivalence of the second factor.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -348,3 +349,4 @@ end MapSndEquiv
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

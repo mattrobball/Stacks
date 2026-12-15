@@ -38,9 +38,10 @@ pseudo-coherent complex `C ⊗_R R_𝔭` over the local ring `R_𝔭`.
   statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] DerivedCategory.homologyFunctor_linear
 
@@ -428,3 +429,4 @@ end Koszul
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

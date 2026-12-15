@@ -187,7 +187,7 @@ instance hasPointwiseRightKanExtension_over (n : ℕ)
     (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F := by
   let _ : HasFiniteLimits (Over X) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   let h :=
-    hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+    CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
       (C := Over X)
   rcases n with _ | n
   · exact h.1 (by infer_instance) F

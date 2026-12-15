@@ -41,13 +41,13 @@ variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
 
 /-- The functor `Over V ⥤ Over (j ∘ V)` induced by `smallEtaleCompose j` is faithful. -/
 instance faithful_over_post_smallEtaleCompose (V : U.Etale) :
-    (Over.post (X := V) (Scheme.Etale.smallEtaleCompose j)).Faithful where
+    (Over.post (X := V) (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)).Faithful where
   map_injective h := Over.OverMorphism.ext <|
     MorphismProperty.Comma.Hom.ext (congrArg (fun φ => φ.left.left) h) (Subsingleton.elim _ _)
 
 /-- The functor `Over V ⥤ Over (j ∘ V)` induced by `smallEtaleCompose j` is full. -/
 instance full_over_post_smallEtaleCompose (V : U.Etale) :
-    (Over.post (X := V) (Scheme.Etale.smallEtaleCompose j)).Full where
+    (Over.post (X := V) (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)).Full where
   map_surjective {W W'} h := by
     have hw : h.left.left ≫ W'.hom.left = W.hom.left :=
       congrArg (fun φ => φ.left) (Over.w h)
@@ -62,7 +62,7 @@ instance full_over_post_smallEtaleCompose (V : U.Etale) :
 /-- The functor `Over V ⥤ Over (j ∘ V)` induced by `smallEtaleCompose j` is essentially
 surjective: a scheme étale over `X` with a map to `V` over `X` is étale over `V`. -/
 instance essSurj_over_post_smallEtaleCompose (V : U.Etale) :
-    (Over.post (X := V) (Scheme.Etale.smallEtaleCompose j)).EssSurj where
+    (Over.post (X := V) (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)).EssSurj where
   mem_essImage Z := by
     have hZ : Z.hom.left ≫ V.hom ≫ j = Z.left.hom :=
       (by simpa using Z.hom.w : (𝟭 Scheme).map Z.hom.left ≫ V.hom ≫ j = Z.left.hom)
@@ -80,7 +80,7 @@ instance essSurj_over_post_smallEtaleCompose (V : U.Etale) :
 
 /-- The functor `Over V ⥤ Over (j ∘ V)` induced by `smallEtaleCompose j` is an equivalence. -/
 instance isEquivalence_over_post_smallEtaleCompose (V : U.Etale) :
-    (Over.post (X := V) (Scheme.Etale.smallEtaleCompose j)).IsEquivalence where
+    (Over.post (X := V) (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)).IsEquivalence where
 
 /-- **Restriction along an étale morphism commutes with the internal Hom** of abelian sheaves:
 `j⁻¹ ℋom(F, G) ≅ ℋom(j⁻¹ F, j⁻¹ G)`. -/
@@ -88,7 +88,7 @@ def etaleRestrictionInternalHomIso (F G : Sheaf X.smallEtaleTopology AddCommGrpC
     (etaleRestriction.{u, 0} j).obj (internalHomSheaf X.smallEtaleTopology F G) ≅
       internalHomSheaf U.smallEtaleTopology ((etaleRestriction.{u, 0} j).obj F)
         ((etaleRestriction.{u, 0} j).obj G) :=
-  Stacks.AbelianInternalHom.internalHomSheafPushforwardIso (Scheme.Etale.smallEtaleCompose j)
+  Stacks.AbelianInternalHom.internalHomSheafPushforwardIso (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
     U.smallEtaleTopology X.smallEtaleTopology F G
 
 /-- **`ℋom_{ℤ/n}(G, L)` restricted to `U` étale over `X` has no higher cohomology** when `L` is

@@ -21,19 +21,21 @@ the immersion of `Y` with the structure morphism of the compactification is `f`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CompactificationOf
 
-variable {S : Scheme.{u}} {X : Over S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {X : Over S}
 
 /-- The structure morphism of a compactification restricts to `f` on the interior. -/
 @[reassoc (attr := simp)]
-lemma immersion_toBase_general {Y : Scheme.{u}} {f : Y ⟶ S} (j : CompactificationOf (Over.mk f)) :
+lemma immersion_toBase_general {Y : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ S} (j : CompactificationOf (Over.mk f)) :
     j.immersion ≫ j.toBase = f :=
   Over.w j.obj.hom
 
@@ -44,3 +46,4 @@ namespace CategoryOfCompactifications
 end CategoryOfCompactifications
 
 end AlgebraicGeometry
+end Stacks

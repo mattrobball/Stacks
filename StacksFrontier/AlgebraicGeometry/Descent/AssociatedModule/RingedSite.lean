@@ -40,20 +40,22 @@ along the inclusion.
 * [Stacks Project, Tag 03FE](https://stacks.math.columbia.edu/tag/03FE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 /-- An open subscheme of a scheme contained in a big fppf site is contained in it. -/
-public theorem contains_opens (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
-    (U : S.Opens) : B.Contains (U : Scheme.{u}) :=
+public theorem contains_opens (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
+    (U : S.Opens) : B.Contains (U : AlgebraicGeometry.Scheme.{u}) :=
   Scheme.size_lt_of_isOpenImmersion U.ι hS
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An open of `S` as an object of the big fppf category over `S`, via its open immersion. -/
 @[implicit_reducible]
@@ -88,12 +90,12 @@ public noncomputable def opensToBig : S.Opens ⥤ BigFppfOver B S hS where
   map_id U := by
     apply Over.OverMorphism.ext; apply ObjectProperty.hom_ext
     rw [opensHom_left_hom, Over.id_left, ObjectProperty.FullSubcategory.id_hom,
-      Scheme.homOfLE_rfl]
+      AlgebraicGeometry.Scheme.homOfLE_rfl]
     rfl
   map_comp f g := by
     apply Over.OverMorphism.ext; apply ObjectProperty.hom_ext
     rw [opensHom_left_hom, Over.comp_left, ObjectProperty.FullSubcategory.comp_hom,
-      opensHom_left_hom, opensHom_left_hom, Scheme.homOfLE_homOfLE]
+      opensHom_left_hom, opensHom_left_hom, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
 
 /-- `AlgebraicGeometry.BigFppfOver.opensToBig` sends an open `U` to
 `AlgebraicGeometry.BigFppfOver.opensObj B S hS U`. -/
@@ -118,7 +120,7 @@ public theorem hom_hom_eq {Z : BigFppfOver B S hS} {U : S.Opens}
 an open `U` as soon as the object has a morphism to `U`. -/
 public theorem range_le_of_hom {Z : BigFppfOver B S hS} {U : S.Opens}
     (f : Z ⟶ opensObj B S hS U) : Set.range ⇑Z.hom.hom ⊆ (U : Set S) := by
-  rw [← Scheme.Opens.range_ι U]
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι U]
   rintro x ⟨y, rfl⟩
   exact ⟨f.left.hom y, by rw [hom_hom_eq B S hS f]; simp⟩
 
@@ -127,8 +129,8 @@ open `U` factors through `U`. -/
 public noncomputable def homOfRangeLe {Z : BigFppfOver B S hS} (U : S.Opens)
     (h : Set.range ⇑Z.hom.hom ⊆ (U : Set S)) : Z ⟶ opensObj B S hS U :=
   Over.homMk (ObjectProperty.homMk
-      (IsOpenImmersion.lift U.ι Z.hom.hom (by rwa [Scheme.Opens.range_ι])))
-    (ObjectProperty.hom_ext _ (IsOpenImmersion.lift_fac U.ι Z.hom.hom _))
+      (AlgebraicGeometry.IsOpenImmersion.lift U.ι Z.hom.hom (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι])))
+    (ObjectProperty.hom_ext _ (AlgebraicGeometry.IsOpenImmersion.lift_fac U.ι Z.hom.hom _))
 
 /-- There is at most one morphism from an object of the big fppf category over `S` to an open
 of `S`. -/
@@ -176,16 +178,16 @@ public theorem isFppfCovering_opensHypercover {U : S.Opens} (R : Sieve U)
     (hR : R ∈ Opens.grothendieckTopology ↥S U) :
     IsFppfCovering (κ := B.cutoff) ⟨_, opensHypercover B S hS R⟩ := by
   change Presieve.map B.inclusion (opensHypercover B S hS R).presieve₀ ∈
-    Scheme.fppfPrecoverage.coverings _
+    AlgebraicGeometry.Scheme.fppfPrecoverage.coverings _
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows]
-  refine Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
-  rw [Scheme.zariskiPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
-  refine ⟨fun x ↦ ?_, fun i ↦ inferInstanceAs (IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val)))⟩
+  refine AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
+  rw [AlgebraicGeometry.Scheme.zariskiPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
+  refine ⟨fun x ↦ ?_, fun i ↦ inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val)))⟩
   obtain ⟨V, g, hg, hV⟩ := hR x.val x.property
   refine ⟨⟨⟨V, g, hg⟩⟩, ⟨⟨x.val, hV⟩, ?_⟩⟩
   change B.inclusion.map (((opensToBig B S hS).map g).left) _ = x
   rw [ObjectProperty.ι_map, opensToBig_map, opensHom_left_hom]
-  exact (Scheme.homOfLE_apply' (leOfHom g) x.val hV).trans (Subtype.ext rfl)
+  exact (AlgebraicGeometry.Scheme.homOfLE_apply' (leOfHom g) x.val hV).trans (Subtype.ext rfl)
 
 /-- The small Zariski site of `S` is cover preserving in the big fppf category over `S`. -/
 public theorem coverPreserving_opensToBig :
@@ -198,7 +200,7 @@ public theorem coverPreserving_opensToBig :
   dsimp only at hce
   have hgen : Sieve.generate F.presieve₀ ∈ B.topology _ :=
     Precoverage.generate_mem_toGrothendieck ⟨F, rfl, hE'⟩
-  rw [← PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce] at hgen
+  rw [← CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce] at hgen
   refine B.topology.superset_covering ((Sieve.generate_le_iff _ _).2 ?_) hgen
   rintro Y g ⟨i⟩
   refine (Sieve.overEquiv_iff _ _).2 ⟨i.down.1, i.down.2.val, Over.homMk (𝟙 _) ?_,
@@ -215,3 +217,4 @@ public instance isContinuous_opensToBig : (opensToBig B S hS).IsContinuous
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

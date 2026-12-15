@@ -57,11 +57,13 @@ a time.
 * [The Stacks Project, Tag 0G9R](https://stacks.math.columbia.edu/tag/0G9R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -69,7 +71,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The terms of the complex concentrated in degree zero on a quasi-coherent module are
 quasi-coherent: each of them is either that module or zero. -/
-private theorem isQuasicoherent_singleFunctor_obj_X {X : Scheme.{u}} (M : X.Modules)
+private theorem isQuasicoherent_singleFunctor_obj_X {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     [M.IsQuasicoherent] (n : ℤ) :
     (((CochainComplex.singleFunctor X.Modules 0).obj M).X n).IsQuasicoherent := by
   by_cases hn : n = 0
@@ -81,7 +83,7 @@ private theorem isQuasicoherent_singleFunctor_obj_X {X : Scheme.{u}} (M : X.Modu
 
 /-- A quasi-coherent module, viewed in degree zero in the derived category, has quasi-coherent
 cohomology sheaves. -/
-private theorem isQuasicoherent_homology_singleFunctor {X : Scheme.{u}} (M : X.Modules)
+private theorem isQuasicoherent_homology_singleFunctor {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     [M.IsQuasicoherent] (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj M)).IsQuasicoherent :=
@@ -94,11 +96,11 @@ morphism:** for `f : X ⟶ S` affine and `M` a quasi-coherent `𝒪_X`-module, `
 This is Stacks 0G9R at the complex concentrated in degree zero on `M`: its terms are
 quasi-coherent, hence acyclic for `f_*`, so the canonical comparison from the termwise direct
 image is invertible. -/
-private def derivedPushforwardSingleIso {X S : Scheme.{u}} (f : X ⟶ S) [IsAffineHom f]
+private def derivedPushforwardSingleIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffineHom f]
     (M : X.Modules) [M.IsQuasicoherent] :
     (schemeDerivedPushforward f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj M) ≅
       (DerivedCategory.singleFunctor S.Modules 0).obj
-        ((Scheme.Modules.pushforward f).obj M) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M) :=
   letI K : CochainComplex X.Modules ℤ := (CochainComplex.singleFunctor X.Modules 0).obj M
   letI α := schemeDerivedPushforwardUnit f
   haveI : IsIso (α.app ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj K)) :=
@@ -108,9 +110,9 @@ private def derivedPushforwardSingleIso {X S : Scheme.{u}} (f : X ⟶ S) [IsAffi
       ((DerivedCategory.quotientCompQhIso X.Modules).app K).symm ≪≫
     (asIso (α.app ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj K))).symm ≪≫
     (DerivedCategory.quotientCompQhIso S.Modules).app
-      (((Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≪≫
+      (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≪≫
     DerivedCategory.Q.mapIso
-      ((HomologicalComplex.singleMapHomologicalComplex (Scheme.Modules.pushforward f)
+      ((HomologicalComplex.singleMapHomologicalComplex (AlgebraicGeometry.Scheme.Modules.pushforward f)
         (ComplexShape.up ℤ) 0).app M)
 
 /-- For a finite morphism `f : X ⟶ S` and an integer `m`, the structure sheaf `𝒪_X` is relatively
@@ -119,14 +121,14 @@ private def derivedPushforwardSingleIso {X S : Scheme.{u}} (f : X ⟶ S) [IsAffi
 Stacks 09UK transports the relative condition along `f` itself, over the base `S`; Stacks 09UU at
 the identity of `S` turns the relative condition on the target into the absolute one; and
 `AlgebraicGeometry.derivedPushforwardSingleIso` replaces `Rf_*𝒪_X` by `f_*𝒪_X`. -/
-private theorem isPseudoCoherentFrom_unit_iff_pushforward {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsFinite f] (m : ℤ) :
+private theorem isPseudoCoherentFrom_unit_iff_pushforward {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsFinite f] (m : ℤ) :
     Scheme.Hom.IsPseudoCoherentFrom f
         ((DerivedCategory.singleFunctor X.Modules 0).obj
           (SheafOfModules.unit X.ringCatSheaf)) m ↔
       RingedSpace.IsPseudoCoherentFrom (X := S.toRingedSpace)
         ((DerivedCategory.singleFunctor S.Modules 0).obj
-          ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))) m := by
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))) m := by
   have hrel := Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward f f (𝟙 S)
     (Category.comp_id f)
     ((DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf))
@@ -141,12 +143,12 @@ private theorem isPseudoCoherentFrom_unit_iff_pushforward {X S : Scheme.{u}} (f 
 the direct image `f_*𝒪_X` of its structure sheaf is a pseudo-coherent `𝒪_S`-module, that is, if
 and only if the object of `D(𝒪_S)` it determines in degree zero is pseudo-coherent. -/
 @[stacks 0AVX]
-public theorem pseudoCoherent_iff_isPseudoCoherent_pushforward_unit {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsFinite f] :
+public theorem pseudoCoherent_iff_isPseudoCoherent_pushforward_unit {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsFinite f] :
     PseudoCoherent f ↔
       RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
         ((DerivedCategory.singleFunctor S.Modules 0).obj
-          ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))) := by
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))) := by
   refine ⟨fun hf => ?_, fun hf => ?_⟩
   · have h := (pseudoCoherent_iff_isModulePseudoCoherent f).mp hf
     refine (RingedSpace.isPseudoCoherent_iff_forall (X := S.toRingedSpace) _).2 fun m => ?_
@@ -158,3 +160,4 @@ public theorem pseudoCoherent_iff_isPseudoCoherent_pushforward_unit {X S : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

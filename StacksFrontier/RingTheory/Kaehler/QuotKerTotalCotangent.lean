@@ -23,9 +23,11 @@ Mathlib *defines* `Ω[S⁄R]` to be `J / J²`, so the isomorphism is Mathlib's
 target written as `J / J²`, and `quotKerTotalEquivCotangent_mk_single` is the formula.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
 
@@ -35,31 +37,31 @@ where `J` is the kernel of the multiplication map `S ⊗[R] S → S`. Its formul
 `quotKerTotalEquivCotangent_mk_single`. -/
 @[stacks 00RW "the isomorphism `Ω_{S/R} ≃ J / J²`"]
 noncomputable def quotKerTotalEquivCotangent :
-    ((S →₀ S) ⧸ kerTotal R S) ≃ₗ[S] (ideal R S).Cotangent :=
-  quotKerTotalEquiv R S
+    ((S →₀ S) ⧸ KaehlerDifferential.kerTotal R S) ≃ₗ[S] (KaehlerDifferential.ideal R S).Cotangent :=
+  KaehlerDifferential.quotKerTotalEquiv R S
 
 /-- For `a, b : S`, the element `a ⊗ b - ab ⊗ 1` of `S ⊗[R] S` lies in the kernel `J` of the
 multiplication map. -/
 theorem tmul_sub_mul_tmul_one_mem_ideal (a b : S) :
-    a ⊗ₜ[R] b - (a * b) ⊗ₜ[R] (1 : S) ∈ ideal R S := by
+    a ⊗ₜ[R] b - (a * b) ⊗ₜ[R] (1 : S) ∈ KaehlerDifferential.ideal R S := by
   simp [RingHom.mem_ker]
 
 /-- **Stacks 00RW**, the formula: the isomorphism `Ω_{S/R} ≃ J / J²` sends `a d b` to the
 class of `a ⊗ b - ab ⊗ 1`. -/
 @[stacks 00RW "the formula `a d b ↦ a ⊗ b - ab ⊗ 1`"]
 theorem quotKerTotalEquivCotangent_mk_single (a b : S) :
-    quotKerTotalEquivCotangent R S ((kerTotal R S).mkQ (Finsupp.single b a)) =
-      (ideal R S).toCotangent
+    quotKerTotalEquivCotangent R S ((KaehlerDifferential.kerTotal R S).mkQ (Finsupp.single b a)) =
+      (KaehlerDifferential.ideal R S).toCotangent
         ⟨a ⊗ₜ[R] b - (a * b) ⊗ₜ[R] (1 : S), tmul_sub_mul_tmul_one_mem_ideal R S a b⟩ := by
-  have h1 : quotKerTotalEquiv R S ((kerTotal R S).mkQ (Finsupp.single b a)) = a • D R S b := by
-    change (kerTotal R S).liftQ (Finsupp.linearCombination S (D R S)) (kerTotal_eq R S).ge
-      ((kerTotal R S).mkQ (Finsupp.single b a)) = _
+  have h1 : KaehlerDifferential.quotKerTotalEquiv R S ((KaehlerDifferential.kerTotal R S).mkQ (Finsupp.single b a)) = a • KaehlerDifferential.D R S b := by
+    change (KaehlerDifferential.kerTotal R S).liftQ (Finsupp.linearCombination S (KaehlerDifferential.D R S)) (KaehlerDifferential.kerTotal_eq R S).ge
+      ((KaehlerDifferential.kerTotal R S).mkQ (Finsupp.single b a)) = _
     rw [Submodule.mkQ_apply, Submodule.liftQ_apply, Finsupp.linearCombination_single]
-  have h2 : (a • D R S b : Ω[S⁄R]) = (ideal R S).toCotangent
+  have h2 : (a • KaehlerDifferential.D R S b : Ω[S⁄R]) = (KaehlerDifferential.ideal R S).toCotangent
       ⟨a ⊗ₜ[R] b - (a * b) ⊗ₜ[R] (1 : S), tmul_sub_mul_tmul_one_mem_ideal R S a b⟩ := by
-    change a • ((fromIdeal R S).restrictScalars S)
-        ⟨1 ⊗ₜ[R] b - b ⊗ₜ[R] 1, one_smul_sub_smul_one_mem_ideal R b⟩ =
-      ((fromIdeal R S).restrictScalars S)
+    change a • ((KaehlerDifferential.fromIdeal R S).restrictScalars S)
+        ⟨1 ⊗ₜ[R] b - b ⊗ₜ[R] 1, KaehlerDifferential.one_smul_sub_smul_one_mem_ideal R b⟩ =
+      ((KaehlerDifferential.fromIdeal R S).restrictScalars S)
         ⟨a ⊗ₜ[R] b - (a * b) ⊗ₜ[R] (1 : S), tmul_sub_mul_tmul_one_mem_ideal R S a b⟩
     rw [← map_smul]
     congr 1
@@ -74,3 +76,4 @@ add_to_stacks 00RW "the isomorphism, with target `Ω[S⁄R]` (Mathlib's `J / J²
   KaehlerDifferential.quotKerTotalEquiv
 
 end
+end Stacks

@@ -117,9 +117,9 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 `(a ▷ 𝟙) ≫ (𝟙 ◁ b)` and as `(𝟙 ◁ b) ≫ (a ▷ 𝟙)`; reading the two through the right unit
 constraint, and using that the two unitors of the unit agree, gives `a ≫ b` on one side and
 `b ≫ a` on the other. -/
-theorem comp_comm_unitEnd (a b : 𝟙_ C ⟶ 𝟙_ C) : a ≫ b = b ≫ a := by
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.comp_comm_unitEnd (a b : 𝟙_ C ⟶ 𝟙_ C) : a ≫ b = b ≫ a := by
   have h1 : (ρ_ (𝟙_ C)).hom ≫ (a ≫ b) = (a ⊗ₘ b) ≫ (ρ_ (𝟙_ C)).hom :=
-    (tensorHom_unitEnd_comp_rightUnitor a b).symm
+    (Stacks.CategoryTheory.MonoidalCategory.tensorHom_unitEnd_comp_rightUnitor a b).symm
   have h2 : (a ⊗ₘ b) ≫ (ρ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom ≫ (b ≫ a) := by
     rw [tensorHom_def', Category.assoc, rightUnitor_naturality, ← unitors_equal,
       leftUnitor_naturality_assoc]
@@ -129,25 +129,25 @@ theorem comp_comm_unitEnd (a b : 𝟙_ C ⟶ 𝟙_ C) : a ≫ b = b ≫ a := by
 unit constraint is one such isomorphism and `tensorHom_unitEnd_comp_rightUnitor` is this
 statement for it; any other differs from it by an automorphism of `𝟙_ C`, and by
 `comp_comm_unitEnd` that automorphism cancels. -/
-theorem iso_unit_conj_tensorHom (w : 𝟙_ C ⊗ 𝟙_ C ≅ 𝟙_ C) (a b : 𝟙_ C ⟶ 𝟙_ C) :
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.iso_unit_conj_tensorHom (w : 𝟙_ C ⊗ 𝟙_ C ≅ 𝟙_ C) (a b : 𝟙_ C ⟶ 𝟙_ C) :
     w.inv ≫ (a ⊗ₘ b) ≫ w.hom = a ≫ b := by
   obtain ⟨q, hq⟩ : ∃ q : 𝟙_ C ⟶ 𝟙_ C, w.hom = (ρ_ (𝟙_ C)).hom ≫ q :=
     ⟨(ρ_ (𝟙_ C)).inv ≫ w.hom, by rw [← Category.assoc, Iso.hom_inv_id, Category.id_comp]⟩
-  rw [Iso.inv_comp_eq, hq, Category.assoc, ← comp_comm_unitEnd (a ≫ b) q,
-    reassoc_of% tensorHom_unitEnd_comp_rightUnitor a b, Category.assoc]
+  rw [Iso.inv_comp_eq, hq, Category.assoc, ← Stacks.CategoryTheory.MonoidalCategory.comp_comm_unitEnd (a ≫ b) q,
+    reassoc_of% Stacks.CategoryTheory.MonoidalCategory.tensorHom_unitEnd_comp_rightUnitor a b, Category.assoc]
 
 /-- **The endomorphism ring of the tensor unit of a preadditive monoidal category is
 commutative.** -/
-scoped instance commRingUnitEnd [Preadditive C] : CommRing (End (𝟙_ C)) :=
+scoped instance _root_.Stacks.CategoryTheory.MonoidalCategory.commRingUnitEnd [Preadditive C] : CommRing (End (𝟙_ C)) :=
   { (inferInstance : Ring (End (𝟙_ C))) with
-    mul_comm := fun a b => End.ext (comp_comm_unitEnd b.asHom a.asHom) }
+    mul_comm := fun a b => End.ext (Stacks.CategoryTheory.MonoidalCategory.comp_comm_unitEnd b.asHom a.asHom) }
 
 section Biproducts
 
 variable [Preadditive C] [MonoidalPreadditive C] [HasFiniteBiproducts C]
 
 /-- Nested direct sums over `I` and over `K` form the direct sum over `I × K`. -/
-def biproductProdIso (I K : Type) [Finite I] [Finite K] (X : C) :
+def _root_.Stacks.CategoryTheory.MonoidalCategory.biproductProdIso (I K : Type) [Finite I] [Finite K] (X : C) :
     (⨁ fun _ : I => ⨁ fun _ : K => X) ≅ ⨁ fun _ : I × K => X where
   hom := biproduct.desc fun i => biproduct.desc fun k => biproduct.ι (fun _ : I × K => X) (i, k)
   inv := biproduct.desc fun p : I × K => biproduct.ι (fun _ : K => X) p.2 ≫
@@ -159,58 +159,58 @@ omit [MonoidalCategory C] [MonoidalPreadditive C] in
 /-- The identification of nested direct sums sends the `k`-th summand of the `i`-th summand to the
 `(i, k)`-th summand. -/
 @[reassoc (attr := simp)]
-lemma biproduct_ι_ι_comp_biproductProdIso_hom (I K : Type) [Finite I] [Finite K] (X : C)
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.biproduct_ι_ι_comp_biproductProdIso_hom (I K : Type) [Finite I] [Finite K] (X : C)
     (i : I) (k : K) :
     biproduct.ι (fun _ : K => X) k ≫ biproduct.ι (fun _ : I => ⨁ fun _ : K => X) i ≫
-        (biproductProdIso I K X).hom =
+        (Stacks.CategoryTheory.MonoidalCategory.biproductProdIso I K X).hom =
       biproduct.ι (fun _ : I × K => X) (i, k) := by
-  simp [biproductProdIso]
+  simp [Stacks.CategoryTheory.MonoidalCategory.biproductProdIso]
 
 /-- **The standard-basis identification `(⨁_I 𝟙) ⊗ (⨁_K 𝟙) ≅ ⨁_{I × K} 𝟙`**, from the
 distributivity of the tensor product over finite direct sums. -/
-def unitTensorBiproductIso (I K : Type) [Finite I] [Finite K] :
+def _root_.Stacks.CategoryTheory.MonoidalCategory.unitTensorBiproductIso (I K : Type) [Finite I] [Finite K] :
     ((⨁ fun _ : I => 𝟙_ C) ⊗ ⨁ fun _ : K => 𝟙_ C) ≅ ⨁ fun _ : I × K => 𝟙_ C :=
   rightDistributor (fun _ : I => 𝟙_ C) (⨁ fun _ : K => 𝟙_ C) ≪≫
     biproduct.mapIso (fun _ : I =>
       leftDistributor (𝟙_ C) (fun _ : K => 𝟙_ C) ≪≫
         biproduct.mapIso fun _ : K => λ_ (𝟙_ C)) ≪≫
-    biproductProdIso I K (𝟙_ C)
+    Stacks.CategoryTheory.MonoidalCategory.biproductProdIso I K (𝟙_ C)
 
 /-- The standard-basis identification sends `e_i ⊗ e_k` to `e_{(i,k)}`. -/
 @[reassoc]
-theorem biproduct_ι_tensor_ι_comp_unitTensorBiproductIso_hom (I K : Type) [Finite I] [Finite K]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.biproduct_ι_tensor_ι_comp_unitTensorBiproductIso_hom (I K : Type) [Finite I] [Finite K]
     (i : I) (k : K) :
     (biproduct.ι (fun _ : I => 𝟙_ C) i ⊗ₘ biproduct.ι (fun _ : K => 𝟙_ C) k) ≫
-        (unitTensorBiproductIso I K).hom =
+        (Stacks.CategoryTheory.MonoidalCategory.unitTensorBiproductIso I K).hom =
       (λ_ (𝟙_ C)).hom ≫ biproduct.ι (fun _ : I × K => 𝟙_ C) (i, k) := by
-  rw [tensorHom_def', unitTensorBiproductIso]
+  rw [tensorHom_def', Stacks.CategoryTheory.MonoidalCategory.unitTensorBiproductIso]
   simp only [Iso.trans_hom, biproduct.mapIso_hom, Category.assoc]
   rw [biproduct_ι_comp_rightDistributor_hom_assoc, biproduct.ι_map_assoc]
   simp only [Category.assoc]
   rw [biproduct_ι_comp_leftDistributor_hom_assoc, biproduct.ι_map_assoc,
-    biproduct_ι_ι_comp_biproductProdIso_hom]
+    Stacks.CategoryTheory.MonoidalCategory.biproduct_ι_ι_comp_biproductProdIso_hom]
 
 /-- `biproduct_ι_tensor_ι_comp_unitTensorBiproductIso_hom` read on the inverse. -/
 @[reassoc]
-theorem biproduct_ι_comp_unitTensorBiproductIso_inv (I K : Type) [Finite I] [Finite K]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.biproduct_ι_comp_unitTensorBiproductIso_inv (I K : Type) [Finite I] [Finite K]
     (i : I) (k : K) :
-    biproduct.ι (fun _ : I × K => 𝟙_ C) (i, k) ≫ (unitTensorBiproductIso I K).inv =
+    biproduct.ι (fun _ : I × K => 𝟙_ C) (i, k) ≫ (Stacks.CategoryTheory.MonoidalCategory.unitTensorBiproductIso I K).inv =
       (λ_ (𝟙_ C)).inv ≫
         (biproduct.ι (fun _ : I => 𝟙_ C) i ⊗ₘ biproduct.ι (fun _ : K => 𝟙_ C) k) := by
   rw [Iso.comp_inv_eq, Category.assoc,
-    biproduct_ι_tensor_ι_comp_unitTensorBiproductIso_hom, Iso.inv_hom_id_assoc]
+    Stacks.CategoryTheory.MonoidalCategory.biproduct_ι_tensor_ι_comp_unitTensorBiproductIso_hom, Iso.inv_hom_id_assoc]
 
 /-- The standard-basis identification read on the projections. -/
 @[reassoc]
-theorem unitTensorBiproductIso_hom_comp_biproduct_π (I K : Type) [Finite I] [Finite K]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.unitTensorBiproductIso_hom_comp_biproduct_π (I K : Type) [Finite I] [Finite K]
     (i : I) (k : K) :
-    (unitTensorBiproductIso I K).hom ≫ biproduct.π (fun _ : I × K => 𝟙_ C) (i, k) =
+    (Stacks.CategoryTheory.MonoidalCategory.unitTensorBiproductIso I K).hom ≫ biproduct.π (fun _ : I × K => 𝟙_ C) (i, k) =
       (biproduct.π (fun _ : I => 𝟙_ C) i ⊗ₘ biproduct.π (fun _ : K => 𝟙_ C) k) ≫
         (λ_ (𝟙_ C)).hom := by
   rw [← Iso.eq_inv_comp]
   refine biproduct.hom_ext' _ _ fun p => ?_
   obtain ⟨i₀, k₀⟩ := p
-  rw [biproduct_ι_comp_unitTensorBiproductIso_inv_assoc]
+  rw [Stacks.CategoryTheory.MonoidalCategory.biproduct_ι_comp_unitTensorBiproductIso_inv_assoc]
   simp only [tensorHom_comp_tensorHom_assoc]
   rcases eq_or_ne i₀ i with rfl | hi <;> rcases eq_or_ne k₀ k with rfl | hk <;> simp [*]
 
@@ -218,7 +218,7 @@ theorem unitTensorBiproductIso_hom_comp_biproduct_π (I K : Type) [Finite I] [Fi
 `End (𝟙_ C)`.** This is `CategoryTheory.Limits.biproduct.matrixEquiv`, read at the type
 `Matrix`: the ascription matters, because instance search keys on `Matrix` and on `End` and
 cannot see either through the bare function type that `biproduct.matrixEquiv` is stated at. -/
-def unitMatrixEquiv (I : Type) [Finite I] :
+def _root_.Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv (I : Type) [Finite I] :
     ((⨁ fun _ : I => 𝟙_ C) ⟶ ⨁ fun _ : I => 𝟙_ C) ≃ Matrix I I (End (𝟙_ C)) :=
   biproduct.matrixEquiv.trans
     (Equiv.piCongrRight fun _ => Equiv.piCongrRight fun _ => End.homEquiv.symm)
@@ -226,16 +226,16 @@ def unitMatrixEquiv (I : Type) [Finite I] :
 omit [MonoidalPreadditive C] in
 /-- The `(i, j)` entry of the matrix of `F` is the `(i, j)` component of `F` as a morphism of
 biproducts. -/
-lemma unitMatrixEquiv_apply (I : Type) [Finite I]
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv_apply (I : Type) [Finite I]
     (F : (⨁ fun _ : I => 𝟙_ C) ⟶ ⨁ fun _ : I => 𝟙_ C) (i j : I) :
-    unitMatrixEquiv I F i j = End.of (biproduct.components F i j) := rfl
+    Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv I F i j = End.of (biproduct.components F i j) := rfl
 
 omit [MonoidalPreadditive C] in
 /-- **The identity has the identity matrix.** -/
-theorem unitMatrixEquiv_id (I : Type) [Finite I] [DecidableEq I] :
-    unitMatrixEquiv I (𝟙 (⨁ fun _ : I => 𝟙_ C)) = 1 := by
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv_id (I : Type) [Finite I] [DecidableEq I] :
+    Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv I (𝟙 (⨁ fun _ : I => 𝟙_ C)) = 1 := by
   funext i j
-  rw [unitMatrixEquiv_apply]
+  rw [Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv_apply]
   ext
   rcases eq_or_ne i j with rfl | h
   · simp [biproduct.components, Matrix.one_apply_eq]
@@ -246,35 +246,35 @@ omit [MonoidalPreadditive C] in
 in the same order.** The entrywise identity is
 `components (F ≫ G) j l = ∑ k, components F j k ≫ components G k l`, and `End`'s multiplication
 reverses composition; the two reversals cancel because `End (𝟙_ C)` is commutative. -/
-theorem unitMatrixEquiv_comp (I : Type) [Fintype I]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv_comp (I : Type) [Fintype I]
     (F G : (⨁ fun _ : I => 𝟙_ C) ⟶ ⨁ fun _ : I => 𝟙_ C) :
-    unitMatrixEquiv I (F ≫ G) = unitMatrixEquiv I F * unitMatrixEquiv I G := by
+    Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv I (F ≫ G) = Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv I F * Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv I G := by
   have h : F ≫ G = biproduct.matrix (fun j l =>
       ∑ k, biproduct.components F j k ≫ biproduct.components G k l) := by
-    rw [← CategoryTheory.SimplicialObject.EilenbergMacLane.biproduct_matrix_comp,
+    rw [← Stacks.CategoryTheory.SimplicialObject.EilenbergMacLane.biproduct_matrix_comp,
       biproduct.components_matrix, biproduct.components_matrix]
   funext j l
   ext
-  simp only [unitMatrixEquiv_apply, h, biproduct.matrix_components, Matrix.mul_apply,
+  simp only [Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv_apply, h, biproduct.matrix_components, Matrix.mul_apply,
     End.sum_asHom, End.mul_asHom]
-  exact Finset.sum_congr rfl fun k _ => comp_comm_unitEnd _ _
+  exact Finset.sum_congr rfl fun k _ => Stacks.CategoryTheory.MonoidalCategory.comp_comm_unitEnd _ _
 
 /-- **The Kronecker law.** Under the standard-basis identification
 `(⨁_I 𝟙) ⊗ (⨁_K 𝟙) ≅ ⨁_{I × K} 𝟙`, the matrix of `F ⊗ₘ G` at `((i,k), (i',k'))` is the product
 of the matrix of `F` at `(i,i')` and the matrix of `G` at `(k,k')`. -/
-theorem unitMatrixEquiv_tensorHom (I K : Type) [Finite I] [Finite K]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv_tensorHom (I K : Type) [Finite I] [Finite K]
     (F : (⨁ fun _ : I => 𝟙_ C) ⟶ ⨁ fun _ : I => 𝟙_ C)
     (G : (⨁ fun _ : K => 𝟙_ C) ⟶ ⨁ fun _ : K => 𝟙_ C) (i i' : I) (k k' : K) :
-    unitMatrixEquiv (I × K) ((unitTensorBiproductIso I K).inv ≫ (F ⊗ₘ G) ≫
-        (unitTensorBiproductIso I K).hom) (i, k) (i', k') =
-      unitMatrixEquiv I F i i' * unitMatrixEquiv K G k k' := by
+    Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv (I × K) ((Stacks.CategoryTheory.MonoidalCategory.unitTensorBiproductIso I K).inv ≫ (F ⊗ₘ G) ≫
+        (Stacks.CategoryTheory.MonoidalCategory.unitTensorBiproductIso I K).hom) (i, k) (i', k') =
+      Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv I F i i' * Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv K G k k' := by
   ext
-  rw [End.mul_asHom, comp_comm_unitEnd (unitMatrixEquiv K G k k').asHom]
-  simp only [unitMatrixEquiv_apply, biproduct.components, Category.assoc]
-  rw [biproduct_ι_comp_unitTensorBiproductIso_inv_assoc,
-    unitTensorBiproductIso_hom_comp_biproduct_π]
+  rw [End.mul_asHom, Stacks.CategoryTheory.MonoidalCategory.comp_comm_unitEnd (Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv K G k k').asHom]
+  simp only [Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv_apply, biproduct.components, Category.assoc]
+  rw [Stacks.CategoryTheory.MonoidalCategory.biproduct_ι_comp_unitTensorBiproductIso_inv_assoc,
+    Stacks.CategoryTheory.MonoidalCategory.unitTensorBiproductIso_hom_comp_biproduct_π]
   simp only [tensorHom_comp_tensorHom_assoc]
-  rw [iso_unit_conj_tensorHom]
+  rw [Stacks.CategoryTheory.MonoidalCategory.iso_unit_conj_tensorHom]
   simp only [Category.assoc]
 
 end Biproducts
@@ -314,7 +314,7 @@ def freeEndMatrixEquiv (I : Type) [Finite I] :
     (_root_.SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} I) ⟶
       _root_.SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} I)) ≃
       Matrix I I (R₀ S) :=
-  (Iso.homCongr (freeBiproductIso S I) (freeBiproductIso S I)).trans (unitMatrixEquiv I)
+  (Iso.homCongr (freeBiproductIso S I) (freeBiproductIso S I)).trans (CategoryTheory.MonoidalCategory.unitMatrixEquiv I)
 
 /-- The matrix of an endomorphism `f` of a free sheaf is the matrix of `f` transported along the
 isomorphism `freeBiproductIso` with the direct sum of copies of the unit. -/
@@ -322,14 +322,14 @@ lemma freeEndMatrixEquiv_apply (I : Type) [Finite I]
     (f : _root_.SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} I) ⟶
       _root_.SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} I)) :
     freeEndMatrixEquiv S I f =
-      unitMatrixEquiv I ((freeBiproductIso S I).inv ≫ f ≫ (freeBiproductIso S I).hom) :=
+      CategoryTheory.MonoidalCategory.unitMatrixEquiv I ((freeBiproductIso S I).inv ≫ f ≫ (freeBiproductIso S I).hom) :=
   rfl
 
 /-- **The matrix of the identity is the identity matrix.** -/
 @[simp]
 theorem freeEndMatrixEquiv_id (I : Type) [Finite I] [DecidableEq I] :
     freeEndMatrixEquiv S I (𝟙 _) = 1 := by
-  rw [freeEndMatrixEquiv_apply, Category.id_comp, Iso.inv_hom_id, unitMatrixEquiv_id]
+  rw [freeEndMatrixEquiv_apply, Category.id_comp, Iso.inv_hom_id, CategoryTheory.MonoidalCategory.unitMatrixEquiv_id]
 
 /-- **Composition goes to the matrix product, in the same order.** The order does not reverse:
 `biproduct.components (F ≫ G) j l` is `∑ k, components F j k ≫ components G k l`, which is the
@@ -344,7 +344,7 @@ theorem freeEndMatrixEquiv_comp (I : Type) [Fintype I]
         ((freeBiproductIso S I).inv ≫ g ≫ (freeBiproductIso S I).hom) :=
     Iso.homCongr_comp (freeBiproductIso S I) (freeBiproductIso S I) (freeBiproductIso S I) f g
   rw [freeEndMatrixEquiv_apply, freeEndMatrixEquiv_apply, freeEndMatrixEquiv_apply, hFG,
-    unitMatrixEquiv_comp]
+    CategoryTheory.MonoidalCategory.unitMatrixEquiv_comp]
 
 /-- **The dictionary is additive.** Stated for morphisms rather than for `End`: the two
 additions are definitionally the same, but `CategoryTheory.Preadditive.add_comp` is keyed on the
@@ -354,7 +354,7 @@ theorem freeEndMatrixEquiv_add (I : Type) [Finite I]
       _root_.SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} I)) :
     freeEndMatrixEquiv S I (f + g) = freeEndMatrixEquiv S I f + freeEndMatrixEquiv S I g := by
   funext i j
-  simp only [freeEndMatrixEquiv_apply, unitMatrixEquiv_apply, Matrix.add_apply,
+  simp only [freeEndMatrixEquiv_apply, CategoryTheory.MonoidalCategory.unitMatrixEquiv_apply, Matrix.add_apply,
     biproduct.components, Category.assoc, Preadditive.comp_add, Preadditive.add_comp]
   rfl
 
@@ -382,7 +382,7 @@ def freeTensorFreeBiproductIso (I K : Type) [Finite I] [Finite K] :
     (_root_.SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} I) ⊗
         _root_.SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} K)) ≅
       _root_.SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} (I × K)) :=
-  (freeBiproductIso S I ⊗ᵢ freeBiproductIso S K) ≪≫ unitTensorBiproductIso I K ≪≫
+  (freeBiproductIso S I ⊗ᵢ freeBiproductIso S K) ≪≫ CategoryTheory.MonoidalCategory.unitTensorBiproductIso I K ≪≫
     (freeBiproductIso S (I × K)).symm
 
 /-- **The Kronecker law for free sheaves of modules.** Under the standard-basis identification
@@ -403,14 +403,14 @@ theorem freeEndMatrixEquiv_tensorHom (I K : Type) [Finite I] [Finite K]
   have key : (freeBiproductIso S (I × K)).inv ≫
         ((freeTensorFreeBiproductIso S I K).inv ≫ (f ⊗ₘ g) ≫
           (freeTensorFreeBiproductIso S I K).hom) ≫ (freeBiproductIso S (I × K)).hom =
-      (unitTensorBiproductIso I K).inv ≫
+      (CategoryTheory.MonoidalCategory.unitTensorBiproductIso I K).inv ≫
         (((freeBiproductIso S I).inv ≫ f ≫ (freeBiproductIso S I).hom) ⊗ₘ
           ((freeBiproductIso S K).inv ≫ g ≫ (freeBiproductIso S K).hom)) ≫
-        (unitTensorBiproductIso I K).hom := by
+        (CategoryTheory.MonoidalCategory.unitTensorBiproductIso I K).hom := by
     simp only [freeTensorFreeBiproductIso, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom,
       Iso.symm_inv, tensorIso_hom, tensorIso_inv, Category.assoc, Iso.inv_hom_id_assoc,
       Iso.inv_hom_id, Category.comp_id, tensorHom_comp_tensorHom_assoc]
-  rw [freeEndMatrixEquiv_apply, key, unitMatrixEquiv_tensorHom, freeEndMatrixEquiv_apply,
+  rw [freeEndMatrixEquiv_apply, key, CategoryTheory.MonoidalCategory.unitMatrixEquiv_tensorHom, freeEndMatrixEquiv_apply,
     freeEndMatrixEquiv_apply]
 
 end Stacks.EtaleCohomology.BrauerScheme

@@ -41,14 +41,16 @@ two facts about abelian sheaves:
 * [Stacks Project, Tag 075A](https://stacks.math.columbia.edu/tag/075A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -66,7 +68,7 @@ variable {T S : B.Scheme} (f : T ⟶ S)
 
 /-- **Stacks 0DDJ (1) for abelian sheaves and a finite morphism.** For `f` finite the base change
 map `π_S⁻¹ ∘ f_{small,*} ⟶ f_{big,*} ∘ π_T⁻¹` of abelian sheaves is an isomorphism. -/
-public theorem isIso_bigSmallEtaleBaseChange_abelian_of_isFinite [IsFinite (B.inclusion.map f)] :
+public theorem isIso_bigSmallEtaleBaseChange_abelian_of_isFinite [AlgebraicGeometry.IsFinite (B.inclusion.map f)] :
     IsIso (bigSmallEtaleBaseChange B AddCommGrpCat.{u + 1} f
       (bigEtaleAbelianProjectionAdjunction B T) (bigEtaleAbelianProjectionAdjunction B S)) :=
   let : ∀ {X Y : B.Scheme} (k : X ⟶ Y), ((smallEtaleBaseChange B k).sheafPushforwardContinuous
@@ -129,13 +131,13 @@ section Exactness
 /-- **The big direct image along a finite morphism preserves epimorphisms.** For `f` finite, the
 direct image `f_{big,*}` of abelian sheaves on the big étale sites preserves epimorphisms. -/
 public instance bigEtaleAbelianPushforward_preservesEpimorphisms_of_isFinite
-    [IsFinite (B.inclusion.map f)] :
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] :
     ((Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       (BigEtaleOver.topology B S.obj S.property)
       (BigEtaleOver.topology B T.obj T.property)).PreservesEpimorphisms where
   preserves {F G} φ _ := by
     refine epi_of_forall_epi_bigEtaleRestriction_map B S _ fun U => ?_
-    have : IsFinite (B.inclusion.map (bigEtaleFibreFst B f U)) :=
+    have : AlgebraicGeometry.IsFinite (B.inclusion.map (bigEtaleFibreFst B f U)) :=
       MorphismProperty.of_isPullback ((bigEtaleFibreSquare_isPullback B f U).map B.inclusion)
         inferInstance
     have := ((exactFunctor_iff _).mp
@@ -145,7 +147,7 @@ public instance bigEtaleAbelianPushforward_preservesEpimorphisms_of_isFinite
         (((Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
           (BigEtaleOver.topology B S.obj S.property)
           (BigEtaleOver.topology B T.obj T.property)).map φ) =
-        inv ((bigEtaleRestrictionDirectImageSquare B AddCommGrpCat.{u + 1} f U).app F) ≫
+        CategoryTheory.inv ((bigEtaleRestrictionDirectImageSquare B AddCommGrpCat.{u + 1} f U).app F) ≫
           (B.smallPushforward (bigEtaleFibreFst B f U) AddCommGrpCat.{u + 1}).map
             ((bigEtaleRestriction B AddCommGrpCat.{u + 1} T ((Over.pullback f).obj U)).map φ) ≫
           (bigEtaleRestrictionDirectImageSquare B AddCommGrpCat.{u + 1} f U).app G := by
@@ -169,7 +171,7 @@ public instance overPullbackSheafPushforward_additive :
 image `f_{big,*}` of abelian sheaves on the big étale sites preserves finite colimits; being a
 right adjoint, it is therefore exact. -/
 public theorem bigEtaleAbelianPushforward_preservesFiniteColimits_of_isFinite
-    [IsFinite (B.inclusion.map f)] :
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] :
     PreservesFiniteColimits ((Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       (BigEtaleOver.topology B S.obj S.property) (BigEtaleOver.topology B T.obj T.property)) := by
   have : ((Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -212,3 +214,4 @@ end InverseImage
 end AlgebraicGeometry
 
 end
+end Stacks

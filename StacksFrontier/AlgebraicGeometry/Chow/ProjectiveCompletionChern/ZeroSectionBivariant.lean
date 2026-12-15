@@ -183,17 +183,17 @@ variable {X : Scheme.{u}} (𝒞 : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒞 r]
   (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
   {X₀ : Scheme.{u}} (sX₀ : X₀ ⟶ C.S) [LocallyOfFiniteType sX₀] (s : X ⟶ X₀)
   [LocallyOfFiniteType s] (hs : s ≫ sX₀ = sX)
 
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] in
 /-- The inclusion `j : C ⟶ E` is a morphism over the base. -/
 theorem vectorBundleIncl_comp_structure :
-    vectorBundleIncl 𝒞 r ≫ proj 𝒞 ≫ sX = Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX := by
+    vectorBundleIncl 𝒞 r ≫ proj 𝒞 ≫ sX = AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX := by
   rw [← Category.assoc, vectorBundleIncl_proj]
 
 /-- `c_r(i_*𝒪_X) ∈ A^r(E)`. -/
@@ -203,14 +203,14 @@ abbrev chernTopClass :
 
 /-- The flat pullback class `p^* ∈ A^{-r}(C ⟶ X)` of the vector bundle. -/
 abbrev vectorBundleFlatClass :
-    BivariantClass C (gysinSystemOfInvertible C) (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) sX
-      (Scheme.Modules.vectorBundleToBase X 𝒞) rfl (-(r : ℤ)) :=
+    BivariantClass C (gysinSystemOfInvertible C) (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) sX
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞) rfl (-(r : ℤ)) :=
   flatPullbackBivariantClassOfInvertible C _ sX _ rfl r
     (relativeDimension_vectorBundleToBase 𝒞 r)
 
 /-- The flat pullback class `j^* ∈ A^0(C ⟶ E)` of the open immersion `j`. -/
 abbrev inclFlatClass :
-    BivariantClass C (gysinSystemOfInvertible C) (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX)
+    BivariantClass C (gysinSystemOfInvertible C) (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX)
       (proj 𝒞 ≫ sX) (vectorBundleIncl 𝒞 r) (vectorBundleIncl_comp_structure 𝒞 r C sX)
       (-((0 : ℕ) : ℤ)) :=
   flatPullbackBivariantClassOfInvertible C _ _ _ (vectorBundleIncl_comp_structure 𝒞 r C sX) 0
@@ -221,8 +221,8 @@ abbrev inclFlatClass :
 flat pullback class `p^*` (Stacks 0B78, 0B75). -/
 def lhsClass {q : ℤ} (c : BivariantClass C (gysinSystemOfInvertible C) (proj 𝒞 ≫ sX) sX₀
     (proj 𝒞 ≫ s) (comp_comp_structureMorphism_eq rfl hs) q) :
-    BivariantClass C (gysinSystemOfInvertible C) (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) sX₀
-      (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) (comp_comp_structureMorphism_eq rfl hs)
+    BivariantClass C (gysinSystemOfInvertible C) (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) sX₀
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) (comp_comp_structureMorphism_eq rfl hs)
       (-(r : ℤ) + ((r : ℤ) + q)) :=
   bivariantCompositeOfInvertible C _ sX sX₀ _ s rfl hs (-(r : ℤ)) ((r : ℤ) + q)
     (vectorBundleFlatClass 𝒞 r C sX)
@@ -236,7 +236,7 @@ def lhsClass {q : ℤ} (c : BivariantClass C (gysinSystemOfInvertible C) (proj �
 /-- **`j^* ∘ c`** for `c ∈ A^q(E ⟶ X₀)`. -/
 def rhsClass {q : ℤ} (c : BivariantClass C (gysinSystemOfInvertible C) (proj 𝒞 ≫ sX) sX₀
     (proj 𝒞 ≫ s) (comp_comp_structureMorphism_eq rfl hs) q) :
-    BivariantClass C (gysinSystemOfInvertible C) (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) sX₀
+    BivariantClass C (gysinSystemOfInvertible C) (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) sX₀
       (vectorBundleIncl 𝒞 r ≫ proj 𝒞 ≫ s)
       (comp_comp_structureMorphism_eq (vectorBundleIncl_comp_structure 𝒞 r C sX)
         (comp_comp_structureMorphism_eq rfl hs)) (-((0 : ℕ) : ℤ) + q) :=
@@ -245,11 +245,11 @@ def rhsClass {q : ℤ} (c : BivariantClass C (gysinSystemOfInvertible C) (proj �
     (-((0 : ℕ) : ℤ)) q (inclFlatClass 𝒞 r C sX) c
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- `j ≫ π ≫ s = p ≫ s`: the inclusion `j : C ⟶ E` is a morphism over `X₀`. -/
 theorem incl_proj_comp :
-    vectorBundleIncl 𝒞 r ≫ proj 𝒞 ≫ s = Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s := by
+    vectorBundleIncl 𝒞 r ≫ proj 𝒞 ≫ s = AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s := by
   rw [← Category.assoc, vectorBundleIncl_proj]
 
 section Squares
@@ -258,56 +258,56 @@ variable {T : Scheme.{u}} (t : T ⟶ X₀)
 
 /-- The map `C ×_{X₀} T ⟶ E ×_{X₀} T` induced by `j`. -/
 def inclBase :
-    pullback (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ⟶ pullback (proj 𝒞 ≫ s) t :=
+    Limits.pullback (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ⟶ Limits.pullback (proj 𝒞 ≫ s) t :=
   pullback.lift (pullback.fst _ t ≫ vectorBundleIncl 𝒞 r) (pullback.snd _ t)
     (by rw [Category.assoc, incl_proj_comp 𝒞 r s, pullback.condition])
 
 /-- The map `C ×_{X₀} T ⟶ X ×_{X₀} T` induced by `p`. -/
 def projBase :
-    pullback (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ⟶ pullback s t :=
-  pullback.lift (pullback.fst _ t ≫ Scheme.Modules.vectorBundleToBase X 𝒞) (pullback.snd _ t)
+    Limits.pullback (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ⟶ Limits.pullback s t :=
+  pullback.lift (pullback.fst _ t ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞) (pullback.snd _ t)
     (by rw [Category.assoc, pullback.condition])
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- The first projection of `C ×_{X₀} T ⟶ E ×_{X₀} T` is `j` on the first factor. -/
 theorem inclBase_fst :
     inclBase 𝒞 r s t ≫ pullback.fst (proj 𝒞 ≫ s) t =
-      pullback.fst (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ≫ vectorBundleIncl 𝒞 r :=
+      pullback.fst (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ≫ vectorBundleIncl 𝒞 r :=
   pullback.lift_fst _ _ _
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- The map `C ×_{X₀} T ⟶ E ×_{X₀} T` commutes with the projections to `T`. -/
 theorem inclBase_snd :
     inclBase 𝒞 r s t ≫ pullback.snd (proj 𝒞 ≫ s) t =
-      pullback.snd (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t :=
+      pullback.snd (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t :=
   pullback.lift_snd _ _ _
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- The first projection of `C ×_{X₀} T ⟶ X ×_{X₀} T` is `p` on the first factor. -/
 theorem projBase_fst :
     projBase 𝒞 s t ≫ pullback.fst s t =
-      pullback.fst (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ≫
-        Scheme.Modules.vectorBundleToBase X 𝒞 :=
+      pullback.fst (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ≫
+        AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 :=
   pullback.lift_fst _ _ _
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- The map `C ×_{X₀} T ⟶ X ×_{X₀} T` commutes with the projections to `T`. -/
 theorem projBase_snd :
     projBase 𝒞 s t ≫ pullback.snd s t =
-      pullback.snd (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t :=
+      pullback.snd (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t :=
   pullback.lift_snd _ _ _
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- The map `C ×_{X₀} T ⟶ X ×_{X₀} T` induced by `p` is the one induced by `j` followed by the
 base change of `π`. -/
 theorem inclBase_comp :
@@ -318,12 +318,12 @@ theorem inclBase_comp :
   · rw [Category.assoc, bivariantPushforwardBaseChange_snd, inclBase_snd, projBase_snd]
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- The square formed by `j : C ⟶ E` and its base change `C ×_{X₀} T ⟶ E ×_{X₀} T` is
 cartesian. -/
 theorem isPullback_inclBase :
-    IsPullback (pullback.fst (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t) (inclBase 𝒞 r s t)
+    IsPullback (pullback.fst (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t) (inclBase 𝒞 r s t)
       (vectorBundleIncl 𝒞 r) (pullback.fst (proj 𝒞 ≫ s) t) := by
   refine IsPullback.of_bot ?_ (inclBase_fst 𝒞 r s t).symm
     (IsPullback.of_hasPullback (proj 𝒞 ≫ s) t)
@@ -331,39 +331,39 @@ theorem isPullback_inclBase :
   exact IsPullback.of_hasPullback _ _
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- Under the identification `C ×_X (X ×_{X₀} T) ≅ C ×_{X₀} T`, the map `projBase` is the second
 projection. -/
 theorem pullbackRightPullbackFstIso_hom_projBase :
-    (pullbackRightPullbackFstIso s t (Scheme.Modules.vectorBundleToBase X 𝒞)).hom ≫
+    (pullbackRightPullbackFstIso s t (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)).hom ≫
         projBase 𝒞 s t =
-      pullback.snd (Scheme.Modules.vectorBundleToBase X 𝒞) (pullback.fst s t) := by
+      pullback.snd (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞) (pullback.fst s t) := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, projBase_fst, pullbackRightPullbackFstIso_hom_fst_assoc, pullback.condition]
   · rw [Category.assoc, projBase_snd, pullbackRightPullbackFstIso_hom_snd]
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- Under the identification `C ×_E (E ×_{X₀} T) ≅ C ×_{X₀} T`, the map `inclBase` is the second
 projection. -/
 theorem pullbackRightPullbackFstIso_hom_map_inclBase :
     ((pullbackRightPullbackFstIso (proj 𝒞 ≫ s) t (vectorBundleIncl 𝒞 r)).hom ≫
         pullback.map (vectorBundleIncl 𝒞 r ≫ proj 𝒞 ≫ s) t
-          (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t (𝟙 _) (𝟙 T) (𝟙 X₀)
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t (𝟙 _) (𝟙 T) (𝟙 X₀)
           (by simp [incl_proj_comp 𝒞 r s]) (by simp)) ≫ inclBase 𝒞 r s t =
       pullback.snd (vectorBundleIncl 𝒞 r) (pullback.fst (proj 𝒞 ≫ s) t) := by
   refine pullback.hom_ext ?_ ?_
-  · simp only [Category.assoc, inclBase_fst, pullback.map_fst_assoc, Category.id_comp,
+  · simp only [Category.assoc, inclBase_fst, CategoryTheory.Limits.pullback.map_fst_assoc, Category.id_comp,
       pullbackRightPullbackFstIso_hom_fst_assoc]
     exact pullback.condition
-  · simp only [Category.assoc, inclBase_snd, pullback.map_snd, Category.comp_id,
+  · simp only [Category.assoc, inclBase_snd, CategoryTheory.Limits.pullback.map_snd, Category.comp_id,
       pullbackRightPullbackFstIso_hom_snd]
 
 omit [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- The identification `E ×_E (E ×_{X₀} T) ≅ E ×_{X₀} T` is the second projection. -/
 theorem pullbackRightPullbackFstIso_hom_map_id :
     (pullbackRightPullbackFstIso (proj 𝒞 ≫ s) t (𝟙 (space 𝒞))).hom ≫
@@ -371,17 +371,17 @@ theorem pullbackRightPullbackFstIso_hom_map_id :
           (by simp) (by simp) =
       pullback.snd (𝟙 (space 𝒞)) (pullback.fst (proj 𝒞 ≫ s) t) := by
   refine pullback.hom_ext ?_ ?_
-  · simp only [Category.assoc, pullback.map_fst, Category.comp_id,
+  · simp only [Category.assoc, CategoryTheory.Limits.pullback.map_fst, Category.comp_id,
       pullbackRightPullbackFstIso_hom_fst]
     simpa only [Category.comp_id] using
       (pullback.condition (f := 𝟙 (space 𝒞)) (g := pullback.fst (proj 𝒞 ≫ s) t))
-  · simp only [Category.assoc, pullback.map_snd, Category.comp_id,
+  · simp only [Category.assoc, CategoryTheory.Limits.pullback.map_snd, Category.comp_id,
       pullbackRightPullbackFstIso_hom_snd]
 
 end Squares
 
-omit [Flat (proj 𝒞)] [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] in
+omit [Flat (proj 𝒞)] [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] in
 /-- **The cap of `c_r(i_*𝒪_X) ∘ c`** is the operation of `c_r(i_*𝒪_X)` on the cap of `c`. -/
 theorem copy_comp_chernTopClass_cap_heq {q : ℤ} (c : BivariantClass C (gysinSystemOfInvertible C)
     (proj 𝒞 ≫ sX) sX₀ (proj 𝒞 ≫ s) (comp_comp_structureMorphism_eq rfl hs) q) {T : Scheme.{u}}
@@ -409,13 +409,13 @@ instance isOpenImmersion_inclBase {T : Scheme.{u}} (t : T ⟶ X₀) :
   MorphismProperty.of_isPullback (isPullback_inclBase 𝒞 r s t) inferInstance
 
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType (proj 𝒞)] [Flat (proj 𝒞)]
-  [LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X 𝒞)]
-  [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
+  [LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)]
+  [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] [LocallyOfFiniteType s] in
 /-- The map `C ×_{X₀} T ⟶ E ×_{X₀} T` is a morphism over `X`, after structure maps to the base. -/
 private theorem inclBase_comp_structure {T : Scheme.{u}} (t : T ⟶ X₀) :
     inclBase 𝒞 r s t ≫ pullback.fst (proj 𝒞 ≫ s) t ≫ proj 𝒞 ≫ sX =
-      pullback.fst (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ≫
-        Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX := by
+      pullback.fst (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ≫
+        AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX := by
   rw [← Category.assoc, inclBase_fst, Category.assoc, vectorBundleIncl_comp_structure]
 
 /-- The cap of `lhsClass` on `t : T ⟶ X₀` is `(-1)^{r-1} (r-1)!` times the flat pullback along
@@ -443,7 +443,7 @@ theorem lhsClass_cap_heq {q : ℤ}
   have hjF := inclBase_comp_structure 𝒞 r C sX s t
   refine (chowGroupDegreeEquiv_heq C _ _ _).trans ?_
   refine (properChowPushforward_heq C _ _
-    (pullbackRightPullbackFstIso s t (Scheme.Modules.vectorBundleToBase X 𝒞)).hom _
+    (pullbackRightPullbackFstIso s t (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)).hom _
     (show k - ((r : ℤ) + q) - -(r : ℤ) = k - q - r + r by ring)
     ((chowGroupDegreeEquiv_heq C _ _ _).trans
       (flatPullbackChow_heq C _ _ _ _ r _
@@ -462,19 +462,19 @@ theorem lhsClass_cap_heq {q : ℤ}
     relativeDimension_of_eq (inclBase_comp 𝒞 r s t)
       (relativeDimension_incl_snd 𝒞 r hsq (inclBase 𝒞 r s t))
   have hB : projBase 𝒞 s t ≫ pullback.fst s t ≫ sX =
-      pullback.fst (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ≫
-        Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX := by
+      pullback.fst (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t ≫
+        AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX := by
     rw [← Category.assoc, projBase_fst, Category.assoc]
   refine (heq_of_eq (properChowPushforward_flatPullbackChow_comp_of_isIso C _ _ _
-    (pullbackRightPullbackFstIso s t (Scheme.Modules.vectorBundleToBase X 𝒞)).hom _
-    (pullback.snd (Scheme.Modules.vectorBundleToBase X 𝒞) (pullback.fst s t)) (projBase 𝒞 s t)
+    (pullbackRightPullbackFstIso s t (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)).hom _
+    (pullback.snd (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞) (pullback.fst s t)) (projBase 𝒞 s t)
     (pullbackRightPullbackFstIso_hom_projBase 𝒞 s t) _ hB r _ hdF _ _)).trans ?_
   refine (flatPullbackChow_heq_of_eq C _ hjF.symm (inclBase_comp 𝒞 r s t).symm _
     (incl_snd_comp_eq 𝒞 C sX hsq (inclBase 𝒞 r s t)) rfl _
     (relativeDimension_incl_snd 𝒞 r hsq (inclBase 𝒞 r s t)) _ _).trans ?_
   exact (heq_of_eq hL).trans ((chowGroupCast_heq C _ _ _).trans HEq.rfl)
 
-omit [Flat (proj 𝒞)] [Flat (Scheme.Modules.vectorBundleToBase X 𝒞)] in
+omit [Flat (proj 𝒞)] [Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞)] in
 /-- The cap of `(-1)^{r-1} (r-1)! (j^* ∘ c)` on `t : T ⟶ X₀` is `(-1)^{r-1} (r-1)!` times the
 flat pullback along `C ×_{X₀} T ⟶ E ×_{X₀} T` of the cap of `c`. -/
 theorem copy_rhsClass_cap_heq {q : ℤ}
@@ -511,12 +511,12 @@ theorem copy_rhsClass_cap_heq {q : ℤ}
   refine (heq_of_eq (DFunLike.congr_fun (properChowPushforward_comp C _ _ _
     (pullbackRightPullbackFstIso (proj 𝒞 ≫ s) t (vectorBundleIncl 𝒞 r)).hom
     (pullback.map (vectorBundleIncl 𝒞 r ≫ proj 𝒞 ≫ s) t
-      (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t (𝟙 _) (𝟙 T) (𝟙 X₀)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ s) t (𝟙 _) (𝟙 T) (𝟙 X₀)
       (by simp [incl_proj_comp 𝒞 r s]) (by simp)) _ _ (k - q + ((0 : ℕ) : ℤ))
     (properPushforwardFactorsThroughRationalEquivalence_of_isProper C _ _ _ _ _)
     (properPushforwardFactorsThroughRationalEquivalence_of_isProper C _ _ _ _ _))
     (flatPullbackChow C (pullback.fst (vectorBundleIncl 𝒞 r) (pullback.fst (proj 𝒞 ≫ s) t) ≫
-        Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) (pullback.fst (proj 𝒞 ≫ s) t ≫ proj 𝒞 ≫ sX)
+        AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) (pullback.fst (proj 𝒞 ≫ s) t ≫ proj 𝒞 ≫ sX)
       (pullback.snd (vectorBundleIncl 𝒞 r) (pullback.fst (proj 𝒞 ≫ s) t))
       (pullbackSnd_comp_structureMorphism_eq C _ _ _ (vectorBundleIncl_comp_structure 𝒞 r C sX)
         _) 0 (relativeDimension_pullback_snd _ _ 0 (relativeDimension_of_isOpenImmersion _))
@@ -580,7 +580,7 @@ theorem bivariantClass_zeroSecObject {X₀ : Scheme.{u}} (sX₀ : X₀ ⟶ C.S) 
       (proj 𝒞 ≫ s) (comp_comp_structureMorphism_eq rfl hs) q),
       bivariantCompositeOfInvertible C _ sX sX₀ _ s rfl hs (-(r : ℤ)) ((r : ℤ) + q)
           (flatPullbackBivariantClassOfInvertible C
-            (Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) sX _ rfl r
+            (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X 𝒞 ≫ sX) sX _ rfl r
             (relativeDimension_vectorBundleToBase 𝒞 r))
           (canonicalBivariantProperPushforward C (proj 𝒞 ≫ sX) sX sX₀ (proj 𝒞) s rfl hs
             ((r : ℤ) + q)

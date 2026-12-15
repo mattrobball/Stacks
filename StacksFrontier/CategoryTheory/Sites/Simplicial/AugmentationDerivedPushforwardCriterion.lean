@@ -56,9 +56,10 @@ because the construction of `R a_*` is an unfolded chain of abbreviations and it
 right-derived-functor instance is re-synthesized wherever it appears.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -214,3 +215,4 @@ theorem isIso_homotopyTotalPushforward_map_of_inverseImageComputesDerivedPushfor
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

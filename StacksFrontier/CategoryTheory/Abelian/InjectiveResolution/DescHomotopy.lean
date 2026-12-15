@@ -49,6 +49,7 @@ that the inductive argument consumes. (For `ℤ`-indexed complexes one must add 
 `CochainComplex.isKInjective_of_injective`.)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
@@ -60,6 +61,7 @@ namespace CategoryTheory
 open Injective
 
 namespace InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {Y : C} {I : InjectiveResolution Y} {K : CochainComplex C ℕ} [∀ n, Injective (K.X n)]
@@ -170,3 +172,4 @@ end InjectiveResolution
 end CategoryTheory
 
 end
+end Stacks

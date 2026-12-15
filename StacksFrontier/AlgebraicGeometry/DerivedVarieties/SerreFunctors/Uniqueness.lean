@@ -32,21 +32,23 @@ Serre image.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe u v w
 
 private noncomputable def comparisonPreimage {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S T : SerreEquivalence k (C := C)) (X : C) :
     (T.equivalence.inverse.obj (S.equivalence.functor.obj X) ⟶ X) := by
   let Z := T.equivalence.inverse.obj (S.equivalence.functor.obj X)
   let c := T.equivalence.counitIso.app (S.equivalence.functor.obj X)
   exact (T.pairing Z X).symm
-    ((serreTrace k S X).comp (Linear.rightComp k X c.hom))
+    ((serreTrace k S X).comp (CategoryTheory.Linear.rightComp k X c.hom))
 
 private lemma comparison_trace {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S T : SerreEquivalence k (C := C)) (X : C)
     (h : X ⟶ T.equivalence.functor.obj (T.equivalence.inverse.obj
       (S.equivalence.functor.obj X))) :
@@ -61,31 +63,31 @@ private lemma comparison_trace {k : Type u} [Field k] {C : Type v}
         (T.pairing Z X (comparisonPreimage S T X)) h :=
           serreTrace_comp k T (comparisonPreimage S T X) h
     _ = serreTrace k S X (h ≫ c.hom) := by
-      simp [comparisonPreimage, Linear.rightComp_apply, Z, c]
+      simp [comparisonPreimage, CategoryTheory.Linear.rightComp_apply, Z, c]
 
 private noncomputable def comparisonComponent {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S T : SerreEquivalence k (C := C)) (X : C) :
     S.equivalence.functor.obj X ⟶ T.equivalence.functor.obj X := by
   let c := T.equivalence.counitIso.app (S.equivalence.functor.obj X)
   exact c.inv ≫ T.equivalence.functor.map (comparisonPreimage S T X)
 
 private lemma comparison_trace_eq {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S T : SerreEquivalence k (C := C)) {X : C} (u : X ⟶ S.equivalence.functor.obj X) :
     serreTrace k S X u = serreTrace k T X (u ≫ comparisonComponent S T X) := by
   let Z := T.equivalence.inverse.obj (S.equivalence.functor.obj X)
   let c := T.equivalence.counitIso.app (S.equivalence.functor.obj X)
   calc
     serreTrace k S X u = serreTrace k T Z (comparisonPreimage S T X ≫ (u ≫ c.inv)) := by
-      simpa [Category.assoc, c] using (comparison_trace S T X (u ≫ c.inv)).symm
+      simpa [CategoryTheory.Category.assoc, c] using (comparison_trace S T X (u ≫ c.inv)).symm
     _ = serreTrace k T X ((u ≫ c.inv) ≫ T.equivalence.functor.map (comparisonPreimage S T X)) :=
       (serreTrace_cyclic k T (comparisonPreimage S T X) (u ≫ c.inv)).symm
     _ = serreTrace k T X (u ≫ comparisonComponent S T X) := by
-      simp [comparisonComponent, Category.assoc, c]
+      simp [comparisonComponent, CategoryTheory.Category.assoc, c]
 
 private lemma comparisonComponent_natural {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S T : SerreEquivalence k (C := C)) {X Y : C} (f : X ⟶ Y) :
     S.equivalence.functor.map f ≫ comparisonComponent S T Y =
       comparisonComponent S T X ≫ T.equivalence.functor.map f := by
@@ -102,11 +104,11 @@ private lemma comparisonComponent_natural {k : Type u} [Field k] {C : Type v}
     _ = _ := by simpa using (serreTrace_cyclic k T f (a ≫ comparisonComponent S T X)).symm
 
 private lemma comparison_pairing {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S T : SerreEquivalence k (C := C))
     {X Y : C} (f : X ⟶ Y) (g : Y ⟶ S.equivalence.functor.obj X) :
     S.pairing X Y f g = T.pairing X Y f (g ≫ comparisonComponent S T X) := by
-  rw [← serreTrace_comp, ← serreTrace_comp, comparison_trace_eq S T, Category.assoc]
+  rw [← serreTrace_comp, ← serreTrace_comp, comparison_trace_eq S T, CategoryTheory.Category.assoc]
 
 private lemma dual_extensionality {k : Type u} [Field k] {V : Type*}
     [AddCommGroup V] [Module k V] [Module.Projective k V] {x y : V}
@@ -117,7 +119,7 @@ private lemma dual_extensionality {k : Type u} [Field k] {V : Type*}
   simp [map_sub, h φ]
 
 private lemma comparisonComponent_unique {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S T : SerreEquivalence k (C := C)) (X : C)
     (a : S.equivalence.functor.obj X ⟶ T.equivalence.functor.obj X)
     (ha : ∀ (Y : C) (f : X ⟶ Y) (g : Y ⟶ S.equivalence.functor.obj X),
@@ -131,27 +133,27 @@ private lemma comparisonComponent_unique {k : Type u} [Field k] {C : Type v}
   simpa [f] using (ha _ f (𝟙 _)).symm.trans (comparison_pairing S T f (𝟙 _))
 
 private lemma comparisonComponent_self {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S : SerreEquivalence k (C := C)) (X : C) :
     comparisonComponent S S X = 𝟙 (S.equivalence.functor.obj X) :=
   (comparisonComponent_unique S S X (𝟙 _) fun _ _ _ => by simp).symm
 
 private lemma comparisonComponent_inverse_left {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S T : SerreEquivalence k (C := C)) (X : C) :
     comparisonComponent S T X ≫ comparisonComponent T S X =
       𝟙 (S.equivalence.functor.obj X) :=
   (comparisonComponent_unique S S X _ fun _ f g => by
-    simpa [Category.assoc] using
+    simpa [CategoryTheory.Category.assoc] using
       (comparison_pairing S T f g).trans
         (comparison_pairing T S f (g ≫ comparisonComponent S T X))).trans
     (comparisonComponent_self S X)
 
 private noncomputable def serreComparisonIso {k : Type u} [Field k] {C : Type v}
-    [Category.{w} C] [Preadditive C] [Linear k C]
+    [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
     (S T : SerreEquivalence k (C := C)) :
     S.equivalence.functor ≅ T.equivalence.functor :=
-  NatIso.ofComponents (fun X =>
+  CategoryTheory.NatIso.ofComponents (fun X =>
     { hom := comparisonComponent S T X
       inv := comparisonComponent T S X
       hom_inv_id := comparisonComponent_inverse_left S T X
@@ -159,7 +161,7 @@ private noncomputable def serreComparisonIso {k : Type u} [Field k] {C : Type v}
     (fun f => comparisonComponent_natural S T f)
 
 variable (k : Type u) [Field k]
-variable {C : Type v} [Category.{w} C] [Preadditive C] [Linear k C]
+variable {C : Type v} [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
 
 /-- **Stacks Project, Tag 0FY6.** Two Serre functors have a unique natural isomorphism
 preserving their Serre pairings. -/
@@ -171,7 +173,8 @@ lemma serreEquivalence_uniqueUpToUniqueIso
         S.pairing X Y f g = T.pairing X Y f (g ≫ α.hom.app X) := by
   refine ⟨serreComparisonIso S T, fun X Y f g => comparison_pairing S T f g, ?_⟩
   intro α hα
-  exact Iso.ext <| NatTrans.ext <| funext fun X =>
+  exact CategoryTheory.Iso.ext <| CategoryTheory.NatTrans.ext <| funext fun X =>
     comparisonComponent_unique S T X (α.hom.app X) (hα X)
 
 end CategoryTheory
+end Stacks

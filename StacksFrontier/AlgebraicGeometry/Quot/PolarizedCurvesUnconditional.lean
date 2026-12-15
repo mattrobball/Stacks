@@ -70,9 +70,11 @@ equivalence crosses that change of morphism universe.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,7 +96,7 @@ theorem schemeOverIntegers_eq_equivalenceOfIsTerminal_inverse :
 /-- **Stacks 0D3Z over the big fppf site of `Spec(ℤ)`.** The category of polarized families is
 fibred in groupoids over the big fppf site of the terminal scheme. -/
 theorem polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids :
-    (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B)) := by
   rw [schemeOverIntegers_eq_equivalenceOfIsTerminal_inverse]
   exact polarizedProjection_isFiberedInGroupoids_unconditional.sliceAtTerminal _
 
@@ -146,7 +148,7 @@ def polarizedCurvesToIsPolarizedCurve :
       (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)).val.obj ⥤
       (isPolarizedCurve B).FullSubcategory :=
   (isPolarizedCurve B).lift
-    (CatFiberedInGroupoids.homFunctor
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (polarizedCurvesToPolarized B hZ
           (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)) ⋙
       (ULiftHom.down : PolarizedFamilyUp B ⥤ PolarizedFamily B))
@@ -156,7 +158,7 @@ def polarizedCurvesToIsPolarizedCurve :
 curves, is the projection to `𝒫olarized`. -/
 theorem polarizedCurvesToIsPolarizedCurve_comp_ι :
     polarizedCurvesToIsPolarizedCurve B hZ ⋙ (isPolarizedCurve B).ι =
-      CatFiberedInGroupoids.homFunctor
+      CategoryTheory.CatFiberedInGroupoids.homFunctor
           (polarizedCurvesToPolarized B hZ
             (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)) ⋙
         (ULiftHom.down : PolarizedFamilyUp B ⥤ PolarizedFamily B) :=
@@ -164,24 +166,24 @@ theorem polarizedCurvesToIsPolarizedCurve_comp_ι :
 
 /-- The projection of the 2-fibre product to `𝒫olarized` is faithful. -/
 instance faithful_homFunctor_polarizedCurvesToPolarized :
-    (CatFiberedInGroupoids.homFunctor (polarizedCurvesToPolarized B hZ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesToPolarized B hZ
       (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B))).Faithful :=
   have := curvesToCartesianProperFlat_faithful B hZ
-  TwoFibreProductOver.faithful_fst_of_faithful (G := curvesToCartesianProperFlat B hZ)
+  CategoryTheory.TwoFibreProductOver.faithful_fst_of_faithful (G := curvesToCartesianProperFlat B hZ)
 
 /-- The projection of the 2-fibre product to `𝒫olarized` is full. -/
 instance full_homFunctor_polarizedCurvesToPolarized :
-    (CatFiberedInGroupoids.homFunctor (polarizedCurvesToPolarized B hZ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesToPolarized B hZ
       (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B))).Full :=
   have := curvesToCartesianProperFlat_faithful B hZ
   have := curvesToCartesianProperFlat_full B hZ
-  TwoFibreProductOver.full_fst (G := curvesToCartesianProperFlat B hZ) rfl rfl
+  CategoryTheory.TwoFibreProductOver.full_fst (G := curvesToCartesianProperFlat B hZ) rfl rfl
 
 /-- The first projection of the 2-fibre product into the polarized curves is fully faithful. -/
 def polarizedCurvesToIsPolarizedCurveFullyFaithful :
     (polarizedCurvesToIsPolarizedCurve B hZ).FullyFaithful :=
   Functor.FullyFaithful.ofCompFaithful (G := (isPolarizedCurve B).ι)
-    ((Functor.FullyFaithful.ofFullyFaithful (CatFiberedInGroupoids.homFunctor
+    ((Functor.FullyFaithful.ofFullyFaithful (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (polarizedCurvesToPolarized B hZ
         (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)))).comp
       (ULiftHom.equiv.{u, u + 1, u + 1} (C := PolarizedFamily B)).fullyFaithfulInverse)
@@ -246,7 +248,7 @@ theorem polarizedCurvesToPolarized_isOpenImmersion_and_isClosedImmersion :
 `AlgebraicGeometry.polarizedCurvesFiberedCategory` (as in Stacks Section 0DPY), with Stacks 0D3Z
 supplied. -/
 abbrev polarizedCurvesUnconditional :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   polarizedCurvesFiberedCategory B hZ
     (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)
 
@@ -282,3 +284,4 @@ theorem isClosedImmersion_polarizedCurvesToPolarizedUnconditional :
     (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)
 
 end AlgebraicGeometry
+end Stacks

@@ -54,6 +54,7 @@ instead over the whole directed family.
 * [Stacks Project, Tag 0AI3](https://stacks.math.columbia.edu/tag/0AI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -686,3 +687,4 @@ public theorem exists_idealOfDefinition_apply_eq_zero {S : Type*} [CommRing S]
 end TopologicalRing
 
 end
+end Stacks

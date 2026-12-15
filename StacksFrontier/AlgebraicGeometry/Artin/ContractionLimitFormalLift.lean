@@ -40,17 +40,19 @@ Stacks 0GDR when `Y` is locally Noetherian.
 * [Stacks Project, Tag 0GDR](https://stacks.math.columbia.edu/tag/0GDR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (c : ContractionSituation B S hS)
 
 /-- `X'` is a locally Noetherian algebraic space. -/
@@ -70,7 +72,7 @@ theorem exists_chartAlgebraization {W₀ : FormalSpace.FppfSheaf B S hS} (ω : W
       Space.IsEtale B S hS ν ∧
       IsIso (pullback.snd ν (Space.openSubspaceOfPoints B S hS c.X' c.T'ᶜ).ι) ∧
       ∃ ε : Space.completionSheaf B S hS Xt (Space.pointsMap B S hS Xt ν ⁻¹' c.T') ⟶
-          pullback ω c.g,
+          Limits.pullback ω c.g,
         IsIso ε ∧ ε ≫ pullback.snd ω c.g = Space.completionSheafMap B S hS ν c.T' := by
   have hXsp := c.isAlgebraicSpace_X'
   have hXN := c.isLocallyNoetherian_X'
@@ -78,12 +80,12 @@ theorem exists_chartAlgebraization {W₀ : FormalSpace.FppfSheaf B S hS} (ω : W
     c.T' c.isClosed_T'
   have hsnd : FormalSpace.IsRepresentableEtale B S hS (pullback.snd ω c.g) :=
     FormalSpace.isRepresentableEtale_pullback_snd B S hS ω c.g hω
-  have hEf : FormalSpace.IsFormalAlgebraicSpace B S hS (pullback ω c.g) :=
+  have hEf : FormalSpace.IsFormalAlgebraicSpace B S hS (Limits.pullback ω c.g) :=
     FormalSpace.isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS ω c.g
       c.isLocallyNoetherian_W.1
       (FormalSpace.isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hW₀)
       (FormalSpace.isFormalAlgebraicSpace_completionSheaf_of_isClosed hXsp c.T' c.isClosed_T')
-  have hEln : FormalSpace.IsLocallyNoetherian B S hS (pullback ω c.g) := by
+  have hEln : FormalSpace.IsLocallyNoetherian B S hS (Limits.pullback ω c.g) := by
     obtain ⟨-, I', Xi', f', haff', het', hsurj'⟩ := id hEf
     exact ⟨hEf, I', Xi', f', haff', het', hsurj', fun j =>
       FormalSpace.isNoetherian_of_isLocallyNoetherian_of_isRepresentableEtale B S hS hCln _
@@ -98,7 +100,7 @@ theorem exists_chartAlgebraization {W₀ : FormalSpace.FppfSheaf B S hS} (ω : W
   have hνU : IsIso (pullback.snd ν (Space.openSubspaceOfPoints B S hS c.X' c.T'ᶜ).ι) :=
     M.property.1.2
   let ε : Space.completionSheaf B S hS M.obj.left (Space.pointsMap B S hS _ ν ⁻¹' c.T') ⟶
-      pullback ω c.g := e.hom.hom.left
+      Limits.pullback ω c.g := e.hom.hom.left
   have hε : ε ≫ pullback.snd ω c.g = Space.completionSheafMap B S hS ν c.T' := Over.w e.hom.hom
   have : IsIso ε := by
     change IsIso ((ObjectProperty.ι _ ⋙ Over.forget _).mapIso e).hom
@@ -126,7 +128,7 @@ structure ChartAlgebraization {W₀ : FormalSpace.FppfSheaf B S hS} (ω : W₀ �
   isEtale_ν : Space.IsEtale B S hS ν
   isIso_ν : IsIso (pullback.snd ν (Space.openSubspaceOfPoints B S hS c.X' c.T'ᶜ).ι)
   /-- The identification of the completion of `ν` with the base change of `ω`. -/
-  ε : Space.completionSheaf B S hS Xt (Space.pointsMap B S hS Xt ν ⁻¹' c.T') ⟶ pullback ω c.g
+  ε : Space.completionSheaf B S hS Xt (Space.pointsMap B S hS Xt ν ⁻¹' c.T') ⟶ Limits.pullback ω c.g
   isIso_ε : IsIso ε
   ε_snd : ε ≫ pullback.snd ω c.g = Space.completionSheafMap B S hS ν c.T'
 
@@ -151,7 +153,7 @@ theorem eqToHom_comp_completionSheafRestrict {F' F : (BigFppfOver B S hS)ᵒᵖ 
 
 /-- A section `σ` of `pullback.snd ν y` gives a lift `σ ≫ pullback.fst ν y` of `y` through `ν`. -/
 private theorem section_comp_fst_comp {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {ν : X ⟶ Z}
-    {y : Y ⟶ Z} (σ : Y ⟶ pullback ν y) (hσ : σ ≫ pullback.snd ν y = 𝟙 Y) :
+    {y : Y ⟶ Z} (σ : Y ⟶ Limits.pullback ν y) (hσ : σ ≫ pullback.snd ν y = 𝟙 Y) :
     (σ ≫ pullback.fst ν y) ≫ ν = y := by
   rw [Category.assoc, pullback.condition, ← Category.assoc, hσ, Category.id_comp]
 
@@ -176,7 +178,7 @@ variable {c} {W₀ : FormalSpace.FppfSheaf B S hS} {ω : W₀ ⟶ c.W} (A : Char
 over `T'`. -/
 theorem subset_preimage_of_section {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (y : Y ⟶ c.X')
     {TY : Set (Space.points B S hS Y)} (hTY : TY ⊆ Space.pointsMap B S hS Y y ⁻¹' c.T')
-    (σ : Y ⟶ pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y) :
+    (σ : Y ⟶ Limits.pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y) :
     TY ⊆ Space.pointsMap B S hS Y (σ ≫ pullback.fst A.ν y) ⁻¹'
       (Space.pointsMap B S hS A.Xt A.ν ⁻¹' c.T') := by
   exact subset_preimage_pointsMap_of_comp_eq _ _ (section_comp_fst_comp σ hσ) hTY
@@ -184,7 +186,7 @@ theorem subset_preimage_of_section {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (
 /-- **The lift of `g ∘ y_{/T'}` given by a section** of `X̃ ×_{X'} Y ⟶ Y`. -/
 noncomputable def liftOfSection {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (y : Y ⟶ c.X')
     (TY : Set (Space.points B S hS Y)) (hTY : TY ⊆ Space.pointsMap B S hS Y y ⁻¹' c.T')
-    (σ : Y ⟶ pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y) :
+    (σ : Y ⟶ Limits.pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y) :
     Space.completionSheaf B S hS Y TY ⟶ W₀ :=
   Space.completionSheafRestrict B S hS (σ ≫ pullback.fst A.ν y) TY _
       (A.subset_preimage_of_section y hTY σ hσ) ≫ A.ε ≫ pullback.fst ω c.g
@@ -192,7 +194,7 @@ noncomputable def liftOfSection {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (y :
 /-- The lift given by a section lifts `g ∘ y_{/T'}`. -/
 theorem liftOfSection_comp {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (y : Y ⟶ c.X')
     (TY : Set (Space.points B S hS Y)) (hTY : TY ⊆ Space.pointsMap B S hS Y y ⁻¹' c.T')
-    (σ : Y ⟶ pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y) :
+    (σ : Y ⟶ Limits.pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y) :
     A.liftOfSection y TY hTY σ hσ ≫ ω =
       Space.completionSheafRestrict B S hS y TY c.T' hTY ≫ c.g := by
   have h := section_comp_fst_comp σ hσ
@@ -207,11 +209,11 @@ theorem liftOfSection_comp {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (y : Y �
 theorem completionSheafRestrict_liftOfSection {Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (y : Y ⟶ c.X') (TY : Set (Space.points B S hS Y))
     (hTY : TY ⊆ Space.pointsMap B S hS Y y ⁻¹' c.T')
-    (σ : Y ⟶ pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y)
+    (σ : Y ⟶ Limits.pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y)
     (a : Y' ⟶ Y) (TY' : Set (Space.points B S hS Y'))
     (hTY' : TY' ⊆ Space.pointsMap B S hS Y' a ⁻¹' TY) (y' : Y' ⟶ c.X')
     (hTY'' : TY' ⊆ Space.pointsMap B S hS Y' y' ⁻¹' c.T')
-    (σ' : Y' ⟶ pullback A.ν y') (hσ' : σ' ≫ pullback.snd A.ν y' = 𝟙 Y')
+    (σ' : Y' ⟶ Limits.pullback A.ν y') (hσ' : σ' ≫ pullback.snd A.ν y' = 𝟙 Y')
     (hσσ' : σ' ≫ pullback.fst A.ν y' = a ≫ σ ≫ pullback.fst A.ν y) :
     Space.completionSheafRestrict B S hS a TY' TY hTY' ≫ A.liftOfSection y TY hTY σ hσ =
       A.liftOfSection y' TY' hTY'' σ' hσ' := by
@@ -229,10 +231,10 @@ algebraic space `Y` and `y : Y ⟶ X'`, every morphism `ℓ : Y_{/|y|⁻¹T'} �
 theorem exists_section_of_lift {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y)
     (hYN : Space.HasEtaleLocalProperty B S hS Y
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (y : Y ⟶ c.X') (ℓ : Space.completionSheaf B S hS Y (Space.pointsMap B S hS Y y ⁻¹' c.T') ⟶ W₀)
     (hℓ : ℓ ≫ ω = Space.completionSheafRestrict B S hS y _ c.T' (fun _ h => h) ≫ c.g) :
-    ∃ (σ : Y ⟶ pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y),
+    ∃ (σ : Y ⟶ Limits.pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y),
       A.liftOfSection y _ (fun _ h => h) σ hσ = ℓ := by
   classical
   have := A.isIso_ν
@@ -240,7 +242,7 @@ theorem exists_section_of_lift {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   let T : Set (Space.points B S hS Y) := Space.pointsMap B S hS Y y ⁻¹' c.T'
   have hT : IsClosed T := c.isClosed_T'.preimage (Space.continuous_pointsMap B S hS y)
   let f := pullback.snd A.ν y
-  have hP : IsAlgebraicSpace B S hS (pullback A.ν y) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback A.ν y) :=
     isAlgebraicSpace_pullback B S hS A.ν y A.isAlgebraicSpace_Xt hY c.isAlgebraicSpace_X'
   have hfet : Space.IsEtale B S hS f :=
     Space.isEtale_pullback_snd B S hS hY c.isAlgebraicSpace_X' A.isAlgebraicSpace_Xt A.ν y
@@ -321,12 +323,12 @@ for a closed set given as `|y|⁻¹T'` up to equality. -/
 theorem exists_section_of_lift' {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y)
     (hYN : Space.HasEtaleLocalProperty B S hS Y
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (y : Y ⟶ c.X') {TY : Set (Space.points B S hS Y)}
     (hTY : TY = Space.pointsMap B S hS Y y ⁻¹' c.T')
     (ℓ : Space.completionSheaf B S hS Y TY ⟶ W₀)
     (hℓ : ℓ ≫ ω = Space.completionSheafRestrict B S hS y TY c.T' (hTY ▸ fun _ h => h) ≫ c.g) :
-    ∃ (σ : Y ⟶ pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y),
+    ∃ (σ : Y ⟶ Limits.pullback A.ν y) (hσ : σ ≫ pullback.snd A.ν y = 𝟙 Y),
       A.liftOfSection y TY (hTY ▸ fun _ h => h) σ hσ = ℓ := by
   subst hTY
   exact A.exists_section_of_lift hY hYN y ℓ hℓ
@@ -340,8 +342,8 @@ section Descent
 variable {W₀ : FormalSpace.FppfSheaf B S hS} {ω : W₀ ⟶ c.W} (A : ChartAlgebraization c ω)
   {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ LocallyNoetherianOver B S hS}
   {κ : Cone D} (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-  (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
-  (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
+  (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+  (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
   {ξ : Triple c κ.pt.obj} {w : CompatibilityWitness c κ.pt.obj ξ.Z ξ.u ξ.xhat}
 
 include hκ hD hpt in
@@ -354,7 +356,7 @@ theorem exists_stage_hom_Xt {j : I} (M : StageModel c κ ξ w j) (y : M.Y ⟶ c.
     (hy : M.a ≫ y = w.x') (s : w.V' ⟶ A.Xt) (hs : s ≫ A.ν = w.x') :
     ∃ (k : I) (g : k ⟶ j) (sk : (M.baseChange g).Y ⟶ A.Xt),
       sk ≫ A.ν = M.baseChangeHom g ≫ y ∧ (M.baseChange g).a ≫ sk = s := by
-  have : IsLocallyNoetherian S := c.isLocallyNoetherian_base
+  have : AlgebraicGeometry.IsLocallyNoetherian S := c.isLocallyNoetherian_base
   have hT := Space.isAlgebraicSpace_terminal B S hS
   have hX'lp : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) c.X' :=
     Space.limitPreserving_of_isLocallyOfFiniteType B S hS c.isAlgebraicSpace_X'
@@ -368,7 +370,7 @@ theorem exists_stage_hom_Xt {j : I} (M : StageModel c κ ξ w j) (y : M.Y ⟶ c.
       A.isAlgebraicSpace_Xt hXtft)
   let V := (D.obj j).obj
   have hY₂ : IsAlgebraicSpace B S hS
-      (pullback (terminal.from A.Xt) (terminal.from (yoneda.obj V))) :=
+      (Limits.pullback (terminal.from A.Xt) (terminal.from (yoneda.obj V))) :=
     isAlgebraicSpace_pullback B S hS _ _ A.isAlgebraicSpace_Xt (isAlgebraicSpace_yoneda B S hS _)
       hT
   have hp₂ : Space.IsLocallyOfFinitePresentation B S hS
@@ -377,8 +379,8 @@ theorem exists_stage_hom_Xt {j : I} (M : StageModel c κ ξ w j) (y : M.Y ⟶ c.
       (Space.isPullback_homMk B S hS A.isAlgebraicSpace_Xt (isAlgebraicSpace_yoneda B S hS _) hT
         hY₂ (IsPullback.of_hasPullback _ _)) hXtfp
   let eV := M.isPullback_a.isoPullback
-  let a : pullback (yoneda.map (κ.π.app j).hom) M.q ⟶
-      pullback (terminal.from A.Xt) (terminal.from (yoneda.obj V)) :=
+  let a : Limits.pullback (yoneda.map (κ.π.app j).hom) M.q ⟶
+      Limits.pullback (terminal.from A.Xt) (terminal.from (yoneda.obj V)) :=
     eV.inv ≫ pullback.lift s (w.p ≫ yoneda.map (κ.π.app j).hom) (terminal.hom_ext _ _)
   obtain ⟨k, a', -, h2, h3⟩ := Space.exists_stage_hom_restricting_of_isLimit
     (E := D ⋙ ObjectProperty.ι _) (c := (ObjectProperty.ι _).mapCone κ) hκ hD hpt j
@@ -391,7 +393,7 @@ theorem exists_stage_hom_Xt {j : I} (M : StageModel c κ ξ w j) (y : M.Y ⟶ c.
       rw [pullback.lift_fst_assoc, hs, ← hy, ← Category.assoc, IsPullback.isoPullback_inv_snd]
       rfl)
   let a'' : (M.baseChange k.hom).Y ⟶
-      pullback (terminal.from A.Xt) (terminal.from (yoneda.obj V)) := a'
+      Limits.pullback (terminal.from A.Xt) (terminal.from (yoneda.obj V)) := a'
   have h3'' : pullback.lift
       (pullback.fst (yoneda.map (κ.π.app j).hom) M.q ≫ yoneda.map (κ.π.app k.left).hom)
       (pullback.snd (yoneda.map (κ.π.app j).hom) M.q) (by
@@ -449,7 +451,7 @@ theorem StageWitness.exists_stage_lift {j : I} (W : StageWitness c κ ξ w j)
           Space.completionSheafRestrict B S hS w.p _ ξ.Z (fun _ h => h) ≫ x₀ := by
   have hVN := κ.pt.property
   have hV'N : Space.HasEtaleLocalProperty B S hS w.V'
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
     Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS w.isAlgebraicSpace_V'
       (isAlgebraicSpace_yoneda B S hS _) w.p w.isProper_p.2.1.1
       (Space.hasEtaleLocalProperty_isLocallyNoetherian_yoneda hVN)
@@ -469,7 +471,7 @@ theorem StageWitness.exists_stage_lift {j : I} (W : StageWitness c κ ξ w j)
   have hsk₁' : sk ≫ A.ν = 𝟙 _ ≫ W'.y := by
     rw [hsk₁, Category.id_comp]
     rfl
-  let σk : W'.Y ⟶ pullback A.ν W'.y := pullback.lift sk (𝟙 _) hsk₁'
+  let σk : W'.Y ⟶ Limits.pullback A.ν W'.y := pullback.lift sk (𝟙 _) hsk₁'
   have hσk : σk ≫ pullback.snd A.ν W'.y = 𝟙 _ := pullback.lift_snd _ _ _
   refine ⟨k, g, A.liftOfSection W'.y _ W'.subset_T' σk hσk,
     A.liftOfSection_comp W'.y _ W'.subset_T' σk hσk, ?_⟩
@@ -485,3 +487,4 @@ end Descent
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

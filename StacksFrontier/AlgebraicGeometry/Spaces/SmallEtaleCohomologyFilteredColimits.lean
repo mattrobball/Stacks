@@ -79,13 +79,15 @@ over `X` along the dense-subsite comparison of Stacks 03G1.
 * [Stacks Project, Tag 0739](https://stacks.math.columbia.edu/tag/0739)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -225,8 +227,8 @@ lemma sheafCompose_preservesLimitsOfShape
 left exact sheafification. -/
 private theorem largeAbSheafify {C : Type u} [SmallCategory C]
     (J : GrothendieckTopology C) : HasSheafify J Ab.{max u w} :=
-  have _ : EssentiallySmall.{max u w} C := essentiallySmall_lift.{w, u} C
-  hasSheafify_addCommGrpCat_of_essentiallySmall.{max u w, u, u} J
+  have _ : EssentiallySmall.{max u w} C := CategoryTheory.essentiallySmall_lift.{w, u} C
+  CategoryTheory.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u w, u, u} J
 
 attribute [local instance] largeAbSheafify
 
@@ -304,8 +306,8 @@ end
 étale over it, and a scheme which is affine is quasi-compact and quasi-separated as an
 algebraic space. -/
 private lemma exists_quasiCompact_quasiSeparated_cover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (U : SpacesEtale B S hS X) :
     ∃ E : PreZeroHypercover.{u + 1} U,
       SpacesEtale.IsCovering B S hS X ⟨U, E⟩ ∧
@@ -375,7 +377,7 @@ private lemma exists_quasiCompact_quasiSeparated_cover
 /-- Every covering sieve of the site of algebraic spaces étale over `X` is refined by a
 covering family, by induction on the generation of the topology from the precoverage. -/
 private lemma spacesEtale_exists_covering_refining_sieve
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     {U : SpacesEtale B S hS X} {R : Sieve U}
     (hR : R ∈ SpacesEtale.topology B S hS X U) :
@@ -416,7 +418,7 @@ private lemma spacesEtale_exists_covering_refining_sieve
 has a finite subfamily which still covers: the ranges on points are open, by Stacks 03IR, and
 cover the compact point space of Stacks 03E4. -/
 private lemma exists_finite_subcover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     {U : SpacesEtale B S hS X}
     (hU : IsQuasiCompactSpace B S hS U.obj.left.obj)
@@ -450,8 +452,8 @@ private lemma exists_finite_subcover
 `X` is refined by a finite covering family all of whose members are quasi-compact and
 quasi-separated. -/
 private lemma exists_finite_quasiCompact_quasiSeparated_refinement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     {U : SpacesEtale B S hS X}
     (hU : IsQuasiCompactSpace B S hS U.obj.left.obj)
     (R : Sieve U) (hR : R ∈ SpacesEtale.topology B S hS X U) :
@@ -483,7 +485,7 @@ private lemma exists_finite_quasiCompact_quasiSeparated_refinement
 /-- Two morphisms of the site of algebraic spaces étale over `X` are equal as soon as the
 underlying morphisms of presheaves are. -/
 private lemma spacesEtale_hom_ext
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS}
     {U V : SpacesEtale B S hS X} {f g : U ⟶ V}
     (h : f.hom.left.hom = g.hom.left.hom) : f = g :=
@@ -491,11 +493,11 @@ private lemma spacesEtale_hom_ext
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
-private instance hasPullbacks_presheaf (B : BigFppfSite.{u}) (S : Scheme.{u})
+private instance hasPullbacks_presheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -504,8 +506,8 @@ private instance (priority := high) hasPullback_presheaf (B : BigFppfSite.{u})
 target, out of quasi-compact and quasi-separated sources, have a fibre product in that site
 which is again quasi-compact and quasi-separated; this is Stacks 073B, part (3). -/
 private lemma exists_quasiCompact_quasiSeparated_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     {U V W : SpacesEtale B S hS X} (f : U ⟶ W) (g : V ⟶ W)
     (hUqc : IsQuasiCompactSpace B S hS U.obj.left.obj)
     (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.obj.left.obj)
@@ -574,14 +576,14 @@ private lemma exists_quasiCompact_quasiSeparated_pullback
 
 /-- Abelian sheaves on the site of algebraic spaces étale over `X` have enough injectives. -/
 private noncomputable local instance spacesSheaf_enoughInjectives
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) :
     EnoughInjectives (Sheaf (SpacesEtale.topology B S hS X) Ab.{u + 1}) :=
   IsGrothendieckAbelian.enoughInjectives
 
 /-- Sections over an object of the site of algebraic spaces étale over `X` are additive. -/
 private noncomputable local instance spacesSections_additive
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X) :
     ((sheafSections (SpacesEtale.topology B S hS X) Ab.{u + 1}).obj
       (Opposite.op U)).Additive where
@@ -591,8 +593,8 @@ private noncomputable local instance spacesSections_additive
 algebraic spaces étale over `X`: the quasi-compact and quasi-separated objects of that site,
 with the finite coverings by such objects, satisfy the hypotheses of Stacks 0739. -/
 private lemma isIso_colimit_post_rightDerived_spacesSections
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (U : SpacesEtale B S hS X)
     (hUqc : IsQuasiCompactSpace B S hS U.obj.left.obj)
     (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.obj.left.obj)
@@ -624,7 +626,7 @@ private lemma isIso_colimit_post_rightDerived_spacesSections
 
 /-- The identity of `X`, as an object of the site of algebraic spaces étale over `X`. -/
 public def spacesTerminal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) : SpacesEtale B S hS X :=
   ⟨Over.mk (𝟙 X), by
     intro U φ hφ
@@ -633,7 +635,7 @@ public def spacesTerminal
 /-- The identity of `X` is a terminal object of the site of algebraic spaces étale over `X`:
 every object of that site carries a unique morphism to `X`. -/
 private def spacesTerminal_isTerminal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) :
     IsTerminal (spacesTerminal B S hS X) := by
   apply IsTerminal.ofUniqueHom
@@ -650,7 +652,7 @@ private def spacesTerminal_isTerminal
 sections: composing it with the constant sheaf functor of the larger site gives the constant
 sheaf functor of the subsite, so the two right adjoints agree. -/
 private noncomputable local instance spacesGlobalSections_additive
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) :
     (Sheaf.Γ (SpacesEtale.topology B S hS X) Ab.{u + 1}).Additive :=
   Functor.additive_of_preserves_binary_products _
@@ -658,8 +660,8 @@ private noncomputable local instance spacesGlobalSections_additive
 /-- Stacks 073E for global sections on the site of algebraic spaces étale over a quasi-compact
 and quasi-separated `X`: global sections are sections over the terminal object `X ⟶ X`. -/
 private lemma isIso_colimit_post_rightDerived_spacesGlobalSections
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (p : ℕ) {I : Type w} [SmallCategory I] [IsFiltered I]
@@ -679,8 +681,8 @@ private lemma isIso_colimit_post_rightDerived_spacesGlobalSections
 subsite of the site of algebraic spaces étale over `X` by Stacks 03G1, so the two categories of
 abelian sheaves are equivalent compatibly with global sections. -/
 private lemma isIso_colimit_post_rightDerived_smallGlobalSections
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X)
@@ -709,8 +711,8 @@ the canonical map from a filtered colimit of étale cohomology groups to the
 étale cohomology of the filtered colimit is an isomorphism. -/
 @[stacks 073E, sga "4 VII 3.3"]
 theorem isIso_colimit_post_rightDerived_globalSections
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X)
@@ -742,8 +744,8 @@ quasi-compact and quasi-separated: quasi-compactness of the base change is the d
 quasi-compactness of `f`, and quasi-separatedness of the projection is Stacks 03KL, whence
 quasi-separatedness of its source by Stacks 04ZH, part (2). -/
 private lemma spacesBaseChange_quasiCompact_quasiSeparated
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
     (W : SpacesEtale B S hS Y)
     (hWqc : IsQuasiCompactSpace B S hS W.obj.left.obj)
@@ -770,8 +772,8 @@ spaces étale over `Y` has a covering by affine schemes étale over `Y`, which a
 and quasi-separated, their base changes along `f` are again quasi-compact and quasi-separated,
 and over such a base change the comparison for cohomology is an isomorphism by Stacks 073E. -/
 private lemma isIso_colimit_post_rightDerived_spacesPushforward
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
     (p : ℕ) {I : Type w} [SmallCategory I] [IsFiltered I]
     [HasColimitsOfShape I Ab.{u + 1}]
@@ -805,7 +807,7 @@ attribute [local instance 3000] instBraidedCategorySheafType_stacksFrontier
 topos of an algebraic space and its small étale topos, packaged as a morphism of topoi whose
 inverse image is the restriction functor along
 `AlgebraicGeometry.Space.comparisonFunctor`. -/
-noncomputable def comparisonToposMorphism (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def comparisonToposMorphism (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) :
     MorphismOfTopoi (Sheaf (SmallEtale.topology B S hS X.obj) (Type (u + 1)))
       (Sheaf (SpacesEtale.topology B S hS X) (Type (u + 1))) where
@@ -818,25 +820,25 @@ noncomputable def comparisonToposMorphism (B : BigFppfSite.{u}) (S : Scheme.{u})
 equivalence of the two categories of abelian sheaves. It is only used to prove that the inverse
 image of abelian sheaves along `AlgebraicGeometry.Space.comparisonToposMorphism` is an
 equivalence, which is the form the transport below consumes. -/
-private noncomputable def comparisonAbelianEquivalenceAux (B : BigFppfSite.{u}) (S : Scheme.{u})
+private noncomputable def comparisonAbelianEquivalenceAux (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) :
     Sheaf (SpacesEtale.topology B S hS X) Ab.{u + 1} ≌
       Sheaf (SmallEtale.topology B S hS X.obj) Ab.{u + 1} :=
   let : (smallEtaleToposEquiv B S hS X).functor.Braided := .ofChosenFiniteProducts _
   let : (smallEtaleToposEquiv B S hS X).inverse.Braided := .ofChosenFiniteProducts _
-  (Sites.AbelianSheaf.equivalence (SpacesEtale.topology B S hS X)).trans
+  (CategoryTheory.Sites.AbelianSheaf.equivalence (SpacesEtale.topology B S hS X)).trans
     ((Equivalence.mapCommGrp (smallEtaleToposEquiv B S hS X)).trans
-      (Sites.AbelianSheaf.equivalence (SmallEtale.topology B S hS X.obj)).symm)
+      (CategoryTheory.Sites.AbelianSheaf.equivalence (SmallEtale.topology B S hS X.obj)).symm)
 
 /-- **Stacks 03G1 at abelian coefficients.** The inverse image of abelian sheaves along the
 comparison morphism of topoi is an equivalence: it is, definitionally, the conjugate by the
 identification of abelian sheaves with commutative group objects of the image under
 `CategoryTheory.Equivalence.mapCommGrp` of the comparison equivalence of sheaves of sets. -/
 instance isEquivalence_abelianInverseImage_comparisonToposMorphism (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS) :
-    (Sites.abelianInverseImage (comparisonToposMorphism B S hS X)).IsEquivalence := by
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS) :
+    (CategoryTheory.Sites.abelianInverseImage (comparisonToposMorphism B S hS X)).IsEquivalence := by
   have h : (comparisonAbelianEquivalenceAux B S hS X).functor =
-      Sites.abelianInverseImage (comparisonToposMorphism B S hS X) := rfl
+      CategoryTheory.Sites.abelianInverseImage (comparisonToposMorphism B S hS X) := rfl
   rw [← h]
   infer_instance
 
@@ -845,11 +847,11 @@ end AbelianComparison
 /-- **Stacks 03G1 at abelian coefficients**, as an equivalence of categories whose forward
 functor is the inverse image of abelian sheaves along
 `AlgebraicGeometry.Space.comparisonToposMorphism`. -/
-noncomputable def comparisonAbelianEquivalence (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def comparisonAbelianEquivalence (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) :
     Sheaf (SpacesEtale.topology B S hS X) Ab.{u + 1} ≌
       Sheaf (SmallEtale.topology B S hS X.obj) Ab.{u + 1} :=
-  (Sites.abelianInverseImage (comparisonToposMorphism B S hS X)).asEquivalence
+  (CategoryTheory.Sites.abelianInverseImage (comparisonToposMorphism B S hS X)).asEquivalence
 
 /-! The comparison lemma across equivalences is not restated here:
 `Stacks.Cohomology.ColimitsOfCohomology.isIso_colimit_post_rightDerived_of_equivalences`
@@ -859,7 +861,7 @@ is the same statement, public, and already imported by this file. -/
 /-- The direct image of abelian sheaves along the base-change morphism of *topoi* agrees with
 the direct image of abelian sheaves along the base-change morphism of *sites*: both are right
 adjoint to the abelian inverse image, which is the abelian sheaf pullback by Stacks 04JC. -/
-private noncomputable def abelianPushforwardSpacesIso (B : BigFppfSite.{u}) (S : Scheme.{u})
+private noncomputable def abelianPushforwardSpacesIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     abelianPushforward (SpacesEtale.topology B S hS X)
         (spacesBaseChange_isMorphismOfSites B S hS f).morphismOfTopoi ≅
@@ -886,8 +888,8 @@ Stacks 03G2, part (1), where the statement is
 `AlgebraicGeometry.Space.isIso_colimit_post_rightDerived_spacesPushforward`. -/
 @[stacks 07U6, sga "4 VI 5.1" "étale alg. spaces"]
 theorem isIso_colimit_post_rightDerived_smallEtaleAbelianPushforward
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
     (p : ℕ) {I : Type w} [SmallCategory I] [IsFiltered I]
     [HasColimitsOfShape I Ab.{u + 1}]
@@ -939,9 +941,10 @@ end
 
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- On a small site, the universe lift of abelian groups preserves sheafification, and
 postcomposition of sheaves with it preserves injective objects. These are the two hypotheses the
@@ -974,3 +977,4 @@ public theorem sheafCompose_uliftFunctor_preservesFiniteColimits.{u, w, u₀, v�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

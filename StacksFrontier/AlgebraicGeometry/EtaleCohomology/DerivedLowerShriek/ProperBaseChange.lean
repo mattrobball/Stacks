@@ -67,7 +67,7 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
 variable (Λ : Type r) [Ring Λ] {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X}
-  {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : CompactificationOf (Over.mk f))
+  {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The base change map for `Rf_!`** ([Stacks, Tag 0F7L]): for a cartesian square
 `f' ≫ g = g' ≫ f` and a compactification `j` of `X` over `Y`, the map
@@ -95,8 +95,8 @@ theorem isTorsionPlus_etaleModuleDerivedExtensionByZero_obj (Λ : Type) [Ring Λ
   intro q
   let E := etaleModuleExtensionByZero.{u, 0} Λ j
   let e₁ := (DerivedCategory.Plus.homologyFunctor _ q).mapIso
-    ((Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus E).app K)
-  let e₂ : (DerivedCategory.Plus.homologyFunctor _ q).obj (E.mapDerivedCategoryPlus.obj K) ≅
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus E).app K)
+  let e₂ : (DerivedCategory.Plus.homologyFunctor _ q).obj ((CategoryTheory.Functor.mapDerivedCategoryPlus E).obj K) ≅
       E.obj ((DerivedCategory.Plus.homologyFunctor _ q).obj K) :=
     (Stacks.Homology.derivedHomologyIso E q).app (DerivedCategory.Plus.ι.obj K)
   exact IsTorsionEtaleModule.of_iso Λ X (e₁ ≪≫ e₂).symm
@@ -105,7 +105,7 @@ theorem isTorsionPlus_etaleModuleDerivedExtensionByZero_obj (Λ : Type) [Ring Λ
 section Iso
 
 variable (Λ : Type) [Ring Λ] {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X}
-  {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : CompactificationOf (Over.mk f))
+  {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The base change map for `Rf_!` is invertible on `D⁺_tors`** ([Stacks, Tag 0F7L]). For a
 cartesian square and `K ∈ D⁺(X_étale, Λ)` with torsion cohomology sheaves, the base change map
@@ -163,7 +163,7 @@ cartesian square of schemes with `Y' = Spec k` (for instance a geometric point
 def compactlySupportedCohomologyBaseChangeIso {k : Type u} [Field k] {X Y X' : Scheme.{u}}
     {f : X ⟶ Y} {g : Spec (.of k) ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Spec (.of k)}
     [LocallyOfFiniteType f'] [QuasiCompact f'] [IsSeparated f'] (sq : IsPullback g' f' f g)
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
     (hK : isTorsionPlus.{u, 0} Λ X K) :
     (etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of k))).obj
         ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ g).obj
@@ -180,7 +180,7 @@ def compactlySupportedCohomologyBaseChangeIso {k : Type u} [Field k] {X Y X' : S
 def compactlySupportedCohomologyGroupBaseChangeIso {k : Type u} [Field k] {X Y X' : Scheme.{u}}
     {f : X ⟶ Y} {g : Spec (.of k) ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Spec (.of k)}
     [LocallyOfFiniteType f'] [QuasiCompact f'] [IsSeparated f'] (sq : IsPullback g' f' f g)
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
     (hK : isTorsionPlus.{u, 0} Λ X K) (q : ℤ) :
     (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) q).obj
         ((etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of k))).obj

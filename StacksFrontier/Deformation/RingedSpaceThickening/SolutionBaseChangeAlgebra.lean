@@ -38,9 +38,10 @@ structure.
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Sites.SqZeroPullback
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq
@@ -650,3 +651,4 @@ end BaseChange
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

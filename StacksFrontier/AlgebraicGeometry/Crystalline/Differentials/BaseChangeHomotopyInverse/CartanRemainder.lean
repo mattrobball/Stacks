@@ -17,6 +17,7 @@ step uses is Mathlib's `exteriorPower.baseChangeEquiv`. The remaining parts are 
 `StacksFrontier.AlgebraicGeometry.Crystalline.Differentials.BaseChangeHomotopyInverse`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct DirectSum
@@ -171,3 +172,4 @@ theorem reverseChainMap_of_cartanRemainder
 end Crystalline
 
 end
+end Stacks

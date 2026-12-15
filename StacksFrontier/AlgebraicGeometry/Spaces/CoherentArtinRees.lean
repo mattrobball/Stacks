@@ -37,11 +37,12 @@ uniformly over the whole space: `I ⁿ⁻ᶜ (I ᶜ M ⊓ G) = I ⁿ M ⊓ G` fo
 * [Stacks Project, Tag 04ZK](https://stacks.math.columbia.edu/tag/04ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u m
 
@@ -444,8 +445,8 @@ theorem exists_idealPowSmul_inf_eq_of_isQuasiCompactSpace (hqc : IsQuasiCompactS
     (hLN : HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))
     (M : Modules.{u, u} B S hS F hF)
     (hM : IsCoherent B S hS F hF M) (G : M.Submodule)
-    (hG : G.toSheafOfModules.IsQuasicoherentOnSite) (I : IdealSheaves B S hS F hF)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules)) (I : IdealSheaves B S hS F hF)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) :
     ∃ c : ℕ, ∀ n : ℕ, c ≤ n →
       Stacks.Sites.idealPowSmul I (n - c) (idealPowSubmodule I c M ⊓ G)
         = idealPowSubmodule I n M ⊓ G := by
@@ -510,8 +511,8 @@ sheaf of ideals `I` on a Noetherian algebraic space: there is a `c ≥ 0` with
 theorem exists_idealPowSmul_inf_eq (hZ : B.Contains (⊤_ Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F) (M : Modules.{u, u} B S hS F hF)
     (hM : IsCoherent B S hS F hF M) (G : M.Submodule)
-    (hG : G.toSheafOfModules.IsQuasicoherentOnSite) (I : IdealSheaves B S hS F hF)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules)) (I : IdealSheaves B S hS F hF)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) :
     ∃ c : ℕ, ∀ n : ℕ, c ≤ n →
       Stacks.Sites.idealPowSmul I (n - c) (idealPowSubmodule I c M ⊓ G)
         = idealPowSubmodule I n M ⊓ G :=
@@ -520,3 +521,4 @@ theorem exists_idealPowSmul_inf_eq (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

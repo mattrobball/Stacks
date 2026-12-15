@@ -38,6 +38,7 @@ over the base since both face maps are morphisms over the base.
 * [Stacks Project, Tag 024E](https://stacks.math.columbia.edu/tag/024E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,6 +46,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C] [HasFiniteLimits C]
 
@@ -601,3 +603,4 @@ theorem isEquivalenceRelation_faceMaps_of_equifibered {X S : C} (f : X ⟶ S)
 end CategoryTheory.SimplicialObject
 
 end
+end Stacks

@@ -51,9 +51,10 @@ arguments into local cohomology: `RHom_A(K, L)^∧ ≅ RHom_A(RΓ_Z(K), RΓ_Z(L)
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -205,3 +206,4 @@ public theorem nonempty_localDualityNatIso
 end Dualizing.LocalDuality
 
 end
+end Stacks

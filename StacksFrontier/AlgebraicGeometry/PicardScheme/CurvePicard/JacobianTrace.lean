@@ -42,74 +42,74 @@ namespace AlgebraicGeometry.CurveGraph
 variable {k : Type u} [Field k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k))
 
 /-- **`deg(φ^* L) = deg φ · deg L`** in the model `AlgebraicGeometry.schemePicard` of `Pic(C)`. -/
-theorem picardDegree_schemePicardPullbackHom [IsCurve k f] [IsProper f]
-    (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f) (x : schemePicard C) :
-    picardDegree k f hdim (schemePicardPullbackHom φ x) =
-      (curveMapDegree f φ w : ℤ) * picardDegree k f hdim x := by
+theorem _root_.Stacks.AlgebraicGeometry.CurveGraph.picardDegree_schemePicardPullbackHom [Stacks.AlgebraicGeometry.IsCurve k f] [IsProper f]
+    (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f) (x : Stacks.AlgebraicGeometry.schemePicard C) :
+    Stacks.AlgebraicGeometry.picardDegree k f hdim (Stacks.AlgebraicGeometry.schemePicardPullbackHom φ x) =
+      (Stacks.AlgebraicGeometry.CurveGraph.curveMapDegree f φ w : ℤ) * Stacks.AlgebraicGeometry.picardDegree k f hdim x := by
   obtain ⟨y, rfl⟩ := (Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace).surjective x
-  rw [schemePicardPullbackHom_picardModelAddEquiv]
-  exact picardDegree_schemePullbackClass f hdim φ w y
+  rw [Stacks.AlgebraicGeometry.schemePicardPullbackHom_picardModelAddEquiv]
+  exact Stacks.AlgebraicGeometry.CurveGraph.picardDegree_schemePullbackClass f hdim φ w y
 
 /-- **`φ^* : Pic⁰(C) →+ Pic⁰(C)`**, the restriction of the pullback of line bundles to the
 degree-zero Picard group. -/
-def picardDegreeZeroPullback [IsCurve k f] [IsProper f] (hdim : topologicalKrullDim C ≤ 1)
-    (φ : C ⟶ C) (w : φ ≫ f = f) : picardDegreeZero k f hdim →+ picardDegreeZero k f hdim :=
-  ((schemePicardPullbackHom φ).comp (picardDegreeZero k f hdim).subtype).codRestrict _
+def _root_.Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZeroPullback [Stacks.AlgebraicGeometry.IsCurve k f] [IsProper f] (hdim : topologicalKrullDim C ≤ 1)
+    (φ : C ⟶ C) (w : φ ≫ f = f) : Stacks.AlgebraicGeometry.picardDegreeZero k f hdim →+ Stacks.AlgebraicGeometry.picardDegreeZero k f hdim :=
+  ((Stacks.AlgebraicGeometry.schemePicardPullbackHom φ).comp (Stacks.AlgebraicGeometry.picardDegreeZero k f hdim).subtype).codRestrict _
     fun x => by
-      rw [AddMonoidHom.comp_apply, mem_picardDegreeZero_iff,
-        picardDegree_schemePicardPullbackHom f hdim φ w, AddSubgroup.coe_subtype,
-        (mem_picardDegreeZero_iff k f hdim x.val).1 x.property, mul_zero]
+      rw [AddMonoidHom.comp_apply, Stacks.AlgebraicGeometry.mem_picardDegreeZero_iff,
+        Stacks.AlgebraicGeometry.CurveGraph.picardDegree_schemePicardPullbackHom f hdim φ w, AddSubgroup.coe_subtype,
+        (Stacks.AlgebraicGeometry.mem_picardDegreeZero_iff k f hdim x.val).1 x.property, mul_zero]
 
 /-- The underlying class of `picardDegreeZeroPullback f hdim φ w x` is the pullback of `x`. -/
 @[simp]
-theorem coe_picardDegreeZeroPullback [IsCurve k f] [IsProper f]
+theorem _root_.Stacks.AlgebraicGeometry.CurveGraph.coe_picardDegreeZeroPullback [Stacks.AlgebraicGeometry.IsCurve k f] [IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f)
-    (x : picardDegreeZero k f hdim) :
-    (picardDegreeZeroPullback f hdim φ w x : schemePicard C) = schemePicardPullbackHom φ x :=
+    (x : Stacks.AlgebraicGeometry.picardDegreeZero k f hdim) :
+    (Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZeroPullback f hdim φ w x : Stacks.AlgebraicGeometry.schemePicard C) = Stacks.AlgebraicGeometry.schemePicardPullbackHom φ x :=
   rfl
 
 /-- **The trace of `φ^*` on the `ℓ`-adic Tate module of `Pic⁰(C)`**, which is the trace
 `Tr_J(φ^*)` of `φ^*` on the Tate module of the Jacobian
 (`Stacks.PicardFunctor.trace_tateModuleMap_jacobianPullback`). -/
-def jacobianTateTrace [IsCurve k f] [IsProper f] (hdim : topologicalKrullDim C ≤ 1)
+def _root_.Stacks.AlgebraicGeometry.CurveGraph.jacobianTateTrace [Stacks.AlgebraicGeometry.IsCurve k f] [IsProper f] (hdim : topologicalKrullDim C ≤ 1)
     (φ : C ⟶ C) (w : φ ≫ f = f) (ℓ : ℕ) [Fact ℓ.Prime] : ℤ_[ℓ] :=
   LinearMap.trace ℤ_[ℓ] _
-    (Stacks.AbelianGroup.tateModuleMap ℓ (picardDegreeZeroPullback f hdim φ w))
+    (Stacks.AbelianGroup.tateModuleMap ℓ (Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZeroPullback f hdim φ w))
 
 section AlgClosed
 
-variable [IsAlgClosed k] [IsCurve k f] [Smooth f] [IsProper f]
+variable [IsAlgClosed k] [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 /-- `Pic⁰(C)` is `ℓ`-divisible for `ℓ` invertible in `k` ([Stacks, Tag 03RP] through the
 Jacobian). -/
-theorem picardDegreeZero_divisible (hdim : topologicalKrullDim C ≤ 1) {ℓ : ℕ}
-    (hℓ : IsUnit (ℓ : k)) (x : picardDegreeZero k f hdim) : ∃ y, ℓ • y = x :=
-  exists_nsmul_eq_of_mem_picardDegreeZero f hdim hℓ x
+theorem _root_.Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZero_divisible (hdim : topologicalKrullDim C ≤ 1) {ℓ : ℕ}
+    (hℓ : IsUnit (ℓ : k)) (x : Stacks.AlgebraicGeometry.picardDegreeZero k f hdim) : ∃ y, ℓ • y = x :=
+  Stacks.AlgebraicGeometry.exists_nsmul_eq_of_mem_picardDegreeZero f hdim hℓ x
 
 /-- **`T_ℓ Pic⁰(C)` is free of finite rank over `ℤ_ℓ`** (of rank `2g`, through the Jacobian). -/
-theorem module_free_finite_tateModule_picardDegreeZero (hdim : topologicalKrullDim C ≤ 1)
+theorem _root_.Stacks.AlgebraicGeometry.CurveGraph.module_free_finite_tateModule_picardDegreeZero (hdim : topologicalKrullDim C ≤ 1)
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
-    Module.Free ℤ_[ℓ] (Stacks.AbelianGroup.tateModule (picardDegreeZero k f hdim) ℓ) ∧
-      Module.Finite ℤ_[ℓ] (Stacks.AbelianGroup.tateModule (picardDegreeZero k f hdim) ℓ) := by
-  obtain ⟨J, _, _, E, -⟩ := exists_jacobian_data f k hdim
-  have htors : ∀ n, Nonempty (AddSubgroup.torsionBy (picardDegreeZero k f hdim)
+    Module.Free ℤ_[ℓ] (Stacks.AbelianGroup.tateModule (Stacks.AlgebraicGeometry.picardDegreeZero k f hdim) ℓ) ∧
+      Module.Finite ℤ_[ℓ] (Stacks.AbelianGroup.tateModule (Stacks.AlgebraicGeometry.picardDegreeZero k f hdim) ℓ) := by
+  obtain ⟨J, _, _, E, -⟩ := Stacks.AlgebraicGeometry.exists_jacobian_data f k hdim
+  have htors : ∀ n, Nonempty (AddSubgroup.torsionBy (Stacks.AlgebraicGeometry.picardDegreeZero k f hdim)
       ((ℓ ^ n : ℕ) : ℤ) ≃+ (Fin (2 * Stacks.Groupoids.abelianVarietyDimension J) → ZMod (ℓ ^ n))) :=
     fun n => ⟨(Stacks.AbelianGroup.torsionAddEquiv E _).symm.trans
       (Stacks.Groupoids.nonempty_torsionBy_pow_addEquiv J ℓ hℓ n).some⟩
-  exact ⟨Stacks.AbelianGroup.module_free_tateModule (picardDegreeZero_divisible f hdim hℓ) htors,
-    Stacks.AbelianGroup.module_finite_tateModule (picardDegreeZero_divisible f hdim hℓ) htors⟩
+  exact ⟨Stacks.AbelianGroup.module_free_tateModule (Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZero_divisible f hdim hℓ) htors,
+    Stacks.AbelianGroup.module_finite_tateModule (Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZero_divisible f hdim hℓ) htors⟩
 
 /-- The `ℓ^n`-torsion of `Pic⁰(C)`, in the model `schemePicard`, is the `ℓ^n`-torsion of
 `Pic(C)` in the model `Stacks.Picard.ofScheme` used by `picardTorsionTrace`. -/
-def picardDegreeZeroTorsionEquiv (hdim : topologicalKrullDim C ≤ 1) (ℓ n : ℕ) [NeZero ℓ] :
-    AddSubgroup.torsionBy (picardDegreeZero k f hdim) ((ℓ ^ n : ℕ) : ℤ) ≃+
+def _root_.Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZeroTorsionEquiv (hdim : topologicalKrullDim C ≤ 1) (ℓ n : ℕ) [NeZero ℓ] :
+    AddSubgroup.torsionBy (Stacks.AlgebraicGeometry.picardDegreeZero k f hdim) ((ℓ ^ n : ℕ) : ℤ) ≃+
       Submodule.torsionBy ℤ (Stacks.Picard.ofScheme C) ((ℓ : ℤ) ^ n) where
   toFun x := ⟨(Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace).symm x.val.val, by
     have hx : ((ℓ ^ n : ℕ) : ℤ) • x.val = 0 := x.property
     rw [Submodule.mem_torsionBy_iff, ← map_zsmul, ← Nat.cast_pow,
       ← AddSubgroup.coe_zsmul, hx, ZeroMemClass.coe_zero, map_zero]⟩
   invFun y := ⟨⟨Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace y.val, by
-      refine mem_picardDegreeZero_of_nsmul_eq_zero k f hdim (pow_ne_zero n (NeZero.ne ℓ)) _ ?_
+      refine Stacks.AlgebraicGeometry.mem_picardDegreeZero_of_nsmul_eq_zero k f hdim (pow_ne_zero n (NeZero.ne ℓ)) _ ?_
       have hy := (Submodule.mem_torsionBy_iff _ _).1 y.property
       rw [← natCast_zsmul, Nat.cast_pow, ← map_zsmul, hy, map_zero]⟩, by
     apply Subtype.ext
@@ -122,26 +122,26 @@ def picardDegreeZeroTorsionEquiv (hdim : topologicalKrullDim C ≤ 1) (ℓ n : �
 
 /-- **`Tr_J(φ^*)` modulo `ℓ^n` is the trace of `φ^*` on `Pic(C)[ℓ^n]`**: the trace
 `Stacks.EtaleCohomology.picardTorsionTrace` of the statement `WeilTraceInput`. -/
-theorem toZModPow_jacobianTateTrace (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C)
+theorem _root_.Stacks.AlgebraicGeometry.CurveGraph.toZModPow_jacobianTateTrace (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C)
     (w : φ ≫ f = f) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) (n : ℕ) :
     haveI : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
-    PadicInt.toZModPow n (jacobianTateTrace f hdim φ w ℓ) =
+    PadicInt.toZModPow n (Stacks.AlgebraicGeometry.CurveGraph.jacobianTateTrace f hdim φ w ℓ) =
       Stacks.EtaleCohomology.picardTorsionTrace C (Stacks.Picard.schemePullbackClassHom φ) ℓ n := by
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
-  obtain ⟨_, _⟩ := module_free_finite_tateModule_picardDegreeZero f hdim ℓ hℓ
+  obtain ⟨_, _⟩ := Stacks.AlgebraicGeometry.CurveGraph.module_free_finite_tateModule_picardDegreeZero f hdim ℓ hℓ
   let g : Submodule.torsionBy ℤ (Stacks.Picard.ofScheme C) ((ℓ : ℤ) ^ n) →+
       Submodule.torsionBy ℤ (Stacks.Picard.ofScheme C) ((ℓ : ℤ) ^ n) :=
     Stacks.Picard.torsionByRestrict (A := Stacks.Picard.ofScheme C)
       (Stacks.Picard.schemePullbackClassHom (X := C) (Y := C) φ) ((ℓ : ℤ) ^ n)
-  refine Stacks.AbelianGroup.toZModPow_trace_tateModuleMap (picardDegreeZero_divisible f hdim hℓ)
-    (picardDegreeZeroPullback f hdim φ w) (picardDegreeZeroTorsionEquiv f hdim ℓ n) g
+  refine Stacks.AbelianGroup.toZModPow_trace_tateModuleMap (Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZero_divisible f hdim hℓ)
+    (Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZeroPullback f hdim φ w) (Stacks.AlgebraicGeometry.CurveGraph.picardDegreeZeroTorsionEquiv f hdim ℓ n) g
     fun x => ?_
   apply Subtype.ext
   change Stacks.Picard.schemePullbackClass φ
       ((Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace).symm x.val.val) =
     (Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace).symm
-      (schemePicardPullbackHom φ x.val.val)
-  simp [schemePicardPullbackHom]
+      (Stacks.AlgebraicGeometry.schemePicardPullbackHom φ x.val.val)
+  simp [Stacks.AlgebraicGeometry.schemePicardPullbackHom]
 
 end AlgClosed
 
@@ -151,12 +151,12 @@ namespace Stacks.PicardFunctor
 
 section Jacobian
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk) (Ψ : X ⟶ X)
   (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
   [(picardFunctor B hX hk f).IsRepresentable] [IsSepClosed k]
 
@@ -178,7 +178,7 @@ theorem jacobianPointsAddEquiv_jacobianPullback (hdim : topologicalKrullDim X �
   rw [AlgebraicGeometry.CurveGraph.coe_picardDegreeZeroPullback]
   apply (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm.injective
   rw [jacobianPointsAddEquiv_comp_jacobianPullback B hX hk f Ψ hΨ σ hσ hdim x]
-  have h := schemePicardPullbackHom_picardModelAddEquiv Ψ
+  have h := AlgebraicGeometry.schemePicardPullbackHom_picardModelAddEquiv Ψ
     ((Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm
       (jacobianPointsAddEquiv B hX hk f σ hσ hdim (Additive.ofMul x)).val)
   rw [AddEquiv.apply_symm_apply] at h
@@ -196,7 +196,7 @@ theorem trace_tateModuleMap_jacobianPullback (hdim : topologicalKrullDim X ≤ 1
   set p := AlgebraicGeometry.CurveGraph.picardDegreeZeroPullback (B.inclusion.map f) hdim Ψ hΨ
   let eT : Stacks.AbelianGroup.tateModule
       (Additive (𝟙_ (Over (Spec (.of k))) ⟶ (jacobianGrp B hX hk f σ hσ).X)) ℓ ≃ₗ[ℤ_[ℓ]]
-      Stacks.AbelianGroup.tateModule (picardDegreeZero k (B.inclusion.map f) hdim) ℓ :=
+      Stacks.AbelianGroup.tateModule (AlgebraicGeometry.picardDegreeZero k (B.inclusion.map f) hdim) ℓ :=
     LinearEquiv.ofLinearMap (Stacks.AbelianGroup.tateModuleMap ℓ E.toAddMonoidHom)
     (Stacks.AbelianGroup.tateModuleMap ℓ E.symm.toAddMonoidHom)
     (tateModuleMap_comp_eq_id ℓ _ _ (by ext; simp))

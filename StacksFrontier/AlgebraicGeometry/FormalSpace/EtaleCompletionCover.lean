@@ -42,15 +42,17 @@ general object of the site is covered by affine ones.
 * [Stacks Project, Tag 04D1](https://stacks.math.columbia.edu/tag/04D1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sieve of the arrows along which a section of `F` lies in the image of a member of a
 family of morphisms into `F`, restricted along a morphism, is the sieve of the restricted
@@ -58,8 +60,8 @@ section. -/
 theorem sieveOfSection_jointRange_pullback {ι : Type (u + 1)} {G : ι → FppfSheaf B S hS}
     {F : FppfSheaf B S hS} (c : ∀ i, G i ⟶ F) {T T' : BigFppfOver B S hS} (f : T' ⟶ T)
     (s : F.obj.obj (op T)) :
-    ((Sheaf.jointRange c).sieveOfSection s).pullback f =
-      (Sheaf.jointRange c).sieveOfSection (F.obj.map f.op s) := by
+    ((CategoryTheory.Sheaf.jointRange c).sieveOfSection s).pullback f =
+      (CategoryTheory.Sheaf.jointRange c).sieveOfSection (F.obj.map f.op s) := by
   ext Y g
   change F.obj.map (g ≫ f).op s ∈ _ ↔ F.obj.map g.op (F.obj.map f.op s) ∈ _
   rw [op_comp, Functor.map_comp_apply]
@@ -83,30 +85,30 @@ theorem sieveOfSection_jointRange_mem_of_isAffine
     (w : ∀ k, G k ⟶ E)
     (hw : ∀ (m : ℕ) (V : BigFppfOver B S hS)
       (p : V ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage (adicStage hIadic m))),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      Etale ((BigFppfOver.toScheme B S hS).map p) →
-      ∀ e : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ E,
-      e ≫ φ = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p ≫
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) →
+      ∀ e : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ E,
+      e ≫ φ = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p ≫
         formalSpectrumInclusion D (OrderDual.toDual (adicStage hIadic m)) →
       ∃ (k : ι) (t : (G k).obj.obj (op V)),
-        (w k).hom.app (op V) t = Sheaf.sectionEquiv (BigFppfOver.topology B S hS) e)
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+        (w k).hom.app (op V) t = CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) e)
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (s : E.obj.obj (op T)) :
-    (Sheaf.jointRange w).sieveOfSection s ∈ BigFppfOver.topology B S hS T := by
+    (CategoryTheory.Sheaf.jointRange w).sieveOfSection s ∈ BigFppfOver.topology B S hS T := by
   classical
   let Jt := BigFppfOver.topology B S hS
   let G := BigFppfOver.toScheme B S hS
-  let Y := Sheaf.sheafifiedYoneda Jt
+  let Y := CategoryTheory.Sheaf.sheafifiedYoneda Jt
   let P : ℕ → BigFppfOver B S hS := fun m =>
     (BigAffineFppf.inclusion B S hS).obj (D.stage (adicStage hIadic m))
   let incl : ∀ m, Y.obj (P m) ⟶ formalSpectrum D := fun m =>
     formalSpectrumInclusion D (OrderDual.toDual (adicStage hIadic m))
   -- the section lies over a stage
   obtain ⟨J₁, p₁, hp₁⟩ := exists_factorsThroughStage_of_compactSpace hA D T inferInstance
-    ((Sheaf.sectionEquiv Jt).symm s ≫ φ)
+    ((CategoryTheory.Sheaf.sectionEquiv Jt).symm s ≫ φ)
   obtain ⟨m, hm⟩ := exists_adicStage_le hIadic J₁
   let p : T ⟶ P m := p₁ ≫ (BigAffineFppf.inclusion B S hS).map (D.transition hm)
-  have hp : Y.map p ≫ incl m = (Sheaf.sectionEquiv Jt).symm s ≫ φ := by
+  have hp : Y.map p ≫ incl m = (CategoryTheory.Sheaf.sectionEquiv Jt).symm s ≫ φ := by
     have hw' := colimit.w (formalSpectrumDiagram D)
       (homOfLE (show OrderDual.toDual J₁ ≤ OrderDual.toDual (adicStage hIadic m) from hm))
     refine Eq.trans ?_ hp₁
@@ -115,24 +117,24 @@ theorem sieveOfSection_jointRange_mem_of_isAffine
     exact congrArg (fun c => Y.map p₁ ≫ c) hw'
   -- the stage base change of `φ`, and an atlas of it
   let ξ : (uliftYoneda.{u + 1}).obj (P m) ⟶ (formalSpectrum D).obj :=
-    uliftYonedaEquiv.symm (Sheaf.sectionEquiv Jt (incl m))
+    uliftYonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv Jt (incl m))
   obtain ⟨U, a, hsurj, het⟩ := (hφ.1 (P m) ξ).exists_atlas
   let pU : U ⟶ P m := (uliftYoneda.{u + 1}).preimage (a ≫ pullback.fst ξ φ.hom)
   have hpU : (uliftYoneda.{u + 1}).map pU = a ≫ pullback.fst ξ φ.hom := Functor.map_preimage _ _
-  have hpUet : Etale (G.map pU) := by
+  have hpUet : AlgebraicGeometry.Etale (G.map pU) := by
     have h := hφ.2 (P m) ξ U a het
-    change (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) G).relative
+    change (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G).relative
       (uliftYoneda.{u + 1}) (a ≫ pullback.fst ξ φ.hom) at h
     rw [← hpU] at h
     exact (MorphismProperty.of_relative_map h :
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) G) pU)
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G) pU)
   -- the section as a point of the stage base change, and its base change along the atlas
   have hcomp : (uliftYoneda.{u + 1}).map p ≫ ξ = uliftYonedaEquiv.symm s ≫ φ.hom := by
     refine ((uliftYonedaEquiv_symm_map p.op _).symm).trans ?_
     rw [uliftYonedaEquiv_symm_comp]
     congr 1
-    rw [← Sheaf.sectionEquiv_map_comp, hp, Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
-  let gT : (uliftYoneda.{u + 1}).obj T ⟶ pullback ξ φ.hom := pullback.lift _ _ hcomp
+    rw [← CategoryTheory.Sheaf.sectionEquiv_map_comp, hp, CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
+  let gT : (uliftYoneda.{u + 1}).obj T ⟶ Limits.pullback ξ φ.hom := pullback.lift _ _ hcomp
   let q := hsurj.rep.snd gT
   let fst' := hsurj.rep.fst' gT
   have hsq : (uliftYoneda.{u + 1}).map fst' ≫ a = (uliftYoneda.{u + 1}).map q ≫ gT :=
@@ -146,32 +148,32 @@ theorem sieveOfSection_jointRange_mem_of_isAffine
         uliftYonedaEquiv.symm (E.obj.map q.op s) from (uliftYonedaEquiv_symm_map q.op s).symm,
       Equiv.apply_symm_apply]
   -- the section of the atlas lies in the image of the charts of its affine open cover
-  have hU : (Sheaf.jointRange w).sieveOfSection ζ ∈ Jt U := by
+  have hU : (CategoryTheory.Sheaf.jointRange w).sieveOfSection ζ ∈ Jt U := by
     obtain ⟨Ij, Uj, πj, hUj, hπj, hcov⟩ := BigFppfOver.exists_affine_open_cover B S hS U
     refine Jt.superset_covering ?_ hcov
     rw [Sieve.generate_le_iff]
     rintro _ _ ⟨j⟩
-    change E.obj.map (πj j).op ζ ∈ (Sheaf.jointRange w).obj (op (Uj j))
-    rw [Sheaf.mem_jointRange_obj_iff]
-    have het' : Etale (G.map (πj j ≫ pU)) := by
+    change E.obj.map (πj j).op ζ ∈ (CategoryTheory.Sheaf.jointRange w).obj (op (Uj j))
+    rw [CategoryTheory.Sheaf.mem_jointRange_obj_iff]
+    have het' : AlgebraicGeometry.Etale (G.map (πj j ≫ pU)) := by
       have := hπj j
       rw [Functor.map_comp]
       infer_instance
     obtain ⟨k, t, ht⟩ := hw m (Uj j) (πj j ≫ pU) (hUj j) het'
-      ((Sheaf.sectionEquiv Jt).symm (E.obj.map (πj j).op ζ)) (by
-        apply (Sheaf.sectionEquiv Jt).injective
+      ((CategoryTheory.Sheaf.sectionEquiv Jt).symm (E.obj.map (πj j).op ζ)) (by
+        apply (CategoryTheory.Sheaf.sectionEquiv Jt).injective
         have hζ : φ.hom.app (op U) ζ = (formalSpectrum D).obj.map pU.op
-            (Sheaf.sectionEquiv Jt (incl m)) := by
+            (CategoryTheory.Sheaf.sectionEquiv Jt (incl m)) := by
           change uliftYonedaEquiv ((a ≫ pullback.snd ξ φ.hom) ≫ φ.hom) = _
           rw [Category.assoc, ← pullback.condition, ← Category.assoc, ← hpU]
           exact (congrArg uliftYonedaEquiv (uliftYonedaEquiv_symm_map pU.op _).symm).trans
             (Equiv.apply_symm_apply _ _)
-        refine (Sheaf.sectionEquiv_comp Jt _ φ).trans ?_
-        refine Eq.trans ?_ (Sheaf.sectionEquiv_map_comp Jt (πj j ≫ pU) (incl m)).symm
+        refine (CategoryTheory.Sheaf.sectionEquiv_comp Jt _ φ).trans ?_
+        refine Eq.trans ?_ (CategoryTheory.Sheaf.sectionEquiv_map_comp Jt (πj j ≫ pU) (incl m)).symm
         rw [Equiv.apply_symm_apply, NatTrans.naturality_apply, hζ, op_comp,
           Functor.map_comp_apply])
     exact ⟨k, t, ht.trans (Equiv.apply_symm_apply _ _)⟩
-  have hmain : ((Sheaf.jointRange w).sieveOfSection s).pullback q ∈
+  have hmain : ((CategoryTheory.Sheaf.jointRange w).sieveOfSection s).pullback q ∈
       Jt (hsurj.rep.pullback gT) := by
     rw [sieveOfSection_jointRange_pullback, hsec, ← sieveOfSection_jointRange_pullback]
     exact Jt.pullback_stable fst' hU
@@ -202,17 +204,17 @@ theorem exists_completion_cover_of_isRepresentableEtale
       (g : ∀ k, ContinuousHom D (Q k))
       (_ : ∀ k, (g k).toRingHom = TopologicalRing.CompletionOver.canonicalMap (f k))
       (w : ∀ k, formalSpectrum (Q k) ⟶ E),
-      (∀ k, w k ≫ φ = formalSpectrumMap hA (g k)) ∧ Sheaf.IsLocallySurjective (Sigma.desc w) := by
+      (∀ k, w k ≫ φ = formalSpectrumMap hA (g k)) ∧ Sheaf.IsLocallySurjective (Limits.Sigma.desc w) := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let Jt := BigFppfOver.topology B S hS
-  let Y := Sheaf.sheafifiedYoneda Jt
+  let Y := CategoryTheory.Sheaf.sheafifiedYoneda Jt
   -- the étale charts of the stages
   let K : Type (u + 1) := Σ (m : ℕ) (V : BigFppfOver B S hS),
     { pe : (V ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage (adicStage hIadic m))) ×
         (Y.obj V ⟶ E) //
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map pe.1) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map pe.1) ∧
         pe.2 ≫ φ = Y.map pe.1 ≫
           formalSpectrumInclusion D (OrderDual.toDual (adicStage hIadic m)) }
   have hlift : ∀ c : K, ∃ (C : Type u) (_ : CommRing C) (f : A →+* C) (_ : f.Etale)
@@ -225,19 +227,19 @@ theorem exists_completion_cover_of_isRepresentableEtale
       c.2.2.property.1 c.2.2.property.2.1 c.2.2.val.2 c.2.2.property.2.2
   choose C instC f hf Q g hg w σ hw hσ using hlift
   refine ⟨K, C, instC, f, hf, Q, g, hg, w, hw, ?_⟩
-  rw [Sheaf.isLocallySurjective_sigmaDesc_iff]
+  rw [CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff]
   intro T s
-  refine ⟨(Sheaf.jointRange w).sieveOfSection s, ?_, fun _ _ hh =>
-    (Sheaf.mem_jointRange_obj_iff w _).1 hh⟩
+  refine ⟨(CategoryTheory.Sheaf.jointRange w).sieveOfSection s, ?_, fun _ _ hh =>
+    (CategoryTheory.Sheaf.mem_jointRange_obj_iff w _).1 hh⟩
   -- the affine case
-  have haff : ∀ (T' : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
-      ∀ s' : E.obj.obj (op T'), (Sheaf.jointRange w).sieveOfSection s' ∈ Jt T' := by
+  have haff : ∀ (T' : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
+      ∀ s' : E.obj.obj (op T'), (CategoryTheory.Sheaf.jointRange w).sieveOfSection s' ∈ Jt T' := by
     intro T' hT' s'
     refine sieveOfSection_jointRange_mem_of_isAffine B S hS hA.1 hIadic D φ hφ w ?_ T' hT' s'
     intro m V p hV hp e he
-    refine ⟨⟨m, V, ⟨(p, e), hV, hp, he⟩⟩, Sheaf.sectionEquiv Jt (σ ⟨m, V, ⟨(p, e), hV, hp, he⟩⟩),
+    refine ⟨⟨m, V, ⟨(p, e), hV, hp, he⟩⟩, CategoryTheory.Sheaf.sectionEquiv Jt (σ ⟨m, V, ⟨(p, e), hV, hp, he⟩⟩),
       ?_⟩
-    rw [← Sheaf.sectionEquiv_comp, hσ]
+    rw [← CategoryTheory.Sheaf.sectionEquiv_comp, hσ]
   -- a general object is covered by affine ones
   obtain ⟨Ia, Ta, πa, hTa, -, hcov⟩ := BigFppfOver.exists_affine_open_cover B S hS T
   refine Jt.transitive hcov _ ?_
@@ -248,3 +250,4 @@ theorem exists_completion_cover_of_isRepresentableEtale
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

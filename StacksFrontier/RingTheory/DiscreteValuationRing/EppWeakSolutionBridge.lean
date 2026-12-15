@@ -120,7 +120,7 @@ theorem exists_ringEquiv_tensorCancel_includeRight
       Algebra.TensorProduct.map_tmul]
     simp [hs₂]
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 universe uA uB uK uL uK₁ w₁ w₂ w₃ vA vB vK vL vK₁ x₁ x₂ x₃
 
@@ -131,7 +131,7 @@ variable {A : Type uA} {B : Type uB} {K : Type uK} {L : Type uL} {K₁ : Type uK
     [IsDomain A] [IsDomain B] [IsDiscreteValuationRing A] [IsDiscreteValuationRing B]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L]
     [Algebra K L] [Algebra K K₁] [Algebra A K₁]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L] [IsScalarTower A K K₁]
     [Module.Finite K K₁]
     {A' : Type vA} {B' : Type vB} {K' : Type vK} {L' : Type vL} {K₁' : Type vK₁}
@@ -139,15 +139,15 @@ variable {A : Type uA} {B : Type uB} {K : Type uK} {L : Type uL} {K₁ : Type uK
     [IsDomain A'] [IsDomain B'] [IsDiscreteValuationRing A'] [IsDiscreteValuationRing B']
     [Algebra A' B'] [Algebra A' K'] [Algebra A' L'] [Algebra B' L']
     [Algebra K' L'] [Algebra K' K₁'] [Algebra A' K₁']
-    [IsExtension A' B'] [IsFractionRing A' K'] [IsFractionRing B' L']
+    [IsDiscreteValuationRing.IsExtension A' B'] [IsFractionRing A' K'] [IsFractionRing B' L']
     [IsScalarTower A' B' L'] [IsScalarTower A' K' L'] [IsScalarTower A' K' K₁']
     [Module.Finite K' K₁']
 
 /-- If ring isomorphisms `eA : D.A₁ ≃+* D'.A₁` and `eB : D.B₁ ≃+* D'.B₁` commute with the structure
 maps, then `D'` is a weak solution whenever `D` is. -/
 theorem isWeakSolution_of_ringEquiv_square
-    (D : IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, w₁, w₂, w₃} A B K L K₁)
-    (D' : IntegralClosureBaseChange.{vA, vB, vK, vL, vK₁, x₁, x₂, x₃} A' B' K' L' K₁') :
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, w₁, w₂, w₃} A B K L K₁)
+    (D' : IsDiscreteValuationRing.IntegralClosureBaseChange.{vA, vB, vK, vL, vK₁, x₁, x₂, x₃} A' B' K' L' K₁') :
     letI := D.commRingA₁
     letI := D.commRingB₁
     letI := D.algebraA₁B₁
@@ -174,8 +174,8 @@ theorem isWeakSolution_of_ringEquiv_square
 /-- If ring isomorphisms `eA : D.A₁ ≃+* D'.A₁` and `eB : D.B₁ ≃+* D'.B₁` commute with the structure
 maps, then `D` is a weak solution if and only if `D'` is. -/
 theorem isWeakSolution_iff_ringEquiv_square
-    (D : IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, w₁, w₂, w₃} A B K L K₁)
-    (D' : IntegralClosureBaseChange.{vA, vB, vK, vL, vK₁, x₁, x₂, x₃} A' B' K' L' K₁') :
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, w₁, w₂, w₃} A B K L K₁)
+    (D' : IsDiscreteValuationRing.IntegralClosureBaseChange.{vA, vB, vK, vL, vK₁, x₁, x₂, x₃} A' B' K' L' K₁') :
     letI := D.commRingA₁
     letI := D.commRingB₁
     letI := D.algebraA₁B₁
@@ -211,7 +211,7 @@ theorem map_nilradical (X Y : Type*) [CommRing X] [CommRing Y] (e : X ≃+* Y) :
 isomorphism `e : X ≃+* Y`. -/
 noncomputable def reductionRingEquiv (X Y : Type*) [CommRing X] [CommRing Y] (e : X ≃+* Y) :
     (X ⧸ nilradical X) ≃+* (Y ⧸ nilradical Y) :=
-  e.quotientNilradical
+  (RingEquiv.quotientNilradical e)
 
 /-- The ring isomorphism `integralClosure C X ≃+* integralClosure C Y` induced by an isomorphism
 of `C`-algebras `e : X ≃ₐ[C] Y`. -/
@@ -286,7 +286,7 @@ variable {A₁ : Type nA} {C₁ : Type nC} {K₁ : Type nK} {M₁ : Type nM} {K�
     [IsDomain A₁] [IsDomain C₁] [IsDiscreteValuationRing A₁] [IsDiscreteValuationRing C₁]
     [Algebra A₁ C₁] [Algebra A₁ K₁] [Algebra A₁ M₁] [Algebra C₁ M₁]
     [Algebra K₁ M₁] [Algebra K₁ K₂] [Algebra A₁ K₂]
-    [IsExtension A₁ C₁] [IsFractionRing A₁ K₁] [IsFractionRing C₁ M₁]
+    [IsDiscreteValuationRing.IsExtension A₁ C₁] [IsFractionRing A₁ K₁] [IsFractionRing C₁ M₁]
     [IsScalarTower A₁ C₁ M₁] [IsScalarTower A₁ K₁ M₁] [IsScalarTower A₁ K₁ K₂]
     [Module.Finite K₁ K₂]
     {A : Type mA} {C : Type mC} {K : Type mK} {M : Type mM}
@@ -294,7 +294,7 @@ variable {A₁ : Type nA} {C₁ : Type nC} {K₁ : Type nK} {M₁ : Type nM} {K�
     [IsDomain A] [IsDomain C] [IsDiscreteValuationRing A] [IsDiscreteValuationRing C]
     [Algebra A C] [Algebra A K] [Algebra A M] [Algebra C M]
     [Algebra K M] [Algebra K K₂] [Algebra A K₂]
-    [IsExtension A C] [IsFractionRing A K] [IsFractionRing C M]
+    [IsDiscreteValuationRing.IsExtension A C] [IsFractionRing A K] [IsFractionRing C M]
     [IsScalarTower A C M] [IsScalarTower A K M] [IsScalarTower A K K₂]
     [Module.Finite K K₂]
 
@@ -304,8 +304,8 @@ variable {A₁ : Type nA} {C₁ : Type nC} {K₁ : Type nK} {M₁ : Type nM} {K�
 `eL` with the maps out of `K₂`, and `eB` and `eL` with the maps `B₁ → L₁`. Then `D'` is a weak
 solution whenever `D` is. -/
 theorem isWeakSolution_of_fractionFieldRingEquiv
-    (D : IntegralClosureBaseChange.{nA, nC, nK, nM, nT, n₁, n₂, n₃} A₁ C₁ K₁ M₁ K₂)
-    (D' : IntegralClosureBaseChange.{mA, mC, mK, mM, nT, m₁, m₂, m₃} A C K M K₂) :
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{nA, nC, nK, nM, nT, n₁, n₂, n₃} A₁ C₁ K₁ M₁ K₂)
+    (D' : IsDiscreteValuationRing.IntegralClosureBaseChange.{mA, mC, mK, mM, nT, m₁, m₂, m₃} A C K M K₂) :
     letI := D.commRingA₁
     letI := D.commRingB₁
     letI := D.commRingL₁
@@ -356,8 +356,8 @@ theorem isWeakSolution_of_fractionFieldRingEquiv
 /-- The isomorphism `D.L₁ ≃+* D'.L₁` of the recorded composita induced by a ring isomorphism
 `c : M₁ ⊗[K₁] K₂ ≃+* M ⊗[K] K₂`: `D.eL₁`, then the reduction of `c`, then `D'.eL₁.symm`. -/
 noncomputable def compositumRingEquiv
-    (D : IntegralClosureBaseChange.{nA, nC, nK, nM, nT, n₁, n₂, n₃} A₁ C₁ K₁ M₁ K₂)
-    (D' : IntegralClosureBaseChange.{mA, mC, mK, mM, nT, m₁, m₂, m₃} A C K M K₂)
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{nA, nC, nK, nM, nT, n₁, n₂, n₃} A₁ C₁ K₁ M₁ K₂)
+    (D' : IsDiscreteValuationRing.IntegralClosureBaseChange.{mA, mC, mK, mM, nT, m₁, m₂, m₃} A C K M K₂)
     (c : (M₁ ⊗[K₁] K₂) ≃+* (M ⊗[K] K₂)) :
     letI := D.commRingL₁
     letI := D'.commRingL₁
@@ -371,8 +371,8 @@ noncomputable def compositumRingEquiv
 /-- If `c` fixes `Algebra.TensorProduct.includeRight` on `K₂`, then `compositumRingEquiv D D' c`
 commutes with the maps out of `K₂`. -/
 theorem compositumRingEquiv_algebraMap
-    (D : IntegralClosureBaseChange.{nA, nC, nK, nM, nT, n₁, n₂, n₃} A₁ C₁ K₁ M₁ K₂)
-    (D' : IntegralClosureBaseChange.{mA, mC, mK, mM, nT, m₁, m₂, m₃} A C K M K₂)
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{nA, nC, nK, nM, nT, n₁, n₂, n₃} A₁ C₁ K₁ M₁ K₂)
+    (D' : IsDiscreteValuationRing.IntegralClosureBaseChange.{mA, mC, mK, mM, nT, m₁, m₂, m₃} A C K M K₂)
     (c : (M₁ ⊗[K₁] K₂) ≃+* (M ⊗[K] K₂))
     (hc : ∀ x : K₂, c (Algebra.TensorProduct.includeRight x)
       = Algebra.TensorProduct.includeRight x) (x : K₂) :
@@ -397,8 +397,8 @@ ring isomorphisms `eA : D.A₁ ≃+* D'.A₁`, commuting with the maps into `K�
 `eB : D.B₁ ≃+* D'.B₁`, commuting through `compositumRingEquiv D D' c` with the maps `B₁ → L₁`.
 Then `D'` is a weak solution whenever `D` is. -/
 theorem isWeakSolution_of_tensorCancel
-    (D : IntegralClosureBaseChange.{nA, nC, nK, nM, nT, n₁, n₂, n₃} A₁ C₁ K₁ M₁ K₂)
-    (D' : IntegralClosureBaseChange.{mA, mC, mK, mM, nT, m₁, m₂, m₃} A C K M K₂)
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{nA, nC, nK, nM, nT, n₁, n₂, n₃} A₁ C₁ K₁ M₁ K₂)
+    (D' : IsDiscreteValuationRing.IntegralClosureBaseChange.{mA, mC, mK, mM, nT, m₁, m₂, m₃} A C K M K₂)
     (c : (M₁ ⊗[K₁] K₂) ≃+* (M ⊗[K] K₂))
     (hc : ∀ x : K₂, c (Algebra.TensorProduct.includeRight x)
       = Algebra.TensorProduct.includeRight x) :

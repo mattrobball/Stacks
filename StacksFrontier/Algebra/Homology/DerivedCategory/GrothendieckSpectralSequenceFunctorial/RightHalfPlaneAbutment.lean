@@ -91,7 +91,7 @@ private lemma up'_rel_iff {p q p' q' r : ℤ} :
 vanishes on the second page. -/
 private lemma hasEdgeMonoAt_of_isZero {A : Type*} [Category A] [Abelian A]
     (E : E₂CohomologicalSpectralSequence A) (p q r : ℤ) (hr : 2 ≤ r)
-    (h : IsZero ((E.page 2 (by omega)).X (p - r, q + r - 1))) : E.HasEdgeMonoAt (p, q) r where
+    (h : IsZero ((E.page 2 (by omega)).X (p - r, q + r - 1))) : (CategoryTheory.SpectralSequence.HasEdgeMonoAt E (p, q) r) where
   le := hr
   zero pq' := by
     obtain ⟨p', q'⟩ := pq'
@@ -104,7 +104,7 @@ private lemma hasEdgeMonoAt_of_isZero {A : Type*} [Category A] [Abelian A]
 vanishes on the second page. -/
 private lemma hasEdgeEpiAt_of_isZero {A : Type*} [Category A] [Abelian A]
     (E : E₂CohomologicalSpectralSequence A) (p q r : ℤ) (hr : 2 ≤ r)
-    (h : IsZero ((E.page 2 (by omega)).X (p + r, q - r + 1))) : E.HasEdgeEpiAt (p, q) r where
+    (h : IsZero ((E.page 2 (by omega)).X (p + r, q - r + 1))) : (CategoryTheory.SpectralSequence.HasEdgeEpiAt E (p, q) r) where
   le := hr
   zero pq' := by
     obtain ⟨p', q'⟩ := pq'
@@ -120,7 +120,7 @@ private lemma hasPageInfinityAt_of_finite_pageTwo
     {A : Type*} [Category A] [Abelian A]
     (E : E₂CohomologicalSpectralSequence A)
     (h : ∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 2 (by omega)).X (p, n - p))}.Finite)
-    (p q : ℤ) : E.HasPageInfinityAt (p, q) := by
+    (p q : ℤ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q)) := by
   obtain ⟨b₀, hb₀⟩ := (h (p + q - 1)).bddBelow
   obtain ⟨b₁, hb₁⟩ := (h (p + q + 1)).bddAbove
   refine ⟨⟨max 2 (p - b₀ + 1), by omega, fun r hr => ?_⟩,
@@ -144,7 +144,7 @@ private lemma hasPageInfinityAt_of_rightHalfPlane
     (E : E₂CohomologicalSpectralSequence A) (a : ℤ)
     (hLeft : ∀ p q : ℤ, p < 0 → IsZero ((E.page 2 (by omega)).X (p, q)))
     (hBottom : ∀ p q : ℤ, q < a → IsZero ((E.page 2 (by omega)).X (p, q)))
-    (p q : ℤ) : E.HasPageInfinityAt (p, q) :=
+    (p q : ℤ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q)) :=
   hasPageInfinityAt_of_finite_pageTwo E
     (finite_pageTwo_support_of_rightHalfPlane E a hLeft hBottom) p q
 
@@ -152,10 +152,10 @@ private lemma hasPageInfinityAt_of_rightHalfPlane
 only the vanishing in the left half plane, so it is uniform in the object. -/
 private lemma hasEdgeMonoAtFrom_of_rightHalfPlane
     {A : Type*} [Category A] [Abelian A]
-    (E : E₂CohomologicalSpectralSequence A) (p q : ℤ) [E.HasPageInfinityAt (p, q)]
+    (E : E₂CohomologicalSpectralSequence A) (p q : ℤ) [(CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))]
     (hLeft : ∀ p q : ℤ, p < 0 → IsZero ((E.page 2 (by omega)).X (p, q))) :
-    E.HasEdgeMonoAtFrom (p, q) (max 2 (p + 1)) := by
-  refine SpectralSequence.HasEdgeMonoAtFrom.mk'
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (p, q) (max 2 (p + 1))) := by
+  refine CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom.mk'
     (E := E) (pq := (p, q)) (r := max 2 (p + 1)) ?_ (by omega)
   intro k
   exact hasEdgeMonoAt_of_isZero E p q _ (by omega) (hLeft _ _ (by omega))
@@ -164,10 +164,10 @@ private lemma hasEdgeMonoAtFrom_of_rightHalfPlane
 depends on the lower bound `a`, hence on the object. -/
 private lemma hasEdgeEpiAtFrom_of_rightHalfPlane
     {A : Type*} [Category A] [Abelian A]
-    (E : E₂CohomologicalSpectralSequence A) (a p q : ℤ) [E.HasPageInfinityAt (p, q)]
+    (E : E₂CohomologicalSpectralSequence A) (a p q : ℤ) [(CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))]
     (hBottom : ∀ p q : ℤ, q < a → IsZero ((E.page 2 (by omega)).X (p, q))) :
-    E.HasEdgeEpiAtFrom (p, q) (max 2 (q - a + 2)) := by
-  refine SpectralSequence.HasEdgeEpiAtFrom.mk'
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (p, q) (max 2 (q - a + 2))) := by
+  refine CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom.mk'
     (E := E) (pq := (p, q)) (r := max 2 (q - a + 2)) ?_ (by omega)
   intro k
   exact hasEdgeEpiAt_of_isZero E p q _ (by omega) (hBottom _ _ (by omega))
@@ -182,25 +182,25 @@ private lemma iso_inv_inv_trans_hom_assoc {D : Type*} [Category D] {X Y Z W V : 
 /-- A finite filtration whose graded pieces are the infinity terms witnesses convergence. -/
 private theorem abutsTo_of_finiteFiltration {A : Type*} [Category A] [Abelian A]
     (E : E₂CohomologicalSpectralSequence A) (H : ℤ → A)
-    (hInf : ∀ p q : ℤ, E.HasPageInfinityAt (p, q))
+    (hInf : ∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q)))
     (Fil : ℤ → FilteredObject A ℤᵒᵖ) (e : ∀ n, (Fil n).X ≅ H n)
-    (hf : ∀ n, Filtration.IsFinite (Fil n).filtration)
-    (hg : ∀ p q, E.pageInfinity (p, q) ≅ (FilteredObject.gr p).obj (Fil (p + q))) :
-    E.AbutsTo H := by
+    (hf : ∀ n, CategoryTheory.Filtration.IsFinite (Fil n).filtration)
+    (hg : ∀ p q, (CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅ (CategoryTheory.FilteredObject.gr p).obj (Fil (p + q))) :
+    (CategoryTheory.SpectralSequence.AbutsTo E H) := by
   let Sub (n p : ℤ) := Subobject.mk ((Fil n).filtration.ι.app (op p) ≫ (e n).hom)
   have hS : ∀ n, Antitone (Sub n) := by
     intro n i j hij
-    exact Subobject.mk_le_mk_of_comm ((Fil n).filtration.step (opHomOfLE hij))
+    exact Subobject.mk_le_mk_of_comm ((CategoryTheory.Filtration.step (Fil n).filtration (opHomOfLE hij)))
       (by simp)
   refine ⟨hInf, Sub, hS, ?_, ?_⟩
   · intro n
     have := hf n
-    obtain ⟨a, ha⟩ := Filtration.HasTopStep.exists_isIso (F := (Fil n).filtration)
-    obtain ⟨b, hb⟩ := Filtration.HasBotStep.exists_isZero (Fil n).filtration
+    obtain ⟨a, ha⟩ := CategoryTheory.Filtration.HasTopStep.exists_isIso (F := (Fil n).filtration)
+    obtain ⟨b, hb⟩ := CategoryTheory.Filtration.HasBotStep.exists_isZero (Fil n).filtration
     refine ⟨min a.unop b.unop, b.unop, min_le_right _ _, ?_, ?_⟩
-    · have := (Fil n).filtration.isIso_ι_app_of_le (min_le_left a.unop b.unop) ha
+    · have := (CategoryTheory.Filtration.isIso_ι_app_of_le (Fil n).filtration (min_le_left a.unop b.unop) ha)
       exact (Subobject.isIso_iff_mk_eq_top _).1 inferInstance
-    · exact (Subobject.mk_eq_bot_iff_nonempty_isInitial _).2 ⟨hb.isInitial⟩
+    · exact (CategoryTheory.Subobject.mk_eq_bot_iff_nonempty_isInitial _).2 ⟨hb.isInitial⟩
   · intro p q
     refine ⟨hg p q ≪≫ cokernel.mapIso _ _
       (Subobject.underlyingIso
@@ -242,7 +242,7 @@ private theorem plusPageTwo_isZero (p q : ℤ) (hp : p < 0) :
 /-- The differentials into `(p, q)` vanish on every page `r > p`, uniformly in the object:
 their source lies in the left half plane. -/
 private theorem plusSpectralSequence_hasEdgeMonoAt (p q r : ℤ) (hr : 2 ≤ r) (hpr : p < r) :
-    ((plusSpectralObject F G).E₂SpectralSequence).HasEdgeMonoAt (p, q) r :=
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAt ((plusSpectralObject F G).E₂SpectralSequence) (p, q) r) :=
   hasEdgeMonoAt_of_isZero _ p q r hr (plusPageTwo_isZero F G _ _ (by omega))
 
 /-! The four `E`-terms that occur below all have the two middle indices `q ≤ q + 1`, and differ
@@ -330,9 +330,9 @@ with the left homology data that the spectral object supplies on each page, name
 `spectralSequenceHomologyData`, whose `left.π` and `left.i` are the two structural maps. The
 rest is the three structural identities of `mapFourδ`. -/
 private theorem plusNu_step (p q r r' : ℤ) (hr : 2 ≤ r) (hpr : p < r) (hrr' : r + 1 = r')
-    [((plusSpectralObject F G).E₂SpectralSequence).HasEdgeMonoAt (p, q) r] :
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAt ((plusSpectralObject F G).E₂SpectralSequence) (p, q) r)] :
     plusNu F G p q r' (by omega) (by omega) ≫
-        ((plusSpectralObject F G).E₂SpectralSequence).edgeMonoStep (p, q) r r' hrr' =
+        (CategoryTheory.SpectralSequence.edgeMonoStep ((plusSpectralObject F G).E₂SpectralSequence) (p, q) r r' hrr') =
       plusNu F G p q r hr hpr := by
   have hr' : 2 ≤ r' := by omega
   have hpr' : p < r' := by omega
@@ -342,7 +342,7 @@ private theorem plusNu_step (p q r r' : ℤ) (hr : 2 ≤ r) (hpr : p < r) (hrr' 
           ((q + r - 1 : ℤ) : EInt) ((q + r' - 1 : ℤ) : EInt) (plusLe₀ q r' hr')
           (plusLe₂ q r hr) (WithBotTop.coe_le_coe.mpr (by omega)) ≫
         (plusPageIso F G p q r' hr').inv ≫
-          ((plusSpectralObject F G).E₂SpectralSequence).edgeMonoStep (p, q) r r' hrr' =
+          (CategoryTheory.SpectralSequence.edgeMonoStep ((plusSpectralObject F G).E₂SpectralSequence) (p, q) r r' hrr') =
       plusMapLower F G (p + q) q ((q - r' + 2 : ℤ) : EInt) ((q - r + 2 : ℤ) : EInt)
           ((q + r - 1 : ℤ) : EInt) (WithBotTop.coe_le_coe.mpr (by omega)) (plusLe₀ q r hr)
           (plusLe₂ q r hr) ≫
@@ -357,7 +357,7 @@ private theorem plusNu_step (p q r r' : ℤ) (hr : 2 ≤ r) (hpr : p < r) (hrr' 
     let hsc := (((plusSpectralObject F G).E₂SpectralSequence).page r hr).homologyIsoSc'
       ((ComplexShape.up' (⟨r, 1 - r⟩ : ℤ × ℤ)).prev (p, q)) (p, q)
       ((ComplexShape.up' (⟨r, 1 - r⟩ : ℤ × ℤ)).next (p, q)) rfl rfl
-    have key := SpectralSequence.leftHomologyData_π_edgeMonoStep_compatibility
+    have key := CategoryTheory.SpectralSequence.leftHomologyData_π_edgeMonoStep_compatibility
       (E := (plusSpectralObject F G).E₂SpectralSequence) r r'
       ((ComplexShape.up' (⟨r, 1 - r⟩ : ℤ × ℤ)).prev (p, q)) (p, q)
       ((ComplexShape.up' (⟨r, 1 - r⟩ : ℤ × ℤ)).next (p, q)) rfl rfl HD.left hrr'
@@ -371,9 +371,9 @@ private theorem plusNu_step (p q r r' : ℤ) (hr : 2 ≤ r) (hpr : p < r) (hrr' 
     -- The two inverses in front of `spectralSequence_iso` leave the page-`r'` identification.
     have hc : HD.left.homologyIso.inv ≫ hsc.inv ≫
           (((plusSpectralObject F G).E₂SpectralSequence).iso r r' (p, q) hrr' hr).hom ≫
-            ((plusSpectralObject F G).E₂SpectralSequence).edgeMonoStep (p, q) r r' hrr' =
+            (CategoryTheory.SpectralSequence.edgeMonoStep ((plusSpectralObject F G).E₂SpectralSequence) (p, q) r r' hrr') =
         (plusPageIso F G p q r' hr').inv ≫
-          ((plusSpectralObject F G).E₂SpectralSequence).edgeMonoStep (p, q) r r' hrr' := by
+          (CategoryTheory.SpectralSequence.edgeMonoStep ((plusSpectralObject F G).E₂SpectralSequence) (p, q) r r' hrr') := by
       rw [hiso]
       exact iso_inv_inv_trans_hom_assoc hsc HD.left.homologyIso
         (plusPageIso F G p q r' hr').symm _
@@ -466,29 +466,29 @@ private theorem plusSeq_pageTwo_isZero_bottom (K : DerivedCategory.Plus A) (p q 
   derivedTruncationSpectralSequenceFunctor_pageTwo_isZero_of_lt F G K (plusBound K) p q hq
 
 private theorem plusSeq_hasPageInfinityAt (K : DerivedCategory.Plus A) (p q : ℤ) :
-    (plusSeq F G K).HasPageInfinityAt (p, q) :=
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt (plusSeq F G K) (p, q)) :=
   hasPageInfinityAt_of_rightHalfPlane (plusSeq F G K) (plusBound K)
     (fun p' q' h => plusSeq_pageTwo_isZero_left F G K p' q' h)
     (fun p' q' h => plusSeq_pageTwo_isZero_bottom F G K p' q' h) p q
 
 /-- The differentials into `(p, q)` vanish from any page `r > p` on. -/
 private theorem plusSeq_hasEdgeMonoAtFrom (K : DerivedCategory.Plus A) (p q r : ℤ)
-    (hr2 : 2 ≤ r) (hpr : p < r) [(plusSeq F G K).HasPageInfinityAt (p, q)] :
-    (plusSeq F G K).HasEdgeMonoAtFrom (p, q) r :=
-  have := hasEdgeMonoAtFrom_of_rightHalfPlane (plusSeq F G K) p q
+    (hr2 : 2 ≤ r) (hpr : p < r) [(CategoryTheory.SpectralSequence.HasPageInfinityAt (plusSeq F G K) (p, q))] :
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (plusSeq F G K) (p, q) r) := by
+  haveI := hasEdgeMonoAtFrom_of_rightHalfPlane (plusSeq F G K) p q
     (fun p' q' h => plusSeq_pageTwo_isZero_left F G K p' q' h)
-  (plusSeq F G K).hasEdgeMonoAtFrom_of_GE (p, q) (max 2 (p + 1)) r (by omega)
+  exact CategoryTheory.SpectralSequence.hasEdgeMonoAtFrom_of_GE (plusSeq F G K) (p, q) (max 2 (p + 1)) r (by omega)
 
 /-- The differentials out of `(p, q)` vanish from any page `r ≥ q - a + 2` on, where `a` is a
 lower cohomological bound for the object. This bound is the one place where the page depends on
 the object. -/
 private theorem plusSeq_hasEdgeEpiAtFrom (K : DerivedCategory.Plus A) (p q r : ℤ)
     (hr2 : 2 ≤ r) (ha : q - plusBound K + 2 ≤ r)
-    [(plusSeq F G K).HasPageInfinityAt (p, q)] :
-    (plusSeq F G K).HasEdgeEpiAtFrom (p, q) r :=
-  have := hasEdgeEpiAtFrom_of_rightHalfPlane (plusSeq F G K) (plusBound K) p q
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (plusSeq F G K) (p, q))] :
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (plusSeq F G K) (p, q) r) := by
+  haveI := hasEdgeEpiAtFrom_of_rightHalfPlane (plusSeq F G K) (plusBound K) p q
     (fun p' q' h => plusSeq_pageTwo_isZero_bottom F G K p' q' h)
-  (plusSeq F G K).hasEdgeEpiAtFrom_of_GE (p, q) (max 2 (q - plusBound K + 2)) r (by omega)
+  exact CategoryTheory.SpectralSequence.hasEdgeEpiAtFrom_of_GE (plusSeq F G K) (p, q) (max 2 (q - plusBound K + 2)) r (by omega)
 
 /-- The induced map of the spectral sequences of two objects. Not an `abbrev`: the point is
 that the declared type names `plusSeq`, so that `mapPageInfinity_eq` instantiates its two
@@ -511,32 +511,32 @@ induction is over the number of steps; a single step is `plusNu_step`, transport
 evaluated spectral sequence by `spectralSequenceEvaluate_edgeMonoStep`. -/
 private theorem plusNu_edgeMonoSteps (K : DerivedCategory.Plus A) (p q r : ℤ)
     (hr : 2 ≤ r) (hpr : p < r)
-    [(plusSeq F G K).HasPageInfinityAt (p, q)]
-    [(plusSeq F G K).HasEdgeMonoAtFrom (p, q) r] :
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (plusSeq F G K) (p, q))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (plusSeq F G K) (p, q) r)] :
     ∀ (r' : ℤ) (hrr' : r ≤ r'),
       plusNuApp F G K p q r' (hr.trans hrr') (hpr.trans_le hrr') ≫
-          (plusSeq F G K).edgeMonoSteps (p, q) r r' hrr' =
+          (CategoryTheory.SpectralSequence.edgeMonoSteps (plusSeq F G K) (p, q) r r' hrr') =
         plusNuApp F G K p q r hr hpr := by
   intro r' hrr'
   induction r', hrr' using Int.leInduction with
   | base =>
-    rw [SpectralSequence.edgeMonoSteps_eq_id]
+    rw [CategoryTheory.SpectralSequence.edgeMonoSteps_eq_id]
     exact Category.comp_id _
   | succ r' hrr' ih =>
-    have : ((plusSpectralObject F G).E₂SpectralSequence).HasEdgeMonoAt (p, q) r' :=
+    have : (CategoryTheory.SpectralSequence.HasEdgeMonoAt ((plusSpectralObject F G).E₂SpectralSequence) (p, q) r') :=
       plusSpectralSequence_hasEdgeMonoAt F G p q r' (by omega) (by omega)
-    have : (plusSeq F G K).HasEdgeMonoAt (p, q) r' :=
+    have : (CategoryTheory.SpectralSequence.HasEdgeMonoAt (plusSeq F G K) (p, q) r') :=
       spectralSequenceEvaluate_hasEdgeMonoAt _ K (p, q) r'
     have hstep : plusNuApp F G K p q (r' + 1) (by omega) (by omega) ≫
-        (plusSeq F G K).edgeMonoStep (p, q) r' (r' + 1) rfl =
+        (CategoryTheory.SpectralSequence.edgeMonoStep (plusSeq F G K) (p, q) r' (r' + 1) rfl) =
           plusNuApp F G K p q r' (by omega) (by omega) := by
       rw [spectralSequenceEvaluate_edgeMonoStep]
       exact congrArg (fun η : plusE F G (p + q) q ⊥ ⊤ bot_le le_top ⟶ _ => η.app K)
         (plusNu_step F G p q r' (r' + 1) (by omega) (by omega) rfl)
-    rw [(plusSeq F G K).edgeMonoSteps_eq_edgeMonoStep_comp_edgeMonoSteps (p, q) r r' (r' + 1)
-      hrr' rfl]
+    rw [(CategoryTheory.SpectralSequence.edgeMonoSteps_eq_edgeMonoStep_comp_edgeMonoSteps (plusSeq F G K) (p, q) r r' (r' + 1)
+      hrr' rfl)]
     exact ((Category.assoc _ _ _).symm.trans (congrArg
-      (fun t => t ≫ (plusSeq F G K).edgeMonoSteps (p, q) r r' hrr') hstep)).trans ih
+      (fun t => t ≫ (CategoryTheory.SpectralSequence.edgeMonoSteps (plusSeq F G K) (p, q) r r' hrr')) hstep)).trans ih
 
 /-! #### The graded isomorphism -/
 
@@ -596,7 +596,7 @@ private noncomputable abbrev plusFiltration (n : ℤ) :
 the object. -/
 private noncomputable def plusGrIso (p q : ℤ) :
     plusE F G (p + q) q ⊥ ⊤ bot_le le_top ≅
-      plusFiltration F G (p + q) ⋙ FilteredObject.gr p := by
+      plusFiltration F G (p + q) ⋙ CategoryTheory.FilteredObject.gr p := by
   have hn : p + q - q = p := by omega
   simpa only [hn] using
     (spectralObjectFiltrationGrIso (plusSpectralObject F G) (p + q) q ≪≫
@@ -606,23 +606,23 @@ private noncomputable def plusGrIso (p q : ℤ) :
 /-- The graded isomorphism, read at a given admissible page. -/
 private noncomputable def plusGradedIsoAt (K : DerivedCategory.Plus A) (p q r : ℤ)
     (hr2 : 2 ≤ r) (hpr : p < r)
-    [(plusSeq F G K).HasPageInfinityAt (p, q)]
-    [(plusSeq F G K).HasEdgeMonoAtFrom (p, q) r]
-    [(plusSeq F G K).HasEdgeEpiAtFrom (p, q) r]
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (plusSeq F G K) (p, q))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (plusSeq F G K) (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (plusSeq F G K) (p, q) r)]
     [IsIso (plusNuApp F G K p q r hr2 hpr)] :
-    (plusSeq F G K).pageInfinity (p, q) ≅
-      (FilteredObject.gr p).obj ((plusFiltration F G (p + q)).obj K) :=
-  (plusSeq F G K).pageInfinityIso (p, q) r ≪≫
+    (CategoryTheory.SpectralSequence.pageInfinity (plusSeq F G K) (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr p).obj ((plusFiltration F G (p + q)).obj K) :=
+  (CategoryTheory.SpectralSequence.pageInfinityIso (plusSeq F G K) (p, q) r) ≪≫
     (asIso (plusNuApp F G K p q r hr2 hpr)).symm ≪≫ (plusGrIso F G p q).app K
 
 private lemma plusGradedIsoAt_hom (K : DerivedCategory.Plus A) (p q r : ℤ)
     (hr2 : 2 ≤ r) (hpr : p < r)
-    [(plusSeq F G K).HasPageInfinityAt (p, q)]
-    [(plusSeq F G K).HasEdgeMonoAtFrom (p, q) r]
-    [(plusSeq F G K).HasEdgeEpiAtFrom (p, q) r]
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (plusSeq F G K) (p, q))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (plusSeq F G K) (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (plusSeq F G K) (p, q) r)]
     [IsIso (plusNuApp F G K p q r hr2 hpr)] :
     (plusGradedIsoAt F G K p q r hr2 hpr).hom =
-      ((plusSeq F G K).pageInfinityIso (p, q) r).hom ≫
+      ((CategoryTheory.SpectralSequence.pageInfinityIso (plusSeq F G K) (p, q) r)).hom ≫
         inv (plusNuApp F G K p q r hr2 hpr) ≫ ((plusGrIso F G p q).app K).hom :=
   rfl
 
@@ -631,32 +631,32 @@ comparisons agree because `pageInfinityIso` and `plusNu` are both compatible wit
 monomorphisms. -/
 private lemma plusPageInfinityIso_comp_inv_nu (K : DerivedCategory.Plus A) (p q r r' : ℤ)
     (hr2 : 2 ≤ r) (hpr : p < r) (hr'2 : 2 ≤ r') (hpr' : p < r') (hrr' : r ≤ r')
-    [(plusSeq F G K).HasPageInfinityAt (p, q)]
-    [(plusSeq F G K).HasEdgeMonoAtFrom (p, q) r]
-    [(plusSeq F G K).HasEdgeEpiAtFrom (p, q) r]
-    [(plusSeq F G K).HasEdgeMonoAtFrom (p, q) r']
-    [(plusSeq F G K).HasEdgeEpiAtFrom (p, q) r']
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (plusSeq F G K) (p, q))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (plusSeq F G K) (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (plusSeq F G K) (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (plusSeq F G K) (p, q) r')]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (plusSeq F G K) (p, q) r')]
     [IsIso (plusNuApp F G K p q r hr2 hpr)]
     [IsIso (plusNuApp F G K p q r' hr'2 hpr')] :
-    ((plusSeq F G K).pageInfinityIso (p, q) r).hom ≫ inv (plusNuApp F G K p q r hr2 hpr) =
-      ((plusSeq F G K).pageInfinityIso (p, q) r').hom ≫
+    ((CategoryTheory.SpectralSequence.pageInfinityIso (plusSeq F G K) (p, q) r)).hom ≫ inv (plusNuApp F G K p q r hr2 hpr) =
+      ((CategoryTheory.SpectralSequence.pageInfinityIso (plusSeq F G K) (p, q) r')).hom ≫
         inv (plusNuApp F G K p q r' hr'2 hpr') := by
   have hsteps := plusNu_edgeMonoSteps F G K p q r hr2 hpr r' hrr'
-  have hinv : (plusSeq F G K).edgeMonoSteps (p, q) r r' hrr' ≫
+  have hinv : (CategoryTheory.SpectralSequence.edgeMonoSteps (plusSeq F G K) (p, q) r r' hrr') ≫
       inv (plusNuApp F G K p q r hr2 hpr) =
         inv (plusNuApp F G K p q r' hr'2 hpr') := by
     refine (cancel_epi (plusNuApp F G K p q r' hr'2 hpr')).1 ?_
     rw [← Category.assoc, hsteps, IsIso.hom_inv_id, IsIso.hom_inv_id]
-  rw [← (plusSeq F G K).pageInfinityIso_hom_edgeMonoSteps (p, q) r r' hrr', Category.assoc,
+  rw [← (CategoryTheory.SpectralSequence.pageInfinityIso_hom_edgeMonoSteps (plusSeq F G K) (p, q) r r' hrr'), Category.assoc,
     hinv]
 
 private lemma plusGradedIsoAt_hom_eq (K : DerivedCategory.Plus A) (p q r r' : ℤ)
     (hr2 : 2 ≤ r) (hpr : p < r) (hr'2 : 2 ≤ r') (hpr' : p < r') (hrr' : r ≤ r')
-    [(plusSeq F G K).HasPageInfinityAt (p, q)]
-    [(plusSeq F G K).HasEdgeMonoAtFrom (p, q) r]
-    [(plusSeq F G K).HasEdgeEpiAtFrom (p, q) r]
-    [(plusSeq F G K).HasEdgeMonoAtFrom (p, q) r']
-    [(plusSeq F G K).HasEdgeEpiAtFrom (p, q) r']
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (plusSeq F G K) (p, q))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (plusSeq F G K) (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (plusSeq F G K) (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (plusSeq F G K) (p, q) r')]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (plusSeq F G K) (p, q) r')]
     [IsIso (plusNuApp F G K p q r hr2 hpr)]
     [IsIso (plusNuApp F G K p q r' hr'2 hpr')] :
     (plusGradedIsoAt F G K p q r hr2 hpr).hom =
@@ -666,8 +666,8 @@ private lemma plusGradedIsoAt_hom_eq (K : DerivedCategory.Plus A) (p q r r' : �
 
 /-- The infinity term at `(p, q)` is the graded piece of the abutment filtration. -/
 private noncomputable def plusGradedIso (K : DerivedCategory.Plus A) (p q : ℤ) :
-    (plusSeq F G K).pageInfinity (p, q) ≅
-      (FilteredObject.gr p).obj ((plusFiltration F G (p + q)).obj K) :=
+    (CategoryTheory.SpectralSequence.pageInfinity (plusSeq F G K) (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr p).obj ((plusFiltration F G (p + q)).obj K) :=
   have h2 : (2 : ℤ) ≤ max (max 2 (p + 1)) (q - plusBound K + 2) := by omega
   have hp : p < max (max 2 (p + 1)) (q - plusBound K + 2) := by omega
   have ha : q - plusBound K + 2 ≤ max (max 2 (p + 1)) (q - plusBound K + 2) := by omega
@@ -680,9 +680,9 @@ private noncomputable def plusGradedIso (K : DerivedCategory.Plus A) (p q : ℤ)
 private lemma plusGradedIso_hom_eq (K : DerivedCategory.Plus A) (p q r : ℤ)
     (hr2 : 2 ≤ r) (hpr : p < r)
     (hrr : max (max 2 (p + 1)) (q - plusBound K + 2) ≤ r)
-    [(plusSeq F G K).HasPageInfinityAt (p, q)]
-    [(plusSeq F G K).HasEdgeMonoAtFrom (p, q) r]
-    [(plusSeq F G K).HasEdgeEpiAtFrom (p, q) r]
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (plusSeq F G K) (p, q))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (plusSeq F G K) (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (plusSeq F G K) (p, q) r)]
     [IsIso (plusNuApp F G K p q r hr2 hpr)] :
     (plusGradedIso F G K p q).hom = (plusGradedIsoAt F G K p q r hr2 hpr).hom := by
   have h2 : (2 : ℤ) ≤ max (max 2 (p + 1)) (q - plusBound K + 2) := by omega
@@ -697,10 +697,10 @@ private lemma plusGradedIso_hom_eq (K : DerivedCategory.Plus A) (p q r : ℤ)
 transformations of functors and the comparisons at different pages agree, this is just their
 naturality at a page admissible for both objects. -/
 private lemma plusGradedIso_naturality {K L : DerivedCategory.Plus A} (φ : K ⟶ L) (p q : ℤ) :
-    SpectralSequence.Hom.mapPageInfinity (plusSeqMap F G φ) (p, q) ≫
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity (plusSeqMap F G φ) (p, q) ≫
         (plusGradedIso F G L p q).hom =
       (plusGradedIso F G K p q).hom ≫
-        (FilteredObject.gr p).map ((plusFiltration F G (p + q)).map φ) := by
+        (CategoryTheory.FilteredObject.gr p).map ((plusFiltration F G (p + q)).map φ) := by
   have := plusSeq_hasPageInfinityAt F G K p q
   have := plusSeq_hasPageInfinityAt F G L p q
   have hR2 : 2 ≤ max (max (max 2 (p + 1)) (q - plusBound K + 2)) (q - plusBound L + 2) := by
@@ -732,12 +732,12 @@ private lemma plusGradedIso_naturality {K L : DerivedCategory.Plus A} (φ : K �
   have hβ : (plusE F G (p + q) q ⊥ ⊤ bot_le le_top).map φ ≫
         ((plusGrIso F G p q).app L).hom =
       ((plusGrIso F G p q).app K).hom ≫
-        (FilteredObject.gr p).map ((plusFiltration F G (p + q)).map φ) :=
+        (CategoryTheory.FilteredObject.gr p).map ((plusFiltration F G (p + q)).map φ) :=
     (plusGrIso F G p q).hom.naturality φ
   rw [plusGradedIso_hom_eq F G K p q _ hR2 hpR hbK,
     plusGradedIso_hom_eq F G L p q _ hR2 hpR hbL,
     plusGradedIsoAt_hom, plusGradedIsoAt_hom,
-    SpectralSequence.Hom.mapPageInfinity_eq (plusSeqMap F G φ) (p, q)
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity_eq (plusSeqMap F G φ) (p, q)
       (max (max (max 2 (p + 1)) (q - plusBound K + 2)) (q - plusBound L + 2)) hR2,
     Category.assoc, Category.assoc, Category.assoc, Category.assoc,
     Iso.inv_hom_id_assoc, cancel_epi]
@@ -754,7 +754,7 @@ lower vanishing holds only at each object separately. -/
 private lemma plusFiltration_isBot (K : DerivedCategory.Plus A) (n p : ℤ)
     (hz : IsZero ((((derivedTruncationSpectralObjectFunctor F G).obj K).H n).obj
       (mk₁ (homOfLE (show (⊥ : EInt) ≤ ((n - p + 1 : ℤ) : EInt) from bot_le))))) :
-    ((plusFiltration F G n).obj K).filtration.subobject (op p) = ⊥ := by
+    (CategoryTheory.Filtration.subobject ((plusFiltration F G n).obj K).filtration (op p)) = ⊥ := by
   have hη : (spectralObjectInclusion (plusSpectralObject F G) n (n - p + 1)).app K = 0 :=
     hz.eq_of_src _ _
   change Subobject.mk ((imageSubobject
@@ -768,16 +768,16 @@ private lemma plusFiltration_isBot (K : DerivedCategory.Plus A) (n p : ℤ)
   rw [← NatTrans.comp_app, imageSubobject_arrow_comp, hη]
 
 private lemma plusFiltration_isTop (K : DerivedCategory.Plus A) (n : ℤ) :
-    ((plusFiltration F G n).obj K).filtration.subobject (op 0) = ⊤ :=
+    (CategoryTheory.Filtration.subobject ((plusFiltration F G n).obj K).filtration (op 0)) = ⊤ :=
   filteredUncurry_isTop _ K 0
     (spectralObjectFiltration_isTop (plusSpectralObject F G) n
       (plusSpectralObject_isZero₂ F G ((n + 1 : ℤ) : EInt) ⊤ le_top n
         (WithBotTop.coe_lt_coe.mpr (by omega))))
 
 private lemma plusFiltration_isFinite (K : DerivedCategory.Plus A) (n : ℤ) :
-    Filtration.IsFinite ((plusFiltration F G n).obj K).filtration := by
+    CategoryTheory.Filtration.IsFinite ((plusFiltration F G n).obj K).filtration := by
   have := plusBound_isGE K
-  refine (Filtration.isFinite_iff_subobject _).mpr
+  refine (CategoryTheory.Filtration.isFinite_iff_subobject _).mpr
     ⟨⟨op 0, plusFiltration_isTop F G K n⟩, ⟨op (n - plusBound K + 1), ?_⟩⟩
   exact plusFiltration_isBot F G K n (n - plusBound K + 1)
     (derivedTruncationSpectralObject_isZero₁ F G K (plusBound K) ⊥
@@ -787,7 +787,7 @@ private lemma plusFiltration_isFinite (K : DerivedCategory.Plus A) (n : ℤ) :
 /-- The abutment of the Grothendieck spectral sequence on the bounded below derived category is
 the derived functor of the composite, by [Stacks, Tag 015M]. -/
 private noncomputable def plusAbutmentIso
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) (n : ℤ) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) (n : ℤ) :
     ((plusSpectralObject F G).H n).obj
         (mk₁ (homOfLE (show (⊥ : EInt) ≤ ⊤ from bot_le))) ≅
       (F ⋙ G).rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor C n := by
@@ -799,7 +799,7 @@ private noncomputable def plusAbutmentIso
 /-- The functorial right-half-plane abutment of the Grothendieck spectral sequence for bounded
 below complexes. -/
 @[no_expose] noncomputable def plusAbutment
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) :
     Stacks.Cohomology.Leray.FunctorialRightHalfPlaneAbutsTo
       (derivedTruncationSpectralSequenceFunctor F G)
       (fun n : ℤ => (F ⋙ G).rightDerivedFunctorPlus ⋙

@@ -73,15 +73,17 @@ becomes the pullback of an invertible module on the base.
 * [Stacks Project, Tag 03HL](https://stacks.math.columbia.edu/tag/03HL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The relative diagonal read on equalizers -/
 
@@ -91,7 +93,7 @@ variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q : F ⟶ G)
 
 /-- The subfunctor of `h_a` on which the two components of a point `h : h_a ⟶ F ×_G F` agree:
 the morphisms `g : U ⟶ a` with `g^*(h ≫ pr₁) = g^*(h ≫ pr₂)` in `F(U)`. -/
-def diagonalEqualizer {a : BigFppfOver B S hS} (h : yoneda.obj a ⟶ pullback q q) :
+def diagonalEqualizer {a : BigFppfOver B S hS} (h : yoneda.obj a ⟶ Limits.pullback q q) :
     Subfunctor (yoneda.obj a) where
   obj U := {g | F.map g.op (yonedaEquiv (h ≫ pullback.fst q q)) =
     F.map g.op (yonedaEquiv (h ≫ pullback.snd q q))}
@@ -102,7 +104,7 @@ def diagonalEqualizer {a : BigFppfOver B S hS} (h : yoneda.obj a ⟶ pullback q 
 
 /-- A morphism `g : U ⟶ a` lies in the equalizer of the two components of `h : h_a ⟶ F ×_G F`
 exactly when the two components of `h` agree after precomposition with `g`. -/
-theorem mem_diagonalEqualizer_iff {a U : BigFppfOver B S hS} (h : yoneda.obj a ⟶ pullback q q)
+theorem mem_diagonalEqualizer_iff {a U : BigFppfOver B S hS} (h : yoneda.obj a ⟶ Limits.pullback q q)
     (g : U ⟶ a) :
     g ∈ (diagonalEqualizer q h).obj (Opposite.op U) ↔
       yoneda.map g ≫ h ≫ pullback.fst q q = yoneda.map g ≫ h ≫ pullback.snd q q := by
@@ -112,7 +114,7 @@ theorem mem_diagonalEqualizer_iff {a U : BigFppfOver B S hS} (h : yoneda.obj a �
 
 /-- The inverse image of the image of the relative diagonal along a point `h_a ⟶ F ×_G F` is
 the equalizer of the two components of the point. -/
-theorem preimage_range_diagonal {a : BigFppfOver B S hS} (h : yoneda.obj a ⟶ pullback q q) :
+theorem preimage_range_diagonal {a : BigFppfOver B S hS} (h : yoneda.obj a ⟶ Limits.pullback q q) :
     (Subfunctor.range (pullback.diagonal q)).preimage h = diagonalEqualizer q h := by
   ext ⟨U⟩ g
   change h.app _ g ∈ (Subfunctor.range (pullback.diagonal q)).obj _ ↔ _
@@ -139,7 +141,7 @@ theorem preimage_range_diagonal {a : BigFppfOver B S hS} (h : yoneda.obj a ⟶ p
 site, is stable under base change. -/
 private theorem isStableUnderBaseChange_presheaf_inverseImage_isImmersion :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _
 
@@ -147,10 +149,10 @@ private theorem isStableUnderBaseChange_presheaf_inverseImage_isImmersion :
 `F` with the same image in `G` is represented by immersions.** -/
 theorem isImmersion_diagonal_iff :
     IsImmersion B S hS (pullback.diagonal q) ↔
-      ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ pullback q q),
+      ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Limits.pullback q q),
         IsImmersion B S hS (diagonalEqualizer q h).ι := by
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : Mono (pullback.diagonal q) := IsSplitMono.mono _
   have _ : IsIso (Subfunctor.toRange (pullback.diagonal q)) := inferInstance
@@ -165,7 +167,7 @@ theorem isImmersion_diagonal_iff :
   · intro hd a h
     rw [← preimage_range_diagonal]
     exact isStableUnderBaseChange_presheaf_inverseImage_isImmersion.of_isPullback
-      (Subfunctor.isPullback_preimage h (Subfunctor.range (pullback.diagonal q))) hd
+      (CategoryTheory.Subfunctor.isPullback_preimage h (Subfunctor.range (pullback.diagonal q))) hd
   · intro hall
     refine presheaf_ι_of_forall_preimage _ fun a h => ?_
     rw [preimage_range_diagonal]
@@ -201,7 +203,7 @@ theorem mem_picardEqualizer_iff {T W : s.SchemesOver} (x y : s.picardFunctor.obj
     (m : W ⟶ T) :
     m.left ∈ (s.picardEqualizer T x y).obj (Opposite.op W.left) ↔
       s.picardFunctor.map m.op x = s.picardFunctor.map m.op y :=
-  CostructuredArrow.mem_functorPushforward_proj_iff _ _
+  CategoryTheory.CostructuredArrow.mem_functorPushforward_proj_iff _ _
     (Presheaf.equalizerSieve (F := s.picardFunctor) (X := Opposite.op T) x y) m
 
 /-- **The equalizer of two points of `Pic_{X/B}(T)` is an fppf sheaf.** -/
@@ -211,18 +213,18 @@ theorem isSheaf_picardEqualizer (T : s.SchemesOver) (x y : s.picardFunctor.obj (
   refine (Subfunctor.isSheaf_iff _ ((isSheaf_iff_isSheaf_of_type _ _).1
     (BigFppfOver.isSheaf_yoneda_obj B S hS T.left))).2 ?_
   rintro ⟨U⟩ (g : U ⟶ T.left) hg
-  let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
+  let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
   refine (s.mem_picardEqualizer_iff x y m).2 ?_
   have hsep := ((isSheaf_iff_isSheaf_of_type _ _).1 s.isSheaf_picardFunctor).isSeparated
   let R := Sieve.pullback m (Presheaf.equalizerSieve (F := s.picardFunctor)
     (X := Opposite.op T) x y)
   have hR : R ∈ s.fppfTopology _ := by
-    rw [CostructuredArrow.mem_restrictedTopology_proj_iff]
+    rw [CategoryTheory.CostructuredArrow.mem_restrictedTopology_proj_iff]
     refine (BigFppfOver.topology B S hS).superset_covering ?_ hg
     intro V k hk
-    let n := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base
+    let n := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base
       (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ T.hom)) k
-    exact (CostructuredArrow.mem_functorPushforward_proj_iff _ _ R n).2
+    exact (CategoryTheory.CostructuredArrow.mem_functorPushforward_proj_iff _ _ R n).2
       ((s.mem_picardEqualizer_iff x y (n ≫ m)).1 hk)
   refine (hsep R hR).ext fun V n hn => ?_
   change s.picardFunctor.map (n ≫ m).op x = s.picardFunctor.map (n ≫ m).op y at hn
@@ -234,13 +236,13 @@ theorem picardEqualizer_preimage (T : s.SchemesOver) (x y : s.picardFunctor.obj 
     {U : BigFppfOver B S hS} (g : U ⟶ T.left) :
     (s.picardEqualizer T x y).preimage (yoneda.map g) =
       s.picardEqualizer (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ T.hom))
-        (s.picardFunctor.map (CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g).op
+        (s.picardFunctor.map (CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g).op
           x)
-        (s.picardFunctor.map (CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g).op
+        (s.picardFunctor.map (CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g).op
           y) := by
   ext ⟨V⟩ k
-  let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
-  let n := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base
+  let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
+  let n := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base
     (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ T.hom)) k
   refine (s.mem_picardEqualizer_iff x y (n ≫ m)).trans (Iff.trans ?_
     (s.mem_picardEqualizer_iff _ _ n).symm)
@@ -255,10 +257,10 @@ theorem mem_picardEqualizer_picardClassMap_iff (T : s.SchemesOver) (v w : s.pica
         (Opposite.op U) ↔
       Presheaf.equalizerSieve (F := s.picardPresheaf)
           (X := Opposite.op (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ T.hom)))
-          (s.picardMap (CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g) v)
-          (s.picardMap (CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g) w) ∈
+          (s.picardMap (CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g) v)
+          (s.picardMap (CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g) w) ∈
         s.fppfTopology _ := by
-  let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
+  let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
   refine (s.mem_picardEqualizer_iff _ _ m).trans ?_
   rw [← s.picardClassMap_picardMap, ← s.picardClassMap_picardMap]
   refine ⟨fun h => s.isLocallyInjective_toPicardFunctor.equalizerSieve_mem
@@ -280,7 +282,7 @@ theorem picardEqualizer_picardClassMap_sub (T : s.SchemesOver) (v w : s.picardAt
       s.picardMap k v = s.picardMap k w ↔ s.picardMap k (v - w) = s.picardMap k 0 := by
     intro W k
     simp only [picardMap_eq, ← picardPullbackHom_apply, map_sub, map_zero, sub_eq_zero]
-  let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
+  let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
   refine Iff.of_eq (congrArg (fun R => R ∈ s.fppfTopology _) (Sieve.ext fun W n => ?_))
   change s.picardMap n (s.picardMap m v) = s.picardMap n (s.picardMap m w) ↔
     s.picardMap n (s.picardMap m (v - w)) = s.picardMap n (s.picardMap m (0 : s.picardAt T))
@@ -302,13 +304,13 @@ theorem isImmersion_picardEqualizer_of_picardClassMap
   have hR : R ∈ s.fppfTopology T := s.fppfTopology.intersection_covering
     (Presheaf.imageSieve_mem s.fppfTopology s.toPicardFunctor x)
     (Presheaf.imageSieve_mem s.fppfTopology s.toPicardFunctor y)
-  rw [CostructuredArrow.mem_restrictedTopology_proj_iff] at hR
+  rw [CategoryTheory.CostructuredArrow.mem_restrictedTopology_proj_iff] at hR
   refine presheaf_of_coveringSieve (isEffectiveDescentAlongCoveringSieve_isImmersion B S hS)
     (s.isSheaf_picardEqualizer T x y) _ hR fun V g hg => ?_
-  let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
+  let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
   obtain ⟨⟨v, hv⟩, ⟨w, hw⟩⟩ :=
-    (CostructuredArrow.mem_functorPushforward_proj_iff _ _ R m).1 hg
-  have hpb := Subfunctor.isPullback_preimage (yoneda.map g) (s.picardEqualizer T x y)
+    (CategoryTheory.CostructuredArrow.mem_functorPushforward_proj_iff _ _ R m).1 hg
+  have hpb := CategoryTheory.Subfunctor.isPullback_preimage (yoneda.map g) (s.picardEqualizer T x y)
   refine (MorphismProperty.cancel_left_of_respectsIso _ hpb.isoPullback.hom _).1 ?_
   rw [hpb.isoPullback_hom_snd, s.picardEqualizer_preimage]
   have h := H _ v w
@@ -335,7 +337,7 @@ theorem map_val_eq_iff_mem_picardEqualizer (T : s.SchemesOver)
     (x y : s.picardFunctor.obj (Opposite.op T)) {U : BigFppfOver B S hS} (g : U ⟶ T.left) :
     F.map g.op (e T x).val = F.map g.op (e T y).val ↔
       g ∈ (s.picardEqualizer T x y).obj (Opposite.op U) := by
-  let m := CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
+  let m := CategoryTheory.CostructuredArrow.liftHom (schemeSpaceFunctor B S hS) s.base T g
   refine Iff.trans ?_ (s.mem_picardEqualizer_iff x y m).symm
   change F.map m.left.op _ = F.map m.left.op _ ↔ _
   rw [← he, ← he]
@@ -346,7 +348,7 @@ include he in
 over a test scheme `T` with the same image in `B` is the equalizer of the corresponding points
 of `Pic_{X/B}(T)`. -/
 theorem diagonalEqualizer_eq_picardEqualizer (T : s.SchemesOver)
-    (h : yoneda.obj T.left ⟶ pullback q q) (x y : s.picardFunctor.obj (Opposite.op T))
+    (h : yoneda.obj T.left ⟶ Limits.pullback q q) (x y : s.picardFunctor.obj (Opposite.op T))
     (hx : yonedaEquiv (h ≫ pullback.fst q q) = (e T x).val)
     (hy : yonedaEquiv (h ≫ pullback.snd q q) = (e T y).val) :
     diagonalEqualizer q h = s.picardEqualizer T x y := by
@@ -369,7 +371,7 @@ theorem isLocallySeparated_iff_of_represents :
   · intro hq T x y
     have hxy : q.app _ (e T x).val = q.app _ (e T y).val := (e T x).property.trans
       (e T y).property.symm
-    let h : yoneda.obj T.left ⟶ pullback q q :=
+    let h : yoneda.obj T.left ⟶ Limits.pullback q q :=
       pullback.lift (yonedaEquiv.symm (e T x).val) (yonedaEquiv.symm (e T y).val) (by
         apply yonedaEquiv.injective
         simp only [yonedaEquiv_comp, Equiv.apply_symm_apply]
@@ -401,3 +403,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

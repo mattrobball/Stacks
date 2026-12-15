@@ -67,9 +67,11 @@ matches the two independently built pretriangulated structures — Mathlib's on
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v u
 
@@ -96,7 +98,7 @@ under retracts. -/
 instance dgCategoryKAcyclic_isStableUnderRetracts :
     (dgCategoryKAcyclic A).IsStableUnderRetracts where
   of_retract h hY :=
-    HomotopyCategory.subcategoryAcyclic_isStableUnderRetracts A |>.of_retract
+    CategoryTheory.HomotopyCategory.subcategoryAcyclic_isStableUnderRetracts A |>.of_retract
       (h.map (homotopyCategoryEquivalence A).inverse) hY
 
 /-- **The acyclic objects of `K(Comp^dg(A))` form a triangulated subcategory**, the quasi-inverse
@@ -150,3 +152,4 @@ theorem comparisonInverse_comp_Qh_isLocalization [HasDerivedCategory.{v} A] :
   inferInstance
 
 end CochainComplex
+end Stacks

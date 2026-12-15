@@ -66,8 +66,8 @@ under composition with an isomorphism.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u

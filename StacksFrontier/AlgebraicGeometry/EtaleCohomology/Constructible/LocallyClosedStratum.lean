@@ -68,9 +68,10 @@ instances.
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory TopologicalSpace Topology
 
 universe u
 
@@ -121,31 +122,33 @@ public theorem isLocallyClosed_of_closure_subset_biUnion_le {X : Type*} [Topolog
     hZclosed j, hkey⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-! ### The reduced induced subscheme on a closed subset -/
 
 /-- The reduced induced closed subscheme structure on a closed subset of a scheme: the quotient
 of `X` by the largest ideal sheaf whose support is `Z`. -/
 @[ega "I 5.2.1", ega "IV 4.9.4", sga "3 XV 3.2" "special case"]
-public abbrev closedSubscheme (X : Scheme.{u}) (Z : Closeds X) : Scheme.{u} :=
-  (IdealSheafData.vanishingIdeal Z).subscheme
+public abbrev closedSubscheme (X : AlgebraicGeometry.Scheme.{u}) (Z : Closeds X) : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subscheme
 
 /-- The closed immersion of the reduced induced closed subscheme on a closed subset. -/
 @[ega "I 5.2.1", ega "I 5.5.4"]
-public abbrev closedSubschemeι (X : Scheme.{u}) (Z : Closeds X) : X.closedSubscheme Z ⟶ X :=
-  (IdealSheafData.vanishingIdeal Z).subschemeι
+public abbrev closedSubschemeι (X : AlgebraicGeometry.Scheme.{u}) (Z : Closeds X) : (AlgebraicGeometry.Scheme.closedSubscheme X Z) ⟶ X :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι
 
 /-- The reduced induced closed subscheme on `Z` has topological image exactly `Z`. -/
-public theorem range_closedSubschemeι (X : Scheme.{u}) (Z : Closeds X) :
-    Set.range (X.closedSubschemeι Z).base = (Z : Set X) := by
-  rw [IdealSheafData.range_subschemeι]
-  exact IdealSheafData.coe_support_vanishingIdeal Z
+public theorem range_closedSubschemeι (X : AlgebraicGeometry.Scheme.{u}) (Z : Closeds X) :
+    Set.range ((AlgebraicGeometry.Scheme.closedSubschemeι X Z)).base = (Z : Set X) := by
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
+  exact AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal Z
 
 /-! ### The reduced induced subscheme on a locally closed subset -/
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The coborder of a locally closed subset, as an open subscheme of the ambient scheme. The
 coborder is open exactly because the subset is locally closed, and the subset is closed inside
@@ -161,13 +164,13 @@ public theorem isClosed_preimage_coborderOpens {L : Set X} (hL : IsLocallyClosed
 /-- The largest ideal sheaf on the coborder of `L` with support `L`; its quotient is the reduced
 induced subscheme structure on `L`. -/
 public abbrev locallyClosedIdeal {L : Set X} (hL : IsLocallyClosed L) :
-    IdealSheafData (coborderOpens hL).toScheme :=
-  IdealSheafData.vanishingIdeal ⟨_, isClosed_preimage_coborderOpens hL⟩
+    AlgebraicGeometry.Scheme.IdealSheafData (coborderOpens hL).toScheme :=
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨_, isClosed_preimage_coborderOpens hL⟩
 
 /-- The reduced induced subscheme structure on a locally closed subset of a scheme: the reduced
 induced closed subscheme of the open subscheme `coborder L`, inside which `L` is closed. -/
 @[ega "I 5.2.1", ega "I 5.5.4" "more general", sga "3 XV 3.2"]
-public abbrev locallyClosedSubscheme {L : Set X} (hL : IsLocallyClosed L) : Scheme.{u} :=
+public abbrev locallyClosedSubscheme {L : Set X} (hL : IsLocallyClosed L) : AlgebraicGeometry.Scheme.{u} :=
   (locallyClosedIdeal hL).subscheme
 
 /-- The immersion of the reduced induced subscheme on a locally closed subset: a closed immersion
@@ -181,7 +184,7 @@ public abbrev locallyClosedSubschemeι {L : Set X} (hL : IsLocallyClosed L) :
 scheme. -/
 @[ega "I 4.2.1" "special case", ega "I 5.2.1" "existence", sga "3 XV 3.2" "partial"]
 public theorem isImmersion_locallyClosedSubschemeι {L : Set X} (hL : IsLocallyClosed L) :
-    IsImmersion (locallyClosedSubschemeι hL) :=
+    AlgebraicGeometry.IsImmersion (locallyClosedSubschemeι hL) :=
   inferInstance
 
 /-- The reduced induced subscheme on a locally closed subset `L` has topological image exactly
@@ -192,8 +195,8 @@ public theorem range_locallyClosedSubschemeι {L : Set X} (hL : IsLocallyClosed 
   have hfun : ⇑(locallyClosedSubschemeι hL) =
       (coborderOpens hL).ι.base ∘ (locallyClosedIdeal hL).subschemeι.base := rfl
   rw [show (locallyClosedSubschemeι hL).base = ⇑(locallyClosedSubschemeι hL) from rfl, hfun,
-    Set.range_comp, IdealSheafData.range_subschemeι,
-    IdealSheafData.coe_support_vanishingIdeal]
+    Set.range_comp, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   change ⇑(coborderOpens hL).ι '' (⇑(coborderOpens hL).ι ⁻¹' L) = L
   rw [Set.image_preimage_eq_inter_range, (coborderOpens hL).range_ι]
   exact Set.inter_eq_left.mpr subset_coborder
@@ -201,7 +204,7 @@ public theorem range_locallyClosedSubschemeι {L : Set X} (hL : IsLocallyClosed 
 /-- The reduced induced subscheme on a locally closed subset is below every cardinal bound the
 ambient scheme is below: it is a closed subscheme of an open subscheme of `X`. -/
 public theorem size_locallyClosedSubscheme_lt {L : Set X} (hL : IsLocallyClosed L)
-    {κ : Cardinal.{u}} (h : X.size < κ) : (locallyClosedSubscheme hL).size < κ :=
+    {κ : Cardinal.{u}} (h : (size X) < κ) : (size (locallyClosedSubscheme hL)) < κ :=
   size_lt_of_isClosedImmersion (locallyClosedIdeal hL).subschemeι
     (size_lt_of_isOpenImmersion (coborderOpens hL).ι h)
 
@@ -232,7 +235,7 @@ public theorem map_locallyClosedHom {L : Set X.obj} (hL : IsLocallyClosed L) :
 /-- The structure morphism of `AlgebraicGeometry.BigEtaleSite.locallyClosedObj` is an
 immersion. -/
 public theorem isImmersion_map_locallyClosedHom {L : Set X.obj} (hL : IsLocallyClosed L) :
-    IsImmersion (B.inclusion.map (B.locallyClosedHom X hL)) := by
+    AlgebraicGeometry.IsImmersion (B.inclusion.map (B.locallyClosedHom X hL)) := by
   rw [B.map_locallyClosedHom X hL]
   exact Scheme.isImmersion_locallyClosedSubschemeι hL
 
@@ -248,3 +251,4 @@ end BigEtaleSite
 end AlgebraicGeometry
 
 end
+end Stacks

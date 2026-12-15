@@ -30,11 +30,13 @@ parts (1) and (3). Affine space of dimension `n` over a scheme in `Scheme.{u}` i
 * [Stacks Project, Tag 0F31](https://stacks.math.columbia.edu/tag/0F31)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -44,9 +46,9 @@ private lemma affine_isOpenMap_tensorProduct_includeLeft_of_forall_isOpenMap_mvP
     {A B A' : Type u} [CommRing A] [CommRing B] [CommRing A']
     [Algebra A B] [Algebra A A']
     (h : ∀ n : ℕ,
-      IsOpenMap (Spec.map (CommRingCat.ofHom
+      IsOpenMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MvPolynomial.map (σ := ULift.{u} (Fin n)) (algebraMap A B))))) :
-    IsOpenMap (Spec.map (CommRingCat.ofHom
+    IsOpenMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := A') (B := B)))) := by
   classical
   change IsOpenMap (PrimeSpectrum.comap (Algebra.TensorProduct.includeLeftRingHom
@@ -133,17 +135,17 @@ private lemma affine_isOpenMap_tensorProduct_includeLeft_of_forall_isOpenMap_mvP
       ((Algebra.IsPushout.comp_iff (R := A) (S := MvPolynomial (ULift.{u} (Fin k)) A)
         (R' := B) (S' := MvPolynomial (ULift.{u} (Fin k)) B) (T := A')
         (T' := A' ⊗[A] B)).mp inferInstance)
-  have hpull := isPullback_SpecMap_of_isPushout
+  have hpull := AlgebraicGeometry.isPullback_SpecMap_of_isPushout
     (CommRingCat.ofHom (MvPolynomial.map (σ := ULift.{u} (Fin k)) (algebraMap A B)))
     (CommRingCat.ofHom evA) (CommRingCat.ofHom evB)
     (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := A') (B := B)))
     (CommRingCat.isPushout_of_isPushout (MvPolynomial (ULift.{u} (Fin k)) A)
       (MvPolynomial (ULift.{u} (Fin k)) B) A' (A' ⊗[A] B))
-  let W : Set (Spec (CommRingCat.of (MvPolynomial (ULift.{u} (Fin k)) B))) := by
-    rw [Spec_carrier]
+  let W : Set (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (ULift.{u} (Fin k)) B))) := by
+    rw [AlgebraicGeometry.Spec_carrier]
     exact ↑(PrimeSpectrum.basicOpen
       (show ↑(CommRingCat.of (MvPolynomial (ULift.{u} (Fin k)) B)) from p))
-  have himage := Scheme.image_preimage_eq_of_isPullback hpull W
+  have himage := AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback hpull W
   have hpre : PrimeSpectrum.comap evB ⁻¹' ↑(PrimeSpectrum.basicOpen p) =
       ↑(PrimeSpectrum.basicOpen g) := by
     calc
@@ -155,7 +157,7 @@ private lemma affine_isOpenMap_tensorProduct_includeLeft_of_forall_isOpenMap_mvP
         congrArg SetLike.coe (PrimeSpectrum.comap_basicOpen evB p)
       _ = ↑(PrimeSpectrum.basicOpen g) := by rw [hp]
   have hmap (R S : CommRingCat) (f : R ⟶ S) :
-      ⇑(Spec.map f) = PrimeSpectrum.comap f.hom := funext (Spec.map_apply f)
+      ⇑(AlgebraicGeometry.Spec.map f) = PrimeSpectrum.comap f.hom := funext (AlgebraicGeometry.Spec.map_apply f)
   have hset :
       PrimeSpectrum.comap (CommRingCat.ofHom
           (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := A') (B := B))).hom ''
@@ -184,7 +186,7 @@ private lemma affine_isOpenMap_tensorProduct_includeLeft_of_forall_isOpenMap_mvP
     have hh := h k W (by
       dsimp [W]
       exact (PrimeSpectrum.basicOpen p).is_open')
-    change IsOpen (⇑(Spec.map (CommRingCat.ofHom
+    change IsOpen (⇑(AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MvPolynomial.map (σ := ULift.{u} (Fin k)) (algebraMap A B)))) '' W) at hh
     rw [hmap] at hh
     dsimp [W] at hh
@@ -197,51 +199,51 @@ private lemma affine_isOpenMap_tensorProduct_includeLeft_of_forall_isOpenMap_mvP
 /-- If every base change of `f` along a morphism locally of finite presentation is open, then
 every map of affine spaces induced by `f` is open. -/
 private lemma forall_isOpenMap_affineSpaceMap_of_forall_isOpenMap_pullback_snd
-    {X S : Scheme.{u}} (f : X ⟶ S)
-    (h : ∀ (S' : Scheme.{u}) (g : S' ⟶ S),
-      LocallyOfFinitePresentation g → IsOpenMap (pullback.snd f g)) (n : ℕ) :
-    IsOpenMap (AffineSpace.map (ULift.{u} (Fin n)) f) := by
-  have hp := AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) f
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (h : ∀ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S),
+      AlgebraicGeometry.LocallyOfFinitePresentation g → IsOpenMap (pullback.snd f g)) (n : ℕ) :
+    IsOpenMap (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f) := by
+  have hp := AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift.{u} (Fin n)) f
   rw [← hp.isoPullback_hom_fst]
-  refine (MorphismProperty.cancel_left_of_respectsIso (P := topologically @IsOpenMap)
+  refine (MorphismProperty.cancel_left_of_respectsIso (P := AlgebraicGeometry.topologically @IsOpenMap)
     hp.isoPullback.hom _).mpr ?_
-  refine (MorphismProperty.cancel_left_of_respectsIso (P := topologically @IsOpenMap)
-    (pullbackSymmetry f (AffineSpace (ULift.{u} (Fin n)) S ↘ S)).hom _).mp ?_
+  refine (MorphismProperty.cancel_left_of_respectsIso (P := AlgebraicGeometry.topologically @IsOpenMap)
+    (pullbackSymmetry f (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S ↘ S)).hom _).mp ?_
   change IsOpenMap _
   simpa only [pullbackSymmetry_hom_comp_fst] using
-    h _ (AffineSpace (ULift.{u} (Fin n)) S ↘ S) inferInstance
+    h _ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S ↘ S) inferInstance
 
 /-- The morphism of affine schemes given by a ring map is universally open if every induced map
 of affine `n`-spaces is open. -/
 @[ega "IV 8.10.2" "special case"]
 private lemma universallyOpen_specMap_of_forall_isOpenMap_affineSpaceMap
     {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B)
-    (h : ∀ n : ℕ, IsOpenMap (AffineSpace.map (ULift.{u} (Fin n))
-      (Spec.map (CommRingCat.ofHom φ)))) :
-    UniversallyOpen (Spec.map (CommRingCat.ofHom φ)) := by
+    (h : ∀ n : ℕ, IsOpenMap (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))) :
+    AlgebraicGeometry.UniversallyOpen (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
   let : Algebra A B := φ.toAlgebra
   let φ' : CommRingCat.of A ⟶ CommRingCat.of B := CommRingCat.ofHom φ
-  have hpoly : ∀ n : ℕ, IsOpenMap (Spec.map (CommRingCat.ofHom
+  have hpoly : ∀ n : ℕ, IsOpenMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MvPolynomial.map (σ := ULift.{u} (Fin n)) φ))) := fun n =>
-    (MorphismProperty.arrow_mk_iso_iff (topologically @IsOpenMap)
-      (AffineSpace.mapSpecMap (n := ULift.{u} (Fin n)) φ')).mp (h n)
-  rw [UniversallyOpen.eq]
-  refine MorphismProperty.universally_mk' (topologically @IsOpenMap) (Spec.map φ') ?_
+    (MorphismProperty.arrow_mk_iso_iff (AlgebraicGeometry.topologically @IsOpenMap)
+      (AlgebraicGeometry.AffineSpace.mapSpecMap (n := ULift.{u} (Fin n)) φ')).mp (h n)
+  rw [AlgebraicGeometry.UniversallyOpen.eq]
+  refine MorphismProperty.universally_mk' (AlgebraicGeometry.topologically @IsOpenMap) (AlgebraicGeometry.Spec.map φ') ?_
   intro T g
-  wlog hT : ∃ A', T = Spec A' generalizing T
-  · refine (IsZariskiLocalAtTarget.iff_of_openCover
-        (P := topologically @IsOpenMap) T.affineCover).mpr fun i ↦ ?_
-    refine (MorphismProperty.cancel_left_of_respectsIso (topologically @IsOpenMap)
+  wlog hT : ∃ A', T = AlgebraicGeometry.Spec A' generalizing T
+  · refine (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover
+        (P := AlgebraicGeometry.topologically @IsOpenMap) T.affineCover).mpr fun i ↦ ?_
+    refine (MorphismProperty.cancel_left_of_respectsIso (AlgebraicGeometry.topologically @IsOpenMap)
       ((pullbackRightPullbackFstIso ..).inv ≫ (pullbackSymmetry ..).hom) _).mp ?_
-    simpa [Scheme.Cover.pullbackHom] using! this _ ⟨_, rfl⟩
+    simpa [AlgebraicGeometry.Scheme.Cover.pullbackHom] using! this _ ⟨_, rfl⟩
   obtain ⟨A', rfl⟩ := hT
-  obtain ⟨ψ, rfl⟩ := Spec.map_surjective g
+  obtain ⟨ψ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective g
   algebraize [φ, ψ.hom]
-  refine (MorphismProperty.cancel_left_of_respectsIso (topologically @IsOpenMap)
-    (pullbackSpecIso A A' B).inv _).mp ?_
-  convert_to! topologically _
-    (Spec.map <| CommRingCat.ofHom (algebraMap A' (TensorProduct A A' B)))
-  · exact pullbackSpecIso_inv_fst ..
+  refine (MorphismProperty.cancel_left_of_respectsIso (AlgebraicGeometry.topologically @IsOpenMap)
+    (AlgebraicGeometry.pullbackSpecIso A A' B).inv _).mp ?_
+  convert_to! AlgebraicGeometry.topologically _
+    (AlgebraicGeometry.Spec.map <| CommRingCat.ofHom (algebraMap A' (TensorProduct A A' B)))
+  · exact AlgebraicGeometry.pullbackSpecIso_inv_fst ..
   exact affine_isOpenMap_tensorProduct_includeLeft_of_forall_isOpenMap_mvPolynomialMap
     (by simpa using hpoly)
 
@@ -249,72 +251,72 @@ private lemma universallyOpen_specMap_of_forall_isOpenMap_affineSpaceMap
 is open. -/
 @[ega "IV 8.10.2" "affine source and target"]
 private lemma universallyOpen_of_forall_isOpenMap_affineSpaceMap_of_isAffine
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
-    (h : ∀ n : ℕ, IsOpenMap (AffineSpace.map (ULift.{u} (Fin n)) f)) :
-    UniversallyOpen f := by
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    (h : ∀ n : ℕ, IsOpenMap (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f)) :
+    AlgebraicGeometry.UniversallyOpen f := by
   let φ : Γ(S, ⊤) →+* Γ(X, ⊤) := f.appTop.hom
-  have eSpec : Arrow.mk f ≅ Arrow.mk (Spec.map (CommRingCat.ofHom φ)) :=
-    Arrow.isoMk X.isoSpec S.isoSpec (Scheme.isoSpec_hom_naturality f)
-  refine (MorphismProperty.arrow_mk_iso_iff (P := @UniversallyOpen) eSpec).mpr
+  have eSpec : Arrow.mk f ≅ Arrow.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :=
+    Arrow.isoMk X.isoSpec S.isoSpec (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f)
+  refine (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.UniversallyOpen) eSpec).mpr
     (universallyOpen_specMap_of_forall_isOpenMap_affineSpaceMap φ fun n => ?_)
   have hcomm :
-      AffineSpace.map (ULift.{u} (Fin n)) X.isoSpec.hom ≫
-          AffineSpace.map (ULift.{u} (Fin n)) (Spec.map (CommRingCat.ofHom φ)) =
-        AffineSpace.map (ULift.{u} (Fin n)) f ≫
-          AffineSpace.map (ULift.{u} (Fin n)) S.isoSpec.hom := by
-    rw [← AffineSpace.map_comp, ← AffineSpace.map_comp]
-    exact congrArg (AffineSpace.map (ULift.{u} (Fin n))) (Scheme.isoSpec_hom_naturality f)
-  exact (MorphismProperty.arrow_mk_iso_iff (topologically @IsOpenMap)
-    (Arrow.isoMk ((AffineSpace.functor.obj (Opposite.op (ULift.{u} (Fin n)))).mapIso X.isoSpec)
-      ((AffineSpace.functor.obj (Opposite.op (ULift.{u} (Fin n)))).mapIso S.isoSpec)
+      AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) X.isoSpec.hom ≫
+          AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) =
+        AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f ≫
+          AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) S.isoSpec.hom := by
+    rw [← AlgebraicGeometry.AffineSpace.map_comp, ← AlgebraicGeometry.AffineSpace.map_comp]
+    exact congrArg (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n))) (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f)
+  exact (MorphismProperty.arrow_mk_iso_iff (AlgebraicGeometry.topologically @IsOpenMap)
+    (Arrow.isoMk ((AlgebraicGeometry.AffineSpace.functor.obj (Opposite.op (ULift.{u} (Fin n)))).mapIso X.isoSpec)
+      ((AlgebraicGeometry.AffineSpace.functor.obj (Opposite.op (ULift.{u} (Fin n)))).mapIso S.isoSpec)
       hcomm)).mp (h n)
 
 /-- A morphism of schemes is universally open if every induced map of affine `n`-spaces is
 open. -/
 @[ega "IV 8.10.2"]
 private lemma universallyOpen_of_forall_isOpenMap_affineSpaceMap
-    {X S : Scheme.{u}} (f : X ⟶ S)
-    (h : ∀ n : ℕ, IsOpenMap (AffineSpace.map (ULift.{u} (Fin n)) f)) :
-    UniversallyOpen f := by
-  rw [IsZariskiLocalAtTarget.iff_of_openCover (P := @UniversallyOpen) S.affineCover]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (h : ∀ n : ℕ, IsOpenMap (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f)) :
+    AlgebraicGeometry.UniversallyOpen f := by
+  rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover (P := @AlgebraicGeometry.UniversallyOpen) S.affineCover]
   intro j
   let p := (S.affineCover.pullback₁ f).X j
   let i₁ : p ⟶ X := (S.affineCover.pullback₁ f).f j
   let i₂ : p ⟶ S.affineCover.X j := S.affineCover.pullbackHom f j
-  have hp : IsOpenImmersion i₁ :=
+  have hp : AlgebraicGeometry.IsOpenImmersion i₁ :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f (S.affineCover.f j)).flip
       (S.affineCover.map_prop j)
-  rw [IsZariskiLocalAtSource.iff_of_openCover (P := @UniversallyOpen) p.affineCover]
+  rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover (P := @AlgebraicGeometry.UniversallyOpen) p.affineCover]
   intro k
-  let : IsAffine (S.affineCover.X j) := by dsimp [Scheme.affineCover]; infer_instance
+  let : AlgebraicGeometry.IsAffine (S.affineCover.X j) := by dsimp [AlgebraicGeometry.Scheme.affineCover]; infer_instance
   let iW : p.affineCover.X k ⟶ p := p.affineCover.f k
   let gV : p.affineCover.X k ⟶ S.affineCover.X j := iW ≫ i₂
   let iX : p.affineCover.X k ⟶ X := iW ≫ i₁
   have hfactor : iX ≫ f = gV ≫ S.affineCover.f j := by
     simp [iX, gV, i₁, i₂, Category.assoc]
-  change UniversallyOpen gV
+  change AlgebraicGeometry.UniversallyOpen gV
   refine universallyOpen_of_forall_isOpenMap_affineSpaceMap_of_isAffine gV fun n => ?_
-  have hopenImm {Y Z : Scheme.{u}} (g : Y ⟶ Z) [IsOpenImmersion g] :
-      IsOpenImmersion (AffineSpace.map (ULift.{u} (Fin n)) g) :=
-    MorphismProperty.of_isPullback (AffineSpace.isPullback_map g).flip ‹_›
+  have hopenImm {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) [AlgebraicGeometry.IsOpenImmersion g] :
+      AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) g) :=
+    MorphismProperty.of_isPullback (AlgebraicGeometry.AffineSpace.isPullback_map g).flip ‹_›
   have := hopenImm iX
   have := hopenImm (S.affineCover.f j)
-  have hopen : IsOpenMap (AffineSpace.map (ULift.{u} (Fin n)) (iX ≫ f)) := by
-    rw [AffineSpace.map_comp]
-    exact (h n).comp (AffineSpace.map (ULift.{u} (Fin n)) iX).isOpenEmbedding.isOpenMap
-  rw [hfactor, AffineSpace.map_comp] at hopen
+  have hopen : IsOpenMap (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) (iX ≫ f)) := by
+    rw [AlgebraicGeometry.AffineSpace.map_comp]
+    exact (h n).comp (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) iX).isOpenEmbedding.isOpenMap
+  rw [hfactor, AlgebraicGeometry.AffineSpace.map_comp] at hopen
   refine (Topology.IsOpenEmbedding.isOpenMap_iff
-    (f := ⇑(AffineSpace.map (ULift.{u} (Fin n)) gV))
-    (g := ⇑(AffineSpace.map (ULift.{u} (Fin n)) (S.affineCover.f j)))
-    (AffineSpace.map (ULift.{u} (Fin n)) (S.affineCover.f j)).isOpenEmbedding).mpr hopen
+    (f := ⇑(AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) gV))
+    (g := ⇑(AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) (S.affineCover.f j)))
+    (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) (S.affineCover.f j)).isOpenEmbedding).mpr hopen
 
 /-- A morphism of schemes is universally open if and only if its base change along every
 morphism locally of finite presentation is an open map. -/
 @[stacks 0F31 "parts (1) and (2)"]
-theorem universallyOpen_iff_forall_isOpenMap_pullback_snd {X S : Scheme.{u}} (f : X ⟶ S) :
-    UniversallyOpen f ↔
-      ∀ (S' : Scheme.{u}) (g : S' ⟶ S),
-        LocallyOfFinitePresentation g → IsOpenMap (pullback.snd f g) :=
+theorem universallyOpen_iff_forall_isOpenMap_pullback_snd {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.UniversallyOpen f ↔
+      ∀ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S),
+        AlgebraicGeometry.LocallyOfFinitePresentation g → IsOpenMap (pullback.snd f g) :=
   ⟨fun hf _ g _ => hf.universally_isOpenMap _ _ _ (IsPullback.of_hasPullback f g).flip,
     fun h => universallyOpen_of_forall_isOpenMap_affineSpaceMap f
       (forall_isOpenMap_affineSpaceMap_of_forall_isOpenMap_pullback_snd f h)⟩
@@ -322,12 +324,13 @@ theorem universallyOpen_iff_forall_isOpenMap_pullback_snd {X S : Scheme.{u}} (f 
 /-- A morphism of schemes is universally open if and only if the induced morphism of affine
 `n`-spaces is an open map for every `n`. -/
 @[stacks 0F31 "parts (1) and (3)"]
-theorem universallyOpen_iff_forall_isOpenMap_affineSpaceMap {X S : Scheme.{u}} (f : X ⟶ S) :
-    UniversallyOpen f ↔
-      ∀ n : ℕ, IsOpenMap (AffineSpace.map (ULift.{u} (Fin n)) f) :=
-  ⟨fun hf _ => hf.universally_isOpenMap _ _ _ (AffineSpace.isPullback_map f),
+theorem universallyOpen_iff_forall_isOpenMap_affineSpaceMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.UniversallyOpen f ↔
+      ∀ n : ℕ, IsOpenMap (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) f) :=
+  ⟨fun hf _ => hf.universally_isOpenMap _ _ _ (AlgebraicGeometry.AffineSpace.isPullback_map f),
     universallyOpen_of_forall_isOpenMap_affineSpaceMap f⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

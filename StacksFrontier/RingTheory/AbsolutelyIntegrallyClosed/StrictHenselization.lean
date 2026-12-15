@@ -67,6 +67,7 @@ identification this file is a step towards.
   Ann. of Math. 135 (1992), 53–89, §6.7.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -136,3 +137,4 @@ theorem exists_algHom_of_isStrictHenselization [IsLocalRing A] (h : IsAbsoluteIn
 end IsAbsoluteIntegralClosure
 
 end
+end Stacks

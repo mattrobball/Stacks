@@ -36,11 +36,13 @@ site for a collection of coverings, so that declaration carries [Stacks, Tag 03N
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 add_to_stacks 03NZ "the collection of fpqc coverings, whose site axioms are its \
 Precoverage.HasIsos, Precoverage.IsStableUnderBaseChange and \
@@ -66,3 +68,4 @@ attribute [stacks 03PH] etalePrecoverage_le_fpqcPrecoverage
 add_to_stacks 022C "Zariski coverings" Scheme.zariskiPrecoverage_le_fpqcPrecoverage
 
 end AlgebraicGeometry.Scheme
+end Stacks

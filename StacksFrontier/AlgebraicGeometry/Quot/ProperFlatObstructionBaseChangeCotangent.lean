@@ -38,19 +38,21 @@ of [Stacks, Remark 0D1P].
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **A flat algebraic space is Tor independent from every other one** (Stacks 08IP): for
@@ -80,12 +82,13 @@ theorem torIndependent_of_isFlat_right (g : Y ⟶ Z) (f : X ⟶ Z) (hf : IsFlat 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : CartesianProperFlatSpaces B S hS}
   {hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   (a : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀
     hx₀)
 
@@ -111,3 +114,4 @@ def specialFibreCotangentIso :
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

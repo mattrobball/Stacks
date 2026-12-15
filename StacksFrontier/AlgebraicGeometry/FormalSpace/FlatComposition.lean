@@ -39,15 +39,17 @@ proof of that remark, on a covering, and is not asked of the reader.
 * [Stacks Project, Tag 0GCF](https://stacks.math.columbia.edu/tag/0GCF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GCF.** If `f : X ⟶ Y` and `g : Y ⟶ Z` are flat morphisms of locally Noetherian
 formal algebraic spaces over `S`, then `g ∘ f` is flat.
@@ -71,3 +73,4 @@ theorem isFlat_comp_of_isLocallyNoetherian {X Y Z : FppfSheaf B S hS} (f : X ⟶
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

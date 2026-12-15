@@ -56,32 +56,32 @@ theorem maximalIdeal_stalk_specField_eq_bot (x : Spec (.of k)) :
   rw [← IsLocalization.AtPrime.map_eq_maximalIdeal x.asIdeal ((Spec (.of k)).presheaf.stalk x),
     hx, Ideal.map_bot]
 
-variable (K : Type u) [Field K] [IsAlgClosed K] [Algebra k K] (B : BigEtaleSite.{u})
+variable (K : Type u) [Field K] [IsAlgClosed K] [Algebra k K] (B : AlgebraicGeometry.BigEtaleSite.{u})
   (hS : B.Contains (Spec (.of k)))
 
 /-- **The étale local ring of `Spec k` at `Spec K` is a field.** -/
 theorem isField_etaleLocalRing_fieldGeometricPoint :
-    IsField ↥(etaleLocalRing B (Spec (.of k)) hS (fieldGeometricPoint K)) := by
-  let := geometricResidueAlgebra (Spec (.of k)) (fieldGeometricPoint K)
-  have h₁ := IsHenselization.map_maximalIdeal
+    IsField ↥(AlgebraicGeometry.etaleLocalRing B (Spec (.of k)) hS (fieldGeometricPoint K)) := by
+  let := AlgebraicGeometry.geometricResidueAlgebra (Spec (.of k)) (fieldGeometricPoint K)
+  have h₁ := IsLocalRing.IsHenselization.map_maximalIdeal
     (R := ↥((Spec (.of k)).presheaf.stalk ((fieldGeometricPoint (k := k) K).hom
       (closedPoint (fieldGeometricPoint (k := k) K).residueField))))
     (L := separableClosure (ResidueField ↥((Spec (.of k)).presheaf.stalk
       ((fieldGeometricPoint (k := k) K).hom
         (closedPoint (fieldGeometricPoint (k := k) K).residueField))))
       (fieldGeometricPoint (k := k) K).residueField)
-    (Rh := (geometricHenselizationTower (Spec (.of k)) (fieldGeometricPoint K)).strictHenselization)
+    (Rh := (AlgebraicGeometry.geometricHenselizationTower (Spec (.of k)) (fieldGeometricPoint K)).strictHenselization)
   rw [maximalIdeal_stalk_specField_eq_bot, Ideal.map_bot] at h₁
   exact MulEquiv.isField (isField_iff_maximalIdeal_eq.2 h₁.symm)
-    (etaleLocalRingEquivStrictHenselization B (Spec (.of k)) hS
+    (AlgebraicGeometry.etaleLocalRingEquivStrictHenselization B (Spec (.of k)) hS
       (fieldGeometricPoint K)).symm.toMulEquiv
 
 /-- Evaluation of étale germs at `Spec K` is injective. -/
 theorem injective_structureSheafStalkToGeometricField_fieldGeometricPoint :
     Function.Injective
-      (structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K)) := by
+      (AlgebraicGeometry.structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K)) := by
   let := (isField_etaleLocalRing_fieldGeometricPoint K B hS).toField
-  exact (structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K)).injective
+  exact (AlgebraicGeometry.structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K)).injective
 
 /-- The structure map `k ⟶ κ` to the residue field of the local ring of `Spec k`, through global
 sections. -/
@@ -96,8 +96,8 @@ def residueFieldOfField :
 theorem surjective_structureSheafStalkToGeometricField_fieldGeometricPoint
     [Algebra.IsSeparable k K] :
     Function.Surjective
-      (structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K)) := by
-  let := geometricResidueAlgebra (Spec (.of k)) (fieldGeometricPoint K)
+      (AlgebraicGeometry.structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K)) := by
+  let := AlgebraicGeometry.geometricResidueAlgebra (Spec (.of k)) (fieldGeometricPoint K)
   have hcomp : (algebraMap (ResidueField ↥((Spec (.of k)).presheaf.stalk
       ((fieldGeometricPoint (k := k) K).hom
         (closedPoint (fieldGeometricPoint (k := k) K).residueField))))
@@ -126,42 +126,42 @@ theorem surjective_structureSheafStalkToGeometricField_fieldGeometricPoint
     exact Separable.of_dvd (Polynomial.Separable.map (f := residueFieldOfField K) hy)
       (minpoly.dvd _ y hzero)
   intro y
-  obtain ⟨d, hd⟩ := (mem_range_etaleResidueFieldToGeometricField_iff B (Spec (.of k)) hS
+  obtain ⟨d, hd⟩ := (AlgebraicGeometry.mem_range_etaleResidueFieldToGeometricField_iff B (Spec (.of k)) hS
     (fieldGeometricPoint K) y).2 (mem_separableClosure_iff.2 (hsep y))
   obtain ⟨a, rfl⟩ := residue_surjective d
-  exact ⟨a, (etaleResidueFieldToGeometricField_residue B (Spec (.of k)) hS
+  exact ⟨a, (AlgebraicGeometry.etaleResidueFieldToGeometricField_residue B (Spec (.of k)) hS
     (fieldGeometricPoint K) a).symm.trans hd⟩
 
 /-- **The strict henselization of `Spec k` at `Spec K` is `Spec K`**, when `K` is separable over
 `k`. -/
 theorem isIso_geometricPointToStrictHenselization_fieldGeometricPoint [Algebra.IsSeparable k K] :
-    IsIso (geometricPointToStrictHenselization B (Spec (.of k)) hS (fieldGeometricPoint K)) := by
+    IsIso (AlgebraicGeometry.geometricPointToStrictHenselization B (Spec (.of k)) hS (fieldGeometricPoint K)) := by
   let e := RingEquiv.ofBijective
-    (structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K))
+    (AlgebraicGeometry.structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K))
     ⟨injective_structureSheafStalkToGeometricField_fieldGeometricPoint K B hS,
       surjective_structureSheafStalkToGeometricField_fieldGeometricPoint K B hS⟩
   have : IsIso (CommRingCat.ofHom
-      (structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K))) :=
+      (AlgebraicGeometry.structureSheafStalkToGeometricField B (Spec (.of k)) hS (fieldGeometricPoint K))) :=
     (RingEquiv.toCommRingCatIso e).isIso_hom
-  unfold geometricPointToStrictHenselization
+  unfold AlgebraicGeometry.geometricPointToStrictHenselization
   infer_instance
 
 /-- **`X_K` is the base change of `X` to the strict henselization of `Spec k` at `Spec K`**, when
 `K` is separable over `k`: the canonical morphism from the geometric fibre is an isomorphism. -/
 theorem isIso_geometricFibreToStrictHenselizationBaseChange_fieldGeometricPoint
     [Algebra.IsSeparable k K] (X : Over (Spec (.of k))) :
-    IsIso (geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K)) := by
+    IsIso (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K)) := by
   have := isIso_geometricPointToStrictHenselization_fieldGeometricPoint K B hS
-  have h : geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K) =
+  have h : AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS X.hom (fieldGeometricPoint K) =
       pullback.map X.hom (fieldGeometricPoint K).hom X.hom
-        (strictHenselizationToBase B (Spec (.of k)) hS (fieldGeometricPoint K)) (𝟙 _)
-        (geometricPointToStrictHenselization B (Spec (.of k)) hS (fieldGeometricPoint K)) (𝟙 _)
+        (AlgebraicGeometry.strictHenselizationToBase B (Spec (.of k)) hS (fieldGeometricPoint K)) (𝟙 _)
+        (AlgebraicGeometry.geometricPointToStrictHenselization B (Spec (.of k)) hS (fieldGeometricPoint K)) (𝟙 _)
         (by rw [Category.comp_id, Category.id_comp])
-        (by rw [Category.comp_id, geometricPointToStrictHenselization_comp]) := by
+        (by rw [Category.comp_id, AlgebraicGeometry.geometricPointToStrictHenselization_comp]) := by
     refine pullback.hom_ext ?_ ?_
-    · rw [geometricFibreToStrictHenselizationBaseChange, pullback.lift_fst, pullback.lift_fst,
+    · rw [AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange, pullback.lift_fst, pullback.lift_fst,
         Category.comp_id]
-    · rw [geometricFibreToStrictHenselizationBaseChange, pullback.lift_snd, pullback.lift_snd]
+    · rw [AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange, pullback.lift_snd, pullback.lift_snd]
   rw [h]
   infer_instance
 

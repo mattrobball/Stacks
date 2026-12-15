@@ -29,21 +29,21 @@ These are the facts the proof of Tag 0B1V uses about the cone `C` of Tag 0B0E: t
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
 namespace Stacks.Intersection.RationalEquivalenceProduct
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {P : Scheme.{u}} (sP : P ⟶ Spec (.of k))
-  [IsVariety k sP] [IsLocallyNoetherian P] (hP : IsRegular P)
+  [AlgebraicGeometry.IsVariety k sP] [IsLocallyNoetherian P] (hP : AlgebraicGeometry.IsRegular P)
 
 variable [DecidableEq P]
 
 /-- The product of two prime cycles is the total Tor-formula product of the subvarieties. -/
 private theorem torFormulaCycleIntersectionProduct_single_single {k : Type u} [Field k]
-    {P : Scheme.{u}} (sP : P ⟶ Spec (.of k)) [IsVariety k sP] [IsLocallyNoetherian P]
-    (hP : IsRegular P) [DecidableEq P] (s : ℤ) (x y : P) :
+    {P : Scheme.{u}} (sP : P ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k sP] [IsLocallyNoetherian P]
+    (hP : AlgebraicGeometry.IsRegular P) [DecidableEq P] (s : ℤ) (x y : P) :
     torFormulaCycleIntersectionProduct (fieldChowSituation k) sP hP s
       (Function.locallyFinsuppWithin.single x (1 : ℤ))
       (Function.locallyFinsuppWithin.single y (1 : ℤ)) =
@@ -85,8 +85,8 @@ omit [IsLocallyNoetherian P] [DecidableEq ↥P] in
 /-- A nonzero Tor-formula multiplicity at `w` puts `w` in the support of some `Tor` sheaf. -/
 theorem exists_mem_supp_torSheaf_of_localIntersectionMultiplicity_ne_zero {x y w : P}
     (hwx : w ∈ closure ({x} : Set P)) (hwy : w ∈ closure ({y} : Set P))
-    (he : (localIdealAt x w).localIntersectionMultiplicity
-      (P.presheaf.stalk w ⧸ localIdealAt y w) ≠ 0) :
+    (he : (Ideal.localIntersectionMultiplicity (localIdealAt x w)
+      (P.presheaf.stalk w ⧸ localIdealAt y w)) ≠ 0) :
     ∃ i : ℕ, w ∈ SheafOfModules.supp (torSheaf P (structureSheafAt x) (structureSheafAt y) i) := by
   by_contra hno
   push Not at hno
@@ -109,7 +109,7 @@ variable [IrreducibleSpace P]
 omit [IsLocallyNoetherian P] [DecidableEq ↥P] in
 /-- The positivity at a point of `closure {x} ∩ closure {y}` where the relative dimension is
 largest, under the numerical proper-intersection inequality. -/
-theorem localIntersectionMultiplicity_pos_of_isMax (hP : IsRegular P) {x y z : P}
+theorem localIntersectionMultiplicity_pos_of_isMax (hP : AlgebraicGeometry.IsRegular P) {x y z : P}
     (hzx : z ∈ closure ({x} : Set P)) (hzy : z ∈ closure ({y} : Set P))
     (hmax : ∀ w ∈ closure ({x} : Set P) ∩ closure ({y} : Set P),
       relativeDimension (fieldChowSituation k).dimensionFunction sP w ≤
@@ -118,8 +118,8 @@ theorem localIntersectionMultiplicity_pos_of_isMax (hP : IsRegular P) {x y z : P
           relativeDimension (fieldChowSituation k).dimensionFunction sP z ≤
         relativeDimension (fieldChowSituation k).dimensionFunction sP x +
           relativeDimension (fieldChowSituation k).dimensionFunction sP y) :
-    0 < (localIdealAt x z).localIntersectionMultiplicity
-      (P.presheaf.stalk z ⧸ localIdealAt y z) := by
+    0 < (Ideal.localIntersectionMultiplicity (localIdealAt x z)
+      (P.presheaf.stalk z ⧸ localIdealAt y z)) := by
   refine localIntersectionMultiplicity_localIdealAt_pos sP hP hzx hzy ?_ ?_
   · have h := Stacks.Intersection.ReductionToDiagonal.ringKrullDim_quotient_stalk_sup_eq_zero
       (fieldChowSituation k) sP
@@ -134,7 +134,7 @@ theorem localIntersectionMultiplicity_pos_of_isMax (hP : IsRegular P) {x y z : P
       refine hmax w ⟨?_, ?_⟩
       · have := hw.1; rwa [coe_support_integralComponentAt] at this
       · have := hw.2; rwa [coe_support_integralComponentAt] at this
-  · exact ringKrullDim_stalk_le_add_ringKrullDim_quotient_localIdealAt k sP hzx hzy hprop
+  · exact AlgebraicGeometry.ringKrullDim_stalk_le_add_ringKrullDim_quotient_localIdealAt k sP hzx hzy hprop
 
 /-- **The relative dimension on a proper intersection whose product is nonzero.** If `V · W` is
 nonzero at some point in delta-dimension `s`, then every point of `V ∩ W` has relative dimension at
@@ -221,14 +221,14 @@ theorem topologicalKrullDim_closure_eq (w : P) :
     topologicalKrullDim ↥(closure ({w} : Set P)) =
       (((relativeDimension (fieldChowSituation k).dimensionFunction sP w).toNat : ℕ) :
         WithBot ℕ∞) :=
-  topologicalKrullDim_closure_eq_toNat_relativeDimension k sP w
+  AlgebraicGeometry.topologicalKrullDim_closure_eq_toNat_relativeDimension k sP w
 
 omit [IsLocallyNoetherian P] [DecidableEq ↥P] in
 /-- **Tag 0AZP at a point of the intersection.** Every point `w` of `closure {x} ∩ closure {y}`
 specializes from a point `z` of the intersection with
 `rd x + rd y ≤ rd η + rd z`, `η` the generic point of `P`: take `z` the generic point of an
 irreducible component of the intersection containing `w`. -/
-theorem exists_mem_inter_add_le (hP : IsRegular P) {x y w : P}
+theorem exists_mem_inter_add_le (hP : AlgebraicGeometry.IsRegular P) {x y w : P}
     (hw : w ∈ closure ({x} : Set P) ∩ closure ({y} : Set P)) :
     ∃ z ∈ closure ({x} : Set P) ∩ closure ({y} : Set P), w ∈ closure ({z} : Set P) ∧
       relativeDimension (fieldChowSituation k).dimensionFunction sP x +
@@ -265,11 +265,11 @@ theorem exists_mem_inter_add_le (hP : IsRegular P) {x y w : P}
         sP hP I J c hc
     have hdc : topologicalKrullDim ↥c = topologicalKrullDim ↥(closure ({z} : Set P)) := by
       rw [hzD]
-      exact (topologicalKrullDim_image_eq_of_isEmbedding Topology.IsEmbedding.subtypeVal c).symm
+      exact (AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding Topology.IsEmbedding.subtypeVal c).symm
     have e : ∀ a : P, topologicalKrullDim (integralComponentAt a).subscheme =
         (((relativeDimension (fieldChowSituation k).dimensionFunction sP a).toNat : ℕ) :
           WithBot ℕ∞) := fun a => by
-      rw [← topologicalKrullDim_support_eq, coe_support_integralComponentAt,
+      rw [← AlgebraicGeometry.topologicalKrullDim_support_eq, coe_support_integralComponentAt,
         topologicalKrullDim_closure_eq sP]
     have e3 : topologicalKrullDim ↥c =
         (((relativeDimension (fieldChowSituation k).dimensionFunction sP z).toNat : ℕ) :

@@ -105,14 +105,15 @@ contains a zero object because `K(C)` has one, not because `C` has an object.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v u r v' u'
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R] (C : DGCategory.{v, u} R)
 
@@ -143,9 +144,9 @@ theorem yonedaProperty_le_yonedaImage : yonedaProperty C ≤ yonedaImage C :=
 (`DGCategory.RightModule.isCompactObject_yonedaObjK`) and compactness is closed under
 isomorphisms. No triangulated induction is needed, because `A₀` is only the image. -/
 theorem isCompactObject_of_yonedaImage {M : (rightModuleCategory.{v} C).K}
-    (hM : yonedaImage C M) : IsCompactObject.{v} M := by
+    (hM : yonedaImage C M) : CategoryTheory.IsCompactObject.{v} M := by
   obtain ⟨X, ⟨e⟩⟩ := hM
-  exact isCompactObject_of_retract (isCompactObject_yonedaObjK (X : C.Obj)) e.inv e.hom
+  exact CategoryTheory.isCompactObject_of_retract (isCompactObject_yonedaObjK (X : C.Obj)) e.inv e.hom
     e.inv_hom_id
 
 variable {ι : Type*} (G : ι → C.Obj)
@@ -162,7 +163,7 @@ theorem isVerdierLeftLocalizing_yonedaImage
     [∀ n : ℤ, (shiftFunctor C.K n).Additive] [Pretriangulated C.K]
     [((yonedaDGFunctor C).onK).CommShift ℤ] [((yonedaDGFunctor C).onK).IsTriangulated] :
     (yonedaImage C).IsVerdierLeftLocalizing (yonedaLocalizing C G) :=
-  isVerdierLeftLocalizing_localizingClosure_of_le _
+  CategoryTheory.ObjectProperty.isVerdierLeftLocalizing_localizingClosure_of_le _
     (fun _ hM ↦ isCompactObject_of_yonedaImage C hM)
     (ofObj_yonedaObjK_le_yonedaImage C G)
 
@@ -237,7 +238,7 @@ noncomputable def homEquivYonedaImageVerdier (x y : (yonedaImage C).FullSubcateg
       ((yonedaLocalizing C G).trW.Q.obj x.obj ⟶
         ((yonedaLocalizing C G).trW.Q.obj y.obj)⟦n⟧) :=
   haveI := isVerdierLeftLocalizing_yonedaImage C G
-  homEquivVerdierEmbeddingShift (yonedaImage C) (yonedaLocalizing C G) (yonedaImageQ C G) x y n
+  CategoryTheory.ObjectProperty.homEquivVerdierEmbeddingShift (yonedaImage C) (yonedaLocalizing C G) (yonedaImageQ C G) x y n
 
 /-! ### The lift is a localization at `Z` -/
 
@@ -302,7 +303,7 @@ noncomputable def homEquivDerivedYonedaOnK {DA : Type u'} [Category.{v'} DA] [Ha
       ((yonedaLocalizing C G).trW.Q.obj (yonedaObjK (x : C.Obj)) ⟶
         ((yonedaLocalizing C G).trW.Q.obj (yonedaObjK (y : C.Obj)))⟦n⟧) :=
   haveI := isLocalization_yonedaLift_comp C G
-  (homShiftEquivOfIsLocalization (yonedaInverseImage C G).trW q
+  (CategoryTheory.homShiftEquivOfIsLocalization (yonedaInverseImage C G).trW q
       (yonedaLift C ⋙ yonedaImageQ C G) x y n).trans
     (homEquivYonedaImageVerdier C G ((yonedaLift C).obj x) ((yonedaLift C).obj y) n)
 
@@ -320,9 +321,9 @@ noncomputable def homEquivDerivedYonedaOnK' {DA : Type u'} [Category.{v'} DA] [H
     (q : C.K ⥤ DA) [q.IsLocalization (yonedaInverseImage C G).trW] [q.CommShift ℤ]
     (x y : C.K) (n : ℤ) :
     (q.obj x ⟶ (q.obj y)⟦n⟧) ≃
-      ((ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q.obj
+      ((CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q.obj
           (yonedaObjK (x : C.Obj)) ⟶
-        ((ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q.obj
+        ((CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q.obj
           (yonedaObjK (y : C.Obj)))⟦n⟧) :=
   homEquivDerivedYonedaOnK C G q x y n
 
@@ -333,3 +334,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

@@ -44,17 +44,19 @@ vanish vanishes, applied to the homology of the short complex.
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Acyclicity
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03PU.** A short complex of abelian sheaves on the small étale site of `S` whose
 complex of stalks at every geometric point of `S` is exact is itself exact. -/
@@ -108,3 +110,4 @@ end Acyclicity
 end AlgebraicGeometry
 
 end
+end Stacks

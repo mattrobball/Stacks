@@ -61,9 +61,10 @@ genuine objects: `ê` becomes `ê ∘ Φ̂⁻¹`, the homotopy `ĥ` on the targe
 * [Stacks Project, Remark 60.17.4, Tag 07KJ](https://stacks.math.columbia.edu/tag/07KJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
 open scoped TensorProduct
 
@@ -101,7 +102,7 @@ theorem isNilpotent_mk_primeIdeal
 /-- The ring `D'` of [Stacks, Tag 07N1]: the `p`-adic completion of
 `B[z]⟨ξ⟩/(ξ - (z^p - λ))`. -/
 abbrev completedPrimeRingSelf : Type u :=
-  AdicCompletion (pAdicIdeal (A := primeRing B p lam) p) (primeRing B p lam)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := primeRing B p lam) p) (primeRing B p lam)
 
 variable (hpnil : IsNilpotent (Ideal.Quotient.mk B.ideal ((p : ℕ) : (B : Type u))))
 
@@ -222,7 +223,7 @@ include hp hpnil in
 /-- **The degree-`q` term `M ⊗̂_D Ω^q_{D'}` of the target complex of [Stacks, Tag 07N1]**, the
 `p`-adic completion of the preceding one. -/
 abbrev completedGenuinePrimeDeRhamTerm (q : ℕ) : Type (max u w) :=
-  AdicCompletion (pAdicIdeal (A := completedPrimeRingSelf B p lam) p)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := completedPrimeRingSelf B p lam) p)
     (genuinePrimeDeRhamTerm A B p lam hp hpnil M q)
 
 include hp hpnil in
@@ -309,3 +310,4 @@ end PthRootExtension
 end Crystalline
 
 end
+end Stacks

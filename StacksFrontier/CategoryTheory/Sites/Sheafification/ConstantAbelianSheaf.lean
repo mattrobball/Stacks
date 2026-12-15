@@ -67,6 +67,7 @@ sheaves `S.map (constantSheaf J AddCommGrpCat)`. Then:
    particular the map `B → C` of constant sheaves is objectwise surjective on sections.
 -/
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe u
@@ -316,3 +317,4 @@ theorem constantSheaf_sections_shortExact_of_shortExact
     refine ShortComplex.exact_of_f_is_kernel (T.map G) ?_
     exact Limits.IsLimit.ofIsoLimit hmap (hmap.uniqueUpToIso hmap)
   exact ShortComplex.ShortExact.mk hexact
+end Stacks

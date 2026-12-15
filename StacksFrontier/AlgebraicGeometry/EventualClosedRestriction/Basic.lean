@@ -43,23 +43,25 @@ vanishing into surjectivity of the restriction map.
 * [Stacks Project, Tag 0FD8](https://stacks.math.columbia.edu/tag/0FD8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The ideal sheaf of a closed immersion `i : Z ⟶ X` into a locally Noetherian scheme `X` is
 coherent. -/
-public theorem isCoherent_idealSheaf_of_isClosedImmersion {X Z : Scheme.{u}}
-    [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i] :
-    (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).IsCoherent := by
-  have hunit : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+public theorem isCoherent_idealSheaf_of_isClosedImmersion {X Z : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] :
+    (Root.SheafOfModules.IsCoherent (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom)) := by
+  have hunit : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have hqc : (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.ClosedImmersionTFAE.isQuasicoherent_idealSheaf i
@@ -73,14 +75,14 @@ public theorem isCoherent_idealSheaf_of_isClosedImmersion {X Z : Scheme.{u}}
 `i : Z ⟶ X` a closed immersion. Then there is `n₀` such that the restriction map
 `Γ(X, 𝓛^{⊗ n}) ⟶ Γ(Z, i^*(𝓛^{⊗ n}))` is surjective for every `n ≥ n₀`. -/
 public theorem exists_forall_surjective_pullbackGlobalSection_tensorPower {R : Type u} [CommRing R]
-    [IsNoetherianRing R] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of R)) [IsProper f] (i : Z ⟶ X)
-    [IsClosedImmersion i] (L : X.Modules)
+    [IsNoetherianRing R] {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
     ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → Function.Surjective
       (Stacks.NonvanishingPullback.pullbackGlobalSection i
         (tensorPower X.presheaf X.ringCatSheaf.property L (n : ℤ))) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨n₀, hn₀⟩ := Scheme.Modules.hasEventualTwistCohomologyVanishing_of_isAmple L f hL
     (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom)
     (isCoherent_idealSheaf_of_isClosedImmersion i)
@@ -94,3 +96,4 @@ public theorem exists_forall_surjective_pullbackGlobalSection_tensorPower {R : T
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,11 +47,13 @@ zero. Flatness is then deduced from étaleness by passing to local rings.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FullRankJacobianSystem
 
@@ -67,26 +69,26 @@ distinguished point of the zero scheme whose ring of sections is the localizatio
 quotient at the image of that polynomial, compatibly with the structure morphism. -/
 private theorem exists_isAffineOpen_ringEquiv_localizationAway
     (S : FullRankJacobianSystem R n m) {g : MvPolynomial (Fin n) R} (hg : g ∉ S.prime) :
-    ∃ (U : S.zeroScheme.Opens) (_ : IsAffineOpen U) (_ : S.point ∈ U)
+    ∃ (U : S.zeroScheme.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (_ : S.point ∈ U)
       (e : U ≤ S.over ⁻¹ᵁ ⊤)
       (φ : Localization.Away (Ideal.Quotient.mk S.equationIdeal g) ≃+* Γ(S.zeroScheme, U)),
       ∀ r : R,
         φ (algebraMap R (Localization.Away (Ideal.Quotient.mk S.equationIdeal g)) r) =
-          (S.over.appLE ⊤ U e).hom ((Scheme.ΓSpecIso (.of R)).inv.hom r) := by
+          (S.over.appLE ⊤ U e).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom r) := by
   classical
   let B := MvPolynomial (Fin n) R ⧸ S.equationIdeal
   let gB : B := Ideal.Quotient.mk S.equationIdeal g
   let X := S.zeroScheme
   let A := Γ(X, ⊤)
-  let γR := (Scheme.ΓSpecIso (.of R)).inv
-  let : Algebra R Γ(Spec (.of R), ⊤) := γR.hom.toAlgebra
-  let : Algebra Γ(Spec (.of R), ⊤) A := S.over.appTop.hom.toAlgebra
+  let γR := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv
+  let : Algebra R Γ(AlgebraicGeometry.Spec (.of R), ⊤) := γR.hom.toAlgebra
+  let : Algebra Γ(AlgebraicGeometry.Spec (.of R), ⊤) A := S.over.appTop.hom.toAlgebra
   let : Algebra R A := (S.over.appTop.hom.comp γR.hom).toAlgebra
-  let : IsScalarTower R Γ(Spec (.of R), ⊤) A := IsScalarTower.of_algebraMap_eq' rfl
+  let : IsScalarTower R Γ(AlgebraicGeometry.Spec (.of R), ⊤) A := IsScalarTower.of_algebraMap_eq' rfl
   let eBA : B ≃ₐ[R] A := AlgEquiv.ofCommutes
-    (Scheme.ΓSpecIso (.of B)).symm.commRingCatIsoToRingEquiv fun r =>
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).symm.commRingCatIsoToRingEquiv fun r =>
       congrArg (fun h : CommRingCat.of R ⟶ CommRingCat.of A => h.hom r)
-        (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R B)))
+        (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R B)))
   let gA : A := eBA gB
   let : IsLocalization.Away (eBA.toAlgHom gB) (Localization.Away gA) := by
     simpa [gA] using (inferInstance : IsLocalization.Away gA (Localization.Away gA))
@@ -100,27 +102,27 @@ private theorem exists_isAffineOpen_ringEquiv_localizationAway
   let U : X.Opens := X.basicOpen gA
   let hle : U ≤ ⊤ := X.basicOpen_le gA
   let : Algebra A Γ(X, U) := (X.presheaf.map (homOfLE hle).op).hom.toAlgebra
-  have : IsLocalization.Away gA Γ(X, U) := (isAffineOpen_top X).isLocalization_basicOpen gA
+  have : IsLocalization.Away gA Γ(X, U) := (AlgebraicGeometry.isAffineOpen_top X).isLocalization_basicOpen gA
   let eQD : Localization.Away gA ≃ₐ[A] Γ(X, U) :=
     IsLocalization.algEquiv (.powers gA) (Localization.Away gA) Γ(X, U)
   let : Algebra R Γ(X, U) := ((S.over.appLE ⊤ U hle).hom.comp γR.hom).toAlgebra
   let : IsScalarTower R A Γ(X, U) := IsScalarTower.of_algebraMap_eq' (by
     ext r
-    have happ := Scheme.Hom.appLE_map S.over (U := ⊤) (by simp) (homOfLE hle).op
+    have happ := AlgebraicGeometry.Scheme.Hom.appLE_map S.over (U := ⊤) (by simp) (homOfLE hle).op
     change (S.over.appLE ⊤ U hle).hom (γR.hom r) =
       (X.presheaf.map (homOfLE hle).op).hom (S.over.appTop.hom (γR.hom r))
     exact (congrArg
-      (fun h : Γ(Spec (.of R), ⊤) ⟶ Γ(X, U) => h.hom (γR.hom r)) happ).symm)
+      (fun h : Γ(AlgebraicGeometry.Spec (.of R), ⊤) ⟶ Γ(X, U) => h.hom (γR.hom r)) happ).symm)
   have hxU : S.point ∈ U := by
-    have hTop := isAffineOpen_top X
+    have hTop := AlgebraicGeometry.isAffineOpen_top X
     have hp : hTop.primeIdealOf ⟨S.point, by simp⟩ = X.isoSpec.hom S.point := by
       change (⊤ : X.Opens).toSpecΓ ⟨S.point, by simp⟩ = X.isoSpec.hom S.point
-      rw [Scheme.Opens.toSpecΓ_top, Scheme.isoSpec_hom]
+      rw [AlgebraicGeometry.Scheme.Opens.toSpecΓ_top, AlgebraicGeometry.Scheme.isoSpec_hom]
       rfl
     have hnotA : gA ∉ (hTop.primeIdealOf ⟨S.point, by simp⟩).asIdeal := by
-      rw [hp, Scheme.isoSpec_Spec_hom]
-      change (Scheme.ΓSpecIso (.of B)).hom.hom gA ∉ S.point.asIdeal
-      rw [show (Scheme.ΓSpecIso (.of B)).hom.hom gA = gB from
+      rw [hp, AlgebraicGeometry.Scheme.isoSpec_Spec_hom]
+      change (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).hom.hom gA ∉ S.point.asIdeal
+      rw [show (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).hom.hom gA = gB from
         eBA.toRingEquiv.symm_apply_apply gB]
       exact S.mk_notMem_point_asIdeal hg
     change ((⟨S.point, by simp⟩ : (⊤ : X.Opens)) : X) ∈ U
@@ -128,7 +130,7 @@ private theorem exists_isAffineOpen_ringEquiv_localizationAway
     change hTop.primeIdealOf ⟨S.point, by simp⟩ ∈ hTop.fromSpec ⁻¹ᵁ U
     rw [hTop.fromSpec_preimage_basicOpen]
     exact hnotA
-  exact ⟨U, (isAffineOpen_top X).basicOpen gA, hxU, hle,
+  exact ⟨U, (AlgebraicGeometry.isAffineOpen_top X).basicOpen gA, hxU, hle,
     (eLQ.trans (eQD.restrictScalars R)).toRingEquiv,
     fun r => (eLQ.trans (eQD.restrictScalars R)).commutes r⟩
 
@@ -144,14 +146,14 @@ public theorem unramifiedAt_of_jacobian_rank (S : FullRankJacobianSystem R n m) 
       (Localization.Away (Ideal.Quotient.mk S.equationIdeal (jacobianMinor S rows))) :=
     ⟨⟨hΩ⟩, inferInstance⟩
   let : Algebra R Γ(S.zeroScheme, U) :=
-    ((S.over.appLE ⊤ U e).hom.comp (Scheme.ΓSpecIso (.of R)).inv.hom).toAlgebra
+    ((S.over.appLE ⊤ U e).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom).toAlgebra
   let : Algebra.Unramified R Γ(S.zeroScheme, U) :=
     Algebra.Unramified.of_equiv (AlgEquiv.ofCommutes φ hφ)
-  let : Algebra R Γ(Spec (.of R), ⊤) := (Scheme.ΓSpecIso (.of R)).inv.hom.toAlgebra
-  let : Algebra Γ(Spec (.of R), ⊤) Γ(S.zeroScheme, U) := (S.over.appLE ⊤ U e).hom.toAlgebra
-  let : IsScalarTower R Γ(Spec (.of R), ⊤) Γ(S.zeroScheme, U) :=
+  let : Algebra R Γ(AlgebraicGeometry.Spec (.of R), ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom.toAlgebra
+  let : Algebra Γ(AlgebraicGeometry.Spec (.of R), ⊤) Γ(S.zeroScheme, U) := (S.over.appLE ⊤ U e).hom.toAlgebra
+  let : IsScalarTower R Γ(AlgebraicGeometry.Spec (.of R), ⊤) Γ(S.zeroScheme, U) :=
     IsScalarTower.of_algebraMap_eq' rfl
-  exact ⟨U, hU, hxU, ⊤, isAffineOpen_top _, e,
+  exact ⟨U, hU, hxU, ⊤, AlgebraicGeometry.isAffineOpen_top _, e,
     ⟨Algebra.FormallyUnramified.of_restrictScalars R _ _,
       Algebra.FiniteType.of_restrictScalars_finiteType R _ _⟩⟩
 
@@ -164,15 +166,15 @@ public theorem etaleAt_of_square_jacobian_rank (S : FullRankJacobianSystem R n m
   obtain ⟨U, hU, hxU, e, φ, hφ⟩ :=
     exists_isAffineOpen_ringEquiv_localizationAway S (jacobianDet_notMem_prime S)
   let : Algebra R Γ(S.zeroScheme, U) :=
-    ((S.over.appLE ⊤ U e).hom.comp (Scheme.ΓSpecIso (.of R)).inv.hom).toAlgebra
+    ((S.over.appLE ⊤ U e).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom).toAlgebra
   have : Algebra.Etale R
       (Localization.Away (Ideal.Quotient.mk S.equationIdeal (jacobianDet S))) :=
     etale_localizationAway_jacobianDet S
   have : Algebra.Etale R Γ(S.zeroScheme, U) :=
     Algebra.Etale.of_equiv (AlgEquiv.ofCommutes φ hφ)
-  refine ⟨U, hU, hxU, ⊤, isAffineOpen_top _, e, ?_⟩
+  refine ⟨U, hU, hxU, ⊤, AlgebraicGeometry.isAffineOpen_top _, e, ?_⟩
   refine (RingHom.Etale.respectsIso.cancel_left_isIso
-    (Scheme.ΓSpecIso (.of R)).inv (S.over.appLE ⊤ U e)).mp ?_
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv (S.over.appLE ⊤ U e)).mp ?_
   exact RingHom.etale_algebraMap.mpr inferInstance
 
 /-- **Stacks Project, Tag 024Y.** A polynomial quotient with a square Jacobian of full rank at a
@@ -185,14 +187,15 @@ public theorem flatAt_of_square_jacobian (S : FullRankJacobianSystem R n n) :
   let p := (hV.primeIdealOf ⟨S.over S.point, hUV hxU⟩).asIdeal
   let q := (hU.primeIdealOf ⟨S.point, hxU⟩).asIdeal
   have hqp : q.LiesOver p :=
-    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU).asIdeal).symm⟩
+    ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU).asIdeal).symm⟩
   let := Localization.AtPrime.algebraOfLiesOver p q
   exact show (S.over.stalkMap S.point).hom.Flat from
     (RingHom.Flat.respectsIso.arrow_mk_iso_iff
-      (IsAffineOpen.arrowStalkMapIso S.over V hV U hU hUV hxU)).mpr
+      (AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso S.over V hV U hU hUV hxU)).mpr
       (RingHom.Flat.localRingHom
         ((RingHom.Etale.iff_flat_and_formallyUnramified.mp hEtale).1) q p hqp.over)
 
 end FullRankJacobianSystem
 
 end AlgebraicGeometry
+end Stacks

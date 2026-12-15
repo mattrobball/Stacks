@@ -112,9 +112,9 @@ universe u m w v₃ u₃ v₄ u₄ v₅ u₅
 /-- Module-valued functors on a chosen domain of `A`-algebras form an abelian category, being
 presheaves of modules over the diagram of scalar rings. Recorded at this head so that instance
 search does not rebuild the abelian structure at the independent value universe. -/
-public instance (priority := 2000) AdequateFunctor.abelian_moduleValuedFunctorOn
+public instance (priority := 2000) _root_.Stacks.AdequateFunctor.abelian_moduleValuedFunctorOn
     {R : Type u} [CommRing R] {C : Type u₃} [Category.{v₃} C] (ι : C ⥤ CommAlgCat.{u} R) :
-    Abelian (AdequateFunctor.ModuleValuedFunctorOn.{m} ι) :=
+    Abelian (Stacks.AdequateFunctor.ModuleValuedFunctorOn.{m} ι) :=
   inferInstance
 
 namespace Stacks.Adequate
@@ -253,7 +253,7 @@ end Coreflection
 
 section Sections
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-- The affine-section functor at an independent value universe is additive: it is the forgetful
 functor to presheaves of modules followed by a pushforward, and both are computed on sections. -/
@@ -289,22 +289,22 @@ modules being exact"]
 public theorem affineSectionsAcyclic_of_sections (A : CommRingCat.{u}) (f : Spec A ⟶ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (hsec : ∀ (k : ℕ), 0 < k →
-      ∀ X : (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖᵒᵖ,
+      ∀ X : (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖᵒᵖ,
       IsZero (((affineSectionsFunctor.{u, max u m} B A f ⋙
         PresheafOfModules.evaluation
           (AdequateFunctor.algebraRingDiagramOn
-            (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)))
+            (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)))
           X).rightDerived k).obj F)) :
     AffineSectionsAcyclic.{u, m} B A f F := by
   intro k hk
   refine (IsZero.iff_id_eq_zero _).2 (PresheafOfModules.hom_ext fun X => ?_)
   have : (PresheafOfModules.evaluation.{max u m} (AdequateFunctor.algebraRingDiagramOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)))
       X).PreservesHomology := Functor.preservesHomologyOfExact _
   exact ((hsec k hk X).of_iso ((Stacks.Cohomology.DerivedForget.rightDerivedCompIso
     (affineSectionsFunctor.{u, max u m} B A f)
     (PresheafOfModules.evaluation.{max u m} (AdequateFunctor.algebraRingDiagramOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)))
       X) k).app F)).eq_of_src _ _
 
 end Sections
@@ -313,12 +313,12 @@ end Sections
 
 section Adequator
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
   (Q : AdequateFunctor.ModuleValuedFunctorOn.{max u m}
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) ⥤
-    (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).FullSubcategory)
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) ⥤
+    (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory)
   (E : (adequate.{u, max u m} B).FullSubcategory ≌
-    (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).FullSubcategory)
+    (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory)
   [HasSheafify B.topology AddCommGrpCat.{max u m}]
   [B.topology.WEqualsLocallyBijective AddCommGrpCat.{max u m}]
 
@@ -327,15 +327,15 @@ omit [HasSheafify B.topology AddCommGrpCat.{max u m}]
 /-- The adequator is additive, being a right adjoint of the inclusion of `Adeq(𝒪)` into the
 `𝒪`-modules on the site, which is additive. -/
 public lemma additive_adequator
-    (adj : (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).ι ⊣ Q)
+    (adj : (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ⊣ Q)
     (hj : (affineSectionsFunctor.{u, max u m} B A (𝟙 (Spec A))).FullyFaithful)
-    (comm : E.functor ⋙ (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).ι ≅
+    (comm : E.functor ⋙ (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ≅
       (adequate.{u, max u m} B).ι ⋙ affineSectionsFunctor.{u, max u m} B A (𝟙 (Spec A))) :
     (adequator.{u, max u m} B Q E).Additive :=
   (adequatorAdjunction.{u, max u m} B Q E adj hj comm).right_adjoint_additive
 
 variable [HasExt.{w} (AdequateFunctor.ModuleValuedFunctorOn.{max u m}
-  (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)))]
+  (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)))]
 
 /-- The vanishing of the degree-`p` extension groups from the affine sections of the members of
 a family `P` of adequate `𝒪`-modules into the affine sections of a sheaf of modules `F`. For a
@@ -365,9 +365,9 @@ closure properties of Tag 06VQ (1) and `EnoughInjectives` for the sheaves of mod
 site. Preservation of injective objects by the affine-section functor is proved, through Tag 03FB
 on the affine subsite"]
 public theorem isZero_rightDerived_adequator
-    (adj : (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).ι ⊣ Q)
+    (adj : (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ⊣ Q)
     (hj : (affineSectionsFunctor.{u, max u m} B A (𝟙 (Spec A))).FullyFaithful)
-    (comm : E.functor ⋙ (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).ι ≅
+    (comm : E.functor ⋙ (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ≅
       (adequate.{u, max u m} B).ι ⋙ affineSectionsFunctor.{u, max u m} B A (𝟙 (Spec A)))
     (F : (adequate.{u, max u m} B).FullSubcategory) (p : ℕ) (hp : 0 < p)
     (hacyclic : AffineSectionsAcyclic.{u, m} B A (𝟙 (Spec A)) F.obj)

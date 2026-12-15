@@ -45,13 +45,15 @@ construction here is the `ι = PEmpty` skeleton of that one with a prescribed cu
 * [Stacks Project, Tag 021R](https://stacks.math.columbia.edu/tag/021R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A big fppf site with a prescribed cutoff and prescribed initial schemes.** The cutoff `κ`
 must satisfy the three conditions of **Stacks 000J** and dominate the sizes of the initial
@@ -60,10 +62,10 @@ families of `Sch_κ` (**Stacks 000X**), with no initially prescribed coverings. 
 by definition, so its underlying category is `Sch_κ` on the nose. -/
 public noncomputable abbrev ofCutoff (κ : Cardinal.{u}) (hκ : ℵ₀ < κ)
     (hsl : Cardinal.IsStrongPrelimit κ) (hcof : ℵ₀ < κ.ord.cof)
-    (S₀ : Set Scheme.{u}) [Small.{u} S₀] (hS₀ : ∀ X ∈ S₀, X.size < κ) : BigFppfSite.{u} :=
+    (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] (hS₀ : ∀ X ∈ S₀, (AlgebraicGeometry.Scheme.size X) < κ) : BigFppfSite.{u} :=
   let Cov₀ : Set.{u + 2} (Covering.{u + 1, u, u + 1} (AlgebraicGeometry.SchemeBelow κ)) := ∅
   have : Small.{u + 1} Cov₀ := inferInstance
-  have h := _root_.exists_covBounded_isSite (AlgebraicGeometry.IsFppfCovering (κ := κ))
+  have h := exists_covBounded_isSite (AlgebraicGeometry.IsFppfCovering (κ := κ))
     (isSite_fppfCutoff κ) Cov₀ (by intro U hU; cases hU)
   { initialSchemes := S₀
     initialSchemes_small := inferInstance
@@ -86,24 +88,25 @@ public noncomputable abbrev ofCutoff (κ : Cardinal.{u}) (hκ : ℵ₀ < κ)
 @[simp]
 public theorem ofCutoff_cutoff (κ : Cardinal.{u}) (hκ : ℵ₀ < κ)
     (hsl : Cardinal.IsStrongPrelimit κ) (hcof : ℵ₀ < κ.ord.cof)
-    (S₀ : Set Scheme.{u}) [Small.{u} S₀] (hS₀ : ∀ X ∈ S₀, X.size < κ) :
+    (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] (hS₀ : ∀ X ∈ S₀, (AlgebraicGeometry.Scheme.size X) < κ) :
     (ofCutoff κ hκ hsl hcof S₀ hS₀).cutoff = κ := rfl
 
 /-- **A set-sized collection of schemes is contained in some big fppf site.**
 
 The cutoff is the one **Stacks 000J** supplies above the sizes of the given schemes, and the
 site is `AlgebraicGeometry.BigFppfSite.ofCutoff` at that cutoff. -/
-theorem exists_containing (S₀ : Set Scheme.{u}) [Small.{u} S₀] :
+theorem exists_containing (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] :
     ∃ B : BigFppfSite.{u}, ∀ X ∈ S₀, B.Contains X := by
   obtain ⟨κ, hκ₀, hκ₁, hκ₂, hκS₀⟩ := AlgebraicGeometry.exists_size_cutoff S₀
   exact ⟨ofCutoff κ hκ₀ hκ₁ hκ₂ S₀ hκS₀, hκS₀⟩
 
 /-- **A scheme is contained in some big fppf site.** The one-object case of
 `AlgebraicGeometry.BigFppfSite.exists_containing`. -/
-theorem exists_contains (X : Scheme.{u}) : ∃ B : BigFppfSite.{u}, B.Contains X := by
+theorem exists_contains (X : AlgebraicGeometry.Scheme.{u}) : ∃ B : BigFppfSite.{u}, B.Contains X := by
   obtain ⟨B, hB⟩ := exists_containing {X}
   exact ⟨B, hB X rfl⟩
 
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

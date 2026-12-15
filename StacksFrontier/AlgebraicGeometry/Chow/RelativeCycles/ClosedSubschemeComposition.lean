@@ -121,7 +121,7 @@ direct image of `𝒪_{Z_s}`. -/
 theorem familyAssociatedToClosedSubscheme_eq_familyAssociatedToModule {X S Z : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFiniteType f] (i : Z ⟶ X) [IsClosedImmersion i] (r : ℕ)
     (hZ : ∀ s : S,
-      topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
+      topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
     familyAssociatedToClosedSubscheme f i r =
       familyAssociatedToModule f ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)) r
         (topologicalKrullDim_supp_pullback_fiberι_le i f hZ) := by
@@ -146,19 +146,19 @@ used. -/
 theorem fibreDim_pullbackClosedSubschemes_le {X Y S Z W : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFiniteType f] (g : Y ⟶ S) [LocallyOfFiniteType g] (r e : ℕ) (i : Z ⟶ X)
     [IsClosedImmersion i]
-    (hZ : ∀ y : Y, topologicalKrullDim (pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
+    (hZ : ∀ y : Y, topologicalKrullDim (Limits.pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
     (j : W ⟶ Y) [IsClosedImmersion j]
-    (hW : ∀ t : S, topologicalKrullDim (pullback j (g.fiberι t) : Scheme.{u}) ≤ (e : WithBot ℕ∞))
+    (hW : ∀ t : S, topologicalKrullDim (Limits.pullback j (g.fiberι t) : Scheme.{u}) ≤ (e : WithBot ℕ∞))
     (t : S) :
     topologicalKrullDim
-        (pullback (pullback.fst (i ≫ f) j ≫ i) ((f ≫ g).fiberι t) : Scheme.{u}) ≤
+        (Limits.pullback (pullback.fst (i ≫ f) j ≫ i) ((f ≫ g).fiberι t) : Scheme.{u}) ≤
       ((r + e : ℕ) : WithBot ℕ∞) := by
   have hdim : topologicalKrullDim
-      (pullback (pullback.fst (i ≫ f) j ≫ i) ((f ≫ g).fiberι t) : Scheme.{u}) =
+      (Limits.pullback (pullback.fst (i ≫ f) j ≫ i) ((f ≫ g).fiberι t) : Scheme.{u}) =
       topologicalKrullDim (SheafOfModules.supp
         ((Scheme.Modules.pullback ((f ≫ g).fiberι t)).obj
           ((Scheme.Modules.pushforward (pullback.fst (i ≫ f) j ≫ i)).obj
-            (Ample.unitModule (pullback (i ≫ f) j))))) := by
+            (Ample.unitModule (Limits.pullback (i ≫ f) j))))) := by
     rw [supp_pullback_fiberι_pushforwardStructureSheaf
       (pullback.fst (i ≫ f) j ≫ i) (f ≫ g) t]
     exact IsHomeomorph.topologicalKrullDim_eq _
@@ -182,10 +182,10 @@ and let `W ⊆ Y` be a closed subscheme of relative dimension at most `e` over `
 theorem compFamily_familyAssociatedToClosedSubscheme {X Y S Z W : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFiniteType f] (g : Y ⟶ S) [LocallyOfFiniteType g] (r e : ℕ) (i : Z ⟶ X)
     [IsClosedImmersion i] [Flat (i ≫ f)]
-    (hZ : ∀ y : Y, topologicalKrullDim (pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
+    (hZ : ∀ y : Y, topologicalKrullDim (Limits.pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
     (j : W ⟶ Y) [IsClosedImmersion j]
     (hW : ∀ t : S,
-      topologicalKrullDim (pullback j (g.fiberι t) : Scheme.{u}) ≤ (e : WithBot ℕ∞)) :
+      topologicalKrullDim (Limits.pullback j (g.fiberι t) : Scheme.{u}) ≤ (e : WithBot ℕ∞)) :
     compFamily f g r e (familyAssociatedToClosedSubscheme f i r)
         (familyAssociatedToClosedSubscheme g j e) =
       familyAssociatedToClosedSubscheme (f ≫ g) (pullback.fst (i ≫ f) j ≫ i) (r + e) := by
@@ -209,7 +209,7 @@ of dimension `d`, a local dimension is bounded by the dimension of the whole spa
 of `𝟙 X` is homeomorphic to the fibre of `f`. -/
 private theorem topologicalKrullDim_pullback_id_fiberι_le {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (d : ℕ) (hf : AlgebraicGeometry.RelativeDimension f d) (s : S) :
-    topologicalKrullDim (pullback (𝟙 X) (f.fiberι s) : Scheme.{u}) ≤ (d : WithBot ℕ∞) := by
+    topologicalKrullDim (Limits.pullback (𝟙 X) (f.fiberι s) : Scheme.{u}) ≤ (d : WithBot ℕ∞) := by
   rw [IsHomeomorph.topologicalKrullDim_eq _
     (Scheme.Hom.homeomorph (pullback.snd (𝟙 X) (f.fiberι s))).isHomeomorph]
   exact topologicalKrullDim_fiber_le_of_relativeDimensionLE f

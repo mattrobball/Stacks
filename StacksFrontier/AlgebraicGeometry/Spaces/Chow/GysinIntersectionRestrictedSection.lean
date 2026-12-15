@@ -91,13 +91,15 @@ of `AlgebraicGeometry.Space.gysinCycleMap_closedSubspaceCycle_eq`
 * [Stacks Project, Tag 0B8P](https://stacks.math.columbia.edu/tag/0B8P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -195,3 +197,4 @@ end Restriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

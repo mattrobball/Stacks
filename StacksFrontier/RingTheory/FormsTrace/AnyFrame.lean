@@ -27,7 +27,7 @@ local data glued to the trace maps of a finite syntomic morphism of schemes.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra
 
 universe u
 

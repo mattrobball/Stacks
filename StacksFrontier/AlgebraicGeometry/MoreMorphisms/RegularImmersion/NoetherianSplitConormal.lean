@@ -183,7 +183,7 @@ theorem exists_opens_isRegularImmersion_of_split (i : Z ⟶ Y) (j : Y ⟶ X) [Is
       ∃ V : Y.Opens, i.base z ∈ V ∧ IsRegularImmersion (V.ι ≫ j) := by
   have hY : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian j
   have hreg : ∃ rs : List (X.presheaf.stalk (j.base (i.base z))),
-      IsRegular (X.presheaf.stalk (j.base (i.base z))) rs ∧
+      RingTheory.Sequence.IsRegular (X.presheaf.stalk (j.base (i.base z))) rs ∧
         Ideal.ofList rs = RingHom.ker ((i ≫ j).stalkMap z).hom :=
     mem_regularStalkLocus_of_exists_opens (i ≫ j) z hji
   obtain ⟨hj, hi⟩ := exists_isRegular_generating_ker_stalkMap_factors i j z
@@ -238,9 +238,9 @@ regular sequence of `A`:  lifts of the second sequence extend the first. -/
 private theorem exists_isRegular_ker_comp_of_surjective {A B C : Type u} [CommRing A]
     [CommRing B] [CommRing C] [Nontrivial C] (φ : A →+* B) (hφ : Function.Surjective φ)
     (ψ : B →+* C)
-    (hA : ∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = RingHom.ker φ)
-    (hB : ∃ ss : List B, IsRegular B ss ∧ Ideal.ofList ss = RingHom.ker ψ) :
-    ∃ ts : List A, IsRegular A ts ∧ Ideal.ofList ts = RingHom.ker (ψ.comp φ) := by
+    (hA : ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = RingHom.ker φ)
+    (hB : ∃ ss : List B, RingTheory.Sequence.IsRegular B ss ∧ Ideal.ofList ss = RingHom.ker ψ) :
+    ∃ ts : List A, RingTheory.Sequence.IsRegular A ts ∧ Ideal.ofList ts = RingHom.ker (ψ.comp φ) := by
   obtain ⟨rs, hrs, hrsI⟩ := hA
   obtain ⟨ss, hss, hssJ⟩ := hB
   obtain ⟨g, hg⟩ := exists_list_map_eq_of_surjective φ hφ ss
@@ -268,7 +268,7 @@ theorem exists_opens_isRegularImmersion_comp_of_factors (i : Z ⟶ Y) (j : Y ⟶
     ∃ U : Z.Opens, z ∈ U ∧ IsRegularImmersion (U.ι ≫ (i ≫ j)) := by
   refine exists_opens_isRegularImmersion_of_mem_regularStalkLocus (i ≫ j) z ?_
   change ∃ ts : List (X.presheaf.stalk ((i ≫ j).base z)),
-    IsRegular (X.presheaf.stalk ((i ≫ j).base z)) ts ∧
+    RingTheory.Sequence.IsRegular (X.presheaf.stalk ((i ≫ j).base z)) ts ∧
       Ideal.ofList ts = RingHom.ker ((i ≫ j).stalkMap z).hom
   rw [stalkMap_comp_hom]
   exact exists_isRegular_ker_comp_of_surjective (j.stalkMap (i.base z)).hom

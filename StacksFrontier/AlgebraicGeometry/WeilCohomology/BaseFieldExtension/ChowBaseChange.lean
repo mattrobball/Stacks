@@ -75,14 +75,14 @@ theorem symm_rationalChernCharacterAlgEquiv_codimensionChowBaseChange
     (X : (SmoothProjectiveScheme k).FullSubcategory) (i : ℕ)
     (a : codimensionChowGroup k X.obj.hom i) :
     (rationalChernCharacterAlgEquiv
-        (isRegular_of_smooth_over_field ((baseChange k k').obj X).obj.hom)
+        (AlgebraicGeometry.isRegular_of_smooth_over_field ((baseChange k k').obj X).obj.hom)
         (exists_bounds_relativeDimension_fieldChowSituation k'
           ((baseChange k k').obj X).obj.hom)).symm
       (smoothChowEquiv ((baseChange k k').obj X).obj.hom
         (codimensionToRationalChow k' ((baseChange k k').obj X).obj.hom i
           (codimensionChowBaseChange X i a))) =
-      (VectorBundleKZero.pullback (baseChangeProj X)).toIntLinearMap.baseChange ℚ
-        ((rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+      (AlgebraicGeometry.VectorBundleKZero.pullback (baseChangeProj X)).toIntLinearMap.baseChange ℚ
+        ((rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
           (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom)).symm
           (smoothChowEquiv X.obj.hom (codimensionToRationalChow k X.obj.hom i a))) := by
   have := (isProjective X).isProper
@@ -105,7 +105,7 @@ theorem baseChange_map_diag_comp_baseChangeProdIso_hom
 /-- The Chow groups of a part of the wrong dimension of a smooth scheme of pure relative dimension
 are trivial. -/
 private theorem subsingleton_chowGroup_partBase_of_relativeDimension {K : Type u} [Field K]
-    (Y : (SmoothProjectiveScheme K).FullSubcategory) {n m : ℕ} (h : RelativeDimension Y.obj.hom n)
+    (Y : (SmoothProjectiveScheme K).FullSubcategory) {n m : ℕ} (h : AlgebraicGeometry.RelativeDimension Y.obj.hom n)
     (hm : m ≠ n) (j : ℤ) :
     Subsingleton (chowGroup (fieldChowSituation K) (partBase Y.obj.hom m) j) := by
   have := isEmpty_dimPart_of_relativeDimension Y.obj.hom h hm
@@ -143,17 +143,17 @@ theorem codimensionChowBaseChange_diagonalClass (X : (SmoothProjectiveScheme k).
     subst e
     rfl
   -- dimensions
-  have hXd : RelativeDimension X.obj.hom d := hX.relativeDimension
-  have hX'd : RelativeDimension X'.obj.hom d := relativeDimension_pullbackSnd _ hXd _
-  have hYd : RelativeDimension Y.obj.hom (d + d) :=
+  have hXd : AlgebraicGeometry.RelativeDimension X.obj.hom d := hX.relativeDimension
+  have hX'd : AlgebraicGeometry.RelativeDimension X'.obj.hom d := relativeDimension_pullbackSnd _ hXd _
+  have hYd : AlgebraicGeometry.RelativeDimension Y.obj.hom (d + d) :=
     (isNonemptyEquidimensional_prod hX hX).relativeDimension
-  have hY'd : RelativeDimension Y'.obj.hom (d + d) := relativeDimension_pullbackSnd _ hYd _
-  have hPd : RelativeDimension P.obj.hom (d + d) := by
+  have hY'd : AlgebraicGeometry.RelativeDimension Y'.obj.hom (d + d) := relativeDimension_pullbackSnd _ hYd _
+  have hPd : AlgebraicGeometry.RelativeDimension P.obj.hom (d + d) := by
     rw [Nat.add_comm]
-    exact RelativeDimension.comp_of_flat (pullback.fst X'.obj.hom X'.obj.hom) X'.obj.hom
-      (RelativeDimension.of_isPullback (IsPullback.of_hasPullback X'.obj.hom X'.obj.hom).flip
+    exact AlgebraicGeometry.RelativeDimension.comp_of_flat (pullback.fst X'.obj.hom X'.obj.hom) X'.obj.hom
+      (AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_hasPullback X'.obj.hom X'.obj.hom).flip
         hX'd) hX'd
-  have he0 : RelativeDimension ((toScheme k').map e.hom) 0 :=
+  have he0 : AlgebraicGeometry.RelativeDimension ((toScheme k').map e.hom) 0 :=
     relativeDimension_of_isIso _
   have hZ : schemeDeltaDimension (fieldChowSituation k') ((diag X').hom.left ≫ P.obj.hom) ≤
       ((((d + d : ℕ) : ℤ) - (d : ℕ) : ℤ) : EInt) := by

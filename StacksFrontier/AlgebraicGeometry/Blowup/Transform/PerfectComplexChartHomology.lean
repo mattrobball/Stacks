@@ -32,7 +32,8 @@ most one; and these properties, being local, then hold on the whole scheme.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 
 universe u
@@ -40,21 +41,22 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Perfectness and Tor amplitude are local on a scheme.** An object of `D(𝒪_Y)` whose
 restriction to a neighbourhood of every point is perfect of Tor amplitude in `[a, b]` is perfect
 of Tor amplitude in `[a, b]`. -/
-theorem isPerfect_and_hasTorAmplitude_of_forall_restrict {Y : Scheme.{u}}
+theorem isPerfect_and_hasTorAmplitude_of_forall_restrict {Y : AlgebraicGeometry.Scheme.{u}}
     (K : DerivedCategory Y.Modules) (a b : ℤ)
     (h : ∀ y : Y, ∃ V : Y.Opens, y ∈ V ∧
       IsPerfect.{u, u, u + 1} (X := V.toScheme.toRingedSpace)
-          ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj K) ∧
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj K) ∧
         HasTorAmplitude V.toScheme.toRingedSpace
-          ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj K) a b) :
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj K) a b) :
     IsPerfect.{u, u, u + 1} (X := Y.toRingedSpace) K ∧ HasTorAmplitude Y.toRingedSpace K a b := by
   choose V hyV hV using h
   have e : ∀ y, (RingedSpace.derivedRestrictModules Y.toRingedSpace (V y)).obj K ≅
-      (Scheme.Modules.restrictFunctor (V y).ι).mapDerivedCategory.obj K :=
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (V y).ι).mapDerivedCategory.obj K :=
     fun y => (RingedSpace.derivedRestrictModulesIsoRestrictFunctor Y (V y)).app K
   refine ⟨Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_local_isPerfect
       (X := Y.toRingedSpace) K fun y => ⟨V y, hyV y, ?_⟩, ?_⟩
@@ -74,19 +76,19 @@ theorem hasTwoTermFiniteLocallyFreeResolution_tilde {R : CommRingCat.{u}}
     (T : ShortComplex (ModuleCat.{u} R)) (hT : T.ShortExact)
     [Module.Finite R T.X₁] [Module.Projective R T.X₁]
     [Module.Finite R T.X₂] [Module.Projective R T.X₂] :
-    HasTwoTermFiniteLocallyFreeResolution ((tilde.functor R).obj T.X₃) := by
+    HasTwoTermFiniteLocallyFreeResolution ((AlgebraicGeometry.tilde.functor R).obj T.X₃) := by
   have hflf : ∀ (P : ModuleCat.{u} R) [Module.Finite R P] [Module.Projective R P],
-      Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := (Spec R).ringCatSheaf)
-        ((tilde.functor R).obj P) := by
+      Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := (AlgebraicGeometry.Spec R).ringCatSheaf)
+        ((AlgebraicGeometry.tilde.functor R).obj P) := by
     intro P _ _
-    have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((tilde.functor R).obj P) :=
+    have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((AlgebraicGeometry.tilde.functor R).obj P) :=
       (Stacks.Modules.tilde_isFiniteLocallyFree_iff_module (R := R) (M := P)).2
         ((Module.isFiniteLocallyFree_iff_finite_projective R P).2 ⟨inferInstance, inferInstance⟩)
-    exact isFiniteLocallyFree_of_isFiniteLocallyFreeClass (Y := Spec R) _
-  let : PreservesFiniteLimits (tilde.functor R) := AlgebraicGeometry.tilde.preservesFiniteLimits R
-  let : PreservesFiniteColimits (tilde.functor R) :=
+    exact isFiniteLocallyFree_of_isFiniteLocallyFreeClass (Y := AlgebraicGeometry.Spec R) _
+  let : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor R) := AlgebraicGeometry.tilde.preservesFiniteLimits R
+  let : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor R) :=
     Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor R
-  exact ⟨T.map (tilde.functor R), hT.map_of_exact (tilde.functor R), hflf T.X₁, hflf T.X₂,
+  exact ⟨T.map (AlgebraicGeometry.tilde.functor R), hT.map_of_exact (AlgebraicGeometry.tilde.functor R), hflf T.X₁, hflf T.X₂,
     ⟨Iso.refl _⟩⟩
 
 namespace ComplexAndDivisorSituation
@@ -113,34 +115,34 @@ theorem AffineChart.isPerfect_and_hasTorAmplitude_restrict_homology
     (e : T.X₃ ≅ (HomologicalComplex.homologyFunctor (ModuleCat Γ(S.X, C.U))
       (ComplexShape.up ℤ) i).obj C.complex.toCochainComplex) :
     IsPerfect.{u, u, u + 1} (X := C.U.val.toScheme.toRingedSpace)
-        ((Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategory.obj
           ((DerivedCategory.singleFunctor S.X.Modules 0).obj
             ((@DerivedCategory.homologyFunctor (OXMod S.X.toRingedSpace) _ _ S.hasDerivedCategory
               i).obj
               S.M))) ∧
       HasTorAmplitude C.U.val.toScheme.toRingedSpace
-        ((Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategory.obj
           ((DerivedCategory.singleFunctor S.X.Modules 0).obj
             ((@DerivedCategory.homologyFunctor (OXMod S.X.toRingedSpace) _ _ S.hasDerivedCategory
               i).obj
               S.M))) (-1) 0 := by
   let R := Γ(S.X, C.U)
   let j := C.U.property.isoSpec.hom
-  let N := (tilde.functor R).obj T.X₃
+  let N := (AlgebraicGeometry.tilde.functor R).obj T.X₃
   obtain ⟨hperf, htor⟩ := isPerfect_and_hasTorAmplitude_of_hasTwoTermFiniteLocallyFreeResolution N
     (hasTwoTermFiniteLocallyFreeResolution_tilde T hT)
-  let eK : (Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategory.obj
+  let eK : (AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategory.obj
         ((DerivedCategory.singleFunctor S.X.Modules 0).obj
           ((@DerivedCategory.homologyFunctor (OXMod S.X.toRingedSpace) _ _ S.hasDerivedCategory
               i).obj
               S.M)) ≅
-      (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
-        ((DerivedCategory.singleFunctor (Spec R).Modules 0).obj N) :=
-    ((Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategorySingleFunctor 0).app _ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).obj N) :=
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.val.ι).mapDerivedCategorySingleFunctor 0).app _ ≪≫
       (DerivedCategory.singleFunctor C.U.val.toScheme.Modules 0).mapIso
         (AffineChart.chartHomologyIso C i ≪≫
           (AffineChart.chartTilde C).mapIso e.symm) ≪≫
-      (((Scheme.Modules.restrictFunctor j).mapDerivedCategorySingleFunctor 0).app N).symm
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategorySingleFunctor 0).app N).symm
   refine ⟨Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
       (X := C.U.val.toScheme.toRingedSpace) eK.symm
       (ComplexAndDivisorSituation.isPerfect_restrictFunctor_mapDerivedCategory j hperf), ?_⟩
@@ -153,3 +155,4 @@ theorem AffineChart.isPerfect_and_hasTorAmplitude_restrict_homology
 end ComplexAndDivisorSituation
 
 end AlgebraicGeometry
+end Stacks

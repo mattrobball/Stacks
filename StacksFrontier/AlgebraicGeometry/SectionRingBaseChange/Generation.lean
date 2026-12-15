@@ -36,8 +36,8 @@ the section ring of an ample invertible module ([Stacks, Tag 0B5T] (1)), which t
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -126,7 +126,7 @@ theorem surjective_twistRight_map_app {I : Type u} (k : ℤ) {M : SheafOfModules
     Function.Surjective (((twistRight L k).map π).val.app (op ⊤)) := by
   have := twistRight_isEquivalence L k
   have hS : (ShortComplex.mk (kernel.ι π) π (kernel.condition π)).ShortExact :=
-    ShortComplex.shortExact_mk_kernel_ι π
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι π
   have hST := hS.map_of_exact (twistRight L k)
   have hzero := (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
     (structSheaf X) ⊤ 1 _).mpr hvan
@@ -327,15 +327,15 @@ theorem exists_isZero_Hgroup_twistRight_kernel (hM : Stacks.Ample.IsAmple Y M) {
     AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
   have hMinv := isInvertible_tensorPower_of_isInvertibleModule Y M
-  have hfree : (SheafOfModules.free (R := Y.ringCatSheaf) I).IsCoherent :=
+  have hfree : (Root.SheafOfModules.IsCoherent (SheafOfModules.free (R := Y.ringCatSheaf) I)) :=
     Stacks.AlgebraicGeometry.ProperMapping.isCoherent_sigma_modules _ fun _ =>
       Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
-  have hP : ((Stacks.RelativeAmple.laurentPowers M).piece (n : ℤ) : Y.Modules).IsCoherent :=
+  have hP : (Root.SheafOfModules.IsCoherent ((Stacks.RelativeAmple.laurentPowers M).piece (n : ℤ) : Y.Modules)) :=
     have := isInvertibleModule_laurentPowers_piece M (n : ℤ)
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible Y _
-  have hK : (kernel ((tensorPower Y.presheaf
+  have hK : (Root.SheafOfModules.IsCoherent (kernel ((tensorPower Y.presheaf
       (Stacks.AlgebraicGeometry.CoherentMulSections.hStruct Y) M (n : ℤ)).freeHomEquiv.symm
-        s) : Y.Modules).IsCoherent :=
+        s) : Y.Modules)) :=
     Stacks.AlgebraicGeometry.ProperMapping.isCoherent_kernel_modules hfree hP _
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.exists_isZero_Hgroup_tensorPowTwist

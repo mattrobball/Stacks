@@ -33,21 +33,23 @@ inverse of the exact equivalence with the model preserves `D^{≤ -m}`.
 * [Stacks Project, Tag 0DKY](https://stacks.math.columbia.edu/tag/0DKY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence_functor_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **The derived dual of a strictly perfect complex in degrees `≥ m` lies in `D^{≤ -m}`.** Let
 `P` be a complex of `𝒪_X`-modules on an algebraic space `X`, with finitely many nonzero terms, each
@@ -55,7 +57,7 @@ a retract of a finite free module, and with `P^i = 0` for `i < m`. Then
 `R𝓗om(P, 𝒪_X) ∈ D^{≤ -m}`. -/
 theorem isLE_smallEtaleDerivedDual_Q_of_isStrictlyGE
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree
       (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X)) (P.X j))
     (hbdd : {i : ℤ | ¬ IsZero (P.X i)}.Finite) (m : ℤ) [P.IsStrictlyGE m] :
     (smallEtaleDerivedDual B S hS X (DerivedCategory.Q.obj P)).IsLE (-m) := by
@@ -104,7 +106,7 @@ theorem isLE_smallEtaleDerivedDual_Q_of_isStrictlyGE
 theorem isLE_smallEtaleDerivedDual_of_iso_Q_of_isStrictlyGE
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree
       (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X)) (P.X j))
     (hbdd : {i : ℤ | ¬ IsZero (P.X i)}.Finite) (m : ℤ) [P.IsStrictlyGE m]
     (eK : K ≅ DerivedCategory.Q.obj P) :
@@ -120,3 +122,4 @@ theorem isLE_smallEtaleDerivedDual_of_iso_Q_of_isStrictlyGE
 end AlgebraicGeometry.Space
 
 end
+end Stacks

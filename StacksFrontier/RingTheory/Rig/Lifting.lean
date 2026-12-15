@@ -83,9 +83,10 @@ not claimed continuous, as nothing downstream needs that.
 * [Stacks Project, Tag 0AK3](https://stacks.math.columbia.edu/tag/0AK3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory RestrictedPowerSeries
+open _root_.CategoryTheory RestrictedPowerSeries
 
 namespace Rig
 
@@ -640,7 +641,7 @@ complex, then there are `γ₁, …, γ_r` in the kernel `J` of the presentation
 public theorem exists_restricted_cramer_relation {I : Ideal A} (a : A)
     (B : AdicFiniteTypeAlgebra.{u, v} A I) (P : CompletedPolynomialPresentation I B) (c : ℕ)
     (hExt : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) ^ c • ξ = 0) :
@@ -686,7 +687,7 @@ public theorem exists_algHom_lift_of_isRegular
     (P : CompletedPolynomialPresentation I B)
     (c : ℕ)
     (hExt : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) ^ c • ξ = 0)
@@ -746,3 +747,4 @@ end Main
 end Rig
 
 end
+end Stacks

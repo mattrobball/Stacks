@@ -71,7 +71,7 @@ which is the counit of `onePointComplexEquivalence`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AssociatedSheaf
 open Stacks.Cohomology.DerivedPullbackTensor
 open Stacks.Cohomology.DerivedSectionsLeray

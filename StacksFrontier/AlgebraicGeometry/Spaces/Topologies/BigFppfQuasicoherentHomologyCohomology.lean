@@ -50,17 +50,17 @@ end Stacks.PresheafOfModules
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
+variable {S : Scheme.{u}} {T : Stacks.AlgebraicGeometry.BigFppfSpaceSite S} {X : T.Spaces}
 
-open AffineSchemesOver
+open _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver
 
 namespace AffineFppfPresentation
 
-variable {U : Over X} {E : PreZeroHypercover.{u + 1} U} (P : AffineFppfPresentation E)
+variable {U : Over X} {E : PreZeroHypercover.{u + 1} U} (P : Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineFppfPresentation E)
 
 include P in
 /-- The members of a finite affine fppf family have flat ring maps. -/
-theorem flat_ringFunctor_map_family_f (j : E.I₀) :
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineFppfPresentation.flat_ringFunctor_map_family_f (j : E.I₀) :
     ((ringFunctor T U).map (P.family.f j).op).hom.Flat := by
   have h := P.fppf
   rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at h
@@ -68,9 +68,9 @@ theorem flat_ringFunctor_map_family_f (j : E.I₀) :
 
 /-- The positive Čech cohomology of a sheaf of modules cartesian along flat maps of affines on a
 finite affine fppf family vanishes. -/
-theorem isZero_cechCohomology_succ_of_isCartesian
-    (H : SheafOfModules.{u + 1} (bigFppfRingSheaf T X))
-    (hH : ∀ {Y : AffineSchemesOver T U} (g : Y ⟶ P.base),
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineFppfPresentation.isZero_cechCohomology_succ_of_isCartesian
+    (H : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X))
+    (hH : ∀ {Y : Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver T U} (g : Y ⟶ P.base),
       ((ringFunctor T U).map g.op).hom.Flat →
         IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{_, _, u + 1, u + 1}
           (R := ringFunctor T U) (affineRestriction (U := U) H).val g.op))
@@ -80,12 +80,12 @@ theorem isZero_cechCohomology_succ_of_isCartesian
   let := hasFiniteLimits P.W P.eW P.isAffine_W
   have := preservesPullbacks_toOver P.W P.eW
   have : Finite P.family.I₀ := inferInstanceAs (Finite E.I₀)
-  have : ∀ (n : ℕ) (i : Fin (n + 1) → (P.family.map (toOver T U)).I₀),
-      HasProduct (fun a ↦ Over.mk ((P.family.map (toOver T U)).f (i a))) :=
+  have : ∀ (n : ℕ) (i : Fin (n + 1) → (P.family.map (Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.toOver T U)).I₀),
+      HasProduct (fun a ↦ Over.mk ((P.family.map (Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.toOver T U)).f (i a))) :=
     Stacks.Sites.hasProduct_fibreProducts _ (fun _ _ _ => inferInstance)
   have hiso : ∀ (n : ℕ) (i : Fin (n + 1) → P.family.I₀),
-      IsIso (Stacks.CechSite.cechProductMapOfFunctor (toOver T U) P.family n i) := fun n i =>
-    have := Stacks.Sites.preservesLimit_fibreProducts_overPost (toOver T U) P.family
+      IsIso (Stacks.CechSite.cechProductMapOfFunctor (Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.toOver T U) P.family n i) := fun n i =>
+    have := Stacks.Sites.preservesLimit_fibreProducts_overPost (Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.toOver T U) P.family
       (fun _ _ _ => inferInstance) (fun _ _ _ => inferInstance) n i
     Stacks.CechSite.isIso_cechProductMapOfFunctor _ _ n i
   let hT₀ := isTerminalOfIso P.W P.isAffine_W P.eW
@@ -121,18 +121,18 @@ theorem isZero_cechCohomology_succ_of_isCartesian
         ((PresheafOfModules.toPresheaf _).map κ)))).symm
   have e₁ : M.presheaf = (toSlice T U).op ⋙ (H.over U).val.presheaf :=
     Stacks.PresheafOfModules.pushforward_id_val_presheaf
-      (J := AffineSchemesOver.topology (T := T) (V := U))
-      (K := (BigFppfSpaceOver.topology T X).over U) (toSlice T U) _ (H.over U)
+      (J := topology (T := T) (V := U))
+      (K := (Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X).over U) (toSlice T U) _ (H.over U)
   have e₂ : (H.over U).val.presheaf = (Over.forget U).op ⋙ H.val.presheaf :=
     Stacks.PresheafOfModules.pushforward_id_val_presheaf
-      (J := (BigFppfSpaceOver.topology T X).over U) (K := BigFppfSpaceOver.topology T X)
+      (J := (Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X).over U) (K := Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X)
       (Over.forget U) _ H
-  have e₃ : M.presheaf = (toOver T U).op ⋙ ((SheafOfModules.toSheaf _).obj H).obj := by
+  have e₃ : M.presheaf = (Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.toOver T U).op ⋙ ((SheafOfModules.toSheaf _).obj H).obj := by
     rw [e₁, e₂]
     rfl
   have h₀ : IsZero (Stacks.CechSite.cechCohomology P.family
-      ((toOver T U).op ⋙ ((SheafOfModules.toSheaf _).obj H).obj) (p + 1)) := e₃ ▸ h₀a
-  have h₁ : IsZero (Stacks.CechSite.cechCohomology (P.family.map (toOver T U))
+      ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.toOver T U).op ⋙ ((SheafOfModules.toSheaf _).obj H).obj) (p + 1)) := e₃ ▸ h₀a
+  have h₁ : IsZero (Stacks.CechSite.cechCohomology (P.family.map (Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver.toOver T U))
       ((SheafOfModules.toSheaf _).obj H).obj (p + 1)) :=
     h₀.of_iso (Stacks.CechSite.cechCohomologyIsoOfFunctor _ _ _ hiso (p + 1))
   exact Stacks.CechSite.isZero_cechCohomology_of_isIso P.homOver P.bijective_homOver_s₀ _
@@ -140,34 +140,34 @@ theorem isZero_cechCohomology_succ_of_isCartesian
 
 end AffineFppfPresentation
 
-attribute [local instance] hasExt_bigFppfSpaceOver in
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfSpaceSite.hasExt_bigFppfSpaceOver in
 /-- **Higher cohomology on `(Spaces/X)_fppf` of a sheaf of modules cartesian along flat maps of
 affine schemes over every affine object vanishes on affine objects.** -/
-theorem isZero_H'_of_isCartesian (H : SheafOfModules.{u + 1} (bigFppfRingSheaf T X))
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_H'_of_isCartesian (H : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X))
     (hH : ∀ (U : Over X) (V₀ : T.Schemes)
-      (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
-      (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ U.left)
-      {Y : AffineSchemesOver T U} (g : Y ⟶ ofIso V₀ hV₀ e),
+      (hV₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+      (e : (Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ U.left)
+      {Y : Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver T U} (g : Y ⟶ ofIso V₀ hV₀ e),
       ((ringFunctor T U).map g.op).hom.Flat →
         IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{_, _, u + 1, u + 1}
           (R := ringFunctor T U) (affineRestriction (U := U) H).val g.op))
-    (U : Over X) (hU : BigFppfSpaceOver.IsAffineSchemeOver T X U) (p : ℕ) (hp : 0 < p) :
+    (U : Over X) (hU : Stacks.AlgebraicGeometry.BigFppfSpaceOver.IsAffineSchemeOver T X U) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H' ((SheafOfModules.toSheaf _).obj H) p U) := by
-  let B : Set (Over X) := {U | BigFppfSpaceOver.IsAffineSchemeOver T X U}
+  let B : Set (Over X) := {U | Stacks.AlgebraicGeometry.BigFppfSpaceOver.IsAffineSchemeOver T X U}
   have hProducts : ∀ {U : Over X}
-      (E : {E : PreZeroHypercover.{u + 1} U // E.sieve₀ ∈ BigFppfSpaceOver.topology T X U}),
-      E ∈ {E | E ∈ affineFppfCoverings T X U ∧ U ∈ B} → ∀ (p : ℕ) (i : Fin (p + 1) → E.val.I₀),
+      (E : {E : PreZeroHypercover.{u + 1} U // E.sieve₀ ∈ Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X U}),
+      E ∈ {E | E ∈ Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineFppfCoverings T X U ∧ U ∈ B} → ∀ (p : ℕ) (i : Fin (p + 1) → E.val.I₀),
         HasProduct (fun a ↦ Over.mk (E.val.f (i a))) := fun E _ p i =>
     Stacks.Sites.hasProduct_fibreProducts E.val (fun _ _ _ => inferInstance) p i
   refine Stacks.CechSite.sheafCohomology_isZero_of_cechCohomology_isZero.{u + 1, u + 1, u + 1}
-    (BigFppfSpaceOver.topology T X) B (fun U => {E | E ∈ affineFppfCoverings T X U ∧ U ∈ B})
+    (Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X) B (fun U => {E | E ∈ Stacks.AlgebraicGeometry.BigFppfSpaceSite.affineFppfCoverings T X U ∧ U ∈ B})
     hProducts ?_ ?_ _ ?_ U hU p hp
   · rintro U E ⟨⟨hfin, ⟨P⟩⟩, hU⟩
     refine ⟨hU, fun i => ⟨P.Y i, P.isAffine_Y i, ⟨P.eY i⟩⟩, fun p i => ?_⟩
     let := hProducts E ⟨⟨hfin, ⟨P⟩⟩, hU⟩
     exact P.isAffineSchemeOver_pi_left p i
   · intro U hU R hR
-    obtain ⟨E, hE, hle⟩ := exists_affineFppfCoverings_le U hU R hR
+    obtain ⟨E, hE, hle⟩ := Stacks.AlgebraicGeometry.BigFppfSpaceSite.exists_affineFppfCoverings_le U hU R hR
     exact ⟨E, ⟨hE, hU⟩, hle⟩
   · rintro U E ⟨⟨hfin, ⟨P⟩⟩, hU⟩ p hp
     let := hProducts E ⟨⟨hfin, ⟨P⟩⟩, hU⟩
@@ -178,10 +178,10 @@ theorem isZero_H'_of_isCartesian (H : SheafOfModules.{u + 1} (bigFppfRingSheaf T
 
 /-- The base-change comparison of the restriction to the flat affine schemes is that of the
 restriction to all affine schemes, along the image morphism. -/
-theorem isIso_restrictionBaseChange_affineRestriction_of_flat {U : Over X} (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
-    (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ U.left)
-    (N : SheafOfModules.{u + 1} (bigFppfRingSheaf T X)) (Y : (FlatOver V₀ hV₀ e)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_restrictionBaseChange_affineRestriction_of_flat {U : Over X} (V₀ : T.Schemes)
+    (hV₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (e : (Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ U.left)
+    (N : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X)) (Y : (FlatOver V₀ hV₀ e)ᵒᵖ)
     (h₁ : IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u + 1, u + 1}
       (R := Stacks.TerminalBaseChange.commPresheaf (flatRingSheaf V₀ hV₀ e).obj)
       ((SheafOfModules.pushforward.{u + 1} (𝟙 (flatRingSheaf V₀ hV₀ e))).obj
@@ -189,23 +189,23 @@ theorem isIso_restrictionBaseChange_affineRestriction_of_flat {U : Over X} (V₀
       (Stacks.TerminalBaseChange.iota (flatIsTerminal V₀ hV₀ e) Y))) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u + 1, u + 1}
       (R := Stacks.TerminalBaseChange.commPresheaf
-        (Stacks.DenseSubsiteModules.ringRestriction (AffineSchemesOver.topology (T := T) (V := U))
-          ((BigFppfSpaceOver.topology T X).over U) (toSlice T U) sliceRingSheaf).obj)
+        (Stacks.DenseSubsiteModules.ringRestriction (topology (T := T) (V := U))
+          ((Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X).over U) (toSlice T U) sliceRingSheaf).obj)
       (affineRestriction (U := U) N).val
       ((flatι V₀ hV₀ e).op.map (Stacks.TerminalBaseChange.iota (flatIsTerminal V₀ hV₀ e) Y))) :=
   (Stacks.PresheafOfModules.isIso_restrictionBaseChange_pushforward_iff (flatι V₀ hV₀ e)
-    (Stacks.DenseSubsiteModules.ringRestriction (AffineSchemesOver.topology (T := T) (V := U))
-      ((BigFppfSpaceOver.topology T X).over U) (toSlice T U) sliceRingSheaf)
+    (Stacks.DenseSubsiteModules.ringRestriction (topology (T := T) (V := U))
+      ((Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X).over U) (toSlice T U) sliceRingSheaf)
     (affineRestriction N) (Stacks.TerminalBaseChange.iota (flatIsTerminal V₀ hV₀ e) Y)).1 h₁
 
 /-- A sheaf of modules whose comparison on the flat affine schemes over `U` is invertible is
 cartesian over every morphism into `U` with flat ring map. -/
-theorem isIso_restrictionBaseChange_of_isIso_flatComparison {U : Over X} (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
-    (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ U.left)
-    (N : SheafOfModules.{u + 1} (bigFppfRingSheaf T X))
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_restrictionBaseChange_of_isIso_flatComparison {U : Over X} (V₀ : T.Schemes)
+    (hV₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (e : (Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ U.left)
+    (N : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X))
     (h : IsIso ((flatComparison V₀ hV₀ e).app ((flatRestriction V₀ hV₀ e).obj N)))
-    {Y : AffineSchemesOver T U} (g : Y ⟶ ofIso V₀ hV₀ e)
+    {Y : Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver T U} (g : Y ⟶ ofIso V₀ hV₀ e)
     (hg : ((ringFunctor T U).map g.op).hom.Flat) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{_, _, u + 1, u + 1}
       (R := ringFunctor T U) (affineRestriction (U := U) N).val g.op) := by
@@ -224,7 +224,7 @@ theorem isIso_restrictionBaseChange_of_isIso_flatComparison {U : Over X} (V₀ :
         ((SheafOfModules.pushforward.{u + 1} (𝟙 (flatRingSheaf V₀ hV₀ e))).obj
           (affineRestriction (U := U) N)).val)
   rw [Stacks.TerminalBaseChange.baseChangeComparison_app] at h₁
-  have h₂ := isIso_restrictionBaseChange_affineRestriction_of_flat V₀ hV₀ e N (op Y') h₁
+  have h₂ := Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_restrictionBaseChange_affineRestriction_of_flat V₀ hV₀ e N (op Y') h₁
   have h₃ : IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u + 1, u + 1}
       (R := ringFunctor T U) (affineRestriction (U := U) N).val
       ((flatι V₀ hV₀ e).op.map (Stacks.TerminalBaseChange.iota (flatIsTerminal V₀ hV₀ e)
@@ -236,20 +236,20 @@ theorem isIso_restrictionBaseChange_of_isIso_flatComparison {U : Over X} (V₀ :
 
 /-- **The homology of a complex of locally presented sheaves of modules on `(Spaces/X)_fppf` is
 cartesian along flat maps of affine schemes.** -/
-theorem isIso_restrictionBaseChange_homology
-    (Q : ShortComplex (SheafOfModules.{u + 1} (bigFppfRingSheaf T X)))
-    (hS : ∀ (N : SheafOfModules.{u + 1} (bigFppfRingSheaf T X)), N = Q.X₁ ∨ N = Q.X₂ ∨ N = Q.X₃ →
-      ∀ Z : BigFppfSpaceOver T X,
-        Sieve.generate (fun (Z' : BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
-          (N.over Z').HasGlobalPresentation) ∈ BigFppfSpaceOver.topology T X Z)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_restrictionBaseChange_homology
+    (Q : ShortComplex (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X)))
+    (hS : ∀ (N : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X)), N = Q.X₁ ∨ N = Q.X₂ ∨ N = Q.X₃ →
+      ∀ Z : Stacks.AlgebraicGeometry.BigFppfSpaceOver T X,
+        Sieve.generate (fun (Z' : Stacks.AlgebraicGeometry.BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
+          (Stacks.SheafOfModules.HasGlobalPresentation (N.over Z'))) ∈ Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X Z)
     (U : Over X) (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
-    (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ U.left)
-    {Y : AffineSchemesOver T U} (g : Y ⟶ ofIso V₀ hV₀ e)
+    (hV₀ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (e : (Stacks.AlgebraicGeometry.schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ U.left)
+    {Y : Stacks.AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver T U} (g : Y ⟶ ofIso V₀ hV₀ e)
     (hg : ((ringFunctor T U).map g.op).hom.Flat) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{_, _, u + 1, u + 1}
       (R := ringFunctor T U) (affineRestriction (U := U) Q.homology).val g.op) := by
-  have hcart : ∀ (N : SheafOfModules.{u + 1} (bigFppfRingSheaf T X)),
+  have hcart : ∀ (N : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X)),
       N = Q.X₁ ∨ N = Q.X₂ ∨ N = Q.X₃ → ∀ (Y' : FlatOver V₀ hV₀ e) (g' : Y'.obj ⟶ ofIso V₀ hV₀ e),
         IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u + 1, u + 1}
           (R := ringFunctor T U) (affineRestriction N).val g'.op) := by
@@ -257,72 +257,72 @@ theorem isIso_restrictionBaseChange_homology
     obtain rfl : g' = (isTerminalOfIso V₀ hV₀ e).from Y'.obj :=
       (isTerminalOfIso V₀ hV₀ e).hom_ext _ _
     exact isIso_restrictionBaseChange_of_flat V₀ hV₀ e N (hS N hN) _ Y'.property
-  exact isIso_restrictionBaseChange_of_isIso_flatComparison V₀ hV₀ e Q.homology
+  exact Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_restrictionBaseChange_of_isIso_flatComparison V₀ hV₀ e Q.homology
     (isIso_flatComparison_app_homology V₀ hV₀ e Q (hcart _ (Or.inl rfl))
       (hcart _ (Or.inr (Or.inl rfl))) (hcart _ (Or.inr (Or.inr rfl)))) g hg
 
-attribute [local instance] hasExt_bigFppfSpaceOver in
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfSpaceSite.hasExt_bigFppfSpaceOver in
 /-- **The homology of a complex of locally presented sheaves of modules on `(Spaces/X)_fppf` has
 no higher cohomology on affine objects.** -/
-theorem isZero_H'_homology (Q : ShortComplex (SheafOfModules.{u + 1} (bigFppfRingSheaf T X)))
-    (hS : ∀ (N : SheafOfModules.{u + 1} (bigFppfRingSheaf T X)), N = Q.X₁ ∨ N = Q.X₂ ∨ N = Q.X₃ →
-      ∀ Z : BigFppfSpaceOver T X,
-        Sieve.generate (fun (Z' : BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
-          (N.over Z').HasGlobalPresentation) ∈ BigFppfSpaceOver.topology T X Z)
-    (U : Over X) (hU : BigFppfSpaceOver.IsAffineSchemeOver T X U) (p : ℕ) (hp : 0 < p) :
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_H'_homology (Q : ShortComplex (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X)))
+    (hS : ∀ (N : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X)), N = Q.X₁ ∨ N = Q.X₂ ∨ N = Q.X₃ →
+      ∀ Z : Stacks.AlgebraicGeometry.BigFppfSpaceOver T X,
+        Sieve.generate (fun (Z' : Stacks.AlgebraicGeometry.BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
+          (Stacks.SheafOfModules.HasGlobalPresentation (N.over Z'))) ∈ Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X Z)
+    (U : Over X) (hU : Stacks.AlgebraicGeometry.BigFppfSpaceOver.IsAffineSchemeOver T X U) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H' ((SheafOfModules.toSheaf _).obj Q.homology) p U) :=
-  isZero_H'_of_isCartesian Q.homology
-    (fun U V₀ hV₀ e _ g hg ↦ isIso_restrictionBaseChange_homology Q hS U V₀ hV₀ e g hg) U hU p hp
+  Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_H'_of_isCartesian Q.homology
+    (fun U V₀ hV₀ e _ g hg ↦ Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_restrictionBaseChange_homology Q hS U V₀ hV₀ e g hg) U hU p hp
 
 /-- **The pullback `a_X^*𝓕` of a quasi-coherent module has a global presentation over the members
 of a covering of every object of `(Spaces/X)_fppf`.** -/
-theorem generate_hasGlobalPresentation_pullback_mem
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.generate_hasGlobalPresentation_pullback_mem
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [hF : F.IsQuasicoherentOnSite] (Z : BigFppfSpaceOver T X) :
-    Sieve.generate (fun (Z' : BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
-      (((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F).over
-        Z').HasGlobalPresentation) ∈ BigFppfSpaceOver.topology T X Z := by
-  have := (spacesEtaleInclusion_isMorphismOfSites T X).isContinuous
+      (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
+    [hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)] (Z : Stacks.AlgebraicGeometry.BigFppfSpaceOver T X) :
+    Sieve.generate (fun (Z' : Stacks.AlgebraicGeometry.BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
+      (Stacks.SheafOfModules.HasGlobalPresentation (((Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F).over
+        Z'))) ∈ Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X Z := by
+  have := (Stacks.AlgebraicGeometry.BigFppfSpaceSite.spacesEtaleInclusion_isMorphismOfSites T X).isContinuous
   have hcp := CoverPreserving.of_isContinuous
-    (Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X)
-    (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X) (BigFppfSpaceOver.topology T X)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X) (Stacks.AlgebraicGeometry.BigFppfSpaceOver.topology T X)
   obtain ⟨I, Vi, fi, hcov, hpres⟩ := hF.locally_hasGlobalPresentation
-    (Space.SpacesEtale.final T.schemeSite S T.scheme_mem X)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.final T.schemeSite S T.scheme_mem X)
   have h₁ := GrothendieckTopology.pullback_stable _ ((Over.mkIdTerminal (X := X)).from Z)
     (hcp.cover_preserve hcov)
   refine GrothendieckTopology.superset_covering _ ?_ h₁
   rintro Z' a ⟨W, g, c, hg, -⟩
   obtain ⟨W', k, f', ⟨i⟩, rfl⟩ := hg
   apply Sieve.le_generate
-  exact SheafOfModules.HasGlobalPresentation.overMap.{u + 1, u + 1, u + 1} _
-    (c ≫ (Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).map k)
-    (hasGlobalPresentation_over_pullback F _ (hpres i))
+  exact Stacks.SheafOfModules.HasGlobalPresentation.overMap.{u + 1, u + 1, u + 1} _
+    (c ≫ (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).map k)
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.hasGlobalPresentation_over_pullback F _ (hpres i))
 
 /-- The pullback `a_X^*` of sheaves of modules is additive. -/
-theorem fppfToSpacesEtale_pullbackTopos_additive :
-    (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.Additive :=
-  (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtale_pullbackTopos_additive :
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.Additive :=
+  (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
     |>.left_adjoint_additive
 
 attribute [local instance]
-  AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtale_pullbackTopos_additive
+  Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtale_pullbackTopos_additive
 
-attribute [local instance] hasExt_bigFppfSpaceOver in
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfSpaceSite.hasExt_bigFppfSpaceOver in
 /-- For a complex `𝓕₁ ⟶ 𝓕₂ ⟶ 𝓕₃` of quasi-coherent `𝒪_X`-modules, the homology `𝓗_fppf` of
 `a_X^*𝓕₁ ⟶ a_X^*𝓕₂ ⟶ a_X^*𝓕₃` has `H^p((Spaces/X)_fppf / U, 𝓗_fppf) = 0` for `p > 0` and every
 affine object `U`. -/
-theorem isZero_H'_homology_pullback
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_H'_homology_pullback
     (Q : ShortComplex (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)))
-    [Q.X₁.IsQuasicoherentOnSite] [Q.X₂.IsQuasicoherentOnSite] [Q.X₃.IsQuasicoherentOnSite]
-    (U : Over X) (hU : BigFppfSpaceOver.IsAffineSchemeOver T X U) (p : ℕ) (hp : 0 < p) :
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)))
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite Q.X₁)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite Q.X₂)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite Q.X₃)]
+    (U : Over X) (hU : Stacks.AlgebraicGeometry.BigFppfSpaceOver.IsAffineSchemeOver T X U) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H' ((SheafOfModules.toSheaf _).obj
-      (Q.map (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos).homology)
+      (Q.map (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos).homology)
       p U) := by
-  refine isZero_H'_homology _ ?_ U hU p hp
-  rintro N (rfl | rfl | rfl) Z <;> exact generate_hasGlobalPresentation_pullback_mem _ Z
+  refine Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_H'_homology _ ?_ U hU p hp
+  rintro N (rfl | rfl | rfl) Z <;> exact Stacks.AlgebraicGeometry.BigFppfSpaceSite.generate_hasGlobalPresentation_pullback_mem _ Z
 
 end AlgebraicGeometry.BigFppfSpaceSite
 

@@ -77,7 +77,7 @@ abbrev simplicialProjection : SimplexCategory × C ⥤ C :=
 /-- The topology on `Δ × C` inherited from `C` along the projection, which is the one in which
 Stacks 09D1 takes the sheaf condition on a simplicial module. -/
 abbrev simplicialProjectionTopology : GrothendieckTopology (SimplexCategory × C) :=
-  (simplicialProjection (C := C)).inheritedTopology J
+  (CategoryTheory.Functor.inheritedTopology (simplicialProjection (C := C)) J)
 
 /-- **Stacks 06NW, continuity half, for the projection `Δ × C ⥤ C`.** The projection is a fibred
 category, so it is continuous from the inherited topology to `J`. -/

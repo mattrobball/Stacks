@@ -33,11 +33,12 @@ here exactly as `Deformation.exists_smallestDescent` uses them.
 * [Stacks Project, Tag 06T5](https://stacks.math.columbia.edu/tag/06T5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w uF vF
 
@@ -60,3 +61,4 @@ public theorem exists_minimalVersalFormalObject (hp : IsPredeformationCategory p
 end Deformation
 
 end
+end Stacks

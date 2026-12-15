@@ -47,13 +47,15 @@ the stratum of a `ρ` with a negative entry is empty.
 * [Stacks Project, Tag 0GTY](https://stacks.math.columbia.edu/tag/0GTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.TopologicalSpace StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -90,8 +92,8 @@ theorem mem_locallyFreeLocus_and_finrank_eq_of_isFreeOver (ρ : ℤ → ℤ) (V 
 
 /-- The locus where a locally bounded family of finite locally free modules has prescribed
 integer ranks is open and closed. -/
-private theorem _root_.AlgebraicGeometry.Scheme.Modules.isClopen_setOf_finiteLocallyFreeRank_eq
-    {T : Scheme.{u}} (F : ℤ → T.Modules)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isClopen_setOf_finiteLocallyFreeRank_eq
+    {T : AlgebraicGeometry.Scheme.{u}} (F : ℤ → T.Modules)
     (hF : ∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (F n))
     (ρ : ℤ → ℤ)
     (hbd : ∀ t : T, ∃ V : T.Opens, t ∈ V ∧ ∃ s : Finset ℤ, ∀ n ∉ s, ∀ v ∈ V,
@@ -123,7 +125,7 @@ finite locally free with the ranks of the cohomology of `M` over `W`. Then the l
 `T(ρ) ⊆ T` where `H^n(Li^*Q)` has rank `ρ_n` for all `n` is open and closed, contains
 `D' ∩ b⁻¹(V)` scheme theoretically for every open `V ⊆ X` over which each `H^n(M)` is locally
 free of rank `ρ_n`, and `H^n(Li^*Q)` is free of rank `ρ_n` near each point of `T(ρ)`. -/
-theorem exists_isClopen_rankStratum_of_subscheme {X' : Scheme.{u}} (b : X' ⟶ S.X)
+theorem exists_isClopen_rankStratum_of_subscheme {X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ S.X)
     (hb : Stacks.Divisors.IsPullbackDefined b S.D)
     (hQ : RingedSpace.IsPerfect (X := X'.toRingedSpace) (S.etaDerivedPullbackObject b hb))
     (T : (S.D.comap b).subscheme.IdealSheafData)
@@ -166,18 +168,18 @@ theorem exists_isClopen_rankStratum_of_subscheme {X' : Scheme.{u}} (b : X' ⟶ S
     have hle : U ≤ (S.D.comap b).subschemeι ⁻¹ᵁ (b ⁻¹ᵁ S.locallyFreeLocus) := fun x hx ↦
       (S.mem_locallyFreeLocus_and_finrank_eq_of_isFreeOver ρ V hV hx).1
     have hcomap : T.comap U.ι = ⊥ := by
-      rw [← Scheme.homOfLE_ι _ hle, Scheme.IdealSheafData.comap_comp, h₁,
-        Scheme.IdealSheafData.comap_bot]
+      rw [← AlgebraicGeometry.Scheme.homOfLE_ι _ hle, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, h₁,
+        AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
     have hker : T.subschemeι.ker ≤ U.ι.ker := by
-      rw [Scheme.IdealSheafData.ker_subschemeι, ← Scheme.IdealSheafData.map_bot,
-        Scheme.IdealSheafData.le_map_iff_comap_le, hcomap]
-    set g₀ := IsClosedImmersion.lift T.subschemeι U.ι hker
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, ← AlgebraicGeometry.Scheme.IdealSheafData.map_bot,
+        AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le, hcomap]
+    set g₀ := AlgebraicGeometry.IsClosedImmersion.lift T.subschemeι U.ι hker
     have hrange : Set.range g₀.base ⊆ Set.range Tρ.ι.base := by
       rintro _ ⟨y, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       have hy : T.subschemeι.base (g₀.base y) = U.ι.base y := by
         change (g₀ ≫ T.subschemeι).base y = _
-        rw [IsClosedImmersion.lift_fac]
+        rw [AlgebraicGeometry.IsClosedImmersion.lift_fac]
       have hxV : (j ≫ b).base (g₀.base y) ∈ V := by
         change b.base ((S.D.comap b).subschemeι.base (T.subschemeι.base (g₀.base y))) ∈ V
         rw [hy]
@@ -186,8 +188,8 @@ theorem exists_isClopen_rankStratum_of_subscheme {X' : Scheme.{u}} (b : X' ⟶ S
       intro n
       rw [@Scheme.Modules.finiteLocallyFreeRank_eq_finrank_stalk _ _ (h₂ n)]
       exact (congrArg (fun r : ℕ ↦ (r : ℤ)) (h₃ n _ hx.1)).trans (hx.2 n)
-    refine ⟨IsOpenImmersion.lift Tρ.ι g₀ hrange, ?_⟩
-    rw [IsOpenImmersion.lift_fac_assoc, IsClosedImmersion.lift_fac]
+    refine ⟨AlgebraicGeometry.IsOpenImmersion.lift Tρ.ι g₀ hrange, ?_⟩
+    rw [AlgebraicGeometry.IsOpenImmersion.lift_fac_assoc, AlgebraicGeometry.IsClosedImmersion.lift_fac]
   · have hρn : 0 ≤ ρ n := by
       have := ht n
       omega
@@ -243,3 +245,4 @@ theorem exists_isClopen_rankStratum_goodBlowup (ρ : ℤ → ℤ) :
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

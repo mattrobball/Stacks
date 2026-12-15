@@ -53,17 +53,19 @@ comparison equivalence of the two readings of `D(𝒪_X)`, by
 * [Stacks Project, Proposition 36.17.1 (09M1)](https://stacks.math.columbia.edu/tag/09M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section AnyModel
 
-variable (X : Scheme.{u}) [hX : HasDerivedCategory.{u} (SheafOfModules.{u} X.ringCatSheaf)]
+variable (X : AlgebraicGeometry.Scheme.{u}) [hX : HasDerivedCategory.{u} (SheafOfModules.{u} X.ringCatSheaf)]
 
 /-- The chosen derived category of `SheafOfModules X.ringCatSheaf`, read at the
 `StrictlyPerfect.OXMod` spelling in which perfectness is stated. -/
@@ -107,7 +109,7 @@ and perfectness travels along the comparison equivalence of the two readings of 
 theorem isCompactObject_of_isPerfect [CompactSpace X] [QuasiSeparatedSpace X]
     (K : (Stacks.Duality.derivedQuasiCoherent X).FullSubcategory)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K.obj) :
-    IsCompactObject.{u} K := by
+    CategoryTheory.IsCompactObject.{u} K := by
   let E := StacksDraft.DerivedModel.derivedCategoryBModelEquiv (A := X.Modules)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf) (hasDerivedCategoryModulesAnyModel X)
     (Scheme.Modules.hasDerivedCategory X)
@@ -115,7 +117,7 @@ theorem isCompactObject_of_isPerfect [CompactSpace X] [QuasiSeparatedSpace X]
       (Stacks.DerivedQCoh.hasDerivedCategoryOxMod X hX)
       (Stacks.DerivedQCoh.hasDerivedCategoryOxMod X (Scheme.Modules.hasDerivedCategory X))
       K.obj).1 hK
-  exact (isCompactObject_iff_isCompactObject_obj E.functor K).2
+  exact (CategoryTheory.isCompactObject_iff_isCompactObject_obj E.functor K).2
     (Stacks.Duality.isCompactObject_of_isPerfect (h := Scheme.Modules.hasDerivedCategory X)
       (E.functor.obj K) hperf)
 
@@ -124,3 +126,4 @@ end AnyModel
 end AlgebraicGeometry
 
 end
+end Stacks

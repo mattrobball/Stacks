@@ -41,7 +41,7 @@ universe v u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules Stacks.AlgebraicGeometry.AffineTilde Stacks.ModuleCat
+open _root_.AlgebraicGeometry.Scheme.Modules Stacks.AlgebraicGeometry.AffineTilde Stacks.ModuleCat
 
 section Affine
 
@@ -352,7 +352,7 @@ end Affine
 
 section IndexHomUniverse
 
-open CategoryTheory.Functor CategoryTheory.Functor.FullImage
+open _root_.CategoryTheory.Functor CategoryTheory.Functor.FullImage
 
 variable {I : Type u} [Category.{v} I] [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D)
   [∀ i, IsAffine (D.obj i)]
@@ -376,9 +376,9 @@ theorem exists_map_of_pullback_of_isAffine' (hc : IsLimit c) (i : I)
           (Scheme.Modules.pullback (c.π.app i)).obj G),
       (Scheme.Modules.pullback (c.π.app j)).map φj ≫ β.hom = α.hom ≫ φ := by
   obtain ⟨j, gm, φj, α, β, heq⟩ :=
-    @exists_map_of_pullback_of_isAffine (FullImage D) _ _ (ι D) (cone D c) (isLimitCone D hc)
+    @exists_map_of_pullback_of_isAffine (CategoryTheory.Functor.FullImage D) _ _ (ι D) (cone D c) (isLimitCone D hc)
       (fun j => inferInstanceAs (IsAffine (D.obj j.as))) ⟨i⟩ F G ‹_› ‹_› φ
-  refine ⟨j.as, hom D gm, ?_⟩
+  refine ⟨j.as, CategoryTheory.Functor.FullImage.hom D gm, ?_⟩
   rw [map_hom D gm]
   exact ⟨φj, α, β, heq⟩
 
@@ -395,9 +395,9 @@ theorem exists_pullback_map_eq_of_isAffine' (hc : IsLimit c) (i : I)
       (Scheme.Modules.pullback (D.map e)).map ψ₁ =
         (Scheme.Modules.pullback (D.map e)).map ψ₂ := by
   obtain ⟨j, gm, hj⟩ :=
-    @exists_pullback_map_eq_of_isAffine (FullImage D) _ _ (ι D) (cone D c) (isLimitCone D hc)
+    @exists_pullback_map_eq_of_isAffine (CategoryTheory.Functor.FullImage D) _ _ (ι D) (cone D c) (isLimitCone D hc)
       (fun j => inferInstanceAs (IsAffine (D.obj j.as))) ⟨i⟩ F G ‹_› ‹_› ψ₁ ψ₂ h
-  refine ⟨j.as, hom D gm, ?_⟩
+  refine ⟨j.as, CategoryTheory.Functor.FullImage.hom D gm, ?_⟩
   rw [map_hom D gm]
   exact hj
 

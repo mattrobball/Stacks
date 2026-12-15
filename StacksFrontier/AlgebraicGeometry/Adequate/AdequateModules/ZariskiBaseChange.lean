@@ -79,19 +79,19 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### Two presentations of an affine open of the base as an object of the site -/
 
 /-- Two morphisms of a chosen big site over `S` into the site object of an open `W` of `S` agree:
 both become the structure morphism of the source after composing with the open immersion of `W`,
 which is a monomorphism. -/
-public theorem overHom_ext_opensBelowObj {κ : Cardinal.{u}} {hS : schemeSizeBelow κ S}
-    {Z : Over (⟨S, hS⟩ : SchemeBelow κ)} {W : S.Opens}
-    (p q : Z ⟶ (opensBelowObj hS W : Over (⟨S, hS⟩ : SchemeBelow κ))) : p = q := by
+public theorem overHom_ext_opensBelowObj {κ : Cardinal.{u}} {hS : AlgebraicGeometry.schemeSizeBelow κ S}
+    {Z : Over (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow κ)} {W : S.Opens}
+    (p q : Z ⟶ (opensBelowObj hS W : Over (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow κ))) : p = q := by
   refine Over.OverMorphism.ext (ObjectProperty.hom_ext _ ?_)
   rw [← cancel_mono W.ι]
-  exact congrArg (fun k : Z.left ⟶ (⟨S, hS⟩ : SchemeBelow κ) => k.hom)
+  exact congrArg (fun k : Z.left ⟶ (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow κ) => k.hom)
     ((Over.w p).trans (Over.w q).symm)
 
 /-- The restriction map `𝒪(V) → 𝒪(U)` of the structure sheaf between affine opens `U ≤ V` of a
@@ -109,11 +109,11 @@ public theorem flat_presheaf_map_of_isAffineOpen {U V : S.Opens} (hU : IsAffineO
 /-- An object of a chosen big site over `S` whose structure morphism is the open immersion
 `Spec Γ(S, U) ⟶ S` of an affine open `U` of `S` is isomorphic, in the site, to the open
 subscheme `U` with its own open immersion. -/
-public noncomputable def opensIsoSpecOver {κ : Cardinal.{u}} (hS : schemeSizeBelow κ S)
-    {U : S.Opens} (hU : IsAffineOpen U) (hsz : schemeSizeBelow κ (Spec Γ(S, U)))
+public noncomputable def opensIsoSpecOver {κ : Cardinal.{u}} (hS : AlgebraicGeometry.schemeSizeBelow κ S)
+    {U : S.Opens} (hU : IsAffineOpen U) (hsz : AlgebraicGeometry.schemeSizeBelow κ (Spec Γ(S, U)))
     (p : Spec Γ(S, U) ⟶ S) (hp : p = hU.fromSpec) :
-    (opensBelowObj hS U : Over (⟨S, hS⟩ : SchemeBelow κ)) ≅
-      Over.mk (ObjectProperty.homMk (X := (⟨Spec Γ(S, U), hsz⟩ : SchemeBelow κ)) p) :=
+    (opensBelowObj hS U : Over (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow κ)) ≅
+      Over.mk (ObjectProperty.homMk (X := (⟨Spec Γ(S, U), hsz⟩ : AlgebraicGeometry.SchemeBelow κ)) p) :=
   Over.isoMk (ObjectProperty.isoMk _ hU.isoSpec)
     (ObjectProperty.hom_ext _ (by
       change hU.isoSpec.hom ≫ p = U.ι
@@ -122,8 +122,8 @@ public noncomputable def opensIsoSpecOver {κ : Cardinal.{u}} (hS : schemeSizeBe
 /-- The underlying morphism of schemes of the inverse of `opensIsoSpecOver` is the inverse of
 `AlgebraicGeometry.IsAffineOpen.isoSpec`. -/
 @[simp]
-public theorem opensIsoSpecOver_inv_left_hom {κ : Cardinal.{u}} (hS : schemeSizeBelow κ S)
-    {U : S.Opens} (hU : IsAffineOpen U) (hsz : schemeSizeBelow κ (Spec Γ(S, U)))
+public theorem opensIsoSpecOver_inv_left_hom {κ : Cardinal.{u}} (hS : AlgebraicGeometry.schemeSizeBelow κ S)
+    {U : S.Opens} (hU : IsAffineOpen U) (hsz : AlgebraicGeometry.schemeSizeBelow κ (Spec Γ(S, U)))
     (p : Spec Γ(S, U) ⟶ S) (hp : p = hU.fromSpec) :
     (opensIsoSpecOver hS hU hsz p hp).inv.left.hom = hU.isoSpec.inv := rfl
 
@@ -131,7 +131,7 @@ public theorem opensIsoSpecOver_inv_left_hom {κ : Cardinal.{u}} (hS : schemeSiz
 open `U` of `S` — restriction of `𝒪_S` followed by transport along `opensIsoSpecOver`, and the
 canonical identification `AlgebraicGeometry.Scheme.ΓSpecIso` — agree. -/
 public theorem structureSheaf_map_opensIsoSpecOver_inv (BB : BigSite τ S) {U : S.Opens}
-    (hU : IsAffineOpen U) (hsz : schemeSizeBelow BB.cutoff (Spec Γ(S, U)))
+    (hU : IsAffineOpen U) (hsz : AlgebraicGeometry.schemeSizeBelow BB.cutoff (Spec Γ(S, U)))
     (p : Spec Γ(S, U) ⟶ S) (hp : p = hU.fromSpec) :
     (forget₂ CommRingCat RingCat).map (Scheme.Opens.topIso U).inv ≫
         BB.structureSheaf.obj.map (opensIsoSpecOver BB.base_mem hU hsz p hp).inv.op =
@@ -201,8 +201,8 @@ public theorem BigSite.affineOpenBaseChange (B : BigSite τ S)
     letI := moduleOfLE (B.zariskiRestrictModule.obj G) h
     letI := isScalarTowerOfLE (B.zariskiRestrictModule.obj G) h
     IsBaseChange Γ(S, U) (restrictₗ (B.zariskiRestrictModule.obj G) h) := by
-  have hsz {W : S.Opens} (hW : IsAffineOpen W) : schemeSizeBelow B.cutoff (Spec Γ(S, W)) :=
-    Scheme.size_lt_of_isOpenImmersion hW.fromSpec B.base_mem
+  have hsz {W : S.Opens} (hW : IsAffineOpen W) : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec Γ(S, W)) :=
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion hW.fromSpec B.base_mem
   have hszV := hsz hV
   have hszU := hsz hU
   let instA : Algebra Γ(S, V) Γ(S, U) := algebraOfLE S h
@@ -210,9 +210,9 @@ public theorem BigSite.affineOpenBaseChange (B : BigSite τ S)
     moduleOfLE (B.zariskiRestrictModule.obj G) h
   have instT : IsScalarTower Γ(S, V) Γ(S, U) Γ(B.zariskiRestrictModule.obj G, U) :=
     isScalarTowerOfLE (B.zariskiRestrictModule.obj G) h
-  let XV : AdequateFunctor.AlgebrasInSite Γ(S, V) (schemeSizeBelow B.cutoff) :=
+  let XV : AdequateFunctor.AlgebrasInSite Γ(S, V) (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
     ⟨CommAlgCat.of Γ(S, V) Γ(S, V), hszV⟩
-  let YU : AdequateFunctor.AlgebrasInSite Γ(S, V) (schemeSizeBelow B.cutoff) :=
+  let YU : AdequateFunctor.AlgebrasInSite Γ(S, V) (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
     ⟨CommAlgCat.of Γ(S, V) Γ(S, U), hszU⟩
   let gUV : XV ⟶ YU := ObjectProperty.homMk (CommAlgCat.ofHom (Algebra.ofId Γ(S, V) Γ(S, U)))
   let aV : B.category := (affineSpecOver B Γ(S, V) hV.fromSpec).obj (op XV)

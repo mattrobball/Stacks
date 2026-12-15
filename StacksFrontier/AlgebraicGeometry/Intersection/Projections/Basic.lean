@@ -38,7 +38,9 @@ determinant to the sign of the transposition, hence sends `g` to `-1`.
 
 public section
 
+namespace Stacks
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- The generic `n × n` matrix over `k`: its entry in position `(i, j)` is the independent
 variable `X (i, j)`. -/
@@ -244,3 +246,4 @@ lemma irreducible_det_genericMatrix (k : Type*) [Field k] (n : ℕ) (hn : 0 < n)
         (hf.isRelPrime_iff_not_dvd.mpr (not_genericFirstMinor_dvd_genericFirstRowTail hm))
 
 end MvPolynomial
+end Stacks

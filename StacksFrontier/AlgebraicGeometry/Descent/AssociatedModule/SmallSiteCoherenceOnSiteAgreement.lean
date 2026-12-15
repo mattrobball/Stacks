@@ -56,20 +56,22 @@ Composing with the clause between 01BV coherence of `𝓕` and 03DL (8) coherenc
 * [Stacks Project, Tag 01BV](https://stacks.math.columbia.edu/tag/01BV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The affine opens contained in an open `W` of a scheme generate a covering sieve of `W` for the
 Grothendieck topology of open covers: the affine opens form a basis of the topology. -/
 theorem sieve_generate_isAffineOpen_mem_grothendieckTopology (W : S.Opens) :
-    Sieve.generate (fun {V : S.Opens} (_ : V ⟶ W) ↦ IsAffineOpen V) ∈
+    Sieve.generate (fun {V : S.Opens} (_ : V ⟶ W) ↦ AlgebraicGeometry.IsAffineOpen V) ∈
       Opens.grothendieckTopology S W := by
   intro x hx
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVW⟩ :=
@@ -84,17 +86,18 @@ The finite-type clause is `PresheafOfModules.isFiniteType_unit`.  The relations 
 ring of sections over an affine open of a locally Noetherian scheme is Noetherian, and restriction
 between affine opens is flat (`AlgebraicGeometry.IsAffineOpen.flat_presheaf_map`). -/
 @[sga "6 I 3.6"]
-theorem isCoherentOnSite_unit [IsLocallyNoetherian S] :
+theorem isCoherentOnSite_unit [AlgebraicGeometry.IsLocallyNoetherian S] :
     SheafOfModules.IsCoherentOnSite (SheafOfModules.unit S.ringCatSheaf) where
   isFiniteType := PresheafOfModules.isFiniteType_unit _
   kernel_isFiniteType U n s :=
-    RingedSite.isFiniteType_relations_unit S.zariskiRingedSite (fun V ↦ IsAffineOpen V)
-      (GrothendieckTopology.exists_covering_factorThrough_of_generate _ _
+    RingedSite.isFiniteType_relations_unit (zariskiRingedSite S) (fun V ↦ AlgebraicGeometry.IsAffineOpen V)
+      (CategoryTheory.GrothendieckTopology.exists_covering_factorThrough_of_generate _ _
         (sieve_generate_isAffineOpen_mem_grothendieckTopology S))
-      (fun A hA ↦ IsLocallyNoetherian.component_noetherian ⟨A, hA⟩)
-      (fun h hA hA' ↦ hA'.flat_presheaf_map hA (leOfHom h)) U n s
+      (fun A hA ↦ AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨A, hA⟩)
+      (fun h hA hA' ↦ (IsAffineOpen.flat_presheaf_map hA' hA (leOfHom h))) U n s
 
 namespace Modules
+open scoped _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {S}
 
@@ -106,9 +109,9 @@ over a locally Noetherian scheme is coherent (Stacks 01XZ).  Backward: a coheren
 finite presentation (Stacks 01XZ), and a module of finite presentation on a ringed site whose
 structure sheaf is 03DL (8)-coherent is 03DL (8)-coherent; the structure sheaf is
 `AlgebraicGeometry.Scheme.isCoherentOnSite_unit`. -/
-theorem isCoherentOnSite_iff_isCoherent [IsLocallyNoetherian S] (𝓕 : S.Modules)
+theorem isCoherentOnSite_iff_isCoherent [AlgebraicGeometry.IsLocallyNoetherian S] (𝓕 : S.Modules)
     [𝓕.IsQuasicoherent] :
-    SheafOfModules.IsCoherentOnSite 𝓕 ↔ 𝓕.IsCoherent := by
+    SheafOfModules.IsCoherentOnSite 𝓕 ↔ (Root.SheafOfModules.IsCoherent 𝓕) := by
   constructor
   · intro hm
     have : SheafOfModules.IsFiniteType 𝓕 :=
@@ -117,10 +120,10 @@ theorem isCoherentOnSite_iff_isCoherent [IsLocallyNoetherian S] (𝓕 : S.Module
       𝓕
   · intro hc
     have : SheafOfModules.IsFinitePresentation
-        (R := Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) 𝓕 :=
+        (R := Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O) 𝓕 :=
       Stacks.AlgebraicGeometry.CoherentTFAE.isFinitePresentation_of_isCoherent' 𝓕
     exact Stacks.SheafOfModules.isCoherentOnSite_of_isFinitePresentation_of_unit
-      S.zariskiRingedSite 𝓕 (isCoherentOnSite_unit S)
+      (zariskiRingedSite S) 𝓕 (isCoherentOnSite_unit S)
 
 variable (Be : BigEtaleSite.{u}) (he : Be.Contains S) (Bz : BigZariskiSite.{u})
   (hz : Bz.Contains S)
@@ -140,7 +143,7 @@ and locally Noetherian is exactly the hypothesis, under which the source asserts
 case. -/
 @[stacks 05VG "coherent (03DL (8)) on both sides, S locally Noetherian: 𝓕 has 𝒫 on (Opens(S), 𝒪_S) \
 ⇔ 𝓕ᵃ has 𝒫 on S_Zar, and ⇔ 𝓕ᵃ has 𝒫 on S_étale, at the comparison functors of 03DX (2)"]
-theorem isCoherentOnSite_iff_isCoherentOnSite_associatedModule [IsLocallyNoetherian S]
+theorem isCoherentOnSite_iff_isCoherentOnSite_associatedModule [AlgebraicGeometry.IsLocallyNoetherian S]
     (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     (SheafOfModules.IsCoherentOnSite 𝓕 ↔
         SheafOfModules.IsCoherentOnSite ((SmallZariski.associatedModule Bz S hz).obj 𝓕)) ∧
@@ -156,3 +159,4 @@ end Modules
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

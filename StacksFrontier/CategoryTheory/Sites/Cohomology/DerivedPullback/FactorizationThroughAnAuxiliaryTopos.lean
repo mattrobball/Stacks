@@ -69,7 +69,8 @@ the left adjoint; their `UnivLE` side conditions are all `UnivLE.{u, u}` here.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 
@@ -172,3 +173,5 @@ end Pullback
 end Ring
 
 end StacksPullbackFactorization
+end
+end Stacks

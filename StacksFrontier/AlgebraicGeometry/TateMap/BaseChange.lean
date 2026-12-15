@@ -76,7 +76,7 @@ end Stacks.TateMap
 namespace AlgebraicGeometry.TateMap
 
 /-- If `f ≫ g = h` for ring maps `A → B → C`, `A → C`, the induced algebras form a scalar tower. -/
-private theorem isScalarTower_of_comp_eq {A B C : CommRingCat} (f : A ⟶ B) (g : B ⟶ C) (h : A ⟶ C)
+private theorem _root_.Stacks.AlgebraicGeometry.TateMap.isScalarTower_of_comp_eq {A B C : CommRingCat} (f : A ⟶ B) (g : B ⟶ C) (h : A ⟶ C)
     (e : f ≫ g = h) :
     @IsScalarTower A B C f.hom.toAlgebra.toSMul g.hom.toAlgebra.toSMul h.hom.toAlgebra.toSMul := by
   subst e
@@ -86,12 +86,12 @@ private theorem isScalarTower_of_comp_eq {A B C : CommRingCat} (f : A ⟶ B) (g 
   exact IsScalarTower.of_algebraMap_eq' rfl
 
 variable {X Y X' Y' : Scheme.{u}} [IsLocallyNoetherian X] [IsLocallyNoetherian X']
-  (f : Y ⟶ X) (f' : Y' ⟶ X') (hf : IsQuasiFiniteSyntomic f) (hf' : IsQuasiFiniteSyntomic f')
-  (sq : OpenBaseChangeSquare f f')
+  (f : Y ⟶ X) (f' : Y' ⟶ X') (hf : Stacks.AlgebraicGeometry.TateMap.IsQuasiFiniteSyntomic f) (hf' : Stacks.AlgebraicGeometry.TateMap.IsQuasiFiniteSyntomic f')
+  (sq : Stacks.AlgebraicGeometry.TateMap.OpenBaseChangeSquare f f')
 
 /-- On a principal open `D(b')` of `V'` lying over a classified principal open `D(b)` of `V`, and
 itself classified, the two sides of clause (2) for the Tate maps have the same restriction. -/
-theorem tateIso_baseChange_local (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens)
+theorem _root_.Stacks.AlgebraicGeometry.TateMap.tateIso_baseChange_local (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens)
     (V' : Y'.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val) (hU'U : U'.val ≤ sq.base ⁻¹ᵁ U.val)
     (hV'U' : V'.val ≤ f' ⁻¹ᵁ U'.val) (hV'V : V'.val ≤ sq.cover ⁻¹ᵁ V.val) (b : Γ(Y, V.val))
     (b' : Γ(Y', V'.val)) (hbb' : Y'.basicOpen b' ≤ sq.cover ⁻¹ᵁ Y.basicOpen b)
@@ -120,9 +120,9 @@ theorem tateIso_baseChange_local (U : X.affineOpens) (V : Y.affineOpens) (U' : X
       (f'.appLE U' (Y'.basicOpen b') ((Y'.basicOpen_le b').trans hV'U')).hom.toAlgebra
     letI : Algebra Γ(Y', V'.val) Γ(Y', Y'.basicOpen b') :=
       (Y'.presheaf.map (homOfLE (Y'.basicOpen_le b')).op).hom.toAlgebra
-    haveI := algebra_syntomic_appLE hf.2 U V hVU
-    haveI := algebra_syntomic_appLE hf'.2 U' V' hV'U'
-    haveI := algebra_syntomic_appLE hf'.2 U' ⟨Y'.basicOpen b', V'.property.basicOpen b'⟩
+    haveI := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf.2 U V hVU
+    haveI := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf'.2 U' V' hV'U'
+    haveI := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf'.2 U' ⟨Y'.basicOpen b', V'.property.basicOpen b'⟩
       ((Y'.basicOpen_le b').trans hV'U')
     haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
     haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
@@ -131,8 +131,8 @@ theorem tateIso_baseChange_local (U : X.affineOpens) (V : Y.affineOpens) (U' : X
       (F : FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val))
       (G : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val))
       (G'' : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', Y'.basicOpen b')),
-      pullbackTate D₂ (pullbackTate D (chartValue (tateIso f hf) U V hVU F) G) G'' =
-        pullbackTate D₂ (chartValue (tateIso f' hf') U' V' hV'U' G) G'' := by
+      pullbackTate D₂ (pullbackTate D (Stacks.AlgebraicGeometry.TateMap.chartValue (Stacks.AlgebraicGeometry.TateMap.tateIso f hf) U V hVU F) G) G'' =
+        pullbackTate D₂ (Stacks.AlgebraicGeometry.TateMap.chartValue (Stacks.AlgebraicGeometry.TateMap.tateIso f' hf') U' V' hV'U' G) G'' := by
   intro D D₂ F G G''
   let : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
   let : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
@@ -142,14 +142,14 @@ theorem tateIso_baseChange_local (U : X.affineOpens) (V : Y.affineOpens) (U' : X
     (f'.appLE U' (Y'.basicOpen b') ((Y'.basicOpen_le b').trans hV'U')).hom.toAlgebra
   let : Algebra Γ(Y', V'.val) Γ(Y', Y'.basicOpen b') :=
     (Y'.presheaf.map (homOfLE (Y'.basicOpen_le b')).op).hom.toAlgebra
-  have := algebra_syntomic_appLE hf.2 U V hVU
-  have := algebra_syntomic_appLE hf'.2 U' V' hV'U'
-  have := algebra_syntomic_appLE hf'.2 U' ⟨Y'.basicOpen b', V'.property.basicOpen b'⟩
+  have := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf.2 U V hVU
+  have := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf'.2 U' V' hV'U'
+  have := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf'.2 U' ⟨Y'.basicOpen b', V'.property.basicOpen b'⟩
     ((Y'.basicOpen_le b').trans hV'U')
   have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
   have : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
   have : IsScalarTower Γ(X', U'.val) Γ(Y', V'.val) Γ(Y', Y'.basicOpen b') :=
-    isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.appLE_map _ _ _)
+    Stacks.AlgebraicGeometry.TateMap.isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.appLE_map _ _ _)
   have : IsLocalization.Away b' Γ(Y', Y'.basicOpen b') := V'.property.isLocalization_basicOpen b'
   let : Algebra Γ(Y, V.val) Γ(Y, Y.basicOpen b) :=
     (Y.presheaf.map (homOfLE (Y.basicOpen_le b)).op).hom.toAlgebra
@@ -161,20 +161,20 @@ theorem tateIso_baseChange_local (U : X.affineOpens) (V : Y.affineOpens) (U' : X
     (sq.cover.appLE V.val (Y'.basicOpen b') ((hbb'.trans
       (sq.cover.preimage_mono (Y.basicOpen_le b))))).hom.toAlgebra
   have : IsScalarTower Γ(Y, V.val) Γ(Y', V'.val) Γ(Y', Y'.basicOpen b') :=
-    isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.appLE_map _ _ _)
+    Stacks.AlgebraicGeometry.TateMap.isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.appLE_map _ _ _)
   have : IsScalarTower Γ(Y, V.val) Γ(Y, Y.basicOpen b) Γ(Y', Y'.basicOpen b') :=
-    isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.map_appLE _ _ _)
+    Stacks.AlgebraicGeometry.TateMap.isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.map_appLE _ _ _)
   have : IsScalarTower Γ(X, U.val) Γ(Y, V.val) Γ(Y, Y.basicOpen b) :=
-    isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.appLE_map _ _ _)
+    Stacks.AlgebraicGeometry.TateMap.isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.appLE_map _ _ _)
   have : IsLocalization.Away b Γ(Y, Y.basicOpen b) := V.property.isLocalization_basicOpen b
-  have := algebra_syntomic_appLE hf.2 U ⟨Y.basicOpen b, V.property.basicOpen b⟩
+  have := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf.2 U ⟨Y.basicOpen b, V.property.basicOpen b⟩
     ((Y.basicOpen_le b).trans hVU)
-  have := AlgebraicGeometry.quasiFinite_appLE hf'.1 U' ⟨Y'.basicOpen b', V'.property.basicOpen b'⟩
+  have := Stacks.AlgebraicGeometry.quasiFinite_appLE hf'.1 U' ⟨Y'.basicOpen b', V'.property.basicOpen b'⟩
     ((Y'.basicOpen_le b').trans hV'U')
-  have := AlgebraicGeometry.quasiFinite_appLE hf.1 U ⟨Y.basicOpen b, V.property.basicOpen b⟩
+  have := Stacks.AlgebraicGeometry.quasiFinite_appLE hf.1 U ⟨Y.basicOpen b, V.property.basicOpen b⟩
     ((Y.basicOpen_le b).trans hVU)
   have : Algebra.FiniteType Γ(X, U.val) Γ(Y, Y.basicOpen b) := inferInstance
-  have := isLocallyNoetherian_source f' hf'
+  have := Stacks.AlgebraicGeometry.TateMap.isLocallyNoetherian_source f' hf'
   have : IsNoetherianRing Γ(Y', Y'.basicOpen b') :=
     IsLocallyNoetherian.component_noetherian ⟨Y'.basicOpen b', V'.property.basicOpen b'⟩
   let D₁ : ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X, U.val) Γ(Y, Y.basicOpen b) :=
@@ -185,16 +185,16 @@ theorem tateIso_baseChange_local (U : X.affineOpens) (V : Y.affineOpens) (U' : X
     (B := Γ(Y, Y.basicOpen b))
   refine pullbackTate_pullbackTate_eq_of_classified D D₁ D₂ D₃ _ _ G₀ G'' k instR instC Dκ k'
     instR' instC' Dκ' ?_ ?_
-  · rw [← chartValue_restrict_source f hf (tateIso f hf) U V hVU b D₁ F G₀]
-    exact chartValue_tateIso f hf U V hVU b k instR instC Dκ G₀
-  · rw [← chartValue_restrict_source f' hf' (tateIso f' hf') U' V' hV'U' b' D₂ G G'']
-    exact chartValue_tateIso f' hf' U' V' hV'U' b' k' instR' instC' Dκ' G''
+  · rw [← Stacks.AlgebraicGeometry.TateMap.chartValue_restrict_source f hf (Stacks.AlgebraicGeometry.TateMap.tateIso f hf) U V hVU b D₁ F G₀]
+    exact Stacks.AlgebraicGeometry.TateMap.chartValue_tateIso f hf U V hVU b k instR instC Dκ G₀
+  · rw [← Stacks.AlgebraicGeometry.TateMap.chartValue_restrict_source f' hf' (Stacks.AlgebraicGeometry.TateMap.tateIso f' hf') U' V' hV'U' b' D₂ G G'']
+    exact Stacks.AlgebraicGeometry.TateMap.chartValue_tateIso f' hf' U' V' hV'U' b' k' instR' instC' Dκ' G''
 
 omit [IsLocallyNoetherian X] [IsLocallyNoetherian X'] in
 include hf hf' in
 /-- The principal opens `D(b')` of `V'` lying over a classified principal open of `V` and
 classified themselves generate the unit ideal of `Γ(Y', V')`. -/
-theorem span_classified_eq_top (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens)
+theorem _root_.Stacks.AlgebraicGeometry.TateMap.span_classified_eq_top (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens)
     (V' : Y'.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val) (hV'U' : V'.val ≤ f' ⁻¹ᵁ U'.val)
     (hV'V : V'.val ≤ sq.cover ⁻¹ᵁ V.val) :
     Ideal.span {b' : Γ(Y', V'.val) | ∃ b : Γ(Y, V.val),
@@ -223,12 +223,12 @@ theorem span_classified_eq_top (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.
     have : y' ∈ Set.range V'.property.fromSpec := ⟨p, rfl⟩
     rwa [V'.property.range_fromSpec] at this
   have hyV : sq.cover.base y' ∈ V.val := hV'V hy'V'
-  obtain ⟨b, hyb, -, hκ⟩ := exists_classified_basicOpen f hf U V hVU (sq.cover.base y') hyV 1
+  obtain ⟨b, hyb, -, hκ⟩ := Stacks.AlgebraicGeometry.TateMap.exists_classified_basicOpen f hf U V hVU (sq.cover.base y') hyV 1
     (by rw [Scheme.basicOpen_one]; exact hyV)
   obtain ⟨b'₀, hb'₀, hy'b'₀⟩ := V'.property.exists_basicOpen_le
     (V := sq.cover ⁻¹ᵁ Y.basicOpen b) ⟨y', hyb⟩ hy'V'
   obtain ⟨b', hy'b', hb'b'₀, hκ'⟩ :=
-    exists_classified_basicOpen f' hf' U' V' hV'U' y' hy'V' b'₀ hy'b'₀
+    Stacks.AlgebraicGeometry.TateMap.exists_classified_basicOpen f' hf' U' V' hV'U' y' hy'V' b'₀ hy'b'₀
   have hmem : b' ∈ m := hle (Ideal.subset_span ⟨b, hb'b'₀.trans hb'₀, hκ, hκ'⟩)
   have h1 : p ∈ V'.property.fromSpec ⁻¹ᵁ Y'.basicOpen b' := hy'b'
   rw [V'.property.fromSpec_preimage_basicOpen] at h1
@@ -238,29 +238,29 @@ theorem span_classified_eq_top (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.
 category of Section 0FKB, compatible affine charts `U, V, U', V'` and a chart base change `D`, the
 base change along `D` of the chart value of `tateIso f hf` on `(U, V)` is the chart value of
 `tateIso f' hf'` on `(U', V')`. -/
-theorem tateIso_baseChange (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens)
+theorem _root_.Stacks.AlgebraicGeometry.TateMap.tateIso_baseChange (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens)
     (V' : Y'.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val) (hU'U : U'.val ≤ sq.base ⁻¹ᵁ U.val)
     (hV'U' : V'.val ≤ f' ⁻¹ᵁ U'.val) (hV'V : V'.val ≤ sq.cover ⁻¹ᵁ V.val) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
     letI : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
     letI : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
     letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
-    haveI := algebra_syntomic_appLE hf.2 U V hVU
-    haveI := algebra_syntomic_appLE hf'.2 U' V' hV'U'
+    haveI := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf.2 U V hVU
+    haveI := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf'.2 U' V' hV'U'
     haveI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
     haveI : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
     ∀ (D : ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val) Γ(Y', V'.val))
       (F : FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val))
       (G : FiniteOpenFactorization.{u, u, u} Γ(X', U'.val) Γ(Y', V'.val)),
-      pullbackTate D (chartValue (tateIso f hf) U V hVU F) G =
-        chartValue (tateIso f' hf') U' V' hV'U' G := by
+      pullbackTate D (Stacks.AlgebraicGeometry.TateMap.chartValue (Stacks.AlgebraicGeometry.TateMap.tateIso f hf) U V hVU F) G =
+        Stacks.AlgebraicGeometry.TateMap.chartValue (Stacks.AlgebraicGeometry.TateMap.tateIso f' hf') U' V' hV'U' G := by
   intro D F G
   let : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
   let : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
   let : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
   let : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
-  have := algebra_syntomic_appLE hf.2 U V hVU
-  have := algebra_syntomic_appLE hf'.2 U' V' hV'U'
+  have := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf.2 U V hVU
+  have := Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf'.2 U' V' hV'U'
   have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
   have : IsNoetherianRing Γ(X', U'.val) := IsLocallyNoetherian.component_noetherian U'
   set s := {b' : Γ(Y', V'.val) | ∃ b : Γ(Y, V.val),
@@ -282,22 +282,22 @@ theorem tateIso_baseChange (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affi
         Nonempty (ChartBaseChange (univBase.{u} n d) (univChart n d k) Γ(X', U'.val)
           Γ(Y', Y'.basicOpen b')))}
   have hs : Ideal.span s = ⊤ :=
-    span_classified_eq_top f f' hf hf' sq U V U' V' hVU hV'U' hV'V
+    Stacks.AlgebraicGeometry.TateMap.span_classified_eq_top f f' hf hf' sq U V U' V' hVU hV'U' hV'V
   let iA : ∀ b : s, Algebra Γ(X', U'.val) Γ(Y', Y'.basicOpen (b : Γ(Y', V'.val))) := fun b ↦
     (f'.appLE U' (Y'.basicOpen b.val) ((Y'.basicOpen_le b.val).trans hV'U')).hom.toAlgebra
   let iB : ∀ b : s, Algebra Γ(Y', V'.val) Γ(Y', Y'.basicOpen (b : Γ(Y', V'.val))) := fun b ↦
     (Y'.presheaf.map (homOfLE (Y'.basicOpen_le b.val)).op).hom.toAlgebra
   have iT : ∀ b : s, IsScalarTower Γ(X', U'.val) Γ(Y', V'.val) Γ(Y',
       Y'.basicOpen (b : Γ(Y', V'.val))) :=
-    fun b ↦ isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.appLE_map _ _ _)
+    fun b ↦ Stacks.AlgebraicGeometry.TateMap.isScalarTower_of_comp_eq _ _ _ (Scheme.Hom.appLE_map _ _ _)
   have iL : ∀ b : s, IsLocalization.Away (b : Γ(Y', V'.val)) Γ(Y',
       Y'.basicOpen (b : Γ(Y', V'.val))) :=
     fun b ↦ V'.property.isLocalization_basicOpen b.val
-  have iS : ∀ b : s, Algebra.Syntomic Γ(X', U'.val) Γ(Y', Y'.basicOpen (b : Γ(Y', V'.val))) :=
-    fun b ↦ algebra_syntomic_appLE hf'.2 U' ⟨Y'.basicOpen b.val, V'.property.basicOpen b.val⟩
+  have iS : ∀ b : s, Stacks.Algebra.Syntomic Γ(X', U'.val) Γ(Y', Y'.basicOpen (b : Γ(Y', V'.val))) :=
+    fun b ↦ Stacks.AlgebraicGeometry.algebra_syntomic_appLE hf'.2 U' ⟨Y'.basicOpen b.val, V'.property.basicOpen b.val⟩
       ((Y'.basicOpen_le b.val).trans hV'U')
   have iQ : ∀ b : s, Algebra.QuasiFinite Γ(X', U'.val) Γ(Y', Y'.basicOpen (b : Γ(Y', V'.val))) :=
-    fun b ↦ AlgebraicGeometry.quasiFinite_appLE hf'.1 U' ⟨Y'.basicOpen b.val,
+    fun b ↦ Stacks.AlgebraicGeometry.quasiFinite_appLE hf'.1 U' ⟨Y'.basicOpen b.val,
         V'.property.basicOpen b.val⟩
       ((Y'.basicOpen_le b.val).trans hV'U')
   let Dl : ∀ b : s, ChartBaseChange Γ(X', U'.val) Γ(Y', V'.val) Γ(X', U'.val)
@@ -310,7 +310,7 @@ theorem tateIso_baseChange (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affi
     (fun b ↦ Γ(Y', Y'.basicOpen (b : Γ(Y', V'.val)))) Dl Gl _ _ fun b ↦ ?_
   obtain ⟨b₀, hbb', ⟨n, d, hd, k, hqf, instR, instC, ⟨Dκ⟩⟩,
     ⟨n', d', hd', k', hqf', instR', instC', ⟨Dκ'⟩⟩⟩ := b.property
-  exact tateIso_baseChange_local f f' hf hf' sq U V U' V' hVU hU'U hV'U' hV'V b₀ b.val hbb' k instR
+  exact Stacks.AlgebraicGeometry.TateMap.tateIso_baseChange_local f f' hf hf' sq U V U' V' hVU hU'U hV'U' hV'V b₀ b.val hbb' k instR
     instC Dκ k' instR' instC' Dκ' D (Dl b) F G (Gl b)
 
 end AlgebraicGeometry.TateMap

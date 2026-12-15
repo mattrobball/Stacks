@@ -25,11 +25,13 @@ under `F(-, N)`.
 * [Stacks Project, Tag 0662](https://stacks.math.columbia.edu/tag/0662)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v₁ v₂ v u₁ u₂ u
 
@@ -38,24 +40,24 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u} [Category.{v₁} C�
   (F : C₁ ⥤ C₂ ⥤ D) [F.PreservesZeroMorphisms]
   [∀ M : C₁, (F.obj M).PreservesZeroMorphisms]
   (K : CochainComplex C₁ ℤ) (N : C₂)
-  [HasMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)]
+  [HomologicalComplex.HasMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)]
 
 /-- The inclusion of the summand of bidegree `(i, 0)` into the degree-`i` term of
 `Tot(F(K, N[0]))`. It is the only summand that does not vanish. -/
 def singleRightι (i : ℤ) :
     (F.obj (K.X i)).obj (((CochainComplex.singleFunctor C₂ 0).obj N).X 0) ⟶
-      (mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F
+      (HomologicalComplex.mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F
         (ComplexShape.up ℤ)).X i :=
-  ιMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) i 0 i
+  HomologicalComplex.ιMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) i 0 i
     (by simp)
 
 /-- The projection of the degree-`i` term of `Tot(F(K, N[0]))` onto the summand of bidegree
 `(i, 0)`. -/
 def singleRightπ (i : ℤ) :
-    (mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F
+    (HomologicalComplex.mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F
         (ComplexShape.up ℤ)).X i ⟶
       (F.obj (K.X i)).obj (((CochainComplex.singleFunctor C₂ 0).obj N).X 0) :=
-  mapBifunctorDesc fun a b hab =>
+  HomologicalComplex.mapBifunctorDesc fun a b hab =>
     if h : b = 0 then by
       subst h
       have ha : a = i := by simpa using hab
@@ -72,10 +74,10 @@ theorem singleRightι_π (i : ℤ) :
 /-- Two maps out of the degree-`i` term of `Tot(F(K, N[0]))` are equal if they agree after
 precomposing with the inclusion of the summand of bidegree `(i, 0)`. -/
 private theorem singleRight_hom_ext {i : ℤ} {Z : D}
-    {f g : (mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F
+    {f g : (HomologicalComplex.mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F
       (ComplexShape.up ℤ)).X i ⟶ Z} (h : singleRightι F K N i ≫ f = singleRightι F K N i ≫ g) :
     f = g := by
-  refine mapBifunctor.hom_ext fun a b hab => ?_
+  refine HomologicalComplex.mapBifunctor.hom_ext fun a b hab => ?_
   by_cases hb : b = 0
   · subst hb
     have ha : a = i := by simpa using hab
@@ -94,7 +96,7 @@ theorem singleRightπ_ι (i : ℤ) :
 `singleObjXSelf`, followed by `singleRightι F K N i`. -/
 theorem mapBifunctorSingleRightXIso_inv (i : ℤ) :
     (mapBifunctorSingleRightXIso F K N i).inv =
-      (F.obj (K.X i)).map (singleObjXSelf (ComplexShape.up ℤ) 0 N).inv ≫
+      (F.obj (K.X i)).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N).inv ≫
         singleRightι F K N i :=
   rfl
 
@@ -102,36 +104,36 @@ theorem mapBifunctorSingleRightXIso_inv (i : ℤ) :
 summand of bidegree `(j, 0)` by `F(d_K, N)`, with no sign. -/
 theorem singleRightι_d (i j : ℤ) (hij : (ComplexShape.up ℤ).Rel i j) :
     singleRightι F K N i ≫
-        (mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F
+        (HomologicalComplex.mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F
           (ComplexShape.up ℤ)).d i j =
       (F.map (K.d i j)).app (((CochainComplex.singleFunctor C₂ 0).obj N).X 0) ≫
         singleRightι F K N j := by
-  have hd₂ : mapBifunctor.d₂ K ((CochainComplex.singleFunctor C₂ 0).obj N) F
+  have hd₂ : HomologicalComplex.mapBifunctor.d₂ K ((CochainComplex.singleFunctor C₂ 0).obj N) F
       (ComplexShape.up ℤ) i 0 j = 0 := by
-    rw [mapBifunctor.d₂_eq' K ((CochainComplex.singleFunctor C₂ 0).obj N) F
+    rw [HomologicalComplex.mapBifunctor.d₂_eq' K ((CochainComplex.singleFunctor C₂ 0).obj N) F
       (ComplexShape.up ℤ) i (show (ComplexShape.up ℤ).Rel 0 1 by simp) j]
     simp
-  rw [mapBifunctor.d_eq, Preadditive.comp_add, singleRightι, mapBifunctor.ι_D₁,
-    mapBifunctor.ι_D₂, hd₂, add_zero,
-    mapBifunctor.d₁_eq K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)
+  rw [HomologicalComplex.mapBifunctor.d_eq, Preadditive.comp_add, singleRightι, HomologicalComplex.mapBifunctor.ι_D₁,
+    HomologicalComplex.mapBifunctor.ι_D₂, hd₂, add_zero,
+    HomologicalComplex.mapBifunctor.d₁_eq K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)
       hij 0 j (by simp)]
   simp [singleRightι]
 
 /-- `F(-, N)` applied degreewise to `K` is isomorphic to `Tot(F(K, N[0]))`. -/
 def singleRightIsoMapBifunctor [(F.flip.obj N).Additive] :
     ((F.flip.obj N).mapHomologicalComplex (ComplexShape.up ℤ)).obj K ≅
-      mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) :=
-  Hom.isoOfComponents (fun i => (mapBifunctorSingleRightXIso F K N i).symm) fun i j hij => by
+      HomologicalComplex.mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) :=
+  HomologicalComplex.Hom.isoOfComponents (fun i => (mapBifunctorSingleRightXIso F K N i).symm) fun i j hij => by
     rw [Iso.symm_hom, Iso.symm_hom, mapBifunctorSingleRightXIso_inv,
       mapBifunctorSingleRightXIso_inv,
       Category.assoc, singleRightι_d F K N i j hij]
     simp only [Functor.mapHomologicalComplex_obj_d, Functor.flip_obj_map, ← Category.assoc]
     exact congrArg (fun g => g ≫ singleRightι F K N j)
-      ((F.map (K.d i j)).naturality (singleObjXSelf (ComplexShape.up ℤ) 0 N).inv)
+      ((F.map (K.d i j)).naturality (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N).inv)
 
 /-- `Tot(F(K, N[0]))` is isomorphic to `F(-, N)` applied degreewise to `K`. -/
 def mapBifunctorSingleRightIso [(F.flip.obj N).Additive] :
-    mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) ≅
+    HomologicalComplex.mapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ) ≅
       ((F.flip.obj N).mapHomologicalComplex (ComplexShape.up ℤ)).obj K :=
   (singleRightIsoMapBifunctor F K N).symm
 
@@ -139,25 +141,25 @@ def mapBifunctorSingleRightIso [(F.flip.obj N).Additive] :
 @[reassoc]
 lemma mapBifunctorSingleRightIso_hom_naturality [(F.flip.obj N).Additive]
     {K' : CochainComplex C₁ ℤ}
-    [HasMapBifunctor K' ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)]
+    [HomologicalComplex.HasMapBifunctor K' ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)]
     (φ : K ⟶ K') :
-    mapBifunctorMap φ (𝟙 _) F (ComplexShape.up ℤ) ≫ (mapBifunctorSingleRightIso F K' N).hom =
+    HomologicalComplex.mapBifunctorMap φ (𝟙 _) F (ComplexShape.up ℤ) ≫ (mapBifunctorSingleRightIso F K' N).hom =
       (mapBifunctorSingleRightIso F K N).hom ≫
         ((F.flip.obj N).mapHomologicalComplex (ComplexShape.up ℤ)).map φ := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
   refine singleRight_hom_ext F K N ?_
   have h₁ : ∀ (L : CochainComplex C₁ ℤ)
-      [HasMapBifunctor L ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)],
+      [HomologicalComplex.HasMapBifunctor L ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)],
       singleRightι F L N i ≫ (mapBifunctorSingleRightIso F L N).hom.f i =
-        (F.obj (L.X i)).map (singleObjXSelf (ComplexShape.up ℤ) 0 N).hom := by
+        (F.obj (L.X i)).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N).hom := by
     intro L _
     have h := (mapBifunctorSingleRightXIso F L N i).inv_hom_id
     rw [mapBifunctorSingleRightXIso_inv, Category.assoc] at h
     change singleRightι F L N i ≫ (mapBifunctorSingleRightXIso F L N i).hom = _
-    rw [← cancel_epi ((F.obj (L.X i)).map (singleObjXSelf (ComplexShape.up ℤ) 0 N).inv), h,
+    rw [← cancel_epi ((F.obj (L.X i)).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N).inv), h,
       ← CategoryTheory.Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
   unfold singleRightι at h₁ ⊢
-  rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, ι_mapBifunctorMap_assoc, h₁,
+  rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, HomologicalComplex.ι_mapBifunctorMap_assoc, h₁,
     reassoc_of% (h₁ K)]
   simp only [HomologicalComplex.id_f, Functor.mapHomologicalComplex_map_f, Functor.flip_obj_map]
   rw [CategoryTheory.Functor.map_id, Category.id_comp]
@@ -166,3 +168,4 @@ lemma mapBifunctorSingleRightIso_hom_naturality [(F.flip.obj N).Additive]
 end HomologicalComplex
 
 end
+end Stacks

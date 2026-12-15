@@ -135,7 +135,7 @@ theorem basicOpen_le_preimage_chartMap_tautologicalChart (hW : IsAffineOpen W) :
   have h2 := (Set.ext_iff.mp (Stacks.NonvanishingLocusRestrict.nonvanishingLocusOn_top
     ((Scheme.Modules.pullback (chartMap E (symPieces E) hW)).obj
       (tautologicalTwist E (symPieces E)))
-    (Scheme.Modules.pullbackSection (chartMap E (symPieces E) hW)
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartMap E (symPieces E) hW)
       (tautologicalTwist E (symPieces E)) ((bundle E).toBase ⁻¹ᵁ W) ⊤
       (top_le_chartMap_preimage E (symPieces E) hW) (tautologicalSectionOver E W s))) w).mpr h1
   have h3 := (Set.ext_iff.mp (Stacks.NonvanishingLocusRestrict.nonvanishingLocusOn_res
@@ -245,20 +245,20 @@ theorem hom_pullbackSection_smul_tautologicalSectionOver (hW : IsAffineOpen W)
         (tautologicalTwist E (symPieces E)).presheaf.map
           (homOfLE (tautologicalChart_le E W s)).op (tautologicalSectionOver E W s)) :
     e.hom.val.app (op W)
-        (Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
           (tautologicalChart E W s) W
           (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) b₀) = c := by
   have hV : tautologicalChart E W s ≤ (bundle E).toBase ⁻¹ᵁ W := tautologicalChart_le E W s
   have hWV : W ≤ σ ⁻¹ᵁ tautologicalChart E W s :=
     le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs
   have hbase : e.hom.val.app (op W)
-        (Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
           (tautologicalChart E W s) W hWV
           ((tautologicalTwist E (symPieces E)).presheaf.map (homOfLE hV).op
             (tautologicalSectionOver E W s))) =
       Q.q.val.app (op W) s :=
     (congrArg (e.hom.val.app (op W))
-        (Scheme.Modules.pullbackSection_res σ (tautologicalTwist E (symPieces E)) hV W hWV
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection_res σ (tautologicalTwist E (symPieces E)) hV W hWV
           (tautologicalSectionOver E W s))).trans
       (hom_pullbackSection_tautologicalMap E Q hσ e hqe W s)
   subst hb₀
@@ -291,7 +291,7 @@ theorem exists_hom_pullbackSection_tautologicalChart_eq (hW : IsAffineOpen W)
     (eL : Γ(Q.L, W) ≃ₗ[Γ(X, W)] Γ(X, W)) (hs : chartLinearForm Q W eL s = 1) (c : Γ(Q.L, W)) :
     ∃ b₀ : Γ(tautologicalTwist E (symPieces E), tautologicalChart E W s),
       e.hom.val.app (op W)
-          (Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
             (tautologicalChart E W s) W
             (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) b₀) = c :=
   ⟨_, hom_pullbackSection_smul_tautologicalSectionOver E Q hσ e hqe W s hW eL hs c _ rfl⟩
@@ -372,7 +372,7 @@ theorem exists_pullbackSection_inverseTwistBaseChangeIso_inv_val_app (hW : IsAff
         X.ringCatSheaf.property Q.L (-1)).presheaf.map (homOfLE hVW).op w) :
     ∃ w₀ : Γ(inverseTautologicalTwist E, tautologicalChart E W s),
       (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-        Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) (tautologicalChart E W s) W
+        AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) (tautologicalChart E W s) W
           (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) w₀ := by
   have hV : tautologicalChart E W s ≤ (bundle E).toBase ⁻¹ᵁ W := tautologicalChart_le E W s
   have hWV : W ≤ σ ⁻¹ᵁ tautologicalChart E W s :=
@@ -438,7 +438,7 @@ theorem exists_pullbackSection_inverseTwistBaseChangeIso_inv_val_app_restrictIso
           (1 : Γ((↑W : Scheme.{u}), (⊤ : (↑W : Scheme.{u}).Opens))))) :
     ∃ w₀ : Γ(inverseTautologicalTwist E, tautologicalChart E W s),
       (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-        Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) (tautologicalChart E W s) W
+        AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E) (tautologicalChart E W s) W
           (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) w₀ :=
   exists_pullbackSection_inverseTwistBaseChangeIso_inv_val_app E Q hσ e hqe W s hW eL hs w
     (fun V hVW => Stacks.SheafOfModules.bijective_smul_of_forall_germ_notMem_maximalIdeal_smul_top
@@ -488,7 +488,7 @@ theorem exists_pullbackSection_inverseTwistBaseChangeIso_inv_val_app_pinned (hW 
       Stacks.SheafOfModules.unitSection X.toRingedSpace W) :
     ∃ w₀ : Γ(inverseTautologicalTwist E, tautologicalChart E W s),
       (inverseTwistBaseChangeIso E Q e).inv.val.app (op W) w =
-          Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
+          AlgebraicGeometry.Scheme.Modules.pullbackSection σ (inverseTautologicalTwist E)
             (tautologicalChart E W s) W
             (le_preimage_tautologicalChart E Q hσ e hqe W s hW eL hs) w₀ ∧
         Stacks.SheafOfModules.Invertible.sectionMulNegOne (bundle E).scheme.presheaf

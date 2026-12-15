@@ -37,27 +37,29 @@ finite-type condition is Mathlib's `AlgebraicGeometry.LocallyOfFiniteType`.
 * [Stacks Project, Tag 035B](https://stacks.math.columbia.edu/tag/035B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **Stacks Project, Tag 035A (Nagata case).** The source of a locally finite type morphism to a
 Nagata scheme is Nagata. -/
 @[stacks 035A "nagata", ega "IV 7.7.2" "finite type stability"]
-theorem isNagataScheme_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (hS : IsNagataScheme S) : IsNagataScheme X := by
+theorem isNagataScheme_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hS : IsNagataScheme S) : IsNagataScheme X := by
   intro x
   obtain ⟨U, hxU, hU⟩ := hS (f.base x)
   obtain ⟨V, hVaff, hxV, hVsub⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ U.val) (by simpa using hxU)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ U.val) (by simpa using hxU)
   refine ⟨⟨V, hVaff⟩, hxV, ?_⟩
   let : Algebra Γ(S, U.val) Γ(X, V) := (f.appLE U.val V hVsub).hom.toAlgebra
   let : Algebra.FiniteType Γ(S, U.val) Γ(X, V) :=
-    LocallyOfFiniteType.finiteType_appLE f U.property hVaff hVsub
+    AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE f U.property hVaff hVsub
   have h : ∀ (T : Type u) [CommRing T] [Algebra Γ(S, U.val) T]
       [Algebra.FiniteType Γ(S, U.val) T], IsNagataRing T :=
     ((isNagataRing_tfae (R := Γ(S, U.val))).out 1 2).mp hU
@@ -65,18 +67,19 @@ theorem isNagataScheme_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- The spectrum of a field is a Nagata scheme, a field being a Nagata ring (Tag 0335). -/
 theorem isNagataScheme_spec_of_field (k : Type u) [Field k] :
-    IsNagataScheme (Spec (.of k)) := fun _ =>
-  ⟨⟨⊤, isAffineOpen_top _⟩, Set.mem_univ _,
+    IsNagataScheme (AlgebraicGeometry.Spec (.of k)) := fun _ =>
+  ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, Set.mem_univ _,
     CommRing.isNagataRing_propertyIsLocal.of_ringEquiv
-      (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv IsNagataRing.of_field⟩
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv IsNagataRing.of_field⟩
 
 /-- **Stacks Project, Tag 035B (field case).** A scheme locally of finite type over a field is
 Nagata. -/
 @[stacks 035B "field"]
-theorem isNagataScheme_of_locallyOfFiniteType_over_field (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] : IsNagataScheme X :=
+theorem isNagataScheme_of_locallyOfFiniteType_over_field (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] : IsNagataScheme X :=
   isNagataScheme_of_locallyOfFiniteType f (isNagataScheme_spec_of_field k)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -32,17 +32,19 @@ of finite presentation once `Complexes_{X/B}` is algebraic.
 * [Stacks Project, Tag 0DLC](https://stacks.math.columbia.edu/tag/0DLC)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] complexesCategory instModulesHasDerivedCategory
 
@@ -58,8 +60,8 @@ theorem isLimitPreservingOnObjects_complexesToBaseCFG (D : ComplexesSituation B 
   let incl := BigAffineFppf.inclusion B S hS
   let p := complexesFunctor D
   let q := (baseBasedCategory D.Y).p
-  have hp : p.IsFiberedInGroupoids := (complexesCFG D).isFiberedInGroupoids
-  have hq : q.IsFiberedInGroupoids := (baseCFG D.Y).isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := (complexesCFG D).isFiberedInGroupoids
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids q) := (baseCFG D.Y).isFiberedInGroupoids
   obtain ⟨y, hy⟩ := y
   obtain ⟨L, ⟨⟨⟩⟩, g⟩ := y
   change L = incl.obj (Dg.obj i) at hy
@@ -102,13 +104,13 @@ theorem isLimitPreservingOnObjects_complexesToBaseCFG (D : ComplexesSituation B 
       ((BigAffineFppf.toScheme B S hS).mapCone c).π.app k.left) t₀ ∈ W
     rw [← e₁]
     exact hsub ⟨t₀, rfl⟩
-  have : ∀ j, IsAffine ((Dg ⋙ BigAffineFppf.toScheme B S hS).obj j) := fun j => (Dg.obj j).property
+  have : ∀ j, AlgebraicGeometry.IsAffine ((Dg ⋙ BigAffineFppf.toScheme B S hS).obj j) := fun j => (Dg.obj j).property
   have : ∀ j, CompactSpace ((Dg ⋙ BigAffineFppf.toScheme B S hS).obj j) := fun j =>
     (inferInstance : CompactSpace ((BigAffineFppf.toScheme B S hS).obj (Dg.obj j)))
   have : ∀ {j j' : I} (f : j ⟶ j'),
       _root_.AlgebraicGeometry.IsAffineHom ((Dg ⋙ BigAffineFppf.toScheme B S hS).map f) :=
-    fun f => isAffineHom_of_isAffine _
-  obtain ⟨j, s, hj⟩ := exists_map_eq_top (Dg ⋙ BigAffineFppf.toScheme B S hS) _ hc W hTW
+    fun f => AlgebraicGeometry.isAffineHom_of_isAffine _
+  obtain ⟨j, s, hj⟩ := AlgebraicGeometry.exists_map_eq_top (Dg ⋙ BigAffineFppf.toScheme B S hS) _ hc W hTW
   let j' : Over i := Over.mk (s ≫ k.hom)
   let s' : j' ⟶ k := Over.homMk s rfl
   let xj : ComplexesObject D :=
@@ -156,3 +158,4 @@ theorem isLocallyOfFinitePresentation_complexesStructureMorphism (D : ComplexesS
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

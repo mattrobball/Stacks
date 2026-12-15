@@ -127,10 +127,10 @@ variable {γ p cX cS hcS 𝓕}
 theorem isPullbackColimitPresentation_iff_isSystemColimit {F : EtaleSheafSystem DX Ab.{u + 1}}
     {ι : ∀ i : Iᵒᵖ, (smallEtalePullbackAb (cX.π.app i)).obj (F.obj i) ⟶ 𝓕} :
     IsPullbackColimitPresentation cX 𝓕 F ι ↔
-      IsSystemColimit (fun i => (smallEtalePullbackAb (cX.π.app i)).obj (F.obj i))
+      CategoryTheory.Limits.IsSystemColimit (fun i => (smallEtalePullbackAb (cX.π.app i)).obj (F.obj i))
         (fun {i j} a => (conePullbackComp cX a).inv.app (F.obj j) ≫
           (smallEtalePullbackAb (cX.π.app i)).map (F.map a)) 𝓕 ι := by
-  simp only [IsSystemColimit, IsPullbackColimitPresentation, Category.assoc]
+  simp only [CategoryTheory.Limits.IsSystemColimit, IsPullbackColimitPresentation, Category.assoc]
 
 alias ⟨IsPullbackColimitPresentation.isSystemColimit,
   IsPullbackColimitPresentation.of_isSystemColimit⟩ :=
@@ -144,12 +144,12 @@ the latter applies to it. -/
 theorem isHigherDirectImageColimit_iff_isSystemColimit {F : EtaleSheafSystem DX Ab.{u + 1}}
     {ι : ∀ i : Iᵒᵖ, (smallEtalePullbackAb (cX.π.app i)).obj (F.obj i) ⟶ 𝓕} :
     IsHigherDirectImageColimit γ p cX cS hcS 𝓕 F ι ↔
-      IsSystemColimit (fun i => (smallEtalePullbackAb (cS.π.app i)).obj
+      CategoryTheory.Limits.IsSystemColimit (fun i => (smallEtalePullbackAb (cS.π.app i)).obj
           (((smallEtalePushforwardAb (γ.app i)).rightDerived p).obj (F.obj i)))
         (fun a => higherDirectImageDiagramMap γ p cS F a)
         (((smallEtalePushforwardAb (limitMorphism γ cX cS hcS)).rightDerived p).obj 𝓕)
         (projectionMap γ cX cS hcS p 𝓕 F ι) := by
-  simp only [IsSystemColimit, IsHigherDirectImageColimit, higherDirectImageDiagramMap,
+  simp only [CategoryTheory.Limits.IsSystemColimit, IsHigherDirectImageColimit, higherDirectImageDiagramMap,
     Category.assoc]
 
 alias ⟨IsHigherDirectImageColimit.isSystemColimit, IsHigherDirectImageColimit.of_isSystemColimit⟩ :=

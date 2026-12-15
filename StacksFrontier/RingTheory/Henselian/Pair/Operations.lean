@@ -7,6 +7,7 @@ public import Mathlib.Topology.Connected.Basic
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.Henselian.Pair.Criteria
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -41,7 +42,7 @@ ideal lattice, and `V(I)` is `PrimeSpectrum.zeroLocus (I : Set A)`.
 * [Stacks: Tag 09XD](https://stacks.math.columbia.edu/tag/09XD)
 -/
 
-open Function PrimeSpectrum Topology
+open Function _root_.PrimeSpectrum Topology
 
 universe u v w
 
@@ -321,3 +322,4 @@ theorem isConnected_zeroLocus_add {A : Type u} [CommRing A] (I p : Ideal A)
 end
 
 end
+end Stacks

@@ -43,11 +43,13 @@ No Stacks attribute appears in this file: it states no tag, being the hypothesis
 Mathlib instance.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 universe v u
 
@@ -69,3 +71,4 @@ instance isContinuous_overPullback {X Y : C} (f : X ⟶ Y) [HasPullbacksAlong f]
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

@@ -33,6 +33,7 @@ residue field of the ambient local ring there, which is the point at which the q
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -40,8 +41,9 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Z : Scheme.{u}} [IsIntegral Z] (i : Z ⟶ X) [IsClosedImmersion i]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
 
 /-- **The kernel of the stalk map of a closed immersion from an integral scheme at the generic
 point is the maximal ideal.** The stalk of `Z` there is its function field, so the kernel is a
@@ -77,3 +79,4 @@ noncomputable def residueFieldEquivFunctionField :
 end AlgebraicGeometry
 
 end
+end Stacks

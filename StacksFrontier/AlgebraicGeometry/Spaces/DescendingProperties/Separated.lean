@@ -52,15 +52,17 @@ parameter and so may be chosen in a universe independent of the universe of the 
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Affine morphisms are separated -/
 
@@ -89,13 +91,13 @@ theorem isClosedImmersion_kernelPairToProd_of_isSeparatedOver
     _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (kernelPairToProd B S hS hq)) := by
   have hker : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map (kernelPairToProd B S hS hq)) :=
     (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _).of_isPullback
       (isPullback_kernelPairToProd B S hS hq) hsep
   exact MorphismProperty.of_relative_map
     (P := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda) hker
 
 /-- An algebraic space over `S` is separated over `S` as soon as the morphism of schemes
@@ -104,22 +106,22 @@ closed immersion. -/
 theorem isSeparatedOver_of_isClosedImmersion_kernelPairToProd
     (hF : IsAlgebraicSpace B S hS F) {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
     (hqSurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hqEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hR : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map
         (kernelPairToProd B S hS (hF.diagonal_representable.of_diag q)))) :
     IsSeparatedOver B S hS F := by
   have : MorphismProperty.IsStableUnderBaseChange
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.isStableUnderBaseChange
   have : MorphismProperty.IsLocalAtTarget
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact presheaf_diag_of_kernelPair B S hS _ hF.diagonal_representable
     ((hF.diagonal_representable.of_diag q).isPullback' q) hqSurj hqEtale hR
 
@@ -129,10 +131,10 @@ surjective étale chart `U ⟶ F` is a closed immersion. -/
 theorem isSeparatedOver_iff_isClosedImmersion_kernelPairToProd
     (hF : IsAlgebraicSpace B S hS F) {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ F}
     (hqSurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hqEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q) :
     IsSeparatedOver B S hS F ↔
       _root_.AlgebraicGeometry.IsClosedImmersion
@@ -143,7 +145,7 @@ theorem isSeparatedOver_iff_isClosedImmersion_kernelPairToProd
 
 /-! ### Propagation along the transition morphisms of a descent situation -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Separatedness propagates to later stages.** In the standing situation of Stacks 084R,
 if one stage of the inverse system is separated then so is every later stage, because the
@@ -159,3 +161,4 @@ theorem isAbsolutelySeparated_of_le {I : Type v} [Preorder I] [IsDirected I (· 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

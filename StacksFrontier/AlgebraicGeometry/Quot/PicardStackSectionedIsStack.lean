@@ -44,9 +44,10 @@ category itself uses the pseudofunctoriality of the direct images of Stacks 03LU
 along the section (`AlgebraicGeometry.Space.sectionTransportCoherence`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe w u
 
@@ -78,6 +79,7 @@ theorem conjHom_localForm {Pc : 𝒜 ⥤ 𝒵} {Pd : 𝒵 ⥤ 𝒲} {Pdc : 𝒜 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Sieve
+open scoped _root_.CategoryTheory.Sieve
 
 variable {𝒳 𝒞 : Type*} [Category* 𝒳] [Category* 𝒞]
 
@@ -106,8 +108,9 @@ theorem le_ofArrows_of_isHomLift (p : 𝒳 ⥤ 𝒞) {b : 𝒳} (R : Sieve (p.ob
 end CategoryTheory.Sieve
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism over `g ≫ h` factors through a strongly cartesian morphism over `h` by a morphism
 over `g`. -/
@@ -122,7 +125,7 @@ uniqueness half of Descent, Proposition 023T. -/
 theorem modulePullback_map_injective_of_mem {V : BigFppfOver B S hS}
     {M N : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj V).obj
       ((schemeSpaceFunctor B S hS).obj V).property}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {ι : Type*} {U : ι → BigFppfOver B S hS} (r : ∀ i, U i ⟶ V)
     (hr : Sieve.generate (Presieve.ofArrows U r) ∈ BigFppfOver.topology B S hS V)
     (v w : M ⟶ N)
@@ -173,7 +176,7 @@ theorem restrictPullbackHom_localForm (hc : ModulePushforwardCoherence B S hS)
         (schemeSpaceFunctor_map_comp_base d c) (localForm σ hσ c α) =
       localForm σ hσ (d.comp c) (transportTrivialization (σ := σ) (hσ := hσ) d α) := by
   rw [transportTrivialization_eq_sectionTransportIso]
-  exact Functor.conjHom_localForm _ _ _ _ _ _ _
+  exact CategoryTheory.Functor.conjHom_localForm _ _ _ _ _ _ _
     (ModulePushforwardCoherence.structureModulePullbackIso_symm_of_comp _ _
       (schemeSpaceFunctor_map_comp_base d c))
     (sectionTransportIso_comp σ hσ hc d c) α
@@ -202,13 +205,13 @@ theorem restrictPullbackHom_localForm_congr {Z A : PicardObject s} {m m' : Picar
 
 /-- The structure module of an algebraic space is quasi-coherent. -/
 theorem structureModule_isQuasicoherentOnSite (Z : AlgebraicSpaces B S hS) :
-    (structureModule Z).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (structureModule Z)) :=
   isQuasicoherentOnSite_of_isInvertibleModule _ _ (isInvertibleModule_structureModule Z)
 
 /-- The restriction along the section of the line bundle of an object of the Picard category is
 quasi-coherent. -/
 theorem sectionPullback_isQuasicoherentOnSite (A : PicardObject s) :
-    ((sectionPullback σ hσ A.T).obj A.lineBundle).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((sectionPullback σ hσ A.T).obj A.lineBundle)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
     (isQuasicoherentOnSite_of_isInvertibleModule _ _ A.invertible)
 
@@ -277,7 +280,7 @@ theorem exists_trivialization_of_compatible (hc : ModulePushforwardCoherence B S
     exact restrictPullbackHom_localForm_congr σ hσ (hd i j) (hα i j) e hk₁ hk₂
   have glue := fun {P P' : Modules.{u, u} B S hS (s.baseSpaceAt A.T).obj (s.baseSpaceAt
       A.T).property}
-      (hP : P.IsQuasicoherentOnSite) (hP' : P'.IsQuasicoherentOnSite)
+      (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (hP' : (SheafOfModules.IsQuasicoherentOnSite P'))
       (γ : ∀ i, (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (c i).base.left)).obj P ⟶
         (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (c i).base.left)).obj P')
       (hγ : ModuleHomFamilyCompatible P P'
@@ -315,8 +318,8 @@ attribute [local instance] BigFppfSite.hasPullbacks_schemes in
 026F. -/
 theorem sectionedPicardBasedCategory_isStack
     (ht : SectionTransportCoherence (modulePushforwardCoherence B S hS) σ hσ) :
-    (sectionedPicardBasedCategory (modulePushforwardCoherence B S hS) ht).p.IsStack
-      (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStack (sectionedPicardBasedCategory (modulePushforwardCoherence B S hS) ht).p
+      (BigFppfOver.topology B S hS)) := by
   have hq := picardBasedCategory_isFiberedInGroupoids (modulePushforwardCoherence B S hS) s
   have hlift_eq : ∀ {R R' : BigFppfOver B S hS} {f f' : R ⟶ R'}
       {a b : (picardBasedCategory (modulePushforwardCoherence B S hS) s).obj} (φ : a ⟶ b),
@@ -340,7 +343,7 @@ theorem sectionedPicardBasedCategory_isStack
           ((forgetTrivializationBased _ ht).toFunctor.map c) hc)
         (@IsHomLift.fac' _ _ _ _ (picardBasedCategory _ s).p _ _ _ _ f
           ((forgetTrivializationBased _ ht).toFunctor.map c) hc)⟩
-  refine Functor.isStack_of_faithful_of_isSheaf
+  refine CategoryTheory.Functor.isStack_of_faithful_of_isSheaf
     (sectionedPicardProjection_isFiberedInGroupoids _ ht) hq
     (forgetTrivializationBased (modulePushforwardCoherence B S hS) ht).w
     (picardBasedCategory_isStack s)
@@ -387,7 +390,7 @@ theorem sectionedPicardBasedCategory_isStack
           (z i.2.val i.2.property).toPicardObject)
         (fun i ↦ (c i.2.val i.2.property).toPicardHom) ?_ fun i ↦ ?_
       · exact GrothendieckTopology.superset_covering _
-          (Sieve.le_ofArrows_of_isHomLift (sectionedPicardBasedCategory _ ht).p R
+          (CategoryTheory.Sieve.le_ofArrows_of_isHomLift (sectionedPicardBasedCategory _ ht).p R
             (fun i : (Σ W : BigFppfOver B S hS, {g : W ⟶ _ // R g}) ↦ c i.2.val i.2.property)
             fun W g hg ↦ ⟨⟨W, g, hg⟩, hc g hg⟩) hR
       · refine (ht.transport_comp (c i.2.val i.2.property).toPicardHom e₀ _).symm.trans ?_
@@ -436,7 +439,7 @@ theorem sectionedPicardBasedCategory_isStack
             (hdomx g hg) ≫ g := by
       intro W g hg
       have := hc₀l g hg
-      exact map_eq_eqToHom_comp_of_isHomLift _ g (c₀ g hg)
+      exact CategoryTheory.Functor.map_eq_eqToHom_comp_of_isHomLift _ g (c₀ g hg)
     have hov : ∀ i j : (Σ W : BigFppfOver B S hS,
         {g : W ⟶ (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.obj A₀ // R g}),
         ∃ (Qij : (sectionedPicardBasedCategory (modulePushforwardCoherence B S hS) ht).obj)
@@ -528,7 +531,7 @@ theorem sectionedPicardBasedCategory_isStack
         (x i.2.val i.2.property).toPicardObject)
       (fun i ↦ c₀ i.2.val i.2.property)
       (GrothendieckTopology.superset_covering _
-        (Sieve.le_ofArrows_of_isHomLift
+        (CategoryTheory.Sieve.le_ofArrows_of_isHomLift
             (picardBasedCategory (modulePushforwardCoherence B S hS) s).p R
           (fun i : (Σ W : BigFppfOver B S hS,
               {g : W ⟶ (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.obj A₀ // R g})
@@ -551,10 +554,10 @@ the statement carries no hypothesis beyond the section. -/
 (Sch/S)_fppf, for any section sigma of f"]
 theorem sectionedPicardCFG_isStackInGroupoids (s : PicardSituation B S hS) (σ : s.base ⟶ s.X)
     (hσ : σ ≫ s.f = 𝟙 s.base) :
-    (sectionedPicardCFG (modulePushforwardCoherence B S hS)
-      (sectionTransportCoherence _ σ hσ)).val.p.IsStackInGroupoids.{w}
-        (BigFppfOver.topology B S hS) :=
-  Functor.IsStack.isStackInGroupoids (sectionedPicardBasedCategory_isStack _)
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (sectionedPicardCFG (modulePushforwardCoherence B S hS)
+      (sectionTransportCoherence _ σ hσ)).val.p
+        (BigFppfOver.topology B S hS)) :=
+  CategoryTheory.Functor.IsStack.isStackInGroupoids (sectionedPicardBasedCategory_isStack _)
     (sectionedPicardProjection_isFiberedInGroupoids _ _)
 
 end Assembly
@@ -562,3 +565,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

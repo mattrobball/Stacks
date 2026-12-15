@@ -63,7 +63,7 @@ place of `Stacks.Cohomology.DerivedSectionsLeray.sectionsOverOpen`, so that ever
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit derivedPushforwardCompIso)
 open Stacks.Cohomology.DerivedPushforwardComposition

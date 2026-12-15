@@ -25,9 +25,10 @@ pseudo-coherent and has pseudo-coherent twisted cohomology, and `Hʲ(X, Z(d)) = 
 * `AlgebraicGeometry.ProjectiveSpacePseudoCoherent.exists_distTriang_isZero_homology_testFunctor`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open Stacks.AlgebraicGeometry.ProjTwistFunctor
 open scoped ZeroObject
@@ -38,9 +39,10 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.ProjectiveSpacePseudoCoherent
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-coherent module placed in degree zero lies in `D_QCoh(𝒪_X)`. -/
-theorem derivedCategoryB_isQuasicoherent_singleFunctor (X : Scheme.{u}) (M : X.Modules)
+theorem derivedCategoryB_isQuasicoherent_singleFunctor (X : AlgebraicGeometry.Scheme.{u}) (M : X.Modules)
     (hM : M.IsQuasicoherent) :
     DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)
@@ -60,9 +62,9 @@ theorem derivedCategoryB_isQuasicoherent_singleFunctor (X : Scheme.{u}) (M : X.M
 variable (A : Type u) [CommRing A] (n : ℕ)
 
 /-- `D_QCoh(𝒪_X)` as a property of the objects of `D(𝒪_X)`. -/
-abbrev quasicoherentObject : ObjectProperty (DerivedCategory (Proj (polyGrading A n)).Modules) :=
-  DerivedCategoryB.derivedCategoryB (A := (Proj (polyGrading A n)).Modules)
-    (SheafOfModules.isQuasicoherent (Proj (polyGrading A n)).ringCatSheaf)
+abbrev quasicoherentObject : ObjectProperty (DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules) :=
+  DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Proj (polyGrading A n)).Modules)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Proj (polyGrading A n)).ringCatSheaf)
 
 /-- `D_QCoh(𝒪_X)` is closed under isomorphisms. -/
 instance : (quasicoherentObject A n).IsClosedUnderIsomorphisms :=
@@ -75,7 +77,7 @@ instance : (quasicoherentObject A n).IsTriangulated :=
     (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre _)
 
 /-- Objects whose twisted cohomology `RΓ(X, Y(d))`, `0 ≤ d ≤ n`, is pseudo-coherent. -/
-def testPseudoCoherent : ObjectProperty (DerivedCategory (Proj (polyGrading A n)).Modules) :=
+def testPseudoCoherent : ObjectProperty (DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules) :=
   fun Y => ∀ d : Fin (n + 1),
     StacksDraft.PseudoCoherence.IsPseudoCoherent ((testFunctor A n d).obj Y)
 
@@ -96,18 +98,18 @@ instance : (testPseudoCoherent A n).IsTriangulated where
       ((testFunctor A n d).map_distinguished T hT) (h₁ d) (h₃ d)
 
 /-- **The cells**: quasi-coherent, pseudo-coherent, with pseudo-coherent twisted cohomology. -/
-abbrev cellProperty : ObjectProperty (DerivedCategory (Proj (polyGrading A n)).Modules) :=
-  quasicoherentObject A n ⊓ ((Proj (polyGrading A n)).isPseudoCoherentObject ⊓
+abbrev cellProperty : ObjectProperty (DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules) :=
+  quasicoherentObject A n ⊓ ((AlgebraicGeometry.Scheme.isPseudoCoherentObject (AlgebraicGeometry.Proj (polyGrading A n))) ⊓
     testPseudoCoherent A n)
 
 /-- Pseudo-coherent objects with pseudo-coherent twisted cohomology are closed under
 isomorphisms. -/
-instance : ((Proj (polyGrading A n)).isPseudoCoherentObject ⊓
+instance : ((AlgebraicGeometry.Scheme.isPseudoCoherentObject (AlgebraicGeometry.Proj (polyGrading A n))) ⊓
     testPseudoCoherent A n).IsClosedUnderIsomorphisms := inferInstance
 
 /-- Pseudo-coherent objects with pseudo-coherent twisted cohomology form a triangulated
 subcategory. -/
-instance : ((Proj (polyGrading A n)).isPseudoCoherentObject ⊓
+instance : ((AlgebraicGeometry.Scheme.isPseudoCoherentObject (AlgebraicGeometry.Proj (polyGrading A n))) ⊓
     testPseudoCoherent A n).IsTriangulated := inferInstance
 
 /-- The cells are closed under isomorphisms. -/
@@ -124,14 +126,14 @@ theorem quasicoherentObject_testObject (k : ℤ) : quasicoherentObject A n (test
 
 /-- The test object `𝒪_X(-k)[0]` is pseudo-coherent. -/
 theorem isPseudoCoherentObject_testObject (k : ℤ) :
-    (Proj (polyGrading A n)).isPseudoCoherentObject (testObject A n k) := by
-  refine (Proj (polyGrading A n)).isPseudoCoherentObject.prop_of_iso (testObjectIso A n k).symm ?_
+    (AlgebraicGeometry.Scheme.isPseudoCoherentObject (AlgebraicGeometry.Proj (polyGrading A n)) (testObject A n k)) := by
+  refine (AlgebraicGeometry.Scheme.isPseudoCoherentObject (AlgebraicGeometry.Proj (polyGrading A n))).prop_of_iso (testObjectIso A n k).symm ?_
   have := Stacks.AlgebraicGeometry.ProjTwistRank.isFiniteLocallyFreeOfRank_twistingSheaf A n (-k)
   exact (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent'
-    (X := (Proj (polyGrading A n)).toRingedSpace) _).1
+    (X := (AlgebraicGeometry.Proj (polyGrading A n)).toRingedSpace) _).1
     (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_of_isPerfect
-      (X := (Proj (polyGrading A n)).toRingedSpace) _
-    (isPerfect_singleFunctor_of_isFiniteLocallyFree (Proj (polyGrading A n))
+      (X := (AlgebraicGeometry.Proj (polyGrading A n)).toRingedSpace) _
+    (isPerfect_singleFunctor_of_isFiniteLocallyFree (AlgebraicGeometry.Proj (polyGrading A n))
       (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (-k))
       (SheafOfModules.IsFiniteLocallyFree.toFiniteLocallyFree.{u, u, u} _
         (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
@@ -151,9 +153,9 @@ theorem cellProperty_testObject (k : Fin (n + 1)) : cellProperty A n (testObject
 for every `m` there is a distinguished triangle `Y ⟶ K ⟶ Z ⟶ Y[1]` with `Y` a cell and
 `Hʲ(X, Z(d)) = 0` for `0 ≤ d ≤ n` and `j ≥ m`. -/
 theorem exists_distTriang_isZero_homology_testFunctor
-    (K : DerivedCategory (Proj (polyGrading A n)).Modules) (hK : testPseudoCoherent A n K)
+    (K : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules) (hK : testPseudoCoherent A n K)
     (m : ℤ) :
-    ∃ (Y Z : DerivedCategory (Proj (polyGrading A n)).Modules) (α : Y ⟶ K) (β : K ⟶ Z)
+    ∃ (Y Z : DerivedCategory (AlgebraicGeometry.Proj (polyGrading A n)).Modules) (α : Y ⟶ K) (β : K ⟶ Z)
       (γ : Z ⟶ Y⟦(1 : ℤ)⟧), Triangle.mk α β γ ∈ distTriang _ ∧ cellProperty A n Y ∧
       ∀ (d : Fin (n + 1)) (j : ℤ), m ≤ j →
         IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).obj
@@ -172,3 +174,4 @@ theorem exists_distTriang_isZero_homology_testFunctor
 end AlgebraicGeometry.ProjectiveSpacePseudoCoherent
 
 end
+end Stacks

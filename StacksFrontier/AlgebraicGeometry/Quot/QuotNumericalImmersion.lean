@@ -34,15 +34,17 @@ full subcategories of `Coh_{X/B}`.
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -56,7 +58,7 @@ theorem relative_closedImmersion_flat_quotCondition_ι_of_isFlatClosedCondition
     (hQ : ∀ {A' A : CoherentObject D.toCoherentSituation}, CoherentHom A' A → Q A → Q A')
     (h : CoherentSituation.IsFlatClosedCondition D.toCoherentSituation Q) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (D.quotCondition Q hQ).ι :=
   D.relative_closedImmersion_flat_quotCondition_ι hQ
     (CoherentSituation.isFlatClosedCondition_iff_isCutOutOnTestSchemes.1 h)
@@ -70,7 +72,7 @@ theorem relative_openImmersion_closedImmersion_quotCondition_ι_of_isOpenAndClos
     (h : CoherentSituation.IsOpenAndClosedCondition D.toCoherentSituation Q) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (D.quotCondition Q hQ).ι :=
   D.relative_openImmersion_closedImmersion_quotCondition_ι hQ
     (CoherentSituation.isOpenAndClosedCondition_iff_isCutOutOnTestSchemes.1 h)
@@ -80,3 +82,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -59,6 +59,7 @@ It is the source's.
 * [Stacks Project, Tag 08GH](https://stacks.math.columbia.edu/tag/08GH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -69,15 +70,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Pseudo-coherence descends along a finite-order thickening of schemes, read on represented
 algebraic spaces.** Let `q : T' ⟶ T` be a morphism of the big fppf site whose underlying morphism
@@ -176,3 +178,5 @@ theorem isPseudoCoherent_of_derivedPullback_of_isFiniteOrderThickening
       ((smallEtaleDerivedPullbackData B S hS).triangle hsq).app K')
 
 end AlgebraicGeometry.Space
+end
+end Stacks

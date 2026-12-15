@@ -50,17 +50,19 @@ This file records both halves in one statement, in the namespace
 * [Stacks Project, Tag 0GHC](https://stacks.math.columbia.edu/tag/0GHC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GHB, corrected.** In the situation of Stacks 0GH8, over a locally Noetherian scheme
 `S`:
@@ -82,7 +84,7 @@ from the existence half of Stacks 0GI3 and its injectivity from the uniqueness o
 Situation 0GH8 (part 2, over any nonempty S); it holds for the solutions whose open subspace U \
 is the complement X ∖ T, the reading of condition (2) the source's proof uses (part 1)"]
 theorem nonempty_iso_morOnLocallyNoetherian_of_solution_and_not_forall
-    (hSN : IsLocallyNoetherian S) :
+    (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     (∀ (c : ContractionSituation B S hS) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
         (s : Solution c X), s.U = Space.openSubspaceOfPoints B S hS X s.Tᶜ →
           Nonempty (contractionFunctor c ≅ morOnLocallyNoetherian B S hS X)) ∧
@@ -96,3 +98,4 @@ theorem nonempty_iso_morOnLocallyNoetherian_of_solution_and_not_forall
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

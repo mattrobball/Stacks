@@ -142,7 +142,7 @@ instance smooth_fibrePower_hom [Smooth X.hom] (n : ℕ) :
 
 /-- The fibre power of a geometrically irreducible, universally open `S`-scheme over an
 irreducible base is irreducible. -/
-theorem irreducibleSpace_fibrePower [GeometricallyIrreducible X.hom] [UniversallyOpen X.hom]
+theorem irreducibleSpace_fibrePower [AlgebraicGeometry.GeometricallyIrreducible X.hom] [UniversallyOpen X.hom]
     [IrreducibleSpace S] (n : ℕ) : IrreducibleSpace (∏ᶜ fun _ : Fin n => X).left := by
   induction n with
   | zero =>
@@ -160,11 +160,11 @@ theorem irreducibleSpace_fibrePower [GeometricallyIrreducible X.hom] [Universall
 It is reduced because it is smooth over a field, and irreducible because each factor is
 geometrically irreducible. -/
 theorem isIntegral_fibrePower {k : Type u} [Field k] (X : Over (Spec (.of k)))
-    [Smooth X.hom] [GeometricallyIrreducible X.hom] (n : ℕ) :
-    IsIntegral (∏ᶜ fun _ : Fin n => X).left := by
+    [Smooth X.hom] [AlgebraicGeometry.GeometricallyIrreducible X.hom] (n : ℕ) :
+    AlgebraicGeometry.IsIntegral (∏ᶜ fun _ : Fin n => X).left := by
   have := irreducibleSpace_fibrePower X n
-  have := geometricallyReduced_of_smooth (∏ᶜ fun _ : Fin n => X).hom
-  have : IsReduced (∏ᶜ fun _ : Fin n => X).left :=
+  have := AlgebraicGeometry.geometricallyReduced_of_smooth (∏ᶜ fun _ : Fin n => X).hom
+  have : AlgebraicGeometry.IsReduced (∏ᶜ fun _ : Fin n => X).left :=
     GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian (∏ᶜ fun _ : Fin n => X).hom
   exact (isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨‹_›, ‹_›⟩
 
@@ -190,7 +190,7 @@ theorem exists_isClosed_singleton_ne {k : Type u} [Field k] {Y : Scheme.{u}}
     exact (huniv (Set.mem_univ a)).trans (huniv (Set.mem_univ b)).symm
   have : DiscreteTopology Y := ⟨Subsingleton.elim _ _⟩
   have : Nonempty Y := ⟨x⟩
-  have hdim := topologicalKrullDimAt_eq_one_of_smoothOfRelativeDimension_one f x
+  have hdim := AlgebraicGeometry.topologicalKrullDimAt_eq_one_of_smoothOfRelativeDimension_one f x
   have hle := topologicalKrullDimAt_le_topologicalKrullDim (X := Y) x
   rw [hdim, topologicalKrullDim_eq_zero_of_discreteTopology_nonempty] at hle
   exact absurd hle (by decide)
@@ -380,17 +380,17 @@ discharged here: the degree, finiteness and invariance of `π`, the
 integrality of `Xⁿ`, and the faithfulness of the permutation action. -/
 theorem pullbackPicardClass_normInvertible_symmetricPowerMap {k : Type u} [Field k]
     [IsAlgClosed k] {X : Over (Spec (.of k))} [SmoothOfRelativeDimension 1 X.hom]
-    [IsSeparated X.hom] [GeometricallyIrreducible X.hom] {H : ℕ → Over (Spec (.of k))}
+    [IsSeparated X.hom] [AlgebraicGeometry.GeometricallyIrreducible X.hom] {H : ℕ → Over (Spec (.of k))}
     (hH : ∀ d, RepresentsHilbertFunctorOfRank X (H d) d) (n : ℕ) (i₀ : Fin n)
     (M : SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace))
-    (hM : IsInvertible X.left.presheaf X.left.ringCatIsSheaf M)
+    (hM : IsInvertible X.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X.left) M)
     (L : Fin n → SheafOfModules.{u}
       (structureSheafRing (∏ᶜ fun _ : Fin n => X).left.toRingedSpace))
     (hL : ∀ i, IsInvertible (∏ᶜ fun _ : Fin n => X).left.presheaf
-      (∏ᶜ fun _ : Fin n => X).left.ringCatIsSheaf (L i))
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => X).left) (L i))
     (hpull : ∀ i, pullbackPicardClass (Pi.π (fun _ : Fin n => X) i).left M hM =
       picardClass (∏ᶜ fun _ : Fin n => X).left.presheaf
-        (∏ᶜ fun _ : Fin n => X).left.ringCatIsSheaf (L i) (hL i)) :
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => X).left) (L i) (hL i)) :
     pullbackPicardClass (symmetricPowerMap hH n).left
         (Stacks.Divisors.normInvertible (symmetricPowerMap hH n).left
           (Stacks.Divisors.finiteLocallyFreeNormOfRank (symmetricPowerMap hH n).left n !
@@ -400,7 +400,7 @@ theorem pullbackPicardClass_normInvertible_symmetricPowerMap {k : Type u} [Field
           (Stacks.Divisors.hasTrivializingTargetCover_of_isFinite_of_isInvertible
             (symmetricPowerMap hH n).left (L i₀) (hL i₀))) =
       (n - 1)! • ∑ i, picardClass (∏ᶜ fun _ : Fin n => X).left.presheaf
-        (∏ᶜ fun _ : Fin n => X).left.ringCatIsSheaf (L i) (hL i) := by
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (∏ᶜ fun _ : Fin n => X).left) (L i) (hL i) := by
   have := SmoothOfRelativeDimension.smooth 1 X.hom
   have := Stacks.Scheme.isIntegral_fibrePower X n
   have : Nonempty X.left := X.hom.surjective.nonempty

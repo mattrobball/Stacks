@@ -21,6 +21,7 @@ scheme are perfect.
   `Mₙ` is perfect.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -29,11 +30,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -59,3 +61,5 @@ theorem ringIsPerfect_stageTensorSectionsTarget
 end FlatSheafExistenceSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

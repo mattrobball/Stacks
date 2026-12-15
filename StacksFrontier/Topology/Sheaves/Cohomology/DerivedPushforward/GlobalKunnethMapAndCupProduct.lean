@@ -133,7 +133,7 @@ global sections, which are data here.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula (uncurry_map_id_left uncurry_map_id_right)
 open Stacks.Cohomology.DerivedRelativeCupProduct
@@ -418,7 +418,7 @@ private theorem cupProduct_pullback_class (hπ : CupProductPullbackCompatible κ
               (pullbackTensorComparisonApp p 𝒢 ℱ) =
       (Functor.uncurry.obj (tensorBase S)).map ((ξ ≫ π 𝒢) ×ₘ π ℱ) ≫
         cupProductOverBase κW ((derivedPullback p).obj 𝒢) ((derivedPullback p).obj ℱ) := by
-  rw [← hπ 𝒢 ℱ, bifunctor_map_comp_left (Functor.uncurry.obj (tensorBase S)) ξ (π 𝒢) (π ℱ),
+  rw [← hπ 𝒢 ℱ, CategoryTheory.bifunctor_map_comp_left (Functor.uncurry.obj (tensorBase S)) ξ (π 𝒢) (π ℱ),
     uncurry_map_id_right (tensorBase S) ξ ((sectionsOverBase a).obj ℱ)]
   simp only [Category.assoc]
 

@@ -200,7 +200,7 @@ theorem schemePullbackClass_ι_of_le {U W : Y.Opens} (e : U ≤ W) (y : ofScheme
 /-- **`Pic(Y) → ∏ᵢ Pic(U i)` is surjective for a finite pairwise disjoint open cover `U` of
 `Y`.** -/
 theorem surjective_schemePullbackClass_pi_of_pairwise_disjoint {ι : Type*} [Finite ι]
-    (U : ι → Y.Opens) (hcover : IsOpenCover U) (hdisj : Pairwise (Function.onFun Disjoint U)) :
+    (U : ι → Y.Opens) (hcover : IsOpenCover U) (hdisj : _root_.Pairwise (Function.onFun Disjoint U)) :
     Function.Surjective
       (fun x : ofScheme Y ↦ fun i ↦ schemePullbackClassHom (U i).ι x) := by
   classical
@@ -230,7 +230,7 @@ theorem surjective_schemePullbackClass_pi_of_pairwise_disjoint {ι : Type*} [Fin
 /-- **`Pic(Y) ≃ ∏ᵢ Pic(U i)` for a finite pairwise disjoint open cover `U` of `Y`**, the map
 being pullback along the inclusions. -/
 theorem bijective_schemePullbackClass_pi_of_pairwise_disjoint {ι : Type*} [Finite ι]
-    (U : ι → Y.Opens) (hcover : IsOpenCover U) (hdisj : Pairwise (Function.onFun Disjoint U)) :
+    (U : ι → Y.Opens) (hcover : IsOpenCover U) (hdisj : _root_.Pairwise (Function.onFun Disjoint U)) :
     Function.Bijective
       (fun x : ofScheme Y ↦ fun i ↦ schemePullbackClassHom (U i).ι x) :=
   ⟨injective_schemePullbackClass_pi_of_pairwise_disjoint U hcover hdisj,
@@ -245,14 +245,14 @@ open Stacks.Picard (ofScheme schemePullbackClassHom zmodTorsionRestrictPi)
 attribute [local instance] AddSubgroup.torsionBy.zmodModule
 
 /-- The `ℓ`-torsion of an abelian group is a free `F_ℓ`-module. -/
-private instance free_zmod_torsionBy (A : Type*) [AddCommGroup A] (ℓ : ℕ) [Fact ℓ.Prime] :
+private instance _root_.Stacks.AlgebraicGeometry.free_zmod_torsionBy (A : Type*) [AddCommGroup A] (ℓ : ℕ) [Fact ℓ.Prime] :
     Module.Free (ZMod ℓ) (AddSubgroup.torsionBy A (ℓ : ℤ)) :=
   Module.Free.of_divisionRing _ _
 
 /-- **`Pic(Y)[ℓ] → ∏ᵢ Pic(U i)[ℓ]` is bijective** for a finite pairwise disjoint open cover `U`
 of `Y`. -/
-theorem bijective_zmodTorsionRestrictPi_picard {Y : Scheme.{u}} {ι : Type*} [Finite ι]
-    (U : ι → Y.Opens) (hcover : IsOpenCover U) (hdisj : Pairwise (Function.onFun Disjoint U))
+theorem _root_.Stacks.AlgebraicGeometry.bijective_zmodTorsionRestrictPi_picard {Y : Scheme.{u}} {ι : Type*} [Finite ι]
+    (U : ι → Y.Opens) (hcover : IsOpenCover U) (hdisj : _root_.Pairwise (Function.onFun Disjoint U))
     (ℓ : ℕ) :
     Function.Bijective (zmodTorsionRestrictPi (A := ofScheme Y)
       (B := fun i ↦ ofScheme (U i).toScheme) (fun i ↦ schemePullbackClassHom (U i).ι) ℓ) := by
@@ -270,27 +270,27 @@ theorem bijective_zmodTorsionRestrictPi_picard {Y : Scheme.{u}} {ι : Type*} [Fi
 
 /-- **`dim_{F_ℓ} Pic(Y)[ℓ] = ∑ᵢ dim_{F_ℓ} Pic(U i)[ℓ]`**, as cardinals, for a finite pairwise
 disjoint open cover `U` of a scheme `Y` and a prime `ℓ`. -/
-theorem rank_picardTorsion_eq_sum_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type u} [Finite ι]
-    (U : ι → Y.Opens) (hcover : IsOpenCover U) (hdisj : Pairwise (Function.onFun Disjoint U))
+theorem _root_.Stacks.AlgebraicGeometry.rank_picardTorsion_eq_sum_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type u} [Finite ι]
+    (U : ι → Y.Opens) (hcover : IsOpenCover U) (hdisj : _root_.Pairwise (Function.onFun Disjoint U))
     (ℓ : ℕ) [Fact ℓ.Prime] :
     Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y) (ℓ : ℤ)) =
       Cardinal.sum fun i ↦
         Module.rank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme (U i).toScheme) (ℓ : ℤ)) := by
-  rw [(LinearEquiv.ofBijective _ (bijective_zmodTorsionRestrictPi_picard U hcover hdisj ℓ)).rank_eq]
+  rw [(LinearEquiv.ofBijective _ (Stacks.AlgebraicGeometry.bijective_zmodTorsionRestrictPi_picard U hcover hdisj ℓ)).rank_eq]
   exact rank_pi
 
 /-- **`dim_{F_ℓ} Pic(Y)[ℓ] = ∑ᵢ dim_{F_ℓ} Pic(U i)[ℓ]`** for a finite pairwise disjoint open
 cover `U` of a scheme `Y` and a prime `ℓ`, the `ℓ`-torsion of each `Pic(U i)` being
 finite-dimensional. -/
-theorem finrank_picardTorsion_eq_sum_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type*}
+theorem _root_.Stacks.AlgebraicGeometry.finrank_picardTorsion_eq_sum_of_pairwise_disjoint {Y : Scheme.{u}} {ι : Type*}
     [Fintype ι] (U : ι → Y.Opens) (hcover : IsOpenCover U)
-    (hdisj : Pairwise (Function.onFun Disjoint U)) (ℓ : ℕ) [Fact ℓ.Prime]
+    (hdisj : _root_.Pairwise (Function.onFun Disjoint U)) (ℓ : ℕ) [Fact ℓ.Prime]
     (hfin : ∀ i, FiniteDimensional (ZMod ℓ)
       (AddSubgroup.torsionBy (ofScheme (U i).toScheme) (ℓ : ℤ))) :
     Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme Y) (ℓ : ℤ)) =
       ∑ i, Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme (U i).toScheme) (ℓ : ℤ)) := by
   rw [(LinearEquiv.ofBijective _
-    (bijective_zmodTorsionRestrictPi_picard U hcover hdisj ℓ)).finrank_eq]
+    (Stacks.AlgebraicGeometry.bijective_zmodTorsionRestrictPi_picard U hcover hdisj ℓ)).finrank_eq]
   exact Module.finrank_pi_fintype _
 
 end AlgebraicGeometry

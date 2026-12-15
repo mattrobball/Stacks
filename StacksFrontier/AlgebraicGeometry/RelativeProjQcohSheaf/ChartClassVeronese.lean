@@ -120,7 +120,7 @@ morphism as an argument; `top_le_preimage_image_top` supplies one.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry Stacks.RingedSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 
 universe u
@@ -161,11 +161,11 @@ theorem sectionHom_restrict (χ : Twisting f A d L) (i : ℤ)
     {W W' : (Opens X.toRingedSpace.carrier)ᵒᵖ} (h : W ⟶ W')
     (a : (A.piece (i * d)).val.obj W) :
     χ.sectionHom i W' ((A.piece (i * d)).val.restrictₛₗ h a)
-      = ((laurent L).piece i).val.restrictₛₗ ((opensMap (ringedSpaceHom f)).op.map h)
+      = ((laurent L).piece i).val.restrictₛₗ ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.map h)
           (χ.sectionHom i W a) := by
   rw [sectionHom_apply, sectionHom_apply, ← pullbackUnit_restrict]
   exact PresheafOfModules.restrictₛₗ_naturality_apply (χ.app i).val
-    ((opensMap (ringedSpaceHom f)).op.map h) _
+    ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.map h) _
 
 section BaseChange
 
@@ -181,7 +181,7 @@ the type a map `ψ` for the base-changed algebra consumes is what keeps the goal
 type-correct. See the implementation notes. -/
 def baseUnit (m : ℤ) (W : (Opens S.toRingedSpace.carrier)ᵒᵖ)
     (a : (A.piece m).val.obj W) :
-    ((baseAlgebra g A).piece m).val.obj ((opensMap (ringedSpaceHom g)).op.obj W) :=
+    ((baseAlgebra g A).piece m).val.obj ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj W) :=
   pullbackUnit (ringedSpaceHom g) (A.piece m) W a
 
 /-- `Twisting.baseUnit` is the pullback-unit image, by definition. -/
@@ -200,14 +200,14 @@ contraction of an iterated pullback: the unit for `g ≫ f'` is the unit for `f'
 theorem baseChangeUp_sectionHom (χ : Twisting f' (baseAlgebra g A) d L) (i : ℤ)
     (W : (Opens S.toRingedSpace.carrier)ᵒᵖ) (a : (A.piece (i * d)).val.obj W) :
     (χ.baseChangeUp g f' A d).sectionHom i W a =
-      χ.sectionHom i ((opensMap (ringedSpaceHom g)).op.obj W)
+      χ.sectionHom i ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj W)
         (baseUnit g A (i * d) W a) :=
   congrArg
     (fun z : ((pullbackFunctor (ringedSpaceHom f')).obj
         ((baseAlgebra g A).piece (i * d))).val.obj
-          ((opensMap (ringedSpaceHom f')).op.obj ((opensMap (ringedSpaceHom g)).op.obj W)) =>
+          ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f')).op.obj ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj W)) =>
       (χ.app i).val.app
-        ((opensMap (ringedSpaceHom f')).op.obj ((opensMap (ringedSpaceHom g)).op.obj W)) z)
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f')).op.obj ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj W)) z)
     (Stacks.PullbackCompMonoidal.comparison_pullbackUnit (ringedSpaceHom g) (ringedSpaceHom f')
       (A.piece (i * d)) W a)
 
@@ -245,7 +245,7 @@ implementation notes. -/
 def restrictUnit (n : ℤ) (W : Opens S.toRingedSpace.carrier)
     (a : ((situationAlgebra A).piece n).val.obj (op W)) :
     ((situationAlgebra (A.restrict f)).piece n).val.obj
-      (op ((opensMap (ringedSpaceHom f)).obj W)) :=
+      (op ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).obj W)) :=
   ((restrictUnitalHom A f).app n).val.app (op W) a
 
 /-- `restrictUnit` is the unit image of `...RelativeProjQcohSheaf.restrictUnitalHom`, by
@@ -264,7 +264,7 @@ This is the defining property of an adjoint transpose,
 theorem restrictPullbackUnitalHom_app_baseUnit (n : ℤ) (W : Opens S.toRingedSpace.carrier)
     (a : ((situationAlgebra A).piece n).val.obj (op W)) :
     ((restrictPullbackUnitalHom A f).app n).val.app
-        ((opensMap (ringedSpaceHom f)).op.obj (op W))
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op W))
         (Twisting.baseUnit f (situationAlgebra A) n (op W) a)
       = restrictUnit A f n W a :=
   Stacks.RingedSpace.transposeApp_pullbackUnit (ringedSpaceHom f) (restrictUnitalHom A f) n W a
@@ -282,7 +282,7 @@ theorem unitalHomInverse_restrictPullbackUnitalHom_app (n : ℤ)
     (a : ((situationAlgebra A).piece n).val.obj (op W)) :
     ((unitalHomInverse (restrictPullbackUnitalHom A f)
           (isIso_restrictPullbackUnitalHom_app_forall A f)).app n).val.app
-        ((opensMap (ringedSpaceHom f)).op.obj (op W))
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op W))
         (restrictUnit A f n W a)
       = Twisting.baseUnit f (situationAlgebra A) n (op W) a := by
   rw [← restrictPullbackUnitalHom_app_baseUnit A f n W a, unitalHomInverse_app]
@@ -298,7 +298,7 @@ theorem restrictUnit_restrict (n : ℤ) {W W₂ : Opens S.toRingedSpace.carrier}
     (h : (op W : (Opens S.toRingedSpace.carrier)ᵒᵖ) ⟶ op W₂)
     (a : ((situationAlgebra A).piece n).val.obj (op W)) :
     ((situationAlgebra (A.restrict f)).piece n).val.restrictₛₗ
-        ((opensMap (ringedSpaceHom f)).op.map h) (restrictUnit A f n W a)
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.map h) (restrictUnit A f n W a)
       = restrictUnit A f n W₂ (((situationAlgebra A).piece n).val.restrictₛₗ h a) :=
   (PresheafOfModules.restrictₛₗ_naturality_apply ((restrictUnitalHom A f).app n).val h a).symm
 
@@ -312,7 +312,7 @@ Both maps involved are restriction maps of `𝒜` between its sections over `f '
 itself, and the category of opens is thin. The equality of opens is an argument rather than a
 rewrite; see the implementation notes. -/
 theorem restrictUnit_image_top (n : ℤ)
-    (hpre : (opensMap (ringedSpaceHom f)).obj (f ''ᵁ (⊤ : Opens X.toRingedSpace.carrier))
+    (hpre : (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).obj (f ''ᵁ (⊤ : Opens X.toRingedSpace.carrier))
       = (⊤ : Opens X.toRingedSpace.carrier))
     (a : ((situationAlgebra A).piece n).val.obj
       (op (f ''ᵁ (⊤ : Opens X.toRingedSpace.carrier)))) :
@@ -328,7 +328,7 @@ end Restrict
 
 /-- The preimage of the image of `⊤` under an open immersion `V.ι` is `⊤`. -/
 private theorem preimage_image_top_eq {S : Scheme.{u}} (V : S.Opens) :
-    (opensMap (ringedSpaceHom V.ι)).obj (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier))
+    (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom V.ι)).obj (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier))
       = (⊤ : Opens V.toScheme.toRingedSpace.carrier) :=
   V.ι.preimage_image_eq _
 
@@ -358,16 +358,16 @@ theorem chartTwisting_sectionHom (ψ : Twisting (gV ≫ V.ι) (situationAlgebra 
           (unitalHomInverse (restrictPullbackUnitalHom A V.ι)
             (isIso_restrictPullbackUnitalHom_app_forall A V.ι))
           (ψ.baseChangeDown V.ι gV (situationAlgebra A) k)).sectionHom n
-        (op ((opensMap (ringedSpaceHom V.ι)).obj W))
+        (op ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom V.ι)).obj W))
         (restrictUnit A V.ι (n * k) W a)
       = ψ.sectionHom n (op W) a :=
   (Twisting.algebraTransport_sectionHom _ (ψ.baseChangeDown V.ι gV (situationAlgebra A) k) n
-        (op ((opensMap (ringedSpaceHom V.ι)).obj W)) (restrictUnit A V.ι (n * k) W a)).trans
+        (op ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom V.ι)).obj W)) (restrictUnit A V.ι (n * k) W a)).trans
     ((congrArg
           (fun z : ((baseAlgebra V.ι (situationAlgebra A)).piece (n * k)).val.obj
-              (op ((opensMap (ringedSpaceHom V.ι)).obj W)) =>
+              (op ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom V.ι)).obj W)) =>
             (ψ.baseChangeDown V.ι gV (situationAlgebra A) k).sectionHom n
-              (op ((opensMap (ringedSpaceHom V.ι)).obj W)) z)
+              (op ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom V.ι)).obj W)) z)
           (unitalHomInverse_restrictPullbackUnitalHom_app A V.ι (n * k) W a)).trans
       ((Twisting.baseChangeUp_sectionHom V.ι gV (situationAlgebra A) k
             (ψ.baseChangeDown V.ι gV (situationAlgebra A) k) n (op W) a).symm.trans
@@ -387,7 +387,7 @@ and `top_le_preimage_image_top` supplies one. -/
 theorem chartTwisting_globalSectionHom (ψ : Twisting (gV ≫ V.ι) (situationAlgebra A) k L) (n : ℤ)
     (a : ((situationAlgebra (A.restrict V.ι)).piece (n * k)).val.obj
       (op (⊤ : Opens V.toScheme.toRingedSpace.carrier)))
-    (e : (op ((opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
+    (e : (op ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
             (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier)))
           : (Opens T.toRingedSpace.carrier)ᵒᵖ) ⟶ op (⊤ : Opens T.toRingedSpace.carrier)) :
     (Twisting.algebraTransport
@@ -425,7 +425,7 @@ transposed map over the open `V.ι ''ᵁ ⊤`, read through the comparison `L ^�
 theorem veroneseSections_chartTwisting
     (ψ : Twisting (gV ≫ V.ι) (situationAlgebra A) (k : ℤ) L) (n : ℕ)
     (a : (A.restrict V.ι).grading (⊤ : V.toScheme.Opens) (n * k))
-    (e : (op ((opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
+    (e : (op ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
             (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier)))
           : (Opens T.toRingedSpace.carrier)ᵒᵖ) ⟶ op (⊤ : Opens T.toRingedSpace.carrier)) :
     (veroneseSections (Twisting.algebraTransport
@@ -447,14 +447,14 @@ restriction morphism that `chartTwisting_globalSectionHom` and
 `veroneseSections_chartTwisting` take as an argument. -/
 theorem top_le_preimage_image_top :
     (⊤ : Opens T.toRingedSpace.carrier) ≤
-      (opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
+      (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
         (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier)) := by
   have hpre := preimage_image_top_eq V
   refine le_of_eq ?_
-  rw [show (opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
+  rw [show (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
         (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier))
-      = (opensMap (ringedSpaceHom gV)).obj
-        ((opensMap (ringedSpaceHom V.ι)).obj
+      = (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom gV)).obj
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom V.ι)).obj
           (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier))) from rfl, hpre]
   exact (Twisting.preimage_top gV).symm
 
@@ -471,7 +471,7 @@ theorem sectionHom_resPiece {g : T ⟶ S} (ψ : Twisting g (situationAlgebra A) 
     {W W' : S.Opens} (h : W' ≤ W) (a : A.sectionPieces W (n * k)) :
     ψ.sectionHom (n : ℤ) (op W') (A.resPiece h (n * k) a)
       = ((laurent L).piece (n : ℤ)).val.restrictₛₗ
-          ((opensMap (ringedSpaceHom g)).op.map (homOfLE h).op)
+          ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.map (homOfLE h).op)
           (ψ.sectionHom (n : ℤ) (op W) a) :=
   Twisting.sectionHom_restrict ψ (n : ℤ) (homOfLE h).op a
 

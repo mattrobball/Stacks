@@ -60,14 +60,14 @@ variable (C : ChowSituation.{u}) {X Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfF
 /-- **The generic point of a closed subscheme of `X` contained in the image of a closed
 immersion, read on `Z`.** A closed immersion is injective on points, so this is the unique point
 of `Z` above the generic point. -/
-def genericPointAbove (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+def genericPointAbove (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hmem : genericPointOf V hV ∈ Set.range j.base) : Z :=
   hmem.choose
 
 omit [IsClosedImmersion j] in
 /-- The image under `j` of `genericPointAbove j V hV hmem` is the generic point of `V`. -/
 @[simp]
-theorem base_genericPointAbove (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+theorem base_genericPointAbove (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hmem : genericPointOf V hV ∈ Set.range j.base) :
     j.base (genericPointAbove j V hV hmem) = genericPointOf V hV :=
   hmem.choose_spec
@@ -75,15 +75,15 @@ theorem base_genericPointAbove (V : X.IdealSheafData) (hV : IsIntegral V.subsche
 /-- **The integral closed subscheme of `Z` above an integral closed subscheme `V ⊆ X` whose
 generic point lies in the image of a closed immersion `j : Z ⟶ X`**: the reduced induced
 structure on the closure of the point of `Z` above the generic point of `V`. -/
-def integralComponentAbove (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+def integralComponentAbove (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hmem : genericPointOf V hV ∈ Set.range j.base) : Z.IdealSheafData :=
   integralComponentAt (genericPointAbove j V hV hmem)
 
 omit [IsClosedImmersion j] in
 /-- The closed subscheme `integralComponentAbove j V hV hmem` of `Z` is integral. -/
-theorem isIntegral_integralComponentAbove (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+theorem isIntegral_integralComponentAbove (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hmem : genericPointOf V hV ∈ Set.range j.base) :
-    IsIntegral (integralComponentAbove j V hV hmem).subscheme :=
+    AlgebraicGeometry.IsIntegral (integralComponentAbove j V hV hmem).subscheme :=
   isIntegral_integralComponentAt _
 
 omit [IsClosedImmersion j] in
@@ -91,7 +91,7 @@ omit [IsClosedImmersion j] in
 `genericPointAbove j V hV hmem`. -/
 @[simp]
 theorem genericPointOf_integralComponentAbove (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme) (hmem : genericPointOf V hV ∈ Set.range j.base) :
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme) (hmem : genericPointOf V hV ∈ Set.range j.base) :
     genericPointOf (integralComponentAbove j V hV hmem)
         (isIntegral_integralComponentAbove j V hV hmem) =
       genericPointAbove j V hV hmem :=
@@ -101,7 +101,7 @@ omit [IsClosedImmersion j] in
 /-- **The component above `V` is carried by the inverse image of `V`.** Its support is the
 closure of a point above the generic point of `V`, and a closed immersion is continuous. -/
 theorem coe_support_integralComponentAbove_subset (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme) (hmem : genericPointOf V hV ∈ Set.range j.base) :
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme) (hmem : genericPointOf V hV ∈ Set.range j.base) :
     ((integralComponentAbove j V hV hmem).support : Set Z) ⊆
       j.base ⁻¹' ((V).support : Set X) := by
   rw [integralComponentAbove, coe_support_integralComponentAt,
@@ -114,7 +114,7 @@ theorem coe_support_integralComponentAbove_subset (V : X.IdealSheafData)
 /-- **The component above `V` has the delta-dimension of `V`.** Both are the relative dimension
 of the generic point, and the relative dimension of a point is unchanged by a closed immersion. -/
 theorem schemeDeltaDimension_integralComponentAbove (hj : j ≫ sX = sZ) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme) (hmem : genericPointOf V hV ∈ Set.range j.base) {k : ℤ}
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme) (hmem : genericPointOf V hV ∈ Set.range j.base) {k : ℤ}
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ sX) = (k : EInt)) :
     schemeDeltaDimension C ((integralComponentAbove j V hV hmem).subschemeι ≫ sZ) =
       (k : EInt) := by
@@ -126,7 +126,7 @@ theorem schemeDeltaDimension_integralComponentAbove (hj : j ≫ sX = sZ) (V : X.
 cycle of `V`.** Both have coefficient `1` at the generic point and `0` elsewhere, and a closed
 immersion matches up the two generic points injectively. -/
 theorem cycleAssociatedToClosedSubscheme_integralComponentAbove_apply (hj : j ≫ sX = sZ)
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hmem : genericPointOf V hV ∈ Set.range j.base) {k : ℤ}
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ sX) = (k : EInt)) (z : Z) :
     (cycleAssociatedToClosedSubscheme C sZ
@@ -152,7 +152,7 @@ omit [IsClosedImmersion j] in
 by the inverse image of the corresponding member, and the inverse images of a locally finite
 family under a continuous map are locally finite (Stacks 02R9). -/
 theorem locallyFinite_support_integralComponentAbove {J : Type*} (V : J → X.IdealSheafData)
-    (hV : ∀ i, IsIntegral (V i).subscheme)
+    (hV : ∀ i, AlgebraicGeometry.IsIntegral (V i).subscheme)
     (hmem : ∀ i, genericPointOf (V i) (hV i) ∈ Set.range j.base)
     (hLocal : LocallyFinite fun i ↦ ((V i).support : Set X)) :
     LocallyFinite fun i ↦
@@ -172,7 +172,7 @@ Only the coefficientwise identity is needed: the inverse image of a cycle along 
 immersion reads off the coefficient at the image point, and the fundamental cycle of the component
 above `V_i` is the inverse image of the fundamental cycle of `V_i`. -/
 theorem cyclePullbackAlongClosedImmersion_apply_of_presentation (hj : j ≫ sX = sZ) {k : ℤ}
-    {J : Type*} (V : J → X.IdealSheafData) (hV : ∀ i, IsIntegral (V i).subscheme)
+    {J : Type*} (V : J → X.IdealSheafData) (hV : ∀ i, AlgebraicGeometry.IsIntegral (V i).subscheme)
     (hDim : ∀ i, schemeDeltaDimension C ((V i).subschemeι ≫ sX) = (k : EInt))
     (hmem : ∀ i, genericPointOf (V i) (hV i) ∈ Set.range j.base) (n : J → ℤ)
     (α : CycleGroup C sX k)
@@ -196,7 +196,7 @@ of `Z` is therefore the corresponding combination of its values on those compone
 theorem extendCycleGroup_cyclePullbackAlongClosedImmersion_apply_of_presentation (hj : j ≫ sX = sZ)
     {Y : Scheme.{u}} {sY : Y ⟶ C.S} [LocallyOfFiniteType sY] {g : Y ⟶ Z} {k : ℤ}
     (R : IntegralComponentRule C sZ sY g k) {J : Type u} (V : J → X.IdealSheafData)
-    (hV : ∀ i, IsIntegral (V i).subscheme)
+    (hV : ∀ i, AlgebraicGeometry.IsIntegral (V i).subscheme)
     (hDim : ∀ i, schemeDeltaDimension C ((V i).subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt))
     (hmem : ∀ i, genericPointOf (V i) (hV i) ∈ Set.range j.base)
     (hLocal : LocallyFinite fun i ↦ ((V i).support : Set X)) (n : J → ℤ)
@@ -223,7 +223,7 @@ theorem extendCycleGroup_cyclePullbackAlongClosedImmersion_apply_of_presentation
 an integral closed subscheme is the closure of its generic point, and the image of the closed
 immersion of a quasi-coherent ideal sheaf is its support. -/
 theorem mem_range_subschemeι_genericPointOf (V I : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme) (hsub : ((V).support : Set X) ⊆ (I.support : Set X)) :
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme) (hsub : ((V).support : Set X) ⊆ (I.support : Set X)) :
     genericPointOf V hV ∈ Set.range I.subschemeι.base := by
   rw [Scheme.IdealSheafData.range_subschemeι]
   refine hsub ?_

@@ -57,9 +57,10 @@ This is the source's.
 * [Stacks Project, Tag 0E7W](https://stacks.math.columbia.edu/tag/0E7W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -83,23 +84,23 @@ theorem separated_finiteType_coprodDesc {Y₁ Y₂ S : Scheme.{u}} (g₁ : Y₁ 
 /-- **[Stacks, Tag 0E7Z] for an equidimensional curve of dimension one.** -/
 theorem exists_smoothing_of_equidimensional {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (hlci : IsLocalCompleteIntersectionOverField f) (hfin : ((f.smoothLocus : Set X)ᶜ).Finite)
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f) (hfin : ((f.smoothLocus : Set X)ᶜ).Finite)
     (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1) :
     ∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of (PowerSeries k))),
       (IsSeparated g ∧ LocallyOfFiniteType g ∧ QuasiCompact g) ∧ Flat g ∧
         Smooth (g.fiberToSpecResidueField
           (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum (PowerSeries k))) ∧
         ∃ e : X ≅
-            pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
+            Limits.pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
           e.hom ≫ pullback.snd g
               (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = f := by
-  have : IsReduced X := isReduced_of_syntomic_of_equidimensional k f hlci hfin hequi hdim
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_syntomic_of_equidimensional k f hlci hfin hequi hdim
   obtain ⟨Xb, q, j, hj, hjq, hproj, hdom, -, hbd, hdvr⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_discreteValuation_of_isReduced
       k f hdim.le
   have := hj
-  have : IsProper q := isProper_of_isProjectiveMorphism q hproj
-  have hqlci : IsLocalCompleteIntersectionOverField q :=
+  have : IsProper q := AlgebraicGeometry.isProper_of_isProjectiveMorphism q hproj
+  have hqlci : AlgebraicGeometry.IsLocalCompleteIntersectionOverField q :=
     isLocalCompleteIntersectionOverField_of_isOpenImmersion k q f j hjq hlci
       (fun y hy => (hdvr y hy).2)
   have hqfin : ((q.smoothLocus : Set Xb)ᶜ).Finite :=
@@ -118,7 +119,7 @@ theorem exists_smoothing_of_equidimensional {X : Scheme.{u}} (f : X ⟶ Spec (.o
         Smooth (g.fiberToSpecResidueField
           (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum (PowerSeries k))) ∧
         ∃ e : Xb ≅
-            pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
+            Limits.pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
           e.hom ≫ pullback.snd g
               (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = q :=
     exists_flat_isProjective_smoothing_of_isProper k q hqlci hqdim hqfin
@@ -148,19 +149,19 @@ of schemes over `Spec k`. -/
 @[stacks 0E7Z]
 theorem exists_flat_separated_finiteType_smoothing {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (hdim : topologicalKrullDim X ≤ 1) (hlci : IsLocalCompleteIntersectionOverField f)
+    (hdim : topologicalKrullDim X ≤ 1) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f)
     (hfin : ((f.smoothLocus : Set X)ᶜ).Finite) :
     ∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of (PowerSeries k))),
       Flat g ∧ IsSeparated g ∧ LocallyOfFiniteType g ∧ QuasiCompact g ∧
         Smooth (g.fiberToSpecResidueField
           (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum (PowerSeries k))) ∧
         ∃ e : X ≅
-            pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
+            Limits.pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
           e.hom ≫ pullback.snd g
               (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = f := by
   obtain ⟨U, V, hUV, hUci, hVci, hU0, hVequi, hVdim⟩ :=
     exists_isCompl_zeroDimensional_equidimensional k f hdim
-  have hsyn : ∀ W : X.Opens, IsLocalCompleteIntersectionOverField (W.ι ≫ f) :=
+  have hsyn : ∀ W : X.Opens, AlgebraicGeometry.IsLocalCompleteIntersectionOverField (W.ι ≫ f) :=
     isLocalCompleteIntersectionOverField_ι_comp k f hlci
   have hset : IsCompl (U : Set X) (V : Set X) :=
     ⟨Set.disjoint_iff_inter_eq_empty.mpr (by
@@ -177,7 +178,7 @@ theorem exists_flat_separated_finiteType_smoothing {X : Scheme.{u}} (f : X ⟶ S
         Smooth (g.fiberToSpecResidueField
           (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum (PowerSeries k))) ∧
         ∃ e : W.toScheme ≅
-            pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
+            Limits.pullback g (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
           e.hom ≫ pullback.snd g
               (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = W.ι ≫ f := by
     intro W hW hW0
@@ -201,3 +202,4 @@ theorem exists_flat_separated_finiteType_smoothing {X : Scheme.{u}} (f : X ⟶ S
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

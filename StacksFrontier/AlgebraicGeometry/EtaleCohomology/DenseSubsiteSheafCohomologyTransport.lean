@@ -133,33 +133,33 @@ namespace Stacks.EtaleCohomology.ConstantTransport
 
 open Stacks.Cohomology.DenseSubsiteConstant
 
-variable (B : BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y)
 
 /-- **The vanishing of the cohomology of an abelian sheaf passes from Mathlib's small étale site
 to the size-bounded one**, for an arbitrary sheaf and not only a constant one. -/
 public theorem subsingleton_H_boundedSmallEtale_of_smallEtale_sheaf
-    [HasExt.{w} (Sheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1})]
-    (F : Sheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}) (q : ℕ)
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1})]
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}) (q : ℕ)
     (h : Subsingleton (Sheaf.H.{u + 1}
-      ((Functor.IsDenseSubsite.sheafEquiv (SmallEtale.topology B Y hY) Y.smallEtaleTopology
-        (SmallEtale.toEtaleSite B Y hY) AddCommGrpCat.{u + 1}).functor.obj F) q)) :
+      ((Functor.IsDenseSubsite.sheafEquiv (AlgebraicGeometry.SmallEtale.topology B Y hY) Y.smallEtaleTopology
+        (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY) AddCommGrpCat.{u + 1}).functor.obj F) q)) :
     Subsingleton (Sheaf.H.{w} F q) :=
   have := hasLimitsOfShape_structuredArrow_toEtaleSite_op B Y hY
-  subsingleton_H_of_isDenseSubsite _ _ (SmallEtale.toEtaleSite B Y hY)
-    (SmallEtale.finalIsTerminal B Y hY) (isTerminal_toEtaleSite_obj_final B Y hY) F q h
+  subsingleton_H_of_isDenseSubsite _ _ (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY)
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B Y hY) (isTerminal_toEtaleSite_obj_final B Y hY) F q h
 
 /-- **The vanishing of the cohomology of an abelian sheaf passes from the size-bounded small
 étale site to Mathlib's**, for an arbitrary sheaf and not only a constant one. -/
 public theorem subsingleton_H_smallEtale_of_boundedSmallEtale_sheaf
-    [HasExt.{w} (Sheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1})]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1})]
     (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     (h : Subsingleton (Sheaf.H.{w}
-      ((Functor.IsDenseSubsite.sheafEquiv (SmallEtale.topology B Y hY) Y.smallEtaleTopology
-        (SmallEtale.toEtaleSite B Y hY) AddCommGrpCat.{u + 1}).inverse.obj F) q)) :
+      ((Functor.IsDenseSubsite.sheafEquiv (AlgebraicGeometry.SmallEtale.topology B Y hY) Y.smallEtaleTopology
+        (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY) AddCommGrpCat.{u + 1}).inverse.obj F) q)) :
     Subsingleton (Sheaf.H.{u + 1} F q) :=
   have := hasLimitsOfShape_structuredArrow_toEtaleSite_op B Y hY
-  subsingleton_H_of_isDenseSubsite' _ _ (SmallEtale.toEtaleSite B Y hY)
-    (SmallEtale.finalIsTerminal B Y hY) (isTerminal_toEtaleSite_obj_final B Y hY) F q h
+  subsingleton_H_of_isDenseSubsite' _ _ (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY)
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B Y hY) (isTerminal_toEtaleSite_obj_final B Y hY) F q h
 
 end Stacks.EtaleCohomology.ConstantTransport
 

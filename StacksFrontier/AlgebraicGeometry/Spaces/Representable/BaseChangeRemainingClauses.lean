@@ -73,19 +73,19 @@ add_to_stacks 02WF "open immersion"
 add_to_stacks 02WF "locally closed immersion"
   AlgebraicGeometry.IsImmersion.isStableUnderBaseChange
 
-add_to_stacks 02WF "quasi_affine" AlgebraicGeometry.isQuasiAffineHom_isStableUnderBaseChange
+add_to_stacks 02WF "quasi_affine" Stacks.AlgebraicGeometry.isQuasiAffineHom_isStableUnderBaseChange
 
-add_to_stacks 02WF "syntomic" AlgebraicGeometry.syntomic_isStableUnderBaseChange
+add_to_stacks 02WF "syntomic" Stacks.AlgebraicGeometry.syntomic_isStableUnderBaseChange
 
 add_to_stacks 02WF "finite_locally_free"
   Stacks.Morphisms.isFiniteLocallyFree_isStableUnderBaseChange
 
-add_to_stacks 02WF "h_projective" AlgebraicGeometry.IsProjectiveMorphism.baseChange
+add_to_stacks 02WF "h_projective" Stacks.AlgebraicGeometry.IsProjectiveMorphism.baseChange
 
-add_to_stacks 02WF "projective" AlgebraicGeometry.isStableUnderBaseChange_isProjective
+add_to_stacks 02WF "projective" Stacks.AlgebraicGeometry.isStableUnderBaseChange_isProjective
 
-add_to_stacks 02WF "locally_projective" AlgebraicGeometry.IsLocallyProjective.pullback_fst
+add_to_stacks 02WF "locally_projective" Stacks.AlgebraicGeometry.IsLocallyProjective.pullback_fst
 
-add_to_stacks 02WF "relative_dimension_d" AlgebraicGeometry.RelativeDimension.of_isPullback
+add_to_stacks 02WF "relative_dimension_d" Stacks.AlgebraicGeometry.RelativeDimension.of_isPullback
 
 end

@@ -71,7 +71,7 @@ theorem flatPullbackChow_surjective_isIntegral_of_forall_schemeDeltaDimension_lt
       Function.Surjective (flatPullbackChowOfRelativeDimension C
         ((𝔸(ULift.{u} (Fin r); B) ↘ B) ≫ sB) sB (𝔸(ULift.{u} (Fin r); B) ↘ B) rfl r
         (relativeDimension_affineSpaceOver B r) j))
-    {X Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral Y] (f : X ⟶ Y)
+    {X Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y)
     [LocallyOfFiniteType f] [AlgebraicGeometry.Flat f] (r : ℕ)
     (hf : AlgebraicGeometry.RelativeDimension f r) (hbundle : IsAffineSpaceBundle f r) (k : ℤ)
     (hsmaller : ∀ (Z W : Scheme.{u}) (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (sW : W ⟶ C.S)

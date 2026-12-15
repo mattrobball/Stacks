@@ -43,14 +43,16 @@ surjective is restriction from Mathlib's site of `X` to the bounded site, half o
 * [Stacks Project, Tag 0A3U](https://stacks.math.columbia.edu/tag/0A3U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory.TwoSquare
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 variable {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
@@ -214,7 +216,7 @@ Mathlib's small étale sites. -/
 public theorem isIso_mateEquiv_symm_boundedBaseChangeMate_of_isFinite
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g) :
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g) :
     IsIso ((mateEquiv (B.smallPullbackAdjunction g' AddCommGrpCat.{u + 1})
       (B.smallPullbackAdjunction g AddCommGrpCat.{u + 1})).symm
         (boundedBaseChangeMate B AddCommGrpCat.{u + 1} f g g' f' (g' ≫ f) rfl h.symm)) :=
@@ -224,3 +226,4 @@ public theorem isIso_mateEquiv_symm_boundedBaseChangeMate_of_isFinite
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

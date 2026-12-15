@@ -45,20 +45,22 @@ local values.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section LocalMap
 
 variable {X : AlgebraicSpaces B S hS} (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
-  (hA : A.IsQuasicoherent) {V : SmallEtale B S hS X.obj} [hV : IsAffine (chartScheme V)]
+  (hA : A.IsQuasicoherent) {V : SmallEtale B S hS X.obj} [hV : AlgebraicGeometry.IsAffine (chartScheme V)]
   {T : BigFppfOver B S hS} (v : T ⟶ V.obj.left)
   (β : A.right.obj.obj (op V) ⟶ Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
   (hβ : ∀ r : (structureSheaf B S hS X.obj X.property).obj.obj (op V),
@@ -82,7 +84,7 @@ theorem chartPsi_compat {U : SmallEtale B S hS X.obj} (κ : U ⟶ V) {T'' : BigF
 /-- **The local ring map** `𝒜(U) ⟶ Γ(T'')` attached to an affine chart `U` mapping to `V` by `κ`
 and a point `c : T'' ⟶ U` over the point `e ≫ v` of `V`: the unique ring map which is `c^*` on
 the regular functions on `U` and `e^* ∘ β` on the sections restricted from `V`. -/
-def chartPsi {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartScheme U)] (κ : U ⟶ V)
+def chartPsi {U : SmallEtale B S hS X.obj} [hU : AlgebraicGeometry.IsAffine (chartScheme U)] (κ : U ⟶ V)
     {T'' : BigFppfOver B S hS} (e : T'' ⟶ T) (c : T'' ⟶ U.obj.left)
     (w : c ≫ κ.hom.left = e ≫ v) :
     A.right.obj.obj (op U) →+* Γ((BigFppfOver.toScheme B S hS).obj T'', ⊤) :=
@@ -92,7 +94,7 @@ def chartPsi {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartScheme U)] (κ :
     (chartPsi_compat B S hS A v β hβ κ e c w))
 
 /-- On the image of a regular function `b` on `U`, the local ring map `chartPsi` is `c^* b`. -/
-theorem chartPsi_algebraMap {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartScheme U)]
+theorem chartPsi_algebraMap {U : SmallEtale B S hS X.obj} [hU : AlgebraicGeometry.IsAffine (chartScheme U)]
     (κ : U ⟶ V) {T'' : BigFppfOver B S hS} (e : T'' ⟶ T) (c : T'' ⟶ U.obj.left)
     (w : c ≫ κ.hom.left = e ≫ v) (b : (structureSheaf B S hS X.obj X.property).obj.obj (op U)) :
     chartPsi B S hS A hA v β hβ κ e c w (A.algebraMap (op U) b) =
@@ -104,7 +106,7 @@ theorem chartPsi_algebraMap {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartS
 
 /-- On the restriction `a|_U` of a section `a ∈ 𝒜(V)`, the local ring map `chartPsi` is
 `e^*(β(a))`. -/
-theorem chartPsi_map {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartScheme U)]
+theorem chartPsi_map {U : SmallEtale B S hS X.obj} [hU : AlgebraicGeometry.IsAffine (chartScheme U)]
     (κ : U ⟶ V) {T'' : BigFppfOver B S hS} (e : T'' ⟶ T) (c : T'' ⟶ U.obj.left)
     (w : c ≫ κ.hom.left = e ≫ v) (a : A.right.obj.obj (op V)) :
     chartPsi B S hS A hA v β hβ κ e c w (A.right.obj.map κ.op a) =
@@ -115,7 +117,7 @@ theorem chartPsi_map {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartScheme U
     (chartPsi_compat B S hS A v β hβ κ e c w))).2 a
 
 /-- `chartPsi` is characterised by its values on the two kinds of generators. -/
-theorem chartPsi_unique {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartScheme U)]
+theorem chartPsi_unique {U : SmallEtale B S hS X.obj} [hU : AlgebraicGeometry.IsAffine (chartScheme U)]
     (κ : U ⟶ V) {T'' : BigFppfOver B S hS} (e : T'' ⟶ T) (c : T'' ⟶ U.obj.left)
     (w : c ≫ κ.hom.left = e ≫ v)
     (ψ : A.right.obj.obj (op U) →+* Γ((BigFppfOver.toScheme B S hS).obj T'', ⊤))
@@ -128,7 +130,7 @@ theorem chartPsi_unique {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartSchem
 
 /-- The local ring map `chartPsi` depends only on `κ`, `e` and `c`, not on the proof of
 compatibility. -/
-theorem chartPsi_congr {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartScheme U)]
+theorem chartPsi_congr {U : SmallEtale B S hS X.obj} [hU : AlgebraicGeometry.IsAffine (chartScheme U)]
     {κ κ' : U ⟶ V} (hκ : κ = κ') {T'' : BigFppfOver B S hS} {e e' : T'' ⟶ T} (he : e = e')
     {c c' : T'' ⟶ U.obj.left} (hc : c = c') (w : c ≫ κ.hom.left = e ≫ v)
     (w' : c' ≫ κ'.hom.left = e' ≫ v) :
@@ -138,8 +140,8 @@ theorem chartPsi_congr {U : SmallEtale B S hS X.obj} [hU : IsAffine (chartScheme
 
 /-- **Restriction**: the local ring map at `c' ≫ ν` is the local ring map at `c'` composed with
 restriction along `ν`. -/
-theorem chartPsi_restrict {U U' : SmallEtale B S hS X.obj} [IsAffine (chartScheme U)]
-    [IsAffine (chartScheme U')] (κ : U ⟶ V) (ν : U' ⟶ U) {T'' : BigFppfOver B S hS}
+theorem chartPsi_restrict {U U' : SmallEtale B S hS X.obj} [AlgebraicGeometry.IsAffine (chartScheme U)]
+    [AlgebraicGeometry.IsAffine (chartScheme U')] (κ : U ⟶ V) (ν : U' ⟶ U) {T'' : BigFppfOver B S hS}
     (e : T'' ⟶ T) (c' : T'' ⟶ U'.obj.left) (w : (c' ≫ ν.hom.left) ≫ κ.hom.left = e ≫ v)
     (w' : c' ≫ (ν ≫ κ).hom.left = e ≫ v) (s : A.right.obj.obj (op U)) :
     chartPsi B S hS A hA v β hβ κ e (c' ≫ ν.hom.left) w s =
@@ -159,7 +161,7 @@ theorem chartPsi_restrict {U U' : SmallEtale B S hS X.obj} [IsAffine (chartSchem
 
 /-- **Pullback**: pulling the local ring map back along `g : T''' ⟶ T''` is the local ring map of
 the pulled-back point. -/
-theorem chartPsi_pullback {U : SmallEtale B S hS X.obj} [IsAffine (chartScheme U)] (κ : U ⟶ V)
+theorem chartPsi_pullback {U : SmallEtale B S hS X.obj} [AlgebraicGeometry.IsAffine (chartScheme U)] (κ : U ⟶ V)
     {T'' T''' : BigFppfOver B S hS} (g : T''' ⟶ T'') (e : T'' ⟶ T) (c : T'' ⟶ U.obj.left)
     (w : c ≫ κ.hom.left = e ≫ v) (w' : (g ≫ c) ≫ κ.hom.left = (g ≫ e) ≫ v)
     (s : A.right.obj.obj (op U)) :
@@ -230,7 +232,7 @@ structure FibreDatum (W : SmallEtale B S hS X.obj) {T'' : BigFppfOver B S hS}
     (k : T'' ⟶ (relativelyRepresentable_specPointOver B S hS T x).pullback W.obj.hom) where
   /-- The affine chart. -/
   U : SmallEtale B S hS X.obj
-  hU : IsAffine (chartScheme U)
+  hU : AlgebraicGeometry.IsAffine (chartScheme U)
   /-- Its map to `V ×_X W`. -/
   μ : U ⟶ pairChart (V := V) B S hS W
   /-- The lift. -/
@@ -287,7 +289,7 @@ theorem FibreDatum.appTop_val {W : SmallEtale B S hS X.obj} {T'' T₃ : BigFppfO
 private theorem fibreDatum_pull_val_eq {W : SmallEtale B S hS X.obj} {T'' T₃ : BigFppfOver B S hS}
     {k : T'' ⟶ (relativelyRepresentable_specPointOver B S hS T x).pullback W.obj.hom}
     (d : FibreDatum B S hS v x hxv W k) (g : T₃ ⟶ T'') {U₃ : SmallEtale B S hS X.obj}
-    [IsAffine (chartScheme U₃)] (ν : U₃ ⟶ d.U) (c₃ : T₃ ⟶ U₃.obj.left)
+    [AlgebraicGeometry.IsAffine (chartScheme U₃)] (ν : U₃ ⟶ d.U) (c₃ : T₃ ⟶ U₃.obj.left)
     (e : g ≫ d.c = c₃ ≫ ν.hom.left) (s : A.right.obj.obj (op W)) :
     ∃ w, (d.pull B S hS v x hxv g).val B S hS A hA v β hβ x hxv s =
       chartPsi B S hS A hA v β hβ (ν ≫ d.μ ≫ SmallEtale.prodFst B S hS X.obj V W)
@@ -322,7 +324,7 @@ theorem FibreDatum.val_eq {W : SmallEtale B S hS X.obj} {T'' : BigFppfOver B S h
   obtain ⟨R, hR, hRf⟩ := exists_covering_affineChart_factor B S hS (Limits.pullback d₁.μ d₂.μ) ℓ
   refine eq_of_appTop_eq_of_mem_topology B S hS hR fun T₃ g hg => ?_
   obtain ⟨U₃, ν, hU₃, c₃, hc₃⟩ := hRf g hg
-  have : IsAffine (chartScheme U₃) := hU₃
+  have : AlgebraicGeometry.IsAffine (chartScheme U₃) := hU₃
   rw [d₁.appTop_val, d₂.appTop_val]
   have hl₁ : ℓ ≫ (SmallEtale.toOver B S hS X.obj).map (Limits.pullback.fst d₁.μ d₂.μ) = d₁.c :=
     hP.lift_fst d₁.c d₂.c hcc
@@ -383,7 +385,7 @@ def fibreSieveDatum (W : SmallEtale B S hS X.obj) {T'' : BigFppfOver B S hS}
 
 /-- The family of local values of `s` on the sieve. -/
 def fibreFamily (W : SmallEtale B S hS X.obj) (s : A.right.obj.obj (op W)) :
-    Presieve.FamilyOfElements ((BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ.{u} ⋙ forget CommRingCat)
+    Presieve.FamilyOfElements ((BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ.{u} ⋙ forget CommRingCat)
       (fibreSieve B S hS v x hxv W).arrows :=
   fun _ _ hk => (fibreSieveDatum B S hS v x hxv W hk).val B S hS A hA v β hβ x hxv s
 
@@ -418,7 +420,7 @@ theorem appTop_fibreGlue (W : SmallEtale B S hS X.obj) {T'' : BigFppfOver B S hS
   rw [d.appTop_val]
   refine Eq.trans ?_ ((hamal.trans (FibreDatum.val_eq B S hS A hA v β hβ x hxv _ _ s)))
   change _ = ((BigFppfOver.toScheme B S hS).map (g ≫ k)).appTop _
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 omit hV in
@@ -561,7 +563,7 @@ theorem appTop_fibreHom_fibreGlue {W' W : SmallEtale B S hS X.obj} (w : W' ⟶ W
         rw [Category.assoc, fibreHom_pairChartMap, ← Category.assoc, d'.hc, Category.assoc]
         rfl }
   rw [appTop_fibreGlue B S hS A hA v β hβ x hxv W' k d', ← CommRingCat.comp_apply,
-    ← Scheme.Hom.comp_appTop, ← Functor.map_comp,
+    ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp,
     appTop_fibreGlue B S hS A hA v β hβ x hxv W _ d]
   have := d'.hU
   change chartPsi B S hS A hA v β hβ ((d'.μ ≫ pairChartHom B S hS w) ≫
@@ -689,7 +691,7 @@ theorem chartEval_chartExtension :
       (A.right.obj.map (pairChartDiag B S hS ≫ SmallEtale.prodSnd B S hS X.obj V V).op s) = β s
   rw [RingHom.congr_fun (chartPsi_congr B S hS A hA v β hβ (pairChartDiag_fst B S hS)
     (chartGraph_fst' B S hS v x hxv) rfl _ (by rw [Category.id_comp]; rfl)) _,
-    pairChartDiag_snd, chartPsi_map, CategoryTheory.Functor.map_id, Scheme.Hom.id_appTop]
+    pairChartDiag_snd, chartPsi_map, CategoryTheory.Functor.map_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
   rfl
 
 end LocalMap
@@ -704,7 +706,7 @@ With `AlgebraicGeometry.Space.algebraHom_ext_of_chartEval` this says that the ch
 bijection onto those ring maps. -/
 theorem exists_chartEval_eq {X : AlgebraicSpaces B S hS} (A : AlgebraSheaf.{u, u} B S hS X.obj
     X.property)
-    (hA : A.IsQuasicoherent) (V : SmallEtale B S hS X.obj) [IsAffine (chartScheme V)]
+    (hA : A.IsQuasicoherent) (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme V)]
     {T : BigFppfOver B S hS} (v : T ⟶ V.obj.left) (x : X.obj.obj (op T))
     (hxv : yonedaEquiv.symm x = yoneda.map v ≫ V.obj.hom)
     (β : A.right.obj.obj (op V) ⟶ Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
@@ -716,3 +718,4 @@ theorem exists_chartEval_eq {X : AlgebraicSpaces B S hS} (A : AlgebraSheaf.{u, u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,6 +55,7 @@ constructibility of the preimage of `E` under the inclusion `V j → X`.
 
 @[expose] public section
 
+namespace Stacks
 open Topology
 
 /-- Retrocompactness of an open subset, as used for the members of a cover. -/
@@ -96,3 +97,4 @@ theorem main_theorem053W
     (Subtype.range_coe ▸ hVretro j)
   rwa [Set.image_preimage_eq_inter_range, Subtype.range_coe] at hImg
 
+end Stacks

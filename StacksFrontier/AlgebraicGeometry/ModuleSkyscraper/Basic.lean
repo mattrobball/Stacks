@@ -155,7 +155,7 @@ abbrev skyGerm (U : Opens X) (h : x ∈ U) (s : PLift (x ∈ U) → M) :
 
 /-- The germ at `x` of the global section of the module skyscraper with constant value `m`. -/
 abbrev topGerm (m : M) : stalkMod O x (sheafObj O x M) :=
-  skyGerm O x M ⊤ trivial (fun _ => m)
+  skyGerm O x M ⊤ _root_.trivial (fun _ => m)
 
 /-- Every germ of the module skyscraper is the germ of a constant global section. -/
 lemma skyGerm_eq_top (U : Opens X) (h : x ∈ U) (s : PLift (x ∈ U) → M) :
@@ -196,7 +196,7 @@ instance isIso_toStalk : IsIso (toStalk O x M) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   refine ⟨fun m m' hm ↦ ?_, fun t ↦ ?_⟩
   · obtain ⟨W, hW, iU, iV, heq⟩ := TopCat.Presheaf.germ_eq (C := AddCommGrpCat.{u})
-      (presheafObj O x M).presheaf (U := ⊤) (V := ⊤) x trivial trivial
+      (presheafObj O x M).presheaf (U := ⊤) (V := ⊤) x _root_.trivial _root_.trivial
       (fun _ => m) (fun _ => m') hm
     exact congrFun heq ⟨hW⟩
   · obtain ⟨U, h, s, rfl⟩ := TopCat.Presheaf.exists_germ_eq (C := AddCommGrpCat.{u})

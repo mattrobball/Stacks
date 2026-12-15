@@ -52,6 +52,7 @@ quasi-compactness, and no separation hypothesis is imposed on any of the spaces 
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- If the projection `Prod.fst : Z × X → Z` is a closed map for every `Z : Type u`, then `X`
@@ -96,3 +97,4 @@ theorem compactSpace_iff_isClosed_image_fst (X : Type u) [TopologicalSpace X] :
         IsClosed M → IsClosed (Prod.fst '' M) :=
   compactSpace_iff_forall_isClosedMap_fst X
 
+end Stacks

@@ -36,6 +36,7 @@ on `Under A` cannot mention `Λ`.
 * [Stacks Project, Tag 05N9](https://stacks.math.columbia.edu/tag/05N9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -43,6 +44,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- **An `A`-algebra map of finite presentation into a base-changed filtered colimit factors
 through a single stage.** If the `R`-algebra `Λ` is a filtered colimit of `R`-algebras satisfying
@@ -75,3 +77,4 @@ theorem exists_factorization_of_ind_pushout {R A : CommRingCat.{u}} (ι : R ⟶ 
 end CommRingCat
 
 end
+end Stacks

@@ -47,6 +47,7 @@ the same argument with the field `K` of the Stacks proof replaced by a point of 
 * [Stacks Project, Tag 02KW](https://stacks.math.columbia.edu/tag/02KW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits MorphismProperty
@@ -54,17 +55,19 @@ open CategoryTheory CategoryTheory.Limits MorphismProperty
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02KW.** Universal injectivity is fpqc local on the base: for an fpqc
 covering `𝒰` of `Y`, a morphism `f : X ⟶ Y` is universally injective if and only if each base
 change `𝒰.X i ×_Y X ⟶ 𝒰.X i` is universally injective. -/
 @[stacks 02KW]
-theorem universallyInjective_iff_of_fpqcCover {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage Y) :
-    UniversallyInjective f ↔ ∀ i, UniversallyInjective (pullback.snd f (𝒰.f i)) :=
+theorem universallyInjective_iff_of_fpqcCover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage Y) :
+    AlgebraicGeometry.UniversallyInjective f ↔ ∀ i, AlgebraicGeometry.UniversallyInjective (pullback.snd f (𝒰.f i)) :=
   IsLocalAtTarget.iff_of_zeroHypercover
-    (P := (@UniversallyInjective : MorphismProperty Scheme.{u})) 𝒰
+    (P := (@AlgebraicGeometry.UniversallyInjective : MorphismProperty AlgebraicGeometry.Scheme.{u})) 𝒰
 
 end AlgebraicGeometry
 
 end
+end Stacks

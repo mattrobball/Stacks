@@ -129,7 +129,7 @@ clause's proof is the model for the whole first reduction.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjMapCard
 open Stacks.AlgebraicGeometry.ModuleHomGlue
 open Stacks.AlgebraicGeometry.RelativeProj

@@ -62,11 +62,13 @@ statement is a compactness argument on the inverse limit of the stages.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.GermPullbackComparison
 
@@ -94,7 +96,7 @@ instance {X I : Type u} [TopologicalSpace X] (U : I → Opens X) [Nonempty I] :
 sections of a sheaf on that open. -/
 def sectionsDiagram {X I : Type u} [TopologicalSpace X]
     (F : (TopCat.of X).Sheaf (Type u)) (U : I → Opens X) :
-    Functor (intersectionIndex U) (Type u) where
+    CategoryTheory.Functor (intersectionIndex U) (Type u) where
   obj i := F.obj.obj (op (U i.val))
   map {i j} f := F.obj.map (homOfLE f.le).op
   map_id i := by
@@ -796,3 +798,4 @@ theorem colimit_sections_equiv_sections_iInter
   exact ⟨Equiv.ofBijective φ ⟨hφinj, hφsurj⟩, canonicalMap_ι F U E hEi⟩
 
 end AlgebraicGeometry
+end Stacks

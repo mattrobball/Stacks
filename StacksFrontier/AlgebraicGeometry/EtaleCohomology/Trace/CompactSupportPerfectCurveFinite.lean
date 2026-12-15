@@ -53,12 +53,12 @@ containing `X_k̄` (`Stacks.EtaleCohomology.exists_isConstructibleEtaleModule_in
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
 
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace Stacks.EtaleCohomology
 
@@ -82,7 +82,7 @@ theorem module_finite_homology_derivedDirectImageSections_of_restrictScalars {Y 
   let e : ∀ (R : Type) [CommRing R] (H : EtaleModules.{u, 0} R Y),
       (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} R) i).obj
           (derivedDirectImageSections g R H) ≅
-        ((etaleModuleGlobalSections.{u, 0} R Y).rightDerivedPlus i).obj H := fun R _ H =>
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R Y) i)).obj H := fun R _ H =>
     (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} R) i).mapIso
       (derivedDirectImageSectionsIsoDerivedGlobalSections R g H)
   let e' := (ModuleCat.restrictScalars.{u + 1} ρ).mapIso (e Λ' G) ≪≫
@@ -118,13 +118,13 @@ section CompactSupport
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **`RΓ(Spec k̄, R(X̄_k̄ ⟶ Spec k̄)_* (j_{k̄!} H)) = RΓ_c(X_k̄, H)`**: the compactly supported
 cohomology of `X_k̄` through the base change of `j` (Definition 0GJZ) at a sheaf placed in degree
 zero, extension by zero being exact. -/
 def derivedDirectImageSectionsExtensionByZeroIso (Λ : Type) [Ring Λ]
-    (H : EtaleModules.{u, 0} Λ (pullback f (specAlgebraMap k kbar))) :
+    (H : EtaleModules.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar))) :
     derivedDirectImageSections (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) Λ
         ((etaleModuleExtensionByZero.{u, 0} Λ
             (compactificationFieldBaseChangeImmersion f j kbar)).obj
@@ -146,12 +146,12 @@ end CompactSupport
 
 section Curve
 
-attribute [local instance] SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] hasWeakSheafify_over_moduleCat_ring
+  isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable {k : Type u} [Field k] (B : BigEtaleSite.{u}) (X : B.Scheme) (f : X.obj ⟶ Spec (.of k))
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (p : ℕ) [Fact p.Prime] (m : ℕ) [NeZero m]
 
 omit [IsSeparated f] [IsAlgClosed kbar] in
@@ -162,8 +162,8 @@ of `k`, the cohomology over `ℤ/pℤ` of the reduction of `(j_! F)|_{X̄_k̄}` 
 degree, provided `Hᵠ_c(X_k̄, G)` is a finite `ℤ/pᵐℤ`-module for every constructible `G` on `X_k̄`
 (Tag 0GKR in dimension at most one, Tag 0GL0 in general). -/
 theorem module_finite_homology_derivedDirectImageSections_reduction_of_finite
-    (hfin : ∀ (B' : BigEtaleSite.{u}) (hY : B'.Contains (pullback f (specAlgebraMap k kbar)))
-      (G : EtaleModules.{u, 0} (ZMod (p ^ m)) (pullback f (specAlgebraMap k kbar))),
+    (hfin : ∀ (B' : AlgebraicGeometry.BigEtaleSite.{u}) (hY : B'.Contains (Limits.pullback f (specAlgebraMap k kbar)))
+      (G : EtaleModules.{u, 0} (ZMod (p ^ m)) (Limits.pullback f (specAlgebraMap k kbar))),
       IsBigSiteConstructibleEtaleModule B' (B'.obj _ hY) (ZMod (p ^ m)) G → ∀ q : ℤ,
         Module.Finite (ZMod (p ^ m)) ((compactlySupportedCohomologyGroup.{u, 0} kbar
           (pullback.snd f (specAlgebraMap k kbar)) (compactificationFieldBaseChange f j kbar)
@@ -178,9 +178,9 @@ theorem module_finite_homology_derivedDirectImageSections_reduction_of_finite
               ((etaleModuleExtensionByZero.{u, 0} _ j.immersion).obj F))))) := by
   have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X.obj := quasiSeparatedSpace_of_quasiSeparated f
-  have : CompactSpace ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
+  have : CompactSpace ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f (specAlgebraMap k kbar))
-  have : QuasiSeparatedSpace ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
+  have : QuasiSeparatedSpace ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.snd f (specAlgebraMap k kbar))
   refine module_finite_homology_derivedDirectImageSections_of_restrictScalars (torsionCoeff p m)
     _ _ i ?_
@@ -234,7 +234,7 @@ theorem module_finite_homology_derivedDirectImageSections_reduction_of_topologic
           (ZMod p) ((etaleModuleCoextendScalars (torsionCoeff p m) _).obj
             ((etaleModuleInverseImage.{u, 0} _ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
               ((etaleModuleExtensionByZero.{u, 0} _ j.immersion).obj F))))) := by
-  have hdimk : topologicalKrullDim ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ 1 := by
+  have hdimk : topologicalKrullDim ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ 1 := by
     have h := topologicalKrullDim_pullback_le_of_fiber f 1
       (fun y ↦ (topologicalKrullDim_fiber_of_spec_field k f y).le.trans (by exact_mod_cast hdim))
       (specAlgebraMap k kbar)
@@ -249,7 +249,7 @@ theorem module_finite_homology_derivedDirectImageSections_reduction_of_topologic
 field. -/
 theorem isPerfect_compactSupportFrobeniusCohomology_single_of_powExact_of_topologicalKrullDim_le_one
     [Finite k] (hdim : topologicalKrullDim X.obj ≤ 1)
-    (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X.obj) (hF : PowExact p m F)
+    (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X.obj) (hF : CategoryTheory.Abelian.PowExact p m F)
     (hc : IsBigSiteConstructibleEtaleModule B X (ZMod (p ^ m)) F) :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (p ^ m)) f j kbar
@@ -263,24 +263,24 @@ end Curve
 
 section LAdic
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar]
 
 local notation "model" F => LAdicSheaf.torsionFreeModel F (LAdicSheaf.torsionBound F)
@@ -289,8 +289,8 @@ local notation "model" F => LAdicSheaf.torsionFreeModel F (LAdicSheaf.torsionBou
 theorem LAdicSheaf.isConstructibleEtaleModule_etaleLevel (F : LAdicSheaf.{u, u + 1} B X ℓ)
     (n : ℕ) :
     IsBigSiteConstructibleEtaleModule B X (ZMod (ℓ ^ (n + 1))) (LAdicSheaf.etaleLevel B X ℓ F n) :=
-  isConstructibleModuleSheaf_congr B (ZMod (ℓ ^ (n + 1))) X
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).unitIso.app
+  AlgebraicGeometry.isConstructibleModuleSheaf_congr B (ZMod (ℓ ^ (n + 1))) X
+    ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).unitIso.app
       (F.level n)) (F.constructible n)
 
 omit [Fintype k] in

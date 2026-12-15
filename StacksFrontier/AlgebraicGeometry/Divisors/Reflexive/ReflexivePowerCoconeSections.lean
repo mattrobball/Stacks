@@ -97,29 +97,29 @@ namespace AlgebraicGeometry.CoherentReflexive
 open Stacks.CategoryTheory (invSeqLeg isIso_invSeqLeg)
 
 variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
-  (F : CoherentReflexiveModules X) (σ : unitObj X ⟶ F)
+  (F : CoherentReflexiveModules X) (σ : Stacks.AlgebraicGeometry.CoherentReflexive.unitObj X ⟶ F)
   (hstep : ∀ n : ℕ, IsIso ((Scheme.Modules.restrictFunctor U.ι).map
-    (reflexivePowerStep F σ n).hom.hom))
+    (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerStep F σ n).hom.hom))
 
 /-- **The trivializations `ℱ^{[n]}|_U ⟶ 𝒪_U` of the cocone of [Stacks, Tag 0EBN] are
 isomorphisms.**  In degree zero the trivialization is
 `AlgebraicGeometry.Scheme.Modules.restrictUnitIso`, and each further one is obtained by
 inverting the restricted multiplication map, so all of them are invertible. -/
-theorem isIso_reflexivePowerRestrictLeg (n : ℕ) :
-    IsIso (reflexivePowerRestrictLeg U F σ hstep n) :=
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isIso_reflexivePowerRestrictLeg (n : ℕ) :
+    IsIso (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLeg U F σ hstep n) :=
   isIso_invSeqLeg _ hstep _ (Iso.isIso_hom (Scheme.Modules.restrictUnitIso U.ι)) n
 
 /-- **The trivialization `ℱ^{[n]}|_U ≅ 𝒪_U`**, compatible with multiplication by `σ` by
 `AlgebraicGeometry.CoherentReflexive.reflexivePowerStep_comp_reflexivePowerRestrictLeg`. -/
-def reflexivePowerRestrictLegIso (n : ℕ) :
-    Scheme.Modules.restrict (reflexivePower F n).obj.obj U.ι ≅ unitModule U.toScheme :=
-  @asIso _ _ _ _ _ (isIso_reflexivePowerRestrictLeg U F σ hstep n)
+def _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLegIso (n : ℕ) :
+    Scheme.Modules.restrict (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj U.ι ≅ unitModule U.toScheme :=
+  @asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_reflexivePowerRestrictLeg U F σ hstep n)
 
 /-- The forward map of `reflexivePowerRestrictLegIso` is the trivialization
 `reflexivePowerRestrictLeg`. -/
-@[simp] theorem reflexivePowerRestrictLegIso_hom (n : ℕ) :
-    (reflexivePowerRestrictLegIso U F σ hstep n).hom
-      = reflexivePowerRestrictLeg U F σ hstep n := rfl
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLegIso_hom (n : ℕ) :
+    (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLegIso U F σ hstep n).hom
+      = Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLeg U F σ hstep n := rfl
 
 /-! ### The adjoint of a trivialization on sections -/
 
@@ -132,7 +132,7 @@ restricting to the image of `f ⁻¹ᵁ W` and then applying the morphism.**  Th
 `AlgebraicGeometry.Scheme.Modules.restrictAdjunction` is a restriction map of `𝒜`, by
 `AlgebraicGeometry.Scheme.Modules.restrictAdjunction_unit_app_app`, and the pushforward of a
 morphism acts on sections over `W` as the morphism acts over `f ⁻¹ᵁ W`. -/
-theorem restrictAdjunction_homEquiv_app_apply (A : Z.Modules) (B : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.restrictAdjunction_homEquiv_app_apply (A : Z.Modules) (B : Y.Modules)
     (g : Scheme.Modules.restrict A f ⟶ B) (W : Z.Opens) (η : Γ(A, W)) :
     Scheme.Modules.Hom.app ((Scheme.Modules.restrictAdjunction f).homEquiv A B g) W η
       = Scheme.Modules.Hom.app g (f ⁻¹ᵁ W)
@@ -146,7 +146,7 @@ end Adjunction
 
 /-- An isomorphism of `𝒪_X`-modules is a bijection on sections over every open, read as the
 equivalence of the two ways of writing one section in terms of the other. -/
-theorem app_hom_eq_iff_eq_app_inv {Z : Scheme.{u}} {A B : Z.Modules} (e : A ≅ B) (W : Z.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.app_hom_eq_iff_eq_app_inv {Z : Scheme.{u}} {A B : Z.Modules} (e : A ≅ B) (W : Z.Opens)
     (a : Γ(A, W)) (b : Γ(B, W)) :
     Scheme.Modules.Hom.app e.hom W a = b ↔ a = Scheme.Modules.Hom.app e.inv W b := by
   have key : ∀ {A B : Z.Modules} (e : A ≅ B) (c : Γ(A, W)),
@@ -172,29 +172,29 @@ two and applying [Stacks, Tag 01PW] (2) on `V ∩ W`.  Everything between that s
 colimit assertion — the passage from quasi-compact opens to all of `X`, and the compatibility of
 the comparison with the restriction maps, which the source omits — is discharged by
 `AlgebraicGeometry.isColimitOfForallIsCompact`. -/
-def isColimitReflexivePowerCoconeOfForallIsCompact
+def _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isColimitReflexivePowerCoconeOfForallIsCompact
     (hsurj : ∀ W : X.Opens, IsCompact (W : Set X) →
       ∀ ξ : Γ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), W),
-        ∃ (n : ℕ) (η : Γ((reflexivePower F n).obj.obj, W)),
-          Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) W η = ξ)
+        ∃ (n : ℕ) (η : Γ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj, W)),
+          Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg U F σ hstep n) W η = ξ)
     (hker : ∀ W : X.Opens, IsCompact (W : Set X) →
-      ∀ (n : ℕ) (η : Γ((reflexivePower F n).obj.obj, W)),
-        Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) W η = 0 →
+      ∀ (n : ℕ) (η : Γ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj, W)),
+        Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg U F σ hstep n) W η = 0 →
           ∃ (m : ℕ) (h : n ≤ m),
-            Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE h)) W η = 0) :
-    IsColimit (reflexivePowerCocone U F σ hstep) :=
-  isColimitOfForallIsCompact (reflexivePowerCocone U F σ hstep)
+            Scheme.Modules.Hom.app ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerModules F σ).map (homOfLE h)) W η = 0) :
+    IsColimit (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerCocone U F σ hstep) :=
+  Stacks.AlgebraicGeometry.isColimitOfForallIsCompact (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerCocone U F σ hstep)
     (fun W hW ξ => hsurj W hW ξ) fun W hW n η h => hker W hW n η h
 
 /-- **The `n`-th leg of the cocone acts on sections by restricting to `U ∩ W` and applying the
 trivialization `ℱ^{[n]}|_U ≅ 𝒪_U`.** -/
-theorem reflexivePowerPushforwardLeg_app (n : ℕ) (W : X.Opens)
-    (η : Γ((reflexivePower F n).obj.obj, W)) :
-    Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) W η
-      = Scheme.Modules.Hom.app (reflexivePowerRestrictLeg U F σ hstep n) (U.ι ⁻¹ᵁ W)
-          ((Scheme.Modules.presheaf (reflexivePower F n).obj.obj).map
+theorem _root_.Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg_app (n : ℕ) (W : X.Opens)
+    (η : Γ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj, W)) :
+    Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg U F σ hstep n) W η
+      = Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLeg U F σ hstep n) (U.ι ⁻¹ᵁ W)
+          ((Scheme.Modules.presheaf (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj).map
             (homOfLE (U.ι.image_preimage_le W)).op η) :=
-  restrictAdjunction_homEquiv_app_apply U.ι _ _ _ W η
+  Stacks.AlgebraicGeometry.CoherentReflexive.restrictAdjunction_homEquiv_app_apply U.ι _ _ _ W η
 
 /-- **The cocone `ℱ^{[n]} ⟶ j_*𝒪_U` of [Stacks, Tag 0EBN] is a colimit** as soon as, over every
 quasi-compact open `W ⊆ X`:
@@ -208,61 +208,61 @@ quasi-compact open `W ⊆ X`:
 This is the form in which the source's argument with the open `V` proves the two conditions of
 `isColimitReflexivePowerCoconeOfForallIsCompact`: the trivializations are isomorphisms, so the
 `n`-th leg vanishes on a section exactly when the section vanishes on `U ∩ W`. -/
-def isColimitReflexivePowerCoconeOfForallIsCompactRestrict
+def _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isColimitReflexivePowerCoconeOfForallIsCompactRestrict
     (hsurj : ∀ W : X.Opens, IsCompact (W : Set X) →
       ∀ ξ : Γ(unitModule U.toScheme, U.ι ⁻¹ᵁ W),
-        ∃ (n : ℕ) (η : Γ((reflexivePower F n).obj.obj, W)),
-          (Scheme.Modules.presheaf (reflexivePower F n).obj.obj).map
+        ∃ (n : ℕ) (η : Γ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj, W)),
+          (Scheme.Modules.presheaf (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj).map
               (homOfLE (U.ι.image_preimage_le W)).op η
-            = Scheme.Modules.Hom.app (reflexivePowerRestrictLegIso U F σ hstep n).inv
+            = Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLegIso U F σ hstep n).inv
                 (U.ι ⁻¹ᵁ W) ξ)
     (hker : ∀ W : X.Opens, IsCompact (W : Set X) →
-      ∀ (n : ℕ) (η : Γ((reflexivePower F n).obj.obj, W)),
-        (Scheme.Modules.presheaf (reflexivePower F n).obj.obj).map
+      ∀ (n : ℕ) (η : Γ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj, W)),
+        (Scheme.Modules.presheaf (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj).map
             (homOfLE (U.ι.image_preimage_le W)).op η = 0 →
           ∃ (m : ℕ) (h : n ≤ m),
-            Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE h)) W η = 0) :
-    IsColimit (reflexivePowerCocone U F σ hstep) := by
-  refine isColimitReflexivePowerCoconeOfForallIsCompact U F σ hstep (fun W hW ξ => ?_)
+            Scheme.Modules.Hom.app ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerModules F σ).map (homOfLE h)) W η = 0) :
+    IsColimit (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerCocone U F σ hstep) := by
+  refine Stacks.AlgebraicGeometry.CoherentReflexive.isColimitReflexivePowerCoconeOfForallIsCompact U F σ hstep (fun W hW ξ => ?_)
     (fun W hW n η h => ?_)
   · obtain ⟨n, η, hη⟩ := hsurj W hW ξ
     refine ⟨n, η, ?_⟩
-    rw [reflexivePowerPushforwardLeg_app]
-    exact (app_hom_eq_iff_eq_app_inv (reflexivePowerRestrictLegIso U F σ hstep n)
+    rw [Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg_app]
+    exact (Stacks.AlgebraicGeometry.CoherentReflexive.app_hom_eq_iff_eq_app_inv (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLegIso U F σ hstep n)
       (U.ι ⁻¹ᵁ W) _ ξ).2 hη
   · refine hker W hW n η ?_
-    rw [reflexivePowerPushforwardLeg_app] at h
-    have hz := (app_hom_eq_iff_eq_app_inv (reflexivePowerRestrictLegIso U F σ hstep n)
+    rw [Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg_app] at h
+    have hz := (Stacks.AlgebraicGeometry.CoherentReflexive.app_hom_eq_iff_eq_app_inv (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerRestrictLegIso U F σ hstep n)
       (U.ι ⁻¹ᵁ W) _ 0).1 h
     rw [hz, map_zero]
     rfl
 
-variable [IsNormal X] [_root_.SheafOfModules.IsCoherent F.obj.obj]
+variable [Stacks.AlgebraicGeometry.IsNormal X] [Stacks.Root.SheafOfModules.IsCoherent F.obj.obj]
 
 /-- **The colimit assertion of [Stacks, Tag 0EBN] reduced to quasi-compact opens**, on the open
 `U` of the tag itself: the cocone `ℱ^{[n]} ⟶ j_*𝒪_U` attached to a global section `s` of a
 coherent reflexive module is a colimit as soon as, over every quasi-compact open `W`, its legs
 are jointly surjective on sections and kill only sections killed by a power of `s`. -/
-def isColimitSectionIsomorphismOpenCoconeOfForallIsCompact (s : F.obj.obj.sections)
+def _root_.Stacks.AlgebraicGeometry.CoherentReflexive.isColimitSectionIsomorphismOpenCoconeOfForallIsCompact (s : F.obj.obj.sections)
     (hsurj : ∀ W : X.Opens, IsCompact (W : Set X) →
-      ∀ ξ : Γ((Scheme.Modules.pushforward (sectionIsomorphismOpen X F.obj.obj s).ι).obj
-          (unitModule (sectionIsomorphismOpen X F.obj.obj s).toScheme), W),
-        ∃ (n : ℕ) (η : Γ((reflexivePower F n).obj.obj, W)),
+      ∀ ξ : Γ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.sectionIsomorphismOpen X F.obj.obj s).ι).obj
+          (unitModule (Stacks.AlgebraicGeometry.sectionIsomorphismOpen X F.obj.obj s).toScheme), W),
+        ∃ (n : ℕ) (η : Γ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj, W)),
           Scheme.Modules.Hom.app
-            (reflexivePowerPushforwardLeg (sectionIsomorphismOpen X F.obj.obj s) F
-              (sectionObjHom F s)
-              (isIso_restrict_reflexivePowerStep_sectionIsomorphismOpen F s) n) W η = ξ)
+            (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg (Stacks.AlgebraicGeometry.sectionIsomorphismOpen X F.obj.obj s) F
+              (Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom F s)
+              (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_reflexivePowerStep_sectionIsomorphismOpen F s) n) W η = ξ)
     (hker : ∀ W : X.Opens, IsCompact (W : Set X) →
-      ∀ (n : ℕ) (η : Γ((reflexivePower F n).obj.obj, W)),
+      ∀ (n : ℕ) (η : Γ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePower F n).obj.obj, W)),
         Scheme.Modules.Hom.app
-            (reflexivePowerPushforwardLeg (sectionIsomorphismOpen X F.obj.obj s) F
-              (sectionObjHom F s)
-              (isIso_restrict_reflexivePowerStep_sectionIsomorphismOpen F s) n) W η = 0 →
+            (Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerPushforwardLeg (Stacks.AlgebraicGeometry.sectionIsomorphismOpen X F.obj.obj s) F
+              (Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom F s)
+              (Stacks.AlgebraicGeometry.CoherentReflexive.isIso_restrict_reflexivePowerStep_sectionIsomorphismOpen F s) n) W η = 0 →
           ∃ (m : ℕ) (h : n ≤ m),
             Scheme.Modules.Hom.app
-              ((reflexivePowerModules F (sectionObjHom F s)).map (homOfLE h)) W η = 0) :
-    IsColimit (sectionIsomorphismOpenCocone F s) :=
-  isColimitReflexivePowerCoconeOfForallIsCompact _ F _ _ hsurj hker
+              ((Stacks.AlgebraicGeometry.CoherentReflexive.reflexivePowerModules F (Stacks.AlgebraicGeometry.CoherentReflexive.sectionObjHom F s)).map (homOfLE h)) W η = 0) :
+    IsColimit (Stacks.AlgebraicGeometry.CoherentReflexive.sectionIsomorphismOpenCocone F s) :=
+  Stacks.AlgebraicGeometry.CoherentReflexive.isColimitReflexivePowerCoconeOfForallIsCompact _ F _ _ hsurj hker
 
 end AlgebraicGeometry.CoherentReflexive
 

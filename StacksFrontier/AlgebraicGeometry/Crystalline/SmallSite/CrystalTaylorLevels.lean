@@ -30,6 +30,7 @@ thickenings `...SmallSite.wholeSpaceSystem` with `n = 0, 1, 2`.
 * [Stacks Project, Lemma 60.17.5, Tag 07L2](https://stacks.math.columbia.edu/tag/07L2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -39,8 +40,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -224,34 +225,34 @@ theorem envLevelMap_levelMap (n : ℕ) {e e' : ℕ} (h : e ⟶ e') (x : wsEnvelo
 theorem surjective_envLevelMap (n e : ℕ) : Function.Surjective (envLevelMap hp n e) := by
   intro y
   obtain ⟨q, rfl⟩ := (wholeSpaceEnvelopeRingLevelEquiv hp n e).symm.surjective y
-  obtain ⟨x, hx⟩ := _root_.Crystalline.surjective_mk_algebraMap (R := wsEnvelope hp n) S.p
-    (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) q
+  obtain ⟨x, hx⟩ := Crystalline.surjective_mk_algebraMap (R := wsEnvelope hp n) S.p
+    (uniformLevel (affineSituation S hp) + e) q
   exact ⟨x, congrArg (wholeSpaceEnvelopeRingLevelEquiv hp n e).symm hx⟩
 
 /-- An element of `E(n)` vanishing in `Γ(T(n)_e, 𝒪)` is a multiple of `p^{N+e}`. -/
 theorem exists_eq_mul_of_envLevelMap_eq_zero (n e : ℕ) {x : wsEnvelope hp n}
     (h : envLevelMap hp n e x = 0) :
     ∃ z : wsEnvelope hp n,
-      x = ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      x = ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         wsEnvelope hp n) * z := by
   have h' : Ideal.Quotient.mk (DividedPowers.pAdicIdeal
       (A := ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)) (affineSituation S hp).p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) (wsCompletionMap hp n x) =
+        (uniformLevel (affineSituation S hp) + e)) (wsCompletionMap hp n x) =
       0 := by
     have := congrArg (wholeSpaceEnvelopeRingLevelEquiv hp n e) h
     rw [envLevelMap_apply, levelSectionsScalars_apply, RingEquiv.apply_symm_apply] at this
     exact this.trans (map_zero _)
-  exact _root_.Crystalline.exists_eq_mul_of_mk_algebraMap_eq_zero (R := wsEnvelope hp n) S.p _ h'
+  exact Crystalline.exists_eq_mul_of_mk_algebraMap_eq_zero (R := wsEnvelope hp n) S.p _ h'
 
 /-- `p^{N+e}` vanishes in `Γ(T(n)_e, 𝒪)`. -/
 theorem envLevelMap_pow (n e : ℕ) :
     envLevelMap hp n e
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         wsEnvelope hp n) = 0 := by
-  have hmem : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+  have hmem : ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)) ∈ DividedPowers.pAdicIdeal
         (A := ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)) (affineSituation S hp).p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) := by
+        (uniformLevel (affineSituation S hp) + e) := by
     rw [Nat.cast_pow]
     exact Ideal.pow_mem_pow (Ideal.mem_span_singleton_self _) _
   rw [envLevelMap_apply, levelSectionsScalars_apply, map_natCast (wsCompletionMap hp n),
@@ -696,3 +697,5 @@ namespace Crystalline
 end Crystalline
 
 end
+end
+end Stacks

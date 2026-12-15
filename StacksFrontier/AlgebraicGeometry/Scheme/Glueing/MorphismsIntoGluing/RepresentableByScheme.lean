@@ -48,9 +48,10 @@ objects and the gluing datum's index type reduce where the elaborator checks imp
 * [Stacks Project, Tag 01JK](https://stacks.math.columbia.edu/tag/01JK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -866,3 +867,4 @@ public theorem lrsRepresentableByScheme
 end AlgebraicGeometry
 
 end
+end Stacks

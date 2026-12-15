@@ -37,13 +37,15 @@ in the opposite orientation, `V ×_{x.base} x.total`.
 * [Stacks Project, Tag 0893](https://stacks.math.columbia.edu/tag/0893)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -54,7 +56,7 @@ theorem isInvertible_pullback_snd_lineBundle (x : PolarizedFamily B) {V : B.Sche
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (Limits.pullback (B.inclusion.map g) x.toBase).presheaf
       (Limits.pullback (B.inclusion.map g) x.toBase).ringCatSheaf.property
-      ((Scheme.Modules.pullback (Limits.pullback.snd (B.inclusion.map g) x.toBase)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd (B.inclusion.map g) x.toBase)).obj
         x.lineBundle) :=
   have := x.invertible
   Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback
@@ -69,19 +71,19 @@ def stageBaseChange (x : PolarizedFamily B) {V : B.Schemes} (g : V ⟶ x.base) :
   base := V
   total := Limits.pullback (B.inclusion.map g) x.toBase
   toBase := Limits.pullback.fst (B.inclusion.map g) x.toBase
-  proper := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
+  proper := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
     (IsPullback.of_hasPullback (B.inclusion.map g) x.toBase).flip x.proper
-  flat := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat)
+  flat := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat)
     (IsPullback.of_hasPullback (B.inclusion.map g) x.toBase).flip x.flat
   finitePresentation :=
-    ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @LocallyOfFinitePresentation)
+    ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
         (IsPullback.of_hasPullback (B.inclusion.map g) x.toBase).flip x.finitePresentation.1,
-      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiCompact)
+      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
         (IsPullback.of_hasPullback (B.inclusion.map g) x.toBase).flip x.finitePresentation.2.1,
-      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiSeparated)
+      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.QuasiSeparated)
         (IsPullback.of_hasPullback (B.inclusion.map g) x.toBase).flip x.finitePresentation.2.2⟩
   lineBundle :=
-    (Scheme.Modules.pullback (Limits.pullback.snd (B.inclusion.map g) x.toBase)).obj x.lineBundle
+    (AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd (B.inclusion.map g) x.toBase)).obj x.lineBundle
   invertible := x.isInvertible_pullback_snd_lineBundle g
   relativelyAmple :=
     have := x.invertible
@@ -121,7 +123,7 @@ polarization along the second projection of the fibre product. -/
 @[simp]
 theorem stageBaseChange_lineBundle (x : PolarizedFamily B) {V : B.Schemes} (g : V ⟶ x.base) :
     (x.stageBaseChange g).lineBundle =
-      (Scheme.Modules.pullback
+      (AlgebraicGeometry.Scheme.Modules.pullback
         (Limits.pullback.snd (B.inclusion.map g) x.toBase)).obj x.lineBundle := rfl
 
 /-- The morphism carried by a base change has the given morphism of base schemes as its base
@@ -145,3 +147,4 @@ theorem stageBaseChangeHom_lineBundleIso (x : PolarizedFamily B) {V : B.Schemes}
 end AlgebraicGeometry.PolarizedFamily
 
 end
+end Stacks

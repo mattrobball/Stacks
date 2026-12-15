@@ -13,6 +13,7 @@ file provides the right-handed companion `Algebra.rmul`, realizing the opposite 
 
 @[expose] public section
 
+namespace Stacks
 variable (F B : Type*) [CommSemiring F] [Semiring B] [Algebra F B]
 
 /-- Right multiplication as an algebra homomorphism `Bᵐᵒᵖ →ₐ[F] Module.End F B`; the
@@ -30,3 +31,4 @@ lemma Algebra.rmul_apply (b : Bᵐᵒᵖ) (z : B) : Algebra.rmul F B b z = z * b
 
 lemma Algebra.rmul_injective : Function.Injective (Algebra.rmul F B) := fun b c h ↦
   MulOpposite.unop_injective <| by simpa using DFunLike.congr_fun h 1
+end Stacks

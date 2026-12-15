@@ -52,19 +52,20 @@ the values of `F` lie in the universe of the objects of `Def_X`, not in the morp
 * [Stacks Project, Tag 0E42](https://stacks.math.columbia.edu/tag/0E42)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-- **`Inf(Def_X) = 0` when `Der_k(𝒪_X, 𝒪_X) = 0`.** For an algebraic space `X` over `k` without
@@ -100,7 +101,7 @@ bijective. -/
 @[stacks 0ET7 "for a proper algebraic space X over k and Λ complete local with residue field k, \
 the functor of isomorphism classes of Def_X has a hull"]
 public theorem exists_hull_spaceIsomorphismClasses (hcl : IsClassical Λ k)
-    (hproper : Space.IsProper B (Spec (.of Λ)) hΛ toK) :
+    (hproper : AlgebraicGeometry.Space.IsProper B (Spec (.of Λ)) hΛ toK) :
     let G := isomorphismClasses
       (BasedCategory.ofFunctor (spaceDeformationProjection B hΛ hSpec X hX toK))
       (isDeformationCategory_spaceDeformationProjection B hΛ hSpec X hX
@@ -118,7 +119,7 @@ public theorem exists_hull_spaceIsomorphismClasses (hcl : IsClassical Λ k)
 @[stacks 0ET7 "if Der_k(O_X, O_X) = 0, the functor of isomorphism classes of Def_X is \
 prorepresentable"]
 public theorem isProrepresentableULift_spaceIsomorphismClasses (hcl : IsClassical Λ k)
-    (hproper : Space.IsProper B (Spec (.of Λ)) hΛ toK)
+    (hproper : AlgebraicGeometry.Space.IsProper B (Spec (.of Λ)) hΛ toK)
     (hDer : ∀ D : SpaceDerivations B hΛ (spaceStructureMap B hΛ hSpec X hX toK), D = 0) :
     IsProrepresentableULift (isomorphismClasses
       (BasedCategory.ofFunctor (spaceDeformationProjection B hΛ hSpec X hX toK))
@@ -147,3 +148,4 @@ public theorem isProrepresentableULift_spaceIsomorphismClasses (hcl : IsClassica
 end Deformation.Examples
 
 end
+end Stacks

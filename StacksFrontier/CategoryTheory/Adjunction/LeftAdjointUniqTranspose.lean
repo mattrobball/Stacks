@@ -18,13 +18,15 @@ other.
   left adjoints, is its transpose for the other adjunction.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₀ v₁ u₀ u₁
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 /-- The transpose of a morphism out of one of two left adjoints of the same functor, precomposed
 with the comparison of the two left adjoints, is its transpose for the other adjunction.
@@ -34,7 +36,7 @@ This is `CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app` read through
 public theorem homEquiv_leftAdjointUniq_inv_app_comp {C : Type u₀} {D : Type u₁} [Category.{v₀} C]
     [Category.{v₁} D] {F F' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F' ⊣ G) (M : C) {N : D}
     (φ : F.obj M ⟶ N) :
-    adj2.homEquiv M N ((leftAdjointUniq adj1 adj2).inv.app M ≫ φ) = adj1.homEquiv M N φ := by
+    adj2.homEquiv M N ((Adjunction.leftAdjointUniq adj1 adj2).inv.app M ≫ φ) = adj1.homEquiv M N φ := by
   rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit,
     ← Adjunction.unit_leftAdjointUniq_hom_app adj1 adj2, Category.assoc,
     ← CategoryTheory.Functor.map_comp, Iso.hom_inv_id_app_assoc]
@@ -53,7 +55,7 @@ With `e` a variable nothing reduces, and the consumer supplies the equation sepa
 against its own definition. -/
 public theorem homEquiv_eq_of_eq_leftAdjointUniq_inv_app_comp {C : Type u₀} {D : Type u₁}
     [Category.{v₀} C] [Category.{v₁} D] {F F' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F' ⊣ G)
-    (e : F ≅ F') (he : e = leftAdjointUniq adj1 adj2) (M : C) {N : D} (φ : F.obj M ⟶ N) :
+    (e : F ≅ F') (he : e = Adjunction.leftAdjointUniq adj1 adj2) (M : C) {N : D} (φ : F.obj M ⟶ N) :
     adj2.homEquiv M N (e.inv.app M ≫ φ) = adj1.homEquiv M N φ := by
   subst he
   exact homEquiv_leftAdjointUniq_inv_app_comp adj1 adj2 M φ
@@ -67,7 +69,7 @@ This is the `Equiv.symm` form of
 public theorem leftAdjointUniq_hom_app_comp_homEquiv_symm'' {C : Type u₀} {D : Type u₁}
     [Category.{v₀} C] [Category.{v₁} D] {F F' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F' ⊣ G)
     {x : C} {y : D} (t : x ⟶ G.obj y) :
-    (leftAdjointUniq adj1 adj2).hom.app x ≫ (adj2.homEquiv x y).symm t =
+    (Adjunction.leftAdjointUniq adj1 adj2).hom.app x ≫ (adj2.homEquiv x y).symm t =
       (adj1.homEquiv x y).symm t :=
   (adj1.homEquiv x y).injective <| by
     rw [homEquiv_leftAdjointUniq_hom_app_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
@@ -101,11 +103,11 @@ public theorem homEquiv_leftAdjointUniq_ofNatIsoRight_hom_app_comp {C : Type u�
     [Category.{v₀} C] [Category.{v₁} D] {F F' : C ⥤ D} {G G' : D ⥤ C} (adj1 : F ⊣ G)
     (adj2 : F' ⊣ G') (i : G ≅ G') {x : C} {y : D} (k : F'.obj x ⟶ y) :
     adj1.homEquiv x y
-          ((leftAdjointUniq (adj1.ofNatIsoRight i) adj2).hom.app x ≫ k) =
+          ((Adjunction.leftAdjointUniq (adj1.ofNatIsoRight i) adj2).hom.app x ≫ k) =
       adj2.homEquiv x y k ≫ i.inv.app y :=
   (Iso.eq_comp_inv (i.app y)).mpr
     ((Adjunction.homEquiv_ofNatIsoRight_apply adj1 i
-          ((leftAdjointUniq (adj1.ofNatIsoRight i) adj2).hom.app x ≫ k)).symm.trans
+          ((Adjunction.leftAdjointUniq (adj1.ofNatIsoRight i) adj2).hom.app x ≫ k)).symm.trans
       (homEquiv_leftAdjointUniq_hom_app_comp (adj1.ofNatIsoRight i) adj2 k))
 
 /-- **The transpose identity with the comparison of the two left adjoints left opaque**, given
@@ -128,7 +130,7 @@ definitional step it needs is affordable. -/
 public theorem homEquiv_eq_of_eq_leftAdjointUniq_ofNatIsoRight_symm {C : Type u₀}
     {D : Type u₁} [Category.{v₀} C] [Category.{v₁} D] {F F' : C ⥤ D} {G G' : D ⥤ C} (adj1 : F ⊣ G)
     (adj2 : F' ⊣ G') (j : G' ≅ G) (e : F ≅ F')
-    (he : e = leftAdjointUniq (adj1.ofNatIsoRight j.symm) adj2) {x : C} {y : D}
+    (he : e = Adjunction.leftAdjointUniq (adj1.ofNatIsoRight j.symm) adj2) {x : C} {y : D}
     (k : F'.obj x ⟶ y) :
     adj1.homEquiv x y (e.hom.app x ≫ k) = adj2.homEquiv x y k ≫ j.hom.app y := by
   subst he
@@ -137,3 +139,4 @@ public theorem homEquiv_eq_of_eq_leftAdjointUniq_ofNatIsoRight_symm {C : Type u�
 end CategoryTheory.Adjunction
 
 end
+end Stacks

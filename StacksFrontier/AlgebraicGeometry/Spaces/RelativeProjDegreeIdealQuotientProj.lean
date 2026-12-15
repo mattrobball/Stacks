@@ -101,41 +101,43 @@ quotient homomorphism, which is an epimorphism.
 * [Stacks Project, Tag 07ZG](https://stacks.math.columbia.edu/tag/07ZG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal Filter
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
 open Stacks.AlgebraicGeometry.Tag07ZGMorphism
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Epimorphisms of quasi-coherent modules, read on a scheme point -/
 
 /-- **The global sections of a sheaf of modules on a scheme are bounded in terms of its sections
 over the affine opens**: if those are at most `c`, the global sections are at most
 `max c (size Y) ^ size Y`, by the sheaf property for the cover by all affine opens. -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.mk_sections_top_le_of_forall_affineOpens
-    {Y : Scheme.{u}} (P : Y.Modules) {c : Cardinal.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mk_sections_top_le_of_forall_affineOpens
+    {Y : AlgebraicGeometry.Scheme.{u}} (P : Y.Modules) {c : Cardinal.{u}}
     (hc : ∀ O : Y.affineOpens, #Γ(P, O.val) ≤ c) :
-    #Γ(P, ⊤) ≤ max c Y.size ^ Y.size := by
+    #Γ(P, ⊤) ≤ max c (AlgebraicGeometry.Scheme.size Y) ^ (AlgebraicGeometry.Scheme.size Y) := by
   let F : TopCat.Sheaf AddCommGrpCat.{u} Y := ⟨P.presheaf, P.isSheaf⟩
   have hinj : Function.Injective
       (fun s : Γ(P, ⊤) => fun O : Y.affineOpens =>
         P.presheaf.map (homOfLE (le_top : O.val ≤ ⊤)).op s) := fun s t hst =>
     TopCat.Sheaf.eq_of_locally_eq' F (fun O : Y.affineOpens => O.val) ⊤ (fun O => homOfLE le_top)
       (AlgebraicGeometry.iSup_affineOpens_eq_top Y).ge s t (congrFun hst)
-  have hD : max c Y.size ≠ 0 :=
-    ((aleph0_pos.trans_le Y.aleph0_le_size).trans_le (le_max_right _ _)).ne'
+  have hD : max c (AlgebraicGeometry.Scheme.size Y) ≠ 0 :=
+    ((aleph0_pos.trans_le (AlgebraicGeometry.Scheme.aleph0_le_size Y)).trans_le (le_max_right _ _)).ne'
   calc #Γ(P, ⊤) ≤ #(∀ O : Y.affineOpens, Γ(P, O.val)) := Cardinal.mk_le_of_injective hinj
     _ = Cardinal.prod fun O : Y.affineOpens => #Γ(P, O.val) := Cardinal.mk_pi _
-    _ ≤ Cardinal.prod fun _ : Y.affineOpens => max c Y.size :=
+    _ ≤ Cardinal.prod fun _ : Y.affineOpens => max c (AlgebraicGeometry.Scheme.size Y) :=
         Cardinal.prod_le_prod _ _ fun O => (hc O).trans (le_max_left _ _)
-    _ = max c Y.size ^ #Y.affineOpens := by rw [Cardinal.prod_const, lift_id, lift_id]
-    _ ≤ max c Y.size ^ Y.size := Cardinal.power_le_power_left hD Y.mk_affineOpens_le_size
+    _ = max c (AlgebraicGeometry.Scheme.size Y) ^ #Y.affineOpens := by rw [Cardinal.prod_const, lift_id, lift_id]
+    _ ≤ max c (AlgebraicGeometry.Scheme.size Y) ^ (AlgebraicGeometry.Scheme.size Y) := Cardinal.power_le_power_left hD (AlgebraicGeometry.Scheme.mk_affineOpens_le_size Y)
 
 section Epi
 
@@ -143,7 +145,7 @@ section Epi
 the sections over the chart of an affine open of the scheme.** -/
 theorem surjective_val_app_selfOpensFunctor_of_epi (T : BigFppfOver B S hS)
     {M N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (q : M ⟶ N) [Epi q] (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (q : M ⟶ N) [Epi q] (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (O : (chartScheme (idEtaleChart B S hS T)).affineOpens) :
     Function.Surjective (q.val.app (op ((selfOpensFunctor B S hS T).obj O.val))) := by
   refine surjective_val_app_of_epi_of_isQuasicoherentOnSite q inferInstance hM hN _ ?_
@@ -154,7 +156,7 @@ theorem surjective_val_app_selfOpensFunctor_of_epi (T : BigFppfOver B S hS)
 space is an epimorphism.**  It is surjective on the sections over every affine open. -/
 theorem epi_pushforward_selfOpens_map (T : BigFppfOver B S hS)
     {M N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (q : M ⟶ N) [hq : Epi q] (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
+    (q : M ⟶ N) [hq : Epi q] (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     haveI := isContinuous_selfOpensFunctor B S hS T
     Epi ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).map q) := by
   have := isContinuous_selfOpensFunctor B S hS T
@@ -174,18 +176,18 @@ variable {X : AlgebraicSpaces B S hS}
   (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
-  (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
+  (h₁q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₁.piece n)))
   (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
   (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
-  (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
+  (h₂q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₂.piece n)))
   (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
   (ψ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜₁ 𝒜₂)
   (hsurj : ∀ (n : ℤ) (W : SmallEtale B S hS X.obj),
-    IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
       Function.Surjective ((ψ.app n).val.app (op W)))
 
 local notation "𝔰₁" => RelativeProjSituation.mk B S hS X 𝒜₁ h₁c h₁n h₁q h₁k
@@ -504,7 +506,7 @@ abbrev preQuotProj (n : ℤ) : (s.algebra.piece n).val ⟶ s.preQuotPiece ℐ n 
 theorem preQuotProj_surjective (n : ℤ) (U : (SmallEtale s.site s.base s.containsBase
     s.space.obj)ᵒᵖ) :
     Function.Surjective ((s.preQuotProj ℐ n).app U) :=
-  (ℐ.piece n).toSubmodule.mkQ_app_surjective U
+  (PresheafOfModules.Submodule.mkQ_app_surjective (ℐ.piece n).toSubmodule U)
 
 /-- A local section of `𝒜_n` dies in the sectionwise quotient exactly when it lies in `ℐ_n`. -/
 theorem preQuotProj_app_eq_zero_iff (n : ℤ)
@@ -590,8 +592,8 @@ theorem epi_quotientMkApp (n : ℤ) : Epi (s.quotientMkApp ℐ n) :=
 /-- **The pieces of `𝒜/ℐ` are quasi-coherent** when those of `ℐ` are: each is a cokernel of a
 morphism of quasi-coherent modules. -/
 theorem isQuasicoherent_quotientAlgebra_piece
-    (hℐ : ∀ n : ℤ, (ℐ.piece n).toSheafOfModules.IsQuasicoherentOnSite) (n : ℤ) :
-    ((s.quotientAlgebra ℐ).piece n).IsQuasicoherentOnSite :=
+    (hℐ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (ℐ.piece n).toSheafOfModules)) (n : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite ((s.quotientAlgebra ℐ).piece n)) :=
   (SheafOfModules.isQuasicoherentOnSite
       (structureRingSheaf s.site s.base s.containsBase s.space)).prop_of_iso
     (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel (ℐ.piece n).ι)
@@ -604,18 +606,18 @@ theorem isQuasicoherent_quotientAlgebra_piece
 /-- A graded ideal of the situation with quasi-coherent pieces, as a quasi-coherent graded ideal
 `AlgebraicGeometry.Space.RelativeProjSituation.GradedIdeal`. -/
 def MulStableGradedSubmodule.toGradedIdeal
-    (hℐ : ∀ n : ℤ, (ℐ.piece n).toSheafOfModules.IsQuasicoherentOnSite) : s.GradedIdeal where
+    (hℐ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (ℐ.piece n).toSheafOfModules)) : s.GradedIdeal where
   toIdeal := ℐ.toIdeal
   isQuasicoherent := hℐ
 
 /-- **Situation 0849 for the quotient `𝒜/ℐ`** by a graded ideal with quasi-coherent pieces: the
 quotient situation `AlgebraicGeometry.Space.RelativeProjSituation.GradedIdeal.quotientSituation` of
 `ℐ`, with the same site, base and algebraic space, and the graded algebra `𝒜/ℐ`. -/
-def quotient (hℐ : ∀ n : ℤ, (ℐ.piece n).toSheafOfModules.IsQuasicoherentOnSite) :
+def quotient (hℐ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (ℐ.piece n).toSheafOfModules)) :
     RelativeProjSituation.{u, u} :=
   (MulStableGradedSubmodule.toGradedIdeal (s := s) ℐ hℐ).quotientSituation
 
-variable (hℐ : ∀ n : ℤ, (ℐ.piece n).toSheafOfModules.IsQuasicoherentOnSite)
+variable (hℐ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (ℐ.piece n).toSheafOfModules))
 
 /-- The quotient situation has the same site. -/
 @[simp] theorem quotient_site : (s.quotient ℐ hℐ).site = s.site := rfl
@@ -642,7 +644,7 @@ include hℐ in
 /-- The quotient homomorphism is surjective on the sections over every affine étale chart. -/
 theorem surjective_quotientMkApp_app (n : ℤ) (W : SmallEtale s.site s.base s.containsBase
     s.space.obj)
-    (hW : IsAffine ((SmallEtale.toOver s.site s.base s.containsBase s.space.obj ⋙
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver s.site s.base s.containsBase s.space.obj ⋙
       BigFppfOver.toScheme s.site s.base s.containsBase).obj W)) :
     Function.Surjective ((s.quotientMkApp ℐ n).val.app (op W)) :=
   surjective_val_app_of_epi_of_isQuasicoherentOnSite (F := s.space.obj) (hF := s.space.property)
@@ -741,12 +743,12 @@ theorem preimage_range_quotientProjHom (T : BigFppfOver s.site s.base s.contains
     (f : yoneda.obj T ⟶ s.space.obj) :
     (Subfunctor.range (s.quotientProjHom ℐ hℐ)).preimage (s.relativeProjPoints.fibreToSpace T f) =
       Subfunctor.range (yoneda.map (s.quotientFibreMap ℐ hℐ T f)) :=
-  Subfunctor.preimage_range_of_isPullback (s.isPullback_quotientFibreMap ℐ hℐ T f).1
+  CategoryTheory.Subfunctor.preimage_range_of_isPullback (s.isPullback_quotientFibreMap ℐ hℐ T f).1
 
 /-- `Proj_X(𝒜/ℐ) ⟶ Proj_X(𝒜)` is a monomorphism: it is a closed immersion. -/
 theorem mono_quotientProjHom : Mono (s.quotientProjHom ℐ hℐ) := by
   have hPmono : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)) ≤
       MorphismProperty.monomorphisms (BigFppfOver s.site s.base s.containsBase) := by
     intro A A' g hg
@@ -760,7 +762,7 @@ theorem mono_quotientProjHom : Mono (s.quotientProjHom ℐ hℐ) := by
     (MorphismProperty.relative_monotone hPmono _ (s.isClosedImmersion_quotientProjHom ℐ hℐ))
 
 /-- The range of a monomorphism out of an fppf sheaf is an fppf sheaf. -/
-theorem _root_.AlgebraicGeometry.Space.isSheaf_range_of_mono
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheaf_range_of_mono
     {Z P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (i : Z ⟶ P) [hi : Mono i]
     (hZ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Z) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (Subfunctor.range i).toFunctor :=
@@ -776,10 +778,10 @@ theorem range_eq_range_quotientProjHom_of_fibre {Z : (BigFppfOver s.site s.base 
     (hZ : Presheaf.IsSheaf (BigFppfOver.topology s.site s.base s.containsBase) Z)
     {W : BigFppfOver s.site s.base s.containsBase} (w : yoneda.obj W ⟶ s.space.obj)
     (hwe : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf w)
     (hws : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf w)
     (h : (Subfunctor.range i).preimage (s.relativeProjPoints.fibreToSpace W w) =
       Subfunctor.range (yoneda.map (s.quotientFibreMap ℐ hℐ W w))) :
@@ -797,3 +799,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,14 +61,16 @@ S_𝔭` instance, while `Module.Flat.trans S (Localization.AtPrime 𝔭) _` and
 * [Stacks Project, Tag 05IA](https://stacks.math.columbia.edu/tag/05IA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CommRingCat
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CommRingCat
+open scoped _root_.TensorProduct
 
 universe u w
 
 namespace Module
+open scoped _root_.Module
 
 /-- **The fibre of a module at a prime where it is free of rank `p` has dimension `p`.** If the
 localization of `N` at a prime `𝔭` of `S` has a basis indexed by `Fin p` over `S_𝔭`, then the
@@ -143,7 +145,7 @@ The two hypotheses of `Module.bijective_of_forall_flat_localizedModule_genericFi
 `Module.flat_localizedModule_of_basis_localizedModule`. -/
 theorem bijective_of_forall_basis_localizedModule_genericFibre (R S : Type u) [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.Finite S N] (p : ℕ) (alpha : (Fin p → S) →ₗ[S] N)
     (hbasis : ∀ (r : Ideal R) (_ : r.IsPrime),
@@ -166,7 +168,7 @@ hypotheses of `Module.bijective_of_forall_basis_localizedModule_genericFibre` th
 free of rank `p` over `S`, the surjection being an isomorphism. -/
 theorem nonempty_basis_of_forall_basis_localizedModule_genericFibre (R S : Type u)
     [CommRing R] [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.Finite S N] (p : ℕ) (alpha : (Fin p → S) →ₗ[S] N)
     (hbasis : ∀ (r : Ideal R) (_ : r.IsPrime),
@@ -181,3 +183,4 @@ theorem nonempty_basis_of_forall_basis_localizedModule_genericFibre (R S : Type 
 end Module
 
 end
+end Stacks

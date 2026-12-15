@@ -32,13 +32,15 @@ basis. The linear order and the decidable equality which the two bases need are 
 the existence results used here and so do not appear in these statements.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
@@ -70,3 +72,4 @@ theorem isFiniteFreeSummand_symmetricPower
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

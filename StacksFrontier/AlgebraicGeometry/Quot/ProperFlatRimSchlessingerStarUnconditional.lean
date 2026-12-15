@@ -27,15 +27,17 @@ No declaration here carries a Stacks tag.
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Deformation.Artin
+open _root_.CategoryTheory Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **(RS\*) for the stack of finitely presented, flat and proper algebraic spaces.** Over any
 base scheme `S` of the big fppf site, the stack `Spaces'_{fp, flat, proper}` satisfies condition
@@ -49,3 +51,4 @@ theorem satisfiesRSStar_cartesianProperFlat_unconditional :
 end AlgebraicGeometry
 
 end
+end Stacks

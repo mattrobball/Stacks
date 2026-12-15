@@ -35,7 +35,8 @@ termwise into a bicomplex, see `HomologicalComplex₃.int₂₃`.
 
 @[expose] public section
 
-open CategoryTheory Limits ComplexShape
+namespace Stacks
+open _root_.CategoryTheory Limits ComplexShape
 
 add_to_stacks 012Z "for any shapes with a `TotalComplexShape`, over any preadditive category"
   HomologicalComplex₂.total
@@ -49,6 +50,7 @@ add_to_stacks 012Z "`D₂` acts on the summand `A^{p, q}` by `ε₂ • d₂^{p,
 add_to_stacks 012Z "`Tot` as a functor" HomologicalComplex₂.totalFunctor
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
@@ -63,7 +65,7 @@ theorem hasTotal_of_finite (K : HomologicalComplex₂ C c₁ c₂) (c₁₂ : Co
     [TotalComplexShape c₁ c₂ c₁₂] [HasFiniteCoproducts C]
     (h : ∀ n, {pq : I₁ × I₂ | π c₁ c₂ c₁₂ pq = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite) :
     K.HasTotal c₁₂ :=
-  GradedObject.hasMap_of_finite _ _ h
+  CategoryTheory.GradedObject.hasMap_of_finite _ _ h
 
 end existence
 
@@ -73,27 +75,28 @@ variable {I₁ I₂ I₁₂ : Type*} {c₁ : ComplexShape I₁} {c₂ : ComplexS
   (c₁₂ : ComplexShape I₁₂) [DecidableEq I₁₂] [TotalComplexShape c₁ c₂ c₁₂]
 
 namespace total
+open scoped _root_.HomologicalComplex₂.total
 
 variable {K L : HomologicalComplex₂ C c₁ c₂} (φ φ' : K ⟶ L) [K.HasTotal c₁₂] [L.HasTotal c₁₂]
 
 @[simp]
-lemma map_add : map (φ + φ') c₁₂ = map φ c₁₂ + map φ' c₁₂ := by
+lemma map_add : _root_.HomologicalComplex₂.total.map (φ + φ') c₁₂ = _root_.HomologicalComplex₂.total.map φ c₁₂ + _root_.HomologicalComplex₂.total.map φ' c₁₂ := by
   ext
   simp
 
 @[simp]
-lemma map_neg : map (-φ) c₁₂ = -map φ c₁₂ := by
+lemma map_neg : _root_.HomologicalComplex₂.total.map (-φ) c₁₂ = -_root_.HomologicalComplex₂.total.map φ c₁₂ := by
   ext
   simp
 
 @[simp]
-lemma map_sub : map (φ - φ') c₁₂ = map φ c₁₂ - map φ' c₁₂ := by
+lemma map_sub : _root_.HomologicalComplex₂.total.map (φ - φ') c₁₂ = _root_.HomologicalComplex₂.total.map φ c₁₂ - _root_.HomologicalComplex₂.total.map φ' c₁₂ := by
   ext
   simp
 
 variable (K L) in
 @[simp]
-lemma map_zero : map (0 : K ⟶ L) c₁₂ = 0 := by
+lemma map_zero : _root_.HomologicalComplex₂.total.map (0 : K ⟶ L) c₁₂ = 0 := by
   ext
   simp
 
@@ -101,7 +104,7 @@ end total
 
 variable (C c₁ c₂) [∀ (K : HomologicalComplex₂ C c₁ c₂), K.HasTotal c₁₂]
 
-instance : (totalFunctor C c₁ c₂ c₁₂).Additive where
+instance : (_root_.HomologicalComplex₂.totalFunctor C c₁ c₂ c₁₂).Additive where
   map_add := total.map_add _ _ _
 
 end additive
@@ -123,3 +126,4 @@ theorem ιTotal_d_up_ℤ (p q n : ℤ) (h : p + q = n) :
   simp
 
 end HomologicalComplex₂
+end Stacks

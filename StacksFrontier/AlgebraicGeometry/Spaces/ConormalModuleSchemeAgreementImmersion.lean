@@ -141,44 +141,44 @@ namespace AlgebraicGeometry.Space
 
 -- See the implementation notes: this keeps the elaborator from unfolding the inverse image to
 -- its construction, which does not terminate.
-attribute [local irreducible] modulePullback
+attribute [local irreducible] Stacks.AlgebraicGeometry.Space.modulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inclusion of an open of the site, read as a morphism of algebraic spaces, is étale.**
 Its morphism of schemes is the inclusion of a Zariski open by
 `AlgebraicGeometry.Space.etale_toScheme_map_openSubHom`, and for a represented morphism that is
 étaleness after every representable base change. -/
-theorem isEtale_representedSpaceMap_openSubHom (A : BigFppfOver B S hS)
-    (O : ((BigFppfOver.toScheme B S hS).obj A).Opens) :
-    IsEtale B S hS (representedSpaceMap B S hS (openSubHom A O)).hom :=
-  isEtale_of_presheaf_etale B S hS
-    ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) (openSubHom A O)).2
-      (etale_toScheme_map_openSubHom B S hS A O))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEtale_representedSpaceMap_openSubHom (A : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (O : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A).Opens) :
+    Stacks.AlgebraicGeometry.Space.IsEtale B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.openSubHom A O)).hom :=
+  Stacks.AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS
+    ((Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.Space.openSubHom A O)).2
+      (Stacks.AlgebraicGeometry.Space.etale_toScheme_map_openSubHom B S hS A O))
 
-variable {R V : BigFppfOver B S hS}
+variable {R V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **A represented immersion of schemes is an immersion of algebraic spaces.**  Immersions of
 schemes are stable under base change, so for a represented morphism the definition of Stacks
 02YU (5) is exactly immersion of the underlying morphism of schemes. -/
-theorem isImmersion_representedSpaceMap (j : R ⟶ V)
-    [hj : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j)] :
-    IsImmersion B S hS (representedSpaceMap B S hS j).hom :=
-  (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.isImmersion_representedSpaceMap (j : R ⟶ V)
+    [hj : AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)] :
+    Stacks.AlgebraicGeometry.Space.IsImmersion B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j).hom :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
     (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) j).2 hj
 
 /-- **For a represented closed immersion, the inverse image of the kernel ideal sheaf is the
 inverse image of the defining ideal sheaf of its range.**  This is
 `AlgebraicGeometry.Space.kernelIdealSheaf_representedSpaceMap` read inside the inverse image. -/
-def modulePullbackKernelIdealSheafDefiningIdealSheafIso (j : R ⟶ V)
-    (hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j)) :
-    (modulePullback B S hS (representedSpaceMap B S hS j)).obj
-        (kernelIdealSheaf B S hS (representedSpaceMap B S hS j)).toSheafOfModules ≅
-      (modulePullback B S hS (representedSpaceMap B S hS j)).obj
-        (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
-          (closedSubspaceRange B S hS j hj)).toSheafOfModules :=
-  eqToIso (by rw [kernelIdealSheaf_representedSpaceMap B S hS j hj])
+def _root_.Stacks.AlgebraicGeometry.Space.modulePullbackKernelIdealSheafDefiningIdealSheafIso (j : R ⟶ V)
+    (hj : AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)) :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).obj
+        (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).toSheafOfModules ≅
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)).obj
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS ⟨yoneda.obj V, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩
+          (Stacks.AlgebraicGeometry.Space.closedSubspaceRange B S hS j hj)).toSheafOfModules :=
+  eqToIso (by rw [Stacks.AlgebraicGeometry.Space.kernelIdealSheaf_representedSpaceMap B S hS j hj])
 
 /-- **Stacks 04G2, part (1).**  For a morphism `j : R ⟶ V` of the big fppf category over `S`
 whose underlying morphism of schemes is an **immersion**, the conormal module of [Stacks Project,
@@ -193,39 +193,39 @@ applied over the ambient open of [Stacks Project, Tag 04CE], transported back to
 @[stacks 04G2 "part (1): for an immersion of schemes of the site, the conormal sheaf of 04CN of \
 the represented morphism is the associated module of the conormal sheaf of Morphisms, Definition \
 01R2"]
-def conormalModuleOfImmersionRepresentedIso (j : R ⟶ V)
-    [AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j)] :
-    immersionConormalModule B S hS (representedSpaceMap B S hS j)
-        (isImmersion_representedSpaceMap B S hS j) ≅
-      (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-            ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
-          (Stacks.Conormal.conormalSheaf ((BigFppfOver.toScheme B S hS).map j))) :=
-  ((modulePullbackIdIso B S hS ⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩).app
-        (immersionConormalModule B S hS (representedSpaceMap B S hS j)
-          (isImmersion_representedSpaceMap B S hS j))).symm ≪≫
-    conormalModuleOfImmersionEtaleRestrictionIso B S hS
-        (𝟙 (⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩ : AlgebraicSpaces B S hS))
-        (representedSpaceMap B S hS (immersionCoborderLift B S hS j))
-        (representedSpaceMap B S hS j)
-        (representedSpaceMap B S hS
-          (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange))
-        (isPullback_representedSpaceMap_immersionCoborderLift B S hS j)
-        (isImmersion_representedSpaceMap B S hS j)
-        (isEtale_representedSpaceMap_openSubHom B S hS V
-          ((BigFppfOver.toScheme B S hS).map j).coborderRange) ≪≫
-      conormalModuleOfImmersionKernelPullbackIso B S hS
-          (representedSpaceMap B S hS (immersionCoborderLift B S hS j)) _ ≪≫
-        modulePullbackKernelIdealSheafDefiningIdealSheafIso B S hS
-            (immersionCoborderLift B S hS j)
-            (isClosedImmersion_toScheme_map_immersionCoborderLift B S hS j) ≪≫
-          representedDefiningIdealPullbackConormalSheafIso B S hS
-              (immersionCoborderLift B S hS j) ≪≫
-            (representedSmallEtaleModuleEquivalence B S hS R).functor.mapIso
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-                  ((BigFppfOver.toScheme B S hS).obj R) R.left.property).mapIso
+def _root_.Stacks.AlgebraicGeometry.Space.conormalModuleOfImmersionRepresentedIso (j : R ⟶ V)
+    [AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)] :
+    Stacks.AlgebraicGeometry.Space.immersionConormalModule B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+        (Stacks.AlgebraicGeometry.Space.isImmersion_representedSpaceMap B S hS j) ≅
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
+          (Stacks.Conormal.conormalSheaf ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j))) :=
+  ((Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS ⟨yoneda.obj R, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS R⟩).app
+        (Stacks.AlgebraicGeometry.Space.immersionConormalModule B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+          (Stacks.AlgebraicGeometry.Space.isImmersion_representedSpaceMap B S hS j))).symm ≪≫
+    Stacks.AlgebraicGeometry.Space.conormalModuleOfImmersionEtaleRestrictionIso B S hS
+        (𝟙 (⟨yoneda.obj R, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS R⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j))
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS
+          (Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange))
+        (Stacks.AlgebraicGeometry.Space.isPullback_representedSpaceMap_immersionCoborderLift B S hS j)
+        (Stacks.AlgebraicGeometry.Space.isImmersion_representedSpaceMap B S hS j)
+        (Stacks.AlgebraicGeometry.Space.isEtale_representedSpaceMap_openSubHom B S hS V
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange) ≪≫
+      Stacks.AlgebraicGeometry.Space.conormalModuleOfImmersionKernelPullbackIso B S hS
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j)) _ ≪≫
+        Stacks.AlgebraicGeometry.Space.modulePullbackKernelIdealSheafDefiningIdealSheafIso B S hS
+            (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j)
+            (Stacks.AlgebraicGeometry.Space.isClosedImmersion_toScheme_map_immersionCoborderLift B S hS j) ≪≫
+          Stacks.AlgebraicGeometry.Space.representedDefiningIdealPullbackConormalSheafIso B S hS
+              (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) ≪≫
+            (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.mapIso
+              ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).mapIso
                 (Stacks.Conormal.conormalSheafLiftCoborderIso
-                  ((BigFppfOver.toScheme B S hS).map j)))
+                  ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)))
 
 end AlgebraicGeometry.Space
 

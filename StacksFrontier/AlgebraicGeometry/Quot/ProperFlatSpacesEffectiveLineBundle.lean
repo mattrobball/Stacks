@@ -40,13 +40,15 @@ closed fibre `Y₀ ≅ X` is nontrivial; the canonical section of `𝒪_Y(D)` gi
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Deformation Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- On a proper flat algebraic space `Y` over a complete Noetherian local ring `A` with a point,
 the invertible module `𝒪_Y(D)` of an effective Cartier divisor restricts to the closed fibre
@@ -55,17 +57,17 @@ need not be nonzero, but some graded piece of it is
 (`AlgebraicGeometry.exists_unit_hom_adicFibre_zero_ne_zero`). -/
 theorem exists_unit_hom_adicFibre_zero_associatedInvertibleSheaf_ne_zero
     (B : BigFppfSite.{u}) {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    [IsAdicComplete (maximalIdeal A) A] {hA : B.Contains (Spec (.of A))}
-    (Y : AlgebraicSpaces B (Spec (.of A)) hA) (fY : Y ⟶ schemeSpace (baseObject A B hA))
-    (hprop : IsProper B (Spec (.of A)) hA fY.hom)
-    (hflat : IsFlat B (Spec (.of A)) hA fY.hom)
-    (D : ClosedSubspaces B (Spec (.of A)) hA Y.obj)
-    (hD : IsEffectiveCartierDivisor B (Spec (.of A)) hA Y D)
-    (hne : Nonempty (points B (Spec (.of A)) hA Y.obj)) :
+    [IsAdicComplete (maximalIdeal A) A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+    (Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) (fY : Y ⟶ schemeSpace (baseObject A B hA))
+    (hprop : IsProper B (AlgebraicGeometry.Spec (.of A)) hA fY.hom)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA fY.hom)
+    (D : ClosedSubspaces B (AlgebraicGeometry.Spec (.of A)) hA Y.obj)
+    (hD : IsEffectiveCartierDivisor B (AlgebraicGeometry.Spec (.of A)) hA Y D)
+    (hne : Nonempty (points B (AlgebraicGeometry.Spec (.of A)) hA Y.obj)) :
     ∃ t : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B
-        (Spec (.of A)) hA (adicFibreSpaceOf A (maximalIdeal A) B hA Y fY 0).obj
+        (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpaceOf A (maximalIdeal A) B hA Y fY 0).obj
           (adicFibreSpaceOf A (maximalIdeal A) B hA Y fY 0).property).O)) ⟶
-        (modulePullback B (Spec (.of A)) hA
+        (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA
           (adicFibreInclusion A (maximalIdeal A) B hA Y fY 0)).obj
             (associatedInvertibleSheaf B _ hA Y D hD), t ≠ 0 := by
   obtain ⟨s, hs⟩ := exists_unit_hom_associatedInvertibleSheaf_ne_zero B _ hA Y D hD hne
@@ -76,11 +78,12 @@ theorem exists_unit_hom_adicFibre_zero_associatedInvertibleSheaf_ne_zero
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.ProperFlatSpaceOfScheme
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] PredeformationConstruction.category
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **An effective versal deformation of a surface with `H¹(𝒪) = 0` carries a nontrivial line
 bundle extending to every infinitesimal deformation** (the input of the contradiction in the
@@ -92,41 +95,41 @@ effective, there are an algebraic space `𝒴` over `Spec k`, an invertible `�
 a morphism `g₀ : X ⟶ 𝒴` such that `g₀^* L` is not trivial and has a nonzero section, and such
 that for every deformation `x₀ ⟶ x` over an Artinian base, `g₀` factors through the total space
 of `x`. -/
-theorem exists_invertibleModule_of_isEffective [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] [SmoothOfRelativeDimension 2 f] [IsIntegral X]
-    (hH1 : IsZero (((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj
+theorem exists_invertibleModule_of_isEffective [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.SmoothOfRelativeDimension 2 f] [AlgebraicGeometry.IsIntegral X]
+    (hH1 : IsZero (((_root_.SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj
       (SheafOfModules.unit _)))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫
-        𝟙 (Spec (.of k))) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (Spec (.of k))))
-    (η : Deformation.FormalObject (ProperFlatSpaceDeformation.predeformationCat B (Spec (.of k)) hk
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫
+        𝟙 (AlgebraicGeometry.Spec (.of k))) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (AlgebraicGeometry.Spec (.of k))))
+    (η : Deformation.FormalObject (ProperFlatSpaceDeformation.predeformationCat B (AlgebraicGeometry.Spec (.of k)) hk
       (𝟙 _) (point B k hk f) (projection_point B k hk f)).projection)
     (hR : ∃ n : ℕ, Nonempty (η.base ≃ₐ[k] MvPowerSeries (Fin n) k))
     (hη : IsVersal (ProperFlatSpaceDeformation.isDeformationCategory_predeformationCat B
-      (Spec (.of k)) hk (𝟙 _) (point B k hk f) (projection_point B k hk f)
+      (AlgebraicGeometry.Spec (.of k)) hk (𝟙 _) (point B k hk f) (projection_point B k hk f)
         hfinite).predeformation.cofibered η)
-    (hξ : Deformation.Artin.FormalObject.IsEffective B (Spec (.of k)) hk
-      (cartesianProperFlatProjection B (Spec (.of k)) hk)
-      (cartesianProperFlatProjection_isFiberedInGroupoids B (Spec (.of k)) hk)
-      (FormalObject.ofPredeformation B (Spec (.of k)) hk (𝟙 _)
-        (cartesianProperFlatProjection B (Spec (.of k)) hk) (point B k hk f)
+    (hξ : Deformation.Artin.FormalObject.IsEffective B (AlgebraicGeometry.Spec (.of k)) hk
+      (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk)
+      (cartesianProperFlatProjection_isFiberedInGroupoids B (AlgebraicGeometry.Spec (.of k)) hk)
+      (FormalObject.ofPredeformation B (AlgebraicGeometry.Spec (.of k)) hk (𝟙 _)
+        (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk) (point B k hk f)
         (projection_point B k hk f) hfinite η)) :
-    ∃ (𝒴 : AlgebraicSpaces B (Spec (.of k)) hk)
-      (L : Space.Modules.{u, u} B (Spec (.of k)) hk 𝒴.obj 𝒴.property)
+    ∃ (𝒴 : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk)
+      (L : Space.Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk 𝒴.obj 𝒴.property)
       (_ : Space.IsInvertibleModule 𝒴 L) (g₀ : schemeSpace (siteObj B k hk f) ⟶ 𝒴),
-      ¬ Nonempty ((Space.modulePullback B (Spec (.of k)) hk g₀).obj L ≅
+      ¬ Nonempty ((Space.modulePullback B (AlgebraicGeometry.Spec (.of k)) hk g₀).obj L ≅
         SheafOfModules.unit _) ∧
-      (∃ s : SheafOfModules.unit _ ⟶ (Space.modulePullback B (Spec (.of k)) hk g₀).obj L,
+      (∃ s : SheafOfModules.unit _ ⟶ (Space.modulePullback B (AlgebraicGeometry.Spec (.of k)) hk g₀).obj L,
         s ≠ 0) ∧
-      ∀ a : DeformationObject (𝟙 (Spec (.of k)))
-          (cartesianProperFlatProjection B (Spec (.of k)) hk ⋙ Over.post B.inclusion)
+      ∀ a : DeformationObject (𝟙 (AlgebraicGeometry.Spec (.of k)))
+          (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk ⋙ Over.post B.inclusion)
           (point B k hk f) (projection_point B k hk f),
         ∃ g : a.point.obj.obj.left ⟶ 𝒴, a.arrow.hom.hom.left ≫ g = g₀ := by
   -- The effective algebraization `Y` over `Spec R`.
-  set ξ := FormalObject.ofPredeformation B (Spec (.of k)) hk (𝟙 _)
-    (cartesianProperFlatProjection B (Spec (.of k)) hk) (point B k hk f)
+  set ξ := FormalObject.ofPredeformation B (AlgebraicGeometry.Spec (.of k)) hk (𝟙 _)
+    (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk) (point B k hk f)
     (projection_point B k hk f) hfinite η
-  have hA : B.Contains (Spec (.of ξ.base.R)) := ξ.contains_spec_base
+  have hA : B.Contains (AlgebraicGeometry.Spec (.of ξ.base.R)) := ξ.contains_spec_base
   obtain ⟨Y, fY, hfp, hflat, hprop, e, he1, he2⟩ :=
     exists_relocalizeSpace_adicFibreSpaceOf_iso_of_isEffective ξ hξ hA
   have := ξ.base.noetherian
@@ -140,10 +143,10 @@ theorem exists_invertibleModule_of_isEffective [IsProper f] [Flat f]
     (Space.isClosedImmersion_adicFibreFstHom ξ.base.R (maximalIdeal ξ.base.R) B hA Y.property
       fY.hom 0).rep
   -- The isomorphism `X ≅ Λ(Y₀)`.
-  let a₀ := (predeformationCategory (𝟙 (Spec (.of k)))
-    (cartesianProperFlatProjection B (Spec (.of k)) hk ⋙ Over.post B.inclusion)
+  let a₀ := (predeformationCategory (𝟙 (AlgebraicGeometry.Spec (.of k)))
+    (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk ⋙ Over.post B.inclusion)
       (point B k hk f) (projection_point B k hk f)).objects (η.level 0)
-  have hr : IsIso a₀.arrow.hom.hom.right := isIso_arrow_hom_right_level_zero (𝟙 (Spec (.of k)))
+  have hr : IsIso a₀.arrow.hom.hom.right := isIso_arrow_hom_right_level_zero (𝟙 (AlgebraicGeometry.Spec (.of k)))
     (point B k hk f) (projection_point B k hk f) η
   have hl : IsIso a₀.arrow.hom.hom.left :=
     @isIso_hom_left_of_isIso_hom_right _ _ _ _ _ a₀.arrow hr
@@ -153,8 +156,8 @@ theorem exists_invertibleModule_of_isEffective [IsProper f] [Flat f]
       (Space.adicFibreSpaceOf ξ.base.R (maximalIdeal ξ.base.R) B hA Y fY 0) :=
     @asIso _ _ _ _ a₀.arrow.hom.hom.left hl ≪≫ (e 0).symm
   -- `Y` has a point.
-  have hne : Nonempty (Space.points B (Spec (.of ξ.base.R)) hA Y.obj) := by
-    have h0 : Nonempty (Space.points B (Spec (.of k)) hk (yoneda.obj (siteObj B k hk f))) :=
+  have hne : Nonempty (Space.points B (AlgebraicGeometry.Spec (.of ξ.base.R)) hA Y.obj) := by
+    have h0 : Nonempty (Space.points B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj (siteObj B k hk f))) :=
       Space.nonempty_points_yoneda_of_nonempty B hk _
         (inferInstanceAs (Nonempty X))
     have h1 := Space.nonempty_points_of_hom B hk ψ.hom.hom h0
@@ -162,28 +165,28 @@ theorem exists_invertibleModule_of_isEffective [IsProper f] [Flat f]
       ((Space.nonempty_points_relocalizeSpace_iff B hA hk h _).2 h1)
   -- The closed fibre `Y₀` is smooth of relative dimension `2` on every étale chart.
   have hP := isEtaleLocalOnSourceAndTarget_smoothOfRelativeDimension.{u} 2
-  have hfib : Space.HoldsOnEveryEtaleChart B (Spec (.of ξ.base.R)) hA
-      (@SmoothOfRelativeDimension 2)
+  have hfib : Space.HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of ξ.base.R)) hA
+      (@AlgebraicGeometry.SmoothOfRelativeDimension 2)
       (Space.adicFibreProjection ξ.base.R (maximalIdeal ξ.base.R) B hA Y fY 0).hom := by
-    have hx : Space.HoldsOnEveryEtaleChart B (Spec (.of k)) hk (@SmoothOfRelativeDimension 2)
+    have hx : Space.HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of k)) hk (@AlgebraicGeometry.SmoothOfRelativeDimension 2)
         (point B k hk f).toBase :=
-      Space.holdsOnEveryEtaleChart_yoneda_map B (Spec (.of k)) hk hP (toBaseObj B k hk f)
-        (inferInstanceAs (SmoothOfRelativeDimension 2 f))
+      Space.holdsOnEveryEtaleChart_yoneda_map B (AlgebraicGeometry.Spec (.of k)) hk hP (toBaseObj B k hk f)
+        (inferInstanceAs (AlgebraicGeometry.SmoothOfRelativeDimension 2 f))
     have hsq := CartesianProperFlatSpaces.isPullback_hom a₀.arrow
-    have hl : Space.HoldsOnEveryEtaleChart B (Spec (.of k)) hk (@SmoothOfRelativeDimension 2)
+    have hl : Space.HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of k)) hk (@AlgebraicGeometry.SmoothOfRelativeDimension 2)
         a₀.point.toBase :=
-      (Space.holdsOnEveryEtaleChart_iff_of_comm_iso B (Spec (.of k)) hk _ _ _
+      (Space.holdsOnEveryEtaleChart_iff_of_comm_iso B (AlgebraicGeometry.Spec (.of k)) hk _ _ _
         (@asIso _ _ _ _ ((ObjectProperty.ι _).map a₀.arrow.hom.hom.left) hl')
         (yoneda.mapIso (@asIso _ _ _ _ a₀.arrow.hom.hom.right hr)) hsq.w).1 hx
-    have hs : Space.HoldsOnEveryEtaleChart B (Spec (.of k)) hk (@SmoothOfRelativeDimension 2)
+    have hs : Space.HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of k)) hk (@AlgebraicGeometry.SmoothOfRelativeDimension 2)
         (properFlatLevelStructure ξ 0).hom :=
-      (Space.holdsOnEveryEtaleChart_iff_of_comm_iso B (Spec (.of k)) hk _ _ _ (Iso.refl _)
+      (Space.holdsOnEveryEtaleChart_iff_of_comm_iso B (AlgebraicGeometry.Spec (.of k)) hk _ _ _ (Iso.refl _)
         (yoneda.mapIso (eqToIso (properFlatLevel_right_eq ξ 0)))
         (Category.id_comp _)).1 hl
-    have hr : Space.HoldsOnEveryEtaleChart B (Spec (.of k)) hk (@SmoothOfRelativeDimension 2)
+    have hr : Space.HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of k)) hk (@AlgebraicGeometry.SmoothOfRelativeDimension 2)
         (Space.relocalizeHom B hA hk h
           (Space.adicFibreProjection ξ.base.R (maximalIdeal ξ.base.R) B hA Y fY 0)).hom :=
-      (Space.holdsOnEveryEtaleChart_hom_iff_of_comm_iso B (Spec (.of k)) hk _ _ _ (e 0)
+      (Space.holdsOnEveryEtaleChart_hom_iff_of_comm_iso B (AlgebraicGeometry.Spec (.of k)) hk _ _ _ (e 0)
         (relocalizeAdicThickeningIso ξ.base hA ξ.contains 0) (he1 0)).2 hs
     exact (Space.holdsOnEveryEtaleChart_relocalizeMap_iff B _ _ hA hk h _
       (Space.adicFibreProjection ξ.base.R (maximalIdeal ξ.base.R) B hA Y fY 0).hom).1 hr
@@ -206,9 +209,9 @@ theorem exists_invertibleModule_of_isEffective [IsProper f] [Flat f]
   · exact (Space.exists_unit_hom_modulePullback_relocalize_ne_zero_iff h ι₀ hι₀ L ψ).2
       (Space.exists_unit_hom_adicFibre_zero_associatedInvertibleSheaf_ne_zero B Y fY hprop hflat
         D hD hne)
-  · obtain ⟨g, hg⟩ := exists_comp_eq_of_isVersal (𝟙 (Spec (.of k))) (point B k hk f)
+  · obtain ⟨g, hg⟩ := exists_comp_eq_of_isVersal (𝟙 (AlgebraicGeometry.Spec (.of k))) (point B k hk f)
       (projection_point B k hk f) hfinite η
-      (ProperFlatSpaceDeformation.isDeformationCategory_predeformationCat B (Spec (.of k)) hk
+      (ProperFlatSpaceDeformation.isDeformationCategory_predeformationCat B (AlgebraicGeometry.Spec (.of k)) hk
         (𝟙 _) (point B k hk f) (projection_point B k hk f) hfinite).predeformation hη
       (levelToAlgebraization e) (transition_comp_levelToAlgebraization e he2) a
     exact ⟨g, hg.trans (Category.assoc _ _ _).symm⟩
@@ -216,3 +219,4 @@ theorem exists_invertibleModule_of_isEffective [IsProper f] [Flat f]
 end AlgebraicGeometry.ProperFlatSpaceOfScheme
 
 end
+end Stacks

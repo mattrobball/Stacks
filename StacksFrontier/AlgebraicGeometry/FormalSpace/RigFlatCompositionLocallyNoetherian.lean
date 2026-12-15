@@ -51,15 +51,17 @@ The locally Noetherian hypotheses of the source on `X`, `Y` and `Z` are the hypo
 * [Stacks Project, Tag 0GGX](https://stacks.math.columbia.edu/tag/0GGX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GH0.** Let `f : X ⟶ Y` and `g : Y ⟶ Z` be morphisms of locally Noetherian formal
 algebraic spaces over `S`. If `f` and `g` are rig-flat, then so is `g ∘ f`. -/
@@ -77,3 +79,4 @@ theorem isRigFlat_comp_of_isLocallyNoetherian {X Y Z : FppfSheaf B S hS} (f : X 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -72,11 +72,13 @@ instance to supply is the one induced by the structure morphism,
 * [Stacks Project, Tag 0AYT](https://stacks.math.columbia.edu/tag/0AYT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,13 +87,13 @@ zero-dimensional support on a locally Noetherian scheme.** No properness and no 
 surjectivity of `AlgebraicGeometry.suppGermHom` needs only that the support is closed and that
 each of its points is isolated in it, and both follow from local Noetherianness together with
 coherence. -/
-theorem bijective_suppGermHom_of_isLocallyNoetherian {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent]
-    (hF : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ 0) :
+theorem bijective_suppGermHom_of_isLocallyNoetherian {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0) :
     Function.Bijective (suppGermHom F) := by
-  have : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   refine ⟨injective_suppGermHom F,
-    surjective_suppGermHom F (_root_.SheafOfModules.isClosed_supp F) ?_⟩
+    surjective_suppGermHom F (SheafOfModules.isClosed_supp F) ?_⟩
   intro x hx
   obtain ⟨U, hxU, hU⟩ := exists_open_neighborhood_meets_support_singleton F hF ⟨x, hx⟩
   exact ⟨U, hxU, Set.eq_singleton_iff_unique_mem.mpr
@@ -100,25 +102,25 @@ theorem bijective_suppGermHom_of_isLocallyNoetherian {X : Scheme.{u}} [IsLocally
 /-- **`Γ(X, ℱ) ≅ ∏_{x ∈ Supp ℱ} ℱ_x` for a coherent module with zero-dimensional support on a
 locally Noetherian scheme.** This is `AlgebraicGeometry.suppStalkPiAddEquiv` with the proper
 morphism to the spectrum of a field removed; see the module documentation. -/
-def suppStalkPiAddEquivOfIsLocallyNoetherian {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent]
-    (hF : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ 0) :
-    Γ(F, ⊤) ≃+ ∀ x : ↥(_root_.SheafOfModules.supp F), (Scheme.Modules.presheaf F).stalk x.val :=
+def suppStalkPiAddEquivOfIsLocallyNoetherian {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0) :
+    Γ(F, ⊤) ≃+ ∀ x : ↥(SheafOfModules.supp F), (AlgebraicGeometry.Scheme.Modules.presheaf F).stalk x.val :=
   AddEquiv.ofBijective (suppGermHom F) (bijective_suppGermHom_of_isLocallyNoetherian F hF)
 
 /-- **`AlgebraicGeometry.suppGermHom` is linear over any ring acting through `Γ(X, 𝒪_X)`**, the
 base ring acting on a stalk through `A ⟶ Γ(X, 𝒪_X) ⟶ 𝒪_{X,x}`. Linearity is Mathlib's
 `PresheafOfModules.germ_smul` at `⊤`. -/
-def suppGermLinearMap {A : Type*} [CommRing A] {X : Scheme.{u}} [Algebra A ↑Γ(X, ⊤)]
+def suppGermLinearMap {A : Type*} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} [Algebra A ↑Γ(X, ⊤)]
     (F : X.Modules) :
     letI : Module A ↑Γ(F, ⊤) := Module.compHom _ (algebraMap A ↑Γ(X, ⊤))
-    letI : ∀ x : X, Module A ↑((Scheme.Modules.presheaf F).stalk x) := fun x =>
+    letI : ∀ x : X, Module A ↑((AlgebraicGeometry.Scheme.Modules.presheaf F).stalk x) := fun x =>
       Module.compHom _ (((X.presheaf.Γgerm x).hom :
         ↑Γ(X, ⊤) →+* ↑(X.presheaf.stalk x)).comp (algebraMap A ↑Γ(X, ⊤)))
     ↑Γ(F, ⊤) →ₗ[A]
-      ∀ x : ↥(_root_.SheafOfModules.supp F), ↑((Scheme.Modules.presheaf F).stalk x.val) :=
+      ∀ x : ↥(SheafOfModules.supp F), ↑((AlgebraicGeometry.Scheme.Modules.presheaf F).stalk x.val) :=
   letI : Module A ↑Γ(F, ⊤) := Module.compHom _ (algebraMap A ↑Γ(X, ⊤))
-  letI : ∀ x : X, Module A ↑((Scheme.Modules.presheaf F).stalk x) := fun x =>
+  letI : ∀ x : X, Module A ↑((AlgebraicGeometry.Scheme.Modules.presheaf F).stalk x) := fun x =>
     Module.compHom _ (((X.presheaf.Γgerm x).hom :
       ↑Γ(X, ⊤) →+* ↑(X.presheaf.stalk x)).comp (algebraMap A ↑Γ(X, ⊤)))
   { toFun := suppGermHom F
@@ -136,32 +138,33 @@ This is the length reading of `AlgebraicGeometry.bijective_suppGermHom_of_isLoca
 the germ map is `A`-linear (`AlgebraicGeometry.suppGermLinearMap`), so the decomposition of the
 sections as the product of the stalks is one of `A`-modules, and `Module.length_pi_of_fintype`
 turns the product into the sum. -/
-theorem length_globalSections_eq_sum_length_stalk {A : Type*} [CommRing A] {X : Scheme.{u}}
-    [Algebra A ↑Γ(X, ⊤)] [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
-    (hF : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ 0)
-    (T : Finset X) (hT : _root_.SheafOfModules.supp F = (T : Set X)) :
+theorem length_globalSections_eq_sum_length_stalk {A : Type*} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    [Algebra A ↑Γ(X, ⊤)] [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
+    (T : Finset X) (hT : SheafOfModules.supp F = (T : Set X)) :
     letI : Module A ↑Γ(F, ⊤) := Module.compHom _ (algebraMap A ↑Γ(X, ⊤))
-    letI : ∀ x : X, Module A ↑((Scheme.Modules.presheaf F).stalk x) := fun x =>
+    letI : ∀ x : X, Module A ↑((AlgebraicGeometry.Scheme.Modules.presheaf F).stalk x) := fun x =>
       Module.compHom _ (((X.presheaf.Γgerm x).hom :
         ↑Γ(X, ⊤) →+* ↑(X.presheaf.stalk x)).comp (algebraMap A ↑Γ(X, ⊤)))
     Module.length A ↑Γ(F, ⊤) =
-      ∑ x ∈ T, Module.length A ↑((Scheme.Modules.presheaf F).stalk x) := by
+      ∑ x ∈ T, Module.length A ↑((AlgebraicGeometry.Scheme.Modules.presheaf F).stalk x) := by
   classical
   let : Module A ↑Γ(F, ⊤) := Module.compHom _ (algebraMap A ↑Γ(X, ⊤))
-  let : ∀ x : X, Module A ↑((Scheme.Modules.presheaf F).stalk x) := fun x =>
+  let : ∀ x : X, Module A ↑((AlgebraicGeometry.Scheme.Modules.presheaf F).stalk x) := fun x =>
     Module.compHom _ (((X.presheaf.Γgerm x).hom :
       ↑Γ(X, ⊤) →+* ↑(X.presheaf.stalk x)).comp (algebraMap A ↑Γ(X, ⊤)))
-  have hfin : (_root_.SheafOfModules.supp F).Finite := hT ▸ T.finite_toSet
-  let : Fintype ↥(_root_.SheafOfModules.supp F) := hfin.fintype
+  have hfin : (SheafOfModules.supp F).Finite := hT ▸ T.finite_toSet
+  let : Fintype ↥(SheafOfModules.supp F) := hfin.fintype
   have hbij : Function.Bijective (suppGermLinearMap (A := A) F) :=
     bijective_suppGermHom_of_isLocallyNoetherian F hF
   let e : ↑Γ(F, ⊤) ≃ₗ[A]
-      ∀ x : ↥(_root_.SheafOfModules.supp F), ↑((Scheme.Modules.presheaf F).stalk x.val) :=
+      ∀ x : ↥(SheafOfModules.supp F), ↑((AlgebraicGeometry.Scheme.Modules.presheaf F).stalk x.val) :=
     LinearEquiv.ofBijective (suppGermLinearMap (A := A) F) hbij
   rw [e.length_eq, Module.length_pi_of_fintype]
   exact (Finset.sum_subtype T (fun x => by rw [hT, Finset.mem_coe])
-    (fun x => Module.length A ↑((Scheme.Modules.presheaf F).stalk x))).symm
+    (fun x => Module.length A ↑((AlgebraicGeometry.Scheme.Modules.presheaf F).stalk x))).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,15 +37,17 @@ space `C` (Stacks 083C, condition (2), on the chart `h_R ≅ C`).
 * [Stacks Project, Tag 0CYZ](https://stacks.math.columbia.edu/tag/0CYZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
 
 /-- The intersection of two closed subspaces of the algebraic space represented by `V`. -/
 abbrev representedInf (Z Y : ClosedSubspaces B S hS (yoneda.obj V)) :
@@ -71,7 +73,7 @@ immersion `ι : R ⟶ V` of schemes, and `Z ⊆ h_V` a closed subspace whose ide
 an effective Cartier divisor of `R`. Then `Z ∩ C`, as a closed subspace of `C`, is an effective
 Cartier divisor of `C`. -/
 theorem isEffectiveCartierDivisor_preimage_of_schemeSpaceIdeal
-    (C Z : ClosedSubspaces B S hS (yoneda.obj V)) {R : Scheme.{u}}
+    (C Z : ClosedSubspaces B S hS (yoneda.obj V)) {R : AlgebraicGeometry.Scheme.{u}}
     (ι : R ⟶ (BigFppfOver.toScheme B S hS).obj V) [_root_.AlgebraicGeometry.IsClosedImmersion ι]
     (hC : schemeSpaceIdeal B S hS V C = ι.ker)
     (hZ : Stacks.Divisors.IsEffectiveCartierDivisor ((schemeSpaceIdeal B S hS V Z).comap ι)) :
@@ -105,7 +107,7 @@ theorem isEffectiveCartierDivisor_preimage_of_schemeSpaceIdeal
   have := hj''
   have hcart : Stacks.Divisors.IsEffectiveCartierDivisor
       ((BigFppfOver.toScheme B S hS).map j'').ker := by
-    rw [hk'', hZp, ← he, Scheme.IdealSheafData.comap_comp]
+    rw [hk'', hZp, ← he, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact Stacks.Divisors.isPullbackDefined_of_flat e _ hZ
   refine ⟨_, R'', j'', Stacks.Divisors.closedImmersionKerIso _, hcart,
     Stacks.Divisors.closedImmersion_eq_kerIso_comp _, ?_⟩
@@ -164,9 +166,9 @@ and suppose the ideal sheaves of the chain are the inverse images along `ι` of 
 closed subspaces `Z_j ⊆ h_V`. Then in the chain `C_n = C`, `C_j = C_{j+1} ∩ Z_{j+1}`, every cut
 `Z_{j+1} ∩ C_{j+1}` is an effective Cartier divisor of `C_{j+1}`, and `C_0` is cut out by a closed
 immersion `s : A ⟶ V` over `W`. -/
-theorem hyperplaneChainSubspaces_spec {W : Scheme.{u}}
+theorem hyperplaneChainSubspaces_spec {W : AlgebraicGeometry.Scheme.{u}}
     (q : (BigFppfOver.toScheme B S hS).obj V ⟶ W)
-    {n : ℕ} {R A : Scheme.{u}} {πR : R ⟶ A} {JR : ℕ → R.IdealSheafData}
+    {n : ℕ} {R A : AlgebraicGeometry.Scheme.{u}} {πR : R ⟶ A} {JR : ℕ → R.IdealSheafData}
     (h : Stacks.Chow.IsHyperplaneChain n πR JR) :
     ∀ (ι : R ⟶ (BigFppfOver.toScheme B S hS).obj V)
       (_ : _root_.AlgebraicGeometry.IsClosedImmersion ι) (i : A ⟶ W), ι ≫ q = πR ≫ i →
@@ -184,7 +186,7 @@ theorem hyperplaneChainSubspaces_spec {W : Scheme.{u}}
     refine ⟨fun j hj => absurd hj (Nat.not_lt_zero _), inv πR ≫ ι, inferInstance, ?_, ?_⟩
     · rw [Category.assoc, hq, IsIso.inv_hom_id_assoc]
     · change schemeSpaceIdeal B S hS V C = _
-      rw [hC, Scheme.Hom.ker_comp_of_isIso]
+      rw [hC, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
   | succ n πR JR hD _ ih =>
     intro ι hι i hq C hC hJ
     have := hι
@@ -193,12 +195,12 @@ theorem hyperplaneChainSubspaces_spec {W : Scheme.{u}}
     have hC' : schemeSpaceIdeal B S hS V (representedInf B S hS V C (Zs (n + 1))) =
         (D.subschemeι ≫ ι).ker := by
       rw [schemeSpaceIdeal_inf, hC, ← Stacks.Chow.map_comap_of_isClosedImmersion, ← hJD,
-        ← Scheme.IdealSheafData.map_ker, Scheme.IdealSheafData.ker_subschemeι]
+        ← AlgebraicGeometry.Scheme.IdealSheafData.map_ker, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     obtain ⟨hcart, s, hs₁, hs₂, hs₃⟩ := ih (D.subschemeι ≫ ι) inferInstance i
       (by rw [Category.assoc, hq, Category.assoc]) _ hC'
       (fun j hj => by
         change (JR j).comap D.subschemeι = _
-        rw [hJ j (by omega), Scheme.IdealSheafData.comap_comp])
+        rw [hJ j (by omega), AlgebraicGeometry.Scheme.IdealSheafData.comap_comp])
     refine ⟨fun j hj => ?_, s, hs₁, hs₂, ?_⟩
     · rcases Nat.lt_succ_iff_lt_or_eq.1 hj with hj | rfl
       · rw [hyperplaneChainSubspaces_succ_of_le Zs n C (j := j + 1) (by omega)]
@@ -211,3 +213,4 @@ theorem hyperplaneChainSubspaces_spec {W : Scheme.{u}}
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

@@ -31,25 +31,28 @@ constant presheaf with maps into sections, `CategoryTheory.Presheaf.constHomEqui
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0H7J "the constant sheaf" CategoryTheory.constantSheaf
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- Morphisms from the constant presheaf with value `E` to a presheaf of sets `G` are the maps
 from `E` to the sections of `G`. -/
 @[simps]
 def constHomEquiv (E : Type w) (G : Cᵒᵖ ⥤ Type w) :
-    ((Functor.const Cᵒᵖ).obj E ⟶ G) ≃ (E → G.sections) where
+    ((CategoryTheory.Functor.const Cᵒᵖ).obj E ⟶ G) ≃ (E → G.sections) where
   toFun τ e := ⟨fun U ↦ τ.app U e, fun {U V} f ↦
-    (ConcreteCategory.congr_hom (τ.naturality f) e).symm⟩
+    (CategoryTheory.ConcreteCategory.congr_hom (τ.naturality f) e).symm⟩
   invFun s :=
     { app U := ↾fun e ↦ (s e).val U
       naturality U V f := by
@@ -60,15 +63,16 @@ def constHomEquiv (E : Type w) (G : Cᵒᵖ ⥤ Type w) :
 
 end Presheaf
 
-variable (J : GrothendieckTopology C) [HasWeakSheafify J (Type w)]
+variable (J : CategoryTheory.GrothendieckTopology C) [CategoryTheory.HasWeakSheafify J (Type w)]
 
 /-- Morphisms from the constant sheaf `⟨E⟩` with value `E` to a sheaf of sets `F` are the maps
 from `E` to the global sections `Γ(C, F) = Mor_{PSh(C)}(*, F)` of `F`. -/
 @[stacks 0H7J "Characterization of the constant sheaf by maps out of it."]
-noncomputable def constantSheafHomEquiv (E : Type w) (F : Sheaf J (Type w)) :
-    ((constantSheaf J (Type w)).obj E ⟶ F) ≃ (E → Presheaf.globalSections F.obj) :=
-  ((sheafificationAdjunction J (Type w)).homEquiv _ F).trans
+noncomputable def constantSheafHomEquiv (E : Type w) (F : CategoryTheory.Sheaf J (Type w)) :
+    ((CategoryTheory.constantSheaf J (Type w)).obj E ⟶ F) ≃ (E → Presheaf.globalSections F.obj) :=
+  ((CategoryTheory.sheafificationAdjunction J (Type w)).homEquiv _ F).trans
     ((Presheaf.constHomEquiv E F.obj).trans
       (Equiv.arrowCongr (Equiv.refl E) (Presheaf.globalSectionsEquivSections F.obj).symm))
 
 end CategoryTheory
+end Stacks

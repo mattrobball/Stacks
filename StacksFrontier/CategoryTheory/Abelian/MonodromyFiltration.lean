@@ -53,9 +53,11 @@ back to `G` and the subobject `s` is put at its bottom.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 universe w
 
@@ -145,7 +147,7 @@ object is the subobject `s`. -/
 theorem pullback_cokernel_π_eq_mk {Z : Subobject (cokernel s)} (hZ : IsZero (Z : 𝒜)) :
     (Subobject.pullback (cokernel.π s)).obj Z = Subobject.mk s := by
   have hk : IsLimit (KernelFork.ofι s (cokernel.condition s)) :=
-    monoIsKernelOfCokernel (CokernelCofork.ofπ (cokernel.π s) (cokernel.condition s))
+    Abelian.monoIsKernelOfCokernel (CokernelCofork.ofπ (cokernel.π s) (cokernel.condition s))
       (cokernelIsCokernel s)
   apply le_antisymm
   · refine Subobject.le_mk_of_comm
@@ -398,3 +400,4 @@ theorem exists_relSeries_cokernelIsoStep (G : P.FullSubcategory)
 end Filtration
 
 end CategoryTheory.Abelian
+end Stacks

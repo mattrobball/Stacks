@@ -43,6 +43,7 @@ map of projective modules is universally injective.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 open Stacks.SquareZero
@@ -110,7 +111,7 @@ theorem annihilator_ne_bot_of_isAutoAssociated {R : Type u} [CommRing R]
   exact sub_ne_zero.mpr hab ((Submodule.mem_bot R).mp hy_mem)
 
 section
-open LinearMap
+open _root_.LinearMap
 
 private lemma split_of_injective_from_rankOne
     {R : Type u} [CommRing R]
@@ -436,7 +437,7 @@ theorem annihilator_projective_splitting_tfae {R : Type u} [CommRing R] :
     let : Module.FinitePresentation R (M ⧸ LinearMap.range f) :=
       Module.finitePresentation_of_surjective q hq hfg
     exact ⟨Module.Finite.quotient R _, (Module.Projective.iff_split_of_projective q hq).2
-      ((hex.split_iff_forall_rTensor_injective hf hq).2 (h N M f hf))⟩
+      (((Function.Exact.split_iff_forall_rTensor_injective hex hf hq)).2 (h N M f hf))⟩
   tfae_have 3 → 4 := by
     intro h M _ _ _ _ N _ _
     obtain ⟨_, hNquot⟩ := h N M N.subtype N.subtype_injective
@@ -953,3 +954,4 @@ add_to_stacks 00MX "(1) iff (2)"
   Stacks.DeterminantalRank.injective_iff_rank_eq_and_annihilator_eq_bot
 add_to_stacks 00MX "(1) iff (3)"
   Stacks.DeterminantalRank.injective_iff_rank_eq_and_contains_nonZeroDivisor
+end Stacks

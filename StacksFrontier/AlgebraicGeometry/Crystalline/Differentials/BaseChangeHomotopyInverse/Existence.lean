@@ -103,6 +103,7 @@ written with `RestrictScalars A B'`, the form in which `c_M^•` lands, rather t
 * [Stacks Project, Tag 07Q7](https://stacks.math.columbia.edu/tag/07Q7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct DirectSum
@@ -793,3 +794,4 @@ add_to_stacks 07Q1 "the coefficient of dz in the differential"
   Crystalline.DzDecomposition.partialZ
 add_to_stacks 07Q1 "the equation d(f) = d_1(f) + the coefficient of dz times dz"
   Crystalline.DzDecomposition.dOne_add_partialZ_smul
+end Stacks

@@ -56,21 +56,23 @@ as chosen pullbacks, which is a step in the proof of Stacks 04W8.
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 021U.**  The fibre product of two morphisms of the big fppf category over `S`, as a
 chosen pullback. -/
 public noncomputable abbrev siteFibreProduct {X Y T : BigFppfOver B S hS} (f : X ⟶ T)
     (g : Y ⟶ T) : ChosenPullback f g :=
-  ChosenPullback.ofHasPullback f g
+  CategoryTheory.Limits.ChosenPullback.ofHasPullback f g
 
 /-- **Stacks 021U.**  The threefold wide fibre product of three morphisms of the big fppf
 category over `S` with common target, as a threefold wide chosen pullback of the three binary
@@ -79,7 +81,7 @@ public noncomputable abbrev siteFibreProduct₃ {X Y Z T : BigFppfOver B S hS} (
     (g : Y ⟶ T) (h : Z ⟶ T) :
     ChosenPullback₃ (siteFibreProduct B S hS f g) (siteFibreProduct B S hS g h)
       (siteFibreProduct B S hS f h) :=
-  ChosenPullback₃.ofHasPullbacks _ _ _
+  CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks _ _ _
 
 /-- **Stacks 021U.**  The chosen fibre product of the big fppf category over `S`, read on the
 underlying schemes, is a fibre product of schemes:
@@ -98,8 +100,8 @@ product of the site, and its projections are the underlying morphisms of the pro
 public noncomputable abbrev schemeFibreProduct {X Y T : BigFppfOver B S hS} (f : X ⟶ T)
     (g : Y ⟶ T) :
     ChosenPullback ((toScheme B S hS).map f) ((toScheme B S hS).map g) :=
-  (siteFibreProduct B S hS f g).map (toScheme B S hS)
-    (isPullback_map_siteFibreProduct B S hS f g)
+  (CategoryTheory.Limits.ChosenPullback.map (h := (siteFibreProduct B S hS f g)) (toScheme B S hS)
+    (isPullback_map_siteFibreProduct B S hS f g))
 
 /-- **The threefold wide fibre product of three morphisms of the big fppf category over `S`, read
 on the underlying schemes.**  This is the threefold wide chosen pullback the cocycle condition of
@@ -108,12 +110,13 @@ public noncomputable abbrev schemeFibreProduct₃ {X Y Z T : BigFppfOver B S hS}
     (g : Y ⟶ T) (h : Z ⟶ T) :
     ChosenPullback₃ (schemeFibreProduct B S hS f g) (schemeFibreProduct B S hS g h)
       (schemeFibreProduct B S hS f h) :=
-  (siteFibreProduct₃ B S hS f g h).map (toScheme B S hS)
+  (CategoryTheory.Limits.ChosenPullback₃.map (h := (siteFibreProduct₃ B S hS f g h)) (toScheme B S hS)
     (isPullback_map_siteFibreProduct B S hS f g)
     (isPullback_map_siteFibreProduct B S hS g h)
     (isPullback_map_siteFibreProduct B S hS f h)
-    ((siteFibreProduct₃ B S hS f g h).isPullback₂.map (toScheme B S hS))
+    ((siteFibreProduct₃ B S hS f g h).isPullback₂.map (toScheme B S hS)))
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

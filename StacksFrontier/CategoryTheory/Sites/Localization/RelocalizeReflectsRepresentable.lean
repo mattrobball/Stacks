@@ -29,7 +29,8 @@ represented by an object `T'` of `C/V` with the same underlying object of `C`.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe v u
 
@@ -67,3 +68,4 @@ theorem exists_left_eq_nonempty_iso_yoneda {G : (Over V)ᵒᵖ ⥤ Type v} {T : 
   exact ⟨Over.mk ψ, rfl, ⟨(asIso σ).symm⟩⟩
 
 end CategoryTheory.OverShriek
+end Stacks

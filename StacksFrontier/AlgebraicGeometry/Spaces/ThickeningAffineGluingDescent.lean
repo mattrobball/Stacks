@@ -432,19 +432,21 @@ kernel pair; that case, and not Tag 07W2, is what would unblock the counit half 
 * [Stacks Project, Tag 07VW](https://stacks.math.columbia.edu/tag/07VW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Thickenings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Chart squares -/
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A commuting square of étale scheme charts of a morphism `f : F ⟶ G` of presheaves on the big
 fppf site of `S` whose chart of the source is surjective.  This is the data of condition (2) of
@@ -462,22 +464,22 @@ structure EtaleChartSquare {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F 
   chartTgt : yoneda.obj tgt ⟶ G
   /-- The chart of the source is étale. -/
   etale_chartSrc : (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf chartSrc
   /-- The chart of the source is surjective. -/
   surjective_chartSrc : (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf chartSrc
   /-- The chart of the target is étale. -/
   etale_chartTgt : (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf chartTgt
   /-- The square commutes. -/
   comm : yoneda.map hom ≫ chartTgt = chartSrc ≫ f
 
 namespace EtaleChartSquare
 
-variable {B S hS} {P : MorphismProperty Scheme.{u}}
+variable {B S hS} {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
 
 /-- **[Stacks Project, Tag 03MJ] in the form in which it is used.**  A property of morphisms of
@@ -585,7 +587,7 @@ theorem map_inV_comp_hom (D : ThickeningAffineGluingChart B S hS g v u') :
 /-- The clause of [Stacks Project, Tag 07RX] belonging to an étale-local property, read on the
 charts of a presentation. -/
 theorem holdsOnEveryEtaleChart_iff (D : ThickeningAffineGluingChart B S hS g v u')
-    {P : MorphismProperty Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
     (hscheme : P ((BigFppfOver.toScheme B S hS).map D.sqGlued.hom) ↔
       P ((BigFppfOver.toScheme B S hS).map D.sqY.hom) ∧
         P ((BigFppfOver.toScheme B S hS).map D.sqX'.hom)) :
@@ -671,3 +673,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

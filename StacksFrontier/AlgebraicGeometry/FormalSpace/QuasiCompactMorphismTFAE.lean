@@ -68,15 +68,17 @@ representable étale over `Y`, so no form of Stacks 0AJ3 or Stacks 0AIU is used.
 * [Stacks Project, Tag 0AN3](https://stacks.math.columbia.edu/tag/0AN3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of a quasi-compact formal algebraic space between affine ones -/
 
@@ -87,7 +89,7 @@ private theorem isLocallySurjective_of_isPullback_of_isLocallySurjective
     Sheaf.IsLocallySurjective p := by
   have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
       ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).map f) := hf
-  exact Presheaf.isLocallySurjective_of_isPullback (J := BigFppfOver.topology B S hS)
+  exact CategoryTheory.Presheaf.isLocallySurjective_of_isPullback (J := BigFppfOver.topology B S hS)
     (sq.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))))
 
 /-- **A base change of a quasi-compact formal algebraic space over an affine formal algebraic
@@ -110,7 +112,7 @@ theorem isQuasiCompactSpace_of_isPullback_of_isAffineFormal
   obtain ⟨-, A, z, hA, hz, hzsurj⟩ := hZ
   have hcomp : IsPullback (pullback.fst z pz) (pullback.snd z pz ≫ pv) (z ≫ a) b :=
     (IsPullback.of_hasPullback z pz).paste_vert sq
-  have hQ : IsAffineFormalAlgebraicSpace B S hS (pullback z pz) :=
+  have hQ : IsAffineFormalAlgebraicSpace B S hS (Limits.pullback z pz) :=
     isAffineFormalAlgebraicSpace_of_iso B S hS hcomp.isoPullback.symm
       (isAffineFormalAlgebraicSpace_pullback B S hS (z ≫ a) b
         (hasRepresentableRelativeProducts_of_isAffineFormalAlgebraicSpace B S hS hY')
@@ -119,15 +121,15 @@ theorem isQuasiCompactSpace_of_isPullback_of_isAffineFormal
     isLocallySurjective_of_isPullback_of_isLocallySurjective B S hS
       (IsPullback.of_hasPullback z pz).flip hzsurj
   refine isQuasiCompactSpace_of_finite_isRepresentableEtale_cover B S hS
-    (I := PUnit.{u + 2}) (fun _ ↦ pullback z pz) (fun _ ↦ pullback.snd z pz)
+    (I := PUnit.{u + 2}) (fun _ ↦ Limits.pullback z pz) (fun _ ↦ pullback.snd z pz)
     (fun _ ↦ isRepresentableEtale_pullback_snd B S hS z pz hz)
     (fun _ ↦ isQuasiCompactSpace_of_isAffineFormalAlgebraicSpace B S hS hQ) ?_
-  have hcomp' : Epi (Sigma.ι (fun _ : PUnit.{u + 2} ↦ pullback z pz) PUnit.unit ≫
-      Sigma.desc (fun _ : PUnit.{u + 2} ↦ pullback.snd z pz)) := by
+  have hcomp' : Epi (Sigma.ι (fun _ : PUnit.{u + 2} ↦ Limits.pullback z pz) PUnit.unit ≫
+      Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ pullback.snd z pz)) := by
     rw [Sigma.ι_comp_desc]
     exact (Sheaf.isLocallySurjective_iff_epi _).mp hsnd
   exact (Sheaf.isLocallySurjective_iff_epi _).mpr
-    (epi_of_epi (Sigma.ι (fun _ : PUnit.{u + 2} ↦ pullback z pz) PUnit.unit) _)
+    (epi_of_epi (Sigma.ι (fun _ : PUnit.{u + 2} ↦ Limits.pullback z pz) PUnit.unit) _)
 
 /-- A fibre product of `f : X ⟶ Y` with a morphism `ρ ≫ c` factoring through a member
 `c : Y' ⟶ Y` of a covering whose own fibre product with `f` is a quasi-compact formal algebraic
@@ -175,7 +177,7 @@ theorem HasQuasiCompactFormalAtlas.isQuasiCompact {X Y : FppfSheaf B S hS} {f : 
   intro T hT g W p q sq
   obtain ⟨I, Yi, c, haff, het, hsurj, hqc⟩ := h
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj T) :=
-    @Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj T) hT
+    @AlgebraicGeometry.Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj T) hT
   obtain ⟨s, V, qv, ξ, hsqv, hqv, hcovv⟩ :=
     exists_finset_pullback_cover_of_compactSpace B S hS Yi c haff het hsurj g.hom
   -- an affine open of some `Vᵢ` through every point of `T`
@@ -185,7 +187,7 @@ theorem HasQuasiCompactFormalAtlas.isQuasiCompact {X Y : FppfSheaf B S hS} {f : 
   choose y hy using hx
   choose l z hz using fun x ↦ hUpts (i₀ x) (y x)
   let r : ∀ x, U (i₀ x) (l x) ⟶ T := fun x ↦ π (i₀ x) (l x) ≫ qv (i₀ x)
-  have hret : ∀ x, Etale ((BigFppfOver.toScheme B S hS).map (r x)) := by
+  have hret : ∀ x, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (r x)) := by
     intro x
     have := hUopen (i₀ x) (l x)
     have := hqv (i₀ x)
@@ -194,10 +196,10 @@ theorem HasQuasiCompactFormalAtlas.isQuasiCompact {X Y : FppfSheaf B S hS} {f : 
   have hrmem : ∀ x, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (r x)) := by
     intro x
     refine ⟨z x, ?_⟩
-    simp only [r, Functor.map_comp, Scheme.Hom.comp_apply, hz, hy]
+    simp only [r, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hy]
   have hropen : ∀ x, IsOpen (Set.range ((BigFppfOver.toScheme B S hS).map (r x))) := fun x ↦
     have := hret x
-    (Scheme.Hom.isOpenMap _).isOpen_range
+    (AlgebraicGeometry.Scheme.Hom.isOpenMap _).isOpen_range
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
     (fun x ↦ Set.range ((BigFppfOver.toScheme B S hS).map (r x))) hropen
     (fun x _ ↦ Set.mem_iUnion.2 ⟨x, hrmem x⟩)
@@ -209,7 +211,7 @@ theorem HasQuasiCompactFormalAtlas.isQuasiCompact {X Y : FppfSheaf B S hS} {f : 
   have hcov : Sieve.ofArrows Vk vk ∈ BigFppfOver.topology B S hS T := by
     change Sieve.ofArrows Vk vk ∈ BigFppfOver.baseOverTopology B S hS .fppf T
     refine BigFppfOver.ofArrows_mem_baseOverTopology B S hS Vk vk ?_
-    refine (Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun x ↦ ?_, fun k ↦ ?_⟩
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun x ↦ ?_, fun k ↦ ?_⟩
     · obtain ⟨x', hx', hxx'⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ x))
       exact ⟨⟨x', hx'⟩, hxx'⟩
     · have := hret k.val
@@ -220,18 +222,18 @@ theorem HasQuasiCompactFormalAtlas.isQuasiCompact {X Y : FppfSheaf B S hS} {f : 
     fun k => ⟨(uliftYoneda.{u + 1}).map (vk k.down)⟩ with hγdef
   have hγet : ∀ k, IsRepresentableEtale B S hS (γ k) := fun k =>
     isRepresentableEtale_yonedaSheafMap B S hS (vk k.down) (hret k.down.val)
-  have hγsurj : Sheaf.IsLocallySurjective (Sigma.desc γ) := by
-    rw [Sheaf.isLocallySurjective_sigmaDesc_iff]
+  have hγsurj : Sheaf.IsLocallySurjective (Limits.Sigma.desc γ) := by
+    rw [CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff]
     intro W s
     refine ⟨Sieve.pullback s.down (Sieve.ofArrows Vk vk),
       (BigFppfOver.topology B S hS).pullback_stable _ hcov, ?_⟩
     rintro Z g ⟨Wi, b, c, ⟨i⟩, hfac⟩
     exact ⟨ULift.up i, ULift.up b, congrArg ULift.up hfac⟩
-  have hδ : ∀ k, Sigma.ι F k ≫ Sigma.desc γ = γ k := fun k => Sigma.ι_comp_desc _ _
+  have hδ : ∀ k, Sigma.ι F k ≫ Limits.Sigma.desc γ = γ k := fun k => Sigma.ι_comp_desc _ _
   -- each `γ k ≫ g` factors through a member of the covering of condition (4)
   let ρ : ∀ k, F k ⟶ Yi (i₀ k.down.val) := fun k =>
     ⟨(uliftYoneda.{u + 1}).map (π (i₀ k.down.val) (l k.down.val)) ≫ ξ (i₀ k.down.val)⟩
-  have hρ : ∀ k, (Sigma.ι F k ≫ Sigma.desc γ) ≫ g = ρ k ≫ c (i₀ k.down.val) := by
+  have hρ : ∀ k, (Sigma.ι F k ≫ Limits.Sigma.desc γ) ≫ g = ρ k ≫ c (i₀ k.down.val) := by
     intro k
     rw [hδ]
     apply Sheaf.hom_ext
@@ -242,34 +244,34 @@ theorem HasQuasiCompactFormalAtlas.isQuasiCompact {X Y : FppfSheaf B S hS} {f : 
     simp only [Functor.map_comp, Category.assoc]
     exact congrArg ((uliftYoneda.{u + 1}).map (π (i₀ k.down.val) (l k.down.val)) ≫ ·)
       (hsqv (i₀ k.down.val)).w.symm
-  obtain ⟨m, hm₁, -, ⟨hmcol⟩⟩ := Sheaf.exists_isColimit_cofan_pullback_of_comp
-    (BigFppfOver.topology B S hS) (Sigma.ι F) (coproductIsCoproduct F) (Sigma.desc γ) p
+  obtain ⟨m, hm₁, -, ⟨hmcol⟩⟩ := CategoryTheory.Sheaf.exists_isColimit_cofan_pullback_of_comp
+    (BigFppfOver.topology B S hS) (Sigma.ι F) (coproductIsCoproduct F) (Limits.Sigma.desc γ) p
   refine isQuasiCompactSpace_of_finite_isRepresentableEtale_cover B S hS
-    (fun k => pullback p (Sigma.ι F k ≫ Sigma.desc γ))
-    (fun k => pullback.fst p (Sigma.ι F k ≫ Sigma.desc γ)) (fun k => ?_) (fun k => ?_) ?_
+    (fun k => Limits.pullback p (Sigma.ι F k ≫ Limits.Sigma.desc γ))
+    (fun k => pullback.fst p (Sigma.ι F k ≫ Limits.Sigma.desc γ)) (fun k => ?_) (fun k => ?_) ?_
   · exact isRepresentableEtale_of_isPullback B S hS
-      (IsPullback.of_hasPullback p (Sigma.ι F k ≫ Sigma.desc γ)).flip
+      (IsPullback.of_hasPullback p (Sigma.ι F k ≫ Limits.Sigma.desc γ)).flip
       (by rw [hδ k]; exact hγet k)
-  · have sq' := (IsPullback.of_hasPullback p (Sigma.ι F k ≫ Sigma.desc γ)).flip.paste_vert sq
+  · have sq' := (IsPullback.of_hasPullback p (Sigma.ι F k ≫ Limits.Sigma.desc γ)).flip.paste_vert sq
     rw [hρ k] at sq'
     exact isQuasiCompactSpace_of_isPullback_comp B S hS sq' (hqc (i₀ k.down.val))
       (haff (i₀ k.down.val))
       (isAffineFormalAlgebraicSpace_yonedaSheaf B S hS _ (hUaff (i₀ k.down.val) (l k.down.val)))
-  · have : Epi (pullback.fst p (Sigma.desc γ)) := (Sheaf.isLocallySurjective_iff_epi _).mp
+  · have : Epi (pullback.fst p (Limits.Sigma.desc γ)) := (Sheaf.isLocallySurjective_iff_epi _).mp
       (isLocallySurjective_of_isPullback_of_isLocallySurjective B S hS
-        (IsPullback.of_hasPullback p (Sigma.desc γ)) hγsurj)
+        (IsPullback.of_hasPullback p (Limits.Sigma.desc γ)) hγsurj)
     set e := (coproductIsCoproduct
-      (fun k => pullback p (Sigma.ι F k ≫ Sigma.desc γ))).coconePointUniqueUpToIso hmcol
+      (fun k => Limits.pullback p (Sigma.ι F k ≫ Limits.Sigma.desc γ))).coconePointUniqueUpToIso hmcol
       with hedef
-    have he : e.hom ≫ pullback.fst p (Sigma.desc γ) =
-        Sigma.desc fun k => pullback.fst p (Sigma.ι F k ≫ Sigma.desc γ) := by
+    have he : e.hom ≫ pullback.fst p (Limits.Sigma.desc γ) =
+        Limits.Sigma.desc fun k => pullback.fst p (Sigma.ι F k ≫ Limits.Sigma.desc γ) := by
       refine Sigma.hom_ext _ _ fun k => ?_
       have hcomp := IsColimit.comp_coconePointUniqueUpToIso_hom
-        (coproductIsCoproduct fun k => pullback p (Sigma.ι F k ≫ Sigma.desc γ)) hmcol
+        (coproductIsCoproduct fun k => Limits.pullback p (Sigma.ι F k ≫ Limits.Sigma.desc γ)) hmcol
         (Discrete.mk k)
       simp only [Cofan.mk_ι_app] at hcomp
       rw [← Category.assoc, hedef, hcomp, hm₁ k]
-      exact (Sigma.ι_comp_desc (fun k => pullback.fst p (Sigma.ι F k ≫ Sigma.desc γ)) k).symm
+      exact (Sigma.ι_comp_desc (fun k => pullback.fst p (Sigma.ι F k ≫ Limits.Sigma.desc γ)) k).symm
     refine (Sheaf.isLocallySurjective_iff_epi _).mpr ?_
     rw [← he]
     infer_instance
@@ -314,3 +316,4 @@ theorem tfae_isQuasiCompact {X Y : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpac
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

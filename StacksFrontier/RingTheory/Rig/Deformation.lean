@@ -40,6 +40,7 @@ of `g`; the series of coefficients converges because the `n`-th remainder lies i
 * [Stacks Project, Tag 0AK3](https://stacks.math.columbia.edu/tag/0AK3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open RestrictedPowerSeries
@@ -562,3 +563,4 @@ public theorem eval_add_variables_eq_linear_add_error
 end Rig
 
 end
+end Stacks

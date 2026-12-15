@@ -22,12 +22,14 @@ change of its source along `A ⊗_R R' ⟶ A'`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -83,3 +85,4 @@ theorem isIso_ringBaseChangeCohomologyMap_iff_isBaseChange :
   exact e.bijective
 
 end RingTheory.TorIndependence
+end Stacks

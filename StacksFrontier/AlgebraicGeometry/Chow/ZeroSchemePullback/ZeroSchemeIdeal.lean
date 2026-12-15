@@ -159,7 +159,7 @@ private theorem evalSpan_map_basicOpen (X : Scheme.{u}) (L : X.Modules)
   let : IsScalarTower Γ(X, U.val) Γ(X, X.basicOpen f) Γ(L, X.basicOpen f) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let : IsLocalizedModule.Away f
-      (Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le f))) :=
+      (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le f))) :=
     AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs L U.property.isCompact
       U.property.isQuasiSeparated f
   let : Module.FinitePresentation Γ(X, U.val) Γ(L, U.val) :=
@@ -167,9 +167,9 @@ private theorem evalSpan_map_basicOpen (X : Scheme.{u}) (L : X.Modules)
   have hEval := evalSpan_map_of_isLocalizedModule (R := Γ(X, U.val))
     (S := Γ(X, X.basicOpen f)) (M := Γ(L, U.val)) (Mₛ := Γ(L, X.basicOpen f))
     (Submonoid.powers f)
-    (Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le f)))
+    (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le f)))
     (L.presheaf.map (homOfLE le_top).op s)
-  have hres : Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le f))
+  have hres : AlgebraicGeometry.Scheme.Modules.restrictionLinearMap L (homOfLE (X.basicOpen_le f))
       (L.presheaf.map (homOfLE le_top).op s) = L.presheaf.map (homOfLE le_top).op s := by
     change L.presheaf.map (homOfLE (X.basicOpen_le f)).op
       (L.presheaf.map (homOfLE le_top).op s) = _

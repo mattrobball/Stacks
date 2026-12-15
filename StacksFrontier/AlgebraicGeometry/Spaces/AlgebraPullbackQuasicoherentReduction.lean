@@ -38,15 +38,17 @@ statement for a morphism of schemes.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Quasi-coherence of the pullback of a quasi-coherent algebra sheaf.**  If the
@@ -64,3 +66,4 @@ theorem isQuasicoherent_algebraPullback_of_underlyingModuleIso (g : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

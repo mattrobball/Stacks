@@ -127,21 +127,21 @@ namespace AlgebraicGeometry.Scheme
 degree `0` cohomology sheaf of `NL_{Z/X}` vanishes, because it is `Ω_{Z/X}` — by
 `AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso`, the degree-zero clause of
 [Stacks, Tag 0D0J] — and that vanishes by [Stacks, Tag 01UY]. -/
-theorem isZero_naiveCotangentComplex_homology_zero_of_mono {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [Mono i] : IsZero ((naiveCotangentComplex i).homology 0) :=
-  (Scheme.Hom.isZero_relativeDifferentials_of_mono i).of_iso
-    (naiveCotangentComplexHomologyZeroIso i)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isZero_naiveCotangentComplex_homology_zero_of_mono {Z X : Scheme.{u}} (i : Z ⟶ X)
+    [Mono i] : IsZero ((Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex i).homology 0) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentials_of_mono i).of_iso
+    (Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso i)
 
 /-- **`NL_{Z/X}` is acyclic away from degree `-1` for a monomorphism.** For a monomorphism of
 schemes `i : Z ⟶ X` the complex `NL_{Z/X}` is exact in every degree other than `-1`: outside
 degrees `-1` and `0` its terms vanish, and in degree `0` its cohomology sheaf vanishes because
 it is `Ω_{Z/X}`. -/
-theorem naiveCotangentComplex_exactAt_of_mono {Z X : Scheme.{u}} (i : Z ⟶ X) [Mono i] (n : ℤ)
-    (hn : n ≠ -1) : (naiveCotangentComplex i).ExactAt n := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex_exactAt_of_mono {Z X : Scheme.{u}} (i : Z ⟶ X) [Mono i] (n : ℤ)
+    (hn : n ≠ -1) : (Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex i).ExactAt n := by
   rcases eq_or_ne n 0 with rfl | hzero
   · exact (HomologicalComplex.exactAt_iff_isZero_homology _ _).2
-      (isZero_naiveCotangentComplex_homology_zero_of_mono i)
-  · exact ShortComplex.exact_of_isZero_X₂ _ (naiveCotangentComplex_isZero_X i n hn hzero)
+      (Stacks.AlgebraicGeometry.Scheme.isZero_naiveCotangentComplex_homology_zero_of_mono i)
+  · exact ShortComplex.exact_of_isZero_X₂ _ (Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X i n hn hzero)
 
 /-- **`NL_{Z/X}` is concentrated in degree `-1` for a monomorphism.** For a monomorphism of
 schemes `i : Z ⟶ X` — in particular for an immersion — the naive cotangent complex `NL_{Z/X}`
@@ -154,10 +154,10 @@ This is *weaker* than [Stacks, Tag 0FV2], which asserts `NL_{Z/X} ≅ 𝒞_{Z/X}
 an immersion: being concentrated in degree `-1` does not identify the surviving cohomology sheaf
 with the conormal sheaf `𝒞_{Z/X}`, and no such identification is proved here. No attribute is
 attached for that reason. -/
-theorem isZero_naiveCotangentComplex_homology_of_mono {Z X : Scheme.{u}} (i : Z ⟶ X) [Mono i]
-    (n : ℤ) (hn : n ≠ -1) : IsZero ((naiveCotangentComplex i).homology n) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isZero_naiveCotangentComplex_homology_of_mono {Z X : Scheme.{u}} (i : Z ⟶ X) [Mono i]
+    (n : ℤ) (hn : n ≠ -1) : IsZero ((Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex i).homology n) :=
   (HomologicalComplex.exactAt_iff_isZero_homology _ _).1
-    (naiveCotangentComplex_exactAt_of_mono i n hn)
+    (Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex_exactAt_of_mono i n hn)
 
 end AlgebraicGeometry.Scheme
 

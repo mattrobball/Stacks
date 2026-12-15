@@ -32,6 +32,7 @@ The small étale site of the algebraic space `yoneda.obj T` is the small étale 
   amplitude in `[a, b]` exactly when `E_x` has it over `𝒪_{Y, y}`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -46,15 +47,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-open CategoryTheory CategoryTheory.Limits Opposite StacksDraft.TorAmplitude
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (g : T ⟶ T') (x : GeometricPoint B S hS (yoneda.obj T))
 
 /-- The identity chart of `yoneda.obj T'`, carrying the image of `x̄`, lies under the identity
@@ -196,11 +198,11 @@ theorem hasTorAmplitudeCanonical_relativeStalk_representedZariski_iff
 
 /-- The closed point of the spectrum of an algebraic closure of the residue field of `z` maps to
 `z`. -/
-private theorem closedPoint_algebraicClosure_residueField_map {Z : Scheme.{u}} (z : Z) :
-    (Spec.map (CommRingCat.ofHom (algebraMap (Z.residueField z)
+private theorem closedPoint_algebraicClosure_residueField_map {Z : AlgebraicGeometry.Scheme.{u}} (z : Z) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Z.residueField z)
         (AlgebraicClosure (Z.residueField z)))) ≫ Z.fromSpecResidueField z).base
       (IsLocalRing.closedPoint (AlgebraicClosure (Z.residueField z))) = z :=
-  (Scheme.Hom.comp_apply _ _ _).trans (Scheme.fromSpecResidueField_apply _ _)
+  (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)
 
 /-- Every point of the scheme underlying `T` lies under a geometric point of `yoneda.obj T`:
 the spectrum of an algebraic closure of its residue field. -/
@@ -208,11 +210,11 @@ theorem exists_representedPoint_eq
     (y : representedSchemeRepresentedZariskiRingedToposHom B S hS T) :
     ∃ x : GeometricPoint B S hS (yoneda.obj T), representedPoint x = y := by
   let κ := (representedSchemeRepresentedZariskiRingedToposHom B S hS T).residueField y
-  have hΩ : B.Contains (Spec (.of (AlgebraicClosure κ))) :=
+  have hΩ : B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure κ))) :=
     B.contains_spec_algebraicClosure (B.residueField_spec_contains T.left.property y)
-  let σ : Spec (.of (AlgebraicClosure κ)) ⟶
+  let σ : AlgebraicGeometry.Spec (.of (AlgebraicClosure κ)) ⟶
       representedSchemeRepresentedZariskiRingedToposHom B S hS T :=
-    Spec.map (CommRingCat.ofHom (algebraMap κ (AlgebraicClosure κ))) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap κ (AlgebraicClosure κ))) ≫
       (representedSchemeRepresentedZariskiRingedToposHom B S hS T).fromSpecResidueField y
   refine ⟨geometricPointOfSpecHom B S hS T hΩ (σ ≫ B.inclusion.map T.hom) σ rfl, ?_⟩
   change σ.base (IsLocalRing.closedPoint (AlgebraicClosure κ)) = y
@@ -351,10 +353,10 @@ theorem exists_geometricFiber_chartPoint_eq (V : SmallEtale B S hS (yoneda.obj T
     ∃ (x : GeometricPoint B S hS (yoneda.obj T)) (p : GeometricFiber B S hS (yoneda.obj T) x V),
       chartPoint B S hS (yoneda.obj T) (⟨V, p.val, p.property⟩ : SmallEtaleNeighborhood x) = v := by
   let κ := (chartScheme V).residueField v
-  have hΩ : B.Contains (Spec (.of (AlgebraicClosure κ))) :=
+  have hΩ : B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure κ))) :=
     B.contains_spec_algebraicClosure (B.residueField_spec_contains V.obj.left.left.property v)
-  let σ : Spec (.of (AlgebraicClosure κ)) ⟶ chartScheme V :=
-    Spec.map (CommRingCat.ofHom (algebraMap κ (AlgebraicClosure κ))) ≫
+  let σ : AlgebraicGeometry.Spec (.of (AlgebraicClosure κ)) ⟶ chartScheme V :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap κ (AlgebraicClosure κ))) ≫
       (chartScheme V).fromSpecResidueField v
   let tb := (σ ≫ representedChartSchemeMap V) ≫ B.inclusion.map T.hom
   let x := geometricPointOfSpecHom B S hS T hΩ tb (σ ≫ representedChartSchemeMap V) rfl
@@ -378,3 +380,4 @@ end Local
 end AlgebraicGeometry.Space
 
 end
+end Stacks

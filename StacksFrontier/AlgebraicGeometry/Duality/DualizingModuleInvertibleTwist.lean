@@ -114,12 +114,12 @@ and an invertible `𝒪_X`-module `ℒ` placed in degree `m`,
 product, and `ℒ[0]` is K-flat, so the twist is computed termwise and commutes with cohomology. -/
 def homologyTensorSingleIso (K : DerivedCategory X.Modules) (ℒ : X.Modules)
     (hℒ : Stacks.SheafOfModules.Tensor.IsInvertibleModule X.sheaf ℒ) (m j : ℤ) :
-    letI := Scheme.Modules.derivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
     (DerivedCategory.homologyFunctor X.Modules j).obj
         (K ⊗ (DerivedCategory.singleFunctor X.Modules m).obj ℒ) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj
         ((DerivedCategory.homologyFunctor X.Modules (-m + j)).obj K)).obj ℒ :=
-  let := Scheme.Modules.derivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
   let P := DerivedCategory.Q.objPreimage K
   let eP : DerivedCategory.Q.obj P ≅ K := DerivedCategory.Q.objObjPreimageIso K
   have hflat := Stacks.SheafOfModules.isFlat_of_isInvertible_ringedSite X.sheaf _ ℒ hℒ
@@ -168,7 +168,7 @@ theorem exists_isInvertibleModule_homology_iso_of_isDualizingComplex [IsLocallyN
   obtain ⟨m, ℒ, hℒ, ⟨eL⟩⟩ :=
     Stacks.Cohomology.InvertibleDerived.exists_isInvertibleModule_iso_singleFunctor
       (X := X.toRingedSpace) (fun x => (inferInstance : IsLocalRing (X.presheaf.stalk x))) L hL
-  let := Scheme.Modules.derivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
   exact ⟨m, ℒ, hℒ, fun j => ⟨(DerivedCategory.homologyFunctor X.Modules j).mapIso
     (e ≪≫ MonoidalCategory.whiskerLeftIso K eL) ≪≫ homologyTensorSingleIso K ℒ hℒ m j⟩⟩
 

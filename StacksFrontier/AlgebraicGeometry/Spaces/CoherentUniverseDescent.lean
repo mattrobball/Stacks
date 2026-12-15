@@ -33,15 +33,17 @@ quasi-coherence and coherence on the site descend to the shrunk sections.
   in the universe of the structure sheaf.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The universe lift of a coherent `𝒪_F`-module is coherent**: quasi-coherence and coherence on
@@ -53,7 +55,7 @@ theorem isCoherent_uliftForPresentation (M : Modules.{u, u} B S hS F hF)
   toIsQuasicoherentOnSite :=
     SheafOfModules.isQuasicoherentOnSite_uliftForPresentation' hM.toIsQuasicoherentOnSite
   toIsCoherentOnSite :=
-    SheafOfModules.isCoherentOnSite_uliftForPresentation M hM.toIsCoherentOnSite
+    Root.SheafOfModules.isCoherentOnSite_uliftForPresentation M hM.toIsCoherentOnSite
 
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_uliftForPresentation
 
@@ -71,7 +73,7 @@ theorem exists_iso_uliftForPresentation_of_isCoherent
   let M' := SheafOfModules.shrinkSections.{u + 1, u, u, u, max (u + 1) w} M
   let e := SheafOfModules.uliftForPresentationShrinkSectionsIso.{u + 1, u, u, u, max (u + 1) w} M
   refine ⟨M', ?_, ⟨e⟩⟩
-  have hq : M'.IsQuasicoherentOnSite :=
+  have hq : (SheafOfModules.IsQuasicoherentOnSite M') :=
     SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation'
       (SheafOfModules.IsQuasicoherentOnSite.of_iso e.symm hM.toIsQuasicoherentOnSite)
   let eM (V) : M.val.obj V ≃+ M'.val.obj V :=
@@ -97,3 +99,4 @@ theorem exists_iso_uliftForPresentation_of_isCoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -119,7 +119,7 @@ augmentation may be dropped (Tag 09D2 at module coefficients), is not touched he
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.SheafOfModules (derivationsFunctor moduleOfDifferentialsOfSite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (derivationsFunctor moduleOfDifferentialsOfSite
   universalDerivationOfSite corepresentableByIso derivationEquivOfRingDataIso)
 
 open Stacks.Sheaves.Differentials (restrictedCommRing restrictedCommRingMap restrictedModules
@@ -176,22 +176,22 @@ variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
 /-- `Ω_{P_n/𝒜}`, the sheaf of relative differentials of the degree-`n` term of the standard
 resolution over `𝒜`, in the corepresenting-object spelling the sequence of principal parts uses.
 -/
-abbrev resolutionDegreeDifferentials :
+abbrev _root_.Stacks.CategoryTheory.Sheaf.resolutionDegreeDifferentials :
     SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf ((resolutionCommRing J f).obj (op n))) :=
-  moduleOfDifferentialsOfSite.{u, u, u, u} A ((resolutionCommRing J f).obj (op n))
-    ((resolutionCommBase J f).app (op n))
+      (Stacks.SheafOfModules.Tensor.ringSheaf ((Stacks.CategoryTheory.Sheaf.resolutionCommRing J f).obj (op n))) :=
+  moduleOfDifferentialsOfSite.{u, u, u, u} A ((Stacks.CategoryTheory.Sheaf.resolutionCommRing J f).obj (op n))
+    ((Stacks.CategoryTheory.Sheaf.resolutionCommBase J f).app (op n))
 
 /-- The isomorphism `i_n^{-1}𝒫 ≅ P_n` of sheaves of commutative rings. -/
-abbrev fibreResolutionIso :
-    restrictedCommRing J (fibreInclusion C n) (simplicialResolution J f) ≅
-      (resolutionCommRing J f).obj (op n) :=
-  Stacks.SimplicialModules.fibreCommRingIso J (resolutionCommRing J f) n
+abbrev _root_.Stacks.CategoryTheory.Sheaf.fibreResolutionIso :
+    restrictedCommRing J (fibreInclusion C n) (Stacks.CategoryTheory.Sheaf.simplicialResolution J f) ≅
+      (Stacks.CategoryTheory.Sheaf.resolutionCommRing J f).obj (op n) :=
+  Stacks.SimplicialModules.fibreCommRingIso J (Stacks.CategoryTheory.Sheaf.resolutionCommRing J f) n
 
 /-- The isomorphism `i_n^{-1}(π^{-1}𝒜) ≅ 𝒜` of sheaves of commutative rings: the fibre of a
 constant simplicial sheaf of commutative rings is that sheaf. -/
-abbrev fibreBaseIso :
-    restrictedCommRing J (fibreInclusion C n) (simplicialBase J (A := A)) ≅ A :=
+abbrev _root_.Stacks.CategoryTheory.Sheaf.fibreBaseIso :
+    restrictedCommRing J (fibreInclusion C n) (Stacks.CategoryTheory.Sheaf.simplicialBase J (A := A)) ≅ A :=
   Stacks.SimplicialModules.fibreCommRingIso J ((Functor.const SimplexCategoryᵒᵖ).obj A) n
 
 omit [(projection C).IsCocontinuous (projectionTopology C J) J]
@@ -199,82 +199,82 @@ omit [(projection C).IsCocontinuous (projectionTopology C J) J]
 /-- The square identifying `i_n^{-1}(π^{-1}𝒜 ⟶ 𝒫)` with `𝒜 ⟶ P_n` commutes: it is the
 naturality of `Stacks.SimplicialModules.fibreCommRingIso` at the structure maps
 `CategoryTheory.Sheaf.resolutionCommBase`. -/
-theorem fibreResolutionIso_naturality :
-    restrictedCommRingMap J (fibreInclusion C n) (simplicialBaseMap J f) ≫
-        (fibreResolutionIso J f n).hom =
-      (fibreBaseIso J (A := A) n).hom ≫ (resolutionCommBase J f).app (op n) :=
-  Stacks.SimplicialModules.fibreCommRingIso_naturality J (resolutionCommBase J f) n
+theorem _root_.Stacks.CategoryTheory.Sheaf.fibreResolutionIso_naturality :
+    restrictedCommRingMap J (fibreInclusion C n) (Stacks.CategoryTheory.Sheaf.simplicialBaseMap J f) ≫
+        (Stacks.CategoryTheory.Sheaf.fibreResolutionIso J f n).hom =
+      (Stacks.CategoryTheory.Sheaf.fibreBaseIso J (A := A) n).hom ≫ (Stacks.CategoryTheory.Sheaf.resolutionCommBase J f).app (op n) :=
+  Stacks.SimplicialModules.fibreCommRingIso_naturality J (Stacks.CategoryTheory.Sheaf.resolutionCommBase J f) n
 
 /-- Restriction of scalars along `i_n^{-1}𝒫 ≅ P_n`, reading a sheaf of `i_n^{-1}𝒫`-modules as a
 sheaf of `P_n`-modules. -/
-abbrev fibreRestrictScalars :
+abbrev _root_.Stacks.CategoryTheory.Sheaf.fibreRestrictScalars :
     SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (restrictedCommRing J (fibreInclusion C n)
-          (simplicialResolution J f))) ⥤
+          (Stacks.CategoryTheory.Sheaf.simplicialResolution J f))) ⥤
       SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf ((resolutionCommRing J f).obj (op n))) :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf ((Stacks.CategoryTheory.Sheaf.resolutionCommRing J f).obj (op n))) :=
   SheafOfModules.restrictScalars
-    ((Stacks.forgetCommRingSheaf J).map (fibreResolutionIso J f n).inv)
+    ((Stacks.forgetCommRingSheaf J).map (Stacks.CategoryTheory.Sheaf.fibreResolutionIso J f n).inv)
 
 /-- Restriction of scalars in the other direction, along the inverse isomorphism. -/
-abbrev fibreRestrictScalarsInv :
+abbrev _root_.Stacks.CategoryTheory.Sheaf.fibreRestrictScalarsInv :
     SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf ((resolutionCommRing J f).obj (op n))) ⥤
+        (Stacks.SheafOfModules.Tensor.ringSheaf ((Stacks.CategoryTheory.Sheaf.resolutionCommRing J f).obj (op n))) ⥤
       SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (restrictedCommRing J (fibreInclusion C n)
-          (simplicialResolution J f))) :=
+          (Stacks.CategoryTheory.Sheaf.simplicialResolution J f))) :=
   SheafOfModules.restrictScalars
-    ((Stacks.forgetCommRingSheaf J).map (fibreResolutionIso J f n).hom)
+    ((Stacks.forgetCommRingSheaf J).map (Stacks.CategoryTheory.Sheaf.fibreResolutionIso J f n).hom)
 
 /-- **The `𝒜`-derivations of `P_n` are the `i_n^{-1}(π^{-1}𝒜)`-derivations of `i_n^{-1}𝒫`**,
 naturally in the coefficient sheaf of modules: the two notions of derivation are matched by
 composing with the sections of `Stacks.SimplicialModules.fibreCommRingIso`, which is
 `AlgebraicGeometry.SheafOfModules.derivationEquivOfRingDataIso` at the square
 `CategoryTheory.Sheaf.fibreResolutionIso_naturality`. -/
-def fibreDerivationsFunctorIso :
-    fibreRestrictScalarsInv J f n ⋙ derivationsFunctor.{u}
-          (restrictedCommRing J (fibreInclusion C n) (simplicialBase J (A := A)))
-          (restrictedCommRing J (fibreInclusion C n) (simplicialResolution J f))
-          (restrictedCommRingMap J (fibreInclusion C n) (simplicialBaseMap J f)) ≅
-      derivationsFunctor.{u} A ((resolutionCommRing J f).obj (op n))
-        ((resolutionCommBase J f).app (op n)) :=
+def _root_.Stacks.CategoryTheory.Sheaf.fibreDerivationsFunctorIso :
+    Stacks.CategoryTheory.Sheaf.fibreRestrictScalarsInv J f n ⋙ derivationsFunctor.{u}
+          (restrictedCommRing J (fibreInclusion C n) (Stacks.CategoryTheory.Sheaf.simplicialBase J (A := A)))
+          (restrictedCommRing J (fibreInclusion C n) (Stacks.CategoryTheory.Sheaf.simplicialResolution J f))
+          (restrictedCommRingMap J (fibreInclusion C n) (Stacks.CategoryTheory.Sheaf.simplicialBaseMap J f)) ≅
+      derivationsFunctor.{u} A ((Stacks.CategoryTheory.Sheaf.resolutionCommRing J f).obj (op n))
+        ((Stacks.CategoryTheory.Sheaf.resolutionCommBase J f).app (op n)) :=
   NatIso.ofComponents
-    (fun M => (derivationEquivOfRingDataIso (fibreBaseIso J (A := A) n)
-      (fibreResolutionIso J f n) (fibreResolutionIso_naturality J f n) M).toIso)
+    (fun M => (derivationEquivOfRingDataIso (Stacks.CategoryTheory.Sheaf.fibreBaseIso J (A := A) n)
+      (Stacks.CategoryTheory.Sheaf.fibreResolutionIso J f n) (Stacks.CategoryTheory.Sheaf.fibreResolutionIso_naturality J f n) M).toIso)
     (fun _ => rfl)
 
 /-- `i_n^{-1}Ω_{𝒫/π^{-1}𝒜}`, the sheaf of relative differentials of `𝒫` over `π^{-1}𝒜` on
 `Δ × C` restricted to the fibre over the simplicial degree `n`. This is the first term of the
 sequence of principal parts of `CategoryTheory.Sheaf.simplicialPrincipalParts`, read in the
 fibre. -/
-abbrev fibreDifferentials :
+abbrev _root_.Stacks.CategoryTheory.Sheaf.fibreDifferentials :
     SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (restrictedCommRing J (fibreInclusion C n) (simplicialResolution J f))) :=
-  (restrictedModules J (fibreInclusion C n) (O₂ := simplicialResolution J f)).obj
-    (moduleOfDifferentialsOfSite.{u, u, u, u} (simplicialBase J (A := A))
-      (simplicialResolution J f) (simplicialBaseMap J f))
+        (restrictedCommRing J (fibreInclusion C n) (Stacks.CategoryTheory.Sheaf.simplicialResolution J f))) :=
+  (restrictedModules J (fibreInclusion C n) (O₂ := Stacks.CategoryTheory.Sheaf.simplicialResolution J f)).obj
+    (moduleOfDifferentialsOfSite.{u, u, u, u} (Stacks.CategoryTheory.Sheaf.simplicialBase J (A := A))
+      (Stacks.CategoryTheory.Sheaf.simplicialResolution J f) (Stacks.CategoryTheory.Sheaf.simplicialBaseMap J f))
 
 /-- Reading `i_n^{-1}Ω_{𝒫/π^{-1}𝒜}` over `P_n` and back over `i_n^{-1}𝒫` returns it. -/
-def fibreRestrictScalarsRoundTrip :
-    (fibreRestrictScalarsInv J f n).obj ((fibreRestrictScalars J f n).obj
-        (fibreDifferentials J f n)) ≅
-      fibreDifferentials J f n :=
+def _root_.Stacks.CategoryTheory.Sheaf.fibreRestrictScalarsRoundTrip :
+    (Stacks.CategoryTheory.Sheaf.fibreRestrictScalarsInv J f n).obj ((Stacks.CategoryTheory.Sheaf.fibreRestrictScalars J f n).obj
+        (Stacks.CategoryTheory.Sheaf.fibreDifferentials J f n)) ≅
+      Stacks.CategoryTheory.Sheaf.fibreDifferentials J f n :=
   (sheafRestrictScalarsCompIsoId
-    ((Stacks.forgetCommRingSheaf J).map (fibreResolutionIso J f n).inv)
-    ((Stacks.forgetCommRingSheaf J).map (fibreResolutionIso J f n).hom)
+    ((Stacks.forgetCommRingSheaf J).map (Stacks.CategoryTheory.Sheaf.fibreResolutionIso J f n).inv)
+    ((Stacks.forgetCommRingSheaf J).map (Stacks.CategoryTheory.Sheaf.fibreResolutionIso J f n).hom)
     (by rw [← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id])).app
-      (fibreDifferentials J f n)
+      (Stacks.CategoryTheory.Sheaf.fibreDifferentials J f n)
 
 /-- Restriction of scalars along `i_n^{-1}𝒫 ≅ P_n` is fully faithful, being restriction of
 scalars along an isomorphism of sheaves of rings. -/
-def fullyFaithfulFibreRestrictScalarsInv :
-    (fibreRestrictScalarsInv J f n).FullyFaithful :=
-  have : IsIso ((Stacks.forgetCommRingSheaf J).map (fibreResolutionIso J f n).hom) :=
+def _root_.Stacks.CategoryTheory.Sheaf.fullyFaithfulFibreRestrictScalarsInv :
+    (Stacks.CategoryTheory.Sheaf.fibreRestrictScalarsInv J f n).FullyFaithful :=
+  have : IsIso ((Stacks.forgetCommRingSheaf J).map (Stacks.CategoryTheory.Sheaf.fibreResolutionIso J f n).hom) :=
     inferInstanceAs (IsIso ((Stacks.forgetCommRingSheaf J).mapIso
-      (fibreResolutionIso J f n)).hom)
-  SheafOfModules.fullyFaithfulRestrictScalarsOfIsIso
-    ((Stacks.forgetCommRingSheaf J).map (fibreResolutionIso J f n).hom)
+      (Stacks.CategoryTheory.Sheaf.fibreResolutionIso J f n)).hom)
+  Stacks.SheafOfModules.fullyFaithfulRestrictScalarsOfIsIso
+    ((Stacks.forgetCommRingSheaf J).map (Stacks.CategoryTheory.Sheaf.fibreResolutionIso J f n).hom)
 
 /-- **The restriction of `Ω_{𝒫/π^{-1}𝒜}` to the fibre over `n` corepresents the `𝒜`-derivations
 of `P_n`.** Read over `i_n^{-1}𝒫` it corepresents the `i_n^{-1}(π^{-1}𝒜)`-derivations of
@@ -283,26 +283,26 @@ of `P_n`.** Read over `i_n^{-1}𝒫` it corepresents the `i_n^{-1}(π^{-1}𝒜)`
 inclusion; restriction of scalars along an isomorphism of sheaves of rings is fully faithful, so
 nothing is lost in reading it over `P_n`, and
 `CategoryTheory.Sheaf.fibreDerivationsFunctorIso` identifies the two notions of derivation. -/
-def fibreDifferentialsCorepresentableBy :
-    (derivationsFunctor.{u} A ((resolutionCommRing J f).obj (op n))
-        ((resolutionCommBase J f).app (op n))).CorepresentableBy
-      ((fibreRestrictScalars J f n).obj (fibreDifferentials J f n)) :=
-  (((restrictedDifferentialsOfSiteCorepresentableBy J (fibreInclusion C n)
-        (simplicialBaseMap J f)).ofIsoObj
-      (fibreRestrictScalarsRoundTrip J f n)).compFullyFaithful
-    (fullyFaithfulFibreRestrictScalarsInv J f n)).ofIso (fibreDerivationsFunctorIso J f n)
+def _root_.Stacks.CategoryTheory.Sheaf.fibreDifferentialsCorepresentableBy :
+    (derivationsFunctor.{u} A ((Stacks.CategoryTheory.Sheaf.resolutionCommRing J f).obj (op n))
+        ((Stacks.CategoryTheory.Sheaf.resolutionCommBase J f).app (op n))).CorepresentableBy
+      ((Stacks.CategoryTheory.Sheaf.fibreRestrictScalars J f n).obj (Stacks.CategoryTheory.Sheaf.fibreDifferentials J f n)) :=
+  ((Stacks.CategoryTheory.Functor.CorepresentableBy.compFullyFaithful ((restrictedDifferentialsOfSiteCorepresentableBy J (fibreInclusion C n)
+        (Stacks.CategoryTheory.Sheaf.simplicialBaseMap J f)).ofIsoObj
+      (Stacks.CategoryTheory.Sheaf.fibreRestrictScalarsRoundTrip J f n))
+    (Stacks.CategoryTheory.Sheaf.fullyFaithfulFibreRestrictScalarsInv J f n))).ofIso (Stacks.CategoryTheory.Sheaf.fibreDerivationsFunctorIso J f n)
 
 /-- **`i_n^{-1}Ω_{𝒫/π^{-1}𝒜} ≅ Ω_{P_n/𝒜}`.** The sheaf of relative differentials of `𝒫` over
 `π^{-1}𝒜` on `Δ × C`, restricted to the fibre over a simplicial degree `n` and read over `P_n`,
 is the sheaf of relative differentials of the ring map `𝒜 ⟶ P_n`.
 
 Both sides corepresent the `𝒜`-derivations of `P_n`. -/
-def fibreDifferentialsIso :
-    (fibreRestrictScalars J f n).obj (fibreDifferentials J f n) ≅
-      resolutionDegreeDifferentials J f n :=
-  corepresentableByIso (fibreDifferentialsCorepresentableBy J f n)
-    (derivationsFunctor.{u} A ((resolutionCommRing J f).obj (op n))
-      ((resolutionCommBase J f).app (op n))).corepresentableBy
+def _root_.Stacks.CategoryTheory.Sheaf.fibreDifferentialsIso :
+    (Stacks.CategoryTheory.Sheaf.fibreRestrictScalars J f n).obj (Stacks.CategoryTheory.Sheaf.fibreDifferentials J f n) ≅
+      Stacks.CategoryTheory.Sheaf.resolutionDegreeDifferentials J f n :=
+  corepresentableByIso (Stacks.CategoryTheory.Sheaf.fibreDifferentialsCorepresentableBy J f n)
+    (derivationsFunctor.{u} A ((Stacks.CategoryTheory.Sheaf.resolutionCommRing J f).obj (op n))
+      ((Stacks.CategoryTheory.Sheaf.resolutionCommBase J f).app (op n))).corepresentableBy
 
 omit [(projection C).IsCocontinuous (projectionTopology C J) J]
   [Stacks.Sites.PreservesCoveringPullbacks (projectionTopology C J) (projection C)] in
@@ -310,11 +310,11 @@ omit [(projection C).IsCocontinuous (projectionTopology C J) J]
 derivation of `Ω_{P_n/𝒜}`**: transposing it along the corepresentation of
 `CategoryTheory.Sheaf.fibreDifferentialsCorepresentableBy` returns that universal derivation, and
 by corepresentability no other morphism does. -/
-theorem homEquiv_fibreDifferentialsIso_hom :
-    (fibreDifferentialsCorepresentableBy J f n).homEquiv (fibreDifferentialsIso J f n).hom =
-      universalDerivationOfSite.{u, u, u, u} A ((resolutionCommRing J f).obj (op n))
-        ((resolutionCommBase J f).app (op n)) :=
-  (fibreDifferentialsCorepresentableBy J f n).homEquiv.apply_symm_apply _
+theorem _root_.Stacks.CategoryTheory.Sheaf.homEquiv_fibreDifferentialsIso_hom :
+    (Stacks.CategoryTheory.Sheaf.fibreDifferentialsCorepresentableBy J f n).homEquiv (Stacks.CategoryTheory.Sheaf.fibreDifferentialsIso J f n).hom =
+      universalDerivationOfSite.{u, u, u, u} A ((Stacks.CategoryTheory.Sheaf.resolutionCommRing J f).obj (op n))
+        ((Stacks.CategoryTheory.Sheaf.resolutionCommBase J f).app (op n)) :=
+  (Stacks.CategoryTheory.Sheaf.fibreDifferentialsCorepresentableBy J f n).homEquiv.apply_symm_apply _
 
 /-! ### The first term of the sequence of principal parts, in the fibre -/
 
@@ -334,37 +334,37 @@ The source is `i_n^{-1}` of the first term by
 as `i_n^{-1}(X₁)` because asking the elaborator to see through
 `CategoryTheory.Sheaf.simplicialPrincipalPartsShortComplex_X₁` — itself a `rfl` — inside this
 application exhausts the heartbeat budget, while the `congrArg` of that equation is cheap. -/
-def fibrePrincipalPartsX₁Iso (F : SheafOfModules.{u} (targetRing J (B := B))) :
-    (restrictedModules J (fibreInclusion C n) (O₂ := simplicialResolution J f)).obj
-        ((((Stacks.SheafOfModules.Tensor.sheafTensor (simplicialResolution J f)).flip.obj
-          (moduleOfDifferentialsOfSite.{u, u, u, u} (simplicialBase J (A := A))
-            (simplicialResolution J f) (simplicialBaseMap J f)))).obj
-              (simplicialCoefficients J f F)) ≅
+def _root_.Stacks.CategoryTheory.Sheaf.fibrePrincipalPartsX₁Iso (F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))) :
+    (restrictedModules J (fibreInclusion C n) (O₂ := Stacks.CategoryTheory.Sheaf.simplicialResolution J f)).obj
+        ((((Stacks.SheafOfModules.Tensor.sheafTensor (Stacks.CategoryTheory.Sheaf.simplicialResolution J f)).flip.obj
+          (moduleOfDifferentialsOfSite.{u, u, u, u} (Stacks.CategoryTheory.Sheaf.simplicialBase J (A := A))
+            (Stacks.CategoryTheory.Sheaf.simplicialResolution J f) (Stacks.CategoryTheory.Sheaf.simplicialBaseMap J f)))).obj
+              (Stacks.CategoryTheory.Sheaf.simplicialCoefficients J f F)) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
-          (restrictedCommRing J (fibreInclusion C n) (simplicialResolution J f))).flip.obj
-          (fibreDifferentials J f n))).obj
+          (restrictedCommRing J (fibreInclusion C n) (Stacks.CategoryTheory.Sheaf.simplicialResolution J f))).flip.obj
+          (Stacks.CategoryTheory.Sheaf.fibreDifferentials J f n))).obj
         ((restrictedModules J (fibreInclusion C n)
-          (O₂ := simplicialResolution J f)).obj (simplicialCoefficients J f F)) :=
+          (O₂ := Stacks.CategoryTheory.Sheaf.simplicialResolution J f)).obj (Stacks.CategoryTheory.Sheaf.simplicialCoefficients J f F)) :=
   (restrictedSheafTensorRightIso J (fibreInclusion C n)
-      (moduleOfDifferentialsOfSite.{u, u, u, u} (simplicialBase J (A := A))
-        (simplicialResolution J f) (simplicialBaseMap J f))).app
-    (simplicialCoefficients J f F)
+      (moduleOfDifferentialsOfSite.{u, u, u, u} (Stacks.CategoryTheory.Sheaf.simplicialBase J (A := A))
+        (Stacks.CategoryTheory.Sheaf.simplicialResolution J f) (Stacks.CategoryTheory.Sheaf.simplicialBaseMap J f))).app
+    (Stacks.CategoryTheory.Sheaf.simplicialCoefficients J f F)
 
 omit [Stacks.Sites.PreservesCoveringPullbacks (projectionTopology C J) (projection C)] in
 /-- The restriction to the fibre over `n` of the first term of the sequence of principal parts
 **is** the source of `CategoryTheory.Sheaf.fibrePrincipalPartsX₁Iso`: the `congrArg` of
 `CategoryTheory.Sheaf.simplicialPrincipalPartsShortComplex_X₁`. -/
-theorem restrictedModules_obj_principalPartsX₁
-    (F : SheafOfModules.{u} (targetRing J (B := B))) :
-    (restrictedModules J (fibreInclusion C n) (O₂ := simplicialResolution J f)).obj
-        (simplicialPrincipalPartsShortComplex J f F).X₁ =
-      (restrictedModules J (fibreInclusion C n) (O₂ := simplicialResolution J f)).obj
-        ((((Stacks.SheafOfModules.Tensor.sheafTensor (simplicialResolution J f)).flip.obj
-          (moduleOfDifferentialsOfSite.{u, u, u, u} (simplicialBase J (A := A))
-            (simplicialResolution J f) (simplicialBaseMap J f)))).obj
-              (simplicialCoefficients J f F)) :=
-  congrArg (restrictedModules J (fibreInclusion C n) (O₂ := simplicialResolution J f)).obj
-    (simplicialPrincipalPartsShortComplex_X₁ J f F)
+theorem _root_.Stacks.CategoryTheory.Sheaf.restrictedModules_obj_principalPartsX₁
+    (F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.targetRing J (B := B))) :
+    (restrictedModules J (fibreInclusion C n) (O₂ := Stacks.CategoryTheory.Sheaf.simplicialResolution J f)).obj
+        (Stacks.CategoryTheory.Sheaf.simplicialPrincipalPartsShortComplex J f F).X₁ =
+      (restrictedModules J (fibreInclusion C n) (O₂ := Stacks.CategoryTheory.Sheaf.simplicialResolution J f)).obj
+        ((((Stacks.SheafOfModules.Tensor.sheafTensor (Stacks.CategoryTheory.Sheaf.simplicialResolution J f)).flip.obj
+          (moduleOfDifferentialsOfSite.{u, u, u, u} (Stacks.CategoryTheory.Sheaf.simplicialBase J (A := A))
+            (Stacks.CategoryTheory.Sheaf.simplicialResolution J f) (Stacks.CategoryTheory.Sheaf.simplicialBaseMap J f)))).obj
+              (Stacks.CategoryTheory.Sheaf.simplicialCoefficients J f F)) :=
+  congrArg (restrictedModules J (fibreInclusion C n) (O₂ := Stacks.CategoryTheory.Sheaf.simplicialResolution J f)).obj
+    (Stacks.CategoryTheory.Sheaf.simplicialPrincipalPartsShortComplex_X₁ J f F)
 
 end CategoryTheory.Sheaf
 

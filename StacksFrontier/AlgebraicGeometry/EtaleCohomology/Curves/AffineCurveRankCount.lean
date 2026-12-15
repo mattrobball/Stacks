@@ -53,6 +53,7 @@ the configuration of the punctures in `Pic⁰(X̄)`, and that total is what come
 * [Stacks Project, Tag 03RR](https://stacks.math.columbia.edu/tag/03RR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Function
@@ -589,3 +590,4 @@ theorem nonempty_addEquiv_of_rankData {n : ℕ} [NeZero n] {P Q U H : Type*} [Ad
 end AlgebraicGeometry.AffineCurveRankCount
 
 end
+end Stacks

@@ -173,8 +173,8 @@ theorem leftDerived_comparison_assoc
 
 section Cocycle
 
-variable {X Y Z W : RingedSite.{u, u, u}}
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z) (h : RingedToposSiteHom Z W)
+variable {X Y Z W : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z) (h : AlgebraicGeometry.RingedToposSiteHom Z W)
 
 /-- **The cocycle identity for the direct-image composition isomorphism.**  The two ways of
 identifying the direct image of a threefold composite of morphisms of ringed topoi with the
@@ -184,12 +184,12 @@ Both sides are the identity on sections, by
 `AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso_hom_app_val_app`. -/
 theorem pushforwardToposCompIso_assoc :
     Functor.isoWhiskerLeft f.pushforwardTopos
-          (RingedToposSiteHom.pushforwardToposCompIso g h).symm ≪≫
-        (RingedToposSiteHom.pushforwardToposCompIso f (h.comp g)).symm =
+          (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso g h).symm ≪≫
+        (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f (h.comp g)).symm =
       (Functor.associator _ _ _).symm ≪≫
-        Functor.isoWhiskerRight (RingedToposSiteHom.pushforwardToposCompIso f g).symm
+        Functor.isoWhiskerRight (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f g).symm
           h.pushforwardTopos ≪≫
-        (RingedToposSiteHom.pushforwardToposCompIso (g.comp f) h).symm := by
+        (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso (g.comp f) h).symm := by
   apply Iso.ext
   apply NatTrans.ext
   funext M
@@ -202,11 +202,11 @@ theorem pushforwardToposCompIso_assoc :
 left-adjoint companion of `pushforwardToposCompIso_assoc`, by
 `CategoryTheory.Adjunction.leftAdjointCompIso_assoc`. -/
 theorem pullbackToposCompIso_assoc :
-    Functor.isoWhiskerLeft h.pullbackTopos (RingedToposSiteHom.pullbackToposCompIso f g) ≪≫
-        RingedToposSiteHom.pullbackToposCompIso (g.comp f) h =
+    Functor.isoWhiskerLeft h.pullbackTopos (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f g) ≪≫
+        AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso (g.comp f) h =
       (Functor.associator _ _ _).symm ≪≫
-        Functor.isoWhiskerRight (RingedToposSiteHom.pullbackToposCompIso g h) f.pullbackTopos ≪≫
-          RingedToposSiteHom.pullbackToposCompIso f (h.comp g) :=
+        Functor.isoWhiskerRight (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso g h) f.pullbackTopos ≪≫
+          AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f (h.comp g) :=
   Adjunction.leftAdjointCompIso_assoc h.pullbackPushforwardAdjunctionTopos
     g.pullbackPushforwardAdjunctionTopos f.pullbackPushforwardAdjunctionTopos
     (h.comp g).pullbackPushforwardAdjunctionTopos (g.comp f).pullbackPushforwardAdjunctionTopos

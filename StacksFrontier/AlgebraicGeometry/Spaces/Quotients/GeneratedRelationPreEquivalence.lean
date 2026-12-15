@@ -69,15 +69,17 @@ two decompositions and the nested decomposition of a piece are all instances of 
 * [Stacks Project, Tag 048T](https://stacks.math.columbia.edu/tag/048T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS} {R U : Over B} {j : PreRelation R U}
 
 /-! ### Reversing a one-step arrow -/
@@ -346,3 +348,4 @@ theorem isPreEquivalenceRelation_allPathsRelation (P : PathConstruction j) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -40,6 +40,7 @@ because `η[G]` is a morphism over `S` out of the terminal object `𝟙_ (Over S
 * [Stacks Project, Tag 055L](https://stacks.math.columbia.edu/tag/055L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory MonObj
@@ -47,6 +48,7 @@ open CategoryTheory MonObj
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
@@ -56,9 +58,9 @@ component `X⁰_{f(x)}` of that fibre containing `s(f(x))`. -/
 @[stacks 055K "Situation 055L: X⁰ = ⋃_y X⁰_y, pointwise"]
 theorem mem_locus_iff_asFiber_mem (D : ConnectedAlongSection.{u}) (x : D.X) :
     x ∈ D.locus ↔ D.f.asFiber x ∈ D.fiberComponent (D.f x) := by
-  rw [← D.fiberι_preimage_locus (D.f x), Set.mem_preimage, Scheme.Hom.fiberι_asFiber]
+  rw [← D.fiberι_preimage_locus (D.f x), Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
 
-variable {S : Scheme.{u}} (G : Over S) [GrpObj G]
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : Over S) [GrpObj G]
 
 /-- A group scheme `G ⟶ S` together with its neutral section `e : S ⟶ G`, as a morphism of
 schemes with a section. The neutral section is the morphism of schemes underlying the unit
@@ -87,7 +89,7 @@ end ConnectedAlongSection
 
 namespace GroupScheme
 
-variable {S : Scheme.{u}} (G : Over S) [GrpObj G]
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : Over S) [GrpObj G]
 
 /-- For a group scheme `G ⟶ S` with neutral section `e`, the subset `G⁰ ⊆ G`: the union over
 `s : S` of the connected components `G⁰_s` of the fibres `G_s` containing `e(s)`, that is, the
@@ -122,3 +124,4 @@ end GroupScheme
 end AlgebraicGeometry
 
 end
+end Stacks

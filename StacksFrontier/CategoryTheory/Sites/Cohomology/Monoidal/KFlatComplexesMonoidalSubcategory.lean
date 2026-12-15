@@ -24,7 +24,7 @@ The monoidal datum of `Stacks.SheafOfModules.DerivedMonoidal.kFlatQuotient` is
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Localization CochainComplex.KFlatBifunctor
+open CategoryTheory.Localization _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d u
 
@@ -71,7 +71,7 @@ instance : (KFlatComplexes R).IsMonoidal where
 abbrev kFlatQuotient :
     (KFlatComplexes R).FullSubcategory ⥤
       (kFlatObjects (curriedTensor (Mod R))).FullSubcategory :=
-  ObjectProperty.complexSubcategoryQuotient (kFlatObjects (curriedTensor (Mod R)))
+  CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects (curriedTensor (Mod R)))
 
 end Stacks.SheafOfModules.DerivedMonoidal
 

@@ -94,7 +94,7 @@ theorem isIntegralHom_of_isLimit_of_isDirected [IsDirected I (· ≤ ·)] [Nonem
     [∀ i, IsIntegralHom (ι i)] (hc : IsLimit c) : IsIntegralHom g := by
   obtain ⟨i⟩ := (inferInstance : Nonempty I)
   rw [← hg (op i)]
-  exact isIntegralHom_of_isLimit D ι (fun _ _ a => hι a) c hc (op i)
+  exact AlgebraicGeometry.isIntegralHom_of_isLimit D ι (fun _ _ a => hι a) c hc (op i)
 
 include hι hg in
 /-- **[Stacks, Tag 0DV7], from the limit to the base.** For a directed limit `X = lim Xᵢ` of
@@ -206,7 +206,7 @@ inverse images `ι_i⁻¹ G` has the cohomology of `g⁻¹ G` as colimit and eve
 `Hⁿ(S, G) ⟶ Hⁿ(X_i, ι_i⁻¹ G)` is injective, then so is `Hⁿ(S, G) ⟶ Hⁿ(X, g⁻¹ G)`. -/
 theorem injective_etaleCohomologyPullback_of_isSystemColimit [IsDirected I (· ≤ ·)] [Nonempty I]
     (G : Sheaf (smallEtaleTopology S) Ab.{u + 1}) (q : ℕ)
-    (hcoh : IsSystemColimit
+    (hcoh : CategoryTheory.Limits.IsSystemColimit
       (fun i => AddCommGrpCat.of (Sheaf.H.{u + 1} ((EtaleSheafSystem.ofCocone ι hι G).obj i) q))
       (fun a => AddCommGrpCat.ofHom
         (etaleCohomologyPullback (D.map a) ((EtaleSheafSystem.ofCocone ι hι G).map a) q))
@@ -223,7 +223,7 @@ theorem injective_etaleCohomologyPullback_of_isSystemColimit [IsDirected I (· �
       (EtaleSheafSystem.ofCoconeLeg ι hι c g hg G (op i₀)) q)
       (etaleCohomologyPullback (ι (op i₀)) (𝟙 _) q x)).trans
     ((etaleCohomologyPullback_π_app_etaleCohomologyPullback ι c g hg (op i₀) G q x).trans hx)
-  obtain ⟨j, a, ha⟩ := IsSystemColimit.exists_eq_zero
+  obtain ⟨j, a, ha⟩ := CategoryTheory.Limits.IsSystemColimit.exists_eq_zero
     (fun a b => ofHom_etaleCohomologyPullback_ofCocone_map_comp ι hι G q a b)
     (fun a => ofHom_etaleCohomologyPullback_ofCoconeLeg_comp ι hι c g hg G q a) hcoh
     (i := op i₀) _ hx'
@@ -246,7 +246,7 @@ theorem injective_etaleCohomologyPullback_of_isLimit [IsDirected I (· ≤ ·)] 
     (hG : Stacks.Torsion.IsPrimePowerTorsion (smallEtaleTopology S) ℓ G) (n : ℕ) :
     Function.Injective (etaleCohomologyPullback g (𝟙 ((smallEtalePullbackAb g).obj G)) n) := by
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) := fun a =>
-    (isIntegralHom_map_of_isIntegralHom_comp D ι (fun _ _ a => hι a) a).toIsAffineHom
+    (AlgebraicGeometry.isIntegralHom_map_of_isIntegralHom_comp D ι (fun _ _ a => hι a) a).toIsAffineHom
   have : ∀ i, CompactSpace (D.obj i) := fun i => QuasiCompact.compactSpace_of_compactSpace (ι i)
   have : ∀ i, QuasiSeparatedSpace (D.obj i) := fun i =>
     quasiSeparatedSpace_of_quasiSeparated (ι i)

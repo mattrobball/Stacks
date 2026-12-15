@@ -79,9 +79,10 @@ other degree vanishing as well, that infimum would be over the empty set and hen
 * [Stacks Project, Tag 0DWZ](https://stacks.math.columbia.edu/tag/0DWZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -230,3 +231,4 @@ theorem isFiniteLength_moduleExtInto_of_isFiniteLength {A : Type u} [CommRing A]
 end Dualizing
 
 end
+end Stacks

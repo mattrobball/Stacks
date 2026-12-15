@@ -43,6 +43,7 @@ the module structure reflects isomorphisms.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite Limits
 
 universe u
@@ -399,3 +400,4 @@ theorem full_and_faithful_and_essImage_jShriek :
   ⟨(jShriekFullyFaithful U O).full, (jShriekFullyFaithful U O).faithful, jShriek_essImage U O⟩
 
 end ExtensionByZeroModules
+end Stacks

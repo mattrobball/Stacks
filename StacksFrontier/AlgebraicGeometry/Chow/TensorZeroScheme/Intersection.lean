@@ -158,7 +158,7 @@ theorem zeroSectionOverZeroIdeal_comp_totalProj :
 include h₁ h₂ in
 /-- The first fibre coordinate vanishes on the restricted zero section. -/
 theorem pullbackGlobalSections_coord₁_zeroSectionOverZeroIdeal :
-    pullbackGlobalSections (zeroSectionOverZeroIdeal Y L₁ L₂ s)
+    AlgebraicGeometry.pullbackGlobalSections (zeroSectionOverZeroIdeal Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁) (coord₁ Y L₁ L₂) = 0 :=
   (pullbackGlobalSections_coord₁_eq_zero_iff Y L₁ L₂
       (zeroSectionOverZeroIdeal Y L₁ L₂ s)).mpr
@@ -172,7 +172,7 @@ theorem pullbackGlobalSections_coord₁_zeroSectionOverZeroIdeal :
 include h₁ h₂ in
 /-- The second fibre coordinate vanishes on the restricted zero section. -/
 theorem pullbackGlobalSections_coord₂_zeroSectionOverZeroIdeal :
-    pullbackGlobalSections (zeroSectionOverZeroIdeal Y L₁ L₂ s)
+    AlgebraicGeometry.pullbackGlobalSections (zeroSectionOverZeroIdeal Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂) (coord₂ Y L₁ L₂) = 0 :=
   (pullbackGlobalSections_coord₂_eq_zero_iff Y L₁ L₂
       (zeroSectionOverZeroIdeal Y L₁ L₂ s)).mpr

@@ -70,7 +70,7 @@ def inducedTorsorSetoid (χ : V → A) (hadd : ∀ a b, χ (a * b) = χ a + χ b
 variable (χ : V → A) (hadd : ∀ a b, χ (a * b) = χ a + χ b)
 
 /-- **The induced torsor** `Γ ×^V A`. -/
-def InducedTorsor : Type _ := Quotient (inducedTorsorSetoid V χ hadd)
+def InducedTorsor : Type _ := _root_.Quotient (inducedTorsorSetoid V χ hadd)
 
 variable {V χ hadd}
 
@@ -226,25 +226,25 @@ namespace AlgebraicGeometry
 
 open Stacks.LAdic
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
-  {V : Subgroup (EtaleFundamentalGroup X x)} {A : Type*} [AddCommGroup A] [Finite A]
+variable {X : Scheme.{u}} [ConnectedSpace X] (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+  {V : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)} {A : Type*} [AddCommGroup A] [Finite A]
   {χ : V → A} {hadd : ∀ a b, χ (a * b) = χ a + χ b}
 
 /-- The induced torsor of a locally constant character of an open subgroup of `π₁(X, x)` with
 finite values is finite. -/
-theorem finite_inducedTorsor (hV : IsOpen (V : Set (EtaleFundamentalGroup X x))) :
+theorem _root_.Stacks.AlgebraicGeometry.finite_inducedTorsor (hV : IsOpen (V : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x))) :
     Finite (InducedTorsor V χ hadd) := by
-  have : ∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y) := finite_finiteEtaleFiber x
-  have : Finite (EtaleFundamentalGroup X x ⧸ V) := Subgroup.quotient_finite_of_isOpen V hV
-  refine Finite.of_surjective (fun p : (EtaleFundamentalGroup X x ⧸ V) × A =>
+  have : ∀ Y, Finite ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y) := Stacks.AlgebraicGeometry.finite_finiteEtaleFiber x
+  have : Finite (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V) := Subgroup.quotient_finite_of_isOpen V hV
+  refine Finite.of_surjective (fun p : (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V) × A =>
     InducedTorsor.mk p.1.out p.2) fun s => ?_
   obtain ⟨g, a, rfl⟩ := InducedTorsor.surjective_mk s
-  have hg : g⁻¹ * (QuotientGroup.mk g : EtaleFundamentalGroup X x ⧸ V).out ∈ V :=
+  have hg : g⁻¹ * (QuotientGroup.mk g : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V).out ∈ V :=
     QuotientGroup.eq.1 (QuotientGroup.out_eq' _).symm
-  refine ⟨((QuotientGroup.mk g : EtaleFundamentalGroup X x ⧸ V), a - χ ⟨_, hg⟩), ?_⟩
+  refine ⟨((QuotientGroup.mk g : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V), a - χ ⟨_, hg⟩), ?_⟩
   dsimp only
   rw [InducedTorsor.mk_eq_mk_iff]
-  have hg' : ((QuotientGroup.mk g : EtaleFundamentalGroup X x ⧸ V).out)⁻¹ * g ∈ V := by
+  have hg' : ((QuotientGroup.mk g : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V).out)⁻¹ * g ∈ V := by
     simpa using V.inv_mem hg
   refine ⟨hg', ?_⟩
   have hsum := hadd ⟨_, hg⟩ ⟨_, hg'⟩
@@ -256,15 +256,15 @@ theorem finite_inducedTorsor (hV : IsOpen (V : Set (EtaleFundamentalGroup X x)))
 omit [Finite A] in
 /-- The stabilizers of the induced torsor of a locally constant character of an open subgroup are
 open: the stabilizer of `[g, a]` is `g (ker χ) g⁻¹`. -/
-theorem isOpen_stabilizer_inducedTorsor (hV : IsOpen (V : Set (EtaleFundamentalGroup X x)))
+theorem _root_.Stacks.AlgebraicGeometry.isOpen_stabilizer_inducedTorsor (hV : IsOpen (V : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)))
     (hχc : IsLocallyConstant χ) (s : InducedTorsor V χ hadd) :
-    IsOpen (MulAction.stabilizer (EtaleFundamentalGroup X x) s :
-      Set (EtaleFundamentalGroup X x)) := by
+    IsOpen (MulAction.stabilizer (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) s :
+      Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)) := by
   obtain ⟨g, a, rfl⟩ := InducedTorsor.surjective_mk s
-  set W : Set (EtaleFundamentalGroup X x) := Subtype.val '' {v : V | χ v = 0}
+  set W : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) := Subtype.val '' {v : V | χ v = 0}
   have hW : IsOpen W := hV.isOpenMap_subtypeVal _ (hχc.isOpen_fiber 0)
-  have : (MulAction.stabilizer (EtaleFundamentalGroup X x) (InducedTorsor.mk g a :
-      InducedTorsor V χ hadd) : Set (EtaleFundamentalGroup X x)) =
+  have : (MulAction.stabilizer (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) (InducedTorsor.mk g a :
+      InducedTorsor V χ hadd) : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)) =
       (fun g₀ => (g₀ * g)⁻¹ * g) ⁻¹' W := by
     ext g₀
     simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff, InducedTorsor.smul_mk,
@@ -282,12 +282,12 @@ theorem isOpen_stabilizer_inducedTorsor (hV : IsOpen (V : Set (EtaleFundamentalG
 variable (χ hadd) in
 /-- **The cover attached to a character of an open subgroup**: a finite étale cover `T_χ` of `X`
 whose geometric fibre at `x` is, equivariantly, the induced torsor `π₁(X, x) ×^V A`. -/
-theorem exists_inducedCharacterCover (hV : IsOpen (V : Set (EtaleFundamentalGroup X x)))
+theorem _root_.Stacks.AlgebraicGeometry.exists_inducedCharacterCover (hV : IsOpen (V : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)))
     (hχc : IsLocallyConstant χ) :
-    ∃ (T : FiniteEtaleOver X) (e : (finiteEtaleFiberFunctor x).obj T ≃ InducedTorsor V χ hadd),
-      ∀ (σ : EtaleFundamentalGroup X x) t, e (σ • t) = σ • e t := by
-  have := finite_inducedTorsor x (χ := χ) (hadd := hadd) hV
-  exact exists_finiteEtaleOver_fiber_equiv x (InducedTorsor V χ hadd)
-    (isOpen_stabilizer_inducedTorsor x hV hχc)
+    ∃ (T : Stacks.AlgebraicGeometry.FiniteEtaleOver X) (e : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj T ≃ InducedTorsor V χ hadd),
+      ∀ (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) t, e (σ • t) = σ • e t := by
+  have := Stacks.AlgebraicGeometry.finite_inducedTorsor x (χ := χ) (hadd := hadd) hV
+  exact Stacks.AlgebraicGeometry.exists_finiteEtaleOver_fiber_equiv x (InducedTorsor V χ hadd)
+    (Stacks.AlgebraicGeometry.isOpen_stabilizer_inducedTorsor x hV hχc)
 
 end AlgebraicGeometry

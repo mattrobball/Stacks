@@ -28,13 +28,15 @@ multiple of the difference of their Weil divisors as one canonical principal div
 * [Stacks Project, Tag 0EQ1](https://stacks.math.columbia.edu/tag/0EQ1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -119,3 +121,4 @@ theorem exists_zsmul_sub_canonicalDivisorCycleAt_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

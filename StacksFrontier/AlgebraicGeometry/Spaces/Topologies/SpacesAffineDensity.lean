@@ -72,17 +72,19 @@ the point set is raised by `ULift` before the family is formed.
 * [Stacks Project, Tag 0DFC](https://stacks.math.columbia.edu/tag/0DFC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Every algebraic space over `S` is covered by affine schemes in the étale topology.**
 Through each point of the space there is a scheme of the big fppf site of `S` with affine total
@@ -91,7 +93,7 @@ the point set, is an étale covering. -/
 theorem exists_isEtaleCovering_affine (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
     ∃ (W : points B S hS F → BigFppfOver B S hS) (b : ∀ x, yoneda.obj (W x) ⟶ F),
-      (∀ x, IsAffine ((BigFppfOver.toScheme B S hS).obj (W x))) ∧
+      (∀ x, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W x))) ∧
       (∀ x, IsEtale B S hS (b x)) ∧
       (∀ x, x ∈ Set.range (pointsMap B S hS (yoneda.obj (W x)) (b x))) ∧
       IsEtaleCovering B S hS (fun x => yoneda.obj (W x)) b := by
@@ -112,7 +114,7 @@ variable (X : AlgebraicSpaces B S hS)
 given by is isomorphic to the one represented by a scheme of the big fppf site of `S` with
 affine total space. -/
 def IsAffineScheme : ObjectProperty (SpacesEtale B S hS X) :=
-  fun U ↦ ∃ W : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+  fun U ↦ ∃ W : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
     Nonempty ((schemeSpaceFunctor B S hS).obj W ≅ (toSpaces B S hS X).obj U)
 
 /-- The presieve of all arrows into an object of the spaces-étale site of `X` whose source is
@@ -169,7 +171,7 @@ private theorem generate_mem_over_of_covering_representative
     obtain ⟨⟨V, F⟩, hF, hleft, hcomb⟩ := hrep ⟨Y.left, E⟩ hE
     cases hleft
     refine Precoverage.generate_mem_toGrothendieck ?_
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hK]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hK]
     exact ⟨F, rfl, hF⟩
   rw [GrothendieckTopology.mem_over_iff]
   refine GrothendieckTopology.superset_covering _ ?_ hgen
@@ -180,14 +182,14 @@ private theorem generate_mem_over_of_covering_representative
 
 namespace BigFppfSpaceOver
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- The property of an object of the big fppf site of an algebraic space `X` of `T` that its
 source is isomorphic to the algebraic space represented by a scheme of the chosen big fppf site
 of schemes with affine total space. -/
 def IsAffineSchemeOver (X : T.Spaces) : ObjectProperty (BigFppfSpaceOver T X) :=
   fun Y ↦ ∃ W : T.Schemes,
-    IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W) ∧
       Nonempty ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj W ≅ Y.left)
 
 /-- The presieve of all arrows into an object of the big fppf site of `X` whose source is
@@ -222,14 +224,14 @@ end BigFppfSpaceOver
 
 namespace BigEtaleSpaceSite
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-- The property of an object of the big étale site of an algebraic space `X` of `T` that its
 source is isomorphic to the algebraic space represented by a scheme of the auxiliary big fppf
 site of schemes with affine total space. -/
 def IsAffineSchemeOver (X : T.Spaces) : ObjectProperty (Over X) :=
   fun Y ↦ ∃ W : BigFppfOver T.fppfSite S T.fppf_mem,
-    IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W) ∧
       Nonempty ((schemeSpaceFunctor T.fppfSite S T.fppf_mem).obj W ≅ Y.left)
 
 /-- The presieve of all arrows into an object of the big étale site of `X` whose source is
@@ -263,3 +265,4 @@ end BigEtaleSpaceSite
 end AlgebraicGeometry
 
 end
+end Stacks

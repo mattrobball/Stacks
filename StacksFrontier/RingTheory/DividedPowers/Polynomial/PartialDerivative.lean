@@ -48,11 +48,13 @@ there are infinitely many variables. The pointwise order on `ι →₀ ℕ` is d
 any decidability assumption on `ι`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 universe u w
 
@@ -145,3 +147,4 @@ end DividedPowers
 end
 
 end
+end Stacks

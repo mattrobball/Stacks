@@ -32,15 +32,17 @@ universe of the site, the form in which Stacks 09TU is stated.
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
 
 /-- The morphisms from a scheme of the site to an algebraic space form a small set: they are the
 points of the space over the scheme. -/
@@ -72,3 +74,4 @@ theorem exists_quotSitePresheafModel :
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

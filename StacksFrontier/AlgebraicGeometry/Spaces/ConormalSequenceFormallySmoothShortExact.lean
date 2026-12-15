@@ -58,15 +58,17 @@ it is injective too.
 * [Stacks Project, Tag 0618](https://stacks.math.columbia.edu/tag/0618)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {h' : Z' ⟶ X}
 
 /-- **The step of the proof of Stacks 06BJ that uses formal smoothness.**  Let `Z ⊂ Z'` be the
@@ -84,13 +86,13 @@ theorem exists_retraction_of_formallySmooth
     {Vs Us : BigFppfOver B S hS} (t : Us ⟶ Vs) (v : yoneda.obj Vs ⟶ Z'.obj)
     (u : yoneda.obj Us ⟶ Z.toFunctor) (hsq : yoneda.map t ≫ v = u ≫ Z.ι)
     (ht : IsSquareZeroClosedImmersion B S hS t) (hu : IsEtale B S hS u)
-    (hVs : IsAffine ((BigFppfOver.toScheme B S hS).obj Vs)) :
+    (hVs : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vs)) :
     ∃ g : yoneda.obj Vs ⟶ yoneda.obj Us, yoneda.map t ≫ g = 𝟙 (yoneda.obj Us) ∧
       g ≫ yoneda.map t ≫ v ≫ (h' ≫ p).hom = v ≫ (h' ≫ p).hom := by
   have hciU : _root_.AlgebraicGeometry.IsClosedImmersion
     ((BigFppfOver.toScheme B S hS).map t) := ht.1
-  have hUs : IsAffine ((BigFppfOver.toScheme B S hS).obj Us) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map t)
+  have hUs : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Us) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map t)
   have hsmU : FormallySmooth (u ≫ (universalThickeningInclusion B S hS hZ ≫ h' ≫ p).hom) :=
     FormallySmooth.comp u _ (fun P Q hP hQ i hi x y hxy =>
       (formallyEtale_of_etale B S hS u ((isEtale_iff_presheaf_of_yoneda B S hS u).1 hu)
@@ -119,7 +121,7 @@ the preimage of `Z` in the chart with the square-zero chart of
 theorem exists_chartRetraction_of_formallySmooth
     (hZ : IsUniversalFirstOrderThickening B S hS Z h') (p : X ⟶ Y)
     (hsm : FormallySmooth (universalThickeningInclusion B S hS hZ ≫ h' ≫ p).hom)
-    (A : SmallEtale B S hS Z'.obj) (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left)) :
+    (A : SmallEtale B S hS Z'.obj) (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left)) :
     ∃ r : yonedaSpace B S hS A.obj.left ⟶
         (⟨(preimageSubspace B S hS (etaleChartHom B S hS A)
             (thickeningClosedSubspace B S hS hZ)).val.toFunctor,
@@ -210,3 +212,4 @@ end IsUniversalFirstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

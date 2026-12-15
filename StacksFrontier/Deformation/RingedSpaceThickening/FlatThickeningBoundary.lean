@@ -76,9 +76,10 @@ is. The hypothesis `hrestrict` is the one that **Stacks 08LF** itself carries.
 * [Stacks Project, Tag 08KZ](https://stacks.math.columbia.edu/tag/08KZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open AlgebraicGeometry.RingedSpaceThickening.FlatModuleDeformation
@@ -352,3 +353,4 @@ theorem boundary_flatLiftClassDifferenceBase_eq_flatDeformationObstruction
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

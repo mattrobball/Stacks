@@ -71,11 +71,13 @@ transformations, not about the isomorphisms
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v u vB uB vC uC wA wB wC
 
@@ -144,7 +146,7 @@ theorem boundedDerivedIso_hom_comp_rightDerivedFunctorPlusComp
     (hθ : ∀ L : HomotopyCategory A (ComplexShape.up ℤ),
       αFG.app L ≫ θ.app (DerivedCategory.Qh.obj L) =
         DerivedCategory.Qh.map
-            ((mapHomotopyCategoryCompIso (Iso.refl (F ⋙ G)) (ComplexShape.up ℤ)).inv.app L) ≫
+            ((Functor.mapHomotopyCategoryCompIso (Iso.refl (F ⋙ G)) (ComplexShape.up ℤ)).inv.app L) ≫
           αG.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj L) ≫
           RG.map (αF.app L)) :
     Functor.whiskerRight (rightDerivedFunctorPlusComp F G) DerivedCategory.Plus.ι ≫
@@ -174,7 +176,7 @@ theorem boundedDerivedIso_hom_app_comp_rightDerivedFunctorPlusComp
     (hθ : ∀ L : HomotopyCategory A (ComplexShape.up ℤ),
       αFG.app L ≫ θ.app (DerivedCategory.Qh.obj L) =
         DerivedCategory.Qh.map
-            ((mapHomotopyCategoryCompIso (Iso.refl (F ⋙ G)) (ComplexShape.up ℤ)).inv.app L) ≫
+            ((Functor.mapHomotopyCategoryCompIso (Iso.refl (F ⋙ G)) (ComplexShape.up ℤ)).inv.app L) ≫
           αG.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj L) ≫
           RG.map (αF.app L))
     (K : DerivedCategory.Plus A) :
@@ -192,3 +194,4 @@ end CategoryTheory.Functor
 
 
 end
+end Stacks

@@ -102,18 +102,20 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Two generalities -/
@@ -313,7 +315,7 @@ counits; the compatibility `AlgebraicGeometry.Space.fmapDirectImageEquiv_comp` o
 with composition writes that as the two homomorphisms of the counits — both identities —
 followed by the geometric comparison. -/
 theorem moduleSheafFunctor_map_modulePushforwardEtaleCompHom :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         (modulePushforwardEtaleCompHom B S hS pU f hU N) =
       (smallToposMorphismTypeU_comp B S hS pU f).hom.app (moduleSetSheaf B S hS X' N) := by
   have h1 := moduleFMapSetHom_modulePushforwardHomFMap B S hS (pU ≫ f) N
@@ -351,11 +353,11 @@ theorem isIso_modulePushforwardEtaleCompHom :
     IsIso (modulePushforwardEtaleCompHom B S hS pU f hU N) := by
   have hcomp := moduleSheafFunctor_map_modulePushforwardEtaleCompHom B S hS pU f hU N
   refine isIso_of_bijective_val_app B S hS _ fun V ↦ ?_
-  have : IsIso ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+  have : IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
       (modulePushforwardEtaleCompHom B S hS pU f hU N)) := by
     rw [hcomp]
     exact ((smallToposMorphismTypeU_comp B S hS pU f).app _).isIso_hom
-  exact (isIso_iff_bijective _).1 (inferInstance : IsIso (((Sheaf.moduleSheafFunctor
+  exact (isIso_iff_bijective _).1 (inferInstance : IsIso (((CategoryTheory.Sheaf.moduleSheafFunctor
     (structureRingSheaf B S hS Y)).map (modulePushforwardEtaleCompHom B S hS pU f hU N)).hom.app V))
 
 /-- **The chartwise transpose of a morphism into the iterated direct image, composed with the
@@ -424,3 +426,4 @@ theorem bijective_modulePullbackEtaleSquareComparison_val_app_idChart (f : X ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

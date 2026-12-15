@@ -98,13 +98,15 @@ site representing the locus.
 * [Stacks Project, Tag 0D4Z](https://stacks.math.columbia.edu/tag/0D4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -116,9 +118,9 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 property of objects which is inherited along morphisms is again fibred in groupoids. -/
 private theorem fullSubcategory_isFiberedInGroupoids
     {C D : Type*} [Category C] [Category D] (p : D ⥤ C)
-    (hp : p.IsFiberedInGroupoids) (P : ObjectProperty D)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (P : ObjectProperty D)
     (hP : ∀ {x y : D}, (x ⟶ y) → P y → P x) :
-    (P.ι ⋙ p).IsFiberedInGroupoids where
+    (CategoryTheory.Functor.IsFiberedInGroupoids (P.ι ⋙ p)) where
   exists_lift f x hx := by
     obtain ⟨y, φ, hφ⟩ := hp.exists_lift f x.obj hx
     refine ⟨⟨y, hP φ x.property⟩, ObjectProperty.homMk φ, ?_⟩
@@ -140,14 +142,14 @@ private def fullSubcategoryBaseChangeEquivalence
     (p : D ⥤ C) (q : A ⥤ C) (y : A ⥤ D) (hy : y ⋙ p = q)
     (P : ObjectProperty D) (hP : ∀ {x z}, (x ⟶ z) → P z → P x) :
     StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst q (P.ι ⋙ p) p y P.ι)
+      (CategoryTheory.TwoFibreProductOver.fst q (P.ι ⋙ p) p y P.ι)
       ((show ObjectProperty A from fun a => P (y.obj a)).ι) := by
   let Q : ObjectProperty A := fun a => P (y.obj a)
-  let F : TwoFibreProductOver q (P.ι ⋙ p) p y P.ι ⥤ Q.FullSubcategory :=
+  let F : CategoryTheory.TwoFibreProductOver q (P.ι ⋙ p) p y P.ι ⥤ Q.FullSubcategory :=
     { obj := fun z => ⟨z.x, hP z.iso.hom z.y.property⟩
       map := fun f => ObjectProperty.homMk f.a }
   have hoy (a : A) : p.obj (y.obj a) = q.obj a := Functor.congr_obj hy a
-  let G : Q.FullSubcategory ⥤ TwoFibreProductOver q (P.ι ⋙ p) p y P.ι :=
+  let G : Q.FullSubcategory ⥤ CategoryTheory.TwoFibreProductOver q (P.ι ⋙ p) p y P.ι :=
     { obj := fun z =>
         { base := q.obj z.obj
           x := z.obj
@@ -171,13 +173,13 @@ private def fullSubcategoryBaseChangeEquivalence
           w := by simp }
       map_id := by
         intro z
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · rfl
         · apply ObjectProperty.hom_ext
           exact y.map_id z.obj
       map_comp := by
         intro z z' z'' f g
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · rfl
         · apply ObjectProperty.hom_ext
           exact y.map_comp f.hom g.hom }
@@ -188,7 +190,7 @@ private def fullSubcategoryBaseChangeEquivalence
       eqToHom_refl, Category.id_comp, Category.comp_id]
     apply ObjectProperty.hom_ext
     rfl
-  have hb (z : TwoFibreProductOver q (P.ι ⋙ p) p y P.ι) :
+  have hb (z : CategoryTheory.TwoFibreProductOver q (P.ι ⋙ p) p y P.ι) :
       p.IsHomLift (𝟙 (q.obj z.x)) z.iso.inv := by
     have := z.vertical
     have : p.IsHomLift (𝟙 z.base) z.iso.inv := by infer_instance
@@ -221,17 +223,17 @@ private def fullSubcategoryBaseChangeEquivalence
             simp)
           w := by simp [F, G] }
       hom_inv_id := by
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · exact Category.id_comp _
         · apply ObjectProperty.hom_ext
           exact z.iso.inv_hom_id
       inv_hom_id := by
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · exact Category.id_comp _
         · apply ObjectProperty.hom_ext
           exact z.iso.hom_inv_id }) (by
         intro z z' f
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · simp [F, G]
         · apply ObjectProperty.hom_ext
           change f.b.hom ≫ z'.iso.inv = z.iso.inv ≫ y.map f.a
@@ -262,12 +264,12 @@ elements of the presheaf of proofs of that property. -/
 private def propertyPresheafEquivalence {C : Type*} [Category C]
     (P : ObjectProperty C) (hP : ∀ {x y}, (x ⟶ y) → P y → P x) :
     StacksRepresentableCFG.EquivalenceOver P.ι
-      (presheafOfCategories (propertyPresheaf.{u} P hP ⋙ typeToCat)).p := by
+      (CategoryTheory.presheafOfCategories (propertyPresheaf.{u} P hP ⋙ typeToCat)).p := by
   let R := propertyPresheaf.{u} P hP
   letI (T : Cᵒᵖ) : Subsingleton (R.obj T) := by
     dsimp [R, propertyPresheaf]
     infer_instance
-  let F : P.FullSubcategory ⥤ (presheafOfCategories (R ⋙ typeToCat)).obj :=
+  let F : P.FullSubcategory ⥤ (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).obj :=
     { obj := fun x => ⟨x.obj, ⟨⟨⟨x.property⟩⟩⟩⟩
       map := fun f => ⟨f.hom, eqToHom (by apply Discrete.ext; exact Subsingleton.elim _ _)⟩
       map_id := by
@@ -278,7 +280,7 @@ private def propertyPresheafEquivalence {C : Type*} [Category C]
         intro x y z f g
         apply Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl
         apply Discrete.hom_eq }
-  let G : (presheafOfCategories (R ⋙ typeToCat)).obj ⥤ P.FullSubcategory :=
+  let G : (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).obj ⥤ P.FullSubcategory :=
     { obj := fun x => ⟨x.base, x.fiber.as.down.down⟩
       map := fun f => ObjectProperty.homMk f.base }
   have hFG : F ⋙ G = 𝟭 _ := by
@@ -303,8 +305,8 @@ private def fullSubcategoryBaseChangePresheafEquivalence
     (p : D ⥤ C) (q : A ⥤ C) (y : A ⥤ D) (hy : y ⋙ p = q)
     (P : ObjectProperty D) (hP : ∀ {x z}, (x ⟶ z) → P z → P x) :
     StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst q (P.ι ⋙ p) p y P.ι)
-      (presheafOfCategories (propertyPresheaf.{u}
+      (CategoryTheory.TwoFibreProductOver.fst q (P.ι ⋙ p) p y P.ι)
+      (CategoryTheory.presheafOfCategories (propertyPresheaf.{u}
         (fun a => P (y.obj a)) (fun f => hP (y.map f)) ⋙ typeToCat)).p :=
   (fullSubcategoryBaseChangeEquivalence p q y hy P hP).trans
     (propertyPresheafEquivalence _ _)
@@ -315,7 +317,7 @@ over a scheme-valued point of the stack are algebraic spaces is an algebraic sta
 This is the algebraic-stack clause of Stacks 05UN applied to the inclusion, which the hypothesis
 makes representable by algebraic spaces. -/
 private theorem fullSubcategory_isAlgebraicStack_of_local_representability
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (P : ObjectProperty 𝒳.val.val.obj)
     (hP : ∀ {x z}, (x ⟶ z) → P z → P x)
@@ -326,7 +328,7 @@ private theorem fullSubcategory_isAlgebraicStack_of_local_representability
         (propertyPresheaf.{u} (fun a => P (y.obj a)) (fun f => hP (y.map f)))) :
     Stack.IsAlgebraicStack.{u, w} B S hS (Stack.fullSubcategoryBased 𝒳 P) := by
   let hfib := fullSubcategory_isFiberedInGroupoids 𝒳.val.val.p 𝒳.val.property P hP
-  let Y := CatFiberedInGroupoids.mk (Stack.fullSubcategoryBased 𝒳 P) hfib
+  let Y := CategoryTheory.CatFiberedInGroupoids.mk (Stack.fullSubcategoryBased 𝒳 P) hfib
   let i : Y ⟶ 𝒳.val := Bicategory.InducedBicategory.mkHom
     (Stack.fullSubcategoryBasedInclusion 𝒳 P)
   refine Stack.isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces B S hS i ?_
@@ -342,30 +344,30 @@ of sets identify the two presheaves: both are the presheaf of isomorphism classe
 the fibres. -/
 private def presheafIsoOfEquivalenceOver
     {C : Type (u + 1)} [Category.{u} C] {D : Type (u + 1)} [Category.{u} D] {p : D ⥤ C}
-    (hp : p.IsFiberedInGroupoids) (F G : Cᵒᵖ ⥤ Type u)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (F G : Cᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (G ⋙ typeToCat)).p) : F ≅ G := by
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) : F ≅ G := by
   letI : p.IsFibered := hp.isFibered
   refine NatIso.ofComponents (fun T =>
-    ((PresheafOfCategories.elementsIsoClassEquiv F eF T.unop).symm.trans
-      (PresheafOfCategories.elementsIsoClassEquiv G eG T.unop)).toIso) ?_
+    ((CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv F eF T.unop).symm.trans
+      (CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv G eG T.unop)).toIso) ?_
   intro T T' f
   ext a
-  let qF := PresheafOfCategories.elementsIsoClassEquiv F eF T.unop
-  let qF' := PresheafOfCategories.elementsIsoClassEquiv F eF T'.unop
-  let qG := PresheafOfCategories.elementsIsoClassEquiv G eG T.unop
-  let qG' := PresheafOfCategories.elementsIsoClassEquiv G eG T'.unop
+  let qF := CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv F eF T.unop
+  let qF' := CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv F eF T'.unop
+  let qG := CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv G eG T.unop
+  let qG' := CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv G eG T'.unop
   let c := qF.symm a
-  have hc : qF'.symm (F.map f a) = p.isoClassPresheaf.map f c := by
+  have hc : qF'.symm (F.map f a) = (CategoryTheory.Functor.isoClassPresheaf p).map f c := by
     apply qF'.injective
     rw [qF'.apply_symm_apply]
     simpa only [c, qF, qF', Quiver.Hom.op_unop, Equiv.apply_symm_apply] using
-      (PresheafOfCategories.elementsIsoClassEquiv_naturality hp F eF f.unop c).symm
+      (CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv_naturality hp F eF f.unop c).symm
   change qG' (qF'.symm (F.map f a)) = G.map f (qG (qF.symm a))
   rw [hc]
-  exact PresheafOfCategories.elementsIsoClassEquiv_naturality hp G eG f.unop c
+  exact CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv_naturality hp G eG f.unop c
 
 /-- A presheaf of proofs which is representable is represented by the object it is tested
 against: the values are subsingletons, so a proof of the property names a morphism and
@@ -394,9 +396,9 @@ private def propertyPresheafIsoYoneda
 /-- There is at most one morphism of the site into an object whose structure morphism is an open
 immersion: an open immersion is a monomorphism. -/
 private theorem subsingleton_hom_of_openOver
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (V : BigFppfOver B S hS)
-    (hV : IsOpenImmersion (B.inclusion.map V.hom))
+    (hV : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map V.hom))
     (T : BigFppfOver B S hS) :
     Subsingleton (T ⟶ V) := by
   have : Mono (B.inclusion.map V.hom) := hV.mono
@@ -412,7 +414,7 @@ private theorem subsingleton_hom_of_openOver
 /-- Precomposing an at-worst-nodal morphism of relative dimension one of algebraic spaces over
 `S` with an isomorphism leaves it at-worst-nodal of relative dimension one: the property is
 stable under base change by Stacks 0DSF, hence invariant under isomorphism. -/
-private theorem nodal_precomp_iso (S : Scheme.{u}) (hS : B.Contains S)
+private theorem nodal_precomp_iso (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hX' : IsAlgebraicSpace B S hS X')
     (hY : IsAlgebraicSpace B S hS Y) (i : X' ⟶ X) (hi : IsIso i) (f : X ⟶ Y)
@@ -429,7 +431,7 @@ private theorem nodal_precomp_iso (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- An open subspace on which a morphism is at-worst-nodal of relative dimension one stays one
 after transport along an isomorphism of the source. -/
-private theorem isNodalOpen_preimage_of_iso (S : Scheme.{u}) (hS : B.Contains S)
+private theorem isNodalOpen_preimage_of_iso (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X₀ Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hX₀ : IsAlgebraicSpace B S hS X₀)
     (hY : IsAlgebraicSpace B S hS Y) (e : X ≅ X₀) (q : X₀ ⟶ Y)
@@ -438,7 +440,7 @@ private theorem isNodalOpen_preimage_of_iso (S : Scheme.{u}) (hS : B.Contains S)
   have hopen : Space.IsOpenSubspace B S hS (W.preimage e.inv) :=
     Space.isOpenSubspace_preimage B S hS e.inv W hX hX₀ hW.1
   have hiso : IsIso (W.fromPreimage e.inv) :=
-    (Subfunctor.isPullback_preimage e.inv W).isIso_fst_of_isIso
+    (CategoryTheory.Subfunctor.isPullback_preimage e.inv W).isIso_fst_of_isIso
   refine ⟨hopen, ?_⟩
   have hfac : (W.preimage e.inv).ι ≫ q = W.fromPreimage e.inv ≫ W.ι ≫ e.hom ≫ q :=
     calc (W.preimage e.inv).ι ≫ q
@@ -452,7 +454,7 @@ private theorem isNodalOpen_preimage_of_iso (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The point set of the locus of Stacks 0DSH is carried to the point set of the locus of the
 transported morphism by an isomorphism of the source. -/
-private theorem nodalPointSet_subset_of_iso (S : Scheme.{u}) (hS : B.Contains S)
+private theorem nodalPointSet_subset_of_iso (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X₀ Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hX₀ : IsAlgebraicSpace B S hS X₀)
     (hY : IsAlgebraicSpace B S hS Y) (e : X ≅ X₀) (q : X₀ ⟶ Y) :
@@ -461,7 +463,7 @@ private theorem nodalPointSet_subset_of_iso (S : Scheme.{u}) (hS : B.Contains S)
   intro x hx
   obtain ⟨W, hxW⟩ := Set.mem_iUnion.mp hx
   have hiso : IsIso (W.val.fromPreimage e.inv) :=
-    (Subfunctor.isPullback_preimage e.inv W.val).isIso_fst_of_isIso
+    (CategoryTheory.Subfunctor.isPullback_preimage e.inv W.val).isIso_fst_of_isIso
   have hW' : Space.IsNodalOpen B S hS q (W.val.preimage e.inv) :=
     isNodalOpen_preimage_of_iso B S hS hX hX₀ hY e q W.property
   obtain ⟨wx, hwx⟩ := hxW
@@ -487,7 +489,7 @@ private theorem nodalPointSet_subset_of_iso (S : Scheme.{u}) (hS : B.Contains S)
 For an isomorphism `e : X ≅ X₀` of algebraic spaces over `S` and a morphism `q : X₀ ⟶ Y`, the
 point set of the locus of `e.hom ≫ q` is the inverse image of the point set of the locus of
 `q`. -/
-private theorem nodalPointSet_comp_iso (S : Scheme.{u}) (hS : B.Contains S)
+private theorem nodalPointSet_comp_iso (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X₀ Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hX₀ : IsAlgebraicSpace B S hS X₀)
     (hY : IsAlgebraicSpace B S hS Y) (e : X ≅ X₀) (q : X₀ ⟶ Y) :
@@ -507,7 +509,7 @@ base change is the inverse image of the point set of the locus.
 
 This is the base change of Stacks 0DSH for the chosen fibre product of presheaves, transported
 along the comparison isomorphism of the arbitrary cartesian square with it. -/
-private theorem nodalPointSet_of_isPullback (S : Scheme.{u}) (hS : B.Contains S)
+private theorem nodalPointSet_of_isPullback (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hX' : IsAlgebraicSpace B S hS X') (hY' : IsAlgebraicSpace B S hS Y')
@@ -517,10 +519,10 @@ private theorem nodalPointSet_of_isPullback (S : Scheme.{u}) (hS : B.Contains S)
     (hfp : Space.IsLocallyOfFinitePresentation B S hS f) :
     Space.nodalPointSet B S hS f' =
       Space.pointsMap B S hS X' p ⁻¹' Space.nodalPointSet B S hS f := by
-  have hP : IsAlgebraicSpace B S hS (pullback f g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
     isAlgebraicSpace_pullback B S hS f g hX hY' hY
   have hpts : Space.nodalPointSet B S hS (pullback.snd f g) =
-      Space.pointsMap B S hS (pullback f g) (pullback.fst f g) ⁻¹'
+      Space.pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) ⁻¹'
         Space.nodalPointSet B S hS f := by
     rw [← Space.range_pointsMap_nodalOpenSubspace B S hS (pullback.snd f g),
       Space.nodalOpenSubspace_baseChange B S hS hX hY hY' f g hflat hfp,
@@ -533,7 +535,7 @@ private theorem nodalPointSet_of_isPullback (S : Scheme.{u}) (hS : B.Contains S)
           Space.nodalPointSet B S hS (pullback.snd f g) :=
         nodalPointSet_comp_iso B S hS hX' hP hY' hsq.isoPullback (pullback.snd f g)
     _ = Space.pointsMap B S hS X' hsq.isoPullback.hom ⁻¹'
-          (Space.pointsMap B S hS (pullback f g) (pullback.fst f g) ⁻¹'
+          (Space.pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) ⁻¹'
             Space.nodalPointSet B S hS f) := by rw [hpts]
     _ = Space.pointsMap B S hS X' (hsq.isoPullback.hom ≫ pullback.fst f g) ⁻¹'
           Space.nodalPointSet B S hS f := by rw [Space.pointsMap_comp, Set.preimage_comp]
@@ -545,7 +547,7 @@ private theorem nodalPointSet_of_isPullback (S : Scheme.{u}) (hS : B.Contains S)
 /-- A morphism of algebraic spaces over `S` being at-worst-nodal of relative dimension one is the
 same as the locus of Stacks 0DSH being the whole source. -/
 private theorem nodal_iff_nodalOpenSubspace_eq_top
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     Space.IsAtWorstNodalOfRelativeDimensionOne B S hS f ↔
@@ -555,7 +557,7 @@ private theorem nodal_iff_nodalOpenSubspace_eq_top
   have hTopen : Space.IsOpenSubspace B S hS T := by
     refine ⟨isAlgebraicSpace_of_iso B S hS (asIso T.ι) hX, ?_⟩
     exact (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isIso T.ι
   constructor
   · intro hn
@@ -571,7 +573,7 @@ private theorem nodal_iff_nodalOpenSubspace_eq_top
 /-- An open subspace of an algebraic space over `S` is the whole space exactly when its point set
 is: this is part (1) of Stacks 03BZ read on the one open subspace. -/
 private theorem openSubspace_eq_top_iff_points
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (N : Subfunctor X) (hN : Space.IsOpenSubspace B S hS N) :
@@ -593,7 +595,7 @@ private theorem openSubspace_eq_top_iff_points
 /-- A morphism of algebraic spaces over `S` is at-worst-nodal of relative dimension one exactly
 when the point set of the locus of Stacks 0DSH is everything. -/
 private theorem nodal_iff_nodalPointSet_eq_univ
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     Space.IsAtWorstNodalOfRelativeDimensionOne B S hS f ↔
@@ -607,7 +609,7 @@ private theorem nodal_iff_nodalPointSet_eq_univ
 set of points is the point set of an open subspace of the target, by part (1) of
 Stacks 03BZ. -/
 private theorem exists_open_complement_image
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : Space.UniversallyClosed B S hS f) (N : Set (Space.points B S hS X))
@@ -723,30 +725,30 @@ private theorem nodal_iff_of_curveFamily_iso {F G : CurveFamily B hZ} (e : F ≅
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullbacks_presheaf_curvesNodal
-    {B' : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B'.Contains S} :
+    {B' : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B'.Contains S} :
     HasPullbacks ((BigFppfOver B' S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_curvesNodal
-    {B' : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B'.Contains S}
+    {B' : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B'.Contains S}
     {X Y Z : (BigFppfOver B' S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_curvesNodal (B' := B') (S := S) (hS := hS)).has_limit _
 
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_curvesNodal
-    {B' : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B'.Contains S} (J : Type) :
+    {B' : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B'.Contains S} (J : Type) :
     HasLimitsOfShape (Discrete J) ((BigFppfOver B' S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 /-- An open subspace of the algebraic space of a scheme of the site is represented by a scheme of
 the site with an open immersion to it, by part (1) of Stacks 03BZ. -/
 private theorem openSubspace_yoneda_representation
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : Subfunctor (yoneda.obj U))
     (hW : Space.IsOpenSubspace B S hS W) :
     ∃ (V : BigFppfOver B S hS) (j : V ⟶ U),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
       ∃ e : yoneda.obj V ≅ W.toFunctor, e.hom ≫ W.ι = yoneda.map j := by
   let h := hW.2.rep.isPullback (𝟙 (yoneda.obj U))
   let V := hW.2.rep.pullback (𝟙 (yoneda.obj U))
@@ -900,7 +902,7 @@ private theorem factor_openSubspace_iff
 /-- Factoring the structure morphism of an object of the site over a scheme through an object
 over that scheme is a morphism in the category over the scheme. -/
 private theorem factor_to_over_iff
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U V : BigFppfOver B S hS) (j : V ⟶ U)
     (T : BigFppfOver B U.left.obj U.left.property) :
     (∃ k : (Over.map U.hom).obj T ⟶ V,
@@ -977,7 +979,7 @@ private theorem exists_nodal_open_over
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒳.val.val.obj)
     (hy : y ⋙ 𝒳.val.val.p = Over.map U.hom) :
     ∃ V : BigFppfOver B U.left.obj U.left.property,
-      IsOpenImmersion (B.inclusion.map V.hom) ∧
+      AlgebraicGeometry.IsOpenImmersion (B.inclusion.map V.hom) ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property,
         Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ
           (E.inverse.obj (y.obj T)).toBase.hom ↔ Nonempty (T ⟶ V) := by
@@ -990,10 +992,10 @@ private theorem exists_nodal_open_over
   let β := curveFamilyBaseIsoAt B hZ 𝒳 E hE U y hy
   let j' : V ⟶ U := j ≫ β.hom
   let V' : BigFppfOver B U.left.obj U.left.property := Over.mk j'.left
-  have hj' : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j') := by
-    change IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map (j ≫ β.hom))
+  have hj' : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j') := by
+    change AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map (j ≫ β.hom))
     rw [Functor.map_comp]
-    have : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) := hj
+    have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) := hj
     infer_instance
   exact ⟨V', hj', nodal_y_iff_overFactor B hZ 𝒳 E hE U y hy W hWchar V j e he⟩
 
@@ -1004,13 +1006,13 @@ of the site is the presheaf represented by the composite structure morphism, poi
 private def relocalizeYonedaEquivAt
     {C : Type (u + 1)} [Category.{u} C] {V U : C} (f : V ⟶ U)
     (A : Over V) (T : Over U) :
-    ((OverShriek.relocalizePresheafFunctor f).obj (yoneda.obj A)).obj (Opposite.op T) ≃
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj (yoneda.obj A)).obj (Opposite.op T) ≃
       (yoneda.obj (Over.mk (A.hom ≫ f))).obj (Opposite.op T) := by
   let e : (yoneda.obj (Over.mk (A.hom ≫ f))).obj (Opposite.op T) ≃
-      ((OverShriek.relocalizePresheafFunctor f).obj (yoneda.obj A)).obj (Opposite.op T) := by
-    dsimp [OverShriek.relocalizePresheafFunctor, OverShriek.presheafFunctorToOver,
-      OverShriek.presheaf, OverShriek.fiberFunctor, OverShriek.fiber,
-      OverShriek.presheafToYoneda]
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj (yoneda.obj A)).obj (Opposite.op T) := by
+    dsimp [CategoryTheory.OverShriek.relocalizePresheafFunctor, CategoryTheory.OverShriek.presheafFunctorToOver,
+      CategoryTheory.OverShriek.presheaf, CategoryTheory.OverShriek.fiberFunctor, CategoryTheory.OverShriek.fiber,
+      CategoryTheory.OverShriek.presheafToYoneda]
     change (T ⟶ Over.mk (A.hom ≫ f)) ≃
       {p : Σ ψ : T.left ⟶ V, (yoneda.obj A).obj (Opposite.op (Over.mk ψ)) //
         p.1 ≫ f = T.hom}
@@ -1029,7 +1031,7 @@ private def relocalizeYonedaEquivAt
         right_inv := by
           rintro ⟨⟨ψ, g⟩, hψ⟩
           apply Subtype.ext
-          have h := OverShriek.sigmaMk_eq (yoneda.obj A) (𝟙 A)
+          have h := CategoryTheory.OverShriek.sigmaMk_eq (yoneda.obj A) (𝟙 A)
             (Over.homMk (U := Over.mk (g.left ≫ A.hom)) (V := A) g.left rfl) g rfl
           change (⟨g.left ≫ A.hom,
             (Over.homMk g.left rfl : Over.mk (g.left ≫ A.hom) ⟶ A) ≫ 𝟙 A⟩ :
@@ -1044,7 +1046,7 @@ private def relocalizeYonedaEquivAt
 of the site is the presheaf represented by the composite structure morphism. -/
 private def relocalizeYonedaIsoOver
     {C : Type (u + 1)} [Category.{u} C] {V U : C} (f : V ⟶ U) (A : Over V) :
-    (OverShriek.relocalizePresheafFunctor f).obj (yoneda.obj A) ≅
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj (yoneda.obj A) ≅
       yoneda.obj (Over.mk (A.hom ≫ f)) :=
   NatIso.ofComponents (fun T => (relocalizeYonedaEquivAt f A T.unop).toIso)
     (by
@@ -1061,7 +1063,7 @@ private theorem algebraicSpaceMap_open_of_yonedaIso
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (V : BigFppfOver B U.left.obj U.left.property)
-    (hV : IsOpenImmersion (B.inclusion.map V.hom))
+    (hV : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map V.hom))
     (e : F ≅ yoneda.obj V) :
     Space.IsOpenImmersion B integerBase hZ
       (algebraicSpaceMap B integerBase hZ U
@@ -1074,7 +1076,7 @@ private theorem algebraicSpaceMap_open_of_yonedaIso
   let j' : V' ⟶ Over.mk U.hom := Over.homMk V.hom rfl
   let d : (K.obj ⟨F, hF⟩).obj.left ≅ yoneda.obj V' :=
     i.app ⟨F, hF⟩ ≪≫
-      (OverShriek.relocalizePresheafFunctor U.hom).mapIso e ≪≫
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).mapIso e ≪≫
       relocalizeYonedaIsoOver U.hom V
   have hd : (K.obj ⟨F, hF⟩).obj.hom = d.hom ≫ yoneda.map j' := by
     ext W x
@@ -1092,7 +1094,7 @@ private theorem algebraicSpaceMap_open_of_yonedaIso
   have hj : Space.IsOpenImmersion B integerBase hZ (yoneda.map j') := by
     let Tf := BigFppfOver.toScheme B integerBase hZ
     let P₀ := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) Tf
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tf
     let : P₀.IsStableUnderBaseChange := ⟨by
       intro X Y Y' R f g f' g' h hg
       exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -1102,7 +1104,7 @@ private theorem algebraicSpaceMap_open_of_yonedaIso
   let P : MorphismProperty ((BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u) :=
     MorphismProperty.presheaf
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B integerBase hZ))
   have : P.RespectsIso := inferInstance
   change P ((K.obj ⟨F, hF⟩).obj.hom)
@@ -1177,8 +1179,8 @@ def nodalCurvesOpenSubstack
       let Q := propertyPresheaf.{u} (fun T => P (y.obj T)) (fun f => hpre (y.map f))
       let eQ := fullSubcategoryBaseChangePresheafEquivalence
         𝒳.val.val.p (Over.map U.hom) y hy P hpre
-      have hp : (TwoFibreProductOver.fst (Over.map U.hom)
-          (P.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p y P.ι).IsFiberedInGroupoids :=
+      have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
+          (P.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p y P.ι)) :=
         StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver eQ
           (elementsProjection_isFiberedInSetoids Q).isFiberedInGroupoids
       let e : F ≅ Q := presheafIsoOfEquivalenceOver hp F Q (Classical.choice heF) eQ
@@ -1217,3 +1219,4 @@ theorem classifying_factors_nodalCurvesOpenSubstack_iff
 end AlgebraicGeometry
 
 end
+end Stacks

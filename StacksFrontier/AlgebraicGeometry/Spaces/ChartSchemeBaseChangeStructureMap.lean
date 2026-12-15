@@ -70,15 +70,17 @@ topology of the scheme underlying the chart, which is not the spelling
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (hrep : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj)
 
@@ -161,9 +163,10 @@ noncomputable abbrev chartSchemeBaseChangeSharp :
         (chartSchemeTopology B S hS Y V)
         (chartSchemeTopology B S hS X (baseChangeChart B S hS f hrep V))).obj
         (chartSchemeSiteStructureSheaf B S hS X (baseChangeChart B S hS f hrep V)) :=
-  _root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
+  SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
     (baseChangeChartHom B S hS f hrep V).left
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,25 +38,27 @@ The open is `AlgebraicGeometry.Scheme.Modules.singleDegreeRankOpen (Rπ_*ℱ) i 
 * [Stacks Project, Tag 0B91](https://stacks.math.columbia.edu/tag/0B91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- `Rπ_*ℱ` is a finite locally free module of rank `r` placed in degree `i`. -/
-def HasDerivedPushforwardRank {Y T : Scheme.{u}} (π : Y ⟶ T) (F : Y.Modules) (i : ℤ) (r : ℕ) :
+def HasDerivedPushforwardRank {Y T : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ T) (F : Y.Modules) (i : ℤ) (r : ℕ) :
     Prop :=
   ∃ M : T.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
     Nonempty (derivedPushforwardModule π F ≅ (DerivedCategory.singleFunctor T.Modules i).obj M)
 
 /-- The condition only depends on the isomorphism class of the module. -/
-theorem HasDerivedPushforwardRank.of_iso {Y T : Scheme.{u}} {π : Y ⟶ T} {F G : Y.Modules}
+theorem HasDerivedPushforwardRank.of_iso {Y T : AlgebraicGeometry.Scheme.{u}} {π : Y ⟶ T} {F G : Y.Modules}
     (e : F ≅ G) {i : ℤ} {r : ℕ} (h : HasDerivedPushforwardRank π F i r) :
     HasDerivedPushforwardRank π G i r := by
   obtain ⟨M, hM, ⟨φ⟩⟩ := h
@@ -64,7 +66,7 @@ theorem HasDerivedPushforwardRank.of_iso {Y T : Scheme.{u}} {π : Y ⟶ T} {F G 
     ((DerivedCategory.singleFunctor Y.Modules 0).mapIso e.symm) ≪≫ φ⟩⟩
 
 /-- Isomorphic modules satisfy the same rank condition on their derived direct image. -/
-theorem hasDerivedPushforwardRank_congr {Y T : Scheme.{u}} {π : Y ⟶ T} {F G : Y.Modules}
+theorem hasDerivedPushforwardRank_congr {Y T : AlgebraicGeometry.Scheme.{u}} {π : Y ⟶ T} {F G : Y.Modules}
     (e : F ≅ G) {i : ℤ} {r : ℕ} :
     HasDerivedPushforwardRank π F i r ↔ HasDerivedPushforwardRank π G i r :=
   ⟨HasDerivedPushforwardRank.of_iso e, HasDerivedPushforwardRank.of_iso e.symm⟩
@@ -75,13 +77,13 @@ natural number. There is an open `U ⊆ T` such that a morphism `h : T' ⟶ T` f
 exactly when `Rπ'_*(h'^*ℱ)` is finite locally free of rank `r` in degree `i` for the base change
 `π'` of `π` along `h`. -/
 theorem exists_opens_factorsThrough_iff_of_baseChange (h0B91 : PerfectDerivedPushforward.{u})
-    (hbc : BaseChangeDerivedPushforward.{u}) {Y T : Scheme.{u}} (π : Y ⟶ T)
-    (hfp : FinitePresentation π) [IsProper π] (F : Y.Modules) (hF : F.IsFinitePresentation)
+    (hbc : BaseChangeDerivedPushforward.{u}) {Y T : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ T)
+    (hfp : FinitePresentation π) [AlgebraicGeometry.IsProper π] (F : Y.Modules) (hF : F.IsFinitePresentation)
     (hflat : IsFlatOver π.toLRSHom.toShHom F) (i : ℤ) (r : ℕ) :
-    ∃ U : T.Opens, ∀ {Y' T' : Scheme.{u}} (h : T' ⟶ T) (π' : Y' ⟶ T') (h' : Y' ⟶ Y),
+    ∃ U : T.Opens, ∀ {Y' T' : AlgebraicGeometry.Scheme.{u}} (h : T' ⟶ T) (π' : Y' ⟶ T') (h' : Y' ⟶ Y),
       IsPullback h' π' π h →
       ((∃ g : T' ⟶ U.toScheme, g ≫ U.ι = h) ↔
-        HasDerivedPushforwardRank π' ((Scheme.Modules.pullback h').obj F) i r) := by
+        HasDerivedPushforwardRank π' ((AlgebraicGeometry.Scheme.Modules.pullback h').obj F) i r) := by
   have hperf := h0B91 π hfp inferInstance F hF hflat
   refine ⟨Scheme.Modules.singleDegreeRankOpen (derivedPushforwardModule π F) i r,
     fun {Y' T'} h π' h' hpb => ?_⟩
@@ -91,8 +93,8 @@ theorem exists_opens_factorsThrough_iff_of_baseChange (h0B91 : PerfectDerivedPus
     fun ⟨M, hM, ⟨φ⟩⟩ => ⟨M, hM, ⟨e ≪≫ φ⟩⟩⟩
 
 /-- An invertible module on a scheme flat over `T` is of finite presentation and flat over `T`. -/
-theorem isFinitePresentation_and_isFlatOver_of_isInvertible {Y T : Scheme.{u}} (π : Y ⟶ T)
-    [Flat π] (L : Y.Modules)
+theorem isFinitePresentation_and_isFlatOver_of_isInvertible {Y T : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ T)
+    [AlgebraicGeometry.Flat π] (L : Y.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L) :
     L.IsFinitePresentation ∧ IsFlatOver π.toLRSHom.toShHom L := by
   have : L.IsQuasicoherent := Stacks.Picard.isQuasicoherent_of_isInvertible L hL
@@ -114,12 +116,12 @@ on `Y`, there is an open `U ⊆ T` through which a morphism `h : T' ⟶ T` facto
 `Rπ'_*(h'^*ℒ)` is an invertible module placed in degree `0`. -/
 theorem exists_opens_factorsThrough_iff_invertible_of_baseChange
     (h0B91 : PerfectDerivedPushforward.{u}) (hbc : BaseChangeDerivedPushforward.{u})
-    {Y T : Scheme.{u}} (π : Y ⟶ T) [Flat π] (hfp : FinitePresentation π) [IsProper π]
+    {Y T : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ T) [AlgebraicGeometry.Flat π] (hfp : FinitePresentation π) [AlgebraicGeometry.IsProper π]
     (L : Y.Modules) (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L) :
-    ∃ U : T.Opens, ∀ {Y' T' : Scheme.{u}} (h : T' ⟶ T) (π' : Y' ⟶ T') (h' : Y' ⟶ Y),
+    ∃ U : T.Opens, ∀ {Y' T' : AlgebraicGeometry.Scheme.{u}} (h : T' ⟶ T) (π' : Y' ⟶ T') (h' : Y' ⟶ Y),
       IsPullback h' π' π h →
       ((∃ g : T' ⟶ U.toScheme, g ≫ U.ι = h) ↔
-        HasDerivedPushforwardRank π' ((Scheme.Modules.pullback h').obj L) 0 1) :=
+        HasDerivedPushforwardRank π' ((AlgebraicGeometry.Scheme.Modules.pullback h').obj L) 0 1) :=
   exists_opens_factorsThrough_iff_of_baseChange h0B91 hbc π hfp L
     (isFinitePresentation_and_isFlatOver_of_isInvertible π L hL).1
     (isFinitePresentation_and_isFlatOver_of_isInvertible π L hL).2 0 1
@@ -127,3 +129,4 @@ theorem exists_opens_factorsThrough_iff_invertible_of_baseChange
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 end
+end Stacks

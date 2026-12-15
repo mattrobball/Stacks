@@ -89,15 +89,17 @@ depends on which witnesses are chosen.
 * [Stacks Project, Tag 08K6](https://stacks.math.columbia.edu/tag/08K6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y : AlgebraicSpaces B S hS}
 
 /-! ### The test scheme that a section is -/
@@ -473,3 +475,4 @@ end PredicateSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,7 +50,7 @@ open Stacks.Algebraization Stacks.ModuleSkyscraper
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -60,7 +60,7 @@ variable {X : Scheme.{u}}
 is annihilated by `ℐ^t`: an affine-local section `r • x` vanishes because all its germs do. -/
 private theorem idealPowerMultiple_eq_bot_of_stalks (I : X.IdealSheafData) (t : ℕ)
     (M : X.Modules)
-    (h : ∀ (y : X), ∀ a ∈ IdealSheafData.stalk I y ^ t,
+    (h : ∀ (y : X), ∀ a ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ t,
       ∀ v : (modulesStalkFunctor X y).obj M, a • v = 0) :
     idealPowerMultiple I t M = ⊥ := by
   apply idealPowerMultiple_eq_bot_of_affine_sections_annihilated
@@ -81,7 +81,7 @@ private theorem stalk_transition_surjective_and_ker_le (H : CoherentAdicSystems 
     {n m : ℕ} (h : n ≤ m) :
     Function.Surjective ((modulesStalkFunctor X y).map (H.obj.map (homOfLE h).op)).hom ∧
       LinearMap.ker ((modulesStalkFunctor X y).map (H.obj.map (homOfLE h).op)).hom ≤
-        IdealSheafData.stalk I y ^ (n + 1) •
+        AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) •
           (⊤ : Submodule (X.presheaf.stalk y)
             ((modulesStalkFunctor X y).obj (H.obj.obj (op m)))) := by
   induction m, h using Nat.le_induction with
@@ -106,20 +106,20 @@ private theorem stalk_transition_surjective_and_ker_le (H : CoherentAdicSystems 
     have hx' := ih.2 hx
     rw [← map_smul_top_local _ _ ht1] at hx'
     obtain ⟨x0, hx0, hx0e⟩ := hx'
-    have hdiff : x - x0 ∈ IdealSheafData.stalk I y ^ (m + 1) •
+    have hdiff : x - x0 ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ (m + 1) •
         (⊤ : Submodule (X.presheaf.stalk y)
           ((modulesStalkFunctor X y).obj (H.obj.obj (op (m + 1))))) := by
       rw [← hk1, LinearMap.mem_ker, map_sub, hx0e, sub_self]
-    have hle : IdealSheafData.stalk I y ^ (m + 1) • (⊤ : Submodule (X.presheaf.stalk y)
+    have hle : AlgebraicGeometry.IdealSheafData.stalk I y ^ (m + 1) • (⊤ : Submodule (X.presheaf.stalk y)
         ((modulesStalkFunctor X y).obj (H.obj.obj (op (m + 1))))) ≤
-        IdealSheafData.stalk I y ^ (n + 1) • ⊤ :=
+        AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) • ⊤ :=
       Submodule.smul_mono_left (Ideal.pow_le_pow_right (by omega))
     have := Submodule.add_mem _ (hle hdiff) hx0
     rwa [sub_add_cancel] at this
 
 end Stalk
 
-variable [IsNoetherian X] {I : X.IdealSheafData}
+variable [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
 
 /-- **Levelwise annihilation of kernels and cokernels from annihilation in `Coh(X, ℐ)`.** Let
 `σ : (ℱₙ) → (𝒢ₙ)` be a morphism of `Coh(X, ℐ)` on a Noetherian scheme. If the terms of the
@@ -133,7 +133,7 @@ public theorem isKernelCokernelAnnihilatedByPower_hom_of_kernel_cokernel
     IsKernelCokernelAnnihilatedByPower I σ.hom := by
   obtain ⟨a, ha⟩ := hker
   obtain ⟨b, hb⟩ := hcok
-  have hqc : ∀ M : X.Modules, M.IsCoherent → M.IsQuasicoherent := fun M hM =>
+  have hqc : ∀ M : X.Modules, (Root.SheafOfModules.IsCoherent M) → M.IsQuasicoherent := fun M hM =>
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M).1
   -- the levelwise cokernels
   have hcokn : ∀ n, idealPowerMultiple I b (cokernel (σ.hom.app (op n))) = ⊥ := fun n =>
@@ -154,9 +154,9 @@ public theorem isKernelCokernelAnnihilatedByPower_hom_of_kernel_cokernel
   refine idealPowerMultiple_eq_bot_of_le (n := a + b) ?_ (by omega)
   refine idealPowerMultiple_eq_bot_of_stalks I (a + b) _ fun y s hs v => ?_
   let S := modulesStalkFunctor X y
-  let J := IdealSheafData.stalk I y
-  have : (F.obj.obj (op n)).IsCoherent := F.property.1 n
-  have : (G.obj.obj (op n)).IsCoherent := G.property.1 n
+  let J := AlgebraicGeometry.IdealSheafData.stalk I y
+  have : (Root.SheafOfModules.IsCoherent (F.obj.obj (op n))) := F.property.1 n
+  have : (Root.SheafOfModules.IsCoherent (G.obj.obj (op n))) := G.property.1 n
   have hinj : Function.Injective (S.map (kernel.ι (σ.hom.app (op n)))).hom :=
     (ModuleCat.mono_iff_injective _).mp (S.map_mono _)
   refine hinj ?_
@@ -174,31 +174,31 @@ public theorem isKernelCokernelAnnihilatedByPower_hom_of_kernel_cokernel
   set l := kernelStableLevel I σ m with hl
   have hml : m ≤ l := le_kernelStableLevel I σ m
   have hnl : n ≤ l := (Nat.le_add_right n c).trans hml
-  have : (F.obj.obj (op l)).IsCoherent := F.property.1 l
-  have : (G.obj.obj (op l)).IsCoherent := G.property.1 l
+  have : (Root.SheafOfModules.IsCoherent (F.obj.obj (op l))) := F.property.1 l
+  have : (Root.SheafOfModules.IsCoherent (G.obj.obj (op l))) := G.property.1 l
   -- exactness of the stalks at the level `l`
   have hex : ∀ T : ShortComplex X.Modules, T.Exact →
       LinearMap.range (S.map T.f).hom = LinearMap.ker (S.map T.g).hom := fun T hT =>
     (ShortComplex.moduleCat_exact_iff_range_eq_ker (T.map S)).mp (hT.map S)
   have hexK := hex _ (ShortComplex.exact_kernel (σ.hom.app (op l)))
   have hexC := hex _ (ShortComplex.exact_cokernel (σ.hom.app (op l)))
-  have : (cokernel (σ.hom.app (op l))).IsCoherent :=
+  have hcokCoherent : Root.SheafOfModules.IsCoherent (cokernel (σ.hom.app (op l))) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel _
-  have := hqc _ (inferInstance : (cokernel (σ.hom.app (op l))).IsCoherent)
+  have hcokQuasicoherent := hqc _ hcokCoherent
   -- `ℐ_y^b` carries the stalk of `𝒢_l` into the image of `σ_l`
   have hJb : ∀ q ∈ J ^ b, ∀ g : S.obj (G.obj.obj (op l)),
       q • g ∈ LinearMap.range (S.map (σ.hom.app (op l))).hom := by
     intro q hq g
     rw [hexC, LinearMap.mem_ker, map_smul]
-    exact smul_stalk_eq_zero_of_idealPowerMultiple_eq_bot I _ (hcokn l) y hq _
+    exact @smul_stalk_eq_zero_of_idealPowerMultiple_eq_bot X I b _ hcokQuasicoherent (hcokn l) y _ hq _
   -- the stalks of `ℱ_n` are killed by `ℐ_y^{n+1}`
-  have := hqc _ (inferInstance : (F.obj.obj (op n)).IsCoherent)
+  have := hqc _ (inferInstance : (Root.SheafOfModules.IsCoherent (F.obj.obj (op n))))
   have hFn : ∀ x : S.obj (F.obj.obj (op n)), ∀ r ∈ J ^ (n + 1), r • x = 0 := fun x r hr =>
     smul_stalk_eq_zero_of_idealPowerMultiple_eq_bot I _ (F.property.2.1 n) y hr x
   -- the stalks of the kernel term are killed by `ℐ_y^a`
-  have : ((coherentAdicKernel I σ).obj.obj (op n)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((coherentAdicKernel I σ).obj.obj (op n))) :=
     (coherentAdicKernel I σ).property.1 n
-  have := hqc _ (inferInstance : ((coherentAdicKernel I σ).obj.obj (op n)).IsCoherent)
+  have := hqc _ (inferInstance : (Root.SheafOfModules.IsCoherent ((coherentAdicKernel I σ).obj.obj (op n))))
   -- the composite through the stable kernel image
   have hcomp : kernel.ι (σ.hom.app (op l)) ≫ F.obj.map (homOfLE hnl).op =
       ((factorThruImage (kernel.ι (σ.hom.app (op l)) ≫ F.obj.map (homOfLE hml).op) ≫

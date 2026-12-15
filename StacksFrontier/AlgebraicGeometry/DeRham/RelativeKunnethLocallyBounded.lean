@@ -38,12 +38,12 @@ kernel meets no definition to unfold.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry ComplexShape
+open CategoryTheory AlgebraicGeometry ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.DeRhamDirectImage Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -61,8 +61,8 @@ the stupid truncations.** For `a`, `b` quasi-compact and quasi-separated, `F^•
 with terms flat over `a^{-1}𝒪_S`, and both complexes strictly bounded below: if the map is
 invertible at `(σ^{≤N}F^•, σ^{≤N}G^•)` for every `N`, it is invertible at `(F^•, G^•)`. -/
 theorem isIso_relativeBoxKunnethMapUnbounded_of_isIso_stupidTrunc
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
     (hK : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K))
     (hKflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
@@ -85,8 +85,8 @@ is invertible for every `N`, then so is the map at `(F^•, G^•)`. The truncat
 many nonzero terms. This is the passage from bounded to locally bounded complexes that
 [Stacks, Tag 0FMC] needs over a base that is not quasi-compact. -/
 theorem isIso_relativeBoxKunnethMap_of_isIso_stupidTrunc
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
     (hK : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K))
     (hKflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}

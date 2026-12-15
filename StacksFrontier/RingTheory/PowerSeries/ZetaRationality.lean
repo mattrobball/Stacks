@@ -51,36 +51,36 @@ namespace PowerSeries
 variable {R S : Type*} [CommRing R] [CommRing S]
 
 /-- The inverse of a series with constant coefficient `1` is any series it multiplies to `1`. -/
-theorem invOfUnit_one_eq_of_mul_eq_one {u v : R⟦X⟧} (hu : constantCoeff u = 1) (h : u * v = 1) :
+theorem _root_.Stacks.PowerSeries.invOfUnit_one_eq_of_mul_eq_one {u v : R⟦X⟧} (hu : constantCoeff u = 1) (h : u * v = 1) :
     invOfUnit u 1 = v := by
   calc invOfUnit u 1 = invOfUnit u 1 * (u * v) := by rw [h, mul_one]
     _ = u * invOfUnit u 1 * v := by ring
-    _ = v := by rw [mul_invOfUnit_one hu, one_mul]
+    _ = v := by rw [Stacks.PowerSeries.mul_invOfUnit_one hu, one_mul]
 
 /-- A ring homomorphism of power series rings commutes with `invOfUnit _ 1` on series with
 constant coefficient `1`. -/
-private theorem invOfUnit_one_apply {F : Type*} [FunLike F R⟦X⟧ S⟦X⟧] [RingHomClass F R⟦X⟧ S⟦X⟧]
+private theorem _root_.Stacks.PowerSeries.invOfUnit_one_apply {F : Type*} [FunLike F R⟦X⟧ S⟦X⟧] [RingHomClass F R⟦X⟧ S⟦X⟧]
     (φ : F) {u : R⟦X⟧} (hu : constantCoeff u = 1) (hu' : constantCoeff (φ u) = 1) :
     invOfUnit (φ u) 1 = φ (invOfUnit u 1) :=
-  invOfUnit_one_eq_of_mul_eq_one hu' (by rw [← map_mul, mul_invOfUnit_one hu, map_one])
+  Stacks.PowerSeries.invOfUnit_one_eq_of_mul_eq_one hu' (by rw [← map_mul, Stacks.PowerSeries.mul_invOfUnit_one hu, map_one])
 
 /-- The formal derivative commutes with the map induced by a ring homomorphism. -/
-theorem map_derivative (f : R →+* S) (u : R⟦X⟧) : map f (d⁄dX u) = d⁄dX (map f u) := by
+theorem _root_.Stacks.PowerSeries.map_derivative (f : R →+* S) (u : R⟦X⟧) : map f (d⁄dX u) = d⁄dX (map f u) := by
   ext n
   rw [coeff_map, coeff_derivative, coeff_derivative, coeff_map, map_mul, map_add, map_natCast,
     map_one]
 
 /-- **The logarithmic derivative commutes with ring homomorphisms.** -/
-theorem logDerivative_map (f : R →+* S) {u : R⟦X⟧} (hu : constantCoeff u = 1) :
-    logDerivative (map f u) = map f (logDerivative u) := by
+theorem _root_.Stacks.PowerSeries.logDerivative_map (f : R →+* S) {u : R⟦X⟧} (hu : constantCoeff u = 1) :
+    Stacks.PowerSeries.logDerivative (map f u) = map f (Stacks.PowerSeries.logDerivative u) := by
   have hu' : constantCoeff (map f u) = 1 := by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply, hu,
       map_one]
-  rw [logDerivative, logDerivative, invOfUnit_one_apply (map f) hu hu', map_mul,
-    map_mul, map_X, map_derivative]
+  rw [Stacks.PowerSeries.logDerivative, Stacks.PowerSeries.logDerivative, Stacks.PowerSeries.invOfUnit_one_apply (map f) hu hu', map_mul,
+    map_mul, map_X, Stacks.PowerSeries.map_derivative]
 
 /-- The coefficient of `T ^ n` of `T u'` is `n` times that of `u`. -/
-theorem coeff_X_mul_derivative (u : R⟦X⟧) (n : ℕ) :
+theorem _root_.Stacks.PowerSeries.coeff_X_mul_derivative (u : R⟦X⟧) (n : ℕ) :
     coeff n (X * d⁄dX u) = n * coeff n u := by
   cases n with
   | zero => simp
@@ -90,8 +90,8 @@ theorem coeff_X_mul_derivative (u : R⟦X⟧) (n : ℕ) :
     ring
 
 /-- **The logarithmic derivative of `1 - a T`** is `-∑_{m ≥ 1} a ^ m T ^ m`. -/
-theorem coeff_logDerivative_one_sub_C_mul_X (a : R) (m : ℕ) :
-    coeff m (logDerivative (1 - C a * X)) = if m = 0 then 0 else -a ^ m := by
+theorem _root_.Stacks.PowerSeries.coeff_logDerivative_one_sub_C_mul_X (a : R) (m : ℕ) :
+    coeff m (Stacks.PowerSeries.logDerivative (1 - C a * X)) = if m = 0 then 0 else -a ^ m := by
   have hu : constantCoeff (1 - C a * X : R⟦X⟧) = 1 := by simp
   have hgeom : (1 - C a * X) * PowerSeries.mk (fun n => a ^ n) = 1 := by
     ext n
@@ -106,7 +106,7 @@ theorem coeff_logDerivative_one_sub_C_mul_X (a : R) (m : ℕ) :
     simp
   have hrw : X * -C a * PowerSeries.mk (fun n => a ^ n) =
       -(C a * (X * PowerSeries.mk (fun n => a ^ n))) := by ring
-  rw [logDerivative, invOfUnit_one_eq_of_mul_eq_one hu hgeom, hd, hrw, map_neg, coeff_C_mul]
+  rw [Stacks.PowerSeries.logDerivative, Stacks.PowerSeries.invOfUnit_one_eq_of_mul_eq_one hu hgeom, hd, hrw, map_neg, coeff_C_mul]
   cases m with
   | zero => simp
   | succ m =>
@@ -114,37 +114,37 @@ theorem coeff_logDerivative_one_sub_C_mul_X (a : R) (m : ℕ) :
     simp
 
 /-- The logarithmic derivative of `∏ (1 - a_i T)` is `-∑_{k ≥ 1} (∑ a_i ^ k) T ^ k`. -/
-private theorem coeff_logDerivative_prod_one_sub_C_mul_X {r : ℕ} (a : Fin r → R) {k : ℕ}
-    (hk : k ≠ 0) : coeff k (logDerivative (∏ i, (1 - C (a i) * X))) = -∑ i, a i ^ k := by
-  rw [logDerivative_finsetProd _ _ fun i _ => by simp, map_sum]
-  simp only [coeff_logDerivative_one_sub_C_mul_X, ite_eq_right hk, Finset.sum_neg_distrib]
+private theorem _root_.Stacks.PowerSeries.coeff_logDerivative_prod_one_sub_C_mul_X {r : ℕ} (a : Fin r → R) {k : ℕ}
+    (hk : k ≠ 0) : coeff k (Stacks.PowerSeries.logDerivative (∏ i, (1 - C (a i) * X))) = -∑ i, a i ^ k := by
+  rw [Stacks.PowerSeries.logDerivative_finsetProd _ _ fun i _ => by simp, map_sum]
+  simp only [Stacks.PowerSeries.coeff_logDerivative_one_sub_C_mul_X, ite_eq_right hk, Finset.sum_neg_distrib]
 
 /-- The logarithmic derivative of a power. -/
-theorem logDerivative_pow {u : R⟦X⟧} (hu : constantCoeff u = 1) (n : ℕ) :
-    logDerivative (u ^ n) = (n : R⟦X⟧) * logDerivative u := by
+theorem _root_.Stacks.PowerSeries.logDerivative_pow {u : R⟦X⟧} (hu : constantCoeff u = 1) (n : ℕ) :
+    Stacks.PowerSeries.logDerivative (u ^ n) = (n : R⟦X⟧) * Stacks.PowerSeries.logDerivative u := by
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ, logDerivative_mul (by simp [hu]) hu, ih]
+    rw [pow_succ, Stacks.PowerSeries.logDerivative_mul (by simp [hu]) hu, ih]
     push_cast
     ring
 
 /-- **The logarithmic derivative of `u(T ^ δ)`** is `δ` times the logarithmic derivative of `u`,
 evaluated at `T ^ δ`. -/
-theorem logDerivative_expand (δ : ℕ) (hδ : δ ≠ 0) {u : R⟦X⟧} (hu : constantCoeff u = 1) :
-    logDerivative (expand δ hδ u) = (δ : R⟦X⟧) * expand δ hδ (logDerivative u) := by
+theorem _root_.Stacks.PowerSeries.logDerivative_expand (δ : ℕ) (hδ : δ ≠ 0) {u : R⟦X⟧} (hu : constantCoeff u = 1) :
+    Stacks.PowerSeries.logDerivative (expand δ hδ u) = (δ : R⟦X⟧) * expand δ hδ (Stacks.PowerSeries.logDerivative u) := by
   have hu' : constantCoeff (expand δ hδ u) = 1 := by simp [hu]
   have hder : X * d⁄dX (expand δ hδ u) = (δ : R⟦X⟧) * expand δ hδ (X * d⁄dX u) := by
     ext n
-    rw [coeff_X_mul_derivative, ← map_natCast (C (R := R)), coeff_C_mul, coeff_expand,
+    rw [Stacks.PowerSeries.coeff_X_mul_derivative, ← map_natCast (C (R := R)), coeff_C_mul, coeff_expand,
       coeff_expand]
     split_ifs with h
     · obtain ⟨k, rfl⟩ := h
-      rw [Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hδ), coeff_X_mul_derivative]
+      rw [Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hδ), Stacks.PowerSeries.coeff_X_mul_derivative]
       push_cast
       ring
     · simp
-  rw [logDerivative, logDerivative, invOfUnit_one_apply (expand δ hδ) hu hu', hder,
+  rw [Stacks.PowerSeries.logDerivative, Stacks.PowerSeries.logDerivative, Stacks.PowerSeries.invOfUnit_one_apply (expand δ hδ) hu hu', hder,
     mul_assoc, ← map_mul]
 
 end PowerSeries
@@ -154,12 +154,12 @@ end PowerSeries
 namespace Polynomial
 
 /-- `reflect 1 (T - a) = 1 - a T`. -/
-theorem reflect_X_sub_C {R : Type*} [CommRing R] (a : R) : reflect 1 (X - C a) = 1 - C a * X := by
-  rw [← reflect_one_sub_C_mul_X, reflect_reflect]
+theorem _root_.Stacks.Polynomial.reflect_X_sub_C {R : Type*} [CommRing R] (a : R) : reflect 1 (X - C a) = 1 - C a * X := by
+  rw [← Stacks.Polynomial.reflect_one_sub_C_mul_X, reflect_reflect]
 
 /-- **A polynomial with constant coefficient `1` over an algebraically closed field** is a product
 `∏_{i < deg P} (1 - α_i T)`. -/
-theorem exists_eq_prod_one_sub_C_mul_X {K : Type*} [Field K] [IsAlgClosed K] (P : K[X])
+theorem _root_.Stacks.Polynomial.exists_eq_prod_one_sub_C_mul_X {K : Type*} [Field K] [IsAlgClosed K] (P : K[X])
     (h0 : P.coeff 0 = 1) : ∃ α : Fin P.natDegree → K, P = ∏ i, (1 - C (α i) * X) := by
   classical
   set N := P.natDegree
@@ -187,11 +187,11 @@ theorem exists_eq_prod_one_sub_C_mul_X {K : Type*} [Field K] [IsAlgClosed K] (P 
       rw [← Multiset.prod_coe, ← Multiset.map_coe, Multiset.coe_toList]
     rw [← h2, ← h1]
     exact Fintype.prod_equiv (finCongr hlen.symm) _ _ fun i => rfl
-  have key := reflect_finsetProd Finset.univ (fun i : Fin N => X - C (α i)) (fun _ => 1)
+  have key := Stacks.Polynomial.reflect_finsetProd Finset.univ (fun i : Fin N => X - C (α i)) (fun _ => 1)
     fun i _ => natDegree_X_sub_C_le (α i)
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one, hprod,
     reflect_reflect] at key
-  exact ⟨α, key.trans (Finset.prod_congr rfl fun i _ => reflect_X_sub_C (α i))⟩
+  exact ⟨α, key.trans (Finset.prod_congr rfl fun i _ => Stacks.Polynomial.reflect_X_sub_C (α i))⟩
 
 end Polynomial
 
@@ -430,8 +430,8 @@ theorem period_eq_one (q : ℤ) (hq : 2 ≤ q) (γ : ℕ) (A A' : ℕ → ℤ) (
     (hA' : ∀ d, ¬ δ' ∣ d → A' d = 0)
     (htail' : ∀ k, 2 * γ ≤ δ' * k + 1 →
       (q ^ δ - 1) * A' (δ' * k) = h' * ((q ^ δ) ^ (δ' * k + 1 - γ) - 1))
-    (hrel : ∀ k, 0 < k → coeff k (logDerivative (PowerSeries.mk A')) =
-      coeff (δ * k) (logDerivative (PowerSeries.mk A))) :
+    (hrel : ∀ k, 0 < k → coeff k (PowerSeries.logDerivative (PowerSeries.mk A')) =
+      coeff (δ * k) (PowerSeries.logDerivative (PowerSeries.mk A))) :
     δ = 1 := by
   set B : ℕ → ℤ := fun k => A (δ * k)
   set B' : ℕ → ℤ := fun k => A' (δ' * k)
@@ -439,11 +439,11 @@ theorem period_eq_one (q : ℤ) (hq : 2 ≤ q) (γ : ℕ) (A A' : ℕ → ℤ) (
   have hA'c : constantCoeff (PowerSeries.mk A') = 1 := by simp [hA0']
   -- the zeta series of the power is the `δ`-th power of the section
   have key : PowerSeries.mk A' = (PowerSeries.mk B) ^ δ := by
-    refine eq_of_logDerivative_eq hA'c (by simp [hB]) (PowerSeries.ext fun k => ?_)
+    refine PowerSeries.eq_of_logDerivative_eq hA'c (by simp [hB]) (PowerSeries.ext fun k => ?_)
     rcases Nat.eq_zero_or_pos k with rfl | hk
-    · simp only [coeff_zero_eq_constantCoeff_apply, constantCoeff_logDerivative]
-    rw [hrel k hk, mk_eq_expand δ hδ.ne' A hA, logDerivative_expand δ hδ.ne' hB,
-      logDerivative_pow hB, ← map_natCast (C (R := ℤ)), coeff_C_mul, coeff_C_mul, coeff_expand_mul]
+    · simp only [coeff_zero_eq_constantCoeff_apply, PowerSeries.constantCoeff_logDerivative]
+    rw [hrel k hk, mk_eq_expand δ hδ.ne' A hA, PowerSeries.logDerivative_expand δ hδ.ne' hB,
+      PowerSeries.logDerivative_pow hB, ← map_natCast (C (R := ℤ)), coeff_C_mul, coeff_C_mul, coeff_expand_mul]
   obtain ⟨P, hP1, hP⟩ := exists_num_of_tail q hq δ γ hδ h hh A htail
   obtain ⟨P', -, hP'⟩ := exists_num_of_tail (q ^ δ) (le_trans hq (le_self_pow₀ (by omega)
     hδ.ne')) δ' γ hδ' h' hh' A' htail'
@@ -497,18 +497,18 @@ theorem period_eq_one (q : ℤ) (hq : 2 ≤ q) (γ : ℕ) (A A' : ℕ → ℤ) (
 theorem coeff_logDerivative_map_numerator {K : Type*} [CommRing K] (ι : ℤ →+* K) (Q : ℤ)
     (A : ℕ → ℤ) (hA0 : A 0 = 1) (P : Polynomial ℤ)
     (hP : (P : ℤ⟦X⟧) = (1 - X) * (1 - C Q * X) * PowerSeries.mk A) {k : ℕ} (hk : k ≠ 0) :
-    coeff k (logDerivative (map ι (P : ℤ⟦X⟧))) =
-      -1 - ι Q ^ k + ι (coeff k (logDerivative (PowerSeries.mk A))) := by
+    coeff k (PowerSeries.logDerivative (PowerSeries.map ι (P : ℤ⟦X⟧))) =
+      -1 - ι Q ^ k + ι (coeff k (PowerSeries.logDerivative (PowerSeries.mk A))) := by
   have hA : constantCoeff (PowerSeries.mk A) = 1 := by simp [hA0]
-  have h1 : map ι (1 - X : ℤ⟦X⟧) = 1 - C (1 : K) * X := by simp
-  have h2 : map ι (1 - C Q * X : ℤ⟦X⟧) = 1 - C (ι Q) * X := by simp
+  have h1 : PowerSeries.map ι (1 - X : ℤ⟦X⟧) = 1 - C (1 : K) * X := by simp
+  have h2 : PowerSeries.map ι (1 - C Q * X : ℤ⟦X⟧) = 1 - C (ι Q) * X := by simp
   have c1 : constantCoeff (1 - C (1 : K) * X) = 1 := by simp
   have c2 : constantCoeff (1 - C (ι Q) * X) = 1 := by simp
-  have c3 : constantCoeff (map ι (PowerSeries.mk A)) = 1 := by
+  have c3 : constantCoeff (PowerSeries.map ι (PowerSeries.mk A)) = 1 := by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_mk, hA0, map_one]
-  rw [hP, map_mul, map_mul, h1, h2, logDerivative_mul (by rw [map_mul, c1, c2, one_mul]) c3,
-    logDerivative_mul c1 c2, logDerivative_map ι hA, map_add, map_add,
-    coeff_logDerivative_one_sub_C_mul_X, coeff_logDerivative_one_sub_C_mul_X, ite_eq_right hk,
+  rw [hP, map_mul, map_mul, h1, h2, PowerSeries.logDerivative_mul (by rw [map_mul, c1, c2, one_mul]) c3,
+    PowerSeries.logDerivative_mul c1 c2, PowerSeries.logDerivative_map ι hA, map_add, map_add,
+    PowerSeries.coeff_logDerivative_one_sub_C_mul_X, PowerSeries.coeff_logDerivative_one_sub_C_mul_X, ite_eq_right hk,
     ite_eq_right hk, coeff_map, one_pow]
   ring
 
@@ -556,7 +556,7 @@ theorem exists_zeta_roots (q : ℕ) (hq : 2 ≤ q) (γ : ℕ) (N δ h : ℕ → 
     (hR : ∀ m, 0 < m → ∀ d, (¬ δ m ∣ d → A m d = 0) ∧ (δ m ∣ d → 2 * γ ≤ d + 1 →
       ((q : ℤ) ^ m - 1) * A m d = h m * (((q : ℤ) ^ m) ^ (d + 1 - γ) - 1)))
     (hE : ∀ m, 0 < m → ∀ k, k ≠ 0 →
-      coeff k (logDerivative (PowerSeries.mk fun d => (A m d : ℤ))) = N (m * k)) :
+      coeff k (PowerSeries.logDerivative (PowerSeries.mk fun d => (A m d : ℤ))) = N (m * k)) :
     ∃ (r : ℕ) (α : Fin r → AlgebraicClosure ℚ), r ≤ 2 * γ ∧ (∀ i, IsIntegral ℤ (α i)) ∧
       ∀ m, 0 < m →
         (N m : AlgebraicClosure ℚ) = 1 + (q : AlgebraicClosure ℚ) ^ m - ∑ i, α i ^ m ∧
@@ -611,7 +611,7 @@ theorem exists_zeta_roots (q : ℕ) (hq : 2 ≤ q) (γ : ℕ) (N δ h : ℕ → 
     have e1 := coeff_logDerivative_map_numerator ι (q : ℤ) (fun d => (A 1 d : ℤ))
       (by simp [hA0 1 one_pos]) (P 1) (by rw [hPeq 1 one_pos, pow_one]) hk.ne'
     rw [hE 1 one_pos k hk.ne', one_mul, ← Polynomial.polynomial_map_coe, hα, hcoeprod,
-      coeff_logDerivative_prod_one_sub_C_mul_X _ hk.ne'] at e1
+      PowerSeries.coeff_logDerivative_prod_one_sub_C_mul_X _ hk.ne'] at e1
     simp only [map_natCast] at e1
     linear_combination -e1
   -- the numerator of the `m`-th power
@@ -619,14 +619,14 @@ theorem exists_zeta_roots (q : ℕ) (hq : 2 ≤ q) (γ : ℕ) (N δ h : ℕ → 
     intro m hm
     refine Polynomial.coe_injective K ?_
     rw [Polynomial.polynomial_map_coe, hcoeprod (fun i => α i ^ m)]
-    refine eq_of_logDerivative_eq ?_ (by simp) (PowerSeries.ext fun k => ?_)
+    refine PowerSeries.eq_of_logDerivative_eq ?_ (by simp) (PowerSeries.ext fun k => ?_)
     · rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, Polynomial.coeff_coe, hP0 m hm,
         map_one]
     rcases Nat.eq_zero_or_pos k with rfl | hk
-    · simp only [coeff_zero_eq_constantCoeff_apply, constantCoeff_logDerivative]
+    · simp only [coeff_zero_eq_constantCoeff_apply, PowerSeries.constantCoeff_logDerivative]
     rw [coeff_logDerivative_map_numerator ι _ (fun d => (A m d : ℤ)) (by simp [hA0 m hm]) (P m)
       (hPeq m hm) hk.ne',
-      hE m hm k hk.ne', coeff_logDerivative_prod_one_sub_C_mul_X _ hk.ne']
+      hE m hm k hk.ne', PowerSeries.coeff_logDerivative_prod_one_sub_C_mul_X _ hk.ne']
     simp only [map_natCast, map_pow]
     rw [hN (m * k) (Nat.mul_pos hm hk)]
     simp only [← pow_mul]

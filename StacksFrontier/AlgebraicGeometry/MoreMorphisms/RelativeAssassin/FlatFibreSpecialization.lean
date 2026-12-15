@@ -59,7 +59,7 @@ a relative associated point of the pulled-back module has its image in `Ass_{X/S
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -71,7 +71,7 @@ theorem isQuasicoherent_pullbackObj {X Z : Scheme.{u}} (p : Z ⟶ X) (F : X.Modu
     [F.IsQuasicoherent] : ((Scheme.Modules.pullback p).obj F).IsQuasicoherent := by
   have hF : F.IsQuasicoherent := inferInstance
   change ((modulePullback p.toLRSHom.toShHom).obj F).IsQuasicoherent
-  exact @SheafOfModules.modulePullback_isQuasicoherent _ _ p.toLRSHom.toShHom F hF
+  exact @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _ p.toLRSHom.toShHom F hF
 
 /-- If `η` is a generic point of an irreducible component of the fibre over `t` of the pullback
 `Y ×_X (X ×_S W) ⟶ W` of a closed subscheme `Y` of `X`, and the image of `η` in `X` lies in `Y`,
@@ -93,8 +93,8 @@ theorem exists_isGenericPoint_specOfPoint_of_fibre_comap
         (((Y.comap (pullback.fst f g)).subschemeι ≫ pullback.snd f g).fiberι t η))) C := by
   let p := pullback.fst f g
   let q := pullback.snd f g
-  let Z : (pullback f g).IdealSheafData := Y.comap p
-  let j : Z.subscheme ⟶ pullback f g := Z.subschemeι
+  let Z : (Limits.pullback f g).IdealSheafData := Y.comap p
+  let j : Z.subscheme ⟶ Limits.pullback f g := Z.subschemeι
   let y' := j ((j ≫ q).fiberι t η)
   let T : Scheme.Pullback.Triplet f g := Scheme.Pullback.Triplet.ofPoint y'
   let P : Spec T.tensor := Scheme.Pullback.SpecOfPoint y'
@@ -161,12 +161,12 @@ theorem exists_valuation_base_change_associated_flat
     (hξ : closure ({ξ} : Set ((Y.subschemeι ≫ f).fiber s)) ∈
       irreducibleComponents ((Y.subschemeι ≫ f).fiber s))
     (hx : Y.subschemeι ((Y.subschemeι ≫ f).fiberι s ξ) = x)
-    (hflat : IsFlatOverAt f.toLRSHom.toShHom F x) :
+    (hflat : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     ∃ (A : Type u) (_ : CommRing A) (_ : IsDomain A) (_ : ValuationRing A)
       (g : Spec (.of A) ⟶ S),
       g (genericPoint (Spec (.of A))) = f y ∧
       g (closedPoint A) = s ∧
-      (let X' := (pullback f g : Scheme.{u})
+      (let X' := (Limits.pullback f g : Scheme.{u})
        let p : X' ⟶ X := pullback.fst f g
        let q : X' ⟶ Spec (.of A) := pullback.snd f g
        let Z : X'.IdealSheafData := Y.comap p
@@ -178,13 +178,13 @@ theorem exists_valuation_base_change_associated_flat
          (let y' : X' := j ((j ≫ q).fiberι (genericPoint (Spec (.of A))) η)
           let Y' : X'.IdealSheafData :=
             Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y'} : Set X'))
-          IsIntegral Y'.subscheme ∧
+          AlgebraicGeometry.IsIntegral Y'.subscheme ∧
           y' ∈ Stacks.Divisors.relativeAssassin q ((Scheme.Modules.pullback p).obj F) ∧
           ∃ ξ' : (Y'.subschemeι ≫ q).fiber (closedPoint A),
             closure ({ξ'} : Set ((Y'.subschemeι ≫ q).fiber (closedPoint A))) ∈
               irreducibleComponents ((Y'.subschemeι ≫ q).fiber (closedPoint A)) ∧
             p (Y'.subschemeι ((Y'.subschemeι ≫ q).fiberι (closedPoint A) ξ')) = x ∧
-            IsFlatOverAt q.toLRSHom.toShHom ((Scheme.Modules.pullback p).obj F)
+            AlgebraicGeometry.IsFlatOverAt q.toLRSHom.toShHom ((Scheme.Modules.pullback p).obj F)
               (Y'.subschemeι ((Y'.subschemeι ≫ q).fiberι (closedPoint A) ξ')))) := by
   classical
   obtain ⟨A, hA, hDom, hVal, g, hg, hgs, η, hη, hpy, hInt, ξ', hξ', hpx⟩ :=
@@ -192,7 +192,7 @@ theorem exists_valuation_base_change_associated_flat
   let : CommRing A := hA
   let : IsDomain A := hDom
   let : ValuationRing A := hVal
-  let X' := pullback f g
+  let X' := Limits.pullback f g
   let p : X' ⟶ X := pullback.fst f g
   let q : X' ⟶ Spec (.of A) := pullback.snd f g
   let Z : X'.IdealSheafData := Y.comap p
@@ -234,7 +234,7 @@ theorem mem_relativeAssassin_of_isGenericPoint_fibre_closure
     (s : S) (ξ : (Y.subschemeι ≫ f).fiber s)
     (hξ : closure ({ξ} : Set ((Y.subschemeι ≫ f).fiber s)) ∈
       irreducibleComponents ((Y.subschemeι ≫ f).fiber s))
-    (hflat : IsFlatOverAt f.toLRSHom.toShHom F
+    (hflat : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F
       (Y.subschemeι ((Y.subschemeι ≫ f).fiberι s ξ))) :
     Y.subschemeι ((Y.subschemeι ≫ f).fiberι s ξ)
       ∈ Stacks.Divisors.relativeAssassin f F := by
@@ -245,7 +245,7 @@ theorem mem_relativeAssassin_of_isGenericPoint_fibre_closure
   let : IsDomain A := hAdomain
   let : ValuationRing A := hAvaluation
   obtain ⟨η, hηcomp, hpy, hrest⟩ := hdata
-  let X' := pullback f g
+  let X' := Limits.pullback f g
   let p : X' ⟶ X := pullback.fst f g
   let q : X' ⟶ Spec (.of A) := pullback.snd f g
   let Z : X'.IdealSheafData := Y.comap p
@@ -273,7 +273,7 @@ specializes to a point of `X_s` associated to the restriction of `F` to `X_s`. -
 theorem exists_specializes_mem_associatedPoints_fibre
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (s : S)
-    (hflat : ∀ t : f.fiber s, IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s t))
+    (hflat : ∀ t : f.fiber s, AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s t))
     {x' : X} (hx' : x' ∈ Stacks.Divisors.relativeAssassin f F)
     (hmeets : ∃ t : f.fiber s, x' ⤳ f.fiberι s t) :
     ∃ x : f.fiber s, x' ⤳ f.fiberι s x ∧

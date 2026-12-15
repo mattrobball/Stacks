@@ -41,10 +41,11 @@ of the square-zero extension.
 * [Stacks Project, Tag 07J6](https://stacks.math.columbia.edu/tag/07J6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open _root_.PresheafOfModules
 
 universe u
 
@@ -68,21 +69,21 @@ abbrev firstOrderThickeningUnitRestriction : T.scheme.Modules :=
 /-- The second coordinate of `(a, 0) · x` is `a · ω`, where `x = (g, ω)`. -/
 theorem sqZeroExtSnd_firstOrderThickeningP₀_mul (W : (Opens ↑T.scheme)ᵒᵖ)
     (a : T.scheme.sheaf.obj.obj W) (x : (firstOrderThickeningPresheaf T Y f).obj W) :
-    sqZeroExtSnd (M := dpDifferentialsModules T Y f)
+    PresheafOfModules.sqZeroExtSnd (M := dpDifferentialsModules T Y f)
         (((firstOrderThickeningP₀ T Y f).app W).hom a * x) =
-      a • sqZeroExtSnd (M := dpDifferentialsModules T Y f) x := by
-  change a • sqZeroExtSnd (M := dpDifferentialsModules T Y f) x +
-      sqZeroExtFst (M := dpDifferentialsModules T Y f) x •
+      a • PresheafOfModules.sqZeroExtSnd (M := dpDifferentialsModules T Y f) x := by
+  change a • PresheafOfModules.sqZeroExtSnd (M := dpDifferentialsModules T Y f) x +
+      PresheafOfModules.sqZeroExtFst (M := dpDifferentialsModules T Y f) x •
         (0 : (dpDifferentialsModules T Y f).obj W) =
-    a • sqZeroExtSnd (M := dpDifferentialsModules T Y f) x
+    a • PresheafOfModules.sqZeroExtSnd (M := dpDifferentialsModules T Y f) x
   rw [smul_zero, add_zero]
 
 /-- The first coordinate of `(a, 0) · x` is `a · g`, where `x = (g, ω)`. -/
 theorem sqZeroExtFst_firstOrderThickeningP₀_mul (W : (Opens ↑T.scheme)ᵒᵖ)
     (a : T.scheme.sheaf.obj.obj W) (x : (firstOrderThickeningPresheaf T Y f).obj W) :
-    sqZeroExtFst (M := dpDifferentialsModules T Y f)
+    PresheafOfModules.sqZeroExtFst (M := dpDifferentialsModules T Y f)
         (((firstOrderThickeningP₀ T Y f).app W).hom a * x) =
-      a * sqZeroExtFst (M := dpDifferentialsModules T Y f) x := rfl
+      a * PresheafOfModules.sqZeroExtFst (M := dpDifferentialsModules T Y f) x := rfl
 
 /-! ### The ideal of the diagonal and its retraction -/
 
@@ -94,7 +95,7 @@ def firstOrderThickeningInrPresheaf :
   app W := AddCommGrpCat.ofHom (firstOrderThickeningInr T Y f W)
   naturality _ _ _ := by
     ext ω
-    exact sqZeroExt_ext (map_zero _).symm rfl
+    exact PresheafOfModules.sqZeroExt_ext (map_zero _).symm rfl
 
 /-- The ideal of the diagonal as a sheaf of `𝒪_T`-modules: the inclusion
 `Ω_{T/Y,δ} ⟶ p₀_* 𝒪_{T'}`, `ω ↦ (0, ω)`. -/
@@ -115,7 +116,7 @@ def firstOrderThickeningSndPresheaf :
     (firstOrderThickeningUnitRestriction T Y f).val.presheaf ⟶
       (dpDifferentialsSheaf T Y f).val.presheaf where
   app _ := AddCommGrpCat.ofHom
-    { toFun x := sqZeroExtSnd (M := dpDifferentialsModules T Y f) x
+    { toFun x := PresheafOfModules.sqZeroExtSnd (M := dpDifferentialsModules T Y f) x
       map_zero' := rfl
       map_add' _ _ := rfl }
   naturality _ _ _ := rfl
@@ -136,7 +137,7 @@ def firstOrderThickeningProjSheaf :
       schemeUnitModule T.scheme :=
   ⟨PresheafOfModules.homMk
     { app _ := AddCommGrpCat.ofHom
-        { toFun x := sqZeroExtFst (M := dpDifferentialsModules T Y f) x
+        { toFun x := PresheafOfModules.sqZeroExtFst (M := dpDifferentialsModules T Y f) x
           map_zero' := rfl
           map_add' _ _ := rfl }
       naturality _ _ _ := rfl }
@@ -178,7 +179,7 @@ def firstOrderThickeningStructureSplitting :
     rfl
   id := by
     ext W x
-    exact sqZeroExt_ext (zero_add _) (add_zero _)
+    exact PresheafOfModules.sqZeroExt_ext (zero_add _) (add_zero _)
 
 /-- The isomorphism `p₀_* 𝒪_{T'} ≅ Ω_{T/Y,δ} ⊞ 𝒪_T` of sheaves of `𝒪_T`-modules. -/
 def firstOrderThickeningStructureBiprodIso :
@@ -204,3 +205,4 @@ end Crystalline
 end
 
 end
+end Stacks

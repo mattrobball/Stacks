@@ -38,6 +38,7 @@ have it.
 * [Stacks Project, Tag 0DKI](https://stacks.math.columbia.edu/tag/0DKI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -47,15 +48,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- Let `f : X ⟶ Y` be a quasi-compact and quasi-separated morphism of algebraic spaces,
 `E ∈ D(𝒪_X)` and `𝒢^•` a complex of quasi-coherent `𝒪_X`-modules, each `𝒢^n` flat over `Y`. For
@@ -83,7 +85,7 @@ theorem isIso_smallEtaleDerivedSheafHomBaseChangeMap_and_not_forall_isIso
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hq : ∀ n, (G.X n).IsQuasicoherentOnSite)
+    (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n)))
     (hfl : ∀ n, IsFlatOver B S hS X.property f.hom (G.X n)) :
     (RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E →
       (∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) →
@@ -95,12 +97,12 @@ theorem isIso_smallEtaleDerivedSheafHomBaseChangeMap_and_not_forall_isIso
       ∀ {X' Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
         (sq : IsPullback g' f' f g), HasFiniteTorDimension g →
         IsIso (smallEtaleDerivedSheafHomBaseChangeMap f g f' g' sq.w E G)) ∧
-    ¬ ∀ {B : BigFppfSite.{0}} {S : Scheme.{0}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+    ¬ ∀ {B : BigFppfSite.{0}} {S : AlgebraicGeometry.Scheme.{0}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
       (f : X ⟶ Y), IsQuasiCompact B S hS f.hom → IsQuasiSeparated B S hS f.hom →
       ∀ (E : DerivedCategory (SheafOfModules.{0} (ringedToposStructureRingSheaf B S hS X))),
         RingedSite.IsPseudoCoherent (smallEtaleRingedSite B S hS X.obj X.property) E →
       ∀ (G : CochainComplex (SheafOfModules.{0} (ringedToposStructureRingSheaf B S hS X)) ℤ),
-        (∀ n, (G.X n).IsQuasicoherentOnSite) → (∀ n, IsFlatOver B S hS X.property f.hom (G.X n)) →
+        (∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n))) → (∀ n, IsFlatOver B S hS X.property f.hom (G.X n)) →
         (∃ a b : ℤ, ∀ i, (i < a ∨ b < i) → IsZero (G.X i)) →
       ∀ {X' Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
         (sq : IsPullback g' f' f g),
@@ -113,3 +115,4 @@ theorem isIso_smallEtaleDerivedSheafHomBaseChangeMap_and_not_forall_isIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

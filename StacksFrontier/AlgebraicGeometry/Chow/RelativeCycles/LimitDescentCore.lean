@@ -55,23 +55,23 @@ The cover is descended to a stage, the members of `Hilb` representing `g^*α` to
 and the cycle class they define there is descended along the descended cover. -/
 theorem exists_relativeCycles_baseChangeFamily_eq_of_pullbackInCycleClassImage {I : Type u}
     [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (v : i ⟶ j), IsAffineHom (D.map v)] [∀ i, IsNoetherian (D.obj i)] (c : Cone D)
+    [∀ {i j : I} (v : i ⟶ j), IsAffineHom (D.map v)] [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)] (c : Cone D)
     (hc : IsLimit c) {i₀ : I} {X₀ : Scheme.{u}} (f₀ : X₀ ⟶ D.obj i₀) [LocallyOfFiniteType f₀]
     [QuasiCompact f₀] (r : ℕ) (α : FamilyOfCycles (pullback.snd f₀ (c.π.app i₀)) r)
     {S' : Scheme.{u}} (g : S' ⟶ c.pt) [IsProper g] [LocallyOfFinitePresentation g]
-    (hg : IsCompletelyDecomposed g)
+    (hg : AlgebraicGeometry.IsCompletelyDecomposed g)
     (hα : PullbackInCycleClassImage (pullback.snd f₀ (c.π.app i₀)) r α g) :
     ∃ (i : I) (u : i ⟶ i₀) (αᵢ : FamilyOfCycles (pullback.snd f₀ (D.map u)) r),
       αᵢ ∈ relativeCycles (pullback.snd f₀ (D.map u)) r ∧
       baseChangeFamily (pullback.snd f₀ (D.map u)) (c.π.app i) r αᵢ = fun s =>
         fiberCycleRestrict (pullback.snd f₀ (c.π.app i₀))
           (pullback.snd (pullback.snd f₀ (D.map u)) (c.π.app i))
-          (limitComparison D c u f₀) (limitComparison_snd D c u f₀) s r (α s) := by
+          (AlgebraicGeometry.limitComparison D c u f₀) (AlgebraicGeometry.limitComparison_snd D c u f₀) s r (α s) := by
   -- Step 1: descend the cover to a stage `i`.
   obtain ⟨i, u, T, g₁, e, hprop₁, hlfp₁, hcd₁, he⟩ :=
-    exists_isProper_isCompletelyDecomposed_model_of_isLimit D c hc g hg i₀
+    AlgebraicGeometry.exists_isProper_isCompletelyDecomposed_model_of_isLimit D c hc g hg i₀
   have := hprop₁
-  have hT : IsNoetherian T := isNoetherian_source_of_isProper g₁
+  have hT : AlgebraicGeometry.IsNoetherian T := AlgebraicGeometry.isNoetherian_source_of_isProper g₁
   have hα₁ : PullbackInCycleClassImage (pullback.snd f₀ (c.π.app i₀)) r α
       (pullback.fst (c.π.app i) g₁) := by
     have h := pullbackInCycleClassImage_comp _ r α g e.inv hα
@@ -84,10 +84,10 @@ theorem exists_relativeCycles_baseChangeFamily_eq_of_pullbackInCycleClassImage {
   let F := overHom q g₁ ρ rfl
   have : LocallyOfFinitePresentation ρ := inferInstance
   have : QuasiCompact ρ := inferInstance
-  have : CompactSpace ↥(pullback fᵢ g₁) := QuasiCompact.compactSpace_of_compactSpace ρ
-  have : QuasiSeparatedSpace ↥(pullback fᵢ g₁) := quasiSeparatedSpace_of_quasiSeparated ρ
+  have : CompactSpace ↥(Limits.pullback fᵢ g₁) := QuasiCompact.compactSpace_of_compactSpace ρ
+  have : QuasiSeparatedSpace ↥(Limits.pullback fᵢ g₁) := quasiSeparatedSpace_of_quasiSeparated ρ
   -- `X = X_i ×_{S_i} S`.
-  let θ : pullback f₀ (c.π.app i₀) ⟶ pullback f₀ (D.map u) :=
+  let θ : Limits.pullback f₀ (c.π.app i₀) ⟶ Limits.pullback f₀ (D.map u) :=
     pullback.lift (pullback.fst _ _) (pullback.snd f₀ (c.π.app i₀) ≫ c.π.app i) (by
       rw [pullback.condition, Category.assoc, c.w u])
   have sqθ : IsPullback θ (pullback.snd f₀ (c.π.app i₀)) fᵢ (c.π.app i) := by
@@ -95,11 +95,11 @@ theorem exists_relativeCycles_baseChangeFamily_eq_of_pullbackInCycleClassImage {
     rw [pullback.lift_fst, c.w u]
     exact IsPullback.of_hasPullback _ _
   -- The limit of `Y` over `S' = S ×_{S_i} T` is `X ×_S S'`.
-  let ρL : pullback (c.π.app i) q ⟶ pullback (c.π.app i) g₁ :=
+  let ρL : Limits.pullback (c.π.app i) q ⟶ Limits.pullback (c.π.app i) g₁ :=
     AlgebraicGeometry.baseChangeMap (c.π.app i) (Over.mk q) (Over.mk g₁) F
   have S2 : IsPullback (pullback.fst fᵢ g₁) ρ fᵢ g₁ := IsPullback.of_hasPullback fᵢ g₁
   have S1 : IsPullback (pullback.snd (c.π.app i) q) ρL ρ (pullback.snd (c.π.app i) g₁) :=
-    (baseChangeMap_isPullback (c.π.app i) (Over.mk q) (Over.mk g₁) F).flip
+    (AlgebraicGeometry.baseChangeMap_isPullback (c.π.app i) (Over.mk q) (Over.mk g₁) F).flip
   have S12 := S1.paste_horiz S2
   have hcond : pullback.snd (c.π.app i) g₁ ≫ g₁ = pullback.fst (c.π.app i) g₁ ≫ c.π.app i :=
     pullback.condition.symm
@@ -123,16 +123,16 @@ theorem exists_relativeCycles_baseChangeFamily_eq_of_pullbackInCycleClassImage {
   let fⱼ := pullback.snd f₀ (D.map (w ≫ u))
   let gⱼ := pullback.fst (D.map w) g₁
   have : IsProper gⱼ := inferInstance
-  have hTⱼ : IsNoetherian (pullback (D.map w) g₁) := isNoetherian_source_of_isProper gⱼ
-  have hcdⱼ : IsCompletelyDecomposed gⱼ := isCompletelyDecomposed_pullback_fst _ _ hcd₁
+  have hTⱼ : AlgebraicGeometry.IsNoetherian (Limits.pullback (D.map w) g₁) := AlgebraicGeometry.isNoetherian_source_of_isProper gⱼ
+  have hcdⱼ : AlgebraicGeometry.IsCompletelyDecomposed gⱼ := AlgebraicGeometry.isCompletelyDecomposed_pullback_fst _ _ hcd₁
   let pⱼ := pullback.snd fⱼ gⱼ
-  let ρa : pullback (D.map w) q ⟶ pullback (D.map w) g₁ :=
+  let ρa : Limits.pullback (D.map w) q ⟶ Limits.pullback (D.map w) g₁ :=
     AlgebraicGeometry.baseChangeMap (D.map w) (Over.mk q) (Over.mk g₁) F
   have R1 : IsPullback (pullback.snd (D.map w) q ≫ pullback.fst fᵢ g₁) ρa fᵢ
       (pullback.snd (D.map w) g₁ ≫ g₁) :=
     (show IsPullback (pullback.snd (D.map w) q) ρa ρ (pullback.snd (D.map w) g₁) from
-      (baseChangeMap_isPullback (D.map w) (Over.mk q) (Over.mk g₁) F).flip).paste_horiz S2
-  let θⱼ : pullback f₀ (D.map (w ≫ u)) ⟶ pullback f₀ (D.map u) :=
+      (AlgebraicGeometry.baseChangeMap_isPullback (D.map w) (Over.mk q) (Over.mk g₁) F).flip).paste_horiz S2
+  let θⱼ : Limits.pullback f₀ (D.map (w ≫ u)) ⟶ Limits.pullback f₀ (D.map u) :=
     pullback.lift (pullback.fst _ _) (fⱼ ≫ D.map w) (by
       rw [pullback.condition, Category.assoc, ← D.map_comp])
   have sqθⱼ : IsPullback θⱼ fⱼ fᵢ (D.map w) := by
@@ -151,25 +151,25 @@ theorem exists_relativeCycles_baseChangeFamily_eq_of_pullbackInCycleClassImage {
     rwa [relativeCycleClassMap_val] at h
   -- Step 4: the base change of this cycle class to `S ×_{S_a} T_a` is the base change of `α`.
   let τ := pullback.snd (c.π.app a.left) gⱼ
-  let θT : pullback (c.π.app a.left) gⱼ ⟶ pullback (c.π.app i) g₁ :=
+  let θT : Limits.pullback (c.π.app a.left) gⱼ ⟶ Limits.pullback (c.π.app i) g₁ :=
     pullback.lift (pullback.fst _ _) (τ ≫ pullback.snd (D.map w) g₁) (by
       rw [Category.assoc, ← pullback.condition, ← Category.assoc, ← pullback.condition,
         Category.assoc, c.w w])
-  let πY : pullback (c.π.app i) q ⟶ pullback (D.map w) q :=
-    (baseChangeCone D c i (Over.mk q)).π.app a
-  let πT : pullback (c.π.app i) g₁ ⟶ pullback (D.map w) g₁ :=
-    (baseChangeCone D c i (Over.mk g₁)).π.app a
-  have sqc : IsPullback πY ρL ρa πT := baseChangeCone_π_isPullback D i F c a
+  let πY : Limits.pullback (c.π.app i) q ⟶ Limits.pullback (D.map w) q :=
+    (AlgebraicGeometry.baseChangeCone D c i (Over.mk q)).π.app a
+  let πT : Limits.pullback (c.π.app i) g₁ ⟶ Limits.pullback (D.map w) g₁ :=
+    (AlgebraicGeometry.baseChangeCone D c i (Over.mk g₁)).π.app a
+  have sqc : IsPullback πY ρL ρa πT := AlgebraicGeometry.baseChangeCone_π_isPullback D i F c a
   have hθT : θT ≫ πT = τ ≫ 𝟙 _ := by
     rw [Category.comp_id]
     refine pullback.hom_ext ?_ ?_
     · change θT ≫ πT ≫ pullback.fst (D.map w) g₁ = _
       rw [show πT ≫ pullback.fst (D.map w) g₁ = pullback.fst (c.π.app i) g₁ ≫ c.π.app a.left
-        from baseChangeTransition_fst _ _ _ (c.w a.hom) _]
+        from AlgebraicGeometry.baseChangeTransition_fst _ _ _ (c.w a.hom) _]
       rw [← Category.assoc, pullback.lift_fst, pullback.condition]
     · change θT ≫ πT ≫ pullback.snd (D.map w) g₁ = _
       rw [show πT ≫ pullback.snd (D.map w) g₁ = pullback.snd (c.π.app i) g₁
-        from baseChangeTransition_snd _ _ _ (c.w a.hom) _, pullback.lift_snd]
+        from AlgebraicGeometry.baseChangeTransition_snd _ _ _ (c.w a.hom) _, pullback.lift_snd]
   have L := (IsPullback.of_hasPullback pⱼ τ).paste_horiz sqσ
   have hζ : (pullback.fst pⱼ τ ≫ σ.hom) ≫ ρa = (pullback.snd pⱼ τ ≫ θT) ≫ πT := by
     rw [L.w, Category.assoc, hθT]
@@ -194,7 +194,7 @@ theorem exists_relativeCycles_baseChangeFamily_eq_of_pullbackInCycleClassImage {
     have e₃ : ζ ≫ pullback.snd (c.π.app i) q =
         pullback.fst pⱼ τ ≫ σ.hom ≫ pullback.snd (D.map w) q := by
       have e : πY ≫ pullback.snd (D.map w) q = pullback.snd (c.π.app i) q :=
-        baseChangeTransition_snd (D.map a.hom) (c.π.app i) (c.π.app a.left) (c.w a.hom)
+        AlgebraicGeometry.baseChangeTransition_snd (D.map a.hom) (c.π.app i) (c.π.app a.left) (c.w a.hom)
           (Over.mk q)
       rw [← e, ← Category.assoc, sqc.lift_fst, Category.assoc]
     calc Φ ≫ pullback.fst _ _ ≫ pullback.fst f₀ (c.π.app i₀)

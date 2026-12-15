@@ -53,15 +53,17 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8), exactness of `ε^*`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison as a named statement -/
 
@@ -77,7 +79,7 @@ abbrev SchemeSpaceIdealModuleComparison : Prop :=
   ∀ (V : BigFppfOver B S hS) (Z : ClosedSubspaces B S hS (yoneda.obj V)),
     Nonempty ((definingIdealSheaf B S hS (schemeSpace V) Z).toSheafOfModules ≅
       (representedAssociatedModule B S hS V (schemeSpace V).property).obj
-        (schemeSpaceIdeal B S hS V Z).unitSubmodule.toSheafOfModules)
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (schemeSpaceIdeal B S hS V Z)).toSheafOfModules)
 
 /-- The comparison of `AlgebraicGeometry.Space.SchemeSpaceIdealModuleComparison` read at one closed
 subspace, as a chosen isomorphism. -/
@@ -86,7 +88,7 @@ noncomputable def schemeSpaceIdealModuleComparisonIso
     (Z : ClosedSubspaces B S hS (yoneda.obj V)) :
     (definingIdealSheaf B S hS (schemeSpace V) Z).toSheafOfModules ≅
       (representedAssociatedModule B S hS V (schemeSpace V).property).obj
-        (schemeSpaceIdeal B S hS V Z).unitSubmodule.toSheafOfModules :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (schemeSpaceIdeal B S hS V Z)).toSheafOfModules :=
   (h V Z).some
 
 /-! ### The injectivity half -/
@@ -112,3 +114,4 @@ theorem mono_representedAssociatedModule_map (V : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

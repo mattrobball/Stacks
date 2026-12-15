@@ -40,7 +40,7 @@ theorem preimage_snd_le_preimage_fst {A B S : Scheme.{u}} (u : B ⟶ S) (v : A �
     {W : S.Opens} {T : A.Opens} (hWT : T ≤ v ⁻¹ᵁ W) :
     pullback.snd u v ⁻¹ᵁ T ≤ pullback.fst u v ⁻¹ᵁ (u ⁻¹ᵁ W) := by
   have h : pullback.fst u v ⁻¹ᵁ (u ⁻¹ᵁ W) = pullback.snd u v ⁻¹ᵁ (v ⁻¹ᵁ W) :=
-    congrArg (fun k : pullback u v ⟶ S ↦ k ⁻¹ᵁ W) pullback.condition
+    congrArg (fun k : Limits.pullback u v ⟶ S ↦ k ⁻¹ᵁ W) pullback.condition
   rw [h]
   intro x hx
   exact hWT hx
@@ -64,7 +64,7 @@ theorem affineChart_isPushout {A B S : Scheme.{u}} (u : B ⟶ S) (v : A ⟶ S) [
   have he := affinePullbackChart_eq u v hWT
   rw [Scheme.Hom.app_eq_appLE]
   refine (affinePullbackChart_isPushout u v hW hT hWT).of_iso (Iso.refl _) (Iso.refl _)
-    (Iso.refl _) ((pullback u v).presheaf.mapIso (eqToIso he.symm).op) ?_ ?_ ?_ ?_
+    (Iso.refl _) ((Limits.pullback u v).presheaf.mapIso (eqToIso he.symm).op) ?_ ?_ ?_ ?_
   all_goals simp
 
 omit [IsAffineHom f] in
@@ -198,7 +198,7 @@ theorem exists_targetChartRingEquiv (hi : IsThickening i) [IsAffineHom f]
     (hD' : s.toD'.comp e.toRingHom = (g.appLE W U hUW).hom)
     (heB : (MilnorPatching.RelativeModuleFibreProductSituation.toB (base := base)).comp
       e.toRingHom = ((pushout.inr i f).app W).hom) :
-    ∃ kD : s.D ≃+* Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U),
+    ∃ kD : s.D ≃+* Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U),
       (∀ d : Γ(V', U), kD (s.toD d) =
           (targetRestriction i f g).appLE U (targetRestriction i f g ⁻¹ᵁ U) le_rfl d) ∧
         (∀ x : Γ(Y, pushout.inr i f ⁻¹ᵁ W), kD (s.BtoD x) =
@@ -228,7 +228,7 @@ theorem exists_ambientChartRingEquiv (hi : IsThickening i) [IsAffineHom f]
     (hD' : s.toD'.comp e.toRingHom = (g.appLE W U hUW).hom)
     (heA' : (MilnorPatching.RelativeModuleFibreProductSituation.toA' (base := base)).comp
       e.toRingHom = ((pushout.inl i f).app W).hom) :
-    ∃ kC' : s.C' ≃+* Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U),
+    ∃ kC' : s.C' ≃+* Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U),
       (∀ d : Γ(V', U), kC' (s.toC' d) =
           (ambientRestriction i f g).appLE U (ambientRestriction i f g ⁻¹ᵁ U) le_rfl d) ∧
         (∀ x : Γ(X', pushout.inl i f ⁻¹ᵁ W), kC' (s.A'toC' x) =
@@ -277,7 +277,7 @@ theorem exists_commonChartRingEquiv (hi : IsThickening i) [IsAffineHom f]
     (hD' : s.toD'.comp e.toRingHom = (g.appLE W U hUW).hom)
     (heB : (MilnorPatching.RelativeModuleFibreProductSituation.toB (base := base)).comp
       e.toRingHom = ((pushout.inr i f).app W).hom) :
-    ∃ kC : s.C ≃+* Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U),
+    ∃ kC : s.C ≃+* Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U),
       (∀ d : Γ(V', U), kC (s.DtoC (s.toD d)) =
           (commonRestriction i f g).appLE U (commonRestriction i f g ⁻¹ᵁ U) le_rfl d) ∧
         (∀ x : Γ(X, (i ≫ pushout.inl i f) ⁻¹ᵁ W), kC (s.AtoC x) =
@@ -313,8 +313,8 @@ theorem chartRingEquiv_DtoC {W : (pushout i f).Opens} {U : V'.Opens} (hUW : U �
     {I : Ideal Γ(X', pushout.inl i f ⁻¹ᵁ W)}
     {base : RingFibreProduct.Situation (chartToBase i f W) (chartSurjection i f W) I}
     (s : MilnorPatching.RelativeModuleFibreProductSituation (D' := Γ(V', U)) base)
-    (kD : s.D ≃+* Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
-    (kC : s.C ≃+* Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
+    (kD : s.D ≃+* Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
+    (kC : s.C ≃+* Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
     (hkD1 : ∀ d : Γ(V', U), kD (s.toD d) =
       (targetRestriction i f g).appLE U (targetRestriction i f g ⁻¹ᵁ U) le_rfl d)
     (hkD2 : ∀ x : Γ(Y, pushout.inr i f ⁻¹ᵁ W), kD (s.BtoD x) =
@@ -358,7 +358,7 @@ theorem chartRingEquiv_DtoC {W : (pushout i f).Opens} {U : V'.Opens} (hUW : U �
           ((targetRestriction i f g).appLE U (targetRestriction i f g ⁻¹ᵁ U) le_rfl d) =
       (commonRestriction i f g).appLE U (commonRestriction i f g ⁻¹ᵁ U) le_rfl d := fun d ↦ by
     have h := congrArg (fun k : Γ(V', U) ⟶
-      Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U) ↦ k d) id1
+      Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U) ↦ k d) id1
     simpa only [CommRingCat.comp_apply] using h
   have id2' : ∀ x : Γ(Y, pushout.inr i f ⁻¹ᵁ W),
       ((commonToTarget i f g).appLE (targetRestriction i f g ⁻¹ᵁ U)
@@ -370,7 +370,7 @@ theorem chartRingEquiv_DtoC {W : (pushout i f).Opens} {U : V'.Opens} (hUW : U �
           (preimage_snd_le_preimage_fst (i ≫ pushout.inl i f) g hUW)
         (chartToBase i f W x) := fun x ↦ by
     have h := congrArg (fun k : Γ(Y, pushout.inr i f ⁻¹ᵁ W) ⟶
-      Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U) ↦ k x) id2
+      Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U) ↦ k x) id2
     simpa only [CommRingCat.comp_apply] using h
   intro z
   induction z using TensorProduct.inductionOn with
@@ -394,8 +394,8 @@ theorem chartRingEquiv_C'toC {W : (pushout i f).Opens} {U : V'.Opens} (hUW : U �
     {I : Ideal Γ(X', pushout.inl i f ⁻¹ᵁ W)}
     {base : RingFibreProduct.Situation (chartToBase i f W) (chartSurjection i f W) I}
     (s : MilnorPatching.RelativeModuleFibreProductSituation (D' := Γ(V', U)) base)
-    (kC' : s.C' ≃+* Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
-    (kC : s.C ≃+* Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
+    (kC' : s.C' ≃+* Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
+    (kC : s.C ≃+* Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
     (hkC'1 : ∀ d : Γ(V', U), kC' (s.toC' d) =
       (ambientRestriction i f g).appLE U (ambientRestriction i f g ⁻¹ᵁ U) le_rfl d)
     (hkC'2 : ∀ x : Γ(X', pushout.inl i f ⁻¹ᵁ W), kC' (s.A'toC' x) =
@@ -438,7 +438,7 @@ theorem chartRingEquiv_C'toC {W : (pushout i f).Opens} {U : V'.Opens} (hUW : U �
           ((ambientRestriction i f g).appLE U (ambientRestriction i f g ⁻¹ᵁ U) le_rfl d) =
       (commonRestriction i f g).appLE U (commonRestriction i f g ⁻¹ᵁ U) le_rfl d := fun d ↦ by
     have h := congrArg (fun k : Γ(V', U) ⟶
-      Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U) ↦ k d) id3
+      Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U) ↦ k d) id3
     simpa only [CommRingCat.comp_apply] using h
   have id4' : ∀ x : Γ(X', pushout.inl i f ⁻¹ᵁ W),
       ((commonToAmbient i f g).appLE (ambientRestriction i f g ⁻¹ᵁ U)
@@ -450,7 +450,7 @@ theorem chartRingEquiv_C'toC {W : (pushout i f).Opens} {U : V'.Opens} (hUW : U �
           (preimage_snd_le_preimage_fst (i ≫ pushout.inl i f) g hUW)
         (chartSurjection i f W x) := fun x ↦ by
     have h := congrArg (fun k : Γ(X', pushout.inl i f ⁻¹ᵁ W) ⟶
-      Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U) ↦ k x) id4
+      Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U) ↦ k x) id4
     simpa only [CommRingCat.comp_apply] using h
   intro z
   induction z using TensorProduct.inductionOn with

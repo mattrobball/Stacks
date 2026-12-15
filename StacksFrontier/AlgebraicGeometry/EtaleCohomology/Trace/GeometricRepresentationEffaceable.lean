@@ -28,38 +28,40 @@ This is the étale half of the proof of Tag 03VM ("both sides are universal δ-f
 * `AlgebraicGeometry.elementwiseEffaceable_geometricRepresentationCohomology_of_isAffine`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.EtaleCohomology Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.EtaleCohomology Stacks.GroupCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Sheafification of presheaves of `Λ`-modules on Mathlib's small étale site, pinned at
 `u + 1`. -/
 local instance (priority := 3000) etaleModules_hasSheafify_objectUniverse_effaceable (Λ : Type)
-    [Ring Λ] (Y : Scheme.{u}) : HasSheafify Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
+    [Ring Λ] (Y : AlgebraicGeometry.Scheme.{u}) : HasSheafify Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
   etaleModules_hasSheafify.{u, 0} Λ Y
 
 /-- Enough injectives for sheaves of `Λ`-modules on Mathlib's small étale site, pinned at
 `u + 1`. -/
 local instance (priority := 3000) etaleModules_enoughInjectives_objectUniverse_effaceable
-    (Λ : Type) [Ring Λ] (Y : Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
+    (Λ : Type) [Ring Λ] (Y : AlgebraicGeometry.Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
-  (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u)
+  (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u)
   [Field K] [Algebra k K]
 
 /-- **The effacement hypothesis on an affine curve**: in degree two `H²(X_K, ℱ_ρ) = 0`. -/
 theorem exists_unit_map_eq_zero_of_eq_two_of_isAffine (hcurve : IsCurve k f) [IsAlgClosed K]
-    [IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
+    [AlgebraicGeometry.IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
     (ξ : ((etaleModuleGlobalSections.{u, 0} Λ
         (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)).rightDerived (1 + 1)).obj
           ((geometricRepresentationSheaf B X x Λ f K).obj M)) :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X.obj) (_ : IsFinite π) (_ : Etale π) (_ : Surjective π),
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ X.obj) (_ : AlgebraicGeometry.IsFinite π) (_ : AlgebraicGeometry.Etale π) (_ : AlgebraicGeometry.Surjective π),
       ((etaleModuleGlobalSections.{u, 0} Λ
         (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)).rightDerived (1 + 1)).map
         ((etaleModuleInverseImage.{u, 0} Λ
@@ -77,7 +79,7 @@ theorem exists_unit_map_eq_zero_of_eq_two_of_isAffine (hcurve : IsCurve k f) [Is
 theorem elementwiseEffaceable_geometricRepresentationCohomology_of_isAffine [CompactSpace X.obj]
     [QuasiSeparatedSpace X.obj] (hcurve : IsCurve k f) [Algebra.IsAlgebraic k K] [IsAlgClosed K]
     [ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
-    [IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)] :
+    [AlgebraicGeometry.IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)] :
     (geometricRepresentationCohomology.{u, 0} B X x Λ f K).ElementwiseEffaceable := by
   refine elementwiseEffaceable_geometricRepresentationCohomology_of_forall_exists_unit B X x Λ f K
     fun M n ξ => ?_
@@ -93,8 +95,8 @@ theorem elementwiseEffaceable_geometricRepresentationCohomology_of_genus [Compac
     [ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
     (hK : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
     [IsCurve K (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
-    [Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
-    [IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
+    [AlgebraicGeometry.Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
+    [AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
     (hg : 1 ≤ genus (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)))
     (hΛ : IsUnit ((Nat.card Λ : ℕ) : K)) :
     (geometricRepresentationCohomology.{u, 0} B X x Λ f K).ElementwiseEffaceable := by
@@ -119,3 +121,4 @@ theorem elementwiseEffaceable_geometricRepresentationCohomology_of_genus [Compac
 end AlgebraicGeometry
 
 end
+end Stacks

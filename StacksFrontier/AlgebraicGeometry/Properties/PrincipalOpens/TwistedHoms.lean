@@ -122,18 +122,18 @@ variable {X : Scheme.{u}}
 `Stacks.SheafOfModules.TensorStalkRingedSpace` packaging of the structure sheaf. This is the
 identity: both spellings of the structure sheaf are
 `(sheafCompose _ (forget₂ CommRingCat RingCat)).obj X.sheaf`. -/
-abbrev toRingedSpaceSheaf (M : X.Modules) :
-    _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace) := M
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf (M : X.Modules) :
+    _root_.SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace) := M
 
-variable (L : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
+variable (L : _root_.SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
   [hLinv : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L]
+    (Stacks.structureSheafRing X.toRingedSpace).property L]
 
 /-- An invertible module in the sense of `Stacks.SheafOfModules.IsInvertible` is invertible in
 the sense of `AlgebraicGeometry.SheafOfModules.IsInvertible`. -/
-local instance algebraicGeometryIsInvertible_of_isInvertible :
-    AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L :=
+local instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.algebraicGeometryIsInvertible_of_isInvertible :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L :=
   (Stacks.InvertibleLocallyFree.stacksIsInvertible_iff_isInvertible _ _ L).mp hLinv
 
 local notation "Lpow[" n "]" => tensorPowerModule' L ((n : ℕ) : ℤ)
@@ -141,14 +141,14 @@ local notation "Lpow[" n "]" => tensorPowerModule' L ((n : ℕ) : ℤ)
 /-- If the section `s` of `L^{⊗ n}` is the multiple `a • g` of a frame `g` over `U`, and the
 power `a ^ e` annihilates the morphism `α` over every open inside `U`, then `α ⊗ s ^ e` vanishes
 over every open inside `U`. -/
-theorem moduleMulOver_app_eq_zero_of_generator {n : ℕ} (s : Lpow[n].sections)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.moduleMulOver_app_eq_zero_of_generator {n : ℕ} (s : Lpow[n].sections)
     (F G : X.Modules) (α : F ⟶ G) {U : X.Opens}
     (g : GeneratorSections X.toRingedSpace Lpow[n] U) (a : Γ(X, U))
     (ha : s.eval (op U) = a • g.val) (e : ℕ)
     (he : ∀ (V : X.Opens) (hV : V ≤ U) (x : Γ(F, V)),
       X.presheaf.map (homOfLE hV).op a ^ e • α.app V x = 0)
     (V : X.Opens) (hV : V ≤ U) (x : Γ(F, V)) :
-    moduleMulOver L (toRingedSpaceSheaf G) (n * e) V (α.app V x)
+    moduleMulOver L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * e) V (α.app V x)
       ((sectionPow' L s e).eval (op V)) = 0 := by
   set c := X.presheaf.map (homOfLE hV).op a with hc
   set q := sectionPowOver L (op V) (Lpow[n].val.map (homOfLE hV).op g.val) e with hq
@@ -160,20 +160,20 @@ theorem moduleMulOver_app_eq_zero_of_generator {n : ℕ} (s : Lpow[n].sections)
   have h3 : sectionPowOver L (op V) (s.eval (op V)) e = c ^ e • q :=
     (congrArg (fun z => sectionPowOver L (op V) z e) h2).trans
       (sectionPowOver_smul L (op V) c _ e)
-  have hz : (c ^ e • α.app V x : (toRingedSpaceSheaf G).val.obj (op V)) = 0 := he V hV x
-  refine ((congrArg (fun z => moduleMulOver L (toRingedSpaceSheaf G) (n * e) V (α.app V x) z)
+  have hz : (c ^ e • α.app V x : (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G).val.obj (op V)) = 0 := he V hV x
+  refine ((congrArg (fun z => moduleMulOver L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * e) V (α.app V x) z)
     ((eval_sectionPow' L s (op V) e).trans h3)).trans ?_)
-  refine (moduleMulOver_smul_right L (toRingedSpaceSheaf G) (n * e) V (c ^ e)
+  refine (moduleMulOver_smul_right L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * e) V (c ^ e)
     (α.app V x) q).trans ?_
-  refine (moduleMulOver_smul_left L (toRingedSpaceSheaf G) (n * e) V (c ^ e)
+  refine (moduleMulOver_smul_left L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * e) V (c ^ e)
     (α.app V x) q).symm.trans ?_
-  exact (congrArg (fun z => moduleMulOver L (toRingedSpaceSheaf G) (n * e) V z q) hz).trans
-    (moduleMulOver_zero_left L (toRingedSpaceSheaf G) (n * e) V q)
+  exact (congrArg (fun z => moduleMulOver L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * e) V z q) hz).trans
+    (moduleMulOver_zero_left L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * e) V q)
 
 /-- On a quasi-compact open `U` over which `L^{⊗ n}` has a frame `g`, a morphism of quasi-coherent
 modules with source of finite type vanishing on the nonvanishing open of `s` is annihilated by one
 power of the coefficient of `s` in the frame. -/
-theorem exists_pow_smul_app_eq_zero_of_generator {n : ℕ} (s : Lpow[n].sections)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_app_eq_zero_of_generator {n : ℕ} (s : Lpow[n].sections)
     (F G : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent] (α : F ⟶ G)
     (hα : ∀ V ≤ nonvanishingOpen (X := X.toRingedSpace) Lpow[n] s, ∀ x : Γ(F, V),
       α.app V x = 0)
@@ -187,15 +187,15 @@ theorem exists_pow_smul_app_eq_zero_of_generator {n : ℕ} (s : Lpow[n].sections
   obtain ⟨a, ha⟩ := hbij.surjective (s.eval (op U))
   have ha' : s.eval (op U) = a • g.val := ha.symm
   have hbasic : X.basicOpen a = nonvanishingOpen (X := X.toRingedSpace) Lpow[n] s ⊓ U :=
-    basicOpen_eq_inf_nonvanishingOpen_of_generator L s g a ha'
+    Stacks.AlgebraicGeometry.Scheme.Modules.basicOpen_eq_inf_nonvanishingOpen_of_generator L s g a ha'
   have hvanish : ∀ V ≤ X.basicOpen a, ∀ x : Γ(F, V), α.app V x = 0 :=
     fun V hVa x => hα V (hVa.trans (hbasic.le.trans inf_le_left)) x
-  obtain ⟨e, he⟩ := exists_pow_smul_app_eq_zero_of_isCompact F G α hU a hvanish
+  obtain ⟨e, he⟩ := Stacks.AlgebraicGeometry.exists_pow_smul_app_eq_zero_of_isCompact F G α hU a hvanish
   exact ⟨a, e, ha', he⟩
 
 /-- A section of an `𝒪_X`-module over an open which vanishes on an open cover of that open
 vanishes. -/
-private theorem eq_zero_of_restrict_eq_zero (M : X.Modules) {ι : Type*} (W : ι → X.Opens)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.eq_zero_of_restrict_eq_zero (M : X.Modules) {ι : Type*} (W : ι → X.Opens)
     (V : X.Opens) (hle : ∀ i, W i ≤ V) (hcov : V ≤ ⨆ i, W i) (z : Γ(M, V))
     (h : ∀ i, M.presheaf.map (homOfLE (hle i)).op z = 0) : z = 0 :=
   TopCat.Sheaf.eq_of_locally_eq' (⟨M.presheaf, M.isSheaf⟩ : TopCat.Sheaf Ab X) W V
@@ -205,12 +205,12 @@ private theorem eq_zero_of_restrict_eq_zero (M : X.Modules) {ι : Type*} (W : ι
 section of `L^{⊗ n}`. A morphism `α : ℱ ⟶ 𝒢` of quasi-coherent `𝒪_X`-modules with `ℱ` of finite
 type which vanishes on the open where `s` does not vanish satisfies `α ⊗ s ^ e = 0` for a single
 exponent `e`. -/
-theorem exists_forall_moduleMulOver_app_eq_zero [CompactSpace X] {n : ℕ} (s : Lpow[n].sections)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_forall_moduleMulOver_app_eq_zero [CompactSpace X] {n : ℕ} (s : Lpow[n].sections)
     (F G : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent] (α : F ⟶ G)
     (hα : ∀ V ≤ nonvanishingOpen (X := X.toRingedSpace) Lpow[n] s, ∀ x : Γ(F, V),
       α.app V x = 0) :
     ∃ e : ℕ, ∀ (V : X.Opens) (x : Γ(F, V)),
-      moduleMulOver L (toRingedSpaceSheaf G) (n * e) V (α.app V x)
+      moduleMulOver L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * e) V (α.app V x)
         ((sectionPow' L s e).eval (op V)) = 0 := by
   classical
   have hcov : ∀ y : X, ∃ V : X.Opens, y ∈ V ∧ IsCompact (V : Set X) ∧
@@ -225,17 +225,17 @@ theorem exists_forall_moduleMulOver_app_eq_zero [CompactSpace X] {n : ℕ} (s : 
       s.eval (op (V y)) = a • (tensorPowerGenerator L (hVgen y).some n).val ∧
       ∀ (W : X.Opens) (hW : W ≤ V y) (x : Γ(F, W)),
         X.presheaf.map (homOfLE hW).op a ^ e • α.app W x = 0 :=
-    fun y => exists_pow_smul_app_eq_zero_of_generator L s F G α hα (hVc y)
+    fun y => Stacks.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_app_eq_zero_of_generator L s F G α hα (hVc y)
       (tensorPowerGenerator L (hVgen y).some n)
   choose aa ee haa hee using hAE
   obtain ⟨σ, hσ⟩ := (CompactSpace.isCompact_univ (X := X)).elim_finite_subcover
     (fun y : X => (V y : Set X)) (fun y => (V y).isOpen)
     (fun z _ => Set.mem_iUnion.2 ⟨z, hyV z⟩)
   refine ⟨σ.sup ee, fun W x => ?_⟩
-  refine eq_zero_of_restrict_eq_zero
+  refine Stacks.AlgebraicGeometry.Scheme.Modules.eq_zero_of_restrict_eq_zero
     (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
-        (toRingedSpaceSheaf G)).obj Lpow[n * σ.sup ee])
+        (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G)).obj Lpow[n * σ.sup ee])
     (fun i : (σ : Set X) => W ⊓ V i.val) W (fun _ => inf_le_left) ?_ _ ?_
   · intro z hzW
     obtain ⟨y, hyσ, hzy⟩ : ∃ y ∈ σ, z ∈ V y := by
@@ -250,10 +250,10 @@ theorem exists_forall_moduleMulOver_app_eq_zero [CompactSpace X] {n : ℕ} (s : 
       intro W' hW' y
       have hle : ee i.val ≤ σ.sup ee := Finset.le_sup i.property
       rw [← Nat.sub_add_cancel hle, pow_add, mul_smul, hee i.val W' hW' y, smul_zero]
-    have hzero := moduleMulOver_app_eq_zero_of_generator L s F G α
+    have hzero := Stacks.AlgebraicGeometry.Scheme.Modules.moduleMulOver_app_eq_zero_of_generator L s F G α
       (tensorPowerGenerator L (hVgen i.val).some n) (aa i.val) (haa i.val) (σ.sup ee) hbump
       (W ⊓ V i.val) h1 (F.presheaf.map (homOfLE h2).op x)
-    have hnat : (toRingedSpaceSheaf G).val.map (homOfLE h2).op (α.app W x)
+    have hnat : (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G).val.map (homOfLE h2).op (α.app W x)
         = α.app (W ⊓ V i.val) (F.presheaf.map (homOfLE h2).op x) :=
       (app_naturality α h2 x).symm
     have hsec : Lpow[n * σ.sup ee].val.map (homOfLE h2).op
@@ -262,30 +262,30 @@ theorem exists_forall_moduleMulOver_app_eq_zero [CompactSpace X] {n : ℕ} (s : 
       PresheafOfModules.sections_property (sectionPow' L s (σ.sup ee)) (homOfLE h2).op
     change (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
-        (toRingedSpaceSheaf G)).obj Lpow[n * σ.sup ee]).val.map (homOfLE h2).op
-      (moduleMulOver L (toRingedSpaceSheaf G) (n * σ.sup ee) W (α.app W x)
+        (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G)).obj Lpow[n * σ.sup ee]).val.map (homOfLE h2).op
+      (moduleMulOver L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * σ.sup ee) W (α.app W x)
         ((sectionPow' L s (σ.sup ee)).eval (op W))) = 0
-    refine (moduleMulOver_restrict L (toRingedSpaceSheaf G) (n * σ.sup ee) h2
+    refine (moduleMulOver_restrict L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * σ.sup ee) h2
       (α.app W x) ((sectionPow' L s (σ.sup ee)).eval (op W))).trans ?_
     refine Eq.trans ?_ hzero
-    exact congrArg₂ (fun u v => moduleMulOver L (toRingedSpaceSheaf G) (n * σ.sup ee)
+    exact congrArg₂ (fun u v => moduleMulOver L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (n * σ.sup ee)
       (W ⊓ V i.val) u v) hnat hsec
 
 /-- A global section of `L`, read as a global section of the first tensor power `L^{⊗ 1}`. -/
-def sectionOfPowerOne (s : L.sections) : Lpow[1].sections :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.sectionOfPowerOne (s : L.sections) : Lpow[1].sections :=
   _root_.SheafOfModules.sectionsMap (tensorPowerOneIso _ _ L).symm.hom s
 
 /-- Let `L` be an invertible `𝒪_X`-module on a quasi-compact scheme `X` and let `s ∈ Γ(X, L)`. A
 morphism `α : ℱ ⟶ 𝒢` of quasi-coherent `𝒪_X`-modules with `ℱ` of finite type which vanishes on
 `X_s` satisfies `α ⊗ s ^ e = 0` for a single exponent `e`. -/
-theorem exists_forall_moduleMulOver_app_eq_zero_of_sections [CompactSpace X] (s : L.sections)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_forall_moduleMulOver_app_eq_zero_of_sections [CompactSpace X] (s : L.sections)
     (F G : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent] (α : F ⟶ G)
     (hα : ∀ V ≤ nonvanishingOpen (X := X.toRingedSpace) L s, ∀ x : Γ(F, V), α.app V x = 0) :
     ∃ e : ℕ, ∀ (V : X.Opens) (x : Γ(F, V)),
-      moduleMulOver L (toRingedSpaceSheaf G) (1 * e) V (α.app V x)
-        ((sectionPow' L (sectionOfPowerOne L s) e).eval (op V)) = 0 := by
-  refine exists_forall_moduleMulOver_app_eq_zero L (sectionOfPowerOne L s) F G α ?_
-  have hnv : nonvanishingOpen (X := X.toRingedSpace) Lpow[1] (sectionOfPowerOne L s)
+      moduleMulOver L (Stacks.AlgebraicGeometry.Scheme.Modules.toRingedSpaceSheaf G) (1 * e) V (α.app V x)
+        ((sectionPow' L (Stacks.AlgebraicGeometry.Scheme.Modules.sectionOfPowerOne L s) e).eval (op V)) = 0 := by
+  refine Stacks.AlgebraicGeometry.Scheme.Modules.exists_forall_moduleMulOver_app_eq_zero L (Stacks.AlgebraicGeometry.Scheme.Modules.sectionOfPowerOne L s) F G α ?_
+  have hnv : nonvanishingOpen (X := X.toRingedSpace) Lpow[1] (Stacks.AlgebraicGeometry.Scheme.Modules.sectionOfPowerOne L s)
       = nonvanishingOpen (X := X.toRingedSpace) L s :=
     nonvanishingOpen_sectionsMap (tensorPowerOneIso _ _ L).symm s
   exact fun V hV x => hα V (hnv ▸ hV) x

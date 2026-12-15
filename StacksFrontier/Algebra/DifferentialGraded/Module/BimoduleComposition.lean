@@ -123,9 +123,10 @@ module universes as the differential graded category is.
   telescopes [Tag 0FQL](https://stacks.math.columbia.edu/tag/0FQL).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 namespace DifferentialGradedModule
 
@@ -546,3 +547,4 @@ end DifferentialGraded.Bimodule
 
 end
 
+end Stacks

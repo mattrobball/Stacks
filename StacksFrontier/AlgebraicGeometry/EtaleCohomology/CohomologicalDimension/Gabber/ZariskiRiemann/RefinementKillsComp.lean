@@ -59,7 +59,7 @@ theorem comp_etaleAbelianInverseImageRightDerivedDirectImageBaseChange_eq_zero_i
     c ≫ etaleAbelianInverseImageRightDerivedDirectImageBaseChange f g g' f' h F q = 0 ↔
       c ≫ (etaleAbelianInverseImage.{u, 0} g).map
           (etaleAbelianRightDerivedDirectImageIsoHomology.{0, u} f q F).hom ≫
-        ((etaleAbelianInverseImage.{u, 0} g).mapDerivedCategoryHomologyIso q).inv.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, 0} g) q)).inv.app
           ((etaleAbelianDerivedDirectImage.{u, 0} f).obj
             ((DerivedCategory.singleFunctor
               (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj F)) ≫
@@ -71,7 +71,7 @@ theorem comp_etaleAbelianInverseImageRightDerivedDirectImageBaseChange_eq_zero_i
   have e : c ≫ etaleAbelianInverseImageRightDerivedDirectImageBaseChange f g g' f' h F q =
       (c ≫ (etaleAbelianInverseImage.{u, 0} g).map
           (etaleAbelianRightDerivedDirectImageIsoHomology.{0, u} f q F).hom ≫
-        ((etaleAbelianInverseImage.{u, 0} g).mapDerivedCategoryHomologyIso q).inv.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, 0} g) q)).inv.app
           ((etaleAbelianDerivedDirectImage.{u, 0} f).obj
             ((DerivedCategory.singleFunctor
               (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj F)) ≫
@@ -105,7 +105,7 @@ variable {B : Type u} [CommRing B] [IsDomain B]
 `Φ.map ι ≫ Φ.map ρ ≫ y ≫ z = 0`, `hinv ≫ c = ε.app x₂ ≫ G.map y ≫ uinv` and
 `uinv ≫ w = G.map z ≫ vinv` for a natural transformation `ε : A ⟶ Φ ⋙ G`, then
 `A.map ι ≫ A.map ρ ≫ hinv ≫ c ≫ w ≫ r₁ ≫ r₂ = 0`. -/
-private theorem kills_chase {C C' C'' : Type*} [Category* C] [Category* C'] [Preadditive C']
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.kills_chase {C C' C'' : Type*} [Category* C] [Category* C'] [Preadditive C']
     [Category* C''] [Preadditive C''] (A : C ⥤ C'') (Φ : C ⥤ C') (G : C' ⥤ C'')
     [G.PreservesZeroMorphisms] (ε : A ⟶ Φ ⋙ G)
     {x₀ x₁ x₂ : C} (ι : x₀ ⟶ x₁) (ρ : x₁ ⟶ x₂)
@@ -126,12 +126,12 @@ private theorem kills_chase {C C' C'' : Type*} [Category* C] [Category* C'] [Pre
 
 /-- **Killing is stable under further refinement.** If a refinement `π : Y' ⟶ Y` of proper models
 kills `ι : K ⟶ R^q j_* F`, so does every composite `Y'' ⟶ Y' ⟶ Y`. -/
-theorem killsStableUnderRefinement : KillsStableUnderRefinement B := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.killsStableUnderRefinement : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.KillsStableUnderRefinement B := by
   intro M'' M' M ψ φ F q K ι hφ
   have sq₁ : 𝟙 _ ≫ M.j = M'.j ≫ φ.π := by rw [Category.id_comp, φ.fac]
   have sq₂ : 𝟙 _ ≫ M'.j = M''.j ≫ ψ.π := by rw [Category.id_comp, ψ.fac]
   have hyp : 𝟙 _ ≫ M.j = M''.j ≫ (ψ.comp φ).π := by rw [Category.id_comp, (ψ.comp φ).fac]
-  rw [ProperModel.Refinement.Kills,
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.Kills,
     comp_etaleAbelianInverseImageRightDerivedDirectImageBaseChange_eq_zero_iff] at hφ ⊢
   rw [etaleAbelianDerivedBaseChange_comp_app.{u, 0} φ.π M.j M'.j (𝟙 _) ψ.π M''.j (𝟙 _) sq₁ sq₂
     (ψ.comp φ).π rfl (𝟙 _) (Category.comp_id _).symm hyp,
@@ -141,12 +141,12 @@ theorem killsStableUnderRefinement : KillsStableUnderRefinement B := by
     ((etaleAbelianDerivedDirectImage.{u, 0} M.j).obj
       ((DerivedCategory.singleFunctor
         (Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj F))
-  have hw := (((etaleAbelianInverseImage.{u, 0} ψ.π).mapDerivedCategoryHomologyIso q).inv.naturality
+  have hw := (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, 0} ψ.π) q)).inv.naturality
     ((etaleAbelianDerivedBaseChange.{u, 0} M.j φ.π (𝟙 _) M'.j sq₁).app
       ((DerivedCategory.singleFunctor
         (Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj
           F))).symm
-  exact kills_chase (etaleAbelianInverseImage.{u, 0} (ψ.comp φ).π)
+  exact Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.kills_chase (etaleAbelianInverseImage.{u, 0} (ψ.comp φ).π)
     (etaleAbelianInverseImage.{u, 0} φ.π) (etaleAbelianInverseImage.{u, 0} ψ.π)
     (etaleAbelianInverseImageCompIso'.{u, 0} ψ.π φ.π (ψ.comp φ).π rfl).hom ι
     (etaleAbelianRightDerivedDirectImageIsoHomology.{0, u} M.j q F).hom _ _ hφ _ _ _ hcoh _ _ hw

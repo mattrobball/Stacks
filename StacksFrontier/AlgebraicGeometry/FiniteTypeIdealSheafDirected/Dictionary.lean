@@ -75,12 +75,12 @@ variable {X : Scheme.{u}}
 sheaf.** Over an affine open the sections of `I.unitSubmodule` are the ideal `I.ideal U`, which
 is finitely generated, hence finite as a module; finite type of a quasi-coherent sheaf of
 modules is detected by its sections over the affine opens. -/
-theorem isFiniteType_unitSubmodule (I : X.IdealSheafData) (hI : I.IsFiniteType) :
-    I.unitSubmodule.toSheafOfModules.IsFiniteType := by
+theorem isFiniteType_unitSubmodule (I : X.IdealSheafData) (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) :
+    (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules.IsFiniteType := by
   refine Stacks.AlgebraicGeometry.FiniteTypeBridge.isFiniteType_of_finite_sections _
     fun V ↦ (Module.Finite.iff_fg
-      (N := I.unitSubmodule.toSubmodule.obj (op V.val))).mpr ?_
-  rw [I.unitSubmodule_obj_affine V]
+      (N := (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSubmodule.obj (op V.val))).mpr ?_
+  rw [(AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine I V)]
   exact hI V
 
 /-- The sections of a quasi-coherent sheaf of modules of finite type over an affine open are a
@@ -98,15 +98,15 @@ private lemma moduleFinite_sections_affine (M : X.Modules) [M.IsQuasicoherent] [
 type then its sections over every affine open are a finite module, and they are the ideal
 `I.ideal U`. -/
 theorem isFiniteType_of_isFiniteType_unitSubmodule (I : X.IdealSheafData)
-    [I.unitSubmodule.toSheafOfModules.IsFiniteType] : I.IsFiniteType := fun V ↦ by
-  have hsub : (I.unitSubmodule.toSubmodule.obj (op V.val)).FG :=
-    Module.Finite.iff_fg.mp (moduleFinite_sections_affine I.unitSubmodule.toSheafOfModules V)
-  rwa [I.unitSubmodule_obj_affine V] at hsub
+    [(AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules.IsFiniteType] : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) := fun V ↦ by
+  have hsub : ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSubmodule.obj (op V.val)).FG :=
+    Module.Finite.iff_fg.mp (moduleFinite_sections_affine (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules V)
+  rwa [(AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine I V)] at hsub
 
 /-- **The dictionary between the two finite type conditions on a quasi-coherent sheaf of
 ideals.** -/
 theorem isFiniteType_unitSubmodule_iff (I : X.IdealSheafData) :
-    I.unitSubmodule.toSheafOfModules.IsFiniteType ↔ I.IsFiniteType :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules.IsFiniteType ↔ (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) :=
   ⟨fun h ↦ have := h; isFiniteType_of_isFiniteType_unitSubmodule I,
     isFiniteType_unitSubmodule I⟩
 

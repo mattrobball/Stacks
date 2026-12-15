@@ -19,11 +19,13 @@ Both sides are compared as `TopologicalSpace.generateFrom` of the same family of
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v u w
 
 namespace TopCat
+open scoped _root_.TopCat
 
 /-- **Stacks 0A2Q.** Let `J` be a cofiltered category, let `F : J ⥤ TopCat` be a diagram of
 topological spaces, and let `c` be a cone on `F`. Assume:
@@ -41,7 +43,7 @@ theorem isLimit_of_basis_of_preimages
     (hBasis : IsTopologicalBasis
       {U : Set c.pt | ∃ (j : J) (V : Set (F.obj j)), IsOpen V ∧ U = c.π.app j ⁻¹' V}) :
     Nonempty (IsLimit c) := by
-  rw [nonempty_isLimit_iff_eq_induced c hForget]
+  rw [_root_.TopCat.nonempty_isLimit_iff_eq_induced c hForget]
   -- It suffices to show `c.pt.str = ⨅ j, induced (c.π.app j) (F.obj j).str`; both sides are
   -- `generateFrom` of the family of preimages of opens.
   have hgen_basis : c.pt.str =
@@ -77,3 +79,4 @@ theorem isLimit_of_basis_of_preimages
   rw [hgen_basis, hiInf_gen]
 
 end TopCat
+end Stacks

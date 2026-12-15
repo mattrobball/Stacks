@@ -54,18 +54,18 @@ variable {X S : Scheme.{u}} (sX : X ⟶ S) [Smooth sX] {d : ℕ}
 
 /-- A point of a part `X_e` of a smooth morphism of constant relative dimension `d` forces
 `e = d`: the part is then of relative dimension both `e` and `d`, with a nonempty fibre. -/
-theorem eq_of_mem_dimPart (h : RelativeDimension sX d) {e : ℕ} {x : X} (hx : x ∈ dimPart sX e) :
+theorem eq_of_mem_dimPart (h : AlgebraicGeometry.RelativeDimension sX d) {e : ℕ} {x : X} (hx : x ∈ dimPart sX e) :
     e = d := by
   let y : (dimPart sX e).toScheme := ⟨x, hx⟩
-  have hd : RelativeDimension (partBase sX e) d :=
-    RelativeDimension.comp_isOpenImmersion (dimPart sX e).ι sX h
+  have hd : AlgebraicGeometry.RelativeDimension (partBase sX e) d :=
+    AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion (dimPart sX e).ι sX h
   have hy := ((relativeDimension_partBase sX e) _ ⟨(partBase sX e).asFiber y⟩).2.symm.trans
     (hd _ ⟨(partBase sX e).asFiber y⟩).2
   exact_mod_cast hy
 
 /-- For a smooth morphism of constant relative dimension `d`, the part of dimension `d` is
 everything. -/
-theorem dimPart_self_eq_top (h : RelativeDimension sX d) : dimPart sX d = ⊤ := by
+theorem dimPart_self_eq_top (h : AlgebraicGeometry.RelativeDimension sX d) : dimPart sX d = ⊤ := by
   ext x
   simp only [TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
   obtain ⟨e, he⟩ := (isClopenDecomposition_dimPart sX).exists_mem x
@@ -73,13 +73,13 @@ theorem dimPart_self_eq_top (h : RelativeDimension sX d) : dimPart sX d = ⊤ :=
 
 /-- For a smooth morphism of constant relative dimension `d`, the parts of other dimensions are
 empty schemes. -/
-theorem isEmpty_dimPart_of_ne (h : RelativeDimension sX d) {e : ℕ} (he : e ≠ d) :
+theorem isEmpty_dimPart_of_ne (h : AlgebraicGeometry.RelativeDimension sX d) {e : ℕ} (he : e ≠ d) :
     IsEmpty (dimPart sX e).toScheme :=
   ⟨fun y ↦ he (eq_of_mem_dimPart sX h y.property)⟩
 
 /-- For a smooth morphism of constant relative dimension `d`, the inclusion of the part of
 dimension `d` is an isomorphism. -/
-theorem isIso_dimPart_self_ι (h : RelativeDimension sX d) : IsIso (dimPart sX d).ι := by
+theorem isIso_dimPart_self_ι (h : AlgebraicGeometry.RelativeDimension sX d) : IsIso (dimPart sX d).ι := by
   apply isIso_of_isOpenImmersion_of_opensRange_eq_top
   rw [Scheme.Opens.opensRange_ι, dimPart_self_eq_top sX h]
 
@@ -95,7 +95,7 @@ variable (k : Type u) [Field k] {X Y : Scheme.{u}}
 
 /-- The summands of `Corrʳ(X, Y)` other than the one of index `(d, e)` vanish for `X` of constant
 relative dimension `d`: their source part is empty. -/
-theorem subsingleton_corr_summand_of_ne (hX : RelativeDimension sX d) (r : ℤ) {d' : ℕ}
+theorem subsingleton_corr_summand_of_ne (hX : AlgebraicGeometry.RelativeDimension sX d) (r : ℤ) {d' : ℕ}
     (hd' : d' ≠ d) :
     Subsingleton (DirectSum ℕ fun e' ↦
       Correspondence (fieldChowSituation k) (partBase sX d') (partBase sY e') e' r) := by
@@ -111,7 +111,7 @@ the rational Chow group of the product in dimension `e - r`,
 `Corrʳ(X, Y) = CH_{e-r}(X × Y) ⊗ ℚ = CH^{d+r}(X × Y) ⊗ ℚ`: only the summand `(d, e)` of
 `⊕_{d', e'} CH_{e'-r}(X_{d'} × Y_{e'}) ⊗ ℚ` is nonzero, and its parts are `X` and `Y`
 themselves. -/
-def corrEquivCorrespondence (hX : RelativeDimension sX d) (hY : RelativeDimension sY e)
+def corrEquivCorrespondence (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e)
     (r : ℤ) : Corr k sX sY r ≃ₗ[ℚ] Correspondence (fieldChowSituation k) sX sY e r :=
   haveI := isIso_dimPart_self_ι sX hX
   haveI := isIso_dimPart_self_ι sY hY
@@ -124,8 +124,8 @@ def corrEquivCorrespondence (hX : RelativeDimension sX d) (hY : RelativeDimensio
 
 /-- On the surviving summand the isomorphism `Corrʳ(X, Y) ≃ CH_{e-r}(X × Y) ⊗ ℚ` is the transport
 along the inclusions of the parts. -/
-theorem corrEquivCorrespondence_lof_lof (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (r : ℤ)
+theorem corrEquivCorrespondence_lof_lof (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (r : ℤ)
     (c : Correspondence (fieldChowSituation k) (partBase sX d) (partBase sY e) e r) :
     haveI := isIso_dimPart_self_ι sX hX
     haveI := isIso_dimPart_self_ι sY hY
@@ -140,8 +140,8 @@ theorem corrEquivCorrespondence_lof_lof (hX : RelativeDimension sX d)
 
 /-- The inverse of `Corrʳ(X, Y) ≃ CH_{e-r}(X × Y) ⊗ ℚ` puts a class, transported back to the
 parts, in the summand `(d, e)`. -/
-theorem corrEquivCorrespondence_symm_apply (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (r : ℤ) (c : Correspondence (fieldChowSituation k) sX sY e r) :
+theorem corrEquivCorrespondence_symm_apply (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (r : ℤ) (c : Correspondence (fieldChowSituation k) sX sY e r) :
     haveI := isIso_dimPart_self_ι sX hX
     haveI := isIso_dimPart_self_ι sY hY
     (corrEquivCorrespondence k sX sY hX hY r).symm c =
@@ -161,8 +161,8 @@ classes (for instance the canonical one, `Stacks.WeilCohomology.canonicalDiagona
 the composition `c' ∘ c = pr₁₃,*(pr₁₂^* c · pr₂₃^* c')` on the products themselves. -/
 theorem corrEquivCorrespondence_comp (Δ : DiagonalClassFamily k) (hΔ : Δ.IsoInvariant)
     {Z : Scheme.{u}} (sZ : Z ⟶ (fieldChowSituation k).S) [Smooth sZ] [IsSeparated sZ]
-    [IsProper sY] {f : ℕ} (hX : RelativeDimension sX d) (hY : RelativeDimension sY e)
-    (hZ : RelativeDimension sZ f) (r s : ℤ) (a : Corr k sX sY r) (b : Corr k sY sZ s) :
+    [IsProper sY] {f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e)
+    (hZ : AlgebraicGeometry.RelativeDimension sZ f) (r s : ℤ) (a : Corr k sX sY r) (b : Corr k sY sZ s) :
     corrEquivCorrespondence k sX sZ hX hZ (r + s) (comp k sX sY sZ Δ r s a b) =
       composition k sX sY sZ Δ hX hY hZ r s (corrEquivCorrespondence k sX sY hX hY r a)
         (corrEquivCorrespondence k sY sZ hY hZ s b) := by

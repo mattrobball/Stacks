@@ -42,29 +42,29 @@ namespace Stacks.Cube
 `L` to the open subscheme `V` is trivial, there is a section `a` of `L` over `V` by which
 multiplication is bijective on the sections over every open contained in `V`. -/
 theorem exists_trivializing_of_iso {P : Scheme.{u}} (V : P.Opens) (L : P.Modules)
-    (e : (Scheme.Modules.pullback V.ι).obj L ≅ Scheme.unitModule V) :
+    (e : (Scheme.Modules.pullback V.ι).obj L ≅ AlgebraicGeometry.Scheme.unitModule V) :
     ∃ a : Γ(L, V.ι ''ᵁ ⊤), ∀ (V' : P.Opens) (h : V' ≤ V.ι ''ᵁ ⊤),
       Function.Bijective fun c : Γ(P, V') => c • L.presheaf.map (homOfLE h).op a := by
   let r := Scheme.Modules.restrictFunctorIsoPullback V.ι
-  let e' : L.restrict V.ι ≅ (Scheme.unitModule P).restrict V.ι :=
-    r.app L ≪≫ e ≪≫ (Scheme.Modules.pullbackUnitIso V.ι).symm ≪≫ (r.app _).symm
+  let e' : L.restrict V.ι ≅ (AlgebraicGeometry.Scheme.unitModule P).restrict V.ι :=
+    r.app L ≪≫ e ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso V.ι).symm ≪≫ (r.app _).symm
   refine ⟨Stacks.AlgebraicGeometry.ModuleHomGlue.appImage V.ι e'.inv ⊤
-    (show Γ(Scheme.unitModule P, V.ι ''ᵁ ⊤) from (1 : Γ(P, V.ι ''ᵁ ⊤))), fun V' h => ?_⟩
+    (show Γ(AlgebraicGeometry.Scheme.unitModule P, V.ι ''ᵁ ⊤) from (1 : Γ(P, V.ι ''ᵁ ⊤))), fun V' h => ?_⟩
   obtain ⟨W', rfl⟩ : ∃ W', V.ι ''ᵁ W' = V' :=
     ⟨_, Stacks.AlgebraicGeometry.ModuleHomGlue.image_preimage_eq_self V.ι h⟩
   have hmap := Stacks.AlgebraicGeometry.ModuleHomGlue.appImage_map V.ι e'.inv
-    (le_top : W' ≤ ⊤) (show Γ(Scheme.unitModule P, V.ι ''ᵁ ⊤) from (1 : Γ(P, V.ι ''ᵁ ⊤)))
-  have h1 : (Scheme.unitModule P).presheaf.map
+    (le_top : W' ≤ ⊤) (show Γ(AlgebraicGeometry.Scheme.unitModule P, V.ι ''ᵁ ⊤) from (1 : Γ(P, V.ι ''ᵁ ⊤)))
+  have h1 : (AlgebraicGeometry.Scheme.unitModule P).presheaf.map
       (homOfLE (Scheme.Hom.image_mono V.ι (le_top : W' ≤ ⊤))).op
-      (show Γ(Scheme.unitModule P, V.ι ''ᵁ ⊤) from (1 : Γ(P, V.ι ''ᵁ ⊤))) =
-        (show Γ(Scheme.unitModule P, V.ι ''ᵁ W') from (1 : Γ(P, V.ι ''ᵁ W'))) :=
+      (show Γ(AlgebraicGeometry.Scheme.unitModule P, V.ι ''ᵁ ⊤) from (1 : Γ(P, V.ι ''ᵁ ⊤))) =
+        (show Γ(AlgebraicGeometry.Scheme.unitModule P, V.ι ''ᵁ W') from (1 : Γ(P, V.ι ''ᵁ W'))) :=
     map_one (P.presheaf.map (homOfLE (Scheme.Hom.image_mono V.ι (le_top : W' ≤ ⊤))).op).hom
   rw [h1] at hmap
   have hfun : (fun c : Γ(P, V.ι ''ᵁ W') => c • L.presheaf.map (homOfLE h).op
       (Stacks.AlgebraicGeometry.ModuleHomGlue.appImage V.ι e'.inv ⊤
-        (show Γ(Scheme.unitModule P, V.ι ''ᵁ ⊤) from (1 : Γ(P, V.ι ''ᵁ ⊤))))) =
+        (show Γ(AlgebraicGeometry.Scheme.unitModule P, V.ι ''ᵁ ⊤) from (1 : Γ(P, V.ι ''ᵁ ⊤))))) =
       fun c => Stacks.AlgebraicGeometry.ModuleHomGlue.appImage V.ι e'.inv W'
-        (show Γ(Scheme.unitModule P, V.ι ''ᵁ W') from c) := by
+        (show Γ(AlgebraicGeometry.Scheme.unitModule P, V.ι ''ᵁ W') from c) := by
     funext c
     rw [show homOfLE h = homOfLE (Scheme.Hom.image_mono V.ι (le_top : W' ≤ ⊤)) from rfl,
       ← hmap, ← Stacks.AlgebraicGeometry.ModuleHomGlue.appImage_smul]
@@ -85,7 +85,7 @@ theorem presheaf_map_map {P : Scheme.{u}} (L : P.Modules) {U V W : P.Opens} (h�
 
 /-- `Stacks.Cube.exists_trivializing_of_iso` with the section over the open `V` itself. -/
 theorem exists_trivializing_of_iso' {P : Scheme.{u}} (V : P.Opens) (L : P.Modules)
-    (e : (Scheme.Modules.pullback V.ι).obj L ≅ Scheme.unitModule V) :
+    (e : (Scheme.Modules.pullback V.ι).obj L ≅ AlgebraicGeometry.Scheme.unitModule V) :
     ∃ a : Γ(L, V), ∀ (V' : P.Opens) (h : V' ≤ V),
       Function.Bijective fun c : Γ(P, V') => c • L.presheaf.map (homOfLE h).op a := by
   obtain ⟨a, ha⟩ := exists_trivializing_of_iso V L e
@@ -159,9 +159,9 @@ theorem surjective_app_of_geometricallyIntegral {P Z : Scheme.{u}} (p : P ⟶ Z)
 /-- **A section of the structure sheaf vanishing nowhere is a unit.** If the germ of `v`, read as
 a section of `𝒪_Z`, avoids `𝔪_z · 𝒪_{Z,z}` at every point `z` of `U`, then `v` is invertible. -/
 theorem isUnit_of_forall_notMem_maximalSmul {Z : Scheme.{u}} (U : Z.Opens) (v : Γ(Z, U))
-    (h : ∀ (z : Z) (hz : z ∈ U), ((Scheme.unitModule Z).presheaf.germ U z hz).hom
-      (show Γ(Scheme.unitModule Z, U) from v) ∉
-        Stacks.ModuleStalk.maximalSmul (Scheme.unitModule Z) z) :
+    (h : ∀ (z : Z) (hz : z ∈ U), ((AlgebraicGeometry.Scheme.unitModule Z).presheaf.germ U z hz).hom
+      (show Γ(AlgebraicGeometry.Scheme.unitModule Z, U) from v) ∉
+        Stacks.ModuleStalk.maximalSmul (AlgebraicGeometry.Scheme.unitModule Z) z) :
     IsUnit v := by
   have hb : Z.basicOpen v = U := by
     refine le_antisymm (Z.basicOpen_le v) fun z hz => ?_
@@ -170,11 +170,11 @@ theorem isUnit_of_forall_notMem_maximalSmul {Z : Scheme.{u}} (U : Z.Opens) (v : 
     apply h z hz
     have hm : (Z.presheaf.germ U z hz).hom v ∈ IsLocalRing.maximalIdeal (Z.presheaf.stalk z) := hu
     have := Stacks.ModuleStalk.smul_mem_maximalSmul_of_mem_maximalIdeal
-      (M := Scheme.unitModule Z) hm (((Scheme.unitModule Z).presheaf.germ U z hz).hom
-        (show Γ(Scheme.unitModule Z, U) from (1 : Γ(Z, U))))
+      (M := AlgebraicGeometry.Scheme.unitModule Z) hm (((AlgebraicGeometry.Scheme.unitModule Z).presheaf.germ U z hz).hom
+        (show Γ(AlgebraicGeometry.Scheme.unitModule Z, U) from (1 : Γ(Z, U))))
     rwa [← Stacks.ModuleStalk.germ_smul,
-      show (v • (show Γ(Scheme.unitModule Z, U) from (1 : Γ(Z, U))) : Γ(Scheme.unitModule Z, U)) =
-        show Γ(Scheme.unitModule Z, U) from v from mul_one v] at this
+      show (v • (show Γ(AlgebraicGeometry.Scheme.unitModule Z, U) from (1 : Γ(Z, U))) : Γ(AlgebraicGeometry.Scheme.unitModule Z, U)) =
+        show Γ(AlgebraicGeometry.Scheme.unitModule Z, U) from v from mul_one v] at this
   have h1 : IsUnit (Z.presheaf.map (homOfLE (Z.basicOpen_le v)).op v) :=
     Z.toRingedSpace.isUnit_res_basicOpen v
   have h2 : Z.presheaf.map (homOfLE hb.ge).op (Z.presheaf.map (homOfLE (Z.basicOpen_le v)).op v) =
@@ -202,7 +202,7 @@ theorem germ_notMem_maximalSmul_of_bijective {P : Scheme.{u}} (L : P.Modules) {V
 section Glue
 
 variable {Z P : Scheme.{u}} (p : P ⟶ Z) (δ : Z ⟶ P) (L : P.Modules)
-  (ε : (Scheme.Modules.pullback δ).obj L ≅ Scheme.unitModule Z)
+  (ε : (Scheme.Modules.pullback δ).obj L ≅ AlgebraicGeometry.Scheme.unitModule Z)
 
 /-- The value along the section `δ` of a section of `L`: its pullback along `δ`, read as a
 function through the trivialization `ε` of `δ^* L`. -/
@@ -295,7 +295,7 @@ include hδ in
 /-- **Existence of normalized trivializing sections.** If `L` is trivial over `p⁻¹ U`, it has a
 trivializing section there with value `1` along `δ`. -/
 theorem exists_sectionAlong_eq_one (U : Z.Opens)
-    (e : (Scheme.Modules.pullback (p ⁻¹ᵁ U).ι).obj L ≅ Scheme.unitModule (p ⁻¹ᵁ U)) :
+    (e : (Scheme.Modules.pullback (p ⁻¹ᵁ U).ι).obj L ≅ AlgebraicGeometry.Scheme.unitModule (p ⁻¹ᵁ U)) :
     ∃ b : Γ(L, p ⁻¹ᵁ U), (∀ (V' : P.Opens) (h : V' ≤ p ⁻¹ᵁ U),
       Function.Bijective fun c : Γ(P, V') => c • L.presheaf.map (homOfLE h).op b) ∧
         sectionAlong δ L ε (p ⁻¹ᵁ U) b = 1 := by
@@ -328,8 +328,8 @@ back from it. If `L` is trivial over the preimages of the members of an open cov
 `L` is trivial: the trivializing sections normalized along `δ` are unique, hence glue. -/
 theorem nonempty_iso_unit_of_cover
     (hU : ∀ z : Z, ∃ U : Z.Opens, z ∈ U ∧
-      Nonempty ((Scheme.Modules.pullback (p ⁻¹ᵁ U).ι).obj L ≅ Scheme.unitModule (p ⁻¹ᵁ U))) :
-    Nonempty (L ≅ Scheme.unitModule P) := by
+      Nonempty ((Scheme.Modules.pullback (p ⁻¹ᵁ U).ι).obj L ≅ AlgebraicGeometry.Scheme.unitModule (p ⁻¹ᵁ U))) :
+    Nonempty (L ≅ AlgebraicGeometry.Scheme.unitModule P) := by
   choose U hzU e using hU
   choose b hb hbn using fun z => exists_sectionAlong_eq_one L ε hδ (U z) (e z).some
   have hcover : (⊤ : P.Opens) ≤ ⨆ z, p ⁻¹ᵁ U z := fun x _ =>
@@ -368,8 +368,8 @@ variable {Z X Y P : Scheme.{u}} {fX : X ⟶ Z} {fY : Y ⟶ Z} {r : P ⟶ X} {q :
   (j₁ : Y ⟶ P) (hj₁r : j₁ ≫ r = fY ≫ σ) (hj₁q : j₁ ≫ q = 𝟙 Y)
   (j₂ : X ⟶ P) (hj₂r : j₂ ≫ r = 𝟙 X) (hj₂q : j₂ ≫ q = fX ≫ τ)
   (L : P.Modules) [Stacks.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.property L]
-  (e₁ : Nonempty ((Scheme.Modules.pullback j₁).obj L ≅ Scheme.unitModule Y))
-  (e₂ : Nonempty ((Scheme.Modules.pullback j₂).obj L ≅ Scheme.unitModule X))
+  (e₁ : Nonempty ((Scheme.Modules.pullback j₁).obj L ≅ AlgebraicGeometry.Scheme.unitModule Y))
+  (e₂ : Nonempty ((Scheme.Modules.pullback j₂).obj L ≅ AlgebraicGeometry.Scheme.unitModule X))
 
 include H hσ hτ hj₁r hj₁q hj₂r hj₂q e₁ e₂ in
 /-- **The theorem of the cube over a connected base.** Let `P = X ×_Z Y` with `X ⟶ Z` and
@@ -378,8 +378,8 @@ include H hσ hτ hj₁r hj₁q hj₂r hj₂q e₁ e₂ in
 fibre of `p : P ⟶ Z`. If `Z` is connected, `L` is trivial. -/
 theorem nonempty_iso_unit [ConnectedSpace Z] (p : P ⟶ Z) (hp : r ≫ fX = p) (z₀ : Z)
     (hz₀ : Nonempty ((Scheme.Modules.pullback (pullback.fst p (Z.fromSpecResidueField z₀))).obj
-      L ≅ Scheme.unitModule (pullback p (Z.fromSpecResidueField z₀)))) :
-    Nonempty (L ≅ Scheme.unitModule P) := by
+      L ≅ AlgebraicGeometry.Scheme.unitModule (Limits.pullback p (Z.fromSpecResidueField z₀)))) :
+    Nonempty (L ≅ AlgebraicGeometry.Scheme.unitModule P) := by
   subst hp
   have : IsProper r := MorphismProperty.of_isPullback H.flip inferInstance
   have : Flat r := MorphismProperty.of_isPullback H.flip inferInstance
@@ -388,9 +388,9 @@ theorem nonempty_iso_unit [ConnectedSpace Z] (p : P ⟶ Z) (hp : r ≫ fX = p) (
   have hδ : (τ ≫ j₁) ≫ r ≫ fX = 𝟙 Z := by
     rw [Category.assoc, ← Category.assoc j₁, hj₁r, Category.assoc, hσ, Category.comp_id, hτ]
   obtain ⟨e⟩ := e₁
-  let ε : (Scheme.Modules.pullback (τ ≫ j₁)).obj L ≅ Scheme.unitModule Z :=
+  let ε : (Scheme.Modules.pullback (τ ≫ j₁)).obj L ≅ AlgebraicGeometry.Scheme.unitModule Z :=
     ((Scheme.Modules.pullbackComp τ j₁).app L).symm ≪≫ (Scheme.Modules.pullback τ).mapIso e ≪≫
-      Scheme.Modules.pullbackUnitIso τ
+      AlgebraicGeometry.Scheme.Modules.pullbackUnitIso τ
   refine nonempty_iso_unit_of_cover L ε hδ
     (fun W hW => surjective_app_of_geometricallyIntegral _ hW) fun z => ?_
   obtain ⟨U, hz, -, hU⟩ := forall_exists_isAffineOpen_trivial H σ τ hσ hτ j₁ hj₁r hj₁q j₂ hj₂r

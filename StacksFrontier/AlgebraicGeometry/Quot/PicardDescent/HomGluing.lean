@@ -28,15 +28,17 @@ invertible modules of `C` and `C'`, through the comparisons of
   `Picardstack_{X/B}` glue along an fpqc covering.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuasiCoherentDescent
 
@@ -182,11 +184,11 @@ theorem exists_comp_eq_of_isFpqcCovering (β : C.T ⟶ C'.T)
     (hQ : ∀ i j, IsPullback (baseChangeMap s.f (a i j).base) (baseChangeMap s.f (a' i j).base)
       (baseChangeMap s.f (r i).base) (baseChangeMap s.f (r j).base)) :
     ∃ m : PicardHom C C', m.base = β ∧ ∀ i, (r i).comp m = ρ i := by
-  have hM : ((modulePullback B S hS (baseChangeMap s.f β)).obj
-      C'.lineBundle).IsQuasicoherentOnSite :=
+  have hM : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (baseChangeMap s.f β)).obj
+      C'.lineBundle)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
       (isQuasicoherentOnSite_of_isInvertibleModule _ _ C'.invertible)
-  have hN : C.lineBundle.IsQuasicoherentOnSite :=
+  have hN : (SheafOfModules.IsQuasicoherentOnSite C.lineBundle) :=
     isQuasicoherentOnSite_of_isInvertibleModule _ _ C.invertible
   have hρ' : ∀ i, baseChangeMap s.f (r i).base ≫ baseChangeMap s.f β =
       baseChangeMap s.f (ρ i).base := fun i => by rw [hρ i, baseChangeMap_comp]
@@ -206,3 +208,4 @@ end PicardHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

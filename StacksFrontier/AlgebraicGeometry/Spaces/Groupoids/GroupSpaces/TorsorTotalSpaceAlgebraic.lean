@@ -45,15 +45,17 @@ Stacks 04UT, and it gives the effectivity of descent for `G`-torsors in Stacks 0
 * [Stacks Project, Tag 046F](https://stacks.math.columbia.edu/tag/046F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
 
 /-! ### Algebraicity along a flat, locally finitely presented surjection -/
 
@@ -84,9 +86,9 @@ theorem isAlgebraicSpace_of_section_cover
     (hsq : IsPullback g aZ aY (yoneda.map k))
     (hY : Presheaf.IsSheaf (BigFppfOver.topology 𝒞 S hS) Y)
     (hZ : IsAlgebraicSpace 𝒞 S hS Z)
-    (hkFlat : Flat ((BigFppfOver.toScheme 𝒞 S hS).map k))
-    (hkLfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme 𝒞 S hS).map k))
-    (hkSurj : Surjective ((BigFppfOver.toScheme 𝒞 S hS).map k)) :
+    (hkFlat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme 𝒞 S hS).map k))
+    (hkLfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme 𝒞 S hS).map k))
+    (hkSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme 𝒞 S hS).map k)) :
     IsAlgebraicSpace 𝒞 S hS Y := by
   have hVa : IsAlgebraicSpace 𝒞 S hS (yoneda.obj V) := isAlgebraicSpace_yoneda 𝒞 S hS V
   have hUa : IsAlgebraicSpace 𝒞 S hS (yoneda.obj U) := isAlgebraicSpace_yoneda 𝒞 S hS U
@@ -99,7 +101,7 @@ theorem isAlgebraicSpace_of_section_cover
   have hySurj : IsSurjective 𝒞 S hS (yoneda.map k) :=
     isSurjective_of_presheafSurjective 𝒞 S hS _
       (presheaf_yoneda_map_of_inverseImage 𝒞 S hS
-        (inferInstance : MorphismProperty.IsStableUnderBaseChange (@Surjective.{u}))
+        (inferInstance : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Surjective.{u}))
         k hkSurj)
   have hrepk : IsRepresentableByAlgebraicSpaces 𝒞 S hS (yoneda.map k) :=
     isRepresentableByAlgebraicSpaces_of_isAlgebraicSpace 𝒞 S hS hVa hUa (yoneda.map k)
@@ -155,16 +157,16 @@ theorem isAlgebraicSpace_total_of_bootstrap (hB : IsAlgebraicSpace 𝒞 S hS B)
       (BigFppfOver.toScheme 𝒞 S hS).map (eqToHom hRb) ≫
         (BigFppfOver.toScheme 𝒞 S hS).map f := by
     rw [← Functor.map_comp, hbase]
-  have key : ∀ {P : MorphismProperty Scheme.{u}}, P.RespectsIso →
+  have key : ∀ {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}, P.RespectsIso →
       P ((BigFppfOver.toScheme 𝒞 S hS).map f) →
       P ((BigFppfOver.toScheme 𝒞 S hS).map (SheafTorsors.Hom.base φ)) := fun hP h ↦ by
     rw [hcomp]
     exact (MorphismProperty.cancel_left_of_respectsIso _ _ _).mpr h
   exact isAlgebraicSpace_of_section_cover hbootstrap (SheafTorsors.Hom.base φ)
     (SheafTorsors.Hom.isPullback φ) T.isSheaf hRalg
-    (key Flat.isStableUnderBaseChange.respectsIso hfFlat)
-    (key locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso hfLfp)
-    (key (inferInstance : MorphismProperty.IsStableUnderBaseChange (@Surjective.{u})).respectsIso
+    (key AlgebraicGeometry.Flat.isStableUnderBaseChange.respectsIso hfFlat)
+    (key AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso hfLfp)
+    (key (inferInstance : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Surjective.{u})).respectsIso
       hfSurj)
 
 /-- Granted Stacks 04S6 part (3), the comparison functor `G-Torsors ⥤ 𝒢/ℬ-Torsors` is an
@@ -172,7 +174,7 @@ equivalence of stacks in groupoids over the big fppf site of `S`. -/
 theorem nonempty_isEquivalenceOver_comparison_of_bootstrap (hB : IsAlgebraicSpace 𝒞 S hS B)
     (G : GroupAlgebraicSpace 𝒞 S hS B hB)
     (hbootstrap : IsBootstrapAlgebraicSpaceAlongFlatSurjection 𝒞 S hS) :
-    Nonempty (Functor.IsEquivalenceOver (projection hB G) (SheafTorsors.projection G.obj)
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver (projection hB G) (SheafTorsors.projection G.obj)
       (comparison hB G)) :=
   (nonempty_isEquivalenceOver_comparison_iff_isAlgebraicSpace_total hB G).mpr
     (isAlgebraicSpace_total_of_bootstrap hB G hbootstrap)
@@ -185,11 +187,11 @@ theorem hasEffectiveDescent_projection_of_bootstrap (hB : IsAlgebraicSpace 𝒞 
     (hbootstrap : IsBootstrapAlgebraicSpaceAlongFlatSurjection 𝒞 S hS)
     (htarget : letI : (SheafTorsors.projection G.obj).IsFibered :=
         (SheafTorsors.projection_isFiberedInGroupoids G.obj).isFibered
-      Functor.HasEffectiveDescent (SheafTorsors.projection G.obj)
+      CategoryTheory.Functor.HasEffectiveDescent (SheafTorsors.projection G.obj)
         (BigFppfOver.topology 𝒞 S hS)) :
     letI : (projection hB G).IsFibered :=
       (projection_isFiberedInGroupoids (hB := hB) (G := G)).isFibered
-    Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS) :=
+    CategoryTheory.Functor.HasEffectiveDescent (projection hB G) (BigFppfOver.topology 𝒞 S hS) :=
   hasEffectiveDescent_projection_of_isAlgebraicSpace_total hB G htarget
     (isAlgebraicSpace_total_of_bootstrap hB G hbootstrap)
 
@@ -198,3 +200,4 @@ end FppfTorsors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

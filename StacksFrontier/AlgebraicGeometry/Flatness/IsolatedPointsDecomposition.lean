@@ -65,7 +65,7 @@ namespace Stacks.Flatness
 /-- A point isolated in its fibre has a preimage in the base change along an elementary étale
 neighbourhood which lies over the distinguished point and is again isolated in its fibre. -/
 lemma exists_isolated_point_pullback_of_elementary {X S : Scheme.{u}}
-    (f : X ⟶ S) (s : S) (U : EtaleNeighborhood S s) (hU : U.IsElementary)
+    (f : X ⟶ S) (s : S) (U : AlgebraicGeometry.EtaleNeighborhood S s) (hU : U.IsElementary)
     (x : X) (hx : f x = s) (hxi : IsIsolatedPoint (f.asFiber x)) :
     ∃ y : ↑(pullback f U.toBase),
       pullback.fst f U.toBase y = x ∧ pullback.snd f U.toBase y = U.point ∧
@@ -103,7 +103,7 @@ lemma exists_isolated_point_pullback_of_elementary {X S : Scheme.{u}}
 /-- Unpacking `Stacks.Flatness.IsFiniteNeighborhoodAt` into the finiteness, singleton-fibre,
 image and residue-field statements about its distinguished point. -/
 lemma exists_of_isFiniteNeighborhoodAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    (U : EtaleNeighborhood S (f x)) (V : (pullback f U.toBase).Opens)
+    (U : AlgebraicGeometry.EtaleNeighborhood S (f x)) (V : (pullback f U.toBase).Opens)
     (h : IsFiniteNeighborhoodAt f x U V) :
     ∃ v : V,
       IsFinite (V.ι ≫ pullback.snd f U.toBase) ∧
@@ -119,7 +119,7 @@ lemma exists_of_isFiniteNeighborhoodAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
 /-- Packing the finiteness, singleton-fibre, image and residue-field statements about a chosen
 point back into `Stacks.Flatness.IsFiniteNeighborhoodAt`. -/
 lemma isFiniteNeighborhoodAt_of_exists {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    (U : EtaleNeighborhood S (f x)) (V : (pullback f U.toBase).Opens)
+    (U : AlgebraicGeometry.EtaleNeighborhood S (f x)) (V : (pullback f U.toBase).Opens)
     (v : V) (hfin : IsFinite (V.ι ≫ pullback.snd f U.toBase))
     (hsingle : {z : V | (V.ι ≫ pullback.snd f U.toBase) z = U.point} = {v})
     (hx : (V.ι ≫ pullback.fst f U.toBase) v = x)
@@ -148,7 +148,7 @@ theorem exists_etaleNeighborhood_finite_opens_of_isolated_fiber_points
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (s : S) (n : ℕ) (x : Fin n → X) (hx : ∀ i, f (x i) = s)
     (hx_isolated : ∀ i, IsIsolatedPoint (f.asFiber (x i))) :
-    ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary)
+    ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (_ : U.IsElementary)
       (V : Fin n → (pullback f U.toBase).Opens)
       (v : ∀ i, V i),
       (∀ i, IsFinite ((V i).ι ≫ pullback.snd f U.toBase)) ∧
@@ -160,7 +160,7 @@ theorem exists_etaleNeighborhood_finite_opens_of_isolated_fiber_points
   induction n with
   | zero =>
       intro x hx hxi
-      exact ⟨EtaleNeighborhood.self S s, EtaleNeighborhood.isElementary_self S s,
+      exact ⟨AlgebraicGeometry.EtaleNeighborhood.self S s, AlgebraicGeometry.EtaleNeighborhood.isElementary_self S s,
         Fin.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0,
         fun i => i.elim0⟩
   | succ n ih =>
@@ -172,15 +172,15 @@ theorem exists_etaleNeighborhood_finite_opens_of_isolated_fiber_points
       obtain ⟨y, hyx, hyu, hyisolated⟩ :=
         exists_isolated_point_pullback_of_elementary f s U hU (x 0) (hx 0) (hxi 0)
       obtain ⟨N⟩ := exists_etaleNeighborhood_finiteAt q y hyisolated
-      let N' : EtaleNeighborhood U.scheme U.point :=
+      let N' : AlgebraicGeometry.EtaleNeighborhood U.scheme U.point :=
         { scheme := N.neighborhood.scheme
           point := N.neighborhood.point
           toBase := N.neighborhood.toBase
           map_point := N.neighborhood.map_point.trans hyu }
       have hN' : N'.IsElementary := by
-        rw [EtaleNeighborhood.isElementary_iff]
+        rw [AlgebraicGeometry.EtaleNeighborhood.isElementary_iff]
         exact N.neighborhood.isElementary_iff.mp N.elementary
-      let W : EtaleNeighborhood S s :=
+      let W : AlgebraicGeometry.EtaleNeighborhood S s :=
         { scheme := N'.scheme
           point := N'.point
           toBase := N'.toBase ≫ U.toBase
@@ -188,7 +188,7 @@ theorem exists_etaleNeighborhood_finite_opens_of_isolated_fiber_points
             change U.toBase (N'.toBase N'.point) = s
             exact (congrArg U.toBase N'.map_point).trans U.map_point }
       have hW : W.IsElementary := by
-        rw [EtaleNeighborhood.isElementary_iff]
+        rw [AlgebraicGeometry.EtaleNeighborhood.isElementary_iff]
         change IsIso ((N'.toBase ≫ U.toBase).residueFieldMap N'.point)
         rw [Scheme.residueFieldMap_comp]
         have hUbase : IsIso (U.toBase.residueFieldMap (N'.toBase N'.point)) := by
@@ -199,12 +199,12 @@ theorem exists_etaleNeighborhood_finite_opens_of_isolated_fiber_points
         pullback.map f (N'.toBase ≫ U.toBase) f U.toBase
           (𝟙 X) N'.toBase (𝟙 S) (by simp) (by simp)
       let Vtail : Fin n → (pullback f W.toBase).Opens := fun i => g ⁻¹ᵁ Vt i
-      let Ui : ∀ i, EtaleNeighborhood S (f (xtail i)) := fun i =>
+      let Ui : ∀ i, AlgebraicGeometry.EtaleNeighborhood S (f (xtail i)) := fun i =>
         { scheme := U.scheme
           point := U.point
           toBase := U.toBase
           map_point := U.map_point.trans (hx i.succ).symm }
-      let Wi : ∀ i, EtaleNeighborhood S (f (xtail i)) := fun i =>
+      let Wi : ∀ i, AlgebraicGeometry.EtaleNeighborhood S (f (xtail i)) := fun i =>
         { scheme := N'.scheme
           point := N'.point
           toBase := N'.toBase ≫ (Ui i).toBase
@@ -331,7 +331,7 @@ theorem exists_etaleNeighborhood_decomposition
     (s : S) (n : ℕ) (x : Fin n → X) (hx : ∀ i, f (x i) = s)
     (hx_injective : Function.Injective x)
     (hx_isolated : ∀ i, IsOpen {f.asFiber (x i)}) :
-    ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary)
+    ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (_ : U.IsElementary)
       (P : Option (Fin n) → Scheme.{u})
       (j : ∀ a, P a ⟶ pullback f U.toBase)
       (_ : ∀ a, IsOpenImmersion (j a))
@@ -365,7 +365,7 @@ theorem exists_etaleNeighborhood_decomposition
       isOpen_iUnion fun k => (V k).is_open'
     simpa [Q, Set.sdiff_eq] using (hVclosed i).inter hopenUnion.isClosed_compl
   have hQle (i : Fin n) : Q i ≤ V i := Set.sdiff_subset
-  have hQdisj : Pairwise fun i k : Fin n => Disjoint (Q i : Set Y) (Q k : Set Y) := by
+  have hQdisj : _root_.Pairwise fun i k : Fin n => Disjoint (Q i : Set Y) (Q k : Set Y) := by
     intro i k hik
     rw [Set.disjoint_left]
     intro y hyi hyk
@@ -399,7 +399,7 @@ theorem exists_etaleNeighborhood_decomposition
     · obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hy
       exact Set.mem_iUnion.mpr ⟨some i, by simpa [j, T, Scheme.Opens.opensRange_ι] using hi⟩
     · exact Set.mem_iUnion.mpr ⟨none, by simpa [j, T, Scheme.Opens.opensRange_ι] using hy⟩
-  have hdisj : Pairwise fun a b : Option (Fin n) =>
+  have hdisj : _root_.Pairwise fun a b : Option (Fin n) =>
       Disjoint (j a).opensRange (j b).opensRange := by
     intro a b hab
     simp only [j, Scheme.Opens.opensRange_ι]

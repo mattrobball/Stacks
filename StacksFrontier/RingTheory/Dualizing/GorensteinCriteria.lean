@@ -53,10 +53,11 @@ found by instance search: a derived category carries no ambient monoidal structu
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -72,7 +73,7 @@ theorem isInvertible_of_isGorensteinRing
     (K : DerivedCategory (ModuleCat.{u} A))
     (hK : Dualizing.IsDualizingComplex K) (hG : Dualizing.IsGorensteinRing A) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
-    MonoidalCategory.IsInvertible K := by
+    CategoryTheory.MonoidalCategory.IsInvertible K := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
   apply (DerivedCategory.Invertible.isInvertible_iff_locallyShiftedUnit K).1.mpr
   change ∀ p : Ideal A, p.IsPrime →
@@ -108,20 +109,20 @@ theorem isGorensteinRing_of_isInvertible
     (K : DerivedCategory (ModuleCat.{u} A))
     (hK : Dualizing.IsDualizingComplex K) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
-    MonoidalCategory.IsInvertible K → Dualizing.IsGorensteinRing A := by
+    CategoryTheory.MonoidalCategory.IsInvertible K → Dualizing.IsGorensteinRing A := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
   intro hInv p hp
   let B := Localization.AtPrime p
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
   let Kloc := (StacksDraft.PseudoCoherence.derivedExtensionScalars (algebraMap A B)).obj K
-  have hKloc : MonoidalCategory.IsInvertible Kloc :=
+  have hKloc : CategoryTheory.MonoidalCategory.IsInvertible Kloc :=
     DerivedCategory.Invertible.isInvertible_derivedExtensionScalars (algebraMap A B)
       ((ModuleCat.uliftFunctor.{u} A).mapDerivedCategory.obj K)
       (isInvertible_of_iso ((uliftDerivedSelfIso A).app K).symm hInv)
   have hLift :
       let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
         (ULift.{u} B)).choose
-      MonoidalCategory.IsInvertible
+      CategoryTheory.MonoidalCategory.IsInvertible
         ((StacksDraft.TorAmplitude.scalarLift.{u, u} (R := B)).mapDerivedCategory.obj
           Kloc) := by
     let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
@@ -142,7 +143,7 @@ theorem isGorensteinRing_iff_isInvertible_canonical
     (K : DerivedCategory (ModuleCat.{u} A))
     (hK : Dualizing.IsDualizingComplex K) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory A).choose
-    Dualizing.IsGorensteinRing A ↔ MonoidalCategory.IsInvertible K :=
+    Dualizing.IsGorensteinRing A ↔ CategoryTheory.MonoidalCategory.IsInvertible K :=
   ⟨isInvertible_of_isGorensteinRing K hK, isGorensteinRing_of_isInvertible K hK⟩
 
 /-- Gorensteinness of a Noetherian ring transports along a ring isomorphism, even one that
@@ -172,7 +173,7 @@ theorem isGorensteinRing_iff_isInvertible
     (K : DerivedCategory (ModuleCat.{max u v} A))
     (hK : Dualizing.IsDualizingComplex K) :
     letI := derivedCategoryMonoidal.{u, v} A
-    IsGorensteinRing A ↔ MonoidalCategory.IsInvertible K := by
+    IsGorensteinRing A ↔ CategoryTheory.MonoidalCategory.IsInvertible K := by
   let C := ULift.{v} A
   let e : A ≃+* C := ULift.ringEquiv.symm
   have := isNoetherianRing_of_ringEquiv A e
@@ -187,3 +188,4 @@ theorem isGorensteinRing_iff_isInvertible
 end Dualizing
 
 end
+end Stacks

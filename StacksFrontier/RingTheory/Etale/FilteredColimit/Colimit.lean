@@ -53,6 +53,7 @@ colimit of étale `R`-algebras.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -810,7 +811,7 @@ lemma L_outer_apex
   set R := CommRingCat.of (colimit 𝓡 : CommRingCat).carrier with hR
   -- `I` is filtered (directed + nonempty), hence connected.
   have : IsFiltered I := inferInstance
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   -- The square `α.app i ≫ colimit.ι 𝓐 i = colimit.ι 𝓡 i ≫ colimMap α`.
   have wsq : ∀ i, α.app i ≫ colimit.ι 𝓐 i = colimit.ι 𝓡 i ≫ colimMap α := fun i =>
     (ι_colimMap α i).symm
@@ -1000,3 +1001,4 @@ theorem isFilteredColimitOfEtale_colim
   -- chain `L_outer → L_compose`.
   obtain ⟨G, hG, d, hiso, ⟨hd⟩⟩ := L_outer I 𝓡 𝓐 α hetale
   exact L_compose (colimMap α).hom I G hG d hd hiso
+end Stacks

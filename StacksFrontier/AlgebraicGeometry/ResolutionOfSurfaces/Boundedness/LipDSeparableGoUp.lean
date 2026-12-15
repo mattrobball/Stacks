@@ -37,11 +37,13 @@ The proof of [Stacks, Tag 0AXL] has three ingredients:
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0AXL].** Let `A → B` be a finite injective local homomorphism of local normal
 Nagata domains of dimension two such that the induced extension of fraction fields is separable.
@@ -63,3 +65,4 @@ theorem isReductionToRationalSingularitiesPossible_of_finite_of_isSeparable (A B
 end AlgebraicGeometry
 
 end
+end Stacks

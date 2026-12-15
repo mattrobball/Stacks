@@ -94,21 +94,21 @@ simplicial site to a component. -/
 noncomputable def componentLowerShriek_adjunction
     (X : SimplicialObject TopCat.{u}) (n : ℕ) :
     componentLowerShriek X n ⊣
-      (levelFunctor X (op (SimplexCategory.mk n))).sheafPullbackCocontinuous
+      (CategoryTheory.Functor.sheafPullbackCocontinuous (levelFunctor X (op (SimplexCategory.mk n)))
         (Type u) (Opens.grothendieckTopology (X.obj (op (SimplexCategory.mk n))))
-        (SimplicialOpen.grothendieckTopology X) :=
-  (Functor.sheafAdjunctionLowerShriek _ _ _ _).ofNatIsoRight
-    (Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous _ _ _ _).symm
+        (SimplicialOpen.grothendieckTopology X)) :=
+  (CategoryTheory.Functor.sheafAdjunctionLowerShriek _ _ _ _).ofNatIsoRight
+    (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous _ _ _ _).symm
 
 /-- **Stacks 09W0.** Lower shriek from a simplicial component preserves finite
 connected limits. -/
 @[stacks 09W0 "sheaf_left_adjoint_connected_limits"]
 theorem componentLowerShriek_preservesFiniteConnectedLimits
     (X : SimplicialObject TopCat.{u}) (n : ℕ)
-    (J : Type vC) [SmallCategory J] [FinCategory J] [IsConnected J] :
+    (J : Type vC) [SmallCategory J] [FinCategory J] [CategoryTheory.IsConnected J] :
     PreservesLimitsOfShape J (componentLowerShriek X n) := by
   let F := levelFunctor X (op (SimplexCategory.mk n))
-  let := Functor.preservesLimitsOfShape_sheafPullback F
+  let := CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback F
     (Opens.grothendieckTopology (X.obj (op (SimplexCategory.mk n))))
     (SimplicialOpen.grothendieckTopology X) (I := J)
   exact preservesLimitsOfShape_of_natIso

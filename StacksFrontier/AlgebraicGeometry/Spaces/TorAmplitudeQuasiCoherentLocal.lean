@@ -44,23 +44,25 @@ reduction steps of the source's proof of Stacks 08IL:
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules (DerivedTensorProduct)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For an étale morphism `f : X ⟶ Y`, an object `E` of `D(𝒪_Y)` and an `𝒪_Y`-module `𝓜`, the
 cohomology sheaves of `Lf^*E ⊗^L (f^*𝓜)[0]` are the pullbacks of those of `E ⊗^L 𝓜[0]`. -/
@@ -103,7 +105,7 @@ theorem hasTorAmplitude_of_forall_isAffineChart (X : AlgebraicSpaces B S hS)
 algebraic space.**  For `j : U ⟶ X` an affine étale chart and `𝓖` a quasi-coherent
 `𝒪_U`-module, `𝓖` is a retract of `j^*j_*𝓖` (Stacks 0HAP) and `j_*𝓖` is quasi-coherent
 (Stacks 03M9), so the vanishing for `E` and `j_*𝓖` gives the vanishing for `Lj^*E` and `𝓖`. -/
-theorem hasTorAmplitudeOnQuasicoherent_chart (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasTorAmplitudeOnQuasicoherent_chart (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (a b : ℤ)
     (hE : HasTorAmplitudeOnQuasicoherent B S hS X.property (smallEtaleDerivedTensorProduct B S hS X)
@@ -120,7 +122,7 @@ theorem hasTorAmplitudeOnQuasicoherent_chart (hZ : B.Contains (⊤_ Scheme.{u}))
   have hjqc : IsQuasiCompact B S hS j.hom :=
     isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X.property hXqs
       (isQuasiCompactSpace_chart B S hS A hA) j.hom
-  have : G.IsQuasicoherentOnSite := hG
+  have : (SheafOfModules.IsQuasicoherentOnSite G) := hG
   have hjG := isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS j hjqc
     (isQuasiSeparated_of_isSeparated B S hS hjsep) G hG
   have hz := (hE _ hjG i hi).of_iso (Iso.refl _)
@@ -142,3 +144,4 @@ theorem hasTorAmplitudeOnQuasicoherent_chart (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

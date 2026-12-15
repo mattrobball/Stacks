@@ -90,20 +90,22 @@ of a projection (`baseChangeProjection_comp_toStage`).
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The map of morphism sets attached to a factorisation for
 `AlgebraicGeometry.Space.canonicalPullbackData` is the one of the canonical pseudofunctoriality
@@ -112,11 +114,11 @@ theorem factorHom_canonicalPullbackData {X Y Z : AlgebraicSpaces B S hS} {f : X 
     {k : X ⟶ Z} (h : f ≫ g = k) (K L : derivedModules B S hS Z)
     (φ : (smallEtaleDerivedModulePullback B S hS g).obj K ⟶
       (smallEtaleDerivedModulePullback B S hS g).obj L) :
-    PullbackData.factorHom (canonicalPullbackData B S hS) h (X := K) (Y := L) φ =
+    CategoryTheory.PullbackData.factorHom (canonicalPullbackData B S hS) h (X := K) (Y := L) φ =
       (DerivedPullbackComposition.canonical B S hS).factorHom f g k h K L φ := by
   subst h
-  change Functor.conjHom ((canonicalPullbackData B S hS).triangle (f := f) (g := g) rfl) φ = _
-  rw [PullbackData.triangle_rfl]
+  change CategoryTheory.Functor.conjHom ((canonicalPullbackData B S hS).triangle (f := f) (g := g) rfl) φ = _
+  rw [CategoryTheory.PullbackData.triangle_rfl]
   rfl
 
 variable {b : AlgebraicSpaces B S hS} {J : Type w} [Preorder J]
@@ -125,7 +127,7 @@ variable {b : AlgebraicSpaces B S hS} {J : Type w} [Preorder J]
 map attached to the factorisation `t_{ij} ≫ k_i = k_j` of the canonical pseudofunctoriality
 datum. -/
 theorem trans_eq_factorHom_canonical
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
     (X Y : derivedModules B S hS b) (i j : J) (h : i ≤ j)
     (φ : ((canonicalPullbackData B S hS).pull (Sys.toBase i)).obj X ⟶
       ((canonicalPullbackData B S hS).pull (Sys.toBase i)).obj Y) :
@@ -137,7 +139,7 @@ theorem trans_eq_factorHom_canonical
 /-- The map to the vertex of a system for `AlgebraicGeometry.Space.canonicalPullbackData` is the
 map attached to the factorisation `p_j ≫ k_j = k` of the canonical pseudofunctoriality datum. -/
 theorem projHom_eq_factorHom_canonical
-    (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
+    (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
     (X Y : derivedModules B S hS b) (j : J)
     (φ : ((canonicalPullbackData B S hS).pull (Sys.toBase j)).obj X ⟶
       ((canonicalPullbackData B S hS).pull (Sys.toBase j)).obj Y) :
@@ -169,7 +171,7 @@ local instance (priority := high) hasPullback_presheaf_ExtensionByZeroBaseChange
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {U : AlgebraicSpaces B S hS}
 
 /-! ### The base-changed stages are fibre products -/
@@ -308,3 +310,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

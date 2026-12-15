@@ -43,12 +43,12 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 
 universe u
 
-attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+attribute [-instance] Stacks.AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
-attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
-  AlgebraicGeometry.Stack.enoughInjectives_fppfSiteModules_of_essentiallySmall
-  SheafOfModules.isGrothendieckAbelian_of_essentiallySmall
+attribute [local instance] Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology
+  Stacks.AlgebraicGeometry.Stack.enoughInjectives_fppfSiteModules_of_essentiallySmall
+  Stacks.SheafOfModules.isGrothendieckAbelian_of_essentiallySmall
 
 namespace CategoryTheory.InjectiveResolution
 
@@ -58,7 +58,7 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 resolution of `X` to an injective resolution of `G.obj X`**: the image of the resolution, with
 the image of its augmentation. -/
 @[simps! cocomplex]
-def mapOfPreservesHomology (G : C ⥤ D) [G.Additive] [G.PreservesHomology]
+def _root_.Stacks.CategoryTheory.InjectiveResolution.mapOfPreservesHomology (G : C ⥤ D) [G.Additive] [G.PreservesHomology]
     [G.PreservesInjectiveObjects] {X : C} (I : InjectiveResolution X) :
     InjectiveResolution (G.obj X) where
   cocomplex := (G.mapHomologicalComplex _).obj I.cocomplex
@@ -70,7 +70,7 @@ def mapOfPreservesHomology (G : C ⥤ D) [G.Additive] [G.PreservesHomology]
 /-- **The `ℤ`-graded image of an injective resolution is exact away from degree `0`** as soon as
 the `ℕ`-graded image is exact in every positive degree: in negative degrees the extension by zero
 vanishes, and in positive degrees it is the `ℕ`-graded complex. -/
-theorem exactAt_mapHomologicalComplex_cochainComplex_of_exactAt (G : C ⥤ D) [G.Additive]
+theorem _root_.Stacks.CategoryTheory.InjectiveResolution.exactAt_mapHomologicalComplex_cochainComplex_of_exactAt (G : C ⥤ D) [G.Additive]
     {X : C} (I : InjectiveResolution X)
     (h : ∀ n : ℕ, 0 < n → ((G.mapHomologicalComplex _).obj I.cocomplex).ExactAt n)
     (q : ℤ) (hq : q ≠ 0) :
@@ -88,7 +88,7 @@ end CategoryTheory.InjectiveResolution
 
 namespace Stacks.Examples.UnboundedDerivedPushforward
 
-variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : BigFppfSite.{u})
+variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : AlgebraicGeometry.BigFppfSite.{u})
   (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
 
 /-- **The restriction to `[S/_p(ℤ/pℤ)]` of an injective resolution of `𝒪_𝒳`**: restriction of
@@ -104,7 +104,7 @@ def cyclicPointwiseInjectiveResolution
       (cyclicPointwiseRestriction p 𝒞 hS).asEquivalence.toAdjunction.leftAdjoint_preservesColimits
   haveI : (cyclicPointwiseRestriction p 𝒞 hS).PreservesInjectiveObjects :=
     Functor.preservesInjectiveObjects_of_isEquivalence
-  R.mapOfPreservesHomology (cyclicPointwiseRestriction p 𝒞 hS)
+  CategoryTheory.InjectiveResolution.mapOfPreservesHomology (I := R) (cyclicPointwiseRestriction p 𝒞 hS)
 
 /-- The complex of the restricted resolution is the restriction of the complex. -/
 @[simp]
@@ -122,17 +122,17 @@ the object in `𝒳`, whose cohomology is the higher fppf cohomology of `𝒪_�
 theorem exactAt_evaluation_cyclicPointwiseInjectiveResolution
     (R : InjectiveResolution (SheafOfModules.unit (cyclicStackRing p 𝒞 hS)))
     (x : (cyclicPointwise p 𝒞 hS).obj)
-    (hx : IsAffine ((BigFppfOver.toScheme 𝒞 _ hS).obj ((cyclicPointwise p 𝒞 hS).p.obj x)))
+    (hx : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 _ hS).obj ((cyclicPointwise p 𝒞 hS).p.obj x)))
     (q : ℤ) (hq : q ≠ 0) :
     (((_root_.SheafOfModules.evaluation (cyclicPointwiseRing p 𝒞 hS) (op x)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj (cyclicPointwiseInjectiveResolution p 𝒞 hS R).cochainComplex).ExactAt
         q := by
-  refine InjectiveResolution.exactAt_mapHomologicalComplex_cochainComplex_of_exactAt _ _
+  refine CategoryTheory.InjectiveResolution.exactAt_mapHomologicalComplex_cochainComplex_of_exactAt _ _
     (fun n hn => ?_) q hq
-  have hz := Stack.isZero_rightDerived_evaluation_of_sheafFlatBaseChange_algebraicStack 𝒞
+  have hz := AlgebraicGeometry.Stack.isZero_rightDerived_evaluation_of_sheafFlatBaseChange_algebraicStack 𝒞
     𝒞.toBigEtaleSite rfl _ hS (cyclicClassifyingStack.{u, u} p 𝒞 hS)
     (SheafOfModules.unit (cyclicStackRing p 𝒞 hS))
-    (Stack.isLocallyQuasicoherentWithSheafFlatBaseChange_unit 𝒞 𝒞.toBigEtaleSite rfl _ hS
+    (AlgebraicGeometry.Stack.isLocallyQuasicoherentWithSheafFlatBaseChange_unit 𝒞 𝒞.toBigEtaleSite rfl _ hS
       (cyclicStackModel p 𝒞 hS).p (isFiberedInGroupoids_cyclicStackModel p 𝒞 hS))
     ((cyclicPointwiseInclusion p 𝒞 hS).obj x) hx n hn
   have : (_root_.SheafOfModules.evaluation.{u} (cyclicStackRing p 𝒞 hS)

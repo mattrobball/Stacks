@@ -28,13 +28,15 @@ restriction to smaller opens.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Modules
 
@@ -51,9 +53,9 @@ noncomputable def directImageSelfOpensModuleSection
     (M : SheafOfModules.{u} (structureRingSheaf B S hS (yonedaSpace B S hS T')))
     (x : ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T)).obj
         ((testToposHom τ).pushforwardModules.obj M)).val.obj (op O)) :
-    ((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
         ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T')).obj M)).val.obj (op O) :=
-  directImageSelfOpensSection τ O ((Sheaf.moduleSheafFunctor (testRing T')).obj M) (by exact x)
+  directImageSelfOpensSection τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M) (by exact x)
 
 /-- The identification of sections is additive. -/
 theorem directImageSelfOpensModuleSection_add (O : (chartScheme (idEtaleChart B S hS T)).Opens)
@@ -63,9 +65,9 @@ theorem directImageSelfOpensModuleSection_add (O : (chartScheme (idEtaleChart B 
     directImageSelfOpensModuleSection τ O M (x + y) =
       directImageSelfOpensModuleSection τ O M x + directImageSelfOpensModuleSection τ O M y := by
   have := (testToposHom τ).toToposHom.adj.isRightAdjoint
-  exact ((Sheaf.moduleAddObj_naturality (testRing T') M
+  exact ((CategoryTheory.Sheaf.moduleAddObj_naturality (testRing T') M
     (directImageSelfOpensNatTrans τ O) x y).trans
-    (Sheaf.sectionsFunctor_map_moduleAddHom (testRing T') M
+    (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom (testRing T') M
       (op ((selfOpensFunctor B S hS T').obj (preimageOpens τ O)))
       (directImageSelfOpensModuleSection τ O M x) (directImageSelfOpensModuleSection τ O M y)))
 
@@ -79,7 +81,7 @@ theorem directImageSelfOpensModuleSection_smul (O : (chartScheme (idEtaleChart B
       (show ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.obj.obj (op O) from r) •
         directImageSelfOpensModuleSection τ O M x := by
   have := (testToposHom τ).toToposHom.adj.isRightAdjoint
-  have hr : (directImageSelfOpensNatTrans τ O).app (Sheaf.ringSheaf (testRing T'))
+  have hr : (directImageSelfOpensNatTrans τ O).app (CategoryTheory.Sheaf.ringSheaf (testRing T'))
       ((testToposHom τ).structureRingMap.hom.app _
         ((selfOpensStructureMap B S hS T).hom.app (op O) r)) =
       (selfOpensStructureMap B S hS T').hom.app (op (preimageOpens τ O))
@@ -88,7 +90,7 @@ theorem directImageSelfOpensModuleSection_smul (O : (chartScheme (idEtaleChart B
         structureSharp B S hS (representedSpaceMap B S hS τ) from
       map_structureSharpCommRing B S hS (representedSpaceMap B S hS τ)]
     exact directImageSelfOpensSection_structureSharp τ O r
-  exact Sheaf.natTrans_moduleSMulObj (testRing T') M
+  exact CategoryTheory.Sheaf.natTrans_moduleSMulObj (testRing T') M
     (directImageSelfOpensNatTrans τ O) _ x _ hr
 
 /-- The identification of sections commutes with restriction to a smaller open. -/
@@ -100,7 +102,7 @@ theorem directImageSelfOpensSection_restrict (O O' : (chartScheme (idEtaleChart 
         (((testToposHom τ).toToposHom.pushforward.obj F).obj.map
           ((selfOpensFunctor B S hS T).map (homOfLE h)).op x) =
       F.obj.map ((selfOpensFunctor B S hS T').map
-        (homOfLE (Scheme.Hom.preimage_mono _ h))).op (directImageSelfOpensSection τ O F x) := by
+        (homOfLE (AlgebraicGeometry.Scheme.Hom.preimage_mono _ h))).op (directImageSelfOpensSection τ O F x) := by
   have := subsingleton_inverseImage_selfOpens (representedSpaceMap B S hS τ) O
     (op ((selfOpensFunctor B S hS T').obj (preimageOpens τ O')))
   refine Stacks.Sites.SheafSection.natural_family_ext (testToposHom τ).toToposHom.adj
@@ -109,7 +111,7 @@ theorem directImageSelfOpensSection_restrict (O O' : (chartScheme (idEtaleChart 
         (((testToposHom τ).toToposHom.pushforward.obj F).obj.map
           ((selfOpensFunctor B S hS T).map (homOfLE h)).op x))
     (fun F x => F.obj.map ((selfOpensFunctor B S hS T').map
-        (homOfLE (Scheme.Hom.preimage_mono _ h))).op (directImageSelfOpensSection τ O F x))
+        (homOfLE (AlgebraicGeometry.Scheme.Hom.preimage_mono _ h))).op (directImageSelfOpensSection τ O F x))
     (fun g x => ?_) (fun g x => ?_) F x
   · dsimp only
     rw [← NatTrans.naturality_apply ((testToposHom τ).toToposHom.pushforward.map g).hom]
@@ -128,7 +130,7 @@ theorem zariskiReading_pushforwardModules_map_apply
     ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T)).obj
           ((testToposHom τ).pushforwardModules.obj M)).val.map i x =
       ((testToposHom τ).toToposHom.pushforward.obj
-        ((Sheaf.moduleSheafFunctor (testRing T')).obj M)).obj.map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M)).obj.map
           ((selfOpensFunctor B S hS T).map i.unop).op x :=
   rfl
 
@@ -136,9 +138,9 @@ theorem zariskiReading_pushforwardModules_map_apply
 theorem pushforward_zariskiReading_map_apply
     (M : SheafOfModules.{u} (structureRingSheaf B S hS (yonedaSpace B S hS T')))
     {O O' : (chartScheme (idEtaleChart B S hS T)).Opensᵒᵖ} (i : O ⟶ O')
-    (y : ((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
+    (y : ((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
         ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T')).obj M)).val.obj O) :
-    ((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
         ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T')).obj M)).val.map i y =
       M.val.map ((selfOpensFunctor B S hS T').map
         ((TopologicalSpace.Opens.map ((BigFppfOver.toScheme B S hS).map τ).base).map
@@ -154,16 +156,16 @@ theorem directImageSelfOpensModuleSection_naturality
     directImageSelfOpensModuleSection τ O'.unop M
         (((SheafOfModules.pushforward (selfOpensStructureMap B S hS T)).obj
           ((testToposHom τ).pushforwardModules.obj M)).val.map i x) =
-      ((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
         ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T')).obj M)).val.map i
         (directImageSelfOpensModuleSection τ O.unop M x) := by
   refine (congrArg (directImageSelfOpensModuleSection τ O'.unop M)
     (zariskiReading_pushforwardModules_map_apply τ M i x)).trans ?_
   refine (directImageSelfOpensSection_restrict τ O.unop O'.unop (leOfHom i.unop)
-    ((Sheaf.moduleSheafFunctor (testRing T')).obj M) x).trans ?_
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M) x).trans ?_
   refine Eq.trans ?_ (pushforward_zariskiReading_map_apply τ M i _).symm
-  refine (congrArg (fun k => ((Sheaf.moduleSheafFunctor (testRing T')).obj M).obj.map k
-      (directImageSelfOpensSection τ O.unop ((Sheaf.moduleSheafFunctor (testRing T')).obj M) x))
+  refine (congrArg (fun k => ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M).obj.map k
+      (directImageSelfOpensSection τ O.unop ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M) x))
     (congrArg Quiver.Hom.op (congrArg (selfOpensFunctor B S hS T').map
       (Subsingleton.elim _
         ((TopologicalSpace.Opens.map ((BigFppfOver.toScheme B S hS).map τ).base).map
@@ -175,7 +177,7 @@ def zariskiDirectImagePresheafHom
     (M : SheafOfModules.{u} (structureRingSheaf B S hS (yonedaSpace B S hS T'))) :
     ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T)).obj
         ((testToposHom τ).pushforwardModules.obj M)).val.presheaf ⟶
-      ((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
         ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T')).obj M)).val.presheaf where
   app O := AddCommGrpCat.ofHom (AddMonoidHom.mk' (directImageSelfOpensModuleSection τ O.unop M)
     (directImageSelfOpensModuleSection_add τ O.unop M))
@@ -191,7 +193,7 @@ def zariskiDirectImageModuleHom
     (M : SheafOfModules.{u} (structureRingSheaf B S hS (yonedaSpace B S hS T'))) :
     (SheafOfModules.pushforward (selfOpensStructureMap B S hS T)).obj
         ((testToposHom τ).pushforwardModules.obj M) ⟶
-      (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).obj
         ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T')).obj M) :=
   ⟨PresheafOfModules.homMk (zariskiDirectImagePresheafHom τ M)
     (fun O r x => directImageSelfOpensModuleSection_smul τ O.unop M r x)⟩
@@ -235,11 +237,11 @@ theorem zariskiDirectImageModuleHom_naturality
     (SheafOfModules.pushforward (selfOpensStructureMap B S hS T)).map
         ((testToposHom τ).pushforwardModules.map g) ≫ zariskiDirectImageModuleHom τ M' =
       zariskiDirectImageModuleHom τ M ≫
-        (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ)).map
           ((SheafOfModules.pushforward (selfOpensStructureMap B S hS T')).map g) := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun O => ?_)
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-  exact directImageSelfOpensSection_map τ O.unop ((Sheaf.moduleSheafFunctor (testRing T')).map g) x
+  exact directImageSelfOpensSection_map τ O.unop ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).map g) x
 
 /-- The identification of sections is bijective on every open. -/
 theorem directImageSelfOpensSection_bijective (O : (chartScheme (idEtaleChart B S hS T)).Opens)
@@ -257,7 +259,7 @@ theorem directImageSelfOpensSection_bijective (O : (chartScheme (idEtaleChart B 
   exact h2.comp h1
 
 /-- A morphism of sheaves of modules which is bijective on sections is an isomorphism. -/
-theorem _root_.SheafOfModules.isIso_of_bijective_val_app' {C : Type*} [Category C]
+theorem _root_.Stacks.SheafOfModules.isIso_of_bijective_val_app' {C : Type*} [Category C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} {M N : SheafOfModules.{u} R}
     (g : M ⟶ N) (hg : ∀ U : Cᵒᵖ, Function.Bijective (g.val.app U).hom) : IsIso g := by
   have hiso : IsIso ((SheafOfModules.forget R ⋙ PresheafOfModules.toPresheaf R.obj).map g) := by
@@ -270,8 +272,9 @@ theorem isIso_zariskiDirectImageModuleHom
     (M : SheafOfModules.{u} (structureRingSheaf B S hS (yonedaSpace B S hS T'))) :
     IsIso (zariskiDirectImageModuleHom τ M) :=
   SheafOfModules.isIso_of_bijective_val_app' _ fun O =>
-    directImageSelfOpensSection_bijective τ O.unop ((Sheaf.moduleSheafFunctor (testRing T')).obj M)
+    directImageSelfOpensSection_bijective τ O.unop ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M)
 
 end Modules
 
 end AlgebraicGeometry.Space
+end Stacks

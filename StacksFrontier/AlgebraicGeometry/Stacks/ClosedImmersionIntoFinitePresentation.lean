@@ -76,18 +76,20 @@ on the size of the index set is assumed anywhere.
 * [Stacks Project, Tag 0CPA](https://stacks.math.columbia.edu/tag/0CPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace NoetherianLimitSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
   (D : NoetherianLimitSystem B S hS hZ I)
 
 /-- The limit `Y` of a Noetherian limit system, as an algebraic space. -/
@@ -105,8 +107,8 @@ end NoetherianLimitSystem
 
 namespace GoodDiagram.SystemMorphism
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
   {D : NoetherianLimitSystem B S hS hZ I}
   {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt}
   {pY : Y ⟶ D.limitCone.pt} {pZ : Z ⟶ D.limitCone.pt}
@@ -233,8 +235,8 @@ end GoodDiagram.SystemMorphism
 
 namespace GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
   {D : NoetherianLimitSystem B S hS hZ I} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {pX : X ⟶ D.limitCone.pt}
 
@@ -264,8 +266,9 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z Z' : AlgebraicSpaces B S hS}
 
 /-- A map `a : R ⟶ U` over the base whose base change commutes with the projections is a base
@@ -319,11 +322,12 @@ theorem isSmooth_baseChange (G : GroupoidInAlgebraicSpaces B S hS Z) (f : Z' ⟶
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open Space Space.GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
   {D : NoetherianLimitSystem B S hS hZ I}
 
 section Pairs
@@ -998,7 +1002,7 @@ theorem isClosedImmersion_objects :
       ((imageCone Δ.objects).π.app ((Over.map (homOfLE Δ.le_objects).op).obj
         (Over.mk (homOfLE h).op)))
       (by rw [imageCone_π_ι_assoc, stageMap_fst]; rfl) :
-        G.objects.obj ⟶ pullback (D.limitCone.π.app (op i))
+        G.objects.obj ⟶ Limits.pullback (D.limitCone.π.app (op i))
           ((stageImage Δ.objects ((Over.map (homOfLE Δ.le_objects).op).obj
             (Over.mk (homOfLE h).op))).ι ≫ pullback.fst _ _)) :=
   isClosedImmersion_lift_imageCone_π Δ.objects (Δ.le_objects.trans h)
@@ -1193,11 +1197,11 @@ theorem LimitDescent.nonempty_of_noetherianApproximation
     (hUft : Space.IsFiniteType B S hS G.objectsToBase.hom)
     (hRqs : Space.IsQuasiSeparated B S hS G.arrowsToBase.hom)
     (hRft : Space.IsFiniteType B S hS G.arrowsToBase.hom)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
     Nonempty (LimitDescent G) := by
   obtain ⟨hPqs, hTqs⟩ := pairs_triples_isQuasiSeparated hG hUqs hRqs hRft
   obtain ⟨hPft, hTft⟩ := pairs_triples_isFiniteType hG hUqs hRqs hRft
@@ -1217,3 +1221,4 @@ end Descent
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

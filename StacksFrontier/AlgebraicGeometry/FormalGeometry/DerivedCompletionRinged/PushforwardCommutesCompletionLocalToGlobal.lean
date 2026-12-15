@@ -86,6 +86,7 @@ the generating family, and none on countable coproducts in a derived category.
 * [Stacks Project, Tag 0D6G](https://stacks.math.columbia.edu/tag/0D6G)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -94,8 +95,8 @@ attribute [local instance] AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDeri
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.Localization
 
@@ -182,7 +183,7 @@ at the localized morphism, read across those two identifications by
 The two terminal objects the globally generated statement asks for are free on a slice: `V` is
 terminal in `𝒟/V` and its image is `u(V)`, terminal in `𝒞/u(V)`. -/
 theorem isIso_derivedCompletionPushforwardComparison_localized_overIdeal (V : Y.C) {r : ℕ}
-    (t : Fin r → Presheaf.globalSections ((Y.over V).O.obj ⋙ forget CommRingCat.{u}))
+    (t : Fin r → CategoryTheory.Presheaf.globalSections ((Y.over V).O.obj ⋙ forget CommRingCat.{u}))
     (ht : overIdeal I V = generatedIdealSheaf t)
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :
     IsIso ((derivedCompletionPushforwardComparison (f.localized V) (overIdeal I V)
@@ -343,3 +344,4 @@ end Local
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

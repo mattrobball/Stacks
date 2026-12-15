@@ -41,13 +41,15 @@ bicategory of adjunctions; the coherences on the sites are the ones proved there
 * [Stacks Project, Tag 021J](https://stacks.math.columbia.edu/tag/021J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtaleGluing
 
@@ -189,7 +191,7 @@ nose; its composition constraint is the inverse of
 `AlgebraicGeometry.smallEtaleSheafPullbackCompIso`. -/
 @[sga "4 VIII 3.4" "more general"]
 public def pseudofunctor : Pseudofunctor (LocallyDiscrete B.Schemeᵒᵖ) Cat :=
-  LocallyDiscrete.mkPseudofunctorOfLeftAdjoints
+  CategoryTheory.LocallyDiscrete.mkPseudofunctorOfLeftAdjoints
     (fun X : B.Scheme => Cat.of (Sheaf (SmallEtale.topology B X.obj X.property) A))
     (fun f => smallEtaleSheafPullback B A f) (fun f => pushforward B A f)
     (fun f => (smallEtaleBaseChange B f).sheafAdjunctionContinuous A _ _)
@@ -235,3 +237,4 @@ end SmallEtaleGluing
 end AlgebraicGeometry
 
 end
+end Stacks

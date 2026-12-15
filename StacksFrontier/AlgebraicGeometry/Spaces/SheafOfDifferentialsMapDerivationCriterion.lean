@@ -87,15 +87,17 @@ of `Θ` is obtained from it by postcomposition.
   differentials and its universal derivation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y X' Y' : AlgebraicSpaces B S hS}
 
 /-- **Restriction of derivations along the top edge of a commutative square.**  For a morphism
@@ -194,3 +196,4 @@ theorem isIso_of_bijective_restrictDerivation (f : X' ⟶ X) (p : X ⟶ Y) (p' :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -37,15 +37,17 @@ which the library has: that `Γ(Cris(X/S), F)` is the limit of the tower of fini
 sections, and that the transition maps of that tower are surjective on an injective sheaf.
 -/
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- The product of a countable family of abelian groups is the group of dependent functions.
 This is `AddCommGrpCat.HasLimit.productLimitCone` read as an isomorphism with `∏ᶜ`. -/
@@ -112,3 +114,4 @@ public theorem isDerivedLimit_of_limit_cone_of_epi_addCommGrpCat
 end DerivedCategory
 
 end
+end Stacks

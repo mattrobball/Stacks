@@ -201,7 +201,7 @@ private lemma sieve₀_preZeroHypercover {U : C} (S : Sieve U) :
 /-- Sieve form of **Stacks 090H**: a covering sieve `S` of a quasi-compact object `U` contains a
 family `𝒲` of morphisms to `U`, indexed by a finite type, which is refined by a covering family
 `𝒱` of `U`. -/
-private lemma exists_finite_family_of_isQuasiCompactObject {U : C} (hU : J.IsQuasiCompactObject U)
+private lemma exists_finite_family_of_isQuasiCompactObject {U : C} (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U))
     {S : Sieve U} (hS : S ∈ J U) :
     ∃ (𝒲 : PreZeroHypercover.{max u v} U) (_ : Finite 𝒲.I₀) (_ : ∀ t, S (𝒲.f t)) (𝒱 :
       PreZeroHypercover.{max u v} U) (_ : 𝒱.Hom 𝒲), 𝒱.sieve₀ ∈ J U := by
@@ -221,7 +221,7 @@ section FiniteCoverings
 /-- Every covering sieve of `U` is refined by a covering family of `U` with finite index type
 whose members have pairwise fibre products over `U`, and those fibre products are quasi-compact
 objects of the site. This is the hypothesis of part (4) of the source. -/
-public def _root_.CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCoverings
+public def _root_.Stacks.CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCoverings
     {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (U : C) : Prop :=
   ∀ S ∈ J U,
     ∃ 𝒱 : PreZeroHypercover.{max u v} U,
@@ -230,7 +230,7 @@ public def _root_.CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCover
         𝒱.sieve₀ ≤ S ∧
         ∀ j j' : 𝒱.I₀,
           ∃ (W : C) (p : W ⟶ 𝒱.X j) (q : W ⟶ 𝒱.X j'),
-            IsPullback p q (𝒱.f j) (𝒱.f j') ∧ J.IsQuasiCompactObject W
+            IsPullback p q (𝒱.f j) (𝒱.f j') ∧ (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -241,7 +241,7 @@ private lemma isQuasiCompactObject_of_forall_exists_finite {U : C}
     (H :
       ∀ S ∈ J U,
         ∃ 𝒱 : PreZeroHypercover.{max u v} U, Finite 𝒱.I₀ ∧ 𝒱.sieve₀ ∈ J U ∧ 𝒱.sieve₀ ≤ S) :
-    J.IsQuasiCompactObject U := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U) := by
   intro 𝒰 h𝒰
   obtain ⟨𝒱, hfin, h𝒱, hle⟩ := H 𝒰.sieve₀ h𝒰
   choose s α hα using fun c : 𝒱.I₀ => (Sieve.mem_ofArrows_iff _ _ _).1 (hle _ (𝒱.sieve₀_f c))
@@ -250,7 +250,7 @@ private lemma isQuasiCompactObject_of_forall_exists_finite {U : C}
 /-- The hypothesis of part (4) makes `U` quasi-compact; this is how the source invokes
 Stacks 0D05. Only the finiteness of the refining families is used, not their fibre products. -/
 private lemma isQuasiCompactObject_of_hasFiniteQuasiCompactCoverings {U : C}
-    (H : J.HasFiniteQuasiCompactCoverings U) : J.IsQuasiCompactObject U :=
+    (H : (CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCoverings J U)) : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U) :=
   isQuasiCompactObject_of_forall_exists_finite fun S hS => by
     obtain ⟨𝒱, hfin, h𝒱, hle, -⟩ := H S hS
     exact ⟨𝒱, hfin, h𝒱, hle⟩
@@ -613,7 +613,7 @@ private lemma injective_ι_app_of_mono (hmono : ∀ (i j : I) (f : i ⟶ j), Mon
 /-! ### Part (2): quasi-compact objects -/
 
 /-- **Part (2)** of the source, in the form used by the rest of the argument. -/
-private lemma exists_transition_of_isQuasiCompactObject {W : C} (hW : J.IsQuasiCompactObject W)
+private lemma exists_transition_of_isQuasiCompactObject {W : C} (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W))
     (i : I) (a b : (F.obj i).obj.obj (op W))
     (h : (colimit.ι F i).hom.app (op W) a = (colimit.ι F i).hom.app (op W) b) :
     ∃ (k : I) (w : i ⟶ k), (F.map w).hom.app (op W) a = (F.map w).hom.app (op W) b := by
@@ -630,7 +630,7 @@ private lemma exists_transition_of_isQuasiCompactObject {W : C} (hW : J.IsQuasiC
 /-- **Part (3)** of the source, in the form from which surjectivity of `Ψ` is read off: the local
 sections provided by quasi-compactness live over a single index, and glue there. -/
 private lemma exists_section_of_isQuasiCompactObject_of_mono
-    (hmono : ∀ (i j : I) (f : i ⟶ j), Mono (F.map f)) {U : C} (hU : J.IsQuasiCompactObject U)
+    (hmono : ∀ (i j : I) (f : i ⟶ j), Mono (F.map f)) {U : C} (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U))
     (t : (colimit F).obj.obj (op U)) :
     ∃ (i : I) (s : (F.obj i).obj.obj (op U)), (colimit.ι F i).hom.app (op U) s = t := by
   obtain ⟨S, hS, hSloc⟩ := exists_local_section F U t
@@ -651,7 +651,7 @@ private lemma exists_section_of_isQuasiCompactObject_of_mono
 covering family is finite from the outset, and compatibility of the resulting sections comes from
 part (2) applied to the pairwise pullbacks. -/
 private lemma exists_section_of_hasFiniteQuasiCompactCoverings {U : C}
-    (H : J.HasFiniteQuasiCompactCoverings U) (t : (colimit F).obj.obj (op U)) :
+    (H : (CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCoverings J U)) (t : (colimit F).obj.obj (op U)) :
     ∃ (i : I) (s : (F.obj i).obj.obj (op U)), (colimit.ι F i).hom.app (op U) s = t := by
   obtain ⟨S, hS, hSloc⟩ := exists_local_section F U t
   obtain ⟨𝒱, hfin, h𝒱, hle, hsq⟩ := H S hS
@@ -696,14 +696,14 @@ sheaves of sets and `U` an object of `C`. For the canonical map
 The four conjuncts are the four parts of the source, in order. -/
 @[stacks 0738 "Sections over U of a filtered colimit of sheaves of sets.",
   sga "4 VI 1.23" "(i) qc ⇒ inj"]
-public theorem injective_and_bijective_colimit_post_sheafSections {C : Type u} [Category.{v} C]
+public theorem _root_.Stacks.CategoryTheory.Sheaf.injective_and_bijective_colimit_post_sheafSections {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) {I : Type w₁} [Category.{w₂} I] [IsFiltered I]
     [HasColimitsOfShape I (Type max u v)] (F : I ⥤ Sheaf J (Type max u v)) (U : C) :
     ((∀ (i j : I) (f : i ⟶ j), Mono (F.map f)) →
         Function.Injective (colimit.post F ((sheafSections J (Type max u v)).obj (op U)))) ∧
-      (J.IsQuasiCompactObject U →
+      ((Stacks.CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U) →
         Function.Injective (colimit.post F ((sheafSections J (Type max u v)).obj (op U)))) ∧
-      (J.IsQuasiCompactObject U →
+      ((Stacks.CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U) →
         (∀ (i j : I) (f : i ⟶ j), Mono (F.map f)) →
         Function.Bijective (colimit.post F ((sheafSections J (Type max u v)).obj (op U)))) ∧
       ((∀ S ∈ J U,
@@ -713,7 +713,7 @@ public theorem injective_and_bijective_colimit_post_sheafSections {C : Type u} [
               𝒱.sieve₀ ≤ S ∧
               ∀ j j' : 𝒱.I₀,
                 ∃ (W : C) (p : W ⟶ 𝒱.X j) (q : W ⟶ 𝒱.X j'),
-                  IsPullback p q (𝒱.f j) (𝒱.f j') ∧ J.IsQuasiCompactObject W) →
+                  IsPullback p q (𝒱.f j) (𝒱.f j') ∧ (Stacks.CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) →
         Function.Bijective (colimit.post F ((sheafSections J (Type max u v)).obj (op U)))) :=
   ⟨fun hmono => injective_post_sections F U (exists_transition_of_mono F hmono U), fun hU =>
     injective_post_sections F U (exists_transition_of_isQuasiCompactObject F hU), fun hU hmono =>
@@ -841,7 +841,7 @@ for sheafified representables at index universe `Type max u v`, in both directio
 presheaf-level forward implication for an index in `Type v`. Stacks 0GMS case (2) consumes it. -/
 public lemma isLocallySurjective_sigmaDesc_sheafifiedYoneda_map_iff {S : C} {ι : Type max u v}
     {X : ι → C} (p : ∀ i, X i ⟶ S) :
-    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i ↦ (Sheaf.sheafifiedYoneda J).map (p i)) ↔
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i)) ↔
       Sieve.ofArrows X p ∈ J S := by
   -- sheafification commutes with the coproduct, its comparison morphism being an isomorphism —
   -- hence a surjection — because `presheafToSheaf` is a left adjoint
@@ -849,7 +849,7 @@ public lemma isLocallySurjective_sigmaDesc_sheafifiedYoneda_map_iff {S : C} {ι 
     (sigmaComparison (presheafToSheaf J (Type max u v)) fun i ↦ uliftYoneda.{u}.obj (X i)) ≫
         (presheafToSheaf J (Type max u v)).map
           (Limits.Sigma.desc fun i ↦ uliftYoneda.{u}.map (p i)) =
-      Limits.Sigma.desc fun i ↦ (Sheaf.sheafifiedYoneda J).map (p i) :=
+      Limits.Sigma.desc fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).map (p i) :=
     sigmaComparison_map_desc _ _ _ _
   exact
     (isLocallySurjective_iff_of_fac fac).trans
@@ -893,16 +893,16 @@ section of `F` over `V` whose image under `p` is the restriction of the tautolog
 every `h : W ⟶ V`, the morphism `h_W^# ⟶ F` corresponding to `t|_W` composes with `p` to the
 morphism `h_{h ≫ g}^#` induced by `h ≫ g : W ⟶ U`. -/
 private lemma comp_eq_sheafifiedYoneda_map {F : Sheaf J (Type max u v)} {W V U : C}
-    {p : F ⟶ (Sheaf.sheafifiedYoneda J).obj U} {g : V ⟶ U} {t : F.obj.obj (op V)}
+    {p : F ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U} {g : V ⟶ U} {t : F.obj.obj (op V)}
     (ht :
       p.hom.app (op V) t =
-        ((Sheaf.sheafifiedYoneda J).obj U).obj.map g.op (Sheaf.tautologicalSection J U))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj U).obj.map g.op (CategoryTheory.Sheaf.tautologicalSection J U))
     (h : W ⟶ V) :
-    (Sheaf.sectionEquiv J).symm (F.obj.map h.op t) ≫ p =
-      (Sheaf.sheafifiedYoneda J).map (h ≫ g) := by
-  apply (Sheaf.sectionEquiv J).injective
-  rw [Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply, NatTrans.naturality_apply, ht, ←
-    Functor.map_comp_apply, ← op_comp, Sheaf.map_op_tautologicalSection]
+    (CategoryTheory.Sheaf.sectionEquiv J).symm (F.obj.map h.op t) ≫ p =
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).map (h ≫ g) := by
+  apply (CategoryTheory.Sheaf.sectionEquiv J).injective
+  rw [CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply, NatTrans.naturality_apply, ht, ←
+    Functor.map_comp_apply, ← op_comp, CategoryTheory.Sheaf.map_op_tautologicalSection]
 
 end Stacks.Sites.QuasiCompactCriterion
 
@@ -924,9 +924,9 @@ by `U`. -/
 @[stacks 0D06 "An object of a site is quasi-compact if and only if the sheafification of the
   presheaf it represents is a quasi-compact object of the topos of sheaves of sets.", sga
     "4 VI 1.2"]
-public theorem isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda {C : Type u}
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda {C : Type u}
     [Category.{v} C] (J : GrothendieckTopology C) (U : C) :
-    J.IsQuasiCompactObject U ↔ Sheaf.IsQuasiCompact ((Sheaf.sheafifiedYoneda J).obj U) := by
+    (Stacks.CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U) ↔ Stacks.CategoryTheory.Sheaf.IsQuasiCompact ((Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj U) := by
   constructor
   · -- (1) ⇒ (2)
     intro hU I G f hf
@@ -934,15 +934,15 @@ public theorem isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda {C : Typ
     -- `{V a ⟶ U}` and for each `a` a section of `G (idx a)` over `V a` mapping to `id_U|_{V a}`
     obtain ⟨A, V, r, hVr⟩ :=
       Sieve.exists_eq_ofArrows
-        ((⨆ i, Subfunctor.range (f i).hom).sieveOfSection (Sheaf.tautologicalSection J U))
+        ((⨆ i, Subfunctor.range (f i).hom).sieveOfSection (Stacks.CategoryTheory.Sheaf.tautologicalSection J U))
     have hcov : Sieve.ofArrows V r ∈ J U :=
-      hVr ▸ sieveOfSection_iSup_range_mem hf (Y := op U) (Sheaf.tautologicalSection J U)
+      hVr ▸ sieveOfSection_iSup_range_mem hf (Y := op U) (Stacks.CategoryTheory.Sheaf.tautologicalSection J U)
     have hsec :
       ∀ a : A,
         ∃ (i : I) (t : (G i).obj.obj (op (V a))),
           (f i).hom.app (op (V a)) t =
-            ((Sheaf.sheafifiedYoneda J).obj U).obj.map (r a).op
-              (Sheaf.tautologicalSection J U) := by
+            ((Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj U).obj.map (r a).op
+              (Stacks.CategoryTheory.Sheaf.tautologicalSection J U) := by
       intro a
       rw [← mem_iSup_range_iff]
       have ha : Sieve.ofArrows V r (r a) := Sieve.ofArrows_mk V r a
@@ -954,10 +954,10 @@ public theorem isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda {C : Typ
     -- each member of the refined covering is a morphism over `U` into one `G (idx (φ.s₀ b))`
     have hm :
       ∀ b : 𝒱.I₀,
-        ∃ m : (Sheaf.sheafifiedYoneda J).obj (𝒱.X b) ⟶ G (idx (φ.s₀ b)),
-          m ≫ f (idx (φ.s₀ b)) = (Sheaf.sheafifiedYoneda J).map (𝒱.f b) :=
+        ∃ m : (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj (𝒱.X b) ⟶ G (idx (φ.s₀ b)),
+          m ≫ f (idx (φ.s₀ b)) = (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).map (𝒱.f b) :=
       fun b ↦
-      ⟨(Sheaf.sectionEquiv J).symm ((G (idx (φ.s₀ b))).obj.map (φ.h₀ b).op (t (φ.s₀ b))), by
+      ⟨(Stacks.CategoryTheory.Sheaf.sectionEquiv J).symm ((G (idx (φ.s₀ b))).obj.map (φ.h₀ b).op (t (φ.s₀ b))), by
         rw [comp_eq_sheafifiedYoneda_map (ht (φ.s₀ b)) (φ.h₀ b), φ.w₀ b]⟩
     choose m hm using hm
     -- so the surjection from the refined covering (Stacks 00WT) factors through finitely many `G
@@ -966,7 +966,7 @@ public theorem isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda {C : Typ
       ⟨Set.range (idx ∘ φ.s₀), by
         rw [Set.range_comp]; exact hfin.image _, ?_⟩
     exact
-      CategoryTheory.Sheaf.isLocallySurjective_of_sigmaDesc_fac
+      Stacks.CategoryTheory.Sheaf.isLocallySurjective_of_sigmaDesc_fac
         ((isLocallySurjective_sigmaDesc_sheafifiedYoneda_map_iff 𝒱.f).2 h𝒱)
         (fun b ↦
           m b ≫ Limits.Sigma.ι (fun j : Set.range (idx ∘ φ.s₀) ↦ G (j : I)) ⟨idx (φ.s₀ b), b, rfl⟩)
@@ -975,8 +975,8 @@ public theorem isQuasiCompactObject_iff_isQuasiCompact_sheafifiedYoneda {C : Typ
   · -- (2) ⇒ (1)
     intro h2 𝒰 h𝒰
     obtain ⟨T, hTfin, hTls⟩ :=
-      h2 𝒰.I₀ (fun i ↦ (Sheaf.sheafifiedYoneda J).obj (𝒰.X i))
-        (fun i ↦ (Sheaf.sheafifiedYoneda J).map (𝒰.f i))
+      h2 𝒰.I₀ (fun i ↦ (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj (𝒰.X i))
+        (fun i ↦ (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).map (𝒰.f i))
         ((isLocallySurjective_sigmaDesc_sheafifiedYoneda_map_iff 𝒰.f).2 h𝒰)
     refine
       ⟨{ I₀ := T, X := fun j ↦ 𝒰.X j.val, f := fun j ↦ 𝒰.f j.val },
@@ -1634,7 +1634,7 @@ Given a surjection `∐_a G a ⟶ Y`, the subsheaves `preimageRangeSheaf p (f a)
 finitely many of them already do; the same equivalence then says that the corresponding `f a` still
 cover `Y`. -/
 private lemma isQuasiCompact_of_isLocallySurjective {X Y : Sheaf J (Type max u v)} (p : X ⟶ Y)
-    [Sheaf.IsLocallySurjective p] (hX : Sheaf.IsQuasiCompact X) : Sheaf.IsQuasiCompact Y := by
+    [Sheaf.IsLocallySurjective p] (hX : CategoryTheory.Sheaf.IsQuasiCompact X) : CategoryTheory.Sheaf.IsQuasiCompact Y := by
   intro α G f hf
   have hν : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun a : α => preimageRangeι p (f a)) := by
     constructor
@@ -1663,8 +1663,8 @@ private lemma isQuasiCompact_terminal_of_covering_set {S : Set (Sheaf J (Type ma
       ∀ G : Sheaf J (Type max u v),
         Sheaf.IsLocallySurjective (terminal.from G) →
           ∃ K ∈ S, Nonempty (K ⟶ G) ∧ Sheaf.IsLocallySurjective (terminal.from K))
-    (hSb : ∀ K ∈ S, Sheaf.IsQuasiCompact (K ⨯ K)) :
-    Sheaf.IsQuasiCompact (⊤_ (Sheaf J (Type max u v))) := by
+    (hSb : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact (K ⨯ K)) :
+    CategoryTheory.Sheaf.IsQuasiCompact (⊤_ (Sheaf J (Type max u v))) := by
   obtain ⟨K₀, hK₀S, -, hK₀surj⟩ :=
     hSa _
       (by
@@ -1730,7 +1730,7 @@ The map from the coproduct of the family is locally surjective, so already the c
 finite subfamily surjects onto the sheaf; an upper bound of that subfamily then contains every
 section locally, hence contains it. -/
 private lemma exists_mem_of_isQuasiCompact' {X : Sheaf J (Type max u v)}
-    (hX : Sheaf.IsQuasiCompact X) {β : Type max u v} (A : β → Subfunctor X.obj)
+    (hX : CategoryTheory.Sheaf.IsQuasiCompact X) {β : Type max u v} (A : β → Subfunctor X.obj)
     (hsheaf : ∀ b, Presheaf.IsSheaf J (A b).toFunctor)
     (hdir : ∀ T : Set β, T.Finite → ∃ b, ∀ c ∈ T, A c ≤ A b)
     (hcov :
@@ -1761,7 +1761,7 @@ type in `Type max u v`: the family is therefore reindexed by the subfunctors it 
 `Subfunctor X.obj` is such a type. This is what stands in for the source's coproduct `∐_{i ∈ I}`
 over the index category of a filtered diagram, which need not exist in `Sheaf J (Type max u v)`. -/
 private lemma exists_mem_of_isQuasiCompact {X : Sheaf J (Type max u v)}
-    (hX : Sheaf.IsQuasiCompact X) {β : Type*} (A : β → Subfunctor X.obj)
+    (hX : CategoryTheory.Sheaf.IsQuasiCompact X) {β : Type*} (A : β → Subfunctor X.obj)
     (hsheaf : ∀ b, Presheaf.IsSheaf J (A b).toFunctor)
     (hdir : ∀ T : Set β, T.Finite → ∃ b, ∀ c ∈ T, A c ≤ A b)
     (hcov :
@@ -1917,7 +1917,7 @@ quasi-compact sheaf to `F i` which agree in the colimit agree after a transition
 
 The subsheaves on which the two morphisms agree after a transition map out of `i` form a directed
 family, `I` being filtered, and it covers every section locally by `exists_local_transition`. -/
-private lemma exists_transition_comp_eq {X : Sheaf J (Type max u v)} (hX : Sheaf.IsQuasiCompact X)
+private lemma exists_transition_comp_eq {X : Sheaf J (Type max u v)} (hX : CategoryTheory.Sheaf.IsQuasiCompact X)
     (i : I) (φ ψ : X ⟶ F.obj i) (h : φ ≫ colimit.ι F i = ψ ≫ colimit.ι F i) :
     ∃ (k : I) (w : i ⟶ k), φ ≫ F.map w = ψ ≫ F.map w := by
   classical
@@ -1952,7 +1952,7 @@ private lemma exists_transition_comp_eq {X : Sheaf J (Type max u v)} (hX : Sheaf
 /-- **Part (2)** of the source: `Ψ` is injective as soon as the terminal sheaf is quasi-compact,
 that is, as soon as the topos is. -/
 private lemma injective_post_Γ_of_isQuasiCompact
-    (hT : Sheaf.IsQuasiCompact (⊤_ (Sheaf J (Type max u v)))) :
+    (hT : CategoryTheory.Sheaf.IsQuasiCompact (⊤_ (Sheaf J (Type max u v)))) :
     Function.Injective (colimit.post F (Sheaf.Γ J (Type max u v))) :=
   injective_post_Γ_of_exists F fun i φ ψ h => exists_transition_comp_eq F hT i φ ψ h
 
@@ -1963,7 +1963,7 @@ the image of `colimit.ι F i` form a directed family which covers every section 
 This is the form in which the source's coproduct `∐_{i ∈ I}` is used; see the implementation
 notes. -/
 private lemma exists_forall_mem_preimageRange {X : Sheaf J (Type max u v)}
-    (hX : Sheaf.IsQuasiCompact X) (s : X ⟶ colimit F) :
+    (hX : CategoryTheory.Sheaf.IsQuasiCompact X) (s : X ⟶ colimit F) :
     ∃ i : I, ∀ (W : Cᵒᵖ) (x : X.obj.obj W), x ∈ (preimageRange s (colimit.ι F i)).obj W := by
   classical
   refine
@@ -1991,7 +1991,7 @@ sections (`injective_ι_app_of_mono`), so the local preimages are unique and glu
 (`exists_preimage_of_injective`) to a section over each object; uniqueness again makes those
 sections natural, and the resulting morphism `σ : ⊤_ ⟶ F.obj i` satisfies
 `σ ≫ colimit.ι F i = s` by construction. -/
-private lemma exists_factor_of_isQuasiCompactTopos_of_mono (hQC : J.IsQuasiCompactTopos)
+private lemma exists_factor_of_isQuasiCompactTopos_of_mono (hQC : (CategoryTheory.GrothendieckTopology.IsQuasiCompactTopos J))
     (hmono : ∀ (i j : I) (f : i ⟶ j), Mono (F.map f))
     (s : ⊤_ (Sheaf J (Type max u v)) ⟶ colimit F) :
     ∃ (i : I) (σ : ⊤_ (Sheaf J (Type max u v)) ⟶ F.obj i), σ ≫ colimit.ι F i = s := by
@@ -2111,7 +2111,7 @@ private lemma bijective_post_Γ_of_covering_set
         (∀ G : Sheaf J (Type max u v),
             Sheaf.IsLocallySurjective (terminal.from G) →
               ∃ K ∈ S, Nonempty (K ⟶ G) ∧ Sheaf.IsLocallySurjective (terminal.from K)) ∧
-          ∀ K ∈ S, Sheaf.IsQuasiCompact (K ⨯ K)) :
+          ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact (K ⨯ K)) :
     Function.Bijective (colimit.post F (Sheaf.Γ J (Type max u v))) := by
   obtain ⟨S, hSa, hSb⟩ := hS
   have hTop := isQuasiCompact_terminal_of_covering_set hSa hSb
@@ -2148,15 +2148,15 @@ private theorem injective_and_bijective_colimit_post_globalSections_proof {C : T
     [HasColimitsOfShape I (Type max u v)] (F : I ⥤ Sheaf J (Type max u v)) :
     ((∀ (i j : I) (f : i ⟶ j), Mono (F.map f)) →
         Function.Injective (colimit.post F (Sheaf.Γ J (Type max u v)))) ∧
-      (J.IsQuasiCompactTopos → Function.Injective (colimit.post F (Sheaf.Γ J (Type max u v)))) ∧
-      (J.IsQuasiCompactTopos →
+      ((CategoryTheory.GrothendieckTopology.IsQuasiCompactTopos J) → Function.Injective (colimit.post F (Sheaf.Γ J (Type max u v)))) ∧
+      ((CategoryTheory.GrothendieckTopology.IsQuasiCompactTopos J) →
         (∀ (i j : I) (f : i ⟶ j), Mono (F.map f)) →
         Function.Bijective (colimit.post F (Sheaf.Γ J (Type max u v)))) ∧
       ((∃ S : Set (Sheaf J (Type max u v)),
           (∀ G : Sheaf J (Type max u v),
               Sheaf.IsLocallySurjective (terminal.from G) →
                 ∃ K ∈ S, Nonempty (K ⟶ G) ∧ Sheaf.IsLocallySurjective (terminal.from K)) ∧
-            ∀ K ∈ S, Sheaf.IsQuasiCompact (K ⨯ K)) →
+            ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact (K ⨯ K)) →
         Function.Bijective (colimit.post F (Sheaf.Γ J (Type max u v)))) :=
   ⟨injective_post_Γ_of_mono F, injective_post_Γ_of_isQuasiCompact F, fun hQC hmono =>
     ⟨injective_post_Γ_of_isQuasiCompact F hQC,
@@ -2187,20 +2187,20 @@ of sheaves of sets. For the canonical map
 The four conjuncts are the four parts of the source, in order. -/
 @[stacks 0GMR "Global sections of a filtered colimit of sheaves of sets.",
   sga "4 VI 1.23" "(i) qc⇒inj, X terminal"]
-public theorem injective_and_bijective_colimit_post_globalSections {C : Type u} [Category.{v} C]
+public theorem _root_.Stacks.CategoryTheory.Sheaf.injective_and_bijective_colimit_post_globalSections {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) {I : Type w₁} [Category.{w₂} I] [IsFiltered I]
     [HasColimitsOfShape I (Type max u v)] (F : I ⥤ Sheaf J (Type max u v)) :
     ((∀ (i j : I) (f : i ⟶ j), Mono (F.map f)) →
         Function.Injective (colimit.post F (Γ J (Type max u v)))) ∧
-      (J.IsQuasiCompactTopos → Function.Injective (colimit.post F (Γ J (Type max u v)))) ∧
-      (J.IsQuasiCompactTopos →
+      ((Stacks.CategoryTheory.GrothendieckTopology.IsQuasiCompactTopos J) → Function.Injective (colimit.post F (Γ J (Type max u v)))) ∧
+      ((Stacks.CategoryTheory.GrothendieckTopology.IsQuasiCompactTopos J) →
         (∀ (i j : I) (f : i ⟶ j), Mono (F.map f)) →
         Function.Bijective (colimit.post F (Γ J (Type max u v)))) ∧
       ((∃ S : Set (Sheaf J (Type max u v)),
           (∀ G : Sheaf J (Type max u v),
               IsLocallySurjective (terminal.from G) →
                 ∃ K ∈ S, Nonempty (K ⟶ G) ∧ IsLocallySurjective (terminal.from K)) ∧
-            ∀ K ∈ S, IsQuasiCompact (K ⨯ K)) →
+            ∀ K ∈ S, Stacks.CategoryTheory.Sheaf.IsQuasiCompact (K ⨯ K)) →
         Function.Bijective (colimit.post F (Γ J (Type max u v)))) := by
   apply Stacks.Sites.ColimitGlobalSections.injective_and_bijective_colimit_post_globalSections_proof
 
@@ -2212,7 +2212,7 @@ section.
 Equivalently: the base change of the locally surjective `G ⟶ *` along `K ⟶ *` is locally
 surjective.  This is the step used by Stacks 0GMR (4) and by Stacks 0GN3 to replace a sheaf
 covering the final sheaf by a member of a given covering set. -/
-public theorem isLocallySurjective_prod_snd {C : Type u} [Category.{v} C]
+public theorem _root_.Stacks.CategoryTheory.Sheaf.isLocallySurjective_prod_snd {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {G K : Sheaf J (Type max u v)}
     (hG : IsLocallySurjective (terminal.from G)) :
     IsLocallySurjective (Limits.prod.snd : G ⨯ K ⟶ K) := by
@@ -2236,7 +2236,7 @@ namespace CategoryTheory.Sheaf
 
 /-- In a filtered colimit of sheaves of types whose transition morphisms are monomorphisms,
 every colimit injection is a monomorphism. -/
-public theorem mono_colimit_ι_of_mono_transition
+public theorem _root_.Stacks.CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {I : Type w₁} [Category.{w₂} I] [IsFiltered I]
     [HasColimitsOfShape I (Type (max u v))]
@@ -2251,11 +2251,11 @@ public theorem mono_colimit_ι_of_mono_transition
 
 /-- The sheafified Yoneda embedding sends a morphism whose image under a faithful functor is a
 monomorphism to a monomorphism of sheaves. -/
-public theorem mono_sheafifiedYoneda_map_of_mono_underlying
+public theorem _root_.Stacks.CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying
     {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
     {D : Type*} [Category* D] (T : C ⥤ D) [T.Faithful]
     {A B : C} (f : A ⟶ B) (hf : Mono (T.map f)) :
-    Mono ((sheafifiedYoneda J).map f) := by
+    Mono ((Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).map f) := by
   have hinj : ∀ X : Cᵒᵖ,
       Function.Injective ((uliftYoneda.{u, v, u}.map f).app X) := by
     intro X x y hxy
@@ -2265,7 +2265,7 @@ public theorem mono_sheafifiedYoneda_map_of_mono_underlying
     simpa using congrArg (fun z => T.map (ULift.down z)) hxy
   have hloc : Presheaf.IsLocallyInjective J (uliftYoneda.{u, v, u}.map f) :=
     Presheaf.isLocallyInjective_of_injective J _ hinj
-  have hloc' : IsLocallyInjective ((sheafifiedYoneda J).map f) := by
+  have hloc' : IsLocallyInjective ((Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).map f) := by
     change IsLocallyInjective
       ((presheafToSheaf J (Type (max u v))).map (uliftYoneda.{u, v, u}.map f))
     exact (Presheaf.isLocallyInjective_presheafToSheaf_map_iff J _).2 hloc

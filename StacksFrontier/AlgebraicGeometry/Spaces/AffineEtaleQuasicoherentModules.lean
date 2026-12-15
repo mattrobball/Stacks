@@ -82,15 +82,17 @@ essential smallness.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The affine étale site of `F` with the structure sheaf of Stacks 0H03, as a ringed site.
@@ -140,8 +142,8 @@ theorem isQuasicoherentOnSite_of_isIso_restrictionBaseChange
     (hM : ∀ (U V : AffineEtale B S hS F) (f : U ⟶ V),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u + 1, u + 1} M f.op)) :
     ∃ h : Presheaf.IsSheaf (AffineEtale.topology B S hS F) M.presheaf,
-      (⟨M, h⟩ : SheafOfModules.{u + 1}
-        (affineEtaleRingSheaf B S hS F hF)).IsQuasicoherentOnSite := by
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (⟨M, h⟩ : SheafOfModules.{u + 1}
+        (affineEtaleRingSheaf B S hS F hF))) := by
   have hs : Presheaf.IsSheaf (AffineEtale.topology B S hS F) M.presheaf :=
     isSheaf_of_cartesian_affineEtale.{u, u + 1} B S hS F hF M
       (fun {X Y} f => hM Y.unop X.unop f.unop)
@@ -216,8 +218,8 @@ This is the clause 03DL (6) of Stacks 03DM along the dense subsite inclusion of 
 `Stacks.Sheaves.SpecialCocontinuous.isQuasicoherentOnSite_iff`. -/
 theorem isQuasicoherentOnSite_affineEtaleLiftedModuleRestriction_iff
     (G : SheafOfModules.{u + 1} (liftedSmallEtaleRingSheaf B S hS F)) :
-    G.IsQuasicoherentOnSite ↔
-      ((affineEtaleLiftedModuleRestriction B S hS F hF).obj G).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((affineEtaleLiftedModuleRestriction B S hS F hF).obj G)) := by
   have _hd := (AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF).2
   have _hc := (AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF).1
   have _h1 := hasSheafify_smallEtale_over B S hS F
@@ -274,11 +276,11 @@ theorem affineEtale_quasicoherent_tfae
       [∀ (U V : AffineEtale B S hS F) (f : U ⟶ V),
           IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u + 1, u + 1} M f.op),
         ∃ h : Presheaf.IsSheaf (AffineEtale.topology B S hS F) M.presheaf,
-          (⟨M, h⟩ : SheafOfModules.{u + 1}
-            (affineEtaleRingSheaf B S hS F hF)).IsQuasicoherentOnSite,
+          (Stacks.SheafOfModules.IsQuasicoherentOnSite (⟨M, h⟩ : SheafOfModules.{u + 1}
+            (affineEtaleRingSheaf B S hS F hF))),
         ∃ h : Presheaf.IsSheaf (AffineEtale.topology B S hS F) M.presheaf,
           ∃ G : SheafOfModules.{u + 1} (liftedSmallEtaleRingSheaf B S hS F),
-            G.IsQuasicoherentOnSite ∧
+            (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ∧
               Nonempty ((affineEtaleLiftedModuleRestriction B S hS F hF).obj G ≅ ⟨M, h⟩)] := by
   tfae_have 1 → 2 := isQuasicoherentOnSite_of_isIso_restrictionBaseChange B S hS F hF M
   tfae_have 2 → 1 := fun ⟨h, hq⟩ _ _ f =>
@@ -299,3 +301,4 @@ theorem affineEtale_quasicoherent_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -178,17 +178,17 @@ theorem surjective_cechD_zero_singleton_of_isIdempotentElem {t : A} (ht : IsIdem
 complex `M ⟶ M_e`, whose differential is surjective. -/
 theorem isZero_homology_cechComplex_singleton_one_of_isIdempotentElem {t : A}
     (ht : IsIdempotentElem t) (M : ModuleCat.{max u v} A) :
-    IsZero ((Cech.cechComplex (fun _ : Fin 1 => t) M).homology 1) := by
+    IsZero ((Root.Cech.cechComplex (fun _ : Fin 1 => t) M).homology 1) := by
   set f : Fin 1 → A := fun _ => t with hf
-  have hX₃ : IsZero ((Cech.cechComplex f M).X 2) :=
+  have hX₃ : IsZero ((Root.Cech.cechComplex f M).X 2) :=
     ModuleCat.isZero_iff_subsingleton.2 (subsingleton_cechTerm_of_lt f M (by omega))
-  have hd : (Cech.cechComplex f M).d 0 1 = ModuleCat.ofHom (Cech.cechD f M 0) :=
-    CochainComplex.of_d (fun p => ModuleCat.of A (Cech.cechTerm f (M : Type (max u v)) p))
+  have hd : (Root.Cech.cechComplex f M).d 0 1 = ModuleCat.ofHom (Cech.cechD f M 0) :=
+    CochainComplex.of_d (fun p => ModuleCat.of A (Root.Cech.cechTerm f (M : Type (max u v)) p))
       (fun p => ModuleCat.ofHom (Cech.cechD f (M : Type (max u v)) p)) 0
   rw [← HomologicalComplex.exactAt_iff_isZero_homology,
     HomologicalComplex.exactAt_iff' _ 0 1 2 (by simp) (by simp)]
   refine (ShortComplex.exact_iff_epi _ (hX₃.eq_of_tgt _ _)).2 ?_
-  change Epi ((Cech.cechComplex f M).d 0 1)
+  change Epi ((Root.Cech.cechComplex f M).d 0 1)
   rw [hd]
   exact (ModuleCat.epi_iff_surjective _).2
     (surjective_cechD_zero_singleton_of_isIdempotentElem ht M)
@@ -202,7 +202,7 @@ theorem isZero_homology_extendedCechComplex_singleton_of_isIdempotentElem {t : A
   set f : Fin 1 → A := fun _ => t with hf
   rcases eq_or_lt_of_le (show (1 : ℤ) ≤ i by omega) with rfl | hi'
   · exact (isZero_homology_cechComplex_singleton_one_of_isIdempotentElem.{v} ht M).of_iso
-      ((Cech.cechComplex f M).extendHomologyIso ComplexShape.embeddingUpNat
+      ((Root.Cech.cechComplex f M).extendHomologyIso ComplexShape.embeddingUpNat
         (j := 1) (j' := (1 : ℤ)) (by simp))
   · exact ShortComplex.isZero_homology_of_isZero_X₂ _
       (isZero_extendedCechComplex_X f M i (Or.inr (by push_cast; omega)))

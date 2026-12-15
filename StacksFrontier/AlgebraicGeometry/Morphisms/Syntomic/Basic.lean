@@ -36,30 +36,32 @@ immersions, are then supplied by instance search.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The restriction of a morphism to affine opens is syntomic when its map on sections is. -/
-private theorem syntomic_resLE_of_syntomic_appLE {X S : Scheme.{u}} (f : X ⟶ S) {U : X.Opens}
-    {V : S.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V)
-    (h : (f.appLE V U hUV).hom.Syntomic) : Syntomic (f.resLE V U hUV) := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Syntomic)]
+private theorem syntomic_resLE_of_syntomic_appLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {U : X.Opens}
+    {V : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V)
+    (h : (RingHom.Syntomic (f.appLE V U hUV).hom)) : Syntomic (f.resLE V U hUV) := by
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @Syntomic)]
   exact (RingHom.syntomic_propertyIsLocal.respectsIso.arrow_mk_iso_iff
-    (arrowResLEAppIso f V U hUV)).mpr h
+    (AlgebraicGeometry.arrowResLEAppIso f V U hUV)).mpr h
 
 /-- The four characterizations of a syntomic morphism: the global condition, the condition on
 every compatible pair of affine opens, an open-covering criterion, and an affine-open-covering
 criterion on rings of sections. -/
 @[stacks 01UD "syntomic characterization"]
-theorem syntomic_tfae {X S : Scheme.{u}} (f : X ⟶ S) :
+theorem syntomic_tfae {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     List.TFAE [
       Syntomic f,
-      ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : S.Opens) (_ : IsAffineOpen V)
+      ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V)
         (hUV : U ≤ f ⁻¹ᵁ V),
         letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
         Algebra.Syntomic Γ(S, V) Γ(X, U),
@@ -70,27 +72,27 @@ theorem syntomic_tfae {X S : Scheme.{u}} (f : X ⟶ S) :
             ∀ i, Syntomic (f.resLE (V j) (U i) ((le_iSup U i).trans hU.le)),
       ∃ (J : Type u) (V : J → S.Opens),
         IsOpenCover V ∧
-          (∀ j, IsAffineOpen (V j)) ∧
+          (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
           ∀ j, ∃ (I : Type u) (U : I → X.Opens)
             (hU : (⨆ i, U i) = f ⁻¹ᵁ V j),
-            (∀ i, IsAffineOpen (U i)) ∧
+            (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
               ∀ i,
                 let hUV : U i ≤ f ⁻¹ᵁ V j := (le_iSup U i).trans hU.le
                 letI : Algebra Γ(S, V j) Γ(X, U i) := (f.appLE (V j) (U i) hUV).hom.toAlgebra
                 Algebra.Syntomic Γ(S, V j) Γ(X, U i)] := by
   tfae_have 1 ↔ 2 :=
     ⟨fun hf U hU V hV hUV => (RingHom.syntomic_iff _).mp
-        ((HasRingHomProperty.iff_appLE (P := @Syntomic) (f := f)).mp hf ⟨V, hV⟩ ⟨U, hU⟩ hUV),
-      fun h => (HasRingHomProperty.iff_appLE (P := @Syntomic) (f := f)).mpr
+        ((AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @Syntomic) (f := f)).mp hf ⟨V, hV⟩ ⟨U, hU⟩ hUV),
+      fun h => (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @Syntomic) (f := f)).mpr
         fun V U hUV => (RingHom.syntomic_iff _).mpr (h U.val U.property V.val V.property hUV)⟩
   tfae_have 1 ↔ 3 := by
     constructor
     · intro hf
       refine ⟨ULift.{u} Unit, fun _ => ⊤, by simp [IsOpenCover], fun _ => ?_⟩
       refine ⟨ULift.{u} Unit, fun _ => ⊤, by simp, fun _ => ?_⟩
-      exact IsZariskiLocalAtSource.resLE (P := @Syntomic) (by simp) hf
+      exact AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := @Syntomic) (by simp) hf
     · rintro ⟨J, V, hV, hU⟩
-      apply (IsZariskiLocalAtSource.iff_exists_resLE (P := @Syntomic) (f := f)).mpr
+      apply (AlgebraicGeometry.IsZariskiLocalAtSource.iff_exists_resLE (P := @Syntomic) (f := f)).mpr
       intro x
       obtain ⟨j, hxj⟩ := hV.exists_mem (f x)
       obtain ⟨I, U, hU, hUi⟩ := hU j
@@ -100,7 +102,7 @@ theorem syntomic_tfae {X S : Scheme.{u}} (f : X ⟶ S) :
   tfae_have 1 → 4 := by
     intro hf
     let V : S.affineOpens → S.Opens := fun j => j.val
-    refine ⟨S.affineOpens, V, iSup_affineOpens_eq_top S, fun j => j.property, fun j => ?_⟩
+    refine ⟨S.affineOpens, V, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun j => j.property, fun j => ?_⟩
     let U : {U : X.affineOpens // (U : X.Opens) ≤ f ⁻¹ᵁ V j} → X.Opens := fun i => i.val.val
     have hU : (⨆ i, U i) = f ⁻¹ᵁ V j := by
       refine le_antisymm (iSup_le fun i => i.property) fun x hx => ?_
@@ -120,9 +122,10 @@ theorem syntomic_tfae {X S : Scheme.{u}} (f : X ⟶ S) :
 /-- Restricting a syntomic morphism to compatible open subschemes of its source and target is
 syntomic. -/
 @[stacks 01UD "restriction of a syntomic morphism"]
-theorem syntomic_resLE {X S : Scheme.{u}} {f : X ⟶ S}
+theorem syntomic_resLE {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : Syntomic f) (U : X.Opens) (V : S.Opens) (hUV : U ≤ f ⁻¹ᵁ V) :
     Syntomic (f.resLE V U hUV) :=
-  IsZariskiLocalAtSource.resLE hUV hf
+  AlgebraicGeometry.IsZariskiLocalAtSource.resLE hUV hf
 
 end AlgebraicGeometry
+end Stacks

@@ -35,18 +35,20 @@ vanishes for Tor independent `A` and `B` by Stacks 09DA.
 * [Stacks Project, Tag 09DA](https://stacks.math.columbia.edu/tag/09DA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section NineDiagram
 
@@ -171,8 +173,9 @@ end Transport
 end CommAlgCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z W : AlgebraicSpaces B S hS} {f : X ⟶ Z} {g : Y ⟶ Z} {p : W ⟶ X} {q : W ⟶ Y}
 
 attribute [local instance] HasDerivedCategory.standard
@@ -189,7 +192,7 @@ attribute [local instance high] hasPullback_presheaf_fibreProductCornerCohomolog
 fitting into the upper right corner of the diagram of Stacks 09DK is zero. -/
 theorem isZero_derivedStalk_upperRightCorner_of_torIndependent (hpb : IsPullback p q f g)
     (hTor : TorIndependent X.property Y.property Z.property f.hom g.hom)
-    (E : Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
+    (E : CategoryTheory.Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
       (fibreProductColumnUnit hpb.w) (fibreProductColumnCounit hpb.w))
     (w : GeometricPoint B S hS W.obj) :
     IsZero ((derivedStalk B S hS W w).obj E.obj) := by
@@ -199,7 +202,7 @@ theorem isZero_derivedStalk_upperRightCorner_of_torIndependent (hpb : IsPullback
   obtain rfl := eq_etaleLocalRingMap Y.property g.hom _ hψ₀
   have hT := E.right_distinguished
   rw [fibreProductColumnUnit_comp_transitivityCounit_eq hpb.w] at hT
-  obtain ⟨b', e', hC⟩ := Sheaf.exists_distTriang_derivedModuleFiber_fundamental
+  obtain ⟨b', e', hC⟩ := CategoryTheory.Sheaf.exists_distTriang_derivedModuleFiber_fundamental
     (SmallEtale.topology B S hS W.obj) (geometricSitePoint B S hS W w)
     (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
       (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
@@ -245,7 +248,7 @@ theorem isZero_derivedStalk_upperRightCorner_of_torIndependent (hpb : IsPullback
         (smallToposMorphism B S hS q)).obj (smallEtaleStructureSheafULift B S hS Y)).obj)
             (((geometricSitePoint B S hS W w).presheafFiber (A := CommRingCat.{u + 1})).obj
                 (smallEtaleStructureSheafULift B S hS W).obj) :=
-    Sheaf.isScalarTower_pointStalk.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
+    CategoryTheory.Sheaf.isScalarTower_pointStalk.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
       (geometricSitePoint B S hS W w) (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u
           + 1, u + 1}
       (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
@@ -273,7 +276,7 @@ theorem isZero_derivedStalk_upperRightCorner_of_torIndependent (hpb : IsPullback
                   (liftedBaseRing (B := B) (S := S) (hS := hS) p).obj) (((geometricSitePoint B S hS
                       W w).presheafFiber (A := CommRingCat.{u + 1})).obj
                           (smallEtaleStructureSheafULift B S hS W).obj) :=
-    Sheaf.isScalarTower_pointStalk_base.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
+    CategoryTheory.Sheaf.isScalarTower_pointStalk_base.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
       (geometricSitePoint B S hS W w) (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u
           + 1, u + 1}
       (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
@@ -303,7 +306,7 @@ over `Z`, every object `E` fitting into the upper right corner of the diagram of
 zero. -/
 theorem isZero_upperRightCorner_of_torIndependent (hpb : IsPullback p q f g)
     (hTor : TorIndependent X.property Y.property Z.property f.hom g.hom)
-    (E : Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
+    (E : CategoryTheory.Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
       (fibreProductColumnUnit hpb.w) (fibreProductColumnCounit hpb.w)) :
     IsZero E.obj := by
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
@@ -321,7 +324,7 @@ theorem isIso_fibreProductBiprodMap_of_torIndependent (hpb : IsPullback p q f g)
   obtain ⟨_, h₂⟩ := exists_distTriang_fibreProductColumn hpb.w
   obtain ⟨_, _, _, hc⟩ := distinguished_cocone_triangle (fibreProductBiprodMap hpb.w)
   exact (Triangle.isZero₃_iff_isIso₁ _ hc).1 (isZero_upperRightCorner_of_torIndependent hpb hTor
-    (Triangulated.UpperRightCorner.ofBiprodCone h₁ h₂ hc))
+    (CategoryTheory.Triangulated.UpperRightCorner.ofBiprodCone h₁ h₂ hc))
 
 /-- **Stacks 09DL.** Let `X ⟶ Z` and `Y ⟶ Z` be morphisms of algebraic spaces over `S`, and let
 `W = X ×_Z Y` with projections `p` and `q`. If `X` and `Y` are Tor independent over `Z`, then the
@@ -331,7 +334,7 @@ zero, and the canonical map `Lp^*L_{X/Z} ⊕ Lq^*L_{Y/Z} ⟶ L_{W/Z}` is an isom
 @[stacks 09DL]
 theorem fiberProduct_cotangentComplex_of_torIndependent (f : X ⟶ Z) (g : Y ⟶ Z)
     (hTor : TorIndependent X.property Y.property Z.property f.hom g.hom) :
-    (∀ E : Triangulated.UpperRightCorner (transitivityUnit (ObjectProperty.homMk (pullback.fst
+    (∀ E : CategoryTheory.Triangulated.UpperRightCorner (transitivityUnit (ObjectProperty.homMk (pullback.fst
         f.hom g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ X) f) (transitivityCounit
             (ObjectProperty.homMk (pullback.fst f.hom g.hom) : (AlgebraicSpaces.fiberProduct B S hS
                 f g) ⟶ X) f)
@@ -347,3 +350,4 @@ theorem fiberProduct_cotangentComplex_of_torIndependent (f : X ⟶ Z) (g : Y ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

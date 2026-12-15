@@ -28,13 +28,13 @@ transition images `u_a(X)`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Sites.InverseSystem
+open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u w
 
 namespace Stacks.WeakSites.PullbackSystem
 
-open InverseSystemOfFiniteSites
+open InverseSystemOfFiniteSites _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites
 
 variable (D : InverseSystemOfFiniteSites.{v, u, w}) {t : D.I} (ht : IsTerminal t)
   {F₀ : Sheaf (D.J t) (Type w)} {F : ∀ i, Sheaf (D.J i) (Type w)}
@@ -113,7 +113,7 @@ theorem sections_colimit_of_universal (i : D.I) (X : D.C i) :
           ∃ (k : D.I) (b : k ⟶ j),
             (ψ D ht ε huniv b).app (op ((D.u a).obj X)) t₁ =
               (ψ D ht ε huniv b).app (op ((D.u a).obj X)) t₂ :=
-  InverseSystemOfFiniteSites.sections_colimit_pullback_of_colimit D uC hu hobj hhom hhom_inj K hK F
+  sections_colimit_pullback_of_colimit D uC hu hobj hhom hhom_inj K hK F
     (fun a => ψ D ht ε huniv a) (fun a b V x => ψ_comp_apply D ht ε huniv a b V x) G
     (fun j => ι D ht ε huniv uC hu K.toGrothendieck εG j)
     (fun a V x => ι_comp_apply D ht ε huniv uC hu K.toGrothendieck εG a V x)

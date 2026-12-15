@@ -184,14 +184,14 @@ placed in degree `q`, read in the `ℤ`-indexed right derived functors. -/
 theorem isZero_homology_rightDerivedFunctorPlus_single_iff (M : B) (n q : ℤ) :
     IsZero ((DerivedCategory.homologyFunctor E n).obj (DerivedCategory.Plus.ι.obj
       (G.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor B q).obj M)))) ↔
-      IsZero ((G.rightDerivedPlus (n - q)).obj M) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus G (n - q))).obj M) := by
   let Gd := G.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι
   let M₀ := (DerivedCategory.Plus.singleFunctor B 0).obj M
   have eM : (DerivedCategory.Plus.singleFunctor B q).obj M ≅ M₀⟦-q⟧ :=
     (((DerivedCategory.Plus.singleFunctors B).shiftIso (-q) q 0 (by omega)).app M).symm
   let e : (DerivedCategory.homologyFunctor E n).obj (Gd.obj
       ((DerivedCategory.Plus.singleFunctor B q).obj M)) ≅
-      (G.rightDerivedPlus (n - q)).obj M :=
+      ((CategoryTheory.Functor.rightDerivedPlus G (n - q))).obj M :=
     (DerivedCategory.homologyFunctor E n).mapIso (Gd.mapIso eM ≪≫ (Gd.commShiftIso (-q)).app M₀) ≪≫
       ((DerivedCategory.homologyFunctor E 0).shiftIso (-q) n (n - q) (by omega)).app (Gd.obj M₀)
   exact e.isZero_iff
@@ -207,11 +207,11 @@ theorem isZero_rightDerived_comp_obj_of_isZero (X : A) (n : ℕ)
     IsZero (((F ⋙ G).rightDerived n).obj X) := by
   rw [Stacks.DerivedIndexing.isZero_rightDerived_obj_iff]
   let K := F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor A 0).obj X)
-  have : K.IsGE 0 := Functor.isGE_rightDerivedFunctorPlus_obj F _ 0
+  have : K.IsGE 0 := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj F _ 0
   let Gd := G.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι
   have hGE : ∀ (L : DerivedCategory.Plus B) (a : ℤ), L.IsGE a → (Gd.obj L).IsGE a := by
     intro L a hL
-    have := Functor.isGE_rightDerivedFunctorPlus_obj G L a
+    have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj G L a
     change (DerivedCategory.Plus.ι.obj (G.rightDerivedFunctorPlus.obj L)).IsGE a
     infer_instance
   have key : IsZero ((DerivedCategory.homologyFunctor E n).obj (Gd.obj K)) := by

@@ -51,15 +51,17 @@ file.
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Flatness over the target at every point gives flatness over the target.** For a
 quasi-coherent `𝒪_X`-module `F`, if `F` is flat over `Y` at every point of `|X|` in the
@@ -70,7 +72,7 @@ Quasi-coherence is a hypothesis of the mathematics here, not a convenience: the 
 offers one square of charts through each point and the conclusion demands all of them, so this
 is the chart independence of Stacks 05VU, which fails for a general `𝒪_X`-module. -/
 theorem isFlatOver_of_forall_isFlatOverAtPoint {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (h : ∀ x : points B S hS X.obj, IsFlatOverAtPoint B S hS X.property f.hom F x) :
     IsFlatOver B S hS X.property f.hom F := fun d u =>
   (isFlatOverAtPoint_iff_isFlatOverAtOnChartDiagram B S hS f F hF d u).mp
@@ -87,7 +89,7 @@ The forward direction holds for an arbitrary `𝒪_X`-module; quasi-coherence is
 pointwise condition chart-independent and so is needed only for the converse. -/
 @[stacks 05VV "the all-x characterisation, for a quasi-coherent module"]
 theorem isFlatOver_iff_forall_isFlatOverAtPoint {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsFlatOver B S hS X.property f.hom F ↔
       ∀ x : points B S hS X.obj, IsFlatOverAtPoint B S hS X.property f.hom F x := by
   refine ⟨fun hflat x => ?_, isFlatOver_of_forall_isFlatOverAtPoint B S hS f F hF⟩
@@ -97,3 +99,4 @@ theorem isFlatOver_iff_forall_isFlatOverAtPoint {X Y : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

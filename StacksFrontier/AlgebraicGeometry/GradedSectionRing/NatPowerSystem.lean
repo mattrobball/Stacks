@@ -50,7 +50,7 @@ system with the integer tensor powers of `L` is multiplicative.
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u w
 

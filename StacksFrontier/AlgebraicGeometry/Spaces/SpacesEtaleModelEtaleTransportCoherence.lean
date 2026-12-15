@@ -65,6 +65,7 @@ which the transport of Stacks 08HB to the models needs.
 * [Stacks Project, Tag 08HB](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallModelPostcomp_ringedTopos
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallModelPostcomp_ringedTopos_left
 attribute [local instance]
@@ -72,7 +73,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w₁ w₂ w₃ t₁ t₂ t₃ u
 
@@ -125,7 +126,7 @@ theorem conjugateEquiv_comp_equivalence_toAdjunction (β : L₁ ⋙ L₂ ⟶ L�
   have key : L₂.map (L₁.map (eA.unit.app X)) ≫ L₂.map (eB.unit.app _) ≫
       L₂.map (eB.unitIso.inv.app _) ≫ β.app _ ≫ L₃.map (eA.unitInv.app X) = β.app X := by
     rw [← Functor.map_comp_assoc L₂ (eB.unit.app _)]
-    simp only [Equivalence.unit, Iso.hom_inv_id_app, Functor.map_id, Category.id_comp]
+    simp only [Equivalence.unit, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp]
     have h3 : L₂.map (L₁.map (eA.unitIso.hom.app X)) ≫ β.app ((eA.functor ⋙ eA.inverse).obj X) =
         β.app X ≫ L₃.map (eA.unitIso.hom.app X) := β.naturality _
     rw [← Category.assoc, h3, Category.assoc, ← Functor.map_comp, Equivalence.unitInv,
@@ -288,7 +289,7 @@ theorem comp_coherence_of_three_squares {eX : AX ⥤ EX} {eY : AY ⥤ EY} {eZ : 
   simp only [Iso.trans_hom, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, Iso.symm_hom,
     eqToIso_refl, Iso.refl_hom, NatTrans.comp_app, Functor.whiskerLeft_app,
     Functor.whiskerRight_app, Functor.associator_hom_app, Functor.associator_inv_app,
-    NatTrans.id_app, Functor.comp_obj, Functor.comp_map, Functor.map_id, Category.id_comp,
+    NatTrans.id_app, Functor.comp_obj, Functor.comp_map, CategoryTheory.Functor.map_id, Category.id_comp,
     Category.comp_id, Functor.map_comp, Category.assoc]
   rw [reassoc_of% h1, reassoc_of% h2, h3, reassoc_of% n1, reassoc_of% n2]
 
@@ -345,6 +346,7 @@ theorem Equivalence.inverse_map_functor_map_unit_comp {C D C' D' : Type*} [Categ
 end CategoryTheory
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section LeftAdjointComp
 
@@ -418,6 +420,7 @@ end LeftAdjointComp
 end SheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section RestrictionSquare
 
@@ -442,9 +445,9 @@ def restrictionSquareIso {RX : Sheaf JCX RingCat.{u}} {RY : Sheaf JCY RingCat.{u
     (h : (ιX ≫ (eX.sheafPushforwardContinuous RingCat.{u} JCX JDX).map ρ) ≫
       (Functor.sheafPushforwardContinuousNatTrans α.symm.hom RingCat.{u} JCX JDY).app OY =
       σ ≫ (q.sheafPushforwardContinuous RingCat.{u} JCX JCY).map ιY) :
-    pushforward.{u} ρ ⋙ pushforward.{u} ιX ≅ pushforward.{u} ιY ⋙ pushforward.{u} σ :=
-  pushforwardComp (F := eX) (G := p) ιX ρ ≪≫ pushforwardCongr₂ _ α.symm h ≪≫
-    (pushforwardComp (F := q) (G := eY) σ ιY).symm
+    _root_.SheafOfModules.pushforward.{u} ρ ⋙ _root_.SheafOfModules.pushforward.{u} ιX ≅ _root_.SheafOfModules.pushforward.{u} ιY ⋙ _root_.SheafOfModules.pushforward.{u} σ :=
+  _root_.SheafOfModules.pushforwardComp (F := eX) (G := p) ιX ρ ≪≫ _root_.SheafOfModules.pushforwardCongr₂ _ α.symm h ≪≫
+    (_root_.SheafOfModules.pushforwardComp (F := q) (G := eY) σ ιY).symm
 
 end RestrictionSquare
 
@@ -476,7 +479,7 @@ theorem restrictionSquareIso_comp {pfg : DX ⥤ DZ} [pfg.IsContinuous JDX JDZ]
     (ρf : OX ⟶ (pf.sheafPushforwardContinuous RingCat.{u} JDX JDY).obj OY)
     (ρg : OY ⟶ (pg.sheafPushforwardContinuous RingCat.{u} JDY JDZ).obj OZ)
     (ρfg : OX ⟶ (pfg.sheafPushforwardContinuous RingCat.{u} JDX JDZ).obj OZ)
-    (c : pushforward.{u} ρg ⋙ pushforward.{u} ρf ≅ pushforward.{u} ρfg)
+    (c : _root_.SheafOfModules.pushforward.{u} ρg ⋙ _root_.SheafOfModules.pushforward.{u} ρf ≅ _root_.SheafOfModules.pushforward.{u} ρfg)
     (γ : ∀ U, pfg.obj U ⟶ pg.obj (pf.obj U))
     (hc : ∀ (M : SheafOfModules.{u} OZ) (U : DXᵒᵖ) (x), (c.hom.app M).val.app U x =
       M.val.presheaf.map (γ U.unop).op x)
@@ -503,12 +506,12 @@ theorem restrictionSquareIso_comp {pfg : DX ⥤ DZ} [pfg.IsContinuous JDX JDZ]
     (hm : ∀ T, eZ.map (β.inv.app T) ≫ αg.inv.app (qf.obj T) ≫ pg.map (αf.inv.app T) =
       αfg.inv.app T ≫ γ (eX.obj T))
     (M : SheafOfModules.{u} OZ) :
-    (pushforward.{u} ιX).map (c.hom.app M) ≫
+    (_root_.SheafOfModules.pushforward.{u} ιX).map (c.hom.app M) ≫
         (restrictionSquareIso ιX ιZ ρfg σfg αfg hfg).hom.app M =
-    (restrictionSquareIso ιX ιY ρf σf αf hf).hom.app ((pushforward.{u} ρg).obj M) ≫
-      (pushforward.{u} σf).map ((restrictionSquareIso ιY ιZ ρg σg αg hg).hom.app M) ≫
-      (pushforwardComp (F := qf) (G := qg) σf σg ≪≫ pushforwardCongr₂ _ β.symm hβ).hom.app
-        ((pushforward.{u} ιZ).obj M) := by
+    (restrictionSquareIso ιX ιY ρf σf αf hf).hom.app ((_root_.SheafOfModules.pushforward.{u} ρg).obj M) ≫
+      (_root_.SheafOfModules.pushforward.{u} σf).map ((restrictionSquareIso ιY ιZ ρg σg αg hg).hom.app M) ≫
+      (_root_.SheafOfModules.pushforwardComp (F := qf) (G := qg) σf σg ≪≫ _root_.SheafOfModules.pushforwardCongr₂ _ β.symm hβ).hom.app
+        ((_root_.SheafOfModules.pushforward.{u} ιZ).obj M) := by
   ext U x
   let P := M.val.presheaf
   change P.map (αfg.inv.app U.unop).op ((c.hom.app M).val.app (Opposite.op (eX.obj U.unop)) x) =
@@ -525,6 +528,7 @@ end RestrictionSquareComp
 end SheafOfModules
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section SharpConj
 
@@ -549,10 +553,10 @@ theorem sheafPushforwardContinuous_comp_eq_of_conj (β : qf ⋙ qg ≅ qfg)
     (hg : σg ≫ (qg.sheafPushforwardContinuous A JCY JCZ).map iZ.hom = iY.hom ≫ τg)
     (hfg : σfg ≫ (qfg.sheafPushforwardContinuous A JCX JCZ).map iZ.hom = iX.hom ≫ τfg)
     (hτ : (τf ≫ (qf.sheafPushforwardContinuous A JCX JCY).map τg) ≫
-      (sheafPushforwardContinuousNatTrans β.symm.hom A JCX JCZ).app R'Z = τfg) :
+      (Functor.sheafPushforwardContinuousNatTrans β.symm.hom A JCX JCZ).app R'Z = τfg) :
     (σf ≫ (qf.sheafPushforwardContinuous A JCX JCY).map σg) ≫
-      (sheafPushforwardContinuousNatTrans β.symm.hom A JCX JCZ).app RZ = σfg := by
-  have hn := (sheafPushforwardContinuousNatTrans β.symm.hom A JCX JCZ).naturality iZ.hom
+      (Functor.sheafPushforwardContinuousNatTrans β.symm.hom A JCX JCZ).app RZ = σfg := by
+  have hn := (Functor.sheafPushforwardContinuousNatTrans β.symm.hom A JCX JCZ).naturality iZ.hom
   have e1 : σf ≫ (qf.sheafPushforwardContinuous A JCX JCY).map
       (σg ≫ (qg.sheafPushforwardContinuous A JCY JCZ).map iZ.hom) =
       iX.hom ≫ τf ≫ (qf.sheafPushforwardContinuous A JCX JCY).map τg := by
@@ -562,7 +566,7 @@ theorem sheafPushforwardContinuous_comp_eq_of_conj (β : qf ⋙ qg ≅ qfg)
   refine (congrArg (fun t => (σf ≫ (qf.sheafPushforwardContinuous A JCX JCY).map σg) ≫ t)
     hn.symm).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (fun t => t ≫ (sheafPushforwardContinuousNatTrans β.symm.hom A JCX JCZ).app R'Z)
+  refine (congrArg (fun t => t ≫ (Functor.sheafPushforwardContinuousNatTrans β.symm.hom A JCX JCZ).app R'Z)
     ((Category.assoc _ _ _).trans ((congrArg (fun t => σf ≫ t)
       ((qf.sheafPushforwardContinuous A JCX JCY).map_comp σg
         ((qg.sheafPushforwardContinuous A JCY JCZ).map iZ.hom)).symm).trans e1))).trans ?_
@@ -573,10 +577,11 @@ end SharpConj
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) (hf : IsEtale B S hS f.hom)
   (hg : IsEtale B S hS g.hom) (hfg : IsEtale B S hS (f ≫ g).hom)
 
@@ -611,7 +616,7 @@ theorem conjugateEquiv_smallModelPostcompComp_hom :
         ((smallModelPostcompAdjunction B S hS f hf).comp (smallModelPostcompAdjunction B S hS g hg))
         (smallModelPostcompComp B S hS f g hf hg hfg).hom =
       (smallModelBaseChangeComp B S hS f g).inv :=
-  conjugateEquiv_comp_equivalence_toAdjunction _ _ _ _ _ _ _ _
+  CategoryTheory.conjugateEquiv_comp_equivalence_toAdjunction _ _ _ _ _ _ _ _
     (conjugateEquiv_spacesEtalePostcompComp B S hS f hf g hg) _ (fun _ => rfl) _ (fun _ => by
       simp [smallModelBaseChangeComp])
 
@@ -709,7 +714,7 @@ theorem spacesEtaleModelPullbackComp_trans_pullbackIsoPushforward :
         Functor.isoWhiskerLeft _ (spacesEtaleModelPullbackIsoPushforward B S hS f hf) ≪≫
         smallModelPostcompPushforwardComp B S hS f g hf hg hfg := by
   rw [spacesEtaleModelPullbackComp_eq_leftAdjointCompIso]
-  exact Adjunction.leftAdjointCompIso_trans_leftAdjointUniq _ _ _ _ _ _ _
+  exact CategoryTheory.Adjunction.leftAdjointCompIso_trans_leftAdjointUniq _ _ _ _ _ _ _
 
 /-! ### Composition on the small étale models -/
 
@@ -746,7 +751,7 @@ theorem smallEtaleModelPostcompComp_inv_app_op_comp (T : SmallModel.{u} (SmallEt
     Functor.isoWhiskerRight_inv, Iso.symm_inv, NatTrans.comp_app, Functor.whiskerLeft_app,
     Functor.whiskerRight_app, Functor.leftUnitor_inv_app, unop_comp, Quiver.Hom.unop_op,
     Functor.comp_map, Functor.comp_obj, Category.id_comp, Category.assoc]
-  exact Equivalence.inverse_map_functor_map_unit_comp _ _ _ _
+  exact CategoryTheory.Equivalence.inverse_map_functor_map_unit_comp _ _ _ _
 
 /-- Morphisms of sheaves of rings which agree on all sections are equal. -/
 private theorem sheaf_ringCat_hom_ext {C : Type*} [Category* C] {J : GrothendieckTopology C}
@@ -922,7 +927,7 @@ theorem smallEtaleModelModulesEquivInversePostcompIso_comp (N) :
         ((smallEtaleModelModulesEquivInversePostcompIso B S hS g hg).hom.app N) ≫
       (etaleModulePullbackComp B S hS f g hf hg hfg).hom.app
         ((smallEtaleModelModulesEquiv B S hS Z).inverse.obj N) :=
-  inverse_map_comp_transport_of_comp_coherence (smallEtaleModelModulesEquiv B S hS X)
+  CategoryTheory.inverse_map_comp_transport_of_comp_coherence (smallEtaleModelModulesEquiv B S hS X)
     (smallEtaleModelModulesEquiv B S hS Y) (smallEtaleModelModulesEquiv B S hS Z)
     (etaleModulePullbackComp B S hS f g hf hg hfg).hom
     (smallEtaleModelPushforwardComp B S hS f g hf hg hfg).hom
@@ -1256,7 +1261,7 @@ theorem spacesEtaleModelRestrictedPostcompSharp_comp :
             (smallModelTopology B S hS Z) (spacesEtaleModelComparison B S hS Z)
             (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleModelStructureSheaf B S hS Z))) =
       spacesEtaleModelRestrictedPostcompSharp B S hS (f ≫ g) hfg :=
-  Functor.sheafPushforwardContinuous_comp_eq_of_conj
+  CategoryTheory.Functor.sheafPushforwardContinuous_comp_eq_of_conj
       (smallEtaleModelPostcompComp B S hS f g hf hg hfg)
     (spacesEtaleModelRingRestrictionIso B S hS X) (spacesEtaleModelRingRestrictionIso B S hS Y)
     (spacesEtaleModelRingRestrictionIso B S hS Z) _ _ _ _ _ _
@@ -1267,7 +1272,7 @@ theorem spacesEtaleModelRestrictedPostcompSharp_comp :
 
 -- Neither do the comparison functors and the shrunk structure presheaves.
 attribute [local irreducible] comparisonFunctor chartFunctor globalFunctionsPresheaf
-  spacesEtalePostcomp shrinkCommRingPresheaf
+  spacesEtalePostcomp CategoryTheory.shrinkCommRingPresheaf
 
 /-- The square of structure maps underlying
 `AlgebraicGeometry.Space.moduleRestrictionPostcompIso`. -/
@@ -1415,7 +1420,7 @@ theorem spacesEtaleModelModulesEquivPostcompIso_comp
         ((spacesEtaleModelModulesEquivPostcompIso B S hS g hg).hom.app M) ≫
       (etaleModulePullbackComp B S hS f g hf hg hfg).hom.app
         ((spacesEtaleModelModulesEquiv B S hS Z).functor.obj M) :=
-  comp_coherence_of_three_squares (spacesEtaleModelModulesEquiv_functor_eq B S hS X)
+  CategoryTheory.comp_coherence_of_three_squares (spacesEtaleModelModulesEquiv_functor_eq B S hS X)
     (spacesEtaleModelModulesEquiv_functor_eq B S hS Y)
     (spacesEtaleModelModulesEquiv_functor_eq B S hS Z)
     (smallModelPostcompPushforwardComp B S hS f g hf hg hfg).hom
@@ -1461,7 +1466,7 @@ theorem spacesEtaleModelPullbackIsoPushforward_trans_modulesEquivPostcompIso_com
         spacesEtaleModelModulesEquivPostcompIso B S hS g hg).hom.app M) ≫
       (etaleModulePullbackComp B S hS f g hf hg hfg).hom.app
         ((spacesEtaleModelModulesEquiv B S hS Z).functor.obj M) :=
-  comp_coherence_isoWhiskerRight_trans (spacesEtaleModelPullbackIsoPushforward B S hS f hf)
+  CategoryTheory.comp_coherence_isoWhiskerRight_trans (spacesEtaleModelPullbackIsoPushforward B S hS f hf)
     (spacesEtaleModelPullbackIsoPushforward B S hS g hg)
     (spacesEtaleModelPullbackIsoPushforward B S hS (f ≫ g) hfg)
     (spacesEtaleModelPullbackComp B S hS f g).hom
@@ -1479,3 +1484,4 @@ end ModelRestrictionPostcompComp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

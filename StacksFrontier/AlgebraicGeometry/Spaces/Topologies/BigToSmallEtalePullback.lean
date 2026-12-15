@@ -34,15 +34,17 @@ of the small-site pullback `f_small⁻¹F` on the spaces-étale site of `Y`.
 * [Stacks Project, Tag 0DG7](https://stacks.math.columbia.edu/tag/0DG7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
 
 /-! ### Transitivity of inverse image -/
 
@@ -155,3 +157,4 @@ theorem bigToSmall_inverseImageSectionsIso_hom_app
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

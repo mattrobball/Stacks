@@ -39,15 +39,17 @@ prove them as stated.
 * [Stacks Project, Tag 085C](https://stacks.math.columbia.edu/tag/085C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A comparison `Θ` of quasi-coherent modules on schemes along `y` carries the multiplication `m`,
 pulled back along `y` and read through Stacks 01CD, to the multiplication `m'`. -/
@@ -80,3 +82,4 @@ structure QuasicoherentPullbackUnitCompat {V U : BigFppfOver B S hS} (y : V ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

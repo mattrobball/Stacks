@@ -52,6 +52,7 @@ iterated `α_p`-cover need not have a constant degree.
 * [Stacks Project, Section 60.26, Tag 07PZ](https://stacks.math.columbia.edu/tag/07PZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -59,6 +60,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The local model -/
 
@@ -69,49 +71,49 @@ abbrev alphaPAlgebra (p : ℕ) (C : Type u) [CommRing C] (c : C) : Type u :=
 /-- The local model of an `α_p`-cover: the morphism `Spec(C[z]/(z ^ p - c)) ⟶ Spec(C)` induced by
 the structure map of `C[z]/(z ^ p - c)` as a `C`-algebra. -/
 def alphaPCoverMap (p : ℕ) (C : Type u) [CommRing C] (c : C) :
-    Spec (CommRingCat.of (alphaPAlgebra p C c)) ⟶ Spec (CommRingCat.of C) :=
-  Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp (Polynomial.C (R := C))))
+    AlgebraicGeometry.Spec (CommRingCat.of (alphaPAlgebra p C c)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of C) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp (Polynomial.C (R := C))))
 
 /-! ### `α_p`-covers -/
 
 /-- `f` is an `α_p`-cover: there are a ring `C` in which `p` vanishes and an element `c ∈ C` such
 that `f` is identified with `Spec(C[z]/(z ^ p - c)) ⟶ Spec(C)` by isomorphisms of its source and
 its target. -/
-def IsAlphaPCover (p : ℕ) {X' X : Scheme.{u}} (f : X' ⟶ X) : Prop :=
+def IsAlphaPCover (p : ℕ) {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) : Prop :=
   ∃ (C : Type u) (inst : CommRing C),
     letI := inst
     ∃ (_ : (p : C) = 0) (c : C)
-      (e : X ≅ Spec (CommRingCat.of C))
-      (e' : X' ≅ Spec (CommRingCat.of (alphaPAlgebra p C c))),
+      (e : X ≅ AlgebraicGeometry.Spec (CommRingCat.of C))
+      (e' : X' ≅ AlgebraicGeometry.Spec (CommRingCat.of (alphaPAlgebra p C c))),
       f ≫ e.hom = e'.hom ≫ alphaPCoverMap p C c
 
 /-- `f` is a composition of finitely many `α_p`-covers.  The base case is an isomorphism, so the
 empty composition is included. -/
 inductive IsAlphaPCoverComposite (p : ℕ) :
-    ∀ {X' X : Scheme.{u}}, (X' ⟶ X) → Prop
-  | of_isIso {X' X : Scheme.{u}} (e : X' ⟶ X) (he : IsIso e) : IsAlphaPCoverComposite p e
-  | comp {X'' X' X : Scheme.{u}} {g : X'' ⟶ X'} {h : X' ⟶ X} :
+    ∀ {X' X : AlgebraicGeometry.Scheme.{u}}, (X' ⟶ X) → Prop
+  | of_isIso {X' X : AlgebraicGeometry.Scheme.{u}} (e : X' ⟶ X) (he : IsIso e) : IsAlphaPCoverComposite p e
+  | comp {X'' X' X : AlgebraicGeometry.Scheme.{u}} {g : X'' ⟶ X'} {h : X' ⟶ X} :
       IsAlphaPCover p g → IsAlphaPCoverComposite p h → IsAlphaPCoverComposite p (g ≫ h)
 
 /-- `f` is an iterated `α_p`-cover: its target is in characteristic `p`, and every point of the
 target has an open neighbourhood over which the restriction of `f` is a composition of finitely
 many `α_p`-covers. -/
-def IsIteratedAlphaPCover (p : ℕ) {X' X : Scheme.{u}} (f : X' ⟶ X) : Prop :=
+def IsIteratedAlphaPCover (p : ℕ) {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) : Prop :=
   (p : Γ(X, ⊤)) = 0 ∧
     ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ IsAlphaPCoverComposite p (f ∣_ U)
 
 /-- `f` is finite locally free of constant degree `q`: around every point of the target there is
 an affine open over which the sections of the source form a free module of rank `q` over the
 sections of the target. -/
-def HasConstantDegree {X' X : Scheme.{u}} (f : X' ⟶ X) (q : ℕ) : Prop :=
-  ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧
+def HasConstantDegree {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (q : ℕ) : Prop :=
+  ∀ x : X, ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧
     letI := (f.app U).hom.toAlgebra
     Module.Free Γ(X, U) Γ(X', f ⁻¹ᵁ U) ∧ Module.rank Γ(X, U) Γ(X', f ⁻¹ᵁ U) = q
 
 /-! ### Transport along isomorphisms, and composition -/
 
 /-- Precomposing an `α_p`-cover with an isomorphism gives an `α_p`-cover. -/
-theorem isAlphaPCover_iso_comp (p : ℕ) {X Y Z : Scheme.{u}}
+theorem isAlphaPCover_iso_comp (p : ℕ) {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (e : X ⟶ Y) [IsIso e] {f : Y ⟶ Z} (hf : IsAlphaPCover p f) :
     IsAlphaPCover p (e ≫ f) := by
   obtain ⟨C, hC, hp, c, i, j, hf⟩ := hf
@@ -119,7 +121,7 @@ theorem isAlphaPCover_iso_comp (p : ℕ) {X Y Z : Scheme.{u}}
 
 /-- Precomposing a composition of `α_p`-covers with an isomorphism gives a composition of
 `α_p`-covers. -/
-theorem isAlphaPCoverComposite_iso_comp (p : ℕ) {X Y Z : Scheme.{u}}
+theorem isAlphaPCoverComposite_iso_comp (p : ℕ) {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (e : X ⟶ Y) [IsIso e] {f : Y ⟶ Z} (hf : IsAlphaPCoverComposite p f) :
     IsAlphaPCoverComposite p (e ≫ f) := by
   induction hf with
@@ -129,7 +131,7 @@ theorem isAlphaPCoverComposite_iso_comp (p : ℕ) {X Y Z : Scheme.{u}}
       (isAlphaPCover_iso_comp p e hg) hh
 
 /-- A composition of two compositions of `α_p`-covers is a composition of `α_p`-covers. -/
-theorem isAlphaPCoverComposite_comp (p : ℕ) {X Y Z : Scheme.{u}}
+theorem isAlphaPCoverComposite_comp (p : ℕ) {X Y Z : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {g : Y ⟶ Z} (hf : IsAlphaPCoverComposite p f)
     (hg : IsAlphaPCoverComposite p g) :
     IsAlphaPCoverComposite p (f ≫ g) := by
@@ -140,7 +142,7 @@ theorem isAlphaPCoverComposite_comp (p : ℕ) {X Y Z : Scheme.{u}}
 
 /-- Being an `α_p`-cover transports along a commuting square whose vertical arrows are
 isomorphisms. -/
-theorem isAlphaPCover_of_iso (p : ℕ) {X Y X' Y' : Scheme.{u}}
+theorem isAlphaPCover_of_iso (p : ℕ) {X Y X' Y' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : X' ⟶ Y') (i : X ≅ X') (j : Y ≅ Y')
     (h : f ≫ j.hom = i.hom ≫ g) (hg : IsAlphaPCover p g) :
     IsAlphaPCover p f := by
@@ -151,7 +153,7 @@ theorem isAlphaPCover_of_iso (p : ℕ) {X Y X' Y' : Scheme.{u}}
 
 /-- Being a composition of `α_p`-covers transports along a commuting square whose vertical arrows
 are isomorphisms. -/
-theorem isAlphaPCoverComposite_of_iso (p : ℕ) {X Y X' Y' : Scheme.{u}}
+theorem isAlphaPCoverComposite_of_iso (p : ℕ) {X Y X' Y' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : X' ⟶ Y') (i : X ≅ X') (j : Y ≅ Y')
     (h : f ≫ j.hom = i.hom ≫ g) (hg : IsAlphaPCoverComposite p g) :
     IsAlphaPCoverComposite p f := by
@@ -165,19 +167,20 @@ theorem isAlphaPCoverComposite_of_iso (p : ℕ) {X Y X' Y' : Scheme.{u}}
 
 /-- The source of an `α_p`-cover is affine. -/
 theorem isAffine_source_of_isAlphaPCover
-    {X Y : Scheme.{u}} {f : X ⟶ Y} (p : ℕ) (hf : IsAlphaPCover p f) :
-    IsAffine X := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (p : ℕ) (hf : IsAlphaPCover p f) :
+    AlgebraicGeometry.IsAffine X := by
   obtain ⟨_, _, _, _, _, e', _⟩ := hf
-  exact IsAffine.of_isIso e'.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso e'.hom
 
 /-- Over an affine target, the source of a composition of `α_p`-covers is affine. -/
 theorem isAffine_source_of_isAlphaPCoverComposite
-    {X Y : Scheme.{u}} [IsAffine Y] {f : X ⟶ Y} (p : ℕ)
-    (hf : IsAlphaPCoverComposite p f) : IsAffine X := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] {f : X ⟶ Y} (p : ℕ)
+    (hf : IsAlphaPCoverComposite p f) : AlgebraicGeometry.IsAffine X := by
   cases hf with
-  | of_isIso f h => exact IsAffine.of_isIso f
+  | of_isIso f h => exact AlgebraicGeometry.IsAffine.of_isIso f
   | comp hf hg => exact isAffine_source_of_isAlphaPCover p hf
 
 end AlgebraicGeometry
 
 end
+end Stacks

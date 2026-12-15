@@ -52,14 +52,16 @@ compatibility, hence that the comparison functor is an equivalence.
 * [Stacks Project, Tag 0EXC](https://stacks.math.columbia.edu/tag/0EXC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 open MilnorPatching.OneGeneratorFrobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace OneGeneratorSquare
 
@@ -74,8 +76,8 @@ variable (A : Type u) [CommRing A] (f : A) (J : Ideal A) (p : ℕ) [Fact p.Prime
 `p ^ N`-power map.** This is `AlgebraicGeometry.frobeniusPullbackIterSpecIso` with the iterate
 written as `CategoryTheory.Functor.endoIter` of `AlgebraicGeometry.OneGeneratorSquare.frobCtr`. -/
 def ctrIterSpecIso :
-    (frobCtr A f p hp).endoIter N ≅
-      Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (CategoryTheory.Functor.endoIter (frobCtr A f p hp) N) ≅
+      Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (frobeniusPow (A ⧸ Ideal.span {f}) p
           (natCast_quotient_eq_zero A p hp (Ideal.span {f})) N))) :=
   frobeniusPullbackIterSpecIso (A ⧸ Ideal.span {f}) p
@@ -84,16 +86,16 @@ def ctrIterSpecIso :
 /-- **The `N`-fold Frobenius pullback on the modification is restriction along `Spec` of the
 `p ^ N`-power map.** -/
 def modIterSpecIso :
-    (frobMod A J p hp).endoIter N ≅
-      Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (CategoryTheory.Functor.endoIter (frobMod A J p hp) N) ≅
+      Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (frobeniusPow (A ⧸ J) p (natCast_quotient_eq_zero A p hp J) N))) :=
   frobeniusPullbackIterSpecIso (A ⧸ J) p (natCast_quotient_eq_zero A p hp J) N
 
 /-- **The `N`-fold Frobenius pullback on the exceptional corner is restriction along `Spec` of
 the `p ^ N`-power map.** -/
 def excIterSpecIso :
-    (frobExc A f J p hp).endoIter N ≅
-      Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (CategoryTheory.Functor.endoIter (frobExc A f J p hp) N) ≅
+      Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (frobeniusPow (A ⧸ (J ⊔ Ideal.span {f})) p
           (natCast_quotient_eq_zero A p hp (J ⊔ Ideal.span {f})) N))) :=
   frobeniusPullbackIterSpecIso (A ⧸ (J ⊔ Ideal.span {f})) p
@@ -102,38 +104,38 @@ def excIterSpecIso :
 /-- **The inverse iterated Frobenius comparison on the leg from the centre into the exceptional
 corner is the comparison of the square of the two `p ^ N`-power morphisms.** -/
 lemma ctrCornerSquareIter_inv_eq
-    (hF : Spec.map (ctrToExc A f J) ≫
-        Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ Ideal.span {f}) p
+    (hF : AlgebraicGeometry.Spec.map (ctrToExc A f J) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ Ideal.span {f}) p
           (natCast_quotient_eq_zero A p hp (Ideal.span {f})) N)) =
-      Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ (J ⊔ Ideal.span {f})) p
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ (J ⊔ Ideal.span {f})) p
           (natCast_quotient_eq_zero A p hp (J ⊔ Ideal.span {f})) N)) ≫
-        Spec.map (ctrToExc A f J))
-    (E : (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).Vect) :
+        AlgebraicGeometry.Spec.map (ctrToExc A f J))
+    (E : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ Ideal.span {f}))))) :
     (vectCtrExc A f J).map ((ctrIterSpecIso A f p hp N).inv.app E) ≫
         (ctrCornerSquareIter A f J p hp N E).inv =
       (vectPullbackSquareIso hF).hom.app E ≫
         (excIterSpecIso A f J p hp N).inv.app ((vectCtrExc A f J).obj E) :=
   specIter_squareIter_inv (A ⧸ (J ⊔ Ideal.span {f})) (A ⧸ Ideal.span {f}) p
     (natCast_quotient_eq_zero A p hp (J ⊔ Ideal.span {f}))
-    (natCast_quotient_eq_zero A p hp (Ideal.span {f})) (Spec.map (ctrToExc A f J)) N hF E
+    (natCast_quotient_eq_zero A p hp (Ideal.span {f})) (AlgebraicGeometry.Spec.map (ctrToExc A f J)) N hF E
 
 /-- **The inverse iterated Frobenius comparison on the leg from the modification into the
 exceptional corner is the comparison of the square of the two `p ^ N`-power morphisms.** -/
 lemma modCornerSquareIter_inv_eq
-    (hF : Spec.map (modToExc A f J) ≫
-        Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ J)
+    (hF : AlgebraicGeometry.Spec.map (modToExc A f J) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ J)
           p (natCast_quotient_eq_zero A p hp J) N)) =
-      Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ (J ⊔ Ideal.span {f})) p
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ (J ⊔ Ideal.span {f})) p
           (natCast_quotient_eq_zero A p hp (J ⊔ Ideal.span {f})) N)) ≫
-        Spec.map (modToExc A f J))
-    (E : (Spec (CommRingCat.of (A ⧸ J))).Vect) :
+        AlgebraicGeometry.Spec.map (modToExc A f J))
+    (E : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ J))))) :
     (vectModExc A f J).map ((modIterSpecIso A J p hp N).inv.app E) ≫
         (modCornerSquareIter A f J p hp N E).inv =
       (vectPullbackSquareIso hF).hom.app E ≫
         (excIterSpecIso A f J p hp N).inv.app ((vectModExc A f J).obj E) :=
   specIter_squareIter_inv (A ⧸ (J ⊔ Ideal.span {f})) (A ⧸ J) p
     (natCast_quotient_eq_zero A p hp (J ⊔ Ideal.span {f}))
-    (natCast_quotient_eq_zero A p hp J) (Spec.map (modToExc A f J)) N hF E
+    (natCast_quotient_eq_zero A p hp J) (AlgebraicGeometry.Spec.map (modToExc A f J)) N hF E
 
 end Iter
 
@@ -158,7 +160,7 @@ theorem colimVectComparison_corner_compat (A : Type u) [CommRing A] (f : A) (J :
       (squareVectIso A f J).inv.app (betaGluedVect A f J n hann p hp N hN L) ≫
         (vectModExc A f J).map (betaGluedVectModificationTwistIso A f J n hann p hp N hN L).hom ≫
           (modCornerSquareIter A f J p hp N (vectOfFinProjModification A f J L)).inv ≫
-            ((frobExc A f J p hp).endoIter N).map (finProjCornerIso A f J L).hom := by
+            ((CategoryTheory.Functor.endoIter (frobExc A f J p hp) N)).map (finProjCornerIso A f J L).hom := by
   have hFC := specMap_frobeniusPow_square p
     (natCast_quotient_eq_zero A p hp (J ⊔ Ideal.span {f}))
     (natCast_quotient_eq_zero A p hp (Ideal.span {f})) (ctrToExc A f J) N
@@ -169,7 +171,7 @@ theorem colimVectComparison_corner_compat (A : Type u) [CommRing A] (f : A) (J :
             ((vectPullbackSquareIso
                   (specMap_betaHom_centre_square A f J n hann p hp N hN)).hom.app
                 ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L) ≫
-              (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+              (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
                 (frobeniusPow (A ⧸ Ideal.span {f}) p
                   (natCast_quotient_eq_zero A p hp (Ideal.span {f})) N)))).map
                 ((tildeVectPullbackIso (CommRingCat.ofHom (Ideal.Quotient.factor
@@ -187,7 +189,7 @@ theorem colimVectComparison_corner_compat (A : Type u) [CommRing A] (f : A) (J :
             ((vectPullbackSquareIso
                   (specMap_betaHom_modification_square A f J n hann p hp N hN)).hom.app
                 ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L) ≫
-              (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+              (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
                 (frobeniusPow (A ⧸ J) p (natCast_quotient_eq_zero A p hp J) N)))).map
                 ((tildeVectPullbackIso (CommRingCat.ofHom (Ideal.Quotient.factor
                   (inf_le_left : J ⊓ Ideal.span {f} ≤ J)))).hom.app L)) ≫
@@ -201,16 +203,16 @@ theorem colimVectComparison_corner_compat (A : Type u) [CommRing A] (f : A) (J :
       ← Category.assoc, ← CategoryTheory.Functor.map_comp]
     rfl
   have flat := vectCornerFlat
-    (Spec.map (CommRingCat.ofHom (betaHom hann p hp N hN)))
-    (Spec.map (toCtr A f)) (Spec.map (toMod A J))
-    (Spec.map (ctrToExc A f J)) (Spec.map (modToExc A f J))
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (betaHom hann p hp N hN)))
+    (AlgebraicGeometry.Spec.map (toCtr A f)) (AlgebraicGeometry.Spec.map (toMod A J))
+    (AlgebraicGeometry.Spec.map (ctrToExc A f J)) (AlgebraicGeometry.Spec.map (modToExc A f J))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
       (inf_le_right : J ⊓ Ideal.span {f} ≤ Ideal.span {f}))))
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (inf_le_left : J ⊓ Ideal.span {f} ≤ J))))
-    (Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ Ideal.span {f}) p
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (inf_le_left : J ⊓ Ideal.span {f} ≤ J))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ Ideal.span {f}) p
       (natCast_quotient_eq_zero A p hp (Ideal.span {f})) N)))
-    (Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ J) p (natCast_quotient_eq_zero A p hp J) N)))
-    (Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ (J ⊔ Ideal.span {f})) p
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ J) p (natCast_quotient_eq_zero A p hp J) N)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusPow (A ⧸ (J ⊔ Ideal.span {f})) p
       (natCast_quotient_eq_zero A p hp (J ⊔ Ideal.span {f})) N)))
     (specMap_betaHom_centre_square A f J n hann p hp N hN)
     (specMap_betaHom_modification_square A f J n hann p hp N hN)
@@ -274,3 +276,4 @@ theorem colimVectComparison_isEquivalence (A : Type u) [CommRing A] (f : A) (J :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,7 +35,8 @@ equivalence by Stacks 02XB, and the coherence of the two structure isomorphisms 
 composing with a cartesian morphism.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -45,6 +46,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -71,7 +73,7 @@ def chosenPullbackFunctorIso {A A' : C} (g : A ⟶ A') :
 morphisms. -/
 @[reassoc (attr := simp)]
 theorem chosenPullbackFunctorIso_hom_app_fac {A A' : C} (g : A ⟶ A') (y : p.Fiber A') :
-    Fiber.fiberInclusion.map ((chosenPullbackFunctorIso p g).hom.app y) ≫
+    Functor.Fiber.fiberInclusion.map ((chosenPullbackFunctorIso p g).hom.app y) ≫
         fiberPullbackHom p g y = (chosenPullbacks p).map g y :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
@@ -79,7 +81,7 @@ theorem chosenPullbackFunctorIso_hom_app_fac {A A' : C} (g : A ⟶ A') (y : p.Fi
 cartesian morphisms. -/
 @[reassoc (attr := simp)]
 theorem chosenPullbackFunctorIso_inv_app_fac {A A' : C} (g : A ⟶ A') (y : p.Fiber A') :
-    Fiber.fiberInclusion.map ((chosenPullbackFunctorIso p g).inv.app y) ≫
+    Functor.Fiber.fiberInclusion.map ((chosenPullbackFunctorIso p g).inv.app y) ≫
         (chosenPullbacks p).map g y = fiberPullbackHom p g y :=
   fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
@@ -123,7 +125,7 @@ choice of pullbacks is an equivalence if `CategoryTheory.Functor.fiberSquareRest
 theorem isEquivalence_fiberSquareComparison_of_isEquivalence_fiberSquareRestriction
     (hres : (fiberSquareRestriction p g f j i h).IsEquivalence) :
     (Deformation.Artin.fiberSquareComparison p (chosenPullbacks p) f g i j h).IsEquivalence := by
-  let Φ := CategoricalPullback.map ((chosenPullbacks p).pullbackFunctor f)
+  let Φ := Limits.CategoricalPullback.map ((chosenPullbacks p).pullbackFunctor f)
     ((chosenPullbacks p).pullbackFunctor g) (𝟭 (p.Fiber V)) (𝟭 (p.Fiber W)) (𝟭 (p.Fiber U))
     (fiberPullback p f) (fiberPullback p g)
     (chosenPullbackFunctorIso p g).symm (chosenPullbackFunctorIso p f)
@@ -135,7 +137,7 @@ theorem isEquivalence_fiberSquareComparison_of_isEquivalence_fiberSquareRestrict
       (fun z => CategoricalPullback.mkIso ((chosenPullbackFunctorIso p i).app z)
         ((chosenPullbackFunctorIso p j).app z)
         (by
-          simp only [Φ, Functor.comp_obj, CategoricalPullback.map_obj_iso_hom]
+          simp only [Φ, Functor.comp_obj, Limits.CategoricalPullback.map_obj_iso_hom]
           refine (fiberSquareComparison_restriction_coherence p f g i j h z).trans ?_
           simp only [Iso.symm_inv, Iso.app_hom, Functor.id_map]
           dsimp only [Deformation.Artin.fiberSquareComparison,
@@ -153,20 +155,20 @@ theorem isEquivalence_fiberSquareComparison_of_isEquivalence_fiberSquareRestrict
 canonical choice of pullbacks, is an equivalence as soon as morphisms and objects glue along the
 square, in the sense of `CategoryTheory.Functor.isEquivalence_fiberSquareRestriction`. -/
 theorem isEquivalence_fiberSquareComparison_of_glue
-    (hFF : ∀ a : p.Fiber Z, ∃ (aV aW aU : 𝒳) (c : aV ⟶ Fiber.fiberInclusion.obj a)
-      (d : aW ⟶ Fiber.fiberInclusion.obj a) (u : aU ⟶ aV) (v : aU ⟶ aW),
+    (hFF : ∀ a : p.Fiber Z, ∃ (aV aW aU : 𝒳) (c : aV ⟶ Functor.Fiber.fiberInclusion.obj a)
+      (d : aW ⟶ Functor.Fiber.fiberInclusion.obj a) (u : aU ⟶ aV) (v : aU ⟶ aW),
       p.IsCartesian i c ∧ p.IsCartesian j d ∧ p.IsHomLift f u ∧ p.IsHomLift g v ∧
         u ≫ c = v ≫ d ∧
-        ∀ (b : p.Fiber Z) (α : aV ⟶ Fiber.fiberInclusion.obj b)
-          (β : aW ⟶ Fiber.fiberInclusion.obj b), p.IsHomLift i α → p.IsHomLift j β →
+        ∀ (b : p.Fiber Z) (α : aV ⟶ Functor.Fiber.fiberInclusion.obj b)
+          (β : aW ⟶ Functor.Fiber.fiberInclusion.obj b), p.IsHomLift i α → p.IsHomLift j β →
           u ≫ α = v ≫ β →
-          ∃! φ : a ⟶ b, c ≫ Fiber.fiberInclusion.map φ = α ∧
-            d ≫ Fiber.fiberInclusion.map φ = β)
+          ∃! φ : a ⟶ b, c ≫ Functor.Fiber.fiberInclusion.map φ = α ∧
+            d ≫ Functor.Fiber.fiberInclusion.map φ = β)
     (hES : ∀ (xV : p.Fiber V) (xW : p.Fiber W) (xU : 𝒳)
-      (u : xU ⟶ Fiber.fiberInclusion.obj xV) (v : xU ⟶ Fiber.fiberInclusion.obj xW),
+      (u : xU ⟶ Functor.Fiber.fiberInclusion.obj xV) (v : xU ⟶ Functor.Fiber.fiberInclusion.obj xW),
       p.IsCartesian f u → p.IsCartesian g v →
-      ∃ (a : p.Fiber Z) (μ : Fiber.fiberInclusion.obj xV ⟶ Fiber.fiberInclusion.obj a)
-        (ν : Fiber.fiberInclusion.obj xW ⟶ Fiber.fiberInclusion.obj a),
+      ∃ (a : p.Fiber Z) (μ : Functor.Fiber.fiberInclusion.obj xV ⟶ Functor.Fiber.fiberInclusion.obj a)
+        (ν : Functor.Fiber.fiberInclusion.obj xW ⟶ Functor.Fiber.fiberInclusion.obj a),
         p.IsCartesian i μ ∧ p.IsCartesian j ν ∧ u ≫ μ = v ≫ ν) :
     (Deformation.Artin.fiberSquareComparison p (chosenPullbacks p) f g i j h).IsEquivalence :=
   isEquivalence_fiberSquareComparison_of_isEquivalence_fiberSquareRestriction p f g i j h
@@ -177,3 +179,4 @@ end Square
 end CategoryTheory.Functor
 
 end
+end Stacks

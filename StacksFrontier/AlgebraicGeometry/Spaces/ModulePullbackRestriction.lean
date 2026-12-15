@@ -29,12 +29,14 @@ sheaves are compared with the relative Isom functors.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒜 ℬ 𝒵 𝒵' 𝒵'' : Type*} [Category* 𝒜] [Category* ℬ] [Category* 𝒵] [Category* 𝒵']
   [Category* 𝒵'']
@@ -122,10 +124,11 @@ theorem secMap_push {𝒜₀ ℬ₀ : Type*} [Category* 𝒜₀] [Category* ℬ�
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 03LU, the associativity coherence of the comparisons of inverse images, read at a
 module.** -/
@@ -275,3 +278,4 @@ theorem secRestrict_comp_eqToHom {A B' Z Z' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

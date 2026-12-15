@@ -45,20 +45,22 @@ applies.
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {𝒳 : Type t} [Category.{v} 𝒳] {p : 𝒳 ⥤ BigHOver B S hS} [p.IsFibered]
 variable {U : BigHOver B S hS} {I : Type (u + 1)} {V : I → BigHOver B S hS} {f : ∀ i, V i ⟶ U}
-variable {D : (Functor.IsFibered.pullbackPseudofunctor p).DescentData f}
+variable {D : (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).DescentData f}
 
 namespace DescentSolution
 
@@ -76,7 +78,7 @@ isomorphism is because the fibres of a category fibred in groupoids are groupoid
 public def cmpIso {T W₀ W₁ : BigHOver B S hS} {F₀ : W₀ ⟶ U} {F₁ : W₁ ⟶ U} {F' : T ⟶ U}
     (s : DescentSolution D F₀) {γ₀ : T ⟶ W₀} (hγ₀ : γ₀ ≫ F₀ = F')
     (s' : DescentSolution D F₁) {γ₁ : T ⟶ W₁} (hγ₁ : γ₁ ≫ F₁ = F') :
-    Functor.pullbackFiber p s.obj γ₀ ≅ Functor.pullbackFiber p s'.obj γ₁ :=
+    CategoryTheory.Functor.pullbackFiber p s.obj γ₀ ≅ CategoryTheory.Functor.pullbackFiber p s'.obj γ₁ :=
   have : IsGroupoid (p.Fiber T) := h1.isFiberedInGroupoids.fiber_isGroupoid T
   have : IsIso (exists_isCmp h1 h2 h3 h4 hf s hγ₀ s' hγ₁).choose := IsGroupoid.all_isIso _
   asIso (exists_isCmp h1 h2 h3 h4 hf s hγ₀ s' hγ₁).choose
@@ -92,7 +94,7 @@ public theorem isCmp_cmpIso {T W₀ W₁ : BigHOver B S hS} {F₀ : W₀ ⟶ U} 
 public theorem eq_cmpIso_hom_of_isCmp {T W₀ W₁ : BigHOver B S hS} {F₀ : W₀ ⟶ U} {F₁ : W₁ ⟶ U}
     {F' : T ⟶ U} {s : DescentSolution D F₀} {γ₀ : T ⟶ W₀} (hγ₀ : γ₀ ≫ F₀ = F')
     {s' : DescentSolution D F₁} {γ₁ : T ⟶ W₁} (hγ₁ : γ₁ ≫ F₁ = F')
-    {m : Functor.pullbackFiber p s.obj γ₀ ⟶ Functor.pullbackFiber p s'.obj γ₁}
+    {m : CategoryTheory.Functor.pullbackFiber p s.obj γ₀ ⟶ CategoryTheory.Functor.pullbackFiber p s'.obj γ₁}
     (hm : IsCmp s γ₀ s' γ₁ m) : m = (cmpIso h1 h2 h3 h4 hf s hγ₀ s' hγ₁).hom :=
   IsCmp.eq h1 h2 h3 h4 hf hγ₀ hγ₁ hm (isCmp_cmpIso h1 h2 h3 h4 hf s hγ₀ s' hγ₁)
 
@@ -121,7 +123,7 @@ public theorem cmpIso_hom_baseChange {T T' W₀ W₁ : BigHOver B S hS} {F₀ : 
     (s' : DescentSolution D F₁) {γ₁ : T ⟶ W₁} (hγ₁ : γ₁ ≫ F₁ = F') (γ : T' ⟶ T)
     (δ₀ : T' ⟶ W₀) (hδ₀ : γ ≫ γ₀ = δ₀) (δ₁ : T' ⟶ W₁) (hδ₁ : γ ≫ γ₁ = δ₁)
     (hd₀ : δ₀ ≫ F₀ = F'') (hd₁ : δ₁ ≫ F₁ = F'') :
-    Functor.baseChangeFiberMor (cmpIso h1 h2 h3 h4 hf s hγ₀ s' hγ₁).hom γ δ₀ hδ₀ δ₁ hδ₁ =
+    CategoryTheory.Functor.baseChangeFiberMor (cmpIso h1 h2 h3 h4 hf s hγ₀ s' hγ₁).hom γ δ₀ hδ₀ δ₁ hδ₁ =
       (cmpIso h1 h2 h3 h4 hf s hd₀ s' hd₁).hom :=
   eq_cmpIso_hom_of_isCmp h1 h2 h3 h4 hf hd₀ hd₁
     (IsCmp.baseChange (isCmp_cmpIso h1 h2 h3 h4 hf s hγ₀ s' hγ₁) γ δ₀ hδ₀ δ₁ hδ₁)
@@ -134,11 +136,11 @@ comparison: the canonical comparison has the same base changes, so the two agree
 public theorem isCmp_of_covering {T W₀ W₁ : BigHOver B S hS} {F₀ : W₀ ⟶ U} {F₁ : W₁ ⟶ U}
     {F' : T ⟶ U} (s : DescentSolution D F₀) {γ₀ : T ⟶ W₀} (hγ₀ : γ₀ ≫ F₀ = F')
     (s' : DescentSolution D F₁) {γ₁ : T ⟶ W₁} (hγ₁ : γ₁ ≫ F₁ = F')
-    {m : Functor.pullbackFiber p s.obj γ₀ ⟶ Functor.pullbackFiber p s'.obj γ₁}
+    {m : CategoryTheory.Functor.pullbackFiber p s.obj γ₀ ⟶ CategoryTheory.Functor.pullbackFiber p s'.obj γ₁}
     {L : Type (u + 1)} {Tl : L → BigHOver B S hS} (τ : ∀ l, Tl l ⟶ T)
     (hcov : Sieve.ofArrows Tl τ ∈ BigHOver.topology B S hS T)
     (hloc : ∀ (l : L) (δ₀ : Tl l ⟶ W₀) (hδ₀ : τ l ≫ γ₀ = δ₀) (δ₁ : Tl l ⟶ W₁)
-      (hδ₁ : τ l ≫ γ₁ = δ₁), IsCmp s δ₀ s' δ₁ (Functor.baseChangeFiberMor m (τ l) δ₀ hδ₀ δ₁ hδ₁)) :
+      (hδ₁ : τ l ≫ γ₁ = δ₁), IsCmp s δ₀ s' δ₁ (CategoryTheory.Functor.baseChangeFiberMor m (τ l) δ₀ hδ₀ δ₁ hδ₁)) :
     IsCmp s γ₀ s' γ₁ m := by
   have hkey : m = (cmpIso h1 h2 h3 h4 hf s hγ₀ s' hγ₁).hom := by
     refine eq_of_pullbackFiberHom_eq_of_covering h1 h2 h3 h4 m _ τ hcov fun l ↦ ?_
@@ -158,3 +160,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

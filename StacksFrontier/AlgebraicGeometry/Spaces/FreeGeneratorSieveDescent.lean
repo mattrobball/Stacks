@@ -49,15 +49,17 @@ descent produces is identified with the local free generators.
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- **Regular functions glue on the small étale site.**  A family of regular functions on the
@@ -181,3 +183,4 @@ theorem exists_bijective_smul_eval_eq_of_honestFreeSieve_mem (M : Modules.{u, u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

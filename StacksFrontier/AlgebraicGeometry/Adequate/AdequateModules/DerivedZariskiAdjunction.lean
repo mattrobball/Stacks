@@ -67,7 +67,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-! ### The ringed site and the morphism to the small Zariski site -/
 
@@ -82,7 +82,7 @@ theorem BigSite.ringSheaf_commStructureSheaf :
     Stacks.SheafOfModules.Tensor.ringSheaf B.commStructureSheaf = B.structureSheaf := rfl
 
 /-- The ringed site `((Sch/S)_τ, 𝒪)` of a chosen big site. -/
-abbrev BigSite.ringedSite : RingedSite.{u + 1, u, u} where
+abbrev BigSite.ringedSite : AlgebraicGeometry.RingedSite.{u + 1, u, u} where
   C := B.category
   J := B.topology
   O := B.commStructureSheaf
@@ -98,23 +98,23 @@ theorem BigSite.isMorphismOfSites_opensToBig :
   obtain ⟨P, hP, e, hJ⟩ := BigSite.exists_baseOverTopology ⟨κ, base_mem, J, isSheaf, chosen⟩
   cases e
   obtain rfl := eq_of_heq hJ
-  exact BigFppfOver.opensToBig_isMorphismOfSites P S hP τ.toSiteKind
+  exact AlgebraicGeometry.BigFppfOver.opensToBig_isMorphismOfSites P S hP τ.toSiteKind
 
 /-- The comparison of structure sheaves of commutative rings along the inclusion of the small
 Zariski site: over an open `U` it is the identification of `Γ(S, U)` with the global functions
 of the open subscheme `U`. Forgetting commutativity gives
 `Stacks.Adequate.BigSite.zariskiStructureMap`. -/
 def BigSite.zariskiCommStructureMap :
-    S.zariskiRingedSite.O ⟶ (B.opensToBig.sheafPushforwardContinuous CommRingCat.{u}
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).O ⟶ (B.opensToBig.sheafPushforwardContinuous CommRingCat.{u}
       (Opens.grothendieckTopology ↥S) B.topology).obj B.commStructureSheaf where
   hom :=
     { app := fun U => (Scheme.Opens.topIso U.unop).inv
       naturality := fun _ _ h =>
-        (Scheme.Opens.topIso_inv_appTop (X := S) (leOfHom h.unop)).symm }
+        (AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop (X := S) (leOfHom h.unop)).symm }
 
 /-- **[Stacks, Tag 070U] on a chosen big site**: the morphism of ringed sites
 `f : ((Sch/S)_τ, 𝒪) ⟶ (S_Zar, 𝒪_S)`. -/
-def BigSite.zariskiRingedSiteHom : RingedSite.HomGeneral B.ringedSite S.zariskiRingedSite where
+def BigSite.zariskiRingedSiteHom : AlgebraicGeometry.RingedSite.HomGeneral B.ringedSite (AlgebraicGeometry.Scheme.zariskiRingedSite S) where
   u := B.opensToBig
   isMorphismOfSites := B.isMorphismOfSites_opensToBig
   fsharp := B.zariskiCommStructureMap
@@ -122,7 +122,7 @@ def BigSite.zariskiRingedSiteHom : RingedSite.HomGeneral B.ringedSite S.zariskiR
 /-- The morphism of ringed topoi `f : (Sh((Sch/S)_τ), 𝒪) ⟶ (Sh(S_Zar), 𝒪_S)` of the morphism of
 ringed sites of [Stacks, Tag 070U]. -/
 abbrev BigSite.zariskiRingedToposHom :
-    RingedToposHom B.ringedSite.toRingedTopos S.zariskiRingedSite.toRingedTopos :=
+    AlgebraicGeometry.RingedToposHom B.ringedSite.toRingedTopos (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos :=
   B.zariskiRingedSiteHom.toRingedToposHom
 
 /-! ### The ambient instances -/
@@ -156,7 +156,7 @@ attribute [local instance] Stacks.Adequate.BigSite.isGrothendieckAbelian_ringedS
 morphism of [Stacks, Tag 070U]. -/
 abbrev BigSite.derivedZariskiPullback :=
   @Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullback B.ringedSite.toRingedTopos
-    S.zariskiRingedSite.toRingedTopos _ _ _ _ _ _ _ _ _ B.zariskiRingedToposHom
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos _ _ _ _ _ _ _ _ _ B.zariskiRingedToposHom
     (Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
       B.zariskiRingedToposHom)
 
@@ -164,14 +164,14 @@ abbrev BigSite.derivedZariskiPullback :=
 morphism of [Stacks, Tag 070U]. -/
 abbrev BigSite.derivedZariskiPushforward :=
   @Stacks.Cohomology.DerivedPushforward.derivedPushforward B.ringedSite.toRingedTopos
-    S.zariskiRingedSite.toRingedTopos _ _ _ _ _ _ _ _ _ _ B.zariskiRingedToposHom
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos _ _ _ _ _ _ _ _ _ _ B.zariskiRingedToposHom
 
 /-- **[Stacks, Tag 07A6] for the morphism of [Stacks, Tag 070U].** The derived pullback `Lf^*`
 is left adjoint to the derived direct image `Rf_*`. -/
 def BigSite.derivedZariskiAdjunction :
     B.derivedZariskiPullback ⊣ B.derivedZariskiPushforward :=
   @Stacks.Cohomology.DerivedPullbackOfToposHom.derivedAdjunction B.ringedSite.toRingedTopos
-    S.zariskiRingedSite.toRingedTopos _ _ _ _ _ _ _ _ _ _ _ _ _ B.zariskiRingedToposHom
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos _ _ _ _ _ _ _ _ _ _ _ _ _ B.zariskiRingedToposHom
 
 end Stacks.Adequate
 

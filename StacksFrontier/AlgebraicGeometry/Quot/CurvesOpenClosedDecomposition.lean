@@ -46,13 +46,15 @@ Zariski topology of that scheme.
 * [Stacks Project, Tag 0E83](https://stacks.math.columbia.edu/tag/0E83)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -98,13 +100,13 @@ theorem IsOpenCurvesLocus.openClosedDecomposition_of_baseLoci {ι : Type*}
       Space.pointsMap B integerBase hZ (schemeSpace F.base).obj (schemeSpaceMap a.baseMap).hom ⁻¹'
         L i G = L i F)
     (hopen : ∀ (i : ι) (G : CurveFamily B hZ), P G → IsOpen (L i G))
-    (hdisj : ∀ G : CurveFamily B hZ, P G → Pairwise (Function.onFun Disjoint fun i => L i G))
+    (hdisj : ∀ G : CurveFamily B hZ, P G → _root_.Pairwise (Function.onFun Disjoint fun i => L i G))
     (hcover : ∀ G : CurveFamily B hZ, P G → ⋃ i, L i G = Set.univ)
     (Q : ι → ObjectProperty (CurveFamily B hZ))
     (hQ : ∀ (i : ι) (F : CurveFamily B hZ), P F → (Q i F ↔ L i F = Set.univ)) :
     (∀ i : ι, IsOpenCurvesLocus B hZ (fun F => P F ∧ Q i F)) ∧
       ∀ G : CurveFamily B hZ, P G →
-        (∀ i : ι, IsClopen (L i G)) ∧ Pairwise (Function.onFun Disjoint fun i => L i G) ∧
+        (∀ i : ι, IsClopen (L i G)) ∧ _root_.Pairwise (Function.onFun Disjoint fun i => L i G) ∧
           ⋃ i, L i G = Set.univ ∧
           ∀ (i : ι) (F : CurveFamily B hZ) (a : F ⟶ G),
             (P F ∧ Q i F ↔ Set.range (Space.pointsMap B integerBase hZ (schemeSpace F.base).obj
@@ -128,3 +130,4 @@ theorem IsOpenCurvesLocus.openClosedDecomposition_of_baseLoci {ι : Type*}
 end AlgebraicGeometry
 
 end
+end Stacks

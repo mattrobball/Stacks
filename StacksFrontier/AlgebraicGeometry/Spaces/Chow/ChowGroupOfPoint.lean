@@ -56,13 +56,15 @@ how nonemptiness of `|Y|` enters.
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -161,3 +163,4 @@ theorem chowGroupZeroEquivInt_chowClass_cycleOfIntegralClosedSubspace (sY : Y ‚ü
 end AlgebraicGeometry.Space
 
 end
+end Stacks

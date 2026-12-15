@@ -256,7 +256,7 @@ end Intermediate
 
 /-! ### The induction -/
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **Resolution of complete local normal surfaces, from the two steps of the induction.**
 Suppose that
@@ -276,28 +276,28 @@ theorem exists_isResolution_of_steps
       [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B] [IsNoetherianRing A] [IsLocalRing A]
       [IsNormalDomain A] [IsAdicComplete (maximalIdeal A) A] [Algebra B A] [Module.Finite B A]
       [FaithfulSMul B A], ringKrullDim A = 2 →
-      (∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of B)), IsResolution g) →
+      (∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of B)), AlgebraicGeometry.IsResolution g) →
       (∀ (R C : Type u) [CommRing R] [IsRegularLocalRing R] [IsAdicComplete (maximalIdeal R) R]
         [CommRing C] [IsNoetherianRing C] [IsLocalRing C] [IsNormalDomain C]
         [IsAdicComplete (maximalIdeal C) C] [Algebra R C] [Module.Finite R C] [FaithfulSMul R C],
         ringKrullDim R = 2 → Module.finrank R C ≤ Module.finrank B A →
-        ∃ (Z : Scheme.{u}) (h : Z ⟶ Spec (.of C)), IsResolution h) →
-      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f)
+        ∃ (Z : Scheme.{u}) (h : Z ⟶ Spec (.of C)), AlgebraicGeometry.IsResolution h) →
+      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsResolution f)
     (stepB : ∀ (R A : Type u) [CommRing R] [IsRegularLocalRing R] [IsDomain R]
       [IsAdicComplete (maximalIdeal R) R] [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
       [IsNormalDomain A] [IsAdicComplete (maximalIdeal A) A] [Algebra R A] [Module.Finite R A]
       [FaithfulSMul R A], ringKrullDim R = 2 →
       (letI := FractionRing.liftAlgebra R (FractionRing A)
         ∀ M : IntermediateField (FractionRing R) (FractionRing A), M = ⊥ ∨ M = ⊤) →
-      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f)
+      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsResolution f)
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f := by
+    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsResolution f := by
   have key : ∀ n : ℕ, ∀ (R A : Type u) [CommRing R] [IsRegularLocalRing R]
       [IsAdicComplete (maximalIdeal R) R] [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
       [IsNormalDomain A] [IsAdicComplete (maximalIdeal A) A] [Algebra R A] [Module.Finite R A]
       [FaithfulSMul R A], ringKrullDim R = 2 → Module.finrank R A = n →
-      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f := by
+      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsResolution f := by
     intro n
     induction n using Nat.strong_induction_on with
     | _ n ih =>

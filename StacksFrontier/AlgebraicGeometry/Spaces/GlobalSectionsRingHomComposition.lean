@@ -39,9 +39,10 @@ square of algebraic spaces induce the same ring map.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules (fSharpSet fSharpSetComp fSharpSetComp_eq
   pushforwardModules pushforwardModulesCompIso
   moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app)
@@ -49,8 +50,9 @@ open Stacks.Sheaves.RingedToposModules (fSharpSet fSharpSetComp fSharpSetComp_eq
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The structure map of the morphism of small étale ringed topoi
@@ -94,8 +96,8 @@ theorem fSharpSetComp_smallEtaleRingedToposModulesHom (f : X ⟶ Y) (g : Y ⟶ Z
     fSharpSetComp (smallEtaleRingedToposModulesHom B S hS f)
           (smallEtaleRingedToposModulesHom B S hS g) ≫
         (pushforwardSetCompNatIso B S hS f g).hom.app
-          (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedTopos B S hS X).O).ringSheaf =
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+            (smallEtaleRingedTopos B S hS X).O)) =
       fSharpSet (smallEtaleRingedToposModulesHom B S hS (f ≫ g)) :=
   (congrArg (fun m ↦ m ≫ (smallToposMorphismTypeU_comp B S hS f g).hom.app
       (structureSetSheaf B S hS X)) (fSharpSetComp_eq_structureSharpSet B S hS f g)).trans
@@ -150,3 +152,4 @@ theorem globalSectionsRingHomSite_sq {X' Y' : AlgebraicSpaces B S hS} (g' : X' �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

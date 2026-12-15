@@ -66,19 +66,21 @@ of the structure sheaf. The two have the same carrier, so `IsZero` on the second
 * [Stacks Project, Tag 05JU](https://stacks.math.columbia.edu/tag/05JU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 section Support
 
-variable {W : Scheme.{u}} [IsLocallyNoetherian W]
+variable {W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian W]
 
 /-- The zeroth cohomology sheaf of a perfect object is of finite type. -/
 theorem isFiniteType_zeroHomology_of_isPerfect (K : DerivedCategory W.Modules)
@@ -86,7 +88,7 @@ theorem isFiniteType_zeroHomology_of_isPerfect (K : DerivedCategory W.Modules)
     ((DerivedCategory.homologyFunctor W.Modules 0).obj K).IsFiniteType :=
   (isCoherent_homology_of_isPerfect' W K hK 0).isFiniteType
 
-omit [IsLocallyNoetherian W] in
+omit [AlgebraicGeometry.IsLocallyNoetherian W] in
 /-- The zeroth cohomology sheaf of a perfect object is quasi-coherent. -/
 theorem isQuasicoherent_zeroHomology_of_isPerfect (K : DerivedCategory W.Modules)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := W.toRingedSpace) K) :
@@ -118,7 +120,7 @@ theorem stalk_cohomologySupportIdeal (K : DerivedCategory W.Modules)
   Scheme.Modules.stalk_schemeTheoreticSupport
     ((DerivedCategory.homologyFunctor W.Modules 0).obj K) z
 
-omit [IsLocallyNoetherian W] in
+omit [AlgebraicGeometry.IsLocallyNoetherian W] in
 /-- A point at which the stalk of a quasi-coherent module of finite type vanishes does not lie
 on the scheme-theoretic support of that module. -/
 theorem notMem_support_schemeTheoreticSupport_of_isZero_stalkObj (F : W.Modules)
@@ -166,7 +168,7 @@ end Support
 
 section Flat
 
-variable {W S : Scheme.{u}} [IsLocallyNoetherian W]
+variable {W S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian W]
 
 /-- **The subscheme `Z` of [Stacks, Tag 0G0R] is flat over the base at a point of the diagonal.**
 If at a point `z` of `W` the derived stalk of `K` is `𝒪_{W,z} ⧸ I` in degree zero and that
@@ -196,3 +198,4 @@ end Flat
 end AlgebraicGeometry
 
 end
+end Stacks

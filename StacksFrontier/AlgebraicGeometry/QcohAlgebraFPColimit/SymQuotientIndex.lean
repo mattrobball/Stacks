@@ -97,8 +97,8 @@ variable {E E' E'' : SheafOfModules.{u} X.ringCatSheaf}
 identity. This is `Stacks.SymQuotientAlgebra.symQuotientAlgebraMap_id` with the module map
 generalized, so that it can be substituted. -/
 theorem symQuotientAlgebraMap_eq_id (g : E ⟶ E) (hg : g = 𝟙 E)
-    (J : (Scheme.Modules.vectorBundle X E).IdealSheafData)
-    (h : J ≤ J.map (Scheme.Modules.vectorBundleMap X g).left) :
+    (J : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData)
+    (h : J ≤ J.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X g).left) :
     symQuotientAlgebraMap E E g J J h =
       𝟙 (pushforwardAlgebra (symQuotientOver E J).hom) := by
   subst hg
@@ -108,12 +108,12 @@ theorem symQuotientAlgebraMap_eq_id (g : E ⟶ E) (hg : g = 𝟙 E)
 composite of the transition morphisms. This is
 `Stacks.SymQuotientAlgebra.symQuotientAlgebraMap_comp` with the module map generalized. -/
 theorem symQuotientAlgebraMap_eq_comp (f : E ⟶ E') (g : E' ⟶ E'') (fg : E ⟶ E'')
-    (hfg : fg = f ≫ g) (J : (Scheme.Modules.vectorBundle X E).IdealSheafData)
-    (J' : (Scheme.Modules.vectorBundle X E').IdealSheafData)
-    (J'' : (Scheme.Modules.vectorBundle X E'').IdealSheafData)
-    (hf : J ≤ J'.map (Scheme.Modules.vectorBundleMap X f).left)
-    (hg : J' ≤ J''.map (Scheme.Modules.vectorBundleMap X g).left)
-    (hfg' : J ≤ J''.map (Scheme.Modules.vectorBundleMap X fg).left) :
+    (hfg : fg = f ≫ g) (J : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData)
+    (J' : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E').IdealSheafData)
+    (J'' : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E'').IdealSheafData)
+    (hf : J ≤ J'.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f).left)
+    (hg : J' ≤ J''.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X g).left)
+    (hfg' : J ≤ J''.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X fg).left) :
     symQuotientAlgebraMap E E'' fg J J'' hfg' =
       symQuotientAlgebraMap E E' f J J' hf ≫ symQuotientAlgebraMap E' E'' g J' J'' hg := by
   subst hfg
@@ -122,8 +122,8 @@ theorem symQuotientAlgebraMap_eq_comp (f : E ⟶ E') (g : E' ⟶ E'') (fg : E �
 /-- The transition morphism of closed subschemes attached to a module map that *is* the identity
 is the identity. -/
 theorem symQuotientOverMap_eq_id (g : E ⟶ E) (hg : g = 𝟙 E)
-    (J : (Scheme.Modules.vectorBundle X E).IdealSheafData)
-    (h : J ≤ J.map (Scheme.Modules.vectorBundleMap X g).left) :
+    (J : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData)
+    (h : J ≤ J.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X g).left) :
     symQuotientOverMap E E g J J h = 𝟙 (symQuotientOver E J) := by
   subst hg
   exact symQuotientOverMap_id E J h
@@ -131,12 +131,12 @@ theorem symQuotientOverMap_eq_id (g : E ⟶ E) (hg : g = 𝟙 E)
 /-- The transition morphism of closed subschemes attached to a module map that *is* a composite
 is the composite of the transition morphisms, contravariantly. -/
 theorem symQuotientOverMap_eq_comp (f : E ⟶ E') (g : E' ⟶ E'') (fg : E ⟶ E'')
-    (hfg : fg = f ≫ g) (J : (Scheme.Modules.vectorBundle X E).IdealSheafData)
-    (J' : (Scheme.Modules.vectorBundle X E').IdealSheafData)
-    (J'' : (Scheme.Modules.vectorBundle X E'').IdealSheafData)
-    (hf : J ≤ J'.map (Scheme.Modules.vectorBundleMap X f).left)
-    (hg : J' ≤ J''.map (Scheme.Modules.vectorBundleMap X g).left)
-    (hfg' : J ≤ J''.map (Scheme.Modules.vectorBundleMap X fg).left) :
+    (hfg : fg = f ≫ g) (J : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData)
+    (J' : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E').IdealSheafData)
+    (J'' : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E'').IdealSheafData)
+    (hf : J ≤ J'.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f).left)
+    (hg : J' ≤ J''.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X g).left)
+    (hfg' : J ≤ J''.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X fg).left) :
     symQuotientOverMap E E'' fg J J'' hfg' =
       symQuotientOverMap E' E'' g J' J'' hg ≫ symQuotientOverMap E E' f J J' hf := by
   subst hfg
@@ -144,8 +144,8 @@ theorem symQuotientOverMap_eq_comp (f : E ⟶ E') (g : E' ⟶ E'') (fg : E ⟶ E
 
 /-- The morphism of algebra sheaves out of `Sym(ℱ)/ℐ` depends on the morphism into `𝐕(ℱ)` only
 through its value, the containment hypothesis being a proposition. -/
-theorem quotientAlgebraLift_congr (J : (Scheme.Modules.vectorBundle X E).IdealSheafData)
-    {Y : Over X} (q q' : Y ⟶ Scheme.Modules.vectorBundleOver X (F := E)) (hqq' : q = q')
+theorem quotientAlgebraLift_congr (J : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData)
+    {Y : Over X} (q q' : Y ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := E)) (hqq' : q = q')
     (h : J ≤ q.left.ker) (h' : J ≤ q'.left.ker) :
     quotientAlgebraLift E J q h = quotientAlgebraLift E J q' h' := by
   subst hqq'
@@ -159,7 +159,7 @@ section Index
 
 variable {I : Type u} [PartialOrder I] {D : I ⥤ SheafOfModules.{u} X.ringCatSheaf}
   [∀ i, (D.obj i).IsQuasicoherent] {Y : Over X}
-  (p : ∀ i : I, Y ⟶ Scheme.Modules.vectorBundleOver X (F := D.obj i))
+  (p : ∀ i : I, Y ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := D.obj i))
 
 /-- **The index set of [Stacks, Tag 05JS]**: a stage `i` of the system of modules together with a
 finite type quasi-coherent sheaf of ideals on the vector bundle `𝐕(ℱᵢ)` which is killed by the
@@ -172,9 +172,9 @@ structure Index where
   /-- The stage of the system of modules. -/
   idx : I
   /-- A quasi-coherent sheaf of ideals on the vector bundle of that stage. -/
-  ideal : (Scheme.Modules.vectorBundle X (D.obj idx)).IdealSheafData
+  ideal : (AlgebraicGeometry.Scheme.Modules.vectorBundle X (D.obj idx)).IdealSheafData
   /-- It is of finite type, which is what makes the quotient of finite presentation. -/
-  isFiniteType : ideal.IsFiniteType
+  isFiniteType : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType ideal)
   /-- It is killed by `pᵢ`, which is what makes the quotient map to the target. -/
   le_ker : ideal ≤ (p idx).left.ker
 
@@ -186,7 +186,7 @@ The body depends on the witness `h` only through `CategoryTheory.homOfLE h`, and
 is a proposition, so nothing is chosen. -/
 def IndexLe (a b : Index p) : Prop :=
   ∃ h : a.idx ≤ b.idx,
-    a.ideal ≤ b.ideal.map (Scheme.Modules.vectorBundleMap X (D.map (homOfLE h))).left
+    a.ideal ≤ b.ideal.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE h))).left
 
 /-- The first component of the order. -/
 theorem IndexLe.idx {a b : Index p} (h : IndexLe p a b) : a.idx ≤ b.idx :=
@@ -196,13 +196,13 @@ theorem IndexLe.idx {a b : Index p} (h : IndexLe p a b) : a.idx ≤ b.idx :=
 theorem IndexLe.ideal {a b : Index p} (h : IndexLe p a b) :
     a.ideal ≤
       b.ideal.map
-        (Scheme.Modules.vectorBundleMap X (D.map (homOfLE (IndexLe.idx p h)))).left :=
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE (IndexLe.idx p h)))).left :=
   h.elim fun _ hI => hI
 
 /-- The inverse image along the transition map at a reflexivity proof is the identity. -/
 theorem map_vectorBundleMap_refl {i : I} (h : i ≤ i)
-    (J : (Scheme.Modules.vectorBundle X (D.obj i)).IdealSheafData) :
-    J.map (Scheme.Modules.vectorBundleMap X (D.map (homOfLE h))).left = J := by
+    (J : (AlgebraicGeometry.Scheme.Modules.vectorBundle X (D.obj i)).IdealSheafData) :
+    J.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE h))).left = J := by
   rw [vectorBundleMap_homOfLE_refl]
   exact Scheme.IdealSheafData.map_id J
 
@@ -243,7 +243,7 @@ instance indexPartialOrder : PartialOrder (Index p) where
 /-- The order on the index, by its two components. -/
 theorem Index.le_mk {a b : Index p} (h : a.idx ≤ b.idx)
     (hI : a.ideal ≤
-      b.ideal.map (Scheme.Modules.vectorBundleMap X (D.map (homOfLE h))).left) :
+      b.ideal.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE h))).left) :
     a ≤ b :=
   ⟨h, hI⟩
 
@@ -258,23 +258,23 @@ type, dominates both, and is killed by `p_k` because each of the two ideals is k
 `pᵢ` and the family `p` is compatible with the transition maps. -/
 theorem indexIsDirected [IsDirected I (· ≤ ·)]
     (hp : ∀ (i j : I) (h : i ≤ j),
-      p j ≫ Scheme.Modules.vectorBundleMap X (D.map (homOfLE h)) = p i) :
+      p j ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE h)) = p i) :
     IsDirected (Index p) (· ≤ ·) := by
   refine ⟨fun a b => ?_⟩
   obtain ⟨k, hak, hbk⟩ := directed_of (· ≤ ·) a.idx b.idx
   have hker : ∀ (c : Index p) (hck : c.idx ≤ k),
-      c.ideal.comap (Scheme.Modules.vectorBundleMap X (D.map (homOfLE hck))).left ≤
+      c.ideal.comap (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE hck))).left ≤
         (p k).left.ker := by
     intro c hck
     refine Scheme.IdealSheafData.le_map_iff_comap_le.mp ?_
     rw [Scheme.IdealSheafData.map_ker]
     have hpre : (p k).left ≫
-        (Scheme.Modules.vectorBundleMap X (D.map (homOfLE hck))).left = (p c.idx).left := by
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE hck))).left = (p c.idx).left := by
       rw [← Over.comp_left, hp _ _ hck]
     rw [hpre]
     exact c.le_ker
-  refine ⟨⟨k, a.ideal.comap (Scheme.Modules.vectorBundleMap X (D.map (homOfLE hak))).left ⊔
-      b.ideal.comap (Scheme.Modules.vectorBundleMap X (D.map (homOfLE hbk))).left,
+  refine ⟨⟨k, a.ideal.comap (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE hak))).left ⊔
+      b.ideal.comap (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE hbk))).left,
     Stacks.FiniteTypeIdealSheaf.isFiniteType_comap_sup_comap _ _ a.isFiniteType b.isFiniteType,
     sup_le (hker a hak) (hker b hbk)⟩, Index.le_mk p hak ?_, Index.le_mk p hbk ?_⟩
   · exact Stacks.FiniteTypeIdealSheaf.le_map_comap_sup_comap_left _ _
@@ -326,7 +326,7 @@ def systemOver : Index p ⥤ (Over X)ᵒᵖ where
 /-- **The directed system of [Stacks, Tag 05JS]**: the functor carrying `(i, ℐ)` to the
 quasi-coherent algebra `Sym(ℱᵢ)/ℐ`, namely the pushed-forward structure sheaf of
 `𝐙(ℐ) ⊆ 𝐕(ℱᵢ)`. -/
-def system : Index p ⥤ X.QuasicoherentAlgebra :=
+def system : Index p ⥤ (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X) :=
   systemOver p ⋙ pushforwardAlgebraFunctor X
 
 /-- The member of the system at an index, by definition. -/
@@ -345,19 +345,19 @@ theorem system_map {a b : Index p} (h : a ⟶ b) :
 
 /-- **Every member of the system is quasi-coherent.** -/
 theorem isQuasicoherent_system_obj (a : Index p) :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent ((system p).obj a) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent ((system p).obj a) :=
   isQuasicoherent_symQuotientAlgebra (D.obj a.idx) a.ideal
 
 /-- **Every member of the system is of finite presentation**, when the modules of `D` are of
 finite presentation: `Sym(ℱᵢ)` is then of finite presentation over `X` and `ℐ` is of finite
 type. -/
 theorem isOfFinitePresentation_system_obj [∀ i, (D.obj i).IsFinitePresentation] (a : Index p) :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation ((system p).obj a) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation ((system p).obj a) :=
   isOfFinitePresentation_symQuotientAlgebra (D.obj a.idx) a.ideal a.isFiniteType
 
 /-! ### The cocone -/
 
-variable (𝒜 : X.QuasicoherentAlgebra) (e : pushforwardAlgebra Y.hom ≅ 𝒜)
+variable (𝒜 : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) (e : pushforwardAlgebra Y.hom ≅ 𝒜)
 
 /-- **The component of the cocone at an index**: the morphism of algebra sheaves
 `Sym(ℱᵢ)/ℐ ⟶ 𝒜` obtained by factoring `pᵢ` through the closed subscheme `𝐙(ℐ)` and then
@@ -370,12 +370,12 @@ def coconeApp (a : Index p) :
 `Stacks.SymQuotientAlgebra.quotientAlgebraLift_comp` together with the compatibility of the
 family `p` with the transition maps. -/
 def cocone (hp : ∀ (i j : I) (h : i ≤ j),
-    p j ≫ Scheme.Modules.vectorBundleMap X (D.map (homOfLE h)) = p i) :
+    p j ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE h)) = p i) :
     system p ⟶ (Functor.const (Index p)).obj 𝒜 where
   app a := coconeApp p 𝒜 e a
   naturality a b h := by
     have hI : a.ideal ≤
-        (p b.idx ≫ Scheme.Modules.vectorBundleMap X
+        (p b.idx ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap X
           (D.map (homOfLE (IndexLe.idx p (leOfHom h))))).left.ker := by
       rw [hp _ _ (IndexLe.idx p (leOfHom h))]
       exact a.le_ker

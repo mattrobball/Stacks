@@ -49,15 +49,17 @@ that one on the nose and the universal property transfers with no transport.
 * [Stacks Project, Tag 03YP](https://stacks.math.columbia.edu/tag/03YP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04T2, first assertion.** The apex of the canonical 2-commutative square of a
 cospan of algebraic stacks over `S` is an algebraic stack. This is
@@ -67,7 +69,7 @@ target, whose stack and diagonal hypotheses there are two of the clauses of its 
 theorem isAlgebraicStack_twoFibreProductSquare
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) :
     IsAlgebraicStack.{u, w} B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).pt.val := by
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).pt.val := by
   obtain ⟨_, h𝒵stack, h𝒵diag, -⟩ := 𝒵.property
   exact isAlgebraicStack_twoFibreProduct B S hS 𝒳.val.val 𝒴.val.val 𝒵.val.val
     f.hom.hom g.hom.hom h𝒵stack h𝒵diag 𝒳.property 𝒴.property
@@ -81,15 +83,15 @@ those of `CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare` unchanged,
 one. -/
 def twoFibreProductSquareAlgebraicStacks
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) :
-    Bicategory.TwoCommSq f g where
-  pt := ⟨(CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).pt,
+    CategoryTheory.Bicategory.TwoCommSq f g where
+  pt := ⟨(CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).pt,
     isAlgebraicStack_twoFibreProductSquare B S hS f g⟩
   fst := Bicategory.InducedBicategory.mkHom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).fst
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).fst
   snd := Bicategory.InducedBicategory.mkHom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).snd
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).snd
   iso := Bicategory.InducedBicategory.isoMk
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).iso
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).iso
 
 /-- The 2-fibre product `𝒳 ×_{f, 𝒵, g} 𝒴` of a cospan of algebraic stacks over `S`, as an
 object of the 2-category of algebraic stacks: the apex of
@@ -111,11 +113,12 @@ diagram there is the defining base-change square of the cospan `(π, f)`. -/
 @[stacks 04T2 "2-categorical universal property", stacks 06PQ "right square of algebraic stacks"]
 noncomputable def isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) :
-    Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS f g) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS f g) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom g.hom)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

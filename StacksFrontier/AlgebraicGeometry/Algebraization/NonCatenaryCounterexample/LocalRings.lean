@@ -114,9 +114,9 @@ variable (K : Type u) [Field K] (e : K ≃+* FractionRing (MvPolynomial (Fin 3) 
 /-- The map `R → K[y₁, …, y₄]` with kernel `Q₀` is surjective. -/
 theorem mapQ0_surjective : Function.Surjective (mapQ0 K) := by
   intro q
-  refine ⟨aeval ![X 0, X 1, X 2, X 5] q, ?_⟩
-  change ((mapQ0 K).comp (aeval ![X 0, X 1, X 2, X 5])) q = q
-  have : (mapQ0 K).comp (aeval (R := K) ![(X 0 : R6 K), X 1, X 2, X 5]) = AlgHom.id K _ := by
+  refine ⟨aeval ![MvPolynomial.X 0, MvPolynomial.X 1, MvPolynomial.X 2, MvPolynomial.X 5] q, ?_⟩
+  change ((mapQ0 K).comp (aeval ![MvPolynomial.X 0, MvPolynomial.X 1, MvPolynomial.X 2, MvPolynomial.X 5])) q = q
+  have : (mapQ0 K).comp (aeval (R := K) ![(MvPolynomial.X 0 : R6 K), MvPolynomial.X 1, MvPolynomial.X 2, MvPolynomial.X 5]) = AlgHom.id K _ := by
     refine MvPolynomial.algHom_ext fun j => ?_
     fin_cases j <;> simp [mapQ0]
   rw [this]
@@ -228,7 +228,7 @@ theorem isRegularLocalRing_and_ringKrullDim_eq_three (Q : Ideal (RingB K)) [Q.Is
 
 /-- A prime of `B` containing `Q₀B` and `x₁` contains `PB = Q₀B + x₁B`. -/
 theorem extP_le (Q : Ideal (RingB K)) (hQ0 : ext K (idealQ0 K) ≤ Q)
-    (hx : algebraMap (R6 K) (RingB K) (X 0) ∈ Q) : ext K (idealP K) ≤ Q := by
+    (hx : algebraMap (R6 K) (RingB K) (MvPolynomial.X 0) ∈ Q) : ext K (idealP K) ≤ Q := by
   refine Ideal.map_le_iff_le_comap.mpr ?_
   rw [idealP, Ideal.span_le]
   intro a ha

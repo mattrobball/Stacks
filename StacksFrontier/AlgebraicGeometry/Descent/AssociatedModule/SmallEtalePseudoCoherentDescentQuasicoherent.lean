@@ -86,12 +86,13 @@ fail to elaborate.  The abelian structure actually used is Mathlib's, at the pin
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u d d'
 
@@ -99,10 +100,11 @@ attribute [local instance 100000] AlgebraicGeometry.Scheme.standardZariskiHasDer
   AlgebraicGeometry.Scheme.standardZariskiOverHasDerivedCategory
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))]
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B X hX))]
   [∀ W : SmallEtale B X hX,
     HasDerivedCategory.{d'} (SheafOfModules.{u} ((structureSheaf B X hX).over W))]
@@ -120,16 +122,16 @@ where the quasi-compactness the induction costs is paid; over an affine member t
 the capstone makes available there. -/
 public theorem isPseudoCoherentFrom_of_isPseudoCoherentFromSmallEtale
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)))
     (m : ℤ)
     (hE : IsPseudoCoherentFromSmallEtale B X hX E m)
     (hQ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))
         j).obj E).IsQuasicoherent) :
-    X.zariskiRingedSite.IsPseudoCoherentFrom E m := by
+    (AlgebraicGeometry.Scheme.zariskiRingedSite X).IsPseudoCoherentFrom E m := by
   refine isPseudoCoherentFrom_of_locally_toScheme_smallEtale_quasicoherent B X hX E m hE hQ ?_
   intro U
-  refine ⟨fun {V} _ => IsAffineOpen V, ?_, ?_⟩
+  refine ⟨fun {V} _ => AlgebraicGeometry.IsAffineOpen V, ?_, ?_⟩
   · rw [Opens.mem_grothendieckTopology]
     intro x hx
     obtain ⟨V, hV, hxV, hVU⟩ :=
@@ -147,10 +149,10 @@ the hypothesis `hQ` is what separates this from the unrestricted statement of th
 module documentation says why it cannot be dropped with the induction as it stands. -/
 public theorem associatedModuleToPseudoCoherent_of_isQuasicoherent
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)))
     (m : ℤ)
     (hQ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))
         j).obj E).IsQuasicoherent) :
     AssociatedModuleToPseudoCoherent B X hX E m :=
   fun hE => isPseudoCoherentFrom_of_isPseudoCoherentFromSmallEtale B X hX E m hE hQ
@@ -167,10 +169,10 @@ are assembled by `AlgebraicGeometry.SmallEtale.pseudoCoherentIff_of_imp`, which 
 what assembling them takes. -/
 public theorem pseudoCoherentIffAssociatedModule_of_isQuasicoherent
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)))
     (m : ℤ)
     (hQ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))
         j).obj E).IsQuasicoherent) :
     PseudoCoherentIffAssociatedModule B X hX E m :=
   pseudoCoherentIff_of_imp B X hX E m
@@ -180,3 +182,4 @@ public theorem pseudoCoherentIffAssociatedModule_of_isQuasicoherent
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

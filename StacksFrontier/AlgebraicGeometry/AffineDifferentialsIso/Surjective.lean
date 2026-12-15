@@ -248,7 +248,7 @@ spectrum and read back through the comparison of sections, is a restriction map 
 theorem appLE_top_appIso_inv :
     hU.fromSpec.appLE U ⊤ (le_of_eq hU.fromSpec_preimage_self.symm) ≫
         (hU.fromSpec.appIso ⊤).inv =
-      X.presheaf.map (homOfLE (le_of_eq (hU.fromSpec_image_top))).op := by
+      X.presheaf.map (homOfLE (le_of_eq ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU)))).op := by
   rw [Scheme.Hom.appLE, Category.assoc, Scheme.Hom.appIso_inv_naturality,
     ← Category.assoc, Scheme.Hom.app_appIso_inv]
   exact (X.presheaf.map_comp _ _).symm
@@ -258,23 +258,23 @@ over `U`, restricted. -/
 theorem specDerivation_top (a : Γ(X, U)) :
     specDerivation f hU ⊤ ((Scheme.ΓSpecIso Γ(X, U)).inv a) =
       (Scheme.Hom.relativeDifferentials f).presheaf.map
-          (homOfLE (le_of_eq (hU.fromSpec_image_top))).op
+          (homOfLE (le_of_eq ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU)))).op
         ((Scheme.Hom.universalRelativeDerivation f).d a) := by
   have h1 : (hU.fromSpec.appIso ⊤).inv.hom ((Scheme.ΓSpecIso Γ(X, U)).inv a) =
-      X.presheaf.map (homOfLE (le_of_eq (hU.fromSpec_image_top))).op a := by
+      X.presheaf.map (homOfLE (le_of_eq ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU)))).op a := by
     refine Eq.trans ?_ (congrArg (fun g => (CommRingCat.Hom.hom g) a)
       (appLE_top_appIso_inv hU))
     exact congrArg (fun y => (hU.fromSpec.appIso ⊤).inv.hom y)
       (congrArg (fun g => (CommRingCat.Hom.hom g) a) (fromSpec_appLE_top hU)).symm
   exact (congrArg (fun y => (Scheme.Hom.universalRelativeDerivation f).d y) h1).trans
     ((Scheme.Hom.universalRelativeDerivation f).d_map
-      (homOfLE (le_of_eq (hU.fromSpec_image_top))).op a)
+      (homOfLE (le_of_eq ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU)))).op a)
 
 /-- The image of `⊤` under the canonical morphism from the spectrum, written through the
 preimage of `U`, is `U`. -/
 theorem fromSpec_image_preimage_self :
     hU.fromSpec ''ᵁ (hU.fromSpec ⁻¹ᵁ U) = U := by
-  rw [hU.fromSpec_preimage_self, hU.fromSpec_image_top]
+  rw [hU.fromSpec_preimage_self, (AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU)]
 
 end Top
 
@@ -308,7 +308,7 @@ noncomputable def specTopDerivation :
       (congrArg₂ (fun p q => p + q) (inv_smul_eq a _) (inv_smul_eq b _)))
     (fun r => (specDerivation_top f hU ((f.appLE V U hUV).hom r)).trans
       ((congrArg (fun y => (Scheme.Hom.relativeDifferentials f).presheaf.map
-            (homOfLE (le_of_eq (hU.fromSpec_image_top))).op y)
+            (homOfLE (le_of_eq ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU)))).op y)
           (AffineDifferentials.d_appLE_eq_zero f _
             (Scheme.Hom.universalRelativeDerivation f) V U hUV r)).trans (map_zero _)))
 

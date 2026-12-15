@@ -42,15 +42,17 @@ the pasting isomorphisms, because the morphisms whose cartesianity is wanted are
 projections of an iterated fibre product.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is universally closed: each of
 its base changes is again an isomorphism, and the map on points of an isomorphism is a closed
@@ -136,3 +138,4 @@ theorem universallyClosed_selfProductMap (g : Y ⟶ Bs) (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -224,14 +224,14 @@ The proof of the ungeneralised statement only ever uses the chartwise hypothesis
 chart contains the given point, so the restriction costs nothing: being an immersion is Zariski
 local on the target and the charts indexed by `J` already cover. -/
 theorem isImmersion_of_isImmersion_standardChart_subcover {S : Scheme.{u}}
-    (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) (p : X ⟶ projectiveSpaceOver n S)
-    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
+    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s k) (span_range_chartRatio s k))
     {J : Type*} (ψ : J → Fin (n + 1)) (hJ : ∀ x : X, ∃ j, x ∈ nvCover s (ψ j))
     (hcl : ∀ j : J, ∃ g : (nvCover s (ψ j)).toScheme ⟶
-        (projectiveSpaceOver.standardChart n S (ψ j)).toScheme,
+        (AlgebraicGeometry.projectiveSpaceOver.standardChart n S (ψ j)).toScheme,
       IsImmersion g ∧
-        g ≫ (projectiveSpaceOver.standardChart n S (ψ j)).ι = (nvCover s (ψ j)).ι ≫ p) :
+        g ≫ (AlgebraicGeometry.projectiveSpaceOver.standardChart n S (ψ j)).ι = (nvCover s (ψ j)).ι ≫ p) :
     IsImmersion p := by
   have hop : MorphismProperty.HasOfPostcompProperty (@IsImmersion) (@IsOpenImmersion) :=
     ⟨fun q i _ hqi => MorphismProperty.HasOfPostcompProperty.of_postcomp
@@ -239,10 +239,10 @@ theorem isImmersion_of_isImmersion_standardChart_subcover {S : Scheme.{u}}
   apply IsZariskiLocalAtTarget.of_forall_source_exists_preimage (P := @IsImmersion) p
   intro x
   obtain ⟨j, hi⟩ := hJ x
-  have hpre : p ⁻¹ᵁ projectiveSpaceOver.standardChart n S (ψ j) = nvCover s (ψ j) :=
+  have hpre : p ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart n S (ψ j) = nvCover s (ψ j) :=
     Stacks.AmpleImmersionReduction.preimage_standardChart s hs p hchart (ψ j)
-  refine ⟨projectiveSpaceOver.standardChart n S (ψ j), ?_, ?_⟩
-  · exact show x ∈ p ⁻¹ᵁ projectiveSpaceOver.standardChart n S (ψ j) from hpre ▸ hi
+  refine ⟨AlgebraicGeometry.projectiveSpaceOver.standardChart n S (ψ j), ?_, ?_⟩
+  · exact show x ∈ p ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart n S (ψ j) from hpre ▸ hi
   · rw [hpre]
     obtain ⟨g, hgcl, hgfac⟩ := hcl j
     rw [← hgfac]
@@ -254,10 +254,10 @@ open Stacks.SectionsToProjectiveSpace in
 is `Stacks.ChartDictionary.isImmersion_of_closure` with affineness of the chart, the affine open of
 the base and the generation hypothesis demanded only at the indices of a covering subset `J`. -/
 theorem isImmersion_of_closure_subcover (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s)
-    {S : Scheme.{u}} {f : X ⟶ S} (p : X ⟶ projectiveSpaceOver n S)
+    {S : Scheme.{u}} {f : X ⟶ S} (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (hpf : p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
-    (hchart : ∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
+    (hchart : ∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     {J : Type*} (ψ : J → Fin (n + 1)) (hJ : ∀ x : X, ∃ j, x ∈ nvCover s (ψ j))
     (haff : ∀ j : J, IsAffineOpen (nvCover s (ψ j)))

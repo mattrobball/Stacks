@@ -20,15 +20,17 @@ Every étale morphism of schemes is unramified.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale morphism of schemes is unramified. -/
 @[stacks 03II "etale_unramified"]
-theorem unramified_of_etale {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] : Unramified f := by
+theorem unramified_of_etale {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] : Unramified f := by
   refine ⟨fun x => ?_⟩
   obtain ⟨U, hU, hx, V, hV, hUV, hEt⟩ := (etale_iff_forall_etaleAt f).mp inferInstance x
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
@@ -36,3 +38,4 @@ theorem unramified_of_etale {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] : Unramif
   exact ⟨U, hU, hx, V, hV, hUV, inferInstance⟩
 
 end AlgebraicGeometry
+end Stacks

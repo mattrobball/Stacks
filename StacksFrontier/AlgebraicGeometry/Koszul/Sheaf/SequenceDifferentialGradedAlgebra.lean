@@ -48,10 +48,10 @@ namespace PresheafOfModules
 /-- **The free presheaf of modules of rank `r` on a ringed space is a sheaf.** Its sections over
 `U` are `r`-tuples of sections of `O_X` over `U`, with the standard basis, which restriction
 preserves. -/
-theorem isSheaf_finFree (X : RingedSpace.{u, u}) (r : ℕ) :
-    Presheaf.IsSheaf (Opens.grothendieckTopology X) (finFree X.presheaf r).presheaf :=
-  isSheaf_of_basis X _ (finFreeBasis X.presheaf r) fun g k => by
-    rw [finFreeBasis_apply, finFreeBasis_apply, map_finFreeSingle]
+theorem _root_.Stacks.PresheafOfModules.isSheaf_finFree (X : RingedSpace.{u, u}) (r : ℕ) :
+    Presheaf.IsSheaf (Opens.grothendieckTopology X) (Stacks.PresheafOfModules.finFree X.presheaf r).presheaf :=
+  Stacks.PresheafOfModules.isSheaf_of_basis X _ (Stacks.PresheafOfModules.finFreeBasis X.presheaf r) fun g k => by
+    rw [Stacks.PresheafOfModules.finFreeBasis_apply, Stacks.PresheafOfModules.finFreeBasis_apply, Stacks.PresheafOfModules.map_finFreeSingle]
 
 end PresheafOfModules
 

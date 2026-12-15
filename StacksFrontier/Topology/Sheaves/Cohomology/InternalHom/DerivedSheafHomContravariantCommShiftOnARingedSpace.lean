@@ -83,7 +83,7 @@ def derivedSheafHomSourceShiftIso
     (K L : DerivedCategory (StructureSheafModules Rc)) (b : ℤ) :
     ((derivedSheafHom Rc).obj (op (K⟦b⟧))).obj L ≅
       (((derivedSheafHom Rc).obj (op K)).obj L)⟦-b⟧ :=
-  RingedSite.derivedSheafHomSourceShiftIso (ringedSite Rc) K L b
+  AlgebraicGeometry.RingedSite.derivedSheafHomSourceShiftIso (ringedSite Rc) K L b
 
 /-- The contravariant commutation with the index of the outer shift in general position:
 `RSheafHom(K[b], L) ≅ RSheafHom(K, L)[c]` whenever `b + c = 0`. -/
@@ -91,7 +91,7 @@ def derivedSheafHomSourceShiftIso'
     (K L : DerivedCategory (StructureSheafModules Rc)) (b c : ℤ) (h : b + c = 0) :
     ((derivedSheafHom Rc).obj (op (K⟦b⟧))).obj L ≅
       (((derivedSheafHom Rc).obj (op K)).obj L)⟦c⟧ :=
-  RingedSite.derivedSheafHomSourceShiftIso' (ringedSite Rc) K L b c h
+  AlgebraicGeometry.RingedSite.derivedSheafHomSourceShiftIso' (ringedSite Rc) K L b c h
 
 variable [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -114,7 +114,7 @@ theorem derivedSheafHomSourceShiftIso_hom_naturality
         (CategoryTheory.shiftFunctor (DerivedCategory (StructureSheafModules Rc)) (-b)).map
           (((derivedSheafHom Rc).map φ.op).app L ≫
             ((derivedSheafHom Rc).obj (op K')).map ψ) :=
-  RingedSite.derivedSheafHomSourceShiftIso_hom_naturality (ringedSite Rc) φ ψ b
+  AlgebraicGeometry.RingedSite.derivedSheafHomSourceShiftIso_hom_naturality (ringedSite Rc) φ ψ b
 
 open scoped CategoryTheory.Pretriangulated.Opposite
 
@@ -131,7 +131,7 @@ def derivedSheafHomOpShiftNatIso (M : DerivedCategory (StructureSheafModules Rc)
         (derivedSheafHom Rc).flip.obj M ≅
       (derivedSheafHom Rc).flip.obj M ⋙
         CategoryTheory.shiftFunctor (DerivedCategory (StructureSheafModules Rc)) n :=
-  RingedSite.derivedSheafHomOpShiftNatIso (ringedSite Rc) M n
+  AlgebraicGeometry.RingedSite.derivedSheafHomOpShiftNatIso (ringedSite Rc) M n
 
 /-- **The contravariant derived internal hom of a ringed space commutes with the shift, as soon
 as the contravariant internal hom *complex* does.**  This is
@@ -142,10 +142,10 @@ resolution and no localization appears. -/
 @[instance_reducible]
 def commShift_derivedSheafHomFlip
     (hco : ∀ I : CochainComplex (StructureSheafModules Rc) ℤ,
-      ((RingedSite.sheafHomComplexBifunctor (ringedSite Rc)).flip.obj I).CommShift ℤ)
+      ((AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor (ringedSite Rc)).flip.obj I).CommShift ℤ)
     (M : DerivedCategory (StructureSheafModules Rc)) :
     ((derivedSheafHom Rc).flip.obj M).CommShift ℤ :=
-  RingedSite.commShift_derivedSheafHomFlip (ringedSite Rc) hco M
+  AlgebraicGeometry.RingedSite.commShift_derivedSheafHomFlip (ringedSite Rc) hco M
 
 end Stacks.SheafOfModules
 

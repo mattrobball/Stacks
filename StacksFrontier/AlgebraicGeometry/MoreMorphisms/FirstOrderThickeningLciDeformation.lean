@@ -79,7 +79,7 @@ globally
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Immersion Stacks.ClosedImmersion
 
 universe u
@@ -108,7 +108,7 @@ def selfUniversalFirstOrderThickening {X X' : Scheme.{u}} (i : X ⟶ X')
 
 section Splitting
 
-variable {Z W X X' U U' : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i] (hsq : i.ker ^ 2 = ⊥)
+variable {Z W X X' U U' : Scheme.{u}} (i : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion i] (hsq : i.ker ^ 2 = ⊥)
 
 /-- **The identification of the summand that was cut out with the conormal sheaf of the subscheme
 it cuts out, followed by the inclusion into `𝒪_W`, is the summand's own inclusion.**  This is
@@ -130,8 +130,8 @@ theorem conormalSheafIsoOfMono_trans_selfIso_hom_comp_firstOrderImmersionConorma
     CategoryTheory.Functor.map_id, Category.id_comp,
     conormalSheafIsoOfMono_hom_ι κ hκ i hsq hvan]
 
-variable (iX : X ⟶ X') [IsClosedImmersion iX] (hsqX : iX.ker ^ 2 = ⊥)
-  (iU : U ⟶ U') [IsClosedImmersion iU] (hsqU : iU.ker ^ 2 = ⊥)
+variable (iX : X ⟶ X') [AlgebraicGeometry.IsClosedImmersion iX] (hsqX : iX.ker ^ 2 = ⊥)
+  (iU : U ⟶ U') [AlgebraicGeometry.IsClosedImmersion iU] (hsqU : iU.ker ^ 2 = ⊥)
   (fZ : Z ⟶ X) (g : W ⟶ X') (comm : i ≫ g = fZ ≫ iX)
   (pX : X ⟶ U) (pX' : X' ⟶ U') [Flat pX']
 
@@ -163,7 +163,7 @@ theorem exists_isFirstOrderThickening_isFiniteLocallyFreeOfRank_of_splitting
     (σ : (ShortComplex.mk (immersionConormalSheafMap i iX fZ g (toShHom_square comm)) γ
       hzero).Splitting) :
     ∃ (Z' : Scheme.{u}) (iZ : Z ⟶ Z') (q : Z' ⟶ W), IsFirstOrderThickening iZ ∧
-      IsClosedImmersion q ∧ iZ ≫ q = i ∧
+      AlgebraicGeometry.IsClosedImmersion q ∧ iZ ≫ q = i ∧
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((q ≫ g) ≫ pX') d ∧
       IsPullback iZ (fZ ≫ pX) ((q ≫ g) ≫ pX') iU := by
   let := isQuasicoherent_modulePushforward i hC
@@ -249,7 +249,7 @@ theorem exists_finiteLocallyFreeOfRank_deformation
     {U U' X X' Z : Scheme.{u}} (iU : U ⟶ U') (hiU : IsFirstOrderThickening iU) [IsAffine U]
     (pX' : X' ⟶ U') [Flat pX'] (iX : X ⟶ X') (pX : X ⟶ U) (hX : IsPullback iX pX pX' iU)
     (pZ : Z ⟶ U) (d : ℕ) (hpZ : Stacks.Morphisms.IsFiniteLocallyFreeOfRank pZ d)
-    (fZ : Z ⟶ X) [FormallyUnramified fZ] (hlci : IsLocalCompleteIntersectionMorphism fZ)
+    (fZ : Z ⟶ X) [FormallyUnramified fZ] (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism fZ)
     (hfZ : fZ ≫ pX = pZ) :
     ∃ (Z' : Scheme.{u}) (iZ : Z ⟶ Z') (pZ' : Z' ⟶ U') (f' : Z' ⟶ X'),
       IsFirstOrderThickening iZ ∧
@@ -289,9 +289,9 @@ theorem exists_finiteLocallyFreeOfRank_deformation
         (universalConormalSheaf fZ)).symm ≪≫
       @asIso _ _ _ _ _ (isIso_immersionConormalSheafMap_of_flat tR.inclusion tU.inclusion (𝟙 Z)
         (UniversalFirstOrderThickening.canonicalMap tR tU) hsqrel)
-  have hfl3 : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+  have hfl3 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (transitivityConormalShortComplex fZ iX tZ tX).X₃ :=
-    @SheafOfModules.IsFiniteLocallyFree.of_iso Z _ _ e h06B9
+    @AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso Z _ _ e h06B9
   obtain ⟨σ⟩ :=
     @AlgebraicGeometry.Scheme.Modules.nonempty_splitting_of_shortExact_of_isFiniteLocallyFree
       Z inferInstance (transitivityConormalShortComplex fZ iX tZ tX) hSE hqc2 hqc3 hfl3

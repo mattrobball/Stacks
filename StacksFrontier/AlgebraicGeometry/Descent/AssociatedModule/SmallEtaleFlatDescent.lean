@@ -49,6 +49,7 @@ Two devices keep everything on the whole of `S` and of `S_étale`, where Stacks 
 * [Stacks Project, Tag 05ND](https://stacks.math.columbia.edu/tag/05ND)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasSheafify_smallEtaleRingedSiteOver
 attribute [local instance]
   AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_smallEtaleRingedSiteOver
@@ -57,13 +58,14 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ v₁
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Fixing the second variable of a bifunctor is restricting its uncurried form along
 `M ↦ (M, N)`. -/
@@ -97,14 +99,14 @@ associated-module functor; its components are those of
 `AlgebraicGeometry.SmallEtale.associatedModuleTensorIso` up to that identification. -/
 def associatedModuleTensorRightIso (N : S.Modules) :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        S.zariskiRingedSite.toRingedTopos.O).flip.obj N ⋙ associatedModule B S hS ≅
+        (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).flip.obj N ⋙ associatedModule B S hS ≅
       associatedModule B S hS ⋙
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (smallEtaleRingedSite B S hS).toRingedTopos.O).flip.obj
           ((associatedModule B S hS).obj N) :=
   let f := toZariskiRingedToposModulesHom B S hS
   let T := Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-    S.zariskiRingedSite.toRingedTopos.O
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O
   let T' := Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
     (smallEtaleRingedSite B S hS).toRingedTopos.O
   let e := pullbackModulesToZariskiIso B S hS
@@ -187,10 +189,10 @@ theorem mono_over_associatedModule_sheafTensor_map (N : S.Modules) {X Y : S.Modu
       (((associatedModule B S hS).obj N).over Z)) :
     Mono (((associatedModule B S hS).map
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        S.zariskiRingedSite.O).map ι).app N)).over Z) := by
+        (AlgebraicGeometry.Scheme.zariskiRingedSite S).O).map ι).app N)).over Z) := by
   let Es := smallEtaleRingedSite B S hS
   let F := associatedModule B S hS
-  let T := Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} S.zariskiRingedSite.O
+  let T := Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (AlgebraicGeometry.Scheme.zariskiRingedSite S).O
   let T' := Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u} Es.O
   let TZ := Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u} (Es.O.over Z)
   let G := SheafOfModules.overFunctor.{u} (structureSheaf B S hS) Z
@@ -241,9 +243,9 @@ theorem isFlat_over_of_isFlat_over_associatedModule (N : S.Modules) (W : S.Opens
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, u, u}
         (O := ((smallEtaleRingedSite B S hS).over Z).O)
         (((associatedModule B S hS).obj N).over Z)) :
-    AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := (S.zariskiRingedSite.over W).O)
+    AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := ((AlgebraicGeometry.Scheme.zariskiRingedSite S).over W).O)
       (N.over W) := by
-  let Zs := S.zariskiRingedSite
+  let Zs := (AlgebraicGeometry.Scheme.zariskiRingedSite S)
   let F := associatedModule B S hS
   let T := Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Zs.O
   let TW := Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Zs.O.over W)
@@ -297,3 +299,4 @@ theorem isFlat_over_of_isFlat_over_associatedModule (N : S.Modules) (W : S.Opens
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

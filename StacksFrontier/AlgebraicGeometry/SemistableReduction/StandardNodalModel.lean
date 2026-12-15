@@ -311,9 +311,9 @@ smooth of relative dimension one, and a smooth family of curves has empty relati
 subscheme. -/
 @[stacks 0CDC "the exponent zero member of the family is at-worst-nodal of relative dimension one"]
 public theorem isAtWorstNodalOfRelativeDimensionOne_nodalModelHom_zero (π : R) :
-    IsAtWorstNodalOfRelativeDimensionOne (nodalModelHom R π 0) :=
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (nodalModelHom R π 0) :=
   let := smoothOfRelativeDimension_one_nodalModelHom_zero π
-  isAtWorstNodalOfRelativeDimensionOne_of_smoothOfRelativeDimension _
+  AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_of_smoothOfRelativeDimension _
 
 /-- **Every member of the family is at-worst-nodal of relative dimension one over the base.** For
 every exponent `n` the morphism `X = Spec R[x, y]/(xy - πⁿ) ⟶ S = Spec R` is syntomic of relative
@@ -321,7 +321,7 @@ dimension one and its relative singular subscheme, cut out by the two coordinate
 over `S`. No hypothesis on `R` or `π` is needed. -/
 @[stacks 0CDC "for all n the morphism X → S is at-worst-nodal of relative dimension 1"]
 public theorem isAtWorstNodalOfRelativeDimensionOne_nodalModelHom (π : R) (n : ℕ) :
-    IsAtWorstNodalOfRelativeDimensionOne (nodalModelHom R π n) :=
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (nodalModelHom R π n) :=
   isAtWorstNodalOfRelativeDimensionOne_specMap_nodalChartRing (π ^ n)
 
 /-! ### Regularity over a discrete valuation ring -/
@@ -334,14 +334,14 @@ variable [IsDomain R] [IsDiscreteValuationRing R]
 scheme `Spec R[x, y]/(xy - π)` is regular. -/
 @[stacks 0CDC "if n = 1 then X is regular", sga "7 XVI 1.13" "Case 1, special case"]
 public theorem isRegular_nodalModel_one {π : R} (hπ : Irreducible π) :
-    IsRegular (nodalModel R π 1) :=
+    AlgebraicGeometry.IsRegular (nodalModel R π 1) :=
   isRegular_spec_nodalChartRing_pow_one hπ
 
 /-- **A model of exponent greater than one is not regular.** It is singular at the origin
 `(π, x, y)`, where the two coordinates no longer span the maximal ideal. -/
 @[stacks 0CDC "if n > 1 then X is not regular"]
 public theorem not_isRegular_nodalModel_of_one_lt {π : R} (hπ : Irreducible π) {n : ℕ}
-    (hn : 1 < n) : ¬ IsRegular (nodalModel R π n) :=
+    (hn : 1 < n) : ¬ AlgebraicGeometry.IsRegular (nodalModel R π n) :=
   not_isRegular_spec_nodalChartRing_pow_of_one_lt hπ hn
 
 end DiscreteValuationRing

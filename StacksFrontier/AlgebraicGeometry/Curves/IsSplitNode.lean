@@ -39,7 +39,7 @@ is bijective, and the quadratic algebra of `𝒪_{X, x}` is the trivial quadrati
 `κ(x) × κ(x)`. -/
 @[stacks 0CBV]
 def IsSplitNode (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))] (x : X) : Prop :=
-  IsNode k X x ∧ Function.Bijective (fieldToResidue (X ↘ Spec (.of k)) x).hom ∧
+  IsNode k X x ∧ Function.Bijective (AlgebraicGeometry.fieldToResidue (X ↘ Spec (.of k)) x).hom ∧
     Nonempty (quadraticAlgebra (X.presheaf.stalk x) ≃ₐ[ResidueField (X.presheaf.stalk x)]
       (ResidueField (X.presheaf.stalk x) × ResidueField (X.presheaf.stalk x)))
 
@@ -48,7 +48,7 @@ def IsSplitNode (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))] 
 theorem isSplitNode_iff (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     (x : X) :
     IsSplitNode k X x ↔
-      IsNode k X x ∧ Function.Bijective (fieldToResidue (X ↘ Spec (.of k)) x).hom ∧
+      IsNode k X x ∧ Function.Bijective (AlgebraicGeometry.fieldToResidue (X ↘ Spec (.of k)) x).hom ∧
         Nonempty (quadraticAlgebra (X.presheaf.stalk x) ≃ₐ[ResidueField (X.presheaf.stalk x)]
           (ResidueField (X.presheaf.stalk x) × ResidueField (X.presheaf.stalk x))) :=
   Iff.rfl
@@ -66,7 +66,7 @@ theorem IsSplitNode.isClosed {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Sp
 /-- The residue field of a split node is the base field. -/
 theorem IsSplitNode.bijective_fieldToResidue {k : Type u} [Field k] {X : Scheme.{u}}
     [X.Over (Spec (.of k))] {x : X} (hx : IsSplitNode k X x) :
-    Function.Bijective (fieldToResidue (X ↘ Spec (.of k)) x).hom :=
+    Function.Bijective (AlgebraicGeometry.fieldToResidue (X ↘ Spec (.of k)) x).hom :=
   hx.2.1
 
 /-- The quadratic algebra of a split node is the trivial quadratic extension of its residue

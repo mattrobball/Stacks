@@ -138,7 +138,7 @@ public theorem isFinitelyPresentedByGlobalSections_of_presentation
     {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
     [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     {M : _root_.SheafOfModules.{w} R} (P : M.Presentation) [P.IsFinite] :
-    M.IsFinitelyPresentedByGlobalSections := by
+    (IsFinitelyPresentedByGlobalSections M) := by
   classical
   obtain ⟨n, ⟨eg⟩⟩ := Finite.exists_equiv_fin P.generators.I
   obtain ⟨k, ⟨er⟩⟩ := Finite.exists_equiv_fin P.relations.I
@@ -156,7 +156,7 @@ universe u
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finite type, Stacks 03DL (5) -/
 
@@ -177,21 +177,21 @@ The clause string records the scope: this is clause 03DL (5) of 05VG at the **sm
 assumed, so this is the clause over a weaker hypothesis than the source's. -/
 @[stacks 05VG "finite type (03DL (5)), small site at τ = étale, at the comparison functor of \
 03DX itself"]
-public theorem isFiniteType_associatedModule_iff (𝓕 : S.Modules) :
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteType_associatedModule_iff (𝓕 : S.Modules) :
     SheafOfModules.IsFiniteType 𝓕 ↔
-      SheafOfModules.IsFiniteType ((associatedModule B S hS).obj 𝓕) :=
+      SheafOfModules.IsFiniteType ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕) :=
   ⟨fun h ↦ Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite _
-      (isFiniteTypeOnSite_associatedModule B S hS 𝓕
+      (Stacks.AlgebraicGeometry.SmallEtale.isFiniteTypeOnSite_associatedModule B S hS 𝓕
         (Stacks.SheafOfModules.isFiniteTypeOnSite_of_isFiniteType _ h)),
     fun h ↦ Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite _
-      (isFiniteTypeOnSite_of_associatedModule B S hS 𝓕
+      (Stacks.AlgebraicGeometry.SmallEtale.isFiniteTypeOnSite_of_associatedModule B S hS 𝓕
         (Stacks.SheafOfModules.isFiniteTypeOnSite_of_isFiniteType _ h))⟩
 
 /-! ### Finite presentation, Stacks 03DL (7): the pullback direction -/
 
 /-- A finite presentation mapped along a colimit-preserving functor that preserves the unit,
 then transported across an isomorphism, is finite. -/
-private theorem isFinite_ofIsIso_map {C : Type*} [Category* C]
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFinite_ofIsIso_map {C : Type*} [Category* C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} [HasSheafify J AddCommGrpCat.{u}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] {D : Type*} [Category* D]
     {K : GrothendieckTopology D} {R' : Sheaf K RingCat.{u}} [HasSheafify K AddCommGrpCat.{u}]
@@ -212,34 +212,34 @@ functor of the localized site, which keeps the two index types by
 `Stacks.Tag01PJFiniteColimits.presentation_map_isFinite`, the functor being a left adjoint and
 so preserving colimits; and it transports the result across an isomorphism, which keeps them by
 Mathlib's instance for `SheafOfModules.Presentation.ofIsIso`. -/
-public theorem isFinite_presentationAssociatedModuleOver (V : S.Opens) {𝓕 : S.Modules}
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFinite_presentationAssociatedModuleOver (V : S.Opens) {𝓕 : S.Modules}
     (P : (SheafOfModules.over.{u} (R := S.ringCatSheaf) 𝓕 V).Presentation) (hP : P.IsFinite) :
-    (presentationAssociatedModuleOver B S hS V P).IsFinite := by
+    (Stacks.AlgebraicGeometry.SmallEtale.presentationAssociatedModuleOver B S hS V P).IsFinite := by
   have := hP
   have : PreservesColimitsOfSize.{u, u}
-      (SheafOfModules.pullback.{u} (sliceStructureMap B S hS V)) :=
+      (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS V)) :=
     (SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (sliceStructureMap B S hS V)).leftAdjoint_preservesColimits
-  exact isFinite_ofIsIso_map P (SheafOfModules.pullback.{u} (sliceStructureMap B S hS V))
-    (asIso (SheafOfModules.pullbackObjUnitToUnit.{u} (sliceStructureMap B S hS V))).symm
-    (associatedModuleOverObjIso B S hS V 𝓕)
+      (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS V)).leftAdjoint_preservesColimits
+  exact Stacks.AlgebraicGeometry.SmallEtale.isFinite_ofIsIso_map P (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS V))
+    (asIso (SheafOfModules.pullbackObjUnitToUnit.{u} (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS V))).symm
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOverObjIso B S hS V 𝓕)
 
 /-- **The quasi-coherent data of Stacks 03DV is finite as soon as the given data is.**  This is
 `AlgebraicGeometry.SmallEtale.isFinite_presentationAssociatedModuleOver` at each member of the
 covering family, the data of
 `AlgebraicGeometry.SmallEtale.quasicoherentDataAssociatedModule` being built member by member. -/
-public theorem isFinitePresentation_quasicoherentDataAssociatedModule {𝓕 : S.Modules}
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFinitePresentation_quasicoherentDataAssociatedModule {𝓕 : S.Modules}
     (q : SheafOfModules.QuasicoherentData.{u} (R := S.ringCatSheaf) 𝓕)
     (hq : q.IsFinitePresentation) :
-    (quasicoherentDataAssociatedModule B S hS q).IsFinitePresentation :=
-  ⟨fun i ↦ isFinite_presentationAssociatedModuleOver B S hS (q.X i.down)
+    (Stacks.AlgebraicGeometry.SmallEtale.quasicoherentDataAssociatedModule B S hS q).IsFinitePresentation :=
+  ⟨fun i ↦ Stacks.AlgebraicGeometry.SmallEtale.isFinite_presentationAssociatedModuleOver B S hS (q.X i.down)
     (q.presentation i.down) (hq.isFinite_presentation i.down)⟩
 
 /-! ### Finite presentation, Stacks 03DL (7): the descent direction -/
 
 section Object
 
-variable (U : SmallEtale B S hS)
+variable (U : Stacks.AlgebraicGeometry.SmallEtale B S hS)
 
 /-- **A finite presentation of `(𝓕ᵃ)|_{S_étale/U}` is a finite global presentation of
 `(f^*𝓕)ᵃ` on the small étale site of the scheme of `U`**, where `f : Y ⟶ S` is the structure
@@ -254,20 +254,20 @@ presentation, finite by `Stacks.Tag01PJFiniteColimits.presentation_map_isFinite`
 `AlgebraicGeometry.SmallEtale.associatedModuleObjRestrictObjIso`, moves the result to `(f^*𝓕)ᵃ`.
 `Stacks.SheafOfModules.isFinitelyPresentedByGlobalSections_of_presentation` then reads the
 presentation as a finite global presentation. -/
-public theorem isFinitelyPresentedByGlobalSections_associatedModule_objHom (𝓕 : S.Modules)
-    (P : (((associatedModule B S hS).obj 𝓕).over U).Presentation) (hP : P.IsFinite) :
-    SheafOfModules.IsFinitelyPresentedByGlobalSections
-      ((associatedModule B (objScheme B S hS U) (contains_objScheme B S hS U)).obj
-        ((Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕)) := by
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFinitelyPresentedByGlobalSections_associatedModule_objHom (𝓕 : S.Modules)
+    (P : (((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕).over U).Presentation) (hP : P.IsFinite) :
+    Stacks.SheafOfModules.IsFinitelyPresentedByGlobalSections
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B (Stacks.AlgebraicGeometry.SmallEtale.objScheme B S hS U) (Stacks.AlgebraicGeometry.SmallEtale.contains_objScheme B S hS U)).obj
+        ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.SmallEtale.objHom B S hS U)).obj 𝓕)) := by
   have := hP
-  have : PreservesColimitsOfSize.{u, u} (objRestrictFunctor B S hS U) :=
-    (objRestrictEquivalence B S hS U).toAdjunction.leftAdjoint_preservesColimits
-  have := isFinite_ofIsIso_map P (objRestrictFunctor B S hS U)
-    (objRestrictFunctorUnitIso B S hS U).symm (associatedModuleObjRestrictObjIso B S hS U 𝓕).symm
+  have : PreservesColimitsOfSize.{u, u} (Stacks.AlgebraicGeometry.SmallEtale.objRestrictFunctor B S hS U) :=
+    (Stacks.AlgebraicGeometry.SmallEtale.objRestrictEquivalence B S hS U).toAdjunction.leftAdjoint_preservesColimits
+  have := Stacks.AlgebraicGeometry.SmallEtale.isFinite_ofIsIso_map P (Stacks.AlgebraicGeometry.SmallEtale.objRestrictFunctor B S hS U)
+    (Stacks.AlgebraicGeometry.SmallEtale.objRestrictFunctorUnitIso B S hS U).symm (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleObjRestrictObjIso B S hS U 𝓕).symm
   exact Stacks.SheafOfModules.isFinitelyPresentedByGlobalSections_of_presentation
-    ((P.map (objRestrictFunctor B S hS U)
-      (objRestrictFunctorUnitIso B S hS U).symm).ofIsIso
-      (associatedModuleObjRestrictObjIso B S hS U 𝓕).symm.hom)
+    ((P.map (Stacks.AlgebraicGeometry.SmallEtale.objRestrictFunctor B S hS U)
+      (Stacks.AlgebraicGeometry.SmallEtale.objRestrictFunctorUnitIso B S hS U).symm).ofIsIso
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleObjRestrictObjIso B S hS U 𝓕).symm.hom)
 
 /-- **The pullback of `𝓕` along the structure morphism of `U` is of finite presentation as soon
 as the restriction of `𝓕ᵃ` to the localization of `S_étale` at `U` has a finite presentation.**
@@ -282,23 +282,23 @@ two renderings of 03DE (7) agree, so
 `AlgebraicGeometry.SheafOfModules.exists_isFinite_presentation_of_hasFiniteGlobalPresentation`
 turn the global presentation into a `SheafOfModules.Presentation`, and
 `Stacks.SheafOfModules.SliceFinite.isFinitePresentation_of_presentation` concludes. -/
-public theorem isFinitePresentation_pullback_of_presentation_over (𝓕 : S.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFinitePresentation_pullback_of_presentation_over (𝓕 : S.Modules)
     [h𝓕 : 𝓕.IsQuasicoherent]
-    (P : (((associatedModule B S hS).obj 𝓕).over U).Presentation) (hP : P.IsFinite) :
+    (P : (((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕).over U).Presentation) (hP : P.IsFinite) :
     SheafOfModules.IsFinitePresentation
-      ((Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) := by
-  have hqc : ((Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕).IsQuasicoherent :=
+      ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.SmallEtale.objHom B S hS U)).obj 𝓕) := by
+  have hqc : ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.SmallEtale.objHom B S hS U)).obj 𝓕).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback _ 𝓕 h𝓕
   have hglob :
-      ((Scheme.Modules.pullback (objHom B S hS U)).obj
-        𝓕).IsFinitelyPresentedByGlobalSections :=
-    (isFinitelyPresentedByGlobalSections_iff_associatedModule B (objScheme B S hS U)
-      (contains_objScheme B S hS U)
-      ⟨(Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕, hqc⟩).2
-      (isFinitelyPresentedByGlobalSections_associatedModule_objHom B S hS U 𝓕 P hP)
+      (Stacks.SheafOfModules.IsFinitelyPresentedByGlobalSections ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.SmallEtale.objHom B S hS U)).obj
+        𝓕)) :=
+    (Stacks.AlgebraicGeometry.SmallEtale.isFinitelyPresentedByGlobalSections_iff_associatedModule B (Stacks.AlgebraicGeometry.SmallEtale.objScheme B S hS U)
+      (Stacks.AlgebraicGeometry.SmallEtale.contains_objScheme B S hS U)
+      ⟨(Scheme.Modules.pullback (Stacks.AlgebraicGeometry.SmallEtale.objHom B S hS U)).obj 𝓕, hqc⟩).2
+      (Stacks.AlgebraicGeometry.SmallEtale.isFinitelyPresentedByGlobalSections_associatedModule_objHom B S hS U 𝓕 P hP)
   obtain ⟨p, hp⟩ :=
-    AlgebraicGeometry.SheafOfModules.exists_isFinite_presentation_of_hasFiniteGlobalPresentation
-      _ ((_root_.SheafOfModules.isFinitelyPresentedByGlobalSections_iff_hasFiniteGlobalPresentation
+    Stacks.AlgebraicGeometry.SheafOfModules.exists_isFinite_presentation_of_hasFiniteGlobalPresentation
+      _ ((Stacks.SheafOfModules.isFinitelyPresentedByGlobalSections_iff_hasFiniteGlobalPresentation
         _).1 hglob)
   have := hp
   exact Stacks.SheafOfModules.SliceFinite.isFinitePresentation_of_presentation p
@@ -323,18 +323,18 @@ No `stacks` attribute: this is one implication, and the equivalence that assembl
 `AlgebraicGeometry.SmallEtale.isFinitePresentation_associatedModule_iff`, which carries the tag
 and lives in
 `StacksFrontier/AlgebraicGeometry/Descent/AssociatedModule/SmallEtaleFinitePresentation.lean`. -/
-public theorem isFinitePresentation_of_associatedModule (𝓕 : S.Modules) [h𝓕 : 𝓕.IsQuasicoherent]
-    (h : SheafOfModules.IsFinitePresentation ((associatedModule B S hS).obj 𝓕)) :
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFinitePresentation_of_associatedModule (𝓕 : S.Modules) [h𝓕 : 𝓕.IsQuasicoherent]
+    (h : SheafOfModules.IsFinitePresentation ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕)) :
     SheafOfModules.IsFinitePresentation 𝓕 := by
   classical
   have := h
   obtain ⟨q, hq⟩ := SheafOfModules.IsFinitePresentation.exists_quasicoherentData
-    ((associatedModule B S hS).obj 𝓕)
+    ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕)
   let 𝒰 : S.Cover.{u + 1} Scheme.fpqcPrecoverage :=
-    ⟨coveringHypercover B S hS q.X,
-      presieve₀_mem_fpqcPrecoverage_coveringHypercover B S hS q.X q.coversTop⟩
-  exact isFinitePresentation_of_pullback_fpqcCover 𝓕 𝒰 fun i ↦
-    isFinitePresentation_pullback_of_presentation_over B S hS (q.X i) 𝓕
+    ⟨Stacks.AlgebraicGeometry.SmallEtale.coveringHypercover B S hS q.X,
+      Stacks.AlgebraicGeometry.SmallEtale.presieve₀_mem_fpqcPrecoverage_coveringHypercover B S hS q.X q.coversTop⟩
+  exact Stacks.AlgebraicGeometry.isFinitePresentation_of_pullback_fpqcCover 𝓕 𝒰 fun i ↦
+    Stacks.AlgebraicGeometry.SmallEtale.isFinitePresentation_pullback_of_presentation_over B S hS (q.X i) 𝓕
       (q.presentation i) (hq.isFinite_presentation i)
 
 end AlgebraicGeometry.SmallEtale

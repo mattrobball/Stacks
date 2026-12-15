@@ -373,11 +373,11 @@ theorem appLE_awayToSection_morphismOfGeneratingSections (ψ : V →ₗ[k] Γ(L,
     (hW1 : W ≤ nonvanishingOpen X (natTensorPow L 1)
       ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).property 1))
     (hle : W ≤ morphismOfGeneratingSections k V L ψ hψ ⁻¹ᵁ
-      Proj.basicOpen (grading k V) (SymmetricAlgebra.ι k V (b i)))
-    (u : HomogeneousLocalization.Away (grading k V) (SymmetricAlgebra.ι k V (b i))) :
+      Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (SymmetricAlgebra.ι k V (b i)))
+    (u : HomogeneousLocalization.Away (ProjectiveSpaceGeneratingSections.grading k V) (SymmetricAlgebra.ι k V (b i))) :
     (morphismOfGeneratingSections k V L ψ hψ).appLE
-        (Proj.basicOpen (grading k V) (SymmetricAlgebra.ι k V (b i))) W hle
-        (Proj.awayToSection (grading k V) (SymmetricAlgebra.ι k V (b i)) u) =
+        (Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (SymmetricAlgebra.ι k V (b i))) W hle
+        (Proj.awayToSection (ProjectiveSpaceGeneratingSections.grading k V) (SymmetricAlgebra.ι k V (b i)) u) =
       ((veroneseOfLinearMap k V L ψ).homogeneousRatios
         (degreeOneElement k V (b i)).property hW1).lift Nat.one_pos u := by
   have hc := (classifies_classifyingPair k V L ψ hψ).2.2 (degreeOneElement k V (b i))
@@ -554,7 +554,7 @@ the image of `Tᵢ` under `coordHom`, which is how the comparison with `ℙⁿ` 
 theorem preimage_basicOpen_morphismOfGeneratingSections (ψ : V →ₗ[k] Γ(L, ⊤))
     (hψ : ⨆ v : V, nonvanishingOpen X L (ψ v) = ⊤) (i : Fin (n + 1)) :
     morphismOfGeneratingSections k V L ψ hψ ⁻¹ᵁ
-        Proj.basicOpen (grading k V) (coordHom b (MvPolynomial.X i)) =
+        Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (coordHom b (MvPolynomial.X i)) =
       Stacks.ProjectiveFromSections.nvCover (basisSections b ψ) i := by
   rw [coordHom_X]
   exact ((classifies_classifyingPair k V L ψ hψ).1 (degreeOneElement k V (b i))).trans
@@ -571,15 +571,15 @@ fraction `vⱼ / vᵢ` lives in a ring that depends on `vᵢ`, so the comparison
 `vᵢ` as the image of `Tᵢ`, could not otherwise be stated. -/
 private theorem appLE_awayToSection_isLocalizationElem (ψ : V →ₗ[k] Γ(L, ⊤))
     (hψ : ⨆ v : V, nonvanishingOpen X L (ψ v) = ⊤) (i j : Fin (n + 1))
-    (f g : grading k V 1) (hf : f = degreeOneElement k V (b i))
+    (f g : ProjectiveSpaceGeneratingSections.grading k V 1) (hf : f = degreeOneElement k V (b i))
     (hg : g = degreeOneElement k V (b j))
     (hle : Stacks.ProjectiveFromSections.nvCover (basisSections b ψ) i ≤
       morphismOfGeneratingSections k V L ψ hψ ⁻¹ᵁ
-        Proj.basicOpen (grading k V) (f : SymmetricAlgebra k V)) :
+        Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (f : SymmetricAlgebra k V)) :
     (morphismOfGeneratingSections k V L ψ hψ).appLE
-        (Proj.basicOpen (grading k V) (f : SymmetricAlgebra k V))
+        (Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (f : SymmetricAlgebra k V))
         (Stacks.ProjectiveFromSections.nvCover (basisSections b ψ) i) hle
-        (Proj.awayToSection (grading k V) (f : SymmetricAlgebra k V)
+        (Proj.awayToSection (ProjectiveSpaceGeneratingSections.grading k V) (f : SymmetricAlgebra k V)
           (HomogeneousLocalization.Away.isLocalizationElem f.property g.property)) =
       Stacks.ProjectiveFromSections.ratio (basisSections b ψ) i j := by
   subst hf
@@ -588,12 +588,12 @@ private theorem appLE_awayToSection_isLocalizationElem (ψ : V →ₗ[k] Γ(L, �
       nonvanishingOpen X (natTensorPow L 1)
         ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).property 1) :=
     (nonvanishingOpen_pow_degreeOneElement b ψ i).ge
-  have hmem : (SymmetricAlgebra.ι k V (b j)) ^ 1 ∈ grading k V (1 * 1) := by
+  have hmem : (SymmetricAlgebra.ι k V (b j)) ^ 1 ∈ ProjectiveSpaceGeneratingSections.grading k V (1 * 1) := by
     simp
   refine (appLE_awayToSection_morphismOfGeneratingSections b ψ hψ i hW1 hle _).trans ?_
   rw [show HomogeneousLocalization.Away.isLocalizationElem
         (degreeOneElement k V (b i)).property (degreeOneElement k V (b j)).property =
-      HomogeneousLocalization.Away.mk (grading k V) (degreeOneElement k V (b i)).property 1
+      HomogeneousLocalization.Away.mk (ProjectiveSpaceGeneratingSections.grading k V) (degreeOneElement k V (b i)).property 1
         ((SymmetricAlgebra.ι k V (b j)) ^ 1) (by simp)
       from rfl,
     ((veroneseOfLinearMap k V L ψ).homogeneousRatios
@@ -729,7 +729,7 @@ private theorem comp_awayToSection_eq (ψ : V →ₗ[k] Γ(L, ⊤))
   have hpre := preimage_basicOpen_morphismOfGeneratingSections b ψ hψ i
   have haway : (AlgebraicGeometry.Proj.map (coordHom b) (irrelevant_le_map_coordHom b)).appLE
         (Proj.basicOpen (Stacks.SectionsToProjectiveSpace.coordGrading.{u} n) (MvPolynomial.X i))
-        (Proj.basicOpen (grading k V) (coordHom b (MvPolynomial.X i)))
+        (Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (coordHom b (MvPolynomial.X i)))
         (AlgebraicGeometry.Proj.map_preimage_basicOpen (coordHom b)
           (irrelevant_le_map_coordHom b) (MvPolynomial.X i)).ge
         (Proj.awayToSection (Stacks.SectionsToProjectiveSpace.coordGrading.{u} n)
@@ -737,7 +737,7 @@ private theorem comp_awayToSection_eq (ψ : V →ₗ[k] Γ(L, ⊤))
           (HomogeneousLocalization.Away.isLocalizationElem
             (Stacks.SectionsToProjectiveSpace.X_mem_coordGrading_one.{u} i)
             (Stacks.SectionsToProjectiveSpace.X_mem_coordGrading_one.{u} j))) =
-      Proj.awayToSection (grading k V) (coordHom b (MvPolynomial.X i))
+      Proj.awayToSection (ProjectiveSpaceGeneratingSections.grading k V) (coordHom b (MvPolynomial.X i))
         (HomogeneousLocalization.Away.isLocalizationElem
           ((coordHom b).map_mem
             (Stacks.SectionsToProjectiveSpace.X_mem_coordGrading_one.{u} i))
@@ -752,15 +752,15 @@ private theorem comp_awayToSection_eq (ψ : V →ₗ[k] Γ(L, ⊤))
         (Stacks.SectionsToProjectiveSpace.X_mem_coordGrading_one.{u} j))
     rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at h
     refine h.trans (congrArg
-      (fun w => Proj.awayToSection (grading k V) (coordHom b (MvPolynomial.X i)) w)
+      (fun w => Proj.awayToSection (ProjectiveSpaceGeneratingSections.grading k V) (coordHom b (MvPolynomial.X i)) w)
       (Stacks.AlgebraicGeometry.ProjTwistChain.map_isLocalizationElem
-        (Stacks.SectionsToProjectiveSpace.coordGrading.{u} n) (grading k V) (coordHom b)
+        (Stacks.SectionsToProjectiveSpace.coordGrading.{u} n) (ProjectiveSpaceGeneratingSections.grading k V) (coordHom b)
         (Stacks.SectionsToProjectiveSpace.X_mem_coordGrading_one.{u} i)
         (Stacks.SectionsToProjectiveSpace.X_mem_coordGrading_one.{u} j)))
   have hsplit := appLE_comp_appLE_apply (morphismOfGeneratingSections k V L ψ hψ)
       (AlgebraicGeometry.Proj.map (coordHom b) (irrelevant_le_map_coordHom b))
       (Proj.basicOpen (Stacks.SectionsToProjectiveSpace.coordGrading.{u} n) (MvPolynomial.X i))
-      (Proj.basicOpen (grading k V) (coordHom b (MvPolynomial.X i)))
+      (Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (coordHom b (MvPolynomial.X i)))
       (Stacks.ProjectiveFromSections.nvCover (basisSections b ψ) i)
       (AlgebraicGeometry.Proj.map_preimage_basicOpen (coordHom b)
         (irrelevant_le_map_coordHom b) (MvPolynomial.X i)).ge hpre.ge
@@ -978,7 +978,7 @@ private theorem psiAlg_algebraMap (ψ : V →ₗ[k] Γ(L, ⊤)) (r : k) :
       = DirectSum.of (Stacks.GradedSections.powSections L) 0
         ((Stacks.SectionRingGeometric.unitScalarEquiv X).symm (baseRingHom k X r)) := by
   rw [AlgHom.commutes]
-  exact algebraMap_eq k L r
+  exact ProjectiveSpaceGeneratingSections.algebraMap_eq k L r
 
 /-- **The ring map induced by `φ_{ℒ,ψ}` followed by `𝐏(V) ⟶ Spec Sym⁰_k V` on `X_{ψ(f)}` is the
 dehomogenization of `ψ` at the degree-zero fractions.** The structure morphism of `𝐏(V)`
@@ -986,31 +986,31 @@ restricted to `D₊(f)` is the inclusion `z ↦ z / 1` of the degree-zero part i
 (`ΓSpecIso_inv_appLE_toSpecZero`), and `φ_{ℒ,ψ}` induces the dehomogenization on the chart ring
 by clause (c) of `Stacks.AlgebraicGeometry.ProjDegreeOneRepresents.Classifies`. -/
 private theorem appLE_toSpecZero_morphismOfGeneratingSections (ψ : V →ₗ[k] Γ(L, ⊤))
-    (hψ : ⨆ v : V, nonvanishingOpen X L (ψ v) = ⊤) (f : grading k V 1)
-    (hle : nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f ≤
+    (hψ : ⨆ v : V, nonvanishingOpen X L (ψ v) = ⊤) (f : ProjectiveSpaceGeneratingSections.grading k V 1)
+    (hle : nvOpen (ProjectiveSpaceGeneratingSections.grading k V) (veroneseOfLinearMap k V L ψ) f ≤
       (morphismOfGeneratingSections k V L ψ hψ ≫
-        AlgebraicGeometry.Proj.toSpecZero (grading k V)) ⁻¹ᵁ ⊤)
-    (z : ↥(grading k V 0)) :
+        AlgebraicGeometry.Proj.toSpecZero (ProjectiveSpaceGeneratingSections.grading k V)) ⁻¹ᵁ ⊤)
+    (z : ↥(ProjectiveSpaceGeneratingSections.grading k V 0)) :
     (morphismOfGeneratingSections k V L ψ hψ ≫
-          AlgebraicGeometry.Proj.toSpecZero (grading k V)).appLE ⊤
-        (nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f) hle
-        ((Scheme.ΓSpecIso (CommRingCat.of ↥(grading k V 0))).inv z) =
+          AlgebraicGeometry.Proj.toSpecZero (ProjectiveSpaceGeneratingSections.grading k V)).appLE ⊤
+        (nvOpen (ProjectiveSpaceGeneratingSections.grading k V) (veroneseOfLinearMap k V L ψ) f) hle
+        ((Scheme.ΓSpecIso (CommRingCat.of ↥(ProjectiveSpaceGeneratingSections.grading k V 0))).inv z) =
       ((veroneseOfLinearMap k V L ψ).homogeneousRatios f.property le_rfl).lift Nat.one_pos
-        (HomogeneousLocalization.fromZeroRingHom (grading k V)
+        (HomogeneousLocalization.fromZeroRingHom (ProjectiveSpaceGeneratingSections.grading k V)
           (Submonoid.powers (f : SymmetricAlgebra k V)) z) := by
-  have hpre : nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f ≤
+  have hpre : nvOpen (ProjectiveSpaceGeneratingSections.grading k V) (veroneseOfLinearMap k V L ψ) f ≤
       morphismOfGeneratingSections k V L ψ hψ ⁻¹ᵁ
-        Proj.basicOpen (grading k V) (f : SymmetricAlgebra k V) :=
+        Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (f : SymmetricAlgebra k V) :=
     ((classifies_classifyingPair k V L ψ hψ).1 f).ge
-  have htop : Proj.basicOpen (grading k V) (f : SymmetricAlgebra k V) ≤
-      AlgebraicGeometry.Proj.toSpecZero (grading k V) ⁻¹ᵁ ⊤ := le_top
+  have htop : Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (f : SymmetricAlgebra k V) ≤
+      AlgebraicGeometry.Proj.toSpecZero (ProjectiveSpaceGeneratingSections.grading k V) ⁻¹ᵁ ⊤ := le_top
   have hsplit := appLE_comp_appLE_apply (morphismOfGeneratingSections k V L ψ hψ)
-    (AlgebraicGeometry.Proj.toSpecZero (grading k V)) ⊤
-    (Proj.basicOpen (grading k V) (f : SymmetricAlgebra k V))
-    (nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f) htop hpre
-    ((Scheme.ΓSpecIso (CommRingCat.of ↥(grading k V 0))).inv z)
+    (AlgebraicGeometry.Proj.toSpecZero (ProjectiveSpaceGeneratingSections.grading k V)) ⊤
+    (Proj.basicOpen (ProjectiveSpaceGeneratingSections.grading k V) (f : SymmetricAlgebra k V))
+    (nvOpen (ProjectiveSpaceGeneratingSections.grading k V) (veroneseOfLinearMap k V L ψ) f) htop hpre
+    ((Scheme.ΓSpecIso (CommRingCat.of ↥(ProjectiveSpaceGeneratingSections.grading k V 0))).inv z)
   have hzero := CategoryTheory.ConcreteCategory.congr_hom
-    (ΓSpecIso_inv_appLE_toSpecZero (grading k V) f.property Nat.one_pos htop) z
+    (ΓSpecIso_inv_appLE_toSpecZero (ProjectiveSpaceGeneratingSections.grading k V) f.property Nat.one_pos htop) z
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at hzero
   rw [hzero] at hsplit
   rw [hsplit]
@@ -1021,24 +1021,24 @@ the function `r` names on `X`.** The extension of `ψ` carries the scalar `r` to
 `r` names times the degree-zero section `ψ(1)`
 (`Stacks.SectionRingGeometric.globalSection_unitComp`), and the ratio of that section by itself
 is `1`; so the ratio of the value by `ψ(f) ^ 0` is the restriction of the function. -/
-private theorem lift_fromZeroRingHom_algebraMap (ψ : V →ₗ[k] Γ(L, ⊤)) (f : grading k V 1)
+private theorem lift_fromZeroRingHom_algebraMap (ψ : V →ₗ[k] Γ(L, ⊤)) (f : ProjectiveSpaceGeneratingSections.grading k V 1)
     (r : k) :
     ((veroneseOfLinearMap k V L ψ).homogeneousRatios f.property le_rfl).lift Nat.one_pos
-        (HomogeneousLocalization.fromZeroRingHom (grading k V)
-          (Submonoid.powers (f : SymmetricAlgebra k V)) (algebraMap k ↥(grading k V 0) r)) =
+        (HomogeneousLocalization.fromZeroRingHom (ProjectiveSpaceGeneratingSections.grading k V)
+          (Submonoid.powers (f : SymmetricAlgebra k V)) (algebraMap k ↥(ProjectiveSpaceGeneratingSections.grading k V 0) r)) =
       X.presheaf.map (homOfLE (le_top :
-        nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f ≤ ⊤)).op (baseRingHom k X r) := by
-  have hcoe : ((algebraMap k ↥(grading k V 0) r : ↥(grading k V 0)) : SymmetricAlgebra k V)
+        nvOpen (ProjectiveSpaceGeneratingSections.grading k V) (veroneseOfLinearMap k V L ψ) f ≤ ⊤)).op (baseRingHom k X r) := by
+  have hcoe : ((algebraMap k ↥(ProjectiveSpaceGeneratingSections.grading k V 0) r : ↥(ProjectiveSpaceGeneratingSections.grading k V 0)) : SymmetricAlgebra k V)
       = algebraMap k (SymmetricAlgebra k V) r := rfl
-  have h0 : ((algebraMap k ↥(grading k V 0) r : ↥(grading k V 0)) : SymmetricAlgebra k V)
-      ∈ grading k V (0 • 1) := by
-    simpa only [zero_smul] using (algebraMap k ↥(grading k V 0) r).property
-  have h0' : ((algebraMap k ↥(grading k V 0) r : ↥(grading k V 0)) : SymmetricAlgebra k V)
-      ∈ grading k V (0 * 1) := by
-    simpa only [Nat.zero_mul] using (algebraMap k ↥(grading k V 0) r).property
-  have hmk : HomogeneousLocalization.fromZeroRingHom (grading k V)
-        (Submonoid.powers (f : SymmetricAlgebra k V)) (algebraMap k ↥(grading k V 0) r)
-      = HomogeneousLocalization.Away.mk (grading k V) f.property 0 _ h0 := by
+  have h0 : ((algebraMap k ↥(ProjectiveSpaceGeneratingSections.grading k V 0) r : ↥(ProjectiveSpaceGeneratingSections.grading k V 0)) : SymmetricAlgebra k V)
+      ∈ ProjectiveSpaceGeneratingSections.grading k V (0 • 1) := by
+    simpa only [zero_smul] using (algebraMap k ↥(ProjectiveSpaceGeneratingSections.grading k V 0) r).property
+  have h0' : ((algebraMap k ↥(ProjectiveSpaceGeneratingSections.grading k V 0) r : ↥(ProjectiveSpaceGeneratingSections.grading k V 0)) : SymmetricAlgebra k V)
+      ∈ ProjectiveSpaceGeneratingSections.grading k V (0 * 1) := by
+    simpa only [Nat.zero_mul] using (algebraMap k ↥(ProjectiveSpaceGeneratingSections.grading k V 0) r).property
+  have hmk : HomogeneousLocalization.fromZeroRingHom (ProjectiveSpaceGeneratingSections.grading k V)
+        (Submonoid.powers (f : SymmetricAlgebra k V)) (algebraMap k ↥(ProjectiveSpaceGeneratingSections.grading k V 0) r)
+      = HomogeneousLocalization.Away.mk (ProjectiveSpaceGeneratingSections.grading k V) f.property 0 _ h0 := by
     apply HomogeneousLocalization.val_injective
     rw [HomogeneousLocalization.Away.val_mk]
     change Localization.mk _ 1 = _
@@ -1049,7 +1049,7 @@ private theorem lift_fromZeroRingHom_algebraMap (ψ : V →ₗ[k] Γ(L, ⊤)) (f
       Stacks.AlgebraicGeometry.GradedSectionRingMap.degreeZeroHom_apply, DirectSum.of_eq_same]
     exact (Stacks.SectionRingGeometric.unitScalarEquiv X).symm_apply_eq.mpr
       (Stacks.SectionRingGeometric.unitScalar_id X).symm
-  have hvalue : ∀ (x : SymmetricAlgebra k V) (hx : x ∈ grading k V (0 * 1)),
+  have hvalue : ∀ (x : SymmetricAlgebra k V) (hx : x ∈ ProjectiveSpaceGeneratingSections.grading k V (0 * 1)),
       (veroneseOfLinearMap k V L ψ).toFun 0 ⟨x, hx⟩
         = Stacks.SectionProduct.globalSection X (natTensorPow L 0)
           ((psiAlg k V L ψ x) 0) := fun _ _ => rfl
@@ -1101,8 +1101,8 @@ theorem morphismOfGeneratingSections_comp_projectiveSpaceOfModuleToSpec (ψ : V 
         AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V =
       X ↘ Spec (CommRingCat.of k) := by
   have hp : AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V =
-      AlgebraicGeometry.Proj.toSpecZero (grading k V) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k ↥(grading k V 0))) := rfl
+      AlgebraicGeometry.Proj.toSpecZero (ProjectiveSpaceGeneratingSections.grading k V) ≫
+        Spec.map (CommRingCat.ofHom (algebraMap k ↥(ProjectiveSpaceGeneratingSections.grading k V 0))) := rfl
   refine AlgebraicGeometry.ext_to_Spec (?_ :
     (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫
         (morphismOfGeneratingSections k V L ψ hψ ≫
@@ -1112,15 +1112,15 @@ theorem morphismOfGeneratingSections_comp_projectiveSpaceOfModuleToSpec (ψ : V 
   simp only [Category.assoc]
   rw [← Scheme.ΓSpecIso_inv_naturality_assoc]
   refine CommRingCat.hom_ext (RingHom.ext fun r => ?_)
-  have hle : ∀ f : grading k V 1,
-      nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f ≤
+  have hle : ∀ f : ProjectiveSpaceGeneratingSections.grading k V 1,
+      nvOpen (ProjectiveSpaceGeneratingSections.grading k V) (veroneseOfLinearMap k V L ψ) f ≤
         (morphismOfGeneratingSections k V L ψ hψ ≫
-          AlgebraicGeometry.Proj.toSpecZero (grading k V)) ⁻¹ᵁ ⊤ := fun _ => le_top
+          AlgebraicGeometry.Proj.toSpecZero (ProjectiveSpaceGeneratingSections.grading k V)) ⁻¹ᵁ ⊤ := fun _ => le_top
   refine TopCat.Sheaf.eq_of_locally_eq' X.sheaf
-    (fun f : grading k V 1 => nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f) ⊤
+    (fun f : ProjectiveSpaceGeneratingSections.grading k V 1 => nvOpen (ProjectiveSpaceGeneratingSections.grading k V) (veroneseOfLinearMap k V L ψ) f) ⊤
     (fun _ => homOfLE le_top) (iSup_nvOpen_eq_top k V L ψ hψ).ge _ _ fun f => ?_
   exact (appLE_toSpecZero_morphismOfGeneratingSections ψ hψ f (hle f)
-    (algebraMap k ↥(grading k V 0) r)).trans
+    (algebraMap k ↥(ProjectiveSpaceGeneratingSections.grading k V 0) r)).trans
     (lift_fromZeroRingHom_algebraMap ψ f r)
 
 end OverBase

@@ -76,7 +76,7 @@ point.** The stalk of `𝒢 ⊗ ℒ` at `x` is `𝒢_x ⊗_{𝒪_{X,x}} ℒ_x` b
 free of rank one, so the two stalks have equal length. -/
 theorem sheafMultiplicity_tensorModules_of_isInvertible {X : Scheme.{u}} (G L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (x : X) : sheafMultiplicity (tensorModules G L) x = sheafMultiplicity G x := by
+    (x : X) : sheafMultiplicity (AlgebraicGeometry.tensorModules G L) x = sheafMultiplicity G x := by
   have _ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
   obtain ⟨W, hxW, a, hbasis⟩ := AlgebraicGeometry.exists_germ_basis_of_isInvertible L x
   let iL : Module (ringStalk X.toRingedSpace x) (grpStalk X.toRingedSpace L.val x) :=
@@ -84,10 +84,10 @@ theorem sheafMultiplicity_tensorModules_of_isInvertible {X : Scheme.{u}} (G L : 
   let iG : Module (ringStalk X.toRingedSpace x) (grpStalk X.toRingedSpace G.val x) :=
     stalkModule X.toRingedSpace G.val x
   let iT : Module (ringStalk X.toRingedSpace x)
-      (grpStalk X.toRingedSpace (tensorModules G L).val x) :=
-    stalkModule X.toRingedSpace (tensorModules G L).val x
+      (grpStalk X.toRingedSpace (AlgebraicGeometry.tensorModules G L).val x) :=
+    stalkModule X.toRingedSpace (AlgebraicGeometry.tensorModules G L).val x
   have hcore : Module.length (ringStalk X.toRingedSpace x)
-        (grpStalk X.toRingedSpace (tensorModules G L).val x) =
+        (grpStalk X.toRingedSpace (AlgebraicGeometry.tensorModules G L).val x) =
       Module.length (ringStalk X.toRingedSpace x) (grpStalk X.toRingedSpace G.val x) :=
     ((tensorStalkIso X.toRingedSpace x G L).trans
       ((TensorProduct.congr (LinearEquiv.refl _ _)
@@ -98,7 +98,7 @@ theorem sheafMultiplicity_tensorModules_of_isInvertible {X : Scheme.{u}} (G L : 
         (TensorProduct.rid (ringStalk X.toRingedSpace x)
           (grpStalk X.toRingedSpace G.val x)))).length_eq
   exact congrArg (fun n : ℕ∞ => (n.toNat : ℤ)) (length_eq_of_moduleEq
-    (Stacks.NonvanishingPullback.stalkModule_eq_scheme (tensorModules G L) x)
+    (Stacks.NonvanishingPullback.stalkModule_eq_scheme (AlgebraicGeometry.tensorModules G L) x)
     (Stacks.NonvanishingPullback.stalkModule_eq_scheme G x) hcore)
 
 /-- **Tensoring with an invertible module does not change the cycle of a coherent module**:
@@ -106,14 +106,14 @@ theorem sheafMultiplicity_tensorModules_of_isInvertible {X : Scheme.{u}} (G L : 
 there, and those agree by `Stacks.Chow.sheafMultiplicity_tensorModules_of_isInvertible`; at every
 other point both vanish. -/
 theorem cycleAssociatedToCoherentSheaf_tensorModules_of_isInvertible (C : ChowSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (G L : X.Modules) [G.IsCoherent]
-    [(tensorModules G L).IsCoherent]
+    {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (G L : X.Modules) [(Root.SheafOfModules.IsCoherent G)]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.tensorModules G L))]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (k : ℤ)
-    (hT : schemeDeltaDimension C ((reducedSupport (tensorModules G L)).subschemeι ≫ f) ≤
+    (hT : schemeDeltaDimension C ((reducedSupport (AlgebraicGeometry.tensorModules G L)).subschemeι ≫ f) ≤
       (k : EInt))
     (hG : schemeDeltaDimension C ((reducedSupport G).subschemeι ≫ f) ≤ (k : EInt)) :
-    cycleAssociatedToCoherentSheaf C f (tensorModules G L) k hT =
+    cycleAssociatedToCoherentSheaf C f (AlgebraicGeometry.tensorModules G L) k hT =
       cycleAssociatedToCoherentSheaf C f G k hG := by
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x => ?_)
   by_cases hx : relativeDimension C.dimensionFunction f x = k

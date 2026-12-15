@@ -50,7 +50,7 @@ namespace Stacks.Sheaves.GradedAlgebraPullback
 
 universe w v u
 
-variable {X Y : RingedSite.{u, v, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -75,24 +75,24 @@ theorem inverseImageModules_map_oneHom_val_app_one (U : X.Cᵒᵖ) :
   have h1 : (1 : (inverseImageRingSheaf f.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj.obj U) =
       (transportSections X.J f.toToposHom.inverseImage U).map
-        (ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) default :=
-    (congrArg (fun t => (sectionsFunctor X.J U).map t
+        (CategoryTheory.Sheaf.ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) default :=
+    (congrArg (fun t => (CategoryTheory.Sheaf.sectionsFunctor X.J U).map t
         (default :
           (transportSections X.J f.toToposHom.inverseImage U).obj (⊤_ (Sheaf Y.J (Type w)))))
       (ringOne_map_aux X.J f.toToposHom.inverseImage
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).symm
-  have h2 : ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ≫
-      (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+  have h2 : CategoryTheory.Sheaf.ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ≫
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (SheafOfModules.GradedAlgebra.oneHom B) = oneSheafHom B := by
     refine Sheaf.hom_ext (NatTrans.ext (funext fun V => ?_))
     ext z
     exact (SheafOfModules.GradedAlgebra.oneHom_val_app B V 1).trans (one_smul _ _)
   rw [h1]
   change (transportSections X.J f.toToposHom.inverseImage U).map
-      ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (SheafOfModules.GradedAlgebra.oneHom B))
       ((transportSections X.J f.toToposHom.inverseImage U).map
-        (ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) default) =
+        (CategoryTheory.Sheaf.ringOneHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) default) =
     (transportSections X.J f.toToposHom.inverseImage U).map (oneSheafHom B) default
   exact ((transportSections X.J f.toToposHom.inverseImage U).map_comp_apply _ _ _).symm.trans
     (congrArg (fun t => (transportSections X.J f.toToposHom.inverseImage U).map t default) h2)

@@ -45,15 +45,17 @@ In the namespace `AlgebraicGeometry.Stack`:
 * [Stacks Project, Tag 0DRM](https://stacks.math.columbia.edu/tag/0DRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Every admissible pair of choices in the formula of Stacks 0DRL gives the relative
 dimension of Stacks 0DRG**, when the source of `f` is the algebraic stack of an algebraic
@@ -79,7 +81,7 @@ theorem fieldFibreStackDimensionAt_eq_dimensionSubNat_relativeDimensionAt
       dimensionSubNat (relativeDimensionAt.{u, w} B S hS T hT 𝒳 f hf t) 0 := by
   classical
   have hTrep := isRepresentableByAlgebraicSpace_fibredCategory B S hS T hT
-  have hsq := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hsq := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     (fieldValuedPointMorphism B S hS 𝒳.val p) f.hom
   have hZrep : IsRepresentableByAlgebraicSpace B S hS
       (fieldFibreStackSquare B S hS f p).pt.val :=
@@ -106,7 +108,7 @@ theorem fieldFibreStackDimensionAt_eq_dimensionSubNat_relativeDimensionAt
       fieldFibreDimensionAt.{u, w} B S hS f.hom 𝒳.property hTrep p q₀ :=
     representedDimensionAtPoint_eq_fieldFibreDimensionAt_of_fst.{u, w} B S hS f
       hTrep hf p (P := (fieldFibreStackSquare B S hS f p).underlying.swap)
-      (Bicategory.isTwoFibreProduct_swap hsq) hZrep q q₀ (hq.trans hq₀.symm)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hsq) hZrep q q₀ (hq.trans hq₀.symm)
   have hwd : relativeDimensionAt.{u, w} B S hS T hT 𝒳 f hf t =
       fieldFibreDimensionAt.{u, w} B S hS f.hom 𝒳.property hTrep p q₀ :=
     relativeDimensionAt_eq_fieldFibreDimensionAt.{u, w} B S hS T hT 𝒳 f hf t p q₀ hp hq₀
@@ -155,7 +157,7 @@ section RepresentingChart
 variable (𝒯 : AlgebraicStacks.{u, w} B S hS)
   (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
   (eZ : StacksRepresentableCFG.EquivalenceOver 𝒯.val.val.p
-    (presheafOfCategories (Z ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
 
 /-- **The chart of an algebraic stack carried by a representing equivalence.** For an algebraic
 stack `𝒯` represented by an algebraic space `Z` through the equivalence-over `eZ`, this is the
@@ -315,3 +317,4 @@ end RepresentableSource
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

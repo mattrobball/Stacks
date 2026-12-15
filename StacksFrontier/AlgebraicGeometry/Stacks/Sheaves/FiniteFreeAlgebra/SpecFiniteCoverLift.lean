@@ -52,64 +52,67 @@ applied to the clauses already proved.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- **`ℋ_d` is a stack over the big fppf site of `S` in the sense of Stacks 026F.** It is a stack
 in groupoids by `AlgebraicGeometry.Stack.isStackInGroupoids_finiteCoverProjection`, and the site
 has fibre products, so the three conditions of Stacks 02ZI give the three of Stacks 026F. -/
 theorem isStack_finiteCoverProjection :
-    (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsStack
-      (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStack (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
+      (BigFppfOver.topology B S hS)) :=
   have : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsFibered :=
     (isFiberedInGroupoids_finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).isFibered
-  Functor.isStack_of_isStackInGroupoids
+  CategoryTheory.Functor.isStack_of_isStackInGroupoids
     (isStackInGroupoids_finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
 
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
 
 /-- The morphism-universe lift of the 1-morphism `Spec` of Stacks 05YQ: the same functor, read
 between the morphism-universe lifts of the pointwise groupoid fibration of free rank-`d`
 structures and of `ℋ_d`. -/
 noncomputable abbrev specFiniteCoverLift :
-    ULiftHom.{u + 1} (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
+    ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
       ULiftHom.{u + 1} (AlgebraicGeometry.Stack.FiniteCover 𝒞 S hS d) :=
-  Functor.uliftHomMap (specFiniteCover 𝒞 S hS d)
+  CategoryTheory.Functor.uliftHomMap (specFiniteCover 𝒞 S hS d)
 
 omit [NeZero d] in
 /-- **The morphism-universe lift of `ℋ_d` is a stack over the big fppf site.** -/
 theorem isStack_uliftHomProj_finiteCoverProjection :
-    (Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
+    (CategoryTheory.Functor.IsStack (CategoryTheory.Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
         (B := 𝒞) (S := S) (hS := hS) (d := d)) :
       ULiftHom.{u + 1} (AlgebraicGeometry.Stack.FiniteCover 𝒞 S hS d) ⥤
-        BigFppfOver 𝒞 S hS).IsStack (BigFppfOver.topology 𝒞 S hS) :=
-  Functor.isStack_uliftHomProj _ _ AlgebraicGeometry.Stack.isStack_finiteCoverProjection
+        BigFppfOver 𝒞 S hS) (BigFppfOver.topology 𝒞 S hS)) :=
+  CategoryTheory.Functor.isStack_uliftHomProj _ _ AlgebraicGeometry.Stack.isStack_finiteCoverProjection
 
 /-- **The lift of `Spec` is a 1-morphism of fibred categories over the big fppf site over `S`.** -/
 theorem isFibredOneMorphism_specFiniteCoverLift :
-    (Functor.uliftHomProj (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p :
-        ULiftHom.{u + 1} (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
-          BigFppfOver 𝒞 S hS).IsFibredOneMorphism
-      (Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
+    (CategoryTheory.Functor.IsFibredOneMorphism (CategoryTheory.Functor.uliftHomProj (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p :
+        ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
+          BigFppfOver 𝒞 S hS))
+      (CategoryTheory.Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
         (B := 𝒞) (S := S) (hS := hS) (d := d)))
       (specFiniteCoverLift 𝒞 S hS d) :=
   (isFibredOneMorphism_specFiniteCover 𝒞 S hS d).uliftHom
 
 /-- **Clause (1) of Stacks 02ZN for the lift of `Spec`.** -/
 theorem isLocallyBijective_specFiniteCoverLift (U : BigFppfOver 𝒞 S hS)
-    (a b : (Functor.uliftHomProj (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p :
-      ULiftHom.{u + 1} (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
+    (a b : (CategoryTheory.Functor.uliftHomProj (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p :
+      ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
         BigFppfOver 𝒞 S hS).Fiber U) :
     CategoryTheory.Presheaf.IsLocallyInjective ((BigFppfOver.topology 𝒞 S hS).over U)
         ((isFibredOneMorphism_specFiniteCover 𝒞 S hS d).uliftHom.morPresheafMap a b) ∧
@@ -120,15 +123,15 @@ theorem isLocallyBijective_specFiniteCoverLift (U : BigFppfOver 𝒞 S hS)
 
 /-- **Clause (2) of Stacks 02ZN for the lift of `Spec`.** -/
 theorem essImage_specFiniteCoverLift (U : BigFppfOver 𝒞 S hS)
-    (x : (Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
+    (x : (CategoryTheory.Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
       (B := 𝒞) (S := S) (hS := hS) (d := d)) :
         ULiftHom.{u + 1} (AlgebraicGeometry.Stack.FiniteCover 𝒞 S hS d) ⥤
           BigFppfOver 𝒞 S hS).Fiber U) :
     ∃ R ∈ BigFppfOver.topology 𝒞 S hS U,
       ∀ ⦃V : BigFppfOver 𝒞 S hS⦄ ⦃f : V ⟶ U⦄, R.arrows f →
-        (Functor.fiberFunctorOfCompEq
+        (CategoryTheory.Functor.fiberFunctorOfCompEq
             (isFibredOneMorphism_specFiniteCover 𝒞 S hS d).uliftHom.comp_eq V).essImage
-          (Functor.pullbackFiber (Functor.uliftHomProj
+          (CategoryTheory.Functor.pullbackFiber (CategoryTheory.Functor.uliftHomProj
             (AlgebraicGeometry.Stack.finiteCoverProjection
               (B := 𝒞) (S := S) (hS := hS) (d := d))) x f) :=
   (isFibredOneMorphism_specFiniteCover 𝒞 S hS d).essImage_uliftHom
@@ -137,3 +140,4 @@ theorem essImage_specFiniteCoverLift (U : BigFppfOver 𝒞 S hS)
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

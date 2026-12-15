@@ -55,7 +55,7 @@ by injectives, bounded below, hence K-injective, so the converse reduction
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet)
 open Stacks.Perfect.CechSupportRepresentation (mapHomologyIso)

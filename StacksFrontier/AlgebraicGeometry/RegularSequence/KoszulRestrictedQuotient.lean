@@ -69,7 +69,7 @@ say what is still owed.
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
 open AlgebraicGeometry HomologicalComplex Stacks.ChainComplex
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -114,7 +114,7 @@ def koszulRestrictedQuotientIso {F : _root_.SheafOfModules.{u} (structureSheafRi
       (hgen (op ((openSubspaceSiteFunctor U).obj V.unop)))
 
 variable
-  {A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  {A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥(openSubspace U).carrier)
     (koszulFreeSheaf (openSubspace U).sheaf r)}
   (K : KoszulChainData.{u, u, u} A

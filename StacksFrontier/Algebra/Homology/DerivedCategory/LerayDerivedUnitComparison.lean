@@ -37,27 +37,27 @@ theorem derivedUnit_eq_derivedPlusAdjunction_unit (adj : f ⊣ g) :
   apply Localization.natTrans_ext DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso D₀)
   intro K
-  have : f.mapDerivedCategoryPlus.IsLeftDerivedFunctor
-      f.mapDerivedCategoryPlusFactorsh.hom (HomotopyCategory.Plus.quasiIso D₀) :=
+  have : (CategoryTheory.Functor.mapDerivedCategoryPlus f).IsLeftDerivedFunctor
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh f).hom (HomotopyCategory.Plus.quasiIso D₀) :=
     Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso D₀) _
-      f.mapDerivedCategoryPlusFactorsh
-  have : (f.mapDerivedCategoryPlus ⋙ g.rightDerivedFunctorPlus).IsLeftDerivedFunctor
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh f)
+  have : ((CategoryTheory.Functor.mapDerivedCategoryPlus f) ⋙ g.rightDerivedFunctorPlus).IsLeftDerivedFunctor
       ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight
-        f.mapDerivedCategoryPlusFactorsh.hom g.rightDerivedFunctorPlus)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh f).hom g.rightDerivedFunctorPlus)
       (HomotopyCategory.Plus.quasiIso D₀) :=
     Functor.isLeftDerivedFunctor_of_inverts (HomotopyCategory.Plus.quasiIso D₀) _
       ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight
-        f.mapDerivedCategoryPlusFactorsh g.rightDerivedFunctorPlus)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh f) g.rightDerivedFunctorPlus)
   rw [derivedUnit_app_Qh]
-  have h := Adjunction.derivedη_fac_app adj.mapHomotopyCategoryPlus
-    (HomotopyCategory.Plus.quasiIso D₀) f.mapDerivedCategoryPlusFactorsh.hom
+  have h := Adjunction.derivedη_fac_app (CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj)
+    (HomotopyCategory.Plus.quasiIso D₀) (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh f).hom
     g.rightDerivedFunctorPlusUnith K
-  have h' : (adj.mapHomotopyCategoryPlus.derivedη (HomotopyCategory.Plus.quasiIso D₀)
-      f.mapDerivedCategoryPlusFactorsh.hom g.rightDerivedFunctorPlusUnith).app
+  have h' : ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derivedη (HomotopyCategory.Plus.quasiIso D₀)
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh f).hom g.rightDerivedFunctorPlusUnith).app
         (DerivedCategory.Plus.Qh.obj K) =
-      (DerivedCategory.Plus.Qh.map (adj.mapHomotopyCategoryPlus.unit.app K) ≫
+      (DerivedCategory.Plus.Qh.map ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).unit.app K) ≫
         g.rightDerivedFunctorPlusUnith.app (f.mapHomotopyCategoryPlus.obj K)) ≫
-          g.rightDerivedFunctorPlus.map (f.mapDerivedCategoryPlusFactorsh.inv.app K) := by
+          g.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh f).inv.app K) := by
     rw [← h, Category.assoc, ← Functor.map_comp, Iso.hom_inv_id_app]
     exact (Category.comp_id _).symm.trans
       (congrArg (_ ≫ ·) (g.rightDerivedFunctorPlus.map_id _).symm)

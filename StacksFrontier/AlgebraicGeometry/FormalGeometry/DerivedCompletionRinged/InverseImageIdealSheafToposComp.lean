@@ -123,8 +123,8 @@ namespace AlgebraicGeometry.RingedToposHom
 
 section UnitComparison
 
-variable {X : RingedSite.{u₁, v₁, w₁}} {Y : RingedSite.{u₂, v₂, w₂}}
-  {Z : RingedSite.{u₃, v₃, w₃}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u₁, v₁, w₁}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u₂, v₂, w₂}}
+  {Z : Stacks.AlgebraicGeometry.RingedSite.{u₃, v₃, w₃}}
   [X.J.HasSheafCompose (forget RingCat.{w₁})]
   [Y.J.HasSheafCompose (forget RingCat.{w₂})]
   [Z.J.HasSheafCompose (forget RingCat.{w₃})]
@@ -147,42 +147,42 @@ This is the inverse-image counterpart of
 transposing under [Stacks, Tag 03D7]; see the module documentation for why the
 `pushforwardModulesCompIso` factor that statement carries is exactly what the transposition
 needs. -/
-theorem pullbackModulesCompIso_hom_app_comp_pullbackUnitStructureMap
-    (g : RingedToposHom Y Z) (f : RingedToposHom X Y) :
-    (pullbackModulesCompIso f g).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso_hom_app_comp_pullbackUnitStructureMap
+    (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).hom.app
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ≫
-        (f.toModulesHom.pullbackModules).map (pullbackUnitStructureMap g) ≫
-          pullbackUnitStructureMap f =
-      pullbackUnitStructureMap (g.comp f) := by
-  set psi := (f.toModulesHom.pullbackModules).map (pullbackUnitStructureMap g) ≫
-    pullbackUnitStructureMap f with hpsidef
-  have hpsi : ((pullbackAdjPushforwardModules g).comp
-        (pullbackAdjPushforwardModules f)).homEquiv _ _ psi =
-      unitStructureMap g ≫ (pushforwardModules g).map (unitStructureMap f) := by
+        (f.toModulesHom.pullbackModules).map (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap g) ≫
+          Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f =
+      Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap (g.comp f) := by
+  set psi := (f.toModulesHom.pullbackModules).map (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap g) ≫
+    Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f with hpsidef
+  have hpsi : ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules g).comp
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f)).homEquiv _ _ psi =
+      Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap g ≫ (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules g).map (Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap f) := by
     rw [hpsidef, Adjunction.comp_homEquiv]
     simp only [Equiv.trans_apply]
-    rw [Adjunction.homEquiv_naturality_left, homEquiv_pullbackUnitStructureMap,
-      Adjunction.homEquiv_naturality_right, homEquiv_pullbackUnitStructureMap]
-  have hAB : ((pullbackAdjPushforwardModules (g.comp f)).ofNatIsoRight
-          (pushforwardModulesCompIso f g)).homEquiv _ _
-        ((pullbackModulesCompIso f g).hom.app
+    rw [Adjunction.homEquiv_naturality_left, Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackUnitStructureMap,
+      Adjunction.homEquiv_naturality_right, Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackUnitStructureMap]
+  have hAB : ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (g.comp f)).ofNatIsoRight
+          (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso f g)).homEquiv _ _
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).hom.app
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ≫ psi) =
-      ((pullbackAdjPushforwardModules g).comp
-        (pullbackAdjPushforwardModules f)).homEquiv _ _ psi := by
+      ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules g).comp
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f)).homEquiv _ _ psi := by
     rw [Adjunction.homEquiv_naturality_right,
-      show (pullbackModulesCompIso f g).hom.app
+      show (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).hom.app
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) =
         (Adjunction.leftAdjointUniq
-          ((pullbackAdjPushforwardModules (g.comp f)).ofNatIsoRight
-            (pushforwardModulesCompIso f g))
-          ((pullbackAdjPushforwardModules g).comp
-            (pullbackAdjPushforwardModules f))).hom.app _ from rfl,
+          ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (g.comp f)).ofNatIsoRight
+            (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso f g))
+          ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules g).comp
+            (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f))).hom.app _ from rfl,
       Adjunction.homEquiv_leftAdjointUniq_hom_app, ← Adjunction.homEquiv_unit]
-  apply ((pullbackAdjPushforwardModules (g.comp f)).homEquiv _ _).injective
-  refine Eq.trans ?_ (homEquiv_pullbackUnitStructureMap (g.comp f)).symm
-  rw [← cancel_mono ((pushforwardModulesCompIso f g).hom.app
+  apply ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (g.comp f)).homEquiv _ _).injective
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackUnitStructureMap (g.comp f)).symm
+  rw [← cancel_mono ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso f g).hom.app
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))]
-  refine Eq.trans ?_ (unitStructureMap_comp g f).symm
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap_comp g f).symm
   rw [← Adjunction.homEquiv_ofNatIsoRight_apply, hAB, hpsi]
 end UnitComparison
 
@@ -190,7 +190,7 @@ section Composition
 
 open Stacks.SheafOfModules.ImageSubsheaf
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -204,26 +204,26 @@ variable {X Y Z : RingedSite.{u, u, u}}
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The canonical map `f^*ℐ ⟶ 𝒪'` written out, for rewriting. -/
-theorem inverseImageIdealMap_eq (f : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap_eq (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    inverseImageIdealMap.{u} f I =
-      (f.toModulesHom.pullbackModules).map I.ι ≫ pullbackUnitStructureMap f := rfl
+    Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap.{u} f I =
+      (f.toModulesHom.pullbackModules).map I.ι ≫ Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f := rfl
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `f^{-1}ℐ · 𝒪_X` is the image subsheaf of the canonical map, written out, for rewriting. -/
-theorem inverseImageIdealSheaf_eq (f : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf_eq (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    inverseImageIdealSheaf.{u} f I = imageSubmodule (inverseImageIdealMap.{u} f I) := rfl
+    Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf.{u} f I = imageSubmodule (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap.{u} f I) := rfl
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The factorisation of the canonical map through `f^{-1}ℐ · 𝒪_X` is the factorisation of a map
 through its image, written out, for transporting the epimorphism instance. -/
-theorem idealMapFactorThru_eq (f : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.idealMapFactorThru_eq (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    idealMapFactorThru.{u} f I = toImage (inverseImageIdealMap.{u} f I) := rfl
+    Stacks.AlgebraicGeometry.RingedToposHom.idealMapFactorThru.{u} f I = toImage (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap.{u} f I) := rfl
 
 /-- **The construction `ℐ ↦ f^{-1}ℐ · 𝒪_X` is functorial**, for arbitrary morphisms of ringed
 topoi `f : X ⟶ Y` and `g : Y ⟶ Z`: forming the ideal sheaf of `g` and then that of `f` gives the
@@ -238,35 +238,35 @@ isomorphism, and the image subsheaf is insensitive to both, by
 `Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule_locallySurjective_comp` and
 `Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule_iso_hom_comp`. -/
 @[sga "3 III 0.1.4" "more general"]
-theorem inverseImageIdealSheaf_comp (g : RingedToposHom Y Z) (f : RingedToposHom X Y)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf_comp (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) :
-    inverseImageIdealSheaf.{u} f (inverseImageIdealSheaf.{u} g I) =
-      inverseImageIdealSheaf.{u} (g.comp f) I := by
+    Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf.{u} f (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf.{u} g I) =
+      Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf.{u} (g.comp f) I := by
   have : (f.toModulesHom.pullbackModules).PreservesEpimorphisms :=
-    Functor.preservesEpimorphisms_of_adjunction (pullbackAdjPushforwardModules f)
-  have hepi : Epi (idealMapFactorThru.{u} g I) :=
+    Functor.preservesEpimorphisms_of_adjunction (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f)
+  have hepi : Epi (Stacks.AlgebraicGeometry.RingedToposHom.idealMapFactorThru.{u} g I) :=
     Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _
-      (isLocallySurjective_toImage (inverseImageIdealMap.{u} g I))
-  set e := (f.toModulesHom.pullbackModules).map (idealMapFactorThru.{u} g I) with hedef
-  have hkey : (pullbackModulesCompIso f g).hom.app I.toSheafOfModules ≫
-      e ≫ (f.toModulesHom.pullbackModules).map (inverseImageIdealSheaf.{u} g I).ι ≫
-        pullbackUnitStructureMap f =
-      ((g.comp f).toModulesHom.pullbackModules).map I.ι ≫ pullbackUnitStructureMap (g.comp f) := by
-    rw [← pullbackModulesCompIso_hom_app_comp_pullbackUnitStructureMap g f]
+      (isLocallySurjective_toImage (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap.{u} g I))
+  set e := (f.toModulesHom.pullbackModules).map (Stacks.AlgebraicGeometry.RingedToposHom.idealMapFactorThru.{u} g I) with hedef
+  have hkey : (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).hom.app I.toSheafOfModules ≫
+      e ≫ (f.toModulesHom.pullbackModules).map (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf.{u} g I).ι ≫
+        Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f =
+      ((g.comp f).toModulesHom.pullbackModules).map I.ι ≫ Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap (g.comp f) := by
+    rw [← Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso_hom_app_comp_pullbackUnitStructureMap g f]
     simp only [← Category.assoc]
     congr 1
-    rw [hedef, Category.assoc, ← CategoryTheory.Functor.map_comp, idealMapFactorThru_ι,
-      inverseImageIdealMap_eq, CategoryTheory.Functor.map_comp, ← Category.assoc]
+    rw [hedef, Category.assoc, ← CategoryTheory.Functor.map_comp, Stacks.AlgebraicGeometry.RingedToposHom.idealMapFactorThru_ι,
+      Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap_eq, CategoryTheory.Functor.map_comp, ← Category.assoc]
     congr 1
-    exact ((pullbackModulesCompIso f g).hom.naturality I.ι).symm
-  have hiso : (pullbackModulesCompIso f g).hom.app I.toSheafOfModules =
-      ((pullbackModulesCompIso f g).app I.toSheafOfModules).hom := rfl
-  rw [inverseImageIdealSheaf_eq (g.comp f) I, inverseImageIdealMap_eq (g.comp f) I, ← hkey,
-    hiso, imageSubmodule_iso_hom_comp ((pullbackModulesCompIso f g).app I.toSheafOfModules),
+    exact ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).hom.naturality I.ι).symm
+  have hiso : (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).hom.app I.toSheafOfModules =
+      ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).app I.toSheafOfModules).hom := rfl
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf_eq (g.comp f) I, Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap_eq (g.comp f) I, ← hkey,
+    hiso, imageSubmodule_iso_hom_comp ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).app I.toSheafOfModules),
     imageSubmodule_locallySurjective_comp e (isLocallySurjective_of_epi e),
-    inverseImageIdealSheaf_eq f (inverseImageIdealSheaf.{u} g I),
-    inverseImageIdealMap_eq f (inverseImageIdealSheaf.{u} g I)]
+    Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf_eq f (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf.{u} g I),
+    Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealMap_eq f (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf.{u} g I)]
 
 end Composition
 

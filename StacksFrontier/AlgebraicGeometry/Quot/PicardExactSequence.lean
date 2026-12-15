@@ -51,15 +51,17 @@ element as the sheafification of a presheaf of groups.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open QuasiCoherentDescent
 
@@ -109,3 +111,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

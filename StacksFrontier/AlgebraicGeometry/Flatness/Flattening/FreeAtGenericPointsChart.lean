@@ -33,18 +33,20 @@ fibre, which is integral, and the only such point is the generic point. Injectiv
 weakly associated points of the source is enough (Stacks 05AP, 05AN).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point weakly associated to a finite free module is weakly associated to the scheme: the
 stalk is free over the local ring, and a prime weakly associated to a direct sum of copies of the
 ring is weakly associated to the ring. -/
-theorem mem_schemeWeaklyAssociatedPoints_of_coproductUnit {Y : Scheme.{u}} {n : ℕ} {y : Y}
+theorem mem_schemeWeaklyAssociatedPoints_of_coproductUnit {Y : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {y : Y}
     (hy : y ∈ Stacks.Divisors.weaklyAssociatedPoints
       (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules)) :
     y ∈ Stacks.Divisors.schemeWeaklyAssociatedPoints Y := by
@@ -62,7 +64,7 @@ theorem mem_schemeWeaklyAssociatedPoints_of_coproductUnit {Y : Scheme.{u}} {n : 
 
 /-- On an integral scheme the only associated point of the structure sheaf is the generic
 point. -/
-theorem eq_genericPoint_of_mem_associatedPoints_unit {Z : Scheme.{u}} [IsIntegral Z] (z : Z)
+theorem eq_genericPoint_of_mem_associatedPoints_unit {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (z : Z)
     (hz : z ∈ Stacks.Divisors.associatedPoints (SheafOfModules.unit Z.ringCatSheaf)) :
     z = genericPoint Z := by
   have hweak : z ∈ Stacks.Divisors.schemeWeaklyAssociatedPoints Z := by
@@ -72,11 +74,11 @@ theorem eq_genericPoint_of_mem_associatedPoints_unit {Z : Scheme.{u}} [IsIntegra
   simpa using hweak
 
 /-- **A free map injective at the generic points of the fibres is injective.** -/
-theorem mono_of_injective_stalk_genericPoint_fiber {Y T : Scheme.{u}} (g : Y ⟶ T) [Flat g]
-    [LocallyOfFiniteType g] [GeometricallyIntegral g] {n : ℕ} {M : Y.Modules}
+theorem mono_of_injective_stalk_genericPoint_fiber {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.GeometricallyIntegral g] {n : ℕ} {M : Y.Modules}
     (α : (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) ⟶ M)
     (hα : ∀ t : T, Function.Injective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u}
-      (g.fiberι t (genericPoint (g.fiber t)))).map ((Scheme.Modules.toPresheaf Y).map α)).hom) :
+      (g.fiberι t (genericPoint (g.fiber t)))).map ((AlgebraicGeometry.Scheme.Modules.toPresheaf Y).map α)).hom) :
     Mono α := by
   refine mono_of_stalk_injective_on_weaklyAssociatedPoints_of_source_quasicoherent α ?_
   intro y hy
@@ -91,7 +93,7 @@ theorem mono_of_injective_stalk_genericPoint_fiber {Y T : Scheme.{u}} (g : Y ⟶
   exact hα t
 
 /-- A finite free module is free of its rank near every point. -/
-theorem freeAtPointOfRank_coproductUnit {Y : Scheme.{u}} (n : ℕ) (y : Y) :
+theorem freeAtPointOfRank_coproductUnit {Y : AlgebraicGeometry.Scheme.{u}} (n : ℕ) (y : Y) :
     FreeAtPointOfRank (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) y n := by
   have h2 : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) n :=
@@ -106,12 +108,12 @@ theorem freeAtPointOfRank_coproductUnit {Y : Scheme.{u}} (n : ℕ) (y : Y) :
 /-- A module free of rank `n` near a point of a fibre is free of rank `n` near the generic point
 of that fibre: the free-rank locus is open, and a nonempty open of an irreducible space contains
 its generic point. -/
-theorem freeAtPointOfRank_genericPoint_fiber {Y T : Scheme.{u}} (g : Y ⟶ T)
+theorem freeAtPointOfRank_genericPoint_fiber {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T)
     [∀ t : T, IrreducibleSpace (g.fiber t)] {M : Y.Modules} {n : ℕ} {y : Y}
     (hy : FreeAtPointOfRank M y n) :
     FreeAtPointOfRank M (g.fiberι (g y) (genericPoint (g.fiber (g y)))) n := by
   obtain ⟨z, hz⟩ : y ∈ Set.range (g.fiberι (g y)) := by
-    rw [Scheme.Hom.range_fiberι]
+    rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]
     rfl
   have hopen : IsOpen ((g.fiberι (g y)) ⁻¹' {x | FreeAtPointOfRank M x n}) :=
     (isOpen_setOf_freeAtPointOfRank M n).preimage (g.fiberι (g y)).continuous
@@ -120,14 +122,14 @@ theorem freeAtPointOfRank_genericPoint_fiber {Y T : Scheme.{u}} (g : Y ⟶ T)
 
 /-- A surjection from `𝒪^{⊕ n}` onto a module free of rank `q` at `y` has `q ≤ n`, and its
 stalk map at `y` is injective when `q = n`. -/
-private theorem le_and_injective_stalkLinearMap_of_epi {Y : Scheme.{u}} {n q : ℕ} {M : Y.Modules}
+private theorem le_and_injective_stalkLinearMap_of_epi {Y : AlgebraicGeometry.Scheme.{u}} {n q : ℕ} {M : Y.Modules}
     (α : (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) ⟶ M) [Epi α]
     {y : Y} (hy : FreeAtPointOfRank M y q) :
     q ≤ n ∧ (q = n →
       letI := Stacks.ModuleStalkSpecialization.stalkModule M y
       letI := Stacks.ModuleStalkSpecialization.stalkModule
         (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) y
-      Function.Injective (stalkLinearMap _ _ α y)) := by
+      Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ α y)) := by
   let := Stacks.ModuleStalkSpecialization.stalkModule M y
   let := Stacks.ModuleStalkSpecialization.stalkModule
     (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) y
@@ -144,18 +146,18 @@ private theorem le_and_injective_stalkLinearMap_of_epi {Y : Scheme.{u}} {n q : �
     Module.Free.of_basis bP
   have hsurj := Stacks.Chow.surjective_stalkLinearMap_of_epi α inferInstance y
   refine ⟨?_, fun hqn ↦ ?_⟩
-  · have := LinearMap.finrank_range_le (stalkLinearMap _ _ α y)
+  · have := LinearMap.finrank_range_le (Root.AlgebraicGeometry.stalkLinearMap _ _ α y)
     rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_eq_card_basis bM,
       Module.finrank_eq_card_basis bP] at this
     simpa using this
   · subst hqn
-    exact (OrzechProperty.bijective_of_surjective_of_finrank_le (stalkLinearMap _ _ α y) hsurj
+    exact (OrzechProperty.bijective_of_surjective_of_finrank_le (Root.AlgebraicGeometry.stalkLinearMap _ _ α y) hsurj
       (by rw [Module.finrank_eq_card_basis bM, Module.finrank_eq_card_basis bP])).1
 
 /-- **A surjection from a finite free module which is free of the same rank near some point of
 every fibre is an isomorphism.** -/
-theorem isIso_of_forall_exists_freeAtPointOfRank {Y T : Scheme.{u}} (g : Y ⟶ T) [Flat g]
-    [LocallyOfFiniteType g] [GeometricallyIntegral g] {n : ℕ} {M : Y.Modules}
+theorem isIso_of_forall_exists_freeAtPointOfRank {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.GeometricallyIntegral g] {n : ℕ} {M : Y.Modules}
     (α : (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) ⟶ M) [Epi α]
     (h : ∀ t : T, ∃ y : Y, g y = t ∧ FreeAtPointOfRank M y n) :
     IsIso α := by
@@ -168,13 +170,13 @@ theorem isIso_of_forall_exists_freeAtPointOfRank {Y T : Scheme.{u}} (g : Y ⟶ T
 
 /-- **A module receiving a surjection from `𝒪^{⊕ n}` is free of rank at most `n` near a
 point.** -/
-theorem le_of_freeAtPointOfRank_of_epi {Y : Scheme.{u}} {n q : ℕ} {M : Y.Modules}
+theorem le_of_freeAtPointOfRank_of_epi {Y : AlgebraicGeometry.Scheme.{u}} {n q : ℕ} {M : Y.Modules}
     (α : (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) ⟶ M) [Epi α]
     {y : Y} (hy : FreeAtPointOfRank M y q) : q ≤ n :=
   (le_and_injective_stalkLinearMap_of_epi α hy).1
 
 /-- A module isomorphic to `𝒪^{⊕ n}` is free of rank `n` near every point. -/
-theorem freeAtPointOfRank_of_isIso {Y : Scheme.{u}} {n : ℕ} {M : Y.Modules}
+theorem freeAtPointOfRank_of_isIso {Y : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {M : Y.Modules}
     (α : (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) ⟶ M) [IsIso α]
     (y : Y) : FreeAtPointOfRank M y n :=
   freeAtPointOfRank_of_moduleIso (asIso α) (freeAtPointOfRank_coproductUnit n y)
@@ -182,6 +184,7 @@ theorem freeAtPointOfRank_of_isIso {Y : Scheme.{u}} {n : ℕ} {M : Y.Modules}
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open subscheme of a geometrically integral scheme over a base, which still surjects onto
 that base, is itself geometrically integral over it. -/
@@ -189,11 +192,11 @@ alias geometricallyIntegral_comp_of_isOpenImmersion' :=
   geometricallyIntegral_comp_of_isOpenImmersion
 
 /-- The pullback of a finite free module is the finite free module of the same rank. -/
-noncomputable def pullbackCoproductUnitIso {Y X : Scheme.{u}} (f : Y ⟶ X) (n : ℕ) :
-    (Scheme.Modules.pullback f).obj
+noncomputable def pullbackCoproductUnitIso {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (n : ℕ) :
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj
         (∐ fun _ : Fin n => SheafOfModules.unit X.ringCatSheaf : X.Modules) ≅
       (∐ fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf : Y.Modules) :=
-  PreservesCoproduct.iso (Scheme.Modules.pullback f) _ ≪≫
+  PreservesCoproduct.iso (AlgebraicGeometry.Scheme.Modules.pullback f) _ ≪≫
     Sigma.mapIso fun _ ↦ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f
 
 namespace FreeAtGenericPointsSituation
@@ -202,10 +205,10 @@ variable (D : FreeAtGenericPointsSituation.{u})
 
 /-- The family of the situation has geometrically integral fibres: smooth fibres are
 geometrically reduced. -/
-theorem geometricallyIntegral_f : GeometricallyIntegral D.f :=
+theorem geometricallyIntegral_f : AlgebraicGeometry.GeometricallyIntegral D.f :=
   have := D.geometricallyIrreducible_f
   have := geometricallyReduced_of_smooth D.f
-  GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible D.f
+  AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible D.f
 
 /-- A *chart* of the situation: an affine open `V` of the base, an affine open `U` of the total
 space lying over `V` and surjecting onto it, and a surjection from a finite free module onto the
@@ -213,17 +216,17 @@ restriction of the module to `U`. -/
 structure Chart where
   /-- The affine open of the base. -/
   V : D.S.Opens
-  isAffineOpen_V : IsAffineOpen V
+  isAffineOpen_V : AlgebraicGeometry.IsAffineOpen V
   /-- The affine open of the total space. -/
   U : D.X.Opens
-  isAffineOpen_U : IsAffineOpen U
+  isAffineOpen_U : AlgebraicGeometry.IsAffineOpen U
   le : U ≤ D.f ⁻¹ᵁ V
   surj : ∀ v ∈ V, ∃ x ∈ U, D.f.base x = v
   /-- The number of generators. -/
   n : ℕ
   /-- The surjection from the finite free module. -/
   u : (∐ fun _ : Fin n => SheafOfModules.unit U.toScheme.ringCatSheaf : U.toScheme.Modules) ⟶
-    (Scheme.Modules.pullback U.ι).obj D.F
+    (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj D.F
   [epi : Epi u]
 
 namespace Chart
@@ -236,36 +239,36 @@ attribute [instance] Chart.epi
 noncomputable abbrev g : c.U.toScheme ⟶ c.V.toScheme := D.f.resLE c.V c.U c.le
 
 /-- The restriction of the family to the chart is surjective. -/
-theorem surjective_g : Surjective c.g := by
+theorem surjective_g : AlgebraicGeometry.Surjective c.g := by
   refine ⟨fun v ↦ ?_⟩
   obtain ⟨x, hx, hxv⟩ := c.surj v.val v.property
   refine ⟨⟨x, hx⟩, Subtype.ext ?_⟩
   simp [hxv]
 
 /-- The restriction of the family to the chart is smooth. -/
-instance smooth_g : Smooth c.g := by
-  unfold g Scheme.Hom.resLE
+instance smooth_g : AlgebraicGeometry.Smooth c.g := by
+  unfold g AlgebraicGeometry.Scheme.Hom.resLE
   infer_instance
 
 /-- The restriction of the family to the chart has geometrically integral fibres. -/
-instance geometricallyIntegral_g : GeometricallyIntegral c.g := by
+instance geometricallyIntegral_g : AlgebraicGeometry.GeometricallyIntegral c.g := by
   have := D.geometricallyIntegral_f
-  have hs : Surjective (D.X.homOfLE c.le ≫ D.f ∣_ c.V) := by
+  have hs : AlgebraicGeometry.Surjective (D.X.homOfLE c.le ≫ D.f ∣_ c.V) := by
     have := c.surjective_g
-    unfold g Scheme.Hom.resLE at this
+    unfold g AlgebraicGeometry.Scheme.Hom.resLE at this
     exact this
   have h := geometricallyIntegral_comp_of_isOpenImmersion' (D.X.homOfLE c.le) (D.f ∣_ c.V) hs
-  unfold g Scheme.Hom.resLE
+  unfold g AlgebraicGeometry.Scheme.Hom.resLE
   exact h
 
-variable {T : Scheme.{u}} (a : T ⟶ c.V.toScheme)
+variable {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ c.V.toScheme)
 
 /-- The base change of the chart, as an open of the base change of the family. -/
-noncomputable def j : pullback c.g a ⟶ pullback D.f (a ≫ c.V.ι) :=
+noncomputable def j : Limits.pullback c.g a ⟶ Limits.pullback D.f (a ≫ c.V.ι) :=
   pullback.map c.g a D.f (a ≫ c.V.ι) c.U.ι (𝟙 T) c.V.ι (by simp) (by simp)
 
 /-- The base change of the chart is an open immersion into the base change of the family. -/
-instance : IsOpenImmersion (c.j a) := by
+instance : AlgebraicGeometry.IsOpenImmersion (c.j a) := by
   unfold j
   infer_instance
 
@@ -281,22 +284,22 @@ theorem j_snd : c.j a ≫ pullback.snd D.f (a ≫ c.V.ι) = pullback.snd c.g a :
 
 /-- The module on the base change of the chart is the pullback of the base-changed module. -/
 noncomputable def moduleIso :
-    (Scheme.Modules.pullback (pullback.fst c.g a)).obj ((Scheme.Modules.pullback c.U.ι).obj D.F) ≅
-      (Scheme.Modules.pullback (c.j a)).obj (D.baseChangeModule (Over.mk (a ≫ c.V.ι))) :=
-  (Scheme.Modules.pullbackComp (pullback.fst c.g a) c.U.ι).app D.F ≪≫
-    (Scheme.Modules.pullbackCongr (c.j_fst a).symm).app D.F ≪≫
-    ((Scheme.Modules.pullbackComp (c.j a) (pullback.fst D.f (a ≫ c.V.ι))).app D.F).symm
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst c.g a)).obj ((AlgebraicGeometry.Scheme.Modules.pullback c.U.ι).obj D.F) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (c.j a)).obj (D.baseChangeModule (Over.mk (a ≫ c.V.ι))) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (pullback.fst c.g a) c.U.ι).app D.F ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (c.j_fst a).symm).app D.F ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (c.j a) (pullback.fst D.f (a ≫ c.V.ι))).app D.F).symm
 
 /-- **The generic-point condition read on the chart.** A scheme over the chart's base satisfies
 the generic-point condition of rank `q` exactly when the module pulled back to the base change of
 the chart is free of rank `q` near some point of every fibre. -/
 theorem condition_iff (q : ℕ) :
     D.Condition q (Over.mk (a ≫ c.V.ι)) ↔ ∀ t : T, ∃ y : ↥(Limits.pullback c.g a),
-      pullback.snd c.g a y = t ∧ FreeAtPointOfRank ((Scheme.Modules.pullback
-        (pullback.fst c.g a)).obj ((Scheme.Modules.pullback c.U.ι).obj D.F)) y q := by
+      pullback.snd c.g a y = t ∧ FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback
+        (pullback.fst c.g a)).obj ((AlgebraicGeometry.Scheme.Modules.pullback c.U.ι).obj D.F)) y q := by
   constructor
   · intro h t
-    have : Surjective (pullback.snd c.g a) :=
+    have : AlgebraicGeometry.Surjective (pullback.snd c.g a) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback c.g a) c.surjective_g
     obtain ⟨y₀, hy₀⟩ := (pullback.snd c.g a).surjective t
@@ -306,7 +309,7 @@ theorem condition_iff (q : ℕ) :
     have hopen : IsOpen ((D.baseChangeMap T').fiberι t ⁻¹' Set.range (c.j a).base) :=
       (c.j a).isOpenEmbedding.isOpen_range.preimage ((D.baseChangeMap T').fiberι t).continuous
     have hy₀mem : (c.j a).base y₀ ∈ Set.range ((D.baseChangeMap T').fiberι t).base := by
-      rw [Scheme.Hom.range_fiberι]
+      rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]
       change (c.j a ≫ pullback.snd D.f (a ≫ c.V.ι)).base y₀ = t
       rw [c.j_snd]
       exact hy₀
@@ -317,10 +320,10 @@ theorem condition_iff (q : ℕ) :
     obtain ⟨y, hy⟩ := hgen
     refine ⟨y, ?_, ?_⟩
     · have h1 : (c.j a ≫ pullback.snd D.f (a ≫ c.V.ι)).base y = t := by
-        rw [Scheme.Hom.comp_base, TopCat.comp_app, hy]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, hy]
         have hmem : ((D.baseChangeMap T').fiberι t) (genericPoint _) ∈
             Set.range ((D.baseChangeMap T').fiberι t).base := ⟨_, rfl⟩
-        rw [Scheme.Hom.range_fiberι] at hmem
+        rw [AlgebraicGeometry.Scheme.Hom.range_fiberι] at hmem
         exact hmem
       rwa [c.j_snd] at h1
     · refine freeAtPointOfRank_of_moduleIso (c.moduleIso a).symm ?_
@@ -345,3 +348,4 @@ end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

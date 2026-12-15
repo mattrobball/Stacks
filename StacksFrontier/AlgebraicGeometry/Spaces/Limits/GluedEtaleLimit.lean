@@ -25,18 +25,20 @@ complement of `U` lies on the diagonal. This is the identification of the limit 
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
   AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The data of an étale morphism which is an isomorphism off an open subspace, with the inverse
 image of the open subspace, and the kernel pairs of the morphism and of its restriction. -/
@@ -188,8 +190,8 @@ theorem isPullback_ι : IsPullback D.ι D.q₁ D.k₁ D.jW := by
     rw [Category.assoc, Category.assoc, hL₂, ← ι_k₂, ← hm₁, Category.assoc]
 
 /-- The first projection of the kernel pair of `f` is étale. -/
-theorem etale_k₁ : Etale ((𝕋).map D.k₁) :=
-  (presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mp
+theorem etale_k₁ : AlgebraicGeometry.Etale ((𝕋).map D.k₁) :=
+  (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mp
     (presheaf_of_isPullback B S hS D.isPullback_K.flip
       ((isEtale_iff_presheaf_of_yoneda B S hS D.f).mp D.isEtale_f))
 
@@ -231,8 +233,8 @@ theorem mem_range_Δ_or_ι (κ : (𝕋).obj D.K) :
   · obtain ⟨d₀, hd₀⟩ := hT x hx
     obtain ⟨t₀, ht₀, ht₀'⟩ := exists_points_of_isPullback B S hS
       (IsPullback.of_hasPullback Tc.ι (yoneda.map D.k₁ ≫ D.f)) d₀ p hd₀
-    let sD : pullback Tc.ι (yoneda.map D.k₁ ≫ D.f) ⟶ Tc.toFunctor := pullback.fst _ _
-    let sR : pullback Tc.ι (yoneda.map D.k₁ ≫ D.f) ⟶ yoneda.obj D.K := pullback.snd _ _
+    let sD : Limits.pullback Tc.ι (yoneda.map D.k₁ ≫ D.f) ⟶ Tc.toFunctor := pullback.fst _ _
+    let sR : Limits.pullback Tc.ι (yoneda.map D.k₁ ≫ D.f) ⟶ yoneda.obj D.K := pullback.snd _ _
     have h₁ : sD ≫ Tc.ι = (sR ≫ yoneda.map D.k₁) ≫ D.f := by
       rw [Category.assoc]
       exact pullback.condition
@@ -273,3 +275,4 @@ end GluedKernelDatum
 end AlgebraicGeometry.Space
 
 end
+end Stacks

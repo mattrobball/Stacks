@@ -57,6 +57,7 @@ to instance search, which resolves that lemma's binders before its site argument
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_over_hasWeakSheafify_over
@@ -68,13 +69,14 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (E : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : E.Contains T)
+variable (E : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : E.Contains T)
 
 /-- A slice of the small étale site of a scheme is essentially small, because a slice of an
 essentially small category is. -/
@@ -97,8 +99,9 @@ instance schemeSmallEtale_wEqualsLocallyBijective_over (X : AlgebraicGeometry.Sm
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U : AlgebraicSpaces B S hS) (W : (smallEtaleRingedSite B S hS U.obj U.property).C)
 
 /-- **Stacks 04M0 after Stacks 03ED**, `AlgebraicGeometry.Space.chartSchemeEquivalence` with its
@@ -169,7 +172,7 @@ attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_chart
 `AlgebraicGeometry.Space.chartSchemeEquivalence_ringSheaf` this is, on the nose, the structure
 sheaf of the slice at the chart transported along the chart-scheme identification. -/
 abbrev chartSchemeSiteStructureSheaf :=
-  _root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+  SmallEtale.structureSheaf (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS U W))
     (chartOverObject B S hS U W).left.property
 
@@ -222,3 +225,4 @@ theorem isFinitePresentation_chartSchemeModule_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

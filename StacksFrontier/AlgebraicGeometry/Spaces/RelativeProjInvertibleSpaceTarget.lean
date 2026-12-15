@@ -41,15 +41,17 @@ the scheme points of `U(ψ)`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The abstract shape of `AlgebraicGeometry.Space.pointTargetIso_naturality`, at variables: a
 composite of four morphisms rewritten by a naturality square, a square of the target functor and
@@ -70,7 +72,7 @@ theorem hom_map_comp_hom_map_eq {C : Type*} [Category C] {D : Type*} [Category D
   rw [← ObjectProperty.FullSubcategory.comp_hom, ← F.map_comp, h, F.map_comp,
     ObjectProperty.FullSubcategory.comp_hom]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (L : SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
   [hL : Stacks.SheafOfModules.IsInvertible (smallEtaleRingedTopos B S hS X).O.obj
@@ -230,3 +232,4 @@ theorem pointTargetIso_naturality (n : ℤ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

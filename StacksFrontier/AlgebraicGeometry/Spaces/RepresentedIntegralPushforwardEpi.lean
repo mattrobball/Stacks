@@ -60,13 +60,15 @@ the sheaves of sets throughout; both inputs are stated there.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse of an equivalence is a dense subsite inclusion for the topology on the source
 and the topology it induces on the target. -/
@@ -76,7 +78,7 @@ private theorem isDenseSubsite_inverse_of_inducedTopology_eq {C D : Type*} [Cate
   rw [← h]
   exact inferInstanceAs (e.symm.functor.IsDenseSubsite K (e.symm.inverse.inducedTopology K))
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
   (hg : yoneda.relativelyRepresentable (yoneda.map g))
 
@@ -105,12 +107,12 @@ theorem representedSmallBaseChange_pushforward_preservesEpimorphisms
   set e' := representedSmallEtaleEquivalence B S hS T' with he'
   set e'' := representedSmallEtaleEquivalence B S hS T with he''
   set L := smallBaseChange B S hS φ hg with hLdef
-  set R := _root_.AlgebraicGeometry.smallEtaleBaseChange E g.left with hRdef
+  set R := smallEtaleBaseChange E g.left with hRdef
   set J := SmallEtale.topology B S hS (yoneda.obj T) with hJ
   set J' := SmallEtale.topology B S hS (yoneda.obj T') with hJ'
-  set K := _root_.AlgebraicGeometry.SmallEtale.topology E
+  set K := AlgebraicGeometry.SmallEtale.topology E
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property with hK
-  set K' := _root_.AlgebraicGeometry.SmallEtale.topology E
+  set K' := AlgebraicGeometry.SmallEtale.topology E
     ((BigFppfOver.toScheme B S hS).obj T') T'.left.property with hK'
   -- the two identifications are dense subsite inclusions, hence equivalences on sheaves
   have hds : e''.inverse.IsDenseSubsite K J :=
@@ -120,7 +122,7 @@ theorem representedSmallBaseChange_pushforward_preservesEpimorphisms
     isDenseSubsite_inverse_of_inducedTopology_eq e' K' J'
       (representedSmallEtaleEquivalence_topology B S hS T')
   have hR : R.IsContinuous K K' :=
-    _root_.AlgebraicGeometry.smallEtaleBaseChange_isContinuous E g.left
+    smallEtaleBaseChange_isContinuous E g.left
   have hLe' : (L ⋙ e'.functor).IsContinuous J K' := Functor.isContinuous_comp _ _ J J' K'
   have he''R : (e''.functor ⋙ R).IsContinuous J K' := Functor.isContinuous_comp _ _ J K K'
   -- the comparison of the direct images, from the comparison of the base changes
@@ -135,9 +137,9 @@ theorem representedSmallBaseChange_pushforward_preservesEpimorphisms
   -- the right-hand composite preserves epimorphisms
   have hintE : _root_.AlgebraicGeometry.IsIntegralHom (E.inclusion.map g.left) := hint
   have hRepi : (R.sheafPushforwardContinuous A K K').PreservesEpimorphisms :=
-    _root_.AlgebraicGeometry.SmallEtale.smallEtaleBaseChange_pushforward_preservesEpimorphisms
+    SmallEtale.smallEtaleBaseChange_pushforward_preservesEpimorphisms
       E g.left
-  have hrhs := _root_.AlgebraicGeometry.SmallEtale.preservesEpimorphisms_comp
+  have hrhs := SmallEtale.preservesEpimorphisms_comp
     (R.sheafPushforwardContinuous A K K')
     (e''.functor.sheafPushforwardContinuous A J K) hRepi inferInstance
   have hlhs := Functor.PreservesEpimorphisms.of_iso hiso.symm
@@ -145,7 +147,7 @@ theorem representedSmallBaseChange_pushforward_preservesEpimorphisms
   have hequiv : (e'.functor.sheafPushforwardContinuous A J' K').IsEquivalence :=
     inferInstanceAs (Equivalence.sheafCongr J' K' e' A).inverse.IsEquivalence
   let eq' := (e'.functor.sheafPushforwardContinuous A J' K').asEquivalence
-  have hcancel := _root_.AlgebraicGeometry.SmallEtale.preservesEpimorphisms_comp eq'.inverse
+  have hcancel := SmallEtale.preservesEpimorphisms_comp eq'.inverse
     (eq'.functor ⋙ L.sheafPushforwardContinuous A J J') inferInstance hlhs
   exact Functor.PreservesEpimorphisms.of_iso
     ((Functor.associator _ _ _).symm ≪≫
@@ -176,3 +178,4 @@ theorem representedSmallEtalePushforward_preservesEpimorphisms
 end AlgebraicGeometry.Space
 
 end
+end Stacks

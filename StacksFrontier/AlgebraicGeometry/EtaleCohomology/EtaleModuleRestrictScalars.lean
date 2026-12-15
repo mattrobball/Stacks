@@ -264,7 +264,7 @@ def etaleModuleInverseImageRestrictScalars {X Y : Scheme.{u}} (f : X ⟶ Y) :
 def etaleModuleExtensionByZeroRestrictScalars {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
     etaleModuleRestrictScalars ρ U ⋙ etaleModuleExtensionByZero.{u, 0} Λ j ≅
       etaleModuleExtensionByZero.{u, 0} Λ' j ⋙ etaleModuleRestrictScalars ρ X :=
-  asIso (coefficientPullbackTwoSquare (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+  asIso (coefficientPullbackTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
     X.smallEtaleTopology (ModuleCat.restrictScalars.{u + 1} ρ))
 
 end Stacks.EtaleCohomology

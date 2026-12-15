@@ -33,11 +33,13 @@ restriction of coefficients, and `π` is a projection formula.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 variable {C D E F : Type*} [Category* C] [Category* D] [Category* E] [Category* F]
   {G : C ⥤ E} {H : D ⥤ F} {L₁ : C ⥤ D} {R₁ : D ⥤ C} {L₂ : E ⥤ F} {R₂ : F ⥤ E}
-  (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : TwoSquare R₁ H G R₂)
+  (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : CategoryTheory.TwoSquare R₁ H G R₂)
   (π : ∀ c : C, R₂.obj (L₂.obj (G.obj c)) ⟶ G.obj (R₁.obj (L₁.obj c)))
   (hπ : ∀ {c c' : C} (f : c ⟶ c'),
     R₂.map (L₂.map (G.map f)) ≫ π c' = π c ≫ G.map (R₁.map (L₁.map f)))
@@ -49,22 +51,23 @@ include hπ hα in
 `R₂L₂` on `R₂H(d)` to the counit action of `R₁L₁` on `R₁(d)` transported along `π`, then the
 mate `τ` of `α` satisfies `R₂(τ_c) = π_c ≫ α_{L₁c}`. -/
 theorem map_mateEquiv_symm_app_eq (c : C) :
-    R₂.map (((mateEquiv adj₁ adj₂).symm α).app c) = π c ≫ α.app (L₁.obj c) := by
-  have hτ : ((mateEquiv adj₁ adj₂).symm α).app c =
+    R₂.map (((CategoryTheory.mateEquiv adj₁ adj₂).symm α).app c) = π c ≫ α.app (L₁.obj c) := by
+  have hτ : ((CategoryTheory.mateEquiv adj₁ adj₂).symm α).app c =
       L₂.map (G.map (adj₁.unit.app c) ≫ α.app (L₁.obj c)) ≫
         adj₂.counit.app (H.obj (L₁.obj c)) := by
-    rw [unit_mateEquiv_symm adj₁ adj₂ α c]
+    rw [CategoryTheory.unit_mateEquiv_symm adj₁ adj₂ α c]
     simp
-  rw [hτ, Functor.map_comp, Functor.map_comp, Functor.map_comp, Category.assoc,
+  rw [hτ, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
     hα (L₁.obj c), reassoc_of% (hπ (adj₁.unit.app c)), ← G.map_comp_assoc, ← R₁.map_comp,
-    adj₁.left_triangle_components, R₁.map_id, G.map_id, Category.id_comp]
+    adj₁.left_triangle_components, R₁.map_id, G.map_id, CategoryTheory.Category.id_comp]
 
 include hπ hα in
 /-- The mate `τ` of `α` is invertible at `c` when `π_c` and `α_{L₁c}` are and the right adjoint
 `R₂` reflects isomorphisms. -/
-theorem isIso_mateEquiv_symm_app [R₂.ReflectsIsomorphisms] (c : C) [IsIso (π c)]
-    [IsIso (α.app (L₁.obj c))] : IsIso (((mateEquiv adj₁ adj₂).symm α).app c) :=
-  (isIso_iff_of_reflects_iso _ R₂).mp
+theorem isIso_mateEquiv_symm_app [R₂.ReflectsIsomorphisms] (c : C) [CategoryTheory.IsIso (π c)]
+    [CategoryTheory.IsIso (α.app (L₁.obj c))] : CategoryTheory.IsIso (((CategoryTheory.mateEquiv adj₁ adj₂).symm α).app c) :=
+  (CategoryTheory.isIso_iff_of_reflects_iso _ R₂).mp
     (map_mateEquiv_symm_app_eq adj₁ adj₂ α π hπ hα c ▸ inferInstance)
 
 end CategoryTheory
+end Stacks

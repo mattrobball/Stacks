@@ -42,9 +42,11 @@ is an isomorphism.
 
 noncomputable section
 
+namespace Stacks
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -379,3 +381,4 @@ theorem periodicDeterminant_upperBlockEndomorphism
   rfl
 
 end AlgebraicGeometry
+end Stacks

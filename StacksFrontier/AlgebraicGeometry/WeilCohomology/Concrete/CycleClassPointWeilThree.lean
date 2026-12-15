@@ -45,21 +45,21 @@ open SmoothProjectiveScheme
 
 variable {k : Type u} [Field k] {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+    AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
       ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
   (hA3 : 𝔇.ProjectiveBundleAxiom) (hA5 : 𝔇.KunnethAxiom)
   (hA6 : 𝔇.TraceAxiomFor hA5 h.codimensionCycleClass)
 
 /-- The diagonal of `Spec k` is an isomorphism of schemes. -/
-instance isIso_diag_point_hom_left : IsIso (diag (point k)).hom.left :=
+instance isIso_diag_point_hom_left : IsIso (SmoothProjectiveScheme.diag (point k)).hom.left :=
   ⟨⟨(fst (point k) (point k)).hom.left, congrArg (fun f ↦ f.hom.left) (diag_fst_point (k := k)),
     congrArg (fun f ↦ f.hom.left) (fst_diag_point (k := k))⟩⟩
 
 /-- **`[Δ] = [Spec k × Spec k]`**: the diagonal of `Spec k` is an isomorphism. -/
 theorem diagonalClass_point :
-    diagonalClass (point k) 0 = fundamentalClass (prod (point k) (point k)) :=
-  WeilData.closedSubschemeClass_of_isIso (diag (point k))
+    diagonalClass (point k) 0 = fundamentalClass (SmoothProjectiveScheme.prod (point k) (point k)) :=
+  WeilData.closedSubschemeClass_of_isIso (SmoothProjectiveScheme.diag (point k))
     (isNonemptyEquidimensional_prod isNonemptyEquidimensional_point
       isNonemptyEquidimensional_point).relativeDimension
 
@@ -68,7 +68,7 @@ theorem diagonalClass_point :
 theorem untwistTrace_point_one
     (lam : tateTwist F 𝔇.tate (𝔇.grade (point k) (2 * ((0 : ℕ) : ℤ))) (0 : ℕ) →ₗ[F] F)
     (hlam : 𝔇.traceContract hA5 (point k) 0 lam
-      (h.codimensionCycleClass (prod (point k) (point k)) 0 (diagonalClass (point k) 0)) = 1) :
+      (h.codimensionCycleClass (SmoothProjectiveScheme.prod (point k) (point k)) 0 (diagonalClass (point k) 0)) = 1) :
     𝔇.untwistTrace (point k) 0 lam 1 = 1 := by
   rw [diagonalClass_point, h.codimensionCycleClass_fundamentalClass] at hlam
   have hk : (𝔇.kunnethEquiv hA5 (point k) (point k)).symm 1 = (1 : 𝔇.H (point k)) ⊗ₜ 1 := by
@@ -76,7 +76,7 @@ theorem untwistTrace_point_one
     simp [kunnethEquiv]
   simp only [traceContract, LinearMap.coe_comp, Function.comp_apply,
     LinearEquiv.coe_toLinearMap] at hlam
-  rw [show 𝔇.κ (prod (point k) (point k)) ((0 : ℕ) : ℤ) (𝔇.unitTw _) = 1 from 𝔇.κ_unitTw _,
+  rw [show 𝔇.κ (SmoothProjectiveScheme.prod (point k) (point k)) ((0 : ℕ) : ℤ) (𝔇.unitTw _) = 1 from 𝔇.κ_unitTw _,
     hk, DiagonalExpansion.contractRight_tmul] at hlam
   refine hA5.1.1 ?_
   rwa [Algebra.linearMap_apply, Algebra.linearMap_apply, (algebraMap F (𝔇.H (point k))).map_one,

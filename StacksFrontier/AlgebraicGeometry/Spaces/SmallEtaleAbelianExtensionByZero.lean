@@ -35,15 +35,17 @@ sheaves along it has a left adjoint, *extension by zero* `f_!`.
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- Postcomposition along an étale morphism of algebraic spaces admits pointwise left Kan
@@ -185,3 +187,4 @@ end Lifts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

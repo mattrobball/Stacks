@@ -132,7 +132,7 @@ Tag 09ZM's conclusion at that index category is exactly the hypothesis of
 `AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral_of_card09ZM`. -/
 theorem statement09ZN_of_statement09ZM (h : Statement09ZM.{w, u}) : Statement09ZN.{w, u} := by
   intro I _ _ _ S _ _ F q c hc f hf _ _ _ haffine hfinite _
-  refine eventually_isFinite_of_isLimit_of_isIntegral_of_card09ZM F q c hc f hf
+  refine AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral_of_card09ZM F q c hc f hf
     (fun hle ↦ haffine hle) (fun hle ↦ hfinite hle) fun hfaff ↦ ?_
   have hcpt : ∀ k : Iᵒᵖ, CompactSpace (F.obj k) := fun k ↦
     inferInstanceAs (CompactSpace ↥(F.obj (op k.unop)))
@@ -159,7 +159,7 @@ theorem statement09ZN_of_statement09ZM_succ (h : Statement09ZM.{u + 1, u}) :
 statements, and it is the only pair of universes at which `Statement09ZN` is known. -/
 theorem statement09ZN_self : Statement09ZN.{u, u} := by
   intro I _ _ _ S _ _ F q c hc f hf _ _ _ haffine hfinite _
-  exact eventually_isFinite_of_isLimit_of_isIntegral F q c hc f hf
+  exact AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral F q c hc f hf
     (fun hle ↦ haffine hle) fun hle ↦ hfinite hle
 
 /-- **Tag 09ZM holds when the index universe is the scheme universe.**  This is

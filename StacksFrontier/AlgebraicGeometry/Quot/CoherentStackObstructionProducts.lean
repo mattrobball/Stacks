@@ -26,15 +26,17 @@ proof of Stacks 08WA for assumption (5) of Stacks 0CYF.
   bijective.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -45,8 +47,8 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
-variable (x : CoherentObject D) [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable (x : CoherentObject D) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
 variable {A : Type u} [CommRing A] (e : A ≃+* D.baseRing x)
 
 section Data
@@ -145,3 +147,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

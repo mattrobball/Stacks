@@ -55,7 +55,7 @@ open Stacks.Cohomology.FreeYonedaUnivLE
 namespace Stacks.Cohomology.ModuleAbelianSectionsUnivLE
 
 /-- The higher right derived functors of an exact functor vanish. -/
-theorem _root_.CategoryTheory.Functor.isZero_rightDerived_succ_of_exact {A B : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_rightDerived_succ_of_exact {A B : Type*}
     [Category* A] [Category* B] [Abelian A] [Abelian B] [HasInjectiveResolutions A]
     (G : A ⥤ B) [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     (M : A) (n : ℕ) : IsZero ((G.rightDerived (n + 1)).obj M) := by
@@ -117,14 +117,14 @@ def rightDerivedEvaluationIso (F : SheafOfModules.{max u v r t} R) (U : C) (n : 
   have : (forget₂ (ModuleCat.{max u v r t} (R.obj.obj (op U)))
       AddCommGrpCat.{max u v r t}).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  (Classical.choice (_root_.rightDerived_comp_iso_of_preservesHomology
+  (Classical.choice (rightDerived_comp_iso_of_preservesHomology
       (SheafOfModules.evaluation R (op U))
       (forget₂ (ModuleCat.{max u v r t} (R.obj.obj (op U))) AddCommGrpCat.{max u v r t}) n F)) ≪≫
     Stacks.RightDerivedComp.objIsoOfAcyclicImage (SheafOfModules.toSheaf R)
       ((sheafSections J AddCommGrpCat.{max u v r t}).obj (op U))
       (fun m hm => by
         obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
-        exact Functor.isZero_rightDerived_succ_of_exact _ F k)
+        exact CategoryTheory.Functor.isZero_rightDerived_succ_of_exact _ F k)
       (fun I hI m hm => by
         obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
         exact isZero_rightDerived_sections_toSheaf_succ.{t} J R I U k) n

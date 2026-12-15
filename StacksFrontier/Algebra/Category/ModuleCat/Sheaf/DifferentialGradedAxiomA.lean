@@ -82,11 +82,13 @@ the universe of the module sections left free.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open CochainComplex.HomComplex
 
@@ -397,7 +399,7 @@ lemma actionLinear_delta {M N : DifferentialGradedModule.{u, v, w} A}
   rw [hfa, hNcast, hM]
   simp only [map_add, map_zsmul]
   simp_all only [Int.negOnePow_add, Int.negOnePow_one, mul_neg, _root_.mul_one, Units.val_neg,
-    neg_smul, comp_val, PresheafOfModules.comp_app, ModuleCat.hom_comp, LinearMap.coe_comp,
+    neg_smul, _root_.SheafOfModules.comp_val, PresheafOfModules.comp_app, ModuleCat.hom_comp, LinearMap.coe_comp,
     Function.comp_apply, map_add, LinearMap.map_smul_of_tower, smul_add, Units.val_mul,
     gradedCast_add, gradedCast_trans, gradedCast_zsmul, id_eq, AddMonoidHom.neg_apply,
     AddMonoidHom.smul_apply]
@@ -862,3 +864,4 @@ theorem hasBinaryBiproducts
   exact biprodBiproductData A D M N
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

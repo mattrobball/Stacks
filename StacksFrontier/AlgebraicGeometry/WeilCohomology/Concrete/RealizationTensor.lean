@@ -50,7 +50,7 @@ def pushCorr {U V P Q : (SmoothProjectiveScheme k).FullSubcategory} (i : U ⟶ P
     Correspondence (fieldChowSituation k) U.obj.hom V.obj.hom e r →ₗ[ℚ]
       Correspondence (fieldChowSituation k) P.obj.hom Q.obj.hom e r :=
   haveI := SmoothProjectiveScheme.isProper_hom_left (prodLift (fst U V ≫ i) (snd U V ≫ j))
-  (properChowPushforward (fieldChowSituation k) (prod U V).obj.hom (prod P Q).obj.hom
+  (properChowPushforward (fieldChowSituation k) (WeilCohomology.SmoothProjectiveScheme.prod U V).obj.hom (WeilCohomology.SmoothProjectiveScheme.prod P Q).obj.hom
     (prodLift (fst U V ≫ i) (snd U V ≫ j)).hom.left (Over.w _) (e - r)
     (properPushforwardDescends _ _ _ _ _ _)).toIntLinearMap.baseChange ℚ
 
@@ -63,23 +63,23 @@ theorem traceProj_corrClass_pushCorr {U V P Q : (SmoothProjectiveScheme k).FullS
     (hU : IsNonemptyEquidimensional U d) (hV : IsNonemptyEquidimensional V e)
     (hP : IsNonemptyEquidimensional P d) (hQ : IsNonemptyEquidimensional Q e) (i : U ⟶ P)
     (j : V ⟶ Q) (E r c : ℤ) (hc : c = ((d + e : ℕ) : ℤ) - (E - r))
-    (t : Correspondence (fieldChowSituation k) U.obj.hom V.obj.hom E r) (v : W.H (prod P Q)) :
-    W.traceProj (prod P Q) (d + e) (isNonemptyEquidimensional_prod hP hQ)
+    (t : Correspondence (fieldChowSituation k) U.obj.hom V.obj.hom E r) (v : W.H (WeilCohomology.SmoothProjectiveScheme.prod P Q)) :
+    W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod P Q) (d + e) (isNonemptyEquidimensional_prod hP hQ)
         (W.corrClass P Q E r c (pushCorr i j E r t) * v) =
-      W.traceProj (prod U V) (d + e) (isNonemptyEquidimensional_prod hU hV)
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod U V) (d + e) (isNonemptyEquidimensional_prod hU hV)
         (W.corrClass U V E r c t * W.pull (prodLift (fst U V ≫ i) (snd U V ≫ j)) v) := by
   have := SmoothProjectiveScheme.isProper_hom_left (prodLift (fst U V ≫ i) (snd U V ≫ j))
   induction t using TensorProduct.inductionOn with
   | add t t' h h' => rw [map_add, map_add, add_mul, map_add, h, h', map_add, add_mul, map_add]
   | tmul q α =>
     have h₁ : W.corrClass P Q E r c (pushCorr i j E r (q ⊗ₜ α)) =
-        (q : F) • W.cycleClassRing (prod P Q) c (chowGroupToCodimension (prod P Q).obj.hom (E - r) c
-          (properChowPushforward (fieldChowSituation k) (prod U V).obj.hom (prod P Q).obj.hom
+        (q : F) • W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod P Q) c (chowGroupToCodimension (WeilCohomology.SmoothProjectiveScheme.prod P Q).obj.hom (E - r) c
+          (properChowPushforward (fieldChowSituation k) (WeilCohomology.SmoothProjectiveScheme.prod U V).obj.hom (WeilCohomology.SmoothProjectiveScheme.prod P Q).obj.hom
             (prodLift (fst U V ≫ i) (snd U V ≫ j)).hom.left (Over.w _) (E - r)
             (properPushforwardDescends _ _ _ _ _ _) α)) := rfl
     have h₂ : W.corrClass U V E r c (q ⊗ₜ α) =
-        (q : F) • W.cycleClassRing (prod U V) c
-          (chowGroupToCodimension (prod U V).obj.hom (E - r) c α) := rfl
+        (q : F) • W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod U V) c
+          (chowGroupToCodimension (WeilCohomology.SmoothProjectiveScheme.prod U V).obj.hom (E - r) c α) := rfl
     rw [h₁, h₂, smul_mul_assoc, map_smul, smul_mul_assoc, map_smul]
     congr 1
     exact traceProj_cycleClassRing_properChowPushforward hA hC
@@ -94,10 +94,10 @@ theorem coe_blockAct_eq_extendByZero {P Q U V : (SmoothProjectiveScheme k).FullS
     (hP : IsNonemptyEquidimensional P d) (hQ : IsNonemptyEquidimensional Q e)
     (hU : IsNonemptyEquidimensional U d) (hV : IsNonemptyEquidimensional V e) (i : U ⟶ P)
     (j : V ⟶ Q) [IsOpenImmersion j.hom.left] [IsClosedImmersion j.hom.left]
-    {w : W.H (prod P Q)} {z : W.H (prod U V)} (hz : z ∈ W.grade (prod U V) (2 * d))
-    (hw : ∀ v : W.H (prod P Q),
-      W.traceProj (prod P Q) (d + e) (isNonemptyEquidimensional_prod hP hQ) (w * v) =
-        W.traceProj (prod U V) (d + e) (isNonemptyEquidimensional_prod hU hV)
+    {w : W.H (WeilCohomology.SmoothProjectiveScheme.prod P Q)} {z : W.H (WeilCohomology.SmoothProjectiveScheme.prod U V)} (hz : z ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod U V) (2 * d))
+    (hw : ∀ v : W.H (WeilCohomology.SmoothProjectiveScheme.prod P Q),
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod P Q) (d + e) (isNonemptyEquidimensional_prod hP hQ) (w * v) =
+        W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod U V) (d + e) (isNonemptyEquidimensional_prod hU hV)
           (z * W.pull (prodLift (fst U V ≫ i) (snd U V ≫ j)) v))
     {n : ℤ} (a : W.grade P n) :
     (W.blockAct hA.perfectPairing hP hQ w n a : W.H Q) =
@@ -123,7 +123,7 @@ theorem extendByZero_congr {V X : (SmoothProjectiveScheme k).FullSubcategory} {j
 /-- The inclusion `X_d × X'_{d'} ⟶ (X × X')_{d+d'}` of a product of parts into the part of the
 product (`Stacks.WeilCohomology.partProdHom`). -/
 def partProdι (X X' : (SmoothProjectiveScheme k).FullSubcategory) (d d' : ℕ) :
-    prod (part X d) (part X' d') ⟶ part (prod X X') (d + d') :=
+    WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part X' d') ⟶ part (WeilCohomology.SmoothProjectiveScheme.prod X X') (d + d') :=
   ObjectProperty.homMk (Over.homMk (partProdHom k X.obj.hom X'.obj.hom d d')
     (partProdHom_comp_partBase k X.obj.hom X'.obj.hom d d'))
 
@@ -140,19 +140,19 @@ instance (X X' : (SmoothProjectiveScheme k).FullSubcategory) (d d' : ℕ) :
 
 /-- The composite `X_d × X'_{d'} ⟶ (X × X')_{d+d'} ⟶ X × X'` is an open immersion. -/
 instance (X X' : (SmoothProjectiveScheme k).FullSubcategory) (d d' : ℕ) :
-    IsOpenImmersion (partProdι X X' d d' ≫ partι (prod X X') (d + d')).hom.left :=
+    IsOpenImmersion (partProdι X X' d d' ≫ partι (WeilCohomology.SmoothProjectiveScheme.prod X X') (d + d')).hom.left :=
   inferInstanceAs (IsOpenImmersion ((partProdι X X' d d').hom.left ≫
-    (partι (prod X X') (d + d')).hom.left))
+    (partι (WeilCohomology.SmoothProjectiveScheme.prod X X') (d + d')).hom.left))
 
 /-- The composite `X_d × X'_{d'} ⟶ (X × X')_{d+d'} ⟶ X × X'` is a closed immersion. -/
 instance (X X' : (SmoothProjectiveScheme k).FullSubcategory) (d d' : ℕ) :
-    IsClosedImmersion (partProdι X X' d d' ≫ partι (prod X X') (d + d')).hom.left :=
+    IsClosedImmersion (partProdι X X' d d' ≫ partι (WeilCohomology.SmoothProjectiveScheme.prod X X') (d + d')).hom.left :=
   inferInstanceAs (IsClosedImmersion ((partProdι X X' d d').hom.left ≫
-    (partι (prod X X') (d + d')).hom.left))
+    (partι (WeilCohomology.SmoothProjectiveScheme.prod X X') (d + d')).hom.left))
 
 /-- `X_d × X'_{d'} ⟶ (X × X')_{d+d'} ⟶ X × X'` is the product of the inclusions of the parts. -/
 theorem partProdι_partι (X X' : (SmoothProjectiveScheme k).FullSubcategory) (d d' : ℕ) :
-    partProdι X X' d d' ≫ partι (prod X X') (d + d') =
+    partProdι X X' d d' ≫ partι (WeilCohomology.SmoothProjectiveScheme.prod X X') (d + d') =
       prodLift (fst (part X d) (part X' d') ≫ partι X d)
         (snd (part X d) (part X' d') ≫ partι X' d') :=
   SmoothProjectiveScheme.hom_ext_left (partProdHom_ι k X.obj.hom X'.obj.hom d d')
@@ -161,8 +161,8 @@ theorem partProdι_partι (X X' : (SmoothProjectiveScheme k).FullSubcategory) (d
 def tensorBlockEquiv (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory) (D E : ℕ) (r : ℤ) :
     Correspondence (fieldChowSituation k) (partBase (prodBase X.obj.hom X'.obj.hom) D)
         (partBase (prodBase Y.obj.hom Y'.obj.hom) E) E r ≃ₗ[ℚ]
-      Correspondence (fieldChowSituation k) (part (prod X X') D).obj.hom
-        (part (prod Y Y') E).obj.hom E r :=
+      Correspondence (fieldChowSituation k) (part (WeilCohomology.SmoothProjectiveScheme.prod X X') D).obj.hom
+        (part (WeilCohomology.SmoothProjectiveScheme.prod Y Y') E).obj.hom E r :=
   LinearEquiv.refl ℚ _
 
 /-- The products of parts of `X × X'` and `Y × Y'`, read as products of the smooth projective
@@ -171,24 +171,24 @@ def prodPartEquiv (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory) (d d'
     Correspondence (fieldChowSituation k)
         (prodBase (partBase X.obj.hom d) (partBase X'.obj.hom d'))
         (prodBase (partBase Y.obj.hom e) (partBase Y'.obj.hom e')) ((e + e' : ℕ) : ℤ) r ≃ₗ[ℚ]
-      Correspondence (fieldChowSituation k) (prod (part X d) (part X' d')).obj.hom
-        (prod (part Y e) (part Y' e')).obj.hom ((e + e' : ℕ) : ℤ) r :=
+      Correspondence (fieldChowSituation k) (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part X' d')).obj.hom
+        (WeilCohomology.SmoothProjectiveScheme.prod (part Y e) (part Y' e')).obj.hom ((e + e' : ℕ) : ℤ) r :=
   LinearEquiv.refl ℚ _
 
 /-- Correspondences between products `X × X'` and `Y × Y'`, read on the smooth projective schemes
 `X × X'`, `Y × Y'`. -/
 def tensorEquiv (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory) (r : ℤ) :
     Corr k (prodBase X.obj.hom X'.obj.hom) (prodBase Y.obj.hom Y'.obj.hom) r ≃ₗ[ℚ]
-      Corr k (prod X X').obj.hom (prod Y Y').obj.hom r :=
+      Corr k (WeilCohomology.SmoothProjectiveScheme.prod X X').obj.hom (WeilCohomology.SmoothProjectiveScheme.prod Y Y').obj.hom r :=
   LinearEquiv.refl ℚ _
 
 /-- The realization of a tensor product, read through `tensorEquiv`. -/
 theorem corrMap_tensor_eq (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ)
     (c : Corr k X.obj.hom Y.obj.hom 0) (c' : Corr k X'.obj.hom Y'.obj.hom 0) :
-    corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) n
+    corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) n
         (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
           c c') =
-      corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) n
+      corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) n
         (tensorEquiv X X' Y Y' (0 + 0) (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom
           (canonicalDiagonalClassFamily k) 0 0 c c')) :=
   rfl
@@ -198,10 +198,10 @@ theorem corrMap_tensorEquiv_lof_lof (X X' Y Y' : (SmoothProjectiveScheme k).Full
     (r n : ℤ) (D E : ℕ)
     (t : Correspondence (fieldChowSituation k) (partBase (prodBase X.obj.hom X'.obj.hom) D)
         (partBase (prodBase Y.obj.hom Y'.obj.hom) E) E r) :
-    corrMap hA hB hC (prod X X') (prod Y Y') r n
+    corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') r n
         (tensorEquiv X X' Y Y' r (DirectSum.lof ℚ ℕ _ D (DirectSum.lof ℚ ℕ _ E t))) =
-      blockMap hA hB hC (prod X X') (prod Y Y') D E r n (tensorBlockEquiv X X' Y Y' D E r t) :=
-  corrMap_lof_lof hA hB hC (prod X X') (prod Y Y') r n D E _
+      blockMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') D E r n (tensorBlockEquiv X X' Y Y' D E r t) :=
+  corrMap_lof_lof hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') r n D E _
 
 /-- `tensor_lof_lof` for smooth projective schemes over `k` and the canonical diagonal classes. -/
 theorem tensor_lof_lof_canonical (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory)
@@ -227,11 +227,11 @@ theorem corrMap_tensor_lof_lof (X X' Y Y' : (SmoothProjectiveScheme k).FullSubca
     (x : Correspondence (fieldChowSituation k) (partBase X.obj.hom d) (partBase Y.obj.hom e) e 0)
     (x' : Correspondence (fieldChowSituation k) (partBase X'.obj.hom d') (partBase Y'.obj.hom e')
       e' 0) :
-    corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) n
+    corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) n
         (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
           (DirectSum.lof ℚ ℕ _ d (DirectSum.lof ℚ ℕ _ e x))
           (DirectSum.lof ℚ ℕ _ d' (DirectSum.lof ℚ ℕ _ e' x'))) =
-      blockMap hA hB hC (prod X X') (prod Y Y') (d + d') (e + e') (0 + 0) n
+      blockMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (d + d') (e + e') (0 + 0) n
         (tensorBlockEquiv X X' Y Y' (d + d') (e + e') (0 + 0)
           (tensorBlockInclusion k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom d d' e e' (0 + 0)
             (tensorBlock k (partBase X.obj.hom d) (partBase X'.obj.hom d') (partBase Y.obj.hom e)
@@ -240,7 +240,7 @@ theorem corrMap_tensor_lof_lof (X X' Y Y' : (SmoothProjectiveScheme k).FullSubca
               (relativeDimension_partBase Y.obj.hom e) (relativeDimension_partBase Y'.obj.hom e')
               0 0 x x'))) :=
   (corrMap_tensor_eq hA hB hC X X' Y Y' n _ _).trans
-    ((congrArg (fun t ↦ corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) n
+    ((congrArg (fun t ↦ corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) n
       (tensorEquiv X X' Y Y' (0 + 0) t)) (tensor_lof_lof_canonical X X' Y Y' d e d' e' x x')).trans
     (corrMap_tensorEquiv_lof_lof hA hB hC X X' Y Y' (0 + 0) n (d + d') (e + e') _))
 
@@ -278,13 +278,13 @@ theorem prodPartEquiv_tensorBlock (X X' Y Y' : (SmoothProjectiveScheme k).FullSu
 
 /-- Extending by zero from `Y_e × Y'_{e'}` to `(Y × Y')_{e+e'}` and then to `Y × Y'`. -/
 theorem extendByZero_partι_partProdι (Y Y' : (SmoothProjectiveScheme k).FullSubcategory) (e e' : ℕ)
-    (x : W.H (prod (part Y e) (part Y' e'))) :
-    extendByZero hA hB hC (partι (prod Y Y') (e + e'))
+    (x : W.H (WeilCohomology.SmoothProjectiveScheme.prod (part Y e) (part Y' e'))) :
+    extendByZero hA hB hC (partι (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (e + e'))
         (extendByZero hA hB hC (partProdι Y Y' e e') x) =
       extendByZero hA hB hC (prodLift (fst (part Y e) (part Y' e') ≫ partι Y e)
         (snd (part Y e) (part Y' e') ≫ partι Y' e')) x :=
   (extendByZero_comp (hA := hA) (hB := hB) (hC := hC) (partProdι Y Y' e e')
-    (partι (prod Y Y') (e + e')) x).symm.trans
+    (partι (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (e + e')) x).symm.trans
     (extendByZero_congr hA hB hC (partProdι_partι Y Y' e e') x)
 
 /-- **The tensor law on a block** of nonempty parts `X_d, X'_{d'}, Y_e, Y'_{e'}`. -/
@@ -294,7 +294,7 @@ theorem coe_blockMap_pushCorr_tensorBlock (X X' Y Y' : (SmoothProjectiveScheme k
     (y : Correspondence (fieldChowSituation k) (part X d).obj.hom (part Y e).obj.hom e 0)
     (y' : Correspondence (fieldChowSituation k) (part X' d').obj.hom (part Y' e').obj.hom e' 0)
     {p q : ℤ} (a : W.grade X p) (a' : W.grade X' q) :
-    (blockMap hA hB hC (prod X X') (prod Y Y') (d + d') (e + e') (0 + 0) (p + q)
+    (blockMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (d + d') (e + e') (0 + 0) (p + q)
         (pushCorr (partProdι X X' d d') (partProdι Y Y' e e') ((e + e' : ℕ) : ℤ) (0 + 0)
           (tensorBlock k (part X d).obj.hom (part X' d').obj.hom (part Y e).obj.hom
             (part Y' e').obj.hom (canonicalDiagonalClassFamily k)
@@ -304,7 +304,7 @@ theorem coe_blockMap_pushCorr_tensorBlock (X X' Y Y' : (SmoothProjectiveScheme k
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (blockMap hA hB hC X Y d e 0 p y a) *
         W.pull (snd Y Y') (blockMap hA hB hC X' Y' d' e' 0 q y' a') := by
   have hXd₁ := isNonemptyEquidimensional_part X hXd
@@ -313,13 +313,13 @@ theorem coe_blockMap_pushCorr_tensorBlock (X X' Y Y' : (SmoothProjectiveScheme k
   have hY'e'₁ := isNonemptyEquidimensional_part Y' hY'e'
   have hU := isNonemptyEquidimensional_prod hXd₁ hX'd'₁
   have hV := isNonemptyEquidimensional_prod hYe₁ hY'e'₁
-  have hPn : Nonempty (part (prod X X') (d + d')).obj.left :=
+  have hPn : Nonempty (part (WeilCohomology.SmoothProjectiveScheme.prod X X') (d + d')).obj.left :=
     ⟨(partProdι X X' d d').hom.left (Classical.choice hU.nonempty)⟩
-  have hQn : Nonempty (part (prod Y Y') (e + e')).obj.left :=
+  have hQn : Nonempty (part (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (e + e')).obj.left :=
     ⟨(partProdι Y Y' e e').hom.left (Classical.choice hV.nonempty)⟩
-  have hP := isNonemptyEquidimensional_part (prod X X') hPn
-  have hQ := isNonemptyEquidimensional_part (prod Y Y') hQn
-  have hz : (W.corrClass (prod (part X d) (part X' d')) (prod (part Y e) (part Y' e'))
+  have hP := isNonemptyEquidimensional_part (WeilCohomology.SmoothProjectiveScheme.prod X X') hPn
+  have hQ := isNonemptyEquidimensional_part (WeilCohomology.SmoothProjectiveScheme.prod Y Y') hQn
+  have hz : (W.corrClass (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part X' d')) (WeilCohomology.SmoothProjectiveScheme.prod (part Y e) (part Y' e'))
       ((e + e' : ℕ) : ℤ) (0 + 0) ((d + d' : ℕ) : ℤ) (tensorBlock k (part X d).obj.hom (part X'
           d').obj.hom (part Y e).obj.hom
       (part Y' e').obj.hom (canonicalDiagonalClassFamily k)
@@ -328,7 +328,7 @@ theorem coe_blockMap_pushCorr_tensorBlock (X X' Y Y' : (SmoothProjectiveScheme k
           y')) ∈ W.grade _ (2 * ((d + d' : ℕ) : ℤ)) := W.corrClass_mem _ _ _ _ _ _
   have hz₁ := W.corrClass_mem (part X d) (part Y e) e 0 d y
   have hz₂ := W.corrClass_mem (part X' d') (part Y' e') e' 0 d' y'
-  have h4 : (W.corrClass (prod (part X d) (part X' d')) (prod (part Y e) (part Y' e'))
+  have h4 : (W.corrClass (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part X' d')) (WeilCohomology.SmoothProjectiveScheme.prod (part Y e) (part Y' e'))
       ((e + e' : ℕ) : ℤ) (0 + 0) ((d + d' : ℕ) : ℤ) (tensorBlock k (part X d).obj.hom (part X'
           d').obj.hom (part Y e).obj.hom
       (part Y' e').obj.hom (canonicalDiagonalClassFamily k)
@@ -341,7 +341,7 @@ theorem coe_blockMap_pushCorr_tensorBlock (X X' Y Y' : (SmoothProjectiveScheme k
     corrClass_tensorBlock hA hC hXd₁ hX'd'₁ hYe₁ hY'e'₁ y y'
   -- the restriction of `pr₁^*a ∪ pr₂^*a'` to `X_d × X'_{d'}`
   have h3 : W.pullDeg (partProdι X X' d d') (p + q)
-      (W.pullDeg (partι (prod X X') (d + d')) (p + q)
+      (W.pullDeg (partι (WeilCohomology.SmoothProjectiveScheme.prod X X') (d + d')) (p + q)
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩) =
@@ -360,7 +360,7 @@ theorem coe_blockMap_pushCorr_tensorBlock (X X' Y Y' : (SmoothProjectiveScheme k
       (part Y' e').obj.hom (canonicalDiagonalClassFamily k)
       (relativeDimension_partBase X.obj.hom d) (relativeDimension_partBase X'.obj.hom d')
       (relativeDimension_partBase Y.obj.hom e) (relativeDimension_partBase Y'.obj.hom e') 0 0 y y')
-  have hL : (blockMap hA hB hC (prod X X') (prod Y Y') (d + d') (e + e') (0 + 0) (p + q)
+  have hL : (blockMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (d + d') (e + e') (0 + 0) (p + q)
         (pushCorr (partProdι X X' d d') (partProdι Y Y' e e') ((e + e' : ℕ) : ℤ) (0 + 0)
           (tensorBlock k (part X d).obj.hom (part X' d').obj.hom (part Y e).obj.hom
       (part Y' e').obj.hom (canonicalDiagonalClassFamily k)
@@ -369,8 +369,8 @@ theorem coe_blockMap_pushCorr_tensorBlock (X X' Y Y' : (SmoothProjectiveScheme k
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
             (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
-      extendByZero hA hB hC (partι (prod Y Y') (e + e'))
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
+      extendByZero hA hB hC (partι (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (e + e'))
         (extendByZero hA hB hC (partProdι Y Y' e e')
           (W.pull (fst (part Y e) (part Y' e'))
               (W.blockAct hA.perfectPairing hXd₁ hYe₁ (W.corrClass (part X d) (part Y e) e 0 d y) p
@@ -415,7 +415,7 @@ theorem correspondence_eq_zero_of_isEmpty {A B : (SmoothProjectiveScheme k).Full
 
 /-- A product with an empty factor is empty. -/
 theorem isEmpty_prod_of_isEmpty {A B : (SmoothProjectiveScheme k).FullSubcategory}
-    (h : IsEmpty A.obj.left ∨ IsEmpty B.obj.left) : IsEmpty (prod A B).obj.left := by
+    (h : IsEmpty A.obj.left ∨ IsEmpty B.obj.left) : IsEmpty (WeilCohomology.SmoothProjectiveScheme.prod A B).obj.left := by
   rcases h with h | h
   · exact ⟨fun z ↦ h.false ((fst A B).hom.left z)⟩
   · exact ⟨fun z ↦ h.false ((snd A B).hom.left z)⟩
@@ -430,10 +430,10 @@ theorem pushCorr_eq_zero_of_isEmpty {U V P Q : (SmoothProjectiveScheme k).FullSu
 /-- The action of a pushforward from an empty product vanishes. -/
 theorem blockMap_pushCorr_eq_zero {X X' Y Y' U V : (SmoothProjectiveScheme k).FullSubcategory}
     {D E : ℕ}
-    (i : U ⟶ part (prod X X') D) (j : V ⟶ part (prod Y Y') E) {r : ℤ} (n : ℤ)
+    (i : U ⟶ part (WeilCohomology.SmoothProjectiveScheme.prod X X') D) (j : V ⟶ part (WeilCohomology.SmoothProjectiveScheme.prod Y Y') E) {r : ℤ} (n : ℤ)
     (h : IsEmpty U.obj.left ∨ IsEmpty V.obj.left)
     (t : Correspondence (fieldChowSituation k) U.obj.hom V.obj.hom E r) :
-    blockMap hA hB hC (prod X X') (prod Y Y') D E r n (pushCorr i j E r t) = 0 := by
+    blockMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') D E r n (pushCorr i j E r t) = 0 := by
   rw [pushCorr_eq_zero_of_isEmpty i j E r h t, map_zero]
 
 /-- **The tensor law on a block**, in all cases. -/
@@ -442,7 +442,7 @@ theorem coe_blockMap_pushCorr_tensorBlock' (X X' Y Y' : (SmoothProjectiveScheme 
     (y : Correspondence (fieldChowSituation k) (part X d).obj.hom (part Y e).obj.hom e 0)
     (y' : Correspondence (fieldChowSituation k) (part X' d').obj.hom (part Y' e').obj.hom e' 0)
     {p q : ℤ} (a : W.grade X p) (a' : W.grade X' q) :
-    (blockMap hA hB hC (prod X X') (prod Y Y') (d + d') (e + e') (0 + 0) (p + q)
+    (blockMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (d + d') (e + e') (0 + 0) (p + q)
         (pushCorr (partProdι X X' d d') (partProdι Y Y' e e') ((e + e' : ℕ) : ℤ) (0 + 0)
           (tensorBlock k (part X d).obj.hom (part X' d').obj.hom (part Y e).obj.hom
             (part Y' e').obj.hom (canonicalDiagonalClassFamily k)
@@ -452,7 +452,7 @@ theorem coe_blockMap_pushCorr_tensorBlock' (X X' Y Y' : (SmoothProjectiveScheme 
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (blockMap hA hB hC X Y d e 0 p y a) *
         W.pull (snd Y Y') (blockMap hA hB hC X' Y' d' e' 0 q y' a') := by
   by_cases hne : Nonempty (part X d).obj.left ∧ Nonempty (part X' d').obj.left ∧
@@ -487,14 +487,14 @@ theorem corrMap_tensor_lof (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcatego
     (x : Correspondence (fieldChowSituation k) (partBase X.obj.hom d) (partBase Y.obj.hom e) e 0)
     (x' : Correspondence (fieldChowSituation k) (partBase X'.obj.hom d') (partBase Y'.obj.hom e')
       e' 0) :
-    (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
           (DirectSum.lof ℚ ℕ _ d (DirectSum.lof ℚ ℕ _ e x)) (DirectSum.lof ℚ ℕ _ d' (DirectSum.lof
               ℚ ℕ _ e' x')))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p (DirectSum.lof ℚ ℕ _ d (DirectSum.lof ℚ ℕ _ e x))
           a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q (DirectSum.lof ℚ ℕ _ d' (DirectSum.lof ℚ ℕ _
@@ -550,30 +550,30 @@ theorem pull_corrMap_add_right (X' Y Y' : (SmoothProjectiveScheme k).FullSubcate
 /-- `G` of the zero correspondence between products. -/
 theorem corrMap_tensorEquiv_zero (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory)
     (r n : ℤ) :
-    corrMap hA hB hC (prod X X') (prod Y Y') r n (tensorEquiv X X' Y Y' r 0) = 0 := by
+    corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') r n (tensorEquiv X X' Y Y' r 0) = 0 := by
   rw [LinearEquiv.map_zero]
-  exact map_zero (corrMap hA hB hC (prod X X') (prod Y Y') r n)
+  exact map_zero (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') r n)
 
 /-- `G` is additive on correspondences between products. -/
 theorem corrMap_tensorEquiv_add (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory) (r n : ℤ)
     (t t' : Corr k (prodBase X.obj.hom X'.obj.hom) (prodBase Y.obj.hom Y'.obj.hom) r) :
-    corrMap hA hB hC (prod X X') (prod Y Y') r n (tensorEquiv X X' Y Y' r (t + t')) =
-      corrMap hA hB hC (prod X X') (prod Y Y') r n (tensorEquiv X X' Y Y' r t) +
-        corrMap hA hB hC (prod X X') (prod Y Y') r n (tensorEquiv X X' Y Y' r t') := by
+    corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') r n (tensorEquiv X X' Y Y' r (t + t')) =
+      corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') r n (tensorEquiv X X' Y Y' r t) +
+        corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') r n (tensorEquiv X X' Y Y' r t') := by
   rw [LinearEquiv.map_add]
-  exact map_add (corrMap hA hB hC (prod X X') (prod Y Y') r n) _ _
+  exact map_add (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') r n) _ _
 
 /-- The tensor law for `c = 0`. -/
 theorem corrMap_tensor_zero_left {X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory} {p q : ℤ}
     (a : W.grade X p) (a' : W.grade X' q) (c' : Corr k X'.obj.hom Y'.obj.hom 0) :
-    (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             0 c'))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p 0 a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q c' a') := by
   rw [LinearMap.map_zero₂ (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom
@@ -585,14 +585,14 @@ theorem corrMap_tensor_zero_left {X X' Y Y' : (SmoothProjectiveScheme k).FullSub
 /-- The tensor law for `c' = 0`. -/
 theorem corrMap_tensor_zero_right {X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory} {p q : ℤ}
     (a : W.grade X p) (a' : W.grade X' q) (c : Corr k X.obj.hom Y.obj.hom 0) :
-    (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             c 0))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p c a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q 0 a') := by
   rw [LinearMap.map_zero (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom
@@ -605,40 +605,40 @@ theorem corrMap_tensor_zero_right {X X' Y Y' : (SmoothProjectiveScheme k).FullSu
 theorem corrMap_tensor_add_left {X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory} {p q : ℤ}
     (a : W.grade X p) (a' : W.grade X' q) {c₁ c₂ : Corr k X.obj.hom Y.obj.hom 0}
     {c' : Corr k X'.obj.hom Y'.obj.hom 0}
-    (h₁ : (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (h₁ : (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             c₁ c'))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p c₁ a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q c' a'))
-    (h₂ : (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (h₂ : (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             c₂ c'))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p c₂ a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q c' a')) :
-    (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             (c₁ + c₂) c'))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p (c₁ + c₂) a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q c' a') := by
-  refine (congrArg (fun t ↦ (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+  refine (congrArg (fun t ↦ (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
       (tensorEquiv X X' Y Y' (0 + 0) t) ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
-            (W.pull_grade _ q _ a'.property)⟩ : W.H (prod Y Y')))
+            (W.pull_grade _ q _ a'.property)⟩ : W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')))
       (tensor_add_left_canonical X X' Y Y' c₁ c₂ c')).trans ?_
   rw [corrMap_tensorEquiv_add hA hB hC X X' Y Y' (0 + 0) (p + q), LinearMap.add_apply,
     Submodule.coe_add]
@@ -648,40 +648,40 @@ theorem corrMap_tensor_add_left {X X' Y Y' : (SmoothProjectiveScheme k).FullSubc
 theorem corrMap_tensor_add_right {X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory} {p q : ℤ}
     (a : W.grade X p) (a' : W.grade X' q) {c : Corr k X.obj.hom Y.obj.hom 0}
     {c₁ c₂ : Corr k X'.obj.hom Y'.obj.hom 0}
-    (h₁ : (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (h₁ : (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             c c₁))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p c a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q c₁ a'))
-    (h₂ : (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (h₂ : (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             c c₂))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p c a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q c₂ a')) :
-    (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             c (c₁ + c₂)))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p c a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q (c₁ + c₂) a') := by
-  refine (congrArg (fun t ↦ (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+  refine (congrArg (fun t ↦ (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
       (tensorEquiv X X' Y Y' (0 + 0) t) ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
-            (W.pull_grade _ q _ a'.property)⟩ : W.H (prod Y Y')))
+            (W.pull_grade _ q _ a'.property)⟩ : W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')))
       (tensor_add_right_canonical X X' Y Y' c c₁ c₂)).trans ?_
   rw [corrMap_tensorEquiv_add hA hB hC X X' Y Y' (0 + 0) (p + q), LinearMap.add_apply,
     Submodule.coe_add]
@@ -693,7 +693,7 @@ theorem corrMap_tensor_lofE (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcateg
     (x : Correspondence (fieldChowSituation k) (partBase X.obj.hom d) (partBase Y.obj.hom e) e 0)
     (x' : Correspondence (fieldChowSituation k) (partBase X'.obj.hom d') (partBase Y'.obj.hom e')
       e' 0) :
-    (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             (DirectSum.lof ℚ ℕ _ d (DirectSum.lof ℚ ℕ _ e x)) (DirectSum.lof ℚ ℕ _ d'
@@ -701,7 +701,7 @@ theorem corrMap_tensor_lofE (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcateg
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p (DirectSum.lof ℚ ℕ _ d (DirectSum.lof ℚ ℕ _ e x))
           a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q (DirectSum.lof ℚ ℕ _ d' (DirectSum.lof ℚ ℕ _
@@ -712,14 +712,14 @@ theorem corrMap_tensor_lofE (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcateg
 theorem corrMap_tensorE (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory)
     (c : Corr k X.obj.hom Y.obj.hom 0) (c' : Corr k X'.obj.hom Y'.obj.hom 0) {p q : ℤ}
     (a : W.grade X p) (a' : W.grade X' q) :
-    (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensorEquiv X X' Y Y' (0 + 0)
           (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
             c c'))
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p c a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q c' a') := by
   induction c using Corr.induction_on with
@@ -736,13 +736,13 @@ theorem corrMap_tensorE (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory)
 theorem corrMap_tensor (X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory)
     (c : Corr k X.obj.hom Y.obj.hom 0) (c' : Corr k X'.obj.hom Y'.obj.hom 0) {p q : ℤ}
     (a : W.grade X p) (a' : W.grade X' q) :
-    (corrMap hA hB hC (prod X X') (prod Y Y') (0 + 0) (p + q)
+    (corrMap hA hB hC (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (0 + 0) (p + q)
         (tensor k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k) 0 0
           c c')
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ p _ a.property)
               (W.pull_grade _ q _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (corrMap hA hB hC X Y 0 p c a) *
         W.pull (snd Y Y') (corrMap hA hB hC X' Y' 0 q c' a') :=
   corrMap_tensorE hA hB hC X X' Y Y' c c' a a'

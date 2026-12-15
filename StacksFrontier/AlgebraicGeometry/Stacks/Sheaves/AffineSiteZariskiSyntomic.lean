@@ -38,25 +38,27 @@ and `.inclusion_isSpecialCocontinuous_fppf` these are all five topologies of the
 * [Stacks Project, Tag 06VD](https://stacks.math.columbia.edu/tag/06VD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AffineCategory
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **Stacks 0H0B** for the Zariski topology: the inclusion of the affine subcategory into a
 category fibred in groupoids is special cocontinuous from the associated affine Zariski site to
 the associated Zariski site, and so induces an equivalence of the sheaf topoi. -/
 @[stacks 0H0B "the Zariski topology"]
-theorem inclusion_isSpecialCocontinuous_zariski (hp : p.IsFiberedInGroupoids) :
+theorem inclusion_isSpecialCocontinuous_zariski (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     IsSpecialCocontinuous
       (associatedAffineTopology B S hS p (BigAffineZariski.topology B.toBigZariskiSite S hS))
-      (p.inheritedTopology (BigZariskiOver.topology B.toBigZariskiSite S hS))
+      ((CategoryTheory.Functor.inheritedTopology p (BigZariskiOver.topology B.toBigZariskiSite S hS)))
       (inclusion B S hS p) :=
   inclusion_isSpecialCocontinuous B S hS p hp _ _
     (BigAffineZariski.inclusion_isSpecialCocontinuous B.toBigZariskiSite S hS).2
@@ -65,10 +67,10 @@ theorem inclusion_isSpecialCocontinuous_zariski (hp : p.IsFiberedInGroupoids) :
 category fibred in groupoids is special cocontinuous from the associated affine syntomic site to
 the associated syntomic site, and so induces an equivalence of the sheaf topoi. -/
 @[stacks 0H0B "the syntomic topology"]
-theorem inclusion_isSpecialCocontinuous_syntomic (hp : p.IsFiberedInGroupoids) :
+theorem inclusion_isSpecialCocontinuous_syntomic (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     IsSpecialCocontinuous
       (associatedAffineTopology B S hS p (BigAffineSyntomic.topology B.toBigSyntomicSite S hS))
-      (p.inheritedTopology (BigSyntomicOver.topology B.toBigSyntomicSite S hS))
+      ((CategoryTheory.Functor.inheritedTopology p (BigSyntomicOver.topology B.toBigSyntomicSite S hS)))
       (inclusion B S hS p) :=
   inclusion_isSpecialCocontinuous B S hS p hp _ _
     (BigAffineSyntomic.inclusion_isSpecialCocontinuous B.toBigSyntomicSite S hS).2
@@ -76,3 +78,4 @@ theorem inclusion_isSpecialCocontinuous_syntomic (hp : p.IsFiberedInGroupoids) :
 end AlgebraicGeometry.Stack.AffineCategory
 
 end
+end Stacks

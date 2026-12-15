@@ -19,7 +19,9 @@ and `ℓ` divides the order of `Λ`.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- **A finite local ring is killed by a power of a prime dividing its order.** -/
 theorem exists_prime_dvd_card_pow_natCast_eq_zero (Λ : Type*) [CommRing Λ] [Finite Λ]
@@ -37,3 +39,4 @@ theorem exists_prime_dvd_card_pow_natCast_eq_zero (Λ : Type*) [CommRing Λ] [Fi
   · rw [← Nat.cast_pow, hla, ringChar.Nat.cast_ringChar]
 
 end IsLocalRing
+end Stacks

@@ -70,19 +70,19 @@ noncomputable def zeroUnitAppSingle (F : C ⥤ D) [F.Additive] :
 /-- **A left exact functor is its own zeroth right derived functor**, as a natural isomorphism
 `F ≅ R ⁰F`. -/
 noncomputable def rightDerivedPlusZeroIso (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] :
-    F ≅ F.rightDerivedPlus 0 := by
+    F ≅ (CategoryTheory.Functor.rightDerivedPlus F 0) := by
   have hunit : IsIso (zeroUnitAppSingle F) := by
     have : ∀ X, IsIso ((zeroUnitAppSingle F).app X) :=
-      (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+      (CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
         F F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith).2.2.2 inferInstance
     exact NatIso.isIso_of_isIso_app _
   exact
-    (Functor.isoWhiskerRight (Functor.mapSingleFunctorCompQhIso F)
+    (Functor.isoWhiskerRight (CategoryTheory.Functor.mapSingleFunctorCompQhIso F)
       (DerivedCategory.Plus.homologyFunctor D 0) ≪≫
       Functor.isoWhiskerLeft F (DerivedCategory.singleFunctorCompHomologyFunctorIso D 0) ≪≫
       Functor.rightUnitor F).symm ≪≫
     asIso (zeroUnitAppSingle F) ≪≫
-    (Functor.isoWhiskerRight (Functor.singleFunctorPlusIsoCompQh 0)
+    (Functor.isoWhiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0)
       (F.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor D 0)).symm
 
 /-- **A vanishing criterion in degree one for a right derived functor.** If `A` is the kernel of
@@ -92,15 +92,15 @@ vanishes because it kills the image of `F(J)`. -/
 theorem isZero_rightDerivedPlus_one_of_epi_map_g (F : C ⥤ D) [F.Additive]
     [PreservesFiniteLimits F] {S : ShortComplex C} (hS : S.ShortExact)
     (hinj : Injective S.X₂) (hg : Epi (F.map S.g)) :
-    IsZero ((F.rightDerivedPlus 1).obj S.X₁) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus F 1)).obj S.X₁) := by
   let Δ := Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor F
     (Stacks.DerivedIndexing.derivedDeltaFunctorStructure F)
     (Stacks.DerivedIndexing.canonicalδ F) (fun _ _ ↦ rfl)
-  have hJ : IsZero ((F.rightDerivedPlus (1 : ℤ)).obj S.X₂) :=
-    Functor.isZero_rightDerivedPlus_obj_injective F 1 one_ne_zero S.X₂
+  have hJ : IsZero (((CategoryTheory.Functor.rightDerivedPlus F (1 : ℤ))).obj S.X₂) :=
+    CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective F 1 one_ne_zero S.X₂
   have h1 : (Δ.functor 1).map S.f = 0 := hJ.eq_of_tgt _ _
   have hepi : Epi (Δ.δ hS 0) := Δ.epi_δ_of_map_f_eq_zero hS 0 h1
-  have h0' : Epi ((F.rightDerivedPlus (0 : ℤ)).map S.g) := by
+  have h0' : Epi (((CategoryTheory.Functor.rightDerivedPlus F (0 : ℤ))).map S.g) := by
     rw [← NatIso.naturality_1 (rightDerivedPlusZeroIso F) S.g]
     infer_instance
   have h0 : Epi ((Δ.functor 0).map S.g) := h0'

@@ -61,6 +61,7 @@ coherent as a module over itself.
   finitely generated ideal is finitely presented.
 -/
 
+namespace Stacks
 @[expose] public section
 
 @[expose] public section
@@ -355,3 +356,4 @@ theorem isCoherentRing_iff_forall_fg_ideal_finitePresentation (R : Type*) [Ring 
   ⟨fun h => h.isCoherent.fg_submodule_finitePresentation, fun h => ⟨⟨inferInstance, h⟩⟩⟩
 
 end
+end Stacks

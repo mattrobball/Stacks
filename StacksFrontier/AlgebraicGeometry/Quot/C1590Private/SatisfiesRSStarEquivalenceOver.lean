@@ -30,15 +30,17 @@ It is used to move condition (RS*) of the stack of curves to its hom-shrunk mode
 * [Stacks Project, Tag 02XB](https://stacks.math.columbia.edu/tag/02XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v₁ w₁ v₂ w₂
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (RS*) transports along an equivalence over the site.** If `P` and `Q` are fibred
 in groupoids over the big fppf site of `S`, `P` satisfies (RS*) and `e` is an equivalence over the
@@ -47,7 +49,7 @@ universes. -/
 theorem satisfiesRSStar_of_equivalenceOver
     {X₁ : Type v₁} [Category.{w₁} X₁] {X₂ : Type v₂} [Category.{w₂} X₂]
     {P : X₁ ⥤ BigFppfOver B S hS} {Q : X₂ ⥤ BigFppfOver B S hS}
-    (hP : P.IsFiberedInGroupoids) (hQ : Q.IsFiberedInGroupoids)
+    (hP : (CategoryTheory.Functor.IsFiberedInGroupoids P)) (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q))
     (hRS : Deformation.Artin.SatisfiesRSStar B S hS P hP)
     (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS) P Q) :
     Deformation.Artin.SatisfiesRSStar B S hS Q hQ := by
@@ -56,7 +58,7 @@ theorem satisfiesRSStar_of_equivalenceOver
   dsimp only [Deformation.Artin.SatisfiesRSStar]
   intro U V W Z f g i j h hpb hsurj hker
   have hx := hRS U V W Z f g i j h hpb hsurj hker
-  have hF : Functor.IsFibredOneMorphism P Q e.hom.functor :=
+  have hF : CategoryTheory.Functor.IsFibredOneMorphism P Q e.hom.functor :=
     hQ.isFibredOneMorphism e.hom.w
   let ι := BigAffineFppf.inclusion B S hS
   have := Deformation.Artin.isEquivalence_fiberMap_of_equivalenceOver e
@@ -65,14 +67,15 @@ theorem satisfiesRSStar_of_equivalenceOver
     exact CategoryTheory.induced_isEquivalence_of_isEquivalence _ _ _ _ _
   have hh : ι.map f ≫ ι.map i = ι.map g ≫ ι.map j := by
     simpa only [Functor.map_comp] using congrArg ι.map h
-  have : (Functor.fiberMap P Q e.hom.functor hF.comp_eq (ι.obj Z) ⋙
-      Deformation.Artin.fiberSquareComparison Q (Functor.chosenPullbacks Q)
+  have : (CategoryTheory.Functor.fiberMap P Q e.hom.functor hF.comp_eq (ι.obj Z) ⋙
+      Deformation.Artin.fiberSquareComparison Q (CategoryTheory.Functor.chosenPullbacks Q)
         (ι.map f) (ι.map g) (ι.map i) (ι.map j) hh).IsEquivalence :=
     Functor.isEquivalence_of_iso
       (Deformation.Artin.fiberSquareComparison_map hF (ι.map f) (ι.map g) (ι.map i) (ι.map j) hh)
   exact Functor.isEquivalence_of_comp_left
-    (Functor.fiberMap P Q e.hom.functor hF.comp_eq (ι.obj Z)) _
+    (CategoryTheory.Functor.fiberMap P Q e.hom.functor hF.comp_eq (ι.obj Z)) _
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

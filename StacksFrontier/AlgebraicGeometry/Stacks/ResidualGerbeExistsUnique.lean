@@ -136,15 +136,17 @@ Both halves follow the source.
 * [Stacks Project, Tag 06MU](https://stacks.math.columbia.edu/tag/06MU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Conditions (1) and (2) -/
 
@@ -233,19 +235,19 @@ theorem exists_isResidualGerbeAt_of_isMonomorphism_of_substack
   let i := fullSubcategoryInclusion 𝒵 P hPalg
   obtain ⟨hffull, hffaith⟩ :=
     AlgebraicStacks.full_and_faithful_homFunctor_of_isMonomorphism B S hS f hf
-  have hifull : (CatFiberedInGroupoids.homFunctor i.hom).Full :=
+  have hifull : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full :=
     full_fullSubcategoryInclusion 𝒵 P hPalg
-  have hifaith : (CatFiberedInGroupoids.homFunctor i.hom).Faithful :=
+  have hifaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful :=
     faithful_fullSubcategoryInclusion 𝒵 P hPalg
   have hover : ∀ y, AlgebraicStacks.pointsMap B S hS (i ≫ f) y = x := fun y =>
     (congrFun (AlgebraicStacks.pointsMap_comp B S hS i f) y).trans (hz _)
   obtain ⟨y⟩ := (isReducedLocallyNoetherianWithUniquePoint_of_locallyOfFinitePresentation
     B S hS _ hcov).1.2.1
   obtain ⟨Q, -, hQ, -⟩ := exists_isResidualGerbeAt_of_full_of_faithful B S hS 𝒳 _ (i ≫ f)
-    (Functor.Full.comp (CatFiberedInGroupoids.homFunctor i.hom)
-      (CatFiberedInGroupoids.homFunctor f.hom))
-    (Functor.Faithful.comp (CatFiberedInGroupoids.homFunctor i.hom)
-      (CatFiberedInGroupoids.homFunctor f.hom)) hcov x
+    (Functor.Full.comp (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+    (Functor.Faithful.comp (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)) hcov x
     (Set.eq_singleton_iff_unique_mem.2 ⟨⟨y, hover y⟩, fun _ ⟨y', h⟩ => h.symm.trans (hover y')⟩)
   exact ⟨Q, hQ⟩
 
@@ -300,3 +302,4 @@ theorem tfae_hasSingletonPointMonomorphism_and_existsUnique_isResidualGerbeAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

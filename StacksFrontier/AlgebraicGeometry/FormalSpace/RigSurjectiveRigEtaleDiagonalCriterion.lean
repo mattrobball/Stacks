@@ -64,15 +64,17 @@ category of sheaves of sets are strict, and the formal spectrum of `R'` is not i
 * [Stacks Project, Tag 0GDA](https://stacks.math.columbia.edu/tag/0GDA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GDA**, the substantial direction. Let `f : X ⟶ Y` be a morphism of locally
 Noetherian formal algebraic spaces over `S`, locally of finite type, whose relative diagonal
@@ -105,14 +107,14 @@ theorem factorsAdicCompleteDvrPoints_of_isRigSurjective_of_diagonal
     IsLocallyOfFiniteType.of_isPullback B S hS sq hft
   have hSpfR : IsLocallyNoetherian B S hS (formalSpectrum D) :=
     isLocallyNoetherian_formalSpectrum_of_isAdicComplete B S hS hRadic hRcomplete D
-  have hW : IsLocallyNoetherian B S hS (pullback pt f) :=
+  have hW : IsLocallyNoetherian B S hS (Limits.pullback pt f) :=
     isLocallyNoetherian_of_isPullback' B S hS sq hX.1 hY.1 hSpfR hft
   -- `X ×_Y X` and `W ×_{Spf R} W` are locally Noetherian by Stacks 0AQ8.
   have hfstff : IsLocallyOfFiniteType B S hS (pullback.fst f f) :=
     IsLocallyOfFiniteType.of_isPullback B S hS (IsPullback.of_hasPullback f f) hft
-  have hXX : IsLocallyNoetherian B S hS (pullback f f) :=
+  have hXX : IsLocallyNoetherian B S hS (Limits.pullback f f) :=
     isLocallyNoetherian_of_isPullback' B S hS (IsPullback.of_hasPullback f f) hX.1 hY.1 hX hft
-  have hWW : IsLocallyNoetherian B S hS (pullback (pullback.fst pt f) (pullback.fst pt f)) :=
+  have hWW : IsLocallyNoetherian B S hS (Limits.pullback (pullback.fst pt f) (pullback.fst pt f)) :=
     isLocallyNoetherian_of_isPullback' B S hS (isPullback_selfPullbackMap sq).flip hXX.1 hY.1
       hSpfR
       (IsLocallyOfFiniteType.comp B S hS _ _ hfstff hft)
@@ -173,3 +175,4 @@ theorem isRigSurjective_iff_factorsAdicCompleteDvrPoints_of_rigEtale_diagonal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

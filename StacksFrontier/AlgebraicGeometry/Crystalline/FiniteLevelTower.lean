@@ -130,6 +130,7 @@ library; `Plus.ι` is fully faithful and triangulated, so no information is lost
 * [Stacks Project, Tag 00WW](https://stacks.math.columbia.edu/tag/00WW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -139,7 +140,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe t v w w' u
 
@@ -585,3 +586,4 @@ theorem exists_isDerivedLimit_derivedCategory_addCommGrpCat
 end Crystalline
 
 end
+end Stacks

@@ -55,7 +55,7 @@ namespace Stacks.LocalCohomology
 
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 private lemma ringDepth_eq_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B]
     [IsLocalRing A] [IsLocalRing B] (e : A ≃+* B) : ringDepth A = ringDepth B := by

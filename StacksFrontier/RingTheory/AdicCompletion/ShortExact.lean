@@ -470,7 +470,7 @@ add_to_ega "0 7.3.3" "partial" AdicCompletion.ofTensorProduct_surjective_of_fini
 /-- **Stacks 0315 (3).** If `0 → K → P → M → 0` is a short exact sequence of
 `R`-modules and `M` is flat over `R`, then its `I`-adic completion is again short exact. -/
 @[stacks 0315 "(3)"]
-public theorem map_shortExact_of_flat {R : Type u} [CommRing R]
+public theorem _root_.Stacks.AdicCompletion.map_shortExact_of_flat {R : Type u} [CommRing R]
     (I : Ideal R) {K : Type v} {P : Type w} {M : Type t} [AddCommGroup K] [Module R K]
     [AddCommGroup P] [Module R P] [AddCommGroup M] [Module R M] [Module.Flat R M]
     {f : K →ₗ[R] P} {g : P →ₗ[R] M} (hf : Function.Injective f)
@@ -568,7 +568,7 @@ surjective and `Function.Exact f g`. If `M` is flat over `R` and `M/IM` is a pro
 exact: `map I f` is injective, `map I f` and `map I g` are exact, and `map I g` has an
 `R^∧`-linear right inverse. -/
 @[stacks 05D3, ega "0 7.3.1" "special case"]
-public theorem map_splitExact_of_projective_quotient_smul_top {R : Type u} [CommRing R]
+public theorem _root_.Stacks.AdicCompletion.map_splitExact_of_projective_quotient_smul_top {R : Type u} [CommRing R]
     (I : Ideal R) {K : Type v} {P : Type w} {M : Type t} [AddCommGroup K] [Module R K]
     [AddCommGroup P] [Module R P] [AddCommGroup M] [Module R M] [Module.Flat R M]
     {f : K →ₗ[R] P} {g : P →ₗ[R] M} (hf : Function.Injective f) (hfg : Function.Exact f g)
@@ -650,7 +650,7 @@ only two forms this proof needs.
 
 namespace Stacks.AdicCompletion.PowerTorsionQuotient
 
-open _root_.AdicCompletion
+open _root_.AdicCompletion _root_.Stacks.AdicCompletion
 
 section
 
@@ -902,7 +902,7 @@ short exact sequence of `R`-modules such that `Q` is annihilated by the power `I
 @[stacks 0BNG "The third term is written `Q^∧`, and the conjunct `IsAdicComplete I Q` identifies \
 it with the source's `Q`. No Noetherian or finiteness hypothesis, unlike `map_injective` and \
 `map_exact`."]
-public theorem map_shortExact_and_isAdicComplete_of_pow_smul_top_eq_bot
+public theorem _root_.Stacks.AdicCompletion.map_shortExact_and_isAdicComplete_of_pow_smul_top_eq_bot
     {R : Type*} [CommRing R] (I : Ideal R) {M : Type*} [AddCommGroup M] [Module R M]
     {N : Type*} [AddCommGroup N] [Module R N] {Q : Type*} [AddCommGroup Q] [Module R Q]
     {f : M →ₗ[R] N} {g : N →ₗ[R] Q} (hf : Function.Injective f)

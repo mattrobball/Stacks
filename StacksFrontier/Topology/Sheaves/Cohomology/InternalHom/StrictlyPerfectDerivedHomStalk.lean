@@ -210,14 +210,14 @@ statement is transported across the conjugation: `derivedHomULiftIso` moves the 
 hypotheses on `P` are carried to `ULift A` by
 `CochainComplex.isStrictlyLE_mapHomologicalComplex_obj_iff` and by restriction of scalars along
 a ring isomorphism being an equivalence, hence preserving projective objects. -/
-def projectiveHomModelIsoOverRing
+def _root_.Stacks.StacksDraft.DerivedHom.projectiveHomModelIsoOverRing
     (P L : CochainComplex (ModuleCat.{u} A) ℤ) (d : ℤ)
     [P.IsStrictlyLE d] [∀ i, Projective (P.X i)] :
-    (derivedHomAdjunctionOverRing.{u, 0, u + 1} A).hom.obj
+    (Stacks.StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, 0, u + 1} A).hom.obj
         (Opposite.op (DerivedCategory.Q.obj P), DerivedCategory.Q.obj L) ≅
-      DerivedCategory.Q.obj (CochainComplex.HomComplexR A P L) := by
-  let m := uliftModuleEquivalence.{u, u, 0} A
-  let e := derivedScalarEquivalence.{u, 0, u + 1} A
+      DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR A P L) := by
+  let m := Stacks.StacksDraft.DerivedHom.uliftModuleEquivalence.{u, u, 0} A
+  let e := Stacks.StacksDraft.DerivedHom.derivedScalarEquivalence.{u, 0, u + 1} A
   let mc := m.mapHomologicalComplex (ComplexShape.up ℤ)
   let P' := mc.inverse.obj P
   let L' := mc.inverse.obj L
@@ -231,13 +231,13 @@ def projectiveHomModelIsoOverRing
   let bL : e.functor.obj (DerivedCategory.Q.obj L') ≅ DerivedCategory.Q.obj L :=
     m.functor.mapDerivedCategoryFactors.app L' ≪≫
       DerivedCategory.Q.mapIso (mc.counitIso.app L)
-  exact (derivedHomAdjunctionOverRing.{u, 0, u + 1} A).hom.mapIso (bP.op.prod bL.symm) ≪≫
-    (derivedHomULiftIso.{u, 0, u + 1} A).app
+  exact (Stacks.StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, 0, u + 1} A).hom.mapIso (bP.op.prod bL.symm) ≪≫
+    (Stacks.StacksDraft.DerivedHom.derivedHomULiftIso.{u, 0, u + 1} A).app
         (Opposite.op (DerivedCategory.Q.obj P'), DerivedCategory.Q.obj L') ≪≫
-    e.functor.mapIso ((projectiveHomComparison (R := ULift.{0} A)).iso P' L' d) ≪≫
+    e.functor.mapIso ((Stacks.StacksDraft.DerivedHom.projectiveHomComparison (R := ULift.{0} A)).iso P' L' d) ≪≫
     m.functor.mapDerivedCategoryFactors.app
-      (CochainComplex.HomComplexR (ULift.{0} A) P' L') ≪≫
-    DerivedCategory.Q.mapIso (StacksDraft.ScalarTransport.homComplexRelabelIso
+      (Stacks.CochainComplex.HomComplexR (ULift.{0} A) P' L') ≪≫
+    DerivedCategory.Q.mapIso (Stacks.StacksDraft.ScalarTransport.homComplexRelabelIso
       (ULift.ringEquiv : ULift.{0} A ≃+* A) P' L')
 
 end ProjectiveBridge
@@ -254,7 +254,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
     AddCommGrpCat.{u}]
   (E F : CochainComplex (StructureSheafModules Rc) ℤ)
   (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
-  (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
+  (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
   (x : X)
 
 /-! ### The stalk comparison as a map of complexes of modules -/
@@ -264,7 +264,7 @@ the internal Hom complex in the sense of
 `StacksFrontier.Topology.Sheaves.Cohomology.InternalHom.Defs`. This is the realization every
 statement below is taken at, and the one `sheafHomComplexStalkChainMap` is defined from. -/
 abbrev homComplex : SheafHomComplex Rc E F :=
-  ofSite Rc E F (RingedSite.sheafHomComplex (ringedSite Rc) E F)
+  ofSite Rc E F (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F)
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -282,7 +282,7 @@ under the canonical map of Stacks 01CP at the `q`-th term of the stalk map of th
 projection, and both of those are linear. Invertibility of Stacks 01CP is not needed to see that
 the comparison is linear, only to see that it is bijective. -/
 lemma homComplexStalkCochainMap_smul (n : ℤ) (r : ringStalk Rc x)
-    (t : modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) :
+    (t : modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x) :
     SheafHomStalk.homComplexStalkCochainMap (homComplex Rc E F) n x (r • t) =
       r • SheafHomStalk.homComplexStalkCochainMap (homComplex Rc E F) n x t := by
   refine SheafHomStalk.cochain_ext_neg fun q => ?_
@@ -299,7 +299,7 @@ lemma homComplexStalkCochainMap_smul (n : ℤ) (r : ringStalk Rc x)
     (homComplexStalkCochainMap_v_canonical Rc E F n x q t)).symm
   exact congrArg ModuleCat.ofHom
     ((congrArg (sheafHomStalkLinearMap (internalHomSheafHom Rc (E.X (-q)) (F.X (n - q))) x)
-        (map_smul (modStalkMap (RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x)
+        (map_smul (modStalkMap (AlgebraicGeometry.RingedSite.homDegreeProjection (ringedSite Rc) E F n q) x)
           r t)).trans
       (map_smul (sheafHomStalkLinearMap (internalHomSheafHom Rc (E.X (-q)) (F.X (n - q))) x) r _))
 
@@ -309,7 +309,7 @@ degree-`n` term of the `O_{X,x}`-linear Hom complex `CochainComplex.HomComplexR`
 the same cochain groups as those of `CochainComplex.HomComplex` with their module structure
 recorded. No hypothesis on `E` or `F`. -/
 def stalkCochainMap (n : ℤ) :
-    (modStalkComplex (RingedSite.sheafHomComplex (ringedSite Rc) E F).obj x).X n ⟶
+    (modStalkComplex (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj x).X n ⟶
       (CochainComplex.HomComplexR (ringStalk Rc x) (modStalkComplex E x)
         (modStalkComplex F x)).X n :=
   ModuleCat.ofHom
@@ -322,7 +322,7 @@ maps commute with the differentials is already known of the underlying maps of a
 it is the `comm` field of `sheafHomComplexStalkChainMap` — and the forgetful functor to abelian
 groups is faithful, so the same equation holds here. No hypothesis on `E` or `F`. -/
 def stalkHomComplexChainMap :
-    modStalkComplex (RingedSite.sheafHomComplex (ringedSite Rc) E F).obj x ⟶
+    modStalkComplex (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj x ⟶
       CochainComplex.HomComplexR (ringStalk Rc x) (modStalkComplex E x)
         (modStalkComplex F x) where
   f n := stalkCochainMap Rc E F x n
@@ -347,7 +347,7 @@ strictly perfect only near `x`. -/
 def stalkHomComplexIso
     (h01 : ∀ i j : ℤ, Function.Bijective
       (sheafHomStalkLinearMap (internalHomSheafHom Rc (E.X i) (F.X j)) x)) :
-    modStalkComplex (RingedSite.sheafHomComplex (ringedSite Rc) E F).obj x ≅
+    modStalkComplex (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj x ≅
       CochainComplex.HomComplexR (ringStalk Rc x) (modStalkComplex E x)
         (modStalkComplex F x) := by
   haveI : ∀ n : ℤ, IsIso ((stalkHomComplexChainMap Rc E F x).f n) := fun n =>
@@ -428,10 +428,10 @@ complex, and `StacksDraft.ScalarTransport.homComplexRCongr` puts the two argumen
 def stalkHomComplexIsoOverStalkRing
     (h01 : ∀ i j : ℤ, Function.Bijective
       (sheafHomStalkLinearMap (internalHomSheafHom Rc (E.X i) (F.X j)) x)) :
-    stalkComplex Rc x (RingedSite.sheafHomComplex (ringedSite Rc) E F).obj ≅
+    stalkComplex Rc x (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj ≅
       CochainComplex.HomComplexR (stalkRing Rc x) (stalkComplex Rc x E)
         (stalkComplex Rc x F) :=
-  (stalkComplexRelabelIso Rc x (RingedSite.sheafHomComplex (ringedSite Rc) E F).obj).symm ≪≫
+  (stalkComplexRelabelIso Rc x (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj).symm ≪≫
     (StacksDraft.ScalarTransport.relabelComplex
         (SemilinearStalk.commStalkRingEquiv Rc.obj x).symm).mapIso
       (stalkHomComplexIso Rc E F hE x h01) ≪≫
@@ -469,7 +469,7 @@ an iterated binary biproduct, so this is an induction on `r`: the stalk functor 
 it carries the zero object to a zero object and a binary biproduct to a binary biproduct. -/
 lemma projective_stalk_unitPower (r : ℕ) :
     Projective ((AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheaf Rc) x).obj
-      (RingedSite.unitPower (ringedSite Rc) r)) := by
+      (AlgebraicGeometry.RingedSite.unitPower (ringedSite Rc) r)) := by
   have := AlgebraicGeometry.SheafOfModules.stalkFunctor_additive (structureSheaf Rc) x
   have := Limits.preservesBinaryBiproducts_of_preservesBinaryCoproducts
     (AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheaf Rc) x)
@@ -486,17 +486,17 @@ lemma projective_stalk_unitPower (r : ℕ) :
     -- comparison needs are therefore supplied by term, from the classes that quantify over all
     -- pairs of objects.
     have : HasBinaryBiproduct (C := SheafOfModules.{u} (structureSheaf Rc))
-        (RingedSite.unitPower (ringedSite Rc) r)
+        (AlgebraicGeometry.RingedSite.unitPower (ringedSite Rc) r)
         (_root_.SheafOfModules.unit (structureSheaf Rc)) :=
       HasBinaryBiproducts.has_binary_biproduct _ _
     have : PreservesBinaryBiproduct (C := SheafOfModules.{u} (structureSheaf Rc))
-        (RingedSite.unitPower (ringedSite Rc) r)
+        (AlgebraicGeometry.RingedSite.unitPower (ringedSite Rc) r)
         (_root_.SheafOfModules.unit (structureSheaf Rc))
         (AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheaf Rc) x) :=
       PreservesBinaryBiproducts.preserves
     exact Projective.of_iso
       (Functor.mapBiprod (AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheaf Rc) x)
-        (RingedSite.unitPower (ringedSite Rc) r)
+        (AlgebraicGeometry.RingedSite.unitPower (ringedSite Rc) r)
         (_root_.SheafOfModules.unit (structureSheaf Rc))).symm inferInstance
 
 omit [∀ T : Opens X, HasSheafify ((Opens.grothendieckTopology X).over T) AddCommGrpCat.{u}]
@@ -506,7 +506,7 @@ omit [∀ T : Opens X, HasSheafify ((Opens.grothendieckTopology X).over T) AddCo
 carries a retraction to a retraction, so the stalk of `M` is a retract of the stalk of
 `O_X^{⊕r}`, which is projective by `projective_stalk_unitPower`. -/
 lemma projective_stalk_of_isFiniteFreeSummand {M : StructureSheafModules Rc}
-    (hM : RingedSite.IsFiniteFreeSummand (ringedSite Rc) M) :
+    (hM : AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) M) :
     Projective ((AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheaf Rc) x).obj M) := by
   obtain ⟨r, ⟨ρ⟩⟩ := hM
   have := projective_stalk_unitPower Rc x r
@@ -599,9 +599,9 @@ section FromSummandOver
 of the structure sheaf. -/
 def freeIsoUnitPower (r : ℕ) :
     _root_.SheafOfModules.free (R := structureSheaf Rc) (ULift.{u} (Fin r)) ≅
-      RingedSite.unitPower (ringedSite Rc) r :=
-  RingedSite.InvertibleDerived.freeIsoBiproductFin (structureSheaf Rc) r ≪≫
-    (RingedSite.unitPowerIsoBiproduct (ringedSite Rc) r).symm
+      AlgebraicGeometry.RingedSite.unitPower (ringedSite Rc) r :=
+  AlgebraicGeometry.RingedSite.InvertibleDerived.freeIsoBiproductFin (structureSheaf Rc) r ≪≫
+    (AlgebraicGeometry.RingedSite.unitPowerIsoBiproduct (ringedSite Rc) r).symm
 
 omit [∀ T : Opens X, HasSheafify ((Opens.grothendieckTopology X).over T) AddCommGrpCat.{u}]
     [∀ T : Opens X, ((Opens.grothendieckTopology X).over T).WEqualsLocallyBijective
@@ -746,10 +746,10 @@ def derivedStalkDerivedSheafHomIsoNearPoint (V : Opens X) (hxV : x ∈ V)
   -- that spelling: searched for, they are goals mentioning `F` across the two presentations of
   -- the ring sheaf, which instance search does not cross.
   let I : CochainComplex (StructureSheafModules Rc) ℤ :=
-    (RingedSite.kInjectiveResolution (ringedSite Rc)).obj F
+    (AlgebraicGeometry.RingedSite.kInjectiveResolution (ringedSite Rc)).obj F
   haveI : I.IsKInjective :=
     Stacks.Injectives.kInjectiveResolutionFunctor_obj_isKInjective _ F
-  let ι : F ⟶ I := (RingedSite.kInjectiveAugmentation (ringedSite Rc)).app F
+  let ι : F ⟶ I := (AlgebraicGeometry.RingedSite.kInjectiveAugmentation (ringedSite Rc)).app F
   haveI : IsIso (DerivedCategory.Q.map ι) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ ι).2
       (Stacks.Injectives.kInjectiveResolutionInclusion_quasiIso _ F)
@@ -761,7 +761,7 @@ def derivedStalkDerivedSheafHomIsoNearPoint (V : Opens X) (hxV : x ∈ V)
           (asIso (DerivedCategory.Q.map ι)) ≪≫
         derivedSheafHomComparison Rc E I) ≪≫
     (AlgebraicGeometry.SheafOfModules.derivedStalkFunctorFactors (structureSheaf Rc) x).app
-      (RingedSite.sheafHomComplex (ringedSite Rc) E I).obj ≪≫
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E I).obj ≪≫
     DerivedCategory.Q.mapIso (stalkHomComplexIsoOverStalkRing Rc E I hE x h01) ≪≫
     (StacksDraft.DerivedHom.projectiveHomModelIsoOverRing.{u} (stalkRing Rc x)
       (stalkComplex Rc x E) (stalkComplex Rc x I) (stalkBound Rc E hE)).symm ≪≫
@@ -811,7 +811,7 @@ def derivedStalkDerivedSheafHomIso :
   exact (AlgebraicGeometry.SheafOfModules.derivedStalkFunctor (structureSheaf Rc) x).mapIso
       (asIso (strictlyPerfectHomComparison Rc E F)).symm ≪≫
     (AlgebraicGeometry.SheafOfModules.derivedStalkFunctorFactors (structureSheaf Rc) x).app
-      (RingedSite.sheafHomComplex (ringedSite Rc) E F).obj ≪≫
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj ≪≫
     DerivedCategory.Q.mapIso (stalkHomComplexIsoOverStalkRing Rc E F hE x h01) ≪≫
     (StacksDraft.DerivedHom.projectiveHomModelIsoOverRing.{u} (stalkRing Rc x)
       (stalkComplex Rc x E) (stalkComplex Rc x F) (stalkBound Rc E hE)).symm ≪≫

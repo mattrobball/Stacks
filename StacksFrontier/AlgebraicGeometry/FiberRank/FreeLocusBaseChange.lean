@@ -62,15 +62,17 @@ local ring with trivial maximal ideal is its closed point, the local ring of tha
 * [Stacks Project, Tag 05VJ](https://stacks.math.columbia.edu/tag/05VJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The set of points of `X` at which a sheaf of `𝒪_X`-modules is free of finite rank on an open
 neighbourhood. -/
@@ -204,7 +206,7 @@ public theorem freeLocus_pullback {X S S' : Scheme.{u}} (f : X ⟶ S)
       (R := structureSheafRing X.toRingedSpace) F := ‹F.IsFinitePresentation›
   have hqcRS : _root_.SheafOfModules.IsQuasicoherent
       (R := structureSheafRing X.toRingedSpace) F :=
-    _root_.isQuasicoherent_of_isFinitePresentation F
+    isQuasicoherent_of_isFinitePresentation F
   have : LocallyOfFinitePresentation ((𝟙 X : X ⟶ X) ≫ f) := by rw [hid]; infer_instance
   have hfpP : ((Scheme.Modules.pullback (pullback.fst f g)).obj F).IsFinitePresentation :=
     Stacks.SheafOfModules.modulePullback_isFinitePresentation
@@ -223,3 +225,4 @@ end AlgebraicGeometry.Scheme.Modules
 end
 
 end
+end Stacks

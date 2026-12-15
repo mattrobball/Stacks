@@ -67,13 +67,15 @@ strictly henselian local rings. Two transports bring it to schemes.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v v₁ v₂ u₁ u₂ w
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 /-- A natural transformation `η : Φ ⟶ Ψ` between functors which preserve limits of shape `J`
 is an isomorphism at the limit of a diagram `K : J ⥤ C` as soon as it is an isomorphism at each
@@ -141,8 +143,9 @@ theorem preservesFiniteLimits_pullback_of_eq_topology
 end CategoryTheory.SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The small étale inverse image along a flat morphism of the big fppf category over `S` is
 left exact.** For `g : T' ⟶ T` whose underlying morphism of schemes is flat, pullback of
@@ -160,7 +163,7 @@ Equivalences of categories preserve limits. -/
 @[sga "4 IV 13.7" "special case"]
 theorem preservesFiniteLimits_pullback_representedSchemeStructureMapRing
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
-    (hg : Flat ((BigFppfOver.toScheme B S hS).map g)) :
+    (hg : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g)) :
     PreservesFiniteLimits
       (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g)) := by
   have h₁ : PreservesFiniteLimits (modulePullback B S hS (representedSpaceMap B S hS g)) :=
@@ -186,6 +189,7 @@ theorem preservesFiniteLimits_pullback_representedSchemeStructureMapRing
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The big fppf site at the cutoff of a big étale site `E`, with no initially prescribed schemes
 or coverings. Its underlying category of schemes is the underlying category of `E` on the nose. -/
@@ -220,7 +224,7 @@ morphism `a` read as a morphism over `Y`. The two étale sites differ only in ho
 topologies are written, and those agree by
 `AlgebraicGeometry.SmallEtale.topology_associatedBigEtaleSite_ofCutoff`. -/
 theorem preservesFiniteLimits_pullback_smallEtaleStructureMapRing (E : BigEtaleSite.{u})
-    {X Y : E.Scheme} (a : X ⟶ Y) (ha : Flat (E.inclusion.map a)) :
+    {X Y : E.Scheme} (a : X ⟶ Y) (ha : AlgebraicGeometry.Flat (E.inclusion.map a)) :
     PreservesFiniteLimits (SheafOfModules.pullback.{u} (smallEtaleStructureMapRing E a)) := by
   let B : BigFppfSite.{u} := fppfSiteAtCutoff E
   let T : BigFppfOver B Y.obj Y.property := Over.mk (𝟙 (B.obj Y.property))
@@ -233,7 +237,7 @@ theorem preservesFiniteLimits_pullback_smallEtaleStructureMapRing (E : BigEtaleS
   have hK : Space.representedSchemeSmallEtaleTopology B Y.obj Y.property T' =
       SmallEtale.topology E X.obj X.property :=
     topology_associatedBigEtaleSite_ofCutoff E X
-  exact SheafOfModules.preservesFiniteLimits_pullback_of_eq_topology.{u} hJ hK
+  exact CategoryTheory.SheafOfModules.preservesFiniteLimits_pullback_of_eq_topology.{u} hJ hK
     (F := Space.representedSchemeBaseChange B Y.obj Y.property g)
     (F' := smallEtaleBaseChange E a)
     (hFc := Space.isContinuous_representedSchemeBaseChange B Y.obj Y.property g)
@@ -249,3 +253,4 @@ theorem preservesFiniteLimits_pullback_smallEtaleStructureMapRing (E : BigEtaleS
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

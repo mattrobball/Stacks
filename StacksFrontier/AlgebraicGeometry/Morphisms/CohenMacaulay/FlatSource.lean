@@ -45,24 +45,26 @@ result for `f.IsCohenMacaulay hf` directly.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0C0X.** A flat morphism of locally Noetherian schemes whose source is
 Cohen–Macaulay is a Cohen–Macaulay morphism. -/
 @[stacks 0C0X "the morphism is Cohen-Macaulay"]
-public theorem isCohenMacaulay_of_isCohenMacaulay_source {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Flat f]
+public theorem isCohenMacaulay_of_isCohenMacaulay_source {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.Flat f]
     (hX : IsCohenMacaulay X) :
-    f.IsCohenMacaulay (isLocallyNoetherian_fiber f) := by
+    (Scheme.Hom.IsCohenMacaulay f (Root.AlgebraicGeometry.isLocallyNoetherian_fiber f)) := by
   intro x
-  have := isLocallyNoetherian_fiber f (f x)
+  have := Root.AlgebraicGeometry.isLocallyNoetherian_fiber f (f x)
   change IsFlatAt f.toLRSHom.toShHom x ∧
     IsCohenMacaulayLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
-  refine ⟨(Flat.iff_flat_stalkMap f).mp inferInstance x, ?_⟩
+  refine ⟨(AlgebraicGeometry.Flat.iff_flat_stalkMap f).mp inferInstance x, ?_⟩
   let A := Y.presheaf.stalk (f x)
   let B := X.presheaf.stalk x
   let I : Ideal B := Ideal.map (f.stalkMap x).hom (IsLocalRing.maximalIdeal A)
@@ -73,7 +75,7 @@ public theorem isCohenMacaulay_of_isCohenMacaulay_source {X Y : Scheme.{u}}
   have : IsLocalHom (algebraMap A B) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
-  let : Module.Flat A B := Flat.stalkMap f x
+  let : Module.Flat A B := AlgebraicGeometry.Flat.stalkMap f x
   have hBmax : Module.IsMaximalCohenMacaulay B B :=
     (isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay B).mp
       (isCohenMacaulayLocalRing_stalk X hX x)
@@ -96,8 +98,8 @@ public theorem isCohenMacaulay_of_isCohenMacaulay_source {X Y : Scheme.{u}}
 is Cohen–Macaulay, the local ring of the target at the image of any point of the source is
 Cohen–Macaulay. -/
 @[stacks 0C0X "the target local rings are Cohen-Macaulay", ega "IV 7.5.3" "(iii), special case"]
-public theorem isCohenMacaulayLocalRing_targetStalk_of_isCohenMacaulay_source {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Flat f]
+public theorem isCohenMacaulayLocalRing_targetStalk_of_isCohenMacaulay_source {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.Flat f]
     (hX : IsCohenMacaulay X) (x : X) :
     IsCohenMacaulayLocalRing (Y.presheaf.stalk (f x)) := by
   let A := Y.presheaf.stalk (f x)
@@ -106,10 +108,11 @@ public theorem isCohenMacaulayLocalRing_targetStalk_of_isCohenMacaulay_source {X
   have : IsLocalHom (algebraMap A B) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
-  let : Module.Flat A B := Flat.stalkMap f x
+  let : Module.Flat A B := AlgebraicGeometry.Flat.stalkMap f x
   exact (isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay A).mpr
     (((Module.isMaximalCohenMacaulay_self_iff_of_flat A B).mp
       ((isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay B).mp
         (isCohenMacaulayLocalRing_stalk X hX x))).1)
 
 end AlgebraicGeometry
+end Stacks

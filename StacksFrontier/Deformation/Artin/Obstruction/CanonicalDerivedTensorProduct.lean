@@ -37,10 +37,11 @@ hold on the nose.
 * [Stacks Project, Section 47.9](https://stacks.math.columbia.edu/tag/0A6P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open CategoryTheory.Functor MonoidalCategory HomologicalComplex
+open AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Functor MonoidalCategory _root_.HomologicalComplex
 open CochainComplex.DerivedTensor StacksDraft.TorAmplitude
 
 namespace Deformation.Artin
@@ -73,7 +74,7 @@ private def functorMapIso {C D : Type*} [Category C] [Category D] (F : C ⥤ D) 
 private lemma functorMapIso_hom {C D : Type*} [Category C] [Category D] (F : C ⥤ D) {X Y : C}
     (i : X ≅ Y) : (functorMapIso F i).hom = F.map i.hom := rfl
 
-private lemma tensorRight_inverts (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+private lemma tensorRight_inverts (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     (HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ)).IsInvertedBy
       (tensorRight P ⋙ DerivedCategory.Q) := by
   intro X Y f hf
@@ -82,14 +83,14 @@ private lemma tensorRight_inverts (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP
   have := h
   exact inferInstanceAs (IsIso (DerivedCategory.Q.map ((tensorRight P).map f)))
 private noncomputable abbrev liftedTensor (P : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hP : P.KFlat) : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} A) :=
+    (hP : (Stacks.CochainComplex.KFlat P)) : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} A) :=
   Localization.lift (tensorRight P ⋙ DerivedCategory.Q) (tensorRight_inverts P hP) DerivedCategory.Q
 private noncomputable def liftedTensorFactors (P : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hP : P.KFlat) : DerivedCategory.Q ⋙ liftedTensor P hP ≅ tensorRight P ⋙ DerivedCategory.Q :=
+    (hP : (Stacks.CochainComplex.KFlat P)) : DerivedCategory.Q ⋙ liftedTensor P hP ≅ tensorRight P ⋙ DerivedCategory.Q :=
   Localization.fac _ (tensorRight_inverts P hP) DerivedCategory.Q
 /-- `Z` is K-flat, stated about `homotopyAs Z.obj` rather than about the raw projection. -/
 private lemma homotopyAs_kFlat (Z : (kFlatHomotopyObjects A).FullSubcategory) :
-    (homotopyAs Z.obj).KFlat := Z.property
+    Stacks.CochainComplex.KFlat.{u, u} (homotopyAs Z.obj) := Z.property
 
 /-- The derived object of a K-flat object of the homotopy category, compared with the
 derived object of its underlying complex. The content is
@@ -118,7 +119,7 @@ private lemma kFlatQIso_inv_naturality {Z Z' : (kFlatHomotopyObjects A).FullSubc
 
 private noncomputable def tensorFlatComparison
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     kFlatHomotopyQ A ⋙ T.tensor.flip.obj (DerivedCategory.Q.obj P) ≅
       kFlatHomotopyQ A ⋙ liftedTensor P hP := by
   refine NatIso.ofComponents (fun X =>
@@ -158,7 +159,7 @@ private noncomputable def tensorFlatComparison
   simp only [Category.assoc]
   rw [← Functor.map_comp, ← Functor.map_comp, kFlatQIso_inv_naturality f g hg]
 private noncomputable def tensorFlatIso (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     T.tensor.flip.obj (DerivedCategory.Q.obj P) ≅ liftedTensor P hP := by
   letI := kFlatHomotopyQ_isLocalization A
   exact (Localization.fullyFaithfulWhiskeringLeft (kFlatHomotopyQ A)
@@ -195,7 +196,7 @@ private noncomputable def compareLeft (L : CochainComplex (ModuleCat.{u} A) ℤ)
     (liftedTensorFactors P hP).hom ≫
       Functor.whiskerRight ((curriedTensor (CochainComplex (ModuleCat.{u} A) ℤ)).flip.map π)
         DerivedCategory.Q
-private lemma compareLeft_isIso (L K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat) :
+private lemma compareLeft_isIso (L K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     IsIso ((compareLeft L).app K) := by
   let P := (CochainComplex.KFlat.exists_kFlat_resolution L).choose
   let π := (CochainComplex.KFlat.exists_kFlat_resolution L).choose_spec.choose
@@ -375,7 +376,7 @@ private noncomputable def compareRight (K : CochainComplex (ModuleCat.{u} A) ℤ
     exact compareRightUnit
   · exact compareRightRaw K
 
-private lemma compareRight_isIso (K L : CochainComplex (ModuleCat.{u} A) ℤ) (hL : L.KFlat) :
+private lemma compareRight_isIso (K L : CochainComplex (ModuleCat.{u} A) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) :
     IsIso ((compareRight K).app L) := by
   classical
   by_cases h : K = unitComplex
@@ -475,3 +476,4 @@ end CanonicalTensorAdapter
 end Deformation.Artin
 
 end
+end Stacks

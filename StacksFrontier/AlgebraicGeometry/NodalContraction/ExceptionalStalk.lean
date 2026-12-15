@@ -53,34 +53,36 @@ over the centre the local ring of the blowup is two-dimensional.
 * [Stacks Project, Tag 0805](https://stacks.math.columbia.edu/tag/0805)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The inverse image along `Spec 𝒪_{X,z} ⟶ X` of the vanishing ideal of a reduced closed point
 `z` is the ideal sheaf of the closed point of `Spec 𝒪_{X,z}`: the one whose global sections are
 the image of the maximal ideal under `𝒪_{X,z} ≅ Γ(Spec 𝒪_{X,z})`. -/
-private theorem vanishingIdeal_singleton_comap_fromSpecStalk_eq {X : Scheme.{u}} (z : X)
+private theorem vanishingIdeal_singleton_comap_fromSpecStalk_eq {X : AlgebraicGeometry.Scheme.{u}} (z : X)
     (hz : IsClosed ({z} : Set X)) :
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X)).comap
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X)).comap
         (X.fromSpecStalk z) =
-      Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk z))).inv.hom
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk z))).inv.hom
           (IsLocalRing.maximalIdeal (X.presheaf.stalk z))) := by
   rw [vanishingIdeal_singleton_comap_fromSpecStalk z hz, Scheme.ker_SpecMap]
-  change Scheme.IdealSheafData.ofIdealTop
+  change AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
     (Ideal.map _ (RingHom.ker (IsLocalRing.residue (X.presheaf.stalk z)))) = _
   rw [IsLocalRing.ker_residue]
   rfl
 
 /-- A point of the subscheme cut out by an ideal sheaf lies in the support of the ideal sheaf. -/
-private theorem subschemeι_mem_support {X : Scheme.{u}} (D : X.IdealSheafData)
+private theorem subschemeι_mem_support {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     (x : D.subscheme) :
     D.subschemeι x ∈ (D.support : Set X) := by
   rw [← D.range_subschemeι]
@@ -88,30 +90,30 @@ private theorem subschemeι_mem_support {X : Scheme.{u}} (D : X.IdealSheafData)
 
 /-- Over the centre, the local ring of the blowup is identified with a local ring of the blowup of
 the localisation, through a preimmersion. -/
-private theorem exists_preimmersion_stalk_ringEquiv_of_blowUpToBase_eq {X : Scheme.{u}}
+private theorem exists_preimmersion_stalk_ringEquiv_of_blowUpToBase_eq {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (z : X) (y : blowUp I) (hy : blowUpToBase I y = z) :
     ∃ (h : blowUp (I.comap (X.fromSpecStalk z)) ⟶ blowUp I) (w : _),
-      IsPreimmersion h ∧ h w = y ∧
+      AlgebraicGeometry.IsPreimmersion h ∧ h w = y ∧
         Nonempty ((blowUp I).presheaf.stalk y ≃+*
           (blowUp (I.comap (X.fromSpecStalk z))).presheaf.stalk w) := by
   obtain ⟨h, hpb⟩ := exists_isPullback_blowUpToBase_comap (X.fromSpecStalk z) I
-  have : Flat h := MorphismProperty.of_isPullback (P := @Flat) hpb (flat_fromSpecStalk X z)
-  have : IsPreimmersion h :=
-    MorphismProperty.of_isPullback (P := @IsPreimmersion) hpb inferInstance
-  obtain ⟨w, -, hwy⟩ := Scheme.exists_preimage_of_isPullback hpb
+  have : AlgebraicGeometry.Flat h := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb (flat_fromSpecStalk X z)
+  have : AlgebraicGeometry.IsPreimmersion h :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsPreimmersion) hpb inferInstance
+  obtain ⟨w, -, hwy⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hpb
     (IsLocalRing.closedPoint (X.presheaf.stalk z)) y
-    (Scheme.fromSpecStalk_closedPoint.trans hy.symm)
+    (AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint.trans hy.symm)
   have : IsIso (h.stalkMap w) := isIso_stalkMap_of_flat_preimmersion h w
   subst hwy
   exact ⟨h, w, inferInstance, rfl, ⟨(asIso (h.stalkMap w)).commRingCatIsoToRingEquiv⟩⟩
 
 /-- Away from the centre, the blowup map is an isomorphism on stalks. -/
-private theorem isIso_stalkMap_blowUpToBase_of_ne {X : Scheme.{u}} (M : X.IdealSheafData)
+private theorem isIso_stalkMap_blowUpToBase_of_ne {X : AlgebraicGeometry.Scheme.{u}} (M : X.IdealSheafData)
     (z : X) (hz : IsClosed ({z} : Set X))
-    (hM : M = Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
+    (hM : M = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
     (y : blowUp M) (hy : blowUpToBase M y ≠ z) : IsIso ((blowUpToBase M).stalkMap y) := by
   have hsupport : (M.support : Set X) = {z} := by
-    rw [hM, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [hM, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have hmem : y ∈ blowUpToBase M ⁻¹ᵁ
       (⟨M.supportᶜ, M.support.isClosed.isOpen_compl⟩ : X.Opens) := by
@@ -122,9 +124,9 @@ private theorem isIso_stalkMap_blowUpToBase_of_ne {X : Scheme.{u}} (M : X.IdealS
 /-- The local rings of the blowup of a regular closed point of dimension two are regular at every
 point of the blowup lying over the centre. -/
 @[ega "IV 19.4.4" "special case"]
-private theorem isRegularLocalRing_stalk_blowUp_of_mapsTo {X : Scheme.{u}}
+private theorem isRegularLocalRing_stalk_blowUp_of_mapsTo {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (z : X) (hz : IsClosed ({z} : Set X))
-    (hI : I = Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
+    (hI : I = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
     (hreg : IsRegularLocalRing (X.presheaf.stalk z))
     (hdim : ringKrullDim (X.presheaf.stalk z) = 2)
     (y : blowUp I) (hy : blowUpToBase I y = z) :
@@ -140,9 +142,9 @@ private theorem isRegularLocalRing_stalk_blowUp_of_mapsTo {X : Scheme.{u}}
 
 /-- The local ring of the blowup of a regular closed point of dimension two at a closed point over
 the centre is two-dimensional. -/
-public theorem ringKrullDim_stalk_blowUp_eq_two_of_mapsTo {X : Scheme.{u}}
+public theorem ringKrullDim_stalk_blowUp_eq_two_of_mapsTo {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (z : X) (hz : IsClosed ({z} : Set X))
-    (hI : I = Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
+    (hI : I = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
     (hreg : IsRegularLocalRing (X.presheaf.stalk z))
     (hdim : ringKrullDim (X.presheaf.stalk z) = 2)
     (y : blowUp I) (hy : blowUpToBase I y = z)
@@ -152,8 +154,8 @@ public theorem ringKrullDim_stalk_blowUp_eq_two_of_mapsTo {X : Scheme.{u}}
   obtain ⟨h, w, hh, hwy, ⟨e⟩⟩ :=
     exists_preimmersion_stalk_ringEquiv_of_blowUpToBase_eq I z y hy
   have hcomap : I.comap (X.fromSpecStalk z) =
-      Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk z))).inv.hom
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk z))).inv.hom
           (IsLocalRing.maximalIdeal (X.presheaf.stalk z))) := by
     rw [hI]
     exact vanishingIdeal_singleton_comap_fromSpecStalk_eq z hz
@@ -161,14 +163,14 @@ public theorem ringKrullDim_stalk_blowUp_eq_two_of_mapsTo {X : Scheme.{u}}
     have hpre : h ⁻¹' ({y} : Set (blowUp I)) = {w} := by
       ext v
       simp only [Set.mem_preimage, Set.mem_singleton_iff]
-      exact (IsPreimmersion.isEmbedding h).injective.eq_iff' hwy
+      exact (AlgebraicGeometry.IsPreimmersion.isEmbedding h).injective.eq_iff' hwy
     rw [← hpre]
     exact hyclosed.preimage h.continuous
   have : IsNormalDomain (X.presheaf.stalk z) :=
     ⟨IsRegularLocalRing.isDomain _, isIntegrallyClosed_of_isRegularLocalRing _⟩
-  have key : ∀ J : (Spec (CommRingCat.of (X.presheaf.stalk z))).IdealSheafData,
-      J = Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk z))).inv.hom
+  have key : ∀ J : (AlgebraicGeometry.Spec (CommRingCat.of (X.presheaf.stalk z))).IdealSheafData,
+      J = AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk z))).inv.hom
           (IsLocalRing.maximalIdeal (X.presheaf.stalk z))) →
       ∀ v : blowUp J, IsClosed ({v} : Set (blowUp J)) →
         ringKrullDim ((blowUp J).presheaf.stalk v) = 2 := by
@@ -179,9 +181,9 @@ public theorem ringKrullDim_stalk_blowUp_eq_two_of_mapsTo {X : Scheme.{u}}
 
 /-- Every closed point of the blowup of a regular closed point of dimension two over a point
 whose local ring is two-dimensional has a two-dimensional local ring. -/
-public theorem ringKrullDim_stalk_blowUp_eq_two_of_isClosed {X : Scheme.{u}}
+public theorem ringKrullDim_stalk_blowUp_eq_two_of_isClosed {X : AlgebraicGeometry.Scheme.{u}}
     (M : X.IdealSheafData) (z : X) (hz : IsClosed ({z} : Set X))
-    (hM : M = Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
+    (hM : M = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
     (hreg : IsRegularLocalRing (X.presheaf.stalk z))
     (hdim : ringKrullDim (X.presheaf.stalk z) = 2)
     (y : blowUp M) (hyclosed : IsClosed ({y} : Set (blowUp M)))
@@ -196,9 +198,9 @@ public theorem ringKrullDim_stalk_blowUp_eq_two_of_isClosed {X : Scheme.{u}}
 /-- Every point of the blowup of a regular closed point of dimension two whose image has a
 regular local ring has a regular local ring. -/
 public theorem isRegularLocalRing_stalk_blowUp_of_isRegularLocalRing_stalk_blowUpToBase
-    {X : Scheme.{u}}
+    {X : AlgebraicGeometry.Scheme.{u}}
     (M : X.IdealSheafData) (z : X) (hz : IsClosed ({z} : Set X))
-    (hM : M = Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
+    (hM : M = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))
     (hreg : IsRegularLocalRing (X.presheaf.stalk z))
     (hdim : ringKrullDim (X.presheaf.stalk z) = 2)
     (y : blowUp M)
@@ -213,26 +215,26 @@ public theorem isRegularLocalRing_stalk_blowUp_of_isRegularLocalRing_stalk_blowU
 
 /-- The ideal sheaf contracted by a contraction is an effective Cartier divisor. -/
 private theorem isEffectiveCartierDivisor_of_isContractionOfExceptionalCurve
-    {X X' : Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
     (hb : IsContractionOfExceptionalCurve D b) :
     Stacks.Divisors.IsEffectiveCartierDivisor D := by
   obtain ⟨z, hz, -, -, hD, e, he⟩ := hb.exists_blowUp_iso
-  have : Flat e.hom := inferInstance
-  have hD' : D = (exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.Flat e.hom := inferInstance
+  have hD' : D = (exceptionalIdeal (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{z}, hz⟩ : Closeds X'))).comap e.hom := by
-    rw [hD, ← he, Scheme.IdealSheafData.comap_comp]
+    rw [hD, ← he, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
   rw [hD']
   exact Stacks.Divisors.isPullbackDefined_of_flat e.hom _ inferInstance
 
 /-- The local ring of `X` at a point of a contracted exceptional curve is regular. -/
 public theorem isRegularLocalRing_stalk_of_isContractionOfExceptionalCurve
-    {X X' : Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
     (hb : IsContractionOfExceptionalCurve D b) (x : D.subscheme) :
     IsRegularLocalRing (X.presheaf.stalk (D.subschemeι x)) := by
   obtain ⟨z, hz, hreg, hdim, hD, e, he⟩ := hb.exists_blowUp_iso
   have hbz : b (D.subschemeι x) = z :=
     IsContractionOfExceptionalCurve.eq_centre_of_mem_support hD (subschemeι_mem_support D x)
-  have hy : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X'))
+  have hy : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X'))
       (e.hom (D.subschemeι x)) = z := by
     have hc := congrArg (fun q : X ⟶ X' => q (D.subschemeι x)) he
     change blowUpToBase _ (e.hom (D.subschemeι x)) = b (D.subschemeι x) at hc
@@ -246,7 +248,7 @@ public theorem isRegularLocalRing_stalk_of_isContractionOfExceptionalCurve
 /-- The ideal induced by a contracted exceptional curve in a local ring along it is principal,
 generated by a non-unit. -/
 public theorem exists_span_stalk_of_isContractionOfExceptionalCurve
-    {X X' : Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
     (hb : IsContractionOfExceptionalCurve D b) (x : D.subscheme) :
     ∃ t : X.presheaf.stalk (D.subschemeι x),
       IdealSheafData.stalk D (D.subschemeι x) = Ideal.span {t} ∧ ¬ IsUnit t := by
@@ -265,9 +267,9 @@ public theorem exists_span_stalk_of_isContractionOfExceptionalCurve
 /-- The ideal induced along the exceptional curve is the one generated by the maximal ideal of
 the local ring at the centre. -/
 public theorem idealSheafData_stalk_eq_map_maximalIdeal
-    {X X' : Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
     (z : X') (hz : IsClosed ({z} : Set X'))
-    (hD : D = (Scheme.IdealSheafData.vanishingIdeal
+    (hD : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{z}, hz⟩ : TopologicalSpace.Closeds X')).comap b)
     (x : D.subscheme) :
     IdealSheafData.stalk D (D.subschemeι x) =
@@ -276,12 +278,12 @@ public theorem idealSheafData_stalk_eq_map_maximalIdeal
   have hbz : b (D.subschemeι x) = z :=
     IsContractionOfExceptionalCurve.eq_centre_of_mem_support hD (subschemeι_mem_support D x)
   have hcentre : IdealSheafData.stalk
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) (b (D.subschemeι x)) =
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) (b (D.subschemeι x)) =
       IsLocalRing.maximalIdeal (X'.presheaf.stalk (b (D.subschemeι x))) := by
     subst hbz
     exact IdealSheafData.stalk_vanishingIdeal_singleton _ hz
   have hrw : IdealSheafData.stalk D (D.subschemeι x) =
-      IdealSheafData.stalk ((Scheme.IdealSheafData.vanishingIdeal
+      IdealSheafData.stalk ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{z}, hz⟩ : Closeds X')).comap b) (D.subschemeι x) :=
     congrArg (fun J : X.IdealSheafData => IdealSheafData.stalk J (D.subschemeι x)) hD
   rw [hrw, IdealSheafData.stalk_comap, hcentre]
@@ -289,16 +291,16 @@ public theorem idealSheafData_stalk_eq_map_maximalIdeal
 /-- A subscheme presented as the projective line has topological Krull dimension one at each of
 its points. -/
 public theorem topologicalKrullDimAt_subscheme_eq_one_of_iso_projectiveLineProj
-    {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+    {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
     (e : projectiveLineProj k ≅ D.subscheme) (x : D.subscheme) :
     topologicalKrullDimAt D.subscheme x = 1 := by
   have : IrreducibleSpace (projectiveSpaceOverRing 1 (CommRingCat.of k)) :=
-    irreducibleSpace_of_isIntegral _
+    AlgebraicGeometry.irreducibleSpace_of_isIntegral _
   let ε : projectiveSpaceOverRing 1 (CommRingCat.of k) ≅ D.subscheme :=
     (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison k 1).iso ≪≫ e
   rw [topologicalKrullDimAt_eq_of_homeomorph ε.hom.homeomorph.symm x,
     ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k _
-      (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k))
+      (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))
       (ε.hom.homeomorph.symm x),
     topologicalKrullDim_projectiveSpaceOverRing k 1]
   rfl
@@ -306,3 +308,4 @@ public theorem topologicalKrullDimAt_subscheme_eq_one_of_iso_projectiveLineProj
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,6 +33,7 @@ each is closed for the original topology.
 
 @[expose] public section
 
+namespace Stacks
 open Set
 
 
@@ -148,3 +149,4 @@ public lemma exists_isClosed_partition
     generalizationsOf_union_eq_univ hne hunion, hdisj,
     piece_inter_generalizations hunion hdisjoint hZ₂,
     piece_inter_generalizations (union_comm Z₂ Z₁ ▸ hunion) hdisjoint.symm hZ₁⟩
+end Stacks

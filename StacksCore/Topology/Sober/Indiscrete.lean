@@ -23,6 +23,7 @@ directly from Mathlib's `Set.iUnion_of_singleton` and `Subsingleton.discreteTopo
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 0B32.** An indiscrete topological space with at least two points is
 quasi-sober: its only nonempty closed subset is the whole space, and every point is a
 generic point for it. -/
@@ -46,3 +47,4 @@ theorem not_t0Space_of_indiscreteTopology (X : Type*) [TopologicalSpace X]
 
 add_to_stacks 0B32 "the singleton subspaces cover the space" Set.iUnion_of_singleton
 add_to_stacks 0B32 "the singleton subspaces are discrete" Subsingleton.discreteTopology
+end Stacks

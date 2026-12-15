@@ -55,7 +55,7 @@ the same proof costs many times the default heartbeat budget.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.SupportedComplexes (exactFunctorDerivedHomologyIso)
 
 namespace Stacks.PseudoCoherence.DerivedCharacterization

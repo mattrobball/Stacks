@@ -90,7 +90,7 @@ variable {X : Scheme.{u}}
 
 /-- **The submodule `𝔪_x · M_x` at the generic point of an integral scheme is zero**: the local
 ring there is the function field. -/
-theorem maximalSmul_genericPoint_eq_bot [IsIntegral X] (M : X.Modules) :
+theorem maximalSmul_genericPoint_eq_bot [AlgebraicGeometry.IsIntegral X] (M : X.Modules) :
     maximalSmul M (genericPoint X) = ⊥ := by
   have hmax : IsLocalRing.maximalIdeal (X.presheaf.stalk (genericPoint X)) = ⊥ :=
     IsLocalRing.isField_iff_maximalIdeal_eq.mp (Field.toIsField X.functionField)
@@ -99,7 +99,7 @@ theorem maximalSmul_genericPoint_eq_bot [IsIntegral X] (M : X.Modules) :
 /-- **A global section with nonzero germ at the generic point of an integral scheme does not
 vanish there.** Nonvanishing at `x` asks the germ to avoid `𝔪_x · M_x`, which at the generic
 point is the zero submodule. -/
-theorem mem_nvOpen_genericPoint_of_germ_ne_zero [IsIntegral X] (M : X.Modules)
+theorem mem_nvOpen_genericPoint_of_germ_ne_zero [AlgebraicGeometry.IsIntegral X] (M : X.Modules)
     [Stacks.Ample.IsInvertibleModule X M] {u : Γ(M, ⊤)}
     (hu : (M.presheaf.Γgerm (genericPoint X)).hom u ≠ 0) :
     genericPoint X ∈ nvOpen M u := by
@@ -144,11 +144,11 @@ theorem germ_ratio_mem_range_stalkMap (s : Fin (n + 1) → Γ(L, ⊤)) (hs : Gen
     (i j : Fin (n + 1)) {x : X} (hx : x ∈ nvCover s i) :
     X.presheaf.germ (nvCover s i) x hx (ratio s i j) ∈
       ((toProjectiveSpaceAtUniverse s hs).stalkMap x).hom.range := by
-  set g : X ⟶ projectiveSpaceAtUniverse.{u} n := toProjectiveSpaceAtUniverse s hs
+  set g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n := toProjectiveSpaceAtUniverse s hs
   have hpin : (nvCover s i).ι ≫ g = Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse
       (chartRatio s i) (span_range_chartRatio s i) := ι_toProjectiveSpaceAtUniverse s hs i
   have hle := nvCover_le_preimage_basicOpen s g i hpin
-  refine RingHom.mem_range.mpr ⟨(projectiveSpaceAtUniverse.{u} n).presheaf.germ
+  refine RingHom.mem_range.mpr ⟨(AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).presheaf.germ
     (AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) (g.base x)
     (hle hx) ((AlgebraicGeometry.Proj.awayToSection (coordGrading.{u} n)
       (MvPolynomial.X i)).hom (coordFrac.{u} i j)), ?_⟩

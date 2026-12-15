@@ -63,8 +63,8 @@ The stalk `H^0(ω_{X,x}^•)` of clause (3) is written as the stalk at `x` of th
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -92,16 +92,16 @@ The complex `ω_X^• = f^×(𝒪_{Spec k})` is a dualizing complex on `X`, and,
 @[stacks 0BS2]
 theorem dualizingComplexOverField_properties (hdim : topologicalKrullDim X ≤ 1) :
     letI := LocallyOfFiniteType.isLocallyNoetherian f
-    letI := Scheme.linearOver f
+    letI := AlgebraicGeometry.Scheme.linearOver f
     -- `ω_X^•` is a dualizing complex
     IsDualizingComplex (dualizingComplexOverField f).obj ∧
     -- (1)
     (∀ i : ℤ, ¬ IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj
       (dualizingComplexOverField f).obj) → i = -1 ∨ i = 0) ∧
     -- (2)
-    (_root_.SheafOfModules.IsCoherent (dualizingSheafOverField f) ∧
-      SheafIsCohenMacaulay X (dualizingSheafOverField f) ∧
-      _root_.SheafOfModules.supp (dualizingSheafOverField f) =
+    (Root.SheafOfModules.IsCoherent (dualizingSheafOverField f) ∧
+      AlgebraicGeometry.SheafIsCohenMacaulay X (dualizingSheafOverField f) ∧
+      SheafOfModules.supp (dualizingSheafOverField f) =
         ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = 1}) ∧
     -- (3)
     (∀ x : X, IsClosed ({x} : Set X) →
@@ -115,46 +115,46 @@ theorem dualizingComplexOverField_properties (hdim : topologicalKrullDim X ≤ 1
       Function.Bijective (dualityLinearMap f K.obj i)) ∧
     -- (4): functoriality
     (∀ (K L : DerivedCategory X.Modules) (i : ℤ) (g : K ⟶ L)
-      (α : DerivedCategory.Ext L (dualizingComplexOverField f).obj i)
+      (α : CategoryTheory.DerivedCategory.Ext L (dualizingComplexOverField f).obj i)
       (x : (DerivedCategory.homologyFunctor (ModuleCat k) (-i)).obj
-        ((derivedGlobalSectionsOver f).obj K)),
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K)),
       dualityLinearMap f K i (g ≫ α) x =
         dualityLinearMap f L i α
           ((DerivedCategory.homologyFunctor (ModuleCat k) (-i)).map
-            ((derivedGlobalSectionsOver f).map g) x)) ∧
+            ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) x)) ∧
     -- (4): compatibility with shifts
     (∀ (K : DerivedCategory X.Modules) (i n : ℤ)
-      (α : DerivedCategory.Ext K (dualizingComplexOverField f).obj i)
+      (α : CategoryTheory.DerivedCategory.Ext K (dualizingComplexOverField f).obj i)
       (x : (DerivedCategory.homologyFunctor (ModuleCat k) (-(i + n))).obj
-        ((derivedGlobalSectionsOver f).obj (K⟦n⟧))),
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj (K⟦n⟧))),
       dualityLinearMap f (K⟦n⟧) (i + n) (ShiftedHom.comp (𝟙 (K⟦n⟧)) α rfl) x =
         dualityLinearMap f K i α
-          ((((derivedGlobalSectionsOver f ⋙
+          ((((AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
             DerivedCategory.homologyFunctor (ModuleCat k) 0).shiftIso n (-(i + n)) (-i)
               (by omega)).hom.app K) x)) ∧
     -- (4): compatibility with distinguished triangles
     (∀ (T : Pretriangulated.Triangle (DerivedCategory X.Modules)) (i : ℤ)
-      (α : DerivedCategory.Ext T.obj₁ (dualizingComplexOverField f).obj i)
+      (α : CategoryTheory.DerivedCategory.Ext T.obj₁ (dualizingComplexOverField f).obj i)
       (x : (DerivedCategory.homologyFunctor (ModuleCat k) (-(i + 1))).obj
-        ((derivedGlobalSectionsOver f).obj T.obj₃)),
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj T.obj₃)),
       dualityLinearMap f T.obj₃ (i + 1)
-          (ShiftedHom.comp (T.mor₃ : DerivedCategory.Ext T.obj₃ T.obj₁ 1) α rfl) x =
+          (ShiftedHom.comp (T.mor₃ : CategoryTheory.DerivedCategory.Ext T.obj₃ T.obj₁ 1) α rfl) x =
         dualityLinearMap f T.obj₁ i α
-          ((derivedGlobalSectionsOver f ⋙
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
             DerivedCategory.homologyFunctor (ModuleCat k) 0).homologySequenceδ T (-(i + 1)) (-i)
               (by omega) x)) ∧
     -- (5)
     (∃ e : ∀ F : X.Modules, F.IsQuasicoherent →
-        ((F ⟶ dualizingSheafOverField f) ≃ₗ[k] (cohomologyOverField k f F 1 →ₗ[k] k)),
+        ((F ⟶ dualizingSheafOverField f) ≃ₗ[k] (AlgebraicGeometry.cohomologyOverField k f F 1 →ₗ[k] k)),
       ∀ (F G : X.Modules) (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent) (u : F ⟶ G)
         (φ : G ⟶ dualizingSheafOverField f),
-        e F hF (u ≫ φ) = (e G hG φ).comp (cohomologyOverFieldMap k f u 1).hom) ∧
+        e F hF (u ≫ φ) = (e G hG φ).comp (AlgebraicGeometry.cohomologyOverFieldMap k f u 1).hom) ∧
     -- (6)
     (SmoothOfRelativeDimension 1 f →
-      Nonempty (dualizingSheafOverField f ≅ Scheme.Hom.relativeDifferentials f)) := by
+      Nonempty (dualizingSheafOverField f ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) := by
   let := LocallyOfFiniteType.isLocallyNoetherian f
-  let := Scheme.linearOver f
-  let : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linearOver f
+  let := AlgebraicGeometry.Scheme.linearOver f
+  let : Functor.Linear k (AlgebraicGeometry.globalSectionsOver f) := AlgebraicGeometry.globalSectionsOver_linearOver f
   refine ⟨isDualizingComplex_dualizingComplexOverField f, ?_,
     dualizingSheafOverField_clauseTwo f hdim,
     fun x hx => nontrivial_stalk_homology_zero_dualizingComplexOverField_iff f hdim hx,

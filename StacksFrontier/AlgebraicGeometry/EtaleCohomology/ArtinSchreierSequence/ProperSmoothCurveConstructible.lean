@@ -88,8 +88,8 @@ theorem exists_fin_affine_cover (X : Scheme.{u}) [CompactSpace X] :
 
 section Main
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **Restricting `R^q f_* 𝐙/p` along an étale map `t`, as an abelian sheaf**: for a pullback
 square of `f` along `t` with étale top map, the underlying abelian sheaf of `t^{-1} R^q f_* 𝐙/p`
@@ -115,9 +115,9 @@ private def etaleModuleForgetInverseImageRightDerivedConstantUnitIso {X S T P : 
     ((etaleAbelianDirectImage.{u, 0} f').rightDerived q).mapIso
       ((etaleAbelianInverseImageConstantIso.{u, 0} g').app _)
 
-variable (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
   [GeometricallyConnected f] (hdim : ∀ s : S.obj, topologicalKrullDim (f.fiber s) ≤ 1)
-  [IsNoetherian S.obj] (p : ℕ) [Fact p.Prime] (hp : ((p : ℕ) : ↑(S.obj.presheaf.obj (op ⊤))) = 0)
+  [AlgebraicGeometry.IsNoetherian S.obj] (p : ℕ) [Fact p.Prime] (hp : ((p : ℕ) : ↑(S.obj.presheaf.obj (op ⊤))) = 0)
   (q : ℕ)
 
 include hdim hp in
@@ -136,8 +136,8 @@ theorem exists_isOpenImmersion_isConstructibleEtaleModule_rightDerivedConstantUn
   let ιW := hW.fromSpec
   obtain ⟨sW, hsW'⟩ : s ∈ Set.range ιW := by rwa [hW.range_fromSpec]
   let fW := pullback.snd f ιW
-  obtain ⟨n, U, hUa, hUtop⟩ := exists_fin_affine_cover (pullback f ιW)
-  have hU' : (⊤ : (pullback f ιW).Opens) = ⨆ i, liftCover U i :=
+  obtain ⟨n, U, hUa, hUtop⟩ := exists_fin_affine_cover (Limits.pullback f ιW)
+  have hU' : (⊤ : (Limits.pullback f ιW).Opens) = ⨆ i, liftCover U i :=
     le_antisymm (hUtop ▸ iSup_le fun i => le_iSup (fun j : ULift.{u} (Fin n) => U j.down) ⟨i⟩)
       le_top
   have haff : ∀ (r : ℕ) (x : Fin (r + 1) → ULift.{u} (Fin n)),
@@ -156,7 +156,7 @@ theorem exists_isOpenImmersion_isConstructibleEtaleModule_rightDerivedConstantUn
     rwa [Scheme.Hom.opensRange_localizationAway g]
   have hsq := IsPullback.of_hasPullback fW tA
   have hT : B.Contains (Spec (.of (Localization.Away g))) :=
-    Scheme.size_lt_of_isOpenImmersion (tA ≫ ιW) S.property
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (tA ≫ ιW) S.property
   let TB := B.obj (Spec (.of (Localization.Away g))) hT
   let j : TB ⟶ S := ObjectProperty.homMk (tA ≫ ιW)
   refine ⟨TB, j, inferInstanceAs (IsOpenImmersion (tA ≫ ιW)), ⟨sT, ?_⟩, ?_⟩
@@ -164,7 +164,7 @@ theorem exists_isOpenImmersion_isConstructibleEtaleModule_rightDerivedConstantUn
     rw [hsT, hsW']
   let gT := pullback.fst fW tA
   let fT := pullback.snd fW tA
-  let U' : Fin n → (pullback fW tA).Opens := fun i => gT ⁻¹ᵁ U i
+  let U' : Fin n → (Limits.pullback fW tA).Opens := fun i => gT ⁻¹ᵁ U i
   have hU'' : ⨆ i, U' i = ⊤ := by rw [← Scheme.Hom.preimage_iSup, hUtop, Scheme.Hom.preimage_top]
   have hUaff' : ∀ (r : ℕ) (x : Fin (r + 1) → Fin n), IsAffineOpen (inter U' x) := fun r x => by
     rw [inter_eq_iInf]
@@ -185,13 +185,13 @@ Noetherian hypothesis on `S`). Let `S` be a Noetherian scheme on which the prime
 theorem isConstructibleEtaleModule_rightDerivedConstantUnit_of_charP :
     IsBigSiteConstructibleEtaleModule B S (ZMod p) (rightDerivedConstantUnit f q (ZMod p)) := by
   have := fun (S T : B.Scheme) (f : T ⟶ S) =>
-    SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B (ZMod p) f
-  have := SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B (ZMod p)
+    AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B (ZMod p) f
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B (ZMod p)
   choose T j hj hs hc using
     exists_isOpenImmersion_isConstructibleEtaleModule_rightDerivedConstantUnit B f hdim p hp q
-  exact isConstructibleModuleSheaf_of_openCover B (ZMod p) S _ T j hj
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_of_openCover B (ZMod p) S _ T j hj
     (Set.eq_univ_of_forall fun s => Set.mem_iUnion.2 ⟨s, hs s⟩).symm fun s =>
-    isConstructibleModuleSheaf_congr B (ZMod p) (T s)
+    AlgebraicGeometry.isConstructibleModuleSheaf_congr B (ZMod p) (T s)
       (etaleModulesToSmallEtalePullbackIso B (ZMod p) (j s) _) (hc s)
 
 end Main

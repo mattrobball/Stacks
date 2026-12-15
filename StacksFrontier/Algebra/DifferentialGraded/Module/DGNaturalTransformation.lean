@@ -23,6 +23,7 @@ ordinary natural transformation of the induced functors on complexes and on homo
 * [Stacks Project, Tag 09L8](https://stacks.math.columbia.edu/tag/09L8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -77,3 +78,4 @@ end DGNatTrans
 end DGCategory
 
 end
+end Stacks

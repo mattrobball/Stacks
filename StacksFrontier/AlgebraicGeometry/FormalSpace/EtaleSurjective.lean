@@ -50,11 +50,13 @@ has to be known to be a formal algebraic space.
 * [Stacks Project, Tag 0AN9](https://stacks.math.columbia.edu/tag/0AN9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,9 +64,9 @@ universe u
 
 /-- The field-valued point of a presheaf of `Type (u + 1)` specified by a section over the spectrum
 of a field of the site. -/
-private def fieldPointOfValue (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private def fieldPointOfValue (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) (K : Type u) [Field K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ S)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ S)
     (x : F.obj (Opposite.op (Over.mk (⟨b⟩ : B.obj hK ⟶ B.obj hS)))) :
     Space.FieldValuedPointULift.{u + 1} B S hS F where
   carrier := K
@@ -73,7 +75,7 @@ private def fieldPointOfValue (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
   value := x
 
 /-- A commuting square of fppf sheaves induces a commuting square of the maps on points. -/
-public theorem pointsMapULift_square {B : BigFppfSite.{u}} {S : Scheme.{u}}
+public theorem pointsMapULift_square {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {W X Y Z : FppfSheaf B S hS} {a : W ⟶ X} {b : X ⟶ Z} {c : W ⟶ Y}
     {d : Y ⟶ Z} (h : a ≫ b = c ≫ d) (p : Space.pointsULift.{u + 1} B S hS W.obj) :
     Space.pointsMapULift.{u + 1} B S hS X.obj b.hom
@@ -87,34 +89,34 @@ public theorem pointsMapULift_square {B : BigFppfSite.{u}} {S : Scheme.{u}}
 /-- A morphism of fppf sheaves whose base change along every represented sheaf is a thickening of
 schemes is bijective on the sections over the spectrum of a field of the site. -/
 public theorem bijective_app_of_relativeThickening
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f)
-    (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ S) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f)
+    (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ S) :
     Function.Bijective (f.hom.app (Opposite.op (Over.mk
       (⟨b⟩ : B.obj hK ⟶ B.obj hS)))) := by
   let topology := BigFppfOver.topology B S hS
   let : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let : topology.Subcanonical := inferInstance
   let object : BigFppfOver B S hS := Over.mk (⟨b⟩ : B.obj hK ⟶ B.obj hS)
-  let embedding := Sheaf.sheafifiedYoneda topology
-  let iso := Sheaf.sheafifiedYonedaIsoUliftYoneda' topology
+  let embedding := CategoryTheory.Sheaf.sheafifiedYoneda topology
+  let iso := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' topology
   let sections (Z : Sheaf topology (Type (u + 1))) :
       (embedding.obj object ⟶ Z) ≃ Z.obj.obj (Opposite.op object) :=
     (Iso.homCongr (iso.app object) (Iso.refl Z)).trans (topology.uliftYonedaEquiv.{u + 1})
   have hiso (map : embedding.obj object ⟶ Y) : IsIso (hf.rep.snd map) := by
     have : _root_.AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme B S hS).map (hf.rep.snd map)) := (hf.property_snd map).1
-    have : Surjective ((BigFppfOver.toScheme B S hS).map (hf.rep.snd map)) :=
+    have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hf.rep.snd map)) :=
       ⟨(hf.property_snd map).2⟩
-    have : IsReduced ((BigFppfOver.toScheme B S hS).obj object) := by
-      change IsReduced (Spec (.of K))
+    have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj object) := by
+      change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of K))
       infer_instance
     have : IsIso ((BigFppfOver.toScheme B S hS).map (hf.rep.snd map)) :=
-      isIso_of_isClosedImmersion_of_surjective _
+      AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
     exact isIso_of_reflects_iso _ (BigFppfOver.toScheme B S hS)
   have hhom : Function.Bijective (fun map : embedding.obj object ⟶ X => map ≫ f) := by
     constructor
@@ -152,10 +154,10 @@ public theorem bijective_app_of_relativeThickening
 /-- A morphism of presheaves of `Type (u + 1)` which is bijective on the sections over the spectrum
 of every field of the site is bijective on points. -/
 public theorem bijective_pointsMapULift_of_bijective_app
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (f : F ⟶ G)
-    (hf : ∀ (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-      (b : Spec (.of K) ⟶ S), Function.Bijective
+    (hf : ∀ (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+      (b : AlgebraicGeometry.Spec (.of K) ⟶ S), Function.Bijective
         (f.app (Opposite.op (Over.mk (⟨b⟩ : B.obj hK ⟶ B.obj hS))))) :
     Function.Bijective (Space.pointsMapULift.{u + 1} B S hS F f) := by
   classical
@@ -209,7 +211,7 @@ public theorem bijective_pointsMapULift_of_bijective_app
 
 /-- The inclusion of a quotient stage into a formal spectrum is bijective on points. -/
 public theorem bijective_pointsMapULift_formalSpectrumInclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
     [IsLinearTopology A A] (hA : TopologicalRing.IsWeaklyAdmissible A)
     (D : QuotientSystem B S hS A) (J : TopologicalRing.WeakIdealOfDefinitionIndex A) :
@@ -224,9 +226,9 @@ public theorem bijective_pointsMapULift_formalSpectrumInclusion
   have hthick := isThickening_quotient B S hS A (formalSpectrum D) presentation hA
     (OrderDual.toDual J)
   have hthick' : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (formalSpectrumInclusion D (OrderDual.toDual J)) := by
     simpa only [quotientMap, presentation, Iso.refl_inv, Category.comp_id, formalSpectrum,
       formalSpectrumDiagram, formalSpectrumInclusion, Functor.comp_obj] using hthick
@@ -236,7 +238,7 @@ public theorem bijective_pointsMapULift_formalSpectrumInclusion
 /-! ### Points in the two value universes -/
 
 /-- A field-valued point of a presheaf of `Type u` is a field-valued point of its universe lift. -/
-private def uliftFieldPointEquiv (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private def uliftFieldPointEquiv (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     Space.FieldValuedPoint B S hS F ≃
       Space.FieldValuedPointULift.{u + 1} B S hS (F ⋙ uliftFunctor.{u + 1}) where
@@ -256,7 +258,7 @@ private def uliftFieldPointEquiv (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
   right_inv _ := rfl
 
 /-- The points of a presheaf of `Type u` are the points of its universe lift. -/
-private def uliftPointsEquiv (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private def uliftPointsEquiv (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     Space.points B S hS F ≃
       Space.pointsULift.{u + 1} B S hS (F ⋙ uliftFunctor.{u + 1}) := by
@@ -272,7 +274,7 @@ private def uliftPointsEquiv (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
 
 /-- The identification of the points of a presheaf of `Type u` with those of its universe lift is
 natural. -/
-private theorem uliftPointsEquiv_naturality (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem uliftPointsEquiv_naturality (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (p : Space.points B S hS F) :
     uliftPointsEquiv B S hS G (Space.pointsMap B S hS F f p) =
@@ -284,7 +286,7 @@ private theorem uliftPointsEquiv_naturality (B : BigFppfSite.{u}) (S : Scheme.{u
 /-- A morphism of presheaves of `Type u` is surjective on points exactly when its universe lift
 is. -/
 private theorem surjective_pointsMapULift_whiskerRight_iff (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) :
     Function.Surjective (Space.pointsMapULift.{u + 1} B S hS (F ⋙ uliftFunctor.{u + 1})
         (Functor.whiskerRight f uliftFunctor.{u + 1})) ↔
       Function.Surjective (Space.pointsMap B S hS F f) := by
@@ -321,23 +323,23 @@ public theorem surjective_iff_of_commutes {X X' Y Y' : Type*} (left : X → X')
 /-- A morphism of objects of the big fppf site of `S` is surjective on the points of the sheaves it
 represents exactly when the underlying morphism of schemes is surjective. -/
 public theorem surjective_pointsMapULift_sheafifiedYoneda_iff (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {source target : BigFppfOver B S hS}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {source target : BigFppfOver B S hS}
     (f : source ⟶ target) :
     Function.Surjective (Space.pointsMapULift.{u + 1} B S hS
-        (((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj source).obj)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f).hom) ↔
-      Surjective ((BigFppfOver.toScheme B S hS).map f) := by
+        (((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj source).obj)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f).hom) ↔
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) := by
   let topology := BigFppfOver.topology B S hS
   let : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let : topology.Subcanonical := inferInstance
-  let iso := Sheaf.sheafifiedYonedaIsoUliftYoneda' topology
+  let iso := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' topology
   have hbij (object : BigFppfOver B S hS) :=
     bijective_pointsMapULift_of_bijective_app B S hS (iso.hom.app object).hom
       (fun K _ hK b => ConcreteCategory.bijective_of_isIso ((iso.hom.app object).hom.app _))
   rw [surjective_iff_of_commutes
     (Space.pointsMapULift.{u + 1} B S hS _ (iso.hom.app source).hom)
     (Space.pointsMapULift.{u + 1} B S hS _ (iso.hom.app target).hom)
-    (Space.pointsMapULift.{u + 1} B S hS _ ((Sheaf.sheafifiedYoneda topology).map f).hom)
+    (Space.pointsMapULift.{u + 1} B S hS _ ((CategoryTheory.Sheaf.sheafifiedYoneda topology).map f).hom)
     (Space.pointsMapULift.{u + 1} B S hS _ ((topology.uliftYoneda.{u + 1}).map f).hom)
     (hbij source) (hbij target) (fun p => pointsMapULift_square (iso.hom.naturality f) p)]
   change Function.Surjective (Space.pointsMapULift.{u + 1} B S hS _
@@ -345,18 +347,18 @@ public theorem surjective_pointsMapULift_sheafifiedYoneda_iff (B : BigFppfSite.{
   rw [surjective_pointsMapULift_whiskerRight_iff]
   refine (Space.presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj target)
     (isAlgebraicSpace_yoneda B S hS target) source (yoneda.map f)).symm.trans ?_
-  let : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     ⟨by
       intro first second third fourth top left right bottom square hsurjective
       exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (P := (@Surjective.{u} : MorphismProperty Scheme.{u}))
+        (P := (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         (square.map (BigFppfOver.toScheme B S hS)) hsurjective⟩
   exact MorphismProperty.relative_map_iff
 
 /-! ### Stacks 0AN9 -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {R A : Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {R A : Type u}
   [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsLinearTopology R R] [CommRing A]
 
 /-- Let `R` be a weakly admissible topological ring, let `A` be an étale `R`-algebra and let
@@ -414,13 +416,13 @@ public theorem etaleFormalSpectrumMap_surjective_tfae (f : R →+* A)
         (Space.pointsMapULift.{u + 1} B S hS _
           (formalSpectrumInclusion D (OrderDual.toDual J)).hom)
         (Space.pointsMapULift.{u + 1} B S hS _
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
             ((BigAffineFppf.inclusion B S hS).map stage)).hom)
         (Space.pointsMapULift.{u + 1} B S hS _ (formalSpectrumMap hB g).hom)
         hsource htarget (fun p => (pointsMapULift_square hspec p).symm)).symm.trans
         ((surjective_pointsMapULift_sheafifiedYoneda_iff B S hS
           ((BigAffineFppf.inclusion B S hS).map stage)).trans ?_)
-      change Surjective (Spec.map (CommRingCat.ofHom
+      change AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.quotientMap kernel.val g.toRingHom hle))) ↔ _
       let equivalence := projection.quotientKerEquivOfSurjective
         (TopologicalRing.CompletionOver.projection_surjective f J)
@@ -447,11 +449,11 @@ public theorem etaleFormalSpectrumMap_surjective_tfae (f : R →+* A)
           (CommRingCat.ofHom (Ideal.quotientMap kernel.val g.toRingHom hle))
           (CommRingCat.ofHom equivalence.toRingHom)).mp hcomposed
       rw [← hfaithful]
-      have hflatSpec : Flat (Spec.map (CommRingCat.ofHom
+      have hflatSpec : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.quotientMap kernel.val g.toRingHom hle))) :=
-        (HasRingHomProperty.Spec_iff (P := @Flat)).mpr hflatStage
-      exact ⟨fun hsurjective => (flat_and_surjective_SpecMap_iff _).mp ⟨hflatSpec, hsurjective⟩,
-        fun hfaithful => ((flat_and_surjective_SpecMap_iff _).mpr hfaithful).2⟩
+        (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mpr hflatStage
+      exact ⟨fun hsurjective => (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mp ⟨hflatSpec, hsurjective⟩,
+        fun hfaithful => ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mpr hfaithful).2⟩
     exact ⟨fun hsurjective J => (hstage J).mp hsurjective,
       fun hfaithful => hB.1.elim fun J hJ => (hstage ⟨J, hJ⟩).mpr (hfaithful _)⟩
   tfae_finish
@@ -459,3 +461,4 @@ public theorem etaleFormalSpectrumMap_surjective_tfae (f : R →+* A)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

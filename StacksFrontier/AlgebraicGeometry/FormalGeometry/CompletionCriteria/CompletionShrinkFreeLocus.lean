@@ -53,17 +53,17 @@ finite free trivialisation on an open neighbourhood of the point, by
 `AlgebraicGeometry.Scheme.Modules.exists_free_restrict_of_free_stalk`; the union of those
 neighbourhoods over the points of the set is the required open, and the trivialisations restrict
 to it because finite local freeness is a pointwise condition. -/
-theorem exists_isFiniteLocallyFree_restrict_of_free_stalks {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (M : X.Modules) (hM : _root_.SheafOfModules.IsCoherent.{u} M)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_restrict_of_free_stalks {X : Scheme.{u}}
+    [IsLocallyNoetherian X] (M : X.Modules) (hM : Stacks.Root.SheafOfModules.IsCoherent.{u} M)
     (T : Set X)
     (hfree : ∀ x ∈ T, Module.Free (X.presheaf.stalk x)
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj M)) :
-    ∃ W : X.Opens, T ⊆ (W : Set X) ∧ IsFiniteLocallyFree (M.restrict W.ι) := by
+    ∃ W : X.Opens, T ⊆ (W : Set X) ∧ Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (M.restrict W.ι) := by
   classical
   choose W hmemW r hfreeW using fun x : T =>
-    exists_free_restrict_of_free_stalk M hM x.val (hfree x.val x.property)
+    Stacks.AlgebraicGeometry.Scheme.Modules.exists_free_restrict_of_free_stalk M hM x.val (hfree x.val x.property)
   have key : ∀ Wsup : X.Opens, (∀ z : Wsup.toScheme, ∃ x : T, z.val ∈ W x) →
-      IsFiniteLocallyFree (M.restrict Wsup.ι) := by
+      Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (M.restrict Wsup.ι) := by
     intro Wsup hcov z
     obtain ⟨x, hx⟩ := hcov z
     refine ⟨Wsup.ι ⁻¹ᵁ W x, hx, ULift.{u} (Fin (r x)), inferInstance, ⟨?_⟩⟩
@@ -71,7 +71,7 @@ theorem exists_isFiniteLocallyFree_restrict_of_free_stalks {X : Scheme.{u}}
       ((restrictFunctorCongr (morphismRestrict_ι Wsup.ι (W x))).app M).symm ≪≫
       (restrictFunctorComp (Wsup.ι ∣_ W x) (W x).ι).app M ≪≫
       (restrictFunctor (Wsup.ι ∣_ W x)).mapIso (hfreeW x).some ≪≫
-      (restrictFreeIso (Wsup.ι ∣_ W x) _).symm
+      (Stacks.AlgebraicGeometry.Scheme.Modules.restrictFreeIso (Wsup.ι ∣_ W x) _).symm
   exact ⟨⨆ x : T, W x, fun t ht => Opens.mem_iSup.mpr ⟨⟨t, ht⟩, hmemW ⟨t, ht⟩⟩,
     key _ fun z => Opens.mem_iSup.mp z.property⟩
 
@@ -107,7 +107,7 @@ theorem exists_isFiniteLocallyFree_completion_of_free_stalks
         Nonempty (((completionFunctor V'.toScheme ((idealOnOpen S).comap V'.ι)).obj G').obj ≅
           F.obj ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor V'.ι) := by
   obtain ⟨W, hTW, hWflf⟩ :=
-    Scheme.Modules.exists_isFiniteLocallyFree_restrict_of_free_stalks G.obj G.property
+    AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_restrict_of_free_stalks G.obj G.property
       (V.ι.base ⁻¹' T) hfreeT
   have hV'V : V.ι ''ᵁ W ≤ V := by
     have h1 : V.ι ''ᵁ W ≤ V.ι ''ᵁ (⊤ : V.toScheme.Opens) := V.ι.image_mono le_top
@@ -122,7 +122,7 @@ theorem exists_isFiniteLocallyFree_completion_of_free_stalks
   refine ⟨V.ι ''ᵁ W, ?_, hV'V,
     restrictCoherentModules (S.U.toScheme.homOfLE hV'V) G, ?_, ⟨?_⟩⟩
   · exact fun t ht => ⟨⟨t, hTV ht⟩, hTW ht, rfl⟩
-  · refine Scheme.Modules.IsFiniteLocallyFree.of_iso ?_
+  · refine AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso ?_
       (hWflf.restrict (V.ι.isoImage W).inv)
     exact ((Scheme.Modules.restrictFunctorComp (V.ι.isoImage W).inv W.ι).app G.obj).symm ≪≫
       (Scheme.Modules.restrictFunctorCongr hψ).app G.obj

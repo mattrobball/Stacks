@@ -121,20 +121,22 @@ rendering and not a tag.
 * [Stacks Project, Tag 0935](https://stacks.math.columbia.edu/tag/0935)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal SheafOfModules
-open PresheafOfModules (sqZeroExtPresheafAnySite sqZeroExtInlAnySite sqZeroExtFstAnySite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal _root_.SheafOfModules
+open _root_.Stacks.PresheafOfModules (sqZeroExtPresheafAnySite sqZeroExtInlAnySite sqZeroExtFstAnySite
   sqZeroExtSndAnySite sqZeroExtMkAnySite sqZeroExt_ext_anySite)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The square-zero extension as an algebra sheaf -/
@@ -259,7 +261,7 @@ def sqZeroProdEquiv (M : Modules.{u, u} B S hS F hF) (W : SmallEtale B S hS F) :
 /-- The sections of a free `𝒪_F`-module over an affine chart, as a linear equivalence with the
 finitely supported families of regular functions.  This is
 `AlgebraicGeometry.Space.bijective_freeSectionsMap_of_isAffine` read as an equivalence. -/
-def freeChartEquiv (I : Type u) (W : SmallEtale B S hS F) (hW : IsAffine (chartScheme W)) :
+def freeChartEquiv (I : Type u) (W : SmallEtale B S hS F) (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     (I →₀ chartRing B S hS F hF W) ≃ₗ[chartRing B S hS F hF W]
       ((free (R :=
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
@@ -274,7 +276,7 @@ def freeChartEquiv (I : Type u) (W : SmallEtale B S hS F) (hW : IsAffine (chartS
 `𝒪_F`-module along a morphism of affine charts is coefficientwise restriction of functions.  This
 is `AlgebraicGeometry.Space.freeSectionsMap_restrict` transported across the equivalence. -/
 theorem freeChartEquiv_symm_restrict (I : Type u) {U V : SmallEtale B S hS F} (f : V ⟶ U)
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (y : (free (R :=
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) I).val.obj
         (op U))
@@ -303,7 +305,7 @@ module component the `I`-indexed ones, by
 `AlgebraicGeometry.Space.sqZeroProdEquiv`, `AlgebraicGeometry.Space.freeChartEquiv` and
 `Finsupp.sumFinsuppLEquivProdFinsupp`. -/
 def sqZeroFreeChartEquiv (I : Type u) (W : SmallEtale B S hS F)
-    (hW : IsAffine (chartScheme W)) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     ((sqZeroAlgebraSheaf B S hS F hF
           (free (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
             I)).underlyingModule.val.obj (op W)) ≃ₗ[chartRing B S hS F hF W]
@@ -318,7 +320,7 @@ def sqZeroFreeChartEquiv (I : Type u) (W : SmallEtale B S hS F)
 /-- The `Unit`-indexed coefficient of `AlgebraicGeometry.Space.sqZeroFreeChartEquiv` is the ring
 component. -/
 theorem sqZeroFreeChartEquiv_inl (I : Type u) (W : SmallEtale B S hS F)
-    (hW : IsAffine (chartScheme W))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (x : (sqZeroAlgebraSheaf B S hS F hF
       (free (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
         I)).underlyingModule.val.obj (op W)) (t : Unit) :
@@ -330,7 +332,7 @@ theorem sqZeroFreeChartEquiv_inl (I : Type u) (W : SmallEtale B S hS F)
 /-- The `I`-indexed coefficients of `AlgebraicGeometry.Space.sqZeroFreeChartEquiv` are those of
 the module component. -/
 theorem sqZeroFreeChartEquiv_inr (I : Type u) (W : SmallEtale B S hS F)
-    (hW : IsAffine (chartScheme W))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (x : (sqZeroAlgebraSheaf B S hS F hF
       (free (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
         I)).underlyingModule.val.obj (op W)) (i : I) :
@@ -372,7 +374,7 @@ its rank**, over an affine chart whose regular functions are not the zero ring: 
 the free module already are, by `AlgebraicGeometry.Space.le_mk_sections_free`, and `m ↦ (0, m)` is
 injective. -/
 theorem le_mk_sections_sqZeroFree (I : Type u) (W : SmallEtale B S hS F)
-    (hW : IsAffine (chartScheme W)) (h1 : (1 : chartRing B S hS F hF W) ≠ 0) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (h1 : (1 : chartRing B S hS F hF W) ≠ 0) :
     #I ≤ #((sqZeroAlgebraSheaf B S hS F hF
       (free (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
         I)).right.obj.obj (op W)) := by
@@ -392,7 +394,7 @@ It cannot be dropped: over the empty algebraic space every sheaf has exactly one
 every chart, so no sheaf has `B.cutoff` sections and no size obstruction exists. -/
 def HasNonzeroAffineChart (X : AlgebraicSpaces B S hS) : Prop :=
   ∃ W : SmallEtale B S hS X.obj,
-    IsAffine (chartScheme W) ∧ (1 : chartRing B S hS X.obj X.property W) ≠ 0
+    AlgebraicGeometry.IsAffine (chartScheme W) ∧ (1 : chartRing B S hS X.obj X.property W) ≠ 0
 
 /-- **A quasi-coherent `𝒪_X`-algebra with at least `B.cutoff` sections over a single chart**, on
 any algebraic space with an affine chart carrying a nonzero ring of functions: the square-zero
@@ -402,7 +404,7 @@ This is the algebra half of the obstruction, which
 `AlgebraicGeometry.Space.exists_isQuasicoherentOnSite_cutoff_le_mk_sections` supplies only for
 modules. -/
 theorem exists_quasicoherentAlgebra_cutoff_le_mk_sections (X : AlgebraicSpaces B S hS)
-    (W : SmallEtale B S hS X.obj) (hW : IsAffine (chartScheme W))
+    (W : SmallEtale B S hS X.obj) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (h1 : (1 : chartRing B S hS X.obj X.property W) ≠ 0) :
     ∃ A : QuasicoherentAlgebra B S hS X, B.cutoff ≤ #(A.obj.right.obj.obj (op W)) :=
   ⟨⟨sqZeroAlgebraSheaf B S hS X.obj X.property
@@ -435,3 +437,4 @@ theorem not_nonempty_affineAlgebraAntiEquivalence_of_hasNonzeroAffineChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

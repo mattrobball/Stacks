@@ -29,13 +29,15 @@ keeps the sequence exact and the five lemma makes the counit invertible at the m
 * [Stacks Project, Tag 0DHE](https://stacks.math.columbia.edu/tag/0DHE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **The counit at the middle term of an extension.** Let `L ⊣ R` with `L` exact, and let
 `0 → S₁ → S₂ → S₃ → 0` be short exact with `R¹R(S₁) = 0`. Then `R` keeps the sequence short
@@ -68,8 +70,9 @@ theorem shortExact_map_and_isIso_counit_app_X₂_simplicialQuasicoherentWeakSerr
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   {a : U ⟶ (SimplicialObject.const T.Spaces).obj X}
 
 variable (U) in
@@ -93,9 +96,9 @@ theorem isWeakSerreClass_isQuasicoherentOnSite_ringedSite_of_preservesFiniteLimi
     [hex : PreservesFiniteLimits
       (Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules.{u + 1, u + 1, u + 1,
         u + 1, u + 1, u + 1} (augmentationRingedToposHom a).toModulesHom)] :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (J := (ringedSite U).J)
-        (ringedSite U).O)).IsWeakSerreClass := by
+        (ringedSite U).O))) := by
   let P := SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (J := (ringedSite U).J)
         (ringedSite U).O)
@@ -111,7 +114,7 @@ theorem isWeakSerreClass_isQuasicoherentOnSite_ringedSite_of_preservesFiniteLimi
     (augmentationRingedToposHom a)
   have hd := descent_quasicoherent_of_isHypercoveringAugmentation h
   have hexAp : PreservesFiniteLimits Ap := hex
-  have : QX.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass QX) :=
     isWeakSerreClass_isQuasicoherentOnSite_spacesEtaleRingedSite_spacesEtaleQuasicoherentWeakSerre
       T.schemeSite S T.scheme_mem X
   have := RingedToposHom.pushforwardModules_additive (augmentationRingedToposHom a)
@@ -153,16 +156,17 @@ theorem isWeakSerreClass_isQuasicoherentOnSite_ringedSite_of_preservesFiniteLimi
         obtain ⟨q1, c1⟩ := key _ h1
         obtain ⟨q3, c3⟩ := key _ h3
         have hR : IsZero ((Aq.rightDerived 1).obj T'.X₁) := by
-          have : (Aq.obj T'.X₁).IsQuasicoherentOnSite := q1
+          have : (SheafOfModules.IsQuasicoherentOnSite (Aq.obj T'.X₁)) := q1
           exact (isZero_rightDerived_augmentationRingedToposHom_pushforwardModules_pullbackModules
             h (Aq.obj T'.X₁) 1 one_pos).of_iso
               ((Aq.rightDerived 1).mapIso (@asIso _ _ _ _ _ c1)).symm
         obtain ⟨hT', c2⟩ :=
-          adj.shortExact_map_and_isIso_counit_app_X₂_simplicialQuasicoherentWeakSerreOfExact
-            hT c1 c3 hR
+          (CategoryTheory.Adjunction.shortExact_map_and_isIso_counit_app_X₂_simplicialQuasicoherentWeakSerreOfExact adj
+            hT c1 c3 hR)
         exact back _ (QX.prop_X₂_of_shortExact hT' q1 q3) c2 }
   exact { }
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

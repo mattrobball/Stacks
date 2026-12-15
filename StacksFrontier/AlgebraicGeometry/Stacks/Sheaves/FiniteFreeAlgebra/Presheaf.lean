@@ -46,13 +46,15 @@ say precisely that it preserves the unit and the multiplication.
 * [Stacks Project, Tag 05YN](https://stacks.math.columbia.edu/tag/05YN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -308,3 +310,4 @@ end
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

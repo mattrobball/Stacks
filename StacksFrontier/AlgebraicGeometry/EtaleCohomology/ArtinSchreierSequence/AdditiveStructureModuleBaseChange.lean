@@ -30,7 +30,7 @@ structure module of `AlgebraicGeometry.QcohEtale.restriction`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.QcohEtale Stacks.EtaleCohomology
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.QcohEtale Stacks.EtaleCohomology
 
 universe w u
 
@@ -169,81 +169,81 @@ def etaleMapIso {X : Scheme.{u}} {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuas
   inv_hom_id := by rw [← etaleMap_comp, e.inv_hom_id, etaleMap_id]
 
 /-- **`𝒪_Xᵉ ≅ 𝐆_a`** (Stacks 03P6, coefficients raised). -/
-def unitEtaleIso (X : Scheme.{u}) : etaleSheaf (Scheme.unitModule X) ≅ additiveSheaf.{u, u + 1} X :=
+def unitEtaleIso (X : Scheme.{u}) : etaleSheaf (AlgebraicGeometry.Scheme.unitModule X) ≅ additiveSheaf.{u, u + 1} X :=
   (sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}).mapIso
-    (additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).symm ≪≫ additiveSheafBaseUliftIso X
+    (AlgebraicGeometry.additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).symm ≪≫ AlgebraicGeometry.additiveSheafBaseUliftIso X
 
 /-- On sections, `𝒪_Xᵉ ≅ 𝐆_a` is `Scheme.Modules.pullbackUnitIso`. -/
 theorem unitEtaleIso_hom_app {X : Scheme.{u}} (T : X.Etale)
-    (s : Γ((Scheme.Modules.pullback T.hom).obj (Scheme.unitModule X), ⊤)) :
+    (s : Γ((Scheme.Modules.pullback T.hom).obj (AlgebraicGeometry.Scheme.unitModule X), ⊤)) :
     (unitEtaleIso X).hom.hom.app (op T) (ULift.up s) =
-      ofSection.{u, u + 1} ((Scheme.Modules.pullbackUnitIso T.hom).hom.app ⊤ s) := rfl
+      ofSection.{u, u + 1} ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso T.hom).hom.app ⊤ s) := rfl
 
 variable {X Y : Scheme.{u}} (g : Y ⟶ X)
 
 /-- **`(g^* 𝒪_X)ᵉ ≅ 𝐆_{a,Y}`.** -/
 def pullbackUnitEtaleIso :
-    etaleSheaf ((Scheme.Modules.pullback g).obj (Scheme.unitModule X)) ≅
+    etaleSheaf ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X)) ≅
       additiveSheaf.{u, u + 1} Y :=
-  etaleMapIso (Scheme.Modules.pullbackUnitIso g) ≪≫ unitEtaleIso Y
+  etaleMapIso (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g) ≪≫ unitEtaleIso Y
 
 /-- On sections, `(g^* 𝒪_X)ᵉ ≅ 𝐆_{a,Y}` is the composite of the two `pullbackUnitIso`s. -/
 theorem pullbackUnitEtaleIso_hom_app (T : Y.Etale)
     (m : Γ((Scheme.Modules.pullback T.hom).obj
-      ((Scheme.Modules.pullback g).obj (Scheme.unitModule X)), ⊤)) :
+      ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X)), ⊤)) :
     (pullbackUnitEtaleIso g).hom.hom.app (op T) (ULift.up m) =
-      ofSection.{u, u + 1} ((Scheme.Modules.pullbackUnitIso T.hom).hom.app ⊤
-        (((Scheme.Modules.pullback T.hom).map (Scheme.Modules.pullbackUnitIso g).hom).app ⊤ m)) :=
+      ofSection.{u, u + 1} ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso T.hom).hom.app ⊤
+        (((Scheme.Modules.pullback T.hom).map (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom).app ⊤ m)) :=
   rfl
 
 /-- **The two units agree under `𝒪ᵉ ≅ 𝐆_a`.** -/
 theorem unitEtaleIso_comp_gaUnit :
     (unitEtaleIso X).hom ≫ gaUnit g =
-      unit g (Scheme.unitModule X) ≫ (etalePush g).map (pullbackUnitEtaleIso g).hom := by
+      unit g (AlgebraicGeometry.Scheme.unitModule X) ≫ (etalePush g).map (pullbackUnitEtaleIso g).hom := by
   ext T s
   obtain ⟨s⟩ := s
   let A := (baseChangeOver g).obj T.unop
   let c := (baseChangeCounit g).app T.unop
   change ofSection.{u, u + 1} ((counitLeft g T.unop).appTop
-      ((Scheme.Modules.pullbackUnitIso T.unop.hom).hom.app ⊤ s)) =
-    ofSection.{u, u + 1} ((Scheme.Modules.pullbackUnitIso A.hom).hom.app ⊤
-      (((Scheme.Modules.pullback A.hom).map (Scheme.Modules.pullbackUnitIso g).hom).app ⊤
-        (((Scheme.Modules.pullbackComp A.hom g).inv.app (Scheme.unitModule X)).app ⊤
-          (pullbackSectionsMap (Scheme.unitModule X) c s))))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso T.unop.hom).hom.app ⊤ s)) =
+    ofSection.{u, u + 1} ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso A.hom).hom.app ⊤
+      (((Scheme.Modules.pullback A.hom).map (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom).app ⊤
+        (((Scheme.Modules.pullbackComp A.hom g).inv.app (AlgebraicGeometry.Scheme.unitModule X)).app ⊤
+          (AlgebraicGeometry.pullbackSectionsMap (AlgebraicGeometry.Scheme.unitModule X) c s))))
   refine congrArg ofSection.{u, u + 1} ?_
   have h2 := ConcreteCategory.congr_hom (congrArg (fun φ => Scheme.Modules.Hom.app φ ⊤)
-    (Scheme.Modules.pullbackUnitIso_comp A.hom g)) (pullbackSectionsMap (Scheme.unitModule X) c s)
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp A.hom g)) (AlgebraicGeometry.pullbackSectionsMap (AlgebraicGeometry.Scheme.unitModule X) c s)
   simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] at h2
-  exact (pullbackUnitIso_hom_app_top_pullbackSectionsMap c s).symm.trans h2.symm
+  exact (AlgebraicGeometry.pullbackUnitIso_hom_app_top_pullbackSectionsMap c s).symm.trans h2.symm
 
 /-- `𝒪ᵉ ≅ 𝐆_a` intertwines multiplication by global functions. -/
 theorem etaleScalar_comp_unitEtaleIso (r : Γ(Y, ⊤)) :
-    etaleScalar (Scheme.unitModule Y) r ≫ (unitEtaleIso Y).hom =
+    etaleScalar (AlgebraicGeometry.Scheme.unitModule Y) r ≫ (unitEtaleIso Y).hom =
       (unitEtaleIso Y).hom ≫ gaScalar r := by
   ext T x
   obtain ⟨x⟩ := x
   exact congrArg ULift.up (Scheme.Modules.Hom.app_smul
-    (Scheme.Modules.pullbackUnitIso T.unop.hom).hom (T.unop.hom.appTop r) x)
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso T.unop.hom).hom (T.unop.hom.appTop r) x)
 
 /-- `(g^* 𝒪_X)ᵉ ≅ 𝐆_{a,Y}` intertwines multiplication by global functions. -/
 theorem etaleScalar_comp_pullbackUnitEtaleIso (r : Γ(Y, ⊤)) :
-    etaleScalar ((Scheme.Modules.pullback g).obj (Scheme.unitModule X)) r ≫
+    etaleScalar ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X)) r ≫
         (pullbackUnitEtaleIso g).hom =
       (pullbackUnitEtaleIso g).hom ≫ gaScalar r := by
-  change _ ≫ etaleMap (Scheme.Modules.pullbackUnitIso g).hom ≫ (unitEtaleIso Y).hom =
-    (etaleMap (Scheme.Modules.pullbackUnitIso g).hom ≫ (unitEtaleIso Y).hom) ≫ gaScalar r
+  change _ ≫ etaleMap (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom ≫ (unitEtaleIso Y).hom =
+    (etaleMap (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom ≫ (unitEtaleIso Y).hom) ≫ gaScalar r
   rw [← Category.assoc, etaleScalar_comp_etaleMap, Category.assoc,
     etaleScalar_comp_unitEtaleIso, Category.assoc]
 
 /-- **The two comparisons agree under `𝒪ᵉ ≅ 𝐆_a`.** -/
 theorem gaComparison_unitEtaleIso :
     (etaleAbelianInverseImage.{u, u + 1} g).map (unitEtaleIso X).hom ≫ gaComparison g =
-      comparison g (Scheme.unitModule X) ≫ (pullbackUnitEtaleIso g).hom := by
+      comparison g (AlgebraicGeometry.Scheme.unitModule X) ≫ (pullbackUnitEtaleIso g).hom := by
   apply ((etaleAdj g).homEquiv _ _).injective
   rw [(etaleAdj g).homEquiv_naturality_left, (etaleAdj g).homEquiv_naturality_right,
     gaComparison, Equiv.apply_symm_apply]
   change _ = (etaleAdj g).homEquiv _ _ (((etaleAdj g).homEquiv _ _).symm
-      (unit g (Scheme.unitModule X))) ≫ _
+      (unit g (AlgebraicGeometry.Scheme.unitModule X))) ≫ _
   rw [Equiv.apply_symm_apply, unitEtaleIso_comp_gaUnit]
 
 end Identification
@@ -309,9 +309,9 @@ theorem gaRestriction_scalar (r : Γ(X, ⊤)) (q : ℕ)
 attribute [local instance] Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback in
 /-- **The base change map of `𝐆_a` is the base change map of the structure module.** -/
 theorem gaRestriction_unitEtaleIso (q : ℕ)
-    (x : Sheaf.H.{w} (etaleSheaf (Scheme.unitModule X)) q) :
+    (x : Sheaf.H.{w} (etaleSheaf (AlgebraicGeometry.Scheme.unitModule X)) q) :
     gaRestriction g q (Sheaf.H.map (unitEtaleIso X).hom q x) =
-      Sheaf.H.map (pullbackUnitEtaleIso g).hom q (restriction g (Scheme.unitModule X) q x) := by
+      Sheaf.H.map (pullbackUnitEtaleIso g).hom q (restriction g (AlgebraicGeometry.Scheme.unitModule X) q x) := by
   exact gaRestriction_map_comp_eq g _ _ _ (gaComparison_unitEtaleIso g) q x
 
 end Restriction

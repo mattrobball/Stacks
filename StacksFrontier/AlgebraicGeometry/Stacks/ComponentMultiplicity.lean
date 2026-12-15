@@ -70,13 +70,15 @@ spelling, which is the one Stacks 04ZS is stated in.
 * [Stacks Project, Tag 0DR5](https://stacks.math.columbia.edu/tag/0DR5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u w
 
@@ -111,7 +113,7 @@ private theorem closure_image_mem_irreducibleComponents_of_isOpenMap
 
 /-- An irreducible component of a locally Noetherian space contains a nonempty open set. -/
 private theorem exists_isOpen_nonempty_subset_of_isLocallyNoetherianSpace
-    {α : Type*} [TopologicalSpace α] (hα : IsLocallyNoetherianSpace α)
+    {α : Type*} [TopologicalSpace α] (hα : Stacks.TopologicalSpace.IsLocallyNoetherianSpace α)
     {T : Set α} (hT : T ∈ irreducibleComponents α) :
     ∃ V : Set α, IsOpen V ∧ V.Nonempty ∧ V ⊆ T := by
   obtain ⟨x, hx⟩ := hT.1.nonempty
@@ -132,7 +134,7 @@ irreducible component of the target is the closure of the image of an irreducibl
 source. -/
 private theorem exists_mem_irreducibleComponents_closure_image_eq_of_surjective
     {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    (hβ : IsLocallyNoetherianSpace β) (f : α → β) (hs : Function.Surjective f)
+    (hβ : Stacks.TopologicalSpace.IsLocallyNoetherianSpace β) (f : α → β) (hs : Function.Surjective f)
     (hc : ∀ T ∈ irreducibleComponents α, closure (f '' T) ∈ irreducibleComponents β)
     {Z : Set β} (hZ : Z ∈ irreducibleComponents β) :
     ∃ T ∈ irreducibleComponents α, closure (f '' T) = Z := by
@@ -149,7 +151,7 @@ private theorem exists_mem_irreducibleComponents_closure_image_eq_of_surjective
 
 /-! ### The map on points of a scheme chart -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The map on points induced by a 1-morphism to an algebraic stack over `S` from the algebraic
 stack of a scheme `U` of the site, read as a map out of the topological space of `U` along the
@@ -199,24 +201,24 @@ Noetherian algebraic stack over `S` is locally Noetherian. -/
 theorem isLocallyNoetherian_of_isSmooth (U : BigFppfOver B S hS)
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hN : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳)
     (f : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳) (hf : IsSmooth B S hS f) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-  let _ : ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocallyNoetherian X)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+  let _ : ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   (Stack.exists_scheme_atlas_iff_forall_scheme B S hS
-    (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳).1 hN U f hf
+    (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳).1 hN U f hf
 
 /-- A scheme of the site carrying a smooth 1-morphism from its algebraic stack to a locally
 Noetherian algebraic stack over `S` has locally Noetherian topological space. -/
 theorem isLocallyNoetherianSpace_of_isSmooth (U : BigFppfOver B S hS)
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hN : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳)
     (f : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳) (hf : IsSmooth B S hS f) :
-    IsLocallyNoetherianSpace ((BigFppfOver.toScheme B S hS).obj U) :=
-  let _ : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    Stacks.TopologicalSpace.IsLocallyNoetherianSpace ((BigFppfOver.toScheme B S hS).obj U) :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
     isLocallyNoetherian_of_isSmooth B S hS U 𝒳 hN f hf
   isLocallyNoetherianSpace_of_isLocallyNoetherian _
 
@@ -229,7 +231,7 @@ an irreducible component of the space of points of Stacks 04XL. -/
 theorem closure_image_chartPointMap_mem_irreducibleComponents (U : BigFppfOver B S hS)
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hN : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳)
     (f : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳) (hf : IsSmooth B S hS f)
     (T : Set ((BigFppfOver.toScheme B S hS).obj U))
     (hT : T ∈ irreducibleComponents ((BigFppfOver.toScheme B S hS).obj U)) :
@@ -249,7 +251,7 @@ Stacks 04XL is the closure of the image of an irreducible component of `U`. -/
 theorem exists_mem_irreducibleComponents_closure_image_eq (U : BigFppfOver B S hS)
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hN : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳)
     (f : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳) (hf : IsSmooth B S hS f)
     (hfs : Stack.IsSurjective B S hS f) :
     letI := Stack.pointTopology B S hS 𝒳.val
@@ -266,3 +268,4 @@ theorem exists_mem_irreducibleComponents_closure_image_eq (U : BigFppfOver B S h
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

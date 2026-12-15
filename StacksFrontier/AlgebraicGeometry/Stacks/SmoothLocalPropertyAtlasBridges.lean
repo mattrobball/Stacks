@@ -63,11 +63,13 @@ algebraic stack of a scheme over `S`, which is the fourth clause of
 * [Stacks Project, Tag 075U](https://stacks.math.columbia.edu/tag/075U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -75,20 +77,20 @@ universe u w
 
 section Descent
 
-variable (P : ObjectProperty Scheme.{u})
-  [P.IsLocal (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}))]
+variable (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+  [P.IsLocal (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
 
 /-- **Stacks 0348, downwards.** A property of schemes local in the smooth topology holds on the
 source of a smooth morphism whose target has it. -/
-theorem prop_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : Smooth f) (hY : P Y) : P X := by
-  let Z : Bool → Scheme.{u} := fun b => if b then Y else X
+theorem prop_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hf : AlgebraicGeometry.Smooth f) (hY : P Y) : P X := by
+  let Z : Bool → AlgebraicGeometry.Scheme.{u} := fun b => if b then Y else X
   let g : ∀ b, Z b ⟶ Y := fun b => by
     cases b
     · exact f
     · exact 𝟙 Y
   have hR : Presieve.ofArrows Z g ∈
-      Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}) Y := by
-    refine (Scheme.ofArrows_mem_precoverage_iff (@Smooth : MorphismProperty Scheme.{u})).2
+      AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) Y := by
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})).2
       ⟨fun y => ⟨true, by simp [Z, g]⟩, fun b => ?_⟩
     cases b
     · simpa [Z, g] using hf
@@ -98,10 +100,10 @@ theorem prop_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : Smooth f) (hY : P 
 
 /-- **Stacks 0348, upwards.** A property of schemes local in the smooth topology holds on the
 target of a smooth surjective morphism whose source has it. -/
-theorem prop_of_smooth_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : Smooth f)
+theorem prop_of_smooth_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hf : AlgebraicGeometry.Smooth f)
     (hsurj : Function.Surjective f.base) (hX : P X) : P Y := by
   refine ObjectProperty.IsLocal.of_presieve
-    ((Scheme.singleton_mem_precoverage_iff (@Smooth : MorphismProperty Scheme.{u}) f).2
+    ((AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) f).2
       ⟨hsurj, hf⟩) fun _ _ hg => ?_
   cases hg
   exact hX
@@ -112,18 +114,18 @@ end Descent
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Smoothness of a morphism of representable algebraic spaces is smoothness of the morphism
 of schemes.** -/
 theorem smooth_of_isSmooth_yonedaMap {U V : BigFppfOver B S hS} (g : U ⟶ V)
     (hg : IsSmooth B S hS (yoneda.map g)) :
-    Smooth ((BigFppfOver.toScheme B S hS).map g) :=
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map g) :=
   hg U V (yoneda.map (𝟙 U)) (yoneda.map (𝟙 V)) g
     ((presheaf_yoneda_map_etale_iff B S hS (𝟙 U)).2
-      (by simpa using inferInstanceAs (Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj U)))))
+      (by simpa using inferInstanceAs (AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj U)))))
     ((presheaf_yoneda_map_etale_iff B S hS (𝟙 V)).2
-      (by simpa using inferInstanceAs (Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj V)))))
+      (by simpa using inferInstanceAs (AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj V)))))
     (by simp)
 
 /-- **Surjectivity on points of a morphism of representable algebraic spaces is surjectivity of
@@ -168,7 +170,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A smooth 1-morphism of algebraic stacks representable by algebraic spaces induces a smooth
 morphism of those algebraic spaces.** This is the forward half of Stacks 06FM for representable
@@ -181,9 +183,9 @@ theorem isSmooth_representingMap_of_isSmooth
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsSmooth B S hS f) :
     Space.IsSmooth B S hS (representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom) :=
   (hasPropertyOnSomeSmoothDiagram_iff_represented.{u, w} B S hS _ hsm
@@ -195,9 +197,9 @@ theorem isSurjective_representingMap_of_isSurjective
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴) (hf : IsSurjective B S hS f) :
     Space.IsSurjective B S hS (representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom) :=
   isSurjective_representingMap_of_isSurjectiveOnObjects B S hS f.hom F G eF eG
@@ -251,7 +253,7 @@ theorem isSurjectiveOnObjects_associatedMap
     (h : F ⟶ G) (hh : Space.IsSurjective B S hS h) :
     IsSurjectiveOnObjects B S hS (fibredCategory B S hS F).val.p
       (fibredCategory B S hS G).val.p
-      (CatFiberedInGroupoids.homFunctor (associatedMap B S hS h).val) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (associatedMap B S hS h).val) := by
   have hrep := isRepresentableByAlgebraicSpaces_associatedMap B S hS hF hG h
   refine (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS
     (associatedMap B S hS h).val hrep).2 ?_
@@ -268,3 +270,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

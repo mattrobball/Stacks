@@ -44,9 +44,10 @@ remark's action of `Hom(𝒦, 𝒬 ⊗ 𝒥)` is the action above.
 * [Stacks Project, Tag 0CZV](https://stacks.math.columbia.edu/tag/0CZV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace Deformation.ToposThickening
 
@@ -416,3 +417,4 @@ end ExtensionAlong
 end Deformation.ToposThickening
 
 end
+end Stacks

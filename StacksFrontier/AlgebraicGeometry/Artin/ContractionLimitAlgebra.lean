@@ -38,6 +38,7 @@ by `hL`.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -227,3 +228,4 @@ theorem exists_stage_ringHom
 end AlgebraicGeometry.Artin.StageLift
 
 end
+end Stacks

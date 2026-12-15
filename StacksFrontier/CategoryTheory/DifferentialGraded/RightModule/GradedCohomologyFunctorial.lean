@@ -65,13 +65,14 @@ and no transport is visible.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DGCategory
 
 universe v u r
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace RightModule
 
@@ -265,3 +266,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

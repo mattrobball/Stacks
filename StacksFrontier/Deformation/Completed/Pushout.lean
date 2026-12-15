@@ -29,12 +29,13 @@ subsequent constructions can obtain the relevant pushouts by typeclass inference
 
 public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Pushouts of Noetherian complete local algebras -/
 
 section
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 universe u v w
 
 namespace CompleteLocalAlgCat
@@ -45,7 +46,7 @@ attribute [local instance] CompleteLocalAlgCat.commRing
   CompleteLocalAlgCat.algebra
 
 open CompleteLocalAlgCat
-open IsLocalRing
+open _root_.IsLocalRing
 
 
 
@@ -978,3 +979,4 @@ end CompleteLocalAlgCat
 end
 
 end Deformation
+end Stacks

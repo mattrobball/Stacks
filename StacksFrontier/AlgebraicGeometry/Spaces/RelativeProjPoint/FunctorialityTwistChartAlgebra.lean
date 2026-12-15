@@ -102,23 +102,23 @@ end Stacks.AlgebraicGeometry.Tag07ZGTwist
 
 namespace AlgebraicGeometry.Space.RelativeProjHomPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : AlgebraicSpaces B S hS} {P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {πP : P ⟶ X.obj}
-  {πQ : Q ⟶ X.obj} {dP : RelativeProjPoints B S hS πP} {dQ : RelativeProjPoints B S hS πQ}
-  (hψ : RelativeProjHomPoints dP dQ) (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X.obj) (n : ℤ)
-  {M₁ : (SheafOfModules.isQuasicoherent ((BigFppfOver.toScheme B S hS).obj
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {P Q : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {πP : P ⟶ X.obj}
+  {πQ : Q ⟶ X.obj} {dP : Stacks.AlgebraicGeometry.Space.RelativeProjPoints B S hS πP} {dQ : Stacks.AlgebraicGeometry.Space.RelativeProjPoints B S hS πQ}
+  (hψ : Stacks.AlgebraicGeometry.Space.RelativeProjHomPoints dP dQ) (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (f : yoneda.obj T ⟶ X.obj) (n : ℤ)
+  {M₁ : (SheafOfModules.isQuasicoherent ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
     (dP.fibre T f)).ringCatSheaf).FullSubcategory}
-  (p : (BigFppfOver.toScheme B S hS).obj (dP.fibre T f) ⟶ (relativeProj (dP.algebra T f)).scheme)
+  (p : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (dP.fibre T f) ⟶ (relativeProj (dP.algebra T f)).scheme)
   (hp : p = (dP.fibreIso T f).hom)
-  (c₁ : @Iso (SheafOfModules.{u} ((BigFppfOver.toScheme B S hS).obj
+  (c₁ : @Iso (SheafOfModules.{u} ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
       (dP.fibre T f)).ringCatSheaf) _ M₁.obj
     ((Scheme.Modules.pullback p).obj
       ((Stacks.AlgebraicGeometry.Tag07ZGTwist.twistAlgebra (dP.algebra T f)).piece n)))
-  {M₂ : (SheafOfModules.isQuasicoherent ((BigFppfOver.toScheme B S hS).obj
+  {M₂ : (SheafOfModules.isQuasicoherent ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
     (dQ.fibre T f)).ringCatSheaf).FullSubcategory}
-  (q : (BigFppfOver.toScheme B S hS).obj (dQ.fibre T f) ⟶ (relativeProj (dQ.algebra T f)).scheme)
+  (q : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (dQ.fibre T f) ⟶ (relativeProj (dQ.algebra T f)).scheme)
   (hq : q = (dQ.fibreIso T f).hom)
-  (c₂ : @Iso (SheafOfModules.{u} ((BigFppfOver.toScheme B S hS).obj
+  (c₂ : @Iso (SheafOfModules.{u} ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
       (dQ.fibre T f)).ringCatSheaf) _ M₂.obj
     ((Scheme.Modules.pullback q).obj
       ((Stacks.AlgebraicGeometry.Tag07ZGTwist.twistAlgebra (dQ.algebra T f)).piece n)))
@@ -127,17 +127,17 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 algebras**: on `U(ψ) ×_X T`, up to the identifications `c₁`, `c₂` of the modules with the twists,
 it is the degree-`n` component of Tag 07ZG's `θ` for `ψ|_T` read on the chart, a map of sheaves of
 graded algebras (`Stacks.AlgebraicGeometry.Tag07ZGTwist.chartTwistHom_map_mul`). -/
-theorem chartTwistMap_hom_eq_chartTwistAlgebraHom_app :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjHomPoints.chartTwistMap_hom_eq_chartTwistAlgebraHom_app :
     (hψ.chartTwistMap T f n p hp c₁ q hq c₂).hom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (hψ.chartMapHom T f))).map
+      (Scheme.Modules.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hψ.chartMapHom T f))).map
           c₁.hom ≫
         (Stacks.AlgebraicGeometry.Tag07ZGTwist.chartTwistAlgebraHom (hψ.hom T f)
-          ((BigFppfOver.toScheme B S hS).map (hψ.chartMapHom T f))
-          ((BigFppfOver.toScheme B S hS).map (hψ.chartIncl T f)) p q (hψ.chartSchemeIso T f).hom
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hψ.chartMapHom T f))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hψ.chartIncl T f)) p q (hψ.chartSchemeIso T f).hom
           (hψ.toScheme_map_chartMapHom_comp_of_eq T f p hp)
           (hψ.toScheme_map_chartIncl_comp_of_eq T f q hq)
           (Stacks.AlgebraicGeometry.Tag07ZGTwist.relativeTwistAlgebraHom (hψ.hom T f))).app n ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (hψ.chartIncl T f))).map
+        (Scheme.Modules.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hψ.chartIncl T f))).map
           c₂.inv :=
   rfl
 

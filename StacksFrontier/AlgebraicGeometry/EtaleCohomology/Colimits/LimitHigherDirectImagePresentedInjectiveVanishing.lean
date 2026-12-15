@@ -47,8 +47,8 @@ by [Stacks, Tag 09YQ] over the localisation,
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -111,12 +111,12 @@ theorem isZero_rightDerived_sheafSections_mk_of_subsingleton {U : Scheme.{u}} (j
     [Etale j] (n : ℕ) (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})
     (h : Subsingleton (Sheaf.H ((etaleAbelianInverseImage.{u, u + 1} j).obj F) n)) :
     IsZero ((((sheafSections (smallEtaleTopology X) AddCommGrpCat.{u + 1}).obj
-      (op (Etale.mk j))).rightDerived n).obj F) := by
+      (op (AlgebraicGeometry.Scheme.Etale.mk j))).rightDerived n).obj F) := by
   have h₁ := (Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{u + 1,
     u, u + 1} (smallEtaleTopology U) _ n).mp h
   have h₂ := h₁.of_iso (((Sheaf.Γ (smallEtaleTopology U) AddCommGrpCat.{u + 1}).rightDerived
     n).mapIso ((etaleAbelianInverseImageRestrictionIso.{u, u + 1} j).app F)).symm
-  have h₃ := h₂.of_iso ((rightDerivedSectionsOverObjectIso.{u + 1} (Etale.mk j) n).app F)
+  have h₃ := h₂.of_iso ((rightDerivedSectionsOverObjectIso.{u + 1} (AlgebraicGeometry.Scheme.Etale.mk j) n).app F)
   exact h₃.of_iso ((Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
     (sheafSectionsNatIsoEvaluation (smallEtaleTopology X) AddCommGrpCat.{u + 1}) n).app F)
 
@@ -134,7 +134,7 @@ variable {I : Type v} [Preorder I] {DX DS : Iᵒᵖ ⥤ Scheme.{max u v}} (γ : 
 def baseChangeModelIso (i : Iᵒᵖ) (A : Over (DS.obj i)) [Etale A.hom] {W : cS.pt.Etale}
     (e : Over.mk W.hom ≅ (Over.pullback (cS.π.app i)).obj A) :
     (smallEtaleBaseChange (limitMorphism γ cX cS hcS)).obj W ≅
-      Etale.mk (localizedLimitMap DX i.unop ((Over.pullback (γ.app i)).obj A).hom cX) :=
+      AlgebraicGeometry.Scheme.Etale.mk (localizedLimitMap DX i.unop ((Over.pullback (γ.app i)).obj A).hom cX) :=
   (Etale.forget cX.pt).preimageIso
     ((Over.pullback (limitMorphism γ cX cS hcS)).mapIso e ≪≫
       ((Over.pullbackComp (limitMorphism γ cX cS hcS) (cS.π.app i)).app A).symm ≪≫

@@ -20,7 +20,7 @@ cohomology sheaves are those of complexes `K`, `K'` on `X` restricted to `U`. A 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
+open _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
 
 universe u
 
@@ -56,7 +56,7 @@ variable {U}
 
 /-- Multiplication by a section on a module isomorphic to another is transported along the
 isomorphism. -/
-private theorem smul_eq_inv_smul_hom {Y : RingedSpace.{u, u}} {F H : Mod Y.sheaf} (θ : F ≅ H)
+private theorem smul_eq_inv_smul_hom {Y : RingedSpace.{u, u}} {F H : SheafOfModules.DerivedMonoidal.Mod Y.sheaf} (θ : F ≅ H)
     {W : Opens Y.carrier} (a : Y.presheaf.obj (op W)) (m : F.val.obj (op W)) :
     ringSec (U := op W) a • m =
       θ.inv.val.app (op W) (ringSec (U := op W) a • θ.hom.val.app (op W) m) := by
@@ -65,7 +65,7 @@ private theorem smul_eq_inv_smul_hom {Y : RingedSpace.{u, u}} {F H : Mod Y.sheaf
   exact (congrArg (fun z : F.val.obj (op W) => ringSec (U := op W) a • z) hm).symm.trans hl.symm
 
 /-- Multiplication by a section on the restriction of a module, read on the module. -/
-public theorem smul_transport {G : Mod X.sheaf} {H : Mod (X.restrict U.isOpenEmbedding).sheaf}
+public theorem smul_transport {G : SheafOfModules.DerivedMonoidal.Mod X.sheaf} {H : SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf}
     (θ : (restrictModules X U).obj G ≅ H) {V : Opens (X.restrict U.isOpenEmbedding).carrier}
     (s : (X.restrict U.isOpenEmbedding).presheaf.obj (op V)) (p : Prop) [Decidable p]
     (hs : ∀ {W : Opens (X.restrict U.isOpenEmbedding).carrier} (hW : W ≤ V)
@@ -82,8 +82,8 @@ public theorem smul_transport {G : Mod X.sheaf} {H : Mod (X.restrict U.isOpenEmb
   · exact map_zero _
 
 /-- No section killing the restriction of a family of modules, read on the modules. -/
-public theorem faithful_transport {G : ℤ → Mod X.sheaf}
-    {H : ℤ → Mod (X.restrict U.isOpenEmbedding).sheaf}
+public theorem faithful_transport {G : ℤ → SheafOfModules.DerivedMonoidal.Mod X.sheaf}
+    {H : ℤ → SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf}
     (θ : ∀ k, (restrictModules X U).obj (G k) ≅ H k)
     {V : Opens (X.restrict U.isOpenEmbedding).carrier}
     (hH : ∀ {W : Opens (X.restrict U.isOpenEmbedding).carrier} (_ : W ≤ V)
@@ -108,10 +108,10 @@ public abbrev resOpen (e : X.presheaf.obj (op ⊤)) :
 
 /-- Restriction to an open subspace carries multiplication by a global section to multiplication
 by its restriction. -/
-public theorem restrictModules_map_smulHom (e : X.presheaf.obj (op ⊤)) (G : Mod X.sheaf) :
+public theorem restrictModules_map_smulHom (e : X.presheaf.obj (op ⊤)) (G : SheafOfModules.DerivedMonoidal.Mod X.sheaf) :
     (restrictModules X U).map (smulHom e G) =
       smulHom (resOpen U e)
-        ((restrictModules X U).obj G : Mod (X.restrict U.isOpenEmbedding).sheaf) := by
+        ((restrictModules X U).obj G : SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf) := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun W =>
     ModuleCat.hom_ext (LinearMap.ext
       fun (m : G.val.obj (op (U.isOpenEmbedding.functor.obj W.unop))) => ?_))
@@ -123,7 +123,7 @@ variable (U) in
 /-- Restriction of the structure sheaf to an open subspace is the structure sheaf. -/
 public def restrictUnitIso :
     ((restrictModules X U).obj (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-      X.sheaf)) : Mod (X.restrict U.isOpenEmbedding).sheaf) ≅
+      X.sheaf)) : SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf) ≅
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
         (X.restrict U.isOpenEmbedding).sheaf) :=
   (@Functor.Monoidal.εIso _ _ (SheafOfModules.monoidalCategorySheafTensor X.sheaf) _ _
@@ -132,37 +132,37 @@ public def restrictUnitIso :
     (Stacks.Cohomology.LeftDualPerfect.restrictModulesRing_monoidalSheafTensor X U)).symm
 
 /-- **The pairing of a local splitting, read on `X`.** -/
-public theorem pairing_transport {T : Mod X.sheaf} {T' : Mod (X.restrict U.isOpenEmbedding).sheaf}
+public theorem pairing_transport {T : SheafOfModules.DerivedMonoidal.Mod X.sheaf} {T' : SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf}
     (θ : (restrictModules X U).obj T ≅ T') {V : Opens (X.restrict U.isOpenEmbedding).carrier}
     {e : X.presheaf.obj (op ⊤)} (he : IsIdempotentElem e)
     (A : Nonempty ((restrictModules (X.restrict U.isOpenEmbedding) V).obj T' ≅
       (restrictModules (X.restrict U.isOpenEmbedding) V).obj
-        (splitObj (C := Mod (X.restrict U.isOpenEmbedding).sheaf)
+        (splitObj (C := SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf)
           (smulHom (resOpen U e) (SheafOfModules.unit _))))) :
     Nonempty ((restrictModules X (U.isOpenEmbedding.functor.obj V)).obj T ≅
       (restrictModules X (U.isOpenEmbedding.functor.obj V)).obj
-        (splitObj (C := Mod X.sheaf) (smulHom e (SheafOfModules.unit _)))) := by
+        (splitObj (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) (smulHom e (SheafOfModules.unit _)))) := by
   obtain ⟨α⟩ := A
   have hp : smulHom e (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)) ≫
       smulHom e (SheafOfModules.unit _) = smulHom e (SheafOfModules.unit _) := by
     rw [smulHom_comp, he.eq]
   let σ : (restrictModules X U).obj
-      (splitObj (C := Mod X.sheaf) (smulHom e (SheafOfModules.unit _))) ≅
-      splitObj (C := Mod (X.restrict U.isOpenEmbedding).sheaf)
+      (splitObj (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) (smulHom e (SheafOfModules.unit _))) ≅
+      splitObj (C := SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf)
         (smulHom (resOpen U e) (SheafOfModules.unit _)) :=
     mapSplitObjIso (restrictModules X U) hp ≪≫
       eqToIso (congrArg splitObj (restrictModules_map_smulHom e _)) ≪≫
       DerivedCategory.Invertible.splitObjIsoOfIso (restrictUnitIso U) (smulHom_naturality _ _)
-  exact ⟨((RingedSpace.nestedModulesCompIso U V).app T).symm ≪≫
-    (RingedSpace.nestedModulesEquivalence U V).functor.mapIso
+  exact ⟨((AlgebraicGeometry.RingedSpace.nestedModulesCompIso U V).app T).symm ≪≫
+    (AlgebraicGeometry.RingedSpace.nestedModulesEquivalence U V).functor.mapIso
       ((restrictModules (X.restrict U.isOpenEmbedding) V).mapIso θ ≪≫ α ≪≫
         (restrictModules (X.restrict U.isOpenEmbedding) V).mapIso σ.symm) ≪≫
-    (RingedSpace.nestedModulesCompIso U V).app _⟩
+    (AlgebraicGeometry.RingedSpace.nestedModulesCompIso U V).app _⟩
 
 variable (U) in
 /-- **A local splitting on an open subspace is a local splitting on `X`.** -/
-public def LocalSplitting.transport {K K' : CochainComplex (Mod X.sheaf) ℤ}
-    {P P' : CochainComplex (Mod (X.restrict U.isOpenEmbedding).sheaf) ℤ}
+public def LocalSplitting.transport {K K' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ}
+    {P P' : CochainComplex (SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf) ℤ}
     (θ : ∀ k, (restrictModules X U).obj (K.homology k) ≅ P.homology k)
     (θ' : ∀ k, (restrictModules X U).obj (K'.homology k) ≅ P'.homology k)
     {V : Opens (X.restrict U.isOpenEmbedding).carrier} (A : LocalSplitting P P' V) :
@@ -185,7 +185,7 @@ public def LocalSplitting.transport {K K' : CochainComplex (Mod X.sheaf) ℤ}
       (Stacks.Cohomology.LeftDualPerfect.restrictModulesRing_monoidalSheafTensor X U)
       (K.homology n) (K'.homology (-n))
     exact pairing_transport (μ.symm ≪≫ @MonoidalCategory.tensorIso
-      (Mod (X.restrict U.isOpenEmbedding).sheaf) _
+      (SheafOfModules.DerivedMonoidal.Mod (X.restrict U.isOpenEmbedding).sheaf) _
       (SheafOfModules.monoidalCategorySheafTensor (X.restrict U.isOpenEmbedding).sheaf)
       _ _ _ _ (θ n) (θ' (-n))) he
       (A.pairing n (resOpen U e) (he.map (X.presheaf.map _).hom) fun hW =>

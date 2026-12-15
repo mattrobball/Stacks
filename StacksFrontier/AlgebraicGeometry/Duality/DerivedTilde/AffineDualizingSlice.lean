@@ -62,8 +62,8 @@ instances, at the top of the file.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -76,46 +76,46 @@ universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor
-attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
-  SheafOfModules.symmetricCategorySheafTensor SheafOfModules.monoidalPreadditiveSheafTensor
-  SheafOfModules.monoidalClosedSheafTensor
-  SheafOfModules.preservesColimit_tensorRight_sheafTensor
-  CochainComplex.symmetricCategory
+attribute [local instance] monoidalCategorySheafTensor
+  symmetricCategorySheafTensor monoidalPreadditiveSheafTensor
+  monoidalClosedSheafTensor
+  preservesColimit_tensorRight_sheafTensor
+  Stacks.CochainComplex.symmetricCategory
 
 /-- Sheafification on the site of opens of a scheme, supplied directly. -/
-local instance hasSheafifyOpensScheme (X : Scheme.{u}) :
+local instance _root_.Stacks.hasSheafifyOpensScheme (X : Scheme.{u}) :
     HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u} := inferInstance
 
 /-- Sheafification on a slice of the site of opens of a scheme, supplied directly. -/
-local instance hasSheafifyOverOpens (X : Scheme.{u}) (U : X.Opens) :
+local instance _root_.Stacks.hasSheafifyOverOpens (X : Scheme.{u}) (U : X.Opens) :
     HasSheafify ((Opens.grothendieckTopology X).over U) AddCommGrpCat.{u} := inferInstance
 
 /-- Sheaves of modules on the slice site `Opens(X)/U` form an abelian category, supplied as a
 term: instance search does not find it once the pullback comparisons are in scope. -/
-local instance abelianSlice (X : Scheme.{u}) (U : X.Opens) :
+local instance _root_.Stacks.abelianSlice (X : Scheme.{u}) (U : X.Opens) :
     Abelian (Stacks.SheafOfModules.DerivedMonoidal.Mod
       (Stacks.SheafOfModules.OverEquivTensor.sliceRingSheaf X U)) :=
   _root_.SheafOfModules.instAbelian _
 
 /-- Sheaves of modules on an open subscheme form an abelian category, supplied as a term. -/
-local instance abelianOpen (X : Scheme.{u}) (U : X.Opens) :
+local instance _root_.Stacks.abelianOpen (X : Scheme.{u}) (U : X.Opens) :
     Abelian (Stacks.SheafOfModules.DerivedMonoidal.Mod
       (Stacks.SheafOfModules.OverEquivTensor.openRingSheaf X U)) :=
   _root_.SheafOfModules.instAbelian _
 
 /-- Sheaves of modules on the slice ringed site form an abelian category, supplied as a term. -/
-local instance abelianSliceSite (X : Scheme.{u}) (U : X.Opens) :
+local instance _root_.Stacks.abelianSliceSite (X : Scheme.{u}) (U : X.Opens) :
     Abelian (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         ((Stacks.SheafOfModules.ringedSite X.sheaf).over U).O)) :=
-  abelianSlice X U
+  Stacks.abelianSlice X U
 
 namespace AlgebraicGeometry.RingedSite
 
 /-- **The derived internal hom of a ringed site is an internal hom through its evaluation
 morphism**: `g ↦ (g ⊗^𝐋 1) ≫ e` is the bijection of [Stacks, Tag 08J8]
 (`AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply`). -/
-theorem tensorHomBijective_derivedSheafHomCounit (Y : RingedSite.{u, u, u})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.tensorHomBijective_derivedSheafHomCounit (Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
     [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).Additive]
     [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).obj A).Additive]
@@ -124,15 +124,15 @@ theorem tensorHomBijective_derivedSheafHomCounit (Y : RingedSite.{u, u, u})
       HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
         (ComplexShape.up ℤ)]
     (L M Z : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    Function.Bijective (fun g : Z ⟶ ((derivedSheafHomBifunctor Y).obj (op L)).obj M =>
+    Function.Bijective (fun g : Z ⟶ ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op L)).obj M =>
       ((Stacks.SheafOfModules.derivedTensorProductFunctor Y).map g).app L ≫
-        derivedSheafHomCounit Y L M) := by
-  have hfun : (fun g : Z ⟶ ((derivedSheafHomBifunctor Y).obj (op L)).obj M =>
+        Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit Y L M) := by
+  have hfun : (fun g : Z ⟶ ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op L)).obj M =>
         ((Stacks.SheafOfModules.derivedTensorProductFunctor Y).map g).app L ≫
-          derivedSheafHomCounit Y L M) = ⇑(derivedCurryHomEquiv Y Z L M) :=
-    funext fun g => (derivedCurryHomEquiv_apply Y Z L M g).symm
+          Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit Y L M) = ⇑(Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Y Z L M) :=
+    funext fun g => (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply Y Z L M g).symm
   rw [hfun]
-  exact (derivedCurryHomEquiv Y Z L M).bijective
+  exact (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Y Z L M).bijective
 
 end AlgebraicGeometry.RingedSite
 
@@ -161,19 +161,19 @@ theorem tensorHomBijective_derivedSheafHomCounit' {X : TopCat.{u}}
     funext a
     have hnat : ∀ (b : Z ⟶ ((derivedSheafHom Rc).obj (op K)).obj M)
         (g : ((derivedSheafHom Rc).obj (op K)).obj M ⟶ ((derivedSheafHom Rc).obj (op K)).obj M),
-        RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M (b ≫ g) =
-          ((derivedTensor Rc).map b).app K ≫ RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+        AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M (b ≫ g) =
+          ((derivedTensor Rc).map b).app K ≫ AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
             (((derivedSheafHom Rc).obj (op K)).obj M) K M g :=
-      fun b g => RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) b g
+      fun b g => AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) b g
     have hcounit : derivedSheafHomCounit Rc K M =
-        RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+        AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
           (((derivedSheafHom Rc).obj (op K)).obj M) K M
           (𝟙 (((derivedSheafHom Rc).obj (op K)).obj M)) := rfl
     rw [hcounit]
     have h0 := hnat a (𝟙 (((derivedSheafHom Rc).obj (op K)).obj M))
     exact h0.symm.trans
       (congrArg (fun v : Z ⟶ ((derivedSheafHom Rc).obj (op K)).obj M =>
-        RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M v) (Category.comp_id a))
+        AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M v) (Category.comp_id a))
   rw [hfun]
   exact (derivedSheafHomTensorEquiv Rc Z K M).bijective
 
@@ -196,7 +196,7 @@ theorem isInvertible_derivedSheafHom_derivedTilde [IsNoetherianRing R]
     {ω ω' : DerivedCategory (ModuleCat.{u} R)}
     (hω : Dualizing.IsDualizingComplex ω) (hω' : Dualizing.IsDualizingComplex ω') :
     letI := derivedMonoidalStructure (Spec R).sheaf
-    IsInvertible (((derivedSheafHom (Spec R).sheaf).obj
+    CategoryTheory.MonoidalCategory.IsInvertible (((derivedSheafHom (Spec R).sheaf).obj
       (op ((derivedTildeStructureSheafModules R).obj ω))).obj
         ((derivedTildeStructureSheafModules R).obj ω')) := by
   let := derivedMonoidalStructure (Spec R).sheaf
@@ -205,14 +205,14 @@ theorem isInvertible_derivedSheafHom_derivedTilde [IsNoetherianRing R]
   set A := (derivedTildeStructureSheafModules R).obj ω
   set A' := (derivedTildeStructureSheafModules R).obj ω'
   have h1 := tensorHomBijective_tensorUnit_derivedTilde R hω
-  have h2 := tensorHomBijective_whiskerRight_of_isInvertible ((λ_ A).hom) h1 hP
-  have h3 := tensorHomBijective_comp_iso
-    ((tensorRightComm P A).hom.app (𝟙_ _) ≫ (λ_ A).hom ▷ P) u h2
-  obtain ⟨e, -⟩ := exists_iso_whiskerRight_comp_of_tensorHomBijective
-    (((tensorRightComm P A).hom.app (𝟙_ _) ≫ (λ_ A).hom ▷ P) ≫ u.hom)
+  have h2 := CategoryTheory.MonoidalCategory.tensorHomBijective_whiskerRight_of_isInvertible ((λ_ A).hom) h1 hP
+  have h3 := CategoryTheory.MonoidalCategory.tensorHomBijective_comp_iso
+    ((CategoryTheory.MonoidalCategory.tensorRightComm P A).hom.app (𝟙_ _) ≫ (λ_ A).hom ▷ P) u h2
+  obtain ⟨e, -⟩ := CategoryTheory.MonoidalCategory.exists_iso_whiskerRight_comp_of_tensorHomBijective
+    (((CategoryTheory.MonoidalCategory.tensorRightComm P A).hom.app (𝟙_ _) ≫ (λ_ A).hom ▷ P) ≫ u.hom)
     (derivedSheafHomCounit (Spec R).sheaf A A') h3
     (tensorHomBijective_derivedSheafHomCounit (Spec R).sheaf A A')
-  exact MonoidalCategory.isInvertible_of_iso ((λ_ P).symm ≪≫ e) hP
+  exact CategoryTheory.MonoidalCategory.isInvertible_of_iso ((λ_ P).symm ≪≫ e) hP
 
 end Stacks.Duality
 
@@ -298,17 +298,17 @@ namespace CategoryTheory.MonoidalCategory
 monoidal structures on one category have pairwise isomorphic tensor products and isomorphic
 units, an object invertible for the first is invertible for the second. No coherence and no
 braiding is used. -/
-theorem isInvertible_of_tensorIso_of_unitIso {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.isInvertible_of_tensorIso_of_unitIso {C : Type*} [Category C]
     (m₁ m₂ : MonoidalCategory C)
     (μ : ∀ A B : C, (@MonoidalCategoryStruct.tensorObj C _ m₁.toMonoidalCategoryStruct A B) ≅
       (@MonoidalCategoryStruct.tensorObj C _ m₂.toMonoidalCategoryStruct A B))
     (ε : (@MonoidalCategoryStruct.tensorUnit C _ m₁.toMonoidalCategoryStruct) ≅
       (@MonoidalCategoryStruct.tensorUnit C _ m₂.toMonoidalCategoryStruct))
-    {X : C} (h : @IsInvertible C _ m₁ X) : @IsInvertible C _ m₂ X := by
+    {X : C} (h : @Stacks.CategoryTheory.MonoidalCategory.IsInvertible C _ m₁ X) : @Stacks.CategoryTheory.MonoidalCategory.IsInvertible C _ m₂ X := by
   obtain ⟨hX⟩ := h
-  exact ⟨@HasInverse.mk C _ m₂ X (@HasInverse.inv C _ m₁ X hX)
-    ((μ X _).symm ≪≫ @HasInverse.isoLeft C _ m₁ X hX ≪≫ ε)
-    ((μ _ X).symm ≪≫ @HasInverse.isoRight C _ m₁ X hX ≪≫ ε)⟩
+  exact ⟨@Stacks.CategoryTheory.MonoidalCategory.HasInverse.mk C _ m₂ X (@Stacks.CategoryTheory.MonoidalCategory.HasInverse.inv C _ m₁ X hX)
+    ((μ X _).symm ≪≫ @Stacks.CategoryTheory.MonoidalCategory.HasInverse.isoLeft C _ m₁ X hX ≪≫ ε)
+    ((μ _ X).symm ≪≫ @Stacks.CategoryTheory.MonoidalCategory.HasInverse.isoRight C _ m₁ X hX ≪≫ ε)⟩
 
 end CategoryTheory.MonoidalCategory
 
@@ -351,12 +351,12 @@ theorem exists_iso_and_isIso_derivedSheafHomCounit_iff
       (Stacks.SheafOfModules.Tensor.ringSheaf
         ((Stacks.SheafOfModules.ringedSite X.sheaf).over U).O))) :
     Nonempty ((overEquivMod X U).functor.mapDerivedCategory.obj
-        (((RingedSite.derivedSheafHomBifunctor
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
           ((Stacks.SheafOfModules.ringedSite X.sheaf).over U)).obj (op A)).obj B) ≅
       ((derivedSheafHom U.toScheme.sheaf).obj
         (op ((overEquivMod X U).functor.mapDerivedCategory.obj A))).obj
           ((overEquivMod X U).functor.mapDerivedCategory.obj B)) ∧
-      (IsIso (RingedSite.derivedSheafHomCounit
+      (IsIso (AlgebraicGeometry.RingedSite.derivedSheafHomCounit
           ((Stacks.SheafOfModules.ringedSite X.sheaf).over U) A B) ↔
         IsIso (derivedSheafHomCounit U.toScheme.sheaf
           ((overEquivMod X U).functor.mapDerivedCategory.obj A)
@@ -364,8 +364,8 @@ theorem exists_iso_and_isIso_derivedSheafHomCounit_iff
   CategoryTheory.InternalHomTransfer.exists_iso_and_isIso_iff_of_equivalence_of_natIso
     _ (derivedTensor U.toScheme.sheaf) (overEquivDerivedEquivalence X U)
     (overEquivDerivedTensorNatIso X U)
-    (RingedSite.derivedSheafHomCounit ((Stacks.SheafOfModules.ringedSite X.sheaf).over U) A B)
-    (RingedSite.tensorHomBijective_derivedSheafHomCounit _ A B)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit ((Stacks.SheafOfModules.ringedSite X.sheaf).over U) A B)
+    (AlgebraicGeometry.RingedSite.tensorHomBijective_derivedSheafHomCounit _ A B)
     (derivedSheafHomCounit U.toScheme.sheaf _ _)
     (tensorHomBijective_derivedSheafHomCounit' U.toScheme.sheaf _ _)
 
@@ -377,14 +377,14 @@ theorem isInvertible_derivedTensorMonoidal_of_isInvertible_overEquiv
       (Stacks.SheafOfModules.Tensor.ringSheaf
         ((Stacks.SheafOfModules.ringedSite X.sheaf).over U).O)))
     (hA : letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (openRingSheaf X U)
-      MonoidalCategory.IsInvertible ((overEquivMod X U).functor.mapDerivedCategory.obj A)) :
-    letI := RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over U)
-    MonoidalCategory.IsInvertible A := by
+      CategoryTheory.MonoidalCategory.IsInvertible ((overEquivMod X U).functor.mapDerivedCategory.obj A)) :
+    letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over U)
+    CategoryTheory.MonoidalCategory.IsInvertible A := by
   have h := isInvertible_of_isInvertible_overEquiv X U A hA
-  exact @MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
+  exact @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
       (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (sliceRingSheaf X U)) _ _
-      (RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over U))
-      (RingedSite.derivedTensorSymmetric
+      (AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over U))
+      (AlgebraicGeometry.RingedSite.derivedTensorSymmetric
         ((Stacks.SheafOfModules.ringedSite X.sheaf).over U)).toBraidedCategory
       (𝟭 _)
       (fun A B => ((Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso
@@ -403,11 +403,11 @@ theorem isInvertible_derivedTensorMonoidal_of_iso
         ((Stacks.SheafOfModules.ringedSite X.sheaf).over U).O)))
     {L : DerivedCategory (_root_.SheafOfModules.{u} (PullbackIsoTensor.modRingSheaf U.toScheme))}
     (hL : letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal U.toScheme.sheaf
-      MonoidalCategory.IsInvertible L)
+      CategoryTheory.MonoidalCategory.IsInvertible L)
     (e : (overEquivMod X U).functor.mapDerivedCategory.obj A ≅ L) :
-    letI := RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over U)
-    MonoidalCategory.IsInvertible A := by
-  have h := @MonoidalCategory.isInvertible_of_iso _ _
+    letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over U)
+    CategoryTheory.MonoidalCategory.IsInvertible A := by
+  have h := @CategoryTheory.MonoidalCategory.isInvertible_of_iso _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (openRingSheaf X U)) _ _ e.symm hL
   exact isInvertible_derivedTensorMonoidal_of_isInvertible_overEquiv X U A h
 
@@ -446,12 +446,12 @@ theorem isInvertible_derivedTensorMonoidal_of_iso_pullback
     (A : DerivedCategory (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         ((Stacks.SheafOfModules.ringedSite W.sheaf).over V).O)))
-    (hM : @MonoidalCategory.IsInvertible _ _
+    (hM : @CategoryTheory.MonoidalCategory.IsInvertible _ _
       (DerivedMonoidal.derivedMonoidal (Spec Γ(W, V)).sheaf) M)
     (t : (PullbackIsoTensor.pullbackEquivMod hV.isoSpec.hom).functor.mapDerivedCategory.obj M ≅
       (OverEquivTensor.overEquivMod W V).functor.mapDerivedCategory.obj A) :
-    letI := RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite W.sheaf).over V)
-    MonoidalCategory.IsInvertible A := by
+    letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite W.sheaf).over V)
+    CategoryTheory.MonoidalCategory.IsInvertible A := by
   have hI₂ := PullbackIsoTensor.isInvertible_pullback hV.isoSpec.hom M hM
   exact OverEquivTensor.isInvertible_derivedTensorMonoidal_of_iso W V A hI₂ t.symm
 
@@ -473,11 +473,11 @@ theorem isIso_derivedSheafHomCounit_restrictD_of_iso
         ((SheafOfModules.overFunctor.{u} W.ringCatSheaf V).mapDerivedCategory.obj K') ≅
       (tilde.functor Γ(W, V) ⋙
         Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory.obj ω') :
-    IsIso (RingedSite.derivedSheafHomCounit ((ringedSite W.sheaf).over V)
+    IsIso (AlgebraicGeometry.RingedSite.derivedSheafHomCounit ((ringedSite W.sheaf).over V)
         ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj K)
         ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj K')) ∧
-      (letI := RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V);
-        IsInvertible (((RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
+      (letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V);
+        CategoryTheory.MonoidalCategory.IsInvertible (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
           (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj
             K))).obj
             ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj
@@ -504,12 +504,12 @@ theorem isIso_derivedSheafHomCounit_restrictD_of_iso
   refine ⟨h₃.2.2 (h₂.2.2 (h₁.2.1 hS)), ?_⟩
   -- invertibility over `Spec Γ(X, V)`, read at the monoidal structure of [Stacks, Tag 0FPT]
   have hI₀ := isInvertible_derivedSheafHom_derivedTilde Γ(W, V) hω hω'
-  have hI₁ : @MonoidalCategory.IsInvertible _ _
+  have hI₁ : @CategoryTheory.MonoidalCategory.IsInvertible _ _
       (DerivedMonoidal.derivedMonoidal (Spec Γ(W, V)).sheaf)
       (((derivedSheafHom (Spec Γ(W, V)).sheaf).obj
         (op ((derivedTildeStructureSheafModules Γ(W, V)).obj ω))).obj
           ((derivedTildeStructureSheafModules Γ(W, V)).obj ω')) :=
-    @MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
+    @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
       (derivedMonoidalStructure (Spec Γ(W, V)).sheaf) _ _
       (DerivedMonoidal.derivedMonoidal (Spec Γ(W, V)).sheaf)
       (DerivedMonoidal.derivedSymmetric (Spec Γ(W, V)).sheaf).toBraidedCategory
@@ -534,11 +534,11 @@ theorem isIso_derivedSheafHomCounit_restrictD_of_isDualizingComplex
     {W : Scheme.{u}} [IsLocallyNoetherian W] (V : W.Opens) (hV : IsAffineOpen V)
     (K K' : DerivedCategory W.Modules)
     (hK : IsDualizingComplex K) (hK' : IsDualizingComplex K') :
-    IsIso (RingedSite.derivedSheafHomCounit ((ringedSite W.sheaf).over V)
+    IsIso (AlgebraicGeometry.RingedSite.derivedSheafHomCounit ((ringedSite W.sheaf).over V)
         ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj K)
         ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj K')) ∧
-      (letI := RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V);
-        IsInvertible (((RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
+      (letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((ringedSite W.sheaf).over V);
+        CategoryTheory.MonoidalCategory.IsInvertible (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
           (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj
             K))).obj
             ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj

@@ -45,20 +45,22 @@ downstairs is chosen first and the one upstairs is then taken inside its preimag
 * [Stacks Project, Tag 01PB](https://stacks.math.columbia.edu/tag/01PB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.IdealSheafData
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- An affine open contained in a given open and containing a given point of it. -/
 private theorem exists_affineOpen_mem_le (V : X.Opens) (x : X) (hx : x ∈ V) :
     ∃ (U : X.affineOpens), x ∈ U.val ∧ U.val ≤ V := by
-  obtain ⟨W, hW, hxW, hWV⟩ := exists_isAffineOpen_mem_and_subset hx
+  obtain ⟨W, hW, hxW, hWV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hx
   exact ⟨⟨W, hW⟩, hxW, hWV⟩
 
 /-! ### The stalk of a product, of a power, and of an inverse image -/
@@ -88,7 +90,7 @@ theorem stalk_comap (I : Y.IdealSheafData) (f : X ⟶ Y) (x : X) :
   obtain ⟨U, hxU, hUV⟩ := exists_affineOpen_mem_le (f ⁻¹ᵁ V.val) x hfx
   have happ : (f.appLE V.val U.val hUV) ≫ X.presheaf.germ U.val x hxU =
       Y.presheaf.germ V.val (f.base x) hfx ≫ f.stalkMap x := by
-    rw [Scheme.Hom.germ_stalkMap, Scheme.Hom.appLE, Category.assoc,
+    rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap, AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc,
       X.presheaf.germ_res (homOfLE hUV) x hxU]
   rw [stalk_eq_map_germ _ x U hxU,
     stalk_eq_map_germ I _ V hfx,
@@ -101,7 +103,7 @@ theorem stalk_comap (I : Y.IdealSheafData) (f : X ⟶ Y) (x : X) :
 point `z` of `X ×_S Y` it is the product, inside `𝒪_z`, of the images of the stalks of `𝓘` and
 of `𝓘'` at the two images of `z`. -/
 theorem stalk_externalProduct (f : X ⟶ S) (g : Y ⟶ S) (I : X.IdealSheafData)
-    (I' : Y.IdealSheafData) (z : ↥(pullback f g)) :
+    (I' : Y.IdealSheafData) (z : ↥(Limits.pullback f g)) :
     stalk (Scheme.IdealSheafData.externalProduct f g I I') z =
       Ideal.map ((pullback.fst f g).stalkMap z).hom (stalk I ((pullback.fst f g).base z)) *
         Ideal.map ((pullback.snd f g).stalkMap z).hom
@@ -112,7 +114,7 @@ theorem stalk_externalProduct (f : X ⟶ S) (g : Y ⟶ S) (I : X.IdealSheafData)
 local-ring identity `(𝓙ⁿ)_z = (𝓘ₓⁿ · 𝒪_z) · (𝓘'_yⁿ · 𝒪_z)` used by the proof of
 [Stacks, Tag 0FZ0]. -/
 theorem stalk_externalProduct_pow (f : X ⟶ S) (g : Y ⟶ S) (I : X.IdealSheafData)
-    (I' : Y.IdealSheafData) (n : ℕ) (z : ↥(pullback f g)) :
+    (I' : Y.IdealSheafData) (n : ℕ) (z : ↥(Limits.pullback f g)) :
     stalk (Scheme.IdealSheafData.externalProduct f g I I' ^ n) z =
       Ideal.map ((pullback.fst f g).stalkMap z).hom
           (stalk I ((pullback.fst f g).base z) ^ n) *
@@ -123,3 +125,4 @@ theorem stalk_externalProduct_pow (f : X ⟶ S) (g : Y ⟶ S) (I : X.IdealSheafD
 end AlgebraicGeometry.IdealSheafData
 
 end
+end Stacks

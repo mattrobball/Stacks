@@ -43,13 +43,15 @@ structure sheaf itself.
 * [Stacks Project, Tag 00X1](https://stacks.math.columbia.edu/tag/00X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe v₁ u₁ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [SmallCategory C] (A : Type u₁) [Category.{v₁} A]
   (J : GrothendieckTopology C)
@@ -69,10 +71,11 @@ theorem preservesFiniteLimits_sheafPullback_id :
 
 /-- **The identity functor of a site is a morphism of sites**, presenting the identity morphism
 of the associated topos. -/
-theorem isMorphismOfSites_id : (𝟭 C).IsMorphismOfSites J J :=
+theorem isMorphismOfSites_id : (IsMorphismOfSites (𝟭 C) J J) :=
   (isMorphismOfSites_iff_preservesFiniteLimits (𝟭 C) J J).2
     (preservesFiniteLimits_sheafPullback_id J)
 
 end CategoryTheory.Functor
 
 end
+end Stacks

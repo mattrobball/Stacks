@@ -125,12 +125,12 @@ variable {X : Scheme.{u}}
 element. -/
 theorem stalkLinearMap_ne_zero {A B : X.Modules} (e : A ⟶ B) [IsIso e] {x : X}
     {m : A.presheaf.stalk x} (hm : m ≠ 0) :
-    AlgebraicGeometry.stalkLinearMap A B e x m ≠ 0 := by
+    Root.AlgebraicGeometry.stalkLinearMap A B e x m ≠ 0 := by
   intro h0
   refine hm ((AlgebraicGeometry.bijective_stalkLinearMap A B e x).injective ?_)
   rw [h0, map_zero]
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-! ### Stacks 02SL in the generic-stalk model -/
 
@@ -143,7 +143,7 @@ from the generic point. -/
 theorem isCoordinateAt_tensorStalkTmul {A B : X.Modules} {x : X}
     {s : A.presheaf.stalk (genericPoint X)} {t : B.presheaf.stalk (genericPoint X)}
     {a b : X.functionField} (ha : IsCoordinateAt A x s a) (hb : IsCoordinateAt B x t b) :
-    IsCoordinateAt (Scheme.Modules.tensorObj A B) x
+    IsCoordinateAt (AlgebraicGeometry.Scheme.Modules.tensorObj A B) x
       (AlgebraicGeometry.tensorStalkTmul A B (genericPoint X) s t) (a * b) := by
   obtain ⟨m, hm, hsa⟩ := ha
   obtain ⟨n, hn, htb⟩ := hb
@@ -171,7 +171,7 @@ omit [IsLocallyNoetherian X] in
 generic-stalk model. -/
 theorem tensorStalkTmul_ne_zero {A B : X.Modules} (hA : IsTrivializedNear A (genericPoint X))
     (hB : IsTrivializedNear B (genericPoint X))
-    (hAB : IsTrivializedNear (Scheme.Modules.tensorObj A B) (genericPoint X))
+    (hAB : IsTrivializedNear (AlgebraicGeometry.Scheme.Modules.tensorObj A B) (genericPoint X))
     {s : A.presheaf.stalk (genericPoint X)} {t : B.presheaf.stalk (genericPoint X)}
     (hs : s ≠ 0) (ht : t ≠ 0) :
     AlgebraicGeometry.tensorStalkTmul A B (genericPoint X) s t ≠ 0 := by
@@ -185,12 +185,12 @@ prime divisor `Z` of a product of nonzero meromorphic sections of `A` and `B` is
 two orders: the coordinate of the product at the generic point of `Z` is the product of the two
 coordinates, and the order of vanishing of a product of nonzero rational functions is the sum of
 the orders. -/
-theorem orderOfVanishing_tensorStalkTmul {A B : X.Modules} {Z : PrimeDivisor X}
+theorem orderOfVanishing_tensorStalkTmul {A B : X.Modules} {Z : AlgebraicGeometry.PrimeDivisor X}
     (hA : IsTrivializedNear A Z.genericPoint) (hB : IsTrivializedNear B Z.genericPoint)
-    (hAB : IsTrivializedNear (Scheme.Modules.tensorObj A B) Z.genericPoint)
+    (hAB : IsTrivializedNear (AlgebraicGeometry.Scheme.Modules.tensorObj A B) Z.genericPoint)
     {s : A.presheaf.stalk (genericPoint X)} {t : B.presheaf.stalk (genericPoint X)}
     (hs : s ≠ 0) (ht : t ≠ 0) :
-    orderOfVanishing (Scheme.Modules.tensorObj A B)
+    orderOfVanishing (AlgebraicGeometry.Scheme.Modules.tensorObj A B)
         (AlgebraicGeometry.tensorStalkTmul A B (genericPoint X) s t) Z =
       orderOfVanishing A s Z + orderOfVanishing B t Z := by
   obtain ⟨a, ha⟩ := exists_isCoordinateAt hA s
@@ -220,7 +220,7 @@ instance isInvertible_tensorObj {X : Scheme.{u}} (L N : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N] :
     AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (Scheme.Modules.tensorObj L N) := by
+      (AlgebraicGeometry.Scheme.Modules.tensorObj L N) := by
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ inferInstance
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N :=
@@ -233,15 +233,15 @@ tensor product of the pullbacks. This is `Stacks.RingedSpace.comparisonBifunctor
 underlying morphism of ringed spaces, with its type ascribed in the spelling
 `AlgebraicGeometry.Scheme.Modules.tensorObj` of chapter 42. -/
 def pullbackTensorObjIso {X Y : Scheme.{u}} (f : X ⟶ Y) (L N : Y.Modules) :
-    (Scheme.Modules.pullback f).obj (Scheme.Modules.tensorObj L N) ≅
-      Scheme.Modules.tensorObj ((Scheme.Modules.pullback f).obj L)
+    (Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Modules.tensorObj L N) ≅
+      AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback f).obj L)
         ((Scheme.Modules.pullback f).obj N) :=
   (Stacks.RingedSpace.comparisonBifunctorIso f.toLRSHom.toShHom).app (L, N)
 
 /-- The right unit constraint `L ⊗_{𝒪_X} 𝒪_X ≅ L`, in the spelling
 `AlgebraicGeometry.Scheme.Modules.tensorObj`. -/
 def tensorObjUnitIso (X : Scheme.{u}) (L : X.Modules) :
-    Scheme.Modules.tensorObj L (SheafOfModules.unit X.ringCatSheaf) ≅ L :=
+    AlgebraicGeometry.Scheme.Modules.tensorObj L (SheafOfModules.unit X.ringCatSheaf) ≅ L :=
   Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso X.sheaf.obj X.ringCatSheaf.property L
 
 /-! ### Proper pushforward is `ℤ`-linear -/
@@ -286,7 +286,7 @@ theorem extendCycleGroup_firstChernCapRule_add
         (firstChernCapRule C p k chern₁).totalize W y +
           (firstChernCapRule C p k chern₂).totalize W y := by
     intro W
-    by_cases h : IsIntegral W.subscheme ∧
+    by_cases h : AlgebraicGeometry.IsIntegral W.subscheme ∧
         schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)
     · rw [IntegralComponentRule.totalize_eq _ W h.1 h.2,
         IntegralComponentRule.totalize_eq _ W h.1 h.2,
@@ -341,7 +341,7 @@ theorem isTrivializedNear_pullback (W : X.IdealSheafData) (x : W.subscheme) :
 of any nonzero meromorphic section of its restriction to `W`. -/
 private theorem mk_firstChernComponentCycleRule_eq (M : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme) [IsLocallyNoetherian W.subscheme]
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme) [IsLocallyNoetherian W.subscheme]
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     {s : ((Scheme.Modules.pullback W.subschemeι).obj M).presheaf.stalk
       (genericPoint W.subscheme)} (hs : s ≠ 0) :
@@ -358,10 +358,10 @@ private theorem mk_firstChernComponentCycleRule_eq (M : X.Modules)
 divisor cycle of the product of two nonzero meromorphic sections of `A` and `B` is the sum of
 their divisor cycles. -/
 theorem chernComponentCycle_tensorStalkTmul {Y : Scheme.{u}} (q : Y ⟶ C.S)
-    [LocallyOfFiniteType q] [IsIntegral Y] [IsLocallyNoetherian Y]
+    [LocallyOfFiniteType q] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y]
     (hk : schemeDeltaDimension C q = ((k + 1 : ℤ) : EInt)) {A B : Y.Modules}
     (hA : ∀ x : Y, IsTrivializedNear A x) (hB : ∀ x : Y, IsTrivializedNear B x)
-    (hAB : ∀ x : Y, IsTrivializedNear (Scheme.Modules.tensorObj A B) x)
+    (hAB : ∀ x : Y, IsTrivializedNear (AlgebraicGeometry.Scheme.Modules.tensorObj A B) x)
     {s : A.presheaf.stalk (genericPoint Y)} {t : B.presheaf.stalk (genericPoint Y)}
     (hs : s ≠ 0) (ht : t ≠ 0) :
     chernComponentCycle C q hk hAB
@@ -375,12 +375,12 @@ theorem chernComponentCycle_tensorStalkTmul {Y : Scheme.{u}} (q : Y ⟶ C.S)
       ((chernComponentCycle C q hk hA s : CycleGroup C q k) : AlgebraicCycle Y ℤ) x +
         ((chernComponentCycle C q hk hB t : CycleGroup C q k) : AlgebraicCycle Y ℤ) x := rfl
   rw [hadd]
-  by_cases hx : ∃ Z : PrimeDivisor Y, Z.genericPoint = x
+  by_cases hx : ∃ Z : AlgebraicGeometry.PrimeDivisor Y, Z.genericPoint = x
   · obtain ⟨Z, rfl⟩ := hx
     rw [chernComponentCycle_genericPoint, chernComponentCycle_genericPoint,
       chernComponentCycle_genericPoint]
     exact orderOfVanishing_tensorStalkTmul (hA _) (hB _) (hAB _) hs ht
-  · have hne : ∀ Z : PrimeDivisor Y, Z.genericPoint ≠ x := fun Z hZ ↦ hx ⟨Z, hZ⟩
+  · have hne : ∀ Z : AlgebraicGeometry.PrimeDivisor Y, Z.genericPoint ≠ x := fun Z hZ ↦ hx ⟨Z, hZ⟩
     rw [chernComponentCycle_eq_zero _ _ hk _ _ x hne,
       chernComponentCycle_eq_zero _ _ hk _ _ x hne,
       chernComponentCycle_eq_zero _ _ hk _ _ x hne, add_zero]
@@ -397,10 +397,10 @@ meromorphic section of `L|_W ⊗ N|_W` with divisor the sum of the two divisors 
 `(L ⊗ N)|_W` with the same divisor. Each of the three component rules is the class of the divisor
 cycle of any nonzero section (Stacks 02SJ (2)). -/
 theorem rationallyEquivalent_firstChernComponentCycleRule_tensorObj (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     RationallyEquivalent C (W.subschemeι ≫ p) k
-      (firstChernComponentCycleRule C p k (Scheme.Modules.tensorObj L N) W hW hDim)
+      (firstChernComponentCycleRule C p k (AlgebraicGeometry.Scheme.Modules.tensorObj L N) W hW hDim)
       (firstChernComponentCycleRule C p k L W hW hDim +
         firstChernComponentCycleRule C p k N W hW hDim) := by
   have := hW
@@ -409,15 +409,15 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_tensorObj (W : X.Ideal
   set A : W.subscheme.Modules := (Scheme.Modules.pullback W.subschemeι).obj L with hAdef
   set B : W.subscheme.Modules := (Scheme.Modules.pullback W.subschemeι).obj N with hBdef
   set P : W.subscheme.Modules :=
-    (Scheme.Modules.pullback W.subschemeι).obj (Scheme.Modules.tensorObj L N) with hPdef
+    (Scheme.Modules.pullback W.subschemeι).obj (AlgebraicGeometry.Scheme.Modules.tensorObj L N) with hPdef
   have hA : ∀ x : W.subscheme, IsTrivializedNear A x := isTrivializedNear_pullback L W
   have hB : ∀ x : W.subscheme, IsTrivializedNear B x := isTrivializedNear_pullback N W
   have hP : ∀ x : W.subscheme, IsTrivializedNear P x :=
-    isTrivializedNear_pullback (Scheme.Modules.tensorObj L N) W
+    isTrivializedNear_pullback (AlgebraicGeometry.Scheme.Modules.tensorObj L N) W
   -- Stacks 01CD at the closed immersion of `W`
-  set e : P ≅ Scheme.Modules.tensorObj A B := pullbackTensorObjIso W.subschemeι L N with hedef
-  have hAB : ∀ x : W.subscheme, IsTrivializedNear (Scheme.Modules.tensorObj A B) x :=
-    fun x ↦ IsTrivializedNear.mapStalkLinearMap P (Scheme.Modules.tensorObj A B) e.hom x (hP x)
+  set e : P ≅ AlgebraicGeometry.Scheme.Modules.tensorObj A B := pullbackTensorObjIso W.subschemeι L N with hedef
+  have hAB : ∀ x : W.subscheme, IsTrivializedNear (AlgebraicGeometry.Scheme.Modules.tensorObj A B) x :=
+    fun x ↦ IsTrivializedNear.mapStalkLinearMap P (AlgebraicGeometry.Scheme.Modules.tensorObj A B) e.hom x (hP x)
   -- the chosen nonzero sections of `L|_W` and `N|_W`
   obtain ⟨s, hs⟩ := exists_ne_zero_genericStalk (hA (genericPoint W.subscheme))
   obtain ⟨t, ht⟩ := exists_ne_zero_genericStalk (hB (genericPoint W.subscheme))
@@ -425,11 +425,11 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_tensorObj (W : X.Ideal
   have hv : v ≠ 0 :=
     tensorStalkTmul_ne_zero (hA (genericPoint W.subscheme)) (hB (genericPoint W.subscheme))
       (hAB (genericPoint W.subscheme)) hs ht
-  set u := AlgebraicGeometry.stalkLinearMap (Scheme.Modules.tensorObj A B) P e.inv
+  set u := Root.AlgebraicGeometry.stalkLinearMap (AlgebraicGeometry.Scheme.Modules.tensorObj A B) P e.inv
     (genericPoint W.subscheme) v with hudef
   have hu : u ≠ 0 := stalkLinearMap_ne_zero e.inv hv
   -- the three component rules, read on `u`, `s` and `t`
-  have hmkP := mk_firstChernComponentCycleRule_eq C p k (Scheme.Modules.tensorObj L N) W hW hDim hu
+  have hmkP := mk_firstChernComponentCycleRule_eq C p k (AlgebraicGeometry.Scheme.Modules.tensorObj L N) W hW hDim hu
   have hmkL := mk_firstChernComponentCycleRule_eq C p k L W hW hDim hs
   have hmkN := mk_firstChernComponentCycleRule_eq C p k N W hW hDim ht
   -- the divisor identity
@@ -437,7 +437,7 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_tensorObj (W : X.Ideal
       chernComponentCycle C (W.subschemeι ≫ p) hDim hA s +
         chernComponentCycle C (W.subschemeι ≫ p) hDim hB t := by
     rw [hudef, chernComponentCycle_mapStalkLinearMap C (W.subschemeι ≫ p) hDim
-      (Scheme.Modules.tensorObj A B) P e.inv hAB hP v]
+      (AlgebraicGeometry.Scheme.Modules.tensorObj A B) P e.inv hAB hP v]
     exact chernComponentCycle_tensorStalkTmul C k (W.subschemeι ≫ p) hDim hA hB hAB hs ht
   refine QuotientAddGroup.eq_iff_sub_mem.1 ?_
   rw [QuotientAddGroup.mk_add, hmkP, hmkL, hmkN, ← QuotientAddGroup.mk_add, hcycle]
@@ -445,7 +445,7 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_tensorObj (W : X.Ideal
 /-- **Stacks 02SP on an integral component, for isomorphic modules.** Isomorphic invertible
 modules have rationally equivalent component cycles on every integral closed subscheme. -/
 theorem rationallyEquivalent_firstChernComponentCycleRule_of_iso (e : L ≅ N)
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     RationallyEquivalent C (W.subschemeι ≫ p) k
       (firstChernComponentCycleRule C p k L W hW hDim)
@@ -459,7 +459,7 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_of_iso (e : L ≅ N)
   have hB : ∀ x : W.subscheme, IsTrivializedNear B x := isTrivializedNear_pullback N W
   set f : A ≅ B := (Scheme.Modules.pullback W.subschemeι).mapIso e with hfdef
   obtain ⟨s, hs⟩ := exists_ne_zero_genericStalk (hA (genericPoint W.subscheme))
-  set u := AlgebraicGeometry.stalkLinearMap A B f.hom (genericPoint W.subscheme) s with hudef
+  set u := Root.AlgebraicGeometry.stalkLinearMap A B f.hom (genericPoint W.subscheme) s with hudef
   have hu : u ≠ 0 := stalkLinearMap_ne_zero f.hom hs
   have hmkL := mk_firstChernComponentCycleRule_eq C p k L W hW hDim hs
   have hmkN := mk_firstChernComponentCycleRule_eq C p k N W hW hDim hu
@@ -497,7 +497,7 @@ the module documentation for why no `@[stacks 02SO]` attribute accompanies it. -
 @[stacks 02SP "additivity in the invertible module"]
 theorem firstChernClassCapOfInvertible_tensorObj (α : CycleGroup C p (k + 1)) :
     firstChernClassCapOfInvertible C p k L α + firstChernClassCapOfInvertible C p k N α =
-      firstChernClassCapOfInvertible C p k (Scheme.Modules.tensorObj L N) α := by
+      firstChernClassCapOfInvertible C p k (AlgebraicGeometry.Scheme.Modules.tensorObj L N) α := by
   rw [firstChernClassCapOfInvertible_eq_mk, firstChernClassCapOfInvertible_eq_mk,
     firstChernClassCapOfInvertible_eq_mk, ← QuotientAddGroup.mk_add,
     ← extendCycleGroup_firstChernCapRule_add]
@@ -515,13 +515,13 @@ The companion assertion of the same tag is
 theorem firstChernClassCapOfInvertible_unit (α : CycleGroup C p (k + 1)) :
     firstChernClassCapOfInvertible C p k (SheafOfModules.unit X.ringCatSheaf) α = 0 := by
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (Scheme.Modules.tensorObj (SheafOfModules.unit X.ringCatSheaf)
+      (AlgebraicGeometry.Scheme.Modules.tensorObj (SheafOfModules.unit X.ringCatSheaf)
         (SheafOfModules.unit X.ringCatSheaf)) :=
     isInvertible_tensorObj _ _
   have hdouble := firstChernClassCapOfInvertible_tensorObj C p k
     (SheafOfModules.unit X.ringCatSheaf) (SheafOfModules.unit X.ringCatSheaf) α
   have hiso : firstChernClassCapOfInvertible C p k
-        (Scheme.Modules.tensorObj (SheafOfModules.unit X.ringCatSheaf)
+        (AlgebraicGeometry.Scheme.Modules.tensorObj (SheafOfModules.unit X.ringCatSheaf)
           (SheafOfModules.unit X.ringCatSheaf)) α =
       firstChernClassCapOfInvertible C p k (SheafOfModules.unit X.ringCatSheaf) α :=
     firstChernClassCapOfInvertible_congr C p k _ _

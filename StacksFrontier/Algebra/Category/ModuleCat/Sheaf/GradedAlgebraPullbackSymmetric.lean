@@ -46,7 +46,7 @@ namespace Stacks.Sheaves.GradedAlgebraEssentiallySmall
 
 universe v u₁ w
 
-variable {X Y : RingedSite.{u₁, v, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u₁, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -181,9 +181,9 @@ theorem unitApp_map_one
   refine Eq.trans ?_ (pushedSectionEquiv_one f ((pullFunctor f).obj B) U).symm
   have hσ : sectionEquivSmall Y.J U (Stacks.underlyingModuleSheaf Y.J (B.piece 0)) (B.one.eval U) =
       sectionEquivSmall Y.J U (⊤_ (Sheaf Y.J (Type w)))
-        (default : (Sheaf.sectionsFunctor Y.J U).obj (⊤_ (Sheaf Y.J (Type w)))) ≫ oneSheafHom B :=
+        (default : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj (⊤_ (Sheaf Y.J (Type w)))) ≫ oneSheafHom B :=
     sectionEquivSmall_comp Y.J U (oneSheafHom B)
-      (default : (Sheaf.sectionsFunctor Y.J U).obj (⊤_ (Sheaf Y.J (Type w))))
+      (default : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj (⊤_ (Sheaf Y.J (Type w))))
   rw [hσ, Functor.map_comp]
   ext V s
   refine (sheafHom_comp_app_apply X.J _ _ V s).trans ?_

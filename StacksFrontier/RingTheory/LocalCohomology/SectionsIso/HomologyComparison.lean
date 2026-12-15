@@ -75,8 +75,8 @@ theorem embeddingUpNat_f_one : ComplexShape.embeddingUpNat.f 1 = 1 := by simp
 
 /-- The reindexing isomorphism in degree one. -/
 def extendXOneIso :
-    (extendedCechComplex f M).X 1 ≅ (Cech.cechComplex f (M : Type _)).X 1 :=
-  HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+    (extendedCechComplex f M).X 1 ≅ (Root.Cech.cechComplex f (M : Type _)).X 1 :=
+  HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
     ComplexShape.embeddingUpNat embeddingUpNat_f_one
 
 /-- The target of the Čech augmentation, a module placed in degree zero, vanishes in degree
@@ -104,15 +104,15 @@ The inclusion of the kernel is spelled here as the subtype inclusion of
 theorem cechCyclesOneIsoKer_hom_comp_kerSubtype :
     (cechCyclesOneIsoKer f M).hom ≫
         ModuleCat.ofHom (LinearMap.ker (Cech.cechD f (M : Type _) 1)).subtype =
-      (Cech.cechComplex f (M : Type _)).iCycles 1 :=
+      (Root.Cech.cechComplex f (M : Type _)).iCycles 1 :=
   ModuleCat.hom_ext (LinearMap.ext fun x => by
-    change (HomologicalComplex.sc' (Cech.cechComplex f (M : Type _)) 0 1 2
+    change (HomologicalComplex.sc' (Root.Cech.cechComplex f (M : Type _)) 0 1 2
         ).moduleCatLeftHomologyData.i
-        ((HomologicalComplex.sc' (Cech.cechComplex f (M : Type _)) 0 1 2).moduleCatCyclesIso.hom
-          (((Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2 (by simp) (by simp)).hom x)) = _
+        ((HomologicalComplex.sc' (Root.Cech.cechComplex f (M : Type _)) 0 1 2).moduleCatCyclesIso.hom
+          (((Root.Cech.cechComplex f (M : Type _)).cyclesIsoSc' 0 1 2 (by simp) (by simp)).hom x)) = _
     refine (ShortComplex.moduleCatCyclesIso_hom_i_apply _ _).trans ?_
     exact ConcreteCategory.congr_hom
-      ((Cech.cechComplex f (M : Type _)).cyclesIsoSc'_hom_iCycles 0 1 2 (by simp) (by simp)) x)
+      ((Root.Cech.cechComplex f (M : Type _)).cyclesIsoSc'_hom_iCycles 0 1 2 (by simp) (by simp)) x)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **What the degree-zero comparison is.** The identification of the degree-zero cohomology of the
@@ -250,7 +250,7 @@ theorem singleObjHomologySelfIso_inv_comp_homologyMap_inr :
           Stacks.MappingCone.homologyCyclesProj (extendedCechAugmentation f M) 0
               (isZero_singleObj_X_neg_one M) ≫
             (extendedCechComplex f M).iCycles 1 ≫ (extendXOneIso f M).hom =
-      (cechZeroIso f M).inv ≫ (Cech.cechComplex f (M : Type _)).d 0 1 := by
+      (cechZeroIso f M).inv ≫ (Root.Cech.cechComplex f (M : Type _)).d 0 1 := by
   have h : ((HomologicalComplex.single (ModuleCat.{max u v} R) (ComplexShape.up ℤ) 0).obj M
         ).homologyπ 0 ≫
         HomologicalComplex.homologyMap
@@ -272,7 +272,7 @@ theorem singleObjHomologySelfIso_inv_comp_homologyMap_inr :
     extendXOneIso]
   simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
   rw [← Category.assoc,
-    show (HomologicalComplex.extendXIso (Cech.cechComplex f (M : Type _))
+    show (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (M : Type _))
         ComplexShape.embeddingUpNat ComplexShape.embeddingUpNat_f_zero).hom =
           (extendXZeroIso f M).hom from rfl,
     cechAugIso_inv_comp_extendXZeroIso_hom f M]
@@ -287,7 +287,7 @@ theorem cechRestriction_comp_cechComplementHomologyZeroIsoKer_hom_comp_subtype :
             ((cechRestriction.{v} f).app M) ≫
           (cechComplementHomologyZeroIsoKer.{v} f M).hom ≫
             ModuleCat.ofHom (LinearMap.ker (Cech.cechD f (M : Type _) 1)).subtype =
-      (cechZeroIso f M).inv ≫ (Cech.cechComplex f (M : Type _)).d 0 1 := by
+      (cechZeroIso f M).inv ≫ (Root.Cech.cechComplex f (M : Type _)).d 0 1 := by
   rw [cechRestriction_app_inr, cechComplementHomologyZeroIsoKer_hom_comp_subtype,
     reassoc_of% (DerivedCategory.homologyFunctorFactors_hom_naturality
       (CochainComplex.mappingCone.inr (extendedCechAugmentation f M)) (n := 0)),

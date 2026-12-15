@@ -30,11 +30,13 @@ Nothing here carries a `stacks` attribute.
 * [Stacks Project, Tag 0E74](https://stacks.math.columbia.edu/tag/0E74)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -51,3 +53,4 @@ def stableCurvesPolarization : StableCurvesPolarization B hZ :=
 end AlgebraicGeometry
 
 end
+end Stacks

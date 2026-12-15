@@ -76,6 +76,7 @@ by `Deformation.kernelTrivialExtensionIso`, an isomorphism under `A'`
 * [Stacks Project, Tag 06JY](https://stacks.math.columbia.edu/tag/06JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -83,7 +84,7 @@ namespace Deformation
 /-! ### The split inclusion into the trivial extension by the kernel -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -196,7 +197,7 @@ end
 /-! ### The trivial extension as the split square-zero extension under the base -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -283,7 +284,7 @@ end
 /-! ### The residue field under the base is the residue-field object -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -333,7 +334,7 @@ end
 /-! ### Comparing an arbitrary pushforward with the chosen one -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u₂ v₂ u₁ v₁
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
@@ -383,7 +384,7 @@ end
 /-! ### Infinitesimal automorphisms of an arbitrary pushforward -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u₂ v₂ u₁ v₁
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
@@ -534,7 +535,7 @@ end
 /-! ### The action of the infinitesimal automorphisms of the split trivial extension -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -770,7 +771,7 @@ end
 /-! ### Stacks 06JY: the free and transitive action of the tangent space tensored with `I` -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -1098,3 +1099,4 @@ end
 end Deformation
 
 end
+end Stacks

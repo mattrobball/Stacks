@@ -78,13 +78,15 @@ schemes, and these are the same clauses at a larger universe of module sections.
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe m u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The closure properties of quasi-coherence at the module universe `max (u + 1) m` that this file
 transports, bundled so that one transport argument serves all of them. -/
@@ -120,19 +122,19 @@ site of the algebraic space `yoneda.obj U`; quasi-coherence corresponds across t
 module categories, which is exact, and the closure properties hold on the side of the algebraic
 space at the module universe `max (u + 1) m`. -/
 theorem quasicoherentClosuresFreeModuleUniverse_represented (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS) :
     QuasicoherentClosuresFreeModuleUniverse.{m}
       (Space.representedSchemeStructureSheaf B S hS U) := by
   let : HasSheafify (Space.representedSchemeSmallEtaleTopology B S hS U)
       AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
   let : (Space.representedSchemeSmallEtaleTopology B S hS U).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max (u + 1) m,
       u + 1, u} _
   let : HasSheafify (Space.SmallEtale.topology B S hS (yoneda.obj U))
       AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
   let : (Space.SmallEtale.topology B S hS (yoneda.obj U)).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max (u + 1) m,
@@ -163,17 +165,17 @@ theorem quasicoherentClosuresFreeModuleUniverse_represented (B : BigFppfSite.{u}
       P'.IsClosedUnderColimitsOfShape K := fun K _ =>
     Space.isClosedUnderColimitsOfShape.{m} B S hS (yoneda.obj U) hF K
   rw [QuasicoherentClosuresFreeModuleUniverse, hP]
-  refine ⟨ObjectProperty.isClosedUnderKernels_inverseImage P' Φ.functor,
-    ObjectProperty.isClosedUnderCokernels_inverseImage P' Φ.functor, inferInstance,
+  refine ⟨CategoryTheory.ObjectProperty.isClosedUnderKernels_inverseImage P' Φ.functor,
+    CategoryTheory.ObjectProperty.isClosedUnderCokernels_inverseImage P' Φ.functor, inferInstance,
     fun K _ => ?_⟩
   have := hcol K
   infer_instance
 
 /-- The topology on the small étale site of a scheme is the étale precoverage of all schemes pulled
 back along the inclusions. -/
-private theorem topology_eq_comap_etalePrecoverage (E : BigEtaleSite.{u}) (T : Scheme.{u})
+private theorem topology_eq_comap_etalePrecoverage (E : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u})
     (hT : E.Contains T) :
-    topology E T hT = (((Scheme.etalePrecoverage.comap E.inclusion).comap
+    topology E T hT = (((AlgebraicGeometry.Scheme.etalePrecoverage.comap E.inclusion).comap
       (Over.forget (E.obj T hT))).comap (inclusion E T hT)).toGrothendieck := by
   rw [topology, smallEtale_precoverage_eq_comap E ⟨T, hT⟩, bigEtaleOver_precoverage_eq_comap E T hT,
     bigEtalePrecoverage_eq_comap E]
@@ -185,7 +187,7 @@ site, and the small étale site in `E` is the small étale site in
 the cutoffs are identified, and the two topologies are both the étale precoverage of all schemes
 pulled back along the inclusions. -/
 theorem quasicoherentClosuresFreeModuleUniverse_structureSheaf (B : BigFppfSite.{u})
-    (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (T : Scheme.{u}) (hT : E.Contains T) :
+    (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (T : AlgebraicGeometry.Scheme.{u}) (hT : E.Contains T) :
     QuasicoherentClosuresFreeModuleUniverse.{m} (structureSheaf E T hT) := by
   have hT' : B.Contains T := lt_of_lt_of_eq hT h
   have key := quasicoherentClosuresFreeModuleUniverse_represented.{m} B T hT'
@@ -198,7 +200,7 @@ theorem quasicoherentClosuresFreeModuleUniverse_structureSheaf (B : BigFppfSite.
   exact quasicoherentClosuresFreeModuleUniverse_of_eq (hE.trans hE'.symm) (structureSheaf _ T hT)
     (Space.representedSchemeStructureSheaf B T hT' (Over.mk (𝟙 (B.obj hT')))) rfl key
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (T : Scheme.{u})
+variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (T : AlgebraicGeometry.Scheme.{u})
   (hT : E.Contains T)
 
 include h
@@ -242,7 +244,7 @@ theorem containsZero_isQuasicoherentOnSite_freeModuleUniverse :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, max (u + 1) m}
       (structureSheaf E T hT)).ContainsZero := by
   let : HasSheafify (topology E T hT) AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
   let : (topology E T hT).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max (u + 1) m,
       u + 1, u} _
@@ -253,3 +255,4 @@ theorem containsZero_isQuasicoherentOnSite_freeModuleUniverse :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

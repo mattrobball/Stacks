@@ -131,8 +131,8 @@ quasi-affine scheme it is Mathlib's instance for a quasi-compact source.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -274,9 +274,9 @@ This is `CategoryTheory.Pretriangulated.isCompactlyGenerated_of_reflects_isZero`
 adjunction `j^* ⊣ Rj_*`, whose two inputs are [Stacks, Tag 08DZ] at the locally small model and
 the full faithfulness of `Rj_*` along an open immersion. -/
 theorem isCompactlyGenerated_quasiCoherentDerivedCategory_of_isOpenImmersion
-    (hX : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
-    IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory U) :=
-  isCompactlyGenerated_of_reflects_isZero (restrictedDerivedRestrictAdjunction j)
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory U) :=
+  CategoryTheory.Pretriangulated.isCompactlyGenerated_of_reflects_isZero (restrictedDerivedRestrictAdjunction j)
     (isZero_of_isZero_quasiCoherentDerivedPushforward j _) hX
 
 include j in
@@ -286,16 +286,16 @@ subscheme.** The single-generator form of
 [Stacks, Tag 09IS] states. -/
 theorem exists_isCompactObject_isWeakTriangulatedGenerator_of_isOpenImmersion
     (hX : ∃ P : Stacks.Duality.quasiCoherentDerivedCategory X,
-      IsCompactObject.{u} P ∧ (ObjectProperty.singleton P).IsWeakTriangulatedGenerator) :
+      CategoryTheory.IsCompactObject.{u} P ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P))) :
     ∃ P : Stacks.Duality.quasiCoherentDerivedCategory U,
-      IsCompactObject.{u} P ∧ (ObjectProperty.singleton P).IsWeakTriangulatedGenerator := by
+      CategoryTheory.IsCompactObject.{u} P ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P)) := by
   obtain ⟨P, hc, hg⟩ := hX
   have : (Stacks.Duality.quasiCoherentDerivedPushforward j
       (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs j)).Additive :=
     (restrictedDerivedRestrictAdjunction j).right_adjoint_additive
   exact ⟨(restrictedDerivedRestrict j).obj P,
-    isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction j) hc,
-    ObjectProperty.isWeakTriangulatedGenerator_singleton_map_of_reflects_isZero
+    CategoryTheory.isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction j) hc,
+    CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_map_of_reflects_isZero
       (restrictedDerivedRestrictAdjunction j)
       (isZero_of_isZero_quasiCoherentDerivedPushforward j _) hg⟩
 
@@ -335,7 +335,7 @@ degree zero, which is `𝒪_X` in degree zero — the source's own generator. -/
 theorem exists_isCompactObject_isWeakTriangulatedGenerator_of_isQuasiAffine (X : Scheme.{u})
     [X.IsQuasiAffine] :
     ∃ P : Stacks.Duality.quasiCoherentDerivedCategory X,
-      IsCompactObject.{u} P ∧ (ObjectProperty.singleton P).IsWeakTriangulatedGenerator :=
+      CategoryTheory.IsCompactObject.{u} P ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P)) :=
   Stacks.Duality.OpenImmersion.exists_isCompactObject_isWeakTriangulatedGenerator_of_isOpenImmersion
     X.toSpecΓ
     (Stacks.Duality.AffineGeneration.exists_isCompactObject_isWeakTriangulatedGenerator_of_isAffine
@@ -351,7 +351,7 @@ Brown representability consumes**, at the spelling of `D_QCoh(𝒪_X)` over
   for the full caveat"]
 theorem isCompactlyGenerated_quasiCoherentDerivedCategory_of_isQuasiAffine (X : Scheme.{u})
     [X.IsQuasiAffine] :
-    IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X) :=
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X) :=
   Stacks.Duality.OpenImmersion.isCompactlyGenerated_quasiCoherentDerivedCategory_of_isOpenImmersion
     X.toSpecΓ
     (Stacks.Duality.AffineGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory_of_isAffine
@@ -368,7 +368,7 @@ instances. -/
   for the full caveat"]
 theorem isCompactlyGenerated_derivedQuasiCoherent_of_isQuasiAffine (X : Scheme.{u})
     [X.IsQuasiAffine] :
-    IsCompactlyGenerated.{u}
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u}
       (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory :=
   isCompactlyGenerated_quasiCoherentDerivedCategory_of_isQuasiAffine X
@@ -458,7 +458,7 @@ produced for every object of `FTS S` and no affineness or quasi-affineness hypot
 `Stacks.Duality.LocallySmall.upperShriek_closedImmersion_of_fts` in
 `StacksFrontier/AlgebraicGeometry/Duality/ClosedImmersionTwistedInverseImageQcqs.lean`. -/
 theorem exists_isDerivedSheafHomRightAdjoint_of_fts_of_isQuasiAffine
-    {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (i : X ⟶ Y)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (i : X ⟶ Y)
     [IsClosedImmersion i.left] [X.left.IsQuasiAffine] :
     ∃ (a : quasiCoherentDerivedCategory Y.left ⥤ quasiCoherentDerivedCategory X.left),
       Nonempty (affineHomQuasiCoherentDerivedPushforward i.left ⊣ a) ∧

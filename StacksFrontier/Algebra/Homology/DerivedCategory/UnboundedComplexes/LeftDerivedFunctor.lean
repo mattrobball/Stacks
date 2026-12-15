@@ -68,11 +68,12 @@ Mathlib's sense, and that it is absolute.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace StacksDraft.UnboundedLeftDerivedFunctor
 
-open CategoryTheory Limits Functor LocalizerMorphism
+open _root_.CategoryTheory Limits Functor LocalizerMorphism
 open CategoryTheory.LeftDerivedByResolutions
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -399,6 +400,7 @@ end Concrete
 end StacksDraft.UnboundedLeftDerivedFunctor
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type*} [Category A] {B : Type*} [Category B] [Abelian A] [Abelian B]
   [HasDerivedCategory A] [HasDerivedCategory B]
@@ -433,9 +435,9 @@ public theorem hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex
 /-- The quasi-isomorphisms of `K(𝒜)` are multiplicative and satisfy the saturation condition
 MS4: if `f ≫ g` and `g ≫ h` are quasi-isomorphisms then so is `g`, since on each
 cohomology object `H^n(g)` is then both a monomorphism and an epimorphism. -/
-theorem _root_.HomotopyCategory.isSaturatedMultiplicative_quasiIso (C : Type*) [Category C]
+theorem _root_.Stacks.HomotopyCategory.isSaturatedMultiplicative_quasiIso (C : Type*) [Category C]
     [Abelian C] :
-    (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)).IsSaturatedMultiplicative := by
+    (MorphismProperty.IsSaturatedMultiplicative (HomotopyCategory.quasiIso C (ComplexShape.up ℤ))) := by
   refine { toIsMultiplicative := inferInstance, mem_of_comp_mem_comp := ?_ }
   intro X Y Z T f g h hfg hgh n
   let H := HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) n
@@ -480,8 +482,8 @@ public theorem isLeftDerivable_of_acyclic_mapHomologicalComplex
     [HasColimitsOfShape ℕ A] [HasColimitsOfShape ℕ B]
     [HasExactColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ B]
     [PreservesColimitsOfShape ℕ F] :
-    (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).IsLeftDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
+    (IsLeftDerivable (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) := by
   have hres :=
     StacksDraft.UnboundedLeftDerivedFunctor.hasLeftResolutions_cellularLocalizerMorphism P hsum hP
   have hder :=
@@ -534,11 +536,12 @@ end CategoryTheory.Functor
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- The canonical map from an upper truncation of a cochain complex of an abelian category is a
 monomorphism. Mathlib proves this for `HomologicalComplex.ιTruncLE` at an arbitrary embedding of
@@ -562,3 +565,4 @@ noncomputable def derivedIsoOfQuasiIso {A : Type u} [Category.{v} A] [Abelian A]
 end CochainComplex
 
 end
+end Stacks

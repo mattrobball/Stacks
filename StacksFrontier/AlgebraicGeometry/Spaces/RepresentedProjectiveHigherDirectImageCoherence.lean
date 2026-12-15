@@ -39,29 +39,31 @@ scheme is coherent on the represented algebraic space.
 * [Stacks Project, Tag 08AR](https://stacks.math.columbia.edu/tag/08AR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The associated module of a coherent module is coherent.** For a coherent module `𝓜` on a
 locally Noetherian scheme underlying an object `U` of the site, `𝓜^a` is a coherent module on the
 represented algebraic space `h_U`: it is quasi-coherent, and of finite type because `𝓜` is. -/
 theorem isCoherent_representedAssociatedModule (U : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
-    (M : ((BigFppfOver.toScheme B S hS).obj U).Modules) (hM : M.IsCoherent) :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
+    (M : ((BigFppfOver.toScheme B S hS).obj U).Modules) (hM : (Root.SheafOfModules.IsCoherent M)) :
     IsCoherent B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
       ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).obj M) := by
   have : Fact (HasEtaleLocalProperty B S hS (yoneda.obj U)
-      (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_of_representable B S hS _ _ U (Iso.refl _) inferInstance⟩
   have hq : M.IsQuasicoherent := GroupoidScheme.isQuasicoherent_of_isCoherent M hM
   have hft : M.IsFiniteType := Stacks.Chow.isFiniteType_of_isCoherent M
@@ -74,10 +76,10 @@ theorem isCoherent_representedAssociatedModule (U : BigFppfOver B S hS)
 whose underlying morphism of schemes is projective, with `T` locally Noetherian, and let `𝓜` be a
 coherent `𝒪_Z`-module. Then every `R ᵏ (h_ψ)_* (𝓜^a)` is coherent. -/
 theorem hasCoherentHigherDirectImages_representedSpaceMap {Z T : BigFppfOver B S hS} (ψ : Z ⟶ T)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Z)]
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     (hψ : IsProjectiveMorphism ((BigFppfOver.toScheme B S hS).map ψ))
-    (M : ((BigFppfOver.toScheme B S hS).obj Z).Modules) (hM : M.IsCoherent) :
+    (M : ((BigFppfOver.toScheme B S hS).obj Z).Modules) (hM : (Root.SheafOfModules.IsCoherent M)) :
     HasCoherentHigherDirectImages B S hS (representedSpaceMap B S hS ψ)
       ((representedAssociatedModule B S hS Z (isAlgebraicSpace_yoneda B S hS Z)).obj M) := by
   intro k
@@ -92,3 +94,4 @@ theorem hasCoherentHigherDirectImages_representedSpaceMap {Z T : BigFppfOver B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

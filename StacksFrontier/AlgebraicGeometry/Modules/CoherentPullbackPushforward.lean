@@ -46,112 +46,115 @@ coherence for a locally Noetherian scheme is quasi-coherence together with finit
 * [Stacks Project, Tag 07TT](https://stacks.math.columbia.edu/tag/07TT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Module pullback along a flat morphism of schemes is left exact: on underlying ringed spaces
 it is the module pullback of a flat morphism of ringed spaces. -/
-theorem preservesFiniteLimits_modulesPullback_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] :
-    PreservesFiniteLimits (Scheme.Modules.pullback f) :=
+theorem preservesFiniteLimits_modulesPullback_of_flat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] :
+    PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback f) :=
   preservesFiniteLimits_modulePullback_of_isFlat f.toLRSHom.toShHom
-    fun x => Flat.stalkMap f x
+    fun x => AlgebraicGeometry.Flat.stalkMap f x
 
 /-- **Stacks Project, Tag 07TT.** For a flat, surjective, quasi-compact and quasi-separated
 morphism `f : Y ⟶ X` of locally Noetherian schemes, a quasi-coherent module `F` on `X` and a
 coherent submodule `G` of `f^*F`, the fibre product of the unit `F ⟶ f_* f^* F` with the
 pushforward of the inclusion is coherent. -/
 @[stacks 07TT]
-theorem isCoherent_pullback_pushforward {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] [Flat f] [Surjective f]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
+theorem isCoherent_pullback_pushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
     (F : X.Modules) [F.IsQuasicoherent]
-    (G : Y.Modules) [G.IsQuasicoherent] [G.IsCoherent]
-    (φ : G ⟶ (Scheme.Modules.pullback f).obj F) [Mono φ] :
-    (pullback ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F)
-      ((Scheme.Modules.pushforward f).map φ)).IsCoherent := by
+    (G : Y.Modules) [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent G)]
+    (φ : G ⟶ (AlgebraicGeometry.Scheme.Modules.pullback f).obj F) [Mono φ] :
+    (Root.SheafOfModules.IsCoherent (Limits.pullback ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).map φ))) := by
   have hFid : ((𝟭 X.Modules).obj F).IsQuasicoherent := inferInstanceAs F.IsQuasicoherent
-  have hRL : ((Scheme.Modules.pullback f ⋙ Scheme.Modules.pushforward f).obj F
+  have hRL : ((AlgebraicGeometry.Scheme.Modules.pullback f ⋙ AlgebraicGeometry.Scheme.Modules.pushforward f).obj F
       ).IsQuasicoherent :=
-    inferInstanceAs (((Scheme.Modules.pushforward f).obj
-      ((Scheme.Modules.pullback f).obj F)).IsQuasicoherent)
-  have hGid : ((𝟭 Y.Modules).obj G).IsCoherent := inferInstanceAs G.IsCoherent
-  have hradj : (Scheme.Modules.pushforward f).IsRightAdjoint :=
-    (Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
-  have hnat : (Scheme.Modules.pullback f).map ((Scheme.Modules.pushforward f).map φ) ≫
-      (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app
-        ((Scheme.Modules.pullback f).obj F) =
-      (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G ≫ φ :=
-    (Scheme.Modules.pullbackPushforwardAdjunction f).counit.naturality φ
-  set η := (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F with hη
-  set ψ := (Scheme.Modules.pushforward f).map φ with hψ
-  have hPqc : (pullback η ψ).IsQuasicoherent := inferInstance
+    inferInstanceAs (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)).IsQuasicoherent)
+  have hGid : (Root.SheafOfModules.IsCoherent ((𝟭 Y.Modules).obj G)) := inferInstanceAs (Root.SheafOfModules.IsCoherent G)
+  have hradj : (AlgebraicGeometry.Scheme.Modules.pushforward f).IsRightAdjoint :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
+  have hnat : (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pushforward f).map φ) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G ≫ φ :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.naturality φ
+  set η := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F with hη
+  set ψ := (AlgebraicGeometry.Scheme.Modules.pushforward f).map φ with hψ
+  have hPqc : (Limits.pullback η ψ).IsQuasicoherent := inferInstance
   have hmonoψ : Mono ψ := hψ ▸ Functor.map_mono _ φ
-  have hexact : PreservesFiniteLimits (Scheme.Modules.pullback f) :=
+  have hexact : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback f) :=
     preservesFiniteLimits_modulesPullback_of_flat f
-  have hdiag : (Scheme.Modules.pullback f).map (pullback.fst η ψ) =
-      ((Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G) ≫ φ := by
-    have hmap : (Scheme.Modules.pullback f).map (pullback.fst η ψ) ≫
-        (Scheme.Modules.pullback f).map η =
-        (Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
-          (Scheme.Modules.pullback f).map ψ := by
+  have hdiag : (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.fst η ψ) =
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G) ≫ φ := by
+    have hmap : (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.fst η ψ) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback f).map η =
+        (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback f).map ψ := by
       simpa only [← Functor.map_comp] using
-        congrArg (Scheme.Modules.pullback f).map pullback.condition
-    calc (Scheme.Modules.pullback f).map (pullback.fst η ψ)
-        = (Scheme.Modules.pullback f).map (pullback.fst η ψ) ≫
-            (Scheme.Modules.pullback f).map η ≫
-            (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app
-              ((Scheme.Modules.pullback f).obj F) := by
-          rw [hη, (Scheme.Modules.pullbackPushforwardAdjunction f).left_triangle_components F]
+        congrArg (AlgebraicGeometry.Scheme.Modules.pullback f).map pullback.condition
+    calc (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.fst η ψ)
+        = (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.fst η ψ) ≫
+            (AlgebraicGeometry.Scheme.Modules.pullback f).map η ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app
+              ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) := by
+          rw [hη, (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).left_triangle_components F]
           exact (Category.comp_id _).symm
-      _ = (Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
-            (Scheme.Modules.pullback f).map ψ ≫
-            (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app
-              ((Scheme.Modules.pullback f).obj F) := by
+      _ = (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
+            (AlgebraicGeometry.Scheme.Modules.pullback f).map ψ ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app
+              ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) := by
           rw [← Category.assoc, hmap, Category.assoc]
-      _ = (Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
-            (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G ≫ φ := by
+      _ = (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G ≫ φ := by
           rw [hψ, hnat]
       _ = _ := (Category.assoc _ _ _).symm
-  have ha : Mono ((Scheme.Modules.pullback f).map (pullback.fst η ψ)) :=
+  have ha : Mono ((AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.fst η ψ)) :=
     Functor.map_mono _ (pullback.fst η ψ)
-  have hm : Mono ((Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
-      (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G) := by
+  have hm : Mono ((AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G) := by
     refine ⟨fun {Z} g h hgh => ?_⟩
-    refine (cancel_mono ((Scheme.Modules.pullback f).map (pullback.fst η ψ))).1 ?_
-    calc g ≫ (Scheme.Modules.pullback f).map (pullback.fst η ψ)
-        = (g ≫ ((Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
-            (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G)) ≫ φ := by
+    refine (cancel_mono ((AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.fst η ψ))).1 ?_
+    calc g ≫ (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.fst η ψ)
+        = (g ≫ ((AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G)) ≫ φ := by
           rw [Category.assoc, hdiag]
-      _ = (h ≫ ((Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
-            (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G)) ≫ φ := by rw [hgh]
-      _ = h ≫ (Scheme.Modules.pullback f).map (pullback.fst η ψ) := by
+      _ = (h ≫ ((AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G)) ≫ φ := by rw [hgh]
+      _ = h ≫ (AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.fst η ψ) := by
           rw [Category.assoc, hdiag]
-  have hPcoh : (((Scheme.Modules.pullback f).obj (pullback η ψ))).IsCoherent :=
-    have : (pullback η ψ).IsQuasicoherent := hPqc
+  have hPcoh : (Root.SheafOfModules.IsCoherent (((AlgebraicGeometry.Scheme.Modules.pullback f).obj (Limits.pullback η ψ)))) :=
+    have : (Limits.pullback η ψ).IsQuasicoherent := hPqc
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_mono_of_isQuasicoherent
-      ((Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G)
-  have hPft : (pullback η ψ).IsFiniteType := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map (pullback.snd η ψ) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app G)
+  have hPft : (Limits.pullback η ψ).IsFiniteType := by
     have hcover : Presieve.ofArrows (fun _ : PUnit.{1} => Y) (fun _ => f) ∈
-        Scheme.fpqcPrecoverage X := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage X := by
       rw [Presieve.ofArrows_pUnit.{0}]
-      exact Scheme.Hom.singleton_mem_fpqcPrecoverage f
-    refine isFiniteType_of_pullback_fpqc (pullback η ψ) hPqc (fun _ : PUnit.{1} => Y)
+      exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage f
+    refine isFiniteType_of_pullback_fpqc (Limits.pullback η ψ) hPqc (fun _ : PUnit.{1} => Y)
       (fun _ => f) hcover fun _ => ?_
-    have : (((Scheme.Modules.pullback f).obj (pullback η ψ))).IsCoherent := hPcoh
-    exact _root_.SheafOfModules.IsCoherent.isFiniteType
-      (M := (Scheme.Modules.pullback f).obj (pullback η ψ))
-  have : (pullback η ψ).IsQuasicoherent := hPqc
-  have : (pullback η ψ).IsFiniteType := hPft
+    have : (Root.SheafOfModules.IsCoherent (((AlgebraicGeometry.Scheme.Modules.pullback f).obj (Limits.pullback η ψ)))) := hPcoh
+    exact Root.SheafOfModules.IsCoherent.isFiniteType
+      (M := (AlgebraicGeometry.Scheme.Modules.pullback f).obj (Limits.pullback η ψ))
+  have : (Limits.pullback η ψ).IsQuasicoherent := hPqc
+  have : (Limits.pullback η ψ).IsFiniteType := hPft
   exact Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType
-    (pullback η ψ)
+    (Limits.pullback η ψ)
 
 end AlgebraicGeometry
 
 end
+end Stacks

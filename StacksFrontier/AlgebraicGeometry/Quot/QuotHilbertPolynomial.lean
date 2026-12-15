@@ -56,13 +56,15 @@ Quot presheaf itself (`AlgebraicGeometry.Space.QuotSitePresheafModel`, Stacks 09
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Having Hilbert polynomial `P` is inherited along morphisms of `Coh_{X/B}`**: the twisted
 Euler characteristic at `t` of the source of a morphism is the one of its target at the image
@@ -197,3 +199,4 @@ theorem isProperAlgebraicSpaceOver_iff_forall (Q : Subfunctor D.quotSitePresheaf
 end QuotSituation
 
 end AlgebraicGeometry.Space
+end Stacks

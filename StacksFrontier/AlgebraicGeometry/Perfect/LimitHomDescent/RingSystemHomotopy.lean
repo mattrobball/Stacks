@@ -44,15 +44,15 @@ variable {R A : CommRingCat.{u}}
 abbrev unitCx (f : R ⟶ A) (C' : CochainComplex (ModuleCat.{u} R) ℤ) :
     C' ⟶ ((ModuleCat.restrictScalars.{u} f.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       ((ext f).obj C') :=
-  (Adjunction.mapHomologicalComplexAdjunction (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom)
+  (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom)
     (ComplexShape.up ℤ)).unit.app C'
 
 /-- **The transpose of `A ⊗_R u` is `u` followed by the unit.** -/
 theorem homEquiv_ext_map (f : R ⟶ A) {C C' : CochainComplex (ModuleCat.{u} R) ℤ} (u : C ⟶ C') :
-    (Adjunction.mapHomologicalComplexAdjunction (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom)
+    (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom)
       (ComplexShape.up ℤ)).homEquiv C ((ext f).obj C') ((ext f).map u) = u ≫ unitCx f C' := by
   rw [Adjunction.homEquiv_unit]
-  exact ((Adjunction.mapHomologicalComplexAdjunction
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom)
       (ComplexShape.up ℤ)).unit.naturality u).symm
 
@@ -61,7 +61,7 @@ do.** -/
 theorem Qh_map_ext_eq_of_comp_unitCx (f : R ⟶ A) {C C' : CochainComplex (ModuleCat.{u} R) ℤ}
     (u w : C ⟶ C') (h : (Qh R).map (u ≫ unitCx f C') = (Qh R).map (w ≫ unitCx f C')) :
     (Qh A).map ((ext f).map u) = (Qh A).map ((ext f).map w) := by
-  let adj := Adjunction.mapHomologicalComplexAdjunction
+  let adj := CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom) (ComplexShape.up ℤ)
   have tri : ∀ v : C ⟶ C', (ext f).map (v ≫ unitCx f C') ≫ adj.counit.app ((ext f).obj C') =
       (ext f).map v := fun v => by
@@ -78,7 +78,7 @@ category. -/
 theorem Qh_map_comp_unitCx_of_Qh_map_ext_eq (f : R ⟶ A) {C C' : CochainComplex (ModuleCat.{u} R) ℤ}
     (u w : C ⟶ C') (h : (Qh A).map ((ext f).map u) = (Qh A).map ((ext f).map w)) :
     (Qh R).map (u ≫ unitCx f C') = (Qh R).map (w ≫ unitCx f C') := by
-  let adj := Adjunction.mapHomologicalComplexAdjunction
+  let adj := CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom) (ComplexShape.up ℤ)
   have H := ((ModuleCat.restrictScalars.{u} f.hom).mapHomotopy
     (HomotopyCategory.homotopyOfEq _ _ h)).compLeft (adj.unit.app C)
@@ -112,7 +112,7 @@ theorem Qh_map_transposeCx_eq (f : R ⟶ A) {P N : CochainComplex (ModuleCat.{u}
       (ComplexShape.up ℤ)).obj ((ext f).obj N)) (h : (Qh R).map g = (Qh R).map g') :
     (Qh A).map (transposeCx f (Z := (ext f).obj N) g) =
       (Qh A).map (transposeCx f (Z := (ext f).obj N) g') := by
-  let adj := Adjunction.mapHomologicalComplexAdjunction
+  let adj := CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom) (ComplexShape.up ℤ)
   have e : ∀ k : P ⟶ ((ModuleCat.restrictScalars.{u} f.hom).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj ((ext f).obj N),
@@ -194,7 +194,7 @@ theorem exists_Qh_map_ext_eq (v : (ext S.φlim).obj C ⟶ (ext S.φlim).obj C') 
       (Qh S.lim).map ((extCompIsoOf (S.φ j) (S.γ j) S.φlim (S.φ_γ j) C).inv ≫
         (ext (S.γ j)).map t ≫ (extCompIsoOf (S.φ j) (S.γ j) S.φlim (S.φ_γ j) C').hom) =
         (Qh S.lim).map v := by
-  let adj := Adjunction.mapHomologicalComplexAdjunction
+  let adj := CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} S.φlim.hom) (ComplexShape.up ℤ)
   let v' : C ⟶ S.limCx C' := adj.homEquiv _ _ v
   obtain ⟨j, ψ, hψ⟩ :=

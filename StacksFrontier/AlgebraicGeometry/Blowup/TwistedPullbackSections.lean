@@ -65,7 +65,7 @@ global sections computes `RΓ(X, Lp^*(M̃) ⊗^𝐋 𝒪_X(q))` above the thresh
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 open Stacks.Cohomology.AffineBase
 open Stacks.Cohomology.DerivedPullbackOfATilde
@@ -127,7 +127,7 @@ on a morphism of `𝒪_X`-modules is multiplication by the image of the scalar i
 each open; at `⊤` that is the `A`-action after restriction of scalars. -/
 theorem linear_globalSectionsOver :
     letI := blowUpModulesLinear I
-    Functor.Linear A (globalSectionsOver (toSpec I)) := by
+    Functor.Linear A (AlgebraicGeometry.globalSectionsOver (toSpec I)) := by
   let _ : Linear A (blowUpSpec I).Modules := blowUpModulesLinear I
   let _ : Algebra A Γ(blowUpSpec I, ⊤) := blowUpSectionsAlgebra I
   let _ : Functor.Linear A (moduleGlobalSections (blowUpSpec I)) :=
@@ -140,31 +140,31 @@ theorem linear_globalSectionsOver :
 
 /-- **The endofunctor `Φ(N) = Γ(X, 𝒪_X(q) ⊗ p^*(Ñ))` of `A`-modules.** -/
 def twistedSectionsFunctor (q : ℤ) : ModuleCat.{u} A ⥤ ModuleCat.{u} A :=
-  twistedGeometricFactor I q ⋙ globalSectionsOver (toSpec I)
+  twistedGeometricFactor I q ⋙ AlgebraicGeometry.globalSectionsOver (toSpec I)
 
 /-- `Φ` is an additive functor. -/
 instance additive_twistedSectionsFunctor (q : ℤ) :
     (twistedSectionsFunctor I q).Additive :=
-  inferInstanceAs ((twistedGeometricFactor I q ⋙ globalSectionsOver (toSpec I)).Additive)
+  inferInstanceAs ((twistedGeometricFactor I q ⋙ AlgebraicGeometry.globalSectionsOver (toSpec I)).Additive)
 
 /-- **`Φ` is `A`-linear.** -/
 theorem linear_twistedSectionsFunctor (q : ℤ) :
     Functor.Linear A (twistedSectionsFunctor I q) := by
   let _ : Linear A (blowUpSpec I).Modules := blowUpModulesLinear I
   let _ : Functor.Linear A (twistedGeometricFactor I q) := linear_twistedGeometricFactor I q
-  let _ : Functor.Linear A (globalSectionsOver (toSpec I)) := linear_globalSectionsOver I
+  let _ : Functor.Linear A (AlgebraicGeometry.globalSectionsOver (toSpec I)) := linear_globalSectionsOver I
   exact inferInstanceAs (Functor.Linear A
-    (twistedGeometricFactor I q ⋙ globalSectionsOver (toSpec I)))
+    (twistedGeometricFactor I q ⋙ AlgebraicGeometry.globalSectionsOver (toSpec I)))
 
 /-- **`Φ` commutes with arbitrary direct sums.** Global sections over a quasi-compact space do,
 and so does the geometric factor. -/
 theorem preservesColimitsOfShape_discrete_twistedSectionsFunctor
     [IsNoetherianRing A] (q : ℤ) (J : Type u) :
     PreservesColimitsOfShape (Discrete J) (twistedSectionsFunctor I q) := by
-  let _ := preservesColimitsOfShape_discrete_globalSectionsOver (blowUpSpec I) (toSpec I) J
+  let _ := AlgebraicGeometry.preservesColimitsOfShape_discrete_globalSectionsOver (blowUpSpec I) (toSpec I) J
   let _ := preservesColimitsOfShape_discrete_twistedGeometricFactor I q J
   exact inferInstanceAs (PreservesColimitsOfShape (Discrete J)
-    (twistedGeometricFactor I q ⋙ globalSectionsOver (toSpec I)))
+    (twistedGeometricFactor I q ⋙ AlgebraicGeometry.globalSectionsOver (toSpec I)))
 
 section Tensor
 
@@ -189,8 +189,8 @@ def twistTensorUnitIso (q : ℤ) :
 pullback is the structure sheaf of `X`, and that is a unit for the tensor product. -/
 def twistedSectionsFunctorObjUnit (q : ℤ) :
     (twistedSectionsFunctor I q).obj (ModuleCat.of A A) ≅
-      (globalSectionsOver (toSpec I)).obj (blowUpTwist I q) :=
-  (globalSectionsOver (toSpec I)).mapIso
+      (AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I q) :=
+  (AlgebraicGeometry.globalSectionsOver (toSpec I)).mapIso
     (((sheafTensor (blowUpRingedSpace I).sheaf).obj (blowUpTwist I q)).mapIso
       (RingedSpaceModuleAdjunction.modulePullbackUnitIso
         (toSpecRingedSpace I)) ≪≫ twistTensorUnitIso I q)
@@ -224,10 +224,10 @@ def twistedPullbackComplexIsoGeometric
 degreewise to `P^•`.** -/
 def sectionsTwistedPullbackComplexIso
     (P : CochainComplex (ModuleCat.{u} (CommRingCat.of A)) ℤ) (q : ℤ) :
-    ((globalSectionsOver (toSpec I)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+    ((AlgebraicGeometry.globalSectionsOver (toSpec I)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (twistedPullbackComplex I P q) ≅
       ((twistedSectionsFunctor I q).mapHomologicalComplex (ComplexShape.up ℤ)).obj P :=
-  ((globalSectionsOver (toSpec I)).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
+  ((AlgebraicGeometry.globalSectionsOver (toSpec I)).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
     (twistedPullbackComplexIsoGeometric I P q)
 
 /-! ### Eilenberg–Watts for `Φ` -/
@@ -253,7 +253,7 @@ The hypothesis `hsections` is the identification of [Stacks, Tag 0AG6] clause (3
 `I`. -/
 def tensorLeftIdealPowComplexIso (n : ℕ)
     (P : CochainComplex (ModuleCat.{u} (CommRingCat.of A)) ℤ)
-    (hsections : (globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
+    (hsections : (AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
       ModuleCat.of A (I ^ n : Ideal A)) :
     ((MonoidalCategory.tensorLeft
           ((twistedSectionsFunctor I (n : ℤ)).obj
@@ -271,9 +271,9 @@ The hypothesis `hsections` is the identification of [Stacks, Tag 0AG6] clause (3
 def sectionsTwistedPullbackComplexTensorIdealPowIso [IsNoetherianRing A]
     (P : CochainComplex (ModuleCat.{u} (CommRingCat.of A)) ℤ) {J : ℤ → Type u}
     (b : ∀ i, Module.Basis (J i) A (P.X i)) (n : ℕ)
-    (hsections : (globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
+    (hsections : (AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
       ModuleCat.of A (I ^ n : Ideal A)) :
-    ((globalSectionsOver (toSpec I)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+    ((AlgebraicGeometry.globalSectionsOver (toSpec I)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (twistedPullbackComplex I P (n : ℤ)) ≅
       ((MonoidalCategory.tensorLeft (ModuleCat.of A (I ^ n : Ideal A))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P :=
@@ -293,10 +293,10 @@ def derivedSectionsTwistedPullbackComplexIso
         ((HomotopyCategory.quotient (blowUpSpec I).Modules (ComplexShape.up ℤ)).obj
           (twistedPullbackComplex I P q)) ≅
       DerivedCategory.Q.obj
-        (((globalSectionsOver (toSpec I)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+        (((AlgebraicGeometry.globalSectionsOver (toSpec I)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           (twistedPullbackComplex I P q)) :=
   DerivedCategory.Qh.mapIso
-      ((((globalSectionsOver (toSpec I)).mapHomotopyCategoryFactors
+      ((((AlgebraicGeometry.globalSectionsOver (toSpec I)).mapHomotopyCategoryFactors
         (ComplexShape.up ℤ)).app (twistedPullbackComplex I P q)).symm) ≪≫
     (DerivedCategory.quotientCompQhIso (ModuleCat.{u} A)).app _
 
@@ -314,9 +314,9 @@ def derivedGlobalSectionsTwistedPullbackIsoTensorIdealPow [IsNoetherianRing A]
     (hg : QuasiIso g) {J : ℤ → Type u}
     (b : ∀ i, Module.Basis (J i) A (P.X i)) (n : ℕ)
     (hvanish : ∀ j : ℤ, 0 < j →
-      IsZero (((Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤).rightDerivedPlus j).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤) j)).obj
         (blowUpTwist I (n : ℤ))))
-    (hsections : (globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
+    (hsections : (AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
       ModuleCat.of A (I ^ n : Ideal A)) :
     (AlgebraicGeometry.derivedGlobalSectionsOver (toSpec I)).obj
         (((Stacks.Cohomology.TorAmplitude.derTensor (blowUpRingedSpace I)).tensor.obj
@@ -348,9 +348,9 @@ theorem nonempty_derivedGlobalSectionsTwistedPullback_iso_derivedTensorIdealPow
     [IsNoetherianRing A]
     (M : ModuleCat.{u} (CommRingCat.of A)) (n : ℕ)
     (hvanish : ∀ j : ℤ, 0 < j →
-      IsZero (((Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤).rightDerivedPlus j).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤) j)).obj
         (blowUpTwist I (n : ℤ))))
-    (hsections : (globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
+    (hsections : (AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
       ModuleCat.of A (I ^ n : Ideal A)) :
     Nonempty ((AlgebraicGeometry.derivedGlobalSectionsOver (toSpec I)).obj
         (((Stacks.Cohomology.TorAmplitude.derTensor (blowUpRingedSpace I)).tensor.obj
@@ -383,7 +383,7 @@ Let `A` be a Noetherian ring, `I ⊆ A` an ideal and `p : X ⟶ Spec A` the blow
 theorem exists_forall_nonempty_derivedGlobalSectionsTwistedPullback_iso_derivedTensorIdealPow
     [IsNoetherianRing A] :
     ∃ q₀ : ℕ, ∀ n : ℕ, q₀ ≤ n →
-      ∀ _hsections : (globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
+      ∀ _hsections : (AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
           ModuleCat.of A (I ^ n : Ideal A),
       ∀ M : ModuleCat.{u} (CommRingCat.of A),
         Nonempty ((AlgebraicGeometry.derivedGlobalSectionsOver (toSpec I)).obj

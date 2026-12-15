@@ -41,9 +41,11 @@ At `R = M = ℤ`, `I = (p)` the statement says `ℤ_p` is `p`-adically complete,
 adic completion, complete, Noetherian ring
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- **Stacks 031C**. Let `R` be a Noetherian ring, `I` an ideal of `R` and `M` an `R`-module, and
 write `M^∧` for the `I`-adic completion of `M`. Then
@@ -64,16 +66,17 @@ public theorem isAdicComplete_and_pow_smul_top_eq_range_ofPowSMul_and_bijective_
     {R : Type*} [CommRing R] [IsNoetherianRing R] (I : Ideal R)
     (M : Type*) [AddCommGroup M] [Module R M] :
     IsAdicComplete I (AdicCompletion I M) ∧
-      (∀ n : ℕ, Function.Injective (ofPowSMul I M n) ∧
+      (∀ n : ℕ, Function.Injective (AdicCompletion.ofPowSMul I M n) ∧
         (I ^ n • ⊤ : Submodule R (AdicCompletion I M))
-          = ((ofPowSMul I M n).range).restrictScalars R) ∧
+          = ((AdicCompletion.ofPowSMul I M n).range).restrictScalars R) ∧
       ∀ n : ℕ, Function.Bijective
-        ((I ^ n • ⊤ : Submodule R (AdicCompletion I M)).liftQ (eval I M n)
-          (pow_smul_top_le_ker_eval I n)) :=
-  ⟨inferInstance, fun n ↦ ⟨ofPowSMul_injective I n,
+        ((I ^ n • ⊤ : Submodule R (AdicCompletion I M)).liftQ (AdicCompletion.eval I M n)
+          (AdicCompletion.pow_smul_top_le_ker_eval I n)) :=
+  ⟨inferInstance, fun n ↦ ⟨AdicCompletion.ofPowSMul_injective I n,
     pow_smul_top_eq_restrictScalars_range_ofPowSMul (IsNoetherian.noetherian I) n⟩,
     fun n ↦ bijective_liftQ_eval (IsNoetherian.noetherian I) M n⟩
 
 end AdicCompletion
 
 end
+end Stacks

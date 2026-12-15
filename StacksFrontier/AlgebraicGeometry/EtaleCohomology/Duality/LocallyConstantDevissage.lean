@@ -115,44 +115,44 @@ variable (N : ℕ)
 /-- **The trace on a finite étale cover.** A trace `t` on `Ext^N(ℤ/ℓ_X, ℤ/ℓ_X)` induces, through
 `π^{-1} ⊣ π_* ⊣ π^{-1}` and `π^{-1}ℤ/ℓ_X ≅ ℤ/ℓ_T`, the trace
 `z ↦ t (η ∘ π_* z ∘ tr)` on `Ext^N(ℤ/ℓ_T, ℤ/ℓ_T)`. -/
-def coverTrace (t : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ) :
-    Ext (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ :=
-  Ext.transportTrace (Ext.transferTrace (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) π)
+def coverTrace (t : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ) :
+    Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ :=
+  CategoryTheory.Abelian.Ext.transportTrace (CategoryTheory.Abelian.Ext.transferTrace (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) π)
     (etaleModuleDirectImageInverseImageAdj.{u, 0} (ZMod ℓ) π) _ _ N t)
     (unitSheafInverseImageIso π) (unitSheafInverseImageIso π)
 
 /-- **Duality at a direct image.** Duality holds at `π_* G` for `t` if and only if it holds at `G`
 for `coverTrace π N t`. -/
-theorem isDualityPerfect_directImage_iff (t : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ)
+theorem isDualityPerfect_directImage_iff (t : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ)
     (G : EtaleModules.{u, 0} (ZMod ℓ) T) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N t
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).obj G) ↔
-      Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N (coverTrace π N t) G :=
-  (Ext.isDualityPerfect_obj_iff (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) π)
+      CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N (coverTrace π N t) G :=
+  (CategoryTheory.Abelian.Ext.isDualityPerfect_obj_iff (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) π)
     (etaleModuleDirectImageInverseImageAdj.{u, 0} (ZMod ℓ) π) _ _ N t G).trans
-    (Ext.isDualityPerfect_transport_iff _ _ _ G)
+    (CategoryTheory.Abelian.Ext.isDualityPerfect_transport_iff _ _ _ G)
 
 /-- **The transferred trace is injective** when `t` is, provided `π` is surjective,
 `Ext^{N+1}(ℤ/ℓ_X, -) = 0`, and `Ext^N(ℤ/ℓ_T, ℤ/ℓ_T)` is finite with as many elements as
 `Ext^N(ℤ/ℓ_X, ℤ/ℓ_X)`. -/
 theorem injective_coverTrace [Surjective π]
-    (t : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ)
+    (t : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ)
     (ht : Function.Injective t)
     (hvan : ∀ K : EtaleModules.{u, 0} (ZMod ℓ) X,
-      Subsingleton (Ext (unitSheaf (X := X) ℓ) K (N + 1)))
-    [Finite (Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) N)]
-    (hcard : Nat.card (Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) N) =
-      Nat.card (Ext (unitSheaf (X := X) ℓ) (unitSheaf (X := X) ℓ) N)) :
+      Subsingleton (Abelian.Ext (unitSheaf (X := X) ℓ) K (N + 1)))
+    [Finite (Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) N)]
+    (hcard : Nat.card (Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) N) =
+      Nat.card (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf (X := X) ℓ) N)) :
     Function.Injective (coverTrace π N t) := by
   have := epi_etaleModuleDirectImageInverseImageAdj_counit_app (ZMod ℓ) π (unitSheaf (X := X) ℓ)
   let adj₁ := etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) π
   let adj₂ := etaleModuleDirectImageInverseImageAdj.{u, 0} (ZMod ℓ) π
-  have hτ : Function.Surjective (Ext.transferTrace adj₁ adj₂ (unitSheaf (X := X) ℓ)
-      (unitSheaf ℓ) N (AddMonoidHom.id (Ext (unitSheaf (X := X) ℓ) (unitSheaf (X := X) ℓ) N))) :=
-    Ext.surjective_transferTrace_id adj₁ adj₂ (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N (hvan _)
+  have hτ : Function.Surjective (CategoryTheory.Abelian.Ext.transferTrace adj₁ adj₂ (unitSheaf (X := X) ℓ)
+      (unitSheaf ℓ) N (AddMonoidHom.id (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf (X := X) ℓ) N))) :=
+    CategoryTheory.Abelian.Ext.surjective_transferTrace_id adj₁ adj₂ (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N (hvan _)
   let e := unitSheafInverseImageIso (ℓ := ℓ) π
-  let α : Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) N →
-      Ext ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := X) ℓ))
+  let α : Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) N →
+      Abelian.Ext ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := X) ℓ))
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := X) ℓ)) N :=
     fun z => (Ext.mk₀ e.hom).comp (z.comp (Ext.mk₀ e.inv) (add_zero N)) (zero_add N)
   have hα : Function.Surjective α := by
@@ -167,25 +167,25 @@ end Cover
 
 section Filtration
 
-variable {T : Scheme.{u}} (N : ℕ) (t' : Ext (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ)
+variable {T : Scheme.{u}} (N : ℕ) (t' : Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ)
 
 /-- **Duality at a successive extension of copies of `ℤ/ℓ`.** If `Ext^{N+1}(ℤ/ℓ_T, -) = 0` and
 duality holds at `ℤ/ℓ_T`, it holds at every sheaf with a finite filtration whose successive
 quotients are `ℤ/ℓ_T`. -/
 theorem isDualityPerfect_of_relSeries_constantRankOneStep
     (hvan : ∀ K : EtaleModules.{u, 0} (ZMod ℓ) T,
-      Subsingleton (Ext (unitSheaf (X := T) ℓ) K (N + 1)))
-    (hconst : Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N t' (unitSheaf ℓ))
+      Subsingleton (Abelian.Ext (unitSheaf (X := T) ℓ) K (N + 1)))
+    (hconst : CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N t' (unitSheaf ℓ))
     (G : EtaleModules.{u, 0} (ZMod ℓ) T) (Xs : RelSeries (ConstantRankOneStep.{0} ℓ G))
     (hhead : IsZero (Subobject.underlying.obj Xs.head)) (hlast : IsIso Xs.last.arrow) :
-    Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N t' G := by
-  have : Subsingleton (Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) (N + 1)) := hvan _
-  have key : ∀ i : Fin (Xs.length + 1), Ext.IsDualityPerfect (unitSheaf (X := T) ℓ)
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N t' G := by
+  have : Subsingleton (Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) (N + 1)) := hvan _
+  have key : ∀ i : Fin (Xs.length + 1), CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := T) ℓ)
       (unitSheaf ℓ) N t' (Subobject.underlying.obj (Xs i)) := by
     intro i
     induction i using Fin.induction with
     | zero =>
-      exact Ext.isDualityPerfect_of_retract (0 : _ ⟶ unitSheaf (X := T) ℓ) 0
+      exact CategoryTheory.Abelian.Ext.isDualityPerfect_of_retract (0 : _ ⟶ unitSheaf (X := T) ℓ) 0
         (hhead.eq_of_src _ _) hconst
     | succ i ih =>
       obtain ⟨hle, ⟨e⟩⟩ := Xs.step i
@@ -193,14 +193,14 @@ theorem isDualityPerfect_of_relSeries_constantRankOneStep
         (cokernel.condition _)
       have hS : S.ShortExact :=
         { exact := ShortComplex.exact_cokernel _ }
-      have h₃ : Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N t' S.X₃ :=
-        Ext.isDualityPerfect_of_retract e.hom e.inv e.hom_inv_id hconst
+      have h₃ : CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N t' S.X₃ :=
+        CategoryTheory.Abelian.Ext.isDualityPerfect_of_retract e.hom e.inv e.hom_inv_id hconst
       have := hvan S.X₁
-      have : Subsingleton (Ext S.X₃ (unitSheaf (X := T) ℓ) (N + 1)) :=
+      have : Subsingleton (Abelian.Ext S.X₃ (unitSheaf (X := T) ℓ) (N + 1)) :=
         AdequateFunctor.subsingleton_ext_of_iso_left e.symm (N + 1) inferInstance
-      exact Ext.isDualityPerfect_X₂ hS ih h₃ inferInstance inferInstance
+      exact CategoryTheory.Abelian.Ext.isDualityPerfect_X₂ hS ih h₃ inferInstance inferInstance
         (fun _ _ H φ => exists_extend_zmod H φ)
-  exact Ext.isDualityPerfect_of_retract (inv Xs.last.arrow) Xs.last.arrow (by simp)
+  exact CategoryTheory.Abelian.Ext.isDualityPerfect_of_retract (inv Xs.last.arrow) Xs.last.arrow (by simp)
     (key (Fin.last _))
 
 end Filtration
@@ -226,8 +226,8 @@ theorem isFiniteTypeLocallyConstant_etaleModuleInverseImage {T : Scheme.{u}} [Co
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ) T.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) π).obj G) := by
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   have hT : B.Contains T := B.contains_of_finiteEtale π ⟨inferInstance, inferInstance⟩ hX
   let XS : B.Scheme := ⟨X, hX⟩
   let XT : B.Scheme := ⟨T, hT⟩
@@ -236,8 +236,8 @@ theorem isFiniteTypeLocallyConstant_etaleModuleInverseImage {T : Scheme.{u}} [Co
   have : ConnectedSpace XT.obj := ‹ConnectedSpace T›
   exact Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr _ _
     (((etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) π).leftAdjointUniq
-      (etaleSiteSheafPullbackModuleAdjunction B fB (ZMod ℓ))).app G).symm
-    (isFiniteTypeLocallyConstant_etaleSiteSheafPullbackModule B fB (ZMod ℓ) G hG)
+      (AlgebraicGeometry.etaleSiteSheafPullbackModuleAdjunction B fB (ZMod ℓ))).app G).symm
+    (AlgebraicGeometry.isFiniteTypeLocallyConstant_etaleSiteSheafPullbackModule B fB (ZMod ℓ) G hG)
 
 /-- **Duality for finite type locally constant `ℤ/ℓ`-coefficients by dévissage.** Let `X` be a
 connected scheme and `t` a trace on `Ext^N(ℤ/ℓ_X, ℤ/ℓ_X)`. If `Ext^{N+1}(ℤ/ℓ_T, -)` vanishes on
@@ -245,17 +245,17 @@ every finite étale `T → X`, and duality holds at `ℤ/ℓ_T` for the transfer
 `coverTrace π N t` on every connected finite étale `π : T → X`, then duality holds for `t` at
 every finite type locally constant sheaf of `ℤ/ℓ`-modules on `X`. -/
 theorem isDualityPerfect_of_isFiniteTypeLocallyConstant (N : ℕ)
-    (t : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ)
+    (t : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N →+ ZMod ℓ)
     (hvan : ∀ (T : Scheme.{u}) (π : T ⟶ X) [IsFinite π] [Etale π]
-      (K : EtaleModules.{u, 0} (ZMod ℓ) T), Subsingleton (Ext (unitSheaf (X := T) ℓ) K (N + 1)))
+      (K : EtaleModules.{u, 0} (ZMod ℓ) T), Subsingleton (Abelian.Ext (unitSheaf (X := T) ℓ) K (N + 1)))
     (hconst : ∀ (T : Scheme.{u}) (π : T ⟶ X) [IsFinite π] [Etale π] [ConnectedSpace T],
-      Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N (coverTrace π N t)
+      CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := T) ℓ) (unitSheaf ℓ) N (coverTrace π N t)
         (unitSheaf ℓ))
     (F : EtaleModules.{u, 0} (ZMod ℓ) X)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ) X.smallEtaleTopology F) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N t F := by
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N t F := by
   have hp : ℓ.Prime := Fact.out
-  refine Ext.isDualityPerfect_of_resolution (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N t
+  refine CategoryTheory.Abelian.Ext.isDualityPerfect_of_resolution (unitSheaf (X := X) ℓ) (unitSheaf ℓ) N t
     (fun G => Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ) X.smallEtaleTopology G)
     ?_ (fun K _ => hvan X (𝟙 X) K) (fun M j H φ => exists_extend_zmod H φ) F hF
   intro G hG

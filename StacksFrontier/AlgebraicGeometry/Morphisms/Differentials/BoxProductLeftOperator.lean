@@ -39,33 +39,35 @@ chart-indexed family of affine base changes of `D`, glued along the affine chart
 * [Stacks Project, Tag 0G46](https://stacks.math.columbia.edu/tag/0G46)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.FibreProductAffineChart
 open Stacks.Tag01VSPullbackTensor
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The order of a differential operator on `X/Y` may be enlarged. -/
-theorem isGlobalDiffOpOfOrder_of_le {X Y : Scheme.{u}} (f : X ⟶ Y) {M M' : X.Modules}
+theorem isGlobalDiffOpOfOrder_of_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {M M' : X.Modules}
     {k l : ℕ} (hkl : k ≤ l) (D : DiffOp.GlobalOp M M')
-    (hD : DiffOp.IsGlobalDiffOpOfOrder f.relativeStructureSheafMap k D) :
-    DiffOp.IsGlobalDiffOpOfOrder f.relativeStructureSheafMap l D := by
+    (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) k D) :
+    DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) l D := by
   induction l, hkl using Nat.le_induction with
   | base => exact hD
   | succ l _ ih =>
       exact fun U ↦ DiffOp.RawOp.isDiffOpOfOrder_succ_of_isDiffOpOfOrder
-        f.relativeStructureSheafMap l (D.restrict U) (ih U)
+        (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) l (D.restrict U) (ih U)
 
 section
 
-variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) (F F' : X.Modules) (G : Y.Modules)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) (F F' : X.Modules) (G : Y.Modules)
   [F.IsQuasicoherent] [F'.IsQuasicoherent] [G.IsQuasicoherent] (k : ℕ)
   (D : DiffOp.GlobalOp F F')
-  (hD : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D)
+  (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D)
 
 /-- **The box product `D ⊠ 1` of a differential operator with the identity.** For a differential
 operator `D : F ⟶ F'` of order at most `k` on `X/S` and a quasi-coherent `𝒪_Y`-module `G`, the
@@ -89,7 +91,7 @@ theorem isNatural_boxOpLeft : ((boxOpLeft a b F F' G k D hD).restrict ⊤).IsNat
 
 /-- **`D ⊠ 1` is a differential operator of order at most `k` on `X ×_S Y / Y`.** -/
 theorem isGlobalDiffOpOfOrder_boxOpLeft :
-    DiffOp.IsGlobalDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k
+    DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k
       (boxOpLeft a b F F' G k D hD) :=
   isGlobalDiffOpOfOrder_of_cover (pullback.snd a b) k
     (fun c : Chart a b ↦ c.ι.opensRange) (iSup_opensRange_chart_ι a b) _
@@ -98,7 +100,7 @@ theorem isGlobalDiffOpOfOrder_boxOpLeft :
 
 /-- **`D ⊠ 1` is a differential operator of order at most `k` on `X ×_S Y / S`.** -/
 theorem isGlobalDiffOpOfOrder_boxOpLeft_base :
-    DiffOp.IsGlobalDiffOpOfOrder (pullback.fst a b ≫ a).relativeStructureSheafMap k
+    DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.fst a b ≫ a)) k
       (boxOpLeft a b F F' G k D hD) :=
   isGlobalDiffOpOfOrder_pullbackSnd a b k _ (isGlobalDiffOpOfOrder_boxOpLeft a b F F' G k D hD)
 
@@ -118,15 +120,15 @@ end
 
 section
 
-variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) (F F' : X.Modules) (G : Y.Modules)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) (F F' : X.Modules) (G : Y.Modules)
   [F.IsQuasicoherent] [F'.IsQuasicoherent] [G.IsQuasicoherent]
   (D : DiffOp.GlobalOp F F')
 
 /-- **`D ⊠ 1` does not depend on the order bound used to build it.** Two order bounds for the
 same differential operator `D` give the same box product with the identity. -/
 theorem boxOpLeft_eq_of_order {k l : ℕ}
-    (hD : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D)
-    (hD' : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap l D) :
+    (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D)
+    (hD' : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) l D) :
     boxOpLeft a b F F' G k D hD = boxOpLeft a b F F' G l D hD' := by
   refine globalDiffOp_ext_of_chart_sections a b (max k l) _ _
     (isGlobalDiffOpOfOrder_of_le (pullback.snd a b) (Nat.le_max_left k l) _
@@ -138,7 +140,7 @@ theorem boxOpLeft_eq_of_order {k l : ℕ}
   have h₂ : c₀.ι.opensRange ≤ pullback.snd a b ⁻¹ᵁ c₀.right :=
     c₀.opensRange_ι.le.trans inf_le_right
   refine c₀.ext_of_externalTensorSection_of_eq F G
-    (by rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.opensRange_comp_of_isIso]) h₁ h₂
+    (by rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso]) h₁ h₂
     (boxOpLeft a b F F' G k D hD (op c₀.ι.opensRange))
     (boxOpLeft a b F F' G l D hD' (op c₀.ι.opensRange)) (fun s t ↦ ?_) x
   exact (boxOpLeft_externalTensorSection a b F F' G k D hD s t c₀.ι.opensRange h₁ h₂).trans
@@ -148,7 +150,7 @@ end
 
 namespace FiniteOrderDifferentialOperatorCategory
 
-variable {X Y S : Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
 
 /-- **The box product of a finite-order differential operator with the identity.** For a morphism
 `D : F ⟶ F'` of the category of finite-order differential operators on `X/S` and an object `G` of
@@ -166,7 +168,7 @@ def boxHomLeft {F F' : FiniteOrderDifferentialOperatorCategory a}
 order bound of `D`. -/
 theorem boxHomLeft_coe {F F' : FiniteOrderDifferentialOperatorCategory a}
     (G : FiniteOrderDifferentialOperatorCategory b) (D : F ⟶ F') {k : ℕ}
-    (hD : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D.val) :
+    (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D.val) :
     (boxHomLeft G D).val = boxOpLeft a b F.module F'.module G.module k D.val hD :=
   boxOpLeft_eq_of_order a b F.module F'.module G.module D.val D.property.choose_spec hD
 
@@ -187,3 +189,4 @@ end FiniteOrderDifferentialOperatorCategory
 end AlgebraicGeometry
 
 end
+end Stacks

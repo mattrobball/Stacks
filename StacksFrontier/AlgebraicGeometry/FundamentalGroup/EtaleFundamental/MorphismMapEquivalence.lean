@@ -55,19 +55,21 @@ the second half of the conclusion.
 * [Stacks Project, Tag 0BNB](https://stacks.math.columbia.edu/tag/0BNB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FundamentalGroup
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.FundamentalGroup
 open scoped FintypeCatDiscrete
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y] (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y] (f : X ⟶ Y)
   (x : GeometricPoint X)
-  [IsGaloisCategory (finiteEtaleFiberFunctor x)]
-  [IsGaloisCategory (finiteEtaleFiberFunctor (x.map f))]
+  [CategoryTheory.IsGaloisCategory (finiteEtaleFiberFunctor x)]
+  [CategoryTheory.IsGaloisCategory (finiteEtaleFiberFunctor (x.map f))]
 
 /-- **Stacks 0BND, the functoriality square, conditionally on Tag 0BNB.** Under the equivalences
 between finite étale covers and finite continuous fundamental-group sets, base change along
@@ -137,3 +139,4 @@ theorem exists_finiteEtaleEquivalenceOfIsGaloisCategory_mapIso :
 end AlgebraicGeometry
 
 end
+end Stacks

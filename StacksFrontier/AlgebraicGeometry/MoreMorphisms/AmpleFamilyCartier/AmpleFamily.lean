@@ -156,7 +156,7 @@ theorem exists_isAmpleFamily_of_isAmpleOnComplement_cover {m : ℕ}
     (hL : ∀ i, Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i))
     (hcover : ∀ x : X, ∃ i, x ∈ (D i).support.compl)
     (hample : ∀ i, IsAmpleOnComplement (D i) (L i)) :
-    ∃ (J : Type u) (N : J → X.Modules), X.IsAmpleFamily N := by
+    ∃ (J : Type u) (N : J → X.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily X N) := by
   have : CompactSpace X := compactSpace_of_isAmpleOnComplement_cover hcover hample
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_isAmpleOnComplement_cover hD hcover hample
   refine exists_isAmpleFamily_of_pointwise_affine_nonvanishing X fun x => ?_

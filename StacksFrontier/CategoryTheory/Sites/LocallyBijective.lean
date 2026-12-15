@@ -29,9 +29,11 @@ If `φ : F ⟶ G` is a map of presheaves and every object of `C` has a covering 
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w v' v u u'
 
@@ -43,7 +45,7 @@ variable {C : Type u} [Category.{v} C]
 /-- A sieve contains a covering if it contains every arrow factoring through some arrow
 `f : V ⟶ X` with `B V`, once every object has a covering by objects satisfying `B`. -/
 private theorem mem_of_forall_comp_of_hasEnoughObjects {X : C} (S : Sieve X)
-    (hB : J.HasEnoughObjects B)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (h : ∀ ⦃V : C⦄ (f : V ⟶ X), B V → ∀ ⦃W : C⦄ (a : W ⟶ V), S (a ≫ f)) : S ∈ J X := by
   obtain ⟨I, V, f, hf, hBV⟩ := hB X
   refine J.superset_covering ?_ hf
@@ -54,8 +56,8 @@ private theorem mem_of_forall_comp_of_hasEnoughObjects {X : C} (S : Sieve X)
 /-- If every object of `C` has a covering by objects on which `φ` is injective on sections,
 then `φ` is locally injective. -/
 theorem isLocallyInjective_of_hasEnoughObjects_injective
-    (hB : J.HasEnoughObjects B) (hinj : ∀ ⦃U : C⦄, B U → Function.Injective (φ.app (op U))) :
-    IsLocallyInjective J φ where
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)) (hinj : ∀ ⦃U : C⦄, B U → Function.Injective (φ.app (op U))) :
+    CategoryTheory.Presheaf.IsLocallyInjective J φ where
   equalizerSieve_mem {X} x y h := by
     refine mem_of_forall_comp_of_hasEnoughObjects J _ hB fun V f hV W a => ?_
     have key : F.map f.op x = F.map f.op y :=
@@ -66,11 +68,11 @@ theorem isLocallyInjective_of_hasEnoughObjects_injective
 /-- If every object of `C` has a covering by objects on which `φ` is surjective on sections,
 then `φ` is locally surjective. -/
 theorem isLocallySurjective_of_hasEnoughObjects_surjective
-    (hB : J.HasEnoughObjects B) (hsurj : ∀ ⦃U : C⦄, B U → Function.Surjective (φ.app (op U))) :
-    IsLocallySurjective J φ where
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)) (hsurj : ∀ ⦃U : C⦄, B U → Function.Surjective (φ.app (op U))) :
+    CategoryTheory.Presheaf.IsLocallySurjective J φ where
   imageSieve_mem {_} s :=
     mem_of_forall_comp_of_hasEnoughObjects J _ hB fun _ f hV _ a =>
-      (imageSieve φ s).downward_closed (hsurj hV (G.map f.op s)) a
+      (CategoryTheory.Presheaf.imageSieve φ s).downward_closed (hsurj hV (G.map f.op s)) a
 
 /-- Let `φ : F ⟶ G` be a map of presheaves on a site `(C, J)`. If every object of `C` has a
 covering by objects `U` for which `φ` is bijective on sections over `U`, then the map of
@@ -79,7 +81,7 @@ sheafifications `F^# ⟶ G^#` is an isomorphism. -/
   object makes the induced map of sheafifications an isomorphism."]
 theorem isIso_presheafToSheaf_map_of_hasEnoughObjects_bijective
     [HasWeakSheafify J D] [J.WEqualsLocallyBijective D]
-    (hB : J.HasEnoughObjects (fun U => Function.Bijective (φ.app (op U)))) :
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J (fun U => Function.Bijective (φ.app (op U))))) :
     IsIso ((presheafToSheaf J D).map φ) := by
   rw [← J.W_iff]
   have := isLocallyInjective_of_hasEnoughObjects_injective J φ hB fun _ h => h.injective
@@ -101,3 +103,4 @@ add_to_stacks 00WM "(2) The predicate of 00WM (2): every section of the target i
   CategoryTheory.Sheaf.IsLocallySurjective
 
 end CategoryTheory
+end Stacks

@@ -58,7 +58,7 @@ transcendence degrees are `Cardinal`s in those universes. They are compared afte
 
 namespace Stacks.Spectrum.RelativeCodimension
 
-open PrimeSpectrum
+open _root_.PrimeSpectrum
 
 /-- If `f : A →ₐ[R] B` is surjective on stalks and `q = p.comap f` for a prime `p ⊆ B`, then the
 residue fields at `q` and at `p` have the same transcendence degree over `R`, as elements of
@@ -161,21 +161,21 @@ exactly the amount by which the height of `x'` exceeds the height of `x`. -/
 `height 𝔭` is `Ideal.height`, as in the sibling 00P1; the source's difference of differences is
 stated as the equivalent equality of sums, subtraction in `WithBot ℕ∞` being truncated. See the
 module docstring."]
-public theorem localKrullDim_comap_add_height_eq_localKrullDim_add_height_comap
+public theorem _root_.Stacks.PrimeSpectrum.localKrullDim_comap_add_height_eq_localKrullDim_add_height_comap
     (k : Type u) [Field k] {S' : Type v} {S : Type w} [CommRing S'] [CommRing S]
     [Algebra k S'] [Algebra k S] [Algebra.FiniteType k S'] (f : S' →ₐ[k] S)
     (hf : Function.Surjective f) (x : PrimeSpectrum S) :
-    TopologicalSpace.localKrullDim (PrimeSpectrum S') (comap f.toRingHom x) +
+    Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S') (comap f.toRingHom x) +
         (x.asIdeal.height : WithBot ℕ∞) =
-      TopologicalSpace.localKrullDim (PrimeSpectrum S) x +
+      Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) x +
         ((comap f.toRingHom x).asIdeal.height : WithBot ℕ∞) := by
   have : Algebra.FiniteType k S := .of_surjective f hf
   have key : Cardinal.toENat (Algebra.trdeg k (comap f.toRingHom x).asIdeal.ResidueField) =
       Cardinal.toENat (Algebra.trdeg k x.asIdeal.ResidueField) :=
     Stacks.Spectrum.RelativeCodimension.toENat_trdeg_residueField_eq_of_surjectiveOnStalks f
       (RingHom.surjectiveOnStalks_of_surjective hf) _ _ (PrimeSpectrum.comap_asIdeal f.toRingHom x)
-  rw [localKrullDim_eq_height_add_trdeg_residueField k (comap f.toRingHom x),
-    localKrullDim_eq_height_add_trdeg_residueField k x, key]
+  rw [Stacks.PrimeSpectrum.localKrullDim_eq_height_add_trdeg_residueField k (comap f.toRingHom x),
+    Stacks.PrimeSpectrum.localKrullDim_eq_height_add_trdeg_residueField k x, key]
   push_cast
   abel
 

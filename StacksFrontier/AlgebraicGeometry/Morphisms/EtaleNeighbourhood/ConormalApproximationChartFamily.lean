@@ -107,7 +107,7 @@ theorem finiteType_chartAlgebra {T Y : Scheme.{u}} (p : Y ⟶ T) [LocallyOfFinit
     (RingHom.FiniteType.of_surjective (eC.symm : C →+* Γ(T, T₀)) eC.symm.surjective)
 
 /-- **`C` is Noetherian** when `T` is a Noetherian scheme and `T₀` is affine. -/
-theorem isNoetherianRing_of_isAffineOpen {T : Scheme.{u}} [IsNoetherian T] {T₀ : T.Opens}
+theorem isNoetherianRing_of_isAffineOpen {T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T] {T₀ : T.Opens}
     (hT₀ : IsAffineOpen T₀) {C : Type u} [CommRing C] (eC : Γ(T, T₀) ≃+* C) :
     IsNoetherianRing C :=
   have : IsNoetherianRing Γ(T, T₀) := IsLocallyNoetherian.component_noetherian ⟨T₀, hT₀⟩
@@ -210,7 +210,7 @@ theorem isAffineOpen_pullbackChart (hT₀ : IsAffineOpen T₀) (hW₀ : IsAffine
   have : IsAffine U.toScheme := hU
   have : IsAffine W₀.toScheme := hW₀
   have : IsAffine T₀.toScheme := hT₀
-  exact isAffineOpen_inf_preimage p b hUT hW₀T
+  exact AlgebraicGeometry.isAffineOpen_inf_preimage p b hUT hW₀T
 
 /-- The chart `pr₁⁻¹U ⊓ pr₂⁻¹W₀` of the base change, as an affine open. -/
 def pullbackChart (hT₀ : IsAffineOpen T₀) (hW₀ : IsAffineOpen W₀) (hU : IsAffineOpen U)
@@ -370,7 +370,7 @@ theorem commonChartOpens_commonChartOfPresentedChart (a : PresentedChart p T₀ 
       p.fiberι t ⁻¹ᵁ a.U :=
   preimage_pullbackChart p t b hfst hsnd hrW
 
-variable [LocallyOfFiniteType p] [IsNoetherian T]
+variable [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian T]
 
 include hT₀ in
 /-- **Every affine open of `Y` above `T₀` is the open of a member of the index, with a
@@ -665,7 +665,7 @@ theorem toSourceHom_cast_eq (a : PresentedChart p T₀ C eC) (z : MvPolynomial (
         appLE_chart_left p t b hfst hT₀ hW₀ a.isAffineOpen hW₀T a.le_preimage hleL]
   exact Eq.trans (Stacks.Conormal.sectionsCast_eq_map _ _) (RingHom.congr_fun key z)
 
-variable [LocallyOfFiniteType p] [IsNoetherian T]
+variable [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian T]
 
 include hT₀ in
 /-- **Two members of the index and a point of both their opens admit a refining member whose

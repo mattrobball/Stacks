@@ -61,6 +61,7 @@ an `R`-submodule, i.e. a term of type `Submodule R M`; it need not be an `S`-sub
 
 @[expose] public section
 
+namespace Stacks
 /-- `N` (an `R`-submodule of the `S`-module `M`) generates `M` as an
 `S`-module: the smallest `S`-submodule of `M` containing `N` is all of `M`. -/
 @[sga "3 V 4.2"]
@@ -114,7 +115,7 @@ theorem sup_ker_eq_top_iff_map_eq_top
     P ⊔ LinearMap.ker π = ⊤ ↔ Submodule.map π P = ⊤ := by
   exact (LinearMap.map_eq_top_iff (LinearMap.range_eq_top.mpr hπ)).symm
 
-open MvPolynomial Matrix in
+open MvPolynomial _root_.Matrix in
 /-- `n` vectors in `K^n` span iff the matrix they form has nonzero
 determinant (square case, where spanning ⟺ basis ⟺ invertible). -/
 private theorem aux_span_iff_det {K : Type*} [Field K] {n : ℕ} (v : Fin n → (Fin n → K)) :
@@ -135,7 +136,7 @@ private theorem aux_span_iff_det {K : Type*} [Field K] {n : ℕ} (v : Fin n → 
   rw [hrow, Matrix.linearIndependent_row_iff_isUnit, Matrix.isUnit_iff_isUnit_det,
     isUnit_iff_ne_zero]
 
-open MvPolynomial Matrix in
+open MvPolynomial _root_.Matrix in
 /-- From a spanning family of size `Nidx` in `K^n`, one can choose `n`
 `K`-linear combinations of it that span `K^n`. -/
 private theorem aux_exists_Kcoeffs {K : Type*} [Field K] {n Nidx : ℕ} (w : Fin Nidx → (Fin n → K))
@@ -153,7 +154,7 @@ private theorem aux_exists_Kcoeffs {K : Type*} [Field K] {n Nidx : ℕ} (w : Fin
   have hsurj : Function.Surjective L := LinearMap.range_eq_top.mp hrange
   choose e he using fun a => hsurj (Pi.single a 1)
   refine ⟨e, ?_⟩
-  have hrw : (fun a => ∑ j, e a j • w j) = fun a => Pi.single a (1:K) := funext he
+  have hrw : (fun a => ∑ j, e a j • w j) = fun a => Pi.single a (1:K) := _root_.funext he
   have : (fun a => Pi.single a (1:K)) = ⇑(Pi.basisFun K (Fin n)) := by
     funext a; simp [Pi.basisFun_apply]
   rw [hrw, eq_top_iff, this, (Pi.basisFun K (Fin n)).span_eq]
@@ -197,7 +198,7 @@ private theorem aux_eval_ne {K σ : Type*} [Field K] [Infinite K]
   push Not at h
   exact hP (MvPolynomial.funext (fun y => by simp [h y]))
 
-open MvPolynomial Matrix in
+open MvPolynomial _root_.Matrix in
 /-- Let `k` be an infinite field, `K i` a finite family of `k`-algebra fields, and
 `x j : ∀ i, (Fin n → K i)` finitely many vectors whose `i`-th components span
 `Fin n → K i` over each `K i`. Then there are `k`-coefficients
@@ -623,3 +624,4 @@ theorem contains_sBasis_of_generates
   refine ⟨n, basisOfTopLeSpanOfCardEqFinrank v hspan.ge ?_, ?_⟩
   · simp [hn]
   · intro i; simpa [basisOfTopLeSpanOfCardEqFinrank] using hvN i
+end Stacks

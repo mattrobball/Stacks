@@ -41,30 +41,32 @@ from a dense open of an integral proper scheme over a field.
 * [Stacks Project, Tag 095U](https://stacks.math.columbia.edu/tag/095U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace OpenGraphClosure
 
-variable {X S P : Scheme.{u}} (sX : X ⟶ S) (q : P ⟶ S) (U : X.Opens) (g : U.toScheme ⟶ P)
+variable {X S P : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (q : P ⟶ S) (U : X.Opens) (g : U.toScheme ⟶ P)
   (hg : g ≫ q = U.ι ≫ sX)
 
 /-- The graph `U ⟶ X ×_S P` of a morphism `g : U ⟶ P` over `S`. -/
-def graph : U.toScheme ⟶ pullback sX q :=
+def graph : U.toScheme ⟶ Limits.pullback sX q :=
   pullback.lift U.ι g hg.symm
 
 /-- `X'`, the closure of the graph, taken as its scheme-theoretic image. -/
 @[ega "IV 20.4.1"]
-abbrev closure : Scheme.{u} :=
+abbrev closure : AlgebraicGeometry.Scheme.{u} :=
   (graph sX q U g hg).image
 
 /-- The closed immersion `X' ⟶ X ×_S P`. -/
-abbrev closureι : closure sX q U g hg ⟶ pullback sX q :=
+abbrev closureι : closure sX q U g hg ⟶ Limits.pullback sX q :=
   (graph sX q U g hg).imageι
 
 /-- The morphism `U ⟶ X'` onto the graph. -/
@@ -82,42 +84,42 @@ abbrev secondProjection : closure sX q U g hg ⟶ P :=
 /-- The graph is a section of the first projection over `U`. -/
 theorem inclusion_comp_projection :
     inclusion sX q U g hg ≫ projection sX q U g hg = U.ι := by
-  rw [← Category.assoc, Scheme.Hom.toImage_imageι, graph, pullback.lift_fst]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, graph, pullback.lift_fst]
 
 /-- The graph followed by the second projection is `g`. -/
 theorem inclusion_comp_secondProjection :
     inclusion sX q U g hg ≫ secondProjection sX q U g hg = g := by
-  rw [← Category.assoc, Scheme.Hom.toImage_imageι, graph, pullback.lift_snd]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, graph, pullback.lift_snd]
 
 /-- The first projection is proper when `q` is. -/
-instance isProper_projection [IsProper q] : IsProper (projection sX q U g hg) := by
-  change IsProper (closureι sX q U g hg ≫ pullback.fst sX q)
+instance isProper_projection [AlgebraicGeometry.IsProper q] : AlgebraicGeometry.IsProper (projection sX q U g hg) := by
+  change AlgebraicGeometry.IsProper (closureι sX q U g hg ≫ pullback.fst sX q)
   infer_instance
 
 /-- The second projection is proper when `sX` is. -/
-instance isProper_secondProjection [IsProper sX] :
-    IsProper (secondProjection sX q U g hg) := by
-  change IsProper (closureι sX q U g hg ≫ pullback.snd sX q)
+instance isProper_secondProjection [AlgebraicGeometry.IsProper sX] :
+    AlgebraicGeometry.IsProper (secondProjection sX q U g hg) := by
+  change AlgebraicGeometry.IsProper (closureι sX q U g hg ≫ pullback.snd sX q)
   infer_instance
 
 /-- The graph morphism is quasi-compact when the open immersion of `U` is quasi-compact and `q`
 is quasi-separated. -/
-instance quasiCompact_graph [QuasiCompact U.ι] [QuasiSeparated q] :
-    QuasiCompact (graph sX q U g hg) := by
-  have : QuasiCompact (graph sX q U g hg ≫ pullback.fst sX q) := by
+instance quasiCompact_graph [AlgebraicGeometry.QuasiCompact U.ι] [AlgebraicGeometry.QuasiSeparated q] :
+    AlgebraicGeometry.QuasiCompact (graph sX q U g hg) := by
+  have : AlgebraicGeometry.QuasiCompact (graph sX q U g hg ≫ pullback.fst sX q) := by
     rw [graph, pullback.lift_fst]
     infer_instance
-  exact QuasiCompact.of_comp (graph sX q U g hg) (pullback.fst sX q)
+  exact AlgebraicGeometry.QuasiCompact.of_comp (graph sX q U g hg) (pullback.fst sX q)
 
 /-- The inclusion of `U` into `X'` is scheme-theoretically dominant. -/
-private theorem isSchemeTheoreticallyDominant_inclusion [QuasiCompact U.ι]
-    [QuasiSeparated q] :
-    IsSchemeTheoreticallyDominant (inclusion sX q U g hg) :=
+private theorem isSchemeTheoreticallyDominant_inclusion [AlgebraicGeometry.QuasiCompact U.ι]
+    [AlgebraicGeometry.QuasiSeparated q] :
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant (inclusion sX q U g hg) :=
   ⟨ker_toImage_eq_bot (graph sX q U g hg)⟩
 
 /-- The morphism `U ⟶ b⁻¹(U)` induced by the graph. -/
 def restrictLift :
-    U.toScheme ⟶ pullback (projection sX q U g hg) U.ι :=
+    U.toScheme ⟶ Limits.pullback (projection sX q U g hg) U.ι :=
   pullback.lift (inclusion sX q U g hg) (𝟙 U.toScheme)
     (by rw [Category.id_comp]; exact inclusion_comp_projection sX q U g hg)
 
@@ -135,35 +137,35 @@ theorem restrictLift_snd :
   pullback.lift_snd _ _ _
 
 /-- For `q` separated, `U ⟶ b⁻¹(U)` is a closed immersion. -/
-theorem isClosedImmersion_restrictLift [IsSeparated q] :
-    IsClosedImmersion (restrictLift sX q U g hg) := by
-  have : IsSeparated (projection sX q U g hg) := by
-    change IsSeparated (closureι sX q U g hg ≫ pullback.fst sX q)
+theorem isClosedImmersion_restrictLift [AlgebraicGeometry.IsSeparated q] :
+    AlgebraicGeometry.IsClosedImmersion (restrictLift sX q U g hg) := by
+  have : AlgebraicGeometry.IsSeparated (projection sX q U g hg) := by
+    change AlgebraicGeometry.IsSeparated (closureι sX q U g hg ≫ pullback.fst sX q)
     infer_instance
-  have : IsClosedImmersion (restrictLift sX q U g hg ≫
+  have : AlgebraicGeometry.IsClosedImmersion (restrictLift sX q U g hg ≫
       pullback.snd (projection sX q U g hg) U.ι) := by
     rw [restrictLift_snd]
     infer_instance
-  exact IsClosedImmersion.of_comp _ (pullback.snd (projection sX q U g hg) U.ι)
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp _ (pullback.snd (projection sX q U g hg) U.ι)
 
 /-- `U ⟶ b⁻¹(U)` has trivial kernel ideal sheaf. -/
-theorem ker_restrictLift [QuasiCompact U.ι] [QuasiSeparated q] :
+theorem ker_restrictLift [AlgebraicGeometry.QuasiCompact U.ι] [AlgebraicGeometry.QuasiSeparated q] :
     (restrictLift sX q U g hg).ker = ⊥ := by
   have hpb : IsPullback (𝟙 U.toScheme) (restrictLift sX q U g hg)
       (inclusion sX q U g hg) (pullback.fst (projection sX q U g hg) U.ι) :=
     IsPullback.of_horiz_isIso_mono ⟨by simp⟩
   have := isSchemeTheoreticallyDominant_inclusion sX q U g hg
-  exact (IsSchemeTheoreticallyDominant.of_isPullback hpb).ker_eq_bot
+  exact (AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isPullback hpb).ker_eq_bot
 
 /-- `U ⟶ b⁻¹(U)` is an isomorphism. -/
-theorem isIso_restrictLift [QuasiCompact U.ι] [IsSeparated q] :
+theorem isIso_restrictLift [AlgebraicGeometry.QuasiCompact U.ι] [AlgebraicGeometry.IsSeparated q] :
     IsIso (restrictLift sX q U g hg) :=
   have := isClosedImmersion_restrictLift sX q U g hg
-  IsClosedImmersion.isIso_iff_ker_eq_bot.mpr (ker_restrictLift sX q U g hg)
+  AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr (ker_restrictLift sX q U g hg)
 
 /-- For `U ⟶ X` quasi-compact and `q` separated, the restriction `b⁻¹(U) ⟶ U` of the first
 projection is an isomorphism. -/
-theorem isIso_projection_restrict [QuasiCompact U.ι] [IsSeparated q] :
+theorem isIso_projection_restrict [AlgebraicGeometry.QuasiCompact U.ι] [AlgebraicGeometry.IsSeparated q] :
     IsIso (pullback.snd (projection sX q U g hg) U.ι) := by
   have hiso := isIso_restrictLift sX q U g hg
   have : IsIso (restrictLift sX q U g hg ≫ pullback.snd (projection sX q U g hg) U.ι) := by
@@ -172,31 +174,31 @@ theorem isIso_projection_restrict [QuasiCompact U.ι] [IsSeparated q] :
   exact IsIso.of_isIso_comp_left (restrictLift sX q U g hg) _
 
 /-- The image of `U` in `X'` is exactly `b⁻¹(U)`. -/
-theorem range_inclusion [QuasiCompact U.ι] [IsSeparated q] :
+theorem range_inclusion [AlgebraicGeometry.QuasiCompact U.ι] [AlgebraicGeometry.IsSeparated q] :
     Set.range (inclusion sX q U g hg) = (projection sX q U g hg) ⁻¹' (U : Set X) := by
   have hiso := isIso_restrictLift sX q U g hg
-  rw [← Scheme.Opens.range_ι U, ← Scheme.Pullback.range_fst, ← restrictLift_fst sX q U g hg]
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι U, ← AlgebraicGeometry.Scheme.Pullback.range_fst, ← restrictLift_fst sX q U g hg]
   ext z
   constructor
   · rintro ⟨x, rfl⟩
-    exact ⟨restrictLift sX q U g hg x, by rw [← Scheme.Hom.comp_apply]⟩
+    exact ⟨restrictLift sX q U g hg x, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
   · rintro ⟨w, rfl⟩
     refine ⟨inv (restrictLift sX q U g hg) w, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
 
 /-- `X'` is integral when `X` is integral and `U` is dense. -/
 @[ega "IV 20.4.1" "partial"]
-theorem isIntegral_closure [IsIntegral X] [QuasiCompact U.ι] [QuasiSeparated q]
-    (hU : Dense (U : Set X)) : IsIntegral (closure sX q U g hg) := by
+theorem isIntegral_closure [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.QuasiCompact U.ι] [AlgebraicGeometry.QuasiSeparated q]
+    (hU : Dense (U : Set X)) : AlgebraicGeometry.IsIntegral (closure sX q U g hg) := by
   have hne : Nonempty U.toScheme := by
     obtain ⟨x, hx⟩ := hU.nonempty
     exact ⟨⟨x, hx⟩⟩
   have hUirr : IrreducibleSpace U.toScheme :=
     Topology.IsOpenEmbedding.irreducibleSpace (f := U.ι.base) U.isOpenEmbedding
   have := isSchemeTheoreticallyDominant_inclusion sX q U g hg
-  have hred : IsReduced (closure sX q U g hg) :=
-    IsSchemeTheoreticallyDominant.isReduced (inclusion sX q U g hg)
-  have hdom : IsDominant (inclusion sX q U g hg) := inferInstance
+  have hred : AlgebraicGeometry.IsReduced (closure sX q U g hg) :=
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant.isReduced (inclusion sX q U g hg)
+  have hdom : AlgebraicGeometry.IsDominant (inclusion sX q U g hg) := inferInstance
   have hd : DenseRange (inclusion sX q U g hg).base := hdom.denseRange
   have himg : IsIrreducible (Set.range (inclusion sX q U g hg)) := by
     have := (IrreducibleSpace.isIrreducible_univ U.toScheme).image
@@ -206,19 +208,20 @@ theorem isIntegral_closure [IsIntegral X] [QuasiCompact U.ι] [QuasiSeparated q]
     rw [irreducibleSpace_def]
     have := himg.closure
     rwa [hd.closure_eq] at this
-  rw [isIntegral_iff_irreducibleSpace_and_isReduced]
+  rw [AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced]
   exact ⟨hirr, hred⟩
 
 /-- The second projection is dominant when `g` is. -/
-theorem isDominant_secondProjection [QuasiCompact U.ι] [QuasiSeparated q] [IsDominant g] :
-    IsDominant (secondProjection sX q U g hg) := by
-  have : IsDominant (inclusion sX q U g hg ≫ secondProjection sX q U g hg) := by
+theorem isDominant_secondProjection [AlgebraicGeometry.QuasiCompact U.ι] [AlgebraicGeometry.QuasiSeparated q] [AlgebraicGeometry.IsDominant g] :
+    AlgebraicGeometry.IsDominant (secondProjection sX q U g hg) := by
+  have : AlgebraicGeometry.IsDominant (inclusion sX q U g hg ≫ secondProjection sX q U g hg) := by
     rw [inclusion_comp_secondProjection]
     infer_instance
-  exact IsDominant.of_comp (inclusion sX q U g hg) (secondProjection sX q U g hg)
+  exact AlgebraicGeometry.IsDominant.of_comp (inclusion sX q U g hg) (secondProjection sX q U g hg)
 
 end OpenGraphClosure
 
 end AlgebraicGeometry
 
 end
+end Stacks

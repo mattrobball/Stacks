@@ -88,9 +88,10 @@ field of the derived tensor product and the tensorator
 * [Stacks Project, Tag 0E2N](https://stacks.math.columbia.edu/tag/0E2N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.DerivedTensor.RingedSite
 
 namespace AlgebraicGeometry.RingedSite
@@ -99,11 +100,11 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] Stacks.SheafOfModules.monoidalCategorySheafTensor
+  Stacks.SheafOfModules.symmetricCategorySheafTensor
+  Stacks.SheafOfModules.monoidalPreadditiveSheafTensor
+  Stacks.SheafOfModules.monoidalClosedSheafTensor
+  Stacks.SheafOfModules.preservesColimit_tensorRight_sheafTensor
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -192,8 +193,9 @@ theorem interfaceDerivedTensorHomDiagonal_eq_curryTensorHomDiagonal_iff
               (((derivedSheafHomBifunctor X).obj (op M)).obj L)).hom ≫
           ((derivedTensorProductFunctor X.O).obj K).map
             ((interfaceDerivedTensorSheafHomAdjunction X M).counit.app L) :=
-  Adjunction.eq_tensorHomDiagonal_iff (interfaceDerivedTensorSheafHomAdjunction X M) _ _
+  CategoryTheory.Adjunction.eq_tensorHomDiagonal_iff (interfaceDerivedTensorSheafHomAdjunction X M) _ _
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

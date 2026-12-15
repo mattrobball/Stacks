@@ -69,15 +69,17 @@ kernel timeout, which is why the descent of morphisms used here is the single-mo
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   {X : AlgebraicSpaces B S hS}
@@ -279,3 +281,4 @@ end Functor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

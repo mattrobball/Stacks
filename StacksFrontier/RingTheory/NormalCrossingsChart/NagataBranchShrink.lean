@@ -142,8 +142,8 @@ the local ring of `B ⧸ (y)` at `q'` is a normal domain.
 
 Normality of a local ring is spelled as `IsDomain` together with `IsIntegrallyClosed`, Mathlib
 having no predicate for a normal ring. -/
-public theorem exists_notMem_forall_isDomain_and_isIntegrallyClosed_quotient_of_isNagataRing
-    {B : Type u} [CommRing B] [IsNoetherianRing B] (hB : IsNagataRing B)
+public theorem _root_.Stacks.exists_notMem_forall_isDomain_and_isIntegrallyClosed_quotient_of_isNagataRing
+    {B : Type u} [CommRing B] [IsNoetherianRing B] (hB : Stacks.IsNagataRing B)
     (y : B) (q : PrimeSpectrum B) (hy : y ∈ q.asIdeal)
     (hreg : IsRegularLocalRing (Localization.AtPrime
       (Stacks.NormalCrossingsChart.quotPoint y q hy).asIdeal)) :
@@ -153,19 +153,19 @@ public theorem exists_notMem_forall_isDomain_and_isIntegrallyClosed_quotient_of_
       IsIntegrallyClosed (Localization.AtPrime
         (Stacks.NormalCrossingsChart.quotPoint y q' hy').asIdeal) := by
   classical
-  have htfae : IsNagataRing B ↔
-      ∀ (S : Type u) [CommRing S] [Algebra B S] [Algebra.FiniteType B S], IsNagataRing S :=
-    isNagataRing_tfae.out 1 2
-  have hNag : IsNagataRing (B ⧸ (Ideal.span {y} : Ideal B)) := htfae.mp hB _
+  have htfae : Stacks.IsNagataRing B ↔
+      ∀ (S : Type u) [CommRing S] [Algebra B S] [Algebra.FiniteType B S], Stacks.IsNagataRing S :=
+    Stacks.isNagataRing_tfae.out 1 2
+  have hNag : Stacks.IsNagataRing (B ⧸ (Ideal.span {y} : Ideal B)) := htfae.mp hB _
   have hdom : IsDomain (Localization.AtPrime (quotPoint y q hy).asIdeal) :=
-    IsRegularLocalRing.isDomain _
+    Stacks.IsRegularLocalRing.isDomain _
   have : UniqueFactorizationMonoid (Localization.AtPrime (quotPoint y q hy).asIdeal) :=
-    IsRegularLocalRing.uniqueFactorizationMonoid _
+    Stacks.IsRegularLocalRing.uniqueFactorizationMonoid _
   have hic : IsIntegrallyClosed (Localization.AtPrime (quotPoint y q hy).asIdeal) := inferInstance
   obtain ⟨s, hs𝔭, hs⟩ :=
     exists_notMem_forall_mul_mem_nilradical_eq_zero (quotPoint y q hy).asIdeal inferInstance
   obtain ⟨t', ht'𝔭, ht'⟩ :=
-    exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataRing_away hNag s hs𝔭
+    Stacks.exists_notMem_forall_isDomain_and_isIntegrallyClosed_of_isNagataRing_away hNag s hs𝔭
       (fun 𝔮 _ h => isReduced_localization_atPrime_of_forall_mul_eq_zero hs 𝔮 h) hdom hic
   obtain ⟨t, rfl⟩ := Ideal.Quotient.mk_surjective t'
   exact ⟨t, (mem_quotPoint_iff hy t).not.mp ht'𝔭, fun q' hy' htq' =>

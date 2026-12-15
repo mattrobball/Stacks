@@ -186,9 +186,9 @@ variable {CX CXb CX' CXb' : Type*} [Category* CX] [Category* CXb] [Category* CX'
 `jS ⟶ jP` (the unit of `jR ⊣ jP` followed by `jP` of the inverse of the unit of `jS ⊣ jR`) is
 transposed, under both adjunctions, to the identity. -/
 theorem unit_comp_map_comp_counit (F : CX) [IsIso (s.unit.app F)] :
-    s.unit.app F ≫ jR.map (t.unit.app (jS.obj F) ≫ jP.map (inv (s.unit.app F))) ≫
+    s.unit.app F ≫ jR.map (t.unit.app (jS.obj F) ≫ jP.map (CategoryTheory.inv (s.unit.app F))) ≫
       t.counit.app F = 𝟙 F := by
-  have h1 := t.counit_naturality (inv (s.unit.app F))
+  have h1 := t.counit_naturality (CategoryTheory.inv (s.unit.app F))
   have h2 := t.left_triangle_components (jS.obj F)
   simp only [Functor.id_obj, Functor.comp_obj] at h1
   rw [Functor.map_comp, Category.assoc, h1, ← Category.assoc (jR.map _), h2, Category.id_comp,

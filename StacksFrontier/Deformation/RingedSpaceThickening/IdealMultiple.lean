@@ -81,9 +81,10 @@ the `Tensor.ringSheaf` side of the comparison that stays folded. `moduleReductio
 * [Stacks Project, Tag 08LI](https://stacks.math.columbia.edu/tag/08LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -92,6 +93,7 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 universe u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 /-- **The image of the first map of an exact short complex is the kernel of its second.** In an
 abelian category, an exact short complex `A ⟶ B ⟶ C` has a canonical isomorphism from
@@ -123,6 +125,7 @@ theorem exact_of_isIso_cokernel_desc {C : Type*} [Category C] [Abelian C] {A B T
 end CategoryTheory.Abelian
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **A criterion for the unit of an adjunction to be a cokernel.** Let `adj : L ⊣ R` be an
 adjunction between categories with zero morphisms, let `f : B ⟶ A` be a map killed by
@@ -212,8 +215,8 @@ theorem isIso_cokernel_desc_moduleReductionMap (hi : IsThickening i)
       (essImage_of_idealAction_eq_zero i hi _ (idealAction_cokernel_self_eq_zero i F'))
   have : Epi ((modulePullbackPushforwardAdjunction i).unit.app F') :=
     epi_unit_app_of_isThickening i hi F'
-  exact (modulePullbackPushforwardAdjunction i).isIso_cokernel_desc_unit_app
-    (idealAction i F') (idealAction_comp_moduleReductionMap_eq_zero i hi F')
+  exact (CategoryTheory.Adjunction.isIso_cokernel_desc_unit_app (modulePullbackPushforwardAdjunction i)
+    (idealAction i F') (idealAction_comp_moduleReductionMap_eq_zero i hi F'))
 
 /-- **The ideal multiple is the kernel of the reduction.** For a thickening `i : X ⟶ X'` the
 short complex `ℐ ⊗_{𝒪_{X'}} ℱ' ⟶ ℱ' ⟶ i_* i^* ℱ'` built from the ideal action and the
@@ -223,7 +226,7 @@ theorem exact_idealAction_moduleReductionMap (hi : IsThickening i)
     (ShortComplex.mk (idealAction i F') (moduleReductionMap i F')
       (idealAction_comp_moduleReductionMap_eq_zero i hi F')).Exact :=
   haveI := isIso_cokernel_desc_moduleReductionMap i hi F'
-  Abelian.exact_of_isIso_cokernel_desc (idealAction i F') (moduleReductionMap i F')
+  CategoryTheory.Abelian.exact_of_isIso_cokernel_desc (idealAction i F') (moduleReductionMap i F')
     (idealAction_comp_moduleReductionMap_eq_zero i hi F')
 
 /-- **`ℐℱ' = ker(ℱ' ⟶ i_* i^* ℱ')`.** For a thickening `i : X ⟶ X'` and an `𝒪_{X'}`-module
@@ -240,7 +243,7 @@ noncomputable def idealMultipleIso (hi : IsThickening i)
         kernel ((modulePullbackPushforwardAdjunction i).unit.app F') //
       e.hom ≫ kernel.ι ((modulePullbackPushforwardAdjunction i).unit.app F') =
         Abelian.image.ι (idealAction i F') } :=
-  Abelian.imageIsoKernelOfExact
+  CategoryTheory.Abelian.imageIsoKernelOfExact
     (ShortComplex.mk (idealAction i F') (moduleReductionMap i F')
       (idealAction_comp_moduleReductionMap_eq_zero i hi F'))
     (exact_idealAction_moduleReductionMap i hi F')
@@ -248,3 +251,4 @@ noncomputable def idealMultipleIso (hi : IsThickening i)
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

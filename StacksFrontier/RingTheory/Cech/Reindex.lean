@@ -55,10 +55,11 @@ spellings agree at that transparency and the rewrites go through.
 * [Stacks Project, Tag 0A6R](https://stacks.math.columbia.edu/tag/0A6R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
-open ExtendedAlternatingCech (Idx)
+open _root_.Stacks.ExtendedAlternatingCech (Idx)
 
 namespace Cech
 
@@ -88,7 +89,7 @@ private theorem component_lof_of_ne {ι : Type*} [DecidableEq ι] {N : ι → Ty
 /-- The localization map applied to a component depends on the index set only through its value,
 not through the proof that the value has the right cardinality. -/
 theorem cechι_component_congr {p : ℕ} {W : Finset (Fin r)} {V V' : Idx r p} (h : V = V')
-    (z : cechTerm f M p) (hsub : V.val ⊆ W) (hsub' : V'.val ⊆ W) :
+    (z : Root.Cech.cechTerm f M p) (hsub : V.val ⊆ W) (hsub' : V'.val ⊆ W) :
     cechι f M hsub (DirectSum.component R (Idx r p) (fun t => cechMod f M t.val) V z) =
       cechι f M hsub' (DirectSum.component R (Idx r p) (fun t => cechMod f M t.val) V' z) := by
   subst h
@@ -127,7 +128,7 @@ theorem cechD_summand (p : ℕ) (S : Idx r p) (k : ↥(S.valᶜ)) (T : Idx r (p 
 /-- **The component formula for the Čech differential.** The component of `d^p x` at a
 `(p+1)`-element index set `T` is the alternating sum, over the elements `k` of `T`, of the
 localization maps applied to the components of `x` at `T ∖ k`. -/
-theorem cechD_component (p : ℕ) (x : cechTerm f M p) (T : Idx r (p + 1)) :
+theorem cechD_component (p : ℕ) (x : Root.Cech.cechTerm f M p) (T : Idx r (p + 1)) :
     (cechD f M p x) T = ∑ k : T.val,
       cechSign T.val k • cechι f M (Finset.erase_subset k.val T.val) (x (idxErase T k)) := by
   simp only [DirectSum.apply_eq_component (R := R)]
@@ -242,14 +243,14 @@ theorem reindexLoc_naturality {S T : Finset (Fin r)} (h : S ⊆ T)
 
 /-- **The degreewise restriction map** `C^p(g; M) → C^p(f; M)`: the component at `S` is the
 component of the source at `S.map e`. -/
-def cechTermRestrict (p : ℕ) : cechTerm g M p →ₗ[R] cechTerm f M p :=
+def cechTermRestrict (p : ℕ) : Root.Cech.cechTerm g M p →ₗ[R] Root.Cech.cechTerm f M p :=
   (DirectSum.linearEquivFunOnFintype R _ _).symm.toLinearMap.comp
     (LinearMap.pi fun S => (reindexLoc f M g e he S.val).toLinearMap.comp
       (DirectSum.component R _ _ (reindexIdx e S)))
 
 /-- The component of the restriction map at `S` is the component of the source at `S.map e`. -/
 @[simp]
-theorem cechTermRestrict_apply (p : ℕ) (x : cechTerm g M p) (S : Idx r p) :
+theorem cechTermRestrict_apply (p : ℕ) (x : Root.Cech.cechTerm g M p) (S : Idx r p) :
     cechTermRestrict f M g e he p x S = reindexLoc f M g e he S.val (x (reindexIdx e S)) :=
   rfl
 
@@ -266,7 +267,7 @@ theorem cechSign_map (T : Finset (Fin r)) (k : Fin r) :
 
 include he in
 /-- The identification of localizations is compatible with erasing an index. -/
-theorem reindexLoc_erase {p : ℕ} (T : Idx r (p + 1)) (k : T.val) (x : cechTerm g M p) :
+theorem reindexLoc_erase {p : ℕ} (T : Idx r (p + 1)) (k : T.val) (x : Root.Cech.cechTerm g M p) :
     reindexLoc f M g e he T.val
       (cechι g M (Finset.erase_subset (e k.val) (T.val.map e.toEmbedding))
         (x (idxErase (reindexIdx e T) ⟨e k.val, Finset.mem_map.mpr ⟨k.val, k.property, rfl⟩⟩))) =
@@ -280,7 +281,7 @@ theorem reindexLoc_erase {p : ℕ} (T : Idx r (p + 1)) (k : T.val) (x : cechTerm
 
 include he in
 /-- **The restriction maps commute with the Čech differentials.** -/
-theorem cechTermRestrict_comm (p : ℕ) (x : cechTerm g M p) :
+theorem cechTermRestrict_comm (p : ℕ) (x : Root.Cech.cechTerm g M p) :
     cechTermRestrict f M g e he (p + 1) (cechD g M p x) =
       cechD f M p (cechTermRestrict f M g e he p x) := by
   refine DirectSum.ext_component R fun T => ?_
@@ -301,13 +302,13 @@ theorem cechTermRestrict_comm (p : ℕ) (x : cechTerm g M p) :
 
 include he in
 /-- **The restriction map of complexes** `C^•(g; M) ⟶ C^•(f; M)`. -/
-def cechRestrict : cechComplex g M ⟶ cechComplex f M where
+def cechRestrict : Root.Cech.cechComplex g M ⟶ Root.Cech.cechComplex f M where
   f p := ModuleCat.ofHom (cechTermRestrict f M g e he p)
   comm' p q hpq := by
     change p + 1 = q at hpq
     subst q
     ext x
-    simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, cechComplex, CochainComplex.of_d]
+    simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, Root.Cech.cechComplex, CochainComplex.of_d]
     exact (cechTermRestrict_comm f M g e he p x).symm
 
 include he in
@@ -333,3 +334,4 @@ theorem cechTermRestrict_lof_zero (m : M) :
 end Cech
 
 end
+end Stacks

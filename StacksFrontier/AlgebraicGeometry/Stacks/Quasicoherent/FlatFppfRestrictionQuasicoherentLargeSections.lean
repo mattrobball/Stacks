@@ -36,16 +36,18 @@ induced topology, and quasi-coherence reflects along a dense subsite.
 * [Stacks Project, Tag 0GZN](https://stacks.math.columbia.edu/tag/0GZN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.PresheafOfModules
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The flat objects lying over affine schemes cover the flat-fppf site. -/
 instance isCoverDense_affineObject :
@@ -65,7 +67,7 @@ attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclus
 theorem isQuasicoherentOnSite_moduleInverseImage_of_sheafFlatBaseChangeModulesSucc
     (F : SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
     (hF : sheafFlatBaseChangeModulesSucc B E h S hS 𝒳 F) :
-    ((moduleInverseImage B S hS 𝒳).obj F).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((moduleInverseImage B S hS 𝒳).obj F)) := by
   let v := (affineObject B S hS 𝒳).ι
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_restriction
     (K := v.restrictedTopology (topology B S hS 𝒳)) v (subsiteRingStructureSheaf B S hS 𝒳)
@@ -94,3 +96,4 @@ theorem isQuasicoherentOnSite_moduleInverseImage_of_sheafFlatBaseChangeModulesSu
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

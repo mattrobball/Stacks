@@ -63,12 +63,14 @@ exactly the value on `V` of the kernel ideal sheaf of the chart-level closed imm
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -78,16 +80,16 @@ universe u
 `V` of the target carries a cartesian square exhibiting a morphism `f₀` over `V` as the base
 change of `f`, and the kernel of `f₀` on global sections has vanishing `(n+1)`st power, then
 the kernel ideal sheaf of `f` has vanishing `(n+1)`st power. -/
-theorem Scheme.ker_pow_eq_bot_of_forall_affineOpens {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] {n : ℕ}
-    (h : ∀ V : Y.affineOpens, ∃ (X₀ : Scheme.{u}) (f₀ : X₀ ⟶ V.val.toScheme) (g : X₀ ⟶ X),
+theorem Scheme.ker_pow_eq_bot_of_forall_affineOpens {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] {n : ℕ}
+    (h : ∀ V : Y.affineOpens, ∃ (X₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : X₀ ⟶ V.val.toScheme) (g : X₀ ⟶ X),
       IsPullback f₀ g V.val.ι f ∧ RingHom.ker (f₀.appTop).hom ^ (n + 1) = ⊥) :
     f.ker ^ (n + 1) = ⊥ := by
-  have himg : ∀ V : Y.affineOpens, IsAffineOpen (V.val.ι ''ᵁ (⊤ : V.val.toScheme.Opens)) := by
+  have himg : ∀ V : Y.affineOpens, AlgebraicGeometry.IsAffineOpen (V.val.ι ''ᵁ (⊤ : V.val.toScheme.Opens)) := by
     intro V
-    have : IsAffine V.val.toScheme := V.property
-    exact (isAffineOpen_top V.val.toScheme).image_of_isOpenImmersion _
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top
+    have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+    exact (AlgebraicGeometry.isAffineOpen_top V.val.toScheme).image_of_isOpenImmersion _
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top
     (fun V : Y.affineOpens ↦ ⟨V.val.ι ''ᵁ (⊤ : V.val.toScheme.Opens), himg V⟩) ?_ ?_
   · refine le_antisymm le_top fun x _ ↦ ?_
     obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
@@ -95,16 +97,16 @@ theorem Scheme.ker_pow_eq_bot_of_forall_affineOpens {X Y : Scheme.{u}} (f : X �
     refine TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨W, hW⟩, ?_⟩
     change x ∈ ((⟨W, hW⟩ : Y.affineOpens).val.ι ''ᵁ
       (⊤ : (⟨W, hW⟩ : Y.affineOpens).val.toScheme.Opens) : Y.Opens)
-    rwa [Scheme.Opens.ι_image_top]
+    rwa [AlgebraicGeometry.Scheme.Opens.ι_image_top]
   · intro V
     change f.ker.ideal _ ^ (n + 1) = ⊥
     obtain ⟨X₀, f₀, g, hsq, hker⟩ := h V
-    have hV : IsAffine V.val.toScheme := V.property
-    have hqc : QuasiCompact f₀ := MorphismProperty.of_isPullback hsq.flip inferInstance
-    have hlocal := Scheme.ker_ideal_of_isPullback_of_isOpenImmersion f f₀ g V.val.ι hsq
-      ⟨⊤, isAffineOpen_top V.val.toScheme⟩
-    have hzero : f₀.ker.ideal ⟨⊤, isAffineOpen_top V.val.toScheme⟩ ^ (n + 1) = ⊥ := by
-      rwa [Scheme.Hom.ker_apply]
+    have hV : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+    have hqc : AlgebraicGeometry.QuasiCompact f₀ := MorphismProperty.of_isPullback hsq.flip inferInstance
+    have hlocal := AlgebraicGeometry.Scheme.ker_ideal_of_isPullback_of_isOpenImmersion f f₀ g V.val.ι hsq
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top V.val.toScheme⟩
+    have hzero : f₀.ker.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top V.val.toScheme⟩ ^ (n + 1) = ⊥ := by
+      rwa [AlgebraicGeometry.Scheme.Hom.ker_apply]
     rw [hlocal] at hzero
     have hzero' : ((f.ker.ideal ⟨V.val.ι ''ᵁ (⊤ : V.val.toScheme.Opens), himg V⟩).comap
         (V.val.ι.appIso (⊤ : V.val.toScheme.Opens)).inv.hom) ^ (n + 1) = ⊥ := hzero
@@ -116,7 +118,7 @@ theorem Scheme.ker_pow_eq_bot_of_forall_affineOpens {X Y : Scheme.{u}} (f : X �
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The order of a thickening -/
 
@@ -205,7 +207,7 @@ algebraic spaces pulls back along any étale scheme chart of the ambient space t
 theorem exists_nthOrderThickening_chart_pullback {n : ℕ} {X : AlgebraicSpaces B S hS}
     {G : Subfunctor X.obj} (hG : IsNthOrderThickening B S hS n X G)
     (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ X.obj)
-    (hq : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hq : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     ∃ (U₀ : BigFppfOver B S hS) (j : U₀ ⟶ U) (p : yoneda.obj U₀ ⟶ G.toFunctor),
       IsPullback p (yoneda.map j) G.ι q ∧
@@ -222,13 +224,13 @@ theorem exists_nthOrderThickening_chart_pullback {n : ℕ} {X : AlgebraicSpaces 
   refine Scheme.ker_pow_eq_bot_of_forall_affineOpens _ fun V ↦ ?_
   -- The affine open `V` of the chart, composed with the chart, is again an étale chart.
   obtain ⟨ιV, hιV⟩ := exists_openSiteObject'_hom U V.val
-  have hetaleV : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hetaleV : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map ιV ≫ q) := by
     have := (isMultiplicative_presheaf_etale B S hS).toIsStableUnderComposition
     refine MorphismProperty.comp_mem _ _ _ ?_ hq
     refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ ιV).2 ?_
     rw [hιV]
-    exact inferInstanceAs (Etale V.val.ι)
+    exact inferInstanceAs (AlgebraicGeometry.Etale V.val.ι)
   -- The two chart-level closed immersions form a cartesian square over `V ⟶ U`.
   have hsqPre := IsPullback.of_right' (hGc.2.rep.isPullback (yoneda.map ιV ≫ q))
     (hGc.2.rep.isPullback q)
@@ -246,7 +248,7 @@ theorem exists_nthOrderThickening_chart_pullback {n : ℕ} {X : AlgebraicSpaces 
   -- On that chart the defining ideal is the kernel the chart-level immersion induces.
   have h := hpow ⟨CostructuredArrow.mk (yoneda.map ιV ≫ q), hetaleV⟩
   rwa [definingIdealAt_eq_ker B S hS X ⟨G, hGc⟩
-    ⟨CostructuredArrow.mk (yoneda.map ιV ≫ q), hetaleV⟩, Scheme.Γ_map_op] at h
+    ⟨CostructuredArrow.mk (yoneda.map ιV ≫ q), hetaleV⟩, AlgebraicGeometry.Scheme.Γ_map_op] at h
 
 /-- **The finite order of a thickening is read on étale charts.** A finite-order thickening of
 algebraic spaces pulls back along any étale scheme chart of the ambient space to a
@@ -254,7 +256,7 @@ finite-order thickening of schemes. -/
 theorem exists_finiteOrderThickening_chart_pullback {X : AlgebraicSpaces B S hS}
     {G : Subfunctor X.obj} (hG : IsFiniteOrderThickening B S hS X G)
     (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ X.obj)
-    (hq : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hq : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     ∃ (U₀ : BigFppfOver B S hS) (j : U₀ ⟶ U) (p : yoneda.obj U₀ ⟶ G.toFunctor),
       IsPullback p (yoneda.map j) G.ι q ∧
@@ -270,3 +272,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

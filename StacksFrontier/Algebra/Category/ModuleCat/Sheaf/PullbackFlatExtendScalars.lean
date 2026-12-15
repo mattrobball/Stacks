@@ -95,7 +95,7 @@ availability does constrain `w`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 open Stacks.Sheaves.ToposPushforward (inverseImageRingSheaf)
 
 universe v u w v' u' w'

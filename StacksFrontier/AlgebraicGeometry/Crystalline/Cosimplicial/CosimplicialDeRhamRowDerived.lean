@@ -39,6 +39,7 @@ derived category of abelian groups of a larger universe (`F` a universe lift).
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,7 +51,7 @@ attribute [local instance high]
 
 universe u v w uC vC wC
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Simplicial
 open StacksDraft.TotalComplexQuasiIso StacksDraft.TotalDegeneration StacksDraft.TotalRowComparison
 
 namespace Crystalline
@@ -89,7 +90,7 @@ def rowZeroColumnZeroDerivedIso
   haveI : QuasiIso ((flipMap (cosimplicialDoubleComplexFunctor.map W.rowZeroComparison)).f 0) :=
     hrow 0
   haveI : QuasiIso (rowZeroTotalMap (cosimplicialDoubleComplexFunctor.obj
-      (constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0)))
+      (AlgebraicTopology.constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0)))
       (diagonalFinite_constCosimplicialDoubleComplex (W.degreeDeRhamComplex 0))
       (fun p _q hq => isZero_cosimplicialDoubleComplex_X_X_of_neg _ p hq)
       (fun a _q hq => exactAt_constCosimplicialDoubleComplex_X (W.degreeDeRhamComplex 0) a hq)
@@ -120,14 +121,14 @@ def rowZeroColumnZeroDerivedIso
       ((flipMap (cosimplicialDoubleComplexFunctor.map W.rowZeroComparison)).f 0))) ≪≫
     asIso (DerivedCategory.Q.map ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map
       (rowZeroTotalMap (cosimplicialDoubleComplexFunctor.obj
-        (constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0)))
+        (AlgebraicTopology.constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0)))
         (diagonalFinite_constCosimplicialDoubleComplex (W.degreeDeRhamComplex 0))
         (fun p _q hq => isZero_cosimplicialDoubleComplex_X_X_of_neg _ p hq)
         (fun a _q hq => exactAt_constCosimplicialDoubleComplex_X (W.degreeDeRhamComplex 0) a hq)
         (constCosimplicialDoubleComplex_X_d_zero_one (W.degreeDeRhamComplex 0))))) ≪≫
     DerivedCategory.Q.mapIso ((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
       ((cosimplicialDoubleComplexFunctor.obj
-        (constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0))).totalFlipIso
+        (AlgebraicTopology.constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0))).totalFlipIso
           (ComplexShape.up ℤ)).symm) ≪≫
     (asIso (DerivedCategory.Q.map ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map
       (HomologicalComplex₂.total.map
@@ -153,3 +154,4 @@ end CosimplicialCompletedPair
 end Crystalline
 
 end
+end Stacks

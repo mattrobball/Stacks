@@ -42,14 +42,16 @@ presentation `A = R[x_1, …, x_n]/I` and the fact that `A` is then a pseudo-coh
 * [The Stacks Project, Lemma 15.83.3 (067I)](https://stacks.math.columbia.edu/tag/067I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **The algebra content of Stacks 0684.** A ring homomorphism of finite type whose source is
 Noetherian is pseudo-coherent.
@@ -73,15 +75,16 @@ Noetherian base the sections over an affine open form a Noetherian ring, so ever
 over a compatible pair of affine opens is a finite-type ring map out of a Noetherian ring, hence
 pseudo-coherent by Stacks 067I. -/
 @[stacks 0684, sga "6 III 1.3" "loc. noetherian case"]
-theorem pseudoCoherent_iff_locallyOfFiniteType {X S : Scheme.{u}} [IsLocallyNoetherian S]
-    (f : X ⟶ S) : PseudoCoherent f ↔ LocallyOfFiniteType f := by
+theorem pseudoCoherent_iff_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
+    (f : X ⟶ S) : PseudoCoherent f ↔ AlgebraicGeometry.LocallyOfFiniteType f := by
   refine ⟨fun _ ↦ inferInstance, fun hf ↦ ?_⟩
-  rw [HasRingHomProperty.iff_appLE (P := @PseudoCoherent)]
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @PseudoCoherent)]
   intro V U e
-  have : IsNoetherianRing Γ(S, V.val) := IsLocallyNoetherian.component_noetherian V
+  have : IsNoetherianRing Γ(S, V.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian V
   exact RingHom.PseudoCoherent.of_finiteType
-    (HasRingHomProperty.appLE @LocallyOfFiniteType f hf V U e)
+    (AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFiniteType f hf V U e)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,15 +44,17 @@ the same shape, and never as equalities of components: a component of a comparis
 the kernel with a component of `modulePullbackCompIso` only after both are unfolded completely.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The pseudofunctor of inverse images of `𝒪`-modules on algebraic spaces** (Stacks 03LU):
 `X ↦ Modules(𝒪_X)`, `f ↦ f^*`, with the comparisons of Stacks 03LU. -/
@@ -107,3 +109,4 @@ end Comparisons
 end AlgebraicGeometry.Space
 
 end
+end Stacks

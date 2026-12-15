@@ -76,7 +76,7 @@ open SmoothProjectiveScheme
 
 variable {k : Type u} [Field k] {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+    AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
       ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
   (hA3 : 𝔇.ProjectiveBundleAxiom) (hA5 : 𝔇.KunnethAxiom)

@@ -64,9 +64,11 @@ models the derived pullback of Tag 06YY is stated for.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w t
 
@@ -246,3 +248,4 @@ def baseChangedCotangentComplexDerivedIso :
 end DerivedBaseChange
 
 end CategoryTheory.Sheaf
+end Stacks

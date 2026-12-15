@@ -27,12 +27,12 @@ its second factor.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DeRham.CohomologicalGysin Stacks.DeRham.GysinCupHodge
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
   baseRingedSpace multiplicationInt)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 open DerivedCategory

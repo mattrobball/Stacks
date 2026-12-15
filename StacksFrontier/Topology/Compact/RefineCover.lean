@@ -59,6 +59,7 @@ every `(p + 1)`-fold intersection `⋂ a, V (j a)` is either empty or contained 
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 /-- Given an open cover `(U i)_{i : I}` of a compact Hausdorff space `X`, there is an open
@@ -392,3 +393,4 @@ theorem exists_cover_closure_subset_and_refines
     · exact fun j => j.elim
     · intro j; exact (j 0).elim
 
+end Stacks

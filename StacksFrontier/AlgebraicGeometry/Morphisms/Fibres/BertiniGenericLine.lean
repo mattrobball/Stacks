@@ -48,11 +48,13 @@ the two fields and their algebra structures, and records only what later steps u
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- An affine-linear expression `a * t + b` with `a ≠ 0` in a transcendental element `t` is again
 transcendental. -/
@@ -413,7 +415,7 @@ theorem exists_isGeometricallyIrreducible_genericLine (k K : Type u) [Field k] [
     clear ih hind hind' hg
     -- The cut.
     let Ω := FractionRing (MvPolynomial (Fin 2) L)
-    let x : Fin 2 → Ω := fun i => algebraMap (MvPolynomial (Fin 2) L) Ω (X i)
+    let x : Fin 2 → Ω := fun i => algebraMap (MvPolynomial (Fin 2) L) Ω (MvPolynomial.X i)
     have hxgen : IntermediateField.adjoin L (Set.range x) = ⊤ :=
       adjoin_range_algebraMap_X_eq_top L Ω
     have hx : AlgebraicIndependent L x := algebraicIndependent_algebraMap_X L Ω
@@ -487,3 +489,4 @@ theorem exists_isGeometricallyIrreducible_genericLine (k K : Type u) [Field k] [
 end GenericLine
 
 end Algebra
+end Stacks

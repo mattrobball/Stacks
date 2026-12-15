@@ -43,7 +43,9 @@ satisfy `n! * q n = pⁿ` and lie in `p ℤ_(p)` for `n > 0`.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 section AtPrime
 
@@ -201,3 +203,4 @@ public theorem exists_dividedPowers_span_natCast
 end AtPrime
 
 end DividedPowers
+end Stacks

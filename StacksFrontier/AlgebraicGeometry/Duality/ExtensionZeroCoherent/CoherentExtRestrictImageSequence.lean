@@ -176,7 +176,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 /-- **Transporting a boundary class along a morphism of short exact sequences.** -/
 theorem mk₀_τ₃_comp_extClass_comp {S₁ S₂ : ShortComplex C} (h₁ : S₁.ShortExact)
     (h₂ : S₂.ShortExact) (f : S₁ ⟶ S₂) {G : C} {i n : ℕ} (hn : 1 + i = n)
-    (ξ' : Ext.{w} S₂.X₁ G i) :
+    (ξ' : CategoryTheory.Abelian.Ext.{w} S₂.X₁ G i) :
     (Ext.mk₀ f.τ₃).comp (h₂.extClass.comp ξ' hn) (zero_add n) =
       h₁.extClass.comp ((Ext.mk₀ f.τ₁).comp ξ' (zero_add i)) hn := by
   rw [← Ext.comp_assoc (Ext.mk₀ f.τ₃) h₂.extClass ξ' (zero_add 1) hn (by lia),
@@ -184,14 +184,14 @@ theorem mk₀_τ₃_comp_extClass_comp {S₁ S₂ : ShortComplex C} (h₁ : S₁
     Ext.comp_assoc_of_second_deg_zero]
 
 /-- Two degree-zero classes composed on the left of a class compose as morphisms. -/
-theorem mk₀_comp_mk₀_comp {A B D T : C} (a : A ⟶ B) (b : B ⟶ D) {i : ℕ} (θ : Ext.{w} D T i) :
+theorem mk₀_comp_mk₀_comp {A B D T : C} (a : A ⟶ B) (b : B ⟶ D) {i : ℕ} (θ : CategoryTheory.Abelian.Ext.{w} D T i) :
     (Ext.mk₀ a).comp ((Ext.mk₀ b).comp θ (zero_add i)) (zero_add i) =
       (Ext.mk₀ (a ≫ b)).comp θ (zero_add i) := by
   rw [← Ext.comp_assoc_of_second_deg_zero, Ext.mk₀_comp_mk₀]
 
 /-- A class recovered from its image under an isomorphism read backwards. -/
-theorem eq_mk₀_hom_comp {A B T : C} (ε : A ≅ B) {i : ℕ} (θ : Ext.{w} A T i)
-    (ζ : Ext.{w} B T i) (h : (Ext.mk₀ ε.inv).comp θ (zero_add i) = ζ) :
+theorem eq_mk₀_hom_comp {A B T : C} (ε : A ≅ B) {i : ℕ} (θ : CategoryTheory.Abelian.Ext.{w} A T i)
+    (ζ : CategoryTheory.Abelian.Ext.{w} B T i) (h : (Ext.mk₀ ε.inv).comp θ (zero_add i) = ζ) :
     θ = (Ext.mk₀ ε.hom).comp ζ (zero_add i) := by
   rw [← h, ← Ext.comp_assoc_of_second_deg_zero, Ext.mk₀_comp_mk₀, ε.hom_inv_id, Ext.mk₀_id_comp]
 
@@ -204,17 +204,17 @@ section Image
 variable {E G : X.Modules} (ψ : E ⟶ G)
 
 /-- The corestriction of `ψ` to its sectionwise image. -/
-def toImageMod : E ⟶ subMod (_root_.AlgebraicGeometry.imageSubmodule ψ) :=
-  _root_.AlgebraicGeometry.toImageSubmodule ψ
+def toImageMod : E ⟶ subMod (AlgebraicGeometry.imageSubmodule ψ) :=
+  AlgebraicGeometry.toImageSubmodule ψ
 
 /-- The corestriction of `ψ` to its image, followed by the inclusion of that image, is `ψ`. -/
 theorem toImageMod_comp_submoduleι :
-    toImageMod ψ ≫ submoduleι (_root_.AlgebraicGeometry.imageSubmodule ψ) = ψ :=
-  _root_.AlgebraicGeometry.toImageSubmodule_comp_subι ψ
+    toImageMod ψ ≫ submoduleι (AlgebraicGeometry.imageSubmodule ψ) = ψ :=
+  AlgebraicGeometry.toImageSubmodule_comp_subι ψ
 
 /-- The corestriction of `ψ` to its image is an epimorphism. -/
 instance epi_toImageMod : Epi (toImageMod ψ) :=
-  ⟨fun a b h => (_root_.AlgebraicGeometry.epi_toImageSubmodule ψ).left_cancellation a b h⟩
+  ⟨fun a b h => (AlgebraicGeometry.epi_toImageSubmodule ψ).left_cancellation a b h⟩
 
 /-- **The short exact sequence `0 ⟶ ker ψ ⟶ 𝓔 ⟶ Im ψ ⟶ 0` on `X`.** -/
 theorem shortExact_toImageMod :
@@ -224,20 +224,20 @@ theorem shortExact_toImageMod :
 
 /-- **The image of a morphism of coherent modules is coherent**: it is a quasi-coherent quotient
 of the source. -/
-theorem isCoherent_imageMod [IsLocallyNoetherian X] [E.IsCoherent] [G.IsQuasicoherent] :
-    (subMod (_root_.AlgebraicGeometry.imageSubmodule ψ)).IsCoherent :=
-  have : E.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent E
-  have : (subMod (_root_.AlgebraicGeometry.imageSubmodule ψ)).IsQuasicoherent :=
-    _root_.AlgebraicGeometry.isQuasicoherent_imageSubmodule ψ
+theorem isCoherent_imageMod [IsLocallyNoetherian X] [(Root.SheafOfModules.IsCoherent E)] [G.IsQuasicoherent] :
+    (Root.SheafOfModules.IsCoherent (subMod (AlgebraicGeometry.imageSubmodule ψ))) :=
+  have : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
+  have : (subMod (AlgebraicGeometry.imageSubmodule ψ)).IsQuasicoherent :=
+    AlgebraicGeometry.isQuasicoherent_imageSubmodule ψ
   Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_epi_of_isQuasicoherent (toImageMod ψ)
 
 /-- **The kernel of a morphism out of a coherent module is coherent**: it is a quasi-coherent
 submodule of the source. -/
-theorem isCoherent_kerMod_toImageMod [IsLocallyNoetherian X] [E.IsCoherent] [G.IsQuasicoherent] :
-    (kerMod (toImageMod ψ)).IsCoherent :=
-  have : E.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent E
-  have : (subMod (_root_.AlgebraicGeometry.imageSubmodule ψ)).IsQuasicoherent :=
-    _root_.AlgebraicGeometry.isQuasicoherent_imageSubmodule ψ
+theorem isCoherent_kerMod_toImageMod [IsLocallyNoetherian X] [(Root.SheafOfModules.IsCoherent E)] [G.IsQuasicoherent] :
+    (Root.SheafOfModules.IsCoherent (kerMod (toImageMod ψ))) :=
+  have : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
+  have : (subMod (AlgebraicGeometry.imageSubmodule ψ)).IsQuasicoherent :=
+    AlgebraicGeometry.isQuasicoherent_imageSubmodule ψ
   Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_mono_of_isQuasicoherent
     (kerInclusion (toImageMod ψ))
 
@@ -252,7 +252,7 @@ of the inclusion of that image, is the restriction of `ψ`. -/
 theorem restrict_toImageMod_comp :
     (Scheme.Modules.restrictFunctor U.ι).map (toImageMod ψ) ≫
         (Scheme.Modules.restrictFunctor U.ι).map
-          (submoduleι (_root_.AlgebraicGeometry.imageSubmodule ψ)) =
+          (submoduleι (AlgebraicGeometry.imageSubmodule ψ)) =
       (Scheme.Modules.restrictFunctor U.ι).map ψ :=
   ((Scheme.Modules.restrictFunctor U.ι).map_comp _ _).symm.trans
     (congrArg ((Scheme.Modules.restrictFunctor U.ι).map) (toImageMod_comp_submoduleι ψ))
@@ -263,10 +263,10 @@ an epimorphism because `ψ|_U` factors through it; and `𝒪_U`-modules form a b
 theorem isIso_restrict_submoduleι_imageSubmodule
     (hψ : Epi ((Scheme.Modules.restrictFunctor U.ι).map ψ)) :
     IsIso ((Scheme.Modules.restrictFunctor U.ι).map
-      (submoduleι (_root_.AlgebraicGeometry.imageSubmodule ψ))) :=
+      (submoduleι (AlgebraicGeometry.imageSubmodule ψ))) :=
   have := hψ
   have : Epi ((Scheme.Modules.restrictFunctor U.ι).map
-      (submoduleι (_root_.AlgebraicGeometry.imageSubmodule ψ))) :=
+      (submoduleι (AlgebraicGeometry.imageSubmodule ψ))) :=
     epi_of_epi_fac (restrict_toImageMod_comp U ψ)
   isIso_of_mono_of_epi _
 
@@ -283,7 +283,7 @@ variable (U : X.Opens) {E G : X.Modules} (ψ : E ⟶ G) {H : U.toScheme.Modules}
 theorem kerInclusion_toImageMod_comp : kerInclusion (toImageMod ψ) ≫ ψ = 0 :=
   (congrArg (kerInclusion (toImageMod ψ) ≫ ·) (toImageMod_comp_submoduleι ψ).symm).trans
     (((Category.assoc _ _ _).symm.trans
-        (congrArg (· ≫ submoduleι (_root_.AlgebraicGeometry.imageSubmodule ψ))
+        (congrArg (· ≫ submoduleι (AlgebraicGeometry.imageSubmodule ψ))
           (kerInclusion_comp (toImageMod ψ)))).trans zero_comp)
 
 /-- **The short exact sequence `0 ⟶ ker g ⟶ A ⟶ B ⟶ 0` of an epimorphism of `𝒪_U`-modules.**
@@ -335,7 +335,7 @@ def restrictImageShortComplexHom :
   τ₁ := restrictKerToKer U ψ φ e he
   τ₂ := e.hom
   τ₃ := (Scheme.Modules.restrictFunctor U.ι).map
-    (submoduleι (_root_.AlgebraicGeometry.imageSubmodule ψ))
+    (submoduleι (AlgebraicGeometry.imageSubmodule ψ))
   comm₁₂ := restrictKerToKer_comp U ψ φ e he
   comm₂₃ := he.trans (restrict_toImageMod_comp U ψ).symm
 
@@ -347,18 +347,18 @@ section ArtinRees
 is its inclusion into `P`. -/
 private theorem submoduleHomOfLE_comp_idealPowerSubIso_inv_comp_ι {L : X.Modules}
     (I : X.IdealSheafData) (n : ℕ) (P : L.Submodule) {Q : L.Submodule}
-    (hle : Q ≤ _root_.AlgebraicGeometry.idealPowerSub I n P) :
+    (hle : Q ≤ AlgebraicGeometry.idealPowerSub I n P) :
     (Stacks.AlgebraicGeometry.IdealPowerColimit.submoduleHomOfLE hle ≫
         (idealPowerSubIso I n P).inv) ≫
       submoduleι (Stacks.Algebraization.idealPowerMultiple I n (subMod P)) =
     Stacks.AlgebraicGeometry.IdealPowerColimit.submoduleHomOfLE
-      (hle.trans (_root_.AlgebraicGeometry.idealPowerSub_le I n P)) :=
+      (hle.trans (AlgebraicGeometry.idealPowerSub_le I n P)) :=
   (Category.assoc _ _ _).trans
-    ((congrArg (fun t : subMod (_root_.AlgebraicGeometry.idealPowerSub I n P) ⟶ subMod P =>
+    ((congrArg (fun t : subMod (AlgebraicGeometry.idealPowerSub I n P) ⟶ subMod P =>
         Stacks.AlgebraicGeometry.IdealPowerColimit.submoduleHomOfLE hle ≫ t)
       (submoduleHomOfLE_eq_idealPowerSubIso_inv_comp I n P
-        (_root_.AlgebraicGeometry.idealPowerSub_le I n P)).symm).trans
-      (submoduleHomOfLE_comp hle (_root_.AlgebraicGeometry.idealPowerSub_le I n P)))
+        (AlgebraicGeometry.idealPowerSub_le I n P)).symm).trans
+      (submoduleHomOfLE_comp hle (AlgebraicGeometry.idealPowerSub_le I n P)))
 
 /-- **Artin-Rees in the non-vanishing direction.** Let `L` be a coherent module on a Noetherian
 scheme and `N` a quasi-coherent submodule of `L`. For every `m` there is an `n ≥ m` and a
@@ -370,16 +370,16 @@ This is the factorisation underlying
 draws from it that a class on `N` killed by the inclusion of `𝓘^m N` is killed by the inclusion
 of `𝓘^n L ⊓ N`. The surjectivity chase needs the morphism itself, to *carry* a class from
 `𝓘^m N` to `𝓘^n L ⊓ N` rather than to propagate a vanishing. -/
-theorem exists_fac_submoduleHomOfLE_inf [IsNoetherian X] (I : X.IdealSheafData) {L : X.Modules}
-    (N : L.Submodule) (hL : L.IsCoherent) (hN : (subMod N).IsQuasicoherent) (m : ℕ) :
+theorem exists_fac_submoduleHomOfLE_inf [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) {L : X.Modules}
+    (N : L.Submodule) (hL : (Root.SheafOfModules.IsCoherent L)) (hN : (subMod N).IsQuasicoherent) (m : ℕ) :
     ∃ (n : ℕ) (_ : m ≤ n) (w : subMod (Stacks.Algebraization.idealPowerMultiple I n L ⊓ N) ⟶
         subMod (Stacks.Algebraization.idealPowerMultiple I m (subMod N))),
       w ≫ submoduleι (Stacks.Algebraization.idealPowerMultiple I m (subMod N)) =
         Stacks.AlgebraicGeometry.IdealPowerColimit.submoduleHomOfLE (inf_le_right :
           Stacks.Algebraization.idealPowerMultiple I n L ⊓ N ≤ N) := by
-  obtain ⟨c, hc, hAR⟩ := _root_.AlgebraicGeometry.exists_idealPowerSub_artinRees I L hL N hN
+  obtain ⟨c, hc, hAR⟩ := AlgebraicGeometry.exists_idealPowerSub_artinRees I L hL N hN
   have hle : Stacks.Algebraization.idealPowerMultiple I (m + c) L ⊓ N ≤
-      _root_.AlgebraicGeometry.idealPowerSub I m N := by
+      AlgebraicGeometry.idealPowerSub I m N := by
     have h0 := hAR (m + c) (Nat.le_add_left c m)
     rwa [Nat.add_sub_cancel] at h0
   refine ⟨m + c, Nat.le_add_right m c,
@@ -397,17 +397,17 @@ theorem idealPowerMultiple_le_idealPowerSub (I : X.IdealSheafData) (n m : ℕ) {
     (P : G.Submodule) (hP : (subMod P).IsQuasicoherent)
     (h : Stacks.Algebraization.idealPowerMultiple I m G ≤ P) :
     Stacks.Algebraization.idealPowerMultiple I (n + m) G ≤
-      _root_.AlgebraicGeometry.idealPowerSub I n P := by
+      AlgebraicGeometry.idealPowerSub I n P := by
   rw [Stacks.Algebraization.idealPowerMultiple_le_iff]
   intro U
-  have h2 : _root_.AlgebraicGeometry.secs (_root_.AlgebraicGeometry.idealPowerSub I n P) U.val =
-      I.ideal U ^ n • _root_.AlgebraicGeometry.secs P U.val :=
-    _root_.AlgebraicGeometry.idealPowerSub_obj_affine I n P hP U
+  have h2 : AlgebraicGeometry.secs (AlgebraicGeometry.idealPowerSub I n P) U.val =
+      I.ideal U ^ n • AlgebraicGeometry.secs P U.val :=
+    AlgebraicGeometry.idealPowerSub_obj_affine I n P hP U
   have h3 : I.ideal U ^ m • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val)) ≤
-      _root_.AlgebraicGeometry.secs P U.val :=
+      AlgebraicGeometry.secs P U.val :=
     (Stacks.Algebraization.idealPowerMultiple_le_iff I m G P).1 h U
   have key : I.ideal U ^ (n + m) • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val)) ≤
-      _root_.AlgebraicGeometry.secs (_root_.AlgebraicGeometry.idealPowerSub I n P) U.val := by
+      AlgebraicGeometry.secs (AlgebraicGeometry.idealPowerSub I n P) U.val := by
     rw [h2, pow_add, Submodule.mul_smul]
     exact Submodule.smul_mono le_rfl h3
   exact key
@@ -417,7 +417,7 @@ ambient module, is itself.** This is what identifies the third term `𝓘^n (Im 
 ideal-power sequence of the surjectivity chase, read inside `𝓖`, with a member of the
 ideal-power filtration of `𝓖`. -/
 theorem fac_idealPowerSub_lift {L : X.Modules} (I : X.IdealSheafData) (n : ℕ) (P : L.Submodule)
-    {Q : L.Submodule} (hle : Q ≤ _root_.AlgebraicGeometry.idealPowerSub I n P) :
+    {Q : L.Submodule} (hle : Q ≤ AlgebraicGeometry.idealPowerSub I n P) :
     (Stacks.AlgebraicGeometry.IdealPowerColimit.submoduleHomOfLE hle ≫
           (idealPowerSubIso I n P).inv) ≫
         submoduleι (Stacks.Algebraization.idealPowerMultiple I n (subMod P)) ≫ submoduleι P =
@@ -450,21 +450,21 @@ transported onto the boundary classes by `Stacks.ExtEffacement.mk₀_τ₃_comp_
 What the induction on `i` still has to do with the conclusion is apply the degree-`i`
 surjectivity statement to the coherent module `ker ψ` and carry the class it produces on
 `𝓘^n (ker ψ)` back up to `𝓘^{n+m} 𝓖`. -/
-theorem exists_shortExact_extClass_comp_eq_restrict_image_of_pos [IsNoetherian X]
+theorem exists_shortExact_extClass_comp_eq_restrict_image_of_pos [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (U : X.Opens) (hU : U = I.support.compl)
-    [HasExt.{w} U.toScheme.Modules] {G F : X.Modules} [G.IsCoherent] [F.IsCoherent] {i : ℕ}
-    (η : Ext.{w} ((Scheme.Modules.restrictFunctor U.ι).obj G)
+    [HasExt.{w} U.toScheme.Modules] {G F : X.Modules} [(Root.SheafOfModules.IsCoherent G)] [(Root.SheafOfModules.IsCoherent F)] {i : ℕ}
+    (η : CategoryTheory.Abelian.Ext.{w} ((Scheme.Modules.restrictFunctor U.ι).obj G)
       ((Scheme.Modules.restrictFunctor U.ι).obj F) (i + 1)) :
-    ∃ (E : X.Modules) (_ : E.IsCoherent) (ψ : E ⟶ G)
+    ∃ (E : X.Modules) (_ : (Root.SheafOfModules.IsCoherent E)) (ψ : E ⟶ G)
       (_ : Epi ((Scheme.Modules.restrictFunctor U.ι).map ψ)) (m : ℕ)
       (_ : Stacks.Algebraization.idealPowerMultiple I m G ≤
-        _root_.AlgebraicGeometry.imageSubmodule ψ)
-      (_ : (subMod (_root_.AlgebraicGeometry.imageSubmodule ψ)).IsCoherent)
-      (_ : (kerMod (toImageMod ψ)).IsCoherent)
-      (η' : Ext.{w} ((Scheme.Modules.restrictFunctor U.ι).obj (kerMod (toImageMod ψ)))
+        AlgebraicGeometry.imageSubmodule ψ)
+      (_ : (Root.SheafOfModules.IsCoherent (subMod (AlgebraicGeometry.imageSubmodule ψ))))
+      (_ : (Root.SheafOfModules.IsCoherent (kerMod (toImageMod ψ))))
+      (η' : CategoryTheory.Abelian.Ext.{w} ((Scheme.Modules.restrictFunctor U.ι).obj (kerMod (toImageMod ψ)))
         ((Scheme.Modules.restrictFunctor U.ι).obj F) i),
       (Ext.mk₀ ((Scheme.Modules.restrictFunctor U.ι).map
-            (submoduleι (_root_.AlgebraicGeometry.imageSubmodule ψ)))).comp η (zero_add (i + 1)) =
+            (submoduleι (AlgebraicGeometry.imageSubmodule ψ)))).comp η (zero_add (i + 1)) =
         ((shortExact_toImageMod ψ).map_of_exact
           (Scheme.Modules.restrictFunctor U.ι)).extClass.comp η' (Nat.add_comm 1 i) := by
   obtain ⟨H, φ, hH, hφ, hkerφ, hSU, η₀, hη₀⟩ :=
@@ -474,7 +474,7 @@ theorem exists_shortExact_extClass_comp_eq_restrict_image_of_pos [IsNoetherian X
   obtain ⟨E, hE, ψ, e, m, he, hm⟩ :=
     exists_isCoherent_extension_idealPowerMultiple_le_imageSubmodule I U hU G H φ hφ
   have := hE
-  have : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
+  have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   have hψU : Epi ((Scheme.Modules.restrictFunctor U.ι).map ψ) := by
     rw [← he]; exact epi_comp _ _
   refine ⟨E, hE, ψ, hψU, m, hm, isCoherent_imageMod ψ, isCoherent_kerMod_toImageMod ψ,
@@ -496,7 +496,7 @@ short exact sequences given separately, which is the shape the chase rewrites wi
 theorem mk₀_comp_extClass_comp_of_comm {S₁ S₂ : ShortComplex C} (h₁ : S₁.ShortExact)
     (h₂ : S₂.ShortExact) (τ₁ : S₁.X₁ ⟶ S₂.X₁) (τ₂ : S₁.X₂ ⟶ S₂.X₂) (τ₃ : S₁.X₃ ⟶ S₂.X₃)
     (comm₁₂ : τ₁ ≫ S₂.f = S₁.f ≫ τ₂) (comm₂₃ : τ₂ ≫ S₂.g = S₁.g ≫ τ₃)
-    {T : C} {i n : ℕ} (hn : 1 + i = n) (ξ' : Ext.{w} S₂.X₁ T i) :
+    {T : C} {i n : ℕ} (hn : 1 + i = n) (ξ' : CategoryTheory.Abelian.Ext.{w} S₂.X₁ T i) :
     (Ext.mk₀ τ₃).comp (h₂.extClass.comp ξ' hn) (zero_add n) =
       h₁.extClass.comp ((Ext.mk₀ τ₁).comp ξ' (zero_add i)) hn :=
   mk₀_τ₃_comp_extClass_comp h₁ h₂ ⟨τ₁, τ₂, τ₃, comm₁₂, comm₂₃⟩ hn ξ'
@@ -510,11 +510,11 @@ theorem mk₀_inv_comp_mapExactFunctor_extClass_comp (R : C ⥤ D) [R.Additive]
     {T Z P Y : C} {i : ℕ} (c : S₂.X₃ ⟶ Z) (p : S₁.X₁ ⟶ P) (q : P ⟶ S₂.X₁) (hpq : p ≫ q = τ₁)
     (b : Y ⟶ S₁.X₃) (d : Y ⟶ Z) (hb : b ≫ τ₃ ≫ c = d)
     (ε : R.obj Y ≅ R.obj Z) (hε : ε.hom = R.map d)
-    (η : Ext.{w'} (R.obj Z) (R.obj T) (i + 1))
-    (η' : Ext.{w'} (R.obj S₂.X₁) (R.obj T) i)
+    (η : CategoryTheory.Abelian.Ext.{w'} (R.obj Z) (R.obj T) (i + 1))
+    (η' : CategoryTheory.Abelian.Ext.{w'} (R.obj S₂.X₁) (R.obj T) i)
     (hη : (Ext.mk₀ (R.map c)).comp η (zero_add (i + 1)) =
       (h₂.map_of_exact R).extClass.comp η' (Nat.add_comm 1 i))
-    (ξ : Ext.{w} P T i)
+    (ξ : CategoryTheory.Abelian.Ext.{w} P T i)
     (hξ : Ext.mapExactFunctor R ξ = (Ext.mk₀ (R.map q)).comp η' (zero_add i)) :
     (Ext.mk₀ ε.inv).comp (Ext.mapExactFunctor R
         ((Ext.mk₀ b).comp (h₁.extClass.comp ((Ext.mk₀ p).comp ξ (zero_add i))
@@ -550,26 +550,26 @@ that sequence produces a class on `𝓘^N Im ψ`; and
 `Stacks.ExtEffacement.idealPowerMultiple_le_idealPowerSub` reads `𝓘^{N+m} 𝓖` inside it. That the
 result restricts to `η` is
 `Stacks.ExtEffacement.mk₀_inv_comp_mapExactFunctor_extClass_comp`. -/
-theorem exists_extIdealPowRestrict_eq_of_succ [IsNoetherian X] [HasExt.{w} X.Modules]
+theorem exists_extIdealPowRestrict_eq_of_succ [AlgebraicGeometry.IsNoetherian X] [HasExt.{w} X.Modules]
     (I : X.IdealSheafData) (U : X.Opens) (hU : U = I.support.compl)
-    [HasExt.{w'} U.toScheme.Modules] (F : X.Modules) [F.IsCoherent] {i : ℕ}
-    (ih : ∀ A : X.Modules, A.IsCoherent →
-      ∀ θ : Ext.{w'} ((Scheme.Modules.restrictFunctor U.ι).obj A)
+    [HasExt.{w'} U.toScheme.Modules] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {i : ℕ}
+    (ih : ∀ A : X.Modules, (Root.SheafOfModules.IsCoherent A) →
+      ∀ θ : CategoryTheory.Abelian.Ext.{w'} ((Scheme.Modules.restrictFunctor U.ι).obj A)
         ((Scheme.Modules.restrictFunctor U.ι).obj F) i,
-        ∃ (k : ℕ) (ζ : Ext.{w} (idealPowSmul I k A) F i),
+        ∃ (k : ℕ) (ζ : CategoryTheory.Abelian.Ext.{w} (idealPowSmul I k A) F i),
           extIdealPowRestrict.{w, w'} I U (disjoint_support_of_eq_supportCompl hU) ζ = θ)
-    (G : X.Modules) [G.IsCoherent]
-    (η : Ext.{w'} ((Scheme.Modules.restrictFunctor U.ι).obj G)
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)]
+    (η : CategoryTheory.Abelian.Ext.{w'} ((Scheme.Modules.restrictFunctor U.ι).obj G)
       ((Scheme.Modules.restrictFunctor U.ι).obj F) (i + 1)) :
-    ∃ (k : ℕ) (ξ : Ext.{w} (idealPowSmul I k G) F (i + 1)),
+    ∃ (k : ℕ) (ξ : CategoryTheory.Abelian.Ext.{w} (idealPowSmul I k G) F (i + 1)),
       extIdealPowRestrict.{w, w'} I U (disjoint_support_of_eq_supportCompl hU) ξ = η := by
   obtain ⟨E, hE, ψ, hψU, m, hm, hImCoh, hKerCoh, η', hη'⟩ :=
     exists_shortExact_extClass_comp_eq_restrict_image_of_pos I U hU η
   have := hE
-  have hEq : E.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent E
-  have hGq : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
-  have hAq : (subMod (_root_.AlgebraicGeometry.imageSubmodule ψ)).IsQuasicoherent :=
-    _root_.AlgebraicGeometry.isQuasicoherent_imageSubmodule ψ
+  have hEq : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
+  have hGq : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
+  have hAq : (subMod (AlgebraicGeometry.imageSubmodule ψ)).IsQuasicoherent :=
+    AlgebraicGeometry.isQuasicoherent_imageSubmodule ψ
   have hKq : (kerMod (toImageMod ψ)).IsQuasicoherent := isQuasicoherent_kerMod (toImageMod ψ)
   obtain ⟨n, ξ₁, hξ₁⟩ := ih (kerMod (toImageMod ψ)) hKerCoh η'
   obtain ⟨N, _, w, hw⟩ :=
@@ -579,7 +579,7 @@ theorem exists_extIdealPowRestrict_eq_of_succ [IsNoetherian X] [HasExt.{w} X.Mod
     (restrictIdealPowSmulIso I U (disjoint_support_of_eq_supportCompl hU) n
       (kerMod (toImageMod ψ))) (extRestrict.{w, w'} U ξ₁) η' hξ₁
   have hle : Stacks.Algebraization.idealPowerMultiple I (N + m) G ≤
-      _root_.AlgebraicGeometry.idealPowerSub I N (_root_.AlgebraicGeometry.imageSubmodule ψ) :=
+      AlgebraicGeometry.idealPowerSub I N (AlgebraicGeometry.imageSubmodule ψ) :=
     idealPowerMultiple_le_idealPowerSub I N m _ hAq hm
   have hv : (kerIdealPowerEpiLift I N hEq hAq (toImageMod ψ) hα ≫ w) ≫
       submoduleι (Stacks.Algebraization.idealPowerMultiple I n (kerMod (toImageMod ψ))) =
@@ -589,7 +589,7 @@ theorem exists_extIdealPowRestrict_eq_of_succ [IsNoetherian X] [HasExt.{w} X.Mod
             SheafOfModules.Submodule.ker (toImageMod ψ)) ⟶ kerMod (toImageMod ψ) =>
           kerIdealPowerEpiLift I N hEq hAq (toImageMod ψ) hα ≫ s) hw)
   refine ⟨N + m, (Ext.mk₀ (Stacks.AlgebraicGeometry.IdealPowerColimit.submoduleHomOfLE hle ≫
-      (idealPowerSubIso I N (_root_.AlgebraicGeometry.imageSubmodule ψ)).inv)).comp
+      (idealPowerSubIso I N (AlgebraicGeometry.imageSubmodule ψ)).inv)).comp
       ((shortExact_idealPowerEpi I N hEq hAq (toImageMod ψ) hα).extClass.comp
         ((Ext.mk₀ (kerIdealPowerEpiLift I N hEq hAq (toImageMod ψ) hα ≫ w)).comp ξ₁
           (zero_add i)) (Nat.add_comm 1 i)) (zero_add (i + 1)), ?_⟩
@@ -598,16 +598,16 @@ theorem exists_extIdealPowRestrict_eq_of_succ [IsNoetherian X] [HasExt.{w} X.Mod
     (kerIdealPowerEpiToKer I N hEq hAq (toImageMod ψ) hα)
     (submoduleι (Stacks.Algebraization.idealPowerMultiple I N E))
     (submoduleι (Stacks.Algebraization.idealPowerMultiple I N
-      (subMod (_root_.AlgebraicGeometry.imageSubmodule ψ))))
+      (subMod (AlgebraicGeometry.imageSubmodule ψ))))
     (kerIdealPowerEpiToKer_comp I N hEq hAq (toImageMod ψ) hα)
     (idealPowerEpi_comp_submoduleι I N hEq hAq (toImageMod ψ) hα).symm
-    (submoduleι (_root_.AlgebraicGeometry.imageSubmodule ψ))
+    (submoduleι (AlgebraicGeometry.imageSubmodule ψ))
     (kerIdealPowerEpiLift I N hEq hAq (toImageMod ψ) hα ≫ w)
     (submoduleι (Stacks.Algebraization.idealPowerMultiple I n (kerMod (toImageMod ψ)))) hv
     (Stacks.AlgebraicGeometry.IdealPowerColimit.submoduleHomOfLE hle ≫
-      (idealPowerSubIso I N (_root_.AlgebraicGeometry.imageSubmodule ψ)).inv)
+      (idealPowerSubIso I N (AlgebraicGeometry.imageSubmodule ψ)).inv)
     (submoduleι (Stacks.Algebraization.idealPowerMultiple I (N + m) G))
-    (fac_idealPowerSub_lift I N (_root_.AlgebraicGeometry.imageSubmodule ψ) hle)
+    (fac_idealPowerSub_lift I N (AlgebraicGeometry.imageSubmodule ψ) hle)
     (restrictIdealPowSmulIso I U (disjoint_support_of_eq_supportCompl hU) (N + m) G) rfl
     η η' hη' ξ₁ hξ₁'
 
@@ -619,19 +619,19 @@ This is the surjectivity half of the core case of [Stacks, Tag 0G2H]. The base c
 display of [Stacks, Tag 01YB],
 `Stacks.AlgebraicGeometry.IdealPowerColimit.exists_extIdealPowRestrict_eq`, and the induction
 step is `Stacks.ExtEffacement.exists_extIdealPowRestrict_eq_of_succ`. -/
-theorem exists_extIdealPowRestrict_eq_of_isCoherent [IsNoetherian X] [HasExt.{w} X.Modules]
+theorem exists_extIdealPowRestrict_eq_of_isCoherent [AlgebraicGeometry.IsNoetherian X] [HasExt.{w} X.Modules]
     (I : X.IdealSheafData) (U : X.Opens) (hU : U = I.support.compl)
-    [HasExt.{w'} U.toScheme.Modules] (F : X.Modules) [F.IsCoherent] (i : ℕ) :
-    ∀ G : X.Modules, G.IsCoherent →
-      ∀ η : Ext.{w'} ((Scheme.Modules.restrictFunctor U.ι).obj G)
+    [HasExt.{w'} U.toScheme.Modules] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
+    ∀ G : X.Modules, (Root.SheafOfModules.IsCoherent G) →
+      ∀ η : CategoryTheory.Abelian.Ext.{w'} ((Scheme.Modules.restrictFunctor U.ι).obj G)
         ((Scheme.Modules.restrictFunctor U.ι).obj F) i,
-        ∃ (k : ℕ) (ξ : Ext.{w} (idealPowSmul I k G) F i),
+        ∃ (k : ℕ) (ξ : CategoryTheory.Abelian.Ext.{w} (idealPowSmul I k G) F i),
           extIdealPowRestrict.{w, w'} I U (disjoint_support_of_eq_supportCompl hU) ξ = η := by
   induction i with
   | zero =>
       intro G hG η
       have := hG
-      have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+      have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
       exact exists_extIdealPowRestrict_eq I U hU G F η
   | succ i ih =>
       intro G hG η

@@ -36,7 +36,7 @@ with the augmentation computed by
 
 open CategoryTheory Stacks.GroupHomology Stacks.GroupHomology.Procyclic
   Stacks.GroupHomology.CompletedGroupAlgebra
-  CategoryTheory.FilteredDerived
+  _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 

@@ -42,27 +42,29 @@ divisors of `X` onto those of `Y`.
 * [Stacks Project, Tag 0ENJ](https://stacks.math.columbia.edu/tag/0ENJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Codimension
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The image of the closure of a point under an isomorphism of spaces is the closure of the
 image of that point. -/
 theorem map_closureSingleton_pointsMap_of_iso (e : X ≅ Y) (x : points B S hS X) :
     IrreducibleCloseds.map (pointsMap B S hS X e.hom) (continuous_pointsMap B S hS e.hom)
-        (IrreducibleCloseds.closureSingleton x) =
-      IrreducibleCloseds.closureSingleton (pointsMap B S hS X e.hom x) := by
+        (TopologicalSpace.IrreducibleCloseds.closureSingleton x) =
+      TopologicalSpace.IrreducibleCloseds.closureSingleton (pointsMap B S hS X e.hom x) := by
   refine IrreducibleCloseds.ext ?_
   change closure (pointsMap B S hS X e.hom '' closure {x}) =
     closure {pointsMap B S hS X e.hom x}
@@ -81,8 +83,8 @@ private theorem codimension_map_pointsMap_of_iso (e : X ≅ Y)
 point under the map on points of an isomorphism of algebraic spaces over `S` has the codimension
 of the closure of the point. -/
 theorem codimension_closureSingleton_pointsMap_of_iso (e : X ≅ Y) (x : points B S hS X) :
-    codimension (IrreducibleCloseds.closureSingleton (pointsMap B S hS X e.hom x)) =
-      codimension (IrreducibleCloseds.closureSingleton x) := by
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (pointsMap B S hS X e.hom x)) =
+      codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   rw [← map_closureSingleton_pointsMap_of_iso B S hS e x]
   exact codimension_map_pointsMap_of_iso B S hS e _
 
@@ -92,7 +94,7 @@ end Codimension
 
 section IntegralClosedSubspace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The point set of the image of an integral closed subspace along an isomorphism is the image
@@ -184,7 +186,7 @@ end IntegralClosedSubspace
 
 section PrimeDivisor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The image of a prime divisor along an isomorphism.** For an isomorphism `e : X ≅ Y` of
@@ -329,3 +331,4 @@ end DeltaDimension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

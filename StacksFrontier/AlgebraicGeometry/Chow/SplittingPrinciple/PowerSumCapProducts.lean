@@ -453,7 +453,7 @@ the two families of quotients, then the power-sum operator of the tensor product
 convolution of those of the factors, in every degree. -/
 theorem powerSumShift_lexFamily
     (hquot : ∀ (i : Fin r) (j : Fin s),
-      M (finLexIndex i j) ≅ Scheme.Modules.tensorObj (L i) (N j))
+      M (finLexIndex i j) ≅ AlgebraicGeometry.Scheme.Modules.tensorObj (L i) (N j))
     (hcommLN : ∀ (a : Fin r) (b : Fin s),
       FirstChernCapStepsCommute C p n (L a) (N b) (hfacL a) (hfacN b)) (k : ℕ) :
     powerSumShift C p n M hfacM k
@@ -497,7 +497,7 @@ formal computation the source omits, in every degree and for every pair of ranks
 Stacks.Chow.powerSumRec_lexFamily"]
 theorem powerSumCap_lexFamily
     (hquot : ∀ (i : Fin r) (j : Fin s),
-      M (finLexIndex i j) ≅ Scheme.Modules.tensorObj (L i) (N j))
+      M (finLexIndex i j) ≅ AlgebraicGeometry.Scheme.Modules.tensorObj (L i) (N j))
     (hcommLN : ∀ (a : Fin r) (b : Fin s),
       FirstChernCapStepsCommute C p n (L a) (N b) (hfacL a) (hfacN b))
     (k : ℕ) (α : chowGroup C p n) :

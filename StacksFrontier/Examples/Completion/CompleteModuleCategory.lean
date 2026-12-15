@@ -65,7 +65,7 @@ theorem map_pow_smul_top_le {R : Type u} [CommRing R] {I : Ideal R}
     {M : Type v} {N : Type w} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (f : M →ₗ[R] N) (n : ℕ) :
     Submodule.map f (I ^ n • (⊤ : Submodule R M)) ≤ I ^ n • (⊤ : Submodule R N) :=
-  _root_.map_pow_smul_top_le f (t := 0) (by simp)
+  Stacks.map_pow_smul_top_le f (t := 0) (by simp)
 
 /-- A linear map preserves congruence modulo `Iⁿ • ⊤`. -/
 private theorem map_sModEq_pow_smul_top {R : Type u} [CommRing R] {I : Ideal R}

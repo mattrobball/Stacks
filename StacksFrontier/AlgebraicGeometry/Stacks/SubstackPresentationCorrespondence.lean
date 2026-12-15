@@ -92,15 +92,17 @@ to.
 * [Stacks Project, Tag 044X](https://stacks.math.columbia.edu/tag/044X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section PresentationSubfunctor
 
@@ -122,7 +124,7 @@ instance isHomLift_map_fibredCategoryRestrictHom
     𝒳.val.val.p.IsHomLift t (v.map (fibredCategoryRestrictHom t x)) := by
   have : (fibredCategory B S hS F).val.p.IsHomLift t (fibredCategoryRestrictHom t x) :=
     IsHomLift.of_fac _ t _ rfl rfl (by simp; rfl)
-  exact Functor.isHomLift_map_of_comp_eq v.w t (fibredCategoryRestrictHom t x)
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq v.w t (fibredCategoryRestrictHom t x)
 
 variable {P : ObjectProperty 𝒳.val.val.obj} (hP : ∀ {a b : 𝒳.val.val.obj}, (a ⟶ b) → P b → P a)
   (v : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val.val)
@@ -154,7 +156,7 @@ theorem presentationSubfunctor_preimage {T : BigFppfOver B S hS} (x : F.obj (op 
 an algebraic space, then `AlgebraicGeometry.Stack.presentationSubfunctor` is a `Q`-subspace of
 `F`: its inverse images along sections of `F` are the subfunctors cut out by `P` at objects of
 `𝒳`, which are `Q`-subspaces by `AlgebraicGeometry.Stack.isSubspaceWith_objSubfunctor`. -/
-theorem isSubspaceWith_presentationSubfunctor {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
+theorem isSubspaceWith_presentationSubfunctor {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
     (hPQ : IsSubstackWith Q 𝒳 P) (hF : IsAlgebraicSpace B S hS F) :
     Space.IsSubspaceWith B S hS Q (presentationSubfunctor hP v) := by
   have hQ : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -171,7 +173,7 @@ an object of the 2-fibre product of `v` with the inclusion of the full subcatego
 theorem mem_presentationSubfunctor_iff_exists_twoFibreProduct [P.IsClosedUnderIsomorphisms]
     {T : BigFppfOver B S hS} (x : F.obj (op T)) :
     x ∈ (presentationSubfunctor hP v).obj (op T) ↔
-      ∃ d : TwoFibreProductOver (fibredCategory B S hS F).val.p (fullSubcategoryBased 𝒳 P).p
+      ∃ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS F).val.p (fullSubcategoryBased 𝒳 P).p
           𝒳.val.val.p v.toFunctor (fullSubcategoryBasedInclusion 𝒳 P).toFunctor,
         d.x = ⟨T, Discrete.mk x⟩ := by
   refine ⟨fun hx => ⟨{ base := T
@@ -249,14 +251,14 @@ theorem presentationSubfunctor_preimage_target {P : ObjectProperty 𝒳.val.val.
   ext T r
   obtain ⟨g, hg, -, -⟩ := quotientStackTwoArrow_app G ⟨T.unop, Discrete.mk r⟩
   set ζ := E.map ((pointwiseToQuotientStack G).map g)
-  have hg' : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
+  have hg' : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
       (𝟙 T.unop) g :=
     hg ▸ IsHomLift.map _ g
   have h1 : (quotientStack G).p.IsHomLift (𝟙 T.unop) ((pointwiseToQuotientStack G).map g) :=
-    Functor.isHomLift_map_of_comp_eq (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq
       (𝟙 T.unop) g
   have h2 : 𝒳.val.val.p.IsHomLift (𝟙 T.unop) ζ :=
-    Functor.isHomLift_map_of_comp_eq hE (𝟙 T.unop) ((pointwiseToQuotientStack G).map g)
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hE (𝟙 T.unop) ((pointwiseToQuotientStack G).map g)
   have := 𝒳.val.property.isStronglyCartesian_homLift (𝟙 T.unop) ζ
   have : IsIso ζ := Functor.IsStronglyCartesian.isIso_of_base_isIso 𝒳.val.val.p (𝟙 T.unop) ζ
   change P (E.obj ((pointwiseToQuotientStack G).obj ⟨T.unop, G.target.hom.app T r⟩)) ↔
@@ -320,7 +322,7 @@ arrow `k` of which a morphism `π u ⟶ y` lies (Stacks 044X, part (1)); the inv
 of the subfunctor of `yoneda T` cut out at `y` is then the inverse image of `Z` along `u`, a
 `Q`-subspace, and the property is local on the site, so descent along the covering sieve
 applies. -/
-theorem isSubstackWith_presentationProperty {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
+theorem isSubstackWith_presentationProperty {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
     (hdesc : Space.IsEffectiveDescentAlongCoveringSieve B S hS Q)
     (Z : Subfunctor G.objects.obj) (hZQ : Space.IsSubspaceWith B S hS Q Z)
     (hZ : Z.preimage G.source.hom ≤ Z.preimage G.target.hom) :
@@ -362,7 +364,7 @@ theorem factorsThrough_iff_forall_mem_presentationSubfunctor {P : ObjectProperty
     {𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒴 ⟶ 𝒳) :
     (∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P,
         Nonempty (g.comp (fullSubcategoryBasedInclusion 𝒳 P) ≅ f.hom.hom)) ↔
-      ∀ d : TwoFibreProductOver (fibredCategory B S hS G.objects.obj).val.p 𝒴.val.val.p
+      ∀ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS G.objects.obj).val.p 𝒴.val.val.p
           𝒳.val.val.p (presentationProjection G E hE).toFunctor f.hom.hom.toFunctor,
         d.x.fiber.as ∈
           (presentationSubfunctor hP (presentationProjection G E hE)).obj (op d.x.base) :=
@@ -374,7 +376,7 @@ theorem factorsThrough_iff_forall_mem_presentationSubfunctor {P : ObjectProperty
 /-- **Stacks 0507 at a property `Q` of morphisms of schemes.** If morphisms with `Q` descend
 effectively along covering sieves, then `𝒵 ↦ U ×_𝒳 𝒵` is a bijection from the `Q`-substacks of
 `𝒳` to the `R`-invariant `Q`-subspaces of `U`. -/
-noncomputable def substackWithEquiv {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
+noncomputable def substackWithEquiv {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
     (hdesc : Space.IsEffectiveDescentAlongCoveringSieve B S hS Q) :
     {P : ObjectProperty 𝒳.val.val.obj // IsSubstackWith Q 𝒳 P} ≃
       {Z : Subfunctor G.objects.obj // Space.IsSubspaceWith B S hS Q Z ∧
@@ -401,7 +403,7 @@ noncomputable def substackWithEquiv {Q : MorphismProperty Scheme.{u}} [Q.Respect
 
 /-- The subfunctor attached by `substackWithEquiv` to a substack property `P` is
 `presentationSubfunctor` of `P` along `presentationProjection`. -/
-theorem substackWithEquiv_apply_coe {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
+theorem substackWithEquiv_apply_coe {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
     (hdesc : Space.IsEffectiveDescentAlongCoveringSieve B S hS Q)
     (P : {P : ObjectProperty 𝒳.val.val.obj // IsSubstackWith Q 𝒳 P}) :
     (substackWithEquiv G E hE hdesc P).val =
@@ -436,7 +438,7 @@ is a bijection from the `Q`-substacks `𝒵` of `𝒳` to the `R`-invariant `Q`-
 sending `𝒵` to the image of the projection `U ×_𝒳 𝒵 ⟶ U`; and a 1-morphism `f : 𝒴 ⟶ 𝒳`
 factors through `𝒵` exactly when `𝒴 ×_𝒳 U ⟶ U` factors through `U ×_𝒳 𝒵`, that is, exactly when
 the `U`-component of every object of `𝒴 ×_𝒳 U` lies in the image of `𝒵`. -/
-theorem exists_equiv_substackWith_presentation {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
+theorem exists_equiv_substackWith_presentation {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
     (hdesc : Space.IsEffectiveDescentAlongCoveringSieve B S hS Q) :
     ∃ e : {P : ObjectProperty 𝒳.val.val.obj // IsSubstackWith Q 𝒳 P} ≃
         {Z : Subfunctor Pr.groupoid.objects.obj // Space.IsSubspaceWith B S hS Q Z ∧
@@ -444,7 +446,7 @@ theorem exists_equiv_substackWith_presentation {Q : MorphismProperty Scheme.{u}}
       ∀ P : {P : ObjectProperty 𝒳.val.val.obj // IsSubstackWith Q 𝒳 P},
         (∀ (T : BigFppfOver B S hS) (u : Pr.groupoid.objects.obj.obj (op T)),
           u ∈ (e P).val.obj (op T) ↔
-            ∃ d : TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
+            ∃ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                 (fullSubcategoryBased 𝒳 P.val).p 𝒳.val.val.p
                 (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                   Pr.basedFunctor.w).toFunctor
@@ -453,26 +455,26 @@ theorem exists_equiv_substackWith_presentation {Q : MorphismProperty Scheme.{u}}
         ∀ (𝒴 : AlgebraicStacks.{u, w} B S hS) (f : 𝒴 ⟶ 𝒳),
           ((∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P.val,
               Nonempty (g.comp (fullSubcategoryBasedInclusion 𝒳 P.val) ≅ f.hom.hom)) ↔
-            ∃ g : BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
+            ∃ g : BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
                   (fibredCategory B S hS Pr.groupoid.objects.obj).val.p 𝒴.val.val.p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor) ⥤ᵇ
-                BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
+                BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
                   (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                   (fullSubcategoryBased 𝒳 P.val).p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor
                   (fullSubcategoryBasedInclusion 𝒳 P.val).toFunctor),
-              Nonempty (g.comp (TwoFibreProductOver.fstBased (fullSubcategoryBased 𝒳 P.val).p
+              Nonempty (g.comp (CategoryTheory.TwoFibreProductOver.fstBased (fullSubcategoryBased 𝒳 P.val).p
                   𝒳.val.val.p (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor
                   (fullSubcategoryBasedInclusion 𝒳 P.val).toFunctor) ≅
-                TwoFibreProductOver.fstBased 𝒴.val.val.p 𝒳.val.val.p
+                CategoryTheory.TwoFibreProductOver.fstBased 𝒴.val.val.p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor)) ∧
           ((∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P.val,
               Nonempty (g.comp (fullSubcategoryBasedInclusion 𝒳 P.val) ≅ f.hom.hom)) ↔
-            ∀ d : TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
+            ∀ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                 𝒴.val.val.p 𝒳.val.val.p
                 (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                   Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor,
@@ -509,7 +511,7 @@ theorem exists_equiv_isInvariantLocallyClosed_presentation :
       ∀ P : {P : ObjectProperty 𝒳.val.val.obj // IsLocallyClosedSubstack 𝒳 P},
         (∀ (T : BigFppfOver B S hS) (u : Pr.groupoid.objects.obj.obj (op T)),
           u ∈ (e P).val.obj (op T) ↔
-            ∃ d : TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
+            ∃ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                 (fullSubcategoryBased 𝒳 P.val).p 𝒳.val.val.p
                 (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                   Pr.basedFunctor.w).toFunctor
@@ -518,26 +520,26 @@ theorem exists_equiv_isInvariantLocallyClosed_presentation :
         ∀ (𝒴 : AlgebraicStacks.{u, w} B S hS) (f : 𝒴 ⟶ 𝒳),
           ((∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P.val,
               Nonempty (g.comp (fullSubcategoryBasedInclusion 𝒳 P.val) ≅ f.hom.hom)) ↔
-            ∃ g : BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
+            ∃ g : BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
                   (fibredCategory B S hS Pr.groupoid.objects.obj).val.p 𝒴.val.val.p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor) ⥤ᵇ
-                BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
+                BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
                   (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                   (fullSubcategoryBased 𝒳 P.val).p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor
                   (fullSubcategoryBasedInclusion 𝒳 P.val).toFunctor),
-              Nonempty (g.comp (TwoFibreProductOver.fstBased (fullSubcategoryBased 𝒳 P.val).p
+              Nonempty (g.comp (CategoryTheory.TwoFibreProductOver.fstBased (fullSubcategoryBased 𝒳 P.val).p
                   𝒳.val.val.p (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor
                   (fullSubcategoryBasedInclusion 𝒳 P.val).toFunctor) ≅
-                TwoFibreProductOver.fstBased 𝒴.val.val.p 𝒳.val.val.p
+                CategoryTheory.TwoFibreProductOver.fstBased 𝒴.val.val.p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor)) ∧
           ((∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P.val,
               Nonempty (g.comp (fullSubcategoryBasedInclusion 𝒳 P.val) ≅ f.hom.hom)) ↔
-            ∀ d : TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
+            ∀ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                 𝒴.val.val.p 𝒳.val.val.p
                 (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                   Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor,
@@ -567,7 +569,7 @@ theorem exists_equiv_isInvariantClosed_presentation :
       ∀ P : {P : ObjectProperty 𝒳.val.val.obj // IsClosedSubstack 𝒳 P},
         (∀ (T : BigFppfOver B S hS) (u : Pr.groupoid.objects.obj.obj (op T)),
           u ∈ (e P).val.obj (op T) ↔
-            ∃ d : TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
+            ∃ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                 (fullSubcategoryBased 𝒳 P.val).p 𝒳.val.val.p
                 (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                   Pr.basedFunctor.w).toFunctor
@@ -576,26 +578,26 @@ theorem exists_equiv_isInvariantClosed_presentation :
         ∀ (𝒴 : AlgebraicStacks.{u, w} B S hS) (f : 𝒴 ⟶ 𝒳),
           ((∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P.val,
               Nonempty (g.comp (fullSubcategoryBasedInclusion 𝒳 P.val) ≅ f.hom.hom)) ↔
-            ∃ g : BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
+            ∃ g : BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
                   (fibredCategory B S hS Pr.groupoid.objects.obj).val.p 𝒴.val.val.p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor) ⥤ᵇ
-                BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
+                BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
                   (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                   (fullSubcategoryBased 𝒳 P.val).p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor
                   (fullSubcategoryBasedInclusion 𝒳 P.val).toFunctor),
-              Nonempty (g.comp (TwoFibreProductOver.fstBased (fullSubcategoryBased 𝒳 P.val).p
+              Nonempty (g.comp (CategoryTheory.TwoFibreProductOver.fstBased (fullSubcategoryBased 𝒳 P.val).p
                   𝒳.val.val.p (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor
                   (fullSubcategoryBasedInclusion 𝒳 P.val).toFunctor) ≅
-                TwoFibreProductOver.fstBased 𝒴.val.val.p 𝒳.val.val.p
+                CategoryTheory.TwoFibreProductOver.fstBased 𝒴.val.val.p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor)) ∧
           ((∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P.val,
               Nonempty (g.comp (fullSubcategoryBasedInclusion 𝒳 P.val) ≅ f.hom.hom)) ↔
-            ∀ d : TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
+            ∀ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                 𝒴.val.val.p 𝒳.val.val.p
                 (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                   Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor,
@@ -634,7 +636,7 @@ theorem exists_equiv_isInvariantOpen_presentation :
       ∀ P : OpenSubstack 𝒳,
         (∀ (T : BigFppfOver B S hS) (u : Pr.groupoid.objects.obj.obj (op T)),
           u ∈ (e P).val.obj (op T) ↔
-            ∃ d : TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
+            ∃ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                 (fullSubcategoryBased 𝒳 P.property).p 𝒳.val.val.p
                 (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                   Pr.basedFunctor.w).toFunctor
@@ -643,26 +645,26 @@ theorem exists_equiv_isInvariantOpen_presentation :
         ∀ (𝒴 : AlgebraicStacks.{u, w} B S hS) (f : 𝒴 ⟶ 𝒳),
           ((∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P.property,
               Nonempty (g.comp (fullSubcategoryBasedInclusion 𝒳 P.property) ≅ f.hom.hom)) ↔
-            ∃ g : BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
+            ∃ g : BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
                   (fibredCategory B S hS Pr.groupoid.objects.obj).val.p 𝒴.val.val.p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor) ⥤ᵇ
-                BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
+                BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
                   (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                   (fullSubcategoryBased 𝒳 P.property).p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor
                   (fullSubcategoryBasedInclusion 𝒳 P.property).toFunctor),
-              Nonempty (g.comp (TwoFibreProductOver.fstBased (fullSubcategoryBased 𝒳 P.property).p
+              Nonempty (g.comp (CategoryTheory.TwoFibreProductOver.fstBased (fullSubcategoryBased 𝒳 P.property).p
                   𝒳.val.val.p (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor
                   (fullSubcategoryBasedInclusion 𝒳 P.property).toFunctor) ≅
-                TwoFibreProductOver.fstBased 𝒴.val.val.p 𝒳.val.val.p
+                CategoryTheory.TwoFibreProductOver.fstBased 𝒴.val.val.p 𝒳.val.val.p
                   (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                     Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor)) ∧
           ((∃ g : 𝒴.val.val ⥤ᵇ fullSubcategoryBased 𝒳 P.property,
               Nonempty (g.comp (fullSubcategoryBasedInclusion 𝒳 P.property) ≅ f.hom.hom)) ↔
-            ∀ d : TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
+            ∀ d : CategoryTheory.TwoFibreProductOver (fibredCategory B S hS Pr.groupoid.objects.obj).val.p
                 𝒴.val.val.p 𝒳.val.val.p
                 (presentationProjection Pr.groupoid Pr.basedFunctor.toFunctor
                   Pr.basedFunctor.w).toFunctor f.hom.hom.toFunctor,
@@ -679,3 +681,4 @@ end Correspondence
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

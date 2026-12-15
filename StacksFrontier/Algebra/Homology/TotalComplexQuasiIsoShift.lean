@@ -30,9 +30,10 @@ total complexes with the map on total complexes of the shift, up to the two isom
 shift of a map of cochain complexes is a quasi-isomorphism exactly when the map is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits HomologicalComplex ComplexShape
+open _root_.CategoryTheory Limits _root_.HomologicalComplex ComplexShape
 
 namespace StacksDraft.TotalComplexQuasiIso
 
@@ -73,3 +74,4 @@ lemma quasiIso_total_map_of_lowerBound
 end StacksDraft.TotalComplexQuasiIso
 
 end
+end Stacks

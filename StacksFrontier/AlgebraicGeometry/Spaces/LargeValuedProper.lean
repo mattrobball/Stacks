@@ -80,19 +80,21 @@ use the constituent conditions without a conversion lemma.
 * [Stacks Project, Tag 03ZM](https://stacks.math.columbia.edu/tag/03ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Separated, closed, universally closed and proper morphisms -/
 
 section Defs
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
 
 /-- A morphism of presheaves on the big fppf site of `S` with values in a universe
@@ -102,7 +104,7 @@ This is `AlgebraicGeometry.Space.IsClosedImmersion` with the scheme-valued point
 the morphisms out of `CategoryTheory.uliftYoneda.{w}.obj U`. -/
 abbrev IsClosedImmersionULift (f : F ⟶ G) : Prop :=
   (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f
 
 /-- A morphism of algebraic spaces over `S` with values in a universe `max w u` independent of
@@ -141,7 +143,7 @@ end Defs
 
 section Comparisons
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopologyULift
 
@@ -214,7 +216,7 @@ end Comparisons
 
 section Permanence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
 
 /-- A proper morphism of large-valued algebraic spaces is separated. -/
@@ -239,7 +241,7 @@ end Permanence
 
 section Properties
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being separated, as a property of morphisms in the category of algebraic spaces over `S`
 with values in `Type (max w u)`. -/
@@ -271,7 +273,7 @@ instance separatedPropertyULift_respectsIso :
     (separatedPropertyULift.{w} B S hS).RespectsIso :=
   MorphismProperty.RespectsIso.inverseImage
     ((MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})).diagonal
     (ObjectProperty.ι _)
 
@@ -297,3 +299,4 @@ end Properties
 end AlgebraicGeometry.Space
 
 end
+end Stacks

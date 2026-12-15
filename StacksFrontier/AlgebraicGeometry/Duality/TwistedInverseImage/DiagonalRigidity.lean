@@ -37,7 +37,7 @@ change ([Stacks, Tag 0AAB]) gives `L pr₁^* a(K) ≅ b(Lf^*K)`, and `c ∘ b` i
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -65,9 +65,9 @@ theorem nonempty_twistedInverseImage_congr {X Y : Scheme.{u}} {g g' : X ⟶ Y} (
 `p` compose to the one for `p ∘ Δ = id`. -/
 private theorem nonempty_twistedInverseImage_diagonal_iso_of_iso {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsProper f] [CompactSpace X]
-    [QuasiSeparatedSpace X] [CompactSpace ↑(pullback f f)] [QuasiSeparatedSpace ↑(pullback f f)]
-    (p : pullback f f ⟶ X) (hp : pullback.diagonal f ≫ p = 𝟙 X) [IsProper p]
-    (K : quasiCoherentDerivedCategory Y) (M : quasiCoherentDerivedCategory (pullback f f))
+    [QuasiSeparatedSpace X] [CompactSpace ↑(Limits.pullback f f)] [QuasiSeparatedSpace ↑(Limits.pullback f f)]
+    (p : Limits.pullback f f ⟶ X) (hp : pullback.diagonal f ≫ p = 𝟙 X) [IsProper p]
+    (K : quasiCoherentDerivedCategory Y) (M : quasiCoherentDerivedCategory (Limits.pullback f f))
     (e : M ≅ (twistedInverseImage p
       (isQuasicoherent_homology_derivedPushforward_of_qcqs p)).obj
         ((quasiCoherentDerivedPullback' f).obj K)) :

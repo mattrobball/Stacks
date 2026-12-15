@@ -60,7 +60,7 @@ fraction of `A_f`-degree `n` both sit in nonnegative degrees however negative `n
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)
 open Stacks.AlgebraicGeometry.ProjChartGradedDivision (intValue intChartSection
   intChartSectionOf intChartSectionOf_mul_pow intChartSection_mk intDivTop_congr_sections

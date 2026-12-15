@@ -42,15 +42,17 @@ from `U`, with strict transform `f' : X' ⟶ Y'` of `f` flat and of finite prese
 * [Stacks Project, Tag 0BUI](https://stacks.math.columbia.edu/tag/0BUI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The blowup is an isomorphism over every open disjoint from its centre. -/
 theorem isIso_blowUpToBase_morphismRestrict (ℐ : Y.IdealSheafData) {U : Y.Opens}
@@ -66,20 +68,20 @@ theorem dense_preimage_blowUpToBase (ℐ : Y.IdealSheafData) {U : Y.Opens} (hU :
   have hD : Stacks.Divisors.IsEffectiveCartierDivisor D :=
     Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal ℐ
   have hO : Dense (D.support.compl : Set (blowUp ℐ)) := by
-    have : IsAffineHom (Scheme.Opens.ι D.support.compl) :=
+    have : AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Scheme.Opens.ι D.support.compl) :=
       Stacks.Divisors.isAffineHom_compl_of_isEffectiveCartierDivisor D hD
-    have : IsSchemeTheoreticallyDominant (Scheme.Opens.ι D.support.compl) :=
+    have : AlgebraicGeometry.IsSchemeTheoreticallyDominant (AlgebraicGeometry.Scheme.Opens.ι D.support.compl) :=
       (Scheme.Opens.isSchemeTheoreticallyDense_iff_isSchemeTheoreticallyDominant
         D.support.compl).mp
         (Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor D hD)
-    have hdense := (Scheme.Opens.ι D.support.compl).denseRange
-    rwa [DenseRange, Scheme.Opens.range_ι] at hdense
+    have hdense := (AlgebraicGeometry.Scheme.Opens.ι D.support.compl).denseRange
+    rwa [DenseRange, AlgebraicGeometry.Scheme.Opens.range_ι] at hdense
   let V : Y.Opens := ⟨ℐ.supportᶜ, ℐ.support.isClosed.isOpen_compl⟩
   have : IsIso (b ∣_ V) := isIso_blowUp_restrict_compl_support ℐ
   have hOV : (D.support.compl : Set (blowUp ℐ)) = b ⁻¹' (V : Set Y) := by
     ext y
     change y ∉ ((ℐ.comap b).support : Set _) ↔ _
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     rfl
   rw [dense_iff_inter_open]
   intro G hG ⟨x₀, hx₀⟩
@@ -90,11 +92,11 @@ theorem dense_preimage_blowUpToBase (ℐ : Y.IdealSheafData) {U : Y.Opens} (hU :
   have hG' : IsOpen (V.ι.base '' (e '' G')) :=
     V.ι.isOpenEmbedding.isOpenMap _ (e.isOpenMap _ (hG.preimage continuous_subtypeVal))
   obtain ⟨y, hyG, hyU⟩ := hU.inter_open_nonempty _ hG'
-    ⟨b x, ⟨b x, hxV⟩, ⟨⟨x, hxV⟩, hxG, Subtype.ext (morphismRestrict_base_coe b V ⟨x, hxV⟩)⟩, rfl⟩
+    ⟨b x, ⟨b x, hxV⟩, ⟨⟨x, hxV⟩, hxG, Subtype.ext (AlgebraicGeometry.morphismRestrict_base_coe b V ⟨x, hxV⟩)⟩, rfl⟩
   obtain ⟨_, ⟨w, hwG, rfl⟩, rfl⟩ := hyG
   refine ⟨w.val, hwG, ?_⟩
   change b w.val ∈ (U : Set Y)
-  have : V.ι.base (e w) = b w.val := morphismRestrict_base_coe b V w
+  have : V.ι.base (e w) = b w.val := AlgebraicGeometry.morphismRestrict_base_coe b V w
   rwa [← this]
 
 /-- **Over the inverse image of an open disjoint from the centre, the strict transform is the
@@ -116,7 +118,7 @@ theorem isPullback_strictTransformToBlowUp_morphismRestrict (f : X ⟶ Y) (ℐ :
       (preimage_le_exceptionalComplement f ℐ h)
   have hcomp : strictTransformToBlowUp f ℐ ∣_ (b ⁻¹ᵁ U) =
       (i₁ ∣_ (fW ⁻¹ᵁ (b ⁻¹ᵁ U))) ≫ (fW ∣_ (b ⁻¹ᵁ U)) :=
-    morphismRestrict_comp i₁ fW (b ⁻¹ᵁ U)
+    AlgebraicGeometry.morphismRestrict_comp i₁ fW (b ⁻¹ᵁ U)
   have s : IsPullback (i₁ ∣_ (fW ⁻¹ᵁ (b ⁻¹ᵁ U))) (strictTransformToBlowUp f ℐ ∣_ (b ⁻¹ᵁ U))
       (fW ∣_ (b ⁻¹ᵁ U)) (𝟙 _) :=
     IsPullback.of_horiz_isIso ⟨by rw [hcomp, Category.comp_id]⟩
@@ -126,35 +128,35 @@ theorem isPullback_strictTransformToBlowUp_morphismRestrict (f : X ⟶ Y) (ℐ :
 
 /-- **`f_*𝒪 = 𝒪` over an open disjoint from the centre passes to the strict transform over its
 inverse image.** -/
-theorem isIso_c_strictTransformToBlowUp_morphismRestrict (f : X ⟶ Y) [QuasiCompact f]
-    [QuasiSeparated f] (ℐ : Y.IdealSheafData) {U : Y.Opens}
+theorem isIso_c_strictTransformToBlowUp_morphismRestrict (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (ℐ : Y.IdealSheafData) {U : Y.Opens}
     (h : Disjoint (U : Set Y) (ℐ.support : Set Y)) (hU : IsIso (f ∣_ U).c) :
     IsIso (strictTransformToBlowUp f ℐ ∣_ (blowUpToBase ℐ ⁻¹ᵁ U)).c := by
   obtain ⟨t, sq⟩ := isPullback_strictTransformToBlowUp_morphismRestrict f ℐ h
   have := isIso_blowUpToBase_morphismRestrict ℐ h
   have : IsIso ((blowUpToBase ℐ).resLE U (blowUpToBase ℐ ⁻¹ᵁ U) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     infer_instance
   exact Stacks.AlgebraicGeometry.isIso_c_of_isPullback_of_flat sq hU
 
 /-- The strict transform of a proper morphism along a blowup is proper. -/
-private theorem isProper_strictTransformToBlowUp (f : X ⟶ Y) [IsProper f]
-    (ℐ : Y.IdealSheafData) : IsProper (strictTransformToBlowUp f ℐ) := by
-  change IsProper ((Stacks.StrictTransform.ideal f (blowUpToBase ℐ)
+private theorem isProper_strictTransformToBlowUp (f : X ⟶ Y) [AlgebraicGeometry.IsProper f]
+    (ℐ : Y.IdealSheafData) : AlgebraicGeometry.IsProper (strictTransformToBlowUp f ℐ) := by
+  change AlgebraicGeometry.IsProper ((Stacks.StrictTransform.ideal f (blowUpToBase ℐ)
     (exceptionalIdeal ℐ)).subschemeι ≫ pullback.snd f (blowUpToBase ℐ))
   infer_instance
 
 /-- **The strict transform of a surjective proper morphism along a blowup in a centre disjoint
 from a dense open is surjective.** -/
-theorem surjective_strictTransformToBlowUp (f : X ⟶ Y) [IsProper f] [Surjective f]
+theorem surjective_strictTransformToBlowUp (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f]
     (ℐ : Y.IdealSheafData) {U : Y.Opens} (hU : Dense (U : Set Y))
     (h : Disjoint (U : Set Y) (ℐ.support : Set Y)) :
-    Surjective (strictTransformToBlowUp f ℐ) := by
+    AlgebraicGeometry.Surjective (strictTransformToBlowUp f ℐ) := by
   obtain ⟨t, sq⟩ := isPullback_strictTransformToBlowUp_morphismRestrict f ℐ h
-  have : Surjective (f ∣_ U) :=
-    MorphismProperty.of_isPullback (P := @Surjective) (isPullback_morphismRestrict f U).flip ‹_›
-  have hsurj : Surjective (strictTransformToBlowUp f ℐ ∣_ (blowUpToBase ℐ ⁻¹ᵁ U)) :=
-    MorphismProperty.of_isPullback (P := @Surjective) sq ‹_›
+  have : AlgebraicGeometry.Surjective (f ∣_ U) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) (AlgebraicGeometry.isPullback_morphismRestrict f U).flip ‹_›
+  have hsurj : AlgebraicGeometry.Surjective (strictTransformToBlowUp f ℐ ∣_ (blowUpToBase ℐ ⁻¹ᵁ U)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) sq ‹_›
   have := isProper_strictTransformToBlowUp f ℐ
   have hclosed : IsClosed (Set.range (strictTransformToBlowUp f ℐ)) :=
     (strictTransformToBlowUp f ℐ).isClosedMap.isClosed_range
@@ -162,35 +164,35 @@ theorem surjective_strictTransformToBlowUp (f : X ⟶ Y) [IsProper f] [Surjectiv
       Set.range (strictTransformToBlowUp f ℐ) := by
     intro y hy
     obtain ⟨x, hx⟩ := hsurj.surj ⟨y, hy⟩
-    exact ⟨x.val, (morphismRestrict_base_coe _ _ x).symm.trans (congrArg Subtype.val hx)⟩
+    exact ⟨x.val, (AlgebraicGeometry.morphismRestrict_base_coe _ _ x).symm.trans (congrArg Subtype.val hx)⟩
   exact ⟨fun y ↦ closure_minimal hsub hclosed (dense_preimage_blowUpToBase ℐ hU y)⟩
 
 /-- **The strict transform of a proper morphism with geometrically connected fibres, if flat and
 of finite presentation, has geometrically connected fibres** (Stacks Tag 0BUI): the number of
 geometric connected components of its fibres is lower semicontinuous and is one over the dense
 open over which the strict transform is the base change. -/
-theorem geometricallyConnected_strictTransformToBlowUp (f : X ⟶ Y) [IsProper f]
-    [GeometricallyConnected f] (ℐ : Y.IdealSheafData) {U : Y.Opens} (hU : Dense (U : Set Y))
-    (h : Disjoint (U : Set Y) (ℐ.support : Set Y)) [Flat (strictTransformToBlowUp f ℐ)]
-    [LocallyOfFinitePresentation (strictTransformToBlowUp f ℐ)] :
-    GeometricallyConnected (strictTransformToBlowUp f ℐ) := by
+theorem geometricallyConnected_strictTransformToBlowUp (f : X ⟶ Y) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.GeometricallyConnected f] (ℐ : Y.IdealSheafData) {U : Y.Opens} (hU : Dense (U : Set Y))
+    (h : Disjoint (U : Set Y) (ℐ.support : Set Y)) [AlgebraicGeometry.Flat (strictTransformToBlowUp f ℐ)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (strictTransformToBlowUp f ℐ)] :
+    AlgebraicGeometry.GeometricallyConnected (strictTransformToBlowUp f ℐ) := by
   let f' := strictTransformToBlowUp f ℐ
   let b := blowUpToBase ℐ
-  have : IsProper f' := isProper_strictTransformToBlowUp f ℐ
-  have hsurj : Surjective f' := surjective_strictTransformToBlowUp f ℐ hU h
+  have : AlgebraicGeometry.IsProper f' := isProper_strictTransformToBlowUp f ℐ
+  have hsurj : AlgebraicGeometry.Surjective f' := surjective_strictTransformToBlowUp f ℐ hU h
   obtain ⟨t, sq⟩ := isPullback_strictTransformToBlowUp_morphismRestrict f ℐ h
   have hf1 : ∀ y : Y, numGeometricConnectedComponents f y = 1 := fun y ↦
     (geometricallyConnected_iff_numGeometricConnectedComponents_eq_one f y).mp
-      ((GeometricallyConnected.iff_geometricallyConnected_fiber f).mp ‹_› y)
+      ((AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber f).mp ‹_› y)
   have hU1 : ∀ y ∈ ((b ⁻¹ᵁ U : (blowUp ℐ).Opens) : Set (blowUp ℐ)),
       numGeometricConnectedComponents f' y = 1 := by
     intro y hy
     have e1 := numGeometricConnectedComponents_eq_of_isPullback (f ∣_ U) (f' ∣_ (b ⁻¹ᵁ U)) t
       (b.resLE U (b ⁻¹ᵁ U) le_rfl) sq
     have e2 := numGeometricConnectedComponents_eq_of_isPullback f' (f' ∣_ (b ⁻¹ᵁ U))
-      (f' ⁻¹ᵁ (b ⁻¹ᵁ U)).ι (b ⁻¹ᵁ U).ι (isPullback_morphismRestrict f' (b ⁻¹ᵁ U)).flip
+      (f' ⁻¹ᵁ (b ⁻¹ᵁ U)).ι (b ⁻¹ᵁ U).ι (AlgebraicGeometry.isPullback_morphismRestrict f' (b ⁻¹ᵁ U)).flip
     have e3 := numGeometricConnectedComponents_eq_of_isPullback f (f ∣_ U) (f ⁻¹ᵁ U).ι U.ι
-      (isPullback_morphismRestrict f U).flip
+      (AlgebraicGeometry.isPullback_morphismRestrict f U).flip
     let y' : (b ⁻¹ᵁ U : (blowUp ℐ).Opens).toScheme := ⟨y, hy⟩
     calc numGeometricConnectedComponents f' y
         = numGeometricConnectedComponents f' ((b ⁻¹ᵁ U).ι y') := rfl
@@ -202,7 +204,7 @@ theorem geometricallyConnected_strictTransformToBlowUp (f : X ⟶ Y) [IsProper f
       _ = 1 := hf1 _
   have hopen := lowerSemicontinuous_iff_isOpen_preimage.mp
     (lowerSemicontinuous_numGeometricConnectedComponents f') 1
-  refine (GeometricallyConnected.iff_geometricallyConnected_fiber f').mpr fun y ↦
+  refine (AlgebraicGeometry.GeometricallyConnected.iff_geometricallyConnected_fiber f').mpr fun y ↦
     (geometricallyConnected_iff_numGeometricConnectedComponents_eq_one f' y).mpr ?_
   have hle : numGeometricConnectedComponents f' y ≤ 1 := by
     by_contra hlt
@@ -215,9 +217,9 @@ theorem geometricallyConnected_strictTransformToBlowUp (f : X ⟶ Y) [IsProper f
     let k := (blowUp ℐ).residueField (f' x)
     let K := SeparableClosure k
     have hpt : f'.fiberToSpecResidueField (f' x) (f'.asFiber x) =
-        Spec.map (CommRingCat.ofHom (algebraMap k K)) (IsLocalRing.closedPoint K) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) (IsLocalRing.closedPoint K) :=
       Subsingleton.elim _ _
-    obtain ⟨z, -, -⟩ := Scheme.Pullback.exists_preimage_pullback _ _ hpt
+    obtain ⟨z, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback _ _ hpt
     have : Nonempty (_root_.ConnectedComponents (geometricFiber f' (f' x) K)) :=
       ⟨ConnectedComponents.mk z⟩
     intro h0
@@ -227,3 +229,4 @@ theorem geometricallyConnected_strictTransformToBlowUp (f : X ⟶ Y) [IsProper f
 end AlgebraicGeometry
 
 end
+end Stacks

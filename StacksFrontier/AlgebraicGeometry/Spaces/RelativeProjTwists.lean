@@ -216,9 +216,10 @@ the descent datum is to be built from.
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -364,7 +365,7 @@ functor direction, so it is carried as a binder. -/
 def IsEffectiveEtaleDescent : Prop :=
   ∀ N : GroupoidScheme.QuasicoherentModule d.projGroupoid,
     ∃ M : Modules.{u, u} B S hS d.relativeProj d.isAlgebraicSpace_relativeProj,
-      M.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite M) ∧
       Nonempty (N.module ≅
         (Scheme.Modules.pullback (eqToHom d.projGroupoid_objects_left)).obj
           (restrictToChartScheme B S hS d.relativeProj
@@ -377,3 +378,4 @@ end RelativeProjSheafGlueingData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

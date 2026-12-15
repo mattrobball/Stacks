@@ -74,9 +74,10 @@ budget, because every unification unfolds the scheme vocabulary.
 * [Stacks Project, Tag 08DP](https://stacks.math.columbia.edu/tag/08DP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open Stacks.Cohomology Stacks.Cohomology.ClosedSupportPerfect
 open Stacks.Cohomology.PushforwardRestriction (extensionByZeroToDerivedPushforward
   cohomologySupportedOn_jShriek)
@@ -98,8 +99,8 @@ theorem Functor.mapHomologicalComplexHomologyIso_naturality
     (η : F ⟶ G) {ι : Type*} (c : ComplexShape ι) (n : ι) (K : HomologicalComplex C c) :
     (HomologicalComplex.homologyFunctor D c n).map
         ((NatTrans.mapHomologicalComplex η c).app K) ≫
-      (G.mapHomologicalComplexHomologyIso c n).hom.app K =
-    (F.mapHomologicalComplexHomologyIso c n).hom.app K ≫
+      ((mapHomologicalComplexHomologyIso G c n)).hom.app K =
+    ((mapHomologicalComplexHomologyIso F c n)).hom.app K ≫
       η.app ((HomologicalComplex.homologyFunctor C c n).obj K) := by
   let S := (HomologicalComplex.shortComplexFunctor C c n).obj K
   change ShortComplex.homologyMap (S.mapNatTrans η) ≫ (S.mapHomologyIso G).hom =
@@ -118,16 +119,16 @@ theorem NatTrans.mapDerivedCategory_homology
     [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     (η : F ⟶ G) (n : ℤ) (E : DerivedCategory C) :
     (DerivedCategory.homologyFunctor D n).map ((NatTrans.mapDerivedCategory η).app E) ≫
-        (G.mapDerivedCategoryHomologyIso n).hom.app E =
-      (F.mapDerivedCategoryHomologyIso n).hom.app E ≫
+        ((Functor.mapDerivedCategoryHomologyIso G n)).hom.app E =
+      ((Functor.mapDerivedCategoryHomologyIso F n)).hom.app E ≫
         η.app ((DerivedCategory.homologyFunctor C n).obj E) := by
   let HC := DerivedCategory.homologyFunctor C n
   let HD := DerivedCategory.homologyFunctor D n
   let τ₁ : F.mapDerivedCategory ⋙ HD ⟶ HC ⋙ G :=
     Functor.whiskerRight (NatTrans.mapDerivedCategory η) HD ≫
-      (G.mapDerivedCategoryHomologyIso n).hom
+      ((Functor.mapDerivedCategoryHomologyIso G n)).hom
   let τ₂ : F.mapDerivedCategory ⋙ HD ⟶ HC ⋙ G :=
-    (F.mapDerivedCategoryHomologyIso n).hom ≫ Functor.whiskerLeft HC η
+    ((Functor.mapDerivedCategoryHomologyIso F n)).hom ≫ Functor.whiskerLeft HC η
   have hτ : τ₁ = τ₂ := by
     apply Localization.natTrans_ext (DerivedCategory.Q (C := C))
       (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
@@ -135,8 +136,8 @@ theorem NatTrans.mapDerivedCategory_homology
     simp only [Functor.comp_obj, NatTrans.mapDerivedCategory_app_Q_obj,
       Functor.mapDerivedCategoryHomologyIso, Functor.mapDerivedCategoryHomologyIsoAux,
       Localization.liftNatIso_hom, Iso.trans_hom, Functor.isoWhiskerLeft_hom,
-      Functor.isoWhiskerRight_hom, Iso.symm_hom, comp_app, Functor.whiskerRight_app,
-      Localization.liftNatTrans_app, Localization.Lifting.compLeft_iso, id_app,
+      Functor.isoWhiskerRight_hom, Iso.symm_hom, NatTrans.comp_app, Functor.whiskerRight_app,
+      Localization.liftNatTrans_app, Localization.Lifting.compLeft_iso, NatTrans.id_app,
       Iso.refl_inv, Category.comp_id, Category.id_comp, Functor.map_comp,
       Localization.Lifting.compRight_iso, Functor.associator_hom_app, Functor.whiskerLeft_app,
       Category.assoc, τ₁, τ₂]
@@ -149,31 +150,31 @@ theorem NatTrans.mapDerivedCategory_homology
     dsimp only [HC, HD]
     rw [← Functor.map_comp_assoc (DerivedCategory.homologyFunctor D n)
       (G.mapDerivedCategoryFactors.inv.app K) (G.mapDerivedCategoryFactors.hom.app K),
-      Iso.inv_hom_id_app, Functor.map_id, Category.id_comp,
+      Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.id_comp,
       cancel_epi ((DerivedCategory.homologyFunctor D n).map
         (F.mapDerivedCategoryFactors.hom.app K)),
       DerivedCategory.homologyFunctorFactors_hom_naturality_assoc
         ((NatTrans.mapHomologicalComplex η (ComplexShape.up ℤ)).app K) n
-        ((G.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+        (((Functor.mapHomologicalComplexHomologyIso G (ComplexShape.up ℤ) n)).hom.app K ≫
           G.map ((DerivedCategory.homologyFunctorFactors C n).inv.app K)),
       cancel_epi ((DerivedCategory.homologyFunctorFactors D n).hom.app
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))]
     calc
       (HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) n).map
           ((NatTrans.mapHomologicalComplex η (ComplexShape.up ℤ)).app K) ≫
-        (G.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+        ((Functor.mapHomologicalComplexHomologyIso G (ComplexShape.up ℤ) n)).hom.app K ≫
         G.map ((DerivedCategory.homologyFunctorFactors C n).inv.app K) =
-          ((F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+          (((Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K ≫
             η.app ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) n).obj K)) ≫
             G.map ((DerivedCategory.homologyFunctorFactors C n).inv.app K) := by
               rw [← Category.assoc,
                 Functor.mapHomologicalComplexHomologyIso_naturality η (ComplexShape.up ℤ) n K]
-      _ = (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+      _ = ((Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K ≫
           F.map ((DerivedCategory.homologyFunctorFactors C n).inv.app K) ≫
           η.app ((DerivedCategory.homologyFunctor C n).obj (DerivedCategory.Q.obj K)) := by
             rw [Category.assoc]
             simpa only [Functor.comp_obj] using
-              (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫=
+              ((Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K ≫=
                 (η.naturality ((DerivedCategory.homologyFunctorFactors C n).inv.app K)).symm
   simpa [τ₁, τ₂] using NatTrans.congr_app hτ E
 
@@ -188,7 +189,7 @@ theorem Functor.epi_homologyFunctor_map_mapDerivedCategory_map_iff
     Epi ((DerivedCategory.homologyFunctor D n).map (F.mapDerivedCategory.map f)) ↔
       Epi (F.map ((DerivedCategory.homologyFunctor C n).map f)) :=
   Stacks.PseudoCoherence.DerivedCharacterization.epi_map_iff_of_natIso
-    (F.mapDerivedCategoryHomologyIso n) f
+    ((mapDerivedCategoryHomologyIso F n)) f
 
 /-- An exact functor carries a cohomology isomorphism of derived objects to one: the direction
 of `CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff` that is used
@@ -199,7 +200,7 @@ theorem Functor.isIso_homologyFunctor_map_mapDerivedCategory_map
     {K L : DerivedCategory C} (f : K ⟶ L) (n : ℤ)
     (hf : IsIso ((DerivedCategory.homologyFunctor C n).map f)) :
     IsIso ((DerivedCategory.homologyFunctor D n).map (F.mapDerivedCategory.map f)) :=
-  (F.isIso_homologyFunctor_map_mapDerivedCategory_map_iff f n).mpr inferInstance
+  ((isIso_homologyFunctor_map_mapDerivedCategory_map_iff F f n)).mpr inferInstance
 
 /-- An exact functor carries a cohomology epimorphism of derived objects to one: the transport
 direction of `CategoryTheory.Functor.epi_homologyFunctor_map_mapDerivedCategory_map_iff`. -/
@@ -209,7 +210,7 @@ theorem Functor.epi_homologyFunctor_map_mapDerivedCategory_map
     {K L : DerivedCategory C} (f : K ⟶ L) (n : ℤ)
     (hf : Epi ((DerivedCategory.homologyFunctor C n).map f)) :
     Epi ((DerivedCategory.homologyFunctor D n).map (F.mapDerivedCategory.map f)) :=
-  (F.epi_homologyFunctor_map_mapDerivedCategory_map_iff f n).mpr inferInstance
+  ((epi_homologyFunctor_map_mapDerivedCategory_map_iff F f n)).mpr inferInstance
 
 variable (G : C ⥤ D) (F : D ⥤ C)
 
@@ -239,10 +240,10 @@ theorem isIso_homologyFunctor_map_mapDerivedCategoryCompToId
       ((NatTrans.mapDerivedCategory η).app K)) := by
     have : IsIso ((DerivedCategory.homologyFunctor C n).map
         ((NatTrans.mapDerivedCategory η).app K) ≫
-        ((𝟭 C).mapDerivedCategoryHomologyIso n).hom.app K) := by
+        ((Functor.mapDerivedCategoryHomologyIso (𝟭 C) n)).hom.app K) := by
       rw [NatTrans.mapDerivedCategory_homology η n K]
       infer_instance
-    exact IsIso.of_isIso_comp_right _ (((𝟭 C).mapDerivedCategoryHomologyIso n).hom.app K)
+    exact IsIso.of_isIso_comp_right _ (((Functor.mapDerivedCategoryHomologyIso (𝟭 C) n)).hom.app K)
   change IsIso ((DerivedCategory.homologyFunctor C n).map
     ((Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso G F).inv.app K ≫
       (NatTrans.mapDerivedCategory η).app K ≫ (Functor.mapDerivedCategoryIdIso C).hom.app K))
@@ -301,7 +302,7 @@ theorem hasPerfectApproximation_of_open
     let R := (Stacks.Injectives.exists_functorial_quasiIso_isKInjective C).some
     ⟨R.functor.obj K, R.inclusion.app K, R.isKInjective K, R.quasiIso K⟩
   have : J.HasPointwiseRightDerivedFunctor W :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1} J hC).1
   let Rj := J.totalRightDerived (DerivedCategory.Qh (C := C)) W
   let αj := J.totalRightDerivedUnit (DerivedCategory.Qh (C := C)) W
@@ -336,13 +337,13 @@ theorem hasPerfectApproximation_of_open
       𝟭 (SheafOfModules.{u} O) := (ExtensionByZeroModules.jShriekAdjunction U O).counit
   let β : ((ExtensionByZeroModules.jStar U O).mapDerivedCategory ⋙
       (ExtensionByZeroModules.jShriek U O).mapDerivedCategory).obj E' ⟶ E' :=
-    (NatTrans.mapDerivedCategoryCompToId (ExtensionByZeroModules.jStar U O)
+    (CategoryTheory.NatTrans.mapDerivedCategoryCompToId (ExtensionByZeroModules.jStar U O)
       (ExtensionByZeroModules.jShriek U O) η).app E'
   let γ : (ExtensionByZeroModules.jShriek U O).mapDerivedCategory.obj P' ⟶ E' :=
     (ExtensionByZeroModules.jShriek U O).mapDerivedCategory.map α' ≫ β
   have hβIso : ∀ n : ℤ, m ≤ n →
       IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} O) n).map β) := fun n hn =>
-    isIso_homologyFunctor_map_mapDerivedCategoryCompToId
+    CategoryTheory.isIso_homologyFunctor_map_mapDerivedCategoryCompToId
       (ExtensionByZeroModules.jStar U O) (ExtensionByZeroModules.jShriek U O) η n E'
       (ExtensionByZeroModules.counit_isIso_of_stalk_isZero U O _
         fun x hxU => hSupport n hn x fun hx => hxU (hTU hx))
@@ -354,13 +355,13 @@ theorem hasPerfectApproximation_of_open
   have hγIso : ∀ n : ℤ, m < n →
       IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u} O) n).map γ) := by
     intro n hn
-    have := Functor.isIso_homologyFunctor_map_mapDerivedCategory_map
+    have := CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map
       (ExtensionByZeroModules.jShriek U O) α' n (hαiso n hn)
     have := hβIso n hn.le
     rw [hγ]
     infer_instance
   have hγEpi : Epi ((DerivedCategory.homologyFunctor (SheafOfModules.{u} O) m).map γ) := by
-    have := Functor.epi_homologyFunctor_map_mapDerivedCategory_map
+    have := CategoryTheory.Functor.epi_homologyFunctor_map_mapDerivedCategory_map
       (ExtensionByZeroModules.jShriek U O) α' m hαepi
     have := hβIso m le_rfl
     rw [hγ]
@@ -371,3 +372,4 @@ theorem hasPerfectApproximation_of_open
 end AlgebraicGeometry
 
 end
+end Stacks

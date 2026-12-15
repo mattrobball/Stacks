@@ -70,9 +70,10 @@ properness of the support across the thickening.
 * [Stacks Project, Tag 07RT](https://stacks.math.columbia.edu/tag/07RT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -253,7 +254,7 @@ variable {c₁ c₂ c₃ c' θV θA θT θC}
 
 /-- The `EU`-image of the comparison `c'` is the comparison `c₁⁻¹ ≫ c₂ ≫ c₃` conjugated by `θ`. -/
 private theorem map_comparison_eq_of_transportCoherent
-    (hcoh : Functor.TransportCoherent c₁ c₂ c₃ c' θV θA θT θC) (K : 𝒱') :
+    (hcoh : CategoryTheory.Functor.TransportCoherent c₁ c₂ c₃ c' θV θA θT θC) (K : 𝒱') :
     EU.map (c'.hom.app K) = θT.hom.app (qV.obj K) ≫ pT.map (θV.inv.app K) ≫
       (c₁.inv.app K ≫ c₂.hom.app K ≫ c₃.hom.app K) ≫ pC.map (θA.hom.app K) ≫
         θC.inv.app (qA.obj K) := by
@@ -297,10 +298,10 @@ theorem CategoryTheory.Functor.hom_glue_of_transport
     apply hEU.map_injective
     rw [Functor.map_comp, Functor.map_comp, hcK, hcK, nT, nC, hY, hZ]
     simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Functor.map_comp,
-      ← Functor.map_comp_assoc pT (θV.hom.app N), Iso.hom_inv_id_app, Functor.map_id,
+      ← Functor.map_comp_assoc pT (θV.hom.app N), Iso.hom_inv_id_app, CategoryTheory.Functor.map_id,
       Category.id_comp]
     rw [reassoc_of% hm]
-    simp only [← Functor.map_comp_assoc pC (θA.hom.app M), Iso.hom_inv_id_app, Functor.map_id,
+    simp only [← Functor.map_comp_assoc pC (θA.hom.app M), Iso.hom_inv_id_app, CategoryTheory.Functor.map_id,
       Category.id_comp]
   obtain ⟨φ, ⟨h₁, h₂⟩, hu⟩ := hglue ψY ψZ hcompat
   refine ⟨φ, ⟨?_, ?_⟩, fun φ' ⟨h₁', h₂'⟩ => hu φ' ⟨hEV.map_injective ?_, hEA.map_injective ?_⟩⟩
@@ -336,15 +337,16 @@ theorem CategoryTheory.Functor.obj_glue_of_transport
   rw [reassoc_of% eT, reassoc_of% eC] at h'
   simp only [Functor.map_comp, Category.assoc, Iso.inv_hom_id_app_assoc] at h' ⊢
   rw [← Functor.map_comp_assoc pT (θV.hom.app G) (θV.inv.app G), Iso.hom_inv_id_app,
-    Functor.map_id, Category.id_comp, ← Functor.map_comp pC (εA.inv) (εA.hom),
-    Iso.inv_hom_id, Functor.map_id, Category.comp_id] at h'
+    CategoryTheory.Functor.map_id, Category.id_comp, ← Functor.map_comp pC (εA.inv) (εA.hom),
+    Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id] at h'
   exact h'
 
 end TripleTransport
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The base maps: `B(Y') = B(Y) ×_{B(Z)} B(Z')` -/
 
@@ -473,7 +475,7 @@ theorem compComparison_square_comp {TX TY TX' TY' TY'' : SchemesOver D.Y} (α : 
         (D.relativeMapComparison hw).hom.app ((modulePullback B S hS (D.relativeMap μ)).obj K) ≫
           (D.compComparison β δ).hom.app ((modulePullback B S hS (D.relativeMap μ)).obj K) ≫
             (modulePullback B S hS (D.relativeMap β)).map ((D.compComparison δ μ).inv.app K) :=
-  Functor.comparison_square_comp (D.compComparison α γ) (D.compComparison β δ)
+  CategoryTheory.Functor.comparison_square_comp (D.compComparison α γ) (D.compComparison β δ)
     (D.compComparison γ μ) (D.compComparison δ μ) (D.compComparison (α ≫ γ) μ)
     (D.compComparison α (γ ≫ μ)) (D.compComparison (β ≫ δ) μ) (D.compComparison β (δ ≫ μ))
     (D.relativeMapComparison hw) (D.relativeMapComparison hw')
@@ -504,7 +506,7 @@ immersion, hence universally closed, so the image is proper over `T'` (Stacks 0C
 theorem properSupport_of_thickening {T T' : SchemesOver D.Y} (γ : T ⟶ T')
     (hγ : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map γ.left))
     (G : Modules.{u, u} B S hS (D.space T').obj
-        (D.space T').property) (hqc : G.IsQuasicoherentOnSite)
+        (D.space T').property) (hqc : (SheafOfModules.IsQuasicoherentOnSite G))
     (hft : SheafOfModules.IsFiniteTypeOnSite G)
     (h : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
       (hU : IsClosed (D.support T ((modulePullback B S hS (D.relativeMap γ)).obj G))),
@@ -573,7 +575,7 @@ variable (D : CoherentSituation B S hS)
 /-- Two morphisms of `Coh_{X/Y}` given by their components are equal once their base maps are and
 their module comparisons agree through the identification of the inverse images along the two
 equal base maps. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.mk_eq_mk {A A' : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.mk_eq_mk {A A' : CoherentObject D}
     {b b' : A.T ⟶ A'.T} (hb : b = b')
     {f : (modulePullback B S hS (D.relativeMap b)).obj A'.F ⟶ A.F}
     {f' : (modulePullback B S hS (D.relativeMap b')).obj A'.F ⟶ A.F} [IsIso f] [IsIso f']
@@ -587,17 +589,17 @@ theorem _root_.AlgebraicGeometry.Space.CoherentHom.mk_eq_mk {A A' : CoherentObje
 
 /-- The composite of a morphism of `Coh_{X/Y}` with one given by its components, written through
 its components. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.comp_mk {x y t : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.comp_mk {x y t : CoherentObject D}
     (α : CoherentHom x y) (γ : y.T ⟶ t.T)
     (eY : (modulePullback B S hS (D.relativeMap γ)).obj t.F ⟶ y.F) [IsIso eY] :
     α.comp (⟨γ, eY, inferInstance⟩ : CoherentHom y t) = ⟨α.base ≫ γ,
-      Functor.fibreComp (D.compComparison α.base γ) α.fibre eY,
-      by dsimp only [Functor.fibreComp]; infer_instance⟩ :=
+      CategoryTheory.Functor.fibreComp (D.compComparison α.base γ) α.fibre eY,
+      by dsimp only [CategoryTheory.Functor.fibreComp]; infer_instance⟩ :=
   rfl
 
 /-- **Two composites in `Coh_{X/Y}` agree** once their base maps do and their module comparisons
 agree through the comparison of the two inverse images along the two factorizations. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.comp_mk_eq_comp_mk {x y z t : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.comp_mk_eq_comp_mk {x y z t : CoherentObject D}
     (α : CoherentHom x y) (β : CoherentHom x z) (γ : y.T ⟶ t.T) (δ : z.T ⟶ t.T)
     (eY : (modulePullback B S hS (D.relativeMap γ)).obj t.F ⟶ y.F) [IsIso eY]
     (eZ : (modulePullback B S hS (D.relativeMap δ)).obj t.F ⟶ z.F) [IsIso eZ]
@@ -609,24 +611,24 @@ theorem _root_.AlgebraicGeometry.Space.CoherentHom.comp_mk_eq_comp_mk {x y z t :
     α.comp (⟨γ, eY, inferInstance⟩ : CoherentHom y t) =
       β.comp (⟨δ, eZ, inferInstance⟩ : CoherentHom z t) := by
   rw [CoherentHom.comp_mk, CoherentHom.comp_mk]
-  have : IsIso (Functor.fibreComp (D.compComparison α.base γ) α.fibre eY) := by
-    dsimp only [Functor.fibreComp]; infer_instance
-  have : IsIso (Functor.fibreComp (D.compComparison β.base δ) β.fibre eZ) := by
-    dsimp only [Functor.fibreComp]; infer_instance
+  have : IsIso (CategoryTheory.Functor.fibreComp (D.compComparison α.base γ) α.fibre eY) := by
+    dsimp only [CategoryTheory.Functor.fibreComp]; infer_instance
+  have : IsIso (CategoryTheory.Functor.fibreComp (D.compComparison β.base δ) β.fibre eZ) := by
+    dsimp only [CategoryTheory.Functor.fibreComp]; infer_instance
   refine CoherentHom.mk_eq_mk D hw ?_
-  rw [Functor.fibreComp, Functor.fibreComp, h, Iso.hom_inv_id_app_assoc]
+  rw [CategoryTheory.Functor.fibreComp, CategoryTheory.Functor.fibreComp, h, Iso.hom_inv_id_app_assoc]
 
 /-- The composite of two morphisms of `Coh_{X/Y}`, written through its components. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.comp_eq_mk {x y t : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.comp_eq_mk {x y t : CoherentObject D}
     (α : CoherentHom x y) (γ : CoherentHom y t) :
     α.comp γ = ⟨α.base ≫ γ.base,
-      Functor.fibreComp (D.compComparison α.base γ.base) α.fibre γ.fibre,
-      by dsimp only [Functor.fibreComp]; infer_instance⟩ :=
+      CategoryTheory.Functor.fibreComp (D.compComparison α.base γ.base) α.fibre γ.fibre,
+      by dsimp only [CategoryTheory.Functor.fibreComp]; infer_instance⟩ :=
   rfl
 
 /-- Two morphisms of `Coh_{X/Y}` given by their components which are equal have module
 comparisons agreeing through the identification of the inverse images along the base maps. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_mk_eq {A A' : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_mk_eq {A A' : CoherentObject D}
     {b b' : A.T ⟶ A'.T}
     {f : (modulePullback B S hS (D.relativeMap b)).obj A'.F ⟶ A.F}
     {f' : (modulePullback B S hS (D.relativeMap b')).obj A'.F ⟶ A.F} {i : IsIso f}
@@ -637,7 +639,7 @@ theorem _root_.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_mk_eq {A A' : Coh
 
 /-- A morphism given by its components is equal to a given morphism of `Coh_{X/Y}` once their
 base maps are and their module comparisons agree through the identification of inverse images. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.mk_eq {A A' : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.mk_eq {A A' : CoherentObject D}
     {b : A.T ⟶ A'.T} {f : (modulePullback B S hS (D.relativeMap b)).obj A'.F ⟶ A.F} [IsIso f]
     (n : CoherentHom A A') (hb : b = n.base)
     (hf : f = (D.relativeMapComparison hb).hom.app A'.F ≫ n.fibre) :
@@ -646,7 +648,7 @@ theorem _root_.AlgebraicGeometry.Space.CoherentHom.mk_eq {A A' : CoherentObject 
   exact CoherentHom.mk_eq_mk D hb hf
 
 /-- **The module comparisons of two equal composites agree.** -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_comp_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_comp_eq
     {x y z t : CoherentObject D} (α : CoherentHom x y) (β : CoherentHom x z)
     (γ : CoherentHom y t) (δ : CoherentHom z t) (hE : α.comp γ = β.comp δ)
     (hw : α.base ≫ γ.base = β.base ≫ δ.base) :
@@ -656,7 +658,7 @@ theorem _root_.AlgebraicGeometry.Space.CoherentHom.fibre_eq_of_comp_eq
         (modulePullback B S hS (D.relativeMap β.base)).map δ.fibre ≫ β.fibre := by
   rw [CoherentHom.comp_eq_mk, CoherentHom.comp_eq_mk] at hE
   have := CoherentHom.fibre_eq_of_mk_eq D hE hw
-  simpa only [Functor.fibreComp, Category.assoc] using this
+  simpa only [CategoryTheory.Functor.fibreComp, Category.assoc] using this
 
 /-- The comparison of Stacks 03LU for `α ≫ k` transported along an equality `k = k'` of second
 factors is the identification of the inverse images along `k` and `k'`, read through `α`. -/
@@ -680,7 +682,7 @@ theorem ModulesGlue.isIso {TX TY TX' TY' : SchemesOver D.Y} {α : TX ⟶ TY} {β
     (hN : D.IsCoherentModule TY' N) (φ : M ⟶ N)
     [IsIso ((modulePullback B S hS (D.relativeMap γ)).map φ)]
     [IsIso ((modulePullback B S hS (D.relativeMap δ)).map φ)] : IsIso φ :=
-  Functor.isIso_of_glue (D.compComparison α γ) (D.relativeMapComparison hw) (D.compComparison β δ)
+  CategoryTheory.Functor.isIso_of_glue (D.compComparison α γ) (D.relativeMapComparison hw) (D.compComparison β δ)
     (D.IsCoherentModule TY') h.hom_glue hM hN φ
 
 /-- A module on a base change satisfying the conditions of Stacks 08KB is the module of an object
@@ -711,7 +713,7 @@ theorem isCoherentModule_modulePullback (A : CoherentObject D) {V : SchemesOver 
 
 /-- Composing with a morphism given by its components: the composite is a given morphism
 exactly when the inverse image of the module comparison is the one forced by the two others. -/
-theorem _root_.AlgebraicGeometry.Space.CoherentHom.comp_mk_eq_iff {y t t' : CoherentObject D}
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentHom.comp_mk_eq_iff {y t t' : CoherentObject D}
     (r : CoherentHom y t) (e : t.T ⟶ t'.T) (mY : CoherentHom y t') (hrb : r.base ≫ e = mY.base)
     (f' : (modulePullback B S hS (D.relativeMap e)).obj t'.F ⟶ t.F) [IsIso f'] :
     r.comp ⟨e, f', inferInstance⟩ = mY ↔
@@ -719,14 +721,14 @@ theorem _root_.AlgebraicGeometry.Space.CoherentHom.comp_mk_eq_iff {y t t' : Cohe
         (D.compComparison r.base e).inv.app t'.F ≫ (D.relativeMapComparison hrb).hom.app t'.F ≫
           mY.fibre ≫ inv r.fibre := by
   rw [CoherentHom.comp_mk]
-  have : IsIso (Functor.fibreComp (D.compComparison r.base e) r.fibre f') := by
-    dsimp only [Functor.fibreComp]; infer_instance
+  have : IsIso (CategoryTheory.Functor.fibreComp (D.compComparison r.base e) r.fibre f') := by
+    dsimp only [CategoryTheory.Functor.fibreComp]; infer_instance
   refine ⟨fun h ↦ ?_, fun h ↦ CoherentHom.mk_eq D mY hrb ?_⟩
   · have := CoherentHom.fibre_eq_of_mk_eq D h hrb
-    simp only [Functor.fibreComp] at this
+    simp only [CategoryTheory.Functor.fibreComp] at this
     simpa only [Category.assoc, Iso.inv_hom_id_app_assoc, IsIso.hom_inv_id, Category.comp_id]
       using congrArg (fun q => (D.compComparison r.base e).inv.app t'.F ≫ q ≫ inv r.fibre) this
-  · simp only [Functor.fibreComp, h, Iso.hom_inv_id_app_assoc, Category.assoc,
+  · simp only [CategoryTheory.Functor.fibreComp, h, Iso.hom_inv_id_app_assoc, Category.assoc,
       IsIso.inv_hom_id, Category.comp_id]
 
 /-- **Morphisms of `Coh_{X/Y}` glue along a square of test schemes along which modules glue.**
@@ -747,7 +749,7 @@ theorem existsUnique_coherentHom_of_modulesGlue {x y z t t' : CoherentObject D}
   have hw1 : uY.base ≫ mY.base = uZ.base ≫ mZ.base := congrArg CoherentHom.base hxy
   have hw' : uY.base ≫ r.base ≫ e = uZ.base ≫ s.base ≫ e := by
     rw [← Category.assoc, hw0, Category.assoc]
-  have hcomp := Functor.map_comp_overlap_of_squares (D.compComparison uY.base r.base)
+  have hcomp := CategoryTheory.Functor.map_comp_overlap_of_squares (D.compComparison uY.base r.base)
     (D.compComparison uZ.base s.base) (D.compComparison r.base e) (D.compComparison s.base e)
     (D.compComparison uY.base (r.base ≫ e)) (D.compComparison uZ.base (s.base ≫ e))
     (D.compComparison uY.base mY.base) (D.compComparison uZ.base mZ.base)
@@ -935,7 +937,7 @@ theorem morphismsGlue (hmod : D.ModulesGlueOver i f a b) (w : f ≫ b = i ≫ a)
         eqToHom_trans]
       exact congrArg ((schemeSpaceFunctor B S hS).map (eqToHom htT) ≫ ·) hpt.symm), rfl⟩
   -- a common lift of `X`
-  let c := (coherentSiteProjection D.categoryData).chosenPullbacks
+  let c := (CategoryTheory.Functor.chosenPullbacks (coherentSiteProjection D.categoryData))
   let x := c.obj f y
   let uY : CoherentHom x.val y.val := c.map f y
   have huY : (coherentSiteProjection D.categoryData).IsHomLift f (c.map f y) := inferInstance
@@ -1008,7 +1010,7 @@ theorem fiberSquareComparison_isEquivalence_of_modulesGlueOver
     letI : (coherentSiteProjection D.categoryData).IsFibered :=
       D.isFiberedInGroupoids_siteProjection.isFibered
     (Deformation.Artin.fiberSquareComparison (coherentSiteProjection D.categoryData)
-      (coherentSiteProjection D.categoryData).chosenPullbacks f i b a w.symm).IsEquivalence :=
+      (CategoryTheory.Functor.chosenPullbacks (coherentSiteProjection D.categoryData)) f i b a w.symm).IsEquivalence :=
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   let : (coherentSiteProjection D.categoryData).IsFibered :=
     D.isFiberedInGroupoids_siteProjection.isFibered
@@ -1023,3 +1025,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

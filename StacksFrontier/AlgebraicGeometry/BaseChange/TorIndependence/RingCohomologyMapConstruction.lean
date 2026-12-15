@@ -67,15 +67,17 @@ two factors against the displayed formula of the source.
 * [Stacks Project, Tag 0DJ7](https://stacks.math.columbia.edu/tag/0DJ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 open scoped ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -298,7 +300,7 @@ def cohomologyComparisonMap
   (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
       ((squareDerivedComparison (R := R) (A := A) (R' := R') (A' := A')).app K ≫
         (ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategory.map φ) ≫
-    ((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso n).hom.app K'
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A')) n)).hom.app K'
 
 variable (K : DerivedCategory (ModuleCat.{u} A)) (K' : DerivedCategory (ModuleCat.{u} A'))
   (φ : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
@@ -345,7 +347,7 @@ theorem cohomologyComparisonMap_includeLeft_smul (a : A)
   let α := τ.app K ≫ C.map φ
   let H' := J'.obj K'
   have hq : cohomologyComparisonMap (R := R) (R' := R') K K' φ n =
-      J.map α ≫ ((ModuleCat.restrictScalars i).mapDerivedCategoryHomologyIso n).hom.app K' := rfl
+      J.map α ≫ ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars i) n)).hom.app K' := rfl
   have hφ : Th.functor.map (a • 𝟙 K) ≫ φ = φ ≫ (h a • 𝟙 K') := by
     rw [derivedExtension_scalar]
     change (h a • 𝟙 (Th.functor.obj K)) ≫ φ = φ ≫ (h a • 𝟙 K')
@@ -356,7 +358,7 @@ theorem cohomologyComparisonMap_includeLeft_smul (a : A)
     rw [← Category.assoc, τ.naturality]
     change (τ.app K ≫ C.map (Th.functor.map (a • 𝟙 K))) ≫ C.map φ = _
     rw [Category.assoc, ← C.map_comp, hφ, C.map_comp, Category.assoc]
-  have hn := ((ModuleCat.restrictScalars i).mapDerivedCategoryHomologyIso n).hom.naturality
+  have hn := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars i) n)).hom.naturality
     (h a • 𝟙 K')
   let := DerivedCategory.homologyFunctor_linear (C := ModuleCat.{u} A') A' n
   have hnat : J.map (((ModuleCat.restrictScalars f).mapDerivedCategory ⋙ Tg.functor).map
@@ -365,7 +367,7 @@ theorem cohomologyComparisonMap_includeLeft_smul (a : A)
         (ModuleCat.restrictScalars i).map (h a • 𝟙 H') := by
     rw [hq, ← Category.assoc, ← J.map_comp, hd, J.map_comp, Category.assoc]
     change _ ≫ ((C ⋙ J).map (h a • 𝟙 K') ≫
-      ((ModuleCat.restrictScalars i).mapDerivedCategoryHomologyIso n).hom.app K') = _
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars i) n)).hom.app K') = _
     rw [hn]
     dsimp only [Functor.comp_map]
     rw [Functor.map_smul, J'.map_id]
@@ -452,3 +454,4 @@ end Map
 end RingTheory.TorIndependence
 
 end
+end Stacks

@@ -24,7 +24,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-open AlgebraicGeometry AlgebraicGeometry.RingedSite
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite
 
 namespace Stacks.Sheaves.CechFlatNeighbourhood
 
@@ -34,7 +34,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{u}]
   [HasWeakSheafify J CommRingCat.{u}]
   (O : Sheaf J CommRingCat.{u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{u}))
   {O' : Sheaf J CommRingCat.{u}} (φ : O ⟶ O')
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify J AddCommGrpCat.{u}]

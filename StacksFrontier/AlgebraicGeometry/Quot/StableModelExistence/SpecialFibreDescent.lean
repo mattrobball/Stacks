@@ -61,13 +61,13 @@ variable {A B A' B' : Scheme.{u}} {f : A ⟶ B} {f' : A' ⟶ B'} (α : A ≅ A')
 are related by isomorphisms `α : A ≅ A'`, `β : B ≅ B'` with `α ≫ f' = f ≫ β`, and
 `𝒪_B ⟶ f_*𝒪_A` is an isomorphism, so is `𝒪_{B'} ⟶ f'_*𝒪_{A'}`. -/
 theorem isIso_unitToPushforwardUnit_of_arrowIso (w : α.hom ≫ f' = f ≫ β.hom)
-    (h : IsIso (C := B.Modules) (Scheme.Modules.unitToPushforwardUnit f)) :
-    IsIso (C := B'.Modules) (Scheme.Modules.unitToPushforwardUnit f') := by
+    (h : IsIso (C := B.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f)) :
+    IsIso (C := B'.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f') := by
   have hf' : f' = α.inv ≫ f ≫ β.hom := by rw [← w, Iso.inv_hom_id_assoc]
   subst hf'
   have := SpecialFibreIso.isIso_unitToPushforwardUnit_of_isIso α.inv
   have := SpecialFibreIso.isIso_unitToPushforwardUnit_of_isIso β.hom
-  rw [← Scheme.Modules.unitToPushforwardUnit_comp, ← Scheme.Modules.unitToPushforwardUnit_comp]
+  rw [← AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit_comp, ← AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit_comp]
   infer_instance
 
 /-- **`R¹f_*𝒪 = 0` is invariant under isomorphisms of arrows.** If `f : A ⟶ B` and `f' : A' ⟶ B'`
@@ -94,7 +94,7 @@ canonical morphism from the spectrum of the residue field of `Spec B` at its clo
 `Spec` of the residue map of `B`. -/
 theorem specMap_residueFieldAtClosedPointEquiv_comp_fromSpecResidueField
     (B : CommRingCat.{u}) [IsLocalRing B] :
-    Spec.map (CommRingCat.ofHom (residueFieldAtClosedPointEquiv (R := B)).toRingHom) ≫
+    Spec.map (CommRingCat.ofHom (AlgebraicGeometry.residueFieldAtClosedPointEquiv (R := B)).toRingHom) ≫
       (Spec B).fromSpecResidueField (IsLocalRing.closedPoint B : Spec B) =
         Spec.map (CommRingCat.ofHom (IsLocalRing.residue B)) := by
   let cp : Spec B := IsLocalRing.closedPoint B
@@ -153,10 +153,10 @@ instance isIso_residueFieldCompletionMap : IsIso (residueFieldCompletionMap R) :
 /-- The closed point of `Spec R^` lies over the closed point of `Spec R`, through the
 identification of the residue fields. -/
 theorem closedPoint_comp_completionMap :
-    ContractionUniquenessComplete.closedPoint (AdicCompletion (maximalIdeal R) R) ≫
+    AlgebraicGeometry.ContractionUniquenessComplete.closedPoint (AdicCompletion (maximalIdeal R) R) ≫
       completionMap R =
-    residueFieldCompletionMap R ≫ ContractionUniquenessComplete.closedPoint R := by
-  rw [ContractionUniquenessComplete.closedPoint, ContractionUniquenessComplete.closedPoint,
+    residueFieldCompletionMap R ≫ AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R := by
+  rw [AlgebraicGeometry.ContractionUniquenessComplete.closedPoint, AlgebraicGeometry.ContractionUniquenessComplete.closedPoint,
     ← Spec.map_comp, ← Spec.map_comp]
   congr 1
 
@@ -176,7 +176,7 @@ theorem pullbackMap_snd {Y : Scheme.{u}} (g : Y ⟶ S) (c : X ⟶ Y) (w₁ : f �
 /-- **The fibre of a base change is a fibre of the original morphism.** For `f : X ⟶ S`,
 `π : T ⟶ S` and points `t : P ⟶ T`, `s : Q ⟶ S` identified by an isomorphism `j : P ≅ Q` with
 `t ≫ π = j ≫ s`, the fibre of `X_T ⟶ T` over `t` is the fibre of `f` over `s`. -/
-def baseChangeFibreIso : pullback (pullback.snd f π) t ≅ pullback f s :=
+def baseChangeFibreIso : Limits.pullback (pullback.snd f π) t ≅ Limits.pullback f s :=
   pullbackLeftPullbackSndIso f π t ≪≫
     asIso (pullback.map f (t ≫ π) f s (𝟙 _) j (𝟙 _) (by simp) (by simp [h]))
 
@@ -216,15 +216,15 @@ fibres of `X`, `X'` over `s` compatible with `c`, `c'`, together with `𝒪 = c_
 on fibres over `s`, gives the same data for the base changes to `T` on fibres over `t`. -/
 theorem exists_specialFibre_data_baseChange {Y Y' : Scheme.{u}} (g : Y ⟶ S) (g' : Y' ⟶ S)
     (c : X ⟶ Y) (hc : c ≫ g = f) (c' : X ⟶ Y') (hc' : c' ≫ g' = f)
-    (φ : pullback g s ≅ pullback g' s) (hφ : φ.hom ≫ pullback.snd _ _ = pullback.snd _ _)
+    (φ : Limits.pullback g s ≅ Limits.pullback g' s) (hφ : φ.hom ≫ pullback.snd _ _ = pullback.snd _ _)
     (hφc : pullback.map f s g s c (𝟙 Q) (𝟙 S) (by simp [hc]) (by simp) ≫ φ.hom =
       pullback.map f s g' s c' (𝟙 Q) (𝟙 S) (by simp [hc']) (by simp))
-    (h0 : IsIso (C := (pullback g s).Modules) (Scheme.Modules.unitToPushforwardUnit
+    (h0 : IsIso (C := (Limits.pullback g s).Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit
       (pullback.map f s g s c (𝟙 Q) (𝟙 S) (by simp [hc]) (by simp))))
     (hR : IsZero (((Scheme.Modules.pushforward
         (pullback.map f s g s c (𝟙 Q) (𝟙 S) (by simp [hc]) (by simp))).rightDerived 1).obj
-      (SheafOfModules.unit (pullback f s).ringCatSheaf))) :
-    ∃ φT : pullback (pullback.snd g π) t ≅ pullback (pullback.snd g' π) t,
+      (SheafOfModules.unit (Limits.pullback f s).ringCatSheaf))) :
+    ∃ φT : Limits.pullback (pullback.snd g π) t ≅ Limits.pullback (pullback.snd g' π) t,
       φT.hom ≫ pullback.snd _ _ = pullback.snd _ _ ∧
       pullback.map (pullback.snd f π) t (pullback.snd g π) t
           (pullback.map f π g π c (𝟙 T) (𝟙 S) (by simp [hc]) (by simp)) (𝟙 P) (𝟙 T)
@@ -232,7 +232,7 @@ theorem exists_specialFibre_data_baseChange {Y Y' : Scheme.{u}} (g : Y ⟶ S) (g
         pullback.map (pullback.snd f π) t (pullback.snd g' π) t
           (pullback.map f π g' π c' (𝟙 T) (𝟙 S) (by simp [hc']) (by simp)) (𝟙 P) (𝟙 T)
           (by rw [Category.comp_id, pullbackMap_snd]) (by simp) ∧
-      IsIso (C := (pullback (pullback.snd g π) t).Modules) (Scheme.Modules.unitToPushforwardUnit
+      IsIso (C := (Limits.pullback (pullback.snd g π) t).Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit
         (pullback.map (pullback.snd f π) t (pullback.snd g π) t
           (pullback.map f π g π c (𝟙 T) (𝟙 S) (by simp [hc]) (by simp)) (𝟙 P) (𝟙 T)
           (by rw [Category.comp_id, pullbackMap_snd]) (by simp))) ∧
@@ -240,7 +240,7 @@ theorem exists_specialFibre_data_baseChange {Y Y' : Scheme.{u}} (g : Y ⟶ S) (g
         (pullback.map (pullback.snd f π) t (pullback.snd g π) t
           (pullback.map f π g π c (𝟙 T) (𝟙 S) (by simp [hc]) (by simp)) (𝟙 P) (𝟙 T)
           (by rw [Category.comp_id, pullbackMap_snd]) (by simp))).rightDerived 1).obj
-        (SheafOfModules.unit (pullback (pullback.snd f π) t).ringCatSheaf)) := by
+        (SheafOfModules.unit (Limits.pullback (pullback.snd f π) t).ringCatSheaf)) := by
   have nat := baseChangeFibreIso_naturality f π t s j h g c hc
   have nat' := baseChangeFibreIso_naturality f π t s j h g' c' hc'
   have w : (baseChangeFibreIso f π t s j h).symm.hom ≫
@@ -272,24 +272,24 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {W X : Scheme.{u}}
 `Spec Λ` at its closed point. -/
 abbrev closedPointResidueFieldMap :
     Spec (.of (ResidueField Λ)) ⟶ Spec ((Spec (.of Λ)).residueField (closedPoint Λ)) :=
-  Spec.map (CommRingCat.ofHom (residueFieldAtClosedPointEquiv (R := .of Λ)).toRingHom)
+  Spec.map (CommRingCat.ofHom (AlgebraicGeometry.residueFieldAtClosedPointEquiv (R := .of Λ)).toRingHom)
 
 /-- The identification of the two residue fields at the closed point is an isomorphism. -/
 instance isIso_closedPointResidueFieldMap : IsIso (closedPointResidueFieldMap (Λ := Λ)) :=
   inferInstanceAs
-    (IsIso (Spec.map (residueFieldAtClosedPointEquiv (R := .of Λ)).toCommRingCatIso.hom))
+    (IsIso (Spec.map (AlgebraicGeometry.residueFieldAtClosedPointEquiv (R := .of Λ)).toCommRingCatIso.hom))
 
 /-- The closed point `Spec κ(Λ) ⟶ Spec Λ` factors through the canonical morphism from the
 spectrum of the residue field of the scheme `Spec Λ`. -/
 theorem closedPointResidueFieldMap_comp_fromSpecResidueField :
     closedPointResidueFieldMap (Λ := Λ) ≫ (Spec (.of Λ)).fromSpecResidueField (closedPoint Λ) =
-      ContractionUniquenessComplete.closedPoint Λ :=
+      AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ :=
   specMap_residueFieldAtClosedPointEquiv_comp_fromSpecResidueField (.of Λ)
 
 /-- The special fibre `pullback p s` of `p`, along `s : Spec κ(Λ) ⟶ Spec Λ`, maps isomorphically
 onto the scheme-theoretic fibre `p.fiber` at the closed point. -/
 abbrev specialFibreToFiber :
-    pullback p (ContractionUniquenessComplete.closedPoint Λ) ⟶ p.fiber (closedPoint Λ) :=
+    Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) ⟶ p.fiber (closedPoint Λ) :=
   pullback.map p _ p _ (𝟙 _) closedPointResidueFieldMap (𝟙 _) (by simp)
     (by rw [Category.comp_id, closedPointResidueFieldMap_comp_fromSpecResidueField])
 
@@ -300,8 +300,8 @@ instance isIso_specialFibreToFiber : IsIso (specialFibreToFiber p) :=
 /-- The base change of `c` along the special fibre of `p` maps isomorphically onto its base
 change along the scheme-theoretic fibre of `p` at the closed point. -/
 abbrev specialFibrePullbackToFiberPullback :
-    pullback c (pullback.fst p (ContractionUniquenessComplete.closedPoint Λ)) ⟶
-      pullback c (p.fiberι (closedPoint Λ)) :=
+    Limits.pullback c (pullback.fst p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)) ⟶
+      Limits.pullback c (p.fiberι (closedPoint Λ)) :=
   pullback.map c _ c _ (𝟙 _) (specialFibreToFiber p) (𝟙 _) (by simp)
     (by rw [Category.comp_id]; exact ((pullback.lift_fst _ _ _).trans (Category.comp_id _)).symm)
 
@@ -313,13 +313,13 @@ instance isIso_specialFibrePullbackToFiberPullback :
 /-- The special-fibre map `cₛ` is isomorphic, as an arrow, to the base change of `c` along the
 scheme-theoretic fibre of `p` at the closed point. -/
 private theorem exists_arrowIso_specialMap_fiber :
-    ∃ (α : pullback pW (ContractionUniquenessComplete.closedPoint Λ) ≅
-        pullback c (p.fiberι (closedPoint Λ)))
-      (β : pullback p (ContractionUniquenessComplete.closedPoint Λ) ≅ p.fiber (closedPoint Λ)),
+    ∃ (α : Limits.pullback pW (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) ≅
+        Limits.pullback c (p.fiberι (closedPoint Λ)))
+      (β : Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) ≅ p.fiber (closedPoint Λ)),
       α.hom ≫ pullback.snd c (p.fiberι (closedPoint Λ)) =
-        ContractionUniquenessComplete.specialMap pW p c hc ≫ β.hom := by
+        AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hc ≫ β.hom := by
   have sq := SpecialFibreIso.isPullback_pullbackMap pW p c hc
-    (ContractionUniquenessComplete.closedPoint Λ) (by simp [hc]) (by simp)
+    (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) (by simp [hc]) (by simp)
   refine ⟨sq.isoPullback ≪≫ asIso (specialFibrePullbackToFiberPullback p c),
     asIso (specialFibreToFiber p), ?_⟩
   rw [Iso.trans_hom, asIso_hom, asIso_hom, Category.assoc, specialFibrePullbackToFiberPullback,
@@ -328,10 +328,10 @@ private theorem exists_arrowIso_specialMap_fiber :
 /-- `𝒪 = c_*𝒪` on special fibres in the spelling of `specialMap` gives it in the spelling of the
 scheme-theoretic fibre at the closed point. -/
 theorem isIso_unitToPushforwardUnit_fiber_of_specialMap
-    (h0 : IsIso (C := (pullback p (ContractionUniquenessComplete.closedPoint Λ)).Modules)
-      (Scheme.Modules.unitToPushforwardUnit
-        (ContractionUniquenessComplete.specialMap pW p c hc))) :
-    IsIso (Scheme.Modules.unitToPushforwardUnit
+    (h0 : IsIso (C := (Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)).Modules)
+      (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hc))) :
+    IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit
       (pullback.snd c (p.fiberι (closedPoint Λ)))) := by
   obtain ⟨α, β, w⟩ := exists_arrowIso_specialMap_fiber pW p c hc
   exact isIso_unitToPushforwardUnit_of_arrowIso α β w h0
@@ -340,9 +340,9 @@ theorem isIso_unitToPushforwardUnit_fiber_of_specialMap
 the scheme-theoretic fibre at the closed point. -/
 theorem isZero_firstDirectImage_fiber_of_specialMap
     (hR : IsZero (((Scheme.Modules.pushforward
-        (ContractionUniquenessComplete.specialMap pW p c hc)).rightDerived 1).obj
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hc)).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback pW (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
+        (Limits.pullback pW (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
     IsZero (Stacks.AlgebraicGeometry.TopDegreeBaseChange.firstDirectImageStructureSheaf
       (pullback.snd c (p.fiberι (closedPoint Λ)))) := by
   obtain ⟨α, β, w⟩ := exists_arrowIso_specialMap_fiber pW p c hc
@@ -362,24 +362,24 @@ theorem isSchemeTheoreticallyDominant_of_specialMap {Λ : Type u} [CommRing Λ] 
     [IsNoetherianRing Λ] {W X : Scheme.{u}} (pW : W ⟶ Spec (.of Λ)) (p : X ⟶ Spec (.of Λ))
     [IsProper pW] [Flat pW] [IsProper p] (c : W ⟶ X) (hc : c ≫ p = pW)
     (hdim : topologicalKrullDim
-      (pullback pW (ContractionUniquenessComplete.closedPoint Λ) : Scheme.{u}) ≤ 1)
-    (h0 : IsIso (C := (pullback p (ContractionUniquenessComplete.closedPoint Λ)).Modules)
-      (Scheme.Modules.unitToPushforwardUnit
-        (ContractionUniquenessComplete.specialMap pW p c hc)))
+      (Limits.pullback pW (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) : Scheme.{u}) ≤ 1)
+    (h0 : IsIso (C := (Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)).Modules)
+      (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hc)))
     (hR : IsZero (((Scheme.Modules.pushforward
-        (ContractionUniquenessComplete.specialMap pW p c hc)).rightDerived 1).obj
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hc)).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback pW (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
+        (Limits.pullback pW (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
     IsSchemeTheoreticallyDominant c := by
   have : IsProper (c ≫ p) := by rw [hc]; infer_instance
   have : IsProper c := IsProper.of_comp c p
   have : Flat (c ≫ p) := by rw [hc]; infer_instance
-  refine isSchemeTheoreticallyDominant_of_specialFibre_of_isLocalRing c p
+  refine AlgebraicGeometry.isSchemeTheoreticallyDominant_of_specialFibre_of_isLocalRing c p
     (fun x _ => Flat.stalkMap (c ≫ p) x) (fun y => ?_)
     (isZero_firstDirectImage_fiber_of_specialMap pW p c hc hR)
     (isIso_unitToPushforwardUnit_fiber_of_specialMap pW p c hc h0)
   refine ((Scheme.Hom.fiberι _ y).isEmbedding.isInducing.topologicalKrullDim_le).trans ?_
-  let m := pullback.map pW (ContractionUniquenessComplete.closedPoint Λ) (c ≫ p)
+  let m := pullback.map pW (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) (c ≫ p)
     ((Spec (.of Λ)).fromSpecResidueField (closedPoint Λ)) (𝟙 _) closedPointResidueFieldMap (𝟙 _)
     (by simp [hc]) (by rw [Category.comp_id, closedPointResidueFieldMap_comp_fromSpecResidueField])
   refine ((inv m).isOpenEmbedding.isInducing.topologicalKrullDim_le).trans ?_
@@ -412,26 +412,26 @@ of [Stacks, Tag 0E97], so it is not registered. -/
 theorem existsUnique_isModelHom_iso_of_specialFibre
     {V W X X' : Scheme.{u}} {v : V ⟶ Spec (.of K)} {pW : W ⟶ Spec (.of R)}
     {p : X ⟶ Spec (.of R)} {p' : X' ⟶ Spec (.of R)}
-    {eW : V ≅ pullback pW (genericPointInclusion R K)}
-    {e : V ≅ pullback p (genericPointInclusion R K)}
-    {e' : V ≅ pullback p' (genericPointInclusion R K)}
+    {eW : V ≅ Limits.pullback pW (genericPointInclusion R K)}
+    {e : V ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V ≅ Limits.pullback p' (genericPointInclusion R K)}
     (hW : IsModel v pW eW) (hX : IsModel v p e) (hX' : IsModel v p' e')
     [IsProper pW] [IsProper p] [IsProper p']
     {c : W ⟶ X} {c' : W ⟶ X'} (hcX : IsModelHom pW p eW e c) (hcX' : IsModelHom pW p' eW e' c')
-    (φ : pullback p (ContractionUniquenessComplete.closedPoint R) ≅
-      pullback p' (ContractionUniquenessComplete.closedPoint R))
+    (φ : Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R) ≅
+      Limits.pullback p' (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R))
     (hφ : φ.hom ≫ pullback.snd _ _ = pullback.snd _ _)
-    (hφc : ContractionUniquenessComplete.specialMap pW p c hcX.1 ≫ φ.hom =
-      ContractionUniquenessComplete.specialMap pW p' c' hcX'.1)
-    (h0 : IsIso (C := (pullback p (ContractionUniquenessComplete.closedPoint R)).Modules)
-      (Scheme.Modules.unitToPushforwardUnit
-        (ContractionUniquenessComplete.specialMap pW p c hcX.1)))
+    (hφc : AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hcX.1 ≫ φ.hom =
+      AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p' c' hcX'.1)
+    (h0 : IsIso (C := (Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R)).Modules)
+      (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hcX.1)))
     (hR : IsZero (((Scheme.Modules.pushforward
-        (ContractionUniquenessComplete.specialMap pW p c hcX.1)).rightDerived 1).obj
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hcX.1)).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback pW (ContractionUniquenessComplete.closedPoint R)).ringCatSheaf)))
+        (Limits.pullback pW (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R)).ringCatSheaf)))
     (hdim : topologicalKrullDim
-      (pullback pW (ContractionUniquenessComplete.closedPoint R) : Scheme.{u}) ≤ 1) :
+      (Limits.pullback pW (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R) : Scheme.{u}) ≤ 1) :
     ∃! f : X ≅ X', IsModelHom p p' e e' f.hom := by
   have : Flat pW := hW.1
   have : Flat p := hX.1
@@ -442,17 +442,17 @@ theorem existsUnique_isModelHom_iso_of_specialFibre
   have : IsProper c := IsProper.of_comp c p
   obtain ⟨φΛ, hφΛ, hφcΛ, h0Λ, hRΛ⟩ := SpecialFibreDescent.exists_specialFibre_data_baseChange pW
     (SpecialFibreDescent.completionMap R)
-    (ContractionUniquenessComplete.closedPoint (AdicCompletion (maximalIdeal R) R))
-    (ContractionUniquenessComplete.closedPoint R) (SpecialFibreDescent.residueFieldCompletionMap R)
+    (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint (AdicCompletion (maximalIdeal R) R))
+    (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R) (SpecialFibreDescent.residueFieldCompletionMap R)
     (SpecialFibreDescent.closedPoint_comp_completionMap R) p p' c hcX.1 c' hcX'.1 φ hφ hφc h0 hR
-  obtain ⟨ψ₀, hψ₀, hcψ₀, -⟩ := exists_iso_comp_eq_of_specialFibre_of_isAdicComplete_holds
+  obtain ⟨ψ₀, hψ₀, hcψ₀, -⟩ := AlgebraicGeometry.exists_iso_comp_eq_of_specialFibre_of_isAdicComplete_holds
     (Λ := AdicCompletion (maximalIdeal R) R) inferInstance
     (pullback.snd pW (SpecialFibreDescent.completionMap R))
     (pullback.snd p (SpecialFibreDescent.completionMap R))
     (pullback.snd p' (SpecialFibreDescent.completionMap R))
     _ ((pullback.lift_snd _ _ _).trans (Category.comp_id _))
     _ ((pullback.lift_snd _ _ _).trans (Category.comp_id _)) φΛ hφΛ hφcΛ h0Λ hRΛ
-  obtain ⟨ψ, hψ, -, hcψ⟩ := exists_iso_desc_of_isSchemeTheoreticallyDominant
+  obtain ⟨ψ, hψ, -, hcψ⟩ := AlgebraicGeometry.exists_iso_desc_of_isSchemeTheoreticallyDominant
     (SpecialFibreDescent.completionMap R) c hcX.1 c' hcX'.1 ψ₀ hψ₀ hcψ₀
   exact existsUnique_isModelHom_iso_of_comp_eq hX hcX hcX' ψ hψ hcψ
 

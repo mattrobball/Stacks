@@ -148,7 +148,7 @@ structure RelativeDualizingModuleData {X Y : Scheme.{u}} (f : Y ⟶ X)
   /-- The sheaf is quasi-coherent. -/
   isQuasicoherent : sheaf.IsQuasicoherent
   /-- The sheaf is coherent. -/
-  isCoherent : sheaf.IsCoherent
+  isCoherent : (Root.SheafOfModules.IsCoherent sheaf)
   /-- The dualizing module on each affine chart is realized by a finite-open
   factorization of its coordinate-ring map. -/
   factorization :

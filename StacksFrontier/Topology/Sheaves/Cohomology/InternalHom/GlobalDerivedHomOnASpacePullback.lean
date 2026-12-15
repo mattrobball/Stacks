@@ -171,7 +171,7 @@ def uliftFunctorIsoId (R : Type u) [Ring R] : ModuleCat.uliftFunctor.{u} R ≅ �
 sections over `Z`, with scalars restricted along `globalSectionEvalTop`: the whole space is a
 terminal object of the site (`Stacks.Cohomology.SiteModules.globalSectionsIsoEvaluation`). -/
 def globalSectionsTopIso :
-    RingedSite.globalSectionsModules (ringedSite Z.sheaf) ≅
+    AlgebraicGeometry.RingedSite.globalSectionsModules (ringedSite Z.sheaf) ≅
       scalarSections Z (globalSectionEvalTop Z) :=
   globalSectionsIsoEvaluation.{u, u, u, u} (Tensor.ringSheaf (ringedSite Z.sheaf).O)
       (isTerminalTopOpens Z) ≪≫
@@ -180,7 +180,7 @@ def globalSectionsTopIso :
 
 /-- `globalSectionsTopIso` read on the homotopy category and followed by the localization. -/
 def homotopyGlobalSectionsTopIso :
-    RingedSite.homotopyGlobalSectionsModules (ringedSite Z.sheaf) ≅
+    AlgebraicGeometry.RingedSite.homotopyGlobalSectionsModules (ringedSite Z.sheaf) ≅
       homotopyScalarSections Z (globalSectionEvalTop Z) :=
   Functor.isoWhiskerRight
     (@Stacks.Cohomology.LinearDerivedSections.mapHomotopyCategoryIso _ _ _ _
@@ -196,10 +196,10 @@ space**: the canonical map `RΓ(Z, -) ⟶ RΓ(Z, -)` from the right derived func
 space with scalars restricted along `globalSectionEvalTop`, given by the universal property of the
 first applied to `globalSectionsTopIso` followed by the unit of the second. -/
 def derivedGlobalSectionsToTop :
-    RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf) ⟶
+    AlgebraicGeometry.RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf) ⟶
       derivedScalarSections Z (globalSectionEvalTop Z) :=
-  (RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf)).rightDerivedDesc
-    (RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf))
+  (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf)).rightDerivedDesc
+    (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf))
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
     (derivedScalarSections Z (globalSectionEvalTop Z))
     ((homotopyGlobalSectionsTopIso Z).hom ≫ derivedScalarSectionsUnit Z (globalSectionEvalTop Z))
@@ -210,13 +210,13 @@ sections over the whole space applied to the inverse of `globalSectionsTopIso` f
 unit of derived global sections on the ringed site. -/
 def derivedGlobalSectionsFromTop :
     derivedScalarSections Z (globalSectionEvalTop Z) ⟶
-      RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf) :=
+      AlgebraicGeometry.RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf) :=
   (derivedScalarSections Z (globalSectionEvalTop Z)).rightDerivedDesc
     (derivedScalarSectionsUnit Z (globalSectionEvalTop Z))
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
-    (RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf))
+    (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf))
     ((homotopyGlobalSectionsTopIso Z).inv ≫
-      RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf))
+      AlgebraicGeometry.RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf))
 
 /-- The comparison `derivedGlobalSectionsToTop` composed after the unit of derived global sections
 on the ringed site is `globalSectionsTopIso` followed by the unit of derived sections over the
@@ -224,12 +224,12 @@ whole space. -/
 theorem derivedGlobalSectionsModulesUnit_comp_toTop
     (K : HomotopyCategory (SheafOfModules.{u} (Tensor.ringSheaf (ringedSite Z.sheaf).O))
       (ComplexShape.up ℤ)) :
-    (RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)).app K ≫
+    (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)).app K ≫
         (derivedGlobalSectionsToTop Z).app (DerivedCategory.Qh.obj K) =
       (homotopyGlobalSectionsTopIso Z).hom.app K ≫
         (derivedScalarSectionsUnit Z (globalSectionEvalTop Z)).app K :=
-  Functor.rightDerived_fac_app (RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf))
-    (RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf))
+  Functor.rightDerived_fac_app (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf))
+    (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf))
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
     (derivedScalarSections Z (globalSectionEvalTop Z))
     ((homotopyGlobalSectionsTopIso Z).hom ≫ derivedScalarSectionsUnit Z (globalSectionEvalTop Z)) K
@@ -242,23 +242,23 @@ theorem derivedScalarSectionsUnit_comp_fromTop
     (derivedScalarSectionsUnit Z (globalSectionEvalTop Z)).app K ≫
         (derivedGlobalSectionsFromTop Z).app (DerivedCategory.Qh.obj K) =
       (homotopyGlobalSectionsTopIso Z).inv.app K ≫
-        (RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)).app K :=
+        (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)).app K :=
   Functor.rightDerived_fac_app (derivedScalarSections Z (globalSectionEvalTop Z))
     (derivedScalarSectionsUnit Z (globalSectionEvalTop Z))
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
-    (RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf))
+    (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf))
     ((homotopyGlobalSectionsTopIso Z).inv ≫
-      RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)) K
+      AlgebraicGeometry.RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)) K
 
 /-- The two comparisons of derived global sections compose to the identity on the ringed site. -/
 theorem derivedGlobalSectionsToTop_comp_fromTop :
     derivedGlobalSectionsToTop Z ≫ derivedGlobalSectionsFromTop Z = 𝟙 _ := by
-  refine (RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf)).rightDerived_ext
-    (RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf))
+  refine (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf)).rightDerived_ext
+    (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf))
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) _ _ _ (NatTrans.ext (funext fun K ↦ ?_))
-  change (RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)).app K ≫
+  change (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)).app K ≫
       ((derivedGlobalSectionsToTop Z).app _ ≫ (derivedGlobalSectionsFromTop Z).app _) =
-    (RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)).app K ≫ 𝟙 _
+    (AlgebraicGeometry.RingedSite.derivedGlobalSectionsModulesUnit (ringedSite Z.sheaf)).app K ≫ 𝟙 _
   refine (Category.assoc _ _ _).symm.trans (Eq.trans ?_ (Category.comp_id _).symm)
   refine (congrArg (· ≫ (derivedGlobalSectionsFromTop Z).app _)
     (derivedGlobalSectionsModulesUnit_comp_toTop Z K)).trans ?_
@@ -289,7 +289,7 @@ theorem derivedGlobalSectionsFromTop_comp_toTop :
 `RΓ(Z, -) : D(O_Z) ⥤ D(Γ(Z, O_Z))`, the right derived functor of global sections on the ringed
 site of `Z`, is derived sections over `Z` with scalars restricted along `globalSectionEvalTop`. -/
 def derivedGlobalSectionsTopIso :
-    RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf) ≅
+    AlgebraicGeometry.RingedSite.derivedGlobalSectionsModules (ringedSite Z.sheaf) ≅
       derivedScalarSections Z (globalSectionEvalTop Z) where
   hom := derivedGlobalSectionsToTop Z
   inv := derivedGlobalSectionsFromTop Z

@@ -117,7 +117,7 @@ namespace CategoryTheory
 epimorphic is a dual basis.** If `inj i : A ⟶ P` is jointly epimorphic and `proj j : P ⟶ A`
 satisfies `inj i ≫ proj j = δ_{ij}`, then `∑ j, proj j ≫ inj j = 𝟙 P`, i.e. `P` is the biproduct
 of copies of `A`. -/
-lemma sum_proj_comp_inj_of_hom_ext {C : Type u} [Category.{v} C] [Preadditive C] {ι : Type*}
+lemma _root_.Stacks.CategoryTheory.sum_proj_comp_inj_of_hom_ext {C : Type u} [Category.{v} C] [Preadditive C] {ι : Type*}
     [Fintype ι] [DecidableEq ι] {A P : C} (inj : ι → (A ⟶ P))
     (hP : ∀ {N : C} {u v : P ⟶ N}, (∀ i, inj i ≫ u = inj i ≫ v) → u = v)
     (proj : ι → (P ⟶ A)) (hproj : ∀ i j, inj i ≫ proj j = if i = j then 𝟙 A else 0) :
@@ -138,43 +138,43 @@ namespace MonoidalClosed
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [MonoidalClosed C]
 
 /-- The coordinate of the internal hom attached to a point `e : 𝟙_ C ⟶ F`: evaluate at `e`. -/
-def ihomCoord {F : C} (e : 𝟙_ C ⟶ F) (Y : C) : (ihom F).obj Y ⟶ Y :=
+def _root_.Stacks.CategoryTheory.MonoidalClosed.ihomCoord {F : C} (e : 𝟙_ C ⟶ F) (Y : C) : (ihom F).obj Y ⟶ Y :=
   (λ_ ((ihom F).obj Y)).inv ≫ (e ▷ (ihom F).obj Y) ≫ (ihom.ev F).app Y
 
 /-- The inclusion into the internal hom attached to a coordinate `p : F ⟶ 𝟙_ C`. -/
-def ihomIncl {F : C} (p : F ⟶ 𝟙_ C) (Y : C) : Y ⟶ (ihom F).obj Y :=
+def _root_.Stacks.CategoryTheory.MonoidalClosed.ihomIncl {F : C} (p : F ⟶ 𝟙_ C) (Y : C) : Y ⟶ (ihom F).obj Y :=
   curry (p ▷ Y ≫ (λ_ Y).hom)
 
 /-- The inclusion attached to `p` followed by the coordinate attached to `e` is the endomorphism
 of `Y` given by whiskering the scalar `e ≫ p` with `Y`. -/
-lemma ihomIncl_comp_ihomCoord {F : C} (p : F ⟶ 𝟙_ C) (e : 𝟙_ C ⟶ F) (Y : C) :
-    ihomIncl p Y ≫ ihomCoord e Y = (λ_ Y).inv ≫ ((e ≫ p) ▷ Y) ≫ (λ_ Y).hom := by
-  rw [ihomCoord, ihomIncl, leftUnitor_inv_naturality_assoc, whisker_exchange_assoc,
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.ihomIncl_comp_ihomCoord {F : C} (p : F ⟶ 𝟙_ C) (e : 𝟙_ C ⟶ F) (Y : C) :
+    Stacks.CategoryTheory.MonoidalClosed.ihomIncl p Y ≫ Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y = (λ_ Y).inv ≫ ((e ≫ p) ▷ Y) ≫ (λ_ Y).hom := by
+  rw [Stacks.CategoryTheory.MonoidalClosed.ihomCoord, Stacks.CategoryTheory.MonoidalClosed.ihomIncl, leftUnitor_inv_naturality_assoc, whisker_exchange_assoc,
     whiskerLeft_curry_ihom_ev_app, comp_whiskerRight]
   simp
 
 /-- Precomposed with the left unitor, the coordinate attached to `e` is evaluation at `e`. -/
-lemma leftUnitor_comp_ihomCoord {F : C} (e : 𝟙_ C ⟶ F) (Y : C) :
-    (λ_ ((ihom F).obj Y)).hom ≫ ihomCoord e Y
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.leftUnitor_comp_ihomCoord {F : C} (e : 𝟙_ C ⟶ F) (Y : C) :
+    (λ_ ((ihom F).obj Y)).hom ≫ Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y
       = (e ▷ (ihom F).obj Y) ≫ (ihom.ev F).app Y := by
-  rw [ihomCoord, Iso.hom_inv_id_assoc]
+  rw [Stacks.CategoryTheory.MonoidalClosed.ihomCoord, Iso.hom_inv_id_assoc]
 
 /-- The uncurried form of the coordinate attached to `e` followed by the inclusion attached to
 `p` is evaluation precomposed with the endomorphism `p ≫ e` of `F`. -/
-lemma uncurry_ihomCoord_comp_ihomIncl {F : C} (e : 𝟙_ C ⟶ F) (p : F ⟶ 𝟙_ C) (Y : C) :
-    uncurry (ihomCoord e Y ≫ ihomIncl p Y)
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.uncurry_ihomCoord_comp_ihomIncl {F : C} (e : 𝟙_ C ⟶ F) (p : F ⟶ 𝟙_ C) (Y : C) :
+    uncurry (Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y ≫ Stacks.CategoryTheory.MonoidalClosed.ihomIncl p Y)
       = ((p ≫ e) ▷ (ihom F).obj Y) ≫ (ihom.ev F).app Y := by
-  calc uncurry (ihomCoord e Y ≫ ihomIncl p Y)
-      = (F ◁ ihomCoord e Y) ≫ (F ◁ ihomIncl p Y) ≫ (ihom.ev F).app Y := by
+  calc uncurry (Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y ≫ Stacks.CategoryTheory.MonoidalClosed.ihomIncl p Y)
+      = (F ◁ Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y) ≫ (F ◁ Stacks.CategoryTheory.MonoidalClosed.ihomIncl p Y) ≫ (ihom.ev F).app Y := by
         rw [uncurry_eq, MonoidalCategory.whiskerLeft_comp, Category.assoc]
-    _ = (F ◁ ihomCoord e Y) ≫ (p ▷ Y) ≫ (λ_ Y).hom := by
-        rw [ihomIncl, whiskerLeft_curry_ihom_ev_app]
-    _ = (p ▷ (ihom F).obj Y) ≫ (𝟙_ C ◁ ihomCoord e Y) ≫ (λ_ Y).hom := by
+    _ = (F ◁ Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y) ≫ (p ▷ Y) ≫ (λ_ Y).hom := by
+        rw [Stacks.CategoryTheory.MonoidalClosed.ihomIncl, whiskerLeft_curry_ihom_ev_app]
+    _ = (p ▷ (ihom F).obj Y) ≫ (𝟙_ C ◁ Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y) ≫ (λ_ Y).hom := by
         rw [whisker_exchange_assoc]
-    _ = (p ▷ (ihom F).obj Y) ≫ (λ_ ((ihom F).obj Y)).hom ≫ ihomCoord e Y := by
+    _ = (p ▷ (ihom F).obj Y) ≫ (λ_ ((ihom F).obj Y)).hom ≫ Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y := by
         simp
     _ = ((p ≫ e) ▷ (ihom F).obj Y) ≫ (ihom.ev F).app Y := by
-        rw [leftUnitor_comp_ihomCoord, comp_whiskerRight, Category.assoc]
+        rw [Stacks.CategoryTheory.MonoidalClosed.leftUnitor_comp_ihomCoord, comp_whiskerRight, Category.assoc]
 
 section Preadditive
 
@@ -182,10 +182,10 @@ variable [Preadditive C] [MonoidalPreadditive C]
 
 /-- The coordinates and the inclusions of an internal hom are a system of matrix units: on the
 diagonal of a dual basis the composite is the identity, off the diagonal it is zero. -/
-lemma ihomIncl_comp_ihomCoord_ite {F : C} (p : F ⟶ 𝟙_ C) (e : 𝟙_ C ⟶ F) (Y : C) {P : Prop}
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.ihomIncl_comp_ihomCoord_ite {F : C} (p : F ⟶ 𝟙_ C) (e : 𝟙_ C ⟶ F) (Y : C) {P : Prop}
     [Decidable P] (h : e ≫ p = if P then 𝟙 (𝟙_ C) else 0) :
-    ihomIncl p Y ≫ ihomCoord e Y = if P then 𝟙 Y else 0 := by
-  rw [ihomIncl_comp_ihomCoord, h]
+    Stacks.CategoryTheory.MonoidalClosed.ihomIncl p Y ≫ Stacks.CategoryTheory.MonoidalClosed.ihomCoord e Y = if P then 𝟙 Y else 0 := by
+  rw [Stacks.CategoryTheory.MonoidalClosed.ihomIncl_comp_ihomCoord, h]
   by_cases hP : P
   · rw [ite_eq_left hP, ite_eq_left hP, MonoidalCategory.id_whiskerRight, Category.id_comp,
       Iso.inv_hom_id]
@@ -193,39 +193,39 @@ lemma ihomIncl_comp_ihomCoord_ite {F : C} (p : F ⟶ 𝟙_ C) (e : 𝟙_ C ⟶ F
       Limits.comp_zero]
 
 /-- **A finite dual basis of `F` splits the internal hom out of `F` into its coordinates.** -/
-lemma sum_ihomCoord_comp_ihomIncl {F : C} {ι : Type*} (s : Finset ι)
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.sum_ihomCoord_comp_ihomIncl {F : C} {ι : Type*} (s : Finset ι)
     (e : ι → (𝟙_ C ⟶ F)) (p : ι → (F ⟶ 𝟙_ C)) (htot : ∑ i ∈ s, p i ≫ e i = 𝟙 F) (Y : C) :
-    ∑ i ∈ s, ihomCoord (e i) Y ≫ ihomIncl (p i) Y = 𝟙 ((ihom F).obj Y) := by
+    ∑ i ∈ s, Stacks.CategoryTheory.MonoidalClosed.ihomCoord (e i) Y ≫ Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) Y = 𝟙 ((ihom F).obj Y) := by
   apply uncurry_injective
-  have h : uncurry (∑ i ∈ s, ihomCoord (e i) Y ≫ ihomIncl (p i) Y)
-      = ∑ i ∈ s, uncurry (ihomCoord (e i) Y ≫ ihomIncl (p i) Y) := by
+  have h : uncurry (∑ i ∈ s, Stacks.CategoryTheory.MonoidalClosed.ihomCoord (e i) Y ≫ Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) Y)
+      = ∑ i ∈ s, uncurry (Stacks.CategoryTheory.MonoidalClosed.ihomCoord (e i) Y ≫ Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) Y) := by
     simp only [uncurry_eq, whiskerLeft_sum, Preadditive.sum_comp]
   rw [h, uncurry_id_eq_ev]
-  simp only [uncurry_ihomCoord_comp_ihomIncl]
+  simp only [Stacks.CategoryTheory.MonoidalClosed.uncurry_ihomCoord_comp_ihomIncl]
   rw [← Preadditive.sum_comp, ← sum_whiskerRight, htot]
   simp
 
 /-- **Morphisms out of an internal hom `F ⟶[C] Y` are determined by their composites with the
 coordinate inclusions**, when `F` has a finite dual basis. -/
-theorem hom_ext_of_dualBasis {F : C} {ι : Type*} (s : Finset ι)
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.hom_ext_of_dualBasis {F : C} {ι : Type*} (s : Finset ι)
     (e : ι → (𝟙_ C ⟶ F)) (p : ι → (F ⟶ 𝟙_ C)) (htot : ∑ i ∈ s, p i ≫ e i = 𝟙 F)
     {Y M : C} {θ θ' : (ihom F).obj Y ⟶ M}
-    (h : ∀ i ∈ s, ihomIncl (p i) Y ≫ θ = ihomIncl (p i) Y ≫ θ') : θ = θ' := by
+    (h : ∀ i ∈ s, Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) Y ≫ θ = Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) Y ≫ θ') : θ = θ' := by
   rw [← Category.id_comp θ, ← Category.id_comp θ',
-    ← sum_ihomCoord_comp_ihomIncl s e p htot Y, Preadditive.sum_comp, Preadditive.sum_comp]
+    ← Stacks.CategoryTheory.MonoidalClosed.sum_ihomCoord_comp_ihomIncl s e p htot Y, Preadditive.sum_comp, Preadditive.sum_comp]
   exact Finset.sum_congr rfl fun i hi => by
     rw [Category.assoc, Category.assoc, h i hi]
 
 /-- **Morphisms out of an internal hom `F ⟶[C] Y` agreeing on all points are equal**, when `F`
 has a finite dual basis and `Y` is generated by its points. -/
-theorem hom_ext_of_curry' {F : C} {ι : Type*} (s : Finset ι)
+theorem _root_.Stacks.CategoryTheory.MonoidalClosed.hom_ext_of_curry' {F : C} {ι : Type*} (s : Finset ι)
     (e : ι → (𝟙_ C ⟶ F)) (p : ι → (F ⟶ 𝟙_ C)) (htot : ∑ i ∈ s, p i ≫ e i = 𝟙 F)
     {Y M : C}
     (hY : ∀ {N : C} {u v : Y ⟶ N}, (∀ d : 𝟙_ C ⟶ Y, d ≫ u = d ≫ v) → u = v)
     {θ θ' : (ihom F).obj Y ⟶ M}
     (h : ∀ f : F ⟶ Y, curry' f ≫ θ = curry' f ≫ θ') : θ = θ' := by
-  refine hom_ext_of_dualBasis s e p htot fun i _ => hY fun d => ?_
-  rw [← Category.assoc, ← Category.assoc, ← curry'_uncurry' (d ≫ ihomIncl (p i) Y)]
+  refine Stacks.CategoryTheory.MonoidalClosed.hom_ext_of_dualBasis s e p htot fun i _ => hY fun d => ?_
+  rw [← Category.assoc, ← Category.assoc, ← curry'_uncurry' (d ≫ Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) Y)]
   exact h _
 
 /-- **An object with a matching family of points indexed by `ι × ι` is the internal endomorphism
@@ -233,25 +233,25 @@ object of an object with a dual basis indexed by `ι`.** The data is: a dual bas
 indexed by a finite type `ι`; an object `Q` with a jointly epimorphic family of points
 `d : ι × ι → (𝟙_ C ⟶ Q)` and "row" morphisms `row i : F ⟶ Q` with `e j ≫ row i = d (i, j)`; and a
 morphism `hom : Q ⟶ F ⟶[C] F` carrying `d (i, j)` to the `(i, j)`-th matrix unit. -/
-def ihomIsoOfDualBasis {F Q : C} {ι : Type*} [Fintype ι] [DecidableEq ι]
+def _root_.Stacks.CategoryTheory.MonoidalClosed.ihomIsoOfDualBasis {F Q : C} {ι : Type*} [Fintype ι] [DecidableEq ι]
     (e : ι → (𝟙_ C ⟶ F)) (p : ι → (F ⟶ 𝟙_ C)) (htot : ∑ i, p i ≫ e i = 𝟙 F)
     (hp : ∀ i j, e i ≫ p j = if i = j then 𝟙 (𝟙_ C) else 0)
     (d : ι × ι → (𝟙_ C ⟶ Q)) (row : ι → (F ⟶ Q)) (hrow : ∀ i j, e j ≫ row i = d (i, j))
     (hF : ∀ {N : C} {u v : F ⟶ N}, (∀ i, e i ≫ u = e i ≫ v) → u = v)
     (hQ : ∀ {N : C} {u v : Q ⟶ N}, (∀ k, d k ≫ u = d k ≫ v) → u = v)
     (hom : Q ⟶ (ihom F).obj F)
-    (hhom : ∀ i j, d (i, j) ≫ hom = e j ≫ ihomIncl (p i) F) :
+    (hhom : ∀ i j, d (i, j) ≫ hom = e j ≫ Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) F) :
     Q ≅ (ihom F).obj F where
   hom := hom
-  inv := ∑ i, ihomCoord (e i) F ≫ row i
+  inv := ∑ i, Stacks.CategoryTheory.MonoidalClosed.ihomCoord (e i) F ≫ row i
   hom_inv_id := by
     refine hQ fun k => ?_
     obtain ⟨a, b⟩ := k
-    have key : ∀ m : ι, d (a, b) ≫ hom ≫ ihomCoord (e m) F ≫ row m
+    have key : ∀ m : ι, d (a, b) ≫ hom ≫ Stacks.CategoryTheory.MonoidalClosed.ihomCoord (e m) F ≫ row m
         = if m = a then d (a, b) else 0 := by
       intro m
       rw [← Category.assoc (d (a, b)), hhom a b, Category.assoc,
-        ← Category.assoc (ihomIncl (p a) F), ihomIncl_comp_ihomCoord_ite _ _ _ (hp m a)]
+        ← Category.assoc (Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p a) F), Stacks.CategoryTheory.MonoidalClosed.ihomIncl_comp_ihomCoord_ite _ _ _ (hp m a)]
       by_cases hm : m = a
       · rw [ite_eq_left hm, ite_eq_left hm, Category.id_comp, hm, hrow a b]
       · rw [ite_eq_right hm, ite_eq_right hm, Limits.zero_comp, Limits.comp_zero]
@@ -260,11 +260,11 @@ def ihomIsoOfDualBasis {F Q : C} {ι : Type*} [Fintype ι] [DecidableEq ι]
     rw [Finset.sum_ite_eq' Finset.univ a (fun _ => d (a, b)), Category.comp_id,
       ite_eq_left (Finset.mem_univ a)]
   inv_hom_id := by
-    have hrowhom : ∀ i, row i ≫ hom = ihomIncl (p i) F := fun i =>
+    have hrowhom : ∀ i, row i ≫ hom = Stacks.CategoryTheory.MonoidalClosed.ihomIncl (p i) F := fun i =>
       hF fun j => by rw [← Category.assoc, hrow i j, hhom i j]
     rw [Preadditive.sum_comp]
     simp only [Category.assoc, hrowhom]
-    exact sum_ihomCoord_comp_ihomIncl Finset.univ e p htot F
+    exact Stacks.CategoryTheory.MonoidalClosed.sum_ihomCoord_comp_ihomIncl Finset.univ e p htot F
 
 end Preadditive
 
@@ -328,7 +328,7 @@ theorem endAlgebra_freeModule_hom_ext {I : Type u} [Finite I] {M : ModuleSheaf S
   classical
   let := Fintype.ofFinite I
   let : MonoidalPreadditive (ModuleSheaf S) := Strict.monoidalPreadditiveRingSheaf S.sheaf
-  exact MonoidalClosed.hom_ext_of_curry' Finset.univ (fun i => freeInj (S := S) i)
+  exact CategoryTheory.MonoidalClosed.hom_ext_of_curry' Finset.univ (fun i => freeInj (S := S) i)
     (fun j => freeProj j) sum_freeProj_comp_freeInj
     (fun hd => freeModule_hom_ext hd) h
 
@@ -346,10 +346,10 @@ induces on endomorphisms**, for a finite index type `I`. -/
 theorem eq_of_pointMap_eq {I : Type u} [Finite I] {E : ModuleSheaf S}
     {θ θ' : endAlgebra (freeModule S I) ⟶ endAlgebra E}
     (h : ∀ f : freeModule S I ⟶ freeModule S I,
-      MonoidalClosed.pointMap θ f = MonoidalClosed.pointMap θ' f) :
+      CategoryTheory.MonoidalClosed.pointMap θ f = CategoryTheory.MonoidalClosed.pointMap θ' f) :
     θ = θ' := by
   refine endAlgebra_freeModule_hom_ext' fun f => ?_
-  rw [← MonoidalClosed.curry'_pointMap θ f, ← MonoidalClosed.curry'_pointMap θ' f, h f]
+  rw [← CategoryTheory.MonoidalClosed.curry'_pointMap θ f, ← CategoryTheory.MonoidalClosed.curry'_pointMap θ' f, h f]
 
 /-! ### The endomorphism algebra of a finite free sheaf of modules is free -/
 
@@ -361,7 +361,7 @@ def freeProdToEndAlgebra {I : Type u} [DecidableEq I] :
   Cofan.IsColimit.desc
     (SheafOfModules.isColimitFreeCofan (R := Tensor.ringSheaf S.sheaf) (I × I))
     (fun k => freeInj (S := S) k.2 ≫
-      MonoidalClosed.ihomIncl (freeProj (S := S) k.1) (freeModule S I))
+      CategoryTheory.MonoidalClosed.ihomIncl (freeProj (S := S) k.1) (freeModule S I))
 
 /-- The comparison `freeProdToEndAlgebra` sends the generator indexed by `(i, j)` to the
 elementary endomorphism which reads off the `i`-th coordinate and writes it in the `j`-th
@@ -370,11 +370,11 @@ place. -/
 lemma freeInj_comp_freeProdToEndAlgebra {I : Type u} [DecidableEq I] (i j : I) :
     freeInj (S := S) (i, j) ≫ freeProdToEndAlgebra
       = freeInj (S := S) j ≫
-        MonoidalClosed.ihomIncl (freeProj (S := S) i) (freeModule S I) :=
+        CategoryTheory.MonoidalClosed.ihomIncl (freeProj (S := S) i) (freeModule S I) :=
   Cofan.IsColimit.fac
     (SheafOfModules.isColimitFreeCofan (R := Tensor.ringSheaf S.sheaf) (I × I))
     (fun k => freeInj (S := S) k.2 ≫
-      MonoidalClosed.ihomIncl (freeProj (S := S) k.1) (freeModule S I)) (i, j)
+      CategoryTheory.MonoidalClosed.ihomIncl (freeProj (S := S) k.1) (freeModule S I)) (i, j)
 
 /-- **The endomorphism algebra sheaf of a finite free sheaf of `𝒪_S`-modules is itself a finite
 free sheaf of `𝒪_S`-modules**: `𝒪_S^{(I × I)} ≅ End(𝒪_S^{(I)})` as sheaves of modules, the
@@ -382,7 +382,7 @@ isomorphism being the system of matrix units. -/
 def freeProdIsoEndAlgebra (S : Scheme.{u}) (I : Type u) [Fintype I] [DecidableEq I] :
     freeModule S (I × I) ≅ (endAlgebra (freeModule S I)).X :=
   letI : MonoidalPreadditive (ModuleSheaf S) := Strict.monoidalPreadditiveRingSheaf S.sheaf
-  MonoidalClosed.ihomIsoOfDualBasis (fun i => freeInj (S := S) i) (fun j => freeProj j)
+  CategoryTheory.MonoidalClosed.ihomIsoOfDualBasis (fun i => freeInj (S := S) i) (fun j => freeProj j)
     sum_freeProj_comp_freeInj freeInj_comp_freeProj (fun k => freeInj (S := S) k)
     (fun i => SheafOfModules.freeMap (R := Tensor.ringSheaf S.sheaf) (fun j => (i, j)))
     (fun i j => SheafOfModules.ιFree_freeMap (fun j => (i, j)) j)

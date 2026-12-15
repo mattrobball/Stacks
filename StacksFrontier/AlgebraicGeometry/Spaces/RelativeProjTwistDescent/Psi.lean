@@ -45,11 +45,12 @@ images of attached modules along `π_U`
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry (Tag07ZGTwist.twistAlgebra GluedTwistAlgebra.twistDataOfGradedAlgebra)
 
@@ -61,7 +62,7 @@ namespace AlgebraicGeometry.Space
 abbrev presentationPointPieceQcoh {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS} (Px : Presentation B S hS X.obj X.property)
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite) (n : ℤ) :
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) (n : ℤ) :
     (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj Px.U).ringCatSheaf).FullSubcategory :=
   zariskiReadingQcoh Px.U ((etalePointAlgebra A Px.U Px.toSpace).piece n)
@@ -87,7 +88,7 @@ section ChartSource
 attribute [local irreducible] CategoryTheory.yoneda
 
 variable (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-  (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+  (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
 
 /-- **The inverse image of `π^*𝒜_n` along the atlas `c : P_U ⟶ P` of the presentation of `P` is
 the module attached by Stacks 03DX (2) to `π_U^*(u^*𝒜)_n`**, for `π_U : P_U ⟶ U` the structure
@@ -205,3 +206,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

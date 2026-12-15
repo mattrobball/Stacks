@@ -44,16 +44,18 @@ adjointness, continuity or smallness hypothesis is needed for the comparison its
   continuous `m`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits Opposite
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ v₃ v₄ w' u₁ u₂ u₃ u₄ w
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {E : Type u₃} [Category.{v₃} E] {O : Type u₄} [Category.{v₄} O]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {E : Type u₃} [CategoryTheory.Category.{v₃} E] {O : Type u₄} [CategoryTheory.Category.{v₄} O]
 
 /-- **A hom-set comparison between two functors out of a common source.** The datum of a
 bijection `(κ.obj X ⟶ W.obj Y) ≃ (v.obj X ⟶ m.obj Y)` which is natural in both variables.
@@ -105,11 +107,11 @@ lemma symm_equiv (X : C) (Y : O) : h.symm.equiv X Y = (h.equiv X Y).symm := rfl
 object of `StructuredArrow (op (m.obj Z)) v.op`, and naturality in the source variable says that
 this is functorial. -/
 def structuredArrowFunctor (Z : O) :
-    StructuredArrow (op (W.obj Z)) κ.op ⥤ StructuredArrow (op (m.obj Z)) v.op where
-  obj g := StructuredArrow.mk (Y := g.right) (h.equiv g.right.unop Z g.hom.unop).op
-  map {g g'} φ := StructuredArrow.homMk φ.right (by
+    CategoryTheory.StructuredArrow (op (W.obj Z)) κ.op ⥤ CategoryTheory.StructuredArrow (op (m.obj Z)) v.op where
+  obj g := CategoryTheory.StructuredArrow.mk (Y := g.right) (h.equiv g.right.unop Z g.hom.unop).op
+  map {g g'} φ := CategoryTheory.StructuredArrow.homMk φ.right (by
     have hw : g'.hom.unop = κ.map φ.right.unop ≫ g.hom.unop := by
-      conv_lhs => rw [← StructuredArrow.w φ]
+      conv_lhs => rw [← CategoryTheory.StructuredArrow.w φ]
       simp
     apply Quiver.Hom.unop_inj
     simp [hw, h.equiv_comp_left])
@@ -118,52 +120,52 @@ def structuredArrowFunctor (Z : O) :
 
 /-- The transport of a structured arrow has the same underlying object of `Cᵒᵖ`. -/
 @[simp]
-lemma structuredArrowFunctor_obj_right (Z : O) (g : StructuredArrow (op (W.obj Z)) κ.op) :
+lemma structuredArrowFunctor_obj_right (Z : O) (g : CategoryTheory.StructuredArrow (op (W.obj Z)) κ.op) :
     ((h.structuredArrowFunctor Z).obj g).right = g.right := rfl
 
 /-- The morphism of the transport of a structured arrow is the image of its morphism under the
 comparison bijection. -/
 @[simp]
-lemma structuredArrowFunctor_obj_hom (Z : O) (g : StructuredArrow (op (W.obj Z)) κ.op) :
+lemma structuredArrowFunctor_obj_hom (Z : O) (g : CategoryTheory.StructuredArrow (op (W.obj Z)) κ.op) :
     ((h.structuredArrowFunctor Z).obj g).hom = (h.equiv g.right.unop Z g.hom.unop).op := rfl
 
 /-- The transport of a morphism of structured arrows has the same underlying morphism of `Cᵒᵖ`. -/
 @[simp]
-lemma structuredArrowFunctor_map_right (Z : O) {g g' : StructuredArrow (op (W.obj Z)) κ.op}
+lemma structuredArrowFunctor_map_right (Z : O) {g g' : CategoryTheory.StructuredArrow (op (W.obj Z)) κ.op}
     (φ : g ⟶ g') : ((h.structuredArrowFunctor Z).map φ).right = φ.right := rfl
 
 /-- **The transport of structured arrows is compatible with the projections to the source
 category.**  Both functors send a structured arrow to its underlying object of `C` and a morphism
 to its underlying morphism, so they are equal. -/
 lemma structuredArrowFunctor_comp_proj (Z : O) :
-    h.structuredArrowFunctor Z ⋙ StructuredArrow.proj (op (m.obj Z)) v.op =
-      StructuredArrow.proj (op (W.obj Z)) κ.op := rfl
+    h.structuredArrowFunctor Z ⋙ CategoryTheory.StructuredArrow.proj (op (m.obj Z)) v.op =
+      CategoryTheory.StructuredArrow.proj (op (W.obj Z)) κ.op := rfl
 
 /-- **The two index categories computing the two right Kan extensions are equivalent.** The
 functor and its inverse are the transports of structured arrows along the comparison datum and
 along its inverse; the unit and counit are the identity on the underlying object of `C`, since
 the two bijections are mutually inverse. -/
 def structuredArrowEquiv (Z : O) :
-    StructuredArrow (op (W.obj Z)) κ.op ≌ StructuredArrow (op (m.obj Z)) v.op where
+    CategoryTheory.StructuredArrow (op (W.obj Z)) κ.op ≌ CategoryTheory.StructuredArrow (op (m.obj Z)) v.op where
   functor := h.structuredArrowFunctor Z
   inverse := h.symm.structuredArrowFunctor Z
-  unitIso := NatIso.ofComponents
-    (fun g => StructuredArrow.isoMk (Iso.refl _) (by
+  unitIso := CategoryTheory.NatIso.ofComponents
+    (fun g => CategoryTheory.StructuredArrow.isoMk (CategoryTheory.Iso.refl _) (by
       apply Quiver.Hom.unop_inj
-      simp only [Functor.id_obj, Functor.comp_obj, Iso.refl_hom, Functor.map_id,
-        Category.comp_id, Quiver.Hom.unop_op, structuredArrowFunctor_obj_hom,
+      simp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Iso.refl_hom, CategoryTheory.Functor.map_id,
+        comp_id, Quiver.Hom.unop_op, structuredArrowFunctor_obj_hom,
         structuredArrowFunctor_obj_right, symm_equiv]
       exact (Equiv.symm_apply_apply _ _).symm))
-    (fun _ => StructuredArrow.ext _ _ ((Category.comp_id _).trans (Category.id_comp _).symm))
-  counitIso := NatIso.ofComponents
-    (fun s => StructuredArrow.isoMk (Iso.refl _) (by
+    (fun _ => CategoryTheory.StructuredArrow.ext _ _ ((comp_id _).trans (id_comp _).symm))
+  counitIso := CategoryTheory.NatIso.ofComponents
+    (fun s => CategoryTheory.StructuredArrow.isoMk (CategoryTheory.Iso.refl _) (by
       apply Quiver.Hom.unop_inj
-      simp only [Functor.id_obj, Functor.comp_obj, Iso.refl_hom, Functor.map_id,
-        Category.comp_id, Quiver.Hom.unop_op, structuredArrowFunctor_obj_hom,
+      simp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Iso.refl_hom, CategoryTheory.Functor.map_id,
+        comp_id, Quiver.Hom.unop_op, structuredArrowFunctor_obj_hom,
         structuredArrowFunctor_obj_right, symm_equiv]
       exact Equiv.apply_symm_apply _ _))
-    (fun _ => StructuredArrow.ext _ _ ((Category.comp_id _).trans (Category.id_comp _).symm))
-  functor_unitIso_comp _ := StructuredArrow.ext _ _ (Category.comp_id _)
+    (fun _ => CategoryTheory.StructuredArrow.ext _ _ ((comp_id _).trans (id_comp _).symm))
+  functor_unitIso_comp _ := CategoryTheory.StructuredArrow.ext _ _ (comp_id _)
 
 /-- The functor of `RanComparison.structuredArrowEquiv` is
 `RanComparison.structuredArrowFunctor`. -/
@@ -180,12 +182,12 @@ lemma structuredArrowEquiv_inverse (Z : O) :
 /-- The counit of `RanComparison.structuredArrowEquiv` is the identity on underlying objects. -/
 @[simp]
 lemma structuredArrowEquiv_counit_app_right (Z : O)
-    (s : StructuredArrow (op (m.obj Z)) v.op) :
+    (s : CategoryTheory.StructuredArrow (op (m.obj Z)) v.op) :
     ((h.structuredArrowEquiv Z).counit.app s).right = 𝟙 s.right := rfl
 
 section
 
-variable (A : Type w) [Category.{w'} A]
+variable (A : Type w) [CategoryTheory.Category.{w'} A]
   [∀ P : Cᵒᵖ ⥤ A, κ.op.HasPointwiseRightKanExtension P]
   [∀ P : Cᵒᵖ ⥤ A, v.op.HasPointwiseRightKanExtension P]
 
@@ -194,8 +196,8 @@ omit [∀ P : Cᵒᵖ ⥤ A, κ.op.HasPointwiseRightKanExtension P]
 /-- **The transport of structured arrows is compatible with the projections, after evaluating a
 presheaf.**  This is `RanComparison.structuredArrowFunctor_comp_proj` composed with `P`. -/
 lemma structuredArrowFunctor_comp_proj_comp (P : Cᵒᵖ ⥤ A) (Z : O) :
-    h.structuredArrowFunctor Z ⋙ StructuredArrow.proj (op (m.obj Z)) v.op ⋙ P =
-      StructuredArrow.proj (op (W.obj Z)) κ.op ⋙ P := rfl
+    h.structuredArrowFunctor Z ⋙ CategoryTheory.StructuredArrow.proj (op (m.obj Z)) v.op ⋙ P =
+      CategoryTheory.StructuredArrow.proj (op (W.obj Z)) κ.op ⋙ P := rfl
 
 /-- **The two right Kan extensions agree at each object.** Both values are limits of `P` over a
 structured-arrow category, and `RanComparison.structuredArrowEquiv` is an equivalence between
@@ -204,30 +206,30 @@ noncomputable def ranObjIso (P : Cᵒᵖ ⥤ A) (Z : O) :
     (κ.op.ran.obj P).obj (op (W.obj Z)) ≅ (v.op.ran.obj P).obj (op (m.obj Z)) :=
   κ.op.ranObjObjIsoLimit P (op (W.obj Z)) ≪≫
     HasLimit.isoOfEquivalence (h.structuredArrowEquiv Z)
-      (eqToIso (h.structuredArrowFunctor_comp_proj_comp A P Z)) ≪≫
+      (CategoryTheory.eqToIso (h.structuredArrowFunctor_comp_proj_comp A P Z)) ≪≫
     (v.op.ranObjObjIsoLimit P (op (m.obj Z))).symm
 
 /-- **The object-level comparison isomorphism, computed against the limit cone presenting the
 target.** Composing with the leg of that cone indexed by a structured arrow `s` gives the leg
 indexed by the structured arrow obtained from `s` through the inverse comparison datum. -/
 @[reassoc]
-lemma ranObjIso_hom_comp (P : Cᵒᵖ ⥤ A) (Z : O) (s : StructuredArrow (op (m.obj Z)) v.op) :
+lemma ranObjIso_hom_comp (P : Cᵒᵖ ⥤ A) (Z : O) (s : CategoryTheory.StructuredArrow (op (m.obj Z)) v.op) :
     (h.ranObjIso A P Z).hom ≫
         (v.op.ran.obj P).map s.hom ≫ (v.op.ranCounit.app P).app s.right =
       (κ.op.ran.obj P).map ((h.equiv s.right.unop Z).symm s.hom.unop).op ≫
         (κ.op.ranCounit.app P).app s.right := by
-  simp only [ranObjIso, Iso.trans_hom, Iso.symm_hom, Category.assoc,
-    Functor.ranObjObjIsoLimit_inv_π]
+  simp only [ranObjIso, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, assoc,
+    CategoryTheory.Functor.ranObjObjIsoLimit_inv_π]
   rw [HasLimit.isoOfEquivalence_hom_π]
   change (κ.op.ranObjObjIsoLimit P (op (W.obj Z))).hom ≫
-      limit.π (StructuredArrow.proj (op (W.obj Z)) κ.op ⋙ P)
+      limit.π (CategoryTheory.StructuredArrow.proj (op (W.obj Z)) κ.op ⋙ P)
           ((h.structuredArrowEquiv Z).inverse.obj s) ≫
-        𝟙 ((StructuredArrow.proj (op (W.obj Z)) κ.op ⋙ P).obj
+        𝟙 ((CategoryTheory.StructuredArrow.proj (op (W.obj Z)) κ.op ⋙ P).obj
             ((h.structuredArrowEquiv Z).inverse.obj s)) ≫
-          (StructuredArrow.proj (op (W.obj Z)) κ.op ⋙ P).map
+          (CategoryTheory.StructuredArrow.proj (op (W.obj Z)) κ.op ⋙ P).map
             (𝟙 ((h.structuredArrowEquiv Z).inverse.obj s)) = _
-  rw [Functor.map_id, Category.comp_id, Category.comp_id,
-    Functor.ranObjObjIsoLimit_hom_π]
+  rw [CategoryTheory.Functor.map_id, comp_id, comp_id,
+    CategoryTheory.Functor.ranObjObjIsoLimit_hom_π]
   simp
 
 /-- **`RanComparison.ranObjIso_hom_comp` phrased for a bare morphism.** A morphism
@@ -238,17 +240,17 @@ lemma ranObjIso_hom_comp' (P : Cᵒᵖ ⥤ A) (Z : O) {X : Cᵒᵖ} (φ : op (m.
     (h.ranObjIso A P Z).hom ≫ (v.op.ran.obj P).map φ ≫ (v.op.ranCounit.app P).app X =
       (κ.op.ran.obj P).map ((h.equiv X.unop Z).symm φ.unop).op ≫
         (κ.op.ranCounit.app P).app X :=
-  h.ranObjIso_hom_comp A P Z (StructuredArrow.mk φ)
+  h.ranObjIso_hom_comp A P Z (CategoryTheory.StructuredArrow.mk φ)
 
 /-- Maps into `(v.op.ran.obj P).obj (op (m.obj Z))` are equal if they agree after composing with
 every leg of the limit cone presenting it. -/
 private lemma ran_obj_hom_ext (P : Cᵒᵖ ⥤ A) (Z : O) {T : A}
     (f g : T ⟶ (v.op.ran.obj P).obj (op (m.obj Z)))
-    (H : ∀ s : StructuredArrow (op (m.obj Z)) v.op,
+    (H : ∀ s : CategoryTheory.StructuredArrow (op (m.obj Z)) v.op,
       f ≫ (v.op.ran.obj P).map s.hom ≫ (v.op.ranCounit.app P).app s.right =
         g ≫ (v.op.ran.obj P).map s.hom ≫ (v.op.ranCounit.app P).app s.right) :
     f = g := by
-  refine (Iso.cancel_iso_hom_right _ _ (v.op.ranObjObjIsoLimit P (op (m.obj Z)))).mp ?_
+  refine (CategoryTheory.Iso.cancel_iso_hom_right _ _ (v.op.ranObjObjIsoLimit P (op (m.obj Z)))).mp ?_
   refine limit.hom_ext fun s => ?_
   simpa using H s
 
@@ -264,8 +266,8 @@ lemma ranObjIso_naturality (P : Cᵒᵖ ⥤ A) {Z Z' : O} (b : Z' ⟶ Z) :
     apply Quiver.Hom.unop_inj
     simpa using h.symm_equiv_comp_right s.right.unop b s.hom.unop
   simp only [assoc]
-  rw [← Functor.map_comp_assoc (v.op.ran.obj P) (m.map b).op s.hom,
-    h.ranObjIso_hom_comp', h.ranObjIso_hom_comp', key, Functor.map_comp, assoc]
+  rw [← CategoryTheory.Functor.map_comp_assoc (v.op.ran.obj P) (m.map b).op s.hom,
+    h.ranObjIso_hom_comp', h.ranObjIso_hom_comp', key, CategoryTheory.Functor.map_comp, assoc]
 
 /-- **The object-level comparison isomorphisms are natural in the presheaf.** Both sides, tested
 against the limit cone presenting the target, reduce to the same composite once the map induced
@@ -274,13 +276,13 @@ lemma ranObjIso_naturality_app (Z : O) {P P' : Cᵒᵖ ⥤ A} (η : P ⟶ P') :
     (κ.op.ran.map η).app (op (W.obj Z)) ≫ (h.ranObjIso A P' Z).hom =
       (h.ranObjIso A P Z).hom ≫ (v.op.ran.map η).app (op (m.obj Z)) := by
   refine ran_obj_hom_ext A P' Z _ _ fun s => ?_
-  have hκ := congr_app (κ.op.ranCounit.naturality η) s.right
-  have hv := congr_app (v.op.ranCounit.naturality η) s.right
+  have hκ := CategoryTheory.congr_app (κ.op.ranCounit.naturality η) s.right
+  have hv := CategoryTheory.congr_app (v.op.ranCounit.naturality η) s.right
   dsimp at hκ hv
   have hv' : (v.op.ran.map η).app (v.op.obj s.right) ≫ (v.op.ranCounit.app P').app s.right =
       (v.op.ranCounit.app P).app s.right ≫ η.app s.right := hv
   simp only [assoc]
-  rw [h.ranObjIso_hom_comp', ← NatTrans.naturality_assoc, hκ, ← NatTrans.naturality_assoc, hv',
+  rw [h.ranObjIso_hom_comp', ← CategoryTheory.NatTrans.naturality_assoc, hκ, ← CategoryTheory.NatTrans.naturality_assoc, hv',
     h.ranObjIso_hom_comp'_assoc]
 
 end
@@ -298,13 +300,13 @@ object of `O` the two values are limits of `P` over equivalent index categories
 (`CategoryTheory.RanComparison.ranObjIso`), and those identifications are natural in both
 arguments. -/
 noncomputable def ranComparisonIso (h : RanComparison κ v W m)
-    (A : Type w) [Category.{w'} A]
+    (A : Type w) [CategoryTheory.Category.{w'} A]
     [∀ P : Cᵒᵖ ⥤ A, κ.op.HasPointwiseRightKanExtension P]
     [∀ P : Cᵒᵖ ⥤ A, v.op.HasPointwiseRightKanExtension P] :
-    κ.op.ran ⋙ (Functor.whiskeringLeft Oᵒᵖ Dᵒᵖ A).obj W.op ≅
-      v.op.ran ⋙ (Functor.whiskeringLeft Oᵒᵖ Eᵒᵖ A).obj m.op :=
-  NatIso.ofComponents
-    (fun P => NatIso.ofComponents (fun Y => h.ranObjIso A P Y.unop)
+    κ.op.ran ⋙ (CategoryTheory.Functor.whiskeringLeft Oᵒᵖ Dᵒᵖ A).obj W.op ≅
+      v.op.ran ⋙ (CategoryTheory.Functor.whiskeringLeft Oᵒᵖ Eᵒᵖ A).obj m.op :=
+  CategoryTheory.NatIso.ofComponents
+    (fun P => CategoryTheory.NatIso.ofComponents (fun Y => h.ranObjIso A P Y.unop)
       (fun {_ Y'} f => h.ranObjIso_naturality A P f.unop))
     (fun {_ _} η => by
       ext Y
@@ -326,20 +328,21 @@ the fully faithful inclusion `sheafToPresheaf M A` turns both composites into
 `sheafToPresheaf J A` followed by the two restricted right Kan extensions compared by
 `CategoryTheory.ranComparisonIso`; the inclusion may then be cancelled. -/
 noncomputable def ranComparisonSheafIso (h : RanComparison κ v W m)
-    (A : Type w) [Category.{w'} A]
-    (J : GrothendieckTopology C) (K : GrothendieckTopology D) (L : GrothendieckTopology E)
-    (M : GrothendieckTopology O)
+    (A : Type w) [CategoryTheory.Category.{w'} A]
+    (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D) (L : CategoryTheory.GrothendieckTopology E)
+    (M : CategoryTheory.GrothendieckTopology O)
     [κ.IsCocontinuous J K] [v.IsCocontinuous J L]
     [W.IsContinuous M K] [m.IsContinuous M L]
     [∀ P : Cᵒᵖ ⥤ A, κ.op.HasPointwiseRightKanExtension P]
     [∀ P : Cᵒᵖ ⥤ A, v.op.HasPointwiseRightKanExtension P] :
     κ.sheafPushforwardCocontinuous A J K ⋙ W.sheafPushforwardContinuous A M K ≅
       v.sheafPushforwardCocontinuous A J L ⋙ m.sheafPushforwardContinuous A M L :=
-  Functor.fullyFaithfulCancelRight (sheafToPresheaf M A)
-    (Functor.isoWhiskerLeft (sheafToPresheaf J A) (ranComparisonIso h A))
+  CategoryTheory.Functor.fullyFaithfulCancelRight (CategoryTheory.sheafToPresheaf M A)
+    (CategoryTheory.Functor.isoWhiskerLeft (CategoryTheory.sheafToPresheaf J A) (ranComparisonIso h A))
 
 end
 
 end CategoryTheory
 
 end
+end Stacks

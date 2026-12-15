@@ -75,8 +75,8 @@ so nothing in this file covers a tag.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
-open CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Functor _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 namespace Stacks.CategoryTheory.BaseChange
 
@@ -243,11 +243,11 @@ universe uR uA uRp v
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
-attribute [local instance] extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 variable {R : Type uR} {A : Type uA} {R' : Type uRp} [CommRing R] [CommRing A] [CommRing R']
   [Algebra R A] [Algebra R R']
-  (hTor : RingTheory.TorIndependence.TorIndependent R A R')
+  (hTor : Stacks.RingTheory.TorIndependence.TorIndependent R A R')
   (baseChangeR :
     DerivedCategory (ModuleCat.{max v uR uA uRp} R) ⥤
       DerivedCategory (ModuleCat.{max v uR uA uRp} R'))
@@ -296,33 +296,33 @@ transposed away.**  This is
 right-hand side: the square isomorphism `Dualizing.derivedBaseChangeSquareIso` occurs twice, once
 inverted, with the counit of derived extension of scalars along `R → A` between them, all three
 under the adjoint transpose of [stacks 0GMT] along `R' → A ⊗_R R'`. -/
-theorem tensorComparisonOfIso_eq_homEquiv_square
+theorem _root_.Stacks.Dualizing.tensorComparisonOfIso_eq_homEquiv_square
     (X : DerivedCategory (ModuleCat.{max v uR uA uRp} R)) :
     Stacks.CategoryTheory.BaseChange.tensorComparisonOfIso
-        (derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp} (algebraMap R A) Ff alphaf)
-        (derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
+        (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp} (algebraMap R A) Ff alphaf)
+        (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
           (Algebra.TensorProduct.includeRight :
             R' →ₐ[R] TensorProduct R A R').toRingHom Fi alphai)
-        (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+        (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
           Fi alphai)
-        (restrictionBaseChangeIsoGeneral hTor baseChangeR comparisonR hR baseChangeA
+        (Stacks.Dualizing.restrictionBaseChangeIsoGeneral hTor baseChangeR comparisonR hR baseChangeA
           comparisonA hA) X =
       baseChangeR.map
-          ((derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp}
+          ((Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp}
             (algebraMap R A) Ff alphaf).inv.app X) ≫
         (derivedExtensionScalarsAdjunction.{uRp, max uA uRp, max v uR}
               (Algebra.TensorProduct.includeRight :
                 R' →ₐ[R] TensorProduct R A R').toRingHom Fi alphai).homEquiv _ _
-            ((derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR
+            ((Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR
                   comparisonR Fi alphai).inv.app
                 ((ModuleCat.restrictScalars.{max v uR uA uRp}
                   (algebraMap R A)).mapDerivedCategory.obj (Ff.obj X)) ≫
               baseChangeA.map
                   ((derivedExtensionScalarsAdjunction.{uR, uA, max v uRp} (algebraMap R A)
                     Ff alphaf).counit.app (Ff.obj X)) ≫
-                (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR
+                (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR
                   comparisonR Fi alphai).hom.app X) ≫
-          (derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
+          (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
             (Algebra.TensorProduct.includeRight :
               R' →ₐ[R] TensorProduct R A R').toRingHom Fi alphai).hom.app (baseChangeR.obj X) :=
   Stacks.CategoryTheory.BaseChange.tensorComparisonOfIso_eq_homEquiv
@@ -330,14 +330,14 @@ theorem tensorComparisonOfIso_eq_homEquiv_square
     (derivedExtensionScalarsAdjunction.{uRp, max uA uRp, max v uR}
       (Algebra.TensorProduct.includeRight :
         R' →ₐ[R] TensorProduct R A R').toRingHom Fi alphai)
-    (derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp} (algebraMap R A) Ff alphaf)
-    (derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
+    (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp} (algebraMap R A) Ff alphaf)
+    (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
       (Algebra.TensorProduct.includeRight :
         R' →ₐ[R] TensorProduct R A R').toRingHom Fi alphai)
-    (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+    (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
       Fi alphai)
-    (restrictionBaseChangeIsoGeneral hTor baseChangeR comparisonR hR baseChangeA comparisonA hA)
-    (derivedBaseChangeSquareIso_mate_eq' hTor baseChangeR comparisonR baseChangeA comparisonA
+    (Stacks.Dualizing.restrictionBaseChangeIsoGeneral hTor baseChangeR comparisonR hR baseChangeA comparisonA hA)
+    (Stacks.Dualizing.derivedBaseChangeSquareIso_mate_eq' hTor baseChangeR comparisonR baseChangeA comparisonA
       Ff alphaf Fi alphai)
     X
 
@@ -357,30 +357,30 @@ it.  What is left on the left-hand side is: the inverse projection formula over 
 over [stacks 0GMT] along `R → R'` of the transpose over [stacks 0GMT] along `R' → A ⊗_R R'` of the
 square isomorphism `Dualizing.derivedBaseChangeSquareIso` conjugating a counit, and the projection
 formula over `R'`. -/
-theorem tensorComparisonCompatibility_of_homEquiv_square
+theorem _root_.Stacks.Dualizing.tensorComparisonCompatibility_of_homEquiv_square
     (X : DerivedCategory (ModuleCat.{max v uR uA uRp} R))
-    (h : (derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp}
+    (h : (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp}
             (algebraMap R A) Ff alphaf).inv.app X ≫
           (derivedExtensionScalarsAdjunction.{uR, uRp, max v uA} (algebraMap R R') baseChangeR
               comparisonR).homEquiv _ _
             ((derivedExtensionScalarsAdjunction.{uRp, max uA uRp, max v uR}
                   (Algebra.TensorProduct.includeRight :
                     R' →ₐ[R] TensorProduct R A R').toRingHom Fi alphai).homEquiv _ _
-                ((derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR
+                ((Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR
                       comparisonR Fi alphai).inv.app
                     ((ModuleCat.restrictScalars.{max v uR uA uRp}
                       (algebraMap R A)).mapDerivedCategory.obj (Ff.obj X)) ≫
                   baseChangeA.map
                       ((derivedExtensionScalarsAdjunction.{uR, uA, max v uRp} (algebraMap R A)
                         Ff alphaf).counit.app (Ff.obj X)) ≫
-                    (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR
+                    (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR
                       comparisonR Fi alphai).hom.app X) ≫
-              (derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
+              (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
                 (Algebra.TensorProduct.includeRight :
                   R' →ₐ[R] TensorProduct R A R').toRingHom Fi alphai).hom.app
                 (baseChangeR.obj X)) =
         (derivedHomAdjunctionOverRing.{uR, max v uR uA uRp, max v uR uA uRp + 1} R).homEquiv X
-            (derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)) _
+            (Stacks.Dualizing.derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)) _
           ((derivedExtensionScalarsAdjunction.{uR, uRp, max v uA} (algebraMap R R') baseChangeR
                 comparisonR).homEquiv X _
               (((derivedHomAdjunctionOverRing.{uRp, max v uR uA uRp,
@@ -388,16 +388,16 @@ theorem tensorComparisonCompatibility_of_homEquiv_square
                 ((derivedHomAdjunctionOverRing.{uRp, max v uR uA uRp,
                     max v uR uA uRp + 1} R').tensor.map
                   (Prod.mkHom (𝟙 (baseChangeR.obj X))
-                    (derivedBaseChangeAlgebraIso hTor baseChangeR comparisonR hR baseChangeA
+                    (Stacks.Dualizing.derivedBaseChangeAlgebraIso hTor baseChangeR comparisonR hR baseChangeA
                       comparisonA hA).hom))) ≫
             (Stacks.DerivedHom.BaseChange.derivedHomRestrictScalarsNatIso.{uR, uRp, max v uA}
               (algebraMap R R') baseChangeR comparisonR).inv.app
-                (Opposite.op (derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)), _))) :
-    TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
+                (Opposite.op (Stacks.Dualizing.derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)), _))) :
+    Stacks.Dualizing.TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
       Ff alphaf Fi alphai X := by
-  refine tensorComparisonCompatibility_of_homEquiv hTor baseChangeR comparisonR baseChangeA
+  refine Stacks.Dualizing.tensorComparisonCompatibility_of_homEquiv hTor baseChangeR comparisonR baseChangeA
     comparisonA Ff alphaf Fi alphai X ?_
-  rw [tensorComparisonOfIso_eq_homEquiv_square hTor baseChangeR comparisonR baseChangeA
+  rw [Stacks.Dualizing.tensorComparisonOfIso_eq_homEquiv_square hTor baseChangeR comparisonR baseChangeA
       comparisonA Ff alphaf Fi alphai X,
     Adjunction.homEquiv_naturality_left]
   exact h

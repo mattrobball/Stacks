@@ -60,20 +60,22 @@ residue field and proved by cases on the equality of their morphisms, so no reas
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Moving a germ across an equality of geometric points with a common residue field: the germ
 of a section over an étale neighbourhood at one of two equal geometric points is its germ at the
 other, the lift being unchanged. -/
-public theorem colimit_ι_comp_eqToHom (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem colimit_ι_comp_eqToHom (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (r : Type u) [Field r] [IsAlgClosed r]
-    {m m' : Spec (CommRingCat.of r) ⟶ S} (h : m = m')
+    {m m' : AlgebraicGeometry.Spec (CommRingCat.of r) ⟶ S} (h : m = m')
     (P : (SmallEtale B S hS)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) (V : SmallEtale B S hS)
     (q : (geometricPointFiber B S hS { residueField := r, hom := m }).obj V)
     (q' : (geometricPointFiber B S hS { residueField := r, hom := m' }).obj V)
@@ -88,7 +90,7 @@ public theorem colimit_ι_comp_eqToHom (B : BigEtaleSite.{u}) (S : Scheme.{u})
   obtain rfl : q' = q := Subtype.ext hq
   exact Category.comp_id _
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
   (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})
 
 /-- The comparison of the two spellings of the inverse image of abelian étale sheaves along the
@@ -101,10 +103,10 @@ public abbrev etaleRestrictionIso :
 /-- The unit of the sheaf-level adjunction attached to the site-level adjunction between
 composition with `U ⟶ X` and base change along it is restriction along the site-level counit. -/
 public theorem sheafPushforwardAdjunction_unit_hom_app (V : SmallEtale B X hX) :
-    (((smallEtalePostcomposeBaseChangeAdjunction_structureMorphism B X hX U
-          ).sheafPushforwardAdjunction
+    (((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (smallEtalePostcomposeBaseChangeAdjunction_structureMorphism B X hX U
+          ))
             (J := SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-            (K := SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}).unit.app F).hom.app (op V) =
+            (K := SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})).unit.app F).hom.app (op V) =
       F.obj.map ((smallEtalePostcomposeBaseChangeAdjunction_structureMorphism
         B X hX U).counit.app V).op :=
   rfl
@@ -124,10 +126,10 @@ public theorem pullbackSectionAlongHom_comp_etaleRestrictionIso (V : SmallEtale 
     ((smallEtaleBaseChange B U.obj.hom).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
       (SmallEtale.topology B X hX)
       (SmallEtale.topology B U.obj.left.obj U.obj.left.property))
-    ((smallEtalePostcomposeBaseChangeAdjunction_structureMorphism B X hX U
-      ).sheafPushforwardAdjunction
+    ((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (smallEtalePostcomposeBaseChangeAdjunction_structureMorphism B X hX U
+      ))
         (J := SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-        (K := SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}) F
+        (K := SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})) F
   have h2 := congrArg (fun k : F ⟶ _ => k.hom.app (op V)) h
   have hpsa : pullbackSectionAlongHom B U.obj.hom AddCommGrpCat.{u + 1} F V
         ((smallEtaleBaseChange B U.obj.hom).obj V) (𝟙 _) =
@@ -285,3 +287,4 @@ end Fibre
 end AlgebraicGeometry
 
 end
+end Stacks

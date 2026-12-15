@@ -63,20 +63,22 @@ themselves.
 * [Stacks Project, Tag 04D3](https://stacks.math.columbia.edu/tag/04D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being étale over the base, as a property of objects for the pullback pseudofunctor of the
 slice categories of algebraic spaces over `S`. -/
 def spacesEtaleObjectProperty :
-    (Over.pullbackPseudofunctor (AlgebraicSpaces B S hS)).ObjectProperty where
+    (CategoryTheory.Over.pullbackPseudofunctor (AlgebraicSpaces B S hS)).ObjectProperty where
   prop X := IsEtaleOver B S hS X.as.unop
 
 /-- Being étale over the base is stable under base change along morphisms of algebraic spaces
@@ -107,10 +109,10 @@ theorem spacesEtaleInverseImage_id_hom_app_yoneda (X : AlgebraicSpaces B S hS)
         (spacesEtaleSheafPushforwardId B S hS X).inv from rfl,
     ← unit_conjugateEquiv_symm Adjunction.id (spacesEtaleAdjunction B S hS (𝟙 X))
       (spacesEtaleSheafPushforwardId B S hS X).inv ((SpacesEtale.topology B S hS X).yoneda.obj V)]
-  apply (Adjunction.pushforwardYonedaEquiv (u := (spacesBaseChange B S hS (𝟙 X)).functor)
+  apply (CategoryTheory.Adjunction.pushforwardYonedaEquiv (u := (spacesBaseChange B S hS (𝟙 X)).functor)
     V _).injective
-  rw [Adjunction.pushforwardYonedaEquiv_comp,
-    Adjunction.pushforwardYonedaEquiv_homEquiv_yonedaIso_hom]
+  rw [CategoryTheory.Adjunction.pushforwardYonedaEquiv_comp,
+    CategoryTheory.Adjunction.pushforwardYonedaEquiv_homEquiv_yonedaIso_hom]
   exact (Category.comp_id ((spacesBaseChange_id B S hS X).hom.app V)).trans
     (Category.id_comp ((spacesBaseChange_id B S hS X).hom.app V)).symm
 
@@ -123,7 +125,7 @@ noncomputable def spacesEtaleYonedaNaturality {X Y : AlgebraicSpaces B S hS} (f 
   NatIso.ofComponents (fun V => (baseChangeYonedaIso B S hS f V).symm) (fun {V V'} k => by
     simp only [Functor.comp_map, Iso.symm_hom]
     rw [Iso.comp_inv_eq, Category.assoc,
-      Adjunction.map_yoneda_map_comp_yonedaIso_hom, Iso.inv_hom_id_assoc])
+      CategoryTheory.Adjunction.map_yoneda_map_comp_yonedaIso_hom, Iso.inv_hom_id_assoc])
 
 /-- A functor applied to an identity, followed by a morphism, is that morphism followed by an
 identity. -/
@@ -182,7 +184,7 @@ pseudofunctor of spaces-étale sites, with objects lifted to the universe of the
 sheaves, to the pseudofunctor of spaces-étale sheaves and inverse images: its naturality
 constraint is Stacks 04D3, `f⁻¹ h_V ≅ h_{Y ×_X V}`. -/
 noncomputable def spacesEtaleYonedaStrongTrans :
-    ((spacesEtaleSitePseudofunctor B S hS).uliftObj.{u + 2}).StrongTrans
+    ((CategoryTheory.Pseudofunctor.uliftObj.{u + 2} (spacesEtaleSitePseudofunctor B S hS))).StrongTrans
       (spacesEtalePseudofunctor B S hS) where
   app X := (ULift.downFunctor ⋙ (SpacesEtale.topology B S hS X.as.unop).yoneda).toCatHom
   naturality f := Cat.Hom.isoMk
@@ -224,3 +226,4 @@ instance (a : LocallyDiscrete (AlgebraicSpaces B S hS)ᵒᵖ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

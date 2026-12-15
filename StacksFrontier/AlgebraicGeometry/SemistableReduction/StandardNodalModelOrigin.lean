@@ -83,7 +83,7 @@ public theorem nonempty_over_iso_blowUpToBase_nodalModelOriginPoint {π : R}
         (Scheme.IdealSheafData.vanishingIdeal
           (⟨{nodalModelOriginPoint hπ hn},
             isClosed_singleton_nodalModelOriginPoint hπ hn⟩ : Closeds (nodalModel R π n))))) :=
-  nonempty_over_iso_blowUpToBase_vanishingIdeal (nodalChartRing R (π ^ n))
+  AlgebraicGeometry.nonempty_over_iso_blowUpToBase_vanishingIdeal (nodalChartRing R (π ^ n))
     (nodalModelOriginPoint hπ hn) (isClosed_singleton_nodalModelOriginPoint hπ hn)
 
 end Stacks

@@ -107,8 +107,8 @@ page `r` has bidegree `(r, -r + 1)` by the definition of `CohomologicalSpectralS
 def extSpectralSequenceInto (M : DerivedCategory A) (K : CochainComplex.Filtered A) :
     Σ E : CohomologicalSpectralSequence AddCommGrpCat.{v} 1,
       ∀ p q : ℤ, ((E.page 1).X (p, q) : Type v) ≃+
-        DerivedCategory.Ext M
-          (DerivedCategory.Q.obj ((FilteredObject.gr p).obj K)) (p + q) := by
+        CategoryTheory.DerivedCategory.Ext M
+          (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr p).obj K)) (p + q) := by
   let S := extIntoSetup.{w', w} M K
   let R := filteredHomComplexRealization S
   let N := R.complex

@@ -76,16 +76,16 @@ variable (J) [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 their tensor product. -/
 private theorem hasGlobalPresentation_tensorSheaf_over (R : Sheaf J CommRingCat.{w})
     (F G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J R)) (V : C)
-    (hF : (F.over V).HasGlobalPresentation) (hG : (G.over V).HasGlobalPresentation) :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} R).obj F).obj G).over
-        V).HasGlobalPresentation := by
+    (hF : (Stacks.SheafOfModules.HasGlobalPresentation (F.over V))) (hG : (Stacks.SheafOfModules.HasGlobalPresentation (G.over V))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} R).obj F).obj G).over
+        V)) := by
   have h1 : HasSheafify (J.over V) AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over V)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over V)
   have h2 : (J.over V).WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
       max u v, v} (J.over V)
   have h3 : HasSheafify J AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
   have h4 : J.WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, u, v} J
   have e (N : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J R)) :=

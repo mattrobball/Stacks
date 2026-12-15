@@ -59,10 +59,11 @@ rings and allows modules of arbitrarily larger size.
 * [The Stacks Project, Tag 09AV](https://stacks.math.columbia.edu/tag/09AV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace StacksDraft.DerivedInverseLimit
 
@@ -504,7 +505,7 @@ private lemma isStrictlyLE_of_quotient_extendScalars
 
 lemma exists_finiteFree_lift_representing_iso_with_bound
     {R : Type u} [CommRing R] (I : Ideal R)
-    (hI : I.IsLocallyNilpotent)
+    (hI : (Stacks.Ideal.IsLocallyNilpotent I))
     (K : DerivedCategory (ModuleCat.{max u v} R))
     (E : CochainComplex (ModuleCat.{max u v} (R ⧸ I)) ℤ)
     (b : ℤ) [E.IsStrictlyLE b]
@@ -774,3 +775,4 @@ lemma exists_iso_comp_eq_of_distinguished_mk
 end StacksDraft.DerivedInverseLimit
 
 end
+end Stacks

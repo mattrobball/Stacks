@@ -41,15 +41,17 @@ morphisms, Stacks 081V), and their underlying modules — when coherent — form
 * [Stacks Project, Tag 08BF](https://stacks.math.columbia.edu/tag/08BF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space affine over `Y` which is a base change, by a cartesian square, of one
 affine over `X` is isomorphic over `Y` to the chosen base change.** -/
@@ -115,7 +117,7 @@ theorem affineTowerSystem_term_obj
 structure sheaf is coherent.** -/
 theorem isCoherent_underlyingModule_pushforwardAlgebra_of_isFinite {X Y : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsFinite B S hS f.hom)
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))] :
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] :
     IsCoherent B S hS X.obj X.property (pushforwardAlgebra B S hS
         (Over.mk f)).underlyingModule := by
   have hqc := isQuasicoherent_pushforwardAlgebra_of_isAffineHom' B S hS (Over.mk f)
@@ -128,3 +130,4 @@ theorem isCoherent_underlyingModule_pushforwardAlgebra_of_isFinite {X Y : Algebr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

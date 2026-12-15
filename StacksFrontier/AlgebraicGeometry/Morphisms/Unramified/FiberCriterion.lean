@@ -48,27 +48,29 @@ the finite-presentation case supplies by instance.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism locally of finite type whose fibres are disjoint unions of spectra of finite
 separable extensions of the corresponding residue fields is formally unramified. -/
 @[ega "IV 17.4.2" "Implication d′ ⇒ a", sga "3 XI 1.3" "(i) e) ⇒ a)"]
-public theorem formallyUnramified_of_fibres {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+public theorem formallyUnramified_of_fibres {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (h : ∀ s : S,
       ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i))
         (_ : ∀ i, Algebra (S.residueField s) (K i))
         (_ : ∀ i, Module.Finite (S.residueField s) (K i))
         (_ : ∀ i, Algebra.IsSeparable (S.residueField s) (K i))
-        (e : f.fiber s ≅ ∐ fun i ↦ Spec (.of (K i))),
+        (e : f.fiber s ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
         e.hom ≫ Sigma.desc (fun i ↦
-          Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
             f.fiberToSpecResidueField s) :
-    FormallyUnramified f := by
-  have hfib : ∀ s : S, Etale (f.fiberToSpecResidueField s) := fun s ↦
+    AlgebraicGeometry.FormallyUnramified f := by
+  have hfib : ∀ s : S, AlgebraicGeometry.Etale (f.fiberToSpecResidueField s) := fun s ↦
     (etale_iff_iso_coproduct_spectra_finite_separable
       (S.residueField s) (f.fiberToSpecResidueField s)).2 (h s)
   have hstalk : ∀ x : X, (f.stalkMap x).hom.FormallyUnramified := by
@@ -76,7 +78,7 @@ public theorem formallyUnramified_of_fibres {X S : Scheme.{u}} (f : X ⟶ S) [Lo
     algebraize [(f.stalkMap x).hom]
     have : Algebra.EssFiniteType (S.presheaf.stalk (f x)) (X.presheaf.stalk x) := by
       rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
-      exact LocallyOfFiniteType.stalkMap f x
+      exact AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
     have : IsLocalHom (algebraMap (S.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
       inferInstanceAs <| IsLocalHom (f.stalkMap x).hom
     let : Algebra (S.residueField (f x)) (X.residueField x) :=
@@ -90,22 +92,22 @@ public theorem formallyUnramified_of_fibres {X S : Scheme.{u}} (f : X ⟶ S) [Lo
       rfl
     exact Algebra.FormallyUnramified.of_map_maximalIdeal
       (map_maximalIdeal_eq_of_etale_fibers f hfib x)
-  exact HasRingHomProperty.of_stalkMap RingHom.FormallyUnramified.ofLocalizationPrime hstalk
+  exact AlgebraicGeometry.HasRingHomProperty.of_stalkMap RingHom.FormallyUnramified.ofLocalizationPrime hstalk
 
 /-- A morphism locally of finite type whose fibres are disjoint unions of spectra of finite
 separable extensions of the corresponding residue fields is unramified. -/
 @[stacks 02G8 "part (2): a morphism locally of finite type all of whose fibres are disjoint
 unions of spectra of finite separable extensions of the residue field of the base point is
 unramified", ega "IV 17.4.2" "Implication d′ ⇒ a", sga "3 XI 1.3" "(i)(e)⇒(a)"]
-public theorem unramified_of_fibres {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+public theorem unramified_of_fibres {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (h : ∀ s : S,
       ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i))
         (_ : ∀ i, Algebra (S.residueField s) (K i))
         (_ : ∀ i, Module.Finite (S.residueField s) (K i))
         (_ : ∀ i, Algebra.IsSeparable (S.residueField s) (K i))
-        (e : f.fiber s ≅ ∐ fun i ↦ Spec (.of (K i))),
+        (e : f.fiber s ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
         e.hom ≫ Sigma.desc (fun i ↦
-          Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
             f.fiberToSpecResidueField s) :
     Unramified f :=
   (unramified_iff_locallyOfFiniteType_and_formallyUnramified f).mpr
@@ -116,19 +118,20 @@ finite separable extensions of the corresponding residue fields is G-unramified.
 @[stacks 02G8 "part (3): a morphism locally of finite presentation all of whose fibres are
 disjoint unions of spectra of finite separable extensions of the residue field of the base point
 is G-unramified", ega "IV 17.4.2" "Implication d′ ⇒ a", sga "3 XI 1.3" "(i)(e)⇒(a)"]
-public theorem gUnramified_of_fibres {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f]
+public theorem gUnramified_of_fibres {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (h : ∀ s : S,
       ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i))
         (_ : ∀ i, Algebra (S.residueField s) (K i))
         (_ : ∀ i, Module.Finite (S.residueField s) (K i))
         (_ : ∀ i, Algebra.IsSeparable (S.residueField s) (K i))
-        (e : f.fiber s ≅ ∐ fun i ↦ Spec (.of (K i))),
+        (e : f.fiber s ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
         e.hom ≫ Sigma.desc (fun i ↦
-          Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
             f.fiberToSpecResidueField s) :
     GUnramified f :=
   (gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified f).mpr
     ⟨inferInstance, formallyUnramified_of_fibres f h⟩
 
 end AlgebraicGeometry
+end Stacks

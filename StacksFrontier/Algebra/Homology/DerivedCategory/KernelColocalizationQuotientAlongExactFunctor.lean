@@ -36,13 +36,15 @@ stated for arbitrary `HasDerivedCategory` instances.
 * [Stacks Project, Tag 07B8](https://stacks.math.columbia.edu/tag/07B8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w₁ w₂
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory.Localization
 
 variable {C₁ C₂ : Type*} [Category C₁] [Category C₂]
   (G : C₁ ⥤ C₂) [G.IsEquivalence] (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
@@ -85,6 +87,7 @@ def qCompEquivalenceOfEquivalenceOfInverseImageIso :
 end CategoryTheory.Localization
 
 namespace DerivedCategory.KernelColocalization
+open scoped _root_.DerivedCategory
 
 open DerivedCategoryB
 
@@ -113,8 +116,8 @@ theorem derivedInter_mapDerivedCategory_obj_iff {K : DerivedCategory A₁}
     derivedInter 𝓟₂ 𝓛₂ (F.mapDerivedCategory.obj K) ↔ derivedInter 𝓟₁ 𝓛₁ K := by
   refine ⟨fun h n ↦ ?_, fun h n ↦ ?_⟩
   · exact ⟨(hP _ (hK n)).2
-      ((𝓟₂ ⊓ 𝓛₂).prop_of_iso ((F.mapDerivedCategoryHomologyIso n).app K) (h n)).1, hK n⟩
-  · exact (𝓟₂ ⊓ 𝓛₂).prop_of_iso ((F.mapDerivedCategoryHomologyIso n).app K).symm
+      ((𝓟₂ ⊓ 𝓛₂).prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).app K) (h n)).1, hK n⟩
+  · exact (𝓟₂ ⊓ 𝓛₂).prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).app K).symm
       (prop_inter_obj F 𝓟₁ 𝓛₁ 𝓟₂ 𝓛₂ hF hP (h n))
 
 /-- The functor `D_{𝓟₁ ∩ 𝓛₁}(A₁) ⥤ D_{𝓟₂ ∩ 𝓛₂}(A₂)` induced by `F`. -/
@@ -154,7 +157,7 @@ theorem isEquivalence_mapDerivedCategoryLift_inter
       ((derivedCategoryB 𝓛₂).ι.mapIso e)⟩⟩
   exact { }
 
-variable [𝓛₁.IsWeakSerreClass] [(𝓟₁ ⊓ 𝓛₁).IsClosedUnderIsomorphisms]
+variable [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓛₁)] [(𝓟₁ ⊓ 𝓛₁).IsClosedUnderIsomorphisms]
 
 omit [(𝓟₁ ⊓ 𝓛₁).IsClosedUnderIsomorphisms] in
 include hP in
@@ -194,7 +197,7 @@ include hP in
 `quotientW_eq_inverseImage`. -/
 def quotientEquivalenceOfExactFunctor [(mapDerivedCategoryLift F 𝓛₁ 𝓛₂ hF).IsEquivalence] :
     quotient 𝓟₁ 𝓛₁ ≌ quotient 𝓟₂ 𝓛₂ :=
-  Localization.equivalenceOfEquivalenceOfInverseImage (mapDerivedCategoryLift F 𝓛₁ 𝓛₂ hF)
+  CategoryTheory.Localization.equivalenceOfEquivalenceOfInverseImage (mapDerivedCategoryLift F 𝓛₁ 𝓛₂ hF)
     (quotientW 𝓟₁ 𝓛₁) (quotientW 𝓟₂ 𝓛₂) (quotientW_eq_inverseImage F 𝓟₁ 𝓛₁ 𝓟₂ 𝓛₂ hF hP)
 
 include hP in
@@ -204,8 +207,9 @@ def toQuotientCompQuotientEquivalenceOfExactFunctorIso
     [(mapDerivedCategoryLift F 𝓛₁ 𝓛₂ hF).IsEquivalence] :
     toQuotient 𝓟₁ 𝓛₁ ⋙ (quotientEquivalenceOfExactFunctor F 𝓟₁ 𝓛₁ 𝓟₂ 𝓛₂ hF hP).functor ≅
       mapDerivedCategoryLift F 𝓛₁ 𝓛₂ hF ⋙ toQuotient 𝓟₂ 𝓛₂ :=
-  Localization.qCompEquivalenceOfEquivalenceOfInverseImageIso _ _ _ _
+  CategoryTheory.Localization.qCompEquivalenceOfEquivalenceOfInverseImageIso _ _ _ _
 
 end DerivedCategory.KernelColocalization
 
 end
+end Stacks

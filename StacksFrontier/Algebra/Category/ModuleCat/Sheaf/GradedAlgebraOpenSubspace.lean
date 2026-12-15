@@ -97,7 +97,7 @@ site force, as in
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -125,22 +125,22 @@ theorem pushforward_openSubspaceStructureMap :
 Its pieces are the images of the pieces under `Stacks.SheafOfModules.openSubspaceEquiv`, and its
 multiplication and unit are those of `A` read at the opens of `X` contained in `U`. -/
 def openSubspaceGradedAlgebra
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U)) :
-    _root_.SheafOfModules.GradedAlgebra.{u, u} (structureSheafRing (openSubspace U)) :=
-  _root_.SheafOfModules.GradedAlgebra.pushforward (openSubspaceStructureMap U) A
+    (A : GradedAlgebra.{u, u} ((structureSheafRing X).over U)) :
+    GradedAlgebra.{u, u} (structureSheafRing (openSubspace U)) :=
+  GradedAlgebra.pushforward (openSubspaceStructureMap U) A
 
 /-- **The degree-`n` piece of the transported algebra is the transport of the degree-`n`
 piece**, along `Stacks.SheafOfModules.openSubspaceEquiv`. -/
 @[simp]
 theorem openSubspaceGradedAlgebra_piece
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U)) (n : ℤ) :
+    (A : GradedAlgebra.{u, u} ((structureSheafRing X).over U)) (n : ℤ) :
     (openSubspaceGradedAlgebra U A).piece n = (openSubspaceEquiv U).functor.obj (A.piece n) :=
   rfl
 
 /-- The multiplication of the transported algebra is the multiplication of `A` read at the
 corresponding object of the slice site. -/
 theorem openSubspaceGradedAlgebra_mul_app
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U)) (i j : ℤ)
+    (A : GradedAlgebra.{u, u} ((structureSheafRing X).over U)) (i j : ℤ)
     (V : (Opens ↥U)ᵒᵖ) :
     ((openSubspaceGradedAlgebra U A).mul i j).app V =
       (A.mul i j).app (op ((openSubspaceSiteFunctor U).obj V.unop)) := rfl
@@ -148,9 +148,9 @@ theorem openSubspaceGradedAlgebra_mul_app
 /-- **A homomorphism of sheaves of graded algebras on the slice site, read on the open
 subspace.** -/
 def openSubspaceUnitalHom
-    {A B : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U)}
-    (g : _root_.SheafOfModules.GradedAlgebra.UnitalHom A B) :
-    _root_.SheafOfModules.GradedAlgebra.UnitalHom
+    {A B : GradedAlgebra.{u, u} ((structureSheafRing X).over U)}
+    (g : GradedAlgebra.UnitalHom A B) :
+    GradedAlgebra.UnitalHom
       (openSubspaceGradedAlgebra U A) (openSubspaceGradedAlgebra U B) :=
   g.sitePushforward (openSubspaceStructureMap U)
 
@@ -158,8 +158,8 @@ def openSubspaceUnitalHom
 component. -/
 @[simp]
 theorem openSubspaceUnitalHom_app
-    {A B : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U)}
-    (g : _root_.SheafOfModules.GradedAlgebra.UnitalHom A B) (n : ℤ) :
+    {A B : GradedAlgebra.{u, u} ((structureSheafRing X).over U)}
+    (g : GradedAlgebra.UnitalHom A B) (n : ℤ) :
     (openSubspaceUnitalHom U g).app n = (openSubspaceEquiv U).functor.map (g.app n) := rfl
 
 /-- The transport reflects isomorphisms, being the forward functor of an equivalence. -/
@@ -177,8 +177,8 @@ restricting a ringed space to an open is a statement on the **open subspace**. T
 same assertion, because the pushforward along
 `Stacks.SheafOfModules.openSubspaceSiteFunctor` is an equivalence. -/
 theorem isIso_openSubspaceUnitalHom_app_iff
-    {A B : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U)}
-    (g : _root_.SheafOfModules.GradedAlgebra.UnitalHom A B) (n : ℤ) :
+    {A B : GradedAlgebra.{u, u} ((structureSheafRing X).over U)}
+    (g : GradedAlgebra.UnitalHom A B) (n : ℤ) :
     IsIso ((openSubspaceUnitalHom U g).app n) ↔ IsIso (g.app n) :=
   g.isIso_sitePushforward_app_iff (openSubspaceStructureMap U) n
 
@@ -206,12 +206,12 @@ property is not carried by degreewise invertibility alone. It is
 equivalence `Stacks.SheafOfModules.openSubspaceEquiv` and by essential surjectivity of the
 functor of sites. -/
 theorem isExteriorAlgebra_of_openSubspaceGradedAlgebra
-    {A : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U)}
+    {A : GradedAlgebra.{u, u} ((structureSheafRing X).over U)}
     {M : _root_.SheafOfModules.{u} ((structureSheafRing X).over U)} {ι : M ⟶ A.piece 1}
-    (h : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (openSubspaceGradedAlgebra U A)
-      (_root_.SheafOfModules.GradedAlgebra.genSitePushforward (openSubspaceStructureMap U) ι)) :
-    _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι :=
-  _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_sitePushforward
+    (h : GradedAlgebra.IsExteriorAlgebra (openSubspaceGradedAlgebra U A)
+      (GradedAlgebra.genSitePushforward (openSubspaceStructureMap U) ι)) :
+    GradedAlgebra.IsExteriorAlgebra A ι :=
+  GradedAlgebra.IsExteriorAlgebra.of_sitePushforward
     (openSubspaceStructureMap U) h
 
 /-- **The exterior-algebra universal property at the identity generator crosses the
@@ -221,11 +221,11 @@ appears, so this composes with
 `SheafOfModules.GradedAlgebra.IsExteriorAlgebra.id_ofDegreewiseIso` at the links that stay on
 one site, with no bookkeeping about generators. -/
 theorem isExteriorAlgebra_id_of_openSubspaceGradedAlgebra
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U))
-    (h : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra (openSubspaceGradedAlgebra U A)
+    (A : GradedAlgebra.{u, u} ((structureSheafRing X).over U))
+    (h : GradedAlgebra.IsExteriorAlgebra (openSubspaceGradedAlgebra U A)
       (𝟙 ((openSubspaceGradedAlgebra U A).piece 1))) :
-    _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A (𝟙 (A.piece 1)) :=
-  _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.id_of_sitePushforward
+    GradedAlgebra.IsExteriorAlgebra A (𝟙 (A.piece 1)) :=
+  GradedAlgebra.IsExteriorAlgebra.id_of_sitePushforward
     (openSubspaceStructureMap U) h
 
 end Stacks.SheafOfModules

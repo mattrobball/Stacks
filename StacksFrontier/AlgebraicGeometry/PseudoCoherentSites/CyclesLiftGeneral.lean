@@ -401,7 +401,7 @@ namespace AlgebraicGeometry.RingedSite
 
 section Main
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
 variable [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -412,7 +412,7 @@ variable [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 -- instance`s of
 -- `StacksFrontier/CategoryTheory/Sites/Cohomology/PseudoCoherent/LocalNature.lean`, so the
 -- declarations are imported and only the instance attribute is re-enabled here.
-attribute [local instance] ovFunctorLimits ovFunctorColimits overMapColimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ovFunctorLimits Stacks.AlgebraicGeometry.RingedSite.ovFunctorColimits Stacks.AlgebraicGeometry.RingedSite.overMapColimits
 
 /-- **A local epimorphism onto `H^p(𝒦)` lifts to the cycles, on a ringed site.** Let `𝒦` be a
 complex of `O`-modules whose `p`-th cohomology sheaf is of finite type. Then every object `U` of
@@ -427,13 +427,13 @@ modules to finite free modules — turns the epimorphism into `O|_V^{⊕n} ⟶ H
 08FN lifts it through `Z^p(𝒦)|_V ⟶ H^p(𝒦)|_V` over the members of a covering sieve of `V`,
 with the lift living on the iterated slice; `Stacks.SheafOfModules.sliceBackward` brings it down
 and `Stacks.CyclesLiftSite.exists_epi_comp_homologyπ_of_iso` puts it in the asked-for form. -/
-theorem exists_local_epi_comp_homologyπ_of_isFiniteType_homology_general
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_local_epi_comp_homologyπ_of_isFiniteType_homology_general
     (K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) (p : ℤ)
     (hft : (K.homology p).IsFiniteType) (U : X.C) :
     ∃ S : Presieve U, Sieve.generate S ∈ X.J U ∧
       ∀ ⦃V : X.C⦄ (f : V ⟶ U), S f →
         ∃ A : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V),
-          IsDirectSummandOfFiniteFree ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V) A ∧
+          Stacks.IsDirectSummandOfFiniteFree ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V) A ∧
           ∃ c : A ⟶ (X.restrictComplex K V).cycles p,
             Epi (c ≫ (X.restrictComplex K V).homologyπ p) := by
   classical
@@ -454,7 +454,7 @@ theorem exists_local_epi_comp_homologyπ_of_isFiniteType_homology_general
   have key : ∀ (V : X.C) (f : V ⟶ U), (Sieve.ofObjects Y U).arrows f →
       ∃ T : Sieve V, T ∈ X.J V ∧ ∀ ⦃W : X.C⦄ (g : W ⟶ V), T g →
         ∃ A : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W),
-          IsDirectSummandOfFiniteFree ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) A ∧
+          Stacks.IsDirectSummandOfFiniteFree ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) A ∧
           ∃ c : A ⟶ (X.restrictComplex K W).cycles p,
             Epi (c ≫ (X.restrictComplex K W).homologyπ p) := by
     intro V f hf
@@ -509,7 +509,7 @@ theorem exists_local_epi_comp_homologyπ_of_isFiniteType_homology_general
       let := hpV_epi
       Stacks.SheafOfModules.LocalCokernel.locallySurjective_of_epi _
     -- `O|_V^{⊕n}` is a direct summand of a finite free module, hence a finite free retract
-    have hfreeDS : IsDirectSummandOfFiniteFree
+    have hfreeDS : Stacks.IsDirectSummandOfFiniteFree
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)
         (SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)
           (ULift.{w} (Fin n))) :=
@@ -558,7 +558,7 @@ theorem exists_local_epi_comp_homologyπ_of_isFiniteType_homology_general
     refine ⟨(SheafOfModules.overMap.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g).obj
         (SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)
           (ULift.{w} (Fin n))), ?_, ?_⟩
-    · exact IsDirectSummandOfFiniteFree.of_iso
+    · exact Stacks.IsDirectSummandOfFiniteFree.of_iso
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)
         (SheafOfModules.mapFreeIso
           (SheafOfModules.overMap.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g)
@@ -593,23 +593,23 @@ finite type is `p`-pseudo-coherent.** This is
 with
 `AlgebraicGeometry.RingedSite.exists_local_epi_comp_homologyπ_of_isFiniteType_homology_general`,
 and it is the base case `p = m` of the induction of the converse half of Stacks 09VA. -/
-theorem isPseudoCoherentComplexFrom_of_isFiniteType_homology_general
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_of_isFiniteType_homology_general
     (K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) (p : ℤ)
     (hvanish : ∀ j : ℤ, p < j → IsZero (K.homology j))
     (hft : (K.homology p).IsFiniteType) :
     X.IsPseudoCoherentComplexFrom K p :=
-  isPseudoCoherentComplexFrom_of_local_epi_homologyπ_general X K p hvanish
-    (exists_local_epi_comp_homologyπ_of_isFiniteType_homology_general X K p hft)
+  Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_of_local_epi_homologyπ_general X K p hvanish
+    (Stacks.AlgebraicGeometry.RingedSite.exists_local_epi_comp_homologyπ_of_isFiniteType_homology_general X K p hft)
 
 /-- The object of `D(O)` represented by a complex with no cohomology above `p` whose `p`-th
 cohomology sheaf is of finite type is `p`-pseudo-coherent. -/
-theorem isPseudoCoherentFrom_Q_of_isFiniteType_homology_general
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_Q_of_isFiniteType_homology_general
     [HasDerivedCategory.{d} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
     (K : CochainComplex (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) (p : ℤ)
     (hvanish : ∀ j : ℤ, p < j → IsZero (K.homology j))
     (hft : (K.homology p).IsFiniteType) :
     X.IsPseudoCoherentFrom (DerivedCategory.Q.obj K) p :=
-  ⟨K, isPseudoCoherentComplexFrom_of_isFiniteType_homology_general X K p hvanish hft,
+  ⟨K, Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_of_isFiniteType_homology_general X K p hvanish hft,
     ⟨Iso.refl _⟩⟩
 
 end Main

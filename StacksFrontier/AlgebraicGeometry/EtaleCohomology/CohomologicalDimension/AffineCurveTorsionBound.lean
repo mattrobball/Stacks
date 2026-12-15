@@ -32,13 +32,15 @@ sheaf killed by `n > 0` is torsion. In degrees `q ≤ 1` the sheaf `R^qg_*𝓕` 
 * [Stacks Project, Tag 0DC6](https://stacks.math.columbia.edu/tag/0DC6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -136,3 +138,4 @@ theorem isTorsionVanishingBound_one_add_of_topologicalKrullDim_le_one
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

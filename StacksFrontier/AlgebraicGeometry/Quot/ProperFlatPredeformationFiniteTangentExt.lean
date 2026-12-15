@@ -34,6 +34,7 @@ affine `Spec k` (Stacks 0D0T). This is the argument of
 * [Stacks Project, Tag 0D0T](https://stacks.math.columbia.edu/tag/0D0T)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
@@ -52,13 +53,14 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Deformation Deformation.Artin Deformation.AlgebraExtension AlgebraicGeometry.Space
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {k : Type u} [Field k] {C : Type*} [Category.{u} C] [Preadditive C]
   [CategoryTheory.Linear k C]
@@ -68,7 +70,7 @@ variable {k : Type u} [Field k] {C : Type*} [Category.{u} C] [Preadditive C]
 /-- **`Hom(X, F(k)) ≃ Hom(X, Y)`, `k`-linearly**, for an identification `F(k) ≅ Y` carrying the
 scalar endomorphisms `F(c • 𝟙_k)` to the scalars of the `k`-linear category. -/
 def homFunctorOfAdditiveObjLinearEquiv :
-    (F.homFunctorOfAdditive X).obj (FGModuleCat.of k k) ≃ₗ[k] (X ⟶ Y) :=
+    ((homFunctorOfAdditive F X)).obj (FGModuleCat.of k k) ≃ₗ[k] (X ⟶ Y) :=
   have key₁ : ∀ ξ : X ⟶ F.obj (FGModuleCat.of k k), (ξ ≫ e.hom) ≫ e.inv = ξ := fun ξ => by
     rw [Category.assoc, Iso.hom_inv_id, Category.comp_id]
   have key₂ : ∀ η : X ⟶ Y, (η ≫ e.inv) ≫ e.hom = η := fun η => by
@@ -86,12 +88,13 @@ def homFunctorOfAdditiveObjLinearEquiv :
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The receptacle of a morphism to an affine object, in general -/
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {k : Type u} [Field k]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {k : Type u} [Field k]
   {X : AlgebraicSpaces B S hS} {V : BigFppfOver B S hS} (g : X ⟶ schemeSpace V)
   (γ : k →+* baseRing B S hS V)
 
@@ -151,8 +154,8 @@ abbrev classCoefficientFunctor :=
 /-- **The receptacle `V ↦ Ext¹(NL_{X/V}, 𝒪_X ⊗_k V)`** of a morphism `g : X ⟶ V` to an object of
 the site, `k` acting on `𝒪_X` through `g` and `γ : k ⟶ Γ(V)`. -/
 abbrev classExtFunctor : FGModuleCat.{u} k ⥤ ModuleCat.{u} k :=
-  (classCoefficientFunctor B S hS g γ).homFunctorOfAdditive
-    (DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS g))
+  (CategoryTheory.Functor.homFunctorOfAdditive (classCoefficientFunctor B S hS g γ)
+    (DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS g)))
 
 /-- `V ↦ (𝒪_X ⊗_k V)[1]` in the spelling of the model modules. -/
 abbrev classModelCoefficientFunctor :
@@ -239,23 +242,23 @@ model through `g`. -/
 def classExtRankOneModelLinearEquiv :
     letI : Linear k (SheafOfModules.{u} (modelRingSheaf B S hS X)) :=
       Stacks.SheafOfModules.linearOver _ (modelResidueRingHomOfMap B S hS g γ)
-    ((classModelCoefficientFunctor B S hS g γ).homFunctorOfAdditive
-        (DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS g))).obj
+    ((CategoryTheory.Functor.homFunctorOfAdditive (classModelCoefficientFunctor B S hS g γ)
+        (DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS g)))).obj
           (FGModuleCat.of k k) ≃ₗ[k]
       (DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS g) ⟶
         ((DerivedCategory.singleFunctor (SheafOfModules.{u} (modelRingSheaf B S hS X)) 0).obj
           (SheafOfModules.unit (modelRingSheaf B S hS X)))⟦(1 : ℤ)⟧) :=
   letI : Linear k (SheafOfModules.{u} (modelRingSheaf B S hS X)) :=
     Stacks.SheafOfModules.linearOver _ (modelResidueRingHomOfMap B S hS g γ)
-  Functor.homFunctorOfAdditiveObjLinearEquiv (classModelCoefficientFunctor B S hS g γ)
+  CategoryTheory.Functor.homFunctorOfAdditiveObjLinearEquiv (classModelCoefficientFunctor B S hS g γ)
     (DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS g))
     (classCoefficientRankOneShiftIso B S hS g γ)
     (fun c => (classModelCoefficientFunctor_map_smul_comp B S hS g γ c).trans
       (congrArg ((classCoefficientRankOneShiftIso B S hS g γ).hom ≫ ·)
         (shift_singleFunctor_map_globalSmul_eq_smul B S hS g γ c)))
 
-variable {g} (hγ : Function.Surjective γ) (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-  [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] (hg : IsProper B S hS g.hom)
+variable {g} (hγ : Function.Surjective γ) (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+  [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] (hg : IsProper B S hS g.hom)
 
 include hγ hVaff hg in
 /-- **`Ext^i(NL_{X/V}, 𝒪_X)` is finite over `k` for `g : X ⟶ V` proper over an affine noetherian
@@ -269,7 +272,7 @@ theorem moduleFinite_naiveCotangentExt_of_isProper
     letI : Linear k (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (structureSheaf B S hS X.obj X.property))) :=
       Stacks.SheafOfModules.linearOver _ (residueRingHomOfMap B S hS g γ)
-    Module.Finite k (DerivedCategory.Ext
+    Module.Finite k (CategoryTheory.DerivedCategory.Ext
       (DerivedCategory.Q.obj (naiveCotangentComplex B S hS g))
       ((DerivedCategory.singleFunctor _ 0).obj (Stacks.SheafOfModules.uliftUnit.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property)))) i) := by
@@ -284,11 +287,11 @@ theorem moduleFinite_naiveCotangentExt_of_isProper
     moduleFinite_restrictScalars_comp_of_surjective γ hγ (objectRingHom V g) _
       (moduleFinite_cohomology_of_isProper_toAffineObject V hVaff g hg F hF n)
   have hXln : HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) := hXN.2.2
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := hXN.2.2
   have hYln : HasEtaleLocalProperty B S hS (yoneda.obj V)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     (exists_atlas_iff_of_representable B S hS (yoneda.obj V)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) V (Iso.refl _)).2 inferInstance
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) V (Iso.refl _)).2 inferInstance
   have hlft : IsLocallyOfFiniteType B S hS g.hom := hg.2.1.1
   let E := modelModulesEquiv B S hS X
   have : E.functor.Additive := modelModulesEquiv_functor_additive (X := X) B S hS
@@ -318,7 +321,7 @@ theorem moduleFinite_naiveCotangentExt_of_isProper
     ⟨⟨0, fun n hn => (hzero n (by omega) (by omega)).of_iso (eH n)⟩,
       fun n => isCoherent_of_iso B S hS X.property (eH n).symm (hcoh n)⟩
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hXln⟩
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hXln⟩
   let O := SheafOfModules.unit
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
   have hL := (derivedCategoryBMinus_and_plus_singleFunctor_of_isCoherent B S hS
@@ -347,23 +350,24 @@ end General
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CartesianProperFlatSpaces B S hS)
   (hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (_root_.Algebra.algebraMap Λ k)) ≫ iΛ))
 
 /-- **The receptacle `Ext¹(NL_{X₀/k}, 𝒪_{X₀})` of a point of `Spaces'_{fp, flat, proper}` over a
 field is finite dimensional**: `X₀` is proper over the affine noetherian `Spec k`. -/
 theorem finiteDimensional_tangentExtFunctor_obj :
     FiniteDimensional k ((tangentExtFunctor B S hS iΛ x₀ hx₀).obj (FGModuleCat.of k k)) := by
   have e : (BigFppfOver.toScheme B S hS).obj ((cartesianProperFlatProjection B S hS).obj x₀) =
-      Spec (.of k) := congrArg Over.left hx₀
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.Spec (.of k) := congrArg Over.left hx₀
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((cartesianProperFlatProjection B S hS).obj x₀)) := by
     rw [e]; infer_instance
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
       ((cartesianProperFlatProjection B S hS).obj x₀)) := by
     rw [e]; infer_instance
   exact Space.finiteDimensional_classExtFunctor_obj B S hS
@@ -373,3 +377,4 @@ theorem finiteDimensional_tangentExtFunctor_obj :
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

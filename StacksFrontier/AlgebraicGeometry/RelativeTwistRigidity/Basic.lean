@@ -128,9 +128,9 @@ larger affine open is the identity in every integer degree.
 Nothing is assumed about the homogeneous sections attached to the elements of `Γ(U, A_k)` that
 are not restrictions, and those are the vast majority: the restriction map is not surjective. -/
 public theorem eq_id_res
-    {α : ∀ n : ℤ, twistingSheaf (A.grading U) n ⟶ twistingSheaf (A.grading U) n}
+    {α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n}
     (hmul : IsMultiplicative α) (hfix : FixesResDegreeSections (A.res h) α) (n : ℤ) :
-    α n = 𝟙 (twistingSheaf (A.grading U) n) :=
+    α n = 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   eq_id hmul (generates_res A U V h hU hV) hfix n
 
 end Stacks.AlgebraicGeometry.RelativeTwistRigidity

@@ -46,25 +46,27 @@ Stacks 081M.
 * [Stacks Project, Tag 0836](https://stacks.math.columbia.edu/tag/0836)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_OpenImmersionFromDenseOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site, as a high-priority shortcut. -/
 local instance (priority := high) hasPullback_presheaf_OpenImmersionFromDenseOpen
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -73,18 +75,18 @@ attribute [local instance] hasPullbacks_bigFppfOver preservesPullbacks_bigFppfOv
 
 /-- Pullbacks in the big fppf site, as a high-priority shortcut. -/
 local instance (priority := high) hasPullback_bigFppfOver_OpenImmersionFromDenseOpen
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : BigFppfOver B S hS} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Topological density of the point set of the open subspace -/
 
 /-- A scheme-theoretically dense open subscheme is topologically dense. -/
-private theorem dense_of_isSchemeTheoreticallyDense {Z : Scheme.{u}} (W : Z.Opens)
+private theorem dense_of_isSchemeTheoreticallyDense {Z : AlgebraicGeometry.Scheme.{u}} (W : Z.Opens)
     (hW : Scheme.Opens.IsSchemeTheoreticallyDense W) : Dense (W : Set Z) := by
   rw [dense_iff_inter_open]
   rintro O hO ⟨x, hx⟩
@@ -94,11 +96,11 @@ private theorem dense_of_isSchemeTheoreticallyDense {Z : Scheme.{u}} (W : Z.Open
     le_antisymm (fun y hy => (hdis ⟨y.val, y.property, hy⟩).elim) bot_le
   have hdom := hW UO
   rw [hbot] at hdom
-  have : QuasiCompact (⊥ : UO.toScheme.Opens).ι := ⟨fun _ _ _ => by
+  have : AlgebraicGeometry.QuasiCompact (⊥ : UO.toScheme.Opens).ι := ⟨fun _ _ _ => by
     convert isCompact_empty (X := (⊥ : UO.toScheme.Opens).toScheme) using 1
     exact Set.eq_empty_iff_forall_notMem.mpr fun z _ => z.property.elim⟩
   have : Nonempty UO.toScheme := ⟨⟨x, hx⟩⟩
-  obtain ⟨z⟩ := (IsDominant.denseRange (f := (⊥ : UO.toScheme.Opens).ι)).nonempty
+  obtain ⟨z⟩ := (AlgebraicGeometry.IsDominant.denseRange (f := (⊥ : UO.toScheme.Opens).ι)).nonempty
   exact z.property.elim
 
 /-- A scheme-theoretically dense open subspace of an algebraic space has topologically dense
@@ -181,7 +183,7 @@ theorem isOpenImmersion_of_isIso_pullback_snd (hX : IsAlgebraicSpace B S hS X)
     (hVqc : IsQuasiCompact B S hS V.ι)
     (hVdense : IsSchemeTheoreticallyDense B S hS V) :
     IsOpenImmersion B S hS f := by
-  have hXV : IsAlgebraicSpace B S hS (pullback f V.ι) :=
+  have hXV : IsAlgebraicSpace B S hS (Limits.pullback f V.ι) :=
     isAlgebraicSpace_pullback B S hS f V.ι hX hV.1 hY
   have hropen : IsOpenImmersion B S hS (pullback.snd f V.ι) :=
     isOpenImmersion_of_isIso B S hS _
@@ -205,11 +207,11 @@ theorem isOpenImmersion_of_isIso_pullback_snd (hX : IsAlgebraicSpace B S hS X)
   obtain ⟨U, b, hsurjb, hetaleb⟩ := hY.exists_atlas
   obtain ⟨P, j, a, hpb⟩ := hrep b
   have hEsbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hetale_a : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hetaleb
   have hcomm : yoneda.map j ≫ b = a ≫ f := hpb.w.symm
@@ -225,7 +227,7 @@ theorem isOpenImmersion_of_isIso_pullback_snd (hX : IsAlgebraicSpace B S hS X)
     have hbc : IsSeparated B S hS (pullback.snd f b) := isSeparated_pullback B S hS f b hsep
     have := MorphismProperty.RespectsIso.precomp
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).diagonal ePB.hom (pullback.snd f b) hbc
     rwa [hePBfac] at this
   have hoi : AlgebraicGeometry.IsOpenImmersion
@@ -248,7 +250,7 @@ theorem isOpenImmersion_of_isIso_pullback_snd (hX : IsAlgebraicSpace B S hS X)
   have hres : IsIso ((BigFppfOver.toScheme B S hS).map j ∣_
       ((BigFppfOver.toScheme B S hS).map (hV.2.rep.snd b)).opensRange) :=
     (Arrow.isIso_hom_iff_isIso_of_isIso
-      (morphismRestrictOpensRange ((BigFppfOver.toScheme B S hS).map j)
+      (AlgebraicGeometry.morphismRestrictOpensRange ((BigFppfOver.toScheme B S hS).map j)
         ((BigFppfOver.toScheme B S hS).map (hV.2.rep.snd b))).hom).mpr hschemeIso
   rw [opensRange_snd_eq_chartOpenOfOpenSubspace B S hS V hV
     ⟨CostructuredArrow.mk b, hetaleb⟩] at hres
@@ -261,17 +263,17 @@ theorem isOpenImmersion_of_isIso_pullback_snd (hX : IsAlgebraicSpace B S hS X)
       (isSchemeTheoreticallyDenseOnCharts_of_isSchemeTheoreticallyDense B S hS V hV hVdense
         ⟨CostructuredArrow.mk b, hetaleb⟩)
   have hQsbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     ⟨fun hsq hq => MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (hsq.map (BigFppfOver.toScheme B S hS)) hq⟩
   have hQj : IsOpenImmersion B S hS (yoneda.map j) :=
     MorphismProperty.relative_map (F := yoneda) hchart
   have hQpb : IsOpenImmersion B S hS (pullback.snd f b) := by
     refine (MorphismProperty.cancel_left_of_respectsIso
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) ePB.hom (pullback.snd f b)).mp ?_
     rwa [hePBfac]
   have hloc := openImmersion_isLocalAtTarget_fppf.{u, u} B S hS
@@ -280,7 +282,7 @@ theorem isOpenImmersion_of_isIso_pullback_snd (hX : IsAlgebraicSpace B S hS X)
     hsurjb hetaleb).2 ?_
   exact (AlgebraicSpaces.hom_pullback_snd_iff B S hS
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
     (ObjectProperty.homMk f : (⟨X, hX⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩)
     (ObjectProperty.homMk b : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ :
@@ -289,3 +291,4 @@ theorem isOpenImmersion_of_isIso_pullback_snd (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

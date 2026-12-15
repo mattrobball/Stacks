@@ -56,15 +56,17 @@ Galois group, and its proof constructs the inverse by representing a Galois set 
 * [Stacks Project, Tag 04JL](https://stacks.math.columbia.edu/tag/04JL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The underlying morphism of schemes of a morphism of the small étale site of `S` is a
 morphism over `S`. -/
@@ -75,13 +77,13 @@ theorem toScheme_map_comp_hom {U X : SmallEtale B S hS} (f : U ⟶ X) :
 /-- The presheaf of morphisms of schemes from the small étale site of `S` into a fixed scheme
 `Y` satisfies the sheaf condition for a single covering family, that family being an étale and
 hence fpqc covering, for which morphisms of schemes descend. -/
-theorem isSheafFor_toScheme_op_yoneda (Y : Scheme.{u}) {X : SmallEtale B S hS}
+theorem isSheafFor_toScheme_op_yoneda (Y : AlgebraicGeometry.Scheme.{u}) {X : SmallEtale B S hS}
     {R : Presieve X} (hR : R ∈ precoverage B S hS X) :
     Presieve.IsSheafFor ((toScheme B S hS).op ⋙ yoneda.obj Y) R := by
   obtain ⟨E, rfl, hE⟩ := hR
   rw [Presieve.isSheafFor_iff_generate]
   refine Stacks.Sites.isSheafFor_op_comp (compatiblePreserving_toScheme B S hS)
-    (Scheme.fpqcTopology.yoneda.obj Y) _ ?_
+    (AlgebraicGeometry.Scheme.fpqcTopology.yoneda.obj Y) _ ?_
   rw [← Sieve.generate_map_eq_functorPushforward, PreZeroHypercover.presieve₀,
     Presieve.map_ofArrows]
   exact Stacks.Sites.etaleTopology_le_fpqcTopology _
@@ -89,7 +91,7 @@ theorem isSheafFor_toScheme_op_yoneda (Y : Scheme.{u}) {X : SmallEtale B S hS}
 
 /-- **Descent of morphisms of schemes along an étale covering.**  The presheaf of morphisms of
 schemes from the small étale site of `S` into a fixed scheme `Y` is a sheaf. -/
-theorem isSheaf_toScheme_op_yoneda (Y : Scheme.{u}) :
+theorem isSheaf_toScheme_op_yoneda (Y : AlgebraicGeometry.Scheme.{u}) :
     Presieve.IsSheaf (topology B S hS) ((toScheme B S hS).op ⋙ yoneda.obj Y) := by
   have := smallEtale_precoverage_stableUnderBaseChange B S hS
   rw [Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
@@ -144,8 +146,9 @@ instance topology_subcanonical : (topology B S hS).Subcanonical :=
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The étale `S`-schemes as sheaves on the small étale site.**  An object `X` of the small
 étale site of `S` is sent to the sheaf `U ↦ Mor_S(U, X)`, which is a sheaf because the small
@@ -209,3 +212,4 @@ noncomputable def smallEtaleUliftYonedaIsoSmallEtaleYoneda :
 end AlgebraicGeometry
 
 end
+end Stacks

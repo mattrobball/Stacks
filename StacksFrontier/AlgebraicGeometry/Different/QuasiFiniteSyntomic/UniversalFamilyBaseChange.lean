@@ -64,14 +64,16 @@ pullback square of that factorization onto the affine square gives the cartesian
 * [Stacks Project, Tag 01TM](https://stacks.math.columbia.edu/tag/01TM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Specializing the universal polynomials -/
 
@@ -158,7 +160,7 @@ source of a locally quasi-finite syntomic morphism there are affine opens `y ∈
 `φ : ℤ[a_{i, E}] → Γ(X, U)` of the universal coefficients of Example 0FK8, and a presentation
 `Γ(Y, V) = Γ(X, U)[x_1, …, x_n]/(g_1, …, g_n)` whose relations `g_i` are the images under `φ` of
 the universal polynomials `f_i`. -/
-theorem exists_universalPolynomial_specialization {Y X : Scheme.{u}} {f : Y ⟶ X}
+theorem exists_universalPolynomial_specialization {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
     (hf : HasLocalSquareRelativeGlobalCompleteIntersection f) (y : Y) :
     ∃ (V : Y.affineOpens) (U : X.affineOpens) (_ : y ∈ V.val) (hVU : V.val ≤ f ⁻¹ᵁ U.val),
       letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
@@ -202,9 +204,9 @@ theorem exists_isPullback_Spec_universalAmbientMorphism (n d : ℕ) [NeZero n] [
     {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
     (φ : universalCoefficientRing n d →+* R) (P : Algebra.Presentation R S (Fin n) (Fin n))
     (hrel : ∀ i, MvPolynomial.map φ (universalPolynomial n d i) = P.relation i) :
-    ∃ g : Spec (CommRingCat.of S) ⟶ universalAmbientScheme n d,
-      IsPullback (Spec.map (CommRingCat.ofHom (algebraMap R S))) g
-        (Spec.map (CommRingCat.ofHom φ) : Spec (CommRingCat.of R) ⟶ universalBaseScheme n d)
+    ∃ g : AlgebraicGeometry.Spec (CommRingCat.of S) ⟶ universalAmbientScheme n d,
+      IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ universalBaseScheme n d)
         (universalAmbientMorphism n d) := by
   let _ : Algebra (universalCoefficientRing n d) R := φ.toAlgebra
   let _ : Algebra (universalCoefficientRing n d) S := ((algebraMap R S).comp φ).toAlgebra
@@ -225,8 +227,8 @@ theorem exists_isPullback_Spec_universalAmbientMorphism (n d : ℕ) [NeZero n] [
         (Algebra.TensorProduct.algebraMap_apply' a)))
   have hpo : Algebra.IsPushout (universalCoefficientRing n d) R (universalQuotientRing n d) S :=
     ⟨IsBaseChange.of_equiv e.toLinearEquiv fun _ ↦ rfl⟩
-  refine ⟨Spec.map (CommRingCat.ofHom (algebraMap (universalQuotientRing n d) S)), ?_⟩
-  exact (isPullback_SpecMap_of_isPushout _ _ _ _
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (universalQuotientRing n d) S)), ?_⟩
+  exact (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_of_isPushout (universalCoefficientRing n d) R
       (universalQuotientRing n d) S)).of_iso' (Iso.refl _) (Iso.refl _)
     (Iso.refl (universalAmbientScheme n d)) (Iso.refl (universalBaseScheme n d))
@@ -237,25 +239,25 @@ theorem exists_isPullback_Spec_universalAmbientMorphism (n d : ℕ) [NeZero n] [
 
 /-- A pullback square over `Spec` of the ring map `f.appLE U V hVU` of affine opens gives a
 pullback square over the restriction `f.resLE U V hVU`. -/
-theorem isPullback_resLE_of_isPullback_SpecMap_appLE {Y X A B : Scheme.{u}} (f : Y ⟶ X)
-    {U : X.Opens} {V : Y.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (hVU : V ≤ f ⁻¹ᵁ U) {g : Spec Γ(Y, V) ⟶ B} {h : Spec Γ(X, U) ⟶ A} {k : B ⟶ A}
-    (hsq : IsPullback (Spec.map (f.appLE U V hVU)) g h k) :
+theorem isPullback_resLE_of_isPullback_SpecMap_appLE {Y X A B : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    {U : X.Opens} {V : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
+    (hVU : V ≤ f ⁻¹ᵁ U) {g : AlgebraicGeometry.Spec Γ(Y, V) ⟶ B} {h : AlgebraicGeometry.Spec Γ(X, U) ⟶ A} {k : B ⟶ A}
+    (hsq : IsPullback (AlgebraicGeometry.Spec.map (f.appLE U V hVU)) g h k) :
     IsPullback (f.resLE U V hVU) (hV.isoSpec.hom ≫ g) (hU.isoSpec.hom ≫ h) k := by
   refine hsq.of_iso' hV.isoSpec hU.isoSpec (Iso.refl _) (Iso.refl _) ?_ (Category.comp_id _).symm
     (Category.comp_id _).symm ((Category.id_comp _).trans (Category.comp_id _).symm)
   rw [← cancel_mono (hU.isoSpec.inv ≫ U.ι)]
-  simp only [Category.assoc, IsAffineOpen.isoSpec_inv_ι, IsAffineOpen.isoSpec_hom_fromSpec,
-    Scheme.Hom.resLE_comp_ι]
-  rw [IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU, ← Category.assoc, hV.isoSpec_hom_fromSpec]
+  simp only [Category.assoc, AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι, AlgebraicGeometry.IsAffineOpen.isoSpec_hom_fromSpec,
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
+  rw [AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU, ← Category.assoc, hV.isoSpec_hom_fromSpec]
 
 /-- If `f` satisfies a local-on-affines property, so does `Spec` of its ring map `f.appLE U V hVU`
 on sections over affine opens. -/
-private theorem spec_appLE {P : MorphismProperty Scheme.{u}} {Q : ∀ {R S : Type u} [CommRing R]
-    [CommRing S], (R →+* S) → Prop} [HasRingHomProperty P Q] {Y X : Scheme.{u}} (f : Y ⟶ X)
+private theorem spec_appLE {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} {Q : ∀ {R S : Type u} [CommRing R]
+    [CommRing S], (R →+* S) → Prop} [AlgebraicGeometry.HasRingHomProperty P Q] {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : P f) (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val) :
-    P (Spec.map (f.appLE U.val V.val hVU)) :=
-  (HasRingHomProperty.Spec_iff (P := P)).mpr (HasRingHomProperty.appLE P f hf U V hVU)
+    P (AlgebraicGeometry.Spec.map (f.appLE U.val V.val hVU)) :=
+  (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := P)).mpr (AlgebraicGeometry.HasRingHomProperty.appLE P f hf U V hVU)
 
 /-- Stacks 0FKA for schemes in `Scheme.{0}`, stated over the universal family
 `universalQuasiFiniteMorphism` itself. Let `f : Y ⟶ X` be a morphism of schemes satisfying the
@@ -263,8 +265,8 @@ equivalent conditions of Stacks 0BWE. Then every point `y` of `Y` has opens `y �
 `U ⊆ X` with `f(V) ⊆ U`, together with positive integers `n` and `d` and a commutative diagram
 whose right-hand square, over the family `Y_{n, d} ⟶ X_{n, d}` of Example 0FK8, is cartesian.
 For schemes in an arbitrary universe see `exists_isPullback_universalQuasiFiniteMorphismLift`. -/
-theorem exists_isPullback_universalQuasiFiniteMorphism {Y X : Scheme.{0}} {f : Y ⟶ X}
-    (hqf : LocallyQuasiFinite f) (hsyn : Syntomic f) (y : Y) :
+theorem exists_isPullback_universalQuasiFiniteMorphism {Y X : AlgebraicGeometry.Scheme.{0}} {f : Y ⟶ X}
+    (hqf : AlgebraicGeometry.LocallyQuasiFinite f) (hsyn : Syntomic f) (y : Y) :
     ∃ (U : X.Opens) (V : Y.Opens) (_ : y ∈ V) (hVU : V ≤ f ⁻¹ᵁ U) (n d : ℕ)
       (_ : NeZero n) (_ : NeZero d) (p : U.toScheme ⟶ universalBaseScheme n d)
       (q : V.toScheme ⟶ universalQuasiFiniteScheme n d),
@@ -276,29 +278,29 @@ theorem exists_isPullback_universalQuasiFiniteMorphism {Y X : Scheme.{0}} {f : Y
   have := hd
   let _ : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
   obtain ⟨g, hsqU⟩ := exists_isPullback_Spec_universalAmbientMorphism n d φ P hrel
-  have hV : IsAffineOpen V.val := V.property
-  have hU : IsAffineOpen U.val := U.property
+  have hV : AlgebraicGeometry.IsAffineOpen V.val := V.property
+  have hU : AlgebraicGeometry.IsAffineOpen U.val := U.property
   have hgeom := isPullback_resLE_of_isPullback_SpecMap_appLE f hU hV hVU hsqU
   refine ⟨U.val, V.val, hyV, hVU, n, d, hn, hd,
-    hU.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ), ?_⟩
-  have hfp : LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn
-  have hambFT : LocallyOfFiniteType (universalAmbientMorphism n d) := inferInstance
+    hU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ), ?_⟩
+  have hfp : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn
+  have hambFT : AlgebraicGeometry.LocallyOfFiniteType (universalAmbientMorphism n d) := inferInstance
   have hrange : Set.range (hV.isoSpec.hom ≫ g) ⊆ Set.range (universalQuasiFiniteOpen n d).ι := by
     have hlocus := @quasiFiniteLocus_eq_preimage_of_isPullback _ _ _ _ _ _ _ _ hambFT
       hsqU.flip
     rintro _ ⟨z, rfl⟩
     have hz := (mem_quasiFiniteLocus_iff
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.val) Γ(Y, V.val)))) (hV.isoSpec.hom z)).mpr
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.val) Γ(Y, V.val)))) (hV.isoSpec.hom z)).mpr
       (((forall_quasiFiniteAt_iff _).mpr
-        ⟨spec_appLE (P := @LocallyOfFiniteType) (Q := RingHom.FiniteType) f inferInstance U V hVU,
-          spec_appLE (P := @LocallyQuasiFinite) (Q := RingHom.QuasiFinite) f hqf U V hVU⟩)
+        ⟨spec_appLE (P := @AlgebraicGeometry.LocallyOfFiniteType) (Q := RingHom.FiniteType) f inferInstance U V hVU,
+          spec_appLE (P := @AlgebraicGeometry.LocallyQuasiFinite) (Q := RingHom.QuasiFinite) f hqf U V hVU⟩)
         (hV.isoSpec.hom z))
     rw [hlocus] at hz
     exact ⟨⟨_, (mem_universalQuasiFiniteOpen_iff n d _).mpr
       ((mem_quasiFiniteLocus_iff _ _).mp hz)⟩, rfl⟩
-  refine ⟨(IsOpenImmersion.lift (universalQuasiFiniteOpen n d).ι _ hrange :
+  refine ⟨(AlgebraicGeometry.IsOpenImmersion.lift (universalQuasiFiniteOpen n d).ι _ hrange :
     V.val.toScheme ⟶ (universalQuasiFiniteOpen n d).toScheme), ?_⟩
-  have hpaste := ((IsOpenImmersion.isPullback_lift_id _ (universalQuasiFiniteOpen n d).ι
+  have hpaste := ((AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id _ (universalQuasiFiniteOpen n d).ι
     hrange).paste_vert hgeom.flip).flip
   rw [Category.id_comp] at hpaste
   exact hpaste
@@ -306,3 +308,4 @@ theorem exists_isPullback_universalQuasiFiniteMorphism {Y X : Scheme.{0}} {f : Y
 end AlgebraicGeometry
 
 end
+end Stacks

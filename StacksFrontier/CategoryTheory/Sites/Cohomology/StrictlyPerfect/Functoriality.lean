@@ -36,13 +36,15 @@ a ringed site at `Type`-valued sections.
 * [Stacks Project, Tag 08FL](https://stacks.math.columbia.edu/tag/08FL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u₁ u₂ v₁ v₂ w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Transport
 
@@ -56,11 +58,11 @@ of a finite free module to a direct summand of a finite free module: a finite fr
 finite coproduct of copies of the unit, which the functor preserves. -/
 theorem isDirectSummandOfFiniteFree_map
     (F : SheafOfModules.{w} R ⥤ SheafOfModules.{w} S) [F.Additive] [PreservesFiniteColimits F]
-    (e : F.obj (unit R) ≅ unit S) (M : SheafOfModules.{w} R)
+    (e : F.obj (SheafOfModules.unit R) ≅ SheafOfModules.unit S) (M : SheafOfModules.{w} R)
     (hM : IsDirectSummandOfFiniteFree R M) :
     IsDirectSummandOfFiniteFree S (F.obj M) := by
   obtain ⟨n, j, r, hjr⟩ := (isDirectSummandOfFiniteFree_iff_free R M).mp hM
-  let eF := mapFreeIso F (ULift.{w} (Fin n)) e.symm
+  let eF := SheafOfModules.mapFreeIso F (ULift.{w} (Fin n)) e.symm
   refine (isDirectSummandOfFiniteFree_iff_free S _).mpr
     ⟨n, F.map j ≫ eF.inv, eF.hom ≫ F.map r, ?_⟩
   rw [Category.assoc, ← Category.assoc eF.inv, eF.inv_hom_id, Category.id_comp,
@@ -70,7 +72,7 @@ theorem isDirectSummandOfFiniteFree_map
 complexes to strictly perfect complexes. -/
 theorem isStrictlyPerfect_map
     (F : SheafOfModules.{w} R ⥤ SheafOfModules.{w} S) [F.Additive] [PreservesFiniteColimits F]
-    (e : F.obj (unit R) ≅ unit S) {P : CochainComplex (SheafOfModules.{w} R) ℤ}
+    (e : F.obj (SheafOfModules.unit R) ≅ SheafOfModules.unit S) {P : CochainComplex (SheafOfModules.{w} R) ℤ}
     (hP : IsStrictlyPerfect R P) :
     IsStrictlyPerfect S ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) where
   bounded := hP.bounded.subset fun _ hi hz => hi (Functor.map_isZero F hz)
@@ -97,3 +99,4 @@ end Shift
 end SheafOfModules
 
 end
+end Stacks

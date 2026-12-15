@@ -83,14 +83,14 @@ theorem isIso_homology_zero_pushforwardSingleToDerived {X Y : Scheme.{u}} (g : X
   have h₀ : IsIso ((DerivedCategory.Plus.homologyFunctor _ 0).map
       ((RingedSpaceModuleAdjunction.modulePushforward (hom g)).rightDerivedFunctorPlusUnith.app
         K)) :=
-    (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+    (CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
       (A := SheafOfModules.{u} (structureSheafRing (ringedSpace X)))
       (B := SheafOfModules.{u} (structureSheafRing (ringedSpace Y)))
       (RingedSpaceModuleAdjunction.modulePushforward (hom g)) _
       (RingedSpaceModuleAdjunction.modulePushforward (hom g)).rightDerivedFunctorPlusUnith).2.2.mpr
       inferInstance N
   have h₁ : IsIso ((DerivedCategory.homologyFunctor Y.Modules 0).map
-      ((schemeDerivedPushforwardUnit g).app
+      ((AlgebraicGeometry.schemeDerivedPushforwardUnit g).app
         ((HomotopyCategory.singleFunctor X.Modules 0).obj N))) :=
     isIso_map_of_comp_eq (DerivedCategory.homologyFunctor Y.Modules 0) hu h₀
       (Iso.isIso_hom ((boundedDerivedPushforwardIso (hom g)).app _))
@@ -112,18 +112,18 @@ change of the coordinate blowup along the étale chart map, `Ω^a_{X'/S}` is the
 ([Stacks, Tag 02KH]). -/
 theorem isZero_restrict_homology_blowUpFormsObj (a : ℕ) (q : ℤ)
     (hcoord : IsZero ((DerivedCategory.homologyFunctor _ q).obj
-      ((schemeDerivedPushforward (coordinateBlowupToAmbient c.R c.m c.n)).obj
+      ((AlgebraicGeometry.schemeDerivedPushforward (coordinateBlowupToAmbient c.R c.m c.n)).obj
         (formsSingle (coordinateBlowupToBase c.R c.m c.n) (a : ℤ))))) :
     IsZero (((DerivedCategory.homologyFunctor X.Modules q).obj
       (blowUpFormsObj f i.ker (a : ℤ))).restrict c.U.ι) := by
-  let b := blowUpToBase i.ker
+  let b := AlgebraicGeometry.blowUpToBase i.ker
   let V := b ⁻¹ᵁ c.U
-  let ΩL := Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase c.R c.m c.n) (a : ℤ)
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+  let ΩL := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase c.R c.m c.n) (a : ℤ)
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
     (coordinateBlowupToBase c.R c.m c.n) a
   -- the coordinate side, pulled back along the chart
   have h₁ : IsZero ((Scheme.Modules.pullback c.g).obj ((DerivedCategory.homologyFunctor _ q).obj
-      ((schemeDerivedPushforward (coordinateBlowupToAmbient c.R c.m c.n)).obj
+      ((AlgebraicGeometry.schemeDerivedPushforward (coordinateBlowupToAmbient c.R c.m c.n)).obj
         ((DerivedCategory.singleFunctor _ 0).obj ΩL)))) :=
     Functor.map_isZero _ hcoord
   have h₂ := h₁.of_iso
@@ -138,7 +138,7 @@ theorem isZero_restrict_homology_blowUpFormsObj (a : ℕ) (q : ℤ)
     ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (Scheme.Modules.restrictFunctor c.U.ι) q).app _).symm
   let e₂ := (DerivedCategory.homologyFunctor _ q).mapIso
-    (schemeDerivedPushforwardRestrictOpensIso b c.U
+    (AlgebraicGeometry.schemeDerivedPushforwardRestrictOpensIso b c.U
       (formsSingle (b ≫ f) (a : ℤ)))
   let e₃ : (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj
       (formsSingle (b ≫ f) (a : ℤ)) ≅ (DerivedCategory.singleFunctor _ 0).obj
@@ -147,7 +147,7 @@ theorem isZero_restrict_homology_blowUpFormsObj (a : ℕ) (q : ℤ)
       (DerivedCategory.singleFunctor _ 0).mapIso
         ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app _ ≪≫ c.blowupFormsIso (a : ℤ))
   let e₄ := (DerivedCategory.homologyFunctor _ q).mapIso
-    ((schemeDerivedPushforward (b ∣_ c.U)).mapIso e₃)
+    ((AlgebraicGeometry.schemeDerivedPushforward (b ∣_ c.U)).mapIso e₃)
   exact h₂.of_iso (e₁ ≪≫ e₂ ≪≫ e₄)
 
 /-- **Vanishing of `R^q b_*Ω^a` on a chart above its codimension.** -/
@@ -189,14 +189,14 @@ theorem subsingleton_hom_cone_blowUpForms_of_homology [IsClosedImmersion i] [Smo
     {w : C ⟶ (formsSingle f (a : ℤ))⟦(1 : ℤ)⟧}
     (hT : Triangle.mk (blowUpFormsDerivedDirectImage f i.ker (a : ℤ)) p w ∈ distTriang _) :
     Subsingleton (C ⟶ formsSingle f (a : ℤ)) := by
-  let b := blowUpToBase i.ker
-  let Ω := Scheme.Hom.relativeDifferentialForms f (a : ℤ)
+  let b := AlgebraicGeometry.blowUpToBase i.ker
+  let Ω := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (a : ℤ)
   -- `H^0` of the canonical map is invertible, by [Stacks, Tag 0FUU] clause (1)
   have hH0 : IsIso ((DerivedCategory.homologyFunctor X.Modules 0).map
       (blowUpFormsDerivedDirectImage f i.ker (a : ℤ))) := by
     have := isIso_formsDirectImageComparison_blowUpToBase (f := f) (i := i) hint a
     have := isIso_homology_zero_pushforwardSingleToDerived b
-      (Scheme.Hom.relativeDifferentialForms (b ≫ f) (a : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (b ≫ f) (a : ℤ))
     rw [blowUpFormsDerivedDirectImage, formsDerivedDirectImage_eq, Functor.map_comp]
     infer_instance
   have hBGE : (blowUpFormsObj f i.ker (a : ℤ)).IsGE 0 :=
@@ -213,7 +213,7 @@ theorem subsingleton_hom_cone_blowUpForms_of_homology [IsClosedImmersion i] [Smo
       Nonempty (H q ≅ (Scheme.Modules.pushforward i).obj G) := fun q hq =>
     (h3 q hq).imp fun _ ⟨e⟩ => ⟨(hCiso q hq).symm ≪≫ e⟩
   -- local freeness of `Ω^a_{X/S}`
-  have hΩ : Ω.IsLocallyFree := by
+  have hΩ : (AlgebraicGeometry.Scheme.Modules.IsLocallyFree Ω) := by
     have := AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms f a
     obtain ⟨q, hq⟩ := this.exists_isFiniteLocallyFreeData
     have := hq.1

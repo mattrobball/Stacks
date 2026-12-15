@@ -73,20 +73,22 @@ attached to the square, and the independence hypothesis has to be checked pair b
 * [Stacks Project, Tag 02ZF](https://stacks.math.columbia.edu/tag/02ZF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {𝒳 : Type t} [Category.{v} 𝒳] {p : 𝒳 ⥤ BigHOver B S hS} [p.IsFibered]
 variable {U : BigHOver B S hS} {I : Type (u + 1)} {V : I → BigHOver B S hS} {f : ∀ i, V i ⟶ U}
-variable {D : (Functor.IsFibered.pullbackPseudofunctor p).DescentData f}
+variable {D : (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).DescentData f}
 
 /-! ### Two generic steps in the comparison of local identifications -/
 
@@ -106,9 +108,9 @@ public theorem comp_eq_of_covering_fac {W : BigHOver B S hS} {F : W ⟶ U} {K : 
 /-- The comparison of two local identifications is an isomorphism, being a composite of two
 local identifications. -/
 public theorem isIso_glueCmpMor {W Wd Wd' : BigHOver B S hS} {y : p.Fiber W} {o : p.Fiber Wd}
-    {o' : p.Fiber Wd'} (g : Wd ⟶ W) (β : Functor.pullbackFiber p y g ≅ o)
+    {o' : p.Fiber Wd'} (g : Wd ⟶ W) (β : CategoryTheory.Functor.pullbackFiber p y g ≅ o)
     {T : BigHOver B S hS} (ε : T ⟶ Wd) (g' : Wd' ⟶ W)
-    (β' : Functor.pullbackFiber p y g' ≅ o') (ε' : T ⟶ Wd') (r : T ⟶ W) (hr : ε ≫ g = r)
+    (β' : CategoryTheory.Functor.pullbackFiber p y g' ≅ o') (ε' : T ⟶ Wd') (r : T ⟶ W) (hr : ε ≫ g = r)
     (hr' : ε' ≫ g' = r) : IsIso (glueCmpMor g β ε g' β' ε' r hr hr') := by
   rw [glueCmpMor]
   infer_instance
@@ -125,9 +127,9 @@ variable (h1 : IsZariskiStackInGroupoids B S hS p)
 public theorem isCmp_glueCmpMor_trans {W Wd Wd' Wd'' : BigHOver B S hS} {y : p.Fiber W}
     {F₀ : Wd ⟶ U} {F₁ : Wd' ⟶ U} {F₂ : Wd'' ⟶ U} {s₀ : DescentSolution D F₀}
     {s₁ : DescentSolution D F₁} {s₂ : DescentSolution D F₂} (g : Wd ⟶ W)
-    (β : Functor.pullbackFiber p y g ≅ s₀.obj) {T : BigHOver B S hS} (ε : T ⟶ Wd) (g' : Wd' ⟶ W)
-    (β' : Functor.pullbackFiber p y g' ≅ s₁.obj) (ε' : T ⟶ Wd') (g'' : Wd'' ⟶ W)
-    (β'' : Functor.pullbackFiber p y g'' ≅ s₂.obj) (ε'' : T ⟶ Wd'') (r : T ⟶ W) (hr : ε ≫ g = r)
+    (β : CategoryTheory.Functor.pullbackFiber p y g ≅ s₀.obj) {T : BigHOver B S hS} (ε : T ⟶ Wd) (g' : Wd' ⟶ W)
+    (β' : CategoryTheory.Functor.pullbackFiber p y g' ≅ s₁.obj) (ε' : T ⟶ Wd') (g'' : Wd'' ⟶ W)
+    (β'' : CategoryTheory.Functor.pullbackFiber p y g'' ≅ s₂.obj) (ε'' : T ⟶ Wd'') (r : T ⟶ W) (hr : ε ≫ g = r)
     (hr' : ε' ≫ g' = r) (hr'' : ε'' ≫ g'' = r) {q : T ⟶ U} (hq₀ : ε ≫ F₀ = q)
     (hq₁ : ε' ≫ F₁ = q)
     (hm : IsCmp s₀ ε s₁ ε' (glueCmpMor g β ε g' β' ε' r hr hr'))
@@ -143,8 +145,8 @@ uniqueness, and the comparison of local identifications in the other order is an
 agree because a comparison of local identifications is an isomorphism. -/
 public theorem isCmp_glueCmpMor_symm {W Wd Wd' : BigHOver B S hS} {y : p.Fiber W}
     {F₀ : Wd ⟶ U} {F₁ : Wd' ⟶ U} {s₀ : DescentSolution D F₀} {s₁ : DescentSolution D F₁}
-    (g : Wd ⟶ W) (β : Functor.pullbackFiber p y g ≅ s₀.obj) {T : BigHOver B S hS} (ε : T ⟶ Wd)
-    (g' : Wd' ⟶ W) (β' : Functor.pullbackFiber p y g' ≅ s₁.obj) (ε' : T ⟶ Wd') (r : T ⟶ W)
+    (g : Wd ⟶ W) (β : CategoryTheory.Functor.pullbackFiber p y g ≅ s₀.obj) {T : BigHOver B S hS} (ε : T ⟶ Wd)
+    (g' : Wd' ⟶ W) (β' : CategoryTheory.Functor.pullbackFiber p y g' ≅ s₁.obj) (ε' : T ⟶ Wd') (r : T ⟶ W)
     (hr : ε ≫ g = r) (hr' : ε' ≫ g' = r) {q : T ⟶ U} (hq₀ : ε ≫ F₀ = q) (hq₁ : ε' ≫ F₁ = q)
     (hm : IsCmp s₀ ε s₁ ε' (glueCmpMor g β ε g' β' ε' r hr hr')) :
     IsCmp s₁ ε' s₀ ε (glueCmpMor g' β' ε' g β ε r hr' hr) := by
@@ -165,7 +167,7 @@ one over every object mapping to the square, by base change. -/
 private theorem isCmp_glueCmpMor_of_isPullback {W A C P : BigHOver B S hS} {y : p.Fiber W}
     {F₀ : A ⟶ U} {F₁ : C ⟶ U} {s₀ : DescentSolution D F₀} {s₁ : DescentSolution D F₁}
     {g : A ⟶ W} {k : C ⟶ W} {e : P ⟶ A} {d : P ⟶ C} (hsq : IsPullback e d g k)
-    (β : Functor.pullbackFiber p y g ≅ s₀.obj) (β' : Functor.pullbackFiber p y k ≅ s₁.obj)
+    (β : CategoryTheory.Functor.pullbackFiber p y g ≅ s₀.obj) (β' : CategoryTheory.Functor.pullbackFiber p y k ≅ s₁.obj)
     (hc : DescentSolution.IsCmp s₀ e s₁ d (glueCmpMor g β e k β' d (e ≫ g) rfl hsq.w.symm))
     {T : BigHOver B S hS} (ε : T ⟶ A) (ε' : T ⟶ C) (r : T ⟶ W) (hr : ε ≫ g = r)
     (hr' : ε' ≫ k = r) : DescentSolution.IsCmp s₀ ε s₁ ε' (glueCmpMor g β ε k β' ε' r hr hr') := by
@@ -193,7 +195,7 @@ public def solutionDescentData
     {W : BigHOver B S hS} {F : W ⟶ U} {K : Type (u + 1)} {Wc : K → BigHOver B S hS}
     {γ : ∀ c, Wc c ⟶ W} {Fc : ∀ c, Wc c ⟶ U} (hFc : ∀ c, γ c ≫ F = Fc c)
     (s : ∀ c, DescentSolution D (Fc c)) :
-    (Functor.IsFibered.pullbackPseudofunctor p).DescentData γ where
+    (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).DescentData γ where
   obj c := (s c).obj
   hom _T q _c _c' ε ε' hε hε' :=
     (DescentSolution.cmpIso h1 h2 h3 h4 hf (s _) (comp_eq_of_covering_fac hFc _ ε q hε) (s _)
@@ -212,7 +214,7 @@ public def solutionDescentData
     subst hgε
     subst hgε'
     subst hqq
-    rw [Functor.pullHom_eq p (s c).obj (s c').obj ε ε' g]
+    rw [CategoryTheory.Functor.pullHom_eq p (s c).obj (s c').obj ε ε' g]
     exact DescentSolution.cmpIso_hom_baseChange h1 h2 h3 h4 hf (s c)
       (comp_eq_of_covering_fac hFc c ε q hε) (s c')
       (comp_eq_of_covering_fac hFc c' ε' q hε') g (g ≫ ε) rfl (g ≫ ε') rfl
@@ -231,8 +233,8 @@ public def pairSolution {A C : BigHOver B S hS} {Fg : A ⟶ U} {Fk : C ⟶ U}
 /-- The two-element family of local identifications of `y` with the objects of `sg` and `sk`. -/
 public def pairLocalIso {W A C : BigHOver B S hS} {y : p.Fiber W} {g : A ⟶ W} {k : C ⟶ W}
     {Fg : A ⟶ U} {Fk : C ⟶ U} {sg : DescentSolution D Fg} {sk : DescentSolution D Fk}
-    (βg : Functor.pullbackFiber p y g ≅ sg.obj) (βk : Functor.pullbackFiber p y k ≅ sk.obj) :
-    (i : Bool) → Functor.pullbackFiber p y (pairHom g k i) ≅ (pairSolution sg sk i).obj
+    (βg : CategoryTheory.Functor.pullbackFiber p y g ≅ sg.obj) (βk : CategoryTheory.Functor.pullbackFiber p y k ≅ sk.obj) :
+    (i : Bool) → CategoryTheory.Functor.pullbackFiber p y (pairHom g k i) ≅ (pairSolution sg sk i).obj
   | false => βg
   | true => βk
 
@@ -249,7 +251,7 @@ public theorem nonempty_descentSolution_of_pair
       (fun j ↦ pairHom g k j.down) ∈ BigHOver.topology B S hS W)
     {Fg : A ⟶ U} (hFg : g ≫ F = Fg) {Fk : C ⟶ U} (hFk : k ≫ F = Fk)
     (sg : DescentSolution D Fg) (sk : DescentSolution D Fk) {y : p.Fiber W}
-    (βg : Functor.pullbackFiber p y g ≅ sg.obj) (βk : Functor.pullbackFiber p y k ≅ sk.obj)
+    (βg : CategoryTheory.Functor.pullbackFiber p y g ≅ sg.obj) (βk : CategoryTheory.Functor.pullbackFiber p y k ≅ sk.obj)
     (h00 : ∀ (T : BigHOver B S hS) (ε ε' : T ⟶ A) (r : T ⟶ W) (hr : ε ≫ g = r)
       (hr' : ε' ≫ g = r), DescentSolution.IsCmp sg ε sg ε'
         (glueCmpMor g βg ε g βg ε' r hr hr'))
@@ -301,8 +303,8 @@ public theorem exists_glue_of_square
     (heq : (twoFibreProductComparison B S hS p b z d e hsq).IsEquivalence)
     {F : Xb ⟶ U} {Fz : Xc ⟶ U} (hFz : z ≫ F = Fz) {Fb : Xm ⟶ U} (hFb : b ≫ F = Fb)
     (sZ : DescentSolution D Fz) (sX : DescentSolution D Fb) :
-    ∃ (y : p.Fiber Xb) (βz : Functor.pullbackFiber p y z ≅ sZ.obj)
-      (βb : Functor.pullbackFiber p y b ≅ sX.obj),
+    ∃ (y : p.Fiber Xb) (βz : CategoryTheory.Functor.pullbackFiber p y z ≅ sZ.obj)
+      (βb : CategoryTheory.Functor.pullbackFiber p y b ≅ sX.obj),
       ∀ (T : BigHOver B S hS) (ε : T ⟶ Xc) (ε' : T ⟶ Xm) (r : T ⟶ Xb) (hr : ε ≫ z = r)
         (hr' : ε' ≫ b = r), DescentSolution.IsCmp sZ ε sX ε'
           (glueCmpMor z βz ε b βb ε' r hr hr') := by
@@ -313,29 +315,29 @@ public theorem exists_glue_of_square
     (DescentSolution.cmpIso h1 h2 h3 h4 hf sZ (rfl : e ≫ Fz = e ≫ Fz) sX hcb)
   -- the two spellings of an iterated chosen pullback are crossed in term mode, through locals
   -- typed in the chosen-pullback spelling
-  obtain ⟨αZ, hαZ⟩ : ∃ αZ : Functor.pullbackFiber p x z ≅ sZ.obj, αZ.hom = αZ0.hom :=
+  obtain ⟨αZ, hαZ⟩ : ∃ αZ : CategoryTheory.Functor.pullbackFiber p x z ≅ sZ.obj, αZ.hom = αZ0.hom :=
     ⟨αZ0, rfl⟩
-  obtain ⟨αX, hαX⟩ : ∃ αX : Functor.pullbackFiber p x b ≅ sX.obj, αX.hom = αX0.hom :=
+  obtain ⟨αX, hαX⟩ : ∃ αX : CategoryTheory.Functor.pullbackFiber p x b ≅ sX.obj, αX.hom = αX0.hom :=
     ⟨αX0, rfl⟩
-  have h_a : Functor.pullbackFiberHom αZ.hom e =
-      (Functor.IsFibered.fiberPullback (p := p) e).map αZ0.hom :=
-    (congrArg (fun m ↦ Functor.pullbackFiberHom m e) hαZ).trans
-      (Functor.fiberPullback_map_eq_pullbackFiberHom (p := p) e αZ0.hom).symm
-  have h_b : Functor.pullbackFiberHom αX.hom d =
-      (Functor.IsFibered.fiberPullback (p := p) d).map αX0.hom :=
-    (congrArg (fun m ↦ Functor.pullbackFiberHom m d) hαX).trans
-      (Functor.fiberPullback_map_eq_pullbackFiberHom (p := p) d αX0.hom).symm
-  have h_c : (Functor.pullbackFiberCompIso' x z e (e ≫ z) rfl).hom ≫
-        (Functor.pullbackFiberCompIso' x b d (e ≫ z) hdb).inv =
+  have h_a : CategoryTheory.Functor.pullbackFiberHom αZ.hom e =
+      (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) e).map αZ0.hom :=
+    (congrArg (fun m ↦ CategoryTheory.Functor.pullbackFiberHom m e) hαZ).trans
+      (CategoryTheory.Functor.fiberPullback_map_eq_pullbackFiberHom (p := p) e αZ0.hom).symm
+  have h_b : CategoryTheory.Functor.pullbackFiberHom αX.hom d =
+      (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) d).map αX0.hom :=
+    (congrArg (fun m ↦ CategoryTheory.Functor.pullbackFiberHom m d) hαX).trans
+      (CategoryTheory.Functor.fiberPullback_map_eq_pullbackFiberHom (p := p) d αX0.hom).symm
+  have h_c : (CategoryTheory.Functor.pullbackFiberCompIso' x z e (e ≫ z) rfl).hom ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso' x b d (e ≫ z) hdb).inv =
       ((twoFibreProductComparison B S hS p b z d e hsq).obj x).iso.hom :=
     (cmpMor_cartComp_cartCompOfSquare b z d e hsq rfl x).symm
-  have hkey : (Functor.pullbackFiberCompIso' x z e (e ≫ z) rfl).hom ≫
-        (Functor.pullbackFiberCompIso' x b d (e ≫ z) hdb).inv ≫
-          Functor.pullbackFiberHom αX.hom d =
-      Functor.pullbackFiberHom αZ.hom e ≫
+  have hkey : (CategoryTheory.Functor.pullbackFiberCompIso' x z e (e ≫ z) rfl).hom ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso' x b d (e ≫ z) hdb).inv ≫
+          CategoryTheory.Functor.pullbackFiberHom αX.hom d =
+      CategoryTheory.Functor.pullbackFiberHom αZ.hom e ≫
         (DescentSolution.cmpIso h1 h2 h3 h4 hf sZ (rfl : e ≫ Fz = e ≫ Fz) sX hcb).hom :=
     (Category.assoc _ _ _).symm.trans
-      ((congrArg (fun k ↦ k ≫ Functor.pullbackFiberHom αX.hom d) h_c).trans
+      ((congrArg (fun k ↦ k ≫ CategoryTheory.Functor.pullbackFiberHom αX.hom d) h_c).trans
         ((congrArg
             (fun m ↦ ((twoFibreProductComparison B S hS p b z d e hsq).obj x).iso.hom ≫ m)
             h_b).trans
@@ -348,8 +350,8 @@ public theorem exists_glue_of_square
       (DescentSolution.cmpIso h1 h2 h3 h4 hf sZ (rfl : e ≫ Fz = e ≫ Fz) sX hcb).hom := by
     rw [glueCmpMor_eq z αZ e b αX d (e ≫ z) rfl hdb, localIso_inv, localIso_hom]
     simp only [Category.assoc]
-    rw [hkey, ← Category.assoc, ← Functor.pullbackFiberHom_comp, αZ.inv_hom_id,
-      Functor.pullbackFiberHom_id, Category.id_comp]
+    rw [hkey, ← Category.assoc, ← CategoryTheory.Functor.pullbackFiberHom_comp, αZ.inv_hom_id,
+      CategoryTheory.Functor.pullbackFiberHom_id, Category.id_comp]
   refine ⟨x, αZ, αX, fun T ε ε' r hr hr' ↦
     isCmp_glueCmpMor_of_isPullback hsq αZ αX ?_ ε ε' r hr hr'⟩
   rw [hcorner]
@@ -369,22 +371,22 @@ public theorem nonempty_descentSolution_of_isEquivalence_toDescentData
     (hf : Sieve.ofArrows V f ∈ BigHOver.topology B S hS U)
     {W : BigHOver B S hS} {F : W ⟶ U} {K : Type (u + 1)} {Wc : K → BigHOver B S hS}
     {γ : ∀ c, Wc c ⟶ W} {Fc : ∀ c, Wc c ⟶ U} (hFc : ∀ c, γ c ≫ F = Fc c)
-    (heqv : ((Functor.IsFibered.pullbackPseudofunctor p).toDescentData γ).IsEquivalence)
+    (heqv : ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData γ).IsEquivalence)
     (hcov : Sieve.ofArrows Wc γ ∈ BigHOver.topology B S hS W)
     (s : ∀ c, DescentSolution D (Fc c)) :
     Nonempty (DescentSolution D F) := by
   have := heqv
   obtain ⟨y, ⟨ee⟩⟩ : ∃ y : p.Fiber W, Nonempty
-      (((Functor.IsFibered.pullbackPseudofunctor p).toDescentData γ).obj y ≅
+      (((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData γ).obj y ≅
         solutionDescentData h1 h2 h3 h4 hf hFc s) :=
-    ⟨_, ⟨((Functor.IsFibered.pullbackPseudofunctor p).toDescentData γ).objObjPreimageIso _⟩⟩
+    ⟨_, ⟨((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData γ).objObjPreimageIso _⟩⟩
   have hβ1 : ∀ c, Pseudofunctor.DescentData.Hom.hom ee.hom c ≫
       Pseudofunctor.DescentData.Hom.hom ee.inv c = 𝟙 _ := fun c ↦ by
     rw [← Pseudofunctor.DescentData.comp_hom, ee.hom_inv_id, Pseudofunctor.DescentData.id_hom]
   have hβ2 : ∀ c, Pseudofunctor.DescentData.Hom.hom ee.inv c ≫
       Pseudofunctor.DescentData.Hom.hom ee.hom c = 𝟙 _ := fun c ↦ by
     rw [← Pseudofunctor.DescentData.comp_hom, ee.inv_hom_id, Pseudofunctor.DescentData.id_hom]
-  obtain ⟨β, hβh⟩ : ∃ β : ∀ c, Functor.pullbackFiber p y (γ c) ≅ (s c).obj,
+  obtain ⟨β, hβh⟩ : ∃ β : ∀ c, CategoryTheory.Functor.pullbackFiber p y (γ c) ≅ (s c).obj,
       ∀ c, (β c).hom = Pseudofunctor.DescentData.Hom.hom ee.hom c :=
     ⟨fun c ↦ { hom := Pseudofunctor.DescentData.Hom.hom ee.hom c
                inv := Pseudofunctor.DescentData.Hom.hom ee.inv c
@@ -396,44 +398,44 @@ public theorem nonempty_descentSolution_of_isEquivalence_toDescentData
   have heq2 : ε ≫ γ c = ε' ≫ γ c' := by rw [hr, hr']
   -- the two spellings are crossed in term mode: the commutation condition of `ee`, restated
   -- entirely in the chosen-pullback spelling
-  have hmapc : Functor.pullbackFiberHom (β c).hom ε =
-      ((Functor.IsFibered.pullbackPseudofunctor p).map ε.op.toLoc).toFunctor.map
+  have hmapc : CategoryTheory.Functor.pullbackFiberHom (β c).hom ε =
+      ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).map ε.op.toLoc).toFunctor.map
         (Pseudofunctor.DescentData.Hom.hom ee.hom c) :=
-    (congrArg (fun m ↦ Functor.pullbackFiberHom m ε) (hβh c)).trans
-      (Functor.pullbackPseudofunctor_map_map p ε
+    (congrArg (fun m ↦ CategoryTheory.Functor.pullbackFiberHom m ε) (hβh c)).trans
+      (CategoryTheory.Functor.pullbackPseudofunctor_map_map p ε
         (Pseudofunctor.DescentData.Hom.hom ee.hom c)).symm
-  have hmapc' : Functor.pullbackFiberHom (β c').hom ε' =
-      ((Functor.IsFibered.pullbackPseudofunctor p).map ε'.op.toLoc).toFunctor.map
+  have hmapc' : CategoryTheory.Functor.pullbackFiberHom (β c').hom ε' =
+      ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).map ε'.op.toLoc).toFunctor.map
         (Pseudofunctor.DescentData.Hom.hom ee.hom c') :=
-    (congrArg (fun m ↦ Functor.pullbackFiberHom m ε') (hβh c')).trans
-      (Functor.pullbackPseudofunctor_map_map p ε'
+    (congrArg (fun m ↦ CategoryTheory.Functor.pullbackFiberHom m ε') (hβh c')).trans
+      (CategoryTheory.Functor.pullbackPseudofunctor_map_map p ε'
         (Pseudofunctor.DescentData.Hom.hom ee.hom c')).symm
-  have htd : (((Functor.IsFibered.pullbackPseudofunctor p).toDescentData γ).obj y).hom r ε ε'
-        hr hr' = (Functor.pullbackFiberComparison y ε ε' heq2).hom :=
-    Functor.toDescentData_obj_hom p γ y r ε ε' hr hr' heq2
-  have hcomm : (Functor.pullbackFiberComparison y ε ε' heq2).hom ≫
-        Functor.pullbackFiberHom (β c').hom ε' =
-      Functor.pullbackFiberHom (β c).hom ε ≫
+  have htd : (((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData γ).obj y).hom r ε ε'
+        hr hr' = (CategoryTheory.Functor.pullbackFiberComparison y ε ε' heq2).hom :=
+    CategoryTheory.Functor.toDescentData_obj_hom p γ y r ε ε' hr hr' heq2
+  have hcomm : (CategoryTheory.Functor.pullbackFiberComparison y ε ε' heq2).hom ≫
+        CategoryTheory.Functor.pullbackFiberHom (β c').hom ε' =
+      CategoryTheory.Functor.pullbackFiberHom (β c).hom ε ≫
         (DescentSolution.cmpIso h1 h2 h3 h4 hf (s c) (comp_eq_of_covering_fac hFc c ε r hr)
           (s c') (comp_eq_of_covering_fac hFc c' ε' r hr')).hom :=
     ((congrArg (fun k ↦ k ≫ (DescentSolution.cmpIso h1 h2 h3 h4 hf (s c)
             (comp_eq_of_covering_fac hFc c ε r hr) (s c')
             (comp_eq_of_covering_fac hFc c' ε' r hr')).hom) hmapc).trans
       ((ee.hom.comm r ε ε' hr hr').trans
-        ((congrArg (fun k ↦ k ≫ ((Functor.IsFibered.pullbackPseudofunctor p).map
+        ((congrArg (fun k ↦ k ≫ ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).map
               ε'.op.toLoc).toFunctor.map
               (Pseudofunctor.DescentData.Hom.hom ee.hom c')) htd).trans
-          (congrArg (fun m ↦ (Functor.pullbackFiberComparison y ε ε' heq2).hom ≫ m)
+          (congrArg (fun m ↦ (CategoryTheory.Functor.pullbackFiberComparison y ε ε' heq2).hom ≫ m)
             hmapc'.symm)))).symm
   have hgl : glueCmpMor (γ c) (β c) ε (γ c') (β c') ε' r hr hr' =
       (DescentSolution.cmpIso h1 h2 h3 h4 hf (s c) (comp_eq_of_covering_fac hFc c ε r hr) (s c')
         (comp_eq_of_covering_fac hFc c' ε' r hr')).hom := by
     rw [glueCmpMor_eq (γ c) (β c) ε (γ c') (β c') ε' r hr hr', localIso_inv, localIso_hom]
     simp only [Category.assoc]
-    rw [← Category.assoc (Functor.pullbackFiberCompIso' y (γ c) ε r hr).hom,
-      Functor.pullbackFiberCompIso'_hom_comp_inv p y (γ c) (γ c') ε ε' r hr hr' heq2,
-      hcomm, ← Category.assoc, ← Functor.pullbackFiberHom_comp, (β c).inv_hom_id,
-      Functor.pullbackFiberHom_id, Category.id_comp]
+    rw [← Category.assoc (CategoryTheory.Functor.pullbackFiberCompIso' y (γ c) ε r hr).hom,
+      CategoryTheory.Functor.pullbackFiberCompIso'_hom_comp_inv p y (γ c) (γ c') ε ε' r hr hr' heq2,
+      hcomm, ← Category.assoc, ← CategoryTheory.Functor.pullbackFiberHom_comp, (β c).inv_hom_id,
+      CategoryTheory.Functor.pullbackFiberHom_id, Category.id_comp]
   rw [hgl]
   exact DescentSolution.isCmp_cmpIso h1 h2 h3 h4 hf (s c) _ (s c') _
 
@@ -455,9 +457,9 @@ public theorem nonempty_descentSolution_zariski
     (hzar : Sieve.ofArrows Wc γ ∈ zariskiTopology B S hS W)
     (s : ∀ c, DescentSolution D (Fc c)) :
     Nonempty (DescentSolution D F) := by
-  have hzst : p.IsStack (zariskiTopology B S hS) := Functor.isStack_of_isStackInGroupoids h1
+  have hzst : (CategoryTheory.Functor.IsStack p (zariskiTopology B S hS)) := CategoryTheory.Functor.isStack_of_isStackInGroupoids h1
   exact nonempty_descentSolution_of_isEquivalence_toDescentData h1 h2 h3 h4 hf hFc
-    (Functor.isEquivalence_toDescentData_of_isStack p hzst γ hzar)
+    (CategoryTheory.Functor.isEquivalence_toDescentData_of_isStack p hzst γ hzar)
     (zariskiTopology_le_topology B S hS _ hzar) s
 
 /-! ### The step for a flat proper surjection of finite presentation onto an affine object -/
@@ -621,8 +623,8 @@ public theorem nonempty_descentSolution_id
     intro Y Y' g hAff hflat hproper hsurj hfp hY'
     -- the hypotheses are stated for `sliceToScheme`, which is `toScheme` precomposed with
     -- `Over.forget U`; instance search does not see through that, so they are restated
-    have hsurj' : Surjective ((BigHOver.toScheme B S hS).map g.left) := hsurj
-    have hproper' : IsProper ((BigHOver.toScheme B S hS).map g.left) := hproper
+    have hsurj' : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map g.left) := hsurj
+    have hproper' : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map g.left) := hproper
     have hE : IsHCovering
         ((PreZeroHypercover.singleton.{u + 1} g.left).map (BigHOver.toScheme B S hS)).X
         ((PreZeroHypercover.singleton.{u + 1} g.left).map (BigHOver.toScheme B S hS)).f :=
@@ -653,3 +655,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

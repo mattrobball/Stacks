@@ -42,17 +42,19 @@ two properties of `G` off that open:
 * [Stacks Project, Tag 03HE](https://stacks.math.columbia.edu/tag/03HE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The open of the representing scheme attached to an open subspace of `yoneda.obj U` is the
 image of its point set under the homeomorphism of Stacks 03BX. -/
@@ -85,16 +87,16 @@ is an affine open. -/
 theorem isAffineOpen_opensOfOpenSubspace (U : BigFppfOver B S hS)
     (G : Subfunctor (yoneda.obj U)) (hG : IsOpenSubspace B S hS G)
     (hGaff : IsAffineSpace B S hS G.toFunctor) :
-    IsAffineOpen (opensOfOpenSubspace B S hS U G hG) := by
+    AlgebraicGeometry.IsAffineOpen (opensOfOpenSubspace B S hS U G hG) := by
   obtain ⟨V, j, e, hj, he⟩ := exists_openImmersion_of_isOpenSubspace B S hS U G hG
   obtain ⟨T', hT', ⟨i⟩⟩ := hGaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
-    IsAffine.of_isIso
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
+    AlgebraicGeometry.IsAffine.of_isIso
       ((BigFppfOver.toScheme B S hS).mapIso (Yoneda.fullyFaithful.preimageIso (e ≪≫ i))).hom
   have hW : opensOfOpenSubspace B S hS U G hG = ((BigFppfOver.toScheme B S hS).map j).opensRange :=
     TopologicalSpace.Opens.ext ((coe_opensOfOpenSubspace_eq_range B S hS U G hG j e he).trans
-      (Scheme.Hom.coe_opensRange _).symm)
-  exact hW ▸ isAffineOpen_opensRange _
+      (AlgebraicGeometry.Scheme.Hom.coe_opensRange _).symm)
+  exact hW ▸ AlgebraicGeometry.isAffineOpen_opensRange _
 
 /-- When the representing scheme is quasi-compact, the open attached to an open subspace of
 `yoneda.obj U` with quasi-compact inclusion is quasi-compact. -/
@@ -115,7 +117,7 @@ theorem isCompact_opensOfOpenSubspace (U : BigFppfOver B S hS)
 quasi-compact inclusion. When the scheme underlying `U` is affine, the image of `Z` under the
 homeomorphism of Stacks 03BX is closed with retrocompact complement. -/
 theorem isClosed_image_and_isRetrocompact_compl (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (hF : IsAlgebraicSpace B S hS (yoneda.obj U))
     (Z : Set (points B S hS (yoneda.obj U))) (hZ : IsClosed Z)
     (hqc : IsQuasiCompact B S hS
@@ -137,3 +139,4 @@ theorem isClosed_image_and_isRetrocompact_compl (U : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

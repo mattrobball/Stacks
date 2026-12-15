@@ -45,8 +45,8 @@ inverse image of `p` needs:
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -79,7 +79,7 @@ theorem isZero_rightDerived_of_lt (F : (P R n).Modules) [F.IsQuasicoherent] (q :
 
 /-- The same vanishing in the `ℤ`-indexed spelling consumed by the Eilenberg–Watts package. -/
 theorem isZero_rightDerivedPlus_succ (F : (P R n).Modules) (hF : F.IsQuasicoherent) :
-    IsZero (((moduleGlobalSections (P R n)).rightDerivedPlus ((n : ℤ) + 1)).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections (P R n)) ((n : ℤ) + 1))).obj F) := by
   have := hF
   rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (moduleGlobalSections (P R n))
     (n := n + 1) (by push_cast; rfl) F]
@@ -235,7 +235,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- `isZero_rightDerivedPlus_succ` for the standard derived category, the shape in which the
 Eilenberg–Watts package consumes the vanishing above degree `n`. -/
 theorem isZero_rightDerivedPlus_succ_std (F : (P R n).Modules) (hF : F.IsQuasicoherent) :
-    IsZero (((moduleGlobalSections (P R n)).rightDerivedPlus ((n : ℤ) + 1)).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections (P R n)) ((n : ℤ) + 1))).obj F) := by
   have := hF
   rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (moduleGlobalSections (P R n))
     (n := n + 1) (by push_cast; rfl) F]

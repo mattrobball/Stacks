@@ -29,15 +29,17 @@ underlying morphisms of schemes.
   `(Λ f)_* ⋙ E_Y⁻¹ ≅ E_X⁻¹ ⋙ f_*`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) {X Y : AlgebraicSpaces B T hT} (f : X ⟶ Y)
 
 /-! ### Chart projections of the relocalized direct image -/
@@ -102,7 +104,7 @@ variable (X) in
 theorem toSpaces_relocalizeComparisonIso_hom_app (U : SmallEtale B T hT X.obj) :
     ((SpacesEtale.toSpaces B S hS (relocalizeSpace B hT hS g X)).map
         ((relocalizeComparisonIso B hT hS g X).hom.app U)).hom =
-      (OverShriek.relocalizeYonedaIso g).inv.app U.obj.left :=
+      (CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app U.obj.left :=
   rfl
 
 variable (X) in
@@ -110,7 +112,7 @@ variable (X) in
 theorem toSpaces_relocalizeComparisonIso_inv_app (U : SmallEtale B T hT X.obj) :
     ((SpacesEtale.toSpaces B S hS (relocalizeSpace B hT hS g X)).map
         ((relocalizeComparisonIso B hT hS g X).inv.app U)).hom =
-      (OverShriek.relocalizeYonedaIso g).hom.app U.obj.left :=
+      (CategoryTheory.OverShriek.relocalizeYonedaIso g).hom.app U.obj.left :=
   rfl
 
 /-- The Beck–Chevalley comparison of base changes commutes with the cartesian projections:
@@ -133,7 +135,7 @@ theorem relocalizeChartBaseChangeIso_inv_projection (V : SmallEtale B T hT Y.obj
       ((spacesBaseChange B S hS (relocalizeHom B hT hS g f)).projection.app
         ((comparisonFunctor B S hS (relocalizeSpace B hT hS g Y)).obj
           ((SmallEtale.relocalize B hT hS g Y.obj Y.property).functor.obj V))).hom =
-      (OverShriek.relocalizePresheafFunctor g).map
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
           ((spacesBaseChange B T hT f).projection.app
             ((comparisonFunctor B T hT Y).obj V)).hom ≫
         ((SpacesEtale.toSpaces B S hS (relocalizeSpace B hT hS g Y)).map
@@ -173,13 +175,13 @@ theorem chartBaseChangeMap_relocalizeChartIndex (V : SmallEtale B T hT Y.obj)
         (relocalizeChartIndex B hT hS g f V j) =
       (Over.map g).map (chartBaseChangeMap B T hT f V j) := by
   apply yoneda.map_injective
-  have hY := (Iso.eq_inv_comp ((OverShriek.relocalizeYonedaIso g).app _)).2
-    ((OverShriek.relocalizeYonedaIso g).hom.naturality (chartBaseChangeMap B T hT f V j)).symm
+  have hY := (Iso.eq_inv_comp ((CategoryTheory.OverShriek.relocalizeYonedaIso g).app _)).2
+    ((CategoryTheory.OverShriek.relocalizeYonedaIso g).hom.naturality (chartBaseChangeMap B T hT f V j)).symm
   rw [Functor.comp_map, Functor.comp_map, yoneda_map_chartBaseChangeMap] at hY
   refine (yoneda_map_chartBaseChangeMap _ _ _ _ _ _).trans (Eq.trans ?_ hY.symm)
   have h₁ := relocalizeChartBaseChangeIso_inv_projection B hT hS g f V
-  change (OverShriek.relocalizeYonedaIso g).inv.app j.right.unop.obj.left ≫
-      (OverShriek.relocalizePresheafFunctor g).map
+  change (CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app j.right.unop.obj.left ≫
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
         ((SpacesEtale.toSpaces B T hT X).map j.hom.unop).hom ≫
       ((SpacesEtale.toSpaces B S hS (relocalizeSpace B hT hS g X)).map
         ((relocalizeChartBaseChangeIso B hT hS g f).inv.app V)).hom ≫
@@ -188,7 +190,7 @@ theorem chartBaseChangeMap_relocalizeChartIndex (V : SmallEtale B T hT Y.obj)
           ((SmallEtale.relocalize B hT hS g Y.obj Y.property).functor.obj V))).hom = _
   refine congrArg (_ ≫ ·) ((congrArg (_ ≫ ·) h₁).trans ?_)
   exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) (Functor.map_comp
-    (OverShriek.relocalizePresheafFunctor g) ((SpacesEtale.toSpaces B T hT X).map j.hom.unop).hom
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g) ((SpacesEtale.toSpaces B T hT X).map j.hom.unop).hom
     ((spacesBaseChange B T hT f).projection.app ((comparisonFunctor B T hT Y).obj V)).hom).symm)
 
 /-- Pullback of regular functions from a chart of `Λ Y` to a relocalized chart of `Λ X` is the
@@ -373,3 +375,4 @@ def relocalizeModulePushforwardIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

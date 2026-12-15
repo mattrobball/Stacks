@@ -48,71 +48,71 @@ namespace AlgebraicGeometry
 
 open Stacks.LAdic Stacks.Kummer
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X}
+variable {X : Scheme.{u}} [ConnectedSpace X] {x : Stacks.AlgebraicGeometry.GeometricPoint X}
 
 /-- The fibre functor's map along a morphism of finite étale covers commutes with the action of
 `π₁(X, x)` on fibres. -/
-theorem finiteEtaleFiberFunctor_map_smul {Y Z : FiniteEtaleOver X} (f : Y ⟶ Z)
-    (σ : EtaleFundamentalGroup X x) (y : (finiteEtaleFiberFunctor x).obj Y) :
-    (finiteEtaleFiberFunctor x).map f (σ • y) = σ • (finiteEtaleFiberFunctor x).map f y :=
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor_map_smul {Y Z : Stacks.AlgebraicGeometry.FiniteEtaleOver X} (f : Y ⟶ Z)
+    (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) (y : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y) :
+    (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map f (σ • y) = σ • (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map f y :=
   (NatTrans.naturality_apply σ.asIso.hom f y).symm
 
 omit [ConnectedSpace X] in
 /-- The image of a fibre point `y` under the fibre functor's map along `f` is `y` composed with
 `f.left`. -/
-theorem finiteEtaleFiberFunctor_map_val {Y Z : FiniteEtaleOver X} (f : Y ⟶ Z)
-    (y : (finiteEtaleFiberFunctor x).obj Y) :
-    ((finiteEtaleFiberFunctor x).map f y).val = y.val ≫ f.left := rfl
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor_map_val {Y Z : Stacks.AlgebraicGeometry.FiniteEtaleOver X} (f : Y ⟶ Z)
+    (y : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y) :
+    ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map f y).val = y.val ≫ f.left := rfl
 
 /-- A finite étale cover of a finite étale cover, as a finite étale cover of the base. -/
-abbrev FiniteEtaleOver.overComp {Y : FiniteEtaleOver X} {Z : Scheme.{u}} (g : Z ⟶ Y.left)
-    (hg : finiteEtale g) : FiniteEtaleOver X :=
+abbrev _root_.Stacks.AlgebraicGeometry.FiniteEtaleOver.overComp {Y : Stacks.AlgebraicGeometry.FiniteEtaleOver X} {Z : Scheme.{u}} (g : Z ⟶ Y.left)
+    (hg : Stacks.AlgebraicGeometry.finiteEtale g) : Stacks.AlgebraicGeometry.FiniteEtaleOver X :=
   MorphismProperty.Over.mk ⊤ (g ≫ Y.hom) (MorphismProperty.comp_mem _ _ _ hg Y.prop)
 
-variable {n : ℕ} {V : Subgroup (EtaleFundamentalGroup X x)}
-  {Y : FiniteEtaleOver X} {eY : (finiteEtaleFiberFunctor x).obj Y ≃ EtaleFundamentalGroup X x ⧸ V}
+variable {n : ℕ} {V : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)}
+  {Y : Stacks.AlgebraicGeometry.FiniteEtaleOver X} {eY : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y ≃ Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V}
 
 namespace CharacterTorsorData
 
 variable {χ : V → ZMod n} {hadd : ∀ a b, χ (a * b) = χ a + χ b}
-  (D : CharacterTorsorData x χ hadd Y eY)
+  (D : Stacks.AlgebraicGeometry.CharacterTorsorData x χ hadd Y eY)
 
 /-- The translations of the base change of the torsor cover along `g : Z ⟶ Y`. -/
-abbrev τZ {Z : Scheme.{u}} (g : Z ⟶ Y.left) (a : ZMod n) :
+abbrev _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.τZ {Z : Scheme.{u}} (g : Z ⟶ Y.left) (a : ZMod n) :
     pullback D.q.left g ⟶ pullback D.q.left g :=
-  baseChangeTranslation D.q.left g (fun a => (D.τ a).left) (translation_left_comp D.q D.τ D.τ_q) a
+  baseChangeTranslation D.q.left g (fun a => (D.τ a).left) (Stacks.AlgebraicGeometry.translation_left_comp D.q D.τ D.τ_q) a
 
 /-- Each translation of the torsor cover lies over `X`. -/
-theorem τ_left_comp_hom (a : ZMod n) : (D.τ a).left ≫ D.T.hom = D.T.hom :=
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.τ_left_comp_hom (a : ZMod n) : (D.τ a).left ≫ D.T.hom = D.T.hom :=
   MorphismProperty.Over.w (D.τ a)
 
 /-- The base change of the torsor cover to `Z`, as a finite étale cover of `X`. -/
-abbrev baseChangeX {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g) : FiniteEtaleOver X :=
+abbrev _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.baseChangeX {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : Stacks.AlgebraicGeometry.finiteEtale g) : Stacks.AlgebraicGeometry.FiniteEtaleOver X :=
   MorphismProperty.Over.mk ⊤ (pullback.snd D.q.left g ≫ g ≫ Y.hom)
     (MorphismProperty.comp_mem _ _ _
-      (MorphismProperty.pullback_snd _ _ (finiteEtale_left_of_hom D.q))
+      (MorphismProperty.pullback_snd _ _ (Stacks.AlgebraicGeometry.finiteEtale_left_of_hom D.q))
       (MorphismProperty.comp_mem _ _ _ hg Y.prop))
 
 /-- The first projection of the base change along `g`, followed by the structure map of the torsor
 cover, equals the second projection followed by `g` and the structure map of `Y`. -/
-theorem fst_comp_hom {Z : Scheme.{u}} (g : Z ⟶ Y.left) :
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.fst_comp_hom {Z : Scheme.{u}} (g : Z ⟶ Y.left) :
     pullback.fst D.q.left g ≫ D.T.hom = pullback.snd D.q.left g ≫ g ≫ Y.hom := by
   rw [← MorphismProperty.Over.w D.q, ← Category.assoc, pullback.condition, Category.assoc]
 
 /-- The projection of the base change to the torsor cover. -/
-abbrev baseChangeFst {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g) :
+abbrev _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.baseChangeFst {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : Stacks.AlgebraicGeometry.finiteEtale g) :
     D.baseChangeX g hg ⟶ D.T :=
   MorphismProperty.Over.homMk (pullback.fst D.q.left g) (D.fst_comp_hom g)
 
 /-- The projection of the base change to `Z`. -/
-abbrev baseChangeSnd {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g) :
-    D.baseChangeX g hg ⟶ FiniteEtaleOver.overComp g hg :=
+abbrev _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.baseChangeSnd {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : Stacks.AlgebraicGeometry.finiteEtale g) :
+    D.baseChangeX g hg ⟶ Stacks.AlgebraicGeometry.FiniteEtaleOver.overComp g hg :=
   MorphismProperty.Over.homMk (pullback.snd D.q.left g) rfl
 
 /-- The point `(t, e)` of the fibre of the base change. -/
-def basePoint {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g)
-    (t : (finiteEtaleFiberFunctor x).obj D.T) (e : x.source ⟶ Z)
-    (h : t.val ≫ D.q.left = e ≫ g) : (finiteEtaleFiberFunctor x).obj (D.baseChangeX g hg) :=
+def _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.basePoint {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : Stacks.AlgebraicGeometry.finiteEtale g)
+    (t : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj D.T) (e : x.source ⟶ Z)
+    (h : t.val ≫ D.q.left = e ≫ g) : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (D.baseChangeX g hg) :=
   ⟨pullback.lift t.val e h, by
     change pullback.lift t.val e h ≫ pullback.snd D.q.left g ≫ g ≫ Y.hom = x.hom
     rw [pullback.lift_snd_assoc, ← reassoc_of% h, MorphismProperty.Over.w D.q]
@@ -120,51 +120,51 @@ def basePoint {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g)
 
 /-- A fibre point of the torsor cover lying over the base coset maps under `q` to the point of the
 fibre of `Y` corresponding to the base coset. -/
-theorem q_basePoint_val (t : (finiteEtaleFiberFunctor x).obj D.T)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.q_basePoint_val (t : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj D.T)
     (ht : InducedTorsor.proj (D.eT t) = QuotientGroup.mk 1) :
     t.val ≫ D.q.left = (eY.symm (QuotientGroup.mk 1)).val := by
-  have : (finiteEtaleFiberFunctor x).map D.q t = eY.symm (QuotientGroup.mk 1) := by
+  have : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map D.q t = eY.symm (QuotientGroup.mk 1) := by
     apply eY.injective
     rw [D.q_apply, ht, Equiv.apply_symm_apply]
   exact congrArg Subtype.val this
 
 /-- The fibre point over the base coset with coordinate `a`. -/
-def fiberPoint (a : ZMod n) : (finiteEtaleFiberFunctor x).obj D.T :=
+def _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.fiberPoint (a : ZMod n) : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj D.T :=
   D.eT.symm (InducedTorsor.mk 1 a)
 
 /-- The fibre point with coordinate `a` maps under `q` to the point of the fibre of `Y`
 corresponding to the base coset. -/
-theorem fiberPoint_q (a : ZMod n) :
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.fiberPoint_q (a : ZMod n) :
     (D.fiberPoint a).val ≫ D.q.left = (eY.symm (QuotientGroup.mk 1)).val :=
-  D.q_basePoint_val _ (by rw [fiberPoint, Equiv.apply_symm_apply, InducedTorsor.proj_mk])
+  D.q_basePoint_val _ (by rw [Stacks.AlgebraicGeometry.CharacterTorsorData.fiberPoint, Equiv.apply_symm_apply, InducedTorsor.proj_mk])
 
 /-- The translation by `b` sends the fibre point with coordinate `a` to the one with coordinate
 `a + b`. -/
-theorem map_τ_fiberPoint (a b : ZMod n) :
-    (finiteEtaleFiberFunctor x).map (D.τ b) (D.fiberPoint a) = D.fiberPoint (a + b) := by
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.map_τ_fiberPoint (a b : ZMod n) :
+    (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (D.τ b) (D.fiberPoint a) = D.fiberPoint (a + b) := by
   apply D.eT.injective
-  rw [D.τ_apply, fiberPoint, fiberPoint, Equiv.apply_symm_apply, Equiv.apply_symm_apply,
+  rw [D.τ_apply, Stacks.AlgebraicGeometry.CharacterTorsorData.fiberPoint, Stacks.AlgebraicGeometry.CharacterTorsorData.fiberPoint, Equiv.apply_symm_apply, Equiv.apply_symm_apply,
     InducedTorsor.translate_mk]
 
 /-- The translations of the base change, as endomorphisms of `baseChangeX` over `X`. -/
-abbrev τX {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g) (a : ZMod n) :
+abbrev _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.τX {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : Stacks.AlgebraicGeometry.finiteEtale g) (a : ZMod n) :
     D.baseChangeX g hg ⟶ D.baseChangeX g hg :=
   MorphismProperty.Over.homMk (D.τZ g a) (by
     change _ ≫ pullback.snd D.q.left g ≫ g ≫ Y.hom = pullback.snd D.q.left g ≫ g ≫ Y.hom
     rw [baseChangeTranslation_snd_assoc])
 
 /-- The translations of the base change lie over the translations of the torsor cover. -/
-theorem τX_comp_baseChangeFst {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.τX_comp_baseChangeFst {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : Stacks.AlgebraicGeometry.finiteEtale g)
     (a : ZMod n) : D.τX g hg a ≫ D.baseChangeFst g hg = D.baseChangeFst g hg ≫ D.τ a := by
   apply MorphismProperty.Over.Hom.ext
   rw [MorphismProperty.Comma.comp_left, MorphismProperty.Comma.comp_left]
   exact baseChangeTranslation_fst _ _ _ _ a
 
 /-- The translation by `b` of the base change sends the point `(t_a, e)` to `(t_{a + b}, e)`. -/
-theorem map_τX_basePoint {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.map_τX_basePoint {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : Stacks.AlgebraicGeometry.finiteEtale g)
     (e : x.source ⟶ Z) (he : e ≫ g = (eY.symm (QuotientGroup.mk 1)).val) (a b : ZMod n) :
     D.basePoint g hg (D.fiberPoint (a + b)) e ((D.fiberPoint_q _).trans he.symm) =
-      (finiteEtaleFiberFunctor x).map (D.τX g hg b)
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (D.τX g hg b)
         (D.basePoint g hg (D.fiberPoint a) e ((D.fiberPoint_q _).trans he.symm)) := by
   refine Subtype.ext (pullback.hom_ext ?_ ?_)
   · change pullback.lift _ _ _ ≫ pullback.fst _ _ =
@@ -178,18 +178,18 @@ theorem map_τX_basePoint {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale 
 
 /-- An element `v ∈ V` moves the fibre point with coordinate `0` to the one with coordinate
 `χ v`. -/
-theorem fiberPoint_smul (v : V) :
-    D.fiberPoint (χ v) = (v : EtaleFundamentalGroup X x) • D.fiberPoint 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.fiberPoint_smul (v : V) :
+    D.fiberPoint (χ v) = (v : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) • D.fiberPoint 0 := by
   apply D.eT.injective
-  rw [D.eT_smul, fiberPoint, fiberPoint, Equiv.apply_symm_apply, Equiv.apply_symm_apply,
+  rw [D.eT_smul, Stacks.AlgebraicGeometry.CharacterTorsorData.fiberPoint, Stacks.AlgebraicGeometry.CharacterTorsorData.fiberPoint, Equiv.apply_symm_apply, Equiv.apply_symm_apply,
     InducedTorsor.smul_mk_one, zero_add]
 
 end CharacterTorsorData
 
 /-- A point of `Z` over the base coset, as a point of the fibre of `Z` at `x`. -/
-def exPoint {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g) (e : x.source ⟶ Z)
+def _root_.Stacks.AlgebraicGeometry.exPoint {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : Stacks.AlgebraicGeometry.finiteEtale g) (e : x.source ⟶ Z)
     (he : e ≫ g = (eY.symm (QuotientGroup.mk 1)).val) :
-    (finiteEtaleFiberFunctor x).obj (FiniteEtaleOver.overComp g hg) :=
+    (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (Stacks.AlgebraicGeometry.FiniteEtaleOver.overComp g hg) :=
   ⟨e, by
     change e ≫ g ≫ Y.hom = x.hom
     rw [reassoc_of% he]
@@ -198,23 +198,23 @@ def exPoint {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g) (e : x.sour
 namespace CharacterTorsorData
 
 variable {χ : V → ZMod n} {hadd : ∀ a b, χ (a * b) = χ a + χ b}
-  (D : CharacterTorsorData x χ hadd Y eY)
+  (D : Stacks.AlgebraicGeometry.CharacterTorsorData x χ hadd Y eY)
 
 /-- If `v ∈ V` fixes `e`, it moves the point `(t_0, e)` of the base change to `(t_{χ v}, e)`. -/
-theorem basePoint_fiberPoint_smul {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : finiteEtale g)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.basePoint_fiberPoint_smul {Z : Scheme.{u}} (g : Z ⟶ Y.left) (hg : Stacks.AlgebraicGeometry.finiteEtale g)
     (e : x.source ⟶ Z) (he : e ≫ g = (eY.symm (QuotientGroup.mk 1)).val) (v : V)
-    (hv : (v : EtaleFundamentalGroup X x) • exPoint g hg e he = exPoint g hg e he) :
+    (hv : (v : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) • Stacks.AlgebraicGeometry.exPoint g hg e he = Stacks.AlgebraicGeometry.exPoint g hg e he) :
     D.basePoint g hg (D.fiberPoint (χ v)) e ((D.fiberPoint_q _).trans he.symm) =
-      (v : EtaleFundamentalGroup X x) •
+      (v : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) •
         D.basePoint g hg (D.fiberPoint 0) e ((D.fiberPoint_q _).trans he.symm) := by
   set w := D.basePoint g hg (D.fiberPoint 0) e ((D.fiberPoint_q _).trans he.symm)
-  have h1 : (finiteEtaleFiberFunctor x).map (D.baseChangeFst g hg)
-      ((v : EtaleFundamentalGroup X x) • w) = D.fiberPoint (χ v) := by
-    rw [finiteEtaleFiberFunctor_map_smul, D.fiberPoint_smul v]
+  have h1 : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (D.baseChangeFst g hg)
+      ((v : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) • w) = D.fiberPoint (χ v) := by
+    rw [Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor_map_smul, D.fiberPoint_smul v]
     exact congrArg _ (Subtype.ext (pullback.lift_fst _ _ _))
-  have h2 : (finiteEtaleFiberFunctor x).map (D.baseChangeSnd g hg)
-      ((v : EtaleFundamentalGroup X x) • w) = exPoint g hg e he := by
-    rw [finiteEtaleFiberFunctor_map_smul]
+  have h2 : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (D.baseChangeSnd g hg)
+      ((v : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) • w) = Stacks.AlgebraicGeometry.exPoint g hg e he := by
+    rw [Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor_map_smul]
     exact (congrArg _ (Subtype.ext (pullback.lift_snd _ _ _))).trans hv
   refine Subtype.ext (pullback.hom_ext ?_ ?_)
   · exact (pullback.lift_fst _ _ _).trans (congrArg Subtype.val h1).symm
@@ -230,13 +230,13 @@ variable {χ₁ χ₂ : V → ZMod n} {hadd₁ : ∀ a b, χ₁ (a * b) = χ₁ 
 /-- **Rigidity of character torsors.** If `ψ : T₁ ×_Y Z ⟶ T₂ ×_Y Z` is a morphism over `Z`
 commuting with the translations, `g : Z ⟶ Y` is finite étale and `e` is a point of the fibre of
 `Z` over the base coset fixed by `v ∈ V`, then `χ₁ v = χ₂ v`. -/
-theorem CharacterTorsorData.eq_of_hom_baseChange (D₁ : CharacterTorsorData x χ₁ hadd₁ Y eY)
-    (D₂ : CharacterTorsorData x χ₂ hadd₂ Y eY) {Z : Scheme.{u}} (g : Z ⟶ Y.left)
-    (hg : finiteEtale g) (ψ : pullback D₁.q.left g ⟶ pullback D₂.q.left g)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.eq_of_hom_baseChange (D₁ : Stacks.AlgebraicGeometry.CharacterTorsorData x χ₁ hadd₁ Y eY)
+    (D₂ : Stacks.AlgebraicGeometry.CharacterTorsorData x χ₂ hadd₂ Y eY) {Z : Scheme.{u}} (g : Z ⟶ Y.left)
+    (hg : Stacks.AlgebraicGeometry.finiteEtale g) (ψ : pullback D₁.q.left g ⟶ pullback D₂.q.left g)
     (hΨsnd : ψ ≫ pullback.snd D₂.q.left g = pullback.snd D₁.q.left g)
     (hψ : ∀ a, D₁.τZ g a ≫ ψ = ψ ≫ D₂.τZ g a)
     (e : x.source ⟶ Z) (he : e ≫ g = (eY.symm (QuotientGroup.mk 1)).val) (v : V)
-    (hv : (v : EtaleFundamentalGroup X x) • exPoint g hg e he = exPoint g hg e he) :
+    (hv : (v : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) • Stacks.AlgebraicGeometry.exPoint g hg e he = Stacks.AlgebraicGeometry.exPoint g hg e he) :
     χ₁ v = χ₂ v := by
   let Ψ : D₁.baseChangeX g hg ⟶ D₂.baseChangeX g hg :=
     MorphismProperty.Over.homMk ψ (by
@@ -248,7 +248,7 @@ theorem CharacterTorsorData.eq_of_hom_baseChange (D₁ : CharacterTorsorData x �
     exact hψ a
   -- the comparison map on the base fibre
   let Φ : ZMod n → InducedTorsor V χ₂ hadd₂ := fun a =>
-    D₂.eT ((finiteEtaleFiberFunctor x).map (Ψ ≫ D₂.baseChangeFst g hg)
+    D₂.eT ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (Ψ ≫ D₂.baseChangeFst g hg)
       (D₁.basePoint g hg (D₁.fiberPoint a) e ((D₁.fiberPoint_q _).trans he.symm)))
   refine eq_of_inducedTorsor_fiber Φ (fun a b => ?_) ?_ v ?_
   · have hmor : D₁.τX g hg b ≫ Ψ ≫ D₂.baseChangeFst g hg =
@@ -259,7 +259,7 @@ theorem CharacterTorsorData.eq_of_hom_baseChange (D₁ : CharacterTorsorData x �
       Functor.map_comp_apply, D₂.τ_apply]
   · change InducedTorsor.proj (D₂.eT _) = _
     rw [← D₂.q_apply]
-    have : (finiteEtaleFiberFunctor x).map D₂.q ((finiteEtaleFiberFunctor x).map
+    have : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map D₂.q ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map
         (Ψ ≫ D₂.baseChangeFst g hg)
           (D₁.basePoint g hg (D₁.fiberPoint 0) e ((D₁.fiberPoint_q _).trans he.symm))) =
         eY.symm (QuotientGroup.mk 1) := by
@@ -269,7 +269,7 @@ theorem CharacterTorsorData.eq_of_hom_baseChange (D₁ : CharacterTorsorData x �
         pullback.lift_snd_assoc, he]
     rw [this, Equiv.apply_symm_apply]
   · change D₂.eT _ = _
-    rw [D₁.basePoint_fiberPoint_smul g hg e he v hv, finiteEtaleFiberFunctor_map_smul,
+    rw [D₁.basePoint_fiberPoint_smul g hg e he v hv, Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor_map_smul,
       D₂.eT_smul]
 
 end AlgebraicGeometry

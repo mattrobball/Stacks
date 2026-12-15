@@ -42,9 +42,10 @@ the predeformation category `𝓕_{𝒳,k,x₀}` (Stacks 07T2).
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Deformation Deformation.Examples
+open _root_.AlgebraicGeometry _root_.CategoryTheory Deformation Deformation.Examples
 
 universe u
 
@@ -227,3 +228,4 @@ theorem arrow_right_toDeformationObject :
 end AlgebraicGeometry.ProperFlatSpaceOfScheme
 
 end
+end Stacks

@@ -73,19 +73,21 @@ so the components of
 * [Stacks Project, Tag 0EXC](https://stacks.math.columbia.edu/tag/0EXC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction on the colimit categories respects composition -/
 
 section Comp
 
-variable (p : ℕ) [Fact p.Prime] {X Y Z : Scheme.{u}} (hX : IsInCharacteristic X p)
+variable (p : ℕ) [Fact p.Prime] {X Y Z : AlgebraicGeometry.Scheme.{u}} (hX : IsInCharacteristic X p)
   (hY : IsInCharacteristic Y p) (hZ : IsInCharacteristic Z p) (g : X ⟶ Y) (h : Y ⟶ Z)
 
 /-- **The Frobenius comparison for a composite of restrictions is the comparison for the
@@ -96,7 +98,7 @@ composite of the two induced functors.** This is
 theorem frobeniusVectPullbackIso_compComm :
     Functor.isoWhiskerLeft (frobeniusPullback Z p hZ) (Scheme.Vect.pullbackComp g h) ≪≫
         frobeniusVectPullbackIso (g ≫ h) p hX hZ =
-      EndoColim.compComm (frobeniusPullback Z p hZ) (frobeniusPullback Y p hY)
+      CategoryTheory.EndoColim.compComm (frobeniusPullback Z p hZ) (frobeniusPullback Y p hY)
             (frobeniusPullback X p hX) (Scheme.Vect.pullback h) (Scheme.Vect.pullback g)
             (frobeniusVectPullbackIso h p hY hZ) (frobeniusVectPullbackIso g p hX hY) ≪≫
         Functor.isoWhiskerRight (Scheme.Vect.pullbackComp g h) (frobeniusPullback X p hX) := by
@@ -110,12 +112,12 @@ noncomputable def OneGeneratorSquare.colimVectPullbackComp :
     OneGeneratorSquare.colimVectPullback p hY hZ h ⋙
         OneGeneratorSquare.colimVectPullback p hX hY g ≅
       OneGeneratorSquare.colimVectPullback p hX hZ (g ≫ h) :=
-  EndoColim.mapCompMapIso (frobeniusPullback Z p hZ) (frobeniusPullback Y p hY)
+  CategoryTheory.EndoColim.mapCompMapIso (frobeniusPullback Z p hZ) (frobeniusPullback Y p hY)
       (frobeniusPullback X p hX) (Scheme.Vect.pullback h) (Scheme.Vect.pullback g)
       (frobeniusVectPullbackIso h p hY hZ) (frobeniusVectPullbackIso g p hX hY) ≪≫
-    EndoColim.mapCongrIso (frobeniusPullback Z p hZ) (frobeniusPullback X p hX)
+    CategoryTheory.EndoColim.mapCongrIso (frobeniusPullback Z p hZ) (frobeniusPullback X p hX)
       (Scheme.Vect.pullback h ⋙ Scheme.Vect.pullback g) (Scheme.Vect.pullback (g ≫ h))
-      (EndoColim.compComm (frobeniusPullback Z p hZ) (frobeniusPullback Y p hY)
+      (CategoryTheory.EndoColim.compComm (frobeniusPullback Z p hZ) (frobeniusPullback Y p hY)
         (frobeniusPullback X p hX) (Scheme.Vect.pullback h) (Scheme.Vect.pullback g)
         (frobeniusVectPullbackIso h p hY hZ) (frobeniusVectPullbackIso g p hX hY))
       (frobeniusVectPullbackIso (g ≫ h) p hX hZ) (Scheme.Vect.pullbackComp g h)
@@ -124,9 +126,9 @@ noncomputable def OneGeneratorSquare.colimVectPullbackComp :
 /-- The comparison of `AlgebraicGeometry.OneGeneratorSquare.colimVectPullbackComp` at the object
 `(ℰ, n)` is the stage-`n` functor applied to the comparison of the two restrictions of `ℰ`. -/
 @[simp]
-lemma OneGeneratorSquare.colimVectPullbackComp_hom_app (E : Z.Vect) (n : ℕ) :
+lemma OneGeneratorSquare.colimVectPullbackComp_hom_app (E : (AlgebraicGeometry.Scheme.Vect Z)) (n : ℕ) :
     (OneGeneratorSquare.colimVectPullbackComp p hX hY hZ g h).hom.app ⟨E, n⟩ =
-      EndoColim.stageHomOf (frobeniusPullback X p hX) n
+      CategoryTheory.EndoColim.stageHomOf (frobeniusPullback X p hX) n
         ((Scheme.Vect.pullbackComp g h).hom.app E) :=
   Category.id_comp _
 
@@ -142,16 +144,16 @@ noncomputable def squareColimVectIso (A : Type u) [CommRing A] (f : A) (J : Idea
         OneGeneratorSquare.modificationToExceptional A f J p hp :=
   OneGeneratorSquare.colimVectPullbackComp p (OneGeneratorSquare.charExc A f J p hp)
       (OneGeneratorSquare.charCtr A f p hp) (OneGeneratorSquare.charBase A p hp)
-      (Spec.map (OneGeneratorSquare.ctrToExc A f J))
-      (Spec.map (OneGeneratorSquare.toCtr A f)) ≪≫
+      (AlgebraicGeometry.Spec.map (OneGeneratorSquare.ctrToExc A f J))
+      (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f)) ≪≫
     eqToIso (congrArg
         (OneGeneratorSquare.colimVectPullback p (OneGeneratorSquare.charExc A f J p hp)
           (OneGeneratorSquare.charBase A p hp))
         (OneGeneratorSquare.specMap_square A f J).symm) ≪≫
       (OneGeneratorSquare.colimVectPullbackComp p (OneGeneratorSquare.charExc A f J p hp)
         (OneGeneratorSquare.charMod A J p hp) (OneGeneratorSquare.charBase A p hp)
-        (Spec.map (OneGeneratorSquare.modToExc A f J))
-        (Spec.map (OneGeneratorSquare.toMod A J))).symm
+        (AlgebraicGeometry.Spec.map (OneGeneratorSquare.modToExc A f J))
+        (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toMod A J))).symm
 
 /-! ### The comparison functor -/
 
@@ -238,3 +240,4 @@ theorem colimVectComparison_faithful (A : Type u) [CommRing A] (f : A) (J : Idea
 end AlgebraicGeometry
 
 end
+end Stacks

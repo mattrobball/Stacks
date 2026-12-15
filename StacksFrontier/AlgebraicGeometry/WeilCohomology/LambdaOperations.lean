@@ -157,7 +157,7 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   [∀ U : C, (J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{u}]
-  {F : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)}
+  {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **The degree-`n` exterior power of a finite locally free sheaf of modules is finite locally
 free.**
@@ -170,18 +170,18 @@ over different members of the covering, which is what the predicate
 `Stacks.SheafOfModules.isFiniteLocallyFreeOfRank_exteriorPower` does not cover. -/
 @[ega "0 5.5.4" "partial", sga "6 X 6.1" "special case"]
 theorem isFiniteLocallyFree_exteriorPower
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (n : ℕ)
+    (A : TensorExteriorSymmetricAlgebras J F) (n : ℕ)
     (hF : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, v, u₁} F) :
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, v, u₁} (A.exteriorPower n) := by
   classical
   have _hP : ∀ (U : C) (K : Type u), HasColimitsOfShape (Discrete K)
-      (PresheafOfModules.{u} ((Sheaf.toRingCat J Osharp).over U).obj) :=
+      (PresheafOfModules.{u} ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj) :=
     fun _ _ => PresheafOfModules.hasColimitsOfShape _ _
   obtain ⟨q, hq, hft⟩ := hF.exists_isFiniteLocallyFreeData
   let _lo : ∀ i : q.I, LinearOrder ((q.generators i).I) :=
     fun _ => IsWellOrder.linearOrder WellOrderingRel
   have E : ∀ i : q.I, _root_.SheafOfModules.free
-      (R := (Sheaf.toRingCat J Osharp).over (q.X i)) ↥(Set.powersetCard ((q.generators i).I) n) ≅
+      (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over (q.X i)) ↥(Set.powersetCard ((q.generators i).I) n) ≅
       (A.exteriorPower n).over (q.X i) := fun i =>
     (exteriorPowerOverFreeIsoOfIsoFree A (q.X i) n ((q.generators i).I)
       (asIso (q.generators i).π).symm).symm
@@ -206,15 +206,15 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- **The degree-`n` exterior power of a finite locally free sheaf of modules on a scheme is
 finite locally free**, at the spelling of finite local freeness that `K₀(Vect(X))` is built
 over. -/
-theorem isFiniteLocallyFree_exteriorPower {X : Scheme.{u}} (F : X.Modules) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_exteriorPower {X : Scheme.{u}} (F : X.Modules) (n : ℕ)
     (hF : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F) :
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
-      (Scheme.Modules.exteriorPower F (n : ℤ)) :=
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)) :=
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u}
-      (R := Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf) F := hF
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf) F := hF
   Stacks.SheafOfModules.isFiniteLocallyFree_exteriorPower
     (J := _root_.Opens.grothendieckTopology X) (Osharp := X.sheaf)
-    (_root_.SheafOfModules.algebras _ F) n this
+    (Stacks.SheafOfModules.algebras _ F) n this
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -227,64 +227,64 @@ variable (X : Scheme.{u})
 /-- The zeroth exterior power of a sheaf of modules on a scheme is the structure sheaf: it is
 the degree-zero piece of the exterior algebra of the chosen package, which that package
 identifies with the zeroth tensor power, and the zeroth tensor power is the unit. -/
-noncomputable def exteriorPowerZeroIsoUnit (E : X.Modules) :
-    Scheme.Modules.exteriorPower E 0 ≅ SheafOfModules.unit X.ringCatSheaf :=
-  (SheafOfModules.algebras _ E).exteriorPieceIso_zero
+noncomputable def _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit (E : X.Modules) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E 0 ≅ SheafOfModules.unit X.ringCatSheaf :=
+  (Stacks.SheafOfModules.algebras _ E).exteriorPieceIso_zero
 
 /-- The zeroth exterior power of a sheaf of modules on a scheme is finite locally free, being
 isomorphic to the structure sheaf. -/
-theorem isFiniteLocallyFree_exteriorPower_zero (E : X.Modules) :
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_exteriorPower_zero (E : X.Modules) :
     IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
-      (Scheme.Modules.exteriorPower E 0) :=
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E 0) :=
   @IsFiniteLocallyFree.of_iso.{u, u, u} _ _ _ _ _ _ _ _
-    (exteriorPowerZeroIsoUnit X E).symm (isFiniteLocallyFree_unit X)
+    (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit X E).symm (Stacks.AlgebraicGeometry.isFiniteLocallyFree_unit X)
 
 /-- `[⋀⁰ ℰ] = 1` in `K₀(Vect(X))`: the zeroth exterior power is the structure sheaf, whose
 class is the unit of the ring. -/
-@[simp] theorem classOf_exteriorPower_zero (E : X.Modules) :
-    classOf X (Scheme.Modules.exteriorPower E 0) = 1 :=
-  (classOf_eq_of_iso (exteriorPowerZeroIsoUnit X E)
-    (isFiniteLocallyFree_exteriorPower_zero X E)).trans (classOf_unit X)
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.classOf_exteriorPower_zero (E : X.Modules) :
+    Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E 0) = 1 :=
+  (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit X E)
+    (Stacks.AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_exteriorPower_zero X E)).trans (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf_unit X)
 
 /-! ### The total exterior-power class -/
 
 /-- **The total exterior-power class** `c(ℰ) = ∑_{i ≥ 0} [⋀ⁱ ℰ] tⁱ` of a sheaf of modules on a
 scheme, an element of the power series ring `K₀(Vect(X))⟦t⟧`. -/
 @[sga "6 VI 4.5"]
-noncomputable def exteriorClassSeries (E : X.Modules) :
-    PowerSeries (VectorBundleKZero X) :=
-  PowerSeries.mk fun i => classOf X (Scheme.Modules.exteriorPower E (i : ℤ))
+noncomputable def _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries (E : X.Modules) :
+    PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X) :=
+  PowerSeries.mk fun i => Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E (i : ℤ))
 
-@[simp] theorem coeff_exteriorClassSeries (E : X.Modules) (i : ℕ) :
-    PowerSeries.coeff i (exteriorClassSeries X E) =
-      classOf X (Scheme.Modules.exteriorPower E (i : ℤ)) :=
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.coeff_exteriorClassSeries (E : X.Modules) (i : ℕ) :
+    PowerSeries.coeff i (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X E) =
+      Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E (i : ℤ)) :=
   PowerSeries.coeff_mk i _
 
 /-- The constant coefficient of the total exterior-power class is `1`. -/
-@[simp] theorem constantCoeff_exteriorClassSeries (E : X.Modules) :
-    PowerSeries.constantCoeff (exteriorClassSeries X E) = 1 := by
-  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_exteriorClassSeries]
-  exact_mod_cast classOf_exteriorPower_zero X E
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.constantCoeff_exteriorClassSeries (E : X.Modules) :
+    PowerSeries.constantCoeff (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X E) = 1 := by
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, Stacks.AlgebraicGeometry.VectorBundleKZero.coeff_exteriorClassSeries]
+  exact_mod_cast Stacks.AlgebraicGeometry.VectorBundleKZero.classOf_exteriorPower_zero X E
 
 /-- **The total exterior-power class as a unit of `K₀(Vect(X))⟦t⟧`.** Its inverse is written
 down: a power series whose constant coefficient is a unit is inverted by
 `PowerSeries.invOfUnit`, and the constant coefficient here is `[⋀⁰ ℰ] = 1`. -/
-noncomputable def exteriorClassUnit (E : X.Modules) :
-    (PowerSeries (VectorBundleKZero X))ˣ where
-  val := exteriorClassSeries X E
-  inv := PowerSeries.invOfUnit (exteriorClassSeries X E) 1
+noncomputable def _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit (E : X.Modules) :
+    (PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X))ˣ where
+  val := Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X E
+  inv := PowerSeries.invOfUnit (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X E) 1
   val_inv := PowerSeries.mul_invOfUnit _ 1
-    (by rw [constantCoeff_exteriorClassSeries, Units.val_one])
+    (by rw [Stacks.AlgebraicGeometry.VectorBundleKZero.constantCoeff_exteriorClassSeries, Units.val_one])
   inv_val := PowerSeries.invOfUnit_mul _ 1
-    (by rw [constantCoeff_exteriorClassSeries, Units.val_one])
+    (by rw [Stacks.AlgebraicGeometry.VectorBundleKZero.constantCoeff_exteriorClassSeries, Units.val_one])
 
-@[simp] theorem exteriorClassUnit_val (E : X.Modules) :
-    (exteriorClassUnit X E : PowerSeries (VectorBundleKZero X)) = exteriorClassSeries X E :=
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit_val (E : X.Modules) :
+    (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X E : PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X)) = Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X E :=
   rfl
 
 /-- The total exterior-power class is a unit of `K₀(Vect(X))⟦t⟧`. -/
-theorem isUnit_exteriorClassSeries (E : X.Modules) : IsUnit (exteriorClassSeries X E) :=
-  ⟨exteriorClassUnit X E, rfl⟩
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.isUnit_exteriorClassSeries (E : X.Modules) : IsUnit (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X E) :=
+  ⟨Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X E, rfl⟩
 
 /-! ### The geometric input of the source's proof -/
 
@@ -298,7 +298,7 @@ It is recorded as the equality of classes in `K₀(Vect(X))` that the defining r
 Grothendieck group turns the filtration into, which is what the Grothendieck group consumes;
 the product of two classes is the class of the tensor product
 (`AlgebraicGeometry.VectorBundleKZero.classOf_mul`). -/
-structure ExteriorPowersData (X : Scheme.{u}) : Prop where
+structure _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData (X : Scheme.{u}) : Prop where
   /-- The filtration of `⋀ⁿ` along a short exact sequence of finite locally free modules:
   `[⋀ⁿ ℱ] = ∑_{i = 0}^{n} [⋀ⁱ ℰ] [⋀^{n - i} 𝒢]`. -/
   classOf_exteriorPower_shortExact : ∀ {E F G : X.Modules} (f : E ⟶ F) (g : F ⟶ G)
@@ -306,42 +306,42 @@ structure ExteriorPowersData (X : Scheme.{u}) : Prop where
       IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F →
         IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) G →
           Mono f → Epi g → (ShortComplex.mk f g w).Exact → ∀ n : ℕ,
-            classOf X (Scheme.Modules.exteriorPower F (n : ℤ)) =
+            Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)) =
               ∑ i ∈ Finset.range (n + 1),
-                classOf X (Scheme.Modules.exteriorPower E (i : ℤ)) *
-                  classOf X (Scheme.Modules.exteriorPower G ((n - i : ℕ) : ℤ))
+                Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E (i : ℤ)) *
+                  Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower G ((n - i : ℕ) : ℤ))
 
 variable {X}
 
 /-- **The source's claim.** Along a short exact sequence `0 → ℰ → ℱ → 𝒢 → 0` of finite locally
 free modules the total exterior-power class is multiplicative, `c(ℱ) = c(ℰ) c(𝒢)`. Coefficient
 by coefficient this is the relation produced by the filtration of `⋀ⁿ ℱ`. -/
-theorem exteriorClassSeries_shortExact (h : ExteriorPowersData X) {E F G : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries_shortExact (h : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) {E F G : X.Modules}
     (f : E ⟶ F) (g : F ⟶ G) (w : f ≫ g = 0)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (hF : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) G)
     (hmono : Mono f) (hepi : Epi g) (hex : (ShortComplex.mk f g w).Exact) :
-    exteriorClassSeries X F = exteriorClassSeries X E * exteriorClassSeries X G := by
+    Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X F = Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X E * Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X G := by
   refine PowerSeries.ext fun n => ?_
-  rw [coeff_exteriorClassSeries, PowerSeries.coeff_mul,
+  rw [Stacks.AlgebraicGeometry.VectorBundleKZero.coeff_exteriorClassSeries, PowerSeries.coeff_mul,
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
     h.classOf_exteriorPower_shortExact f g w hE hF hG hmono hepi hex n]
   exact Finset.sum_congr rfl fun i _ => by
-    rw [coeff_exteriorClassSeries, coeff_exteriorClassSeries]
+    rw [Stacks.AlgebraicGeometry.VectorBundleKZero.coeff_exteriorClassSeries, Stacks.AlgebraicGeometry.VectorBundleKZero.coeff_exteriorClassSeries]
 
 /-- The total exterior-power class is multiplicative on short exact sequences, as an identity of
 units of `K₀(Vect(X))⟦t⟧`. -/
-theorem exteriorClassUnit_shortExact (h : ExteriorPowersData X) {E F G : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit_shortExact (h : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) {E F G : X.Modules}
     (f : E ⟶ F) (g : F ⟶ G) (w : f ≫ g = 0)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (hF : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) G)
     (hmono : Mono f) (hepi : Epi g) (hex : (ShortComplex.mk f g w).Exact) :
-    exteriorClassUnit X F = exteriorClassUnit X E * exteriorClassUnit X G :=
+    Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X F = Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X E * Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X G :=
   Units.ext <| by
-    rw [Units.val_mul, exteriorClassUnit_val, exteriorClassUnit_val, exteriorClassUnit_val,
-      exteriorClassSeries_shortExact h f g w hE hF hG hmono hepi hex]
+    rw [Units.val_mul, Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit_val, Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit_val, Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit_val,
+      Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries_shortExact h f g w hE hF hG hmono hepi hex]
 
 /-! ### The descent to the Grothendieck group -/
 
@@ -349,80 +349,80 @@ open scoped Classical in
 /-- The total exterior-power class of a finite locally free module, viewed in the additive group
 `Additive (K₀(Vect(X))⟦t⟧)ˣ`, and zero on the sheaves of modules that are not finite locally
 free. This is the function on sheaves of modules of which `c` is the descent. -/
-noncomputable def exteriorClassElt (X : Scheme.{u}) (E : X.Modules) :
-    Additive (PowerSeries (VectorBundleKZero X))ˣ :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt (X : Scheme.{u}) (E : X.Modules) :
+    Additive (PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X))ˣ :=
   if IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E then
-    Additive.ofMul (exteriorClassUnit X E) else 0
+    Additive.ofMul (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X E) else 0
 
 /-- On a finite locally free module, `exteriorClassElt` is the total exterior-power class. -/
-theorem exteriorClassElt_of_isFiniteLocallyFree (E : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_of_isFiniteLocallyFree (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
-    exteriorClassElt X E = Additive.ofMul (exteriorClassUnit X E) :=
-  by simp [exteriorClassElt, hE]
+    Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt X E = Additive.ofMul (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X E) :=
+  by simp [Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt, hE]
 
 /-- `exteriorClassElt` vanishes off the finite locally free modules. -/
-theorem exteriorClassElt_eq_zero (E : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_eq_zero (E : X.Modules)
     (hE : ¬ IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
-    exteriorClassElt X E = 0 :=
-  by simp [exteriorClassElt, hE]
+    Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt X E = 0 :=
+  by simp [Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt, hE]
 
 /-- `exteriorClassElt` is additive along a short exact sequence of finite locally free modules,
 because the total exterior-power class is multiplicative along one. -/
-theorem exteriorClassElt_shortExact (h : ExteriorPowersData X) {E F G : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_shortExact (h : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) {E F G : X.Modules}
     (f : E ⟶ F) (g : F ⟶ G) (w : f ≫ g = 0)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (hF : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) G)
     (hmono : Mono f) (hepi : Epi g) (hex : (ShortComplex.mk f g w).Exact) :
-    exteriorClassElt X F = exteriorClassElt X E + exteriorClassElt X G := by
-  rw [exteriorClassElt_of_isFiniteLocallyFree E hE,
-    exteriorClassElt_of_isFiniteLocallyFree F hF,
-    exteriorClassElt_of_isFiniteLocallyFree G hG,
-    exteriorClassUnit_shortExact h f g w hE hF hG hmono hepi hex]
+    Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt X F = Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt X E + Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt X G := by
+  rw [Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_of_isFiniteLocallyFree E hE,
+    Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_of_isFiniteLocallyFree F hF,
+    Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_of_isFiniteLocallyFree G hG,
+    Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit_shortExact h f g w hE hF hG hmono hepi hex]
   exact ofMul_mul _ _
 
 /-- **The total exterior-power class as a homomorphism out of `K₀(Vect(X))`.** It turns addition
 in the Grothendieck group into multiplication of power series, which is the source's `c`. -/
-noncomputable def exteriorClassAddHom (h : ExteriorPowersData X) :
-    VectorBundleKZero X →+ Additive (PowerSeries (VectorBundleKZero X))ˣ :=
-  liftAddHom (exteriorClassElt X) exteriorClassElt_eq_zero (exteriorClassElt_shortExact h)
+noncomputable def _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom (h : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) :
+    Stacks.AlgebraicGeometry.VectorBundleKZero X →+ Additive (PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X))ˣ :=
+  Stacks.AlgebraicGeometry.VectorBundleKZero.liftAddHom (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt X) Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_eq_zero (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_shortExact h)
 
 /-- The value of `c` on the class of a finite locally free module is its total exterior-power
 class. -/
-theorem exteriorClassAddHom_classOf (h : ExteriorPowersData X) (E : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom_classOf (h : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
-    exteriorClassAddHom h (classOf X E) = Additive.ofMul (exteriorClassUnit X E) :=
-  (liftAddHom_classOf (exteriorClassElt X) exteriorClassElt_eq_zero
-    (exteriorClassElt_shortExact h) E).trans
-      (exteriorClassElt_of_isFiniteLocallyFree E hE)
+    Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom h (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X E) = Additive.ofMul (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X E) :=
+  (Stacks.AlgebraicGeometry.VectorBundleKZero.liftAddHom_classOf (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt X) Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_eq_zero
+    (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_shortExact h) E).trans
+      (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassElt_of_isFiniteLocallyFree E hE)
 
 /-! ### The lambda operations -/
 
 /-- **The operation `λ^r` on `K₀(Vect(X))`.** It is the `r`-th coefficient of the total
 exterior-power class `c`, which is `exteriorClassAddHom`. -/
 @[sga "6 X 1.2"]
-noncomputable def lambdaOperation (h : ExteriorPowersData X) (r : ℕ) :
-    VectorBundleKZero X → VectorBundleKZero X := fun a =>
+noncomputable def _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation (h : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) (r : ℕ) :
+    Stacks.AlgebraicGeometry.VectorBundleKZero X → Stacks.AlgebraicGeometry.VectorBundleKZero X := fun a =>
   PowerSeries.coeff r
-    ((Additive.toMul (exteriorClassAddHom h a) : (PowerSeries (VectorBundleKZero X))ˣ) :
-      PowerSeries (VectorBundleKZero X))
+    ((Additive.toMul (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom h a) : (PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X))ˣ) :
+      PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X))
 
 /-- **`λ^r` sends `[ℰ]` to `[⋀^r ℰ]`** for a finite locally free module `ℰ`. -/
-theorem lambdaOperation_classOf (h : ExteriorPowersData X) (r : ℕ) (E : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation_classOf (h : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) (r : ℕ) (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
-    lambdaOperation h r (classOf X E) =
-      classOf X (Scheme.Modules.exteriorPower E (r : ℤ)) := by
-  rw [lambdaOperation, exteriorClassAddHom_classOf h E hE]
-  change PowerSeries.coeff r (exteriorClassUnit X E : PowerSeries (VectorBundleKZero X)) = _
-  rw [exteriorClassUnit_val, coeff_exteriorClassSeries]
+    Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation h r (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X E) =
+      Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E (r : ℤ)) := by
+  rw [Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation, Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom_classOf h E hE]
+  change PowerSeries.coeff r (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X E : PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X)) = _
+  rw [Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit_val, Stacks.AlgebraicGeometry.VectorBundleKZero.coeff_exteriorClassSeries]
 
 /-- `λ⁰` is the constant map `1`: the zeroth exterior power of any finite locally free module
 is the structure sheaf. -/
-theorem lambdaOperation_zero_classOf (h : ExteriorPowersData X) (E : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation_zero_classOf (h : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
-    lambdaOperation h 0 (classOf X E) = 1 := by
-  rw [lambdaOperation_classOf h 0 E hE]
-  exact_mod_cast classOf_exteriorPower_zero X E
+    Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation h 0 (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X E) = 1 := by
+  rw [Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation_classOf h 0 E hE]
+  exact_mod_cast Stacks.AlgebraicGeometry.VectorBundleKZero.classOf_exteriorPower_zero X E
 
 /-! ### Compatibility with pullback -/
 
@@ -433,27 +433,27 @@ variable {Y : Scheme.{u}}
 /-- **Tag 01CI in degree `n`.** `f^*(⋀ⁿ ℰ) ≅ ⋀ⁿ(f^*ℰ)` for a morphism of schemes `f : X ⟶ Y`,
 the degree-`n` component of `Stacks.PullbackExteriorAlgebra.exteriorAlgebraPullbackIso` applied
 to the universal properties carried by the chosen packages. -/
-noncomputable def pullbackExteriorPowerIso (f : X ⟶ Y) (E : Y.Modules) (n : ℤ) :
-    (Scheme.Modules.pullback f).obj (Scheme.Modules.exteriorPower E n) ≅
-      Scheme.Modules.exteriorPower ((Scheme.Modules.pullback f).obj E) n :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.pullbackExteriorPowerIso (f : X ⟶ Y) (E : Y.Modules) (n : ℤ) :
+    (Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E n) ≅
+      Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback f).obj E) n :=
   (Stacks.PullbackExteriorAlgebra.exteriorAlgebraPullbackIso f.toLRSHom.toShHom
-    (SheafOfModules.algebras (Opens.grothendieckTopology (Y : TopCat)) E).exterior
-    (SheafOfModules.algebras (Opens.grothendieckTopology (Y : TopCat)) E).exteriorGenerator
-    (SheafOfModules.algebras (Opens.grothendieckTopology (X : TopCat))
+    (Stacks.SheafOfModules.algebras (Opens.grothendieckTopology (Y : TopCat)) E).exterior
+    (Stacks.SheafOfModules.algebras (Opens.grothendieckTopology (Y : TopCat)) E).exteriorGenerator
+    (Stacks.SheafOfModules.algebras (Opens.grothendieckTopology (X : TopCat))
       ((Scheme.Modules.pullback f).obj E)).exterior
-    (SheafOfModules.algebras (Opens.grothendieckTopology (X : TopCat))
+    (Stacks.SheafOfModules.algebras (Opens.grothendieckTopology (X : TopCat))
       ((Scheme.Modules.pullback f).obj E)).exteriorGenerator
-    (SheafOfModules.algebras (Opens.grothendieckTopology (Y : TopCat))
+    (Stacks.SheafOfModules.algebras (Opens.grothendieckTopology (Y : TopCat))
       E).exterior_isExteriorAlgebra
-    (SheafOfModules.algebras (Opens.grothendieckTopology (X : TopCat))
+    (Stacks.SheafOfModules.algebras (Opens.grothendieckTopology (X : TopCat))
       ((Scheme.Modules.pullback f).obj E)).exterior_isExteriorAlgebra).app n
 
 /-- The group homomorphism on units of power series rings induced by a ring homomorphism of
 Grothendieck rings, written additively, so that it can be compared with the descents of the two
 total exterior-power classes. -/
-noncomputable def mapClassAddHom (p : VectorBundleKZero Y →+* VectorBundleKZero X) :
-    Additive (PowerSeries (VectorBundleKZero Y))ˣ →+
-      Additive (PowerSeries (VectorBundleKZero X))ˣ :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.mapClassAddHom (p : Stacks.AlgebraicGeometry.VectorBundleKZero Y →+* Stacks.AlgebraicGeometry.VectorBundleKZero X) :
+    Additive (PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero Y))ˣ →+
+      Additive (PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X))ˣ :=
   MonoidHom.toAdditive (Units.map (PowerSeries.map p).toMonoidHom)
 
 /-- **`λ^r` is compatible with pullback.** Let `f : X ⟶ Y` be a morphism of schemes and let `p`
@@ -462,49 +462,49 @@ module `ℰ` to the class of `f^*ℰ`. Granted that pullback preserves finite lo
 `λ^r` commutes with `p`. The comparison `f^*(⋀ⁿ ℰ) ≅ ⋀ⁿ(f^*ℰ)` of Tag 01CI is not assumed: it is
 `pullbackExteriorPowerIso`. -/
 @[sga "6 0 2.9" "partial", sga "6 V 2.2.1" "special case", sga "6 X 7.7" "partial"]
-theorem lambdaOperation_pullback (f : X ⟶ Y)
-    (hX : ExteriorPowersData X) (hY : ExteriorPowersData Y)
-    (p : VectorBundleKZero Y →+* VectorBundleKZero X)
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation_pullback (f : X ⟶ Y)
+    (hX : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) (hY : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData Y)
+    (p : Stacks.AlgebraicGeometry.VectorBundleKZero Y →+* Stacks.AlgebraicGeometry.VectorBundleKZero X)
     (hp : ∀ E : Y.Modules, IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
-      p (classOf Y E) = classOf X ((Scheme.Modules.pullback f).obj E))
+      p (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf Y E) = Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X ((Scheme.Modules.pullback f).obj E))
     (hflf : ∀ E : Y.Modules, IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
       IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
         ((Scheme.Modules.pullback f).obj E))
-    (r : ℕ) (a : VectorBundleKZero Y) :
-    lambdaOperation hX r (p a) = p (lambdaOperation hY r a) := by
-  have hcomp : (exteriorClassAddHom hX).comp
-        (p : VectorBundleKZero Y →+ VectorBundleKZero X) =
-      (mapClassAddHom p).comp (exteriorClassAddHom hY) := by
-    refine addHom_ext fun E hE => ?_
+    (r : ℕ) (a : Stacks.AlgebraicGeometry.VectorBundleKZero Y) :
+    Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation hX r (p a) = p (Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation hY r a) := by
+  have hcomp : (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom hX).comp
+        (p : Stacks.AlgebraicGeometry.VectorBundleKZero Y →+ Stacks.AlgebraicGeometry.VectorBundleKZero X) =
+      (Stacks.AlgebraicGeometry.VectorBundleKZero.mapClassAddHom p).comp (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom hY) := by
+    refine Stacks.AlgebraicGeometry.VectorBundleKZero.addHom_ext fun E hE => ?_
     have hpE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
         ((Scheme.Modules.pullback f).obj E) := hflf E hE
-    have hseries : exteriorClassSeries X ((Scheme.Modules.pullback f).obj E) =
-        PowerSeries.map p (exteriorClassSeries Y E) := by
+    have hseries : Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries X ((Scheme.Modules.pullback f).obj E) =
+        PowerSeries.map p (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassSeries Y E) := by
       refine PowerSeries.ext fun i => ?_
-      have hi := Scheme.Modules.isFiniteLocallyFree_exteriorPower E i hE
-      rw [coeff_exteriorClassSeries, PowerSeries.coeff_map, coeff_exteriorClassSeries, hp _ hi]
-      exact (classOf_eq_of_iso (pullbackExteriorPowerIso f E (i : ℤ)) (hflf _ hi)).symm
-    have hunit : exteriorClassUnit X ((Scheme.Modules.pullback f).obj E) =
-        Units.map (PowerSeries.map p).toMonoidHom (exteriorClassUnit Y E) := by
+      have hi := Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_exteriorPower E i hE
+      rw [Stacks.AlgebraicGeometry.VectorBundleKZero.coeff_exteriorClassSeries, PowerSeries.coeff_map, Stacks.AlgebraicGeometry.VectorBundleKZero.coeff_exteriorClassSeries, hp _ hi]
+      exact (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso (Stacks.AlgebraicGeometry.VectorBundleKZero.pullbackExteriorPowerIso f E (i : ℤ)) (hflf _ hi)).symm
+    have hunit : Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit X ((Scheme.Modules.pullback f).obj E) =
+        Units.map (PowerSeries.map p).toMonoidHom (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit Y E) := by
       refine Units.ext ?_
-      rw [exteriorClassUnit_val, hseries]
+      rw [Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassUnit_val, hseries]
       rfl
-    change exteriorClassAddHom hX (p (classOf Y E)) =
-      mapClassAddHom p (exteriorClassAddHom hY (classOf Y E))
-    rw [hp E hE, exteriorClassAddHom_classOf hX _ hpE,
-      exteriorClassAddHom_classOf hY E hE, hunit]
+    change Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom hX (p (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf Y E)) =
+      Stacks.AlgebraicGeometry.VectorBundleKZero.mapClassAddHom p (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom hY (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf Y E))
+    rw [hp E hE, Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom_classOf hX _ hpE,
+      Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom_classOf hY E hE, hunit]
     rfl
-  have happ : exteriorClassAddHom hX (p a) =
-      mapClassAddHom p (exteriorClassAddHom hY a) :=
+  have happ : Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom hX (p a) =
+      Stacks.AlgebraicGeometry.VectorBundleKZero.mapClassAddHom p (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom hY a) :=
     congrArg
-      (fun φ : VectorBundleKZero Y →+ Additive (PowerSeries (VectorBundleKZero X))ˣ => φ a) hcomp
-  have key : ((Additive.toMul (exteriorClassAddHom hX (p a)) :
-        (PowerSeries (VectorBundleKZero X))ˣ) : PowerSeries (VectorBundleKZero X)) =
+      (fun φ : Stacks.AlgebraicGeometry.VectorBundleKZero Y →+ Additive (PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X))ˣ => φ a) hcomp
+  have key : ((Additive.toMul (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom hX (p a)) :
+        (PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X))ˣ) : PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero X)) =
       PowerSeries.map p
-        ((Additive.toMul (exteriorClassAddHom hY a) :
-          (PowerSeries (VectorBundleKZero Y))ˣ) : PowerSeries (VectorBundleKZero Y)) := by
+        ((Additive.toMul (Stacks.AlgebraicGeometry.VectorBundleKZero.exteriorClassAddHom hY a) :
+          (PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero Y))ˣ) : PowerSeries (Stacks.AlgebraicGeometry.VectorBundleKZero Y)) := by
     rw [happ]; rfl
-  simp only [lambdaOperation, key, PowerSeries.coeff_map]
+  simp only [Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation, key, PowerSeries.coeff_map]
 
 end Pullback
 
@@ -520,22 +520,22 @@ sequence produces; it is proved on every scheme in
 (`exteriorPowersData`), where Stacks Tag 0FIC is stated with no hypothesis as
 `exists_lambdaOperations_pullbackRingHom`. -/
 @[sga "6 0 2.9" "partial", sga "6 V 2.2.1" "Second conjunct only"]
-theorem exists_lambdaOperations (X : Scheme.{u}) (h : ExteriorPowersData X) :
-    ∃ lam : ℕ → VectorBundleKZero X → VectorBundleKZero X,
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.exists_lambdaOperations (X : Scheme.{u}) (h : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData X) :
+    ∃ lam : ℕ → Stacks.AlgebraicGeometry.VectorBundleKZero X → Stacks.AlgebraicGeometry.VectorBundleKZero X,
       (∀ (r : ℕ) (E : X.Modules), IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
-          lam r (classOf X E) = classOf X (Scheme.Modules.exteriorPower E (r : ℤ))) ∧
-        (∀ (Y : Scheme.{u}) (f : Y ⟶ X) (hY : ExteriorPowersData Y)
-            (p : VectorBundleKZero X →+* VectorBundleKZero Y),
+          lam r (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X E) = Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E (r : ℤ))) ∧
+        (∀ (Y : Scheme.{u}) (f : Y ⟶ X) (hY : Stacks.AlgebraicGeometry.VectorBundleKZero.ExteriorPowersData Y)
+            (p : Stacks.AlgebraicGeometry.VectorBundleKZero X →+* Stacks.AlgebraicGeometry.VectorBundleKZero Y),
           (∀ E : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
-              p (classOf X E) = classOf Y ((Scheme.Modules.pullback f).obj E)) →
+              p (Stacks.AlgebraicGeometry.VectorBundleKZero.classOf X E) = Stacks.AlgebraicGeometry.VectorBundleKZero.classOf Y ((Scheme.Modules.pullback f).obj E)) →
             (∀ E : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
               IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf)
                 ((Scheme.Modules.pullback f).obj E)) →
-              ∀ (r : ℕ) (a : VectorBundleKZero X),
-                lambdaOperation hY r (p a) = p (lambdaOperation h r a)) :=
-  ⟨lambdaOperation h,
-    fun r E hE => lambdaOperation_classOf h r E hE,
-    fun _Y f hY p hp hflf r a => lambdaOperation_pullback f hY h p hp hflf r a⟩
+              ∀ (r : ℕ) (a : Stacks.AlgebraicGeometry.VectorBundleKZero X),
+                Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation hY r (p a) = p (Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation h r a)) :=
+  ⟨Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation h,
+    fun r E hE => Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation_classOf h r E hE,
+    fun _Y f hY p hp hflf r a => Stacks.AlgebraicGeometry.VectorBundleKZero.lambdaOperation_pullback f hY h p hp hflf r a⟩
 
 end AlgebraicGeometry.VectorBundleKZero
 

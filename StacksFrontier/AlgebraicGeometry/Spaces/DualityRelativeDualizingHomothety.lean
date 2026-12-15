@@ -48,6 +48,7 @@ This file provides the space-level inputs that are not yet in the library: the b
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence_functor_additive
@@ -62,11 +63,12 @@ attribute [local instance] AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_s
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -74,7 +76,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The braiding of `D(𝒪_X)`** (Stacks 0FPT): the Koszul symmetry of the derived monoidal
 structure re-seated onto the derived tensor product of `X`. -/
@@ -82,7 +84,7 @@ structure re-seated onto the derived tensor product of `X`. -/
 def smallEtaleDerivedBraided (X : AlgebraicSpaces B S hS) :
     @BraidedCategory (DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) _
       (smallEtaleDerivedMonoidal X) :=
-  @reseatBraided _ _
+  @CategoryTheory.MonoidalCategory.reseatBraided _ _
     (Stacks.SheafOfModules.DerivedMonoidalGeneral.derivedMonoidal
       (smallEtaleRingedSite B S hS X.obj X.property).O) _ _
     (Stacks.SheafOfModules.DerivedMonoidalGeneral.derivedSymmetric
@@ -186,7 +188,7 @@ theorem isIso_homEquiv_symm_smallEtaleDerivedHomothety (X : AlgebraicSpaces B S 
     (((smallEtaleModelModulesEquivalence B S hS X).functor.mapDerivedCategorySingleFunctor
       0).app (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X))) _ hM
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **Postcomposition with the homothety of `a(𝒪_Y)` is bijective on morphisms out of a perfect
 object** (the chain of bijections of the proof of Stacks 0E5V (3)). Let `f : X ⟶ Y` be proper,
@@ -215,7 +217,7 @@ theorem bijective_comp_smallEtaleDerivedHomothety_rightAdjoint
     (derivedStructureSheaf B S hS Y.obj Y.property)).obj with hω
   have hN : ∀ (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
       (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E),
-      Function.Bijective (InternalHomTrace.dualityChainMap
+      Function.Bijective (CategoryTheory.InternalHomTrace.dualityChainMap
         (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedPullbackTensorIso f).hom
         (smallEtaleDerivedSheafHom B S hS X) (smallEtaleDerivedSheafHom B S hS Y)
         (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
@@ -226,7 +228,7 @@ theorem bijective_comp_smallEtaleDerivedHomothety_rightAdjoint
       have hD := isPerfect_smallEtaleDerivedDual B S hS X E hE
       have hfD := (isPerfect_derivedModulePushforward_and_isIso_baseChange_of_isFlat f hf hfl hfp
         _ hD).1
-      exact InternalHomTrace.bijective_dualityChainMap _ _ _ _ _ _ _ _
+      exact CategoryTheory.InternalHomTrace.bijective_dualityChainMap _ _ _ _ _ _ _ _
         (Iso.isIso_hom (smallEtaleDerivedModulePullbackUnitIso f)) E
         (isIso_smallEtaleLeftTensorHomDiagonal_of_isPerfect X E E _ hE)
         (isIso_smallEtalePushforwardTrace_of_isPerfect hZ f hXqc hXqs hYqs
@@ -259,7 +261,7 @@ theorem bijective_comp_smallEtaleDerivedHomothety_rightAdjoint
   have hO : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property)
       (𝟙_ (DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))) :=
     isPerfect_unit X
-  exact InternalHomTrace.bijective_comp_of_isIso_homEquiv_symm
+  exact CategoryTheory.InternalHomTrace.bijective_comp_of_isIso_homEquiv_symm
     (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedPullbackTensorIso f).hom
     (smallEtaleDerivedSheafHom B S hS X) (smallEtaleDerivedSheafHom B S hS Y)
     (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
@@ -297,3 +299,4 @@ theorem bijective_comp_smallEtaleDerivedHomothety_affineRightAdjoint (hf : IsPro
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,13 +36,15 @@ it.
 * [Stacks Project, Tag 0BJY](https://stacks.math.columbia.edu/tag/0BJY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Serre's condition on the formal fibres, read at an affine open.** For `V` an affine open of
 a scheme `X` and `z ∈ V` corresponding to the prime `q ⊆ Γ(X, V)`, the formal fibres of
@@ -53,8 +55,8 @@ The stalk is a localization of `Γ(X, V)` at `q`
 it with `Localization.AtPrime q`, and
 `Stacks.LocalCohomology.formalFibersHavePropertySk_iff_of_ringEquiv` carries the condition
 across. -/
-public theorem formalFibersHavePropertySk_stalk_iff_primeIdealOf {X : Scheme.{u}} {V : X.Opens}
-    (hV : IsAffineOpen V) {z : X} (hz : z ∈ V) (n : ℕ) :
+public theorem formalFibersHavePropertySk_stalk_iff_primeIdealOf {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {z : X} (hz : z ∈ V) (n : ℕ) :
     Stacks.LocalCohomology.FormalFibersHavePropertySk
         (Localization.AtPrime (hV.primeIdealOf ⟨z, hz⟩).asIdeal) n ↔
       Stacks.LocalCohomology.FormalFibersHavePropertySk (X.presheaf.stalk z) n := by
@@ -70,3 +72,4 @@ public theorem formalFibersHavePropertySk_stalk_iff_primeIdealOf {X : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

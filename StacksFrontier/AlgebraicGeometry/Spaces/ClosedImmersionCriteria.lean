@@ -44,10 +44,11 @@ categorical monomorphisms of their natural transformations.
 * [Stacks Project, Tag 05W8](https://stacks.math.columbia.edu/tag/05W8)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory
-open CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open _root_.CategoryTheory.Limits
 
 universe u
 
@@ -195,3 +196,4 @@ public theorem closedImmersion_conditions_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

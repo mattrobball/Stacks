@@ -93,7 +93,7 @@ theorem isReduced_and_deltaInvariant_eq_one_and_numberOfGeometricBranches_eq_two
   let K := AlgebraicClosure k
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback (X ↘ AlgebraicGeometry.Spec (.of k)) g : Scheme.{u})
+  let Y := (Limits.pullback (X ↘ AlgebraicGeometry.Spec (.of k)) g : Scheme.{u})
   let q : Y ⟶ AlgebraicGeometry.Spec (.of K) :=
     pullback.snd (X ↘ AlgebraicGeometry.Spec (.of k)) g
   let instY : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
@@ -107,7 +107,7 @@ theorem isReduced_and_deltaInvariant_eq_one_and_numberOfGeometricBranches_eq_two
   have hnodalB : IsNodalAlgebra K (Y.presheaf.stalk xbar) :=
     ((isOrdinaryDoublePoint_iff_isNodalAlgebra_stalk K Y xbar).mp hodp).2
   have hNagB : IsNagataRing (Y.presheaf.stalk xbar) :=
-    isNagataRing_stalk_of_locallyOfFiniteType K (Y ↘ AlgebraicGeometry.Spec (.of K)) xbar
+    AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType K (Y ↘ AlgebraicGeometry.Spec (.of K)) xbar
   obtain ⟨-, hredB, -, hdeltaB, hbrB⟩ :=
     deltaInvariant_eq_one_and_two_geometricBranches_of_isNodalAlgebra K
       (Y.presheaf.stalk xbar) hNagB hnodalB
@@ -121,10 +121,10 @@ theorem isReduced_and_deltaInvariant_eq_one_and_numberOfGeometricBranches_eq_two
     (X ↘ AlgebraicGeometry.Spec (.of k)) x xbar hxbar
   have hred : _root_.IsReduced (X.presheaf.stalk x) := by
     let : _root_.IsReduced (Y.presheaf.stalk xbar) := hredB
-    exact hff.isReduced
+    exact (RingHom.FaithfullyFlat.isReduced hff)
   let : _root_.IsReduced (X.presheaf.stalk x) := hred
   have hNagA : IsNagataRing (X.presheaf.stalk x) :=
-    isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ AlgebraicGeometry.Spec (.of k)) x
+    AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ AlgebraicGeometry.Spec (.of k)) x
   -- the local ring is one-dimensional: a reduced zero-dimensional local ring is a field, and a
   -- field has one geometric branch
   have hdim : ringKrullDim (X.presheaf.stalk x) = 1 := by
@@ -198,7 +198,7 @@ theorem isNode_tfae_of_isTranscendentalSeparable
       (let K := AlgebraicClosure k
        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
        letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩

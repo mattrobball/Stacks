@@ -78,9 +78,10 @@ class `WAdm^{count}`.
 * [Stacks Project, Tag 0GCV](https://stacks.math.columbia.edu/tag/0GCV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -104,8 +105,9 @@ abbrev IsTautTopologicallyOfFiniteTypeOfIsRigEtale : Prop :=
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inputs this library does not carry -/
 
@@ -148,3 +150,4 @@ theorem isLocallyCountablyIndexed_of_isLocallyNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

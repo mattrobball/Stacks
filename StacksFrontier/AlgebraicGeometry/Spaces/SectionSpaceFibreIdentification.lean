@@ -92,28 +92,30 @@ the end take their algebraic-space inputs from unconditional results of the libr
 * [Stacks Project, Tag 05XR](https://stacks.math.columbia.edu/tag/05XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B U hU`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_SectionSpaceFibreIdentification
-    (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U) :
+    (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U) :
     HasPullbacks ((BigFppfOver B U hU)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_SectionSpaceFibreIdentification
-    {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+    {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
     {X Y Z : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_SectionSpaceFibreIdentification B U hU).has_limit _
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
   {Z : BigFppfOver B U hU} {W₁ W₂ : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
   {w₁ : W₁ ⟶ yoneda.obj Z} {w₂ : W₂ ⟶ yoneda.obj Z}
 
@@ -202,7 +204,7 @@ with a morphism `T' × Z ⟶ (T × Z) ×_{W₂} W₁` whose first component is t
 `T' × Z ⟶ T × Z` induced by `x`. -/
 abbrev BaseChangeSections (g : W₁ ⟶ W₂) {T : BigFppfOver B U hU}
     (σ : SectionsOver B U hU Z T W₂ w₂) (T' : BigFppfOver B U hU) :=
-  {p : (T' ⟶ T) × (yoneda.obj T' ⨯ yoneda.obj Z ⟶ pullback σ.val g) //
+  {p : (T' ⟶ T) × (yoneda.obj T' ⨯ yoneda.obj Z ⟶ Limits.pullback σ.val g) //
     p.2 ≫ pullback.fst σ.val g = prod.map (yoneda.map p.1) (𝟙 (yoneda.obj Z))}
 
 /-- The sections of the base change over a fixed object form a small type: they are a subtype
@@ -213,7 +215,7 @@ instance small_baseChangeSections (g : W₁ ⟶ W₂) {T : BigFppfOver B U hU}
     Small.{u} (BaseChangeSections g σ T') := by
   have : HasBinaryProducts (BigFppfOver B U hU) :=
     Over.ConstructProducts.over_binaryProduct_of_pullback
-  have := CategoryTheory.small_hom_prod_yoneda T' Z (pullback σ.val g)
+  have := CategoryTheory.small_hom_prod_yoneda T' Z (Limits.pullback σ.val g)
   infer_instance
 
 /-- Restriction of a section of the base change along a morphism of the site over `T`. -/
@@ -457,7 +459,7 @@ base change of `g` along `σ` are exactly the sections of `W₁_{T'} ⟶ Z_{T'}`
 postcomposition with `g` is the restriction of `σ` along `x`. -/
 noncomputable def baseChangeSectionsEquiv {g : W₁ ⟶ W₂} (hg : g ≫ w₂ = w₁)
     {T T' : BigFppfOver B U hU} (σ : SectionsOver B U hU Z T W₂ w₂) (x : T' ⟶ T) :
-    {u : yoneda.obj T' ⨯ yoneda.obj Z ⟶ pullback σ.val g //
+    {u : yoneda.obj T' ⨯ yoneda.obj Z ⟶ Limits.pullback σ.val g //
         u ≫ pullback.fst σ.val g = prod.map (yoneda.map x) (𝟙 (yoneda.obj Z))} ≃
       {s : SectionsOver B U hU Z T' W₁ w₁ //
         SectionsOver.pushforward hg s = SectionsOver.restrict x σ} where
@@ -665,3 +667,4 @@ theorem isSurjective_pullback_fst_sectionsOver (hW₁ : IsAlgebraicSpace B U hU 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -21,16 +21,17 @@ type on the small étale site.  This file records it under the name
 * [Stacks Project, Tag 0CVW](https://stacks.math.columbia.edu/tag/0CVW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CVW**, at the source's own hypotheses.  Let `f : X ⟶ Y` be a finite type morphism
 of algebraic spaces over `S`, let `F` be a finite type quasi-coherent `𝒪_X`-module and let `y`
@@ -51,3 +52,4 @@ alias exists_affineChart_hasFreeSectionsAlongFibre_of_isFiniteTypeOnSite :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

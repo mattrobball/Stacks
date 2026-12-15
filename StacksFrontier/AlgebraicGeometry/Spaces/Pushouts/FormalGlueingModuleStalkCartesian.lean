@@ -59,9 +59,10 @@ adjunction along the inclusion `j' : V ⟶ Y` of `V = Y ∖ f⁻¹Z`.  This is S
 * [Stacks Project, Tag 05V5](https://stacks.math.columbia.edu/tag/05V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -124,10 +125,11 @@ theorem IsPullback.of_natTrans_of_arrowIso {𝒞 : Type u₁} [Category.{v₁} �
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison of geometric module fibres along a direct image -/
 
@@ -271,10 +273,10 @@ theorem exists_iso_abelianUnit_comp_eq (G : Modules.{u, u} B S hS Y.obj Y.proper
         (moduleUliftAbelianSheaf B S hS Y).map
           ((modulePullbackAdjunction B S hS j).unit.app G) := by
   have : IsIso (smallEtaleAbelianInverseImageAdjunction B S hS j hj.rep).counit :=
-    isIso_counit_of_fullyFaithful _ (fullyFaithfulSmallEtaleRestrictionOfIsOpenImmersion B S hS j hj
+    CategoryTheory.isIso_counit_of_fullyFaithful _ (fullyFaithfulSmallEtaleRestrictionOfIsOpenImmersion B S hS j hj
       AddCommGrpCat.{u + 1})
   have : IsIso (modulePullbackAdjunction B S hS j).counit :=
-    isIso_counit_of_fullyFaithful _ (fullyFaithfulModulePushforwardOfIsOpenImmersion B S hS j hj)
+    CategoryTheory.isIso_counit_of_fullyFaithful _ (fullyFaithfulModulePushforwardOfIsOpenImmersion B S hS j hj)
   have hη : IsIso ((modulePullback B S hS j).map
       ((modulePullbackAdjunction B S hS j).unit.app G)) := by
     have : IsIso ((modulePullback B S hS j).map
@@ -292,7 +294,7 @@ theorem exists_iso_abelianUnit_comp_eq (G : Modules.{u, u} B S hS Y.obj Y.proper
       ((modulePullbackAdjunction B S hS j).unit.app G)).mp
       (by dsimp only [Functor.comp_map]; infer_instance)
     exact h
-  exact Adjunction.exists_iso_unit_comp_eq_of_isIso_counit
+  exact CategoryTheory.Adjunction.exists_iso_unit_comp_eq_of_isIso_counit
     (smallEtaleAbelianInverseImageAdjunction B S hS j hj.rep)
     ((moduleUliftAbelianSheaf B S hS Y).map ((modulePullbackAdjunction B S hS j).unit.app G))
     ((smallEtaleAbelianDirectImageIso B S hS j hj.rep).app
@@ -402,7 +404,7 @@ theorem isPullback_directImageFiberMap_of_compat (y : GeometricPoint B S hS D.sp
         ((modulePullback B S hS D.openImmersionOver ⋙
           modulePushforward B S hS D.openImmersionOver).obj G)) := by
   obtain ⟨ψ, hψ⟩ := D.exists_iso_restrictionUnit_comp_eq G
-  exact IsPullback.of_natTrans_of_arrowIso (directImageFiberMap B S hS D.ambientMorphism y)
+  exact CategoryTheory.IsPullback.of_natTrans_of_arrowIso (directImageFiberMap B S hS D.ambientMorphism y)
     (forget₂ _ AddCommGrpCat.{u} ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u})
     (smallEtaleAbelianDirectImageStalkMap B S hS D.ambientMorphism y) α β hc
     ((modulePullbackAdjunction B S hS D.openImmersionOver).unit.app G)
@@ -416,3 +418,4 @@ end FormalGlueingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

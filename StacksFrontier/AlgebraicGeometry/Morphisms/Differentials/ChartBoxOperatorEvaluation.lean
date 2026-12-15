@@ -64,7 +64,7 @@ restriction along the chart with the inverse image along it. -/
 theorem boxDiffOpEquiv_apply_coe_apply (M M' : (pullback a b).Modules) [M.IsQuasicoherent]
     (k : ℕ)
     (D : {D : DiffOp.RawOp M M' c.ι.opensRange //
-      DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k D})
+      DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k D})
     (x : Γ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M, ⊤))
     (hV : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤ ≤ c.ι.opensRange) :
     (c.boxDiffOpEquiv hl hr M M' k D).val x =
@@ -75,17 +75,17 @@ theorem boxDiffOpEquiv_apply_coe_apply (M M' : (pullback a b).Modules) [M.IsQuas
           (Scheme.Modules.Hom.app
             ((Scheme.Modules.restrictFunctorIsoPullback
               ((c.specIso hl hr).inv ≫ c.ι)).app M).inv ⊤ x)) :=
-  ((AffineDiffOp.globalDiffOpEquiv (R := Γ(Y, c.right))
+  ((AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv (R := Γ(Y, c.right))
       ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M)
       ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M') k).property
     (Equiv.subtypeEquivRight (c.boxOrder_iff hl hr M M' k)
-      (diffOpEquivGlobalDiffOpPullback ((c.specIso hl hr).inv ≫ c.ι) (pullback.snd a b)
+      (AlgebraicGeometry.diffOpEquivGlobalDiffOpPullback ((c.specIso hl hr).inv ≫ c.ι) (pullback.snd a b)
         M M' k
         (Equiv.subtypeEquiv
           (DiffOp.RawOp.congrBase
             (Scheme.Hom.opensRange_comp_of_isIso (c.specIso hl hr).inv c.ι).symm)
           (fun D ↦ (DiffOp.RawOp.isDiffOpOfOrder_congrBase _ k _ D).symm) D))) x).trans
-    ((diffOpEquivGlobalDiffOpPullback_coe_apply ((c.specIso hl hr).inv ≫ c.ι)
+    ((AlgebraicGeometry.diffOpEquivGlobalDiffOpPullback_coe_apply ((c.specIso hl hr).inv ≫ c.ι)
         (pullback.snd a b) M M' k _ ⊤ x).trans
       (congrArg
         (fun T : Γ(M, ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) →+
@@ -98,7 +98,7 @@ theorem boxDiffOpEquiv_apply_coe_apply (M M' : (pullback a b).Modules) [M.IsQuas
                 ((c.specIso hl hr).inv ≫ c.ι)).app M).inv ⊤ x)))
         (DiffOp.RawOp.congrBase_apply
           (Scheme.Hom.opensRange_comp_of_isIso (c.specIso hl hr).inv c.ι).symm D.val
-          (imageOver ((c.specIso hl hr).inv ≫ c.ι) ⊤) hV)))
+          (AlgebraicGeometry.imageOver ((c.specIso hl hr).inv ≫ c.ι) ⊤) hV)))
 
 end Chart
 

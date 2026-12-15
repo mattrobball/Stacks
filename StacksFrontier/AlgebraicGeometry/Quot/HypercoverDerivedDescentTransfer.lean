@@ -36,7 +36,8 @@ registered.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -130,7 +131,7 @@ theorem HypercoverComparisonCompCompatible.pullTriangle_inv_app
           (ε k hk').inv.app K := by
   rw [← cancel_epi ((Φ a).map ((hypercoverPullTriangle pull comp hk).hom.app K)),
     ← reassoc_of% (h.pullTriangle_hom_app hk hf hg hk' K)]
-  simp only [← Functor.map_comp, Iso.hom_inv_id_app, Functor.map_id, Iso.hom_inv_id_app_assoc,
+  simp only [← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Iso.hom_inv_id_app_assoc,
     Functor.comp_obj]
 
 /-- **The restriction of a transported gluing map**: the restriction along `e` of
@@ -192,7 +193,7 @@ theorem HypercoverComparisonCompCompatible.isHypercoverDescentCompatible
   intro a₁ hs₁ ht₁
   have ha₁ : P a₁ := hs₁ ▸ P.comp_mem _ _ hs ha₀
   have hβ' : (Φ U₀).map β.inv = β'.inv ≫ (pull' a₀).map γ.inv ≫ (ε a₀ ha₀).inv.app K := by
-    rw [← cancel_epi ((Φ U₀).map β.hom), ← Functor.map_comp, β.hom_inv_id, Functor.map_id, hβ]
+    rw [← cancel_epi ((Φ U₀).map β.hom), ← Functor.map_comp, β.hom_inv_id, CategoryTheory.Functor.map_id, hβ]
     simp
   apply hinj
   change (Φ U₁).map (_ ≫ _ ≫ _ ≫ _) = (Φ U₁).map α.hom
@@ -212,15 +213,15 @@ theorem HypercoverComparisonCompCompatible.isHypercoverDescentCompatible
       (ε a₁ ha₁).hom.app K ≫ (hypercoverPullTriangle pull' comp' ht₁).hom.app ((Φ X).obj K) ≫
         (pull' t).map ((ε a₀ ha₀).inv.app K) ≫ (ε t ht).inv.app ((pull a₀).obj K) := by
     rw [reassoc_of% tt, ← Functor.map_comp_assoc, Iso.hom_inv_id_app]
-    simp only [Functor.comp_obj, Functor.map_id, Category.id_comp, Iso.hom_inv_id_app,
+    simp only [Functor.comp_obj, CategoryTheory.Functor.map_id, Category.id_comp, Iso.hom_inv_id_app,
       Category.comp_id]
   rw [Functor.map_comp, Functor.map_comp, Functor.map_comp, ← ns, ← nt, hβ', hβ, ts, tt']
   simp only [Functor.map_comp, Category.assoc, Iso.inv_hom_id_app_assoc, Functor.comp_obj]
   rw [← (pull' s).map_comp_assoc ((ε a₀ ha₀).inv.app K) ((ε a₀ ha₀).hom.app K),
-    Iso.inv_hom_id_app, Functor.map_id, Category.id_comp,
+    Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.id_comp,
     ← (pull' t).map_comp_assoc ((ε a₀ ha₀).inv.app K) ((ε a₀ ha₀).hom.app K),
-    Iso.inv_hom_id_app, Functor.map_id, Category.id_comp, reassoc_of% ns', ← reassoc_of% nt',
-    ← (pull' a₁).map_comp_assoc γ.inv γ.hom, γ.inv_hom_id, Functor.map_id, Category.id_comp]
+    Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.id_comp, reassoc_of% ns', ← reassoc_of% nt',
+    ← (pull' a₁).map_comp_assoc γ.inv γ.hom, γ.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
 
 variable [∀ a, HasShift (D a) ℤ] [∀ a, HasShift (D' a) ℤ]
 
@@ -274,16 +275,17 @@ theorem hypercoverDerivedDescent_of_comparison [P.IsStableUnderComposition]
     intro n t htn
     have hτ := hPτ U hU n
     have hQn := hQpull _ hτ K₀ hK₀
-    exact (Φ _).subsingleton_hom_shift_of_surjective t ((ε _ hτ).app K₀).symm
-      (h2 _ _ t).some (h1 _ _ _ hQn (hQshift _ _ t hQn)).2 (hExt n t htn)
+    exact (Functor.subsingleton_hom_shift_of_surjective (Φ _) t ((ε _ hτ).app K₀).symm
+      (h2 _ _ t).some (h1 _ _ _ hQn (hQshift _ _ t hQn)).2 (hExt n t htn))
   obtain ⟨K', β', hK', hc'⟩ := h' U (hH U hU) ((Φ _).obj K₀) _ hα' (h3 _ _ hK₀) hExt'
   obtain ⟨K, hK, ⟨γ⟩⟩ := h4 _ ha₀ K' hK' K₀ hK₀ ⟨β'.symm⟩
   have hQa := hQpull _ ha₀ K hK
-  obtain ⟨β, hβ⟩ := (Φ _).exists_iso_map_hom_of_bijective (h1 _ _ _ hQa hK₀) (h1 _ _ _ hK₀ hQa)
-    (h1 _ _ _ hQa hQa) (h1 _ _ _ hK₀ hK₀) ((ε _ ha₀).app K ≪≫ (pull' _).mapIso γ ≪≫ β')
+  obtain ⟨β, hβ⟩ := (Functor.exists_iso_map_hom_of_bijective (Φ _) (h1 _ _ _ hQa hK₀) (h1 _ _ _ hK₀ hQa)
+    (h1 _ _ _ hQa hQa) (h1 _ _ _ hK₀ hK₀) ((ε _ ha₀).app K ≪≫ (pull' _).mapIso γ ≪≫ β'))
   exact ⟨K, β, hK, h5.isHypercoverDescentCompatible ha₀ hs ht α K K' γ β' hc' β hβ
     (h1 _ _ _ (hQpull _ hs _ hK₀) (hQpull _ ht _ hK₀)).1⟩
 
 end Comparison
 
 end CategoryTheory
+end Stacks

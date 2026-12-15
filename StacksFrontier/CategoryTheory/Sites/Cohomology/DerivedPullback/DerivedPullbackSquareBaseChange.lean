@@ -44,7 +44,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -59,8 +59,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)]
-  {f : RingedToposHom X Y} {g : RingedToposHom Y' Y} {f' : RingedToposHom X' Y'}
-  {g' : RingedToposHom X' X} (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+  {f : AlgebraicGeometry.RingedToposHom X Y} {g : AlgebraicGeometry.RingedToposHom Y' Y} {f' : AlgebraicGeometry.RingedToposHom X' Y'}
+  {g' : AlgebraicGeometry.RingedToposHom X' X} (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
 
 /-- Let `u : G ⋙ L' ⟶ L ⋙ RG` be a natural transformation, `φ : A ⟶ G B` and `t : B ⟶ T` with
 `L t` and `u_T` invertible. Then `L' φ ≫ u_B` is invertible exactly when `L' (φ ≫ G t)` is. -/
@@ -84,11 +84,11 @@ omit [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrp
 identification `(f')^* g^* ≅ (g')^* f^*`. -/
 theorem moduleBaseChange_app_eq_map
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (RingedToposHom.TwoIso.moduleBaseChange s).app M =
-      Stacks.CategoryTheory.BaseChange.map (RingedToposHom.pullbackAdjPushforwardModules f)
-        (RingedToposHom.pullbackAdjPushforwardModules f')
-        (RingedToposHom.TwoIso.squarePullbackIso s) (Iso.refl _) M := by
-  simp only [RingedToposHom.TwoIso.moduleBaseChange, Stacks.CategoryTheory.BaseChange.map,
+    (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange s).app M =
+      Stacks.CategoryTheory.BaseChange.map (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f)
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f')
+        (AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackIso s) (Iso.refl _) M := by
+  simp only [AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange, Stacks.CategoryTheory.BaseChange.map,
     Stacks.CategoryTheory.BaseChange.twoSquare, Stacks.CategoryTheory.BaseChange.pullbackComparison,
     Iso.refl_inv, Category.comp_id]
 
@@ -107,13 +107,13 @@ theorem isIso_moduleBaseChangeComplex_comp_unit_iff_quasiIso
     (t : (g'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶ T)
     [QuasiIso t] (hT : T.IsKInjective) :
     IsIso (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-        (RingedToposHom.TwoIso.moduleBaseChangeComplex s I)) ≫
+        (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I)) ≫
       ((pushforwardOnHomotopy (X := X') (Y := Y') f').totalRightDerivedUnit DerivedCategory.Qh
           (sourceQuasiIso X')).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           ((g'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) ↔
-    QuasiIso (RingedToposHom.TwoIso.moduleBaseChangeComplex s I ≫
-        ((RingedToposHom.pushforwardModules f').mapHomologicalComplex
+    QuasiIso (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I ≫
+        ((AlgebraicGeometry.RingedToposHom.pushforwardModules f').mapHomologicalComplex
           (ComplexShape.up ℤ)).map t) := by
   have hs :
       IsIso (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map t)) :=
@@ -128,7 +128,7 @@ theorem isIso_moduleBaseChangeComplex_comp_unit_iff_quasiIso
       (sourceQuasiIso X')) _ ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map t)).trans
     ((DerivedCategory.isIso_Qh_map_iff _).trans
       (HomotopyCategory.quotient_map_mem_quasiIso_iff
-        (RingedToposHom.TwoIso.moduleBaseChangeComplex s I ≫
-        ((RingedToposHom.pushforwardModules f').mapHomologicalComplex (ComplexShape.up ℤ)).map t)))
+        (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I ≫
+        ((AlgebraicGeometry.RingedToposHom.pushforwardModules f').mapHomologicalComplex (ComplexShape.up ℤ)).map t)))
 
 end Stacks.Cohomology.ProjectionFormulaOfToposHom

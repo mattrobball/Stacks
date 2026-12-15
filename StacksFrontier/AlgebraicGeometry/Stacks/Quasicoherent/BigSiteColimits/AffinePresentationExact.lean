@@ -77,13 +77,15 @@ the universal property and not by the property.
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w u v r m
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] {F G : Cᵒᵖ ⥤ Type w} (θ : F ⟶ G)
 
@@ -160,6 +162,7 @@ theorem surjective_app_of_forall_exists_isSheafFor_arrows (J : GrothendieckTopol
 end CategoryTheory.Presheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -184,7 +187,7 @@ theorem surjective_val_app_of_isSheaf_cokernel {Q P N : SheafOfModules.{m} R}
     (hsheaf : Presheaf.IsSheaf J (cokernel a.val).presheaf) (X : Cᵒᵖ) :
     Function.Surjective (b.val.app X) := by
   have hzero : ∀ {Y Z : SheafOfModules.{m} R}, (0 : Y ⟶ Z).val = 0 := rfl
-  have hab' : a.val ≫ b.val = 0 := by rw [← comp_val, hab, hzero]
+  have hab' : a.val ≫ b.val = 0 := by rw [← _root_.SheafOfModules.comp_val, hab, hzero]
   let N' : SheafOfModules.{m} R := ⟨cokernel a.val, hsheaf⟩
   let π : P ⟶ N' := ⟨cokernel.π a.val⟩
   have hπ : a ≫ π = 0 := SheafOfModules.hom_ext (by
@@ -198,7 +201,7 @@ theorem surjective_val_app_of_isSheaf_cokernel {Q P N : SheafOfModules.{m} R}
   have hid : σ ≫ θ = 𝟙 N := Cofork.IsColimit.hom_ext hN (by
     change b ≫ σ ≫ θ = b ≫ 𝟙 N
     rw [← Category.assoc, hσ', hθ, Category.comp_id])
-  have hidval : σ.val ≫ θ.val = 𝟙 N.val := by rw [← comp_val, hid, id_val]
+  have hidval : σ.val ≫ θ.val = 𝟙 N.val := by rw [← _root_.SheafOfModules.comp_val, hid, _root_.SheafOfModules.id_val]
   intro n
   obtain ⟨p, hp⟩ := PresheafOfModules.surjective_of_epi (cokernel.π a.val) X (σ.val.app X n)
   refine ⟨p, ?_⟩
@@ -213,3 +216,4 @@ theorem surjective_val_app_of_isSheaf_cokernel {Q P N : SheafOfModules.{m} R}
 end SheafOfModules
 
 end
+end Stacks

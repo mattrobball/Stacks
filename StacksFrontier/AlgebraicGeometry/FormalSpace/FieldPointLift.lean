@@ -23,38 +23,40 @@ finite extension of `k` (Stacks 0478).
   lifts to some `Yᵢ` after restriction to `Spec l` for a finite extension `l/k`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The object of the big fppf site over `S` given by `Spec l ⟶ Spec k ≅ T₀ ⟶ S` for a field
 extension `l/k` and an object `T₀` whose underlying scheme is `Spec k`. -/
 abbrev fieldExtensionObject {k : Type u} [Field k] (T₀ : BigFppfOver B S hS)
-    (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = Spec (.of k)) (l : Type u) [Field l]
-    [Algebra k l] (hl : B.Contains (Spec (.of l))) : BigFppfOver B S hS :=
+    (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = AlgebraicGeometry.Spec (.of k)) (l : Type u) [Field l]
+    [Algebra k l] (hl : B.Contains (AlgebraicGeometry.Spec (.of l))) : BigFppfOver B S hS :=
   Over.mk ((B.inclusion.preimage (X := B.obj hl) (Y := T₀.left)
-    (Spec.map (CommRingCat.ofHom (algebraMap k l)) ≫ eqToHom e₀.symm)) ≫ T₀.hom)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k l)) ≫ eqToHom e₀.symm)) ≫ T₀.hom)
 
 /-- The morphism `Spec l ⟶ T₀` of the site underlying `Spec (k ⟶ l)`. -/
 abbrev fieldExtensionMap {k : Type u} [Field k] (T₀ : BigFppfOver B S hS)
-    (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = Spec (.of k)) (l : Type u) [Field l]
-    [Algebra k l] (hl : B.Contains (Spec (.of l))) :
+    (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = AlgebraicGeometry.Spec (.of k)) (l : Type u) [Field l]
+    [Algebra k l] (hl : B.Contains (AlgebraicGeometry.Spec (.of l))) :
     fieldExtensionObject T₀ e₀ l hl ⟶ T₀ :=
   Over.homMk _ rfl
 
 /-- The underlying morphism of schemes of `fieldExtensionMap T₀ e₀ l hl` is
 `Spec (k ⟶ l)` followed by the identification `Spec k = T₀`. -/
 theorem toScheme_map_fieldExtensionMap {k : Type u} [Field k] (T₀ : BigFppfOver B S hS)
-    (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = Spec (.of k)) (l : Type u) [Field l]
-    [Algebra k l] (hl : B.Contains (Spec (.of l))) :
+    (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = AlgebraicGeometry.Spec (.of k)) (l : Type u) [Field l]
+    [Algebra k l] (hl : B.Contains (AlgebraicGeometry.Spec (.of l))) :
     (BigFppfOver.toScheme B S hS).map (fieldExtensionMap T₀ e₀ l hl) =
-      Spec.map (CommRingCat.ofHom (algebraMap k l)) ≫ eqToHom e₀.symm :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k l)) ≫ eqToHom e₀.symm :=
   B.inclusion.map_preimage _
 
 /-- **A section of a jointly surjected sheaf over the spectrum of a field lifts to a member of the
@@ -63,49 +65,49 @@ theorem exists_finite_extension_lift_of_isLocallySurjective_sigmaDesc {I : Type 
     {Yi : I → FppfSheaf B S hS} {Y : FppfSheaf B S hS} (c : ∀ i, Yi i ⟶ Y)
     (hc : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc c))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc c))
     {k : Type u} [Field k] (T₀ : BigFppfOver B S hS)
-    (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = Spec (.of k)) (y : Y.obj.obj (op T₀)) :
+    (e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = AlgebraicGeometry.Spec (.of k)) (y : Y.obj.obj (op T₀)) :
     ∃ (l : Type u) (_ : Field l) (_ : Algebra k l) (_ : Module.Finite k l)
-      (hl : B.Contains (Spec (.of l))) (i : I)
+      (hl : B.Contains (AlgebraicGeometry.Spec (.of l))) (i : I)
       (z : (Yi i).obj.obj (op (fieldExtensionObject T₀ e₀ l hl))),
       (c i).hom.app _ z = Y.obj.map (fieldExtensionMap T₀ e₀ l hl).op y := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  obtain ⟨R, hR, hRmem⟩ := Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc c hc y
+  obtain ⟨R, hR, hRmem⟩ := CategoryTheory.Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc c hc y
   obtain ⟨E, hE, hle⟩ := AlgebraicGeometry.Space.exists_covering_refining_sieve B
     ((B.topology.mem_over_iff R).1 hR)
   have hfppf : Presieve.ofArrows (fun j => B.inclusion.obj (E.X j))
       (fun j => B.inclusion.map (E.f j)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj T₀) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj T₀) := by
     have h := B.isFppfCovering_of_isCovering hE
     rw [IsFppfCovering, Precoverage.mem_comap_iff, Presieve.map_ofArrows] at h
     exact h
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hfppf
-  obtain ⟨j, t₀, -⟩ := hfppf.1 (cast (congrArg (fun X : Scheme.{u} => (X : Type u)) e₀.symm)
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hfppf
+  obtain ⟨j, t₀, -⟩ := hfppf.1 (cast (congrArg (fun X : AlgebraicGeometry.Scheme.{u} => (X : Type u)) e₀.symm)
     (IsLocalRing.closedPoint k))
-  let X : Scheme.{u} := B.inclusion.obj (E.X j)
-  let g : X ⟶ Spec (.of k) := B.inclusion.map (E.f j) ≫ eqToHom e₀
-  have : LocallyOfFiniteType (B.inclusion.map (E.f j)) := by
+  let X : AlgebraicGeometry.Scheme.{u} := B.inclusion.obj (E.X j)
+  let g : X ⟶ AlgebraicGeometry.Spec (.of k) := B.inclusion.map (E.f j) ≫ eqToHom e₀
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (E.f j)) := by
     have := (hfppf.2 j).2; infer_instance
-  have : LocallyOfFiniteType g := inferInstance
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace g
+  have : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace g
   obtain ⟨t, -, ht⟩ := nonempty_inter_closedPoints (X := X) (Z := Set.univ) ⟨t₀, trivial⟩
     isClosed_univ.isLocallyClosed
   have htc : IsClosed ({t} : Set X) := ht
   have hfin := Deformation.Artin.finite_residueField_of_isClosed_of_field g htc
   let algkl : Algebra k (X.residueField t) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation t).hom.toAlgebra
-  have hspec : Spec.map (CommRingCat.ofHom (algebraMap k (X.residueField t))) =
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation t).hom.toAlgebra
+  have hspec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (X.residueField t))) =
       X.fromSpecResidueField t ≫ g := SpecMap_algebraMap_residueField g t
-  have hl : B.Contains (Spec (.of (X.residueField t))) := B.residueField_spec_contains (E.X
+  have hl : B.Contains (AlgebraicGeometry.Spec (.of (X.residueField t))) := B.residueField_spec_contains (E.X
       j).property t
   let Vj : BigFppfOver B S hS := Over.mk (E.f j ≫ T₀.hom)
   let fj : Vj ⟶ T₀ := Over.homMk (E.f j) rfl
   obtain ⟨i, w, hw⟩ := hRmem fj ((Sieve.overEquiv_iff _ _).1 (hle _ _ (E.presieve₀_f j)))
   let ρ : B.obj hl ⟶ E.X j := B.inclusion.preimage (X.fromSpecResidueField t)
   have hρ : ρ ≫ E.f j = B.inclusion.preimage (X := B.obj hl) (Y := T₀.left)
-      (Spec.map (CommRingCat.ofHom (algebraMap k (X.residueField t))) ≫ eqToHom e₀.symm) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (X.residueField t))) ≫ eqToHom e₀.symm) := by
     apply B.inclusion.map_injective
     rw [Functor.map_comp, Functor.map_preimage, Functor.map_preimage, hspec]
     simp [g]
@@ -119,3 +121,4 @@ theorem exists_finite_extension_lift_of_isLocallySurjective_sigmaDesc {I : Type 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

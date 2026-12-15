@@ -36,13 +36,15 @@ rationally equivalent to zero on `|W|`, respectively on the closure of its image
 * [Stacks Project, Tag 0ERU](https://stacks.math.columbia.edu/tag/0ERU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -282,3 +284,4 @@ end Chain
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

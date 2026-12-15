@@ -60,7 +60,7 @@ private lemma smul_extMk (n : ℕ) (f : P.complex.X n ⟶ Y)
 private lemma extMk_zero_eq_zero_iff (f : P.complex.X 0 ⟶ Y)
     (hf : P.complex.d 1 0 ≫ f = 0) :
     P.extMk f 1 rfl hf = 0 ↔ f = 0 := by
-  open CochainComplex HomComplex in
+  open _root_.CochainComplex HomComplex in
     simp only [← P.extEquivCohomologyClass.apply_eq_iff_eq,
       P.extEquivCohomologyClass_extMk, P.extEquivCohomologyClass_zero,
       CohomologyClass.mk_eq_zero_iff]
@@ -901,11 +901,11 @@ public theorem limit_ext_quotient_iso_limit_ext_baseChange
         (extTransition i m n hmn).comp (comparison i m) =
           (comparison i n).comp (Submodule.factorPow I (E i) hmn)) ∧
       ∀ i,
-        let Qsys : Functor ℕᵒᵖ (ModuleCat.{max uA uB uM uN} A) :=
+        let Qsys : CategoryTheory.Functor ℕᵒᵖ (ModuleCat.{max uA uB uM uN} A) :=
           Functor.ofOpSequence
             (X := fun n => ModuleCat.of A (Q i n))
             (fun n => ModuleCat.ofHom (Submodule.factorPowSucc I (E i) n))
-        let Esys : Functor ℕᵒᵖ (ModuleCat.{max uA uB uM uN} A) :=
+        let Esys : CategoryTheory.Functor ℕᵒᵖ (ModuleCat.{max uA uB uM uN} A) :=
           Functor.ofOpSequence
             (X := fun n => ModuleCat.of A (En i n))
             (fun n => ModuleCat.ofHom
@@ -1064,11 +1064,11 @@ theorem exists_canonical_ext_limit_iso (i : ℕ) :
         (extQuotientToBase (J ^ (n + 1)) X Y i y).comp
           (Ext.mk₀ (restrictQuotientFactor (Ideal.pow_le_pow_right n.le_succ) Y)) (add_zero i)) ∧
       (∀ n, (comparison n).comp (I ^ n • (⊤ : Submodule A E)).mkQ = reduction n) ∧
-      let Qsys : Functor ℕᵒᵖ (ModuleCat.{w} A) :=
+      let Qsys : CategoryTheory.Functor ℕᵒᵖ (ModuleCat.{w} A) :=
         Functor.ofOpSequence
           (X := fun n => ModuleCat.of A (E ⧸ I ^ n • (⊤ : Submodule A E)))
           (fun n => ModuleCat.ofHom (Submodule.factorPowSucc I E n))
-      let Esys : Functor ℕᵒᵖ (ModuleCat.{w} A) :=
+      let Esys : CategoryTheory.Functor ℕᵒᵖ (ModuleCat.{w} A) :=
         Functor.ofOpSequence
           (X := fun n => ModuleCat.of A (En n))
           (fun n => ModuleCat.ofHom (transition n))
@@ -1103,11 +1103,11 @@ private theorem exists_canonical_ext_limit_iso_forall :
           (Ext.mk₀ (restrictQuotientFactor (Ideal.pow_le_pow_right n.le_succ) Y)) (add_zero i)) ∧
       (∀ i n, (comparison i n).comp (I ^ n • (⊤ : Submodule A (E i))).mkQ = reduction i n) ∧
       ∀ i,
-        let Qsys : Functor ℕᵒᵖ (ModuleCat.{w} A) :=
+        let Qsys : CategoryTheory.Functor ℕᵒᵖ (ModuleCat.{w} A) :=
           Functor.ofOpSequence
             (X := fun n => ModuleCat.of A (E i ⧸ I ^ n • (⊤ : Submodule A (E i))))
             (fun n => ModuleCat.ofHom (Submodule.factorPowSucc I (E i) n))
-        let Esys : Functor ℕᵒᵖ (ModuleCat.{w} A) :=
+        let Esys : CategoryTheory.Functor ℕᵒᵖ (ModuleCat.{w} A) :=
           Functor.ofOpSequence
             (X := fun n => ModuleCat.of A (En i n))
             (fun n => ModuleCat.ofHom (transition i n))
@@ -1174,11 +1174,11 @@ public theorem limit_ext_quotient_iso_limit_ext_canonical
           (Ext.mk₀ (restrictQuotientFactor (Ideal.pow_le_pow_right n.le_succ) Y)) (add_zero i)) ∧
       (∀ i n, (comparison i n).comp (I ^ n • (⊤ : Submodule A (E i))).mkQ = reduction i n) ∧
       ∀ i,
-        let Qsys : Functor ℕᵒᵖ (ModuleCat.{max uA uB uM uN} A) :=
+        let Qsys : CategoryTheory.Functor ℕᵒᵖ (ModuleCat.{max uA uB uM uN} A) :=
           Functor.ofOpSequence
             (X := fun n => ModuleCat.of A (E i ⧸ I ^ n • (⊤ : Submodule A (E i))))
             (fun n => ModuleCat.ofHom (Submodule.factorPowSucc I (E i) n))
-        let Esys : Functor ℕᵒᵖ (ModuleCat.{max uA uB uM uN} A) :=
+        let Esys : CategoryTheory.Functor ℕᵒᵖ (ModuleCat.{max uA uB uM uN} A) :=
           Functor.ofOpSequence
             (X := fun n => ModuleCat.of A (En i n))
             (fun n => ModuleCat.ofHom (transition i n))

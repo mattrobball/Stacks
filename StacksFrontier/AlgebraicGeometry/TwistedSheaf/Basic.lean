@@ -102,8 +102,8 @@ variable {X : Scheme.{u}} {r : ℕ}
 /-- The successive twists of `ℱ` by integer tensor powers of a finite family of invertible
 sheaves: `ℱ ⊗ 𝓛_1^{⊗ n_1} ⊗ ⋯ ⊗ 𝓛_r^{⊗ n_r}`, bracketed from the left and taken in the order of
 the index. -/
-noncomputable def twistedSheaf (F : X.Modules) (L : Fin r → X.Modules)
-    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)] (n : Fin r → ℤ) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistedSheaf (F : X.Modules) (L : Fin r → X.Modules)
+    [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)] (n : Fin r → ℤ) :
     X.Modules :=
   (List.finRange r).foldl
     (fun M i => (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
@@ -115,11 +115,11 @@ noncomputable def twistedSheaf (F : X.Modules) (L : Fin r → X.Modules)
 section TwistList
 
 variable (L : Fin r → X.Modules)
-  [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
+  [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
 /-- The fold defining `AlgebraicGeometry.twistedSheaf`, over an arbitrary list of indices and
 starting from an arbitrary sheaf. -/
-noncomputable def twistList (e : Fin r → ℤ) (l : List (Fin r)) (M : X.Modules) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistList (e : Fin r → ℤ) (l : List (Fin r)) (M : X.Modules) :
     X.Modules :=
   l.foldl
     (fun M i => (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
@@ -129,41 +129,41 @@ noncomputable def twistList (e : Fin r → ℤ) (l : List (Fin r)) (M : X.Module
         (e i))))) M
 
 /-- The fold of an isomorphism. -/
-noncomputable def twistListIso (e : Fin r → ℤ) (l : List (Fin r)) :
-    ∀ {M M' : X.Modules}, (M ≅ M') → (twistList L e l M ≅ twistList L e l M') := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistListIso (e : Fin r → ℤ) (l : List (Fin r)) :
+    ∀ {M M' : X.Modules}, (M ≅ M') → (Stacks.AlgebraicGeometry.twistList L e l M ≅ Stacks.AlgebraicGeometry.twistList L e l M') := by
   induction l with
   | nil => exact fun ε => ε
   | cons i t ih => exact fun ε => ih (tensorProductIso X.presheaf X.ringCatSheaf.property ε
       (Iso.refl _))
 
 /-- Exponent vectors agreeing on the indices of the list give isomorphic folds. -/
-noncomputable def twistListCongrIso {e₁ e₂ : Fin r → ℤ} (l : List (Fin r))
-    (h : ∀ i ∈ l, e₁ i = e₂ i) : ∀ M : X.Modules, twistList L e₁ l M ≅ twistList L e₂ l M := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistListCongrIso {e₁ e₂ : Fin r → ℤ} (l : List (Fin r))
+    (h : ∀ i ∈ l, e₁ i = e₂ i) : ∀ M : X.Modules, Stacks.AlgebraicGeometry.twistList L e₁ l M ≅ Stacks.AlgebraicGeometry.twistList L e₂ l M := by
   induction l with
   | nil => exact fun _ => Iso.refl _
   | cons i t ih =>
     exact fun M =>
-      twistListIso L e₁ t (tensorProductIso X.presheaf X.ringCatSheaf.property (Iso.refl M)
+      Stacks.AlgebraicGeometry.twistListIso L e₁ t (tensorProductIso X.presheaf X.ringCatSheaf.property (Iso.refl M)
           (tensorPowerReindex X.presheaf X.ringCatSheaf.property (L i)
             (h i (List.mem_cons_self ..)))) ≪≫
         ih (fun j hj => h j (List.mem_cons_of_mem _ hj)) _
 
 /-- A factor not twisted by the fold passes through it. -/
-noncomputable def twistListTensorIso (e : Fin r → ℤ) (l : List (Fin r)) :
-    ∀ M A : X.Modules, twistList L e l ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistListTensorIso (e : Fin r → ℤ) (l : List (Fin r)) :
+    ∀ M A : X.Modules, Stacks.AlgebraicGeometry.twistList L e l ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
         (X.ringCatSheaf.property)⟩).obj (M)).obj (A))) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
-          ((twistList L e l M))).obj (A)) := by
+          ((Stacks.AlgebraicGeometry.twistList L e l M))).obj (A)) := by
   induction l with
   | nil => exact fun _ _ => Iso.refl _
   | cons i t ih =>
-    exact fun M A => twistListIso L e t (tensorProductSwapIso _ _ M A _) ≪≫ ih _ A
+    exact fun M A => Stacks.AlgebraicGeometry.twistListIso L e t (tensorProductSwapIso _ _ M A _) ≪≫ ih _ A
 
 /-- The fold with all exponents zero does nothing. -/
-noncomputable def twistListZeroIso (l : List (Fin r)) :
-    ∀ M : X.Modules, twistList L 0 l M ≅ M := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistListZeroIso (l : List (Fin r)) :
+    ∀ M : X.Modules, Stacks.AlgebraicGeometry.twistList L 0 l M ≅ M := by
   induction l with
   | nil => exact fun _ => Iso.refl _
   | cons i t ih =>
@@ -172,12 +172,12 @@ noncomputable def twistListZeroIso (l : List (Fin r)) :
 /-- If the list of indices has no repetitions and contains `i`, and the two exponent vectors
 agree away from `i` while the first exceeds the second by one at `i`, then the first fold is the
 second tensored by `𝓛_i`. -/
-noncomputable def twistListUpdateIso {e₁ e₂ : Fin r → ℤ} (i : Fin r) (hi : e₁ i = e₂ i + 1) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistListUpdateIso {e₁ e₂ : Fin r → ℤ} (i : Fin r) (hi : e₁ i = e₂ i + 1) :
     ∀ l : List (Fin r), l.Nodup → i ∈ l → (∀ j ∈ l, j ≠ i → e₁ j = e₂ j) →
-      ∀ M : X.Modules, twistList L e₁ l M ≅
+      ∀ M : X.Modules, Stacks.AlgebraicGeometry.twistList L e₁ l M ≅
         (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
             (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
-            ((twistList L e₂ l M))).obj ((L i))) := by
+            ((Stacks.AlgebraicGeometry.twistList L e₂ l M))).obj ((L i))) := by
   intro l
   induction l with
   | nil => exact fun _ h => absurd h (by simp)
@@ -186,13 +186,13 @@ noncomputable def twistListUpdateIso {e₁ e₂ : Fin r → ℤ} (i : Fin r) (hi
     by_cases ha : a = i
     · subst ha
       have hat : a ∉ t := (List.nodup_cons.1 hnd).1
-      exact twistListCongrIso L t
+      exact Stacks.AlgebraicGeometry.twistListCongrIso L t
             (fun j hj => hagree j (List.mem_cons_of_mem _ hj) fun h => hat (h ▸ hj)) _ ≪≫
-          twistListIso L e₂ t
+          Stacks.AlgebraicGeometry.twistListIso L e₂ t
             (tensorProductIso X.presheaf X.ringCatSheaf.property (Iso.refl M)
                 (tensorPowerReindex X.presheaf X.ringCatSheaf.property (L a) hi) ≪≫
               tensorProductPowerSuccIso X.presheaf X.ringCatSheaf.property M (L a) (e₂ a)) ≪≫
-        twistListTensorIso L e₂ t _ (L a)
+        Stacks.AlgebraicGeometry.twistListTensorIso L e₂ t _ (L a)
     · have hat : i ∈ t := by
         rcases List.mem_cons.1 hmem with h | h
         · exact absurd h.symm ha
@@ -200,7 +200,7 @@ noncomputable def twistListUpdateIso {e₁ e₂ : Fin r → ℤ} (i : Fin r) (hi
       exact ih (List.nodup_cons.1 hnd).2 hat
           (fun j hj => hagree j (List.mem_cons_of_mem _ hj)) _ ≪≫
         tensorProductIso X.presheaf X.ringCatSheaf.property
-          (twistListIso L e₂ t
+          (Stacks.AlgebraicGeometry.twistListIso L e₂ t
             (tensorProductIso X.presheaf X.ringCatSheaf.property (Iso.refl M)
               (tensorPowerReindex X.presheaf X.ringCatSheaf.property (L a)
                 (hagree a (List.mem_cons_self ..) ha))))
@@ -211,37 +211,37 @@ end TwistList
 section Twists
 
 variable (F : X.Modules) (L : Fin r → X.Modules)
-  [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
+  [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
 /-- Isomorphic sheaves have isomorphic twists. -/
-noncomputable def twistedSheafIsoOfIso {F F' : X.Modules} (ε : F ≅ F') (n : Fin r → ℤ) :
-    twistedSheaf F L n ≅ twistedSheaf F' L n :=
-  twistListIso L n (List.finRange r) ε
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistedSheafIsoOfIso {F F' : X.Modules} (ε : F ≅ F') (n : Fin r → ℤ) :
+    Stacks.AlgebraicGeometry.twistedSheaf F L n ≅ Stacks.AlgebraicGeometry.twistedSheaf F' L n :=
+  Stacks.AlgebraicGeometry.twistListIso L n (List.finRange r) ε
 
 /-- The twist by the zero exponent vector is the sheaf itself. -/
-noncomputable def twistedSheafZeroIso : twistedSheaf F L 0 ≅ F :=
-  twistListZeroIso L (List.finRange r) F
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistedSheafZeroIso : Stacks.AlgebraicGeometry.twistedSheaf F L 0 ≅ F :=
+  Stacks.AlgebraicGeometry.twistListZeroIso L (List.finRange r) F
 
 /-- Raising the `i`-th exponent by one tensors the twist by `𝓛_i`. -/
-noncomputable def twistedSheafUpdateIso (n : Fin r → ℤ) (i : Fin r) :
-    twistedSheaf F L (Function.update n i (n i + 1)) ≅
+noncomputable def _root_.Stacks.AlgebraicGeometry.twistedSheafUpdateIso (n : Fin r → ℤ) (i : Fin r) :
+    Stacks.AlgebraicGeometry.twistedSheaf F L (Function.update n i (n i + 1)) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
-          ((twistedSheaf F L n))).obj ((L i))) :=
-  twistListUpdateIso L i (Function.update_self ..) (List.finRange r) (List.nodup_finRange r)
+          ((Stacks.AlgebraicGeometry.twistedSheaf F L n))).obj ((L i))) :=
+  Stacks.AlgebraicGeometry.twistListUpdateIso L i (Function.update_self ..) (List.finRange r) (List.nodup_finRange r)
     (List.mem_finRange i) (fun _ _ hj => Function.update_of_ne hj _ _) F
 
 /-- If tensoring a coherent sheaf by an invertible sheaf is coherent, then every twist of a
 coherent sheaf is coherent. -/
-theorem twistedSheaf_isCoherent_of_tensorSheaf_isCoherent [F.IsCoherent] (n : Fin r → ℤ)
-    (htensor : ∀ M N : X.Modules, M.IsCoherent →
-      SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N →
-      ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
+theorem _root_.Stacks.AlgebraicGeometry.twistedSheaf_isCoherent_of_tensorSheaf_isCoherent [(Stacks.Root.SheafOfModules.IsCoherent F)] (n : Fin r → ℤ)
+    (htensor : ∀ M N : X.Modules, (Stacks.Root.SheafOfModules.IsCoherent M) →
+      Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N →
+      (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj (M)).obj
-          (N)) : X.Modules).IsCoherent) :
-    (twistedSheaf F L n).IsCoherent := by
-  have key : ∀ (l : List (Fin r)) (M : X.Modules), M.IsCoherent →
-      (twistList L n l M).IsCoherent := by
+          (N)) : X.Modules))) :
+    (Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.twistedSheaf F L n)) := by
+  have key : ∀ (l : List (Fin r)) (M : X.Modules), (Stacks.Root.SheafOfModules.IsCoherent M) →
+      (Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.twistList L n l M)) := by
     intro l
     induction l with
     | nil => exact fun _ hM => hM
@@ -257,50 +257,50 @@ section EulerCharacteristic
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {r : ℕ}
   (F : X.Modules) (L : Fin r → X.Modules)
-  [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
+  [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
 /-- The cohomology of the twist with the `i`-th exponent raised by one has the same dimension
 as that of the twist tensored by `𝓛_i`. -/
-theorem finrank_cohomologyOverField_twistedSheaf_update (n : Fin r → ℤ) (i : Fin r) (m : ℕ) :
-    Module.finrank k (cohomologyOverField k f (twistedSheaf F L (Function.update n i (n i + 1))) m)
-      = Module.finrank k (cohomologyOverField k f
+theorem _root_.Stacks.AlgebraicGeometry.finrank_cohomologyOverField_twistedSheaf_update (n : Fin r → ℤ) (i : Fin r) (m : ℕ) :
+    Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f (Stacks.AlgebraicGeometry.twistedSheaf F L (Function.update n i (n i + 1))) m)
+      = Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
               Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
-              (X.ringCatSheaf.property)⟩).obj ((twistedSheaf F L n))).obj ((L i)))) m) :=
-  finrank_cohomologyOverField_eq_of_iso k f (twistedSheafUpdateIso F L n i) m
+              (X.ringCatSheaf.property)⟩).obj ((Stacks.AlgebraicGeometry.twistedSheaf F L n))).obj ((L i)))) m) :=
+  Stacks.AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k f (Stacks.AlgebraicGeometry.twistedSheafUpdateIso F L n i) m
 
 /-- The Euler characteristic of the twist with the `i`-th exponent raised by one is the Euler
 characteristic of the twist tensored by `𝓛_i`. -/
-theorem eulerCharacteristic_twistedSheaf_update [IsProper f] (n : Fin r → ℤ) (i : Fin r)
-    (h₁ : (twistedSheaf F L (Function.update n i (n i + 1))).IsCoherent)
-    (h₂ : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
+theorem _root_.Stacks.AlgebraicGeometry.eulerCharacteristic_twistedSheaf_update [IsProper f] (n : Fin r → ℤ) (i : Fin r)
+    (h₁ : (Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.twistedSheaf F L (Function.update n i (n i + 1)))))
+    (h₂ : (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
-        (X.ringCatSheaf.property)⟩).obj ((twistedSheaf F L n))).obj ((L i))) :
-      X.Modules).IsCoherent) :
-    @eulerCharacteristic k _ X f _ (twistedSheaf F L (Function.update n i (n i + 1))) h₁ =
-      @eulerCharacteristic k _ X f _
+        (X.ringCatSheaf.property)⟩).obj ((Stacks.AlgebraicGeometry.twistedSheaf F L n))).obj ((L i))) :
+      X.Modules))) :
+    @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf F L (Function.update n i (n i + 1))) h₁ =
+      @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
             (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
-            ((twistedSheaf F L n))).obj ((L i)))) h₂ :=
-  @eulerCharacteristic_eq_of_iso k _ X f _ _ _ h₁ h₂ (twistedSheafUpdateIso F L n i)
+            ((Stacks.AlgebraicGeometry.twistedSheaf F L n))).obj ((L i)))) h₂ :=
+  @Stacks.AlgebraicGeometry.eulerCharacteristic_eq_of_iso k _ X f _ _ _ h₁ h₂ (Stacks.AlgebraicGeometry.twistedSheafUpdateIso F L n i)
 
 /-- Suppose every twist is coherent and, for each direction `i`, the first difference
 `χ(ℱ ⊗ 𝓛^{⊗ (n + e_i)}) - χ(ℱ ⊗ 𝓛^{⊗ n})` is the value at `n` of a rational polynomial `Q i` of
 total degree at most `d`. Then the Euler characteristic itself is the value of a rational
 polynomial of total degree at most `d + 1`. -/
-theorem exists_eval_eq_eulerCharacteristic_twistedSheaf_of_forall_fwdDiff [IsProper f]
-    (hcoh : ∀ n : Fin r → ℤ, (twistedSheaf F L n).IsCoherent) (d : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.exists_eval_eq_eulerCharacteristic_twistedSheaf_of_forall_fwdDiff [IsProper f]
+    (hcoh : ∀ n : Fin r → ℤ, (Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.twistedSheaf F L n))) (d : ℕ)
     (Q : Fin r → MvPolynomial (Fin r) ℚ) (hdeg : ∀ i, (Q i).totalDegree ≤ d)
     (hQ : ∀ (i : Fin r) (n : Fin r → ℤ),
       MvPolynomial.eval (fun j => (n j : ℚ)) (Q i) =
-        (@eulerCharacteristic k _ X f _ (twistedSheaf F L (Function.update n i (n i + 1)))
+        (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf F L (Function.update n i (n i + 1)))
             (hcoh _) : ℚ) -
-          (@eulerCharacteristic k _ X f _ (twistedSheaf F L n) (hcoh n) : ℚ)) :
+          (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf F L n) (hcoh n) : ℚ)) :
     ∃ P : MvPolynomial (Fin r) ℚ, P.totalDegree ≤ d + 1 ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
-        (@eulerCharacteristic k _ X f _ (twistedSheaf F L n) (hcoh n) : ℚ) :=
-  MvPolynomial.exists_totalDegree_le_of_forall_fwdDiff d
-    (fun n => (@eulerCharacteristic k _ X f _ (twistedSheaf F L n) (hcoh n) : ℚ)) Q hdeg hQ
+        (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf F L n) (hcoh n) : ℚ) :=
+  Stacks.MvPolynomial.exists_totalDegree_le_of_forall_fwdDiff d
+    (fun n => (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf F L n) (hcoh n) : ℚ)) Q hdeg hQ
 
 end EulerCharacteristic
 

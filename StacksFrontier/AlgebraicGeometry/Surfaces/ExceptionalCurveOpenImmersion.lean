@@ -44,49 +44,51 @@ and the class of `𝒪_X(E)` pulls back along an open immersion to the class of 
 * [Stacks Project, Tag 0B3P](https://stacks.math.columbia.edu/tag/0B3P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits RingedSpaceModuleAdjunction
+open _root_.CategoryTheory Limits RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j] (D : X.IdealSheafData)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (D : X.IdealSheafData)
 
 /-- The morphism from the subscheme cut out by the inverse image of `D` along an open immersion
 `j` to the subscheme cut out by `D`, lying over `j`. -/
 def comapSubschemeHom : (D.comap j).subscheme ⟶ D.subscheme :=
   (D.comapIso j).hom ≫ pullback.snd j D.subschemeι
 
-omit [IsOpenImmersion j] in
+omit [AlgebraicGeometry.IsOpenImmersion j] in
 /-- The morphism `D.comapSubschemeHom j` followed by the closed immersion of `D.subscheme` equals
 the closed immersion of `(D.comap j).subscheme` followed by `j`. -/
 @[reassoc (attr := simp)]
 theorem comapSubschemeHom_subschemeι :
-    D.comapSubschemeHom j ≫ D.subschemeι = (D.comap j).subschemeι ≫ j := by
+    (IdealSheafData.comapSubschemeHom (D := D) j) ≫ D.subschemeι = (D.comap j).subschemeι ≫ j := by
   simp [comapSubschemeHom]
 
 /-- The morphism `D.comapSubschemeHom j` is an open immersion. -/
-instance : IsOpenImmersion (D.comapSubschemeHom j) := by
+instance : AlgebraicGeometry.IsOpenImmersion ((IdealSheafData.comapSubschemeHom (D := D) j)) := by
   unfold comapSubschemeHom
   infer_instance
 
 /-- When the support of `D` lies in the image of the open immersion `j`, the subschemes cut out
 by `D` and by its inverse image along `j` are identified. -/
 theorem isIso_comapSubschemeHom (h : (D.support : Set X) ⊆ Set.range j.base) :
-    IsIso (D.comapSubschemeHom j) := by
-  rw [isIso_iff_isOpenImmersion_and_surjective]
+    IsIso ((IdealSheafData.comapSubschemeHom (D := D) j)) := by
+  rw [AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective]
   refine ⟨inferInstance, ⟨fun z => ?_⟩⟩
   have hz : D.subschemeι.base z ∈ Set.range j.base :=
     h (by rw [← D.range_subschemeι]; exact ⟨z, rfl⟩)
   have hz' : z ∈ Set.range (pullback.snd j D.subschemeι).base := by
-    rw [Scheme.Pullback.range_snd]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd]
     exact hz
   obtain ⟨w, rfl⟩ := hz'
   refine ⟨(D.comapIso j).inv.base w, ?_⟩
   have hw : (D.comapIso j).hom.base ((D.comapIso j).inv.base w) = w := by
-    rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]; rfl
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.inv_hom_id]; rfl
   change (pullback.snd j D.subschemeι).base ((D.comapIso j).hom.base
     ((D.comapIso j).inv.base w)) = _
   rw [hw]
@@ -95,17 +97,17 @@ theorem isIso_comapSubschemeHom (h : (D.support : Set X) ⊆ Set.range j.base) :
 immersion containing the support of `D`. -/
 def comapSubschemeIso (h : (D.support : Set X) ⊆ Set.range j.base) :
     (D.comap j).subscheme ≅ D.subscheme :=
-  haveI := D.isIso_comapSubschemeHom j h
-  asIso (D.comapSubschemeHom j)
+  haveI := (IdealSheafData.isIso_comapSubschemeHom (D := D) j h)
+  asIso ((IdealSheafData.comapSubschemeHom (D := D) j))
 
 /-- The forward morphism of `D.comapSubschemeIso j h` is `D.comapSubschemeHom j`. -/
 @[simp]
 theorem comapSubschemeIso_hom (h : (D.support : Set X) ⊆ Set.range j.base) :
-    (D.comapSubschemeIso j h).hom = D.comapSubschemeHom j := rfl
+    ((IdealSheafData.comapSubschemeIso (D := D) j h)).hom = (IdealSheafData.comapSubschemeHom (D := D) j) := rfl
 
 /-- The class of `𝒪_X(D)` pulls back along a flat morphism to the class of `𝒪_Y(f^{-1}D)`; this
 is [Stacks, Tag 0C4U] read in the Picard group. -/
-theorem schemePullbackClass_picardClass {X Y : Scheme.{u}} (f : Y ⟶ X) [Flat f]
+theorem schemePullbackClass_picardClass {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.Flat f]
     (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D] :
     haveI : Stacks.Divisors.IsEffectiveCartierDivisor (D.comap f) :=
       Stacks.Divisors.isPullbackDefined_of_flat f D inferInstance
@@ -128,7 +130,7 @@ cuts out, `D` is an exceptional curve of the first kind exactly when `𝒪_X(E)`
 and pulled back along `e`, has the class of `𝒪(-1)`. -/
 theorem isExceptionalCurveOfFirstKind_iff_pullbackPicardClass
     [Stacks.Divisors.IsEffectiveCartierDivisor D] (e : projectiveLineProj k ≅ D.subscheme) :
-    D.IsExceptionalCurveOfFirstKind k e ↔
+    (IdealSheafData.IsExceptionalCurveOfFirstKind D k e) ↔
       Stacks.Picard.pullbackClass e.hom.toLRSHom.toShHom
           (Stacks.Picard.pullbackClass D.subschemeι.toLRSHom.toShHom
             (Stacks.Divisors.picardClass D)) =
@@ -150,16 +152,16 @@ image contains the support: pulling back to `𝐏¹_k` through the subscheme of 
 private theorem pullbackClass_comap_eq [Stacks.Divisors.IsEffectiveCartierDivisor D]
     [Stacks.Divisors.IsEffectiveCartierDivisor (D.comap j)]
     (h : (D.support : Set X) ⊆ Set.range j.base) (e : projectiveLineProj k ≅ D.subscheme) :
-    Stacks.Picard.pullbackClass (e ≪≫ (D.comapSubschemeIso j h).symm).hom.toLRSHom.toShHom
+    Stacks.Picard.pullbackClass (e ≪≫ ((IdealSheafData.comapSubschemeIso (D := D) j h)).symm).hom.toLRSHom.toShHom
         (Stacks.Picard.pullbackClass (D.comap j).subschemeι.toLRSHom.toShHom
           (Stacks.Divisors.picardClass (D.comap j))) =
       Stacks.Picard.pullbackClass e.hom.toLRSHom.toShHom
         (Stacks.Picard.pullbackClass D.subschemeι.toLRSHom.toShHom
           (Stacks.Divisors.picardClass D)) := by
-  have hcomp : (e ≪≫ (D.comapSubschemeIso j h).symm).hom ≫ (D.comap j).subschemeι ≫ j =
+  have hcomp : (e ≪≫ ((IdealSheafData.comapSubschemeIso (D := D) j h)).symm).hom ≫ (D.comap j).subschemeι ≫ j =
       e.hom ≫ D.subschemeι := by
     rw [← comapSubschemeHom_subschemeι, Iso.trans_hom, Iso.symm_hom, Category.assoc,
-      ← Category.assoc (D.comapSubschemeIso j h).inv, ← comapSubschemeIso_hom j D h,
+      ← Category.assoc ((IdealSheafData.comapSubschemeIso (D := D) j h)).inv, ← comapSubschemeIso_hom j D h,
       Iso.inv_hom_id, Category.id_comp]
   rw [← schemePullbackClass_picardClass j D]
   change Stacks.Picard.schemePullbackClass _ (Stacks.Picard.schemePullbackClass _
@@ -173,8 +175,8 @@ the support of `D` lies in the image of the open immersion `j`, and `D` is an ex
 of the first kind presented by `e : 𝐏¹_k ≅ E`, then so is `D.comap j`, presented by `e` followed
 by the identification of the two subschemes. -/
 theorem IsExceptionalCurveOfFirstKind.comap {e : projectiveLineProj k ≅ D.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (h : (D.support : Set X) ⊆ Set.range j.base) :
-    (D.comap j).IsExceptionalCurveOfFirstKind k (e ≪≫ (D.comapSubschemeIso j h).symm) := by
+    (hE : (IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (h : (D.support : Set X) ⊆ Set.range j.base) :
+    (IdealSheafData.IsExceptionalCurveOfFirstKind (D.comap j) k (e ≪≫ ((IdealSheafData.comapSubschemeIso (D := D) j h)).symm)) := by
   have : Stacks.Divisors.IsEffectiveCartierDivisor D := hE.1
   have : Stacks.Divisors.IsEffectiveCartierDivisor (D.comap j) :=
     Stacks.Divisors.isPullbackDefined_of_flat j D inferInstance
@@ -188,11 +190,11 @@ of the open immersion `j` and `D.comap j` is an exceptional curve of the first k
 subschemes. -/
 theorem IsExceptionalCurveOfFirstKind.of_comap (h : (D.support : Set X) ⊆ Set.range j.base)
     {e' : projectiveLineProj k ≅ (D.comap j).subscheme}
-    (hE : (D.comap j).IsExceptionalCurveOfFirstKind k e') :
-    D.IsExceptionalCurveOfFirstKind k (e' ≪≫ D.comapSubschemeIso j h) := by
+    (hE : (IdealSheafData.IsExceptionalCurveOfFirstKind (D.comap j) k e')) :
+    (IdealSheafData.IsExceptionalCurveOfFirstKind D k (e' ≪≫ (IdealSheafData.comapSubschemeIso (D := D) j h))) := by
   have : Stacks.Divisors.IsEffectiveCartierDivisor D :=
     Stacks.Chow.isEffectiveCartierDivisor_of_comap_of_isOpenImmersion D j
-      (fun x hx => h (mem_supportSet_iff_mem_support.mp hx)) hE.1
+      (fun x hx => h (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hx)) hE.1
   have : Stacks.Divisors.IsEffectiveCartierDivisor (D.comap j) := hE.1
   rw [isExceptionalCurveOfFirstKind_iff_pullbackPicardClass, ← pullbackClass_comap_eq j D h,
     Iso.trans_assoc, Iso.self_symm_id, Iso.trans_refl]
@@ -201,3 +203,4 @@ theorem IsExceptionalCurveOfFirstKind.of_comap (h : (D.support : Set X) ⊆ Set.
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

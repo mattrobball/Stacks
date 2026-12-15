@@ -25,13 +25,14 @@ with the local pieces is composed with the inverse of the localized map.
 * [Stacks Project, Tag 0EAE](https://stacks.math.columbia.edu/tag/0EAE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory Cech TensorProduct
+open CategoryTheory Cech _root_.Stacks.Root.Cech TensorProduct
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R)
@@ -228,3 +229,4 @@ theorem transportDatum_alphaIJ : (transportDatum S f Y G ψ hψ).alphaIJ = Y.alp
 end FormalGlueing
 
 end
+end Stacks

@@ -27,22 +27,24 @@ structure map of `t` (Stacks 03G8), then `t ≫ g = g₀`. This is the compatibi
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chart component of `φ` at the cartesian chart `Z ×_T V`** is `φ` after the
 identification `𝒪_T(V) ≅ (u⁻¹𝒪_T)(Z ×_T V)`. -/
 theorem inverseImageHomChartRingHom_chartBaseChangeArrow {Z T : AlgebraicSpaces B S hS}
     (u : Z ⟶ T) (hci : IsClosedImmersion B S hS u.hom)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u.hom)
     (A : Sheaf (SmallEtale.topology B S hS Z.obj) CommRingCat.{u})
     (φ : (smallEtaleInverseImageRing B S hS u).obj (smallEtaleRingedTopos B S hS T).O ⟶ A)
@@ -231,7 +233,7 @@ variable (φ : (smallEtaleInverseImageRing B S hS i₂).obj (smallEtaleRingedTop
     (smallEtaleInverseImageRing B S hS i₁).obj (smallEtaleRingedTopos B S hS T₁).O)
   (φ₀ : (smallEtaleInverseImageRing B S hS i₂).obj (smallEtaleRingedTopos B S hS T₂).O ⟶
     (smallEtaleInverseImageRing B S hS i₀).obj (smallEtaleRingedTopos B S hS T₀).O)
-  {D : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj D)]
+  {D : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D)]
   (p₀ : T₀.obj ⟶ yoneda.obj D) (p₁ : T₁.obj ⟶ yoneda.obj D) (p₂ : T₂.obj ⟶ yoneda.obj D)
   (hbase₁ : ∀ V : SmallEtale B S hS T₁.obj,
     ((BigFppfOver.toScheme B S hS).map (yoneda.preimage
@@ -253,12 +255,12 @@ is glued from the partner charts of `φ` and `g₀ : T₀ ⟶ T₂` from those o
 of global regular functions. -/
 theorem comp_eq_of_thickeningChartSiteHom_of_precomp (g : T₁ ⟶ T₂)
     (hg : ∀ (V : SmallEtale B S hS T₁.obj)
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS T₁.obj).obj V))],
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS T₁.obj).obj V))],
       V.obj.hom ≫ g.hom = yoneda.map (thickeningChartSiteHom B S hS hi₁ hi₂ φ p₁ p₂ hbase₁ V) ≫
         ((thickeningChartTransfer B S hS hi₁ hi₂).obj V).obj.hom)
     (g₀ : T₀ ⟶ T₂)
     (hg₀ : ∀ (V : SmallEtale B S hS T₀.obj)
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS T₀.obj).obj V))],
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS T₀.obj).obj V))],
       V.obj.hom ≫ g₀.hom = yoneda.map (thickeningChartSiteHom B S hS hi₀ hi₂
           φ₀ p₀ p₂ hbase₀ V) ≫
         ((thickeningChartTransfer B S hS hi₀ hi₂).obj V).obj.hom)
@@ -269,7 +271,7 @@ theorem comp_eq_of_thickeningChartSiteHom_of_precomp (g : T₁ ⟶ T₂)
   refine ObjectProperty.hom_ext _ ?_
   refine hom_ext_of_affineChartBaseChange B S hS (Over.mk
       t) htc.rep T₂.property.isSheaf fun W hW => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS T₁.obj).obj W)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS T₁.obj).obj W)) :=
     hW
   have := isAffine_smallBaseChange_of_isClosedImmersion B S hS t htc W
   have := isAffine_thickeningChartTransfer B S hS hi₁ hi₂ W
@@ -278,13 +280,13 @@ theorem comp_eq_of_thickeningChartSiteHom_of_precomp (g : T₁ ⟶ T₂)
           p₀ p₂ hbase₀ ((smallBaseChange B S hS t htc.rep).obj W) ≫
         (SmallEtale.toOver B S hS T₂.obj).map
           (thickeningChartPrecompHom B S hS hi₀ hi₁ hi₂ htc ht W) := by
-    refine (BigFppfOver.toScheme B S hS).map_injective (ext_of_isAffine ?_)
-    refine (congrArg Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map_comp _ _)).trans
-      ((Scheme.Hom.comp_appTop _ _).trans (Eq.trans ?_ ((congrArg Scheme.Hom.appTop
-        ((BigFppfOver.toScheme B S hS).map_comp _ _)).trans (Scheme.Hom.comp_appTop _ _)).symm))
-    have r₁ := (congrArg Scheme.Hom.appTop (toScheme_map_thickeningChartSiteHom B S hS hi₁ hi₂ φ
+    refine (BigFppfOver.toScheme B S hS).map_injective (AlgebraicGeometry.ext_of_isAffine ?_)
+    refine (congrArg AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map_comp _ _)).trans
+      ((AlgebraicGeometry.Scheme.Hom.comp_appTop _ _).trans (Eq.trans ?_ ((congrArg AlgebraicGeometry.Scheme.Hom.appTop
+        ((BigFppfOver.toScheme B S hS).map_comp _ _)).trans (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _)).symm))
+    have r₁ := (congrArg AlgebraicGeometry.Scheme.Hom.appTop (toScheme_map_thickeningChartSiteHom B S hS hi₁ hi₂ φ
       p₁ p₂ hbase₁ W)).trans (thickeningChartHom_appTop B S hS hi₁ hi₂ φ W)
-    have r₀ := (congrArg Scheme.Hom.appTop (toScheme_map_thickeningChartSiteHom B S hS hi₀ hi₂
+    have r₀ := (congrArg AlgebraicGeometry.Scheme.Hom.appTop (toScheme_map_thickeningChartSiteHom B S hS hi₀ hi₂
       φ₀ p₀ p₂ hbase₀
       ((smallBaseChange B S hS t htc.rep).obj W))).trans (thickeningChartHom_appTop B S hS hi₀ hi₂
         φ₀ ((smallBaseChange B S hS t htc.rep).obj W))
@@ -361,3 +363,4 @@ theorem comp_eq_of_thickeningChartSiteHom_of_precomp (g : T₁ ⟶ T₂)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

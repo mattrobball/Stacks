@@ -35,9 +35,10 @@ step is that the left Kan extension along the left adjoint `Rf̄_*⁺` is precom
 * [Stacks Project, Tag 0G4K](https://stacks.math.columbia.edu/tag/0G4K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -63,7 +64,7 @@ public def shriekLanIso :
     direct.lan (H := Type v) ⋙ ιY.lan ≅ ιX.lan ⋙ proPointsWhisker shriek :=
   Functor.lanCompIso (Type v) direct ιY ≪≫ Functor.lanIsoOfIso (Type v) γ ≪≫
     (Functor.lanCompIso (Type v) ιX directPlus).symm ≪≫
-    Functor.isoWhiskerLeft ιX.lan adj.lanIsoProPointsWhisker
+    Functor.isoWhiskerLeft ιX.lan (Adjunction.lanIsoProPointsWhisker adj)
 
 variable {jX : 𝒟 ⥤ 𝒞} (A : DeligneSystemValues jX) (ιU : 𝒞 ⥤ 𝒞') (jY : 𝒟p ⥤ 𝒞')
   (β : ιX ⋙ jY ≅ jX ⋙ ιU) (hlift : ∀ (K : 𝒞) (N : 𝒟p), RestrictionLifting (A.system K ⋙ ιX) jY N)
@@ -151,3 +152,4 @@ public lemma shriekHomEquiv_shriekProMap_comp {K' K : 𝒞} (k : K' ⟶ K) (L : 
 end CategoryTheory
 
 end
+end Stacks

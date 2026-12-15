@@ -117,9 +117,9 @@ abbrev ambientSchemeFunctor {S : Scheme.{u}} (X : Over S) : Over S ⥤ Scheme.{u
 
 /-- The base change of a scheme of finite presentation is of finite presentation. -/
 private theorem finitePresentation_ambient {S : Scheme.{u}} {X : Over S}
-    (hX : FinitePresentation X.hom) (T : Over S) :
-    FinitePresentation ((Over.pullback T.hom).obj X).hom :=
-  finitePresentation_overPullbackObj T.hom X hX
+    (hX : AlgebraicGeometry.FinitePresentation X.hom) (T : Over S) :
+    AlgebraicGeometry.FinitePresentation ((Over.pullback T.hom).obj X).hom :=
+  AlgebraicGeometry.finitePresentation_overPullbackObj T.hom X hX
 
 /-! ### Ideal sheaves of closed subschemes descend -/
 
@@ -132,12 +132,12 @@ private theorem ker_pullback_snd {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S
 /-- The closed subscheme cut out by the kernel of a closed immersion of finite presentation is
 of finite presentation. -/
 private theorem finitePresentation_ker_subschemeι {Y Z : Scheme.{u}} (f : Z ⟶ Y)
-    [IsClosedImmersion f] (hf : FinitePresentation f) :
-    FinitePresentation f.ker.subschemeι := by
+    [IsClosedImmersion f] (hf : AlgebraicGeometry.FinitePresentation f) :
+    AlgebraicGeometry.FinitePresentation f.ker.subschemeι := by
   have : LocallyOfFinitePresentation f := hf.1
   have : QuasiCompact f := hf.2.1
   have : QuasiSeparated f := hf.2.2
-  change FinitePresentation f.imageι
+  change AlgebraicGeometry.FinitePresentation f.imageι
   refine ⟨?_, ?_, ?_⟩
   · rw [← MorphismProperty.cancel_left_of_respectsIso
       (P := @LocallyOfFinitePresentation) f.toImage, f.toImage_imageι]
@@ -178,7 +178,7 @@ private theorem eventually_comap_le (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : Is
     [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
     (i : I) (J K : (D.obj i).IdealSheafData)
-    (hJ : FinitePresentation J.subschemeι) (hK : FinitePresentation K.subschemeι)
+    (hJ : AlgebraicGeometry.FinitePresentation J.subschemeι) (hK : AlgebraicGeometry.FinitePresentation K.subschemeι)
     (h : J.comap (c.π.app i) ≤ K.comap (c.π.app i)) :
     ∃ (j : I) (e : j ⟶ i), J.comap (D.map e) ≤ K.comap (D.map e) := by
   let X := Over.mk K.subschemeι
@@ -206,7 +206,7 @@ private theorem eventually_comap_eq (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : Is
     [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
     (i : I) (J K : (D.obj i).IdealSheafData)
-    (hJ : FinitePresentation J.subschemeι) (hK : FinitePresentation K.subschemeι)
+    (hJ : AlgebraicGeometry.FinitePresentation J.subschemeι) (hK : AlgebraicGeometry.FinitePresentation K.subschemeι)
     (h : J.comap (c.π.app i) = K.comap (c.π.app i)) :
     ∃ (j : I) (e : j ⟶ i), J.comap (D.map e) = K.comap (D.map e) := by
   obtain ⟨j, e, hj⟩ := eventually_comap_le D c hc i J K hJ hK h.le
@@ -225,9 +225,9 @@ theorem exists_closed_model (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     [EssentiallySmall.{u} I]
     [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    (K : c.pt.IdealSheafData) (hK : FinitePresentation K.subschemeι) :
+    (K : c.pt.IdealSheafData) (hK : AlgebraicGeometry.FinitePresentation K.subschemeι) :
     ∃ (i : I) (J : (D.obj i).IdealSheafData),
-      FinitePresentation J.subschemeι ∧ J.comap (c.π.app i) = K := by
+      AlgebraicGeometry.FinitePresentation J.subschemeι ∧ J.comap (c.π.app i) = K := by
   obtain ⟨i, Z, hZ, ⟨a⟩⟩ :=
     AlgebraicGeometry.LimitFPObjectDescent.exists_model_of_finitePresentation D c hc
       (Over.mk K.subschemeι) hK
@@ -265,8 +265,8 @@ theorem exists_closed_model (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     rw [← Over.w ((Over.pullback (D.map e)).map
       (Over.homMk Z.hom (Category.comp_id Z.hom) : Z ⟶ Over.mk (𝟙 (D.obj i))))]
     infer_instance
-  have hZ' : FinitePresentation ((Over.pullback (D.map e)).obj Z).hom :=
-    finitePresentation_overPullbackObj (D.map e) Z hZ
+  have hZ' : AlgebraicGeometry.FinitePresentation ((Over.pullback (D.map e)).obj Z).hom :=
+    AlgebraicGeometry.finitePresentation_overPullbackObj (D.map e) Z hZ
   exact ⟨j, ((Over.pullback (D.map e)).obj Z).hom.ker, finitePresentation_ker_subschemeι _ hZ',
     comap_ker_eq_of_iso ((Over.pullback (D.map e)).obj Z) (c.π.app j)
       (a ≪≫ AlgebraicGeometry.overPullbackObj_shiftIso D c e Z)⟩
@@ -294,7 +294,7 @@ private theorem rank_comap_iff {A T A' T' : Scheme.{u}}
 ambient scheme. -/
 private theorem finitePresentation_family_subschemeι {S : Scheme.{u}} {X T : Over S} {dd : ℕ}
     [LocallyOfFiniteType X.hom] (F : HilbertFamily X T dd) :
-    FinitePresentation F.ideal.subschemeι := by
+    AlgebraicGeometry.FinitePresentation F.ideal.subschemeι := by
   have hcomp : LocallyOfFinitePresentation
       (F.ideal.subschemeι ≫ ((Over.pullback T.hom).obj X).hom) :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
@@ -353,7 +353,7 @@ private theorem isFiniteLocallyFreeOfRank_of_comap_eq {X T T' : Over S} {d : ℕ
 presentation over `S` and let `D` be a cofiltered inverse system of affine schemes over `S` with
 limit cone `c`. Every degree-`d` family in `X` over the limit is the base change of a degree-`d`
 family in `X` over some stage. -/
-theorem exists_hilbertFamily_model (X : Over S) (d : ℕ) (hX : FinitePresentation X.hom)
+theorem exists_hilbertFamily_model (X : Over S) (d : ℕ) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     (D : I ⥤ Over S) (c : Cone D) (hc : IsLimit c) [∀ i, IsAffine (D.obj i).left]
     (F : HilbertFamily X c.pt d) :
     ∃ (i : I) (G : HilbertFamily X (D.obj i) d),
@@ -370,7 +370,7 @@ theorem exists_hilbertFamily_model (X : Over S) (d : ℕ) (hX : FinitePresentati
   have hp := finitePresentation_ambient hX (D.obj i)
   let Zi : Over (D.obj i).left :=
     Over.mk (J.subschemeι ≫ ((Over.pullback (D.obj i).hom).obj X).hom)
-  have hZi : FinitePresentation Zi.hom :=
+  have hZi : AlgebraicGeometry.FinitePresentation Zi.hom :=
     ⟨@locallyOfFinitePresentation_comp _ _ _ _ _ hJ.1 hp.1,
       @quasiCompact_comp _ _ _ _ _ hJ.2.1 hp.2.1,
       @quasiSeparated_comp _ _ _ _ _ hJ.2.2 hp.2.2⟩
@@ -402,8 +402,8 @@ Hilbert functor of points of `X` over `S` is limit preserving: it turns every co
 limit of affine `S`-schemes into a filtered colimit of sets. -/
 @[stacks 0B96]
 theorem isLimitPreserving_hilbertFunctorOfRank (X : Over S) (d : ℕ)
-    (hX : FinitePresentation X.hom) :
-    Scheme.IsLimitPreserving S (hilbertFunctorOfRank X d) := by
+    (hX : AlgebraicGeometry.FinitePresentation X.hom) :
+    AlgebraicGeometry.Scheme.IsLimitPreserving S (hilbertFunctorOfRank X d) := by
   intro I _ _ D hD
   classical
   have : LocallyOfFinitePresentation X.hom := hX.1

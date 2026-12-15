@@ -87,7 +87,7 @@ theorem discreteTopology_compl_preimage_of_dense {Y Z : Scheme.{u}} (i : Z ⟶ Y
     hcl.isNowhereDense_iff.mpr (by rw [interior_compl, hV.closure_eq, Set.compl_univ])
   have : DiscreteTopology (((V : Set Y)ᶜ) : Set Y) :=
     Stacks.LiftInvertible.discreteTopology_compl_of_topologicalKrullDim_le_one Y hdim V
-      (hcl.isNowhereDense_iff_forall_irreducibleComponents_not_subset.mp hnd)
+      ((Stacks.IsClosed.isNowhereDense_iff_forall_irreducibleComponents_not_subset hcl).mp hnd)
   rw [Scheme.Hom.coe_preimage, ← Set.preimage_compl]
   exact DiscreteTopology.preimage_of_continuous_injective _ i.continuous
     i.isClosedEmbedding.injective
@@ -127,7 +127,7 @@ theorem exists_isInvertible_modulePullback_iso_of_isClosedImmersion_restrict
   have : IsClosedImmersion (f.toImage ∣_ f.imageι ⁻¹ᵁ V) :=
     IsClosedImmersion.of_comp (f.toImage ∣_ f.imageι ⁻¹ᵁ V) (f.imageι ∣_ V)
   have : IsIso (f.toImage ∣_ f.imageι ⁻¹ᵁ V) := by
-    rw [IsClosedImmersion.isIso_iff_ker_eq_bot, ker_morphismRestrict_eq_comap,
+    rw [IsClosedImmersion.isIso_iff_ker_eq_bot, AlgebraicGeometry.ker_morphismRestrict_eq_comap,
       f.toImage.ker_eq_bot, Scheme.IdealSheafData.comap_bot]
   have := discreteTopology_compl_preimage_of_dense f.imageι hdim V hV
   obtain ⟨N, hN, ⟨isoN⟩⟩ :=

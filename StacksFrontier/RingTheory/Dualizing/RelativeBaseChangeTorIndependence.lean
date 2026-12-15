@@ -50,10 +50,11 @@ independent over `R`, and the diagonal `A` is flat over `R`; those are exactly t
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -261,3 +262,4 @@ end
 end Dualizing
 
 end
+end Stacks

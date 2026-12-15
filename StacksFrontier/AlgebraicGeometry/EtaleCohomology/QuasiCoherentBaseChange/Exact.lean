@@ -27,18 +27,20 @@ it is used for the scalar extension of a scheme over a field.
   pullback of a short exact sequence along a flat morphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry.QcohEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback
 
-variable {Z : Scheme.{u}}
+variable {Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- An open subscheme of an étale `Z`-scheme, as an étale `Z`-scheme. -/
 def openObj (T : Z.Etale) (V : T.left.Opens) : Z.Etale :=
@@ -55,7 +57,7 @@ theorem openHom_left (T : Z.Etale) (V : T.left.Opens) : (openHom T V).left = V.�
 theorem affineCover_mem (T : Z.Etale) :
     Sieve.ofArrows _ (fun V : T.left.affineOpens => openHom T V.val) ∈
       Z.smallEtaleTopology T := by
-  rw [Scheme.ofArrows_mem_smallEtaleTopology_iff]
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff]
   refine Set.eq_univ_of_forall fun x => ?_
   obtain ⟨V, hV, hx, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
     T.left.isBasis_affineOpens) (show x ∈ (⊤ : T.left.Opens) from trivial)
@@ -65,8 +67,8 @@ theorem affineCover_mem (T : Z.Etale) :
 étale `Z`-schemes. -/
 theorem isLocallySurjective_etaleMap {F G : Z.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
     (φ : F ⟶ G)
-    (hsurj : ∀ T : Z.Etale, IsAffine T.left →
-      Function.Surjective (((Scheme.Modules.pullback T.hom).map φ).app ⊤)) :
+    (hsurj : ∀ T : Z.Etale, AlgebraicGeometry.IsAffine T.left →
+      Function.Surjective (((AlgebraicGeometry.Scheme.Modules.pullback T.hom).map φ).app ⊤)) :
     Presheaf.IsLocallySurjective Z.smallEtaleTopology (etaleMap φ).hom where
   imageSieve_mem {T} y := by
     refine Z.smallEtaleTopology.superset_covering ?_ (affineCover_mem T)
@@ -80,12 +82,12 @@ theorem isLocallySurjective_etaleMap {F G : Z.Modules} [F.IsQuasicoherent] [G.Is
 theorem shortExact_etaleShortComplex (S : ShortComplex Z.Modules) [S.X₁.IsQuasicoherent]
     [S.X₂.IsQuasicoherent] [S.X₃.IsQuasicoherent]
     (hmono : ∀ T : Z.Etale,
-      Function.Injective (((Scheme.Modules.pullback T.hom).map S.f).app ⊤))
-    (hexact : ∀ (T : Z.Etale) (y : Γ((Scheme.Modules.pullback T.hom).obj S.X₂, ⊤)),
-      ((Scheme.Modules.pullback T.hom).map S.g).app ⊤ y = 0 →
-        ∃ x, ((Scheme.Modules.pullback T.hom).map S.f).app ⊤ x = y)
-    (hsurj : ∀ T : Z.Etale, IsAffine T.left →
-      Function.Surjective (((Scheme.Modules.pullback T.hom).map S.g).app ⊤)) :
+      Function.Injective (((AlgebraicGeometry.Scheme.Modules.pullback T.hom).map S.f).app ⊤))
+    (hexact : ∀ (T : Z.Etale) (y : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj S.X₂, ⊤)),
+      ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).map S.g).app ⊤ y = 0 →
+        ∃ x, ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).map S.f).app ⊤ x = y)
+    (hsurj : ∀ T : Z.Etale, AlgebraicGeometry.IsAffine T.left →
+      Function.Surjective (((AlgebraicGeometry.Scheme.Modules.pullback T.hom).map S.g).app ⊤)) :
     (etaleShortComplex S).ShortExact := by
   have hmonoT : ∀ T : Z.Etaleᵒᵖ, Mono ((etaleShortComplex S).f.hom.app T) := fun T =>
     (AddCommGrpCat.mono_iff_injective _).2 fun a b hab =>
@@ -113,29 +115,29 @@ theorem shortExact_etaleShortComplex (S : ShortComplex Z.Modules) [S.X₁.IsQuas
   exact { mono_f := hmono', epi_g := hepi, exact := ShortComplex.exact_of_f_is_kernel _ hlim }
 
 /-- The pullback along a flat morphism preserves short exact sequences. -/
-private theorem shortExact_map_pullback_of_flat {W : Scheme.{u}} (h : W ⟶ Z) [Flat h]
+private theorem shortExact_map_pullback_of_flat {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ Z) [AlgebraicGeometry.Flat h]
     {S : ShortComplex Z.Modules} (hS : S.ShortExact) :
-    (S.map (Scheme.Modules.pullback h)).ShortExact := by
+    (S.map (AlgebraicGeometry.Scheme.Modules.pullback h)).ShortExact := by
   have := preservesFiniteLimits_modulesPullback_of_flat h
   exact hS.map_of_exact _
 
 /-- Sections over an étale `Z`-scheme turn the pullback of a short exact sequence of
 quasi-coherent modules along a flat morphism into a left exact sequence, and into a short exact
 sequence when the source is affine. -/
-theorem sections_pullback_of_shortExact {W : Scheme.{u}} (h : W ⟶ Z) [Flat h]
+theorem sections_pullback_of_shortExact {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ Z) [AlgebraicGeometry.Flat h]
     (S : ShortComplex Z.Modules) [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent]
     [S.X₃.IsQuasicoherent] (hS : S.ShortExact) :
-    Function.Injective (((Scheme.Modules.pullback h).map S.f).app ⊤) ∧
-      (∀ y : Γ((Scheme.Modules.pullback h).obj S.X₂, ⊤),
-        ((Scheme.Modules.pullback h).map S.g).app ⊤ y = 0 →
-          ∃ x, ((Scheme.Modules.pullback h).map S.f).app ⊤ x = y) ∧
-      (IsAffine W → Function.Surjective (((Scheme.Modules.pullback h).map S.g).app ⊤)) := by
+    Function.Injective (((AlgebraicGeometry.Scheme.Modules.pullback h).map S.f).app ⊤) ∧
+      (∀ y : Γ((AlgebraicGeometry.Scheme.Modules.pullback h).obj S.X₂, ⊤),
+        ((AlgebraicGeometry.Scheme.Modules.pullback h).map S.g).app ⊤ y = 0 →
+          ∃ x, ((AlgebraicGeometry.Scheme.Modules.pullback h).map S.f).app ⊤ x = y) ∧
+      (AlgebraicGeometry.IsAffine W → Function.Surjective (((AlgebraicGeometry.Scheme.Modules.pullback h).map S.g).app ⊤)) := by
   have hS' := shortExact_map_pullback_of_flat h hS
   refine ⟨SheafOfModules.injective_of_mono_sections _ hS'.mono_f (op ⊤), 
     (SheafOfModules.exists_of_shortExact_sections hS' (op ⊤)), fun hW => ?_⟩
-  have : Epi ((Scheme.Modules.pullback h).map S.g) := hS'.epi_g
+  have : Epi ((AlgebraicGeometry.Scheme.Modules.pullback h).map S.g) := hS'.epi_g
   exact Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen W
-    ((Scheme.Modules.pullback h).map S.g) ⊤ (isAffineOpen_top W)
+    ((AlgebraicGeometry.Scheme.Modules.pullback h).map S.g) ⊤ (AlgebraicGeometry.isAffineOpen_top W)
 
 /-- **`ℱ ↦ ℱᵉ` carries short exact sequences of quasi-coherent modules to short exact
 sequences.** -/
@@ -147,7 +149,7 @@ theorem shortExact_etaleShortComplex_of_shortExact (S : ShortComplex Z.Modules)
 
 /-- **The pullback of a short exact sequence of quasi-coherent modules along a flat morphism
 `g : Y ⟶ Z` stays short exact after `ℱ ↦ ℱᵉ` on `Y_étale`.** -/
-theorem shortExact_etaleShortComplex_pullback {Y : Scheme.{u}} (g : Y ⟶ Z) [Flat g]
+theorem shortExact_etaleShortComplex_pullback {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) [AlgebraicGeometry.Flat g]
     (S : ShortComplex Z.Modules) [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent]
     [S.X₃.IsQuasicoherent] (hS : S.ShortExact) :
     (etaleShortComplex (pullbackShortComplex g S)).ShortExact := by
@@ -156,3 +158,4 @@ theorem shortExact_etaleShortComplex_pullback {Y : Scheme.{u}} (g : Y ⟶ Z) [Fl
 end AlgebraicGeometry.QcohEtale
 
 end
+end Stacks

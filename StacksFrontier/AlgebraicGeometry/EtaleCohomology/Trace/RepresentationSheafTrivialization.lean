@@ -32,18 +32,20 @@ has fundamental group mapping into `H` (its image is a stabilizer,
   the underlying abelian sheaf, with a finite constant value.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FundamentalGroup Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FundamentalGroup Stacks.GroupCohomology
 open scoped FintypeCatDiscrete
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Galois
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
 
 /-- **The Galois cover attached to an open normal subgroup.** For an open subgroup `H` of
 `π₁(X, x)` there is a finite étale cover `W` of `X` with a point `w` of its geometric fibre whose
@@ -56,8 +58,8 @@ theorem exists_finiteEtaleOver_transitive_stabilizer_le
         ∀ σ : EtaleFundamentalGroup X x, σ • w = w → σ ∈ H := by
   have := forall_finite_finiteEtaleFiberFunctor_obj x
   let G := EtaleFundamentalGroup X x
-  let Q0 := quotientContAction H
-  let Q : ContAction FintypeCat.{u} G := quotientContActionSwitch H
+  let Q0 := CategoryTheory.quotientContAction H
+  let Q : ContAction FintypeCat.{u} G := CategoryTheory.quotientContActionSwitch H
   let e := FintypeCat.uSwitchEquiv Q0.obj.V
   let q₀ : Q.obj.V := e.symm (⟦1⟧ : G ⧸ H.toSubgroup)
   let E := finiteEtaleEquivalenceOfIsGaloisCategory X x
@@ -83,7 +85,7 @@ theorem exists_finiteEtaleOver_transitive_stabilizer_le
     have : MulAction.IsPretransitive G Q0.obj.V := by
       let : MulAction G (G ⧸ H.toSubgroup) := MulAction.quotient G H.toSubgroup
       exact MulAction.isPretransitive_quotient G H.toSubgroup
-    exact pretransitive_uSwitch (A := Q0.obj)
+    exact CategoryTheory.pretransitive_uSwitch (A := Q0.obj)
   have hstabQ : ∀ σ : G, σ • q₀ = q₀ → σ ∈ H := by
     intro σ hσ
     have h0 : (FintypeCat.uSwitch.map (Q0.obj.ρ σ).asHom) q₀ = q₀ := hσ
@@ -104,7 +106,7 @@ end Galois
 
 section Transport
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (Λ : Type) [Ring Λ]
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (Λ : Type) [Ring Λ]
 
 /-- Moving a module along an equality of base points keeps the stabilizer condition. -/
 theorem rho_eqRec_eq_one_of_smul_eq {x x' : GeometricPoint X} (h : x = x') (W : FiniteEtaleOver X)
@@ -157,7 +159,7 @@ with continuous `π₁(X, x)`-action there is a surjective finite étale `π : Y
 subgroup acting trivially on `M`. -/
 theorem exists_finiteEtale_inverseImage_representationSheaf_iso_constant
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X.obj) (_ : IsFinite π) (_ : Etale π) (_ : Surjective π)
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ X.obj) (_ : AlgebraicGeometry.IsFinite π) (_ : AlgebraicGeometry.Etale π) (_ : AlgebraicGeometry.Surjective π)
       (E : ModuleCat.{u + 1} Λ) (_ : Finite E),
       Nonempty ((Stacks.EtaleCohomology.etaleModuleInverseImage.{u, 0} Λ π).obj
           ((representationSheaf B X x Λ).obj M) ≅
@@ -167,13 +169,13 @@ theorem exists_finiteEtale_inverseImage_representationSheaf_iso_constant
   obtain ⟨W, w, htrans, hstab⟩ := exists_finiteEtaleOver_transitive_stabilizer_le x ⟨Hs, hHo⟩
   have : ConnectedSpace W.left := connectedSpace_left_of_exists_smul_eq htrans
   have hf : finiteEtale W.hom := W.prop
-  have : IsFinite W.hom := hf.1
-  have : Etale W.hom := hf.2
+  have : AlgebraicGeometry.IsFinite W.hom := hf.1
+  have : AlgebraicGeometry.Etale W.hom := hf.2
   let t : GeometricPoint W.left := ⟨x.residueField, w.val⟩
   have ht : x = t.map W.hom := by
     change x = ⟨x.residueField, w.val ≫ W.hom⟩
     rw [w.property]
-  have : ConnectedSpace ((𝟭 Scheme).obj W.left) := inferInstanceAs (ConnectedSpace W.left)
+  have : ConnectedSpace ((𝟭 AlgebraicGeometry.Scheme).obj W.left) := inferInstanceAs (ConnectedSpace W.left)
   have : ConnectedSpace ((Functor.fromPUnit X.obj).obj W.right) :=
     inferInstanceAs (ConnectedSpace X.obj)
   let Yb : B.Scheme := ⟨W.left, contains_of_locallyOfFiniteType_of_quasiCompact B W.hom X.property⟩
@@ -209,3 +211,4 @@ end Trivialization
 end AlgebraicGeometry
 
 end
+end Stacks

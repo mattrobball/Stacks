@@ -71,15 +71,17 @@ unique up to isomorphism of topological rings. See the implementation notes of
 * [Stacks Project, Tag 0AIF](https://stacks.math.columbia.edu/tag/0AIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- **Condition (1) of Stacks 0AIC for a formal spectrum.** A weakly admissible topological
@@ -144,3 +146,4 @@ theorem isClassical_formalSpectrum (hA : TopologicalRing.IsAdmissible A)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -49,6 +49,7 @@ constant sheaves.
 * [Stacks Project, Tag 09C6](https://stacks.math.columbia.edu/tag/09C6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.RingedSite.moduleHasSheafify
   AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
@@ -57,19 +58,20 @@ attribute [local instance] AlgebraicGeometry.ProEtale.adicQuotientConstantTower_
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor
   Stacks.DerivedCategoryComparisons
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
   Sheaf.symmetricCategory Stacks.ModuleSheaf.derivedMonoidal
   CategoryTheory.Limits.comp_preservesFiniteLimits
   CategoryTheory.Limits.comp_preservesFiniteColimits
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
 
 /-- **The constant sheaves of the adic quotients, restricted to an object of `X_proét`.** The tower
 of functors `M ↦ \underline{M/IⁿM}` on the slice site `X_proét/V`, read over `\underline{Λ}|_V`,
@@ -77,14 +79,14 @@ is the tower `M ↦ \underline{M/IⁿM}` on `X_proét`, read over `\underline{Λ
 `V`: the constant sheaf commutes with restriction, and so does reading sheaves of `Λ`-modules
 over `\underline{Λ}`. -/
 def constantAdicQuotientFunctorTowerOverIso (V : X.ProEt) :
-    Stacks.ModuleSheaf.constantAdicQuotientFunctorTower ((Scheme.ProEt.topology X).over V) Λ I ⋙
+    Stacks.ModuleSheaf.constantAdicQuotientFunctorTower ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) Λ I ⋙
         (Functor.whiskeringRight _ _ _).obj
           (overCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ V).functor ≅
       adicQuotientConstantTower.{u, w} X Λ I ⋙
         (Functor.whiskeringRight _ _ _).obj (SheafOfModules.overFunctor.{max (u + 1) w}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
             (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O)) V) :=
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := ModuleCat.{max (u + 1) w} Λ
   let EV := (overCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ V).functor
   let O := SheafOfModules.overFunctor.{max (u + 1) w}
@@ -112,15 +114,15 @@ site `X_proét/V` between the derived reductions of `P|_V` and the constant comp
 `(K' ⊗_Λ^L \underline{Λ/Iⁿ})|_V`, read over `\underline{Λ}|_V`. -/
 theorem nonempty_reductionTower_iso_of_overPullback_iso
     (K : DerivedSheaves.{u, max (u + 1) w, w} X Λ)
-    {P : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
+    {P : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
     (eP : DerivedCategory.Q.obj P ≅ (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)
     (hP : KFlat (MonoidalCategory.curriedTensor
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P)
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P)
     (V : X.ProEt) (M : CochainComplex (ModuleCat.{max (u + 1) w} (AdicCompletion I Λ)) ℤ)
-    (φ : Stacks.ModuleSheaf.derivedReductionTower ((Scheme.ProEt.topology X).over V) Λ I
-        (DerivedCategory.Q.obj ((((Scheme.ProEt.topology X).overPullback
+    (φ : Stacks.ModuleSheaf.derivedReductionTower ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) Λ I
+        (DerivedCategory.Q.obj ((((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback
           (ModuleCat.{max (u + 1) w} Λ) V).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≅
-      Stacks.ModuleSheaf.constantAdicQuotientComplexTower ((Scheme.ProEt.topology X).over V) Λ I
+      Stacks.ModuleSheaf.constantAdicQuotientComplexTower ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) Λ I
         (((restrictToCoefficients.{max (u + 1) w, max (u + 1) w} Λ I).mapHomologicalComplex
           _).obj M) ⋙ DerivedCategory.Q) :
     Nonempty (adicQuotientConstantComplexTower.{u, w} X Λ I
@@ -130,7 +132,7 @@ theorem nonempty_reductionTower_iso_of_overPullback_iso
           ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K) ⋙
         (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).functor ⋙
           overRestrictionDerived.{u, max (u + 1) w, w} X Λ V) := by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := ModuleCat.{max (u + 1) w} Λ
   let N := ((restrictToCoefficients.{max (u + 1) w, max (u + 1) w} Λ I).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj M
@@ -140,7 +142,7 @@ theorem nonempty_reductionTower_iso_of_overPullback_iso
     ((Stacks.SheafOfModules.Tensor.ringSheaf
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O)) V
   let jV := J.overPullback A V
-  let : PreservesFiniteLimits O := SheafOfModules.preservesFiniteLimits_pushforward _
+  let : PreservesFiniteLimits O := Root.SheafOfModules.preservesFiniteLimits_pushforward _
   let : PreservesFiniteColimits O :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits.{u + 1, u,
       max (u + 1) w} V
@@ -163,7 +165,7 @@ theorem nonempty_reductionTower_iso_of_overPullback_iso
         (constantCoefficientModuleEquivOverIso.{u, max (u + 1) w, w} X Λ V) ≪≫
       mapDerivedCategoryCompIso jV EV.functor
   let r₃ := Stacks.ModuleSheaf.derivedReductionTowerOverPullbackIso J Λ V I hP
-  let r₆ := Functor.mapHomologicalComplexDiagramCompIso
+  let r₆ := CategoryTheory.Functor.mapHomologicalComplexDiagramCompIso
     (constantAdicQuotientFunctorTowerOverIso X Λ I V) N
   let TV := Stacks.ModuleSheaf.constantAdicQuotientComplexTower (J.over V) Λ I N
   let TX := adicQuotientConstantComplexTower.{u, w} X Λ I N
@@ -193,3 +195,4 @@ theorem nonempty_reductionTower_iso_of_overPullback_iso
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

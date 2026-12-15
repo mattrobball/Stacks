@@ -30,15 +30,17 @@ morphism `T ⟶ G(N - p, N)` (`AlgebraicGeometry.ProjectiveQuot.toGrassmannian`)
 * [Stacks Project, Tag 0DPA](https://stacks.math.columbia.edu/tag/0DPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
   (MonomialIndex MonomialIndex.natEquiv)
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable {n r : ℕ}
 
@@ -72,7 +74,7 @@ include hr in
 `⌊P(m)⌋₊ ≤ freeRank n r m`: on the fibre over `t` the sections map
 `Γ(ℙⁿ_{κ(t)}, 𝒪^{⊕ r}(m)) ⟶ Γ(ℙⁿ_{κ(t)}, 𝒬_t(m))` is onto, between spaces of dimensions
 `r · (m + n choose n)` and `P(m)`. -/
-theorem quotRank_le_freeRank {T : Scheme.{u}} {K : Subobject (freeModule n r T)}
+theorem quotRank_le_freeRank {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)}
     (hK : K ∈ hilbertFamilies n r P T) (t : T) :
     quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P) := by
   obtain ⟨hcoh, hval⟩ := hK.2 t
@@ -82,7 +84,7 @@ theorem quotRank_le_freeRank {T : Scheme.{u}} {K : Subobject (freeModule n r T)}
   have : Epi q := inferInstanceAs (Epi (baseChangeQuotientMap (T.fromSpecResidueField t) K))
   obtain ⟨-, -, hfin, hsurj, -⟩ := regularityIndex_spec n r P k (fibre t (quotient K)) q hval
   let m := regularityIndex.{u} n r P
-  let f := projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)
+  let f := projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)
   -- the dimension of the source
   have hsrc : Module.finrank k (cohomologyOverField k f
       (projectiveTwist n (freeModules k n r) (m : ℤ)) 0) = r * (m + n).choose n := by
@@ -114,9 +116,10 @@ include hr in
 /-- **`Quot^P` is empty over a nonempty scheme when `N < p`.** -/
 theorem hilbertFamilies_eq_empty_of_lt
     (h : freeRank.{u} n r (regularityIndex.{u} n r P) < quotRank.{u} n r P)
-    {T : Scheme.{u}} (t : T) : hilbertFamilies n r P T = ∅ :=
+    {T : AlgebraicGeometry.Scheme.{u}} (t : T) : hilbertFamilies n r P T = ∅ :=
   Set.eq_empty_of_forall_notMem fun _ hK => (quotRank_le_freeRank hr hK t).not_gt h
 
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

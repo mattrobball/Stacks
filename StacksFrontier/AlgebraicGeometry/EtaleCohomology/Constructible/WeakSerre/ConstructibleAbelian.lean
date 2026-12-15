@@ -83,14 +83,16 @@ does not have.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.hasSheafify_addCommGrp
   SmallEtale.hasSheafifyOver_addCommGrp
@@ -106,7 +108,7 @@ global instance, and on a goal at this coefficient universe instance search reac
 stuck rather than backtracking, so the statement is restated here at the universe in which Stacks
 093U (2) is available on this site. -/
 @[instance_reducible]
-public def SmallEtale.abelian_sheaf_addCommGrp (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public def SmallEtale.abelian_sheaf_addCommGrp (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     Abelian (Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{max (u + 1) w}) :=
   letI := SmallEtale.hasSheafify_addCommGrp.{w} B S hS
@@ -177,10 +179,10 @@ finite local constancy, which is a weak Serre condition by Stacks 093U (2). Henc
 of `ℱ₂` to each stratum is finite locally constant, which is constructibility of `ℱ₂`. -/
 @[sga "4 IX 2.6" "special case"]
 public theorem SmallEtale.isWeakSerreClass_isConstructibleAbelianSheaf :
-    (isConstructibleAbelianSheafProperty B X :
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (isConstructibleAbelianSheafProperty B X :
       ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property)
-        AddCommGrpCat.{max (u + 1) w})).IsWeakSerreClass := by
-  apply (ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
+        AddCommGrpCat.{max (u + 1) w}))) := by
+  apply (CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
   refine ⟨⟨0, isConstructibleAbelianSheaf_zero' B X⟩, ?_⟩
   intro S hS h₀ h₁ h₃ h₄
   change IsConstructibleAbelianSheaf B X (S.obj' 2)
@@ -189,14 +191,14 @@ public theorem SmallEtale.isWeakSerreClass_isConstructibleAbelianSheaf :
     (F := ![S.obj' 0, S.obj' 1, S.obj' 3, S.obj' 4])
     (fun j => by fin_cases j <;> assumption) V
   refine ⟨r, fun k => ?_⟩
-  have hWS : (Stacks.ConstantSheaf.isFiniteLocallyConstantAbelianSheaf
+  have hWS : (CategoryTheory.ObjectProperty.IsWeakSerreClass (Stacks.ConstantSheaf.isFiniteLocallyConstantAbelianSheaf
       (SmallEtale.topology B (r.piece k).obj (r.piece k).property) :
         ObjectProperty (Sheaf (SmallEtale.topology B (r.piece k).obj (r.piece k).property)
-          AddCommGrpCat.{max (u + 1) w})).IsWeakSerreClass :=
+          AddCommGrpCat.{max (u + 1) w}))) :=
     SmallEtale.isWeakSerreClass_isFiniteLocallyConstantAbelianSheaf B
       (r.piece k).obj (r.piece k).property
-  exact (Stacks.ConstantSheaf.isFiniteLocallyConstantAbelianSheaf
-      (SmallEtale.topology B (r.piece k).obj (r.piece k).property)).prop_obj₂_of_exact
+  exact (CategoryTheory.ObjectProperty.prop_obj₂_of_exact (Stacks.ConstantSheaf.isFiniteLocallyConstantAbelianSheaf
+      (SmallEtale.topology B (r.piece k).obj (r.piece k).property)))
     ((((smallEtaleBaseChange B (r.inclusion k)).sheafPullback AddCommGrpCat.{max (u + 1) w}
       (SmallEtale.topology B X.obj X.property)
       (SmallEtale.topology B (r.piece k).obj
@@ -228,12 +230,13 @@ public theorem isSerreClass_isConstructibleAbelianSheaf_of_isClosedUnderSubobjec
     (isConstructibleAbelianSheafProperty B X :
       ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property)
         AddCommGrpCat.{max (u + 1) w})).IsSerreClass :=
-  have : (isConstructibleAbelianSheafProperty B X :
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass (isConstructibleAbelianSheafProperty B X :
       ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property)
-        AddCommGrpCat.{max (u + 1) w})).IsWeakSerreClass :=
+        AddCommGrpCat.{max (u + 1) w}))) :=
     SmallEtale.isWeakSerreClass_isConstructibleAbelianSheaf B X
   isSerreClass_isConstructibleAbelianSheaf_of_isClosedUnderSubobjects B X
 
 end AlgebraicGeometry
 
 end
+end Stacks

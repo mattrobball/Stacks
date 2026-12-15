@@ -42,15 +42,17 @@ affine charts, and the direct image of the structure sheaf of `X` is quasi-coher
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The pushout square of rings of a base change of affine charts -/
@@ -61,19 +63,19 @@ morphism is a pushout.** This holds for a morphism `k : V ⟶ U` of affine étal
 theorem isPushout_appTop_smallBaseChange_map (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (haff : IsAffineHom B S hS f.hom)
     {V U : SmallEtale B S hS Y.obj} (k : V ⟶ U)
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     IsPushout ((BigFppfOver.toScheme B S hS).map (hf.snd U.obj.hom)).appTop
       ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS Y.obj).map k)).appTop
       ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS X.obj).map ((smallBaseChange B S hS f hf).map k))).appTop
       ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).appTop := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback U.obj.hom)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback U.obj.hom)) :=
     isAffine_smallBaseChange_obj B S hS f hf haff U hU
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback V.obj.hom)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback V.obj.hom)) :=
     isAffine_smallBaseChange_obj B S hS f hf haff V hV
-  exact isPushout_appTop_of_isPullback (isPullback_smallBaseChange_map B S hS f hf k)
+  exact AlgebraicGeometry.isPushout_appTop_of_isPullback (isPullback_smallBaseChange_map B S hS f hf k)
 
 /-! ### The two spellings of the base change comparison -/
 
@@ -135,10 +137,11 @@ theorem isCartesianOnAffineCharts_pushforwardStructureModule (f : X ⟶ Y)
 quasi-coherent.** -/
 theorem isQuasicoherentOnSite_pushforwardStructureModule (f : X ⟶ Y)
     (haff : IsAffineHom B S hS f.hom) :
-    (pushforwardStructureModule B S hS f).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (pushforwardStructureModule B S hS f)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_pushforwardStructureModule B S hS f haff)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,7 +53,7 @@ private theorem exists_isClosedImmersion_isFinite_range_eq_compl_range {k : Type
     ∃ (Z : Scheme.{u}) (i : Z ⟶ Y), IsClosedImmersion i ∧ IsFinite (i ≫ π) ∧
       Set.range t.base = (Set.range i.base)ᶜ := by
   obtain ⟨Z, i, hi, hfin, hrange⟩ :=
-    exists_isClosedImmersion_isFinite_range_eq_compl k π hdim t.opensRange
+    AlgebraicGeometry.exists_isClosedImmersion_isFinite_range_eq_compl k π hdim t.opensRange
       (by rw [Scheme.Hom.coe_opensRange]; exact ht)
   exact ⟨Z, i, hi, hfin, by rw [hrange, compl_compl, Scheme.Hom.coe_opensRange]⟩
 

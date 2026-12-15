@@ -51,13 +51,15 @@ the cell presentation behind the dévissage tests compactness.
 * [Stacks Project, Tag 08RX](https://stacks.math.columbia.edu/tag/08RX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [SmallCategory C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -87,44 +89,44 @@ lemma regularHomAddEquiv_symm_comp (A : Type u) [Ring A] {N N' : ModuleCat.{u} A
 evaluation at a tautological section**: `freeYonedaEquiv m` is the value of `m` over `X` at the
 section corresponding to the identity. -/
 lemma freeYonedaEquiv_eq_app {X : C} {M : PresheafOfModules.{u} R}
-    (m : (free R).obj (yoneda.obj X) ⟶ M) :
-    freeYonedaEquiv m =
-      m.app (op X) (freeYonedaEquiv (𝟙 ((free R).obj (yoneda.obj X)))) := by
+    (m : (_root_.PresheafOfModules.free R).obj (yoneda.obj X) ⟶ M) :
+    _root_.PresheafOfModules.freeYonedaEquiv m =
+      m.app (op X) (_root_.PresheafOfModules.freeYonedaEquiv (𝟙 ((_root_.PresheafOfModules.free R).obj (yoneda.obj X)))) := by
   conv_lhs => rw [← Category.id_comp m]
-  rw [freeYonedaEquiv_comp]
+  rw [_root_.PresheafOfModules.freeYonedaEquiv_comp]
 
 /-- The corepresentation bijection is additive: it is the evaluation of a morphism at a fixed
 section, and morphisms of presheaves of modules add on sections. -/
 lemma freeYonedaEquiv_add {X : C} {M : PresheafOfModules.{u} R}
-    (m m' : (free R).obj (yoneda.obj X) ⟶ M) :
-    freeYonedaEquiv (m + m') = freeYonedaEquiv m + freeYonedaEquiv m' := by
+    (m m' : (_root_.PresheafOfModules.free R).obj (yoneda.obj X) ⟶ M) :
+    _root_.PresheafOfModules.freeYonedaEquiv (m + m') = _root_.PresheafOfModules.freeYonedaEquiv m + _root_.PresheafOfModules.freeYonedaEquiv m' := by
   rw [freeYonedaEquiv_eq_app, freeYonedaEquiv_eq_app m, freeYonedaEquiv_eq_app m']
   simp
 
 /-- **`PresheafOfModules.freeYonedaEquiv` as an additive equivalence onto the morphisms out of the
 regular module of the ring of sections over `X`.** -/
 def freeYonedaRegularHomAddEquiv (X : C) (M : PresheafOfModules.{u} R) :
-    ((free R).obj (yoneda.obj X) ⟶ M) ≃+
+    ((_root_.PresheafOfModules.free R).obj (yoneda.obj X) ⟶ M) ≃+
       (ModuleCat.of (R.obj (op X)) (R.obj (op X)) ⟶ M.obj (op X)) :=
-  (AddEquiv.mk' freeYonedaEquiv freeYonedaEquiv_add).trans
+  (AddEquiv.mk' _root_.PresheafOfModules.freeYonedaEquiv freeYonedaEquiv_add).trans
     (regularHomAddEquiv (R.obj (op X)) (M.obj (op X))).symm
 
 /-- `freeYonedaRegularHomAddEquiv X M m` is the map `a ↦ a • freeYonedaEquiv m` out of the
 regular module. -/
 lemma freeYonedaRegularHomAddEquiv_apply (X : C) (M : PresheafOfModules.{u} R)
-    (m : (free R).obj (yoneda.obj X) ⟶ M) :
+    (m : (_root_.PresheafOfModules.free R).obj (yoneda.obj X) ⟶ M) :
     freeYonedaRegularHomAddEquiv X M m =
-      (regularHomAddEquiv (R.obj (op X)) (M.obj (op X))).symm (freeYonedaEquiv m) :=
+      (regularHomAddEquiv (R.obj (op X)) (M.obj (op X))).symm (_root_.PresheafOfModules.freeYonedaEquiv m) :=
   rfl
 
 /-- `freeYonedaRegularHomAddEquiv` is natural in the presheaf of modules: composing with `φ`
 corresponds to composing with the component `φ.app (op X)`. -/
 lemma freeYonedaRegularHomAddEquiv_comp (X : C) {M N : PresheafOfModules.{u} R}
-    (m : (free R).obj (yoneda.obj X) ⟶ M) (φ : M ⟶ N) :
+    (m : (_root_.PresheafOfModules.free R).obj (yoneda.obj X) ⟶ M) (φ : M ⟶ N) :
     freeYonedaRegularHomAddEquiv X N (m ≫ φ) =
       freeYonedaRegularHomAddEquiv X M m ≫ φ.app (op X) := by
   rw [freeYonedaRegularHomAddEquiv_apply, freeYonedaRegularHomAddEquiv_apply,
-    regularHomAddEquiv_symm_comp, freeYonedaEquiv_comp]
+    regularHomAddEquiv_symm_comp, _root_.PresheafOfModules.freeYonedaEquiv_comp]
 
 /-- **The free presheaf of modules on a representable is a compact object.** Morphisms out of
 `(free R).obj (yoneda.obj X)` are morphisms out of the regular module of `R(X)` into the sections
@@ -133,30 +135,31 @@ of the sections; so the compactness map of `(free R).obj (yoneda.obj X)` against
 compactness map of the regular module against the family of sections over `X`, read through the
 corepresentation bijections, and the regular module is compact. -/
 theorem isCompactObject_freeYoneda (X : C) :
-    IsCompactObject.{u} ((free R).obj (yoneda.obj X)) := by
+    CategoryTheory.IsCompactObject.{u} ((_root_.PresheafOfModules.free R).obj (yoneda.obj X)) := by
   classical
   constructor
   intro I _ E _
-  change Function.Bijective (cofanMap ((free R).obj (yoneda.obj X)) (Limits.Sigma.ι E))
+  change Function.Bijective (CategoryTheory.cofanMap ((_root_.PresheafOfModules.free R).obj (yoneda.obj X)) (Limits.Sigma.ι E))
   have hc : IsColimit (Cofan.mk ((∐ E).obj (op X))
       (fun i ↦ (Limits.Sigma.ι E i).app (op X))) :=
-    isColimitMapCoconeCofanMkEquiv (evaluation R (op X)) E (Limits.Sigma.ι E)
+    isColimitMapCoconeCofanMkEquiv (_root_.PresheafOfModules.evaluation R (op X)) E (Limits.Sigma.ι E)
       (isColimitOfPreserves _ (coproductIsCoproduct E))
   have hEq : ((freeYonedaRegularHomAddEquiv (R := R) X (∐ E)).toAddMonoidHom.comp
-        (cofanMap ((free R).obj (yoneda.obj X)) (Limits.Sigma.ι E))) =
-      (cofanMap (ModuleCat.of (R.obj (op X)) (R.obj (op X)))
+        (CategoryTheory.cofanMap ((_root_.PresheafOfModules.free R).obj (yoneda.obj X)) (Limits.Sigma.ι E))) =
+      (CategoryTheory.cofanMap (ModuleCat.of (R.obj (op X)) (R.obj (op X)))
           fun i ↦ (Limits.Sigma.ι E i).app (op X)).comp
         (DirectSum.map fun i ↦
           (freeYonedaRegularHomAddEquiv (R := R) X (E i)).toAddMonoidHom) := by
     refine DirectSum.addHom_ext fun i y ↦ ?_
-    simp only [AddMonoidHom.coe_comp, Function.comp_apply, cofanMap_of, DirectSum.map_of,
+    simp only [AddMonoidHom.coe_comp, Function.comp_apply, CategoryTheory.cofanMap_of, DirectSum.map_of,
       AddEquiv.coe_toAddMonoidHom]
     exact freeYonedaRegularHomAddEquiv_comp X y (Limits.Sigma.ι E i)
   refine ((freeYonedaRegularHomAddEquiv X (∐ E)).bijective.of_comp_iff' _).mp ?_
   rw [← AddEquiv.coe_toAddMonoidHom, ← AddMonoidHom.coe_comp, hEq, AddMonoidHom.coe_comp]
-  exact (bijective_cofanMap _ StacksDraft.Perfect.isCompactObject_regularModule _ hc).comp
-    (bijective_directSumMap _ fun i ↦ (freeYonedaRegularHomAddEquiv X (E i)).bijective)
+  exact (CategoryTheory.bijective_cofanMap _ StacksDraft.Perfect.isCompactObject_regularModule _ hc).comp
+    (CategoryTheory.bijective_directSumMap _ fun i ↦ (freeYonedaRegularHomAddEquiv X (E i)).bijective)
 
 end PresheafOfModules
 
 end
+end Stacks

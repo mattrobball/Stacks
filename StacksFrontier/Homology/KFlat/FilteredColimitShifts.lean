@@ -21,6 +21,7 @@ public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -66,7 +67,7 @@ homotopy category and the localization, which is the bulk of the private
 * [The Stacks Project, Tag 09PB](https://stacks.math.columbia.edu/tag/09PB)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open ZeroObject
 
 attribute [local instance] HasDerivedCategory.standard
@@ -74,6 +75,7 @@ attribute [local instance] HasDerivedCategory.standard
 open Stacks.HomologyColimit
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 universe u v w
 
@@ -212,7 +214,7 @@ structure HasExactCoproducts.{t₁, u₁, v₁}
 variable (A : Type u) [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
 omit [HasDerivedCategory A] in
-open _root_.HomotopyCategoryCoproduct in
+open _root_.Stacks.HomotopyCategoryCoproduct in
 private theorem homotopyCategory_termwiseDirectSum_isColimit
     (J : Type t) (K : J → CochainComplex A ℤ)
     [HasCoproductsOfShape J A] [HasCoproduct K] :
@@ -228,7 +230,7 @@ private theorem homotopyCategory_hasCoproductsOfShape
   constructor
   intro F
   have hco : HasCoproduct (fun j => F.obj ⟨j⟩) :=
-    ⟨⟨_, _root_.HomotopyCategoryCoproduct.cleanColimit A (fun j => (F.obj ⟨j⟩).as)⟩⟩
+    ⟨⟨_, HomotopyCategoryCoproduct.cleanColimit A (fun j => (F.obj ⟨j⟩).as)⟩⟩
   exact hasColimit_of_iso (F := Discrete.functor (fun j => F.obj ⟨j⟩))
     (Discrete.natIso (fun ⟨j⟩ => Iso.refl _))
 
@@ -268,7 +270,7 @@ private theorem homotopyCategory_homologyFunctor_preservesCoproducts
         HomotopyCategory.homologyFunctor A (ComplexShape.up ℤ) n) :=
     preservesColimitsOfShape_of_natIso
       (HomotopyCategory.homologyFunctorFactors A (ComplexShape.up ℤ) n).symm
-  exact _root_.preservesColimitsOfShape_discrete_of_essSurj_comp
+  exact preservesColimitsOfShape_discrete_of_essSurj_comp
     (HomotopyCategory.quotient A (ComplexShape.up ℤ))
     (HomotopyCategory.homologyFunctor A (ComplexShape.up ℤ) n) J
 
@@ -446,8 +448,8 @@ private theorem functorPi_lift_isEquivalence {J : Type t} {C : J → Type*} {D :
       G'.map (φ.map Q invQ)
         = fac.hom.app X ≫ φ.map Lpi hinv ≫ fac.inv.app Y := by
     intro X Y φ
-    rw [_root_.leftFraction_map_comp_functor Q G' φ invQ invQG']
-    exact _root_.leftFraction_map_iso_transport Lpi (Q ⋙ G') fac.symm φ hinv invQG'
+    rw [leftFraction_map_comp_functor Q G' φ invQ invQG']
+    exact leftFraction_map_iso_transport Lpi (Q ⋙ G') fac.symm φ hinv invQG'
   have : G'.Faithful := by
     refine ⟨fun {a b} f₁ f₂ hf => ?_⟩
     set X := Q.objPreimage a with hX
@@ -569,12 +571,12 @@ private noncomputable def adj : colimitFunctor L W J ⊣ Functor.const (Discrete
 
 private noncomputable def isColimitMapCocone (F : Discrete J ⥤ C) :
     IsColimit (L.mapCocone (colimit.cocone F)) :=
-  (_root_.ColimAux.isColimitCoconeOfAdj (adj L W J) (F ⋙ L)).ofIsoColimit
+  (ColimAux.isColimitCoconeOfAdj (adj L W J) (F ⋙ L)).ofIsoColimit
     (Cocone.ext ((compColimitFunctorIso L W J).app F) (fun j => by
       have hunit := Adjunction.localization_unit_app colimConstAdj
         ((Functor.whiskeringRight (Discrete J) C D).obj L) (W.functorCategory (Discrete J)) L W
         (colimitFunctor L W J) (Functor.const (Discrete J)) F
-      dsimp [_root_.ColimAux.coconeOfAdj, adj]
+      dsimp [ColimAux.coconeOfAdj, adj]
       erw [hunit]
       simp only [Functor.comp_obj, Functor.const_obj_obj, NatTrans.comp_app, Functor.const_map_app,
         CatCommSq.iso, Iso.symm_hom, Functor.whiskeringRight_obj_obj]
@@ -710,7 +712,7 @@ end Telescope
 
 namespace Resolution
 
-open CochainComplex CochainComplex.HomComplex HomologicalComplex
+open CochainComplex _root_.CochainComplex CochainComplex.HomComplex _root_.HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
 variable {R : Type u} [Ring R] [Small.{v} R]
@@ -767,7 +769,7 @@ private noncomputable def cochainDesc {I : Type v}
     {Y : CochainComplex (ModuleCat.{v} R) ℤ} {n : ℤ}
     (H : ∀ i, Cochain (K i) Y n) : Cochain (∐ K) Y n :=
   Cochain.mk fun p q hpq =>
-    (_root_.HomotopyCategoryCoproduct.cdeg _ K p).desc
+    (HomotopyCategoryCoproduct.cdeg _ K p).desc
       { pt := Y.X q, ι := Discrete.natTrans fun ⟨i⟩ => (H i).v p q hpq }
 
 omit [Small.{v} R] in
@@ -779,7 +781,7 @@ omit [Small.{v} R] in
   apply Cochain.ext
   intro p q hpq
   simpa [cochainDesc, Cochain.comp_v _ _ _ p p q (add_zero p) hpq] using
-    (_root_.HomotopyCategoryCoproduct.cdeg _ K p).fac
+    (HomotopyCategoryCoproduct.cdeg _ K p).fac
       { pt := Y.X q, ι := Discrete.natTrans fun ⟨i⟩ => (H i).v p q hpq } ⟨i⟩
 
 omit [Small.{v} R] in
@@ -791,7 +793,7 @@ private lemma cochain_ext {I : Type v}
       (Cochain.ofHom (Sigma.ι K i)).comp b (zero_add n)) : a = b := by
   apply Cochain.ext
   intro p q hpq
-  apply (_root_.HomotopyCategoryCoproduct.cdeg _ K p).hom_ext
+  apply (HomotopyCategoryCoproduct.cdeg _ K p).hom_ext
   rintro ⟨i⟩
   simpa [Cochain.comp_v _ _ _ p p q (add_zero p) hpq] using
     Cochain.congr_v (h i) p q hpq
@@ -858,11 +860,11 @@ private theorem moduleCat_exactColimits_nat (R : Type u) [Ring R] :
 attribute [local instance] moduleCat_exactColimits_nat
 
 private theorem moduleCat_forget_preservesColimits_nat (R : Type u) [Ring R] :
-    Limits.PreservesColimitsOfShape ℕ (forget (ModuleCat.{v} R)) := by
-  have : Limits.PreservesFilteredColimitsOfSize.{0, 0} (forget AddCommGrpCat.{v}) :=
+    Limits.PreservesColimitsOfShape ℕ (CategoryTheory.forget (ModuleCat.{v} R)) := by
+  have : Limits.PreservesFilteredColimitsOfSize.{0, 0} (CategoryTheory.forget AddCommGrpCat.{v}) :=
     Limits.preservesFilteredColimitsOfSize_of_univLE.{v, v, 0, 0} _
   exact inferInstanceAs (PreservesColimitsOfShape ℕ
-    (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v} ⋙ forget AddCommGrpCat.{v}))
+    (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v} ⋙ CategoryTheory.forget AddCommGrpCat.{v}))
 
 attribute [local instance] moduleCat_forget_preservesColimits_nat
 
@@ -1256,9 +1258,10 @@ end
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex.KFlat.CoproductBridge
+open scoped _root_.CochainComplex
 
 /-- A Grothendieck abelian category has exact coproducts indexed by the types of its Grothendieck
 universe: the coproducts exist, each coproduct functor preserves finite colimits because it is a
@@ -1277,3 +1280,4 @@ theorem preservesCoproducts_Q_of_grothendieck.{t, z, u, v} {A : Type u} [Categor
 end CochainComplex.KFlat.CoproductBridge
 
 end
+end Stacks

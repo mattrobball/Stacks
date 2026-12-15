@@ -64,13 +64,15 @@ consumes.
 * [Stacks Project, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 /-! ### The end of the step: joining the new effective open to the old one -/
 
@@ -81,8 +83,8 @@ open over which the datum is effective and which is not contained in `U₀`.** T
 joined: effectivity is stable under suprema by
 `AlgebraicGeometry.DescentDatum.isEtaleEffective_baseDatum_iSup`, and the point lies in the join
 but not in `U₀`. -/
-theorem exists_isEtaleEffective_baseDatum_not_le_of_mem {S X : Scheme.{u}} {f : X ⟶ S}
-    [Surjective f] [IsIntegralHom f] (D : DescentDatum f) [Etale D.over.hom] {U₀ W : S.Opens}
+theorem exists_isEtaleEffective_baseDatum_not_le_of_mem {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom] {U₀ W : S.Opens}
     (h₀ : (D.baseDatum U₀).IsEtaleEffective) (hW : (D.baseDatum W).IsEtaleEffective) {ξ : S}
     (hξW : ξ ∈ W) (hξU₀ : ξ ∉ U₀) :
     ∃ U : S.Opens, (D.baseDatum U).IsEtaleEffective ∧ ¬ U ≤ U₀ := by
@@ -103,12 +105,12 @@ Noetherian sober space, so `Topology.exists_isOpen_isIrreducible_genericPoint` c
 open set to an irreducible piece with a generic point `ξ`; the affine opens being a basis, that
 open set contains an affine open still containing `ξ`, and the piece cut out by the smaller open
 is still irreducible with the same generic point. -/
-theorem exists_isAffineOpen_isIrreducible_subset_closure_of_ne_top (T : Scheme.{u})
-    [IsNoetherian T] {U₀ : T.Opens} (hU₀ : U₀ ≠ ⊤) :
-    ∃ (W : T.Opens) (ξ : T), IsAffineOpen W ∧ ξ ∈ W ∧ ξ ∉ U₀ ∧
+theorem exists_isAffineOpen_isIrreducible_subset_closure_of_ne_top (T : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian T] {U₀ : T.Opens} (hU₀ : U₀ ≠ ⊤) :
+    ∃ (W : T.Opens) (ξ : T), AlgebraicGeometry.IsAffineOpen W ∧ ξ ∈ W ∧ ξ ∉ U₀ ∧
       IsIrreducible ((W : Set T) ∩ (U₀ : Set T)ᶜ) ∧
         (W : Set T) ∩ (U₀ : Set T)ᶜ ⊆ closure {ξ} := by
-  have _ : NoetherianSpace (T : Type u) := IsNoetherian.noetherianSpace
+  have _ : NoetherianSpace (T : Type u) := AlgebraicGeometry.IsNoetherian.noetherianSpace
   have hUne : (U₀ : Set T) ≠ Set.univ := fun h ↦ hU₀ (Opens.ext (by rw [h, Opens.coe_top]))
   have hne : (Set.univ ∩ (U₀ : Set T)ᶜ).Nonempty := by
     rw [Set.univ_inter]
@@ -137,22 +139,22 @@ affine chart `W` at a generic point `ξ` of the complement, and
 `AlgebraicGeometry.DescentDatum.exists_isEtaleEffective_baseDatum_not_le_of_mem` joins the open
 it returns to `U₀`. -/
 theorem exists_isEtaleEffective_baseDatum_not_le_of_affineChart
-    (Hchart : ∀ (T Y : Scheme.{u}) (g : Y ⟶ T), IsAffine T → IsNoetherian T → IsFinite g →
-      Surjective g → ∀ (D : DescentDatum g) (_ : Etale D.over.hom), QuasiCompact D.over.hom →
-        IsSeparated D.over.hom → ∀ (U₀ W : T.Opens) (ξ : T),
-          (D.baseDatum U₀).IsEtaleEffective → IsAffineOpen W → ξ ∈ W → ξ ∉ U₀ →
+    (Hchart : ∀ (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T), AlgebraicGeometry.IsAffine T → AlgebraicGeometry.IsNoetherian T → AlgebraicGeometry.IsFinite g →
+      AlgebraicGeometry.Surjective g → ∀ (D : DescentDatum g) (_ : AlgebraicGeometry.Etale D.over.hom), AlgebraicGeometry.QuasiCompact D.over.hom →
+        AlgebraicGeometry.IsSeparated D.over.hom → ∀ (U₀ W : T.Opens) (ξ : T),
+          (D.baseDatum U₀).IsEtaleEffective → AlgebraicGeometry.IsAffineOpen W → ξ ∈ W → ξ ∉ U₀ →
             IsIrreducible ((W : Set T) ∩ (U₀ : Set T)ᶜ) →
               (W : Set T) ∩ (U₀ : Set T)ᶜ ⊆ closure {ξ} →
                 ∃ V : T.Opens, ξ ∈ V ∧ (D.baseDatum V).IsEtaleEffective)
-    (T Y : Scheme.{u}) (g : Y ⟶ T) (hT : IsAffine T) (hTN : IsNoetherian T) (hg : IsFinite g)
-    (hgs : Surjective g) (D : DescentDatum g) (hD : Etale D.over.hom)
-    (hqc : QuasiCompact D.over.hom) (hsep : IsSeparated D.over.hom) (U₀ : T.Opens)
+    (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T) (hT : AlgebraicGeometry.IsAffine T) (hTN : AlgebraicGeometry.IsNoetherian T) (hg : AlgebraicGeometry.IsFinite g)
+    (hgs : AlgebraicGeometry.Surjective g) (D : DescentDatum g) (hD : AlgebraicGeometry.Etale D.over.hom)
+    (hqc : AlgebraicGeometry.QuasiCompact D.over.hom) (hsep : AlgebraicGeometry.IsSeparated D.over.hom) (U₀ : T.Opens)
     (heff : (D.baseDatum U₀).IsEtaleEffective) (hne : U₀ ≠ ⊤) :
     ∃ U : T.Opens, (D.baseDatum U).IsEtaleEffective ∧ ¬ U ≤ U₀ := by
   have := hD
   have := hg
   have := hgs
-  have hgi : IsIntegralHom g := inferInstance
+  have hgi : AlgebraicGeometry.IsIntegralHom g := inferInstance
   obtain ⟨W, ξ, hWaff, hξW, hξU₀, hirr, hclos⟩ :=
     exists_isAffineOpen_isIrreducible_subset_closure_of_ne_top T hne
   obtain ⟨V, hξV, hV⟩ :=
@@ -162,3 +164,4 @@ theorem exists_isEtaleEffective_baseDatum_not_le_of_affineChart
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,19 +40,21 @@ product of `𝒱₀ ⟶ Y₀` and `Y' ⟶ Y₀`, again by pasting (`r × r` is a
 a base change of `Y' ⟶ Y₀`), so it is represented by `Y' ×_{Y₀} V₀` (Stacks 04SD).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Properness of morphisms of algebraic spaces over `S` is invariant under isomorphism of
 arrows: if `f ≫ b = a ≫ f'` with `a` and `b` isomorphisms, `f` is proper exactly when `f'` is. -/
-theorem _root_.AlgebraicGeometry.Space.isProper_iff_of_comm_iso
+theorem _root_.Stacks.AlgebraicGeometry.Space.isProper_iff_of_comm_iso
     {F G F' G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hF' : IsAlgebraicSpace B S hS F') (hG' : IsAlgebraicSpace B S hS G')
@@ -72,7 +74,7 @@ theorem _root_.AlgebraicGeometry.Space.isProper_iff_of_comm_iso
 
 section Comparison
 
-variable {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵}
 
 /-- **Two 2-fibre products of one cospan induce isomorphic first projections.** If `P₁` and `P₂`
@@ -81,29 +83,29 @@ factor represented by `F`, the morphisms `T₁ ⟶ F` and `T₂ ⟶ F` induced b
 differ by an isomorphism `T₁ ≅ T₂`: the comparison 1-morphisms supplied by terminality compose to
 1-morphisms 2-isomorphic to identities, and Stacks 04SW is defined on 2-isomorphism classes. -/
 theorem exists_iso_comp_representingMap_fst_of_isTwoFibreProduct
-    {P₁ P₂ : Bicategory.TwoCommSq f g}
-    (h₁ : Bicategory.IsTwoFibreProduct P₁) (h₂ : Bicategory.IsTwoFibreProduct P₂)
+    {P₁ P₂ : CategoryTheory.Bicategory.TwoCommSq f g}
+    (h₁ : CategoryTheory.Bicategory.IsTwoFibreProduct P₁) (h₂ : CategoryTheory.Bicategory.IsTwoFibreProduct P₂)
     (T₁ T₂ F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (e₁ : StacksRepresentableCFG.EquivalenceOver P₁.pt.val.p
-      (presheafOfCategories (T₁ ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T₁ ⋙ typeToCat)).p)
     (e₂ : StacksRepresentableCFG.EquivalenceOver P₂.pt.val.p
-      (presheafOfCategories (T₂ ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T₂ ⋙ typeToCat)).p)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     ∃ i : T₁ ≅ T₂, i.hom ≫ representingMap B S hS P₂.pt 𝒳 T₂ F e₂ eF P₂.fst =
       representingMap B S hS P₁.pt 𝒳 T₁ F e₁ eF P₁.fst := by
-  let A := Bicategory.twoFibreProductPreHom h₂ P₁
-  let D := Bicategory.twoFibreProductPreHom h₁ P₂
+  let A := CategoryTheory.Bicategory.twoFibreProductPreHom h₂ P₁
+  let D := CategoryTheory.Bicategory.twoFibreProductPreHom h₁ P₂
   refine ⟨Iso.mk (representingMap B S hS P₁.pt P₂.pt T₁ T₂ e₁ e₂ A.hom)
     (representingMap B S hS P₂.pt P₁.pt T₂ T₁ e₂ e₁ D.hom) ?_ ?_, ?_⟩
-  · obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel h₁ (A.comp D)
-      (Bicategory.TwoCommSq.PreHom.id P₁)
+  · obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel h₁ (A.comp D)
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.id P₁)
     have key : representingMap B S hS P₁.pt P₁.pt T₁ T₁ e₁ e₁ (A.hom ≫ D.hom) =
         representingMap B S hS P₁.pt P₁.pt T₁ T₁ e₁ e₁ (𝟙 _) :=
       representingMap_congr_twoIso B S hS T₁ T₁ e₁ e₁ θ
     rw [← representingMap_comp B S hS T₁ T₂ T₁ e₁ e₂ e₁, key, representingMap_id]
-  · obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel h₂ (D.comp A)
-      (Bicategory.TwoCommSq.PreHom.id P₂)
+  · obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel h₂ (D.comp A)
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.id P₂)
     have key : representingMap B S hS P₂.pt P₂.pt T₂ T₂ e₂ e₂ (D.hom ≫ A.hom) =
         representingMap B S hS P₂.pt P₂.pt T₂ T₂ e₂ e₂ (𝟙 _) :=
       representingMap_congr_twoIso B S hS T₂ T₂ e₂ e₂ θ
@@ -118,27 +120,27 @@ section BaseChange
 
 variable {𝒳₀ : AlgebraicStacks.{u, w} B S hS} {Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {hY₀ : IsAlgebraicSpace B S hS Y₀} (f₀ : 𝒳₀ ⟶ algebraicSpaceStack.{u, w} B S hS Y₀ hY₀)
-  {𝒱₀ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+  {𝒱₀ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (g₀ : 𝒱₀ ⟶ twoFibreProduct B S hS (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val
     𝒳₀.val 𝒳₀.val f₀.hom.hom f₀.hom.hom)
   (V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eV₀ : StacksRepresentableCFG.EquivalenceOver 𝒱₀.val.p
-    (presheafOfCategories (V₀ ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V₀ ⋙ typeToCat)).p)
   (T₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eT₀ : StacksRepresentableCFG.EquivalenceOver
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳₀.val
         (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val f₀.hom)).pt.val.p
-    (presheafOfCategories (T₀ ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (T₀ ⋙ typeToCat)).p)
 
 /-- The morphism of algebraic spaces `m₀ : T₀ ⟶ V₀` induced by the first projection of the base
 change of the relative diagonal of `f₀` along `g₀`. -/
 noncomputable abbrev diagonalCoverBaseChangeMap : T₀ ⟶ V₀ :=
   representingMap B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳₀.val
         (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val f₀.hom)).pt 𝒱₀ T₀ V₀ eT₀ eV₀
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳₀.val
         (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val f₀.hom)).fst
 
@@ -161,13 +163,13 @@ theorem isSeparated_baseChange_iff_isProper
         𝒳₀.val 𝒳₀.val f₀.hom.hom f₀.hom.hom).val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒱₀.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor g₀).obj z ⟶ t.val,
+          ∃ z : 𝒱₀.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g₀).obj z ⟶ t.val,
             (twoFibreProduct B S hS (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val
               𝒳₀.val 𝒳₀.val f₀.hom.hom f₀.hom.hom).val.p.IsHomLift k φ)
     {Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY' : IsAlgebraicSpace B S hS Y') (q : Y' ⟶ Y₀)
-    (φ : pullback q (diagonalCoverBaseChangeMap B S hS f₀ g₀ V₀ eV₀ T₀ eT₀ ≫
+    (φ : Limits.pullback q (diagonalCoverBaseChangeMap B S hS f₀ g₀ V₀ eV₀ T₀ eT₀ ≫
         diagonalCoverStructureMap B S hS f₀ g₀ V₀ eV₀) ⟶
-      pullback q (diagonalCoverStructureMap B S hS f₀ g₀ V₀ eV₀))
+      Limits.pullback q (diagonalCoverStructureMap B S hS f₀ g₀ V₀ eV₀))
     (hφ₁ : φ ≫ pullback.fst _ _ = pullback.fst _ _)
     (hφ₂ : φ ≫ pullback.snd _ _ =
       pullback.snd _ _ ≫ diagonalCoverBaseChangeMap B S hS f₀ g₀ V₀ eV₀ T₀ eT₀) :
@@ -183,36 +185,36 @@ theorem isSeparated_baseChange_iff_isProper
       (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).property
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS Y' hY') p'.hom
   -- the square defining `𝒳' = 𝒳₀ ×_{Y₀} Y'`
-  let K := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f₀.hom p'.hom
-  have hK : Bicategory.IsTwoFibreProduct K :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let K := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f₀.hom p'.hom
+  have hK : CategoryTheory.Bicategory.IsTwoFibreProduct K :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f₀.hom p'.hom
   have hr : IsRepresentableByAlgebraicSpaces B S hS K.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ p'.hom f₀.hom K hK hp'
   -- `r × r` is a base change of `r`
   let Dc := diagonalCoverSquare B S hS f₀ p'
-  have hDc : Bicategory.IsTwoFibreProduct Dc := isTwoFibreProduct_diagonalCoverSquare B S hS f₀ p'
+  have hDc : CategoryTheory.Bicategory.IsTwoFibreProduct Dc := isTwoFibreProduct_diagonalCoverSquare B S hS f₀ p'
   have hρ : IsRepresentableByAlgebraicSpaces B S hS Dc.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ K.fst
       (diagonalProdFst B S hS f₀) Dc hDc hr
   -- `𝒳' ×_{Y'} 𝒳'` is the base change of `𝒳₀ ×_{Y₀} 𝒳₀` along `Y' ⟶ Y₀`
   let Z := K.pasteFst Dc
-  have hZ : Bicategory.IsTwoFibreProduct Z := Bicategory.isTwoFibreProduct_pasteFst K hK Dc hDc
+  have hZ : CategoryTheory.Bicategory.IsTwoFibreProduct Z := CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst K hK Dc hDc
   -- the base change `ℰ` of the cover `g₀` along `r × r`
-  let C := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀ Dc.fst
-  have hC : Bicategory.IsTwoFibreProduct C :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g₀ Dc.fst
+  let C := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀ Dc.fst
+  have hC : CategoryTheory.Bicategory.IsTwoFibreProduct C :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g₀ Dc.fst
   have hCfst : IsRepresentableByAlgebraicSpaces B S hS C.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ Dc.fst g₀ C hC hρ
   obtain ⟨E, hE, ⟨eE⟩⟩ := isRepresentableByAlgebraicSpace_of_representable B S hS C.pt 𝒱₀
     C.fst hCfst h𝒱₀
   -- `ℰ` is the 2-fibre product of `𝒱₀ ⟶ Y₀` and `Y' ⟶ Y₀`
   let O := Z.pasteFst C
-  have hO : Bicategory.IsTwoFibreProduct O := Bicategory.isTwoFibreProduct_pasteFst Z hZ C hC
-  let Kc := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hO : CategoryTheory.Bicategory.IsTwoFibreProduct O := CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Z hZ C hC
+  let Kc := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (g₀ ≫ diagonalProdFst B S hS f₀ ≫ f₀.hom) p'.hom
-  have hKc : Bicategory.IsTwoFibreProduct Kc :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hKc : CategoryTheory.Bicategory.IsTwoFibreProduct Kc :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   obtain ⟨Ec, -, ⟨eEc⟩⟩ := isRepresentableByAlgebraicSpace_of_representable B S hS Kc.pt 𝒱₀
     Kc.fst (isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ p'.hom _ Kc
       hKc hp') h𝒱₀
@@ -224,7 +226,7 @@ theorem isSeparated_baseChange_iff_isProper
     representingMap_associatedMap B S hS Y' Y₀ q] at hIII
   -- the relative diagonal `Δ'` of the base change is the base change of `Δ₀` along `r × r`
   let Dd := diagonalBaseChangeSquare B S hS f₀ p'
-  have hDd : Bicategory.IsTwoFibreProduct Dd :=
+  have hDd : CategoryTheory.Bicategory.IsTwoFibreProduct Dd :=
     isTwoFibreProduct_diagonalBaseChangeSquare B S hS f₀ p'
   have hΔ' : IsRepresentableByAlgebraicSpaces B S hS Dd.fst.hom :=
     isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B S hS
@@ -234,9 +236,9 @@ theorem isSeparated_baseChange_iff_isProper
         (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val f₀.hom).hom :=
     isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B S hS f₀
   -- the base change of `Δ'` along the cover `ℰ ⟶ 𝒳' ×_{Y'} 𝒳'`
-  let Q' := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} C.snd Dd.fst
-  have hQ' : Bicategory.IsTwoFibreProduct Q' :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  let Q' := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} C.snd Dd.fst
+  have hQ' : CategoryTheory.Bicategory.IsTwoFibreProduct Q' :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have hQ'fst : IsRepresentableByAlgebraicSpaces B S hS Q'.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ Dd.fst C.snd Q' hQ'
       hΔ'
@@ -244,28 +246,28 @@ theorem isSeparated_baseChange_iff_isProper
     Q'.fst hQ'fst ⟨E, hE, ⟨eE⟩⟩
   -- pasted with the square of Stacks 04YR, it is a base change of `Δ₀` along `ℰ ⟶ 𝒱₀ ⟶ 𝒵₀`
   let N' := (Dd.pasteFst Q').reindexFst C.iso.symm
-  have hN' : Bicategory.IsTwoFibreProduct N' :=
-    Bicategory.isTwoFibreProduct_reindexFst C.iso.symm
-      (Bicategory.isTwoFibreProduct_pasteFst Dd hDd Q' hQ')
+  have hN' : CategoryTheory.Bicategory.IsTwoFibreProduct N' :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst C.iso.symm
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Dd hDd Q' hQ')
   -- and so is the pasting of the base change of `Δ₀` along `g₀` with its base change along
   -- `ℰ ⟶ 𝒱₀`
-  let Q₀ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀
+  let Q₀ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀
     (relativeDiagonal.{u, u, u + 1} B S hS 𝒳₀.val
       (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val f₀.hom)
-  have hQ₀ : Bicategory.IsTwoFibreProduct Q₀ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hQ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₀ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have hQ₀fst : IsRepresentableByAlgebraicSpaces B S hS Q₀.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ _ g₀ Q₀ hQ₀ hΔ₀
-  let R := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} C.fst Q₀.fst
-  have hR : Bicategory.IsTwoFibreProduct R :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  let R := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} C.fst Q₀.fst
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have hRfst : IsRepresentableByAlgebraicSpaces B S hS R.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ Q₀.fst C.fst R hR
       hQ₀fst
   obtain ⟨TR, hTR, ⟨eTR⟩⟩ := isRepresentableByAlgebraicSpace_of_representable B S hS R.pt C.pt
     R.fst hRfst ⟨E, hE, ⟨eE⟩⟩
-  have hM : Bicategory.IsTwoFibreProduct (Q₀.pasteFst R) :=
-    Bicategory.isTwoFibreProduct_pasteFst Q₀ hQ₀ R hR
+  have hM : CategoryTheory.Bicategory.IsTwoFibreProduct (Q₀.pasteFst R) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q₀ hQ₀ R hR
   obtain ⟨i, hi⟩ := exists_iso_comp_representingMap_fst_of_isTwoFibreProduct B S hS hN' hM
     T' TR E eT' eTR eE
   have : (twoFibreProductStructureFunctor B S hS C.pt Q₀.pt 𝒱₀ C.fst Q₀.fst).IsFibered :=
@@ -325,3 +327,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

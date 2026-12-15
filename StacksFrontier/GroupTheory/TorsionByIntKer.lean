@@ -29,9 +29,11 @@ The torsion subgroup is `Submodule.torsionBy ℤ` rather than the reducible abbr
 `AddSubgroup.torsionBy`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AddCommGroup
+open scoped _root_.AddCommGroup
 
 variable {G : Type*} [AddCommGroup G]
 
@@ -74,3 +76,4 @@ theorem torsionByIntKerAddEquiv_symm_apply_coe (d : G →+ ℤ) {m : ℤ} (hm : 
 end AddCommGroup
 
 end
+end Stacks

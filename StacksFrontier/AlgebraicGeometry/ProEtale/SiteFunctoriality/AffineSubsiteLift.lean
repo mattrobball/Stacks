@@ -39,11 +39,13 @@ All in the namespace `AlgebraicGeometry.ProEtale`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) {T S : B.Scheme} (f : T ⟶ S)
   {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.{v₂} C₂]
@@ -70,10 +72,10 @@ noncomputable def smallProetaleMorphism_inverseImageRestrictionIso_of_cocontinuo
     (smallProetaleMorphism B T S f).inverseImage ⋙
         u₁.sheafPushforwardContinuous (Type (u + 1)) J₁
           (SmallProetale.topology B T.obj T.property) ≅
-      (l ⋙ u₂).sheafPullbackCocontinuous (Type (u + 1)) J₁
-        (SmallProetale.topology B S.obj S.property) :=
+      (CategoryTheory.Functor.sheafPullbackCocontinuous (l ⋙ u₂) (Type (u + 1)) J₁
+        (SmallProetale.topology B S.obj S.property)) :=
   letI := (smallProetaleBaseChange_isMorphismOfSites B T S f).toIsContinuous
-  sheafPullbackIsoOfCocontinuousLift (Type (u + 1)) J₁ J₂
+  CategoryTheory.sheafPullbackIsoOfCocontinuousLift (Type (u + 1)) J₁ J₂
     (SmallProetale.topology B T.obj T.property)
     (SmallProetale.topology B S.obj S.property)
     (smallProetaleMorphism B T S f).adj adj e
@@ -87,7 +89,7 @@ theorem smallProetaleMorphism_pushforward_fullyFaithful_of_cocontinuousLift
     (e : u₂ ⋙ smallProetaleBaseChange B T S f ≅ b ⋙ u₁) :
     Nonempty (smallProetaleMorphism B T S f).pushforward.FullyFaithful :=
   let := (smallProetaleBaseChange_isMorphismOfSites B T S f).toIsContinuous
-  ⟨fullyFaithfulSheafPushforwardContinuousOfCocontinuousLift (Type (u + 1)) J₁ J₂
+  ⟨CategoryTheory.fullyFaithfulSheafPushforwardContinuousOfCocontinuousLift (Type (u + 1)) J₁ J₂
     (SmallProetale.topology B T.obj T.property)
     (SmallProetale.topology B S.obj S.property) adj e⟩
 
@@ -100,9 +102,10 @@ theorem smallProetaleMorphism_counit_isIso_of_cocontinuousLift
     (e : u₂ ⋙ smallProetaleBaseChange B T S f ≅ b ⋙ u₁) :
     IsIso (smallProetaleMorphism B T S f).adj.counit :=
   let := (smallProetaleBaseChange_isMorphismOfSites B T S f).toIsContinuous
-  isIso_counit_of_cocontinuousLift (Type (u + 1)) J₁ J₂
+  CategoryTheory.isIso_counit_of_cocontinuousLift (Type (u + 1)) J₁ J₂
     (SmallProetale.topology B T.obj T.property)
     (SmallProetale.topology B S.obj S.property)
     (smallProetaleMorphism B T S f).adj adj e
 
 end AlgebraicGeometry.ProEtale
+end Stacks

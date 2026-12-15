@@ -160,12 +160,12 @@ instance : Preadditive (CompactGModule.{u, v} G) where
   comp_add _ _ _ _ _ _ := hom_ext (ContinuousAddMonoidHom.ext fun _ ↦ rfl)
 
 /-- The trivial group is a topological group. -/
-instance _root_.PUnit.isTopologicalAddGroup : IsTopologicalAddGroup PUnit.{v + 1} where
+instance _root_.Stacks.PUnit.isTopologicalAddGroup : IsTopologicalAddGroup PUnit.{v + 1} where
   continuous_add := continuous_of_const fun _ _ ↦ Subsingleton.elim _ _
   continuous_neg := continuous_of_const fun _ _ ↦ Subsingleton.elim _ _
 
 /-- The trivial group carries the trivial continuous action of any topological group. -/
-instance _root_.PUnit.continuousSMul : ContinuousSMul G PUnit.{v + 1} :=
+instance _root_.Stacks.PUnit.continuousSMul : ContinuousSMul G PUnit.{v + 1} :=
   ⟨continuous_of_const fun _ _ ↦ Subsingleton.elim _ _⟩
 
 /-- The zero compact `G`-module. -/

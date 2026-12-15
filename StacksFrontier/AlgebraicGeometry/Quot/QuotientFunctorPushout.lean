@@ -19,6 +19,7 @@ thickening `Z ⟶ Z'` and an affine morphism `Z ⟶ Y`, the natural map
 * [Stacks Project, Tag 08KV](https://stacks.math.columbia.edu/tag/08KV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -26,13 +27,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -143,7 +145,7 @@ theorem le_of_quotientPullback_eq (K₁ K₂ : Subobject (D.baseChangeModule Y')
       (M := D.quotientModule Y' K₂) hK₂.1 hK₂.2 _
       (D.map_arrow_comp_cokernel_π_eq_zero h K₁ K₂ hh)
       (D.map_arrow_comp_cokernel_π_eq_zero g K₁ K₂ hg)
-  exact (le_kernelSubobject _ K₁ hs).trans (kernelSubobject_cokernel_π K₂).le
+  exact (le_kernelSubobject _ K₁ hs).trans (CategoryTheory.Limits.kernelSubobject_cokernel_π K₂).le
 
 include hpo hi hf in
 /-- **The injectivity half of Stacks 08IW.** -/
@@ -165,3 +167,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

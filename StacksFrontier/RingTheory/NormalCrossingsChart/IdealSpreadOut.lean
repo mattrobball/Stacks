@@ -31,11 +31,13 @@ apply to the stalk of an affine scheme as it stands.
 * [Stacks Project, Tag 00QU](https://stacks.math.columbia.edu/tag/00QU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- **An equality of ideals after inverting one element.** If `s` carries `I` into `J` and `J`
 into `I`, then any ring map sending `s` to a unit carries `I` and `J` to the same ideal. -/
@@ -93,3 +95,4 @@ public theorem exists_notMem_mul_mem_of_map_eq_map {B : Type u} [CommRing B]
 end Ideal
 
 end
+end Stacks

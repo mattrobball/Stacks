@@ -79,10 +79,10 @@ generation statement. -/
 theorem isFiniteLocallyFreeOfRank_strictTransform_fittingBlowUp'
     (hcrit : FittingRankCriterion.{u}) (hgenz : StrictTransformGeneration.{u})
     {S : Scheme.{u}} (F : S.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (k : ℕ)
-    (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback
           (Scheme.Opens.ι (AlgebraicGeometry.fittingIdeal F (k : ℤ)).support.compl)).obj F) k) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (strictTransformSheaf (𝟙 S) (AlgebraicGeometry.fittingIdeal F (k : ℤ)) F) k :=
   isFiniteLocallyFreeOfRank_strictTransform_fittingBlowUp hcrit hgenz
     strictTransformQuasicoherent.{u} F k h

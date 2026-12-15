@@ -43,8 +43,8 @@ universe u
 namespace Stacks.AdicTower
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {Xn : ℕ → Scheme.{u}}
-  (q : ∀ n, Xn n ⟶ adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
-  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+  (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
+  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
 
 /-! ### Points and charts -/
 
@@ -157,8 +157,8 @@ lemma incl_comm (k : ℕ) : 𝟙 (Xn 0) ≫ incl t (k + 1) = incl t k ≫ t k :=
 
 /-- The canonical morphism of conormal algebras of [Stacks, Tag 0634] for the triangle
 `X₀ ⟶ Xₖ ⟶ Xₖ₊₁`. -/
-abbrev stepHom (k : ℕ) : ConormalAlgebraHom (incl t k) (incl t (k + 1)) (𝟙 (Xn 0)) :=
-  (conormalAlgebraHom (incl t k) (incl t (k + 1)) (𝟙 _) (t k) (incl_comm t k)).hom
+abbrev stepHom (k : ℕ) : AlgebraicGeometry.ConormalAlgebraHom (incl t k) (incl t (k + 1)) (𝟙 (Xn 0)) :=
+  (AlgebraicGeometry.conormalAlgebraHom (incl t k) (incl t (k + 1)) (𝟙 _) (t k) (incl_comm t k)).hom
 
 /-- The degree-`n` component of the canonical map `Cₖ₊₁ ⟶ Cₖ`, as a morphism of sheaves of
 modules on `X₀`. -/
@@ -238,7 +238,7 @@ lemma stepApp_localMap (k j : ℕ) (V : (Xn (k + 1)).affineOpens)
           (isClosedImmersion_resLE_incl t (k + 1) V.val) j a) =
       (Stacks.Conormal.conormalAlgebra (incl t k)).localMap ⟨t k ⁻¹ᵁ V.val, V.property.preimage _⟩
         (isClosedImmersion_resLE_incl t k _) j b :=
-  (conormalAlgebraHom (incl t k) (incl t (k + 1)) (𝟙 _) (t k) (incl_comm t k)).chart
+  (AlgebraicGeometry.conormalAlgebraHom (incl t k) (incl t (k + 1)) (𝟙 _) (t k) (incl_comm t k)).chart
     ⟨t k ⁻¹ᵁ V.val, V.property.preimage _⟩ V le_rfl _ _ le_rfl j a b
     (by rw [hab, AlgebraicGeometry.presheaf_map_homOfLE_self])
 
@@ -326,13 +326,13 @@ lemma app_baseSectionHom {Y Y' : Scheme.{u}} (h : Y' ⟶ Y) (g : Y ⟶ Spec (.of
     (((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom x)
 
 /-- The structure morphism of `Xₖ` to `Spec A`. -/
-abbrev towerHom (k : ℕ) : Xn k ⟶ Spec (.of A) := q k ≫ adicThickeningι A I k
+abbrev towerHom (k : ℕ) : Xn k ⟶ Spec (.of A) := q k ≫ AlgebraicGeometry.adicThickeningι A I k
 
 include hcart in
 omit hci hct in
 /-- The structure morphisms to `Spec A` commute with the transition `Xₖ ⟶ Xₖ₊₁`. -/
 lemma transition_towerHom (k : ℕ) : t k ≫ towerHom q (k + 1) = towerHom q k := by
-  rw [towerHom, ← Category.assoc, (hcart k).w, Category.assoc, adicThickeningSucc_ι]
+  rw [towerHom, ← Category.assoc, (hcart k).w, Category.assoc, AlgebraicGeometry.adicThickeningSucc_ι]
 
 include hcart in
 omit hci hct in
@@ -354,7 +354,7 @@ lemma genElt_restrict' (k : ℕ) {U V : (Xn k).Opens} (h : V ≤ U) (x : A) :
 
 /-- The image of `x ∈ I` in the sections of `X₀` vanishes. -/
 lemma genElt_zero_of_mem (V : (Xn 0).Opens) (x : A) (hx : x ∈ I) : genElt q 0 V x = 0 := by
-  rw [genElt, towerHom, adicThickeningι, baseSectionHom_comp_specMap]
+  rw [genElt, towerHom, AlgebraicGeometry.adicThickeningι, baseSectionHom_comp_specMap]
   have h0 : (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (0 + 1)))).hom x = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (by simpa using hx)
   rw [h0, map_zero, map_zero, map_zero]

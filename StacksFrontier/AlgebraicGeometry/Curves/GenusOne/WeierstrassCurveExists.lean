@@ -25,19 +25,21 @@ an elliptic Weierstrass curve, `WeierstrassCurve.ofJ 0`.
 * `AlgebraicGeometry.GenusOne.exists_smooth_projective_curve_genus_one`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k] (C : WeierstrassCurve k) [C.IsElliptic]
 
 /-- The plane cubic of an elliptic curve over a field is smooth of relative dimension one. -/
 theorem smoothOfRelativeDimension_projectionOf_of_isElliptic :
-    SmoothOfRelativeDimension 1 (projectionOf C) :=
+    AlgebraicGeometry.SmoothOfRelativeDimension 1 (projectionOf C) :=
   smoothOfRelativeDimension_projectionOf C C.isUnit_Δ
 
 /-- The plane cubic of an elliptic curve over a field is a curve. -/
@@ -55,19 +57,21 @@ theorem isProjectiveVariety_projectionOf : IsProjectiveVariety k (projectionOf C
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 open ModuliEllipticCurves.Weierstrass in
 /-- **Over every field there is a smooth projective curve of genus one**: the plane cubic of an
 elliptic Weierstrass curve. -/
 theorem exists_smooth_projective_curve_genus_one (k : Type u) [Field k] :
-    ∃ (Z : Scheme.{u}) (f : Z ⟶ Spec (.of k)), IsCurve k f ∧ IsProjectiveVariety k f ∧
-      Smooth f ∧ genus f = 1 := by
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (f : Z ⟶ AlgebraicGeometry.Spec (.of k)), IsCurve k f ∧ IsProjectiveVariety k f ∧
+      AlgebraicGeometry.Smooth f ∧ genus f = 1 := by
   classical
   let C := WeierstrassCurve.ofJ (0 : k)
   have := smoothOfRelativeDimension_projectionOf_of_isElliptic C
   exact ⟨projOf C, projectionOf C, isCurve_projectionOf C, isProjectiveVariety_projectionOf C,
-    SmoothOfRelativeDimension.smooth 1 _, genus_projectionOf C⟩
+    AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 _, genus_projectionOf C⟩
 
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

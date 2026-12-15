@@ -67,9 +67,10 @@ condition (3), is spent.
 * [Stacks Project, Tag 04TY](https://stacks.math.columbia.edu/tag/04TY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u w
 
@@ -108,7 +109,7 @@ theorem isAlgebraicSpace_of_isCovering_of_size_le
       (BigFppfOver.toScheme 𝒞 S hS))) (a i))
     {K : Type u} (eK : K ≃ E.I₀) {μ : Cardinal.{u}}
     (hℵ : ℵ₀ ≤ μ) (hμ : μ < 𝒞.cutoff) (hK : #K ≤ μ)
-    (hsize : ∀ i, ((BigFppfOver.toScheme 𝒞 S hS).obj (U i)).size ≤ μ) :
+    (hsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme 𝒞 S hS).obj (U i))) ≤ μ) :
     IsAlgebraicSpace 𝒞 S hS F :=
   isAlgebraicSpace_of_isCovering hF E hE hFi inj hcoprod
     (isAlgebraicSpace_coproduct_of_size_le 𝒞 S hS _ hFi Gsh inj hcoprod U a hsurj hetale
@@ -226,7 +227,7 @@ theorem exists_isFppfTorsor_of_descentDatum
     (hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j)
     (hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j)
     (hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k)
-    (D : Functor.DescentDatum
+    (D : CategoryTheory.Functor.DescentDatum
       (FppfTorsors.projection (isAlgebraicSpace_yoneda 𝒞 S hS (Over.mk (𝟙 (𝒞.obj hS)))) G)
       V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃) :
     D.IsEffective :=
@@ -240,3 +241,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

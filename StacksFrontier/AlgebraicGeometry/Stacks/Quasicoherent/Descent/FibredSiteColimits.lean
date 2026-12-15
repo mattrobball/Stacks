@@ -42,17 +42,19 @@ the colimits with those computed in `Mod(𝒳_Zar, 𝒪_𝒳)`, `Mod(𝒳_étale
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The reduction step of Stacks 06WN, discharged.**  The hypothesis
 `AlgebraicGeometry.FibredSite.ClosedUnderColimitsOfSizeOfBase` holds: it is the localization
@@ -67,7 +69,7 @@ public theorem closedUnderColimitsOfSizeOfBase :
 fppf site of an essentially small category fibred in groupoids, over essential surjectivity of
 `𝓕 ↦ 𝓕^a` at every scheme of `B` alone. -/
 public theorem closedUnderColimitsOfSize_quasicoherentModules_of_surjective
-    (hsurj : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hsurj : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.QuasicoherentIsEssImageAssociatedModule B T hT) :
     SheafOfModules.ClosedUnderColimitsOfSize.{u, u + 1, u, u, u}
       (ringStructureSheafCore B S hS p hp .fppf) :=
@@ -80,7 +82,7 @@ associated fppf site of an essentially small category fibred in groupoids has al
 indexed at the size of the site, and they agree with the colimits of the same diagram taken in
 all module sheaves on that site. -/
 public theorem colimits_quasicoherentModules_of_surjective
-    (hsurj : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hsurj : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.QuasicoherentIsEssImageAssociatedModule B T hT) :
     HasColimitsOfSize.{u, u} (quasicoherentModules.{u, u + 1, u, u} B S hS p hp) ∧
       PreservesColimitsOfSize.{u, u}
@@ -93,7 +95,7 @@ public theorem colimits_quasicoherentModules_of_surjective
 `𝓕 ↦ 𝓕^a` at every scheme of `B` alone: the inclusion `QCoh(𝒪_𝒳) ⟶ Mod(𝒪_𝒳)` preserves finite
 colimits. -/
 public theorem preservesFiniteColimits_quasicoherentInclusion_of_surjective
-    (hsurj : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hsurj : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.QuasicoherentIsEssImageAssociatedModule B T hT) :
     PreservesFiniteColimits
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -104,3 +106,4 @@ public theorem preservesFiniteColimits_quasicoherentInclusion_of_surjective
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

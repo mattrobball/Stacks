@@ -38,28 +38,28 @@ universe u
 namespace Stacks.Picard
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsProper f] [IsCurve k f] [Smooth f] (hdim : topologicalKrullDim X ≤ 1)
+  [IsProper f] [AlgebraicGeometry.IsCurve k f] [Smooth f] (hdim : topologicalKrullDim X ≤ 1)
 
 /-- **A Picard class of degree one**: the class of `𝒪_X(x)` for a closed point `x`. -/
 theorem exists_ofSchemeDegree_eq_one : ∃ c : ofScheme X, ofSchemeDegree k f hdim c = 1 := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : Nonempty X := (inferInstance : IsIntegral X).nonempty
+  have : Nonempty X := (inferInstance : AlgebraicGeometry.IsIntegral X).nonempty
   obtain ⟨x, -, hxc⟩ := (isClosed_univ (X := X)).exists_closed_singleton Set.univ_nonempty
   have hD : Stacks.Divisors.IsEffectiveCartierDivisor
       (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hxc⟩ : Closeds X)) :=
-    ((smoothAt_closedPoint_tfae_of_isCurve_of_perfectField k f hxc).out 5 4).mp
+    ((AlgebraicGeometry.smoothAt_closedPoint_tfae_of_isCurve_of_perfectField k f hxc).out 5 4).mp
       (InfinitesimalLifting.smoothAt_of_smooth f x)
   set D := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hxc⟩ : Closeds X) with hDdef
   refine ⟨Stacks.SheafOfModules.picardClass X.presheaf
     (Stacks.RingedSpace.structureIsSheaf X.toRingedSpace) (Stacks.Divisors.modulesInvertibleSheaf D)
     (Stacks.Divisors.stacksIsInvertible_invertibleSheaf D), ?_⟩
   refine (ofSchemeDegree_picardClass k f hdim _ _).trans ?_
-  have h1 := invertibleCurveDegree_invertibleSheaf_eq_finrank_cohomologyOverField_zero k f hdim D
-  have h2 := finrank_cohomologyOverField_pullback_eq_one k f hxc
-    (Scheme.unitModule X)
+  have h1 := AlgebraicGeometry.invertibleCurveDegree_invertibleSheaf_eq_finrank_cohomologyOverField_zero k f hdim D
+  have h2 := AlgebraicGeometry.finrank_cohomologyOverField_pullback_eq_one k f hxc
+    (AlgebraicGeometry.Scheme.unitModule X)
     (AlgebraicGeometry.SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.property)
-  rw [finrank_cohomologyOverField_eq_of_iso k (D.subschemeι ≫ f)
-    (Scheme.Modules.pullbackUnitIso D.subschemeι) 0] at h2
+  rw [AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k (D.subschemeι ≫ f)
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso D.subschemeι) 0] at h2
   refine Eq.trans ?_ (h1.trans ?_)
   · rfl
   · exact_mod_cast h2

@@ -28,6 +28,7 @@ algebra-homomorphism data.
 * [Stacks Project, Tag 097R](https://stacks.math.columbia.edu/tag/097R)
 -/
 
+namespace Stacks
 open Cardinal CategoryTheory
 
 @[expose] public section
@@ -57,3 +58,4 @@ theorem exists_faithfullyFlat_ind_etale_algebra_splitting_etale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

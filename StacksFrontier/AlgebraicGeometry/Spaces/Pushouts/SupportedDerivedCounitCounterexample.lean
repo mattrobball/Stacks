@@ -73,7 +73,8 @@ the library does not have.
 
 @[expose] public noncomputable section
 
-open TensorProduct
+namespace Stacks
+open _root_.TensorProduct
 
 namespace IPowerTorsion.SupportCounterexample
 
@@ -377,3 +378,4 @@ theorem exists_not_bijective_actionMap_of_support_subset :
     not_bijective_actionMap hgI hg0 (one_notMem_maxIdeal _)⟩
 
 end IPowerTorsion
+end Stacks

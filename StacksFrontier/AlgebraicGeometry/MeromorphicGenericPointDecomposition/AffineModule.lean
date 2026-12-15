@@ -77,9 +77,10 @@ open is the map proved here to be bijective, after which the stalk argument of
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite TensorProduct
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite _root_.TensorProduct
 open Stacks.AlgebraicGeometry.GenericPointDecomposition (genericPointStalkModuleOf)
 
 universe u v w
@@ -108,8 +109,9 @@ def piSubtypeLinearEquivOfSubsingleton {A : Type u} [CommRing A] {ι : Type v}
     rw [dite_eq_left_of_eq_true (by simp [i.property])]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The canonical map on sections at one generic point -/
 
@@ -117,7 +119,7 @@ variable {X : Scheme.{u}}
 `j_η^* ⊣ j_{η, *}` evaluated on sections over `U`. -/
 def toGenericPointStalkSections (F : X.Modules) (η : genericPoints X) (U : X.Opens) :
     Γ(F, U) →ₗ[Γ(X, U)] Γ(genericPointStalkModuleOf X F η, U) :=
-  (((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F).val.app
+  (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F).val.app
     (op U)).hom
 
 /-- The canonical map on sections is the pullback of a section, in the sense of
@@ -138,16 +140,16 @@ two spellings are definitionally equal types and this is the identity, but insta
 the module structure only at the first of them. -/
 @[instance_reducible]
 def specStalkSectionsModule (F : X.Modules) (η : genericPoints X) (U : X.Opens) :
-    Module Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)
+    Module Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)
       Γ(genericPointStalkModuleOf X F η, U) :=
-  inferInstanceAs (Module Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)
-    Γ((Scheme.Modules.pullback (X.fromSpecStalk η.val)).obj F, X.fromSpecStalk η.val ⁻¹ᵁ U))
+  inferInstanceAs (Module Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback (X.fromSpecStalk η.val)).obj F, X.fromSpecStalk η.val ⁻¹ᵁ U))
 
 /-- The two module structures on the sections of `j_{η, *} j_η^* F` over `U` form a scalar tower
 over the structure map of `j_η` on sections. -/
 lemma specStalkSectionsIsScalarTower (F : X.Modules) (η : genericPoints X) (U : X.Opens) :
     letI := specStalkSectionsModule F η U
-    IsScalarTower Γ(X, U) Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)
+    IsScalarTower Γ(X, U) Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)
       Γ(genericPointStalkModuleOf X F η, U) := by
   let _inst := specStalkSectionsModule F η U
   constructor
@@ -159,17 +161,17 @@ lemma specStalkSectionsIsScalarTower (F : X.Modules) (η : genericPoints X) (U :
 /-- The preimage of an open containing a generic point, under the canonical morphism from the
 spectrum of the local ring there, is an affine open: it is the whole of a spectrum. -/
 lemma isAffineOpen_fromSpecStalk_preimage (η : genericPoints X) {U : X.Opens}
-    (hηU : (η : X) ∈ U) : IsAffineOpen (X.fromSpecStalk η.val ⁻¹ᵁ U) := by
+    (hηU : (η : X) ∈ U) : AlgebraicGeometry.IsAffineOpen (X.fromSpecStalk η.val ⁻¹ᵁ U) := by
   rw [fromSpecStalk_preimage_eq_top η.property hηU]
-  exact isAffineOpen_top _
+  exact AlgebraicGeometry.isAffineOpen_top _
 
 /-- On an affine open containing a generic point, the sections of the pushed-forward structure
 sheaf of the spectrum of the local ring there are the localization of the ring of sections at the
 corresponding minimal prime. -/
 lemma isLocalization_specStalkSections (η : genericPoints X) {U : X.Opens}
-    (hU : IsAffineOpen U) (hηU : (η : X) ∈ U) :
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hηU : (η : X) ∈ U) :
     IsLocalization (hU.primeIdealOf ⟨(η : X), hηU⟩).asIdeal.primeCompl
-      Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) := by
+      Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) := by
   let _ : Algebra Γ(X, U) (X.presheaf.stalk η.val) :=
     X.presheaf.algebra_section_stalk ⟨η.val, hηU⟩
   have : IsLocalization.AtPrime (X.presheaf.stalk η.val)
@@ -185,7 +187,7 @@ The sections of the pullback over `j_η^{-1} U` are `𝒪_{X, η} ⊗_{Γ(X, U)}
 base-change description of the sections of a pullback, and `𝒪_{X, η}` is the localization of
 `Γ(X, U)` at that prime. -/
 lemma isLocalizedModule_toGenericPointStalkSections
-    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U)
+    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (η : genericPoints X) (hηU : (η : X) ∈ U) :
     IsLocalizedModule (hU.primeIdealOf ⟨(η : X), hηU⟩).asIdeal.primeCompl
       (toGenericPointStalkSections F η U) := by
@@ -194,11 +196,11 @@ lemma isLocalizedModule_toGenericPointStalkSections
   let htow := specStalkSectionsIsScalarTower F η U
   refine (@isLocalizedModule_iff_isBaseChange _ _
     (hU.primeIdealOf ⟨(η : X), hηU⟩).asIdeal.primeCompl
-    Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) _ _ hloc
+    Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) _ _ hloc
     _ _ _ _ _ _ hmod htow
     (toGenericPointStalkSections F η U)).mpr ?_
   refine @ModuleCat.isBaseChange_of_extendScalarsIso
-    Γ(X, U) Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)
+    Γ(X, U) Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)
     Γ(F, U) Γ(genericPointStalkModuleOf X F η, U)
     _ _ _ _ _ _ hmod _ htow
     ((X.fromSpecStalk η.val).appLE U (X.fromSpecStalk η.val ⁻¹ᵁ U) le_rfl).hom
@@ -218,7 +220,7 @@ there. -/
 lemma subsingleton_genericPointStalkSections (F : X.Modules) (η : genericPoints X)
     {U : X.Opens} (hηU : (η : X) ∉ U) :
     Subsingleton Γ(genericPointStalkModuleOf X F η, U) :=
-  subsingleton_sections_of_eq_bot ((Scheme.Modules.pullback (X.fromSpecStalk η.val)).obj F)
+  subsingleton_sections_of_eq_bot ((AlgebraicGeometry.Scheme.Modules.pullback (X.fromSpecStalk η.val)).obj F)
     (fromSpecStalk_preimage_eq_bot η.property hηU)
 
 /-- **The affine case of part (2) of Stacks 0EMF.** Let `X` be a scheme whose weakly associated
@@ -230,7 +232,7 @@ the sections of `j_{η, *} j_η^* F` over `U` exhibits that product as the local
 theorem isLocalizedModule_pi_toGenericPointStalkSections
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) :
+    (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     IsLocalizedModule (nonZeroDivisors Γ(X, U))
       (LinearMap.pi fun η : genericPoints X ↦ toGenericPointStalkSections F η U) := by
   have hfinι : Finite {η : genericPoints X // (η : X) ∈ U} :=
@@ -261,7 +263,7 @@ theorem isLocalizedModule_pi_toGenericPointStalkSections
         toGenericPointStalkSections F η.val U) :=
     @isLocalizedModule_pi_of_bijOn_minimalPrimes Γ(X, U) _
       {η : genericPoints X // (η : X) ∈ U}
-      (fun η ↦ Γ(Spec (X.presheaf.stalk η.val.val), X.fromSpecStalk η.val.val ⁻¹ᵁ U)) _ _
+      (fun η ↦ Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val.val), X.fromSpecStalk η.val.val ⁻¹ᵁ U)) _ _
       Γ(F, U) _ _
       (fun η ↦ Γ(genericPointStalkModuleOf X F η.val, U)) _ _
       (fun η ↦ specStalkSectionsModule F η.val U)
@@ -289,3 +291,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

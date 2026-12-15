@@ -69,16 +69,18 @@ map of point sets and is proved separately.
 * [Stacks Project, Tag 0AEL](https://stacks.math.columbia.edu/tag/0AEL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-! ### The base and a single projective line -/
 
@@ -96,18 +98,18 @@ noncomputable abbrev projectiveLineSiteToBase :
 /-- The morphism of schemes underlying the structure morphism of the projective line in the
 site is the structure morphism of `ℙ¹_k` over `Spec k`. -/
 theorem toScheme_map_projectiveLineSiteToBase :
-    (BigFppfOver.toScheme B (Spec (CommRingCat.of k)) hk).map
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).map
         (projectiveLineSiteToBase k B hk) =
-      (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) :=
+      (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) :=
   rfl
 
 /-- The projective line over `k` is an algebraic space over `k`: it is represented by an object
 of the site. -/
 theorem isAlgebraicSpace_projectiveLineFunctor :
-    IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk (projectiveLineFunctor k B hk) :=
-  isAlgebraicSpace_of_iso B (Spec (CommRingCat.of k)) hk
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLineFunctor k B hk) :=
+  isAlgebraicSpace_of_iso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     (projectiveLineRestrictedYonedaIso k B hk).symm
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _)
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _)
 
 /-- The structure morphism of the projective line, factored through its representation by an
 object of the site. -/
@@ -124,7 +126,7 @@ variable {k B hk}
 /-- A binary product of presheaves on the big fppf site over `Spec k` is their fibre product
 over the base, that base being terminal. -/
 theorem isPullback_prod_base
-    (F G : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u) :
+    (F G : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u) :
     IsPullback (Limits.prod.fst : F ⨯ G ⟶ F) Limits.prod.snd
       ((base_isTerminal k B hk).from F) ((base_isTerminal k B hk).from G) :=
   IsPullback.of_is_product (prodIsProd F G) (base_isTerminal k B hk)
@@ -132,51 +134,51 @@ theorem isPullback_prod_base
 /-- A cartesian square of presheaves whose four corners are algebraic spaces is cartesian in the
 category of algebraic spaces over `k`. -/
 private theorem isPullback_algebraicSpaces_homMk
-    {P Z X Y : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hP : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk P)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (hX : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Y)
+    {P Z X Y : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hP : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Y)
     {p : P ⟶ Z} {q : P ⟶ X} {g : Z ⟶ Y} {f : X ⟶ Y} (sq : IsPullback p q g f) :
     IsPullback
-      (ObjectProperty.homMk p : (⟨P, hP⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶
+      (ObjectProperty.homMk p : (⟨P, hP⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
         ⟨Z, hZ⟩)
-      (ObjectProperty.homMk q : (⟨P, hP⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶
+      (ObjectProperty.homMk q : (⟨P, hP⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
         ⟨X, hX⟩)
-      (ObjectProperty.homMk g : (⟨Z, hZ⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶
+      (ObjectProperty.homMk g : (⟨Z, hZ⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
         ⟨Y, hY⟩)
-      (ObjectProperty.homMk f : (⟨X, hX⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶
+      (ObjectProperty.homMk f : (⟨X, hX⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
         ⟨Y, hY⟩) :=
   IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ sq.w) (by simpa using sq)
 
 /-- The square of `AlgebraicGeometry.Space.isPullback_prod_base`, read in the category of
 algebraic spaces over `k`. -/
 theorem isPullback_prod_base_algebraicSpaces
-    {F G : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk F)
-    (hG : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk G) :
+    {F G : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk F)
+    (hG : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk G) :
     IsPullback
       (ObjectProperty.homMk (Limits.prod.fst : F ⨯ G ⟶ F) :
-        (⟨F ⨯ G, isAlgebraicSpace_prod B (Spec (CommRingCat.of k)) hk hF hG⟩ :
-          AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶ ⟨F, hF⟩)
+        (⟨F ⨯ G, isAlgebraicSpace_prod B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hF hG⟩ :
+          AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶ ⟨F, hF⟩)
       (ObjectProperty.homMk (Limits.prod.snd : F ⨯ G ⟶ G) :
-        (⟨F ⨯ G, isAlgebraicSpace_prod B (Spec (CommRingCat.of k)) hk hF hG⟩ :
-          AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶ ⟨G, hG⟩)
+        (⟨F ⨯ G, isAlgebraicSpace_prod B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hF hG⟩ :
+          AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶ ⟨G, hG⟩)
       (ObjectProperty.homMk ((base_isTerminal k B hk).from F) :
-        (⟨F, hF⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶
-          ⟨_, isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _⟩)
+        (⟨F, hF⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
+          ⟨_, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _⟩)
       (ObjectProperty.homMk ((base_isTerminal k B hk).from G) :
-        (⟨G, hG⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶
-          ⟨_, isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _⟩) :=
+        (⟨G, hG⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
+          ⟨_, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _⟩) :=
   isPullback_algebraicSpaces_homMk _ _ _ _ (isPullback_prod_base F G)
 
 /-! ### The chart-type properties of a power of the projective line -/
 
 section ChartProperty
 
-variable (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+variable (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
   [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
-  (hPetale : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.Etale g → P g)
+  (hPetale : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.Etale g → P g)
 
 omit [P.IsStableUnderBaseChange] in
 include hP hPetale in
@@ -184,19 +186,19 @@ include hP hPetale in
 under base change, implied by étaleness and true of `ℙ¹_k ⟶ Spec k` holds on every étale chart
 of the structure morphism of the projective line as an algebraic space. -/
 theorem holdsOnEveryEtaleChart_projectiveLineToBase (k : Type u) [Field k] (B : BigFppfSite.{u})
-    (hk : B.Contains (Spec (CommRingCat.of k)))
-    (hPline : P (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k))) :
-    HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk P
+    (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    (hPline : P (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))) :
+    HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P
       ((base_isTerminal k B hk).from (projectiveLineFunctor k B hk)) := by
   rw [projectiveLineToBase_eq k B hk]
-  refine holdsOnEveryEtaleChart_comp B (Spec (CommRingCat.of k)) hk P hP
+  refine holdsOnEveryEtaleChart_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hP
     (isAlgebraicSpace_projectiveLineFunctor k B hk)
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _)
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _) _ _
-    (holdsOnEveryEtaleChart_of_isEtale_hom B (Spec (CommRingCat.of k)) hk P hPetale
-      (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _)
-      (isEtale_of_isIso B (Spec (CommRingCat.of k)) hk _))
-    (holdsOnEveryEtaleChart_yoneda_map B (Spec (CommRingCat.of k)) hk hP
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _)
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) _ _
+    (holdsOnEveryEtaleChart_of_isEtale_hom B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hPetale
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _)
+      (isEtale_of_isIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _))
+    (holdsOnEveryEtaleChart_yoneda_map B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hP
       (projectiveLineSiteToBase k B hk) ?_)
   rw [toScheme_map_projectiveLineSiteToBase]
   exact hPline
@@ -207,17 +209,17 @@ include hP in
 algebraic spaces, as soon as it holds on every étale chart of the structure morphism of the
 second factor: the first projection is the base change of that structure morphism. -/
 theorem holdsOnEveryEtaleChart_prod_fst
-    {F G : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk F)
-    (hG : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk G)
-    (hGb : HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk P
+    {F G : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk F)
+    (hG : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk G)
+    (hGb : HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P
       ((base_isTerminal k B hk).from G)) :
-    HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk P
+    HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P
       (Limits.prod.fst : F ⨯ G ⟶ F) := by
-  have := holdsOnEveryEtaleChart_isStableUnderBaseChange B (Spec (CommRingCat.of k)) hk P hP
+  have := holdsOnEveryEtaleChart_isStableUnderBaseChange B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hP
   exact MorphismProperty.of_isPullback
-    (P := fun ⦃X Y : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk⦄ (f : X ⟶ Y) =>
-      HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk P f.hom)
+    (P := fun ⦃X Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk⦄ (f : X ⟶ Y) =>
+      HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P f.hom)
     (isPullback_prod_base_algebraicSpaces hF hG).flip hGb
 
 end ChartProperty
@@ -241,22 +243,22 @@ private theorem isIso_projectiveLinePowerToBase_fin_zero :
 
 /-- A power of the projective line indexed by `Fin m` is an algebraic space over `k`. -/
 theorem isAlgebraicSpace_projectiveLinePowerFin (m : ℕ) :
-    IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin m)) := by
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin m)) := by
   induction m with
   | zero =>
-    exact isAlgebraicSpace_of_iso B (Spec (CommRingCat.of k)) hk
+    exact isAlgebraicSpace_of_iso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       ((base_isTerminal k B hk).uniqueUpToIso (isTerminal_projectiveLinePower_fin_zero k B hk))
-      (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _)
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _)
   | succ m ih =>
-    exact isAlgebraicSpace_of_iso B (Spec (CommRingCat.of k)) hk
+    exact isAlgebraicSpace_of_iso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (piFinSuccIso (projectiveLineFunctor k B hk) m).symm
-      (isAlgebraicSpace_prod B (Spec (CommRingCat.of k)) hk ih
+      (isAlgebraicSpace_prod B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk ih
         (isAlgebraicSpace_projectiveLineFunctor k B hk))
 
 /-- A power of the projective line indexed by a finite type is an algebraic space over `k`. -/
 theorem isAlgebraicSpace_projectiveLinePower (α : Type v) [Small.{u} α] [Finite α] :
-    IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) :=
-  isAlgebraicSpace_of_iso B (Spec (CommRingCat.of k)) hk
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) :=
+  isAlgebraicSpace_of_iso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     (projectiveLinePowerReindexIso k B hk (Finite.equivFin α)).symm
     (isAlgebraicSpace_projectiveLinePowerFin k B hk (Nat.card α))
 
@@ -264,28 +266,28 @@ theorem isAlgebraicSpace_projectiveLinePower (α : Type v) [Small.{u} α] [Finit
 
 section ChartPropertyPower
 
-variable (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+variable (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
   [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
-  (hPetale : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.Etale g → P g)
-  (hPline : P (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)))
+  (hPetale : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.Etale g → P g)
+  (hPline : P (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 include hP hPetale hPline in
 /-- Such a property holds on every étale chart of the structure morphism of a power of the
 projective line indexed by `Fin m`. -/
 theorem holdsOnEveryEtaleChart_projectiveLinePowerFinToBase (m : ℕ) :
-    HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk P
+    HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P
       (projectiveLinePowerToBase k B hk (Fin m)) := by
   induction m with
   | zero =>
     have := isIso_projectiveLinePowerToBase_fin_zero k B hk
-    exact holdsOnEveryEtaleChart_of_isEtale_hom B (Spec (CommRingCat.of k)) hk P hPetale
-      (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _)
-      (isEtale_of_isIso B (Spec (CommRingCat.of k)) hk _)
+    exact holdsOnEveryEtaleChart_of_isEtale_hom B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hPetale
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _)
+      (isEtale_of_isIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _)
   | succ m ih =>
     have hm := isAlgebraicSpace_projectiveLinePowerFin k B hk m
     have hL := isAlgebraicSpace_projectiveLineFunctor k B hk
-    have hprod := isAlgebraicSpace_prod B (Spec (CommRingCat.of k)) hk hm hL
-    have hfst : HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk P
+    have hprod := isAlgebraicSpace_prod B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hm hL
+    have hfst : HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P
         (Limits.prod.fst : projectiveLinePower k B hk (Fin m) ⨯ projectiveLineFunctor k B hk ⟶
           projectiveLinePower k B hk (Fin m)) :=
       holdsOnEveryEtaleChart_prod_fst P hP hm hL
@@ -295,32 +297,32 @@ theorem holdsOnEveryEtaleChart_projectiveLinePowerFinToBase (m : ℕ) :
           (Limits.prod.fst ≫ projectiveLinePowerToBase k B hk (Fin m)) :=
       (base_isTerminal k B hk).hom_ext _ _
     rw [heq]
-    exact holdsOnEveryEtaleChart_comp B (Spec (CommRingCat.of k)) hk P hP
+    exact holdsOnEveryEtaleChart_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hP
       (isAlgebraicSpace_projectiveLinePowerFin k B hk (m + 1)) hprod
-      (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _) _ _
-      (holdsOnEveryEtaleChart_of_isEtale_hom B (Spec (CommRingCat.of k)) hk P hPetale hprod
-        (isEtale_of_isIso B (Spec (CommRingCat.of k)) hk _))
-      (holdsOnEveryEtaleChart_comp B (Spec (CommRingCat.of k)) hk P hP hprod hm
-        (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _) _ _ hfst ih)
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) _ _
+      (holdsOnEveryEtaleChart_of_isEtale_hom B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hPetale hprod
+        (isEtale_of_isIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _))
+      (holdsOnEveryEtaleChart_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hP hprod hm
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) _ _ hfst ih)
 
 include hP hPetale hPline in
 /-- Such a property holds on every étale chart of the structure morphism of a power of the
 projective line indexed by a finite type. -/
 theorem holdsOnEveryEtaleChart_projectiveLinePowerToBase (α : Type v) [Small.{u} α] [Finite α] :
-    HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk P
+    HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P
       (projectiveLinePowerToBase k B hk α) := by
   have heq : projectiveLinePowerToBase k B hk α =
       (projectiveLinePowerReindexIso k B hk (Finite.equivFin α)).hom ≫
         projectiveLinePowerToBase k B hk (Fin (Nat.card α)) :=
     (base_isTerminal k B hk).hom_ext _ _
   rw [heq]
-  exact holdsOnEveryEtaleChart_comp B (Spec (CommRingCat.of k)) hk P hP
+  exact holdsOnEveryEtaleChart_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hP
     (isAlgebraicSpace_projectiveLinePower k B hk α)
     (isAlgebraicSpace_projectiveLinePowerFin k B hk (Nat.card α))
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _) _ _
-    (holdsOnEveryEtaleChart_of_isEtale_hom B (Spec (CommRingCat.of k)) hk P hPetale
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) _ _
+    (holdsOnEveryEtaleChart_of_isEtale_hom B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hPetale
       (isAlgebraicSpace_projectiveLinePowerFin k B hk (Nat.card α))
-      (isEtale_of_isIso B (Spec (CommRingCat.of k)) hk _))
+      (isEtale_of_isIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _))
     (holdsOnEveryEtaleChart_projectiveLinePowerFinToBase k B hk P hP hPetale hPline _)
 
 end ChartPropertyPower
@@ -330,37 +332,37 @@ end ChartPropertyPower
 /-- The structure morphism of the projective line as an algebraic space over `k` is surjective
 on points: the morphism of schemes `ℙ¹_k ⟶ Spec k` is surjective. -/
 theorem isSurjective_projectiveLineToBase :
-    IsSurjective B (Spec (CommRingCat.of k)) hk
+    IsSurjective B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       ((base_isTerminal k B hk).from (projectiveLineFunctor k B hk)) := by
   rw [projectiveLineToBase_eq k B hk]
-  refine isSurjective_comp B (Spec (CommRingCat.of k)) hk
-    (isSurjective_of_isIso B (Spec (CommRingCat.of k)) hk _) ?_
-  refine surjective_pointsMap_yoneda_map B (Spec (CommRingCat.of k)) hk
+  refine isSurjective_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+    (isSurjective_of_isIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) ?_
+  refine surjective_pointsMap_yoneda_map B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     (projectiveLineSiteToBase k B hk) ?_
   rw [toScheme_map_projectiveLineSiteToBase]
-  exact projectiveSpaceOver.surjective 1 (Spec (CommRingCat.of k))
+  exact projectiveSpaceOver.surjective 1 (AlgebraicGeometry.Spec (CommRingCat.of k))
 
 variable {k B hk}
 
 /-- The second leg of a cartesian square of presheaves is surjective on points as soon as the
 side opposite to it is. -/
 private theorem isSurjective_of_isPullback_presheaf
-    {W Z X Y : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    {W Z X Y : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
     {p : W ⟶ Z} {q : W ⟶ X} {g : Z ⟶ Y} {f : X ⟶ Y} (sq : IsPullback p q g f)
-    (hg : IsSurjective B (Spec (CommRingCat.of k)) hk g) :
-    IsSurjective B (Spec (CommRingCat.of k)) hk q := by
+    (hg : IsSurjective B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk g) :
+    IsSurjective B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk q := by
   intro x
-  obtain ⟨z, hz⟩ := hg (pointsMap B (Spec (CommRingCat.of k)) hk X f x)
-  obtain ⟨w, -, hwq⟩ := exists_point_of_isPullback_presheaf B (Spec (CommRingCat.of k)) hk
+  obtain ⟨z, hz⟩ := hg (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X f x)
+  obtain ⟨w, -, hwq⟩ := exists_point_of_isPullback_presheaf B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     sq z x hz
   exact ⟨w, hwq⟩
 
 /-- The first projection of a binary product of presheaves is surjective on points as soon as
 the structure morphism of the second factor is: it is its base change. -/
 theorem isSurjective_prod_fst
-    {F G : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hG : IsSurjective B (Spec (CommRingCat.of k)) hk ((base_isTerminal k B hk).from G)) :
-    IsSurjective B (Spec (CommRingCat.of k)) hk (Limits.prod.fst : F ⨯ G ⟶ F) :=
+    {F G : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hG : IsSurjective B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk ((base_isTerminal k B hk).from G)) :
+    IsSurjective B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (Limits.prod.fst : F ⨯ G ⟶ F) :=
   isSurjective_of_isPullback_presheaf (isPullback_prod_base F G).flip hG
 
 variable (k B hk)
@@ -368,33 +370,33 @@ variable (k B hk)
 /-- The structure morphism of a power of the projective line indexed by `Fin m` is surjective
 on points. -/
 theorem isSurjective_projectiveLinePowerFinToBase (m : ℕ) :
-    IsSurjective B (Spec (CommRingCat.of k)) hk (projectiveLinePowerToBase k B hk (Fin m)) := by
+    IsSurjective B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePowerToBase k B hk (Fin m)) := by
   induction m with
   | zero =>
     have := isIso_projectiveLinePowerToBase_fin_zero k B hk
-    exact isSurjective_of_isIso B (Spec (CommRingCat.of k)) hk _
+    exact isSurjective_of_isIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
   | succ m ih =>
     have heq : projectiveLinePowerToBase k B hk (Fin (m + 1)) =
         (piFinSuccIso (projectiveLineFunctor k B hk) m).hom ≫
           (Limits.prod.fst ≫ projectiveLinePowerToBase k B hk (Fin m)) :=
       (base_isTerminal k B hk).hom_ext _ _
     rw [heq]
-    exact isSurjective_comp B (Spec (CommRingCat.of k)) hk
-      (isSurjective_of_isIso B (Spec (CommRingCat.of k)) hk _)
-      (isSurjective_comp B (Spec (CommRingCat.of k)) hk
+    exact isSurjective_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+      (isSurjective_of_isIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _)
+      (isSurjective_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
         (isSurjective_prod_fst (isSurjective_projectiveLineToBase k B hk)) ih)
 
 /-- The structure morphism of a power of the projective line indexed by a finite type is
 surjective on points. -/
 theorem isSurjective_projectiveLinePowerToBase (α : Type v) [Small.{u} α] [Finite α] :
-    IsSurjective B (Spec (CommRingCat.of k)) hk (projectiveLinePowerToBase k B hk α) := by
+    IsSurjective B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePowerToBase k B hk α) := by
   have heq : projectiveLinePowerToBase k B hk α =
       (projectiveLinePowerReindexIso k B hk (Finite.equivFin α)).hom ≫
         projectiveLinePowerToBase k B hk (Fin (Nat.card α)) :=
     (base_isTerminal k B hk).hom_ext _ _
   rw [heq]
-  exact isSurjective_comp B (Spec (CommRingCat.of k)) hk
-    (isSurjective_of_isIso B (Spec (CommRingCat.of k)) hk _)
+  exact isSurjective_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+    (isSurjective_of_isIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _)
     (isSurjective_projectiveLinePowerFinToBase k B hk _)
 
 /-! ### The coordinate projection as a base change -/
@@ -446,43 +448,43 @@ theorem isPullback_coordinateProjection (n : ℕ) (I : Finset (Fin n)) :
 /-- **The coordinate projection `(ℙ¹_k)^n ⟶ (ℙ¹_k)^I` is surjective.** It is the base change of
 the structure morphism of `(ℙ¹_k)^{Iᶜ}`, which is surjective. -/
 theorem isSurjective_coordinateProjection (n : ℕ) (I : Finset (Fin n)) :
-    IsSurjective B (Spec (CommRingCat.of k)) hk (coordinateProjection k B hk n I) :=
+    IsSurjective B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (coordinateProjection k B hk n I) :=
   isSurjective_of_isPullback_presheaf (isPullback_coordinateProjection k B hk n I).flip
     (isSurjective_projectiveLinePowerToBase k B hk {j : Fin n // j ∉ I})
 
 section ChartPropertyProjection
 
-variable (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+variable (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
   [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
-  (hPetale : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.Etale g → P g)
-  (hPline : P (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)))
+  (hPetale : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.Etale g → P g)
+  (hPline : P (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 include hP hPetale hPline in
 /-- A property of morphisms of schemes which is étale local on the source and target, stable
 under base change and composition, implied by étaleness and true of `ℙ¹_k ⟶ Spec k` holds on
 every étale chart of the coordinate projection. -/
 theorem holdsOnEveryEtaleChart_coordinateProjection (n : ℕ) (I : Finset (Fin n)) :
-    HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk P
+    HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P
       (coordinateProjection k B hk n I) := by
-  have := holdsOnEveryEtaleChart_isStableUnderBaseChange B (Spec (CommRingCat.of k)) hk P hP
+  have := holdsOnEveryEtaleChart_isStableUnderBaseChange B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P hP
   have hI := isAlgebraicSpace_projectiveLinePower k B hk (↥I)
   have hJ := isAlgebraicSpace_projectiveLinePower k B hk {j : Fin n // j ∉ I}
   have hn := isAlgebraicSpace_projectiveLinePowerFin k B hk n
   have sq : IsPullback
       (ObjectProperty.homMk (coordinateProjection k B hk n I) :
-        (⟨_, hn⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶ ⟨_, hI⟩)
+        (⟨_, hn⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶ ⟨_, hI⟩)
       (ObjectProperty.homMk (coordinateProjectionCompl k B hk n I) :
-        (⟨_, hn⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶ ⟨_, hJ⟩)
+        (⟨_, hn⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶ ⟨_, hJ⟩)
       (ObjectProperty.homMk (projectiveLinePowerToBase k B hk I) :
-        (⟨_, hI⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶
-          ⟨_, isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _⟩)
+        (⟨_, hI⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
+          ⟨_, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _⟩)
       (ObjectProperty.homMk (projectiveLinePowerToBase k B hk {j : Fin n // j ∉ I}) :
-        (⟨_, hJ⟩ : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk) ⟶
-          ⟨_, isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _⟩) :=
+        (⟨_, hJ⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
+          ⟨_, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _⟩) :=
     isPullback_algebraicSpaces_homMk _ _ _ _ (isPullback_coordinateProjection k B hk n I)
   exact MorphismProperty.of_isPullback
-    (P := fun ⦃X Y : AlgebraicSpaces B (Spec (CommRingCat.of k)) hk⦄ (f : X ⟶ Y) =>
-      HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk P f.hom)
+    (P := fun ⦃X Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk⦄ (f : X ⟶ Y) =>
+      HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk P f.hom)
     sq.flip
     (holdsOnEveryEtaleChart_projectiveLinePowerToBase k B hk P hP hPetale hPline
       {j : Fin n // j ∉ I})
@@ -491,21 +493,22 @@ end ChartPropertyProjection
 
 /-- **The coordinate projection `(ℙ¹_k)^n ⟶ (ℙ¹_k)^I` is flat.** -/
 theorem isFlat_coordinateProjection (n : ℕ) (I : Finset (Fin n)) :
-    IsFlat B (Spec (CommRingCat.of k)) hk (coordinateProjection k B hk n I) :=
+    IsFlat B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (coordinateProjection k B hk n I) :=
   holdsOnEveryEtaleChart_coordinateProjection k B hk
-    (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     Flat.isEtaleLocalOnSourceAndTarget (fun _ hg => have := hg; inferInstance)
     inferInstance n I
 
 /-- **The coordinate projection `(ℙ¹_k)^n ⟶ (ℙ¹_k)^I` is locally of finite presentation.** -/
 theorem isLocallyOfFinitePresentation_coordinateProjection (n : ℕ) (I : Finset (Fin n)) :
-    IsLocallyOfFinitePresentation B (Spec (CommRingCat.of k)) hk
+    IsLocallyOfFinitePresentation B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (coordinateProjection k B hk n I) :=
   holdsOnEveryEtaleChart_coordinateProjection k B hk
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
     (fun _ hg => have := hg; inferInstance) inferInstance n I
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,9 +57,10 @@ glued, and is also what gives global uniqueness.
 * [Stacks Project, Tag 035P](https://stacks.math.columbia.edu/tag/035P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -69,7 +70,7 @@ universe u
 an integral element of the total ring of fractions comes from the ring.  This is Tag 034M. -/
 @[ega "IV 6.14.1.1" "(i)"]
 theorem IsNormalRing.exists_algebraMap_eq_of_isIntegral {B : Type u} [CommRing B]
-    (hB : IsNormalRing B) {x : FractionRing B} (hx : IsIntegral B x) :
+    (hB : IsNormalRing B) {x : FractionRing B} (hx : _root_.IsIntegral B x) :
     ∃ b : B, algebraMap B (FractionRing B) b = x :=
   letI := hB.isIntegrallyClosed
   IsIntegrallyClosed.isIntegral_iff.mp hx
@@ -85,7 +86,7 @@ noncomputable def RingHom.fractionRingMap {A B : Type u} [CommRing A] [CommRing 
 theorem RingHom.algebraMap_comp_eq_fractionRingMap_comp {A B : Type u} [CommRing A]
     [CommRing B] (φ : A →+* B) (hreg : nonZeroDivisors A ≤ (nonZeroDivisors B).comap φ) :
     (algebraMap B (FractionRing B)).comp φ =
-      (φ.fractionRingMap hreg).comp (algebraMap A (FractionRing A)) := by
+      ((fractionRingMap φ hreg)).comp (algebraMap A (FractionRing A)) := by
   ext a
   simp [RingHom.fractionRingMap]
 
@@ -96,7 +97,7 @@ noncomputable def IsNormalRing.liftIntegralClosureFractionRingValue {A B : Type 
     (hreg : nonZeroDivisors A ≤ (nonZeroDivisors B).comap φ) (hB : IsNormalRing B)
     (x : integralClosure A (FractionRing A)) : B :=
   Classical.choose (hB.exists_algebraMap_eq_of_isIntegral
-    (IsIntegral.map_of_comp_eq φ (φ.fractionRingMap hreg)
+    (IsIntegral.map_of_comp_eq φ ((RingHom.fractionRingMap φ hreg))
       (RingHom.algebraMap_comp_eq_fractionRingMap_comp φ hreg) x.property))
 
 /-- The defining property of `IsNormalRing.liftIntegralClosureFractionRingValue`. -/
@@ -106,9 +107,9 @@ theorem IsNormalRing.algebraMap_liftIntegralClosureFractionRingValue {A B : Type
     (x : integralClosure A (FractionRing A)) :
     algebraMap B (FractionRing B)
         (IsNormalRing.liftIntegralClosureFractionRingValue φ hreg hB x) =
-      φ.fractionRingMap hreg x.val :=
+      (RingHom.fractionRingMap φ hreg x.val) :=
   Classical.choose_spec (hB.exists_algebraMap_eq_of_isIntegral
-    (IsIntegral.map_of_comp_eq φ (φ.fractionRingMap hreg)
+    (IsIntegral.map_of_comp_eq φ ((RingHom.fractionRingMap φ hreg))
       (RingHom.algebraMap_comp_eq_fractionRingMap_comp φ hreg) x.property))
 
 /-- Let `φ : A → B` be a ring map carrying non-zerodivisors to non-zerodivisors, and let `B` be a
@@ -191,7 +192,7 @@ theorem IsNormalRing.liftIntegralClosureFractionRing_unique {A B : Type u}
 
 /-- In a reduced ring the non-zerodivisors are exactly the elements lying in no minimal prime. -/
 theorem mem_nonZeroDivisors_iff_forall_notMem_minimalPrimes
-    {B : Type u} [CommRing B] [IsReduced B] (b : B) :
+    {B : Type u} [CommRing B] [_root_.IsReduced B] (b : B) :
     b ∈ nonZeroDivisors B ↔ ∀ p ∈ minimalPrimes B, b ∉ p := by
   constructor
   · intro hb p hp hbp
@@ -215,7 +216,7 @@ theorem mem_nonZeroDivisors_iff_forall_notMem_minimalPrimes
 /-- A ring map under which every minimal prime of the target contracts to a minimal prime of the
 source carries non-zerodivisors to non-zerodivisors, provided the target is reduced. -/
 theorem map_mem_nonZeroDivisors_of_comap_minimalPrimes
-    {A B : Type u} [CommRing A] [CommRing B] [IsReduced B] (φ : A →+* B)
+    {A B : Type u} [CommRing A] [CommRing B] [_root_.IsReduced B] (φ : A →+* B)
     (hmap : ∀ q ∈ minimalPrimes B, Ideal.comap φ q ∈ minimalPrimes A) :
     nonZeroDivisors A ≤ (nonZeroDivisors B).comap φ := by
   intro a ha
@@ -288,42 +289,42 @@ private theorem comap_mem_minimalPrimes_appLE {X Z : Scheme.{u}} (f : Z ⟶ X)
 /-- The lift of an affine normal scheme into the normalization over an affine open, built from
 the ring-level lift of `IsNormalRing.liftIntegralClosureFractionRing` through the affine
 description of the normalization over an affine open. -/
-private noncomputable def affineLiftToNormalization {X V : Scheme.{u}} [IsReduced X]
+private noncomputable def affineLiftToNormalization {X V : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     [IsAffine V] [IsNormal V]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (U : X.Opens) (hU : IsAffineOpen U) (φ : Γ(X, U) →+* Γ(V, ⊤))
     (hmap : ∀ q ∈ minimalPrimes Γ(V, ⊤), Ideal.comap φ q ∈ minimalPrimes Γ(X, U)) :
-    V ⟶ X.normalizationScheme hX := by
+    V ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX) := by
   letI : IsAffine U := hU
   let lift := IsNormalRing.liftIntegralClosureFractionRing φ
     (map_mem_nonZeroDivisors_of_comap_minimalPrimes φ hmap) isNormalRing_sections_top
-  let c : (X.normalization hX ⁻¹ᵁ U).toScheme ≅
+  let c : ((AlgebraicGeometry.Scheme.normalization X hX) ⁻¹ᵁ U).toScheme ≅
       Spec (.of (integralClosure Γ(X, U) (FractionRing Γ(X, U)))) :=
     preimageNormalizationIsoSpecIntegralClosure hX U hU.isoSpec.symm
   exact V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom lift) ≫ c.inv ≫
-    (X.normalization hX ⁻¹ᵁ U).ι
+    ((AlgebraicGeometry.Scheme.normalization X hX) ⁻¹ᵁ U).ι
 
 /-- The affine-local lift lies over the given morphism. -/
-private theorem affineLiftToNormalization_fac {X V : Scheme.{u}} [IsReduced X]
+private theorem affineLiftToNormalization_fac {X V : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     [IsAffine V] [IsNormal V]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (U : X.Opens) (hU : IsAffineOpen U) (φ : Γ(X, U) →+* Γ(V, ⊤))
     (hmap : ∀ q ∈ minimalPrimes Γ(V, ⊤), Ideal.comap φ q ∈ minimalPrimes Γ(X, U)) :
-    affineLiftToNormalization hX U hU φ hmap ≫ X.normalization hX =
+    affineLiftToNormalization hX U hU φ hmap ≫ (AlgebraicGeometry.Scheme.normalization X hX) =
       V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) ≫ hU.fromSpec := by
   have : IsAffine U := hU
   let A := Γ(X, U)
   let lift := IsNormalRing.liftIntegralClosureFractionRing φ
     (map_mem_nonZeroDivisors_of_comap_minimalPrimes φ hmap) isNormalRing_sections_top
-  let W := X.normalization hX ⁻¹ᵁ U
+  let W := (AlgebraicGeometry.Scheme.normalization X hX) ⁻¹ᵁ U
   let c : W.toScheme ≅ Spec (.of (integralClosure A (FractionRing A))) :=
     preimageNormalizationIsoSpecIntegralClosure hX U hU.isoSpec.symm
-  have hc : c.inv ≫ (X.normalization hX ∣_ U) ≫ hU.isoSpec.hom =
+  have hc : c.inv ≫ ((AlgebraicGeometry.Scheme.normalization X hX) ∣_ U) ≫ hU.isoSpec.hom =
       Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) := by
     have hchart := preimageNormalizationIsoSpecIntegralClosure_hom_comp hX U hU.isoSpec.symm
     change c.hom ≫ Spec.map (CommRingCat.ofHom
         (algebraMap A (integralClosure A (FractionRing A)))) =
-      (X.normalization hX ∣_ U) ≫ hU.isoSpec.hom at hchart
+      ((AlgebraicGeometry.Scheme.normalization X hX) ∣_ U) ≫ hU.isoSpec.hom at hchart
     calc
       _ = c.inv ≫ c.hom ≫ Spec.map
           (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) := by
@@ -332,12 +333,12 @@ private theorem affineLiftToNormalization_fac {X V : Scheme.{u}} [IsReduced X]
   dsimp [affineLiftToNormalization, A, lift, W, c]
   simp only [Category.assoc]
   have hlocal : V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom lift) ≫ c.inv ≫
-      (X.normalization hX ∣_ U) =
+      ((AlgebraicGeometry.Scheme.normalization X hX) ∣_ U) =
         V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) ≫ hU.isoSpec.inv := by
     apply (cancel_mono hU.isoSpec.hom).1
     calc
       _ = V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom lift) ≫
-          (c.inv ≫ (X.normalization hX ∣_ U) ≫ hU.isoSpec.hom) := by
+          (c.inv ≫ ((AlgebraicGeometry.Scheme.normalization X hX) ∣_ U) ≫ hU.isoSpec.hom) := by
             simp only [Category.assoc]
       _ = V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom lift) ≫
           Spec.map (CommRingCat.ofHom
@@ -350,36 +351,36 @@ private theorem affineLiftToNormalization_fac {X V : Scheme.{u}} [IsReduced X]
   rw [← morphismRestrict_ι]
   calc
     _ = (V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom lift) ≫ c.inv ≫
-        (X.normalization hX ∣_ U)) ≫ U.ι := by rfl
+        ((AlgebraicGeometry.Scheme.normalization X hX) ∣_ U)) ≫ U.ι := by rfl
     _ = (V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) ≫ hU.isoSpec.inv) ≫ U.ι :=
           congrArg (fun k : V ⟶ U.toScheme => k ≫ U.ι) hlocal
     _ = V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) ≫ hU.fromSpec := by
           simp [Category.assoc]
 
 /-- The affine-local lift is the only lift. -/
-private theorem affineLift_unique {X V : Scheme.{u}} [IsReduced X] [IsAffine V] [IsNormal V]
+private theorem affineLift_unique {X V : Scheme.{u}} [AlgebraicGeometry.IsReduced X] [IsAffine V] [IsNormal V]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (U : X.Opens) (hU : IsAffineOpen U) (f : V ⟶ X) (hfU : ∀ x : V, f x ∈ U)
     (φ : Γ(X, U) →+* Γ(V, ⊤))
     (hφ : V.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) ≫ hU.fromSpec = f)
     (hmap : ∀ q ∈ minimalPrimes Γ(V, ⊤), Ideal.comap φ q ∈ minimalPrimes Γ(X, U))
-    (g : V ⟶ X.normalizationScheme hX) (hg : g ≫ X.normalization hX = f) :
+    (g : V ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX)) (hg : g ≫ (AlgebraicGeometry.Scheme.normalization X hX) = f) :
     g = affineLiftToNormalization hX U hU φ hmap := by
   classical
   let A := Γ(X, U)
   let B := Γ(V, ⊤)
-  let W := X.normalization hX ⁻¹ᵁ U
+  let W := (AlgebraicGeometry.Scheme.normalization X hX) ⁻¹ᵁ U
   let c : W.toScheme ≅ Spec (.of (integralClosure A (FractionRing A))) :=
     preimageNormalizationIsoSpecIntegralClosure hX U hU.isoSpec.symm
   let lift := IsNormalRing.liftIntegralClosureFractionRing φ
     (map_mem_nonZeroDivisors_of_comap_minimalPrimes φ hmap) isNormalRing_sections_top
   have hchart : c.hom ≫ Spec.map
       (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) =
-      (X.normalization hX ∣_ U) ≫ hU.isoSpec.hom :=
+      ((AlgebraicGeometry.Scheme.normalization X hX) ∣_ U) ≫ hU.isoSpec.hom :=
     preimageNormalizationIsoSpecIntegralClosure_hom_comp hX U hU.isoSpec.symm
-  have hrange : Set.range g.base ⊆ (W : Set (X.normalizationScheme hX)) := by
+  have hrange : Set.range g.base ⊆ (W : Set ((AlgebraicGeometry.Scheme.normalizationScheme X hX))) := by
     rintro y ⟨x, rfl⟩
-    change (X.normalization hX) (g x) ∈ U
+    change ((AlgebraicGeometry.Scheme.normalization X hX)) (g x) ∈ U
     rw [← Scheme.Hom.comp_apply, hg]
     exact hfU x
   have hrange' : Set.range g.base ⊆ Set.range W.ι := by
@@ -390,10 +391,10 @@ private theorem affineLift_unique {X V : Scheme.{u}} [IsReduced X] [IsAffine V] 
     V.isoSpec.inv ≫ gW ≫ c.hom
   have hchart' : c.hom ≫
       Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) ≫
-      hU.fromSpec = W.ι ≫ X.normalization hX := by
+      hU.fromSpec = W.ι ≫ (AlgebraicGeometry.Scheme.normalization X hX) := by
     rw [← Category.assoc, hchart]
     simp only [Category.assoc, hU.isoSpec_hom_fromSpec]
-    exact morphismRestrict_ι (X.normalization hX) U
+    exact morphismRestrict_ι ((AlgebraicGeometry.Scheme.normalization X hX)) U
   have hspec : m ≫ Spec.map
       (CommRingCat.ofHom (algebraMap A (integralClosure A (FractionRing A)))) =
       Spec.map (CommRingCat.ofHom φ) := by
@@ -403,7 +404,7 @@ private theorem affineLift_unique {X V : Scheme.{u}} [IsReduced X] [IsAffine V] 
           (c.hom ≫ Spec.map (CommRingCat.ofHom
             (algebraMap A (integralClosure A (FractionRing A)))) ≫ hU.fromSpec) := by
               simp only [m, Category.assoc]
-      _ = V.isoSpec.inv ≫ gW ≫ W.ι ≫ X.normalization hX := by
+      _ = V.isoSpec.inv ≫ gW ≫ W.ι ≫ (AlgebraicGeometry.Scheme.normalization X hX) := by
         simpa only [Category.assoc] using
           congrArg (fun k => V.isoSpec.inv ≫ gW ≫ k) hchart'
       _ = V.isoSpec.inv ≫ f := by rw [← Category.assoc gW, hgW, hg]
@@ -494,21 +495,21 @@ private theorem normalizationLiftChartHom_comap_minimalPrimes {X Z : Scheme.{u}}
   simpa [q'] using hr
 
 /-- The affine-local lift on one member of the cover. -/
-private noncomputable def normalizationLiftOnIndex {X Z : Scheme.{u}} [IsReduced X] [IsNormal Z]
+private noncomputable def normalizationLiftOnIndex {X Z : Scheme.{u}} [AlgebraicGeometry.IsReduced X] [IsNormal Z]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (f : Z ⟶ X) (hgeneric : ∀ η : genericPoints Z, f η.val ∈ genericPoints X)
-    (i : normalizationLiftIndex f) : (i.val.2).toScheme ⟶ X.normalizationScheme hX :=
+    (i : normalizationLiftIndex f) : (i.val.2).toScheme ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX) :=
   letI : IsAffine i.val.2.toScheme := i.property.2.1
   letI : IsNormal i.val.2.toScheme := isNormal_open i.val.2
   affineLiftToNormalization hX i.val.1 i.property.1 (normalizationLiftChartHom f i)
     (normalizationLiftChartHom_comap_minimalPrimes f hgeneric i)
 
 /-- The local lift lies over the given morphism. -/
-private theorem normalizationLiftOnIndex_fac {X Z : Scheme.{u}} [IsReduced X] [IsNormal Z]
+private theorem normalizationLiftOnIndex_fac {X Z : Scheme.{u}} [AlgebraicGeometry.IsReduced X] [IsNormal Z]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (f : Z ⟶ X) (hgeneric : ∀ η : genericPoints Z, f η.val ∈ genericPoints X)
     (i : normalizationLiftIndex f) :
-    normalizationLiftOnIndex hX f hgeneric i ≫ X.normalization hX = (i.val.2).ι ≫ f := by
+    normalizationLiftOnIndex hX f hgeneric i ≫ (AlgebraicGeometry.Scheme.normalization X hX) = (i.val.2).ι ≫ f := by
   let U : X.Opens := i.val.1
   let V : Z.Opens := i.val.2
   have hU : IsAffineOpen U := i.property.1
@@ -547,18 +548,18 @@ private theorem normalizationLiftOnIndex_fac {X Z : Scheme.{u}} [IsReduced X] [I
                 (IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU)
       _ = V.ι ≫ f := by simp
   calc
-    normalizationLiftOnIndex hX f hgeneric i ≫ X.normalization hX
+    normalizationLiftOnIndex hX f hgeneric i ≫ (AlgebraicGeometry.Scheme.normalization X hX)
         = V.toScheme.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) ≫ hU.fromSpec :=
       affineLiftToNormalization_fac hX U hU φ
         (normalizationLiftChartHom_comap_minimalPrimes f hgeneric i)
     _ = V.ι ≫ f := hφ
 
 /-- The local lift on one member of the cover is the only lift there. -/
-private theorem normalizationLiftOnIndex_unique {X Z : Scheme.{u}} [IsReduced X] [IsNormal Z]
+private theorem normalizationLiftOnIndex_unique {X Z : Scheme.{u}} [AlgebraicGeometry.IsReduced X] [IsNormal Z]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (f : Z ⟶ X) (hgeneric : ∀ η : genericPoints Z, f η.val ∈ genericPoints X)
-    (i : normalizationLiftIndex f) (g : i.val.2.toScheme ⟶ X.normalizationScheme hX)
-    (hg : g ≫ X.normalization hX = i.val.2.ι ≫ f) :
+    (i : normalizationLiftIndex f) (g : i.val.2.toScheme ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX))
+    (hg : g ≫ (AlgebraicGeometry.Scheme.normalization X hX) = i.val.2.ι ≫ f) :
     g = normalizationLiftOnIndex hX f hgeneric i := by
   let  : IsAffine i.val.2.toScheme := i.property.2.1
   let  : IsNormal i.val.2.toScheme := isNormal_open i.val.2
@@ -571,12 +572,12 @@ private theorem normalizationLiftOnIndex_unique {X Z : Scheme.{u}} [IsReduced X]
     (normalizationLiftChartHom_comap_minimalPrimes f hgeneric i) g hg
 
 /-- Uniqueness of a lift to the normalization, for a reduced target. -/
-private theorem normalization_lift_unique_of_isReduced {X Z : Scheme.{u}} [IsReduced X]
+private theorem normalization_lift_unique_of_isReduced {X Z : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     [IsNormal Z]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (f : Z ⟶ X) (hgeneric : ∀ η : genericPoints Z, f η.val ∈ genericPoints X)
-    (g₁ g₂ : Z ⟶ X.normalizationScheme hX)
-    (h₁ : g₁ ≫ X.normalization hX = f) (h₂ : g₂ ≫ X.normalization hX = f) : g₁ = g₂ := by
+    (g₁ g₂ : Z ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX))
+    (h₁ : g₁ ≫ (AlgebraicGeometry.Scheme.normalization X hX) = f) (h₂ : g₂ ≫ (AlgebraicGeometry.Scheme.normalization X hX) = f) : g₁ = g₂ := by
   apply (normalizationLiftCover f).hom_ext
   intro i
   exact (normalizationLiftOnIndex_unique hX f hgeneric i (i.val.2.ι ≫ g₁)
@@ -585,14 +586,14 @@ private theorem normalization_lift_unique_of_isReduced {X Z : Scheme.{u}} [IsRed
         (by simp [Category.assoc, h₂])).symm
 
 /-- The universal property of the normalization, for a reduced target. -/
-private theorem existsUnique_lift_normalization_of_isReduced {X Z : Scheme.{u}} [IsReduced X]
+private theorem existsUnique_lift_normalization_of_isReduced {X Z : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (f : Z ⟶ X) [IsNormal Z]
     (hgeneric : ∀ η : genericPoints Z, f η.val ∈ genericPoints X) :
-    ∃! g : Z ⟶ X.normalizationScheme hX, g ≫ X.normalization hX = f := by
+    ∃! g : Z ⟶ (AlgebraicGeometry.Scheme.normalizationScheme X hX), g ≫ (AlgebraicGeometry.Scheme.normalization X hX) = f := by
   let 𝒰 := normalizationLiftCover f
   let g := normalizationLiftOnIndex hX f hgeneric
-  have hg (i : 𝒰.I₀) : g i ≫ X.normalization hX = 𝒰.f i ≫ f :=
+  have hg (i : 𝒰.I₀) : g i ≫ (AlgebraicGeometry.Scheme.normalization X hX) = 𝒰.f i ≫ f :=
     normalizationLiftOnIndex_fac hX f hgeneric i
   have hglue (i j : 𝒰.I₀) :
       Limits.pullback.fst (𝒰.f i) (𝒰.f j) ≫ g i =
@@ -609,7 +610,7 @@ private theorem existsUnique_lift_normalization_of_isReduced {X Z : Scheme.{u}} 
     · exact (Category.assoc _ _ _).trans
         ((congrArg (fun k => Limits.pullback.snd (𝒰.f i) (𝒰.f j) ≫ k) (hg j)).trans
           (Limits.pullback.condition_assoc f).symm)
-  have hfac : 𝒰.glueMorphisms g hglue ≫ X.normalization hX = f := by
+  have hfac : 𝒰.glueMorphisms g hglue ≫ (AlgebraicGeometry.Scheme.normalization X hX) = f := by
     apply 𝒰.hom_ext
     intro i
     rw [← Category.assoc, 𝒰.ι_glueMorphisms g hglue i]
@@ -712,16 +713,17 @@ private theorem exists_homeomorph_nilradical_subschemeι (X : Scheme.{u}) :
     fun _ ↦ rfl⟩
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks Project, Tag 035O.** The normalization of `X` is canonically the normalization of
 the reduction of `X`: there is an isomorphism of normalizations over `X`. -/
 theorem exists_normalizationScheme_iso_reduction (X : Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    ∃ e : X.normalizationScheme hX ≅
-        X.nilradical.subscheme.normalizationScheme (X.finite_irreducibleComponents_reduction hX),
-      e.hom ≫ X.nilradical.subscheme.normalization
-          (X.finite_irreducibleComponents_reduction hX) ≫ X.nilradical.subschemeι =
-        X.normalization hX := by
+    ∃ e : (normalizationScheme X hX) ≅
+        (normalizationScheme X.nilradical.subscheme ((finite_irreducibleComponents_reduction X hX))),
+      e.hom ≫ (normalization X.nilradical.subscheme
+          ((finite_irreducibleComponents_reduction X hX))) ≫ X.nilradical.subschemeι =
+        (normalization X hX) := by
   classical
   let I := X.nilradical
   let α := I.subschemeι
@@ -729,7 +731,7 @@ theorem exists_normalizationScheme_iso_reduction (X : Scheme.{u})
   have hres (x : I.subscheme) : IsIso (α.residueFieldMap x) :=
     isIso_residueFieldMap_of_stalkMap_surjective α x (α.stalkMap_surjective x)
   obtain ⟨E, hE⟩ := exists_genericPointResidueSpectrum_iso α eX heX hres
-  let hred := X.finite_irreducibleComponents_reduction hX
+  let hred := (finite_irreducibleComponents_reduction X hX)
   let f := Scheme.fromGenericPointResidueFields X
   let f' := Scheme.fromGenericPointResidueFields I.subscheme
   have : QuasiCompact f := Scheme.quasiCompactFromGenericPointResidueFields X hX
@@ -751,7 +753,7 @@ theorem exists_normalizationScheme_iso_reduction (X : Scheme.{u})
     simp
   have hUP : ∀ (T : Scheme.{u}) (j : Scheme.genericPointResidueSpectrum I.subscheme ⟶ T)
       (q : T ⟶ I.subscheme), IsIntegralHom q → j ≫ q = f' →
-        ∃! k : X.normalizationScheme hX ⟶ T,
+        ∃! k : (normalizationScheme X hX) ⟶ T,
           (E.hom ≫ f.toNormalization) ≫ k = j ∧ k ≫ q = g := by
     intro T j q hq hj
     let j₀ : Scheme.genericPointResidueSpectrum X ⟶ T := E.inv ≫ j
@@ -796,7 +798,7 @@ theorem existsUnique_lift_normalization {X Z : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (f : Z ⟶ X) [IsNormal Z]
     (hgeneric : ∀ η : genericPoints Z, f η.val ∈ genericPoints X) :
-    ∃! g : Z ⟶ X.normalizationScheme hX, g ≫ X.normalization hX = f := by
+    ∃! g : Z ⟶ (normalizationScheme X hX), g ≫ (normalization X hX) = f := by
   let α := X.nilradical.subschemeι
   obtain ⟨eX, heX⟩ := exists_homeomorph_nilradical_subschemeι X
   obtain ⟨f', hf', -⟩ := Scheme.existsUnique_lift_nilradical_subschemeι f
@@ -809,19 +811,19 @@ theorem existsUnique_lift_normalization {X Z : Scheme.{u}}
     rw [← heX']
     exact mem_genericPoints_of_generalizingMap
       eX.symm.isOpenEmbedding.generalizingMap (hgeneric η)
-  obtain ⟨e, he⟩ := X.exists_normalizationScheme_iso_reduction hX
-  have : IsReduced X.nilradical.subscheme := by
+  obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.exists_normalizationScheme_iso_reduction X hX)
+  have : AlgebraicGeometry.IsReduced X.nilradical.subscheme := by
     simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := X) ⊤
   obtain ⟨g, hg, huniq⟩ := existsUnique_lift_normalization_of_isReduced
-    (X.finite_irreducibleComponents_reduction hX) f' hf'generic
+    ((finite_irreducibleComponents_reduction X hX)) f' hf'generic
   refine ⟨g ≫ e.inv, ?_, ?_⟩
   · rw [← he]
     simp only [Category.assoc, Iso.inv_hom_id_assoc]
     rw [← Category.assoc, hg, hf']
   · intro g' hg'
-    have hcomp : (g' ≫ e.hom) ≫ X.nilradical.subscheme.normalization
-        (X.finite_irreducibleComponents_reduction hX) = f' := by
+    have hcomp : (g' ≫ e.hom) ≫ (normalization X.nilradical.subscheme
+        ((finite_irreducibleComponents_reduction X hX))) = f' := by
       apply (cancel_mono α).1
       simpa only [α, Category.assoc, he, hf'] using hg'
     calc
@@ -833,3 +835,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

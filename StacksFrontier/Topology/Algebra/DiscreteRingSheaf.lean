@@ -34,6 +34,7 @@ covered object is not the discrete topology.
   discrete topologies.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -41,6 +42,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w v u u' w'
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 /-- The universe lift of a commutative ring, to be given the discrete topology. -/
 def DiscreteULift (R : Type u) : Type max u w := ULift.{w} R
@@ -202,3 +204,4 @@ theorem isSheaf_comp_discreteULiftFunctor {C : Type u'} [Category.{v} C]
 end TopCommRingCat
 
 end
+end Stacks

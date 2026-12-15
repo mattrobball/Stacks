@@ -77,13 +77,15 @@ as documentation rather than for necessity:
 * [Stacks Project, Tag 036O](https://stacks.math.columbia.edu/tag/036O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An fppf covering of an affine scheme has a finite refinement by affine schemes; each
 member of the refinement is an affine open subscheme of a member of the original covering.
@@ -91,15 +93,15 @@ member of the refinement is an affine open subscheme of a member of the original
 The range of each member of the refinement is open because a flat morphism locally of finite
 presentation is universally open (Stacks 01UA) and an affine open has open range, and the affine
 base is quasi-compact, so finitely many of those ranges already cover it. -/
-theorem exists_finite_affine_fppf_refinement {T : Scheme.{u}} [IsAffine T]
-    (U : T.Cover.{v} Scheme.fppfPrecoverage) :
-    ∃ (V : T.AffineCover.{u} (@Flat.{u} ⊓ @LocallyOfFinitePresentation.{u}))
+theorem exists_finite_affine_fppf_refinement {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (U : T.Cover.{v} AlgebraicGeometry.Scheme.fppfPrecoverage) :
+    ∃ (V : T.AffineCover.{u} (@AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u}))
         (refinement : V.cover.toPreZeroHypercover.Hom U.toPreZeroHypercover),
-      Finite V.I₀ ∧ ∀ j, IsOpenImmersion (refinement.h₀ j) := by
+      Finite V.I₀ ∧ ∀ j, AlgebraicGeometry.IsOpenImmersion (refinement.h₀ j) := by
   classical
-  have hdata := (Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀
-  have hflat (j) : Flat (U.f j) := (hdata.2 j).1
-  have hlfp (j) : LocallyOfFinitePresentation (U.f j) := (hdata.2 j).2
+  have hdata := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀
+  have hflat (j) : AlgebraicGeometry.Flat (U.f j) := (hdata.2 j).1
+  have hlfp (j) : AlgebraicGeometry.LocallyOfFinitePresentation (U.f j) := (hdata.2 j).2
   have hcov : ∀ t : T, ∃ i y, U.f i y = t := by
     intro t
     obtain ⟨i, y, hy⟩ := hdata.1 t
@@ -107,23 +109,23 @@ theorem exists_finite_affine_fppf_refinement {T : Scheme.{u}} [IsAffine T]
   let i (t : T) : U.I₀ := (hcov t).choose
   let y (t : T) : U.X (i t) := (hcov t).choose_spec.choose
   have hy (t : T) : U.f (i t) (y t) = t := (hcov t).choose_spec.choose_spec
-  have data (t : T) := exists_isAffineOpen_mem_and_subset
+  have data (t : T) := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := U.X (i t)) (x := y t) (U := ⊤) (by simp)
   let W (t : T) : (U.X (i t)).Opens := (data t).choose
-  have hW (t : T) : IsAffineOpen (W t) := (data t).choose_spec.1
+  have hW (t : T) : AlgebraicGeometry.IsAffineOpen (W t) := (data t).choose_spec.1
   have hxW (t : T) : y t ∈ W t := (data t).choose_spec.2.1
-  let g (t : T) : Spec Γ(U.X (i t), W t) ⟶ T := (hW t).fromSpec ≫ U.f (i t)
+  let g (t : T) : AlgebraicGeometry.Spec Γ(U.X (i t), W t) ⟶ T := (hW t).fromSpec ≫ U.f (i t)
   have hopen (t : T) : IsOpen (Set.range (g t)) := by
-    convert (U.f (i t)).isOpenMap _ (IsOpenImmersion.isOpen_range (hW t).fromSpec) using 1
+    convert (U.f (i t)).isOpenMap _ (AlgebraicGeometry.IsOpenImmersion.isOpen_range (hW t).fromSpec) using 1
     ext z
-    simp only [Set.mem_range, Set.mem_image, g, Scheme.Hom.comp_apply]
+    simp only [Set.mem_range, Set.mem_image, g, AlgebraicGeometry.Scheme.Hom.comp_apply]
     aesop
   have hmemrange (t : T) : t ∈ Set.range (g t) := by
     refine ⟨(hW t).isoSpec.hom ⟨y t, hxW t⟩, ?_⟩
     have hh : ((hW t).isoSpec.hom ≫ (hW t).fromSpec) ⟨y t, hxW t⟩ = y t := by
-      rw [IsAffineOpen.isoSpec_hom_fromSpec]; rfl
+      rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom_fromSpec]; rfl
     have hh' : (hW t).fromSpec ((hW t).isoSpec.hom ⟨y t, hxW t⟩) = y t := hh
-    simpa only [g, Scheme.Hom.comp_apply, hh'] using hy t
+    simpa only [g, AlgebraicGeometry.Scheme.Hom.comp_apply, hh'] using hy t
   obtain ⟨s, hs₀⟩ := CompactSpace.elim_nhds_subcover
     (fun t : T => Set.range (g t)) fun t => (hopen t).mem_nhds (hmemrange t)
   have hs : ∀ t : T, ∃ q : s, t ∈ Set.range (g q.val) := by
@@ -132,7 +134,7 @@ theorem exists_finite_affine_fppf_refinement {T : Scheme.{u}} [IsAffine T]
     rw [← hs₀, Set.mem_iUnion] at ht
     rcases ht with ⟨q, _, ⟨hq, rfl⟩, hqt⟩
     exact ⟨⟨q, hq⟩, hqt⟩
-  let V : T.AffineCover.{u} (@Flat.{u} ⊓ @LocallyOfFinitePresentation.{u}) :=
+  let V : T.AffineCover.{u} (@AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
     { I₀ := s
       X q := Γ(U.X (i q.val), W q.val)
       f q := g q.val
@@ -144,7 +146,7 @@ theorem exists_finite_affine_fppf_refinement {T : Scheme.{u}} [IsAffine T]
   exact ⟨V, { s₀ q := i q.val
               h₀ q := (hW q.val).fromSpec
               w₀ q := rfl },
-    inferInstanceAs (Finite s), fun q => inferInstanceAs (IsOpenImmersion (hW q.val).fromSpec)⟩
+    inferInstanceAs (Finite s), fun q => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (hW q.val).fromSpec)⟩
 
 /-- **Stacks Project, Tag 036H, fppf case.** A property of morphisms of schemes which is
 Zariski local on the source and on the target, which is preserved by precomposition with flat
@@ -152,18 +154,18 @@ morphisms locally of finite presentation, and which descends along a surjective 
 finite presentation of affine schemes, is fppf local on the source.
 
 Deliberately untagged; see the implementation notes. -/
-theorem isLocalAtSource_fppf_of_affine_descent (P : MorphismProperty Scheme.{u})
-    [P.RespectsLeft (@Flat.{u} ⊓ @LocallyOfFinitePresentation.{u})]
-    [IsZariskiLocalAtSource P] [IsZariskiLocalAtTarget P]
-    (hAffine : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-      (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → Flat g → LocallyOfFinitePresentation g →
+theorem isLocalAtSource_fppf_of_affine_descent (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsLeft (@AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u})]
+    [AlgebraicGeometry.IsZariskiLocalAtSource P] [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    (hAffine : ∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+      (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → AlgebraicGeometry.Flat g → AlgebraicGeometry.LocallyOfFinitePresentation g →
         P (g ≫ f) → P f) :
-    P.IsLocalAtSource Scheme.fppfPrecoverage := by
+    P.IsLocalAtSource AlgebraicGeometry.Scheme.fppfPrecoverage := by
   refine isLocalAtSource_of_affineCriterion (P := P)
-    (Q := @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u})
-    (K := Scheme.fppfPrecoverage.{u})
+    (Q := @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u})
+    (K := AlgebraicGeometry.Scheme.fppfPrecoverage.{u})
     (fun U i ↦ ?_) (fun {X Y} _ _ f U hU ↦ ?_)
-  · exact ((Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀).2 i
+  · exact ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀).2 i
   · obtain ⟨V, r, hfinite, hopen⟩ :=
       exists_finite_affine_fppf_refinement
         (T := X) { __ := U.toPreZeroHypercover, mem₀ := U.mem₀ }
@@ -171,8 +173,8 @@ theorem isLocalAtSource_fppf_of_affine_descent (P : MorphismProperty Scheme.{u})
     exact affine_descent_of_refinement P f
       { __ := U.toPreZeroHypercover, mem₀ := U.mem₀ } V r hopen hU
       (fun g f₀ hg hQ hcomp ↦ hAffine g f₀ hg hQ.1 hQ.2 hcomp)
-      ⟨sigmaDesc_of_hasRingHomProperty (Q := @Flat.{u}) V.f fun j ↦ (V.map_prop j).1,
-        sigmaDesc_of_hasRingHomProperty (Q := @LocallyOfFinitePresentation.{u}) V.f
+      ⟨sigmaDesc_of_hasRingHomProperty (Q := @AlgebraicGeometry.Flat.{u}) V.f fun j ↦ (V.map_prop j).1,
+        sigmaDesc_of_hasRingHomProperty (Q := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) V.f
           fun j ↦ (V.map_prop j).2⟩
 
 /-- **Stacks Project, Tag 036O.** Being locally of finite type is local on the source for the
@@ -186,33 +188,34 @@ Deliberately untagged; see the implementation notes. -/
 @[ega "IV 11.3.16" "local finite type of g", sga "3 V 9.1" "partial"]
 instance LocallyOfFiniteType.isLocalAtSource_fppfPrecoverage :
     MorphismProperty.IsLocalAtSource
-      (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
+      (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
   letI : MorphismProperty.RespectsLeft
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-      (@Flat.{u} ⊓ @LocallyOfFinitePresentation.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
     { precomp := fun i hi f hf => by
-        have : LocallyOfFinitePresentation i := hi.2
-        have : LocallyOfFiniteType f := hf
+        have : AlgebraicGeometry.LocallyOfFinitePresentation i := hi.2
+        have : AlgebraicGeometry.LocallyOfFiniteType f := hf
         exact inferInstance }
-  letI : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  letI : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget
-      (P := @LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
-  isLocalAtSource_fppf_of_affine_descent (@LocallyOfFiniteType.{u})
+  letI : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  letI : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
+      (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
+  isLocalAtSource_fppf_of_affine_descent (@AlgebraicGeometry.LocallyOfFiniteType.{u})
     fun {_X' _X _Y} _ _ _ g f hg hgflat hglfp hcomp => by
-      have : Surjective g := hg
-      have : Flat g := hgflat
-      have : LocallyOfFinitePresentation g := hglfp
-      rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)]
+      have : AlgebraicGeometry.Surjective g := hg
+      have : AlgebraicGeometry.Flat g := hgflat
+      have : AlgebraicGeometry.LocallyOfFinitePresentation g := hglfp
+      rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)]
       refine RingHom.finiteType_of_comp_of_faithfullyFlat_of_finitePresentation
         (f := f.appTop.hom) (g := g.appTop.hom) ?_ ?_
-        (Scheme.Hom.finitePresentation_appTop g)
-      · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-          HasRingHomProperty.appTop (@LocallyOfFiniteType.{u}) (g ≫ f) hcomp
-      · exact (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
+        (AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop g)
+      · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+          AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (g ≫ f) hcomp
+      · exact (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
           ⟨inferInstance, inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

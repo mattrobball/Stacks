@@ -19,15 +19,17 @@ epimorphic onto `𝒢 ⊗ p^*t^*𝒥`.
 * `AlgebraicGeometry.Space.tensorPullbackThickeningIdeal_hom_ext`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Maps out of the image of a module under a colimit-preserving functor are determined by its
 elements**: two maps `F M ⟶ X` agreeing after `F (r ↦ r m)` for every `m ∈ M` are equal, since
@@ -37,7 +39,7 @@ theorem hom_ext_of_preservesColimits_homFromSelfOfElement {R : Type u} [CommRing
     {M : ModuleCat.{u} R} {X : C} {φ ψ : F.obj M ⟶ X}
     (h : ∀ m : M, F.map (homFromSelfOfElement M m) ≫ φ = F.map (homFromSelfOfElement M m) ≫ ψ) :
     φ = ψ := by
-  let π : ∐ (fun _ : M => ModuleCat.of R R) ⟶ M := Sigma.desc fun m => homFromSelfOfElement M m
+  let π : ∐ (fun _ : M => ModuleCat.of R R) ⟶ M := Limits.Sigma.desc fun m => homFromSelfOfElement M m
   have : Epi π := by
     refine (ModuleCat.epi_iff_surjective π).2 fun m =>
       ⟨(Sigma.ι (fun _ : M => ModuleCat.of R R) m).hom 1, ?_⟩
@@ -71,9 +73,9 @@ theorem hom_ext_of_preservesColimits_sections {R : Type u} [CommRing R] {C D : T
   rw [← Functor.map_comp_assoc, ← Functor.map_comp_assoc, hF, Functor.map_comp_assoc,
     Functor.map_comp_assoc, H m]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {U U' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (h : U ⟶ U') (hiso : IsIso (Subfunctor.toRange ((schemeSpaceFunctor B S hS).map h).hom))
   (hfo : IsFirstOrderThickening B S hS ((schemeSpaceFunctor B S hS).obj U')
     (Subfunctor.range ((schemeSpaceFunctor B S hS).map h).hom))
@@ -122,3 +124,4 @@ theorem tensorPullbackThickeningIdeal_hom_ext {N : SheafOfModules.{u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

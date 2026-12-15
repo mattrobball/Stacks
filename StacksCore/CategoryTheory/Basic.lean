@@ -12,6 +12,7 @@ probably be moved to their own file eventually.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 add_to_stacks 0014 "the type / category of all categories" Cat
@@ -30,10 +31,10 @@ add_to_stacks 0018 "the type / category of all groupoids" Grpd
 to its endomorphism monoid, which for groupoids is a group by `CategoryTheory.End.group`"]
 instance CategoryTheory.SingleObj.isEquivalence_functor {C : Type*} [Category* C]
     [Subsingleton C] {X : C} {M : Type*} [Monoid M] (f : M ≃* End X) :
-    (functor f.toMonoidHom).IsEquivalence where
+    (SingleObj.functor f.toMonoidHom).IsEquivalence where
   full := ⟨End.homEquiv.surjective.comp f.surjective⟩
   faithful := ⟨fun h ↦ f.injective (End.homEquiv.injective h)⟩
-  essSurj := ⟨fun _ ↦ ⟨star M, ⟨eqToIso <| Subsingleton.elim _ _⟩⟩⟩
+  essSurj := ⟨fun _ ↦ ⟨SingleObj.star M, ⟨eqToIso <| Subsingleton.elim _ _⟩⟩⟩
 
 add_to_stacks 001A CategoryTheory.instGroupoidDiscrete
 add_to_stacks 001C "structure for fully faithful functors, carrying the preimage of each morphism
@@ -44,14 +45,14 @@ add_to_stacks 001D "predicate for strictly full subcategories"
 @[stacks 001F]
 lemma CategoryTheory.SingleObj.faithful_mapHom_iff {M N : Type*} [Monoid M] [Monoid N]
     {f : M →* N} : f.toFunctor.Faithful ↔ Function.Injective f :=
-  ⟨fun h ↦ h.map_injective (X := star M) (Y := star M),
-  fun h ↦ ⟨by simpa [MonoidHom.toFunctor, mapHom] using fun _ ↦ h⟩⟩
+  ⟨fun h ↦ h.map_injective (X := SingleObj.star M) (Y := SingleObj.star M),
+  fun h ↦ ⟨by simpa [MonoidHom.toFunctor, SingleObj.mapHom] using fun _ ↦ h⟩⟩
 
 @[stacks 001F]
 lemma CategoryTheory.SingleObj.full_mapHom_iff {M N : Type*} [Monoid M] [Monoid N]
     {f : M →* N} : f.toFunctor.Full ↔ Function.Surjective f :=
-  ⟨fun h ↦ h.map_surjective (X := star M) (Y := star M),
-  fun h ↦ ⟨by simpa [MonoidHom.toFunctor, mapHom] using fun _ ↦ h⟩⟩
+  ⟨fun h ↦ h.map_surjective (X := SingleObj.star M) (Y := SingleObj.star M),
+  fun h ↦ ⟨by simpa [MonoidHom.toFunctor, SingleObj.mapHom] using fun _ ↦ h⟩⟩
 
 add_to_stacks 001G Over.mapForget
 
@@ -86,3 +87,4 @@ def CategoryTheory.Equivalence.mkOfIsos {C D : Type*} [Category* C] [Category* D
   (NatIso.ofComponents (fun X ↦ (i X).symm))
 
 add_to_stacks 003E NatTrans.hcomp
+end Stacks

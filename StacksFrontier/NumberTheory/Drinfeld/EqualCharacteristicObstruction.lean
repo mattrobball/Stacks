@@ -75,7 +75,7 @@ public theorem exists_fg_submodule_of_isCompact {C : Set E} (hC : IsCompact C) :
 /-- An element of a finite extension of `ℚ_p` all of whose powers lie in a compact set is
 integral over `ℤ_p`. -/
 public theorem isIntegral_of_pow_mem_of_isCompact {C : Set E} (hC : IsCompact C) {a : E}
-    (ha : ∀ n : ℕ, a ^ n ∈ C) : IsIntegral ℤ_[p] a := by
+    (ha : ∀ n : ℕ, a ^ n ∈ C) : _root_.IsIntegral ℤ_[p] a := by
   obtain ⟨M, hM, hCM⟩ := exists_fg_submodule_of_isCompact (p := p) hC
   have := isNoetherian_of_fg_of_noetherian M hM
   refine isIntegral_of_submodule_noetherian (Algebra.adjoin ℤ_[p] {a}) ?_ a
@@ -91,23 +91,23 @@ end Compact
 
 section Curve
 
-variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} [IsIntegral X]
-  (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f]
+variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+  (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
-omit [Finite k] [IsCurve k f] [Smooth f] [IsProper f] in
+omit [Finite k] [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] in
 include f in
 /-- The characteristic of `k` vanishes in the residue field `κ_v` of every completion. -/
 public theorem natCast_ringChar_residueField (v : Place X.functionField) :
     ((ringChar k : ℕ) : IsLocalRing.ResidueField v.integers) = 0 := by
   have h0 : ((ringChar k : ℕ) : X.functionField) = 0 := by
-    rw [← map_natCast (fieldToStalk f (genericPoint X)).hom, ringChar.Nat.cast_ringChar,
+    rw [← map_natCast (AlgebraicGeometry.fieldToStalk f (genericPoint X)).hom, ringChar.Nat.cast_ringChar,
       map_zero]
   have h1 : ((ringChar k : ℕ) : v.completion) = 0 := by
     rw [← map_natCast v.coeRingHom, h0, map_zero]
   have h2 : ((ringChar k : ℕ) : v.integers) = 0 := Subtype.ext (by simpa using h1)
   rw [← map_natCast (IsLocalRing.residue v.integers), h2, map_zero]
 
-omit [IsCurve k f] [Smooth f] [IsProper f] in
+omit [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] in
 include f in
 /-- **The residue cardinalities are divisible by the characteristic**: `p ∣ q_v`. -/
 public theorem ringChar_dvd_residueCard (v : Place X.functionField) :
@@ -131,10 +131,10 @@ closure of `ℤ_p` in `Ω` at one place `v`, then `u_v ≠ q_v⁻¹ det ρ(F_v)`
 with `(t, u)`. In particular, for `ℓ = p` the conclusion of Stacks Theorem 03VT fails for every
 eigenform satisfying its hypothesis `u_v ∈ Z̄_p^*`. -/
 public theorem not_isFrobeniusCompatible_of_eq_ringChar [ConnectedSpace X]
-    (base : GeometricPoint X) {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : ℓ = ringChar k)
+    (base : AlgebraicGeometry.GeometricPoint X) {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : ℓ = ringChar k)
     {Ω : Type*} [Field Ω] [Algebra ℚ_[ℓ] Ω] [Algebra ℤ_[ℓ] Ω] [IsScalarTower ℤ_[ℓ] ℚ_[ℓ] Ω]
     (E : TopologicalFieldExtension ℚ_[ℓ]) (j : E.carrier →ₐ[ℚ_[ℓ]] Ω)
-    (ρ : EtaleFundamentalGroup X base →* GL (Fin 2) E.carrier)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X base →* GL (Fin 2) E.carrier)
     (hρ : Continuous fun g => (ρ g : Matrix (Fin 2) (Fin 2) E.carrier))
     (t u : Place X.functionField → Ω) (v : Place X.functionField)
     (hu : ∃ w : (integralClosure ℤ_[ℓ] Ω)ˣ, ((w : integralClosure ℤ_[ℓ] Ω) : Ω) = u v) :
@@ -145,7 +145,7 @@ public theorem not_isFrobeniusCompatible_of_eq_ringChar [ConnectedSpace X]
   obtain ⟨w, hw⟩ := hu
   let : Algebra ℤ_[ℓ] E.carrier := Algebra.compHom _ (algebraMap ℤ_[ℓ] ℚ_[ℓ])
   have : IsScalarTower ℤ_[ℓ] ℚ_[ℓ] E.carrier := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have := compactSpace_etaleFundamentalGroup X base
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X base
   have : IsTopologicalRing E.carrier := IsModuleTopology.isTopologicalRing ℚ_[ℓ] E.carrier
   let D := Matrix.GeneralLinearGroup.det.comp ρ
   have hD : ∀ g, ((D g : E.carrierˣ) : E.carrier) =
@@ -153,16 +153,16 @@ public theorem not_isFrobeniusCompatible_of_eq_ringChar [ConnectedSpace X]
     Matrix.GeneralLinearGroup.val_det_apply _
   let C := Set.range fun g => Matrix.det (ρ g : Matrix (Fin 2) (Fin 2) E.carrier)
   have hC : IsCompact C := isCompact_range hρ.matrix_det
-  have hdet_int : ∀ g, IsIntegral ℤ_[ℓ] (Matrix.det (ρ g : Matrix (Fin 2) (Fin 2) E.carrier)) :=
+  have hdet_int : ∀ g, _root_.IsIntegral ℤ_[ℓ] (Matrix.det (ρ g : Matrix (Fin 2) (Fin 2) E.carrier)) :=
     fun g => isIntegral_of_pow_mem_of_isCompact hC fun n =>
       ⟨g ^ n, by beta_reduce; rw [← hD, ← hD, map_pow, Units.val_pow_eq_pow_val]⟩
   set a := Matrix.det (ρ F : Matrix (Fin 2) (Fin 2) E.carrier) with ha_def
-  have hainv : IsIntegral ℤ_[ℓ] a⁻¹ := by
+  have hainv : _root_.IsIntegral ℤ_[ℓ] a⁻¹ := by
     have h := hdet_int F⁻¹
     rwa [← hD, map_inv, Units.val_inv_eq_inv_val, hD] at h
   have ha0 : a ≠ 0 := by rw [ha_def, ← hD]; exact (D F).ne_zero
-  have hja : IsIntegral ℤ_[ℓ] (j a⁻¹) := hainv.map (j.restrictScalars ℤ_[ℓ])
-  have huint : IsIntegral ℤ_[ℓ] (u v) := hw ▸ (w : integralClosure ℤ_[ℓ] Ω).property
+  have hja : _root_.IsIntegral ℤ_[ℓ] (j a⁻¹) := hainv.map (j.restrictScalars ℤ_[ℓ])
+  have huint : _root_.IsIntegral ℤ_[ℓ] (u v) := hw ▸ (w : integralClosure ℤ_[ℓ] Ω).property
   have hu0 : u v ≠ 0 := by
     rw [← hw]
     exact fun h => w.ne_zero (Subtype.ext h)
@@ -176,10 +176,10 @@ public theorem not_isFrobeniusCompatible_of_eq_ringChar [ConnectedSpace X]
     rw [map_inv₀, hdet]
     change (q : Ω)⁻¹ = (q : Ω)⁻¹ * j a * (j a)⁻¹
     rw [mul_assoc, mul_inv_cancel₀ hja0, mul_one]
-  have hint : IsIntegral ℤ_[ℓ] (algebraMap ℚ_[ℓ] Ω ((q : ℚ_[ℓ]))⁻¹) := by
+  have hint : _root_.IsIntegral ℤ_[ℓ] (algebraMap ℚ_[ℓ] Ω ((q : ℚ_[ℓ]))⁻¹) := by
     rw [map_inv₀, map_natCast, hqinv]
     exact huint.mul hja
-  have hint' : IsIntegral ℤ_[ℓ] ((q : ℚ_[ℓ]))⁻¹ :=
+  have hint' : _root_.IsIntegral ℤ_[ℓ] ((q : ℚ_[ℓ]))⁻¹ :=
     (isIntegral_algHom_iff ((Algebra.ofId ℚ_[ℓ] Ω).restrictScalars ℤ_[ℓ])
       (algebraMap ℚ_[ℓ] Ω).injective).1 hint
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.1 hint'

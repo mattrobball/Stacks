@@ -44,9 +44,10 @@ forms of the structure map. What is left is `inv h ≫ h = 𝟙`.
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w v' u' w'
 
@@ -99,3 +100,4 @@ def inverseCompTwoIsoId : TwoIso ((inverse f).comp f) (RingedToposHom.id X) wher
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

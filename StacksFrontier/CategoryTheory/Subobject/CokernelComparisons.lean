@@ -39,9 +39,11 @@ comparison `image.preComp` of images.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory.Subobject
 
 /-- **The modular comparison of quotients of subobjects.** For subobjects `V`, `W`, `B` of `X` with
 `B ≤ V`, the inclusion of `V` into `V ⊔ W` identifies `V/((V ⊓ W) ⊔ B)` with `(V ⊔ W)/(B ⊔ W)`. -/
@@ -149,3 +151,4 @@ def cokernelMapIso {C : Type*} [Category C] [Abelian C] {X Y : C} (e : X ≅ Y)
     (underlyingMapIso_ofLE e P Q h)
 
 end CategoryTheory.Subobject
+end Stacks

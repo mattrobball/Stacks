@@ -32,9 +32,10 @@ Stacks 03DX (2) taken over the site of `s` (not of `s.shrink`): `Φ = modulePull
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -43,6 +44,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -150,7 +152,7 @@ theorem clauseOneTarget_square_overSite_of_slots :
             (toScheme_map_chartSection_comp_fibreToBase s f L ψ (locusPoint w)
               (locusOpen_locusPoint w))
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj ≫
-          (Scheme.Modules.pullbackId _).hom.app
+          (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj) :
         quasicoherentPullbackObj s.site s.base s.containsBase
             ((ofUnitalHom s f L ψ).chartSection (locusPoint w) (locusOpen_locusPoint w))
@@ -249,7 +251,7 @@ theorem clauseOneTarget_square_overSite_of_slots :
             (toScheme_map_chartSection_comp_fibreToBase s f L ψ (locusPoint w)
               (locusOpen_locusPoint w))
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj ≫
-          (Scheme.Modules.pullbackId _).hom.app
+          (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj) :
         quasicoherentPullbackObj s.site s.base s.containsBase
             ((ofUnitalHom s f L ψ).chartSection (locusPoint w) (locusOpen_locusPoint w))
@@ -289,3 +291,4 @@ theorem clauseOneTarget_square_overSite_of_slots :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

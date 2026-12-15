@@ -61,6 +61,7 @@ category the presheaves take values in.
 * [Stacks Project, Tag 00VM](https://stacks.math.columbia.edu/tag/00VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -68,6 +69,7 @@ open CategoryTheory Opposite
 universe t v u
 
 namespace CategoryTheory.Presieve.Arrows
+open scoped _root_.CategoryTheory.Presieve _root_.CategoryTheory.Presieve.Arrows
 
 variable {C : Type u} [Category.{v} C] {Q Q' : Cᵒᵖ ⥤ Type t} {Y : C} {I : Type*} {X : I → C}
   (π : (i : I) → X i ⟶ Y) {W : I → I → C} (pr₁ : (i j : I) → W i j ⟶ X i)
@@ -79,7 +81,7 @@ compatible.** A cospan into `X i` and `X j` whose composites to `Y` agree factor
 fibre product `X i ×_Y X j`, so agreement there is agreement against every test object. -/
 theorem compatible_of_isPullback (y : (i : I) → Q.obj (op (X i)))
     (hy : ∀ i j, Q.map (pr₁ i j).op (y i) = Q.map (pr₂ i j).op (y j)) :
-    Compatible Q π y := by
+    Presieve.Arrows.Compatible Q π y := by
   intro i j Z gi gj hg
   have h₁ : Q.map gi.op (y i) =
       Q.map ((hW i j).lift gi gj hg).op (Q.map (pr₁ i j).op (y i)) := by
@@ -112,11 +114,11 @@ theorem existsUnique_amalgamation_of_maps
       θP i j (Q.map (pr₁ i j).op s) = Q'.map (pr₁ i j).op (θX i s))
     (h₂ : ∀ (i j : I) (s : Q.obj (op (X j))),
       θP i j (Q.map (pr₂ i j).op s) = Q'.map (pr₂ i j).op (θX j s))
-    (h' : ∀ y : (i : I) → Q'.obj (op (X i)), Compatible Q' π y →
+    (h' : ∀ y : (i : I) → Q'.obj (op (X i)), Presieve.Arrows.Compatible Q' π y →
       ∃! s, ∀ i, Q'.map (π i).op s = y i)
-    (y : (i : I) → Q.obj (op (X i))) (hy : Compatible Q π y) :
+    (y : (i : I) → Q.obj (op (X i))) (hy : Presieve.Arrows.Compatible Q π y) :
     ∃! s, ∀ i, Q.map (π i).op s = y i := by
-  have hy' : Compatible Q' π fun i => θX i (y i) := by
+  have hy' : Presieve.Arrows.Compatible Q' π fun i => θX i (y i) := by
     refine compatible_of_isPullback π pr₁ pr₂ hW _ fun i j => ?_
     rw [← h₁ i j, ← h₂ i j, hy i j (W i j) (pr₁ i j) (pr₂ i j) (hW i j).w]
   obtain ⟨s', hs', huniq'⟩ := h' _ hy'
@@ -150,3 +152,4 @@ theorem isSheafFor_ofArrows_of_maps
 end CategoryTheory.Presieve.Arrows
 
 end
+end Stacks

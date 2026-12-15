@@ -105,13 +105,15 @@ Stacks 0GKJ names as its example.
 * [Stacks Project, Tag 0BQ3](https://stacks.math.columbia.edu/tag/0BQ3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally quasi-finite morphism locally of finite type onto a geometrically unibranch
 locally Noetherian scheme carries an integer-valued weighting `w` which is nonnegative, whose
@@ -142,12 +144,12 @@ with its trace maps on abelian sheaves and on D(Y_étale, Λ), is the theorem \
 `exists_weighting_derivedWeightedTraceMod_of_isGeometricallyUnibranch` of the namespace \
 `AlgebraicGeometry.SmallEtale`"]
 public theorem exists_weighting_genericSeparableDegree_of_isGeometricallyUnibranch
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [IsLocallyNoetherian Y] (hY : IsGeometricallyUnibranch Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (hY : IsGeometricallyUnibranch Y) :
     ∃ w : X → ℤ,
       IsWeighting f w ∧
       (∀ x : X, 0 ≤ w x) ∧
-      (∀ (X' Y' : Scheme.{u}) (q : X' ⟶ X) (f' : X' ⟶ Y') (g : Y' ⟶ Y),
+      (∀ (X' Y' : AlgebraicGeometry.Scheme.{u}) (q : X' ⟶ X) (f' : X' ⟶ Y') (g : Y' ⟶ Y),
         IsPullback q f' f g → IsWeighting f' (w ∘ q)) ∧
       ∀ (x : X)
         (κY : Type u) [Field κY]
@@ -190,8 +192,8 @@ under base change; the full first assertion of Stacks 0GKJ is
 that `0 ≤ w x` is all the sign information there is: the weight vanishes at a point of the
 source whose strict henselization has empty generic fibre over the generic point below it. -/
 public theorem exists_nonneg_weighting_of_isGeometricallyUnibranch
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [IsLocallyNoetherian Y] (hY : IsGeometricallyUnibranch Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (hY : IsGeometricallyUnibranch Y) :
     ∃ w : X → ℤ, IsWeighting f w ∧ ∀ x : X, 0 ≤ w x := by
   obtain ⟨w, hw, hnonneg, -, -⟩ :=
     exists_weighting_genericSeparableDegree_of_isGeometricallyUnibranch f hY
@@ -201,8 +203,8 @@ public theorem exists_nonneg_weighting_of_isGeometricallyUnibranch
 scheme carries a nonnegative integer-valued weighting: a normal scheme is geometrically
 unibranch. This is the example Stacks 0GKJ names, a normal variety as the base. -/
 public theorem exists_nonneg_weighting_of_isNormal
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [IsLocallyNoetherian Y] [IsNormal Y] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [IsNormal Y] :
     ∃ w : X → ℤ, IsWeighting f w ∧ ∀ x : X, 0 ≤ w x :=
   exists_nonneg_weighting_of_isGeometricallyUnibranch f isGeometricallyUnibranch_of_isNormal
 
@@ -214,8 +216,8 @@ No hypothesis is placed on the new base: that is the point of the closing remark
 which observes that the restricted weighting is a weighting of the base change while in general
 having no description in terms of the base change itself. -/
 public theorem exists_nonneg_weighting_of_isPullback
-    {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {p : X' ⟶ X} {f' : X' ⟶ Y'} {g : Y' ⟶ Y}
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsLocallyNoetherian Y]
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {p : X' ⟶ X} {f' : X' ⟶ Y'} {g : Y' ⟶ Y}
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.IsLocallyNoetherian Y]
     (hY : IsGeometricallyUnibranch Y) (sq : IsPullback p f' f g) :
     ∃ w' : X' → ℤ, IsWeighting f' w' ∧ ∀ x' : X', 0 ≤ w' x' := by
   obtain ⟨w, hw, hnonneg⟩ := exists_nonneg_weighting_of_isGeometricallyUnibranch f hY
@@ -233,11 +235,12 @@ morphism witnessing that is the closed immersion of the closed point `(2)` into 
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.WeightedTrace.NoPositiveWeighting`, which puts
 this theorem together with that witness and so needs no hypothesis. -/
 public theorem not_exists_positive_weighting_of_not_universallyOpen
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    (hf : ¬ UniversallyOpen f) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    (hf : ¬ AlgebraicGeometry.UniversallyOpen f) :
     ¬ ∃ w : X → ℤ, IsWeighting f w ∧ ∀ x : X, 0 < w x := fun ⟨_, hw, hpos⟩ =>
   hf (universallyOpen_of_positive_weighting hw hpos)
 
 end AlgebraicGeometry
 
 end
+end Stacks

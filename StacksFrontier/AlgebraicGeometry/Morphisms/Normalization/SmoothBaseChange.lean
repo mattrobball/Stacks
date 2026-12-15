@@ -83,13 +83,15 @@ generic point of the fibre, hence a generic point of `X`.
 * [Stacks Project, Tag 07TD](https://stacks.math.columbia.edu/tag/07TD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generic points of a fibre over a generic point -/
 
@@ -100,7 +102,7 @@ A point of `X` specializing to it lies over a point of `Y` specializing to `y`, 
 itself, so it lies in the fibre; the fibre inclusion is an embedding, so the specialization
 happens inside the fibre, where the point is generic. -/
 @[ega "0 2.1.8" "partial"]
-theorem mem_genericPoints_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
+theorem mem_genericPoints_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (hy : y ∈ genericPoints Y) {z : f.fiber y} (hz : z ∈ genericPoints (f.fiber y)) :
     f.fiberι y z ∈ genericPoints X := by
   refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).2 fun x hx ↦ ?_
@@ -111,7 +113,7 @@ theorem mem_genericPoints_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) {y : Y}
     (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq y).1 hy _
       (by simpa only [hfz] using hx.map f.continuous)
   have hlift : f.fiberι y ((f.fiberHomeo y).symm ⟨x, hxy⟩) = x :=
-    Scheme.Hom.fiberι_fiberHomeo_symm f y ⟨x, hxy⟩
+    AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm f y ⟨x, hxy⟩
   have hspec : (f.fiberHomeo y).symm ⟨x, hxy⟩ ⤳ z :=
     (f.fiberι y).isEmbedding.isInducing.specializes_iff.mp (by rwa [hlift])
   rw [← hlift,
@@ -129,8 +131,8 @@ is a generic point of the fibre of the first projection over `ζ`. That fibre is
 of the fibre of `φ` over `y` along `κ(y) ⟶ κ(ζ)`, hence flat over it, so the image of `w` is a
 generic point of the fibre of `φ` over `y`, and `y` being generic that image is a generic point
 of `X`. -/
-theorem mem_genericPoints_pullbackSnd_of_flat {X Y Z : Scheme.{u}} (g : Z ⟶ Y) (φ : X ⟶ Y)
-    [Flat φ] (hg : ∀ z : Z, z ∈ genericPoints Z → g z ∈ genericPoints Y)
+theorem mem_genericPoints_pullbackSnd_of_flat {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y) (φ : X ⟶ Y)
+    [AlgebraicGeometry.Flat φ] (hg : ∀ z : Z, z ∈ genericPoints Z → g z ∈ genericPoints Y)
     {w : ↥(pullback g φ)} (hw : w ∈ genericPoints ↥(pullback g φ)) :
     pullback.snd g φ w ∈ genericPoints X := by
   set ζ : Z := pullback.fst g φ w
@@ -138,23 +140,23 @@ theorem mem_genericPoints_pullbackSnd_of_flat {X Y Z : Scheme.{u}} (g : Z ⟶ Y)
   -- The comparison of the fibre of the first projection over `ζ` with the fibre of `φ` over
   -- `g ζ`, which is a base change of `Spec κ(ζ) ⟶ Spec κ(g ζ)`.
   have hfac : (pullback.fst g φ).fiberι ζ ≫ pullback.snd g φ ≫ φ =
-      ((pullback.fst g φ).fiberToSpecResidueField ζ ≫ Spec.map (g.residueFieldMap ζ)) ≫
+      ((pullback.fst g φ).fiberToSpecResidueField ζ ≫ AlgebraicGeometry.Spec.map (g.residueFieldMap ζ)) ≫
         Y.fromSpecResidueField (g ζ) := by
-    rw [Category.assoc, Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
       ← pullback.condition, ← Category.assoc, ← Category.assoc,
-      Scheme.Hom.fiber_fac (pullback.fst g φ) ζ]
+      AlgebraicGeometry.Scheme.Hom.fiber_fac (pullback.fst g φ) ζ]
   set μ : (pullback.fst g φ).fiber ζ ⟶ φ.fiber (g ζ) :=
     pullback.lift ((pullback.fst g φ).fiberι ζ ≫ pullback.snd g φ)
-      ((pullback.fst g φ).fiberToSpecResidueField ζ ≫ Spec.map (g.residueFieldMap ζ))
+      ((pullback.fst g φ).fiberToSpecResidueField ζ ≫ AlgebraicGeometry.Spec.map (g.residueFieldMap ζ))
       (by rw [Category.assoc]; exact hfac)
   have hsq : IsPullback μ ((pullback.fst g φ).fiberToSpecResidueField ζ)
-      (φ.fiberToSpecResidueField (g ζ)) (Spec.map (g.residueFieldMap ζ)) :=
-    isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback g φ).flip ζ
-  have hfieldflat : Flat (Spec.map (g.residueFieldMap ζ)) := by
-    rw [Flat.SpecMap_iff]
+      (φ.fiberToSpecResidueField (g ζ)) (AlgebraicGeometry.Spec.map (g.residueFieldMap ζ)) :=
+    AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback g φ).flip ζ
+  have hfieldflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (g.residueFieldMap ζ)) := by
+    rw [AlgebraicGeometry.Flat.SpecMap_iff]
     exact RingHom.Flat.of_isField (Field.toIsField (Y.residueField (g ζ))) _
-  have hμflat : Flat μ :=
-    MorphismProperty.of_isPullback (P := @Flat) hsq.flip hfieldflat
+  have hμflat : AlgebraicGeometry.Flat μ :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hsq.flip hfieldflat
   -- `w`, read in the fibre of the first projection over `ζ`.
   set w' : (pullback.fst g φ).fiber ζ := ((pullback.fst g φ).fiberHomeo ζ).symm ⟨w, rfl⟩ with hw'
   have hw'generic : w' ∈ genericPoints ((pullback.fst g φ).fiber ζ) :=
@@ -162,8 +164,8 @@ theorem mem_genericPoints_pullbackSnd_of_flat {X Y Z : Scheme.{u}} (g : Z ⟶ Y)
   have hcomp : μ ≫ φ.fiberι (g ζ) = (pullback.fst g φ).fiberι ζ ≫ pullback.snd g φ :=
     pullback.lift_fst _ _ _
   have himage : φ.fiberι (g ζ) (μ w') = pullback.snd g φ w := by
-    rw [← Scheme.Hom.comp_apply, hcomp, Scheme.Hom.comp_apply, hw',
-      Scheme.Hom.fiberι_fiberHomeo_symm]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw',
+      AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
   rw [← himage]
   exact mem_genericPoints_fiberι φ hy (mem_genericPoints_of_flat μ hw'generic)
 
@@ -171,28 +173,28 @@ theorem mem_genericPoints_pullbackSnd_of_flat {X Y Z : Scheme.{u}} (g : Z ⟶ Y)
 
 section
 
-variable {X Y : Scheme.{u}} (φ : X ⟶ Y) [Flat φ]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [AlgebraicGeometry.Flat φ]
   (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
   (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
 
 /-- A generic point of an irreducible component of the base change of the normalization morphism
 of `Y` along a flat `φ` lies over a generic point of an irreducible component of `Y`. -/
 private theorem mem_genericPoints_pullbackFst_normalization
-    {z : ↥(pullback (Y.normalization hY) φ)}
-    (hz : z ∈ genericPoints ↥(pullback (Y.normalization hY) φ)) :
-    (pullback.fst (Y.normalization hY) φ ≫ Y.normalization hY) z ∈ genericPoints Y := by
-  rw [Scheme.Hom.comp_apply]
+    {z : ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)}
+    (hz : z ∈ genericPoints ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)) :
+    (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ ≫ (AlgebraicGeometry.Scheme.normalization Y hY)) z ∈ genericPoints Y := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact Scheme.normalization_mem_genericPoints Y hY
-    (mem_genericPoints_of_flat (pullback.fst (Y.normalization hY) φ) hz)
+    (mem_genericPoints_of_flat (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ) hz)
 
 /-- A generic point of an irreducible component of the base change of the normalization morphism
 of `Y` along a flat `φ` is carried by the second projection to a generic point of an irreducible
 component of `X`. -/
 private theorem mem_genericPoints_pullbackSnd_normalization
-    {z : ↥(pullback (Y.normalization hY) φ)}
-    (hz : z ∈ genericPoints ↥(pullback (Y.normalization hY) φ)) :
-    pullback.snd (Y.normalization hY) φ z ∈ genericPoints X :=
-  mem_genericPoints_pullbackSnd_of_flat (Y.normalization hY) φ
+    {z : ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)}
+    (hz : z ∈ genericPoints ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)) :
+    pullback.snd ((AlgebraicGeometry.Scheme.normalization Y hY)) φ z ∈ genericPoints X :=
+  mem_genericPoints_pullbackSnd_of_flat ((AlgebraicGeometry.Scheme.normalization Y hY)) φ
     (fun _ hz ↦ Scheme.normalization_mem_genericPoints Y hY hz) hz
 
 /-- The normalization square of a flat morphism along which the base change of the normalization
@@ -203,33 +205,33 @@ This is the conclusion of [Stacks, Tag 07TD] for a flat morphism with that one e
 for a smooth morphism the property holds, which is
 `AlgebraicGeometry.isPullback_normalizationSchemeMap_of_smooth`. -/
 theorem isPullback_normalizationSchemeMap_of_flat
-    (hnormal : IsNormal (pullback (Y.normalization hY) φ)) :
-    IsPullback (normalizationSchemeMap φ hX hY) (X.normalization hX) (Y.normalization hY) φ := by
-  have hsq : normalizationSchemeMap φ hX hY ≫ Y.normalization hY
-      = X.normalization hX ≫ φ := normalizationSchemeMap_normalization φ hX hY
+    (hnormal : IsNormal (pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)) :
+    IsPullback (normalizationSchemeMap φ hX hY) ((AlgebraicGeometry.Scheme.normalization X hX)) ((AlgebraicGeometry.Scheme.normalization Y hY)) φ := by
+  have hsq : normalizationSchemeMap φ hX hY ≫ (AlgebraicGeometry.Scheme.normalization Y hY)
+      = (AlgebraicGeometry.Scheme.normalization X hX) ≫ φ := normalizationSchemeMap_normalization φ hX hY
   have := hnormal
-  have hXνnormal : IsNormal (X.normalizationScheme hX) := Scheme.isNormal_normalizationScheme X hX
+  have hXνnormal : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) := Scheme.isNormal_normalizationScheme X hX
   -- The morphism from the normalization of `X` into the fibre product.
-  set lift : X.normalizationScheme hX ⟶ pullback (Y.normalization hY) φ :=
-    pullback.lift (normalizationSchemeMap φ hX hY) (X.normalization hX) hsq with hliftdef
+  set lift : (AlgebraicGeometry.Scheme.normalizationScheme X hX) ⟶ pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ :=
+    pullback.lift (normalizationSchemeMap φ hX hY) ((AlgebraicGeometry.Scheme.normalization X hX)) hsq with hliftdef
   -- The morphism back, from the universal property of the normalization of `X`.
   obtain ⟨u, hu, -⟩ := Scheme.existsUnique_lift_normalization hX
-    (pullback.snd (Y.normalization hY) φ)
+    (pullback.snd ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)
     (fun η ↦ mem_genericPoints_pullbackSnd_normalization φ hY η.property)
   -- One composite is the identity because only one morphism lifts `ν_X` through itself.
-  have hunique := Scheme.existsUnique_lift_normalization hX (X.normalization hX)
+  have hunique := Scheme.existsUnique_lift_normalization hX ((AlgebraicGeometry.Scheme.normalization X hX))
     (fun η ↦ Scheme.normalization_mem_genericPoints X hX η.property)
-  have hliftu : lift ≫ u = 𝟙 (X.normalizationScheme hX) :=
+  have hliftu : lift ≫ u = 𝟙 ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) :=
     hunique.unique (by rw [Category.assoc, hu, hliftdef, pullback.lift_snd])
       (Category.id_comp _)
   -- The other composite is the identity because only one morphism lifts the first projection.
   have huniqueY := Scheme.existsUnique_lift_normalization hY
-    (pullback.fst (Y.normalization hY) φ ≫ Y.normalization hY)
+    (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ ≫ (AlgebraicGeometry.Scheme.normalization Y hY))
     (fun η ↦ mem_genericPoints_pullbackFst_normalization φ hY η.property)
-  have hfst : u ≫ normalizationSchemeMap φ hX hY = pullback.fst (Y.normalization hY) φ :=
+  have hfst : u ≫ normalizationSchemeMap φ hX hY = pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ :=
     huniqueY.unique
       (by rw [Category.assoc, hsq, ← Category.assoc, hu, pullback.condition]) rfl
-  have hulift : u ≫ lift = 𝟙 (pullback (Y.normalization hY) φ) := by
+  have hulift : u ≫ lift = 𝟙 (pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ) := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, hliftdef, pullback.lift_fst, hfst, Category.id_comp]
     · rw [Category.assoc, hliftdef, pullback.lift_snd, hu, Category.id_comp]
@@ -252,16 +254,16 @@ assertion of the tag, `AlgebraicGeometry.finite_irreducibleComponents_of_smooth`
 with the uniqueness of the isomorphism over `X`, is
 `AlgebraicGeometry.existsUnique_normalizationScheme_iso_pullback_of_smooth`. -/
 @[sga "3 X 8.9" "more general"]
-theorem isPullback_normalizationSchemeMap_of_smooth {X Y : Scheme.{u}} (φ : X ⟶ Y) [Smooth φ]
+theorem isPullback_normalizationSchemeMap_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [AlgebraicGeometry.Smooth φ]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite) :
     IsPullback
       (normalizationSchemeMap φ (finite_irreducibleComponents_of_smooth φ hY) hY)
-      (X.normalization (finite_irreducibleComponents_of_smooth φ hY))
-      (Y.normalization hY) φ := by
-  have : IsNormal (Y.normalizationScheme hY) := Scheme.isNormal_normalizationScheme Y hY
+      ((AlgebraicGeometry.Scheme.normalization X (finite_irreducibleComponents_of_smooth φ hY)))
+      ((AlgebraicGeometry.Scheme.normalization Y hY)) φ := by
+  have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) := Scheme.isNormal_normalizationScheme Y hY
   exact isPullback_normalizationSchemeMap_of_flat φ
     (finite_irreducibleComponents_of_smooth φ hY) hY
-    (isNormal_of_smooth (pullback.fst (Y.normalization hY) φ))
+    (isNormal_of_smooth (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ))
 
 /-- **Normalization and smooth morphisms.** Let `φ : X ⟶ Y` be a smooth morphism of schemes and
 assume every quasi-compact open of `Y` has finitely many irreducible components. Then the same is
@@ -272,23 +274,23 @@ Existence is the cartesian square `AlgebraicGeometry.isPullback_normalizationSch
 uniqueness holds because the only endomorphism of `X^ν` over `X` is the identity, by the universal
 property `AlgebraicGeometry.Scheme.existsUnique_lift_normalization`. -/
 @[stacks 07TD]
-theorem existsUnique_normalizationScheme_iso_pullback_of_smooth {X Y : Scheme.{u}} (φ : X ⟶ Y)
-    [Smooth φ] (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite) :
+theorem existsUnique_normalizationScheme_iso_pullback_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y)
+    [AlgebraicGeometry.Smooth φ] (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite) :
     ∃ hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite,
-      ∃! e : X.normalizationScheme hX ≅ pullback φ (Y.normalization hY),
-        e.hom ≫ pullback.fst φ (Y.normalization hY) = X.normalization hX := by
+      ∃! e : (AlgebraicGeometry.Scheme.normalizationScheme X hX) ≅ pullback φ ((AlgebraicGeometry.Scheme.normalization Y hY)),
+        e.hom ≫ pullback.fst φ ((AlgebraicGeometry.Scheme.normalization Y hY)) = (AlgebraicGeometry.Scheme.normalization X hX) := by
   set hX := finite_irreducibleComponents_of_smooth φ hY
   refine ⟨hX, ?_⟩
   have h := isPullback_normalizationSchemeMap_of_smooth φ hY
-  let e : X.normalizationScheme hX ≅ pullback φ (Y.normalization hY) :=
-    h.isoPullback ≪≫ pullbackSymmetry (Y.normalization hY) φ
-  have he : e.hom ≫ pullback.fst φ (Y.normalization hY) = X.normalization hX := by
+  let e : (AlgebraicGeometry.Scheme.normalizationScheme X hX) ≅ pullback φ ((AlgebraicGeometry.Scheme.normalization Y hY)) :=
+    h.isoPullback ≪≫ pullbackSymmetry ((AlgebraicGeometry.Scheme.normalization Y hY)) φ
+  have he : e.hom ≫ pullback.fst φ ((AlgebraicGeometry.Scheme.normalization Y hY)) = (AlgebraicGeometry.Scheme.normalization X hX) := by
     simp [e]
   refine ⟨e, he, fun e' he' ↦ ?_⟩
-  have : IsNormal (X.normalizationScheme hX) := Scheme.isNormal_normalizationScheme X hX
-  have hunique := Scheme.existsUnique_lift_normalization hX (X.normalization hX)
+  have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) := Scheme.isNormal_normalizationScheme X hX
+  have hunique := Scheme.existsUnique_lift_normalization hX ((AlgebraicGeometry.Scheme.normalization X hX))
     (fun η ↦ Scheme.normalization_mem_genericPoints X hX η.property)
-  have heinv : e.inv ≫ X.normalization hX = pullback.fst φ (Y.normalization hY) := by
+  have heinv : e.inv ≫ (AlgebraicGeometry.Scheme.normalization X hX) = pullback.fst φ ((AlgebraicGeometry.Scheme.normalization Y hY)) := by
     rw [← he, Iso.inv_hom_id_assoc]
   have hid : e'.hom ≫ e.inv = 𝟙 _ :=
     hunique.unique (by rw [Category.assoc, heinv, he']) (Category.id_comp _)
@@ -298,3 +300,4 @@ theorem existsUnique_normalizationScheme_iso_pullback_of_smooth {X Y : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

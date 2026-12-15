@@ -61,15 +61,17 @@ base change statement is the abstract
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.PresheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space.SymAlgSections
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
 
 /-- The degree-one generator of `Sym(ℰ)` at a section `m` of `ℰ` is the sheafification unit
@@ -103,7 +105,7 @@ theorem symmetricAlgebraGen_app (V : SmallEtale B S hS W.obj) (m : F.val.obj (op
     (isLocallyInjective_id_structureRingSheaf B S hS W)
     (isLocallySurjective_id_structureRingSheaf B S hS W)
     (wEqualsLocallyBijective_smallEtale B S hS W) (hasWeakSheafify_smallEtale B S hS W) _ _
-    (symPowIntGen F.val) (op V) m
+    (PresheafOfModules.symPowIntGen F.val) (op V) m
 
 /-- **The comparison carries the generator `ι m` to the degree-one section `m`.** -/
 theorem symSectionsRingHom_ι (V : SmallEtale B S hS W.obj) (m : F.val.obj (op V)) :
@@ -266,7 +268,7 @@ theorem map_chartSymAlgHom_ι {U V : SmallEtale B S hS W.obj} (f : V ⟶ U) (m :
 /-- **Over an affine chart trivializing `ℰ` the comparison is bijective**: it is the
 identification `AlgebraicGeometry.Space.SymAlgSections.symSectionsRingEquiv`. -/
 theorem bijective_chartSymAlgHom (V : SmallEtale B S hS W.obj)
-    (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     {ι : Type u} [Finite ι]
     (e : SheafOfModules.over (R := structureRingSheaf B S hS W) F V ≅
       SheafOfModules.free (R := (structureRingSheaf B S hS W).over V) ι) :
@@ -295,8 +297,8 @@ def chartSectionsBasis (V : SmallEtale B S hS W.obj) {ι : Type u} [DecidableEq 
 /-- **The base change of the sections of `ℰ` over an affine chart to an affine chart above it
 trivializing `ℰ` on `ι ≃ n` is free on `n`**, `ℰ` being quasi-coherent. -/
 def baseChangeSectionsBasis {U V : SmallEtale B S hS W.obj} (f : V ⟶ U)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (hFq : SheafOfModules.IsQuasicoherentOnSite.{u + 1, u, u, u} F)
     {ι : Type u} [DecidableEq ι] [Finite ι]
     (e : SheafOfModules.over (R := structureRingSheaf B S hS W) F V ≅
@@ -317,8 +319,8 @@ comparison over `V` bijective, the base change of the comparison over `U` along
 `𝒪(U) ⟶ 𝒪(V)` is bijective: both sides are carried to the sections over `V` by the base-change
 comparisons of the two quasi-coherent modules, and `Sym` commutes with base change. -/
 theorem bijective_baseChange_chartSymAlgHom {U V : SmallEtale B S hS W.obj} (f : V ⟶ U)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (hFq : SheafOfModules.IsQuasicoherentOnSite.{u + 1, u, u, u} F)
     (hAq : AlgebraSheaf.IsQuasicoherent (symmetricAlgebraSheaf B S hS W F))
     (hbij : Function.Bijective (chartSymAlgHom B S hS W F V)) :
@@ -358,3 +360,4 @@ end ChartRing
 end AlgebraicGeometry.Space.SymAlgSections
 
 end
+end Stacks

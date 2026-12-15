@@ -192,7 +192,7 @@ and the choice of `d₀` lives there. -/
 public theorem exists_surjective_fibreCohomology_twistModule
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) (hf : AlgebraicGeometry.IsProper f)
-    (F L : X.Modules) [IsInvertibleModule X L] [F.IsCoherent]
+    (F L : X.Modules) [IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)]
     {V : Scheme.{u}} (v : V ⟶ X) [IsClosedImmersion v]
     (hv : v.ker = baseIdealSheaf A (IsLocalRing.maximalIdeal A) f)
     (g : V ⟶ Spec (CommRingCat.of (A ⧸ IsLocalRing.maximalIdeal A)))
@@ -209,20 +209,20 @@ public theorem exists_surjective_fibreCohomology_twistModule
             ((Scheme.Modules.pullback v).obj (twistModule X L F d)) 0).hom).hom) := by
   have := hf
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : PresheafOfModules.IsFiniteType (Opens.grothendieckTopology (X : TopCat)) F.val :=
     Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteType F
-      ‹_root_.SheafOfModules.IsCoherent F›.isFiniteType
+      ‹Root.SheafOfModules.IsCoherent F›.isFiniteType
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.GradedProperCohomology.exists_isZero_rightDerived_kernelIdealPowerQuotientDropTwist
       f F L v hv g hg hsq hL
   refine ⟨d₀, fun d hd => ?_⟩
   have hv' : v.ker = baseIdealSheaf A (IsLocalRing.maximalIdeal A) f ^ 1 := by
     rw [pow_one]; exact hv
-  have hcoh : (twistModule X L F d).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent (twistModule X L F d)) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X F
       (tensorPowModule X L d)
-  have : (twistModule X L F d).IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
+  have : (twistModule X L F d).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   -- The quotient projection `ℱ(d) ⟶ ℱ(d) / 𝔪 ℱ(d)` is surjective on `H⁰`.
   have : Epi (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived 0).map
       (cokernel.π (C := X.Modules)

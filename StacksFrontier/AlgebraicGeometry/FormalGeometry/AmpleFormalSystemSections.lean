@@ -55,7 +55,7 @@ variable {X Y : Scheme.{u}} {N : ℕ}
 
 /-- **The morphism `X ⟶ ℙᴺ_ℤ` attached to a generating tuple**, that is `φ_{(L, (s₀, …, s_N))}`
 of [Stacks, Tag 01ND] read on the integral model of projective space. -/
-public def tupleHom (t : GeneratingTuple X N) : X ⟶ projectiveSpaceAtUniverse.{u} N :=
+public def tupleHom (t : GeneratingTuple X N) : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N :=
   toProjectiveSpaceAtUniverse t.coord t.generates
 
 /-- **The class of `tupleHom t` under the classifying map of [Stacks, Tag 01NE] is the class of
@@ -80,7 +80,7 @@ public lemma comp_tupleHom (h : Y ⟶ X) (t : GeneratingTuple X N) :
 
 /-- **Every morphism to the integral model is the one attached to its own tautological tuple.**
 -/
-public lemma tupleHom_tautological (g : X ⟶ projectiveSpaceAtUniverse.{u} N) :
+public lemma tupleHom_tautological (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N) :
     tupleHom (tautological g) = g :=
   pointsOfHom_injective (pointsOfHom_tupleHom (tautological g))
 
@@ -89,12 +89,12 @@ immersion into `ℙᴺ_S`.** If `ψ : Y ⟶ ℙᴺ_S` is a closed immersion lyin
 the lift over `p` of the morphism attached to the tautological tuple of `ψ` is a closed
 immersion. -/
 public lemma isClosedImmersion_liftOver_tupleHom_tautological {S : Scheme.{u}} (p : Y ⟶ S)
-    (ψ : Y ⟶ projectiveSpaceOver N S)
+    (ψ : Y ⟶ AlgebraicGeometry.projectiveSpaceOver N S)
     (hover : ψ ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} N)) = p)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) = p)
     (hψ : IsClosedImmersion ψ) :
     IsClosedImmersion (Stacks.AmpleProjectiveImmersion.liftOver p
-      (tupleHom (tautological (ψ ≫ projectiveSpaceOver.toIntegralAtUniverse N S)))) := by
+      (tupleHom (tautological (ψ ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse N S)))) := by
   rw [tupleHom_tautological, Stacks.AmpleProjectiveImmersion.liftOver_eq p ψ hover]
   exact hψ
 
@@ -104,7 +104,7 @@ variable (A : Type u) [CommRing A] (I : Ideal A)
 
 /-- The thickening `Sₙ ⟶ Spec A` is a closed immersion. -/
 public instance isClosedImmersion_adicThickeningι (n : ℕ) :
-    IsClosedImmersion (adicThickeningι A I n) :=
+    IsClosedImmersion (AlgebraicGeometry.adicThickeningι A I n) :=
   IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
 
 variable {A I}
@@ -112,34 +112,34 @@ variable {A I}
 /-- **The morphism into the ambient scheme factors through `ℙᴺ_{Sₙ}`.** The morphism attached to
 `q : Y ⟶ Sₙ` and `g : Y ⟶ ℙᴺ_ℤ` is the corresponding morphism into `ℙᴺ_{Sₙ}` followed by the base
 change morphism `ℙᴺ_{Sₙ} ⟶ ℙᴺ_{Spec A}`. -/
-public lemma toAmbient_eq_liftOver_comp (n : ℕ) (q : Y ⟶ adicThickening A I n)
-    (g : Y ⟶ projectiveSpaceAtUniverse.{u} N) :
+public lemma toAmbient_eq_liftOver_comp (n : ℕ) (q : Y ⟶ AlgebraicGeometry.adicThickening A I n)
+    (g : Y ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N) :
     toAmbient (A := A) (I := I) (N := N) q g =
       Stacks.AmpleProjectiveImmersion.liftOver (n := N) q g ≫
-        projectiveSpaceOverMap N (adicThickeningι A I n) := by
+        AlgebraicGeometry.projectiveSpaceOverMap N (AlgebraicGeometry.adicThickeningι A I n) := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, projectiveSpaceOverMap_fst, ← Category.assoc,
+  · rw [Category.assoc, AlgebraicGeometry.projectiveSpaceOverMap_fst, ← Category.assoc,
       Stacks.AmpleProjectiveImmersion.liftOver_fst]
     exact toAmbient_ambientHom q g
-  · rw [Category.assoc, projectiveSpaceOverMap_snd,
+  · rw [Category.assoc, AlgebraicGeometry.projectiveSpaceOverMap_snd,
       Stacks.AmpleProjectiveImmersion.liftOver_snd]
     exact toAmbient_toIntegralAtUniverse q g
 
 /-- **A closed immersion into `ℙᴺ_{Sₙ}` is a closed immersion into `ℙᴺ_S ×_S Sₙ`.** -/
-public lemma isClosedImmersion_adicLift (n : ℕ) (q : Y ⟶ adicThickening A I n)
-    (g : Y ⟶ projectiveSpaceAtUniverse.{u} N)
+public lemma isClosedImmersion_adicLift (n : ℕ) (q : Y ⟶ AlgebraicGeometry.adicThickening A I n)
+    (g : Y ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)
     (h : IsClosedImmersion (Stacks.AmpleProjectiveImmersion.liftOver (n := N) q g)) :
     IsClosedImmersion (adicLift (A := A) (I := I) (N := N) q g) := by
-  have hmap : IsClosedImmersion (projectiveSpaceOverMap N (adicThickeningι A I n)) :=
+  have hmap : IsClosedImmersion (AlgebraicGeometry.projectiveSpaceOverMap N (AlgebraicGeometry.adicThickeningι A I n)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_projectiveSpaceOverMap N (adicThickeningι A I n)).flip inferInstance
+      (AlgebraicGeometry.isPullback_projectiveSpaceOverMap N (AlgebraicGeometry.adicThickeningι A I n)).flip inferInstance
   have hcomp : IsClosedImmersion
       (adicLift (A := A) (I := I) (N := N) q g ≫
-        pullback.fst (ambientHom A N) (adicThickeningι A I n)) := by
+        pullback.fst (ambientHom A N) (AlgebraicGeometry.adicThickeningι A I n)) := by
     rw [adicLift_fst, toAmbient_eq_liftOver_comp n q g]
     infer_instance
   exact IsClosedImmersion.of_comp_isClosedImmersion _
-    (pullback.fst (ambientHom A N) (adicThickeningι A I n))
+    (pullback.fst (ambientHom A N) (AlgebraicGeometry.adicThickeningι A I n))
 
 /-! ### The cartesian tower -/
 
@@ -153,13 +153,13 @@ cartesian, and let `tₙ` be a tower of generating tuples on the `Xₙ` — an i
 `Xₙ ⟶ X_{n+1}` is isomorphic to `tₙ`. Then the induced morphisms
 `Xₙ ⟶ ℙᴺ_{Spec A} ×_{Spec A} Sₙ` have cartesian squares over the transition maps. -/
 public lemma isPullback_adicLift_tupleHom {Xn : ℕ → Scheme.{u}}
-    (q : ∀ n, Xn n ⟶ adicThickening A I n) (i : ∀ n, Xn n ⟶ Xn (n + 1))
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (i : ∀ n, Xn n ⟶ Xn (n + 1))
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (t : ∀ n, GeneratingTuple (Xn n) N)
     (ht : ∀ n, Isomorphic (pullbackTuple (i n) (t (n + 1))) (t n)) (n : ℕ) :
     IsPullback (i n) (adicLift (A := A) (I := I) (N := N) (q n) (tupleHom (t n)))
       (adicLift (q (n + 1)) (tupleHom (t (n + 1))))
-      (adicBaseChangeSucc A I (ambientHom A N) n) :=
+      (AlgebraicGeometry.adicBaseChangeSucc A I (ambientHom A N) n) :=
   isPullback_adicLift A I N q i hcart (fun m => tupleHom (t m))
     (fun m => (comp_tupleHom (i m) (t (m + 1))).trans (tupleHom_congr (ht m))) n
 

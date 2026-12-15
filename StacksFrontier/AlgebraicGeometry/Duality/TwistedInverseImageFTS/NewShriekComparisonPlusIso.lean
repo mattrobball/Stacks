@@ -28,7 +28,7 @@ identification of `g^!K` being transported along the same isomorphism.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -44,8 +44,8 @@ attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed
 
 section PlusIso
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (g : X ⟶ Y)
-  (j₁ j₂ : CompactificationOf (Over.mk g.left)) {K : Std Y.left} (hK : IsDualizing K)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (g : X ⟶ Y)
+  (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) {K : Std Y.left} (hK : IsDualizing K)
   (hKb : DerivedCategoryB.IsBoundedBelow (dualizingQCoh hK).obj) {ω : Std X.left}
 
 /-- `f^!K` at two compactifications, identified by [Stacks, Tag 0AA0] and read at the standard
@@ -74,8 +74,8 @@ theorem upperShriekStdIsoFNewShriekOfIso_upperShriekPlusIso (M : (plusCoh Y.left
       (upperShriekStdIsoFNewShriekOfIso g j₂ hK e).hom.app M =
     (upperShriekStdIsoFNewShriekOfIso g j₁ hK
       (upperShriekDualizingPlusIso g j₁ j₂ hK hKb ≪≫ e)).hom.app M :=
-  comp_comp_map_eq_comp_map_comp ((sheafHom X.left).obj ((pull g.left).op.obj
-      (((sheafHom Y.left).flip.obj K).rightOp.obj ((plusCoh Y.left).ι.obj M)))) _ _ _ _ _ _
+  comp_comp_map_eq_comp_map_comp ((TwistedInverseImageDuality.sheafHom X.left).obj ((pull g.left).op.obj
+      (((TwistedInverseImageDuality.sheafHom Y.left).flip.obj K).rightOp.obj ((plusCoh Y.left).ι.obj M)))) _ _ _ _ _ _
     (upperShriekDualityIso_upperShriekPlusIso g j₁ j₂ hK M hM hKb)
     (congrArg (_ ≫ ·) (upperShriekStdIsoFNewShriekOfIso_hom_app g j₂ hK e M))
     (upperShriekStdIsoFNewShriekOfIso_hom_app g j₁ hK

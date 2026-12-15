@@ -33,27 +33,30 @@ of `AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap`.
 * [Stacks Project, Tag 01CI](https://stacks.math.columbia.edu/tag/01CI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The exterior power of a sheaf of modules on a scheme commutes with pullback**:
 `f^*(⋀ⁿ F) ≅ ⋀ⁿ(f^*F)`, the exterior-algebra case of [Stacks, Tag 01CI] in degree `n`. -/
-noncomputable def exteriorPowerPullbackIso {X' X : Scheme.{u}} (f : X' ⟶ X) (F : X.Modules)
+noncomputable def exteriorPowerPullbackIso {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (F : X.Modules)
     (n : ℤ) :
-    (Scheme.Modules.pullback f).obj (exteriorPower F n) ≅
-      exteriorPower ((Scheme.Modules.pullback f).obj F) n :=
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (exteriorPower F n) ≅
+      exteriorPower ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) n :=
   (Stacks.PullbackExteriorAlgebra.exteriorAlgebraPullbackIso f.toLRSHom.toShHom
       (exteriorAlgebra F) (exteriorGenerator F)
-      (exteriorAlgebra ((Scheme.Modules.pullback f).obj F))
-      (exteriorGenerator ((Scheme.Modules.pullback f).obj F))
+      (exteriorAlgebra ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F))
+      (exteriorGenerator ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F))
       (isExteriorAlgebra_exteriorAlgebra F)
       (isExteriorAlgebra_exteriorAlgebra _)).app n
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

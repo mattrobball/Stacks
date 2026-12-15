@@ -26,9 +26,10 @@ the homological δ-functor `Tᵢ(ρ) = H_c^{2-i}(X_k̄, ℱ_ρ)` of Tag 03VM.
   `i ≤ 2` it is the action of `σ` on `H_c^{2-i}(X_k̄, ℱ_ρ)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
   Stacks.Frobenius Stacks.ContinuousCohomology
 
 universe u v
@@ -73,10 +74,11 @@ def LinearEquiv.toModuleIsoOfModuleCat {R : Type*} [Ring R] {A : ModuleCat.{v} R
 lemma LinearEquiv.toModuleIsoOfModuleCat_hom_comm {R : Type*} [Ring R] {A A' : ModuleCat.{v} R}
     {X X' : Type v} [AddCommGroup X] [Module R X] [AddCommGroup X'] [Module R X'] (e : A ≃ₗ[R] X)
     (e' : A' ≃ₗ[R] X') (g : A ⟶ A') (r : X →ₗ[R] X') (h : ∀ x, e' (g.hom x) = r (e x)) :
-    g ≫ e'.toModuleIsoOfModuleCat.hom = e.toModuleIsoOfModuleCat.hom ≫ ModuleCat.ofHom r :=
+    g ≫ (toModuleIsoOfModuleCat e').hom = (toModuleIsoOfModuleCat e).hom ≫ ModuleCat.ofHom r :=
   ModuleCat.hom_ext (LinearMap.ext h)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Etale
 
@@ -84,13 +86,13 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- Enough injectives for sheaves of `Λ`-modules at coefficient universe `0`, pinned. -/
 local instance (priority := 3000) etaleModulesEnoughInjectivesHomologyGalois (Λ : Type) [Ring Λ]
-    (Y : Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
+    (Y : AlgebraicGeometry.Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
-  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
+  [AlgebraicGeometry.GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (σ : kbar ≃ₐ[k] kbar)
 
 /-- **The action of `σ ∈ Aut_k(k̄)` on `Tᵢ(ρ) = H_c^{2-i}(X_k̄, ℱ_ρ)`** as an endomorphism of
@@ -182,16 +184,16 @@ lemma rootsOfUnityHomFunctor_map_toModuleIsoOfModuleCat_comm {Λ : Type} [Ring �
     (e : A ≃ₗ[Λ] (Additive (_root_.rootsOfUnity n K) →+ V))
     (e' : A' ≃ₗ[Λ] (Additive (_root_.rootsOfUnity n K) →+ V')) (g : A ⟶ A') (N : V ⟶ V')
     (h : ∀ x, e' (g.hom x) = N.hom.toAddMonoidHom.comp (e x)) :
-    g ≫ e'.toModuleIsoOfModuleCat.hom =
-      e.toModuleIsoOfModuleCat.hom ≫ (rootsOfUnityHomFunctor Λ K n).map N :=
+    g ≫ (LinearEquiv.toModuleIsoOfModuleCat e').hom =
+      (LinearEquiv.toModuleIsoOfModuleCat e).hom ≫ (rootsOfUnityHomFunctor Λ K n).map N :=
   ModuleCat.hom_ext (LinearMap.ext h)
 
 section Group
 
 attribute [local instance] compactSpace_etaleFundamentalGroup
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (σ : kbar ≃ₐ[k] kbar)
@@ -215,7 +217,7 @@ def geometricCoinvariantsGaloisMap
     (geometricCoinvariantsGaloisRepresentation B X f kbar Λ y M σ)).comp
     (geometricCoinvariantsRangeEquiv B X f kbar Λ y M).toLinearMap
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- `σ` acts on the class of `m` by the class of `γ • m`, for `γ ∈ π₁(X, η̄)` lifting `σ`. -/
 theorem geometricCoinvariantsGaloisMap_mk
     (M : letI := connectedSpace_of_isCurve B X f
@@ -373,11 +375,11 @@ def compactSupportGroupHomologyTwistZeroIsoApp
   letI := connectedSpace_of_isCurve B X f
   letI := connectedSpace_fieldBaseChange f kbar
   compactSupportRepresentationHomologyZeroIso B X _ Λ f j kbar M ≪≫
-    (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M).toModuleIsoOfModuleCat ≪≫
+    (LinearEquiv.toModuleIsoOfModuleCat (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M)) ≪≫
     ((rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)).mapIso
       (geometricGroupHomologyZeroNormalIso B X f kbar Λ y M)).symm
 
-omit [Smooth f] [IsAlgClosure k kbar] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] in
+omit [AlgebraicGeometry.Smooth f] [IsAlgClosure k kbar] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] in
 /-- Under `Hom(μ_n, M_N) ≅ H₀(π₁(X_k̄), M)(-1)`, the action `f ↦ σ ∘ f ∘ σ⁻¹` of Tag 03VK on the
 left is the degree-zero action on the right. -/
 theorem rootsOfUnityHomRepresentation_geometricGroupHomologyZeroNormalIso
@@ -451,15 +453,15 @@ theorem compactSupportGroupHomologyTwistZeroIsoApp_galois
   exact CategoryTheory.Iso.trans_trans_hom_comm
     (compactSupportRepresentationHomologyZeroIso B X _ Λ f j kbar M)
     (compactSupportRepresentationHomologyZeroIso B X _ Λ f j kbar M)
-    (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M).toModuleIsoOfModuleCat
-    (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M).toModuleIsoOfModuleCat
+    (LinearEquiv.toModuleIsoOfModuleCat (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M))
+    (LinearEquiv.toModuleIsoOfModuleCat (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M))
     ((rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)).mapIso
       (geometricGroupHomologyZeroNormalIso B X f kbar Λ y M)).symm
     ((rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)).mapIso
       (geometricGroupHomologyZeroNormalIso B X f kbar Λ y M)).symm _ _ _ _ hT key
     (rootsOfUnityHomRepresentation_geometricGroupHomologyZeroNormalIso B X f kbar Λ y σ hn M)
 
-omit [Smooth f] [IsAlgClosure k kbar] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] in
+omit [AlgebraicGeometry.Smooth f] [IsAlgClosure k kbar] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] in
 /-- **`H₀(π₁(X_k̄), M) ≅ M_N` is natural in `M`.** -/
 theorem geometricGroupHomologyZeroNormalIso_hom_naturality
     {M M' : letI := connectedSpace_of_isCurve B X f
@@ -484,7 +486,7 @@ theorem geometricGroupHomologyZeroNormalIso_hom_naturality
   intro m
   rfl
 
-omit [Smooth f] [IsAlgClosure k kbar] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] in
+omit [AlgebraicGeometry.Smooth f] [IsAlgClosure k kbar] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] in
 /-- **The twist of `H₀(π₁(X_k̄), M) ≅ M_N` is natural in `M`**, read in the direction
 `Hom(μ_n, M_N) ⟶ H₀(π₁(X_k̄), M)(-1)`. -/
 theorem rootsOfUnityHomFunctor_geometricGroupHomologyZeroNormalIso_inv_naturality
@@ -531,8 +533,8 @@ theorem compactSupportGroupHomologyTwistZeroIsoApp_naturality
   refine CategoryTheory.Iso.trans_trans_hom_comm
     (compactSupportRepresentationHomologyZeroIso B X _ Λ f j kbar M)
     (compactSupportRepresentationHomologyZeroIso B X _ Λ f j kbar M')
-    (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M).toModuleIsoOfModuleCat
-    (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M').toModuleIsoOfModuleCat
+    (LinearEquiv.toModuleIsoOfModuleCat (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M))
+    (LinearEquiv.toModuleIsoOfModuleCat (compactSupportCanonicalTwistEquiv B X f kbar Λ y j hn M'))
     ((rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)).mapIso
       (geometricGroupHomologyZeroNormalIso B X f kbar Λ y M)).symm
     ((rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)).mapIso
@@ -622,3 +624,4 @@ end Group
 end AlgebraicGeometry
 
 end
+end Stacks

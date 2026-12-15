@@ -71,13 +71,15 @@ compatibility condition of a base change over that presheaf automatic.
 * [Stacks Project, Tag 06CL](https://stacks.math.columbia.edu/tag/06CL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 /-- **The underlying morphism of a morphism of a slice category conjugated by identifications of
 its source and of its target.** It is the underlying morphism itself, preceded by the
@@ -96,22 +98,23 @@ theorem left_eqToHom_conj {C : Type*} [Category C] {X : C} {a b c d e : Over X}
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms to the representable presheaf of the terminal object -/
 
 /-- **A morphism to the representable presheaf of the terminal object of a slice is unique.** It
 is therefore the structural morphism `AlgebraicGeometry.Space.toYonedaId`. -/
-theorem eq_toYonedaId (B : BigFppfSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
+theorem eq_toYonedaId (B : BigFppfSite.{u}) (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
     {X : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hW)))) :
     f = Space.toYonedaId B W hW X := by
   ext Z x
-  exact (OverShriek.subsingleton_yoneda_obj_mkId Z).elim _ _
+  exact (CategoryTheory.OverShriek.subsingleton_yoneda_obj_mkId Z).elim _ _
 
 namespace FiniteHilbert
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
 /-! ### The cover of a quintuple over its base -/
@@ -151,15 +154,15 @@ representable morphism the points of Stacks 03BU are the points of the represent
 theorem Object.isClosedMorphism_coverToBase :
     Space.IsClosedMorphism B P.U.left.obj P.U.left.property (yoneda.map P.coverToBase) := by
   have := P.isFiniteLocallyFreeOfRank_coverToBase
-  have hproper : IsProper
+  have hproper : AlgebraicGeometry.IsProper
       ((BigFppfOver.toScheme B P.U.left.obj P.U.left.property).map P.coverToBase) :=
     Stacks.Morphisms.isProper_of_isFiniteLocallyFreeOfRank _ d
-  have _ : UniversallyClosed
+  have _ : AlgebraicGeometry.UniversallyClosed
       ((BigFppfOver.toScheme B P.U.left.obj P.U.left.property).map P.coverToBase) :=
     have := hproper
     inferInstance
   exact (Space.isClosedMap_pointsMap_yoneda_iff B P.U.left.obj P.U.left.property P.coverToBase).mpr
-    (Scheme.Hom.isClosedMap _)
+    (AlgebraicGeometry.Scheme.Hom.isClosedMap _)
 
 /-- The structure morphism of the cover of a quintuple, read in the big fppf site of the base, is
 the structural morphism of its representable presheaf to the terminal object of that site. -/
@@ -197,3 +200,4 @@ end FiniteHilbert
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

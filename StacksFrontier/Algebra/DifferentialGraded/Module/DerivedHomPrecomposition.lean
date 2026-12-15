@@ -65,9 +65,10 @@ uses the universes being equal.
   [Tag 0FQQ](https://stacks.math.columbia.edu/tag/0FQQ).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -159,3 +160,4 @@ theorem derivedPrecomp_comp (f : M ⟶ N) (g : N ⟶ L)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

@@ -144,7 +144,7 @@ private theorem rank_eq_add_of_iso_biprod (ρ σ τ : ℤ →₀ ℕ)
     (y : Y) : ∀ n, τ n = ρ n + σ n := fun n ↦
   let := hP n
   let := hQ n
-  Scheme.Modules.isFiniteLocallyFreeOfRank_unique (R.X n) (hR n)
+  AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique (R.X n) (hR n)
     (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} (e n).symm
       (isFiniteLocallyFreeOfRank_biprod (P.X n) (Q.X n) (ρ n) (σ n))) y
 
@@ -236,7 +236,7 @@ theorem isLocallyBoundedFiniteLocallyFree_biprod {P Q : CochainComplex Y.Modules
     let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (Q.X n) := hQ.1 n
     exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
       (HomologicalComplex.biprodXIso P Q n).symm
-      (h := SheafOfModules.isFiniteLocallyFree_biprod (P.X n) (Q.X n))
+      (h := AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_biprod (P.X n) (Q.X n))
   · obtain ⟨U, hxU, lo, hi, hU⟩ := hP.2 x
     obtain ⟨V, hxV, lo', hi', hV⟩ := hQ.2 x
     refine ⟨U ⊓ V, ⟨hxU, hxV⟩, min lo lo', max hi hi', fun n hn ↦ ?_⟩
@@ -253,7 +253,7 @@ theorem isLocallyBoundedFiniteLocallyFree_biprod {P Q : CochainComplex Y.Modules
     have h₂ := Stacks.BlowUpComplexes.isZero_restrictModules_of_le (V := U ⊓ V) inf_le_right _
       (hV n hn₂)
     let W : Y.Opens := U ⊓ V
-    let e : ∀ M : Y.Modules, (RingedSpace.restrictModules Y.toRingedSpace W).obj M ≅
+    let e : ∀ M : Y.Modules, (AlgebraicGeometry.RingedSpace.restrictModules Y.toRingedSpace W).obj M ≅
         (Scheme.Modules.pullback W.ι).obj M := fun M ↦
       (Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict Y W).app M ≪≫
         (Scheme.Modules.restrictFunctorIsoPullback W.ι).app M
@@ -376,25 +376,25 @@ variable {E F : DerivedCategory X.Modules}
 `𝓔^•` and `𝓕^•` to `Y ×_X Y'` present `E ⊕ F`. -/
 def EnvelopePresentation.biprod (H : EnvelopePresentation E) (H' : EnvelopePresentation F) :
     EnvelopePresentation (E ⊞ F : DerivedCategory X.Modules) where
-  Y := pullback H.f H'.f
+  Y := Limits.pullback H.f H'.f
   f := pullback.fst H.f H'.f ≫ H.f
-  envelope := isEnvelope_comp H.f _ H.envelope
-    (isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H.f H'.f).flip
+  envelope := AlgebraicGeometry.isEnvelope_comp H.f _ H.envelope
+    (AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback H.f H'.f).flip
       H'.envelope)
   P := (pullbackComplex (pullback.fst H.f H'.f) H.P ⊞ pullbackComplex (pullback.snd H.f H'.f) H'.P :
-    CochainComplex (pullback H.f H'.f).Modules ℤ)
+    CochainComplex (Limits.pullback H.f H'.f).Modules ℤ)
   locallyBounded := isLocallyBoundedFiniteLocallyFree_biprod
     (Stacks.BlowUpComplexes.isLocallyBoundedFiniteLocallyFree_pullback _ H.P H.locallyBounded)
     (Stacks.BlowUpComplexes.isLocallyBoundedFiniteLocallyFree_pullback _ H'.P H'.locallyBounded)
   representation := ⟨derivedPullbackBiprodIso _ E F ≪≫
     biprod.mapIso (H.pullbackRepresentation (pullback.fst H.f H'.f))
       ((eqToIso (Cohomology.DerivedPullbackAlongIso.derivedPullback_eq_of_eq
-        (congrArg (fun m : pullback H.f H'.f ⟶ X ↦ m.toLRSHom.toShHom)
+        (congrArg (fun m : Limits.pullback H.f H'.f ⟶ X ↦ m.toLRSHom.toShHom)
           (pullback.condition (f := H.f) (g := H'.f))))).app F ≪≫
         H'.pullbackRepresentation (pullback.snd H.f H'.f)) ≪≫
     (haveI := preservesBinaryBiproducts_of_preservesBiproducts
-      (DerivedCategory.Q (C := (pullback H.f H'.f).Modules))
-    ((DerivedCategory.Q (C := (pullback H.f H'.f).Modules)).mapBiprod
+      (DerivedCategory.Q (C := (Limits.pullback H.f H'.f).Modules))
+    ((DerivedCategory.Q (C := (Limits.pullback H.f H'.f).Modules)).mapBiprod
       (pullbackComplex (pullback.fst H.f H'.f) H.P)
       (pullbackComplex (pullback.snd H.f H'.f) H'.P)).symm)⟩
 

@@ -132,7 +132,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 gone, and that it really does unify with the binder at its use site. -/
 theorem kFlat_pullbackComplex_of_pullbackPreserves
     (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (hex : PullbackPreservesShortExact f)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
@@ -157,7 +157,7 @@ needs 0G6R never arises.  So the acyclic case of the statement, like the bounded
 is Stacks 05VD. -/
 theorem kFlat_pullbackComplex_of_acyclic
     (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlat f)
     (M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hMacyc : M.Acyclic)

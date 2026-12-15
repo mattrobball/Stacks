@@ -37,7 +37,8 @@ module universe is enlarged to `max u v` to match the construction of `RΓ_I`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -75,3 +76,4 @@ theorem compareTorsionFunctors_app_unique
   ((compareTorsionFunctorsData.{u, v} A I hI).2 K).2 f hf
 
 end Dualizing
+end Stacks

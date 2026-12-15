@@ -66,19 +66,19 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {Y T : Scheme.{u}}
 
 /-- The morphism out of the structure sheaf attached to the zero global section is zero. -/
-theorem unitHomEquivTop_zero (M : Y.Modules) : Scheme.Modules.unitHomEquivTop M 0 = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop_zero (M : Y.Modules) : Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M 0 = 0 := by
   rw [← Equiv.eq_symm_apply]
   rfl
 
 /-- **Pulling back the morphism of a global section**: `f^*` of the morphism `𝒪_Y ⟶ M` of a
 global section `x` is the comparison `f^*𝒪_Y ≅ 𝒪_T` followed by the morphism of the pulled-back
 section `f^*x`. -/
-theorem pullback_map_unitHomEquivTop (f : T ⟶ Y) (M : Y.Modules) (x : Γ(M, ⊤)) :
-    (Scheme.Modules.pullback f).map (Scheme.Modules.unitHomEquivTop M x) =
-      (Scheme.Modules.pullbackUnitIso f).hom ≫
-        Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj M)
-          (pullbackSectionHom f M ⊤ ⊤ f.preimage_top.ge x) := by
-  have h := Scheme.Modules.pullbackUnitIso_sections_naturality f M _ (𝟙 _) x
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullback_map_unitHomEquivTop (f : T ⟶ Y) (M : Y.Modules) (x : Γ(M, ⊤)) :
+    (Scheme.Modules.pullback f).map (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M x) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom ≫
+        Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj M)
+          (Stacks.AlgebraicGeometry.pullbackSectionHom f M ⊤ ⊤ f.preimage_top.ge x) := by
+  have h := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_sections_naturality f M _ (𝟙 _) x
   rw [Category.comp_id, Adjunction.homEquiv_id] at h
   rw [← h]
   rfl
@@ -86,26 +86,26 @@ theorem pullback_map_unitHomEquivTop (f : T ⟶ Y) (M : Y.Modules) (x : Γ(M, �
 /-- **Stacks Tag 0H78 for `AlgebraicGeometry.pullbackSectionHom`, pointwise.** A point lies in the
 nonvanishing locus of the pullback of a global section exactly when its image lies in the
 nonvanishing locus of the section. -/
-theorem mem_nonvanishingLocus_pullbackSectionHom_top_iff (f : T ⟶ Y) (M : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mem_nonvanishingLocus_pullbackSectionHom_top_iff (f : T ⟶ Y) (M : Y.Modules)
     (x : Γ(M, ⊤)) (p : T) :
     p ∈ Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback f).obj M)
-        (pullbackSectionHom f M ⊤ ⊤ f.preimage_top.ge x) ↔
+        (Stacks.AlgebraicGeometry.pullbackSectionHom f M ⊤ ⊤ f.preimage_top.ge x) ↔
       f.base p ∈ Stacks.Ample.nonvanishingLocus M x := by
   rw [Stacks.PullbackUnitSection.pullbackSectionHom_top_eq]
   exact Stacks.NonvanishingPullback.mem_nonvanishingLocus_pullback_iff f M x p
 
 /-- A section whose morphism out of the structure sheaf is an isomorphism vanishes nowhere. -/
-theorem nonvanishingLocus_eq_univ_of_isIso (M : Y.Modules) (y : Γ(M, ⊤))
-    [IsIso (Scheme.Modules.unitHomEquivTop M y)] :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.nonvanishingLocus_eq_univ_of_isIso (M : Y.Modules) (y : Γ(M, ⊤))
+    [IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M y)] :
     Stacks.Ample.nonvanishingLocus M y = Set.univ := by
-  have h1 : (Scheme.Modules.unitHomEquivTop M y).app ⊤ (1 : Γ(Y, ⊤)) = y := by
-    have h2 : (Scheme.Modules.unitHomEquivTop M y).app ⊤ (1 : Γ(Y, ⊤)) =
-        (SheafOfModules.unitHomEquiv M (Scheme.Modules.unitHomEquivTop M y)).val (op ⊤) := rfl
-    rw [h2, Scheme.Modules.unitHomEquiv_unitHomEquivTop, Scheme.Modules.sectionsTopEquiv_val,
+  have h1 : (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M y).app ⊤ (1 : Γ(Y, ⊤)) = y := by
+    have h2 : (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M y).app ⊤ (1 : Γ(Y, ⊤)) =
+        (SheafOfModules.unitHomEquiv M (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M y)).val (op ⊤) := rfl
+    rw [h2, Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquiv_unitHomEquivTop, Stacks.AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv_val,
       show (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op = 𝟙 (op (⊤ : Y.Opens)) from
         Subsingleton.elim _ _, M.presheaf.map_id]
     rfl
-  have e := Stacks.Ample.nonvanishingLocus_congr (asIso (Scheme.Modules.unitHomEquivTop M y))
+  have e := Stacks.Ample.nonvanishingLocus_congr (asIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M y))
     (1 : Γ(Y, ⊤))
   rw [asIso_hom, h1] at e
   rw [e]
@@ -117,87 +117,87 @@ nonvanishing locus.** For `ℒ` invertible on `Y`, `x` a global section and `f :
 inside the nonvanishing locus of `x`, the pullback along `f` of the morphism `𝒪_Y ⟶ ℒ` of `x` is
 an isomorphism: by Stacks Tag 0H78 the pulled-back section vanishes nowhere, so by Stacks Tag 01CY
 its morphism is an isomorphism, and the two morphisms differ by the comparison `f^*𝒪_Y ≅ 𝒪_T`. -/
-theorem isIso_pullback_map_unitHomEquivTop_of_range_subset (L : Y.Modules)
-    [hL : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_unitHomEquivTop_of_range_subset (L : Y.Modules)
+    [hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (x : Γ(L, ⊤)) (f : T ⟶ Y) (h : Set.range f.base ⊆ Stacks.Ample.nonvanishingLocus L x) :
-    IsIso ((Scheme.Modules.pullback f).map (Scheme.Modules.unitHomEquivTop L x)) := by
-  have hL' : AlgebraicGeometry.SheafOfModules.IsInvertible T.presheaf T.ringCatSheaf.property
+    IsIso ((Scheme.Modules.pullback f).map (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L x)) := by
+  have hL' : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible T.presheaf T.ringCatSheaf.property
       ((Scheme.Modules.pullback f).obj L) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
       (@Stacks.Modules.isInvertible_pullback _ _ f L
         ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mpr hL))
   have huniv : Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback f).obj L)
-      (pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x) = Set.univ :=
+      (Stacks.AlgebraicGeometry.pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x) = Set.univ :=
     Set.eq_univ_of_forall fun p =>
-      (mem_nonvanishingLocus_pullbackSectionHom_top_iff f L x p).2 (h ⟨p, rfl⟩)
-  have hiso : IsIso (Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj L)
-      (pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x)) :=
-    isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ ((Scheme.Modules.pullback f).obj L) _
+      (Stacks.AlgebraicGeometry.Scheme.Modules.mem_nonvanishingLocus_pullbackSectionHom_top_iff f L x p).2 (h ⟨p, rfl⟩)
+  have hiso : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj L)
+      (Stacks.AlgebraicGeometry.pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x)) :=
+    Stacks.AlgebraicGeometry.isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ ((Scheme.Modules.pullback f).obj L) _
       (((Stacks.NonvanishingSpelling.stalkNonvanishingLocus_eq T
         ((Scheme.Modules.pullback f).obj L) _).trans
         (congrArg (Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback f).obj L))
           (Stacks.NonvanishingSpelling.sectionsEquiv_sectionsTopEquiv T
             ((Scheme.Modules.pullback f).obj L) _))).trans huniv)
-  rw [pullback_map_unitHomEquivTop]
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.pullback_map_unitHomEquivTop]
   infer_instance
 
 /-- **Conversely**, a morphism along which the morphism of a section pulls back to an isomorphism
 lands in the nonvanishing locus of that section. -/
-theorem range_subset_nonvanishingLocus_of_isIso_pullback_map (L : Y.Modules) (x : Γ(L, ⊤))
-    (f : T ⟶ Y) [IsIso ((Scheme.Modules.pullback f).map (Scheme.Modules.unitHomEquivTop L x))] :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.range_subset_nonvanishingLocus_of_isIso_pullback_map (L : Y.Modules) (x : Γ(L, ⊤))
+    (f : T ⟶ Y) [IsIso ((Scheme.Modules.pullback f).map (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L x))] :
     Set.range f.base ⊆ Stacks.Ample.nonvanishingLocus L x := by
-  have : IsIso (Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj L)
-      (pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x)) := by
-    have : Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj L)
-        (pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x) =
-        (Scheme.Modules.pullbackUnitIso f).inv ≫
-          (Scheme.Modules.pullback f).map (Scheme.Modules.unitHomEquivTop L x) := by
-      rw [pullback_map_unitHomEquivTop, Iso.inv_hom_id_assoc]
+  have : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj L)
+      (Stacks.AlgebraicGeometry.pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x)) := by
+    have : Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj L)
+        (Stacks.AlgebraicGeometry.pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x) =
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).inv ≫
+          (Scheme.Modules.pullback f).map (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L x) := by
+      rw [Stacks.AlgebraicGeometry.Scheme.Modules.pullback_map_unitHomEquivTop, Iso.inv_hom_id_assoc]
     rw [this]
     infer_instance
   rintro _ ⟨p, rfl⟩
-  refine (mem_nonvanishingLocus_pullbackSectionHom_top_iff f L x p).1 ?_
-  rw [nonvanishingLocus_eq_univ_of_isIso]
+  refine (Stacks.AlgebraicGeometry.Scheme.Modules.mem_nonvanishingLocus_pullbackSectionHom_top_iff f L x p).1 ?_
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.nonvanishingLocus_eq_univ_of_isIso]
   trivial
 
 /-- **Stacks Tag 0H78 with Tag 01CY, as an equivalence**: for `ℒ` invertible, the morphism of a
 global section pulls back to an isomorphism along `f` exactly when `f` lands in the nonvanishing
 locus of the section. -/
-theorem isIso_pullback_map_unitHomEquivTop_iff (L : Y.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_unitHomEquivTop_iff (L : Y.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (x : Γ(L, ⊤)) (f : T ⟶ Y) :
-    IsIso ((Scheme.Modules.pullback f).map (Scheme.Modules.unitHomEquivTop L x)) ↔
+    IsIso ((Scheme.Modules.pullback f).map (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L x)) ↔
       Set.range f.base ⊆ Stacks.Ample.nonvanishingLocus L x :=
-  ⟨fun _ => range_subset_nonvanishingLocus_of_isIso_pullback_map L x f,
-    isIso_pullback_map_unitHomEquivTop_of_range_subset L x f⟩
+  ⟨fun _ => Stacks.AlgebraicGeometry.Scheme.Modules.range_subset_nonvanishingLocus_of_isIso_pullback_map L x f,
+    Stacks.AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_unitHomEquivTop_of_range_subset L x f⟩
 
 /-- A section whose morphism pulls back to zero along `f` vanishes on the image of `f`. -/
-theorem disjoint_range_nonvanishingLocus_of_pullback_map_eq_zero (L : Y.Modules) (x : Γ(L, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.disjoint_range_nonvanishingLocus_of_pullback_map_eq_zero (L : Y.Modules) (x : Γ(L, ⊤))
     (f : T ⟶ Y)
-    (h : (Scheme.Modules.pullback f).map (Scheme.Modules.unitHomEquivTop L x) = 0) :
+    (h : (Scheme.Modules.pullback f).map (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L x) = 0) :
     Disjoint (Set.range f.base) (Stacks.Ample.nonvanishingLocus L x) := by
-  have h0 : pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x = 0 := by
-    apply (Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj L)).injective
-    rw [unitHomEquivTop_zero, ← cancel_epi (Scheme.Modules.pullbackUnitIso f).hom,
-      ← pullback_map_unitHomEquivTop, h, comp_zero]
+  have h0 : Stacks.AlgebraicGeometry.pullbackSectionHom f L ⊤ ⊤ f.preimage_top.ge x = 0 := by
+    apply (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj L)).injective
+    rw [Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop_zero, ← cancel_epi (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom,
+      ← Stacks.AlgebraicGeometry.Scheme.Modules.pullback_map_unitHomEquivTop, h, comp_zero]
   rw [Set.disjoint_left]
   rintro _ ⟨p, rfl⟩ hp
-  have hp' := (mem_nonvanishingLocus_pullbackSectionHom_top_iff f L x p).2 hp
+  have hp' := (Stacks.AlgebraicGeometry.Scheme.Modules.mem_nonvanishingLocus_pullbackSectionHom_top_iff f L x p).2 hp
   rwa [h0, Stacks.Ample.nonvanishingLocus_zero] at hp'
 
 /-- **A section not vanishing along the residue field of a point is nonvanishing there**, read on
 the morphism of the section: if the morphism `𝒪_Y ⟶ ℒ` of `x` does not pull back to zero on
 `Spec κ(y)`, then `y` lies in the nonvanishing locus of `x`. -/
-theorem mem_nonvanishingLocus_of_pullback_fromSpecResidueField_ne_zero (L : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mem_nonvanishingLocus_of_pullback_fromSpecResidueField_ne_zero (L : Y.Modules)
     (x : Γ(L, ⊤)) (y : Y)
     (h : (Scheme.Modules.pullback (Y.fromSpecResidueField y)).map
-      (Scheme.Modules.unitHomEquivTop L x) ≠ 0) :
+      (Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L x) ≠ 0) :
     y ∈ Stacks.Ample.nonvanishingLocus L x := by
-  refine mem_nonvanishingLocus_of_not_vanishesAlong L y x fun hv => h ?_
-  have hv' : pullbackSectionHom (Y.fromSpecResidueField y) L ⊤ ⊤
+  refine Stacks.AlgebraicGeometry.mem_nonvanishingLocus_of_not_vanishesAlong L y x fun hv => h ?_
+  have hv' : Stacks.AlgebraicGeometry.pullbackSectionHom (Y.fromSpecResidueField y) L ⊤ ⊤
       (Y.fromSpecResidueField y).preimage_top.ge x = 0 :=
     (Stacks.PullbackUnitSection.pullbackSectionHom_top_eq _ L _ x).trans hv
-  rw [pullback_map_unitHomEquivTop, hv', unitHomEquivTop_zero, comp_zero]
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.pullback_map_unitHomEquivTop, hv', Stacks.AlgebraicGeometry.Scheme.Modules.unitHomEquivTop_zero, comp_zero]
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -207,30 +207,30 @@ variable {X : Scheme.{u}} {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicohere
 
 /-- **The hyperplane section attached to `σ : 𝒪_X ⟶ F`, as a morphism `𝒪_{𝐏(F)} ⟶ 𝒪(1)`**: the
 comparison `𝒪_{𝐏(F)} ≅ π^*𝒪_X`, then `π^*σ`, then the tautological quotient `π^*F ⟶ 𝒪(1)`. -/
-def hyperplaneSectionHom (σ : Scheme.unitModule X ⟶ F) :
-    Scheme.unitModule (projectiveBundle X F) ⟶ tautologicalDatumTwist F :=
-  (Scheme.Modules.pullbackUnitIso (projectiveBundleToBase X F)).inv ≫
+def hyperplaneSectionHom (σ : AlgebraicGeometry.Scheme.unitModule X ⟶ F) :
+    AlgebraicGeometry.Scheme.unitModule (projectiveBundle X F) ⟶ tautologicalDatumTwist F :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (projectiveBundleToBase X F)).inv ≫
     (Scheme.Modules.pullback (projectiveBundleToBase X F)).map σ ≫ tautologicalDatumUniv F
 
 /-- **The hyperplane section attached to `σ : 𝒪_X ⟶ F`**, the global section of `𝒪_{𝐏(F)}(1)`
 of `Stacks.RelativeProj.hyperplaneSectionHom`. -/
-def hyperplaneSection (σ : Scheme.unitModule X ⟶ F) : Γ(tautologicalDatumTwist F, ⊤) :=
-  (Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F)).symm (hyperplaneSectionHom σ)
+def hyperplaneSection (σ : AlgebraicGeometry.Scheme.unitModule X ⟶ F) : Γ(tautologicalDatumTwist F, ⊤) :=
+  (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F)).symm (hyperplaneSectionHom σ)
 
 /-- The morphism `𝒪_{𝐏(F)} ⟶ 𝒪(1)` of the hyperplane section of `σ` is
 `Stacks.RelativeProj.hyperplaneSectionHom σ`. -/
-theorem unitHomEquivTop_hyperplaneSection (σ : Scheme.unitModule X ⟶ F) :
-    Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F) (hyperplaneSection σ) =
+theorem unitHomEquivTop_hyperplaneSection (σ : AlgebraicGeometry.Scheme.unitModule X ⟶ F) :
+    AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F) (hyperplaneSection σ) =
       hyperplaneSectionHom σ :=
-  (Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F)).apply_symm_apply _
+  (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F)).apply_symm_apply _
 
 /-- The pullback of the hyperplane section along `f` is, up to the comparison
 `f^*𝒪_{𝐏(F)} ≅ f^*π^*𝒪_X`, the pullback of `π^*σ ≫ (π^*F ⟶ 𝒪(1))`. -/
-theorem pullback_map_hyperplaneSectionHom (σ : Scheme.unitModule X ⟶ F) {T : Scheme.{u}}
+theorem pullback_map_hyperplaneSectionHom (σ : AlgebraicGeometry.Scheme.unitModule X ⟶ F) {T : Scheme.{u}}
     (f : T ⟶ projectiveBundle X F) :
     (Scheme.Modules.pullback f).map (hyperplaneSectionHom σ) =
       (Scheme.Modules.pullback f).map
-          (Scheme.Modules.pullbackUnitIso (projectiveBundleToBase X F)).inv ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (projectiveBundleToBase X F)).inv ≫
         (Scheme.Modules.pullback f).map
           ((Scheme.Modules.pullback (projectiveBundleToBase X F)).map σ ≫
             tautologicalDatumUniv F) := by
@@ -239,11 +239,11 @@ theorem pullback_map_hyperplaneSectionHom (σ : Scheme.unitModule X ⟶ F) {T : 
 /-- Pulling back the morphism of the hyperplane section along `f` is, up to an isomorphism, the
 pullback of `π^*σ ≫ (π^*F ⟶ 𝒪(1))`. -/
 private theorem pullback_map_unitHomEquivTop_hyperplaneSection_eq_comp
-    (σ : Scheme.unitModule X ⟶ F) {T : Scheme.{u}} (f : T ⟶ projectiveBundle X F) :
+    (σ : AlgebraicGeometry.Scheme.unitModule X ⟶ F) {T : Scheme.{u}} (f : T ⟶ projectiveBundle X F) :
     (Scheme.Modules.pullback f).map
-        (Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F) (hyperplaneSection σ)) =
+        (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F) (hyperplaneSection σ)) =
       (Scheme.Modules.pullback f).map
-          (Scheme.Modules.pullbackUnitIso (projectiveBundleToBase X F)).inv ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (projectiveBundleToBase X F)).inv ≫
         (Scheme.Modules.pullback f).map
           ((Scheme.Modules.pullback (projectiveBundleToBase X F)).map σ ≫
             tautologicalDatumUniv F) := by
@@ -270,7 +270,7 @@ theorem coe_splitQuotientComplement :
       (Set.range (projectiveBundleMapOfEpi u).base)ᶜ :=
   rfl
 
-variable (σ : Scheme.unitModule X ⟶ F) (τ : F ⟶ Scheme.unitModule X) (σ' : G ⟶ F)
+variable (σ : AlgebraicGeometry.Scheme.unitModule X ⟶ F) (τ : F ⟶ AlgebraicGeometry.Scheme.unitModule X) (σ' : G ⟶ F)
 
 /-- **The nonvanishing locus of the hyperplane section of a split quotient is the complement of
 `𝐏(G)`.** For a split short exact sequence `0 ⟶ 𝒪_X ⟶ F ⟶ G ⟶ 0` the hyperplane section `λ` of
@@ -283,19 +283,19 @@ theorem nonvanishingLocus_hyperplaneSection (hsplit : τ ≫ σ + u ≫ σ' = �
   apply Set.Subset.antisymm
   · intro y hy hyi
     have h0 : (Scheme.Modules.pullback (projectiveBundleMapOfEpi u)).map
-        (Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F) (hyperplaneSection σ)) = 0 := by
+        (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F) (hyperplaneSection σ)) = 0 := by
       rw [pullback_map_unitHomEquivTop_hyperplaneSection_eq_comp,
         pullback_map_projectiveBundleMapOfEpi_eq_zero u σ hσu, comp_zero]
     exact Set.disjoint_left.1
-      (Scheme.Modules.disjoint_range_nonvanishingLocus_of_pullback_map_eq_zero _ _ _ h0) hyi hy
+      (AlgebraicGeometry.Scheme.Modules.disjoint_range_nonvanishingLocus_of_pullback_map_eq_zero _ _ _ h0) hyi hy
   · intro y hy
     by_contra hny
     let r := (projectiveBundle X F).fromSpecResidueField y
     have hr : (Scheme.Modules.pullback r).map
-        (Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F) (hyperplaneSection σ)) = 0 := by
+        (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop (tautologicalDatumTwist F) (hyperplaneSection σ)) = 0 := by
       by_contra hne
       exact hny
-        (Scheme.Modules.mem_nonvanishingLocus_of_pullback_fromSpecResidueField_ne_zero _ _ y hne)
+        (AlgebraicGeometry.Scheme.Modules.mem_nonvanishingLocus_of_pullback_fromSpecResidueField_ne_zero _ _ y hne)
     rw [pullback_map_unitHomEquivTop_hyperplaneSection_eq_comp,
       Preadditive.IsIso.comp_left_eq_zero] at hr
     obtain ⟨h, hh⟩ := (exists_comp_projectiveBundleMapOfEpi_iff u σ τ σ' hsplit hσu r).2 hr
@@ -315,7 +315,7 @@ theorem isIso_pullback_map_hyperplane_iff (hsplit : τ ≫ σ + u ≫ σ' = 𝟙
       Set.range f.base ⊆ splitQuotientComplement u := by
   have := isInvertible_tautologicalDatumTwist F
   rw [← nonvanishingLocus_hyperplaneSection u σ τ σ' hsplit hσu,
-    ← Scheme.Modules.isIso_pullback_map_unitHomEquivTop_iff,
+    ← AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_unitHomEquivTop_iff,
     pullback_map_unitHomEquivTop_hyperplaneSection_eq_comp, isIso_comp_left_iff]
 
 /-- **The hyperplane section of a split quotient is an isomorphism after pullback along any

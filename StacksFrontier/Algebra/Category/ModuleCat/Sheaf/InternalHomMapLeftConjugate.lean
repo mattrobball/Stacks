@@ -98,7 +98,7 @@ variable {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C}
 /-- **A conjugate transformation is compatible with the two hom-equivalences.** For
 `α : L₂ ⟶ L₁` between left adjoints, transposing a morphism `f` out of `L₁.obj c` and then
 applying the conjugate of `α` is transposing `α.app c ≫ f`. -/
-theorem homEquiv_comp_conjugateEquiv (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : L₂ ⟶ L₁)
+theorem _root_.Stacks.CategoryTheory.homEquiv_comp_conjugateEquiv (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : L₂ ⟶ L₁)
     (c : C) (X : D) (f : L₁.obj c ⟶ X) :
     adj₁.homEquiv c X f ≫ (conjugateEquiv adj₁ adj₂ α).app X =
       adj₂.homEquiv c X (α.app c ≫ f) := by
@@ -109,7 +109,7 @@ theorem homEquiv_comp_conjugateEquiv (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣
 /-- **That compatibility pins the conjugate down.** A natural transformation `γ : R₁ ⟶ R₂` of
 right adjoints which is compatible with the two hom-equivalences, in the sense of
 `CategoryTheory.homEquiv_comp_conjugateEquiv`, is the conjugate of `α`. -/
-theorem conjugateEquiv_eq_of_homEquiv (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : L₂ ⟶ L₁)
+theorem _root_.Stacks.Root.CategoryTheory.conjugateEquiv_eq_of_homEquiv (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : L₂ ⟶ L₁)
     (γ : R₁ ⟶ R₂)
     (h : ∀ (c : C) (X : D) (f : L₁.obj c ⟶ X),
       adj₁.homEquiv c X f ≫ γ.app X = adj₂.homEquiv c X (α.app c ≫ f)) :
@@ -119,7 +119,7 @@ theorem conjugateEquiv_eq_of_homEquiv (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ �
     rw [Adjunction.homEquiv_unit]
     exact adj₁.right_triangle_components X
   have h1 := h (R₁.obj X) X (adj₁.counit.app X)
-  have h2 := homEquiv_comp_conjugateEquiv adj₁ adj₂ α (R₁.obj X) X (adj₁.counit.app X)
+  have h2 := Stacks.CategoryTheory.homEquiv_comp_conjugateEquiv adj₁ adj₂ α (R₁.obj X) X (adj₁.counit.app X)
   rw [e, Category.id_comp] at h1 h2
   exact h2.trans h1.symm
 
@@ -170,8 +170,8 @@ variable (R : Sheaf J CommRingCat.{max u v})
   [HasWeakSheafify J AddCommGrpCat.{max u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  monoidalClosed
 
 /-- **The currying bijection of Stacks 03EO, left-handed, on underlying presheaves.** A
 morphism `f : F ⊗_O G ⟶ H` of sheaves of modules is sent to the presheaf-level currying of `f`,
@@ -183,7 +183,7 @@ theorem tensorLeftAdjunction_homEquiv_val
       curryGlobal R.obj G.val F.val H.val
         ((tensoringRightIsoTensorLeft R.obj F.val).hom.app G.val ≫
           (sheafifyForgetAdjunction R).homEquiv _ H
-            ((_root_.SheafOfModules.sheafTensorIsoApp R F).inv.app G ≫ f)) :=
+            ((sheafTensorIsoApp R F).inv.app G ≫ f)) :=
   rfl
 
 /-- **Currying commutes with precomposition on the internal Hom sheaf.** For `k : F' ⟶ F`,
@@ -197,9 +197,9 @@ theorem homEquiv_comp_sheafInternalHomMapLeft
     (tensorLeftAdjunction R F).homEquiv G H f ≫ sheafInternalHomMapLeft J R k =
       (tensorLeftAdjunction R F').homEquiv G H (((tensoringLeft _).map k).app G ≫ f) := by
   have h3 : ((Stacks.SheafOfModules.Tensor.sheafTensor R).map k).app G ≫
-        (_root_.SheafOfModules.sheafTensorIsoApp R F).inv.app G =
-      (_root_.SheafOfModules.sheafTensorIsoApp R F').inv.app G ≫ k ▷ G :=
-    NatTrans.congr_app ((_root_.SheafOfModules.sheafTensorNatIso R).inv.naturality k) G
+        (sheafTensorIsoApp R F).inv.app G =
+      (sheafTensorIsoApp R F').inv.app G ≫ k ▷ G :=
+    NatTrans.congr_app ((sheafTensorNatIso R).inv.naturality k) G
   refine _root_.SheafOfModules.hom_ext ?_
   have e1 : ∀ a : G ⟶ (internalHomSecondFunctor.{v, u, max u v, u} J R F).obj H,
       (a ≫ sheafInternalHomMapLeft J R k).val =
@@ -210,7 +210,7 @@ theorem homEquiv_comp_sheafInternalHomMapLeft
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun z ↦ z ≫
       (sheafifyForgetAdjunction R).homEquiv _ H
-        ((_root_.SheafOfModules.sheafTensorIsoApp R F).inv.app G ≫ f))
+        ((sheafTensorIsoApp R F).inv.app G ≫ f))
     (whiskerLeft_comp_tensoringRightIsoTensorLeft R.obj G.val k.val)) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine congrArg
@@ -244,7 +244,7 @@ theorem conjugateEquiv_tensoringLeft_map
     (k : F' ⟶ F) :
     conjugateEquiv (tensorLeftAdjunction R F) (tensorLeftAdjunction R F')
         ((tensoringLeft _).map k) = internalHomMapLeftNatTrans R k :=
-  conjugateEquiv_eq_of_homEquiv _ _ _ _
+  Root.CategoryTheory.conjugateEquiv_eq_of_homEquiv _ _ _ _
     (fun G H f ↦ homEquiv_comp_sheafInternalHomMapLeft R k G H f)
 
 /-- **The same identification at a fixed target.** The component at `H` of the conjugate of

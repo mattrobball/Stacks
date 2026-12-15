@@ -47,16 +47,18 @@ is automatic, the site being small.
 * [Stacks Project, Tag 08VA](https://stacks.math.columbia.edu/tag/08VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-    (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+    (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- Abelian presheaves on the chart site admit sheafification in the universe `u + 1` of its
 objects. -/
@@ -95,7 +97,7 @@ theorem quasiIso_smallChartModulesEquiv_iff
         (((smallChartModulesEquiv.{u + 1, u} Λ X structureMap R).functor.mapHomotopyCategory
           c).map f) ↔
       HomotopyCategory.quasiIso (_root_.SheafOfModules.{u + 1} R) c f :=
-  Functor.quasiIso_mapHomotopyCategory_map_iff c
+  CategoryTheory.Functor.quasiIso_mapHomotopyCategory_map_iff c
     (smallChartModulesEquiv.{u + 1, u} Λ X structureMap R).functor f
 
 /-- **The quasi-isomorphisms of the chart site are the inverse image of those of the small
@@ -106,7 +108,7 @@ theorem inverseImage_quasiIso_smallChartModulesEquiv :
           ((restrictRingCatToSmallChart.{u + 1, u} Λ X structureMap).obj R)) c).inverseImage
         ((smallChartModulesEquiv.{u + 1, u} Λ X structureMap R).functor.mapHomotopyCategory c) =
       HomotopyCategory.quasiIso (_root_.SheafOfModules.{u + 1} R) c :=
-  Functor.inverseImage_quasiIso_mapHomotopyCategory c
+  CategoryTheory.Functor.inverseImage_quasiIso_mapHomotopyCategory c
     (smallChartModulesEquiv.{u + 1, u} Λ X structureMap R).functor
 
 /-! ### The two module categories of the diagram of Tag 08VA -/
@@ -187,3 +189,4 @@ theorem inverseImage_quasiIso_smallChartStructureModulesEquiv :
 end AlgebraicGeometry.PolynomialChart
 
 end
+end Stacks

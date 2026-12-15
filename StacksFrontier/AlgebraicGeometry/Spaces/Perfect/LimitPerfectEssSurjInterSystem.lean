@@ -69,21 +69,23 @@ assumed.
 * [Stacks Project, Situation 75.24.1 (Tag 09RH)](https://stacks.math.columbia.edu/tag/09RH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {W₀ : AlgebraicSpaces B S hS} {V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {U₀ : Subfunctor W₀.obj} {f₀ : V₀ ⟶ W₀.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W₀.property U₀ f₀)
   {Wb : AlgebraicSpaces B S hS} (pb : Wb ⟶ W₀)
   {J : Type w} [Preorder J]
-  (T : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) Wb J)
+  (T : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) Wb J)
 
 /-- **The system of open subspaces of the base changes of an elementary distinguished square**
 along a system over `W_b`: its stages are the open subspaces `U₀ ×_{W₀} T_j` of the base changes
@@ -91,7 +93,7 @@ of the square, its base is the open subspace of the square over `W_b`, and all n
 fields are instances of
 `AlgebraicGeometry.Space.edsPreimageOpenMap_comp_edsPreimageOpenMap`. -/
 def edsPreimageOpenLimitSystem :
-    PullbackData.LimitSystem (A := AlgebraicSpaces B S hS)
+    CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS)
       (edsOpen B S hS (edsPreimage hsq pb)) J where
   stage j := edsOpen B S hS (edsPreimage hsq (T.toBase j ≫ pb))
   toBase j := edsPreimageOpenMap hsq pb (T.toBase j ≫ pb) (T.toBase j) rfl
@@ -124,7 +126,7 @@ square** along a system over `W_b`: its stages are the fibre products `V₀ ×_{
 nine structure fields are instances of
 `AlgebraicGeometry.Space.edsPreimageEtaleMap_comp_edsPreimageEtaleMap`. -/
 def edsPreimageEtaleLimitSystem :
-    PullbackData.LimitSystem (A := AlgebraicSpaces B S hS)
+    CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS)
       (edsEtale B S hS (edsPreimage hsq pb)) J where
   stage j := edsEtale B S hS (edsPreimage hsq (T.toBase j ≫ pb))
   toBase j := edsPreimageEtaleMap hsq pb (T.toBase j ≫ pb) (T.toBase j) rfl
@@ -162,7 +164,7 @@ This is the system the comparison isomorphism over the intersection is produced 
 geometric identification is used, and none is needed" in this file's module documentation: the
 fibre-product description of these stages is neither used nor assumed. -/
 def edsPreimageInterLimitSystem :
-    PullbackData.LimitSystem (A := AlgebraicSpaces B S hS)
+    CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS)
       (edsInter B S hS (edsPreimage hsq pb)) J where
   stage j := edsInter B S hS (edsPreimage hsq (T.toBase j ≫ pb))
   toBase j := edsPreimageInterMap hsq pb (T.toBase j ≫ pb) (T.toBase j) rfl
@@ -193,3 +195,4 @@ def edsPreimageInterLimitSystem :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

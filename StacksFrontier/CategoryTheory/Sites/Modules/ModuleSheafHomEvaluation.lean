@@ -50,106 +50,106 @@ variable [(J.W (A := ModuleCat.{u + 1} R)).IsMonoidal] [HasWeakSheafify J (Modul
 
 /-- The tensor product of two sheaves of modules is the sheafification of the sectionwise tensor
 product of the underlying presheaves. -/
-def tensorIsoSheafifyTensor (F G : Sheaf J (ModuleCat.{u + 1} R)) :
+def _root_.Stacks.CategoryTheory.Sheaf.tensorIsoSheafifyTensor (F G : Sheaf J (ModuleCat.{u + 1} R)) :
     F ⊗ G ≅ (presheafToSheaf J (ModuleCat.{u + 1} R)).obj (F.obj ⊗ G.obj) :=
   (sheafificationIso F ⊗ᵢ sheafificationIso G) ≪≫
     Functor.Monoidal.μIso (presheafToSheaf J (ModuleCat.{u + 1} R)) F.obj G.obj
 
 /-- The morphism of presheaves out of the sectionwise tensor product underlying a morphism out
 of the tensor product of sheaves. -/
-def tensorPresheafComponent {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H) :
+def _root_.Stacks.CategoryTheory.Sheaf.tensorPresheafComponent {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H) :
     F.obj ⊗ G.obj ⟶ H.obj :=
   (sheafificationAdjunction J (ModuleCat.{u + 1} R)).homEquiv _ _
-    ((tensorIsoSheafifyTensor F G).inv ≫ b)
+    ((Stacks.CategoryTheory.Sheaf.tensorIsoSheafifyTensor F G).inv ≫ b)
 
 /-- `CategoryTheory.Sheaf.tensorDesc β` is the composite of the identification of `F ⊗ G` with
 the sheafified sectionwise tensor product and the sheafification of
 `CategoryTheory.Sheaf.presheafTensorDesc β`. -/
-theorem tensorDesc_eq_comp {F G H : Sheaf J (ModuleCat.{u + 1} R)}
+theorem _root_.Stacks.CategoryTheory.Sheaf.tensorDesc_eq_comp {F G H : Sheaf J (ModuleCat.{u + 1} R)}
     (β : ∀ U, F.obj.obj U →ₗ[R] G.obj.obj U →ₗ[R] H.obj.obj U)
     (hβ : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (a : F.obj.obj U) (b : G.obj.obj U),
       H.obj.map f (β U a b) = β V (F.obj.map f a) (G.obj.map f b)) :
-    tensorDesc.{u + 1, u, u + 1, 0} β hβ = (tensorIsoSheafifyTensor F G).hom ≫
+    Stacks.CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} β hβ = (Stacks.CategoryTheory.Sheaf.tensorIsoSheafifyTensor F G).hom ≫
       ((sheafificationAdjunction J (ModuleCat.{u + 1} R)).homEquiv _ _).symm
-        (presheafTensorDesc.{u + 1, u, u + 1, 0} β hβ) :=
+        (Stacks.CategoryTheory.Sheaf.presheafTensorDesc.{u + 1, u, u + 1, 0} β hβ) :=
   rfl
 
 /-- The presheaf component of `CategoryTheory.Sheaf.tensorDesc β` is the sectionwise
 `CategoryTheory.Sheaf.presheafTensorDesc β`. -/
-theorem tensorPresheafComponent_tensorDesc {F G H : Sheaf J (ModuleCat.{u + 1} R)}
+theorem _root_.Stacks.CategoryTheory.Sheaf.tensorPresheafComponent_tensorDesc {F G H : Sheaf J (ModuleCat.{u + 1} R)}
     (β : ∀ U, F.obj.obj U →ₗ[R] G.obj.obj U →ₗ[R] H.obj.obj U)
     (hβ : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (a : F.obj.obj U) (b : G.obj.obj U),
       H.obj.map f (β U a b) = β V (F.obj.map f a) (G.obj.map f b)) :
-    tensorPresheafComponent (tensorDesc.{u + 1, u, u + 1, 0} β hβ) =
-      presheafTensorDesc.{u + 1, u, u + 1, 0} β hβ := by
-  rw [tensorPresheafComponent, tensorDesc_eq_comp, Iso.inv_hom_id_assoc, Equiv.apply_symm_apply]
+    Stacks.CategoryTheory.Sheaf.tensorPresheafComponent (Stacks.CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} β hβ) =
+      Stacks.CategoryTheory.Sheaf.presheafTensorDesc.{u + 1, u, u + 1, 0} β hβ := by
+  rw [Stacks.CategoryTheory.Sheaf.tensorPresheafComponent, Stacks.CategoryTheory.Sheaf.tensorDesc_eq_comp, Iso.inv_hom_id_assoc, Equiv.apply_symm_apply]
 
 /-- The presheaf component of `b ≫ w` is the presheaf component of `b` followed by `w`. -/
-theorem tensorPresheafComponent_comp {F G H H' : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H)
-    (w : H ⟶ H') : tensorPresheafComponent (b ≫ w) = tensorPresheafComponent b ≫ w.hom := by
-  rw [tensorPresheafComponent, tensorPresheafComponent, ← Category.assoc,
+theorem _root_.Stacks.CategoryTheory.Sheaf.tensorPresheafComponent_comp {F G H H' : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H)
+    (w : H ⟶ H') : Stacks.CategoryTheory.Sheaf.tensorPresheafComponent (b ≫ w) = Stacks.CategoryTheory.Sheaf.tensorPresheafComponent b ≫ w.hom := by
+  rw [Stacks.CategoryTheory.Sheaf.tensorPresheafComponent, Stacks.CategoryTheory.Sheaf.tensorPresheafComponent, ← Category.assoc,
     Adjunction.homEquiv_naturality_right]
   rfl
 
 /-- A morphism out of a tensor product of sheaves of modules is determined by its presheaf
 component. -/
-theorem tensor_hom_ext_presheafComponent {F G H : Sheaf J (ModuleCat.{u + 1} R)}
-    {b b' : F ⊗ G ⟶ H} (h : tensorPresheafComponent b = tensorPresheafComponent b') : b = b' :=
-  (cancel_epi (tensorIsoSheafifyTensor F G).inv).1
+theorem _root_.Stacks.CategoryTheory.Sheaf.tensor_hom_ext_presheafComponent {F G H : Sheaf J (ModuleCat.{u + 1} R)}
+    {b b' : F ⊗ G ⟶ H} (h : Stacks.CategoryTheory.Sheaf.tensorPresheafComponent b = Stacks.CategoryTheory.Sheaf.tensorPresheafComponent b') : b = b' :=
+  (cancel_epi (Stacks.CategoryTheory.Sheaf.tensorIsoSheafifyTensor F G).inv).1
     (((sheafificationAdjunction J (ModuleCat.{u + 1} R)).homEquiv _ _).injective h)
 
 /-- The bilinear components of a morphism out of a tensor product of sheaves of modules: its
 presheaf component on pure tensors. -/
-def tensorBilinear {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H) (U : Cᵒᵖ) :
+def _root_.Stacks.CategoryTheory.Sheaf.tensorBilinear {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H) (U : Cᵒᵖ) :
     F.obj.obj U →ₗ[R] G.obj.obj U →ₗ[R] H.obj.obj U :=
-  (TensorProduct.mk R (F.obj.obj U) (G.obj.obj U)).compr₂ ((tensorPresheafComponent b).app U).hom
+  (TensorProduct.mk R (F.obj.obj U) (G.obj.obj U)).compr₂ ((Stacks.CategoryTheory.Sheaf.tensorPresheafComponent b).app U).hom
 
 /-- The bilinear component of `b` at `U` sends `(a, c)` to the presheaf component of `b` at `U`
 applied to `a ⊗ₜ c`. -/
-theorem tensorBilinear_apply {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H) (U : Cᵒᵖ)
+theorem _root_.Stacks.CategoryTheory.Sheaf.tensorBilinear_apply {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H) (U : Cᵒᵖ)
     (a : F.obj.obj U) (c : G.obj.obj U) :
-    tensorBilinear b U a c = ((tensorPresheafComponent b).app U).hom (a ⊗ₜ c) :=
+    Stacks.CategoryTheory.Sheaf.tensorBilinear b U a c = ((Stacks.CategoryTheory.Sheaf.tensorPresheafComponent b).app U).hom (a ⊗ₜ c) :=
   rfl
 
 /-- The bilinear components of `b` commute with restriction along `f : U ⟶ V`. -/
-theorem tensorBilinear_naturality {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H)
+theorem _root_.Stacks.CategoryTheory.Sheaf.tensorBilinear_naturality {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H)
     {U V : Cᵒᵖ} (f : U ⟶ V) (a : F.obj.obj U) (c : G.obj.obj U) :
-    H.obj.map f (tensorBilinear b U a c) =
-      tensorBilinear b V (F.obj.map f a) (G.obj.map f c) :=
-  (ConcreteCategory.congr_hom ((tensorPresheafComponent b).naturality f) (a ⊗ₜ c)).symm
+    H.obj.map f (Stacks.CategoryTheory.Sheaf.tensorBilinear b U a c) =
+      Stacks.CategoryTheory.Sheaf.tensorBilinear b V (F.obj.map f a) (G.obj.map f c) :=
+  (ConcreteCategory.congr_hom ((Stacks.CategoryTheory.Sheaf.tensorPresheafComponent b).naturality f) (a ⊗ₜ c)).symm
 
 /-- **Every morphism out of a tensor product of sheaves of modules is
 `CategoryTheory.Sheaf.tensorDesc` of its bilinear components.** -/
-theorem eq_tensorDesc {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H) :
-    b = tensorDesc.{u + 1, u, u + 1, 0} (tensorBilinear b)
-      (fun f a c => tensorBilinear_naturality b f a c) := by
-  refine tensor_hom_ext_presheafComponent ?_
-  rw [tensorPresheafComponent_tensorDesc]
+theorem _root_.Stacks.CategoryTheory.Sheaf.eq_tensorDesc {F G H : Sheaf J (ModuleCat.{u + 1} R)} (b : F ⊗ G ⟶ H) :
+    b = Stacks.CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} (Stacks.CategoryTheory.Sheaf.tensorBilinear b)
+      (fun f a c => Stacks.CategoryTheory.Sheaf.tensorBilinear_naturality b f a c) := by
+  refine Stacks.CategoryTheory.Sheaf.tensor_hom_ext_presheafComponent ?_
+  rw [Stacks.CategoryTheory.Sheaf.tensorPresheafComponent_tensorDesc]
   exact NatTrans.ext <| funext fun U => ModuleCat.hom_ext <| TensorProduct.ext' fun a c => rfl
 
 /-- `CategoryTheory.Sheaf.tensorDesc` depends only on the values of the bilinear family. -/
-theorem tensorDesc_congr {F G H : Sheaf J (ModuleCat.{u + 1} R)}
+theorem _root_.Stacks.CategoryTheory.Sheaf.tensorDesc_congr {F G H : Sheaf J (ModuleCat.{u + 1} R)}
     {β β' : ∀ U, F.obj.obj U →ₗ[R] G.obj.obj U →ₗ[R] H.obj.obj U}
     (hβ : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (a : F.obj.obj U) (b : G.obj.obj U),
       H.obj.map f (β U a b) = β V (F.obj.map f a) (G.obj.map f b))
     (hβ' : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (a : F.obj.obj U) (b : G.obj.obj U),
       H.obj.map f (β' U a b) = β' V (F.obj.map f a) (G.obj.map f b))
     (h : ∀ U a b, β U a b = β' U a b) :
-    tensorDesc.{u + 1, u, u + 1, 0} β hβ = tensorDesc.{u + 1, u, u + 1, 0} β' hβ' := by
+    Stacks.CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} β hβ = Stacks.CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} β' hβ' := by
   obtain rfl : β = β' := funext fun U => LinearMap.ext₂ (h U)
   rfl
 
 /-- The bilinear family of `CategoryTheory.Sheaf.tensorDesc β` is `β`. -/
-theorem tensorDesc_apply_eq_of_eq {F G H : Sheaf J (ModuleCat.{u + 1} R)}
+theorem _root_.Stacks.CategoryTheory.Sheaf.tensorDesc_apply_eq_of_eq {F G H : Sheaf J (ModuleCat.{u + 1} R)}
     {β β' : ∀ U, F.obj.obj U →ₗ[R] G.obj.obj U →ₗ[R] H.obj.obj U}
     (hβ : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (a : F.obj.obj U) (b : G.obj.obj U),
       H.obj.map f (β U a b) = β V (F.obj.map f a) (G.obj.map f b))
     (hβ' : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (a : F.obj.obj U) (b : G.obj.obj U),
       H.obj.map f (β' U a b) = β' V (F.obj.map f a) (G.obj.map f b))
-    (h : tensorDesc.{u + 1, u, u + 1, 0} β hβ = tensorDesc.{u + 1, u, u + 1, 0} β' hβ')
+    (h : Stacks.CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} β hβ = Stacks.CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} β' hβ')
     (U : Cᵒᵖ) (a : F.obj.obj U) (b : G.obj.obj U) : β U a b = β' U a b := by
-  have h' := congrArg tensorPresheafComponent h
-  rw [tensorPresheafComponent_tensorDesc, tensorPresheafComponent_tensorDesc] at h'
+  have h' := congrArg Stacks.CategoryTheory.Sheaf.tensorPresheafComponent h
+  rw [Stacks.CategoryTheory.Sheaf.tensorPresheafComponent_tensorDesc, Stacks.CategoryTheory.Sheaf.tensorPresheafComponent_tensorDesc] at h'
   exact ConcreteCategory.congr_hom (congrArg (fun φ : F.obj ⊗ G.obj ⟶ H.obj => φ.app U) h') (a ⊗ₜ b)
 
 end CategoryTheory.Sheaf
@@ -228,7 +228,7 @@ variable [(J.W (A := ModuleCat.{u + 1} R)).IsMonoidal] [HasWeakSheafify J (Modul
 
 /-- **The evaluation `𝓗om(F, G) ⊗ F ⟶ G`**, `(α, x) ↦ α(x)`. -/
 def moduleSheafHomEvaluation : moduleSheafHom J R F G ⊗ F ⟶ G :=
-  Sheaf.tensorDesc.{u + 1, u, u + 1, 0} (moduleSheafHomPairing J R F G)
+  CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0} (moduleSheafHomPairing J R F G)
     (fun f a b => moduleSheafHomPairing_map J R F G f a b)
 
 end Evaluation
@@ -246,7 +246,7 @@ def moduleSheafHomCurrySection (b : T ⊗ F ⟶ G) {U : C} (t : T.obj.obj (op U)
     (J.overPullback (ModuleCat.{u + 1} R) U).obj F ⟶
       (J.overPullback (ModuleCat.{u + 1} R) U).obj G :=
   ⟨{ app := fun W => ModuleCat.ofHom
-        (Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t))
+        (CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t))
      naturality := fun W W' φ => by
        refine ModuleCat.hom_ext (LinearMap.ext fun (x : F.obj.obj (op W.unop.left)) => ?_)
        have hw : φ.unop.left ≫ W.unop.hom = W'.unop.hom := Over.w φ.unop
@@ -254,18 +254,18 @@ def moduleSheafHomCurrySection (b : T ⊗ F ⟶ G) {U : C} (t : T.obj.obj (op U)
            T.obj.map φ.unop.left.op (T.obj.map W.unop.hom.op t) := by
          rw [← hw, op_comp, CategoryTheory.Functor.map_comp]
          rfl
-       change Sheaf.tensorBilinear b (op W'.unop.left) (T.obj.map W'.unop.hom.op t)
+       change CategoryTheory.Sheaf.tensorBilinear b (op W'.unop.left) (T.obj.map W'.unop.hom.op t)
            (F.obj.map φ.unop.left.op x) =
          G.obj.map φ.unop.left.op
-           (Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t) x)
-       rw [Sheaf.tensorBilinear_naturality, ht] }⟩
+           (CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t) x)
+       rw [CategoryTheory.Sheaf.tensorBilinear_naturality, ht] }⟩
 
 /-- Over `W ⟶ U`, `Stacks.ConstantSheaf.moduleSheafHomCurrySection b t` sends `x` to the bilinear
 component of `b` applied to `t|_W` and `x`. -/
 theorem moduleSheafHomCurrySection_app_apply (b : T ⊗ F ⟶ G) {U : C} (t : T.obj.obj (op U))
     (W : (Over U)ᵒᵖ) (x : F.obj.obj (op W.unop.left)) :
     ((moduleSheafHomCurrySection b t).hom.app W).hom x =
-      Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t) x :=
+      CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t) x :=
   rfl
 
 /-- **The morphism `T ⟶ 𝓗om(F, G)` attached to `b : T ⊗ F ⟶ G`**: a section `t` over `U` goes
@@ -278,17 +278,17 @@ def moduleSheafHomCurry (b : T ⊗ F ⟶ G) : T ⟶ moduleSheafHom J R F G :=
             apply NatTrans.ext
             funext W
             refine ModuleCat.hom_ext (LinearMap.ext fun (x : F.obj.obj (op W.unop.left)) => ?_)
-            change Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op (t + t')) x =
-              Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t) x +
-                Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t') x
+            change CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op (t + t')) x =
+              CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t) x +
+                CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t') x
             rw [map_add, LinearMap.map_add₂]
           map_smul' := fun r t => by
             apply Sheaf.hom_ext
             apply NatTrans.ext
             funext W
             refine ModuleCat.hom_ext (LinearMap.ext fun (x : F.obj.obj (op W.unop.left)) => ?_)
-            change Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op (r • t)) x =
-              r • Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t) x
+            change CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op (r • t)) x =
+              r • CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op t) x
             rw [map_smul, LinearMap.map_smul₂] }
      naturality := fun U V f => by
        apply ModuleCat.hom_ext
@@ -302,8 +302,8 @@ def moduleSheafHomCurry (b : T ⊗ F ⟶ G) : T ⟶ moduleSheafHom J R F G :=
            T.obj.map W.unop.hom.op (T.obj.map f t) := by
          rw [op_comp, CategoryTheory.Functor.map_comp]
          rfl
-       change Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op (T.obj.map f t)) x =
-         Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map (W.unop.hom ≫ f.unop).op t) x
+       change CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map W.unop.hom.op (T.obj.map f t)) x =
+         CategoryTheory.Sheaf.tensorBilinear b (op W.unop.left) (T.obj.map (W.unop.hom ≫ f.unop).op t) x
        rw [ht] }⟩
 
 /-- The value of `Stacks.ConstantSheaf.moduleSheafHomCurry b` at a section `t` of `T` over `U` is
@@ -318,22 +318,22 @@ variable (J R F G)
 pairing read through `g`. -/
 theorem whiskerRight_comp_moduleSheafHomEvaluation (g : T ⟶ moduleSheafHom J R F G) :
     g ▷ F ≫ moduleSheafHomEvaluation J R F G =
-      Sheaf.tensorDesc.{u + 1, u, u + 1, 0}
+      CategoryTheory.Sheaf.tensorDesc.{u + 1, u, u + 1, 0}
         (fun U => (moduleSheafHomPairing J R F G U).comp (g.hom.app U).hom)
         (fun {U V} f a b => (moduleSheafHomPairing_map J R F G f ((g.hom.app U).hom a) b).trans
           (congrArg (fun z => moduleSheafHomPairing J R F G V z (F.obj.map f b))
             (ConcreteCategory.congr_hom (g.hom.naturality f) a).symm)) :=
-  Sheaf.whiskerRight_tensorDesc.{u + 1, u, u + 1, 0} g _ _
+  CategoryTheory.Sheaf.whiskerRight_tensorDesc.{u + 1, u, u + 1, 0} g _ _
 
 /-- **The evaluation is natural in the target**: `𝓗om(F, w) ⊗ F ≫ ev = ev ≫ w`. -/
 theorem moduleSheafHomMap_whiskerRight_comp_moduleSheafHomEvaluation
     {G' : Sheaf J (ModuleCat.{u + 1} R)} (w : G ⟶ G') :
     moduleSheafHomMap J R (𝟙 F) w ▷ F ≫ moduleSheafHomEvaluation J R F G' =
       moduleSheafHomEvaluation J R F G ≫ w := by
-  apply Sheaf.tensor_hom_ext_presheafComponent
-  rw [whiskerRight_comp_moduleSheafHomEvaluation, Sheaf.tensorPresheafComponent_comp,
-    moduleSheafHomEvaluation, Sheaf.tensorPresheafComponent_tensorDesc,
-    Sheaf.tensorPresheafComponent_tensorDesc]
+  apply CategoryTheory.Sheaf.tensor_hom_ext_presheafComponent
+  rw [whiskerRight_comp_moduleSheafHomEvaluation, CategoryTheory.Sheaf.tensorPresheafComponent_comp,
+    moduleSheafHomEvaluation, CategoryTheory.Sheaf.tensorPresheafComponent_tensorDesc,
+    CategoryTheory.Sheaf.tensorPresheafComponent_tensorDesc]
   exact NatTrans.ext <| funext fun U => ModuleCat.hom_ext <| TensorProduct.ext' fun α x => rfl
 
 /-- **`𝓗om(F, G)` with its evaluation is an internal hom from `F` to `G`**: for every sheaf `T`,
@@ -346,15 +346,15 @@ theorem tensorHomBijective_moduleSheafHomEvaluation :
   refine ⟨fun g g' hgg' => ?_, fun b => ⟨moduleSheafHomCurry b, ?_⟩⟩
   · refine moduleSheafHom_hom_ext J R F G fun U a x => ?_
     simp only [whiskerRight_comp_moduleSheafHomEvaluation] at hgg'
-    exact Sheaf.tensorDesc_apply_eq_of_eq _ _ hgg' U a x
+    exact CategoryTheory.Sheaf.tensorDesc_apply_eq_of_eq _ _ hgg' U a x
   · change _ ▷ F ≫ moduleSheafHomEvaluation J R F G = b
     rw [whiskerRight_comp_moduleSheafHomEvaluation]
-    refine Eq.trans ?_ (Sheaf.eq_tensorDesc b).symm
-    refine Sheaf.tensorDesc_congr _ _ fun U a x => ?_
-    change Sheaf.tensorBilinear b (op U.unop) (T.obj.map (𝟙 U.unop).op a) x =
-      Sheaf.tensorBilinear b U a x
+    refine Eq.trans ?_ (CategoryTheory.Sheaf.eq_tensorDesc b).symm
+    refine CategoryTheory.Sheaf.tensorDesc_congr _ _ fun U a x => ?_
+    change CategoryTheory.Sheaf.tensorBilinear b (op U.unop) (T.obj.map (𝟙 U.unop).op a) x =
+      CategoryTheory.Sheaf.tensorBilinear b U a x
     have ha : T.obj.map (𝟙 U.unop).op a = a := ConcreteCategory.congr_hom (T.obj.map_id U) a
-    exact congrArg (fun z => Sheaf.tensorBilinear b U z x) ha
+    exact congrArg (fun z => CategoryTheory.Sheaf.tensorBilinear b U z x) ha
 
 end Curry
 

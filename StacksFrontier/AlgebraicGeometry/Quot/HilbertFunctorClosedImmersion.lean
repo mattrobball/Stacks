@@ -52,15 +52,17 @@ functor takes values in `Type (u + 1)`; the morphism is therefore also read in *
 * [Stacks Project, Tag 0DPF](https://stacks.math.columbia.edu/tag/0DPF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -76,11 +78,11 @@ private theorem isClosedImmersion_comp_of_isIso {F G H : (BigFppfOver B S hS)ᵒ
     (e : F ⟶ G) [IsIso e] (f : G ⟶ H) (hf : IsClosedImmersion B S hS f) :
     IsClosedImmersion B S hS (e ≫ f) := by
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   exact MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e f hf
 
 /-- **A monomorphism of presheaves is a closed immersion as soon as the inverse image of its
@@ -93,13 +95,13 @@ theorem isClosedImmersion_of_isClosedImmersion_range_preimage
       IsClosedImmersion B S hS ((Subfunctor.range f).preimage g).ι) :
     IsClosedImmersion B S hS f := by
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
-  apply MorphismProperty.presheaf_of_forall_presheaf_pullback_snd
+  apply CategoryTheory.MorphismProperty.presheaf_of_forall_presheaf_pullback_snd
   intro T g
   have _ : Mono (pullback.snd f g) := pullback.snd_of_mono
   have hr : Subfunctor.range (pullback.snd f g) = (Subfunctor.range f).preimage g :=
-    Subfunctor.range_eq_preimage_of_isPullback (IsPullback.of_hasPullback f g).flip
+    CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback (IsPullback.of_hasPullback f g).flip
   have hι : IsClosedImmersion B S hS (Subfunctor.range (pullback.snd f g)).ι := hr ▸ h T g
   have hcomp := isClosedImmersion_comp_of_isIso (Subfunctor.toRange (pullback.snd f g)) _ hι
   rwa [Subfunctor.toRange_ι] at hcomp
@@ -130,7 +132,7 @@ include hπ hclosed
 theorem isClosedImmersion_schemeBaseChangeOfMap (T : SchemesOverPresheaf B S hS A) :
     IsClosedImmersion B S hS (schemeBaseChangeOfMap hπ T) := by
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -157,16 +159,16 @@ theorem isAlgebraicSpace_image_Z_of_isClosedImmersion (T : SchemesOverPresheaf B
     (Z : Subfunctor (schemeBaseChange bX T)) (hZ : IsClosedSubspace B S hS Z) :
     IsAlgebraicSpace B S hS (Z.image (schemeBaseChangeOfMap hπ T)).toFunctor := by
   have := mono_schemeBaseChangeOfMap_of_isClosedImmersion hπ hclosed T
-  exact hZ.1.of_iso (asIso (Z.toImage (schemeBaseChangeOfMap hπ T)))
+  exact hZ.1.of_iso (asIso ((CategoryTheory.Subfunctor.toImage Z (schemeBaseChangeOfMap hπ T))))
 
 /-- The inclusion of the image is the inverse of the comparison with the image followed by the
 inclusion of the subspace and the base change of `π`. -/
 theorem inv_toImage_comp_of_isClosedImmersion (T : SchemesOverPresheaf B S hS A)
     (Z : Subfunctor (schemeBaseChange bX T)) :
     haveI := mono_schemeBaseChangeOfMap_of_isClosedImmersion hπ hclosed T
-    inv (Z.toImage (schemeBaseChangeOfMap hπ T)) ≫ (Z.ι ≫ schemeBaseChangeOfMap hπ T) =
+    inv ((CategoryTheory.Subfunctor.toImage Z (schemeBaseChangeOfMap hπ T))) ≫ (Z.ι ≫ schemeBaseChangeOfMap hπ T) =
       (Z.image (schemeBaseChangeOfMap hπ T)).ι := by
-  rw [← Subfunctor.toImage_ι Z (schemeBaseChangeOfMap hπ T), IsIso.inv_hom_id_assoc]
+  rw [← CategoryTheory.Subfunctor.toImage_ι Z (schemeBaseChangeOfMap hπ T), IsIso.inv_hom_id_assoc]
 
 /-- **The image of a closed subspace of `X_T` along the base change of a closed immersion is a
 closed subspace of `Y_T`**: its inclusion is a closed immersion followed by a closed immersion,
@@ -178,7 +180,7 @@ theorem isClosedSubspace_image_of_isClosedImmersion (T : SchemesOverPresheaf B S
   refine ⟨isAlgebraicSpace_image_Z_of_isClosedImmersion hπ hclosed T Z hZ, ?_⟩
   have hcomp : IsClosedImmersion B S hS (Z.ι ≫ schemeBaseChangeOfMap hπ T) :=
     isClosedImmersion_comp B S hS _ _ hZ.2 (isClosedImmersion_schemeBaseChangeOfMap hπ hclosed T)
-  have h := isClosedImmersion_comp_of_isIso (inv (Z.toImage (schemeBaseChangeOfMap hπ T))) _ hcomp
+  have h := isClosedImmersion_comp_of_isIso (inv ((CategoryTheory.Subfunctor.toImage Z (schemeBaseChangeOfMap hπ T)))) _ hcomp
   rwa [inv_toImage_comp_of_isClosedImmersion hπ hclosed T Z] at h
 
 /-- The range of the base change of a closed immersion is a closed subspace of `Y_T`. -/
@@ -198,7 +200,7 @@ theorem image_ι_comp_snd_of_isClosedImmersion (T : SchemesOverPresheaf B S hS A
     (z : HilbertFamily bX T) :
     haveI := mono_schemeBaseChangeOfMap_of_isClosedImmersion hπ hclosed T
     (z.Z.image (schemeBaseChangeOfMap hπ T)).ι ≫ pullback.snd bY.hom T.hom =
-      inv (z.Z.toImage (schemeBaseChangeOfMap hπ T)) ≫ (z.Z.ι ≫ pullback.snd bX.hom T.hom) := by
+      inv ((CategoryTheory.Subfunctor.toImage z.Z (schemeBaseChangeOfMap hπ T))) ≫ (z.Z.ι ≫ pullback.snd bX.hom T.hom) := by
   rw [← inv_toImage_comp_of_isClosedImmersion hπ hclosed T z.Z, Category.assoc, Category.assoc,
     schemeBaseChangeOfMap_snd]
 
@@ -263,7 +265,7 @@ def hilbertFamilyPreimageOfClosed (T : SchemesOverPresheaf B S hS A) (z : Hilber
     (hz : z.Z ≤ Subfunctor.range (schemeBaseChangeOfMap hπ T)) : HilbertFamily bX T := by
   have := mono_schemeBaseChangeOfMap_of_isClosedImmersion hπ hclosed T
   have : IsIso (z.Z.fromPreimage (schemeBaseChangeOfMap hπ T)) :=
-    Subfunctor.isIso_fromPreimage_of_le_range z.Z _ hz
+    CategoryTheory.Subfunctor.isIso_fromPreimage_of_le_range z.Z _ hz
   have hc := isClosedSubspace_hilbertFamilyPreimage hπ T z
   refine ⟨z.Z.preimage (schemeBaseChangeOfMap hπ T), hc, ?_, ?_, ?_⟩
   · rw [preimage_ι_comp_snd_of_isClosedImmersion hπ T z]
@@ -332,7 +334,7 @@ theorem hilbertFamilyOverImageOfClosed_baseChange {T T' : BigFppfOver B S hS} (g
     hilbertFamilyOverImageOfClosed hπ hclosed T' (x.baseChange g) =
       (hilbertFamilyOverImageOfClosed hπ hclosed T x).baseChange g :=
   HilbertFamilyOver.ext rfl (heq_of_eq
-    (Subfunctor.image_preimage_of_isPullback
+    (CategoryTheory.Subfunctor.image_preimage_of_isPullback
       (isPullback_schemeBaseChangeOfMap_comm hπ (HilbertFamilyOver.restrict g x.toBase))
       x.family.Z))
 
@@ -362,7 +364,7 @@ theorem hilbertFamilyOverImageOfClosed_injective (T : BigFppfOver B S hS) :
   subst hbase
   have := mono_schemeBaseChangeOfMap_of_isClosedImmersion hπ hclosed (CostructuredArrow.mk ab)
   have hZ : af.Z = bf.Z :=
-    Subfunctor.image_injective_of_mono (schemeBaseChangeOfMap hπ (CostructuredArrow.mk ab))
+    CategoryTheory.Subfunctor.image_injective_of_mono (schemeBaseChangeOfMap hπ (CostructuredArrow.mk ab))
       (eq_of_heq (HilbertFamilyOver.family_Z_heq hab))
   exact HilbertFamilyOver.ext rfl (heq_of_eq hZ)
 
@@ -379,7 +381,7 @@ theorem exists_hilbertFamilyOverImageOfClosed_iff (T : BigFppfOver B S hS)
     exact ⟨b, hb⟩
   · exact fun hy => ⟨⟨y.toBase, hilbertFamilyPreimageOfClosed hπ hclosed
       (CostructuredArrow.mk y.toBase) y.family hy⟩, HilbertFamilyOver.ext rfl
-      (heq_of_eq (Subfunctor.image_preimage_eq_of_le_range y.family.Z _ hy))⟩
+      (heq_of_eq (CategoryTheory.Subfunctor.image_preimage_eq_of_le_range y.family.Z _ hy))⟩
 
 end PresheafMap
 
@@ -441,3 +443,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

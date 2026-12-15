@@ -175,13 +175,17 @@ def targetRestrictIso :
       (rightDerivedPlusRestrictIso f V n).symm ≪≫
     Functor.isoWhiskerLeft (Scheme.Modules.pullback f)
       (Functor.isoWhiskerRight (restrictTensorLeftFunctorIso (f ⁻¹ᵁ V).ι F)
-        ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (n : ℤ))) ≪≫
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (Scheme.Modules.pushforward (f ∣_ V))
+          (inferInstanceAs (Scheme.Modules.pushforward (f ∣_ V)).Additive) inferInstance (n : ℤ))) ≪≫
     Functor.isoWhiskerRight (pullbackRestrictIso f V)
       ((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(f ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
               (f ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩).obj
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F) ⋙
-        (Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (n : ℤ))
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (Scheme.Modules.pushforward (f ∣_ V))
+          (inferInstanceAs (Scheme.Modules.pushforward (f ∣_ V)).Additive) inferInstance (n : ℤ)))
 
 end
 

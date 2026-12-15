@@ -42,17 +42,19 @@ normalization of `Uᵢ`, which need not be a sequence of normalized blowings up 
 * [Stacks Project, Tag 0BHJ](https://stacks.math.columbia.edu/tag/0BHJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -149,8 +151,8 @@ theorem exists_iso_restrictionHom_comp (i : Fin n) {Z Z' : AlgebraicSpaces B S h
       e.hom ≫ (ObjectProperty.homMk (pullback.fst (D.restrictionFst i p).hom b.hom) :
           AlgebraicSpaces.fiberProduct B S hS (D.restrictionFst i p) b ⟶ _) ≫
           D.restrictionHom i p = D.restrictionHom i (b ≫ p) := by
-  let ε : pullback (b.hom ≫ p.hom) (D.toSpaceHom i).hom ≅
-      pullback (pullback.fst p.hom (D.toSpaceHom i).hom) b.hom :=
+  let ε : Limits.pullback (b.hom ≫ p.hom) (D.toSpaceHom i).hom ≅
+      Limits.pullback (pullback.fst p.hom (D.toSpaceHom i).hom) b.hom :=
     (pullbackRightPullbackFstIso p.hom (D.toSpaceHom i).hom b.hom).symm ≪≫ pullbackSymmetry _ _
   refine ⟨ObjectProperty.isoMk _ ε, ?_⟩
   apply ObjectProperty.hom_ext
@@ -283,3 +285,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

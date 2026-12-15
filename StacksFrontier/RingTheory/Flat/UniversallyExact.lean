@@ -53,6 +53,7 @@ on universally injective module maps.
 * "Directed" and "filtered" colimits agree in this `Ab`-enriched / abelian setting.
 -/
 
+namespace Stacks
 @[expose] public section
 universe u v
 
@@ -165,7 +166,7 @@ private theorem exists_map_eq_zero {ι : Type v} [Preorder ι] [IsDirected ι (�
 
 namespace ColimHelper
 
-open Module
+open _root_.Module
 
 variable {ι : Type v} [Preorder ι]
     {G G' : ι → Type v}
@@ -526,3 +527,6 @@ theorem UniversallyExact.flat_of_middle_flat
     exact LinearMap.congr_fun (rTensor_comp_lTensor_comm u g) w
   rw [Module.Flat.lTensor_preserves_injective_linearMap g hg h4]
   exact (rTensor_exact N hue.exact hue.surjective_v).apply_apply_eq_zero w
+end
+end
+end Stacks

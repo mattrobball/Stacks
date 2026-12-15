@@ -20,9 +20,10 @@ finite dimensional together.
   the projection, transported along an equality of projections.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u u₁ v₁ u₂ v₂
 
@@ -41,16 +42,16 @@ theorem finiteDimensional_tangentModuleAt_congr {Λ k : Type u} [CommRing Λ] [F
   subst h
   rfl
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
 variable {X : Type u₁} [Category.{v₁} X] {Y : Type u₂} [Category.{v₂} Y]
-variable (pX : X ⥤ BigFppfOver B S hS) (pY : Y ⥤ BigFppfOver B S hS) (Φ : X ⥤ Y)
+variable (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) (Φ : X ⥤ Y)
   (hΦ : Φ ⋙ pY = pX)
 
 /-- **The predeformation categories at `x₀` and `Φ(x₀)` are equivalent** when `Φ` is full,
 faithful and essentially surjective by vertical isomorphisms. -/
 noncomputable def predeformationEquivalenceOfFullyFaithful
-    (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids) [Φ.Full] [Φ.Faithful]
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY)) [Φ.Full] [Φ.Faithful]
     (hess : ∀ y : Y, ∃ (x : X) (e : y ≅ Φ.obj x), pY.IsHomLift (𝟙 (pY.obj y)) e.hom)
     (x₀ : X) (hx₀ : (pX ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
@@ -97,7 +98,7 @@ variable [Φ.Full] [Φ.Faithful]
 over the site which is essentially surjective by vertical isomorphisms**: the tangent module of
 `𝓕_{𝒳,k,x₀}` is finite dimensional exactly when that of `𝓕_{𝒴,k,Φ(x₀)}` is. -/
 theorem finiteDimensional_tangentModuleAt_iff_of_fullyFaithful
-    (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
     (hess : ∀ y : Y, ∃ (x : X) (e : y ≅ Φ.obj x), pY.IsHomLift (𝟙 (pY.obj y)) e.hom)
     (x₀ : X) (hx₀ : (pX ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -139,3 +140,4 @@ theorem finiteDimensional_tangentModuleAt_iff_of_fullyFaithful
 end Deformation.Artin
 
 end
+end Stacks

@@ -59,14 +59,16 @@ being `Prop`-valued.
 * [Stacks Project, Tag 0B8L](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.Invertible
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
@@ -114,3 +116,4 @@ public theorem isAmple_pullback_of_isClosedImmersion [IsClosedImmersion f] (h : 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

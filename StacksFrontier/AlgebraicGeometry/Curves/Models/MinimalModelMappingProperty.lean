@@ -51,8 +51,8 @@ fibres.** Every point of the generic fibre of the target is its generic point or
 one-dimensional regular, hence discrete valuation, local ring, and [Stacks, Tag 0BFP] puts it in
 the maximal open over which the morphism is an isomorphism. -/
 theorem isIso_genericFiberMap_of_isProper_of_isBirational {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of R)) [IsProper pX] (hX : IsIntegralRegularSurface X) [IsReduced Y]
-    (g : Y ⟶ X) [IsProper g] (hg : IsBirational g) :
+    (pX : X ⟶ Spec (.of R)) [IsProper pX] (hX : IsIntegralRegularSurface X) [AlgebraicGeometry.IsReduced Y]
+    (g : Y ⟶ X) [IsProper g] (hg : AlgebraicGeometry.IsBirational g) :
     IsIso (genericFiberMap (K := K) g pX) := by
   have hXint := hX.isIntegral
   have hXnoe := hX.isNoetherian
@@ -63,7 +63,7 @@ theorem isIso_genericFiberMap_of_isProper_of_isBirational {X Y : Scheme.{u}}
     intro x hx
     obtain ⟨t, ht⟩ : pX x ∈ Set.range (ιRK).base := hx
     by_cases hgen : x = genericPoint X
-    · exact mem_maximal_isomorphism_open_of_mem_genericPoints g hg U hU x
+    · exact AlgebraicGeometry.mem_maximal_isomorphism_open_of_mem_genericPoints g hg U hU x
         (by rw [hgen, genericPoints_eq_singleton]; rfl)
     · obtain ⟨y, hy, hycl⟩ :=
         (isClosed_closure : IsClosed (closure ({x} : Set X))).exists_closed_singleton
@@ -93,13 +93,13 @@ theorem isIso_genericFiberMap_of_isProper_of_isBirational {X Y : Scheme.{u}}
           have : 1 ≤ n := by exact_mod_cast hge
           exact_mod_cast (by omega : n = 1)
       have : IsDiscreteValuationRing (X.presheaf.stalk x) :=
-        isDiscreteValuationRing_stalk_of_isRegular hX.isRegular hco
-      exact mem_maximal_isomorphism_open_of_isDiscreteValuationRing g hg U hU x
+        AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isRegular hX.isRegular hco
+      exact AlgebraicGeometry.mem_maximal_isomorphism_open_of_isDiscreteValuationRing g hg U hU x
   have : IsIso (g ∣_ V) := Stacks.RestrictIso.isIso_morphismRestrict_of_le g hVU hU.1
-  let eg : pullback pX ιRK ≅ V.toScheme :=
+  let eg : Limits.pullback pX ιRK ≅ V.toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst pX ιRK) V.ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι])
-  let ep : pullback (g ≫ pX) ιRK ≅ (g ⁻¹ᵁ V).toScheme :=
+  let ep : Limits.pullback (g ≫ pX) ιRK ≅ (g ⁻¹ᵁ V).toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst (g ≫ pX) ιRK) (g ⁻¹ᵁ V).ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι]
       rfl)
@@ -121,10 +121,10 @@ theorem comp_eq_of_exceptionalContractionSequence {C X Y : Scheme.{u}} {c : C �
 /-- A sequence of contractions between regular proper models is birational: each contraction is,
 up to isomorphism, the blowup of a regular point of codimension two. -/
 theorem isBirational_of_exceptionalContractionSequence {C X Y : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] {q : Y ⟶ Spec (.of R)}
     {p : X ⟶ Spec (.of R)} {g : Y ⟶ X} (hs : ExceptionalContractionSequence c q p g)
-    (hY : IsIntegral Y) : IsBirational g := by
+    (hY : AlgebraicGeometry.IsIntegral Y) : AlgebraicGeometry.IsBirational g := by
   induction hs with
   | refl p => exact isBirational_of_isOpenImmersion (𝟙 _)
   | @step X₁ X' Y' p₁ p' q' g' b D k _ eE hE hb hbp e' hmod hprop hreg rest ih =>
@@ -135,11 +135,11 @@ theorem isBirational_of_exceptionalContractionSequence {C X Y : Scheme.{u}}
     obtain ⟨-, z, hz, -, -, -, e, he⟩ := hb
     have hI : Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X') ≠ ⊥ :=
       vanishingIdeal_singleton_ne_bot hX's.topologicalKrullDim_eq z hz
-    have := isIntegral_blowUp _ hI
-    have : IsIntegral X₁ := IsIntegral.of_isIso e.inv
-    have hbbir : IsBirational b := by
+    have := AlgebraicGeometry.isIntegral_blowUp _ hI
+    have : AlgebraicGeometry.IsIntegral X₁ := IsIntegral.of_isIso e.inv
+    have hbbir : AlgebraicGeometry.IsBirational b := by
       rw [← he]
-      exact (isBirational_of_isOpenImmersion e.hom).comp (isBirational_blowUpToBase _ hI)
+      exact (isBirational_of_isOpenImmersion e.hom).comp (AlgebraicGeometry.isBirational_blowUpToBase _ hI)
     exact hbbir.comp (ih hX'int)
 
 /-- **Stacks Project, Tag 0C9Z.** Let `C` be a smooth projective curve over `K` with
@@ -155,11 +155,11 @@ over `R`. The morphism is unique among all morphisms of models, and is a sequenc
 by [Stacks, Tag 0CD9] and [Stacks, Tag 0C6B]. -/
 @[stacks 0C9Z]
 theorem existsUnique_exceptionalContractionSequence_of_isMinimalModel {C X Y : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hg : 0 < genus c)
-    (p : X ⟶ Spec (.of R)) (eX : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hg : 0 < AlgebraicGeometry.genus c)
+    (p : X ⟶ Spec (.of R)) (eX : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsMinimalModel c p eX) (q : Y ⟶ Spec (.of R))
-    (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c q eY) [IsProper q] (hreg : IsRegular Y) :
+    (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c q eY) [IsProper q] (hreg : AlgebraicGeometry.IsRegular Y) :
     ∃! f : Y ⟶ X, (f ≫ p = q ∧
       eY.hom ≫ pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ f =
         eX.hom ≫ pullback.fst p (Spec.map (CommRingCat.ofHom (algebraMap R K)))) ∧
@@ -177,14 +177,14 @@ theorem existsUnique_exceptionalContractionSequence_of_isMinimalModel {C X Y : S
   have hgq := comp_eq_of_exceptionalContractionSequence hseq
   have := hmin₀.isProper
   have hX₀s := isIntegralRegularSurface_of_isModel c hproj p₀ e₀ hmin₀.isModel hmin₀.regular
-  have hgbir : IsBirational g := isBirational_of_exceptionalContractionSequence c hproj hseq hYint
+  have hgbir : AlgebraicGeometry.IsBirational g := isBirational_of_exceptionalContractionSequence c hproj hseq hYint
   have hgprop : IsProper g := by
     have : IsProper (g ≫ p₀) := by rw [hgq]; infer_instance
     exact IsProper.of_comp g p₀
   -- the generic fibre is transported along `g`
   subst hgq
   have := isIso_genericFiberMap_of_isProper_of_isBirational (K := K) p₀ hX₀s g hgbir
-  let e₀' : C ≅ pullback p₀ ιRK := eY ≪≫ asIso (genericFiberMap (K := K) g p₀)
+  let e₀' : C ≅ Limits.pullback p₀ ιRK := eY ≪≫ asIso (genericFiberMap (K := K) g p₀)
   have he₀' : e₀'.hom ≫ pullback.fst p₀ ιRK = eY.hom ≫ pullback.fst (g ≫ p₀) ιRK ≫ g := by
     simp [e₀']
   have hmin₀' : IsMinimalModel c p₀ e₀' :=

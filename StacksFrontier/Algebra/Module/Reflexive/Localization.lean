@@ -28,6 +28,7 @@ for every maximal ideal `𝔪`.
 
 @[expose] public section
 
+namespace Stacks
 open Module
 
 /-- For a finite module `M` over a Noetherian ring `R` and a prime `p` of `R`, the localization
@@ -211,3 +212,4 @@ theorem reflexive_tfae
     rw [← reflexive_localized_iff_map_bijective R M P]
     exact h P
   tfae_finish
+end Stacks

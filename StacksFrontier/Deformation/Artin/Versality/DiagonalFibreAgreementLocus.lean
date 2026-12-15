@@ -30,25 +30,26 @@ loci in the sense of `Deformation.Artin.HasAgreementLoci`.
 * [Stacks Project, Tag 0CXV](https://stacks.math.columbia.edu/tag/0CXV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.TwoFibreProductOver CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace Deformation.Artin
 
 universe u
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
-  _root_.CategoryTheory.TwoFibreProductOver.diagonal
+attribute [local implicit_reducible] fst
+  snd
+  diagonal
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
   (V : AlgebraicGeometry.BigFppfOver B S hS)
   (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-  (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+  (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
 
 include hy in
 /-- **Agreement loci in the fibres of the diagonal.** If the second diagonal of `𝒳` is
@@ -58,24 +59,24 @@ finite type. -/
 theorem hasAgreementLoci_diagonalFibre
     (h1 : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS
       (AlgebraicGeometry.Stack.relativeDiagonalBasedFunctor B S hS 𝒳
-        (CatFiberedInGroupoids.product 𝒳 𝒳)
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳)))
     (h3 : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳) :
     HasAgreementLoci B V.left.obj V.left.property
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+      (fst (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) := by
   classical
   intro x ξ' hxl _
-  have hp : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p) := 𝒳.isFiberedInGroupoids
   let : 𝒳.val.p.IsFibered := hp.isFibered
   let VV := AlgebraicGeometry.BigFppfOver.toScheme B V.left.obj V.left.property
   have hY₁ : Y₁' y ⋙ 𝒳.val.p = Over.map V.hom := h1' hy
   have hY₂ : Y₂' y ⋙ 𝒳.val.p = Over.map V.hom := h2' hy
   let fU : VV.obj x.x ⟶ V.left.obj := B.inclusion.map x.x.hom
   let fU' : VV.obj ξ'.x ⟶ V.left.obj := B.inclusion.map ξ'.x.hom
-  have hPc : B.Contains (pullback fU fU') :=
-    Scheme.size_pullback_lt fU fU' x.x.left.property ξ'.x.left.property
+  have hPc : B.Contains (Limits.pullback fU fU') :=
+    AlgebraicGeometry.Scheme.size_pullback_lt fU fU' x.x.left.property ξ'.x.left.property
   let P : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property :=
     Over.mk (ObjectProperty.homMk (X := B.obj hPc) (Y := B.obj V.left.property)
         (pullback.fst fU fU' ≫ fU))
@@ -108,9 +109,9 @@ theorem hasAgreementLoci_diagonalFibre
     AlgebraicGeometry.Stack.exists_mono_locallyOfFiniteType_trivialLocus B S hS 𝒳 h1 h3
       ((Y₁' y).obj P) θ hθ
   have hPobj : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
-      (𝒳.val.p.obj ((Y₁' y).obj P)) = pullback fU fU' :=
+      (𝒳.val.p.obj ((Y₁' y).obj P)) = Limits.pullback fU fU' :=
     congrArg (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Functor.congr_obj hY₁ P)
-  let ι' : Z ⟶ pullback fU fU' := ι ≫ eqToHom hPobj
+  let ι' : Z ⟶ Limits.pullback fU fU' := ι ≫ eqToHom hPobj
   have : Mono ι' := inferInstance
   have : LocallyOfFiniteType ι' := inferInstance
   have : LocallyOfFiniteType fU := hxl
@@ -252,3 +253,4 @@ theorem hasAgreementLoci_diagonalFibre
 end Deformation.Artin
 
 end
+end Stacks

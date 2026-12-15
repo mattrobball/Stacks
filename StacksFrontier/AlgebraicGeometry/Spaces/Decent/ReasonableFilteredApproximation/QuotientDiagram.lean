@@ -15,9 +15,10 @@ sheaves `U / R'` indexed by the quasi-compact open subrelations `R' ⊆ R`, with
 the comparison morphisms between the stages.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -261,7 +262,7 @@ private theorem exists_uniform_finite_card_scheme_fibers
 from the unit, symmetry and composition of the equivalence relation `(t, s)`. -/
 private theorem equivalence_openRelationOn_top
     {R U : Scheme.{u}} (s t : R ⟶ U) (E : EquivalenceRelation t s) (T : Scheme.{u}) :
-    Equivalence (openRelationOn s t ⊤ T) := by
+    _root_.Equivalence (openRelationOn s t ⊤ T) := by
   refine ⟨?_, ?_, ?_⟩
   · intro x
     exact ⟨x ≫ E.r, Set.subset_univ _, by simp, by simp⟩
@@ -287,7 +288,7 @@ private theorem exists_bounded_quotient_of_bounded_relation
       (∀ r : T ⟶ R, f (r ≫ t) = f (r ≫ s)) ∧
       (∀ x, Finite {a // f a = f x}) ∧ ∀ x, Nat.card {a // f a = f x} ≤ N := by
   let e : Setoid (T ⟶ U) := ⟨openRelationOn s t ⊤ T, equivalence_openRelationOn_top s t E T⟩
-  let f : (T ⟶ U) → Quotient e := Quotient.mk e
+  let f : (T ⟶ U) → _root_.Quotient e := Quotient.mk e
   have hf (r : T ⟶ R) : f (r ≫ t) = f (r ≫ s) :=
     Quotient.sound ⟨r, Set.subset_univ _, rfl, rfl⟩
   have hbound (x : T ⟶ U) : Finite {a // f a = f x} ∧ Nat.card {a // f a = f x} ≤ N := by
@@ -299,7 +300,7 @@ private theorem exists_bounded_quotient_of_bounded_relation
       exact ⟨⟨r, hs⟩, Subtype.ext ht⟩
     let := (hN x).1
     exact ⟨Finite.of_surjective j hj, (Nat.card_le_card_of_surjective j hj).trans (hN x).2⟩
-  exact ⟨Quotient e, f, hf, fun x => (hbound x).1, fun x => (hbound x).2⟩
+  exact ⟨_root_.Quotient e, f, hf, fun x => (hbound x).1, fun x => (hbound x).2⟩
 
 /-- **The subrelation statement that makes the index set directed and cofinal.** For an étale
 equivalence relation `(s, t)` on a quasi-compact quasi-separated `U` whose projection `s` has
@@ -372,7 +373,7 @@ lifts to an equivalence relation in `Over S`. -/
 noncomputable def equivalenceRelation_over
     {C : Type*} [Category.{v₁} C] [HasPullbacks C] {S : C} {R U : Over S}
     {t s : R ⟶ U} (E : EquivalenceRelation t.left s.left) : EquivalenceRelation t s := by
-  let P := pullback s t
+  let P := Limits.pullback s t
   let a := (pullback.fst s t).left
   let b := (pullback.snd s t).left
   have hab : a ≫ s.left = b ≫ t.left :=
@@ -415,7 +416,7 @@ theorem scheme_etale_of_isEtale_yoneda
     Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map s) := by
   let G := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) G
-  let : P.IsStableUnderBaseChange := MorphismProperty.inverseImage_isStableUnderBaseChange G _
+  let : P.IsStableUnderBaseChange := CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange G _
   have hid : P.presheaf (𝟙 (yoneda.obj R)) :=
     presheafProperty_id P (fun {_ _} f hf => by
       let := hf
@@ -535,7 +536,7 @@ theorem isEtale_yoneda_of_scheme_etale
   apply AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS
   let G := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let P := MorphismProperty.inverseImage (@Etale.{u}) G
-  let : P.IsStableUnderBaseChange := MorphismProperty.inverseImage_isStableUnderBaseChange G _
+  let : P.IsStableUnderBaseChange := CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange G _
   exact (MorphismProperty.relative_map_iff (F := yoneda) (P := P)).mpr
     (show Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map s) from inferInstance)
 
@@ -641,7 +642,7 @@ theorem fppf_cover_sieve_mem
     Sieve.ofArrows V f ∈ AlgebraicGeometry.BigFppfOver.topology B S hS T := by
   let E : Covering.{u + 1, u, u + 1} B.Schemes :=
     ⟨T.left, ⟨I, fun i => (V i).left, fun i => (f i).left⟩⟩
-  have hE : _root_.AlgebraicGeometry.IsFppfCovering E := by
+  have hE : AlgebraicGeometry.IsFppfCovering E := by
     change E.2.presieve₀.map B.inclusion ∈ Scheme.fppfPrecoverage T.left.obj
     rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows,
       Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
@@ -651,7 +652,7 @@ theorem fppf_cover_sieve_mem
     obtain ⟨he, hc⟩ := hcomb
     change T.left = T' at he
     cases he
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hc]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hc]
     exact ⟨E', rfl, hE'⟩
   rw [AlgebraicGeometry.BigFppfOver.topology, GrothendieckTopology.mem_over_iff,
     Sieve.overEquiv_ofArrows]
@@ -775,3 +776,4 @@ end ReasonableApproximation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

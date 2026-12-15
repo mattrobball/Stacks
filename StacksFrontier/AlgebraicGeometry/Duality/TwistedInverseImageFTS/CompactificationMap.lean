@@ -39,7 +39,7 @@ For two compactifications `c₁`, `c₂` of `X` over `Y` and a morphism `g : X̄
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -70,13 +70,13 @@ theorem isoOfNatTransι_hom_app_hom (τ : A ⋙ P.ι ⟶ B ⋙ P.ι) [∀ K, IsI
 
 end Lift
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-! ### `f^!` preserves `D⁺_QCoh` -/
 
 section Plus
 
-variable (c : CompactificationOf (Over.mk f.left))
+variable (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **`f^!` carries `D⁺_QCoh(𝒪_Y)` into `D⁺_QCoh(𝒪_X)`.** The twisted inverse image `ā` of the
 compactification preserves bounded-below objects by [Stacks, Tag 0A9I], and restriction to the
@@ -114,7 +114,7 @@ def upperShriekPlusCompιIso :
 variable {f} in
 /-- A transformation between upper shriek functors invertible on `D⁺_QCoh` is an isomorphism of
 the upper shriek functors on `D⁺_QCoh`. -/
-def upperShriekPlusIsoOfNatTrans {c₁ c₂ : CompactificationOf (Over.mk f.left)}
+def upperShriekPlusIsoOfNatTrans {c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
     (τ : upperShriek f c₁ ⟶ upperShriek f c₂)
     (h : ∀ K : quasiCoherentDerivedCategory Y.left, DerivedCategoryB.IsBoundedBelow K.obj →
       IsIso (τ.app K)) :
@@ -125,9 +125,9 @@ def upperShriekPlusIsoOfNatTrans {c₁ c₂ : CompactificationOf (Over.mk f.left
 variable {f} in
 /-- A transformation `(f ≫ g)^! ⟶ f^! ∘ g^!` invertible on `D⁺_QCoh` is an isomorphism of the
 functors on `D⁺_QCoh`. -/
-def upperShriekPlusCompIsoOfNatTrans {Z : FTS S} {g : Y ⟶ Z}
-    {c : CompactificationOf (Over.mk (f ≫ g).left)} {cg : CompactificationOf (Over.mk g.left)}
-    {cf : CompactificationOf (Over.mk f.left)}
+def upperShriekPlusCompIsoOfNatTrans {Z : AlgebraicGeometry.FTS S} {g : Y ⟶ Z}
+    {c : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left)} {cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)}
+    {cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
     (τ : upperShriek (f ≫ g) c ⟶ upperShriek g cg ⋙ upperShriek f cf)
     (h : ∀ K : quasiCoherentDerivedCategory Z.left, DerivedCategoryB.IsBoundedBelow K.obj →
       IsIso (τ.app K)) :
@@ -149,9 +149,9 @@ identification is compatible with the monoidal structure of `L(𝟙_Z)^*`
 (`Stacks.Duality.δ_comp_quasiCoherentDerivedPullbackIdIsoOfComp`). -/
 def quasiCoherentDerivedPullbackIdIsoOfComp (Z : Scheme.{u}) :
     quasiCoherentDerivedPullback' (𝟙 Z) ≅ 𝟭 (quasiCoherentDerivedCategory Z) :=
-  ((Functor.FullyFaithful.id _).ofIso
+  (CategoryTheory.Functor.FullyFaithful.isoIdOfCompIso ((Functor.FullyFaithful.id _).ofIso
     (quasiCoherentDerivedPullbackIdIso Z (isQuasicoherent_homology_derivedPullback' _)).symm
-      ).isoIdOfCompIso
+      ))
     (quasiCoherentDerivedPullbackCompIso (𝟙 Z) (𝟙 Z) ≪≫
       quasiCoherentDerivedPullbackCongr (Category.id_comp _))
 
@@ -167,7 +167,7 @@ theorem δ_comp_quasiCoherentDerivedPullbackIdIsoOfComp (Z : Scheme.{u})
       quasiCoherentDerivedPullbackCongr (Category.id_comp (𝟙 Z))).hom :=
     inferInstanceAs (NatTrans.IsMonoidal ((quasiCoherentDerivedPullbackCompIso (𝟙 Z) (𝟙 Z)).hom ≫
       (quasiCoherentDerivedPullbackCongr (Category.id_comp (𝟙 Z))).hom))
-  Functor.FullyFaithful.δ_comp_isoIdOfCompIso _ _ K N
+  CategoryTheory.Functor.FullyFaithful.δ_comp_isoIdOfCompIso _ _ K N
 
 /-- **The twisted inverse image of the identity is the identity**, through the monoidal
 identification `Stacks.Duality.quasiCoherentDerivedPullbackIdIsoOfComp` of `L(𝟙_Z)^*` with `𝟭` and
@@ -189,7 +189,7 @@ end Uniq
 
 section CompactificationMap
 
-variable (c₁ c₂ : CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
+variable (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
   (hg : g ≫ c₂.toBase = c₁.toBase) (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion)
 
 /-- The map of [Stacks, Tag 0A9L] for the square `X ⊆ X̄₁` over `X ⊆ X̄₂`. -/
@@ -253,15 +253,15 @@ end CompactificationMap
 
 namespace DominatingCompactification
 
-variable (j₁ j₂ : CompactificationOf (Over.mk f.left))
+variable (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- The closure of `X` in `X̄₁ ×_Y X̄₂`, with the open immersion of `X` and the proper morphism
 `Z ⟶ X̄₁ ⟶ Y`, as a compactification of `X` over `Y`. -/
-def compactification : CompactificationOf (Over.mk f.left) :=
+def compactification : AlgebraicGeometry.CompactificationOf (Over.mk f.left) :=
   ⟨StructuredArrow.mk (Y := Over.mk (fst f j₁ j₂ ≫ j₁.toBase))
       (Over.homMk (immersion f j₁ j₂) (by
         simp only [Over.mk_left, Over.mk_hom, Functor.id_obj]
-        rw [← Category.assoc, GraphClosure.toImage_closureFst, immersion_comp_toBase f j₁])),
+        rw [← Category.assoc, AlgebraicGeometry.GraphClosure.toImage_closureFst, immersion_comp_toBase f j₁])),
     ⟨(inferInstance : IsOpenImmersion (immersion f j₁ j₂)),
       (inferInstance : IsProper (fst f j₁ j₂ ≫ j₁.toBase))⟩⟩
 
@@ -299,18 +299,18 @@ end DominatingCompactification
 
 section Noetherian
 
-variable [IsNoetherian S]
+variable [AlgebraicGeometry.IsNoetherian S]
 
 /-- The ambient scheme of a compactification over an object of `FTS S` is Noetherian when `S` is,
 being proper over a Noetherian scheme. -/
-instance isNoetherian_space {T : FTS S} {W : Over T.left} (c : CompactificationOf W) :
-    IsNoetherian c.space :=
+instance isNoetherian_space {T : AlgebraicGeometry.FTS S} {W : Over T.left} (c : AlgebraicGeometry.CompactificationOf W) :
+    AlgebraicGeometry.IsNoetherian c.space :=
   isNoetherian_of_isProper c.toBase
 
 /-- **[Stacks, Tag 0A9P] for a morphism of compactifications**: for `g : X̄₁ ⟶ X̄₂` proper with
 `g⁻¹(X) = X`, the map of [Stacks, Tag 0A9L] for `X ⊆ X̄₁` over `X ⊆ X̄₂` is invertible on
 `D⁺_QCoh(𝒪_{X̄₂})`. -/
-theorem isIso_compactificationRestrictionMap_app (c₁ c₂ : CompactificationOf (Over.mk f.left))
+theorem isIso_compactificationRestrictionMap_app (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (g : c₁.space ⟶ c₂.space) [IsProper g]
     (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion)
     (K : quasiCoherentDerivedCategory c₂.space) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
@@ -320,7 +320,7 @@ theorem isIso_compactificationRestrictionMap_app (c₁ c₂ : CompactificationOf
 /-- **The isomorphism `α_g : f^!_{c₁} ≅ f^!_{c₂}` on `D⁺_QCoh`** of the proof of
 [Stacks, Tag 0AA0], for a proper morphism `g : X̄₁ ⟶ X̄₂` of compactifications over `Y` with
 `g⁻¹(X) = X`. -/
-def upperShriekCompactificationIso (c₁ c₂ : CompactificationOf (Over.mk f.left))
+def upperShriekCompactificationIso (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (g : c₁.space ⟶ c₂.space) [IsProper g] (hg : g ≫ c₂.toBase = c₁.toBase)
     (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion) :
     upperShriekPlus f c₁ ≅ upperShriekPlus f c₂ :=
@@ -333,7 +333,7 @@ open DominatingCompactification in
 /-- **Two compactifications give isomorphic upper shriek functors on `D⁺_QCoh`**, through the
 dominating compactification: `f^!_{j₁} ≅ f^!_Z ≅ f^!_{j₂}`. This is the content of
 [Stacks, Tag 0AA0]. -/
-def DominatingCompactification.upperShriekPlusIso (j₁ j₂ : CompactificationOf (Over.mk f.left)) :
+def DominatingCompactification.upperShriekPlusIso (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     upperShriekPlus f j₁ ≅ upperShriekPlus f j₂ :=
   haveI : IsProper (X := (compactification f j₁ j₂).space) (fst f j₁ j₂) :=
     (inferInstance : IsProper (fst f j₁ j₂))
@@ -351,8 +351,8 @@ compactification `P` of `X` over `Z` proper over `Ȳ` and its inverse image `Q` 
 of [Stacks, Tag 0A9L] for `Q ⊆ P` over `Y ⊆ Ȳ`, and the comparisons of `cfg` with `P` and of `Q`
 with `cf`; [Stacks, Tag 0A9P] makes all of them invertible on `D⁺_QCoh`. This is the content of
 [Stacks, Tag 0ATX] together with [Stacks, Tag 0AA0]. -/
-def upperShriekCompIso {Z : FTS S} (g : Y ⟶ Z) (cf : CompactificationOf (Over.mk f.left))
-    (cg : CompactificationOf (Over.mk g.left)) (cfg : CompactificationOf (Over.mk (f ≫ g).left)) :
+def upperShriekCompIso {Z : AlgebraicGeometry.FTS S} (g : Y ⟶ Z) (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) (cfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left)) :
     upperShriekPlus (f ≫ g) cfg ≅ upperShriekPlus g cg ⋙ upperShriekPlus f cf :=
   DominatingCompactification.upperShriekPlusIso (f ≫ g) cfg
       (CompCompactification.compactification f g cg cfg) ≪≫
@@ -367,8 +367,8 @@ def upperShriekCompIso {Z : FTS S} (g : Y ⟶ Z) (cf : CompactificationOf (Over.
 variable {f} in
 /-- Equal morphisms have isomorphic upper shriek functors on `D⁺_QCoh`, at any
 compactifications. -/
-def upperShriekPlusCongr {f' : X ⟶ Y} (h : f = f') (c : CompactificationOf (Over.mk f.left))
-    (c' : CompactificationOf (Over.mk f'.left)) : upperShriekPlus f c ≅ upperShriekPlus f' c' := by
+def upperShriekPlusCongr {f' : X ⟶ Y} (h : f = f') (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (c' : AlgebraicGeometry.CompactificationOf (Over.mk f'.left)) : upperShriekPlus f c ≅ upperShriekPlus f' c' := by
   subst h
   exact DominatingCompactification.upperShriekPlusIso f c c'
 

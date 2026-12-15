@@ -122,6 +122,7 @@ used only through `Crystalline.completedDifferentialsLevelLinearEquiv`.
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -499,3 +500,4 @@ end Level
 end Crystalline
 
 end
+end Stacks

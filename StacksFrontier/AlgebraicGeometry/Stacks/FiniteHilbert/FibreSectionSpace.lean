@@ -50,20 +50,22 @@ identifies the fibre of `ℋ_d(𝒳'/𝒴) ⟶ ℋ_d(𝒳/𝒴)` over `ξ` with 
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w v₁ u₁
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections of a relocalized presheaf -/
 
 section Relocalize
 
 variable {C : Type*} [Category.{u} C] {U Z : C} (q : Z ⟶ U) (W : (Over Z)ᵒᵖ ⥤ Type u)
-  (w : (OverShriek.relocalizePresheafFunctor q).obj W ⟶ yoneda.obj (Over.mk q))
+  (w : (CategoryTheory.OverShriek.relocalizePresheafFunctor q).obj W ⟶ yoneda.obj (Over.mk q))
   (hw : ∀ T s, (w.app (op T) s).left = s.val.fst)
 
 end Relocalize
@@ -81,8 +83,8 @@ attribute [local implicit_reducible] reindexedLiftObj
 attribute [local implicit_reducible] reindexedLiftMap
 
 variable {N : Eᵒᵖ ⥤ Type u}
-  (e : StacksRepresentableCFG.EquivalenceOver (TwoFibreProductOver.fst c pY pX M G)
-    (presheafOfCategories (N ⋙ typeToCat)).p)
+  (e : StacksRepresentableCFG.EquivalenceOver (CategoryTheory.TwoFibreProductOver.fst c pY pX M G)
+    (CategoryTheory.presheafOfCategories (N ⋙ typeToCat)).p)
 
 variable (V : Dᵒᵖ ⥤ Type u) (β : ∀ T, V.obj (op T) ≃ N.obj (op (K.obj T)))
   (hβ : ∀ {T T'} (f : T ⟶ T') (s : V.obj (op T')),
@@ -96,8 +98,8 @@ end ReindexedRepresentation
 
 section Comparison
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳' 𝒳 𝒴 : StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳' 𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F' : 𝒳'.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
@@ -156,8 +158,8 @@ section HilbertMap
 attribute [local implicit_reducible] BasedFunctor.comp BasedFunctor.id BasedCategory.ofFunctor
   finiteHilbertCategory finiteHilbertProjection squareComparison mapRelativeFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ)
-  (𝒳' 𝒳 𝒴 : StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ)
+  (𝒳' 𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS))
   (F' : 𝒳'.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory)
   (F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory)
@@ -257,7 +259,7 @@ variable {D : Type*} [Category D] (J : D ⥤ FiniteHilbert.Object B S hS 𝒳 �
 big fppf site: an object is a point of the family together with an object of `𝒳'` and a vertical
 identification of its image in `𝒳` with the object of `𝒳` carried by the family. -/
 private abbrev SourceLift :=
-  TwoFibreProductOver (J ⋙ finiteHilbertCover B S hS d 𝒳 𝒴 F)
+  CategoryTheory.TwoFibreProductOver (J ⋙ finiteHilbertCover B S hS d 𝒳 𝒴 F)
     𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p
     (J ⋙ finiteHilbertSource B S hS d 𝒳 𝒴 F) G.toFunctor
 
@@ -337,7 +339,7 @@ private theorem familyBase (T : D) : (J.obj T).U = p.obj T :=
 `ℋ_d(𝒳/𝒴)`, taken over the big fppf site. This is the fibre of the induced 1-morphism along the
 family. -/
 private abbrev HilbertLift :=
-  TwoFibreProductOver p
+  CategoryTheory.TwoFibreProductOver p
     (finiteHilbertProjection (B := B) (S := S) (hS := hS) (𝒳 := 𝒳') (𝒴 := 𝒴) (F := F') (d := d))
     (finiteHilbertProjection (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))
     J (mapRelativeFunctor B S hS d 𝒳' 𝒴 𝒳 𝒴 F' F G (𝟙 𝒴.toBasedCategory) γ)
@@ -372,10 +374,10 @@ private def sourceLiftToHilbertLift :
         refine FiniteHilbert.Hom.ext ?_ ?_ ?_ φ.w <;>
           exact (Category.comp_id _).trans (Category.id_comp _).symm }
   map_id P := by
-    refine TwoFibreProductOver.Hom.ext (p.map_id _) rfl ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext (p.map_id _) rfl ?_
     exact (sourceLiftFunctor (γ := γ) J).map_id P
   map_comp φ ψ := by
-    refine TwoFibreProductOver.Hom.ext (p.map_comp _ _) rfl ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext (p.map_comp _ _) rfl ?_
     exact (sourceLiftFunctor (γ := γ) J).map_comp φ ψ
 
 attribute [local implicit_reducible] sourceLiftMap sourceLiftFunctor sourceLiftToHilbertLift
@@ -384,7 +386,7 @@ attribute [local implicit_reducible] sourceLiftMap sourceLiftFunctor sourceLiftT
 private theorem sourceLiftToHilbertLift_faithful :
     (sourceLiftToHilbertLift (F' := F') (γ := γ) J p hJ).Faithful where
   map_injective h :=
-    TwoFibreProductOver.Hom.ext' (congrArg (fun f => f.a) h) (congrArg (fun f => f.b.a) h)
+    CategoryTheory.TwoFibreProductOver.Hom.ext' (congrArg (fun f => f.a) h) (congrArg (fun f => f.b.a) h)
 
 /-- The three components of a morphism of `AlgebraicGeometry.Stack.HilbertLift` between two
 objects in the image of the comparison 1-morphism which do not involve `𝒳'` are the components of
@@ -402,7 +404,7 @@ private theorem hilbertLiftHom_components {P Q : SourceLift (G := G) J}
 private def sourceLiftHomPreimage {P Q : SourceLift (G := G) J}
     (φ : (sourceLiftToHilbertLift (F' := F') (γ := γ) J p hJ).obj P ⟶
       (sourceLiftToHilbertLift (F' := F') (γ := γ) J p hJ).obj Q) : P ⟶ Q :=
-  TwoFibreProductOver.Hom.mk' φ.a φ.b.a
+  CategoryTheory.TwoFibreProductOver.Hom.mk' φ.a φ.b.a
     (by
       have h := φ.b.a_over
       rw [IsHomLift.fac' _ φ.b.g φ.b.a]
@@ -417,23 +419,23 @@ private theorem sourceLiftToHilbertLift_full :
     (sourceLiftToHilbertLift (F' := F') (γ := γ) J p hJ).Full where
   map_surjective {P Q} φ := by
     refine ⟨sourceLiftHomPreimage J p hJ φ, ?_⟩
-    refine TwoFibreProductOver.Hom.ext' rfl ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' rfl ?_
     exact FiniteHilbert.Hom.ext (hilbertLiftHom_components J p hJ φ).1.symm
       (hilbertLiftHom_components J p hJ φ).2.1.symm
       (hilbertLiftHom_components J p hJ φ).2.2.symm rfl
 
 /-- The projection of `AlgebraicGeometry.Stack.SourceLift` to the indexing category. -/
 private abbrev sourceLiftProjection : SourceLift (G := G) J ⥤ D :=
-  TwoFibreProductOver.fst _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.fst _ _ _ _ _
 
 /-- The projection of `AlgebraicGeometry.Stack.HilbertLift` to the indexing category. -/
 private abbrev hilbertLiftProjection : HilbertLift (F' := F') (γ := γ) J p ⥤ D :=
-  TwoFibreProductOver.fst _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.fst _ _ _ _ _
 
 /-- Every object of `AlgebraicGeometry.Stack.HilbertLift` is vertically isomorphic to one in the
 image of the comparison 1-morphism. -/
 private theorem sourceLiftToHilbertLift_verticalPreimages :
-    Functor.HasVerticalPreimages (sourceLiftProjection (G := G) J)
+    CategoryTheory.Functor.HasVerticalPreimages (sourceLiftProjection (G := G) J)
       (hilbertLiftProjection (γ := γ) J p)
       (sourceLiftToHilbertLift (F' := F') (γ := γ) J p hJ) := by
   intro R
@@ -495,7 +497,7 @@ private theorem sourceLiftToHilbertLift_verticalPreimages :
               simp only [Category.assoc]
               rw [← hc]) }
   let t : (sourceLiftToHilbertLift (γ := γ) J p hJ).obj P ⟶ R :=
-    TwoFibreProductOver.Hom.mk' (𝟙 R.x) b
+    CategoryTheory.TwoFibreProductOver.Hom.mk' (𝟙 R.x) b
       (by
         have hv := R.vertical
         have hf := IsHomLift.fac' (finiteHilbertProjection (B := B) (S := S) (hS := hS)
@@ -559,8 +561,8 @@ attribute [local implicit_reducible] BasedFunctor.comp BasedFunctor.id BasedCate
   finiteHilbertSource finiteHilbertCover CategoryTheory.Functor.Fiber
   CategoryTheory.Over.iteratedSliceBackward
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳' 𝒳 𝒴 : StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳' 𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F' : 𝒳'.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
@@ -574,7 +576,7 @@ slice. -/
 noncomputable def FiniteHilbert.Object.universalFamily :
     Over ξ.U.left ⥤ FiniteHilbert.Object B S hS 𝒳 𝒴 F d :=
   Over.iteratedSliceBackward ξ.U ⋙
-    Functor.TwoYoneda.liftFunctor finiteHilbertProjection
+    CategoryTheory.Functor.TwoYoneda.liftFunctor finiteHilbertProjection
       isFiberedInGroupoids_finiteHilbertProjection ξ.U (Functor.Fiber.mk rfl)
 
 /-- The universal family of an object of `ℋ_d(𝒳/𝒴)` is a 1-morphism over the big fppf site: it
@@ -582,14 +584,14 @@ sends `T / U` to an object over the image of `T` in the site of `S`. -/
 theorem FiniteHilbert.Object.universalFamily_comp :
     ξ.universalFamily ⋙ finiteHilbertProjection = Over.map ξ.U.hom := by
   dsimp only [FiniteHilbert.Object.universalFamily]
-  rw [Functor.assoc, Functor.TwoYoneda.liftFunctor_w]
+  rw [Functor.assoc, CategoryTheory.Functor.TwoYoneda.liftFunctor_w]
   rfl
 
 /-- The scheme-valued point of `𝒳` over the cover `Z` of an object `ξ = (U, Z, y, x, α)` of
 `ℋ_d(𝒳/𝒴)`: the 1-morphism `(Sch/Z)_fppf ⟶ 𝒳` which the 2-Yoneda lemma attaches to `x`. -/
 noncomputable def FiniteHilbert.Object.sourcePoint : Over ξ.Z.left ⥤ 𝒳.toBasedCategory.obj :=
   Over.iteratedSliceBackward ξ.Z ⋙
-    Functor.TwoYoneda.liftFunctor 𝒳.toBasedCategory.p
+    CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒳.toBasedCategory.p
       𝒳.isStackInGroupoids.isFiberedInGroupoids ξ.Z (Functor.Fiber.mk ξ.x_over)
 
 /-- The scheme-valued point of `𝒳` attached to an object of `ℋ_d(𝒳/𝒴)` is a 1-morphism over the
@@ -597,13 +599,13 @@ big fppf site. -/
 theorem FiniteHilbert.Object.sourcePoint_comp :
     ξ.sourcePoint ⋙ 𝒳.toBasedCategory.p = Over.map ξ.Z.hom := by
   dsimp only [FiniteHilbert.Object.sourcePoint]
-  rw [Functor.assoc, Functor.TwoYoneda.liftFunctor_w]
+  rw [Functor.assoc, CategoryTheory.Functor.TwoYoneda.liftFunctor_w]
   rfl
 
 /-- The chosen strongly cartesian lift of the structure morphism of a test object out of which
 the universal family of an object of `ℋ_d(𝒳/𝒴)` is assembled. -/
 private noncomputable abbrev universalFamilyLift (T : Over ξ.U.left) :=
-  Functor.TwoYoneda.chosenLift finiteHilbertProjection
+  CategoryTheory.Functor.TwoYoneda.chosenLift finiteHilbertProjection
     isFiberedInGroupoids_finiteHilbertProjection ξ.U (Functor.Fiber.mk (a := ξ) rfl)
     ((Over.iteratedSliceBackward ξ.U).obj T)
 
@@ -692,7 +694,7 @@ private theorem familyCover_base :
 /-- The chosen strongly cartesian lift of the structure morphism of a test object out of which
 the scheme-valued point of `𝒳` attached to an object of `ℋ_d(𝒳/𝒴)` is assembled. -/
 private noncomputable abbrev sourcePointLift (A : Over ξ.Z.left) :=
-  Functor.TwoYoneda.chosenLift 𝒳.toBasedCategory.p
+  CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.toBasedCategory.p
     𝒳.isStackInGroupoids.isFiberedInGroupoids ξ.Z (Functor.Fiber.mk ξ.x_over)
     ((Over.iteratedSliceBackward ξ.Z).obj A)
 
@@ -811,7 +813,7 @@ private noncomputable def familySourceNatIso :
       familySourceIso_over ξ T'
     have hr : 𝒳.toBasedCategory.p.IsHomLift ((Over.map ξ.Z.hom).map ((familyCover ξ).map f))
         (ξ.sourcePoint.map ((familyCover ξ).map f)) :=
-      Functor.isHomLift_map_of_comp_eq (FiniteHilbert.Object.sourcePoint_comp ξ) _ _
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq (FiniteHilbert.Object.sourcePoint_comp ξ) _ _
     have ha : 𝒳.toBasedCategory.p.IsHomLift (ξ.universalFamily.map f).g
         (ξ.universalFamily.map f).a := (ξ.universalFamily.map f).a_over
     have hl' : 𝒳.toBasedCategory.p.IsHomLift ((Over.map ξ.Z.hom).map ((familyCover ξ).map f))
@@ -949,39 +951,39 @@ private theorem familyProductIso_map {T T' : Over ξ.U.left} (f : T ⟶ T') :
       familyProductIso_snd, ← yoneda.map_comp, familyProductMap_snd]
 
 variable (W : (BigFppfOver B (B.inclusion.obj ξ.Z.left) ξ.Z.left.property)ᵒᵖ ⥤ Type u)
-  (w : (OverShriek.relocalizePresheafFunctor ξ.q.left).obj W ⟶
+  (w : (CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W ⟶
     yoneda.obj (Over.mk ξ.q.left : BigFppfOver B (B.inclusion.obj ξ.U.left) ξ.U.left.property))
   (hw : ∀ (T : BigFppfOver B (B.inclusion.obj ξ.U.left) ξ.U.left.property)
-    (s : ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W).obj (op T)),
+    (s : ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W).obj (op T)),
     (w.app (op T) s).left = s.val.fst)
 
 /-- The sections of the relocalized presheaf over `Z` are the values of the presheaf itself at the
 members of the family of covers. -/
 private noncomputable def familySectionEquiv (T : Over ξ.U.left) :
     (Space.sectionSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property (Over.mk ξ.q.left)
-      ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w).obj (op T) ≃
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w).obj (op T) ≃
       W.obj (op ((familyCover ξ).obj T)) :=
   (Space.sectionSpaceEquiv B (B.inclusion.obj ξ.U.left) ξ.U.left.property (Over.mk ξ.q.left) T
-    ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w).trans
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w).trans
     (relocalizeSectionsEquiv ξ.q.left W w hw T (familyProduct ξ T) (familyProductSnd ξ T)
       (familyProductIso ξ T) (familyProductIso_snd ξ T))
 
 /-- `AlgebraicGeometry.Stack.familySectionEquiv` is natural in the test object. -/
 private theorem familySectionEquiv_map {T T' : Over ξ.U.left} (f : T ⟶ T')
     (s : (Space.sectionSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property (Over.mk ξ.q.left)
-      ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w).obj (op T')) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w).obj (op T')) :
     familySectionEquiv ξ W w hw T
       ((Space.sectionSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property (Over.mk ξ.q.left)
-        ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w).map f.op s) =
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w).map f.op s) =
       W.map ((familyCover ξ).map f).op (familySectionEquiv ξ W w hw T' s) := by
   have hs := Space.sectionSpaceEquiv_map B (B.inclusion.obj ξ.U.left) ξ.U.left.property
-    (Over.mk ξ.q.left) T' T ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w f s
+    (Over.mk ξ.q.left) T' T ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w f s
   have hh := relocalizeSectionsEquiv_map ξ.q.left W w hw f (familyProductMap ξ f)
     (familyProductSnd ξ T') (familyProductSnd ξ T) (familyProductMap_snd ξ f)
     (familyProductIso ξ T') (familyProductIso ξ T) (familyProductIso_snd ξ T')
     (familyProductIso_snd ξ T) (familyProductIso_map ξ f)
     (Space.sectionSpaceEquiv B (B.inclusion.obj ξ.U.left) ξ.U.left.property (Over.mk ξ.q.left) T'
-      ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w s)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w s)
   change _ = W.map ((familyCover ξ).map f).op _ at hh
   refine Eq.trans ?_ hh
   exact congrArg (relocalizeSectionsEquiv ξ.q.left W w hw T (familyProduct ξ T)
@@ -996,23 +998,23 @@ identified by `hw`. -/
 theorem FiniteHilbert.Object.nonempty_equivalenceOver_sectionSpace
     (γ : BasedFunctor.comp F' (𝟙 𝒴.toBasedCategory) ≅ BasedFunctor.comp G F)
     (hW : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map ξ.Z.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map ξ.Z.hom) 𝒳'.toBasedCategory.p 𝒳.toBasedCategory.p
         ξ.sourcePoint G.toFunctor)
-      (presheafOfCategories (W ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map ξ.U.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map ξ.U.hom)
         (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳') (𝒴 := 𝒴) (F := F')
           (d := d)).p
         (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
           (d := d)).p
         ξ.universalFamily
         (mapRelative B S hS d 𝒳' 𝒴 𝒳 𝒴 F' F G (𝟙 𝒴.toBasedCategory) γ).toFunctor)
-      (presheafOfCategories (Space.sectionSpace B (B.inclusion.obj ξ.U.left)
+      (CategoryTheory.presheafOfCategories (Space.sectionSpace B (B.inclusion.obj ξ.U.left)
         ξ.U.left.property (Over.mk ξ.q.left)
-        ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w ⋙ typeToCat)).p) := by
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w ⋙ typeToCat)).p) := by
   have e := reindexedSectionEquivalenceOver (familySourceNatIso ξ) (familySourceIso_over ξ)
     hW.some (Space.sectionSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property
-      (Over.mk ξ.q.left) ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w)
+      (Over.mk ξ.q.left) ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W) w)
     (familySectionEquiv ξ W w hw) (fun f s => familySectionEquiv_map ξ W w hw f s)
   rw [familyCover_base ξ] at e
   exact ⟨(sourceLiftEquivalenceOver (γ := γ) ξ.universalFamily (Over.map ξ.U.hom)
@@ -1023,3 +1025,4 @@ end HilbertFamily
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

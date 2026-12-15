@@ -31,15 +31,17 @@ algebraic spaces from the test scheme, so it is the fibre of
 * [Stacks Project, Tag 0DNJ](https://stacks.math.columbia.edu/tag/0DNJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -58,7 +60,7 @@ let `T = Spec(k) ⟶ Y` be a test scheme over `Y` which is the spectrum of a fie
 base change `X_T` is an integral algebraic space. -/
 theorem isIntegralSpace_baseChangeSpace_of_hasIntegralGeometricFibres
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : HasIntegralGeometricFibres B S hS f.hom)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (a : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (a : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS hk a) ⟶ Y) :
     IsIntegralSpace B S hS (baseChangeSpace f (CostructuredArrow.mk h)).obj := by
   let p : FieldValuedPoint B S hS Y.obj :=
@@ -67,11 +69,12 @@ theorem isIntegralSpace_baseChangeSpace_of_hasIntegralGeometricFibres
       toBase := a
       value := yonedaEquiv h.hom }
   have key : ∀ g : yoneda.obj (siteObject B S hS hk a) ⟶ Y.obj, g = h.hom →
-      IsIntegralSpace B S hS (pullback f.hom g) →
-        IsIntegralSpace B S hS (pullback f.hom h.hom) := fun _ e hg => e ▸ hg
+      IsIntegralSpace B S hS (Limits.pullback f.hom g) →
+        IsIntegralSpace B S hS (Limits.pullback f.hom h.hom) := fun _ e hg => e ▸ hg
   exact key _ (yonedaEquiv.symm_apply_apply h.hom)
     (isIntegralSpace_fieldFibre_of_hasIntegralGeometricFibres B S hS X.property Y.property hf p)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

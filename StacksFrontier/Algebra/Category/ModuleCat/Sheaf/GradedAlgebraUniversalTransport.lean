@@ -35,13 +35,15 @@ result.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a v u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {M : SheafOfModules.{a} R}
@@ -72,3 +74,4 @@ end IsExteriorAlgebra
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

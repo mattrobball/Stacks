@@ -12,9 +12,10 @@ public import StacksFrontier.CategoryTheory.Sites.Simplicial.HypercoveringObject
 Descent of sheaves along an augmented hypercovering by a simplicial object.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe w v u
 
@@ -61,3 +62,4 @@ theorem descent_abelianSheaves_augmented_hypercoveringBySimplicialObjectAugmente
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

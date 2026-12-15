@@ -51,24 +51,26 @@ decomposition.
 * [Stacks Project, Tag 02Z1](https://stacks.math.columbia.edu/tag/02Z1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The comparison isomorphism between the coproduct of the underlying schemes of two objects
 of a slice category and the underlying scheme of their coproduct in the slice. -/
-noncomputable def overCoprodIso {S : Scheme.{u}} (A B : Over S) :
+noncomputable def overCoprodIso {S : AlgebraicGeometry.Scheme.{u}} (A B : Over S) :
     A.left ⨿ B.left ≅ (A ⨿ B).left :=
   haveI : IsIso (coprodComparison (Over.forget S) A B) :=
     (PreservesColimitPair.iso (Over.forget S) A B).isIso_hom
   asIso (coprodComparison (Over.forget S) A B)
 
 @[simp]
-theorem overCoprodIso_hom {S : Scheme.{u}} (A B : Over S) :
+theorem overCoprodIso_hom {S : AlgebraicGeometry.Scheme.{u}} (A B : Over S) :
     (overCoprodIso A B).hom = coprodComparison (Over.forget S) A B := rfl
 
 namespace AffineLineInvolution
@@ -82,27 +84,27 @@ private lemma affineLineNeg_left_comp_left :
 
 private lemma affineLineNeg_preimage_puncture :
     (affineLineNeg k).left ⁻¹ᵁ puncturedAffineLineOpen k = puncturedAffineLineOpen k := by
-  rw [Scheme.preimage_basicOpen_top]
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   change (affineLine k).left.basicOpen
-      ((AffineSpace.homOfVector (affineLine k).hom
-        (fun _ : PUnit.{u + 1} => -AffineSpace.coord (Spec (.of k)) PUnit.unit)).appTop
-        (AffineSpace.coord (Spec (.of k)) PUnit.unit)) = _
-  rw [AffineSpace.homOfVector_appTop_coord]
-  change (AffineSpace PUnit.{u + 1} (Spec (.of k))).basicOpen
-      (-(AffineSpace.coord (Spec (.of k)) PUnit.unit)) = _
-  rw [show -(AffineSpace.coord (Spec (.of k)) PUnit.unit) =
-      (-1 : Γ(AffineSpace PUnit.{u + 1} (Spec (.of k)), ⊤)) *
-        AffineSpace.coord (Spec (.of k)) PUnit.unit by ring,
-    Scheme.basicOpen_mul]
-  rw [Scheme.basicOpen_of_isUnit (X := AffineSpace PUnit.{u + 1} (Spec (.of k)))
+      ((AlgebraicGeometry.AffineSpace.homOfVector (affineLine k).hom
+        (fun _ : PUnit.{u + 1} => -AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)).appTop
+        (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) = _
+  rw [AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]
+  change (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k))).basicOpen
+      (-(AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) = _
+  rw [show -(AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) =
+      (-1 : Γ(AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)), ⊤)) *
+        AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit by ring,
+    AlgebraicGeometry.Scheme.basicOpen_mul]
+  rw [AlgebraicGeometry.Scheme.basicOpen_of_isUnit (X := AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)))
     (U := ⊤) (isUnit_neg_one : IsUnit
-      (-1 : Γ(AffineSpace PUnit.{u + 1} (Spec (.of k)), ⊤)))]
+      (-1 : Γ(AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)), ⊤)))]
   simp only [top_inf_eq]
   rfl
 
 private noncomputable def puncturedAffineLineNeg :
     (puncturedAffineLine k).left ⟶ (puncturedAffineLine k).left := by
-  apply IsOpenImmersion.lift (puncturedAffineLineOpen k).ι
+  apply AlgebraicGeometry.IsOpenImmersion.lift (puncturedAffineLineOpen k).ι
     ((puncturedAffineLineOpen k).ι ≫ (affineLineNeg k).left)
   intro y hy
   rcases hy with ⟨x, rfl⟩
@@ -115,7 +117,7 @@ private noncomputable def puncturedAffineLineNeg :
 private lemma puncturedAffineLineNeg_fac :
     puncturedAffineLineNeg k ≫ (puncturedAffineLineOpen k).ι =
       (puncturedAffineLineOpen k).ι ≫ (affineLineNeg k).left :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 private noncomputable abbrev relationSum (k : Type u) [Field k] :=
   (affineLine k).left ⨿ (puncturedAffineLine k).left
@@ -165,7 +167,7 @@ private lemma relationRightSum_inr (k : Type u) [Field k] :
 
 /-- Two maps out of `X` agree if they agree on both pullbacks of a map `X ⟶ A ⨿ B` along the
 coproduct inclusions. -/
-private lemma hom_ext_of_pullback_coproduct {X A B Y : Scheme.{u}} (q : X ⟶ A ⨿ B)
+private lemma hom_ext_of_pullback_coproduct {X A B Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ A ⨿ B)
     (f g : X ⟶ Y) (hl : pullback.fst q coprod.inl ≫ f = pullback.fst q coprod.inl ≫ g)
     (hr : pullback.fst q coprod.inr ≫ f = pullback.fst q coprod.inr ≫ g) : f = g := by
   apply (Classical.choice (Space.EtaleRelation.splitCoproduct q)).hom_ext
@@ -174,17 +176,17 @@ private lemma hom_ext_of_pullback_coproduct {X A B Y : Scheme.{u}} (q : X ⟶ A 
   | left => exact hl
   | right => exact hr
 
-private lemma hom_ext_of_coproduct_pullbacks {X A B Y : Scheme.{u}}
+private lemma hom_ext_of_coproduct_pullbacks {X A B Y : AlgebraicGeometry.Scheme.{u}}
     (q : X ⟶ A ⨿ B) (f g : X ⟶ Y)
-    (hl : ∀ {T : Scheme.{u}} (a : T ⟶ X) (b : T ⟶ A),
+    (hl : ∀ {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X) (b : T ⟶ A),
       a ≫ q = b ≫ coprod.inl → a ≫ f = a ≫ g)
-    (hr : ∀ {T : Scheme.{u}} (a : T ⟶ X) (b : T ⟶ B),
+    (hr : ∀ {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X) (b : T ⟶ B),
       a ≫ q = b ≫ coprod.inr → a ≫ f = a ≫ g) : f = g :=
   hom_ext_of_pullback_coproduct q f g (hl _ _ pullback.condition) (hr _ _ pullback.condition)
 
-private lemma mono_coprod_desc_of_disjoint {A B Y : Scheme.{u}}
+private lemma mono_coprod_desc_of_disjoint {A B Y : AlgebraicGeometry.Scheme.{u}}
     (f : A ⟶ Y) (g : B ⟶ Y) [Mono f] [Mono g]
-    (hd : ∀ {T : Scheme.{u}} (a : T ⟶ A) (b : T ⟶ B),
+    (hd : ∀ {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ A) (b : T ⟶ B),
       a ≫ f = b ≫ g → IsEmpty T) : Mono (coprod.desc f g) := by
   constructor
   intro X a b h
@@ -206,7 +208,7 @@ private lemma mono_coprod_desc_of_disjoint {A B Y : Scheme.{u}}
         simpa only [Category.assoc, reassoc_of% hi, reassoc_of% hj,
           coprod.inl_desc, coprod.inr_desc] using hh
       have := hd (j ≫ x) y he
-      exact isInitialOfIsEmpty.hom_ext _ _
+      exact AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _
   · intro T i x hi
     apply hom_ext_of_coproduct_pullbacks (i ≫ b) (i ≫ a) (i ≫ b)
     · intro T' j y hj
@@ -216,7 +218,7 @@ private lemma mono_coprod_desc_of_disjoint {A B Y : Scheme.{u}}
         simpa only [Category.assoc, reassoc_of% hi, reassoc_of% hj,
           coprod.inl_desc, coprod.inr_desc] using hh
       have := hd y (j ≫ x) he
-      exact isInitialOfIsEmpty.hom_ext _ _
+      exact AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _
     · intro T' j y hj
       have hh := congrArg (fun v => j ≫ i ≫ v) h
       have he : (j ≫ x) ≫ g = y ≫ g := by
@@ -227,18 +229,18 @@ private lemma mono_coprod_desc_of_disjoint {A B Y : Scheme.{u}}
         _ = y ≫ coprod.inr := congrArg (fun v => v ≫ coprod.inr) ((cancel_mono g).1 he)
         _ = j ≫ i ≫ b := hj.symm
 
-private lemma isEmpty_of_punctured_fixed [NeZero (2 : k)] {X : Scheme.{u}}
+private lemma isEmpty_of_punctured_fixed [NeZero (2 : k)] {X : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ (puncturedAffineLine k).left)
     (h : f ≫ (puncturedAffineLineOpen k).ι =
       f ≫ (puncturedAffineLineOpen k).ι ≫ (affineLineNeg k).left) : IsEmpty X := by
   let a := f ≫ (puncturedAffineLineOpen k).ι
-  let z := AffineSpace.coord (Spec (.of k)) (PUnit.unit : PUnit.{u + 1})
+  let z := AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) (PUnit.unit : PUnit.{u + 1})
   have hz : a.appTop z = -a.appTop z := by
     have hh := congrArg (fun v : X ⟶ (affineLine k).left => v.appTop z) h
     change a.appTop z = a.appTop ((affineLineNeg k).left.appTop z) at hh
     simpa [affineLineNeg, z] using hh
   let φ : k →+* Γ(X, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (a ≫ (affineLine k).hom).appTop).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (a ≫ (affineLine k).hom).appTop).hom
   have htwo : IsUnit (2 : Γ(X, ⊤)) := by
     simpa only [map_ofNat] using (isUnit_iff_ne_zero.mpr (NeZero.ne (2 : k))).map φ
   have hz0 : a.appTop z = 0 := by
@@ -248,7 +250,7 @@ private lemma isEmpty_of_punctured_fixed [NeZero (2 : k)] {X : Scheme.{u}}
   constructor
   intro x
   have hx : x ∈ a ⁻¹ᵁ puncturedAffineLineOpen k := (f x).property
-  rw [Scheme.preimage_basicOpen_top, hz0, Scheme.basicOpen_zero] at hx
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, hz0, AlgebraicGeometry.Scheme.basicOpen_zero] at hx
   exact hx
 
 private lemma relationMap_mono (k : Type u) [Field k] [NeZero (2 : k)] :
@@ -303,7 +305,7 @@ private theorem involution_relation_maps_equivalence (k : Type u) [Field k] [NeZ
     pullback.fst a coprod.inl ≫ b
   let d := pullback a coprod.inr
   let dπ : d ⟶ P := pullback.fst a coprod.inr
-  let dι : d ⟶ (↑((puncturedAffineLine k).left) : Scheme) :=
+  let dι : d ⟶ (↑((puncturedAffineLine k).left) : AlgebraicGeometry.Scheme) :=
     pullback.snd a coprod.inr
   let q := dπ ≫ b
   let e₀ := pullback q coprod.inl
@@ -403,8 +405,8 @@ private theorem involution_relation_maps_equivalence (k : Type u) [Field k] [NeZ
 
 private alias equivalence_on_hom := Stacks.Groupoids.equivalence_of_equivalenceRelation_hom
 
-private lemma isEquivalenceRelation_over_of_iso {S : Scheme.{u}} {R U : Over S}
-    (j : Stacks.Groupoids.PreRelation R U) {R' : Scheme.{u}} (i : R' ≅ R.left)
+private lemma isEquivalenceRelation_over_of_iso {S : AlgebraicGeometry.Scheme.{u}} {R U : Over S}
+    (j : Stacks.Groupoids.PreRelation R U) {R' : AlgebraicGeometry.Scheme.{u}} (i : R' ≅ R.left)
     (p q : R' ⟶ U.left) (hp : i.hom ≫ j.target.left = p)
     (hq : i.hom ≫ j.source.left = q) (h : IsEquivalenceRelation p q) :
     IsEquivalenceRelation j.target j.source := by
@@ -489,10 +491,10 @@ attribute [instance] isEtaleEquivalenceRelation
 
 /-- An isomorphism of presheaves on the big fppf site is étale after every representable base
 change. -/
-private theorem presheafEtale_of_isIso (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem presheafEtale_of_isIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e.hom := by
   have := etale_scheme_respectsIso.{u}
   refine ⟨Functor.relativelyRepresentable.of_isIso yoneda e.hom, ?_⟩
@@ -500,30 +502,30 @@ private theorem presheafEtale_of_isIso (B : BigFppfSite.{u}) (S : Scheme.{u})
   have : IsIso (yoneda.map snd) := hpb.isIso_snd_of_isIso
   have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map snd
   have : IsIso ((BigFppfOver.toScheme B S hS).map snd) := Functor.map_isIso _ snd
-  change Etale ((BigFppfOver.toScheme B S hS).map snd)
-  have hmult : MorphismProperty.IsMultiplicative (@Etale.{u} : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.isMultiplicative RingHom.Etale.stableUnderComposition
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd)
+  have hmult : MorphismProperty.IsMultiplicative (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.isMultiplicative RingHom.Etale.stableUnderComposition
       RingHom.Etale.containsIdentities
-  have : MorphismProperty.ContainsIdentities (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     hmult.toContainsIdentities
   exact MorphismProperty.isomorphisms_le_of_containsIdentities
-    (@Etale.{u} : MorphismProperty Scheme.{u}) _ inferInstance
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _ inferInstance
 
 /-- The affine line is smooth over the ground field. -/
-private theorem smooth_affineLine : Smooth (affineLine k).hom := by
-  change Smooth (AffineSpace PUnit.{u + 1} (Spec (.of k)) ↘ Spec (.of k))
-  let e := AffineSpace.SpecIso PUnit.{u + 1} (.of k)
+private theorem smooth_affineLine : AlgebraicGeometry.Smooth (affineLine k).hom := by
+  change AlgebraicGeometry.Smooth (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))
+  let e := AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)
   have hpoly : RingHom.Smooth
       (MvPolynomial.C : k →+* MvPolynomial PUnit.{u + 1} k) := by
     simpa only [MvPolynomial.algebraMap_eq] using
       (RingHom.smooth_algebraMap.mpr
         (show Algebra.Smooth k (MvPolynomial PUnit.{u + 1} k) from
           ⟨inferInstance, inferInstance⟩))
-  have hspec : Smooth (Spec.map (CommRingCat.ofHom
+  have hspec : AlgebraicGeometry.Smooth (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MvPolynomial.C : k →+* MvPolynomial PUnit.{u + 1} k))) :=
-    (HasRingHomProperty.Spec_iff (P := @Smooth)).2 hpoly
-  have he := AffineSpace.SpecIso_inv_over (n := PUnit.{u + 1}) (.of k)
-  have hcomp : Smooth (e.hom ≫ Spec.map (CommRingCat.ofHom
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)).2 hpoly
+  have he := AlgebraicGeometry.AffineSpace.SpecIso_inv_over (n := PUnit.{u + 1}) (.of k)
+  have hcomp : AlgebraicGeometry.Smooth (e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MvPolynomial.C : k →+* MvPolynomial PUnit.{u + 1} k))) := inferInstance
   rw [← he] at hcomp
   rw [← Category.assoc, e.hom_inv_id, Category.id_comp] at hcomp
@@ -532,27 +534,27 @@ private theorem smooth_affineLine : Smooth (affineLine k).hom := by
 /-- The affine line, as an object of a big fppf site containing `Spec k`. It belongs to the
 site because it is of finite type and quasi-compact over the base. -/
 noncomputable def affineLineChart (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of k))) : BigFppfOver B (Spec (.of k)) hS :=
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of k))) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS :=
   letI : Finite PUnit.{u + 1} := inferInstance
-  haveI : LocallyOfFinitePresentation (affineLine k).hom := by
-    change LocallyOfFinitePresentation
-      (AffineSpace PUnit.{u + 1} (Spec (.of k)) ↘ Spec (.of k))
+  haveI : AlgebraicGeometry.LocallyOfFinitePresentation (affineLine k).hom := by
+    change AlgebraicGeometry.LocallyOfFinitePresentation
+      (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))
     infer_instance
-  letI : IsLocallyNoetherian (Spec (.of k)) := inferInstance
-  letI : LocallyOfFiniteType (affineLine k).hom :=
-    LocallyOfFinitePresentation.iff_locallyOfFiniteType.mp ‹_›
-  letI : QuasiCompact (affineLine k).hom := inferInstance
+  letI : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k)) := inferInstance
+  letI : AlgebraicGeometry.LocallyOfFiniteType (affineLine k).hom :=
+    AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.mp ‹_›
+  letI : AlgebraicGeometry.QuasiCompact (affineLine k).hom := inferInstance
   Over.mk (ObjectProperty.homMk (affineLine k).hom :
     B.obj (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (affineLine k).hom hS) ⟶
       B.obj hS)
 
 @[simp]
-theorem affineLineChart_post (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k))) :
+theorem affineLineChart_post (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k))) :
     (Over.post B.inclusion).obj (affineLineChart k B hS) = affineLine k := rfl
 
-instance isAffine_affineLineChart (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k))) :
-    IsAffine ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj (affineLineChart k B hS)) := by
-  change IsAffine (affineLine k).left
+instance isAffine_affineLineChart (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k))) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).obj (affineLineChart k B hS)) := by
+  change AlgebraicGeometry.IsAffine (affineLine k).left
   infer_instance
 
 /-- **Stacks 02Z1.** Away from characteristic two, the quotient of the affine line by the
@@ -563,15 +565,15 @@ discharged unconditionally by
 `AlgebraicGeometry.Space.isAlgebraicSpace_quotientSheaf_of_affineBase_unconditional`. -/
 @[stacks 02Z1 "algebraic_space"]
 theorem isAlgebraicSpace_involutionQuotient (hchar : (2 : k) ≠ 0) (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    IsAlgebraicSpace B (Spec (.of k)) hS (involutionQuotient k B hS).obj := by
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] :
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS (involutionQuotient k B hS).obj := by
   have : NeZero (2 : k) := ⟨hchar⟩
   have : Stacks.Groupoids.IsEtaleEquivalenceRelation
       (R := relationScheme k)
       (U := (Over.post B.inclusion).obj (affineLineChart k B hS))
       (involutionRelation k) := isEtaleEquivalenceRelation k
-  exact Space.isAlgebraicSpace_quotientSheaf_of_affineBase_unconditional B (Spec (.of k)) hS
+  exact Space.isAlgebraicSpace_quotientSheaf_of_affineBase_unconditional B (AlgebraicGeometry.Spec (.of k)) hS
     (affineLineChart k B hS) (involutionRelation k)
 
 /-- **Stacks 0ENT.** Away from characteristic two, the quotient of the affine line by the
@@ -581,9 +583,9 @@ Smoothness is tested on the quotient chart, which is a surjective étale chart o
 quotient by Stacks 0265, and on the affine line itself, which is smooth over the base. -/
 @[stacks 0ENT "smoothness"]
 theorem isSmooth_involutionQuotient (hchar : (2 : k) ≠ 0) (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    Space.IsSmooth B (Spec (.of k)) hS
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] :
+    Space.IsSmooth B (AlgebraicGeometry.Spec (.of k)) hS
       (terminal.from (involutionQuotient k B hS).obj) := by
   have : NeZero (2 : k) := ⟨hchar⟩
   have : Stacks.Groupoids.IsEtaleEquivalenceRelation
@@ -591,32 +593,32 @@ theorem isSmooth_involutionQuotient (hchar : (2 : k) ≠ 0) (B : BigFppfSite.{u}
       (U := (Over.post B.inclusion).obj (affineLineChart k B hS))
       (involutionRelation k) := isEtaleEquivalenceRelation k
   let U := affineLineChart k B hS
-  let V : BigFppfOver B (Spec (.of k)) hS := Over.mk (𝟙 (B.obj hS))
+  let V : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS := Over.mk (𝟙 (B.obj hS))
   have hX := isAlgebraicSpace_involutionQuotient k hchar B hS
-  have hVspace := isAlgebraicSpace_yoneda B (Spec (.of k)) hS V
+  have hVspace := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hS V
   have hVterminal : IsTerminal (yoneda.obj V) :=
     (Over.mkIdTerminal : IsTerminal V).isTerminalObj yoneda _
-  let eV : yoneda.obj V ≅ ⊤_ ((BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u) :=
+  let eV : yoneda.obj V ≅ ⊤_ ((BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u) :=
     hVterminal.uniqueUpToIso terminalIsTerminal
-  have hY := isAlgebraicSpace_of_iso B (Spec (.of k)) hS eV.symm hVspace
+  have hY := isAlgebraicSpace_of_iso B (AlgebraicGeometry.Spec (.of k)) hS eV.symm hVspace
   let qmap := yonedaEquiv.symm
     ((Stacks.Groupoids.toQuotientSheaf
-      (BigFppfOver.topology B (Spec (.of k)) hS)
+      (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS)
       (Over.post B.inclusion) (involutionRelation k)).app
       (Opposite.op U) (𝟙 ((Over.post B.inclusion).obj U)))
   have hqSurj := Space.surjective_toQuotientSheaf_of_affineBase_unconditional
-    B (Spec (.of k)) hS U (involutionRelation k)
+    B (AlgebraicGeometry.Spec (.of k)) hS U (involutionRelation k)
   have hqEtale := Space.etale_toQuotientSheaf_of_affineBase_unconditional
-    B (Spec (.of k)) hS U (involutionRelation k)
+    B (AlgebraicGeometry.Spec (.of k)) hS U (involutionRelation k)
   let h : U ⟶ V := Over.homMk U.hom (by simp [V])
-  have hscheme : Smooth ((BigFppfOver.toScheme B (Spec (.of k)) hS).map h) :=
+  have hscheme : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).map h) :=
     smooth_affineLine k
-  have hsurjChart : Space.HoldsOnSurjectiveEtaleChart B (Spec (.of k)) hS
-      (@Smooth.{u} : MorphismProperty Scheme.{u})
+  have hsurjChart : Space.HoldsOnSurjectiveEtaleChart B (AlgebraicGeometry.Spec (.of k)) hS
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (terminal.from (involutionQuotient k B hS).obj) :=
-    ⟨U, V, qmap, eV.hom, h, hqEtale, presheafEtale_of_isIso B (Spec (.of k)) hS eV, hqSurj,
+    ⟨U, V, qmap, eV.hom, h, hqEtale, presheafEtale_of_isIso B (AlgebraicGeometry.Spec (.of k)) hS eV, hqSurj,
       terminalIsTerminal.hom_ext _ _, hscheme⟩
-  exact ((Space.isSmooth_tfae B (Spec (.of k)) hS hX hY
+  exact ((Space.isSmooth_tfae B (AlgebraicGeometry.Spec (.of k)) hS hX hY
     (terminal.from (involutionQuotient k B hS).obj)).out 1 8).mpr hsurjChart
 
 end AffineLineInvolution
@@ -624,3 +626,4 @@ end AffineLineInvolution
 end AlgebraicGeometry
 
 end
+end Stacks

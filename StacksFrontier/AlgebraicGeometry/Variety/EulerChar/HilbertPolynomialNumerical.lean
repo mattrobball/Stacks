@@ -138,11 +138,13 @@ triviality of the twists on `ℙ⁰`, since the twisting sheaves of `Proj` are i
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -165,7 +167,7 @@ is that the conclusion is about `L` itself rather than about its restriction to 
 site over the locus. -/
 @[ega "0 5.5.2" "special case"]
 public theorem isIso_unitHomEquiv_symm_of_nonvanishingOpen_eq_top
-    {X : RingedSpace.{u, u}}
+    {X : AlgebraicGeometry.RingedSpace.{u, u}}
     [∀ x : X.carrier,
       IsLocalRing (Stacks.SheafOfModules.TensorStalkRingedSpace.ringStalk X x)]
     (L : SheafOfModules.{u}
@@ -240,12 +242,12 @@ sheaf of `ℙ⁰_S` is the inverse image along `ℙ⁰_S ⟶ ℙ⁰_ℤ` of the 
 model, which is `Proj ℤ[T₀]`; that one is trivial by `twistingSheafIsoUnitModuleOneVariable`, and
 the inverse image of the structure sheaf is the structure sheaf
 (`Stacks.RelativeAmple.pullbackUnitModuleIso`). -/
-public def projectiveTwistingSheafZeroIsoUnit (S : Scheme.{u}) (d : ℤ) :
-    (Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse 0 S)).obj
+public def projectiveTwistingSheafZeroIsoUnit (S : AlgebraicGeometry.Scheme.{u}) (d : ℤ) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse 0 S)).obj
         (ProjectiveSpectrum.Proj.twistingSheaf
           (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) (ULift.{u} ℤ)) d) ≅
       Stacks.Ample.unitModule (projectiveSpaceOver 0 S) :=
-  (Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse 0 S)).mapIso
+  (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse 0 S)).mapIso
       (twistingSheafIsoUnitModuleOneVariable (ULift.{u} ℤ) d) ≪≫
     Stacks.RelativeAmple.pullbackUnitModuleIso
       (projectiveSpaceOver.toIntegralAtUniverse 0 S)
@@ -260,12 +262,12 @@ tensor product of sheaves of modules, `Stacks.SheafOfModules.tensorLeftFunctorOb
 public def projectiveTwistZeroIso (R : Type u) [CommRing R]
     (G : (projectiveSpaceOverRing 0 (.of R)).Modules) (d : ℤ) :
     projectiveTwist 0 G d ≅ G :=
-  Stacks.RelativeVeryAmple.tensorModulesMapIso (projectiveSpaceOver 0 (Spec (.of R)))
-      (Iso.refl G) (projectiveTwistingSheafZeroIsoUnit (Spec (.of R)) d) ≪≫
+  Stacks.RelativeVeryAmple.tensorModulesMapIso (projectiveSpaceOver 0 (AlgebraicGeometry.Spec (.of R)))
+      (Iso.refl G) (projectiveTwistingSheafZeroIsoUnit (AlgebraicGeometry.Spec (.of R)) d) ≪≫
     Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso
-      (projectiveSpaceOver 0 (Spec (.of R))).presheaf
+      (projectiveSpaceOver 0 (AlgebraicGeometry.Spec (.of R))).presheaf
       (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf
-        (projectiveSpaceOver 0 (Spec (.of R)))) G
+        (projectiveSpaceOver 0 (AlgebraicGeometry.Spec (.of R)))) G
 
 end TwistsOnProjectiveZero
 
@@ -280,24 +282,24 @@ projective space over a field, the value at `d` of the Hilbert polynomial of [St
 is the Euler characteristic of the `d`-th twist: both are the same alternating sum of dimensions
 of cohomology. -/
 public theorem hilbertPolynomial_eq_eulerCharacteristic
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (d : ℤ) :
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (d : ℤ) :
     hilbertPolynomial k n F d =
-      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n F d) :=
   rfl
 
 /-- Additivity of `χ` on a short exact sequence `𝒜 ⟶ ℬ ⟶ 𝒞` with `𝒜 ≅ ℱ(d-1)`, `ℬ ≅ ℱ(d)` gives
 the first difference of the Hilbert polynomial. -/
 private theorem hilbertPolynomial_sub_eq_of_euler_add
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (d : ℤ)
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (d : ℤ)
     {S : ShortComplex (projectiveSpaceOverRing n (.of k)).Modules}
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (e₁ : S.X₁ ≅ projectiveTwist n F (d - 1)) (e₂ : S.X₂ ≅ projectiveTwist n F d)
-    (hadd : eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) S.X₂ =
-      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) S.X₁ +
-        eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) S.X₃) :
+    (hadd : eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) S.X₂ =
+      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) S.X₁ +
+        eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) S.X₃) :
     hilbertPolynomial k n F d - hilbertPolynomial k n F (d - 1) =
-      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) S.X₃ := by
+      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) S.X₃ := by
   rw [hilbertPolynomial_eq_eulerCharacteristic, hilbertPolynomial_eq_eulerCharacteristic,
     ← eulerCharacteristic_eq_of_iso k _ e₁, ← eulerCharacteristic_eq_of_iso k _ e₂, hadd]
   ring
@@ -313,21 +315,21 @@ below the affine covering number, which is the content of [Stacks, Tag 02O6] ove
 base. -/
 @[sga "6 XIII 1.7" "partial"]
 public theorem hilbertPolynomial_sub_eq_eulerCharacteristic_of_shortExact
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (d : ℤ)
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (d : ℤ)
     {S : ShortComplex (projectiveSpaceOverRing n (.of k)).Modules} (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (e₁ : S.X₁ ≅ projectiveTwist n F (d - 1)) (e₂ : S.X₂ ≅ projectiveTwist n F d)
-    (hfin₁ : ∀ i < (projectiveSpaceOverRing n (.of k)).affineCoverNum ⊤,
+    (hfin₁ : ∀ i < (AlgebraicGeometry.Scheme.affineCoverNum (projectiveSpaceOverRing n (.of k))) ⊤,
       FiniteDimensional k (cohomologyOverField k
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) S.X₁ i))
-    (hfin₃ : ∀ i < (projectiveSpaceOverRing n (.of k)).affineCoverNum ⊤,
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) S.X₁ i))
+    (hfin₃ : ∀ i < (AlgebraicGeometry.Scheme.affineCoverNum (projectiveSpaceOverRing n (.of k))) ⊤,
       FiniteDimensional k (cohomologyOverField k
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) S.X₃ i)) :
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) S.X₃ i)) :
     hilbertPolynomial k n F d - hilbertPolynomial k n F (d - 1) =
-      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) S.X₃ :=
+      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) S.X₃ :=
   hilbertPolynomial_sub_eq_of_euler_add k n F d e₁ e₂
     (eulerCharacteristic_add_of_shortExact_of_finiteDimensional' k
-      (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) hS hfin₁ hfin₃)
+      (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) hS hfin₁ hfin₃)
 
 /-- **The first difference of the Hilbert polynomial along a hyperplane sequence, with no
 finiteness hypothesis.** Same statement as
@@ -337,14 +339,14 @@ degreewise finite-dimensionality discharged by
 [Stacks, Tag 02O6] over a field base. -/
 @[sga "6 XIII 1.7" "partial"]
 public theorem hilbertPolynomial_sub_eq_eulerCharacteristic_of_shortExact'
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (d : ℤ)
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (d : ℤ)
     {S : ShortComplex (projectiveSpaceOverRing n (.of k)).Modules} (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (e₁ : S.X₁ ≅ projectiveTwist n F (d - 1)) (e₂ : S.X₂ ≅ projectiveTwist n F d) :
     hilbertPolynomial k n F d - hilbertPolynomial k n F (d - 1) =
-      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) S.X₃ :=
+      eulerCharacteristic k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) S.X₃ :=
   hilbertPolynomial_sub_eq_of_euler_add k n F d e₁ e₂
-    (eulerCharacteristic_add_of_shortExact k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) hS)
+    (eulerCharacteristic_add_of_shortExact k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) hS)
 
 /-- **The induction of the proof of [Stacks, Tag 08AC].** For a field `k`, an
 integer `n ≥ 0` and a coherent sheaf `ℱ` on `ℙⁿ_k`, the function `d ↦ χ(ℙⁿ_k, ℱ(d))` is a
@@ -363,25 +365,25 @@ the base case is constant because the twists on `ℙ⁰_k` are trivial
 every integer, is `AlgebraicGeometry.exists_polynomial_eval_eq_hilbertPolynomial`. -/
 public theorem isNumericalPolynomial_hilbertPolynomial
     (hstep : ∀ (m : ℕ) (G : (projectiveSpaceOverRing (m + 1) (.of k)).Modules)
-      (_ : G.IsCoherent), ∃ (H : (projectiveSpaceOverRing m (.of k)).Modules)
-        (hH : H.IsCoherent), ∀ d : ℤ,
+      (_ : (Root.SheafOfModules.IsCoherent G)), ∃ (H : (projectiveSpaceOverRing m (.of k)).Modules)
+        (hH : (Root.SheafOfModules.IsCoherent H)), ∀ d : ℤ,
           hilbertPolynomial k (m + 1) G d - hilbertPolynomial k (m + 1) G (d - 1) =
             @hilbertPolynomial k _ m H hH d)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] :
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsNumericalPolynomial (hilbertPolynomial k n F) := by
-  suffices h : ∀ (m : ℕ) (G : (projectiveSpaceOverRing m (.of k)).Modules) (hG : G.IsCoherent),
+  suffices h : ∀ (m : ℕ) (G : (projectiveSpaceOverRing m (.of k)).Modules) (hG : (Root.SheafOfModules.IsCoherent G)),
       IsNumericalPolynomial (@hilbertPolynomial k _ m G hG) from h n F ‹_›
   intro m
   induction m with
   | zero =>
     intro G hG
     have hconst : ∀ d : ℤ, @hilbertPolynomial k _ 0 G hG d =
-        eulerCharacteristic k (projectiveSpaceOverRing 0 (.of k) ↘ Spec (.of k)) G := by
+        eulerCharacteristic k (projectiveSpaceOverRing 0 (.of k) ↘ AlgebraicGeometry.Spec (.of k)) G := by
       intro d
       rw [hilbertPolynomial_eq_eulerCharacteristic]
       exact eulerCharacteristic_eq_of_iso k _ (projectiveTwistZeroIso k G d)
     exact (IsNumericalPolynomial.const
-      (eulerCharacteristic k (projectiveSpaceOverRing 0 (.of k) ↘ Spec (.of k)) G)).congr
+      (eulerCharacteristic k (projectiveSpaceOverRing 0 (.of k) ↘ AlgebraicGeometry.Spec (.of k)) G)).congr
       (Filter.Eventually.of_forall fun d => (hconst d).symm)
   | succ p ih =>
     intro G hG
@@ -391,3 +393,4 @@ public theorem isNumericalPolynomial_hilbertPolynomial
 end AlgebraicGeometry
 
 end
+end Stacks

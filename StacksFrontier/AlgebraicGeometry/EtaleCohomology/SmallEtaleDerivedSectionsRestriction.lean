@@ -105,7 +105,7 @@ theorem smallEtaleDerivedAdjunctionAb_unit_app_Qh
     (J : HomotopyCategory (Sheaf (smallEtaleTopology Z) Ab.{u + 1}) (.up ℤ)) :
     (smallEtaleDerivedAdjunctionAb c).unit.app (DerivedCategory.Qh.obj J) =
       DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb c)
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb c)
             (.up ℤ)).unit.app J) ≫
         (smallEtaleDerivedPushforwardAbUnit c).app
           (((smallEtalePullbackAb c).mapHomotopyCategory (.up ℤ)).obj J) ≫
@@ -183,8 +183,8 @@ theorem smallEtaleGlobalSectionsRestrictionAb_app (F : Sheaf (smallEtaleTopology
     smallEtaleBaseChangeLift c (Scheme.Etale.mk (𝟙 Z)) c (Category.comp_id c)
   set G := (smallEtalePullbackAb c).obj F
   set η := (smallEtaleAdjunctionAb c).unit.app F
-  have hmZ := Sheaf.ΓNatIsoSheafSections_hom_app_map_general (smallEtaleTopology Z) hZ' hZ m F
-  have hmT := Sheaf.ΓNatIsoSheafSections_hom_app_map_general (smallEtaleTopology T) hT' hT
+  have hmZ := CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_map_general (smallEtaleTopology Z) hZ' hZ m F
+  have hmT := CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_map_general (smallEtaleTopology T) hT' hT
     (ℓ ≫ (smallEtaleBaseChange c).map m) G
   have hnat : (Sheaf.Γ (smallEtaleTopology Z) Ab.{u + 1}).map η ≫
       (Sheaf.ΓNatIsoSheafSections (smallEtaleTopology Z) Ab.{u + 1} hZ').hom.app
@@ -237,7 +237,7 @@ theorem mapHomotopyCategoryOfComp_smallEtaleGlobalSectionsRestrictionAb_app
         (smallEtalePullbackAb c) (Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1})
         (smallEtaleGlobalSectionsRestrictionAb c)).app J =
       ((Sheaf.Γ (smallEtaleTopology Z) Ab.{u + 1}).mapHomotopyCategory (.up ℤ)).map
-          ((Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb c)
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb c)
             (.up ℤ)).unit.app J) ≫
         (Functor.mapHomotopyCategoryCompIso
           (smallEtalePushforwardAbGlobalSectionsIso c) (.up ℤ)).hom.app
@@ -245,8 +245,8 @@ theorem mapHomotopyCategoryOfComp_smallEtaleGlobalSectionsRestrictionAb_app
   rw [Stacks.DerivedFunctor.mapHomotopyCategoryOfComp_app]
   change _ = ((Sheaf.Γ (smallEtaleTopology Z) Ab.{u + 1}).mapHomotopyCategory (.up ℤ)).map
       ((HomotopyCategory.quotient _ _).map
-        (((smallEtaleAdjunctionAb c).mapHomologicalComplexAdjunction
-          (ComplexShape.up ℤ)).unit.app J.as)) ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (smallEtaleAdjunctionAb c)
+          (ComplexShape.up ℤ))).unit.app J.as)) ≫
     (HomotopyCategory.quotient _ _).map ((NatTrans.mapHomologicalComplex
       (smallEtalePushforwardAbGlobalSectionsIso c).hom (ComplexShape.up ℤ)).app
         (((smallEtalePullbackAb c).mapHomologicalComplex (ComplexShape.up ℤ)).obj J.as))
@@ -292,7 +292,7 @@ theorem smallEtaleDerivedGlobalSectionsRestriction_app (M : smallEtaleDerivedCat
       Functor.associator_hom_app, Functor.whiskerLeft_app, Category.id_comp]
     rw [smallEtaleDerivedAdjunctionAb_unit_app_Qh]
     have hnatQ := ((smallEtaleDerivedGlobalSectionsUnit Z).naturality
-      ((Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb c) (.up ℤ)).unit.app J))
+      ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb c) (.up ℤ)).unit.app J))
     have hL := (smallEtaleDerivedPushforwardGlobalSectionsIso c).hom.naturality
       ((smallEtalePullbackAb c).mapDerivedCategoryFactorsh.inv.app J)
     have hfac := smallEtaleDerivedPushforwardGlobalSectionsIso_hom_fac c

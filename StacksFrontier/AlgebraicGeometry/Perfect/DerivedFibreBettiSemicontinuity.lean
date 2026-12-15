@@ -58,9 +58,10 @@ is `StacksDraft.MinorRank.minorIdeal_eq_top_iff_le_rank`
 * [Stacks Project, Tag 0BDI](https://stacks.math.columbia.edu/tag/0BDI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -68,6 +69,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.DerivedFibreBetti
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0BDI], part (2): the derived-fibre Betti functions are upper
 semi-continuous.**  Let `X` be a scheme and let `E` be a pseudo-coherent object of `D(𝒪_X)`.  For
@@ -81,18 +83,19 @@ beta_i sending x to dim_{kappa(x)} H^i(Li_x^* E) is upper semi-continuous. beta_
 AlgebraicGeometry.DerivedFibreBetti.derivedFiberBetti, the dimension over the residue field of \
 the degree-i cohomology of the derived fibre read through global sections on Spec kappa(x), and \
 pseudo-coherence of E is the only hypothesis"]
-public theorem upperSemicontinuous_derivedFiberBetti (X : Scheme.{u})
+public theorem upperSemicontinuous_derivedFiberBetti (X : AlgebraicGeometry.Scheme.{u})
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (i : ℤ) :
     UpperSemicontinuous (derivedFiberBetti X E hE i) := by
   refine upperSemicontinuous_derivedFiberBetti_of_openImmersions X E hE i fun x => ?_
   obtain ⟨U, hxU⟩ := TopologicalSpace.Opens.mem_iSup.mp
-    ((iSup_affineOpens_eq_top X).ge (Set.mem_univ x))
+    ((AlgebraicGeometry.iSup_affineOpens_eq_top X).ge (Set.mem_univ x))
   obtain ⟨y, hy⟩ : x ∈ Set.range U.property.fromSpec.base := by
     rw [U.property.range_fromSpec]; exact hxU
-  exact ⟨Spec Γ(X, U.val), U.property.fromSpec, U.property.isOpenImmersion_fromSpec, y, hy,
+  exact ⟨AlgebraicGeometry.Spec Γ(X, U.val), U.property.fromSpec, U.property.isOpenImmersion_fromSpec, y, hy,
     upperSemicontinuous_derivedFiberBetti_spec Γ(X, U.val) _ _ i⟩
 
 end AlgebraicGeometry.DerivedFibreBetti
 
 end
+end Stacks

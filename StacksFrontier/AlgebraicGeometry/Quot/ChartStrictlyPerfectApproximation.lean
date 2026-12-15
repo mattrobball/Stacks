@@ -48,6 +48,7 @@ sheaf, so strict perfectness and the two cohomological conditions survive, and t
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.postcompSliceModuleEquivalence_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -58,10 +59,11 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -123,13 +125,14 @@ theorem exists_approximation_of_over_terminal {T : X.C} (hT : IsTerminal T)
   let uG : G.obj (_root_.SheafOfModules.unit (R.over T)) ≅ _root_.SheafOfModules.unit R :=
     (e.unitIso.app (_root_.SheafOfModules.unit R)).symm
   refine ⟨(G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
-    _root_.SheafOfModules.isStrictlyPerfect_map G uG hP,
+    SheafOfModules.isStrictlyPerfect_map G uG hP,
     (G.mapHomologicalComplex (ComplexShape.up ℤ)).map β ≫ c.hom,
     approximation_map_comp_iso G β c m hiso hepi⟩
 
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -138,7 +141,7 @@ attribute [local instance] HasDerivedCategory.standard etaleModulePullback_addit
   RingedSite.ovFunctorLimits RingedSite.ovFunctorColimits smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective RingedSite.overMapLimits RingedSite.overMapColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An approximation over the slice at an étale chart of `X` gives one for the étale pullback
 over the slice at a chart of `Y` mapping to it.**  For an étale `f : Y ⟶ X`, a chart `V` of `Y`
@@ -241,3 +244,4 @@ theorem exists_chartApproximation {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

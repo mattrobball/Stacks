@@ -36,15 +36,17 @@ morphism to the least stage commute with limits of schemes.
 * [Stacks Project, Tag 0DKW](https://stacks.math.columbia.edu/tag/0DKW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Affineness cancels against an affine morphism.** If `f ≫ g` and `g` are affine morphisms of
 presheaves on the big fppf site of `S`, so is `f`: over an affine chart `z` of the source of `g`,
@@ -70,22 +72,22 @@ theorem isAffineHom_of_comp_of_isAffineHom {F G H : (BigFppfOver B S hS)ᵒᵖ �
     IsPullback.of_bot (by rwa [ht₂]) ht₁.symm hG
   let T := BigFppfOver.toScheme B S hS
   have : PreservesLimitsOfShape WalkingCospan T := comp_preservesLimitsOfShape _ _
-  have : IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj WF)) := WF.property
-  have : IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj WG)) := WG.property
-  have : IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj Z)) := Z.property
+  have : AlgebraicGeometry.IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj WF)) := WF.property
+  have : AlgebraicGeometry.IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj WG)) := WG.property
+  have : AlgebraicGeometry.IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj Z)) := Z.property
   have : AlgebraicGeometry.IsAffineHom (T.map t) :=
     AlgebraicGeometry.IsAffineHom.of_comp (T.map t) (terminal.from _)
   have : HasLimit (cospan t s) :=
     (AlgebraicGeometry.hasPullbacks_bigFppfOver B S hS).has_limit (cospan t s)
-  have hP : IsAffine (T.obj (pullback t s)) :=
-    IsAffine.of_isIso (PreservesPullback.iso T t s).hom
-  refine ⟨⟨pullback t s, hP⟩, yoneda.map (pullback.fst t s) ≫ pF, pullback.snd t s, ?_⟩
+  have hP : AlgebraicGeometry.IsAffine (T.obj (Limits.pullback t s)) :=
+    AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso T t s).hom
+  refine ⟨⟨Limits.pullback t s, hP⟩, yoneda.map (pullback.fst t s) ≫ pF, pullback.snd t s, ?_⟩
   have h := ((IsPullback.of_hasPullback t s).map yoneda).paste_horiz hA
   rwa [hs] at h
 
 namespace RelativeDescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- A stage at or beyond a later stage `i` is at or beyond the chosen one. -/
@@ -529,3 +531,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

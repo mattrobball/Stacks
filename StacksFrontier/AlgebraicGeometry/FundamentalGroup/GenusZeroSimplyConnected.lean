@@ -39,12 +39,12 @@ namespace AlgebraicGeometry
 /-- **A connected finite étale cover of a smooth proper curve over an algebraically closed field
 is a smooth proper geometrically irreducible curve over the same field**: its field of
 constants is a finite extension of `k`, hence `k` itself. -/
-theorem isCurve_comp_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] [IsCurve k f] [ConnectedSpace X]
-    (Z : FiniteEtaleOver X) [ConnectedSpace Z.left] :
+theorem _root_.Stacks.AlgebraicGeometry.isCurve_comp_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] [Stacks.AlgebraicGeometry.IsCurve k f] [ConnectedSpace X]
+    (Z : Stacks.AlgebraicGeometry.FiniteEtaleOver X) [ConnectedSpace Z.left] :
     IsProper (Z.hom ≫ f) ∧ Smooth (Z.hom ≫ f) ∧ GeometricallyIrreducible (Z.hom ≫ f) ∧
-      IsCurve k (Z.hom ≫ f) := by
-  obtain ⟨κ, _, _, _, r, hr, hP, hS, hG, hC⟩ := exists_constantField_of_finiteEtale k f Z
+      Stacks.AlgebraicGeometry.IsCurve k (Z.hom ≫ f) := by
+  obtain ⟨κ, _, _, _, r, hr, hP, hS, hG, hC⟩ := Stacks.AlgebraicGeometry.exists_constantField_of_finiteEtale k f Z
   have hbij : Function.Bijective (algebraMap k κ) :=
     IsAlgClosed.algebraMap_bijective_of_isIntegral
   set e := Spec.map (CommRingCat.ofHom (algebraMap k κ))
@@ -65,26 +65,26 @@ theorem isCurve_comp_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k] {X : 
 field is simply connected**: every open normal subgroup of `π₁(X, x)` is everything, by the
 Riemann–Hurwitz formula, and `π₁(X, x)` is profinite. -/
 @[sga "1 X 3.10" "special case", sga "1 XI 1.1" "partial", sga "7 II 2.3.1" "more general"]
-theorem subsingleton_etaleFundamentalGroup_of_genus_eq_zero (k : Type u) [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f]
-    [GeometricallyIrreducible f] [Smooth f] [ConnectedSpace X] (hg : genus f = 0)
-    (base : GeometricPoint X) : Subsingleton (EtaleFundamentalGroup X base) := by
-  have := compactSpace_etaleFundamentalGroup X base
-  have := t2Space_etaleFundamentalGroup X base
-  have := totallyDisconnectedSpace_etaleFundamentalGroup X base
-  have htop : ∀ U : Subgroup (EtaleFundamentalGroup X base), U.Normal →
-      IsOpen (U : Set (EtaleFundamentalGroup X base)) → U = ⊤ := by
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_etaleFundamentalGroup_of_genus_eq_zero (k : Type u) [Field k]
+    [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Stacks.AlgebraicGeometry.IsCurve k f]
+    [GeometricallyIrreducible f] [Smooth f] [ConnectedSpace X] (hg : Stacks.AlgebraicGeometry.genus f = 0)
+    (base : Stacks.AlgebraicGeometry.GeometricPoint X) : Subsingleton (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base) := by
+  have := Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup X base
+  have := Stacks.AlgebraicGeometry.t2Space_etaleFundamentalGroup X base
+  have := Stacks.AlgebraicGeometry.totallyDisconnectedSpace_etaleFundamentalGroup X base
+  have htop : ∀ U : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base), U.Normal →
+      IsOpen (U : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base)) → U = ⊤ := by
     intro U hUn hUo
     by_contra hne
-    obtain ⟨Z, hZc, hZgal, -, hZd⟩ := exists_connected_cover_of_isOpen_normal U hUn hUo hne
+    obtain ⟨Z, hZc, hZgal, -, hZd⟩ := Stacks.AlgebraicGeometry.exists_connected_cover_of_isOpen_normal U hUn hUo hne
     have := hZc
     have := hZgal
-    obtain ⟨hP, hS, hG, hC⟩ := isCurve_comp_of_isAlgClosed k f Z
+    obtain ⟨hP, hS, hG, hC⟩ := Stacks.AlgebraicGeometry.isCurve_comp_of_isAlgClosed k f Z
     have := hP
     have := hS
     have := hG
     have := hC
-    have hRH := genus_sub_one_eq_of_isGalois Z k f base
+    have hRH := Stacks.AlgebraicGeometry.genus_sub_one_eq_of_isGalois Z k f base
     rw [hg] at hRH
     push_cast at hRH
     omega
@@ -94,7 +94,7 @@ theorem subsingleton_etaleFundamentalGroup_of_genus_eq_zero (k : Type u) [Field 
   obtain ⟨H, hH⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
     (isOpen_compl_singleton (x := a * b⁻¹)) (Ne.symm hne)
   have hHtop := htop H.toSubgroup H.isNormal' H.isOpen
-  have hmem : a * b⁻¹ ∈ ((H.toSubgroup : Subgroup _) : Set (EtaleFundamentalGroup X base)) := by
+  have hmem : a * b⁻¹ ∈ ((H.toSubgroup : Subgroup _) : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X base)) := by
     rw [hHtop]
     trivial
   exact hH hmem rfl

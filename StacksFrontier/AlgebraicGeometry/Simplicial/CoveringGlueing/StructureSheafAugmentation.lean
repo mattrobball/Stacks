@@ -52,9 +52,10 @@ repeated here for the latter.
 * [Stacks Project, Tag 0D7S](https://stacks.math.columbia.edu/tag/0D7S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
@@ -207,7 +208,7 @@ theorem essImage_pullbackModules_structureSheaf (hK : IsHypercovering P K)
 /-- The unit `M ⟶ a_*a^*M` of the adjunction of Stacks 03D7 is an isomorphism, for a
 hypercovering. -/
 theorem isIso_pullbackAdjPushforwardModules_unit_structureSheaf (hK : IsHypercovering P K) :
-    IsIso (RingedToposHom.pullbackAdjPushforwardModules
+    IsIso (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
       (structureSheafAugmentation P K OC).totalRingedHom).unit :=
   have := (fullyFaithfulPullbackModulesStructureSheaf (OC := OC) hK).full
   have := (fullyFaithfulPullbackModulesStructureSheaf (OC := OC) hK).faithful
@@ -258,7 +259,7 @@ def structureSheafPullbackModulesToSheafIso :
     ⟨fun {_ _ f g} => ((Augmentation.totalInverseImageAb _ _ _ _).congr_map
       ((SheafOfModules.toSheaf _).map_add (f := f) (g := g))).trans
         ((Augmentation.totalInverseImageAb _ _ _ _).map_add)⟩
-    (RingedToposHom.pullbackUnderlyingIsoOfIsIso
+    (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso
       (structureSheafAugmentation P K OC).totalRingedHom)
 
 variable {P K OC}
@@ -266,7 +267,7 @@ variable {P K OC}
 /-- **For a hypercovering of `X`, `a^*` of a K-injective complex of `O_X`-modules computes
 `Ra_*`.** -/
 theorem pullbackComputesDerivedPushforward_structureSheaf (hK : IsHypercovering P K) :
-    RingedToposHom.PullbackComputesDerivedPushforward.{u}
+    AlgebraicGeometry.RingedToposHom.PullbackComputesDerivedPushforward.{u}
       (structureSheafAugmentation P K OC).totalRingedHom := by
   intro I hI
   open Stacks.Cohomology.CocontinuousForgetModule in
@@ -368,3 +369,4 @@ theorem isIso_derivedCounit_structureSheafAugmentation (hK : IsHypercovering P K
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

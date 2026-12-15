@@ -69,6 +69,7 @@ The localization of the base change is produced by
 * [Stacks Project, Tag 00TB](https://stacks.math.columbia.edu/tag/00TB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -76,6 +77,7 @@ open scoped TensorProduct
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **A base change of a localization is reduced as soon as the base change is.** For a submonoid
 `M` of a `k`-algebra `B` and a `k`-algebra `L`, the ring `L ⊗[k] B_M` is the localization of
@@ -161,3 +163,4 @@ public theorem eq_zero_of_forall_exists_notMem_smoothLocus {k B : Type u} [Field
 end Algebra
 
 end
+end Stacks

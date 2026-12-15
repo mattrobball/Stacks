@@ -91,12 +91,13 @@ map, and the source only ever uses it at `i = φ(n) ≤ m = j`.
 * [Stacks Project, Tag 0D7I](https://stacks.math.columbia.edu/tag/0D7I)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Sheaves.RingedToposModules (pushforwardModules
   pullbackAdjPushforwardModules hom_ext_moduleSheafFunctor
@@ -729,3 +730,4 @@ theorem pairDerivedModuleSystem_cartesian (Pr : S.DerivedModuleCocyclePair O) :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

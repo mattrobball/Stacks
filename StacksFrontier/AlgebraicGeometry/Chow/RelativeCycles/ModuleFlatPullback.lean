@@ -78,8 +78,8 @@ coherent. -/
 private theorem isCoherent_pullback_fiberRestrict (f : X ⟶ S) [LocallyOfFiniteType f]
     (fU : U ⟶ S) [LocallyOfFiniteType fU] (j : U ⟶ X) (h : j ≫ f = fU) (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (s : S) :
-    ((Scheme.Modules.pullback (fiberRestrict f fU j h s)).obj
-      ((Scheme.Modules.pullback (f.fiberι s)).obj F)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (fiberRestrict f fU j h s)).obj
+      ((Scheme.Modules.pullback (f.fiberι s)).obj F))) := by
   have : IsLocallyNoetherian (fU.fiber s) :=
     LocallyOfFiniteType.isLocallyNoetherian (fU.fiberToSpecResidueField s)
   exact AlgebraicGeometry.isCoherent_pullback _ _

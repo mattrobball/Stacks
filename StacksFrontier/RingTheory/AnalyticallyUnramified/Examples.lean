@@ -73,7 +73,8 @@ one, and since `f` is a `p`-th root of `f ^ p` in the completion `k[[x]]` of `A`
 
 @[expose] public section
 
-open PowerSeries
+namespace Stacks
+open _root_.PowerSeries
 
 namespace PowerSeries
 
@@ -945,3 +946,4 @@ theorem not_finiteDimensional_laurentSeries
 end Degree
 
 end PowerSeries
+end Stacks

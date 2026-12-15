@@ -44,15 +44,17 @@ schemes nor their morphisms, which is why the representing subschemes can be tak
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {Y' : AlgebraicSpaces B S hS}
 
 namespace CoherentSituation
@@ -124,3 +126,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

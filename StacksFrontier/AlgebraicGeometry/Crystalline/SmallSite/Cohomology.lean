@@ -90,9 +90,10 @@ What is not proved here:
 * [Stacks Project, Tag 071E](https://stacks.math.columbia.edu/tag/071E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory CategoryTheory.Abelian _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -136,7 +137,7 @@ sheaves is a family of components indexed by the objects of the site, and those 
 `Type (u + 1)`. -/
 instance instLocallySmall :
     LocallySmall.{u + 1} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) :=
-  Sheaf.locallySmall_of_small.{u + 1, u + 1, u, u + 1, u + 2} (smallTopology S)
+  CategoryTheory.Sheaf.locallySmall_of_small.{u + 1, u + 1, u, u + 1, u + 2} (smallTopology S)
     AddCommGrpCat.{u + 1}
 
 /-- **Abelian sheaves on the small crystalline site have enough injectives**, so their cohomology
@@ -145,7 +146,7 @@ universe `u + 1` of the objects of the site, by
 `CategoryTheory.Sheaf.enoughInjectives_of_small`. -/
 instance instEnoughInjectives :
     EnoughInjectives (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) :=
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (smallTopology S)
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (smallTopology S)
     AddCommGrpCat.{u + 1}
 
 /-- **`Ext`-groups of abelian sheaves on the small crystalline site exist in `Type (u + 1)`**,
@@ -209,3 +210,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

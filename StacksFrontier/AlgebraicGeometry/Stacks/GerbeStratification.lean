@@ -61,15 +61,17 @@ theorem Stacks 04S6 part (3).
 * [Stacks Project, Tag 06RF](https://stacks.math.columbia.edu/tag/06RF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An open substack of a reduced algebraic stack is reduced.** Let `f : V ⟶ 𝒳` be a smooth
 surjective atlas by a reduced scheme. The open subscheme of `V` lying over the points of an open
@@ -89,8 +91,8 @@ theorem isReducedStack_openSubstack (𝒳 : AlgebraicStacks.{u, w} B S hS)
   let Wo : ((BigFppfOver.toScheme B S hS).obj V).Opens :=
     ⟨e.symm ⁻¹' A, hA.preimage e.symm.continuous⟩
   let ι := Space.openSiteObjectHom B S hS V Wo
-  have hιsm : Smooth ((BigFppfOver.toScheme B S hS).map ι) := by
-    have h : Smooth Wo.ι := inferInstance
+  have hιsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map ι) := by
+    have h : AlgebraicGeometry.Smooth Wo.ι := inferInstance
     rw [Space.map_openSiteObjectHom]
     exact h
   have hg : AlgebraicStacks.IsSmooth B S hS (schemeStackMap.{u, w} B S hS ι ≫ f) :=
@@ -111,7 +113,7 @@ theorem isReducedStack_openSubstack (𝒳 : AlgebraicStacks.{u, w} B S hS)
         (pointsHomeomorphScheme B S hS (Space.openSiteObject B S hS V Wo)).surjective.range_eq,
         Set.image_univ, Space.map_openSiteObjectHom]
       change e.symm '' Set.range Wo.ι = A
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact e.symm.image_preimage A
     rw [AlgebraicStacks.pointsMap_comp, Set.range_comp, hι]
     exact Set.image_preimage_eq _ hfs
@@ -128,7 +130,7 @@ theorem isReducedStack_openSubstack (𝒳 : AlgebraicStacks.{u, w} B S hS)
   exact ⟨_, openImageFactorization B S hS _ hg, isSurjective_openImageFactorization B S hS _ hg,
     isSmooth_openImageFactorization B S hS _ hg
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS _),
-    isReduced_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).map ι)⟩
+    AlgebraicGeometry.isReduced_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).map ι)⟩
 
 /-- **Being a gerbe travels along an equivalence over the site.** -/
 theorem AlgebraicStacks.isGerbe_of_equivalenceOver {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS}
@@ -138,7 +140,7 @@ theorem AlgebraicStacks.isGerbe_of_equivalenceOver {𝒳 𝒳' : AlgebraicStacks
   let F : 𝒳'.val.val ⥤ᵇ 𝒴.val.val := BasedFunctor.comp ⟨e.hom.functor, e.hom.w⟩ g.hom.hom
   refine ⟨𝒴, h𝒴, Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom F), ?_⟩
   change CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) 𝒴.val.val.p
-    (e.hom.functor ⋙ CatFiberedInGroupoids.homFunctor g.hom)
+    (e.hom.functor ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
   refine CategoryTheory.IsGerbeOver.comp ?_ hg
   exact (congrArg (fun q => CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) q
     e.hom.functor) g.hom.hom.w).mpr
@@ -166,7 +168,7 @@ theorem exists_locallyClosedSubstack_of_isImmersion {𝒲 𝒳 : AlgebraicStacks
   have hfs : IsSurjective B S hS f := isSurjective_of_isEquivalenceFunctor B S hS f hfe
   obtain ⟨eo⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     𝒲.val.isFiberedInGroupoids (fullSubcategoryAlgebraicStack 𝒳 Q hQ).val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) f.hom.hom.w hfe
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) f.hom.hom.w hfe
   have hpts : AlgebraicStacks.pointsMap B S hS (f ≫ fullSubcategoryInclusion 𝒳 Q hQ) =
       AlgebraicStacks.pointsMap B S hS j :=
     Stack.pointsMap_eq_of_basedNatTrans B S hS _ _ _ α.hom.hom.hom
@@ -188,7 +190,7 @@ private theorem isGerbe_of_forall_holdsOnEveryEtaleChart_isomSpace
     {𝒴 : AlgebraicStacks.{u, w} B S hS} {J : Type*} (𝒲 : J → AlgebraicStacks.{u, w} B S hS)
     (hg : ∀ j, AlgebraicStacks.IsGerbe B S hS (𝒲 j))
     [𝒴.val.val.p.IsFibered] [∀ j, (𝒲 j).val.val.p.IsFibered]
-    (key : ∀ (Q : MorphismProperty Scheme.{u})
+    (key : ∀ (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
       [∀ T : BigFppfOver B S hS, MorphismProperty.IsLocalAtTarget
         (fun ⦃F G : AlgebraicSpaces B T.left.obj T.left.property⦄ (f : F ⟶ G) =>
           Space.HoldsOnEveryEtaleChart B T.left.obj T.left.property Q f.hom)
@@ -259,8 +261,8 @@ theorem isGerbe_iUnion
     ⟨R, hR, fun V f hf => ?_⟩
   obtain ⟨j, hj⟩ := hRmem f hf
   let x' : (𝒲 j).toAlgebraicStack.val.val.p.Fiber V :=
-    ⟨⟨(Functor.pullbackFiber 𝒳.val.val.p x𝒳 f).val, hj⟩,
-      (Functor.pullbackFiber 𝒳.val.val.p x𝒳 f).property⟩
+    ⟨⟨(CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x𝒳 f).val, hj⟩,
+      (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x𝒳 f).property⟩
   obtain ⟨e₂⟩ := nonempty_isomSpace_iso_of_fullyFaithful B S hS (𝒲 j).inclusion V x'
   exact ⟨_, hQ j V x', ⟨e₂ ≪≫ Functor.isoWhiskerLeft (Over.iteratedSliceBackward V).op
     (isomPresheafPullbackCompIso 𝒳.val.val.p x𝒳 x𝒳 f)⟩⟩
@@ -379,8 +381,8 @@ theorem exists_gerbe_strata
       ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒳.val.val.obj)
         (hy : y ⋙ 𝒳.val.val.p = Over.map U.hom),
         Space.IsQuasiCompact B U.left.obj U.left.property
-          (terminal.from (isomSpace B S hS 𝒳.val U (Functor.sliceValue 𝒳.val.val.p U y hy)
-            (Functor.sliceValue 𝒳.val.val.p U y hy))))
+          (terminal.from (isomSpace B S hS 𝒳.val U (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U y hy)
+            (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U y hy))))
     (T : Set (AlgebraicStacks.points B S hS 𝒳))
     (hT : @IsClosed _ (pointTopology B S hS 𝒳.val) T) (hTne : T.Nonempty) :
     (∃ (Q : ObjectProperty 𝒳.val.val.obj)
@@ -654,3 +656,4 @@ theorem exists_gerbe_stratification_unique (𝒳 : AlgebraicStacks.{u, w} B S hS
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

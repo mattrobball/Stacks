@@ -33,18 +33,20 @@ is an algebraic space affine and of finite presentation over `X`
 * [Stacks Project, Tag 08JX](https://stacks.math.columbia.edu/tag/08JX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **Stacks 08JX, part (1), for any choice of the derived pullbacks.**  The statement of
 `AlgebraicGeometry.Space.isAffineFinitePresentationAlgebraicSpaceOver_degreeZeroSectionsFunctor`
@@ -88,3 +90,4 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_degreeZeroSectionsFunctor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

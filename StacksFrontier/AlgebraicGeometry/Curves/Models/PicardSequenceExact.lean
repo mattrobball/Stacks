@@ -243,10 +243,10 @@ private theorem exists_picardClass_eq_of_schemePullbackClass_basicOpen_eq_zero
     ∃ (D : S.X.IdealSheafData) (_ : Stacks.Divisors.IsEffectiveCartierDivisor D),
       (∀ y ∈ S.X.basicOpen (S.toRegularModelSituation.uniformizerGlobalSection S.π),
         y ∉ D.support) ∧ Stacks.Divisors.picardClass D = x := by
-  have : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
+  have : AlgebraicGeometry.IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
   have : IsLocallyNoetherian S.X := S.isLocallyNoetherian_X
   have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.X_to_R
-  have : IsNoetherian S.X := S.isNoetherian_X
+  have : AlgebraicGeometry.IsNoetherian S.X := S.isNoetherian_X
   have : QuasiSeparatedSpace S.X := NoetherianSpace.to_quasiSeparatedSpace
   set g := S.toRegularModelSituation.uniformizerGlobalSection S.π
   set U : S.X.Opens := S.X.basicOpen g
@@ -287,7 +287,7 @@ private theorem mem_range_componentPicardHom_of_schemePullbackClass_basicOpen_eq
       (S.X.basicOpen (S.toRegularModelSituation.uniformizerGlobalSection S.π)).ι x = 0) :
     x ∈ Set.range (componentPicardHom S S.toRegularModelSituation.specialFiberComponentIdeal) := by
   classical
-  have : IsNoetherian S.X := S.isNoetherian_X
+  have : AlgebraicGeometry.IsNoetherian S.X := S.isNoetherian_X
   obtain ⟨D, hDeff, hD, hclass⟩ :=
     exists_picardClass_eq_of_schemePullbackClass_basicOpen_eq_zero S x hU0
   obtain ⟨a, ha⟩ := AlgebraicGeometry.exists_finsupp_eq_prod_of_support_cover D hDeff
@@ -425,7 +425,7 @@ theorem exists_stalk_specialFiberComponentIdeal_eq_span
       AlgebraicGeometry.IdealSheafData.stalk
           (S.toRegularModelSituation.specialFiberComponentIdeal Z)
           (componentGenericPoint S Z) = Ideal.span {f} ∧ f ≠ 0 ∧ ¬ IsUnit f := by
-  have : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
+  have : AlgebraicGeometry.IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
   have hx : componentGenericPoint S Z ∈
       (S.toRegularModelSituation.specialFiberComponentIdeal Z).supportSet :=
     (mem_supportSet_specialFiberComponentIdeal_iff S Z Z).mpr rfl
@@ -479,7 +479,7 @@ generic point, where every other component contributes the unit ideal. -/
 theorem componentProduct_injective [Fintype (irreducibleComponents S.specialFiber)] :
     Function.Injective fun k : irreducibleComponents S.specialFiber → ℕ =>
       ∏ Z, S.toRegularModelSituation.specialFiberComponentIdeal Z ^ k Z := by
-  have : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
+  have : AlgebraicGeometry.IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
   intro k k' h
   funext Z
   obtain ⟨f, hstalk, hf0, hfu⟩ := exists_stalk_specialFiberComponentIdeal_eq_span S Z
@@ -547,7 +547,7 @@ private theorem exists_eq_specialFiberIdeal_pow_of_ideal_eq_span_chartHom
 /-- **An effective Cartier divisor on an integral scheme has nonzero ideal on every affine open
 containing the generic point.** -/
 private theorem ideal_ne_bot_of_isEffectiveCartierDivisor_of_genericPoint_mem {X : Scheme.{u}}
-    [IsIntegral X] (E : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor E]
+    [AlgebraicGeometry.IsIntegral X] (E : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor E]
     (V : X.affineOpens) (hV : genericPoint X ∈ V.val) : E.ideal V ≠ ⊥ := by
   intro hid
   refine AlgebraicGeometry.genericPoint_notMem_supportSet_of_isEffectiveCartierDivisor
@@ -562,7 +562,7 @@ special fibre.** -/
 private theorem exists_eq_specialFiberIdeal_pow_of_picardClass_eq_zero (E : S.X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor E] (hE : Stacks.Divisors.picardClass E = 0) :
     ∃ l : ℕ, E = S.specialFiberIdeal ^ l := by
-  have : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
+  have : AlgebraicGeometry.IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
   obtain ⟨ε⟩ := (Stacks.SheafOfModules.picardClass_eq_zero_iff S.X.presheaf
     (Stacks.RingedSpace.structureIsSheaf S.X.toRingedSpace) (Stacks.Divisors.invertibleSheaf' E)
     (Stacks.Divisors.isInvertible_invertibleSheaf_picard E)).mp hE
@@ -621,7 +621,7 @@ theorem exact_multiplicityHom_componentPicardHom
       ∏ Z, S.toRegularModelSituation.specialFiberComponentIdeal Z ^ m Z) :
     Function.Exact (multiplicityHom m)
       (componentPicardHom S S.toRegularModelSituation.specialFiberComponentIdeal) := by
-  have : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
+  have : AlgebraicGeometry.IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
   refine fun a => ⟨fun ha => ?_, ?_⟩
   · obtain ⟨n, hn⟩ := exists_nat_shift_nonneg S m (multiplicity_ne_zero S m hdec) a
     set k : irreducibleComponents S.specialFiber → ℕ :=

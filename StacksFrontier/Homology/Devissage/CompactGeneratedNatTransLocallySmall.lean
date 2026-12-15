@@ -14,10 +14,11 @@ Further declarations supplementing
 `StacksFrontier.Homology.Devissage.CompactGeneratedNatTransAllShifts`, kept in their own module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 namespace StacksDraft.CompactDevissage
 
@@ -58,18 +59,18 @@ every object of `D`.
 This is `StacksDraft.CompactDevissage.isIso_app_of_isCompactlyGenerated_of_forall_shift`
 transported along the triangulated equivalence of `D` with a model with `w`-small morphisms. -/
 theorem isIso_app_of_isCompactlyGenerated_of_forall_shift_of_locallySmall {ι : Type w}
-    (E : ι → D) (hEc : ∀ i, IsCompactObject.{w} (E i))
+    (E : ι → D) (hEc : ∀ i, CategoryTheory.IsCompactObject.{w} (E i))
     (hE : ∀ Y : D, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y)
     (hτ : ∀ i (n : ℤ), IsIso (τ.app ((E i)⟦n⟧))) (X : D) : IsIso (τ.app X) := by
   obtain ⟨D₀, _, _, _, _, _, _, e, _, _, _, _, _, _, -⟩ :=
-    exists_triangulatedEquivalence_of_locallySmall.{w} D
+    CategoryTheory.Pretriangulated.exists_triangulatedEquivalence_of_locallySmall.{w} D
   have : HasCoproducts.{w} D₀ := ⟨fun _ => Adjunction.hasColimitsOfShape_of_equivalence e.inverse⟩
   let E₀ : ι → D₀ := fun i => e.functor.obj (E i)
-  have hEc₀ : ∀ i, IsCompactObject.{w} (E₀ i) := fun i =>
-    (isCompactObject_iff_isCompactObject_obj e.functor (E i)).1 (hEc i)
+  have hEc₀ : ∀ i, CategoryTheory.IsCompactObject.{w} (E₀ i) := fun i =>
+    (CategoryTheory.isCompactObject_iff_isCompactObject_obj e.functor (E i)).1 (hEc i)
   have hE₀ : ∀ Y : D₀, ((ofObj E₀).shiftClosure ℤ).rightOrthogonal Y → IsZero Y := fun Y hY =>
     (Functor.map_isZero e.functor
-      (hE _ (rightOrthogonal_shiftClosure_ofObj_inverse e E Y hY))).of_iso (e.counitIso.app Y).symm
+      (hE _ (CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_inverse e E Y hY))).of_iso (e.counitIso.app Y).symm
   have hτ₀ : ∀ i (n : ℤ), IsIso ((Functor.whiskerLeft e.inverse τ).app ((E₀ i)⟦n⟧)) :=
     fun i n => (τ.isIso_app_iff_of_iso ((e.inverse.commShiftIso n).app (E₀ i) ≪≫
       (shiftFunctor D n).mapIso (e.unitIso.app (E i)).symm)).2 (hτ i n)
@@ -82,3 +83,4 @@ end LocallySmall
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

@@ -44,7 +44,7 @@ intersection itself.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 

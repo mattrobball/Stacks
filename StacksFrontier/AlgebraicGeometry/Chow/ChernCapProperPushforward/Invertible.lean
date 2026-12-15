@@ -136,8 +136,8 @@ theorem rationallyEquivalent_properPushforward_firstChernComponentCycleRule (x :
   classical
   set W := integralComponentAt x with hWdef
   set W' := integralComponentAt (p.base x) with hW'def
-  have hW : IsIntegral W.subscheme := isIntegral_integralComponentAt x
-  have hW' : IsIntegral W'.subscheme := isIntegral_integralComponentAt (p.base x)
+  have hW : AlgebraicGeometry.IsIntegral W.subscheme := isIntegral_integralComponentAt x
+  have hW' : AlgebraicGeometry.IsIntegral W'.subscheme := isIntegral_integralComponentAt (p.base x)
   have hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt) :=
     schemeDeltaDimension_integralComponentAt_of_eq C sX hx
   have _ : IsLocallyNoetherian W.subscheme :=
@@ -167,11 +167,11 @@ theorem rationallyEquivalent_properPushforward_firstChernComponentCycleRule (x :
   have hτ : τ ≠ 0 :=
     genericStalkPullback_ne_zero r (isTrivializedNear_of_isInvertible N) hσ
   set e := integralComponentModuleIso p L x with hedef
-  set t := stalkLinearMap ((Scheme.Modules.pullback r).obj N)
+  set t := Root.AlgebraicGeometry.stalkLinearMap ((Scheme.Modules.pullback r).obj N)
     ((Scheme.Modules.pullback W.subschemeι).obj ((Scheme.Modules.pullback p).obj L)) e.hom
     (genericPoint W.subscheme) τ with htdef
   have ht : t ≠ 0 := fun h =>
-    hτ ((bijective_stalkLinearMap _ _ e.hom (genericPoint W.subscheme)).1
+    hτ ((AlgebraicGeometry.bijective_stalkLinearMap _ _ e.hom (genericPoint W.subscheme)).1
       (h.trans (map_zero _).symm))
   have hstep1 : (QuotientAddGroup.mk
         (firstChernComponentCycleRule C sX k ((Scheme.Modules.pullback p).obj L) W hW hDim) :
@@ -212,7 +212,7 @@ theorem rationallyEquivalent_properPushforward_firstChernComponentCycleRule (x :
   · have hDim' : schemeDeltaDimension C (W'.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt) :=
       schemeDeltaDimension_integralComponentAt_of_eq C sY hy
     let _ : Algebra W'.subscheme.functionField W.subscheme.functionField :=
-      (dominantFunctionFieldMap r).toAlgebra
+      (AlgebraicGeometry.dominantFunctionFieldMap r).toAlgebra
     have hweight : pushforwardWeight C sX sY p x =
         (Module.finrank W'.subscheme.functionField W.subscheme.functionField : ℤ) :=
       pushforwardWeight_eq_finrank_functionField C sX sY p x (hx.trans hy.symm)

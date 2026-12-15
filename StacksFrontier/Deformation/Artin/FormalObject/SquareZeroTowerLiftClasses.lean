@@ -25,7 +25,8 @@ then the class pulled back from `A`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -35,7 +36,7 @@ open BasedSiteRing
 
 variable {R : ℕ → Type u} [∀ n, CommRing (R n)] (f : ∀ n, R (n + 1) →+* R n)
   (hf : ∀ n, Function.Surjective (f n)) (hsq : ∀ n, RingHom.ker (toBase f n) ^ 2 = ⊥)
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of (R 0)) ⟶ S} {hA : B.Contains (Spec (.of (R 0)))}
   (Λ : AugmentedSiteRing (R 0) B S hS toS hA) (β : ∀ n, Λ.ring →+* R n)
   (hβ : ∀ n, (f n).comp (β (n + 1)) = β n) (hβ0 : β 0 = Λ.aug)
@@ -182,15 +183,15 @@ theorem toHom_comp_eq_id {D E : BasedSiteRing (R 0) B S hS toS hA Λ}
     (h : g.comp f₁ = RingMap.id Λ D) : g.toHom ≫ f₁.toHom = 𝟙 _ := by
   rw [← RingMap.toHom_comp, h, toHom_id]
 
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
-  {hx : p.obj x = algebraOver (R 0) B S hS toS hA} {hp : p.IsFiberedInGroupoids}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
+  {hx : p.obj x = algebraOver (R 0) B S hS toS hA} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- Under (RS*), the lift classes of `x` over `D ×_A A[M]` are the pairs of lift classes over `D`
 and over `A[M]`. -/
 theorem pair_bijective_squareZero (hRS : SatisfiesRSStar B S hS p hp)
     (D : BasedSiteRing (R 0) B S hS toS hA Λ) (M : SiteModule (R 0) B) :
-    Function.Bijective (fun z : classes p x hx (prod D (squareZero Λ M)) =>
-      (map p x hx hp (fst D (squareZero Λ M)) z, map p x hx hp (snd D (squareZero Λ M)) z)) :=
+    Function.Bijective (fun z : classes p x hx (Artin.BasedSiteRing.prod D (squareZero Λ M)) =>
+      (Artin.BasedSiteRing.map p x hx hp (fst D (squareZero Λ M)) z, Artin.BasedSiteRing.map p x hx hp (snd D (squareZero Λ M)) z)) :=
   pair_bijective p x hx hp hRS D (squareZero Λ M) (fun a => ⟨TrivSqZeroExt.inl a, rfl⟩)
     (squareZeroProjection_ker_sq (R 0) M.obj)
 
@@ -199,8 +200,8 @@ include hf hsq in
 `Rₙ`. -/
 theorem pair_bijective_level (hRS : SatisfiesRSStar B S hS p hp) (n : ℕ) :
     Function.Bijective (fun z : classes p x hx (levelPair f Λ β hβ hβ0 hR n) =>
-      (map p x hx hp (fst (level f Λ β hβ hβ0 hR n) (level f Λ β hβ hβ0 hR n)) z,
-        map p x hx hp (snd (level f Λ β hβ hβ0 hR n) (level f Λ β hβ hβ0 hR n)) z)) :=
+      (Artin.BasedSiteRing.map p x hx hp (fst (level f Λ β hβ hβ0 hR n) (level f Λ β hβ hβ0 hR n)) z,
+        Artin.BasedSiteRing.map p x hx hp (snd (level f Λ β hβ hβ0 hR n) (level f Λ β hβ hβ0 hR n)) z)) :=
   pair_bijective p x hx hp hRS (level f Λ β hβ hβ0 hR n) (level f Λ β hβ hβ0 hR n)
     (toBase_surjective f hf n) (hsq n)
 
@@ -270,3 +271,4 @@ public theorem exists_classes_eq (hRS : SatisfiesRSStar B S hS p hp)
     η b hη hb (b 0) (map_augMap_eq f Λ β hβ hβ0 hR b hb)
 
 end Deformation.Artin.SquareZeroTower
+end Stacks

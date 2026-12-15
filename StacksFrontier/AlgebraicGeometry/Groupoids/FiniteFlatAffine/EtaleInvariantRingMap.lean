@@ -106,10 +106,11 @@ heartbeat budget.
 groupoid scheme, invariant ring, étale, strict henselization, ind-étale descent
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -374,7 +375,7 @@ theorem exists_isIdempotentElem_ker_tensorRetraction_of_section
         Algebra.TensorProduct.map (targetAlgHomOfHom F) (AlgHom.id (invariantRing G) C₁) e ∧
       ∀ y : bc'.groupoid.objects.left, y ∈ Set.range σ.base ↔
         (objectsTensorBaseRingIso F C₁ bc').hom e ∈
-          (bc'.groupoid.objects.left.carrierEquivPrimeSpectrum y).asIdeal := by
+          ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum bc'.groupoid.objects.left y)).asIdeal := by
   let := objectRingAlgebraOfHom F
   let := arrowRingAlgebraOfHom F
   have hA : IsAffine bc.groupoid.objects.left := inferInstance
@@ -384,7 +385,7 @@ theorem exists_isIdempotentElem_ker_tensorRetraction_of_section
   have key : ∃ ε : Γ(bc'.groupoid.objects.left, ⊤), IsIdempotentElem ε ∧
       RingHom.ker σ.appTop.hom = Ideal.span {ε} ∧
       ∀ y : bc'.groupoid.objects.left, y ∈ Set.range σ.base ↔
-        ε ∈ (bc'.groupoid.objects.left.carrierEquivPrimeSpectrum y).asIdeal :=
+        ε ∈ ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum bc'.groupoid.objects.left y)).asIdeal :=
     @exists_isIdempotentElem_ker_appTop_of_section
       bc.groupoid.objects.left bc'.groupoid.objects.left hA hA' (tensorMapObjects F bc bc') σ
       hEt hσ
@@ -424,7 +425,7 @@ theorem exists_section_of_isIdempotentElem_ker_tensorRetraction
       IsClosed (Set.range σ.base) ∧ IsInvariantSet bc'.groupoid (Set.range σ.base) ∧
       ∀ y : bc'.groupoid.objects.left, y ∈ Set.range σ.base ↔
         (objectsTensorBaseRingIso F C₁ bc').hom e ∈
-          (bc'.groupoid.objects.left.carrierEquivPrimeSpectrum y).asIdeal := by
+          ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum bc'.groupoid.objects.left y)).asIdeal := by
   let := objectRingAlgebraOfHom F
   let := arrowRingAlgebraOfHom F
   have hA : IsAffine bc.groupoid.objects.left := inferInstance
@@ -440,7 +441,7 @@ theorem exists_section_of_isIdempotentElem_ker_tensorRetraction
       IsClosed (Set.range σ.base) ∧
       ∀ y : bc'.groupoid.objects.left, y ∈ Set.range σ.base ↔
         RingHom.ker (retractionAppTop F bc bc' g hg).hom ≤
-          (bc'.groupoid.objects.left.carrierEquivPrimeSpectrum y).asIdeal :=
+          ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum bc'.groupoid.objects.left y)).asIdeal :=
     @exists_section_of_retraction_of_etale
       bc.groupoid.objects.left bc'.groupoid.objects.left hA hA' (tensorMapObjects F bc bc') hEt
       (retractionAppTop F bc bc' g hg).hom hτ
@@ -451,7 +452,7 @@ theorem exists_section_of_isIdempotentElem_ker_tensorRetraction
       (objectsBaseChangeIso bc) (tensorRetraction F g hg) hker
   have hmem' : ∀ y : bc'.groupoid.objects.left, y ∈ Set.range σ.base ↔
       (objectsTensorBaseRingIso F C₁ bc').hom e ∈
-        (bc'.groupoid.objects.left.carrierEquivPrimeSpectrum y).asIdeal := fun y =>
+        ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum bc'.groupoid.objects.left y)).asIdeal := fun y =>
     (hmem y).trans (le_iff_mem_of_eq_span_singleton hker')
   have hiv := isInvariantSet_zeroLocus_of_sourceMap_eq_targetMap bc'.groupoid
     ((objectsTensorBaseRingIso F C₁ bc').hom e)
@@ -650,8 +651,8 @@ theorem exists_map_of_algHom {C₂ : Type u} [CommRing C₂] [Algebra (invariant
 source. -/
 theorem mem_comap_iff {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) (x : X)
     (a : Γ(Y, ⊤)) :
-    a ∈ (Y.carrierEquivPrimeSpectrum (f.base x)).asIdeal ↔
-      f.appTop.hom a ∈ (X.carrierEquivPrimeSpectrum x).asIdeal := by
+    a ∈ ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum Y (f.base x))).asIdeal ↔
+      f.appTop.hom a ∈ ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum X x)).asIdeal := by
   rw [Scheme.carrierEquivPrimeSpectrum_naturality f x]
   exact Iff.rfl
 
@@ -719,3 +720,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

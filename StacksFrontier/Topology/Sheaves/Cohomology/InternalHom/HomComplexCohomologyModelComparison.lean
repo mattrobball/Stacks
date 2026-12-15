@@ -130,10 +130,10 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   monoidalPreadditiveSpace' monoidalClosedSpace' preservesColimitTensorRightSpace'
   preservesFiniteColimitsTensorRight' preservesFiniteColimitsTensorLeft'
 
-attribute [local instance] RingedSite.ringSheafSectionsCommRing
-  RingedSite.presheafOfModulesMonoidalCategory
-  RingedSite.curriedTensorPreservesZeroMorphisms
-  RingedSite.curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
+  AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms
+  AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
 
 variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
@@ -143,7 +143,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 below. `Stacks.SheafOfModules.endComplex` is its diagonal case. -/
 abbrev homComplex (K I : CochainComplex (StructureSheafModules Rc) ℤ) :
     CochainComplex (StructureSheafModules Rc) ℤ :=
-  (RingedSite.sheafHomComplex (ringedSite Rc) K I).obj
+  (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K I).obj
 
 /-! ### Two descents -/
 
@@ -248,8 +248,8 @@ variable (K I : CochainComplex (StructureSheafModules Rc) ℤ) (κ : K ⟶ I)
 term of `SheafHom^•(K, I)`. -/
 def ofHomSections : ((homComplex Rc K I).X 0).sections :=
   PresheafOfModules.sectionsMk
-    (fun U => RingedSite.ofHomSection (ringedSite Rc) κ U.unop)
-    (fun {_ _} f => RingedSite.ofHomSection_restrict (ringedSite Rc) κ f.unop)
+    (fun U => AlgebraicGeometry.RingedSite.ofHomSection (ringedSite Rc) κ U.unop)
+    (fun {_ _} f => AlgebraicGeometry.RingedSite.ofHomSection_restrict (ringedSite Rc) κ f.unop)
 
 /-- `κ`, as a morphism from the unit sheaf of modules into the degree-zero term of
 `SheafHom^•(K, I)`. -/
@@ -262,7 +262,7 @@ omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
 the section of `κ` over `U`. -/
 theorem ofHomMor_val_app_one (U : (Opens ↥X)ᵒᵖ) :
     (ofHomMor Rc K I κ).val.app U (1 : (structureSheaf Rc).obj.obj U) =
-      RingedSite.ofHomSection (ringedSite Rc) κ U.unop :=
+      AlgebraicGeometry.RingedSite.ofHomSection (ringedSite Rc) κ U.unop :=
   congrFun (congrArg Subtype.val
     (((homComplex Rc K I).X 0).unitHomEquiv.apply_symm_apply (ofHomSections Rc K I κ))) U
 
@@ -274,7 +274,7 @@ theorem ofHomMor_comp_d : ofHomMor Rc K I κ ≫ (homComplex Rc K I).d 0 1 = 0 :
   refine PresheafOfModules.sections_ext _ _ fun U => ?_
   change ((homComplex Rc K I).d 0 1).val.app U
     ((ofHomMor Rc K I κ).val.app U (1 : (structureSheaf Rc).obj.obj U)) = _
-  rw [ofHomMor_val_app_one, RingedSite.d_ofHomSection]
+  rw [ofHomMor_val_app_one, AlgebraicGeometry.RingedSite.d_ofHomSection]
   rfl
 
 /-- **The cocycle of `κ`**: `κ`, as a morphism from the unit sheaf into the degree-zero cycles of
@@ -287,7 +287,7 @@ followed by the inclusion of cycles, is the section of `κ` over `U`. -/
 theorem iCycles_ofHomCycle (U : (Opens ↥X)ᵒᵖ) :
     (((homComplex Rc K I).iCycles 0).val.app U)
         ((ofHomCycle Rc K I κ).val.app U (1 : (structureSheaf Rc).obj.obj U)) =
-      RingedSite.ofHomSection (ringedSite Rc) κ U.unop :=
+      AlgebraicGeometry.RingedSite.ofHomSection (ringedSite Rc) κ U.unop :=
   (congrArg (fun z => (_root_.SheafOfModules.Hom.val z).app U
       (1 : (structureSheaf Rc).obj.obj U))
     ((homComplex Rc K I).liftCycles_i (ofHomMor Rc K I κ) 1 (by simp)
@@ -310,11 +310,11 @@ theorem homologyClassOfHom_eval (U : (Opens ↥X)ᵒᵖ) :
 
 /-- **Precomposition with `κ`**, as a morphism `SheafHom^•(I, I) ⟶ SheafHom^•(K, I)`. -/
 abbrev sourceComparison : homComplex Rc I I ⟶ homComplex Rc K I :=
-  RingedSite.homMap (ringedSite Rc) κ (𝟙 I)
+  AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) κ (𝟙 I)
 
 /-- **Postcomposition with `κ`**, as a morphism `SheafHom^•(K, K) ⟶ SheafHom^•(K, I)`. -/
 abbrev targetComparison : homComplex Rc K K ⟶ homComplex Rc K I :=
-  RingedSite.homMap (ringedSite Rc) (𝟙 K) κ
+  AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 K) κ
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u}] in
@@ -325,12 +325,12 @@ morphisms the identity, which is the section-level form of
 theorem compositionSection_sourceComparison (U : Opens ↥X) (p q : ℤ)
     (β : ((homComplex Rc I I).X p).val.obj (op U))
     (γ : ((homComplex Rc I I).X q).val.obj (op U)) :
-    RingedSite.compositionSection (ringedSite Rc) U p q (p + q) rfl β
+    AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U p q (p + q) rfl β
         (((sourceComparison Rc K I κ).f q).val.app (op U) γ) =
       ((sourceComparison Rc K I κ).f (p + q)).val.app (op U)
-        (RingedSite.compositionSection (ringedSite Rc) U p q (p + q) rfl β γ) := by
-  have h := RingedSite.compositionSection_homMap (ringedSite Rc) κ (𝟙 I) (𝟙 I) U p q β γ
-  rw [RingedSite.homMap_id] at h
+        (AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U p q (p + q) rfl β γ) := by
+  have h := AlgebraicGeometry.RingedSite.compositionSection_homMap (ringedSite Rc) κ (𝟙 I) (𝟙 I) U p q β γ
+  rw [AlgebraicGeometry.RingedSite.homMap_id] at h
   simpa using h
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
@@ -342,12 +342,12 @@ morphisms the identity, which is the section-level form of
 theorem compositionSection_targetComparison (U : Opens ↥X) (p q : ℤ)
     (β : ((homComplex Rc K K).X p).val.obj (op U))
     (γ : ((homComplex Rc K K).X q).val.obj (op U)) :
-    RingedSite.compositionSection (ringedSite Rc) U p q (p + q) rfl
+    AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U p q (p + q) rfl
         (((targetComparison Rc K I κ).f p).val.app (op U) β) γ =
       ((targetComparison Rc K I κ).f (p + q)).val.app (op U)
-        (RingedSite.compositionSection (ringedSite Rc) U p q (p + q) rfl β γ) := by
-  have h := RingedSite.compositionSection_homMap (ringedSite Rc) (𝟙 K) (𝟙 K) κ U p q β γ
-  rw [RingedSite.homMap_id] at h
+        (AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U p q (p + q) rfl β γ) := by
+  have h := AlgebraicGeometry.RingedSite.compositionSection_homMap (ringedSite Rc) (𝟙 K) (𝟙 K) κ U p q β γ
+  rw [AlgebraicGeometry.RingedSite.homMap_id] at h
   simpa using h
 
 /-! ### Multiplicativity -/
@@ -445,7 +445,7 @@ theorem homologyMap_sourceComparison_homologyOne (V : (Opens ↥X)ᵒᵖ) :
   rw [homologyOne_eval, homologyMap_homologyπ_app, homologyClassOfHom_eval]
   refine homologyπ_app_congr Rc _ _ _ _ _ ?_
   rw [iCycles_cyclesMap_app, iCycles_oneCycle, iCycles_ofHomCycle]
-  exact RingedSite.homMap_idSection_precomp (ringedSite Rc) κ V.unop
+  exact AlgebraicGeometry.RingedSite.homMap_idSection_precomp (ringedSite Rc) κ V.unop
 
 /-- **Postcomposition with `κ` sends the unit to the class of `κ`.** -/
 theorem homologyMap_targetComparison_homologyOne (V : (Opens ↥X)ᵒᵖ) :
@@ -454,7 +454,7 @@ theorem homologyMap_targetComparison_homologyOne (V : (Opens ↥X)ᵒᵖ) :
   rw [homologyOne_eval, homologyMap_homologyπ_app, homologyClassOfHom_eval]
   refine homologyπ_app_congr Rc _ _ _ _ _ ?_
   rw [iCycles_cyclesMap_app, iCycles_oneCycle, iCycles_ofHomCycle]
-  exact RingedSite.homMap_idSection_postcomp (ringedSite Rc) κ V.unop
+  exact AlgebraicGeometry.RingedSite.homMap_idSection_postcomp (ringedSite Rc) κ V.unop
 
 /-! ### Each comparison map is multiplication by the class of `κ` -/
 
@@ -462,7 +462,7 @@ theorem homologyMap_targetComparison_homologyOne (V : (Opens ↥X)ᵒᵖ) :
 cocycles. -/
 theorem homologyMul_homologyClassOfHom_of_cycles (i : ℤ) (W : Opens ↥X)
     (m : ((homComplex Rc I I).cycles i).val.obj (op W)) :
-    _root_.SheafOfModules.castHom
+    castHom
         (fun d => (homComplex Rc K I).homology d) (add_zero i) (op W)
         ((homologyMul Rc K I I i 0).app (op W)
           (((homComplex Rc I I).homologyπ i).val.app (op W) m)
@@ -476,13 +476,13 @@ theorem homologyMul_homologyClassOfHom_of_cycles (i : ℤ) (W : Opens ↥X)
   rw [castHom_iCycles, iCycles_cycleComposition_pureSection, iCycles_ofHomCycle,
     castHom_compositionSection Rc K I I i 0 (i + 0) i rfl (add_zero i) (add_zero i) W,
     iCycles_cyclesMap_app]
-  exact RingedSite.compositionSection_ofHomSection (ringedSite Rc) κ I W i _
+  exact AlgebraicGeometry.RingedSite.compositionSection_ofHomSection (ringedSite Rc) κ I W i _
 
 /-- **Left multiplication by the class of `κ` is postcomposition with `κ`**, on a class of
 cocycles. -/
 theorem homologyClassOfHom_homologyMul_of_cycles (j : ℤ) (W : Opens ↥X)
     (m : ((homComplex Rc K K).cycles j).val.obj (op W)) :
-    _root_.SheafOfModules.castHom
+    castHom
         (fun d => (homComplex Rc K I).homology d) (zero_add j) (op W)
         ((homologyMul Rc K K I 0 j).app (op W)
           ((homologyClassOfHom Rc K I κ).val (op W))
@@ -496,14 +496,14 @@ theorem homologyClassOfHom_homologyMul_of_cycles (j : ℤ) (W : Opens ↥X)
   rw [castHom_iCycles, iCycles_cycleComposition_pureSection, iCycles_ofHomCycle,
     castHom_compositionSection Rc K K I 0 j (0 + j) j rfl (zero_add j) (zero_add j) W,
     iCycles_cyclesMap_app]
-  exact RingedSite.ofHomSection_compositionSection (ringedSite Rc) κ K W j _
+  exact AlgebraicGeometry.RingedSite.ofHomSection_compositionSection (ringedSite Rc) κ K W j _
 
 /-- **Right multiplication by the class of `κ` is precomposition with `κ`.** Together with
 `homologyMap_sourceComparison_homologyMul` this is what makes the comparison of the two models
 multiplicative and not merely a map of modules. -/
 theorem homologyMul_homologyClassOfHom (i : ℤ) (V : (Opens ↥X)ᵒᵖ)
     (x : ((homComplex Rc I I).homology i).val.obj V) :
-    _root_.SheafOfModules.castHom
+    castHom
         (fun d => (homComplex Rc K I).homology d) (add_zero i) V
         ((homologyMul Rc K I I i 0).app V x ((homologyClassOfHom Rc K I κ).val V)) =
       (HomologicalComplex.homologyMap (sourceComparison Rc K I κ) i).val.app V x := by
@@ -511,7 +511,7 @@ theorem homologyMul_homologyClassOfHom (i : ℤ) (V : (Opens ↥X)ᵒᵖ)
     (((homComplex Rc K I).homology i).isSheaf.isSeparated) i x _ _ ?_
   intro W f m hm
   refine (castHom_map Rc (fun d => (homComplex Rc K I).homology d) (add_zero i) f _).trans
-    ((congrArg (fun w => _root_.SheafOfModules.castHom
+    ((congrArg (fun w => castHom
         (fun d => (homComplex Rc K I).homology d) (add_zero i) W w)
       ((homologyMul Rc K I I i 0).naturality f x
         ((homologyClassOfHom Rc K I κ).val V))).trans ?_)
@@ -524,7 +524,7 @@ theorem homologyMul_homologyClassOfHom (i : ℤ) (V : (Opens ↥X)ᵒᵖ)
 multiplicative and not merely a map of modules. -/
 theorem homologyClassOfHom_homologyMul (j : ℤ) (V : (Opens ↥X)ᵒᵖ)
     (y : ((homComplex Rc K K).homology j).val.obj V) :
-    _root_.SheafOfModules.castHom
+    castHom
         (fun d => (homComplex Rc K I).homology d) (zero_add j) V
         ((homologyMul Rc K K I 0 j).app V ((homologyClassOfHom Rc K I κ).val V) y) =
       (HomologicalComplex.homologyMap (targetComparison Rc K I κ) j).val.app V y := by
@@ -532,7 +532,7 @@ theorem homologyClassOfHom_homologyMul (j : ℤ) (V : (Opens ↥X)ᵒᵖ)
     (((homComplex Rc K I).homology j).isSheaf.isSeparated) j y _ _ ?_
   intro W f m hm
   refine (castHom_map Rc (fun d => (homComplex Rc K I).homology d) (zero_add j) f _).trans
-    ((congrArg (fun w => _root_.SheafOfModules.castHom
+    ((congrArg (fun w => castHom
         (fun d => (homComplex Rc K I).homology d) (zero_add j) W w)
       ((homologyMul Rc K K I 0 j).naturality f
         ((homologyClassOfHom Rc K I κ).val V) y)).trans ?_)
@@ -549,7 +549,7 @@ complexes, and the contravariant variable is `κ`. Only K-injectivity of `I` is 
 arbitrary. -/
 theorem quasiIso_sourceComparison [QuasiIso κ] [I.IsKInjective] :
     QuasiIso (sourceComparison Rc K I κ) :=
-  RingedSite.homMap_quasiIso (ringedSite Rc) (𝟙 I) κ
+  AlgebraicGeometry.RingedSite.homMap_quasiIso (ringedSite Rc) (𝟙 I) κ
 
 /-- **Postcomposition with a quasi-isomorphism is a quasi-isomorphism when the source is
 strictly perfect.** This is Stacks 08JH,
@@ -559,9 +559,9 @@ free `O_X`-module, carries a quasi-isomorphism of targets to a quasi-isomorphism
 asked of `I`. -/
 theorem quasiIso_targetComparison [QuasiIso κ]
     (hbdd : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
-    (hterm : ∀ i, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i)) :
+    (hterm : ∀ i, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i)) :
     QuasiIso (targetComparison Rc K I κ) :=
-  RingedSite.homMap_quasiIso_of_isFiniteFreeSummand (ringedSite Rc) κ K hbdd hterm
+  AlgebraicGeometry.RingedSite.homMap_quasiIso_of_isFiniteFreeSummand (ringedSite Rc) κ K hbdd hterm
 
 /-- **Both comparison maps are isomorphisms on cohomology sheaves in every degree**, for a
 quasi-isomorphism `κ : K ⟶ I` from a strictly perfect complex into a K-injective one. Together
@@ -571,7 +571,7 @@ independence of the composition product: each side acts on `H^*(SheafHom^•(K, 
 isomorphism, unitally and multiplicatively. -/
 theorem isIso_homologyMap_comparison [QuasiIso κ] [I.IsKInjective]
     (hbdd : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
-    (hterm : ∀ i, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i)) (n : ℤ) :
+    (hterm : ∀ i, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (K.X i)) (n : ℤ) :
     IsIso (HomologicalComplex.homologyMap (sourceComparison Rc K I κ) n) ∧
       IsIso (HomologicalComplex.homologyMap (targetComparison Rc K I κ) n) := by
   have := quasiIso_sourceComparison Rc K I κ

@@ -17,13 +17,15 @@ coordinate ring integral over `k`. So the inertia at a place of a curve over `k`
 geometric fundamental group, as used in [Tag 03VH](https://stacks.math.columbia.edu/tag/03VH).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Inertia fixes the constants**: an element of the inertia group of a maximal ideal `P` of
 the integral closure of `A` in `L` fixes every element of `L` integral over a finite field. -/
@@ -79,45 +81,45 @@ theorem inertia_apply_eq_of_isIntegral {k K L A : Type*} [Field k] [Finite k] [F
 `k`-scheme.** -/
 theorem spec_comp_eq_of_forall_isIntegral {k K L : Type u} [Field k] [Field K] [Field L]
     [Algebra k K] [Algebra K L] [Algebra k L] [IsScalarTower k K L] (σ : Gal(L/K))
-    (hσ : ∀ z : L, _root_.IsIntegral k z → σ z = z) (Y : FiniteEtaleOver (Spec (.of k)))
-    (g : Spec (.of L) ⟶ Y.left)
-    (hg : g ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-    Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = g := by
-  have : IsFinite Y.hom := Y.prop.1
-  have : IsAffine ((Functor.fromPUnit (Spec (.of k))).obj Y.right) :=
-    inferInstanceAs (IsAffine (Spec (.of k)))
-  have : IsAffine Y.left := isAffine_of_isAffineHom Y.hom
+    (hσ : ∀ z : L, _root_.IsIntegral k z → σ z = z) (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k)))
+    (g : AlgebraicGeometry.Spec (.of L) ⟶ Y.left)
+    (hg : g ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = g := by
+  have : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have : AlgebraicGeometry.IsAffine ((Functor.fromPUnit (AlgebraicGeometry.Spec (.of k))).obj Y.right) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k)))
+  have : AlgebraicGeometry.IsAffine Y.left := AlgebraicGeometry.isAffine_of_isAffineHom Y.hom
   have hfin : (Y.hom.appTop).hom.Finite := by
-    have heq : Spec.map Y.hom.appTop = Y.left.isoSpec.inv ≫ Y.hom ≫
-        ((Functor.fromPUnit (Spec (.of k))).obj Y.right).isoSpec.hom := by
-      rw [← Scheme.isoSpec_hom_naturality, Iso.inv_hom_id_assoc]
-    rw [← IsFinite.SpecMap_iff, heq]
+    have heq : AlgebraicGeometry.Spec.map Y.hom.appTop = Y.left.isoSpec.inv ≫ Y.hom ≫
+        ((Functor.fromPUnit (AlgebraicGeometry.Spec (.of k))).obj Y.right).isoSpec.hom := by
+      rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality, Iso.inv_hom_id_assoc]
+    rw [← AlgebraicGeometry.IsFinite.SpecMap_iff, heq]
     infer_instance
-  let ψ : CommRingCat.of k ⟶ Γ(Y.left, ⊤) := (Scheme.ΓSpecIso (.of k)).inv ≫ Y.hom.appTop
+  let ψ : CommRingCat.of k ⟶ Γ(Y.left, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ Y.hom.appTop
   have hψ : ψ.hom.Finite := by
-    change (Y.hom.appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom).Finite
+    change (Y.hom.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom).Finite
     exact hfin.comp (RingHom.Finite.of_surjective _
-      (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.surjective)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.surjective)
   -- the composite `k → Γ(Y) → Γ(Spec L) ≅ L` is the structure map
-  let θ : Γ(Y.left, ⊤) ⟶ CommRingCat.of L := g.appTop ≫ (Scheme.ΓSpecIso (.of L)).hom
-  have h1 : Y.hom.appTop ≫ g.appTop = (Spec.map (CommRingCat.ofHom (algebraMap k K) ≫
+  let θ : Γ(Y.left, ⊤) ⟶ CommRingCat.of L := g.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom
+  have h1 : Y.hom.appTop ≫ g.appTop = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K) ≫
       CommRingCat.ofHom (algebraMap K L))).appTop := by
-    rw [Spec.map_comp, ← hg, Scheme.Hom.comp_appTop]
+    rw [AlgebraicGeometry.Spec.map_comp, ← hg, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   have hθ : ψ ≫ θ = CommRingCat.ofHom (algebraMap k L) := by
-    change (Scheme.ΓSpecIso (.of k)).inv ≫ Y.hom.appTop ≫ g.appTop ≫
-      (Scheme.ΓSpecIso (.of L)).hom = _
-    rw [← Category.assoc Y.hom.appTop g.appTop, h1, Scheme.ΓSpecIso_naturality,
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ Y.hom.appTop ≫ g.appTop ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom = _
+    rw [← Category.assoc Y.hom.appTop g.appTop, h1, AlgebraicGeometry.Scheme.ΓSpecIso_naturality,
       Iso.inv_hom_id_assoc]
     ext c
     exact (IsScalarTower.algebraMap_apply k K L c).symm
-  apply ext_of_isAffine
-  rw [Scheme.Hom.comp_appTop]
+  apply AlgebraicGeometry.ext_of_isAffine
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   ext b
-  apply (Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv.injective
-  change ((Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)).appTop ≫
-    (Scheme.ΓSpecIso (.of L)).hom).hom (g.appTop.hom b) = θ.hom b
-  rw [Scheme.ΓSpecIso_naturality]
+  apply (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv.injective
+  change ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)).appTop ≫
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom (g.appTop.hom b) = θ.hom b
+  rw [AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
   change σ (θ.hom b) = θ.hom b
   apply hσ
   obtain ⟨q, hq, hq0⟩ := hψ.to_isIntegral b
@@ -131,3 +133,4 @@ theorem spec_comp_eq_of_forall_isIntegral {k K L : Type u} [Field k] [Field K] [
 end AlgebraicGeometry
 
 end
+end Stacks

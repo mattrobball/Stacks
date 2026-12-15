@@ -38,27 +38,29 @@ the restriction functor is exact.
 * [Stacks Project, Tag 089P](https://stacks.math.columbia.edu/tag/089P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-! ### The chart as a Noetherian algebraic space -/
 
 /-- **An affine étale chart of an algebraic space is quasi-compact.** -/
-theorem isQuasiCompactSpace_chartSpace_of_isAffine (hU : IsAffine (chartScheme U)) :
+theorem isQuasiCompactSpace_chartSpace_of_isAffine (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     IsQuasiCompactSpace B S hS (chartSpace B S hS X U).obj :=
   isQuasiCompactSpace_yoneda_of_isAffine B S hS ((SmallEtale.toOver B S hS X.obj).obj U) hU
 
 /-- **An affine étale chart of an algebraic space is absolutely quasi-separated.** -/
 theorem isAbsolutelyQuasiSeparated_chartSpace_of_isAffine
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hU : IsAffine (chartScheme U)) :
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     IsAbsolutelyQuasiSeparated B S hS hZ (chartSpace B S hS X U).obj :=
   isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS (chartSpace B S hS X U).obj hZ
     ⟨(SmallEtale.toOver B S hS X.obj).obj U,
@@ -69,17 +71,17 @@ theorem isAbsolutelyQuasiSeparated_chartSpace_of_isAffine
 /-- **An étale chart of a locally Noetherian algebraic space is locally Noetherian**, with no
 affineness hypothesis. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_chartSpace
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :
     HasEtaleLocalProperty B S hS (chartSpace B S hS X U).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
   isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (chartSpace B S hS X U).property X.property
     (chartToSpace B S hS X U).hom
     (isLocallyOfFiniteType_of_isEtale' B S hS _ (isEtale_chartToSpace B S hS X U)) hLN
 
 /-- **An affine étale chart of a Noetherian algebraic space is a Noetherian algebraic space**, in
 the sense of Stacks 03EA. -/
-theorem isNoetherian_chartSpace_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hN : IsNoetherian B S hS hZ X.obj) (hU : IsAffine (chartScheme U)) :
+theorem isNoetherian_chartSpace_of_isAffine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (hN : IsNoetherian B S hS hZ X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     IsNoetherian B S hS hZ (chartSpace B S hS X U).obj :=
   ⟨isQuasiCompactSpace_chartSpace_of_isAffine B S hS X U hU,
     isAbsolutelyQuasiSeparated_chartSpace_of_isAffine B S hS X U hZ hU,
@@ -94,9 +96,9 @@ variable
     (𝓘' : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
         (chartSpace B S hS X U).obj (chartSpace B S hS X U).property).O))).Submodule)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ X.obj)
-    (hU : IsAffine (chartScheme U))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (hIcart' : IsCartesianOnAffineCharts 𝓘'.toSheafOfModules)
     (hw : IdealPowerMultipleCompatible B S hS
@@ -131,3 +133,4 @@ theorem preservesFiniteLimits_coherentAdicRestrictToChart :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

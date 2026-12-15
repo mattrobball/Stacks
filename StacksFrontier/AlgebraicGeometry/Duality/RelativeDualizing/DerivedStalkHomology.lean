@@ -139,7 +139,7 @@ theorem stalk_homology_of_isDualizingComplex {K : DerivedCategory X.Modules}
     (∀ i < -m, Subsingleton
       ((modulesStalkFunctor x).obj ((DerivedCategory.homologyFunctor X.Modules i).obj K))) ∧
     ∃ L : DerivedCategory (ModuleCat.{u} (X.presheaf.stalk x)),
-      _root_.Dualizing.IsNormalizedDualizingComplex.{u, u} L ∧
+      Dualizing.IsNormalizedDualizingComplex.{u, u} L ∧
         Nonempty ((modulesStalkFunctor x).obj
             ((DerivedCategory.homologyFunctor X.Modules (-m)).obj K) ≅
           (DerivedCategory.homologyFunctor (ModuleCat.{u} (X.presheaf.stalk x)) (-(d : ℤ))).obj
@@ -158,7 +158,7 @@ theorem stalk_homology_of_isDualizingComplex {K : DerivedCategory X.Modules}
       (-a) j i h).app _
   refine ⟨fun i hi => ?_, L, hL, ⟨stalkHomologyIso x E e (-m) ≪≫
     (hshift (-m) (-(d : ℤ)) (by omega)).symm⟩⟩
-  have hzero := _root_.Dualizing.isZero_homology_of_lt_neg_ringKrullDim L hL d hd (a + i)
+  have hzero := Dualizing.isZero_homology_of_lt_neg_ringKrullDim L hL d hd (a + i)
     (by omega)
   exact ModuleCat.isZero_iff_subsingleton.mp
     ((hzero.of_iso (hshift i (a + i) (by omega)).symm).of_iso (stalkHomologyIso x E e i))

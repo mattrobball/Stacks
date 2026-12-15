@@ -74,64 +74,66 @@ ill-typed motive, while `revert x hx` followed by the rewrite does not.
 * [Stacks Project, Tag 0AX8](https://stacks.math.columbia.edu/tag/0AX8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A chain of two proper specializations into `x₂` forces the local ring at `x₂` to have
 dimension at least two: its dimension is the coheight of `x₂` in the specialization order. -/
-private theorem two_le_ringKrullDim_stalk_of_specializes_of_specializes {X : Scheme.{u}}
+private theorem two_le_ringKrullDim_stalk_of_specializes_of_specializes {X : AlgebraicGeometry.Scheme.{u}}
     {x₀ x₁ x₂ : X} (h₀₁ : x₀ ⤳ x₁) (h₁₂ : x₁ ⤳ x₂) (hne₀₁ : x₀ ≠ x₁) (hne₁₂ : x₁ ≠ x₂) :
     2 ≤ ringKrullDim (X.presheaf.stalk x₂) := by
   have hlt : ∀ {a b : X}, a ⤳ b → a ≠ b → b < a := fun h hne =>
-    lt_of_le_not_ge (Scheme.le_iff_specializes.mpr h)
-      fun h' => hne (h.antisymm (Scheme.le_iff_specializes.mp h')).eq
+    lt_of_le_not_ge (AlgebraicGeometry.Scheme.le_iff_specializes.mpr h)
+      fun h' => hne (h.antisymm (AlgebraicGeometry.Scheme.le_iff_specializes.mp h')).eq
   have hco : (2 : ℕ∞) ≤ Order.coheight x₂ :=
     calc (2 : ℕ∞) = 0 + 1 + 1 := by norm_num
       _ ≤ Order.coheight x₀ + 1 + 1 := by gcongr; exact bot_le
       _ ≤ Order.coheight x₁ + 1 := by gcongr; exact Order.coheight_add_one_le (hlt h₀₁ hne₀₁)
       _ ≤ Order.coheight x₂ := Order.coheight_add_one_le (hlt h₁₂ hne₁₂)
-  rw [ringKrullDim_stalk_eq_coheight]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
   simpa using WithBot.coe_le_coe.mpr hco
 
 /-- An isomorphism of schemes preserves the dimension of the local rings. -/
-theorem ringKrullDim_stalk_eq_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (x : X) :
+theorem ringKrullDim_stalk_eq_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] (x : X) :
     ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (f x)) := by
-  have : IsIso (f.stalkMap x) := ((isIso_iff_isIso_stalkMap f).mp ‹_›).2 x
+  have : IsIso (f.stalkMap x) := ((AlgebraicGeometry.isIso_iff_isIso_stalkMap f).mp ‹_›).2 x
   exact (ringKrullDim_eq_of_ringEquiv (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv).symm
 
 /-- The generic point of the spectrum of a two-dimensional local domain is not its closed
 point. -/
 theorem genericPoint_ne_closedPoint_of_ringKrullDim_eq_two (A : Type u) [CommRing A]
     [IsLocalRing A] [IsDomain A] (hdim : ringKrullDim A = 2) :
-    genericPoint (Spec (.of A)) ≠ IsLocalRing.closedPoint A := by
+    genericPoint (AlgebraicGeometry.Spec (.of A)) ≠ IsLocalRing.closedPoint A := by
   intro h
   refine maximalIdeal_ne_bot_of_dimension_two A hdim ?_
   have hbot : (IsLocalRing.closedPoint A : PrimeSpectrum A) = (⊥ : PrimeSpectrum A) := by
     rw [← h]
-    exact genericPoint_eq_bot_of_affine (.of A)
+    exact AlgebraicGeometry.genericPoint_eq_bot_of_affine (.of A)
   simpa [IsLocalRing.closedPoint] using congrArg PrimeSpectrum.asIdeal hbot
 
 /-- A point of the spectrum of a local ring which is closed is the closed point. -/
 theorem eq_closedPoint_of_isClosed_singleton {A : Type u} [CommRing A] [IsLocalRing A]
-    {y : Spec (.of A)} (hy : IsClosed {y}) : y = IsLocalRing.closedPoint A :=
+    {y : AlgebraicGeometry.Spec (.of A)} (hy : IsClosed {y}) : y = IsLocalRing.closedPoint A :=
   (Set.mem_singleton_iff.mp ((IsLocalRing.specializes_closedPoint y).mem_closed hy rfl)).symm
 
 /-- A modification of the spectrum of a Noetherian normal local domain whose fibre over the
 closed point has a one-point irreducible component is an isomorphism. -/
 theorem IsModification.isIso_of_singleton_mem_irreducibleComponents_fiber {A : Type u}
-    [CommRing A] [IsLocalRing A] [IsNormalDomain A] [IsNoetherianRing A] {X : Scheme.{u}}
-    {f : X ⟶ Spec (.of A)} (hf : IsModification f) (p : f.fiber (IsLocalRing.closedPoint A))
+    [CommRing A] [IsLocalRing A] [IsNormalDomain A] [IsNoetherianRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of A)} (hf : IsModification f) (p : f.fiber (IsLocalRing.closedPoint A))
     (hp : ({p} : Set (f.fiber (IsLocalRing.closedPoint A))) ∈
       irreducibleComponents (f.fiber (IsLocalRing.closedPoint A))) :
     IsIso f := by
-  have : IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsProper f := hf.isProper
   have := finite_irreducibleComponents_fiber_closedPoint A f
   exact hf.isIso_of_isOpen_singleton_fiber p
     (Stacks.Topology.Irreducible.isOpen_singleton_of_mem_irreducibleComponents
@@ -150,20 +152,20 @@ theorem ringKrullDim_stalk_blowUp_residuePoint_le_two (A : Type u) [CommRing A] 
     [IsDomain A] [IsNoetherianRing A] (hdim : ringKrullDim A = 2)
     (x : blowUp (residuePoint A).ker) :
     ringKrullDim ((blowUp (residuePoint A).ker).presheaf.stalk x) ≤ 2 := by
-  let I : (Spec (.of A)).IdealSheafData := (residuePoint A).ker
-  let f : blowUp I ⟶ Spec (.of A) := blowUpToBase I
+  let I : (AlgebraicGeometry.Spec (.of A)).IdealSheafData := (residuePoint A).ker
+  let f : blowUp I ⟶ AlgebraicGeometry.Spec (.of A) := blowUpToBase I
   have hIne : I ≠ ⊥ := ker_residuePoint_ne_bot A hdim
-  have : IsIntegral (blowUp I) := isIntegral_blowUp I hIne
-  have : LocallyOfFiniteType f := (isProper_blowUpToBase I).toLocallyOfFiniteType
+  have : AlgebraicGeometry.IsIntegral (blowUp I) := isIntegral_blowUp I hIne
+  have : AlgebraicGeometry.LocallyOfFiniteType f := (isProper_blowUpToBase I).toLocallyOfFiniteType
   have hformula := ringKrullDim_stalk_add_residueFieldTranscendenceDegree_le f x
   rw [genericResidueFieldTranscendenceDegreeAt_eq_zero f
     (isBirational_blowUpToBase I hIne) x] at hformula
-  have hbase : ringKrullDim ((Spec (.of A)).presheaf.stalk (f x)) ≤ 2 := by
+  have hbase : ringKrullDim ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) ≤ 2 := by
     let q : PrimeSpectrum A := f x
-    have hdimSpec : ringKrullDim ((Spec (.of A)).presheaf.stalk (f x)) =
+    have hdimSpec : ringKrullDim ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) =
         (q.asIdeal.height : WithBot ℕ∞) := by
       rw [ringKrullDim_eq_of_ringEquiv
-          (Spec.stalkIso (.of A) (f x)).commRingCatIsoToRingEquiv,
+          (AlgebraicGeometry.Spec.stalkIso (.of A) (f x)).commRingCatIsoToRingEquiv,
         IsLocalization.AtPrime.ringKrullDim_eq_height q.asIdeal]
     rw [hdimSpec]
     calc ((q.asIdeal.height : ℕ∞) : WithBot ℕ∞) ≤ ringKrullDim A := by
@@ -174,7 +176,7 @@ theorem ringKrullDim_stalk_blowUp_residuePoint_le_two (A : Type u) [CommRing A] 
       ≤ ringKrullDim ((blowUp I).presheaf.stalk x) +
           (residueFieldTranscendenceDegree f x : WithBot ℕ∞) :=
         le_add_of_nonneg_right (WithBot.coe_le_coe.mpr zero_le)
-    _ ≤ ringKrullDim ((Spec (.of A)).presheaf.stalk (f x)) := by simpa using hformula
+    _ ≤ ringKrullDim ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) := by simpa using hformula
     _ ≤ 2 := hbase
 
 /-- **The local ring at a closed point of the blowup of the spectrum of a two-dimensional
@@ -188,22 +190,22 @@ that component is the single point `x`, then `x` is isolated in the fibre and Za
 theorem makes the blowup morphism an isomorphism, so that the stalk at `x` is `A`. -/
 theorem ringKrullDim_stalk_blowUp_maximalIdeal_eq_two_of_isClosed (A : Type u) [CommRing A]
     [IsLocalRing A] [IsNormalDomain A] [IsNoetherianRing A] (hdim : ringKrullDim A = 2)
-    (x : blowUp (Scheme.IdealSheafData.ofIdealTop
-      (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A))))
-    (hx : IsClosed ({x} : Set (blowUp (Scheme.IdealSheafData.ofIdealTop
-      (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A)))))) :
-    ringKrullDim ((blowUp (Scheme.IdealSheafData.ofIdealTop
-      (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom
+    (x : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A))))
+    (hx : IsClosed ({x} : Set (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A)))))) :
+    ringKrullDim ((blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom
         (IsLocalRing.maximalIdeal A)))).presheaf.stalk x) = 2 := by
   classical
-  let I : (Spec (.of A)).IdealSheafData := Scheme.IdealSheafData.ofIdealTop
-    (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A))
-  let f : blowUp I ⟶ Spec (.of A) := blowUpToBase I
+  let I : (AlgebraicGeometry.Spec (.of A)).IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+    (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (IsLocalRing.maximalIdeal A))
+  let f : blowUp I ⟶ AlgebraicGeometry.Spec (.of A) := blowUpToBase I
   have hmod : IsModification f := isModification_blowUpToBase_maximalIdeal A hdim
-  have : IsIntegral (blowUp I) := isIntegral_blowUp_maximalIdeal A hdim
-  have : IsProper f := hmod.isProper
-  have : LocallyOfFiniteType f := ‹IsProper f›.toLocallyOfFiniteType
-  have : IsLocallyNoetherian (blowUp I) := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsIntegral (blowUp I) := isIntegral_blowUp_maximalIdeal A hdim
+  have : AlgebraicGeometry.IsProper f := hmod.isProper
+  have : AlgebraicGeometry.LocallyOfFiniteType f := ‹AlgebraicGeometry.IsProper f›.toLocallyOfFiniteType
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUp I) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hle := ringKrullDim_stalk_blowUp_residuePoint_le_two A hdim
   rw [ker_residuePoint_eq_ofIdealTop_map A] at hle
   refine le_antisymm (hle x) ?_
@@ -241,7 +243,7 @@ theorem ringKrullDim_stalk_blowUp_maximalIdeal_eq_two_of_isClosed (A : Type u) [
         ι hCmem.1.genericPoint := fun he =>
       genericPoint_ne_closedPoint_of_ringKrullDim_eq_two A hdim <| by
         rw [← IsBirational.genericPoint_eq f hmod.isBirational, he]
-        exact f.apply_fiberι (IsLocalRing.closedPoint A) hCmem.1.genericPoint
+        exact (AlgebraicGeometry.Scheme.Hom.apply_fiberι f (IsLocalRing.closedPoint A) hCmem.1.genericPoint)
     exact two_le_ringKrullDim_stalk_of_specializes_of_specializes (genericPoint_specializes _)
       hmid htopne hmidne
 
@@ -250,3 +252,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

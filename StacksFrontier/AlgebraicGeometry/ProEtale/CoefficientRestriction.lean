@@ -39,31 +39,33 @@ left exact, and being a left adjoint it is right exact. This is the restriction 
 * [Stacks Project, Tag 09C3](https://stacks.math.columbia.edu/tag/09C3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
+variable {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
 
 /-- Composition with a weakly étale morphism `j : U ⟶ X` is left adjoint to base change along
 `j`, as functors between the small pro-étale sites. -/
 def proetalePostcomposeAdjunction :
     proetalePostcompose j ⊣ Scheme.proetaleBaseChange j := by
   have : MorphismProperty.HasPullbacksAlong
-      (@WeaklyEtale : MorphismProperty Scheme.{u}) j := ⟨fun _ _ ↦ inferInstance⟩
+      (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) j := ⟨fun _ _ ↦ inferInstance⟩
   have : MorphismProperty.IsStableUnderBaseChangeAlong
-      (@WeaklyEtale : MorphismProperty Scheme.{u}) j :=
+      (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) j :=
     ⟨fun pb hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback pb hg⟩
-  exact MorphismProperty.Over.mapPullbackAdj (@WeaklyEtale : MorphismProperty Scheme.{u}) ⊤ j
-    (inferInstanceAs (WeaklyEtale j)) trivial
+  exact MorphismProperty.Over.mapPullbackAdj (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ j
+    (inferInstanceAs (AlgebraicGeometry.WeaklyEtale j)) trivial
 
 attribute [local instance] proetalePostcompose_isContinuous
 
@@ -75,13 +77,13 @@ map of the constant presheaf of coefficient rings on `X`. -/
 def constantCoefficientRestrictionComparison :
     (constantCoefficientRingedSite.{u, r, w} U Λ).O ⟶
       ((proetalePostcompose j).sheafPushforwardContinuous
-          CommRingCat.{max (u + 1) r w} (Scheme.ProEt.topology U)
-          (Scheme.ProEt.topology X)).obj
+          CommRingCat.{max (u + 1) r w} (AlgebraicGeometry.Scheme.ProEt.topology U)
+          (AlgebraicGeometry.Scheme.ProEt.topology X)).obj
         (constantCoefficientRingedSite.{u, r, w} X Λ).O :=
-  ((sheafificationAdjunction (Scheme.ProEt.topology U)
+  ((sheafificationAdjunction (AlgebraicGeometry.Scheme.ProEt.topology U)
       CommRingCat.{max (u + 1) r w}).homEquiv _ _).symm
     (Functor.whiskerLeft (proetalePostcompose j).op
-      (toSheafify (Scheme.ProEt.topology X)
+      (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
         ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))))
 
 /-- The comparison of constant coefficient ring sheaves along composition with `j`, as a
@@ -89,11 +91,11 @@ morphism of sheaves of rings. -/
 def coefficientRestrictionComparison :
     (Stacks.SheafOfModules.Tensor.ringSheaf (constantCoefficientRingedSite.{u, r, w} U Λ).O) ⟶
       ((proetalePostcompose j).sheafPushforwardContinuous
-          RingCat.{max (u + 1) r w} (Scheme.ProEt.topology U)
-          (Scheme.ProEt.topology X)).obj
+          RingCat.{max (u + 1) r w} (AlgebraicGeometry.Scheme.ProEt.topology U)
+          (AlgebraicGeometry.Scheme.ProEt.topology X)).obj
         ((Stacks.SheafOfModules.Tensor.ringSheaf
           (constantCoefficientRingedSite.{u, r, w} X Λ).O)) :=
-  (sheafCompose (Scheme.ProEt.topology U)
+  (sheafCompose (AlgebraicGeometry.Scheme.ProEt.topology U)
     (forget₂ CommRingCat.{max (u + 1) r w} RingCat.{max (u + 1) r w})).map
       (constantCoefficientRestrictionComparison.{u, r, w} j Λ)
 
@@ -109,24 +111,24 @@ private theorem toSheafify_comp_homEquiv_symm_hom {C D : Type*} [Category C] [Ca
 /-- The sheafification map of the constant presheaf on `U` followed by the comparison
 `\underline{Λ}_U ⟶ \underline{Λ}_X ∘ j` is the sheafification map on `X` precomposed with `j`. -/
 theorem toSheafify_comp_constantCoefficientRestrictionComparison :
-    toSheafify (Scheme.ProEt.topology U)
+    toSheafify (AlgebraicGeometry.Scheme.ProEt.topology U)
         ((Functor.const U.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ))) ≫
       (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom =
     Functor.whiskerLeft (proetalePostcompose j).op
-      (toSheafify (Scheme.ProEt.topology X)
+      (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
         ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))) := by
   apply toSheafify_comp_homEquiv_symm_hom
 
-omit [WeaklyEtale j] in
+omit [AlgebraicGeometry.WeaklyEtale j] in
 /-- The sheafification map of the constant presheaf on `X` followed by the comparison
 `\underline{Λ}_X ⟶ \underline{Λ}_U ∘ (- ×_X U)` is the sheafification map on `U` precomposed
 with base change along `j`. -/
 theorem toSheafify_comp_constantCoefficientRingComparison :
-    toSheafify (Scheme.ProEt.topology X)
+    toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
         ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ))) ≫
       (constantCoefficientRingComparison.{u, r, w} Λ j).hom =
     Functor.whiskerLeft (Scheme.proetaleBaseChange j).op
-      (toSheafify (Scheme.ProEt.topology U)
+      (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology U)
         ((Functor.const U.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))) := by
   apply toSheafify_comp_homEquiv_symm_hom
 
@@ -139,35 +141,35 @@ theorem whiskerRight_counit_constantCoefficientRingedSite :
       (constantCoefficientRingComparison.{u, r, w} Λ j).hom ≫
         Functor.whiskerLeft (Scheme.proetaleBaseChange j).op
           (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom := by
-  refine sheafify_hom_ext (Scheme.ProEt.topology X) _ _
+  refine sheafify_hom_ext (AlgebraicGeometry.Scheme.ProEt.topology X) _ _
     (((Scheme.proetaleBaseChange j).sheafPushforwardContinuous CommRingCat.{max (u + 1) r w}
-      (Scheme.ProEt.topology X) (Scheme.ProEt.topology U)).obj
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology U)).obj
         (((proetalePostcompose j).sheafPushforwardContinuous CommRingCat.{max (u + 1) r w}
-          (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)).obj
+          (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)).obj
             (constantCoefficientRingedSite.{u, r, w} X Λ).O)).property ?_
   refine NatTrans.ext (funext fun W ↦ ?_)
-  have h1 : (toSheafify (Scheme.ProEt.topology X)
+  have h1 : (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
         ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app W ≫
       (constantCoefficientRingComparison.{u, r, w} Λ j).hom.app W =
-      (toSheafify (Scheme.ProEt.topology U)
+      (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology U)
           ((Functor.const U.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app
         (op ((Scheme.proetaleBaseChange j).obj W.unop)) :=
     congr_app (toSheafify_comp_constantCoefficientRingComparison.{u, r, w} j Λ) W
-  have h2 : (toSheafify (Scheme.ProEt.topology U)
+  have h2 : (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology U)
           ((Functor.const U.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app
         (op ((Scheme.proetaleBaseChange j).obj W.unop)) ≫
       (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom.app
         (op ((Scheme.proetaleBaseChange j).obj W.unop)) =
-      (toSheafify (Scheme.ProEt.topology X)
+      (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
           ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app
         (op ((proetalePostcompose j).obj ((Scheme.proetaleBaseChange j).obj W.unop))) :=
     congr_app (toSheafify_comp_constantCoefficientRestrictionComparison.{u, r, w} j Λ) _
-  change (toSheafify (Scheme.ProEt.topology X)
+  change (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
         ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app W ≫
-      (sheafify (Scheme.ProEt.topology X)
+      (sheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
           ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).map
         ((proetalePostcomposeAdjunction j).counit.app W.unop).op =
-    (toSheafify (Scheme.ProEt.topology X)
+    (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
         ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app W ≫
       (constantCoefficientRingComparison.{u, r, w} Λ j).hom.app W ≫
         (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom.app
@@ -185,34 +187,34 @@ theorem comparison_comp_whiskerRight_unit_constantCoefficientRingedSite :
         Functor.whiskerRight (NatTrans.op (proetalePostcomposeAdjunction j).unit)
           (constantCoefficientRingedSite.{u, r, w} U Λ).O.obj =
       𝟙 _ := by
-  refine sheafify_hom_ext (Scheme.ProEt.topology U) _ _
+  refine sheafify_hom_ext (AlgebraicGeometry.Scheme.ProEt.topology U) _ _
     (constantCoefficientRingedSite.{u, r, w} U Λ).O.property ?_
   refine NatTrans.ext (funext fun V ↦ ?_)
-  have h1 : (toSheafify (Scheme.ProEt.topology U)
+  have h1 : (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology U)
         ((Functor.const U.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app V ≫
       (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom.app V =
-      (toSheafify (Scheme.ProEt.topology X)
+      (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
           ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app
         (op ((proetalePostcompose j).obj V.unop)) :=
     congr_app (toSheafify_comp_constantCoefficientRestrictionComparison.{u, r, w} j Λ) V
-  have h2 : (toSheafify (Scheme.ProEt.topology X)
+  have h2 : (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
           ((Functor.const X.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app
         (op ((proetalePostcompose j).obj V.unop)) ≫
       (constantCoefficientRingComparison.{u, r, w} Λ j).hom.app
         (op ((proetalePostcompose j).obj V.unop)) =
-      (toSheafify (Scheme.ProEt.topology U)
+      (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology U)
           ((Functor.const U.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app
         (op ((Scheme.proetaleBaseChange j).obj ((proetalePostcompose j).obj V.unop))) :=
     congr_app (toSheafify_comp_constantCoefficientRingComparison.{u, r, w} j Λ) _
-  change (toSheafify (Scheme.ProEt.topology U)
+  change (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology U)
         ((Functor.const U.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app V ≫
       (constantCoefficientRestrictionComparison.{u, r, w} j Λ).hom.app V ≫
         (constantCoefficientRingComparison.{u, r, w} Λ j).hom.app
           (op ((proetalePostcompose j).obj V.unop)) ≫
-          (sheafify (Scheme.ProEt.topology U)
+          (sheafify (AlgebraicGeometry.Scheme.ProEt.topology U)
               ((Functor.const U.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).map
             ((proetalePostcomposeAdjunction j).unit.app V.unop).op =
-    (toSheafify (Scheme.ProEt.topology U)
+    (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology U)
         ((Functor.const U.ProEtᵒᵖ).obj (CommRingCat.of (ULift.{max (u + 1) w} Λ)))).app V ≫ 𝟙 _
   refine (Category.assoc _ _ _).symm.trans ((Category.assoc _ _ _).symm.trans ?_)
   refine (congrArg (· ≫ _) ((congrArg (· ≫ _) h1).trans h2)).trans ?_
@@ -259,7 +261,7 @@ def coefficientRestrictionAdjunction :
 
 theorem coefficientRestriction_preservesFiniteLimits :
     PreservesFiniteLimits (coefficientRestriction.{u, r, w} j Λ) :=
-  SheafOfModules.preservesFiniteLimits_pushforward _
+  Root.SheafOfModules.preservesFiniteLimits_pushforward _
 
 attribute [local instance] AlgebraicGeometry.ProEtale.coefficientRestriction_preservesFiniteLimits
 
@@ -285,3 +287,4 @@ def CoefficientRestriction.ofWeaklyEtale : CoefficientRestriction.{u, r, w} Λ j
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

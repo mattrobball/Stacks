@@ -110,17 +110,19 @@ written out, rather than by rewriting.
   the small étale site.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u u₁ v₁
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section OneObject
 
@@ -131,7 +133,7 @@ variable (U : BigFppfOver B S hS)
 /-- The counit of the identification of the small étale site of a representable algebraic space
 with the small étale site of the underlying scheme is the identity. -/
 theorem representedSmallEtaleEquivalence_counit_app
-    (W : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (W : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :
     (representedSmallEtaleEquivalence B S hS U).counitIso.hom.app W = 𝟙 W := rfl
 
@@ -150,7 +152,7 @@ theorem representedSmallEtaleEquivalence_functor_map_unit (W : SmallEtale B S hS
 /-- Because the counit is the identity, the functor of the identification is a retraction of its
 inverse on morphisms. -/
 theorem representedSmallEtaleEquivalence_functor_map_inverse_map
-    {W W' : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    {W W' : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property} (k : W ⟶ W') :
     (representedSmallEtaleEquivalence B S hS U).functor.map
         ((representedSmallEtaleEquivalence B S hS U).inverse.map k) = k := by
@@ -182,15 +184,15 @@ The functor of the identification carries the unit to an identity, and the struc
 small étale site of `yoneda.obj U` is the structure sheaf of the small étale site of the scheme
 underlying `U` restricted along that functor, so this is all the unit does to sections. -/
 theorem commRingStructureSheaf_map_unit_apply (W : SmallEtale B S hS (yoneda.obj U))
-    (x : (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+    (x : (AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.obj
         (op ((representedSmallEtaleEquivalence B S hS U).functor.obj W))) :
-    ((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+    ((AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map
       ((representedSmallEtaleEquivalence B S hS U).functor.map
         ((representedSmallEtaleEquivalence B S hS U).unitIso.hom.app W)).op).hom x = x := by
   rw [representedSmallEtaleEquivalence_functor_map_unit]
-  change ((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+  change ((AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map
     (𝟙 (op ((representedSmallEtaleEquivalence B S hS U).functor.obj W)))).hom x = x
   rw [CategoryTheory.Functor.map_id]
@@ -199,7 +201,7 @@ theorem commRingStructureSheaf_map_unit_apply (W : SmallEtale B S hS (yoneda.obj
 /-- **Restriction along the unit of the identification acts as the identity on the sections of a
 module on the small étale site of the scheme underlying `U`,** for the same reason. -/
 theorem presheaf_map_unit_apply
-    (M : SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    (M : SheafOfModules.{u} (AlgebraicGeometry.SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
     (W : SmallEtale B S hS (yoneda.obj U))
     (x : M.val.presheaf.obj (op ((representedSmallEtaleEquivalence B S hS U).functor.obj W))) :
@@ -215,11 +217,11 @@ theorem presheaf_map_unit_apply
 
 section Derivations
 
-variable {R : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+variable {R : (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ ⥤ CommRingCat.{u}}
-  (ψ : R ⟶ (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+  (ψ : R ⟶ (AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj)
-  {M M' : SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+  {M M' : SheafOfModules.{u} (AlgebraicGeometry.SmallEtale.structureSheaf
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)}
 
 /-- The base of a derivation, transported along the identification of the small étale site of
@@ -235,7 +237,7 @@ identification carries the structure sheaf to the structure sheaf, so the sectio
 multiplication and the vanishing condition are unchanged: only the indexing object moves. -/
 noncomputable def transportDerivation
     (D : PresheafOfModulesOfCommRing.Derivation'
-      (R := (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+      (R := (AlgebraicGeometry.SmallEtale.commRingStructureSheaf
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
         U.left.property).obj) M.val ψ) :
     PresheafOfModulesOfCommRing.Derivation'
@@ -261,7 +263,7 @@ the identification.  The identification composes with its inverse to the identit
 the structure sheaf of the scheme's site is recovered. -/
 noncomputable def transportBaseInverse :
     (representedSmallEtaleEquivalence B S hS U).inverse.op ⋙ R' ⟶
-      (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj :=
   Functor.whiskerLeft (representedSmallEtaleEquivalence B S hS U).inverse.op χ
 
@@ -272,7 +274,7 @@ noncomputable def transportDerivationInverse
     (D : PresheafOfModulesOfCommRing.Derivation'
       (R := structurePresheaf B S hS (yoneda.obj U)) N.val χ) :
     PresheafOfModulesOfCommRing.Derivation'
-      (R := (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+      (R := (AlgebraicGeometry.SmallEtale.commRingStructureSheaf
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj)
       ((representedModuleRestriction B S hS U).obj N).val
       (transportBaseInverse B S hS U χ) where
@@ -302,7 +304,7 @@ theorem derivation_d_map_unit
           ((representedSmallEtaleEquivalence B S hS U).functor.obj V.unop))) x) =
       D.d (X := V) x := by
   have h : D.d (X := V)
-        (((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+        (((AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map
           ((representedSmallEtaleEquivalence B S hS U).functor.map
             ((representedSmallEtaleEquivalence B S hS U).unitIso.hom.app V.unop)).op).hom x) =
@@ -317,7 +319,7 @@ theorem derivation_d_map_unit
 /-- Transport of derivations commutes with postcomposition by a morphism of modules. -/
 theorem transportDerivation_postcomp
     (D : PresheafOfModulesOfCommRing.Derivation'
-      (R := (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+      (R := (AlgebraicGeometry.SmallEtale.commRingStructureSheaf
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
         U.left.property).obj) M.val ψ) (k : M ⟶ M') :
     transportDerivation B S hS U ψ (D.postcomp k.val) =
@@ -330,7 +332,7 @@ identification composes with its inverse to the identity functor — so a deriva
 by its transport. -/
 theorem transportDerivation_injective
     {D D' : PresheafOfModulesOfCommRing.Derivation'
-      (R := (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+      (R := (AlgebraicGeometry.SmallEtale.commRingStructureSheaf
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
         U.left.property).obj) M.val ψ}
     (h : transportDerivation B S hS U ψ D = transportDerivation B S hS U ψ D') : D = D' :=
@@ -360,16 +362,16 @@ variable {U V : BigFppfOver B S hS} (α : U ⟶ V)
 
 /-- Pullback of a global regular function along a composite of morphisms of schemes, on
 sections. -/
-theorem gamma_comp_apply {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
-    (t : Scheme.Γ.obj (op Z)) :
-    (Scheme.Γ.map (a ≫ b).op).hom t = (Scheme.Γ.map a.op).hom ((Scheme.Γ.map b.op).hom t) := by
-  rw [op_comp, Scheme.Γ.map_comp]
+theorem gamma_comp_apply {X Y Z : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
+    (t : AlgebraicGeometry.Scheme.Γ.obj (op Z)) :
+    (AlgebraicGeometry.Scheme.Γ.map (a ≫ b).op).hom t = (AlgebraicGeometry.Scheme.Γ.map a.op).hom ((AlgebraicGeometry.Scheme.Γ.map b.op).hom t) := by
+  rw [op_comp, AlgebraicGeometry.Scheme.Γ.map_comp]
   rfl
 
 /-- Pullback of a global regular function along equal morphisms of schemes agrees. -/
-theorem gamma_congr_apply {X Y : Scheme.{u}} {a b : X ⟶ Y} (h : a = b)
-    (t : Scheme.Γ.obj (op Y)) :
-    (Scheme.Γ.map a.op).hom t = (Scheme.Γ.map b.op).hom t := by rw [h]
+theorem gamma_congr_apply {X Y : AlgebraicGeometry.Scheme.{u}} {a b : X ⟶ Y} (h : a = b)
+    (t : AlgebraicGeometry.Scheme.Γ.obj (op Y)) :
+    (AlgebraicGeometry.Scheme.Γ.map a.op).hom t = (AlgebraicGeometry.Scheme.Γ.map b.op).hom t := by rw [h]
 
 /-- The chartwise pullback of a regular function is pullback along the induced morphism of
 schemes. -/
@@ -378,43 +380,43 @@ theorem chartPullback_eq_gamma (V₀ : SmallEtale B S hS (schemeSpace V).obj)
       (comparisonFunctor B S hS (schemeSpace U)).op)
     (t : (structureSetSheaf B S hS (schemeSpace V)).obj.obj (op V₀)) :
     chartPullback B S hS (schemeSpaceMap α) V₀ j t =
-      (Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map
+      (AlgebraicGeometry.Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map
         (chartBaseChangeMap B S hS (schemeSpaceMap α) V₀ j).left).op).hom t := rfl
 
 /-- Restriction along a morphism of the small étale site of a scheme of the site is pullback of
 global regular functions. -/
-theorem commRingStructureSheaf_map_eq_gamma (X : Scheme.{u})
+theorem commRingStructureSheaf_map_eq_gamma (X : AlgebraicGeometry.Scheme.{u})
     (hX : (associatedBigEtaleSite B).Contains X)
-    {W W' : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) X hX} (k : W ⟶ W')
-    (x : (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+    {W W' : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) X hX} (k : W ⟶ W')
+    (x : (AlgebraicGeometry.SmallEtale.commRingStructureSheaf
       (associatedBigEtaleSite B) X hX).obj.obj (op W')) :
-    ((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+    ((AlgebraicGeometry.SmallEtale.commRingStructureSheaf
         (associatedBigEtaleSite B) X hX).obj.map k.op).hom x =
-      (Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map k.hom.left).op).hom x := rfl
+      (AlgebraicGeometry.Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map k.hom.left).op).hom x := rfl
 
 /-- The scheme-level structure map is pullback of global regular functions along the base-change
 projection, on sections. -/
 theorem structureSharp_app_eq_gamma
-    (W : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (W : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-    (t : (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+    (t : (AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj.obj (op W)) :
-    ((_root_.AlgebraicGeometry.structureSharp (associatedBigEtaleSite B) α.left).hom.app
+    ((AlgebraicGeometry.structureSharp (associatedBigEtaleSite B) α.left).hom.app
         (op W)).hom t =
-      (Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map
+      (AlgebraicGeometry.Scheme.Γ.map ((associatedBigEtaleSite B).inclusion.map
         (pullback.fst W.obj.hom α.left)).op).hom t := rfl
 
 /-- Restriction along equal morphisms of the small étale site of a scheme of the site agrees on
 sections. -/
-theorem commRingStructureSheaf_map_congr_apply (X : Scheme.{u})
+theorem commRingStructureSheaf_map_congr_apply (X : AlgebraicGeometry.Scheme.{u})
     (hX : (associatedBigEtaleSite B).Contains X)
-    {W W' : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) X hX} {k k' : W ⟶ W'}
+    {W W' : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) X hX} {k k' : W ⟶ W'}
     (h : k = k')
-    (x : (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+    (x : (AlgebraicGeometry.SmallEtale.commRingStructureSheaf
       (associatedBigEtaleSite B) X hX).obj.obj (op W')) :
-    ((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+    ((AlgebraicGeometry.SmallEtale.commRingStructureSheaf
         (associatedBigEtaleSite B) X hX).obj.map k.op).hom x =
-      ((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+      ((AlgebraicGeometry.SmallEtale.commRingStructureSheaf
         (associatedBigEtaleSite B) X hX).obj.map k'.op).hom x := by
   rw [h]
 
@@ -441,11 +443,11 @@ theorem chartPullback_chartBaseChangeArrow (V₀ : SmallEtale B S hS (schemeSpac
     chartPullback B S hS (schemeSpaceMap α) V₀
         (chartBaseChangeArrow B S hS (schemeSpaceMap α)
           (relativelyRepresentable_yoneda_map B S hS α) V₀) t =
-      ((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+      ((AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map
           (representedSmallEtaleBaseChangeComponent B S hS α
             (relativelyRepresentable_yoneda_map B S hS α) V₀).hom.op).hom
-        (((_root_.AlgebraicGeometry.structureSharp (associatedBigEtaleSite B) α.left).hom.app
+        (((AlgebraicGeometry.structureSharp (associatedBigEtaleSite B) α.left).hom.app
           (op ((representedSmallEtaleEquivalence B S hS V).functor.obj V₀))).hom t) := by
   have key : (associatedBigEtaleSite B).inclusion.map
         (chartBaseChangeMap B S hS (schemeSpaceMap α) V₀
@@ -472,7 +474,7 @@ theorem chartPullback_chartBaseChangeArrow (V₀ : SmallEtale B S hS (schemeSpac
       (pullback.fst ((representedSmallEtaleEquivalence B S hS V).functor.obj V₀).obj.hom α.left))
     t) ?_
   refine Eq.trans ?_ (congrArg (fun y =>
-    ((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+    ((AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map
       (representedSmallEtaleBaseChangeComponent B S hS α
         (relativelyRepresentable_yoneda_map B S hS α) V₀).hom.op).hom y)
@@ -501,24 +503,24 @@ along the comparison of the two base changes
 `U ×_V V₀` receives a morphism from the base-changed one, which is initial, so its chartwise
 pullback is a restriction of that one. -/
 theorem transportDerivation_d_chartPullback_eq_zero
-    {M : SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    {M : SheafOfModules.{u} (AlgebraicGeometry.SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)}
-    {R : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    {R : (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ ⥤ CommRingCat.{u}}
-    {ψ : R ⟶ (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+    {ψ : R ⟶ (AlgebraicGeometry.SmallEtale.commRingStructureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj}
     (D : PresheafOfModulesOfCommRing.Derivation'
-      (R := (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+      (R := (AlgebraicGeometry.SmallEtale.commRingStructureSheaf
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
         U.left.property).obj) M.val ψ)
-    (hD : ∀ (W : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (hD : ∀ (W : (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property)ᵒᵖ)
-        (t : (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+        (t : (AlgebraicGeometry.SmallEtale.commRingStructureSheaf
           (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj V)
           V.left.property).obj.obj W),
-      D.d (X := op ((_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B)
+      D.d (X := op ((smallEtaleBaseChange (associatedBigEtaleSite B)
           α.left).obj W.unop))
-        (((_root_.AlgebraicGeometry.structureSharp (associatedBigEtaleSite B)
+        (((AlgebraicGeometry.structureSharp (associatedBigEtaleSite B)
           α.left).hom.app W).hom t) = 0)
     (V₀ : SmallEtale B S hS (schemeSpace V).obj)
     (j : StructuredArrow (op (chartBaseChange B S hS (schemeSpaceMap α) V₀))
@@ -546,7 +548,7 @@ theorem transportDerivation_d_chartPullback_eq_zero
 identification of sites, maps to the chart base change. -/
 noncomputable def chartComparisonMap (V₀ : SmallEtale B S hS (schemeSpace V).obj) :
     (representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) α.left).obj
+        ((smallEtaleBaseChange (associatedBigEtaleSite B) α.left).obj
           ((representedSmallEtaleEquivalence B S hS V).functor.obj V₀)) ⟶
       (smallBaseChange B S hS (schemeSpaceMap α)
         (relativelyRepresentable_yoneda_map B S hS α)).obj V₀ :=
@@ -589,7 +591,7 @@ theorem structureSharp_eq_map_chartPullback (V₀ : SmallEtale B S hS (schemeSpa
         (chartPullback B S hS (schemeSpaceMap α) V₀
           (chartBaseChangeArrow B S hS (schemeSpaceMap α)
             (relativelyRepresentable_yoneda_map B S hS α) V₀) t) =
-      ((_root_.AlgebraicGeometry.structureSharp (associatedBigEtaleSite B) α.left).hom.app
+      ((AlgebraicGeometry.structureSharp (associatedBigEtaleSite B) α.left).hom.app
         (op ((representedSmallEtaleEquivalence B S hS V).functor.obj V₀))).hom t := by
   refine Eq.trans (congrArg (fun y => ((structurePresheaf B S hS (yoneda.obj U)).map
       (chartComparisonMap B S hS α V₀).op).hom y)
@@ -598,7 +600,7 @@ theorem structureSharp_eq_map_chartPullback (V₀ : SmallEtale B S hS (schemeSpa
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
     (functor_map_chartComparisonMap B S hS α V₀) _) ?_
   exact commRingPresheaf_map_iso_inv_hom_apply
-    (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
     (representedSmallEtaleBaseChangeComponent B S hS α
       (relativelyRepresentable_yoneda_map B S hS α) V₀) _
@@ -624,9 +626,9 @@ theorem transportDerivationInverse_d_structureSharp_eq_zero
     (V₀ : SmallEtale B S hS (schemeSpace V).obj)
     (t : (structureSetSheaf B S hS (schemeSpace V)).obj.obj (op V₀)) :
     (transportDerivationInverse B S hS U χ D).d
-        (X := op ((_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B)
+        (X := op ((smallEtaleBaseChange (associatedBigEtaleSite B)
           α.left).obj ((representedSmallEtaleEquivalence B S hS V).functor.obj V₀)))
-      (((_root_.AlgebraicGeometry.structureSharp (associatedBigEtaleSite B) α.left).hom.app
+      (((AlgebraicGeometry.structureSharp (associatedBigEtaleSite B) α.left).hom.app
         (op ((representedSmallEtaleEquivalence B S hS V).functor.obj V₀))).hom t) = 0 := by
   exact derivation_d_eq_zero_of_eq_map D (chartComparisonMap B S hS α V₀).op
     (structureSharp_eq_map_chartPullback B S hS α V₀ t).symm
@@ -640,7 +642,7 @@ space `yoneda.obj U`.** -/
 noncomputable abbrev transportedDifferentials :
     Modules.{u, u} B S hS (yoneda.obj U) (schemeSpace U).property :=
   (representedModulePushforward B S hS U).obj
-    (_root_.AlgebraicGeometry.SmallEtale.sheafOfDifferentials (associatedBigEtaleSite B) α.left)
+    (AlgebraicGeometry.SmallEtale.sheafOfDifferentials (associatedBigEtaleSite B) α.left)
 
 /-- **The universal `V_étale`-derivation, transported to the small étale site of `yoneda.obj U`
 and read as a `yoneda.obj V`-derivation.**  Its values are those of
@@ -654,14 +656,14 @@ noncomputable def transportedUniversalDerivation :
       (structureSharpInverseImage B S hS (schemeSpaceMap α)).hom :=
   Derivation'.ofChartPullback B S hS (schemeSpaceMap α)
     (transportDerivation B S hS U
-      (_root_.AlgebraicGeometry.SmallEtale.etaleStructureMap (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.etaleStructureMap (associatedBigEtaleSite B)
         α.left).hom
-      (_root_.AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B) α.left))
+      (AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B) α.left))
     (transportDerivation_d_chartPullback_eq_zero B S hS α
-      (_root_.AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B) α.left)
-      (fun W t => _root_.AlgebraicGeometry.SmallEtale.d_structureSharp_eq_zero
+      (AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B) α.left)
+      (fun W t => AlgebraicGeometry.SmallEtale.d_structureSharp_eq_zero
         (associatedBigEtaleSite B) α.left
-        (_root_.AlgebraicGeometry.SmallEtale.universalDerivation
+        (AlgebraicGeometry.SmallEtale.universalDerivation
           (associatedBigEtaleSite B) α.left)
         (fun _ s => PresheafOfModulesOfCommRing.Derivation'.d_app _ s) W t))
 
@@ -671,7 +673,7 @@ vanishing condition over the scheme-level structure map is
 `AlgebraicGeometry.Space.transportDerivationInverse_d_structureSharp_eq_zero` together with
 `AlgebraicGeometry.SmallEtale.d_etaleStructureMap_eq_zero`. -/
 noncomputable def inverseEtaleDerivation :
-    _root_.AlgebraicGeometry.SmallEtale.EtaleDerivation (associatedBigEtaleSite B) α.left
+    AlgebraicGeometry.SmallEtale.EtaleDerivation (associatedBigEtaleSite B) α.left
       ((representedModuleRestriction B S hS U).obj
         (sheafOfDifferentials B S hS (schemeSpaceMap α))) where
   d := (transportDerivationInverse B S hS U
@@ -684,7 +686,7 @@ noncomputable def inverseEtaleDerivation :
     (structureSharpInverseImage B S hS (schemeSpaceMap α)).hom
     (universalDerivation B S hS (schemeSpaceMap α))).d_map
   d_app := fun {W} s =>
-    _root_.AlgebraicGeometry.SmallEtale.d_etaleStructureMap_eq_zero (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale.d_etaleStructureMap_eq_zero (associatedBigEtaleSite B)
       α.left
       (transportDerivationInverse B S hS U
         (structureSharpInverseImage B S hS (schemeSpaceMap α)).hom
@@ -701,8 +703,8 @@ noncomputable def inverseEtaleDerivation :
 `yoneda.obj U` but still read over the scheme-level structure map. -/
 noncomputable abbrev transportedEtaleDerivation :=
   transportDerivation B S hS U
-    (_root_.AlgebraicGeometry.SmallEtale.etaleStructureMap (associatedBigEtaleSite B) α.left).hom
-    (_root_.AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B) α.left)
+    (AlgebraicGeometry.SmallEtale.etaleStructureMap (associatedBigEtaleSite B) α.left).hom
+    (AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B) α.left)
 
 /-- **The comparison morphism** `Ω_{yoneda U/yoneda V} ⟶ Ω_{U_étale/V_étale}`: the morphism
 through which the transported universal derivation factors. -/
@@ -725,7 +727,7 @@ which the universal `yoneda.obj V`-derivation, read on the scheme side, factors.
 noncomputable def schemeDifferentialsInv :
     transportedDifferentials B S hS α ⟶ sheafOfDifferentials B S hS (schemeSpaceMap α) :=
   (representedModulePushforward B S hS U).map
-      (Classical.choose (_root_.AlgebraicGeometry.SmallEtale.universalDerivation_isUniversal
+      (Classical.choose (AlgebraicGeometry.SmallEtale.universalDerivation_isUniversal
         (associatedBigEtaleSite B) α.left
         ((representedModuleRestriction B S hS U).obj
           (sheafOfDifferentials B S hS (schemeSpaceMap α)))
@@ -747,7 +749,7 @@ theorem postcomp_schemeDifferentialsInv :
   refine Eq.trans (congrArg (fun z => (((representedModuleEquivalence.{u, u} B S hS U).counit.app
       (sheafOfDifferentials B S hS (schemeSpaceMap α))).val.app Vop).hom z)
     (PresheafOfModulesOfCommRing.Derivation.congr_d
-      (Classical.choose_spec (_root_.AlgebraicGeometry.SmallEtale.universalDerivation_isUniversal
+      (Classical.choose_spec (AlgebraicGeometry.SmallEtale.universalDerivation_isUniversal
         (associatedBigEtaleSite B) α.left
         ((representedModuleRestriction B S hS U).obj
           (sheafOfDifferentials B S hS (schemeSpaceMap α)))
@@ -796,19 +798,19 @@ theorem schemeDifferentialsInv_comp_hom :
   obtain ⟨m, hGm⟩ : ∃ m, (representedModulePushforward B S hS U).map m =
       schemeDifferentialsInv B S hS α ≫ schemeDifferentialsHom B S hS α :=
     ⟨(representedModulePushforward B S hS U).preimage _, Functor.map_preimage _ _⟩
-  obtain ⟨g, hg, hu⟩ := _root_.AlgebraicGeometry.SmallEtale.universalDerivation_isUniversal
+  obtain ⟨g, hg, hu⟩ := AlgebraicGeometry.SmallEtale.universalDerivation_isUniversal
     (associatedBigEtaleSite B) α.left
-    (_root_.AlgebraicGeometry.SmallEtale.sheafOfDifferentials (associatedBigEtaleSite B) α.left)
-    (_root_.AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B) α.left)
+    (AlgebraicGeometry.SmallEtale.sheafOfDifferentials (associatedBigEtaleSite B) α.left)
+    (AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B) α.left)
   have hm : m = 𝟙 _ := by
     refine (hu m ?_).trans (hu (𝟙 _) ?_).symm
     · refine transportDerivation_injective B S hS U
-        (_root_.AlgebraicGeometry.SmallEtale.etaleStructureMap (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.etaleStructureMap (associatedBigEtaleSite B)
           α.left).hom ?_
       refine Eq.trans (transportDerivation_postcomp B S hS U
-        (_root_.AlgebraicGeometry.SmallEtale.etaleStructureMap (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.etaleStructureMap (associatedBigEtaleSite B)
           α.left).hom
-        (_root_.AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.universalDerivation (associatedBigEtaleSite B)
           α.left) m) ?_
       refine Eq.trans (congrArg (fun n => (transportedEtaleDerivation B S hS α).postcomp n.val)
         hGm) ?_
@@ -855,7 +857,7 @@ small étale site of `yoneda.obj U` with the small étale site of the scheme und
 theorem sheafOfDifferentialsSchemeComparison :
     SheafOfDifferentialsSchemeComparison B S hS := fun U _ α =>
   ⟨schemeDifferentialsIso B S hS α ≪≫ (representedModulePushforward B S hS U).mapIso
-    (_root_.AlgebraicGeometry.SmallEtale.differentialsIso (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.differentialsIso (associatedBigEtaleSite B)
       α.left).symm⟩
 
 add_to_stacks 04CU "the 'in particular' clause: for `U` and `V` schemes of the site the sheaf of
@@ -879,3 +881,4 @@ theorem sheafOfDifferentialsSchemeVanishing :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

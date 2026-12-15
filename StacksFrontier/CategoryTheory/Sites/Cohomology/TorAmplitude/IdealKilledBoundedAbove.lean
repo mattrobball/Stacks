@@ -47,7 +47,7 @@ instance; it is needed only to write the type of a sheaf of ideals down.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe u v w d
 

@@ -24,9 +24,11 @@ direct sums, whose sections are the direct sums of the sections (Stacks 0935), a
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {A : Type*} [Category A] [Abelian A] (P : ObjectProperty A)
 
@@ -50,6 +52,7 @@ theorem isClosedUnderColimitsOfShape_nat_of_isClosedUnderCokernels
     rintro X ⟨c⟩
     have : HasColimit c.diag := ⟨⟨⟨_, c.isColimit⟩⟩⟩
     exact P.prop_of_iso (IsColimit.coconePointUniqueUpToIso (colimit.isColimit c.diag)
-      c.isColimit) (P.prop_colimit_nat_of_isClosedUnderCokernels c.diag c.prop_diag_obj)
+      c.isColimit) ((prop_colimit_nat_of_isClosedUnderCokernels P c.diag c.prop_diag_obj))
 
 end CategoryTheory.ObjectProperty
+end Stacks

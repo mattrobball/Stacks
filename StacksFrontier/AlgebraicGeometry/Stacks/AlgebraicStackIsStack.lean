@@ -32,35 +32,38 @@ In the namespace `AlgebraicGeometry.Stack`:
 * [Stacks Project, Tag 02ZJ](https://stacks.math.columbia.edu/tag/02ZJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack over the big fppf site of `S` is a stack, in the sieve-indexed sense
 `CategoryTheory.Functor.IsStack`. -/
 theorem isStack_of_isAlgebraicStack {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳) :
-    𝒳.p.IsStack (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStack 𝒳.p (BigFppfOver.topology B S hS)) :=
   h𝒳.2.1.1
 
 /-- An algebraic stack over the big fppf site of `S` is a stack in setoids if and only if the
 canonical projection from its inertia category is an equivalence. -/
 @[stacks 04SZ "parts (1) and (2)"]
 theorem isStackInSetoids_iff_inertiaProjection_isEquivalence_of_isAlgebraicStack
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
-    𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ↔
-      (RelativeInertia.π 𝒳.val.p :
-        AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
+    (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ↔
+      (CategoryTheory.RelativeInertia.π 𝒳.val.p :
+        CategoryTheory.AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
   isStackInSetoids_iff_inertiaProjection_isEquivalence_of_isStack B S hS 𝒳
     (isStack_of_isAlgebraicStack B S hS h𝒳)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

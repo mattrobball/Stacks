@@ -37,19 +37,21 @@ Write `X₁` for the complement of the isolated points of `X`.
 * [Stacks Project, Tag 01Q3](https://stacks.math.columbia.edu/tag/01Q3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe w v' u u'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tensoring by an invertible module -/
 
 section TensorRight
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Tensoring on the right by a module `W`, as a functor. -/
 abbrev tensorRightModules (W : X.Modules) : X.Modules ⥤ X.Modules :=
@@ -84,7 +86,7 @@ attribute [local instance] cohHasFiniteBiproducts
 
 section Structure
 
-variable (X : Scheme.{u}) [IsNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
 
 /-- The structure sheaf, as a coherent module. -/
 def cohUnit : SheafOfModules.CoherentModules X.ringCatSheaf :=
@@ -98,7 +100,7 @@ def unitSummand : SheafOfModules.CoherentModules X.ringCatSheaf :=
 variable {X}
 
 /-- On a reduced scheme, no associated point of `𝒪_{X₁}` is closed. -/
-lemma not_isClosed_of_mem_associatedPoints_unitSummand [IsReduced X] (x : X)
+lemma not_isClosed_of_mem_associatedPoints_unitSummand [AlgebraicGeometry.IsReduced X] (x : X)
     (hx : x ∈ Stacks.Divisors.associatedPoints (unitSummand X).obj) :
     ¬ IsClosed ({x} : Set X) := by
   intro hcl
@@ -122,7 +124,7 @@ end Structure
 
 section Twist
 
-variable {X : Scheme.{u}} [IsNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
 
 variable (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 
@@ -144,7 +146,7 @@ lemma cohPiece_cohTwist {i : Option (Fin (Nat.card (isolatedPoints X)))}
     cohPiece X i (cohTwist L G m) :=
   (Stacks.Chow.supp_tensorModules_subset _ _).trans hG
 
-omit [IsNoetherian X] [Stacks.Ample.IsInvertibleModule X L] in
+omit [AlgebraicGeometry.IsNoetherian X] [Stacks.Ample.IsInvertibleModule X L] in
 /-- The underlying morphism of a finite sum of morphisms of coherent modules is the sum of the
 underlying morphisms. -/
 lemma hom_sum {G G' : SheafOfModules.CoherentModules X.ringCatSheaf} {ι : Type*} (s : Finset ι)
@@ -207,15 +209,15 @@ end Twist
 
 section Negative
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
   (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 
 include f in
 /-- A scheme proper over a field is Noetherian. -/
-lemma isNoetherian_of_isProper_spec : IsNoetherian X :=
+lemma isNoetherian_of_isProper_spec : AlgebraicGeometry.IsNoetherian X :=
   isNoetherian_of_locallyOfFiniteType f
 
-variable [IsNoetherian X] [IsReduced X]
+variable [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsReduced X]
 
 include f in
 /-- The twists of `𝒪_{X₁}` by sufficiently negative powers of an ample `ℒ` have no nonzero global
@@ -226,13 +228,13 @@ lemma exists_forall_le_sections_twist_unitSummand_eq_zero (hL : Stacks.Ample.IsA
   Stacks.EnriquesSeveriZariski.forall_le_eq_zero_sections_twist L k f hL (unitSummand X).obj
     fun x hcl hx => not_isClosed_of_mem_associatedPoints_unitSummand x hx hcl
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- Let `𝓕` be a coherent module supported away from the isolated points which is a quotient of a
 sum of copies of `ℒ^{⊗ -n}`. If `𝒪_{X₁} ⊗ ℒ^{⊗ j}` has no nonzero global section for `j ≤ j₀`,
 then there is no nonzero morphism `𝓕 ⟶ ℒ^{⊗ c}` for `c + n ≤ j₀`. -/
 lemma subsingleton_hom_tensorPow {G : SheafOfModules.CoherentModules X.ringCatSheaf}
     (hG : cohPiece X none G) {n : ℤ} {ι : Type u}
-    {b : Bicone fun _ : ι => Stacks.Ample.tensorPowModule X L (-n)} (hb : b.IsBilimit)
+    {b : Limits.Bicone fun _ : ι => Stacks.Ample.tensorPowModule X L (-n)} (hb : b.IsBilimit)
     (p : b.pt ⟶ cohModule G) [Epi p] {j₀ : ℤ}
     (hj₀ : ∀ j ≤ j₀,
       ∀ t : Γ(Stacks.EnriquesSeveriZariski.twist L (unitSummand X).obj j, ⊤), t = 0)
@@ -310,7 +312,7 @@ section Siblings
 of [Stacks, Tag 0G01]. "Projective over `k`" is read as "proper over `k` with an ample invertible
 module", which it implies. -/
 theorem nonempty_iso_of_areSiblings_of_isReduced_of_isAmple
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsReduced X]
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced X]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     [HasDerivedCategory.{w} (SheafOfModules.CoherentModules X.ringCatSheaf)]
     {D : Type u'} [Category.{v'} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
@@ -318,7 +320,7 @@ theorem nonempty_iso_of_areSiblings_of_isReduced_of_isAmple
     (F F' : DerivedCategory.Bounded (SheafOfModules.CoherentModules X.ringCatSheaf) ⥤ D)
     [F.CommShift ℤ] [F.IsTriangulated] [F'.CommShift ℤ] [F'.IsTriangulated]
     (h : AreSiblings F F') (hF : Nonempty F.FullyFaithful) : Nonempty (F ≅ F') := by
-  have : IsNoetherian X := isNoetherian_of_isProper_spec f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_spec f
   refine (cohDecomposition X).nonempty_iso_of_areSiblings F F' h hF fun i => ?_
   rcases i with _ | j
   · exact Or.inl fun G hG => exists_epi_subsingleton_hom_of_cohPiece_none f L hL G hG
@@ -333,3 +335,4 @@ end Siblings
 end AlgebraicGeometry
 
 end
+end Stacks

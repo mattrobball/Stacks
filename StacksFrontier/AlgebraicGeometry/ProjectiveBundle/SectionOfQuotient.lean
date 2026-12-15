@@ -115,9 +115,9 @@ arbitrary category with every object and morphism free, is what applies.
 
 open CategoryTheory MonoidalCategory CategoryTheory.Sheaf AlgebraicGeometry Opposite
 open TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
-open SheafOfModules.GradedAlgebra Stacks.PullbackTensorCoherence
+open _root_.Stacks.SheafOfModules.GradedAlgebra Stacks.PullbackTensorCoherence
 
 universe u
 
@@ -204,17 +204,17 @@ theorem unitalHom_app_one_of_eq (k' : ℤ) (hk : k' = 0) (h : (0 : ℤ) = k') :
 sheaves of graded algebras `f^*𝒜 ⟶ ⨁_{n ∈ ℤ} L^{⊗ n}`.** -/
 def twistingOfUnitalHom : Twisting f A 1 L where
   app n := eqToHom (congrArg
-    (fun k : ℤ => (pullbackFunctor (ringedSpaceHom f)).obj (A.piece k)) (mul_one n)) ≫ Φ.app n
+    (fun k : ℤ => (pullbackFunctor (ringedSpaceHom f)).obj (A.piece k)) (_root_.mul_one n)) ≫ Φ.app n
   app_mul i j := unitalHom_app_mul_of_eq f A L Φ i j (i * 1) (j * 1) ((i + j) * 1)
-    (mul_one i) (mul_one j) (mul_one (i + j)) (by ring)
-  app_one := unitalHom_app_one_of_eq f A L Φ (0 * 1) (mul_one 0) (by ring)
+    (_root_.mul_one i) (_root_.mul_one j) (_root_.mul_one (i + j)) (by ring)
+  app_one := unitalHom_app_one_of_eq f A L Φ (0 * 1) (_root_.mul_one 0) (by ring)
 
 /-- The degree-`n` component of `twistingOfUnitalHom` is the transport along `n * 1 = n` followed
 by the degree-`n` component of `Φ`. -/
 @[simp] theorem twistingOfUnitalHom_app (n : ℤ) :
     (twistingOfUnitalHom f A L Φ).app n =
       eqToHom (congrArg
-        (fun k : ℤ => (pullbackFunctor (ringedSpaceHom f)).obj (A.piece k)) (mul_one n)) ≫
+        (fun k : ℤ => (pullbackFunctor (ringedSpaceHom f)).obj (A.piece k)) (_root_.mul_one n)) ≫
       Φ.app n :=
   rfl
 
@@ -223,7 +223,7 @@ differ by the transport along `n * 1 = n`. -/
 theorem epi_twistingOfUnitalHom_app (n : ℤ) [Epi (Φ.app n)] :
     Epi ((twistingOfUnitalHom f A L Φ).app n) := by
   have h1 : Epi (eqToHom (congrArg
-      (fun k : ℤ => (pullbackFunctor (ringedSpaceHom f)).obj (A.piece k)) (mul_one n))) :=
+      (fun k : ℤ => (pullbackFunctor (ringedSpaceHom f)).obj (A.piece k)) (_root_.mul_one n))) :=
     inferInstance
   exact epi_comp' h1 ‹Epi (Φ.app n)›
 
@@ -423,7 +423,7 @@ theorem exists_iso_of_sectionOfInvertibleQuotient_eq [Epi q]
       (quotientUnitalHom X E L' q').app 1 :=
     (cancel_epi (eqToHom (congrArg (fun k : ℤ =>
       (pullbackFunctor (ringedSpaceHom (𝟙 X))).obj
-        ((symmetricAlgebraOfQuasicoherent X E).piece k)) (mul_one (1 : ℤ))))).mp
+        ((symmetricAlgebraOfQuasicoherent X E).piece k)) (_root_.mul_one (1 : ℤ))))).mp
       ((Category.assoc _ _ _).symm.trans (hγ 1))
   have hkey : quotientGenerator X E L q ≫ γ.hom.app 1 = quotientGenerator X E L' q' :=
     Eq.trans (Eq.trans (congrArg (fun z => z ≫ γ.hom.app 1)

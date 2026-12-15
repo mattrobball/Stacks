@@ -71,7 +71,7 @@ split is `rfl` and free, which is why `conormalZeroSectionTildeIso` is built as 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TensorProduct
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
 open scoped ChangeOfRings
@@ -105,7 +105,7 @@ theorem tildeConormalExtendScalars_hom_unit_toOpen (R S : CommRingCat.{u}) (φ :
     {P : ModuleCat.{u} S} (Ψ : (ModuleCat.extendScalars φ.hom).obj M ≅ P) (x : M) :
     ((tilde.functor S).map Ψ.hom).val.app (.op ⊤)
         (((Scheme.Modules.pullback (Spec.map φ)).mapIso Φ.symm ≪≫
-              (pullbackTildeIso R S φ).app M).hom.val.app (.op ⊤)
+              (AlgebraicGeometry.pullbackTildeIso R S φ).app M).hom.val.app (.op ⊤)
           (((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.app N).val.app
               (.op ⊤)
             (Φ.hom.val.app (.op ⊤) (tilde.toOpen M ⊤ x)))) =
@@ -118,7 +118,7 @@ end Stacks.ClosedImmersion.AffineConormal
 
 namespace Stacks.ProjectiveBundleConormal
 
-open SymmetricAlgebra
+open _root_.SymmetricAlgebra
 open scoped ChangeOfRings
 
 variable (A K : Type u) [CommRing A] [AddCommGroup K] [Module A K]
@@ -156,7 +156,7 @@ theorem conormalZeroSectionTildeIso_hom_unit_toOpen (x : augIdealOf A K) :
           ((zeroSectionIdealSheafIso A K).hom.val.app (.op ⊤)
             (tilde.toOpen (augIdealModule A K) ⊤ x))) =
       tilde.toOpen (ModuleCat.of (CommRingCat.of A) K) ⊤
-        (augDeriv (x : SymmetricAlgebra A K)) :=
+        (SymmetricAlgebra.augDeriv (x : SymmetricAlgebra A K)) :=
   (conormalZeroSectionTildeIso_hom_val_app A K _ _).trans
     ((tildeConormalExtendScalars_hom_unit_toOpen (symRing A K) (CommRingCat.of A)
           (augRingHom A K) (augIdealModule A K) (zeroSectionIdealSheafIso A K)

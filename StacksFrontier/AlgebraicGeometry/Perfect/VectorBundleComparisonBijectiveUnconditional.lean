@@ -81,7 +81,7 @@ attribute [local instance 20000] hasDerivedCategoryStandardRingedSiteModules
 
 section AffineDiagonal
 
-variable (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+variable (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X]
 
 /-- **The inverse of the comparison homomorphism on a scheme with affine diagonal.**  The Euler
 characteristic of a bounded complex of finite locally free modules representing a perfect object
@@ -89,7 +89,7 @@ defines a homomorphism `K₀(X) ⟶ K₀(Vect(X))`; on a quasi-compact and quasi
 the resolution property and affine diagonal all three of its inputs are available, so it depends
 on nothing but the scheme. -/
 def inverseAddHom_of_affineDiagonal [IsAffineHom (pullback.diagonal (terminal.from X))] :
-    K0 (PerfectDerivedCategory X) →+ VectorBundleKZero X :=
+    CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) →+ AlgebraicGeometry.VectorBundleKZero X :=
   inverseAddHom X (exists_boundedFiniteLocallyFree_iso_of_affineDiagonal X)
     (exists_boundedFiniteLocallyFree_roof_of_affineDiagonal X)
     (forall_isFiniteLocallyFree_cycles X)
@@ -100,7 +100,7 @@ the comparison homomorphism. -/
 @[sga "6 0 3.1" "partial"]
 theorem inverseAddHom_comp_comparisonAddHom_of_affineDiagonal
     [IsAffineHom (pullback.diagonal (terminal.from X))] :
-    (inverseAddHom_of_affineDiagonal X).comp (comparisonAddHom X) = AddMonoidHom.id _ :=
+    (inverseAddHom_of_affineDiagonal X).comp (AlgebraicGeometry.comparisonAddHom X) = AddMonoidHom.id _ :=
   inverseAddHom_comp_comparisonAddHom X
     (exists_boundedFiniteLocallyFree_iso_of_affineDiagonal X)
     (exists_boundedFiniteLocallyFree_roof_of_affineDiagonal X)
@@ -115,7 +115,7 @@ The three hypotheses of
 is `exists_boundedFiniteLocallyFree_roof_of_affineDiagonal` ([Stacks, Tag 0F8G]) and `hcyc` is
 `forall_isFiniteLocallyFree_cycles`, which assumes nothing. -/
 theorem bijective_comparisonAddHom_of_affineDiagonal
-    [IsAffineHom (pullback.diagonal (terminal.from X))] : Function.Bijective (comparisonAddHom X) :=
+    [IsAffineHom (pullback.diagonal (terminal.from X))] : Function.Bijective (AlgebraicGeometry.comparisonAddHom X) :=
   bijective_comparisonAddHom X (exists_boundedFiniteLocallyFree_iso_of_affineDiagonal X)
     (exists_boundedFiniteLocallyFree_roof_of_affineDiagonal X)
     (forall_isFiniteLocallyFree_cycles X)
@@ -141,17 +141,17 @@ The affine diagonal that both halves need is [Stacks, Tag 0F8C] at these same th
 `AlgebraicGeometry.HasResolutionProperty.isAffineHom_diagonal`. -/
 @[stacks 0FDJ, sga "6 0 3.1" "more general"]
 theorem bijective_comparisonAddHom_of_hasResolutionProperty (X : Scheme.{u}) [CompactSpace X]
-    [QuasiSeparatedSpace X] [HasResolutionProperty X] :
-    Function.Bijective (comparisonAddHom X) :=
-  have _ := HasResolutionProperty.isAffineHom_diagonal X
+    [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X] :
+    Function.Bijective (AlgebraicGeometry.comparisonAddHom X) :=
+  have _ := AlgebraicGeometry.HasResolutionProperty.isAffineHom_diagonal X
   bijective_comparisonAddHom_of_affineDiagonal X
 
 /-- **`K₀(Vect(X)) ⟶ K₀(X)` is bijective on a quasi-compact separated scheme with the resolution
 property.**  A separated scheme has a closed, hence affine, diagonal, so no form of
 [Stacks, Tag 0F8C] is needed. -/
 theorem bijective_comparisonAddHom_of_isSeparated (X : Scheme.{u}) [CompactSpace X]
-    [X.IsSeparated] [HasResolutionProperty X] :
-    Function.Bijective (comparisonAddHom X) :=
+    [X.IsSeparated] [AlgebraicGeometry.HasResolutionProperty X] :
+    Function.Bijective (AlgebraicGeometry.comparisonAddHom X) :=
   bijective_comparisonAddHom_of_affineDiagonal X
 
 /-- **`K₀(Vect(X)) ⟶ K₀(X)` is bijective on a Noetherian scheme with the resolution property.**
@@ -159,11 +159,11 @@ This is the special case of
 `Stacks.Perfect.BoundedLocallyFreeComplexes.bijective_comparisonAddHom_of_hasResolutionProperty`
 in which the affine diagonal comes from the Noetherian case of [Stacks, Tag 0F8C],
 `AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian`. -/
-theorem bijective_comparisonAddHom_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X]
-    [HasResolutionProperty X] :
-    Function.Bijective (comparisonAddHom X) :=
+theorem bijective_comparisonAddHom_of_isNoetherian (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.HasResolutionProperty X] :
+    Function.Bijective (AlgebraicGeometry.comparisonAddHom X) :=
   have _ : QuasiSeparatedSpace X := IsLocallyNoetherian.quasiSeparatedSpace
-  have _ := isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian X
+  have _ := AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian X
   bijective_comparisonAddHom_of_affineDiagonal X
 
 /-- **`K₀(Vect(X)) ⟶ K₀(X)` is bijective on a scheme carrying an ample invertible module.**
@@ -172,9 +172,9 @@ separatedness ([Stacks, Tag 09MP]), hence the affine diagonal. -/
 @[sga "6 VIII 3.1"]
 theorem bijective_comparisonAddHom_of_isAmple (X : Scheme.{u}) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) :
-    Function.Bijective (comparisonAddHom X) :=
+    Function.Bijective (AlgebraicGeometry.comparisonAddHom X) :=
   have _ : CompactSpace X := hL.1
-  have _ : HasResolutionProperty X := hasResolutionProperty_of_isAmple L hL
+  have _ : AlgebraicGeometry.HasResolutionProperty X := AlgebraicGeometry.hasResolutionProperty_of_isAmple L hL
   have _ : X.IsSeparated :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple X L hL).isSeparated
   bijective_comparisonAddHom_of_isSeparated X
@@ -182,20 +182,20 @@ theorem bijective_comparisonAddHom_of_isAmple (X : Scheme.{u}) (L : X.Modules)
 /-- **`K₀(Vect(X)) ⟶ K₀(X)` is bijective on an affine scheme.**  The structure sheaf is ample on
 an affine scheme, so no hypothesis on the scheme is left. -/
 theorem bijective_comparisonAddHom_of_isAffine (X : Scheme.{u}) [IsAffine X] :
-    Function.Bijective (comparisonAddHom X) :=
+    Function.Bijective (AlgebraicGeometry.comparisonAddHom X) :=
   bijective_comparisonAddHom_of_isAmple X (Stacks.Ample.unitModule X)
     (Stacks.Ample.isAmple_unitModule_of_isAffine X)
 
 /-- **`K₀(Vect(Spec R)) ⟶ K₀(Spec R)` is bijective for every ring `R`.** -/
 theorem bijective_comparisonAddHom_spec (R : CommRingCat.{u}) :
-    Function.Bijective (comparisonAddHom (Spec R)) :=
+    Function.Bijective (AlgebraicGeometry.comparisonAddHom (Spec R)) :=
   bijective_comparisonAddHom_of_isAffine (Spec R)
 
 /-- **`K₀(Vect(ℙⁿ_S)) ⟶ K₀(ℙⁿ_S)` is bijective for `S` affine.**  The hyperplane sheaf `𝒪(1)`
 is an ample invertible module on `ℙⁿ_S`, a scheme which for `n ≥ 1` is not affine. -/
 theorem bijective_comparisonAddHom_projectiveSpace (n : ℕ) (S : Scheme.{u}) [IsAffine S] :
-    Function.Bijective (comparisonAddHom (projectiveSpaceOver n S)) :=
-  bijective_comparisonAddHom_of_isAmple (projectiveSpaceOver n S)
+    Function.Bijective (AlgebraicGeometry.comparisonAddHom (AlgebraicGeometry.projectiveSpaceOver n S)) :=
+  bijective_comparisonAddHom_of_isAmple (AlgebraicGeometry.projectiveSpaceOver n S)
     (projectiveSpaceTwistingSheaf n S) (isAmple_projectiveSpaceTwistingSheaf n S)
 
 /-! ### The comparison isomorphism -/
@@ -209,25 +209,25 @@ scheme with the resolution property: the comparison homomorphism
 `AlgebraicGeometry.comparisonAddHom`, which is bijective by [Stacks, Tag 0FDJ]
 (`bijective_comparisonAddHom_of_hasResolutionProperty`). -/
 def vectorBundleKZeroAddEquiv [CompactSpace X] [QuasiSeparatedSpace X]
-    [HasResolutionProperty X] : VectorBundleKZero X ≃+ K0 (PerfectDerivedCategory X) :=
-  AddEquiv.ofBijective (comparisonAddHom X)
+    [AlgebraicGeometry.HasResolutionProperty X] : AlgebraicGeometry.VectorBundleKZero X ≃+ CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) :=
+  AddEquiv.ofBijective (AlgebraicGeometry.comparisonAddHom X)
     (bijective_comparisonAddHom_of_hasResolutionProperty X)
 
 /-- The comparison isomorphism is the comparison homomorphism. -/
 @[simp]
 theorem vectorBundleKZeroAddEquiv_apply [CompactSpace X] [QuasiSeparatedSpace X]
-    [HasResolutionProperty X] (c : VectorBundleKZero X) :
-    vectorBundleKZeroAddEquiv X c = comparisonAddHom X c :=
+    [AlgebraicGeometry.HasResolutionProperty X] (c : AlgebraicGeometry.VectorBundleKZero X) :
+    vectorBundleKZeroAddEquiv X c = AlgebraicGeometry.comparisonAddHom X c :=
   rfl
 
 /-- The comparison isomorphism sends the class of a finite locally free module `ℰ` to the class
 of the perfect object `ℰ[0]`. -/
 theorem vectorBundleKZeroAddEquiv_classOf [CompactSpace X] [QuasiSeparatedSpace X]
-    [HasResolutionProperty X] (M : X.Modules)
+    [AlgebraicGeometry.HasResolutionProperty X] (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
-    vectorBundleKZeroAddEquiv X (VectorBundleKZero.classOf X M) =
-      K0.cls (⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
-        isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩ : PerfectDerivedCategory X) :=
+    vectorBundleKZeroAddEquiv X (AlgebraicGeometry.VectorBundleKZero.classOf X M) =
+      CategoryTheory.Pretriangulated.K0.cls (⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
+        AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩ : PerfectDerivedCategory X) :=
   comparisonAddHom_classOf' X M hM
 
 end ComparisonAddEquiv

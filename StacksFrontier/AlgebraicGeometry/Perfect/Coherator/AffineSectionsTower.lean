@@ -46,20 +46,22 @@ groups.
 * [Stacks Project, Tag 0A0J](https://stacks.math.columbia.edu/tag/0A0J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The inverse system of abelian groups of sections over an open `U` of a scheme `X` of the
 degree-`q` cohomology sheaves of an inverse system `K` in the derived category of
 `𝒪_X`-modules. -/
-public noncomputable abbrev sectionsTower (X : Scheme.{u})
+public noncomputable abbrev sectionsTower (X : AlgebraicGeometry.Scheme.{u})
     (K : ℕᵒᵖ ⥤ DerivedCategory.{u + 1} X.Modules) (q : ℤ) (U : X.Opens) :
     Rlim.InvSystemAb.{u} :=
   K ⋙ DerivedCategory.homologyFunctor X.Modules q ⋙
@@ -68,40 +70,40 @@ public noncomputable abbrev sectionsTower (X : Scheme.{u})
 
 /-- A surjection of quasi-coherent `𝒪_X`-modules is surjective on sections over an affine
 open. -/
-private theorem epi_app_of_isAffineOpen {X : Scheme.{u}} (U : X.Opens) (hU : IsAffineOpen U)
+private theorem epi_app_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     {M N : X.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent]
     (f : M ⟶ N) (hf : Epi f) : Epi (f.val.app (op U)) := by
-  let i : Spec (.of Γ(X, U)) ⟶ X := hU.isoSpec.inv ≫ U.ι
-  let g := (Scheme.Modules.restrictFunctor i).map f
+  let i : AlgebraicGeometry.Spec (.of Γ(X, U)) ⟶ X := hU.isoSpec.inv ≫ U.ι
+  let g := (AlgebraicGeometry.Scheme.Modules.restrictFunctor i).map f
   have hsurj : Function.Surjective (fun x =>
-      (g.val.app (op (⊤ : (Spec (.of Γ(X, U))).Opens))) x) :=
-    (ModuleCat.epi_iff_surjective (moduleSpecΓFunctor.map g)).1 (epi_moduleSpecΓFunctor_map g)
-  have hrange : i ''ᵁ (⊤ : (Spec (.of Γ(X, U))).Opens) = U := by
-    change (hU.isoSpec.inv ≫ U.ι) ''ᵁ (⊤ : (Spec (.of Γ(X, U))).Opens) = U
-    rw [Scheme.Hom.image_top_eq_opensRange,
-      Scheme.Hom.opensRange_comp_of_isIso, Scheme.Opens.opensRange_ι]
+      (g.val.app (op (⊤ : (AlgebraicGeometry.Spec (.of Γ(X, U))).Opens))) x) :=
+    (ModuleCat.epi_iff_surjective (AlgebraicGeometry.moduleSpecΓFunctor.map g)).1 (epi_moduleSpecΓFunctor_map g)
+  have hrange : i ''ᵁ (⊤ : (AlgebraicGeometry.Spec (.of Γ(X, U))).Opens) = U := by
+    change (hU.isoSpec.inv ≫ U.ι) ''ᵁ (⊤ : (AlgebraicGeometry.Spec (.of Γ(X, U))).Opens) = U
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange,
+      AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   let e := (eqToIso hrange).symm.op
-  have hnat (x : ((Scheme.Modules.restrictFunctor i).obj M).val.obj
-      (op (⊤ : (Spec (.of Γ(X, U))).Opens))) :
-      N.val.map e.hom (g.val.app (op (⊤ : (Spec (.of Γ(X, U))).Opens)) x) =
+  have hnat (x : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i).obj M).val.obj
+      (op (⊤ : (AlgebraicGeometry.Spec (.of Γ(X, U))).Opens))) :
+      N.val.map e.hom (g.val.app (op (⊤ : (AlgebraicGeometry.Spec (.of Γ(X, U))).Opens)) x) =
         f.val.app (op U) (M.val.map e.hom x) :=
     congrArg (fun k => k x) (f.val.naturality e.hom).symm
   refine (ModuleCat.epi_iff_surjective (f.val.app (op U))).2 fun y => ?_
   obtain ⟨z, rfl⟩ := (ConcreteCategory.bijective_of_isIso
-    (Scheme.Modules.restrictAppIso i N ⊤ ≪≫ N.presheaf.mapIso e).hom).2 y
+    (AlgebraicGeometry.Scheme.Modules.restrictAppIso i N ⊤ ≪≫ N.presheaf.mapIso e).hom).2 y
   obtain ⟨x, hx⟩ := hsurj z
-  exact ⟨(Scheme.Modules.restrictAppIso i M ⊤ ≪≫ M.presheaf.mapIso e).hom x,
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.restrictAppIso i M ⊤ ≪≫ M.presheaf.mapIso e).hom x,
     (hnat x).symm.trans (congrArg (N.val.map e.hom) hx)⟩
 
 /-- Each transition map of `sectionsTower` on an affine open is an epimorphism. -/
-private theorem epi_sectionsTower_map_succ (X : Scheme.{u})
+private theorem epi_sectionsTower_map_succ (X : AlgebraicGeometry.Scheme.{u})
     (K : ℕᵒᵖ ⥤ DerivedCategory.{u + 1} X.Modules) (q : ℤ)
     (hqc : ∀ n : ℕ,
       ((DerivedCategory.homologyFunctor X.Modules q).obj (K.obj ⟨n⟩)).IsQuasicoherent)
     (hsurj : ∀ n : ℕ,
       Epi ((DerivedCategory.homologyFunctor X.Modules q).map
         (K.map (homOfLE (Nat.le_succ n)).op)))
-    (U : X.Opens) (hU : IsAffineOpen U) (n : ℕ) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (n : ℕ) :
     Epi ((sectionsTower X K q U).map (homOfLE (Nat.le_succ n)).op) := by
   have := hqc (n + 1)
   have := hqc n
@@ -112,14 +114,14 @@ private theorem epi_sectionsTower_map_succ (X : Scheme.{u})
     (forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op U))) AddCommGrpCat) _
 
 /-- Every transition map of `sectionsTower` on an affine open is an epimorphism. -/
-private theorem epi_sectionsTower_map (X : Scheme.{u})
+private theorem epi_sectionsTower_map (X : AlgebraicGeometry.Scheme.{u})
     (K : ℕᵒᵖ ⥤ DerivedCategory.{u + 1} X.Modules) (q : ℤ)
     (hqc : ∀ n : ℕ,
       ((DerivedCategory.homologyFunctor X.Modules q).obj (K.obj ⟨n⟩)).IsQuasicoherent)
     (hsurj : ∀ n : ℕ,
       Epi ((DerivedCategory.homologyFunctor X.Modules q).map
         (K.map (homOfLE (Nat.le_succ n)).op)))
-    (U : X.Opens) (hU : IsAffineOpen U) {i j : ℕᵒᵖ} (f : i ⟶ j) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) {i j : ℕᵒᵖ} (f : i ⟶ j) :
     Epi ((sectionsTower X K q U).map f) := by
   let A := sectionsTower X K q U
   have htrans (a b : ℕ) (hab : b ≤ a) : Epi (A.map (homOfLE hab).op) := by
@@ -136,14 +138,14 @@ private theorem epi_sectionsTower_map (X : Scheme.{u})
 /-- On an affine open, an inverse system in the derived category with quasi-coherent cohomology
 and epimorphic transition maps on cohomology has vanishing first derived inverse limit of
 sections. -/
-public theorem isZero_firstDerivedLimit_sections (X : Scheme.{u})
+public theorem isZero_firstDerivedLimit_sections (X : AlgebraicGeometry.Scheme.{u})
     (K : ℕᵒᵖ ⥤ DerivedCategory.{u + 1} X.Modules) (q : ℤ)
     (hqc : ∀ n : ℕ,
       ((DerivedCategory.homologyFunctor X.Modules q).obj (K.obj ⟨n⟩)).IsQuasicoherent)
     (hsurj : ∀ n : ℕ,
       Epi ((DerivedCategory.homologyFunctor X.Modules q).map
         (K.map (homOfLE (Nat.le_succ n)).op)))
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     IsZero (Rlim.firstDerivedLimit (sectionsTower X K q U)) := by
   let A := sectionsTower X K q U
   have hML : (A ⋙ forget Ab.{u}).IsMittagLeffler :=
@@ -157,3 +159,4 @@ public theorem isZero_firstDerivedLimit_sections (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

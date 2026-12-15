@@ -57,6 +57,7 @@ All in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite`.
   degrees `≥ d + n`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,7 +70,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe w w' u
 
@@ -223,7 +224,7 @@ the sections of an injective abelian sheaf over the Mayer--Vietoris square of tw
 exact. -/
 theorem shortExact_zariskiMayerVietorisComplex
     (I : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) (hI : Injective I) :
-    (NatTrans.appShortComplex (zariskiMayerVietorisFst S A B) (zariskiMayerVietorisSnd S A B)
+    (CategoryTheory.NatTrans.appShortComplex (zariskiMayerVietorisFst S A B) (zariskiMayerVietorisSnd S A B)
       (zariskiMayerVietorisFst_comp_snd S A B) I).ShortExact := by
   have := hI
   exact ShortComplex.shortExact_of_iso (zariskiMayerVietorisComplexIso S A B I).symm
@@ -252,13 +253,13 @@ theorem isZero_rightDerived_zariskiDirectImageSections_sup
     (hA : IsZero (((zariskiDirectImageSections S A).rightDerived (q + 1)).obj F))
     (hB : IsZero (((zariskiDirectImageSections S B).rightDerived (q + 1)).obj F)) :
     IsZero (((zariskiDirectImageSections S (A ⊔ B)).rightDerived (q + 1)).obj F) := by
-  obtain ⟨delta, -, hex⟩ := longExact_rightDerived_of_shortExact_on_injectives
+  obtain ⟨delta, -, hex⟩ := CategoryTheory.longExact_rightDerived_of_shortExact_on_injectives
     (zariskiMayerVietorisFst S A B) (zariskiMayerVietorisSnd S A B)
     (zariskiMayerVietorisFst_comp_snd S A B) (shortExact_zariskiMayerVietorisComplex S A B)
   have hmid : IsZero (((zariskiDirectImageSections S A ⊞ zariskiDirectImageSections S B
       ).rightDerived (q + 1)).obj F) :=
     IsZero.of_iso (isZero_biprod_obj_of_isZero _ _ F hA hB)
-      ((Functor.rightDerivedBiprodIso (zariskiDirectImageSections S A)
+      ((CategoryTheory.Functor.rightDerivedBiprodIso (zariskiDirectImageSections S A)
         (zariskiDirectImageSections S B) (q + 1)).app F)
   exact ((hex q F).exact 2).isZero_of_both_isZero hAB hmid
 
@@ -281,7 +282,7 @@ theorem isZero_rightDerived_zariskiDirectImageSections_bot
     NatTrans.ext (funext fun G => (hzero G).eq_of_src _ _)
   rw [IsZero.iff_id_eq_zero]
   have h := congrArg (fun t => (NatTrans.rightDerived t p).app F) hid
-  simpa only [NatTrans.rightDerived_id, NatTrans.rightDerived_zero, NatTrans.id_app,
+  simpa only [NatTrans.rightDerived_id, CategoryTheory.NatTrans.rightDerived_zero, NatTrans.id_app,
     NatTrans.app_zero] using h
 
 /-- **`Γ_X = Γ(Cris(X/S), -)`**: the sections of `u_{X/S, *}` over the whole of `X` are the
@@ -357,7 +358,7 @@ theorem isZero_rightDerived_globalSections_of_finiteCover
   have h := isZero_rightDerived_zariskiDirectImageSections_iSup S F d n U hU p hp
   rw [hcov] at h
   exact IsZero.of_iso h
-    ((Functor.rightDerivedIsoOfNatIso (zariskiDirectImageSectionsTopIso S) p).app F).symm
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (zariskiDirectImageSectionsTopIso S) p).app F).symm
 
 /-- **Vanishing of crystalline cohomology from a finite open covering, abelian form.** Let
 `U₀, …, U_{n-1}` be opens of `X` with `X = ⋃ U_i`, and `F` an abelian sheaf on `Cris(X/S)`.
@@ -425,3 +426,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

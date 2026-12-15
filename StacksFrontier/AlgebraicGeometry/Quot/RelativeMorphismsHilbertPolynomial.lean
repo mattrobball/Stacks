@@ -52,17 +52,19 @@ Stacks 0DPR takes `ℳ = pr₁^* 𝒩 ⊗ pr₂^* ℒ` (`AlgebraicGeometry.Space
 * [Stacks Project, Tag 0D1A](https://stacks.math.columbia.edu/tag/0D1A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **`Hilb^{P, L}_{X/Y}`** (Stacks 0DPG with `E_n = L^{⊗ n}`): for `f : X ⟶ Y` of finite
 presentation, an invertible `𝒪_X`-module `L` and `P : ℤ → ℤ`, the subfunctor of the Hilbert
@@ -87,7 +89,7 @@ def hilbertPolynomialSubfunctor (f : X ⟶ Y) (hf : IsFinitePresentation B S hS 
 
 end General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -124,3 +126,4 @@ theorem mem_relativeHomHilbertPolynomial_iff {T : (BigFppfOver B S hS)ᵒᵖ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

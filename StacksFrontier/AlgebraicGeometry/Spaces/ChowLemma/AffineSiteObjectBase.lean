@@ -65,26 +65,26 @@ theorem isHProjective_of_isHQuasiProjective_of_isProper {X S : Scheme.{u}} {f : 
     (hf : IsHQuasiProjective f) [IsProper f] : IsHProjective f := by
   obtain ⟨n, i, hi, -, hig⟩ := hf
   have := hi
-  have : IsProper (i ≫ (projectiveSpaceOver n S ↘ S)) := by rw [hig]; infer_instance
-  have : IsProper i := IsProper.of_comp i (projectiveSpaceOver n S ↘ S)
+  have : IsProper (i ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)) := by rw [hig]; infer_instance
+  have : IsProper i := IsProper.of_comp i (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
   exact ⟨n, i, .of_isPreimmersion i i.isClosedMap.isClosed_range, hig⟩
 
 end Stacks.HProjective
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- An object of the big fppf site of `S` with affine underlying scheme `T₀` is isomorphic to the
 spectrum of `Γ(T₀, ⊤)`, viewed as an object of the site over `S` along `T₀.isoSpec.inv ≫ T.hom`.
 The spectrum lies in the site, its size being at most that of `T₀`. -/
-theorem exists_siteObject_iso_of_isAffine (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_siteObject_iso_of_isAffine (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) :
     ∃ (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) (a : Spec A ⟶ S),
-      Nonempty (siteObject B S hS hA a ≅ T) := by
-  let T₀ := (BigFppfOver.toScheme B S hS).obj T
+      Nonempty (Stacks.AlgebraicGeometry.siteObject B S hS hA a ≅ T) := by
+  let T₀ := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T
   have hA : B.Contains (Spec Γ(T₀, ⊤)) :=
-    lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact T₀.isoSpec.inv) T.left.property
+    lt_of_le_of_lt (Stacks.AlgebraicGeometry.Scheme.size_le_of_mono_quasiCompact T₀.isoSpec.inv) T.left.property
   refine ⟨Γ(T₀, ⊤), hA, T₀.isoSpec.inv ≫ T.hom.hom, ⟨Over.isoMk
     (ObjectProperty.isoMk _ T₀.isoSpec.symm) ?_⟩⟩
   ext
@@ -101,25 +101,25 @@ schemes.
 This is `AlgebraicGeometry.Space.exists_chowSchemeCover_over_spec` transported along the
 isomorphism `AlgebraicGeometry.Space.exists_siteObject_iso_of_isAffine` between `T` and the
 spectrum of its global sections. -/
-theorem exists_chowSchemeCover_over_affine (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (g : X ⟶ yoneda.obj T) (hsep : IsSeparated B S hS g) (hft : IsFiniteType B S hS g) :
-    ∃ (X' : BigFppfOver B S hS) (ψ : X' ⟶ T) (p : yoneda.obj X' ⟶ X),
-      IsProper B S hS p ∧ IsSurjective B S hS p ∧ p ≫ g = yoneda.map ψ ∧
-        IsHQuasiProjective ((BigFppfOver.toScheme B S hS).map ψ) := by
-  obtain ⟨A, hA, a, ⟨e⟩⟩ := exists_siteObject_iso_of_isAffine B S hS T hT
-  have hsep' : IsSeparated B S hS (g ≫ yoneda.map e.inv) :=
-    isSeparated_of_arrowIso B S hS g _ (𝟙 _) (yoneda.map e.inv) (by simp) hsep
-  have hft' : IsFiniteType B S hS (g ≫ yoneda.map e.inv) :=
-    isFiniteType_of_arrowIso B S hS g _ (𝟙 _) (yoneda.map e.inv) (by simp) hft
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_chowSchemeCover_over_affine (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (g : X ⟶ yoneda.obj T) (hsep : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS g) (hft : Stacks.AlgebraicGeometry.Space.IsFiniteType B S hS g) :
+    ∃ (X' : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ψ : X' ⟶ T) (p : yoneda.obj X' ⟶ X),
+      Stacks.AlgebraicGeometry.Space.IsProper B S hS p ∧ Stacks.AlgebraicGeometry.Space.IsSurjective B S hS p ∧ p ≫ g = yoneda.map ψ ∧
+        Stacks.AlgebraicGeometry.IsHQuasiProjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) := by
+  obtain ⟨A, hA, a, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.Space.exists_siteObject_iso_of_isAffine B S hS T hT
+  have hsep' : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (g ≫ yoneda.map e.inv) :=
+    Stacks.AlgebraicGeometry.Space.isSeparated_of_arrowIso B S hS g _ (𝟙 _) (yoneda.map e.inv) (by simp) hsep
+  have hft' : Stacks.AlgebraicGeometry.Space.IsFiniteType B S hS (g ≫ yoneda.map e.inv) :=
+    Stacks.AlgebraicGeometry.Space.isFiniteType_of_arrowIso B S hS g _ (𝟙 _) (yoneda.map e.inv) (by simp) hft
   obtain ⟨X', ψ, p, hp, hps, hw, hqp⟩ :=
-    exists_chowSchemeCover_over_spec B S hS A hA a hX (g ≫ yoneda.map e.inv) hsep' hft'
+    Stacks.AlgebraicGeometry.Space.exists_chowSchemeCover_over_spec B S hS A hA a hX (g ≫ yoneda.map e.inv) hsep' hft'
   refine ⟨X', ψ ≫ e.hom, p, hp, hps, ?_, ?_⟩
   · rw [yoneda.map_comp, ← hw, Category.assoc, Category.assoc, ← yoneda.map_comp, e.inv_hom_id,
       yoneda.map_id, Category.comp_id]
   · refine Stacks.HProjective.isHQuasiProjective_of_iso (Iso.refl _)
-      ((BigFppfOver.toScheme B S hS).mapIso e) ?_ hqp
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso e) ?_ hqp
     simp
 
 /-- **The Chow diagram of the proof of Stacks 08AR.** Let `T` be an object of the big fppf site
@@ -132,24 +132,24 @@ This is `AlgebraicGeometry.Space.exists_chowSchemeCover_over_affine`; the compos
 is proper, hence so is `ψ` (properness of a morphism of the site is read on its Yoneda image by
 `AlgebraicGeometry.Space.presheaf_isProper_iff`), and a proper H-quasi-projective morphism is
 H-projective. -/
-theorem exists_chowSchemeCover_of_isProper_over_affine (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (g : X ⟶ yoneda.obj T) (hg : IsProper B S hS g) :
-    ∃ (X' : BigFppfOver B S hS) (ψ : X' ⟶ T) (p : yoneda.obj X' ⟶ X),
-      IsProper B S hS p ∧ IsSurjective B S hS p ∧ p ≫ g = yoneda.map ψ ∧
-        _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map ψ) ∧
-        Stacks.HProjective.IsHProjective ((BigFppfOver.toScheme B S hS).map ψ) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_chowSchemeCover_of_isProper_over_affine (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (g : X ⟶ yoneda.obj T) (hg : Stacks.AlgebraicGeometry.Space.IsProper B S hS g) :
+    ∃ (X' : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ψ : X' ⟶ T) (p : yoneda.obj X' ⟶ X),
+      Stacks.AlgebraicGeometry.Space.IsProper B S hS p ∧ Stacks.AlgebraicGeometry.Space.IsSurjective B S hS p ∧ p ≫ g = yoneda.map ψ ∧
+        _root_.AlgebraicGeometry.IsProper ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) ∧
+        Stacks.HProjective.IsHProjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) := by
   obtain ⟨X', ψ, p, hp, hps, hw, hqp⟩ :=
-    exists_chowSchemeCover_over_affine B S hS T hT hX g hg.1 hg.2.1
-  have hyψ : IsProper B S hS (yoneda.map ψ) := by
+    Stacks.AlgebraicGeometry.Space.exists_chowSchemeCover_over_affine B S hS T hT hX g hg.1 hg.2.1
+  have hyψ : Stacks.AlgebraicGeometry.Space.IsProper B S hS (yoneda.map ψ) := by
     rw [← hw]
-    exact isProper_comp' B S hS p g hX (isAlgebraicSpace_yoneda B S hS T) hp hg
-  have hψ : _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map ψ) :=
-    (presheaf_yoneda_map_iff B S hS
+    exact Stacks.AlgebraicGeometry.Space.isProper_comp' B S hS p g hX (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T) hp hg
+  have hψ : _root_.AlgebraicGeometry.IsProper ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) :=
+    (Stacks.AlgebraicGeometry.Space.presheaf_yoneda_map_iff B S hS
       (P := @_root_.AlgebraicGeometry.IsProper.{u}) inferInstance ψ).1
-      ((presheaf_isProper_iff B S hS (yoneda.map ψ) (isAlgebraicSpace_yoneda B S hS X')
-        (isAlgebraicSpace_yoneda B S hS T) (Functor.relativelyRepresentable.map _ ψ)).1 hyψ)
+      ((Stacks.AlgebraicGeometry.Space.presheaf_isProper_iff B S hS (yoneda.map ψ) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS X')
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T) (Functor.relativelyRepresentable.map _ ψ)).1 hyψ)
   have := hψ
   exact ⟨X', ψ, p, hp, hps, hw, hψ,
     Stacks.HProjective.isHProjective_of_isHQuasiProjective_of_isProper hqp⟩

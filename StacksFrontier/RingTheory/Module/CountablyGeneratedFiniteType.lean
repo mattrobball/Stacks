@@ -47,6 +47,7 @@ relates them, and the geometric consumer instantiates all of them in one univers
 are not referred to here.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped Pointwise
@@ -54,11 +55,12 @@ open scoped Pointwise
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- A module admitting a basis indexed by an at most countable type is countably generated: the
 range of the basis is a countable spanning set. -/
 theorem CountablyGenerated.of_basis {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
-    [Countable ι] (b : Basis ι R M) : Module.CountablyGenerated R M :=
+    [Countable ι] (b : Module.Basis ι R M) : Module.CountablyGenerated R M :=
   ⟨Set.range b, Set.countable_range _, b.span_eq⟩
 
 /-- **Countable generation is transitive along a tower.** If `S` is countably generated as an
@@ -100,3 +102,4 @@ theorem countablyGenerated_of_finiteType_of_finite (R S N : Type*) [CommRing R] 
 end Module
 
 end
+end Stacks

@@ -284,7 +284,7 @@ private lemma comparisonNatTrans_commShift (bc : BaseChangeData.{w} O)
     dsimp [K, RGamma]
     infer_instance
   let : NatTrans.CommShift τ ℤ := restrictionMapNatTrans_commShift.{w} O a
-  exact Adjunction.natTrans_commShift_of_homEquiv_symm ℤ adj H K τ _ fun _ ↦ rfl
+  exact CategoryTheory.Adjunction.natTrans_commShift_of_homEquiv_symm ℤ adj H K τ _ fun _ ↦ rfl
 
 /-! ### Grothendieck abelianness of the categories in play -/
 
@@ -350,10 +350,10 @@ private lemma isQC_stableUnderRetracts :
 
 /-- **Stacks 0GYW**, saturation: a direct summand of a cartesian object is cartesian. -/
 @[stacks 0GYW "saturated"]
-instance isQC_isSaturated : ObjectProperty.IsSaturated (IsQC.{w} bc) :=
+instance isQC_isSaturated : CategoryTheory.ObjectProperty.IsSaturated (IsQC.{w} bc) :=
   letI : CategoryTheory.ObjectProperty.IsStableUnderRetracts (IsQC.{w} bc) :=
     isQC_stableUnderRetracts.{w} bc
-  ObjectProperty.IsSaturated.of_isStableUnderRetracts (IsQC.{w} bc)
+  CategoryTheory.ObjectProperty.IsSaturated.of_isStableUnderRetracts (IsQC.{w} bc)
 
 /-- For each `a`, the objects at which the comparison map at `a` is invertible form a triangulated
 subcategory of `D(O)`. -/

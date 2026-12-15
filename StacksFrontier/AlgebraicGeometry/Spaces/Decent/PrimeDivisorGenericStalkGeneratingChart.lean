@@ -60,19 +60,21 @@ point of `V` over `ξ` are such a pair.
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -94,7 +96,7 @@ theorem PrimeDivisor.pointsMap_genericStalkMorphism_eq_genericPoint
     refine (pointsToScheme_pointsMap_yoneda B S hS
       (Z.genericStalkSpecToChart B S hS hX hdec) q).trans ?_
     rw [Z.toScheme_map_genericStalkSpecToChart B S hS hX hdec, hq]
-    exact Scheme.fromSpecStalk_closedPoint
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   -- so it is the point `u` of the elementary étale neighbourhood
   have heq : pointsMap B S hS (Z.genericStalkSpace B S hS hX hdec).obj
         (yoneda.map (Z.genericStalkSpecToChart B S hS hX hdec)) q =
@@ -443,7 +445,7 @@ theorem PrimeDivisor.genericStalkChartMap_chartToIdEtaleChart
   rfl
 
 variable (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hX hInt hN in
 /-- **The coefficient of Stacks 0EPR is the image of a unit of `𝒪_{U, u}` wherever the section
@@ -503,3 +505,4 @@ theorem canonicalRatioIsUnitOnGeneratingChart :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

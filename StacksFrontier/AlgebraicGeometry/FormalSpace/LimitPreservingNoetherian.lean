@@ -44,9 +44,10 @@ Noetherian formal algebraic space over `S` whose reduction `W_red` is locally of
 * [Stacks Project, Tag 0GHC](https://stacks.math.columbia.edu/tag/0GHC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -108,19 +109,20 @@ theorem RingHom.FiniteType.of_comp_of_surjective_of_ker_le_nilradical {R A T : T
     (Algebra.FiniteType.of_quotient_of_fg_of_le_nilradical hfg hnil)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism out of a locally Noetherian scheme is locally of finite type as soon as its
 restriction to the reduction is. -/
-theorem locallyOfFiniteType_of_nilradical_subschemeι_comp {X Y : Scheme.{u}}
+theorem locallyOfFiniteType_of_nilradical_subschemeι_comp {X Y : AlgebraicGeometry.Scheme.{u}}
     [_root_.AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ Y)
-    (h : LocallyOfFiniteType (X.nilradical.subschemeι ≫ f)) : LocallyOfFiniteType f := by
-  rw [HasRingHomProperty.iff_appLE (P := @LocallyOfFiniteType)] at h ⊢
+    (h : AlgebraicGeometry.LocallyOfFiniteType (X.nilradical.subschemeι ≫ f)) : AlgebraicGeometry.LocallyOfFiniteType f := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @AlgebraicGeometry.LocallyOfFiniteType)] at h ⊢
   intro U V e
   let i := X.nilradical.subschemeι
-  have hV' : IsAffineOpen (i ⁻¹ᵁ V.val) := V.property.preimage i
-  have key := Scheme.Hom.appLE_comp_appLE i f U V (i ⁻¹ᵁ V.val) e le_rfl
+  have hV' : AlgebraicGeometry.IsAffineOpen (i ⁻¹ᵁ V.val) := V.property.preimage i
+  have key := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE i f U V (i ⁻¹ᵁ V.val) e le_rfl
   have hc := h U ⟨_, hV'⟩ ((TopologicalSpace.Opens.map i.base).monotone e)
-  rw [← key, ← Scheme.Hom.app_eq_appLE, CommRingCat.hom_comp] at hc
+  rw [← key, ← AlgebraicGeometry.Scheme.Hom.app_eq_appLE, CommRingCat.hom_comp] at hc
   have hnoeth : IsNoetherianRing Γ(X, V.val) :=
     _root_.AlgebraicGeometry.IsLocallyNoetherian.component_noetherian V
   exact RingHom.FiniteType.of_comp_of_surjective_of_ker_le_nilradical _ _
@@ -129,7 +131,7 @@ theorem locallyOfFiniteType_of_nilradical_subschemeι_comp {X Y : Scheme.{u}}
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The reduction of a stage -/
 
@@ -142,24 +144,24 @@ theorem isReduction_siteReduction_stage {I : Type (u + 1)} [Preorder I] [Nonempt
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (X : FppfSheaf B S hS)
     (e : colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X) (i : I) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X) (i : I) :
     IsReduction B S hS X
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         (siteReduction B S hS ((BigAffineFppf.inclusion B S hS).obj (D.obj i))))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (siteReductionMap B S hS ((BigAffineFppf.inclusion B S hS).obj (D.obj i))) ≫
         colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) := by
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) := by
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda JT
-  let _ : F.Full := Sheaf.sheafifiedYoneda_full JT
-  let _ : F.Faithful := Sheaf.sheafifiedYoneda_faithful JT
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda JT
+  let _ : F.Full := CategoryTheory.Sheaf.sheafifiedYoneda_full JT
+  let _ : F.Faithful := CategoryTheory.Sheaf.sheafifiedYoneda_faithful JT
   let _ : PreservesLimitsOfShape WalkingCospan F := by
-    dsimp [F, Sheaf.sheafifiedYoneda]
+    dsimp [F, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   let P := MorphismProperty.inverseImage
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let _ : P.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   let _ : P.IsStableUnderComposition :=
@@ -181,7 +183,7 @@ theorem isReduction_siteReduction_stage {I : Type (u + 1)} [Preorder I] [Nonempt
     relative_uliftYoneda_of_sheafifiedYoneda B S hS P hr
   let ε : F ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
         (sheafToPresheaf JT (Type (u + 1))) ≪≫ JT.uliftYonedaCompSheafToPresheaf
   have hatlas : (uliftYoneda.{u + 1}).obj Tred ≅ (F.obj Tred).obj := (ε.app Tred).symm
   refine isReduction_of_isRepresentableThickening B S hS _ ?_ ?_ hrU
@@ -201,57 +203,57 @@ theorem hasFinitelyPresentedStages_of_weakIdealColimitPresentation {A : Type u} 
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     (hA : TopologicalRing.IsWeaklyAdmissible A) {X : FppfSheaf B S hS}
     (P : WeakIdealColimitPresentation B S hS A X)
-    (hfp : ∀ J : WeakIdeals A, LocallyOfFinitePresentation
+    (hfp : ∀ J : WeakIdeals A, AlgebraicGeometry.LocallyOfFinitePresentation
       (B.inclusion.map ((BigAffineFppf.inclusion B S hS).obj (P.diagram.obj J)).hom)) :
     HasFinitelyPresentedStages B S hS X := by
   classical
   have : Nonempty (WeakIdeals A) := weakIdeals_nonempty A hA
   have : IsDirected (WeakIdeals A) (· ≤ ·) := weakIdeals_directed A
   let : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Full :=
-    Sheaf.sheafifiedYoneda_full (BigFppfOver.topology B S hS)
-  let : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Faithful :=
-    Sheaf.sheafifiedYoneda_faithful (BigFppfOver.topology B S hS)
+  let : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Full :=
+    CategoryTheory.Sheaf.sheafifiedYoneda_full (BigFppfOver.topology B S hS)
+  let : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Faithful :=
+    CategoryTheory.Sheaf.sheafifiedYoneda_faithful (BigFppfOver.topology B S hS)
   have hm : ∀ {a b : WeakIdeals A} (h : a ≤ b),
       (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (homOfLE h) ≫
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (homOfLE h) ≫
         colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) b ≫ P.colimitIso.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) b ≫ P.colimitIso.inv =
       colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) a ≫ P.colimitIso.inv :=
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) a ≫ P.colimitIso.inv :=
     fun h ↦ colimit.w_assoc _ (homOfLE h) _
   intro T hT t₁ t₂
   obtain ⟨i₁, g₁, hg₁⟩ := exists_factor_from_affine_stage B S hS (WeakIdeals A) P.diagram
     (fun _ _ f ↦ weak_quotient_transition_closed_immersion B S hS A X P f) X P.colimitIso T hT
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t₁)
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t₁)
   obtain ⟨i₂, g₂, hg₂⟩ := exists_factor_from_affine_stage B S hS (WeakIdeals A) P.diagram
     (fun _ _ f ↦ weak_quotient_transition_closed_immersion B S hS A X P f) X P.colimitIso T hT
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t₂)
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t₂)
   obtain ⟨k, h₁, h₂⟩ := directed_of (· ≤ ·) i₁ i₂
   have hmono : Mono (colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ P.colimitIso.inv) := by
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ P.colimitIso.inv) := by
     have := weak_quotient_colimit_injection_mono B S hS A X P k
     exact mono_comp _ _
   refine ⟨(BigAffineFppf.inclusion B S hS).obj (P.diagram.obj k),
-    Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
       (colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ P.colimitIso.inv),
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ P.colimitIso.inv),
     hfp k, ?_,
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).preimage
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).preimage
       (g₁ ≫ (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (homOfLE h₁)),
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).preimage
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (homOfLE h₁)),
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).preimage
       (g₂ ≫ (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (homOfLE h₂)), ?_, ?_⟩
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (homOfLE h₂)), ?_, ?_⟩
   · intro T' a b _ hab
-    apply (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
+    apply (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
     rw [← cancel_mono (colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ P.colimitIso.inv)]
-    apply (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
-    rwa [Sheaf.sectionEquiv_map_comp, Sheaf.sectionEquiv_map_comp]
-  · rw [← Sheaf.sectionEquiv_map_comp, Functor.map_preimage, Category.assoc, hm, hg₁,
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ P.colimitIso.inv)]
+    apply (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
+    rwa [CategoryTheory.Sheaf.sectionEquiv_map_comp, CategoryTheory.Sheaf.sectionEquiv_map_comp]
+  · rw [← CategoryTheory.Sheaf.sectionEquiv_map_comp, Functor.map_preimage, Category.assoc, hm, hg₁,
       Equiv.apply_symm_apply]
-  · rw [← Sheaf.sectionEquiv_map_comp, Functor.map_preimage, Category.assoc, hm, hg₂,
+  · rw [← CategoryTheory.Sheaf.sectionEquiv_map_comp, Functor.map_preimage, Category.assoc, hm, hg₂,
       Equiv.apply_symm_apply]
 
 /-! ### Stages over a reduction of finite type -/
@@ -269,9 +271,9 @@ theorem locallyOfFiniteType_hom_of_isReduction_of_isEtale {W Wred U : FppfSheaf 
     (het : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) f.hom hrep)
     (Z : BigFppfOver B S hS)
-    {r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Z ⟶ U}
+    {r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Z ⟶ U}
     (hZ : IsReduction B S hS U _ r) :
-    LocallyOfFiniteType (B.inclusion.map Z.hom) := by
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map Z.hom) := by
   let JT := BigFppfOver.topology B S hS
   let : JT.Subcanonical := bigFppfOver_subcanonical B S hS
   have sq : IsPullback (pullback.fst f iW) (pullback.snd f iW) f iW :=
@@ -279,8 +281,8 @@ theorem locallyOfFiniteType_hom_of_isReduction_of_isEtale {W Wred U : FppfSheaf 
   have hsmooth : Space.HasPropertyULift.{u + 1} B S hS
       (Space.smoothPropertyULift.{u + 1} B S hS) f.hom hrep := fun V ξ ↦
     holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site B S hS
-      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
-      (fun k hk ↦ by have : Etale k := hk; infer_instance) _ (het V ξ)
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (fun k hk ↦ by have : AlgebraicGeometry.Etale k := hk; infer_instance) _ (het V ξ)
   have hR := isReduction_pullback_reduction_of_smooth B S hS hU hW hrep hsmooth hred sq
   obtain ⟨g, hg, -⟩ := hR.universal _ hZ.algebraic hZ.reduced r
   have hgiso : IsIso g := IsReduction.isIso_of_comp_eq B S hS hZ hR hg
@@ -292,9 +294,9 @@ theorem locallyOfFiniteType_hom_of_isReduction_of_isEtale {W Wred U : FppfSheaf 
   obtain ⟨V, q, hqS, hqE⟩ := hred.algebraic.exists_atlas
   have hsnd : Space.IsEtaleULift.{u + 1} B S hS (pullback.snd f iW).hom :=
     isEtaleULift_of_targetChart B S hS hred.algebraic _ V q hqS hqE (hsndP V q)
-  let ε : Sheaf.sheafifiedYoneda JT ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
+  let ε : CategoryTheory.Sheaf.sheafifiedYoneda JT ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
         (sheafToPresheaf JT (Type (u + 1))) ≪≫ JT.uliftYonedaCompSheafToPresheaf
   have ha := isEtaleULift_precomp_iso B S hS ((ε.app Z).symm ≪≫ asIso g.hom) _ hsnd
   have harel := (Space.isEtaleULift_iff_relative_etale B S hS _).1 ha
@@ -304,7 +306,7 @@ theorem locallyOfFiniteType_hom_of_isReduction_of_isEtale {W Wred U : FppfSheaf 
   have : IsIso (terminal.from ((uliftYoneda.{u + 1}).obj T₀)) :=
     isIso_of_isTerminal hterm terminalIsTerminal _
   have hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
         (terminal.from ((uliftYoneda.{u + 1}).obj T₀)) := by
     simpa using MorphismProperty.RespectsIso.postcomp _
@@ -331,7 +333,7 @@ theorem locallyOfFinitePresentation_stage_of_isReduction
     {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     [IsNoetherianRing A] (hA : TopologicalRing.IsWeaklyAdmissible A)
     (P : WeakIdealColimitPresentation B S hS A U) (J : WeakIdeals A) :
-    LocallyOfFinitePresentation
+    AlgebraicGeometry.LocallyOfFinitePresentation
       (B.inclusion.map ((BigAffineFppf.inclusion B S hS).obj (P.diagram.obj J)).hom) := by
   have hne : Nonempty (WeakIdeals A) := weakIdeals_nonempty A hA
   have hdir : IsDirected (WeakIdeals A) (· ≤ ·) := weakIdeals_directed A
@@ -345,7 +347,7 @@ theorem locallyOfFinitePresentation_stage_of_isReduction
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D'.map g)) :=
     fun _ _ g ↦ weak_quotient_transition_isThickening B S hS A U P _
   let e' : colimit (D' ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ U :=
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ U :=
     HasColimit.isoOfEquivalence (weakIdealsULiftEquivalence A) (Iso.refl _) ≪≫ P.colimitIso.symm
   have hZ := isReduction_siteReduction_stage B S hS D' hD' U e' (ULift.up J)
   let Z : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj (P.diagram.obj J)
@@ -358,8 +360,8 @@ theorem locallyOfFinitePresentation_stage_of_isReduction
       Functor.map_preimage]
   rw [hcomp] at hlftZ
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj Z.left) :=
-    isLocallyNoetherian_of_isOpenImmersion (P.quotientIso J).hom
-  have : LocallyOfFiniteType (B.inclusion.map Z.hom) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (P.quotientIso J).hom
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map Z.hom) :=
     locallyOfFiniteType_of_nilradical_subschemeι_comp _ hlftZ
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) :=
     ‹_root_.AlgebraicGeometry.IsLocallyNoetherian S›
@@ -388,3 +390,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

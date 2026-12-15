@@ -38,13 +38,14 @@ complexes of filtered projective objects.
 * [Stacks Project, Tag 03TB](https://stacks.math.columbia.edu/tag/03TB)
 -/
 
+namespace Stacks
 add_to_stacks 03TB "injective case" CochainComplex.FilteredDerivedCategory.toPlus
 add_to_stacks 03TB "injective equivalence"
   CochainComplex.FilteredDerivedCategory.isEquivalence_isTriangulated_toPlus_and_squares
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject Opposite
 
 universe v u
 
@@ -514,3 +515,4 @@ theorem filteredProjectiveMinusToDerivedMinus_isEquivalence [EnoughProjectives A
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

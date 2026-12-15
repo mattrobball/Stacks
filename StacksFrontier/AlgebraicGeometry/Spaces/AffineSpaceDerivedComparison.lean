@@ -67,6 +67,7 @@ model.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -74,7 +75,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -82,13 +83,14 @@ universe u
 /-! ### The modules on an affine algebraic space and on the small étale site of its chart -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance high]
-  _root_.AlgebraicGeometry.SmallEtale.abelianSheafOfModulesStructureSheaf
+  SmallEtale.abelianSheafOfModulesStructureSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (U : BigFppfOver B S hS) (e : F ≅ yoneda.obj U)
 
@@ -139,8 +141,8 @@ are reindexings along equivalences of ringed sites, under which quasi-coherence 
 (Stacks 03DM for clause (6) of Stacks 03DL). -/
 theorem isQuasicoherentOnSite_affineChartModuleEquivalence_functor_obj_iff
     (M : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U)) :
-    ((affineChartModuleEquivalence B S hS F hF U e).functor.obj M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((affineChartModuleEquivalence B S hS F hF U e).functor.obj M)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   (Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff (J' := SmallEtale.topology B S hS F)
       (SmallEtale.congr B S hS e)
       (representedStructureRingSheaf B S hS U) _).trans
@@ -149,8 +151,8 @@ theorem isQuasicoherentOnSite_affineChartModuleEquivalence_functor_obj_iff
 /-- The inverse of the equivalence `Mod(U_étale, 𝒪) ≌ Mod(𝒪_X)` matches quasi-coherence too. -/
 theorem isQuasicoherentOnSite_affineChartModuleEquivalence_inverse_obj_iff
     (G : Modules.{u, u} B S hS F hF) :
-    ((affineChartModuleEquivalence B S hS F hF U e).inverse.obj G).IsQuasicoherentOnSite ↔
-      G.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((affineChartModuleEquivalence B S hS F hF U e).inverse.obj G)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) :=
   (isQuasicoherentOnSite_affineChartModuleEquivalence_functor_obj_iff B S hS F hF U e _).symm.trans
     ((SheafOfModules.isQuasicoherentOnSite _).prop_iff_of_iso
       ((affineChartModuleEquivalence B S hS F hF U e).counitIso.app G))
@@ -164,7 +166,7 @@ scheme is an equivalence, and the equivalence of module categories
 `AlgebraicGeometry.Space.affineChartModuleEquivalence` matches quasi-coherence, which transports
 it (`Stacks.DerivedComparison.isEquivalence_comparison_of_equivalence`). -/
 theorem isEquivalence_quasicoherentDerivedComparison_of_iso
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     (quasicoherentDerivedComparison B S hS F hF).IsEquivalence := by
   let : HasDerivedCategory (SheafOfModules.{u}
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf) := HasDerivedCategory.standard _
@@ -176,7 +178,7 @@ theorem isEquivalence_quasicoherentDerivedComparison_of_iso
   let : HasDerivedCategory (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (representedSchemeStructureSheaf B S hS U)).FullSubcategory :=
     HasDerivedCategory.standard _
-  have := _root_.AlgebraicGeometry.SmallEtale.isEquivalence_derivedQcohOnSiteComparison_of_isAffine
+  have := SmallEtale.isEquivalence_derivedQcohOnSiteComparison_of_isAffine
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
   have : (Stacks.DerivedComparison.comparison
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -198,3 +200,4 @@ theorem isEquivalence_quasicoherentDerivedComparison_of_isAffineSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

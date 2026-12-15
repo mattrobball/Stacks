@@ -65,15 +65,17 @@ and (Sch/S)_fppf" and discharging it belongs to Stacks 0DEW, not here.
 * [Stacks Project, Tag 0DEW](https://stacks.math.columbia.edu/tag/0DEW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The outstanding predicate of the `τ`-indexed reduction of Stacks 03DX (1), discharged at
 `τ = fppf`.**  At `τ = fppf` the predicate is
@@ -105,3 +107,4 @@ public noncomputable def baseAssociatedModuleEquivalenceOnSite_fppf :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

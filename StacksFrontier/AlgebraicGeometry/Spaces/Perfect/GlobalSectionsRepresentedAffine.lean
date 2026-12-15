@@ -33,6 +33,7 @@ morphisms vanish as soon as `RΓ(U, Rf_* M)` lies in degrees `< i` in `D(R)`.
 latter vanish when `RΓ(U, N)` lies in negative degrees since `R` is projective.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
@@ -50,7 +51,7 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
@@ -68,19 +69,20 @@ theorem IsPseudoCoherent.exists_isLE {R : Type w} [Ring R] [HasDerivedCategory (
 end StacksDraft.PseudoCoherence
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   isGrothendieckAbelian_ringedToposStructureRingSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Morphisms out of `𝒪[0]` on an affine represented space.** For `U` with affine underlying
 scheme and `N` in `D(𝒪_{h_U})` with `RΓ(U, N)` in degrees `≤ a`, every morphism `𝒪[0] ⟶ N⟦q⟧`
 with `a < q` vanishes. -/
 theorem eq_zero_of_isLE_representedAffineDerivedSections (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (N : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)))
     {a q : ℤ} (hN : ((representedAffineDerivedSections B S hS U).obj N).IsLE a) (hq : a < q)
     (g : (DerivedCategory.singleFunctor _ 0).obj
@@ -133,3 +135,4 @@ end GlobalSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

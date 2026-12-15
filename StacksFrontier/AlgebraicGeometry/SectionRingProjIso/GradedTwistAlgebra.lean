@@ -71,7 +71,7 @@ variable {X : Scheme.{u}} (L : X.Modules) [IsInvertibleModule X L]
 ring of an ample invertible module `𝓛`. -/
 def pbTwistGradedAlgebra (hL : Stacks.Ample.IsAmple X L) :
     SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf :=
-  pullbackGradedAlgebra (projHomOfIsAmple L hL).toLRSHom.toShHom (integerTwistAlgebra (grading L))
+  pullbackGradedAlgebra (projHomOfIsAmple L hL).toLRSHom.toShHom (integerTwistAlgebra (AmpleFiniteAvoidance.grading L))
 
 /-- The degree-`n` piece of `r^*(⨁_{n ∈ ℤ} 𝒪_{Proj A}(n))` is the `n`-th pulled-back twist, on
 the nose. -/
@@ -87,7 +87,7 @@ Stacks Tag 01PZ, under the hypothesis `hmul` that the twist multiplications of `
 isomorphisms after pullback along `r`. -/
 def gradedTwistComparison (hL : Stacks.Ample.IsAmple X L)
     (hmul : ∀ i j : ℤ, IsIso ((pullbackFunctor (projHomOfIsAmple L hL).toLRSHom.toShHom).map
-      (SheafOfModules.GradedAlgebra.mulSheaf (integerTwistAlgebra (grading L)) i j))) :
+      (SheafOfModules.GradedAlgebra.mulSheaf (integerTwistAlgebra (AmpleFiniteAvoidance.grading L)) i j))) :
     letI : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf (isSheafStruct X) L :=
       Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ inferInstance
     pbTwistGradedAlgebra L hL ≅ laurent L :=
@@ -103,7 +103,7 @@ def gradedTwistComparison (hL : Stacks.Ample.IsAmple X L)
 `Stacks.AlgebraicGeometry.GradedLaurentRecognition.pieceIso`. -/
 theorem gradedTwistComparison_hom_app (hL : Stacks.Ample.IsAmple X L)
     (hmul : ∀ i j : ℤ, IsIso ((pullbackFunctor (projHomOfIsAmple L hL).toLRSHom.toShHom).map
-      (SheafOfModules.GradedAlgebra.mulSheaf (integerTwistAlgebra (grading L)) i j)))
+      (SheafOfModules.GradedAlgebra.mulSheaf (integerTwistAlgebra (AmpleFiniteAvoidance.grading L)) i j)))
     (n : ℤ) :
     letI : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf (isSheafStruct X) L :=
       Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ inferInstance

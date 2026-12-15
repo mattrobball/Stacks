@@ -31,15 +31,17 @@ structure morphism of an algebra sheaf being a morphism of sheaves of rings only
 sections and the schemes live in the same universe.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space.AlgebraSheaf
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The sheaf of not necessarily commutative rings underlying an algebra sheaf on the small
@@ -73,3 +75,4 @@ theorem underlyingModule_eq_restrictScalars (A : AlgebraSheaf.{u, u} B S hS F hF
 end AlgebraicGeometry.Space.AlgebraSheaf
 
 end
+end Stacks

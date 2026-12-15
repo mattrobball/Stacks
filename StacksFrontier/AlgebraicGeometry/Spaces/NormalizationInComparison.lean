@@ -128,15 +128,17 @@ the proof, which runs entirely through `hcmp`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Functoriality of the integral closure -/
 
@@ -421,8 +423,8 @@ def normalizationInRepresentableIso {Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
       (pushforwardAlgebra B S hS (Over.mk f))).IsQuasicoherent)
     {X₀ Y₀ N₀ : BigFppfOver B S hS} (_eX : X.obj ≅ yoneda.obj X₀) (_eY : Y.obj ≅ yoneda.obj Y₀)
     (f₀ : Y₀ ⟶ X₀) (_hf₀ : yoneda.map f₀ = _eY.inv ≫ f.hom ≫ _eX.hom)
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀)]
-    [QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀)]
     (_hN : (BigFppfOver.toScheme B S hS).obj N₀ ≅
       ((BigFppfOver.toScheme B S hS).map f₀).normalization)
     (Z : AffineOver B S hS X) (eZ : Z.obj.left.obj ≅ yoneda.obj N₀)
@@ -441,8 +443,8 @@ theorem isRepresentable_normalizationIn {Y : AlgebraicSpaces B S hS} (f : Y ⟶ 
       (pushforwardAlgebra B S hS (Over.mk f))).IsQuasicoherent)
     {X₀ Y₀ N₀ : BigFppfOver B S hS} (eX : X.obj ≅ yoneda.obj X₀) (eY : Y.obj ≅ yoneda.obj Y₀)
     (f₀ : Y₀ ⟶ X₀) (hf₀ : yoneda.map f₀ = eY.inv ≫ f.hom ≫ eX.hom)
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀)]
-    [QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f₀)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map f₀)]
     (hN : (BigFppfOver.toScheme B S hS).obj N₀ ≅
       ((BigFppfOver.toScheme B S hS).map f₀).normalization)
     (Z : AffineOver B S hS X) (eZ : Z.obj.left.obj ≅ yoneda.obj N₀)
@@ -455,3 +457,4 @@ theorem isRepresentable_normalizationIn {Y : AlgebraicSpaces B S hS} (f : Y ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

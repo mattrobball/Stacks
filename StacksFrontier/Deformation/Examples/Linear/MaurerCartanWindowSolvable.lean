@@ -107,6 +107,7 @@ projective.
 * [Stacks Project, Tag 05EC](https://stacks.math.columbia.edu/tag/05EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -482,3 +483,4 @@ end Classification
 end Deformation.Examples.MaurerCartanWindow
 
 end
+end Stacks

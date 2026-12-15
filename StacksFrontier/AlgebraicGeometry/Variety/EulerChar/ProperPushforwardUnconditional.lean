@@ -47,11 +47,13 @@ across a module boundary does not.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,16 +72,16 @@ The coherence of `Rⁱf_*G` that the right-hand side needs in order to name `χ(
 `AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherent`. -/
 @[stacks 0BEK]
 public theorem eulerCharacteristic_eq_finsum_higherDirectImage
-    (k : Type u) [Field k] {Y X : Scheme.{u}}
-    (f : Y ⟶ X) (g : X ⟶ Spec (.of k))
-    [IsProper g] [IsProper (f ≫ g)]
-    (G : Y.Modules) [G.IsCoherent] :
+    (k : Type u) [Field k] {Y X : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ X) (g : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsProper (f ≫ g)]
+    (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)] :
     eulerCharacteristic k (f ≫ g) G =
       ∑ᶠ i : ℕ, (-1 : ℤ) ^ i *
         @eulerCharacteristic k _ X g _
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj G)
+          (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) (i : ℤ))).obj G)
           (ProperCoherenceWitness.higherDirectImageIsCoherent Y X f
-            (LocallyOfFiniteType.isLocallyNoetherian g) (IsProper.of_comp f g) G
+            (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g) (AlgebraicGeometry.IsProper.of_comp f g) G
             inferInstance i) :=
   eulerCharacteristic_eq_finsum_higherDirectImage_of_hypotheses
     ProperCoherenceWitness.higherDirectImageIsCoherent
@@ -88,3 +90,4 @@ public theorem eulerCharacteristic_eq_finsum_higherDirectImage
 end AlgebraicGeometry
 
 end
+end Stacks

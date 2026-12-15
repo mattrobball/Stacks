@@ -36,25 +36,27 @@ pulled-back triple.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ComplexAndDivisorSituation.{u, d})
 
 /-- The closed subscheme of Stacks tag 0GTZ for the triple pulled back along a morphism good for
 the triple. -/
-abbrev pullbackSubscheme {X' : Scheme.{u}} (b : X' ⟶ S.X) (hb : S.IsGoodOver b) :
+abbrev pullbackSubscheme {X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ S.X) (hb : S.IsGoodOver b) :
     (S.D.comap b).subscheme.IdealSheafData :=
   (S.pullback b hb.pullbackDefined).goodChartSubscheme hb.isGoodTriple
 
 /-- **Stacks Tag 0F8X, part (2), for a morphism good for the triple.**  The cohomology sheaves
 of `Li^*Q` are finite locally free. -/
-theorem isFiniteLocallyFree_etaDerivedPullbackRestrictHomology_of_isGoodOver {X' : Scheme.{u}}
+theorem isFiniteLocallyFree_etaDerivedPullbackRestrictHomology_of_isGoodOver {X' : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ S.X) (hb : S.IsGoodOver b) (n : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (S.etaDerivedPullbackRestrictHomology b hb.pullbackDefined
@@ -64,7 +66,7 @@ theorem isFiniteLocallyFree_etaDerivedPullbackRestrictHomology_of_isGoodOver {X'
 
 /-- **Stacks Tag 0F8X, part (3), for a morphism good for the triple and flat over `W`.**  At a
 point `t ∈ T` over `x ∈ W` the stalk of `H^n(Li^*Q)` is free of the rank of `H^n(M)_x`. -/
-theorem free_finrank_stalk_etaDerivedPullbackRestrictHomology_of_isGoodOver {X' : Scheme.{u}}
+theorem free_finrank_stalk_etaDerivedPullbackRestrictHomology_of_isGoodOver {X' : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ S.X) (hb : S.IsGoodOver b)
     (hflat : AlgebraicGeometry.Flat ((b ⁻¹ᵁ S.locallyFreeLocus).ι ≫ b)) (n : ℤ)
     (t : (S.pullbackSubscheme b hb).subscheme)
@@ -110,7 +112,7 @@ etaDerivedPullbackRestrict of `Q = Lη_{ℐ'}Lb^*M` along `T → D' → X'`, and
 stalk is Module.finrank"]
 theorem exists_closedSubscheme_goodBlowup :
     ∃ T : (S.D.comap S.goodBlowupToBase).subscheme.IdealSheafData,
-      LocallyOfFinitePresentation T.subschemeι ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation T.subschemeι ∧
       T.comap ((S.D.comap S.goodBlowupToBase).subschemeι ⁻¹ᵁ
           (S.goodBlowupToBase ⁻¹ᵁ S.locallyFreeLocus)).ι = ⊥ ∧
       (∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
@@ -148,3 +150,4 @@ theorem exists_closedSubscheme_goodBlowup :
       S.flat_ι_comp_goodBlowupToBase_locallyFreeLocus n t hw⟩
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
+end Stacks

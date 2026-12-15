@@ -52,6 +52,7 @@ becomes `1_M ⊗ ψ` (`Crystalline.DividedPowerPolynomial.polyTermEquiv_polyComp
 * [Stacks Project, Tag 07PY](https://stacks.math.columbia.edu/tag/07PY)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,9 +62,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 open Stacks.DeRham.DifferentialDescent
 
 universe u w
@@ -81,40 +82,40 @@ variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A B] (W :
 /-- The quotient `π' : Ω_{P/A} → Ω¹_{P/A,δ'}` onto the divided power differentials of
 `P = B⟨x_w : w ∈ W⟩`. -/
 abbrev polyProjection :
-    Ω[setIndexedDividedPowerPolynomialAlgebra B W⁄A] →ₗ[setIndexedDividedPowerPolynomialAlgebra B W]
-      dividedPowerDifferentials (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W) :=
+    Ω[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W⁄A] →ₗ[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+      dividedPowerDifferentials (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) :=
   (dividedPowerDifferentialRelations (A := A)
-    (setIndexedDividedPowerPolynomialDividedPowers B W)).mkQ
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)).mkQ
 
 /-- The de Rham complex of `P` over `A`, as the data that divided power descent consumes. -/
-abbrev polySource : SourceDeRham A (setIndexedDividedPowerPolynomialAlgebra B W) :=
-  sourceDeRhamOfKaehler A (setIndexedDividedPowerPolynomialAlgebra B W)
+abbrev polySource : SourceDeRham A (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) :=
+  sourceDeRhamOfKaehler A (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
 
 /-- The divided power relations of `P` are spanned by good generators, so the de Rham
 differential descends to `Ω^*_{P/A,δ'}`. -/
 theorem polyGenerationHypothesis :
     (polySource A B W).GenerationHypothesis (polyProjection A B W) :=
-  generationHypothesis_of_ker_eq_relations (setIndexedDividedPowerPolynomialDividedPowers B W) _ _
+  generationHypothesis_of_ker_eq_relations (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) _ _
     (Submodule.ker_mkQ _)
 
 /-- **The comparison `ψ : Ω¹_{B/A,δ} → Ω¹_{P/A,δ'}` of one-forms** along the coefficient
 inclusion `B → P`, which is a morphism of divided power rings. -/
 def oneFormComparison :
     dividedPowerDifferentials (A := A) B.dividedPowers →ₛₗ[algebraMap (B : Type u)
-        (setIndexedDividedPowerPolynomialAlgebra B W)]
-      dividedPowerDifferentials (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W) :=
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)]
+      dividedPowerDifferentials (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) :=
   mapDifferentialsOfDPMorphismₛₗ (A := A) (J := B.ideal) (delta := B.dividedPowers)
-    (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
     (coefficientAlgHom_isDPMorphism A B W)
 
 /-- The comparison of one-forms is compatible with the two Kähler differentials. -/
 theorem oneFormComparison_compatible (b : (B : Type u)) :
     oneFormComparison A B W
         (oneVariableBaseProjection A B (KaehlerDifferential.D A (B : Type u) b)) =
-      polyProjection A B W (KaehlerDifferential.D A (setIndexedDividedPowerPolynomialAlgebra B W)
-        (algebraMap (B : Type u) (setIndexedDividedPowerPolynomialAlgebra B W) b)) :=
+      polyProjection A B W (KaehlerDifferential.D A (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (algebraMap (B : Type u) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b)) :=
   mapDifferentialsOfDPMorphism_d (A := A) (J := B.ideal) (delta := B.dividedPowers)
-    (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
     (coefficientAlgHom_isDPMorphism A B W) b
 
 /-- The comparison of forms in every degree carries a wedge of one-forms to the wedge of their
@@ -122,10 +123,10 @@ images under `ψ`. -/
 theorem coefficientFormsMap_ιMulti_oneFormComparison (p : ℕ)
     (omega : Fin p → dividedPowerDifferentials (A := A) B.dividedPowers) :
     coefficientFormsMap A B W p (exteriorPower.ιMulti (B : Type u) p omega) =
-      exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) p
+      exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p
         (oneFormComparison A B W ∘ omega) :=
   mapDifferentialFormsOfDPMorphism_ιMulti (A := A) (J := B.ideal) (delta := B.dividedPowers)
-    (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
     (coefficientAlgHom_isDPMorphism A B W) p omega
 
 variable {M : Type w} [AddCommGroup M] [Module (B : Type u) M]
@@ -134,8 +135,8 @@ variable {M : Type w} [AddCommGroup M] [Module (B : Type u) M]
 `∇'(f ⊗ m) = f · (ψ ∘ ∇) m + (1 ⊗ m) ⊗ d f`. -/
 def polyBaseChangeConnection
     (nabla : Connection A (B : Type u) (oneVariableBaseProjection A B) M) :
-    Connection A (setIndexedDividedPowerPolynomialAlgebra B W) (polyProjection A B W)
-      (setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) :=
+    Connection A (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (polyProjection A B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) :=
   Connection.baseChange (oneFormComparison A B W) nabla (oneFormComparison_compatible A B W)
 
 /-- The base change of an integrable connection is integrable. -/
@@ -155,11 +156,11 @@ theorem polyBaseChangeConnection_isIntegrable
 variable (M) in
 /-- The degree-`p` term `(P ⊗_B M) ⊗_P Ω^p_{P/A,δ'}` of the de Rham complex of the base change. -/
 abbrev polyTargetTerm (p : ℕ) : Type (max u w) :=
-  RestrictScalars A (setIndexedDividedPowerPolynomialAlgebra B W)
-    ((setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) ⊗[
-      setIndexedDividedPowerPolynomialAlgebra B W]
-      (⋀[setIndexedDividedPowerPolynomialAlgebra B W]^p
-        (dividedPowerDifferentials (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W))))
+  RestrictScalars A (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    ((DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) ⊗[
+      DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+      (⋀[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]^p
+        (dividedPowerDifferentials (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))))
 
 /-- **The de Rham complex `M ⊗_P Ω^*_{P/A,δ'} = (P ⊗_B M) ⊗_P Ω^*_{P/A,δ'}`** of the base change
 of an integrable connection. -/
@@ -181,9 +182,9 @@ theorem existsUnique_polyComparison
     ∃! c : ∀ p : ℕ, oneVariableSourceTerm A B M p →ₗ[A] polyTargetTerm A B W M p,
       (∀ (p : ℕ) (m : M) (omega : Fin p → dividedPowerDifferentials (A := A) B.dividedPowers),
         c p (m ⊗ₜ[(B : Type u)] exteriorPower.ιMulti (B : Type u) p omega) =
-          ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ[
-            setIndexedDividedPowerPolynomialAlgebra B W]
-            exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) p
+          ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ[
+            DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+            exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p
               (oneFormComparison A B W ∘ omega)) ∧
       (∀ (p : ℕ) (x : oneVariableSourceTerm A B M p),
         c (p + 1) ((extendedConnection (oneVariableBaseSource A B)
@@ -216,9 +217,9 @@ theorem polyComparison_ιMulti
     (p : ℕ) (m : M) (omega : Fin p → dividedPowerDifferentials (A := A) B.dividedPowers) :
     polyComparison A B W nabla hint p
         (m ⊗ₜ[(B : Type u)] exteriorPower.ιMulti (B : Type u) p omega) =
-      ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ[
-        setIndexedDividedPowerPolynomialAlgebra B W]
-        exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) p
+      ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ[
+        DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+        exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p
           (oneFormComparison A B W ∘ omega) :=
   (existsUnique_polyComparison A B W nabla hint).exists.choose_spec.1 p m omega
 
@@ -265,16 +266,16 @@ variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A B] (W :
 Rham differential of `P`**: both satisfy the defining rule on the generators
 `f₀ d f₁ ∧ ⋯ ∧ d f_p`, which determines the divided power de Rham complex. -/
 theorem extendedConnection_deRhamDifferential {N : Type w} [AddCommGroup N]
-    [Module (setIndexedDividedPowerPolynomialAlgebra B W) N]
-    {nabla : Connection A (setIndexedDividedPowerPolynomialAlgebra B W) (polyProjection A B W) N}
+    [Module (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) N]
+    {nabla : Connection A (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (polyProjection A B W) N}
     (E : ExtendedConnection (polySource A B W) (polyProjection A B W) nabla) :
     E.deRhamDifferential =
       (dividedPowerDeRhamComplex (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowers B W)).differential := by
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)).differential := by
   have h := Classical.choose_spec (exists_unique_quotient_deRhamDifferential (polySource A B W)
     (polyProjection A B W) (Submodule.mkQ_surjective _) (polyGenerationHypothesis A B W))
   have hE := h.2.2.1 _ E.commutes
-  let C : DividedPowerDeRhamComplex (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W) :=
+  let C : DividedPowerDeRhamComplex (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) :=
     { differential := E.deRhamDifferential
       differential_generator := fun i f ↦ by
         rw [hE]
@@ -295,17 +296,17 @@ variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A B] (W :
 
 /-- `(P ⊗_B M) ⊗_P Ω^p_{P/A,δ'} ≅ M ⊗_B Ω^p_{P/A,δ'}`, `(f ⊗ m) ⊗ ω ↦ m ⊗ f ω`. -/
 def polyCancel (p : ℕ) :
-    (setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) ⊗[
-        setIndexedDividedPowerPolynomialAlgebra B W] dividedPowerPolynomialForms A B W p ≃+
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[(B : Type u)] M) ⊗[
+        DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W] dividedPowerPolynomialForms A B W p ≃+
       M ⊗[(B : Type u)] dividedPowerPolynomialForms A B W p :=
-  ((TensorProduct.comm (setIndexedDividedPowerPolynomialAlgebra B W) _ _).toAddEquiv.trans
+  ((TensorProduct.comm (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) _ _).toAddEquiv.trans
     (TensorProduct.AlgebraTensorModule.cancelBaseChange (B : Type u)
-      (setIndexedDividedPowerPolynomialAlgebra B W) (setIndexedDividedPowerPolynomialAlgebra B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
       (dividedPowerPolynomialForms A B W p) M).toAddEquiv).trans
     (TensorProduct.comm (B : Type u) (dividedPowerPolynomialForms A B W p) M).toAddEquiv
 
 /-- The cancellation on a pure tensor. -/
-theorem polyCancel_tmul (p : ℕ) (f : setIndexedDividedPowerPolynomialAlgebra B W) (m : M)
+theorem polyCancel_tmul (p : ℕ) (f : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (m : M)
     (x : dividedPowerPolynomialForms A B W p) :
     polyCancel A B W M p ((f ⊗ₜ[(B : Type u)] m) ⊗ₜ x) = m ⊗ₜ (f • x) :=
   rfl
@@ -313,13 +314,13 @@ theorem polyCancel_tmul (p : ℕ) (f : setIndexedDividedPowerPolynomialAlgebra B
 /-- The inverse of the cancellation on a pure tensor. -/
 theorem polyCancel_symm_tmul (p : ℕ) (m : M) (x : dividedPowerPolynomialForms A B W p) :
     (polyCancel A B W M p).symm (m ⊗ₜ x) =
-      ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ x :=
+      ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ x :=
   rfl
 
 /-- The terms of the target complex, with the base change cancelled. -/
 def polyTermEquiv (p : ℕ) :
     polyTargetTerm A B W M p ≃+ M ⊗[(B : Type u)] dividedPowerPolynomialForms A B W p :=
-  (RestrictScalars.addEquiv A (setIndexedDividedPowerPolynomialAlgebra B W) _).trans
+  (RestrictScalars.addEquiv A (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) _).trans
     (polyCancel A B W M p)
 
 /-- The terms of the source complex, without the restriction of scalars. -/
@@ -342,7 +343,7 @@ variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A B] (W :
 def polyWedgeOne (p : ℕ) (omega : dividedPowerPolynomialForms A B W p) :
     dividedPowerDifferentials (A := A) B.dividedPowers →ₗ[(B : Type u)]
       dividedPowerPolynomialForms A B W (p + 1) :=
-  ((dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) p omega).restrictScalars
+  ((dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) p omega).restrictScalars
       (B : Type u)) ∘ₗ coefficientFormsMap A B W 1 ∘ₗ
     (exteriorPower.oneEquiv (B : Type u)
       (dividedPowerDifferentials (A := A) B.dividedPowers)).symm.toLinearMap
@@ -350,7 +351,7 @@ def polyWedgeOne (p : ℕ) (omega : dividedPowerPolynomialForms A B W p) :
 
 /-- The comparison of forms in degree one is the comparison of one-forms. -/
 theorem oneEquiv_coefficientFormsMap (eta : dividedPowerDifferentials (A := A) B.dividedPowers) :
-    exteriorPower.oneEquiv (setIndexedDividedPowerPolynomialAlgebra B W) _
+    exteriorPower.oneEquiv (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) _
         (coefficientFormsMap A B W 1
           ((exteriorPower.oneEquiv (B : Type u) _).symm eta)) =
       oneFormComparison A B W eta := by
@@ -389,13 +390,13 @@ theorem polyTermEquiv_polyComparison
     intro m omega
     calc F (m ⊗ₜ[(B : Type u)] exteriorPower.ιMulti (B : Type u) p omega)
         = polyCancel A B W M p
-            (((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ[
-            setIndexedDividedPowerPolynomialAlgebra B W]
-            exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) p
+            (((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) ⊗ₜ[
+            DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+            exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p
               (oneFormComparison A B W ∘ omega)) :=
             congrArg (polyTermEquiv A B W M p) (polyComparison_ιMulti A B W nabla hint p m omega)
-      _ = m ⊗ₜ[(B : Type u)] ((1 : setIndexedDividedPowerPolynomialAlgebra B W) •
-            exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) p
+      _ = m ⊗ₜ[(B : Type u)] ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) •
+            exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p
               (oneFormComparison A B W ∘ omega)) := polyCancel_tmul A B W M p _ _ _
       _ = m ⊗ₜ[(B : Type u)]
             coefficientFormsMap A B W p (exteriorPower.ιMulti (B : Type u) p omega) :=
@@ -437,7 +438,7 @@ theorem polyTermEquiv_polyComparison
 theorem polyBaseChangeConnection_one_tmul
     (nabla : Connection A (B : Type u) (oneVariableBaseProjection A B) M) (m : M) :
     polyBaseChangeConnection A B W nabla
-        ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) =
+        ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type u)] m) =
       Connection.baseChangeValues (oneFormComparison A B W) (nabla m) := by
   rw [polyBaseChangeConnection, Connection.baseChange_tmul, one_smul,
     Derivation.map_one_eq_zero, map_zero, TensorProduct.tmul_zero, add_zero]
@@ -450,3 +451,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

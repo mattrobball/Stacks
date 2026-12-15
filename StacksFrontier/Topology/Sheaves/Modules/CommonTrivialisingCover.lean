@@ -78,11 +78,11 @@ free sheaves of modules to free ones by
 
 This is the slice-spelling, arbitrary-sheaf-of-rings form of
 `AlgebraicGeometry.Scheme.Modules.restrictFreeOfLE`. -/
-noncomputable def overFreeOfHom (M : SheafOfModules.{u} R) {x y : C} (f : x ⟶ y) (I : Type u)
+noncomputable def _root_.Stacks.SheafOfModules.overFreeOfHom (M : SheafOfModules.{u} R) {x y : C} (f : x ⟶ y) (I : Type u)
     (e : M.over y ≅ free I) :
     M.over x ≅ free (R := R.over x) I :=
   ((overFunctorMap R f).app M).symm ≪≫ (overMap R f).mapIso e ≪≫
-    (overMapFreeIso R f I).symm
+    (Stacks.SheafOfModules.overMapFreeIso R f I).symm
 
 end SheafOfModules
 
@@ -95,7 +95,7 @@ private theorem nonempty_over_free_of_le (M : _root_.SheafOfModules.{u} R)
     {x y : Opens (X : TopCat)} (h : x ≤ y) {I : Type u}
     (e : Nonempty (M.over y ≅ _root_.SheafOfModules.free I)) :
     Nonempty (M.over x ≅ _root_.SheafOfModules.free I) :=
-  ⟨_root_.SheafOfModules.overFreeOfHom R M (homOfLE h) I e.some⟩
+  ⟨Stacks.SheafOfModules.overFreeOfHom R M (homOfLE h) I e.some⟩
 
 /-- **Two finite locally free sheaves of modules are both free over every member of a single open
 cover.**

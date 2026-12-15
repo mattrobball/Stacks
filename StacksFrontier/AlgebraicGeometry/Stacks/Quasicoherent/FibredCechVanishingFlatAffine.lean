@@ -52,16 +52,18 @@ quasi-coherent module (`P` étale), is invertible.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CechSite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CechSite
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A property respecting isomorphisms of the structure morphism of an object over `K` passes
 to every isomorphic object over `K`. -/
-private theorem prop_hom_of_overIso (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {K : Scheme.{u}} {Y Z : Over K} (e : Y ≅ Z) (h : P Z.hom) : P Y.hom := by
+private theorem prop_hom_of_overIso (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {K : AlgebraicGeometry.Scheme.{u}} {Y Z : Over K} (e : Y ≅ Z) (h : P Z.hom) : P Y.hom := by
   have : IsIso e.hom.left := (Over.forget K).map_isIso e.hom
   rw [← Over.w e.hom]
   exact (P.cancel_left_of_respectsIso e.hom.left Z.hom).2 h
@@ -70,8 +72,8 @@ private theorem prop_hom_of_overIso (P : MorphismProperty Scheme.{u}) [P.Respect
 have a property `P` stable under base change and composition and containing the identities has
 `P`.**  Induction on the finite index type, a binary product over `K` being a fibre product. -/
 @[ega "I 3.5.1" "(ii) ⇒ (i), special case"]
-theorem prop_over_finiteProduct (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    [P.IsStableUnderComposition] [P.ContainsIdentities] {K : Scheme.{u}} {α : Type w} [Finite α]
+theorem prop_over_finiteProduct (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
+    [P.IsStableUnderComposition] [P.ContainsIdentities] {K : AlgebraicGeometry.Scheme.{u}} {α : Type w} [Finite α]
     (Y : α → Over K) [HasFiniteProducts (Over K)]
     (hY : ∀ a, P (Y a).hom) : P (∏ᶜ Y).hom := by
   classical
@@ -104,8 +106,8 @@ theorem prop_over_finiteProduct (P : MorphismProperty Scheme.{u}) [P.IsStableUnd
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- **A functor fibred in groupoids over the big fppf site preserves fibre products**: it
@@ -140,17 +142,17 @@ include hp in
 /-- **An iterated fibre product, in the slice at `x`, of a family of objects lying over affine
 schemes `P` over the affine scheme below `x`, lies over an affine scheme `P` over it**, for `P`
 stable under base change and composition and containing the identities. -/
-theorem isAffine_prop_sliceHypercover_piObj (P : MorphismProperty Scheme.{u})
+theorem isAffine_prop_sliceHypercover_piObj (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsStableUnderComposition] [P.ContainsIdentities]
-    {x : 𝒳} (hx : IsAffine (schemeOf B S hS p x))
-    (E : PreZeroHypercover.{u} x) (haff : ∀ i, IsAffine (schemeOf B S hS p (E.X i)))
+    {x : 𝒳} (hx : AlgebraicGeometry.IsAffine (schemeOf B S hS p x))
+    (E : PreZeroHypercover.{u} x) (haff : ∀ i, AlgebraicGeometry.IsAffine (schemeOf B S hS p (E.X i)))
     (hflat : ∀ i, P ((p ⋙ BigFppfOver.toScheme B S hS).map (E.f i)))
     (n : ℕ) (i : Fin (n + 1) → E.I₀) :
     letI : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
     letI : HasFiniteLimits (Over x) := hasFiniteLimits_of_hasTerminal_and_pullbacks
     letI : HasFiniteLimits (Over (Over.mk (𝟙 x))) :=
       hasFiniteLimits_of_hasTerminal_and_pullbacks
-    IsAffine (schemeOf B S hS p
+    AlgebraicGeometry.IsAffine (schemeOf B S hS p
         (∏ᶜ (fun a ↦ Over.mk ((sliceHypercover E).f (i a)))).left.left) ∧
       P ((sliceToSchemes B S hS p x).obj
         (∏ᶜ (fun a ↦ Over.mk ((sliceHypercover E).f (i a)))).left).hom := by
@@ -159,20 +161,20 @@ theorem isAffine_prop_sliceHypercover_piObj (P : MorphismProperty Scheme.{u})
   have : HasFiniteLimits (Over (Over.mk (𝟙 x))) :=
     hasFiniteLimits_of_hasTerminal_and_pullbacks
   have := preservesPullbacks_of_isFiberedInGroupoids B S hS p hp
-  let v : Over x ⥤ Scheme.{u} := Over.forget x ⋙ p ⋙ BigFppfOver.toScheme B S hS
+  let v : Over x ⥤ AlgebraicGeometry.Scheme.{u} := Over.forget x ⋙ p ⋙ BigFppfOver.toScheme B S hS
   let A : Fin (n + 1) → Over (Over.mk (𝟙 x)) := fun a ↦ Over.mk ((sliceHypercover E).f (i a))
-  have : IsAffine (v.obj (Over.mk (𝟙 x))) := hx
+  have : AlgebraicGeometry.IsAffine (v.obj (Over.mk (𝟙 x))) := hx
   have : PreservesLimit (Discrete.functor A) (Over.post (X := Over.mk (𝟙 x)) v) :=
     Stacks.Sites.preservesLimit_fibreProducts_overPost v (sliceHypercover E)
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) n i
-  have haffhom : ∀ a, IsAffineHom ((Over.post (X := Over.mk (𝟙 x)) v).obj (A a)).hom :=
+  have haffhom : ∀ a, AlgebraicGeometry.IsAffineHom ((Over.post (X := Over.mk (𝟙 x)) v).obj (A a)).hom :=
     fun a ↦ by
-      have : IsAffine ((Over.post (X := Over.mk (𝟙 x)) v).obj (A a)).left := haff (i a)
-      exact isAffineHom_of_isAffine _
-  have : IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 x)) v).obj (A a))).hom :=
+      have : AlgebraicGeometry.IsAffine ((Over.post (X := Over.mk (𝟙 x)) v).obj (A a)).left := haff (i a)
+      exact AlgebraicGeometry.isAffineHom_of_isAffine _
+  have : AlgebraicGeometry.IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 x)) v).obj (A a))).hom :=
     isAffineHom_over_finiteProduct _ haffhom
-  have : IsAffine (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 x)) v).obj (A a))).left :=
-    isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 x)) v).obj (A a))).hom
+  have : AlgebraicGeometry.IsAffine (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 x)) v).obj (A a))).left :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 x)) v).obj (A a))).hom
   let e : (Over.post (X := Over.mk (𝟙 x)) v).obj (∏ᶜ A) ≅
       ∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 x)) v).obj (A a)) :=
     PreservesProduct.iso (Over.post (X := Over.mk (𝟙 x)) v) A
@@ -180,7 +182,7 @@ theorem isAffine_prop_sliceHypercover_piObj (P : MorphismProperty Scheme.{u})
   · have e' : schemeOf B S hS p (∏ᶜ A).left.left ≅
         (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 x)) v).obj (A a))).left :=
       (Over.forget (v.obj (Over.mk (𝟙 x)))).mapIso e
-    exact IsAffine.of_isIso e'.hom
+    exact AlgebraicGeometry.IsAffine.of_isIso e'.hom
   have : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
   change P ((p ⋙ BigFppfOver.toScheme B S hS).map (∏ᶜ A).left.hom)
   rw [← show (∏ᶜ A).hom.left = (∏ᶜ A).left.hom by simpa using Over.w (∏ᶜ A).hom]
@@ -210,20 +212,20 @@ cohomology is carried down along `Over.forget x` and over along
 `AlgebraicGeometry.FibredSite.sliceToSchemes`, both of which preserve its fibre products, and the
 vanishing downstairs is `AlgebraicGeometry.isZero_cechCohomology_succ_overTensorPresheaf`
 (Stacks 03FJ) for the standard fppf covering of affine schemes underlying the family. -/
-theorem isZero_cechCohomology_succ_of_tensorToSections (Pm : MorphismProperty Scheme.{u})
+theorem isZero_cechCohomology_succ_of_tensorToSections (Pm : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Pm.IsStableUnderBaseChange] [Pm.IsStableUnderComposition] [Pm.ContainsIdentities] {x : 𝒳}
-    (hx : IsAffine (schemeOf B S hS p x))
+    (hx : AlgebraicGeometry.IsAffine (schemeOf B S hS p x))
     (E : PreZeroHypercover.{u} x) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (schemeOf B S hS p (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (schemeOf B S hS p (E.X i)))
     (hfppf : Presieve.ofArrows (fun i => schemeOf B S hS p (E.X i))
         (fun i => (p ⋙ BigFppfOver.toScheme B S hS).map (E.f i)) ∈
-      Scheme.fppfPrecoverage (schemeOf B S hS p x))
+      AlgebraicGeometry.Scheme.fppfPrecoverage (schemeOf B S hS p x))
     (hP : ∀ i, Pm ((p ⋙ BigFppfOver.toScheme B S hS).map (E.f i)))
-    (M : Type u) [AddCommGroup M] [Module (Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u) M]
+    (M : Type u) [AddCommGroup M] [Module (AlgebraicGeometry.Scheme.Γ.obj (op (schemeOf B S hS p x)) : Type u) M]
     (P : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{u})
     (τ : (sliceToSchemes B S hS p x).op ⋙ overTensorPresheaf (schemeOf B S hS p x) M ⟶
       (Over.forget x).op ⋙ P)
-    (hτ : ∀ Z : Over x, IsAffine (schemeOf B S hS p Z.left) →
+    (hτ : ∀ Z : Over x, AlgebraicGeometry.IsAffine (schemeOf B S hS p Z.left) →
       Pm ((sliceToSchemes B S hS p x).obj Z).hom → IsIso (τ.app (op Z)))
     (n : ℕ) (hn : 0 < n) :
     letI : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
@@ -233,7 +235,7 @@ theorem isZero_cechCohomology_succ_of_tensorToSections (Pm : MorphismProperty Sc
   have : HasFiniteLimits (Over x) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   have : HasFiniteLimits (Over (Over.mk (𝟙 x))) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   have := preservesPullbacks_of_isFiberedInGroupoids B S hS p hp
-  have : IsAffine ((sliceToSchemes B S hS p x).obj (Over.mk (𝟙 x))).left := hx
+  have : AlgebraicGeometry.IsAffine ((sliceToSchemes B S hS p x).obj (Over.mk (𝟙 x))).left := hx
   have : HasFiniteLimits (Over ((sliceToSchemes B S hS p x).obj (Over.mk (𝟙 x)))) :=
     hasFiniteLimits_of_hasTerminal_and_pullbacks
   have hpx : ∀ (n : ℕ)
@@ -243,8 +245,8 @@ theorem isZero_cechCohomology_succ_of_tensorToSections (Pm : MorphismProperty Sc
   have hstd : IsStandardCovering .fppf
       (fun i ↦ (((sliceHypercover E).map (sliceToSchemes B S hS p x)).X i).left)
       (fun i ↦ (((sliceHypercover E).map (sliceToSchemes B S hS p x)).f i).left) := by
-    unfold Scheme.fppfPrecoverage at hfppf
-    obtain ⟨hsurj, hfl⟩ := (Scheme.ofArrows_mem_precoverage_iff _).1 hfppf
+    unfold AlgebraicGeometry.Scheme.fppfPrecoverage at hfppf
+    obtain ⟨hsurj, hfl⟩ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 hfppf
     refine ⟨hfin, haff, Set.eq_univ_of_forall fun t ↦ Set.mem_iUnion.2 (hsurj t), fun i ↦
       ⟨(hfl i).1, @finitePresentation_of_isAffine _ _
         ((p ⋙ BigFppfOver.toScheme B S hS).map (E.f i)) (haff i) hx (hfl i).2⟩⟩
@@ -270,3 +272,4 @@ theorem isZero_cechCohomology_succ_of_tensorToSections (Pm : MorphismProperty Sc
 end FibredSite
 
 end AlgebraicGeometry
+end Stacks

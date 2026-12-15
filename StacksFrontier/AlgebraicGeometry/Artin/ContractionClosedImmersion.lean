@@ -32,15 +32,17 @@ conditions hold, but a closed subscheme of `S` containing `𝔾_m` is `S`, whose
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GHE.** In the situation of Stacks 0GH8, let `X' → S` be proper and let `Z ⊆ |S|`
 be a closed subset such that the inverse image of `Z` in `X'` is `T'`, the morphism
@@ -69,3 +71,4 @@ theorem exists_solution_of_isClosedImmersion (c : ContractionSituation B S hS)
   exact ⟨h.subspace.toFunctor, sol, hU, hcl⟩
 
 end AlgebraicGeometry.Artin.ContractionSituation
+end Stacks

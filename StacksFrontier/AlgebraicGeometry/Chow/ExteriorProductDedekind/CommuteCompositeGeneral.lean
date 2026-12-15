@@ -119,7 +119,7 @@ theorem exists_pointPart (c : BivariantChowClass C sX (𝟙 C.S) sX (Category.co
           d.cap g k β = 0 := by
   classical
   -- the scheme `X ×_S S₀` lies over `S₀`
-  have hP : ∀ x : (pullback sX (clopenPoints C).ι : Scheme.{u}),
+  have hP : ∀ x : (Limits.pullback sX (clopenPoints C).ι : Scheme.{u}),
       (pullback.fst sX (clopenPoints C).ι ≫ sX).base x ∈ clopenPoints C := fun x ↦ by
     rw [pullback.condition, Scheme.Hom.comp_apply]
     exact ι_mem_clopenPoints _
@@ -143,7 +143,7 @@ theorem exists_pointPart (c : BivariantChowClass C sX (𝟙 C.S) sX (Category.co
     (rationalEquivalences C (pullback.fst sX (clopenPoints C).ι ≫ sX) (0 - -(r : ℤ)))
     (c.cap (clopenPoints C).ι 0 (fundamentalChowClass C ((clopenPoints C).ι ≫ 𝟙 C.S) 0))
   -- the positive and negative parts of `b`
-  have hmem : ∀ e' : AlgebraicCycle (pullback sX (clopenPoints C).ι : Scheme.{u}) ℤ,
+  have hmem : ∀ e' : AlgebraicCycle (Limits.pullback sX (clopenPoints C).ι : Scheme.{u}) ℤ,
       (∀ x, e' x ≠ 0 → b.val x ≠ 0) →
         e' ∈ cyclesOfDimension C (pullback.fst sX (clopenPoints C).ι ≫ sX) (0 - -(r : ℤ)) :=
     fun e' he' ↦ (mem_cyclesOfDimension_iff_forall_point C _ _ e').2 fun x hx ↦

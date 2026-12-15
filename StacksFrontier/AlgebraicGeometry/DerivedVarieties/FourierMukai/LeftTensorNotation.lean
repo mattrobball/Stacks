@@ -42,21 +42,23 @@ terms of the public library constructions (`derivedTensorProductFunctor`,
 * [Stacks Project, Tag 0FPB](https://stacks.math.columbia.edu/tag/0FPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 section Notation
 
-variable {V W : Scheme.{u}}
+variable {V W : AlgebraicGeometry.Scheme.{u}}
 
 /-- `dtenLeft W A` is `A ⊗^𝐋_{𝒪_W} -`, the derived tensor product with a fixed complex `A` on
 the left; `dtenLeft W` is the partially applied form. -/
@@ -92,7 +94,7 @@ end Notation
 
 section Monoidal
 
-variable (W : Scheme.{u})
+variable (W : AlgebraicGeometry.Scheme.{u})
 
 /-- **Commutativity of the derived tensor product**, as an isomorphism of functors
 `- ⊗^𝐋 A ≅ A ⊗^𝐋 -`. -/
@@ -108,3 +110,4 @@ end Monoidal
 end AlgebraicGeometry
 
 end
+end Stacks

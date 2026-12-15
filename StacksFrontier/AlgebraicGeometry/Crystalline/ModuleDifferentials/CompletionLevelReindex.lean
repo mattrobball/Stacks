@@ -77,6 +77,7 @@ the naturality square.
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -257,3 +258,4 @@ end Square
 end Crystalline
 
 end
+end Stacks

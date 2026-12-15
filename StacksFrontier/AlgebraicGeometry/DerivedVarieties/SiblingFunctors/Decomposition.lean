@@ -54,9 +54,10 @@ an isomorphism `F ≅ F'` (`AlgebraicGeometry.nonempty_iso_of_sum_eq_id`).
 * [Stacks Project, Tag 0FZW](https://stacks.math.columbia.edu/tag/0FZW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w w' v v' u u'
 
@@ -109,6 +110,7 @@ theorem NatTrans.mapDerivedCategory_sum {ι : Type*} (s : Finset ι) (η : ι �
 end CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
@@ -117,7 +119,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 /-- The action of an exact functor on bounded derived categories, followed by the inclusion of
 `D^b`, is the inclusion of `D^b` followed by the action on unbounded derived categories. -/
 def mapDerivedCategoryBoundedCompιIso :
-    F.mapDerivedCategoryBounded ⋙ DerivedCategory.Bounded.ι ≅
+    (mapDerivedCategoryBounded F) ⋙ DerivedCategory.Bounded.ι ≅
       DerivedCategory.Bounded.ι ⋙ F.mapDerivedCategory :=
   Iso.refl _
 
@@ -125,28 +127,29 @@ def mapDerivedCategoryBoundedCompιIso :
 so after composition with the fully faithful inclusion of `D^b`, where it becomes the action on
 unbounded derived categories. -/
 noncomputable instance commShift_mapDerivedCategoryBounded :
-    F.mapDerivedCategoryBounded.CommShift ℤ :=
-  Functor.CommShift.ofComp F.mapDerivedCategoryBoundedCompιIso ℤ
+    (mapDerivedCategoryBounded F).CommShift ℤ :=
+  Functor.CommShift.ofComp (Functor.mapDerivedCategoryBoundedCompιIso F) ℤ
 
 /-- The isomorphism `mapDerivedCategoryBoundedCompιIso` commutes with the shifts. -/
 instance natTransCommShift_mapDerivedCategoryBoundedCompιIso :
-    NatTrans.CommShift F.mapDerivedCategoryBoundedCompιIso.hom ℤ :=
+    NatTrans.CommShift (Functor.mapDerivedCategoryBoundedCompιIso F).hom ℤ :=
   Functor.CommShift.ofComp_compatibility _ _
 
 /-- The action of an exact functor on bounded derived categories is a triangulated functor. -/
-instance isTriangulated_mapDerivedCategoryBounded : F.mapDerivedCategoryBounded.IsTriangulated :=
-  (Functor.isTriangulated_iff_comp_right F.mapDerivedCategoryBoundedCompιIso).2 inferInstance
+instance isTriangulated_mapDerivedCategoryBounded : (mapDerivedCategoryBounded F).IsTriangulated :=
+  (Functor.isTriangulated_iff_comp_right (Functor.mapDerivedCategoryBoundedCompιIso F)).2 inferInstance
 
 /-- The action on bounded derived categories is fully faithful as soon as the action on
 unbounded derived categories is. -/
 def fullyFaithfulMapDerivedCategoryBounded (hF : F.mapDerivedCategory.FullyFaithful) :
-    F.mapDerivedCategoryBounded.FullyFaithful :=
+    (mapDerivedCategoryBounded F).FullyFaithful :=
   Functor.FullyFaithful.ofCompFaithful (G := DerivedCategory.Bounded.ι)
     ((ObjectProperty.fullyFaithfulι _).comp hF)
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Gluing isomorphisms along a decomposition of the identity -/
 
@@ -552,18 +555,18 @@ variable [HasDerivedCategory.{w} A]
 /-- The inclusion `D^b(A_i) ⥤ D^b(A)` of the bounded derived category of a piece. -/
 abbrev derivedIncl (i : I) [HasDerivedCategory.{w'} (d.piece i).FullSubcategory] :
     DerivedCategory.Bounded (d.piece i).FullSubcategory ⥤ DerivedCategory.Bounded A :=
-  (d.piece i).ι.mapDerivedCategoryBounded
+  (CategoryTheory.Functor.mapDerivedCategoryBounded (d.piece i).ι)
 
 /-- The projection `D^b(A) ⥤ D^b(A_i)` onto the bounded derived category of a piece. -/
 abbrev derivedProj (i : I) [HasDerivedCategory.{w'} (d.piece i).FullSubcategory] :
     DerivedCategory.Bounded A ⥤ DerivedCategory.Bounded (d.piece i).FullSubcategory :=
-  (d.projFunctor i).mapDerivedCategoryBounded
+  (CategoryTheory.Functor.mapDerivedCategoryBounded (d.projFunctor i))
 
 /-- **The inclusion of the bounded derived category of a piece is fully faithful**: the
 derived adjunction of `ι_i ⊣ r_i` has invertible unit, the abelian one having. -/
 def fullyFaithfulDerivedIncl (i : I) [HasDerivedCategory.{w'} (d.piece i).FullSubcategory] :
     (d.derivedIncl i).FullyFaithful :=
-  (d.piece i).ι.fullyFaithfulMapDerivedCategoryBounded <|
+  (CategoryTheory.Functor.fullyFaithfulMapDerivedCategoryBounded (d.piece i).ι) <|
     have := StacksDraft.DerivedRingIso.isIso_mapDerivedCategoryAdjunction_unit
       (d.inclAdjunction i) inferInstance
     (StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction
@@ -593,7 +596,7 @@ lemma derivedProjNat_derivedInclNat (i : I)
         NatTrans.mapDerivedCategory (d.projNat i ≫ d.inclNat i) ≫
           (Functor.mapDerivedCategoryIdIso A).hom := by
   simp only [derivedProjNat, derivedInclNat, Category.assoc, Iso.hom_inv_id_assoc,
-    NatTrans.mapDerivedCategory_comp]
+    CategoryTheory.NatTrans.mapDerivedCategory_comp]
 
 omit [DecidableEq I] in
 /-- `derivedInclNat i ≫ derivedProjNat k` is the derived form of `inclNat i ≫ projNat k`,
@@ -606,7 +609,7 @@ lemma derivedInclNat_derivedProjNat (i k : I)
         NatTrans.mapDerivedCategory (d.inclNat i ≫ d.projNat k) ≫
           (Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso _ _).hom := by
   simp only [derivedProjNat, derivedInclNat, Category.assoc, Iso.hom_inv_id_assoc,
-    NatTrans.mapDerivedCategory_comp]
+    CategoryTheory.NatTrans.mapDerivedCategory_comp]
 
 omit [DecidableEq I] in
 /-- The composites `derivedProjNat i ≫ derivedInclNat i` sum to the identity. -/
@@ -614,7 +617,7 @@ lemma sum_derivedProjNat_derivedInclNat
     [∀ i, HasDerivedCategory.{w'} (d.piece i).FullSubcategory] :
     ∑ i, d.derivedProjNat i ≫ d.derivedInclNat i = 𝟙 _ := by
   simp only [derivedProjNat_derivedInclNat, ← Preadditive.comp_sum, ← Preadditive.sum_comp,
-    ← NatTrans.mapDerivedCategory_sum, sum_projNat_inclNat, NatTrans.mapDerivedCategory_id]
+    ← CategoryTheory.NatTrans.mapDerivedCategory_sum, sum_projNat_inclNat, CategoryTheory.NatTrans.mapDerivedCategory_id]
   simp
 
 omit [DecidableEq I] in
@@ -622,7 +625,7 @@ omit [DecidableEq I] in
 lemma derivedInclNat_derivedProjNat_self (i : I)
     [HasDerivedCategory.{w'} (d.piece i).FullSubcategory] :
     d.derivedInclNat i ≫ d.derivedProjNat i = 𝟙 _ := by
-  rw [derivedInclNat_derivedProjNat, inclNat_projNat, NatTrans.mapDerivedCategory_id]
+  rw [derivedInclNat_derivedProjNat, inclNat_projNat, CategoryTheory.NatTrans.mapDerivedCategory_id]
   simp
 
 omit [DecidableEq I] in
@@ -631,7 +634,7 @@ lemma derivedInclNat_derivedProjNat_of_ne {i k : I} (h : i ≠ k)
     [HasDerivedCategory.{w'} (d.piece i).FullSubcategory]
     [HasDerivedCategory.{w'} (d.piece k).FullSubcategory] :
     d.derivedInclNat i ≫ d.derivedProjNat k = 0 := by
-  rw [derivedInclNat_derivedProjNat, inclNat_projNat_of_ne d h, NatTrans.mapDerivedCategory_zero]
+  rw [derivedInclNat_derivedProjNat, inclNat_projNat_of_ne d h, CategoryTheory.NatTrans.mapDerivedCategory_zero]
   simp
 
 /-- The derived projection onto the `i`-th summands, on bounded derived categories. -/
@@ -696,7 +699,7 @@ def boundedSingleFunctorCompDerivedInclIso (i : I)
       (d.piece i).ι ⋙ boundedSingleFunctor A :=
   ((ObjectProperty.fullyFaithfulι _).whiskeringRight _).preimageIso
     (Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft _ ((d.piece i).ι.mapDerivedCategoryBoundedCompιIso) ≪≫
+      Functor.isoWhiskerLeft _ ((CategoryTheory.Functor.mapDerivedCategoryBoundedCompιIso (d.piece i).ι)) ≪≫
       (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight (boundedSingleFunctorCompιIso _) _ ≪≫
       (d.piece i).ι.mapDerivedCategorySingleFunctor 0 ≪≫
@@ -783,3 +786,4 @@ end OrthogonalDecomposition
 end AlgebraicGeometry
 
 end
+end Stacks

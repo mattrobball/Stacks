@@ -54,6 +54,7 @@ So `Rf_*E` has Tor amplitude in `[a, b + N]`.
 * [Stacks Project, Tag 08IN](https://stacks.math.columbia.edu/tag/08IN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -63,12 +64,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
@@ -108,7 +110,7 @@ attribute [local instance high] sheafTensor_additive_ringedSite sheafTensor_obj_
 
 section Bounds
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The comparison of the model with `D(𝒪_X)` carries a vanishing homology object to one. -/
 private theorem isZero_homology_mapDerivedCategory_spacesEtaleModelModulesEquiv
@@ -164,7 +166,7 @@ end Bounds
 
 section Point
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
   {T : BigFppfOver B S hS}
 
 /-- **The direct image of a perfect object to the point has finite Tor dimension.** Let `T` be
@@ -174,10 +176,10 @@ object `E` of the model, `Rf_*E` has Tor amplitude in some interval `[a, b']` ov
 ringed topos: if `E` has Tor amplitude in `[a, b]` then `[a, b + N]` works, `N` the uniform
 upper bound of `Rf_*` on `D_QCoh`. -/
 theorem exists_hasTorAmplitude_derivedPushforward_spacesEtaleModelToBaseRing
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
     (hE : (spacesEtaleModelRingedTopos B S hS X).IsPerfect E) :
     ∃ a b : ℤ, a ≤ b ∧ Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude
@@ -247,3 +249,4 @@ end Point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

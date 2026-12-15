@@ -63,6 +63,7 @@ chain map.
 * [Stacks Project, Tag 07JC](https://stacks.math.columbia.edu/tag/07JC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -72,9 +73,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w uD uD' uM uM' uO uO'
 
@@ -138,12 +139,12 @@ theorem comparisonValues_wedgeMap (i : ℕ) (ω : Om i) (z : CompletedTensor p D
         (comparisonValues p D D' σ M M' mu Om Om' psi 1 z) := by
   have hwl : wedgeMap p D Om wedge M i ω z =
       adicCompletionMapₛₗ (LinearMap.lTensor M (wedge i ω))
-        (le_of_eq (Ideal.map_id (pAdicIdeal (A := D) p))) z :=
+        (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := D) p))) z :=
     adicCompletionMap_eq_mapₛₗ _ _ z
   have hwr : wedgeMap p D' Om' wedge' M' i (psi i ω)
         (comparisonValues p D D' σ M M' mu Om Om' psi 1 z) =
       adicCompletionMapₛₗ (LinearMap.lTensor M' (wedge' i (psi i ω)))
-          (le_of_eq (Ideal.map_id (pAdicIdeal (A := D') p)))
+          (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := D') p)))
         (comparisonValues p D D' σ M M' mu Om Om' psi 1 z) :=
     adicCompletionMap_eq_mapₛₗ _ _ _
   have hcomp : ∀ y : M ⊗[D] Om 1,
@@ -197,7 +198,7 @@ theorem differential_comparisonValues (i : ℕ) (x : CompletedTensor p D (Om i) 
     deRham deRham' nabla nabla' hleib hleib' hpsi_wedge hpsi_deRham hnabla i
   refine AdicCompletion.ext fun k => ?_
   obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective
-    ((pAdicIdeal (A := D) p) ^ k • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val k)
+    ((DividedPowers.pAdicIdeal (A := D) p) ^ k • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val k)
   have hBi : (comparisonValues p D D' σ M M' mu Om Om' psi i x).val k =
       Submodule.Quotient.mk (TensorProduct.map mu (psi i) y) := by
     change adicQuotientMap (TensorProduct.map mu (psi i)) (map_pAdicIdeal_le p σ) k (x.val k) = _
@@ -440,3 +441,4 @@ end CosimplicialCompletedPair
 end Crystalline
 
 end
+end Stacks

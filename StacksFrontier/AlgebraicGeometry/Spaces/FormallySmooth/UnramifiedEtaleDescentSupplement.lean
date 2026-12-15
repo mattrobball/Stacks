@@ -18,15 +18,17 @@ public import StacksFrontier.Topology.Dimension.KrullSupplement
 Declarations supplementing the module above, kept in their own module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The étale covering family of local lifts.** In a representable, surjective, étale
 situation with formally smooth composite, a lifting problem for the second transformation along
@@ -45,14 +47,14 @@ triviality of the pseudo-torsor of lifts. -/
 public theorem exists_etale_cover_local_lifts
     (s : RepresentableSurjectiveEtaleSituation.{u})
     (T T' : BigFppfOver s.B s.S s.hS) (i : T ⟶ T')
-    (hT' : IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj T'))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj T'))
     (hi : IsSquareZeroClosedImmersion s.B s.S s.hS i)
     (x : s.G.obj (op T)) (y : s.H.obj (op T'))
     (hxy : s.b.app (op T) x = s.H.map i.op y)
     (hsmooth : FormallySmooth (s.a ≫ s.b)) :
     ∃ (ι : Type u) (U : ι → BigFppfOver s.B s.S s.hS) (j : ∀ k, U k ⟶ T')
       (z : ∀ k, s.G.obj (op (U k))),
-      (∀ k, IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj (U k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.B s.S s.hS).obj (U k))) ∧
       Sieve.ofArrows (fun k : ULift.{u + 1} ι ↦ U k.down) (fun k ↦ j k.down) ∈
         ((etaleTopology s.B).over (s.B.obj s.hS)) T' ∧
       (∀ k, s.b.app (op (U k)) (z k) = s.H.map (j k).op y) ∧
@@ -76,3 +78,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

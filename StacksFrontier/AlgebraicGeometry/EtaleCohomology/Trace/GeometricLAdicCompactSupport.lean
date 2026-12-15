@@ -82,7 +82,7 @@ and so is its extension of scalars.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u r
 
@@ -95,7 +95,7 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 section Negative
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
 
 /-- `RΓ_c(X, -)` carries a complex concentrated in degrees `≥ a` to one concentrated in degrees
 `≥ a`: it is the composite of the right derived functors of extension by zero, of direct image
@@ -104,13 +104,13 @@ public theorem isGE_compactlySupportedCohomology_obj
     (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X)) (a : ℤ) [K.IsGE a] :
     ((compactlySupportedCohomology.{u, r} k f j Λ).obj K).IsGE a := by
   have h₁ : ((etaleModuleDerivedExtensionByZero.{u, r} Λ j.immersion).obj K).IsGE a :=
-    (etaleModuleExtensionByZero.{u, r} Λ j.immersion).isGE_rightDerivedFunctorPlus_obj K a
+    (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (etaleModuleExtensionByZero.{u, r} Λ j.immersion) K a)
   have h₂ : ((etaleModuleDerivedDirectImage.{u, r} Λ j.toBase).obj
       ((etaleModuleDerivedExtensionByZero.{u, r} Λ j.immersion).obj K)).IsGE a :=
-    (etaleModuleDirectImage.{u, r} Λ j.toBase).isGE_rightDerivedFunctorPlus_obj _ a
+    (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (etaleModuleDirectImage.{u, r} Λ j.toBase) _ a)
   have : ((derivedLowerShriek.{u, r} f j Λ).obj K).IsGE a := h₂
-  exact (etaleModuleGlobalSections.{u, r} Λ (Spec (.of k))).isGE_rightDerivedFunctorPlus_obj
-    ((derivedLowerShriek.{u, r} f j Λ).obj K) a
+  exact (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (etaleModuleGlobalSections.{u, r} Λ (Spec (.of k)))
+    ((derivedLowerShriek.{u, r} f j Λ).obj K) a)
 
 /-- `Hⁱ_c(X, K) = 0` for `i < a` when `K` is concentrated in degrees `≥ a`. -/
 public theorem isZero_compactlySupportedCohomologyGroup_of_isGE
@@ -133,31 +133,31 @@ end Negative
 
 /-! ### The geometric fibre -/
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- A sheaf of `ℤ_[ℓ]`-modules on the small étale site of Stacks 021B, read on Mathlib's small
 étale site (`AlgebraicGeometry.SmallEtale.sheafEquiv`) and placed in degree zero as a bounded
 below complex. -/
 public def padicCoefficientComplex :
-    Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
+    Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
       CochainComplex.Plus (EtaleModules.{u, 0} ℤ_[ℓ] X.obj) :=
-  (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor ⋙
+  (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor ⋙
     ObjectProperty.lift _ (HomologicalComplex.single _ (ComplexShape.up ℤ) 0)
       (fun _ => ⟨0, inferInstance⟩)
 
@@ -167,7 +167,7 @@ small étale site of Stacks 021B: the `i`-th cohomology of the canonical
 `Stacks.EtaleCohomology.compactSupportFrobeniusFunctor`, the complex on which the canonical
 geometric Frobenius acts. -/
 public def geometricCompactSupportPadicCohomology (i : ℤ) :
-    Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
+    Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
       ModuleCat.{u + 1} ℤ_[ℓ] :=
   padicCoefficientComplex B X ℓ ⋙ compactSupportFrobeniusFunctor.{u, 0} ℤ_[ℓ] f j kbar ⋙
     DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} ℤ_[ℓ]) i
@@ -324,22 +324,22 @@ end Frobenius
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- `Hⁱ_c(X_k̄, G|_{X_k̄}) = 0` for `i < 0`. -/
 public theorem isZero_geometricCompactSupportPadicCohomology_obj_of_neg
-    (G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ])) (i : ℤ)
+    (G : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ])) (i : ℤ)
     (hi : i < 0) :
     IsZero ((geometricCompactSupportPadicCohomology B X ℓ f j kbar i).obj G) := by
   have : ((padicCoefficientComplex B X ℓ).obj G).obj.IsStrictlyGE 0 := by
     change CochainComplex.IsStrictlyGE ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
-      ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj G)) 0
+      ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj G)) 0
     infer_instance
   have := isGE_compactSupportFrobeniusFunctor_obj.{u, 0} ℤ_[ℓ] f j kbar
     ((padicCoefficientComplex B X ℓ).obj G) 0

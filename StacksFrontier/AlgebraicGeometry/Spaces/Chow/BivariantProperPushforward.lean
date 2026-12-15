@@ -131,20 +131,22 @@ part of the lemma they discharge.
 * [Stacks Project, Tag 04XY](https://stacks.math.columbia.edu/tag/04XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The base change of the proper morphism -/
 
 /-- The base change `Z' ×_Z X ⟶ Z' ×_Z Y` of `f : X ⟶ Y` along a test space `q : Z' ⟶ Z`, for a
 composable pair `f : X ⟶ Y`, `g : Y ⟶ Z` of morphisms of the ambient category. -/
 def bivariantPushforwardBaseChange (D : BaseSpaceDimensionSituation.{u}) {X Y Z Z' : D.Ambient}
-    (f : X ⟶ Y) (g : Y ⟶ Z) (q : Z' ⟶ Z) : pullback (f ≫ g) q ⟶ pullback g q :=
+    (f : X ⟶ Y) (g : Y ⟶ Z) (q : Z' ⟶ Z) : Limits.pullback (f ≫ g) q ⟶ Limits.pullback g q :=
   pullback.map (f ≫ g) q g q f (𝟙 Z') (𝟙 Z) (by simp) (by simp)
 
 /-- The base change of `f` is compatible with the projections to `X` and to `Y`. -/
@@ -206,8 +208,8 @@ theorem isProper_bivariantPushforwardBaseChange (D : BaseSpaceDimensionSituation
     {X Y Z Z' : D.Ambient} (f : X ⟶ Y) (g : Y ⟶ Z) (q : Z' ⟶ Z)
     (hX : IsAlgebraicSpace D.site D.base D.base_mem X)
     (hY : IsAlgebraicSpace D.site D.base D.base_mem Y)
-    (hPX : IsAlgebraicSpace D.site D.base D.base_mem (pullback (f ≫ g) q))
-    (hPY : IsAlgebraicSpace D.site D.base D.base_mem (pullback g q))
+    (hPX : IsAlgebraicSpace D.site D.base D.base_mem (Limits.pullback (f ≫ g) q))
+    (hPY : IsAlgebraicSpace D.site D.base D.base_mem (Limits.pullback g q))
     (hf : IsProper D.site D.base D.base_mem f) :
     IsProper D.site D.base D.base_mem (bivariantPushforwardBaseChange D f g q) :=
   (isProper_isStableUnderBaseChange D.site D.base D.base_mem).of_isPullback
@@ -235,8 +237,8 @@ theorem isProper_bivariantBaseChangeMap (D : BaseSpaceDimensionSituation.{u})
     {X Y Y' Y'' : D.Ambient} (f : X ⟶ Y) (g : Y' ⟶ Y) (h : Y'' ⟶ Y')
     (hY' : IsAlgebraicSpace D.site D.base D.base_mem Y')
     (hY'' : IsAlgebraicSpace D.site D.base D.base_mem Y'')
-    (hP : IsAlgebraicSpace D.site D.base D.base_mem (pullback f g))
-    (hP' : IsAlgebraicSpace D.site D.base D.base_mem (pullback f (h ≫ g)))
+    (hP : IsAlgebraicSpace D.site D.base D.base_mem (Limits.pullback f g))
+    (hP' : IsAlgebraicSpace D.site D.base D.base_mem (Limits.pullback f (h ≫ g)))
     (hh : IsProper D.site D.base D.base_mem h) :
     IsProper D.site D.base D.base_mem (bivariantBaseChangeMap D f g h) :=
   (isProper_isStableUnderBaseChange D.site D.base D.base_mem).of_isPullback
@@ -338,7 +340,7 @@ theorem bivariantProperPushforwardCap_proper_naturality
     (hfun : G.HasFunctorialProperPushforward) {Z' Z'' : D.Ambient} (q : Z' ⟶ Z)
     (hZ' : D.IsGood (q ≫ sZ)) (hY' : D.IsGood (pullback.fst g q ≫ sY)) (h : Z'' ⟶ Z')
     (hZ'' : D.IsGood ((h ≫ q) ≫ sZ)) (hY'' : D.IsGood (pullback.fst g (h ≫ q) ≫ sY))
-    (hh : IsProper D.site D.base D.base_mem h) (h' : pullback g (h ≫ q) ⟶ pullback g q)
+    (hh : IsProper D.site D.base D.base_mem h) (h' : Limits.pullback g (h ≫ q) ⟶ Limits.pullback g q)
     (hsq : IsPullback (pullback.snd g (h ≫ q)) h' h (pullback.snd g q))
     (hfst : h' ≫ pullback.fst g q = pullback.fst g (h ≫ q))
     (hh' : IsProper D.site D.base D.base_mem h') (k : ℤ)
@@ -412,3 +414,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,11 +42,12 @@ residue class of `A'` comes from `R` (`Deformation.CompleteLocalAlgCat.residue_c
 * [Stacks Project, Tag 0DR1](https://stacks.math.columbia.edu/tag/0DR1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -252,3 +253,4 @@ end Comparison
 end Deformation
 
 end
+end Stacks

@@ -40,30 +40,32 @@ inverse images (`AlgebraicGeometry.Space.representedZariskiModulePullbackIso`).
   small étale site.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Zariski form.**  Let `f : X ⟶ Y` be an étale morphism of affine schemes with `Γ(Y, 𝒪_Y)`
 Noetherian.  The pullback along `f` of an injective quasi-coherent `𝒪_Y`-module is (isomorphic
 to) an injective quasi-coherent `𝒪_X`-module. -/
-theorem exists_injective_iso_pullback_of_etale {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    [IsNoetherianRing Γ(Y, ⊤)] (f : X ⟶ Y) [Etale f]
+theorem exists_injective_iso_pullback_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    [IsNoetherianRing Γ(Y, ⊤)] (f : X ⟶ Y) [AlgebraicGeometry.Etale f]
     (G : (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory) [Injective G] :
     ∃ G' : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory, Injective G' ∧
-      Nonempty ((Scheme.Modules.pullback f).obj G.obj ≅ G'.obj) := by
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G.obj ≅ G'.obj) := by
   let eY := affineQuasicoherentModulesEquiv Y
   let eX := affineQuasicoherentModulesEquiv X
   let I := eY.inverse.obj G
   have hI : Injective I := eY.inverse.injective_obj G
   let := f.appTop.hom.toAlgebra
   have : Algebra.Etale Γ(Y, ⊤) Γ(X, ⊤) :=
-    RingHom.etale_algebraMap.1 (HasRingHomProperty.appTop @Etale f ‹_›)
+    RingHom.etale_algebraMap.1 (AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Etale f ‹_›)
   have : Module.Injective Γ(Y, ⊤) I := Module.injective_module_of_injective_object _ _
   let I' := (ModuleCat.extendScalars f.appTop.hom).obj I
   have : Module.Injective Γ(X, ⊤) (Γ(X, ⊤) ⊗[Γ(Y, ⊤)] I) :=
@@ -71,14 +73,14 @@ theorem exists_injective_iso_pullback_of_etale {X Y : Scheme.{u}} [IsAffine X] [
   have hI'' : Injective (ModuleCat.of Γ(X, ⊤) (Γ(X, ⊤) ⊗[Γ(Y, ⊤)] I)) :=
     Module.injective_object_of_injective_module _ _
   have hI' : Injective I' := hI''
-  exact ⟨eX.functor.obj I', eX.functor.injective_obj I', ⟨(Scheme.Modules.pullback f).mapIso
+  exact ⟨eX.functor.obj I', eX.functor.injective_obj I', ⟨(AlgebraicGeometry.Scheme.Modules.pullback f).mapIso
       ((ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)).mapIso
           (eY.counitIso.app G).symm ≪≫
         (affineQuasicoherentModulesEquivCompι Y).app I) ≪≫
     Stacks.AlgebraicGeometry.AffineTilde.tildeOfPullbackIsoApp f I ≪≫
     ((affineQuasicoherentModulesEquivCompι X).app I').symm⟩⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object of a full subcategory which is isomorphic to an injective one is injective. -/
 private theorem injective_of_iso_obj {C : Type*} [Category C] {P : ObjectProperty C}
@@ -91,7 +93,7 @@ private def representedZariskiModuleIsoInverseObj (T : BigFppfOver B S hS)
     (F : QuasicoherentSheaves.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) :
     representedZariskiModule B S hS T F.obj ≅
       ((representedQuasicoherentSchemeEquivalence B S hS T).inverse.obj F).obj :=
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).mapIso
     ((representedSmallEtaleModuleEquivalence B S hS T).inverse.mapIso
       ((ObjectProperty.ι (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -142,7 +144,7 @@ global functions, and let `𝒥` be an injective object of `QCoh(𝒪_W)`.  For 
 space `V` with an étale morphism `e : V ⟶ W`, the restriction `𝒥|_V` is an injective object of
 `QCoh(𝒪_V)`. -/
 theorem injective_etaleModulePullback_of_isAffineSpace (W : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)]
     (J : QuasicoherentSheaves.{u, u} B S hS (schemeSpace W).obj (schemeSpace W).property)
     (hJ : Injective J) {V : AlgebraicSpaces B S hS} (hV : IsAffineSpace B S hS V.obj)
@@ -160,21 +162,21 @@ theorem injective_etaleModulePullback_of_isAffineSpace (W : BigFppfOver B S hS)
     ext1
     exact hgp
   obtain ⟨G, hG, ⟨eG⟩⟩ := exists_injective_iso_representedZariskiModule B S hS W J hJ
-  have : IsAffine (Over.left T).obj := hT
-  have : IsAffine (Over.left W).obj := ‹IsAffine ((BigFppfOver.toScheme B S hS).obj W)›
+  have : AlgebraicGeometry.IsAffine (Over.left T).obj := hT
+  have : AlgebraicGeometry.IsAffine (Over.left W).obj := ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)›
   have : IsNoetherianRing Γ((Over.left W).obj, ⊤) :=
     ‹IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)›
-  have : Etale (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
+  have : AlgebraicGeometry.Etale (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
     (presheaf_yoneda_map_etale_iff B S hS g).1 (hgp ▸ presheaf_etale_of_isEtale B S hS hφ)
   obtain ⟨G', hG', ⟨eG'⟩⟩ := exists_injective_iso_pullback_of_etale
-    (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) G
+    (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) G
   let F₀ : QuasicoherentSheaves.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) :=
     ⟨(modulePullback B S hS (representedSpaceMap B S hS g)).obj J.obj,
       isQuasicoherentOnSite_modulePullback_representedSpaceMap B S hS g
         (relativelyRepresentable_yoneda_map B S hS g) J.obj J.property⟩
   have hF₀ : Injective F₀ := injective_of_iso_representedZariskiModule B S hS T F₀ G' hG'
     ((representedZariskiModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
-      J.obj J.property).symm ≪≫ (Scheme.Modules.pullback _).mapIso eG ≪≫ eG')
+      J.obj J.property).symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback _).mapIso eG ≪≫ eG')
   let F : QuasicoherentSheaves.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property := F₀
   have hF : Injective F := hF₀
   let EQ := quasicoherentEtaleModulePullbackEquivalence B S hS ψ'
@@ -193,3 +195,4 @@ theorem injective_etaleModulePullback_of_isAffineSpace (W : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

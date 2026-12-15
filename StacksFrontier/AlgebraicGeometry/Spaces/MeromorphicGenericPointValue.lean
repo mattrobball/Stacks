@@ -69,19 +69,21 @@ of the value map is what identifies the module structures.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The value of a chart section through a morphism out of the inverse image -/
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (M : Modules.{u, u} B S hS Y.obj Y.property)
     (N : Modules.{u, u} B S hS X.obj X.property) (τ : (modulePullback B S hS f).obj M ⟶ N)
 
@@ -151,7 +153,7 @@ theorem bijective_smul_map_of_isIso (hτ : IsIso τ) (Z : SmallEtale B S hS X.ob
         (op Z)).hom y := by
   have := hτ
   have hbij : Function.Bijective
-      ((SheafOfModules.evaluation.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
+      ((_root_.SheafOfModules.evaluation.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O)) (op Z)).map τ) :=
     ConcreteCategory.bijective_of_isIso _
   have hcomp : (fun r : chartRing B S hS X.obj X.property Z ↦ r • (τ.val.app (op Z)).hom y) =
@@ -168,7 +170,7 @@ end General
 
 namespace CodimensionZeroPresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj) {x : points B S hS X.obj}
     (hx : localRingDimension B S hS x = 0) (M : Modules.{u, u} B S hS X.obj X.property)
     (t : P.genericPointPullback hx M ⟶
@@ -407,3 +409,4 @@ end CodimensionZeroPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

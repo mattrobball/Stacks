@@ -27,15 +27,17 @@ These results are stated next to `StacksFrontier.AlgebraicGeometry.FormalSpace.R
 but kept in a module of their own, so that that module stays as it is.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphisms of completion subfunctors induced by two equal morphisms of presheaves
 agree. -/
@@ -397,9 +399,9 @@ theorem exists_affinePresentation_completionSheafULift_of_colimit' {I : Type (u 
     (hstage : ∀ i, IsAffineFormalAlgebraicSpace B S hS
       ((completionColimitDiagram B S hS E Y e W).obj i))
     (hEthick : ∀ ⦃i j : I⦄ (f : i ⟶ j),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) (E.map f))
     (ecompletion : Space.completionSheafULift B S hS Y W ≅
       colimit (completionColimitDiagram B S hS E Y e W)) :
@@ -412,7 +414,7 @@ theorem exists_affinePresentation_completionSheafULift_of_colimit' {I : Type (u 
           ((BigAffineFppf.toScheme B S hS).map (F.map f))) ∧
         Nonempty (Space.completionSheafULift B S hS Y W ≅ colimit (F ⋙
           BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :=
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :=
   exists_affinePresentation_of_colimit' B S hS (completionColimitDiagram B S hS E Y e W)
     hstage
     (fun {_ _} f ↦ relative_completionDiagram_map B S hS E Y _ _ W _ f (hEthick f)) _
@@ -443,17 +445,17 @@ theorem isHomeomorph_pointsMapULift_colimitι {I : Type (u + 1)} [Preorder I] [N
       ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (X : FppfSheaf B S hS)
     (e : colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X) (i : I) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X) (i : I) :
     @IsHomeomorph _ _
       (Space.pointTopologyULift.{u + 1} B S hS
         ((D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj i).obj)
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj i).obj)
       (Space.pointTopologyULift.{u + 1} B S hS X.obj)
       (Space.pointsMapULift.{u + 1} B S hS
         ((D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj i).obj
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj i).obj
         (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom).hom) :=
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom).hom) :=
   isHomeomorph_pointsMapULift_of_isRepresentableThickeningULift
     ((relative_sheafifiedYoneda_iff_uliftYoneda' B S hS _ _).mp
       (isThickening_colimitι B S hS D hD X e i))
@@ -576,21 +578,21 @@ is carried to a closed set of points of the presheaf represented by the affine o
 `affineOver` attached to `U`, whose completion is isomorphic to the completion of `h_U^#`; its
 complement stays quasi-compact if that of the given set is. -/
 private theorem exists_isClosed_nonempty_iso_completionSheaf
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (W : Set (Space.pointsULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj))
     (hW : @IsClosed _ (Space.pointTopologyULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) W) :
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) W) :
     ∃ T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS
         (contains_spec_globalSections B S hS U) (globalSectionsStructureMap B S hS U)))),
       @IsClosed _ (Space.pointTopology B S hS (yoneda.obj (affineOver B S hS
         (contains_spec_globalSections B S hS U) (globalSectionsStructureMap B S hS U)))) T ∧
       (@IsCompact _ (Space.pointTopologyULift.{u + 1} B S hS
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) Wᶜ →
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) Wᶜ →
         @IsCompact _ (Space.pointTopology B S hS (yoneda.obj (affineOver B S hS
           (contains_spec_globalSections B S hS U) (globalSectionsStructureMap B S hS U)))) Tᶜ) ∧
       Nonempty (Space.completionSheafULift B S hS
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) W ≅
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) W ≅
         Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS
           (contains_spec_globalSections B S hS U) (globalSectionsStructureMap B S hS U))) T) := by
   let J := BigFppfOver.topology B S hS
@@ -598,16 +600,16 @@ private theorem exists_isClosed_nonempty_iso_completionSheaf
     (globalSectionsStructureMap B S hS U)
   let Yg : FppfSheaf B S hS := ⟨yoneda.obj U₀ ⋙ uliftFunctor.{u + 1},
     (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS U₀).isSheaf⟩
-  let e : (Sheaf.sheafifiedYoneda J).obj U ≅ Yg :=
-    ((Sheaf.sheafifiedYoneda J).mapIso (affineOverGlobalSectionsIso B S hS U)).symm ≪≫
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).app U₀
-  let _ := Space.pointTopologyULift.{u + 1} B S hS ((Sheaf.sheafifiedYoneda J).obj U).obj
+  let e : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ≅ Yg :=
+    ((CategoryTheory.Sheaf.sheafifiedYoneda J).mapIso (affineOverGlobalSectionsIso B S hS U)).symm ≪≫
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).app U₀
+  let _ := Space.pointTopologyULift.{u + 1} B S hS ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj U).obj
   let _ := Space.pointTopologyULift.{u + 1} B S hS Yg.obj
   -- the point map of the isomorphism is a homeomorphism
-  let eP : ((Sheaf.sheafifiedYoneda J).obj U).obj ≅ Yg.obj :=
+  let eP : ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj U).obj ≅ Yg.obj :=
     { hom := e.hom.hom, inv := e.inv.hom,
-      hom_inv_id := congrArg (fun φ : (Sheaf.sheafifiedYoneda J).obj U ⟶
-        (Sheaf.sheafifiedYoneda J).obj U => φ.hom) e.hom_inv_id,
+      hom_inv_id := congrArg (fun φ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶
+        (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U => φ.hom) e.hom_inv_id,
       inv_hom_id := congrArg (fun φ : Yg ⟶ Yg => φ.hom) e.inv_hom_id }
   obtain ⟨T, hT, hTqc, hbridge⟩ := exists_isClosed_completionSheaf_eq_completionSheafULift B S hS
     U₀ Yg rfl (Space.pointsMapULift.{u + 1} B S hS Yg.obj e.inv.hom ⁻¹' W)
@@ -641,14 +643,14 @@ spectrum of its ring of global sections by
 `AlgebraicGeometry.FormalSpace.affineOverGlobalSectionsIso`, which is the shape Stacks 0AIY
 takes its affine scheme in. -/
 theorem hasSomeSurjectivePresentation_completionSheafULift_represented
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (W : Set (Space.pointsULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj))
     (hW : @IsClosed _ (Space.pointTopologyULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) W) :
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) W) :
     HasSomeSurjectivePresentation B S hS
       (Space.completionSheafULift B S hS
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) W) := by
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) W) := by
   let hA := contains_spec_globalSections B S hS U
   let fS := globalSectionsStructureMap B S hS U
   let U₀ : BigFppfOver B S hS := affineOver B S hS hA fS
@@ -672,7 +674,7 @@ theorem hasSomeSurjectivePresentation_completionSheafULift_affineStageSheaf
       (affineStageSheaf B S hS V).obj) V') :
     HasSomeSurjectivePresentation B S hS
       (Space.completionSheafULift B S hS (affineStageSheaf B S hS V) V') :=
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj V)) := V.property
   hasSomeSurjectivePresentation_completionSheafULift_represented B S hS
     ((BigAffineFppf.inclusion B S hS).obj V) V' hV'
@@ -707,16 +709,16 @@ and for a finitely generated ideal the completion along its zero locus is the co
 the ideal, by
 `AlgebraicGeometry.FormalSpace.nonempty_completionAlongIdealIsoCompletionSheaf`. -/
 theorem exists_fg_nonempty_completionSheafULift_represented_iso_completionAlongIdeal
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (W : Set (Space.pointsULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj))
     (hW : @IsClosed _ (Space.pointTopologyULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) W)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) W)
     (hWqc : @IsCompact _ (Space.pointTopologyULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) Wᶜ) :
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj) Wᶜ) :
     ∃ I : Ideal ↥Γ((BigFppfOver.toScheme B S hS).obj U, ⊤), I.FG ∧
       Nonempty (Space.completionSheafULift B S hS
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) W ≅
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) W ≅
         completionAlongIdeal B S hS (globalSectionsStructureMap B S hS U)
           (contains_spec_globalSections B S hS U) I) := by
   let hA := contains_spec_globalSections B S hS U
@@ -743,7 +745,7 @@ theorem isCountablyIndexed_completionSheafULift_affineStageSheaf
       (affineStageSheaf B S hS V).obj) V'ᶜ) :
     IsCountablyIndexed B S hS
       (Space.completionSheafULift B S hS (affineStageSheaf B S hS V) V') := by
-  let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  let _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj V)) := V.property
   obtain ⟨I, hIfg, ⟨k⟩⟩ :=
     exists_fg_nonempty_completionSheafULift_represented_iso_completionAlongIdeal B S hS
@@ -774,13 +776,13 @@ theorem exists_affinePresentation_completionSheafULift' (X : FppfSheaf B S hS)
           ((BigAffineFppf.toScheme B S hS).map (F.map f))) ∧
         Nonempty (Space.completionSheafULift B S hS X W ≅ colimit (F ⋙
           BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
   obtain ⟨-, I, pre, hne, hdir, D, hthickD, ⟨e⟩⟩ := hX
   let _ : Preorder I := pre
   let _ : Nonempty I := hne
   let _ : IsDirected I (· ≤ ·) := hdir
   let E : I ⥤ FppfSheaf B S hS := D ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   obtain ⟨K, preK, hneK, hdirK, -, F, hF, heF⟩ :=
     exists_affinePresentation_completionSheafULift_of_colimit' B S hS E X e W
       (fun i ↦ isAffineFormalAlgebraicSpace_completionSheafULift_affineStageSheaf B S hS
@@ -815,7 +817,7 @@ theorem isCountablyIndexed_completionSheafULift (X : FppfSheaf B S hS)
   let _ : IsDirected I (· ≤ ·) := hdir
   let _ : Countable I := hcntI
   let E : I ⥤ FppfSheaf B S hS := D ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   have hstagecnt : ∀ n : I, IsCountablyIndexed B S hS
       ((completionColimitDiagram B S hS E X e W).obj n) := by
     intro n
@@ -919,9 +921,9 @@ theorem satisfiesSetTheoreticCondition_completionSheafULift (X : FppfSheaf B S h
   classical
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let Fp := sheafToPresheaf J (Type (u + 1))
-  let eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   -- the representable surjection onto `X` given by the set-theoretic condition for `X`
   obtain ⟨U₀, -, hU₀, -, hU₀rep, -, p, hp, -, -⟩ := hX.1
   let Y : FppfSheaf B S hS := ⟨yoneda.obj U₀ ⋙ uliftFunctor.{u + 1},
@@ -1045,3 +1047,4 @@ theorem completionOfAffineIsAffine : CompletionOfAffineIsAffine' B S hS := fun Y
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

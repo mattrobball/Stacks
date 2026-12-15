@@ -55,8 +55,8 @@ transpose.  No K-flatness, no K-injectivity and no property of the resolution `q
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars
-open StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.ExtendScalars
+open _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -97,8 +97,8 @@ public theorem uncurry_restrictScalars_map_comp_changeOfRingsMap
         ((CochainComplex.restrictScalarsLarge.{u, u, u} f).map t ≫
           Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f P J I q) =
       (𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj X) ⊗ₘ
-          ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app P) ≫
+          ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app P) ≫
         CochainComplex.ExtendScalars.restrictScalarsLaxTensor f X
             ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj P) ≫
           (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
@@ -119,11 +119,11 @@ public theorem uncurry_restrictScalars_map_comp_changeOfRingsMap
         (𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj
             (CochainComplex.HomComplexR A
               ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj P) J)) ⊗ₘ
-          ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app P) =
+          ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app P) =
       (𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj X) ⊗ₘ
-          ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app P) ≫
+          ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app P) ≫
         ((CochainComplex.restrictScalarsLarge.{u, u, u} f).map t ⊗ₘ
           𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj
             ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj P))) := by
@@ -152,8 +152,8 @@ public theorem uncurry_restrictScalars_map_comp_changeOfRingsMap
   rw [hA]
   refine (Category.assoc _ _ _).trans ?_
   exact congrArg (fun z => (𝟙 ((CochainComplex.restrictScalarsLarge.{u, u, u} f).obj X) ⊗ₘ
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app P) ≫ z) hD
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+        (ComplexShape.up ℤ))).unit.app P) ≫ z) hD
 
 /-- **The same with a prefix, and the unit whiskered once.**
 
@@ -175,8 +175,8 @@ public theorem uncurry_comp_restrictScalars_map_comp_changeOfRingsMap
     DerivedInternalHom.Model.uncurry
         (u ≫ (CochainComplex.restrictScalarsLarge.{u, u, u} f).map t ≫
           Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f P J I q) =
-      (u ⊗ₘ ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app P) ≫
+      (u ⊗ₘ ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).unit.app P) ≫
         CochainComplex.ExtendScalars.restrictScalarsLaxTensor f X
             ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj P) ≫
           (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
@@ -220,38 +220,38 @@ public theorem uncurry_unit_comp_restrictScalars_map_comp_changeOfRingsMap
       CochainComplex.HomComplexR A
         ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj P) J) :
     DerivedInternalHom.Model.uncurry
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app K ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app K ≫
           (CochainComplex.restrictScalarsLarge.{u, u, u} f).map t ≫
             Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f P J I q) =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app (K ⊗ P) ≫
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).unit.app (K ⊗ P) ≫
         (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
           ((CochainComplex.ExtendScalars.extendScalarsMonoidalIso f K P).inv ≫
             DerivedInternalHom.Model.uncurry t) ≫ q := by
-  have hmate : ((((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app K ⊗ₘ
-          ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app P) ≫
+  have hmate : ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app K ⊗ₘ
+          ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app P) ≫
         CochainComplex.ExtendScalars.restrictScalarsLaxTensor f
           ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K)
           ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj P)) =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app (K ⊗ P) ≫
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app (K ⊗ P) ≫
         (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
           (CochainComplex.ExtendScalars.extendScalarsMonoidalIso f K P).inv :=
     CochainComplex.ExtendScalars.unit_tensorHom_comp_restrictScalarsLaxTensor_eq f K P
   refine (uncurry_comp_restrictScalars_map_comp_changeOfRingsMap f
     ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) P J I q K
-    (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)).unit.app K) t).trans ?_
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))).unit.app K) t).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (fun z => z ≫ (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
     (DerivedInternalHom.Model.uncurry t) ≫ q) hmate).trans ?_
   rw [CategoryTheory.Functor.map_comp]
   exact (Category.assoc _ _ _).trans
-    (congrArg (fun z => ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)).unit.app (K ⊗ P) ≫ z) (Category.assoc _ _ _).symm)
+    (congrArg (fun z => ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))).unit.app (K ⊗ P) ≫ z) (Category.assoc _ _ _).symm)
 
 /-- **The chain-level residue localized.**
 
@@ -274,22 +274,22 @@ is the keystone's own other side. -/
 public theorem homEquiv_Q_map_unit_comp_changeOfRingsMap
     (K P : CochainComplex (ModuleCat.{u} R) ℤ)
     (J : CochainComplex (ModuleCat.{u} A) ℤ) (I : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hP : P.KFlat) [I.IsKInjective]
+    (hP : (Stacks.CochainComplex.KFlat P)) [I.IsKInjective]
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
     (t : (CochainComplex.extendScalarsLarge.{u, u, u} f).obj K ⟶
       CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj P) J) :
     DerivedInternalHom.Model.homEquiv (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj P)
         (DerivedCategory.Q.obj I)
         (DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app K ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+              (ComplexShape.up ℤ))).unit.app K ≫
             (CochainComplex.restrictScalarsLarge.{u, u, u} f).map t ≫
               Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f P J I q) ≫
           ((DerivedInternalHom.Model.adjunction R).homIso P I).inv) =
       ((DerivedInternalHom.Model.adjunction R).tensorIso K P hP).hom ≫
         DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app (K ⊗ P) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app (K ⊗ P) ≫
             (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
               ((CochainComplex.ExtendScalars.extendScalarsMonoidalIso f K P).inv ≫
                 DerivedInternalHom.Model.uncurry t) ≫ q) := by

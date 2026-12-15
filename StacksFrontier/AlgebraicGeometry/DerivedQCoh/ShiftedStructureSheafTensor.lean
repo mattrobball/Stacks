@@ -111,7 +111,7 @@ constraint identifies with `𝒪_Z`. -/
 def shiftedUnitComplexTensorIso (a b : ℤ) :
     ((Stacks.SheafOfModules.Tensor.tensorComplex Z.sheaf).obj (shiftedUnitComplex Z a)).obj
         (shiftedUnitComplex Z b) ≅ shiftedUnitComplex Z (a + b) :=
-  Functor.mapBifunctorSingleSingleUnitIso
+  CategoryTheory.Functor.mapBifunctorSingleSingleUnitIso
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf) (unitTensorUnitIso Z) a b
 
 /-- The canonical map of [Stacks, Tag 06YU] from the derived tensor product to the total tensor

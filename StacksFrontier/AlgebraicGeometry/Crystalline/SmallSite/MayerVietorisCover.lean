@@ -95,9 +95,10 @@ pair indexed by `WalkingPair` is such a family after transport to `Type (u + 1)`
 * [Stacks Project, Tag 07IG](https://stacks.math.columbia.edu/tag/07IG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w v u
 
@@ -305,3 +306,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

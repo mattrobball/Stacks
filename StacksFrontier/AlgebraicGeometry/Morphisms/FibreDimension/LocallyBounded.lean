@@ -24,31 +24,34 @@ the fibres of `f`.
 
 @[expose] public section
 
-open CategoryTheory Topology
+namespace Stacks
+open CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The dimensions of the fibres of a quasi-compact morphism locally of finite type are locally
 bounded on the target.** -/
-theorem exists_mem_nhds_topologicalKrullDim_fiber_le {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] (y : Y) :
+theorem exists_mem_nhds_topologicalKrullDim_fiber_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (y : Y) :
     ∃ U ∈ 𝓝 y, ∃ n : ℕ, ∀ y' ∈ U, topologicalKrullDim (f.fiber y') ≤ n := by
-  obtain ⟨V, hV, hyV, -⟩ := exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top y)
-  have : IsAffine V := hV
+  obtain ⟨V, hV, hyV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top y)
+  have : AlgebraicGeometry.IsAffine V := hV
   obtain ⟨n, hn⟩ := exists_topologicalKrullDim_fiber_le (f ∣_ V)
   refine ⟨V, V.isOpen.mem_nhds hyV, n, fun y' hy' => ?_⟩
-  let y'' : (V : Scheme.{u}) := ⟨y', hy'⟩
+  let y'' : (V : AlgebraicGeometry.Scheme.{u}) := ⟨y', hy'⟩
   refine le_trans ?_ (hn y'')
   rw [IsHomeomorph.topologicalKrullDim_eq _ (f.fiberHomeo y').isHomeomorph,
     IsHomeomorph.topologicalKrullDim_eq _ ((f ∣_ V).fiberHomeo y'').isHomeomorph]
   let φ : f ⁻¹' {y'} → (f ∣_ V) ⁻¹' {y''} := fun x =>
     ⟨⟨x.val, show f x.val ∈ V by rw [show f x.val = y' from x.property]; exact hy'⟩,
-      Subtype.ext ((morphismRestrict_base_coe f V _).trans x.property)⟩
+      Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe f V _).trans x.property)⟩
   have hind : IsInducing φ :=
     .of_comp (Continuous.subtype_mk (Continuous.subtype_mk continuous_subtypeVal _) _)
       (continuous_subtypeVal.comp continuous_subtypeVal) .subtypeVal
   exact hind.topologicalKrullDim_le
 
 end AlgebraicGeometry
+end Stacks

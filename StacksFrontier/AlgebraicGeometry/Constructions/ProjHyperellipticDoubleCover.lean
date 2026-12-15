@@ -125,7 +125,7 @@ hypothesis is that every point lies in `D₊(g)` for some `g` of degree one.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MvPolynomial TopologicalSpace
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus (twistMultiplicationMap)
 
 namespace Stacks.ProjHyperellipticDoubleCover
@@ -152,18 +152,18 @@ variable (k : Type u) [Field k] (d : ℕ) (lam : ℕ → kˣ)
 
 /-- The single relation `Z² - ∏_{i=1}^{2d} (U - λᵢ V)` of the example. -/
 public def relation : Unit → MvPolynomial Vars k := fun _ =>
-  X Vars.z ^ 2 - ∏ i ∈ Finset.range (2 * d), (X Vars.u - C (lam i : k) * X Vars.v)
+  _root_.MvPolynomial.X Vars.z ^ 2 - ∏ i ∈ Finset.range (2 * d), (_root_.MvPolynomial.X Vars.u - C (lam i : k) * _root_.MvPolynomial.X Vars.v)
 
 /-- The weighted degree of the relation, namely `2d`. -/
 public def relationDegree : Unit → ℕ := fun _ => 2 * d
 
 /-- Each linear form `U - λᵢ V` is weighted homogeneous of degree one. -/
 public theorem isWeightedHomogeneous_linearForm (i : ℕ) :
-    (X Vars.u - C (lam i : k) * X Vars.v :
+    (_root_.MvPolynomial.X Vars.u - C (lam i : k) * _root_.MvPolynomial.X Vars.v :
       MvPolynomial Vars k).IsWeightedHomogeneous (weight d) 1 := by
-  have h1 : (X Vars.u : MvPolynomial Vars k).IsWeightedHomogeneous (weight d) 1 := by
+  have h1 : (_root_.MvPolynomial.X Vars.u : MvPolynomial Vars k).IsWeightedHomogeneous (weight d) 1 := by
     simpa [weight] using isWeightedHomogeneous_X k (weight d) Vars.u
-  have h2 : (C (lam i : k) * X Vars.v :
+  have h2 : (C (lam i : k) * _root_.MvPolynomial.X Vars.v :
       MvPolynomial Vars k).IsWeightedHomogeneous (weight d) 1 := by
     simpa [weight] using (isWeightedHomogeneous_X k (weight d) Vars.v).C_mul (lam i : k)
   exact h1.sub h2
@@ -172,14 +172,14 @@ public theorem isWeightedHomogeneous_linearForm (i : ℕ) :
 weighted degree `2d`. -/
 public theorem isWeightedHomogeneous_relation (j : Unit) :
     (relation k d lam j).IsWeightedHomogeneous (weight d) (relationDegree d j) := by
-  have hz : (X Vars.z ^ 2 : MvPolynomial Vars k).IsWeightedHomogeneous (weight d)
+  have hz : (_root_.MvPolynomial.X Vars.z ^ 2 : MvPolynomial Vars k).IsWeightedHomogeneous (weight d)
       (relationDegree d j) := by
     simpa [weight, relationDegree, smul_eq_mul] using
       (isWeightedHomogeneous_X k (weight d) Vars.z).pow 2
-  have hp : (∏ i ∈ Finset.range (2 * d), (X Vars.u - C (lam i : k) * X Vars.v) :
+  have hp : (∏ i ∈ Finset.range (2 * d), (_root_.MvPolynomial.X Vars.u - C (lam i : k) * _root_.MvPolynomial.X Vars.v) :
       MvPolynomial Vars k).IsWeightedHomogeneous (weight d) (relationDegree d j) := by
     have h := IsWeightedHomogeneous.prod (Finset.range (2 * d))
-      (fun i => (X Vars.u - C (lam i : k) * X Vars.v : MvPolynomial Vars k)) (fun _ => 1)
+      (fun i => (_root_.MvPolynomial.X Vars.u - C (lam i : k) * _root_.MvPolynomial.X Vars.v : MvPolynomial Vars k)) (fun _ => 1)
       (w := weight d) fun i _ => isWeightedHomogeneous_linearForm k d lam i
     simpa [relationDegree, mul_comm] using h
   exact hz.sub hp
@@ -349,35 +349,35 @@ public def binaryForm : MvPolynomial (Fin 2) k →ₐ[k] ring k d lam :=
 
 /-- The branch form `f = ∏_{i=1}^{2d} (U - λᵢ V)`, a binary form of degree `2d`. -/
 public def branchForm : MvPolynomial (Fin 2) k :=
-  ∏ i ∈ Finset.range (2 * d), (X 0 - C (lam i : k) * X 1)
+  ∏ i ∈ Finset.range (2 * d), (_root_.MvPolynomial.X 0 - C (lam i : k) * _root_.MvPolynomial.X 1)
 
 /-- The quadratic algebra `k[U, V][ω] / (ω² - f)`. -/
 public abbrev Splitting : Type u := QuadraticAlgebra (MvPolynomial (Fin 2) k) (branchForm k d lam) 0
 
 /-- The images of the variables in `Splitting`: `U ↦ U`, `V ↦ V`, `Z ↦ ω`. -/
 public def splitVar : Vars → Splitting k d lam
-  | .u => algebraMap (MvPolynomial (Fin 2) k) _ (X 0)
-  | .v => algebraMap (MvPolynomial (Fin 2) k) _ (X 1)
+  | .u => algebraMap (MvPolynomial (Fin 2) k) _ (_root_.MvPolynomial.X 0)
+  | .v => algebraMap (MvPolynomial (Fin 2) k) _ (_root_.MvPolynomial.X 1)
   | .z => (QuadraticAlgebra.omega : Splitting k d lam)
 
 /-- The map `k[U, V, Z] → Splitting` sending `Z` to `ω`. -/
 public def splitPoly : MvPolynomial Vars k →ₐ[k] Splitting k d lam := aeval (splitVar k d lam)
 
 public theorem splitPoly_linearForm (c : k) :
-    splitPoly k d lam (X Vars.u - C c * X Vars.v) =
-      algebraMap _ _ (X 0 - C c * X 1 : MvPolynomial (Fin 2) k) := by
+    splitPoly k d lam (_root_.MvPolynomial.X Vars.u - C c * _root_.MvPolynomial.X Vars.v) =
+      algebraMap _ _ (_root_.MvPolynomial.X 0 - C c * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k) := by
   simp [splitPoly, splitVar,
     IsScalarTower.algebraMap_apply k (MvPolynomial (Fin 2) k) (Splitting k d lam)]
 
 /-- The relation `Z² - f` is killed by `Z ↦ ω`. -/
 public theorem splitPoly_relation (j : Unit) : splitPoly k d lam (relation k d lam j) = 0 := by
-  have hz : splitPoly k d lam (X Vars.z ^ 2) = algebraMap _ _ (branchForm k d lam) := by
+  have hz : splitPoly k d lam (_root_.MvPolynomial.X Vars.z ^ 2) = algebraMap _ _ (branchForm k d lam) := by
     rw [map_pow, splitPoly, aeval_X, splitVar, sq, QuadraticAlgebra.omega_mul_omega_eq_mk]
     ext <;> simp
   simp only [relation]
   rw [map_sub, hz, sub_eq_zero, map_prod]
   refine (map_prod (algebraMap (MvPolynomial (Fin 2) k) (Splitting k d lam))
-    (fun i => (X 0 - C (lam i : k) * X 1 : MvPolynomial (Fin 2) k))
+    (fun i => (_root_.MvPolynomial.X 0 - C (lam i : k) * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k))
     (Finset.range (2 * d))).trans ?_
   exact Finset.prod_congr rfl fun i _ => (splitPoly_linearForm k d lam _).symm
 
@@ -393,11 +393,11 @@ public theorem split_mk (p : MvPolynomial Vars k) :
     split k d lam (Ideal.Quotient.mk _ p) = splitPoly k d lam p := rfl
 
 public theorem split_uGen : split k d lam (uGen k d lam) =
-    algebraMap (MvPolynomial (Fin 2) k) (Splitting k d lam) (X 0) := by
+    algebraMap (MvPolynomial (Fin 2) k) (Splitting k d lam) (_root_.MvPolynomial.X 0) := by
   simp [uGen, Stacks.WeightedQuotient.gen, split_mk, splitPoly, splitVar]
 
 public theorem split_vGen : split k d lam (vGen k d lam) =
-    algebraMap (MvPolynomial (Fin 2) k) (Splitting k d lam) (X 1) := by
+    algebraMap (MvPolynomial (Fin 2) k) (Splitting k d lam) (_root_.MvPolynomial.X 1) := by
   simp [vGen, Stacks.WeightedQuotient.gen, split_mk, splitPoly, splitVar]
 
 public theorem split_zGen : split k d lam (zGen k d lam) = QuadraticAlgebra.omega := by
@@ -460,7 +460,7 @@ public theorem unsplit_split (a : ring k d lam) : unsplit k d lam (split k d lam
 
 public theorem isHomogeneous_branchForm : (branchForm k d lam).IsHomogeneous (2 * d) := by
   have h := IsHomogeneous.prod (Finset.range (2 * d))
-      (fun i => (X 0 - C (lam i : k) * X 1 : MvPolynomial (Fin 2) k)) (fun _ => 1)
+      (fun i => (_root_.MvPolynomial.X 0 - C (lam i : k) * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k)) (fun _ => 1)
       fun i _ => (isHomogeneous_X k 0).sub ((isHomogeneous_X k 1).C_mul _)
   simpa [branchForm, mul_comm] using h
 
@@ -601,13 +601,13 @@ the other has too high a degree.** If `q` has degree `D` and `q Xᵢᴹ = q' X�
 `D < K`, then `q = 0`: every monomial of `q Xᵢᴹ` carries `Xⱼ` to the power at least `K`. -/
 public theorem eq_zero_of_mul_X_pow_eq {D K M : ℕ} {i j : Fin 2} (hij : i ≠ j)
     {q q' : MvPolynomial (Fin 2) k} (hq : q.IsHomogeneous D) (hDK : D < K)
-    (h : q * X i ^ M = q' * X j ^ K) : q = 0 := by
+    (h : q * _root_.MvPolynomial.X i ^ M = q' * _root_.MvPolynomial.X j ^ K) : q = 0 := by
   classical
   by_contra hne
   obtain ⟨s, hs⟩ := MvPolynomial.ne_zero_iff.mp hne
-  have h1 : (q * X i ^ M).coeff (s + Finsupp.single i M) = q.coeff s := by
+  have h1 : (q * _root_.MvPolynomial.X i ^ M).coeff (s + Finsupp.single i M) = q.coeff s := by
     rw [X_pow_eq_monomial, coeff_mul_monomial, mul_one]
-  have h2 : (q' * X j ^ K).coeff (s + Finsupp.single i M) ≠ 0 := by
+  have h2 : (q' * _root_.MvPolynomial.X j ^ K).coeff (s + Finsupp.single i M) ≠ 0 := by
     rw [← h, h1]
     exact hs
   rw [X_pow_eq_monomial, coeff_mul_monomial'] at h2
@@ -634,7 +634,7 @@ variable {k} in
 multiplication by a power of the other variable is zero. -/
 public theorem eq_zero_of_mem_zCoeffSubmodule {N K M : ℕ} {i j : Fin 2} (hij : i ≠ j)
     {q q' : MvPolynomial (Fin 2) k} (hq : q ∈ zCoeffSubmodule k d N) (hNK : N < K + d)
-    (h : q * X i ^ M = q' * X j ^ K) : q = 0 := by
+    (h : q * _root_.MvPolynomial.X i ^ M = q' * _root_.MvPolynomial.X j ^ K) : q = 0 := by
   unfold zCoeffSubmodule at hq
   split_ifs at hq with hdN
   · exact eq_zero_of_mul_X_pow_eq hij ((mem_homogeneousSubmodule _ _).mp hq) (by omega) h
@@ -661,7 +661,7 @@ public theorem exists_twoChart_fraction {n : ℤ} (hn : n < d)
     ∃ (N M m m' : ℕ) (a b : ring k d lam), (m : ℤ) = N + n ∧ (m' : ℤ) = M + n ∧
       a ∈ grading k d lam m ∧ b ∈ grading k d lam m' ∧
       (split k d lam a).im = 0 ∧ (split k d lam b).im = 0 ∧
-      (split k d lam a).re * X 0 ^ M = (split k d lam b).re * X 1 ^ N ∧
+      (split k d lam a).re * _root_.MvPolynomial.X 0 ^ M = (split k d lam b).re * _root_.MvPolynomial.X 1 ^ N ∧
       (∀ (y : AlgebraicGeometry.Proj (grading k d lam))
         (hy : vGen k d lam ∉ y.asHomogeneousIdeal),
         t.val ⟨y, trivial⟩ = LocalizedModule.mk a
@@ -679,7 +679,7 @@ public theorem exists_twoChart_fraction {n : ℤ} (hn : n < d)
   have hsplit := congrArg (split k d lam) hK
   simp only [map_mul, map_pow, map_sub, split_uGen, split_vGen, map_zero] at hsplit
   rw [← map_mul, ← map_pow, ← map_pow, ← map_pow] at hsplit
-  have hne : (X 1 * X 0 : MvPolynomial (Fin 2) k) ^ K ≠ 0 :=
+  have hne : (_root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) k) ^ K ≠ 0 :=
     pow_ne_zero _ (mul_ne_zero (X_ne_zero _) (X_ne_zero _))
   have him := congrArg QuadraticAlgebra.im hsplit
   have hre := congrArg QuadraticAlgebra.re hsplit
@@ -786,17 +786,17 @@ public theorem bijective_degreeSection_binaryForm (hd : 0 < d) {n : ℕ} (hn : n
       simp [unsplit, hx]
     have ha' := hbin a hoa
     have hb' := hbin b hob
-    have hX : ¬ (X 1 : MvPolynomial (Fin 2) k) ∣ X 0 ^ M := fun h =>
+    have hX : ¬ (_root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k) ∣ _root_.MvPolynomial.X 0 ^ M := fun h =>
       absurd (X_dvd_X.mp (prime_X.dvd_of_dvd_pow h)) (by decide)
     obtain ⟨p, hp⟩ := (prime_X.pow_dvd_of_dvd_mul_right N hX
-      ⟨_, hrel.trans (mul_comm _ _)⟩ : (X 1 : MvPolynomial (Fin 2) k) ^ N ∣
+      ⟨_, hrel.trans (mul_comm _ _)⟩ : (_root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k) ^ N ∣
         (split k d lam a).re)
     have hmN : m = N + n := by omega
     have hpn : p.IsHomogeneous n := by
       intro s hs
       have hra := (isSplitHomogeneous_split k d lam ha).1
       rw [mem_homogeneousSubmodule, hp] at hra
-      have hc : (X 1 ^ N * p).coeff (s + Finsupp.single 1 N) ≠ 0 := by
+      have hc : (_root_.MvPolynomial.X 1 ^ N * p).coeff (s + Finsupp.single 1 N) ≠ 0 := by
         rw [X_pow_eq_monomial, mul_comm, coeff_mul_monomial, mul_one]; exact hs
       have hws : ∀ s : Fin 2 →₀ ℕ, Finsupp.weight 1 s = s 0 + s 1 := fun s => by
         simp [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_two]
@@ -804,9 +804,9 @@ public theorem bijective_degreeSection_binaryForm (hd : 0 < d) {n : ℕ} (hn : n
       rw [hws] at this ⊢
       simp at this
       omega
-    have hrb : (split k d lam b).re = p * X 0 ^ M := by
+    have hrb : (split k d lam b).re = p * _root_.MvPolynomial.X 0 ^ M := by
       apply mul_right_cancel₀ (pow_ne_zero N (X_ne_zero (1 : Fin 2)) :
-        (X 1 : MvPolynomial (Fin 2) k) ^ N ≠ 0)
+        (_root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k) ^ N ≠ 0)
       rw [← hrel, hp]
       ring
     refine ⟨⟨p, (mem_homogeneousSubmodule _ _).mpr hpn⟩, ?_⟩
@@ -956,7 +956,7 @@ private theorem isUnit_apply_of_notMem_branchPoint (hd : 0 < d) {ρ : ring k d l
   rw [TrivSqZeroExt.isUnit_iff_isUnit_fst, hρ, isUnit_iff_ne_zero]
   exact (notMem_branchPoint_iff k d lam hd ha).mp h
 
-open HomogeneousLocalization in
+open _root_.HomogeneousLocalization in
 /-- The ring map `(A_d)_{(V)} → k[ε]`, `a / Vᵐ ↦ ρ(a)`, of a ring map `ρ` with `ρ(V) = 1`. -/
 public def awayHom (ρ : ring k d lam →+* DualNumber k) (hρV : ρ (vGen k d lam) = 1) :
     Away (grading k d lam) (vGen k d lam) →+* DualNumber k :=
@@ -964,7 +964,7 @@ public def awayHom (ρ : ring k d lam →+* DualNumber k) (hρV : ρ (vGen k d l
     (by rw [hρV]; exact isUnit_one)).comp
     (algebraMap (Away (grading k d lam) (vGen k d lam)) (Localization.Away (vGen k d lam)))
 
-open HomogeneousLocalization in
+open _root_.HomogeneousLocalization in
 public theorem awayHom_mk' (ρ : ring k d lam →+* DualNumber k) (hρV : ρ (vGen k d lam) = 1)
     (z : NumDenSameDeg (grading k d lam) (Submonoid.powers (vGen k d lam))) :
     awayHom k d lam ρ hρV (HomogeneousLocalization.mk z) = ρ z.num := by
@@ -975,13 +975,13 @@ public theorem awayHom_mk' (ρ : ring k d lam →+* DualNumber k) (hρV : ρ (vG
   change ρ z.num = ρ (z.den : ring k d lam) * ρ z.num
   rw [← hi, map_pow, hρV, one_pow, one_mul]
 
-open HomogeneousLocalization in
+open _root_.HomogeneousLocalization in
 public theorem awayHom_mk (ρ : ring k d lam →+* DualNumber k) (hρV : ρ (vGen k d lam) = 1)
     (m : ℕ) (a : ring k d lam) (ha : a ∈ grading k d lam (m • 1)) :
     awayHom k d lam ρ hρV (Away.mk (grading k d lam) (vGen_mem k d lam) m a ha) = ρ a :=
   awayHom_mk' k d lam ρ hρV _
 
-open HomogeneousLocalization in
+open _root_.HomogeneousLocalization in
 /-- Outside the prime of the branch point in `(A_d)_{(V)}`, `awayHom` takes unit values. -/
 public theorem isUnit_awayHom (hd : 0 < d) (ρ : ring k d lam →+* DualNumber k)
     (hρV : ρ (vGen k d lam) = 1) (hρ : ∀ a, (ρ a).fst = branchEval k d lam hd a)
@@ -994,7 +994,7 @@ public theorem isUnit_awayHom (hd : 0 < d) (ρ : ring k d lam →+* DualNumber k
   rw [awayHom_mk']
   exact isUnit_apply_of_notMem_branchPoint k d lam hd hρ z.num.property hy'
 
-open HomogeneousLocalization in
+open _root_.HomogeneousLocalization in
 /-- **The local homomorphism out of the homogeneous localization at the branch point** induced by
 a ring map `ρ : A_d → k[ε]` over the branch point with `ρ(V) = 1`. -/
 public def localHom (hd : 0 < d) (ρ : ring k d lam →+* DualNumber k)
@@ -1023,7 +1023,7 @@ public def localHom (hd : 0 < d) (ρ : ring k d lam →+* DualNumber k)
         vGen_notMem_branchPoint k d lam hd⟩).asIdeal.primeCompl)
     (g := awayHom k d lam ρ hρV) fun y => isUnit_awayHom k d lam hd ρ hρV hρ y.val y.property
 
-open HomogeneousLocalization in
+open _root_.HomogeneousLocalization in
 public theorem localHom_mapId (hd : 0 < d) (ρ : ring k d lam →+* DualNumber k)
     (hρV : ρ (vGen k d lam) = 1) (hρ : ∀ a, (ρ a).fst = branchEval k d lam hd a)
     (w : Away (grading k d lam) (vGen k d lam)) :
@@ -1049,7 +1049,7 @@ public theorem localHom_mapId (hd : 0 < d) (ρ : ring k d lam →+* DualNumber k
       (vGen_mem k d lam) one_pos
   exact IsLocalization.lift_eq _ w
 
-open HomogeneousLocalization in
+open _root_.HomogeneousLocalization in
 /-- On a fraction `c / e` of the homogeneous localization, `localHom ρ` solves
 `localHom ρ (c / e) · ρ(e) = ρ(c)`. -/
 public theorem localHom_mk_mul (hd : 0 < d) (ρ : ring k d lam →+* DualNumber k)
@@ -1076,7 +1076,7 @@ public theorem localHom_mk_mul (hd : 0 < d) (ρ : ring k d lam →+* DualNumber 
   rw [map_mul, localHom_mapId, localHom_mapId, awayHom_mk, awayHom_mk] at h
   exact h
 
-open HomogeneousLocalization in
+open _root_.HomogeneousLocalization in
 public theorem isLocalHom_localHom (hd : 0 < d) (ρ : ring k d lam →+* DualNumber k)
     (hρV : ρ (vGen k d lam) = 1) (hρ : ∀ a, (ρ a).fst = branchEval k d lam hd a) :
     IsLocalHom (localHom k d lam hd ρ hρV hρ) := by

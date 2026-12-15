@@ -106,15 +106,17 @@ not a clause of it, and the clauses themselves are registered where they are pro
 * [Stacks Project, Tag 09RR](https://stacks.math.columbia.edu/tag/09RR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb Z : AlgebraicSpaces B S hS}
 
 variable (i : Z ⟶ X) (hi : IsImmersion B S hS i.hom) (b : X ⟶ Bb)
@@ -144,3 +146,4 @@ theorem conormalSequenceOfImmersion_exact_of_kernelConormalFirstMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

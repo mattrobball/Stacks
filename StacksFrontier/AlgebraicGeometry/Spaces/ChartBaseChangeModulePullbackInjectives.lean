@@ -23,15 +23,17 @@ part (1) of Stacks 03F3 for an étale morphism of algebraic spaces applies to it
 * [Stacks Project, Tag 0720](https://stacks.math.columbia.edu/tag/0720)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -47,3 +49,4 @@ theorem preservesInjectiveObjects_chartBaseChangeModulePullback (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -41,15 +41,17 @@ locally of finite type over `Spec R` is an open subscheme of a scheme projective
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A scheme H-projective over the underlying scheme of an object of the big fppf category over
 `S` is contained in the site.** An H-projective morphism is proper by Stacks 01WC, hence
@@ -61,7 +63,7 @@ This is what puts the projective compactification `Y` of the étale chart of Sta
 site, so that `AlgebraicGeometry.Space.overProdObj` may be applied to it. Taking the object of
 the site to be the base itself — whose underlying scheme is `S` — gives the case the proof of
 Stacks 089J uses, with `S = Spec A`. -/
-theorem contains_of_isProjectiveMorphism {D : BigFppfOver B S hS} {Y : Scheme.{u}}
+theorem contains_of_isProjectiveMorphism {D : BigFppfOver B S hS} {Y : AlgebraicGeometry.Scheme.{u}}
     (p : Y ⟶ (BigFppfOver.toScheme B S hS).obj D) (hp : IsProjectiveMorphism p) :
     B.Contains Y :=
   have := isProper_of_isProjectiveMorphism p hp
@@ -70,3 +72,4 @@ theorem contains_of_isProjectiveMorphism {D : BigFppfOver B S hS} {Y : Scheme.{u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

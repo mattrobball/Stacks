@@ -70,15 +70,17 @@ Separatedness of `f` is not used: it enters the source proof only through the de
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Being an isomorphism over a subfunctor, in two shapes -/
 
@@ -146,7 +148,7 @@ noncomputable def excisionBaseSource (f : V ⟶ W) (T : Subfunctor W.obj)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : X ⟶ W.obj) :
     Bool → ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   | true => ((openComplement B S hS T).preimage g).toFunctor
-  | false => pullback g f.hom
+  | false => Limits.pullback g f.hom
 
 /-- The base change of the covering family along `g : X ⟶ W`. -/
 noncomputable def excisionBaseMap (f : V ⟶ W) (T : Subfunctor W.obj)
@@ -232,3 +234,4 @@ theorem faithful_baseChangeFunctor (f : V ⟶ W) (T : Subfunctor W.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

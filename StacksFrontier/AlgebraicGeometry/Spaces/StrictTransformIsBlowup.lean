@@ -99,17 +99,19 @@ supported section really can be restricted there.
 * [Stacks Project, Tag 0859](https://stacks.math.columbia.edu/tag/0859)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology SheafOfModules.Submodule.instCompleteLattice
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Supported sections and kernel ideal sheaves -/
 
@@ -198,7 +200,7 @@ theorem supportedSectionsSubmodule_unit_le_kernelIdealSheaf
     (chartDiagramOfIndex B S hS g V.unop j).comm
   -- The pullback of `s` to the chart `W` of `Y`.
   set t : ToType ((structureRingSheaf B S hS Y).obj.obj (op W)) :=
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom s with ht
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom s with ht
   have hsupp : SectionSupportedIn B S hS Y.obj Y.property (pointsMap B S hS Y.obj g.hom ⁻¹' T)
       (SheafOfModules.unit (structureRingSheaf B S hS Y)) W t := by
     refine sectionSupportedIn_of_restrict_eq_zero_of_imageInOpen B S hS Y
@@ -223,10 +225,10 @@ theorem supportedSectionsSubmodule_unit_le_kernelIdealSheaf
     -- Hence the section is killed there.
     have hker := kernelIdealSheaf_le_ker_of_lift B S hS c V.unop k ψ
       (by rw [hkcomm, ← hψ]) (hJc V hs)
-    have hzero : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s = 0 :=
+    have hzero : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s = 0 :=
       RingHom.mem_ker.mp hker
-    have hfactor : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s =
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have hfactor : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s =
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS Y.obj).map i)).op).hom t := by
       rw [ht, hk, Functor.map_comp, op_comp, Functor.map_comp]
       rfl
@@ -461,3 +463,4 @@ end StrictTransform
 end AlgebraicGeometry.Space
 
 end
+end Stacks

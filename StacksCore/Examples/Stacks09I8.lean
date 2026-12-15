@@ -16,9 +16,10 @@ denominators.
 
 @[expose] public section
 
+namespace Stacks
 open scoped Real
 
-open IntermediateField
+open _root_.IntermediateField
 
 /-- **Stacks 09I8**.
 The real number `π` is transcendental over `ℚ`: it is not a root of any nonzero polynomial with
@@ -42,4 +43,5 @@ noncomputable def adjoinPiAlgEquivRatFunc : ℚ⟮π⟯ ≃ₐ[ℚ] RatFunc ℚ 
 The extension `ℚ(π)/ℚ` is purely transcendental, witnessed by the transcendental element `π`. -/
 @[stacks 09I8]
 instance purelyTranscendental_adjoinPi : PurelyTranscendental ℚ ℚ⟮π⟯ :=
-  transcendental_pi.purelyTranscendental_adjoin
+  (Transcendental.purelyTranscendental_adjoin transcendental_pi)
+end Stacks

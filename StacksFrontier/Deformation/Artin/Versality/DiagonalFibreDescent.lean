@@ -34,18 +34,19 @@ vertical isomorphism `y₁|_T ⟶ y₂|_T`, which descends to a stage by limit p
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.TwoFibreProductOver CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace Deformation.Artin
 
 universe u
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
-  _root_.CategoryTheory.TwoFibreProductOver.diagonal
+attribute [local implicit_reducible] fst
+  snd
+  diagonal
 
 /-- A finite type algebra `R₀` over `Λ`, a surjection `q : R → R₀` of `Λ`-algebras with
 square-zero kernel and a finite subset of `R` mapping onto generators of `R₀`: every
@@ -144,11 +145,11 @@ theorem isFirstOrderThickening_iso_comp {X X' Y : Scheme.{u}} (e : X ⟶ X') [Is
     exact hf.2⟩
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
   (V : AlgebraicGeometry.BigFppfOver B S hS)
   (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-  (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+  (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
 
 include hy in
 /-- **Descent along first-order thickenings in the fibres of the diagonal.** If `𝒳` is limit
@@ -157,18 +158,18 @@ first-order thickenings, in the sense of `Deformation.Artin.HasThickeningDescent
 theorem hasThickeningDescent_diagonalFibre
     (h3 : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳) :
     HasThickeningDescent B V.left.obj V.left.property
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+      (fst (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) := by
   classical
   intro ξ U i hUaff hUlft hthick ⟨W, hWaff, hUW⟩
-  have hp : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p) := 𝒳.isFiberedInGroupoids
   have : 𝒳.val.p.IsFibered := hp.isFibered
   let VV := AlgebraicGeometry.BigFppfOver.toScheme B V.left.obj V.left.property
   have hY₁ : Y₁' y ⋙ 𝒳.val.p = Over.map V.hom := h1' hy
   have hY₂ : Y₂' y ⋙ 𝒳.val.p = Over.map V.hom := h2' hy
-  let T := (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+  let T := (fst (Over.map V.hom) 𝒳.val.p
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
     (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor).obj ξ
   have : IsAffine (VV.obj U) := hUaff
   have : IsAffine (VV.obj T) :=
@@ -219,12 +220,12 @@ theorem hasThickeningDescent_diagonalFibre
     simpa [G, Set.image_image, hlift] using hs₀
   let J := FGSubalgebraAbove Λ R A₀
   have hWc : B.Contains W :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W.ι) V.left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion W.ι) V.left.property
   have hΛc : B.Contains (Spec Λ) :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (W : Scheme.{u}).isoSpec.inv) hWc
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion (W : Scheme.{u}).isoSpec.inv) hWc
   have hAc (A : J) : B.Contains (Spec (CommRingCat.of A.val)) := by
     have : Algebra.FiniteType Λ A.val := (Subalgebra.fg_iff_finiteType A.val).mp A.property.1
-    exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ A.val
+    exact AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ A.val
       hΛc
   let toV : Spec Λ ⟶ V.left.obj := (W : Scheme.{u}).isoSpec.inv ≫ W.ι
   let stage (A : J) : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property :=
@@ -253,7 +254,7 @@ theorem hasThickeningDescent_diagonalFibre
         rw [← Spec.map_comp]
         rfl }
   have hRc : B.Contains (Spec R) :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (VV.obj T).isoSpec.inv) T.left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion (VV.obj T).isoSpec.inv) T.left.property
   let T₁ : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property :=
     Over.mk (ObjectProperty.homMk (X := B.obj hRc) (Y := B.obj V.left.property)
       (Spec.map τ.appTop ≫ toV))
@@ -275,11 +276,11 @@ theorem hasThickeningDescent_diagonalFibre
   have hc : IsLimit (VV.mapCone c) := by
     convert isLimitOfPreserves Scheme.Spec (fgSubalgebraAboveRingCoconeIsColimit Λ R A₀).op
       using 1 <;> rfl
-  have haff : ∀ A, IsAffineOver B S hS ((D ⋙ Over.map V.hom).obj A) := fun A =>
+  have haff : ∀ A, AlgebraicGeometry.IsAffineOver B S hS ((D ⋙ Over.map V.hom).obj A) := fun A =>
     (inferInstance : IsAffine (Spec (CommRingCat.of A.unop.val)))
-  have hcaff' : IsAffineOver B S hS ((Over.map V.hom).obj c.pt) :=
+  have hcaff' : AlgebraicGeometry.IsAffineOver B S hS ((Over.map V.hom).obj c.pt) :=
     (inferInstance : IsAffine (Spec R))
-  let D' : Jᵒᵖ ⥤ BigAffineFppf B S hS := (IsAffineOver B S hS).lift (D ⋙ Over.map V.hom) haff
+  let D' : Jᵒᵖ ⥤ AlgebraicGeometry.BigAffineFppf B S hS := (AlgebraicGeometry.IsAffineOver B S hS).lift (D ⋙ Over.map V.hom) haff
   let c' : Cone D' :=
     { pt := ⟨(Over.map V.hom).obj c.pt, hcaff'⟩
       π :=
@@ -289,12 +290,12 @@ theorem hasThickeningDescent_diagonalFibre
             change 𝟙 _ ≫ (Over.map V.hom).map (c.π.app A') =
               (Over.map V.hom).map (c.π.app A) ≫ (Over.map V.hom).map (D.map h)
             rw [Category.id_comp, ← Functor.map_comp, c.w h] } }
-  have hc' : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c') := hc
-  have : (colimitComparison 𝒳.val.p (D' ⋙ BigAffineFppf.inclusion B S hS)
-      ((BigAffineFppf.inclusion B S hS).mapCone c')).Full := (h3 Jᵒᵖ D' c' hc').full
+  have hc' : IsLimit ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).mapCone c') := hc
+  have : (colimitComparison 𝒳.val.p (D' ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).mapCone c')).Full := (h3 Jᵒᵖ D' c' hc').full
   have hdesc : DescentHom 𝒳.val.p (D ⋙ Over.map V.hom) ((Over.map V.hom).mapCone c) :=
-    descentHom_of_full 𝒳.val.p hp (D' ⋙ BigAffineFppf.inclusion B S hS)
-      ((BigAffineFppf.inclusion B S hS).mapCone c')
+    descentHom_of_full 𝒳.val.p hp (D' ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).mapCone c')
   have hTT₁ : (VV.obj T).isoSpec.inv ≫ fT = Spec.map τ.appTop ≫ toV := by
     rw [← hτ, ← Category.assoc, ← Scheme.isoSpec_inv_naturality]
     simp only [toV, Category.assoc]
@@ -351,3 +352,4 @@ theorem hasThickeningDescent_diagonalFibre
 end Deformation.Artin
 
 end
+end Stacks

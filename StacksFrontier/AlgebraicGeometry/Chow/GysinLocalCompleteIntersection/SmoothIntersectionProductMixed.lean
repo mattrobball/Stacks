@@ -237,7 +237,7 @@ theorem chowGroupRestrict_chowCohomologyCap_restrictionOfEq (g : W ⟶ Y) [Local
   rw [chowCohomologyCap_restrictionOfEq, chowCohomologyCap_restrictionOfEq]
   set eW := identityBaseChangeIso g with heW
   set eV := identityBaseChangeIso (j ≫ g) with heV
-  set v' : pullback (𝟙 Y) (j ≫ g) ⟶ pullback (𝟙 Y) g := eV.hom ≫ j ≫ eW.inv with hv'
+  set v' : Limits.pullback (𝟙 Y) (j ≫ g) ⟶ Limits.pullback (𝟙 Y) g := eV.hom ≫ j ≫ eW.inv with hv'
   have hsq : IsPullback (pullback.snd (𝟙 Y) (j ≫ g)) v' j (pullback.snd (𝟙 Y) g) :=
     IsPullback.of_horiz_isIso ⟨by simp [hv', heV, heW]⟩
   have hfst : v' ≫ pullback.fst (𝟙 Y) g = pullback.fst (𝟙 Y) (j ≫ g) := by
@@ -375,8 +375,8 @@ zero, where flat pullback is restriction. -/
 theorem chowGroupRestrict_selfIntersectionProduct_canonical {W U : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
     (sU : U ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sU] [Smooth sU]
-    (j : U ⟶ W) [IsOpenImmersion j] (hj : j ≫ sW = sU) {N : ℕ} (hN : RelativeDimension sW N)
-    (hU : RelativeDimension sU N) (n m : ℤ) (a : chowGroup (fieldChowSituation k) sW n)
+    (j : U ⟶ W) [IsOpenImmersion j] (hj : j ≫ sW = sU) {N : ℕ} (hN : AlgebraicGeometry.RelativeDimension sW N)
+    (hU : AlgebraicGeometry.RelativeDimension sU N) (n m : ℤ) (a : chowGroup (fieldChowSituation k) sW n)
     (b : chowGroup (fieldChowSituation k) sW m) :
     chowGroupRestrict (fieldChowSituation k) sW sU j hj (n + m - N)
         (selfIntersectionProduct (fieldChowSituation k)
@@ -409,7 +409,7 @@ open Stacks.WeilCohomology (dimPart partBase relativeDimension_partBase
 
 /-- For open subschemes `U` and `W` of `X`, the restriction `U ∩ W ⟶ W` of the inclusion of `U`
 has image `U ∩ W`, read in `W`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Opens.opensRange_ι_morphismRestrict {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.opensRange_ι_morphismRestrict {X : Scheme.{u}}
     (U W : X.Opens) :
     (U.ι ∣_ W).opensRange = W.ι ⁻¹ᵁ U := by
   ext x
@@ -562,7 +562,7 @@ theorem dimPartPieceToPreimage_comp_base (d e : ℕ) :
 /-- The inclusion `X_{d,e} ⟶ X ×_Y Y_e` of the piece into the base change of `f` to `Y_e`,
 an open immersion. -/
 abbrev dimPartPieceToPullback (d e : ℕ) :
-    (dimPartPiece sX sY f d e).toScheme ⟶ pullback f (dimPart sY e).ι :=
+    (dimPartPiece sX sY f d e).toScheme ⟶ Limits.pullback f (dimPart sY e).ι :=
   dimPartPieceToPreimage sX sY f d e ≫ (pullbackRestrictIsoRestrict f (dimPart sY e)).inv
 
 /-- The inclusion `X_{d,e} ⟶ X ×_Y Y_e`, followed by the projection to `X`, is the inclusion
@@ -597,9 +597,9 @@ theorem dimPartPieceHom_comp_partBase (d e : ℕ) :
 
 /-- The piece `X_{d,e}` has dimension `d`. -/
 theorem relativeDimension_dimPartPieceBase (d e : ℕ) :
-    RelativeDimension (dimPartPieceBase sX sY f d e) d :=
-  (zero_add d).subst (motive := RelativeDimension (dimPartPieceBase sX sY f d e))
-    (RelativeDimension.comp_of_flat (dimPartPiece sX sY f d e).ι _
+    AlgebraicGeometry.RelativeDimension (dimPartPieceBase sX sY f d e) d :=
+  (zero_add d).subst (motive := AlgebraicGeometry.RelativeDimension (dimPartPieceBase sX sY f d e))
+    (AlgebraicGeometry.RelativeDimension.comp_of_flat (dimPartPiece sX sY f d e).ι _
       (relativeDimension_opensι _) (relativeDimension_partBase sX d))
 
 /-- The pieces `X_{d,e}`, `e ∈ ℕ`, decompose `X_d` into open and closed subschemes. -/
@@ -612,7 +612,7 @@ theorem isClopenDecomposition_dimPartPiece (d : ℕ) :
 theorem isClopenDecomposition_dimPartPieceToPreimage (e : ℕ) :
     IsClopenDecomposition fun d : ULift.{u} ℕ ↦
       (dimPartPieceToPreimage sX sY f d.down e).opensRange := by
-  simp only [dimPartPieceToPreimage, Scheme.Opens.opensRange_ι_morphismRestrict]
+  simp only [dimPartPieceToPreimage, AlgebraicGeometry.Scheme.Opens.opensRange_ι_morphismRestrict]
   have h := (isClopenDecomposition_dimPart sX).preimage (f ⁻¹ᵁ dimPart sY e).ι
   exact ⟨fun i j hij ↦ h.disjoint _ _ fun h' ↦ hij (ULift.ext h'),
     by rw [← h.iSup_eq_top]; exact Equiv.ulift.iSup_comp (g := fun d ↦ _ ⁻¹ᵁ dimPart sX d)⟩
@@ -752,7 +752,7 @@ theorem chowGroupRestrict_cap_smoothGysinClass_fundamentalChowClass (d e : ℕ) 
         ((e : ℤ) - ((e : ℤ) - d)) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  have hlci := isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf
+  have hlci := AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf
   have hex := GysinMapExists.of_smooth_source f sY sX hf
   set π := (dimPartPiece sX sY f d e).ι ≫ (dimPart sX d).ι
   have hYe := relativeDimension_partBase sY e
@@ -778,9 +778,9 @@ theorem chowGroupRestrict_cap_smoothGysinClass_fundamentalChowClass (d e : ℕ) 
     (C := fieldChowSituation k) _ π _ fun w ↦ ?_
   rw [chowGroupRestrict_fundamentalChowClass (fieldChowSituation k) _ _ _ rfl _ hdimV,
     chowGroupRestrict_comp]
-  rcases isEmpty_or_nonempty (π ⁻¹ᵁ X.connectedComponentOpens w).toScheme with hw | ⟨⟨x, hx⟩⟩
+  rcases isEmpty_or_nonempty (π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens X) w).toScheme with hw | ⟨⟨x, hx⟩⟩
   · have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k)
-      ((π ⁻¹ᵁ X.connectedComponentOpens w).ι ≫ dimPartPieceBase sX sY f d e)
+      ((π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens X) w).ι ≫ dimPartPieceBase sX sY f d e)
       ((e : ℤ) - ((e : ℤ) - d))
     exact Subsingleton.elim _ _
   -- the connected component `X_w` lies in `X_d ∩ f⁻¹(Y_e)`
@@ -799,11 +799,11 @@ theorem chowGroupRestrict_cap_smoothGysinClass_fundamentalChowClass (d e : ℕ) 
     have hξd : ξ ∈ dimPart sX d := hsub _ hXdc hxd (hξw.trans hx.symm)
     have hξe : f ξ ∈ dimPart sY e :=
       hsub (f ⁻¹ᵁ dimPart sY e) (hYec.preimage f.continuous) hxe (hξw.trans hx.symm)
-    have hV : Y.connectedComponentOpens (f.continuous.connectedComponentsMap
-        (ConnectedComponents.mk ξ)) ≤ dimPart sY e := by
+    have hV : (AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap
+        (ConnectedComponents.mk ξ))) ≤ dimPart sY e := by
       exact fun y hy ↦ hsub _ hYec hξe hy
     have hgen : (⟨ξ, hξd⟩ : (dimPart sX d).toScheme) ∈ genericPoints (dimPart sX d).toScheme :=
-      (dimPart sX d).ι.isOpenEmbedding.mem_genericPoints_of_image hξ
+      (Topology.IsOpenEmbedding.mem_genericPoints_of_image (dimPart sX d).ι.isOpenEmbedding hξ)
     have hδ : relativeDimension (fieldChowSituation k).dimensionFunction sX ξ = d := by
       have h := WeilCohomology.relativeDimension_of_mem_irreducibleComponents_of_relativeDimension
         k (partBase sX d) d hXd _ hgen
@@ -826,7 +826,7 @@ theorem chowGroupRestrict_cap_smoothGysinClass_fundamentalChowClass (d e : ℕ) 
       (lciGysinMap (fieldChowSituation k) sX sY hf hlci hex) ((e : ℤ) - d)) w
     (hres ▸ hca) (dimPart sY e).ι hT (fun ξ hξ ↦ ?_)
     (fun ξ _ _ ↦ WeilCohomology.isCohenMacaulayLocalRing_stalk_of_smooth k (partBase sY e) _)
-    _ _ _ (π.resLE (X.connectedComponentOpens w) (π ⁻¹ᵁ X.connectedComponentOpens w) le_rfl)
+    _ _ _ (π.resLE ((AlgebraicGeometry.Scheme.connectedComponentOpens X w)) (π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens X) w) le_rfl)
     (by rw [Scheme.Hom.resLE_comp_ι, Category.assoc, dimPartPieceToPullback_fst])
   rw [relativeDimension_comp_isOpenImmersion,
     show ((e : ℤ) - ((e : ℤ) - d)) = (d : ℤ) by ring]
@@ -906,19 +906,19 @@ and Stacks 0FF7 in a single degree at the test scheme `𝟙 V`
 theorem smoothGysinChow_fundamentalChowClass {k : Type u} [Field k] {W V : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [Smooth sW] (sV : V ⟶ (fieldChowSituation k).S)
     [Smooth sV] {g : W ⟶ V} [LocallyOfFiniteType g] (hg : g ≫ sV = sW) (d e : ℕ)
-    (hd : RelativeDimension sW d) (he : RelativeDimension sV e) :
+    (hd : AlgebraicGeometry.RelativeDimension sW d) (he : AlgebraicGeometry.RelativeDimension sV e) :
     smoothGysinChow (fieldChowSituation k) sW sV hg ((e : ℤ) - d) e
         (fundamentalChowClass (fieldChowSituation k) sV e) =
       fundamentalChowClass (fieldChowSituation k) sW ((e : ℤ) - ((e : ℤ) - d)) := by
   -- `W ×_V V ≅ W` has every point of `δ` at most `d`
-  have hdim : ∀ ξ : (pullback g (𝟙 V) : Scheme.{u}),
+  have hdim : ∀ ξ : (Limits.pullback g (𝟙 V) : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst g (𝟙 V) ≫ sW) ξ ≤
         (e : ℤ) - ((e : ℤ) - d) := fun ξ ↦ by
     rw [relativeDimension_comp_isOpenImmersion]
     exact (relativeDimension_le_of_schemeDeltaDimension_le' _ sW
       (WeilCohomology.schemeDeltaDimension_le_of_relativeDimension sW hd) _).trans_eq (by ring)
   -- every local ring of `V` is Cohen–Macaulay
-  have hCM : ∀ ξ : (pullback g (𝟙 V) : Scheme.{u}),
+  have hCM : ∀ ξ : (Limits.pullback g (𝟙 V) : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst g (𝟙 V) ≫ sW) ξ =
         (e : ℤ) - ((e : ℤ) - d) →
       let : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian (𝟙 V ≫ sV)
@@ -926,7 +926,7 @@ theorem smoothGysinChow_fundamentalChowClass {k : Type u} [Field k] {W V : Schem
     fun ξ _ ↦ WeilCohomology.isCohenMacaulayLocalRing_stalk_of_smooth k sV _
   have key := cap_completedBivariantSequenceOfInvertible_lciGysinMap_fundamentalChowClass
     (fieldChowSituation k) sW sV hg
-    (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth g sV sW hg)
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth g sV sW hg)
     (GysinMapExists.of_smooth_source g sV sW hg) (𝟙 V) (n := d) (m := e) (m' := e)
     (WeilCohomology.deltaDimension_irreducibleComponent_of_relativeDimension k sW d hd)
     (WeilCohomology.deltaDimension_irreducibleComponent_of_relativeDimension k sV e he)

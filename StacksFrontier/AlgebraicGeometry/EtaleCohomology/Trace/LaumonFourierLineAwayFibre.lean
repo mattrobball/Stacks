@@ -51,8 +51,8 @@ constant of finite type, for `a ≠ 0` and `n` large prime to `p`. It splits int
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
-open CategoryTheory.LAdicTower
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
+open _root_.Stacks.CategoryTheory.LAdicTower
 
 universe u
 
@@ -62,19 +62,19 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Family
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [Fact ℓ.Prime] [ConnectedSpace U.obj]
   (k : Type u) [Field k] [Fintype k] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsIso e]
-  (x : GeometricPoint U.obj) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
-  (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+  (x : AlgebraicGeometry.GeometricPoint U.obj) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
+  (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
   (ψ : AddChar k E) (n : ℕ)
 
 /-- **The fibres of the level zero of the Fourier family have no `H^q_c`, `q ≠ 1`, for
@@ -84,36 +84,36 @@ open `V'` of the `t`-line, `U' = pr₂⁻¹(V')`, any compactification of `g' : 
 family to the geometric fibre of `g'` at `y` vanishes for `q ≠ 1`. -/
 public def LaumonFourierLineAwayFibreVanishing : Prop :=
   ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] (a : k'), a ≠ 0 →
-    ∀ (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    ∀ (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
     (hz : (z.map (laumonFamilyPr₁ k')).map (Spec.map (CommRingCat.ofHom
-      (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) = x)
-    (pz : (finiteEtaleFiberFunctor z).obj
+      (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) = x)
+    (pz : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonFourierKernel k' n a)))
-    (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (etaleFundamentalGroupMap
-      (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e)
+    (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (AlgebraicGeometry.etaleFundamentalGroupMap
+      (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e)
         (z.map (laumonFamilyPr₁ k'))).toMonoidHom))))
-    (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj]
+    (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
     (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL)
     (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V')
     [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-    [IsSeparated (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g'))),
+    [IsSeparated (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g'))),
     IsOpenImmersion (B.inclusion.map jV') →
     IsPullback (B.inclusion.map jU) (B.inclusion.map g')
       (B.inclusion.map (laumonFamilyProjection k' B hS hL)) (B.inclusion.map jV') →
-    haveI : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-      inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+    haveI : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+      inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
     ∀ (y : V'.obj) (q : ℤ), q ≠ 1 → IsZero ((DerivedCategory.Plus.homologyFunctor _ q).obj
       ((derivedLowerShriek.{u, 0}
-        (pullback.snd (B.inclusion.map g') (GeometricPoint.ofPoint V'.obj y).hom)
+        (pullback.snd (B.inclusion.map g') (AlgebraicGeometry.GeometricPoint.ofPoint V'.obj y).hom)
         (jg'.baseChange (IsPullback.of_hasPullback (B.inclusion.map g')
-          (GeometricPoint.ofPoint V'.obj y).hom)) ℤ_[ℓ]).obj
+          (AlgebraicGeometry.GeometricPoint.ofPoint V'.obj y).hom)) ℤ_[ℓ]).obj
         ((etaleModuleDerivedInverseImagePlus.{u, 0} ℤ_[ℓ]
-          (pullback.fst (B.inclusion.map g') (GeometricPoint.ofPoint V'.obj y).hom)).obj
+          (pullback.fst (B.inclusion.map g') (AlgebraicGeometry.GeometricPoint.ofPoint V'.obj y).hom)).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
             ((etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map jU)).obj
-              (towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
+              (CategoryTheory.towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
             (laumonFourierFamilySheaf k' B hS b
               (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) n a z pz _
                 hσ₁).toLAdicSheaf)) 0))))))
@@ -123,30 +123,30 @@ public def LaumonFourierLineAwayFibreVanishing : Prop :=
 `R¹g'_!(K₀|_{U'})` is locally constant of finite type. -/
 public def LaumonFourierLineAwayFirstLocallyConstant : Prop :=
   ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] (a : k'), a ≠ 0 →
-    ∀ (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    ∀ (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
     (hz : (z.map (laumonFamilyPr₁ k')).map (Spec.map (CommRingCat.ofHom
-      (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) = x)
-    (pz : (finiteEtaleFiberFunctor z).obj
+      (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) = x)
+    (pz : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonFourierKernel k' n a)))
-    (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (etaleFundamentalGroupMap
-      (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e)
+    (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (AlgebraicGeometry.etaleFundamentalGroupMap
+      (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e)
         (z.map (laumonFamilyPr₁ k'))).toMonoidHom))))
-    (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj]
+    (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
     (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL)
     (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V')
     [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-    [IsSeparated (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g'))),
+    [IsSeparated (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g'))),
     IsOpenImmersion (B.inclusion.map jV') →
     IsPullback (B.inclusion.map jU) (B.inclusion.map g')
       (B.inclusion.map (laumonFamilyProjection k' B hS hL)) (B.inclusion.map jV') →
-    haveI : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-      inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+    haveI : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+      inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.{u + 1} ℤ_[ℓ] V'.obj.smallEtaleTopology
       ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g') jg' 1).obj
         ((etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map jU)).obj
-          (towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
+          (CategoryTheory.towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
             (laumonFourierFamilySheaf k' B hS b
               (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) n a z pz _
                 hσ₁).toLAdicSheaf)) 0)))
@@ -158,29 +158,29 @@ hypotheses of `Stacks.EtaleCohomology.LaumonFourierLineLisseInput` there is `N` 
 `n > N` prime to `p` both `Stacks.EtaleCohomology.LaumonFourierLineAwayFibreVanishing` and
 `Stacks.EtaleCohomology.LaumonFourierLineAwayFirstLocallyConstant` hold. -/
 public def LaumonFourierLineAwayFibreInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    [IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
+    [AlgebraicGeometry.IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
     (_ : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_ : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
-    (x : GeometricPoint U.obj)
+    (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (hσ : Continuous (restrictScalarsRep b σ)) (K : Type) [Field K] [IsAlgClosed K] [Algebra E K],
     (∀ W : Submodule K (Fin m → K),
       (∀ g, ∀ v ∈ W, (σ g).val.map (algebraMap E K) *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) →
@@ -214,12 +214,12 @@ public theorem laumonFourierLineAwayLevelZeroInput_of_fibre
   refine ⟨N, fun n hn hpn => ?_⟩
   obtain ⟨hvan, hone⟩ := hN n hn hpn
   intro k' _ _ _ a ha hS hL z hz pz hσ₁ V' U' _ _ jV' jU g' _ _ _ jg' hopen hpb s
-  have : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   by_cases hs : s = 1
   · subst hs
     exact hone k' a ha hS hL z hz pz hσ₁ V' U' jV' jU g' jg' hopen hpb
-  · let K₀ := towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
+  · let K₀ := CategoryTheory.towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
       (laumonFourierFamilySheaf k' B hS b
         (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) n a z pz _ hσ₁).toLAdicSheaf)) 0
     let A := (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map jU)).obj K₀

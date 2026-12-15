@@ -67,13 +67,15 @@ No Stacks attribute for Tag 09YR is placed in this file.
 * [Stacks Project, Tag 09Y4](https://stacks.math.columbia.edu/tag/09Y4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe v w t r u
 
 namespace Topology.IsEmbedding
+open scoped _root_.Topology.IsEmbedding
 
 /-- An embedding with constructible image into a spectral space has spectral source: the image is
 closed for the constructible topology, hence spectral in the subspace topology, and the embedding
@@ -82,7 +84,7 @@ public theorem spectralSpace_of_isConstructible_range {X : Type*} {Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [SpectralSpace Y] {f : X → Y}
     (hf : IsEmbedding f) (hr : IsConstructible (Set.range f)) : SpectralSpace X := by
   have hS : SpectralSpace (Set.range f) :=
-    spectralSpace_of_isClosed_constructibleTopology _ hr.isClosed_constructibleTopology
+    spectralSpace_of_isClosed_constructibleTopology _ (Topology.IsConstructible.isClosed_constructibleTopology hr)
   have : CompactSpace X := Homeomorph.compactSpace hf.toHomeomorph.symm
   exact hf.toHomeomorph.isOpenEmbedding.spectralSpace
 
@@ -108,19 +110,20 @@ public theorem isConstructible_image_of_isConstructible_range {X : Type*} {Y : T
 end Topology.IsEmbedding
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A subscheme immersed in a quasi-compact quasi-separated scheme with constructible image has
 spectral underlying space. In particular it is quasi-compact and quasi-separated, which is the
 "details omitted" step of the source. -/
-public theorem spectralSpace_of_isImmersion_of_isConstructible_range {X Y : Scheme.{u}}
-    [SpectralSpace Y] (f : X ⟶ Y) [IsImmersion f]
+public theorem spectralSpace_of_isImmersion_of_isConstructible_range {X Y : AlgebraicGeometry.Scheme.{u}}
+    [SpectralSpace Y] (f : X ⟶ Y) [AlgebraicGeometry.IsImmersion f]
     (hr : IsConstructible (Set.range ⇑f.base)) : SpectralSpace X :=
-  f.isEmbedding.spectralSpace_of_isConstructible_range hr
+  (Topology.IsEmbedding.spectralSpace_of_isConstructible_range f.isEmbedding hr)
 
 /-- The underlying space of a quasi-compact quasi-separated scheme is spectral: it is sober, T0 and
 has a basis of quasi-compact opens for any scheme. -/
 @[sga "4 IV 4.2.1" "special case"]
-public theorem Scheme.spectralSpace_of_compactSpace_quasiSeparatedSpace (X : Scheme.{u})
+public theorem Scheme.spectralSpace_of_compactSpace_quasiSeparatedSpace (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] : SpectralSpace X := {}
 
 variable (B : BigEtaleSite.{u}) {D : Type w} [Category.{v} D]
@@ -151,7 +154,7 @@ public theorem exists_stratification_top_of_constructible_immersion_cover
       P T G → P T' (smallEtalePullObj B q G))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) D)
     {I : Type*} (T : I → B.Scheme) (j : ∀ i, T i ⟶ X)
-    (hj : ∀ i, IsImmersion (B.inclusion.map (j i)))
+    (hj : ∀ i, AlgebraicGeometry.IsImmersion (B.inclusion.map (j i)))
     (hc : ∀ i, IsConstructible (Set.range (B.inclusion.map (j i)).base))
     (hcover : (Set.univ : Set X.obj) = ⋃ i, Set.range (B.inclusion.map (j i)).base)
     (hF : ∀ i, IsStratifiedSheaf B (T i) P (smallEtalePullObj B (j i) F)) :
@@ -166,7 +169,7 @@ public theorem exists_stratification_top_of_constructible_immersion_cover
     Set.univ I (@CompactSpace.isCompact_univ X.obj (constructibleTopology X.obj)
       (compactSpace_constructibleTopology X.obj))
     (fun i => Set.range (B.inclusion.map (j i)).base)
-    (fun i => (hc i).isOpen_constructibleTopology) (by rw [← hcover])
+    (fun i => (Topology.IsConstructible.isOpen_constructibleTopology (hc i))) (by rw [← hcover])
   set σ : Fin tf.card → I := fun k => (tf.equivFin.symm k).val with hσ
   -- Each chosen member of the cover carries one stratification of itself.
   have hex : ∀ k : Fin tf.card, ∃ s : ConstructibleStratification B (T (σ k)) ⊤,
@@ -182,7 +185,7 @@ public theorem exists_stratification_top_of_constructible_immersion_cover
   set Sig := Σ k : Fin tf.card, Fin ((s k).n) with hSig
   set inc : ∀ q : Sig, (s q.1).piece q.2 ⟶ X :=
     fun q => (s q.1).inclusion q.2 ≫ j (σ q.1) with hinc
-  have himm : ∀ q : Sig, IsImmersion (B.inclusion.map (inc q)) := by
+  have himm : ∀ q : Sig, AlgebraicGeometry.IsImmersion (B.inclusion.map (inc q)) := by
     intro q
     have := (s q.1).isImmersion q.2
     rw [hinc, Functor.map_comp]
@@ -199,10 +202,10 @@ public theorem exists_stratification_top_of_constructible_immersion_cover
   have hLcon : ∀ q : Sig, IsConstructible (L q) := by
     intro q
     rw [hLrange q]
-    exact (B.inclusion.map (j (σ q.1))).isEmbedding.isConstructible_image_of_isConstructible_range
+    exact (Topology.IsEmbedding.isConstructible_image_of_isConstructible_range (B.inclusion.map (j (σ q.1))).isEmbedding
       (hc (σ q.1))
       (isConstructible_range_of_isConstructible_top B (T (σ q.1)) ((s q.1).inclusion q.2)
-        ((s q.1).constructible q.2))
+        ((s q.1).constructible q.2)))
   have hLcover : (⋃ q : Sig, L q) = Set.univ := by
     refine Set.Subset.antisymm (Set.subset_univ _) (fun x _ => ?_)
     obtain ⟨i, hitf, hxi⟩ := Set.mem_iUnion₂.mp (htf (Set.mem_univ x))
@@ -289,6 +292,7 @@ public theorem exists_stratification_top_of_constructible_immersion_cover
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Finite
 
@@ -310,7 +314,7 @@ constructible. -/
 public theorem isConstructibleFiniteSheaf_of_constructible_immersion_cover
     (F : Sheaf (SmallEtale.topology B X.obj X.property) D)
     {I : Type*} (T : I → B.Scheme) (j : ∀ i, T i ⟶ X)
-    (hj : ∀ i, IsImmersion (B.inclusion.map (j i)))
+    (hj : ∀ i, AlgebraicGeometry.IsImmersion (B.inclusion.map (j i)))
     (hc : ∀ i, Topology.IsConstructible (Set.range (B.inclusion.map (j i)).base))
     (hcover : (Set.univ : Set X.obj) = ⋃ i, Set.range (B.inclusion.map (j i)).base)
     (hF : ∀ i, IsConstructibleFiniteSheaf B (T i)
@@ -361,7 +365,7 @@ is constructible. -/
 public theorem isConstructibleModuleSheaf_of_constructible_immersion_cover
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} R))
     {I : Type*} (T : I → B.Scheme) (j : ∀ i, T i ⟶ X)
-    (hj : ∀ i, IsImmersion (B.inclusion.map (j i)))
+    (hj : ∀ i, AlgebraicGeometry.IsImmersion (B.inclusion.map (j i)))
     (hc : ∀ i, Topology.IsConstructible (Set.range (B.inclusion.map (j i)).base))
     (hcover : (Set.univ : Set X.obj) = ⋃ i, Set.range (B.inclusion.map (j i)).base)
     (hF : ∀ i, IsConstructibleModuleSheaf B (T i) R
@@ -395,3 +399,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

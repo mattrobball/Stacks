@@ -59,15 +59,17 @@ with the correction described above, is attached to the form that assumes neithe
 `exists_isBlowupAlong_isOpenImmersion_strictTransformSpaceToBlowUp_unconditional`. Part (2) of
 Stacks 0868 is `exists_strictTransformSpace_comp_iso_unconditional`. -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The strict transform of a morphism of finite type is of finite type**: it is a closed
 immersion into a base change. -/
@@ -92,7 +94,7 @@ Without separatedness the statement is false; see the module documentation.  The
 `h07VR` and `h0873` are the statements of Stacks 07VR and 0873, the held inputs of Stacks 087E
 (`exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransformSpaceToBlowUp`). -/
 theorem exists_isBlowupAlong_isOpenImmersion_strictTransformSpaceToBlowUp
-    (hZ : B.Contains (⊤_ Scheme.{u})) {A X : AlgebraicSpaces B S hS} (f : X ⟶ A)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {A X : AlgebraicSpaces B S hS} (f : X ⟶ A)
     (U : OpenSubspaces B S hS A.obj)
     (hAqc : IsQuasiCompactSpace B S hS A.obj) (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
@@ -157,7 +159,7 @@ theorem exists_isBlowupAlong_isOpenImmersion_strictTransformSpaceToBlowUp
     ⟨U.val.preimage b₁.hom,
         isOpenSubspace_preimage B S hS b₁.hom U.val A.property A₁.property U.property⟩
   have hU₁ι : IsQuasiCompact B S hS U₁.val.ι :=
-    isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage b₁.hom U.val) hUι
+    isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage b₁.hom U.val) hUι
   have hU₁dense : IsSchemeTheoreticallyDense B S hS U₁.val :=
     isSchemeTheoreticallyDense_preimage_of_isBlowupAlong U Z₀ hb₁ hZ₀pts
   have hU₁qc : IsQuasiCompactSpace B S hS U₁.val.toFunctor :=
@@ -223,3 +225,4 @@ theorem exists_isBlowupAlong_isOpenImmersion_strictTransformSpaceToBlowUp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

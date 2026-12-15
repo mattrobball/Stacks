@@ -114,9 +114,9 @@ the image under `Ψ` of the identification for `Φ`, followed by the identificat
 lemma mapSingleFunctorCompQhIso_hom_app_comp_app (M : A) :
     DerivedCategory.Plus.Qh.map
           (Ψ.mapHomotopyCategoryPlus.map (singleMapPlusHom Φ M)) ≫
-        (Functor.mapSingleFunctorCompQhIso Ψ).hom.app (Φ.obj M) =
-      (Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).hom.app M := by
-  refine (cancel_mono ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app
+        (CategoryTheory.Functor.mapSingleFunctorCompQhIso Ψ).hom.app (Φ.obj M) =
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).hom.app M := by
+  refine (cancel_mono ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app
     (Ψ.obj (Φ.obj M)))).1 ?_
   refine (Category.assoc _ _ _).trans ?_
   refine (CategoryTheory.whisker_eq
@@ -130,18 +130,18 @@ lemma mapSingleFunctorCompQhIso_hom_app_comp_app (M : A) :
 `Ψ ∘ Φ`, read backwards, is the identification for `Ψ` read backwards after the image of
 `singleMapPlusHom`. -/
 lemma mapSingleFunctorCompQhIso_inv_app_comp_app (M : A) :
-    (Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M ≫
+    (CategoryTheory.Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M ≫
         DerivedCategory.Plus.Qh.map
           (Ψ.mapHomotopyCategoryPlus.map (singleMapPlusHom Φ M)) =
-      (Functor.mapSingleFunctorCompQhIso Ψ).inv.app (Φ.obj M) := by
-  refine (cancel_mono ((Functor.mapSingleFunctorCompQhIso Ψ).hom.app (Φ.obj M))).1 ?_
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso Ψ).inv.app (Φ.obj M) := by
+  refine (cancel_mono ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Ψ).hom.app (Φ.obj M))).1 ?_
   refine Eq.trans ?_
-    ((Functor.mapSingleFunctorCompQhIso Ψ).inv_hom_id_app (Φ.obj M)).symm
+    ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Ψ).inv_hom_id_app (Φ.obj M)).symm
   refine (Category.assoc _ _ _).trans ?_
   refine (CategoryTheory.whisker_eq
-    ((Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M)
+    ((CategoryTheory.Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M)
     (mapSingleFunctorCompQhIso_hom_app_comp_app Φ Ψ M)).trans ?_
-  exact (Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv_hom_id_app M
+  exact (CategoryTheory.Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv_hom_id_app M
 
 end Coherence
 
@@ -162,12 +162,12 @@ omit [HasDerivedCategory.{w} A] [EnoughInjectives A] [EnoughInjectives B] in
 backwards and by the identification for `Φ` read backwards, is the identity. -/
 private lemma qh_singleMapPlusHom_comp_inv (M : A) :
     DerivedCategory.Plus.Qh.map (singleMapPlusHom Φ M) ≫
-        ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M) ≫
-          (Functor.mapSingleFunctorCompQhIso Φ).inv.app M) =
+        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M) ≫
+          (CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app M) =
       𝟙 (DerivedCategory.Plus.Qh.obj (Φ.mapHomotopyCategoryPlus.obj
         ((HomotopyCategory.Plus.singleFunctor A 0).obj M))) := by
   rw [← mapSingleFunctorCompQhIso_hom_app_comp Φ M, Category.assoc,
-    ← Category.assoc ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.app (Φ.obj M)),
+    ← Category.assoc ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).hom.app (Φ.obj M)),
     Iso.hom_inv_id_app, Category.id_comp, Iso.hom_inv_id_app]
   rfl
 
@@ -177,9 +177,9 @@ private lemma rΨ_qh_singleMapPlusHom_comp_inv (M : A) :
     Ψ.rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Qh.map (singleMapPlusHom Φ M)) ≫
         (Ψ.rightDerivedFunctorPlus.map
-            ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
+            ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
           Ψ.rightDerivedFunctorPlus.map
-            ((Functor.mapSingleFunctorCompQhIso Φ).inv.app M)) =
+            ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app M)) =
       𝟙 (Ψ.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj
         (Φ.mapHomotopyCategoryPlus.obj
           ((HomotopyCategory.Plus.singleFunctor A 0).obj M)))) := by
@@ -195,18 +195,18 @@ private lemma unit_bridge (M : A) :
         (Ψ.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.singleFunctor B 0).obj (Φ.obj M)) ≫
           Ψ.rightDerivedFunctorPlus.map
-              ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
+              ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
             Ψ.rightDerivedFunctorPlus.map
-              ((Functor.mapSingleFunctorCompQhIso Φ).inv.app M)) =
+              ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app M)) =
       Ψ.rightDerivedFunctorPlusUnith.app
         (Φ.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) :=
   (Category.assoc _ _ _).symm.trans
     ((CategoryTheory.eq_whisker
           (Ψ.rightDerivedFunctorPlusUnith.naturality (singleMapPlusHom Φ M))
           (Ψ.rightDerivedFunctorPlus.map
-              ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
+              ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
             Ψ.rightDerivedFunctorPlus.map
-              ((Functor.mapSingleFunctorCompQhIso Φ).inv.app M))).trans
+              ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app M))).trans
       ((Category.assoc _ _ _).trans
         ((CategoryTheory.whisker_eq _ (rΨ_qh_singleMapPlusHom_comp_inv Φ Ψ M)).trans
           (Category.comp_id _))))
@@ -216,14 +216,14 @@ omit [HasDerivedCategory.{w} A] [EnoughInjectives A] in
 the identification for `Ψ`, the unit of `RΨ` at `(ΦM)[0]`, and the two identifications of
 `(ΦM)[0]`. -/
 private lemma unit_star (M : A) :
-    (Functor.mapSingleFunctorCompQhIso Ψ).inv.app (Φ.obj M) ≫
+    (CategoryTheory.Functor.mapSingleFunctorCompQhIso Ψ).inv.app (Φ.obj M) ≫
         (Ψ.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.singleFunctor B 0).obj (Φ.obj M)) ≫
           Ψ.rightDerivedFunctorPlus.map
-              ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
+              ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
             Ψ.rightDerivedFunctorPlus.map
-              ((Functor.mapSingleFunctorCompQhIso Φ).inv.app M)) =
-      (Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M ≫
+              ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app M)) =
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M ≫
         Ψ.rightDerivedFunctorPlusUnith.app
           (Φ.mapHomotopyCategoryPlus.obj
             ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) :=
@@ -231,9 +231,9 @@ private lemma unit_star (M : A) :
         (Ψ.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.singleFunctor B 0).obj (Φ.obj M)) ≫
           Ψ.rightDerivedFunctorPlus.map
-              ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
+              ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
             Ψ.rightDerivedFunctorPlus.map
-              ((Functor.mapSingleFunctorCompQhIso Φ).inv.app M))).trans
+              ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app M))).trans
     ((Category.assoc _ _ _).trans
       (CategoryTheory.whisker_eq _ (unit_bridge Φ Ψ M)))
 
@@ -242,7 +242,7 @@ the complex `M[0]` of `K⁺(𝒜)`, with its coherence isomorphism cancelled. -/
 private lemma unit_fac (M : A) :
     (Φ ⋙ Ψ).rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.singleFunctor A 0).obj M) ≫
-        (Functor.rightDerivedFunctorPlusComp Φ Ψ).app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusComp Φ Ψ).app
           (DerivedCategory.Plus.Qh.obj
             ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) =
       Ψ.rightDerivedFunctorPlusUnith.app
@@ -251,9 +251,9 @@ private lemma unit_fac (M : A) :
         Ψ.rightDerivedFunctorPlus.map
           (Φ.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) :=
-  (Functor.rightDerivedFunctorPlusComp_fac_app Φ Ψ
+  (CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app Φ Ψ
       ((HomotopyCategory.Plus.singleFunctor A 0).obj M)).trans
-    (Functor.qhMapCompIsoReflInv_comp Φ Ψ
+    (CategoryTheory.Functor.qhMapCompIsoReflInv_comp Φ Ψ
       ((HomotopyCategory.Plus.singleFunctor A 0).obj M)
       (Ψ.rightDerivedFunctorPlusUnith.app
           (Φ.mapHomotopyCategoryPlus.obj
@@ -274,18 +274,18 @@ Nothing is assumed beyond additivity and enough injectives; in particular the co
 not be invertible. -/
 theorem singleRightDerivedUnit_comp_app (M : A) :
     (singleRightDerivedUnit (Φ ⋙ Ψ)).app M ≫
-        (Functor.rightDerivedFunctorPlusComp Φ Ψ).app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusComp Φ Ψ).app
           ((DerivedCategory.Plus.singleFunctor A 0).obj M) =
       (singleRightDerivedUnit Ψ).app (Φ.obj M) ≫
         Ψ.rightDerivedFunctorPlus.map ((singleRightDerivedUnit Φ).app M) := by
-  have hL : ((Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M ≫
+  have hL : ((CategoryTheory.Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M ≫
         (Φ ⋙ Ψ).rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.singleFunctor A 0).obj M) ≫
           (Φ ⋙ Ψ).rightDerivedFunctorPlus.map
-            ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) ≫
-      (Functor.rightDerivedFunctorPlusComp Φ Ψ).app
+            ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) ≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusComp Φ Ψ).app
           ((DerivedCategory.Plus.singleFunctor A 0).obj M) =
-      (Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M ≫
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso (Φ ⋙ Ψ)).inv.app M ≫
         Ψ.rightDerivedFunctorPlusUnith.app
             (Φ.mapHomotopyCategoryPlus.obj
               ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) ≫
@@ -294,43 +294,43 @@ theorem singleRightDerivedUnit_comp_app (M : A) :
                 ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) ≫
             Ψ.rightDerivedFunctorPlus.map
               (Φ.rightDerivedFunctorPlus.map
-                ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) :=
+                ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) :=
     (Category.assoc _ _ _).trans
       (CategoryTheory.whisker_eq _
         ((Category.assoc _ _ _).trans
           ((CategoryTheory.whisker_eq _
-                ((Functor.rightDerivedFunctorPlusComp Φ Ψ).naturality
-                  ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M))).trans
+                ((CategoryTheory.Functor.rightDerivedFunctorPlusComp Φ Ψ).naturality
+                  ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M))).trans
             ((Category.assoc _ _ _).symm.trans
               ((CategoryTheory.eq_whisker (unit_fac Φ Ψ M)
                     ((Φ.rightDerivedFunctorPlus ⋙
                       Ψ.rightDerivedFunctorPlus).map
-                        ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M))).trans
+                        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M))).trans
                 (Category.assoc _ _ _))))))
-  have hR : ((Functor.mapSingleFunctorCompQhIso Ψ).inv.app (Φ.obj M) ≫
+  have hR : ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Ψ).inv.app (Φ.obj M) ≫
         Ψ.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.singleFunctor B 0).obj (Φ.obj M)) ≫
           Ψ.rightDerivedFunctorPlus.map
-            ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M))) ≫
+            ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M))) ≫
       Ψ.rightDerivedFunctorPlus.map
-        ((Functor.mapSingleFunctorCompQhIso Φ).inv.app M ≫
+        ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app M ≫
           Φ.rightDerivedFunctorPlusUnith.app
               ((HomotopyCategory.Plus.singleFunctor A 0).obj M) ≫
             Φ.rightDerivedFunctorPlus.map
-              ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) =
-      ((Functor.mapSingleFunctorCompQhIso Ψ).inv.app (Φ.obj M) ≫
+              ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) =
+      ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Ψ).inv.app (Φ.obj M) ≫
           Ψ.rightDerivedFunctorPlusUnith.app
               ((HomotopyCategory.Plus.singleFunctor B 0).obj (Φ.obj M)) ≫
             Ψ.rightDerivedFunctorPlus.map
-                ((Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
+                ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := B) 0).inv.app (Φ.obj M)) ≫
               Ψ.rightDerivedFunctorPlus.map
-                ((Functor.mapSingleFunctorCompQhIso Φ).inv.app M)) ≫
+                ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app M)) ≫
         Ψ.rightDerivedFunctorPlus.map
             (Φ.rightDerivedFunctorPlusUnith.app
               ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) ≫
           Ψ.rightDerivedFunctorPlus.map
             (Φ.rightDerivedFunctorPlus.map
-              ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) := by
+              ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) := by
     simp only [Functor.map_comp, Category.assoc]
   refine hL.trans (hR.trans ?_).symm
   exact ((CategoryTheory.eq_whisker (unit_star Φ Ψ M)
@@ -339,7 +339,7 @@ theorem singleRightDerivedUnit_comp_app (M : A) :
               ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) ≫
           Ψ.rightDerivedFunctorPlus.map
             (Φ.rightDerivedFunctorPlus.map
-              ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)))).trans
+              ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)))).trans
     (Category.assoc _ _ _))
 
 /-- **The compatibility of the unit with composition, as an equality of natural
@@ -347,7 +347,7 @@ transformations.**  This is `singleRightDerivedUnit_comp_app` read naturally in 
 theorem singleRightDerivedUnit_comp :
     singleRightDerivedUnit (Φ ⋙ Ψ) ≫
         Functor.whiskerLeft (DerivedCategory.Plus.singleFunctor A 0)
-          (Functor.rightDerivedFunctorPlusComp Φ Ψ) =
+          (CategoryTheory.Functor.rightDerivedFunctorPlusComp Φ Ψ) =
       Functor.whiskerLeft Φ (singleRightDerivedUnit Ψ) ≫
         Functor.whiskerRight (singleRightDerivedUnit Φ) Ψ.rightDerivedFunctorPlus :=
   NatTrans.ext (funext fun M ↦ singleRightDerivedUnit_comp_app Φ Ψ M)

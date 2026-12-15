@@ -168,15 +168,15 @@ variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
 /-- Transport of the coefficient modules along an isomorphism of the sheaf of commutative rings
 is additive: it is a restriction of scalars, which leaves the underlying sheaves of abelian
 groups and the morphisms between them untouched. -/
-instance targetModulesTransport_functor_additive (e : B ≅ B') :
-    (targetModulesTransport.{u₁, v₁, w₁} J e).functor.Additive :=
+instance _root_.Stacks.CategoryTheory.Sheaf.targetModulesTransport_functor_additive (e : B ≅ B') :
+    (Stacks.CategoryTheory.Sheaf.targetModulesTransport.{u₁, v₁, w₁} J e).functor.Additive :=
   inferInstanceAs (SheafOfModules.restrictScalars ((sheafCompose J
     (forget₂ CommRingCat.{max u₁ v₁ w₁} RingCat.{max u₁ v₁ w₁})).map e.inv)).Additive
 
 /-- The inverse transport of the coefficient modules along an isomorphism of the sheaf of
 commutative rings is additive, being restriction of scalars along the isomorphism itself. -/
-instance targetModulesTransport_inverse_additive (e : B ≅ B') :
-    (targetModulesTransport.{u₁, v₁, w₁} J e).inverse.Additive :=
+instance _root_.Stacks.CategoryTheory.Sheaf.targetModulesTransport_inverse_additive (e : B ≅ B') :
+    (Stacks.CategoryTheory.Sheaf.targetModulesTransport.{u₁, v₁, w₁} J e).inverse.Additive :=
   inferInstanceAs (SheafOfModules.restrictScalars ((sheafCompose J
     (forget₂ CommRingCat.{max u₁ v₁ w₁} RingCat.{max u₁ v₁ w₁})).map e.hom)).Additive
 
@@ -186,20 +186,20 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U V X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {U V X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- Restriction of sheaves of commutative rings along small étale postcomposition commutes with
 the lift of the sections into the universe of the small étale sites, on the nose: both act on
 the underlying presheaf by composition, so the two composites agree by associativity. -/
-lemma sheafULift_smallEtalePostcomp_map (p : U ⟶ X) (hp : IsEtale B S hS p.hom)
-    {O O' : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}} (m : O ⟶ O') :
-    ((smallEtalePostcomp B S hS p hp).sheafPushforwardContinuous CommRingCat.{u + 1}
-          (SmallEtale.topology B S hS U.obj) (SmallEtale.topology B S hS X.obj)).map
-        ((SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS X.obj)).map m) =
-      (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).map
-        (((smallEtalePostcomp B S hS p hp).sheafPushforwardContinuous CommRingCat.{u}
-          (SmallEtale.topology B S hS U.obj) (SmallEtale.topology B S hS X.obj)).map m) :=
+lemma _root_.Stacks.AlgebraicGeometry.Space.sheafULift_smallEtalePostcomp_map (p : U ⟶ X) (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom)
+    {O O' : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u}} (m : O ⟶ O') :
+    ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS p hp).sheafPushforwardContinuous CommRingCat.{u + 1}
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map
+        ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map m) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).map
+        (((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS p hp).sheafPushforwardContinuous CommRingCat.{u}
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map m) :=
   rfl
 
 /-- **The inverse image along an étale morphism commutes with the universe lift.**  For an étale
@@ -213,79 +213,79 @@ the site and the right-hand one that at the universe of the structure rings.
 
 Both inverse images are restriction along small étale postcomposition, by Stacks 03LQ at the
 respective universe, and restriction commutes with the lift on the nose. -/
-noncomputable def etaleInverseImageSheafULiftIso (p : U ⟶ X) (hp : IsEtale B S hS p.hom)
-    (O : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}) :
-    (smallToposMorphism B S hS p).inverseImageRing.obj
-        ((SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS X.obj)).obj O) ≅
-      (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).obj
-        ((smallEtaleInverseImageRing B S hS p).obj O) :=
-  inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS U.obj)
-      (SmallEtale.topology B S hS X.obj) (smallEtalePostcomp B S hS p hp)
-      (smallToposMorphism B S hS p) (smallToposMorphism_inverseImageIso B S hS p hp)
-      ((SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS X.obj)).obj O) ≪≫
-    (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).mapIso
-      (inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS U.obj)
-        (SmallEtale.topology B S hS X.obj) (smallEtalePostcomp B S hS p hp)
-        (smallEtaleRingedToposHom B S hS p).toToposHom
-        (smallToposMorphismTypeU_inverseImageIso B S hS p hp) O).symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso (p : U ⟶ X) (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom)
+    (O : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u}) :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS p).inverseImageRing.obj
+        ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj O) ≅
+      (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS p).obj O) :=
+  inverseImageCommRingRestrictionIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS p hp)
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS p) (Stacks.AlgebraicGeometry.Space.smallToposMorphism_inverseImageIso B S hS p hp)
+      ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj O) ≪≫
+    (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).mapIso
+      (inverseImageCommRingRestrictionIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS p hp)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).toToposHom
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS p hp) O).symm
 
 /-- The forward map of `AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso` is the
 identification of the inverse image with restriction at the universe of the site, followed by
 the lift of the inverse of that identification at the universe of the structure rings.  Both
 factors are canonical, so the comparison involves no choice. -/
-lemma etaleInverseImageSheafULiftIso_hom (p : U ⟶ X) (hp : IsEtale B S hS p.hom)
-    (O : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}) :
-    (etaleInverseImageSheafULiftIso B S hS p hp O).hom =
-      (inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS U.obj)
-          (SmallEtale.topology B S hS X.obj) (smallEtalePostcomp B S hS p hp)
-          (smallToposMorphism B S hS p) (smallToposMorphism_inverseImageIso B S hS p hp)
-          ((SheafOfModules.sheafULift.{u, u + 1, u}
-            (SmallEtale.topology B S hS X.obj)).obj O)).hom ≫
-        (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).map
-          (inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS U.obj)
-            (SmallEtale.topology B S hS X.obj) (smallEtalePostcomp B S hS p hp)
-            (smallEtaleRingedToposHom B S hS p).toToposHom
-            (smallToposMorphismTypeU_inverseImageIso B S hS p hp) O).inv :=
+lemma _root_.Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso_hom (p : U ⟶ X) (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom)
+    (O : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u}) :
+    (Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso B S hS p hp O).hom =
+      (inverseImageCommRingRestrictionIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS p hp)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS p) (Stacks.AlgebraicGeometry.Space.smallToposMorphism_inverseImageIso B S hS p hp)
+          ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u}
+            (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj O)).hom ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).map
+          (inverseImageCommRingRestrictionIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+            (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS p hp)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).toToposHom
+            (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS p hp) O).inv :=
   rfl
 
 /-- The comparison `p_small⁻¹(ULift 𝒢) ≅ ULift (p_small⁻¹𝒢)` is natural in `𝒢`. -/
-lemma etaleInverseImageSheafULiftIso_naturality (p : U ⟶ X) (hp : IsEtale B S hS p.hom)
-    {O O' : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}} (m : O ⟶ O') :
-    (smallToposMorphism B S hS p).inverseImageRing.map
-          ((SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS X.obj)).map m) ≫
-        (etaleInverseImageSheafULiftIso B S hS p hp O').hom =
-      (etaleInverseImageSheafULiftIso B S hS p hp O).hom ≫
-        (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).map
-          ((smallEtaleInverseImageRing B S hS p).map m) := by
-  have h1 := inverseImageCommRingRestrictionIso_naturality (SmallEtale.topology B S hS U.obj)
-    (SmallEtale.topology B S hS X.obj) (smallEtalePostcomp B S hS p hp)
-    (smallToposMorphism B S hS p) (smallToposMorphism_inverseImageIso B S hS p hp)
-    ((SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS X.obj)).map m)
-  have h2 := inverseImageCommRingRestrictionIso_inv_naturality (SmallEtale.topology B S hS U.obj)
-    (SmallEtale.topology B S hS X.obj) (smallEtalePostcomp B S hS p hp)
-    (smallEtaleRingedToposHom B S hS p).toToposHom
-    (smallToposMorphismTypeU_inverseImageIso B S hS p hp) m
-  have key := congrArg (fun k => (SheafOfModules.sheafULift.{u, u + 1, u}
-    (SmallEtale.topology B S hS U.obj)).map k) h2
+lemma _root_.Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso_naturality (p : U ⟶ X) (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom)
+    {O O' : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u}} (m : O ⟶ O') :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS p).inverseImageRing.map
+          ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map m) ≫
+        (Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso B S hS p hp O').hom =
+      (Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso B S hS p hp O).hom ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS p).map m) := by
+  have h1 := inverseImageCommRingRestrictionIso_naturality (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS p hp)
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS p) (Stacks.AlgebraicGeometry.Space.smallToposMorphism_inverseImageIso B S hS p hp)
+    ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map m)
+  have h2 := inverseImageCommRingRestrictionIso_inv_naturality (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS p hp)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS p).toToposHom
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS p hp) m
+  have key := congrArg (fun k => (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u}
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).map k) h2
   rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp] at key
-  rw [etaleInverseImageSheafULiftIso_hom, etaleInverseImageSheafULiftIso_hom]
+  rw [Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso_hom, Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso_hom]
   exact (Category.assoc _ _ _).symm.trans
     ((congrArg (fun k => k ≫ _) h1).trans
       ((Category.assoc _ _ _).trans
         ((congrArg (fun k => _ ≫ k)
             ((congrArg (fun k => k ≫ _)
-              (sheafULift_smallEtalePostcomp_map B S hS p hp m)).trans key)).trans
+              (Stacks.AlgebraicGeometry.Space.sheafULift_smallEtalePostcomp_map B S hS p hp m)).trans key)).trans
           (Category.assoc _ _ _).symm)))
 
 /-- The clause `p⁻¹𝒪_X = 𝒪_U` of Stacks 03LV at the universe of the small étale sites is the
 comparison of the inverse image with the universe lift, followed by the lift of that clause at
 the universe of the structure rings. -/
-lemma etaleInverseImageStructureSheafULiftIso_eq (p : U ⟶ X) (hp : IsEtale B S hS p.hom) :
-    (etaleInverseImageStructureSheafULiftIso B S hS p hp).hom =
-      (etaleInverseImageSheafULiftIso B S hS p hp (smallEtaleRingedTopos B S hS X).O).hom ≫
-        (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).map
-          (etaleInverseImageStructureSheafIso B S hS p hp).hom := by
-  rw [etaleInverseImageStructureSheafULiftIso_hom, etaleInverseImageSheafULiftIso_hom]
+lemma _root_.Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafULiftIso_eq (p : U ⟶ X) (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom) :
+    (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafULiftIso B S hS p hp).hom =
+      (Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso B S hS p hp (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).hom ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).map
+          (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafIso B S hS p hp).hom := by
+  rw [Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafULiftIso_hom, Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso_hom]
   exact Eq.symm ((Category.assoc _ _ _).trans
     (congrArg (fun k => _ ≫ k) (CategoryTheory.Functor.map_comp _ _ _).symm))
 
@@ -297,32 +297,32 @@ of the sources of the two structure maps, at the universe of the small étale si
 comparison of the inverse image with the universe lift, then the composition law of Stacks 03G8
 for the square, then the clause `q⁻¹𝒪_Y = 𝒪_V` of Stacks 03LV read on the small étale site of
 `U` along `g`. -/
-noncomputable def etaleRestrictionCotangentSourceIso {p : U ⟶ X} {f : X ⟶ Y} {g : U ⟶ V}
-    {q : V ⟶ Y} (hp : IsEtale B S hS p.hom) (hq : IsEtale B S hS q.hom) (h : p ≫ f = g ≫ q) :
-    (smallToposMorphism B S hS p).inverseImageRing.obj
-        ((SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS X.obj)).obj
-          ((smallEtaleInverseImageRing B S hS f).obj (smallEtaleRingedTopos B S hS Y).O)) ≅
-      (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).obj
-        ((smallEtaleInverseImageRing B S hS g).obj (smallEtaleRingedTopos B S hS V).O) :=
-  etaleInverseImageSheafULiftIso B S hS p hp
-      ((smallEtaleInverseImageRing B S hS f).obj (smallEtaleRingedTopos B S hS Y).O) ≪≫
-    (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).mapIso
-      (smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h ≪≫
-        (smallEtaleInverseImageRing B S hS g).mapIso
-          (etaleInverseImageStructureSheafIso B S hS q hq))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleRestrictionCotangentSourceIso {p : U ⟶ X} {f : X ⟶ Y} {g : U ⟶ V}
+    {q : V ⟶ Y} (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom) (hq : Stacks.AlgebraicGeometry.Space.IsEtale B S hS q.hom) (h : p ≫ f = g ≫ q) :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS p).inverseImageRing.obj
+        ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS f).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O)) ≅
+      (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS g).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS V).O) :=
+  Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso B S hS p hp
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS f).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O) ≪≫
+    (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).mapIso
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h ≪≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS g).mapIso
+          (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafIso B S hS q hq))
 
 /-- The forward map of `AlgebraicGeometry.Space.etaleRestrictionCotangentSourceIso` is the
 comparison with the universe lift followed by the lift of the two comparisons at the universe of
 the structure rings. -/
-lemma etaleRestrictionCotangentSourceIso_hom {p : U ⟶ X} {f : X ⟶ Y} {g : U ⟶ V} {q : V ⟶ Y}
-    (hp : IsEtale B S hS p.hom) (hq : IsEtale B S hS q.hom) (h : p ≫ f = g ≫ q) :
-    (etaleRestrictionCotangentSourceIso B S hS hp hq h).hom =
-      (etaleInverseImageSheafULiftIso B S hS p hp
-        ((smallEtaleInverseImageRing B S hS f).obj (smallEtaleRingedTopos B S hS Y).O)).hom ≫
-        (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).map
-          ((smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom ≫
-            (smallEtaleInverseImageRing B S hS g).map
-              (etaleInverseImageStructureSheafIso B S hS q hq).hom) :=
+lemma _root_.Stacks.AlgebraicGeometry.Space.etaleRestrictionCotangentSourceIso_hom {p : U ⟶ X} {f : X ⟶ Y} {g : U ⟶ V} {q : V ⟶ Y}
+    (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom) (hq : Stacks.AlgebraicGeometry.Space.IsEtale B S hS q.hom) (h : p ≫ f = g ≫ q) :
+    (Stacks.AlgebraicGeometry.Space.etaleRestrictionCotangentSourceIso B S hS hp hq h).hom =
+      (Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso B S hS p hp
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS f).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O)).hom ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom ≫
+            (Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS g).map
+              (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafIso B S hS q hq).hom) :=
   rfl
 
 /-- **The comparisons form an isomorphism of arrows.**  For a commutative square
@@ -334,45 +334,45 @@ sites.
 On the universe of the structure rings this is the compatibility of the square comparison of
 Stacks 03G8 with the structure maps, the two clauses of Stacks 03LV being those structure maps
 for `p` and for `q`. -/
-theorem etaleRestrictionCotangentSquare {p : U ⟶ X} {f : X ⟶ Y} {g : U ⟶ V} {q : V ⟶ Y}
-    (hp : IsEtale B S hS p.hom) (hq : IsEtale B S hS q.hom) (h : p ≫ f = g ≫ q) :
-    (smallToposMorphism B S hS p).inverseImageRing.map
-          ((SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS X.obj)).map
-            (smallEtaleRingedToposHom B S hS f).fSharpInverseImage) ≫
-        (etaleInverseImageStructureSheafULiftIso B S hS p hp).hom =
-      (etaleRestrictionCotangentSourceIso B S hS hp hq h).hom ≫
-        (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)).map
-          (smallEtaleRingedToposHom B S hS g).fSharpInverseImage := by
-  have key : (smallEtaleInverseImageRing B S hS p).map
-          (smallEtaleRingedToposHom B S hS f).fSharpInverseImage ≫
-        (etaleInverseImageStructureSheafIso B S hS p hp).hom =
-      ((smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom ≫
-          (smallEtaleInverseImageRing B S hS g).map
-            (etaleInverseImageStructureSheafIso B S hS q hq).hom) ≫
-        (smallEtaleRingedToposHom B S hS g).fSharpInverseImage :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleRestrictionCotangentSquare {p : U ⟶ X} {f : X ⟶ Y} {g : U ⟶ V} {q : V ⟶ Y}
+    (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom) (hq : Stacks.AlgebraicGeometry.Space.IsEtale B S hS q.hom) (h : p ≫ f = g ≫ q) :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS p).inverseImageRing.map
+          ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharpInverseImage) ≫
+        (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafULiftIso B S hS p hp).hom =
+      (Stacks.AlgebraicGeometry.Space.etaleRestrictionCotangentSourceIso B S hS hp hq h).hom ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).fSharpInverseImage := by
+  have key : (Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS p).map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharpInverseImage ≫
+        (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafIso B S hS p hp).hom =
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageRing B S hS g).map
+            (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafIso B S hS q hq).hom) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).fSharpInverseImage :=
     ((Category.assoc _ _ _).trans
-      (smallEtaleRingedToposHom_squareInverseImageRingIso_fSharpInverseImage B S hS h)).symm
-  rw [etaleInverseImageStructureSheafULiftIso_eq, etaleRestrictionCotangentSourceIso_hom,
-    ← Category.assoc, etaleInverseImageSheafULiftIso_naturality, Category.assoc, Category.assoc,
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_squareInverseImageRingIso_fSharpInverseImage B S hS h)).symm
+  rw [Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafULiftIso_eq, Stacks.AlgebraicGeometry.Space.etaleRestrictionCotangentSourceIso_hom,
+    ← Category.assoc, Stacks.AlgebraicGeometry.Space.etaleInverseImageSheafULiftIso_naturality, Category.assoc, Category.assoc,
     ← CategoryTheory.Functor.map_comp
-      (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj)),
+      (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)),
     ← CategoryTheory.Functor.map_comp
-      (SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS U.obj))]
-  exact congrArg (fun k => _ ≫ (SheafOfModules.sheafULift.{u, u + 1, u}
-    (SmallEtale.topology B S hS U.obj)).map k) key
+      (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj))]
+  exact congrArg (fun k => _ ≫ (Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u}
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)).map k) key
 
 /-- Restriction of `𝒪_X`-modules to the small étale site of `U` along an étale morphism
 `p : U ⟶ X` of algebraic spaces: the inverse image of sheaves of modules along the morphism of
 small étale topoi, with its coefficients read over `𝒪_U` through the clause `p⁻¹𝒪_X = 𝒪_U` of
 Stacks 03LV.  This is the functor written `𝒢 ↦ 𝒢|_{U_étale}` in Stacks 03LW. -/
-noncomputable abbrev etaleRestrictModules (p : U ⟶ X) (hp : IsEtale B S hS p.hom) :
-    smallEtaleModulesULift B S hS X ⥤ smallEtaleModulesULift B S hS U :=
-  CategoryTheory.Sheaf.inverseImageTargetModules.{u + 1, u, u, u + 1, u, u}
-      (SmallEtale.topology B S hS U.obj) (SmallEtale.topology B S hS X.obj)
-      (smallToposMorphism B S hS p) ⋙
-    (CategoryTheory.Sheaf.targetModulesTransport.{u + 1, u, u}
-      (SmallEtale.topology B S hS U.obj)
-      (etaleInverseImageStructureSheafULiftIso B S hS p hp)).functor
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.etaleRestrictModules (p : U ⟶ X) (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom) :
+    Stacks.AlgebraicGeometry.Space.smallEtaleModulesULift B S hS X ⥤ Stacks.AlgebraicGeometry.Space.smallEtaleModulesULift B S hS U :=
+  Stacks.CategoryTheory.Sheaf.inverseImageTargetModules.{u + 1, u, u, u + 1, u, u}
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS p) ⋙
+    (Stacks.CategoryTheory.Sheaf.targetModulesTransport.{u + 1, u, u}
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+      (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafULiftIso B S hS p hp)).functor
 
 /-- For a commutative diagram of algebraic spaces over a scheme `S`
 
@@ -392,24 +392,24 @@ maps of `f` and of `g` are carried to one another by the comparisons of Stacks 0
 Stacks 03G8, which commute by `AlgebraicGeometry.Space.etaleRestrictionCotangentSquare`; square
 functoriality of the cotangent complex then transports the complex. -/
 @[stacks 08VE]
-noncomputable def etaleRestrictionCotangentComplexIso {p : U ⟶ X} {f : X ⟶ Y} {g : U ⟶ V}
-    {q : V ⟶ Y} (hp : IsEtale B S hS p.hom) (hq : IsEtale B S hS q.hom) (h : p ≫ f = g ≫ q) :
-    ((etaleRestrictModules B S hS p hp).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (cotangentComplex B S hS f) ≅
-      cotangentComplex B S hS g :=
-  ((CategoryTheory.Sheaf.targetModulesTransport.{u + 1, u, u} (SmallEtale.topology B S hS U.obj)
-          (etaleInverseImageStructureSheafULiftIso B S hS p hp)).functor.mapHomologicalComplex
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleRestrictionCotangentComplexIso {p : U ⟶ X} {f : X ⟶ Y} {g : U ⟶ V}
+    {q : V ⟶ Y} (hp : Stacks.AlgebraicGeometry.Space.IsEtale B S hS p.hom) (hq : Stacks.AlgebraicGeometry.Space.IsEtale B S hS q.hom) (h : p ≫ f = g ≫ q) :
+    ((Stacks.AlgebraicGeometry.Space.etaleRestrictModules B S hS p hp).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+        (Stacks.AlgebraicGeometry.Space.cotangentComplex B S hS f) ≅
+      Stacks.AlgebraicGeometry.Space.cotangentComplex B S hS g :=
+  ((Stacks.CategoryTheory.Sheaf.targetModulesTransport.{u + 1, u, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+          (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafULiftIso B S hS p hp)).functor.mapHomologicalComplex
         (ComplexShape.up ℤ)).mapIso
-      (CategoryTheory.Sheaf.inverseImageCotangentComplexIso.{u + 1, u, u, u + 1, u, u}
-          (SmallEtale.topology B S hS U.obj) (SmallEtale.topology B S hS X.obj)
-          (smallToposMorphism B S hS p)
-          ((SheafOfModules.sheafULift.{u, u + 1, u} (SmallEtale.topology B S hS X.obj)).map
-            (smallEtaleRingedToposHom B S hS f).fSharpInverseImage) ≪≫
-        CategoryTheory.Sheaf.squareCotangentComplexIso.{u + 1, u, u}
-          (etaleRestrictionCotangentSquare B S hS hp hq h)) ≪≫
-    ((CategoryTheory.Sheaf.targetModulesTransport.{u + 1, u, u} (SmallEtale.topology B S hS U.obj)
-        (etaleInverseImageStructureSheafULiftIso B S hS p hp)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).counitIso.app (cotangentComplex B S hS g)
+      (Stacks.CategoryTheory.Sheaf.inverseImageCotangentComplexIso.{u + 1, u, u, u + 1, u, u}
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphism B S hS p)
+          ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift.{u, u + 1, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharpInverseImage) ≪≫
+        Stacks.CategoryTheory.Sheaf.squareCotangentComplexIso.{u + 1, u, u}
+          (Stacks.AlgebraicGeometry.Space.etaleRestrictionCotangentSquare B S hS hp hq h)) ≪≫
+    ((Stacks.CategoryTheory.Sheaf.targetModulesTransport.{u + 1, u, u} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj)
+        (Stacks.AlgebraicGeometry.Space.etaleInverseImageStructureSheafULiftIso B S hS p hp)).mapHomologicalComplex
+      (ComplexShape.up ℤ)).counitIso.app (Stacks.AlgebraicGeometry.Space.cotangentComplex B S hS g)
 
 end AlgebraicGeometry.Space
 

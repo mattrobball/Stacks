@@ -74,7 +74,8 @@ local rings can be computed.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing AdicCompletion
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -615,3 +616,4 @@ theorem artinApproximationGRing : ArtinApproximationGRing.{u} :=
   artinApproximationGRing_of_local localApproximationProperty
 
 end StacksDraft.ArtinApproximation
+end Stacks

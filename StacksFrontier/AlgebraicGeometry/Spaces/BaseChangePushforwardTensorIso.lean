@@ -116,15 +116,17 @@ No declaration here carries a `stacks` tag.
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The diagram of étale charts over `f : X ⟶ Y` formed by a chart `U` of `X`, a chart `V₀` of
@@ -186,7 +188,7 @@ def geometricCoefficientMap (f : X ⟶ Y) (V₀ : SmallEtale B S hS Y.obj) [IsIs
   naturality {U W} g := by
     refine (Category.id_comp _).trans (CommRingCat.hom_ext (RingHom.ext fun a => ?_))
     conv_lhs => rw [← toOver_map_comp_baseChartHom B S hS f V₀ g.unop]
-    rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
 
 /-- The two spellings of the coefficient map of an affine base agree. -/
@@ -306,8 +308,8 @@ It is the ring identification
 agree on `c ⊗ b`, where the first is the product of the two pullbacks by construction and the
 second is so by
 `AlgebraicGeometry.Space.BaseChangeDiagram.chartRingTensorAlgEquiv_tmul`. -/
-theorem bijective_chartRingTensorHom [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')]
-    [IsAffine (chartScheme U)] :
+theorem bijective_chartRingTensorHom [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
+    [AlgebraicGeometry.IsAffine (chartScheme U)] :
     letI := D.chartBaseAlgebra V₀ U
     letI := baseChartAlgebra B S hS D.g V₀ V₀'
     Function.Bijective (D.chartRingTensorHom hg' V₀ V₀' U) := by
@@ -399,8 +401,8 @@ charts by
 `AlgebraicGeometry.Space.bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite`,
 which is where quasi-coherence of `𝓕` is used.  The scheme of the base-changed chart is affine by
 `AlgebraicGeometry.Space.BaseChangeDiagram.isAffine_chartScheme_baseChangeChart`. -/
-theorem bijective_pushforwardTensorAppLinear [IsAffine (chartScheme V₀)]
-    [IsAffine (chartScheme V₀')] [IsAffine (chartScheme U)] :
+theorem bijective_pushforwardTensorAppLinear [AlgebraicGeometry.IsAffine (chartScheme V₀)]
+    [AlgebraicGeometry.IsAffine (chartScheme V₀')] [AlgebraicGeometry.IsAffine (chartScheme U)] :
     letI := D.chartBaseAlgebra V₀ U
     letI := baseChartAlgebra B S hS D.g V₀ V₀'
     letI := D.pushforwardSectionsModule hg' U
@@ -414,7 +416,7 @@ theorem bijective_pushforwardTensorAppLinear [IsAffine (chartScheme V₀)]
       (modulePullbackChartBaseChange B S hS D.g' D.F (D.baseChangeChartDiagram hg' U)) :=
     bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS D.g' D.F
       D.isQuasicoherent (D.baseChangeChartDiagram hg' U)
-      (D.isAffine_chartScheme_baseChangeChart hg' V₀ V₀' U) ‹IsAffine (chartScheme U)›
+      (D.isAffine_chartScheme_baseChangeChart hg' V₀ V₀' U) ‹AlgebraicGeometry.IsAffine (chartScheme U)›
   let eγ := LinearEquiv.ofBijective (D.chartRingTensorHom hg' V₀ V₀' U)
     (D.bijective_chartRingTensorHom hg' V₀ V₀' U)
   have hrt : Function.Bijective
@@ -463,7 +465,7 @@ theorem baseChangeChartRestrict_algebraMap {U U' : SmallEtale B S hS D.X.obj} (k
           ((SmallEtale.toOver B S hS D.X'.obj).map (D.baseChangeChartMap hg' k))).appTop =
       ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS D.X.obj).map k)).appTop ≫
         ((BigFppfOver.toScheme B S hS).map (D.baseChangeChartProjection hg' U')).appTop := by
-    rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, ← Functor.map_comp,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp,
       ← Functor.map_comp, D.toOver_map_baseChange_comp_projection hg' k]
   exact congrArg (fun m => (CommRingCat.Hom.hom m) x) h2
 
@@ -478,7 +480,7 @@ theorem baseChangeChartRestrict_baseHom {U U' : SmallEtale B S hS D.X.obj} (k : 
           ((SmallEtale.toOver B S hS D.X'.obj).map (D.baseChangeChartMap hg' k))).appTop =
       ((BigFppfOver.toScheme B S hS).map
         (baseChartHom B S hS D.f' V₀' (D.baseChangeChart hg' U'))).appTop := by
-    rw [← Scheme.Hom.comp_appTop, ← Functor.map_comp,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp,
       toOver_map_comp_baseChartHom B S hS D.f' V₀' (D.baseChangeChartMap hg' k)]
   exact congrArg (fun m => (CommRingCat.Hom.hom m) b) h2
 
@@ -696,7 +698,7 @@ The comparison is checked on the sections over the *affine* charts of `X`, where
 computed by Descent, Proposition 03DX(2), and glued by
 `Stacks.TensorByBaseModule.tensorByBaseModuleIsoOfBijectiveAppOfHom`: the affine charts over an
 étale chart generate a covering sieve.  Nothing is assumed of `X`. -/
-def pushforwardTensorIso [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')] :
+def pushforwardTensorIso [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')] :
     (Stacks.TensorByBaseModule.tensorByBaseModuleOfHom
         (baseChartRing B S hS D.Y V₀) (SmallEtale.topology B S hS D.X.obj)
         (structureSheaf B S hS D.X.obj D.X.property) D.F
@@ -707,10 +709,10 @@ def pushforwardTensorIso [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V�
     (structureSheaf B S hS D.X.obj D.X.property) D.F (geometricCoefficientMap B S hS D.f V₀)
     (D.baseModule V₀ V₀') (D.pushforwardPulledBack hg')
     (D.pushforwardTensorComparison hg' V₀ V₀')
-    (fun W => IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (fun W => AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj W))
     (fun V => SmallEtale.generate_affineChartPresieve_mem B S hS D.X.obj V)
     (fun W hW => by
-      have : IsAffine (chartScheme W) := hW
+      have : AlgebraicGeometry.IsAffine (chartScheme W) := hW
       exact D.bijective_pushforwardTensorAppLinear hg' V₀ V₀' W)
 
 /-- **`g'_*𝓕' ≅ 𝓕 ⊗_{\underline{A}} \underline{B}`**, for the tensor functor
@@ -720,8 +722,8 @@ def pushforwardTensorIso [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V�
 It is `AlgebraicGeometry.Space.BaseChangeDiagram.pushforwardTensorIso` transported along
 `AlgebraicGeometry.Space.baseChartCoefficientMap_eq`, the two spellings of that coefficient map
 being equal. -/
-def pushforwardTensorChartIso (hV₀ : IsTerminal V₀) [IsAffine (chartScheme V₀)]
-    [IsAffine (chartScheme V₀')] :
+def pushforwardTensorChartIso (hV₀ : IsTerminal V₀) [AlgebraicGeometry.IsAffine (chartScheme V₀)]
+    [AlgebraicGeometry.IsAffine (chartScheme V₀')] :
     (tensorByBaseChartModule B S hS D.f hV₀ D.F).obj (D.baseModule V₀ V₀') ≅
       D.pushforwardPulledBack hg' :=
   eqToIso (congrArg (fun θ => (Stacks.TensorByBaseModule.tensorByBaseModuleOfHom
@@ -736,3 +738,4 @@ end BaseChangeDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

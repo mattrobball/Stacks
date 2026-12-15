@@ -27,6 +27,7 @@ finitely many nonzero terms.
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0125 "for an arbitrary index type and an arbitrary category"
   CategoryTheory.GradedObject
 add_to_stacks 0125 "the category structure" CategoryTheory.GradedObject.categoryOfGradedObjects
@@ -38,14 +39,16 @@ add_to_stacks 09MG "the computation rule: at `s := 1` it is the tag's `A[k]^i = 
 add_to_stacks 09MG "the shift on morphisms" CategoryTheory.GradedObject.shiftFunctor_map_apply
 
 namespace CategoryTheory.GradedObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GradedObject
 
 variable {C : Type*} [Category* C]
 
 /-- A graded object with finitely many nonzero terms over each fibre of `p` has the coproducts
 that `X.mapObj p` needs, as soon as finite coproducts exist. -/
-theorem hasMap_of_finite {I J : Type*} [Limits.HasFiniteCoproducts C] (X : GradedObject I C)
-    (p : I → J) (h : ∀ j, {i | p i = j ∧ ¬ Limits.IsZero (X i)}.Finite) : X.HasMap p := fun j =>
+theorem hasMap_of_finite {I J : Type*} [CategoryTheory.Limits.HasFiniteCoproducts C] (X : CategoryTheory.GradedObject I C)
+    (p : I → J) (h : ∀ j, {i | p i = j ∧ ¬ CategoryTheory.Limits.IsZero (X i)}.Finite) : X.HasMap p := fun j =>
   Limits.hasCoproduct_of_finite_not_isZero _
     (((h j).preimage Subtype.val_injective.injOn).subset fun i hi => ⟨i.property, hi⟩)
 
 end CategoryTheory.GradedObject
+end Stacks

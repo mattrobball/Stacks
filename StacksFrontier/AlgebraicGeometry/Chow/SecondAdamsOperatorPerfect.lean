@@ -341,23 +341,23 @@ triangle on a biproduct is distinguished. -/
   of the anti-invariants of the switch"]
 theorem cls_tensorObj_eq_add (P : IdempotentSplitting (invariantProjector R L))
     (N : IdempotentSplitting (antiInvariantProjector R L)) :
-    K0.cls (L ⊗ L) = K0.cls P.obj + K0.cls N.obj := by
+    CategoryTheory.Pretriangulated.K0.cls (L ⊗ L) = CategoryTheory.Pretriangulated.K0.cls P.obj + CategoryTheory.Pretriangulated.K0.cls N.obj := by
   have htot := bicone_total R L P N
   have : HasBinaryBiproduct P.obj N.obj := hasBinaryBiproduct_of_total _ htot
   have e : (L ⊗ L) ≅ P.obj ⊞ N.obj :=
     biprod.uniqueUpToIso P.obj N.obj (isBinaryBilimitOfTotal _ htot)
-  rw [K0.cls_eq_of_iso e]
-  exact K0.cls_eq_add_of_distinguished (binaryBiproductTriangle_distinguished P.obj N.obj)
+  rw [CategoryTheory.Pretriangulated.K0.cls_eq_of_iso e]
+  exact CategoryTheory.Pretriangulated.K0.cls_eq_add_of_distinguished (binaryBiproductTriangle_distinguished P.obj N.obj)
 
 /-- The class of the invariants of the switch depends only on `L`. -/
 theorem cls_invariants_eq (P P' : IdempotentSplitting (invariantProjector R L)) :
-    K0.cls P.obj = K0.cls P'.obj :=
-  K0.cls_eq_of_iso (P.iso P')
+    CategoryTheory.Pretriangulated.K0.cls P.obj = CategoryTheory.Pretriangulated.K0.cls P'.obj :=
+  CategoryTheory.Pretriangulated.K0.cls_eq_of_iso (P.iso P')
 
 /-- The class of the anti-invariants of the switch depends only on `L`. -/
 theorem cls_antiInvariants_eq (N N' : IdempotentSplitting (antiInvariantProjector R L)) :
-    K0.cls N.obj = K0.cls N'.obj :=
-  K0.cls_eq_of_iso (N.iso N')
+    CategoryTheory.Pretriangulated.K0.cls N.obj = CategoryTheory.Pretriangulated.K0.cls N'.obj :=
+  CategoryTheory.Pretriangulated.K0.cls_eq_of_iso (N.iso N')
 
 /-- **The difference `[(L ⊗ L)^+] - [(L ⊗ L)^-]` is independent of the chosen invariants and
 anti-invariants**, hence a well-defined element of the `K`-group attached to `L`. This is the
@@ -367,7 +367,7 @@ value the second Adams operator of the source is to take on `L`. -/
   object; its additivity along distinguished triangles is not proved"]
 theorem cls_sub_cls_eq (P P' : IdempotentSplitting (invariantProjector R L))
     (N N' : IdempotentSplitting (antiInvariantProjector R L)) :
-    K0.cls P.obj - K0.cls N.obj = K0.cls P'.obj - K0.cls N'.obj := by
+    CategoryTheory.Pretriangulated.K0.cls P.obj - CategoryTheory.Pretriangulated.K0.cls N.obj = CategoryTheory.Pretriangulated.K0.cls P'.obj - CategoryTheory.Pretriangulated.K0.cls N'.obj := by
   rw [cls_invariants_eq R L P P', cls_antiInvariants_eq R L N N']
 
 end KGroup

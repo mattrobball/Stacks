@@ -29,13 +29,15 @@ Then the spectral sequence of `(K^•, F)` has an infinity page at every bidegre
 * [Stacks Project, Tag 012V](https://stacks.math.columbia.edu/tag/012V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CochainComplex.Filtered
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -63,8 +65,8 @@ theorem hasPageInfinityAt_of_eventually (K : Filtered C)
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
       IsIso (HomologicalComplex.homologyMap (K.filtration.ι.app (op p)) n))
     (pq : ℤ × ℤ) :
-    (spectralSequenceFunctor.obj K).HasPageInfinityAt pq :=
-  SpectralSequence.hasPageInfinityAt_of_finite_page _ 1 (by omega)
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt (spectralSequenceFunctor.obj K) pq) :=
+  CategoryTheory.SpectralSequence.hasPageInfinityAt_of_finite_page _ 1 (by omega)
     (finite_not_isZero_page_one K hzero hiso) pq
 
 /-- **The infinity page is the associated graded of the induced filtration.** Under eventual
@@ -76,7 +78,7 @@ theorem nonempty_pageInfinityIso_inducedFiltrationStep (K : Filtered C)
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
       IsIso (HomologicalComplex.homologyMap (K.filtration.ι.app (op p)) n))
     (p q : ℤ) :
-    Nonempty ((spectralSequenceFunctor.obj K).pageInfinity (p, q) ≅
+    Nonempty ((CategoryTheory.SpectralSequence.pageInfinity (spectralSequenceFunctor.obj K) (p, q)) ≅
       cokernel (Subobject.ofLE (K.inducedFiltrationStep (p + q) (p + 1))
         (K.inducedFiltrationStep (p + q) p)
         (K.inducedFiltrationStep_antitone (p + q) (by omega)))) := by
@@ -96,13 +98,13 @@ theorem nonempty_pageInfinityIso_inducedFiltrationStep (K : Filtered C)
     CochainComplex.isBounded_and_converges_of_eventually_isZero_of_eventually_isIso
       K F (fun _ _ ↦ rfl) Z (fun _ _ _ ↦ rfl) D (fun _ _ _ ↦ rfl)
       K.inducedFiltrationStep (fun _ _ ↦ rfl) E e hzero hiso
-  have := SpectralSequence.hasPageInfinityAt_of_finite_page E 1 (by omega) hbounded (p, q)
+  have := CategoryTheory.SpectralSequence.hasPageInfinityAt_of_finite_page E 1 (by omega) hbounded (p, q)
   set n := p + q with hn
-  set r := max (E.rMin (p, q))
+  set r := max ((CategoryTheory.SpectralSequence.rMin E (p, q)))
     (max (max 1 ((hzero (n + 1)).choose - p)) (p - (hiso n).choose + 1)) with hrdef
-  have hrmin : E.rMin (p, q) ≤ r := le_max_left _ _
-  have : E.HasEdgeMonoAtFrom (p, q) r := ⟨(E.rToMin_LE_rMin (p, q)).trans hrmin⟩
-  have : E.HasEdgeEpiAtFrom (p, q) r := ⟨(E.rFromMin_LE_rMin (p, q)).trans hrmin⟩
+  have hrmin : (CategoryTheory.SpectralSequence.rMin E (p, q)) ≤ r := le_max_left _ _
+  have : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (p, q) r) := ⟨((CategoryTheory.SpectralSequence.rToMin_LE_rMin E (p, q))).trans hrmin⟩
+  have : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (p, q) r) := ⟨((CategoryTheory.SpectralSequence.rFromMin_LE_rMin E (p, q))).trans hrmin⟩
   have hr : 1 ≤ r := by rw [hrdef]; omega
   have hsOut : (hzero (n + 1)).choose ≤ p + r := by rw [hrdef]; omega
   have hsIn : p - r + 1 ≤ (hiso n).choose := by rw [hrdef]; omega
@@ -121,11 +123,11 @@ theorem nonempty_pageInfinityIso_inducedFiltrationStep (K : Filtered C)
       image_le_kernel _ _ (K.X.d_comp_d _ _ _)
     have hpull : kernelSubobject (K.X.d n (n + 1)) ≤
         (Subobject.pullback (K.X.d n (n + 1))).obj (F (p + r) (n + 1)) := by
-      rw [Subobject.le_pullback_iff, kernelSubobject_arrow_comp]
+      rw [CategoryTheory.Subobject.le_pullback_iff, kernelSubobject_arrow_comp]
       exact Subobject.factors_zero
     exact le_inf inf_le_right (inf_le_left.trans (hker.trans hpull))
   have hZprev : Z (r - 1) (p + 1) n = W ⊓ V := by
-    have hle : F (p + 1) n ≤ F p n := _root_.F_antitone K F (fun _ _ ↦ rfl) (by omega) n
+    have hle : F (p + 1) n ≤ F p n := F_antitone K F (fun _ _ ↦ rfl) (by omega) n
     rw [hVdef, hWdef, hZ, hZ, show p + 1 + (r - 1) = p + r by omega, ← inf_assoc,
       inf_eq_left.2 hle]
   have hBoundaryIntersection : D r p n ⊓ V = B ⊓ V := by
@@ -151,11 +153,11 @@ theorem nonempty_pageInfinityIso_inducedFiltrationStep (K : Filtered C)
       cokernel (Subobject.ofLE (B ⊓ N) N inf_le_right) := by
     have hleft : (V ⊓ W) ⊔ (D r p n ⊓ V) = D r p n ⊓ V := by rw [sup_eq_right.2 hVcapQ]
     have eSup := Classical.choice
-      (Subobject.nonempty_cokernelOfLE_inf_sup_iso V W (D r p n ⊓ V) inf_le_right)
-    have eLeft := Subobject.cokernelOfLEIsoOfEq
+      (CategoryTheory.Subobject.nonempty_cokernelOfLE_inf_sup_iso V W (D r p n ⊓ V) inf_le_right)
+    have eLeft := CategoryTheory.Subobject.cokernelOfLEIsoOfEq
       (show (V ⊓ W) ⊔ (D r p n ⊓ V) ≤ V from sup_le inf_le_left inf_le_right)
       (show D r p n ⊓ V ≤ V from inf_le_right) hleft (rfl : V = V)
-    have eRight := Subobject.cokernelOfLEIsoOfEq
+    have eRight := CategoryTheory.Subobject.cokernelOfLEIsoOfEq
       (show (D r p n ⊓ V) ⊔ W ≤ V ⊔ W from
         sup_le (inf_le_right.trans le_sup_left) le_sup_right)
       (show B ⊓ N ≤ N from inf_le_right) hQ hZcut
@@ -169,16 +171,17 @@ theorem nonempty_pageInfinityIso_inducedFiltrationStep (K : Filtered C)
       HomologicalComplex.homologyMap (K.filtration.ι.app (op (p + 1))) n := by
     rw [← HomologicalComplex.homologyMap_comp]
     exact congrArg (fun t ↦ HomologicalComplex.homologyMap t n)
-      (K.filtration.diagram_map_comp_ι_app _)
+      ((CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration _))
   have hnum : imageSubobject (HomologicalComplex.homologyMap
         (K.filtration.diagram.map (homOfLE (show p ≤ p + 1 by omega)).op) n ≫
       HomologicalComplex.homologyMap (K.filtration.ι.app (op p)) n) =
       K.inducedFiltrationStep n (p + 1) := by
     rw [hcomp]
-  exact ⟨E.pageInfinityIso (p, q) r ≪≫ eStable ≪≫ eCompare ≪≫
-    Subobject.cokernelImagePreCompIso _ _ ≪≫
-    Subobject.cokernelOfLEIsoOfEq (imageSubobject_comp_le _ _) hleFH hnum rfl⟩
+  exact ⟨(CategoryTheory.SpectralSequence.pageInfinityIso E (p, q) r) ≪≫ eStable ≪≫ eCompare ≪≫
+    CategoryTheory.Subobject.cokernelImagePreCompIso _ _ ≪≫
+    CategoryTheory.Subobject.cokernelOfLEIsoOfEq (imageSubobject_comp_le _ _) hleFH hnum rfl⟩
 
 end CochainComplex.Filtered
 
 end
+end Stacks

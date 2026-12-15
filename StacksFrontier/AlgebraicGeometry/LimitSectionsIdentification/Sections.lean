@@ -98,8 +98,8 @@ theorem map_preimage_top :
   simp
 
 /-- **The canonical map on global sections is the adjunction transpose, read at `⊤`.** -/
-theorem pullbackSectionsMap_eq_secMor : pullbackSectionsMap F g = (secMor F g).app ⊤ := by
-  rw [show pullbackSectionsMap F g = (secMor F g).app ⊤ ≫
+theorem pullbackSectionsMap_eq_secMor : AlgebraicGeometry.pullbackSectionsMap F g = (secMor F g).app ⊤ := by
+  rw [show AlgebraicGeometry.pullbackSectionsMap F g = (secMor F g).app ⊤ ≫
     ((Scheme.Modules.pullback X.hom).obj F).presheaf.map
       (eqToHom (preimage_top g)).op from rfl, map_preimage_top F g]
   exact Category.comp_id _
@@ -108,7 +108,7 @@ theorem pullbackSectionsMap_eq_secMor : pullbackSectionsMap F g = (secMor F g).a
 the morphism of schemes. -/
 theorem pullbackSectionsMap_smul (r : Γ(Y.left, ⊤))
     (x : Γ((Scheme.Modules.pullback Y.hom).obj F, ⊤)) :
-    pullbackSectionsMap F g (r • x) = g.left.appTop r • pullbackSectionsMap F g x := by
+    AlgebraicGeometry.pullbackSectionsMap F g (r • x) = g.left.appTop r • AlgebraicGeometry.pullbackSectionsMap F g x := by
   rw [pullbackSectionsMap_eq_secMor]
   exact Scheme.Modules.Hom.app_smul (secMor F g) r x
 
@@ -120,16 +120,16 @@ variable {S : Scheme.{u}} (F : S.Modules) [F.IsQuasicoherent]
 
 /-- The canonical map on global sections, read through the functor of Tag 03DS. -/
 theorem pullbackSectionsMap_eq_functor {X Y : Over S} (g : X ⟶ Y) :
-    pullbackSectionsMap F g =
-      ((quasiCoherentPresheaf S F).objIso (op Y)).inv ≫
-        (quasiCoherentPresheafFunctor S F).map g.op ≫
-        ((quasiCoherentPresheaf S F).objIso (op X)).hom :=
-  ((quasiCoherentPresheaf S F).map_objIso g.op).symm
+    AlgebraicGeometry.pullbackSectionsMap F g =
+      ((AlgebraicGeometry.quasiCoherentPresheaf S F).objIso (op Y)).inv ≫
+        (AlgebraicGeometry.quasiCoherentPresheafFunctor S F).map g.op ≫
+        ((AlgebraicGeometry.quasiCoherentPresheaf S F).objIso (op X)).hom :=
+  ((AlgebraicGeometry.quasiCoherentPresheaf S F).map_objIso g.op).symm
 
 /-- **The canonical map on global sections is contravariantly functorial.**  This is the
 functoriality of the presheaf of Tag 03DS, read through `map_objIso`. -/
 theorem pullbackSectionsMap_comp {X Y Z : Over S} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    pullbackSectionsMap F (f ≫ g) = pullbackSectionsMap F g ≫ pullbackSectionsMap F f := by
+    AlgebraicGeometry.pullbackSectionsMap F (f ≫ g) = AlgebraicGeometry.pullbackSectionsMap F g ≫ AlgebraicGeometry.pullbackSectionsMap F f := by
   simp [pullbackSectionsMap_eq_functor]
 
 end Functoriality
@@ -163,7 +163,7 @@ iterated inverse images, read at the top open; the one carries the scalar bookke
 `pushforwardΓIso`, whose underlying map is the identity, and the other the restriction map along
 `g.left ⁻¹ᵁ ⊤ = ⊤`, which is the identity. -/
 theorem sectionsLinearMap_apply (x : Γ((Scheme.Modules.pullback b).obj F, ⊤)) :
-    sectionsLinearMap F b γ b' hw x = pullbackSectionsMap F (overHom b γ b' hw) x := by
+    sectionsLinearMap F b γ b' hw x = AlgebraicGeometry.pullbackSectionsMap F (overHom b γ b' hw) x := by
   rw [pullbackSectionsMap_eq_secMor]
   rfl
 
@@ -173,7 +173,7 @@ never that of the module whose sections are being taken. -/
 theorem comp_sectionsLinearMap_apply {N : ModuleCat.{u} A}
     (e : N ⟶ moduleSpecΓFunctor.obj ((Scheme.Modules.pullback b).obj F)) (n : N) :
     (e ≫ sectionsLinearMap F b γ b' hw) n
-      = pullbackSectionsMap F (overHom b γ b' hw) (e n) :=
+      = AlgebraicGeometry.pullbackSectionsMap F (overHom b γ b' hw) (e n) :=
   sectionsLinearMap_apply F b γ b' hw (e n)
 
 /-- The transpose of a map followed by the restriction of scalars of a map of `A'`-modules is

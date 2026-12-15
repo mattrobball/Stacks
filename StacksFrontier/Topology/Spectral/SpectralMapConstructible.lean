@@ -32,9 +32,11 @@ to produce `IsSpectralMap.toContinuous`, which constructible continuity alone do
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -44,7 +46,7 @@ and those are among the generators of the constructible topology. -/
 lemma constructibleTopology_le (X : Type*) [TopologicalSpace X] [SpectralSpace X] :
     constructibleTopology X ≤ ‹TopologicalSpace X› := by
   conv_rhs => rw [(PrespectralSpace.isTopologicalBasis (X := X)).eq_generateFrom]
-  exact generateFrom_anti Set.subset_union_left
+  exact _root_.TopologicalSpace.generateFrom_anti Set.subset_union_left
 
 /-- A quasi-compact open subset of a spectral space is closed in the constructible topology,
 its complement being one of the generators. -/
@@ -92,7 +94,7 @@ private lemma continuous_constructibleTopology_of_isSpectralMap
   unfold constructibleTopology
   rw [continuous_generateFrom_iff]
   intro s hs
-  apply isOpen_generateFrom_of_mem
+  apply _root_.TopologicalSpace.isOpen_generateFrom_of_mem
   unfold constructibleTopologySubbasis at hs ⊢
   rcases hs with ⟨hs_open, hs_compact⟩ | ⟨hs_closed, hs_compl_compact⟩
   · exact Or.inl ⟨hspec.continuous.isOpen_preimage s hs_open,
@@ -112,3 +114,4 @@ theorem isSpectralMap_iff_continuous_constructibleTopology
    isSpectralMap_of_continuous_constructibleTopology f hf⟩
 
 end TopologicalSpace
+end Stacks

@@ -58,26 +58,28 @@ point at which `U` is not smooth. Every point of `Z_U` is such a point, so the r
 * [Stacks Project, Tag 0A4X](https://stacks.math.columbia.edu/tag/0A4X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `φ : U ⟶ X` be an étale chart of an algebraic space, let `f : X ⟶ W` be a morphism to a
 scheme of the site and `g : U ⟶ W` the morphism of schemes with `φ ≫ f = g`. If `g` is smooth at
 a point `x` of `U`, then `f` is smooth at the image of `x` in `|X|`. -/
 theorem isSmoothAt_pointsMap_of_smoothAt {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {U W : BigFppfOver B S hS} (φ : yoneda.obj U ⟶ X)
-    (hφ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hφ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (f : X ⟶ yoneda.obj W) (g : U ⟶ W) (hg : φ ≫ f = yoneda.map g)
     (x : (BigFppfOver.toScheme B S hS).obj U)
@@ -90,7 +92,7 @@ theorem isSmoothAt_pointsMap_of_smoothAt {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
   have hr : r.class B S hS (yoneda.obj U) = p := Quot.out_eq p
   have hQ : MorphismOfGerms.IsEtaleLocalOnSourceAndTarget
       (MorphismOfGerms.HasRepresentativeWithProperty
-        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})) :=
+        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget _
       Smooth.isEtaleLocalOnSourceAndTarget
   let c : EtaleChartAtPoint B S hS f (pointsMap B S hS (yoneda.obj U) φ p) :=
@@ -167,10 +169,10 @@ theorem isFiniteNonSmoothLocus_of_isAtWorstNodal (F : CurveFamily B hZ)
   obtain ⟨k, hk⟩ := Space.exists_isPullback_yoneda_presentation B integerBase hZ hs _
     (Space.isInvariantSubscheme_atlasReducedSubscheme B integerBase hZ hs he T hT) i e hei
   have hstabs := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) Tsch)
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tsch)
   have hstabe := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) Tsch)
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tsch)
   have hks := MorphismProperty.of_isPullback hk.flip hs
   have hke := MorphismProperty.of_isPullback hk.flip he
   -- the chart morphism of the family
@@ -181,8 +183,8 @@ theorem isFiniteNonSmoothLocus_of_isAtWorstNodal (F : CurveFamily B hZ)
       (Space.presheaf_yoneda_map_id_etale B integerBase hZ F.base)
       (by rw [CategoryTheory.Functor.map_id]; exact (Category.comp_id _).trans hg.symm)
   obtain ⟨hflat, hlfp, hrd, -⟩ := (isAtWorstNodalOfRelativeDimensionOne_iff_fibres _).mp hnod
-  have : Flat (Tsch.map g) := hflat
-  have : LocallyOfFinitePresentation (Tsch.map g) := hlfp
+  have : AlgebraicGeometry.Flat (Tsch.map g) := hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Tsch.map g) := hlfp
   -- every point of the chart over the non-smooth locus is in the relative singular subscheme
   let I := relativeSingularIdeal (Tsch.map g)
   let J := Space.atlasVanishingIdeal B integerBase hZ φ T hT
@@ -192,28 +194,28 @@ theorem isFiniteNonSmoothLocus_of_isAtWorstNodal (F : CurveFamily B hZ)
       refine (mem_fittingIdeal_relativeDifferentials_iff_not_smoothAt (Tsch.map g) 1 hrd y).mpr
         fun hsm => hy ?_
       exact Space.isSmoothAt_pointsMap_of_smoothAt B integerBase hZ hX φ he f g hg y hsm
-    rwa [Scheme.IdealSheafData.range_subschemeι] at hmem
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at hmem
   have hIJ : I ≤ J :=
-    Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp hsupp
+    AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp hsupp
   -- the chart of `Z` factors through the relative singular subscheme
-  have : IsClosedImmersion (Space.atlasReducedSubscheme B integerBase hZ φ T hT).arrow := hci
-  have hTi : IsClosedImmersion (Tsch.map i) := by
+  have : AlgebraicGeometry.IsClosedImmersion (Space.atlasReducedSubscheme B integerBase hZ φ T hT).arrow := hci
+  have hTi : AlgebraicGeometry.IsClosedImmersion (Tsch.map i) := by
     rw [← hei]
     infer_instance
   let e' : Tsch.obj V ≅ Subobject.underlying.obj (Subobject.mk J.subschemeι) := e
   have hei' : e'.hom ≫ (Subobject.mk J.subschemeι).arrow = Tsch.map i := hei
   let m : Tsch.obj V ⟶ I.subscheme :=
-    e'.hom ≫ (Subobject.underlyingIso J.subschemeι).hom ≫ Scheme.IdealSheafData.inclusion hIJ
+    e'.hom ≫ (Subobject.underlyingIso J.subschemeι).hom ≫ AlgebraicGeometry.Scheme.IdealSheafData.inclusion hIJ
   have hm : m ≫ I.subschemeι = Tsch.map i := by
-    rw [← hei', Category.assoc, Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι,
+    rw [← hei', Category.assoc, Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι,
       Subobject.underlyingIso_hom_comp_eq_mk]
-  have : LocallyOfFiniteType (m ≫ I.subschemeι) := by rw [hm]; infer_instance
-  have : LocallyQuasiFinite (m ≫ I.subschemeι) := by rw [hm]; infer_instance
-  have : LocallyOfFiniteType m := locallyOfFiniteType_of_comp m I.subschemeι
-  have : LocallyQuasiFinite m := LocallyQuasiFinite.of_comp m I.subschemeι
+  have : AlgebraicGeometry.LocallyOfFiniteType (m ≫ I.subschemeι) := by rw [hm]; infer_instance
+  have : AlgebraicGeometry.LocallyQuasiFinite (m ≫ I.subschemeι) := by rw [hm]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType m := AlgebraicGeometry.locallyOfFiniteType_of_comp m I.subschemeι
+  have : AlgebraicGeometry.LocallyQuasiFinite m := AlgebraicGeometry.LocallyQuasiFinite.of_comp m I.subschemeι
   have : Unramified (I.subschemeι ≫ Tsch.map g) := hnod.2
-  have hP : ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) (Tsch.map (i ≫ g)) := by
+  have hP : ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) (Tsch.map (i ≫ g)) := by
     rw [Functor.map_comp, ← hm, Category.assoc]
     exact ⟨inferInstance, inferInstance⟩
   refine Space.holdsOnEveryEtaleChart_of_surjectiveChart B integerBase hZ _
@@ -229,3 +231,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

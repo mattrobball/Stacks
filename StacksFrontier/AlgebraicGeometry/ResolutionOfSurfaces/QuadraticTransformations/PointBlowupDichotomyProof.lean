@@ -92,16 +92,16 @@ private theorem isProper_of_comp_eq_pointBlowUpToBase_comp {A W : Scheme.{u}}
 is birational when the bottom edge is. -/
 private theorem isBirational_of_comp_eq_pointBlowUpToBase_comp {A W : Scheme.{u}}
     (hA : IsIntegralRegularSurface A) (hW : IsIntegralRegularSurface W) {f : W ⟶ A}
-    (hbf : IsBirational f) {a : A} (ha : IsClosed ({a} : Set A)) {w : W}
+    (hbf : AlgebraicGeometry.IsBirational f) {a : A} (ha : IsClosed ({a} : Set A)) {w : W}
     (hw : IsClosed ({w} : Set W)) (g' : pointBlowUp hw ⟶ pointBlowUp ha)
-    (hsq : g' ≫ pointBlowUpToBase ha = pointBlowUpToBase hw ≫ f) : IsBirational g' := by
+    (hsq : g' ≫ pointBlowUpToBase ha = pointBlowUpToBase hw ≫ f) : AlgebraicGeometry.IsBirational g' := by
   have := hA.isIntegral
   have := hA.isNoetherian
   have := hW.isIntegral
   have := hW.isNoetherian
   have := (isIntegralRegularSurface_blowUp_vanishingIdeal w hw hW).isIntegral
-  have hcomp : IsBirational (pointBlowUpToBase hw ≫ f) :=
-    (isBirational_blowUpToBase _
+  have hcomp : AlgebraicGeometry.IsBirational (pointBlowUpToBase hw ≫ f) :=
+    (AlgebraicGeometry.isBirational_blowUpToBase _
       (vanishingIdeal_singleton_ne_bot hW.topologicalKrullDim_eq w hw)).comp hbf
   exact isBirational_of_comp_pointBlowUpToBase hA.topologicalKrullDim_eq ha hcomp g' hsq
 
@@ -110,10 +110,10 @@ two-dimensional local ring is an exceptional curve of the first kind. -/
 private theorem exists_isExceptionalCurveOfFirstKind_pointExceptionalCurve {W : Scheme.{u}}
     (hW : IsIntegralRegularSurface W) {w : W} (hw : IsClosed ({w} : Set W))
     (hdim : ringKrullDim (W.presheaf.stalk w) = 2) :
-    ∃ e : projectiveLineProj (IsLocalRing.ResidueField (W.presheaf.stalk w)) ≅
+    ∃ e : AlgebraicGeometry.projectiveLineProj (IsLocalRing.ResidueField (W.presheaf.stalk w)) ≅
         (pointExceptionalCurve hw).subscheme,
-      (pointExceptionalCurve hw).IsExceptionalCurveOfFirstKind
-        (IsLocalRing.ResidueField (W.presheaf.stalk w)) e :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (pointExceptionalCurve hw)
+        (IsLocalRing.ResidueField (W.presheaf.stalk w)) e) :=
   Stacks.Blowup.exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_vanishingIdeal w hw
     (AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hW.isRegular w) hdim
 
@@ -133,9 +133,9 @@ private theorem isDiscreteValuationRing_stalk_genericPoint_pointExceptionalCurve
   have hW' : IsIntegralRegularSurface (pointBlowUp hw) :=
     isIntegralRegularSurface_blowUp_vanishingIdeal w hw hW
   obtain ⟨e, -⟩ := exists_isExceptionalCurveOfFirstKind_pointExceptionalCurve hW hw hdimw
-  exact isDiscreteValuationRing_stalk_of_isRegular hW'.isRegular
+  exact AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isRegular hW'.isRegular
     (coheight_subschemeι_genericPoint_eq_one hW'.topologicalKrullDim_eq.le
-      (topologicalKrullDim_eq_one_of_iso_projectiveLineProj _ e)
+      (AlgebraicGeometry.topologicalKrullDim_eq_one_of_iso_projectiveLineProj _ e)
       (subschemeι_pointExceptionalCurve_ne_genericPoint hW hw hdimw _))
 
 /-! ### The dichotomy -/
@@ -156,7 +156,7 @@ private theorem exceptionalCurveDichotomy_of_isIso_pointBlowUpToBase {A W : Sche
 two-dimensional local rings. -/
 private theorem exceptionalCurveDichotomy_of_ringKrullDim_stalk_eq_two {A W : Scheme.{u}}
     (hA : IsIntegralRegularSurface A) (hW : IsIntegralRegularSurface W) {f : W ⟶ A}
-    (hf : IsProper f) (hbf : IsBirational f) {a : A} (ha : IsClosed ({a} : Set A))
+    (hf : IsProper f) (hbf : AlgebraicGeometry.IsBirational f) {a : A} (ha : IsClosed ({a} : Set A))
     (hdima : ringKrullDim (A.presheaf.stalk a) = 2) {w : W} (hw : IsClosed ({w} : Set W))
     (hdimw : ringKrullDim (W.presheaf.stalk w) = 2) (hwa : f.base w = a)
     (g' : pointBlowUp hw ⟶ pointBlowUp ha)
@@ -176,9 +176,9 @@ private theorem exceptionalCurveDichotomy_of_ringKrullDim_stalk_eq_two {A W : Sc
   obtain ⟨e, hE⟩ := exists_isExceptionalCurveOfFirstKind_pointExceptionalCurve hW hw hdimw
   obtain ⟨e'', hE''⟩ := exists_isExceptionalCurveOfFirstKind_pointExceptionalCurve hA ha hdima
   have hEint : AlgebraicGeometry.IsIntegral (pointExceptionalCurve hw).subscheme :=
-    isIntegral_subscheme_of_iso_projectiveLineProj _ _ e
+    AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj _ _ e
   have hE'int : AlgebraicGeometry.IsIntegral (pointExceptionalCurve ha).subscheme :=
-    isIntegral_subscheme_of_iso_projectiveLineProj _ _ e''
+    AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj _ _ e''
   rcases exists_isIso_pointExceptionalCurveMap_or_const hA hW f hf hbf ha hdima hw hdimw hwa
     g' hsq with hconst | ⟨γ, hγsq, hγiso⟩
   · exact Or.inl hconst
@@ -186,7 +186,7 @@ private theorem exceptionalCurveDichotomy_of_ringKrullDim_stalk_eq_two {A W : Sc
   have hgen : γ.base (genericPoint (pointExceptionalCurve hw).subscheme) =
       genericPoint (pointExceptionalCurve ha).subscheme := map_genericPoint_of_isIso γ
   have hstalk := isIso_stalkMap_genericPoint hA'.isRegular hA'.topologicalKrullDim_eq.le
-    (topologicalKrullDim_eq_one_of_iso_projectiveLineProj _ e'')
+    (AlgebraicGeometry.topologicalKrullDim_eq_one_of_iso_projectiveLineProj _ e'')
     (subschemeι_pointExceptionalCurve_ne_genericPoint hA ha hdima _) g'
     (isProper_of_comp_eq_pointBlowUpToBase_comp hA hW hf ha hw g' hsq)
     (isBirational_of_comp_eq_pointBlowUpToBase_comp hA hW hbf ha hw g' hsq) U' hU' γ hγsq hgen
@@ -196,7 +196,7 @@ private theorem exceptionalCurveDichotomy_of_ringKrullDim_stalk_eq_two {A W : Sc
     infer_instance
   exact Or.inr ⟨IsLocalRing.ResidueField (W.presheaf.stalk w), inferInstance,
     pointExceptionalCurve ha, e, e ≪≫ asIso γ, hE,
-    Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_of_iso (e ≪≫ asIso γ) e'' hE'',
+    AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_of_iso (e ≪≫ asIso γ) e'' hE'',
     preimage_singleton_subset_range_exceptionalIdeal ha, γ, rfl,
     (pointExceptionalCurve hw).subschemeι ≫ g', hjimm, hγsq, rfl,
     Stacks.Conormal.ne_zero_immersionConormalSheafMap_of_isIso_stalkMap hE''.1 γ g'

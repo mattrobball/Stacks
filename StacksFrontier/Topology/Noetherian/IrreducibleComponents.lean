@@ -26,9 +26,11 @@ being induced from `U`. Away from the image the complement of the image is a nei
 meeting no member of the collection.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- The images of the irreducible components of a space closed-embedded in a locally Noetherian
 space form a locally finite collection of subsets of the ambient space. -/
@@ -49,7 +51,7 @@ theorem IsLocallyNoetherianSpace.locallyFinite_image_irreducibleComponents
     have hk : Topology.IsInducing k :=
       .of_comp (g := fun z : U ↦ (z : Y)) (by fun_prop) continuous_subtypeVal
         (by simpa [k, j, Function.comp_def] using hf.isInducing.comp hj.isInducing)
-    have : NoetherianSpace V := hk.noetherianSpace
+    have : _root_.TopologicalSpace.NoetherianSpace V := hk.noetherianSpace
     let g : {C : irreducibleComponents X // (f '' (C : Set X) ∩ U).Nonempty} →
         irreducibleComponents V := fun C ↦
       ⟨j ⁻¹' (C : Set X), preimage_mem_irreducibleComponents C.val.property hj (by
@@ -67,7 +69,7 @@ theorem IsLocallyNoetherianSpace.locallyFinite_image_irreducibleComponents
         (fun E : irreducibleComponents V ↦ closure (j '' (E : Set V))) hCD).trans (hclosure D))
     refine ⟨U, hUopen.mem_nhds hxU, ?_⟩
     have : Finite (irreducibleComponents V) :=
-      NoetherianSpace.finite_irreducibleComponents.to_subtype
+      _root_.TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
     exact Set.finite_coe_iff.mp (Finite.of_injective g hginj)
   · refine ⟨(Set.range f)ᶜ, hf.isClosed_range.isOpen_compl.mem_nhds hy, ?_⟩
     exact Set.finite_empty.subset fun _ ⟨_, ⟨x, _, rfl⟩, hx⟩ ↦ hx ⟨x, rfl⟩
@@ -75,3 +77,4 @@ theorem IsLocallyNoetherianSpace.locallyFinite_image_irreducibleComponents
 end TopologicalSpace
 
 end
+end Stacks

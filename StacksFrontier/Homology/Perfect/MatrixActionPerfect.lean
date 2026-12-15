@@ -20,9 +20,10 @@ in which perfectness is proved on the affine étale charts of the base in Stacks
 * `CategoryTheory.MatrixAction.isPerfect_of_forall_resolution`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -79,7 +80,7 @@ theorem isPerfect_of_forall_resolution [IsNoetherianRing A]
           (E.isZero_of_isStrictlyLE c' n hn).of_iso ((HomologicalComplex.eval _ _ n).mapIso eR)
         rw [IsZero.iff_id_eq_zero] at hz ⊢
         exact (realizeModuleFullyFaithful A).map_injective
-          (by rw [Functor.map_id, Functor.map_zero, hz])
+          (by rw [CategoryTheory.Functor.map_id, Functor.map_zero, hz])
       have e₁ : DerivedCategory.Q.obj
           (((realizeModule A).mapHomologicalComplex (ComplexShape.up ℤ)).obj R) ≅
             (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
@@ -99,3 +100,4 @@ theorem isPerfect_of_forall_resolution [IsNoetherianRing A]
 end CategoryTheory.MatrixAction
 
 end
+end Stacks

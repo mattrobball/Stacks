@@ -70,7 +70,7 @@ nothing to say; this follows the convention of
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open CategoryTheory.ObjectProperty
-open StacksDraft.DerivedModel
+open _root_.Stacks.StacksDraft.DerivedModel
 
 universe u w
 
@@ -107,7 +107,7 @@ private theorem exists_isPerfect_detecting_isZero_anyModel (X : Scheme.{u}) [Com
               (IsZero E ↔ ∀ (n : ℤ) (g : P⟦n⟧ ⟶ E), g = 0) := by
   have hB := Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre X
   obtain ⟨E, hEperf, hEgen⟩ := hasPerfectGenerator_of_qcqs X
-  rw [ObjectProperty.isWeakTriangulatedGenerator_singleton_iff] at hEgen
+  rw [CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff] at hEgen
   let e := modelEquiv (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) h
   let : e.functor.CommShift ℤ := StacksDraft.Perfect.derivedEquivalenceCommShift _ h
   let : e.functor.PreservesZeroMorphisms :=
@@ -147,10 +147,10 @@ theorem exists_isPerfect_isWeakTriangulatedGenerator_anyModel (X : Scheme.{u}) [
     ∃ E : (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory,
       @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h E.obj ∧
-        (ObjectProperty.singleton E).IsWeakTriangulatedGenerator := by
+        (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)) := by
   obtain ⟨P, hmem, hPperf, hPdet⟩ := exists_isPerfect_detecting_isZero_anyModel X (h := h)
   refine ⟨⟨P, hmem⟩, hPperf, ?_⟩
-  rw [ObjectProperty.isWeakTriangulatedGenerator_singleton_iff]
+  rw [CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff]
   exact fun M hM hzero => (hPdet M hM).2 hzero
 
 end Stacks.DerivedQCoh.AnyModel

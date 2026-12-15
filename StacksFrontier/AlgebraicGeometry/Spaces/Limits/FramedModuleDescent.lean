@@ -33,14 +33,16 @@ they satisfy, by Stacks 0CP4 for the affine line
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits Cardinal Stacks.SheafOfModules.ChartFrames
+namespace Stacks
+open _root_.CategoryTheory Opposite Limits _root_.Cardinal Stacks.SheafOfModules.ChartFrames
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 section QcqsProd
 
@@ -317,7 +319,7 @@ def limMatrix (k l : K) (a : Fin (n k)) (b : Fin (n l)) :
     Γ((BigFppfOver.toScheme B S hS).obj
       (limChart B S hS D hSize hHomSize hD hAffine (SmallEtale.prodObj B S hS (stageAlgebraicSpace
           B S hS D hD j).obj (W k) (W l))).obj.left, ⊤) :=
-  trans he ((sbl B S hS D hSize hHomSize hD hAffine).map (SmallEtale.prodFst B S hS
+  SheafOfModules.ChartFrames.trans he ((sbl B S hS D hSize hHomSize hD hAffine).map (SmallEtale.prodFst B S hS
       (stageAlgebraicSpace B S hS D hD j).obj (W k) (W l)))
     ((sbl B S hS D hSize hHomSize hD hAffine).map (SmallEtale.prodSnd B S hS (stageAlgebraicSpace
         B S hS D hD j).obj (W k) (W l))) a b
@@ -328,7 +330,7 @@ theorem gpb_trans {T T' : SmallEtale B S hS (limitAlgebraicSpace B S hS D hSize 
     (g : T' ⟶ T) {k l : K}
     (α : T ⟶ limChart B S hS D hSize hHomSize hD hAffine (W k))
     (β : T ⟶ limChart B S hS D hSize hHomSize hD hAffine (W l)) (a : Fin (n k)) (b : Fin (n l)) :
-    gpb g.hom.left (trans he α β a b) = trans he (g ≫ α) (g ≫ β) a b :=
+    gpb g.hom.left (SheafOfModules.ChartFrames.trans he α β a b) = SheafOfModules.ChartFrames.trans he (g ≫ α) (g ≫ β) a b :=
   trans_res he g α β a b
 /-- Pulling the transition matrix of two charts back along the base change of `u` gives the
 transition matrix of the base changes of its components. -/
@@ -342,7 +344,7 @@ private theorem gpb_limMatrix_of_comp {P : SmallEtale B S hS (stageAlgebraicSpac
     (a : Fin (n k)) (b : Fin (n l)) :
     gpb ((sbl B S hS D hSize hHomSize hD hAffine).map u).hom.left
         (limMatrix B S hS D hSize hHomSize hD hAffine W E he k l a b) =
-      trans he ((sbl B S hS D hSize hHomSize hD hAffine).map α)
+      SheafOfModules.ChartFrames.trans he ((sbl B S hS D hSize hHomSize hD hAffine).map α)
         ((sbl B S hS D hSize hHomSize hD hAffine).map β) a b := by
   subst hα hβ
   rw [limMatrix, gpb_trans, Functor.map_comp, Functor.map_comp]
@@ -460,7 +462,7 @@ def stageGlueData (s : Over j) (n : K → ℕ)
     (g : ∀ k l, Fin (n k) → Fin (n l) → Γ((BigFppfOver.toScheme B S hS).obj
       (laterStageChart B S hS D hD hAffine (SmallEtale.prodObj B S hS (stageAlgebraicSpace B S hS
           D hD j).obj (W k) (W l)) s).obj.left, ⊤)) :
-    GlueData (structureSheaf B S hS (stageAlgebraicSpace B S hS D hD s.left).obj
+    SheafOfModules.ChartFrames.GlueData (structureSheaf B S hS (stageAlgebraicSpace B S hS D hD s.left).obj
       (stageAlgebraicSpace B S hS D hD s.left).property) K where
   W k := laterStageChart B S hS D hD hAffine (W k) s
   n := n
@@ -639,7 +641,7 @@ theorem gpb_sbcProj_stageToStage_eq_trans {s₁ s₂ : Over j} (d : s₂ ⟶ s�
         (SmallEtale.prodObj B S hS (stageAlgebraicSpace B S hS D hD j).obj (W k) (W l)) s₂))
         (gpb (stageToStage B S hS D hD hAffine (SmallEtale.prodObj B S hS (stageAlgebraicSpace B S
             hS D hD j).obj (W k) (W l)) d) x) =
-      trans he ((stageToLim B S hS D hSize hHomSize hD hAffine (SmallEtale.prodObj B S hS
+      SheafOfModules.ChartFrames.trans he ((stageToLim B S hS D hSize hHomSize hD hAffine (SmallEtale.prodObj B S hS
           (stageAlgebraicSpace B S hS D hD j).obj (W k) (W l)) s₂) ≫ ((sbl B S hS D hSize hHomSize
           hD hAffine).map (SmallEtale.prodFst B S hS (stageAlgebraicSpace B S hS D hD j).obj (W k)
           (W l)))) ((stageToLim B S hS D hSize hHomSize hD hAffine (SmallEtale.prodObj B S hS
@@ -694,7 +696,7 @@ theorem res_stageToLim_prodSnd {s₂ : Over j} (k l : K) (b : Fin (n l)) :
 the coordinates of the frames restricted along `stageToLim`. -/
 theorem trans_stageToLim_eq_coord_restrict {s₂ : Over j} (k l : K) (a : Fin (n k))
     (b : Fin (n l)) :
-    trans he ((stageToLim B S hS D hSize hHomSize hD hAffine (SmallEtale.prodObj B S hS
+    SheafOfModules.ChartFrames.trans he ((stageToLim B S hS D hSize hHomSize hD hAffine (SmallEtale.prodObj B S hS
         (stageAlgebraicSpace B S hS D hD j).obj (W k) (W l)) s₂) ≫ ((sbl B S hS D hSize hHomSize hD
         hAffine).map (SmallEtale.prodFst B S hS (stageAlgebraicSpace B S hS D hD j).obj (W k) (W
         l)))) ((stageToLim B S hS D hSize hHomSize hD hAffine (SmallEtale.prodObj B S hS
@@ -1190,3 +1192,4 @@ theorem exists_stage_model_of_frames [Finite K]
 end Descent
 
 end AlgebraicGeometry.Space
+end Stacks

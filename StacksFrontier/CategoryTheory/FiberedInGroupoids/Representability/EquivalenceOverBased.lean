@@ -19,9 +19,11 @@ equivalence of the first kind is an equivalence of the second kind.
   `CategoryTheory.BasedCategory.Equivalence`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -31,15 +33,16 @@ equivalence in the 2-category of categories over `𝒞`, that is as a
 object and morphism universes. Its functor and inverse are those of `e`, its unit is the inverse of
 the unit of `e`, and its counit is the counit of `e`. -/
 def StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence
-    {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : BasedCategory.{v₂, u₂} 𝒞}
-    {𝒴 : BasedCategory.{v₃, u₃} 𝒞}
+    {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞}
+    {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒞}
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.p 𝒴.p) :
     BasedCategory.Equivalence 𝒳 𝒴 where
   functor := ⟨e.hom.functor, e.hom.w⟩
   inverse := ⟨e.inv.functor, e.inv.w⟩
-  unitIso := BasedNatIso.mkNatIso e.unitIso.symm fun a ↦ e.isHomLift_unitIso_inv_app a
-  counitIso := BasedNatIso.mkNatIso e.counitIso fun a ↦ e.isHomLift_counitIso_hom_app a
+  unitIso := CategoryTheory.BasedNatIso.mkNatIso e.unitIso.symm fun a ↦ e.isHomLift_unitIso_inv_app a
+  counitIso := CategoryTheory.BasedNatIso.mkNatIso e.counitIso fun a ↦ e.isHomLift_counitIso_hom_app a
 
 end CategoryTheory
 
 end
+end Stacks

@@ -91,7 +91,7 @@ discharged from `Stacks.DerivedProducts.hasProductsOfShape_derivedCategory`.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open CategoryTheory.Preadditive
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsOverBase (derivedSectionsOver)
 open Stacks.Algebraization.PrincipalQuotientTower (mulF quotientTower
   exists_shortExact_homology_derivedSections_limit_quotientTower)
@@ -309,7 +309,7 @@ theorem exists_formalFunctionsDiagram
       X ρ f ℱ hℱ hstab completion adj).1
   -- The middle column, whose last two conclusions are the comparisons of the limits of the
   -- cohomology of the quotient tower with those of the Koszul tower.
-  obtain ⟨Ehat, hEhat⟩ := exists_isDerivedLimit (Ksys (mulF X ρ f ℱ))
+  obtain ⟨Ehat, hEhat⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (Ksys (mulF X ρ f ℱ))
   obtain ⟨_, aT, bT, hT, hdeg⟩ :=
     exists_shortExact_homology_derivedSections_limit_quotientTower
       X ρ f ℱ hℱ hstab Ehat hEhat

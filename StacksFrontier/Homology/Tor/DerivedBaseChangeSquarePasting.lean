@@ -82,15 +82,17 @@ nothing about another, and the consumers of Tag 0DJ8 work at a locally small mod
 * [The Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section OneSquare
 
@@ -482,3 +484,4 @@ end Pasted
 end RingTheory.TorIndependence
 
 end
+end Stacks

@@ -49,16 +49,18 @@ the construction of the extension of scalars — a sheafified tensor product —
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Frobenius Stacks.SheafOfModules TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Frobenius Stacks.SheafOfModules _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- Restriction of scalars along a coprojection is the right adjoint of the stage functor, read
 through `Stacks.SheafOfModules.CompatTrivialisation`'s spelling. -/
@@ -89,7 +91,7 @@ trivialising cover; the matrices are descended by
 theorem exists_compatTrivialisation [CompactSpace X] [QuasiSeparatedSpace X]
     (G : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX))
     (hG : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G) :
-    ∃ (N : ℕ) (E : _root_.SheafOfModules.{u} X.ringSheafOnOpens),
+    ∃ (N : ℕ) (E : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E ∧
         Nonempty (CompatTrivialisation (frobeniusColimitι X p hX N) E G) := by
   classical
@@ -131,7 +133,7 @@ carry compatible trivialisations. Composing with
 `Stacks.SheafOfModules.CompatTrivialisation.compHom` is a bijection on morphisms out of `𝒢`, so
 its adjunct under the extension/restriction adjunction is an isomorphism. -/
 theorem nonempty_frobeniusStageExtendScalars_iso (N : ℕ)
-    (E : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+    (E : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     (G : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX))
     (C : CompatTrivialisation (frobeniusColimitι X p hX N) E G) :
     Nonempty ((frobeniusStageExtendScalars X p hX N).obj E ≅ G) := by
@@ -163,7 +165,7 @@ locally free `colim_F 𝒪_X`-module is isomorphic to the extension of scalars o
 free `𝒪_X`-module along a coprojection. -/
 theorem exists_frobeniusStageFunctor_obj_iso [CompactSpace X] [QuasiSeparatedSpace X]
     (G : frobeniusColimitVectorBundles X p hX) :
-    ∃ (n : ℕ) (E : X.Vect), Nonempty ((frobeniusStageFunctor X p hX n).obj E ≅ G) := by
+    ∃ (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)), Nonempty ((frobeniusStageFunctor X p hX n).obj E ≅ G) := by
   obtain ⟨N, E, hE, ⟨C⟩⟩ := exists_compatTrivialisation X p hX G.obj G.property
   exact ⟨N, ⟨E, hE⟩,
     ⟨ObjectProperty.isoMk _ (nonempty_frobeniusStageExtendScalars_iso X p hX N E G.obj C).some⟩⟩
@@ -190,3 +192,4 @@ noncomputable def frobeniusColimitVectEquivalence [CompactSpace X] [QuasiSeparat
 end AlgebraicGeometry
 
 end
+end Stacks

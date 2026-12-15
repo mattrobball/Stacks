@@ -42,18 +42,20 @@ Multiplication by `n` being étale and flat for `n` invertible in `k`
 * [Stacks Project, Tag 0BFG](https://stacks.math.columbia.edu/tag/0BFG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section ProjectiveCurve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   [IsCurve k f] [IsProjectiveVariety k f] (n : ℕ)
 
 omit [IsAlgClosed k] in
@@ -88,23 +90,23 @@ prime `p ∣ n` on `H` is finite locally free of degree `p ^ {2 dim H}`. Then
 
 This is a partial form of [Stacks, Tag 03RP](https://stacks.math.columbia.edu/tag/03RP). -/
 theorem nonempty_curvePicardDegreeZeroTorsion_addEquiv_of_jacobian (hn : IsUnit (n : k))
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
     (hdim : Stacks.Groupoids.abelianVarietyDimension H.carrier.X = genus f)
     (hrank : ∀ p : ℕ, p.Prime → p ∣ n →
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         ((𝟙 H.carrier.X : H.carrier.X ⟶ H.carrier.X) ^ (p : ℤ)).left
         (p ^ (2 * Stacks.Groupoids.abelianVarietyDimension H.carrier.X)))
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hbij : Function.Bijective φ) :
     Nonempty (↥(curvePicardDegreeZeroTorsion k X f n) ≃+ (Fin (2 * genus f) → ZMod n)) := by
   have : IsAbelianVariety k H.carrier.X := H.isAbelianVariety_carrier hproper hsmooth hconn
   let : IsCommMonObj H.carrier.X :=
-    isCommMonObj_of_isProper_of_geometricallyIntegral H.carrier.X
+    AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral H.carrier.X
   obtain ⟨e₀⟩ := Stacks.Groupoids.nonempty_torsionBy_addEquiv_of_isFiniteLocallyFreeOfRank
     H.carrier.X n (2 * genus f) hn (fun p hp hpn => hdim ▸ hrank p hp hpn)
-  let P := Additive (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X)
+  let P := Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X)
   let φ' : P →+ ↥(curvePicardDegreeZero k X f) :=
     AddMonoidHom.mk' (fun a : P => φ a.toMul) fun a b : P => hmul a.toMul b.toMul
   let e : P ≃+ ↥(curvePicardDegreeZero k X f) := AddEquiv.ofBijective φ' hbij
@@ -130,16 +132,16 @@ This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/ta
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
 @[sga "4 IX 4.6" "partial, special case"]
 theorem etaleCohomology_rootsOfUnity_smoothProjectiveCurve_allDegrees_of_jacobian_of_rank
-    [Smooth f] (hn : IsUnit (n : k))
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    [AlgebraicGeometry.Smooth f] (hn : IsUnit (n : k))
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
     (hdim : Stacks.Groupoids.abelianVarietyDimension H.carrier.X = genus f)
     (hrank : ∀ p : ℕ, p.Prime → p ∣ n →
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         ((𝟙 H.carrier.X : H.carrier.X ⟶ H.carrier.X) ^ (p : ℤ)).left
         (p ^ (2 * Stacks.Groupoids.abelianVarietyDimension H.carrier.X)))
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k X f))
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hbij : Function.Bijective φ) :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) ∧
       Function.Bijective
@@ -163,3 +165,4 @@ end ProjectiveCurve
 end AlgebraicGeometry
 
 end
+end Stacks

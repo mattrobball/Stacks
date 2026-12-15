@@ -36,9 +36,10 @@ commutes with shifts, and finite Tor dimension is stable under shifts.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Dualizing
 
@@ -302,3 +303,4 @@ end LiftedExtension
 end
 
 end Dualizing
+end Stacks

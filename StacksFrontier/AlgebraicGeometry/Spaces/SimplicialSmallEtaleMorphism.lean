@@ -41,13 +41,15 @@ finite limits.
 
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : SimplicialObject (AlgebraicSpaces B S hS)} (h : X ⟶ Y)
 
 /-! ### Base change in a single degree -/
@@ -102,7 +104,7 @@ instance degreePullback_representablyFlat (n : SimplexCategory) :
   let F := (spacesBaseChange B S hS (h.app (op n))).functor
   have hT := SpacesEtale.isTerminal_idObj B S hS (Y.obj (op n))
   have := hT.hasTerminal
-  have := Functor.preservesLimitsOfShape_pempty_of_isTerminal F hT
+  have := CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal F hT
     (isTerminal_spacesBaseChange_idObj B S hS (h.app (op n)))
   have : HasFiniteLimits (SpacesEtale B S hS (Y.obj (op n))) :=
     hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -348,3 +350,4 @@ noncomputable def ringedToposHom : RingedToposHom (ringedTopos X) (ringedTopos Y
     (topology Y) (topology X) (pullbackFunctor h) (structureSheaf X)).inv
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end Stacks

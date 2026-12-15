@@ -103,7 +103,7 @@ end Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **Tag 093R for sheaves of modules on small étale sites.** The inverse image of a finite-type
 locally constant sheaf of modules along small étale base change is finite-type locally constant.
@@ -115,32 +115,32 @@ for an arbitrary morphism, not only for an immersion.
 The pushforward along the slice `CategoryTheory.Over.post` of the base change is assumed to be a
 right adjoint; `AlgebraicGeometry.isFiniteTypeLocallyConstant_smallEtaleSheafPullback` has the
 same conclusion without that assumption. -/
-public theorem isFiniteTypeLocallyConstant_smallEtaleSheafPullback_of_overPost
+public theorem _root_.Stacks.AlgebraicGeometry.isFiniteTypeLocallyConstant_smallEtaleSheafPullback_of_overPost
     {S T : B.Scheme} (f : T ⟶ S)
     (R : Type r) [Ring R]
-    [∀ U : SmallEtale B S.obj S.property,
-      HasWeakSheafify ((SmallEtale.topology B S.obj S.property).over U) (ModuleCat.{w} R)]
-    [∀ V : SmallEtale B T.obj T.property,
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} R)]
-    [((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} R)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ X : SmallEtale B S.obj S.property,
-      ((Over.post (X := X) (smallEtaleBaseChange B f)).sheafPushforwardContinuous
+    [∀ U : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property,
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property).over U) (ModuleCat.{w} R)]
+    [∀ V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property,
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} R)]
+    [((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} R)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ X : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property,
+      ((Over.post (X := X) (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f)).sheafPushforwardContinuous
         (ModuleCat.{w} R)
-        ((SmallEtale.topology B S.obj S.property).over X)
-        ((SmallEtale.topology B T.obj T.property).over
-          ((smallEtaleBaseChange B f).obj X))).IsRightAdjoint]
-    (F : Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{w} R))
+        ((Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property).over X)
+        ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj X))).IsRightAdjoint]
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{w} R))
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant R
-      (SmallEtale.topology B S.obj S.property) F) :
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) F) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant R
-      (SmallEtale.topology B T.obj T.property)
-      (((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{w} R)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).obj F) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
+      (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{w} R)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj F) :=
   Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_sheafPullback _ _ R _
-    (smallEtaleBaseChange_coverPreserving B f) F hF
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange_coverPreserving B f) F hF
 
 end AlgebraicGeometry
 

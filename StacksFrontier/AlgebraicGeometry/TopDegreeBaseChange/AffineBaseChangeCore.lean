@@ -93,19 +93,19 @@ theorem bijective_app_top_topDirectImageBaseChangeMapPlus_of_tensor
       = f''.toLRSHom.toShHom ≫ h.toLRSHom.toShHom)
     [IsAffine S.Y'] [IsAffine Y''] (hle : (⊤ : Y''.Opens) ≤ h ⁻¹ᵁ ⊤)
     (Ξ : (ModuleCat.extendScalars (h.appLE ⊤ ⊤ hle).hom).obj
-          (ModuleCat.of Γ(S.Y', ⊤) Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus
-            (S.d : ℤ)).obj F', ⊤)) →+
-      Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+          (ModuleCat.of Γ(S.Y', ⊤) Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f')
+            (S.d : ℤ))).obj F', ⊤)) →+
+      Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F'), ⊤))
     (hΞ : Function.Bijective Ξ)
     (hval : ∀ (r : Γ(Y'', ⊤))
-        (a : Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', ⊤)),
+        (a : Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', ⊤)),
       Ξ (r ⊗ₜ[Γ(S.Y', ⊤), (h.appLE ⊤ ⊤ hle).hom] a) =
-        r • (show Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        r • (show Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F'), ⊤) from
           (topDirectImageBaseChangeMapPlus S F' h' f'' h sq).val.app (op ⊤)
           (Scheme.Modules.pullbackSection h
-            (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
             ⊤ ⊤ hle a))) :
     Function.Bijective ((topDirectImageBaseChangeMapPlus S F' h' f'' h sq).val.app (op ⊤)) :=
   bijective_app_topDirectImageBaseChangeMapPlus_of_one_tmul S F' h' f'' h sq
@@ -122,20 +122,20 @@ theorem isIso_topDirectImageBaseChangeMap_of_isAffine_of_tensor
     (hsq : IsPullback h' f'' S.f' h) [IsAffine S.Y'] [IsAffine Y'']
     (hle : (⊤ : Y''.Opens) ≤ h ⁻¹ᵁ ⊤)
     (Ξ : (ModuleCat.extendScalars (h.appLE ⊤ ⊤ hle).hom).obj
-          (ModuleCat.of Γ(S.Y', ⊤) Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus
-            (S.d : ℤ)).obj F', ⊤)) →+
-      Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+          (ModuleCat.of Γ(S.Y', ⊤) Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f')
+            (S.d : ℤ))).obj F', ⊤)) →+
+      Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F'), ⊤))
     (hΞ : Function.Bijective Ξ)
     (hval : ∀ (r : Γ(Y'', ⊤))
-        (a : Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', ⊤)),
+        (a : Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', ⊤)),
       Ξ (r ⊗ₜ[Γ(S.Y', ⊤), (h.appLE ⊤ ⊤ hle).hom] a) =
-        r • (show Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        r • (show Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F'), ⊤) from
           (topDirectImageBaseChangeMapPlus S F' h' f'' h
             (toShHom_comm_of_isPullback h' f'' h hsq)).val.app (op ⊤)
           (Scheme.Modules.pullbackSection h
-            (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
             ⊤ ⊤ hle a))) :
     IsIso (topDirectImageBaseChangeMap S F' h' f'' h
       (toShHom_comm_of_isPullback h' f'' h hsq)) := by

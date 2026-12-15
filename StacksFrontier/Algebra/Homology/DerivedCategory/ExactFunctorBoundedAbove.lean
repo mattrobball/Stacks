@@ -29,6 +29,7 @@ of abelian categories.
   functor on derived categories preserves boundedness above**, with the same bound.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -36,6 +37,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCategory.{w₁} C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂] [HasDerivedCategory.{w₂} C₂]
@@ -64,3 +66,4 @@ theorem isLE_mapDerivedCategory (X : DerivedCategory C₁) (n : ℤ) [X.IsLE n] 
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -39,7 +39,7 @@ All in the namespace `Stacks.AlgebraicGeometry.ProjectionFormula`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction PresheafOfModules Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction PresheafOfModules Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.AffinePushforward
 open Stacks.AlgebraicGeometry.RestrictionSections
 open scoped TensorProduct

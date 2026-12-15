@@ -72,7 +72,7 @@ comparison and the internal endomorphism sheaf use the common-universe `SheafHom
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u v
 

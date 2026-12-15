@@ -141,9 +141,10 @@ Stacks 08JD are stated at, and is not a narrowing introduced here.
 * [Stacks Project, Tag 0A98](https://stacks.math.columbia.edu/tag/0A98)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -272,3 +273,4 @@ theorem derivedDualCoevaluation_comp
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

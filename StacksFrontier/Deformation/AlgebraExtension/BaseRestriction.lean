@@ -37,9 +37,10 @@ restriction to `A₁' = A[I₁]`. That restriction is an extension of `A`-algebr
 * [Stacks Project, Tag 07YY](https://stacks.math.columbia.edu/tag/07YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.FreeAlgebra
 open Stacks.SheafOfModules (presentation presentationConormalSequence
@@ -54,7 +55,7 @@ namespace Deformation.AlgebraExtension
 variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasWeakSheafify J CommRingCat.{u}]
   {A₀ A O : Sheaf J CommRingCat.{u}} (g : A₀ ⟶ A) {a : A ⟶ O}
-  {M : SheafOfModules.{u} (underlyingRingSheaf O)}
+  {M : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf O)}
 
 /-- **An extension of `𝒜`-algebras, read as an extension of `𝒜₀`-algebras** through
 `g : 𝒜₀ ⟶ 𝒜`. -/
@@ -501,3 +502,4 @@ end ExtClass
 end Deformation.AlgebraExtension
 
 end
+end Stacks

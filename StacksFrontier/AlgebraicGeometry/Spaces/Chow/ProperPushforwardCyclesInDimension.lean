@@ -59,13 +59,15 @@ of a `k`-cycle this is the complement of the case `dim_δ(Z') < k` of the source
 * [Stacks Project, Tag 0EP2](https://stacks.math.columbia.edu/tag/0EP2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -618,3 +620,4 @@ end Functoriality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

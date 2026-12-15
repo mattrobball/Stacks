@@ -55,15 +55,17 @@ essentially small.
 * [Stacks Project, Tag 00XA](https://stacks.math.columbia.edu/tag/00XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Presheaves of sets valued in `Type u` on the small étale site of `S` have a left exact
 sheafification, the site being essentially small.  Mathlib's unconditional instance produces
@@ -163,7 +165,7 @@ The source of the morphism is the topos of the small étale site and its target 
 small Zariski site, so the pushforward goes from the étale side to the Zariski side. -/
 @[sga "4 VII 4.2.2"]
 public noncomputable def toZariskiMorphismOfTopoi :
-    MorphismOfTopoi (ringedTopos B S hS).Topos S.zariskiRingedTopos.Topos where
+    MorphismOfTopoi (ringedTopos B S hS).Topos (AlgebraicGeometry.Scheme.zariskiRingedTopos S).Topos where
   pushforward := (opensToSmallEtale B S hS).sheafPushforwardContinuous (Type u)
     (Opens.grothendieckTopology ↥S) (topology B S hS)
   inverseImage := toposInverseImage B S hS
@@ -201,3 +203,4 @@ public theorem toZariskiMorphismOfTopoi_adj :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -14,4 +14,4 @@ is `isIso_spacesEtaleDerivedBaseChange_app_singleFunctor_of_isProper`, in the na
 
 add_to_stacks 0DG2 "proper base change for algebraic spaces: g⁻¹ R f_* F ≅ R f'_* (g')⁻¹ F for f \
   proper and F an abelian torsion sheaf"
-AlgebraicGeometry.BigEtaleSpaceSite.isIso_spacesEtaleDerivedBaseChange_app_singleFunctor_of_isProper
+Stacks.AlgebraicGeometry.BigEtaleSpaceSite.isIso_spacesEtaleDerivedBaseChange_app_singleFunctor_of_isProper

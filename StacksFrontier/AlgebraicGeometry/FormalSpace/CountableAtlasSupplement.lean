@@ -18,15 +18,17 @@ of the site, is dominated by a single object of the site.
   object of the site.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Observation (3), first half: a countable cover is dominated by one object of the site -/
 
@@ -46,7 +48,7 @@ theorem exists_representable_epi_of_countable_cover (X : FppfSheaf B S hS)
     (hXi : ∀ i, SatisfiesSetTheoreticCondition B S hS (Xi i))
     (hcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     ∃ (U : BigFppfOver B S hS)
       (t : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ X), Epi t := by
   classical
@@ -74,16 +76,16 @@ theorem exists_representable_epi_of_countable_cover (X : FppfSheaf B S hS)
   set t := hLift.desc (Cofan.mk X fun i ↦ b i ≫ f i) with ht
   refine ⟨U, t, ?_⟩
   -- The composite of the coproduct of the chosen surjections with `∐ Xᵢ ⟶ X` is a surjection.
-  have hdesc : Epi (Sigma.desc fun i ↦ b i ≫ f i) := by
+  have hdesc : Epi (Limits.Sigma.desc fun i ↦ b i ≫ f i) := by
     have := hb
     have := (Sheaf.isLocallySurjective_iff_epi _).mp hcover
-    rw [show (Sigma.desc fun i ↦ b i ≫ f i) = Limits.Sigma.map b ≫ Sigma.desc f from
+    rw [show (Limits.Sigma.desc fun i ↦ b i ≫ f i) = Limits.Sigma.map b ≫ Limits.Sigma.desc f from
       Sigma.hom_ext _ _ fun i ↦ by simp]
     infer_instance
   -- and it factors through `t`.
   let e : (∐ fun i ↦ J.uliftYoneda.{u + 1}.obj (Ui i)) ≅ J.uliftYoneda.{u + 1}.obj U :=
     (coproductIsCoproduct fun i ↦ J.uliftYoneda.{u + 1}.obj (Ui i)).coconePointUniqueUpToIso hLift
-  have het : e.hom ≫ t = Sigma.desc fun i ↦ b i ≫ f i := by
+  have het : e.hom ≫ t = Limits.Sigma.desc fun i ↦ b i ≫ f i := by
     apply Sigma.hom_ext
     intro i
     have hi : Sigma.ι (fun i ↦ J.uliftYoneda.{u + 1}.obj (Ui i)) i ≫ e.hom =
@@ -100,3 +102,4 @@ theorem exists_representable_epi_of_countable_cover (X : FppfSheaf B S hS)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

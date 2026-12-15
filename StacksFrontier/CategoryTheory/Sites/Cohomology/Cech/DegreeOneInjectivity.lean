@@ -186,7 +186,7 @@ the object as the kernel of the first differential of the resolution.** This is
 `Stacks.CechSite.Acyclic.exact_inclusionZero` together with
 `Stacks.CechSite.Acyclic.mono_inclusionZero`. -/
 def isLimit_kernelFork_inclusionZero (J : InjectiveResolution Y) :
-    IsLimit (KernelFork.ofι J.inclusionZero
+    IsLimit (KernelFork.ofι (CategoryTheory.InjectiveResolution.inclusionZero J)
       (CategoryTheory.InjectiveResolution.inclusionZero_comp_d J)) :=
   haveI := Acyclic.mono_inclusionZero J
   (Acyclic.exact_inclusionZero J).fIsKernel
@@ -273,15 +273,15 @@ private lemma mono_homologyMap_cechResolutionComparison_beta
   have hC0 := preservesFiniteLimits_cechIntEval.{a} K E 0
   have hC1 := preservesFiniteLimits_cechIntEval.{a} K E 1
   have hmono := Acyclic.mono_inclusionZero J
-  have hzero : F.map J.inclusionZero ≫
+  have hzero : F.map (CategoryTheory.InjectiveResolution.inclusionZero J) ≫
       (cechBicomplex.{a} K E J.cochainComplex).d 0 1 = 0 := by
-    change F.map J.inclusionZero ≫ F.map (J.cochainComplex.d 0 1) = 0
+    change F.map (CategoryTheory.InjectiveResolution.inclusionZero J) ≫ F.map (J.cochainComplex.d 0 1) = 0
     rw [← F.map_comp, CategoryTheory.InjectiveResolution.inclusionZero_comp_d,
       Functor.map_zero]
-  have hf1 : Mono ((F.map J.inclusionZero).f 1) :=
+  have hf1 : Mono ((F.map (CategoryTheory.InjectiveResolution.inclusionZero J)).f 1) :=
     (F ⋙ HomologicalComplex.eval Ab.{max a u v w} (ComplexShape.up ℤ) 1).map_mono _
   refine mono_homologyMap_total_of_kernel _ (cechBicomplex_isZero_of_neg.{a} K E J)
-    (F.map J.inclusionZero) hzero ?_ r.β r.β_f
+    (F.map (CategoryTheory.InjectiveResolution.inclusionZero J)) hzero ?_ r.β r.β_f
   exact KernelFork.mapIsLimit _ (isLimit_kernelFork_inclusionZero J)
     (F ⋙ HomologicalComplex.eval Ab.{max a u v w} (ComplexShape.up ℤ) 0)
 
@@ -309,20 +309,20 @@ theorem mono_cechCohomologyToCohomology_one (hE : Sieve.generate E.presieve₀ �
     rw [hpp', h2] at h1
     have h3 := (AddCommGrpCat.mono_iff_injective _).mp hβ h1
     exact ((AddCommGrpCat.mono_iff_injective _).mp inferInstance h3).symm
-  have hρ : IsIso ((InjectiveResolution.of G).toRightDerived
-      ((sheafSections K Ab.{max a u v w}).obj (op U))) := inferInstance
+  have hρ : IsIso ((CategoryTheory.InjectiveResolution.toRightDerived (J := (InjectiveResolution.of G))
+      ((sheafSections K Ab.{max a u v w}).obj (op U)))) := inferInstance
   have hcc : ((cechCohomologyToCohomology.{a} K E hE 1).app G) =
       (DerivedCategory.homologyFunctor Ab.{max a u v w} 1).map
           (DerivedCategory.Q.map r.β) ≫
         (DerivedCategory.homologyFunctor Ab.{max a u v w} 1).map
-          (r.αIso.inv ≫ (InjectiveResolution.of G).toRightDerived
-            ((sheafSections K Ab.{max a u v w}).obj (op U))) :=
+          (r.αIso.inv ≫ (CategoryTheory.InjectiveResolution.toRightDerived (J := (InjectiveResolution.of G))
+            ((sheafSections K Ab.{max a u v w}).obj (op U)))) :=
     (congrArg (DerivedCategory.homologyFunctor Ab.{max a u v w} 1).map
         r.comparison).trans
       ((DerivedCategory.homologyFunctor Ab.{max a u v w} 1).map_comp _ _)
   have hm2 : Mono ((DerivedCategory.homologyFunctor Ab.{max a u v w} 1).map
-      (r.αIso.inv ≫ (InjectiveResolution.of G).toRightDerived
-        ((sheafSections K Ab.{max a u v w}).obj (op U)))) := inferInstance
+      (r.αIso.inv ≫ (CategoryTheory.InjectiveResolution.toRightDerived (J := (InjectiveResolution.of G))
+        ((sheafSections K Ab.{max a u v w}).obj (op U))))) := inferInstance
   rw [hcc]
   exact mono_comp_of_mono _ _ hQ hm2
 

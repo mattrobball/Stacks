@@ -67,23 +67,25 @@ subcategory rather than a monomorphism, so that fact is not used.
 * [Stacks Project, Tag 04XH](https://stacks.math.columbia.edu/tag/04XH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Reducedness of an algebraic stack ascends along a smooth 1-morphism. -/
 theorem isReducedStack_of_isSmooth {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hf : AlgebraicStacks.IsSmooth B S hS f) (h𝒴 : IsReducedStack B S hS 𝒴) :
     IsReducedStack B S hS 𝒳 := by
-  refine (exists_scheme_atlas_iff_forall_scheme B S hS (fun T : Scheme.{u} => IsReduced T)
+  refine (exists_scheme_atlas_iff_forall_scheme B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
     𝒳).2 (fun V a ha => ?_)
-  exact (exists_scheme_atlas_iff_forall_scheme B S hS (fun T : Scheme.{u} => IsReduced T) 𝒴).1
+  exact (exists_scheme_atlas_iff_forall_scheme B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) 𝒴).1
     h𝒴 V (a ≫ f) (AlgebraicStacks.isSmooth_comp B S hS a f ha hf)
 
 /-- **Stacks 0H24.** Let `π : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks over `S` making `𝒳` a
@@ -116,21 +118,21 @@ theorem isResidualGerbeAt_inverseImage_of_isGerbeOver
       (pointsMap B S hS 𝒳.val.val (Classical.choose 𝒳.property)
         (Classical.choose 𝒴.property) f.hom.hom x) P) :
     ∃ hQ : IsResidualGerbeAt B S hS 𝒳 x (P.inverseImage f.hom.hom.toFunctor),
-      Nonempty (Bicategory.IsTwoFibreProduct
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
         ({ pt := residualGerbe B S hS 𝒳 x _ hQ
            fst := residualGerbeMap B S hS f hQ.2.choose hP.2.choose (fun _ h => h)
            snd := residualGerbeInclusion B S hS 𝒳 x _ hQ
            iso := Iso.refl _ } :
-          Bicategory.TwoCommSq (residualGerbeInclusion B S hS 𝒴 _ P hP) f)) := by
+          CategoryTheory.Bicategory.TwoCommSq (residualGerbeInclusion B S hS 𝒴 _ P hP) f)) := by
   obtain ⟨hPiso, hPalg, hPred, hPnoeth, z, hz, hzy⟩ := hP
   have hQalg := isAlgebraicStack_inverseImage f P hPalg
-  let Sq : Bicategory.TwoCommSq (fullSubcategoryInclusion 𝒴 P hPalg) f :=
+  let Sq : CategoryTheory.Bicategory.TwoCommSq (fullSubcategoryInclusion 𝒴 P hPalg) f :=
     { pt := fullSubcategoryAlgebraicStack 𝒳 (P.inverseImage f.hom.hom.toFunctor) hQalg
       fst := residualGerbeMap B S hS f hQalg hPalg (fun _ h => h)
       snd := fullSubcategoryInclusion 𝒳 (P.inverseImage f.hom.hom.toFunctor) hQalg
       iso := Iso.refl _ }
-  have hSq : Bicategory.IsTwoFibreProduct Sq :=
-    Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_inverseImageSquare f P hPalg)
+  have hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_inverseImageSquare f P hPalg)
   have hsmooth : AlgebraicStacks.IsSmooth B S hS Sq.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS f (fullSubcategoryInclusion 𝒴 P hPalg) Sq hSq
       (AlgebraicStacks.isSmooth_of_isGerbeOver B S hS f hf)
@@ -141,7 +143,7 @@ theorem isResidualGerbeAt_inverseImage_of_isGerbeOver
       (AlgebraicStacks.isLocallyOfFiniteType_of_isSmooth B S hS Sq.fst hsmooth) hPnoeth
   have hgerbe : AlgebraicStacks.IsGerbeOver B S hS Sq.fst :=
     AlgebraicStacks.isGerbeOver_of_isTwoFibreProduct B S hS Sq.swap
-      (Bicategory.isTwoFibreProduct_swap hSq) hf
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hSq) hf
   have hinj := injective_pointsMap_of_isGerbeOver B S hS Sq.fst hgerbe
   obtain ⟨p, hp₁, hp₂⟩ := exists_point_of_isTwoFibreProduct_algebraicStacks B S hS Sq hSq z x hzy
   exact ⟨⟨inferInstance, hQalg, hred, hnoeth, p,
@@ -150,3 +152,4 @@ theorem isResidualGerbeAt_inverseImage_of_isGerbeOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

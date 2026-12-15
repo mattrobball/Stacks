@@ -92,15 +92,17 @@ as in `AlgebraicGeometry.flat_presheaf_map_of_isAffineOpen`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {U : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
 
 /-! ### The two ring-theoretic inputs -/
 
@@ -117,7 +119,7 @@ Both vertical maps are localizations away from one element — `Γ(X, D(a))` awa
 `Γ(X, D(a) ⊓ D(b))` away from the image of `a` — by
 `AlgebraicGeometry.IsAffineOpen.isLocalization_basicOpen`, so this is
 `CategoryTheory.CommRingCat.isPushout_of_isLocalization`. -/
-theorem isPushout_presheaf_map_basicOpen (hU : IsAffineOpen U) (a b : Γ(X, U))
+theorem isPushout_presheaf_map_basicOpen (hU : AlgebraicGeometry.IsAffineOpen U) (a b : Γ(X, U))
     (ab : Γ(X, X.basicOpen b)) (hab : ab = X.presheaf.map (homOfLE (X.basicOpen_le b)).op a)
     (h1 : X.basicOpen ab ≤ X.basicOpen a) :
     IsPushout (X.presheaf.map (homOfLE (X.basicOpen_le a)).op)
@@ -149,7 +151,7 @@ an affine open of `X` and a finite family `g` of sections over `U` with
 Each factor is a localization away from one element, hence flat, and the product is surjective on
 spectra: a prime of `Γ(X, U)` cannot contain every `g i`, and the image of the spectrum of a
 localization away from `g i` is the basic open of `g i`. -/
-theorem faithfullyFlat_pi_presheaf_map_basicOpen (hU : IsAffineOpen U) {I : Type*} [Finite I]
+theorem faithfullyFlat_pi_presheaf_map_basicOpen (hU : AlgebraicGeometry.IsAffineOpen U) {I : Type*} [Finite I]
     (g : I → Γ(X, U)) (hg : Ideal.span (Set.range g) = ⊤) :
     (RingHom.pi
       (fun i ↦ (X.presheaf.map (homOfLE (X.basicOpen_le (g i))).op).hom)).FaithfullyFlat := by
@@ -199,7 +201,7 @@ Around each point of `U` a member of `S` contains a basic open of `U`, by
 cuts the family down to a finite one — which is where quasi-compactness of an affine scheme
 enters. -/
 theorem Scheme.exists_spanning_basicOpen_family (U : X.affineOpens)
-    (S : Sieve U) (hS : S ∈ X.affineOpensTopology U) :
+    (S : Sieve U) (hS : S ∈ (affineOpensTopology X U)) :
     ∃ (I : Type u) (_ : Finite I) (g : I → Γ(X, U)),
       Ideal.span (Set.range g) = ⊤ ∧
         ∀ i, S.arrows (homOfLE (X.affineBasicOpen_le (g i))) := by
@@ -237,9 +239,9 @@ generating the unit ideal.** This is
 `X.basicOpen (g i) ⟶ U`, whose double overlaps are the basic opens of the restricted sections;
 the two inputs are `AlgebraicGeometry.faithfullyFlat_pi_presheaf_map_basicOpen` and
 `AlgebraicGeometry.isPushout_presheaf_map_basicOpen`. -/
-theorem Scheme.isSheafFor_ofArrows_affineBasicOpen (X : Scheme.{u})
+theorem Scheme.isSheafFor_ofArrows_affineBasicOpen (X : AlgebraicGeometry.Scheme.{u})
     (M : _root_.PresheafOfModules.{u}
-      ((X.affineOpensToOpens.op ⋙ X.presheaf) ⋙ forget₂ CommRingCat RingCat))
+      (((affineOpensToOpens X).op ⋙ X.presheaf) ⋙ forget₂ CommRingCat RingCat))
     (hM : ∀ {A B : (X.affineOpens)ᵒᵖ} (k : A ⟶ B),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange M k))
     (U : X.affineOpens) {I : Type*} [Finite I] (g : I → Γ(X, U))
@@ -253,7 +255,7 @@ theorem Scheme.isSheafFor_ofArrows_affineBasicOpen (X : Scheme.{u})
         X.affineBasicOpen (g i) :=
     fun i j ↦ X.basicOpen_restrict (homOfLE (X.basicOpen_le (g j))) (g i)
   refine Stacks.PresheafOfModules.isSheafFor_of_cartesian
-    (X.affineOpensToOpens.op ⋙ X.presheaf) M
+    ((affineOpensToOpens X).op ⋙ X.presheaf) M
     (fun i ↦ X.affineBasicOpen (g i)) (fun i ↦ homOfLE (X.affineBasicOpen_le (g i)))
     (fun i j ↦ X.affineBasicOpen (U := X.affineBasicOpen (g j))
       (X.presheaf.map (homOfLE (X.basicOpen_le (g j))).op (g i)))
@@ -280,17 +282,17 @@ along an inclusion of affine opens is again one, which is what
 [Stacks, Tag 0GZX] (not registered here: this is not the whole statement of the tag): the
 sheaf-property half of the implication (1) implies (2), Zariski case
 -/
-theorem Scheme.isSheaf_affineOpensTopology_of_cartesian (X : Scheme.{u})
+theorem Scheme.isSheaf_affineOpensTopology_of_cartesian (X : AlgebraicGeometry.Scheme.{u})
     (M : _root_.PresheafOfModules.{u}
-      ((X.affineOpensToOpens.op ⋙ X.presheaf) ⋙ forget₂ CommRingCat RingCat))
+      (((affineOpensToOpens X).op ⋙ X.presheaf) ⋙ forget₂ CommRingCat RingCat))
     (hM : ∀ {A B : (X.affineOpens)ᵒᵖ} (k : A ⟶ B),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange M k)) :
-    Presheaf.IsSheaf X.affineOpensTopology M.presheaf := by
-  apply (Presheaf.isSheaf_iff_isSheaf_comp X.affineOpensTopology M.presheaf
+    Presheaf.IsSheaf (affineOpensTopology X) M.presheaf := by
+  apply (Presheaf.isSheaf_iff_isSheaf_comp (affineOpensTopology X) M.presheaf
     (CategoryTheory.forget AddCommGrpCat.{u})).mpr
   rw [isSheaf_iff_isSheaf_of_type]
   intro U S hS
-  obtain ⟨I, hI, g, hspan, hin⟩ := X.exists_spanning_basicOpen_family U S hS
+  obtain ⟨I, hI, g, hspan, hin⟩ := (exists_spanning_basicOpen_family (X := X) U S hS)
   refine Presieve.isSheafFor_subsieve _
     (S := Sieve.generate (Presieve.ofArrows (fun i ↦ X.affineBasicOpen (g i))
       (fun i ↦ homOfLE (X.affineBasicOpen_le (g i))))) ?_ ?_
@@ -303,7 +305,7 @@ theorem Scheme.isSheaf_affineOpensTopology_of_cartesian (X : Scheme.{u})
       rw [show Set.range g' = φ '' Set.range g from Set.range_comp φ g, ← Ideal.map_span, hspan,
         Ideal.map_top]
     have hbo : ∀ i, X.basicOpen (g' i) = (V' : X.Opens) ⊓ X.basicOpen (g i) := fun i ↦
-      Scheme.basicOpen_res _ _ _
+      AlgebraicGeometry.Scheme.basicOpen_res _ _ _
     have heq : (Sieve.generate (Presieve.ofArrows (fun i ↦ X.affineBasicOpen (g i))
           (fun i ↦ homOfLE (X.affineBasicOpen_le (g i))))).pullback k =
         Sieve.generate (Presieve.ofArrows (fun i ↦ X.affineBasicOpen (g' i))
@@ -313,15 +315,16 @@ theorem Scheme.isSheaf_affineOpensTopology_of_cartesian (X : Scheme.{u})
           (fun i ↦ homOfLE (X.affineBasicOpen_le (g i))))).pullback k).arrows j =
           (Sieve.generate (Presieve.ofArrows (fun i ↦ X.affineBasicOpen (g i))
           (fun i ↦ homOfLE (X.affineBasicOpen_le (g i))))).arrows (j ≫ k) from rfl,
-        X.mem_generate_ofArrows_affineOpens_iff, X.mem_generate_ofArrows_affineOpens_iff]
+        (mem_generate_ofArrows_affineOpens_iff (X := X)), (mem_generate_ofArrows_affineOpens_iff (X := X))]
       refine exists_congr fun i ↦ ?_
       change (W : X.Opens) ≤ X.basicOpen (g i) ↔ (W : X.Opens) ≤ X.basicOpen (g' i)
       rw [hbo i]
       exact ⟨fun hw ↦ le_inf (leOfHom j) hw, fun hw ↦ hw.trans inf_le_right⟩
     rw [heq]
     exact (Presieve.isSheafFor_iff_generate _).mp
-      (X.isSheafFor_ofArrows_affineBasicOpen M hM V' g' hspan')
+      ((isSheafFor_ofArrows_affineBasicOpen X M hM V' g' hspan'))
 
 end AlgebraicGeometry
 
 end
+end Stacks

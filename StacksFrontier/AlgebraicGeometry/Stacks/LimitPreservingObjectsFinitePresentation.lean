@@ -50,15 +50,17 @@ on objects. Then `f` is locally of finite presentation.
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] uliftCategory
 
@@ -73,13 +75,13 @@ private theorem isStronglyCartesian_comp_of_isHomLift_id
 /-- If `f` and `g` are 2-isomorphic 1-morphisms of categories fibred in groupoids and `f` is limit
 preserving on objects, so is `g`. -/
 theorem isLimitPreservingOnObjects_of_iso
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {f g : 𝒳 ⟶ 𝒴} (e : f ≅ g)
     (hf : IsLimitPreservingOnObjects.{u, v, w} B S hS 𝒳 𝒴 f) :
     IsLimitPreservingOnObjects.{u, v, w} B S hS 𝒳 𝒴 g := by
   intro I _ _ D c hc i y x γ hγ
   let inc := BigAffineFppf.inclusion B S hS
-  let α := CatFiberedInGroupoids.underlyingIso e
+  let α := CategoryTheory.CatFiberedInGroupoids.underlyingIso e
   have hα : 𝒴.val.p.IsHomLift (𝟙 (inc.obj c.pt)) (α.hom.app x.val) :=
     e.hom.hom.isHomLift x.property
   have hαγ := isStronglyCartesian_comp_of_isHomLift_id hα hγ
@@ -97,7 +99,7 @@ theorem isLimitPreservingOnObjects_of_iso
 /-- Limit preservation on objects at index categories in a large universe implies the condition at
 index categories in the universe `u` of the schemes. -/
 theorem isLimitPreservingOnObjects_reindex
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsLimitPreservingOnObjects.{u, max u v w, max u w} B S hS 𝒳 𝒴 f) :
     IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒳 𝒴 f := by
   intro I _ _ D c hc i y x γ hγ
@@ -116,22 +118,22 @@ theorem isLimitPreservingOnObjects_reindex
 2-commutative square over the cospan `(g, f)` — the base change of `f` along `g : 𝒵 ⟶ 𝒴`, seen as
 a 1-morphism to `𝒵` — is limit preserving on objects. -/
 theorem isLimitPreservingOnObjects_twoFibreProductSquareFst
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
     (hf : IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒳 𝒴 f) :
     IsLimitPreservingOnObjects.{u, u, u} B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt 𝒵
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst := by
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f
-  let Q' := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt 𝒵
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst := by
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f
+  let Q' := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g
   let r : Q'.pt.val ⥤ᵇ Q.pt.val :=
-    { toFunctor := TwoFibreProductOver.swap _ _ _ _ _
+    { toFunctor := CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _
       w := rfl }
   have hp : IsLimitPreservingOnObjects.{u, u, u} B S hS Q'.pt 𝒵 Q'.snd :=
     isLimitPreservingOnObjects_baseChange B S hS 𝒳 𝒴 𝒵 f g hf
   intro I _ _ D c hc i y x γ hγ
   let x' : Q'.pt.val.p.Fiber c.pt.obj :=
-    ⟨TwoFibreProductOver.swap _ _ _ _ _ |>.obj x.val, x.property⟩
+    ⟨CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _ |>.obj x.val, x.property⟩
   obtain ⟨j, a, z, zU, δ, β, γ', hδ, hβ, hβiso, hγ', hcomm⟩ := hp I D c hc i y x' γ hγ
   have hδ' : Q.pt.val.p.IsStronglyCartesian
       ((BigAffineFppf.inclusion B S hS).map (c.π.app j)) (r.toFunctor.map δ) := by
@@ -151,14 +153,15 @@ theorem isLimitPreservingOnObjects_twoFibreProductSquareFst
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A smooth 1-morphism of categories fibred in groupoids is limit preserving on objects. -/
 theorem isLimitPreservingOnObjects_of_isRelativelySmooth
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRelativelySmooth B S hS f) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒳 𝒴 f :=
   (isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation B S hS 𝒳 𝒴 f hf.1).mpr
@@ -213,7 +216,7 @@ elements named by objects of the fibres as `a` itself. -/
 theorem presheafFiberElement_associatedMap (a : F ⟶ G)
     {U : BigFppfOver B S hS} (x : (fibredCategory B S hS F).val.p.Fiber U) :
     presheafFiberElement B S hS G
-        ((Functor.fiberFunctorOfCompEq (associatedMap B S hS a).val.hom.w U).obj x) =
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq (associatedMap B S hS a).val.hom.w U).obj x) =
       a.app (Opposite.op U) (presheafFiberElement B S hS F x) := by
   apply presheafFiberElement_eq_of_heq
   rcases x with ⟨⟨U', x⟩, hx⟩
@@ -264,7 +267,7 @@ theorem isLocallyOfFinitePresentation_of_associatedMap
   let q := (associatedMap B S hS a).val
   let xF : X.val.p.Fiber c.pt := ⟨⟨c.pt, Discrete.mk x⟩, rfl⟩
   let yG : Y.val.p.Fiber (D.obj i.unop) := ⟨⟨D.obj i.unop, Discrete.mk yi⟩, rfl⟩
-  let qx : Y.val.p.Fiber c.pt := (Functor.fiberFunctorOfCompEq q.hom.w c.pt).obj xF
+  let qx : Y.val.p.Fiber c.pt := (CategoryTheory.Functor.fiberFunctorOfCompEq q.hom.w c.pt).obj xF
   have hqx : G.map (c.π.app i.unop).op (presheafFiberElement B S hS G yG) =
       presheafFiberElement B S hS G qx := by
     rw [presheafFiberElement_associatedMap]
@@ -285,7 +288,7 @@ theorem isLocallyOfFinitePresentation_of_associatedMap
     exact hδ'.trans hβ''.symm
   · rw [← CategoryTheory.comp_apply, ι_colimMap, CategoryTheory.comp_apply]
     have hγ'' := presheafFiberElement_map B S hS G (D.map b)
-      ((Functor.fiberFunctorOfCompEq q.hom.w (D.obj j)).obj xj) yG γ' hγ'.toIsHomLift
+      ((CategoryTheory.Functor.fiberFunctorOfCompEq q.hom.w (D.obj j)).obj xj) yG γ' hγ'.toIsHomLift
     rw [presheafFiberElement_associatedMap] at hγ''
     change colimit.ι (D.op ⋙ G) (Opposite.op j)
       (a.app (Opposite.op (D.obj j)) (presheafFiberElement B S hS F xj)) = _
@@ -303,11 +306,11 @@ theorem AlgebraicStacks.isLocallyOfFinitePresentation_of_isLimitPreservingOnObje
       B S hS 𝒳.val 𝒴.val f.hom) :
     Stack.AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f := by
   intro U V hU hV a b h η ha hb hcomparison
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom
   let hQ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom
-  let k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a b h η) Q :=
-    CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom _
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom
+  let k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a b h η) Q :=
+    CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom _
   have hk := isLimitPreservingOnObjects_of_isRelativelySmooth B S hS k.hom
     (hcomparison Q hQ k)
   have hp := BigFppfOver.isLimitPreservingOnObjects_twoFibreProductSquareFst B S hS f.hom b hf
@@ -318,3 +321,4 @@ theorem AlgebraicStacks.isLocallyOfFinitePresentation_of_isLimitPreservingOnObje
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

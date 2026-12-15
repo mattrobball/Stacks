@@ -35,7 +35,7 @@ universe v u
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
 
@@ -197,7 +197,7 @@ private noncomputable def affineEtaleBaseChangeObject (B : AlgebraicGeometry.Big
   let g := B.inclusion.map Y.obj.obj.hom
   let P := pullback g f
   have hP : B.Contains P := by
-    apply Scheme.size_pullback_lt
+    apply AlgebraicGeometry.Scheme.size_pullback_lt
     · change B.Contains
         ((AlgebraicGeometry.SmallAffineEtale.toScheme B S hS).obj Y)
       exact (Y.obj.obj.left).property
@@ -318,7 +318,7 @@ attribute [local instance] limitOpensDiagramι_isOpenImmersion limitOpensDiagram
 private noncomputable def isLimitLimitOpensCone {J : Type v} [Category.{v, v} J]
     {E : J ⥤ Scheme.{u}} {d : Cone E} (hd : IsLimit d) [IsCofiltered J]
     (i : J) (U : (E.obj i).Opens) : IsLimit (limitOpensCone d i U) := by
-  let : IsConnected (Over i) := CategoryTheory.isConnected_of_hasTerminal _
+  let : CategoryTheory.IsConnected (Over i) := CategoryTheory.isConnected_of_hasTerminal _
   let : IsCofiltered (Over i) := inferInstance
   let : IsOpenImmersion ((d.π.app i ⁻¹ᵁ U).ι) := inferInstance
   let dOpen := limitOpensCone d i U

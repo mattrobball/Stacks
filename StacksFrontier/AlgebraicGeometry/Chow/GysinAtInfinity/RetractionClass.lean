@@ -180,7 +180,7 @@ theorem modificationInclusionAtInfinity_comp_structure :
 /-- The graph `W_∞ ⟶ W_∞ ×_X W` of the inclusion of the fibre at infinity. -/
 abbrev infinityGraph :
     modificationFibreAtInfinity f b ⟶
-      pullback (modificationProjectionAtInfinity f b) (modificationProjection f b) :=
+      Limits.pullback (modificationProjectionAtInfinity f b) (modificationProjection f b) :=
   pullback.lift (𝟙 _) (modificationInclusionAtInfinity f b) (by simp)
 
 /-- If `b` is proper, the graph `W_∞ ⟶ W_∞ ×_X W` is proper. -/
@@ -204,7 +204,7 @@ variable {T : Scheme.{u}} (t : T ⟶ W)
 
 /-- The graph `T ⟶ W ×_X T` of a test morphism `t : T ⟶ W`, a section of the projection. -/
 abbrev testSection :
-    T ⟶ pullback (modificationProjection f b) (t ≫ modificationProjection f b) :=
+    T ⟶ Limits.pullback (modificationProjection f b) (t ≫ modificationProjection f b) :=
   pullback.lift t (𝟙 T) (by simp)
 
 /-- If `b` is proper, the graph `T ⟶ W ×_X T` of a test morphism is proper. -/
@@ -218,8 +218,8 @@ instance isProper_testSection [IsProper b] : IsProper (testSection f b t) := by
 
 /-- The graph `W_∞ ×_W T ⟶ W_∞ ×_X T` over a test morphism `t : T ⟶ W`. -/
 abbrev testGraph :
-    pullback (modificationInclusionAtInfinity f b) t ⟶
-      pullback (modificationProjectionAtInfinity f b) (t ≫ modificationProjection f b) :=
+    Limits.pullback (modificationInclusionAtInfinity f b) t ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) (t ≫ modificationProjection f b) :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _) (by
     rw [modificationProjectionAtInfinity, ← Category.assoc, pullback.condition, Category.assoc])
 
@@ -243,8 +243,8 @@ instance isProper_testGraph [IsProper b] : IsProper (testGraph f b t) := by
 
 /-- The base change of the graph `T ⟶ W ×_X T` to the fibres at infinity. -/
 abbrev testSectionInfinity :
-    pullback (modificationInclusionAtInfinity f b) t ⟶
-      pullback (modificationInclusionAtInfinity f b)
+    Limits.pullback (modificationInclusionAtInfinity f b) t ⟶
+      Limits.pullback (modificationInclusionAtInfinity f b)
         (pullback.fst (modificationProjection f b) (t ≫ modificationProjection f b)) :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ testSection f b t) (by
     rw [Category.assoc, pullback.lift_fst, pullback.condition])
@@ -281,7 +281,7 @@ theorem testSectionInfinity_comp_iso :
     rw [Category.assoc, pullback.lift_snd, Category.comp_id]
 
 /-- The identification `T ≅ W ×_W T`. -/
-abbrev testIdentitySection : T ⟶ pullback (𝟙 W) t :=
+abbrev testIdentitySection : T ⟶ Limits.pullback (𝟙 W) t :=
   pullback.lift t (𝟙 T) (by simp)
 
 /-- The morphism `T ⟶ W ×_W T` is an isomorphism. -/
@@ -294,8 +294,8 @@ instance isIso_testIdentitySection : IsIso (testIdentitySection t) :=
 
 /-- The base change `W_∞ ×_W T ⟶ (W_∞ ×_X W) ×_W T` of the graph of `i_∞`. -/
 abbrev testGraphOver :
-    pullback (modificationInclusionAtInfinity f b) t ⟶
-      pullback (pullback.snd (modificationProjectionAtInfinity f b) (modificationProjection f b))
+    Limits.pullback (modificationInclusionAtInfinity f b) t ⟶
+      Limits.pullback (pullback.snd (modificationProjectionAtInfinity f b) (modificationProjection f b))
         t :=
   pullback.lift (pullback.fst _ _ ≫ infinityGraph f b) (pullback.snd _ _) (by
     rw [Category.assoc, infinityGraph_comp_snd, pullback.condition])

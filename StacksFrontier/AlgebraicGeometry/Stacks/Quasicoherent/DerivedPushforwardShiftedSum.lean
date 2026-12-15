@@ -68,9 +68,10 @@ the first, so the module structures on the sections are only found in the second
 * [Stacks Project, Tag 0771](https://stacks.math.columbia.edu/tag/0771)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u w
 
@@ -179,7 +180,7 @@ theorem isZero_rightDerived_evaluation_fppfModulesHigherDirectImage_unit
     (hqc : IsQuasiCompactMorphism B S hS f) (hqs : AlgebraicStacks.IsQuasiSeparated B S hS f)
     (V : 𝒴.val.val.obj) (hV : IsAffineOver B S hS (𝒴.val.val.p.obj V)) (p : ℕ) (hp : 0 < p)
     (m : ℕ) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       (FibredSite.ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids .fppf)
         (op V)).rightDerived p).obj
           ((fppfModulesHigherDirectImage B S hS f m).obj (SheafOfModules.unit _))) :=
@@ -263,3 +264,4 @@ end Pushforward
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

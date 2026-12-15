@@ -40,11 +40,13 @@ the case `R := X.ringSheaf`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -77,3 +79,4 @@ abbrev Homotopic {M N : DifferentialGradedModule.{t, a, m} A} (f g : M ⟶ N) : 
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

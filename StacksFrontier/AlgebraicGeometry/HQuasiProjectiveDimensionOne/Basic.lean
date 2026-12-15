@@ -92,12 +92,12 @@ theorem isHQuasiProjective_of_isAmple {X S : Scheme.{u}} (f : X ⟶ S) (L : X.Mo
   obtain ⟨d₀, -, hd⟩ :=
     Stacks.StalkwiseGeneration.exists_immersion_projectiveSpaceOver_of_isAmple f L hL
   obtain ⟨n, i, hi, hif, -⟩ := hd d₀ le_rfl
-  have hif' : i ≫ (projectiveSpaceOver n S ↘ S) = f := by
+  have hif' : i ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) = f := by
     rwa [Stacks.HProjective.over_projectiveSpaceOver]
-  have hic : QuasiCompact (i ≫ (projectiveSpaceOver n S ↘ S)) := by
+  have hic : QuasiCompact (i ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)) := by
     rw [hif']; infer_instance
   exact ⟨n, i, hi, Stacks.QuasiProjectiveCompactification.quasiCompact_of_comp_isSeparated i
-    (projectiveSpaceOver n S ↘ S) inferInstance hic, hif⟩
+    (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) inferInstance hic, hif⟩
 
 /-! ### Schemes of finite type over a field -/
 
@@ -203,8 +203,8 @@ H-projective over `k`. -/
 theorem isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one
     {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
-    IsProjectiveMorphism f :=
-  (isProjectiveMorphism_iff_isHQuasiProjective_and_isProper (f := f)).mpr
+    AlgebraicGeometry.IsProjectiveMorphism f :=
+  (AlgebraicGeometry.isProjectiveMorphism_iff_isHQuasiProjective_and_isProper (f := f)).mpr
     ⟨isHQuasiProjective_of_dimension_le_one f hdim, inferInstance⟩
 
 end Stacks.HQuasiProjectiveDimensionOne

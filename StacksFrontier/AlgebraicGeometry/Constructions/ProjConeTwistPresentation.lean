@@ -102,32 +102,32 @@ omit [GradedRing 𝒜] in
 /-- A homogeneous element of degree `d` lies in degree `e` of the grading shifted by `t`, as
 soon as `d = e + t`. -/
 theorem mem_twistGrading_of_mem {t e : ℤ} {d : ℕ} (h : (d : ℤ) = e + t) {a : A}
-    (ha : a ∈ 𝒜 d) : a ∈ twistGrading (S := A) 𝒜 t e := by
+    (ha : a ∈ 𝒜 d) : a ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t e := by
   have h0 : (0 : ℤ) ≤ e + t := h ▸ Int.natCast_nonneg d
   have hd : (e + t).toNat = d := by omega
-  simpa [integerGrading, h0, hd] using ha
+  simpa [ProjectiveSpectrum.Proj.integerGrading, h0, hd] using ha
 
 omit [GradedRing 𝒜] in
 /-- Degree `e` of the grading shifted by `t` is the homogeneous part of degree `e + t`. -/
 theorem mem_of_mem_twistGrading {t e : ℤ} (h : 0 ≤ e + t) {a : A}
-    (ha : a ∈ twistGrading (S := A) 𝒜 t e) : a ∈ 𝒜 (e + t).toNat := by
-  simpa [integerGrading, h] using ha
+    (ha : a ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t e) : a ∈ 𝒜 (e + t).toNat := by
+  simpa [ProjectiveSpectrum.Proj.integerGrading, h] using ha
 
 omit [GradedRing 𝒜] in
 /-- The pieces of a shifted grading vanish below the shift. -/
 theorem eq_zero_of_mem_twistGrading {t e : ℤ} (h : e + t < 0) {a : A}
-    (ha : a ∈ twistGrading (S := A) 𝒜 t e) : a = 0 := by
-  simpa [integerGrading, not_le.mpr h] using ha
+    (ha : a ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t e) : a = 0 := by
+  simpa [ProjectiveSpectrum.Proj.integerGrading, not_le.mpr h] using ha
 
 /-! ### Multiplication of local fractions -/
 
 /-- The product of a local fraction of degree `i` and one of degree `j` is a local fraction of
 degree `i + j`. -/
 theorem mul_mem_moduleSections (i j : ℤ) (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a b : ∀ x : U, ModuleFiber (M := A) 𝒜 x.val)
-    (ha : a ∈ moduleSections 𝒜 (twistGrading (S := A) 𝒜 i) U)
-    (hb : b ∈ moduleSections 𝒜 (twistGrading (S := A) 𝒜 j) U) :
-    (fun x => a x * b x) ∈ moduleSections 𝒜 (twistGrading (S := A) 𝒜 (i + j)) U := by
+    (a b : ∀ x : U, ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 x.val)
+    (ha : a ∈ ProjectiveSpectrum.Proj.moduleSections 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 i) U)
+    (hb : b ∈ ProjectiveSpectrum.Proj.moduleSections 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 j) U) :
+    (fun x => a x * b x) ∈ ProjectiveSpectrum.Proj.moduleSections 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 (i + j)) U := by
   intro x
   obtain ⟨V, hxV, iV, n, m, s, hm, hs, hns, hav⟩ := ha x
   obtain ⟨W, hxW, iW, k, m', s', hm', hs', hns', hbw⟩ := hb x
@@ -151,26 +151,26 @@ theorem mul_mem_moduleSections (i j : ℤ) (U : Opens (ProjectiveSpectrum.top �
 
 /-- Two local sections of a twist agree as soon as they agree in every fibre. -/
 theorem twistSection_ext {n : ℤ} {U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ}
-    {a b : (twistingSheaf 𝒜 n).val.obj U} (h : ∀ x, a.val x = b.val x) : a = b :=
+    {a b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj U} (h : ∀ x, a.val x = b.val x) : a = b :=
   Subtype.ext (funext h)
 
 /-- The product of a local section of `𝒪(i)` and one of `𝒪(j)`, as a local section of
 `𝒪(i + j)`: the product of their values in every fibre. -/
 def twistMulSection (i j : ℤ) (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ)
-    (a : (twistingSheaf 𝒜 i).val.obj U) (b : (twistingSheaf 𝒜 j).val.obj U) :
-    (twistingSheaf 𝒜 (i + j)).val.obj U :=
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj U) (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj U) :
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (i + j)).val.obj U :=
   ⟨fun x => a.val x * b.val x,
       mul_mem_moduleSections 𝒜 i j U.unop a.val b.val a.property b.property⟩
 
 /-- The value of `twistMulSection` at a point is the product of the two values. -/
 @[simp] theorem twistMulSection_val (i j : ℤ) (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ)
-    (a : (twistingSheaf 𝒜 i).val.obj U) (b : (twistingSheaf 𝒜 j).val.obj U) (x : U.unop) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj U) (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj U) (x : U.unop) :
     (twistMulSection 𝒜 i j U a b).val x = a.val x * b.val x := rfl
 
 /-- Multiplication of twists `𝒪(i) × 𝒪(j) → 𝒪(i + j)`, as a bilinear map of sheaves of modules. -/
 def twistMul (i j : ℤ) :
-    SheafOfModules.BilinearMap (twistingSheaf 𝒜 i) (twistingSheaf 𝒜 j)
-      (twistingSheaf 𝒜 (i + j)) where
+    SheafOfModules.BilinearMap (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j)
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (i + j)) where
   app U :=
     AddMonoidHom.mk'
       (fun a => AddMonoidHom.mk' (twistMulSection 𝒜 i j U a)
@@ -193,14 +193,14 @@ def twistMul (i j : ℤ) :
 
 /-- The constant section `1` of the untwisted sheaf is a local fraction of degree zero. -/
 theorem one_mem_moduleSections (U : Opens (ProjectiveSpectrum.top 𝒜)) :
-    (fun _ : U => (1 : ModuleFiber (M := A) 𝒜 _)) ∈
-      moduleSections 𝒜 (twistGrading (S := A) 𝒜 0) U := fun x =>
+    (fun _ : U => (1 : ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 _)) ∈
+      ProjectiveSpectrum.Proj.moduleSections 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 0) U := fun x =>
   ⟨U, x.property, 𝟙 _, 0, 1, 1, mem_twistGrading_of_mem 𝒜 (by simp) (SetLike.one_mem_graded 𝒜),
     SetLike.one_mem_graded 𝒜, fun y => y.val.isPrime.one_notMem,
     fun _ => OreLocalization.one_def⟩
 
 /-- The unit section of the untwisted sheaf. -/
-def twistOne : (twistingSheaf 𝒜 0).sections :=
+def twistOne : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0).sections :=
   PresheafOfModules.sectionsMk (fun U => ⟨_, one_mem_moduleSections 𝒜 U.unop⟩)
     fun {_ _} _ => rfl
 
@@ -211,15 +211,15 @@ def twistOne : (twistingSheaf 𝒜 0).sections :=
 /-- Local sections of two twists of equal index are heterogeneously equal once their values
 agree. -/
 theorem twist_heq {d e : ℤ} (h : d = e) {U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ}
-    {a : (twistingSheaf 𝒜 d).val.obj U} {b : (twistingSheaf 𝒜 e).val.obj U}
+    {a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.obj U} {b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 e).val.obj U}
     (hab : ∀ x, a.val x = b.val x) : HEq a b := by
   subst h
   exact heq_of_eq (twistSection_ext 𝒜 hab)
 /-- The product of local sections of the twists is associative, as a heterogeneous equality between
 the pieces of degree `(i + j) + k` and `i + (j + k)`. -/
 theorem twistMul_heq_assoc (i j k : ℤ) (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ)
-    (x : (twistingSheaf 𝒜 i).val.obj U) (y : (twistingSheaf 𝒜 j).val.obj U)
-    (z : (twistingSheaf 𝒜 k).val.obj U) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj U) (y : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj U)
+    (z : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k).val.obj U) :
     HEq ((twistMul 𝒜 (i + j) k).app U ((twistMul 𝒜 i j).app U x y) z)
       ((twistMul 𝒜 i (j + k)).app U x ((twistMul 𝒜 j k).app U y z)) := by
   refine twist_heq 𝒜 (add_assoc i j k) fun p => ?_
@@ -228,25 +228,25 @@ theorem twistMul_heq_assoc (i j k : ℤ) (U : (Opens (ProjectiveSpectrum.top �
 
 /-- The unit section is a left identity for the product of twists. -/
 theorem twistMul_heq_one_mul (i : ℤ) (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ)
-    (x : (twistingSheaf 𝒜 i).val.obj U) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj U) :
     HEq ((twistMul 𝒜 0 i).app U ((twistOne 𝒜).eval U) x) x := by
   refine twist_heq 𝒜 (zero_add i) fun p => ?_
-  change (1 : ModuleFiber (M := A) 𝒜 _) * x.val p = x.val p
+  change (1 : ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 _) * x.val p = x.val p
   exact one_mul _
 
 /-- The unit section is a right identity for the product of twists. -/
 theorem twistMul_heq_mul_one (i : ℤ) (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ)
-    (x : (twistingSheaf 𝒜 i).val.obj U) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj U) :
     HEq ((twistMul 𝒜 i 0).app U x ((twistOne 𝒜).eval U)) x := by
   refine twist_heq 𝒜 (add_zero i) fun p => ?_
-  change x.val p * (1 : ModuleFiber (M := A) 𝒜 _) = x.val p
+  change x.val p * (1 : ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 _) = x.val p
   exact mul_one _
 
 /-- The graded algebra `⨁_{m ∈ ℤ} 𝒪_P(m)` of all integral twists on `P = Proj A`. -/
 @[stacks 0EKG "the graded algebra of all integral twists"]
 def integerTwistAlgebra :
     SheafOfModules.GradedAlgebra (AlgebraicGeometry.Proj 𝒜).ringCatSheaf where
-  piece n := twistingSheaf 𝒜 n
+  piece n := ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n
   mul := twistMul 𝒜
   one := twistOne 𝒜
   mul_assoc i j k U x y z := twistMul_heq_assoc 𝒜 i j k U x y z
@@ -273,12 +273,12 @@ def zeroBilinear {X : Scheme.{u}} (M N P : X.Modules) : SheafOfModules.BilinearM
 /-- The `n`-th homogeneous piece of the algebra of nonnegative twists: the `n`-th twisting sheaf
 for `n ≥ 0`, and the zero sheaf for `n < 0`. -/
 def nonnegTwistingSheaf : ℤ → (AlgebraicGeometry.Proj 𝒜).Modules
-  | (m : ℕ) => twistingSheaf 𝒜 (m : ℤ)
+  | (m : ℕ) => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)
   | .negSucc _ => 0
 
 /-- In a nonnegative degree `m` the piece of the algebra of nonnegative twists is `𝒪(m)`. -/
 @[simp] theorem nonnegTwistingSheaf_natCast (m : ℕ) :
-    nonnegTwistingSheaf 𝒜 (m : ℤ) = twistingSheaf 𝒜 (m : ℤ) := rfl
+    nonnegTwistingSheaf 𝒜 (m : ℤ) = ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ) := rfl
 
 /-- In negative degrees the pieces of the algebra of nonnegative twists vanish. -/
 @[stacks 0EKG "the homogeneous pieces in negative degrees"]
@@ -373,7 +373,7 @@ def nonnegTwistAlgebra :
       exact heq_of_eq (eq_zero_of_isZero (isZero_nonnegTwistingSheaf 𝒜 hi) x).symm
     obtain ⟨m, rfl⟩ : ∃ m : ℕ, i = (m : ℤ) := ⟨i.toNat, by omega⟩
     refine twist_heq 𝒜 (zero_add (m : ℤ)) fun s => ?_
-    change (1 : ModuleFiber (M := A) 𝒜 _) * x.val s = x.val s
+    change (1 : ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 _) * x.val s = x.val s
     exact one_mul _
   mul_one i U x := by
     rcases lt_or_ge i 0 with hi | hi
@@ -382,12 +382,12 @@ def nonnegTwistAlgebra :
       exact heq_of_eq (eq_zero_of_isZero (isZero_nonnegTwistingSheaf 𝒜 hi) x).symm
     obtain ⟨m, rfl⟩ : ∃ m : ℕ, i = (m : ℤ) := ⟨i.toNat, by omega⟩
     refine twist_heq 𝒜 (add_zero (m : ℤ)) fun s => ?_
-    change x.val s * (1 : ModuleFiber (M := A) 𝒜 _) = x.val s
+    change x.val s * (1 : ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 _) = x.val s
     exact mul_one _
 
 /-- The `n`-th piece of the algebra of all integral twists is `𝒪(n)`. -/
 @[simp] theorem integerTwistAlgebra_piece (n : ℤ) :
-    (integerTwistAlgebra 𝒜).piece n = twistingSheaf 𝒜 n := rfl
+    (integerTwistAlgebra 𝒜).piece n = ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n := rfl
 
 /-- The multiplication of the algebra of all integral twists is `twistMul`. -/
 @[simp] theorem integerTwistAlgebra_mul (i j : ℤ) :
@@ -406,14 +406,14 @@ def nonnegTwistAlgebra :
 /-- In nonnegative degrees the piece of the algebra of nonnegative twists is the twisting sheaf. -/
 @[stacks 0EKG "the homogeneous pieces in nonnegative degrees"]
 def nonnegPieceIso {n : ℤ} (hn : 0 ≤ n) :
-    (nonnegTwistAlgebra 𝒜).piece n ≅ twistingSheaf 𝒜 n :=
+    (nonnegTwistAlgebra 𝒜).piece n ≅ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n :=
   eqToIso (by
     obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = (m : ℤ) := ⟨n.toNat, by omega⟩
     rfl)
 
 /-- The degreewise comparison morphism: the identity in nonnegative degrees, and the zero
 morphism out of the zero sheaf in negative degrees. -/
-def nonnegToIntegerApp : ∀ n : ℤ, nonnegTwistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n
+def nonnegToIntegerApp : ∀ n : ℤ, nonnegTwistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n
   | (_ : ℕ) => CategoryStruct.id _
   | .negSucc k =>
     (isZero_nonnegTwistingSheaf 𝒜 (Int.negSucc_lt_zero k)).to_ _
@@ -554,7 +554,7 @@ fraction of degree zero. -/
 theorem val_mem_moduleSections (U : Opens (ProjectiveSpectrum.top 𝒜))
     (r : (ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj.obj (op U)) :
     (fun x : U => HomogeneousLocalization.val (r.val x)) ∈
-      moduleSections 𝒜 (twistGrading (S := A) 𝒜 0) U := by
+      ProjectiveSpectrum.Proj.moduleSections 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 0) U := by
   intro x
   obtain ⟨V, hxV, iV, n, ⟨num, hnum⟩, ⟨den, hden⟩, hnin, hr⟩ := r.property x
   exact ⟨V, hxV, iV, n, num, den, mem_twistGrading_of_mem 𝒜 (by simp) hnum, hden, hnin,
@@ -566,7 +566,7 @@ untwisted sheaf. -/
 @[stacks 0EKG "the comparison of the degree-zero piece with the structure sheaf"]
 def structureSheafToTwistZero (U : Opens (ProjectiveSpectrum.top 𝒜))
     (r : (ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj.obj (op U)) :
-    (twistingSheaf 𝒜 0).val.obj (op U) :=
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0).val.obj (op U) :=
   ⟨fun x => HomogeneousLocalization.val (r.val x), val_mem_moduleSections 𝒜 U r⟩
 
 /-- The value of `structureSheafToTwistZero 𝒜 U r` at a point is the value of `r` there, read in
@@ -597,7 +597,7 @@ theorem structureSheafToTwistZero_restrict {U V : Opens (ProjectiveSpectrum.top 
     (r : (ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj.obj (op U)) :
     structureSheafToTwistZero 𝒜 V
         ((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj.map i.op r) =
-      (twistingSheaf 𝒜 0).val.map i.op (structureSheafToTwistZero 𝒜 U r) := rfl
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0).val.map i.op (structureSheafToTwistZero 𝒜 U r) := rfl
 
 /-- The comparison of the structure sheaf with `𝒪_P(0)` is injective over every open. -/
 @[stacks 0EKG "injectivity of the degree-zero comparison"]
@@ -613,7 +613,7 @@ theorem structureSheafToTwistZero_surjective (U : Opens (ProjectiveSpectrum.top 
     Function.Surjective (structureSheafToTwistZero 𝒜 U) := by
   classical
   intro a
-  have hmem : ∀ {n : ℕ} {m : A}, m ∈ twistGrading (S := A) 𝒜 0 (n : ℤ) → m ∈ 𝒜 n := fun h => by
+  have hmem : ∀ {n : ℕ} {m : A}, m ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 0 (n : ℤ) → m ∈ 𝒜 n := fun h => by
     simpa using mem_of_mem_twistGrading 𝒜 (by omega) h
   have key : ∀ x : U, ∃ h : HomogeneousLocalization.AtPrime 𝒜
       x.val.asHomogeneousIdeal.toIdeal, HomogeneousLocalization.val h = a.val x := by

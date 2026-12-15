@@ -44,6 +44,7 @@ Stacks 0CTL from the perfectness part of Stacks 0A1P by approximation by perfect
   perfectness part of Stacks 0A1P.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves'
@@ -61,7 +62,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -113,7 +114,7 @@ theorem DerivedCategory.approximatesFrom_Q_map_ιStupidTruncGE {C : Type*} [Cate
       ((DerivedCategory.homologyFunctorFactors C i).hom.naturality ι).symm
   refine ⟨fun i hi => ?_, ?_⟩
   · exact ((MorphismProperty.isomorphisms C).arrow_mk_iso_iff (key i)).2
-      (K.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE c i hi)
+      ((HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE K c i hi))
   · refine ((MorphismProperty.epimorphisms C).arrow_mk_iso_iff (key c)).2 ?_
     have e₂ :
         IsIso ((HomologicalComplex.shortComplexFunctor C (ComplexShape.up ℤ) c).map ι).τ₂ := by
@@ -131,10 +132,11 @@ theorem DerivedCategory.approximatesFrom_Q_map_ιStupidTruncGE {C : Type*} [Cate
         ((HomologicalComplex.shortComplexFunctor C (ComplexShape.up ℤ) c).map ι))))
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **A target approximated from `m` by an `m`-pseudo-coherent object is `m`-pseudo-coherent.**
 If `φ : P ⟶ K` in `D(𝒪_X)` is an isomorphism on `Hⁱ` for `i > m` and surjective on `Hᵐ`, and
@@ -201,7 +203,7 @@ private theorem approximatesFrom_derivedModulePushforward_map_of_isLE
 /-- A complex of quasi-coherent modules has quasi-coherent cohomology sheaves. -/
 theorem qcohDerived_Q_obj_of_isQuasicoherentOnSite
     (G : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
-    (hG : ∀ n, (G.X n).IsQuasicoherentOnSite) : QcohDerived B S hS X (DerivedCategory.Q.obj G) := by
+    (hG : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n))) : QcohDerived B S hS X (DerivedCategory.Q.obj G) := by
   rw [qcohDerived_Q_obj_iff]
   intro q
   let P := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -223,7 +225,7 @@ theorem isPseudoCoherentFrom_derivedModulePushforward_derivedTensor_of_isAffineS
     (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent E)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
     (b : ℤ) (hGb : ∀ i, b < i → IsZero (G.X i))
-    (hGq : ∀ n, (G.X n).IsQuasicoherentOnSite)
+    (hGq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n)))
     (hperf : ∀ P, (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P → ∀ c : ℤ,
       (smallEtaleRingedSite B S hS Y.obj Y.property).IsPerfect
           ((derivedModulePushforward B S hS f).obj
@@ -453,3 +455,4 @@ theorem isPseudoCoherent_derivedModulePushforward_of_perfectness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

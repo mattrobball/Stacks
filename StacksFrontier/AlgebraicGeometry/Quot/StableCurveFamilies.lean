@@ -69,23 +69,25 @@ the openness of the stable locus, are not proved here.
 * [Stacks Project, Tag 0E3M](https://stacks.math.columbia.edu/tag/0E3M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A scheme over a field has genus at least two, no rational tail and no rational bridge: no
 closed subscheme of it is a rational tail, and, the scheme being proper over the field, no
 closed subscheme of it is a rational bridge. -/
-abbrev HasGenusTwoNoRationalTailNoRationalBridge (k : Type u) [Field k] {V : Scheme.{u}}
-    (f : V ⟶ Spec (.of k)) : Prop :=
-  letI : V.Over (Spec (.of k)) := ⟨f⟩
+abbrev HasGenusTwoNoRationalTailNoRationalBridge (k : Type u) [Field k] {V : AlgebraicGeometry.Scheme.{u}}
+    (f : V ⟶ AlgebraicGeometry.Spec (.of k)) : Prop :=
+  letI : V.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
   2 ≤ genus f ∧ (∀ C : V.IdealSheafData, ¬ IsRationalTail k V C) ∧
-    ∃ hproper : IsProper (V ↘ Spec (.of k)),
-      letI : IsProper (V ↘ Spec (.of k)) := hproper
+    ∃ hproper : AlgebraicGeometry.IsProper (V ↘ AlgebraicGeometry.Spec (.of k)),
+      letI : AlgebraicGeometry.IsProper (V ↘ AlgebraicGeometry.Spec (.of k)) := hproper
       ∀ C : V.IdealSheafData, ¬ IsRationalBridge k V C
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
@@ -117,3 +119,4 @@ abbrev IsStableCurveFamily (X : CurveFamily B hZ) : Prop :=
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,11 +42,13 @@ invertible function on `X_T`, the hypothesis identifies those functions with the
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -69,10 +71,11 @@ theorem bijective_map_of_retraction (F : D ⥤ C) (G : C ⥤ D) (e : F ⋙ G ≅
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.PicardSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {s : PicardSituation B S hS} (σ : s.base ⟶ s.X) (hσ : σ ≫ s.f = 𝟙 s.base)
 
 /-- **Restriction along the section retracts pullback along the projection**: `σ_T^* ∘ f_T^*`
@@ -94,8 +97,8 @@ theorem bijective_sectionPullback_map_end_structureModule {T : s.SchemesOver}
       (modulePullback B S hS (baseChangeSection σ hσ T)).map φ) := by
   have hF := bijective_modulePullback_map_of_isInvertibleModule (baseChangeInclusion s.f T) h
     (structureModule (s.baseSpaceAt T)) (isInvertibleModule_structureModule (s.baseSpaceAt T))
-  have hG := Functor.bijective_map_of_retraction _ _ (sectionPullbackRetraction σ hσ T) _ hF
-  exact (Functor.bijective_map_iff_of_iso _
+  have hG := CategoryTheory.Functor.bijective_map_of_retraction _ _ (sectionPullbackRetraction σ hσ T) _ hF
+  exact (CategoryTheory.Functor.bijective_map_iff_of_iso _
     (modulePullbackUnitIso B S hS (baseChangeInclusion s.f T))
     (modulePullbackUnitIso B S hS (baseChangeInclusion s.f T))).1 hG
 
@@ -109,8 +112,9 @@ theorem bijective_sectionPullback_map {T : s.SchemesOver} (h : IsIso (s.structur
       (modulePullback B S hS (baseChangeSection σ hσ T)).map φ) := by
   have hend := bijective_modulePullback_map_end_of_isInvertibleModule
     (baseChangeSection σ hσ T) hP (bijective_sectionPullback_map_end_structureModule σ hσ h)
-  exact (Functor.bijective_map_iff_of_iso _ (Iso.refl P) e).1 hend
+  exact (CategoryTheory.Functor.bijective_map_iff_of_iso _ (Iso.refl P) e).1 hend
 
 end AlgebraicGeometry.Space.PicardSituation
 
 end
+end Stacks

@@ -64,14 +64,14 @@ Tag 01PE gives a quasi-coherent extension `H` with no finiteness condition; Tag 
 affine case, replaces `H` by a quasi-coherent submodule of finite type whose inclusion restricts
 to an isomorphism over `U`; and Tag 01XZ turns quasi-coherent of finite type into coherent. -/
 public theorem exists_isCoherent_extension_of_isAffine {X : Scheme.{u}} [IsAffine X]
-    [IsLocallyNoetherian X] (U : X.Opens) (G : U.toScheme.Modules) (hGcoh : G.IsCoherent) :
-    ∃ F : X.Modules, F.IsCoherent ∧ Nonempty (F.restrict U.ι ≅ G) := by
+    [IsLocallyNoetherian X] (U : X.Opens) (G : U.toScheme.Modules) (hGcoh : (Root.SheafOfModules.IsCoherent G)) :
+    ∃ F : X.Modules, (Root.SheafOfModules.IsCoherent F) ∧ Nonempty (F.restrict U.ι ≅ G) := by
   have : IsNoetherianRing Γ(X, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩
   have : NoetherianSpace X := noetherianSpace_of_isAffine
-  have hGq : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
+  have hGq : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   have hGft : _root_.SheafOfModules.IsFiniteType.{u, u, u} G :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   obtain ⟨H, hH, -, e, -⟩ := AlgebraicGeometry.exists_quasicoherent_extension U.ι
     (_root_.SheafOfModules.unit X.ringCatSheaf) G 0
   have := hH
@@ -101,8 +101,8 @@ public theorem isCoherent_and_isReflexive_pushforward_of_isAffine (X : Scheme.{u
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-    (G : U.toScheme.Modules) (hGcoh : G.IsCoherent) (hGrefl : IsReflexive G) :
-    ((Scheme.Modules.pushforward U.ι).obj G).IsCoherent ∧
+    (G : U.toScheme.Modules) (hGcoh : (Root.SheafOfModules.IsCoherent G)) (hGrefl : IsReflexive G) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G)) ∧
       IsReflexive ((Scheme.Modules.pushforward U.ι).obj G) := by
   obtain ⟨F, hFcoh, ⟨e⟩⟩ := exists_isCoherent_extension_of_isAffine U G hGcoh
   obtain ⟨F', hF'coh, hF'refl, ⟨e'⟩⟩ :=

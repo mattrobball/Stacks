@@ -5,6 +5,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 
@@ -100,6 +101,7 @@ open scoped TensorProduct
 
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A commutative algebra `A` over a field `k` is *geometrically normal* over `k` if the base
 change `k' ⊗[k] A` is a normal ring for every field extension `k'/k`. By Lemma 037Z it is enough
@@ -116,3 +118,4 @@ public class IsGeometricallyNormal (k : Type u) (A : Type v) [Field k] [CommRing
 end Algebra
 
 end
+end Stacks

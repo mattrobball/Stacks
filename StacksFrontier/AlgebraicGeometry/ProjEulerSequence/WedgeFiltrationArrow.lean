@@ -154,11 +154,11 @@ variable {S : Type u} [CommRing S] {M N : Type u} [AddCommGroup M] [Module S M]
 pushing forward along `g` after contracting against `ξ ∘ g` is contracting against `ξ` after
 pushing forward: both send a wedge `m₀ ∧ ⋯ ∧ mₚ` to
 `∑ i, (-1)ⁱ ξ(g mᵢ) · (g m₀ ∧ ⋯ ∧ ĝ mᵢ ∧ ⋯ ∧ g mₚ)`. -/
-theorem map_comp_contraction (ξ : N →ₗ[S] S) (g : M →ₗ[S] N) (m : ℕ) :
-    map m g ∘ₗ contraction (ξ ∘ₗ g) m = contraction ξ m ∘ₗ map (m + 1) g := by
+theorem _root_.Stacks.exteriorPower.map_comp_contraction (ξ : N →ₗ[S] S) (g : M →ₗ[S] N) (m : ℕ) :
+    map m g ∘ₗ Stacks.exteriorPower.contraction (ξ ∘ₗ g) m = Stacks.exteriorPower.contraction ξ m ∘ₗ map (m + 1) g := by
   refine linearMap_ext (AlternatingMap.ext fun v => ?_)
   simp only [LinearMap.compAlternatingMap_apply, Function.comp_apply, map_apply_ιMulti,
-    contraction_ιMulti, map_sum, map_zsmul, LinearMap.map_smul_of_tower, LinearMap.comp_apply]
+    Stacks.exteriorPower.contraction_ιMulti, map_sum, map_zsmul, LinearMap.map_smul_of_tower, LinearMap.comp_apply]
   rfl
 
 end Naturality
@@ -171,30 +171,30 @@ variable {S : Type u} [CommRing S] {M : Type u} [AddCommGroup M] [Module S M]
 first summand of the splitting is killed by the contraction and the second is recovered from it,
 so the contraction of `(prodRightEquiv S M p).symm (u, v)` is the image of `v` under
 `M → M × S`. -/
-theorem contraction_snd_prodRightEquiv_symm (m : ℕ) (z : ⋀[S]^(m + 1) M × ⋀[S]^m M) :
-    contraction (LinearMap.snd S M S) m ((prodRightEquiv S M m).symm z) =
+theorem _root_.Stacks.exteriorPower.contraction_snd_prodRightEquiv_symm (m : ℕ) (z : ⋀[S]^(m + 1) M × ⋀[S]^m M) :
+    Stacks.exteriorPower.contraction (LinearMap.snd S M S) m ((Stacks.exteriorPower.prodRightEquiv S M m).symm z) =
       map m (LinearMap.inl S M S) z.2 := by
   have hsi : LinearMap.snd S M S ∘ₗ LinearMap.inl S M S = 0 := LinearMap.ext fun _ => rfl
-  have h1 : contraction (LinearMap.snd S M S) m (map (m + 1) (LinearMap.inl S M S) z.1) = 0 := by
-    rw [← LinearMap.comp_apply, contraction_comp_map _ _ hsi m, LinearMap.zero_apply]
-  have h2 : contraction (LinearMap.snd S M S) m
-      (wedgeLeft ((0, 1) : M × S) m (map m (LinearMap.inl S M S) z.2)) =
+  have h1 : Stacks.exteriorPower.contraction (LinearMap.snd S M S) m (map (m + 1) (LinearMap.inl S M S) z.1) = 0 := by
+    rw [← LinearMap.comp_apply, Stacks.exteriorPower.contraction_comp_map _ _ hsi m, LinearMap.zero_apply]
+  have h2 : Stacks.exteriorPower.contraction (LinearMap.snd S M S) m
+      (Stacks.exteriorPower.wedgeLeft ((0, 1) : M × S) m (map m (LinearMap.inl S M S) z.2)) =
       map m (LinearMap.inl S M S) z.2 := by
     simpa only [LinearMap.coe_comp, Function.comp_apply] using DFunLike.congr_fun
-      (contraction_comp_wedgeLeft_comp_map (LinearMap.snd S M S) (LinearMap.inl S M S)
+      (Stacks.exteriorPower.contraction_comp_wedgeLeft_comp_map (LinearMap.snd S M S) (LinearMap.inl S M S)
         ((0, 1) : M × S) rfl hsi m) z.2
-  change contraction (LinearMap.snd S M S) m
+  change Stacks.exteriorPower.contraction (LinearMap.snd S M S) m
     (map (m + 1) (LinearMap.inl S M S) z.1 +
-      wedgeLeft ((0, 1) : M × S) m (map m (LinearMap.inl S M S) z.2)) = _
+      Stacks.exteriorPower.wedgeLeft ((0, 1) : M × S) m (map m (LinearMap.inl S M S) z.2)) = _
   rw [map_add, h1, h2, zero_add]
 
 /-- **Contraction against the projection lands in the image of the first factor**, and its value
 there is the second component of the splitting. -/
-theorem contraction_snd_eq_map_inl (m : ℕ) (t : ⋀[S]^(m + 1) (M × S)) :
-    contraction (LinearMap.snd S M S) m t =
-      map m (LinearMap.inl S M S) (prodRightEquiv S M m t).2 := by
+theorem _root_.Stacks.exteriorPower.contraction_snd_eq_map_inl (m : ℕ) (t : ⋀[S]^(m + 1) (M × S)) :
+    Stacks.exteriorPower.contraction (LinearMap.snd S M S) m t =
+      map m (LinearMap.inl S M S) (Stacks.exteriorPower.prodRightEquiv S M m t).2 := by
   simpa only [LinearEquiv.symm_apply_apply] using
-    contraction_snd_prodRightEquiv_symm m (prodRightEquiv S M m t)
+    Stacks.exteriorPower.contraction_snd_prodRightEquiv_symm m (Stacks.exteriorPower.prodRightEquiv S M m t)
 
 end Prod
 
@@ -207,65 +207,65 @@ namespace SheafOfModules
 section ContractionStalk
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
-  (gen : M ⟶ A.piece 1) (hA : GradedAlgebra.IsExteriorAlgebra A gen)
+  {M : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  (gen : M ⟶ A.piece 1) (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
 
 /-- **The comparison isomorphism of Tag 01CH on the germ of a wedge of local sections**, written
 with the comparison morphism of Tag 01CG rather than with the ordered product in `A`. This is
 `SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd` read through
 `Stacks.GradedAlgebra.extCmpSections_ιMulti`. -/
-theorem exteriorPowerStalkEquiv_germ_extPowCmp_ιMulti (m : ℕ) (x : ↥X) (U : Opens ↥X)
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_extPowCmp_ιMulti (m : ℕ) (x : ↥X) (U : Opens ↥X)
     (hx : x ∈ U) (s : Fin m → M.val.obj (op U)) :
-    exteriorPowerStalkEquiv A gen hA m x
+    Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
         (TopCat.Presheaf.germ (A.piece (m : ℤ)).val.presheaf U x hx
-          ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+          ((A.extPowCmp (hO := (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
               gen hA.1 m).app (op U)
             (exteriorPower.ιMulti
               ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) m s))) =
       exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) m
         fun i => TopCat.Presheaf.germ M.val.presheaf U x hx (s i) := by
-  refine Eq.trans (congrArg (fun z => exteriorPowerStalkEquiv A gen hA m x
+  refine Eq.trans (congrArg (fun z => Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
       (TopCat.Presheaf.germ (A.piece (m : ℤ)).val.presheaf U x hx z))
     (Stacks.GradedAlgebra.extCmpSections_ιMulti A.toPresheafGradedAlgebra gen.val
       (fun Y y => hA.1 Y y) m (op U) s)) ?_
-  exact exteriorPowerStalkEquiv_germ_homogeneousProd A gen hA m x U hx s
+  exact Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd A gen hA m x U hx s
 
-variable (φ : M ⟶ SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+variable (φ : M ⟶ SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
 
 /-- A germ of a finite `O(U)`-linear combination of local sections of `⋀ᵐ M`, read through the
 comparison of Tag 01CH, is the combination of the germs with the germs of the coefficients. The
 three maps involved are linear, semilinear and linear over three different rings, so the
 coefficients are moved out one map at a time. -/
-theorem germ_smul_sum_extPowCmp (m : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
+theorem _root_.Stacks.SheafOfModules.germ_smul_sum_extPowCmp (m : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
     (a : Fin (m + 1) → ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)))
-    (w : Fin (m + 1) → (PresheafOfModules.extPow m M.val).obj (op U)) :
-    exteriorPowerStalkEquiv A gen hA m x
+    (w : Fin (m + 1) → (Stacks.PresheafOfModules.extPow m M.val).obj (op U)) :
+    Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
         (TopCat.Presheaf.germ (A.piece (m : ℤ)).val.presheaf U x hx
-          ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+          ((A.extPowCmp (hO := (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
               gen hA.1 m).app (op U) (∑ k, a k • w k))) =
       ∑ k, TopCat.Presheaf.germ Osharp.obj U x hx (a k) •
-        exteriorPowerStalkEquiv A gen hA m x
+        Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
           (TopCat.Presheaf.germ (A.piece (m : ℤ)).val.presheaf U x hx
-            ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+            ((A.extPowCmp (hO := (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
                 gen hA.1 m).app (op U) (w k))) := by
-  change exteriorPowerStalkEquiv A gen hA m x
-    (PresheafOfModules.germₛₗ (A.piece (m : ℤ)).val x U hx _) = _
+  change Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
+    (Stacks.PresheafOfModules.germₛₗ (A.piece (m : ℤ)).val x U hx _) = _
   simp only [map_sum, map_smul, map_smulₛₗ]
   rfl
 
 /-- The germ of a signed value of the sectionwise functional of `φ` is the signed value of a
 functional on the stalk whose values on germs are the germs of the values. -/
-theorem germ_sign_mul_unitDualApp (x : ↥X) (U : Opens ↥X) (hx : x ∈ U) (k : ℕ)
+theorem _root_.Stacks.SheafOfModules.germ_sign_mul_unitDualApp (x : ↥X) (U : Opens ↥X) (hx : x ∈ U) (k : ℕ)
     (ψ : ↑(TopCat.Presheaf.stalk M.val.presheaf x) →ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
       ↑(TopCat.Presheaf.stalk Osharp.obj x))
     (hψ : ∀ (V : Opens ↥X) (hv : x ∈ V) (t : M.val.obj (op V)),
       ψ (TopCat.Presheaf.germ M.val.presheaf V x hv t) =
-        TopCat.Presheaf.germ Osharp.obj V x hv (unitDualApp φ (op V) t))
+        TopCat.Presheaf.germ Osharp.obj V x hv (Stacks.SheafOfModules.unitDualApp φ (op V) t))
     (t : M.val.obj (op U)) :
     TopCat.Presheaf.germ Osharp.obj U x hx
         ((-1 : (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) ^ k *
-          unitDualApp φ (op U) t) =
+          Stacks.SheafOfModules.unitDualApp φ (op U) t) =
       (-1 : ↑(TopCat.Presheaf.stalk Osharp.obj x)) ^ k *
         ψ (TopCat.Presheaf.germ M.val.presheaf U x hx t) := by
   simp only [map_mul, map_pow, map_neg, map_one, hψ U hx t]
@@ -273,30 +273,30 @@ theorem germ_sign_mul_unitDualApp (x : ↥X) (U : Opens ↥X) (hx : x ∈ U) (k 
 /-- **The stalk of the Koszul contraction on the germ of a wedge of local sections** is the
 module-level contraction of the wedge of the germs. Both sides are the alternating sum
 `∑ k, (-1)ᵏ ψ(sₖ) · (s₀ ∧ ⋯ ∧ ŝₖ ∧ ⋯ ∧ sₘ)` of germs. -/
-theorem exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_germ_ιMulti (m : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_germ_ιMulti (m : ℕ) (x : ↥X)
     (ψ : ↑(TopCat.Presheaf.stalk M.val.presheaf x) →ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
       ↑(TopCat.Presheaf.stalk Osharp.obj x))
     (hψ : ∀ (V : Opens ↥X) (hv : x ∈ V) (t : M.val.obj (op V)),
       ψ (TopCat.Presheaf.germ M.val.presheaf V x hv t) =
-        TopCat.Presheaf.germ Osharp.obj V x hv (unitDualApp φ (op V) t))
+        TopCat.Presheaf.germ Osharp.obj V x hv (Stacks.SheafOfModules.unitDualApp φ (op V) t))
     (U : Opens ↥X) (hx : x ∈ U) (s : Fin (m + 1) → M.val.obj (op U)) :
-    exteriorPowerStalkEquiv A gen hA m x
-        (PresheafOfModules.stalkMapL x (exteriorContraction M A gen hA φ m).val
+    Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorContraction M A gen hA φ m).val
           (TopCat.Presheaf.germ (A.piece ((m + 1 : ℕ) : ℤ)).val.presheaf U x hx
-            ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+            ((A.extPowCmp (hO := (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
                 gen hA.1 (m + 1)).app (op U)
               (exteriorPower.ιMulti
                 ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) (m + 1) s)))) =
-      exteriorPower.contraction ψ m
+      Stacks.exteriorPower.contraction ψ m
         (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) (m + 1)
           fun i => TopCat.Presheaf.germ M.val.presheaf U x hx (s i)) := by
   have hterm : ∀ k : Fin (m + 1),
       TopCat.Presheaf.germ Osharp.obj U x hx
           ((-1 : (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) ^ (k : ℕ) *
-            unitDualApp φ (op U) (s k)) •
-          exteriorPowerStalkEquiv A gen hA m x
+            Stacks.SheafOfModules.unitDualApp φ (op U) (s k)) •
+          Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
             (TopCat.Presheaf.germ (A.piece (m : ℤ)).val.presheaf U x hx
-              ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+              ((A.extPowCmp (hO := (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
                   gen hA.1 m).app (op U)
                 (exteriorPower.ιMulti
                   ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) m
@@ -305,16 +305,16 @@ theorem exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_germ_ιMulti (m : 
             ψ (TopCat.Presheaf.germ M.val.presheaf U x hx (s k))) •
           exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) m
             fun j => TopCat.Presheaf.germ M.val.presheaf U x hx (s (k.succAbove j)) := fun k =>
-    congrArg₂ (· • ·) (germ_sign_mul_unitDualApp φ x U hx (k : ℕ) ψ hψ (s k))
-      (exteriorPowerStalkEquiv_germ_extPowCmp_ιMulti A gen hA m x U hx fun j => s (k.succAbove j))
-  refine Eq.trans (congrArg (exteriorPowerStalkEquiv A gen hA m x)
-    (PresheafOfModules.stalkMapL_germ x (exteriorContraction M A gen hA φ m).val U hx _)) ?_
-  refine Eq.trans (congrArg (fun z => exteriorPowerStalkEquiv A gen hA m x
+    congrArg₂ (· • ·) (Stacks.SheafOfModules.germ_sign_mul_unitDualApp φ x U hx (k : ℕ) ψ hψ (s k))
+      (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_extPowCmp_ιMulti A gen hA m x U hx fun j => s (k.succAbove j))
+  refine Eq.trans (congrArg (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x)
+    (Stacks.PresheafOfModules.stalkMapL_germ x (Stacks.SheafOfModules.exteriorContraction M A gen hA φ m).val U hx _)) ?_
+  refine Eq.trans (congrArg (fun z => Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
       (TopCat.Presheaf.germ (A.piece (m : ℤ)).val.presheaf U x hx z))
-    (extPowCmp_app_exteriorContraction_ιMulti M A gen hA φ m (op U) s)) ?_
-  refine Eq.trans (germ_smul_sum_extPowCmp A gen hA m x U hx
+    (Stacks.SheafOfModules.extPowCmp_app_exteriorContraction_ιMulti M A gen hA φ m (op U) s)) ?_
+  refine Eq.trans (Stacks.SheafOfModules.germ_smul_sum_extPowCmp A gen hA m x U hx
     (fun k => (-1 : (Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) ^ (k : ℕ) *
-      unitDualApp φ (op U) (s k))
+      Stacks.SheafOfModules.unitDualApp φ (op U) (s k))
     (fun k => exteriorPower.ιMulti
       ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) m
       fun j => s (k.succAbove j))) ?_
@@ -322,55 +322,55 @@ theorem exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_germ_ιMulti (m : 
   exact Eq.trans
     (Stacks.RegularSequence.koszulD_ιMulti ψ m
       (fun i => TopCat.Presheaf.germ M.val.presheaf U x hx (s i))).symm
-    (DFunLike.congr_fun (exteriorPower.contraction_eq_koszulD ψ m) _).symm
+    (DFunLike.congr_fun (Stacks.exteriorPower.contraction_eq_koszulD ψ m) _).symm
 
 /-- `SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_exteriorContraction` read on the inverse of
 the comparison of Tag 01CH on the source. Both sides are linear and wedges of vectors span an
 exterior power, so it suffices to check this on a wedge of germs; a finite family of germs is a
 family of germs of sections over one neighbourhood. -/
-theorem exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_symm (m : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_symm (m : ℕ) (x : ↥X)
     (ψ : ↑(TopCat.Presheaf.stalk M.val.presheaf x) →ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
       ↑(TopCat.Presheaf.stalk Osharp.obj x))
     (hψ : ∀ (V : Opens ↥X) (hv : x ∈ V) (t : M.val.obj (op V)),
       ψ (TopCat.Presheaf.germ M.val.presheaf V x hv t) =
-        TopCat.Presheaf.germ Osharp.obj V x hv (unitDualApp φ (op V) t))
+        TopCat.Presheaf.germ Osharp.obj V x hv (Stacks.SheafOfModules.unitDualApp φ (op V) t))
     (w : ⋀[↑(TopCat.Presheaf.stalk Osharp.obj x)]^(m + 1)
       ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
-    exteriorPowerStalkEquiv A gen hA m x
-        (PresheafOfModules.stalkMapL x (exteriorContraction M A gen hA φ m).val
-          ((exteriorPowerStalkEquiv A gen hA (m + 1) x).symm w)) =
-      exteriorPower.contraction ψ m w := by
+    Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorContraction M A gen hA φ m).val
+          ((Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA (m + 1) x).symm w)) =
+      Stacks.exteriorPower.contraction ψ m w := by
   have hgen : ∀ v : Fin (m + 1) → ↑(TopCat.Presheaf.stalk M.val.presheaf x),
-      exteriorPowerStalkEquiv A gen hA m x
-          (PresheafOfModules.stalkMapL x (exteriorContraction M A gen hA φ m).val
-            ((exteriorPowerStalkEquiv A gen hA (m + 1) x).symm
+      Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
+          (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorContraction M A gen hA φ m).val
+            ((Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA (m + 1) x).symm
               (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) (m + 1) v))) =
-        exteriorPower.contraction ψ m
+        Stacks.exteriorPower.contraction ψ m
           (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) (m + 1) v) := by
     intro v
-    refine (exists_germ_eq_family M x (m + 1) v).elim fun U h1 => h1.elim fun hx h2 =>
+    refine (Stacks.SheafOfModules.exists_germ_eq_family M x (m + 1) v).elim fun U h1 => h1.elim fun hx h2 =>
       h2.elim fun s hs => ?_
     have hv : v = fun i => TopCat.Presheaf.germ M.val.presheaf U x hx (s i) :=
       funext fun i => (hs i).symm
     subst hv
-    have hsymm : (exteriorPowerStalkEquiv A gen hA (m + 1) x).symm
+    have hsymm : (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA (m + 1) x).symm
           (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) (m + 1)
             fun i => TopCat.Presheaf.germ M.val.presheaf U x hx (s i)) =
         TopCat.Presheaf.germ (A.piece ((m + 1 : ℕ) : ℤ)).val.presheaf U x hx
-          ((A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+          ((A.extPowCmp (hO := (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
               gen hA.1 (m + 1)).app (op U)
             (exteriorPower.ιMulti
               ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) (m + 1) s)) :=
       (LinearEquiv.symm_apply_eq _).2
-        (exteriorPowerStalkEquiv_germ_extPowCmp_ιMulti A gen hA (m + 1) x U hx s).symm
-    refine Eq.trans (congrArg (fun y => exteriorPowerStalkEquiv A gen hA m x
-      (PresheafOfModules.stalkMapL x (exteriorContraction M A gen hA φ m).val y)) hsymm) ?_
-    exact exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_germ_ιMulti A gen hA φ m x ψ hψ
+        (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_extPowCmp_ιMulti A gen hA (m + 1) x U hx s).symm
+    refine Eq.trans (congrArg (fun y => Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
+      (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorContraction M A gen hA φ m).val y)) hsymm) ?_
+    exact Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_germ_ιMulti A gen hA φ m x ψ hψ
       U hx s
-  have hL : (exteriorPowerStalkEquiv A gen hA m x).toLinearMap ∘ₗ
-        (PresheafOfModules.stalkMapL x (exteriorContraction M A gen hA φ m).val ∘ₗ
-          (exteriorPowerStalkEquiv A gen hA (m + 1) x).symm.toLinearMap) =
-      exteriorPower.contraction ψ m :=
+  have hL : (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x).toLinearMap ∘ₗ
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorContraction M A gen hA φ m).val ∘ₗ
+          (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA (m + 1) x).symm.toLinearMap) =
+      Stacks.exteriorPower.contraction ψ m :=
     LinearMap.ext_on_range (exteriorPower.ιMulti_span _ (m + 1) _) hgen
   exact DFunLike.congr_fun hL w
 
@@ -379,19 +379,19 @@ morphism `φ : M ⟶ 𝒪` into the unit sheaf of modules and a functional `ψ` 
 value on a germ is the germ of the value of `φ`, the stalk at `x` of
 `SheafOfModules.exteriorContraction` is `exteriorPower.contraction ψ`, under the comparison
 isomorphism `(⋀ᵐ M)ₓ ≅ ⋀ᵐ(Mₓ)` of Tag 01CH. -/
-theorem exteriorPowerStalkEquiv_stalkMapL_exteriorContraction (m : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_exteriorContraction (m : ℕ) (x : ↥X)
     (ψ : ↑(TopCat.Presheaf.stalk M.val.presheaf x) →ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
       ↑(TopCat.Presheaf.stalk Osharp.obj x))
     (hψ : ∀ (V : Opens ↥X) (hv : x ∈ V) (t : M.val.obj (op V)),
       ψ (TopCat.Presheaf.germ M.val.presheaf V x hv t) =
-        TopCat.Presheaf.germ Osharp.obj V x hv (unitDualApp φ (op V) t))
+        TopCat.Presheaf.germ Osharp.obj V x hv (Stacks.SheafOfModules.unitDualApp φ (op V) t))
     (t : ↑(TopCat.Presheaf.stalk (A.piece ((m + 1 : ℕ) : ℤ)).val.presheaf x)) :
-    exteriorPowerStalkEquiv A gen hA m x
-        (PresheafOfModules.stalkMapL x (exteriorContraction M A gen hA φ m).val t) =
-      exteriorPower.contraction ψ m (exteriorPowerStalkEquiv A gen hA (m + 1) x t) := by
+    Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA m x
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorContraction M A gen hA φ m).val t) =
+      Stacks.exteriorPower.contraction ψ m (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA (m + 1) x t) := by
   simpa only [LinearEquiv.symm_apply_apply] using
-    exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_symm A gen hA φ m x ψ hψ
-      (exteriorPowerStalkEquiv A gen hA (m + 1) x t)
+    Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_exteriorContraction_symm A gen hA φ m x ψ hψ
+      (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA (m + 1) x t)
 
 end ContractionStalk
 
@@ -431,7 +431,7 @@ section Euler
 
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.AlgebraicGeometry.ProjTrivialization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 

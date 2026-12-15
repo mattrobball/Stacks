@@ -62,7 +62,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- **The pullback of a module along a commuting square.** For a square `g ≫ i = i' ≫ h` and a
 module `F` on the target of `i` whose pullback along `h` is identified with a module `F'`, the
 pullback of `F'` along `i'` is the pullback along `g` of the pullback of `F` along `i`. -/
-public def pullbackModuleIsoOfSquare {X Y X' Y' : Scheme.{u}} (i : X ⟶ Y) (i' : X' ⟶ Y')
+public def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackModuleIsoOfSquare {X Y X' Y' : Scheme.{u}} (i : X ⟶ Y) (i' : X' ⟶ Y')
     (g : X' ⟶ X) (h : Y' ⟶ Y) (w : g ≫ i = i' ≫ h) (F : Y.Modules) (F' : Y'.Modules)
     (e : F' ≅ (Scheme.Modules.pullback h).obj F) :
     (Scheme.Modules.pullback i').obj F' ≅
@@ -75,7 +75,8 @@ end AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.StrictTransform
 
-open AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules
 
 variable {X S S' Y T T' : Scheme.{u}} (f : X ⟶ S) (b : S' ⟶ S) (E : S'.IdealSheafData)
   (f₂ : Y ⟶ T) (b₂ : T' ⟶ T) (E₂ : T'.IdealSheafData)
@@ -155,7 +156,7 @@ public def moduleRestrictIso [QuasiCompact (exceptionalComplement f b E).ι]
     schemeRestrictIso_hom_snd f b E f₂ b₂ E₂ j hZ
   have hw : (eX.hom ≫ pullback.fst i j) ≫ i = i₂ ≫ j := by
     rw [Category.assoc, pullback.condition, ← Category.assoc, hleft]
-  refine Scheme.Modules.pullbackModuleIsoOfSquare i i₂ (eX.hom ≫ pullback.fst i j) j hw
+  refine AlgebraicGeometry.Scheme.Modules.pullbackModuleIsoOfSquare i i₂ (eX.hom ≫ pullback.fst i j) j hw
       (sheaf f b E F) (sheaf f₂ b₂ E₂ F₂)
       (sheafRestrictIso f b E f₂ b₂ E₂ j hZ F F₂ eF) ≪≫ ?_
   exact ((Scheme.Modules.pullbackComp eX.hom (pullback.fst i j)).app

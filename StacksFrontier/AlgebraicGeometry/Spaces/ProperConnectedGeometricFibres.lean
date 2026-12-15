@@ -33,23 +33,25 @@ being proper with `f_* 𝒪 = 𝒪` by flat base change.
 * [Stacks Project, Tag 0AC8](https://stacks.math.columbia.edu/tag/0AC8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The geometric fibres of a proper surjective morphism with `f_* 𝒪_X = 𝒪_Y` over a locally
 Noetherian base are connected.** -/
 theorem connectedPullback_of_isProper_of_isIso_fSharp {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom) (hfs : IsSurjective B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     [IsIso (smallEtaleRingedToposHom B S hS f).fSharp] (y : GeometricPoint B S hS Y.obj) :
     ConnectedPullback B S hS f.hom (yonedaEquiv.symm y.val.value) := by
   refine (connectedSpace_geometricFiber_iff_forall_scheme_etaleNeighborhood B S hS X.property
@@ -85,12 +87,12 @@ theorem connectedPullback_of_isProper_of_isIso_fSharp {X Y : AlgebraicSpaces B S
   have : IsIso (smallEtaleRingedToposHom B S hS g).fSharp :=
     isIso_fSharp_of_isPullback_of_isFlat sq hf.2.1.2 (isQuasiSeparated_of_isSeparated B S hS hf.1)
       (isFlat_of_isEtale B S hS ha)
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
     isLocallyNoetherian_chartScheme B S hS Y hY ⟨CostructuredArrow.mk a,
       presheaf_etale_of_isEtale B S hS ha⟩
   -- the fibre over `q` is connected
   let w := pointsToScheme B S hS W (q.class B S hS (yoneda.obj W))
-  have hset : setFibre B S hS g.hom q = {x : points B S hS (pullback f aS).obj |
+  have hset : setFibre B S hS g.hom q = {x : points B S hS (Limits.pullback f aS).obj |
       pointsToScheme B S hS W (pointsMap B S hS _ g.hom x) = w} := by
     ext x
     exact ⟨congrArg (pointsToScheme B S hS W), (injective_pointsToScheme B S hS W ·)⟩
@@ -100,7 +102,7 @@ theorem connectedPullback_of_isProper_of_isIso_fSharp {X Y : AlgebraicSpaces B S
   have hconn : ConnectedSpace (setFibre B S hS g.hom q) :=
     isConnected_iff_connectedSpace.mp ⟨isSurjective_of_isPullback B S hS sq hfs _, hpre⟩
   have hfib : ConnectedPullback B S hS g.hom (yonedaEquiv.symm q.value) :=
-    (homeomorphSetFibre B S hS (pullback f aS).property (schemeSpace W).property g.hom q
+    (homeomorphSetFibre B S hS (Limits.pullback f aS).property (schemeSpace W).property g.hom q
       hqmono hqqc).symm.surjective.connectedSpace (Homeomorph.continuous _)
   -- transport along the pasting of the two cartesian squares
   have big : IsPullback (pullback.fst g.hom (yonedaEquiv.symm q.value) ≫ j.hom)
@@ -113,3 +115,4 @@ theorem connectedPullback_of_isProper_of_isIso_fSharp {X Y : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

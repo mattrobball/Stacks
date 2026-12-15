@@ -89,7 +89,7 @@ private instance isProper_dimPart_ι {X S : Scheme.{u}} (sX : X ⟶ S) [Smooth s
 dimension `e`, pushing forward `CH^p(X) ⟶ CH^q(Y) ⟶ CH^r(Z)` is pushing forward along
 `f ≫ g`. -/
 theorem equidimensionalPushforward_comp {X Y Z : (SmoothProjectiveScheme k).FullSubcategory}
-    (f : X ⟶ Y) (g : Y ⟶ Z) {d e c : ℕ} (hY : RelativeDimension Y.obj.hom e) (p q r : ℤ)
+    (f : X ⟶ Y) (g : Y ⟶ Z) {d e c : ℕ} (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (p q r : ℤ)
     (hq : q = p + e - d) (hr : r = q + c - e) (α : codimensionChowGroup k X.obj.hom p) :
     equidimensionalPushforward g e c q r hr (equidimensionalPushforward f d e p q hq α) =
       equidimensionalPushforward (f ≫ g) d c p r (by omega) α := by
@@ -128,7 +128,7 @@ and `e` and `q = p + e - d`, if proper pushforward `CH_{d-p}(X) ⟶ CH_{d-p}(Y)`
 surjective, so is `f_* : CH^p(X) ⟶ CH^q(Y)`. -/
 theorem equidimensionalPushforward_surjective {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     (f : X ⟶ Y)
-    {d e : ℕ} (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e)
+    {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
     (p q : ℤ) (h : q = p + e - d)
     (hf : Function.Surjective (properChowPushforward (fieldChowSituation k) X.obj.hom Y.obj.hom
       f.hom.left (Over.w f.hom) ((d : ℤ) - p)

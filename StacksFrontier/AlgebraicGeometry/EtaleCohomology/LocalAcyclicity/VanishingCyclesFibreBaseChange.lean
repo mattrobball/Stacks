@@ -73,17 +73,19 @@ is already carried by `AlgebraicGeometry.baseChangeEtaleLocalRingHom`.
 * [Stacks Project, Tag 0GJS](https://stacks.math.columbia.edu/tag/0GJS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section BaseChange
 
-variable (B : BigEtaleSite.{u}) {X S S' X' : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) {X S S' X' : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (hS' : B.Contains S') (hX' : B.Contains X') {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X}
   {f' : X' ⟶ S'}
 
@@ -96,7 +98,7 @@ public def baseChangeStrictHenselizationMap (sq : IsPullback g' f' f g)
     (x' : GeometricPoint X') :
     strictHenselization B S' hS' (x'.map f') ⟶
       strictHenselization B S hS ((x'.map g').map f) :=
-  Spec.map (CommRingCat.ofHom (baseChangeEtaleLocalRingHom B hS hS' sq x'))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseChangeEtaleLocalRingHom B hS hS' sq x'))
 
 /-- **A pushout square of étale local rings is a cartesian square of strict henselizations.**
 For a cartesian square of schemes and a geometric point `x'` of the fibre product whose square of
@@ -118,7 +120,7 @@ public theorem isPullback_strictHenselizationSquareMap_of_isPushout (sq : IsPull
       (strictHenselizationSquareMap B hX' hX g' x')
       (baseChangeStrictHenselizationMap B hS hS' sq x')
       (strictHenselizationSquareMap B hX hS f (x'.map g')) :=
-  isPullback_SpecMap_of_isPushout _ _ _ _ hpush
+  AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpush
 
 /-- **The variety of vanishing cycles of a base change.** For a cartesian square of schemes whose
 square of étale local rings at a geometric point `x'` of the fibre product is a pushout, and for a
@@ -170,3 +172,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

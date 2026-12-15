@@ -66,19 +66,21 @@ alone need none of the three.
 * [Stacks Project, Tag 08B3](https://stacks.math.columbia.edu/tag/08B3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -112,7 +114,7 @@ kernel of `α_l` into the kernel of `α_n`, by naturality of `α`. -/
 def kernelLevelMap (α : E ⟶ E') (n l : ℕ) (h : n ≤ l) :
     kernel (α.hom.app (op l)) ⟶ kernel (α.hom.app (op n)) :=
   kernel.lift (α.hom.app (op n)) (kernel.ι (α.hom.app (op l)) ≫ E.obj.map (homOfLE h).op)
-    (Abelian.kernel_ι_comp_comp_eq_zero (α.hom.app (op l)) (α.hom.app (op n))
+    (CategoryTheory.Abelian.kernel_ι_comp_comp_eq_zero (α.hom.app (op l)) (α.hom.app (op n))
       (E.obj.map (homOfLE h).op) (E'.obj.map (homOfLE h).op) (α.hom.naturality (homOfLE h).op))
 
 /-- The transition map of the levelwise kernels lies over the transition map of `E`. -/
@@ -162,7 +164,7 @@ theorem epi_kernelLevelMap_succ (α : E ⟶ E') (hα : Epi α) (n : ℕ) :
         α.hom.app (op (n + 1))) = 0 :=
     idealPowerMultiple_ι_comp_eq_zero_of_epi B S hS F hF 𝓘 (n + 1) (α.hom.app (op (n + 1)))
       (cokernel.π _) (by rw [← Category.assoc]; exact cokernel.condition _)
-  exact Abelian.epi_kernelLift_of_exact_of_epi
+  exact CategoryTheory.Abelian.epi_kernelLift_of_exact_of_epi
     ((idealPowerMultiple B S hS F hF 𝓘 (n + 1) (E.obj.obj (op (n + 1)))).ι)
     ((idealPowerMultiple B S hS F hF 𝓘 (n + 1) (E'.obj.obj (op (n + 1)))).ι)
     (α.hom.app (op (n + 1))) (α.hom.app (op n)) (E.obj.map (homOfLE (Nat.le_succ n)).op)
@@ -190,12 +192,13 @@ theorem epi_kernelLevelMap (α : E ⟶ E') (hα : Epi α) (n l : ℕ) (h : n ≤
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     {E E' : CoherentAdicSystems B S hS F hF 𝓘}
 
@@ -330,3 +333,4 @@ theorem kernel_ι_comp_eq_zero_of_epi (α : E ⟶ E') (hα : Epi α) (n : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

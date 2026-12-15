@@ -62,11 +62,13 @@ pointwise criterion of Stacks 06F8 is indexed by `AlgebraicGeometry.Space.points
 * [Stacks Project, Tag 06FC](https://stacks.math.columbia.edu/tag/06FC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -76,7 +78,7 @@ universe u v
 two-member smooth covering family as soon as the morphism is smooth: the identity alone is
 already surjective on points. -/
 theorem isSmoothCovering_pair_id
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' X : AlgebraicSpaces B S hS} (a : X' ⟶ X) (ha : IsSmooth B S hS a.hom) :
     IsSmoothCovering B S hS
       (fun i : ULift.{v} Bool => ((if i.down then X else X') : AlgebraicSpaces B S hS).obj)
@@ -99,7 +101,7 @@ theorem isSmoothCovering_pair_id
 /-- A smooth morphism `a` completed by the identity of its target is a smooth covering family
 (for any precoverage universe) having `a` as a member. -/
 private theorem exists_pair_mem_smooth_precoverage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' X : AlgebraicSpaces B S hS} (a : X' ⟶ X) (ha : IsSmooth B S hS a.hom) :
     ∃ (Z : ULift.{v} Bool → AlgebraicSpaces B S hS) (g : ∀ i, Z i ⟶ X),
       Presieve.ofArrows Z g ∈ Topology.precoverage.{u, v} .smooth B S hS X ∧
@@ -121,7 +123,7 @@ morphism.
 The smooth morphism need not be surjective; it is made a member of a covering family by adding
 the identity of its target. -/
 theorem precomp_smooth_of_isLocalAtSource
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsLocalAtSource (Topology.precoverage.{u, v} .smooth B S hS)]
     {X' X Y : AlgebraicSpaces B S hS} (a : X' ⟶ X) (f : X ⟶ Y)
@@ -139,7 +141,7 @@ morphism, in the form of the first projection out of the fibre product of Stacks
 Stacks 06EM for every topology of Stacks 03YH is
 `AlgebraicGeometry.Space.prop_fiberProduct_fst_of_isLocalAtTarget`. -/
 theorem pullbackFst_smooth_of_isLocalAtTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsLocalAtTarget (Topology.precoverage.{u, v} .smooth B S hS)]
     {X Y Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y)
@@ -153,7 +155,7 @@ theorem pullbackFst_smooth_of_isLocalAtTarget
     MorphismProperty.IsLocalAtTarget.pullbackSnd (P := P)
       (K := Topology.precoverage.{u, v} .smooth B S hS)
       hcov hgm hf
-  let e : AlgebraicSpaces.fiberProduct B S hS g f ≅ pullback f g :=
+  let e : AlgebraicSpaces.fiberProduct B S hS g f ≅ Limits.pullback f g :=
     hFP.isoPullback ≪≫ pullbackSymmetry g f
   have heq : e.hom ≫ pullback.snd f g =
       (ObjectProperty.homMk (pullback.fst g.hom f.hom) :
@@ -173,7 +175,7 @@ alias smooth_precoverage_le_fpqc := Topology.precoverage_smooth_le_fpqc
 
 section Flat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06FC**, the flat case. Flatness of morphisms of algebraic spaces over `S` is smooth
 local on the source-and-target.
@@ -206,3 +208,4 @@ end Flat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

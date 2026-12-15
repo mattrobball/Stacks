@@ -50,19 +50,21 @@ from sheaves of modules to vector bundles uses only the component lemmas
 * [Stacks Project, Tag 0EXC](https://stacks.math.columbia.edu/tag/0EXC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Frobenius
+open _root_.CategoryTheory Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction along a commuting triangle of schemes -/
 
 section Triangle
 
-variable {W X Y Z : Scheme.{u}}
+variable {W X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- Applying a functor to the inverse and then the forward component of a natural isomorphism
 gives the identity. -/
@@ -79,16 +81,16 @@ than writing the composite `f ≫ g`, is what makes the associativity constraint
 usable: see `AlgebraicGeometry.modulesPullbackTriangleIso_pentagon_app`. -/
 noncomputable def modulesPullbackTriangleIso (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (w : f ≫ g = fg) :
-    Scheme.Modules.pullback g ⋙ Scheme.Modules.pullback f ≅ Scheme.Modules.pullback fg :=
-  Scheme.Modules.pullbackComp f g ≪≫ Scheme.Modules.pullbackCongr w
+    AlgebraicGeometry.Scheme.Modules.pullback g ⋙ AlgebraicGeometry.Scheme.Modules.pullback f ≅ AlgebraicGeometry.Scheme.Modules.pullback fg :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp f g ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackCongr w
 
 /-- For the literal composite the comparison of
 `AlgebraicGeometry.modulesPullbackTriangleIso` is
 `AlgebraicGeometry.Scheme.Modules.pullbackComp`. -/
 @[simp]
 lemma modulesPullbackTriangleIso_rfl (f : X ⟶ Y) (g : Y ⟶ Z) :
-    modulesPullbackTriangleIso f g (f ≫ g) rfl = Scheme.Modules.pullbackComp f g := by
-  simp [modulesPullbackTriangleIso, Scheme.Modules.pullbackCongr]
+    modulesPullbackTriangleIso f g (f ≫ g) rfl = AlgebraicGeometry.Scheme.Modules.pullbackComp f g := by
+  simp [modulesPullbackTriangleIso, AlgebraicGeometry.Scheme.Modules.pullbackCongr]
 
 /-- **The associativity constraint of pullback of sheaves of modules, written for commuting
 triangles.** For `f`, `g`, `h` composable and any morphisms `fg`, `gh`, `fgh` filling the four
@@ -100,24 +102,24 @@ theorem modulesPullbackTriangleIso_pentagon_app (f : W ⟶ X) (g : X ⟶ Y) (h :
     (fg : W ⟶ Y) (gh : X ⟶ Z) (fgh : W ⟶ Z) (wfg : f ≫ g = fg) (wgh : g ≫ h = gh)
     (w₁ : f ≫ gh = fgh) (w₂ : fg ≫ h = fgh) (M : Z.Modules) :
     (modulesPullbackTriangleIso f g fg wfg).hom.app
-          ((Scheme.Modules.pullback h).obj M) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M) ≫
         (modulesPullbackTriangleIso fg h fgh w₂).hom.app M =
-      (Scheme.Modules.pullback f).map
+      (AlgebraicGeometry.Scheme.Modules.pullback f).map
           ((modulesPullbackTriangleIso g h gh wgh).hom.app M) ≫
         (modulesPullbackTriangleIso f gh fgh w₁).hom.app M := by
   subst wfg wgh w₁
   have H := NatTrans.congr_app
-    (Scheme.Modules.pseudofunctor_associativity (f := f) (g := g) (h := h)) M
-  have hmap := map_inv_app_comp_map_hom_app (Scheme.Modules.pullback f)
-    (Scheme.Modules.pullbackComp g h) M
-  have hepi : Epi ((Scheme.Modules.pullbackComp f (g ≫ h)).inv.app M ≫
-      (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackComp g h).inv.app M)) :=
-    epi_comp' (IsIso.epi_of_iso ((Scheme.Modules.pullbackComp f (g ≫ h)).app M).inv)
-      (IsIso.epi_of_iso ((Scheme.Modules.pullback f).mapIso
-        ((Scheme.Modules.pullbackComp g h).app M)).inv)
-  apply (cancel_epi ((Scheme.Modules.pullbackComp f (g ≫ h)).inv.app M ≫
-    (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackComp g h).inv.app M))).1
-  simp only [modulesPullbackTriangleIso, Scheme.Modules.pullbackCongr, eqToIso.hom,
+    (AlgebraicGeometry.Scheme.Modules.pseudofunctor_associativity (f := f) (g := g) (h := h)) M
+  have hmap := map_inv_app_comp_map_hom_app (AlgebraicGeometry.Scheme.Modules.pullback f)
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp g h) M
+  have hepi : Epi ((AlgebraicGeometry.Scheme.Modules.pullbackComp f (g ≫ h)).inv.app M ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp g h).inv.app M)) :=
+    epi_comp' (IsIso.epi_of_iso ((AlgebraicGeometry.Scheme.Modules.pullbackComp f (g ≫ h)).app M).inv)
+      (IsIso.epi_of_iso ((AlgebraicGeometry.Scheme.Modules.pullback f).mapIso
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp g h).app M)).inv)
+  apply (cancel_epi ((AlgebraicGeometry.Scheme.Modules.pullbackComp f (g ≫ h)).inv.app M ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp g h).inv.app M))).1
+  simp only [modulesPullbackTriangleIso, AlgebraicGeometry.Scheme.Modules.pullbackCongr, eqToIso.hom,
     Iso.trans_hom, NatTrans.comp_app, Category.assoc, eqToHom_app, eqToHom_refl,
     Category.comp_id, reassoc_of% hmap, Iso.inv_hom_id_app, Category.id_comp,
     Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app] at H ⊢
@@ -130,7 +132,7 @@ end Triangle
 
 section Paste
 
-variable {W X Y Z : Scheme.{u}}
+variable {W X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- The comparison of `AlgebraicGeometry.modulesPullbackSquareIso` written through the
 comparison for the commuting triangle on its first two edges. -/
@@ -138,10 +140,10 @@ lemma modulesPullbackSquareIso_hom_app {a : W ⟶ Y} {b : Y ⟶ X} {c : W ⟶ Z}
     (w : a ≫ b = c ≫ d) (M : X.Modules) :
     (modulesPullbackSquareIso w).hom.app M =
       (modulesPullbackTriangleIso a b (c ≫ d) w).hom.app M ≫
-        (Scheme.Modules.pullbackComp c d).inv.app M := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp c d).inv.app M := by
   simp [modulesPullbackSquareIso, modulesPullbackTriangleIso]
 
-variable {X' Y' Z' : Scheme.{u}}
+variable {X' Y' Z' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The comparison attached to a horizontal pasting of two commuting squares of schemes is
 the pasting of the two comparisons, on all sheaves of modules**, stated on an object. Given the
@@ -151,12 +153,12 @@ inner comparisons. -/
 theorem modulesPullbackSquareIso_paste_app (g : X ⟶ Y) (h : Y ⟶ Z) (k : X ⟶ X') (l : Y ⟶ Y')
     (m : Z ⟶ Z') (g' : X' ⟶ Y') (h' : Y' ⟶ Z') (w₁ : g ≫ l = k ≫ g')
     (w₂ : h ≫ m = l ≫ h') (w : (g ≫ h) ≫ m = k ≫ g' ≫ h') (M : Z'.Modules) :
-    (Scheme.Modules.pullbackComp g h).hom.app ((Scheme.Modules.pullback m).obj M) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp g h).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback m).obj M) ≫
         (modulesPullbackSquareIso w).hom.app M =
-      (Scheme.Modules.pullback g).map ((modulesPullbackSquareIso w₂).hom.app M) ≫
-        (modulesPullbackSquareIso w₁).hom.app ((Scheme.Modules.pullback h').obj M) ≫
-          (Scheme.Modules.pullback k).map
-            ((Scheme.Modules.pullbackComp g' h').hom.app M) := by
+      (AlgebraicGeometry.Scheme.Modules.pullback g).map ((modulesPullbackSquareIso w₂).hom.app M) ≫
+        (modulesPullbackSquareIso w₁).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback h').obj M) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback k).map
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp g' h').hom.app M) := by
   have hd : (k ≫ g') ≫ h' = k ≫ g' ≫ h' := Category.assoc k g' h'
   have hw : g ≫ l ≫ h' = k ≫ g' ≫ h' := by rw [← Category.assoc, w₁, Category.assoc]
   have TA1 := modulesPullbackTriangleIso_pentagon_app g h m (g ≫ h) (l ≫ h')
@@ -165,10 +167,10 @@ theorem modulesPullbackSquareIso_paste_app (g : X ⟶ Y) (h : Y ⟶ Z) (k : X �
     (k ≫ g' ≫ h') rfl rfl rfl hd M
   have TA3 := modulesPullbackTriangleIso_pentagon_app g l h' (k ≫ g') (l ≫ h')
     (k ≫ g' ≫ h') w₁ rfl hw hd M
-  have hmap := map_inv_app_comp_map_hom_app (Scheme.Modules.pullback g)
-    (Scheme.Modules.pullbackComp l h') M
+  have hmap := map_inv_app_comp_map_hom_app (AlgebraicGeometry.Scheme.Modules.pullback g)
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp l h') M
   simp only [modulesPullbackTriangleIso_rfl] at TA1 TA2 TA3
-  apply (cancel_mono ((Scheme.Modules.pullbackComp k (g' ≫ h')).hom.app M)).mp
+  apply (cancel_mono ((AlgebraicGeometry.Scheme.Modules.pullbackComp k (g' ≫ h')).hom.app M)).mp
   simp only [modulesPullbackSquareIso_hom_app, Functor.map_comp, Category.assoc,
     Iso.inv_hom_id_app, Category.comp_id]
   rw [TA1, ← TA2]
@@ -181,16 +183,16 @@ isomorphisms. -/
 theorem modulesPullbackSquareIso_paste (g : X ⟶ Y) (h : Y ⟶ Z) (k : X ⟶ X') (l : Y ⟶ Y')
     (m : Z ⟶ Z') (g' : X' ⟶ Y') (h' : Y' ⟶ Z') (w₁ : g ≫ l = k ≫ g')
     (w₂ : h ≫ m = l ≫ h') (w : (g ≫ h) ≫ m = k ≫ g' ≫ h') :
-    Functor.isoWhiskerLeft (Scheme.Modules.pullback m) (Scheme.Modules.pullbackComp g h) ≪≫
+    Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback m) (AlgebraicGeometry.Scheme.Modules.pullbackComp g h) ≪≫
         modulesPullbackSquareIso w =
       (Functor.associator _ _ _).symm ≪≫
-        Functor.isoWhiskerRight (modulesPullbackSquareIso w₂) (Scheme.Modules.pullback g) ≪≫
+        Functor.isoWhiskerRight (modulesPullbackSquareIso w₂) (AlgebraicGeometry.Scheme.Modules.pullback g) ≪≫
           Functor.associator _ _ _ ≪≫
-            Functor.isoWhiskerLeft (Scheme.Modules.pullback h')
+            Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback h')
                 (modulesPullbackSquareIso w₁) ≪≫
               (Functor.associator _ _ _).symm ≪≫
-                Functor.isoWhiskerRight (Scheme.Modules.pullbackComp g' h')
-                  (Scheme.Modules.pullback k) :=
+                Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackComp g' h')
+                  (AlgebraicGeometry.Scheme.Modules.pullback k) :=
   Iso.ext (NatTrans.ext (funext fun M ↦ by
     simpa using modulesPullbackSquareIso_paste_app g h k l m g' h' w₁ w₂ w M))
 
@@ -200,7 +202,7 @@ end Paste
 
 section Frobenius
 
-variable (p : ℕ) [Fact p.Prime] {X Y Z : Scheme.{u}} (hX : IsInCharacteristic X p)
+variable (p : ℕ) [Fact p.Prime] {X Y Z : AlgebraicGeometry.Scheme.{u}} (hX : IsInCharacteristic X p)
   (hY : IsInCharacteristic Y p) (hZ : IsInCharacteristic Z p) (g : X ⟶ Y) (h : Y ⟶ Z)
 
 /-- **The Frobenius comparison is compatible with composition of restrictions, on all sheaves
@@ -208,18 +210,18 @@ of modules.** The comparison `AlgebraicGeometry.frobeniusModulesPullbackIso` for
 `g ≫ h` is the pasting of the comparisons for `h` and for `g`; this is
 `AlgebraicGeometry.modulesPullbackSquareIso_paste` for the two Frobenius naturality squares. -/
 theorem frobeniusModulesPullbackIso_comp :
-    Functor.isoWhiskerLeft (Scheme.Modules.pullback (absoluteFrobenius Z p hZ))
-          (Scheme.Modules.pullbackComp g h) ≪≫
+    Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius Z p hZ))
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp g h) ≪≫
         frobeniusModulesPullbackIso (g ≫ h) p hX hZ =
       (Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight (frobeniusModulesPullbackIso h p hY hZ)
-            (Scheme.Modules.pullback g) ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pullback g) ≪≫
           Functor.associator _ _ _ ≪≫
-            Functor.isoWhiskerLeft (Scheme.Modules.pullback h)
+            Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback h)
                 (frobeniusModulesPullbackIso g p hX hY) ≪≫
               (Functor.associator _ _ _).symm ≪≫
-                Functor.isoWhiskerRight (Scheme.Modules.pullbackComp g h)
-                  (Scheme.Modules.pullback (absoluteFrobenius X p hX)) :=
+                Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackComp g h)
+                  (AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX)) :=
   modulesPullbackSquareIso_paste g h (absoluteFrobenius X p hX) (absoluteFrobenius Y p hY)
     (absoluteFrobenius Z p hZ) g h (absoluteFrobenius_naturality g p hX hY).symm
     (absoluteFrobenius_naturality h p hY hZ).symm
@@ -227,19 +229,19 @@ theorem frobeniusModulesPullbackIso_comp :
 
 /-- The underlying sheaf of modules of a Frobenius pullback of a vector bundle. -/
 @[simp]
-lemma frobeniusPullback_obj_obj (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
-    (hX : IsInCharacteristic X p) (M : X.Vect) :
+lemma frobeniusPullback_obj_obj (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (hX : IsInCharacteristic X p) (M : (AlgebraicGeometry.Scheme.Vect X)) :
     ((frobeniusPullback X p hX).obj M).obj =
-      (Scheme.Modules.pullback (absoluteFrobenius X p hX)).obj M.obj :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX)).obj M.obj :=
   rfl
 
 /-- The underlying morphism of sheaves of modules of a Frobenius pullback of a morphism of
 vector bundles. -/
 @[simp]
-lemma frobeniusPullback_map_hom (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
-    (hX : IsInCharacteristic X p) {M N : X.Vect} (φ : M ⟶ N) :
+lemma frobeniusPullback_map_hom (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (hX : IsInCharacteristic X p) {M N : (AlgebraicGeometry.Scheme.Vect X)} (φ : M ⟶ N) :
     ((frobeniusPullback X p hX).map φ).hom =
-      (Scheme.Modules.pullback (absoluteFrobenius X p hX)).map φ.hom :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX)).map φ.hom :=
   rfl
 
 /-- **The Frobenius comparison is compatible with composition of restrictions of vector
@@ -269,3 +271,4 @@ end Frobenius
 end AlgebraicGeometry
 
 end
+end Stacks

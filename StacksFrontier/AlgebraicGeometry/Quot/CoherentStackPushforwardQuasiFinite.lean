@@ -47,30 +47,32 @@ object of `Coh_{Y/B}`, and for `h : T' ⟶ T` the base change map
 * [Stacks Project, Tag 0CZG](https://stacks.math.columbia.edu/tag/0CZG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_coherentStackPushforwardQuasiFinite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_coherentStackPushforwardQuasiFinite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_coherentStackPushforwardQuasiFinite B S hS).has_limit _
@@ -101,14 +103,14 @@ theorem CoherentObject.exists_fittingReduction {D : CoherentSituation B S hS}
     ∃ (Z : AlgebraicSpaces B S hS) (i : Z ⟶
         D.space A.T) (G : Modules.{u, u} B S hS Z.obj Z.property),
       IsClosedImmersion B S hS i.hom ∧ IsFinitePresentation B S hS i.hom ∧
-        IsProper B S hS (i ≫ D.projection A.T).hom ∧ G.IsQuasicoherentOnSite ∧
-        G.IsFinitePresentationOnSite ∧ IsFlatOver B S hS Z.property (i ≫ D.projection A.T).hom G ∧
+        IsProper B S hS (i ≫ D.projection A.T).hom ∧ (SheafOfModules.IsQuasicoherentOnSite G) ∧
+        (SheafOfModules.IsFinitePresentationOnSite G) ∧ IsFlatOver B S hS Z.property (i ≫ D.projection A.T).hom G ∧
         Nonempty ((modulePushforward B S hS i).obj G ≅ A.F) := by
   obtain ⟨hp, hU, hproper⟩ := A.properSupport
   have := A.quasicoherent
   have := A.finitePresentation
-  have hqcFit : ∀ r : ℕ, (fittingIdeal B S hS (D.space A.T).obj (D.space A.T).property A.F
-      r).toSheafOfModules.IsQuasicoherentOnSite := fun r ↦
+  have hqcFit : ∀ r : ℕ, (SheafOfModules.IsQuasicoherentOnSite (fittingIdeal B S hS (D.space A.T).obj (D.space A.T).property A.F
+      r).toSheafOfModules) := fun r ↦
     (isFiniteTypeQuasicoherentIdeal_fittingIdeal_of_isFinitePresentationOnSite (D.space A.T) A.F
       A.quasicoherent A.finitePresentation r).1
   obtain ⟨Zs, hZs, -⟩ := exists_fittingClosedSubspaces B S hS (D.space A.T) A.F hqcFit
@@ -170,8 +172,8 @@ theorem exists_finiteReduction (A : CoherentObject D.source) :
     ∃ (Z : AlgebraicSpaces B S hS) (i : Z ⟶ D.source.space A.T)
       (G : Modules.{u, u} B S hS Z.obj Z.property),
       IsClosedImmersion B S hS i.hom ∧ IsFinite B S hS (i ≫ D.mapAt A.T).hom ∧
-        IsFinitePresentation B S hS (i ≫ D.mapAt A.T).hom ∧ G.IsQuasicoherentOnSite ∧
-        G.IsFinitePresentationOnSite ∧
+        IsFinitePresentation B S hS (i ≫ D.mapAt A.T).hom ∧ (SheafOfModules.IsQuasicoherentOnSite G) ∧
+        (SheafOfModules.IsFinitePresentationOnSite G) ∧
         IsFlatOver B S hS Z.property ((i ≫ D.mapAt A.T) ≫ D.target.projection A.T).hom G ∧
         Nonempty ((modulePushforward B S hS i).obj G ≅ A.F) := by
   obtain ⟨Z, i, G, hi, hifp, hZT, hGqc, hGfp, hGflat, he⟩ := A.exists_fittingReduction
@@ -218,7 +220,7 @@ theorem isCoherentModule_pushforward (A : CoherentObject D.source) :
       (modulePushforward B S hS (D.mapAt A.T)).obj A.F :=
     ((modulePushforwardCompIso B S hS i (D.mapAt A.T)).app G).symm ≪≫
       (modulePushforward B S hS (D.mapAt A.T)).mapIso e
-  have hqc : ((modulePushforward B S hS φ).obj G).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS φ).obj G)) :=
     isQuasicoherentOnSite_modulePushforward_isAffineHom B S hS φ (IsFinite.isAffineHom hfin) G
       hGqc
   let hrep := relativelyRepresentable_hom_of_isFinite B S hS φ hfin
@@ -229,10 +231,10 @@ theorem isCoherentModule_pushforward (A : CoherentObject D.source) :
       ((modulePushforwardChartIso B S hS φ hrep).app G).symm
       ((isFinitePresentation_iff_smallBaseChangePushforward_of_isQuasicoherentOnSite B S hS φ
         hfin hfp G hGqc).1 hfpG)
-  have hfpOn : ((modulePushforward B S hS φ).obj G).IsFinitePresentationOnSite :=
+  have hfpOn : (SheafOfModules.IsFinitePresentationOnSite ((modulePushforward B S hS φ).obj G)) :=
     have := hfpφ
-    SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation _
-  have hfpF : ((modulePushforward B S hS (D.mapAt A.T)).obj A.F).IsFinitePresentationOnSite :=
+    Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation _
+  have hfpF : (SheafOfModules.IsFinitePresentationOnSite ((modulePushforward B S hS (D.mapAt A.T)).obj A.F)) :=
     SheafOfModules.IsFinitePresentationOnSite.of_iso e' hfpOn
   have := hfpF
   refine ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso e' hqc, hfpF,
@@ -344,3 +346,4 @@ end CoherentPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

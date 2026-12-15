@@ -25,15 +25,15 @@ Let `f₁, …, fₙ` be a regular sequence in a ring `A` generating an ideal `I
 
 namespace Stacks.RingTheory.Sequence
 
-open _root_.RingTheory.Sequence
+open _root_.RingTheory.Sequence _root_.Stacks.RingTheory.Sequence
 
 variable {R : Type*} [CommRing R]
 
 /-- A concatenation `rs₁ ++ rs₂` is `M`-regular if and only if `rs₁` is weakly `M`-regular and
 `rs₂` is regular on `M ⧸ (rs₁) M`. -/
 theorem isRegular_append_iff {M : Type*} [AddCommGroup M] [Module R M] (rs₁ rs₂ : List R) :
-    IsRegular M (rs₁ ++ rs₂) ↔
-      IsWeaklyRegular M rs₁ ∧ IsRegular (M ⧸ (Ideal.ofList rs₁ • ⊤ : Submodule R M)) rs₂ := by
+    RingTheory.Sequence.IsRegular M (rs₁ ++ rs₂) ↔
+      IsWeaklyRegular M rs₁ ∧ RingTheory.Sequence.IsRegular (M ⧸ (Ideal.ofList rs₁ • ⊤ : Submodule R M)) rs₂ := by
   induction rs₁ generalizing M with
   | nil =>
     refine Iff.symm <| (and_iff_right (.nil R M)).trans ?_
@@ -48,8 +48,8 @@ elements of `A` whose images in `A ⧸ I` form a regular sequence. Then `f ++ g`
 sequence in `A`. -/
 @[stacks 065K]
 theorem isRegular_append_of_isRegular_quotient {A : Type*} [CommRing A] {I : Ideal A}
-    {f g : List A} (hf : IsRegular A f) (hI : Ideal.ofList f = I)
-    (hg : IsRegular (A ⧸ I) (g.map (Ideal.Quotient.mk I))) : IsRegular A (f ++ g) := by
+    {f g : List A} (hf : RingTheory.Sequence.IsRegular A f) (hI : Ideal.ofList f = I)
+    (hg : RingTheory.Sequence.IsRegular (A ⧸ I) (g.map (Ideal.Quotient.mk I))) : RingTheory.Sequence.IsRegular A (f ++ g) := by
   subst hI
   refine (isRegular_append_iff f g).mpr ⟨hf.toIsWeaklyRegular, ?_⟩
   refine ((Submodule.quotEquivOfEq _ _ (by rw [Ideal.smul_eq_mul, Ideal.mul_top])).isRegular_congr

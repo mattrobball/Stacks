@@ -70,8 +70,8 @@ theorem flatPullbackChow_heq_of_comp_eq {A B B' D : Scheme.{u}}
     (u : A ⟶ B) [LocallyOfFiniteType u] [Flat u] (y : B ⟶ D) [LocallyOfFiniteType y] [Flat y]
     (x : A ⟶ B') [LocallyOfFiniteType x] [Flat x] (v : B' ⟶ D) [LocallyOfFiniteType v] [Flat v]
     (hu : u ≫ sB = sA) (hy : y ≫ sD = sB) (hx : x ≫ sB' = sA) (hv : v ≫ sD = sB')
-    {m n m' n' : ℕ} (hum : RelativeDimension u m) (hyn : RelativeDimension y n)
-    (hxm : RelativeDimension x m') (hvn : RelativeDimension v n') (hcomm : u ≫ y = x ≫ v)
+    {m n m' n' : ℕ} (hum : AlgebraicGeometry.RelativeDimension u m) (hyn : AlgebraicGeometry.RelativeDimension y n)
+    (hxm : AlgebraicGeometry.RelativeDimension x m') (hvn : AlgebraicGeometry.RelativeDimension v n') (hcomm : u ≫ y = x ≫ v)
     (hdim : m + n = m' + n') (j : ℤ) (α : chowGroup (fieldChowSituation k) sD j) :
     pb[sA, sB, u, hu, m, hum, j + (n : ℤ)] (pb[sB, sD, y, hy, n, hyn, j] α) ≍
       pb[sA, sB', x, hx, m', hxm, j + (n' : ℤ)] (pb[sB', sD, v, hv, n', hvn, j] α) :=
@@ -91,13 +91,13 @@ private theorem flatPullbackChow_heq_comp {A B D : Scheme.{u}}
     (sD : D ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sD]
     (w : A ⟶ D) [LocallyOfFiniteType w] [Flat w] (u : A ⟶ B) [LocallyOfFiniteType u] [Flat u]
     (f : B ⟶ D) [LocallyOfFiniteType f] [Flat f] (hw : w ≫ sD = sA) (hu : u ≫ sB = sA)
-    (hf : f ≫ sD = sB) {r t n : ℕ} (hwr : RelativeDimension w r) (hut : RelativeDimension u t)
-    (hfn : RelativeDimension f n) (hwuf : w = u ≫ f) (hr : r = t + n) (j : ℤ)
+    (hf : f ≫ sD = sB) {r t n : ℕ} (hwr : AlgebraicGeometry.RelativeDimension w r) (hut : AlgebraicGeometry.RelativeDimension u t)
+    (hfn : AlgebraicGeometry.RelativeDimension f n) (hwuf : w = u ≫ f) (hr : r = t + n) (j : ℤ)
     (α : chowGroup (fieldChowSituation k) sD j) :
     pb[sA, sD, w, hw, r, hwr, j] α ≍
       pb[sA, sB, u, hu, t, hut, j + (n : ℤ)] (pb[sB, sD, f, hf, n, hfn, j] α) :=
   (flatPullbackChow_heq_congr _ sA sD w (u ≫ f) hw (by rw [Category.assoc, hf, hu]) hwuf hr hwr
-    (RelativeDimension.comp_of_flat u f hut hfn) rfl
+    (AlgebraicGeometry.RelativeDimension.comp_of_flat u f hut hfn) rfl
     (flatPullbackFactorsThroughRationalEquivalence_general _ _ _ _ _ _ _ _)
     (flatPullbackFactorsThroughRationalEquivalence_general _ _ _ _ _ _ _ _) α α HEq.rfl).trans
     (flatPullbackChow_comp _ sA sB sD u f hu hf t n hut hfn j _ _
@@ -120,11 +120,11 @@ theorem flatPullbackChow_selfIntersectionProduct_heq (hmul : Δ.FlatPullbackMul)
     [Flat h₂] (hq₁ : q₁ ≫ sV₁ = sV) (hq₂ : q₂ ≫ sV₂ = sV) (hp₁ : p₁ ≫ sW₁ = sW)
     (hp₂ : p₂ ≫ sW₂ = sW) (hh : h ≫ sV = sW) (hh₁ : h₁ ≫ sV₁ = sW₁) (hh₂ : h₂ ≫ sV₂ = sW₂)
     (hc₁ : h ≫ q₁ = p₁ ≫ h₁) (hc₂ : h ≫ q₂ = p₂ ≫ h₂)
-    {nq₁ nq₂ np₁ np₂ t t₁ t₂ N M : ℕ} (hq₁d : RelativeDimension q₁ nq₁)
-    (hq₂d : RelativeDimension q₂ nq₂) (hp₁d : RelativeDimension p₁ np₁)
-    (hp₂d : RelativeDimension p₂ np₂) (ht : RelativeDimension h t)
-    (ht₁ : RelativeDimension h₁ t₁) (ht₂ : RelativeDimension h₂ t₂)
-    (hN : RelativeDimension sV N) (hM' : RelativeDimension sW M) (hM : M = t + N)
+    {nq₁ nq₂ np₁ np₂ t t₁ t₂ N M : ℕ} (hq₁d : AlgebraicGeometry.RelativeDimension q₁ nq₁)
+    (hq₂d : AlgebraicGeometry.RelativeDimension q₂ nq₂) (hp₁d : AlgebraicGeometry.RelativeDimension p₁ np₁)
+    (hp₂d : AlgebraicGeometry.RelativeDimension p₂ np₂) (ht : AlgebraicGeometry.RelativeDimension h t)
+    (ht₁ : AlgebraicGeometry.RelativeDimension h₁ t₁) (ht₂ : AlgebraicGeometry.RelativeDimension h₂ t₂)
+    (hN : AlgebraicGeometry.RelativeDimension sV N) (hM' : AlgebraicGeometry.RelativeDimension sW M) (hM : M = t + N)
     (e₁ : t + nq₁ = np₁ + t₁) (e₂ : t + nq₂ = np₂ + t₂) (i j : ℤ)
     (a : chowGroup (fieldChowSituation k) sV₁ i) (b : chowGroup (fieldChowSituation k) sV₂ j) :
     pb[sW, sV, h, hh, t, ht, (i + nq₁) + (j + nq₂) - N]
@@ -143,7 +143,7 @@ theorem flatPullbackChow_selfIntersectionProduct_heq (hmul : Δ.FlatPullbackMul)
 commutativity: `(x · y) · (x' · y') = (x · x') · (y · y')`. -/
 theorem selfIntersectionProduct_middleFour_heq (hassoc : Δ.IntersectionAssoc)
     (hsymm : Δ.IsSymmetric) {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S)
-    [LocallyOfFiniteType sW] [Smooth sW] [IsSeparated sW] {N : ℕ} (hN : RelativeDimension sW N)
+    [LocallyOfFiniteType sW] [Smooth sW] [IsSeparated sW] {N : ℕ} (hN : AlgebraicGeometry.RelativeDimension sW N)
     (i j i' j' : ℤ) (x : chowGroup (fieldChowSituation k) sW i)
     (y : chowGroup (fieldChowSituation k) sW j) (x' : chowGroup (fieldChowSituation k) sW i')
     (y' : chowGroup (fieldChowSituation k) sW j') :
@@ -177,9 +177,9 @@ theorem selfIntersectionProduct_pullback_pullback_heq (hmul : Δ.FlatPullbackMul
     [IsSeparated sW₂]
     (p₁ : W ⟶ W₁) [LocallyOfFiniteType p₁] [Flat p₁] (p₂ : W ⟶ W₂) [LocallyOfFiniteType p₂]
     [Flat p₂] (hp₁ : p₁ ≫ sW₁ = sW) (hp₂ : p₂ ≫ sW₂ = sW) {n₁ n₂ N₁ N₂ M : ℕ}
-    (hp₁d : RelativeDimension p₁ n₁) (hp₂d : RelativeDimension p₂ n₂)
-    (hN₁ : RelativeDimension sW₁ N₁) (hN₂ : RelativeDimension sW₂ N₂)
-    (hM : RelativeDimension sW M) (e₁ : M = n₁ + N₁) (e₂ : M = n₂ + N₂) (i j i' j' : ℤ)
+    (hp₁d : AlgebraicGeometry.RelativeDimension p₁ n₁) (hp₂d : AlgebraicGeometry.RelativeDimension p₂ n₂)
+    (hN₁ : AlgebraicGeometry.RelativeDimension sW₁ N₁) (hN₂ : AlgebraicGeometry.RelativeDimension sW₂ N₂)
+    (hM : AlgebraicGeometry.RelativeDimension sW M) (e₁ : M = n₁ + N₁) (e₂ : M = n₂ + N₂) (i j i' j' : ℤ)
     (a : chowGroup (fieldChowSituation k) sW₁ i) (b : chowGroup (fieldChowSituation k) sW₂ j)
     (a' : chowGroup (fieldChowSituation k) sW₁ i')
     (b' : chowGroup (fieldChowSituation k) sW₂ j') :
@@ -219,12 +219,12 @@ theorem properChowPushforward_selfIntersectionProduct_heq (hproj : Δ.Projection
     [Flat h₂] (hq₁ : q₁ ≫ sV₁ = sV) (hq₂ : q₂ ≫ sV₂ = sV) (hp₁ : p₁ ≫ sW₁ = sW)
     (hp₂ : p₂ ≫ sW₂ = sW) (hh : h ≫ sV = sW) (hh₁ : h₁ ≫ sV₁ = sW₁) (hh₂ : h₂ ≫ sV₂ = sW₂)
     (hc₁ : h ≫ q₁ = p₁ ≫ h₁) (hc₂ : h ≫ q₂ = p₂ ≫ h₂)
-    {n₁ n₂ m₁ m₂ t₁ t₂ NV NW : ℕ} (hq₁d : RelativeDimension q₁ n₂)
-    (hq₂d : RelativeDimension q₂ n₁) (hp₁d : RelativeDimension p₁ m₂)
-    (hp₂d : RelativeDimension p₂ m₁) (ht₁ : RelativeDimension h₁ t₁)
-    (ht₂ : RelativeDimension h₂ t₂) (hn₁ : RelativeDimension sV₁ n₁)
-    (hm₂ : RelativeDimension sW₂ m₂) (hNV : RelativeDimension sV NV)
-    (hNW : RelativeDimension sW NW) (e₁ : m₁ = t₁ + n₁) (e₂ : m₂ = t₂ + n₂)
+    {n₁ n₂ m₁ m₂ t₁ t₂ NV NW : ℕ} (hq₁d : AlgebraicGeometry.RelativeDimension q₁ n₂)
+    (hq₂d : AlgebraicGeometry.RelativeDimension q₂ n₁) (hp₁d : AlgebraicGeometry.RelativeDimension p₁ m₂)
+    (hp₂d : AlgebraicGeometry.RelativeDimension p₂ m₁) (ht₁ : AlgebraicGeometry.RelativeDimension h₁ t₁)
+    (ht₂ : AlgebraicGeometry.RelativeDimension h₂ t₂) (hn₁ : AlgebraicGeometry.RelativeDimension sV₁ n₁)
+    (hm₂ : AlgebraicGeometry.RelativeDimension sW₂ m₂) (hNV : AlgebraicGeometry.RelativeDimension sV NV)
+    (hNW : AlgebraicGeometry.RelativeDimension sW NW) (e₁ : m₁ = t₁ + n₁) (e₂ : m₂ = t₂ + n₂)
     (eV : NV = n₂ + n₁) (eW : NW = m₂ + m₁) (i j : ℤ)
     (a : chowGroup (fieldChowSituation k) sW₁ i) (b : chowGroup (fieldChowSituation k) sW₂ j) :
     pf[sW, sV, h, hh, (i + m₂) + (j + m₁) - NW]
@@ -256,11 +256,11 @@ theorem properChowPushforward_selfIntersectionProduct_heq (hproj : Δ.Projection
   have : Flat u := MorphismProperty.of_isPullback hS₁.flip inferInstance
   have : IsProper v := MorphismProperty.of_isPullback hS₂.flip inferInstance
   have : Flat v := MorphismProperty.of_isPullback hS₂.flip inferInstance
-  have hud : RelativeDimension u t₁ := RelativeDimension.of_isPullback hS₁.flip ht₁
-  have hvd : RelativeDimension v t₂ := RelativeDimension.of_isPullback hS₂.flip ht₂
-  have hf₁d : RelativeDimension f₁ m₂ := RelativeDimension.of_isPullback hsM.flip hm₂
-  have hf₂d : RelativeDimension f₂ n₁ := RelativeDimension.of_isPullback hsM hn₁
-  have hNM : RelativeDimension (f₁ ≫ sV₁) (m₂ + n₁) := RelativeDimension.comp_of_flat _ _ hf₁d hn₁
+  have hud : AlgebraicGeometry.RelativeDimension u t₁ := AlgebraicGeometry.RelativeDimension.of_isPullback hS₁.flip ht₁
+  have hvd : AlgebraicGeometry.RelativeDimension v t₂ := AlgebraicGeometry.RelativeDimension.of_isPullback hS₂.flip ht₂
+  have hf₁d : AlgebraicGeometry.RelativeDimension f₁ m₂ := AlgebraicGeometry.RelativeDimension.of_isPullback hsM.flip hm₂
+  have hf₂d : AlgebraicGeometry.RelativeDimension f₂ n₁ := AlgebraicGeometry.RelativeDimension.of_isPullback hsM hn₁
+  have hNM : AlgebraicGeometry.RelativeDimension (f₁ ≫ sV₁) (m₂ + n₁) := AlgebraicGeometry.RelativeDimension.comp_of_flat _ _ hf₁d hn₁
   have hus : u ≫ (f₁ ≫ sV₁) = sW := by rw [← Category.assoc, hu₁, Category.assoc, hh₁, hp₁]
   have hvs : v ≫ sV = f₁ ≫ sV₁ := by rw [← hq₁, ← Category.assoc, hv₁]
   -- `h_* = v_* u_*`

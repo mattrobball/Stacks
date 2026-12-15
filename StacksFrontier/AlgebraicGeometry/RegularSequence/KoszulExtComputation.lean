@@ -83,38 +83,38 @@ end Stacks.Limits
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (Y : RingedSite.{u, u, u}) [HasSheafify Y.J AddCommGrpCat.{u}]
+variable (Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 omit [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **The only nonvanishing component of a term of the internal Hom complex into a complex
 concentrated in degree zero** is the one evaluating on the source in the matching degree. -/
-theorem isIso_homDegreeProjection_single
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_homDegreeProjection_single
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (n : ℤ) :
-    IsIso (homDegreeProjection Y E
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.homDegreeProjection Y E
       ((single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (ComplexShape.up ℤ) 0).obj N) n n) := by
-  have hz : ∀ q : ℤ, q ≠ n → IsZero (internalHomSheaf Y (E.X (-q))
+  have hz : ∀ q : ℤ, q ≠ n → IsZero (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf Y (E.X (-q))
       (((single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (ComplexShape.up ℤ) 0).obj N).X (n - q))) := by
     intro q hq
     exact Stacks.SheafOfModules.internalHomSheaf_isZero_of_isZero_target Y
       (isZero_single_obj_X (ComplexShape.up ℤ) 0 N (n - q) (by omega))
-  exact Stacks.Limits.isIso_fan_proj_of_isZero (homDegreeIsLimit Y E _ n) n hz
+  exact Stacks.Limits.isIso_fan_proj_of_isZero (Stacks.AlgebraicGeometry.RingedSite.homDegreeIsLimit Y E _ n) n hz
 
 /-- **The degree-`n` term of the internal Hom complex into a complex concentrated in degree zero
 is `SheafHom(E^{-n}, N)`.** -/
-noncomputable def homDegreeIsoSingle
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (n : ℤ) :
-    (sheafHomComplex Y E
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y E
         ((single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           (ComplexShape.up ℤ) 0).obj N)).obj.X n ≅
-      internalHomSheaf Y (E.X (-n)) N :=
-  have := isIso_homDegreeProjection_single Y E N n
-  asIso (homDegreeProjection Y E _ n n) ≪≫
-    eqToIso (congrArg (internalHomSheaf Y (E.X (-n))) (by rw [sub_self]; rfl))
+      Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf Y (E.X (-n)) N :=
+  have := Stacks.AlgebraicGeometry.RingedSite.isIso_homDegreeProjection_single Y E N n
+  asIso (Stacks.AlgebraicGeometry.RingedSite.homDegreeProjection Y E _ n n) ≪≫
+    eqToIso (congrArg (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf Y (E.X (-n))) (by rw [sub_self]; rfl))
 
 end AlgebraicGeometry.RingedSite
 
@@ -131,7 +131,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
 
 /-- **The Ext sheaves of `O♯/I` are the internal Hom sheaves out of the terms of the Koszul
 complex.** For `φ` whose Koszul complex resolves the quotient, and for every `n`,
@@ -150,11 +150,11 @@ noncomputable def extIsoInternalHom (K : KoszulChainData.{u, u, u} A φ)
         (DerivedCategory.Q.obj
           ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).obj
             (quotient Rc (φ := φ)))) n ≅
-      RingedSite.internalHomSheaf (ringedSite Rc) (K.chain.X n) (quotient Rc (φ := φ)) :=
+      AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (K.chain.X n) (quotient Rc (φ := φ)) :=
   derivedSheafExtIsoHomologyCochain Rc K _ n ≪≫
     Stacks.CochainComplex.intHomologyIsoX _ (sheafHomComplex_d_eq_zero K) n ≪≫
-    RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) (quotient Rc (φ := φ)) n ≪≫
-    eqToIso (congrArg (fun M => RingedSite.internalHomSheaf (ringedSite Rc) M
+    AlgebraicGeometry.RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) (quotient Rc (φ := φ)) n ≪≫
+    eqToIso (congrArg (fun M => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) M
       (quotient Rc (φ := φ))) (congrArg K.chain.X (neg_neg n)))
 
 /-- **The Ext sheaves of `O♯/I` are the internal Hom sheaves out of the exterior powers of
@@ -174,9 +174,9 @@ noncomputable def extIsoInternalHomExteriorPower (K : KoszulChainData.{u, u, u} 
         (DerivedCategory.Q.obj
           ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).obj
             (quotient Rc (φ := φ)))) ((m : ℕ) : ℤ) ≅
-      RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m) (quotient Rc (φ := φ)) :=
+      AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (A.exteriorPower m) (quotient Rc (φ := φ)) :=
   extIsoInternalHom Rc K ((m : ℕ) : ℤ) ≪≫
-    eqToIso (congrArg (fun M => RingedSite.internalHomSheaf (ringedSite Rc) M
+    eqToIso (congrArg (fun M => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) M
       (quotient Rc (φ := φ))) (K.chain_X ((m : ℕ) : ℤ)))
 
 end Stacks.RegularSequence.KoszulChainData

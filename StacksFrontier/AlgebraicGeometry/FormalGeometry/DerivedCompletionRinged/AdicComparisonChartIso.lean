@@ -71,13 +71,15 @@ inverses under the pro-vanishing hypothesis.
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open MonoidalCategory
 open scoped IsMulCommutative
@@ -94,7 +96,7 @@ variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 attribute [local instance]
   RingedSite.hasProductsOfShape_nat_derivedCategory_ringSheaf_adicQuotientFactorization
@@ -137,7 +139,7 @@ theorem isIso_of_forall_isIso_derivedSheafHom_koszulPowerComplex_map
     (h : ∀ k : ℕ, IsIso (((derivedSheafHomBifunctor X).obj
       (op (DerivedCategory.Q.obj (koszulPowerComplex X f k)))).map c)) :
     IsIso c := by
-  obtain ⟨E, g, δ, hT⟩ := distinguished_cocone_triangle c
+  obtain ⟨E, g, δ, hT⟩ := Pretriangulated.distinguished_cocone_triangle c
   have hE₁ : IsDerivedComplete.{u, u, u, u} X (generatedIdealSheaf f) (E⟦(-1 : ℤ)⟧) :=
     isDerivedComplete_of_distTriang X _ (inv_rot_of_distTriang _ hT) hA hB
   have hE : IsDerivedComplete.{u, u, u, u} X (generatedIdealSheaf f) E :=
@@ -166,7 +168,7 @@ variable (X : RingedSite.{u, u, u})
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 attribute [local instance]
   RingedSite.hasProductsOfShape_nat_derivedCategory_ringSheaf_adicQuotientFactorization
@@ -333,3 +335,4 @@ end Chart
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

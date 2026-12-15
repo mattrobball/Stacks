@@ -51,39 +51,40 @@ the isomorphism presheaves enter.
 * [Stacks Project, Tag 003Z](https://stacks.math.columbia.edu/tag/003Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- The isomorphism presheaves of `p` are algebraic spaces: condition (2) of Stacks 045G, for a
 category over the big fppf site written through its structure functor. -/
-abbrev IsAlgebraicSpaceIsom (p : F ⥤ BigFppfOver B S hS) [p.IsFibered] : Prop :=
-  ∀ (U : BigFppfOver B S hS) (x y : p.Fiber U),
-    ∃ Fsp : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B U.left.obj U.left.property Fsp ∧
+abbrev IsAlgebraicSpaceIsom (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) [p.IsFibered] : Prop :=
+  ∀ (U : AlgebraicGeometry.BigFppfOver B S hS) (x y : p.Fiber U),
+    ∃ Fsp : (AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
+      AlgebraicGeometry.IsAlgebraicSpace B U.left.obj U.left.property Fsp ∧
         Nonempty (Fsp ⋙ uliftFunctor.{w, u} ≅
-          ((Over.iteratedSliceBackward U).op ⋙ p.isomPresheaf x y) ⋙ uliftFunctor.{u, w})
+          ((Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf p x y)) ⋙ uliftFunctor.{u, w})
 
 /-- The restriction maps of an approximation functor, read in schemes through the identifications
 of their source and target with the infinitesimal thickenings of the complete local base. -/
 private lemma toScheme_map_eq_adicThickeningι {A A' : FormalBase S} (h : A' = A)
     (hA : B.Contains (Spec (.of A.R))) (c : ∀ n, B.Contains (A'.truncation n)) (n : ℕ)
-    {U W : BigFppfOver B S hS} (hU : U = baseOver B S hS A hA)
+    {U W : AlgebraicGeometry.BigFppfOver B S hS} (hU : U = baseOver B S hS A hA)
     (hW : W = truncationOver B S hS A' c n) (f : W ⟶ U)
-    (hf : (BigFppfOver.toScheme B S hS).map (eqToHom hW.symm ≫ f ≫ eqToHom hU) =
-      adicThickeningι A'.R (maximalIdeal A'.R) n ≫
+    (hf : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hW.symm ≫ f ≫ eqToHom hU) =
+      AlgebraicGeometry.adicThickeningι A'.R (maximalIdeal A'.R) n ≫
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) h)) :
-    (BigFppfOver.toScheme B S hS).map f ≫
-        eqToHom ((congrArg (BigFppfOver.toScheme B S hS).obj hU).trans
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f ≫
+        eqToHom ((congrArg (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj hU).trans
           (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) h.symm)) =
-      eqToHom (congrArg (BigFppfOver.toScheme B S hS).obj hW) ≫
+      eqToHom (congrArg (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj hW) ≫
         Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A'.R ^ (n + 1)))) := by
   subst h hU hW
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at hf ⊢
@@ -94,17 +95,17 @@ attribute [-instance] CategoryTheory.catToReflQuiver in
 functor `G` of `p` and a complete local object `x`, a compatible family of morphisms from the
 levels of `G x` to an object `y` over the base of `x`, lying over the restriction maps, comes
 from a unique morphism `x ⟶ y` over the identity. -/
-theorem existsUnique_hom_of_isApproximationFunctor [p.IsFibered] (hp : p.IsFiberedInGroupoids)
+theorem existsUnique_hom_of_isApproximationFunctor [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hI : IsAlgebraicSpaceIsom p)
     {G : CompleteLocalObjects B S hS p ⥤ FormalObject B S hS p}
     (r : ∀ (x : CompleteLocalObjects B S hS p) (n : ℕ), (G.obj x).level n ⟶ x.obj.obj)
     (hb : ∀ x, (G.obj x).base = chosenBase B S hS p x.obj)
     (htrans : ∀ x n, (G.obj x).transition n ≫ r x (n + 1) = r x n)
     (hι : ∀ x n,
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (r x n) ≫
             eqToHom (chosenBase_eq B S hS p x.obj)) =
-        adicThickeningι (G.obj x).base.R
+        AlgebraicGeometry.adicThickeningι (G.obj x).base.R
           (maximalIdeal (G.obj x).base.R) n ≫
           eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x)))
     (x : CompleteLocalObjects B S hS p) {y : F} (hy : p.obj y = p.obj x.obj.obj)
@@ -113,21 +114,21 @@ theorem existsUnique_hom_of_isApproximationFunctor [p.IsFibered] (hp : p.IsFiber
     ∃! φ : x.obj.obj ⟶ y, p.IsHomLift (𝟙 (p.obj x.obj.obj)) φ ∧ ∀ n, r x n ≫ φ = m n := by
   let A := (G.obj x).base
   have hR : IsNoetherianCompleteLocalRing A.R := ⟨A.noetherian, inferInstance, A.complete⟩
-  have hT : (BigFppfOver.toScheme B S hS).obj (p.obj x.obj.obj) = Spec (.of A.R) :=
-    (congrArg (BigFppfOver.toScheme B S hS).obj (chosenBase_eq B S hS p x.obj)).trans
+  have hT : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x.obj.obj) = Spec (.of A.R) :=
+    (congrArg (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (chosenBase_eq B S hS p x.obj)).trans
       (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x).symm)
-  have hW : ∀ n, (BigFppfOver.toScheme B S hS).obj (p.obj ((G.obj x).level n)) =
+  have hW : ∀ n, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj ((G.obj x).level n)) =
       Spec (.of (A.R ⧸ maximalIdeal A.R ^ (n + 1))) := fun n =>
-    congrArg (BigFppfOver.toScheme B S hS).obj ((G.obj x).level_eq n)
+    congrArg (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((G.obj x).level_eq n)
   let eT := eqToIso hT
   let eW := fun n => eqToIso (hW n)
-  have hιx : ∀ n, (BigFppfOver.toScheme B S hS).map (p.map (r x n)) ≫ eT.hom =
+  have hιx : ∀ n, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map (r x n)) ≫ eT.hom =
       (eW n).hom ≫
         Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A.R ^ (n + 1)))) := fun n =>
     toScheme_map_eq_adicThickeningι (hb x) (chosenContains B S hS p x.obj)
       (G.obj x).contains n (chosenBase_eq B S hS p x.obj) ((G.obj x).level_eq n)
       (p.map (r x n)) (hι x n)
-  exact Stack.existsUnique_hom_of_compatible_truncations p hp (p.obj x.obj.obj) ⟨x.obj.obj, rfl⟩
+  exact AlgebraicGeometry.Stack.existsUnique_hom_of_compatible_truncations p hp (p.obj x.obj.obj) ⟨x.obj.obj, rfl⟩
     ⟨y, hy⟩ (hI _ _ _) hR (fun n => maximalIdeal A.R ^ (n + 1))
     (fun n => Ideal.pow_le_self n.succ_ne_zero) (fun n => Ideal.pow_le_pow_right (Nat.le_succ _))
     (fun n => ⟨n + 1, le_rfl⟩) (fun k => ⟨k, Ideal.pow_le_pow_right (Nat.le_succ k)⟩) eT
@@ -150,7 +151,7 @@ private lemma mono_of_mono_eqToHom_comp_comp_eqToHom {C : Type*} [Category C] {X
 
 /-- In a category fibred in groupoids, a morphism lying over a monomorphism of the base is a
 monomorphism. -/
-private lemma cancel_of_isHomLift_mono (hp : p.IsFiberedInGroupoids) {a b c : F}
+private lemma cancel_of_isHomLift_mono (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {a b c : F}
     (φ : b ⟶ c) [Mono (p.map φ)] {u v : a ⟶ b} (h : u ≫ φ = v ≫ φ) : u = v := by
   have hmap : p.map u = p.map v := by
     rw [← cancel_mono (p.map φ), ← p.map_comp, ← p.map_comp, h]
@@ -166,11 +167,11 @@ private lemma mono_map_of_toScheme_map_eq_adicThickeningι {A A' : FormalBase S}
     (hA : B.Contains (Spec (.of A.R))) (c : ∀ n, B.Contains (A'.truncation n)) (n : ℕ)
     {a b : F} (hW : p.obj a = truncationOver B S hS A' c n) (hU : p.obj b = baseOver B S hS A hA)
     (f : a ⟶ b)
-    (hf : (BigFppfOver.toScheme B S hS).map (eqToHom hW.symm ≫ p.map f ≫ eqToHom hU) =
-      adicThickeningι A'.R (maximalIdeal A'.R) n ≫
+    (hf : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hW.symm ≫ p.map f ≫ eqToHom hU) =
+      AlgebraicGeometry.adicThickeningι A'.R (maximalIdeal A'.R) n ≫
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) h)) :
     Mono (p.map f) := by
-  have : Mono ((BigFppfOver.toScheme B S hS).map (eqToHom hW.symm ≫ p.map f ≫ eqToHom hU)) := by
+  have : Mono ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hW.symm ≫ p.map f ≫ eqToHom hU)) := by
     rw [hf]
     let f : CommRingCat.of A'.R ⟶ CommRingCat.of (A'.R ⧸ maximalIdeal A'.R ^ (n + 1)) :=
       CommRingCat.ofHom (Ideal.Quotient.mk _)
@@ -179,7 +180,7 @@ private lemma mono_map_of_toScheme_map_eq_adicThickeningι {A A' : FormalBase S}
     have : Mono (Spec.map f) := inferInstance
     exact @mono_comp _ _ _ _ _ (Spec.map f) this
       (eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) h)) inferInstance
-  have := (BigFppfOver.toScheme B S hS).mono_of_mono_map this
+  have := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).mono_of_mono_map this
   exact mono_of_mono_eqToHom_comp_comp_eqToHom hW.symm hU _
 
 /-- **Unique extension of compatible families from the restrictions**, the fibrewise half of
@@ -199,10 +200,10 @@ def HasUniqueExtensions (G : CompleteLocalObjects B S hS p ⥤ FormalObject B S 
     (hb : ∀ x, (G.obj x).base = chosenBase B S hS p x.obj),
     (∀ x n, (G.obj x).transition n ≫ r x (n + 1) = r x n) →
     (∀ x n,
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (r x n) ≫
             eqToHom (chosenBase_eq B S hS p x.obj)) =
-        adicThickeningι (G.obj x).base.R
+        AlgebraicGeometry.adicThickeningι (G.obj x).base.R
           (maximalIdeal (G.obj x).base.R) n ≫
           eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x))) →
     ∀ (x : CompleteLocalObjects B S hS p) {y : F} (_ : p.obj y = p.obj x.obj.obj)
@@ -212,7 +213,7 @@ def HasUniqueExtensions (G : CompleteLocalObjects B S hS p ⥤ FormalObject B S 
 
 /-- The isomorphism presheaves of `p` being algebraic spaces, every approximation functor of `p`
 has unique extensions. -/
-theorem hasUniqueExtensions_of_isAlgebraicSpaceIsom [p.IsFibered] (hp : p.IsFiberedInGroupoids)
+theorem hasUniqueExtensions_of_isAlgebraicSpaceIsom [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hI : IsAlgebraicSpaceIsom p) (G : CompleteLocalObjects B S hS p ⥤ FormalObject B S hS p) :
     HasUniqueExtensions G := fun r hb htrans hι x _ hy m hml hm =>
   have := hml
@@ -222,7 +223,7 @@ attribute [-instance] CategoryTheory.catToReflQuiver in
 /-- **Faithfulness of the approximation functor from unique extensions** (Stacks 07X8, Case III,
 with Categories, Lemma 003Z). -/
 theorem faithful_of_isApproximationFunctor_of_hasUniqueExtensions [p.IsFibered]
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {G : CompleteLocalObjects B S hS p ⥤ FormalObject B S hS p} (hU : HasUniqueExtensions G)
     (hG : IsApproximationFunctor B S hS p G) : G.Faithful := by
   obtain ⟨r, hb, -, htrans, hnat, hι⟩ := hG
@@ -263,7 +264,7 @@ theorem faithful_of_isApproximationFunctor_of_hasUniqueExtensions [p.IsFibered]
 /-- **Faithfulness of the approximation functor** (Stacks 07X8, Case III), for a category
 fibred in groupoids whose isomorphism presheaves are algebraic spaces. -/
 theorem faithful_of_isApproximationFunctor_of_isAlgebraicSpaceIsom [p.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (hI : IsAlgebraicSpaceIsom p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hI : IsAlgebraicSpaceIsom p)
     {G : CompleteLocalObjects B S hS p ⥤ FormalObject B S hS p}
     (hG : IsApproximationFunctor B S hS p G) : G.Faithful :=
   faithful_of_isApproximationFunctor_of_hasUniqueExtensions hp
@@ -274,20 +275,20 @@ attribute [-instance] CategoryTheory.catToReflQuiver in
 points. -/
 private theorem FormalObject.Hom.baseMap_closedPoint {X Y : FormalObject B S hS p} (Φ : X ⟶ Y) :
     Φ.baseMap (closedPoint X.base.R) = closedPoint Y.base.R := by
-  have hψ : (BigFppfOver.toScheme B S hS).map
+  have hψ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom (X.level_eq 0).symm ≫ p.map (Φ.app 0) ≫ eqToHom (Y.level_eq 0)) ≫
-        adicThickeningι Y.base.R (maximalIdeal Y.base.R) 0 =
-      adicThickeningι X.base.R (maximalIdeal X.base.R) 0 ≫ Φ.baseMap :=
+        AlgebraicGeometry.adicThickeningι Y.base.R (maximalIdeal Y.base.R) 0 =
+      AlgebraicGeometry.adicThickeningι X.base.R (maximalIdeal X.base.R) 0 ≫ Φ.baseMap :=
     Φ.baseMap_spec.2 0
-  have hpt : adicThickeningι Y.base.R (maximalIdeal Y.base.R) 0
-        ((BigFppfOver.toScheme B S hS).map (eqToHom (X.level_eq 0).symm ≫
+  have hpt : AlgebraicGeometry.adicThickeningι Y.base.R (maximalIdeal Y.base.R) 0
+        ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom (X.level_eq 0).symm ≫
           p.map (Φ.app 0) ≫ eqToHom (Y.level_eq 0))
           (closedPoint (X.base.R ⧸ maximalIdeal X.base.R ^ (0 + 1)))) =
-      Φ.baseMap (adicThickeningι X.base.R (maximalIdeal X.base.R) 0
+      Φ.baseMap (AlgebraicGeometry.adicThickeningι X.base.R (maximalIdeal X.base.R) 0
         (closedPoint (X.base.R ⧸ maximalIdeal X.base.R ^ (0 + 1)))) :=
-    congrArg (fun e : adicThickening X.base.R (maximalIdeal X.base.R) 0 ⟶
+    congrArg (fun e : AlgebraicGeometry.adicThickening X.base.R (maximalIdeal X.base.R) 0 ⟶
         Spec (.of Y.base.R) => e (closedPoint (X.base.R ⧸ maximalIdeal X.base.R ^ (0 + 1)))) hψ
-  have hz : (BigFppfOver.toScheme B S hS).map
+  have hz : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (eqToHom (X.level_eq 0).symm ≫ p.map (Φ.app 0) ≫ eqToHom (Y.level_eq 0))
       (closedPoint (X.base.R ⧸ maximalIdeal X.base.R ^ (0 + 1))) =
       closedPoint (Y.base.R ⧸ maximalIdeal Y.base.R ^ (0 + 1)) :=
@@ -303,7 +304,7 @@ private lemma exists_baseOver_hom_toScheme_map_eq {X Y : FormalObject B S hS p} 
     (hy : Y.base = chosenBase B S hS p y) :
     ∃ ab : baseOver B S hS (chosenBase B S hS p x) (chosenContains B S hS p x) ⟶
       baseOver B S hS (chosenBase B S hS p y) (chosenContains B S hS p y),
-      (BigFppfOver.toScheme B S hS).map ab =
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ab =
         eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) hx).symm ≫ Φ.baseMap ≫
           eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) hy) := by
   have hαS :
@@ -327,10 +328,10 @@ private lemma exists_base_hom_of_formalObject_hom
     (r : ∀ (x : CompleteLocalObjects B S hS p) (n : ℕ), (G.obj x).level n ⟶ x.obj.obj)
     (hb : ∀ x, (G.obj x).base = chosenBase B S hS p x.obj)
     (hι : ∀ x n,
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (r x n) ≫
             eqToHom (chosenBase_eq B S hS p x.obj)) =
-        adicThickeningι (G.obj x).base.R
+        AlgebraicGeometry.adicThickeningι (G.obj x).base.R
           (maximalIdeal (G.obj x).base.R) n ≫
           eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R)) (hb x)))
     {x y : CompleteLocalObjects B S hS p} (Φ : G.obj x ⟶ G.obj y) :
@@ -338,11 +339,11 @@ private lemma exists_base_hom_of_formalObject_hom
       (∀ n, p.map (r x n) ≫ b = p.map (Φ.app n) ≫ p.map (r y n)) ∧
         ∀ f : x.obj ⟶ y.obj, p.map f.hom = b → localBaseMaps B S hS p f := by
   obtain ⟨ab, hab⟩ := exists_baseOver_hom_toScheme_map_eq Φ (hb x) (hb y)
-  have hψ : ∀ n, (BigFppfOver.toScheme B S hS).map
+  have hψ : ∀ n, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (Φ.app n) ≫
           eqToHom ((G.obj y).level_eq n)) ≫
-        adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) n =
-      adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ Φ.baseMap :=
+        AlgebraicGeometry.adicThickeningι (G.obj y).base.R (maximalIdeal (G.obj y).base.R) n =
+      AlgebraicGeometry.adicThickeningι (G.obj x).base.R (maximalIdeal (G.obj x).base.R) n ≫ Φ.baseMap :=
     Φ.baseMap_spec.2
   have hρab : ∀ n,
       (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (r x n) ≫
@@ -352,10 +353,10 @@ private lemma exists_base_hom_of_formalObject_hom
           (eqToHom ((G.obj y).level_eq n).symm ≫ p.map (r y n) ≫
             eqToHom (chosenBase_eq B S hS p y.obj)) := by
     intro n
-    refine (BigFppfOver.toScheme B S hS).map_injective ?_
+    refine (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective ?_
     rw [Functor.map_comp, hι x n, hab, Functor.map_comp, hι y n]
     refine Eq.trans (Category.assoc _ _ _) ?_
-    refine Eq.trans (congrArg (fun z => adicThickeningι (G.obj x).base.R
+    refine Eq.trans (congrArg (fun z => AlgebraicGeometry.adicThickeningι (G.obj x).base.R
       (maximalIdeal (G.obj x).base.R) n ≫ z) (eqToHom_comp_eqToHom_comp_of_eq _ _ _)) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (fun z => z ≫ eqToHom
@@ -366,8 +367,8 @@ private lemma exists_base_hom_of_formalObject_hom
   · simpa only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
       eqToHom_trans, Category.comp_id] using congrArg (fun z => eqToHom ((G.obj x).level_eq n) ≫
         z ≫ eqToHom (chosenBase_eq B S hS p y.obj).symm) (hρab n)
-  have hbm : baseMap B S hS p f = (BigFppfOver.toScheme B S hS).map ab := by
-    change (BigFppfOver.toScheme B S hS).map
+  have hbm : baseMap B S hS p f = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ab := by
+    change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (eqToHom (chosenBase_eq B S hS p x.obj).symm ≫ p.map f.hom ≫
         eqToHom (chosenBase_eq B S hS p y.obj)) = _
     rw [hf]
@@ -390,7 +391,7 @@ with Categories, Lemma 003Z).  A morphism of formal objects induces a morphism o
 bases; a cartesian lift of it to the target, followed by the morphism of the fibre over the
 source given by the unique extension, is a preimage. -/
 theorem full_of_isApproximationFunctor_of_hasUniqueExtensions [p.IsFibered]
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {G : CompleteLocalObjects B S hS p ⥤ FormalObject B S hS p} (hU : HasUniqueExtensions G)
     (hG : IsApproximationFunctor B S hS p G) : G.Full := by
   obtain ⟨r, hb, -, htrans, hnat, hι⟩ := hG
@@ -431,7 +432,7 @@ theorem full_of_isApproximationFunctor_of_hasUniqueExtensions [p.IsFibered]
 /-- **Fullness of the approximation functor** (Stacks 07X8, Case III), for a category fibred in
 groupoids whose isomorphism presheaves are algebraic spaces. -/
 theorem full_of_isApproximationFunctor_of_isAlgebraicSpaceIsom [p.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (hI : IsAlgebraicSpaceIsom p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hI : IsAlgebraicSpaceIsom p)
     {G : CompleteLocalObjects B S hS p ⥤ FormalObject B S hS p}
     (hG : IsApproximationFunctor B S hS p G) : G.Full :=
   full_of_isApproximationFunctor_of_hasUniqueExtensions hp
@@ -441,8 +442,8 @@ theorem full_of_isApproximationFunctor_of_isAlgebraicSpaceIsom [p.IsFibered]
 fibred in groupoids over the big fppf site of `S` whose isomorphism presheaves are algebraic
 spaces is fully faithful. -/
 theorem fullyFaithful_approximationFunctor_of_isAlgebraicSpaceIsomPresheaf
-    (𝒳 : CatFiberedInGroupoids.{u, w, u + 1, v} (BigFppfOver B S hS))
-    (h𝒳 : Stack.IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, w, u + 1, v} (AlgebraicGeometry.BigFppfOver B S hS))
+    (h𝒳 : AlgebraicGeometry.Stack.IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) :
     (approximationFunctor B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids).Full ∧
       (approximationFunctor B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids).Faithful := by
   have : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
@@ -454,25 +455,26 @@ theorem fullyFaithful_approximationFunctor_of_isAlgebraicSpaceIsomPresheaf
 /-- **Stacks 07X8, full faithfulness, for an algebraic stack**: the approximation functor of
 Stacks 07X6 of an algebraic stack over `S` is fully faithful. -/
 theorem fullyFaithful_approximationFunctor_of_isAlgebraicStack
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (h𝒳 : Stack.IsAlgebraicStack.{u, v} B S hS 𝒳.val) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (h𝒳 : AlgebraicGeometry.Stack.IsAlgebraicStack.{u, v} B S hS 𝒳.val) :
     (approximationFunctor B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids).Full ∧
       (approximationFunctor B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids).Faithful :=
   fullyFaithful_approximationFunctor_of_isAlgebraicSpaceIsomPresheaf 𝒳
-    (Stack.isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack B S hS 𝒳 h𝒳)
+    (AlgebraicGeometry.Stack.isAlgebraicSpaceIsomPresheaf_of_isAlgebraicStack B S hS 𝒳 h𝒳)
 
 /-- **Stacks 07X8, fullness, for an object of the 2-category of algebraic stacks**: the
 approximation functor of Stacks 07X6 of an algebraic stack over `S` is full. -/
-theorem full_approximationFunctor_algebraicStacks (𝒳 : Stack.AlgebraicStacks.{u, v} B S hS) :
+theorem full_approximationFunctor_algebraicStacks (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, v} B S hS) :
     (approximationFunctor B S hS 𝒳.val.val.p 𝒳.val.property).Full :=
   (fullyFaithful_approximationFunctor_of_isAlgebraicStack 𝒳.val 𝒳.property).1
 
 /-- **Stacks 07X8, faithfulness, for an object of the 2-category of algebraic stacks**: the
 approximation functor of Stacks 07X6 of an algebraic stack over `S` is faithful. -/
-theorem faithful_approximationFunctor_algebraicStacks (𝒳 : Stack.AlgebraicStacks.{u, v} B S hS) :
+theorem faithful_approximationFunctor_algebraicStacks (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, v} B S hS) :
     (approximationFunctor B S hS 𝒳.val.val.p 𝒳.val.property).Faithful :=
   (fullyFaithful_approximationFunctor_of_isAlgebraicStack 𝒳.val 𝒳.property).2
 
 end Deformation.Artin
 
 end
+end Stacks

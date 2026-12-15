@@ -133,17 +133,19 @@ directly instead.
 * [Stacks Project, Tag 03IQ](https://stacks.math.columbia.edu/tag/03IQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The blowing up of an algebraic space at a closed point -/
 
@@ -169,7 +171,7 @@ theorem eq_closedPointSubspace {X : AlgebraicSpaces B S hS} (z : points B S hS X
     (hz : IsClosed ({z} : Set (points B S hS X.obj))) (W : Subfunctor X.obj)
     (hWc : IsClosedSubspace B S hS W)
     (hWz : Set.range (pointsMap B S hS W.toFunctor W.ι) = {z})
-    (hWr : HasEtaleLocalProperty B S hS W.toFunctor (fun Y : Scheme.{u} => IsReduced Y)) :
+    (hWr : HasEtaleLocalProperty B S hS W.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
     W = (closedPointSubspace B S hS z hz).val :=
   eq_reducedClosedSubspace B S hS X.obj X.property {z} hz W hWc hWz hWr
 
@@ -231,7 +233,7 @@ end IsBlowupAtClosedPoint
 
 in which each `Z_{j+1} ⟶ Z_j` is the blowing up of `Z_j` at a closed point of `Z_j`, indexed by
 its top `Zₘ`.  The bottom identification `Z₀ = X` is carried as an isomorphism `Z₀ ≅ X`. -/
-inductive BlowupTower (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+inductive BlowupTower (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) : AlgebraicSpaces B S hS → Type (u + 1)
   /-- The empty tower: `Z₀` together with its identification with `X`. -/
   | base {Z : AlgebraicSpaces B S hS} (e : Z ≅ X) : BlowupTower B S hS X Z
@@ -394,7 +396,7 @@ the morphism to `X` and with `T = {uᵢ}` for the morphism to the `i`th étale n
 given morphism as a finite sequence of blowings up at closed points lying over the given set of
 points. The equivalence itself is
 AlgebraicGeometry.Space.ClosedPointNeighborhoods.nonempty_globalBlowupFactorization_iff."]
-structure BlowupFactorization (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure BlowupFactorization (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (T : Set (points B S hS X.obj)) (f : Y ⟶ X) where
   /-- The top `Zₘ` of the tower. -/
   top : AlgebraicSpaces B S hS
@@ -509,3 +511,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

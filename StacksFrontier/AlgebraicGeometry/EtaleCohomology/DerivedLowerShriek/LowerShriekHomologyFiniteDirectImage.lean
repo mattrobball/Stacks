@@ -39,7 +39,7 @@ attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 variable (Λ : Type) [Ring Λ] {Z U V : Scheme.{u}} (i : Z ⟶ U) [IsFinite i] (g : U ⟶ V)
   [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g] [CompactSpace V]
-  [QuasiSeparatedSpace V] (jg : CompactificationOf (Over.mk g)) [IsProper (i ≫ g)]
+  [QuasiSeparatedSpace V] (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) [IsProper (i ≫ g)]
   (P : ObjectProperty (EtaleModules.{u, 0} Λ Z)) (hP : ∀ Q, P Q → ∃ m : ℕ, 0 < m ∧ m • 𝟙 Q = 0)
 
 /-- The isomorphism `R⁰ g_!(i_* M) ≅ (g ∘ i)_* M`, natural in `M`, for a finite `i` and sheaves `M`
@@ -65,19 +65,19 @@ def lowerShriekHomologyZeroFiniteDirectImageIso :
     Iso.refl _
   let e₄ : S ⋙ (isTorsionPlus.{u, 0} Λ Z).ι ⋙ etaleModuleDerivedDirectImage.{u, 0} Λ i ⋙ Φ ⋙ H₀ ≅
       S ⋙ (isTorsionPlus.{u, 0} Λ Z).ι ⋙
-        derivedLowerShriek.{u, 0} (i ≫ g) (CompactificationOf.ofProper (i ≫ g)) Λ ⋙ H₀ :=
+        derivedLowerShriek.{u, 0} (i ≫ g) (AlgebraicGeometry.CompactificationOf.ofProper (i ≫ g)) Λ ⋙ H₀ :=
     Functor.isoWhiskerLeft S (Functor.isoWhiskerRight
       (derivedLowerShriekCompDirectImageIsoOfIsFinite Λ i g jg
-        (CompactificationOf.ofProper (i ≫ g))).symm H₀)
+        (AlgebraicGeometry.CompactificationOf.ofProper (i ≫ g))).symm H₀)
   let e₅ : S ⋙ (isTorsionPlus.{u, 0} Λ Z).ι ⋙
-        derivedLowerShriek.{u, 0} (i ≫ g) (CompactificationOf.ofProper (i ≫ g)) Λ ⋙ H₀ ≅
+        derivedLowerShriek.{u, 0} (i ≫ g) (AlgebraicGeometry.CompactificationOf.ofProper (i ≫ g)) Λ ⋙ H₀ ≅
       P.ι ⋙ D₀ ⋙ etaleModuleDerivedDirectImage.{u, 0} Λ (i ≫ g) ⋙ H₀ :=
     Functor.isoWhiskerLeft (S ⋙ (isTorsionPlus.{u, 0} Λ Z).ι)
       (Functor.isoWhiskerRight (derivedLowerShriekOfProperIso Λ (i ≫ g)) H₀)
   let e₆ : P.ι ⋙ D₀ ⋙ etaleModuleDerivedDirectImage.{u, 0} Λ (i ≫ g) ⋙ H₀ ≅
       P.ι ⋙ etaleModuleDirectImage.{u, 0} Λ (i ≫ g) :=
     Functor.isoWhiskerLeft P.ι
-      ((etaleModuleDirectImage.{u, 0} Λ (i ≫ g)).isoRightDerivedPlusSingle 0).symm
+      ((CategoryTheory.Functor.isoRightDerivedPlusSingle (etaleModuleDirectImage.{u, 0} Λ (i ≫ g)) 0)).symm
   e₁ ≪≫ e₂ ≪≫ e₃ ≪≫ e₄ ≪≫ e₅ ≪≫ e₆
 
 end Stacks.EtaleCohomology

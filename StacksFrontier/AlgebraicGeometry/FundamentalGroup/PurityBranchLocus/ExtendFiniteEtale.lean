@@ -51,15 +51,17 @@ maximality of `W`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite étale covers as schemes of finite presentation -/
 
-private def finitePresentationFunctorOfFiniteEtale {T : Scheme.{u}} [IsLocallyNoetherian T] :
+private def finitePresentationFunctorOfFiniteEtale {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian T] :
     FiniteEtaleOver T ⥤ FinitePresentationOver T :=
   ObjectProperty.lift
     (show ObjectProperty (Over T) from fun X ↦ FinitePresentation X.hom)
@@ -67,7 +69,7 @@ private def finitePresentationFunctorOfFiniteEtale {T : Scheme.{u}} [IsLocallyNo
     (fun V ↦ finitePresentation_of_finiteEtale V)
 
 private def finitePresentationBaseChangeFiniteEtaleCompat
-    {S T : Scheme.{u}} [IsLocallyNoetherian S] [IsLocallyNoetherian T] (f : T ⟶ S) :
+    {S T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsLocallyNoetherian T] (f : T ⟶ S) :
     finiteEtaleBaseChange f ⋙ finitePresentationFunctorOfFiniteEtale (T := T) ≅
       finitePresentationFunctorOfFiniteEtale (T := S) ⋙ finitePresentationBaseChange f := by
   let P : ObjectProperty (Over T) := fun X ↦ FinitePresentation X.hom
@@ -78,20 +80,20 @@ private def finitePresentationBaseChangeFiniteEtaleCompat
 /-! ### Transport along isomorphisms of covers -/
 
 /-- Base change along `f` followed by base change along `g` is the identity when `f ≫ g = 𝟙`. -/
-private def finiteEtaleBaseChangeObjIsoSelf {S T : Scheme.{u}} {f : S ⟶ T} {g : T ⟶ S}
+private def finiteEtaleBaseChangeObjIsoSelf {S T : AlgebraicGeometry.Scheme.{u}} {f : S ⟶ T} {g : T ⟶ S}
     (h : f ≫ g = 𝟙 S) (E : FiniteEtaleOver S) :
     (finiteEtaleBaseChange f).obj ((finiteEtaleBaseChange g).obj E) ≅ E :=
   ((finiteEtaleBaseChangeComp f g (𝟙 S) h.symm).app E).symm ≪≫ finiteEtaleBaseChangeId.app E
 
 /-- A property of morphisms stable under base change is invariant under isomorphisms in `Over T`. -/
-private lemma prop_iff_overIso {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
-    {T : Scheme.{u}} {A B : Over T} (e : A ≅ B) : P A.hom ↔ P B.hom :=
+private lemma prop_iff_overIso {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
+    {T : AlgebraicGeometry.Scheme.{u}} {A B : Over T} (e : A ≅ B) : P A.hom ↔ P B.hom :=
   have := MorphismProperty.IsStableUnderBaseChange.respectsIso (P := P)
   MorphismProperty.arrow_mk_iso_iff P
     (Arrow.isoMk ((Over.forget T).mapIso e) (Iso.refl T) (by cat_disch))
 
 /-- Pulling back along `h = f ≫ g` is pulling back along `g`, then along `f`. -/
-private def overPullbackIsoOfComp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z}
+private def overPullbackIsoOfComp {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z}
     (w : f ≫ g = h) (A : Over Z) :
     (Over.pullback h).obj A ≅ (Over.pullback f).obj ((Over.pullback g).obj A) := by
   subst w
@@ -99,8 +101,8 @@ private def overPullbackIsoOfComp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ 
 
 /-- If `P` holds for the pullback of `A` to a larger open, it holds for the pullback to a
 smaller one. -/
-private lemma prop_pullback_ι_of_le {P : MorphismProperty Scheme.{u}}
-    [P.IsStableUnderBaseChange] {S : Scheme.{u}} {V W : S.Opens} (hVW : V ≤ W) {A : Over S}
+private lemma prop_pullback_ι_of_le {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsStableUnderBaseChange] {S : AlgebraicGeometry.Scheme.{u}} {V W : S.Opens} (hVW : V ≤ W) {A : Over S}
     (h : P ((Over.pullback W.ι).obj A).hom) : P ((Over.pullback V.ι).obj A).hom := by
   refine (prop_iff_overIso (overPullbackIsoOfComp (f := S.homOfLE hVW) (g := W.ι) (by simp)
     A)).mpr ?_
@@ -109,7 +111,7 @@ private lemma prop_pullback_ι_of_le {P : MorphismProperty Scheme.{u}}
 /-! ### The punctured spectrum at a generic point of the complement -/
 
 private lemma stalkPullback_eq_puncturedSpectrum_of_genericPoint
-    {S : Scheme.{u}} (U : S.Opens) (x : S) (C : Set S)
+    {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) (x : S) (C : Set S)
     (hCsub : C ⊆ (U : Set S)ᶜ)
     (hCmax : ∀ D : Set S, IsIrreducible D → D ⊆ (U : Set S)ᶜ → C ⊆ D → D = C)
     (hgen : IsGenericPoint x C) :
@@ -119,12 +121,12 @@ private lemma stalkPullback_eq_puncturedSpectrum_of_genericPoint
   · subst y
     have hxU : x ∈ U := by
       change S.fromSpecStalk x (IsLocalRing.closedPoint (S.presheaf.stalk x)) ∈ U at hy
-      simpa only [Scheme.fromSpecStalk_closedPoint] using hy
+      simpa only [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] using hy
     exact (hCsub hgen.mem hxU).elim
   · by_contra hyU
     have hspec : S.fromSpecStalk x y ⤳ x := by
       have hmem : S.fromSpecStalk x y ∈ Set.range (S.fromSpecStalk x) := ⟨y, rfl⟩
-      rwa [Scheme.range_fromSpecStalk] at hmem
+      rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hmem
     have hCsubClosure : C ⊆ closure ({S.fromSpecStalk x y} : Set S) := by
       rw [← hgen.def]
       exact closure_minimal
@@ -136,10 +138,10 @@ private lemma stalkPullback_eq_puncturedSpectrum_of_genericPoint
     have hygen : IsGenericPoint (S.fromSpecStalk x y) C := by
       rw [isGenericPoint_def, hEq]
     exact hy ((S.fromSpecStalk x).isEmbedding.injective (by
-      simpa only [Scheme.fromSpecStalk_closedPoint] using (hgen.eq hygen).symm))
+      simpa only [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] using (hgen.eq hygen).symm))
 
 private lemma exists_genericPoint_maximal_irreducible_subset
-    {S : Scheme.{u}} [IsNoetherian S] (Z : Set S) (hZ : IsClosed Z) (hne : Z.Nonempty) :
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (Z : Set S) (hZ : IsClosed Z) (hne : Z.Nonempty) :
     ∃ (C : Set S) (x : S), IsIrreducible C ∧ IsClosed C ∧ C ⊆ Z ∧
       (∀ D : Set S, IsIrreducible D → D ⊆ Z → C ⊆ D → D = C) ∧ IsGenericPoint x C := by
   classical
@@ -173,20 +175,20 @@ abbrev HasPurity (R : Type u) [CommRing R] [IsLocalRing R] : Prop :=
   (finiteEtaleBaseChange (Stacks.puncturedSpectrum R).ι).EssSurj
 
 private lemma purity_extends_cover_on_stalkOpen
-    {S : Scheme.{u}} (U : S.Opens) (x : S)
+    {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) (x : S)
     (hOpen : (S.fromSpecStalk x) ⁻¹ᵁ U = Stacks.puncturedSpectrum (S.presheaf.stalk x))
     (hPurity : HasPurity (S.presheaf.stalk x))
     (E : FiniteEtaleOver ((S.fromSpecStalk x) ⁻¹ᵁ U).toScheme) :
-    ∃ F : FiniteEtaleOver (Spec (S.presheaf.stalk x)),
+    ∃ F : FiniteEtaleOver (AlgebraicGeometry.Spec (S.presheaf.stalk x)),
       Nonempty ((finiteEtaleBaseChange (((S.fromSpecStalk x) ⁻¹ᵁ U).ι)).obj F ≅ E) := by
   let A := Stacks.puncturedSpectrum (S.presheaf.stalk x)
   let B := (S.fromSpecStalk x) ⁻¹ᵁ U
-  let R := Spec (S.presheaf.stalk x)
+  let R := AlgebraicGeometry.Spec (S.presheaf.stalk x)
   let e : A.toScheme ≅ B.toScheme := R.isoOfEq hOpen.symm
-  let bc {Y Z : Scheme.{u}} (f : Y ⟶ Z) := finiteEtaleBaseChange f
+  let bc {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z) := finiteEtaleBaseChange f
   obtain ⟨F, ⟨i⟩⟩ := hPurity.mem_essImage ((bc e.hom).obj E)
   let leftIso : (bc B.ι).obj F ≅ (bc e.inv).obj ((bc A.ι).obj F) :=
-    (finiteEtaleBaseChangeComp e.inv A.ι B.ι (Scheme.isoOfEq_inv_ι R hOpen.symm).symm).app F
+    (finiteEtaleBaseChangeComp e.inv A.ι B.ι (AlgebraicGeometry.Scheme.isoOfEq_inv_ι R hOpen.symm).symm).app F
   exact ⟨F, ⟨leftIso ≪≫ (bc e.inv).mapIso i ≪≫ finiteEtaleBaseChangeObjIsoSelf e.inv_hom_id E⟩⟩
 
 /-! ### Gluing a cover over an open to a cover over the local scheme -/
@@ -199,26 +201,26 @@ private def isoCommaMk {A B C : Type (u + 1)} [Category.{u} A] [Category.{u} B] 
 to the preimage of `U` forms a glueing datum near `x`, in the sense of
 `AlgebraicGeometry.GlueingNearPoint.glueingDataNearPoint`. -/
 private lemma finiteEtale_glueingDataNearPoint_of_extends
-    {S : Scheme.{u}} (U : S.Opens) (x : S)
-    [IsLocallyNoetherian U.toScheme] [IsLocallyNoetherian (Spec (S.presheaf.stalk x))]
-    [IsLocallyNoetherian (((S.fromSpecStalk x) ⁻¹ᵁ U).toScheme)]
+    {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) (x : S)
+    [AlgebraicGeometry.IsLocallyNoetherian U.toScheme] [AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (S.presheaf.stalk x))]
+    [AlgebraicGeometry.IsLocallyNoetherian (((S.fromSpecStalk x) ⁻¹ᵁ U).toScheme)]
     (E : FiniteEtaleOver U.toScheme)
-    (hE : ∃ L : FiniteEtaleOver (Spec (S.presheaf.stalk x)),
+    (hE : ∃ L : FiniteEtaleOver (AlgebraicGeometry.Spec (S.presheaf.stalk x)),
       Nonempty ((finiteEtaleBaseChange (((S.fromSpecStalk x) ⁻¹ᵁ U).ι)).obj L ≅
         (finiteEtaleBaseChange ((S.fromSpecStalk x) ∣_ U)).obj E)) :
-    ∃ (L : FiniteEtaleOver (Spec (S.presheaf.stalk x)))
+    ∃ (L : FiniteEtaleOver (AlgebraicGeometry.Spec (S.presheaf.stalk x)))
       (D : GlueingNearPoint.glueingDataNearPoint S U x),
       (GlueingNearPoint.openComponent S U x).obj D =
         (show ObjectProperty (Over U.toScheme) from fun X ↦ FinitePresentation X.hom).ι.obj
           ((finitePresentationFunctorOfFiniteEtale (T := U.toScheme)).obj E) ∧
       (GlueingNearPoint.localComponent S U x).obj D =
-        (show ObjectProperty (Over (Spec (S.presheaf.stalk x))) from
+        (show ObjectProperty (Over (AlgebraicGeometry.Spec (S.presheaf.stalk x))) from
           fun X ↦ FinitePresentation X.hom).ι.obj
           ((finitePresentationFunctorOfFiniteEtale
-            (T := Spec (S.presheaf.stalk x))).obj L) := by
+            (T := AlgebraicGeometry.Spec (S.presheaf.stalk x))).obj L) := by
   obtain ⟨L, ⟨i⟩⟩ := hE
   let fpU := finitePresentationFunctorOfFiniteEtale (T := U.toScheme)
-  let fpR := finitePresentationFunctorOfFiniteEtale (T := Spec (S.presheaf.stalk x))
+  let fpR := finitePresentationFunctorOfFiniteEtale (T := AlgebraicGeometry.Spec (S.presheaf.stalk x))
   let fpP := finitePresentationFunctorOfFiniteEtale
     (T := ((S.fromSpecStalk x) ⁻¹ᵁ U).toScheme)
   let overlap :=
@@ -230,27 +232,27 @@ private lemma finiteEtale_glueingDataNearPoint_of_extends
       GlueingNearPoint.restrictLocalToPuncturedLocal, fpU, fpR] using overlap), rfl, rfl⟩
 
 private lemma finiteEtale_glueingDataNearPoint_of_purity
-    {S : Scheme.{u}} (U : S.Opens) (x : S)
+    {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) (x : S)
     (hOpen : (S.fromSpecStalk x) ⁻¹ᵁ U = Stacks.puncturedSpectrum (S.presheaf.stalk x))
     (hPurity : HasPurity (S.presheaf.stalk x))
-    [IsLocallyNoetherian U.toScheme] [IsLocallyNoetherian (Spec (S.presheaf.stalk x))]
-    [IsLocallyNoetherian (((S.fromSpecStalk x) ⁻¹ᵁ U).toScheme)]
+    [AlgebraicGeometry.IsLocallyNoetherian U.toScheme] [AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (S.presheaf.stalk x))]
+    [AlgebraicGeometry.IsLocallyNoetherian (((S.fromSpecStalk x) ⁻¹ᵁ U).toScheme)]
     (E : FiniteEtaleOver U.toScheme) :
-    ∃ (L : FiniteEtaleOver (Spec (S.presheaf.stalk x)))
+    ∃ (L : FiniteEtaleOver (AlgebraicGeometry.Spec (S.presheaf.stalk x)))
       (D : GlueingNearPoint.glueingDataNearPoint S U x),
       (GlueingNearPoint.openComponent S U x).obj D =
         (show ObjectProperty (Over U.toScheme) from fun X ↦ FinitePresentation X.hom).ι.obj
           ((finitePresentationFunctorOfFiniteEtale (T := U.toScheme)).obj E) ∧
       (GlueingNearPoint.localComponent S U x).obj D =
-        (show ObjectProperty (Over (Spec (S.presheaf.stalk x))) from
+        (show ObjectProperty (Over (AlgebraicGeometry.Spec (S.presheaf.stalk x))) from
           fun X ↦ FinitePresentation X.hom).ι.obj
           ((finitePresentationFunctorOfFiniteEtale
-            (T := Spec (S.presheaf.stalk x))).obj L) :=
+            (T := AlgebraicGeometry.Spec (S.presheaf.stalk x))).obj L) :=
   finiteEtale_glueingDataNearPoint_of_extends U x E
     (purity_extends_cover_on_stalkOpen U x hOpen hPurity _)
 
 private lemma neighborhood_model_of_gluingData
-    (S : Scheme.{u}) (U : S.Opens) (x : S) (hU : IsRetrocompact (U : Set S))
+    (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (x : S) (hU : IsRetrocompact (U : Set S))
     (D : GlueingNearPoint.glueingDataNearPoint S U x) :
     ∃ M : GlueingNearPoint.FinitePresentationNeighborhoodModel S U x,
       Nonempty ((Over.pullback U.ι).obj
@@ -280,9 +282,9 @@ extension out over a neighbourhood: the two covers form a glueing datum near `x`
 [Stacks, Tag 0BQ5] comes from a scheme of finite presentation over a neighbourhood of
 `U ∪ {x}`, finite and étale over a smaller such neighbourhood by [Stacks, Tag 0EY3]. -/
 public theorem exists_finiteEtale_extension_neighborhood_of_extends
-    {S : Scheme.{u}} [IsLocallyNoetherian S] (U : S.Opens) (hU : IsRetrocompact (U : Set S))
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S] (U : S.Opens) (hU : IsRetrocompact (U : Set S))
     (x : S) (hx : x ∉ U) (E : FiniteEtaleOver U.toScheme)
-    (hE : ∃ L : FiniteEtaleOver (Spec (S.presheaf.stalk x)),
+    (hE : ∃ L : FiniteEtaleOver (AlgebraicGeometry.Spec (S.presheaf.stalk x)),
       Nonempty ((finiteEtaleBaseChange (((S.fromSpecStalk x) ⁻¹ᵁ U).ι)).obj L ≅
         (finiteEtaleBaseChange ((S.fromSpecStalk x) ∣_ U)).obj E)) :
     ∃ (V : S.Opens) (hUV : U ≤ V) (_hxV : x ∈ V) (F : FiniteEtaleOver V.toScheme),
@@ -294,13 +296,13 @@ public theorem exists_finiteEtale_extension_neighborhood_of_extends
   let P_U : ObjectProperty (Over U.toScheme) := fun Y ↦ FinitePresentation Y.hom
   let iU' := iU ≪≫ eqToIso hDopen
   let iR' := iR ≪≫ eqToIso hDlocal
-  have hFiniteU : IsFinite ((Over.pullback U.ι).obj ambient).hom :=
+  have hFiniteU : AlgebraicGeometry.IsFinite ((Over.pullback U.ι).obj ambient).hom :=
     (prop_iff_overIso iU').mpr E.prop.1
-  have hEtaleU : Etale ((Over.pullback U.ι).obj ambient).hom :=
+  have hEtaleU : AlgebraicGeometry.Etale ((Over.pullback U.ι).obj ambient).hom :=
     (prop_iff_overIso iU').mpr E.prop.2
-  have hFiniteR : IsFinite ((Over.pullback (S.fromSpecStalk x)).obj ambient).hom :=
+  have hFiniteR : AlgebraicGeometry.IsFinite ((Over.pullback (S.fromSpecStalk x)).obj ambient).hom :=
     (prop_iff_overIso iR').mpr L.prop.1
-  have hEtaleR : Etale ((Over.pullback (S.fromSpecStalk x)).obj ambient).hom :=
+  have hEtaleR : AlgebraicGeometry.Etale ((Over.pullback (S.fromSpecStalk x)).obj ambient).hom :=
     (prop_iff_overIso iR').mpr L.prop.2
   obtain ⟨Vf, hUVf, _, hxVf, hFiniteVf⟩ :=
     GlueingNearPoint.exists_open_isFinite S U x hx hU M hFiniteU hFiniteR
@@ -309,9 +311,9 @@ public theorem exists_finiteEtale_extension_neighborhood_of_extends
   let V := Vf ⊓ Ve
   have hUV : U ≤ V := le_inf hUVf hUVe
   have hxV : x ∈ V := ⟨hxVf, hxVe⟩
-  have hFiniteV : IsFinite ((Over.pullback V.ι).obj ambient).hom :=
+  have hFiniteV : AlgebraicGeometry.IsFinite ((Over.pullback V.ι).obj ambient).hom :=
     prop_pullback_ι_of_le inf_le_left hFiniteVf
-  have hEtaleV : Etale ((Over.pullback V.ι).obj ambient).hom :=
+  have hEtaleV : AlgebraicGeometry.Etale ((Over.pullback V.ι).obj ambient).hom :=
     prop_pullback_ι_of_le inf_le_right hEtaleVe
   let Z := (Over.pullback V.ι).obj ambient
   let F : FiniteEtaleOver V.toScheme :=
@@ -328,7 +330,7 @@ public theorem exists_finiteEtale_extension_neighborhood_of_extends
     ((Over.forget U.toScheme).mapIso iExtend') iExtend'.hom.w⟩⟩
 
 private lemma exists_finiteEtale_extension_neighborhood
-    {S : Scheme.{u}} [IsNoetherian S] (U : S.Opens) (x : S) (hx : x ∉ U)
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (U : S.Opens) (x : S) (hx : x ∉ U)
     (hOpen : (S.fromSpecStalk x) ⁻¹ᵁ U = Stacks.puncturedSpectrum (S.presheaf.stalk x))
     (hPurity : HasPurity (S.presheaf.stalk x)) (E : FiniteEtaleOver U.toScheme) :
     ∃ (V : S.Opens) (hUV : U ≤ V) (_hxV : x ∈ V) (F : FiniteEtaleOver V.toScheme),
@@ -344,13 +346,13 @@ such that purity holds for `𝒪_{X, x}` at every point `x` outside the image of
 finite étale cover of `U` is the restriction of a finite étale cover of `X`. -/
 @[stacks 0EY7]
 theorem essSurj_finiteEtaleBaseChange_of_hasPurity
-    {X U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X]
+    {X U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
     (h : ∀ x : X, x ∉ j.opensRange → HasPurity (X.presheaf.stalk x)) :
     (finiteEtaleBaseChange j).EssSurj := by
   classical
   refine ⟨fun E ↦ ?_⟩
   let U₀ : X.Opens := j.opensRange
-  let e₀ : U ≅ U₀.toScheme := IsOpenImmersion.isoOfRangeEq j U₀.ι (by simp [U₀])
+  let e₀ : U ≅ U₀.toScheme := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq j U₀.ι (by simp [U₀])
   let E₀ := (finiteEtaleBaseChange e₀.inv).obj E
   have hE₀ : Nonempty ((finiteEtaleBaseChange e₀.hom).obj E₀ ≅ E) :=
     ⟨finiteEtaleBaseChangeObjIsoSelf e₀.hom_inv_id E⟩
@@ -359,7 +361,7 @@ theorem essSurj_finiteEtaleBaseChange_of_hasPurity
       Nonempty ((finiteEtaleBaseChange (X.homOfLE hUV)).obj F ≅ E₀)
   have hExt₀ : Ext U₀ :=
     ⟨le_rfl, E₀, ⟨eqToIso (congrArg (fun f ↦ (finiteEtaleBaseChange f).obj E₀)
-      (Scheme.homOfLE_rfl X U₀)) ≪≫ finiteEtaleBaseChangeId.app E₀⟩⟩
+      (AlgebraicGeometry.Scheme.homOfLE_rfl X U₀)) ≪≫ finiteEtaleBaseChangeId.app E₀⟩⟩
   obtain ⟨W, -, hWmax⟩ := exists_maximal_ge_of_wellFoundedGT Ext U₀ hExt₀
   obtain ⟨hU₀W, EW, ⟨iW⟩⟩ := hWmax.1
   have hWtop : W = ⊤ := by
@@ -376,19 +378,20 @@ theorem essSurj_finiteEtaleBaseChange_of_hasPurity
         (h x (fun hx ↦ hxW (hU₀W hx))) EW
     have hExtV : Ext V :=
       ⟨hU₀W.trans hWV, EV, ⟨(finiteEtaleBaseChangeComp (X.homOfLE hU₀W) (X.homOfLE hWV) _
-          (Scheme.homOfLE_homOfLE X hU₀W hWV).symm).app EV ≪≫
+          (AlgebraicGeometry.Scheme.homOfLE_homOfLE X hU₀W hWV).symm).app EV ≪≫
         (finiteEtaleBaseChange (X.homOfLE hU₀W)).mapIso iWV ≪≫ iW⟩⟩
     exact hxW (hWmax.2 hExtV hWV hxV)
   let eTop : W.toScheme ≅ X := X.isoOfEq hWtop ≪≫ X.topIso
   have hFinalMap : j ≫ eTop.inv = e₀.hom ≫ X.homOfLE hU₀W := by
-    have heTop : eTop.hom = W.ι := by simp [eTop, Scheme.isoOfEq_hom_ι]
+    have heTop : eTop.hom = W.ι := by simp [eTop, AlgebraicGeometry.Scheme.isoOfEq_hom_ι]
     apply (cancel_mono eTop.hom).1
     rw [Category.assoc, eTop.inv_hom_id, Category.comp_id, Category.assoc, heTop,
-      Scheme.homOfLE_ι]
-    exact (IsOpenImmersion.isoOfRangeEq_hom_fac j U₀.ι (by simp [U₀])).symm
+      AlgebraicGeometry.Scheme.homOfLE_ι]
+    exact (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac j U₀.ι (by simp [U₀])).symm
   exact ⟨(finiteEtaleBaseChange eTop.inv).obj EW,
     ⟨((finiteEtaleBaseChangeComp j eTop.inv).app EW).symm ≪≫
       (finiteEtaleBaseChangeComp e₀.hom (X.homOfLE hU₀W) _ hFinalMap).app EW ≪≫
       (finiteEtaleBaseChange e₀.hom).mapIso iW ≪≫ Classical.choice hE₀⟩⟩
 
 end AlgebraicGeometry
+end Stacks

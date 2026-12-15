@@ -51,8 +51,9 @@ are assembled from an open cover of the preimage.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Set PrimeSpectrum
-open scoped AlgebraicGeometry TensorProduct
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Set _root_.PrimeSpectrum _root_.AlgebraicGeometry.PrimeSpectrum
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -594,7 +595,7 @@ private theorem exists_finite_affine_cover_preimage
 
 /-- The finite affine cover over a base chart together with its common dense good locus. -/
 private structure AffineCommonGoodData
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (V : S.affineOpens) where
   charts : Set X.affineOpens
@@ -626,7 +627,7 @@ private structure AffineCommonGoodData
 preimage have a common dense open where their coordinate algebras, section modules, and pairwise
 overlap quotients satisfy the affine generic-flatness conclusion. -/
 private theorem exists_dense_open_affine_common_good
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (V : S.affineOpens) :
@@ -747,7 +748,7 @@ private theorem exists_dense_open_affine_common_good
 
 /-- A choice of common good data over an affine open of the base. -/
 private noncomputable def affineCommonGoodDataChoice
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (V : S.affineOpens) :
     AffineCommonGoodData f F V :=
@@ -756,7 +757,7 @@ private noncomputable def affineCommonGoodDataChoice
 /-- The open subset of an affine open of the base over which the chosen common good data holds,
 viewed as an open of the base. -/
 private noncomputable def affineCommonGoodChartOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (V : S.affineOpens) : S.Opens := by
   let : IsOpenImmersion V.property.fromSpec := V.property.isOpenImmersion_fromSpec
@@ -766,7 +767,7 @@ private noncomputable def affineCommonGoodChartOpen
 
 /-- The common good loci on all affine base charts assemble to a dense open of the base. -/
 private noncomputable def affineCommonGoodOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] : S.Opens :=
   ⨆ V : S.affineOpens, affineCommonGoodChartOpen f F V
@@ -774,7 +775,7 @@ private noncomputable def affineCommonGoodOpen
 /-- The open subset of the base over which all affine generic-flatness conclusions hold is
 dense. -/
 private theorem affineCommonGoodOpen_dense
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     Dense (affineCommonGoodOpen f F : Set S) := by
@@ -806,7 +807,7 @@ private theorem affineCommonGoodOpen_dense
 
 /-- A point in the assembled good open belongs to one of the affine good loci. -/
 private theorem mem_affineCommonGoodOpen_iff
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (y : S) :
     y ∈ affineCommonGoodOpen f F ↔
@@ -823,7 +824,7 @@ private theorem mem_affineCommonGoodOpen_iff
 /-- Every point of the good open subset of the base lies in a basic open set of some affine open
 on which the chosen common good data holds. -/
 private theorem exists_affine_common_good_at_mem
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] {y : S}
     (hy : y ∈ affineCommonGoodOpen f F) :
@@ -878,7 +879,7 @@ private theorem isZariskiLocalAtTarget_quasiSeparated :
 /-- The dense open of the base produced for generic flatness has quasi-separated restricted
 morphism. -/
 private theorem affineCommonGoodOpen_quasiSeparated
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     QuasiSeparated (f.resLE (affineCommonGoodOpen f F)
@@ -1009,7 +1010,7 @@ private theorem affineGood_pullback_flat
 /-- Every point over the good open subset of the base has a compatible pair of affine charts and
 a section of the base on whose basic open set the good-away condition holds. -/
 private theorem exists_affine_good_neighborhood
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (x : (f ⁻¹ᵁ affineCommonGoodOpen f F).toScheme) :
@@ -1044,7 +1045,7 @@ private theorem exists_affine_good_neighborhood
 /-- Every point over the good open subset of the base lies in the range of an open immersion
 along which the module becomes flat and finitely presented over the base. -/
 private theorem exists_openImmersion_sheaf_good
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (x : (f ⁻¹ᵁ affineCommonGoodOpen f F).toScheme) :
@@ -1154,7 +1155,7 @@ private theorem exists_openImmersion_sheaf_good
 
 /-- Over the good open subset of the base the module is flat and finitely presented. -/
 private theorem affineCommonGoodOpen_sheaf_properties
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     AlgebraicGeometry.IsFlatOver
@@ -1238,7 +1239,7 @@ private theorem exists_resLE_appLE_of_good_neighborhood
       (R →+* T) → Prop}
     (hPa : RingHom.StableUnderCompositionWithLocalizationAwayTarget Q)
     (hPl : RingHom.LocalizationAwayPreserves Q)
-    (f : X ⟶ S) [IsReduced S] [LocallyOfFiniteType f] [QuasiCompact f]
+    (f : X ⟶ S) [AlgebraicGeometry.IsReduced S] [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (x : (f ⁻¹ᵁ affineCommonGoodOpen f F).toScheme)
     (hQ : ∀ (V : S.affineOpens) (W : X.affineOpens) (hWV : W.val ≤ f ⁻¹ᵁ V.val) (a : Γ(S, V.val)),
@@ -1267,7 +1268,7 @@ quasi-coherent module become flat and finitely presented over a common dense
 open of a reduced base. -/
 @[stacks 052B, ega "IV 8.9.4" "more general"]
 public theorem exists_dense_open_flat_finitePresentation
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced S]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsReduced S]
     [LocallyOfFiniteType f] [QuasiCompact f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     ∃ U : S.Opens,
@@ -1300,3 +1301,4 @@ public theorem exists_dense_open_flat_finitePresentation
       infer_instance
 
 end AlgebraicGeometry
+end Stacks

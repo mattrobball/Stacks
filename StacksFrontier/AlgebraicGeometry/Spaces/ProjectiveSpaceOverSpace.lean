@@ -25,15 +25,17 @@ This is the compactification of `𝔸ⁿ_Y` used in the proof of Chow's lemma fo
 * [Stacks Project, Tag 088N](https://stacks.math.columbia.edu/tag/088N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`𝔸ⁿ_Y` is an open subspace of `ℙⁿ_Y`, which is proper over `Y`.** For an algebraic space
 `Y` over `S` there are an algebraic space `P` (the product of `Y` with `ℙⁿ_S`), a proper
@@ -50,7 +52,7 @@ theorem exists_isProper_isOpenImmersion_affineSpaceOver
   let F := Over.post (X := B.obj hS) B.inclusion
   let E : BigFppfOver B S hS := Over.mk (ObjectProperty.homMk
     (X := B.obj (B.contains_affineSpace hS n)) (Y := B.obj hS)
-    (AffineSpace.over (ULift.{u} (Fin n)) S).hom)
+    (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom)
   have hPpr := isProper_projectiveSpaceOver n S
   have hPn : B.Contains (projectiveSpaceOver n S) :=
     @contains_of_locallyOfFiniteType_of_quasiCompact B S hS (Over.mk (𝟙 (B.obj hS))) _
@@ -64,7 +66,7 @@ theorem exists_isProper_isOpenImmersion_affineSpaceOver
     intro T
     simp
   have hbc := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    ((@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}).inverseImage
+    ((@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}).inverseImage
       (BigFppfOver.toScheme B S hS))
   have hk₀ : IsOpenImmersion B S hS (prod.map (yoneda.map α) (𝟙 Y)) :=
     hbc.of_isPullback (IsPullback.of_prod_fst_with_id (yoneda.map α) Y)
@@ -76,7 +78,7 @@ theorem exists_isProper_isOpenImmersion_affineSpaceOver
     prod.braiding _ _ ≪≫ prod.mapIso eR (Iso.refl Y)
   have hQ : IsAlgebraicSpace B S hS (yoneda.obj Pₛ ⨯ Y) := isAlgebraicSpace_prod_yoneda_obj Pₛ hY
   have : (MorphismProperty.presheaf ((@AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u}).inverseImage (BigFppfOver.toScheme B S hS))).RespectsIso :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}).inverseImage (BigFppfOver.toScheme B S hS))).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine ⟨yoneda.obj Pₛ ⨯ Y, hQ, prod.snd, d.hom ≫ prod.map (yoneda.map α) (𝟙 Y), ?_,
     MorphismProperty.RespectsIso.precomp _ d.hom _ hk₀, ?_⟩
@@ -87,3 +89,4 @@ theorem exists_isProper_isOpenImmersion_affineSpaceOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -83,8 +83,8 @@ The common universe is the one the existing total Čech complex API is stated at
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -219,7 +219,7 @@ theorem rightAcyclic_cechSections
     (A : SheafOfModules.{u} R)
     (h : ∀ (s : Fin (n + 1) → I) (i : ℕ), 0 < i →
       IsZero (((SheafOfModules.evaluation.{u} R (op (⨅ k, U (s k)))).rightDerived i).obj A)) :
-    (cechSections X U R n).rightAcyclic A := by
+    (CategoryTheory.Functor.rightAcyclic (cechSections X U R n) A) := by
   rw [Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived]
   intro i hi
   obtain ⟨e⟩ := Stacks.Cohomology.rightDerived_comp_iso_of_preservesHomology
@@ -289,9 +289,9 @@ theorem quasiIso_cechSections_map
       IsZero (((SheafOfModules.evaluation.{u} R
         (op (⨅ k, U (s k)))).rightDerived i).obj (K.X q))) :
     QuasiIso (((cechSections X U R n).mapHomologicalComplex (up ℤ)).map φ) :=
-  Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic _ φ hK hL
+  CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic _ φ hK hL
     (fun q => rightAcyclic_cechSections X U R n (K.X q) fun s i hi => hacyclic s q i hi)
-    (fun q => have := hLinj q; Functor.rightAcyclic_of_injective _ _)
+    (fun q => have := hLinj q; CategoryTheory.Functor.rightAcyclic_of_injective _ _)
 
 /-- **The Čech cochains in a fixed integer degree carry a quasi-isomorphism of bounded below
 complexes to a quasi-isomorphism.** In negative Čech degrees both complexes vanish. -/
@@ -406,9 +406,9 @@ theorem isIso_globalSectionsToDerived_of_injective
     IsIso ((globalSectionsToDerivedNat X R).app L) := by
   have hunit : IsIso ((abelianGlobalSections X R).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient (SheafOfModules.{u} R)).obj L)) := by
-    refine Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
+    refine CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
     have := hL n
-    exact Functor.rightAcyclic_of_injective _ _
+    exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
   rw [globalSectionsToDerivedNat_app_eq]
   have h2 : IsIso ((globalSectionsHomotopyBridgeIso X R).inv.app L) := inferInstance
   have h5 : IsIso ((StacksDraft.DerivedSectionsComparison.quotientQhIsoQ

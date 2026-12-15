@@ -45,30 +45,32 @@ Lemmas 038V and 038O, neither of which is available yet.
 * [Stacks Project, Tag 033B](https://stacks.math.columbia.edu/tag/033B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme smooth over a reduced affine scheme is reduced.** On an affine open of the source
 the sections form a smooth algebra over the global sections of the target, which are reduced, so
 Stacks 033B applies; reducedness is local on the source. -/
-public theorem isReduced_of_smooth_of_isAffine {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
-    [IsAffine Y] [IsReduced Y] : IsReduced X := by
-  have h : ∀ i, IsReduced (X.affineCover.X i) := fun i => by
-    have hsmooth : Smooth (X.affineCover.f i ≫ f) :=
-      HasRingHomProperty.comp_of_isOpenImmersion @Smooth (X.affineCover.f i) f ‹Smooth f›
+public theorem isReduced_of_smooth_of_isAffine {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsReduced Y] : AlgebraicGeometry.IsReduced X := by
+  have h : ∀ i, AlgebraicGeometry.IsReduced (X.affineCover.X i) := fun i => by
+    have hsmooth : AlgebraicGeometry.Smooth (X.affineCover.f i ≫ f) :=
+      AlgebraicGeometry.HasRingHomProperty.comp_of_isOpenImmersion @AlgebraicGeometry.Smooth (X.affineCover.f i) f ‹AlgebraicGeometry.Smooth f›
     let φ := ((X.affineCover.f i ≫ f).appTop).hom
     let : Algebra Γ(Y, ⊤) Γ(X.affineCover.X i, ⊤) := φ.toAlgebra
     let : Algebra.Smooth Γ(Y, ⊤) Γ(X.affineCover.X i, ⊤) :=
-      (HasRingHomProperty.appTop @Smooth (X.affineCover.f i ≫ f) hsmooth).toAlgebra
+      (AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Smooth (X.affineCover.f i ≫ f) hsmooth).toAlgebra
     let : _root_.IsReduced Γ(X.affineCover.X i, ⊤) :=
       Algebra.isReduced_of_smooth Γ(Y, ⊤) Γ(X.affineCover.X i, ⊤)
-    exact isReduced_of_isAffine_isReduced (X.affineCover.X i)
-  exact IsReduced.of_openCover X X.affineCover
+    exact AlgebraicGeometry.isReduced_of_isAffine_isReduced (X.affineCover.X i)
+  exact AlgebraicGeometry.IsReduced.of_openCover X X.affineCover
 
 /-- **Stacks Project, Tag 056T**, the geometric-reducedness conclusion: a smooth morphism of
 schemes is geometrically reduced, that is, its base change to every field-valued point of the
@@ -79,14 +81,15 @@ being the same thing as a field extension of `k`. -/
 @[stacks 056T "geometrically reduced",
   ega "IV 17.15.2" "smooth ⇒ reduced",
   sga "1 II 3.1" "base a field, reduced", ega "IV 7.3.9" "special case"]
-public theorem geometricallyReduced_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] :
-    GeometricallyReduced f := by
-  rw [geometricallyReduced_iff, geometrically_iff_of_isClosedUnderIsomorphisms]
+public theorem geometricallyReduced_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f] :
+    AlgebraicGeometry.GeometricallyReduced f := by
+  rw [AlgebraicGeometry.geometricallyReduced_iff, AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms]
   intro K _ y
-  have : Smooth (pullback.snd f y) :=
-    MorphismProperty.of_isPullback (P := @Smooth) (IsPullback.of_hasPullback f y) ‹Smooth f›
+  have : AlgebraicGeometry.Smooth (pullback.snd f y) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth) (IsPullback.of_hasPullback f y) ‹AlgebraicGeometry.Smooth f›
   exact isReduced_of_smooth_of_isAffine (pullback.snd f y)
 
 end AlgebraicGeometry
 
 end
+end Stacks

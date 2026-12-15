@@ -27,28 +27,30 @@ given isomorphisms.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.IsCofiltered
+open scoped _root_.CategoryTheory _root_.CategoryTheory.IsCofiltered
 
-variable {𝒦 : Type*} [Category* 𝒦] [IsCofiltered 𝒦] {𝒟 : Type*} [Category* 𝒟] {Φ : 𝒦 → 𝒟}
+variable {𝒦 : Type*} [Category* 𝒦] [CategoryTheory.IsCofiltered 𝒦] {𝒟 : Type*} [Category* 𝒟] {Φ : 𝒦 → 𝒟}
   (e : ∀ {j k : 𝒦}, (j ⟶ k) → (Φ k ≅ Φ j))
   (he : ∀ {j k l : 𝒦} (g : j ⟶ k) (h : k ⟶ l), e (g ≫ h) = e h ≪≫ e g)
 
 /-- The comparison `Φ j ≅ Φ k` through the chosen cone `min j k`. -/
 noncomputable def isoSystemComparison (j k : 𝒦) : Φ j ≅ Φ k :=
-  e (minToLeft j k) ≪≫ (e (minToRight j k)).symm
+  e (CategoryTheory.IsCofiltered.minToLeft j k) ≪≫ (e (CategoryTheory.IsCofiltered.minToRight j k)).symm
 
-omit [IsCofiltered 𝒦] in
+omit [CategoryTheory.IsCofiltered 𝒦] in
 include he in
 /-- The isomorphism attached to an identity is the identity. -/
-lemma isoSystem_id (j : 𝒦) : e (𝟙 j) = Iso.refl _ := by
+lemma isoSystem_id (j : 𝒦) : e (𝟙 j) = CategoryTheory.Iso.refl _ := by
   have h := he (𝟙 j) (𝟙 j)
-  rw [Category.id_comp] at h
+  rw [CategoryTheory.Category.id_comp] at h
   ext
-  have h' := congrArg Iso.hom h
-  simp only [Iso.trans_hom] at h'
-  simpa using (cancel_epi (e (𝟙 j)).hom).1 (h'.symm.trans (Category.comp_id _).symm)
+  have h' := congrArg CategoryTheory.Iso.hom h
+  simp only [CategoryTheory.Iso.trans_hom] at h'
+  simpa using (CategoryTheory.cancel_epi (e (𝟙 j)).hom).1 (h'.symm.trans (CategoryTheory.Category.comp_id _).symm)
 
-omit [IsCofiltered 𝒦] in
+omit [CategoryTheory.IsCofiltered 𝒦] in
 include he in
 /-- Restricting a cone along a morphism into its vertex does not change the comparison. -/
 lemma isoSystem_restrict {m j k m' : 𝒦} (a : m ⟶ j) (b : m ⟶ k) (w : m' ⟶ m) :
@@ -61,17 +63,17 @@ include he in
 /-- **The comparison does not depend on the cone.** -/
 lemma isoSystem_cone_eq {m m' j k : 𝒦} (a : m ⟶ j) (b : m ⟶ k) (a' : m' ⟶ j) (b' : m' ⟶ k) :
     e a ≪≫ (e b).symm = e a' ≪≫ (e b').symm := by
-  let n := min m m'
-  let c := minToLeft m m'
-  let c' := minToRight m m'
-  let p := eqHom (c ≫ a) (c' ≫ a')
+  let n := CategoryTheory.IsCofiltered.min m m'
+  let c := CategoryTheory.IsCofiltered.minToLeft m m'
+  let c' := CategoryTheory.IsCofiltered.minToRight m m'
+  let p := CategoryTheory.IsCofiltered.eqHom (c ≫ a) (c' ≫ a')
   have hp : p ≫ c ≫ a = p ≫ c' ≫ a' := by
-    simpa only [Category.assoc] using eq_condition (c ≫ a) (c' ≫ a')
-  let r := eqHom (p ≫ c ≫ b) (p ≫ c' ≫ b')
+    simpa only [CategoryTheory.Category.assoc] using CategoryTheory.IsCofiltered.eq_condition (c ≫ a) (c' ≫ a')
+  let r := CategoryTheory.IsCofiltered.eqHom (p ≫ c ≫ b) (p ≫ c' ≫ b')
   have hr : r ≫ p ≫ c ≫ b = r ≫ p ≫ c' ≫ b' := by
-    simpa only [Category.assoc] using eq_condition (p ≫ c ≫ b) (p ≫ c' ≫ b')
+    simpa only [CategoryTheory.Category.assoc] using CategoryTheory.IsCofiltered.eq_condition (p ≫ c ≫ b) (p ≫ c' ≫ b')
   rw [isoSystem_restrict e he a b (r ≫ p ≫ c), isoSystem_restrict e he a' b' (r ≫ p ≫ c')]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [hp, hr]
 
 include he in
@@ -84,10 +86,10 @@ include he in
 /-- **The comparisons compose.** -/
 lemma isoSystemComparison_trans (j k l : 𝒦) :
     isoSystemComparison e j k ≪≫ isoSystemComparison e k l = isoSystemComparison e j l := by
-  let m := min (min j k) l
-  let t : m ⟶ j := minToLeft _ _ ≫ minToLeft j k
-  let s : m ⟶ k := minToLeft _ _ ≫ minToRight j k
-  let v : m ⟶ l := minToRight _ _
+  let m := CategoryTheory.IsCofiltered.min (CategoryTheory.IsCofiltered.min j k) l
+  let t : m ⟶ j := CategoryTheory.IsCofiltered.minToLeft _ _ ≫ CategoryTheory.IsCofiltered.minToLeft j k
+  let s : m ⟶ k := CategoryTheory.IsCofiltered.minToLeft _ _ ≫ CategoryTheory.IsCofiltered.minToRight j k
+  let v : m ⟶ l := CategoryTheory.IsCofiltered.minToRight _ _
   rw [isoSystemComparison_eq e he t s, isoSystemComparison_eq e he s v,
     isoSystemComparison_eq e he t v]
   ext
@@ -102,3 +104,4 @@ lemma isoSystemComparison_of_hom {j k : 𝒦} (g : j ⟶ k) :
   simp
 
 end CategoryTheory.IsCofiltered
+end Stacks

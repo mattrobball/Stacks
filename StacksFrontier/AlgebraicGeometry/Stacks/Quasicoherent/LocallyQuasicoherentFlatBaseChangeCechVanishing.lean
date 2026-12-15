@@ -60,13 +60,15 @@ the Amitsur complex of the faithfully flat ring map of the covering,
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v₁ u₁ u v
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {T : Type u₁} [Category.{v₁} T] [HasPullbacks T] (P : MorphismProperty T)
   [P.IsStableUnderBaseChange] [P.IsStableUnderComposition] [P.RespectsIso]
@@ -121,13 +123,14 @@ theorem prop_hom_piObj_fin {X : T} :
 end CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.Functor.IsFiberedInGroupoids
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒞 : Type u} [Category.{v} 𝒞] [HasPullbacks 𝒞]
 
 /-- **The projection of a category fibred in groupoids preserves fibre products.** Fibre products
 exist upstairs because they do downstairs, and the projection carries a pullback square to a
 pullback square (Stacks 06N6). -/
-theorem preservesLimit_cospan (p : 𝒮 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) {X Y Z : 𝒮}
+theorem preservesLimit_cospan (p : 𝒮 ⥤ 𝒞) (hp : (IsFiberedInGroupoids p)) {X Y Z : 𝒮}
     (g : X ⟶ Z) (h : Y ⟶ Z) : PreservesLimit (cospan g h) p := by
   have : HasPullback g h := hp.hasPullback p g h
   have hX : IsPullback (pullback.fst g h) (pullback.snd g h) g h :=
@@ -138,23 +141,24 @@ theorem preservesLimit_cospan (p : 𝒮 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) 
 end CategoryTheory.Functor.IsFiberedInGroupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] CategoryTheory.PreZeroHypercover.map
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The functor from a category fibred in groupoids over the big fppf site of `S` to schemes,
 sending an object to the scheme it lies over. -/
-abbrev toScheme : 𝒳 ⥤ Scheme.{u} := p ⋙ Over.forget (B.obj hS) ⋙ B.inclusion
+abbrev toScheme : 𝒳 ⥤ AlgebraicGeometry.Scheme.{u} := p ⋙ Over.forget (B.obj hS) ⋙ B.inclusion
 
 include hp in
 /-- The functor to schemes preserves fibre products: the projection does, as does the passage
 from the slice to the size-bounded schemes and from there to all schemes. -/
 theorem preservesLimit_cospan_toScheme {X Y Z : 𝒳} (g : X ⟶ Z) (g' : Y ⟶ Z) :
     PreservesLimit (cospan g g') (toScheme B S hS p) := by
-  have h₁ := Functor.IsFiberedInGroupoids.preservesLimit_cospan p hp g g'
+  have h₁ := CategoryTheory.Functor.IsFiberedInGroupoids.preservesLimit_cospan p hp g g'
   have h₂ : PreservesLimitsOfShape WalkingCospan (Over.forget (B.obj hS) ⋙ B.inclusion) :=
     inferInstance
   exact comp_preservesLimit p (Over.forget (B.obj hS) ⋙ B.inclusion)
@@ -186,7 +190,7 @@ include hp in
 members of the family which is stable under base change and composition**: it lies over the
 iterated fibre product of the image family, whose structure morphism has the property by
 `CategoryTheory.MorphismProperty.prop_hom_piObj_fin`. -/
-theorem prop_toScheme_map_cechProduct_hom (P : MorphismProperty Scheme.{u})
+theorem prop_toScheme_map_cechProduct_hom (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsStableUnderComposition] [P.RespectsIso]
     {x : 𝒳} (𝒰 : PreZeroHypercover.{u} x)
     [∀ (n : ℕ) (i : Fin (n + 1) → 𝒰.I₀), HasProduct (fun a ↦ Over.mk (𝒰.f (i a)))]
@@ -197,9 +201,9 @@ theorem prop_toScheme_map_cechProduct_hom (P : MorphismProperty Scheme.{u})
     Stacks.Sites.hasProduct_over_fin m _ (fun _ _ _ ↦ inferInstance)
   have := isIso_cechProductMapOfFunctor_toScheme B S hS p hp 𝒰 m i
   change P ((Over.post (toScheme B S hS p)).obj (∏ᶜ (fun a ↦ Over.mk (𝒰.f (i a))))).hom
-  refine MorphismProperty.prop_hom_of_iso P
+  refine CategoryTheory.MorphismProperty.prop_hom_of_iso P
     (asIso (Stacks.CechSite.cechProductMapOfFunctor (toScheme B S hS p) 𝒰 m i)) ?_
-  exact MorphismProperty.prop_hom_piObj_fin P m _ fun a ↦ hP (i a)
+  exact CategoryTheory.MorphismProperty.prop_hom_piObj_fin P m _ fun a ↦ hP (i a)
 
 include hp in
 /-- **The Čech complex of a presheaf along a family lying over a standard fppf covering of an
@@ -217,13 +221,13 @@ complex is exact in positive degrees by the Amitsur complex of the faithfully fl
 covering, `AlgebraicGeometry.isZero_cechCohomology_succ_quasiCoherentPresheaf`
 (**Stacks 03FJ**). -/
 theorem isZero_cechCohomology_of_flatSectionsIso (F : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{u})
-    {x : 𝒳} [IsAffine ((toScheme B S hS p).obj x)] (𝓕 : (p.obj x).left.obj.Modules)
+    {x : 𝒳} [AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)] (𝓕 : (p.obj x).left.obj.Modules)
     [𝓕.IsQuasicoherent]
-    (e : ∀ Y : Over x, Flat ((toScheme B S hS p).map Y.hom) →
+    (e : ∀ Y : Over x, AlgebraicGeometry.Flat ((toScheme B S hS p).map Y.hom) →
       (F.obj (op Y.left) ≅ (quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).obj
         (op ((Over.post (toScheme B S hS p)).obj Y))))
-    (he : ∀ {Y Y' : Over x} (hY : Flat ((toScheme B S hS p).map Y.hom))
-      (hY' : Flat ((toScheme B S hS p).map Y'.hom)) (g : Y' ⟶ Y),
+    (he : ∀ {Y Y' : Over x} (hY : AlgebraicGeometry.Flat ((toScheme B S hS p).map Y.hom))
+      (hY' : AlgebraicGeometry.Flat ((toScheme B S hS p).map Y'.hom)) (g : Y' ⟶ Y),
       F.map g.left.op ≫ (e Y' hY').hom =
         (e Y hY).hom ≫ (quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map
           ((Over.post (toScheme B S hS p)).map g).op)
@@ -234,7 +238,7 @@ theorem isZero_cechCohomology_of_flatSectionsIso (F : 𝒳ᵒᵖ ⥤ AddCommGrpC
     (n : ℕ) (hn : 0 < n) :
     IsZero (Stacks.CechSite.cechCohomology 𝒰 F n) := by
   classical
-  have : MorphismProperty.RespectsIso @Flat := MorphismProperty.IsStableUnderBaseChange.respectsIso
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.Flat := MorphismProperty.IsStableUnderBaseChange.respectsIso
   set u := toScheme B S hS p
   have : HasPullbacks 𝒳 := hasPullbacks_fibred B S hS p hp
   -- The iterated fibre products of the image family exist.
@@ -247,16 +251,16 @@ theorem isZero_cechCohomology_of_flatSectionsIso (F : 𝒳ᵒᵖ ⥤ AddCommGrpC
     isIso_cechProductMapOfFunctor_toScheme B S hS p hp 𝒰
   let Q : (Over (u.obj x))ᵒᵖ ⥤ AddCommGrpCat.{u} :=
     quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕
-  let K : ObjectProperty (Over x) := fun Y ↦ Flat (u.map Y.hom)
+  let K : ObjectProperty (Over x) := fun Y ↦ AlgebraicGeometry.Flat (u.map Y.hom)
   -- The iterated fibre products lie over flat morphisms.
   have hK : ∀ (m : ℕ) (i : Fin (m + 1) → 𝒰.I₀), K (∏ᶜ (fun a ↦ Over.mk (𝒰.f (i a)))) :=
-    prop_toScheme_map_cechProduct_hom B S hS p hp @Flat 𝒰 (fun j ↦ (hstd.standard j).1)
+    prop_toScheme_map_cechProduct_hom B S hS p hp @AlgebraicGeometry.Flat 𝒰 (fun j ↦ (hstd.standard j).1)
   -- The Čech complex upstairs is the Čech complex of the image family downstairs.
   have e₁ := Stacks.CechSite.sliceCechComplexIsoOfFunctor u 𝒰
     ((Over.forget x).op ⋙ F) Q K e he hK hcmp
   -- The image family, read as a family of the slice of all schemes over `U`.
   let T : Over (u.obj x) := Over.mk (𝟙 (u.obj x))
-  have : IsAffine T.left := ‹IsAffine ((toScheme B S hS p).obj x)›
+  have : AlgebraicGeometry.IsAffine T.left := ‹AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)›
   let 𝒱 : PreZeroHypercover.{u} T :=
     { I₀ := 𝒰.I₀
       X i := Over.mk (u.map (𝒰.f i))
@@ -315,7 +319,7 @@ theorem isZero_cechCohomology_of_lqcFbc
     (hlqc : IsLocallyQuasicoherent B E h S hS p hp F)
     (hbc : HasFlatBaseChangeProperty B E h S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B) F)
-    {x : 𝒳} [IsAffine ((toScheme B S hS p).obj x)] (𝒰 : PreZeroHypercover.{u} x)
+    {x : 𝒳} [AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)] (𝒰 : PreZeroHypercover.{u} x)
     [∀ (n : ℕ) (i : Fin (n + 1) → 𝒰.I₀), HasProduct (fun a ↦ Over.mk (𝒰.f (i a)))]
     (hstd : IsStandardCovering .fppf (fun i ↦ (toScheme B S hS p).obj (𝒰.X i))
       (fun i ↦ (toScheme B S hS p).map (𝒰.f i)))
@@ -327,13 +331,13 @@ theorem isZero_cechCohomology_of_lqcFbc
     liftedSectionsCocycle_of_factorFourSquare B E h S hS p hp
       (liftedSectionsFactorFourSquare_of_compat B E h S hS p hp
         (associatedModuleBaseChangeFinalSectionsCompat B E h S hS p hp))
-  let e : ∀ Y : Over x, Flat ((toScheme B S hS p).map Y.hom) →
+  let e : ∀ Y : Over x, AlgebraicGeometry.Flat ((toScheme B S hS p).map Y.hom) →
       (F.presheaf.obj (op Y.left) ≅ (quasiCoherentPresheafFunctor (p.obj x).left.obj d.val).obj
         (op ((Over.post (toScheme B S hS p)).obj Y))) := fun Y hY ↦
     liftedSectionsIso B E h S hS p hp F hlqc Y.hom d.val d.isQuasicoherent d.isSheaf d.iso
       (hbc Y.hom hY)
-  have he : ∀ {Y Y' : Over x} (hY : Flat ((toScheme B S hS p).map Y.hom))
-      (hY' : Flat ((toScheme B S hS p).map Y'.hom)) (g : Y' ⟶ Y),
+  have he : ∀ {Y Y' : Over x} (hY : AlgebraicGeometry.Flat ((toScheme B S hS p).map Y.hom))
+      (hY' : AlgebraicGeometry.Flat ((toScheme B S hS p).map Y'.hom)) (g : Y' ⟶ Y),
       F.presheaf.map g.left.op ≫ (e Y' hY').hom =
         (e Y hY).hom ≫ (quasiCoherentPresheafFunctor (p.obj x).left.obj d.val).map
           ((Over.post (toScheme B S hS p)).map g).op := by
@@ -345,3 +349,4 @@ theorem isZero_cechCohomology_of_lqcFbc
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

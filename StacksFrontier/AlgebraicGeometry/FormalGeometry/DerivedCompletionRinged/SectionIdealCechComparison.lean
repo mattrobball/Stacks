@@ -71,18 +71,20 @@ and not a clause of.
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.RingIdealSite Stacks.GenPairSite
 
 variable {X : RingedSite.{u, v, w}} {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
 
 /-- **The functor to the generated pairs attached to a finite family of global sections of
 `𝒪`**: an object `U` goes to its ring of sections carrying the family `f_1|_U, …, f_r|_U`. A
@@ -122,7 +124,7 @@ theorem genPairFunctor_comp_forgetElts :
 abbrev genPairPullback :
     GenPairModule.{w} r ⥤
       PresheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj :=
-  PresheafOfModules.pushforward₀ (genPairFunctor f).rightOp (structureRings.{w} r)
+  PresheafOfModules.pushforward₀ (genPairFunctor f).rightOp (GenPairSite.structureRings.{w} r)
 
 /-- Restriction of presheaves of modules along `AlgebraicGeometry.RingedSite.genPairFunctor`
 preserves zero morphisms, a morphism being carried to the morphism with the same components. -/
@@ -153,3 +155,4 @@ def presheafCechToSectionIdeal :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

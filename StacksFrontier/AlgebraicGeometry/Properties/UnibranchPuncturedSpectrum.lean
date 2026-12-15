@@ -38,12 +38,13 @@ point in `PrimeSpectrum`.
 * [Stacks Project, Tag 0BQ4](https://stacks.math.columbia.edu/tag/0BQ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 private lemma unique_minimalPrimes_of_domain_reduction
     (R : Type u) [CommRing R]
@@ -293,16 +294,16 @@ private theorem exists_noetherian_strictHenselization
     ∃ (K : Type u) (_ : Field K) (_ : Algebra (ResidueField R) K)
       (_ : IsSepClosure (ResidueField R) K)
       (S : Type u) (_ : CommRing S) (_ : IsLocalRing S) (_ : Algebra R S),
-      IsHenselization R K S ∧ IsNoetherianRing S := by
-  obtain ⟨Rh, _, _, _, _, hh, hi, hm, he⟩ := exists_henselization R
+      Stacks.IsLocalRing.IsHenselization R K S ∧ IsNoetherianRing S := by
+  obtain ⟨Rh, _, _, _, _, hh, hi, hm, he⟩ := Stacks.IsLocalRing.exists_henselization R
   let : HenselianLocalRing Rh := hh
-  let : IsHenselization R (ResidueField R) Rh :=
-    IsHenselization.of_ind_etale hh hi
+  let : Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh :=
+    Stacks.IsLocalRing.IsHenselization.of_ind_etale hh hi
       ⟨RingEquiv.ofBijective _ he, fun x => ResidueField.map_residue _ x⟩
   let K := SeparableClosure (ResidueField R)
   obtain ⟨S, _, _, _, _, _, _, hS, _, hiS, _, e, heS⟩ :=
-    exists_strictHenselization R Rh hi he.2 K
-  let : IsHenselization R K S := IsHenselization.of_ind_etale hS hiS ⟨e, heS⟩
+    Stacks.IsLocalRing.exists_strictHenselization R Rh hi he.2 K
+  let : Stacks.IsLocalRing.IsHenselization R K S := Stacks.IsLocalRing.IsHenselization.of_ind_etale hS hiS ⟨e, heS⟩
   exact ⟨K, inferInstance, inferInstance, inferInstance, S, inferInstance, inferInstance,
     inferInstance, inferInstance,
     (isNoetherianRing_iff_henselizations R Rh S K).2.mp inferInstance⟩
@@ -365,15 +366,16 @@ private theorem exists_isLocalHom_to_localizationAtPrime
   exact ⟨f.toRingHom, fun x => f.commutes x, hlocal⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem puncturedSpectrum_nonempty_of_notMem_genericPoints
-    (X : Scheme.{u}) (x : X) (hx : x ∉ genericPoints X)
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) (hx : x ∉ genericPoints X)
     (κsep : Type u) [Field κsep]
     [Algebra (ResidueField (X.presheaf.stalk x)) κsep]
     [IsSepClosure (ResidueField (X.presheaf.stalk x)) κsep]
     (Ash : Type u) [CommRing Ash] [IsLocalRing Ash]
     [Algebra (X.presheaf.stalk x) Ash]
-    [IsHenselization (X.presheaf.stalk x) κsep Ash] :
+    [Stacks.IsLocalRing.IsHenselization (X.presheaf.stalk x) κsep Ash] :
     ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)).Nonempty := by
   let Z : irreducibleComponents X :=
     ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
@@ -385,7 +387,7 @@ private theorem puncturedSpectrum_nonempty_of_notMem_genericPoints
     apply hx
     simpa [h] using η.property
   have hηrange : η.val ∈ Set.range (X.fromSpecStalk x) := by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact hηx
   obtain ⟨q, hq⟩ := hηrange
   have hqne : q ≠ closedPoint (X.presheaf.stalk x) := by
@@ -413,18 +415,18 @@ not the generic point of an irreducible component, the punctured spectrum of a s
 henselization of the local ring is connected. -/
 @[stacks 0BQ4]
 theorem isGeometricallyUnibranch_iff_isConnected_puncturedSpectrum
-    (X : Scheme.{u}) [IsLocallyNoetherian X] :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
     IsGeometricallyUnibranch X ↔
       ∀ x : X, x ∉ genericPoints X →
         ∀ (κsep : Type u) [Field κsep] [Algebra (ResidueField (X.presheaf.stalk x)) κsep]
           [IsSepClosure (ResidueField (X.presheaf.stalk x)) κsep]
           (Ash : Type u) [CommRing Ash] [IsLocalRing Ash]
           [Algebra (X.presheaf.stalk x) Ash]
-          [IsHenselization (X.presheaf.stalk x) κsep Ash],
+          [Stacks.IsLocalRing.IsHenselization (X.presheaf.stalk x) κsep Ash],
           IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)) := by
   constructor
   · intro hgeom x hx κsep _ _ _ Ash _ _ _ _
-    have hgeomRing : _root_.IsGeometricallyUnibranch (X.presheaf.stalk x) :=
+    have hgeomRing : Stacks.IsGeometricallyUnibranch (X.presheaf.stalk x) :=
       (isGeometricallyUnibranch_iff_isGeometricallyUnibranchRing _).2 (hgeom x)
     have hmin := (isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
       (X.presheaf.stalk x) Ash κsep).mp hgeomRing
@@ -434,15 +436,15 @@ theorem isGeometricallyUnibranch_iff_isConnected_puncturedSpectrum
     classical
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-    change IsAffineOpen U at hU
+    change AlgebraicGeometry.IsAffineOpen U at hU
     let R : Type u := Γ(X, U)
-    let : IsNoetherianRing R := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    let : IsNoetherianRing R := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
     have hmemU (p : PrimeSpectrum R) : hU.fromSpec p ∈ U := by
       change hU.fromSpec p ∈ (U : Set X)
       rw [← hU.range_fromSpec]
       exact ⟨p, rfl⟩
     have hgoal : ∀ p : PrimeSpectrum R,
-        _root_.IsGeometricallyUnibranch (X.presheaf.stalk (hU.fromSpec p)) := by
+        Stacks.IsGeometricallyUnibranch (X.presheaf.stalk (hU.fromSpec p)) := by
       intro p
       induction p using
           (InvImage.wf (fun p : PrimeSpectrum R => p.asIdeal.height) wellFounded_lt).induction with
@@ -453,18 +455,18 @@ theorem isGeometricallyUnibranch_iff_isConnected_puncturedSpectrum
         let : IsLocalization.AtPrime A p.asIdeal := hU.isLocalization_stalk' p (hmemU p)
         obtain ⟨K, _, _, _, H, _, _, _, hH, hN⟩ :=
           exists_noetherian_strictHenselization A
-        let : IsHenselization A K H := hH
+        let : Stacks.IsLocalRing.IsHenselization A K H := hH
         let : IsNoetherianRing H := hN
-        let : IsLocalHom (algebraMap A H) := IsHenselization.isLocalHom (L := K)
+        let : IsLocalHom (algebraMap A H) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := K)
         let : Algebra R H := ((algebraMap A H).comp (algebraMap R A)).toAlgebra
         let : IsScalarTower R A H := IsScalarTower.of_algebraMap_eq fun _ => rfl
-        have hiAH := IsHenselization.ind_etale_of_universe_le (R := A) K (Rh := H)
+        have hiAH := Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := A) K (Rh := H)
         have hiRH := CommAlgCat.ind_etale_comp
           (CommAlgCat.ind_etale_atPrime R A p.asIdeal) hiAH
         have hlt (q : PrimeSpectrum H) (hq : q ≠ closedPoint H) :
             q.asIdeal.comap (algebraMap R H) < p.asIdeal :=
           comap_lt_of_ne_closedPoint R A H p.asIdeal
-            (IsHenselization.map_maximalIdeal (R := A) (L := K)) q hq
+            (Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := A) (L := K)) q hq
         apply (isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
           A H K).mpr
         by_cases hne : ({closedPoint H}ᶜ : Set (PrimeSpectrum H)).Nonempty
@@ -484,7 +486,7 @@ theorem isGeometricallyUnibranch_iff_isConnected_puncturedSpectrum
           intro q hq
           let r := PrimeSpectrum.comap (algebraMap R H) q
           have hrp : r.asIdeal < p.asIdeal := hlt q hq
-          have hihr : _root_.IsGeometricallyUnibranch (X.presheaf.stalk (hU.fromSpec r)) :=
+          have hihr : Stacks.IsGeometricallyUnibranch (X.presheaf.stalk (hU.fromSpec r)) :=
             ih r (Ideal.height_strict_mono_of_isPrime hrp)
           let B : Type u := X.presheaf.stalk (hU.fromSpec r)
           let : Algebra R B := X.presheaf.algebra_section_stalk ⟨hU.fromSpec r, hmemU r⟩
@@ -509,9 +511,10 @@ theorem isGeometricallyUnibranch_iff_isConnected_puncturedSpectrum
           exact ⟨m, hm, fun n hn => congrArg PrimeSpectrum.asIdeal
             ((hall ⟨n, hn.isPrime⟩).trans (hall ⟨m, hm.isPrime⟩).symm)⟩
     apply (isGeometricallyUnibranch_iff_isGeometricallyUnibranchRing _).mp
-    exact (congrArg (fun z : X => _root_.IsGeometricallyUnibranch (X.presheaf.stalk z))
+    exact (congrArg (fun z : X => Stacks.IsGeometricallyUnibranch (X.presheaf.stalk z))
       (hU.fromSpec_primeIdealOf ⟨x, hxU⟩)).mp (hgoal (hU.primeIdealOf ⟨x, hxU⟩))
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -83,9 +83,10 @@ changes that reading.
 * [Stacks Project, Tag 08U8](https://stacks.math.columbia.edu/tag/08U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
@@ -232,3 +233,4 @@ end Derived
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -104,7 +104,7 @@ public theorem ringKrullDim_stalk_eq_one_or_two {X : Scheme.{u}}
     have hc : Order.coheight x = 0 := by exact_mod_cast h0
     have hs : x ⤳ genericPoint X := Order.coheight_eq_zero.mp hc (show x ≤ (⊤ : X) from le_top)
     have hxη : x = genericPoint X := (hs.antisymm (genericPoint_specializes x)).eq
-    refine genericPoint_notMem_supportSet
+    refine AlgebraicGeometry.genericPoint_notMem_supportSet
       (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
       (vanishingIdeal_singleton_ne_bot hX.topologicalKrullDim_eq x hx) ?_
     change genericPoint X ∈
@@ -156,15 +156,15 @@ private theorem isIntegral_and_topologicalKrullDim_blowUp_vanishingIdeal {W : Sc
     (hW : AlgebraicGeometry.IsIntegral W) (hnoeth : AlgebraicGeometry.IsNoetherian W)
     (hdim : topologicalKrullDim W = 2) (w : W) (hw : IsClosed ({w} : Set W)) :
     AlgebraicGeometry.IsIntegral
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) ∧
+        (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) ∧
       topologicalKrullDim
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) = 2 := by
+        (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) = 2 := by
   have hWLN : IsLocallyNoetherian W := hnoeth.toIsLocallyNoetherian
   set M := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
   have hMbot : M ≠ ⊥ := vanishingIdeal_singleton_ne_bot hdim w hw
-  have hBint : AlgebraicGeometry.IsIntegral (blowUp M) := isIntegral_blowUp M hMbot
-  exact ⟨hBint, (topologicalKrullDim_eq_of_isModification (blowUpToBase M)
-    ⟨isBirational_blowUpToBase M hMbot, inferInstance, hBint⟩).trans hdim⟩
+  have hBint : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.blowUp M) := AlgebraicGeometry.isIntegral_blowUp M hMbot
+  exact ⟨hBint, (AlgebraicGeometry.topologicalKrullDim_eq_of_isModification (AlgebraicGeometry.blowUpToBase M)
+    ⟨AlgebraicGeometry.isBirational_blowUpToBase M hMbot, inferInstance, hBint⟩).trans hdim⟩
 
 /-- **The globalization of [Stacks, Tag 0AGR].** The blowup of an integral Noetherian scheme
 regular of dimension two at a closed point is again an integral Noetherian scheme regular of
@@ -172,7 +172,7 @@ dimension two. -/
 public theorem isIntegralRegularSurface_blowUp_vanishingIdeal {A : Scheme.{u}} (a : A)
     (ha : IsClosed ({a} : Set A)) (hA : IsIntegralRegularSurface A) :
     IsIntegralRegularSurface
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) := by
+      (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) := by
   have hint := hA.isIntegral
   have hnoeth := hA.isNoetherian
   have hreg := AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hA.isRegular
@@ -180,21 +180,21 @@ public theorem isIntegralRegularSurface_blowUp_vanishingIdeal {A : Scheme.{u}} (
     Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A) with hM
   obtain ⟨hBint, hBdim⟩ := isIntegral_and_topologicalKrullDim_blowUp_vanishingIdeal
     hint hnoeth hA.topologicalKrullDim_eq a ha
-  have hBnoeth : AlgebraicGeometry.IsNoetherian (blowUp M) := isNoetherian_blowUp M
-  have hBLN : IsLocallyNoetherian (blowUp M) := hBnoeth.toIsLocallyNoetherian
+  have hBnoeth : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp M) := isNoetherian_blowUp M
+  have hBLN : IsLocallyNoetherian (AlgebraicGeometry.blowUp M) := hBnoeth.toIsLocallyNoetherian
   refine ⟨hBint, hBnoeth, ?_, hBdim⟩
   have hLN : IsLocallyNoetherian A := hnoeth.toIsLocallyNoetherian
   rcases ringKrullDim_stalk_eq_one_or_two hA a ha with hdim1 | hdim2
   · -- The centre is already an effective Cartier divisor, so the blowup is an isomorphism.
-    have hiso : IsIso (blowUpToBase M) :=
+    have hiso : IsIso (AlgebraicGeometry.blowUpToBase M) :=
       Stacks.Blowup.isIso_blowUpToBase_of_isEffectiveCartierDivisor M
         (isEffectiveCartierDivisor_vanishingIdeal_of_ringKrullDim_stalk_eq_one a ha (hreg a)
           hdim1)
-    refine (isRegular_iff_regular_stalks _).mpr ⟨hBLN, fun q => ?_⟩
-    have := hreg (blowUpToBase M q)
+    refine (AlgebraicGeometry.isRegular_iff_regular_stalks _).mpr ⟨hBLN, fun q => ?_⟩
+    have := hreg (AlgebraicGeometry.blowUpToBase M q)
     exact IsRegularLocalRing.of_ringEquiv
-      (asIso ((blowUpToBase M).stalkMap q)).commRingCatIsoToRingEquiv
-  · exact (isRegular_iff_regular_stalks _).mpr ⟨hBLN, isRegularLocalRing_stalk_blowUp a ha hreg
+      (asIso ((AlgebraicGeometry.blowUpToBase M).stalkMap q)).commRingCatIsoToRingEquiv
+  · exact (AlgebraicGeometry.isRegular_iff_regular_stalks _).mpr ⟨hBLN, AlgebraicGeometry.isRegularLocalRing_stalk_blowUp a ha hreg
       hdim2 M hM⟩
 
 /-- `Stacks.ResolutionOfSurfaces.isIntegralRegularSurface_blowUp_vanishingIdeal` in the shape of
@@ -204,7 +204,7 @@ the results of `FactorizationBirationalMaps.lean` built on it. -/
 public theorem blowUpSurface_of_isIntegralRegularSurface :
     ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A)), IsIntegralRegularSurface A →
       IsIntegralRegularSurface
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) :=
+        (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) :=
   fun _ a ha hA => isIntegralRegularSurface_blowUp_vanishingIdeal a ha hA
 
 /-! ### A single blowup at a closed point is birational -/
@@ -216,24 +216,24 @@ public theorem birationalOver_blowUpToBase_of_isIntegral {S W : Scheme.{u}}
     (hW : AlgebraicGeometry.IsIntegral W) (hWdim : topologicalKrullDim W = 2) (w : W)
     (hw : IsClosed ({w} : Set W)) (sW : W ⟶ S) :
     Scheme.BirationalOver
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ≫ sW) sW := by
+      (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ≫ sW) sW := by
   have hint := hW
   set M : W.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
   have hMbot : M ≠ ⊥ := vanishingIdeal_singleton_ne_bot hWdim w hw
-  have hblow : AlgebraicGeometry.IsIntegral (blowUp M) := isIntegral_blowUp M hMbot
+  have hblow : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.blowUp M) := AlgebraicGeometry.isIntegral_blowUp M hMbot
   set V : W.Opens := ⟨(M.support : Set W)ᶜ, M.support.isClosed.isOpen_compl⟩
-  have hiso : IsIso (blowUpToBase M ∣_ V) := isIso_blowUp_restrict_compl_support M
+  have hiso : IsIso (AlgebraicGeometry.blowUpToBase M ∣_ V) := AlgebraicGeometry.isIso_blowUp_restrict_compl_support M
   have hVne : (V : Set W).Nonempty :=
-    ⟨genericPoint W, genericPoint_notMem_supportSet M hMbot⟩
-  have hUne : ((blowUpToBase M ⁻¹ᵁ V : (blowUp M).Opens) : Set (blowUp M)).Nonempty := by
+    ⟨genericPoint W, AlgebraicGeometry.genericPoint_notMem_supportSet M hMbot⟩
+  have hUne : ((AlgebraicGeometry.blowUpToBase M ⁻¹ᵁ V : (AlgebraicGeometry.blowUp M).Opens) : Set (AlgebraicGeometry.blowUp M)).Nonempty := by
     obtain ⟨v, hv⟩ := hVne
-    obtain ⟨z, -⟩ := (asIso (blowUpToBase M ∣_ V)).hom.surjective ⟨v, hv⟩
+    obtain ⟨z, -⟩ := (asIso (AlgebraicGeometry.blowUpToBase M ∣_ V)).hom.surjective ⟨v, hv⟩
     exact ⟨z.val, z.property⟩
-  refine (birationalOver_iff_exists_nonempty_open_iso (blowUpToBase M ≫ sW) sW).mpr
-    ⟨blowUpToBase M ⁻¹ᵁ V, V, hUne, hVne, asIso (blowUpToBase M ∣_ V), ?_⟩
+  refine (AlgebraicGeometry.birationalOver_iff_exists_nonempty_open_iso (AlgebraicGeometry.blowUpToBase M ≫ sW) sW).mpr
+    ⟨AlgebraicGeometry.blowUpToBase M ⁻¹ᵁ V, V, hUne, hVne, asIso (AlgebraicGeometry.blowUpToBase M ∣_ V), ?_⟩
   simp only [asIso_hom]
-  rw [← Category.assoc, morphismRestrict_ι (blowUpToBase M) V, Category.assoc]
+  rw [← Category.assoc, morphismRestrict_ι (AlgebraicGeometry.blowUpToBase M) V, Category.assoc]
 
 /-! ### Chains of blowups at closed points of a surface -/
 
@@ -254,7 +254,7 @@ public theorem isIntegral_and_topologicalKrullDim_and_isProper_of_pointBlowupCha
     obtain ⟨hBint, hBdim⟩ :=
       isIntegral_and_topologicalKrullDim_blowUp_vanishingIdeal hWint hWnoeth hWdim w hw
     exact ⟨hBint, isNoetherian_blowUp M, hBdim,
-      MorphismProperty.comp_mem _ _ _ (inferInstance : IsProper (blowUpToBase M)) hWproper⟩
+      MorphismProperty.comp_mem _ _ _ (inferInstance : IsProper (AlgebraicGeometry.blowUpToBase M)) hWproper⟩
 
 /-- A chain of blowups at closed points of an integral Noetherian scheme of dimension two makes
 its source birational to the target over any base. -/
@@ -281,7 +281,7 @@ each a finite sequence of blowups at closed points.
 The one input carried as a hypothesis is `hfactors`, which is [Stacks, Tag 0C5R]. -/
 public theorem exists_factorsAsPointBlowups_of_birationalOver_of_dim_two
     (hfactors : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g →
         FactorsAsPointBlowups A Set.univ B g)
     {S X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [X.Over S] [Y.Over S]
     [IsProper (X ↘ S)] [IsProper (Y ↘ S)]
@@ -307,12 +307,12 @@ public theorem exists_factorsAsPointBlowups_of_birationalOver_of_dim_two
     isIntegralRegularSurface_and_isProper_of_pointBlowupChain
       blowUpSurface_of_isIntegralRegularSurface hchain hX
   have hZint := hZsurface.isIntegral
-  have hpbirational : IsBirational p :=
+  have hpbirational : AlgebraicGeometry.IsBirational p :=
     isBirational_of_birationalOver_id p
       (by
         simpa using birationalOver_comp_of_pointBlowupChain_of_isIntegral (𝟙 X) hchain
           hXint hXnoetherian hX.topologicalKrullDim_eq)
-  have hqbirational : IsBirational q :=
+  have hqbirational : AlgebraicGeometry.IsBirational q :=
     isBirational_of_resolves_partialIso pIso p q hpbirational hagree
   have hqproper : IsProper q := by
     have hcomp : IsProper (p ≫ (X ↘ S)) := inferInstance
@@ -341,7 +341,7 @@ a hypothesis, so it is not an unconditional statement of the tag; the registrati
 direction. -/
 public theorem birationalOver_iff_exists_factorsAsPointBlowups_of_dim_two
     (hfactors : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g →
         FactorsAsPointBlowups A Set.univ B g)
     {S X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [X.Over S] [Y.Over S]
     [IsProper (X ↘ S)] [IsProper (Y ↘ S)]

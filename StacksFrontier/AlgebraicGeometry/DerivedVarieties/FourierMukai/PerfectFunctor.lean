@@ -81,16 +81,18 @@ The relative dualizing complex `ω^•_{X/S}` is `a_f(𝒪_S)`, `a_f` the right 
 * [Stacks Project, Tag 0B91](https://stacks.math.columbia.edu/tag/0B91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- **[Stacks, Tag 0FYY] (1).** For `f : X ⟶ S` flat, proper and of finite presentation and `K`
 a perfect object of `D(𝒪_{X ×_S Y})`, the Fourier-Mukai functor `Φ_K` restricts to a functor
@@ -101,16 +103,16 @@ situation: a proper morphism to a Noetherian scheme is of finite presentation. -
 @[stacks 0FYY "(1): the Fourier-Mukai functor D_perf(O_X) -> D_perf(O_Y) of a perfect kernel, for \
   X flat, proper and of finite presentation over S, which the source's S Noetherian and X, Y \
   proper flat over S imply"]
-def perfectFourierMukaiOfProperFlat [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
-    (K : PerfectDerivedCategory (pullback f g)) :
+def perfectFourierMukaiOfProperFlat [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (K : PerfectDerivedCategory (Limits.pullback f g)) :
     PerfectDerivedCategory X ⥤ PerfectDerivedCategory Y :=
   fourierMukaiOn f g K.obj _ _ fun E =>
     isPerfect_fourierMukai_of_isPerfect_kernel_of_properFlatFinitePresentation f g K.obj K.property
       E.obj E.property
 
 /-- The functor `Φ_K` on perfect complexes is `Φ_K` on underlying objects. -/
-theorem perfectFourierMukaiOfProperFlat_obj_obj [Flat f] [IsProper f]
-    [LocallyOfFinitePresentation f] (K : PerfectDerivedCategory (pullback f g))
+theorem perfectFourierMukaiOfProperFlat_obj_obj [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (K : PerfectDerivedCategory (Limits.pullback f g))
     (E : PerfectDerivedCategory X) :
     ((perfectFourierMukaiOfProperFlat f g K).obj E).obj = (fourierMukai f g K.obj).obj E.obj :=
   rfl
@@ -128,14 +130,14 @@ when `S` is Noetherian and `X`, `Y`, `Z` are proper and flat over `S`. -/
   as a natural isomorphism; for X, Y flat, proper and of finite presentation over S and Z \
   quasi-compact quasi-separated over S, which the source's S Noetherian and X, Y, Z proper flat \
   over S imply", no_expose]
-def perfectFourierMukaiOfProperFlatComp [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
-    [Flat g] [IsProper g] [LocallyOfFinitePresentation g] [QuasiCompact h] [QuasiSeparated h]
-    (K : PerfectDerivedCategory (pullback f g)) (K' : PerfectDerivedCategory (pullback g h)) :
+def perfectFourierMukaiOfProperFlatComp [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.QuasiCompact h] [AlgebraicGeometry.QuasiSeparated h]
+    (K : PerfectDerivedCategory (Limits.pullback f g)) (K' : PerfectDerivedCategory (Limits.pullback g h)) :
     perfectFourierMukaiOfProperFlat f g K ⋙ perfectFourierMukaiOfProperFlat g h K' ≅
       perfectFourierMukaiOfProperFlat f h
         ⟨fourierMukaiConvolution f g h K.obj K'.obj,
           isPerfect_fourierMukaiConvolution_triple f g h K.property K'.property⟩ :=
-  let qc := fun {W : Scheme.{u}} (E : PerfectDerivedCategory W) =>
+  let qc := fun {W : AlgebraicGeometry.Scheme.{u}} (E : PerfectDerivedCategory W) =>
     PerfectApproximation.isQuasicoherent_homology_of_isPerfect W E.obj E.property
   let e := quasiCoherentFourierMukaiCompNatIso f g h (torIndependent_of_flat_left f h) (qc K)
     (qc K')
@@ -147,13 +149,13 @@ def perfectFourierMukaiOfProperFlatComp [Flat f] [IsProper f] [LocallyOfFinitePr
 
 /-- **Isomorphic kernels give isomorphic Fourier-Mukai functors on `D_perf`**: `Φ_K` depends on `K`
 only through the functor `- ⊗^𝐋 K`, which is functorial in `K`. -/
-def perfectFourierMukaiOfProperFlatCongr [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
-    {K K' : PerfectDerivedCategory (pullback f g)} (e : K.obj ≅ K'.obj) :
+def perfectFourierMukaiOfProperFlatCongr [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    {K K' : PerfectDerivedCategory (Limits.pullback f g)} (e : K.obj ≅ K'.obj) :
     perfectFourierMukaiOfProperFlat f g K ≅ perfectFourierMukaiOfProperFlat f g K' :=
   NatIso.ofComponents
     (fun M => ObjectProperty.isoMk _ ((fourierMukaiPushforward f g).mapIso
       (((@Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor _ _ _
-        (pullback f g).sheaf _ _ (HasDerivedCategory.standard _) _ _ _).flip.mapIso e).app
+        (Limits.pullback f g).sheaf _ _ (HasDerivedCategory.standard _) _ _ _).flip.mapIso e).app
         ((fourierMukaiPullback f g).obj M.obj))))
     (fun {M N} v => ObjectProperty.hom_ext _ (by
       change (fourierMukaiPushforward f g).map _ ≫ (fourierMukaiPushforward f g).map _ =
@@ -161,12 +163,12 @@ def perfectFourierMukaiOfProperFlatCongr [Flat f] [IsProper f] [LocallyOfFiniteP
       rw [← Functor.map_comp, ← Functor.map_comp]
       congr 1
       exact ((@Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor _ _ _
-        (pullback f g).sheaf _ _ (HasDerivedCategory.standard _) _ _ _).flip.map e.hom).naturality
+        (Limits.pullback f g).sheaf _ _ (HasDerivedCategory.standard _) _ _ _).flip.map e.hom).naturality
         ((fourierMukaiPullback f g).map v.hom)))
 
 /-- Perfect objects have quasi-coherent cohomology sheaves, so `D_perf(𝒪_X)` sits inside
 `D_QCoh(𝒪_X)`. -/
-abbrev perfectToQuasicoherent (X : Scheme.{u}) :
+abbrev perfectToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     PerfectDerivedCategory X ⥤ QuasicoherentDerivedCategory X :=
   ObjectProperty.ιOfLE fun E hE =>
     PerfectApproximation.isQuasicoherent_homology_of_isPerfect X E hE
@@ -174,9 +176,9 @@ abbrev perfectToQuasicoherent (X : Scheme.{u}) :
 /-- **An adjunction on `D_QCoh` restricts to `D_perf`.** If the Fourier-Mukai functors of a
 perfect `K` on `X ×_S Y` and a perfect `K'` on `Y ×_S X` are adjoint on the quasi-coherent derived
 categories, they are adjoint on the perfect ones. -/
-def perfectFourierMukaiOfProperFlatAdjunction [Flat f] [IsProper f]
-    [LocallyOfFinitePresentation f] [Flat g] [IsProper g] [LocallyOfFinitePresentation g]
-    (K : PerfectDerivedCategory (pullback f g)) (K' : PerfectDerivedCategory (pullback g f))
+def perfectFourierMukaiOfProperFlatAdjunction [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    (K : PerfectDerivedCategory (Limits.pullback f g)) (K' : PerfectDerivedCategory (Limits.pullback g f))
     (adj : quasiCoherentFourierMukai f g K.obj
         (PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ K.obj K.property) ⊣
       quasiCoherentFourierMukai g f K'.obj
@@ -188,7 +190,7 @@ def perfectFourierMukaiOfProperFlatAdjunction [Flat f] [IsProper f]
 
 section Adjoints
 
-variable [IsNoetherian S] [IsProper f] [Flat f] [IsProper g] [Flat g]
+variable [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.Flat g]
 
 /-- **[Stacks, Tag 0FYY] (3).** Let `S` be Noetherian, let `X` and `Y` be proper and flat over
 `S`, let `X ⟶ S` be Gorenstein, and let `K` be a perfect object of `D(𝒪_{X ×_S Y})`. Then
@@ -205,13 +207,13 @@ imply. -/
 @[stacks 0FYY "(3): for X -> S Gorenstein, Phi_{K'} : D_perf(O_Y) -> D_perf(O_X) is right adjoint \
   to Phi_K, K' the pullback of Lpr_1^* omega_{X/S} (x)^L K^dual by Y x_S X -> X x_S Y"]
 def perfectFourierMukaiOfProperFlatRightAdjunction
-    (hG : f.IsGorenstein fun s =>
-      LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s))
-    (K : PerfectDerivedCategory (pullback f g)) :
-    haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-    haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
-    haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    haveI : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated g
+    (hG : (AlgebraicGeometry.Scheme.Hom.IsGorenstein f) fun s =>
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s))
+    (K : PerfectDerivedCategory (Limits.pullback f g)) :
+    haveI : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+    haveI : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+    haveI : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
+    haveI : QuasiSeparatedSpace Y := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated g
     perfectFourierMukaiOfProperFlat f g K ⊣ perfectFourierMukaiOfProperFlat g f
       ⟨fourierMukaiRightAdjointKernelDualizingFirst f g K.obj
           (PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ K.obj K.property)
@@ -219,10 +221,10 @@ def perfectFourierMukaiOfProperFlatRightAdjunction
         isPerfect_fourierMukaiRightAdjointKernelDualizingFirst f g _ hG K.obj
           (PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ K.obj K.property)
           K.property⟩ := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  have : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated g
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
+  have : QuasiSeparatedSpace Y := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated g
   obtain ⟨_, _, _, _, _, _, _, _⟩ := fourierMukaiRightAdjoint_instances f g
   have hK := PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ K.obj K.property
   exact (perfectFourierMukaiOfProperFlatAdjunction f g K
@@ -244,9 +246,9 @@ is read at that proof. -/
 @[stacks 0FYY "(4): for Y -> S Gorenstein, Phi_{K''} : D_perf(O_Y) -> D_perf(O_X) is left adjoint \
   to Phi_K, K'' the pullback of Lpr_2^* omega_{Y/S} (x)^L K^dual by Y x_S X -> X x_S Y"]
 def perfectFourierMukaiOfProperFlatLeftAdjunction
-    (hG : g.IsGorenstein fun s =>
-      LocallyOfFiniteType.isLocallyNoetherian (g.fiberToSpecResidueField s))
-    (K : PerfectDerivedCategory (pullback f g)) :
+    (hG : (AlgebraicGeometry.Scheme.Hom.IsGorenstein g) fun s =>
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (g.fiberToSpecResidueField s))
+    (K : PerfectDerivedCategory (Limits.pullback f g)) :
     perfectFourierMukaiOfProperFlat g f
         ⟨fourierMukaiLeftAdjointKernelDualizingFirst f g K.obj
             (PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ K.obj K.property)
@@ -267,3 +269,4 @@ end Adjoints
 end AlgebraicGeometry
 
 end
+end Stacks

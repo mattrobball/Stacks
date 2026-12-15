@@ -57,23 +57,25 @@ read the ratio there and are not used.
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Order
+open _root_.CategoryTheory Opposite _root_.Order
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] nonempty_top_chartScheme
 attribute [local instance] chartMeromorphicFunctionAlgebra chartFunctionFieldAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS}
     (hdec : IsDecentSpace B S hS X.obj)
     (hInt : IsIntegralSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- **The geometric claim of Stacks 0EPX.** On a normal, locally Noetherian, integral, decent
 algebraic space `X`, a regular meromorphic section `t` of an invertible `𝒪_X`-module `ℒ` whose
@@ -109,7 +111,7 @@ theorem picardClass_eq_zero_of_forall_isUnit_canonicalGenericRatio
   refine picardClass_eq_zero_of_generatesOnChart_isAffine_isIntegral B S hS X.property hNormal hInt
     L hL t fun V hV hVint ⟨e, hecompat, hebij⟩ => ?_
   have : AlgebraicGeometry.IsIntegral (chartScheme V) := hVint
-  have : IsLocallyNoetherian (chartScheme V) := isLocallyNoetherian_chartScheme B S hS X hN V
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) := isLocallyNoetherian_chartScheme B S hS X hN V
   have : AlgebraicGeometry.IsNormal (chartScheme V) :=
     (isNormal_iff_forall_etale B S hS X.obj X.property).mp hNormal V.obj.left V.obj.hom V.property
   exact generatesOnChart_of_forall_ord_eq_zero B S hS X L V e hecompat hebij t hwa hfin hV
@@ -121,3 +123,4 @@ theorem picardClass_eq_zero_of_forall_isUnit_canonicalGenericRatio
 end AlgebraicGeometry.Space
 
 end
+end Stacks

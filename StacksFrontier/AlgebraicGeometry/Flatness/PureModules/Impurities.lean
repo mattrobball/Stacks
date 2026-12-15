@@ -49,9 +49,11 @@ clients can use the APIs for the relative assassin, the closure and the fibres d
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,15 +61,15 @@ universe u
 `X ⟶ S`, a finite type quasi-coherent module on `X`, and a point of `S`. -/
 @[stacks 05FW] structure PrePureSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The source scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The finite type morphism. -/
   f : X ⟶ S
   /-- The morphism is locally of finite type. -/
-  [locallyOfFiniteType : LocallyOfFiniteType f]
+  [locallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType f]
   /-- The morphism is quasi-compact. -/
-  [quasiCompact : QuasiCompact f]
+  [quasiCompact : AlgebraicGeometry.QuasiCompact f]
   /-- The finite type quasi-coherent module on `X`. -/
   F : X.Modules
   /-- The module is of finite type. -/
@@ -84,7 +86,7 @@ attribute [instance] PrePureSituation.locallyOfFiniteType PrePureSituation.quasi
 chosen point of a pre-pure situation and a point above its generalization. -/
 @[stacks 05IX] structure ImpurityDiagram (P : PrePureSituation.{u}) where
   /-- The scheme used to change the base. -/
-  T : Scheme.{u}
+  T : AlgebraicGeometry.Scheme.{u}
   /-- The base-change morphism. -/
   g : T ⟶ P.S
   /-- The point specializing to `t`. -/
@@ -96,7 +98,7 @@ chosen point of a pre-pure situation and a point above its generalization. -/
   /-- The point `t` maps to the distinguished point of the base. -/
   mapsToChosenPoint : g.base t = P.s
   /-- The base change of `P.X` along `g`. -/
-  X_T : Scheme.{u}
+  X_T : AlgebraicGeometry.Scheme.{u}
   /-- The projection of the base change to `P.X`. -/
   toX : X_T ⟶ P.X
   /-- The projection of the base change to `T`. -/
@@ -110,7 +112,7 @@ chosen point of a pre-pure situation and a point above its generalization. -/
 
 /-- The pullback `ℱ_T` of the module `ℱ` to the base change `X_T`. -/
 noncomputable abbrev ImpurityDiagram.pulledBack (P : PrePureSituation.{u})
-    (D : ImpurityDiagram P) : D.X_T.Modules := (Scheme.Modules.pullback D.toX).obj P.F
+    (D : ImpurityDiagram P) : D.X_T.Modules := (AlgebraicGeometry.Scheme.Modules.pullback D.toX).obj P.F
 
 /-- **Stacks Project, Tag 05IY.** An impurity diagram defines an impurity when its chosen point
 belongs to the relative assassin of the pulled-back module and its closure is disjoint from the
@@ -120,3 +122,4 @@ fibre over the specialized point. -/
     closure {D.xi} ∩ Set.range (D.toT.fiberι D.t) = ∅
 
 end AlgebraicGeometry
+end Stacks

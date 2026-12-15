@@ -44,10 +44,12 @@ composition comes from.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CochainComplex.HomComplex
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe u
 
@@ -205,3 +207,4 @@ theorem signedTotalCochain_id (M : CochainComplex (ModuleCat.{u} R) ℤ) :
     lof_eqToHom M (add_zero p).symm x
 
 end CochainComplex
+end Stacks

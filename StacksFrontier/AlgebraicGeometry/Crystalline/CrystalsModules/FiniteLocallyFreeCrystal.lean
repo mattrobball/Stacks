@@ -101,9 +101,10 @@ Nothing in the library is stated about `IsFiniteLocallyFreeCrystal`; the two cla
 * [Stacks Project, Tag 07IU](https://stacks.math.columbia.edu/tag/07IU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -136,7 +137,7 @@ structure IsFiniteLocallyFreeQuasicoherentCrystal {S : GlobalCrystallineSituatio
     (M : SheafOfModules.{u} (structureSheaf S)) : Prop where
   /-- The module is quasi-coherent, which is what it is for it to be a crystal in quasi-coherent
   modules. -/
-  isQuasicoherentOnSite : M.IsQuasicoherentOnSite
+  isQuasicoherentOnSite : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)
   /-- The module is finite locally free. -/
   isFiniteLocallyFree : SheafOfModules.IsFiniteLocallyFreeOnSite M
 
@@ -154,3 +155,4 @@ end SmallSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

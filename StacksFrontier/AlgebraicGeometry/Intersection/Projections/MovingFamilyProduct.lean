@@ -69,9 +69,10 @@ corank itself.
 * [Stacks Project, Tag 0B2T](https://stacks.math.columbia.edu/tag/0B2T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -89,7 +90,7 @@ variable (W : Type u) [AddCommGroup W] [Module k W]
 by a line of `𝐏 = 𝐏((End V)ᵛ)`, which is the projective space of a corank-two quotient of
 `(End V)ᵛ`, and that is this product at `W = lineSpace k V L`. -/
 public abbrev lineProduct : Scheme.{u} :=
-  pullback (projectiveSpaceOfModuleToSpec k W) (projectiveSpaceOfModuleToSpec k V)
+  Limits.pullback (projectiveSpaceOfModuleToSpec k W) (projectiveSpaceOfModuleToSpec k V)
 
 /-- The projection of `𝐏(W) ×_k 𝐏(V)` to the parameter factor `𝐏(W)`. -/
 public abbrev lineProductLine : lineProduct k V W ⟶ projectiveSpaceOfModule k W :=
@@ -232,7 +233,7 @@ public theorem irreducibleSpace_movingAmbient [IsAlgClosed k]
 /-- **The triple product `𝐏(V) ×_k (ℓ ×_k 𝐏(V))`**, whose points are a source point of `𝐏(V)`, a
 point of the line and a target point of `𝐏(V)`. -/
 public abbrev movingProd : Scheme.{u} :=
-  pullback (projectiveSpaceOfModuleToSpec k V) (movingAmbientToSpec k V L)
+  Limits.pullback (projectiveSpaceOfModuleToSpec k V) (movingAmbientToSpec k V L)
 
 /-- The projection of the triple product to the source point. -/
 public abbrev prSource : movingProd k V L ⟶ projectiveSpaceOfModule k V := pullback.fst _ _
@@ -281,3 +282,4 @@ public theorem isClosed_image_prAmbient {S : Set (movingProd k V L)} (hS : IsClo
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

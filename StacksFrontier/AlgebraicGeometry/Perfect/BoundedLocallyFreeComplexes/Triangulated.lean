@@ -70,7 +70,7 @@ on the first result of this file.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes Stacks.FiniteLocallyFree
 
 universe u
@@ -346,11 +346,11 @@ the triangulation.** Both assertions are inherited from the quasi-isomorphisms o
 homotopy category `K(O_X)`, of which they are the inverse image along the inclusion of
 `K^b(A)`. -/
 theorem boundedFiniteLocallyFree_quasiIsoFacts (X : Scheme.{u}) :
-    (quasiIsomorphisms X).IsSaturated ∧
+    (CategoryTheory.MorphismProperty.IsSaturated (quasiIsomorphisms X)) ∧
       (quasiIsomorphisms X).IsCompatibleWithTriangulation := by
   let P := boundedFiniteLocallyFreeHomotopyProperty X
   let W := HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)
-  have hW : W.IsSaturated :=
+  have hW : (CategoryTheory.MorphismProperty.IsSaturated W) :=
     (HomotopyCategory.isSaturated_subcategoryAcyclic_and_quasiIso_and_kernel_eq
       (DerivedCategory.Qh (C := X.Modules))).2.1.1
   have : W.IsCompatibleWithTriangulation := by
@@ -358,14 +358,14 @@ theorem boundedFiniteLocallyFree_quasiIsoFacts (X : Scheme.{u}) :
       HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic]
     infer_instance
   have hres :=
-    isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
+    CategoryTheory.ObjectProperty.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
       P W hW
   exact ⟨hres.1, hres.2.1⟩
 
 /-- **The system `S` of quasi-isomorphisms of `K^b(A)` is saturated.** -/
 @[stacks 0F8I "saturation of the quasi-isomorphism system"]
 theorem quasiIsomorphisms_isSaturated (X : Scheme.{u}) :
-    (quasiIsomorphisms X).IsSaturated :=
+    (CategoryTheory.MorphismProperty.IsSaturated (quasiIsomorphisms X)) :=
   (boundedFiniteLocallyFree_quasiIsoFacts X).1
 
 /-- **The system `S` of quasi-isomorphisms of `K^b(A)` is compatible with the triangulated

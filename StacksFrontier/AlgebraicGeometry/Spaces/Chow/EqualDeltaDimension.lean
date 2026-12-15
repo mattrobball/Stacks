@@ -106,13 +106,15 @@ be zero.
 * [Stacks Project, Tag 0ENY](https://stacks.math.columbia.edu/tag/0ENY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -132,7 +134,7 @@ theorem comp_eq_comp_of_yoneda_squares.{v, w} {C : Type w} [Category.{v} C] {P Q
 
 /-- A ring homomorphism is finite if, after composing with a bijection on the target, it agrees
 with a finite homomorphism precomposed with a surjection on the source. -/
-theorem _root_.RingHom.Finite.of_comp_eq_of_bijective_of_surjective {R T R' T' : Type*}
+theorem _root_.Stacks.RingHom.Finite.of_comp_eq_of_bijective_of_surjective {R T R' T' : Type*}
     [CommRing R] [CommRing T] [CommRing R'] [CommRing T'] {f : R →+* T} {φ : T →+* T'}
     {φ' : R →+* R'} {ψ : R' →+* T'} (hφ : Function.Bijective φ) (hφ' : Function.Surjective φ')
     (hψ : ψ.Finite) (h : ∀ a, φ (f a) = ψ (φ' a)) : f.Finite := by
@@ -144,8 +146,8 @@ theorem _root_.RingHom.Finite.of_comp_eq_of_bijective_of_surjective {R T R' T' :
 
 /-- A morphism of schemes locally of finite type whose residue field extension at a point has
 transcendence degree zero induces a finite extension of residue fields there. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.finite_residueFieldMap_of_trdeg_eq_zero
-    {X Y : Scheme.{u}} (φ : X ⟶ Y) [LocallyOfFiniteType φ] (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.finite_residueFieldMap_of_trdeg_eq_zero
+    {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType φ] (x : X)
     (h : letI := (φ.residueFieldMap x).hom.toAlgebra
       Cardinal.toENat (Algebra.trdeg (Y.residueField (φ x)) (X.residueField x)) = 0) :
     (φ.residueFieldMap x).hom.Finite := by
@@ -160,7 +162,7 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.finite_residueFieldMap_of_trdeg_eq_z
 
 section Bridge
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0EMW at an arbitrary monomorphic representative.** The field of a monomorphic
@@ -177,7 +179,7 @@ theorem exists_bijective_residueFieldHom_of_mono (hX : IsAlgebraicSpace B S hS X
       (g : q.siteObject B S hS X ⟶
         (residueFieldRepresentative B S hS X hXdec x).val.siteObject B S hS X),
       Function.Bijective φ ∧
-        B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ) ∧
+        B.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ∧
           yoneda.map g ≫ residueFieldMorphism B S hS X hXdec x = fieldMorphism B S hS X q := by
   classical
   obtain ⟨e, he, -⟩ := residueFieldRepresentative_unique B S hS X hX hXdec x q hq hmono
@@ -185,15 +187,15 @@ theorem exists_bijective_residueFieldHom_of_mono (hX : IsAlgebraicSpace B S hS X
   have hg : yoneda.map g = e.inv := yoneda.map_preimage _
   have hgIsoMap : IsIso (yoneda.map g) := by rw [hg]; infer_instance
   have hgIso : IsIso g := isIso_of_fully_faithful yoneda g
-  set φ := ((Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom with hφDef
-  have hspec : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ) := by
+  set φ := ((AlgebraicGeometry.Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom with hφDef
+  have hspec : B.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
     rw [hφDef]; simp
   have hleftIso : IsIso (B.inclusion.map g.left) := by
     change IsIso ((BigFppfOver.toScheme B S hS).map g)
     infer_instance
-  have hφiso : IsIso (Spec.map (CommRingCat.ofHom φ)) := by rw [← hspec]; infer_instance
-  have hSpecIso : IsIso (Scheme.Spec.map (CommRingCat.ofHom φ).op) := hφiso
-  have hopIso : IsIso (CommRingCat.ofHom φ).op := Spec.fullyFaithful.isIso_of_isIso_map _
+  have hφiso : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by rw [← hspec]; infer_instance
+  have hSpecIso : IsIso (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op) := hφiso
+  have hopIso : IsIso (CommRingCat.ofHom φ).op := AlgebraicGeometry.Spec.fullyFaithful.isIso_of_isIso_map _
   have hofIso : IsIso (CommRingCat.ofHom φ) := isIso_of_op _
   refine ⟨φ, g, ConcreteCategory.bijective_of_isIso (CommRingCat.ofHom φ), hspec, ?_⟩
   rw [hg, ← he, Iso.inv_hom_id_assoc]
@@ -241,7 +243,7 @@ theorem inclusion_map_left_eq_spec_residueFieldMap {CX CY : BigFppfOver B S hS} 
         ((BigFppfOver.toScheme B S hS).map h u)).siteHom =
       (schemePointRepresentative B S hS CX u).siteHom ≫ h) :
     B.inclusion.map gh.left =
-      Spec.map (((BigFppfOver.toScheme B S hS).map h).residueFieldMap u) := by
+      AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map h).residueFieldMap u) := by
   have k1 : (BigFppfOver.toScheme B S hS).map gh ≫ (BigFppfOver.toScheme B S hS).map
         (schemePointRepresentative B S hS CY ((BigFppfOver.toScheme B S hS).map h u)).siteHom =
       (BigFppfOver.toScheme B S hS).map (schemePointRepresentative B S hS CX u).siteHom ≫
@@ -258,7 +260,7 @@ theorem inclusion_map_left_eq_spec_residueFieldMap {CX CY : BigFppfOver B S hS} 
   change (BigFppfOver.toScheme B S hS).map gh = _
   exact (cancel_mono (((BigFppfOver.toScheme B S hS).obj CY).fromSpecResidueField
     ((BigFppfOver.toScheme B S hS).map h u))).1
-    (hcan.trans (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ u).symm)
+    (hcan.trans (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ u).symm)
 
 /-- Let `f : X ⟶ Y` be a morphism of decent algebraic spaces read on a pair of representable
 *open* charts at a point `x` through a morphism `h` of the site, and let `u` be a point of the
@@ -313,21 +315,21 @@ theorem finite_residueFieldHom_of_finite_residueFieldMap
     ((B.inclusion.map_comp gX.left g₀.left).symm.trans
       (congrArg (fun k ↦ B.inclusion.map k.left) hm)).trans
       (B.inclusion.map_comp gh.left gY.left)
-  have eL : Spec.map (CommRingCat.ofHom φX) ≫
-      Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
+  have eL : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φX) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
       B.inclusion.map gX.left ≫ B.inclusion.map g₀.left := by
     rw [hgXspec, hg₀spec]
-  have eR : Spec.map (((BigFppfOver.toScheme B S hS).map h).residueFieldMap u) ≫
-      Spec.map (CommRingCat.ofHom φY) = B.inclusion.map gh.left ≫ B.inclusion.map gY.left :=
-    (congrArg (fun k ↦ Spec.map
+  have eR : AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map h).residueFieldMap u) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φY) = B.inclusion.map gh.left ≫ B.inclusion.map gY.left :=
+    (congrArg (fun k ↦ AlgebraicGeometry.Spec.map
         (((BigFppfOver.toScheme B S hS).map h).residueFieldMap u) ≫ k) hgYspec.symm).trans
       (congrArg (fun k ↦ k ≫ B.inclusion.map gY.left)
         (inclusion_map_left_eq_spec_residueFieldMap B S hS h u gh hghsq).symm)
   have h0 : CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x) ≫
       CommRingCat.ofHom φX =
       CommRingCat.ofHom φY ≫ ((BigFppfOver.toScheme B S hS).map h).residueFieldMap u :=
-    Spec.map_injective ((Spec.map_comp _ _).trans
-      (((eL.trans hA).trans eR.symm).trans (Spec.map_comp _ _).symm))
+    AlgebraicGeometry.Spec.map_injective ((AlgebraicGeometry.Spec.map_comp _ _).trans
+      (((eL.trans hA).trans eR.symm).trans (AlgebraicGeometry.Spec.map_comp _ _).symm))
   exact RingHom.Finite.of_comp_eq_of_bijective_of_surjective hφXbij hφYbij.2 hψ
     fun a ↦ RingHom.congr_fun (congrArg CommRingCat.Hom.hom h0) a
 
@@ -358,7 +360,7 @@ theorem finite_residueFieldHom_of_hasTranscendenceDegreeAt_zero
     (residueFieldHom B S hS X Y hY hXdec hYdec f x).Finite := by
   have haEt := presheaf_etale_of_isOpenImmersion B S hS hα
   have hbEt := presheaf_etale_of_isOpenImmersion B S hS hβ
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
     hf CX CY α β h haEt hbEt hcomm
   let c : EtaleChartAtPoint B S hS f x :=
     { U := CX
@@ -684,3 +686,4 @@ end Situation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

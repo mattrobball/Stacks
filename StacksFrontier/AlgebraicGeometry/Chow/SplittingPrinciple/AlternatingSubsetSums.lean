@@ -58,6 +58,7 @@ complement of `p` then vanishes, which is `AlgebraicGeometry.sum_powersetCard_un
 * [Stacks Project, Tag 0FEE](https://stacks.math.columbia.edu/tag/0FEE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
@@ -387,3 +388,4 @@ theorem subsetSumEsymm_even_sub_odd {r : ℕ} (x : Fin r → A) (hr : r ≠ 0) :
 end AlgebraicGeometry
 
 end
+end Stacks

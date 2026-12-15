@@ -32,15 +32,17 @@ is cartesian with `g` separated and étale, for `h` étale, separated and stabil
 * `AlgebraicGeometry.Stack.exists_isTwoFibreProduct_of_hasWellNighAffineModuliPieces`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism to an algebraic space which is, étale locally on the target, the moduli space of
 well-nigh affine stacks.** `f : 𝒳 ⟶ M` *has well-nigh affine moduli pieces* when there are étale
@@ -62,7 +64,7 @@ def HasWellNighAffineModuliPieces {𝒳 : AlgebraicStacks.{u, w} B S hS}
       ⟨yoneda.obj (Mj j), isAlgebraicSpace_yoneda B S hS (Mj j)⟩ (fj j).hom) ∧
     (∀ j, Space.IsEtale B S hS (bj j).hom) ∧
     (⋃ j, Set.range (Space.pointsMap B S hS (yoneda.obj (Mj j)) (bj j).hom)) = Set.univ ∧
-    ∀ j, Nonempty (Bicategory.IsTwoFibreProduct
+    ∀ j, Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
       (spaceModuliSquare B S hS (gj j) f (fj j) (bj j) (hcommj j)))
 
 /-- **The étale local nature of the Keel–Mori moduli space** (Stacks 0DUV). Let
@@ -83,7 +85,7 @@ theorem exists_isTwoFibreProduct_of_hasWellNighAffineModuliPieces
     (hf'u : UniversalHomeomorphism B S hS f') :
     ∃ (g : M' ⟶ M) (hcomm : f'.hom ≫ (associatedMap B S hS g.hom).val = h.hom ≫ f.hom),
       Space.IsEtale B S hS g.hom ∧ Space.IsSeparated B S hS g.hom ∧
-        Nonempty (Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS h f f' g hcomm)) := by
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS h f f' g hcomm)) := by
   obtain ⟨g, ⟨e⟩, -⟩ := (isCategoricalModuliSpace_of_isUniformCategoricalModuliSpace B S hS hf')
     M (h.hom ≫ f.hom)
   have hcomm : f'.hom ≫ (associatedMap B S hS g.hom).val = h.hom ≫ f.hom :=
@@ -98,3 +100,4 @@ theorem exists_isTwoFibreProduct_of_hasWellNighAffineModuliPieces
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

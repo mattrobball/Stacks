@@ -59,7 +59,7 @@ here.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

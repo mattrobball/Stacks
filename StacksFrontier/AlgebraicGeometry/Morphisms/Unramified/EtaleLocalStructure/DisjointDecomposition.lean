@@ -48,6 +48,7 @@ over `U`, and these shrunken components are pairwise disjoint.
 * [Stacks Project, Tag 04HJ](https://stacks.math.columbia.edu/tag/04HJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -56,6 +57,7 @@ open scoped Function
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 04HI.** A separated morphism of schemes which is unramified at finitely
 many points of one fibre becomes, after a single étale base change around the image point, the
@@ -64,15 +66,15 @@ distinguished point and a remainder whose distinguished fibre avoids the chosen 
 remainder has empty distinguished fibre when the chosen points exhaust the original fibre. -/
 @[stacks 04HI]
 public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_unramifiedAt
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f] (n : ℕ) (x : Fin n → X) (s : S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f] (n : ℕ) (x : Fin n → X) (s : S)
     (hx : ∀ i, f (x i) = s) (hunramified : ∀ i, UnramifiedAt f (x i)) :
     ∃ (U : EtaleNeighborhood S s)
       (W : (pullback f U.toBase).Opens) (m : Fin n → ℕ)
       (V : (Σ i, Fin (m i)) → (pullback f U.toBase).Opens),
       (sSup (Set.range V) ⊔ W = ⊤) ∧
-        (Pairwise (Disjoint on V)) ∧
+        (_root_.Pairwise (Disjoint on V)) ∧
         (∀ a, Disjoint (V a) W) ∧
-        (∀ a, IsClosedImmersion ((V a).ι ≫ pullback.snd f U.toBase)) ∧
+        (∀ a, AlgebraicGeometry.IsClosedImmersion ((V a).ι ≫ pullback.snd f U.toBase)) ∧
         (∀ a, ∃ z : (V a).toScheme,
           ((V a).ι ≫ pullback.snd f U.toBase) z = U.point) ∧
         (∀ (z : (W.ι ≫ pullback.snd f U.toBase).fiber U.point) (i : Fin n),
@@ -98,7 +100,7 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_unramif
     exact hunramified j
   obtain ⟨U, m₀, V₀, h₀, h₁, h₂⟩ :=
     exists_etaleNeighborhood_isClosedImmersion_opens_of_unramifiedAt f _ xp s hpoint hxp hunr
-  let Y : Scheme := pullback f U.toBase
+  let Y : AlgebraicGeometry.Scheme := pullback f U.toBase
   let A := Σ k : Fin (Fintype.card P), Fin (m₀ k)
   let : Fintype A := inferInstance
   -- `r i` is the first index carrying the same point as `i`, and `k i` names that point in the
@@ -111,11 +113,11 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_unramif
   -- Shrink each component by deleting the (closed) union of the others.
   let E : A → Y.Opens := fun a => ⨆ b : {b : A // b ≠ a}, V₀ b.val
   have hV₀closed (a : A) : IsClosed (V₀ a : Set Y) := by
-    let : IsSeparated (pullback.snd f U.toBase) := inferInstance
-    let : IsClosedImmersion ((V₀ a).ι ≫ pullback.snd f U.toBase) := (h₀ a).1
-    have hV₀ci : IsClosedImmersion (V₀ a).ι :=
-      IsClosedImmersion.of_comp (V₀ a).ι (pullback.snd f U.toBase)
-    rw [← Scheme.Opens.range_ι]
+    let : AlgebraicGeometry.IsSeparated (pullback.snd f U.toBase) := inferInstance
+    let : AlgebraicGeometry.IsClosedImmersion ((V₀ a).ι ≫ pullback.snd f U.toBase) := (h₀ a).1
+    have hV₀ci : AlgebraicGeometry.IsClosedImmersion (V₀ a).ι :=
+      AlgebraicGeometry.IsClosedImmersion.of_comp (V₀ a).ι (pullback.snd f U.toBase)
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hV₀ci.isClosedEmbedding.isClosed_range
   have hEclosed (a : A) : IsClosed (E a : Set Y) := by
     change IsClosed ((⨆ b : {b : A // b ≠ a}, V₀ b.val : Y.Opens) : Set Y)
@@ -162,32 +164,32 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_unramif
       rw [ite_eq_left (hselected ⟨i, ai⟩)]
     exact Sigma.ext rfl (heq_of_eq ((Fin.cast_injective hm) (eq_of_heq hsecond)))
   have hV₁le (a : A) : V₁ a ≤ V₀ a := fun z hz => ((hV₁mem a z).mp hz).1
-  let g (a : A) := Scheme.Hom.resLE (𝟙 Y) (V₀ a) (V₁ a) (hV₁le a)
+  let g (a : A) := AlgebraicGeometry.Scheme.Hom.resLE (𝟙 Y) (V₀ a) (V₁ a) (hV₁le a)
   have hg_range (a : A) : Set.range (g a) = Subtype.val ⁻¹' (V₁ a : Set Y) := by
     ext z
     constructor
     · rintro ⟨w, rfl⟩
       change ((g a w).val : Y) ∈ V₁ a
       have hw : ((g a w).val : Y) = w.val := by
-        simpa [g, Scheme.Hom.resLE_id] using Scheme.homOfLE_apply (hV₁le a) w
+        simpa [g, AlgebraicGeometry.Scheme.Hom.resLE_id] using AlgebraicGeometry.Scheme.homOfLE_apply (hV₁le a) w
       rw [hw]
       exact w.property
     · intro hz
       refine ⟨⟨z.val, hz⟩, Subtype.ext ?_⟩
-      simp [g, Scheme.Hom.resLE_id]
-  have hgci (a : A) : IsClosedImmersion (g a) := by
-    have : IsOpenImmersion (g a) := by
-      simpa [g, Scheme.Hom.resLE_id] using (inferInstance : IsOpenImmersion (Y.homOfLE (hV₁le a)))
-    apply IsClosedImmersion.of_isPreimmersion
+      simp [g, AlgebraicGeometry.Scheme.Hom.resLE_id]
+  have hgci (a : A) : AlgebraicGeometry.IsClosedImmersion (g a) := by
+    have : AlgebraicGeometry.IsOpenImmersion (g a) := by
+      simpa [g, AlgebraicGeometry.Scheme.Hom.resLE_id] using (inferInstance : AlgebraicGeometry.IsOpenImmersion (Y.homOfLE (hV₁le a)))
+    apply AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion
     rw [hg_range]
     exact (hV₁closed a).preimage continuous_subtypeVal
-  have hV₁mapci (a : A) : IsClosedImmersion ((V₁ a).ι ≫ pullback.snd f U.toBase) := by
+  have hV₁mapci (a : A) : AlgebraicGeometry.IsClosedImmersion ((V₁ a).ι ≫ pullback.snd f U.toBase) := by
     have hι : g a ≫ (V₀ a).ι = (V₁ a).ι := by
       simpa only [g, Category.comp_id] using
-        (Scheme.Hom.resLE_comp_ι (f := 𝟙 Y) (e := hV₁le a))
+        (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (f := 𝟙 Y) (e := hV₁le a))
     rw [← hι, Category.assoc]
-    let : IsClosedImmersion (g a) := hgci a
-    let : IsClosedImmersion ((V₀ a).ι ≫ pullback.snd f U.toBase) := (h₀ a).1
+    let : AlgebraicGeometry.IsClosedImmersion (g a) := hgci a
+    let : AlgebraicGeometry.IsClosedImmersion ((V₀ a).ι ≫ pullback.snd f U.toBase) := (h₀ a).1
     infer_instance
   -- Re-index the shrunken components by the original index set, and let `W` be the complement.
   let B := Σ i : Fin n, Fin (m i)
@@ -240,12 +242,12 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_unramif
     have hy₁ := hexclusive (toA a) y hy hysnd
     refine ⟨⟨y, hy₁⟩, ?_⟩
     change (pullback.snd f U.toBase) ((V₁ (toA a)).ι ⟨y, hy₁⟩) = U.point
-    simpa only [Scheme.Opens.ι_apply] using hysnd
+    simpa only [AlgebraicGeometry.Scheme.Opens.ι_apply] using hysnd
   let gW := W.ι ≫ pullback.snd f U.toBase
   have hfibsnd (z : gW.fiber U.point) :
       (pullback.snd f U.toBase) (W.ι (gW.fiberι U.point z)) = U.point := by
     change gW (gW.fiberι U.point z) = U.point
-    simpa [Scheme.Hom.comp_apply] using congrArg (fun q => q z) (Scheme.Hom.fiber_fac gW U.point)
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun q => q z) (AlgebraicGeometry.Scheme.Hom.fiber_fac gW U.point)
   have hnoFiber (z : (W.ι ≫ pullback.snd f U.toBase).fiber U.point) (i : Fin n) :
       ((W.ι ≫ pullback.snd f U.toBase).fiberι U.point ≫ W.ι ≫
         pullback.fst f U.toBase) z ≠ x i := by
@@ -253,29 +255,29 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_unramif
     have hyW : y ∈ W := (gW.fiberι U.point z).property
     have hysnd := hfibsnd z
     intro heq
-    exact hWavoid y hyW hysnd i (by simpa [y, gW, Scheme.Hom.comp_apply] using heq)
+    exact hWavoid y hyW hysnd i (by simpa [y, gW, AlgebraicGeometry.Scheme.Hom.comp_apply] using heq)
   refine ⟨U, W, m, V, hdecomp, hVpair, hVW, fun a => by simpa [V] using hV₁mapci (toA a),
     hcomponentpoint, hnoFiber, fun hex => ⟨fun z => ?_⟩⟩
   let y : Y := W.ι (gW.fiberι U.point z)
   have hysnd := hfibsnd z
   have hfs : f ((pullback.fst f U.toBase) y) = s := by
     have hcomm : f ((pullback.fst f U.toBase) y) = U.toBase ((pullback.snd f U.toBase) y) := by
-      simpa only [Scheme.Hom.comp_apply] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
         congrArg (fun q : Y ⟶ S => q y) (pullback.condition (f := f) (g := U.toBase))
     rw [hcomm, hysnd, U.map_point]
   obtain ⟨i, hi⟩ := hex (pullback.fst f U.toBase y) hfs
-  exact hnoFiber z i (by simpa [y, gW, Scheme.Hom.comp_apply] using hi)
+  exact hnoFiber z i (by simpa [y, gW, AlgebraicGeometry.Scheme.Hom.comp_apply] using hi)
 
 /-- **Stacks Project, Tag 04HJ.** A finite unramified morphism of schemes becomes a finite
 disjoint union of closed immersions after an étale base change around any chosen point of the
 target. -/
 @[stacks 04HJ]
 public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_finite_unramified
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f] [Unramified f] (s : S) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f] [Unramified f] (s : S) :
     ∃ (U : EtaleNeighborhood S s) (n : ℕ) (V : Fin n → (pullback f U.toBase).Opens),
       (sSup (Set.range V) = ⊤) ∧
-        (Pairwise (Disjoint on V)) ∧
-        (∀ j, IsClosedImmersion ((V j).ι ≫ pullback.snd f U.toBase)) := by
+        (_root_.Pairwise (Disjoint on V)) ∧
+        (∀ j, AlgebraicGeometry.IsClosedImmersion ((V j).ι ≫ pullback.snd f U.toBase)) := by
   classical
   -- The fibre over `s` is finite; apply Tag 04HI to the whole of it.
   let α : Set X := f ⁻¹' {s}
@@ -317,11 +319,11 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_finite_
   have hWclosed : IsClosed W.carrier := by
     rw [hWset]
     exact (sSup (Set.range V)).is_open'.isClosed_compl
-  have : IsClosedImmersion W.ι := IsClosedImmersion.of_isPreimmersion _ (by
-    rw [Scheme.Opens.range_ι]
+  have : AlgebraicGeometry.IsClosedImmersion W.ι := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hWclosed)
-  let : IsFinite (pullback.snd f U.toBase) := inferInstance
-  let : IsFinite hW := inferInstance
+  let : AlgebraicGeometry.IsFinite (pullback.snd f U.toBase) := inferInstance
+  let : AlgebraicGeometry.IsFinite hW := inferInstance
   have himageClosed : IsClosed (Set.range hW) := by
     simpa [Set.range] using hW.isClosedMap (Set.univ : Set W.toScheme) isClosed_univ
   let O : U.scheme.Opens := ⟨(Set.range hW)ᶜ, himageClosed.isOpen_compl⟩
@@ -341,9 +343,9 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_finite_
     (eQ a).inv ≫ pullback.fst (V a).ι (pullback.fst (pullback.snd f U.toBase) j)
   let q (a : (Σ i, Fin (m i))) : Q a ⟶ pullback f U'.toBase :=
     (eQ a).inv ≫ pullback.snd (V a).ι (pullback.fst (pullback.snd f U.toBase) j) ≫ eP.hom
-  have hq_open (a : (Σ i, Fin (m i))) : IsOpenImmersion (q a) := by
-    have : IsOpenImmersion (V a).ι := inferInstance
-    have : IsOpenImmersion
+  have hq_open (a : (Σ i, Fin (m i))) : AlgebraicGeometry.IsOpenImmersion (q a) := by
+    have : AlgebraicGeometry.IsOpenImmersion (V a).ι := inferInstance
+    have : AlgebraicGeometry.IsOpenImmersion
         (pullback.snd (V a).ι (pullback.fst (pullback.snd f U.toBase) j)) := inferInstance
     dsimp [q]
     infer_instance
@@ -369,9 +371,9 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_finite_
           congrArg ((E a).hom ≫ ·) (pullback.condition (f := (V a).ι) (g := k))
       _ = q a ≫ k := by simp only [← hE_snd a, Category.assoc]
   have hC_eq (a : (Σ i, Fin (m i))) : C a = k ⁻¹ᵁ V a := by
-    let : IsOpenImmersion (q a) := hq_open a
-    simpa [Scheme.Hom.image_top_eq_opensRange, Scheme.Opens.opensRange_ι] using
-      IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback
+    let : AlgebraicGeometry.IsOpenImmersion (q a) := hq_open a
+    simpa [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι] using
+      AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback
         (hsq a) (⊤ : (V a).toScheme.Opens)
   have hq_comp (a : (Σ i, Fin (m i))) :
       q a ≫ pullback.snd f U'.toBase =
@@ -382,22 +384,22 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_finite_
       simp [eP, j, U', pullbackLeftPullbackSndIso_hom_snd f U.toBase j]]
     exact pullbackRightPullbackFstIso_inv_snd_snd (pullback.snd f U.toBase) j (V a).ι
   have hCclosed (a : (Σ i, Fin (m i))) :
-      IsClosedImmersion ((C a).ι ≫ pullback.snd f U'.toBase) := by
-    let : IsClosedImmersion ((V a).ι ≫ pullback.snd f U.toBase) := hclosed a
-    have hqclosed : IsClosedImmersion (q a ≫ pullback.snd f U'.toBase) := by
+      AlgebraicGeometry.IsClosedImmersion ((C a).ι ≫ pullback.snd f U'.toBase) := by
+    let : AlgebraicGeometry.IsClosedImmersion ((V a).ι ≫ pullback.snd f U.toBase) := hclosed a
+    have hqclosed : AlgebraicGeometry.IsClosedImmersion (q a ≫ pullback.snd f U'.toBase) := by
       rw [hq_comp]
       infer_instance
-    let : IsOpenImmersion (q a) := hq_open a
-    apply (MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion
+    let : AlgebraicGeometry.IsOpenImmersion (q a) := hq_open a
+    apply (MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsClosedImmersion
       (q a).isoOpensRange.hom ((C a).ι ≫ pullback.snd f U'.toBase)).mp
-    simpa [C, Scheme.Hom.isoOpensRange_hom_ι, Category.assoc] using hqclosed
+    simpa [C, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι, Category.assoc] using hqclosed
   -- Over `U'` the remainder has disappeared, so the transported components cover.
   have hk : k ≫ pullback.snd f U.toBase = pullback.snd f U'.toBase ≫ j := by
     dsimp [k, eP, U', j]
     exact pullbackLeftPullbackSndIso_inv_fst_snd f U.toBase O.ι
   have hpreW : k ⁻¹ᵁ W = ⊥ := by
     refine TopologicalSpace.Opens.ext (Set.eq_empty_iff_forall_notMem.mpr fun z hz => ?_)
-    obtain ⟨w, hw⟩ : k z ∈ Set.range W.ι := by rwa [Scheme.Opens.range_ι]
+    obtain ⟨w, hw⟩ : k z ∈ Set.range W.ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
     have hzB : (pullback.snd f U.toBase) (k z) ∈ Set.range hW :=
       ⟨w, by simpa [hW] using congrArg (pullback.snd f U.toBase) hw⟩
     have hznotB : j (pullback.snd f U'.toBase z) ∉ Set.range hW :=
@@ -406,18 +408,18 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_finite_
   have hCsup : sSup (Set.range C) = ⊤ := by
     have hkA : k ⁻¹ᵁ (sSup (Set.range V)) = ⊤ := by
       have h := congrArg (fun Z : (pullback f U.toBase).Opens => k ⁻¹ᵁ Z) hcover
-      rw [Scheme.Hom.preimage_sup, hpreW] at h
+      rw [AlgebraicGeometry.Scheme.Hom.preimage_sup, hpreW] at h
       simpa using h
     rw [sSup_range]
     calc
       (⨆ a, C a) = ⨆ a, k ⁻¹ᵁ V a := by congr 1; funext a; exact hC_eq a
-      _ = k ⁻¹ᵁ (⨆ a, V a) := by rw [Scheme.Hom.preimage_iSup]
+      _ = k ⁻¹ᵁ (⨆ a, V a) := by rw [AlgebraicGeometry.Scheme.Hom.preimage_iSup]
       _ = k ⁻¹ᵁ (sSup (Set.range V)) := by rw [sSup_range]
       _ = ⊤ := hkA
-  have hCpair : Pairwise (Disjoint on C) := by
+  have hCpair : _root_.Pairwise (Disjoint on C) := by
     intro a b hab
     change Disjoint (C a) (C b)
-    rw [hC_eq a, hC_eq b, disjoint_iff, ← Scheme.Hom.preimage_inf, disjoint_iff.mp (hdisj hab)]
+    rw [hC_eq a, hC_eq b, disjoint_iff, ← AlgebraicGeometry.Scheme.Hom.preimage_inf, disjoint_iff.mp (hdisj hab)]
     simp
   -- Finally re-index the components by a `Fin`.
   let β := Σ i, Fin (m i)
@@ -433,3 +435,4 @@ public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_of_finite_
 end AlgebraicGeometry
 
 end
+end Stacks

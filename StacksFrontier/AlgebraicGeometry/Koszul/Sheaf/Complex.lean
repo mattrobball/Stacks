@@ -44,15 +44,17 @@ degree `n` with no transport.
 * [Stacks Project, Tag 0622](https://stacks.math.columbia.edu/tag/0622)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe v u w a
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
   (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat))
@@ -86,3 +88,4 @@ theorem exteriorKoszulComplex_d (n : ℕ) :
 end PresheafOfModules
 
 end
+end Stacks

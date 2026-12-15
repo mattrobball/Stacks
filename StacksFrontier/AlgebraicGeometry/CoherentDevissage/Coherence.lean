@@ -75,13 +75,13 @@ theorem isZero_over_of_isZero {M : SheafOfModules.{u} R} (hM : IsZero M) (U : Op
 /-- **Coherence is invariant under isomorphism.** Both conditions of [Stacks, Tag 01BV]
 transport: finite type by `isFiniteType_of_iso`, and the finite-type kernel condition because
 postcomposing a map out of a free sheaf with an isomorphism leaves its kernel unchanged. -/
-theorem isCoherent_of_iso {M N : SheafOfModules.{u} R} (e : M ≅ N) [N.IsCoherent] :
-    M.IsCoherent where
+theorem isCoherent_of_iso {M N : SheafOfModules.{u} R} (e : M ≅ N) [(Root.SheafOfModules.IsCoherent N)] :
+    (Root.SheafOfModules.IsCoherent M) where
   isFiniteType :=
-    have := SheafOfModules.IsCoherent.isFiniteType (M := N)
+    have := Root.SheafOfModules.IsCoherent.isFiniteType (M := N)
     isFiniteType_of_iso (R := R) e
   kernel_isFiniteType U I hI φ := by
-    have := SheafOfModules.IsCoherent.kernel_isFiniteType (M := N) U I hI
+    have := Root.SheafOfModules.IsCoherent.kernel_isFiniteType (M := N) U I hI
       (φ ≫ ((overFunctor R U).mapIso e).hom)
     exact isFiniteType_of_iso (R := R.over U)
       (kernelCompMono φ ((overFunctor R U).mapIso e).hom).symm
@@ -89,7 +89,7 @@ theorem isCoherent_of_iso {M N : SheafOfModules.{u} R} (e : M ≅ N) [N.IsCohere
 /-- **A zero sheaf of modules is coherent.** It is of finite type, being the free sheaf on the
 empty index type, and every map out of a free sheaf into it is zero, so the kernels occurring
 in the coherence condition are the free sheaves themselves, which are of finite type. -/
-theorem isCoherent_of_isZero {M : SheafOfModules.{u} R} (hM : IsZero M) : M.IsCoherent where
+theorem isCoherent_of_isZero {M : SheafOfModules.{u} R} (hM : IsZero M) : (Root.SheafOfModules.IsCoherent M) where
   isFiniteType := isFiniteType_of_iso (R := R) (hM.iso (isZero_free_pempty (R := R)))
   kernel_isFiniteType U I hI φ := by
     have : Finite I := hI

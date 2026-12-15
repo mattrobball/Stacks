@@ -60,17 +60,19 @@ image along the composite structure map by `fppfToSmallEtaleSharp_comp_eq`, henc
 * [Stacks Project, Tag 0DGP](https://stacks.math.columbia.edu/tag/0DGP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigEtaleSpaceSite
 
-variable {S : Scheme.{u}} (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S)
 
 /-- The inverse image `π_X^*` of sheaves of `𝒪`-modules along the comparison morphism `π_X`,
 from the small étale site of `X` to its big étale site: the left adjoint of restriction. -/
@@ -88,7 +90,7 @@ end BigEtaleSpaceSite
 
 namespace BigFppfSpaceSite
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite)
 
 /-! ### The two inverse images on sheaves of modules -/
@@ -206,3 +208,4 @@ end BigFppfSpaceSite
 end AlgebraicGeometry
 
 end
+end Stacks

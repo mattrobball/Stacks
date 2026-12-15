@@ -19,6 +19,7 @@ multiplication (the `1 ⊗ Aᵐᵒᵖ` part of linearity), hence is left multipl
 `φ 1`; the `B ⊗ 1` part of linearity is then exactly the conjugacy `g b = φ 1 * f b * (φ 1)⁻¹`.
 -/
 
+namespace Stacks
 universe u v
 
 open scoped TensorProduct
@@ -142,3 +143,4 @@ public theorem skolemNoether' (K : Type u) (A : Type v) [Field K] [Ring A] [Alge
     [Module.Finite K A] [Algebra.IsCentral K A] [IsSimpleRing A] (e : A ≃ₐ[K] A) :
     ∃ x : Aˣ, ∀ a : A, e a = x * a * x⁻¹ := by
   simpa using skolemNoether K A A (AlgHom.id K A) e.toAlgHom
+end Stacks

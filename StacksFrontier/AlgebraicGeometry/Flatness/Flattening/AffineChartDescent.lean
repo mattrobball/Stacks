@@ -164,9 +164,10 @@ Raynaud–Gruson induction itself rather than through the reduction proved here.
 * [Stacks Project, Tag 080D](https://stacks.math.columbia.edu/tag/080D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -430,3 +431,4 @@ theorem affineChartFlatteningCentre_iff {S X : Scheme.{u}} [CompactSpace S]
 end AlgebraicGeometry
 
 end
+end Stacks

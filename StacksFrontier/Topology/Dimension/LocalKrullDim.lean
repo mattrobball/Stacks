@@ -63,9 +63,11 @@ infimum over the subtype of open neighbourhoods. `topologicalKrullDimAt_eq_local
 identifies them, and is why this file imports that one.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- The *local Krull dimension* of a topological space `X` at a point `x`, defined
 as the infimum of `topologicalKrullDim U` over all open neighbourhoods `U` of `x`.
@@ -92,10 +94,10 @@ closed subset of the irreducible `Z₂`, the set `Z₂ \ Z₁` is a nonempty ope
 `Z₂ ∩ U` is another one, preirreducibility of `Z₂` makes them meet, and a common point witnesses
 the strict inclusion. -/
 private lemma restrictOpen_carrier_ssubset {X : Type*} [TopologicalSpace X]
-    (Z₁ Z₂ : IrreducibleCloseds X) {U : Set X} (hU : IsOpen U)
+    (Z₁ Z₂ : _root_.TopologicalSpace.IrreducibleCloseds X) {U : Set X} (hU : IsOpen U)
     (h12 : Z₁.carrier ⊂ Z₂.carrier)
     (hZ₁U : (Z₁.carrier ∩ U).Nonempty) (hZ₂U : (Z₂.carrier ∩ U).Nonempty) :
-    (Z₁.restrictOpen hU hZ₁U).carrier ⊂ (Z₂.restrictOpen hU hZ₂U).carrier := by
+    ((Stacks.TopologicalSpace.IrreducibleCloseds.restrictOpen Z₁ hU hZ₁U)).carrier ⊂ ((Stacks.TopologicalSpace.IrreducibleCloseds.restrictOpen Z₂ hU hZ₂U)).carrier := by
   simp only [IrreducibleCloseds.restrictOpen]
   constructor
   · intro ⟨y, hy_in_U⟩ hy₁
@@ -116,7 +118,7 @@ private lemma restrictOpen_carrier_ssubset {X : Type*} [TopologicalSpace X]
 of its bottom member gives a chain of the same length in the subspace, so the chain's
 length bounds the dimension of the subspace. -/
 lemma length_le_topologicalKrullDim_of_mem {X : Type*} [TopologicalSpace X]
-    (p : LTSeries (IrreducibleCloseds X))
+    (p : LTSeries (_root_.TopologicalSpace.IrreducibleCloseds X))
     (U : Set X) (hU : IsOpen U) (x : X) (hxU : x ∈ U)
     (hx : x ∈ (RelSeries.head p).carrier) :
     (p.length : WithBot ℕ∞) ≤ topologicalKrullDim ↥U := by
@@ -124,16 +126,16 @@ lemma length_le_topologicalKrullDim_of_mem {X : Type*} [TopologicalSpace X]
     fun i => (LTSeries.monotone p (Fin.zero_le i)) hx
   have hU_meet : ∀ i : Fin (p.length + 1), ((p.toFun i).carrier ∩ U).Nonempty :=
     fun i => ⟨x, hx_in_all i, hxU⟩
-  let q : LTSeries (IrreducibleCloseds ↥U) :=
+  let q : LTSeries (_root_.TopologicalSpace.IrreducibleCloseds ↥U) :=
     { length := p.length
-      toFun := fun i => (p.toFun i).restrictOpen hU (hU_meet i)
+      toFun := fun i => (Stacks.TopologicalSpace.IrreducibleCloseds.restrictOpen (p.toFun i) hU (hU_meet i))
       step := fun i =>
         restrictOpen_carrier_ssubset (p.toFun i.castSucc) (p.toFun i.succ) hU
           (p.step i) (hU_meet i.castSucc) (hU_meet i.succ) }
   calc (p.length : WithBot ℕ∞) = (q.length : WithBot ℕ∞) := rfl
     _ ≤ topologicalKrullDim ↥U := by
         unfold topologicalKrullDim Order.krullDim
-        exact le_iSup (fun (s : LTSeries (IrreducibleCloseds ↥U)) =>
+        exact le_iSup (fun (s : LTSeries (_root_.TopologicalSpace.IrreducibleCloseds ↥U)) =>
           (s.length : WithBot ℕ∞)) q
 
 /-- **Stacks 0B7I.** The Krull dimension of a topological space is the supremum of its
@@ -211,3 +213,4 @@ theorem Scheme.localKrullDim_specClosedPoint
   (StructureSheaf.stalkIso S ⟨m, hm.isPrime⟩).toRingEquiv.ringKrullDim.symm
 
 end
+end Stacks

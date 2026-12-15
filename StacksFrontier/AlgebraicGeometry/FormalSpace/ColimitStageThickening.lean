@@ -98,17 +98,19 @@ none of which is known in advance to be an affine formal algebraic space.
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FormalSpace.DependentProduct
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of fppf sheaves is a representable thickening as soon as it becomes one after
 base change along a family of morphisms into its target through which every scheme-valued point
@@ -173,7 +175,7 @@ private theorem mono_colimit_ι_of_isRepresentableThickening {Λ : Type (u + 1)}
     (hthick : ∀ ⦃i j : Λ⦄ (g : i ⟶ j),
       Space.IsRepresentableThickeningULift.{u + 1} B S hS (E.map g).hom) (k : Λ) :
     Mono (colimit.ι E k) :=
-  Sheaf.mono_colimit_ι_of_mono_transition E
+  CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition E
     (fun _ _ g ↦ mono_of_isRepresentableThickening B S hS (E.map g) (hthick g)) k
 
 /-- A cartesian square over a stage `E_k`, whose first leg is a transition morphism, stays
@@ -212,7 +214,7 @@ theorem isRepresentableThickeningULift_colimitι {Λ : Type (u + 1)} [Preorder �
   -- for every index `j` a common later stage
   choose k hik hjk using fun j : Λ ↦ directed_of (· ≤ ·) i j
   refine isRepresentableThickening_of_stageSquares B S hS (colimit.ι E i)
-    (Y := fun j ↦ pullback (E.map (homOfLE (hik j))) (E.map (homOfLE (hjk j))))
+    (Y := fun j ↦ Limits.pullback (E.map (homOfLE (hik j))) (E.map (homOfLE (hjk j))))
     (fun j ↦ pullback.fst _ _) (fun j ↦ pullback.snd _ _) (fun j ↦ colimit.ι E j)
     (fun j ↦ ?_) (fun j ↦ ?_) hfac
   · exact isRepresentableThickeningULift_of_isPullback B S hS
@@ -249,13 +251,13 @@ theorem isRepresentableThickeningULift_colimitι_of_small {Λ : Type (u + 1)} [P
     (i : Λ) :
     Space.IsRepresentableThickeningULift.{u + 1} B S hS (colimit.ι E i).hom := by
   classical
-  let G := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigFppfOver.toScheme B S hS
   have : FunctorToTypes.Small.{u} (E.obj i).obj := hsmall i
   -- the thickening condition on the transition morphisms, in the sheaf-level rendering
   have hthickS : ∀ ⦃k l : Λ⦄ (g : k ⟶ l),
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u}) T).relative G
+        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).relative G
         (E.map g) := fun _k _l g ↦
     (relative_sheafifiedYoneda_iff_uliftYoneda' B S hS _ (E.map g)).mpr (hthick g)
   refine (relative_sheafifiedYoneda_iff_uliftYoneda' B S hS _ (colimit.ι E i)).mp ?_
@@ -263,7 +265,7 @@ theorem isRepresentableThickeningULift_colimitι_of_small {Λ : Type (u + 1)} [P
     Stacks.Thickenings.isThickening_isZariskiLocalAtTarget (colimit.ι E i) (κ := 0)
     (Or.inl (Cardinal.aleph0_pos.trans B.aleph0_lt_cutoff)) ?_
   intro U hU ξ
-  have : IsAffine (T.obj U) := hU
+  have : AlgebraicGeometry.IsAffine (T.obj U) := hU
   -- an affine object of the site is quasi-compact, so the point factors through a stage
   obtain ⟨j, g, hg⟩ :=
     compact_map_factors_through_filtered_colimit E
@@ -314,20 +316,20 @@ representable thickenings, with no formality hypothesis on either. -/
 theorem exists_isReduction_of_isRepresentableThickening_comp
     {V P : FppfSheaf B S hS} {T : BigFppfOver B S hS}
     (a : yonedaSheaf B S hS T ⟶ V) (q : P ⟶ V)
-    (hTred : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    (hTred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (ha : Space.IsRepresentableThickeningULift.{u + 1} B S hS a.hom)
     (hq : Space.IsRepresentableThickeningULift.{u + 1} B S hS q.hom) :
     ∃ w : yonedaSheaf B S hS T ⟶ P, w ≫ q = a ∧
       Space.IsRepresentableThickeningULift.{u + 1} B S hS w.hom ∧
       IsReduction B S hS P (yonedaSheaf B S hS T) w := by
   obtain ⟨hclosed, hsurj⟩ := hq.property_snd a.hom
-  have _ : IsReduced ((BigFppfOver.toScheme B S hS).obj T) := hTred
+  have _ : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) := hTred
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hq.rep.snd a.hom)) := hclosed
   have _ : _root_.AlgebraicGeometry.Surjective
       ((BigFppfOver.toScheme B S hS).map (hq.rep.snd a.hom)) := ⟨hsurj⟩
   have _ : IsIso ((BigFppfOver.toScheme B S hS).map (hq.rep.snd a.hom)) :=
-    isIso_of_isClosedImmersion_of_surjective _
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   have _ : IsIso (hq.rep.snd a.hom) :=
     isIso_of_reflects_iso (hq.rep.snd a.hom) (BigFppfOver.toScheme B S hS)
   have hsq := hq.rep.isPullback a.hom
@@ -376,15 +378,15 @@ theorem isRepresentableEtale_and_isReduction_pullback_liftAlongBase
     (hY : IsAffineFormalAlgebraicSpace B S hS Y) (hp : IsRepresentableEtale B S hS p) :
     IsRepresentableEtale B S hS (liftAlongBase B S hS (colimit.ι E i) p) ∧
       ∃ T : BigFppfOver B S hS,
-        IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+        AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
         ∀ j : Λ,
           IsFormalAlgebraicSpace B S hS
-              (pullback (liftAlongBase B S hS (colimit.ι E i) p) (colimit.ι E j)) ∧
+              (Limits.pullback (liftAlongBase B S hS (colimit.ι E i) p) (colimit.ι E j)) ∧
             ∃ w : yonedaSheaf B S hS T ⟶
-                pullback (liftAlongBase B S hS (colimit.ι E i) p) (colimit.ι E j),
+                Limits.pullback (liftAlongBase B S hS (colimit.ι E i) p) (colimit.ι E j),
               IsReduction B S hS
-                (pullback (liftAlongBase B S hS (colimit.ι E i) p) (colimit.ι E j))
+                (Limits.pullback (liftAlongBase B S hS (colimit.ι E i) p) (colimit.ι E j))
                 (yonedaSheaf B S hS T) w := by
   classical
   have hιthick : ∀ j : Λ, Space.IsRepresentableThickeningULift.{u + 1} B S hS
@@ -447,7 +449,7 @@ theorem isAffineFormalAlgebraicSpace_pullback_liftAlongBase
     (haff : IsAffineOfSurjectiveClosedImmersion B S hS) :
     IsRepresentableEtale B S hS (liftAlongBase B S hS (colimit.ι E i) p) ∧
       ∀ j : Λ, IsAffineFormalAlgebraicSpace B S hS
-        (pullback (liftAlongBase B S hS (colimit.ι E i) p) (colimit.ι E j)) := by
+        (Limits.pullback (liftAlongBase B S hS (colimit.ι E i) p) (colimit.ι E j)) := by
   obtain ⟨hvet, T, hTred, hTaff, hj⟩ :=
     isRepresentableEtale_and_isReduction_pullback_liftAlongBase B S hS E hform hι p hY hp
   refine ⟨hvet, fun j ↦ ?_⟩
@@ -458,3 +460,4 @@ theorem isAffineFormalAlgebraicSpace_pullback_liftAlongBase
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

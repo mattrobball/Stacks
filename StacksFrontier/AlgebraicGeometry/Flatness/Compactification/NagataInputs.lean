@@ -59,7 +59,7 @@ namespace AlgebraicGeometry
 
 /-- The second projection of an iterated pullback is an isomorphism iff the second projection of
 the pullback along the composite is. -/
-private theorem isIso_pullback_snd_pullback_snd_iff {A T U Y : Scheme.{u}} (q : A ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_pullback_snd_pullback_snd_iff {A T U Y : Scheme.{u}} (q : A ⟶ Y)
     (g : T ⟶ U) (h : U ⟶ Y) :
     IsIso (pullback.snd (pullback.snd q h) g) ↔ IsIso (pullback.snd q (g ≫ h)) := by
   rw [← isIso_comp_left_iff (pullbackLeftPullbackSndIso q h g).hom,
@@ -67,27 +67,27 @@ private theorem isIso_pullback_snd_pullback_snd_iff {A T U Y : Scheme.{u}} (q : 
 
 /-- The base change of a morphism which is an isomorphism over an open of its target is an
 isomorphism over the inverse image of that open. -/
-theorem isIso_morphismRestrict_pullback_snd_preimage {A T Y : Scheme.{u}} (q : A ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_morphismRestrict_pullback_snd_preimage {A T Y : Scheme.{u}} (q : A ⟶ Y)
     (b : T ⟶ Y) (W : Y.Opens) [IsIso (q ∣_ W)] :
     IsIso (pullback.snd q b ∣_ (b ⁻¹ᵁ W)) := by
   have hq : IsIso (pullback.snd q W.ι) :=
-    (isIso_morphismRestrict_iff_isIso_pullback_snd q W).1 inferInstance
-  have htarget := (isIso_pullback_snd_pullback_snd_iff q (b ∣_ W) W.ι).1 inferInstance
+    (Stacks.AlgebraicGeometry.isIso_morphismRestrict_iff_isIso_pullback_snd q W).1 inferInstance
+  have htarget := (Stacks.AlgebraicGeometry.isIso_pullback_snd_pullback_snd_iff q (b ∣_ W) W.ι).1 inferInstance
   rw [morphismRestrict_ι b W] at htarget
-  exact (isIso_morphismRestrict_iff_isIso_pullback_snd (pullback.snd q b) (b ⁻¹ᵁ W)).2
-    ((isIso_pullback_snd_pullback_snd_iff q (b ⁻¹ᵁ W).ι b).2 htarget)
+  exact (Stacks.AlgebraicGeometry.isIso_morphismRestrict_iff_isIso_pullback_snd (pullback.snd q b) (b ⁻¹ᵁ W)).2
+    ((Stacks.AlgebraicGeometry.isIso_pullback_snd_pullback_snd_iff q (b ⁻¹ᵁ W).ι b).2 htarget)
 
 /-- An admissible blowup is proper: its centre is finitely presented as a closed subscheme,
 hence of finite type, and the blowup in a centre of finite type is proper. -/
-theorem isProper_of_isAdmissibleBlowup {X X' : Scheme.{u}} (U : X.Opens) (b : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.isProper_of_isAdmissibleBlowup {X X' : Scheme.{u}} (U : X.Opens) (b : X' ⟶ X)
     (hb : Stacks.Blowup.IsAdmissibleBlowup U b) : IsProper b := by
   obtain ⟨I, hI, -, e, he⟩ := hb
   exact Stacks.Blowup.IsAdmissibleBlowup.isProper_of_fg e he
-    ((finitePresentation_subschemeι_iff_isFiniteType I).mp hI)
+    ((Stacks.AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType I).mp hI)
 
 /-- An admissible blowup is an isomorphism over the open it is admissible for: its centre is
 supported away from that open, and a blowup is an isomorphism off the support of its centre. -/
-theorem isIso_morphismRestrict_of_isAdmissibleBlowup {X X' : Scheme.{u}} (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_morphismRestrict_of_isAdmissibleBlowup {X X' : Scheme.{u}} (U : X.Opens)
     (b : X' ⟶ X) (hb : Stacks.Blowup.IsAdmissibleBlowup U b) : IsIso (b ∣_ U) := by
   obtain ⟨I, -, hdisj, e, he⟩ := hb
   have h : IsIso (Stacks.Blowup.blowUpToBase I ∣_ U) :=
@@ -99,7 +99,7 @@ theorem isIso_morphismRestrict_of_isAdmissibleBlowup {X X' : Scheme.{u}} (U : X.
 
 /-- The inverse image of a quasi-compact open under a morphism which is an isomorphism over it
 is quasi-compact. -/
-theorem isCompact_preimage_of_isIso_morphismRestrict {X Y : Scheme.{u}} (b : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isCompact_preimage_of_isIso_morphismRestrict {X Y : Scheme.{u}} (b : X ⟶ Y)
     (U : Y.Opens) (hU : IsCompact (U : Set Y)) [IsIso (b ∣_ U)] :
     IsCompact ((b ⁻¹ᵁ U : X.Opens) : Set X) := by
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
@@ -108,31 +108,31 @@ theorem isCompact_preimage_of_isIso_morphismRestrict {X Y : Scheme.{u}} (b : X �
 
 /-- The ideal of sections supported on a closed set is the kernel ideal of the inclusion of its
 open complement. -/
-theorem supportedSectionsIdeal_eq_ker {X : Scheme.{u}} (Z : Set X) (hZ : IsClosed Z) :
-    supportedSectionsIdeal Z =
+theorem _root_.Stacks.AlgebraicGeometry.supportedSectionsIdeal_eq_ker {X : Scheme.{u}} (Z : Set X) (hZ : IsClosed Z) :
+    Stacks.AlgebraicGeometry.supportedSectionsIdeal Z =
       (Scheme.Opens.ι (⟨Zᶜ, hZ.isOpen_compl⟩ : X.Opens)).ker := by
   refine le_antisymm ?_ ?_
   · rw [← Scheme.IdealSheafData.map_bot,
       Scheme.IdealSheafData.le_map_iff_comap_le, le_bot_iff,
-      ← restrict_isIso_iff_comap_bot]
-    exact (isIso_restrict_iff_le_supportedSectionsIdeal Z hZ _).2 le_rfl
-  · refine (isIso_restrict_iff_le_supportedSectionsIdeal Z hZ _).1 ?_
-    rw [restrict_isIso_iff_comap_bot, ← le_bot_iff,
+      ← Stacks.AlgebraicGeometry.restrict_isIso_iff_comap_bot]
+    exact (Stacks.AlgebraicGeometry.isIso_restrict_iff_le_supportedSectionsIdeal Z hZ _).2 le_rfl
+  · refine (Stacks.AlgebraicGeometry.isIso_restrict_iff_le_supportedSectionsIdeal Z hZ _).1 ?_
+    rw [Stacks.AlgebraicGeometry.restrict_isIso_iff_comap_bot, ← le_bot_iff,
       ← Scheme.IdealSheafData.le_map_iff_comap_le, Scheme.IdealSheafData.map_bot]
 
 /-- The defining ideal of the strict transform is the kernel ideal of the inclusion of the
 complement of the inverse image of the exceptional divisor. -/
-theorem strictTransform_ideal_eq_ker {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.strictTransform_ideal_eq_ker {X S : Scheme.{u}} (f : X ⟶ S)
     (I : S.IdealSheafData) :
-    Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I) =
-      (Scheme.Opens.ι (⟨(Stacks.StrictTransform.exceptionalPreimage f (blowUpToBase I)
-        (exceptionalIdeal I))ᶜ,
-        ((exceptionalIdeal I).support.isClosed.preimage
-          (pullback.snd f (blowUpToBase I)).continuous).isOpen_compl⟩ :
-        (Stacks.StrictTransform.baseChange f (blowUpToBase I)).Opens)).ker :=
-  supportedSectionsIdeal_eq_ker _
-    ((exceptionalIdeal I).support.isClosed.preimage
-      (pullback.snd f (blowUpToBase I)).continuous)
+    Stacks.StrictTransform.ideal f (Stacks.AlgebraicGeometry.blowUpToBase I) (Stacks.AlgebraicGeometry.exceptionalIdeal I) =
+      (Scheme.Opens.ι (⟨(Stacks.StrictTransform.exceptionalPreimage f (Stacks.AlgebraicGeometry.blowUpToBase I)
+        (Stacks.AlgebraicGeometry.exceptionalIdeal I))ᶜ,
+        ((Stacks.AlgebraicGeometry.exceptionalIdeal I).support.isClosed.preimage
+          (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I)).continuous).isOpen_compl⟩ :
+        (Stacks.StrictTransform.baseChange f (Stacks.AlgebraicGeometry.blowUpToBase I)).Opens)).ker :=
+  Stacks.AlgebraicGeometry.supportedSectionsIdeal_eq_ker _
+    ((Stacks.AlgebraicGeometry.exceptionalIdeal I).support.isClosed.preimage
+      (pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase I)).continuous)
 
 end AlgebraicGeometry
 

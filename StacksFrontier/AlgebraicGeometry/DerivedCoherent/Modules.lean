@@ -85,14 +85,16 @@ statement is untouched.
 * [Stacks Project, Tag 06VT](https://stacks.math.columbia.edu/tag/06VT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.QuasicoherentDerived
 
 universe v₁ v₂ u₁ u₂ w₁ w₂ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w₁} C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D] [HasDerivedCategory.{w₂} D]
@@ -107,10 +109,10 @@ lemma isZero_homologyFunctor_obj_mapDerivedCategory_obj_iff (F : C ⥤ D) [F.Add
     IsZero ((DerivedCategory.homologyFunctor D n).obj (F.mapDerivedCategory.obj K)) ↔
       IsZero ((DerivedCategory.homologyFunctor C n).obj K) := by
   refine ⟨fun h => ?_, fun h =>
-    (F.map_isZero h).of_iso ((F.mapDerivedCategoryHomologyIso n).app K)⟩
+    (F.map_isZero h).of_iso (((mapDerivedCategoryHomologyIso F n)).app K)⟩
   refine (IsZero.iff_id_eq_zero _).2 (F.map_injective ?_)
   simpa using (IsZero.iff_id_eq_zero _).mp
-    (h.of_iso ((F.mapDerivedCategoryHomologyIso n).app K).symm)
+    (h.of_iso (((mapDerivedCategoryHomologyIso F n)).app K).symm)
 
 end CategoryTheory.Functor
 
@@ -125,7 +127,7 @@ lemma isBoundedAbove_mapDerivedCategory_obj_iff (F : C ⥤ D) [F.Additive] [F.Fa
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] (K : DerivedCategory C) :
     IsBoundedAbove (F.mapDerivedCategory.obj K) ↔ IsBoundedAbove K :=
   exists_congr fun _ => forall₂_congr fun i _ =>
-    F.isZero_homologyFunctor_obj_mapDerivedCategory_obj_iff K i
+    (CategoryTheory.Functor.isZero_homologyFunctor_obj_mapDerivedCategory_obj_iff F K i)
 
 /-- A faithful exact additive functor both preserves and reflects cohomological boundedness
 below. -/
@@ -133,15 +135,16 @@ lemma isBoundedBelow_mapDerivedCategory_obj_iff (F : C ⥤ D) [F.Additive] [F.Fa
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] (K : DerivedCategory C) :
     IsBoundedBelow (F.mapDerivedCategory.obj K) ↔ IsBoundedBelow K :=
   exists_congr fun _ => forall₂_congr fun i _ =>
-    F.isZero_homologyFunctor_obj_mapDerivedCategory_obj_iff K i
+    (CategoryTheory.Functor.isZero_homologyFunctor_obj_mapDerivedCategory_obj_iff F K i)
 
 end DerivedCategoryB
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-! ### The inclusion of the coherent modules into all modules -/
 
@@ -149,7 +152,7 @@ variable (X : Scheme.{u})
 The full subcategory it cuts out is `Coh(𝒪_X)`, i.e.
 `AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf`. -/
 abbrev coherentInModules : ObjectProperty (SheafOfModules.{u} X.ringCatSheaf) :=
-  fun M => M.IsCoherent
+  fun M => (Root.SheafOfModules.IsCoherent M)
 
 /-- The inclusion `Coh(𝒪_X) ⥤ Mod(𝒪_X)` is the inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` of
 [Stacks, Tag 02MP] followed by the inclusion of the quasi-coherent modules: all three functors
@@ -161,11 +164,11 @@ theorem coherentInModules_ι :
 /-- The derived functor of the inclusion `Coh(𝒪_X) ⥤ Mod(𝒪_X)` is the derived functor of
 `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` followed by the derived functor of `QCoh(𝒪_X) ⥤ Mod(𝒪_X)`, because
 `D(-)` is compatible with composition of exact functors. -/
-def coherentDerivedToModulesIso [IsLocallyNoetherian X] :
+def coherentDerivedToModulesIso [AlgebraicGeometry.IsLocallyNoetherian X] :
     (coherentToQuasicoherent X).mapDerivedCategory ⋙
         (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategory ≅
       (coherentInModules X).ι.mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)
 
 /-- A complex of coherent `𝒪_X`-modules has coherent cohomology sheaves: the inclusion
 `Coh(𝒪_X) ⥤ Mod(𝒪_X)` is exact, so it commutes with cohomology. -/
@@ -174,7 +177,7 @@ lemma derivedCategoryB_coherentInModules_obj
     DerivedCategoryB.derivedCategoryB (coherentInModules X)
       ((coherentInModules X).ι.mapDerivedCategory.obj K) := fun n =>
   (coherentInModules X).prop_of_iso
-    (((coherentInModules X).ι.mapDerivedCategoryHomologyIso n).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (coherentInModules X).ι n)).app K).symm
     ((DerivedCategory.homologyFunctor _ n).obj K).property
 
 /-! ### The derived inclusion of the quasi-coherent modules on a Noetherian scheme -/
@@ -182,7 +185,7 @@ lemma derivedCategoryB_coherentInModules_obj
 /-- **[Stacks, Tag 09T4].** On a Noetherian scheme the derived functor of the inclusion
 `QCoh(𝒪_X) ⥤ Mod(𝒪_X)` is full: it is the comparison functor of [Stacks, Tag 06VT], which is
 then an equivalence, followed by the fully faithful inclusion of `D_QCoh(𝒪_X)`. -/
-instance full_quasicoherentι_mapDerivedCategory [IsNoetherian X] :
+instance full_quasicoherentι_mapDerivedCategory [AlgebraicGeometry.IsNoetherian X] :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategory.Full :=
   letI := Stacks.DerivedQCoh.derivedQuasicoherentComparison_isEquivalence_of_isNoetherian X
   Functor.Full.of_iso (derivedQuasicoherentComparisonCompι.{u + 1} X)
@@ -190,7 +193,7 @@ instance full_quasicoherentι_mapDerivedCategory [IsNoetherian X] :
 /-- **[Stacks, Tag 09T4].** On a Noetherian scheme the derived functor of the inclusion
 `QCoh(𝒪_X) ⥤ Mod(𝒪_X)` is faithful, for the same reason as
 `AlgebraicGeometry.full_quasicoherentι_mapDerivedCategory`. -/
-instance faithful_quasicoherentι_mapDerivedCategory [IsNoetherian X] :
+instance faithful_quasicoherentι_mapDerivedCategory [AlgebraicGeometry.IsNoetherian X] :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategory.Faithful :=
   letI := Stacks.DerivedQCoh.derivedQuasicoherentComparison_isEquivalence_of_isNoetherian X
   Functor.Faithful.of_iso (derivedQuasicoherentComparisonCompι.{u + 1} X)
@@ -198,7 +201,7 @@ instance faithful_quasicoherentι_mapDerivedCategory [IsNoetherian X] :
 /-- The functor `D⁻(Coh(𝒪_X)) ⥤ D(𝒪_X)` underlying [Stacks, Tag 0FDB] is the functor of
 [Stacks, Tag 0FDA], before its target is cut down, followed by the derived inclusion of the
 quasi-coherent modules. -/
-def coherentDerivedMinusToModulesIso [IsLocallyNoetherian X] :
+def coherentDerivedMinusToModulesIso [AlgebraicGeometry.IsLocallyNoetherian X] :
     coherentDerivedMinusInclusion X ⋙
         (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategory ≅
       DerivedCategory.Minus.ι ⋙ (coherentInModules X).ι.mapDerivedCategory :=
@@ -208,7 +211,7 @@ def coherentDerivedMinusToModulesIso [IsLocallyNoetherian X] :
 of coherent modules into `D(𝒪_X)` is full: it is the fully faithful functor of
 [Stacks, Tag 0FDA] followed by the derived inclusion of the quasi-coherent modules, which is
 fully faithful by [Stacks, Tag 09T4]. -/
-instance full_minusι_comp_coherentInModulesι [IsNoetherian X] :
+instance full_minusι_comp_coherentInModulesι [AlgebraicGeometry.IsNoetherian X] :
     (DerivedCategory.Minus.ι (C := SheafOfModules.CoherentModules X.ringCatSheaf) ⋙
       (coherentInModules X).ι.mapDerivedCategory).Full :=
   Functor.Full.of_iso (coherentDerivedMinusToModulesIso X)
@@ -216,7 +219,7 @@ instance full_minusι_comp_coherentInModulesι [IsNoetherian X] :
 /-- **Stacks Project, Tags 0FCL and 09T4.** The derived inclusion of the bounded above complexes
 of coherent modules into `D(𝒪_X)` is faithful, for the same reason as
 `AlgebraicGeometry.full_minusι_comp_coherentInModulesι`. -/
-instance faithful_minusι_comp_coherentInModulesι [IsNoetherian X] :
+instance faithful_minusι_comp_coherentInModulesι [AlgebraicGeometry.IsNoetherian X] :
     (DerivedCategory.Minus.ι (C := SheafOfModules.CoherentModules X.ringCatSheaf) ⋙
       (coherentInModules X).ι.mapDerivedCategory).Faithful :=
   Functor.Faithful.of_iso (coherentDerivedMinusToModulesIso X)
@@ -246,7 +249,7 @@ theorem coherentToModulesDerivedMinus_comp_ι :
 
 /-- The functor of [Stacks, Tag 0FDB] is full, because it is so after composing with the fully
 faithful inclusion of `D⁻_Coh(𝒪_X)` into `D(𝒪_X)`. -/
-instance full_coherentToModulesDerivedMinus [IsNoetherian X] :
+instance full_coherentToModulesDerivedMinus [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedMinus X).Full where
   map_surjective f := by
     obtain ⟨g, hg⟩ := (DerivedCategory.Minus.ι
@@ -256,7 +259,7 @@ instance full_coherentToModulesDerivedMinus [IsNoetherian X] :
 
 /-- The functor of [Stacks, Tag 0FDB] is faithful, because it is so after composing with the
 inclusion of `D⁻_Coh(𝒪_X)` into `D(𝒪_X)`. -/
-instance faithful_coherentToModulesDerivedMinus [IsNoetherian X] :
+instance faithful_coherentToModulesDerivedMinus [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedMinus X).Faithful where
   map_injective h := (DerivedCategory.Minus.ι
     (C := SheafOfModules.CoherentModules X.ringCatSheaf) ⋙
@@ -269,13 +272,13 @@ image of a complex `L` of quasi-coherent modules. The inclusion `QCoh(𝒪_X) �
 exact and does not change the underlying module, so `L` is itself bounded above with coherent
 cohomology; by [Stacks, Tag 0FDA] it is in turn the image of a bounded above complex of
 coherent modules. -/
-instance essSurj_coherentToModulesDerivedMinus [IsNoetherian X] :
+instance essSurj_coherentToModulesDerivedMinus [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedMinus X).EssSurj where
   mem_essImage K := by
     have := Stacks.DerivedQCoh.derivedQuasicoherentComparison_isEquivalence_of_isNoetherian X
     have hQ : DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf) K.obj := fun n =>
-      have : ((DerivedCategory.homologyFunctor _ n).obj K.obj).IsCoherent := K.property.2 n
+      have : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor _ n).obj K.obj)) := K.property.2 n
       isQuasicoherent_of_isCoherent _
     set L := (derivedQuasicoherentComparison.{u + 1} X).objPreimage ⟨K.obj, hQ⟩
     have e₀ : (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategory.obj L ≅
@@ -289,7 +292,7 @@ instance essSurj_coherentToModulesDerivedMinus [IsNoetherian X] :
         (DerivedCategoryB.isBoundedAbove_of_iso e₀.symm K.property.1), fun n => ?_⟩
       exact (coherentInModules X).prop_of_iso
         (((DerivedCategory.homologyFunctor _ n).mapIso e₀).symm ≪≫
-          ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategoryHomologyIso n).app L)
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι n)).app L)
         (K.property.2 n)
     set Y := (coherentToQuasicoherentDerivedMinus X).objPreimage ⟨L, hLmem⟩
     refine ⟨Y, ⟨ObjectProperty.isoMk _ (?_ : _ ≅ K.obj)⟩⟩
@@ -303,13 +306,13 @@ instance essSurj_coherentToModulesDerivedMinus [IsNoetherian X] :
 coherent `𝒪_X`-modules is the full subcategory of `D(𝒪_X)` of the complexes which are
 cohomologically bounded above with coherent cohomology sheaves. -/
 @[stacks 0FDB "bounded above", sga "6 II 2.2.2.1" "more general"]
-instance coherentToModulesDerivedMinus_isEquivalence [IsNoetherian X] :
+instance coherentToModulesDerivedMinus_isEquivalence [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedMinus X).IsEquivalence := {}
 
 /-- **Stacks Project, Tag 0FDB**, the bounded above case as an equivalence of categories:
 `D⁻(Coh(𝒪_X)) ≌ D⁻_Coh(𝒪_X)` on a Noetherian scheme. Its forward functor is the canonical one,
 by `AlgebraicGeometry.coherentToModulesDerivedMinusEquivalence_functor`. -/
-def coherentToModulesDerivedMinusEquivalence [IsNoetherian X] :
+def coherentToModulesDerivedMinusEquivalence [AlgebraicGeometry.IsNoetherian X] :
     DerivedCategory.Minus (SheafOfModules.CoherentModules X.ringCatSheaf) ≌
       (DerivedCategoryB.derivedCategoryBMinus (coherentInModules X)).FullSubcategory :=
   (coherentToModulesDerivedMinus X).asEquivalence
@@ -317,7 +320,7 @@ def coherentToModulesDerivedMinusEquivalence [IsNoetherian X] :
 /-- The bounded above equivalence of [Stacks, Tag 0FDB] is an equivalence *of the canonical
 functor*: its forward direction is
 `AlgebraicGeometry.coherentToModulesDerivedMinus`. -/
-theorem coherentToModulesDerivedMinusEquivalence_functor [IsNoetherian X] :
+theorem coherentToModulesDerivedMinusEquivalence_functor [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedMinusEquivalence X).functor =
       coherentToModulesDerivedMinus X := rfl
 
@@ -334,7 +337,7 @@ theorem coherentBounded_le_minus :
 /-- **Stacks Project, Tags 0FCL and 09T4.** The derived inclusion of the bounded complexes of
 coherent modules into `D(𝒪_X)` is full: it is the inclusion `D^b(Coh(𝒪_X)) ⥤ D⁻(Coh(𝒪_X))`
 followed by the fully faithful derived inclusion of the bounded above complexes. -/
-instance full_boundedι_comp_coherentInModulesι [IsNoetherian X] :
+instance full_boundedι_comp_coherentInModulesι [AlgebraicGeometry.IsNoetherian X] :
     (DerivedCategory.Bounded.ι (C := SheafOfModules.CoherentModules X.ringCatSheaf) ⋙
       (coherentInModules X).ι.mapDerivedCategory).Full :=
   inferInstanceAs (ObjectProperty.ιOfLE (coherentBounded_le_minus X) ⋙
@@ -343,7 +346,7 @@ instance full_boundedι_comp_coherentInModulesι [IsNoetherian X] :
 /-- **Stacks Project, Tags 0FCL and 09T4.** The derived inclusion of the bounded complexes of
 coherent modules into `D(𝒪_X)` is faithful, for the same reason as
 `AlgebraicGeometry.full_boundedι_comp_coherentInModulesι`. -/
-instance faithful_boundedι_comp_coherentInModulesι [IsNoetherian X] :
+instance faithful_boundedι_comp_coherentInModulesι [AlgebraicGeometry.IsNoetherian X] :
     (DerivedCategory.Bounded.ι (C := SheafOfModules.CoherentModules X.ringCatSheaf) ⋙
       (coherentInModules X).ι.mapDerivedCategory).Faithful :=
   inferInstanceAs (ObjectProperty.ιOfLE (coherentBounded_le_minus X) ⋙
@@ -374,7 +377,7 @@ theorem coherentToModulesDerivedBounded_comp_ι :
 
 /-- The bounded functor of [Stacks, Tag 0FDB] is full, because it is so after composing with
 the fully faithful inclusion of `D^b_Coh(𝒪_X)` into `D(𝒪_X)`. -/
-instance full_coherentToModulesDerivedBounded [IsNoetherian X] :
+instance full_coherentToModulesDerivedBounded [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedBounded X).Full where
   map_surjective f := by
     obtain ⟨g, hg⟩ := (DerivedCategory.Bounded.ι
@@ -384,7 +387,7 @@ instance full_coherentToModulesDerivedBounded [IsNoetherian X] :
 
 /-- The bounded functor of [Stacks, Tag 0FDB] is faithful, because it is so after composing
 with the inclusion of `D^b_Coh(𝒪_X)` into `D(𝒪_X)`. -/
-instance faithful_coherentToModulesDerivedBounded [IsNoetherian X] :
+instance faithful_coherentToModulesDerivedBounded [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedBounded X).Faithful where
   map_injective h := (DerivedCategory.Bounded.ι
     (C := SheafOfModules.CoherentModules X.ringCatSheaf) ⋙
@@ -395,7 +398,7 @@ complex of `𝒪_X`-modules with coherent cohomology is in particular bounded ab
 image of a bounded above complex of coherent modules, and that complex is bounded below too
 because the inclusion `Coh(𝒪_X) ⥤ Mod(𝒪_X)` is exact and faithful, hence reflects vanishing of
 cohomology. -/
-instance essSurj_coherentToModulesDerivedBounded [IsNoetherian X] :
+instance essSurj_coherentToModulesDerivedBounded [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedBounded X).EssSurj where
   mem_essImage K := by
     set Km : (DerivedCategoryB.derivedCategoryBMinus (coherentInModules X)).FullSubcategory :=
@@ -415,23 +418,24 @@ instance essSurj_coherentToModulesDerivedBounded [IsNoetherian X] :
 `𝒪_X`-modules is the full subcategory of `D(𝒪_X)` of the complexes which are cohomologically
 bounded with coherent cohomology sheaves. -/
 @[stacks 0FDB "bounded", sga "6 II 2.2.2.1"]
-instance coherentToModulesDerivedBounded_isEquivalence [IsNoetherian X] :
+instance coherentToModulesDerivedBounded_isEquivalence [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedBounded X).IsEquivalence := {}
 
 /-- **Stacks Project, Tag 0FDB**, the bounded case as an equivalence of categories:
 `D^b(Coh(𝒪_X)) ≌ D^b_Coh(𝒪_X)` on a Noetherian scheme. Its forward functor is the canonical
 one, by `AlgebraicGeometry.coherentToModulesDerivedBoundedEquivalence_functor`. -/
-def coherentToModulesDerivedBoundedEquivalence [IsNoetherian X] :
+def coherentToModulesDerivedBoundedEquivalence [AlgebraicGeometry.IsNoetherian X] :
     DerivedCategory.Bounded (SheafOfModules.CoherentModules X.ringCatSheaf) ≌
       (DerivedCategoryB.derivedCategoryBBounded (coherentInModules X)).FullSubcategory :=
   (coherentToModulesDerivedBounded X).asEquivalence
 
 /-- The bounded equivalence of [Stacks, Tag 0FDB] is an equivalence *of the canonical functor*:
 its forward direction is `AlgebraicGeometry.coherentToModulesDerivedBounded`. -/
-theorem coherentToModulesDerivedBoundedEquivalence_functor [IsNoetherian X] :
+theorem coherentToModulesDerivedBoundedEquivalence_functor [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedBoundedEquivalence X).functor =
       coherentToModulesDerivedBounded X := rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

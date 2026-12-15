@@ -92,7 +92,7 @@ open Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.AlgebraicGeometry.HigherDirectImageCoherent
 
@@ -191,18 +191,18 @@ then `F` has a coherent submodule supported in `Z'` whose quotient is coherent a
 `Mono N.ι` is part of the conclusion because it is not synthesized: see the implementation notes
 of this file. -/
 public theorem exists_submodule_supp_subset_of_supp_eq_union
-    (X : Scheme.{u}) [IsNoetherian X] (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     (Z Z' : Set X) (hZ : IsClosed Z) (hZ' : IsClosed Z')
     (hF : SheafOfModules.supp F = Z ∪ Z') :
     ∃ N : F.Submodule,
       Mono (C := X.Modules) N.ι ∧
-      _root_.SheafOfModules.IsCoherent N.toSheafOfModules ∧
-      _root_.SheafOfModules.IsCoherent (cokernel N.ι) ∧
+      Root.SheafOfModules.IsCoherent N.toSheafOfModules ∧
+      Root.SheafOfModules.IsCoherent (cokernel N.ι) ∧
       SheafOfModules.supp N.toSheafOfModules ⊆ Z' ∧
       SheafOfModules.supp (cokernel N.ι) ⊆ Z := by
   classical
   have _hFqc : F.IsQuasicoherent :=
-    @_root_.isQuasicoherent_of_isCoherent _ _ _ F inferInstance
+    @isQuasicoherent_of_isCoherent _ _ _ F inferInstance
   set I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩
   set J : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨Z', hZ'⟩
   have hIsupp : ((I.support : Closeds X) : Set X) = Z :=
@@ -220,9 +220,9 @@ public theorem exists_submodule_supp_subset_of_supp_eq_union
   have hmono : Mono f :=
     (SheafOfModules.forget X.ringCatSheaf).mono_of_mono_map
       (inferInstanceAs (Mono N.toSubmodule.ι))
-  have hG'coh : _root_.SheafOfModules.IsCoherent G' :=
+  have hG'coh : Root.SheafOfModules.IsCoherent G' :=
     Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono (F := F) (G := G') f
-  have hGcoh : _root_.SheafOfModules.IsCoherent G :=
+  have hGcoh : Root.SheafOfModules.IsCoherent G :=
     Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi (F := F) (G := G)
       (cokernel.π f)
   refine ⟨N, hmono, hG'coh, hGcoh, ?_, ?_⟩
@@ -239,12 +239,12 @@ extension of coherent modules supported on those sets: there is a short exact se
 literally its middle term. -/
 @[stacks 01YD]
 public theorem exists_shortExact_coherent_of_supp_eq_union
-    (X : Scheme.{u}) [IsNoetherian X] (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     (Z Z' : Set X) (hZ : IsClosed Z) (hZ' : IsClosed Z')
     (hF : SheafOfModules.supp F = Z ∪ Z') :
     ∃ (G' G : X.Modules) (f : G' ⟶ F) (g : F ⟶ G) (w : f ≫ g = 0),
       (ShortComplex.mk f g w).ShortExact ∧
-        _root_.SheafOfModules.IsCoherent G' ∧ _root_.SheafOfModules.IsCoherent G ∧
+        Root.SheafOfModules.IsCoherent G' ∧ Root.SheafOfModules.IsCoherent G ∧
         SheafOfModules.supp G' ⊆ Z' ∧ SheafOfModules.supp G ⊆ Z := by
   obtain ⟨N, hmono, hG'coh, hGcoh, hG'supp, hGsupp⟩ :=
     exists_submodule_supp_subset_of_supp_eq_union X F Z Z' hZ hZ' hF

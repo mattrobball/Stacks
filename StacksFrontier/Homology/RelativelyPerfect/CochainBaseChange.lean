@@ -48,6 +48,7 @@ The `A`-module structure on cochains between complexes of `B`-modules comes from
 universe are independent.
 -/
 
+namespace Stacks
 open CategoryTheory
 
 open scoped TensorProduct
@@ -273,3 +274,4 @@ lemma homCochainBaseChange_bijective
   exact e.bijective
 
 end StacksDraft.RelativelyPerfect
+end Stacks

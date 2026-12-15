@@ -95,7 +95,7 @@ abbrev γ (X : (SmoothProjectiveScheme k).FullSubcategory) (i : ℕ) :
 `γ(α) ∈ H^{2i}(X)(i)` in `(H')^{2i}(X_{k'})(i)` is `γ'(g^*α)`. -/
 theorem γ_codimensionChowBaseChange (X : (SmoothProjectiveScheme k).FullSubcategory) (i : ℕ)
     (a : codimensionChowGroup k X.obj.hom i) :
-    𝔚'.γ ((baseChange k k').obj X) i (SmoothProjectiveScheme.codimensionChowBaseChange X i a) =
+    𝔚'.γ ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) i (SmoothProjectiveScheme.codimensionChowBaseChange X i a) =
       Φ.twist X i (Φ.γ 𝔚' X i a) := by
   rw [WeilChernData.γ, FirstChernClassData.cycleClassOf, γ, FirstChernClassData.cycleClassOf,
     FirstChernClassData.IsCohomologicalChernCharacter.codimensionCycleClass_apply,
@@ -113,12 +113,12 @@ theorem γ_codimensionChowBaseChange (X : (SmoothProjectiveScheme k).FullSubcate
 theorem pull_κ_γ_diagonalClass (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
     (hX : IsNonemptyEquidimensional X d) :
     𝔚'.pull (baseChangeProdIso X X).hom
-        (𝔚'.κ _ d (𝔚'.γ (prod ((baseChange k k').obj X) ((baseChange k k').obj X)) d
-          (diagonalClass ((baseChange k k').obj X) d))) =
+        (𝔚'.κ _ d (𝔚'.γ (WeilCohomology.SmoothProjectiveScheme.prod ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)) d
+          (diagonalClass ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) d))) =
       Φ.tateUnit ^ (d : ℤ) •
-        Φ.ρ (prod X X) (𝔇.κ _ d (Φ.γ 𝔚' (prod X X) d (diagonalClass X d))) := by
+        Φ.ρ (WeilCohomology.SmoothProjectiveScheme.prod X X) (𝔇.κ _ d (Φ.γ 𝔚' (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d))) := by
   have h1 := 𝔚'.isCohomologicalChernCharacter.codimensionCycleClass_codimensionGysin
-    (baseChangeProdIso X X).hom d (diagonalClass ((baseChange k k').obj X) d)
+    (baseChangeProdIso X X).hom d (diagonalClass ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) d)
   rw [← SmoothProjectiveScheme.codimensionChowBaseChange_diagonalClass X d hX] at h1
   change 𝔚'.γ _ d _ = _ at h1
   rw [Φ.γ_codimensionChowBaseChange] at h1
@@ -147,7 +147,7 @@ theorem divisorTraceAxiom (h9 : 𝔚'.DivisorTrace) :
   obtain ⟨lamX', hlX', hrelX⟩ := ext X (d + 1) hX lamX hlX
   obtain ⟨lamY', hlY', hrelY⟩ := ext Y d hY lamY hlY
   have key := h9 _ _ d (isNonemptyEquidimensional_baseChange hX)
-    (isNonemptyEquidimensional_baseChange hY) ((baseChange k k').map i) _ hD'
+    (isNonemptyEquidimensional_baseChange hY) ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map i) _ hD'
     (baseChangeSubschemeIso i D e he) (baseChangeSubschemeIso_hom_ι i D e he) lamX' lamY' hlX'
     hlY' (Φ.ρ X a) (Φ.ρ_mem_grade _ _ a ha)
   have hc : Φ.twistOne X (𝔇.c₁ X (picardClassOf _ (Stacks.Divisors.divisorSheaf D)

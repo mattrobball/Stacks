@@ -37,15 +37,17 @@ All in the namespace `AlgebraicGeometry.CompactificationOf`.
 * [Stacks Project, Tag 0AA0](https://stacks.math.columbia.edu/tag/0AA0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CompactificationOf
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {X : Over S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {X : Over S}
 
 /-- A morphism of compactifications commutes with the open immersions: `j(X) ⊆ j.space` is
 carried into `k(X) ⊆ k.space`. -/
@@ -71,9 +73,9 @@ theorem homMap_comp {j k l : CompactificationOf X} (g : j ⟶ k) (h : k ⟶ l) :
 
 /-- **A morphism of compactifications is proper.**  It is proper over the base, because the
 structure morphism of its source is, and the structure morphism of its target is separated. -/
-theorem isProper_homMap {j k : CompactificationOf X} (g : j ⟶ k) : IsProper (Hom.map g) := by
-  have : IsProper (Hom.map g ≫ k.toBase) := by rw [homMap_comp_toBase]; infer_instance
-  exact IsProper.of_comp _ k.toBase
+theorem isProper_homMap {j k : CompactificationOf X} (g : j ⟶ k) : AlgebraicGeometry.IsProper (Hom.map g) := by
+  have : AlgebraicGeometry.IsProper (Hom.map g ≫ k.toBase) := by rw [homMap_comp_toBase]; infer_instance
+  exact AlgebraicGeometry.IsProper.of_comp _ k.toBase
 
 /-- **The square of an interior-preserving morphism of compactifications is cartesian.**  The two
 horizontal edges are the open immersions of the two compactifications and the left vertical edge
@@ -83,10 +85,10 @@ image under `G` of the interior of `k` is the interior of `j`, which is
 theorem isPullback_of_preservesInterior {j k : CompactificationOf X} (g : j ⟶ k)
     (hg : PreservesInterior g) :
     IsPullback (𝟙 X.left) j.immersion k.immersion (Hom.map g) := by
-  refine IsOpenImmersion.isPullback (𝟙 X.left) j.immersion k.immersion (Hom.map g)
+  refine AlgebraicGeometry.IsOpenImmersion.isPullback (𝟙 X.left) j.immersion k.immersion (Hom.map g)
     (by simpa using immersion_comp_homMap g) ?_
   apply TopologicalSpace.Opens.ext
-  simpa [Scheme.Hom.opensRange, PreservesInterior] using hg
+  simpa [AlgebraicGeometry.Scheme.Hom.opensRange, PreservesInterior] using hg
 
 /-- The identity of a compactification preserves the interior. -/
 theorem preservesInterior_id (j : CompactificationOf X) : PreservesInterior (𝟙 j) := by
@@ -102,3 +104,4 @@ theorem preservesInterior_comp {j k l : CompactificationOf X} {g : j ⟶ k} {h :
 end AlgebraicGeometry.CompactificationOf
 
 end
+end Stacks

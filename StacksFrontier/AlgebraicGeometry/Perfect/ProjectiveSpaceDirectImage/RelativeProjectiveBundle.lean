@@ -30,14 +30,16 @@ pseudo-coherence phrased with derived pullbacks along open immersions.
 * [Stacks Project, Tag 08CB](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -45,7 +47,7 @@ open DerivedChow
 
 /-- Pseudo-coherence on a scheme is local: it can be checked on the derived pullbacks to the
 members of an open cover. -/
-theorem isPseudoCoherent_of_forall_exists_derivedPullback_ι {Y : Scheme.{u}}
+theorem isPseudoCoherent_of_forall_exists_derivedPullback_ι {Y : AlgebraicGeometry.Scheme.{u}}
     (E : DerivedCategory Y.Modules)
     (h : ∀ y : Y, ∃ W : Y.Opens, y ∈ W ∧ RingedSpace.IsPseudoCoherent
       (X := W.toScheme.toRingedSpace) ((derivedPullback (ofScheme W.ι)).obj E)) :
@@ -61,7 +63,7 @@ theorem isPseudoCoherent_of_forall_exists_derivedPullback_ι {Y : Scheme.{u}}
 of `Y` there is an open `W` such that `R(g ∣_ W)_*` carries pseudo-coherent objects to
 pseudo-coherent objects, then so does `Rg_*`. This is [Stacks, Tag 08FE] together with the
 locality of pseudo-coherence and its stability under restriction to opens. -/
-theorem isPseudoCoherent_derivedPushforward_of_local {T Y : Scheme.{u}} (g : T ⟶ Y)
+theorem isPseudoCoherent_derivedPushforward_of_local {T Y : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ Y)
     (h : ∀ y : Y, ∃ W : Y.Opens, y ∈ W ∧
       ∀ F : DerivedCategory (g ⁻¹ᵁ W).toScheme.Modules,
         RingedSpace.IsPseudoCoherent (X := (g ⁻¹ᵁ W).toScheme.toRingedSpace) F →
@@ -80,7 +82,7 @@ theorem isPseudoCoherent_derivedPushforward_of_local {T Y : Scheme.{u}} (g : T �
 /-- **Pseudo-coherence of derived direct images transports along isomorphisms.** Let
 `g : T ⟶ Y` and `g' : T' ⟶ Y'` be identified by isomorphisms `T ≅ T'` and `Y ≅ Y'`. If `Rg'_*`
 carries pseudo-coherent objects to pseudo-coherent objects, so does `Rg_*`. -/
-theorem isPseudoCoherent_derivedPushforward_of_iso {T Y T' Y' : Scheme.{u}} (g : T ⟶ Y)
+theorem isPseudoCoherent_derivedPushforward_of_iso {T Y T' Y' : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ Y)
     (g' : T' ⟶ Y') (e : T ≅ T') (h : Y ≅ Y') (w : e.hom ≫ g' = g ≫ h.hom)
     (H : ∀ F' : DerivedCategory T'.Modules,
       RingedSpace.IsPseudoCoherent (X := T'.toRingedSpace) F' →
@@ -90,7 +92,7 @@ theorem isPseudoCoherent_derivedPushforward_of_iso {T Y T' Y' : Scheme.{u}} (g :
     (hF : RingedSpace.IsPseudoCoherent (X := T.toRingedSpace) F) :
     RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace)
       ((derivedPushforward (ofScheme g)).obj F) := by
-  have hiso : ∀ {A B : Scheme.{u}} (i : A ≅ B), ofScheme i.inv ≫ ofScheme i.hom = 𝟙 _ := fun i => by
+  have hiso : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (i : A ≅ B), ofScheme i.inv ≫ ofScheme i.hom = 𝟙 _ := fun i => by
     rw [ofScheme_comp, i.inv_hom_id, ofScheme_id]
   have he1 := hiso e
   have he2 := hiso e.symm
@@ -121,3 +123,4 @@ theorem isPseudoCoherent_derivedPushforward_of_iso {T Y T' Y' : Scheme.{u}} (g :
 end AlgebraicGeometry
 
 end
+end Stacks

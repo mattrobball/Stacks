@@ -67,7 +67,7 @@ universe u
 
 section Taut
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
 
@@ -75,10 +75,10 @@ end Taut
 
 section Presentation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
-attribute [local instance] sheaf_hasColimits
+attribute [local instance] Stacks.AlgebraicGeometry.FormalSpace.sheaf_hasColimits
 
 end Presentation
 

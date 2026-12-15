@@ -42,17 +42,17 @@ naturally in `n`, which is the identification of the third paragraph of the sour
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open InverseSequence
+open _root_.Stacks.InverseSequence
 
 universe u
 
 namespace Stacks.Algebraization
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
-  (hdual : HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
+  (hdual : AlgebraicGeometry.HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
   {T T' : Set X} (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
   (hTY : T ⊆ I.support) (hTT' : T' ⊆ T)
-  (himm : ∀ x x' : X, x ∈ I.support → IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+  (himm : ∀ x x' : X, x ∈ I.support → TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
   {U : X.Opens} (hU : IsAffineOpen U)
 
 /-! ### The short exact sequences of sections -/
@@ -147,8 +147,8 @@ theorem isDepthTwoEmbedding_sectionsShortComplexSystem (n : ℕᵒᵖ) :
     Stacks.LocalCohomology.IsDepthTwoEmbedding.{u, u} (primesIn hU T')
       ((sectionsShortComplexSystem hdual F hT hT' hTY himm U).obj n) := by
   set S := canonicalDepthTwoImprovement hdual F hT hT' hTY himm
-  have : (S.term n).IsCoherent := (S.extend_isDepthTwoExtension n).1
-  have : ((improvedSystem T hT F.obj).obj n).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (S.term n)) := (S.extend_isDepthTwoExtension n).1
+  have : (Root.SheafOfModules.IsCoherent ((improvedSystem T hT F.obj).obj n)) :=
     (isDepthOneQuotient_toImprovedSystem_app T hT F.obj n).1
   have : ((improvedSystem T hT F.obj).obj n).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
@@ -484,7 +484,7 @@ theorem surjective_κ_app (n : ℕ) : Function.Surjective ((Mo.κ.app (op n)).ap
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
   have hq' := isDepthOneQuotient_toImprovedSystem_app T hT F.obj (op n)
   have : Epi ((toImprovedSystem T hT F.obj).app (op n)) := hq'.2.1
-  have : ((improvedSystem T hT F.obj).obj (op n)).IsCoherent := hq'.1
+  have : (Root.SheafOfModules.IsCoherent ((improvedSystem T hT F.obj).obj (op n))) := hq'.1
   have : ((improvedSystem T hT F.obj).obj (op n)).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
   have : Epi (F.obj.map (homOfLE (Mo.le_μ n)).op) := F.property.epi_map (Mo.le_μ n)

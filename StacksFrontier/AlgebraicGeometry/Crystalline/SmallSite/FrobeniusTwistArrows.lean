@@ -83,6 +83,7 @@ No `@[stacks 07N5]` attribute is placed in this file.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -95,8 +96,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wB wA
 
@@ -122,13 +123,13 @@ isomorphism and `CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf` carries 
 bounded below derived category, through the identification of the right derived functor of an
 exact functor with the degreewise one. -/
 def restrictScalarsIdDerivedPlusIso :
-    (ModuleCat.restrictScalars.{u + 1}
-        (baseChangeRingHom (S := S) (S' := S) (𝟙 S.S))).mapDerivedCategoryPlus ≅
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1}
+        (baseChangeRingHom (S := S) (S' := S) (𝟙 S.S)))) ≅
       𝟭 (DerivedCategory.Plus (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))) :=
-  (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+  (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
       (ModuleCat.restrictScalars.{u + 1}
         (baseChangeRingHom (S := S) (S' := S) (𝟙 S.S)))).symm ≪≫
-    Functor.rightDerivedFunctorPlusIdIsoOf _
+    CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf _
       (ModuleCat.restrictScalarsId'.{u + 1} _ (baseChangeRingHom_id S))
 
 end RestrictScalarsId
@@ -304,3 +305,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -23,6 +23,7 @@ of sheaves of modules are the pairs of sections of `A` and `B` over `W` with the
   components.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -30,6 +31,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v v₁ u₁
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{v}} [HasSheafify J AddCommGrpCat.{v}]
@@ -39,15 +41,15 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 /-- Evaluation at `W` preserves the fibre product of `φ` and `ψ`. -/
 def pullbackSectionsIsLimit :
     IsLimit (PullbackCone.mk
-      (f := (evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))).map φ)
-      (g := (evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))).map ψ)
-      ((evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))).map
+      (f := (_root_.SheafOfModules.evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))).map φ)
+      (g := (_root_.SheafOfModules.evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))).map ψ)
+      ((_root_.SheafOfModules.evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))).map
         (pullback.fst φ ψ))
-      ((evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))).map
+      ((_root_.SheafOfModules.evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))).map
         (pullback.snd φ ψ))
       (by rw [← Functor.map_comp, ← Functor.map_comp, pullback.condition])) :=
   isLimitPullbackConeMapOfIsLimit
-    (evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))) pullback.condition
+    (_root_.SheafOfModules.evaluation R W ⋙ CategoryTheory.forget (ModuleCat.{v} (R.obj.obj W))) pullback.condition
     (pullbackIsPullback φ ψ)
 
 /-- The section of `A ×_Z B` over `W` with components `a` and `b`. -/
@@ -84,3 +86,4 @@ theorem pullback_section_ext {x y : (pullback φ ψ).val.obj W}
 end SheafOfModules
 
 end
+end Stacks

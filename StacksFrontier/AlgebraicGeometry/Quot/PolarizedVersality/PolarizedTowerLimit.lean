@@ -28,13 +28,15 @@ polarized family over `T` receiving compatible morphisms from the `Xₙ` over th
 * [Stacks Project, Tag 0D4V](https://stacks.math.columbia.edu/tag/0D4V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Stacks.Ample
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Deformation.Artin Stacks.Ample
 
 namespace AlgebraicGeometry.PolarizedVersality.Polarized
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -50,37 +52,37 @@ theorem exists_cocone_of_squareZeroTower (R : ℕᵒᵖ ⥤ CommRingCat.{u})
     (hsq : ∀ n : ℕ, RingHom.ker (R.map (homOfLE (Nat.le_succ n)).op).hom ^ 2 = ⊥)
     (cR : Cone R) (hcR : IsLimit cR) (X : ℕ → PolarizedFamily B) (st : ∀ n, X n ⟶ X (n + 1))
     (T : B.Schemes) (a : ∀ n, (X n).base ⟶ T) (ha : ∀ n, (st n).baseMap ≫ a (n + 1) = a n)
-    (e : ∀ n, B.inclusion.obj (X n).base ≅ Spec (R.obj (op n)))
-    (eT : B.inclusion.obj T ≅ Spec cR.pt)
+    (e : ∀ n, B.inclusion.obj (X n).base ≅ AlgebraicGeometry.Spec (R.obj (op n)))
+    (eT : B.inclusion.obj T ≅ AlgebraicGeometry.Spec cR.pt)
     (he : ∀ n, B.inclusion.map (st n).baseMap ≫ (e (n + 1)).hom =
-      (e n).hom ≫ Spec.map (R.map (homOfLE (Nat.le_succ n)).op))
-    (heT : ∀ n, B.inclusion.map (a n) ≫ eT.hom = (e n).hom ≫ Spec.map (cR.π.app (op n))) :
+      (e n).hom ≫ AlgebraicGeometry.Spec.map (R.map (homOfLE (Nat.le_succ n)).op))
+    (heT : ∀ n, B.inclusion.map (a n) ≫ eT.hom = (e n).hom ≫ AlgebraicGeometry.Spec.map (cR.π.app (op n))) :
     ∃ (x : PolarizedFamily B) (hx : x.base = T) (ι : ∀ n, X n ⟶ x),
       (∀ n, st n ≫ ι (n + 1) = ι n) ∧ ∀ n, (ι n).baseMap ≫ eqToHom hx = a n := by
   classical
   have hnil : ∀ n : ℕ, RingHom.ker (R.map (homOfLE (Nat.le_succ n)).op).hom ≤
       nilradical (R.obj (op (n + 1))) := fun n z hz =>
     mem_nilradical.mpr ⟨2, Ideal.mem_bot.mp (by rw [← hsq n]; exact Ideal.pow_mem_pow hz 2)⟩
-  let f : ∀ n, (X n).total ⟶ Spec (R.obj (op n)) := fun n => (X n).toBase ≫ (e n).hom
+  let f : ∀ n, (X n).total ⟶ AlgebraicGeometry.Spec (R.obj (op n)) := fun n => (X n).toBase ≫ (e n).hom
   have hpb : ∀ n, IsPullback (st n).totalMap (f n) (f (n + 1))
-      (Spec.map (R.map (homOfLE (Nat.le_succ n)).op)) := fun n =>
+      (AlgebraicGeometry.Spec.map (R.map (homOfLE (Nat.le_succ n)).op)) := fun n =>
     (st n).cartesian.of_iso (Iso.refl _) (Iso.refl _) (e n) (e (n + 1)) (by simp) (by simp [f])
       (by simp [f]) (he n)
-  have hproperT : ∀ n, IsProper (f n) := fun n => by
-    have : IsProper (X n).toBase := (X n).proper
-    exact inferInstanceAs (IsProper ((X n).toBase ≫ (e n).hom))
-  have hflatT : ∀ n, Flat (f n) := fun n => by
-    have : Flat (X n).toBase := (X n).flat
-    exact inferInstanceAs (Flat ((X n).toBase ≫ (e n).hom))
+  have hproperT : ∀ n, AlgebraicGeometry.IsProper (f n) := fun n => by
+    have : AlgebraicGeometry.IsProper (X n).toBase := (X n).proper
+    exact inferInstanceAs (AlgebraicGeometry.IsProper ((X n).toBase ≫ (e n).hom))
+  have hflatT : ∀ n, AlgebraicGeometry.Flat (f n) := fun n => by
+    have : AlgebraicGeometry.Flat (X n).toBase := (X n).flat
+    exact inferInstanceAs (AlgebraicGeometry.Flat ((X n).toBase ≫ (e n).hom))
   have hfpT : ∀ n, FinitePresentation (f n) := fun n => by
     obtain ⟨_, _, _⟩ := (X n).finitePresentation
-    exact ⟨inferInstanceAs (LocallyOfFinitePresentation ((X n).toBase ≫ (e n).hom)),
-      inferInstanceAs (QuasiCompact ((X n).toBase ≫ (e n).hom)),
-      inferInstanceAs (QuasiSeparated ((X n).toBase ≫ (e n).hom))⟩
+    exact ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation ((X n).toBase ≫ (e n).hom)),
+      inferInstanceAs (AlgebraicGeometry.QuasiCompact ((X n).toBase ≫ (e n).hom)),
+      inferInstanceAs (AlgebraicGeometry.QuasiSeparated ((X n).toBase ≫ (e n).hom))⟩
   have hample : let : IsInvertibleModule (X 0).total (X 0).lineBundle := (X 0).invertible
       IsAmple (X 0).total (X 0).lineBundle := by
     let : IsInvertibleModule (X 0).total (X 0).lineBundle := (X 0).invertible
-    have : IsAffine (B.inclusion.obj (X 0).base) := IsAffine.of_isIso (e 0).hom
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (X 0).base) := AlgebraicGeometry.IsAffine.of_isIso (e 0).hom
     exact (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple (X 0).toBase _).mp
       (X 0).relativelyAmple
   obtain ⟨Y, gY, ℒ, hℒ, j, hj, e', hproper, hflat, hfp, hampleY, hpbY, hiso, hcompat⟩ :=
@@ -91,8 +93,8 @@ theorem exists_cocone_of_squareZeroTower (R : ℕᵒᵖ ⥤ CommRingCat.{u})
   let ψ : cR.pt ≅ limit R := hcR.conePointUniqueUpToIso (limit.isLimit R)
   have hψ : ∀ n, ψ.hom ≫ limit.π R (op n) = cR.π.app (op n) := fun n =>
     hcR.conePointUniqueUpToIso_hom_comp (limit.isLimit R) (op n)
-  let E : Spec (limit R) ≅ B.inclusion.obj T := asIso (Spec.map ψ.hom) ≪≫ eT.symm
-  have : IsAffine (B.inclusion.obj T) := IsAffine.of_isIso eT.hom
+  let E : AlgebraicGeometry.Spec (limit R) ≅ B.inclusion.obj T := asIso (AlgebraicGeometry.Spec.map ψ.hom) ≪≫ eT.symm
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj T) := AlgebraicGeometry.IsAffine.of_isIso eT.hom
   have := hproper
   have := hflat
   have hfpx : FinitePresentation (gY ≫ E.hom) := by
@@ -114,9 +116,9 @@ theorem exists_cocone_of_squareZeroTower (R : ℕᵒᵖ ⥤ CommRingCat.{u})
     intro n
     refine (hpbY n).of_iso (Iso.refl _) (Iso.refl _) (e n).symm E (by simp) (by simp [f])
       (by simp) ?_
-    change Spec.map (limit.π R (op n)) ≫ Spec.map ψ.hom ≫ eT.inv =
+    change AlgebraicGeometry.Spec.map (limit.π R (op n)) ≫ AlgebraicGeometry.Spec.map ψ.hom ≫ eT.inv =
       (e n).inv ≫ B.inclusion.map (a n)
-    rw [← Spec.map_comp_assoc, hψ, Iso.eq_inv_comp, ← Category.assoc, ← heT n, Category.assoc,
+    rw [← AlgebraicGeometry.Spec.map_comp_assoc, hψ, Iso.eq_inv_comp, ← Category.assoc, ← heT n, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
   let ι : ∀ n, X n ⟶ x := fun n =>
     { baseMap := a n
@@ -127,16 +129,16 @@ theorem exists_cocone_of_squareZeroTower (R : ℕᵒᵖ ⥤ CommRingCat.{u})
   refine PolarizedFamily.Hom.ext ((PolarizedFamily.comp_baseMap _ _).trans (ha n))
     ((PolarizedFamily.comp_totalMap _ _).trans (hj n)) ?_
   refine PolarizedFormal.heq_of_pullbackCongr_hom_app_comp (hj n) _ _ ?_
-  change (Scheme.Modules.pullbackCongr (hj n)).hom.app ℒ ≫ e' n =
-    (Scheme.Modules.pullbackComp _ _).inv.app ℒ ≫
-      (Scheme.Modules.pullback (st n).totalMap).map (e' (n + 1)) ≫ (st n).lineBundleIso.hom
+  change (AlgebraicGeometry.Scheme.Modules.pullbackCongr (hj n)).hom.app ℒ ≫ e' n =
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp _ _).inv.app ℒ ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (st n).totalMap).map (e' (n + 1)) ≫ (st n).lineBundleIso.hom
   rw [← hcompat n, ← Category.assoc, ← NatTrans.comp_app, Iso.inv_hom_id, NatTrans.id_app,
     Category.id_comp]
 
 variable (B) in
 /-- **Square-zero systems in `𝒫olarized` are effective** (condition (4) of Stacks 0CXU), over a
 terminal base scheme, by Stacks 0D4T. -/
-theorem isSquareZeroEffective_polarizedSliceProjection {S : Scheme.{u}} (hS : B.Contains S)
+theorem isSquareZeroEffective_polarizedSliceProjection {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     (hT : IsTerminal (B.obj hS)) :
     IsSquareZeroEffective B S hS (polarizedSliceProjection B hS hT)
       (polarizedProjection_isFiberedInGroupoids_unconditional.sliceAtTerminal hT) := by
@@ -161,3 +163,4 @@ theorem isSquareZeroEffective_polarizedSliceProjection {S : Scheme.{u}} (hS : B.
 end AlgebraicGeometry.PolarizedVersality.Polarized
 
 end
+end Stacks

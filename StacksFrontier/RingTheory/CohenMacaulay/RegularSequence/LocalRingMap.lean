@@ -29,6 +29,7 @@ element of its maximal ideal is Cohen–Macaulay, and the induction on `dim B`.
 * `exists_isRegular_map_length_eq_ringKrullDim`: Stacks 06LC.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- If a regular sequence in the maximal ideal is shorter than the depth of `R`, then some
@@ -660,3 +661,4 @@ theorem exists_isRegular_map_length_eq_ringKrullDim {A B : Type*} [CommRing A] [
   exact ⟨f, by rw [hlen, hd], hreg⟩
 
 end
+end Stacks

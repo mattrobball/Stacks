@@ -53,6 +53,7 @@ is monotone along inducing maps. The minimal-prime form keeps the hypotheses in 
 applied.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
@@ -117,3 +118,4 @@ theorem ringKrullDim_quotient_minimalPrime_le_one {X : Scheme.{u}} [IsLocallyNoe
 end AlgebraicGeometry
 
 end
+end Stacks

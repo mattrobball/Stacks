@@ -73,9 +73,10 @@ values are those of `G` has to be one `CategoryTheory.presheafOfCategories` acce
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -455,3 +456,4 @@ end Comparison
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

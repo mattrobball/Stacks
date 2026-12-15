@@ -109,10 +109,10 @@ variable [Algebra Γ(S, c.base) Γ(X, c.left)] [Algebra Γ(S, c.base) Γ(Y, c.ri
   (F F' : X.Modules) (G : Y.Modules)
   [F.IsQuasicoherent] [F'.IsQuasicoherent] [G.IsQuasicoherent] (k : ℕ)
   (D : DiffOp.GlobalOp F F')
-  (hD : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D)
-  (E : {E : DiffOp.RawOp (externalTensorProduct a b F G)
-      (externalTensorProduct a b F' G) c.ι.opensRange //
-    DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k E})
+  (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D)
+  (E : {E : DiffOp.RawOp (AlgebraicGeometry.externalTensorProduct a b F G)
+      (AlgebraicGeometry.externalTensorProduct a b F' G) c.ι.opensRange //
+    DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k E})
   (hE : ∀ (s : Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F, ⊤))
       (t : Γ((Scheme.Modules.pullback c.fromSpecRight).obj G, ⊤)),
       (c.boxDiffOpTensorEquiv hl hr F G F' k E).val (s ⊗ₜ[Γ(S, c.base)] t) =
@@ -128,8 +128,8 @@ sections.** Read as an operator on the sections of `F ⊠ G` over the chart, it 
 attached to a section `s` of `F` over `U'` and a section `t` of `G` over `V'` to the section
 attached to `D s` and `t`. -/
 theorem boxDiffOpEquiv_apply_boxSectionLocal :
-    (c.boxDiffOpEquiv hl hr (externalTensorProduct a b F G)
-        (externalTensorProduct a b F' G) k E).val
+    (c.boxDiffOpEquiv hl hr (AlgebraicGeometry.externalTensorProduct a b F G)
+        (AlgebraicGeometry.externalTensorProduct a b F' G) k E).val
         (c.boxSectionLocal hl hr F G U' V' hU hV s t) =
       c.boxSectionLocal hl hr F' G U' V' hU hV (D (op U') s) t := by
   have h0 := c.boxSectionsEquiv_boxSectionLocal hl hr F G U' V' hU hV s t
@@ -147,8 +147,8 @@ theorem boxDiffOpEquiv_apply_boxSectionLocal :
   have h4 := c.boxSectionsEquiv_boxSectionLocal hl hr F' G U' V' hU hV (D (op U') s) t
   refine (c.boxSectionsEquiv hl hr F' G).injective ?_
   refine Eq.trans (congrArg (fun y ↦ c.boxSectionsEquiv hl hr F' G
-    ((c.boxDiffOpEquiv hl hr (externalTensorProduct a b F G)
-      (externalTensorProduct a b F' G) k E).val y)) h0'.symm) ?_
+    ((c.boxDiffOpEquiv hl hr (AlgebraicGeometry.externalTensorProduct a b F G)
+      (AlgebraicGeometry.externalTensorProduct a b F' G) k E).val y)) h0'.symm) ?_
   exact (h1.symm.trans (h2.trans (congrArg
     (fun y ↦ y ⊗ₜ[Γ(S, c.base)] (modulesPullbackUnitTop c.fromSpecRight G V' hV t)) h3))).trans
     h4.symm
@@ -202,7 +202,7 @@ theorem restrictFunctorIsoPullback_inv_boxSectionLocal
         Γ(Y, c.right)))).Opens) ≤ pullback.snd a b ⁻¹ᵁ V') :
     Scheme.Modules.Hom.app
         ((Scheme.Modules.restrictFunctorIsoPullback
-          ((c.specIso hl hr).inv ≫ c.ι)).app (externalTensorProduct a b F G)).inv ⊤
+          ((c.specIso hl hr).inv ≫ c.ι)).app (AlgebraicGeometry.externalTensorProduct a b F G)).inv ⊤
         (c.boxSectionLocal hl hr F G U' V' hU hV s t) =
       externalTensorSection a b F G s t (((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) h₁ h₂ :=
   c.restrictFunctorIsoPullback_app_inv_eq hl hr _
@@ -226,14 +226,14 @@ theorem apply_externalTensorSection_image
   have htgt := c.restrictFunctorIsoPullback_hom_externalTensorSection hl hr F' G U' V' hU hV
     (D (op U') s) t h₁ h₂
   have hkey := c.boxDiffOpEquiv_apply_boxSectionLocal hl hr F F' G k D hD E hE U' V' hU hV s t
-  have hval := c.boxDiffOpEquiv_apply_coe_apply hl hr (externalTensorProduct a b F G)
-    (externalTensorProduct a b F' G) k E (c.boxSectionLocal hl hr F G U' V' hU hV s t) hW
+  have hval := c.boxDiffOpEquiv_apply_coe_apply hl hr (AlgebraicGeometry.externalTensorProduct a b F G)
+    (AlgebraicGeometry.externalTensorProduct a b F' G) k E (c.boxSectionLocal hl hr F G U' V' hU hV s t) hW
   have hinvsrc := c.restrictFunctorIsoPullback_inv_boxSectionLocal hl hr F G U' V' hU hV s t
     h₁ h₂
   have hcomb := hval.trans (congrArg
     (fun y ↦ Scheme.Modules.Hom.app
         ((Scheme.Modules.restrictFunctorIsoPullback
-          ((c.specIso hl hr).inv ≫ c.ι)).app (externalTensorProduct a b F' G)).hom ⊤
+          ((c.specIso hl hr).inv ≫ c.ι)).app (AlgebraicGeometry.externalTensorProduct a b F' G)).hom ⊤
       (E.val (Over.mk (homOfLE hW)) y)) hinvsrc)
   exact ((c.restrictFunctorIsoPullback_app_inv_eq hl hr _
     (hcomb.symm.trans (hkey.trans htgt.symm))).symm.trans
@@ -262,7 +262,7 @@ theorem apply_externalTensorSection (W : (pullback a b).Opens) (hW : W ≤ c.ι.
   have hbase := c.apply_externalTensorSection_image hl hr F F' G k D hD E hE U' V' hU hV s t
     hiR h₁ h₂
   have hnat := DiffOp.RawOp.isNatural_of_isDiffOpOfOrder
-    (pullback.snd a b).relativeStructureSheafMap k E.val E.property
+    (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k E.val E.property
     (Over.mk (homOfLE hW)) (Over.mk (homOfLE hiR))
     (Over.homMk (homOfLE hWimg) (Subsingleton.elim _ _))
     (externalTensorSection a b F G s t (((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) h₁ h₂)
@@ -272,7 +272,7 @@ theorem apply_externalTensorSection (W : (pullback a b).Opens) (hW : W ≤ c.ι.
     (homOfLE hWimg)
   refine (congrArg (fun y ↦ E.val (Over.mk (homOfLE hW)) y) hres.symm).trans ?_
   exact hnat.trans ((congrArg
-    (fun y ↦ (externalTensorProduct a b F' G).presheaf.map (homOfLE hWimg).op y) hbase).trans
+    (fun y ↦ (AlgebraicGeometry.externalTensorProduct a b F' G).presheaf.map (homOfLE hWimg).op y) hbase).trans
       hres')
 
 end Chart

@@ -71,53 +71,53 @@ end Stacks
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The sections of a quasi-coherent module over an affine open form a finite module, as soon as
 its associated module is of finite type on the small étale site. -/
-theorem module_finite_sections_affineOpen_of_isFiniteTypeOnSite
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.module_finite_sections_affineOpen_of_isFiniteTypeOnSite
     (F : S.Modules) (hF : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) F)
-    (hft : _root_.SheafOfModules.IsFiniteTypeOnSite ((associatedModule B S hS).obj F))
+    (hft : Stacks.SheafOfModules.IsFiniteTypeOnSite ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj F))
     (U : S.Opens) (hU : IsAffineOpen U) :
     Module.Finite Γ(S, U) Γ(F, U) := by
-  have hG := isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS F hF
-  have haff : SmallEtale.IsAffine B S hS ((opensToSmallEtale B S hS).obj U) := hU
-  have hfin := module_finite_sections_affineChartModule_of_isFiniteTypeOnSite B S hS
-    ((associatedModule B S hS).obj F) hG hft ⟨(opensToSmallEtale B S hS).obj U, haff⟩
-  have hsurj : Function.Surjective ((structureMap B S hS).hom.app (op U)).hom := by
-    rw [structureMap_hom_app]
+  have hG := Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS F hF
+  have haff : Stacks.AlgebraicGeometry.SmallEtale.IsAffine B S hS ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj U) := hU
+  have hfin := Stacks.AlgebraicGeometry.SmallEtale.module_finite_sections_affineChartModule_of_isFiniteTypeOnSite B S hS
+    ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj F) hG hft ⟨(Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj U, haff⟩
+  have hsurj : Function.Surjective ((Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS).hom.app (op U)).hom := by
+    rw [Stacks.AlgebraicGeometry.SmallEtale.structureMap_hom_app]
     exact (ConcreteCategory.bijective_of_isIso
       ((forget₂ CommRingCat RingCat.{u}).map (Scheme.Opens.topIso (X := S) U).inv)).2
   have e := (PresheafOfModules.evaluation S.ringCatSheaf.obj (op U)).mapIso
     ((SheafOfModules.forget S.ringCatSheaf).mapIso
-      (@asIso _ _ _ _ _ (unitIsoOnQuasicoherent B S hS ⟨F, hF⟩)))
+      (@asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent B S hS ⟨F, hF⟩)))
   have key : Module.Finite (S.ringCatSheaf.obj.obj (op U))
       ((PresheafOfModules.evaluation S.ringCatSheaf.obj (op U)).obj
         ((SheafOfModules.forget S.ringCatSheaf).obj
-          ((associatedModule B S hS ⋙ restrictModule B S hS).obj F))) :=
+          ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS ⋙ Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj F))) :=
     Stacks.module_finite_compHom_of_surjective _
-      ((structureMap B S hS).hom.app (op U)).hom hsurj hfin
+      ((Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS).hom.app (op U)).hom hsurj hfin
   exact (Module.Finite.of_surjective (ModuleCat.Hom.hom e.inv)
     (ConcreteCategory.bijective_of_isIso e.inv).2 :
       Module.Finite (S.ringCatSheaf.obj.obj (op U)) (F.val.obj (op U)))
 
 /-- A quasi-coherent `𝒪_S`-module whose associated module on the small étale site is of finite
 type is of finite type, in Mathlib's finite-type condition. -/
-theorem isFiniteType_of_isFiniteTypeOnSite_associatedModule (F : S.Modules) [F.IsQuasicoherent]
-    (hft : _root_.SheafOfModules.IsFiniteTypeOnSite ((associatedModule B S hS).obj F)) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteType_of_isFiniteTypeOnSite_associatedModule (F : S.Modules) [F.IsQuasicoherent]
+    (hft : Stacks.SheafOfModules.IsFiniteTypeOnSite ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj F)) :
     _root_.SheafOfModules.IsFiniteType F :=
   Stacks.AlgebraicGeometry.FiniteTypeBridge.isFiniteType_of_finite_sections F fun V ↦
-    module_finite_sections_affineOpen_of_isFiniteTypeOnSite B S hS F ‹F.IsQuasicoherent› hft
+    Stacks.AlgebraicGeometry.SmallEtale.module_finite_sections_affineOpen_of_isFiniteTypeOnSite B S hS F ‹F.IsQuasicoherent› hft
       V.val V.property
 
 /-- A quasi-coherent `𝒪_S`-module whose associated module on the small étale site is of finite
 type is of finite type, in the categorical finite-type condition of [Stacks, Tag 03DL] (5). -/
-theorem isFiniteTypeOnSite_of_isFiniteTypeOnSite_associatedModule (F : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteTypeOnSite_of_isFiniteTypeOnSite_associatedModule (F : S.Modules)
     [F.IsQuasicoherent]
-    (hft : _root_.SheafOfModules.IsFiniteTypeOnSite ((associatedModule B S hS).obj F)) :
-    _root_.SheafOfModules.IsFiniteTypeOnSite F :=
+    (hft : Stacks.SheafOfModules.IsFiniteTypeOnSite ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj F)) :
+    Stacks.SheafOfModules.IsFiniteTypeOnSite F :=
   Stacks.SheafOfModules.isFiniteTypeOnSite_of_isFiniteType F
-    (isFiniteType_of_isFiniteTypeOnSite_associatedModule B S hS F hft)
+    (Stacks.AlgebraicGeometry.SmallEtale.isFiniteType_of_isFiniteTypeOnSite_associatedModule B S hS F hft)
 
 end AlgebraicGeometry.SmallEtale
 

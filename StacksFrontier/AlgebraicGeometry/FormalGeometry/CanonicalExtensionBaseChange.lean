@@ -62,7 +62,7 @@ namespace Stacks.Coherent
 /-- The pullback functor `QCoh(Y) ⥤ QCoh(X)` along `f : X ⟶ Y`, the restriction of the pullback
 of `𝒪`-modules to quasi-coherent modules. -/
 public def quasicoherentModulesPullback {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Scheme.QuasicoherentModules Y ⥤ Scheme.QuasicoherentModules X :=
+    AlgebraicGeometry.Scheme.QuasicoherentModules Y ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ Scheme.Modules.pullback f) (fun M => by
     have _ : (M.obj).IsQuasicoherent := M.property
     exact Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback f M.obj)
@@ -82,7 +82,7 @@ variable {X Y : Scheme.{u}}
 
 /-- An isomorphism of inverse diagrams of quasi-coherent modules induces one of the pro-objects
 they present. -/
-public def diagramToProMapIso {F G : ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X} (i : F ≅ G) :
+public def diagramToProMapIso {F G : ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X} (i : F ≅ G) :
     diagramToPro F ≅ diagramToPro G := by
   letI : IsFiltered (ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ))) :=
     IsFiltered.of_equivalence adicIndexEquivalence.{u}
@@ -91,9 +91,9 @@ public def diagramToProMapIso {F G : ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X
 
 /-- The pro-object presented by a diagram of quasi-coherent modules, seen inside presheaves, is
 the colimit of the representables on its stages. -/
-public def indInclusionColimitIso (F : ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X)
+public def indInclusionColimitIso (F : ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X)
     [IsFiltered (ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)))] :
-    (Ind.inclusion (Scheme.QuasicoherentModules X)ᵒᵖ).obj
+    (Ind.inclusion (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ).obj
         ((Ind.lim (ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)))).obj
           (adicIndexEquivalence.{u}.inverse ⋙ F.op)) ≅
       colimit (F.op ⋙ yoneda) :=
@@ -103,22 +103,22 @@ public def indInclusionColimitIso (F : ℕᵒᵖ ⥤ Scheme.QuasicoherentModules
 /-- Two inverse diagrams of quasi-coherent modules present isomorphic pro-objects exactly when
 the colimits of the representables on their stages are isomorphic. -/
 public theorem nonempty_colimitYonedaIso_iff
-    (F G : ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X) :
+    (F G : ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X) :
     Nonempty (diagramToPro F ≅ diagramToPro G) ↔
       Nonempty (colimit (F.op ⋙ yoneda) ≅ colimit (G.op ⋙ yoneda)) := by
   let _ : IsFiltered (ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ))) :=
     IsFiltered.of_equivalence adicIndexEquivalence.{u}
   exact ⟨Nonempty.map fun h => (indInclusionColimitIso F).symm ≪≫
-      (Ind.inclusion (Scheme.QuasicoherentModules X)ᵒᵖ).mapIso h.unop.symm ≪≫
+      (Ind.inclusion (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ).mapIso h.unop.symm ≪≫
       indInclusionColimitIso G,
-    Nonempty.map fun h => ((Ind.inclusion (Scheme.QuasicoherentModules X)ᵒᵖ).preimageIso
+    Nonempty.map fun h => ((Ind.inclusion (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ).preimageIso
       (indInclusionColimitIso F ≪≫ h ≪≫ (indInclusionColimitIso G).symm)).symm.op⟩
 
 /-- A functor on quasi-coherent modules carries a pro-isomorphism of inverse diagrams to a
 pro-isomorphism of the composed diagrams. -/
 public theorem nonempty_diagramToPro_comp_iso
-    (L : Scheme.QuasicoherentModules X ⥤ Scheme.QuasicoherentModules Y)
-    (F G : ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X)
+    (L : AlgebraicGeometry.Scheme.QuasicoherentModules X ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules Y)
+    (F G : ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X)
     (h : diagramToPro F ≅ diagramToPro G) :
     Nonempty (diagramToPro (F ⋙ L) ≅ diagramToPro (G ⋙ L)) :=
   (nonempty_colimitYonedaIso_iff (F ⋙ L) (G ⋙ L)).2
@@ -135,8 +135,8 @@ public theorem coherentAdicToPro_obj_eq {X : Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The diagram of quasi-coherent modules of the pullback of a coherent adic system is the
 pullback of its diagram. -/
-public theorem coherentAdicPullback_quasicoherentDiagram {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData) (G : CoherentAdicSystems J) :
+public theorem coherentAdicPullback_quasicoherentDiagram {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData) (G : CoherentAdicSystems J) :
     quasicoherentDiagram ((coherentAdicPullback f J).obj G) =
       quasicoherentDiagram G ⋙ quasicoherentModulesPullback f :=
   rfl
@@ -148,7 +148,7 @@ namespace Stacks.Algebraization
 /-- A coherent adic system presenting a pro-object along one ideal sheaf presents it along any
 ideal sheaf equal to it. -/
 public theorem exists_coherentAdicSystem_of_eq {X : Scheme.{u}} {I J : X.IdealSheafData}
-    (hIJ : I = J) (P : (Ind (Scheme.QuasicoherentModules X)ᵒᵖ)ᵒᵖ)
+    (hIJ : I = J) (P : (Ind (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ)ᵒᵖ)
     (G : Stacks.Coherent.CoherentAdicSystems I)
     (e : P ≅ (Stacks.Coherent.coherentAdicToPro X I).obj G) :
     ∃ G' : Stacks.Coherent.CoherentAdicSystems J,
@@ -239,7 +239,7 @@ public def baseChangeCanonicalExtension (G : Stacks.Coherent.CoherentAdicSystems
 private theorem isQuasicoherent_coherentAdicSystem_obj (T : AlgebraizationSituation.{u})
     (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen T)) (n : ℕᵒᵖ) :
     (F.obj.obj n).IsQuasicoherent := by
-  have _ : (F.obj.obj n).IsCoherent := F.property.1 n.unop
+  have _ : (Root.SheafOfModules.IsCoherent (F.obj.obj n)) := F.property.1 n.unop
   exact isQuasicoherent_of_isCoherent _
 
 /-- The direct images `j_*F_n` along the open immersion `j : U ⟶ X` are quasi-coherent. -/
@@ -253,7 +253,7 @@ private theorem isQuasicoherent_pushforwardQCohSystem (T : AlgebraizationSituati
 /-- The system of direct images `(j_*F_n)` on `X`, as quasi-coherent modules. -/
 private def pushforwardQCohSystem (T : AlgebraizationSituation.{u})
     (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen T)) :
-    ℕᵒᵖ ⥤ Scheme.QuasicoherentModules T.X :=
+    ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules T.X :=
   ObjectProperty.lift _ (F.obj ⋙ Scheme.Modules.pushforward T.U.ι)
     (isQuasicoherent_pushforwardQCohSystem T F)
 

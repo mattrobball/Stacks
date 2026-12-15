@@ -36,9 +36,10 @@ once, as a formal object of the product `∏ Def_{P_i}` over `𝒞_k`.
 * [Stacks Project, Tag 06H3](https://stacks.math.columbia.edu/tag/06H3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -350,3 +351,4 @@ end Pi
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

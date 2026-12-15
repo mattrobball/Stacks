@@ -25,19 +25,21 @@ function `β_i(y) = dim_{κ(y)} H^i(X_y, 𝓕_y)` are locally constructible in `
 * [Stacks Project, Tag 0E0R](https://stacks.math.columbia.edu/tag/0E0R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Set.Notation
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
   (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
 
@@ -67,3 +69,5 @@ theorem isLocallyConstructible_fibreBetti_preimage (hf : IsProper B S hS f.hom)
     ).preimage_of_isOpenEmbedding e.symm.isOpenEmbedding
 
 end AlgebraicGeometry.Space.ProperFlatStein
+end
+end Stacks

@@ -33,7 +33,7 @@ theorem exists_ncard_twisted_le {F : Type u} [Field F] [Finite F] (pr : ℕ) [Fa
     [CharP F pr] {L : Type u} [Field L] [Algebra F L] [Algebra.EssFiniteType F L]
     (htr : Algebra.trdeg F L = 1) {A : Type u} [CommRing A] [IsDedekindDomain A] [Algebra F A]
     [Algebra.FiniteType F A] [Algebra A L] [IsScalarTower F A L] [IsFractionRing A L]
-    (P₀ : Ideal A) [P₀.IsMaximal] (hP₀ne : P₀ ≠ ⊥)
+    (P₀ : _root_.Ideal A) [P₀.IsMaximal] (hP₀ne : P₀ ≠ ⊥)
     (hP₀ : ∀ a : A, ∃ c : F, a - algebraMap F A c ∈ P₀)
     (σ : A ≃+* A) (hσF : ∀ c, σ (algebraMap F A c) = algebraMap F A c) {N : ℕ} (hN0 : N ≠ 0)
     (hN : ∀ a, (⇑σ)^[N] a = a) {Ω : Type*} [Field Ω] (ι : F →+* Ω) :
@@ -48,15 +48,15 @@ theorem exists_ncard_twisted_le {F : Type u} [Field F] [Finite F] (pr : ℕ) [Fa
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors A)
       (AlgEquiv.ofCommutes eL fun _ => rfl)
   have hFA : ∀ c : F, algebraMap A M.functionField (algebraMap F A c) =
-      (fieldToStalk p (genericPoint M)).hom c := by
+      (AlgebraicGeometry.fieldToStalk p (genericPoint M)).hom c := by
     intro c
     change eL (algebraMap A L (algebraMap F A c)) = _
     rw [← IsScalarTower.algebraMap_apply, heL]
   have hF : ∀ c : F, ∃ a : A, algebraMap A M.functionField a =
-      (fieldToStalk p (genericPoint M)).hom c := fun c => ⟨_, hFA c⟩
+      (AlgebraicGeometry.fieldToStalk p (genericPoint M)).hom c := fun c => ⟨_, hFA c⟩
   obtain ⟨x₀, hx₀⟩ := exists_curvePlace_eq_localization p hdvr hF P₀ hP₀ne
   have hsurj : Function.Surjective fun c : F =>
-      IsLocalRing.residue (M.presheaf.stalk x₀.val) ((fieldToStalk p x₀.val).hom c) := by
+      IsLocalRing.residue (M.presheaf.stalk x₀.val) ((AlgebraicGeometry.fieldToStalk p x₀.val).hom c) := by
     intro z
     obtain ⟨a, rfl⟩ := surjective_residue_comp_toStalk hx₀ z
     obtain ⟨c, hc⟩ := hP₀ a

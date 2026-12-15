@@ -79,9 +79,10 @@ rather than for the realization built by `AlgebraicGeometry.GroupoidScheme.restr
 * [Stacks Project, Tag 0489](https://stacks.math.columbia.edu/tag/0489)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u v
 
@@ -283,3 +284,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

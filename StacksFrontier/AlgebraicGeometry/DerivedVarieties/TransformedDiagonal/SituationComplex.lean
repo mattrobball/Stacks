@@ -35,15 +35,17 @@ input on `X ×_k Y`. It registers no tag, since it still takes that input as an 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] CategoryTheory.Linear.fullSubcategory
 attribute [local instance] isTriangulated_isPerfect_locallySmall
@@ -63,8 +65,8 @@ This is `AlgebraicGeometry.exists_kunnethComplex_of_imagePairing` with its input
 standard model by
 `AlgebraicGeometry.DiagonalResolution.isTensorPairing_transformedImagePairing_iff_std`. -/
 theorem exists_kunnethComplex_of_imagePairingStd (k : Type u) [Field k]
-    (X Y : Over (Spec (.of k))) [Smooth X.hom] [Smooth Y.hom]
-    [IsProper X.hom] [IsProper Y.hom] :
+    (X Y : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.Smooth X.hom] [AlgebraicGeometry.Smooth Y.hom]
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] :
     letI : Linear k X.left.Modules := modulesLinear k X
     letI : Linear k Y.left.Modules := modulesLinear k Y
     (∀ (F : perfectDerived X.left ⥤ perfectDerived Y.left) [F.CommShift ℤ] [F.IsTriangulated],
@@ -90,3 +92,4 @@ theorem exists_kunnethComplex_of_imagePairingStd (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

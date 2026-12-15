@@ -135,29 +135,29 @@ theorem isQuasicoherentOnSite_sheafificationTensorObjUlift
     [HasWeakSheafify J AddCommGrpCat.{max r m n}]
     (F : SheafOfModules.{m} (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
     (G : SheafOfModules.{n} (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) :
-    ((PresheafOfModules.sheafification.{max r m n}
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((PresheafOfModules.sheafification.{max r m n}
       (𝟙 (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)).obj
-        ((PresheafOfModules.tensorObj (O := 𝒪) F.val G.val).uliftSections.{r})
-      ).IsQuasicoherentOnSite := by
+        ((PresheafOfModules.uliftSections.{r} (PresheafOfModules.tensorObj (O := 𝒪) F.val G.val)))
+      )) := by
   have _ := SheafOfModules.isLocallyInjective_id_structure
     (R := SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)
   have _ := SheafOfModules.isLocallySurjective_id_structure
     (R := SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)
   have _ := hF
   have _ := hG
-  have _ : (SheafOfModules.uliftForPresentation.{so, sm, r, m, max so sm r n} F
-      ).IsQuasicoherentOnSite :=
+  have _ : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.uliftForPresentation.{so, sm, r, m, max so sm r n} F
+      )) :=
     SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'.{so, sm, r, m, max so sm r n} hF
-  have _ : (SheafOfModules.uliftForPresentation.{so, sm, r, n, max so sm r m} G
-      ).IsQuasicoherentOnSite :=
+  have _ : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.uliftForPresentation.{so, sm, r, n, max so sm r m} G
+      )) :=
     SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'.{so, sm, r, n, max so sm r m} hG
   have leftQuasicoherent := isQuasicoherentOnSite_sheafRingULiftUp.{so, sm, r, max m n} h𝒪 hset
     (SheafOfModules.uliftForPresentation.{so, sm, r, m, max so sm r n} F)
   have rightQuasicoherent := isQuasicoherentOnSite_sheafRingULiftUp.{so, sm, r, max m n} h𝒪 hset
     (SheafOfModules.uliftForPresentation.{so, sm, r, n, max so sm r m} G)
   have _ : HasSheafify J AddCommGrpCat.{max so sm r m n} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max so sm r m n, sm, so} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max so sm r m n, sm, so} J
   have _ : J.WEqualsLocallyBijective AddCommGrpCat.{max so sm r m n} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max so sm r m n,
       so, sm} J
@@ -187,7 +187,7 @@ theorem isQuasicoherentOnSite_sheafificationTensorObjUlift
         (PresheafOfModules.tensorObj (O := 𝒪) F.val G.val)).symm)
   have e₃ := PresheafOfModules.sheafificationUliftObjIso.{so, sm, r, max r m n, max so sm r}
     (𝟙 (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)
-    ((PresheafOfModules.tensorObj (O := 𝒪) F.val G.val).uliftSections.{r})
+    ((PresheafOfModules.uliftSections.{r} (PresheafOfModules.tensorObj (O := 𝒪) F.val G.val)))
   exact SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation.{so, sm, r, max r m n}
     (SheafOfModules.IsQuasicoherentOnSite.of_iso ((sheafRingULiftDown h𝒪 hset).mapIso
       (SheafOfModules.Tensor.sheafTensorObjIso _ _ _) ≪≫ e₁.symm ≪≫ e₂ ≪≫ e₃) hD)
@@ -196,16 +196,16 @@ end Stacks.Modules
 
 namespace AlgebraicGeometry.FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- A quasi-coherent module on the fppf site of a category fibred in groupoids is quasi-coherent
 when read as a sheaf of modules for the inherited fppf topology: reading it there changes neither
 the presheaf of sections nor the topology. -/
-theorem isQuasicoherentOnSite_toSiteModules_fppf
-    (F : quasicoherentModules.{u, v, u, m} B S hS p hp) :
-    ((toSiteModules B S hS p hp .fppf).obj F).IsQuasicoherentOnSite :=
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_toSiteModules_fppf
+    (F : Stacks.AlgebraicGeometry.FibredSite.quasicoherentModules.{u, v, u, m} B S hS p hp) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp .fppf).obj F)) :=
   F.property
 
 variable [EssentiallySmall.{u} 𝒳]
@@ -221,18 +221,18 @@ The sets of sections of the structure sheaf of an associated site form a sheaf, 
 universe of the coefficient rings to be raised; the sheafification facts for abelian groups with
 sections above the universe of the coefficient rings come from
 `AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology_above` and its companion. -/
-theorem isQuasicoherentOnSite_tensorSheafMixed (τ : SiteKind)
-    (F : SheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ))
-    (G : SheafOfModules.{n} (ringStructureSheafCore B S hS p hp τ))
-    [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite] :
-    (tensorSheafMixed B S hS p hp τ F G).IsQuasicoherentOnSite := by
-  have _ := hasWeakSheafify_associatedTopology_above.{u, v, max m n} B S hS p τ
-  have _ := wEqualsLocallyBijective_associatedTopology_above.{u, v, max m n} B S hS p τ
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_tensorSheafMixed (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (F : SheafOfModules.{m} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
+    (G : SheafOfModules.{n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.FibredSite.tensorSheafMixed B S hS p hp τ F G)) := by
+  have _ := Stacks.AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology_above.{u, v, max m n} B S hS p τ
+  have _ := Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology_above.{u, v, max m n} B S hS p τ
   exact Stacks.Modules.isQuasicoherentOnSite_sheafificationTensorObjUlift.{v, u, u, m, n}
-    (𝒪 := (structureSheaf B S hS p hp τ).obj)
-    (ringStructureSheafCore B S hS p hp τ).property
-    (structureRingPresheaf_isSheafOfSets B S hS p hp τ) F G
-    (inferInstance : F.IsQuasicoherentOnSite) (inferInstance : G.IsQuasicoherentOnSite)
+    (𝒪 := (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj)
+    (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ).property
+    (Stacks.AlgebraicGeometry.FibredSite.structureRingPresheaf_isSheafOfSets B S hS p hp τ) F G
+    (inferInstance : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (inferInstance : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
 
 /-- **The tensor product of a pair of quasi-coherent modules with sections in independent
 universes, formed on the fppf site of a category fibred in groupoids, is quasi-coherent.**  This
@@ -240,14 +240,14 @@ is the object whose universal property is
 `AlgebraicGeometry.FibredSite.existsUnique_hom_tensorSheafMixed_quasicoherent`, so the tensor
 product of quasi-coherent modules is again a quasi-coherent module. -/
 @[stacks 06WN "tensor_products", stacks 06WV "tensor_product"]
-theorem isQuasicoherentOnSite_tensorSheafMixed_quasicoherent
-    (F : quasicoherentModules.{u, v, u, m} B S hS p hp)
-    (G : quasicoherentModules.{u, v, u, n} B S hS p hp) :
-    (tensorSheafMixed B S hS p hp .fppf ((toSiteModules B S hS p hp .fppf).obj F)
-      ((toSiteModules B S hS p hp .fppf).obj G)).IsQuasicoherentOnSite :=
-  have _ := isQuasicoherentOnSite_toSiteModules_fppf B S hS p hp F
-  have _ := isQuasicoherentOnSite_toSiteModules_fppf B S hS p hp G
-  isQuasicoherentOnSite_tensorSheafMixed B S hS p hp .fppf _ _
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_tensorSheafMixed_quasicoherent
+    (F : Stacks.AlgebraicGeometry.FibredSite.quasicoherentModules.{u, v, u, m} B S hS p hp)
+    (G : Stacks.AlgebraicGeometry.FibredSite.quasicoherentModules.{u, v, u, n} B S hS p hp) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.FibredSite.tensorSheafMixed B S hS p hp .fppf ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp .fppf).obj F)
+      ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp .fppf).obj G))) :=
+  have _ := Stacks.AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_toSiteModules_fppf B S hS p hp F
+  have _ := Stacks.AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_toSiteModules_fppf B S hS p hp G
+  Stacks.AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_tensorSheafMixed B S hS p hp .fppf _ _
 
 end AlgebraicGeometry.FibredSite
 

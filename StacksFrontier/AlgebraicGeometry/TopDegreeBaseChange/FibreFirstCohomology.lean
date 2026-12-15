@@ -94,7 +94,7 @@ abbrev TopDegreeBaseChangeSituation.ofVanishing {X Y X' Y' : Scheme.{u}} (f : X 
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)]
     [CompactSpace (Y : Type u)] [QuasiSeparatedSpace (Y : Type u)]
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (g' : X' ⟶ X) (f' : X' ⟶ Y') (g : Y' ⟶ Y) (sq : IsPullback g' f' f g) :
     TopDegreeBaseChangeSituation.{u} where
   X := X
@@ -142,10 +142,10 @@ vanishing of `Hᵈ⁺¹` of every quasi-coherent module, which is the form
 theorem isZero_cohomology_succ_of_vanishing {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀) [QuasiCompact g]
     [QuasiSeparated g] [IsAffine Y₀] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj F))
     (G : X₀.Modules) (hG : G.IsQuasicoherent) :
-    IsZero (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerivedPlus
-      ((d : ℤ) + 1)).obj G) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀)
+      ((d : ℤ) + 1))).obj G) :=
   have := hG
   isZero_cohomology_of_isZero_rightDerivedPlus_pushforward g _ G (hvan _ (by omega) G hG)
 
@@ -164,7 +164,7 @@ section Restrict
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) [IsAffine V.toScheme]
     [QuasiCompact (f ∣_ V)] [QuasiSeparated (f ∣_ V)] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : (f ⁻¹ᵁ V).toScheme.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) i)).obj F))
 
 include hvan
 
@@ -215,7 +215,7 @@ section BaseChange
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] (V : Y.Opens)
     [IsAffine V.toScheme] (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : (f ⁻¹ᵁ V).toScheme.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) i)).obj F))
 
 include hvan
 
@@ -224,7 +224,7 @@ include hvan
 (`isZero_rightDerivedPlus_pushforward_baseChange`) carries the vanishing to it. -/
 theorem vanishing_fiberToSpecResidueField (y : Y) (hy : y ∈ V) :
     ∀ i : ℤ, (d : ℤ) < i → ∀ F : (f.fiber y).Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward (f.fiberToSpecResidueField y)).rightDerivedPlus i).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f.fiberToSpecResidueField y)) i)).obj
         F) := by
   obtain ⟨hV, q, sq1⟩ := exists_isPullback_fiberToSpecResidueField_morphismRestrict f V y hy
   have : CompactSpace ((f ⁻¹ᵁ V).toScheme : Type u) :=
@@ -278,7 +278,7 @@ section FirstCohomology
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (V : Y.Opens) [IsAffine V.toScheme]
     (hvan : ∀ i : ℤ, ((1 : ℕ) : ℤ) < i → ∀ F : (f ⁻¹ᵁ V).toScheme.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) i)).obj F))
 
 include hvan
 
@@ -291,8 +291,8 @@ Over the affine base `V` the vanishing of `R¹ (f ∣_ V)_* 𝒪`, which is the 
 theorem isZero_firstCohomologyStructureSheaf_fiber_of_vanishing_restrict
     (hR : IsZero (firstDirectImageStructureSheaf f)) (y : Y) (hy : y ∈ V) :
     IsZero (firstCohomologyStructureSheaf (f.fiber y)) := by
-  have hcoh : IsZero (((Cohomology.AffineBase.moduleGlobalSections
-      (f ⁻¹ᵁ V).toScheme).rightDerivedPlus ((1 : ℕ) : ℤ)).obj
+  have hcoh : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections
+      (f ⁻¹ᵁ V).toScheme) ((1 : ℕ) : ℤ))).obj
         (SheafOfModules.unit (f ⁻¹ᵁ V).toScheme.ringCatSheaf)) :=
     isZero_cohomology_of_isZero_rightDerivedPlus_pushforward (f ∣_ V) 1
       (SheafOfModules.unit (f ⁻¹ᵁ V).toScheme.ringCatSheaf)
@@ -340,7 +340,7 @@ theorem isZero_firstCohomologyStructureSheaf_fiber_of_vanishing_restrict_baseCha
   have sqW := IsPullback.of_right' souterW (isPullback_morphismRestrict f V).flip
   have hvanW : ∀ i : ℤ, ((1 : ℕ) : ℤ) < i →
       ∀ F : (pullback.snd f g ⁻¹ᵁ W).toScheme.Modules, F.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward (pullback.snd f g ∣_ W)).rightDerivedPlus i).obj
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (pullback.snd f g ∣_ W)) i)).obj
           F) := fun i hi F hF =>
     have := hF
     @isZero_rightDerivedPlus_pushforward_baseChange

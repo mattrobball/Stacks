@@ -39,30 +39,32 @@ natural along the morphisms of `𝒢/ℬ-Torsors`, which lie over morphisms of t
 * [Stacks Project, Tag 04UL](https://stacks.math.columbia.edu/tag/04UL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory MonObj
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_SheafTorsorsFirstCohomologyClass
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_SheafTorsorsFirstCohomologyClass
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   hasPullbacks_presheaf_SheafTorsorsFirstCohomologyClass.has_limit _
 
 open Stacks.Cohomology.Torsors
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {ℬ : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Sectionwise equivariance -/
@@ -247,7 +249,7 @@ variable (G : Grp (Over ℬ)) (A : Sheaf (BigFppfOver.topology 𝒞 S hS) AddCom
 `f : U ⟶ U'` of the site with `b = b' ∘ f`. -/
 def pullbackGroupMap {U U' : BigFppfOver 𝒞 S hS} {b : yoneda.obj U ⟶ ℬ}
     {b' : yoneda.obj U' ⟶ ℬ} (f : U ⟶ U') (hf : yoneda.map f ≫ b' = b) :
-    pullback G.X.hom b ⟶ pullback G.X.hom b' :=
+    Limits.pullback G.X.hom b ⟶ Limits.pullback G.X.hom b' :=
   pullback.map _ _ _ _ (𝟙 G.X.left) (yoneda.map f) (𝟙 ℬ) (by simp) (by simp [hf])
 
 /-- **The identification of the acting groups with an abelian sheaf.** For every object `U` of
@@ -329,7 +331,7 @@ variable {U : BigFppfOver 𝒞 S hS} (b : yoneda.obj U ⟶ ℬ)
 /-- The total space attached to a pseudo-torsor on the localized site: the coproduct presheaf
 `V ↦ ∐_{a : V ⟶ U} F(V, a)` over the representable presheaf of `U`. -/
 abbrev globalTotal : Over (yoneda.obj U) :=
-  OverShriek.presheafFunctorToOver.obj F.presheaf
+  CategoryTheory.OverShriek.presheafFunctorToOver.obj F.presheaf
 
 /-- The action on a section of the total space of a section of the acting group lying over the
 same morphism to `U`: through the identification `D`, the section of the acting group is a
@@ -444,7 +446,7 @@ theorem sliceSectionEquiv_mul {X : Over (yoneda.obj U)} [GrpObj X]
 
 /-- **The action of the acting group on the total space.** -/
 abbrev globalModObj : ModObj (sheafPullbackGroup G U b).X (globalTotal F) :=
-  ModObj.ofHomAction (globalAct D b F)
+  CategoryTheory.ModObj.ofHomAction (globalAct D b F)
     (fun g m x => by
       apply Over.OverMorphism.ext
       ext V z
@@ -745,3 +747,4 @@ theorem SheafTorsors.isClassifyingInvariant_h1Class
 end AlgebraicGeometry.Space
 
 end
+end Stacks

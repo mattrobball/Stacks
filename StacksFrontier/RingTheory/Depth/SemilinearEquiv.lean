@@ -36,11 +36,13 @@ once to `(e, φ)` and once to `(e.symm, φ.symm)`; the second application needs 
 `I.map e` maps back to `I` along `e.symm`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open RingTheory.Sequence
 
 namespace Module
+open scoped _root_.Module
 
 variable {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) (I : Ideal A)
 variable {M N : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module B N]
@@ -71,7 +73,7 @@ include hφ in
 /-- An `e`-semilinear additive isomorphism matches the regular sequences: a list `rs` of
 elements of `A` is `M`-regular exactly when `rs.map e` is `N`-regular. -/
 public theorem isRegular_iff_of_semilinearEquiv (rs : List A) :
-    IsRegular M rs ↔ IsRegular N (rs.map (e : A →+* B)) :=
+    RingTheory.Sequence.IsRegular M rs ↔ RingTheory.Sequence.IsRegular N (rs.map (e : A →+* B)) :=
   AddEquiv.isRegular_congr (e := φ)
     (List.forall₂_map_right_iff.mpr (List.forall₂_same.mpr fun a _ m => hφ a m))
 
@@ -93,11 +95,11 @@ public theorem depth_le_of_semilinearEquiv :
         intro b hb
         obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hb
         exact Ideal.mem_map_of_mem _ (hmem a ha)
-      have hreg' : IsRegular N (rs.map (e : A →+* B)) :=
+      have hreg' : RingTheory.Sequence.IsRegular N (rs.map (e : A →+* B)) :=
         (isRegular_iff_of_semilinearEquiv e φ hφ rs).1 hreg
       calc ((rs.length : ℕ∞)) = (((rs.map (e : A →+* B)).length : ℕ∞)) := by simp
         _ ≤ _ := le_iSup₂ (f := fun (ss : List B) (_ : ss ∈ {ss : List B |
-              (∀ b ∈ ss, b ∈ I.map (e : A →+* B)) ∧ IsRegular N ss}) =>
+              (∀ b ∈ ss, b ∈ I.map (e : A →+* B)) ∧ RingTheory.Sequence.IsRegular N ss}) =>
               ((ss.length : ℕ∞))) _ ⟨hmem', hreg'⟩
 
 include hφ in
@@ -119,3 +121,4 @@ public theorem depth_eq_of_semilinearEquiv :
 end Module
 
 end
+end Stacks

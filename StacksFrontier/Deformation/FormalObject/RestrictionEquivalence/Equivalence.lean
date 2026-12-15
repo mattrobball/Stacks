@@ -47,12 +47,13 @@ such level.
 * [Stacks Project, Tag 06SJ](https://stacks.math.columbia.edu/tag/06SJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -524,3 +525,4 @@ end
 end Deformation
 
 end
+end Stacks

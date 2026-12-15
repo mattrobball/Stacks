@@ -120,18 +120,18 @@ variable {A : Type u₁} {B : Type u₂} {C : Type u₃} {A' : Type u₄} {B' : 
 inverted after the one for `a₁ ⋙ a₂` against `v₀`.  This is
 `CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_assoc` with two edges inverted. -/
 private lemma paste_assoc :
-    Functor.whiskerRight (rightDerivedFunctorPlusCompIso a₁ a₂).hom
+    Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₁ a₂).hom
           v₀.rightDerivedFunctorPlus ≫
         Functor.whiskerLeft a₁.rightDerivedFunctorPlus
-          (rightDerivedFunctorPlusCompIso a₂ v₀).inv =
-      (rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀).inv ≫
-        (rightDerivedFunctorPlusCompIso a₁ (a₂ ⋙ v₀)).hom :=
-  solve_square (rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀)
-    (Functor.whiskerRight (rightDerivedFunctorPlusCompIso a₁ a₂).hom v₀.rightDerivedFunctorPlus)
-    (rightDerivedFunctorPlusCompIso a₁ (a₂ ⋙ v₀)).hom
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₂ v₀).inv =
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀).inv ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₁ (a₂ ⋙ v₀)).hom :=
+  solve_square (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀)
+    (Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₁ a₂).hom v₀.rightDerivedFunctorPlus)
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₁ (a₂ ⋙ v₀)).hom
     (Functor.isoWhiskerLeft a₁.rightDerivedFunctorPlus
-      (rightDerivedFunctorPlusCompIso a₂ v₀))
-    (rightDerivedFunctorPlusCompIso_assoc a₁ a₂ v₀)
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₂ v₀))
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_assoc a₁ a₂ v₀)
 
 omit [HasDerivedCategory B] [EnoughInjectives B] in
 /-- The passage from `R((a₁ ⋙ a₂) ⋙ v₀)` to `R(a₀ ⋙ v₀)` along `κ`, in the form the pasting
@@ -139,20 +139,20 @@ consumes.  This is
 `CategoryTheory.Functor.rightDerivedFunctorPlusComp_natIso_whiskerRight` with two edges
 inverted. -/
 private lemma paste_kappa :
-    Functor.whiskerRight (rightDerivedFunctorPlusNatIso κ).hom v₀.rightDerivedFunctorPlus ≫
-        (rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀).inv =
-      (rightDerivedFunctorPlusCompIso a₀ v₀).inv ≫
-        (rightDerivedFunctorPlusNatIso (Functor.isoWhiskerRight κ.symm v₀)).inv := by
+    Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso κ).hom v₀.rightDerivedFunctorPlus ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀).inv =
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₀ v₀).inv ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (Functor.isoWhiskerRight κ.symm v₀)).inv := by
   have h := inv_comp_inv_of_comp
-    (rightDerivedFunctorPlusNatIso (Functor.isoWhiskerRight κ.symm v₀))
-    (rightDerivedFunctorPlusCompIso a₀ v₀)
-    (rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀)
-    (Functor.isoWhiskerRight (rightDerivedFunctorPlusNatIso κ.symm)
+    (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (Functor.isoWhiskerRight κ.symm v₀))
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₀ v₀)
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀)
+    (Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso κ.symm)
       v₀.rightDerivedFunctorPlus)
     (by
-      rw [rightDerivedFunctorPlusCompIso_hom, rightDerivedFunctorPlusCompIso_hom]
-      exact rightDerivedFunctorPlusComp_natIso_whiskerRight κ.symm v₀)
-  rw [Functor.isoWhiskerRight_inv, rightDerivedFunctorPlusNatIso_symm, Iso.symm_inv] at h
+      rw [CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom, CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom]
+      exact CategoryTheory.Functor.rightDerivedFunctorPlusComp_natIso_whiskerRight κ.symm v₀)
+  rw [Functor.isoWhiskerRight_inv, CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_symm, Iso.symm_inv] at h
   exact h
 
 /-- **The pasting of two derived squares.**  Given the underived coherence `hund` — the
@@ -173,15 +173,15 @@ theorem derivedSquare_paste
       a₁.rightDerivedFunctorPlus ⋙ a₂.rightDerivedFunctorPlus)
     (θ : b₀.rightDerivedFunctorPlus ≅
       b₁.rightDerivedFunctorPlus ⋙ b₂.rightDerivedFunctorPlus)
-    (hd₁ : d₁ = (rightDerivedFunctorPlusCompIso a₁ v₁).symm ≪≫
-      rightDerivedFunctorPlusNatIso s₁ ≪≫ rightDerivedFunctorPlusCompIso v₂ b₁)
-    (hd₂ : d₂ = (rightDerivedFunctorPlusCompIso a₂ v₀).symm ≪≫
-      rightDerivedFunctorPlusNatIso s₂ ≪≫ rightDerivedFunctorPlusCompIso v₁ b₂)
-    (hd₀ : d₀ = (rightDerivedFunctorPlusCompIso a₀ v₀).symm ≪≫
-      rightDerivedFunctorPlusNatIso s₀ ≪≫ rightDerivedFunctorPlusCompIso v₂ b₀)
-    (hγ : γ = rightDerivedFunctorPlusNatIso κ ≪≫ rightDerivedFunctorPlusCompIso a₁ a₂)
-    (hθ : θ = (rightDerivedFunctorPlusNatIso π).symm ≪≫
-      rightDerivedFunctorPlusCompIso b₁ b₂)
+    (hd₁ : d₁ = (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₁ v₁).symm ≪≫
+      CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s₁ ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso v₂ b₁)
+    (hd₂ : d₂ = (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₂ v₀).symm ≪≫
+      CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s₂ ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso v₁ b₂)
+    (hd₀ : d₀ = (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₀ v₀).symm ≪≫
+      CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s₀ ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso v₂ b₀)
+    (hγ : γ = CategoryTheory.Functor.rightDerivedFunctorPlusNatIso κ ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₁ a₂)
+    (hθ : θ = (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso π).symm ≪≫
+      CategoryTheory.Functor.rightDerivedFunctorPlusCompIso b₁ b₂)
     (hund : ∀ X : A,
       s₂.hom.app (a₁.obj X) ≫ b₂.map (s₁.hom.app X) ≫ π.hom.app (v₂.obj X) =
         v₀.map (κ.inv.app X) ≫ s₀.hom.app X) :
@@ -208,28 +208,28 @@ theorem derivedSquare_paste
     Stacks.DerivedFunctor.LeraySquare.derivedSquare,
     Stacks.DerivedFunctor.LeraySquare.derivedRight,
     Stacks.DerivedFunctor.LeraySquare.derivedRightTail,
-    rightDerivedFunctorPlusNatIso_refl, rightDerivedFunctorPlusNatIso_symm,
-    rightDerivedFunctorPlusNatIso_trans, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom,
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_refl, CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_symm,
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_trans, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom,
     Iso.symm_symm_eq, Iso.refl_symm, Iso.refl_hom, Functor.whiskerLeft_comp,
     Functor.whiskerRight_comp, Category.assoc, Category.id_comp] at hcoh
   simp only [Iso.trans_hom, Iso.symm_hom, Functor.whiskerLeft_comp,
     Functor.whiskerRight_comp, Category.assoc]
   rw [← Category.assoc
-      (Functor.whiskerRight (rightDerivedFunctorPlusCompIso a₁ a₂).hom
+      (Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₁ a₂).hom
         v₀.rightDerivedFunctorPlus)
       (Functor.whiskerLeft a₁.rightDerivedFunctorPlus
-        (rightDerivedFunctorPlusCompIso a₂ v₀).inv),
+        (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₂ v₀).inv),
     paste_assoc]
   simp only [Category.assoc]
   rw [← Category.assoc
-      (Functor.whiskerRight (rightDerivedFunctorPlusNatIso κ).hom
+      (Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso κ).hom
         v₀.rightDerivedFunctorPlus)
-      (rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀).inv,
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (a₁ ⋙ a₂) v₀).inv,
     paste_kappa]
   simp only [Category.assoc]
   refine CategoryTheory.whisker_eq _ ?_
-  rw [← hcoh, ← Category.assoc (rightDerivedFunctorPlusNatIso s₀).hom
-      (rightDerivedFunctorPlusNatIso s₀).inv,
+  rw [← hcoh, ← Category.assoc (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s₀).hom
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s₀).inv,
     Iso.hom_inv_id, Category.id_comp]
 
 /-- **The pasting of two derived squares, read at an object and solved for the two composition
@@ -248,15 +248,15 @@ theorem derivedSquare_paste_app
       a₁.rightDerivedFunctorPlus ⋙ a₂.rightDerivedFunctorPlus)
     (θ : b₀.rightDerivedFunctorPlus ≅
       b₁.rightDerivedFunctorPlus ⋙ b₂.rightDerivedFunctorPlus)
-    (hd₁ : d₁ = (rightDerivedFunctorPlusCompIso a₁ v₁).symm ≪≫
-      rightDerivedFunctorPlusNatIso s₁ ≪≫ rightDerivedFunctorPlusCompIso v₂ b₁)
-    (hd₂ : d₂ = (rightDerivedFunctorPlusCompIso a₂ v₀).symm ≪≫
-      rightDerivedFunctorPlusNatIso s₂ ≪≫ rightDerivedFunctorPlusCompIso v₁ b₂)
-    (hd₀ : d₀ = (rightDerivedFunctorPlusCompIso a₀ v₀).symm ≪≫
-      rightDerivedFunctorPlusNatIso s₀ ≪≫ rightDerivedFunctorPlusCompIso v₂ b₀)
-    (hγ : γ = rightDerivedFunctorPlusNatIso κ ≪≫ rightDerivedFunctorPlusCompIso a₁ a₂)
-    (hθ : θ = (rightDerivedFunctorPlusNatIso π).symm ≪≫
-      rightDerivedFunctorPlusCompIso b₁ b₂)
+    (hd₁ : d₁ = (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₁ v₁).symm ≪≫
+      CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s₁ ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso v₂ b₁)
+    (hd₂ : d₂ = (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₂ v₀).symm ≪≫
+      CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s₂ ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso v₁ b₂)
+    (hd₀ : d₀ = (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₀ v₀).symm ≪≫
+      CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s₀ ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso v₂ b₀)
+    (hγ : γ = CategoryTheory.Functor.rightDerivedFunctorPlusNatIso κ ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a₁ a₂)
+    (hθ : θ = (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso π).symm ≪≫
+      CategoryTheory.Functor.rightDerivedFunctorPlusCompIso b₁ b₂)
     (hund : ∀ X : A,
       s₂.hom.app (a₁.obj X) ≫ b₂.map (s₁.hom.app X) ≫ π.hom.app (v₂.obj X) =
         v₀.map (κ.inv.app X) ≫ s₀.hom.app X)

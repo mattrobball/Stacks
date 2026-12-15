@@ -63,8 +63,8 @@ of [Stacks, Tag 0BQR].
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -80,35 +80,35 @@ variable (n : ℕ) (S : Scheme.{u})
 /-- Projective space over a quasi-compact scheme is quasi-compact: its structure morphism is
 proper. -/
 instance compactSpace_projectiveSpaceOver [CompactSpace S] :
-    CompactSpace (projectiveSpaceOver n S) :=
-  QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOver n S ↘ S)
+    CompactSpace (AlgebraicGeometry.projectiveSpaceOver n S) :=
+  QuasiCompact.compactSpace_of_compactSpace (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
 
 /-- Projective space over a quasi-separated scheme is quasi-separated: its structure morphism is
 proper. -/
 instance quasiSeparatedSpace_projectiveSpaceOver [QuasiSeparatedSpace S] :
-    QuasiSeparatedSpace (projectiveSpaceOver n S) :=
-  quasiSeparatedSpace_of_quasiSeparated (projectiveSpaceOver n S ↘ S)
+    QuasiSeparatedSpace (AlgebraicGeometry.projectiveSpaceOver n S) :=
+  quasiSeparatedSpace_of_quasiSeparated (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
 
 /-- A nonzero quasi-coherent module on a quasi-compact quasi-separated scheme has a nonzero
 quasi-coherent submodule of finite type. -/
 theorem exists_finiteType_subobject_arrow_ne_zero {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (F : X.Modules) [F.IsQuasicoherent] (hF : ¬ IsZero F) :
-    ∃ G : FiniteTypeQuasicoherentSubobject F, G.obj.arrow ≠ 0 := by
+    ∃ G : AlgebraicGeometry.FiniteTypeQuasicoherentSubobject F, G.obj.arrow ≠ 0 := by
   by_contra h
   push Not at h
   refine hF ((IsZero.iff_id_eq_zero F).2 ?_)
-  exact (isColimit_finiteTypeQuasicoherentSubobjectCocone F).hom_ext fun G => by
+  exact (AlgebraicGeometry.isColimit_finiteTypeQuasicoherentSubobjectCocone F).hom_ext fun G => by
     change G.obj.arrow ≫ 𝟙 F = G.obj.arrow ≫ 0
     rw [h G, zero_comp, zero_comp]
 
 /-- **[Stacks, Tag 0BQR] at a module, on projective space over an affine base, in the twist
 vocabulary.** A nonzero quasi-coherent module `F` on `ℙⁿ_S`, `S` affine, receives a nonzero
 morphism from some twist `𝒪(-m)`, `m ≥ 0`. -/
-theorem exists_twistOver_hom_ne_zero [IsAffine S] (F : (projectiveSpaceOver n S).Modules)
+theorem exists_twistOver_hom_ne_zero [IsAffine S] (F : (AlgebraicGeometry.projectiveSpaceOver n S).Modules)
     [F.IsQuasicoherent] (hF : ¬ IsZero F) :
     ∃ (m : ℕ) (φ : twistOver n S (-(m : ℤ)) ⟶ F), φ ≠ 0 := by
   obtain ⟨G, hG⟩ := exists_finiteType_subobject_arrow_ne_zero F hF
-  let : (G.obj : (projectiveSpaceOver n S).Modules).IsQuasicoherent := G.property.1
+  let : (G.obj : (AlgebraicGeometry.projectiveSpaceOver n S).Modules).IsQuasicoherent := G.property.1
   obtain ⟨r, d, b, hb, p, hp, hd⟩ :=
     Stacks.ProjectiveSpace.exists_epi_biproduct_tensorPowModule n S 0 G.obj
       G.property.1 G.property.2
@@ -149,15 +149,15 @@ section Koszul
 open Stacks.AlgebraicGeometry.ExampleGenerator Stacks.TriangulatedGenerators
 
 /-- The projection of `ℙⁿ_S` to the integral model `ℙⁿ_ℤ`. -/
-abbrev toIntegral : projectiveSpaceOver n S ⟶ projectiveSpaceAtUniverse.{u} n :=
-  projectiveSpaceOver.toIntegralAtUniverse n S
+abbrev toIntegral : AlgebraicGeometry.projectiveSpaceOver n S ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
+  AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S
 
 /-- `L g^*` of the twist `𝒪(d)` of the integral model, placed in degree zero, is the twist
 `𝒪(d)` of `ℙⁿ_S` placed in degree zero: the twists of the integral model are invertible, hence
 flat, and a flat module in a single degree is K-flat. -/
 def derivedPullbackTwistIso (d : ℤ) :
     (Stacks.Duality.derivedPullback (toIntegral n S)).obj (twist (ULift.{u} ℤ) n d) ≅
-      (DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (twistOver n S d) :=
   Stacks.AlgebraicGeometry.DerivedAffinePushforward.derivedPullbackSingleIsoOfFlat _ _
     (Stacks.Chow.isFlat_of_isInvertible (h :=
@@ -167,8 +167,8 @@ def derivedPullbackTwistIso (d : ℤ) :
 /-- Morphisms from the twist `𝒪(d)` of `ℙⁿ_S` into a shift of `K` are morphisms from the twist
 `𝒪(d)` of the integral model into the same shift of `R g_* K`, by the adjunction `L g^* ⊣ R g_*`
 and the compatibility of `R g_*` with the shift. -/
-def twistHomEquiv (K : DerivedCategory (projectiveSpaceOver n S).Modules) (d q : ℤ) :
-    ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj (twistOver n S d) ⟶
+def twistHomEquiv (K : DerivedCategory (AlgebraicGeometry.projectiveSpaceOver n S).Modules) (d q : ℤ) :
+    ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj (twistOver n S d) ⟶
         (shiftFunctor _ q).obj K) ≃
       (twist (ULift.{u} ℤ) n d ⟶ (shiftFunctor _ q).obj
         ((Stacks.Duality.derivedPushforward (toIntegral n S)).obj K)) :=
@@ -184,12 +184,12 @@ The twists of `ℙⁿ_S` are pulled back from the integral model, so by the adju
 `L g^* ⊣ R g_*` along `g : ℙⁿ_S ⟶ ℙⁿ_ℤ` the statement is the one for `R g_* K` on the integral
 model, which is the generation step `Stacks.AlgebraicGeometry.ExampleGenerator.twist_neg_mem_gen`
 together with [Stacks, Tag 09SK]. -/
-theorem subsingleton_twistOver_shift_hom (K : DerivedCategory (projectiveSpaceOver n S).Modules)
+theorem subsingleton_twistOver_shift_hom (K : DerivedCategory (AlgebraicGeometry.projectiveSpaceOver n S).Modules)
     (h : ∀ i : ℕ, i ≤ n → ∀ q : ℤ, Subsingleton ((shiftFunctor _ q).obj
-      ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (twistOver n S (-(i : ℤ)))) ⟶ K)) (m : ℕ) (q : ℤ) :
     Subsingleton ((shiftFunctor _ q).obj
-      ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (twistOver n S (-(m : ℤ)))) ⟶ K) := by
   let RK : DerivedCategory (Mods (ULift.{u} ℤ) n) :=
     (Stacks.Duality.derivedPushforward (toIntegral n S)).obj K
@@ -226,10 +226,10 @@ If `K ≠ 0`, let `q` be the least degree with `H^q(K) ≠ 0`. Then `K` lives in
 morphisms `𝒪(-m)[-q] ⟶ K` are the morphisms `𝒪(-m) ⟶ H^q(K)`, and
 `exists_twistOver_hom_ne_zero` produces a nonzero one. -/
 theorem isZero_of_subsingleton_twistOver_shift_hom
-    (K : DerivedCategory (projectiveSpaceOver n S).Modules) (q₀ : ℤ) (hK : K.IsGE q₀)
+    (K : DerivedCategory (AlgebraicGeometry.projectiveSpaceOver n S).Modules) (q₀ : ℤ) (hK : K.IsGE q₀)
     (hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor _ j).obj K).IsQuasicoherent)
     (h : ∀ (m : ℕ) (q : ℤ), Subsingleton ((shiftFunctor _ q).obj
-      ((DerivedCategory.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (twistOver n S (-(m : ℤ)))) ⟶ K)) :
     IsZero K := by
   by_contra hK0
@@ -246,7 +246,7 @@ theorem isZero_of_subsingleton_twistOver_shift_hom
   let := hqc j
   obtain ⟨m, φ, hφ⟩ := exists_twistOver_hom_ne_zero n S _ hj
   obtain ⟨u, hu⟩ := (DerivedCategory.bijective_homologyFromSingle_of_isGE _ K j).2 φ
-  let e := ((DerivedCategory.singleFunctors (projectiveSpaceOver n S).Modules).shiftIso
+  let e := ((DerivedCategory.singleFunctors (AlgebraicGeometry.projectiveSpaceOver n S).Modules).shiftIso
     (-j) j 0 (by omega)).app (twistOver n S (-(m : ℤ)))
   have hu0 : u = 0 := by
     simpa using congrArg (e.inv ≫ ·) ((h m (-j)).elim (e.hom ≫ u) 0)

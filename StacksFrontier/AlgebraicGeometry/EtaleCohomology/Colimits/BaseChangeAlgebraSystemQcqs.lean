@@ -220,7 +220,7 @@ variable (s : D ⟶ (Functor.const Iᵒᵖ).obj T) {X : Scheme.{u}} (g : X ⟶ T
 /-- **The levels `Y_i = D_i ×_T X`** of the base change of the inverse system `D` over `T` along
 `g : X ⟶ T`, with transitions the base changes of the transitions of `D`. -/
 abbrev levels : Iᵒᵖ ⥤ Scheme.{u} where
-  obj i := pullback (baseLeg s i) g
+  obj i := Limits.pullback (baseLeg s i) g
   map {i j} a := pullback.map (baseLeg s i) g (baseLeg s j) g (D.map a) (𝟙 X) (𝟙 T)
     (by rw [Category.comp_id, map_baseLeg]) (by simp)
   map_id i := by
@@ -276,7 +276,7 @@ variable {L : Scheme.{u}} (c : (Functor.const Iᵒᵖ).obj L ⟶ D) (sL : L ⟶ 
 /-- **The cone of base changes**: the vertex `Y = L ×_T X`, with the base changes of the
 projections of the cone `c` as legs. -/
 abbrev levelCone : Cone (levels s g) where
-  pt := pullback sL g
+  pt := Limits.pullback sL g
   π :=
     { app i := pullback.map sL g (baseLeg s i) g (coneLeg c i) (𝟙 X) (𝟙 T)
         (by rw [Category.comp_id, hsL i]) (by simp)
@@ -362,7 +362,7 @@ theorem etaleCohomologyBaseChangeColimit : EtaleCohomologyBaseChangeColimit.{u +
   let ι := fun i : Iᵒᵖ =>
     ((etaleAbelianInverseImageCompIso'.{u, u + 1} (conePi (levelCone s g c sL hsL') i) (q i)
       (pullback.snd sL g) (hπq i)).app F).inv
-  have hcompat : IsCompatibleFamily (c := levelCone s g c sL hsL')
+  have hcompat : SmallEtaleLimitCohomology.IsCompatibleFamily (c := levelCone s g c sL hsL')
       (inverseImageEtaleSystem q hq F)
       ((etaleAbelianInverseImage.{u, u + 1} (pullback.snd sL g)).obj F) ι := by
     intro i j a
@@ -379,8 +379,8 @@ theorem etaleCohomologyBaseChangeColimit : EtaleCohomologyBaseChangeColimit.{u +
   let E := presentedSystemOfIsColimitPresentation (c := levelCone s g c sL hsL')
     (inverseImageEtaleSystem q hq F)
     ((etaleAbelianInverseImage.{u, u + 1} (pullback.snd sL g)).obj F) ι hpres
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small
-    (Set.range (levels s g).obj ∪ {pullback sL g} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small
+    (Set.range (levels s g).obj ∪ {Limits.pullback sL g} : Set Scheme.{u})
   have H := isCohomologyColimit_of_isLimit.{u, u} (levels s g) (levelCone s g c sL hsL') B
     (fun i => hB _ (Or.inl ⟨i, rfl⟩)) (hB _ (Or.inr rfl))
     (isLimitLevelCone s g c sL hsL' hc) p E
@@ -460,7 +460,7 @@ theorem etaleCohomology_specBaseChange_colimit (A : CommRingCat.{u}) (I : Type u
             (pullback.map (Spec.map (B.obj j).hom) g (Spec.map (B.obj i).hom) g
               (Spec.map (B.map a).right) (𝟙 X) (𝟙 (Spec A))
               (by rw [Category.comp_id, ← Spec.map_comp, Under.w]) (by simp)) _ p ξ = 0) := by
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   let D : Iᵒᵖ ⥤ Scheme.{u} := (B ⋙ Under.forget A).op ⋙ Scheme.Spec
   have : ∀ i, IsAffine (D.obj i) := fun i => inferInstanceAs (IsAffine (Spec _))
   let s : D ⟶ (Functor.const Iᵒᵖ).obj (Spec A) :=

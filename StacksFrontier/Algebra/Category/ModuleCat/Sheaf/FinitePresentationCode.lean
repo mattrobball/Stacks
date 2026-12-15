@@ -30,9 +30,10 @@ isomorphic.
   endomorphisms of the lifted structure sheaf.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Cardinal
 
 universe t u v w
 
@@ -56,6 +57,7 @@ theorem Cardinal.mk_fin_fin_le {E : Type t} {c : Cardinal.{t}} (hc : ℵ₀ ≤ 
   exact h₀ k _ (h₀ n E hE)
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
@@ -64,8 +66,8 @@ variable (R) in
 of the universe-lifted structure sheaf. -/
 abbrev PresentationCode :=
   Σ n k : ℕ, Fin k → Fin n →
-    (uliftForPresentation.{u, v, w, w, max u v w} (unit R) ⟶
-      uliftForPresentation.{u, v, w, w, max u v w} (unit R))
+    (uliftForPresentation.{u, v, w, w, max u v w} (_root_.SheafOfModules.unit R) ⟶
+      uliftForPresentation.{u, v, w, w, max u v w} (_root_.SheafOfModules.unit R))
 
 /-- **The data of a finite global presentation** of a sheaf of modules: a cokernel of a morphism
 between two finite coproducts of copies of the structure sheaf, everything raised to the
@@ -80,9 +82,9 @@ structure FinitePresentationData (M : SheafOfModules.{w} R) where
   /-- The coproduct of the relations. -/
   Q : SheafOfModules.{max u v w} R
   /-- The inclusions of the generators. -/
-  ι : Fin n → (uliftForPresentation.{u, v, w, w, max u v w} (unit R) ⟶ P)
+  ι : Fin n → (uliftForPresentation.{u, v, w, w, max u v w} (_root_.SheafOfModules.unit R) ⟶ P)
   /-- The inclusions of the relations. -/
-  κ : Fin k → (uliftForPresentation.{u, v, w, w, max u v w} (unit R) ⟶ Q)
+  κ : Fin k → (uliftForPresentation.{u, v, w, w, max u v w} (_root_.SheafOfModules.unit R) ⟶ Q)
   /-- `P` is the coproduct. -/
   hP : IsColimit (Cofan.mk P ι)
   /-- `Q` is the coproduct. -/
@@ -98,7 +100,7 @@ structure FinitePresentationData (M : SheafOfModules.{w} R) where
 
 /-- A sheaf of modules with a finite global presentation admits finite presentation data. -/
 theorem nonempty_finitePresentationData {M : SheafOfModules.{w} R}
-    (h : M.HasFiniteGlobalPresentation) : Nonempty (FinitePresentationData M) := by
+    (h : (HasFiniteGlobalPresentation M)) : Nonempty (FinitePresentationData M) := by
   obtain ⟨n, k, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hc⟩⟩ := h
   exact ⟨⟨n, k, P, Q, ι, κ, hP, hQ, a, b, hab, hc⟩⟩
 
@@ -108,7 +110,7 @@ variable {M M' : SheafOfModules.{w} R}
 
 /-- The code of a finite global presentation: its sizes and the matrix of its relations. -/
 def code (d : FinitePresentationData M) : PresentationCode R :=
-  ⟨d.n, d.k, cofanMatrix d.hP d.κ d.a⟩
+  ⟨d.n, d.k, CategoryTheory.Limits.cofanMatrix d.hP d.κ d.a⟩
 
 /-- **Two sheaves of modules with finite global presentations of the same code are
 isomorphic.** -/
@@ -123,7 +125,7 @@ theorem nonempty_iso_of_code_eq (d : FinitePresentationData M) (d' : FinitePrese
   obtain ⟨rfl, h''⟩ := h'
   let e : (Stacks.SheafOfModules.moduleULift.{max u v w, w} R).obj M ≅
       (Stacks.SheafOfModules.moduleULift.{max u v w, w} R).obj M' :=
-    isoOfCofanMatrixEq hP hQ hP' hQ' hc hc' (eq_of_heq h'')
+    CategoryTheory.Limits.isoOfCofanMatrixEq hP hQ hP' hQ' hc hc' (eq_of_heq h'')
   exact ⟨(Stacks.SheafOfModules.moduleULiftFullyFaithful.{max u v w, w} R).preimageIso e⟩
 
 /-- **A morphism out of a sheaf of modules with a finite global presentation is determined by
@@ -145,13 +147,14 @@ end FinitePresentationData
 sheaf. -/
 theorem mk_presentationCode_le :
     #(PresentationCode R) ≤ max ℵ₀
-      #(uliftForPresentation.{u, v, w, w, max u v w} (unit R) ⟶
-        uliftForPresentation.{u, v, w, w, max u v w} (unit R)) := by
-  have hc : ℵ₀ ≤ max ℵ₀ #(uliftForPresentation.{u, v, w, w, max u v w} (unit R) ⟶
-      uliftForPresentation.{u, v, w, w, max u v w} (unit R)) := le_max_left _ _
-  exact mk_sigma_nat_le hc fun n => mk_sigma_nat_le hc fun k =>
-    mk_fin_fin_le hc (le_max_right _ _) k n
+      #(uliftForPresentation.{u, v, w, w, max u v w} (_root_.SheafOfModules.unit R) ⟶
+        uliftForPresentation.{u, v, w, w, max u v w} (_root_.SheafOfModules.unit R)) := by
+  have hc : ℵ₀ ≤ max ℵ₀ #(uliftForPresentation.{u, v, w, w, max u v w} (_root_.SheafOfModules.unit R) ⟶
+      uliftForPresentation.{u, v, w, w, max u v w} (_root_.SheafOfModules.unit R)) := le_max_left _ _
+  exact Stacks.Cardinal.mk_sigma_nat_le hc fun n => Stacks.Cardinal.mk_sigma_nat_le hc fun k =>
+    Stacks.Cardinal.mk_fin_fin_le hc (le_max_right _ _) k n
 
 end SheafOfModules
 
 end
+end Stacks

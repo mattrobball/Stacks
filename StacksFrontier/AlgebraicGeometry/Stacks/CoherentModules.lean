@@ -81,9 +81,10 @@ comparison would be fed into.
 * [Stacks Project, Tag 0GR8](https://stacks.math.columbia.edu/tag/0GR8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u m t
 
@@ -98,7 +99,7 @@ and of finite presentation, condition (2). -/
 def IsCoherent (𝒳 : AlgebraicStacks.{u, t} B S hS)
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)) : Prop :=
-  IsQuasicoherentFiniteTypeModule B S hS 𝒳 M ∧ M.IsFinitePresentationOnSite
+  IsQuasicoherentFiniteTypeModule B S hS 𝒳 M ∧ (SheafOfModules.IsFinitePresentationOnSite M)
 
 variable {B S hS}
 
@@ -113,7 +114,7 @@ theorem IsCoherent.isQuasicoherentFiniteTypeModule {𝒳 : AlgebraicStacks.{u, t
 theorem IsCoherent.isFinitePresentationOnSite {𝒳 : AlgebraicStacks.{u, t} B S hS}
     {M : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)} (hM : IsCoherent B S hS 𝒳 M) :
-    M.IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite M) :=
   hM.2
 
 variable (B S hS)
@@ -166,7 +167,7 @@ theorem isCoherent_of_isFiniteLocallyFreeOnSite (𝒳 : AlgebraicStacks.{u, t} B
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))
-    (hM : M.IsFiniteLocallyFreeOnSite) :
+    (hM : (SheafOfModules.IsFiniteLocallyFreeOnSite M)) :
     IsCoherent B S hS 𝒳 M :=
   (isCoherent_iff_isCoherentModule B S hS 𝒳 h𝒳 M).mpr
     (isCoherentModule_of_isFiniteLocallyFreeOnSite B S hS 𝒳 h𝒳 M hM)
@@ -203,3 +204,4 @@ theorem isCoherent_modulePullback (𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS) (f
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

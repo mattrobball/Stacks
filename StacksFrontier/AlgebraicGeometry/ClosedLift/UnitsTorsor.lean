@@ -95,9 +95,9 @@ theorem isInvertible_torsorAssociatedSheafOfModules
     {X : _root_.AlgebraicGeometry.RingedSpace.{u, u}}
     {F : Stacks.Cohomology.SheafTorsor.Torsor X (unitsSheaf X)}
     (D : TorsorCoverData X F) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
+    SheafOfModules.IsInvertible X.sheaf.obj
       (structureSheaf X.sheaf).property (torsorAssociatedSheafOfModules D) := by
-  have rankOne : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
+  have rankOne : SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := Stacks.SheafOfModules.TensorSheafification.structureSheaf X.sheaf.obj (structureSheaf
         X.sheaf).property)
       (torsorAssociatedSheafOfModules D) 1 :=
@@ -121,10 +121,10 @@ does not see through `AlgebraicGeometry.Scheme.ringCatSheaf`. -/
 @[ega "IV 21.13.13" "special case", sga "4½ Cycle 1.1.6"]
 def generatorTorsorOfIsInvertible (X : Scheme.{u})
     (L : SheafOfModules.{u} X.ringCatSheaf)
-    (hL : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
+    (hL : SheafOfModules.IsInvertible X.presheaf
         X.ringCatSheaf.property L) :
     GeneratorTorsor X.toRingedSpace L := by
-  have rankOne : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
+  have rankOne : SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := X.ringCatSheaf) L 1 :=
     @Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X L hL
   exact generatorTorsor X.toRingedSpace L

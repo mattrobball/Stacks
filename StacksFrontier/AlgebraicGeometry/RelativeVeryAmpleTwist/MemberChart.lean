@@ -42,7 +42,7 @@ map, whence the chart of `ψ` at `φ(s)` is an immersion.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite Graded
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
@@ -109,7 +109,7 @@ def secVal (b : Γ(L, f ⁻¹ᵁ W)) :
 private theorem componentEquiv_genSection (b : Γ(L, f ⁻¹ᵁ W)) :
     (symAlgebra ((Scheme.Modules.pushforward f).obj L)).componentEquiv W 1
         ⟨genSection _ W (ofSec f L W b), genSection_mem _ W (ofSec f L W b)⟩ =
-      Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S
+      Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S
         ((Scheme.Modules.pushforward f).obj L)) W (ofSec f L W b) := by
   rw [SheafGradedAlgebra.componentEquiv_apply]
   exact DirectSum.of_eq_same _ _
@@ -387,7 +387,7 @@ theorem genSection_smul (r : Γ(V.toScheme, W')) (e : Γ(E, W')) :
     genSection E W' (r • e) = genSection E W' e * (symAlgebra E).strHom W' r := by
   rw [mul_comm]
   exact (congrArg (DirectSum.of _ 1)
-    (((Scheme.Modules.symmetricAlgebraGen V.toScheme E).val.app (op W')).hom.map_smul r e)).trans
+    (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen V.toScheme E).val.app (op W')).hom.map_smul r e)).trans
       (SheafGradedAlgebra.strHom_mul_of _ _ r _).symm
 
 omit [QuasiCompact f] [QuasiSeparated f] in

@@ -19,11 +19,13 @@ quasi-coherent, it is cartesian on affines as well, and the sheafification map
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u w
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {A Sx Sy M N O : Type*} [CommRing A] [CommRing Sx] [CommRing Sy] [Algebra A Sx]
   [Algebra A Sy] [Algebra Sx Sy] [IsScalarTower A Sx Sy] [AddCommGroup M] [Module A M]
@@ -49,11 +51,12 @@ theorem bijective_liftBaseChange_of_isBaseChange_comp {ix : M →ₗ[A] N} (hx :
 end LinearMap
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
 
 /-- **`T ↦ 𝒪(T) ⊗_A M` is cartesian**: its restriction maps are base changes. -/
 theorem isCartesianOnAffines_tildePresheaf (M : ModuleCat.{u} (schemeGlobalRing U)) :
@@ -143,3 +146,4 @@ theorem bijective_tildeUnit_app (M : ModuleCat.{u} (schemeGlobalRing U))
       (isQuasicoherentOnSite_tilde.{u, w} M)) hx
 
 end AlgebraicGeometry.Stack
+end Stacks

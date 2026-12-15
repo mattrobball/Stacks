@@ -82,25 +82,27 @@ structure morphism, `AlgebraicGeometry.restrictScalarsOverBase`, through which
 * [Stacks Project, Tag 02OQ](https://stacks.math.columbia.edu/tag/02OQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The restriction of an invertible module to the zero scheme of a global section**, pushed
 forward to the ambient scheme: for `s` a global section of `ℒ` with zero scheme `i : D ⟶ X`
 ([Stacks, Tag 02OQ]), this is `i_* i^* ℒ`, written `i_* (ℒ|_D)` in the source. It is the third
 term of the exact sequence of [Stacks, Tag 0C6K]. -/
-public noncomputable abbrev restrictZeroScheme (X : Scheme.{u}) (L : X.Modules)
+public noncomputable abbrev restrictZeroScheme (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections) :
     X.Modules :=
-  (Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-    ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)
+  (AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)
 
 /-- **The genus-zero hypothesis in the cohomology the degree is computed from.** The genus is
 `dim_k H¹(X, 𝒪_X)` for the pushforward presentation of cohomology; this transports the dimension
@@ -118,14 +120,14 @@ module `ℒ` have a regular global section whose zero scheme carries a coherent 
 with zero-dimensional support. Then `H¹(X, ℒ) = 0`. The form of
 [Stacks, Tag 0C6T] (1) with only the hypotheses of the source is
 `AlgebraicGeometry.isZero_cohomologyOverField_one_of_genus_zero_of_degree_pos`. -/
-public theorem isZero_cohomologyOverField_one_of_genus_eq_zero [IsProper f] (L : X.Modules)
+public theorem isZero_cohomologyOverField_one_of_genus_eq_zero [AlgebraicGeometry.IsProper f] (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (hgenus : genus f = 0)
     (h02O6 :
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1))
     (hdivisor : ∃ s : L.sections, Mono (L.unitHomEquiv.symm s) ∧
-      (restrictZeroScheme X L s).IsCoherent ∧
-      topologicalKrullDim (_root_.SheafOfModules.supp (restrictZeroScheme X L s)) ≤ 0) :
+      (Root.SheafOfModules.IsCoherent (restrictZeroScheme X L s)) ∧
+      topologicalKrullDim (SheafOfModules.supp (restrictZeroScheme X L s)) ≤ 0) :
     IsZero (cohomologyOverField k f L 1) := by
   obtain ⟨s, hs, hcoh, hsupp⟩ := hdivisor
   have hunit : IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) :=
@@ -143,15 +145,15 @@ the vanishing of the cohomology of `ℒ` and `𝒪_X` in degrees at least two an
 `dim_k H⁰(X, 𝒪_X) = 1`, the degree `(h⁰(ℒ) - h¹(ℒ)) - (h⁰(𝒪_X) - h¹(𝒪_X))` of `ℒ` is
 `dim_k H⁰(X, ℒ) - 1`. The form of [Stacks, Tag 0C6T] (1) with only the hypotheses of the source is
 `AlgebraicGeometry.finrank_cohomologyOverField_zero_eq_degree_add_one_of_genus_zero`. -/
-public theorem finrank_cohomologyOverField_zero_eq_invertibleCurveDegree_add_one [IsProper f]
+public theorem finrank_cohomologyOverField_zero_eq_invertibleCurveDegree_add_one [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (hgenus : genus f = 0)
     (h02O6 :
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1))
     (hdivisor : ∃ s : L.sections, Mono (L.unitHomEquiv.symm s) ∧
-      (restrictZeroScheme X L s).IsCoherent ∧
-      topologicalKrullDim (_root_.SheafOfModules.supp (restrictZeroScheme X L s)) ≤ 0)
+      (Root.SheafOfModules.IsCoherent (restrictZeroScheme X L s)) ∧
+      topologicalKrullDim (SheafOfModules.supp (restrictZeroScheme X L s)) ≤ 0)
     (hvanL : ∀ m, 2 ≤ m → IsZero (cohomologyOverField k f L m))
     (hvanO : ∀ m, 2 ≤ m →
       IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) m))
@@ -173,18 +175,18 @@ multiplication by the image of `k` in `Γ(X, 𝒪_X)` under the structure morphi
 type of `(restrictScalarsOverBase k f).obj Γ(ℱ, ⊤)` is `Γ(ℱ, ⊤)` itself. -/
 public theorem smul_globalSections_eq (F : X.Modules) (c : k)
     (σ : (restrictScalarsOverBase k f).obj
-      ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj F)) :
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj F)) :
     (show Γ(F, ⊤) from c • σ) =
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom c) • (show Γ(F, ⊤) from σ) := by
-  have h : f.appLE ⊤ ⊤ (by simp) = f.appTop := Scheme.Hom.appLE_eq_app f
-  change (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c) •
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom c) • (show Γ(F, ⊤) from σ) := by
+  have h : f.appLE ⊤ ⊤ (by simp) = f.appTop := AlgebraicGeometry.Scheme.Hom.appLE_eq_app f
+  change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c) •
     (show Γ(F, ⊤) from σ) = _
   rw [h]
 
 /-- **A positive-degree invertible module on a genus-zero proper curve has a nonzero global
 section.** -/
-public theorem exists_eval_top_ne_zero_of_invertibleCurveDegree_pos [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+public theorem exists_eval_top_ne_zero_of_invertibleCurveDegree_pos [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hgenus : genus f = 0) (hpos : 0 < invertibleCurveDegree k f hdim L) :
     ∃ s : L.sections, s.eval (op ⊤) ≠ 0 := by
@@ -208,8 +210,8 @@ public theorem exists_eval_top_ne_zero_of_invertibleCurveDegree_pos [IsProper f]
 curve over a field `k` with `H⁰(X, 𝒪_X) = k` and genus zero, and let `ℒ` be an invertible
 `𝒪_X`-module of positive degree. Then `H¹(X, ℒ) = 0`. -/
 @[stacks 0C6T "part (1), the clause `dim_k H¹(X, ℒ) = 0`"]
-public theorem isZero_cohomologyOverField_one_of_genus_zero_of_degree_pos [IsProper f]
-    [IsIntegral X] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+public theorem isZero_cohomologyOverField_one_of_genus_zero_of_degree_pos [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsIntegral X] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X ≤ 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hgenus : genus f = 0) (hpos : 0 < invertibleCurveDegree k f hdim L) :
@@ -219,20 +221,20 @@ public theorem isZero_cohomologyOverField_one_of_genus_zero_of_degree_pos [IsPro
   have hreg : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s :=
     isRegularSection_of_eval_top_ne_zero L s hs
   set D := zeroScheme X L (s.eval (op ⊤))
-  have hfin : IsFinite (D.subschemeι ≫ f) :=
+  have hfin : AlgebraicGeometry.IsFinite (D.subschemeι ≫ f) :=
     isFinite_zeroScheme_of_eval_top_ne_zero k f hdim L s hs
-  have hnoeth : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hnoethZ : IsLocallyNoetherian D.subscheme :=
+  have hnoeth : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hnoethZ : AlgebraicGeometry.IsLocallyNoetherian D.subscheme :=
     isLocallyNoetherian_of_isFinite (D.subschemeι ≫ f)
   have hLstacks : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hL
-  have hLcoh : SheafOfModules.IsCoherent L :=
+  have hLcoh : Root.SheafOfModules.IsCoherent L :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X L
-  have hpull : SheafOfModules.IsCoherent ((Scheme.Modules.pullback D.subschemeι).obj L) :=
+  have hpull : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj L) :=
     isCoherent_pullback D.subschemeι L
-  have hqc : ((Scheme.Modules.pullback D.subschemeι).obj L).IsQuasicoherent :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj L).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
-  have hD : IsAffine D.subscheme := isAffine_of_isAffineHom (D.subschemeι ≫ f)
+  have hD : AlgebraicGeometry.IsAffine D.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom (D.subschemeι ≫ f)
   have hrestrict : IsZero (cohomologyOverField k f (restrictZeroScheme X L s) 1) :=
     (isZero_cohomologyOverField_pos_of_isAffine k (D.subschemeι ≫ f) _ 1 Nat.one_pos).of_iso
       (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k D.subschemeι f _ 1).symm
@@ -245,7 +247,7 @@ proper curve over a field with `H⁰(X, 𝒪_X) = k` and genus zero, an invertib
 degree `d` is positive has `dim_k H⁰(X, ℒ) = d + 1`. -/
 @[stacks 0C6T "part (1), the clause `dim_k H⁰(X, ℒ) = d + 1`"]
 public theorem finrank_cohomologyOverField_zero_eq_degree_add_one_of_genus_zero
-    [IsProper f] [IsIntegral X] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hgenus : genus f = 0) (hpos : 0 < invertibleCurveDegree k f hdim L) :
@@ -265,13 +267,13 @@ hypotheses of `AlgebraicGeometry.finrank_cohomologyOverField_zero_eq_degree_add_
 the `k`-vector space `Γ(ℒ, ⊤)`, with `k` acting through the structure morphism, has dimension
 `d + 1`. It is identified with `H⁰(X, ℒ)` by `AlgebraicGeometry.cohomologyOverFieldZeroLinearIso`.
 -/
-public theorem finrank_globalSections_eq_invertibleCurveDegree_add_one [IsProper f]
-    [IsIntegral X] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+public theorem finrank_globalSections_eq_invertibleCurveDegree_add_one [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsIntegral X] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hgenus : genus f = 0) (hpos : 0 < invertibleCurveDegree k f hdim L) :
     (Module.finrank k ((restrictScalarsOverBase k f).obj
-      ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L)) : ℤ) =
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj L)) : ℤ) =
       invertibleCurveDegree k f hdim L + 1 := by
   rw [← (cohomologyOverFieldZeroLinearIso k f L).toLinearEquiv.finrank_eq]
   exact finrank_cohomologyOverField_zero_eq_degree_add_one_of_genus_zero k f hdim L hgenus hpos
@@ -279,3 +281,4 @@ public theorem finrank_globalSections_eq_invertibleCurveDegree_add_one [IsProper
 end AlgebraicGeometry
 
 end
+end Stacks

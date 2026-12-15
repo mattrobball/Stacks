@@ -64,7 +64,7 @@ theorem eq_leftAdjointCompIso_hom_app {C₀ C₁ C₂ : Type*} [Category C₀] [
   simp [Adjunction.comp_unit_app]
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  {D : Iᵒᵖ ⥤ Scheme.{u}} {c : Cone D} {B : BigEtaleSite.{u}}
+  {D : Iᵒᵖ ⥤ Scheme.{u}} {c : Cone D} {B : AlgebraicGeometry.BigEtaleSite.{u}}
   {hD : ∀ i, B.Contains (D.obj i)} {hX : B.Contains c.pt} {hc : IsLimit c}
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)] [OrderBot I]
 
@@ -520,10 +520,10 @@ private theorem exists_le_restriction_eq_and_eq_zero {I : Type u} [Preorder I]
   let c' : Cone D' := c.whisker incl.op
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv incl.op c).symm hc
   let S₀ : Set Scheme.{u} := insert c.pt (Set.range D'.obj)
-  let B := BigEtaleSite.ofSet S₀
+  let B := AlgebraicGeometry.BigEtaleSite.ofSet S₀
   have hD : ∀ i, B.Contains (D'.obj i) := fun i =>
-    BigEtaleSite.contains_ofSet S₀ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)
-  have hX : B.Contains c'.pt := BigEtaleSite.contains_ofSet S₀ (Set.mem_insert _ _)
+    AlgebraicGeometry.BigEtaleSite.contains_ofSet S₀ (Set.mem_insert_of_mem _ ⟨i, rfl⟩)
+  have hX : B.Contains c'.pt := AlgebraicGeometry.BigEtaleSite.contains_ofSet S₀ (Set.mem_insert _ _)
   refine ⟨fun q ξ hξ => ?_, fun q x => ?_⟩
   · obtain ⟨j, hj⟩ := exists_toBottom_restriction_eq_zero (D := D') (c := c') (B := B) (hD := hD)
       (hX := hX) (hc := hc') G q ξ hξ

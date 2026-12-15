@@ -102,7 +102,7 @@ of finite type over the base. The Gysin map `f^! = i^! ∘ g^* ∈ A^*(X ⟶ Y)^
 factorization. -/
 @[stacks 0FF2]
 theorem SmoothFactorization.gysinMap_eq (F F' : SmoothFactorization f)
-    (hlci : IsLocalCompleteIntersectionMorphism f) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     F.gysinMap C sX sY hf hlci = F'.gysinMap C sX sY hf hlci :=
   SmoothFactorization.gysinMap_eq_of_regularImmersionCompositionCase C sX sY hf
     (regularImmersionCompositionCase C) F F' hlci
@@ -110,7 +110,7 @@ theorem SmoothFactorization.gysinMap_eq (F F' : SmoothFactorization f)
 /-- The Gysin map of any factorization of a local complete intersection morphism is the Gysin map
 `Stacks.Chow.lciGysinMap` of Stacks 0FF3, by Stacks 0FF2. -/
 theorem SmoothFactorization.gysinMap_eq_lciGysinMap (F : SmoothFactorization f)
-    (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) :
     F.gysinMap C sX sY hf hlci = lciGysinMap C sX sY hf hlci h :=
   SmoothFactorization.gysinMap_eq_lciGysinMap_of_regularImmersionCompositionCase C sX sY hf
     (regularImmersionCompositionCase C) F hlci h
@@ -132,15 +132,15 @@ for `g` (Stacks 0FF3). Then the Gysin map exists for `f`, and
 
 (`g ∘ f` is a local complete intersection morphism by Stacks 069J.) -/
 @[stacks 0FF5]
-theorem lciGysinMap_comp (hlf : IsLocalCompleteIntersectionMorphism f)
-    (hlg : IsLocalCompleteIntersectionMorphism g) (hgf : GysinMapExists (f ≫ g))
+theorem lciGysinMap_comp (hlf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
+    (hlg : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism g) (hgf : GysinMapExists (f ≫ g))
     (hG : GysinMapExists g) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     ∃ hF : GysinMapExists f,
       lciGysinMap C sX sZ (comp_comp_structureMorphism_eq hf hg)
-          (isLocalCompleteIntersectionMorphism_comp f g hlf hlg) hgf =
+          (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp f g hlf hlg) hgf =
         completedBivariantCompositeOfInvertible C sX sY sZ f g hf hg
           (lciGysinMap C sX sY hf hlf hF) (lciGysinMap C sY sZ hg hlg hG) :=
   lciGysinMap_comp_of_regularImmersionCompositionCase C sX sY sZ hf hg

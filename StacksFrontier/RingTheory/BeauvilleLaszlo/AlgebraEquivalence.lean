@@ -31,11 +31,12 @@ The glued algebra is the ring-theoretic fibre product `A' ×_{A'_f} A₁`.
 * [Stacks Project, Tag 0F9Q](https://stacks.math.columbia.edu/tag/0F9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace BeauvilleLaszlo
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -139,3 +140,4 @@ theorem exists_glued_algebra
 end BeauvilleLaszlo
 
 end
+end Stacks

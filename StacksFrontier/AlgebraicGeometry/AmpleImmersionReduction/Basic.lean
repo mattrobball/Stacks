@@ -179,11 +179,11 @@ The identification `j ^* 𝒪(1) = L ^⊗ N`, which step 3 of the source also as
 this statement; it is `Stacks.AmpleImmersionReduction.TwistPullback`. -/
 theorem exists_generating_hom_of_isAmple (hL : IsAmple X L) {S : Scheme.{u}} (f : X ⟶ S) :
     ∃ (N : ℕ) (n : ℕ) (s : Fin (n + 1) → Γ(tensorPowModule X L (N : ℤ), ⊤))
-      (p : X ⟶ projectiveSpaceOver n S),
+      (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
       1 ≤ N ∧ GeneratesStalks s ∧ (∀ i, IsAffineOpen (nvCover s i)) ∧
         p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
-        ∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
+        ∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
           toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i) := by
   obtain ⟨N, n, s, hN, hgen, haff⟩ := exists_generating_family_of_isAmple L hL
   obtain ⟨p, hpf, hchart⟩ :=
@@ -213,7 +213,7 @@ theorem locallyOfFiniteType_of_hasImmersionTwistOver (h : HasImmersionTwistOver 
     LocallyOfFiniteType f := by
   obtain ⟨n, i, hi, hif, -⟩ := h
   have : IsImmersion i := hi
-  have := locallyOfFiniteType_terminal_from_projectiveSpaceAtUniverse.{u} n
+  have := AlgebraicGeometry.locallyOfFiniteType_terminal_from_projectiveSpaceAtUniverse.{u} n
   rw [← hif]
   exact MorphismProperty.comp_mem @LocallyOfFiniteType _ _ inferInstance inferInstance
 
@@ -237,10 +237,10 @@ assert: that statement gives the morphism, pinned on every chart, and says nothi
 No ampleness, no finite type hypothesis, no immersion and no tensor power occurs in it. -/
 def TwistPullback : Prop :=
   ∀ (M : X.Modules) [Stacks.Ample.IsInvertibleModule X M] (n : ℕ) (s : Fin (n + 1) → Γ(M, ⊤)),
-    GeneratesStalks s → ∀ p : X ⟶ projectiveSpaceOver n S,
+    GeneratesStalks s → ∀ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
       p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f →
-        (∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f →
+        (∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
           toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) →
         Nonempty (M ≅ (Scheme.Modules.pullback p).obj (projectiveSpaceTwistingSheaf n S))
 
@@ -266,10 +266,10 @@ def ChartImmersion : Prop :=
   Stacks.Ample.IsAmple X L → LocallyOfFiniteType f →
     ∃ (N : ℤ) (n : ℕ) (s : Fin (n + 1) → Γ(tensorPowModule X L N, ⊤)),
       1 ≤ N ∧ GeneratesStalks s ∧
-        ∀ p : X ⟶ projectiveSpaceOver n S,
+        ∀ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
           p ≫ pullback.fst (terminal.from S)
-              (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f →
-            (∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+              (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f →
+            (∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
               toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) →
             IsImmersion p
 
@@ -376,10 +376,10 @@ theorem exists_immersion_projectiveSpaceOver_of_isAmple (hL : IsAmple X L)
     (hpow : Stacks.AmpleEventualGeneration.IsEventuallyFinGenPowers X L)
     (hpass : TwistPassage f L) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (tensorPowModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :=
   exists_immersion_projectiveSpaceOver_of_isAmple' f L hL

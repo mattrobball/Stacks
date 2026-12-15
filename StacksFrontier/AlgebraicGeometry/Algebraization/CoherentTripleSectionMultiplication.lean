@@ -100,7 +100,7 @@ public theorem pullbackTensorPowSchemeIso_mulSectionPowScheme {X S : Scheme.{u}}
         (pullbackTensorPowSchemeIso g L (n + 1)).hom =
       (pullbackTensorPowSchemeIso g L n).hom ≫
         mulSectionPowScheme X ((Scheme.Modules.pullback g).obj L)
-          ((Scheme.Modules.pullbackUnitIso g).inv ≫ (Scheme.Modules.pullback g).map σ) n := by
+          ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv ≫ (Scheme.Modules.pullback g).map σ) n := by
   let := isInvertible_of_isInvertibleModule S L
   let := isInvertible_of_isInvertibleModule X ((Scheme.Modules.pullback g).obj L)
   rw [pullbackTensorPowSchemeIso_eq_pullbackIntPowIso,
@@ -158,11 +158,11 @@ public theorem alphaPow_mulSectionPowScheme {A : Type u} [CommRing A] [IsLocalRi
     (σ : Stacks.Ample.unitModule (Stacks.Divisors.puncturedSpectrum A).toScheme ⟶ L.F)
     (σ₀ : Stacks.Ample.unitModule (closedFibre A f) ⟶ L.F₀)
     (hcompat :
-      ((Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).inv ≫
           (Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).map σ) ≫ L.alpha.hom =
-        (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map σ₀)
     (n : ℤ) :
     letI := hL.invertible_F
@@ -179,18 +179,18 @@ public theorem alphaPow_mulSectionPowScheme {A : Type u} [CommRing A] [IsLocalRi
   have hA := pullbackTensorPowSchemeIso_mulSectionPowScheme
     (morphismRestrict (closedImmersion A f) (Stacks.Divisors.puncturedSpectrum A)) L.F σ n
   have hC := tensorPowSchemeCongr_mulSectionPowScheme_of_eq (puncturedClosedFibre A f).toScheme
-    L.alpha ((Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+    L.alpha ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
         (Stacks.Divisors.puncturedSpectrum A))).inv ≫
       (Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
         (Stacks.Divisors.puncturedSpectrum A))).map σ)
-    ((Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
       (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map σ₀)
     hcompat n
   have hB := pullbackTensorPowSchemeIso_mulSectionPowScheme
     (puncturedClosedFibre A f).ι L.F₀ σ₀ n
   have hB' : mulSectionPowScheme (puncturedClosedFibre A f).toScheme
         ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj L.F₀)
-        ((Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map σ₀) n ≫
         (pullbackTensorPowSchemeIso (puncturedClosedFibre A f).ι L.F₀ (n + 1)).inv =
       (pullbackTensorPowSchemeIso (puncturedClosedFibre A f).ι L.F₀ n).inv ≫
@@ -269,11 +269,11 @@ public def CoherentTriple.mulSectionTwistZ {A : Type u} [CommRing A] [IsLocalRin
     (σ : Stacks.Ample.unitModule (Stacks.Divisors.puncturedSpectrum A).toScheme ⟶ L.F)
     (σ₀ : Stacks.Ample.unitModule (closedFibre A f) ⟶ L.F₀)
     (hcompat :
-      ((Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).inv ≫
           (Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).map σ) ≫ L.alpha.hom =
-        (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map σ₀)
     (n : ℤ) : (T.twistZ L hL n).Hom (T.twistZ L hL (n + 1)) :=
   letI := hL.invertible_F

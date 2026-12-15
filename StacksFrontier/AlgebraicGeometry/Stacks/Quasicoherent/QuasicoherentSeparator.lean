@@ -55,23 +55,25 @@ arrow between affine objects, flat or not, which is what makes them quasi-cohere
 * [Stacks Project, Tag 0H0E](https://stacks.math.columbia.edu/tag/0H0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 open Stack Stack.AffineCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The commutative ring presheaf of functions on the affine objects of `𝒳`. -/
 abbrev affineRing : (AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (Stack.AffineCategory.toScheme B S hS p).op ⋙ Scheme.Γ
+  (Stack.AffineCategory.toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- The category of affine objects of `𝒳` is essentially small. -/
 theorem essentiallySmall_affineCategory : EssentiallySmall.{u} (AffineCategory B S hS p) :=
@@ -252,3 +254,4 @@ theorem hasSeparator_quasicoherentModules_of_essentiallySmall
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

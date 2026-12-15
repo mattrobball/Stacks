@@ -60,6 +60,7 @@ No tag attribute is placed: the degree-zero identification is a step inside the 
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,8 +70,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -89,30 +90,30 @@ The completed tensor product is the `p`-adic completion of `M ⊗_D Ω`; the ide
 `e : Ω ≃ D` turns that into `M ⊗_D D`, which is `M`.  The result is linear over the completion
 `D̂` of `D`, which is the ring the completed tensor product is a module over. -/
 public noncomputable def completedTensorUnitEquiv (e : Omega ≃ₗ[D] D) :
-    CompletedTensor p D Omega M ≃ₗ[AdicCompletion (pAdicIdeal (A := D) p) D]
-      AdicCompletion (pAdicIdeal (A := D) p) M :=
-  AdicCompletion.congr (pAdicIdeal (A := D) p)
+    CompletedTensor p D Omega M ≃ₗ[AdicCompletion (DividedPowers.pAdicIdeal (A := D) p) D]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := D) p) M :=
+  AdicCompletion.congr (DividedPowers.pAdicIdeal (A := D) p)
     ((TensorProduct.congr (LinearEquiv.refl D M) e).trans (TensorProduct.rid D M))
 
 /-- **The identification carries `m ⊗ ω` to `e ω • m`.**  The images of the pure tensors are
 `p`-adically dense, so this equation pins the identification down. -/
 public theorem completedTensorUnitEquiv_of_tmul (e : Omega ≃ₗ[D] D) (m : M) (omega : Omega) :
     completedTensorUnitEquiv p D Omega M e (toCompletedTensor p D Omega M (m ⊗ₜ[D] omega)) =
-      AdicCompletion.of (pAdicIdeal (A := D) p) M (e omega • m) := by
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) M (e omega • m) := by
   rw [completedTensorUnitEquiv, AdicCompletion.congr_apply, AdicCompletion.map_of]
   rfl
 
 /-- **The canonical map into the `p`-adic completion of a complete module is an isomorphism.** -/
-public noncomputable def adicCompletionOfAddEquiv [IsAdicComplete (pAdicIdeal (A := D) p) M] :
-    M ≃+ AdicCompletion (pAdicIdeal (A := D) p) M :=
-  AddEquiv.ofBijective (AdicCompletion.of (pAdicIdeal (A := D) p) M).toAddMonoidHom
-    (AdicCompletion.of_bijective (pAdicIdeal (A := D) p) M)
+public noncomputable def adicCompletionOfAddEquiv [IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M] :
+    M ≃+ AdicCompletion (DividedPowers.pAdicIdeal (A := D) p) M :=
+  AddEquiv.ofBijective (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) M).toAddMonoidHom
+    (AdicCompletion.of_bijective (DividedPowers.pAdicIdeal (A := D) p) M)
 
 /-- The isomorphism `adicCompletionOfAddEquiv` sends `m` to its image
 `AdicCompletion.of (pAdicIdeal p) M m` in the `p`-adic completion. -/
 @[simp] public theorem adicCompletionOfAddEquiv_apply
-    [IsAdicComplete (pAdicIdeal (A := D) p) M] (m : M) :
-    adicCompletionOfAddEquiv p D M m = AdicCompletion.of (pAdicIdeal (A := D) p) M m := rfl
+    [IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M] (m : M) :
+    adicCompletionOfAddEquiv p D M m = AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) M m := rfl
 
 /-- **`M ⊗̂_D Ω ≅ M` for a module of forms `Ω` identified with `D` and a `p`-adically complete
 `M`.**  The module of [Stacks, Tag 07JG] is `p`-adically complete, being the inverse limit of the
@@ -120,13 +121,13 @@ sections over the levels, so this is the shape the degree-zero edge of the doubl
 [Stacks, Tag 07LG] is read in.  It is stated additively because the identification of the edge
 of the double complex happens in `AddCommGrpCat`. -/
 public noncomputable def completedTensorUnitAddEquivOfComplete (e : Omega ≃ₗ[D] D)
-    [IsAdicComplete (pAdicIdeal (A := D) p) M] : CompletedTensor p D Omega M ≃+ M :=
+    [IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M] : CompletedTensor p D Omega M ≃+ M :=
   (completedTensorUnitEquiv p D Omega M e).toAddEquiv.trans
     (adicCompletionOfAddEquiv p D M).symm
 
 /-- The identification with a complete `M` carries `m ⊗ ω` to `e ω • m`. -/
 public theorem completedTensorUnitAddEquivOfComplete_of_tmul (e : Omega ≃ₗ[D] D)
-    [IsAdicComplete (pAdicIdeal (A := D) p) M] (m : M) (omega : Omega) :
+    [IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M] (m : M) (omega : Omega) :
     completedTensorUnitAddEquivOfComplete p D Omega M e
         (toCompletedTensor p D Omega M (m ⊗ₜ[D] omega)) = e omega • m := by
   refine (adicCompletionOfAddEquiv p D M).injective ?_
@@ -152,7 +153,7 @@ equivalence to a `D`-linear one. -/
 public noncomputable def completedDividedPowerFormsZeroEquiv :
     completedDividedPowerForms p A hJ 0 ≃ₗ[completedDividedPowerRing p (B := B)]
       completedDividedPowerRing p (B := B) :=
-  AdicCompletion.congr (pAdicIdeal (A := B) p)
+  AdicCompletion.congr (DividedPowers.pAdicIdeal (A := B) p)
     (exteriorPower.zeroEquiv B (dividedPowerDifferentials (A := A) hJ))
 
 /-- The degree zero identification carries the image of a zero-form to the image of its
@@ -160,10 +161,10 @@ scalar. -/
 public theorem completedDividedPowerFormsZeroEquiv_of
     (omega : dividedPowerDifferentialForms (A := A) hJ 0) :
     completedDividedPowerFormsZeroEquiv p A hJ
-        (AdicCompletion.of (pAdicIdeal (A := B) p) _ omega) =
-      AdicCompletion.of (pAdicIdeal (A := B) p) B
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ omega) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B
         (exteriorPower.zeroEquiv B (dividedPowerDifferentials (A := A) hJ) omega) :=
-  AdicCompletion.map_of (pAdicIdeal (A := B) p)
+  AdicCompletion.map_of (DividedPowers.pAdicIdeal (A := B) p)
     (exteriorPower.zeroEquiv B (dividedPowerDifferentials (A := A) hJ)).toLinearMap omega
 
 /-! ### Functoriality in degree zero -/
@@ -204,8 +205,8 @@ public theorem completedDividedPowerFormsZeroEquiv_completedMap_of
     (omega : dividedPowerDifferentialForms (A := A) hJ 0) :
     completedDividedPowerFormsZeroEquiv p A epsilon
         (completedMapDifferentialForms p A hJ epsilon f hf 0
-          (AdicCompletion.of (pAdicIdeal (A := B) p) _ omega)) =
-      AdicCompletion.of (pAdicIdeal (A := C) p) C
+          (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _ omega)) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := C) p) C
         (f (exteriorPower.zeroEquiv B (dividedPowerDifferentials (A := A) hJ) omega)) := by
   rw [completedMapDifferentialForms_of, completedDividedPowerFormsZeroEquiv_of,
     mapDifferentialFormsOfDPMorphism_zero]
@@ -230,7 +231,7 @@ exterior degree zero are the ring, which for the completed divided power forms i
 module of [Stacks, Tag 07JG] is.  This is the identification the edge `b = 0` of the double
 complex of [Stacks, Tag 07LG] is read through in exterior degree zero. -/
 public noncomputable def complexXZeroIso (hsq : IsSquareZero p D Om wedge deRham M nabla hleib)
-    (e : Om 0 ≃ₗ[D] D) [IsAdicComplete (pAdicIdeal (A := D) p) M] :
+    (e : Om 0 ≃ₗ[D] D) [IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M] :
     (complex p D Om wedge deRham M nabla hleib hsq).X 0 ≅ AddCommGrpCat.of M where
   hom := AddCommGrpCat.ofHom (completedTensorUnitAddEquivOfComplete p D (Om 0) M e).toAddMonoidHom
   inv := AddCommGrpCat.ofHom
@@ -245,3 +246,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

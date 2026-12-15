@@ -54,16 +54,16 @@ abbrev S₀map : S₀ ρ P I ⟶ S₀ ρ P' I :=
     (ComplexShape.up ℤ)).map (Stacks.HomComplex.TensorHomMap.precomp A P' P I g)
 
 /-- Precomposition with `g : P' ⟶ P` on `Hom^•_A(P, R ⊗_A I)`. -/
-abbrev T₀map : T₀ ρ P I ⟶ T₀ ρ P' I := homComplexMap g (𝟙 (REc ρ I))
+abbrev T₀map : T₀ ρ P I ⟶ T₀ ρ P' I := Stacks.CochainComplex.HomComplex.homComplexMap g (𝟙 (REc ρ I))
 
 omit [CommRing R] in
 /-- The map `Hom^•(P, Y) ⟶ Hom^•(P', Y)` induced by `g : P' ⟶ P` sends a cochain `z` to the
 composite `g ∘ z`. -/
 lemma homComplexMap_id_f_apply {Y : CochainComplex (ModuleCat.{u} A) ℤ} (n : ℤ)
     (z : Cochain P Y n) :
-    (homComplexMap g (𝟙 Y)).f n z = (Cochain.ofHom g).comp z (zero_add n) := by
+    (Stacks.CochainComplex.HomComplex.homComplexMap g (𝟙 Y)).f n z = (Cochain.ofHom g).comp z (zero_add n) := by
   refine Cochain.ext _ _ (fun p q hpq => ?_)
-  rw [homComplexMap_f_apply, cochainMap_v, Cochain.zero_cochain_comp_v, Cochain.ofHom_v,
+  rw [Stacks.CochainComplex.HomComplex.homComplexMap_f_apply, Stacks.CochainComplex.HomComplex.cochainMap_v, Cochain.zero_cochain_comp_v, Cochain.ofHom_v,
     HomologicalComplex.id_f, Category.comp_id]
 
 /-- `T₀map ρ g I` sends a cochain `z` of `Hom^•_A(P, R ⊗_A I)` to the composite `g ∘ z`. -/
@@ -171,9 +171,9 @@ lemma quasiIso_precomp [QuasiIso g] [I.IsKInjective] :
     QuasiIso (Stacks.HomComplex.TensorHomMap.precomp A P' P I g) := by
   rw [← HomologicalComplex.quasiIso_map_iff_of_preservesHomology _
     (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u})]
-  refine (quasiIso_iff_of_arrow_mk_iso _ (homComplexMap g (𝟙 I))
+  refine (quasiIso_iff_of_arrow_mk_iso _ (Stacks.CochainComplex.HomComplex.homComplexMap g (𝟙 I))
     (Arrow.isoMk (homComplexRForgetIso P I) (homComplexRForgetIso P' I) ?_)).2
-    (homComplexMap_quasiIso g (𝟙 I))
+    (Stacks.CochainComplex.HomComplex.homComplexMap_quasiIso g (𝟙 I))
   ext n : 1
   refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun z => ?_)
   change Cochain P I n at z
@@ -200,7 +200,7 @@ lemma quasiIso_S₀map (hρ : ρ.Flat) [QuasiIso g] [I.IsKInjective] :
 /-- **Precomposition with a quasi-isomorphism is a quasi-isomorphism on `Hom^•_A(-, R ⊗_A I)`**
 for `R ⊗_A I` K-injective. -/
 lemma quasiIso_T₀map [QuasiIso g] [(REc ρ I).IsKInjective] : QuasiIso (T₀map ρ g I) :=
-  homComplexMap_quasiIso g (𝟙 _)
+  Stacks.CochainComplex.HomComplex.homComplexMap_quasiIso g (𝟙 _)
 
 end QuasiIso
 
@@ -242,7 +242,7 @@ private lemma isIso_ιTruncLE_f_or_isZero (P Y : CochainComplex (ModuleCat.{u} A
     [Y.IsStrictlyLE b] (hk : b < M + k) (p : ℤ) :
     IsIso ((P.ιTruncLE M).f p) ∨ IsZero (Y.X (p + k)) := by
   by_cases hp : p < M
-  · exact Or.inl (P.isIso_ιTruncLE_f_of_lt M p hp)
+  · exact Or.inl ((Stacks.CochainComplex.isIso_ιTruncLE_f_of_lt P M p hp))
   · exact Or.inr (Y.isZero_of_isStrictlyLE b _ (by omega))
 
 /-! ### The main result -/

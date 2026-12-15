@@ -46,20 +46,22 @@ ranges over every universe in which they can be small.
 * [Stacks Project, Tag 000J](https://stacks.math.columbia.edu/tag/000J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Abelian sheaves on a localized big site have `Ext`-groups in every universe containing
 the morphisms of the site.** The localized site is essentially small, so its abelian sheaves
 form a Grothendieck abelian category; it has enough injectives and `u`-small hom-types, hence
 `max u w`-small ones. -/
 public theorem hasExt_sheaf_overTopology (τ : CoveringTopology) (B : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     HasExt.{max u w} (Sheaf (overTopology τ B S hS) Ab.{u}) := by
   let : EssentiallySmall.{u} (Over (base B S hS)) := essentiallySmall_overBase B S hS
   let := Stacks.Cohomology.BiggerSite.isGrothendieckAbelian_sheaf (overTopology τ B S hS)
@@ -83,8 +85,8 @@ essential smallness, `AlgebraicGeometry.hasSheafify_overTopology_addCommGrp` and
   naturally in the sheaf, with sheafification and `Ext`-groups constructed from essential
   smallness of the sites"]
 public noncomputable def cohomologyOverRestrictionIso {τ : CoveringTopology}
-    (B B' : BigSite.{u} τ) (h : IsContained B B') (S : Scheme.{u})
-    (hS : S.size < cutoff τ B) (U : Over (base B S hS)) (p : ℕ) :
+    (B B' : BigSite.{u} τ) (h : IsContained B B') (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) (U : Over (base B S hS)) (p : ℕ) :
     letI := hasExt_sheaf_overTopology.{u, w} τ B S hS
     letI := hasExt_sheaf_overTopology.{u, w} τ B' S (largerContains h hS)
     (inclusionOver h S hS).sheafPushforwardContinuous Ab.{u} (overTopology τ B S hS)
@@ -101,3 +103,4 @@ public noncomputable def cohomologyOverRestrictionIso {τ : CoveringTopology}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -109,7 +109,7 @@ twist comparison of `ι W`. -/
 public def twistChartComparisonChartHom (W : s.base.affineOpens) :
     (Scheme.Modules.pullback (relativeProjChart s W ≫ c)).obj (twistSheaf t n)
       ⟶ twistChart s n W :=
-  (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
+  (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
       (twistSheafChartIso t n (κ W)) (AlgebraicGeometry.Proj.map (ι W) (hι W)) (hfac W)).hom
     ≫ twistMap (ι W) (hι W) n
 
@@ -117,7 +117,7 @@ public def twistChartComparisonChartHom (W : s.base.affineOpens) :
 of this file. The factors are read off its defining equation. -/
 public theorem twistChartComparisonChartHom_eq (W : s.base.affineOpens) :
     twistChartComparisonChartHom c κ ι hι hfac n W
-      = (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
+      = (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
             (twistSheafChartIso t n (κ W)) (AlgebraicGeometry.Proj.map (ι W) (hι W))
             (hfac W)).hom
         ≫ twistMap (ι W) (hι W) n :=
@@ -147,7 +147,7 @@ statements of this file. -/
 public theorem twistChartComparisonHom_eq (W : s.base.affineOpens) :
     twistChartComparisonHom c κ ι hι hfac n W
       = (Scheme.Modules.pullbackComp (relativeProjChart s W) c).hom.app (twistSheaf t n)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
             (twistSheafChartIso t n (κ W)) (AlgebraicGeometry.Proj.map (ι W) (hι W))
             (hfac W)).hom
         ≫ twistMap (ι W) (hι W) n
@@ -225,14 +225,14 @@ whose chart-refinement law is
 `Stacks.RelativeProj.Situation.pullbackIsoOfRestrictIso_comp_twistMap_projMap` and whose
 factorization of the mixed homomorphism is the compatibility of `ι` with the restriction maps. -/
 public theorem twistChartComparisonComp_eq_of_target_le :
-    (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
           (twistSheafChartIso t n (κ W))
           (AlgebraicGeometry.Proj.map ((gradedSectionRestriction s W'.val W.val h).comp (ι W))
             (irrelevant_le_gradedSectionRestriction_comp κ ι hι h))
           (relativeProjChart_comp_eq_projMap_gradedSectionRestriction_comp c κ ι hι hfac h)).hom
         ≫ twistMap ((gradedSectionRestriction s W'.val W.val h).comp (ι W))
             (irrelevant_le_gradedSectionRestriction_comp κ ι hι h) n
-      = (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W'))
+      = (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W'))
             (twistSheafChartIso t n (κ W')) (AlgebraicGeometry.Proj.map (ι W') (hι W'))
             (hfac W')).hom
         ≫ twistMap (ι W') (hι W') n :=
@@ -253,7 +253,7 @@ include hnest in
 the middle two here; the outer two mention only the chart of `s` over `W'`. -/
 public theorem twistChartComparisonHom_eq_of_target_le :
     (Scheme.Modules.pullbackComp (relativeProjChart s W') c).hom.app (twistSheaf t n)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
             (twistSheafChartIso t n (κ W))
             (AlgebraicGeometry.Proj.map ((gradedSectionRestriction s W'.val W.val h).comp (ι W))
               (irrelevant_le_gradedSectionRestriction_comp κ ι hι h))
@@ -300,7 +300,7 @@ public theorem twistChartComparisonHom_source_le :
         ≫ (Scheme.Modules.pullbackCongr
             (projMap_comp_relativeProjChart (t := s) h)).hom.app (twistSheaf s n)
       = (Scheme.Modules.pullbackComp (relativeProjChart s W') c).hom.app (twistSheaf t n)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t (κ W))
             (twistSheafChartIso t n (κ W))
             (AlgebraicGeometry.Proj.map ((gradedSectionRestriction s W'.val W.val h).comp (ι W))
               (irrelevant_le_gradedSectionRestriction_comp κ ι hι h))
@@ -399,7 +399,7 @@ transport is the chart component. -/
 public theorem isIso_twistChartComparisonGluedHom
     (hinv : ∀ W : s.base.affineOpens, IsIso (twistMap (ι W) (hι W) n)) :
     IsIso (twistChartComparisonGluedHom c κ hκ ι hι hfac n hnest) := by
-  refine Scheme.Modules.isIso_of_isIso_restrictFunctor_map _ (relativeProjChart s)
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_restrictFunctor_map _ (relativeProjChart s)
     (fun x => exists_relativeProjChart_eq s x) fun W => ?_
   rw [restrictFunctor_map_twistChartComparisonGluedHom c κ hκ ι hι hfac n hnest W]
   exact isIso_ofPullback_twistChartComparisonHom c κ ι hι hfac n hinv W

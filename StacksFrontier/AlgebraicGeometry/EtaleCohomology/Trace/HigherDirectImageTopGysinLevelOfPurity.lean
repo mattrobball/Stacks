@@ -48,8 +48,8 @@ Leray step of the reduction of the weight bound of Weil II to curves
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -67,10 +67,10 @@ invertible, `Z` meeting every irreducible component with two points of every geo
 for `H` locally constant of finite type of `ℤ/ℓⁿ⁺¹`-modules read as a sheaf of `ℤ_ℓ`-modules. -/
 def LowerShriekPurityComplexVanishing (ℓ : ℕ) [Fact ℓ.Prime] : Prop :=
   ∀ (k : Type u) [Field k], IsUnit (ℓ : k) →
-  ∀ (U W Z U₀ : Scheme.{u}) [IsNoetherian U] [IsNoetherian W] (pW : W ⟶ Spec (.of k))
+  ∀ (U W Z U₀ : Scheme.{u}) [AlgebraicGeometry.IsNoetherian U] [AlgebraicGeometry.IsNoetherian W] (pW : W ⟶ Spec (.of k))
     [Smooth pW] (g : U ⟶ W) [SmoothOfRelativeDimension 1 g] [IsSeparated g]
     [LocallyOfFiniteType g] [QuasiCompact g] [IsAffineHom g]
-    (jg : CompactificationOf (Over.mk g)) (i : Z ⟶ U) [IsClosedImmersion i] [IsFinite (i ≫ g)]
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (i : Z ⟶ U) [IsClosedImmersion i] [IsFinite (i ≫ g)]
     [Etale (i ≫ g)] (f : Γ(U, ⊤)), Set.range i.base = U.zeroLocus {f} →
     (∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ W),
       ∀ C : Set (Limits.pullback g w : Scheme.{u}),
@@ -82,31 +82,31 @@ def LowerShriekPurityComplexVanishing (ℓ : ℕ) [Fact ℓ.Prime] : Prop :=
       ((derivedLowerShriek.{u, 0} g jg ℤ_[ℓ]).obj ((purityComplex ℤ_[ℓ] j).obj
         ((etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (n + 1)) U).obj H))))
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **A morphism of ℓ-adic sheaves which is an epimorphism on the level `n`, read on Mathlib's
 small étale site, is surjective on the level-`n` stalks.** -/
-theorem LAdicSheaf.surjective_finiteLevelStalkMap_of_epi {X : B.Scheme} [IsNoetherian X.obj]
+theorem LAdicSheaf.surjective_finiteLevelStalkMap_of_epi {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
     {F G : LAdicSheaf.{u, u + 1} B X ℓ} (φ : F ⟶ G) (n : ℕ)
-    (h : Epi ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+    (h : Epi ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
       (LAdicSheaf.padicLevelMap φ n)))
-    (s : GeometricPoint X.obj) : Function.Surjective (finiteLevelStalkMap φ s n).hom := by
+    (s : AlgebraicGeometry.GeometricPoint X.obj) : Function.Surjective (finiteLevelStalkMap φ s n).hom := by
   have h1 : Epi (LAdicSheaf.padicLevelMap φ n) :=
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.epi_of_epi_map h
+    (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.epi_of_epi_map h
   have h2 : Epi (φ.app n) := by
     constructor
     intro Y a b hab
-    let Φ := sheafCompose (SmallEtale.topology B X.obj X.property)
+    let Φ := sheafCompose (topology B X.obj X.property)
       (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (p := ℓ) (n + 1)))
     have hΦ : Φ.map a = Φ.map b := by
       refine h1.left_cancellation _ _ ?_
@@ -115,7 +115,7 @@ theorem LAdicSheaf.surjective_finiteLevelStalkMap_of_epi {X : B.Scheme} [IsNoeth
     apply Sheaf.hom_ext
     ext U x
     exact (congrArg (fun t => (t.hom.app U).hom x) hΦ :)
-  have h3 : Epi ((geometricPointSitePoint B X.obj X.property s).sheafFiber.map (φ.app n)) :=
+  have h3 : Epi ((AlgebraicGeometry.geometricPointSitePoint B X.obj X.property s).sheafFiber.map (φ.app n)) :=
     inferInstance
   exact (ModuleCat.epi_iff_surjective _).1 h3
 
@@ -124,7 +124,7 @@ maps `π_*(tw Z (i⁻¹ G'))ₙ ⟶ R² g_! G'ₙ` (`Stacks.EtaleCohomology.lowe
 the stable images and gives a morphism into `R² g_! G`, surjective on the finite-level stalks once
 the Gysin maps are epimorphisms (`Stacks.EtaleCohomology.LowerShriekPurityComplexVanishing`). -/
 theorem LAdicSheaf.higherDirectImageTopGysinLevelInput_of_purity
-    (tw : ∀ (X : B.Scheme) [IsNoetherian X.obj], LAdicSheaf.{u, u + 1} B X ℓ →
+    (tw : ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj], LAdicSheaf.{u, u + 1} B X ℓ →
       LAdicSheaf.{u, u + 1} B X ℓ) (hPur : RelativeCurvePurityInput B ℓ tw)
     (hVan : LowerShriekPurityComplexVanishing.{u} ℓ) :
     LAdicSheaf.HigherDirectImageTopGysinLevelInput B ℓ tw := by
@@ -150,7 +150,7 @@ theorem LAdicSheaf.higherDirectImageTopGysinLevelInput_of_purity
     infer_instance
   have : CompactSpace (B.inclusion.obj V) := (inferInstance : CompactSpace V.obj)
   have : IsLocallyNoetherian (B.inclusion.obj V) :=
-    (inferInstance : IsNoetherian V.obj).toIsLocallyNoetherian
+    (inferInstance : AlgebraicGeometry.IsNoetherian V.obj).toIsLocallyNoetherian
   have : QuasiSeparatedSpace (B.inclusion.obj V) := IsLocallyNoetherian.quasiSeparatedSpace
   let G' := LAdicSheaf.flatModel B ℓ G
   have hG' : G'.IsLisse := LAdicSheaf.isLisse_flatModel B ℓ G hG
@@ -170,7 +170,7 @@ theorem LAdicSheaf.higherDirectImageTopGysinLevelInput_of_purity
     (sheafEquivRestrictScalarsIso B U.obj U.property (PadicInt.toZModPow (p := ℓ) (m + 1))).app
       (G'.level m)
   have hlcc : ∀ m : ℕ, lccModules U.obj (ℓ ^ (m + 1)) (LAdicSheaf.etaleLevel B U ℓ G' m) :=
-    fun m => (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B U _ _).2
+    fun m => (isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B U _ _).2
       (LAdicSheaf.isFiniteTypeLocallyConstant_level_of_isLisse G' hG' m)
   have hunit : ∀ a : ℕᵒᵖ,
       IsIso ((etaleModuleRestrictionDirectImageAdj.{u, 0} ℤ_[ℓ] j).unit.app (TG.obj a)) := by
@@ -203,7 +203,7 @@ theorem LAdicSheaf.higherDirectImageTopGysinLevelInput_of_purity
       LAdicSheaf.padicTower_annihilated B Z ℓ M a.unop⟩
   let α₀ := lowerShriekGysinFamily ℤ_[ℓ] (B.inclusion.map i) j (B.inclusion.map g) jg TG TM eP1
     hTM hunit
-  let α : LAdicSheaf.padicTower B V ℓ (SmallEtale.LAdicSheaf.directImage π M hAf) ⟶
+  let α : LAdicSheaf.padicTower B V ℓ (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π M hAf) ⟶
       LAdicSheaf.lowerShriekTower B ℓ g jg G ((2 : ℕ) : ℤ) :=
     (LAdicSheaf.padicTowerFiniteEtaleDirectImageIso ℓ π M hAf).hom ≫
       Functor.whiskerLeft TM (eqToHom (congrArg (etaleModuleDirectImage.{u, 0} ℤ_[ℓ]) hmap.symm)) ≫
@@ -214,7 +214,7 @@ theorem LAdicSheaf.higherDirectImageTopGysinLevelInput_of_purity
     simp only [α, NatTrans.comp_app, Functor.whiskerLeft_app, eqToHom_app]
     exact epi_comp' inferInstance (epi_comp' inferInstance this)
   let D := LAdicSheaf.lowerShriekTowerLES B ℓ g jg G ((2 : ℕ) : ℤ)
-  have hP := (LAdicSheaf.padicTower_isStrict B V ℓ (SmallEtale.LAdicSheaf.directImage π M hAf)).epi
+  have hP := (LAdicSheaf.padicTower_isStrict B V ℓ (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π M hAf)).epi
   refine ⟨LAdicSheaf.higherDirectImageShriekHom g jg G 2 hcond (D.liftStableImage hP α),
     fun w m => LAdicSheaf.surjective_finiteLevelStalkMap_of_epi B ℓ _ m ?_ _⟩
   have hfac := LAdicSheaf.sheafEquiv_map_padicLevelMap_higherDirectImageShriekHom g jg G 2 hcond

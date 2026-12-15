@@ -39,6 +39,7 @@ separate so that either can be used on its own.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
 
 variable {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
@@ -131,3 +132,4 @@ theorem exact_ring_mul_right_left
   exact_mul_right_left a b ha
 
 end AlgebraicGeometry
+end Stacks

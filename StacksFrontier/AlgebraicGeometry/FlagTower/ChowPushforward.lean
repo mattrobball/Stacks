@@ -127,7 +127,7 @@ identification `G(l, n)_X ≅ X ×_k G(l, n)_k` (`Stacks.FlagTower.productGrassm
 lying over one of `X ×_k G(l, n)_k`. -/
 theorem properChowPushforward_towerA_productGrassmannian_surjective (k : Type u) [Field k]
     (X : (SmoothProjectiveScheme k).FullSubcategory) (l n : ℕ) (C : ChowSituation.{u})
-    (sP : pullback X.obj.hom (SmoothProjectiveScheme.grassmannian k l n).obj.hom ⟶ C.S)
+    (sP : Limits.pullback X.obj.hom (SmoothProjectiveScheme.grassmannian k l n).obj.hom ⟶ C.S)
     [LocallyOfFiniteType sP]
     (sY : (towerA l n ((SmoothProjectiveScheme.toScheme k).obj X)).1 ⟶ C.S)
     [LocallyOfFiniteType sY]

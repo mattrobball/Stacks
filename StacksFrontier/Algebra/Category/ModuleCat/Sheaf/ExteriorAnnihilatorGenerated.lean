@@ -62,13 +62,15 @@ come out of the product by linearity in the first variable.
 * [Stacks Project, Tag 01CH](https://stacks.math.columbia.edu/tag/01CH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -147,3 +149,4 @@ end TensorExteriorSymmetricAlgebras
 end SheafOfModules
 
 end
+end Stacks

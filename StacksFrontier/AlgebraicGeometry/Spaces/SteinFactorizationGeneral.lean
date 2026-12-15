@@ -120,15 +120,17 @@ therefore records no tag.
 * [Stacks Project, Tag 09ZM](https://stacks.math.columbia.edu/tag/09ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-! ### Properness gives the hypotheses of the Stacks 0822 construction -/
@@ -299,3 +301,4 @@ theorem steinFactorization_general_of_connectedFibres (hf : IsProper B S hS f.ho
 end AlgebraicGeometry.Space
 
 end
+end Stacks

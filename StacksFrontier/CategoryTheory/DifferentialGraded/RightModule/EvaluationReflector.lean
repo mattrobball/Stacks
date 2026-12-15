@@ -55,12 +55,13 @@ objects, where `η` is an isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R] (C : DGCategory.{v, u} R) (K : C.Obj)
 
@@ -115,14 +116,14 @@ theorem exists_isTriangulated_evaluationReflector (C : DGCategory.{v, v} R) (K :
     {ι : Type v} (G : ι → C.Obj) :
     ∃ (L : (rightModuleCategory.{v} C).K ⥤ (rightModuleCategory.{v} C).K)
       (_ : L.CommShift ℤ) (_ : L.IsTriangulated) (η : 𝟭 _ ⟶ L),
-      (∀ X, (ofObj fun i => RightModule.yonedaObjK (G i)).localizingClosure.{v}.rightOrthogonal
+      (∀ X, (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i => RightModule.yonedaObjK (G i))).rightOrthogonal
           (L.obj X)) ∧
-      (∀ Y, (ofObj fun i =>
-            RightModule.yonedaObjK (G i)).localizingClosure.{v}.rightOrthogonal Y →
+      (∀ Y, (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i =>
+            RightModule.yonedaObjK (G i))).rightOrthogonal Y →
         ∀ X, Function.Bijective fun φ : L.obj X ⟶ Y => η.app X ≫ φ) ∧
       (∀ (X Z) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
         Triangle.mk f (η.app X) g ∈ distTriang _ →
-          (ofObj fun i => RightModule.yonedaObjK (G i)).localizingClosure.{v} Z) ∧
+          (CategoryTheory.ObjectProperty.localizingClosure.{v} (ofObj fun i => RightModule.yonedaObjK (G i)) Z)) ∧
       (L ⋙ evaluationOnK.{v} C K).IsTriangulated ∧
       ∀ M, (evaluationReflectorUnit C K L η).app M =
         (evaluationOnK.{v} C K).map (η.app M) := by
@@ -134,3 +135,4 @@ theorem exists_isTriangulated_evaluationReflector (C : DGCategory.{v, v} R) (K :
   exact ⟨L, cs, tri, η, h₁, h₂, h₃, inferInstance, fun _ => rfl⟩
 
 end DGCategory
+end Stacks

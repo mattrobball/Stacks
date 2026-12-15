@@ -46,9 +46,11 @@ the snake lemma needs, and exactness at `T ⊗_S I/I²` is in general false.
 * [Stacks Project, Tag 00S2](https://stacks.math.columbia.edu/tag/00S2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra.Extension
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 variable {R : Type*} [CommRing R] {S : Type*} [CommRing S] [Algebra R S]
 variable {T : Type*} [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
@@ -74,15 +76,15 @@ public theorem map_ker_eq_ker_of_surjective (h : P.Hom P')
 /-- The conormal module is right exact along a surjection: if the ring map underlying
 `h : P.Hom P'` is surjective, then `K/K² → K'/(K')²` is surjective. -/
 public theorem Cotangent.surjective_map_of_surjective_toRingHom (h : P.Hom P')
-    (hs : Function.Surjective h.toRingHom) : Function.Surjective (Cotangent.map h) := by
+    (hs : Function.Surjective h.toRingHom) : Function.Surjective (Algebra.Extension.Cotangent.map h) := by
   intro y
-  obtain ⟨⟨y₀, hy₀⟩, rfl⟩ := Cotangent.mk_surjective (P := P') y
+  obtain ⟨⟨y₀, hy₀⟩, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective (P := P') y
   obtain ⟨x, hx⟩ := hs y₀
   have hxk : x ∈ P.ker := by
     rw [ker_eq_comap_toRingHom h, Ideal.mem_comap, hx]
     exact hy₀
-  refine ⟨Cotangent.mk ⟨x, hxk⟩, ?_⟩
-  rw [Cotangent.map_mk]
+  refine ⟨Algebra.Extension.Cotangent.mk ⟨x, hxk⟩, ?_⟩
+  rw [Algebra.Extension.Cotangent.map_mk]
   congr 1
   exact Subtype.ext hx
 
@@ -92,12 +94,12 @@ exactness of the conormal row: `π(K²) = (K')²` because `π(K) = K'`, so an el
 whose image lies in `(K')²` differs from an element of `K²` by an element of `ker π`. -/
 public theorem Cotangent.map_eq_zero_iff_exists_mem_ker_toRingHom (h : P.Hom P')
     (hs : Function.Surjective h.toRingHom) (x : P.Cotangent) :
-    Cotangent.map h x = 0 ↔
-      ∃ y : P.ker, (y : P.Ring) ∈ RingHom.ker h.toRingHom ∧ Cotangent.mk y = x := by
+    Algebra.Extension.Cotangent.map h x = 0 ↔
+      ∃ y : P.ker, (y : P.Ring) ∈ RingHom.ker h.toRingHom ∧ Algebra.Extension.Cotangent.mk y = x := by
   constructor
   · intro hx
-    obtain ⟨⟨x₀, hx₀⟩, rfl⟩ := Cotangent.mk_surjective (P := P) x
-    rw [Cotangent.map_mk] at hx
+    obtain ⟨⟨x₀, hx₀⟩, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective (P := P) x
+    rw [Algebra.Extension.Cotangent.map_mk] at hx
     replace hx := (Ideal.toCotangent_eq_zero _ _).mp hx
     have hsq : (P.ker ^ 2).map h.toRingHom = P'.ker ^ 2 := by
       rw [Ideal.map_pow, map_ker_eq_ker_of_surjective h hs]
@@ -108,12 +110,12 @@ public theorem Cotangent.map_eq_zero_iff_exists_mem_ker_toRingHom (h : P.Hom P')
     · simp only [RingHom.mem_ker, map_sub]
       rw [hzeq]
       simp
-    · have hz0 : Cotangent.mk (P := P) ⟨z, hzk⟩ = 0 := (Ideal.toCotangent_eq_zero _ _).mpr hz
+    · have hz0 : Algebra.Extension.Cotangent.mk (P := P) ⟨z, hzk⟩ = 0 := (Ideal.toCotangent_eq_zero _ _).mpr hz
       have hsub : (⟨x₀ - z, Ideal.sub_mem _ hx₀ hzk⟩ : P.ker) =
           (⟨x₀, hx₀⟩ : P.ker) - ⟨z, hzk⟩ := rfl
       rw [hsub, map_sub, hz0, sub_zero]
   · rintro ⟨y, hy, rfl⟩
-    rw [Cotangent.map_mk]
+    rw [Algebra.Extension.Cotangent.map_mk]
     have hy0 : h.toAlgHom (y : P.Ring) = 0 := by
       simpa [RingHom.mem_ker] using hy
     rw [show (⟨h.toAlgHom (y : P.Ring), by rw [hy0]; exact Submodule.zero_mem _⟩ : P'.ker) =
@@ -149,25 +151,25 @@ degree-`1` row that the snake lemma of `NaiveCotangent.exists_sixTerm_exact` con
 public theorem Cotangent.exact_liftBaseChange_map_of_ker_eq (h₁ : P₀.Hom P) (h : P.Hom P')
     (hs : Function.Surjective h.toRingHom)
     (hker : RingHom.ker h.toRingHom = P₀.ker.map h₁.toRingHom) :
-    Function.Exact ((Cotangent.map h₁).liftBaseChange T) (Cotangent.map h) := by
+    Function.Exact ((Algebra.Extension.Cotangent.map h₁).liftBaseChange T) (Algebra.Extension.Cotangent.map h) := by
   intro x
   constructor
   · intro hx
     obtain ⟨y, hy, rfl⟩ := (Cotangent.map_eq_zero_iff_exists_mem_ker_toRingHom h hs x).mp hx
     rw [hker] at hy
-    set M : Submodule T P.Cotangent := LinearMap.range ((Cotangent.map h₁).liftBaseChange T)
+    set M : Submodule T P.Cotangent := LinearMap.range ((Algebra.Extension.Cotangent.map h₁).liftBaseChange T)
       with hM
-    have hrange : M = Submodule.span T (LinearMap.range (Cotangent.map h₁) : Set P.Cotangent) :=
+    have hrange : M = Submodule.span T (LinearMap.range (Algebra.Extension.Cotangent.map h₁) : Set P.Cotangent) :=
       LinearMap.range_liftBaseChange T _
     have key : ∀ z ∈ P₀.ker.map h₁.toRingHom, ∀ hzk : z ∈ P.ker,
-        Cotangent.mk (P := P) ⟨z, hzk⟩ ∈ M := by
+        Algebra.Extension.Cotangent.mk (P := P) ⟨z, hzk⟩ ∈ M := by
       intro z hz
       induction hz using Submodule.span_induction with
       | mem w hw =>
         intro hzk
         obtain ⟨j, hj, rfl⟩ := hw
-        refine hrange ▸ Submodule.subset_span ⟨Cotangent.mk ⟨j, hj⟩, ?_⟩
-        rw [Cotangent.map_mk]
+        refine hrange ▸ Submodule.subset_span ⟨Algebra.Extension.Cotangent.mk ⟨j, hj⟩, ?_⟩
+        rw [Algebra.Extension.Cotangent.map_mk]
         rfl
       | zero =>
         intro hzk
@@ -183,16 +185,16 @@ public theorem Cotangent.exact_liftBaseChange_map_of_ker_eq (h₁ : P₀.Hom P) 
         intro hzk
         have hak := map_ker_le_ker_of_hom h₁ ha
         rw [show (⟨c • a, hzk⟩ : P.ker) = c • ⟨a, hak⟩ from rfl, map_smul,
-          show c • Cotangent.mk (P := P) ⟨a, hak⟩ =
-            (algebraMap P.Ring T c) • Cotangent.mk (P := P) ⟨a, hak⟩ from
+          show c • Algebra.Extension.Cotangent.mk (P := P) ⟨a, hak⟩ =
+            (algebraMap P.Ring T c) • Algebra.Extension.Cotangent.mk (P := P) ⟨a, hak⟩ from
             (algebraMap_smul T c _).symm]
         exact Submodule.smul_mem _ _ (iha hak)
     exact key _ hy y.property
   · rintro ⟨w, rfl⟩
     induction w using TensorProduct.inductionOn with
     | tmul c a =>
-      obtain ⟨j, rfl⟩ := Cotangent.mk_surjective (P := P₀) a
-      rw [LinearMap.liftBaseChange_tmul, map_smul, Cotangent.map_mk]
+      obtain ⟨j, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective (P := P₀) a
+      rw [LinearMap.liftBaseChange_tmul, map_smul, Algebra.Extension.Cotangent.map_mk]
       rw [(Cotangent.map_eq_zero_iff_exists_mem_ker_toRingHom h hs _).mpr ?_, smul_zero]
       refine ⟨⟨h₁.toAlgHom (j : P₀.Ring),
           map_ker_le_ker_of_hom h₁ (Ideal.mem_map_of_mem _ j.property)⟩,
@@ -204,3 +206,4 @@ public theorem Cotangent.exact_liftBaseChange_map_of_ker_eq (h₁ : P₀.Hom P) 
 end Algebra.Extension
 
 end
+end Stacks

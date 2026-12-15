@@ -58,7 +58,7 @@ namespace Stacks.AlgebraicGeometry.GradedProperCohomology
 namespace GradedQcohAlgebra
 
 variable {X : Scheme.{u}} (D : GradedQcohAlgebra X)
-  (M : _root_.SheafOfModules.GradedModule.{u, u, u} D.alg)
+  (M : SheafOfModules.GradedModule.{u, u, u} D.alg)
   (hqc : ∀ n : ℤ, (pieceModule M n).IsQuasicoherent)
 
 /-- **`ε : ∐_{n : ℤ} Fₙ ≅ π_* F'`**: the coproduct comparison
@@ -85,7 +85,7 @@ def cmpAddEquiv :
       (Stacks.Cohomology.CoproductDirectSum.indexedCohomologyCoprodDirectSumIso X p
         (fun n : ℤ => M.piece n)).symm).trans
     ((addEquivOfModuleIso
-        (((moduleGlobalSections X).rightDerived p).mapIso (D.coprodPushforwardIso M hqc))).trans
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).mapIso (D.coprodPushforwardIso M hqc))).trans
       (addEquivOfModuleIso
         (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward D.relSpec.hom
           (D.baseChangeModule M hqc) p).symm))
@@ -97,9 +97,9 @@ theorem cmpAddEquiv_of (n : ℤ) (x : (cohomologyOf X p (pieceModule M n) : Type
         (DirectSum.of (fun m : ℤ => (cohomologyOf X p (pieceModule M m) : Type u)) n x) =
       (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward D.relSpec.hom
           (D.baseChangeModule M hqc) p).inv.hom
-        ((((moduleGlobalSections X).rightDerived p).map
+        ((((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map
             (D.coprodPushforwardIso M hqc).hom).hom
-          ((((moduleGlobalSections X).rightDerived p).map
+          ((((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map
             (Sigma.ι (fun m : ℤ => M.piece m) n)).hom x)) := by
   open Stacks.Cohomology.CoproductDirectSum in
   have h2 := map_sigmaι_comp_indexedCohomologyCoprodDirectSumIso_hom X p
@@ -108,7 +108,7 @@ theorem cmpAddEquiv_of (n : ℤ) (x : (cohomologyOf X p (pieceModule M n) : Type
   refine congrArg (fun w =>
     (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward D.relSpec.hom
         (D.baseChangeModule M hqc) p).inv.hom
-      ((((moduleGlobalSections X).rightDerived p).map
+      ((((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).map
         (D.coprodPushforwardIso M hqc).hom).hom w)) ?_
   exact Eq.trans (congrArg (fun w =>
     (Stacks.Cohomology.CoproductDirectSum.indexedCohomologyCoprodDirectSumIso X p

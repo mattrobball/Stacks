@@ -95,10 +95,11 @@ is here.
 * [Stacks Project, Tag 01AG](https://stacks.math.columbia.edu/tag/01AG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -107,25 +108,26 @@ namespace AlgebraicGeometry
 variable {X : Scheme.{u}}
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The inclusions and projections of a power -/
 
 /-- **The `j`-th inclusion `𝒢 ⟶ 𝒢^{⊞ n}`**, by recursion on `n`: at `j = 0` the inclusion of
 the first summand of `𝒢 ⊞ 𝒢^{⊞ n}`, and at `j = i + 1` the `i`-th inclusion into `𝒢^{⊞ n}`
 followed by the inclusion of the second summand. -/
-noncomputable def biprodPowIncl (G : X.Modules) : (n : ℕ) → (j : Fin n) → (G ⟶ G.biprodPow n)
+noncomputable def biprodPowIncl (G : X.Modules) : (n : ℕ) → (j : Fin n) → (G ⟶ (biprodPow G n))
   | 0, j => j.elim0
   | (n + 1), j => Fin.cases biprod.inl (fun i => biprodPowIncl G n i ≫ biprod.inr) j
 
 /-- **The `j`-th projection `𝒢^{⊞ n} ⟶ 𝒢`**, by the same recursion. -/
-noncomputable def biprodPowProj (G : X.Modules) : (n : ℕ) → (j : Fin n) → (G.biprodPow n ⟶ G)
+noncomputable def biprodPowProj (G : X.Modules) : (n : ℕ) → (j : Fin n) → ((biprodPow G n) ⟶ G)
   | 0, j => j.elim0
   | (n + 1), j => Fin.cases biprod.fst (fun i => biprod.snd ≫ biprodPowProj G n i) j
 
 /-- **The morphism `𝒢^{⊞ n} ⟶ ℳ` assembled from `n` morphisms `𝒢 ⟶ ℳ`.** At `n = 0` the
 target is a zero object, so the zero morphism is the only choice. -/
 noncomputable def biprodPowDesc (G M : X.Modules) :
-    (n : ℕ) → (ψ : Fin n → (G ⟶ M)) → (G.biprodPow n ⟶ M)
+    (n : ℕ) → (ψ : Fin n → (G ⟶ M)) → ((biprodPow G n) ⟶ M)
   | 0, _ => 0
   | (n + 1), ψ => biprod.desc (ψ 0) (biprodPowDesc G M n fun i => ψ i.succ)
 
@@ -138,11 +140,11 @@ theorem biprodPowIncl_desc (G M : X.Modules) (n : ℕ) (ψ : Fin n → (G ⟶ M)
   | succ n ih =>
     induction j using Fin.cases with
     | zero =>
-      change (biprod.inl : G ⟶ G ⊞ G.biprodPow n) ≫
+      change (biprod.inl : G ⟶ G ⊞ (biprodPow G n)) ≫
         biprod.desc (ψ 0) (biprodPowDesc G M n fun i => ψ i.succ) = ψ 0
       exact biprod.inl_desc _ _
     | succ i =>
-      change (biprodPowIncl G n i ≫ (biprod.inr : G.biprodPow n ⟶ G ⊞ G.biprodPow n)) ≫
+      change (biprodPowIncl G n i ≫ (biprod.inr : (biprodPow G n) ⟶ G ⊞ (biprodPow G n))) ≫
         biprod.desc (ψ 0) (biprodPowDesc G M n fun i => ψ i.succ) = ψ i.succ
       rw [Category.assoc, biprod.inr_desc]
       exact ih _ i
@@ -157,24 +159,24 @@ theorem biprodPowIncl_proj (G : X.Modules) (n : ℕ) (j j' : Fin n) :
     | zero =>
       induction j' using Fin.cases with
       | zero =>
-        change (biprod.inl : G ⟶ G ⊞ G.biprodPow n) ≫ biprod.fst = _
+        change (biprod.inl : G ⟶ G ⊞ (biprodPow G n)) ≫ biprod.fst = _
         simp
       | succ i' =>
-        change (biprod.inl : G ⟶ G ⊞ G.biprodPow n) ≫
+        change (biprod.inl : G ⟶ G ⊞ (biprodPow G n)) ≫
           (biprod.snd ≫ biprodPowProj G n i') = _
         rw [← Category.assoc, biprod.inl_snd, Limits.zero_comp,
           ite_eq_right (Fin.succ_ne_zero i').symm]
     | succ i =>
       induction j' using Fin.cases with
       | zero =>
-        change (biprodPowIncl G n i ≫ (biprod.inr : G.biprodPow n ⟶ G ⊞ G.biprodPow n)) ≫
+        change (biprodPowIncl G n i ≫ (biprod.inr : (biprodPow G n) ⟶ G ⊞ (biprodPow G n))) ≫
           biprod.fst = _
         rw [Category.assoc, biprod.inr_fst, Limits.comp_zero,
           ite_eq_right (Fin.succ_ne_zero i)]
       | succ i' =>
-        change (biprodPowIncl G n i ≫ (biprod.inr : G.biprodPow n ⟶ G ⊞ G.biprodPow n)) ≫
+        change (biprodPowIncl G n i ≫ (biprod.inr : (biprodPow G n) ⟶ G ⊞ (biprodPow G n))) ≫
           (biprod.snd ≫ biprodPowProj G n i') = _
-        rw [Category.assoc, ← Category.assoc (biprod.inr : G.biprodPow n ⟶ G ⊞ G.biprodPow n),
+        rw [Category.assoc, ← Category.assoc (biprod.inr : (biprodPow G n) ⟶ G ⊞ (biprodPow G n)),
           biprod.inr_snd, Category.id_comp, ih i i']
         simp [Fin.succ_inj]
 
@@ -201,13 +203,13 @@ private theorem biprodPow_total_succ_aux (A B : X.Modules) (n : ℕ)
 `AlgebraicGeometry.Scheme.Modules.biprodPowIncl_proj` says that the inclusions and projections
 exhibit `𝒢^{⊞ n}` as the biproduct of `n` copies of `𝒢`. -/
 theorem biprodPow_total (G : X.Modules) (n : ℕ) :
-    (∑ j : Fin n, biprodPowProj G n j ≫ biprodPowIncl G n j) = 𝟙 (G.biprodPow n) := by
+    (∑ j : Fin n, biprodPowProj G n j ≫ biprodPowIncl G n j) = 𝟙 ((biprodPow G n)) := by
   induction n with
   | zero =>
     simp only [Finset.univ_eq_empty, Finset.sum_empty]
     exact (isZero_zero X.Modules).eq_of_src _ _
   | succ n ih =>
-    exact biprodPow_total_succ_aux G (G.biprodPow n) n (biprodPowProj G n) (biprodPowIncl G n) ih
+    exact biprodPow_total_succ_aux G ((biprodPow G n)) n (biprodPowProj G n) (biprodPowIncl G n) ih
 
 /-! ### Additivity of the forgetful functor to presheaves of abelian groups -/
 
@@ -275,7 +277,7 @@ theorem bijective_sum_map_biprodPowIncl (F : X.Modules ⥤ AddCommGrpCat.{u}) [F
             Scheme.Modules.biprodPowIncl G n j)) z
         = ∑ j : Fin n, F.map (Scheme.Modules.biprodPowProj G n j ≫
             Scheme.Modules.biprodPowIncl G n j) z :=
-      map_sum (AddMonoidHom.mk' (fun ψ : F.obj (G.biprodPow n) ⟶ F.obj (G.biprodPow n) => ψ z)
+      map_sum (AddMonoidHom.mk' (fun ψ : F.obj ((AlgebraicGeometry.Scheme.Modules.biprodPow G n)) ⟶ F.obj ((AlgebraicGeometry.Scheme.Modules.biprodPow G n)) => ψ z)
         fun a b => AddCommGrpCat.hom_add_apply a b z) _ _
     simp only [map_map_apply]
     rw [← hsum, ← F.map_sum, Scheme.Modules.biprodPow_total, F.map_id]
@@ -332,9 +334,9 @@ satisfiable and its conclusion is not vacuous: the morphism `𝒢^{⊞ n} ⟶ �
 the `n` inclusions is invertible, its stalkwise hypothesis being exactly
 `AlgebraicGeometry.bijective_sum_map_biprodPowIncl`. -/
 theorem isIso_biprodPowDesc_biprodPowIncl (G : X.Modules) (n : ℕ) :
-    IsIso (Scheme.Modules.biprodPowDesc G (G.biprodPow n) n
+    IsIso (Scheme.Modules.biprodPowDesc G ((AlgebraicGeometry.Scheme.Modules.biprodPow G n)) n
       (Scheme.Modules.biprodPowIncl G n)) := by
-  refine isIso_biprodPowDesc_of_bijective_sum_stalkMap G (G.biprodPow n) n
+  refine isIso_biprodPowDesc_of_bijective_sum_stalkMap G ((AlgebraicGeometry.Scheme.Modules.biprodPow G n)) n
     (Scheme.Modules.biprodPowIncl G n) fun x => ?_
   have hFadd := Scheme.Modules.toPresheaf_stalkFunctor_additive X x
   exact bijective_sum_map_biprodPowIncl
@@ -343,3 +345,4 @@ theorem isIso_biprodPowDesc_biprodPowIncl (G : X.Modules) (n : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

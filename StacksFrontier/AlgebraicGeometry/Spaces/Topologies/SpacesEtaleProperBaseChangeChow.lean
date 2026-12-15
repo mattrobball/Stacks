@@ -61,20 +61,22 @@ All names are in the namespace `AlgebraicGeometry.BigEtaleSpaceSite`.
 * [Stacks Project, Tag 0DFX](https://stacks.math.columbia.edu/tag/0DFX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Homology.DerivedSquare (derivedSquare totalRightDerived totalRightDerivedUnit)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Every morphism of represented algebraic spaces is the Yoneda image of a morphism of the
 site. -/
@@ -92,7 +94,7 @@ theorem exists_isPullback_yonedaSpace {Y : AlgebraicSpaces B S hS} {Z V : BigFpp
   obtain ⟨P, ⟨r⟩⟩ := (isRepresentable_pullback_algebraicSpaces B S hS
     (Functor.IsRepresentable.mk' (Iso.refl (yoneda.obj Z)))
     (Functor.IsRepresentable.mk' (Iso.refl (yoneda.obj V))) h v).has_representation
-  let e : yonedaSpace B S hS P ≅ pullback h v :=
+  let e : yonedaSpace B S hS P ≅ Limits.pullback h v :=
     (ObjectProperty.fullyFaithfulι _).preimageIso r.toIso
   exact ⟨P, e.hom ≫ pullback.fst h v, e.hom ≫ pullback.snd h v,
     IsPullback.of_iso_pullback ⟨by rw [Category.assoc, Category.assoc, pullback.condition]⟩ e
@@ -101,8 +103,9 @@ theorem exists_isPullback_yonedaSpace {Y : AlgebraicSpaces B S hS} {Z V : BigFpp
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleAbelianInverseImage_additive
 
@@ -182,7 +185,7 @@ space.** Granted Stacks 0A3U (`h0A3U`, which gives proper base change for sheave
 Stacks 0DG0) and the proper base change theorem for schemes on the spaces-étale sites (`hrep`),
 cohomology commutes with base change for every proper morphism `h : h_Z ⟶ Y`. -/
 theorem cohomologyCommutesWithBaseChange_of_yonedaSpace
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
     (hrep : RepresentableProperBaseChange T) {Y : T.Spaces}
@@ -408,7 +411,7 @@ sheaf of `ℤ/nℤ`-modules**, `n > 0`, when cohomology commutes with base chang
 `h ≫ f`, granted Stacks 0A3U (`h0A3U`, which gives proper base change for sheaves of sets,
 Stacks 0DG0). -/
 theorem isIso_spacesEtaleDerivedBaseChange_app_smallEtalePushforward_toSheaf
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
     {X Y Z : T.Spaces} (f : Y ⟶ X) (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
@@ -506,11 +509,11 @@ theorem isIso_homology_spacesEtaleDerivedBaseChange_app_of_isGE {X Y X' Y' : T.S
   have h₁ : ((totalRightDerived (smallEtalePushforward T f) ⋙
       (CategoryTheory.Sites.abelianInverseImage (smallEtaleMorphism T g)).mapDerivedCategory).obj
         E).IsGE 0 :=
-    Functor.isGE_obj_mapDerivedCategory _ _ 0
+    CategoryTheory.Functor.isGE_obj_mapDerivedCategory _ _ 0
       (Stacks.DerivedFunctor.isGE_totalRightDerived_obj _ E 0)
   have : ((CategoryTheory.Sites.abelianInverseImage
       (smallEtaleMorphism T g')).mapDerivedCategory.obj E).IsGE 0 :=
-    Functor.isGE_obj_mapDerivedCategory _ E 0 inferInstance
+    CategoryTheory.Functor.isGE_obj_mapDerivedCategory _ E 0 inferInstance
   have h₂ : (((CategoryTheory.Sites.abelianInverseImage
         (smallEtaleMorphism T g')).mapDerivedCategory ⋙
       totalRightDerived (smallEtalePushforward T f')).obj E).IsGE 0 :=
@@ -552,7 +555,7 @@ theorem exists_mono_smallEtalePushforward_toSheaf_injective {Y : T.Spaces}
 given a proper surjection `h : h_Z ⟶ Y` for which cohomology commutes with base change, as it
 does for `h ≫ f`, and granted Stacks 0A3U (`h0A3U`). -/
 theorem isIso_spacesEtaleDerivedBaseChange_app_of_nsmul_id_eq_zero
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
     {X Y : T.Spaces} (f : Y ⟶ X) (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
@@ -777,11 +780,11 @@ change for sheaves of sets, Stacks 0DG0) and the proper base change theorem for 
 spaces-étale sites (`hrep`), cohomology commutes with base change for every proper morphism
 `f : Y ⟶ h_V` to the space represented by an affine scheme. -/
 theorem cohomologyCommutesWithBaseChange_of_isProper_toAffine
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
     (hrep : RepresentableProperBaseChange T) {V : BigFppfOver T.fppfSite S T.fppf_mem}
-    (hV : IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V)) {Y : T.Spaces}
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V)) {Y : T.Spaces}
     (f : Y ⟶ Space.yonedaSpace T.fppfSite S T.fppf_mem V)
     (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom) :
     CohomologyCommutesWithBaseChange T f := by
@@ -803,7 +806,7 @@ theorem cohomologyCommutesWithBaseChange_of_isProper_toAffine
 (`AlgebraicGeometry.BigEtaleSpaceSite.AffineBaseProperBaseChange`), granted Stacks 0A3U (`h0A3U`,
 which gives Stacks 0DG0) and the proper base change theorem for schemes (`hrep`). -/
 theorem affineBaseProperBaseChange
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
     (hrep : RepresentableProperBaseChange T) : AffineBaseProperBaseChange T :=
@@ -829,10 +832,10 @@ Both inputs are theorems: `h0A3U` is
 `Stacks.EtaleCohomology.cohomologyCommutesWithBaseChange_of_isProper`, so Stacks 0DG3 is this
 statement with those two supplied. -/
 theorem isIso_spacesEtaleDerivedBaseChange_app_of_isProper_of_representable
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f)
     {X Y X' Y' : T.Spaces} (f : Y ⟶ X) (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
     (g : X' ⟶ X) (g' : Y' ⟶ Y) (f' : Y' ⟶ X') (sq : IsPullback g' f' f g)
@@ -854,10 +857,10 @@ Both inputs are theorems: `h0A3U` is
 `Stacks.EtaleCohomology.cohomologyCommutesWithBaseChange_of_isProper`, so Stacks 0DG2 is this
 statement with those two supplied. -/
 theorem isIso_spacesEtaleDerivedBaseChange_app_singleFunctor_of_isProper_of_representable
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f)
     {X Y X' Y' : T.Spaces} (f : Y ⟶ X) (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
     (g : X' ⟶ X) (g' : Y' ⟶ Y) (f' : Y' ⟶ X') (sq : IsPullback g' f' f g)
@@ -871,3 +874,4 @@ theorem isIso_spacesEtaleDerivedBaseChange_app_singleFunctor_of_isProper_of_repr
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

@@ -82,11 +82,13 @@ With this bridge, Stacks 04EP is proved for the points of this file.
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite PresheafPushforwardStalkAdjunction
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite PresheafPushforwardStalkAdjunction
 
 universe w
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type w} [SmallCategory C] [HasPullbacks C] (J : GrothendieckTopology C)
 
@@ -116,7 +118,7 @@ structure SitePoint where
 
 namespace SitePoint
 
-variable {J} (p : J.SitePoint)
+variable {J} (p : (SitePoint J))
 
 /-- Condition (1) of a point for covering sieves: every element of `u(U)` comes from `u(Y)`
 along some arrow `Y ⟶ U` of a covering sieve of `U`. -/
@@ -333,3 +335,4 @@ theorem isIso_abelianPresheafStalk_map_toSheafify (F : Cᵒᵖ ⥤ AddCommGrpCat
 end SitePoint
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

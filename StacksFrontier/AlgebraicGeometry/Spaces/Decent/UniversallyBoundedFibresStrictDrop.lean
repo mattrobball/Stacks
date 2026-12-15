@@ -90,16 +90,18 @@ derivation of that hypothesis from the graph splitting
 * [Stacks Project, Tag 09YB](https://stacks.math.columbia.edu/tag/09YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The base change of `σ` to the canonical fibre of `Ψ` over `ξ` is an open immersion of
 schemes, being a base change of one. It is stated separately so that it is in scope as a local
@@ -137,7 +139,7 @@ theorem exists_le_isFiniteLocallyFreeOfRank_pullback_snd_of_isOpenImmersion
     (hopen : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map σ))
     {k : Type u} [Field k] {T : BigFppfOver B S hS}
-    (hA : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
+    (hA : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
     (ξ : yoneda.obj T ⟶ X)
     {Q : BigFppfOver B S hS} (q : Q ⟶ T) (c : yoneda.obj Q ⟶ yoneda.obj W) {r₀ : ℕ}
     (hrank₀ : IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) r₀)
@@ -196,7 +198,7 @@ theorem exists_isFiniteLocallyFreeOfRank_le_of_isOpenImmersion_of_fibre
     (hopen : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map σ))
     (d : ℕ) {k : Type u} [Field k] {T : BigFppfOver B S hS}
-    (hA : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
+    (hA : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
     (ξ : yoneda.obj T ⟶ X)
     (hbnd : ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ T) (c : yoneda.obj Q ⟶ yoneda.obj W) (r : ℕ),
       r ≤ d ∧
@@ -231,7 +233,7 @@ theorem exists_isFiniteLocallyFreeOfRank_lt_of_isOpenImmersion_of_omits
     (hopen : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map σ))
     (d : ℕ) {k : Type u} [Field k] {T : BigFppfOver B S hS}
-    (hA : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
+    (hA : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
     (ξ : yoneda.obj T ⟶ X)
     (hbnd : ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ T) (c : yoneda.obj Q ⟶ yoneda.obj W) (r : ℕ),
       r ≤ d ∧
@@ -276,7 +278,7 @@ theorem isFiniteLocallyFreeOfRank_lt_of_isOpenImmersion_of_omits
     (hopen : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map σ))
     (d : ℕ) {k : Type u} [Field k] {T : BigFppfOver B S hS}
-    (hA : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
+    (hA : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
     (ξ : yoneda.obj T ⟶ X)
     (hbnd : ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ T) (c : yoneda.obj Q ⟶ yoneda.obj W) (r : ℕ),
       r ≤ d ∧
@@ -311,7 +313,7 @@ theorem hasUniversallyBoundedFibers_of_isOpenImmersion
       ((BigFppfOver.toScheme B S hS).map σ))
     (d : ℕ)
     (hbnd : ∀ (k : Type u) (_ : Field k) (T : BigFppfOver B S hS)
-      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
+      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
       (ξ : yoneda.obj T ⟶ X),
       ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ T) (c : yoneda.obj Q ⟶ yoneda.obj W) (r : ℕ),
         r ≤ d ∧
@@ -341,14 +343,14 @@ theorem hasUniversallyBoundedFibers_of_isOpenImmersion_of_omits
       ((BigFppfOver.toScheme B S hS).map σ))
     (d : ℕ)
     (hbnd : ∀ (k : Type u) (_ : Field k) (T : BigFppfOver B S hS)
-      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
+      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
       (ξ : yoneda.obj T ⟶ X),
       ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ T) (c : yoneda.obj Q ⟶ yoneda.obj W) (r : ℕ),
         r ≤ d ∧
           IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) r ∧
           IsPullback c (yoneda.map q) Ψ ξ)
     (homit : ∀ (k : Type u) (_ : Field k) (T : BigFppfOver B S hS)
-      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
+      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
       (ξ : yoneda.obj T ⟶ X),
       ∃ x : (BigFppfOver.toScheme B S hS).obj (hΨ.pullback ξ),
         x ∉ Set.range ((BigFppfOver.toScheme B S hS).map
@@ -364,3 +366,4 @@ theorem hasUniversallyBoundedFibers_of_isOpenImmersion_of_omits
 end AlgebraicGeometry.Space
 
 end
+end Stacks

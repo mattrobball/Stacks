@@ -93,13 +93,15 @@ extension-by-zero adjunction.
 * [Stacks Project, Tag 0E8I](https://stacks.math.columbia.edu/tag/0E8I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe m w v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### Generic auxiliaries -/
 
@@ -195,7 +197,7 @@ noncomputable abbrev extendSheaf :
 /-- The adjunction `j_{U!} ⊣ j_U^*` on ordinary sheaves of modules. -/
 noncomputable abbrev extendSheafAdjunction :
     extendSheaf.{m} O U ⊣
-      overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U :=
+      _root_.SheafOfModules.overFunctor.{max u v m} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U :=
   extensionByZeroAdjunction.{m, w, v, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U
 
 /-- **The right `A`-action on the degreewise extension by zero of a right graded `A_U`-module.**
@@ -567,3 +569,4 @@ theorem gradedHomOfDegreeExtendEquiv_naturality_right
 end SheafOfModules
 
 end
+end Stacks

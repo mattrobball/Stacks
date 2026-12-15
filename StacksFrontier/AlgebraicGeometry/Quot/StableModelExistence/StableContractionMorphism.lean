@@ -48,7 +48,7 @@ theorem IsStableContraction.comp_iso {f : X ⟶ Spec (.of k)} {gY : Y ⟶ Spec (
     (hR : ∀ i : ℕ, 0 < i → IsZero (((Scheme.Modules.pushforward c).rightDerived i).obj
       (SheafOfModules.unit X.ringCatSheaf)))
     (hglob : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ gY.appTop))
-    (hstable : HasGenusTwoNoRationalTailNoRationalBridge k gY)
+    (hstable : AlgebraicGeometry.HasGenusTwoNoRationalTailNoRationalBridge k gY)
     (gY' : Y' ⟶ Spec (.of k)) (e : Y ≅ Y') (he : e.hom ≫ gY' = gY) :
     IsStableContraction f gY' (c ≫ e.hom) := by
   have : IsProper gY := h.isProper
@@ -69,11 +69,11 @@ theorem IsStableContraction.comp_iso {f : X ⟶ Spec (.of k)} {gY : Y ⟶ Spec (
     Stacks.Curves.hasAtWorstNodalSingularities_of_isIso gY gY' h.topologicalKrullDim_eq e.inv
       (𝟙 _) hw' h.hasAtWorstNodalSingularities
   have hglob' : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ gY'.appTop) :=
-    isIso_ΓSpecIso_inv_comp_appTop_of_iso (𝟙 _) gY' gY e.hom hw hglob
+    AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_of_iso (𝟙 _) gY' gY e.hom hw hglob
   obtain ⟨hg2, htail, hpr, hbridge⟩ :=
-    HasGenusTwoNoRationalTailNoRationalBridge.of_iso (𝟙 _) gY' gY e.hom hw hstable
+    AlgebraicGeometry.HasGenusTwoNoRationalTailNoRationalBridge.of_iso (𝟙 _) gY' gY e.hom hw hstable
   have hO : IsIso (SheafOfModules.unitToPushforwardObjUnit e.hom.toRingCatSheafHom) :=
-    isIso_unitToPushforwardObjUnit_of_forall_isIso_app _ fun W =>
+    AlgebraicGeometry.isIso_unitToPushforwardObjUnit_of_forall_isIso_app _ fun W =>
       Functor.map_isIso (forget₂ CommRingCat RingCat) (e.hom.app W.unop)
   let : Y'.Over (Spec (.of k)) := ⟨gY'⟩
   have : IsProper (Y' ↘ Spec (.of k)) := inferInstanceAs (IsProper gY')
@@ -82,7 +82,7 @@ theorem IsStableContraction.comp_iso {f : X ⟶ Spec (.of k)} {gY : Y ⟶ Spec (
     isIso_unitToPushforwardObjUnit_comp c e.hom h.isIso_unitToPushforwardObjUnit hO, ?_, ?_⟩
   · exact (Stacks.Models.SpecialFibreIso.isZero_rightDerived_unit_of_isAffineHom e.hom 1
       one_pos).of_iso (rightDerivedCompUnitIso c e.hom h.isIso_unitToPushforwardObjUnit hR 1)
-  · exact isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y' hdim hnodal htail
+  · exact AlgebraicGeometry.isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y' hdim hnodal htail
       hbridge hg2
 
 end Stacks.Curves.StableModel
@@ -100,19 +100,19 @@ theorem exists_modelHom_of_isStableContraction
     (hc₀ : Stacks.Curves.StableModel.IsStableContraction S.specialFiberToSpec g₀ c₀)
     (L₀ : Y₀.Modules) [SheafOfModules.IsInvertible Y₀.toRingedSpace.presheaf
       (structureSheafRing Y₀.toRingedSpace).property L₀]
-    (hL₀ : Scheme.Modules.IsAmple Y₀ L₀)
+    (hL₀ : AlgebraicGeometry.Scheme.Modules.IsAmple Y₀ L₀)
     {P : Scheme.{u}} (q : P ⟶ Spec (.of S.R)) [IsProper q] [IsLocallyNoetherian P]
     (φ : S.X ⟶ P) (hφ : φ ≫ q = S.X_to_R)
     (A : P.Modules) [SheafOfModules.IsInvertible P.toRingedSpace.presheaf
       (structureSheafRing P.toRingedSpace).property A]
-    (hA : Scheme.Modules.IsAmple P A)
+    (hA : AlgebraicGeometry.Scheme.Modules.IsAmple P A)
     (α : (Scheme.Modules.pullback c₀).obj L₀ ≅
       (Scheme.Modules.pullback S.specialFiberι).obj ((Scheme.Modules.pullback φ).obj A)) :
     ∃ (Y : Scheme.{u}) (pY : Y ⟶ Spec (.of S.R))
-      (eK : S.C ≅ pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))))
+      (eK : S.C ≅ Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))))
       (c : S.X ⟶ Y) (hc : c ≫ pY = S.X_to_R),
       IsModel S.C_to_K pY eK ∧ IsProper pY ∧ IsModelHom S.X_to_R pY S.genericFiberIso eK c ∧
-        ∃ e₀ : pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) ≅ Y₀,
+        ∃ e₀ : Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) ≅ Y₀,
           e₀.hom ≫ g₀ = pullback.snd _ _ ∧ S.specialFiberMap pY c hc ≫ e₀.hom = c₀ := by
   obtain ⟨Y, c, π, hcπ, hcp, hπ, hsurj, hO, -, hflat⟩ :=
     S.exists_steinFactorization_model q φ hφ
@@ -148,20 +148,20 @@ the contraction: `cZ` is the first factor of a Stein factorization, and its spec
 stable contraction `c₀` of `Y_k` followed by an isomorphism of targets over `k`. -/
 theorem exists_stableContraction_of_isMinimalModel (R K : Type u) [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K] {C Y : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (_hc : IsProjective c)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ genus c)
-    (p : Y ⟶ Spec (.of R)) (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmin : IsMinimalModel c p e) (hnod : IsAtWorstNodalOfRelativeDimensionOne p) :
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (_hc : AlgebraicGeometry.IsProjective c)
+    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ AlgebraicGeometry.genus c)
+    (p : Y ⟶ Spec (.of R)) (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmin : IsMinimalModel c p e) (hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p) :
     ∃ (Z : Scheme.{u}) (pZ : Z ⟶ Spec (.of R))
-      (eZ : C ≅ pullback pZ (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+      (eZ : C ≅ Limits.pullback pZ (Spec.map (CommRingCat.ofHom (algebraMap R K))))
       (cZ : Y ⟶ Z) (hcZ : cZ ≫ pZ = p),
       IsModel c pZ eZ ∧ IsProper pZ ∧ IsModelHom p pZ e eZ cZ ∧
         Stacks.Curves.StableModel.IsStableContraction
-          (pullback.snd p (ContractionUniquenessComplete.closedPoint R))
-          (pullback.snd pZ (ContractionUniquenessComplete.closedPoint R))
-          (ContractionUniquenessComplete.specialMap p pZ cZ hcZ) ∧
-        IsAtWorstNodalOfRelativeDimensionOne pZ ∧
-          ∀ s, IsStableFibreOfGenus (genus c) pZ s := by
+          (pullback.snd p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R))
+          (pullback.snd pZ (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R))
+          (AlgebraicGeometry.ContractionUniquenessComplete.specialMap p pZ cZ hcZ) ∧
+        AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne pZ ∧
+          ∀ s, AlgebraicGeometry.IsStableFibreOfGenus (AlgebraicGeometry.genus c) pZ s := by
   clear _hc
   have := hmin.isProper
   let S := regularProperModelSituation c hmin.curveProjective p e hmin.isModel hmin.regular
@@ -170,16 +170,16 @@ theorem exists_stableContraction_of_isMinimalModel (R K : Type u) [CommRing R] [
     S.specialFiber_standing hmin.not_hasExceptionalCurveOfFirstKind hnod
   have := hprop
   have := hglob
-  have hgS : 2 ≤ genus S.specialFiberToSpec := hgen ▸ hg
+  have hgS : 2 ≤ AlgebraicGeometry.genus S.specialFiberToSpec := hgen ▸ hg
   -- the stable contraction of the special fibre ([Stacks, Tag 0E3Q])
   obtain ⟨Y₀, g₀, c₀, hseq, -, hbridge⟩ :=
-    IsIteratedContractionOfRationalBridges.exists_forall_not_isRationalBridge (k := S.k)
+    AlgebraicGeometry.IsIteratedContractionOfRationalBridges.exists_forall_not_isRationalBridge (k := S.k)
       (fX := S.specialFiberToSpec) hdim hnodal
   have hc₀ := hseq.isStableContraction hdim hnodal htail hgS hbridge
   obtain ⟨hYp, hYdim, hYglob, hYnodal, hYgenus, -, -⟩ :=
     hseq.standing_target inferInstance hdim inferInstance hnodal
   have hYtail : let : Y₀.Over (Spec (.of S.k)) := ⟨g₀⟩
-      ∀ D : Y₀.IdealSheafData, ¬ IsRationalTail S.k Y₀ D := by
+      ∀ D : Y₀.IdealSheafData, ¬ AlgebraicGeometry.IsRationalTail S.k Y₀ D := by
     let : S.specialFiber.Over (Spec (.of S.k)) := ⟨S.specialFiberToSpec⟩
     let : Y₀.Over (Spec (.of S.k)) := ⟨g₀⟩
     have : IsProper (Y₀ ↘ Spec (.of S.k)) := hYp
@@ -194,10 +194,10 @@ theorem exists_stableContraction_of_isMinimalModel (R K : Type u) [CommRing R] [
     obtain ⟨eω⟩ := hseq.nonempty_pullback_dualizingSheafOverField_iso hdim hnodal
     exact Stacks.Curves.forall_not_isRationalTail_of_pullback_dualizingSheafOverField_iso
       hdim hnodal hYdim hYnodal htail hgS c₀ hseq.comp_structureMorphism
-      (c₀.surjective_of_isIso_app fun U =>
+      ((AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app c₀) fun U =>
         Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c₀
           hc₀.isIso_unitToPushforwardObjUnit U).surj eω
-  have hYstable : HasGenusTwoNoRationalTailNoRationalBridge S.k g₀ :=
+  have hYstable : AlgebraicGeometry.HasGenusTwoNoRationalTailNoRationalBridge S.k g₀ :=
     ⟨hYgenus ▸ hgS, hYtail, hYp, fun D => hbridge D hYp⟩
   -- an invertible module on the model restricting to a pullback of an ample module on `Y₀`
   obtain ⟨M, hM, L₀, hL₀i, hL₀, ⟨α⟩⟩ :=
@@ -207,10 +207,10 @@ theorem exists_stableContraction_of_isMinimalModel (R K : Type u) [CommRing R] [
     S.exists_projectiveSpace_pullback_iso hc₀ M L₀ hL₀ α
   -- the contraction of its Stein factorization
   obtain ⟨Z, pZ, eZ, cZ, hcZ, hmod, hpZ, hhom, e₀, he₀, hsp⟩ : ∃ (Z : Scheme.{u})
-      (pZ : Z ⟶ Spec (.of R)) (eZ : C ≅ pullback pZ (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+      (pZ : Z ⟶ Spec (.of R)) (eZ : C ≅ Limits.pullback pZ (Spec.map (CommRingCat.ofHom (algebraMap R K))))
       (cZ : Y ⟶ Z) (hcZ : cZ ≫ pZ = p),
       IsModel c pZ eZ ∧ IsProper pZ ∧ IsModelHom p pZ e eZ cZ ∧
-        ∃ e₀ : pullback pZ
+        ∃ e₀ : Limits.pullback pZ
             (Spec.map (CommRingCat.ofHom (algebraMap R (IsLocalRing.ResidueField R)))) ≅ Y₀,
           e₀.hom ≫ g₀ = pullback.snd _ _ ∧ S.specialFiberMap pZ cZ hcZ ≫ e₀.hom = c₀ :=
     S.exists_modelHom_of_isStableContraction hc₀ L₀' hL₀' q φ hφ A hA α'
@@ -221,13 +221,13 @@ theorem exists_stableContraction_of_isMinimalModel (R K : Type u) [CommRing R] [
     e₀ he₀ hYp hYdim hYglob hYnodal (hYgenus.trans hgen) hYstable
   -- the special fibre of the contraction is a stable contraction
   have hst := hc₀.comp_iso (S.isZero_rightDerived_unit_of_isStableContraction hc₀) hYglob
-    hYstable (pullback.snd pZ (ContractionUniquenessComplete.closedPoint R)) e₀.symm
+    hYstable (pullback.snd pZ (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R)) e₀.symm
     ((Iso.inv_comp_eq e₀).mpr he₀.symm)
-  have hsp' : c₀ ≫ e₀.symm.hom = ContractionUniquenessComplete.specialMap p pZ cZ hcZ :=
+  have hsp' : c₀ ≫ e₀.symm.hom = AlgebraicGeometry.ContractionUniquenessComplete.specialMap p pZ cZ hcZ :=
     ((Iso.eq_comp_inv e₀).mpr hsp).symm
   have hst' : Stacks.Curves.StableModel.IsStableContraction
-      (pullback.snd p (ContractionUniquenessComplete.closedPoint R))
-      (pullback.snd pZ (ContractionUniquenessComplete.closedPoint R)) (c₀ ≫ e₀.symm.hom) := hst
+      (pullback.snd p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R))
+      (pullback.snd pZ (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R)) (c₀ ≫ e₀.symm.hom) := hst
   exact ⟨Z, pZ, eZ, cZ, hcZ, hmod, hpZ, hhom, hsp' ▸ hst', hnodZ, hfib⟩
 
 end Stacks.Models

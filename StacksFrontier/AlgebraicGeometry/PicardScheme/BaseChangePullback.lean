@@ -55,12 +55,12 @@ end Stacks.Limits
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS)
 
 /-- The base change of a morphism `a : U ⟶ T` of test schemes sits in a pullback square over `a`
 itself: `X_U = X_T ×_T U`. -/
-theorem baseChangeMap_isPullback_proj {U T : BigFppfOver B S hS} (a : U ⟶ T) :
+theorem baseChangeMap_isPullback_proj {U T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T) :
     IsPullback (baseChangeMap B hX hS f a) (baseChangeProj B hX hS f U)
       (baseChangeProj B hX hS f T) (B.inclusion.map a.left) := by
   have hfst : baseChangeMap B hX hS f a ≫
@@ -78,7 +78,7 @@ theorem baseChangeMap_isPullback_proj {U T : BigFppfOver B S hS} (a : U ⟶ T) :
 
 /-- **The base change of a pullback square of test schemes is a pullback square**:
 `X_{U ×_T V} = X_U ×_{X_T} X_V`. -/
-theorem baseChangeMap_isPullback {W U V T : BigFppfOver B S hS} (p : W ⟶ U) (q : W ⟶ V)
+theorem baseChangeMap_isPullback {W U V T : AlgebraicGeometry.BigFppfOver B S hS} (p : W ⟶ U) (q : W ⟶ V)
     (a : U ⟶ T) (b : V ⟶ T)
     (h : IsPullback (B.inclusion.map p.left) (B.inclusion.map q.left)
       (B.inclusion.map a.left) (B.inclusion.map b.left))
@@ -96,15 +96,15 @@ theorem exists_isPullback_bigFppfSite {U V T : B.Schemes} (a : U ⟶ T) (b : V �
     ∃ (W : B.Schemes) (p : W ⟶ U) (q : W ⟶ V),
       IsPullback (B.inclusion.map p) (B.inclusion.map q)
         (B.inclusion.map a) (B.inclusion.map b) :=
-  ⟨B.obj (Scheme.size_pullback_lt a.hom b.hom U.property V.property),
+  ⟨B.obj (AlgebraicGeometry.Scheme.size_pullback_lt a.hom b.hom U.property V.property),
     ObjectProperty.homMk (pullback.fst a.hom b.hom),
     ObjectProperty.homMk (pullback.snd a.hom b.hom),
     IsPullback.of_hasPullback a.hom b.hom⟩
 
 /-- Two morphisms of test schemes with the same target have a fibre product among the test
 schemes. -/
-theorem exists_isPullback_bigFppfOver {U V T : BigFppfOver B S hS} (a : U ⟶ T) (b : V ⟶ T) :
-    ∃ (W : BigFppfOver B S hS) (p : W ⟶ U) (q : W ⟶ V), p ≫ a = q ≫ b ∧
+theorem exists_isPullback_bigFppfOver {U V T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T) (b : V ⟶ T) :
+    ∃ (W : AlgebraicGeometry.BigFppfOver B S hS) (p : W ⟶ U) (q : W ⟶ V), p ≫ a = q ≫ b ∧
       IsPullback (B.inclusion.map p.left) (B.inclusion.map q.left)
         (B.inclusion.map a.left) (B.inclusion.map b.left) := by
   obtain ⟨W₀, p₀, q₀, hpb⟩ := exists_isPullback_bigFppfSite B a.left b.left
@@ -115,8 +115,8 @@ theorem exists_isPullback_bigFppfOver {U V T : BigFppfOver B S hS} (a : U ⟶ T)
   · exact Over.OverMorphism.ext hcond
 
 /-- **The fibre product of two base changes over `X_T` is again a base change.** -/
-theorem exists_isPullback_baseChangeMap {U V T : BigFppfOver B S hS} (a : U ⟶ T) (b : V ⟶ T) :
-    ∃ (W : BigFppfOver B S hS) (p : W ⟶ U) (q : W ⟶ V),
+theorem exists_isPullback_baseChangeMap {U V T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T) (b : V ⟶ T) :
+    ∃ (W : AlgebraicGeometry.BigFppfOver B S hS) (p : W ⟶ U) (q : W ⟶ V),
       IsPullback (baseChangeMap B hX hS f p) (baseChangeMap B hX hS f q)
         (baseChangeMap B hX hS f a) (baseChangeMap B hX hS f b) := by
   obtain ⟨W, p, q, hw, hpb⟩ := exists_isPullback_bigFppfOver B hS a b

@@ -112,7 +112,7 @@ private theorem eq_zero_of_isZero {A : AddCommGrpCat.{m}} (hA : IsZero A) (a : T
 over the sheaf of rings for the coarser topology `J'`. The two presheaves of rings are equal; this
 is `SheafOfModules.forget` with its target written in the form to which `J'`-sheafification of
 presheaves of modules applies. -/
-abbrev forgetOfLE : SheafOfModules.{m} R ⥤ PresheafOfModules.{m} (R.ofLE h).obj :=
+abbrev forgetOfLE : SheafOfModules.{m} R ⥤ PresheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj :=
   SheafOfModules.forget R
 
 /-- The functor `forgetOfLE h R` is additive. -/
@@ -131,19 +131,19 @@ variable [HasSheafify J' AddCommGrpCat.{m}] [J'.WEqualsLocallyBijective AddCommG
 /-- **The `J'`-sheafification of a presheaf of `R`-modules**, as a sheaf of modules for the
 coarser topology `J'`. This is the functor `a'` of Stacks 072W for the comparison morphism `ε`. -/
 abbrev sheafificationOfLE :
-    PresheafOfModules.{m} (R.ofLE h).obj ⥤ SheafOfModules.{m} (R.ofLE h) :=
-  PresheafOfModules.sheafification (𝟙 (R.ofLE h).obj)
+    PresheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj ⥤ SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)) :=
+  PresheafOfModules.sheafification (𝟙 ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj)
 
 /-- The sheafification functor `sheafificationOfLE h R` is additive, being a left adjoint. -/
 instance additive_sheafificationOfLE : (sheafificationOfLE.{u, v, r, m} h R).Additive :=
-  (PresheafOfModules.sheafificationAdjunction (𝟙 (R.ofLE h).obj)).left_adjoint_additive
+  (PresheafOfModules.sheafificationAdjunction (𝟙 ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj)).left_adjoint_additive
 
 /-- `a'` preserves finite colimits, being a left adjoint. -/
 instance preservesFiniteColimits_sheafificationOfLE :
     PreservesFiniteColimits (sheafificationOfLE.{u, v, r, m} h R) :=
   have : PreservesColimitsOfSize.{0, 0} (sheafificationOfLE.{u, v, r, m} h R) :=
     (PresheafOfModules.sheafificationAdjunction
-      (𝟙 (R.ofLE h).obj)).leftAdjoint_preservesColimits
+      (𝟙 ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj)).leftAdjoint_preservesColimits
   inferInstance
 
 /-- **`a'` is exact, hence preserves homology.** It preserves finite limits because
@@ -159,7 +159,7 @@ def forgetCompSheafificationOfLEIso :
     forgetOfLE.{u, v, r, m} h R ⋙ sheafificationOfLE.{u, v, r, m} h R ≅
       SheafOfModules.ofLE.{u, v, r, m} h R :=
   Functor.isoWhiskerLeft (SheafOfModules.ofLE.{u, v, r, m} h R)
-      (asIso (PresheafOfModules.sheafificationAdjunction (𝟙 (R.ofLE h).obj)).counit) ≪≫
+      (asIso (PresheafOfModules.sheafificationAdjunction (𝟙 ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj)).counit) ≪≫
     (SheafOfModules.ofLE.{u, v, r, m} h R).rightUnitor
 
 end Sheafification
@@ -171,7 +171,7 @@ variable [HasSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrp
 
 /-- Evaluation of presheaves of modules at an object is exact, hence preserves homology. -/
 instance preservesHomology_evaluation (U : Cᵒᵖ) :
-    (PresheafOfModules.evaluation.{m} (R.ofLE h).obj U).PreservesHomology :=
+    (PresheafOfModules.evaluation.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj U).PreservesHomology :=
   Functor.preservesHomologyOfExact _
 
 /-- **The cohomology presheaf computes cohomology over an object.** The value at `U` of the `p`-th
@@ -180,18 +180,18 @@ right derived functor of the forgetful functor to presheaves of modules is the c
 at `U` is exact. -/
 def moduleCohomologyIso (p : ℕ) (M : SheafOfModules.{m} R) (U : C) :
     moduleCohomology R U p M ≅
-      (PresheafOfModules.evaluation.{m} (R.ofLE h).obj (op U)).obj
+      (PresheafOfModules.evaluation.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj (op U)).obj
         (((forgetOfLE.{u, v, r, m} h R).rightDerived p).obj M) :=
-  (Functor.rightDerivedCompIso (forgetOfLE.{u, v, r, m} h R)
-    (PresheafOfModules.evaluation.{m} (R.ofLE h).obj (op U)) p).app M
+  (CategoryTheory.Functor.rightDerivedCompIso (forgetOfLE.{u, v, r, m} h R)
+    (PresheafOfModules.evaluation.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj (op U)) p).app M
 
 /-- The sections of the cohomology presheaf over an object with vanishing cohomology form a zero
 group. -/
 theorem isZero_cohomologyPresheaf_obj (p : ℕ) (M : SheafOfModules.{m} R) (U : C)
     (hU : IsZero (moduleCohomology R U p M)) :
-    IsZero (((PresheafOfModules.toPresheaf.{m} (R.ofLE h).obj).obj
+    IsZero (((PresheafOfModules.toPresheaf.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj).obj
       (((forgetOfLE.{u, v, r, m} h R).rightDerived p).obj M)).obj (op U)) :=
-  (forget₂ (ModuleCat.{m} ((R.ofLE h).obj.obj (op U))) AddCommGrpCat.{m}).map_isZero
+  (forget₂ (ModuleCat.{m} (((CategoryTheory.Sheaf.ofLE (F := R) h)).obj.obj (op U))) AddCommGrpCat.{m}).map_isZero
     (IsZero.of_iso hU (moduleCohomologyIso.{u, v, r, m} h R p M U).symm)
 
 variable [HasSheafify J' AddCommGrpCat.{m}] [J'.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -205,8 +205,8 @@ one is the `J'`-sheafification of the cohomology presheaf `U ↦ H^p_J(U, -)`, t
 def rightDerivedOfLEIso (p : ℕ) :
     (SheafOfModules.ofLE.{u, v, r, m} h R).rightDerived p ≅
       (forgetOfLE.{u, v, r, m} h R).rightDerived p ⋙ sheafificationOfLE.{u, v, r, m} h R :=
-  (Functor.rightDerivedIsoOfNatIso (forgetCompSheafificationOfLEIso.{u, v, r, m} h R) p).symm ≪≫
-    Functor.rightDerivedCompIso (forgetOfLE.{u, v, r, m} h R)
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso (forgetCompSheafificationOfLEIso.{u, v, r, m} h R) p).symm ≪≫
+    CategoryTheory.Functor.rightDerivedCompIso (forgetOfLE.{u, v, r, m} h R)
       (sheafificationOfLE.{u, v, r, m} h R) p
 
 variable [J'.HasSheafCompose (forget AddCommGrpCat.{m})]
@@ -223,7 +223,7 @@ theorem isZero_rightDerived_ofLE_obj (p : ℕ) (M : SheafOfModules.{m} R) (B : S
     (hB : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{max u v} U, 𝒰.sieve₀ ∈ J' U ∧ ∀ i, 𝒰.X i ∈ B)
     (hvan : ∀ U : C, U ∈ B → IsZero (moduleCohomology R U p M)) :
     IsZero (((SheafOfModules.ofLE.{u, v, r, m} h R).rightDerived p).obj M) := by
-  have hloc : ∀ (U : C) (x : ToType (((PresheafOfModules.toPresheaf.{m} (R.ofLE h).obj).obj
+  have hloc : ∀ (U : C) (x : ToType (((PresheafOfModules.toPresheaf.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj).obj
       (((forgetOfLE.{u, v, r, m} h R).rightDerived p).obj M)).obj (op U))),
       Presheaf.equalizerSieve (X := op U) x 0 ∈ J' U := by
     intro U x
@@ -234,10 +234,10 @@ theorem isZero_rightDerived_ofLE_obj (p : ℕ) (M : SheafOfModules.{m} R) (B : S
     have hz := isZero_cohomologyPresheaf_obj.{u, v, r, m} h R p M (𝒰.X i) (hvan _ (hmem i))
     exact (eq_zero_of_isZero hz _).trans (eq_zero_of_isZero hz _).symm
   refine IsZero.of_iso ?_ ((rightDerivedOfLEIso.{u, v, r, m} h R p).app M)
-  refine isZero_of_isZero_map (SheafOfModules.toSheaf.{m} (R.ofLE h)) ?_
+  refine isZero_of_isZero_map (SheafOfModules.toSheaf.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h))) ?_
   refine IsZero.of_iso
     (SheafifiedHigherDirectImage.isZero_presheafToSheaf_of_locallyZero J' _ hloc) ?_
-  exact (PresheafOfModules.sheafificationCompToSheaf (𝟙 (R.ofLE h).obj)).app
+  exact (PresheafOfModules.sheafificationCompToSheaf (𝟙 ((CategoryTheory.Sheaf.ofLE (F := R) h)).obj)).app
     (((forgetOfLE.{u, v, r, m} h R).rightDerived p).obj M)
 
 /-- **`R^pε_*F = 0` for `p > 0` and `F` in `A`, from assumptions (2) and (3) of Stacks 07A8.**
@@ -258,9 +258,9 @@ section DerivedCategory
 
 variable [IsGrothendieckAbelian.{w} (SheafOfModules.{m} R)]
   [HasDerivedCategory.{dJ} (SheafOfModules.{m} R)]
-  [HasDerivedCategory.{dJ'} (SheafOfModules.{m} (R.ofLE h))]
+  [HasDerivedCategory.{dJ'} (SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h)))]
   (Rε : DerivedCategory (SheafOfModules.{m} R) ⥤
-    DerivedCategory (SheafOfModules.{m} (R.ofLE h)))
+    DerivedCategory (SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h))))
   (ε : (SheafOfModules.ofLE.{u, v, r, m} h R).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rε)
   [Rε.IsRightDerivedFunctor ε
@@ -277,7 +277,7 @@ theorem isZero_homology_derivedPushforward_singleFunctor_obj (p : ℕ) (M : Shea
     (B : Set C)
     (hB : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{max u v} U, 𝒰.sieve₀ ∈ J' U ∧ ∀ i, 𝒰.X i ∈ B)
     (hvan : ∀ U : C, U ∈ B → IsZero (moduleCohomology R U p M)) :
-    IsZero ((DerivedCategory.homologyFunctor (SheafOfModules.{m} (R.ofLE h)) (p : ℤ)).obj
+    IsZero ((DerivedCategory.homologyFunctor (SheafOfModules.{m} ((CategoryTheory.Sheaf.ofLE (F := R) h))) (p : ℤ)).obj
       (Rε.obj ((DerivedCategory.singleFunctor (SheafOfModules.{m} R) 0).obj M))) :=
   IsZero.of_iso (isZero_rightDerived_ofLE_obj.{u, v, r, m} h R p M B hB hvan)
     ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived

@@ -80,7 +80,7 @@ theorem cycleAssociatedToClosedSubscheme_comap_of_isOpenImmersion (C : ChowSitua
 /-- The morphism induced on base changes by an open immersion `j : U ⟶ X` of schemes over `S`:
 the base change of `j` along a morphism `g : T ⟶ S`. -/
 def pullbackRestrict {X S U T : Scheme.{u}} (f : X ⟶ S) (fU : U ⟶ S) (j : U ⟶ X)
-    (h : j ≫ f = fU) (g : T ⟶ S) : (pullback fU g : Scheme.{u}) ⟶ pullback f g :=
+    (h : j ≫ f = fU) (g : T ⟶ S) : (Limits.pullback fU g : Scheme.{u}) ⟶ Limits.pullback f g :=
   pullback.map fU g f g j (𝟙 _) (𝟙 _) (by simpa using h.symm) (by simp)
 
 /-- The base change of an open immersion is compatible with the projections to the two
@@ -340,15 +340,15 @@ theorem restrictedFiberMap_fiberRestrict {X S U T : Scheme.{u}} (f : X ⟶ S) (f
     (j : U ⟶ X) (h : j ≫ f = fU) (g : T ⟶ S) (t : T) :
     fiberRestrict (pullback.snd f g) (pullback.snd fU g) (pullbackRestrict f fU j h g)
           (pullbackRestrict_snd f fU j h g) t ≫
-        restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t =
-      restrictedFiberMap fU (pullback.snd fU g) (pullback.fst fU g) g pullback.condition t ≫
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t =
+      AlgebraicGeometry.restrictedFiberMap fU (pullback.snd fU g) (pullback.fst fU g) g pullback.condition t ≫
         fiberRestrict f fU j h (g t) := by
   refine pullback.hom_ext (?_ : _ ≫ f.fiberι (g t) = _ ≫ f.fiberι (g t))
     (?_ : _ ≫ f.fiberToSpecResidueField (g t) = _ ≫ f.fiberToSpecResidueField (g t))
-  · simp only [Category.assoc, restrictedFiberMap_fiberι, fiberRestrict_fiberι,
+  · simp only [Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι, fiberRestrict_fiberι,
       fiberRestrict_fiberι_assoc, pullbackRestrict_fst]
-    rw [← Category.assoc, ← Category.assoc, restrictedFiberMap_fiberι]
-  · simp only [Category.assoc, restrictedFiberMap_comp_fiberToSpecResidueField,
+    rw [← Category.assoc, ← Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι]
+  · simp only [Category.assoc, AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField,
       fiberRestrict_fiberToSpecResidueField, fiberRestrict_fiberToSpecResidueField_assoc]
 
 /-- The canonical identification of the fibre of a base change with the residue field base change
@@ -376,7 +376,7 @@ subscheme of the source. -/
 theorem flatPullbackWeight_pullbackRestrict (B : FlatBaseChangeSituation.{u}) {X U : Scheme.{u}}
     (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX] (sU : U ⟶ B.base.S) [LocallyOfFiniteType sU]
     (w : U ⟶ X) [IsOpenImmersion w] (hw : w ≫ sX = sU) (k : ℤ)
-    (y : (pullback sU B.g : Scheme.{u})) :
+    (y : (Limits.pullback sU B.g : Scheme.{u})) :
     flatPullbackWeight B.baseChange (pullback.snd sU B.g) (pullback.fst sU B.g) k y =
       flatPullbackWeight B.baseChange (pullback.snd sX B.g) (pullback.fst sX B.g) k
         (pullbackRestrict sX sU w hw B.g y) := by
@@ -401,7 +401,7 @@ open subscheme of the source. -/
 theorem baseChangeCycleCoeff_pullbackRestrict (B : FlatBaseChangeSituation.{u})
     {X U : Scheme.{u}} (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX] (sU : U ⟶ B.base.S)
     [LocallyOfFiniteType sU] (w : U ⟶ X) [IsOpenImmersion w] (hw : w ≫ sX = sU) (k : ℤ)
-    (z : CycleGroup B.base sX k) (y : (pullback sU B.g : Scheme.{u})) :
+    (z : CycleGroup B.base sX k) (y : (Limits.pullback sU B.g : Scheme.{u})) :
     baseChangeCycleCoeff B sU k (cycleGroupRestrict B.base sX sU w hw k z) y =
       baseChangeCycleCoeff B sX k z (pullbackRestrict sX sU w hw B.g y) := by
   have hpt : pullback.fst sX B.g (pullbackRestrict sX sU w hw B.g y) =
@@ -482,7 +482,7 @@ theorem flat_subschemeι_specializationClosure_comp {R : Type u} [CommRing R] [I
   set x₀ := f.fiberι (genericPoint (Spec (.of R))) ξ with hx₀
   have hbase : f.base x₀ = genericPoint (Spec (.of R)) :=
     (f.fiberHomeo (genericPoint (Spec (.of R))) ξ).property
-  have _ : IsIntegral (integralComponentAt x₀).subscheme := isIntegral_integralComponentAt x₀
+  have _ : AlgebraicGeometry.IsIntegral (integralComponentAt x₀).subscheme := isIntegral_integralComponentAt x₀
   have hdom : IsDominant ((integralComponentAt x₀).subschemeι ≫ f) := by
     rw [isDominant_iff, denseRange_iff_closure_range]
     have hrange : Set.range ((integralComponentAt x₀).subschemeι ≫ f).base =

@@ -185,17 +185,17 @@ theorem isQuasicoherent_of_pullback_fpqc {S : Scheme.{u}} {I : Type v} {X : I �
     (M : S.Modules) (h : ∀ i, ((Scheme.Modules.pullback (f i)).obj M).IsQuasicoherent) :
     M.IsQuasicoherent := by
   refine isQuasicoherent_of_pullback_ofArrows_zariski
-    (ofArrows_affineOpens_mem_zariskiPrecoverage S) M fun V => ?_
+    (AlgebraicGeometry.ofArrows_affineOpens_mem_zariskiPrecoverage S) M fun V => ?_
   obtain ⟨n, A, g, a, t, hflat, hcov, hopen, hcomm, hff⟩ :=
-    exists_standardFpqcCovering_over_affineOpen (⟨I, X, f⟩ : PreZeroHypercover S) hf V
+    AlgebraicGeometry.exists_standardFpqcCovering_over_affineOpen (⟨I, X, f⟩ : PreZeroHypercover S) hf V
   have hV : IsAffine V.val.toScheme := V.property
-  refine isQuasicoherent_of_pullback_specMap (piAppTopHom g) hff _ ?_
+  refine isQuasicoherent_of_pullback_specMap (AlgebraicGeometry.piAppTopHom g) hff _ ?_
   refine isQuasicoherent_of_pullback_ofArrows_zariski
-    (ofArrows_specPiEval_mem_zariskiPrecoverage (fun j ↦ Γ(Spec (A j), ⊤))) _ fun k => ?_
+    (AlgebraicGeometry.ofArrows_specPiEval_mem_zariskiPrecoverage (fun j ↦ Γ(Spec (A j), ⊤))) _ fun k => ?_
   have hk : ((Spec (A k)).isoSpec.inv ≫ t k) ≫ f (a k) =
-      (specPiEval (fun j ↦ Γ(Spec (A j), ⊤)) k ≫ Spec.map (piAppTopHom g)) ≫
+      (AlgebraicGeometry.specPiEval (fun j ↦ Γ(Spec (A j), ⊤)) k ≫ Spec.map (AlgebraicGeometry.piAppTopHom g)) ≫
         V.val.toScheme.isoSpec.inv ≫ V.val.ι := by
-    simp [hcomm, specPiEval_comp_specMap_piAppTopHom_assoc]
+    simp [hcomm, AlgebraicGeometry.specPiEval_comp_specMap_piAppTopHom_assoc]
   exact isQuasicoherent_of_iso
     ((Scheme.Modules.pullbackComp _ _).app _ ≪≫ (Scheme.Modules.pullbackComp _ _).app M).symm
     (isQuasicoherent_pullback_of_comp_eq hk M (h (a k)))

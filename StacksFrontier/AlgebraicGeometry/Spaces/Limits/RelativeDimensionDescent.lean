@@ -46,13 +46,15 @@ the limit of a cofiltered inverse system holds already for its base change to so
 * [Stacks Project, Tag 0D4K](https://stacks.math.columbia.edu/tag/0D4K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The fibre-dimension bound as a property of morphisms of schemes -/
 
@@ -60,13 +62,13 @@ namespace AlgebraicGeometry
 property of morphisms of schemes. For a morphism locally of finite type this is the relative
 dimension `≤ d`. -/
 @[ega "IV 9.3.1" "special case"]
-def fiberDimensionLE (d : ℕ) : MorphismProperty Scheme.{u} :=
+def fiberDimensionLE (d : ℕ) : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
   fun _ _ f ↦ ∀ x, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞)
 
 /-- On a morphism locally of finite type the fibre-dimension bound is the relative dimension
 `≤ d`. -/
-theorem fiberDimensionLE_iff_relativeDimensionLE {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (d : ℕ) :
+theorem fiberDimensionLE_iff_relativeDimensionLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (d : ℕ) :
     fiberDimensionLE d f ↔ RelativeDimensionLE f d :=
   Iff.rfl
 
@@ -81,13 +83,13 @@ instance fiberDimensionLE_respectsIso (d : ℕ) :
 
 /-- The pointwise bound on the local dimension of the fibres is the bound on the dimension of
 each whole fibre. -/
-theorem fiberDimensionLE_iff_forall_topologicalKrullDim_fiber_le {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem fiberDimensionLE_iff_forall_topologicalKrullDim_fiber_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (d : ℕ) :
     fiberDimensionLE d f ↔ ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞) := by
   refine ⟨fun h y ↦ ?_, fun h x ↦ (topologicalKrullDimAt_le_topologicalKrullDim _).trans (h (f x))⟩
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z ↦ ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim, ← Scheme.Hom.topologicalKrullDimAt_fiber_fiberι]
+  rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, ← Scheme.Hom.topologicalKrullDimAt_fiber_fiberι]
   exact h _
 
 /-! ### Descending the bound along a limit of schemes -/
@@ -99,23 +101,23 @@ locally of finite type. If the base change of `f₀` to the limit has all fibres
 dimension at most `d`, then so does its base change to some later stage. -/
 theorem exists_fiberDimensionLE_baseChange_of_limitBaseChange
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) {c : Cone D} (hc : IsLimit c) (i₀ : I)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) {c : Cone D} (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀) (d : ℕ)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left]
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left]
     (hlim : fiberDimensionLE d ((Over.pullback (c.π.app i₀)).map f₀).left) :
     ∃ (i : I) (g : i ⟶ i₀), fiberDimensionLE d ((Over.pullback (D.map g)).map f₀).left := by
   classical
-  let X : Over i₀ ⥤ Scheme.{u} := baseChangeDiagram D i₀ X₀
-  let Y : Over i₀ ⥤ Scheme.{u} := baseChangeDiagram D i₀ Y₀
+  let X : Over i₀ ⥤ AlgebraicGeometry.Scheme.{u} := baseChangeDiagram D i₀ X₀
+  let Y : Over i₀ ⥤ AlgebraicGeometry.Scheme.{u} := baseChangeDiagram D i₀ Y₀
   let f : X ⟶ Y := baseChangeDiagramMap D i₀ f₀
   let cX : Cone X := baseChangeCone D c i₀ X₀
   let cY : Cone Y := baseChangeCone D c i₀ Y₀
   have hcX : IsLimit cX := baseChangeConeIsLimit D hc i₀ X₀
   have hcY : IsLimit cY := baseChangeConeIsLimit D hc i₀ Y₀
-  let : ∀ {a b : Over i₀} (g : a ⟶ b), IsAffineHom (Y.map g) := fun g ↦
+  let : ∀ {a b : Over i₀} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (Y.map g) := fun g ↦
     isAffineHom_baseChangeDiagram_map D i₀ Y₀ g
   let : ∀ a : Over i₀, CompactSpace (X.obj a) := fun a ↦
     compactSpace_baseChangeDiagram_obj D i₀ X₀ a
@@ -125,13 +127,13 @@ theorem exists_fiberDimensionLE_baseChange_of_limitBaseChange
     compactSpace_baseChangeDiagram_obj D i₀ Y₀ a
   let : ∀ a : Over i₀, QuasiSeparatedSpace (Y.obj a) := fun a ↦
     quasiSeparatedSpace_baseChangeDiagram_obj D i₀ Y₀ a
-  let : ∀ a : Over i₀, LocallyOfFiniteType (f.app a) := fun a ↦
-    show LocallyOfFiniteType (baseChangeMap (D.map a.hom) X₀ Y₀ f₀) from
+  let : ∀ a : Over i₀, AlgebraicGeometry.LocallyOfFiniteType (f.app a) := fun a ↦
+    show AlgebraicGeometry.LocallyOfFiniteType (baseChangeMap (D.map a.hom) X₀ Y₀ f₀) from
       MorphismProperty.of_isPullback (baseChangeMap_isPullback (D.map a.hom) X₀ Y₀ f₀).flip
         inferInstance
-  let : ∀ a : Over i₀, QuasiCompact (f.app a) := fun a ↦ inferInstance
+  let : ∀ a : Over i₀, AlgebraicGeometry.QuasiCompact (f.app a) := fun a ↦ inferInstance
   let : ∀ {a b : Over i₀} (g : a ⟶ b),
-      IsClosedImmersion (pullback.lift (X.map g) (f.app a) (f.naturality g)) := by
+      AlgebraicGeometry.IsClosedImmersion (pullback.lift (X.map g) (f.app a) (f.naturality g)) := by
     intro a b g
     have hsq := baseChangeDiagramMap_isPullback D i₀ f₀ g
     rw [show pullback.lift (X.map g) (f.app a) (f.naturality g) = hsq.isoPullback.hom from
@@ -158,7 +160,7 @@ theorem exists_fiberDimensionLE_baseChange_of_limitBaseChange
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A local dimension bounded by a natural number `d` is the image of a natural number
@@ -215,3 +217,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

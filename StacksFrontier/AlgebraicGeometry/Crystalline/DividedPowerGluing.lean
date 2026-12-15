@@ -74,11 +74,12 @@ from; an importer that needs a glued construction to unfold during unification r
 * [Stacks Project, Tag 07H1](https://stacks.math.columbia.edu/tag/07H1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction Opposite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -631,7 +632,7 @@ public instance {J : Type u} [Category.{u} J] {X : Scheme.{u}}
     let xi := pullback.fst (d.cover.f i) (d.cover.f j) z
     let xj := pullback.snd (d.cover.f i) (d.cover.f j) z
     obtain ⟨k, ki, kj, xk, hi, hj⟩ := d.directed xi xj
-      (congrArg (fun f : pullback (d.cover.f i) (d.cover.f j) ⟶ X => f z) pullback.condition)
+      (congrArg (fun f : Limits.pullback (d.cover.f i) (d.cover.f j) ⟶ X => f z) pullback.condition)
     refine ⟨k, ki, kj, xk, ?_⟩
     have := d.isOpen j
     apply (pullback.fst (d.cover.f i) (d.cover.f j)).injective
@@ -1076,3 +1077,4 @@ attribute [local implicit_reducible] DividedPowerOpenPresentation.isColimit
 end Crystalline.DividedPowerScheme
 
 end
+end Stacks

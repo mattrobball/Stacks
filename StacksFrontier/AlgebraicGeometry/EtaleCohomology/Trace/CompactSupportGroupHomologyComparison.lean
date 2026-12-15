@@ -24,19 +24,21 @@ coeffaceable there).
 * `AlgebraicGeometry.bijective_compactSupportGroupHomologyComparison_app_one`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
   Stacks.Frobenius Stacks.ContinuousCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] compactSpace_etaleFundamentalGroup
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [IsAlgClosure k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : CompactificationOf (Over.mk f))
@@ -81,7 +83,7 @@ lemma compactSupportRepresentationHomologyZeroCoinvariantsIsoApp_hom_apply
         ((compactSupportRepresentationHomologyZeroIso B X _ Λ f j kbar ρ).hom.hom a) :=
   rfl
 
-omit [Smooth f] [IsAlgClosed kbar] [Fintype Λ] [IsAlgClosure k kbar] [CompactSpace X.obj]
+omit [AlgebraicGeometry.Smooth f] [IsAlgClosed kbar] [Fintype Λ] [IsAlgClosure k kbar] [CompactSpace X.obj]
   [QuasiSeparatedSpace X.obj] in
 /-- The coinvariants functor on a morphism is the map of Tag 03VK on geometric coinvariants. -/
 lemma restrictedCoinvariantsFunctor_map_hom_eq_geometricCoinvariantsMap
@@ -193,3 +195,4 @@ theorem bijective_compactSupportGroupHomologyComparison_app_one
 end AlgebraicGeometry
 
 end
+end Stacks

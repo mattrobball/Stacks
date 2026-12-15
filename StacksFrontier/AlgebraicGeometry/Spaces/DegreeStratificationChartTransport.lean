@@ -124,18 +124,20 @@ Stacks 07S8 nor Stacks 03JI is proved in this file. Stacks 07S8 is
 * [Stacks Project, Tag 03ZW](https://stacks.math.columbia.edu/tag/03ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -188,8 +190,8 @@ private theorem image_sdiff_of_invariant {α β : Type*} (f : α → β) (A C : 
 
 /-- A morphism property respecting isomorphisms cannot distinguish the two projections to the
 same object of two pullbacks of one cospan of schemes. -/
-private theorem property_iff_of_isPullback_isPullback (P : MorphismProperty Scheme.{u})
-    [P.RespectsIso] {Z Y T Q Q' : Scheme.{u}} {g : Z ⟶ Y} {c : T ⟶ Y}
+private theorem property_iff_of_isPullback_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsIso] {Z Y T Q Q' : AlgebraicGeometry.Scheme.{u}} {g : Z ⟶ Y} {c : T ⟶ Y}
     {fst : Q ⟶ Z} {snd : Q ⟶ T} {fst' : Q' ⟶ Z} {snd' : Q' ⟶ T}
     (h : IsPullback fst snd g c) (h' : IsPullback fst' snd' g c) : P snd ↔ P snd' := by
   have he : (h.isoIsPullback _ _ h').hom ≫ snd' = snd := h.isoIsPullback_hom_snd _ _ h'
@@ -200,18 +202,18 @@ private theorem property_iff_of_isPullback_isPullback (P : MorphismProperty Sche
 arbitrary base change along a single morphism which is by itself an fpqc covering. This is
 `AlgebraicGeometry.Space.property_iff_fpqc_singleton_pullback` for a pullback square that need
 not be the chosen one. -/
-private theorem property_iff_snd_of_isPullback_fpqc (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtTarget Scheme.fpqcPrecoverage]
-    {Z Y T Q : Scheme.{u}} {g : Z ⟶ Y} {c : T ⟶ Y} {fst : Q ⟶ Z} {snd : Q ⟶ T}
+private theorem property_iff_snd_of_isPullback_fpqc (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage]
+    {Z Y T Q : AlgebraicGeometry.Scheme.{u}} {g : Z ⟶ Y} {c : T ⟶ Y} {fst : Q ⟶ Z} {snd : Q ⟶ T}
     (h : IsPullback fst snd g c)
-    (hcov : Presieve.singleton c ∈ Scheme.fpqcPrecoverage.coverings Y) : P g ↔ P snd :=
+    (hcov : Presieve.singleton c ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.coverings Y) : P g ↔ P snd :=
   (property_iff_fpqc_singleton_pullback P g c hcov).trans
     (property_iff_of_isPullback_isPullback P (IsPullback.of_hasPullback g c) h)
 
 /-- A morphism property respecting isomorphisms holds of the underlying morphism of schemes of
 one represented base change of a relatively representable morphism exactly when it holds of the
 base change provided by the representability witness. -/
-private theorem property_map_iff_snd_of_isPullback (P : MorphismProperty Scheme.{u})
+private theorem property_map_iff_snd_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {W : BigFppfOver B S hS}
     {g : yoneda.obj W ⟶ X} (hg : yoneda.relativelyRepresentable g)
     {T Q : BigFppfOver B S hS} (ξ : yoneda.obj T ⟶ X)
@@ -249,8 +251,8 @@ of the chart with underlying scheme point `x`.
 
 The field-valued point factors through the residue field at `x`, so the two fibres differ by a
 base change along a morphism of spectra of fields, which is by itself an fpqc covering. -/
-private theorem property_fiberToSpecResidueField_iff (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtTarget Scheme.fpqcPrecoverage]
+private theorem property_fiberToSpecResidueField_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {W : BigFppfOver B S hS}
     {g : yoneda.obj W ⟶ X} (hg : yoneda.relativelyRepresentable g)
     {A : BigFppfOver B S hS} (a : yoneda.obj A ⟶ X)
@@ -259,7 +261,7 @@ private theorem property_fiberToSpecResidueField_iff (P : MorphismProperty Schem
     P (((BigFppfOver.toScheme B S hS).map (hg.snd a)).fiberToSpecResidueField x) ↔
       P ((BigFppfOver.toScheme B S hS).map (hg.snd (yoneda.map p.value ≫ a))) := by
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   obtain ⟨ψ, hψ⟩ := exists_residueFieldHom_comp_fromSpecResidueField
     ((BigFppfOver.toScheme B S hS).map p.value) x
     (fun y => by
@@ -272,7 +274,7 @@ private theorem property_fiberToSpecResidueField_iff (P : MorphismProperty Schem
       (pullback.fst ((BigFppfOver.toScheme B S hS).map p.value)
         ((BigFppfOver.toScheme B S hS).map (hg.snd a)))
       ((BigFppfOver.toScheme B S hS).map (hg.snd a))
-      (Spec.map ψ ≫ ((BigFppfOver.toScheme B S hS).obj A).fromSpecResidueField x) := by
+      (AlgebraicGeometry.Spec.map ψ ≫ ((BigFppfOver.toScheme B S hS).obj A).fromSpecResidueField x) := by
     rw [hψ]
     exact (IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map p.value)
       ((BigFppfOver.toScheme B S hS).map (hg.snd a))).flip
@@ -284,7 +286,7 @@ private theorem property_fiberToSpecResidueField_iff (P : MorphismProperty Schem
     IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map (hg.snd a))
       (((BigFppfOver.toScheme B S hS).obj A).fromSpecResidueField x)
   refine (property_iff_snd_of_isPullback_fpqc P (IsPullback.of_right' hout hfib)
-    (fpqc_singleton_of_fieldSpecHom (Spec.map ψ))).trans ?_
+    (fpqc_singleton_of_fieldSpecHom (AlgebraicGeometry.Spec.map ψ))).trans ?_
   refine Iff.trans ?_ (property_representedPullback_assoc B S hS P g hg a p.value).symm
   exact (property_map_pullback_snd_iff_pullback_fst B S hS P (hg.snd a) p.value).symm
 
@@ -294,22 +296,22 @@ private theorem property_fiberToSpecResidueField_iff (P : MorphismProperty Schem
 private theorem presheafEtale_of_isPullback {T₁ T₂ T₃ T₄ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {fst : T₁ ⟶ T₂} {snd : T₁ ⟶ T₃} {f : T₂ ⟶ T₄} {g : T₃ ⟶ T₄}
     (h : IsPullback fst snd f g)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf snd := by
   have := MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback h hf
 
 /-- A property holding on every étale chart of a morphism to an algebraic space holds of the
 underlying morphism of schemes of its represented base change along an étale chart. -/
-private theorem property_map_snd_of_holdsOnEveryEtaleChart (P : MorphismProperty Scheme.{u})
+private theorem property_map_snd_of_holdsOnEveryEtaleChart (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {W : BigFppfOver B S hS}
     {g : yoneda.obj W ⟶ X} (hg : yoneda.relativelyRepresentable g)
     {A : BigFppfOver B S hS} {a : yoneda.obj A ⟶ X}
-    (hae : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hae : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hP : HoldsOnEveryEtaleChart B S hS P g) :
     P ((BigFppfOver.toScheme B S hS).map (hg.snd a)) :=
@@ -325,12 +327,12 @@ private theorem isSeparated_map_snd {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map (hg.snd a)) := by
   refine (isSeparated_yoneda_map_iff B S hS (hg.snd a)).1 ?_
   have hstable : ((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).diagonal) (hg.isPullback a) hsep
 
 /-- **The fibre bound transports to the chart.** If every field-valued fibre of a morphism from
@@ -342,7 +344,7 @@ private theorem boundsFiberDegrees_map_snd
     {g : yoneda.obj W ⟶ X} (hg : yoneda.relativelyRepresentable g)
     {A : BigFppfOver B S hS} (a : yoneda.obj A ⟶ X) (n : ℕ)
     (hbound : ∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ T) (i : yoneda.obj Q ⟶ yoneda.obj W) (r : ℕ),
           r ≤ n ∧ IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) r ∧
@@ -390,12 +392,12 @@ This is the hypothesis `h07S8` of
 `StacksFrontier.AlgebraicGeometry.Spaces.DegreeInductionSchematicLocus`, stated there verbatim; it
 is discharged here from `h07RY` alone. -/
 theorem exists_closedChain_isFiniteLocallyFreeOfRank_of_h07RY
-    (h07RY : ∀ {X' S' : Scheme.{u}} (f : X' ⟶ S'), Flat f → LocallyOfFinitePresentation f →
-      _root_.AlgebraicGeometry.IsSeparated f → LocallyQuasiFinite f →
+    (h07RY : ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ S'), AlgebraicGeometry.Flat f → AlgebraicGeometry.LocallyOfFinitePresentation f →
+      _root_.AlgebraicGeometry.IsSeparated f → AlgebraicGeometry.LocallyQuasiFinite f →
       ∀ n : ℕ, BoundsFiberDegrees f (n : ℤ) →
         ∃ Y : ℕ → Set S', Y 0 = ∅ ∧ (∀ r, IsClosed (Y r)) ∧ Monotone Y ∧
           Y (n + 1) = Set.univ ∧
-          ∀ r : ℕ, r ≤ n → ∀ (T : Scheme.{u}) (t : T ⟶ S'),
+          ∀ r : ℕ, r ≤ n → ∀ (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ S'),
             IsFiniteLocallyFreeOfRank (pullback.snd f t) r ↔
               Set.range t.base ⊆ Y (r + 1) \ Y r)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (W : BigFppfOver B S hS)
@@ -404,7 +406,7 @@ theorem exists_closedChain_isFiniteLocallyFreeOfRank_of_h07RY
     (hsep : IsSeparated B S hS g) (hlqf : IsLocallyQuasiFinite B S hS g)
     (n : ℕ)
     (hbound : ∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ T) (i : yoneda.obj Q ⟶ yoneda.obj W) (r : ℕ),
           r ≤ n ∧ IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) r ∧
@@ -424,11 +426,11 @@ theorem exists_closedChain_isFiniteLocallyFreeOfRank_of_h07RY
   have ha : yoneda.relativelyRepresentable a := haetale.rep
   have hasurj : Function.Surjective (pointsMap B S hS (yoneda.obj A) a) :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS X hX A a).mp hasurjrep
-  have hflat' : Flat ((BigFppfOver.toScheme B S hS).map (hg.snd a)) :=
+  have hflat' : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (hg.snd a)) :=
     property_map_snd_of_holdsOnEveryEtaleChart B S hS _ hg haetale hflat
-  have hlfp' : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (hg.snd a)) :=
+  have hlfp' : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (hg.snd a)) :=
     property_map_snd_of_holdsOnEveryEtaleChart B S hS _ hg haetale hlfp
-  have hlqf' : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (hg.snd a)) :=
+  have hlqf' : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (hg.snd a)) :=
     (property_map_snd_of_holdsOnEveryEtaleChart B S hS _ hg haetale hlqf).2
   have hsep' := isSeparated_map_snd B S hS hg a hsep
   obtain ⟨Y, hY0, hYc, hYm, hYtop, hYuniv⟩ := h07RY _ hflat' hlfp' hsep' hlqf' n
@@ -442,7 +444,7 @@ theorem exists_closedChain_isFiniteLocallyFreeOfRank_of_h07RY
         IsFiniteLocallyFreeOfRank
           (((BigFppfOver.toScheme B S hS).map (hg.snd a)).fiberToSpecResidueField x) s) := by
       intro s hs
-      have h1 := hYuniv s hs (Spec (((BigFppfOver.toScheme B S hS).obj A).residueField x))
+      have h1 := hYuniv s hs (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj A).residueField x))
         (((BigFppfOver.toScheme B S hS).obj A).fromSpecResidueField x)
       have hrange : Set.range
           (((BigFppfOver.toScheme B S hS).obj A).fromSpecResidueField x).base = {x} := by
@@ -509,7 +511,7 @@ theorem exists_closedChain_isFiniteLocallyFreeOfRank_of_h07RY
         (pointsMap B S hS (yoneda.obj (ha.pullback (c ≫ hm)))
           (yoneda.map (ha.snd (c ≫ hm)))) :=
       surjective_pointsMap_of_isPullback B S hS hsqa hasurj
-    have hc'etale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hc'etale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (ha.snd (c ≫ hm)) ≫ c) :=
       isEtale_of_presheaf_etale B S hS hcetale _ (yoneda.map (ha.snd (c ≫ hm))) hsndEtale
@@ -587,18 +589,18 @@ This is
 `h07S8` discharged by
 `AlgebraicGeometry.Space.exists_closedChain_isFiniteLocallyFreeOfRank_of_h07RY`. -/
 theorem exists_isRepresentable_isOpenSubspace_of_h07RY
-    (h07RY : ∀ {X' S' : Scheme.{u}} (f : X' ⟶ S'), Flat f → LocallyOfFinitePresentation f →
-      _root_.AlgebraicGeometry.IsSeparated f → LocallyQuasiFinite f →
+    (h07RY : ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ S'), AlgebraicGeometry.Flat f → AlgebraicGeometry.LocallyOfFinitePresentation f →
+      _root_.AlgebraicGeometry.IsSeparated f → AlgebraicGeometry.LocallyQuasiFinite f →
       ∀ n : ℕ, BoundsFiberDegrees f (n : ℤ) →
         ∃ Y : ℕ → Set S', Y 0 = ∅ ∧ (∀ r, IsClosed (Y r)) ∧ Monotone Y ∧
           Y (n + 1) = Set.univ ∧
-          ∀ r : ℕ, r ≤ n → ∀ (T : Scheme.{u}) (t : T ⟶ S'),
+          ∀ r : ℕ, r ≤ n → ∀ (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ S'),
             IsFiniteLocallyFreeOfRank (pullback.snd f t) r ↔
               Set.range t.base ⊆ Y (r + 1) \ Y r)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFppfOver B S hS)
     (b : yoneda.obj V ⟶ X) (hX : IsAlgebraicSpace B S hS X)
-    (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hbetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hbetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hbsurj : Function.Surjective (pointsMap B S hS (yoneda.obj V) b))
     (hbfib : HasUniversallyBoundedFibers B S hS V b)
@@ -622,12 +624,12 @@ in the proof of Stacks 03JI is proved in
 `StacksFrontier.AlgebraicGeometry.Spaces.DegreeInductionSchematicLocus` and in
 `StacksFrontier.AlgebraicGeometry.Spaces.ReasonableDenseSchematicLocus`. -/
 theorem exists_denseRange_isRepresentable_isOpenSubspace_of_h07RY
-    (h07RY : ∀ {X' S' : Scheme.{u}} (f : X' ⟶ S'), Flat f → LocallyOfFinitePresentation f →
-      _root_.AlgebraicGeometry.IsSeparated f → LocallyQuasiFinite f →
+    (h07RY : ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ S'), AlgebraicGeometry.Flat f → AlgebraicGeometry.LocallyOfFinitePresentation f →
+      _root_.AlgebraicGeometry.IsSeparated f → AlgebraicGeometry.LocallyQuasiFinite f →
       ∀ n : ℕ, BoundsFiberDegrees f (n : ℤ) →
         ∃ Y : ℕ → Set S', Y 0 = ∅ ∧ (∀ r, IsClosed (Y r)) ∧ Monotone Y ∧
           Y (n + 1) = Set.univ ∧
-          ∀ r : ℕ, r ≤ n → ∀ (T : Scheme.{u}) (t : T ⟶ S'),
+          ∀ r : ℕ, r ≤ n → ∀ (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ S'),
             IsFiniteLocallyFreeOfRank (pullback.snd f t) r ↔
               Set.range t.base ⊆ Y (r + 1) \ Y r)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
@@ -643,3 +645,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_h07RY
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,6 +48,7 @@ file instead; nothing leaks to consumers.
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -91,6 +92,7 @@ theorem localizationAtPrimeRingEquivOfRingEquiv_apply {R : Type uA₁} {R' : Typ
   IsLocalization.ringEquivOfRingEquiv_eq (Submonoid.map_primeCompl_of_ringEquiv e hpq) a
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra isScalarTower_tensor_of_base
   algebraIntegralClosure isScalarTower_integralClosure
@@ -234,3 +236,4 @@ end IntegralClosureBaseChange
 end IsDiscreteValuationRing
 
 end
+end Stacks

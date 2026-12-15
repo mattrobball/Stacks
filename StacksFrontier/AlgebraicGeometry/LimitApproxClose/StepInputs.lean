@@ -76,53 +76,55 @@ Transparency gotchas:
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two open immersions with the same image have the same image after composition.**  The
 morphism composed with is not assumed to be an open immersion; only the two composites are. -/
-lemma opensRange_comp_congr {X X' Y Z : Scheme.{u}} (a : X ⟶ Y) (a' : X' ⟶ Y) (b : Y ⟶ Z)
-    [IsOpenImmersion a] [IsOpenImmersion a'] [IsOpenImmersion (a ≫ b)]
-    [IsOpenImmersion (a' ≫ b)] (h : a.opensRange = a'.opensRange) :
+lemma opensRange_comp_congr {X X' Y Z : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (a' : X' ⟶ Y) (b : Y ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion a'] [AlgebraicGeometry.IsOpenImmersion (a ≫ b)]
+    [AlgebraicGeometry.IsOpenImmersion (a' ≫ b)] (h : a.opensRange = a'.opensRange) :
     (a ≫ b).opensRange = (a' ≫ b).opensRange := by
   have h' : Set.range a.base = Set.range a'.base :=
     congrArg (fun U : Y.Opens ↦ (U : Set Y)) h
   refine Opens.ext ?_
   change Set.range (a ≫ b).base = Set.range (a' ≫ b).base
-  simp only [Scheme.Hom.comp_base, TopCat.coe_comp]
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp]
   rw [Set.range_comp, Set.range_comp, h']
 
 /-- **The image of the charting morphism of the one-affine-open step.**  At a quasi-affine stage
 covered by the affine standard opens of lifts `f` of the `s (g l)`, the morphism to the spectrum
 of the fibre product has image the union of the standard opens of the lifted pairs. -/
 lemma opensRange_toSpecΓ_comp_SpecMap_snd {J : Type u} [Category.{u} J]
-    {D : J ⥤ Scheme.{u}} {R : CommRingCat.{u}}
-    (τ : D.op ⋙ Scheme.Γ ⟶ (Functor.const Jᵒᵖ).obj R) {B : CommRingCat.{u}} (s : B ⟶ R)
+    {D : J ⥤ AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (τ : D.op ⋙ AlgebraicGeometry.Scheme.Γ ⟶ (Functor.const Jᵒᵖ).obj R) {B : CommRingCat.{u}} (s : B ⟶ R)
     (j : J) [(D.obj j).IsQuasiAffine] {n : ℕ} (g : Fin n → B) (f : Fin n → Γ(D.obj j, ⊤))
     (hf : ∀ l, τ.app (op j) (f l) = s (g l))
     (hloc : ∀ l, Function.Bijective (Localization.awayMap s.hom (g l)))
-    (haff : ∀ l, IsAffineOpen ((D.obj j).basicOpen (f l)))
+    (haff : ∀ l, AlgebraicGeometry.IsAffineOpen ((D.obj j).basicOpen (f l)))
     (hcov : ⨆ l, (D.obj j).basicOpen (f l) = ⊤) :
     haveI := isOpenImmersion_toSpecΓ_comp_SpecMap_snd τ s j g f hf hloc haff hcov
-    ((D.obj j).toSpecΓ ≫ Spec.map (Stacks.FibreProduct.snd s (τ.app (op j)))).opensRange =
+    ((D.obj j).toSpecΓ ≫ AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd s (τ.app (op j)))).opensRange =
       (⨆ l, PrimeSpectrum.basicOpen (Stacks.FibreProduct.mk s (τ.app (op j)) (g l) (f l)
           (hf l).symm) :
-        (Spec (Stacks.FibreProduct.obj s (τ.app (op j)))).Opens) := by
+        (AlgebraicGeometry.Spec (Stacks.FibreProduct.obj s (τ.app (op j)))).Opens) := by
   have := isOpenImmersion_toSpecΓ_comp_SpecMap_snd τ s j g f hf hloc haff hcov
-  have hoi : IsOpenImmersion
-      ((⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec Γ(D.obj j, ⊤)).Opens).ι ≫
-        Spec.map (Stacks.FibreProduct.snd s (τ.app (op j)))) :=
+  have hoi : AlgebraicGeometry.IsOpenImmersion
+      ((⨆ l, PrimeSpectrum.basicOpen (f l) : (AlgebraicGeometry.Spec Γ(D.obj j, ⊤)).Opens).ι ≫
+        AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd s (τ.app (op j)))) :=
     isOpenImmersion_spec_fibreProduct_of_app_eq τ s g (op j) f hf hloc
   have heq : (D.obj j).toSpecΓ.opensRange =
-      (⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec Γ(D.obj j, ⊤)).Opens) :=
+      (⨆ l, PrimeSpectrum.basicOpen (f l) : (AlgebraicGeometry.Spec Γ(D.obj j, ⊤)).Opens) :=
     Scheme.opensRange_toSpecΓ_eq_iSup_basicOpen _ f haff hcov
   refine (opensRange_comp_congr (D.obj j).toSpecΓ
-    (⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec Γ(D.obj j, ⊤)).Opens).ι
-    (Spec.map (Stacks.FibreProduct.snd s (τ.app (op j))))
-    (heq.trans (Scheme.Opens.opensRange_ι _).symm)).trans ?_
+    (⨆ l, PrimeSpectrum.basicOpen (f l) : (AlgebraicGeometry.Spec Γ(D.obj j, ⊤)).Opens).ι
+    (AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd s (τ.app (op j))))
+    (heq.trans (AlgebraicGeometry.Scheme.Opens.opensRange_ι _).symm)).trans ?_
   exact opensRange_iSup_basicOpen_comp_SpecMap_snd s (τ.app (op j)) g f
     (fun l ↦ (hf l).symm) hloc hoi
 
@@ -130,28 +132,28 @@ lemma opensRange_toSpecΓ_comp_SpecMap_snd {J : Type u} [Category.{u} J]
 standard opens of the `g l` pulled back to the vertex of a limiting cone are affine and cover it,
 so `AlgebraicGeometry.exists_stage_affine_basicOpen_cover` descends them to a stage. -/
 lemma exists_stage_affine_basicOpen_cover_of_opensRange {J : Type u} [Category.{u} J]
-    [IsCofiltered J] (D : J ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : J} (f : i ⟶ j), IsAffineHom (D.map f)]
+    [IsCofiltered J] (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : J} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    {Y : Scheme.{u}} [IsAffine Y] (jVY : c.pt ⟶ Y) [IsOpenImmersion jVY]
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (jVY : c.pt ⟶ Y) [AlgebraicGeometry.IsOpenImmersion jVY]
     {n : ℕ} (g : Fin n → Γ(Y, ⊤)) (hin : ∀ l, Y.basicOpen (g l) ≤ jVY.opensRange)
     (hcover : jVY.opensRange ≤ ⨆ l, Y.basicOpen (g l)) :
     ∃ (j : J) (f : Fin n → Γ(D.obj j, ⊤)),
       (∀ l, (c.π.app j).appTop (f l) = jVY.appTop (g l)) ∧
-        (∀ l, IsAffineOpen ((D.obj j).basicOpen (f l))) ∧
+        (∀ l, AlgebraicGeometry.IsAffineOpen ((D.obj j).basicOpen (f l))) ∧
         ⨆ l, (D.obj j).basicOpen (f l) = ⊤ := by
-  have hcpt : CompactSpace c.pt := Scheme.compactSpace_of_isLimit D c hc
-  have : c.pt.IsQuasiAffine := Scheme.IsQuasiAffine.of_isImmersion jVY
-  have haff : ∀ l, IsAffineOpen (c.pt.basicOpen (jVY.appTop (g l))) := fun l ↦ by
-    rw [← Scheme.preimage_basicOpen_top,
-      ← Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion jVY,
+  have hcpt : CompactSpace c.pt := AlgebraicGeometry.Scheme.compactSpace_of_isLimit D c hc
+  have : c.pt.IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion jVY
+  have haff : ∀ l, AlgebraicGeometry.IsAffineOpen (c.pt.basicOpen (jVY.appTop (g l))) := fun l ↦ by
+    rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top,
+      ← AlgebraicGeometry.Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion jVY,
       show jVY ''ᵁ (jVY ⁻¹ᵁ Y.basicOpen (g l)) = Y.basicOpen (g l) from
         Opens.ext (Set.image_preimage_eq_of_subset fun x hx ↦ hin l hx)]
-    exact (isAffineOpen_top Y).basicOpen (g l)
+    exact (AlgebraicGeometry.isAffineOpen_top Y).basicOpen (g l)
   have hcov : ⨆ l, c.pt.basicOpen (jVY.appTop (g l)) = ⊤ := by
     refine top_unique fun x _ ↦ Opens.mem_iSup.mpr ?_
     obtain ⟨l, hl⟩ := Opens.mem_iSup.mp (hcover ⟨x, rfl⟩)
-    exact ⟨l, (Scheme.preimage_basicOpen_top jVY (g l)).le hl⟩
+    exact ⟨l, (AlgebraicGeometry.Scheme.preimage_basicOpen_top jVY (g l)).le hl⟩
   exact exists_stage_affine_basicOpen_cover D c hc (fun l ↦ jVY.appTop (g l)) haff hcov
 
 /-- **The spectrum of a finite-type algebra over the integers is of finite type over the terminal
@@ -160,18 +162,19 @@ morphism is factored through `Spec (ULift ℤ)`, whose own structure morphism is
 isomorphism. -/
 lemma locallyOfFiniteType_terminal_from_spec_of_finiteType (A : Type u) [CommRing A]
     [Algebra ℤ A] [Algebra.FiniteType ℤ A] :
-    LocallyOfFiniteType (terminal.from (Spec (CommRingCat.of A))) := by
-  have := isIso_of_isTerminal specULiftZIsTerminal.{u} terminalIsTerminal (terminal.from _)
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from (AlgebraicGeometry.Spec (CommRingCat.of A))) := by
+  have := isIso_of_isTerminal AlgebraicGeometry.specULiftZIsTerminal.{u} terminalIsTerminal (terminal.from _)
   set φ : ULift.{u} ℤ →+* A :=
     (algebraMap ℤ A).comp (ULift.ringEquiv : ULift.{u} ℤ ≃+* ℤ).toRingHom with hφ
-  have hfac : terminal.from (Spec (CommRingCat.of A)) =
-      Spec.map (CommRingCat.ofHom φ) ≫
-        terminal.from (Spec (CommRingCat.of (ULift.{u} ℤ))) := terminal.hom_ext _ _
-  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom φ)) := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  have hfac : terminal.from (AlgebraicGeometry.Spec (CommRingCat.of A)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫
+        terminal.from (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) := terminal.hom_ext _ _
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     exact (RingHom.finiteType_algebraMap.mpr inferInstance).comp
       (RingHom.FiniteType.of_surjective _ (ULift.ringEquiv : ULift.{u} ℤ ≃+* ℤ).surjective)
   rw [hfac]
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

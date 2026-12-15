@@ -26,13 +26,15 @@ it.
 * [Stacks Project, Tag 0E0G](https://stacks.math.columbia.edu/tag/0E0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -46,20 +48,20 @@ big fppf site of `Spec(ℤ)`. The family of curves of `g` has geometric fibres t
 connected and of dimension `1` exactly when `X` is geometrically reduced over `k`, geometrically
 connected over `k`, and of dimension `1`. -/
 theorem isGrc1CurveFamily_curveFamilyOfSchemeMorphism_iff_geometricallyReduced
-    {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} {t : Spec (.of k) ⟶ integerBase}
+    {k : Type u} [Field k] {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {t : AlgebraicGeometry.Spec (.of k) ⟶ integerBase}
     {T : BigFppfOver B integerBase hZ} (g : T ⟶ fieldSiteObject B hZ hk t)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     IsGrc1CurveFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
-      GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g) ∧
-        GeometricallyConnected
-          ((BigFppfOver.toScheme B integerBase hZ).map g : _ ⟶ Spec (.of k)) ∧
+      AlgebraicGeometry.GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g) ∧
+        AlgebraicGeometry.GeometricallyConnected
+          ((BigFppfOver.toScheme B integerBase hZ).map g : _ ⟶ AlgebraicGeometry.Spec (.of k)) ∧
         topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) = 1 :=
   isGrc1CurveFamily_curveFamilyOfSchemeMorphism_iff
     (fun g => Space.forall_isGeometricallyReducedFibreAt_yoneda_map_iff B integerBase hZ g) g
@@ -70,3 +72,4 @@ end PartTwoTranslation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,18 +33,20 @@ satisfy: `x⁻¹ y` right-stabilises every member of `s` on `U₀`.
   geometrically irreducible `Γ`, such a smooth affine quotient exists for every finite set `s`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
-open scoped CategoryTheory.MonObj TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
+open scoped CategoryTheory.MonObj _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open GenericQuotientFlat
 
-variable {k : Type u} [Field k] (G : Over (Spec (.of k))) [GrpObj G] (X : Over (Spec (.of k)))
+variable {k : Type u} [Field k] (G : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj G] (X : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- For an open `U` of the canonical domain, the image of the composite of the inclusion of `U`
 with `onePi` is contained in the open `D` of `G × X`. -/
@@ -55,7 +57,7 @@ theorem range_onePi_subset_of_le_canonicalDomain (V : G.left.Opens) (π : V.toSc
       onePi G X V π hπ) ⊆ Set.range D.ι := by
   rintro _ ⟨z, rfl⟩
   refine canonicalDomain_range G X V π hπ D ⟨(G ⊗ G).left.homOfLE hU z, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Category.assoc, Scheme.homOfLE_homOfLE]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
 
 /-- If `F (a, π b) = π (a b)` holds on an open `U` of the canonical domain, written through the
 inclusion of `U` into the canonical domain, then it holds as an identity of morphisms out of `U`,
@@ -64,35 +66,35 @@ multiplication to `V`. -/
 theorem rationalAction_of_le_canonicalDomain (V : G.left.Opens) (π : V.toScheme ⟶ X.left)
     (hπ : π ≫ X.hom = V.ι ≫ G.hom) (D : (G ⊗ X).left.Opens) (F : D.toScheme ⟶ X.left)
     (U : (G ⊗ G).left.Opens) (hU : U ≤ canonicalDomain G X V π hπ D)
-    (hRU : (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift D.ι _
+    (hRU : (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift D.ι _
         (canonicalDomain_range G X V π hπ D) ≫ F =
-      (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift V.ι
+      (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift V.ι
         ((canonicalDomain G X V π hπ D).ι ≫ μ[G].left)
         (range_ι_comp_subset _ (canonicalDomain_le_mu G X V π hπ D)) ≫ π) :
-    IsOpenImmersion.lift D.ι _ (range_onePi_subset_of_le_canonicalDomain G X V π hπ D U hU) ≫ F =
-      IsOpenImmersion.lift V.ι (U.ι ≫ μ[G].left)
+    AlgebraicGeometry.IsOpenImmersion.lift D.ι _ (range_onePi_subset_of_le_canonicalDomain G X V π hπ D U hU) ≫ F =
+      AlgebraicGeometry.IsOpenImmersion.lift V.ι (U.ι ≫ μ[G].left)
         (range_ι_comp_subset _ (hU.trans (canonicalDomain_le_mu G X V π hπ D))) ≫ π := by
-  have e₁ : IsOpenImmersion.lift D.ι _
+  have e₁ : AlgebraicGeometry.IsOpenImmersion.lift D.ι _
         (range_onePi_subset_of_le_canonicalDomain G X V π hπ D U hU) =
-      (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift D.ι _
+      (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift D.ι _
         (canonicalDomain_range G X V π hπ D) := by
-    rw [← cancel_mono D.ι, Category.assoc, IsOpenImmersion.lift_fac, IsOpenImmersion.lift_fac,
-      ← Category.assoc, Scheme.homOfLE_homOfLE]
-  have e₂ : IsOpenImmersion.lift V.ι (U.ι ≫ μ[G].left)
+    rw [← cancel_mono D.ι, Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, AlgebraicGeometry.IsOpenImmersion.lift_fac,
+      ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
+  have e₂ : AlgebraicGeometry.IsOpenImmersion.lift V.ι (U.ι ≫ μ[G].left)
         (range_ι_comp_subset _ (hU.trans (canonicalDomain_le_mu G X V π hπ D))) =
-      (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift V.ι
+      (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift V.ι
         ((canonicalDomain G X V π hπ D).ι ≫ μ[G].left)
         (range_ι_comp_subset _ (canonicalDomain_le_mu G X V π hπ D)) := by
-    rw [← cancel_mono V.ι, Category.assoc, IsOpenImmersion.lift_fac, IsOpenImmersion.lift_fac,
-      Scheme.homOfLE_ι_assoc]
+    rw [← cancel_mono V.ι, Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, AlgebraicGeometry.IsOpenImmersion.lift_fac,
+      AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
   rw [e₁, e₂, Category.assoc, Category.assoc]
   exact hRU
 
 /-- Restricting a map into an open `A` along `A ≤ B` and including into the scheme recovers the
 original map. -/
-private theorem comp_homOfLE_comp_ι {Y : Scheme} {A B : Y.Opens} (h : A ≤ B) {T : Scheme}
+private theorem comp_homOfLE_comp_ι {Y : AlgebraicGeometry.Scheme} {A B : Y.Opens} (h : A ≤ B) {T : AlgebraicGeometry.Scheme}
     {z' : T ⟶ A.toScheme} {z : T ⟶ Y} (hz : z' ≫ A.ι = z) : (z' ≫ Y.homOfLE h) ≫ B.ι = z := by
-  rw [Category.assoc, Scheme.homOfLE_ι, hz]
+  rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, hz]
 
 /-- **A flat rational quotient map whose fibres lie in the stabiliser of `s`.** Let `G` be an
 integral group scheme over an algebraically closed field `k` such that, for every affine open `U`
@@ -103,32 +105,32 @@ that the restriction to `V` of every member of `s` is a coordinate function `π^
 `F : G × X ⇢ X` satisfy `F (a, π b) = π (a b)` on a dense open `U` of the canonical domain. Then
 there is a nonempty open `W ⊆ V` on which `π` is flat, such that for any two `T`-points `x, y` of
 `G` lying in `W` with `π x = π y`, `x⁻¹ y` right-stabilises every member of `s` on `U₀`. -/
-theorem exists_open_flatAt_forall_rightStabilises [IsAlgClosed k] [IsIntegral G.left]
-    [GeometricallyIrreducible G.hom] [IsIntegral X.left] [IsSeparated X.hom]
-    (hC : ∀ U : G.left.Opens, IsAffineOpen U → letI := sectionsAlgebra G.hom U
+theorem exists_open_flatAt_forall_rightStabilises [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left]
+    [AlgebraicGeometry.GeometricallyIrreducible G.hom] [AlgebraicGeometry.IsIntegral X.left] [AlgebraicGeometry.IsSeparated X.hom]
+    (hC : ∀ U : G.left.Opens, AlgebraicGeometry.IsAffineOpen U → letI := sectionsAlgebra G.hom U
       ∀ (κ : Type u) [Field κ] [Algebra k κ] (z : Γ(G.left, U) ⊗[k] κ),
         z ∉ nonZeroDivisors (Γ(G.left, U) ⊗[k] κ) → IsNilpotent z)
-    {U₀ : G.left.Opens} (hU₀ : IsAffineOpen U₀) (s : Finset Γ(G.left, U₀))
-    (V : G.left.Opens) (hVU₀ : V ≤ U₀) (hV : IsAffineOpen V) (hVne : (V : Set G.left).Nonempty)
-    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom) [IsDominant π]
+    {U₀ : G.left.Opens} (hU₀ : AlgebraicGeometry.IsAffineOpen U₀) (s : Finset Γ(G.left, U₀))
+    (V : G.left.Opens) (hVU₀ : V ≤ U₀) (hV : AlgebraicGeometry.IsAffineOpen V) (hVne : (V : Set G.left).Nonempty)
+    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom) [AlgebraicGeometry.IsDominant π]
     (hs : ∀ f ∈ s, ∃ φ : Γ(X.left, ⊤),
       V.topIso.hom (π.appTop φ) = G.left.presheaf.map (homOfLE hVU₀).op f)
     (D : (G ⊗ X).left.Opens) (F : D.toScheme ⟶ X.left) (hF : F ≫ X.hom = D.ι ≫ (G ⊗ X).hom)
     (U : (G ⊗ G).left.Opens) (hU : U ≤ canonicalDomain G X V π hπ D)
     (hUd : Dense (U : Set (G ⊗ G).left))
-    (hRU : (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift D.ι _
+    (hRU : (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift D.ι _
         (canonicalDomain_range G X V π hπ D) ≫ F =
-      (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift V.ι
+      (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift V.ι
         ((canonicalDomain G X V π hπ D).ι ≫ μ[G].left)
         (range_ι_comp_subset _ (canonicalDomain_le_mu G X V π hπ D)) ≫ π) :
     ∃ (W : G.left.Opens) (hWV : W ≤ V), (W : Set G.left).Nonempty ∧
       (∀ w (hw : w ∈ W), FlatAt π ⟨w, hWV hw⟩) ∧
-      ∀ (T : Over (Spec (.of k))) (x y : T ⟶ G) (x' y' : T.left ⟶ W.toScheme),
+      ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (x y : T ⟶ G) (x' y' : T.left ⟶ W.toScheme),
         x' ≫ W.ι = x.left → y' ≫ W.ι = y.left →
         x' ≫ G.left.homOfLE hWV ≫ π = y' ≫ G.left.homOfLE hWV ≫ π →
         ∀ f ∈ s, RightStabilises (x⁻¹ * y) U₀ f := by
   obtain ⟨v, hv⟩ := hVne
-  obtain ⟨p, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := G.hom) (g := G.hom) v v
+  obtain ⟨p, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := G.hom) (g := G.hom) v v
     (Subsingleton.elim _ _)
   have : Nonempty (G ⊗ G).left := ⟨p⟩
   have hUne : (U : Set (G ⊗ G).left).Nonempty := hUd.nonempty
@@ -147,7 +149,7 @@ theorem exists_open_flatAt_forall_rightStabilises [IsAlgClosed k] [IsIntegral G.
       ∀ t, z.left t ∈ (snd G G).left '' (U : Set (G ⊗ G).left) := by
     intro z z' hz t
     have h1 : z.left t ∈ (W : Set G.left) := by
-      rw [← hz, Scheme.Hom.comp_apply, ← Scheme.Opens.range_ι]
+      rw [← hz, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Opens.range_ι]
       exact ⟨_, rfl⟩
     exact h1.2
   refine RightStabilises.of_le hU₀ (hC U₀ hU₀) hVU₀ ⟨v, hv⟩ ?_
@@ -166,29 +168,29 @@ locally of finite type over `k`, there are a nonempty open `W ⊆ V`, a smooth a
 `X₀` and a flat quasi-compact `k`-morphism `π₀ : W ⟶ X₀` (an open piece of `π`) such that any two
 `T`-points `x, y` of `W` with `π₀ x = π₀ y` satisfy: `x⁻¹ y` right-stabilises every member of `s`
 on `U₀`. -/
-theorem exists_smooth_model_forall_rightStabilises [IsAlgClosed k] [IsIntegral G.left]
-    [GeometricallyIrreducible G.hom] [IsIntegral X.left] [IsSeparated X.hom]
-    [LocallyOfFiniteType X.hom]
-    (hC : ∀ U : G.left.Opens, IsAffineOpen U → letI := sectionsAlgebra G.hom U
+theorem exists_smooth_model_forall_rightStabilises [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left]
+    [AlgebraicGeometry.GeometricallyIrreducible G.hom] [AlgebraicGeometry.IsIntegral X.left] [AlgebraicGeometry.IsSeparated X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom]
+    (hC : ∀ U : G.left.Opens, AlgebraicGeometry.IsAffineOpen U → letI := sectionsAlgebra G.hom U
       ∀ (κ : Type u) [Field κ] [Algebra k κ] (z : Γ(G.left, U) ⊗[k] κ),
         z ∉ nonZeroDivisors (Γ(G.left, U) ⊗[k] κ) → IsNilpotent z)
-    {U₀ : G.left.Opens} (hU₀ : IsAffineOpen U₀) (s : Finset Γ(G.left, U₀))
-    (V : G.left.Opens) (hVU₀ : V ≤ U₀) (hV : IsAffineOpen V) (hVne : (V : Set G.left).Nonempty)
-    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom) [IsDominant π]
+    {U₀ : G.left.Opens} (hU₀ : AlgebraicGeometry.IsAffineOpen U₀) (s : Finset Γ(G.left, U₀))
+    (V : G.left.Opens) (hVU₀ : V ≤ U₀) (hV : AlgebraicGeometry.IsAffineOpen V) (hVne : (V : Set G.left).Nonempty)
+    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ G.hom) [AlgebraicGeometry.IsDominant π]
     (hs : ∀ f ∈ s, ∃ φ : Γ(X.left, ⊤),
       V.topIso.hom (π.appTop φ) = G.left.presheaf.map (homOfLE hVU₀).op f)
     (D : (G ⊗ X).left.Opens) (F : D.toScheme ⟶ X.left) (hF : F ≫ X.hom = D.ι ≫ (G ⊗ X).hom)
     (U : (G ⊗ G).left.Opens) (hU : U ≤ canonicalDomain G X V π hπ D)
     (hUd : Dense (U : Set (G ⊗ G).left))
-    (hRU : (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift D.ι _
+    (hRU : (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift D.ι _
         (canonicalDomain_range G X V π hπ D) ≫ F =
-      (G ⊗ G).left.homOfLE hU ≫ IsOpenImmersion.lift V.ι
+      (G ⊗ G).left.homOfLE hU ≫ AlgebraicGeometry.IsOpenImmersion.lift V.ι
         ((canonicalDomain G X V π hπ D).ι ≫ μ[G].left)
         (range_ι_comp_subset _ (canonicalDomain_le_mu G X V π hπ D)) ≫ π) :
-    ∃ (W : G.left.Opens) (X₀ : Over (Spec (.of k))) (_ : IsAffine X₀.left) (_ : Smooth X₀.hom)
-      (π₀ : W.toScheme ⟶ X₀.left) (_ : π₀ ≫ X₀.hom = W.ι ≫ G.hom) (_ : QuasiCompact π₀)
-      (_ : Flat π₀), (W : Set G.left).Nonempty ∧
-      ∀ (T : Over (Spec (.of k))) (x y : T ⟶ G) (x' y' : T.left ⟶ W.toScheme),
+    ∃ (W : G.left.Opens) (X₀ : Over (AlgebraicGeometry.Spec (.of k))) (_ : AlgebraicGeometry.IsAffine X₀.left) (_ : AlgebraicGeometry.Smooth X₀.hom)
+      (π₀ : W.toScheme ⟶ X₀.left) (_ : π₀ ≫ X₀.hom = W.ι ≫ G.hom) (_ : AlgebraicGeometry.QuasiCompact π₀)
+      (_ : AlgebraicGeometry.Flat π₀), (W : Set G.left).Nonempty ∧
+      ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (x y : T ⟶ G) (x' y' : T.left ⟶ W.toScheme),
         x' ≫ W.ι = x.left → y' ≫ W.ι = y.left → x' ≫ π₀ = y' ≫ π₀ →
         ∀ f ∈ s, RightStabilises (x⁻¹ * y) U₀ f := by
   obtain ⟨W, hWV, hWne, hflat, hfib⟩ := exists_open_flatAt_forall_rightStabilises G X hC hU₀ s V
@@ -199,7 +201,7 @@ theorem exists_smooth_model_forall_rightStabilises [IsAlgClosed k] [IsIntegral G
   have hcomp : ∀ z' : T.left ⟶ W₀.toScheme,
       (z' ≫ G.left.homOfLE hW₀) ≫ G.left.homOfLE hWV ≫ π = (z' ≫ π₀) ≫ j := by
     intro z'
-    rw [Category.assoc, Scheme.homOfLE_homOfLE_assoc, Category.assoc, hπ₀j]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE_assoc, Category.assoc, hπ₀j]
   refine hfib T x y (x' ≫ G.left.homOfLE hW₀) (y' ≫ G.left.homOfLE hW₀)
     (comp_homOfLE_comp_ι hW₀ hx) (comp_homOfLE_comp_ι hW₀ hy) ?_
   rw [hcomp, hcomp, hxy]
@@ -211,13 +213,13 @@ finite set of functions on `U₀`.  There are a nonempty open `W` of `Γ`, a smo
 `X₀` and a flat quasi-compact `k`-morphism `π₀ : W ⟶ X₀` such that any two `T`-points `x, y` of
 `W` with `π₀ x = π₀ y` satisfy: `x⁻¹ y` right-stabilises every member of `s` on `U₀`. -/
 theorem exists_flat_smooth_model_rightStabilises [IsAlgClosed k] [CharZero k]
-    (Γ : Over (Spec (.of k))) [GrpObj Γ] [IsIntegral Γ.left] [GeometricallyIrreducible Γ.hom]
-    {U₀ : Γ.left.Opens} (hU₀ : IsAffineOpen U₀) (hne₀ : (U₀ : Set Γ.left).Nonempty)
+    (Γ : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj Γ] [AlgebraicGeometry.IsIntegral Γ.left] [AlgebraicGeometry.GeometricallyIrreducible Γ.hom]
+    {U₀ : Γ.left.Opens} (hU₀ : AlgebraicGeometry.IsAffineOpen U₀) (hne₀ : (U₀ : Set Γ.left).Nonempty)
     (s : Finset Γ(Γ.left, U₀)) :
-    ∃ (W : Γ.left.Opens) (X₀ : Over (Spec (.of k))) (_ : IsAffine X₀.left) (_ : Smooth X₀.hom)
-      (π₀ : W.toScheme ⟶ X₀.left) (_ : π₀ ≫ X₀.hom = W.ι ≫ Γ.hom) (_ : QuasiCompact π₀)
-      (_ : Flat π₀), (W : Set Γ.left).Nonempty ∧
-      ∀ (T : Over (Spec (.of k))) (x y : T ⟶ Γ) (x' y' : T.left ⟶ W.toScheme),
+    ∃ (W : Γ.left.Opens) (X₀ : Over (AlgebraicGeometry.Spec (.of k))) (_ : AlgebraicGeometry.IsAffine X₀.left) (_ : AlgebraicGeometry.Smooth X₀.hom)
+      (π₀ : W.toScheme ⟶ X₀.left) (_ : π₀ ≫ X₀.hom = W.ι ≫ Γ.hom) (_ : AlgebraicGeometry.QuasiCompact π₀)
+      (_ : AlgebraicGeometry.Flat π₀), (W : Set Γ.left).Nonempty ∧
+      ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (x y : T ⟶ Γ) (x' y' : T.left ⟶ W.toScheme),
         x' ≫ W.ι = x.left → y' ≫ W.ι = y.left → x' ≫ π₀ = y' ≫ π₀ →
         ∀ f ∈ s, RightStabilises (x⁻¹ * y) U₀ f := by
   classical
@@ -248,3 +250,4 @@ theorem exists_flat_smooth_model_rightStabilises [IsAlgClosed k] [CharZero k]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,9 +30,10 @@ regularity.
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -55,7 +56,7 @@ theorem isReduced_and_ringKrullDim_eq_one_and_isNoetherianRing_of_isHenselizatio
     (hdim : ringKrullDim R = 1) :
     IsReduced H ∧ ringKrullDim H = 1 ∧ IsNoetherianRing H := by
   let κ := SeparableClosure (ResidueField R)
-  let T := henselizationTower R κ
+  let T := IsLocalRing.henselizationTower R κ
   obtain ⟨e, -⟩ := exists_ringEquiv_of_isHenselization (R := R) (H := H) (H' := T.henselization)
   have hredT : IsReduced T.henselization :=
     ((isReduced_tfae_henselization_strictHenselization R T.henselization
@@ -73,3 +74,4 @@ theorem isReduced_and_ringKrullDim_eq_one_and_isNoetherianRing_of_isHenselizatio
 end StacksDraft
 
 end
+end Stacks

@@ -190,7 +190,7 @@ theorem kFlatLocalizer_isLocalizedEquivalence_general :
   obtain ⟨hsat, hcompat⟩ :=
     quasiIso_isSaturated_and_isCompatibleWithTriangulation.{c, v, w} X.O
   let _ := hcompat
-  exact (isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
+  exact (CategoryTheory.ObjectProperty.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
       (kFlatObjects.{c, v, w} X.O)
       (HomotopyCategory.quasiIso
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ))
@@ -242,7 +242,7 @@ variable (X : AlgebraicGeometry.RingedSite.{c, v, w})
 abbrev kFlatComplexesGeneral :
     ObjectProperty (CochainComplex
       (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, v, w} X.O)) ℤ) :=
-  ObjectProperty.complexSubcategory (kFlatObjects.{c, v, w} X.O)
+  CategoryTheory.ObjectProperty.complexSubcategory (kFlatObjects.{c, v, w} X.O)
 
 /-- `kFlatComplexesGeneral` is K-flatness of the complex. -/
 theorem kFlatComplexes_iff_general
@@ -280,7 +280,7 @@ abbrev kFlatComplexQuasiIsoGeneral :
 K-flat complexes at the quasi-isomorphisms between them. -/
 instance kFlatComplexQ_isLocalization_general :
     (kFlatComplexQGeneral X).IsLocalization (kFlatComplexQuasiIsoGeneral X) :=
-  ObjectProperty.ι_comp_Q_isLocalization (kFlatObjects.{c, v, w} X.O)
+  CategoryTheory.ObjectProperty.ι_comp_Q_isLocalization (kFlatObjects.{c, v, w} X.O)
 
 /-- The total tensor product of a K-flat complex with an arbitrary complex, pushed into the
 derived category. This is the bifunctor whose descent is the derived tensor product. -/

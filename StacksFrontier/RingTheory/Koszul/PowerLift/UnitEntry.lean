@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.RingTheory.Koszul.Homotopy
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -85,3 +86,4 @@ public theorem acyclic_seqComplex_of_isUnit (f : Fin r → R) {i : Fin r} (hi : 
 end Koszul
 
 end
+end Stacks

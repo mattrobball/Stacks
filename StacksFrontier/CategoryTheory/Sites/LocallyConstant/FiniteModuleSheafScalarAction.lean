@@ -148,7 +148,7 @@ public def finiteModuleSheafScalarFunctor
     (M : ObjectProperty.FullSubcategory (fun F : Sheaf J (ModuleCat.{max u v} Λ) ↦
       IsFiniteLocallyConstant J F)) :
     SingleObj Λ ⥤ (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory :=
-  ObjectProperty.lift _ (moduleSheafScalarFunctor J Λ M.obj)
+  ObjectProperty.lift _ (CategoryTheory.moduleSheafScalarFunctor J Λ M.obj)
     fun _ ↦ isFiniteLocallyConstant_forget₂Module J Λ M.obj M.property
 
 /-- The scalar operations on a finite locally constant sheaf of `Λ`-modules are additive. -/
@@ -158,7 +158,7 @@ public instance finiteModuleSheafScalarFunctor_additive
     (finiteModuleSheafScalarFunctor J Λ M).Additive where
   map_add := by
     rintro ⟨⟩ ⟨⟩ a b
-    exact ObjectProperty.hom_ext _ (moduleSheafScalarFunctor J Λ M.obj).map_add
+    exact ObjectProperty.hom_ext _ (CategoryTheory.moduleSheafScalarFunctor J Λ M.obj).map_add
 
 /-- A finite locally constant sheaf of `Λ`-modules, read as a finite locally constant abelian
 sheaf with additive scalar operations. -/
@@ -172,7 +172,7 @@ public def finiteModuleSheafToScalarAction :
         ((sheafCompose J
           (forget₂ (ModuleCat.{max u v} Λ) AddCommGrpCat.{max u v})).map f.hom)
       naturality := fun _ _ a ↦ ObjectProperty.hom_ext _
-        (((moduleSheafToScalarAction J Λ).map f.hom).hom.naturality a) }
+        (((CategoryTheory.moduleSheafToScalarAction J Λ).map f.hom).hom.naturality a) }
   map_id _ := by ext; rfl
   map_comp _ _ := by ext; rfl
 
@@ -186,7 +186,7 @@ public def scalarActionToFiniteModuleSheafObj
       (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J)).Additive := by
     have := F.property
     infer_instance
-  refine ⟨(scalarActionToModuleSheaf J Λ).obj
+  refine ⟨(CategoryTheory.scalarActionToModuleSheaf J Λ).obj
     (AdditiveFunctor.of (F.obj ⋙ ObjectProperty.ι _)), ?_⟩
   refine (isFiniteLocallyConstant_moduleSheaf_iff_forget₂ J Λ _).mpr ?_
   exact (F.obj.obj (SingleObj.star Λ)).property
@@ -199,7 +199,7 @@ public def scalarActionToFiniteModuleSheaf :
         IsFiniteLocallyConstant J G) where
   obj := scalarActionToFiniteModuleSheafObj J Λ
   map {F H} f := ObjectProperty.homMk
-    ((scalarActionToModuleSheaf J Λ).map (ObjectProperty.homMk
+    ((CategoryTheory.scalarActionToModuleSheaf J Λ).map (ObjectProperty.homMk
       (Functor.whiskerRight f.hom (ObjectProperty.ι _))))
   map_id _ := by ext; rfl
   map_comp _ _ := by ext; rfl

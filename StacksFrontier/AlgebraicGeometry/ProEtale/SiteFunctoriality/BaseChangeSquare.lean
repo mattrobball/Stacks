@@ -32,13 +32,15 @@ pro-étale site at `S'`, and likewise with inverse image on the big sites.
 * [Stacks Project, Tag 0F61](https://stacks.math.columbia.edu/tag/0F61)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u})
 variable {T' T S' S : B.Scheme}
@@ -60,7 +62,7 @@ public noncomputable def smallProetaleCartesianIndexIso
         (Over.map g ⋙ Over.pullback f) := Functor.associator _ _ _
     _ ≅ SmallProetale.inclusion B S'.obj S'.property ⋙
         (Over.pullback f' ⋙ Over.map g') :=
-      Functor.isoWhiskerLeft _ (overPullbackBaseChangeIso g' f' f g h)
+      Functor.isoWhiskerLeft _ (CategoryTheory.overPullbackBaseChangeIso g' f' f g h)
     _ ≅ (SmallProetale.inclusion B S'.obj S'.property ⋙ Over.pullback f') ⋙
         Over.map g' := (Functor.associator _ _ _).symm
     _ = (smallProetaleBaseChange B T' S' f' ⋙
@@ -103,7 +105,7 @@ public noncomputable def smallProetaleBaseChangePushforwardIso
     (SmallProetale.topology B T'.obj T'.property)
     (BigProetaleOver.topology B T.obj T.property)
   let smallInverseImageIso (X Y : B.Scheme) (q : X ⟶ Y) :=
-    Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
       (smallProetaleToBigProetaleFunctor B X Y q) (Type (u + 1))
       (SmallProetale.topology B X.obj X.property)
       (BigProetaleOver.topology B Y.obj Y.property)
@@ -123,7 +125,7 @@ public noncomputable def smallProetaleBaseChangePushforwardIso
         change (Over.map f).sheafPushforwardCocontinuous (Type (u + 1))
             (BigProetaleOver.topology B T.obj T.property)
             (BigProetaleOver.topology B S.obj S.property) ≅ _
-        exact (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1))
+        exact (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
       exact Functor.isoWhiskerRight hpush _ ≪≫
         Functor.isoWhiskerLeft _ (smallInverseImageIso S' S g)
     _ ≅ (smallProetaleToBigProetaleFunctor B S' S g ⋙
@@ -184,18 +186,18 @@ public noncomputable def bigProetaleBaseChangePushforwardIso
     change (Over.map q).sheafPushforwardCocontinuous (Type (u + 1))
         (BigProetaleOver.topology B X.obj X.property)
         (BigProetaleOver.topology B Y.obj Y.property) ≅ _
-    exact (Over.mapPullbackAdj q).sheafPushforwardCocontinuousIso (Type (u + 1))
+    exact (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj q)) (Type (u + 1)))
   have hBigInverseImage (X Y : B.Scheme) (q : X ⟶ Y) :
       (bigProetaleMorphism B X Y q).inverseImage ≅
         (Over.map q).sheafPushforwardContinuous (Type (u + 1))
           (BigProetaleOver.topology B X.obj X.property)
           (BigProetaleOver.topology B Y.obj Y.property) := by
-    change (Over.map q).sheafPullbackCocontinuous (Type (u + 1))
+    change (CategoryTheory.Functor.sheafPullbackCocontinuous (Over.map q) (Type (u + 1))
         (BigProetaleOver.topology B X.obj X.property)
-        (BigProetaleOver.topology B Y.obj Y.property) ≅ _
-    exact (Over.map q).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+        (BigProetaleOver.topology B Y.obj Y.property)) ≅ _
+    exact (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map q)
       (Type (u + 1)) (BigProetaleOver.topology B X.obj X.property)
-      (BigProetaleOver.topology B Y.obj Y.property)
+      (BigProetaleOver.topology B Y.obj Y.property))
   calc
     _ ≅ (Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
           (BigProetaleOver.topology B S.obj S.property)
@@ -216,7 +218,7 @@ public noncomputable def bigProetaleBaseChangePushforwardIso
         (BigProetaleOver.topology B S'.obj S'.property)
         (BigProetaleOver.topology B T.obj T.property) :=
       Functor.sheafPushforwardContinuousIso
-        (overPullbackBaseChangeIso g' f' f g h) (Type (u + 1))
+        (CategoryTheory.overPullbackBaseChangeIso g' f' f g h) (Type (u + 1))
         (BigProetaleOver.topology B S'.obj S'.property)
         (BigProetaleOver.topology B T.obj T.property)
     _ ≅ (Over.map g').sheafPushforwardContinuous (Type (u + 1))
@@ -237,3 +239,4 @@ public noncomputable def bigProetaleBaseChangePushforwardIso
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -62,6 +62,7 @@ $R$-module $\operatorname{Ext}^i_R(M, N)$ is a finite $R$-module.
 -- is a subquotient of $N^{\oplus n_i}$; over a Noetherian ring, submodules and quotients
 -- of finite modules are finite.
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 
@@ -614,3 +615,6 @@ theorem projective_of_ext_one_eq_zero {R : Type} [CommRing R] [IsNoetherianRing 
     exact hx
   -- `P` is a retract of the free module, hence projective.
   exact Module.Projective.of_split i f hfi
+end
+end
+end Stacks

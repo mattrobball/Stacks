@@ -48,15 +48,17 @@ in the form `AlgebraicGeometry.FibredSite.semilinearMap_ext_of_restriction`: the
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- The presieve on an object `y` of an algebraic stack of the morphisms whose source lies over
@@ -111,7 +113,7 @@ theorem sections_ext_of_affineFlatFactorization
     {y : 𝒳.val.val.obj} {σ τ : P.val.obj (op y)}
     (h : ∀ ⦃Y : 𝒳.val.val.obj⦄ (f : Y ⟶ y), affineFlatFactorization B S hS 𝒳 y f →
       P.val.map f.op σ = P.val.map f.op τ) : σ = τ := by
-  refine (P.isSheaf_sections.isSheafFor _
+  refine ((SheafOfModules.isSheaf_sections P).isSheafFor _
     (affineFlatFactorization_mem B S hS 𝒳 y)).isSeparatedFor.ext ?_
   rintro Y g ⟨Z, k, f, hf, rfl⟩
   change P.val.map (k ≫ f).op σ = P.val.map (k ≫ f).op τ
@@ -128,7 +130,7 @@ maps to, by Descent, Proposition 03DX
 (`AlgebraicGeometry.FibredSite.semilinearMap_ext_of_restriction`). -/
 theorem hom_ext_of_flatObject
     {T P : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hT : T.IsQuasicoherentOnSite) {ψ₁ ψ₂ : T ⟶ P}
+      𝒳.val.isFiberedInGroupoids .fppf)} (hT : (SheafOfModules.IsQuasicoherentOnSite T)) {ψ₁ ψ₂ : T ⟶ P}
     (h : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
       ψ₁.val.app (op x) = ψ₂.val.app (op x)) : ψ₁ = ψ₂ := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun y => ?_)
@@ -148,8 +150,8 @@ sections over `Y`: by Descent, Proposition 03DX, the sections over `Y` are the b
 sections over `x`, for both modules, compatibly with `ψ`. -/
 theorem bijective_app_of_bijective_app
     {T P : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hT : T.IsQuasicoherentOnSite)
-    (hP : P.IsQuasicoherentOnSite) (ψ : T ⟶ P) {x Y : 𝒳.val.val.obj} (n : Y ⟶ x)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hT : (SheafOfModules.IsQuasicoherentOnSite T))
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (ψ : T ⟶ P) {x Y : 𝒳.val.val.obj} (n : Y ⟶ x)
     (hx : IsAffineOver B S hS (𝒳.val.val.p.obj x)) (hY : IsAffineOver B S hS (𝒳.val.val.p.obj Y))
     (hψ : Function.Bijective (ψ.val.app (op x))) :
     Function.Bijective (ψ.val.app (op Y)) := by
@@ -184,8 +186,8 @@ theorem bijective_app_of_bijective_app
 sections over every flat object is bijective on the sections over every object.** -/
 theorem bijective_app_of_flatObject
     {T P : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hT : T.IsQuasicoherentOnSite)
-    (hP : P.IsQuasicoherentOnSite) (ψ : T ⟶ P)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hT : (SheafOfModules.IsQuasicoherentOnSite T))
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (ψ : T ⟶ P)
     (h : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
       Function.Bijective (ψ.val.app (op x))) (y : 𝒳.val.val.obj) :
     Function.Bijective (ψ.val.app (op y)) := by
@@ -203,7 +205,7 @@ theorem bijective_app_of_flatObject
   have hsh : Presieve.IsSheafFor
       (T.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u}) R := by
     rw [Presieve.isSheafFor_iff_generate]
-    exact T.isSheaf_sections.isSheafFor _ (affineFlatFactorization_mem B S hS 𝒳 y)
+    exact (SheafOfModules.isSheaf_sections T).isSheafFor _ (affineFlatFactorization_mem B S hS 𝒳 y)
   let pre : ∀ ⦃Y : 𝒳.val.val.obj⦄ (f : Y ⟶ y), R f → T.val.obj (op Y) := fun Y f hf =>
     (Equiv.ofBijective _ (hloc f hf)).symm (P.val.map f.op s)
   have ht : ∀ ⦃Y : 𝒳.val.val.obj⦄ (f : Y ⟶ y) (hf : R f),
@@ -230,8 +232,8 @@ sections over every flat object is an isomorphism.** This is the conservativity 
 that the flat objects of an algebraic stack see everything about its quasi-coherent modules. -/
 theorem isIso_of_flatObject
     {T P : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hT : T.IsQuasicoherentOnSite)
-    (hP : P.IsQuasicoherentOnSite) (ψ : T ⟶ P)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hT : (SheafOfModules.IsQuasicoherentOnSite T))
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (ψ : T ⟶ P)
     (h : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
       Function.Bijective (ψ.val.app (op x))) : IsIso ψ := by
   have : IsIso ((SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _).map ψ) := by
@@ -245,3 +247,4 @@ end Modules
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

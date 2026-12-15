@@ -77,13 +77,15 @@ pair of `h_U ⟶ X` is itself represented by an object of the site
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheafHasColimits
 
@@ -114,14 +116,14 @@ the source's hypotheses, for an index with a cofinal family whose index is admis
 coproducts in the site, the proviso of Stacks 0AIS observation (1) that the coproduct of the \
 stages be representable by an object of the site (always the case for a countable index), and \
 with the set-theoretic condition derived, not assumed"]
-theorem isAffineFormalAlgebraicSpace_colimit_of_cofinal (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAffineFormalAlgebraicSpace_colimit_of_cofinal (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
     (hthick : ∀ ⦃i j : I⦄ (f : i ⟶ j),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) (D.map f))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) (e : X ≅ colimit D)
     {K : Type v} [Small.{u} K] [B.AdmitsCoproductIndex K] (ι : K → I)
@@ -157,14 +159,14 @@ theorem isAffineFormalAlgebraicSpace_colimit_of_cofinal (B : BigFppfSite.{u}) (S
 algebraic spaces over `S` along representable thickenings, indexed by a set which is not too
 large (for instance a countable one), is an affine formal algebraic space over `S`. -/
 theorem isAffineFormalAlgebraicSpace_colimit_of_admissible (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I]
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] [Small.{u} I] [B.AdmitsCoproductIndex I]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
     (hthick : ∀ ⦃i j : I⦄ (f : i ⟶ j),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) (D.map f))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) (e : X ≅ colimit D) :
     IsAffineFormalAlgebraicSpace B S hS X :=
@@ -188,14 +190,14 @@ affine formal algebraic space exactly when it satisfies the set-theoretic condit
 (AlgebraicGeometry.FormalSpace.not_forall_isAffineFormalAlgebraicSpace_colimit); the condition \
 is derived for an index with an admissible cofinal family in \
 AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_colimit_of_cofinal"]
-theorem isAffineFormalAlgebraicSpace_colimit_iff (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAffineFormalAlgebraicSpace_colimit_iff (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
     (hthick : ∀ ⦃i j : I⦄ (f : i ⟶ j),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) (D.map f))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) (e : X ≅ colimit D) :
     IsAffineFormalAlgebraicSpace B S hS X ↔ SatisfiesSetTheoreticCondition B S hS X :=
@@ -216,14 +218,14 @@ Stacks 0AIS, the coproduct of its stages not being an object of the site as the 
 Stacks 0AIS observation (1) requires; the corrected form is \
 AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_colimit_of_cofinal"]
 theorem not_forall_isAffineFormalAlgebraicSpace_colimit (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) [Nonempty S] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [Nonempty S] :
     ¬ ∀ (I : Type (u + 1)) [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))),
       (∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i)) →
       (∀ ⦃i j : I⦄ (f : i ⟶ j),
-        MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+        MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
           (MorphismProperty.inverseImage
-            (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+            (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)) (D.map f)) →
       ∀ (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))), (X ≅ colimit D) →
         IsAffineFormalAlgebraicSpace B S hS X := by
@@ -235,24 +237,24 @@ theorem not_forall_isAffineFormalAlgebraicSpace_colimit (B : BigFppfSite.{u})
   let σ : Type u := B.cutoff.out
   let D := sqZeroSheafDiagram B S hS (S.residueField x) hk (S.fromSpecResidueField x) σ
   let Q := MorphismProperty.inverseImage
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
-  let eG : Sheaf.sheafifiedYoneda J ≅ J.uliftYoneda.{u + 1} :=
-    Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let eG : CategoryTheory.Sheaf.sheafifiedYoneda J ≅ J.uliftYoneda.{u + 1} :=
+    CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   let : PreservesLimitsOfShape WalkingCospan
       (J.uliftYoneda.{u + 1} ⋙ sheafToPresheaf J (Type (u + 1))) :=
     preservesLimitsOfShape_of_natIso J.uliftYonedaCompSheafToPresheaf.{u + 1}.symm
   let : PreservesLimitsOfShape WalkingCospan J.uliftYoneda.{u + 1} :=
     preservesLimitsOfShape_of_reflects_of_preserves _ (sheafToPresheaf J (Type (u + 1)))
-  let : PreservesLimitsOfShape WalkingCospan (Sheaf.sheafifiedYoneda J) :=
+  let : PreservesLimitsOfShape WalkingCospan (CategoryTheory.Sheaf.sheafifiedYoneda J) :=
     preservesLimitsOfShape_of_natIso eG.symm
   have hD : ∀ μ, IsAffineFormalAlgebraicSpace B S hS (D.obj μ) := fun μ ↦
     isAffineFormalAlgebraicSpace_uliftYoneda B S hS _
-  have hthick : ∀ ⦃μ ν⦄ (f : μ ⟶ ν), Q.relative (Sheaf.sheafifiedYoneda J) (D.map f) := by
+  have hthick : ∀ ⦃μ ν⦄ (f : μ ⟶ ν), Q.relative (CategoryTheory.Sheaf.sheafifiedYoneda J) (D.map f) := by
     intro μ ν f
     let m := (BigAffineFppf.inclusion B S hS).map
       ((sqZeroDiagram B S hS (S.residueField x) hk (S.fromSpecResidueField x) σ).map f)
-    exact (MorphismProperty.arrow_mk_iso_iff (P := Q.relative (Sheaf.sheafifiedYoneda J))
+    exact (MorphismProperty.arrow_mk_iso_iff (P := Q.relative (CategoryTheory.Sheaf.sheafifiedYoneda J))
       (Arrow.isoMk (eG.app _) (eG.app _) (eG.hom.naturality m).symm)).mp
       (MorphismProperty.relative_map (P := Q)
         (isThickening_sqZeroDiagram_map B S hS (S.residueField x) hk
@@ -264,3 +266,4 @@ theorem not_forall_isAffineFormalAlgebraicSpace_colimit (B : BigFppfSite.{u})
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

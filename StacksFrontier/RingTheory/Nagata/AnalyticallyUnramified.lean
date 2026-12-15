@@ -59,12 +59,12 @@ open Polynomial IsLocalRing
 
 /-- Analytic unramifiedness transports along an isomorphism of local rings, which induces an
 isomorphism of their completions. -/
-theorem IsAnalyticallyUnramified.of_ringEquiv {A B : Type*} [CommRing A] [IsLocalRing A]
-    [CommRing B] [IsLocalRing B] (e : A ≃+* B) (hB : IsAnalyticallyUnramified B) :
-    IsAnalyticallyUnramified A := by
-  obtain ⟨E⟩ := AdicCompletion.nonempty_algEquiv_of_algEquiv e.toIntAlgEquiv (maximalIdeal A)
+theorem _root_.Stacks.IsAnalyticallyUnramified.of_ringEquiv {A B : Type*} [CommRing A] [IsLocalRing A]
+    [CommRing B] [IsLocalRing B] (e : A ≃+* B) (hB : Stacks.IsAnalyticallyUnramified B) :
+    Stacks.IsAnalyticallyUnramified A := by
+  obtain ⟨E⟩ := Stacks.AdicCompletion.nonempty_algEquiv_of_algEquiv e.toIntAlgEquiv (maximalIdeal A)
     (maximalIdeal B) (map_ringEquiv_maximalIdeal e).symm
-  rw [isAnalyticallyUnramified_iff] at hB ⊢
+  rw [Stacks.isAnalyticallyUnramified_iff] at hB ⊢
   exact isReduced_of_injective E.toRingHom E.injective
 
 namespace Stacks.Nagata.AnalyticUnramifiedTFAE
@@ -233,13 +233,13 @@ open Stacks.Nagata.AnalyticUnramifiedTFAE in
 3. for every finite local homomorphism `R → S` to a local domain `S`, the ring `S` is analytically
    unramified. -/
 @[stacks 0BI2]
-theorem isNagataRing_tfae_isAnalyticallyUnramified {R : Type u} [CommRing R] [IsLocalRing R]
+theorem _root_.Stacks.isNagataRing_tfae_isAnalyticallyUnramified {R : Type u} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] :
-    [IsNagataRing R,
+    [Stacks.IsNagataRing R,
       ∀ (S : Type (max u v)) [CommRing S] [IsDomain S] [Algebra R S] [Module.Finite R S]
-        (m' : Ideal S) [m'.IsMaximal], IsAnalyticallyUnramified (Localization.AtPrime m'),
+        (m' : Ideal S) [m'.IsMaximal], Stacks.IsAnalyticallyUnramified (Localization.AtPrime m'),
       ∀ (S : Type (max u w)) [CommRing S] [IsDomain S] [IsLocalRing S] [Algebra R S]
-        [Module.Finite R S] [IsLocalHom (algebraMap R S)], IsAnalyticallyUnramified S].TFAE := by
+        [Module.Finite R S] [IsLocalHom (algebraMap R S)], Stacks.IsAnalyticallyUnramified S].TFAE := by
   tfae_have 1 → 2
   | h, S, _, _, _, _, q, _ => isAnalyticallyUnramified_atPrime_of_finite h S q
   tfae_have 2 → 3 := by
@@ -248,7 +248,7 @@ theorem isNagataRing_tfae_isAnalyticallyUnramified {R : Type u} [CommRing R] [Is
     let e : ULift.{v} (Shrink.{u} S) ≃ₐ[R] S := ULift.algEquiv.trans (Shrink.algEquiv R S)
     have : IsLocalRing (ULift.{v} (Shrink.{u} S)) := e.symm.toRingEquiv.isLocalRing
     have := Module.Finite.equiv e.symm.toLinearEquiv
-    exact IsAnalyticallyUnramified.of_ringEquiv e.symm.toRingEquiv
+    exact Stacks.IsAnalyticallyUnramified.of_ringEquiv e.symm.toRingEquiv
       (isAnalyticallyUnramified_of_localization_maximalIdeal
         (H (ULift.{v} (Shrink.{u} S)) (maximalIdeal _)))
   tfae_have 3 → 1 := by
@@ -258,5 +258,5 @@ theorem isNagataRing_tfae_isAnalyticallyUnramified {R : Type u} [CommRing R] [Is
     have : IsLocalRing (ULift.{w} S) := e.symm.toRingEquiv.isLocalRing
     have := Module.Finite.equiv e.symm.toLinearEquiv
     have : IsLocalHom (algebraMap R (ULift.{w} S)) := isLocalHom_of_finite
-    exact IsAnalyticallyUnramified.of_ringEquiv e.symm.toRingEquiv (H (ULift.{w} S))
+    exact Stacks.IsAnalyticallyUnramified.of_ringEquiv e.symm.toRingEquiv (H (ULift.{w} S))
   tfae_finish

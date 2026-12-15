@@ -42,9 +42,9 @@ theorem c₁_picardClassOf_tensorObjRingedSpace {C : Type w} [Category.{v₁} C]
     (hN : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property N)
     (hLN : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.property (Scheme.Modules.tensorObjRingedSpace (S.obj X) L N)) :
+      (S.obj X).ringCatSheaf.property (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) L N)) :
     𝔚.c₁ X (picardClassOf (S.obj X)
-        (Scheme.Modules.tensorObjRingedSpace (S.obj X) L N) hLN) =
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) L N) hLN) =
       𝔚.c₁ X (picardClassOf (S.obj X) L hL) + 𝔚.c₁ X (picardClassOf (S.obj X) N hN) := by
   rw [picardClassOf_tensorObjRingedSpace L N hL hN hLN, map_add]
 

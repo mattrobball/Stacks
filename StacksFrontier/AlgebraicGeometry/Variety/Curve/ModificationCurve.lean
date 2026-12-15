@@ -36,6 +36,7 @@ morphism is closed; the dimension formula for a closed dominant morphism ([Stack
 * [Stacks Project, Tag 02JX](https://stacks.math.columbia.edu/tag/02JX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -43,11 +44,12 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A birational morphism of integral schemes induces a surjection of function fields**: the
 stalk map at the generic point is an isomorphism. -/
-theorem IsBirational.surjective_functionFieldMap {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] {f : X ⟶ Y} [IsDominant f] (hf : IsBirational f) :
+theorem IsBirational.surjective_functionFieldMap {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] {f : X ⟶ Y} [AlgebraicGeometry.IsDominant f] (hf : IsBirational f) :
     Function.Surjective (functionFieldMap f) := by
   have : IsIso (f.stalkMap (genericPoint X)) := hf.isIso_stalkMap _ (by
     rw [genericPoints_eq_singleton]
@@ -60,8 +62,8 @@ theorem IsBirational.surjective_functionFieldMap {X Y : Scheme.{u}} [IsIntegral 
 locally of finite type to a locally Noetherian scheme: the function field extension is trivial,
 so the transcendence degree term of the dimension formula of [Stacks, Tag 02JX] vanishes. -/
 @[ega "IV 5.6.6" "special case"]
-theorem IsBirational.topologicalKrullDim_eq_of_isClosedMap {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian Y] {f : X ⟶ Y} [LocallyOfFiniteType f]
+theorem IsBirational.topologicalKrullDim_eq_of_isClosedMap {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y] {f : X ⟶ Y} [AlgebraicGeometry.LocallyOfFiniteType f]
     (hf : IsBirational f) (hcl : IsClosedMap f) :
     topologicalKrullDim X = topologicalKrullDim Y := by
   have := hf.isDominant
@@ -76,12 +78,12 @@ theorem IsBirational.topologicalKrullDim_eq_of_isClosedMap {X Y : Scheme.{u}}
 is a modification, then `g ≫ f` is a curve: `X'` is integral by definition, the composite is
 separated, quasi-compact and locally of finite type because `g` is proper, and `X'` has the
 dimension of `X` by `AlgebraicGeometry.IsBirational.topologicalKrullDim_eq_of_isClosedMap`. -/
-theorem isCurve_comp_of_isModification (k : Type u) [Field k] {X X' : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] (g : X' ⟶ X) (hg : IsModification g) :
+theorem isCurve_comp_of_isModification (k : Type u) [Field k] {X X' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] (g : X' ⟶ X) (hg : IsModification g) :
     IsCurve k (g ≫ f) := by
-  have : IsIntegral X' := hg.2.2
-  have : IsProper g := hg.2.1
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsIntegral X' := hg.2.2
+  have : AlgebraicGeometry.IsProper g := hg.2.1
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   refine (isCurve_iff k (g ≫ f)).2 ⟨{ toIsIntegral := ‹_› }, ?_⟩
   rw [hg.1.topologicalKrullDim_eq_of_isClosedMap g.isClosedMap]
   exact IsCurve.topologicalKrullDim_eq_one f
@@ -89,3 +91,4 @@ theorem isCurve_comp_of_isModification (k : Type u) [Field k] {X X' : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

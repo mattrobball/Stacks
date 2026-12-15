@@ -139,7 +139,7 @@ vanishes. -/
 theorem subsingleton_cohomology_of_isWeaklyContractible
     [HasSheafify J AddCommGrpCat.{v}]
     [HasExt.{w'} (Sheaf J AddCommGrpCat.{v})]
-    (U : C) (hU : J.IsWeaklyContractible U)
+    (U : C) (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U))
     (F : Sheaf J AddCommGrpCat.{v}) (p : ℕ) (hp : 1 ≤ p) :
     Subsingleton (Sheaf.H'.{w', v} F p U) := by
   have : PreservesFiniteColimits ((sheafSections J AddCommGrpCat.{v}).obj (op U)) :=
@@ -151,7 +151,7 @@ theorem subsingleton_cohomology_of_isWeaklyContractible
 /-- Every torsor has a section over a weakly contractible object. -/
 @[stacks 0946 "part (3)"]
 theorem nonempty_sections_of_isWeaklyContractible_of_isTorsor
-    (U : C) (hU : J.IsWeaklyContractible U)
+    (U : C) (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U))
     (G : SheafOfGroups.{v, v, u} (C := C) J)
     (F : PseudoTorsor (C := C) G) (hF : F.IsTorsor) :
     Nonempty (F.presheaf.obj (op U)) := by

@@ -37,6 +37,7 @@ component at level `0` as well.  There is no choice to make: `I ^ 0 • ⊤ = �
 `M ⧸ I ^ 0 • M` is a subsingleton and the level-`0` component is the zero map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -44,6 +45,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {R : Type u} [CommRing R] (I : Ideal R) (M : Type u) [AddCommGroup M] [Module R M]
     (S : ℕᵒᵖ ⥤ ModuleCat.{u} R)
@@ -64,26 +66,26 @@ level `n + 1` and transports it along `e n`. -/
 public def quotientSystemCone : Cone S where
   pt := ModuleCat.of R (AdicCompletion I M)
   π :=
-    { app n := ModuleCat.ofHom ((e n.unop).toLinearMap.comp (eval I M (n.unop + 1)))
+    { app n := ModuleCat.ofHom ((e n.unop).toLinearMap.comp (_root_.AdicCompletion.eval I M (n.unop + 1)))
       naturality m n a := by
         ext x
-        change e n.unop (eval I M (n.unop + 1) x) =
-          S.map a (e m.unop (eval I M (m.unop + 1) x))
+        change e n.unop (_root_.AdicCompletion.eval I M (n.unop + 1) x) =
+          S.map a (e m.unop (_root_.AdicCompletion.eval I M (m.unop + 1) x))
         have ha : a = (homOfLE (leOfHom a.unop)).op := Subsingleton.elim _ _
         rw [ha, he]
         exact congrArg (e n.unop)
-          (transitionMap_comp_eval_apply I M (Nat.add_le_add_right (leOfHom a.unop) 1) x).symm }
+          (_root_.AdicCompletion.transitionMap_comp_eval_apply I M (Nat.add_le_add_right (leOfHom a.unop) 1) x).symm }
 
 /-- The legs of `AdicCompletion.quotientSystemCone`. -/
 public theorem quotientSystemCone_π (n : ℕ) (x : AdicCompletion I M) :
-    (quotientSystemCone I M S e he).π.app (op n) x = e n (eval I M (n + 1) x) :=
+    (quotientSystemCone I M S e he).π.app (op n) x = e n (_root_.AdicCompletion.eval I M (n + 1) x) :=
   rfl
 
 /-- The universal map from the vertex of a cone `c` over `S` to the adic completion: its
 level-`n + 1` component is the leg of `c` at `op n` read through `e n`, and its level-`0`
 component is zero, the level-`0` adic quotient being a subsingleton. -/
 public def quotientSystemConeLift (c : Cone S) : c.pt →ₗ[R] AdicCompletion I M :=
-  lift I
+  _root_.AdicCompletion.lift I
     (fun n => match n with
       | 0 => 0
       | k + 1 => (e k).symm.toLinearMap.comp (c.π.app (op k)).hom)
@@ -109,7 +111,7 @@ public def quotientSystemConeLift (c : Cone S) : c.pt →ₗ[R] AdicCompletion I
 
 /-- The defining property of `AdicCompletion.quotientSystemConeLift` at level `n + 1`. -/
 public theorem eval_quotientSystemConeLift (c : Cone S) (n : ℕ) (x : c.pt) :
-    eval I M (n + 1) (quotientSystemConeLift I M S e he c x) = (e n).symm (c.π.app (op n) x) :=
+    _root_.AdicCompletion.eval I M (n + 1) (quotientSystemConeLift I M S e he c x) = (e n).symm (c.π.app (op n) x) :=
   rfl
 
 /-- `AdicCompletion I M` is the limit of a shifted system of adic quotients of `M`: a
@@ -119,7 +121,7 @@ public def quotientSystemConeIsLimit : IsLimit (quotientSystemCone I M S e he) w
   lift c := ModuleCat.ofHom (quotientSystemConeLift I M S e he c)
   fac c n := by
     ext x
-    change e n.unop (eval I M (n.unop + 1) (quotientSystemConeLift I M S e he c x)) =
+    change e n.unop (_root_.AdicCompletion.eval I M (n.unop + 1) (quotientSystemConeLift I M S e he c x)) =
       c.π.app n x
     rw [eval_quotientSystemConeLift, LinearEquiv.apply_symm_apply]
   uniq c f hf := by
@@ -132,8 +134,8 @@ public def quotientSystemConeIsLimit : IsLimit (quotientSystemCone I M S e he) w
       exact Subsingleton.elim _ _
     | succ n =>
       apply (e n).injective
-      change e n (eval I M (n + 1) (f x)) =
-        e n (eval I M (n + 1) (quotientSystemConeLift I M S e he c x))
+      change e n (_root_.AdicCompletion.eval I M (n + 1) (f x)) =
+        e n (_root_.AdicCompletion.eval I M (n + 1) (quotientSystemConeLift I M S e he c x))
       rw [eval_quotientSystemConeLift, LinearEquiv.apply_symm_apply]
       exact congrArg (fun g : c.pt ⟶ S.obj (op n) => g x) (hf (op n))
 
@@ -146,7 +148,7 @@ public def quotientSystemLimitEquiv : AdicCompletion I M ≃ₗ[R] (limit S : Mo
 /-- The components of `AdicCompletion.quotientSystemLimitEquiv`: projecting to the `n`-th term
 of the system recovers the level-`n + 1` evaluation, read through `e n`. -/
 public theorem limit_π_quotientSystemLimitEquiv (n : ℕ) (x : AdicCompletion I M) :
-    limit.π S (op n) (quotientSystemLimitEquiv I M S e he x) = e n (eval I M (n + 1) x) :=
+    limit.π S (op n) (quotientSystemLimitEquiv I M S e he x) = e n (_root_.AdicCompletion.eval I M (n + 1) x) :=
   congrArg (fun f : ModuleCat.of R (AdicCompletion I M) ⟶ S.obj (op n) => f x)
     (IsLimit.conePointUniqueUpToIso_hom_comp (quotientSystemConeIsLimit I M S e he)
       (limit.isLimit S) (op n))
@@ -154,10 +156,11 @@ public theorem limit_π_quotientSystemLimitEquiv (n : ℕ) (x : AdicCompletion I
 /-- `AdicCompletion.quotientSystemLimitEquiv` on the image of an element of `M`: its `n`-th
 component is the class of that element in `M ⧸ I ^ (n + 1) • M`, read through `e n`. -/
 public theorem limit_π_quotientSystemLimitEquiv_of (n : ℕ) (x : M) :
-    limit.π S (op n) (quotientSystemLimitEquiv I M S e he (of I M x)) =
+    limit.π S (op n) (quotientSystemLimitEquiv I M S e he (_root_.AdicCompletion.of I M x)) =
       e n (Submodule.Quotient.mk x) := by
-  rw [limit_π_quotientSystemLimitEquiv, eval_of, Submodule.mkQ_apply]
+  rw [limit_π_quotientSystemLimitEquiv, _root_.AdicCompletion.eval_of, Submodule.mkQ_apply]
 
 end AdicCompletion
 
 end
+end Stacks

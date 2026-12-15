@@ -76,7 +76,7 @@ theorem exists_sectionsToCochain_eq_of_isSheaf (J : GrothendieckTopology C)
     (hE : E.sieve₀ ∈ J X) (F : Cᵒᵖ ⥤ AddCommGrpCat.{a}) (hF : Presheaf.IsSheaf J F)
     (z : (cechComplex E F).X 0) (hz : (cechComplex E F).d 0 1 z = 0) :
     ∃ s, sectionsToCochain E F s = z := by
-  have hm : PreZeroHypercover.IsMatching (F ⋙ CategoryTheory.forget AddCommGrpCat.{a}) E
+  have hm : CategoryTheory.PreZeroHypercover.IsMatching (F ⋙ CategoryTheory.forget AddCommGrpCat.{a}) E
       (cochainToFamily E F z) := by
     rwa [← differential_eq_zero_iff E F, familyToCochain_cochainToFamily]
   obtain ⟨s, hs⟩ := (cechRestriction_bijective_of_isSheaf J F hF E hE).2

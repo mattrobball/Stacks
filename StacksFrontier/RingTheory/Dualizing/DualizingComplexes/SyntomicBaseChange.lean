@@ -111,9 +111,10 @@ generality of Tags 0BZL, 0BZU and 0E4C in this library.
 * [Stacks Project, Tag 07D3](https://stacks.math.columbia.edu/tag/07D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -129,18 +130,18 @@ obtained by tensoring with a two-sided inverse of `L`. -/
 theorem isDualizingComplex_of_tensor_isInvertible {B : Type u} [CommRing B] [IsNoetherianRing B]
     {X L : DerivedCategory (ModuleCat.{u} B)}
     (hL : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-      MonoidalCategory.IsInvertible L)
+      CategoryTheory.MonoidalCategory.IsInvertible L)
     (hXL : letI :=
         (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
       IsDualizingComplex (X ⊗ L)) :
     IsDualizingComplex X := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
   obtain ⟨h⟩ := hL
-  have hInv : MonoidalCategory.IsInvertible h.inv :=
+  have hInv : CategoryTheory.MonoidalCategory.IsInvertible h.inv :=
     ⟨{ inv := L, isoLeft := h.isoRight, isoRight := h.isoLeft }⟩
   refine isDualizingComplex_of_iso ?_
     (isDualizingComplex_tensor_of_isInvertible hXL hInv)
-  exact associator X L h.inv ≪≫ tensorIso (Iso.refl X) h.isoLeft ≪≫ rightUnitor X
+  exact MonoidalCategory.associator X L h.inv ≪≫ tensorIso (Iso.refl X) h.isoLeft ≪≫ rightUnitor X
 
 section
 
@@ -164,7 +165,7 @@ theorem isDualizingComplex_derivedExtensionScalars_of_upperShriek
     (f : A →+* B) (p : PolynomialPresentation f)
     (K : DerivedCategory (ModuleCat.{u} A)) (hK : IsDualizingComplex K)
     (hInv : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-      MonoidalCategory.IsInvertible (relativeDualizingUnit p))
+      CategoryTheory.MonoidalCategory.IsInvertible (relativeDualizingUnit p))
     (hTensor : letI :=
         (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
       Nonempty (p.upperShriekFunctor.{u, u}.obj K ≅
@@ -180,7 +181,7 @@ private theorem isDualizingComplex_iff_of_faithfullyFlat_of_upperShriek
     (f : A →+* B) (hff : f.FaithfullyFlat) (p : PolynomialPresentation f)
     (K : DerivedCategory (ModuleCat.{u} A))
     (hInv : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-      MonoidalCategory.IsInvertible (relativeDualizingUnit p))
+      CategoryTheory.MonoidalCategory.IsInvertible (relativeDualizingUnit p))
     (hTensor : letI :=
         (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
       Nonempty (p.upperShriekFunctor.{u, u}.obj K ≅
@@ -207,7 +208,7 @@ theorem isDualizingComplex_iff_derivedExtensionScalars_of_syntomic
     (hsurj : Function.Surjective (PrimeSpectrum.comap f))
     (p : PolynomialPresentation f) (K : DerivedCategory (ModuleCat.{u} A))
     (hInv : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-      MonoidalCategory.IsInvertible (relativeDualizingUnit p))
+      CategoryTheory.MonoidalCategory.IsInvertible (relativeDualizingUnit p))
     (hTensor : letI :=
         (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
       Nonempty (p.upperShriekFunctor.{u, u}.obj K ≅
@@ -235,7 +236,7 @@ theorem isDualizingComplex_iff_derivedExtensionScalars_of_faithfullyFlat_lci
     (f : A →+* B) (hff : f.FaithfullyFlat) (hlci : RingHom.IsLocalCompleteIntersection f)
     (p : PolynomialPresentation f) (K : DerivedCategory (ModuleCat.{u} A))
     (hInv : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-      MonoidalCategory.IsInvertible (relativeDualizingUnit p))
+      CategoryTheory.MonoidalCategory.IsInvertible (relativeDualizingUnit p))
     (hTensor : letI :=
         (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
       Nonempty (p.upperShriekFunctor.{u, u}.obj K ≅
@@ -281,3 +282,4 @@ end
 end Dualizing
 
 end
+end Stacks

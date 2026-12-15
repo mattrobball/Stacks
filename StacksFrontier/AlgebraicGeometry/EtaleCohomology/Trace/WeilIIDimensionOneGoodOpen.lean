@@ -33,7 +33,7 @@ finiteness of the cohomology in dimension at most one is
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Polynomial
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -41,16 +41,16 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   (k : Type u) [Field k] [Fintype k]
 
@@ -59,7 +59,7 @@ variable {B ℓ k} {kbar : Type u} [Field kbar] [Algebra k kbar]
 
 /-- A surjective ring map with nil kernel induces a surjection on spectra. -/
 theorem surjective_specMap_base_of_ker_le_nilradical {R A : CommRingCat.{u}} (φ : R ⟶ A)
-    (hs : Function.Surjective φ) (hk : RingHom.ker φ.hom ≤ nilradical R) :
+    (hs : Function.Surjective φ) (hk : RingHom.ker φ.hom ≤ _root_.nilradical R) :
     Function.Surjective (Spec.map φ).base := by
   intro x
   have h : x ∈ Set.range (PrimeSpectrum.comap φ.hom) := by
@@ -72,27 +72,27 @@ affine open.**  If `o : Spec R ⟶ Z` is an open immersion with `R ≠ 0` and `�
 surjective with nil kernel, the weight bound on `Spec A` gives the weight bound on the open
 `Spec R` of `Z`. -/
 theorem LAdicSheaf.exists_open_satisfiesWeightBound_of_specMap {Z : B.Scheme}
-    [IsNoetherian Z.obj] (fZ : Z.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fZ] [QuasiCompact fZ]
+    [AlgebraicGeometry.IsNoetherian Z.obj] (fZ : Z.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fZ] [QuasiCompact fZ]
     [IsSeparated fZ] {R A : CommRingCat.{u}} [Nontrivial R] (o : Spec R ⟶ Z.obj)
     [IsOpenImmersion o] (φ : R ⟶ A) (hs : Function.Surjective φ)
-    (hk : RingHom.ker φ.hom ≤ nilradical R)
-    (hfin : ∀ (Y : B.Scheme) [IsNoetherian Y.obj] (g : Y.obj ⟶ Spec (.of k)) [LocallyOfFiniteType g]
+    (hk : RingHom.ker φ.hom ≤ _root_.nilradical R)
+    (hfin : ∀ (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] (g : Y.obj ⟶ Spec (.of k)) [LocallyOfFiniteType g]
       [QuasiCompact g] [IsSeparated g], topologicalKrullDim Y.obj ≤ topologicalKrullDim Z.obj →
         LAdicSheaf.HasFiniteCompactSupportCohomology B ℓ kbar Y g)
-    (hA : ∀ (hB : B.Contains (Spec A)) [IsNoetherian (Spec A)]
+    (hA : ∀ (hB : B.Contains (Spec A)) [AlgebraicGeometry.IsNoetherian (Spec A)]
       [LocallyOfFiniteType (Spec.map φ ≫ o ≫ fZ)] [QuasiCompact (Spec.map φ ≫ o ≫ fZ)]
       [IsSeparated (Spec.map φ ≫ o ≫ fZ)],
       LAdicSheaf.SatisfiesWeightBound B ℓ kbar p q hcard ι (B.obj (Spec A) hB)
         (Spec.map φ ≫ o ≫ fZ)) :
-    ∃ (U : B.Scheme) (_ : IsNoetherian U.obj) (jU : U ⟶ Z)
+    ∃ (U : B.Scheme) (_ : AlgebraicGeometry.IsNoetherian U.obj) (jU : U ⟶ Z)
       (_ : IsOpenImmersion (B.inclusion.map jU)) (_ : QuasiCompact (B.inclusion.map jU ≫ fZ)),
       Nonempty U.obj ∧ LAdicSheaf.SatisfiesWeightBound B ℓ kbar p q hcard ι U
         (B.inclusion.map jU ≫ fZ) := by
   have hU : B.Contains (Spec R) :=
-    Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit o Z.property
+    AlgebraicGeometry.Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit o Z.property
   have : IsClosedImmersion (Spec.map φ) := IsClosedImmersion.spec_of_surjective φ hs
   have hA' : B.Contains (Spec A) :=
-    Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit (Spec.map φ) hU
+    AlgebraicGeometry.Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit (Spec.map φ) hU
   have : IsLocallyNoetherian Z.obj := ‹AlgebraicGeometry.IsNoetherian Z.obj›.toIsLocallyNoetherian
   have : IsLocallyNoetherian (Spec R) := isLocallyNoetherian_of_isOpenImmersion o
   have : IsNoetherianRing R := isLocallyNoetherian_Spec.1 inferInstance
@@ -101,8 +101,8 @@ theorem LAdicSheaf.exists_open_satisfiesWeightBound_of_specMap {Z : B.Scheme}
   let jU : U ⟶ Z := ObjectProperty.homMk o
   let U' : B.Scheme := B.obj (Spec A) hA'
   let iU : U' ⟶ U := ObjectProperty.homMk (Spec.map φ)
-  have : IsNoetherian U.obj := inferInstanceAs (IsNoetherian (Spec R))
-  have : IsNoetherian U'.obj := inferInstanceAs (IsNoetherian (Spec A))
+  have : AlgebraicGeometry.IsNoetherian U.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec R))
+  have : AlgebraicGeometry.IsNoetherian U'.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec A))
   have : IsOpenImmersion (B.inclusion.map jU) := ‹IsOpenImmersion o›
   have : IsClosedImmersion (B.inclusion.map iU) := ‹IsClosedImmersion (Spec.map φ)›
   have hqc : QuasiCompact (o ≫ fZ) :=
@@ -142,19 +142,19 @@ theorem le_zero_or_eq_one_of_le_one {d : WithBot ℕ∞} (hd : d ≤ 1) : d ≤ 
 
 /-- **The kernel of `R_b ⟶ (R_red)_b̄` is nil** when `R_red` is a domain and `b̄ ≠ 0`. -/
 theorem ker_le_nilradical_localizationAway_map {R : Type u} [CommRing R]
-    [(nilradical R).IsPrime] (b : R) (hb : Ideal.Quotient.mk (nilradical R) b ≠ 0) :
+    [(_root_.nilradical R).IsPrime] (b : R) (hb : Ideal.Quotient.mk (_root_.nilradical R) b ≠ 0) :
     RingHom.ker (IsLocalization.map (M := Submonoid.powers b)
-      (Localization.Away (Ideal.Quotient.mk (nilradical R) b))
-      (Ideal.Quotient.mk (nilradical R)) (Submonoid.powers b).le_comap_map :
-        Localization.Away b →+* Localization.Away (Ideal.Quotient.mk (nilradical R) b)) ≤
-      nilradical (Localization.Away b) := by
+      (Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b))
+      (Ideal.Quotient.mk (_root_.nilradical R)) (Submonoid.powers b).le_comap_map :
+        Localization.Away b →+* Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b)) ≤
+      _root_.nilradical (Localization.Away b) := by
   intro x hx
   rw [RingHom.mem_ker] at hx
   obtain ⟨⟨r, s⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers b) x
   rw [IsLocalization.map_mk', IsLocalization.mk'_eq_zero_iff] at hx
   obtain ⟨⟨m, hm⟩, hmr⟩ := hx
   obtain ⟨j, ⟨i, rfl⟩, rfl⟩ := hm
-  have hr : Ideal.Quotient.mk (nilradical R) r = 0 := by
+  have hr : Ideal.Quotient.mk (_root_.nilradical R) r = 0 := by
     simpa [map_pow, pow_ne_zero i hb] using hmr
   rw [Ideal.Quotient.eq_zero_iff_mem] at hr
   obtain ⟨N, hN⟩ := hr
@@ -172,13 +172,13 @@ line, it passes to `Spec A_a` along the finite étale map, and from `Spec A_a` t
 `Spec A_a ⟶ Spec R_b`. -/
 theorem LAdicSheaf.exists_open_satisfiesWeightBound_of_topologicalKrullDim_le_one
     [IsAlgClosure k kbar] (hcurve : WeilIICurveBoundOpenAffineLine.{u}) (hℓ : ℓ ≠ p)
-    (hfin : ∀ (Y : B.Scheme) [IsNoetherian Y.obj] (g : Y.obj ⟶ Spec (.of k)) [LocallyOfFiniteType g]
+    (hfin : ∀ (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] (g : Y.obj ⟶ Spec (.of k)) [LocallyOfFiniteType g]
       [QuasiCompact g] [IsSeparated g], topologicalKrullDim Y.obj ≤ 1 →
         LAdicSheaf.HasFiniteCompactSupportCohomology B ℓ kbar Y g)
-    {Z : B.Scheme} [IsNoetherian Z.obj] (fZ : Z.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fZ]
+    {Z : B.Scheme} [AlgebraicGeometry.IsNoetherian Z.obj] (fZ : Z.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fZ]
     [QuasiCompact fZ] [IsSeparated fZ] (hdim : topologicalKrullDim Z.obj ≤
         1) (hne : Nonempty Z.obj) :
-    ∃ (U : B.Scheme) (_ : IsNoetherian U.obj) (jU : U ⟶ Z)
+    ∃ (U : B.Scheme) (_ : AlgebraicGeometry.IsNoetherian U.obj) (jU : U ⟶ Z)
       (_ : IsOpenImmersion (B.inclusion.map jU)) (_ : QuasiCompact (B.inclusion.map jU ≫ fZ)),
       Nonempty U.obj ∧ LAdicSheaf.SatisfiesWeightBound B ℓ kbar p q hcard ι U
         (B.inclusion.map jU ≫ fZ) := by
@@ -188,21 +188,21 @@ theorem LAdicSheaf.exists_open_satisfiesWeightBound_of_topologicalKrullDim_le_on
   obtain ⟨z⟩ := hne
   obtain ⟨o, ho, ⟨x, hx⟩, hoC⟩ :=
     TopologicalSpace.NoetherianSpace.exists_isOpen_nonempty_subset_irreducibleComponent
-      (irreducibleComponent z) (irreducibleComponent_mem_irreducibleComponents z)
+      (_root_.irreducibleComponent z) (irreducibleComponent_mem_irreducibleComponents z)
   obtain ⟨R, e, he, ⟨y, -⟩, hes⟩ :=
     Scheme.exists_affine_mem_range_and_range_subset (U := ⟨o, ho⟩) hx
   have := he
   have hirr : IrreducibleSpace (PrimeSpectrum R) := by
-    have hpre : IsPreirreducible (e.base ⁻¹' irreducibleComponent z) :=
+    have hpre : IsPreirreducible (e.base ⁻¹' _root_.irreducibleComponent z) :=
       isIrreducible_irreducibleComponent.isPreirreducible.preimage e.isOpenEmbedding
-    have huniv : e.base ⁻¹' irreducibleComponent z = Set.univ :=
+    have huniv : e.base ⁻¹' _root_.irreducibleComponent z = Set.univ :=
       Set.eq_univ_of_forall fun t => hoC (hes ⟨t, rfl⟩)
     rw [huniv] at hpre
     exact { isPreirreducible_univ := hpre, toNonempty := ⟨y⟩ }
-  have hprime : (nilradical R).IsPrime :=
+  have hprime : (_root_.nilradical R).IsPrime :=
     PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical.1 hirr
   have : Nontrivial R := ⟨⟨0, 1, fun h => hprime.ne_top
-    ((Ideal.eq_top_iff_one _).2 (h ▸ (nilradical R).zero_mem))⟩⟩
+    ((Ideal.eq_top_iff_one _).2 (h ▸ (_root_.nilradical R).zero_mem))⟩⟩
   -- the `k`-algebra `R` and its reduction `A`
   let φ0 : CommRingCat.of k ⟶ R := Spec.preimage (e ≫ fZ)
   have hφ0 : Spec.map φ0 = e ≫ fZ := Spec.map_preimage _
@@ -210,39 +210,39 @@ theorem LAdicSheaf.exists_open_satisfiesWeightBound_of_topologicalKrullDim_le_on
   have : Algebra.FiniteType k R := by
     have h : LocallyOfFiniteType (Spec.map φ0) := by rw [hφ0]; infer_instance
     exact (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).1 h
-  have : IsDomain (R ⧸ nilradical R) := Ideal.Quotient.isDomain _
-  have : Algebra.FiniteType k (R ⧸ nilradical R) :=
-    Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ k (nilradical R))
+  have : IsDomain (R ⧸ _root_.nilradical R) := Ideal.Quotient.isDomain _
+  have : Algebra.FiniteType k (R ⧸ _root_.nilradical R) :=
+    Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ k (_root_.nilradical R))
       (Ideal.Quotient.mkₐ_surjective k _)
-  have hdimA : ringKrullDim (R ⧸ nilradical R) ≤ 1 := by
+  have hdimA : ringKrullDim (R ⧸ _root_.nilradical R) ≤ 1 := by
     refine (ringKrullDim_quotient_le _).trans ?_
     rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
     exact e.isOpenEmbedding.isInducing.topologicalKrullDim_le.trans hdim
   rcases le_zero_or_eq_one_of_le_one hdimA with h0 | h1
   · -- dimension zero: `Spec A ⟶ Spec R` is a surjective closed immersion
     refine LAdicSheaf.exists_open_satisfiesWeightBound_of_specMap fZ e
-      (CommRingCat.ofHom (Ideal.Quotient.mk (nilradical R))) Ideal.Quotient.mk_surjective
+      (CommRingCat.ofHom (Ideal.Quotient.mk (_root_.nilradical R))) Ideal.Quotient.mk_surjective
       (by rw [CommRingCat.hom_ofHom, Ideal.mk_ker]) (fun Y _ g _ _ _ hY => hfin Y g (hY.trans hdim))
       fun hB _ _ _ _ => ?_
-    have h0' : topologicalKrullDim (Spec (.of (R ⧸ nilradical R))) ≤ 0 :=
-      (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (R := R ⧸ nilradical R)).le.trans h0
+    have h0' : topologicalKrullDim (Spec (.of (R ⧸ _root_.nilradical R))) ≤ 0 :=
+      (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (R := R ⧸ _root_.nilradical R)).le.trans h0
     exact LAdicSheaf.satisfiesWeightBound_of_topologicalKrullDim_le_zero _ _ h0'
       fun Y _ g _ _ _ hY => hfin Y g (hY.trans (h0'.trans zero_le_one))
   · -- dimension one: `Spec A_a` is finite étale over `D(g) ⊆ 𝔸¹_k`
     obtain ⟨a, ha, g, hg, π, hπf, hπe, hπk, -⟩ :=
-      Stacks.GenericFiniteEtale.exists_finite_etale_specAway k (R ⧸ nilradical R) h1
+      Stacks.GenericFiniteEtale.exists_finite_etale_specAway k (R ⧸ _root_.nilradical R) h1
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective a
-    have : IsLocalization ((Submonoid.powers b).map (Ideal.Quotient.mk (nilradical R)))
-        (Localization.Away (Ideal.Quotient.mk (nilradical R) b)) := by
+    have : IsLocalization ((Submonoid.powers b).map (Ideal.Quotient.mk (_root_.nilradical R)))
+        (Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b)) := by
       rw [Submonoid.map_powers]; infer_instance
-    let φ : Localization.Away b →+* Localization.Away (Ideal.Quotient.mk (nilradical R) b) :=
+    let φ : Localization.Away b →+* Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b) :=
       IsLocalization.map (M := Submonoid.powers b)
-        (Localization.Away (Ideal.Quotient.mk (nilradical R) b))
-        (Ideal.Quotient.mk (nilradical R)) (Submonoid.powers b).le_comap_map
+        (Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b))
+        (Ideal.Quotient.mk (_root_.nilradical R)) (Submonoid.powers b).le_comap_map
     have hφs : Function.Surjective φ :=
       IsLocalization.map_surjective_of_surjective (Submonoid.powers b) _ _
         Ideal.Quotient.mk_surjective
-    have : IsDomain (Localization.Away (Ideal.Quotient.mk (nilradical R) b)) :=
+    have : IsDomain (Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b)) :=
       IsLocalization.isDomain_localization (powers_le_nonZeroDivisors_of_noZeroDivisors ha)
     have : Nontrivial (Localization.Away b) := hφs.nontrivial
     refine LAdicSheaf.exists_open_satisfiesWeightBound_of_specMap fZ
@@ -251,11 +251,11 @@ theorem LAdicSheaf.exists_open_satisfiesWeightBound_of_topologicalKrullDim_le_on
       (fun Y _ g _ _ _ hY => hfin Y g (hY.trans hdim)) fun hB _ _ _ _ => ?_
     -- the open `D(g)` of the affine line
     have hVB : B.Contains (Spec (.of (Localization.Away g))) := by
-      have hk : (Spec (.of k)).size < B.cutoff := by
-        rw [Scheme.size_Spec]
+      have hk : (AlgebraicGeometry.Scheme.size (Spec (.of k))) < B.cutoff := by
+        rw [AlgebraicGeometry.Scheme.size_Spec]
         exact max_lt B.aleph0_lt_cutoff (Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff)
-      exact Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
-        (Submonoid.powers g) _ (Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
+      exact AlgebraicGeometry.Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+        (Submonoid.powers g) _ (AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
           B.cutoff_isStrongPrelimit k k[X] hk)
     let V : B.Scheme := B.obj (Spec (.of (Localization.Away g))) hVB
     let fV : V.obj ⟶ Spec (.of k) :=
@@ -263,13 +263,13 @@ theorem LAdicSheaf.exists_open_satisfiesWeightBound_of_topologicalKrullDim_le_on
     have := Stacks.GenericFiniteEtale.isDomain_away k hg
     have : IsNoetherianRing (Localization.Away g) :=
       IsLocalization.isNoetherianRing (Submonoid.powers g) _ inferInstance
-    have : IsNoetherian V.obj := inferInstanceAs (IsNoetherian (Spec (.of (Localization.Away g))))
+    have : AlgebraicGeometry.IsNoetherian V.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Localization.Away g))))
     have : ConnectedSpace V.obj := inferInstanceAs (ConnectedSpace (PrimeSpectrum _))
     have : SmoothOfRelativeDimension 1 fV :=
       Stacks.GenericFiniteEtale.smoothOfRelativeDimension_specMap_away k g
     have : Smooth fV := SmoothOfRelativeDimension.smooth 1 fV
-    have : IsCurve k fV := Stacks.GenericFiniteEtale.isCurve_specMap_away k hg
-    have : ConnectedSpace ↥(pullback fV (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) :=
+    have : AlgebraicGeometry.IsCurve k fV := Stacks.GenericFiniteEtale.isCurve_specMap_away k hg
+    have : ConnectedSpace ↥(Limits.pullback fV (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) :=
       Stacks.GenericFiniteEtale.connectedSpace_pullback_specMap_away k hg kbar
     have heV : Spec.map (CommRingCat.ofHom (algebraMap k[X] (Localization.Away g))) ≫
         Spec.map (CommRingCat.ofHom (algebraMap k k[X])) = fV := by
@@ -280,20 +280,20 @@ theorem LAdicSheaf.exists_open_satisfiesWeightBound_of_topologicalKrullDim_le_on
       (Stacks.Etale.ofPoint v)
     -- the finite étale cover `Spec A_a ⟶ D(g)`
     let U' : B.Scheme :=
-      B.obj (Spec (.of (Localization.Away (Ideal.Quotient.mk (nilradical R) b)))) hB
+      B.obj (Spec (.of (Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b)))) hB
     let πB : U' ⟶ V := ObjectProperty.homMk π
     have : IsFinite (B.inclusion.map πB) := hπf
     have : Etale (B.inclusion.map πB) := hπe
     have hirr' : IrreducibleSpace
-        (PrimeSpectrum (Localization.Away (Ideal.Quotient.mk (nilradical R) b))) :=
+        (PrimeSpectrum (Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b))) :=
       PrimeSpectrum.irreducibleSpace
     have : ConnectedSpace U'.obj := IrreducibleSpace.connectedSpace
-      (PrimeSpectrum (Localization.Away (Ideal.Quotient.mk (nilradical R) b)))
+      (PrimeSpectrum (Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b)))
     have : LocallyOfFiniteType (B.inclusion.map πB ≫ fV) :=
       inferInstanceAs (LocallyOfFiniteType (π ≫ fV))
     have : QuasiCompact (B.inclusion.map πB ≫ fV) := inferInstanceAs (QuasiCompact (π ≫ fV))
     have : IsSeparated (B.inclusion.map πB ≫ fV) := inferInstanceAs (IsSeparated (π ≫ fV))
-    obtain ⟨jV, -⟩ := hasCompactification_of_isNoetherian fV
+    obtain ⟨jV, -⟩ := AlgebraicGeometry.hasCompactification_of_isNoetherian fV
     have : IsClosedImmersion (Spec.map (CommRingCat.ofHom φ)) :=
       IsClosedImmersion.spec_of_surjective _ hφs
     have hdU' : topologicalKrullDim U'.obj ≤ 1 :=
@@ -311,8 +311,8 @@ theorem LAdicSheaf.exists_open_satisfiesWeightBound_of_topologicalKrullDim_le_on
     congr 1
     ext c
     change algebraMap k _ c = φ (algebraMap R (Localization.Away b) (φ0.hom c))
-    rw [IsLocalization.map_eq, IsScalarTower.algebraMap_apply k (R ⧸ nilradical R)
-      (Localization.Away (Ideal.Quotient.mk (nilradical R) b))]
+    rw [IsLocalization.map_eq, IsScalarTower.algebraMap_apply k (R ⧸ _root_.nilradical R)
+      (Localization.Away (Ideal.Quotient.mk (_root_.nilradical R) b))]
     rfl
 
 /-- **The weight bound of Weil II in dimension at most one**: noetherian induction on the closed
@@ -320,12 +320,12 @@ subschemes, each of which has a nonempty open with the weight bound; the cohomol
 finite in dimension at most one. -/
 theorem LAdicSheaf.satisfiesWeightBound_of_topologicalKrullDim_le_one [IsAlgClosure k kbar]
     (hcurve : WeilIICurveBoundOpenAffineLine.{u}) (hℓ : ℓ ≠ p)
-    (X : B.Scheme) [IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
     [QuasiCompact f] [IsSeparated f] (hdim : topologicalKrullDim X.obj ≤ 1) :
     LAdicSheaf.SatisfiesWeightBound B ℓ kbar p q hcard ι X f := by
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
-  have hfin : ∀ (Y : B.Scheme) [IsNoetherian Y.obj] (g : Y.obj ⟶ Spec (.of k))
+  have hfin : ∀ (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] (g : Y.obj ⟶ Spec (.of k))
       [LocallyOfFiniteType g] [QuasiCompact g] [IsSeparated g], topologicalKrullDim Y.obj ≤ 1 →
       LAdicSheaf.HasFiniteCompactSupportCohomology B ℓ kbar Y g := fun Y _ g _ _ _ hY =>
     LAdicSheaf.hasFiniteCompactSupportCohomology_of_topologicalKrullDim_le_one B ℓ kbar p q hcard Y

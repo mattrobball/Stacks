@@ -34,13 +34,15 @@ along the classifying morphism `T ⟶ G(N - p, N)`. This is the identification
 * [Stacks Project, Tag 089S](https://stacks.math.columbia.edu/tag/089S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
 /-- Bookkeeping in an arbitrary category: `(f ≫ e.hom) ≫ e.inv = f`, stated so that it can be
 applied to morphisms of `X.Modules` whose source is spelled as a free sheaf of modules. -/
@@ -62,7 +64,7 @@ theorem comp_hom_comp_inv_of_eq {C : Type*} [Category* C] {A A₀ B B' D : C} (a
 
 /-- **Presentations with the same class are isomorphic**: `QuotientPresentation.Isomorphic` is
 already an equivalence relation, so the equivalence relation it generates adds nothing. -/
-theorem QuotientPresentation.isomorphic_of_mk_eq {X : Scheme.{u}} {k N : ℕ}
+theorem QuotientPresentation.isomorphic_of_mk_eq {X : AlgebraicGeometry.Scheme.{u}} {k N : ℕ}
     {q q' : QuotientPresentation X k N} (h : (⟦q⟧ : Points X k N) = ⟦q'⟧) :
     q.Isomorphic q' := by
   have hr := Quotient.exact h
@@ -90,7 +92,7 @@ def universalPresentation (k N : ℕ) : QuotientPresentation (scheme.{u} k N) k 
 /-- **The class of `g : T ⟶ G(k, N)` is the pullback of the universal quotient**: any
 presentation `q` on `T` whose class is the image of `g` under the representability is isomorphic
 to `g^* q_G`. -/
-theorem isomorphic_pullbackPresentation_universalPresentation {k N : ℕ} {T : Scheme.{u}}
+theorem isomorphic_pullbackPresentation_universalPresentation {k N : ℕ} {T : AlgebraicGeometry.Scheme.{u}}
     (g : T ⟶ scheme.{u} k N) (q : QuotientPresentation T k N)
     (hq : (functorData.{u} k N).objEquiv T ((schemeRepresentableBy.{u} k N).homEquiv g) = ⟦q⟧) :
     q.Isomorphic (pullbackPresentation g (universalPresentation k N)) := by
@@ -106,11 +108,12 @@ theorem isomorphic_pullbackPresentation_universalPresentation {k N : ℕ} {T : S
   rw [hid, ← hg, hq] at hq'
   obtain ⟨e₁, h₁⟩ := QuotientPresentation.isomorphic_of_mk_eq hq'
   exact ⟨e₁ ≪≫ e.symm, comp_hom_comp_inv_of_eq q.map e₁ q'.map h₁
-    ((Scheme.Modules.pullback g).map (universalPresentation k N).map) e (pullbackFreeIso g N) he⟩
+    ((AlgebraicGeometry.Scheme.Modules.pullback g).map (universalPresentation k N).map) e (pullbackFreeIso g N) he⟩
 
 end AlgebraicGeometry.Grassmannian
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable {n r : ℕ} {P : Polynomial ℚ}
 
@@ -119,7 +122,7 @@ variable {n r : ℕ} {P : Polynomial ℚ}
 the universal quotient along the classifying morphism `toGrassmannian K : T ⟶ G(N - p, N)`. -/
 theorem grassmannianPresentation_isomorphic_pullback
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     (grassmannianPresentation hp hK).Isomorphic
       (Grassmannian.pullbackPresentation (toGrassmannian hp hK)
         (Grassmannian.universalPresentation _ _)) :=
@@ -129,3 +132,4 @@ theorem grassmannianPresentation_isomorphic_pullback
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

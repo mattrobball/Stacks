@@ -314,9 +314,9 @@ private lemma coconeOfTerminalUnder_isRightDerivedValueAt
     {C : Type*} {D : Type*} [Category C] [Category D]
     (Φ : C ⥤ D) (W : MorphismProperty C) [W.ContainsIdentities]
     (X : C) (t₀ : W.Under ⊤ X) (ht : Limits.IsTerminal t₀) :
-    Φ.IsRightDerivedValueAt W X
+    (CategoryTheory.Functor.IsRightDerivedValueAt Φ W X
       (Limits.coconeOfDiagramTerminal ht
-        (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ Φ)) := by
+        (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ Φ))) := by
   refine ⟨t₀, 𝟙 _, (Category.id_comp _).trans (by simp), fun s => ?_⟩
   refine ⟨t₀, ht.from s, ht.from t₀, ?_⟩
   change Φ.map (ht.from s).right =
@@ -362,9 +362,9 @@ public theorem rightDerivedValues_of_isKInjective :
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ K ⋙
             Under.forget K ⋙ F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
               derivedLocalizationHomotopy QTarget)),
-        ∃ (_ : (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-          derivedLocalizationHomotopy QTarget).IsRightDerivedValueAt
-            (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) K c),
+        ∃ (_ : (CategoryTheory.Functor.IsRightDerivedValueAt (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+          derivedLocalizationHomotopy QTarget)
+            (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) K c)),
       ∃ (e : c.pt ≅ R.obj ((derivedLocalizationHomotopy QSource).obj K)),
           ∀ s : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Under ⊤ K,
             c.ι.app s ≫ e.hom ≫ R.map
@@ -378,7 +378,7 @@ public theorem rightDerivedValues_of_isKInjective :
   let β := rightDerivedUnitOnHomotopy F QSource QTarget R α
   let : R.IsRightDerivedFunctor β W := rightDerived_transfer_homotopy F QSource QTarget R α
   let hPoint :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (Fh ⋙ Qt) Stacks.Perfect.CechAugmentation.exists_isKInjective_quasiIso
   intro K
   obtain ⟨Kc, rfl⟩ := HomotopyCategory.quotient_obj_surjective K
@@ -471,7 +471,7 @@ public lemma coneOfInvertedMorphisms_isLeftDerivedValueAt
     {C : Type*} {D : Type*} [Category C] [Category D]
     (Φ : C ⥤ D) (W : MorphismProperty C) [W.ContainsIdentities]
     (hΦ : W.IsInvertedBy Φ) (X : C) :
-    Φ.IsLeftDerivedValueAt W X (coneOfInvertedMorphisms Φ W hΦ X) := by
+    (CategoryTheory.Functor.IsLeftDerivedValueAt Φ W X (coneOfInvertedMorphisms Φ W hΦ X)) := by
   let s₀ : W.Over ⊤ X := MorphismProperty.Over.mk ⊤ (𝟙 X) (MorphismProperty.id_mem W X)
   let v : ∀ s : W.Over ⊤ X, s ⟶ s₀ := fun s =>
     MorphismProperty.Over.homMk (A := s) (B := s₀) s.hom (by
@@ -486,10 +486,10 @@ public lemma coneOfInvertedMorphisms_isLeftDerivedValueAt
     dsimp [coneOfInvertedMorphisms]
     calc
       Φ.map (𝟙 s.left) = 𝟙 (Φ.obj s.left) := by simp
-      _ = Φ.map ((v s).left ≫ s₀.hom) ≫ inv (Φ.map s.hom) := by
+      _ = Φ.map ((v s).left ≫ s₀.hom) ≫ CategoryTheory.inv (Φ.map s.hom) := by
         rw [MorphismProperty.Over.w (v s)]
         simp
-      _ = Φ.map (v s).left ≫ Φ.map s₀.hom ≫ inv (Φ.map s.hom) := by
+      _ = Φ.map (v s).left ≫ Φ.map s₀.hom ≫ CategoryTheory.inv (Φ.map s.hom) := by
         simp only [Functor.map_comp, Category.assoc]
 
 section ExactLeft
@@ -564,7 +564,7 @@ public noncomputable def derivedAdjunctionOfExactLeft
   have hLG : ∀ M : HomotopyCategory B c,
       ∃ (d : Limits.Cone (MorphismProperty.Over.forget W' ⊤ M ⋙
         Over.forget M ⋙ Gc ⋙ Qs)),
-        ∃ (_ : (Gc ⋙ Qs).IsLeftDerivedValueAt W' M d),
+        ∃ (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt (Gc ⋙ Qs) W' M d)),
         ∃ (e : LG.obj (Qt.obj M) ≅ d.pt),
           ∀ t : W'.Over ⊤ M,
             LG.map (Qt.map t.hom) ≫ e.hom ≫ d.π.app t = αL.app t.left := by
@@ -581,7 +581,7 @@ public noncomputable def derivedAdjunctionOfExactLeft
       simpa only [Functor.comp_map, Functor.comp_obj, Functor.id_obj,
         Functor.const_obj_obj, H] using αL.naturality t.hom
     dsimp [d, coneOfInvertedMorphisms]
-    change LG.map (Qt.map t.hom) ≫ αL.app M ≫ inv (H.map t.hom) = αL.app t.left
+    change LG.map (Qt.map t.hom) ≫ αL.app M ≫ CategoryTheory.inv (H.map t.hom) = αL.app t.left
     rw [reassoc_of% hn]
     simp
   exact Classical.choose

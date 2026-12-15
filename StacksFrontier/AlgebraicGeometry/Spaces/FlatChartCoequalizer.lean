@@ -57,15 +57,17 @@ space are produced.
 * [Stacks Project, Tag 0416](https://stacks.math.columbia.edu/tag/0416)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : BigFppfOver B S hS}
 
 /-- Representable presheaves on the big fppf site over `S` are fppf sheaves. -/
@@ -126,7 +128,7 @@ theorem isCoequalizer_of_isLocallySurjective
       rw [← yonedaEquiv_comp, show y = yonedaEquiv (yoneda.map y) from
         (yonedaEquiv_yoneda_map y).symm]
       exact congrArg yonedaEquiv (hR.lift_snd _ _ hxy')
-  exact Sheaf.nonempty_isColimitCoforkOfKernelPair sf tf ff w hker hloc
+  exact CategoryTheory.Sheaf.nonempty_isColimitCoforkOfKernelPair sf tf ff w hker hloc
 
 /-- **Stacks 0262**, part (3), with the étale hypothesis on the chart weakened to flatness
 together with local finite presentation.  A surjective flat chart locally of finite
@@ -142,13 +144,13 @@ theorem isCoequalizer_of_surjective_flat_locallyOfFinitePresentation
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hF : IsAlgebraicSpace B S hS F)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hflat : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hlfp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     let J := BigFppfOver.topology B S hS
     ∃ (hRsh : Presheaf.IsSheaf J (yoneda.obj R))
@@ -167,7 +169,7 @@ theorem isCoequalizer_of_surjective_flat_locallyOfFinitePresentation
   have hall : (MorphismProperty.inverseImage
       ((fun _ _ g => AlgebraicGeometry.Flat g ∧
         AlgebraicGeometry.LocallyOfFinitePresentation g ∧ AlgebraicGeometry.Surjective g) :
-          MorphismProperty Scheme.{u})
+          MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f :=
     ⟨hflat.1, fun _ _ g fst snd hpb =>
       ⟨hflat.2 g fst snd hpb, hlfp.2 g fst snd hpb, hsurj.2 g fst snd hpb⟩⟩
@@ -189,10 +191,10 @@ theorem isCoequalizer_of_surjectiveFiniteLocallyFree
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hF : IsAlgebraicSpace B S hS F)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     let J := BigFppfOver.topology B S hS
     ∃ (hRsh : Presheaf.IsSheaf J (yoneda.obj R))
@@ -222,3 +224,4 @@ theorem isCoequalizer_of_surjectiveFiniteLocallyFree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

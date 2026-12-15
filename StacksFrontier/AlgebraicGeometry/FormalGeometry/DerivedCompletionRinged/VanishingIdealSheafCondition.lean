@@ -89,8 +89,8 @@ two agree by definition.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -108,7 +108,7 @@ being `Over.mk a`; the required arrow `Over.mk (a ≫ 𝟙 U) ⟶ Over.mk a` is 
 This is the shape in which the locality statements for the slice topology, such as
 `Stacks.SheafOfModules.isIso_of_coversTop_mapDerivedCategory`, consume a covering of `U`. -/
 @[sga "4½ Arcata 1.6.2"]
-theorem coversTop_over_of_mem {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.coversTop_over_of_mem {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
     {U : C} (S : Sieve U) (hS : S ∈ J U) :
     (J.over U).CoversTop
       (fun i : Σ V : C, { a : V ⟶ U // S.arrows a } ↦ (Over.mk i.2.val : Over U)) := by
@@ -176,18 +176,18 @@ opposite to `AlgebraicGeometry.RingedSite.isDerivedCompleteAt_map_of_smul_id`: t
 identifies `G (1 - a'·shift)` with `1 - a·shift` on `G K` through the comparison of the
 countable products, which is invertible, so either invertibility gives the other. It is this
 direction that a locality statement for the morphism `1 - a'·shift` consumes. -/
-theorem isIso_map_oneSubSmulShift_of_isDerivedCompleteAt
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_map_oneSubSmulShift_of_isDerivedCompleteAt
     {A A' : Type*} [CommSemiring A] [CommSemiring A'] {D D' : Type*} [Category D] [Category D']
     [Preadditive D] [Preadditive D'] [Linear A D] [Linear A' D'] [HasProductsOfShape ℕ D]
     [HasProductsOfShape ℕ D'] (G : D' ⥤ D) [G.Additive]
     [PreservesLimitsOfShape (Discrete ℕ) G] {L : D'} {a' : A'} {a : A}
-    (hsmul : G.map (a' • 𝟙 L) = a • 𝟙 (G.obj L)) (h : IsDerivedCompleteAt (G.obj L) a) :
-    IsIso (G.map (oneSubSmulShift L a')) := by
-  rw [isDerivedCompleteAt_iff_isIso] at h
-  have h1 : IsIso (piComparison G (fun _ : ℕ ↦ L) ≫ oneSubSmulShift (G.obj L) a) := by
+    (hsmul : G.map (a' • 𝟙 L) = a • 𝟙 (G.obj L)) (h : Stacks.IsDerivedCompleteAt (G.obj L) a) :
+    IsIso (G.map (Stacks.oneSubSmulShift L a')) := by
+  rw [Stacks.isDerivedCompleteAt_iff_isIso] at h
+  have h1 : IsIso (piComparison G (fun _ : ℕ ↦ L) ≫ Stacks.oneSubSmulShift (G.obj L) a) := by
     have := h
     infer_instance
-  rw [← oneSubSmulShift_map_comp_piComparison G hsmul] at h1
+  rw [← Stacks.oneSubSmulShift_map_comp_piComparison G hsmul] at h1
   exact IsIso.of_isIso_comp_right _ (piComparison G (fun _ : ℕ ↦ L))
 
 attribute [local instance] Stacks.SheafOfModules.centerLinear
@@ -197,7 +197,7 @@ attribute [local instance] Stacks.SheafOfModules.centerLinear
 
 /-- An exact functor carrying multiplication by `a` to multiplication by `b` on every object does
 the same on the derived categories. -/
-private theorem mapDerivedCategory_map_smul_id_of_map_app {A A' : Type*} [Category A]
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.mapDerivedCategory_map_smul_id_of_map_app {A A' : Type*} [Category A]
     [Category A'] [Abelian A] [Abelian A'] [HasDerivedCategory A] [HasDerivedCategory A']
     (G : A' ⥤ A) [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     (a : CatCenter A') (b : CatCenter A) (h : ∀ M, G.map (a.app M) = b.app (G.obj M))
@@ -213,7 +213,7 @@ private theorem mapDerivedCategory_map_smul_id_of_map_app {A A' : Type*} [Catego
         ((h M).trans (Category.comp_id (b.app (G.obj M))).symm))
       (ComplexShape.up ℤ) Z) L
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
 
 /-- **The per-section form of the core of
@@ -228,13 +228,13 @@ induced equivalence of categories of sheaves of modules is a pushforward, which 
 carries multiplication by `g` read on `𝒞/W.left` to multiplication by `g` read on `(𝒞/U)/W`,
 and — being one half of an equivalence, hence a right adjoint — commutes with the countable
 products of the derived categories. -/
-theorem isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection
     (U : X.C) (W : Over U) (g : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op W.left))
-    (hg : IsDerivedCompleteAtSection X K W.left g) :
+    (hg : Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X K W.left g) :
     haveI : PreservesFiniteColimits (SheafOfModules.overFunctor.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) W) :=
       Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits W
-    IsDerivedCompleteAt
+    Stacks.IsDerivedCompleteAt
       ((SheafOfModules.overFunctor.{u}
           (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).over U) W).mapDerivedCategory.obj
         ((SheafOfModules.overFunctor.{u}
@@ -264,7 +264,7 @@ theorem isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection
   have : PreservesFiniteColimits E.inverse := inferInstance
   have : PreservesLimitsOfShape (Discrete ℕ) Φ.mapDerivedCategory := by
     have adjD : E.inverse.mapDerivedCategory ⊣ Φ.mapDerivedCategory :=
-      CategoryTheory.Adjunction.mapDerivedCategory E.symm.toAdjunction
+      Stacks.CategoryTheory.Adjunction.mapDerivedCategory E.symm.toAdjunction
     have := adjD.rightAdjoint_preservesLimits
     infer_instance
   let aL : CatCenter
@@ -277,15 +277,15 @@ theorem isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection
     Stacks.SheafOfModules.terminalSectionToEnd
       (((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U).over W)
       (Over.mk (𝟙 W)) Over.mkIdTerminal g
-  have hsmulD := mapDerivedCategory_map_smul_id_of_map_app Φ aL aW
-    (sliceModulesEquiv_functor_map_terminalSectionToEnd.{u, u} X U W g)
+  have hsmulD := Stacks.AlgebraicGeometry.RingedSite.mapDerivedCategory_map_smul_id_of_map_app Φ aL aW
+    (Stacks.AlgebraicGeometry.RingedSite.sliceModulesEquiv_functor_map_terminalSectionToEnd.{u, u} X U W g)
   let i₁ := Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso
     (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) W.left) Φ
   let i₂ := Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso
     (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U)
     (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) W)
-  exact (isDerivedCompleteAt_iff_of_iso ((i₁.app K).symm ≪≫ i₂.app K) aW).mp
-    (isDerivedCompleteAt_map_of_smul_id Φ.mapDerivedCategory (hsmulD _) hg)
+  exact (Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_iff_of_iso ((i₁.app K).symm ≪≫ i₂.app K) aW).mp
+    (Stacks.isDerivedCompleteAt_map_of_smul_id Φ.mapDerivedCategory (hsmulD _) hg)
 
 /-- **The condition `T(K|_U, f) = 0` is local on `U`.** If `S` is a covering sieve of `U` and
 `T(K|_V, f|_V) = 0` for every arrow `a : V ⟶ U` of `S`, then `T(K|_U, f) = 0`.
@@ -298,40 +298,40 @@ invertibility there is local on `𝒞/U`
 (`CategoryTheory.GrothendieckTopology.coversTop_over_of_mem`), and at the member `Over.mk a` the
 image of the Milnor difference is invertible because `T(K|_V, f|_V) = 0` transports to the
 iterated slice. -/
-theorem IsDerivedCompleteAtSection.of_sieve {U : X.C}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.of_sieve {U : X.C}
     (f : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op U))
     (S : Sieve U) (hS : S ∈ X.J U)
     (hf : ∀ {V : X.C} (a : V ⟶ U), S.arrows a →
-      IsDerivedCompleteAtSection X K V
+      Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X K V
         (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.map a.op f)) :
-    IsDerivedCompleteAtSection X K U f := by
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X K U f := by
   have : ∀ W : Over U, PreservesLimitsOfShape (Discrete ℕ)
       (SheafOfModules.overFunctor.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) W).mapDerivedCategory := fun W ↦
     Stacks.Cohomology.Localization.preservesProducts_mapDerivedCategory_overFunctor
       (X.J.over U) ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) W
-  change IsIso (oneSubSmulShift
+  change IsIso (Stacks.oneSubSmulShift
     ((SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory.obj K)
-    (overTerminalRingHom X U f))
+    (Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom X U f))
   refine Stacks.SheafOfModules.isIso_of_coversTop_mapDerivedCategory
-    (X.J.coversTop_over_of_mem S hS) _ fun i ↦ ?_
+    ((Stacks.CategoryTheory.GrothendieckTopology.coversTop_over_of_mem X.J S hS)) _ fun i ↦ ?_
   obtain ⟨V, a, ha⟩ := i
   let W : Over U := Over.mk a
   let G := SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) W
   let aU : CatCenter (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :=
-    overTerminalRingHom X U f
+    Stacks.AlgebraicGeometry.RingedSite.overTerminalRingHom X U f
   let aW : CatCenter
       (SheafOfModules.{u} (((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U).over W)) :=
     Stacks.SheafOfModules.terminalSectionToEnd
       (((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U).over W)
       (Over.mk (𝟙 W)) Over.mkIdTerminal
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map a.op f)
-  have hsmulD := mapDerivedCategory_map_smul_id_of_map_app G aU aW
+  have hsmulD := Stacks.AlgebraicGeometry.RingedSite.mapDerivedCategory_map_smul_id_of_map_app G aU aW
     (Stacks.SheafOfModules.overFunctor_map_terminalSectionToEnd
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U W f)
-  exact isIso_map_oneSubSmulShift_of_isDerivedCompleteAt G.mapDerivedCategory (hsmulD _)
-    (isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection X K U W
+  exact Stacks.AlgebraicGeometry.RingedSite.isIso_map_oneSubSmulShift_of_isDerivedCompleteAt G.mapDerivedCategory (hsmulD _)
+    (Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection X K U W
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map a.op f) (hf a ha))
 
 /-- **[Stacks, Tag 0998]: the sections `f` of `𝒪` with `T(K|_U, f) = 0` form a sheaf of ideals
@@ -341,30 +341,30 @@ in `𝒪`.** For a ringed site `(𝒞, 𝒪)` and `K ∈ D(𝒪)`, the rule send
 restriction (`AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.restrict`), and
 membership is local (`AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.of_sieve`). -/
 @[stacks 0998]
-def derivedCompleteIdealSheaf :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCompleteIdealSheaf :
     SheafOfModules.Submodule
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) where
-  obj V := derivedCompleteIdealAt X K V.unop
-  map {V W} a := fun x hx ↦ (mem_derivedCompleteIdealAt_iff X K W.unop _).2
-    (IsDerivedCompleteAtSection.restrict X K a.unop x
-      ((mem_derivedCompleteIdealAt_iff X K V.unop x).1 hx))
-  isSheaf {V} s hs := (mem_derivedCompleteIdealAt_iff X K V.unop s).2
-    (IsDerivedCompleteAtSection.of_sieve X K s _ hs fun {Z} _ ha ↦
-      (mem_derivedCompleteIdealAt_iff X K Z _).1 ha)
+  obj V := Stacks.AlgebraicGeometry.RingedSite.derivedCompleteIdealAt X K V.unop
+  map {V W} a := fun x hx ↦ (Stacks.AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealAt_iff X K W.unop _).2
+    (Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.restrict X K a.unop x
+      ((Stacks.AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealAt_iff X K V.unop x).1 hx))
+  isSheaf {V} s hs := (Stacks.AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealAt_iff X K V.unop s).2
+    (Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection.of_sieve X K s _ hs fun {Z} _ ha ↦
+      (Stacks.AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealAt_iff X K Z _).1 ha)
 
 /-- The sections of the sheaf of ideals of [Stacks, Tag 0998] over `U` are the sections `f` of
 `𝒪` with `T(K|_U, f) = 0`. -/
 @[simp]
-theorem mem_derivedCompleteIdealSheaf_iff (U : X.C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealSheaf_iff (U : X.C)
     (f : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op U)) :
-    f ∈ (derivedCompleteIdealSheaf X K).toSubmodule.obj (op U) ↔
-      IsDerivedCompleteAtSection X K U f :=
-  mem_derivedCompleteIdealAt_iff X K U f
+    f ∈ (Stacks.AlgebraicGeometry.RingedSite.derivedCompleteIdealSheaf X K).toSubmodule.obj (op U) ↔
+      Stacks.AlgebraicGeometry.RingedSite.IsDerivedCompleteAtSection X K U f :=
+  Stacks.AlgebraicGeometry.RingedSite.mem_derivedCompleteIdealAt_iff X K U f
 
 /-- The sections of the sheaf of ideals of [Stacks, Tag 0998] over `U` are
 `AlgebraicGeometry.RingedSite.derivedCompleteIdealAt`, by definition. -/
-theorem derivedCompleteIdealSheaf_toSubmodule_obj (V : X.Cᵒᵖ) :
-    (derivedCompleteIdealSheaf X K).toSubmodule.obj V = derivedCompleteIdealAt X K V.unop := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCompleteIdealSheaf_toSubmodule_obj (V : X.Cᵒᵖ) :
+    (Stacks.AlgebraicGeometry.RingedSite.derivedCompleteIdealSheaf X K).toSubmodule.obj V = Stacks.AlgebraicGeometry.RingedSite.derivedCompleteIdealAt X K V.unop := rfl
 
 end AlgebraicGeometry.RingedSite
 

@@ -62,16 +62,18 @@ follows from Beck's unit equalizer for restriction along `f` and Stacks 0DDN for
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The comparison with the small étale topos is fully faithful -/
 
 /-- The unit of `π_S⁻¹ ⊣ π_{S,*}` is an isomorphism. -/
-public theorem isIso_bigEtaleToSmallEtaleMorphism_unit (E : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem isIso_bigEtaleToSmallEtaleMorphism_unit (E : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : E.Contains S) : IsIso (bigEtaleToSmallEtaleMorphism E S hS).adj.unit := by
   let i := smallEtaleToBigEtaleMorphism E (E.obj S hS) (E.obj S hS) (𝟙 (E.obj S hS))
   let p := bigEtaleToSmallEtaleMorphism E S hS
@@ -138,8 +140,8 @@ public theorem fppfToSmallEtale_essImage_restriction {X Y : B.Schemes} (f : X �
   exact ⟨(smallEtaleMorphism B f).inverseImage.obj F,
     ⟨(fppfSmallEtaleInverseImageCommIso B f).app F ≪≫
       (bigFppfMorphism B X Y f).inverseImage.mapIso e ≪≫
-      ((Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type (u + 1))
-        (B.topology.over X) (B.topology.over Y)).app H⟩⟩
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f) (Type (u + 1))
+        (B.topology.over X) (B.topology.over Y))).app H⟩⟩
 
 /-- Restriction along a composite is the composite of the restrictions. -/
 public def bigFppfRestrictionCompIso {X Y Z : B.Schemes} (l : X ⟶ Y) (f : Y ⟶ Z) :
@@ -155,8 +157,8 @@ public def bigFppfRestrictionCompIso {X Y Z : B.Schemes} (l : X ⟶ Y) (f : Y �
 /-- Restriction along a flat, locally finitely presented, jointly surjective family detects
 isomorphisms of big fppf sheaves. -/
 public theorem isIso_of_forall_isIso_bigFppfRestriction {Y : B.Schemes} {I : Type (u + 1)}
-    (V : I → B.Schemes) (j : ∀ i, V i ⟶ Y) (hflat : ∀ i, Flat (B.inclusion.map (j i)))
-    (hlfp : ∀ i, LocallyOfFinitePresentation (B.inclusion.map (j i)))
+    (V : I → B.Schemes) (j : ∀ i, V i ⟶ Y) (hflat : ∀ i, AlgebraicGeometry.Flat (B.inclusion.map (j i)))
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (j i)))
     (hsurj : ∀ y : B.inclusion.obj Y, ∃ i, y ∈ Set.range (B.inclusion.map (j i)))
     {H H' : Sheaf (B.topology.over Y) (Type (u + 1))} (φ : H ⟶ H')
     (h : ∀ i, IsIso (((Over.map (j i)).sheafPushforwardContinuous (Type (u + 1))
@@ -190,18 +192,18 @@ public theorem isIso_of_forall_isIso_bigFppfRestriction {Y : B.Schemes} {I : Typ
         (B.inclusion.map (pullback.fst U.hom (j i))) (B.inclusion.map (j i))
         (B.inclusion.map U.hom) := fun i ↦
       (IsPullback.of_hasPullback U.hom (j i)).flip.map B.inclusion
-    refine mem_topology_of_family B Y.obj Y.property (U := U) (fun i ↦ pullback U.hom (j i))
+    refine mem_topology_of_family B Y.obj Y.property (U := U) (fun i ↦ Limits.pullback U.hom (j i))
       (fun i ↦ pullback.fst U.hom (j i))
       (fun i ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback (hsq i) (hflat i))
       (fun i ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback (hsq i) (hlfp i)) ?_
     intro x
     obtain ⟨i, v, hv⟩ := hsurj (B.inclusion.map U.hom x)
     refine ⟨i, ?_⟩
-    obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f := B.inclusion.map U.hom) (g := B.inclusion.map (j i)) x v hv.symm
     let e := ((IsPullback.of_hasPullback U.hom (j i)).map B.inclusion).isoPullback
     refine ⟨e.inv z, ?_⟩
-    rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst]
     exact hz
   have hsepH := fun U : Over Y ↦
     ((isSheaf_iff_isSheaf_of_type _ H.obj).1 H.property).isSeparated _ (hcov U)
@@ -271,8 +273,8 @@ public theorem isIso_of_isIso_fppfToSmallEtale_pushforward_map {X : B.Schemes}
 a big fppf sheaf on `Y` whose restriction to `X` lies in the essential image of `a_X⁻¹`. Then `H`
 lies in the essential image of `a_Y⁻¹`. -/
 public theorem fppfToSmallEtale_essImage_of_restriction_of_isFinite {X Y : B.Schemes} (f : X ⟶ Y)
-    [IsFinite (B.inclusion.map f)] [Flat (B.inclusion.map f)]
-    [LocallyOfFinitePresentation (B.inclusion.map f)] [Surjective (B.inclusion.map f)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] [AlgebraicGeometry.Flat (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f)] [AlgebraicGeometry.Surjective (B.inclusion.map f)]
     {H : Sheaf (B.topology.over Y) (Type (u + 1))}
     (hH : (fppfToSmallEtaleMorphism B X).inverseImage.essImage
       (((Over.map f).sheafPushforwardContinuous (Type (u + 1)) (B.topology.over X)
@@ -282,7 +284,7 @@ public theorem fppfToSmallEtale_essImage_of_restriction_of_isFinite {X Y : B.Sch
     (B.topology.over Y)
   let R := (Over.pullback f).sheafPushforwardContinuous (Type (u + 1)) (B.topology.over Y)
     (B.topology.over X)
-  let adj : L ⊣ R := (Over.mapPullbackAdj f).sheafPushforwardAdjunction (Type (u + 1))
+  let adj : L ⊣ R := (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
   have : L.ReflectsIsomorphisms := ⟨fun {K K'} φ hφ ↦
     isIso_of_forall_isIso_bigFppfRestriction B (I := PUnit) (fun _ ↦ X) (fun _ ↦ f)
       (fun _ ↦ inferInstance) (fun _ ↦ inferInstance)
@@ -290,8 +292,8 @@ public theorem fppfToSmallEtale_essImage_of_restriction_of_isFinite {X Y : B.Sch
   have : PreservesLimitsOfShape WalkingParallelPair L := by
     have := (bigFppfMorphism B X Y f).preservesFiniteLimits
     exact preservesLimitsOfShape_of_natIso
-      ((Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type (u + 1))
-        (B.topology.over X) (B.topology.over Y))
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f) (Type (u + 1))
+        (B.topology.over X) (B.topology.over Y)))
   have : ReflectsLimitsOfShape WalkingParallelPair L :=
     reflectsLimitsOfShape_of_reflectsIsomorphisms
   have hR : ∀ K, (fppfToSmallEtaleMorphism B X).inverseImage.essImage K →
@@ -311,7 +313,7 @@ sheaf on `Y` whose restrictions to all `V_i` lie in the essential images of `a_{
 lies in the essential image of `a_Y⁻¹`. -/
 public theorem fppfToSmallEtale_essImage_of_forall_restriction_of_etale {Y : B.Schemes}
     {I : Type (u + 1)} (V : I → B.Schemes) (j : ∀ i, V i ⟶ Y)
-    (het : ∀ i, Etale (B.inclusion.map (j i)))
+    (het : ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (j i)))
     (hsurj : ∀ y : B.inclusion.obj Y, ∃ i, y ∈ Set.range (B.inclusion.map (j i)))
     {H : Sheaf (B.topology.over Y) (Type (u + 1))}
     (hH : ∀ i, (fppfToSmallEtaleMorphism B (V i)).inverseImage.essImage
@@ -342,10 +344,10 @@ public theorem fppfToSmallEtale_essImage_of_forall_restriction_of_etale {Y : B.S
       IsIso ((aV.pushforward.map (ρ.map (a.adj.counit.app H))).hom.app U) := by
     intro U
     have := het i
-    have hU : Etale (B.inclusion.map (U.unop.obj.hom ≫ j i)) := by
+    have hU : AlgebraicGeometry.Etale (B.inclusion.map (U.unop.obj.hom ≫ j i)) := by
       rw [Functor.map_comp]
       have := U.unop.property
-      exact inferInstanceAs (Etale ((associatedBigEtaleSite B).inclusion.map U.unop.obj.hom ≫
+      exact inferInstanceAs (AlgebraicGeometry.Etale ((associatedBigEtaleSite B).inclusion.map U.unop.obj.hom ≫
         B.inclusion.map (j i)))
     let W : SmallEtale (associatedBigEtaleSite B) Y.obj Y.property := ⟨(Over.map (j i)).obj
         U.unop.obj, hU⟩
@@ -359,15 +361,15 @@ public theorem fppfToSmallEtale_essImage_of_forall_restriction_of_etale {Y : B.S
 fppf sheaf on `Y` whose restriction to `X` lies in the essential image of `a_X⁻¹`. Then `H` lies
 in the essential image of `a_Y⁻¹`. -/
 public theorem fppfToSmallEtale_essImage_of_restriction {X Y : B.Schemes} (f : X ⟶ Y)
-    [Flat (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)]
-    [Surjective (B.inclusion.map f)] {H : Sheaf (B.topology.over Y) (Type (u + 1))}
+    [AlgebraicGeometry.Flat (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f)]
+    [AlgebraicGeometry.Surjective (B.inclusion.map f)] {H : Sheaf (B.topology.over Y) (Type (u + 1))}
     (hH : (fppfToSmallEtaleMorphism B X).inverseImage.essImage
       (((Over.map f).sheafPushforwardContinuous (Type (u + 1)) (B.topology.over X)
         (B.topology.over Y)).obj H)) :
     (fppfToSmallEtaleMorphism B Y).inverseImage.essImage H := by
   classical
-  let 𝒮 : (B.inclusion.obj Y).Cover.{u} Scheme.fppfPrecoverage :=
-    Scheme.Cover.mkOfCovers (P := @Flat ⊓ @LocallyOfFinitePresentation) PUnit.{u + 1}
+  let 𝒮 : (B.inclusion.obj Y).Cover.{u} AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) PUnit.{u + 1}
       (fun _ ↦ B.inclusion.obj X) (fun _ ↦ B.inclusion.map f)
       (fun y ↦ ⟨PUnit.unit, (B.inclusion.map f).surjective y⟩)
       (fun _ ↦ ⟨inferInstance, inferInstance⟩)
@@ -375,32 +377,32 @@ public theorem fppfToSmallEtale_essImage_of_restriction {X Y : B.Schemes} (f : X
     Stacks.Topologies.Fppf.etaleFiniteLocallyFreeDominates 𝒮
   let I : Type (u + 1) := ULift.{u + 1} (Σ a : 𝒲.I₀, (𝒱.X (e a)).affineOpens)
   let A : ∀ i : I, (𝒱.X (e i.down.1)).Opens := fun i ↦ i.down.2.val
-  have hAaff : ∀ i : I, IsAffine (A i) := fun i ↦ i.down.2.property
-  let jA : ∀ i : I, (A i : Scheme.{u}) ⟶ B.inclusion.obj Y := fun i ↦
+  have hAaff : ∀ i : I, AlgebraicGeometry.IsAffine (A i) := fun i ↦ i.down.2.property
+  let jA : ∀ i : I, (A i : AlgebraicGeometry.Scheme.{u}) ⟶ B.inclusion.obj Y := fun i ↦
     (A i).ι ≫ 𝒱.f (e i.down.1)
-  have hjAet : ∀ i : I, Etale (jA i) := fun i ↦ by
-    have : Etale (𝒱.f (e i.down.1)) := 𝒱.map_prop (e i.down.1)
+  have hjAet : ∀ i : I, AlgebraicGeometry.Etale (jA i) := fun i ↦ by
+    have : AlgebraicGeometry.Etale (𝒱.f (e i.down.1)) := 𝒱.map_prop (e i.down.1)
     infer_instance
-  let pA : ∀ i : I, pullback (g i.down.1) (A i).ι ⟶ (A i : Scheme.{u}) := fun i ↦
+  let pA : ∀ i : I, Limits.pullback (g i.down.1) (A i).ι ⟶ (A i : AlgebraicGeometry.Scheme.{u}) := fun i ↦
     pullback.snd (g i.down.1) (A i).ι
-  have hpb : ∀ (P : MorphismProperty Scheme) [P.IsStableUnderBaseChange] (i : I),
+  have hpb : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme) [P.IsStableUnderBaseChange] (i : I),
       P (g i.down.1) → P (pA i) := fun P _ i ↦
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback (g i.down.1) (A i).ι)
-  have hpfin : ∀ i : I, IsFinite (pA i) := fun i ↦
-    hpb @IsFinite i (Stacks.Morphisms.IsFiniteLocallyFree.isFinite (g i.down.1))
-  have hAsize : ∀ i : I, (A i : Scheme.{u}).size < B.cutoff := fun i ↦ by
+  have hpfin : ∀ i : I, AlgebraicGeometry.IsFinite (pA i) := fun i ↦
+    hpb @AlgebraicGeometry.IsFinite i (Stacks.Morphisms.IsFiniteLocallyFree.isFinite (g i.down.1))
+  have hAsize : ∀ i : I, (AlgebraicGeometry.Scheme.size (A i : AlgebraicGeometry.Scheme.{u})) < B.cutoff := fun i ↦ by
     have := hAaff i
     have := hjAet i
     exact (Scheme.size_le_of_locallyOfFiniteType (jA i)).trans_lt Y.property
-  have hTsize : ∀ i : I, (pullback (g i.down.1) (A i).ι).size < B.cutoff := fun i ↦ by
+  have hTsize : ∀ i : I, (AlgebraicGeometry.Scheme.size (Limits.pullback (g i.down.1) (A i).ι)) < B.cutoff := fun i ↦ by
     have := hAaff i
     have := hjAet i
     have := hpfin i
-    have : IsAffine (pullback (g i.down.1) (A i).ι) := isAffine_of_isAffineHom (pA i)
+    have : AlgebraicGeometry.IsAffine (Limits.pullback (g i.down.1) (A i).ι) := AlgebraicGeometry.isAffine_of_isAffineHom (pA i)
     exact (Scheme.size_le_of_locallyOfFiniteType (pA i ≫ jA i)).trans_lt Y.property
   let V' : I → B.Schemes := fun i ↦ ⟨A i, hAsize i⟩
-  let T' : I → B.Schemes := fun i ↦ ⟨pullback (g i.down.1) (A i).ι, hTsize i⟩
+  let T' : I → B.Schemes := fun i ↦ ⟨Limits.pullback (g i.down.1) (A i).ι, hTsize i⟩
   let j' : ∀ i, V' i ⟶ Y := fun i ↦ B.inclusion.preimage (jA i)
   let p' : ∀ i, T' i ⟶ V' i := fun i ↦ B.inclusion.preimage (pA i)
   let l' : ∀ i, T' i ⟶ X := fun i ↦ B.inclusion.preimage
@@ -426,26 +428,26 @@ public theorem fppfToSmallEtale_essImage_of_restriction {X Y : B.Schemes} (f : X
         (fppfToSmallEtale_essImage_restriction B (l' i) hH)
     have hT' := ObjectProperty.prop_of_iso _
       ((bigFppfRestrictionCompIso B (p' i) (j' i)).app H).symm hT
-    have : IsFinite (B.inclusion.map (p' i)) := by rw [hp']; exact hpfin i
-    have : Flat (B.inclusion.map (p' i)) := by
-      rw [hp']; exact hpb @Flat i (Stacks.Morphisms.IsFiniteLocallyFree.flat (g i.down.1))
-    have : LocallyOfFinitePresentation (B.inclusion.map (p' i)) := by
+    have : AlgebraicGeometry.IsFinite (B.inclusion.map (p' i)) := by rw [hp']; exact hpfin i
+    have : AlgebraicGeometry.Flat (B.inclusion.map (p' i)) := by
+      rw [hp']; exact hpb @AlgebraicGeometry.Flat i (Stacks.Morphisms.IsFiniteLocallyFree.flat (g i.down.1))
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (p' i)) := by
       rw [hp']
-      exact hpb @LocallyOfFinitePresentation i
+      exact hpb @AlgebraicGeometry.LocallyOfFinitePresentation i
         (Stacks.Morphisms.IsFiniteLocallyFree.locallyOfFinitePresentation (g i.down.1))
-    have : Surjective (B.inclusion.map (p' i)) := by rw [hp']; exact hpb @Surjective i (hgsurj _)
+    have : AlgebraicGeometry.Surjective (B.inclusion.map (p' i)) := by rw [hp']; exact hpb @AlgebraicGeometry.Surjective i (hgsurj _)
     exact fppfToSmallEtale_essImage_of_restriction_of_isFinite B (p' i) hT'
   refine fppfToSmallEtale_essImage_of_forall_restriction_of_etale B V' j'
     (fun i ↦ by rw [hj']; exact hjAet i) ?_ hV
   intro y
-  have hcov := (Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
+  have hcov := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
     𝒱.toPreZeroHypercover).mp 𝒱.mem₀
   obtain ⟨b, v, hv⟩ := hcov.1 y
   let a := e.symm b
   obtain ⟨v', hv'⟩ : ∃ v' : 𝒱.X (e a), 𝒱.f (e a) v' = y := by
     rw [show e a = b from e.apply_symm_apply b]
     exact ⟨v, hv⟩
-  obtain ⟨W, hW, hvW, -⟩ := exists_isAffineOpen_mem_and_subset (x := v')
+  obtain ⟨W, hW, hvW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := v')
     (U := (⊤ : (𝒱.X (e a)).Opens)) trivial
   refine ⟨ULift.up ⟨a, ⟨W, hW⟩⟩, ⟨v', hvW⟩, ?_⟩
   rw [hj']
@@ -463,13 +465,14 @@ The category of triples is the two-fibre product `a_X⁻¹ ⊡ f_{big,fppf}⁻¹
 `α : a_X⁻¹G ≅ f_{big,fppf}⁻¹H`, and the functor is the canonical functor into it built from the
 canonical isomorphism `can = AlgebraicGeometry.fppfSmallEtaleInverseImageCommIso`. -/
 public theorem isEquivalence_fppfSmallEtaleTripleFunctor {X Y : B.Schemes} (f : X ⟶ Y)
-    [Flat (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)]
-    [Surjective (B.inclusion.map f)] :
+    [AlgebraicGeometry.Flat (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f)]
+    [AlgebraicGeometry.Surjective (B.inclusion.map f)] :
     (Stacks.CategoryTheory.modificationGluingFunctor
       (fppfSmallEtaleInverseImageCommIso B f)).IsEquivalence :=
   Stacks.CategoryTheory.modificationGluingFunctor_isEquivalence_of_snd _ fun T ↦
     fppfToSmallEtale_essImage_of_restriction B f
-      ⟨T.fst, ⟨T.iso ≪≫ ((Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-        (Type (u + 1)) (B.topology.over X) (B.topology.over Y)).app T.snd⟩⟩
+      ⟨T.fst, ⟨T.iso ≪≫ ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f)
+        (Type (u + 1)) (B.topology.over X) (B.topology.over Y))).app T.snd⟩⟩
 
 end AlgebraicGeometry
+end Stacks

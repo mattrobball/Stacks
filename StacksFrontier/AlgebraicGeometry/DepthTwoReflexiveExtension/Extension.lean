@@ -86,7 +86,7 @@ abbrev StructureDepthTwoOff : Prop :=
 /-- Every coherent reflexive module on `X` has depth at least two at every point where the
 structure sheaf does. -/
 abbrev ReflexiveDepthTwo : Prop :=
-  ∀ (G : X.Modules), G.IsCoherent → IsReflexive G → ∀ x : X,
+  ∀ (G : X.Modules), (Root.SheafOfModules.IsCoherent G) → IsReflexive G → ∀ x : X,
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) →
       let : Module (X.presheaf.stalk x)
@@ -103,7 +103,7 @@ least two off `U` (`StructureDepthTwoOff X U`) and that coherent reflexive modul
 least two wherever the structure sheaf does (`ReflexiveDepthTwo X`). -/
 theorem isIso_unit_of_structureDepthTwo [IsLocallyNoetherian X]
     (hdepth : StructureDepthTwoOff X U) (hEBI : ReflexiveDepthTwo X)
-    (F : X.Modules) (hc : F.IsCoherent) (hr : IsReflexive F) :
+    (F : X.Modules) (hc : (Root.SheafOfModules.IsCoherent F)) (hr : IsReflexive F) :
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) :=
   AlgebraicGeometry.isIso_unit_restrict_pushforward_of_depth_ge_two X F U
     fun x hx => hEBI F hc hr x (hdepth x hx)
@@ -114,10 +114,10 @@ pushforward along `U.ι` (`DepthTwoExtension X U`). It takes as hypotheses that 
 has depth at least two off `U` (`hdepth`), that coherent reflexive modules have depth at least two
 wherever the structure sheaf does (`hEBI`), and that direct image along `U.ι` preserves coherence
 and reflexivity (`hpush`). -/
-noncomputable def depthTwoExtension_of_pushforward [IsIntegral X] [IsLocallyNoetherian X]
+noncomputable def depthTwoExtension_of_pushforward [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (hdepth : StructureDepthTwoOff X U) (hEBI : ReflexiveDepthTwo X)
-    (hpush : ∀ G : U.toScheme.Modules, G.IsCoherent → IsReflexive G →
-      ((Scheme.Modules.pushforward U.ι).obj G).IsCoherent ∧
+    (hpush : ∀ G : U.toScheme.Modules, (Root.SheafOfModules.IsCoherent G) → IsReflexive G →
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G)) ∧
         IsReflexive ((Scheme.Modules.pushforward U.ι).obj G)) :
     DepthTwoExtension X U := by
   classical
@@ -125,7 +125,7 @@ noncomputable def depthTwoExtension_of_pushforward [IsIntegral X] [IsLocallyNoet
   set P := reflexiveCoherentProperty X with hP
   set Q := reflexiveCoherentProperty U.toScheme with hQ
   have hL (A : P.FullSubcategory) : Q ((Scheme.Modules.pullback U.ι).obj A.obj) := by
-    let : A.obj.IsCoherent := A.property.1
+    let : (Root.SheafOfModules.IsCoherent A.obj) := A.property.1
     refine ⟨isCoherent_of_iso ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app A.obj)
         (AlgebraicGeometry.Modules.isCoherent_restrict A.obj U),
       isReflexive_of_iso ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app A.obj)

@@ -48,15 +48,17 @@ conormal sheaf is finite locally free" is stated for every such datum.
 * [Stacks Project, Tag 0607](https://stacks.math.columbia.edu/tag/0607)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The conormal sheaf of a formally unramified morphism of representable algebraic spaces is
 finite locally free when that of the corresponding morphism of schemes is.**  This is the
@@ -118,3 +120,4 @@ theorem unramified_iff_formallyUnramified_and_isFiniteLocallyFreeOnSite_conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

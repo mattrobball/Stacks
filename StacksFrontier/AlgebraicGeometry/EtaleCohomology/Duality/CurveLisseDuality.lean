@@ -46,7 +46,7 @@ attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 variable {ℓ : ℕ} [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 
 /-- **Duality makes `Ext^N(-, D)` right exact on monomorphisms.** If duality holds at `A` and at
@@ -54,27 +54,27 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (f : Y ⟶ Spec
 functional on `Ext^N(A, D)` vanishing on the image is `t(x ∘ -)` for some `x ∈ Hom(O, A)`, and then
 `x ∘ g` pairs to zero with `Ext^N(B, D)`, so `x ∘ g = 0` and `x = 0`. -/
 theorem surjective_precomp_of_isDualityPerfect {C : Type*} [Category C] [Abelian C]
-    [HasExt.{u + 1} C] [Linear (ZMod ℓ) C] {O D A B : C} {N : ℕ} (t : Ext O D N →+ ZMod ℓ)
-    (g : A ⟶ B) [Mono g] (hA : Ext.IsDualityPerfect O D N t A)
-    (hB : Ext.IsDualityPerfect O D N t B) :
-    Function.Surjective (fun u : Ext B D N => (Ext.mk₀ g).comp u (zero_add N)) := by
+    [HasExt.{u + 1} C] [Linear (ZMod ℓ) C] {O D A B : C} {N : ℕ} (t : Abelian.Ext O D N →+ ZMod ℓ)
+    (g : A ⟶ B) [Mono g] (hA : CategoryTheory.Abelian.Ext.IsDualityPerfect O D N t A)
+    (hB : CategoryTheory.Abelian.Ext.IsDualityPerfect O D N t B) :
+    Function.Surjective (fun u : Abelian.Ext B D N => (Ext.mk₀ g).comp u (zero_add N)) := by
   intro w
   by_contra hw
-  let φ₀ : Ext B D N →+ Ext A D N := (Ext.mk₀ g).precomp D (zero_add N)
-  let I : Submodule (ZMod ℓ) (Ext A D N) := AddSubgroup.toZModSubmodule ℓ φ₀.range
+  let φ₀ : Abelian.Ext B D N →+ Abelian.Ext A D N := (Ext.mk₀ g).precomp D (zero_add N)
+  let I : Submodule (ZMod ℓ) (Abelian.Ext A D N) := AddSubgroup.toZModSubmodule ℓ φ₀.range
   have hwI : I.mkQ w ≠ 0 := by
     rw [Ne, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     rintro ⟨u, hu⟩
     exact hw ⟨u, hu⟩
-  obtain ⟨φbar, hφbar⟩ : ∃ φbar : Module.Dual (ZMod ℓ) (Ext A D N ⧸ I), φbar (I.mkQ w) ≠ 0 :=
+  obtain ⟨φbar, hφbar⟩ : ∃ φbar : Module.Dual (ZMod ℓ) (Abelian.Ext A D N ⧸ I), φbar (I.mkQ w) ≠ 0 :=
     not_forall.1 (mt (Module.forall_dual_apply_eq_zero_iff (ZMod ℓ) _).1 hwI)
-  let φ : Ext A D N →+ ZMod ℓ := (φbar.comp I.mkQ).toAddMonoidHom
+  let φ : Abelian.Ext A D N →+ ZMod ℓ := (φbar.comp I.mkQ).toAddMonoidHom
   obtain ⟨x, hx⟩ := (hA 0 N (zero_add N)).2 φ
-  have hxg : Ext.dualityPairing O D N t B (zero_add N) (x.comp (Ext.mk₀ g) (add_zero 0)) = 0 := by
+  have hxg : CategoryTheory.Abelian.Ext.dualityPairing O D N t B (zero_add N) (x.comp (Ext.mk₀ g) (add_zero 0)) = 0 := by
     ext u
-    rw [Ext.dualityPairing_apply, AddMonoidHom.zero_apply, Ext.comp_assoc_of_second_deg_zero]
+    rw [CategoryTheory.Abelian.Ext.dualityPairing_apply, AddMonoidHom.zero_apply, Ext.comp_assoc_of_second_deg_zero]
     have := DFunLike.congr_fun hx ((Ext.mk₀ g).comp u (zero_add N))
-    rw [Ext.dualityPairing_apply] at this
+    rw [CategoryTheory.Abelian.Ext.dualityPairing_apply] at this
     rw [this]
     change φbar (I.mkQ (φ₀ u)) = 0
     rw [Submodule.mkQ_apply, (Submodule.Quotient.mk_eq_zero I).2 ⟨u, rfl⟩, map_zero]
@@ -93,7 +93,7 @@ sequence `0 → j_! K → E → j_! G → 0` with `K` finite type locally consta
 and `Ext^q_Y(E, Λ_Y) = 0` for `q > 2`. -/
 theorem exists_shortExact_extensionByZero_isDualityPerfect_of_curve
     (hℓ : IsUnit (ℓ : k)) (hpurity : LocalPurity ℓ k)
-    (t : Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
+    (t : Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
     (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y))
     (V : Y.Opens) (hV : (V : Set Y) = (↑S : Set Y)ᶜ) [Nonempty V]
     (G : EtaleModules.{u, 0} (ZMod ℓ) V)
@@ -104,9 +104,9 @@ theorem exists_shortExact_extensionByZero_isDualityPerfect_of_curve
         (V : Scheme).smallEtaleTopology K) (SS : ShortComplex (EtaleModules.{u, 0} (ZMod ℓ) Y)),
       SS.ShortExact ∧ SS.X₁ = (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj K ∧
         SS.X₃ = (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj G ∧
-        Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t SS.X₂ ∧
-        ∀ q, 2 < q → Subsingleton (Ext SS.X₂ (unitSheaf (X := Y) ℓ) q) := by
-  have : IsIntegral Y := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+        CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t SS.X₂ ∧
+        ∀ q, 2 < q → Subsingleton (Abelian.Ext SS.X₂ (unitSheaf (X := Y) ℓ) q) := by
+  have : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   obtain ⟨T, π, d, hfin, het, hconn, -, -, Xs, hhead, hlast⟩ :=
     exists_connected_primeToEll_finiteEtale_relSeries_constantRankOneStep Fact.out G hG
   have := hfin
@@ -135,17 +135,17 @@ include f in
 half: duality holds on `Y` at `j_! H` for every finite type locally constant `H` on `V`. -/
 theorem isDualityPerfect_extensionByZero_of_isFiniteTypeLocallyConstant_of_curve'
     (hℓ : IsUnit (ℓ : k)) (hpurity : LocalPurity ℓ k)
-    (t : Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
+    (t : Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
     (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y))
     (V : Y.Opens) (hV : (V : Set Y) = (↑S : Set Y)ᶜ) [Nonempty V]
     (H : EtaleModules.{u, 0} (ZMod ℓ) V)
     (hH : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ)
       (V : Scheme).smallEtaleTopology H) :
-    Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj H) := by
   have hdimY : topologicalKrullDim Y ≤ 1 :=
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
-  refine Ext.isDualityPerfect_of_resolution (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+  refine CategoryTheory.Abelian.Ext.isDualityPerfect_of_resolution (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
     (fun F => ∃ (H' : EtaleModules.{u, 0} (ZMod ℓ) V)
       (_ : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ)
         (V : Scheme).smallEtaleTopology H'),
@@ -164,15 +164,15 @@ injective trace `t` on `H²(Y, Λ)` and every finite type locally constant `H` o
 on `Y` at `j_! H` and `Ext^q_Y(j_! H, Λ_Y) = 0` for `q > 2`. -/
 theorem isDualityPerfect_extensionByZero_of_isFiniteTypeLocallyConstant_of_curve
     (hℓ : IsUnit (ℓ : k)) (hpurity : LocalPurity ℓ k)
-    (t : Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
+    (t : Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
     (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y))
     (V : Y.Opens) (hV : (V : Set Y) = (↑S : Set Y)ᶜ) [Nonempty V]
     (H : EtaleModules.{u, 0} (ZMod ℓ) V)
     (hH : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ)
       (V : Scheme).smallEtaleTopology H) :
-    Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj H) ∧
-      ∀ q, 2 < q → Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj H)
+      ∀ q, 2 < q → Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj H)
         (unitSheaf (X := Y) ℓ) q) := by
   let ΛY := unitSheaf (X := Y) ℓ
   have hPD := isDualityPerfect_extensionByZero_of_isFiniteTypeLocallyConstant_of_curve' f hℓ hpurity
@@ -184,7 +184,7 @@ theorem isDualityPerfect_extensionByZero_of_isFiniteTypeLocallyConstant_of_curve
     exists_shortExact_extensionByZero_isDualityPerfect_of_curve f hℓ hpurity t ht S hS V hV H hH
   rw [← h₃]
   refine ⟨fun a b => ?_⟩
-  suffices hz : ∀ x₃ : Ext SS.X₃ ΛY q, x₃ = 0 by rw [hz a, hz b]
+  suffices hz : ∀ x₃ : Abelian.Ext SS.X₃ ΛY q, x₃ = 0 by rw [hz a, hz b]
   intro x₃
   obtain ⟨q', rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
   have := hv₂ (q' + 1) hq
@@ -193,11 +193,11 @@ theorem isDualityPerfect_extensionByZero_of_isFiniteTypeLocallyConstant_of_curve
   rw [← hx₁]
   by_cases hq' : q' = 2
   · subst hq'
-    have hd₁ : Ext.IsDualityPerfect ΛY ΛY 2 t SS.X₁ := h₁ ▸ hPD K hK
+    have hd₁ : CategoryTheory.Abelian.Ext.IsDualityPerfect ΛY ΛY 2 t SS.X₁ := h₁ ▸ hPD K hK
     have := hSS.mono_f
     obtain ⟨x₂, rfl⟩ := surjective_precomp_of_isDualityPerfect t SS.f hd₁ hd₂ x₁
     rw [← Ext.comp_assoc_of_second_deg_zero, hSS.extClass_comp, Ext.zero_comp]
-  · have : Subsingleton (Ext SS.X₁ ΛY q') := h₁ ▸ ih q' (by omega) K hK (by omega)
+  · have : Subsingleton (Abelian.Ext SS.X₁ ΛY q') := h₁ ▸ ih q' (by omega) K hK (by omega)
     rw [Subsingleton.elim x₁ 0, Ext.comp_zero]
 
 include f in
@@ -207,15 +207,15 @@ with finite complement of closed points, every injective trace `t` on `H²(Y, Λ
 type locally constant `H` on `V`, duality holds on `Y` at `j_! H` and `Ext^q_Y(j_! H, Λ_Y) = 0` for
 `q > 2`. -/
 theorem isDualityPerfect_extensionByZero_lisse_of_curve (hℓ : IsUnit (ℓ : k))
-    (t : Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
+    (t : Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t)
     (S : Finset Y) (hS : ∀ y ∈ S, IsClosed ({y} : Set Y))
     (V : Y.Opens) (hV : (V : Set Y) = (↑S : Set Y)ᶜ) [Nonempty V]
     (H : EtaleModules.{u, 0} (ZMod ℓ) V)
     (hH : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ)
       (V : Scheme).smallEtaleTopology H) :
-    Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Y) ℓ) (unitSheaf ℓ) 2 t
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj H) ∧
-      ∀ q, 2 < q → Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj H)
+      ∀ q, 2 < q → Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj H)
         (unitSheaf (X := Y) ℓ) q) :=
   isDualityPerfect_extensionByZero_of_isFiniteTypeLocallyConstant_of_curve f hℓ
     (Purity.localPurity k ℓ hℓ) t ht S hS V hV H hH

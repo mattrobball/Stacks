@@ -96,24 +96,24 @@ public theorem mapSection_surjective
 
 /-- The chart comparison commutes with restriction to a smaller open of the chart. -/
 public theorem mapSection_res {V₁ V₂ : (AlgebraicGeometry.Proj (A.grading U)).Opens}
-    (h : V₂ ≤ V₁) (a : (twistingSheaf (A.grading U) n).val.obj (op V₁)) :
+    (h : V₂ ≤ V₁) (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V₁)) :
     letI := C.chart_isOpenImmersion U hU
     (algebra.piece n).val.map
         (homOfLE (Scheme.Hom.image_mono ((relativeProj A).chart U hU) h)).op
         (C.mapSection U hU n V₁ a) =
       C.mapSection U hU n V₂
-        ((twistingSheaf (A.grading U) n).val.map (homOfLE h).op a) := by
+        ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.map (homOfLE h).op a) := by
   let := C.chart_isOpenImmersion U hU
   exact (PresheafOfModules.naturality_apply (C.chartIso U hU n).inv.val (homOfLE h).op a).symm
 
 /-- The chart comparison is semilinear for the chart's isomorphism on functions. -/
 public theorem mapSection_smul (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
     (r : Γ(AlgebraicGeometry.Proj (A.grading U), V))
-    (a : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     letI := C.chart_isOpenImmersion U hU
     C.mapSection U hU n V
         (((show (AlgebraicGeometry.Proj (A.grading U)).Modules from
-            twistingSheaf (A.grading U) n).smul r).asHom.hom a) =
+            ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).smul r).asHom.hom a) =
       ((show (relativeProj A).scheme.Modules from algebra.piece n).smul
           ((((relativeProj A).chart U hU).appIso V).inv r)).asHom.hom
         (C.mapSection U hU n V a) := by

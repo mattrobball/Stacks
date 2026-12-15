@@ -42,7 +42,7 @@ identification of the restriction along `e⁻¹` of the restriction along `e` wi
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 open Stacks.AlgebraicGeometry.RelativeProjTwists
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

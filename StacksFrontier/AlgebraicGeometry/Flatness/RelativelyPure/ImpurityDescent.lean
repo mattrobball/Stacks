@@ -46,11 +46,13 @@ composite with the composite of the two pullbacks.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The impurity diagram over the original base obtained from one over a pointed base change,
 by composing its test family with the base-change morphism. -/
@@ -77,18 +79,19 @@ change is an impurity of the module itself above the distinguished point of the 
 base. -/
 public theorem isImpurity_alongBaseChange {P Q : PrePureSituation.{u}} (g : Q.S ⟶ P.S)
     (hg : g.base Q.s = P.s) (toX : Q.X ⟶ P.X) (hpb : IsPullback toX Q.f P.f g)
-    (hF : Q.F ≅ (Scheme.Modules.pullback toX).obj P.F)
+    (hF : Q.F ≅ (AlgebraicGeometry.Scheme.Modules.pullback toX).obj P.F)
     (E : ImpurityDiagram Q) (hE : IsImpurity Q E) :
     IsImpurity P (ImpurityDiagram.alongBaseChange g hg toX hpb E) := by
   let D := ImpurityDiagram.alongBaseChange g hg toX hpb E
   let ecomp : D.pulledBack P ≅
-      (Scheme.Modules.pullback E.toX).obj ((Scheme.Modules.pullback toX).obj P.F) :=
-    ((Scheme.Modules.pullbackComp E.toX toX).app P.F).symm
+      (AlgebraicGeometry.Scheme.Modules.pullback E.toX).obj ((AlgebraicGeometry.Scheme.Modules.pullback toX).obj P.F) :=
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp E.toX toX).app P.F).symm
   let eD : D.pulledBack P ≅ ImpurityDiagram.pulledBack Q E :=
-    ecomp ≪≫ ((Scheme.Modules.pullback E.toX).mapIso hF).symm
+    ecomp ≪≫ ((AlgebraicGeometry.Scheme.Modules.pullback E.toX).mapIso hF).symm
   refine ⟨?_, hE.2⟩
   change E.xi ∈ Stacks.Divisors.relativeAssassin E.toT (D.pulledBack P)
   rw [relativeAssassin_eq_of_moduleIso E.toT eD]
   exact hE.1
 
 end AlgebraicGeometry
+end Stacks

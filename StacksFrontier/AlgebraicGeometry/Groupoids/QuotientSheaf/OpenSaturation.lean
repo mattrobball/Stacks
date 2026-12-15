@@ -65,28 +65,30 @@ from the big fppf site of `S` to schemes is continuous for the fppf topology by
 * [Stacks Project, Tag 02WU](https://stacks.math.columbia.edu/tag/02WU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The characteristic function of an open subscheme of the target of a morphism of schemes,
 as a continuous map to the Sierpiński space. -/
 private noncomputable def openCharacteristicMap
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) : C(X, Prop) :=
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) : C(X, Prop) :=
   ⟨fun x => f.base x ∈ V, continuous_Prop.mpr (V.is_open'.preimage f.continuous)⟩
 
 /-- The classifying map of an open subscheme `V` of an `S`-scheme `U`: a point of `U` over a
 test object of the site is sent to the open subset of that object on which it lands in
 `V`. -/
 private noncomputable def openCharacteristicNatTrans
-    {S : Scheme.{u}} {C : Type v} [Category.{w} C]
+    {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
     (F : C ⥤ Over S) (U : Over S) (V : U.left.Opens) :
-    points F U ⟶ F.op ⋙ (Over.forget S).op ⋙ continuousMapPresheaf Prop := by
+    points F U ⟶ F.op ⋙ (Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop := by
   refine ⟨fun X => ↾fun a => openCharacteristicMap a.left V, ?_⟩
   intro X Y f
   ext a
@@ -96,38 +98,38 @@ private noncomputable def openCharacteristicNatTrans
 continuous for the fppf topology is a sheaf. -/
 private theorem isSheaf_op_comp_continuousMapPresheaf
     {C : Type v} [Category.{w} C]
-    (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
-    [Functor.IsContinuous F J Scheme.fppfTopology] :
-    Presheaf.IsSheaf J (F.op ⋙ continuousMapPresheaf Prop) := by
+    (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
+    [Functor.IsContinuous F J AlgebraicGeometry.Scheme.fppfTopology] :
+    Presheaf.IsSheaf J (F.op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop) := by
   apply (isSheaf_iff_isSheaf_of_type J _).2
-  exact F.op_comp_isSheaf_of_types J Scheme.fppfTopology
-    ⟨continuousMapPresheaf Prop,
-      (isSheaf_fpqcTopology_continuousMapPresheaf Prop).of_le
-        Scheme.fppfTopology_le_fpqcTopology⟩
+  exact F.op_comp_isSheaf_of_types J AlgebraicGeometry.Scheme.fppfTopology
+    ⟨AlgebraicGeometry.continuousMapPresheaf Prop,
+      (AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheaf Prop).of_le
+        AlgebraicGeometry.Scheme.fppfTopology_le_fpqcTopology⟩
 
 /-- The functor from the big fppf site of `S` to schemes, factored through `S`-schemes, is
 continuous for the fppf topology. -/
-private theorem isContinuous_post_inclusion_comp_forget (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isContinuous_post_inclusion_comp_forget (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     Functor.IsContinuous (Over.post (X := B.obj hS) B.inclusion ⋙ Over.forget S)
-      (BigFppfOver.topology B S hS) Scheme.fppfTopology := by
+      (BigFppfOver.topology B S hS) AlgebraicGeometry.Scheme.fppfTopology := by
   have hF : Over.post (X := B.obj hS) B.inclusion ⋙ Over.forget S =
       BigFppfOver.toScheme B S hS := by
     dsimp [BigFppfOver.toScheme, BigFppfOver.forget]
     exact Over.post_forget_eq_forget_comp B.inclusion (B.obj hS)
   rw [hF]
   exact Functor.isContinuous_comp (Over.forget (B.obj hS)) B.inclusion
-    (B.topology.over (B.obj hS)) B.topology Scheme.fppfTopology
+    (B.topology.over (B.obj hS)) B.topology AlgebraicGeometry.Scheme.fppfTopology
 
 /-- The presheaf of continuous `Prop`-valued maps, restricted to the big fppf site of `S`, is
 a sheaf. -/
-private theorem isSheaf_continuousMapPresheaf_prop (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isSheaf_continuousMapPresheaf_prop (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS)
       ((Over.post (X := B.obj hS) B.inclusion).op ⋙ (Over.forget S).op ⋙
-        continuousMapPresheaf Prop) := by
+        AlgebraicGeometry.continuousMapPresheaf Prop) := by
   let F := Over.post (X := B.obj hS) B.inclusion ⋙ Over.forget S
-  let _ : Functor.IsContinuous F (BigFppfOver.topology B S hS) Scheme.fppfTopology :=
+  let _ : Functor.IsContinuous F (BigFppfOver.topology B S hS) AlgebraicGeometry.Scheme.fppfTopology :=
     isContinuous_post_inclusion_comp_forget B S hS
   exact isSheaf_op_comp_continuousMapPresheaf (BigFppfOver.topology B S hS) F
 
@@ -135,7 +137,7 @@ namespace GroupoidScheme
 
 /-- The identity arrow gives a section of the reach map over `g`. -/
 private theorem exists_comp_restrictionReachMap_eq
-    {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) :
     ∃ e : U' ⟶ pullback g G.target, e ≫ restrictionReachMap G g = g :=
   ⟨pullback.lift (𝟙 U') (g ≫ G.identity) (by simp [G.target_identity]), by
     change _ ≫ pullback.snd g G.target ≫ G.source = g
@@ -144,7 +146,7 @@ private theorem exists_comp_restrictionReachMap_eq
 
 /-- The restricting map factors through the reach map, through the identity arrow. -/
 private theorem range_le_restrictionReachMap
-    {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) :
     Set.range g.left.base ⊆ Set.range (restrictionReachMap G g).left.base := by
   obtain ⟨e, he⟩ := exists_comp_restrictionReachMap_eq G g
   rintro x ⟨y, rfl⟩
@@ -153,7 +155,7 @@ private theorem range_le_restrictionReachMap
 /-- The range of the second projection of a fibre product of `S`-schemes is the preimage of
 the range of the other map. -/
 private theorem range_snd_over
-    {S : Scheme.{u}} {A B C : Over S} (f : A ⟶ C) (g : B ⟶ C) :
+    {S : AlgebraicGeometry.Scheme.{u}} {A B C : Over S} (f : A ⟶ C) (g : B ⟶ C) :
     Set.range (pullback.snd f g).left.base =
       g.left.base ⁻¹' Set.range f.left.base := by
   let e := PreservesPullback.iso (Over.forget S) f g
@@ -165,12 +167,12 @@ private theorem range_snd_over
   change Set.range ((pullback.snd f.left g.left).base ∘ e.hom.base) = _
   rw [Set.range_comp]
   have hbij := ConcreteCategory.bijective_of_isIso e.hom.base
-  rw [Set.range_eq_univ.mpr hbij.2, Set.image_univ, Scheme.Pullback.range_snd]
+  rw [Set.range_eq_univ.mpr hbij.2, Set.image_univ, AlgebraicGeometry.Scheme.Pullback.range_snd]
 
 /-- The saturation of `g`: the range of the reach map is the set of sources of arrows whose
 target lifts along `g`. -/
 private theorem range_restrictionReachMap_eq
-    {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) :
     Set.range (restrictionReachMap G g).left.base =
       G.source.left.base '' (G.target.left.base ⁻¹' Set.range g.left.base) := by
   change Set.range
@@ -178,30 +180,30 @@ private theorem range_restrictionReachMap_eq
   rw [Set.range_comp, range_snd_over]
 
 /-- The inverse of an arrow has the target of the arrow as its source. -/
-private theorem source_inverse_apply {S : Scheme.{u}} (G : GroupoidScheme S) (r : G.arrows.left) :
+private theorem source_inverse_apply {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (r : G.arrows.left) :
     G.source.left.base (G.inverse.left.base r) = G.target.left.base r := by
-  simpa [Scheme.Hom.comp_apply] using
-    congrArg (fun f : Scheme.Hom G.arrows.left G.objects.left => f.base r)
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using
+    congrArg (fun f : AlgebraicGeometry.Scheme.Hom G.arrows.left G.objects.left => f.base r)
       (congrArg (fun f : G.arrows ⟶ G.objects => f.left) G.source_inverse)
 
 /-- The inverse of an arrow has the source of the arrow as its target. -/
-private theorem target_inverse_apply {S : Scheme.{u}} (G : GroupoidScheme S) (r : G.arrows.left) :
+private theorem target_inverse_apply {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (r : G.arrows.left) :
     G.target.left.base (G.inverse.left.base r) = G.source.left.base r := by
-  simpa [Scheme.Hom.comp_apply] using
-    congrArg (fun f : Scheme.Hom G.arrows.left G.objects.left => f.base r)
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using
+    congrArg (fun f : AlgebraicGeometry.Scheme.Hom G.arrows.left G.objects.left => f.base r)
       (congrArg (fun f : G.arrows ⟶ G.objects => f.left) G.target_inverse)
 
 /-- The saturation of `g` is invariant under the groupoid: the relation induced on points by
 the pre-relation underlying a groupoid scheme is an equivalence relation. -/
 private theorem range_restrictionReachMap_invariant
-    {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) :
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects) :
     ∀ r : G.arrows.left,
       G.source.left.base r ∈ Set.range (restrictionReachMap G g).left.base →
       G.target.left.base r ∈ Set.range (restrictionReachMap G g).left.base := by
   rw [range_restrictionReachMap_eq]
   intro r hr
   rcases hr with ⟨a, ha, has⟩
-  have hE : Equivalence
+  have hE : _root_.Equivalence
       (Function.SourceTargetRel G.source.left.base G.target.left.base) := by
     simpa [groupoidPreRelation, PreRelation.target, PreRelation.source] using
       AlgebraicGeometry.PreRelation.equivalence_sourceTargetRel (groupoidPreRelation G)
@@ -218,9 +220,9 @@ private theorem range_restrictionReachMap_invariant
 
 /-- An open subscheme whose range is the saturation of `g` is an invariant open. -/
 private theorem openImage_invariant
-    {S : Scheme.{u}} (G : GroupoidScheme S) {U' W : Over S}
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' W : Over S}
     (g : U' ⟶ G.objects) (i : W ⟶ G.objects)
-    [IsOpenImmersion i.left]
+    [AlgebraicGeometry.IsOpenImmersion i.left]
     (himage : Set.range i.left.base =
       Set.range (restrictionReachMap G g).left.base) :
     IsInvariantOpen G i.left.opensRange := by
@@ -234,7 +236,7 @@ private theorem openImage_invariant
 /-- For an invariant subset of the object scheme the source and the target maps have the same
 preimage: the inverse of an arrow starting outside carries the witness back. -/
 private theorem invariantSet_source_preimage_eq_target
-    {S : Scheme.{u}} (G : GroupoidScheme S)
+    {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (W : Set G.objects.left) (hW : IsInvariantSet G W) :
     G.source.left.base ⁻¹' W = G.target.left.base ⁻¹' W := by
   refine Set.Subset.antisymm (hW ·) fun r hr => ?_
@@ -245,7 +247,7 @@ private theorem invariantSet_source_preimage_eq_target
 /-- The classifying map of an invariant open identifies related points, hence descends to the
 quotient sheaf. -/
 private theorem openCharacteristicNatTrans_groupoid_compatible
-    {S : Scheme.{u}} {C : Type v} [Category.{w} C]
+    {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
     (F : C ⥤ Over S) (G : GroupoidScheme S)
     (W : G.objects.left.Opens) (hW : IsInvariantOpen G W) :
     sourceMap F (groupoidPreRelation G) ≫ openCharacteristicNatTrans F G.objects W =
@@ -263,17 +265,17 @@ private theorem openCharacteristicNatTrans_groupoid_compatible
   have hpoint := congrArg (fun A : Set G.arrows.left => r.left x ∈ A) hEq
   change (G.source.left.base (r.left.base x) ∈ W) =
     (G.target.left.base (r.left.base x) ∈ W) at hpoint
-  simpa only [Over.comp_left, Scheme.Hom.comp_apply] using hpoint
+  simpa only [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply] using hpoint
 
 /-- A morphism of `S`-schemes whose range is contained in the range of an open immersion
 factors through it. -/
 private noncomputable def factorThroughOpenSubset
-    {S : Scheme.{u}} {U' W V : Over S} (g : U' ⟶ V)
-    (i : W ⟶ V) [IsOpenImmersion i.left]
+    {S : AlgebraicGeometry.Scheme.{u}} {U' W V : Over S} (g : U' ⟶ V)
+    (i : W ⟶ V) [AlgebraicGeometry.IsOpenImmersion i.left]
     (hsubset : Set.range g.left.base ⊆ Set.range i.left.base) : U' ⟶ W := by
   have hsubset' : Set.range g.left ⊆ Set.range i.left := by simpa using hsubset
-  let l : U'.left ⟶ W.left := IsOpenImmersion.lift i.left g.left hsubset'
-  have hl : l ≫ i.left = g.left := IsOpenImmersion.lift_fac i.left g.left _
+  let l : U'.left ⟶ W.left := AlgebraicGeometry.IsOpenImmersion.lift i.left g.left hsubset'
+  have hl : l ≫ i.left = g.left := AlgebraicGeometry.IsOpenImmersion.lift_fac i.left g.left _
   exact Over.homMk l (by
     calc
       l ≫ W.hom = (l ≫ i.left) ≫ V.hom := by
@@ -283,19 +285,19 @@ private noncomputable def factorThroughOpenSubset
 
 /-- The factorization through an open immersion is a factorization. -/
 private theorem factorThroughOpenSubset_fac
-    {S : Scheme.{u}} {U' W V : Over S} (g : U' ⟶ V)
-    (i : W ⟶ V) [IsOpenImmersion i.left]
+    {S : AlgebraicGeometry.Scheme.{u}} {U' W V : Over S} (g : U' ⟶ V)
+    (i : W ⟶ V) [AlgebraicGeometry.IsOpenImmersion i.left]
     (hsubset : Set.range g.left.base ⊆ Set.range i.left.base) :
     factorThroughOpenSubset g i hsubset ≫ i = g := by
   apply Over.OverMorphism.ext
-  exact IsOpenImmersion.lift_fac i.left g.left _
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac i.left g.left _
 
 /-- The subfunctor on which a classifying map into the presheaf of continuous `Prop`-valued
 maps is identically true. -/
 private def classifierTrueSubfunctor
-    {S : Scheme.{u}} {C : Type v} [Category.{w} C]
+    {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
     (F : C ⥤ Over S) (Q : Cᵒᵖ ⥤ Type u)
-    (c : Q ⟶ F.op ⋙ (Over.forget S).op ⋙ continuousMapPresheaf Prop) :
+    (c : Q ⟶ F.op ⋙ (Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop) :
     Subfunctor Q where
   obj X := {x | ∀ z : (F.obj X.unop).left, (c.app X x).toFun z}
   map {X Y} f := by
@@ -313,9 +315,9 @@ private def classifierTrueSubfunctor
 
 /-- The classifying map which is constantly true. -/
 private def constantTrueNatTrans
-    {S : Scheme.{u}} {C : Type v} [Category.{w} C]
+    {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
     (F : C ⥤ Over S) (Q : Cᵒᵖ ⥤ Type u) :
-    Q ⟶ F.op ⋙ (Over.forget S).op ⋙ continuousMapPresheaf Prop where
+    Q ⟶ F.op ⋙ (Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop where
   app X := ↾fun (_ : Q.obj X) => ContinuousMap.const ((F.obj X.unop).left) True
   naturality := by
     intro X Y f
@@ -327,13 +329,13 @@ private def constantTrueNatTrans
 /-- The subfunctor on which a classifying map is identically true is a sheaf whenever its
 source and target are. -/
 private theorem classifierTrueSubfunctor_isSheaf
-    {S : Scheme.{u}} {C : Type v} [Category.{w} C]
+    {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
     (J : GrothendieckTopology C) [HasSheafify J (Type u)]
     (F : C ⥤ Over S) (Q : Cᵒᵖ ⥤ Type u)
-    (c : Q ⟶ F.op ⋙ (Over.forget S).op ⋙ continuousMapPresheaf Prop)
+    (c : Q ⟶ F.op ⋙ (Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop)
     (hQ : Presieve.IsSheaf J Q)
     (hC : Presieve.IsSheaf J
-      (F.op ⋙ (Over.forget S).op ⋙ continuousMapPresheaf Prop)) :
+      (F.op ⋙ (Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop)) :
     Presieve.IsSheaf J (classifierTrueSubfunctor F Q c).toFunctor := by
   rw [(classifierTrueSubfunctor F Q c).isSheaf_iff hQ]
   intro X x hx
@@ -346,9 +348,9 @@ private theorem classifierTrueSubfunctor_isSheaf
     have hn := c.naturality_apply f.op x
     have hnt := cTrue.naturality_apply f.op x
     change ∀ z, (c.app (Opposite.op Y) (Q.map f.op x)).toFun z at hmem
-    change ((F.op ⋙ (Over.forget S).op ⋙ continuousMapPresheaf Prop).map f.op)
+    change ((F.op ⋙ (Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop).map f.op)
         (c.app X x) =
-      ((F.op ⋙ (Over.forget S).op ⋙ continuousMapPresheaf Prop).map f.op)
+      ((F.op ⋙ (Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop).map f.op)
         (cTrue.app X x)
     rw [← hn, ← hnt]
     apply ContinuousMap.ext
@@ -363,7 +365,7 @@ private theorem classifierTrueSubfunctor_isSheaf
 /-- The map from the sheafified functor of points of `U` to the quotient sheaf of a
 pre-relation on `U`. -/
 private noncomputable def quotientPointMap
-    {S : Scheme.{u}} {C : Type v} [Category.{w} C]
+    {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
     (J : GrothendieckTopology C) [HasSheafify J (Type u)]
     (F : C ⥤ Over S) {R U : Over S} (j : PreRelation R U) :
     (presheafToSheaf J (Type u)).obj (points F U) ⟶ quotientSheaf J F j :=
@@ -371,7 +373,7 @@ private noncomputable def quotientPointMap
 
 /-- The map from the sheafified functor of points agrees with the canonical projection. -/
 private theorem toSheafify_comp_quotientPointMap
-    {S : Scheme.{u}} {C : Type v} [Category.{w} C]
+    {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
     (J : GrothendieckTopology C) [HasSheafify J (Type u)]
     (F : C ⥤ Over S) {R U : Over S} (j : PreRelation R U) :
     toSheafify J (points F U) ≫ (quotientPointMap J F j).hom = toQuotientSheaf J F j :=
@@ -384,11 +386,11 @@ of quotient sheaves `U'/R' ⟶ U/R` induced by the restriction of `G` along `g` 
 representable open immersion. -/
 @[stacks 046M]
 theorem isOpenImmersion_restrictionQuotientMap_of_open_image
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (G : GroupoidScheme S) {U' W : Over S}
     (g : U' ⟶ G.objects) (i : W ⟶ G.objects)
-    [IsOpenImmersion i.left]
+    [AlgebraicGeometry.IsOpenImmersion i.left]
     (k : pullback g G.target ⟶ W)
     (hk : k ≫ i = restrictionReachMap G g)
     (himage : Set.range i.left.base =
@@ -403,7 +405,7 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
   let F : BigFppfOver B S hS ⥤ Over S := Over.post (X := B.obj hS) B.inclusion
   let jG := groupoidPreRelation G
   let A : Sheaf J (Type u) :=
-    ⟨F.op ⋙ (Over.forget S).op ⋙ continuousMapPresheaf Prop,
+    ⟨F.op ⋙ (Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop,
       isSheaf_continuousMapPresheaf_prop B S hS⟩
   let χ := openCharacteristicNatTrans F G.objects i.left.opensRange
   have hχ : sourceMap F jG ≫ χ = targetMap F jG ≫ χ := by
@@ -441,16 +443,16 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
       change g.left.base ((eqToHom H.objects_eq).left.base (a.left.base x)) =
         H.hom.mapObjects.left.base (a.left.base x)
       have hf := congrArg
-        (fun m : Scheme.Hom H.groupoid.objects.left G.objects.left =>
+        (fun m : AlgebraicGeometry.Scheme.Hom H.groupoid.objects.left G.objects.left =>
           m.base (a.left.base x)) hfactor
-      simpa [Scheme.Hom.comp_apply] using hf.symm
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using hf.symm
     have hrange : Set.range g.left.base ⊆ Set.range i.left.base := by
       rw [himage]
       exact range_le_restrictionReachMap G g
     have hmem := hrange hpoint
     change (a ≫ H.hom.mapObjects).left.base x ∈ Set.range i.left.base at hmem
     simpa [openCharacteristicNatTrans, openCharacteristicMap,
-      Scheme.Hom.opensRange] using hmem
+      AlgebraicGeometry.Scheme.Hom.opensRange] using hmem
   have hqproj : toQuotientSheaf J F jH ≫ q.hom =
       F.op.whiskerLeft (yoneda.map H.hom.mapObjects) ≫ toQuotientSheaf J F jG := by
     change toQuotientSheaf J F jH ≫
@@ -509,7 +511,7 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
     change ((mapW.app X a).left.base z ∈ i.left.opensRange)
     have hmem : (mapW.app X a).left.base z ∈ Set.range i.left.base :=
       ⟨a.left.base z, rfl⟩
-    simpa [Scheme.Hom.opensRange] using hmem
+    simpa [AlgebraicGeometry.Scheme.Hom.opensRange] using hmem
   let uW : points F W ⟶ TTrue.toFunctor :=
     Subfunctor.lift (mapW ≫ toQuotientSheaf J F jG) hWrange
   have hTTrueP : Presheaf.IsSheaf J TTrue.toFunctor :=
@@ -550,7 +552,7 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
       rintro _ ⟨z, rfl⟩
       have hz := hχtrue z
       change a.left.base z ∈ i.left.opensRange at hz
-      simpa [Scheme.Hom.opensRange] using hz
+      simpa [AlgebraicGeometry.Scheme.Hom.opensRange] using hz
     let aW := factorThroughOpenSubset a i hsubset
     refine ⟨(toSheafify J (points F W)).app (Opposite.op Y) aW, ?_⟩
     apply Subtype.ext
@@ -688,11 +690,11 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
   have hqTiso : IsIso qTS := isIso_of_mono_of_epi qTS
   let T := BigFppfOver.toScheme B S hS
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have hOpen : P.presheaf TTrue.ι := by
     apply MorphismProperty.relative.of_exists
     intro A f
-    let D := F.op ⋙ (Over.forget S).op ⋙ continuousMapPresheaf Prop
+    let D := F.op ⋙ (Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf Prop
     let c : yoneda.obj A ⟶ D := f ≫ cG.hom
     let e := c.app (Opposite.op A) (𝟙 A)
     let V : (F.obj A).left.Opens :=
@@ -703,8 +705,8 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
     let inc : VO ⟶ A.left := ObjectProperty.homMk V.ι
     let Aopen : BigFppfOver B S hS := Over.mk (inc ≫ A.hom)
     let snd : Aopen ⟶ A := Over.homMk inc (by rfl)
-    have hinc : IsOpenImmersion (T.map snd) := by
-      change IsOpenImmersion V.ι
+    have hinc : AlgebraicGeometry.IsOpenImmersion (T.map snd) := by
+      change AlgebraicGeometry.IsOpenImmersion V.ι
       infer_instance
     have hpre (X : BigFppfOver B S hS) (a : X ⟶ Aopen) :
         (f.app (Opposite.op X) (a ≫ snd)) ∈ TTrue.obj (Opposite.op X) := by
@@ -747,7 +749,7 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
         · intro x y hxy
           have : Mono (F.map snd).left := by
             change Mono (T.map snd)
-            let _ : IsOpenImmersion (T.map snd) := hinc
+            let _ : AlgebraicGeometry.IsOpenImmersion (T.map snd) := hinc
             infer_instance
           have hsndMono : Mono snd := by
             have : Mono inc := by
@@ -789,8 +791,8 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
             refine ⟨⟨(T.map x).base z, hz'⟩, ?_⟩
             change V.ι ⟨(T.map x).base z, hz'⟩ = (F.map x).left.base z
             rfl
-          have : IsOpenImmersion (F.map snd).left := by
-            change IsOpenImmersion (T.map snd)
+          have : AlgebraicGeometry.IsOpenImmersion (F.map snd).left := by
+            change AlgebraicGeometry.IsOpenImmersion (T.map snd)
             exact hinc
           let xopen := factorThroughOpenSubset (F.map x) (F.map snd) hsubset
           let xopenLeft : B.inclusion.obj X.left ⟶ B.inclusion.obj Aopen.left := xopen.left
@@ -828,7 +830,7 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
               _ = f.app (Opposite.op X) x := by rw [hzfac]
               _ = y.val := hxy.symm
           · simpa using hzfac
-    · change IsOpenImmersion (T.map snd)
+    · change AlgebraicGeometry.IsOpenImmersion (T.map snd)
       exact hinc
   change P.presheaf q.hom
   rw [show q.hom = qTS.hom ≫ TTrue.ι from hqfactor.symm]
@@ -839,8 +841,8 @@ theorem isOpenImmersion_restrictionQuotientMap_of_open_image
 
 /-- A morphism of schemes over the base whose underlying map is an open immersion is a
 monomorphism. -/
-private theorem mono_of_isOpenImmersion_left {S : Scheme.{u}} {W V : Over S} (i : W ⟶ V)
-    [IsOpenImmersion i.left] : Mono i := by
+private theorem mono_of_isOpenImmersion_left {S : AlgebraicGeometry.Scheme.{u}} {W V : Over S} (i : W ⟶ V)
+    [AlgebraicGeometry.IsOpenImmersion i.left] : Mono i := by
   refine ⟨fun {T} a b hab => ?_⟩
   apply Over.OverMorphism.ext
   have _ : Mono i.left := inferInstance
@@ -853,7 +855,7 @@ private theorem mono_of_isOpenImmersion_left {S : Scheme.{u}} {W V : Over S} (i 
 invariant under the arrows of `G`, then the arrows whose target lifts along `i` are exactly
 those whose source does, so reading off the source of such an arrow sweeps out precisely the
 range of `i`. -/
-theorem range_restrictionReachMap_eq_of_isInvariantSet {S : Scheme.{u}} (G : GroupoidScheme S)
+theorem range_restrictionReachMap_eq_of_isInvariantSet {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {W : Over S} (i : W ⟶ G.objects)
     (hi : IsInvariantSet G (Set.range i.left.base)) :
     Set.range (restrictionReachMap G i).left.base = Set.range i.left.base := by
@@ -865,23 +867,23 @@ theorem range_restrictionReachMap_eq_of_isInvariantSet {S : Scheme.{u}} (G : Gro
   exact hmem
 
 /-- The reach map of an open immersion with invariant range factors through it. -/
-private noncomputable def invariantReachFactor {S : Scheme.{u}} (G : GroupoidScheme S)
-    {W : Over S} (i : W ⟶ G.objects) [IsOpenImmersion i.left]
+private noncomputable def invariantReachFactor {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    {W : Over S} (i : W ⟶ G.objects) [AlgebraicGeometry.IsOpenImmersion i.left]
     (hi : IsInvariantSet G (Set.range i.left.base)) :
     pullback i G.target ⟶ W :=
   factorThroughOpenSubset (restrictionReachMap G i) i
     (le_of_eq (range_restrictionReachMap_eq_of_isInvariantSet G i hi))
 
-private theorem invariantReachFactor_fac {S : Scheme.{u}} (G : GroupoidScheme S)
-    {W : Over S} (i : W ⟶ G.objects) [IsOpenImmersion i.left]
+private theorem invariantReachFactor_fac {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    {W : Over S} (i : W ⟶ G.objects) [AlgebraicGeometry.IsOpenImmersion i.left]
     (hi : IsInvariantSet G (Set.range i.left.base)) :
     invariantReachFactor G i hi ≫ i = restrictionReachMap G i :=
   factorThroughOpenSubset_fac _ _ _
 
 /-- The factorization of the reach map through an invariant open is a split epimorphism: the
 identity arrow at a point of the open is a section of it. -/
-private theorem isSplitEpi_invariantReachFactor {S : Scheme.{u}} (G : GroupoidScheme S)
-    {W : Over S} (i : W ⟶ G.objects) [IsOpenImmersion i.left]
+private theorem isSplitEpi_invariantReachFactor {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    {W : Over S} (i : W ⟶ G.objects) [AlgebraicGeometry.IsOpenImmersion i.left]
     (hi : IsInvariantSet G (Set.range i.left.base)) :
     IsSplitEpi (invariantReachFactor G i hi) := by
   obtain ⟨e, he⟩ := exists_comp_restrictionReachMap_eq G i
@@ -903,9 +905,9 @@ anything.  The lemma as stated in the source, for an equivalence relation with `
 surjective, flat and locally of finite presentation and an arbitrary flat, locally finitely
 presented `g`, is `AlgebraicGeometry.Space.isOpenImmersion_restrictedQuotientMap`. -/
 theorem isOpenImmersion_restrictionQuotientMap_of_isInvariantSet
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (G : GroupoidScheme S) {W : Over S} (i : W ⟶ G.objects) [IsOpenImmersion i.left]
+    (G : GroupoidScheme S) {W : Over S} (i : W ⟶ G.objects) [AlgebraicGeometry.IsOpenImmersion i.left]
     (hi : IsInvariantSet G (Set.range i.left.base)) :
     Space.IsOpenImmersion B S hS
       (restrictionQuotientMap (BigFppfOver.topology B S hS) (Over.post B.inclusion) G i
@@ -934,3 +936,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

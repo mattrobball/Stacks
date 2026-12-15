@@ -69,9 +69,10 @@ Noetherian ring is annihilated by a single power of `b`.
 * [Stacks Project, Tag 0GAW](https://stacks.math.columbia.edu/tag/0GAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
+open _root_.CategoryTheory _root_.MvPolynomial
 
 namespace Rig
 
@@ -205,7 +206,7 @@ is `Δ²`, and `a = z·Δ` in `C`. -/
 public theorem sq_smul_ext_one_naiveCotangentComplex_jacobianRelations_eq_zero
     (A : Type u) [CommRing A] (r : ℕ) (f : Fin r → MvPolynomial (Fin r) A) (a : A)
     (N : ModuleCat.{max u v} (JacobianAlgebra f a))
-    (x : DerivedCategory.Ext (Rig.derivedNaiveCotangentComplex.{u, v} A (JacobianAlgebra f a))
+    (x : CategoryTheory.DerivedCategory.Ext (Rig.derivedNaiveCotangentComplex.{u, v} A (JacobianAlgebra f a))
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} (JacobianAlgebra f a)) 0).obj N) 1) :
     algebraMap A (JacobianAlgebra f a) (a ^ 2) • x = 0 := by
   have hcast : (fun i j : Fin (r + 1) ↦
@@ -393,7 +394,7 @@ public theorem exists_pow_smul_ext_one_eq_zero_of_isRigSmooth
     (B : AdicFiniteTypeAlgebra.{u, v} A I) (P : CompletedPolynomialPresentation I B)
     (hB : IsRigSmooth B) (a : A) (ha : a ∈ I) :
     ∃ c : ℕ, ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) ^ c • ξ = 0 := by
@@ -410,7 +411,7 @@ public theorem exists_pow_smul_ext_one_eq_zero_adicCompletionObj_jacobianAlgebra
     (P : CompletedPolynomialPresentation I (adicCompletionObj I (B := JacobianAlgebra f a))) :
     ∃ c : ℕ,
       ∀ (N : ModuleCat.{u} (adicCompletionObj I (B := JacobianAlgebra f a)).carrier)
-        (ξ : DerivedCategory.Ext
+        (ξ : CategoryTheory.DerivedCategory.Ext
           (DerivedCategory.Q.obj
             (completedNaiveCotangentComplex
               (adicCompletionObj I (B := JacobianAlgebra f a)) P).cochainComplex)
@@ -426,3 +427,4 @@ end ExtAnnihilation
 end Rig
 
 end
+end Stacks

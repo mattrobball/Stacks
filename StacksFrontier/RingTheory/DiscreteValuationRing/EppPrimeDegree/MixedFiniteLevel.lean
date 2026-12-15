@@ -49,8 +49,8 @@ private abbrev MixedFiniteLevelUpToSolvable (p : ℕ) [Fact p.Prime] (t : ℚ) :
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [CharZero K] [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal B) B],
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B],
     IsDiscreteValuationRing.IsWeaklyUnramified A B →
     EppCondition A B p →
     ∀ [Module.Finite L M]
@@ -63,7 +63,7 @@ private abbrev MixedFiniteLevelUpToSolvable (p : ℕ) [Fact p.Prime] (t : ℚ) :
     Stacks.DegreePExtensionLevel.extensionLevel B L M P pi e he hne ≤ t →
     ∃ (K2 : Type u) (_ : Field K2) (_ : Algebra K K2) (_ : Algebra A K2)
       (_ : IsScalarTower A K K2) (_ : Module.Finite K K2),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K2,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K2,
         D.IsWeakSolution
 
 /-- The inner induction obligation for the mixed recursion.  The outer level is only bounded by
@@ -89,8 +89,8 @@ private abbrev MixedFiniteNumeratorUpToSolvable
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [CharZero K] [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal B) B],
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B],
     IsDiscreteValuationRing.IsWeaklyUnramified A B →
     EppCondition A B p →
     ∀ [Module.Finite L M]
@@ -104,7 +104,7 @@ private abbrev MixedFiniteNumeratorUpToSolvable
     Stacks.DegreePExtensionLevel.extensionLevel B L M P pi e he hne ≤ t →
     ∃ (K2 : Type u) (_ : Field K2) (_ : Algebra K K2) (_ : Algebra A K2)
       (_ : IsScalarTower A K K2) (_ : Module.Finite K K2),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K2,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K2,
         D.IsWeakSolution
 
 private lemma mixedLevelBound_mono (p x y : ℚ) (hxy : x ≤ y) :
@@ -134,15 +134,15 @@ private theorem mixedFiniteLevelUpToSolvable_zero
   let : CharZero L := charZero_of_injective_algebraMap (algebraMap K L).injective
   let : CharP (ResidueField B) p := charP_residueField_of_isExtension A B p
   let : IsIntegralClosure C B M :=
-    isIntegralClosure_of_isAdicComplete B C L M
+    IsDiscreteValuationRing.isIntegralClosure_of_isAdicComplete B C L M
   have hBC : IsDiscreteValuationRing.IsWeaklyUnramified B C :=
     IsDiscreteValuationRing.isWeaklyUnramified_of_extensionLevel_eq_zero
       B C L M p f P hP pi hpi e he hne hzero
   have hAC : IsDiscreteValuationRing.IsWeaklyUnramified A C :=
-    isWeaklyUnramified_trans A B C hweak hBC
+    IsDiscreteValuationRing.isWeaklyUnramified_trans A B C hweak hBC
   refine ⟨K, inferInstance, inferInstance, inferInstance, inferInstance,
-    Module.Finite.self K, canonicalBaseChange A C K M K, ?_⟩
-  exact isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A C K M K _ hAC
+    Module.Finite.self K, IsDiscreteValuationRing.canonicalBaseChange A C K M K, ?_⟩
+  exact IsDiscreteValuationRing.isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField A C K M K _ hAC
 
 /-- A successful mixed level step is closed under the outer recursion hypothesis.  Direct weak
 solutions are returned immediately; a field-valued totally ramified tensor step is solved at its
@@ -168,8 +168,8 @@ private theorem exists_finite_extension_isWeakSolution_of_mixedLevelStepOutcome
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [CharZero K] [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal B) B]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     (hweak : IsDiscreteValuationRing.IsWeaklyUnramified A B)
     (hepp : EppCondition A B p)
     [Module.Finite L M]
@@ -180,7 +180,7 @@ private theorem exists_finite_extension_isWeakSolution_of_mixedLevelStepOutcome
       l) :
     ∃ (K2 : Type u) (_ : Field K2) (_ : Algebra K K2) (_ : Algebra A K2)
       (_ : IsScalarTower A K K2) (_ : Module.Finite K K2),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K2,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K2,
         D.IsWeakSolution := by
   rcases hout with ⟨K1, hK1, hKK1, hAK1, hAKK1, hfinK1, hsepK1, htot, hnext⟩
   let := hK1
@@ -194,7 +194,7 @@ private theorem exists_finite_extension_isWeakSolution_of_mixedLevelStepOutcome
     exact ⟨K1, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, D, hD⟩
   · obtain ⟨hL1, hM1, hB1, hfrac, hfin, hfinite1,
       pi1, e1, he1, hne1, hpi1, hw1, hle1⟩ := hnext
-    apply exists_finite_extension_isWeakSolution_of_totallyRamified_tensorProduct_of_perfectResidue
+    apply IsDiscreteValuationRing.exists_finite_extension_isWeakSolution_of_totallyRamified_tensorProduct_of_perfectResidue
       A B C K L M K1 p hweak htot hL1 hM1 hfin
     let fieldL1 := hL1.toField
     let fieldM1 := hM1.toField
@@ -242,9 +242,9 @@ private theorem exists_finite_extension_isWeakSolution_of_mixedLevelStepOutcome
     let := perfectA1
     let := charPA1
     let := finiteL1M1
-    obtain ⟨_, hAA1, hAfin, _, _⟩ := integralClosure_isCompleteDVR A K K1
+    obtain ⟨_, hAA1, hAfin, _, _⟩ := IsDiscreteValuationRing.integralClosure_isCompleteDVR A K K1
     obtain ⟨_, hBB1, hBfin, _, _⟩ :=
-      integralClosure_isCompleteDVR B L (L ⊗[K] K1)
+      IsDiscreteValuationRing.integralClosure_isCompleteDVR B L (L ⊗[K] K1)
     let : Module.Finite A (integralClosure A K1) := hAfin
     let : Module.Finite B (integralClosure B (L ⊗[K] K1)) := hBfin
     let : IsDiscreteValuationRing.IsExtension A (integralClosure A K1) := hAA1
@@ -339,7 +339,7 @@ private theorem mixedFiniteNumeratorUpToSolvable
         hz (algebraMap A B piA) hpip
     let : IsGalois L M := hgalLM
     have hpimap : Irreducible (algebraMap A B piA) :=
-      irreducible_algebraMap_of_isWeaklyUnramified hweak hpiA
+      IsDiscreteValuationRing.irreducible_algebraMap_of_isWeaklyUnramified hweak hpiA
     have hpiassoc : Associated pi (algebraMap A B piA) :=
       IsDiscreteValuationRing.associated_of_irreducible B hpi hpimap
     have hnumEq :=
@@ -372,13 +372,13 @@ private theorem mixedFiniteNumeratorUpToSolvable
     let : CharZero K1 := charZero_of_injective_algebraMap (algebraMap K K1).injective
     let : CharP (ResidueField R) p := charP_residueField_of_isExtension A R p
     let : HenselianLocalRing B := henselianLocalRing_of_isAdicComplete_maximalIdeal B
-    let : IsAdicComplete (maximalIdeal C) C := by
-      let : IsIntegralClosure C B M := isIntegralClosure_of_isAdicComplete B C L M
+    let : IsAdicComplete (IsLocalRing.maximalIdeal C) C := by
+      let : IsIntegralClosure C B M := IsDiscreteValuationRing.isIntegralClosure_of_isAdicComplete B C L M
       let : Module.Finite B (integralClosure B M) :=
-        (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
+        (IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L M).2
       let : Module.Finite B C := Module.Finite.equiv
         (IsIntegralClosure.equiv B (integralClosure B M) M C).toLinearEquiv
-      exact isAdicComplete_of_finite B C
+      exact IsDiscreteValuationRing.isAdicComplete_of_finite B C
     let : HenselianLocalRing C := henselianLocalRing_of_isAdicComplete_maximalIdeal C
     apply exists_finite_extension_isWeakSolution_of_forall_individualFactorSolutions
       A C K M K1 R
@@ -420,7 +420,7 @@ private theorem mixedFiniteNumeratorUpToSolvable
           rw [IsScalarTower.algebraMap_apply K M (F i),
             IsScalarTower.algebraMap_apply K L M]
           rfl
-      obtain ⟨D⟩ := nonempty_integralClosureBaseChange A B K L K1
+      obtain ⟨D⟩ := IsDiscreteValuationRing.nonempty_integralClosureBaseChange A B K L K1
       let := D.commRingL₁
       let := D.algebraKL₁
       let := D.algebraLL₁
@@ -442,12 +442,12 @@ private theorem mixedFiniteNumeratorUpToSolvable
       let : Algebra K1 (L ⊗[K] K1) := Algebra.TensorProduct.rightAlgebra
       let : Algebra K1 (ReducedTensorTower.Reduction (L ⊗[K] K1)) :=
         Ideal.Quotient.algebra K1
-      let eFH' := reducedTensorFactorsEquiv K L K1 D.L₁ FH D.eL₁ eFH D.eL₁_right heFH
+      let eFH' := IsDiscreteValuationRing.reducedTensorFactorsEquiv K L K1 D.L₁ FH D.eL₁ eFH D.eL₁_right heFH
       have heFHleft (j : Fin nf) (x : L) :
           eFH' (Ideal.Quotient.mk _
             ((Algebra.TensorProduct.includeLeft : L →ₐ[K] L ⊗[K] K1) x)) j =
               algebraMap L (FH j) x :=
-        reducedTensorFactorsEquiv_left K L K1 D.L₁ FH D.eL₁ eFH
+        IsDiscreteValuationRing.reducedTensorFactorsEquiv_left K L K1 D.L₁ FH D.eL₁ eFH
           D.eL₁_right heFH D.eL₁_left x j
       have heFHright (j : Fin nf) (x : K1) :
           eFH' (Ideal.Quotient.mk _
@@ -488,7 +488,7 @@ private theorem mixedFiniteNumeratorUpToSolvable
           ⟨Pi.single i x, by simp⟩
         exact hev.comp (decomp.surjective.comp Ideal.Quotient.mk_surjective)
       have hfac (i : Fin mf) :=
-        exists_fieldFactor_normal_and_finrank_le K L M K1 (F i) FH eFH' heFHleft
+        IsDiscreteValuationRing.exists_fieldFactor_normal_and_finrank_le K L M K1 (F i) FH eFH' heFHleft
           (phi i) (hphi i) (hphisurj i)
       choose j g hLHF hfinHF hnormalHF hboundHF using hfac
       let : ∀ i, Algebra (FH (j i)) (F i) := fun i => (g i).toRingHom.toAlgebra
@@ -548,10 +548,10 @@ private theorem mixedFiniteNumeratorUpToSolvable
         rw [← IsScalarTower.algebraMap_apply A B E,
           ← IsScalarTower.algebraMap_apply A R K1,
           ← IsScalarTower.algebraMap_apply A K1 E]
-      obtain ⟨_, hBSext, hBSfin, hScomplete, _⟩ := integralClosure_isCompleteDVR B L E
+      obtain ⟨_, hBSext, hBSfin, hScomplete, _⟩ := IsDiscreteValuationRing.integralClosure_isCompleteDVR B L E
       let : IsDiscreteValuationRing.IsExtension B S := hBSext
       let : Module.Finite B S := hBSfin
-      let : IsAdicComplete (maximalIdeal S) S := hScomplete
+      let : IsAdicComplete (IsLocalRing.maximalIdeal S) S := hScomplete
       let : IsDiscreteValuationRing T := isDiscreteValuationRing_integralClosure_factor C M FF
       let : FaithfulSMul R FF := (faithfulSMul_iff_algebraMap_injective R FF).mpr
         ((algebraMap K1 FF).injective.comp (IsFractionRing.injective R K1))
@@ -580,7 +580,7 @@ private theorem mixedFiniteNumeratorUpToSolvable
           ← IsScalarTower.algebraMap_apply R K1 E,
           IsScalarTower.algebraMap_apply R S E]
       let : IsScalarTower R S FF := IsScalarTower.of_algebraMap_eq hRSFF
-      let algST : Algebra S T := (mapIntegralClosureOfTower B C E FF).toRingHom.toAlgebra
+      let algST : Algebra S T := (IsDiscreteValuationRing.mapIntegralClosureOfTower B C E FF).toRingHom.toAlgebra
       let : Algebra S T := algST
       let hSTFFTower : IsScalarTower S T FF := IsScalarTower.of_algebraMap_eq fun x => by
         change algebraMap E FF x.val = algebraMap E FF x.val
@@ -596,9 +596,9 @@ private theorem mixedFiniteNumeratorUpToSolvable
         apply IsFractionRing.injective T FF
         exact (hRTFF r).symm.trans ((hRSFF r).trans (hSTFF (algebraMap R S r)))
       let : IsDiscreteValuationRing.IsExtension S T :=
-        (integralClosure_factor_isExtension B C L M E FF).choose_spec.choose_spec.1
-      obtain ⟨_, _, _, hTcomplete, _⟩ := integralClosure_isCompleteDVR C M FF
-      let : IsAdicComplete (maximalIdeal T) T := hTcomplete
+        (IsDiscreteValuationRing.integralClosure_factor_isExtension B C L M E FF).choose_spec.choose_spec.1
+      obtain ⟨_, _, _, hTcomplete, _⟩ := IsDiscreteValuationRing.integralClosure_isCompleteDVR C M FF
+      let : IsAdicComplete (IsLocalRing.maximalIdeal T) T := hTcomplete
       let : IsLocalHom (algebraMap B S) := inferInstance
       let : IsLocalHom (algebraMap A S) := by
         rw [IsScalarTower.algebraMap_eq A B S]
@@ -614,7 +614,7 @@ private theorem mixedFiniteNumeratorUpToSolvable
       let : CharP (ResidueField S) p := charP_of_injective_algebraMap
         (algebraMap (ResidueField R) (ResidueField S)).injective p
       have hweakAS : IsDiscreteValuationRing.IsWeaklyUnramified A S :=
-        isWeaklyUnramified_trans A R S hweakAR hweakRS
+        IsDiscreteValuationRing.isWeaklyUnramified_trans A R S hweakAR hweakRS
       have hweakBS : IsDiscreteValuationRing.IsWeaklyUnramified B S :=
         (Stacks.DiscreteValuationRing.Ramification.isWeaklyUnramified_of_isWeaklyUnramified A B S
           hweakAS).2
@@ -634,8 +634,8 @@ private theorem mixedFiniteNumeratorUpToSolvable
           inferInstance, Module.Finite.self K1, ?_⟩
         let hweakRT := isWeaklyUnramified_of_finrank_eq_one
           R S T K1 E FF hweakRS hdegreeOne
-        exact ⟨canonicalBaseChange R T K1 FF K1,
-          isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField
+        exact ⟨IsDiscreteValuationRing.canonicalBaseChange R T K1 FF K1,
+          IsDiscreteValuationRing.isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField
             R T K1 FF K1 _ hweakRT⟩
       · let : IsGalois E FF := hgalEF
         let fS := (algebraMap B S).comp f
@@ -664,7 +664,7 @@ private theorem mixedFiniteNumeratorUpToSolvable
         let zF : FF := q (1 ⊗ₜ[L] z)
         have hzFdef : zF = algebraMap M FF z := by simp [zF, q]
         have hzF : Algebra.adjoin E {zF} = ⊤ :=
-          adjoin_eq_top_of_surjective_tensorProduct_factor L E M FF z hz q hqsurj
+          IsDiscreteValuationRing.adjoin_eq_top_of_surjective_tensorProduct_factor L E M FF z hz q hqsurj
         have hcoeff :
             ((algebraMap E FF).comp (algebraMap S E)).comp (algebraMap B S) =
               ((algebraMap M FF).comp (algebraMap L M)).comp (algebraMap B L) := by
@@ -709,7 +709,7 @@ private theorem mixedFiniteNumeratorUpToSolvable
             exact hBmap b0)
           (algebraMap A B piA) mp np H xi hxi
         have hpiR : Irreducible (algebraMap A R piA) :=
-          irreducible_algebraMap_of_isWeaklyUnramified hweakAR hpiA
+          IsDiscreteValuationRing.irreducible_algebraMap_of_isWeaklyUnramified hweakAR hpiA
         have hpiSquare : algebraMap B S (algebraMap A B piA) =
             algebraMap R S (algebraMap A R piA) := by
           rw [← IsScalarTower.algebraMap_apply A B S,
@@ -745,7 +745,7 @@ private theorem mixedFiniteNumeratorUpToSolvable
               _ ≤ t := hle
           exact inner nF hnFt R S T K1 E FF hweakRS heppRS fS PS hPS hfiniteSF
             (algebraMap B S (algebraMap A B piA)) ep hep hneF
-            (irreducible_algebraMap_of_isWeaklyUnramified hweakBS hpimap) hwS rfl hleF
+            (IsDiscreteValuationRing.irreducible_algebraMap_of_isWeaklyUnramified hweakBS hpimap) hwS rfl hleF
 
 /-- Outer induction on the rational extension level, with the least-numerator recursion above
 discharging factors that decrease the numerator without yet crossing the level bound. -/
@@ -781,13 +781,13 @@ theorem exists_finite_extension_isWeakSolution_of_mixedFiniteLevel
     [IsScalarTower A B C] [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower B C M] [IsScalarTower B L M]
     [IsScalarTower A C M] [IsScalarTower A K M] [IsScalarTower K L M]
-    [IsExtension A B] [IsExtension B C] [IsExtension A C]
+    [IsDiscreteValuationRing.IsExtension A B] [IsDiscreteValuationRing.IsExtension B C] [IsDiscreteValuationRing.IsExtension A C]
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [CharZero K] [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     [PerfectField (ResidueField A)]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal B) B]
-    (hweak : IsWeaklyUnramified A B)
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
+    (hweak : IsDiscreteValuationRing.IsWeaklyUnramified A B)
     (hepp : EppCondition A B p)
     [Module.Finite L M]
     (f : CyclotomicRing p ℤ ℚ →+* B) (P : Polynomial B)
@@ -795,13 +795,13 @@ theorem exists_finite_extension_isWeakSolution_of_mixedFiniteLevel
     (hfinite : Stacks.DegreePExtensionLevel.IsDegreePExtensionOfFiniteLevel B L M p f P) :
     ∃ (K2 : Type u) (_ : Field K2) (_ : Algebra K K2) (_ : Algebra A K2)
       (_ : IsScalarTower A K K2) (_ : Module.Finite K K2),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K2,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K2,
         D.IsWeakSolution := by
   let : CharZero L := charZero_of_injective_algebraMap (algebraMap K L).injective
   let : CharZero B := (algebraMap B L).charZero
   let : CharP (ResidueField B) p := charP_residueField_of_isExtension A B p
-  obtain ⟨pi, e, hpi, he, hw⟩ := exists_irreducible_associated_pow_wElt B p f
-  obtain ⟨hne, hl, hlp⟩ := exists_extensionLevel_mem_Ico B L M p f P pi e hfinite hpi he hw
+  obtain ⟨pi, e, hpi, he, hw⟩ := IsDiscreteValuationRing.exists_irreducible_associated_pow_wElt B p f
+  obtain ⟨hne, hl, hlp⟩ := IsDiscreteValuationRing.exists_extensionLevel_mem_Ico B L M p f P pi e hfinite hpi he hw
   exact mixedFiniteLevelUpToSolvable_of_lt_prime p _ hl hlp
     A B C K L M hweak hepp f P hP hfinite pi e he hne hpi hw le_rfl
 

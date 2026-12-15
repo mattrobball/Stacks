@@ -122,8 +122,8 @@ def rightDerivedSectionsToSheafIso (n : ℕ) :
   have : PreservesFiniteLimits ((sheafSections J AddCommGrpCat.{v}).obj (op U)) :=
     preservesFiniteLimits_of_natIso (sheafSectionsNatIsoEvaluation J AddCommGrpCat.{v}).symm
   have hac : ∀ I : SheafOfModules.{v} R, Injective I →
-      ((sheafSections J AddCommGrpCat.{v}).obj (op U)).rightAcyclic
-        ((SheafOfModules.toSheaf.{v} R).obj I) := fun I hI =>
+      (CategoryTheory.Functor.rightAcyclic ((sheafSections J AddCommGrpCat.{v}).obj (op U))
+        ((SheafOfModules.toSheaf.{v} R).obj I)) := fun I hI =>
     have := hI
     (Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived _ _).2 (fun p hp => by
       obtain ⟨q, rfl⟩ : ∃ q : ℕ, p = q + 1 := ⟨p - 1, by omega⟩

@@ -101,9 +101,9 @@ theorem strictTransformSheaf_isQuasicoherent
     (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
     (strictTransformSheaf f ℐ ℱ).IsQuasicoherent :=
   @Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel _
-    (Scheme.Modules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
+    (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
       ((Scheme.Modules.pullback (blowUpPullbackToSource f ℐ)).obj ℱ)).toSheafOfModules _
-    (Scheme.Modules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
+    (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
       ((Scheme.Modules.pullback (blowUpPullbackToSource f ℐ)).obj ℱ)).ι
     (AlgebraicGeometry.supportedSectionsSubmodule_isQuasicoherent
       (exceptionalPullbackSet f ℐ) (isClosed_exceptionalPullbackSet f ℐ)
@@ -146,7 +146,7 @@ theorem strictTransformModule_isQuasicoherent
 /-- The closed subscheme cut out by the unit ideal sheaf — the empty subscheme — is of finite
 presentation. -/
 theorem finitePresentation_subschemeι_top :
-    FinitePresentation (⊤ : S.IdealSheafData).subschemeι := by
+    AlgebraicGeometry.FinitePresentation (⊤ : S.IdealSheafData).subschemeι := by
   refine (Stacks.Flatness.finitePresentation_subschemeι_iff _).mpr fun U ↦ ?_
   have h : (⊤ : S.IdealSheafData).ideal U = ⊤ := by simp
   exact h ▸ ⟨{1}, by simp⟩

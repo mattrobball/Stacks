@@ -82,11 +82,12 @@ asserted over `R`, which for a map of `R_f`-modules is the same as over `R_f`.
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat
 open Stacks.UniversalInjectivity.LocalizationCriteria
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -94,7 +95,7 @@ universe u v w
 prime `r` of `R` is prime. -/
 public theorem Ideal.isPrime_map_of_geometricallyIntegral (R S : Type u) [CommRing R]
     [CommRing S] [Algebra R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime] :
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime] :
     (Ideal.map (algebraMap R S) r).IsPrime := by
   let : Algebra r.ResidueField (S ⊗[R] r.ResidueField) := Algebra.TensorProduct.rightAlgebra
   have hgi := Algebra.isGeometricallyIntegral_tensorProduct_residueField R S r
@@ -405,9 +406,9 @@ private lemma localizedMapR_localization_universallyInjective
     [AddCommGroup M'] [Module S M'] [Module R M'] [IsScalarTower R S M']
     (α : M →ₗ[S] M') (T : Submonoid S) (Q' : Ideal (Localization T)) [Q'.IsPrime]
     [(Q'.comap (algebraMap S (Localization T))).IsPrime]
-    (hq : UniversallyInjective.{max u w} (A := R)
+    (hq : UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{max u w} (A := R)
       (localizedMapR α (Q'.comap (algebraMap S (Localization T))))) :
-    UniversallyInjective.{max u w} (A := R) (localizedMapR (LocalizedModule.map T α) Q') := by
+    UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{max u w} (A := R) (localizedMapR (LocalizedModule.map T α) Q') := by
   intro Q _ _
   have i₁ : IsLocalizedModule (Q'.comap (algebraMap S (Localization T))).primeCompl
       (((LocalizedModule.mkLinearMap Q'.primeCompl (LocalizedModule T M)).restrictScalars S) ∘ₗ
@@ -439,11 +440,11 @@ public theorem Module.universallyInjective_localizedModule_away_of_forall_primes
     [AddCommGroup M'] [Module S M'] [Module R M'] [IsScalarTower R S M']
     (α : M →ₗ[S] M') (f : R)
     (h : ∀ (q : Ideal S) [q.IsPrime], f ∉ q.comap (algebraMap R S) →
-      UniversallyInjective.{max u w} (A := R) (localizedMapR α q)) :
-    UniversallyInjective.{max u w} (A := R)
+      UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{max u w} (A := R) (localizedMapR α q)) :
+    UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{max u w} (A := R)
       ((LocalizedModule.map (Submonoid.powers (algebraMap R S f)) α).restrictScalars R) := by
   have key : ∀ (Q' : Ideal (Localization (Submonoid.powers (algebraMap R S f)))) [Q'.IsPrime],
-      UniversallyInjective.{max u w} (A := R)
+      UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{max u w} (A := R)
         (localizedMapR (LocalizedModule.map (Submonoid.powers (algebraMap R S f)) α) Q') := by
     intro Q' _
     have hp : (Q'.comap (algebraMap S
@@ -468,16 +469,16 @@ public theorem PrimeSpectrum.exists_notMem_forall_exists_mem_comap_of_isOpen
     ∃ f ∈ r.primeCompl, ∀ r' : Ideal R, r'.IsPrime → f ∉ r' →
       ∃ q' ∈ U, q'.asIdeal.comap (algebraMap R S) = r' := by
   have := Algebra.HasGoingDown.of_flat (R := R) (S := S)
-  have hV : IsOpen (comap (algebraMap R S) '' U) :=
-    isOpenMap_comap_of_hasGoingDown_of_finitePresentation U hU
-  have hp : (⟨r, ‹r.IsPrime›⟩ : PrimeSpectrum R) ∈ comap (algebraMap R S) '' U :=
-    ⟨q, hqU, PrimeSpectrum.ext (by rw [comap_asIdeal, hq])⟩
+  have hV : IsOpen (_root_.PrimeSpectrum.comap (algebraMap R S) '' U) :=
+    _root_.PrimeSpectrum.isOpenMap_comap_of_hasGoingDown_of_finitePresentation U hU
+  have hp : (⟨r, ‹r.IsPrime›⟩ : PrimeSpectrum R) ∈ _root_.PrimeSpectrum.comap (algebraMap R S) '' U :=
+    ⟨q, hqU, PrimeSpectrum.ext (by rw [_root_.PrimeSpectrum.comap_asIdeal, hq])⟩
   obtain ⟨v, ⟨f, hf⟩, hpv, hvV⟩ :=
-    isTopologicalBasis_basic_opens.exists_subset_of_mem_open hp hV
+    _root_.PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hp hV
   subst hf
-  refine ⟨f, (mem_basicOpen f _).1 hpv, fun r' hr' hfr' => ?_⟩
-  obtain ⟨q', hq'U, hq'⟩ := hvV ((mem_basicOpen f (⟨r', hr'⟩ : PrimeSpectrum R)).2 hfr')
-  exact ⟨q', hq'U, by rw [← comap_asIdeal, hq']⟩
+  refine ⟨f, (_root_.PrimeSpectrum.mem_basicOpen f _).1 hpv, fun r' hr' hfr' => ?_⟩
+  obtain ⟨q', hq'U, hq'⟩ := hvV ((_root_.PrimeSpectrum.mem_basicOpen f (⟨r', hr'⟩ : PrimeSpectrum R)).2 hfr')
+  exact ⟨q', hq'U, by rw [← _root_.PrimeSpectrum.comap_asIdeal, hq']⟩
 
 
 /-- A commutative square whose two vertical maps and whose bottom map are bijective has a
@@ -657,7 +658,7 @@ map of `R`-modules. -/
 public theorem Module.universallyInjective_localizedMap_of_flat_localizedModule
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (q : Ideal S) [q.IsPrime]
     (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.Finite S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
@@ -758,7 +759,7 @@ that `alpha_f : S_f^{⊕ n} → N_f` is universally injective as a map of `R`-mo
 public theorem Module.exists_universallyInjective_localizedModule_away_of_flat_localizedModule
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (r : Ideal R) [r.IsPrime] (q : Ideal S) [q.IsPrime] (hq : q.under R = r)
     (N : Type u) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.FinitePresentation S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
@@ -813,7 +814,7 @@ public theorem Module.exists_universallyInjective_localizedModule_away_of_flat_l
     ⟨hpU1, hpbij⟩ (hcomap _)
   refine ⟨f, hfr, ?_⟩
   have key : ∀ (r' : Ideal R) [r'.IsPrime], f ∉ r'.comap (algebraMap R R) →
-      UniversallyInjective.{u} (A := R) (localizedMapR (alpha.restrictScalars R) r') := by
+      UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{u} (A := R) (localizedMapR (alpha.restrictScalars R) r') := by
     intro r' hr' hfr'
     obtain ⟨q'', ⟨hq''1, hq''2⟩, hq''⟩ := hf r' hr' (by simpa using hfr')
     have hur : q''.asIdeal.under R = r' := hq''
@@ -870,7 +871,7 @@ localization of `Coker(alpha)` at `q` is flat over `R`. -/
 public theorem Module.flat_localizedModule_coker_of_flat_localizedModule
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (q : Ideal S) [q.IsPrime]
     (N : Type u) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.Finite S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
@@ -897,7 +898,7 @@ public theorem Module.flat_localizedModule_coker_of_flat_localizedModule
 public theorem Module.exists_flat_localizedModule_away_coker_of_flat_localizedModule
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (q : Ideal S) [q.IsPrime]
     (N : Type u) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.FinitePresentation S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
@@ -932,7 +933,7 @@ then there are an `f ∈ R`, `f ∉ r`, such that `alpha_f` is universally injec
 public theorem Module.exists_universallyInjective_and_flat_coker_of_flat_localizedModule
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
     (q : Ideal S) [q.IsPrime]
     (N : Type u) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.FinitePresentation S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
@@ -956,11 +957,11 @@ where `R'` is the localization of `R` at `P` and `S'` is the localization of `S`
 `P`. -/
 public theorem AlgebraicGeometry.geometricallyIntegral_spec_of_isLocalization (R S : Type u)
     [CommRing R] [CommRing S] [Algebra R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (P : Submonoid R)
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (P : Submonoid R)
     (R' S' : Type u) [CommRing R'] [CommRing S'] [Algebra R R'] [Algebra S S']
     [IsLocalization P R'] [IsLocalization (Algebra.algebraMapSubmonoid S P) S'] [Algebra R' S']
     [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S'] :
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap R' S'))) := by
+    AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R' S'))) := by
   have hcomm : (algebraMap R' S').comp (algebraMap R R') =
       (algebraMap S S').comp (algebraMap R S) := by
     ext x
@@ -974,7 +975,7 @@ prime `𝔯` of `R`, an element of `S` outside the generic point `𝔭 = 𝔯S` 
 becomes a nonzerodivisor in the localization of `S` at `𝔯`. -/
 public theorem Algebra.mem_nonZeroDivisors_localization_of_notMem_map (R S : Type u)
     [CommRing R] [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
     (s : S) (hs : s ∉ Ideal.map (algebraMap R S) r) :
     algebraMap S (Localization (Algebra.algebraMapSubmonoid S r.primeCompl)) s ∈
       nonZeroDivisors (Localization (Algebra.algebraMapSubmonoid S r.primeCompl)) := by
@@ -982,7 +983,7 @@ public theorem Algebra.mem_nonZeroDivisors_localization_of_notMem_map (R S : Typ
     Ideal.isPrime_map_of_geometricallyIntegral R S r
   have := isLocalizedModule_id r.primeCompl
     (Localization (Algebra.algebraMapSubmonoid S r.primeCompl)) (Localization.AtPrime r)
-  have : GeometricallyIntegral (Spec.map (ofHom (algebraMap (Localization.AtPrime r)
+  have : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap (Localization.AtPrime r)
       (Localization (Algebra.algebraMapSubmonoid S r.primeCompl))))) :=
     AlgebraicGeometry.geometricallyIntegral_spec_of_isLocalization R S r.primeCompl _ _
   have : Algebra.FinitePresentation (Localization.AtPrime r)
@@ -1099,7 +1100,7 @@ private lemma injective_localizedMap_algebraMapSubmonoid {R S : Type*} [CommRing
 is injective on the localization at `𝔯` of an `S`-module which is flat over `S`. -/
 private lemma isSMulRegular_localizedModule_of_notMem_map (R S : Type u) [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
     (X : Type w) [AddCommGroup X] [Module S X] [Module.Flat S X] (s : S)
     (hs : s ∉ Ideal.map (algebraMap R S) r) :
     IsSMulRegular (LocalizedModule (Algebra.algebraMapSubmonoid S r.primeCompl) X) s := by
@@ -1117,7 +1118,7 @@ private lemma isSMulRegular_localizedModule_of_notMem_map (R S : Type u) [CommRi
 injective then so is its localization at `𝔯`. -/
 private lemma injective_localizedMap_algebraMapSubmonoid_of_injective_map (R S : Type u)
     [CommRing R] [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
     {M : Type v} [AddCommGroup M] [Module S M] [Module.Flat S M] {M' : Type w} [AddCommGroup M']
     [Module S M'] (α : M →ₗ[S] M')
     (h : letI := Ideal.isPrime_map_of_geometricallyIntegral R S r
@@ -1142,12 +1143,12 @@ public theorem Module.universallyInjective_localizedMap_and_flat_coker_of_exists
     (q : Ideal S) [q.IsPrime]
     (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N] (n : ℕ)
     (alpha : (Fin n → S) →ₗ[S] N)
-    (h : (∃ f ∈ r.primeCompl, UniversallyInjective.{max u w} (A := R)
+    (h : (∃ f ∈ r.primeCompl, UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{max u w} (A := R)
             ((LocalizedModule.map (Submonoid.powers f)
               (alpha.restrictScalars R)).restrictScalars R)) ∧
       ∃ g ∈ q.primeCompl,
         Module.Flat R (LocalizedModule.Away g (N ⧸ LinearMap.range alpha))) :
-    UniversallyInjective.{max u w} (A := R)
+    UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{max u w} (A := R)
         ((LocalizedModule.map r.primeCompl (alpha.restrictScalars R)).restrictScalars R) ∧
       Module.Flat R (LocalizedModule q.primeCompl (N ⧸ LinearMap.range alpha)) := by
   obtain ⟨⟨f, hf, hui⟩, g, hg, hflat⟩ := h
@@ -1170,7 +1171,7 @@ public theorem Module.injective_localizedMap_of_universallyInjective_localizedMa
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] (r : Ideal R) [r.IsPrime]
     (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N] (n : ℕ)
     (alpha : (Fin n → S) →ₗ[S] N)
-    (h : UniversallyInjective.{max u w} (A := R)
+    (h : UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{max u w} (A := R)
       ((LocalizedModule.map r.primeCompl (alpha.restrictScalars R)).restrictScalars R)) :
     Function.Injective (LocalizedModule.map r.primeCompl (alpha.restrictScalars R)) :=
   Module.injective_of_rTensor_injective
@@ -1181,7 +1182,7 @@ isomorphism at the generic point `p = rS` of the fibre over `r`. -/
 @[stacks 05IA "the implication (4) ⟹ (5), the isomorphism `α_𝔭`"]
 public theorem Module.bijective_localizedMap_map_of_injective_localizedMap (R S : Type u)
     [CommRing R] [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
     (N : Type w) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.Finite S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
     (halpha : letI := Ideal.isPrime_map_of_geometricallyIntegral R S r
@@ -1201,7 +1202,7 @@ public theorem Module.bijective_localizedMap_map_of_injective_localizedMap (R S 
 @[stacks 05IA "the implication (5) ⟹ (6), the injectivity of `α_𝔮`"]
 public theorem Module.injective_localizedMap_atPrime_of_bijective_localizedMap_map (R S : Type u)
     [CommRing R] [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
     (q : Ideal S) [q.IsPrime] (hq : q.under R = r)
     (N : Type w) [AddCommGroup N] [Module S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
     (hbij : letI := Ideal.isPrime_map_of_geometricallyIntegral R S r
@@ -1249,7 +1250,7 @@ over `κ(p)`. Then the following six conditions are equivalent:
 @[stacks 05IA "the equivalence of the six conditions"]
 public theorem Module.flat_localizedModule_freeMap_tfae (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
+    [AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))] (r : Ideal R) [r.IsPrime]
     (q : Ideal S) [q.IsPrime] (hq : q.under R = r)
     (N : Type u) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
     [Module.FinitePresentation S N] (n : ℕ) (alpha : (Fin n → S) →ₗ[S] N)
@@ -1258,12 +1259,12 @@ public theorem Module.flat_localizedModule_freeMap_tfae (R S : Type u) [CommRing
     letI := Ideal.isPrime_map_of_geometricallyIntegral R S r
     List.TFAE [
       Module.Flat R (LocalizedModule q.primeCompl N),
-      (∃ f ∈ r.primeCompl, UniversallyInjective.{u} (A := R)
+      (∃ f ∈ r.primeCompl, UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{u} (A := R)
             ((LocalizedModule.map (Submonoid.powers f)
               (alpha.restrictScalars R)).restrictScalars R)) ∧
         ∃ g ∈ q.primeCompl,
           Module.Flat R (LocalizedModule.Away g (N ⧸ LinearMap.range alpha)),
-      UniversallyInjective.{u} (A := R)
+      UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{u} (A := R)
           ((LocalizedModule.map r.primeCompl (alpha.restrictScalars R)).restrictScalars R) ∧
         Module.Flat R (LocalizedModule q.primeCompl (N ⧸ LinearMap.range alpha)),
       Function.Injective (LocalizedModule.map r.primeCompl (alpha.restrictScalars R)) ∧
@@ -1293,3 +1294,4 @@ public theorem Module.flat_localizedModule_freeMap_tfae (R S : Type u) [CommRing
   tfae_finish
 
 end
+end Stacks

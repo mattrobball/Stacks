@@ -51,13 +51,15 @@ existence of resolutions.
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -139,3 +141,4 @@ of taking sections to the derived category. -/
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

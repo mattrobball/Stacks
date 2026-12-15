@@ -53,26 +53,29 @@ read off as `P.condition`, so that terms built from another proof of it agree wi
 on the nose.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits Opposite
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite
 
 universe t v v' u u'
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-variable {C : Type u} [Category.{v} C] (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})
+variable {C : Type u} [CategoryTheory.Category.{v} C] (F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete Cᵒᵖ) CategoryTheory.Cat.{v', u'})
 
 /-- The `2`-cell of inverse images attached to a commutative square `i ≫ f = f' ≫ g`: the
 comparison of the two composite inverse images, read as a `2`-square. -/
 abbrev commSqTwoSquare {X₁ X₂ Y₁ Y₂ : C} {i : X₂ ⟶ X₁} {f' : X₂ ⟶ Y₂} {f : X₁ ⟶ Y₁}
     {g : Y₂ ⟶ Y₁} (w : i ≫ f = f' ≫ g) :
-    TwoSquare (F.map g.op.toLoc).toFunctor (F.map f.op.toLoc).toFunctor
+    CategoryTheory.TwoSquare (F.map g.op.toLoc).toFunctor (F.map f.op.toLoc).toFunctor
       (F.map f'.op.toLoc).toFunctor (F.map i.op.toLoc).toFunctor :=
-  TwoSquare.mk _ _ _ _
-    (Cat.Hom.toNatIso (F.isoMapOfCommSq (CommSq.mk w).op.toLoc)).hom
+  CategoryTheory.TwoSquare.mk _ _ _ _
+    (CategoryTheory.Cat.Hom.toNatIso (F.isoMapOfCommSq (CategoryTheory.CommSq.mk w).op.toLoc)).hom
 
 /-- Evaluation at one member of a family: the functor sending a descent datum to its object
 over that member and a morphism of descent data to its component there. -/
@@ -96,15 +99,15 @@ theorem reconstructionFirst_comp_id (D : F.DescentData (fun _ : Unit ↦ f₀)) 
     reconstructionFirst F f₀ sq adj adjK D =
       adjK.homEquiv _ _
         ((F.mapComp' f₀.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
-            rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁])).hom.toNatTrans.app
+            rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁])).hom.toNatTrans.app
               (R₀.obj (D.obj ())) ≫
           (F.map sq.p₁.op.toLoc).toFunctor.map (adj.counit.app (D.obj ())) ≫
             𝟙 ((F.map sq.p₁.op.toLoc).toFunctor.obj (D.obj ()))) :=
   congrArg (adjK.homEquiv _ _)
     (congrArg (fun z => (F.mapComp' f₀.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
-          rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁])).hom.toNatTrans.app
+          rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁])).hom.toNatTrans.app
             (R₀.obj (D.obj ())) ≫ z)
-      (Category.comp_id
+      (comp_id
         ((F.map sq.p₁.op.toLoc).toFunctor.map (adj.counit.app (D.obj ())))).symm)
 
 end
@@ -128,7 +131,7 @@ variable {X Y V : C} (f : X ⟶ Y) (g : V ⟶ Y)
 the singleton family `{P.p₂}` of the base-changed morphism. -/
 abbrev singletonPullFunctor :
     F.DescentData (fun _ : Unit ↦ f) ⥤ F.DescentData (fun _ : Unit ↦ P.p₂) :=
-  DescentData.pullFunctor F (f := fun _ : Unit ↦ f) (f' := fun _ : Unit ↦ P.p₂)
+  CategoryTheory.Pseudofunctor.DescentData.pullFunctor F (f := fun _ : Unit ↦ f) (f' := fun _ : Unit ↦ P.p₂)
     (p := g) (α := fun _ ↦ ()) (p' := fun _ ↦ P.p₁) (fun _ ↦ hw)
 
 /-- Base change along `g` carries the canonical descent datum of an object to the canonical
@@ -136,7 +139,7 @@ descent datum of its inverse image. -/
 abbrev singletonPullFunctorIso :
     F.toDescentData (fun _ : Unit ↦ f) ⋙ singletonPullFunctor F f g P hw ≅
       (F.map g.op.toLoc).toFunctor ⋙ F.toDescentData (fun _ : Unit ↦ P.p₂) :=
-  DescentData.toDescentDataCompPullFunctorIso F (f := fun _ : Unit ↦ f)
+  CategoryTheory.Pseudofunctor.DescentData.toDescentDataCompPullFunctorIso F (f := fun _ : Unit ↦ f)
     (f' := fun _ : Unit ↦ P.p₂) (p := g) (α := fun _ ↦ ()) (p' := fun _ ↦ P.p₁)
     (fun _ ↦ hw)
 
@@ -149,32 +152,32 @@ private theorem baseChange_transpose_compatible (r : XX.pullback ⟶ X)
     (z' : (F.map r'.op.toLoc).toFunctor.obj ((F.map P.p₁.op.toLoc).toFunctor.obj M) ⟶ N')
     (n : (F.map j.op.toLoc).toFunctor.obj N ⟶ N')
     (hz : (F.map j.op.toLoc).toFunctor.map z ≫ n =
-      (Cat.Hom.toNatIso (F.isoMapOfCommSq (CommSq.mk hs).op.toLoc)).hom.app M ≫ z') :
+      (CategoryTheory.Cat.Hom.toNatIso (F.isoMapOfCommSq (CategoryTheory.CommSq.mk hs).op.toLoc)).hom.app M ≫ z') :
     (F.map g.op.toLoc).toFunctor.map (af₁.homEquiv _ _
-        ((Cat.Hom.toNatIso (F.mapComp' f.op.toLoc r.op.toLoc XX.p.op.toLoc (by
-          rw [← Quiver.Hom.comp_toLoc, ← op_comp, hr]))).hom.app (R.obj M) ≫
+        ((CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc r.op.toLoc XX.p.op.toLoc (by
+          rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, hr]))).hom.app (R.obj M) ≫
           (F.map r.op.toLoc).toFunctor.map (af.counit.app M) ≫ z)) ≫
-        (mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app N ≫ Tq.map n =
-      (mateEquiv af aq (commSqTwoSquare F hw)).app M ≫
+        (CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app N ≫ Tq.map n =
+      (CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw)).app M ≫
         aq₁.homEquiv _ _
-          ((Cat.Hom.toNatIso (F.mapComp' P.p₂.op.toLoc r'.op.toLoc QQ.p.op.toLoc (by
-            rw [← Quiver.Hom.comp_toLoc, ← op_comp, hr']))).hom.app
+          ((CategoryTheory.Cat.Hom.toNatIso (F.mapComp' P.p₂.op.toLoc r'.op.toLoc QQ.p.op.toLoc (by
+            rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, hr']))).hom.app
               (Rq.obj ((F.map P.p₁.op.toLoc).toFunctor.obj M)) ≫
             (F.map r'.op.toLoc).toFunctor.map (aq.counit.app _) ≫ z') :=
   transpose_baseChange_compatible af af₁ aq aq₁
     (F.map g.op.toLoc).toFunctor (F.map P.p₁.op.toLoc).toFunctor (F.map j.op.toLoc).toFunctor
     (F.map r.op.toLoc).toFunctor (F.map r'.op.toLoc).toFunctor
-    (Cat.Hom.toNatIso (F.mapComp' f.op.toLoc r.op.toLoc XX.p.op.toLoc (by
-      rw [← Quiver.Hom.comp_toLoc, ← op_comp, hr])))
-    (Cat.Hom.toNatIso (F.mapComp' P.p₂.op.toLoc r'.op.toLoc QQ.p.op.toLoc (by
-      rw [← Quiver.Hom.comp_toLoc, ← op_comp, hr'])))
-    (Cat.Hom.toNatIso (F.isoMapOfCommSq (CommSq.mk hs).op.toLoc))
-    (Cat.Hom.toNatIso (F.isoMapOfCommSq (CommSq.mk hw).op.toLoc))
-    (Cat.Hom.toNatIso (F.isoMapOfCommSq (CommSq.mk hj).op.toLoc))
-    (mateEquiv af aq (commSqTwoSquare F hw))
-    (mateEquiv af₁ aq₁ (commSqTwoSquare F hj))
-    (mateEquiv_counit af aq (commSqTwoSquare F hw))
-    (mateEquiv_counit af₁ aq₁ (commSqTwoSquare F hj))
+    (CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc r.op.toLoc XX.p.op.toLoc (by
+      rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, hr])))
+    (CategoryTheory.Cat.Hom.toNatIso (F.mapComp' P.p₂.op.toLoc r'.op.toLoc QQ.p.op.toLoc (by
+      rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, hr'])))
+    (CategoryTheory.Cat.Hom.toNatIso (F.isoMapOfCommSq (CategoryTheory.CommSq.mk hs).op.toLoc))
+    (CategoryTheory.Cat.Hom.toNatIso (F.isoMapOfCommSq (CategoryTheory.CommSq.mk hw).op.toLoc))
+    (CategoryTheory.Cat.Hom.toNatIso (F.isoMapOfCommSq (CategoryTheory.CommSq.mk hj).op.toLoc))
+    (CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw))
+    (CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F hj))
+    (CategoryTheory.mateEquiv_counit af aq (commSqTwoSquare F hw))
+    (CategoryTheory.mateEquiv_counit af₁ aq₁ (commSqTwoSquare F hj))
     (fun W ↦ square_comp_coherence F f g P.p₁ P.p₂ r XX.p j r' QQ.p hw hr hr' hs hj W)
     M _ _ z z' _ hz
 
@@ -183,11 +186,11 @@ along `g`, followed by the comparison of the two targets, is the comparison of t
 followed by the first reconstruction morphism of the base-changed descent datum. -/
 theorem reconstructionFirst_baseChange (D : F.DescentData (fun _ : Unit ↦ f)) :
     (F.map g.op.toLoc).toFunctor.map (reconstructionFirst F f XX af af₁ D) ≫
-        (mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app
+        (CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app
             ((F.map XX.p₁.op.toLoc).toFunctor.obj (D.obj ())) ≫
-          Tq.map ((Cat.Hom.toNatIso (F.isoMapOfCommSq
-            (CommSq.mk hs₁).op.toLoc)).hom.app (D.obj ())) =
-      (mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()) ≫
+          Tq.map ((CategoryTheory.Cat.Hom.toNatIso (F.isoMapOfCommSq
+            (CategoryTheory.CommSq.mk hs₁).op.toLoc)).hom.app (D.obj ())) =
+      (CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()) ≫
         reconstructionFirst F P.p₂ QQ aq aq₁
           ((singletonPullFunctor F f g P hw).obj D) := by
   rw [reconstructionFirst_comp_id F f XX af af₁ D,
@@ -201,11 +204,11 @@ image along `g`, followed by the comparison of the two targets, is the compariso
 sources followed by the second reconstruction morphism of the base-changed descent datum. -/
 theorem reconstructionSecond_baseChange (D : F.DescentData (fun _ : Unit ↦ f)) :
     (F.map g.op.toLoc).toFunctor.map (reconstructionSecond F f XX af af₁ D) ≫
-        (mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app
+        (CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app
             ((F.map XX.p₁.op.toLoc).toFunctor.obj (D.obj ())) ≫
-          Tq.map ((Cat.Hom.toNatIso (F.isoMapOfCommSq
-            (CommSq.mk hs₁).op.toLoc)).hom.app (D.obj ())) =
-      (mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()) ≫
+          Tq.map ((CategoryTheory.Cat.Hom.toNatIso (F.isoMapOfCommSq
+            (CategoryTheory.CommSq.mk hs₁).op.toLoc)).hom.app (D.obj ())) =
+      (CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()) ≫
         reconstructionSecond F P.p₂ QQ aq aq₁
           ((singletonPullFunctor F f g P hw).obj D) :=
   baseChange_transpose_compatible F f g P XX QQ hw j hj af af₁ aq aq₁ XX.p₂ QQ.p₂ XX.hp₂
@@ -227,8 +230,8 @@ the inverse image along `g` preserves finite limits it carries the equalizer rec
 object from a descent datum to the equalizer reconstructing an object from the base-changed
 datum, by the two compatibilities of the reconstruction morphisms. -/
 noncomputable def reconstructionBaseChangeIso
-    (hβ : ∀ M, IsIso ((mateEquiv af aq (commSqTwoSquare F hw)).app M))
-    (hγ : ∀ N, IsIso ((mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app N))
+    (hβ : ∀ M, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw)).app M))
+    (hγ : ∀ N, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app N))
     (D : F.DescentData (fun _ : Unit ↦ f)) :
     (F.map g.op.toLoc).toFunctor.obj
         (equalizer (reconstructionFirst F f XX af af₁ D)
@@ -236,15 +239,15 @@ noncomputable def reconstructionBaseChangeIso
       equalizer (reconstructionFirst F P.p₂ QQ aq aq₁ ((singletonPullFunctor F f g P hw).obj D))
         (reconstructionSecond F P.p₂ QQ aq aq₁ ((singletonPullFunctor F f g P hw).obj D)) :=
   equalizerIsoOfCompatibleSquare (F.map g.op.toLoc).toFunctor _ _ _ _
-    (@asIso _ _ _ _
-      ((mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()))
+    (@CategoryTheory.asIso _ _ _ _
+      ((CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()))
       (hβ (D.obj ())))
-    (@asIso _ _ _ _
-        ((mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app
+    (@CategoryTheory.asIso _ _ _ _
+        ((CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app
           ((F.map XX.p₁.op.toLoc).toFunctor.obj (D.obj ())))
         (hγ ((F.map XX.p₁.op.toLoc).toFunctor.obj (D.obj ()))) ≪≫
-      Tq.mapIso ((Cat.Hom.toNatIso
-        (F.isoMapOfCommSq (CommSq.mk hs₁).op.toLoc)).app (D.obj ())))
+      Tq.mapIso ((CategoryTheory.Cat.Hom.toNatIso
+        (F.isoMapOfCommSq (CategoryTheory.CommSq.mk hs₁).op.toLoc)).app (D.obj ())))
     (reconstructionFirst_baseChange F f g P XX QQ hw j hj hs₁ af af₁ aq aq₁ D)
     (reconstructionSecond_baseChange F f g P XX QQ hw j hj hs₁ hs₂ af af₁ aq aq₁ D)
 
@@ -252,8 +255,8 @@ include hw hs₂ in
 /-- The comparison of `CategoryTheory.Pseudofunctor.reconstructionBaseChangeIso` is compatible
 with the two inclusions of the equalizers. -/
 theorem reconstructionBaseChangeIso_hom_ι
-    (hβ : ∀ M, IsIso ((mateEquiv af aq (commSqTwoSquare F hw)).app M))
-    (hγ : ∀ N, IsIso ((mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app N))
+    (hβ : ∀ M, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw)).app M))
+    (hγ : ∀ N, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app N))
     (D : F.DescentData (fun _ : Unit ↦ f)) :
     (reconstructionBaseChangeIso F f g P XX QQ hw j hj hs₁ hs₂ af af₁ aq aq₁ hβ hγ D).hom ≫
         equalizer.ι
@@ -262,7 +265,7 @@ theorem reconstructionBaseChangeIso_hom_ι
       (F.map g.op.toLoc).toFunctor.map
           (equalizer.ι (reconstructionFirst F f XX af af₁ D)
             (reconstructionSecond F f XX af af₁ D)) ≫
-        (mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()) :=
+        (CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()) :=
   equalizerIsoOfCompatibleSquare_hom_ι (F.map g.op.toLoc).toFunctor _ _ _ _ _ _
     (reconstructionFirst_baseChange F f g P XX QQ hw j hj hs₁ af af₁ aq aq₁ D)
     (reconstructionSecond_baseChange F f g P XX QQ hw j hj hs₁ hs₂ af af₁ aq aq₁ D)
@@ -273,10 +276,10 @@ when descent along the base-changed morphism `P.p₂` is effective and the two b
 `2`-cells are invertible. -/
 theorem isIso_singletonPullFunctor_map_counit
     [(F.toDescentData (fun _ : Unit ↦ P.p₂)).IsEquivalence]
-    (hβ : ∀ M, IsIso ((mateEquiv af aq (commSqTwoSquare F hw)).app M))
-    (hγ : ∀ N, IsIso ((mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app N))
+    (hβ : ∀ M, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw)).app M))
+    (hγ : ∀ N, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F hj)).app N))
     (D : F.DescentData (fun _ : Unit ↦ f)) :
-    IsIso ((singletonPullFunctor F f g P hw).map
+    CategoryTheory.IsIso ((singletonPullFunctor F f g P hw).map
       ((singletonDescentAdjunction F f XX af af₁).counit.app D)) := by
   apply isIso_map_counit_of_isIso_mate (singletonDescentAdjunction F f XX af af₁)
     (singletonDescentAdjunction F P.p₂ QQ aq aq₁) (F.map g.op.toLoc).toFunctor
@@ -294,8 +297,8 @@ theorem isIso_singletonPullFunctor_map_counit
     refine (Equiv.eq_symm_apply _).mp (Eq.trans ?_
       ((singletonDescentAdjunction F P.p₂ QQ aq aq₁).homEquiv_counit _ _ _).symm)
     ext ⟨⟩
-    change (Cat.Hom.toNatIso (F.isoMapOfCommSq
-          (CommSq.mk hw).op.toLoc)).hom.app
+    change (CategoryTheory.Cat.Hom.toNatIso (F.isoMapOfCommSq
+          (CategoryTheory.CommSq.mk hw).op.toLoc)).hom.app
             ((singletonDescentRightAdjoint F f XX af af₁).obj D) ≫
         (F.map P.p₁.op.toLoc).toFunctor.map
           (((singletonDescentAdjunction F f XX af af₁).counit.app D).hom ()) =
@@ -309,15 +312,15 @@ theorem isIso_singletonPullFunctor_map_counit
       reconstructionBaseChangeIso_hom_ι F f g P XX QQ hw j hj hs₁ hs₂
         af af₁ aq aq₁ hβ hγ D]
     refine Eq.trans (congrArg (fun z =>
-        (Cat.Hom.toNatIso (F.isoMapOfCommSq (CommSq.mk hw).op.toLoc)).hom.app
+        (CategoryTheory.Cat.Hom.toNatIso (F.isoMapOfCommSq (CategoryTheory.CommSq.mk hw).op.toLoc)).hom.app
           ((singletonDescentRightAdjoint F f XX af af₁).obj D) ≫ z)
       (CategoryTheory.Functor.map_comp (F.map P.p₁.op.toLoc).toFunctor
         ((F.map f.op.toLoc).toFunctor.map (equalizer.ι (reconstructionFirst F f XX af af₁ D)
           (reconstructionSecond F f XX af af₁ D)))
         (af.counit.app (D.obj ())))) ?_
     refine Eq.trans
-      ((Cat.Hom.toNatIso
-        (F.isoMapOfCommSq (CommSq.mk hw).op.toLoc)).hom.naturality_assoc
+      ((CategoryTheory.Cat.Hom.toNatIso
+        (F.isoMapOfCommSq (CategoryTheory.CommSq.mk hw).op.toLoc)).hom.naturality_assoc
           (equalizer.ι (reconstructionFirst F f XX af af₁ D)
             (reconstructionSecond F f XX af af₁ D))
           ((F.map P.p₁.op.toLoc).toFunctor.map (af.counit.app (D.obj ())))).symm ?_
@@ -325,13 +328,13 @@ theorem isIso_singletonPullFunctor_map_counit
         (F.map P.p₂.op.toLoc).toFunctor.map ((F.map g.op.toLoc).toFunctor.map
           (equalizer.ι (reconstructionFirst F f XX af af₁ D)
             (reconstructionSecond F f XX af af₁ D))) ≫ z)
-      (mateEquiv_counit af aq (commSqTwoSquare F hw) (D.obj ())).symm) ?_
+      (CategoryTheory.mateEquiv_counit af aq (commSqTwoSquare F hw) (D.obj ())).symm) ?_
     exact (CategoryTheory.Functor.map_comp_assoc (F.map P.p₂.op.toLoc).toFunctor
       ((F.map g.op.toLoc).toFunctor.map (equalizer.ι (reconstructionFirst F f XX af af₁ D)
         (reconstructionSecond F f XX af af₁ D)))
-      ((mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()))
+      ((CategoryTheory.mateEquiv af aq (commSqTwoSquare F hw)).app (D.obj ()))
       (aq.counit.app (((singletonPullFunctor F f g P hw).obj D).obj ()))).symm
-  exact Eq.mpr (congrArg IsIso hm) (Iso.isIso_hom _)
+  exact Eq.mpr (congrArg CategoryTheory.IsIso hm) (CategoryTheory.Iso.isIso_hom _)
 
 end
 
@@ -340,3 +343,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

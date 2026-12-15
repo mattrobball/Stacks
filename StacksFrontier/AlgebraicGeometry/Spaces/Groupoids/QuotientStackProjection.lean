@@ -78,11 +78,13 @@ a 2-morphism over the site between two 1-morphisms into it is an identity
 * [Stacks Project, Tag 0458](https://stacks.math.columbia.edu/tag/0458)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -92,7 +94,7 @@ without this attribute `Cat.eqToHom_app` is not found by `simp only` there. -/
 attribute [local implicit_reducible] CategoryTheory.Functor.toPseudofunctor'
   CategoryTheory.pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- An arrow of an evaluated groupoid obtained from an equality of its endpoints is represented by
@@ -109,7 +111,7 @@ theorem evaluationArrow_eqToHom_identity
 noncomputable def pointwiseObjectInclusion
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (fibredCategory C S hS G.objects.obj).val.obj ⥤
-      (presheafOfGroupoids
+      (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj where
   obj x := ⟨x.base, Discrete.as x.fiber⟩
   map {x y} f := ⟨f.base, eqToHom (Discrete.eq_of_hom f.fiber)⟩
@@ -176,7 +178,7 @@ theorem quotientStackProjection_map
     {x y : (fibredCategory C S hS G.objects.obj).val.obj}
     (f : x ⟶ y) :
     ∃ g : (⟨x.base, Discrete.as x.fiber⟩ :
-        (presheafOfGroupoids
+        (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) ⟶
         ⟨y.base, Discrete.as y.fiber⟩,
       g.base = f.base ∧
@@ -225,7 +227,7 @@ Stacks 044Q to the object `(T, φ_T(x))` of the category fibred in sets of `Y`. 
 noncomputable def pointwiseOfInvariant (G : GroupoidInAlgebraicSpaces C S hS B)
     {Y : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (φ : G.objects.obj ⟶ Y)
     (hφ : G.target.hom ≫ φ = G.source.hom ≫ φ) :
-    presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors) ⥤ᵇ
+    CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors) ⥤ᵇ
       (fibredCategory C S hS Y).val where
   toFunctor :=
     { obj x := ⟨x.base, Discrete.mk (φ.app (Opposite.op x.base) x.fiber)⟩
@@ -249,7 +251,7 @@ noncomputable def pointwiseOfInvariant (G : GroupoidInAlgebraicSpaces C S hS B)
 theorem pointwiseOfInvariant_obj (G : GroupoidInAlgebraicSpaces C S hS B)
     {Y : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (φ : G.objects.obj ⟶ Y)
     (hφ : G.target.hom ≫ φ = G.source.hom ≫ φ)
-    (x : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) :
+    (x : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) :
     (pointwiseOfInvariant G φ hφ).obj x =
       ⟨x.base, Discrete.mk (φ.app (Opposite.op x.base) x.fiber)⟩ := rfl
 
@@ -258,7 +260,7 @@ theorem pointwiseOfInvariant_obj (G : GroupoidInAlgebraicSpaces C S hS B)
 `AlgebraicGeometry.Stack.quotientPrestackEquivalence`, which is strictly over the site. -/
 noncomputable def quotientPrestackDown (G : GroupoidInAlgebraicSpaces C S hS B) :
     quotientPrestack G ⥤ᵇ
-      presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors) :=
+      CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors) :=
   ⟨(quotientPrestackEquivalence G).inverse, rfl⟩
 
 /-- A morphism of algebraic spaces out of the object space which identifies the source and the
@@ -364,8 +366,8 @@ theorem isHomLift_quotientStackOfInvariantUnit_app
 /-- The fibred category of a presheaf is fibred in sets over the site. -/
 private instance isFiberedInSets_fibredCategory
     (Y : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :
-    (fibredCategory C S hS Y).val.p.IsFiberedInSets :=
-  inferInstanceAs (PresheafOfCategories.discreteProjection Y).IsFiberedInSets
+    (CategoryTheory.Functor.IsFiberedInSets (fibredCategory C S hS Y).val.p) :=
+  inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection Y))
 
 /-- **On objects coming from the presentation, the descent of an invariant morphism is the
 morphism itself.** -/
@@ -381,12 +383,12 @@ theorem quotientStackOfInvariant_obj_toQuotientStack
       (𝟙 ((quotientPrestack G).p.obj z))
       ((liftedFibredCategoryDown Y).toFunctor.map
         ((quotientStackOfInvariantUnit G φ hφ).hom.app z)) :=
-    Functor.isHomLift_map_of_comp_eq (liftedFibredCategoryDown Y).w _ _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (liftedFibredCategoryDown Y).w _ _
   have : (fibredCategory C S hS Y.obj).val.p.IsHomLift
       (𝟙 ((quotientPrestack G).p.obj z))
       (𝟙 ((liftedFibredCategoryDown Y).obj ((prestackOfInvariant G φ hφ).obj z))) :=
     IsHomLift.id rfl
-  exact (Functor.IsFiberedInSets.eq_of_isHomLift (fibredCategory C S hS Y.obj).val.p
+  exact (CategoryTheory.Functor.IsFiberedInSets.eq_of_isHomLift (fibredCategory C S hS Y.obj).val.p
     (𝟙 ((quotientPrestack G).p.obj z))
     ((liftedFibredCategoryDown Y).toFunctor.map
       ((quotientStackOfInvariantUnit G φ hφ).hom.app z))
@@ -400,8 +402,8 @@ theorem quotientStackProjection_comp_quotientStackOfInvariant
     (hφ : G.target ≫ φ = G.source ≫ φ) :
     BasedFunctor.comp (quotientStackProjection G) (quotientStackOfInvariant G φ hφ) =
       (associatedMap C S hS φ.hom).val.hom := by
-  refine BasedCategory.BasedFunctor.ext' ?_
-  refine Functor.IsFiberedInSets.eq_of_obj_eq
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq
     (fibredCategory C S hS G.objects.obj).val.p (fibredCategory C S hS Y.obj).val.p _ _
     (BasedFunctor.comp (quotientStackProjection G) (quotientStackOfInvariant G φ hφ)).w
     (associatedMap C S hS φ.hom).val.hom.w (fun x => ?_)
@@ -431,3 +433,4 @@ end Invariant
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

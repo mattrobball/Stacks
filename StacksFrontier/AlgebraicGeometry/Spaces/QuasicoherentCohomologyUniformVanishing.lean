@@ -44,21 +44,23 @@ degenerates and `Hᑫ(X, 𝓕) = Γ(Spec A, Rᑫ f_* 𝓕)`.
 * [Stacks Project, Tag 0720](https://stacks.math.columbia.edu/tag/0720)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- Restriction of scalars preserves finite limits. -/
 private instance preservesFiniteLimits_restrictScalars {R S : Type*} [Ring R] [Ring S]
@@ -74,66 +76,66 @@ private instance preservesFiniteColimits_restrictScalars {R S : Type*} [Ring R] 
 the universe of the structure sheaf: on a quasi-compact and quasi-separated algebraic space over
 `Spec A` there is `N` with `Hᑫ(X, 𝓕) = 0` for all quasi-coherent `𝓕` and all `q ≥ N`. -/
 theorem exists_forall_isZero_rightDerived_globalSections_of_qcqs
-    (hqc : IsQuasiCompactSpace B (Spec (.of A)) hA X)
-    (hqs : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA hZ X) :
-    have := hasInjectiveResolutions_modules B (Spec (.of A)) hA X hX
-    ∃ N : ℕ, ∀ F : Modules.{u, u} B (Spec (.of A)) hA X hX, F.IsQuasicoherentOnSite →
+    (hqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ X) :
+    have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
+    ∃ N : ℕ, ∀ F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX, (SheafOfModules.IsQuasicoherentOnSite F) →
       ∀ q, N ≤ q → IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived q).obj F) := by
+          (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)).rightDerived q).obj F) := by
   intro
   let V := baseObject A B hA
-  let Y : AlgebraicSpaces B (Spec (.of A)) hA :=
-    ⟨yoneda.obj V, isAlgebraicSpace_yoneda B (Spec (.of A)) hA V⟩
-  let X' : AlgebraicSpaces B (Spec (.of A)) hA := ⟨X, hX⟩
-  let g : X' ⟶ Y := ObjectProperty.homMk ((isTerminal_yoneda_obj_base B (Spec (.of A)) hA).from X)
-  have hV : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj V) := by
-    change IsAffine (Spec (.of A))
+  let Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA :=
+    ⟨yoneda.obj V, isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA V⟩
+  let X' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA := ⟨X, hX⟩
+  let g : X' ⟶ Y := ObjectProperty.homMk ((isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of A)) hA).from X)
+  have hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj V) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A))
     infer_instance
-  have hgqc : IsQuasiCompact B (Spec (.of A)) hA g.hom :=
-    isQuasiCompact_of_isQuasiCompactSpace B (Spec (.of A)) hA hZ Y.property
-      (isAbsolutelyQuasiSeparated_yoneda_obj B (Spec (.of A)) hA hZ V
-        (by change QuasiSeparatedSpace (Spec (.of A)); infer_instance)) hqc g.hom
-  have hgqs : IsQuasiSeparated B (Spec (.of A)) hA g.hom :=
-    isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (Spec (.of A)) hA hZ hX hqs g.hom
-  obtain ⟨N, hN⟩ := exists_forall_isZero_rightDerived_modulePushforward_of_qcqs B (Spec (.of A)) hA
-    g hgqc hgqs (isQuasiCompactSpace_yoneda_of_isAffine B (Spec (.of A)) hA V hV)
+  have hgqc : IsQuasiCompact B (AlgebraicGeometry.Spec (.of A)) hA g.hom :=
+    isQuasiCompact_of_isQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA hZ Y.property
+      (isAbsolutelyQuasiSeparated_yoneda_obj B (AlgebraicGeometry.Spec (.of A)) hA hZ V
+        (by change QuasiSeparatedSpace (AlgebraicGeometry.Spec (.of A)); infer_instance)) hqc g.hom
+  have hgqs : IsQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA g.hom :=
+    isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (AlgebraicGeometry.Spec (.of A)) hA hZ hX hqs g.hom
+  obtain ⟨N, hN⟩ := exists_forall_isZero_rightDerived_modulePushforward_of_qcqs B (AlgebraicGeometry.Spec (.of A)) hA
+    g hgqc hgqs (isQuasiCompactSpace_yoneda_of_isAffine B (AlgebraicGeometry.Spec (.of A)) hA V hV)
   refine ⟨N, fun F hF q hq ↦ ?_⟩
-  have := enoughInjectives_modules B (Spec (.of A)) hA X hX
-  have := enoughInjectives_modules B (Spec (.of A)) hA Y.obj Y.property
-  have := hasInjectiveResolutions_modules B (Spec (.of A)) hA Y.obj Y.property
-  have := modulePushforward_additive B (Spec (.of A)) hA g
-  let W := idEtaleChart B (Spec (.of A)) hA V
+  have := enoughInjectives_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
+  have := enoughInjectives_modules B (AlgebraicGeometry.Spec (.of A)) hA Y.obj Y.property
+  have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of A)) hA Y.obj Y.property
+  have := modulePushforward_additive B (AlgebraicGeometry.Spec (.of A)) hA g
+  let W := idEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V
   let O :=
-    Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA Y.obj
+    Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA Y.obj
         Y.property).O
-  have : (SheafOfModules.evaluation.{u} O (op W)).Additive := ⟨fun {_ _ _ _} ↦ rfl⟩
-  have hR : IsZero (((modulePushforward B (Spec (.of A)) hA g).rightDerived q).obj F) :=
+  have : (_root_.SheafOfModules.evaluation.{u} O (op W)).Additive := ⟨fun {_ _ _ _} ↦ rfl⟩
+  have hR : IsZero (((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA g).rightDerived q).obj F) :=
     hN Y X' (𝟙 Y) (𝟙 X') g IsPullback.of_id_fst F hF q hq
-  have hQ : IsZero (((modulePushforward B (Spec (.of A)) hA g ⋙
-      SheafOfModules.evaluation.{u} O (op W)).rightDerived q).obj F) := by
-    refine IsZero.of_iso ((SheafOfModules.evaluation.{u} O (op W)).map_isZero hR)
-      (evaluationRightDerivedIso B (Spec (.of A)) hA
-        (isTerminalIdEtaleChart B (Spec (.of A)) hA V) g F (fun p n hn ↦ ?_) q)
-    have : F.IsQuasicoherentOnSite := hF
-    exact isZero_rightDerived_evaluation_of_isAffineChart B (Spec (.of A)) hA _ _ _
-      (isQuasicoherentOnSite_rightDerived_modulePushforward' B (Spec (.of A)) hA g hgqc hgqs F p)
+  have hQ : IsZero (((modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA g ⋙
+      _root_.SheafOfModules.evaluation.{u} O (op W)).rightDerived q).obj F) := by
+    refine IsZero.of_iso ((_root_.SheafOfModules.evaluation.{u} O (op W)).map_isZero hR)
+      (evaluationRightDerivedIso B (AlgebraicGeometry.Spec (.of A)) hA
+        (isTerminalIdEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA V) g F (fun p n hn ↦ ?_) q)
+    have : (SheafOfModules.IsQuasicoherentOnSite F) := hF
+    exact isZero_rightDerived_evaluation_of_isAffineChart B (AlgebraicGeometry.Spec (.of A)) hA _ _ _
+      (isQuasicoherentOnSite_rightDerived_modulePushforward' B (AlgebraicGeometry.Spec (.of A)) hA g hgqc hgqs F p)
       W hV n hn
   have : (ModuleCat.restrictScalars.{u + 1} (baseRingHom A B hA X hX)).PreservesHomology :=
     Functor.preservesHomologyOfExact _
   let E := ModuleCat.restrictScalars.{u} (idEtaleChartBaseRingHom V) ⋙
     ModuleCat.uliftFunctor.{u + 1} A
   have : E.PreservesHomology := Functor.preservesHomologyOfExact _
-  let Q := modulePushforward B (Spec (.of A)) hA g ⋙ SheafOfModules.evaluation.{u} O (op W)
+  let Q := modulePushforward B (AlgebraicGeometry.Spec (.of A)) hA g ⋙ _root_.SheafOfModules.evaluation.{u} O (op W)
   let Γ := globalSectionsFunctor.{u + 1, u, u, u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)
-  have e₁ := (Functor.rightDerivedCompIso Γ
+    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)
+  have e₁ := (CategoryTheory.Functor.rightDerivedCompIso Γ
     (ModuleCat.restrictScalars.{u + 1} (baseRingHom A B hA X hX)) q).app F
-  have e₂ := (Functor.rightDerivedIsoOfNatIso
+  have e₂ := (CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (F := Γ ⋙ ModuleCat.restrictScalars.{u + 1} (baseRingHom A B hA X hX)) (G := Q ⋙ E)
     (globalSectionsOverBaseIso V g) q).app F
   have h₃ : IsZero (((Q ⋙ E).rightDerived q).obj F) :=
-    (E.map_isZero hQ).of_iso ((Functor.rightDerivedCompIso Q E q).app F)
+    (E.map_isZero hQ).of_iso ((CategoryTheory.Functor.rightDerivedCompIso Q E q).app F)
   have h₁ := (h₃.of_iso e₂).of_iso e₁.symm
   rw [ModuleCat.isZero_iff_subsingleton] at h₁ ⊢
   exact h₁
@@ -147,14 +149,14 @@ universe of the structure sheaf
 the universe lift of the cohomology at that universe
 (`AlgebraicGeometry.Space.cohomologyOverBaseUliftForPresentationIso`). -/
 theorem exists_forall_isZero_cohomologyOverBase_of_isCoherent_of_qcqs
-    (hqc : IsQuasiCompactSpace B (Spec (.of A)) hA X)
-    (hqs : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA hZ X) :
-    ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX,
-      IsCoherent B (Spec (.of A)) hA X hX F → ∀ q, N ≤ q →
+    (hqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ X) :
+    ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX,
+      IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX F → ∀ q, N ≤ q →
         IsZero (cohomologyOverBase.{u, w} A B hA X hX F q) := by
   obtain ⟨N, hN⟩ := exists_forall_isZero_rightDerived_globalSections_of_qcqs A B hA hZ X hX hqc hqs
   refine ⟨N, fun F hF q hq ↦ ?_⟩
-  obtain ⟨M, hM, ⟨e⟩⟩ := exists_iso_uliftForPresentation_of_isCoherent.{u, w} B (Spec (.of A)) hA
+  obtain ⟨M, hM, ⟨e⟩⟩ := exists_iso_uliftForPresentation_of_isCoherent.{u, w} B (AlgebraicGeometry.Spec (.of A)) hA
     X hX F
   refine IsZero.of_iso ?_ (cohomologyOverBaseIso.{u, w} A B hA X hX e q).symm
   exact (isZero_cohomologyOverBase_uliftForPresentation_iff_rightDerived.{u, w} A B hA X hX M q).2
@@ -163,3 +165,4 @@ theorem exists_forall_isZero_cohomologyOverBase_of_isCoherent_of_qcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

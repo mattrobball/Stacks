@@ -19,15 +19,17 @@ homomorphisms, and for an étale morphism the homomorphism of geometric stalk ri
 * `AlgebraicGeometry.Space.bijective_stalkStructureMap_of_isEtale`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X X' X'' : AlgebraicSpaces B S hS}
 
@@ -77,3 +79,4 @@ theorem bijective_stalkStructureMap_of_isEtale (φ : X' ⟶ X) (hφ : IsEtale B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -128,15 +128,17 @@ The module universe is the universe `u` of the schemes and not a free one, becau
 * [Stacks Project, Tag 071Z](https://stacks.math.columbia.edu/tag/071Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -161,7 +163,7 @@ This is the second half of the sentence the proof of Stacks 07UH begins with, at
 proof chooses. Unlike Stacks 03E8 it uses no locality of the property — the property of the
 underlying scheme is a hypothesis rather than something deduced from the space — which is why
 the main theorem below needs no étale-locality input; see the implementation notes. -/
-theorem hasEtaleLocalProperty_chart (P : ObjectProperty Scheme.{u}) (V : SmallEtale B S hS Y.obj)
+theorem hasEtaleLocalProperty_chart (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) (V : SmallEtale B S hS Y.obj)
     (hV : P ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V))) :
     HasEtaleLocalProperty B S hS
       ((SpacesEtale.toSpaces B S hS Y).obj ((comparisonFunctor B S hS Y).obj V)).obj P :=
@@ -183,9 +185,9 @@ invariant under isomorphism. No hypothesis on `f` and no property of `F` is used
 theorem isCoherentOnSite_modulePushforward_of_over_of_isSurjective (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (V : SmallEtale B S hS Y.obj)
     (hsurj : IsSurjective B S hS V.obj.hom)
-    (h : ((chartLocalizedModulePushforward B S hS f V).obj
-      ((moduleChartBaseChangeRestriction B S hS f V).obj F)).IsCoherentOnSite) :
-    ((modulePushforward B S hS f).obj F).IsCoherentOnSite :=
+    (h : (SheafOfModules.IsCoherentOnSite ((chartLocalizedModulePushforward B S hS f V).obj
+      ((moduleChartBaseChangeRestriction B S hS f V).obj F)))) :
+    (SheafOfModules.IsCoherentOnSite ((modulePushforward B S hS f).obj F)) :=
   isCoherentOnSite_of_over_of_isSurjective B S hS Y.obj Y.property _ V hsurj
     (Stacks.SheafOfModules.isCoherentOnSite_of_iso
       ((modulePushforward_comp_overFunctorIso B S hS f V).app F).symm h)
@@ -209,22 +211,22 @@ notes, which record why that case cannot be obtained from the proved case of sch
 the vanishing assertion of the tag is not treated at all. -/
 theorem isCoherent_modulePushforward_of_isFinite_of_chartCase (f : X ⟶ Y)
     (hf : IsFinite B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (hchart : ∀ V : SmallEtale B S hS Y.obj, IsSurjective B S hS V.obj.hom →
       IsFinite B S hS (chartBaseChangeProjection B S hS f V).hom →
       HasEtaleLocalProperty B S hS
         ((SpacesEtale.toSpaces B S hS Y).obj ((comparisonFunctor B S hS Y).obj V)).obj
-        (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) →
+        (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) →
       IsCoherent B S hS X.obj X.property F →
-      ((chartLocalizedModulePushforward B S hS f V).obj
-        ((moduleChartBaseChangeRestriction B S hS f V).obj F)).IsCoherentOnSite) :
+      (SheafOfModules.IsCoherentOnSite ((chartLocalizedModulePushforward B S hS f V).obj
+        ((moduleChartBaseChangeRestriction B S hS f V).obj F)))) :
     IsCoherent B S hS Y.obj Y.property ((modulePushforward B S hS f).obj F) := by
   obtain ⟨U, a, haS, haE, hPU⟩ := hY
   let V : SmallEtale B S hS Y.obj := ⟨CostructuredArrow.mk a, haE⟩
   have hsurj : IsSurjective B S hS V.obj.hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS Y.obj Y.property U a).1 haS
-  have : ((modulePushforward B S hS f).obj F).IsCoherentOnSite :=
+  have : (SheafOfModules.IsCoherentOnSite ((modulePushforward B S hS f).obj F)) :=
     isCoherentOnSite_modulePushforward_of_over_of_isSurjective B S hS f F V hsurj
       (hchart V hsurj (isFinite_chartBaseChangeProjection B S hS f V hf)
         (hasEtaleLocalProperty_chart B S hS _ V hPU) hF)
@@ -233,3 +235,4 @@ theorem isCoherent_modulePushforward_of_isFinite_of_chartCase (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

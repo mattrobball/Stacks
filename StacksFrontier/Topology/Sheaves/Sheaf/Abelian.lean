@@ -28,6 +28,7 @@ tag directly.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
@@ -68,6 +69,7 @@ add_to_sga "4 IV 0.1" "special case" CategoryTheory.ObjectProperty.FullSubcatego
 add_to_sga "4 IV 2.1" "partial" CategoryTheory.ObjectProperty.FullSubcategory.category
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 /-- A morphism `g` is epi as soon as the complex `g, 0` is exact. -/
 private theorem epi_of_exact_mk_zero {X : TopCat.{u}} {A B : TopCat.Sheaf AddCommGrpCat.{u} X}
@@ -147,6 +149,7 @@ theorem shortExact_of_local {X : TopCat.{u}}
 end TopCat.Sheaf
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 /-- A section of a sheaf of abelian groups whose germs vanish at every point of a smaller open
 set restricts to zero on that smaller open set. -/
@@ -160,3 +163,4 @@ theorem restrict_eq_zero_of_germ_eq_zero {Y : TopCat.{u}} {P : TopCat.Presheaf A
   exact h x hx
 
 end TopCat.Presheaf
+end Stacks

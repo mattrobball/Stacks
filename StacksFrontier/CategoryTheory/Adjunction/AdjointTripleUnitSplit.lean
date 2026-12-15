@@ -29,11 +29,13 @@ section.
   the identity of `G ⋙ H`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace CategoryTheory.Adjunction.Triple
+open scoped _root_.CategoryTheory.Adjunction _root_.CategoryTheory.Adjunction.Triple
 
 variable {C D : Type*} [Category C] [Category D] {F H : C ⥤ D} {G : D ⥤ C}
   (t : Adjunction.Triple F G H) [F.Full] [F.Faithful] [H.Full] [H.Faithful]
@@ -60,7 +62,7 @@ theorem isIso_leftToRight (θ : F ≅ H) : IsIso t.leftToRight := by
   have hnat : t.adj₁.unit.app X ≫ G.map (F.map α) = α ≫ t.adj₁.unit.app X :=
     (t.adj₁.unit.naturality α).symm
   have hc : t.adj₁.unit.app X ≫ G.map (t.leftToRight.app X) = inv (t.adj₂.counit.app X) :=
-    (IsIso.inv_eq_of_inv_hom_id ((Category.assoc _ _ _).trans (t.leftToRight_triangle X))).symm
+    (IsIso.inv_eq_of_inv_hom_id ((Category.assoc _ _ _).trans ((Triple.leftToRight_triangle t X)))).symm
   have key : θ.hom.app X = F.map α ≫ t.leftToRight.app X := by
     apply (t.adj₁.homEquiv X (H.obj X)).injective
     rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Functor.map_comp,
@@ -82,15 +84,15 @@ noncomputable def unitSection : G ⋙ H ⟶ 𝟭 D :=
 omit [H.Full] [H.Faithful] in
 /-- The component of the natural section of the unit, written out. -/
 theorem unitSection_app (X : D) :
-    t.unitSection.app X = inv (t.leftToRight.app (G.obj X)) ≫ t.adj₁.counit.app X := by
+    (Triple.unitSection t).app X = inv (t.leftToRight.app (G.obj X)) ≫ t.adj₁.counit.app X := by
   simp [unitSection]
 
 omit [H.Full] [H.Faithful] in
 /-- **The unit of `G ⊣ H` is a split epimorphism, naturally**: the section followed by the unit
 is the identity of `G ⋙ H`. -/
-theorem unitSection_comp_unit : t.unitSection ≫ t.adj₂.unit = 𝟙 (G ⋙ H) := by
+theorem unitSection_comp_unit : (Triple.unitSection t) ≫ t.adj₂.unit = 𝟙 (G ⋙ H) := by
   ext X
-  rw [NatTrans.comp_app, t.unitSection_app, Category.assoc, NatTrans.id_app,
+  rw [NatTrans.comp_app, (Triple.unitSection_app t), Category.assoc, NatTrans.id_app,
     IsIso.inv_comp_eq, Category.comp_id]
   exact t.leftToRight_app_obj.symm
 
@@ -107,9 +109,10 @@ end Split
 /-- **The unit `X ⟶ H.obj (G.obj X)` of `G ⊣ H` is a split epimorphism** as soon as the two outer
 adjoints of the triple are fully faithful and isomorphic to one another. -/
 noncomputable def splitEpiUnitOfIso (θ : F ≅ H) (X : D) : SplitEpi (t.adj₂.unit.app X) :=
-  have : IsIso t.leftToRight := t.isIso_leftToRight θ
-  t.splitEpiUnit X
+  have : IsIso t.leftToRight := (Triple.isIso_leftToRight t θ)
+  (Triple.splitEpiUnit t) X
 
 end CategoryTheory.Adjunction.Triple
 
 end
+end Stacks

@@ -57,7 +57,7 @@ choice is the cyclic invariance of the trace.  Neither construction assumes that
 
 open scoped MonoidAlgebra
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u v w
 

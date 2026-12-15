@@ -186,28 +186,28 @@ theorem adjunctionBitensorMap_assoc
   -- Both adjuncts reduce to `L aA ≫ α ≫ B(1 ×ₘ α) ≫ B(ε ×ₘ B(ε ×ₘ ε))`.  The first seven
   -- rewrites bring the left-hand one into the shape of `hα` and apply it; the last six do the
   -- same to the right-hand one.
-  rw [reassoc_of% (bifunctor_comparison_naturality A B α
+  rw [reassoc_of% (CategoryTheory.bifunctor_comparison_naturality A B α
         (adjunctionBitensorMap adj A B α G₁ G₂) (𝟙 (R.obj G₃))),
     L.map_id,
-    ← reassoc_of% (bifunctor_map_comp_left B
+    ← reassoc_of% (CategoryTheory.bifunctor_map_comp_left B
         (L.map (adjunctionBitensorMap adj A B α G₁ G₂))
         (adj.counit.app (B.obj (G₁, G₂))) (adj.counit.app G₃)),
     adjunctionBitensorMap_transpose,
-    reassoc_of% (bifunctor_map_comp_left B (α.app (R.obj G₁, R.obj G₂))
+    reassoc_of% (CategoryTheory.bifunctor_map_comp_left B (α.app (R.obj G₁, R.obj G₂))
         (B.map (adj.counit.app G₁ ×ₘ adj.counit.app G₂)) (adj.counit.app G₃)),
     haB (U := L.obj (R.obj G₁)) (U' := G₁) (V := L.obj (R.obj G₂)) (V' := G₂)
         (W := L.obj (R.obj G₃)) (W' := G₃)
         (adj.counit.app G₁) (adj.counit.app G₂) (adj.counit.app G₃),
     reassoc_of% (hα (R.obj G₁) (R.obj G₂) (R.obj G₃)),
     L.map_comp, Category.assoc,
-    reassoc_of% (bifunctor_comparison_naturality A B α (𝟙 (R.obj G₁))
+    reassoc_of% (CategoryTheory.bifunctor_comparison_naturality A B α (𝟙 (R.obj G₁))
         (adjunctionBitensorMap adj A B α G₂ G₃)),
     L.map_id,
-    ← bifunctor_map_comp_right B (P := L.obj (R.obj G₁)) (P' := G₁) (adj.counit.app G₁)
+    ← CategoryTheory.bifunctor_map_comp_right B (P := L.obj (R.obj G₁)) (P' := G₁) (adj.counit.app G₁)
         (L.map (adjunctionBitensorMap adj A B α G₂ G₃))
         (adj.counit.app (B.obj (G₂, G₃))),
     adjunctionBitensorMap_transpose,
-    bifunctor_map_comp_right B (P := L.obj (R.obj G₁)) (P' := G₁) (adj.counit.app G₁)
+    CategoryTheory.bifunctor_map_comp_right B (P := L.obj (R.obj G₁)) (P' := G₁) (adj.counit.app G₁)
         (α.app (R.obj G₂, R.obj G₃))
         (B.map (adj.counit.app G₂ ×ₘ adj.counit.app G₃))]
 
@@ -237,7 +237,7 @@ uncurried bifunctor the relative cup product is stated over. -/
 def derivedAssociator (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (G G' G'' : DerivedCategory (Mod Z.sheaf)) :
+    (G G' G'' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     (Functor.uncurry.obj
           (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.sheaf)).obj
         ((Functor.uncurry.obj
@@ -255,7 +255,7 @@ structure of Stacks 0FPB whose tensor product is the derived tensor product. -/
 theorem derivedAssociator_eq (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (G G' G'' : DerivedCategory (Mod Z.sheaf)) :
+    (G G' G'' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     letI := canonicalDerivedMonoidal Z.sheaf
     derivedAssociator Z G G' G'' = (α_ G G' G'').hom :=
   rfl
@@ -265,7 +265,7 @@ modules. -/
 theorem derivedAssociator_naturality (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    {G G' G'' H H' H'' : DerivedCategory (Mod Z.sheaf)}
+    {G G' G'' H H' H'' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)}
     (u : G ⟶ H) (v : G' ⟶ H') (w : G'' ⟶ H'') :
     (Functor.uncurry.obj
           (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.sheaf)).map
@@ -287,7 +287,7 @@ of Stacks 0FPB on `D(𝒪_Y)` to the one on `D(𝒪_X)` through the comparison. 
 `pullbackTensorComparisonAssociative`; the statement is kept as a named proposition because it
 is what the diagram chase of `adjunctionBitensorMap_assoc` consumes. -/
 def PullbackTensorComparisonAssociative : Prop :=
-  ∀ M N P : DerivedCategory (Mod Y.sheaf),
+  ∀ M N P : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf),
     (Stacks.Cohomology.DerivedProjectionFormula.pullbackTensorComparison f).app
           ((Functor.uncurry.obj
             (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf)).obj (M, N),
@@ -339,7 +339,7 @@ compatibility of the comparison of Stacks 079U with those constraints is
   (derivedAssociator), and their compatibility with the comparison of Tag 079U is \
   pullbackTensorComparisonAssociative"]
 theorem relativeCupProduct_assoc
-    (K L M : DerivedCategory (Mod X.sheaf)) :
+    (K L M : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :
     (Functor.uncurry.obj
             (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf)).map
         (relativeCupProduct f K L ×ₘ 𝟙 ((derivedPushforward f).obj M)) ≫

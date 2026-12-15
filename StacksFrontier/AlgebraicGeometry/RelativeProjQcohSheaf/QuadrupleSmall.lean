@@ -209,7 +209,7 @@ Nothing is assumed: neither the affineness of `S`, nor the quasi-coherence of `�
 surjectivity of anything beyond what a quadruple carries. -/
 theorem Quadruple.small_quotient (f : T ⟶ S)
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf S.toRingedSpace)) (d : ℤ) :
-    Small.{u} (Quotient (Quadruple.setoid f A d)) := by
+    Small.{u} (_root_.Quotient (Quadruple.setoid f A d)) := by
   have := Stacks.SheafOfModules.essentiallySmall_isInvertible
     T.toRingedSpace.presheaf (isSheafStruct T)
   obtain ⟨Q, hQs, hQle, hQiso⟩ := ObjectProperty.EssentiallySmall.exists_small_le.{u}
@@ -242,9 +242,9 @@ an instance argument. It is **not** the bijection of Tag 01NU: by
 not conversely. -/
 instance Fd.small (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf S.toRingedSpace))
     (d : ℤ) (T : Scheme.{u}) : Small.{u} (Fd A d T) := by
-  have : ∀ g : T ⟶ S, Small.{u} (Quotient (Quadruple.setoid g A d)) :=
+  have : ∀ g : T ⟶ S, Small.{u} (_root_.Quotient (Quadruple.setoid g A d)) :=
     fun g => Quadruple.small_quotient g A d
-  exact inferInstanceAs (Small.{u} (Σ g : T ⟶ S, Quotient (Quadruple.setoid g A d)))
+  exact inferInstanceAs (Small.{u} (Σ g : T ⟶ S, _root_.Quotient (Quadruple.setoid g A d)))
 
 /-! ### Tag 01NV with the smallness not assumed -/
 

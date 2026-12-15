@@ -51,7 +51,7 @@ universe u
 
 section Restriction
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   (F G : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (V : Y.C)
 
 /-- **Tag 04J0 for the pullback of sheaves of modules, at one object and in the spelling the

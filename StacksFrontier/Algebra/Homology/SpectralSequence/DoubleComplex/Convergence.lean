@@ -15,11 +15,13 @@ complex with finite diagonals (`isBounded_and_converges_totalFiltration₁`, `..
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
@@ -50,7 +52,7 @@ This only asserts that some isomorphisms exist. The statement of [Stacks, Tag 01
 `exists_iso_pages_totalFiltration₂_canonical`. -/
 public theorem exists_iso_pages_totalFiltration₂
     (F : ∀ (_p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
-    (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.totalFiltration₂.filtration.ι.app (op p)).f n))
+    (hF : ∀ p n : ℤ, F p n = Subobject.mk (((totalFiltration₂ K).filtration.ι.app (op p)).f n))
     (Z : ∀ (_r _p n : ℤ), Subobject ((K.total (ComplexShape.up ℤ)).X n))
     (hZ : ∀ r p n : ℤ, Z r p n = F p n ⊓
       (Subobject.pullback ((K.total (ComplexShape.up ℤ)).d n (n + 1))).obj (F (p + r) (n + 1)))
@@ -77,30 +79,30 @@ public theorem exists_iso_pages_totalFiltration₂
       ∀ p q : ℤ, (E.page 1 zero_le_one).d (p, q) (p + 1, q) ≫ (β (p + 1) q).hom =
         (β p q).hom ≫ (q.negOnePow • (K.homology q).d p (p + 1))) ∧
     ∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅ (K.homology q).homology p) := by
-  have hF' : F = K.stepSubobject fun (_ : ℤ) j => j := by
+  have hF' : F = (stepSubobject K) fun (_ : ℤ) j => j := by
     funext p n
-    rw [hF, K.mk_totalFiltration_ι_f]
+    rw [hF, (mk_totalFiltration_ι_f K)]
   subst hF'
   have hZ' : Z = FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun (_ : ℤ) j => j) := by
+      ((stepSubobject K) fun (_ : ℤ) j => j) := by
     funext r p n
     rw [hZ, FilteredComplexSpectralSequence.cycles]
   subst hZ'
   have hD' : D = FilteredComplexSpectralSequence.boundaries (K.total (ComplexShape.up ℤ))
-      (K.stepSubobject fun (_ : ℤ) j => j) := by
+      ((stepSubobject K) fun (_ : ℤ) j => j) := by
     funext r p n
     rw [hD, FilteredComplexSpectralSequence.boundaries]
   subst hD'
   have hδ' : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q) (p' q' n' : ℤ) (hp' : p' = p + r)
       (hq' : q' = q - r + 1) (hn' : n' = n + 1),
       ∃ δ : (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-          (K.stepSubobject fun (_ : ℤ) j => j) r p n : C) ⟶
+          ((stepSubobject K) fun (_ : ℤ) j => j) r p n : C) ⟶
           (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun (_ : ℤ) j => j) r p' n' : C),
+            ((stepSubobject K) fun (_ : ℤ) j => j) r p' n' : C),
         δ ≫ (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun (_ : ℤ) j => j) r p' n').arrow =
+            ((stepSubobject K) fun (_ : ℤ) j => j) r p' n').arrow =
           (FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-            (K.stepSubobject fun (_ : ℤ) j => j) r p n).arrow ≫
+            ((stepSubobject K) fun (_ : ℤ) j => j) r p n).arrow ≫
             (K.total (ComplexShape.up ℤ)).d n n' ∧
         cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫ (e r p q n hr hn).inv ≫
             (E.page r hr).d (p, q) (p', q') =
@@ -124,7 +126,7 @@ variable {K}
 
 private lemma totalProjector_eq_id (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)] (n : ℤ)
     (hP : ∀ i j, i + j = n → ¬ IsZero ((K.X i).X j) → P i j) :
-    K.totalProjector P n = 𝟙 _ := by
+    (totalProjector K P n) = 𝟙 _ := by
   refine HomologicalComplex₂.total.hom_ext _ fun i j h => ?_
   rw [ι_totalProjector, Category.comp_id]
   split_ifs with hij
@@ -133,7 +135,7 @@ private lemma totalProjector_eq_id (P : ℤ → ℤ → Prop) [∀ i j, Decidabl
 
 private lemma totalProjector_eq_zero (P : ℤ → ℤ → Prop) [∀ i j, Decidable (P i j)] (n : ℤ)
     (hP : ∀ i j, i + j = n → ¬ IsZero ((K.X i).X j) → ¬ P i j) :
-    K.totalProjector P n = 0 := by
+    (totalProjector K P n) = 0 := by
   refine HomologicalComplex₂.total.hom_ext _ fun i j h => ?_
   rw [ι_totalProjector, comp_zero]
   split_ifs with hij
@@ -145,16 +147,16 @@ summands of each `Tot^n` are bounded. -/
 private lemma isDegreewiseFinite_totalFiltration (w : ℤ → ℤ → ℤ)
     (h₁ : ∀ i j, w i j ≤ w (i + 1) j) (h₂ : ∀ i j, w i j ≤ w i (j + 1))
     (hw : ∀ n, ∃ a b : ℤ, ∀ i j, i + j = n → ¬ IsZero ((K.X i).X j) → a ≤ w i j ∧ w i j < b) :
-    (K.totalFiltration w h₁ h₂).filtration.IsDegreewiseFinite := by
+    (CategoryTheory.Filtration.IsDegreewiseFinite ((totalFiltration K w h₁ h₂)).filtration) := by
   intro n
   obtain ⟨a, b, hab⟩ := hw n
   refine ⟨a, b, ?_, ?_⟩
-  · have hfac := (imageSubobject_arrow_comp (K.totalProjector (fun i j => a ≤ w i j) n)).trans
+  · have hfac := (imageSubobject_arrow_comp ((totalProjector K (fun i j => a ≤ w i j) n))).trans
       (totalProjector_eq_id _ n fun i j h hz => (hab i j h hz).1)
-    have : Epi (imageSubobject (K.totalProjector (fun i j => a ≤ w i j) n)).arrow :=
+    have : Epi (imageSubobject ((totalProjector K (fun i j => a ≤ w i j) n))).arrow :=
       epi_of_epi_fac hfac
-    exact isIso_of_mono_of_epi (imageSubobject (K.totalProjector (fun i j => a ≤ w i j) n)).arrow
-  · have hz : IsZero (imageSubobject (K.totalProjector (fun i j => b ≤ w i j) n) : C) :=
+    exact isIso_of_mono_of_epi (imageSubobject ((totalProjector K (fun i j => a ≤ w i j) n))).arrow
+  · have hz : IsZero (imageSubobject ((totalProjector K (fun i j => b ≤ w i j) n)) : C) :=
       IsZero.of_mono_eq_zero _ (zero_of_epi_comp _ ((imageSubobject_arrow_comp _).trans
         (totalProjector_eq_zero _ n fun i j h hz => not_le.mpr (hab i j h hz).2)))
     exact hz
@@ -181,7 +183,7 @@ it is stated separately from `isBounded_and_converges_totalFiltration₁` for co
 the spectral sequence of `Tot(K^{•,•})` in some other presentation. -/
 public lemma isDegreewiseFinite_totalFiltration₁
     (hK : ∀ n : ℤ, {pq : ℤ × ℤ | pq.1 + pq.2 = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite) :
-    K.totalFiltration₁.filtration.IsDegreewiseFinite := by
+    (CategoryTheory.Filtration.IsDegreewiseFinite (totalFiltration₁ K).filtration) := by
   exact isDegreewiseFinite_totalFiltration _ _ _ (exists_bounds_of_finite _ hK Prod.fst)
 
 /-- **The second filtration of a diagonally finite double complex is degreewise finite.**  If every
@@ -196,7 +198,7 @@ Grothendieck spectral sequence of [Stacks, Tag 015N], whose filtered complex is 
 filtration of `G(I)` for a Cartan-Eilenberg resolution `I`. -/
 public lemma isDegreewiseFinite_totalFiltration₂
     (hK : ∀ n : ℤ, {pq : ℤ × ℤ | pq.1 + pq.2 = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite) :
-    K.totalFiltration₂.filtration.IsDegreewiseFinite := by
+    (CategoryTheory.Filtration.IsDegreewiseFinite (totalFiltration₂ K).filtration) := by
   exact isDegreewiseFinite_totalFiltration _ _ _ (exists_bounds_of_finite _ hK Prod.snd)
 
 /-- **Stacks 0132, the first filtration.** If every diagonal of the double complex `K^{•,•}` has
@@ -208,18 +210,18 @@ bounded, the filtration it induces on each `H^n(Tot(K^{•,•}))` is finite, `E
 @[stacks 0132]
 public theorem isBounded_and_converges_totalFiltration₁
     (hK : ∀ n : ℤ, {pq : ℤ × ℤ | pq.1 + pq.2 = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite)
-    (F : ∀ (_p n : ℤ), Subobject (K.totalFiltration₁.X.X n))
-    (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.totalFiltration₁.filtration.ι.app (op p)).f n))
-    (Z : ∀ (_r _p n : ℤ), Subobject (K.totalFiltration₁.X.X n))
+    (F : ∀ (_p n : ℤ), Subobject ((totalFiltration₁ K).X.X n))
+    (hF : ∀ p n : ℤ, F p n = Subobject.mk (((totalFiltration₁ K).filtration.ι.app (op p)).f n))
+    (Z : ∀ (_r _p n : ℤ), Subobject ((totalFiltration₁ K).X.X n))
     (hZ : ∀ r p n : ℤ, Z r p n =
-      F p n ⊓ (Subobject.pullback (K.totalFiltration₁.X.d n (n + 1))).obj (F (p + r) (n + 1)))
-    (D : ∀ (_r _p n : ℤ), Subobject (K.totalFiltration₁.X.X n))
+      F p n ⊓ (Subobject.pullback ((totalFiltration₁ K).X.d n (n + 1))).obj (F (p + r) (n + 1)))
+    (D : ∀ (_r _p n : ℤ), Subobject ((totalFiltration₁ K).X.X n))
     (hD : ∀ r p n : ℤ, D r p n = Z (r - 1) (p + 1) n ⊔
-      (Subobject.«exists» (K.totalFiltration₁.X.d (n - 1) n)).obj (Z (r - 1) (p - r + 1) (n - 1)))
-    (FH : ∀ (n _p : ℤ), Subobject (K.totalFiltration₁.X.homology n))
+      (Subobject.«exists» ((totalFiltration₁ K).X.d (n - 1) n)).obj (Z (r - 1) (p - r + 1) (n - 1)))
+    (FH : ∀ (n _p : ℤ), Subobject ((totalFiltration₁ K).X.homology n))
     (hFH : ∀ n p : ℤ, FH n p =
       imageSubobject
-        (HomologicalComplex.homologyMap (K.totalFiltration₁.filtration.ι.app (op p)) n))
+        (HomologicalComplex.homologyMap ((totalFiltration₁ K).filtration.ι.app (op p)) n))
     (E : CohomologicalSpectralSequence C 0)
     (hE : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
       cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n))) :
@@ -229,17 +231,17 @@ public theorem isBounded_and_converges_totalFiltration₁
       (E.page r hr).d (p, q) (p + r, q - r + 1) = 0) ∧
     (∀ p n : ℤ,
       IsGLB (Set.range fun r : ℕ =>
-          F p n ⊓ (Subobject.pullback (K.totalFiltration₁.X.d n (n + 1))).obj (F (p + r) (n + 1))
+          F p n ⊓ (Subobject.pullback ((totalFiltration₁ K).X.d n (n + 1))).obj (F (p + r) (n + 1))
             ⊔ F (p + 1) n)
-        (kernelSubobject (K.totalFiltration₁.X.d n (n + 1)) ⊓ F p n ⊔ F (p + 1) n) ∧
+        (kernelSubobject ((totalFiltration₁ K).X.d n (n + 1)) ⊓ F p n ⊔ F (p + 1) n) ∧
       IsLUB (Set.range fun r : ℕ =>
-          F p n ⊓ (Subobject.«exists» (K.totalFiltration₁.X.d (n - 1) n)).obj (F (p - r) (n - 1))
+          F p n ⊓ (Subobject.«exists» ((totalFiltration₁ K).X.d (n - 1) n)).obj (F (p - r) (n - 1))
             ⊔ F (p + 1) n)
-        (imageSubobject (K.totalFiltration₁.X.d (n - 1) n) ⊓ F p n ⊔ F (p + 1) n)) ∧
-    (∀ (P : ObjectProperty C) [P.IsWeakSerreClass] (r : ℤ) (hr : 0 ≤ r),
-      (∀ p q : ℤ, P ((E.page r hr).X (p, q))) → ∀ n : ℤ, P (K.totalFiltration₁.X.homology n)) :=
+        (imageSubobject ((totalFiltration₁ K).X.d (n - 1) n) ⊓ F p n ⊔ F (p + 1) n)) ∧
+    (∀ (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (r : ℤ) (hr : 0 ≤ r),
+      (∀ p q : ℤ, P ((E.page r hr).X (p, q))) → ∀ n : ℤ, P ((totalFiltration₁ K).X.homology n)) :=
   CochainComplex.isBounded_and_converges_of_isDegreewiseFinite _
-    (K.isDegreewiseFinite_totalFiltration₁ hK) F hF Z hZ D hD FH hFH E hE
+    ((isDegreewiseFinite_totalFiltration₁ K hK)) F hF Z hZ D hD FH hFH E hE
 
 /-- **Stacks 0132, the second filtration.** If every diagonal of the double complex `K^{•,•}` has
 only finitely many nonzero terms, then the spectral sequence `E` of `Tot(K^{•,•})` filtered by the
@@ -250,18 +252,18 @@ is bounded, the filtration it induces on each `H^n(Tot(K^{•,•}))` is finite,
 @[stacks 0132]
 public theorem isBounded_and_converges_totalFiltration₂
     (hK : ∀ n : ℤ, {pq : ℤ × ℤ | pq.1 + pq.2 = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite)
-    (F : ∀ (_p n : ℤ), Subobject (K.totalFiltration₂.X.X n))
-    (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.totalFiltration₂.filtration.ι.app (op p)).f n))
-    (Z : ∀ (_r _p n : ℤ), Subobject (K.totalFiltration₂.X.X n))
+    (F : ∀ (_p n : ℤ), Subobject ((totalFiltration₂ K).X.X n))
+    (hF : ∀ p n : ℤ, F p n = Subobject.mk (((totalFiltration₂ K).filtration.ι.app (op p)).f n))
+    (Z : ∀ (_r _p n : ℤ), Subobject ((totalFiltration₂ K).X.X n))
     (hZ : ∀ r p n : ℤ, Z r p n =
-      F p n ⊓ (Subobject.pullback (K.totalFiltration₂.X.d n (n + 1))).obj (F (p + r) (n + 1)))
-    (D : ∀ (_r _p n : ℤ), Subobject (K.totalFiltration₂.X.X n))
+      F p n ⊓ (Subobject.pullback ((totalFiltration₂ K).X.d n (n + 1))).obj (F (p + r) (n + 1)))
+    (D : ∀ (_r _p n : ℤ), Subobject ((totalFiltration₂ K).X.X n))
     (hD : ∀ r p n : ℤ, D r p n = Z (r - 1) (p + 1) n ⊔
-      (Subobject.«exists» (K.totalFiltration₂.X.d (n - 1) n)).obj (Z (r - 1) (p - r + 1) (n - 1)))
-    (FH : ∀ (n _p : ℤ), Subobject (K.totalFiltration₂.X.homology n))
+      (Subobject.«exists» ((totalFiltration₂ K).X.d (n - 1) n)).obj (Z (r - 1) (p - r + 1) (n - 1)))
+    (FH : ∀ (n _p : ℤ), Subobject ((totalFiltration₂ K).X.homology n))
     (hFH : ∀ n p : ℤ, FH n p =
       imageSubobject
-        (HomologicalComplex.homologyMap (K.totalFiltration₂.filtration.ι.app (op p)) n))
+        (HomologicalComplex.homologyMap ((totalFiltration₂ K).filtration.ι.app (op p)) n))
     (E : CohomologicalSpectralSequence C 0)
     (hE : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
       cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n))) :
@@ -271,18 +273,19 @@ public theorem isBounded_and_converges_totalFiltration₂
       (E.page r hr).d (p, q) (p + r, q - r + 1) = 0) ∧
     (∀ p n : ℤ,
       IsGLB (Set.range fun r : ℕ =>
-          F p n ⊓ (Subobject.pullback (K.totalFiltration₂.X.d n (n + 1))).obj (F (p + r) (n + 1))
+          F p n ⊓ (Subobject.pullback ((totalFiltration₂ K).X.d n (n + 1))).obj (F (p + r) (n + 1))
             ⊔ F (p + 1) n)
-        (kernelSubobject (K.totalFiltration₂.X.d n (n + 1)) ⊓ F p n ⊔ F (p + 1) n) ∧
+        (kernelSubobject ((totalFiltration₂ K).X.d n (n + 1)) ⊓ F p n ⊔ F (p + 1) n) ∧
       IsLUB (Set.range fun r : ℕ =>
-          F p n ⊓ (Subobject.«exists» (K.totalFiltration₂.X.d (n - 1) n)).obj (F (p - r) (n - 1))
+          F p n ⊓ (Subobject.«exists» ((totalFiltration₂ K).X.d (n - 1) n)).obj (F (p - r) (n - 1))
             ⊔ F (p + 1) n)
-        (imageSubobject (K.totalFiltration₂.X.d (n - 1) n) ⊓ F p n ⊔ F (p + 1) n)) ∧
-    (∀ (P : ObjectProperty C) [P.IsWeakSerreClass] (r : ℤ) (hr : 0 ≤ r),
-      (∀ p q : ℤ, P ((E.page r hr).X (p, q))) → ∀ n : ℤ, P (K.totalFiltration₂.X.homology n)) :=
+        (imageSubobject ((totalFiltration₂ K).X.d (n - 1) n) ⊓ F p n ⊔ F (p + 1) n)) ∧
+    (∀ (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (r : ℤ) (hr : 0 ≤ r),
+      (∀ p q : ℤ, P ((E.page r hr).X (p, q))) → ∀ n : ℤ, P ((totalFiltration₂ K).X.homology n)) :=
   CochainComplex.isBounded_and_converges_of_isDegreewiseFinite _
-    (K.isDegreewiseFinite_totalFiltration₂ hK) F hF Z hZ D hD FH hFH E hE
+    ((isDegreewiseFinite_totalFiltration₂ K hK)) F hF Z hZ D hD FH hFH E hE
 
 end Convergence
 
 end HomologicalComplex₂
+end Stacks

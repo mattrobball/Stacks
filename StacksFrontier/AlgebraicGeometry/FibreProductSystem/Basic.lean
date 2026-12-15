@@ -67,6 +67,7 @@ asserts the whole of Noetherian approximation, of which this file is one step.
 * [Stacks Project, Tag 01Z0](https://stacks.math.columbia.edu/tag/01Z0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -148,7 +149,7 @@ theorem exists_stage_lift_of_isColimit [IsFiltered K] (hc : IsColimit c)
     hS (Finset.mem_image_of_mem j (Finset.mem_univ l))
   exact ⟨S, fun l => F.map (hφ l).some (y l), fun l => by simp [hy l]⟩
 
-open AlgebraicGeometry in
+open _root_.AlgebraicGeometry in
 /-- **Tag 01Z9 for the system of fibre products.**  A finite union of standard opens of
 `Spec (F.obj j)` whose defining elements become, in `R`, the images of elements of `B` on which
 `B` and `R` have the same localization, maps by an open immersion to `Spec (B ×_R F.obj j)`.
@@ -163,10 +164,11 @@ theorem isOpenImmersion_iSup_basicOpen_comp_specMap_snd
     IsOpenImmersion
       ((⨆ l, PrimeSpectrum.basicOpen (f l) : (Spec (F.obj j)).Opens).ι ≫
         Spec.map ((fibreProductSystemSnd c s).app j)) :=
-  isOpenImmersion_iSup_basicOpen_comp_SpecMap_of_isPullback s.hom
+  AlgebraicGeometry.isOpenImmersion_iSup_basicOpen_comp_SpecMap_of_isPullback s.hom
     ((fibreProductSystemFst c s).app j).hom ((fibreProductSystemSnd c s).app j).hom
     (c.ι.app j).hom (by simpa using isPullback_fibreProductSystem c s j) f g hfg hloc
 
 end RingFibreProduct
 
 end
+end Stacks

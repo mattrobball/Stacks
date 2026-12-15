@@ -34,6 +34,7 @@ results use incompatible `open` directives and are kept in the sections `Unibran
 * [The Stacks Project, Tag 06DM](https://stacks.math.columbia.edu/tag/06DM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -60,7 +61,7 @@ private theorem unique_maximal_iff_unique_minimal_of_incidence
 
 section Unibranch
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 private theorem existsUnique_mem_of_bijOn {α β : Type*} {s : Set α} {t : Set β}
     {f : α → β} (h : Set.BijOn f s t) (ht : ∃! y, y ∈ t) : ∃! x, x ∈ s := by
@@ -183,7 +184,7 @@ end Unibranch
 
 section GeometricallyUnibranch
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 -- The image of a fibre map is a field: it contains the separable closure and is algebraic over it.
 private theorem fibre_kernel_isMaximal
@@ -442,3 +443,4 @@ theorem isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
 end GeometricallyUnibranch
 
 end
+end Stacks

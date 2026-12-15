@@ -130,7 +130,7 @@ theorem appLE_germ_eq {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Open
 
 /-- A bijective ring homomorphism induces an injection on ideals. -/
 private theorem ideal_map_cancel {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
-    (hφ : Function.Bijective φ) {I J : Ideal R} (h : I.map φ = J.map φ) : I = J := by
+    (hφ : Function.Bijective φ) {I J : _root_.Ideal R} (h : I.map φ = J.map φ) : I = J := by
   have hker : RingHom.ker φ = ⊥ := (RingHom.injective_iff_ker_eq_bot φ).mp hφ.1
   have := congrArg (Ideal.comap φ) h
   rwa [Ideal.comap_map_of_surjective _ hφ.2, Ideal.comap_map_of_surjective _ hφ.2,
@@ -138,7 +138,7 @@ private theorem ideal_map_cancel {R S : Type*} [CommRing R] [CommRing S] (φ : R
 
 /-- Off the support of an ideal sheaf its stalk is the unit ideal. -/
 theorem idealStalk_eq_top_of_notMem_support {Y : Scheme.{u}} (I : Y.IdealSheafData) {ξ : Y}
-    (hξ : ξ ∉ (I.support : Set Y)) : IdealSheafData.stalk I ξ = ⊤ := by
+    (hξ : ξ ∉ (I.support : Set Y)) : AlgebraicGeometry.IdealSheafData.stalk I ξ = ⊤ := by
   obtain ⟨V, hξV⟩ := Stacks.Divisors.exists_affineOpens_mem ξ
   rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I ξ V hξV]
   have hξ' : ¬ ∀ a ∈ (I.ideal V : Set Γ(Y, (V : Y.Opens))), ξ ∉ Y.basicOpen a := fun hh =>
@@ -150,7 +150,7 @@ theorem idealStalk_eq_top_of_notMem_support {Y : Scheme.{u}} (I : Y.IdealSheafDa
 
 /-- The order of vanishing of the inverse `b` of a rational function `a`, given as `a * b = 1`,
 is the negative of the order of vanishing of `a`. -/
-theorem ord_inv_eq_neg {Y : Scheme.{u}} [IsIntegral Y] [IsLocallyNoetherian Y]
+theorem ord_inv_eq_neg {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y]
     {a b : Y.functionField} (hab : a * b = 1) (ξ : Y) : Y.ord b ξ = -Y.ord a ξ := by
   rw [eq_inv_of_mul_eq_one_right hab, Scheme.ord_inv]
 
@@ -175,7 +175,7 @@ def sectionLaurentHom {X : Scheme.{u}} (U : X.Opens) (g : (Γ(X, U))ˣ) :
 morphism of that section. -/
 theorem sectionLaurentHom_comp_puncturedChart {X : Scheme.{u}} (U : X.Opens)
     (g : (Γ(X, U))ˣ) :
-    sectionLaurentHom U g ≫ projectiveLinePuncturedChart (ULift.{u} ℤ) =
+    sectionLaurentHom U g ≫ AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ) =
       sectionChartHom U ↑g := by
   have key : CommRingCat.ofHom (Polynomial.toLaurent (R := ULift.{u} ℤ)) ≫
       CommRingCat.ofHom
@@ -195,7 +195,7 @@ theorem sectionLaurentHom_comp_puncturedChart {X : Scheme.{u}} (U : X.Opens)
 /-- Inversion on the punctured line replaces a unit section by its inverse. -/
 theorem sectionLaurentHom_comp_inversionIso {X : Scheme.{u}} (U : X.Opens)
     (g : (Γ(X, U))ˣ) :
-    sectionLaurentHom U g ≫ (projectiveLineInversionIso (ULift.{u} ℤ)).hom =
+    sectionLaurentHom U g ≫ (AlgebraicGeometry.projectiveLineInversionIso (ULift.{u} ℤ)).hom =
       sectionLaurentHom U g⁻¹ := by
   have key : CommRingCat.ofHom
         (LaurentPolynomial.invert (R := ULift.{u} ℤ)).toRingEquiv.toRingHom ≫
@@ -221,8 +221,8 @@ theorem sectionLaurentHom_comp_inversionIso {X : Scheme.{u}} (U : X.Opens)
 attached to the inverse section: the gluing of the projective line inverts the coordinate. -/
 theorem sectionChartHom_comp_projectiveLineYChart {X : Scheme.{u}} (U : X.Opens)
     (g : (Γ(X, U))ˣ) :
-    sectionChartHom U ↑g⁻¹ ≫ projectiveLineYChart (ULift.{u} ℤ) =
-      sectionChartHom U ↑g ≫ projectiveLineXChart (ULift.{u} ℤ) := by
+    sectionChartHom U ↑g⁻¹ ≫ AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ) =
+      sectionChartHom U ↑g ≫ AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ) := by
   rw [← sectionLaurentHom_comp_puncturedChart U g⁻¹, ← sectionLaurentHom_comp_inversionIso,
     ← sectionLaurentHom_comp_puncturedChart U g, Category.assoc, Category.assoc,
     AlgebraicGeometry.projectiveLineInversion_comp_charts]
@@ -236,7 +236,7 @@ theorem sectionToAffineLine_inv_comp_affineYChart {X S : Scheme.{u}} (sX : X ⟶
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc,
       show affineYChart S ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveLine (ULift.{u} ℤ))) = pullback.fst _ _ from
+          (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) = pullback.fst _ _ from
         affineYChart_comp S,
       sectionToAffineLine, pullback.lift_fst]
     exact (sectionToLine_comp sX U ↑g).symm
@@ -287,7 +287,7 @@ theorem idealStalk_eq_span_germ_lineChartCoordinate {S : Scheme.{u}}
     (hI : ∀ V : (affineLineOver S).affineOpens, (I.comap h).ideal V =
       Ideal.span {(affineLineOver S).presheaf.map (homOfLE le_top).op (affineCoordinate S)})
     (z : relativeProjectiveLine S) (hz : z ∈ h ''ᵁ ⊤) :
-    IdealSheafData.stalk I z =
+    AlgebraicGeometry.IdealSheafData.stalk I z =
       Ideal.span
         {((relativeProjectiveLine S).presheaf.germ (h ''ᵁ ⊤) z hz) (lineChartCoordinate h)} := by
   have hzr : z ∈ Set.range h.base := by
@@ -315,7 +315,7 @@ theorem idealStalk_comap_eq_span_germ_lineChartCoordinate {S Y : Scheme.{u}}
     (hI : ∀ V : (affineLineOver S).affineOpens, (I.comap h).ideal V =
       Ideal.span {(affineLineOver S).presheaf.map (homOfLE le_top).op (affineCoordinate S)})
     (k : Y ⟶ relativeProjectiveLine S) (ξ : Y) (hξ : ξ ∈ k ⁻¹ᵁ (h ''ᵁ ⊤)) :
-    IdealSheafData.stalk (I.comap k) ξ =
+    AlgebraicGeometry.IdealSheafData.stalk (I.comap k) ξ =
       Ideal.span {(Y.presheaf.germ (k ⁻¹ᵁ (h ''ᵁ ⊤)) ξ hξ)
                     (k.appLE (h ''ᵁ ⊤) (k ⁻¹ᵁ (h ''ᵁ ⊤)) le_rfl (lineChartCoordinate h))} := by
   rw [AlgebraicGeometry.IdealSheafData.stalk_comap I k ξ,
@@ -431,7 +431,7 @@ theorem graphPreimage_le_preimage_image_chart
   exact ⟨sectionToAffineLine sX U t x, trivial, rfl⟩
 
 /-- On the function field, the pulled-back section equals the pulled-back chart coordinate. -/
-private theorem germToFunctionField_eq_chart [IsIntegral (graphClosure sX U ↑g)]
+private theorem germToFunctionField_eq_chart [AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g)]
     [Nonempty (graphPreimage sX U ↑g)]
     (hηW : genericPoint (graphClosure sX U ↑g) ∈ graphPreimage sX U ↑g)
     (h : affineLineOver S ⟶ relativeProjectiveLine S) [IsOpenImmersion h] (t : Γ(X, U))
@@ -455,11 +455,11 @@ end Graph
 section Fibre
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S)
-  [LocallyOfFiniteType sX] [IsIntegral X] (U : X.Opens) (g : (Γ(X, U))ˣ) [QuasiCompact U.ι]
-  [IsIntegral (graphClosure sX U ↑g)] [LocallyOfFiniteType (graphBaseMorphism sX U ↑g)]
+  [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral X] (U : X.Opens) (g : (Γ(X, U))ˣ) [QuasiCompact U.ι]
+  [AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g)] [LocallyOfFiniteType (graphBaseMorphism sX U ↑g)]
   [IsLocallyNoetherian (graphClosure sX U ↑g)] [Nonempty (graphPreimage sX U ↑g)]
 
-omit [LocallyOfFiniteType sX] [IsIntegral X] in
+omit [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral X] in
 /-- At a codimension-one point of the fibre of a chart divisor, the order of vanishing of the
 pulled-back section is the coefficient of the cycle of that fibre. -/
 theorem ord_eq_cycleAssociatedToClosedSubscheme_apply_of_chart
@@ -500,7 +500,7 @@ theorem ord_eq_cycleAssociatedToClosedSubscheme_apply_of_chart
   · exact idealStalk_comap_eq_span_germ_lineChartCoordinate h I hI
       (graphLineProjection sX U ↑g) ξ hξA
 
-omit [LocallyOfFiniteType sX] [IsIntegral X] [LocallyOfFiniteType (graphBaseMorphism sX U ↑g)] in
+omit [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral X] [LocallyOfFiniteType (graphBaseMorphism sX U ↑g)] in
 /-- Away from the fibre of a chart divisor the pulled-back section is a unit, so its order of
 vanishing is zero. -/
 theorem ord_eq_zero_of_notMem_support_of_chart
@@ -521,7 +521,7 @@ theorem ord_eq_zero_of_notMem_support_of_chart
   have hgf := germToFunctionField_eq_chart sX U g hηW h t hfac
   have hstalk := idealStalk_comap_eq_span_germ_lineChartCoordinate h I hI
     (graphLineProjection sX U ↑g) ξ hξA
-  have htop : IdealSheafData.stalk (I.comap (graphLineProjection sX U ↑g)) ξ = ⊤ := by
+  have htop : AlgebraicGeometry.IdealSheafData.stalk (I.comap (graphLineProjection sX U ↑g)) ξ = ⊤ := by
     refine idealStalk_eq_top_of_notMem_support _ ?_
     rw [← Scheme.IdealSheafData.range_subschemeι]
     exact hξ
@@ -550,11 +550,11 @@ The rational function is the one of Tag 01RU, carried to
 `AlgebraicGeometry.Scheme.functionField` by `Stacks.Chow.rationalFunctionsEquivFunctionField`,
 as in part (5). -/
 theorem principalDivisorCycle_graphClosure_eq_sub (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsIntegral X] (U : X.Opens) (g : (Γ(X, U))ˣ)
+    (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral X] (U : X.Opens) (g : (Γ(X, U))ˣ)
     [QuasiCompact U.ι] (n : ℤ) (hd : GraphPreimageDense sX U ↑g)
-    (hYint : IsIntegral (graphClosure sX U ↑g))
+    (hYint : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g))
     (hYft : LocallyOfFiniteType (graphBaseMorphism sX U ↑g)) :
-    letI : IsIntegral (graphClosure sX U ↑g) := hYint
+    letI : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g) := hYint
     letI : LocallyOfFiniteType (graphBaseMorphism sX U ↑g) := hYft
     ∀ hYdim : schemeDeltaDimension C (graphBaseMorphism sX U ↑g) = (n : EInt),
       principalDivisorCycle C (graphBaseMorphism sX U ↑g) hYdim

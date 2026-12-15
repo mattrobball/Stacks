@@ -46,13 +46,15 @@ excision `H^i_{T ∩ V}(V) = H^i_{T ∩ V}(X ∖ T')` with `T' = T ∖ V`, so `�
   Lemma 2.2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **A nonempty closed subset of a Noetherian quasi-sober `T₀` space has a maximal point**: a
 point `η ∈ T` which is generalized by no other point of `T`. Take a component of `T` maximal
@@ -89,9 +91,9 @@ invertible, an open `U ⊆ X`, a maximal point `η` of `X ∖ U`, a bound `c` fo
 `i > c + 2 dim 𝒪_{X,η}`: every class of `H^i_{X∖U}(X, 𝓕)` restricts to zero in
 `H^i_{V∖U}(V, 𝓕)` for some open neighbourhood `V` of `η`. -/
 def GenericPointSupportKilling (n : ℕ) : Prop :=
-  ∀ (X : Scheme.{u}) [IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
     ∀ (U : X.Opens) (η : X), η ∉ U → (∀ x : X, η ∈ closure ({x} : Set X) → x ∉ U → x = η) →
-      ∀ c : WithBot ℕ∞, IsTorsionVanishingBound (Spec (.of (X.residueField η))) n c →
+      ∀ c : WithBot ℕ∞, IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (X.residueField η))) n c →
         ∀ F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
           (∀ (T : X.Etale) (x : F.obj.obj (op T)), n • x = 0) →
             ∀ i : ℕ, c + 2 * ringKrullDim (X.presheaf.stalk η) < i →
@@ -105,9 +107,9 @@ variable {n : ℕ}
 /-- **Exposé XVIII-A, Lemma 2.2, with supports**, from the local statement: for every open
 `U ⊆ X`, `H^i_{X∖U}(X, 𝓕) = 0` as soon as `i > sup_{t ∉ U} (c(t) + 2 dim 𝒪_{X,t})`. -/
 theorem isZero_rightDerived_opensSupport_of_genericPointSupportKilling
-    (h : GenericPointSupportKilling.{u} n) (X : Scheme.{u}) [IsNoetherian X]
+    (h : GenericPointSupportKilling.{u} n) (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hn : IsUnit (n : Γ(X, ⊤))) (c : X → WithBot ℕ∞)
-    (hc : ∀ x, IsTorsionVanishingBound (Spec (.of (X.residueField x))) n (c x))
+    (hc : ∀ x, IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (X.residueField x))) n (c x))
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : ∀ (T : X.Etale) (x : F.obj.obj (op T)), n • x = 0) (U : X.Opens) :
     ∀ i : ℕ, (⨆ (x : X) (_ : x ∉ U), (c x + 2 * ringKrullDim (X.presheaf.stalk x))) < i →
@@ -173,3 +175,4 @@ theorem localToGlobalVanishingBound_of_genericPointSupportKilling
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -68,25 +68,26 @@ preserves quasi-coherence (Stacks 01BG, `Stacks.Modules.isQuasicoherent_pullback
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
 namespace AlgebraicGeometry
 
 /-- Open subsets of a scheme such that every point lies in one of them have supremum `⊤`. -/
-private theorem iSup_eq_top_of_forall_exists_mem {S : Scheme.{u}} {ι : Sort*} (W : ι → S.Opens)
+private theorem iSup_eq_top_of_forall_exists_mem {S : AlgebraicGeometry.Scheme.{u}} {ι : Sort*} (W : ι → S.Opens)
     (h : ∀ x : S, ∃ i, x ∈ W i) : ⨆ i, W i = ⊤ :=
   eq_top_iff.mpr fun x _ ↦ Opens.mem_iSup.mpr (h x)
 
 /-- A Zariski covering family consists of open immersions whose ranges cover the scheme. -/
-private theorem isOpenImmersion_and_exists_mem_range_of_mem_zariskiPrecoverage {S : Scheme.{u}}
-    {I : Type*} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
-    (hf : Presieve.ofArrows X f ∈ Scheme.zariskiPrecoverage.{u} S) :
-    (∀ x : S, ∃ i, x ∈ Set.range (f i)) ∧ ∀ i, IsOpenImmersion (f i) := by
+private theorem isOpenImmersion_and_exists_mem_range_of_mem_zariskiPrecoverage {S : AlgebraicGeometry.Scheme.{u}}
+    {I : Type*} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} S) :
+    (∀ x : S, ∃ i, x ∈ Set.range (f i)) ∧ ∀ i, AlgebraicGeometry.IsOpenImmersion (f i) := by
   simpa using hf
 
 /-- **Quasi-coherence is a local property, Modules Definition 01BE.**  A sheaf of modules on a
@@ -96,11 +97,11 @@ quasi-coherent.
 The covering fed to `Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_of_presentations`
 is the family of affine opens contained in some member, which covers because the affine opens are
 a basis. -/
-public theorem isQuasicoherent_of_restrict_openCover {S : Scheme.{u}} (M : S.Modules)
+public theorem isQuasicoherent_of_restrict_openCover {S : AlgebraicGeometry.Scheme.{u}} (M : S.Modules)
     {ι : Type*} (W : ι → S.Opens) (hW : ⨆ i, W i = ⊤)
     (h : ∀ i, (M.restrict (W i).ι).IsQuasicoherent) : M.IsQuasicoherent := by
   refine Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_of_presentations M
-    (fun V : {U : S.Opens // IsAffineOpen U ∧ ∃ i, U ≤ W i} ↦ (V : S.Opens)) ?_ fun V ↦ ?_
+    (fun V : {U : S.Opens // AlgebraicGeometry.IsAffineOpen U ∧ ∃ i, U ≤ W i} ↦ (V : S.Opens)) ?_ fun V ↦ ?_
   · refine iSup_eq_top_of_forall_exists_mem _ fun x ↦ ?_
     have hx : x ∈ (⨆ i, W i) := hW ▸ trivial
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp hx
@@ -112,8 +113,8 @@ public theorem isQuasicoherent_of_restrict_openCover {S : Scheme.{u}} (M : S.Mod
       have h2 : ((M.restrict (W i).ι).restrict (S.homOfLE hUi)).IsQuasicoherent :=
         have := h i; inferInstance
       exact Stacks.Descent.isQuasicoherent_of_iso
-        (((Scheme.Modules.restrictFunctorComp (S.homOfLE hUi) (W i).ι).app M).symm ≪≫
-          (Scheme.Modules.restrictFunctorCongr (S.homOfLE_ι hUi)).app M) h2
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (S.homOfLE hUi) (W i).ι).app M).symm ≪≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (S.homOfLE_ι hUi)).app M) h2
     exact (Stacks.AlgebraicGeometry.AffinePushforward.nonempty_presentation_of_isoSpec
       hU.isoSpec _).some
 
@@ -125,19 +126,19 @@ quasi-coherence of Modules Definition 01BE.
 A member `f i : X i ⟶ S` of the family is the inclusion of its open range composed with an
 isomorphism, so the pullback along the inclusion is a pullback of the pullback along `f i`, and
 pullback preserves quasi-coherence by Stacks 01BG. -/
-public theorem isQuasicoherent_of_zariskiCovering {S : Scheme.{u}} {I : Type*}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.zariskiPrecoverage.{u} S) (M : S.Modules)
-    (h : ∀ i, ((Scheme.Modules.pullback (f i)).obj M).IsQuasicoherent) : M.IsQuasicoherent := by
+public theorem isQuasicoherent_of_zariskiCovering {S : AlgebraicGeometry.Scheme.{u}} {I : Type*}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} S) (M : S.Modules)
+    (h : ∀ i, ((AlgebraicGeometry.Scheme.Modules.pullback (f i)).obj M).IsQuasicoherent) : M.IsQuasicoherent := by
   have hu := isOpenImmersion_and_exists_mem_range_of_mem_zariskiPrecoverage hf
   have := hu.2
   refine isQuasicoherent_of_restrict_openCover M (fun i ↦ (f i).opensRange) ?_ fun i ↦ ?_
   · exact iSup_eq_top_of_forall_exists_mem _ hu.1
   · refine Stacks.Descent.isQuasicoherent_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback ((f i).opensRange).ι).app M).symm ?_
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback ((f i).opensRange).ι).app M).symm ?_
     refine Stacks.Descent.isQuasicoherent_of_iso
-      ((Scheme.Modules.pullbackComp (f i).isoOpensRange.inv (f i)).app M ≪≫
-        (Scheme.Modules.pullbackCongr (Scheme.Hom.isoOpensRange_inv_comp (f i))).app M) ?_
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (f i).isoOpensRange.inv (f i)).app M ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp (f i))).app M) ?_
     exact Stacks.Modules.isQuasicoherent_pullback (f i).isoOpensRange.inv _ (h i)
 
 /-- **Stacks 023E, the `moreover` assertion, with no hypothesis.**  For every Zariski covering
@@ -148,9 +149,9 @@ Stacks 023E makes two assertions in one statement — that every descent datum o
 sheaves for an open covering is **effective**, and *moreover* that this functor is **fully
 faithful**; this declaration is the second.  The first is `AlgebraicGeometry.isEffective_zariski`,
 in `StacksFrontier/AlgebraicGeometry/Descent/ZariskiModuleDescentEffective.lean`. -/
-public theorem nonempty_fullyFaithful_canonicalDescentFunctor_zariski {S : Scheme.{u}}
-    {I : Type v} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.zariskiPrecoverage.{u} S) :
+public theorem nonempty_fullyFaithful_canonicalDescentFunctor_zariski {S : AlgebraicGeometry.Scheme.{u}}
+    {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} S) :
     Nonempty (canonicalDescentFunctor f).FullyFaithful :=
   Stacks.Descent.nonempty_fullyFaithful_canonicalDescentFunctor_of_fullyFaithful
     ((Pseudofunctor.isPrestackFor_ofArrows_iff modulePullbackPseudofunctor f).mp
@@ -175,14 +176,14 @@ It is stated here as a named `Prop` because the gluing that proves it is built o
 file; the proof is `AlgebraicGeometry.zariskiEssSurjToDescentDataOpens`, in
 `StacksFrontier/AlgebraicGeometry/Descent/ZariskiModuleDescentEffective.lean`. -/
 public abbrev ZariskiEssSurjToDescentDataOpens : Prop :=
-  ∀ {S : Scheme.{u}} {ι : Type u} (W : ι → S.Opens), ⨆ i, W i = ⊤ →
+  ∀ {S : AlgebraicGeometry.Scheme.{u}} {ι : Type u} (W : ι → S.Opens), ⨆ i, W i = ⊤ →
     (modulePullbackPseudofunctor.toDescentData fun i ↦ (W i).ι).EssSurj
 
 /-- The sieve generated by a family of open immersions is the sieve generated by the inclusions
 of the open ranges that occur, *reindexed by those opens themselves*.  Reindexing this way puts
 the index type in the universe of the scheme, which is what a glueing datum needs. -/
-public lemma sieve_generate_opensRangeSet {S : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
-    (f : ∀ i, X i ⟶ S) [∀ i, IsOpenImmersion (f i)] :
+public lemma sieve_generate_opensRangeSet {S : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}}
+    (f : ∀ i, X i ⟶ S) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] :
     Sieve.generate (Presieve.ofArrows X f) =
       Sieve.generate (Presieve.ofArrows
         (fun V : {V : S.Opens // ∃ i, (f i).opensRange = V} ↦ (V.val).toScheme)
@@ -193,12 +194,12 @@ public lemma sieve_generate_opensRangeSet {S : Scheme.{u}} {I : Type v} {X : I �
     exact ⟨_, (f i).isoOpensRange.hom, _,
       Presieve.ofArrows.mk (⟨(f i).opensRange, i, rfl⟩ :
         {V : S.Opens // ∃ i, (f i).opensRange = V}),
-      Scheme.Hom.isoOpensRange_hom_ι (f i)⟩
+      AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι (f i)⟩
   · rw [Sieve.generate_le_iff]
     rintro Y g ⟨V⟩
     obtain ⟨V, i, rfl⟩ := V
     exact ⟨_, (f i).isoOpensRange.inv, _, Presieve.ofArrows.mk i,
-      Scheme.Hom.isoOpensRange_inv_comp (f i)⟩
+      AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp (f i)⟩
 
 /-- **From a covering by open subschemes to an arbitrary Zariski covering family.**  Granting
 `AlgebraicGeometry.ZariskiEssSurjToDescentDataOpens`, the functor
@@ -212,8 +213,8 @@ essentially surjective by hypothesis, fully faithful by
 `AlgebraicGeometry.isPrestackFor_zariski` — and being an equivalence depends only on the
 generated sieve, by `CategoryTheory.Pseudofunctor.isStackFor_iff_of_sieve_eq`. -/
 public theorem essSurj_toDescentData_zariski (hess : ZariskiEssSurjToDescentDataOpens.{u})
-    {S : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.zariskiPrecoverage.{u} S) :
+    {S : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} S) :
     (modulePullbackPseudofunctor.toDescentData f).EssSurj := by
   have hu := isOpenImmersion_and_exists_mem_range_of_mem_zariskiPrecoverage hf
   have := hu.2
@@ -224,8 +225,8 @@ public theorem essSurj_toDescentData_zariski (hess : ZariskiEssSurjToDescentData
     iSup_eq_top_of_forall_exists_mem _ hmem
   have hpre : Presieve.ofArrows
       (fun V : {V : S.Opens // ∃ i, (f i).opensRange = V} ↦ (V.val).toScheme)
-      (fun V ↦ (V.val).ι) ∈ Scheme.zariskiPrecoverage.{u} S := by
-    rw [Scheme.ofArrows_mem_precoverage_iff]
+      (fun V ↦ (V.val).ι) ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} S := by
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun V ↦ inferInstance⟩
     obtain ⟨V, hV⟩ := hmem x
     obtain ⟨y, hy⟩ : x ∈ Set.range (V.val).ι.base := by rw [(V.val).range_ι]; exact hV
@@ -257,9 +258,9 @@ whole assertion over that one hypothesis.  The hypothesis is discharged in
 `StacksFrontier/AlgebraicGeometry/Descent/ZariskiModuleDescentEffective.lean`, and the
 unconditional form is `AlgebraicGeometry.isEffective_zariski` there. -/
 public theorem isEffective_of_zariskiEssSurjToDescentDataOpens
-    (hess : ZariskiEssSurjToDescentDataOpens.{u}) {S : Scheme.{u}} {I : Type v}
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
-    (hf : Presieve.ofArrows X f ∈ Scheme.zariskiPrecoverage.{u} S)
+    (hess : ZariskiEssSurjToDescentDataOpens.{u}) {S : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} S)
     (D : QuasicoherentDescentData f) : D.IsEffective :=
   have := essSurj_toDescentData_zariski hess f hf
   Stacks.Descent.isEffective_of_essSurj
@@ -268,3 +269,4 @@ public theorem isEffective_of_zariskiEssSurjToDescentDataOpens
 end AlgebraicGeometry
 
 end
+end Stacks

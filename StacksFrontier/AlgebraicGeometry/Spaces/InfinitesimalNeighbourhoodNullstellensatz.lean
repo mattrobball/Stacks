@@ -49,17 +49,19 @@ the Nullstellensatz `ℐ_Yⁿ ⊆ ℐ_Z` of
 * [Stacks Project, Tag 07UK](https://stacks.math.columbia.edu/tag/07UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `n`-th power of an ideal sheaf is the corresponding submodule of the unit module. -/
 private theorem idealPowSubmodule_unit_eq (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -75,11 +77,11 @@ private theorem idealPowSubmodule_unit_eq (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
 because `𝒪_F` and `ℐ` are. -/
 theorem isQuasicoherentOnSite_idealPow (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (I : IdealSheaves B S hS F hF)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) (n : ℕ) :
-    (Stacks.Sites.idealPow (O := (smallEtaleRingedSite B S hS F hF).O) I
-      n).toSheafOfModules.IsQuasicoherentOnSite := by
-  have hunit : (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS F hF).O))).IsQuasicoherentOnSite :=
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (n : ℕ) :
+    (SheafOfModules.IsQuasicoherentOnSite (Stacks.Sites.idealPow (O := (smallEtaleRingedSite B S hS F hF).O) I
+      n).toSheafOfModules) := by
+  have hunit : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
+      (smallEtaleRingedSite B S hS F hF).O)))) :=
     isQuasicoherentOnSite_of_isCartesianOnAffineCharts _ isCartesianOnAffineCharts_unit
   have h := isQuasicoherentOnSite_idealPowSubmodule B S hS F hF I _ hunit hI n
   rwa [← idealPowSubmodule_unit_eq B S hS F hF I n]
@@ -88,8 +90,8 @@ theorem isQuasicoherentOnSite_idealPow (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 for a quasi-coherent sheaf of ideals `ℐ`. -/
 theorem idealPow_obj_eq_pow_of_isAffine (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (I : IdealSheaves B S hS F hF)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) (n : ℕ) {U : SmallEtale B S hS F}
-    (hU : IsAffine (chartScheme U)) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (n : ℕ) {U : SmallEtale B S hS F}
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     chartSectionIdeal B S hS F hF
         (Stacks.Sites.idealPow (O := (smallEtaleRingedSite B S hS F hF).O) I n) U =
       chartSectionIdeal B S hS F hF I U ^ n := by
@@ -164,7 +166,7 @@ theorem definingIdealSheaf_preimage_infinitesimalNeighbourhood_le {X Y : Algebra
     have hxW : chartRestrict (hF := Y.property) a x ∈ definingIdealAt B S hS Y
         (preimageClosedSubspace f (infinitesimalNeighbourhood B S hS X T n)) (op W) :=
       chartIdeal_map_mem B S hS Y.obj Y.property (definingIdealSheaf B S hS Y _) a hx
-    have hVaff' : IsAffine (chartScheme V) := hVaff
+    have hVaff' : AlgebraicGeometry.IsAffine (chartScheme V) := hVaff
     have h1 := definingIdealAt_preimage_eq_map B S hS f
       (infinitesimalNeighbourhood B S hS X T n) V W q hq
     have h3 := definingIdealAt_preimage_eq_map B S hS f T V W q hq
@@ -210,7 +212,7 @@ theorem infinitesimalNeighbourhood_preimage_le {X Y : AlgebraicSpaces B S hS} (f
 /-- **The Nullstellensatz for closed subspaces of a Noetherian algebraic space.** If every point
 of a closed subspace `Z` lies in a closed subspace `Y`, then `Z` lies in some infinitesimal
 neighbourhood `Y⁽ⁿ⁾` of `Y`. -/
-theorem exists_le_infinitesimalNeighbourhood (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_le_infinitesimalNeighbourhood (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.obj)
     (Z Y : ClosedSubspaces B S hS X.obj)
     (h : subspacePointSet B S hS X.obj Z.val ⊆ subspacePointSet B S hS X.obj Y.val) :
@@ -227,7 +229,7 @@ theorem exists_le_infinitesimalNeighbourhood (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- **The Nullstellensatz relative to a morphism.** Let `p : W ⟶ X` be a morphism from a
 Noetherian algebraic space, `T ⊆ X` a closed subspace and `Z ⊆ W` a closed subspace whose points
 all lie over `T`. Then `Z ⊆ p⁻¹(T⁽ⁿ⁾)` for some `n`. -/
-theorem exists_le_preimage_infinitesimalNeighbourhood (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_le_preimage_infinitesimalNeighbourhood (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X W : AlgebraicSpaces B S hS} (hN : IsNoetherian B S hS hZ W.obj) (p : W ⟶ X)
     (Z : ClosedSubspaces B S hS W.obj) (T : ClosedSubspaces B S hS X.obj)
     (h : subspacePointSet B S hS W.obj Z.val ⊆
@@ -239,3 +241,4 @@ theorem exists_le_preimage_infinitesimalNeighbourhood (hZ : B.Contains (⊤_ Sch
 end AlgebraicGeometry.Space
 
 end
+end Stacks

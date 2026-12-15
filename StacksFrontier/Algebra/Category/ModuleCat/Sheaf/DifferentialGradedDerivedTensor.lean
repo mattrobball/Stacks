@@ -101,13 +101,15 @@ Three properties of these functors:
 * [Stacks Project, Tag 0FT5](https://stacks.math.columbia.edu/tag/0FT5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m v u t' a' m' v' u' t'' a'' m'' v'' u'' d e d' e' d'' e''
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- A morphism of cochain complexes of sheaves of modules is an isomorphism on cohomology
 sheaves when the `n`-th cohomology sheaf functor carries it to an isomorphism for every integer
@@ -496,3 +498,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

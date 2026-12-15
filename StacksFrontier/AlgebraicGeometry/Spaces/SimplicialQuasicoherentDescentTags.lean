@@ -28,10 +28,10 @@ records the tags.
 
 @[expose] public section
 
-open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 add_to_stacks 0DHF
-  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.isWeakSerreClass_and_derivedPullback_equivalence
+  isWeakSerreClass_and_derivedPullback_equivalence
 
 add_to_stacks 0DHE
   isIso_unit_and_isZero_rightDerived_of_isHypercoveringAugmentation
@@ -39,8 +39,8 @@ add_to_stacks 0DHE
 add_to_stacks 0DHD
   descent_quasicoherent_of_isHypercoveringAugmentation
 
-add_to_stacks 0DHC AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationSquareTwoIso
+add_to_stacks 0DHC bigFppfAugmentationSquareTwoIso
 
-add_to_stacks 0DH5 AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.bigFppfAugmentationSquareIso
+add_to_stacks 0DH5 bigFppfAugmentationSquareIso
 
 end

@@ -47,18 +47,20 @@ part of the package of algebras, and the nonnegative ones reduce to the statemen
 `exteriorPower`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {F : SheafOfModules.{u} (toRingCat X.J X.O)}
+  {F : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
 
 /-- **The exterior powers of a finite free sheaf of modules vanish above the rank.** If `F` is
 isomorphic to the free module on a finite index type `ι`, then `⋀ⁿF` is a zero object for every
@@ -67,7 +69,7 @@ subsets of `ι`, and there are none. -/
 @[sga "6 VII 4.1" "special case"]
 theorem isZero_exteriorPiece_of_card_lt
     (A : SheafOfModules.TensorExteriorSymmetricAlgebras X.J F) (ι : Type u) [Finite ι]
-    (e : F ≅ SheafOfModules.free (R := toRingCat X.J X.O) ι) (n : ℤ)
+    (e : F ≅ SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat X.J X.O) ι) (n : ℤ)
     (hn : (Nat.card ι : ℤ) < n) :
     IsZero (A.exterior.piece n) := by
   classical
@@ -78,7 +80,7 @@ theorem isZero_exteriorPiece_of_card_lt
       rw [ENat.card_eq_coe_natCard]
       exact_mod_cast hn))
   exact IsZero.of_iso
-    (_root_.SheafOfModules.isZero_free_of_isEmpty (R := toRingCat X.J X.O)
+    (Root.SheafOfModules.isZero_free_of_isEmpty (R := CategoryTheory.Sheaf.toRingCat X.J X.O)
       ↥(Set.powersetCard ι m))
     (Stacks.SheafOfModules.exteriorPowerFreeIsoOfIso X.J m A e)
 
@@ -87,7 +89,7 @@ direct summand of a finite free module.** In negative degrees the piece vanishes
 nonnegative degrees it is the exterior power, which is itself free of finite rank. -/
 theorem isFiniteFreeSummand_exteriorPiece
     (A : SheafOfModules.TensorExteriorSymmetricAlgebras X.J F) (ι : Type u) [Finite ι]
-    (e : F ≅ SheafOfModules.free (R := toRingCat X.J X.O) ι) (n : ℤ) :
+    (e : F ≅ SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat X.J X.O) ι) (n : ℤ) :
     IsFiniteFreeSummand X (A.exterior.piece n) := by
   rcases lt_or_ge n 0 with hn | hn
   · exact IsFiniteFreeSummand.of_isZero X
@@ -98,3 +100,4 @@ theorem isFiniteFreeSummand_exteriorPiece
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

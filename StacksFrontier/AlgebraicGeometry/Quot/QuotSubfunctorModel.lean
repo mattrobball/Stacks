@@ -41,15 +41,17 @@ algebraic space as soon as a model of `Quot_{F/X/B}` is.
 * [Stacks Project, Tag 02WY](https://stacks.math.columbia.edu/tag/02WY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSitePresheafModel
 
@@ -122,3 +124,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

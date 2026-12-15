@@ -117,7 +117,7 @@ private def numerator (ξ : Hgroup X.ringCatSheaf ⊤ p F) : twistedCohomologyMo
 
 /-- The numerator is homogeneous of degree `1 * 1`, the shape the fraction calculus wants. -/
 private theorem numerator_mem (ξ : Hgroup X.ringCatSheaf ⊤ p F) :
-    numerator X L s F p ξ ∈ grading X L F p ⊤ ((1 * 1 : ℕ) : ℤ) := by
+    numerator X L s F p ξ ∈ TwistedGradedModule.grading X L F p ⊤ ((1 * 1 : ℕ) : ℤ) := by
   rw [Nat.mul_one]
   exact ⟨twistOnce X L s F p ξ, rfl⟩
 
@@ -129,12 +129,12 @@ private theorem exists_pow_smul_numerator_eq_zero [F.IsQuasicoherent]
     (ξ : Hgroup X.ringCatSheaf ⊤ p F) :
     ∃ k : ℕ, homogeneousSection X L s ^ k • numerator X L s F p ξ = 0 :=
   (eq_zero_iff_exists_pow_smul_eq_zero
-      (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (grading X L F p ⊤)
+      (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (TwistedGradedModule.grading X L F p ⊤)
       ⟨LocalizedModule.mk (S := Submonoid.powers (homogeneousSection X L s))
           (numerator X L s F p ξ)
           ⟨homogeneousSection X L s ^ 1, by exact ⟨1, rfl⟩⟩,
         mk_mem_degreeZeroLocalization_of_degree
-          (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (grading X L F p ⊤)
+          (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (TwistedGradedModule.grading X L F p ⊤)
           (homogeneousSection_mem X L s) 1 _ (numerator_mem X L s F p ξ)⟩
       1 (numerator X L s F p ξ) rfl).mp
     (eq_zero_of_injective X L s F p hU hp hinj _)
@@ -206,7 +206,7 @@ theorem injective_canonicalMap_of_isAffineOpen [F.IsQuasicoherent]
     Function.Injective (canonicalMap X L s F p U) := by
   have hsub : Subsingleton (degreeZeroLocalization X L F p U (homogeneousSection X L s)) :=
     Stacks.Cohomology.TwistedLocalization.subsingleton_degreeZeroLocalization_of_forall_eq_zero
-      (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (grading X L F p U)
+      (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (TwistedGradedModule.grading X L F p U)
       (homogeneousSection_mem X L s) (fun n x hx => by
         obtain ⟨ξ, rfl⟩ := hx
         have hss := AddCommGrpCat.isZero_iff_subsingleton.mp

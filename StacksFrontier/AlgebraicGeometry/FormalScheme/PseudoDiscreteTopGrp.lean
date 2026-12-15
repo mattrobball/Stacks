@@ -32,6 +32,7 @@ presheaf of groups of a sheaf of topological groups a sheaf.
 * [Stacks Project, Section 87.2 (Tag 0AHY)](https://stacks.math.columbia.edu/tag/0AHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
@@ -84,6 +85,7 @@ instance forgetToGrpCat_preservesLimits : PreservesLimits forgetToGrpCat.{u} :=
 end TopGrp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
 
@@ -371,3 +373,4 @@ noncomputable def pseudoDiscreteGroupSheafEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

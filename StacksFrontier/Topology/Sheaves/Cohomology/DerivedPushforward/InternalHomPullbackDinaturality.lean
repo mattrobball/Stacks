@@ -209,13 +209,13 @@ theorem derivedCurryHomEquiv_dinaturality_uncurried
     (A B B' C : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
     (φ : B' ⟶ B)
     (ψ : A ⟶ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).obj C) :
-    RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B' C
+    AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B' C
         (ψ ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).map φ.op).app C) =
       (internalHomTensorUncurried Z).map ((𝟙 A) ×ₘ φ) ≫
-        RingedSite.derivedCurryHomEquiv
+        AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
           (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C ψ := by
   rw [uncurry_map_id_mkHom_assoc]
-  convert RingedSite.derivedCurryHomEquiv_dinaturality
+  convert AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_dinaturality
     (Stacks.SheafOfModules.ringedSite Z.sheaf) A C φ ψ using 2
   -- What `using 2` leaves is the induced map written at the two spellings of the derived
   -- internal hom, `Stacks.SheafOfModules.derivedSheafHom Z.sheaf` against the
@@ -237,18 +237,18 @@ theorem derivedCurryHomEquiv_dinaturality_uncurried_toEquiv
     (A B B' C : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
     (φ : B' ⟶ B)
     (ψ : A ⟶ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).obj C) :
-    (RingedSite.derivedCurryHomEquiv
+    (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B' C).toEquiv
         (ψ ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).map φ.op).app C) =
       (internalHomTensorUncurried Z).map ((𝟙 A) ×ₘ φ) ≫
-        (RingedSite.derivedCurryHomEquiv
+        (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
           (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).toEquiv ψ :=
-  (congrFun (AddEquiv.coe_toEquiv (RingedSite.derivedCurryHomEquiv
+  (congrFun (AddEquiv.coe_toEquiv (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B' C))
       (ψ ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).map φ.op).app C)).trans
     ((derivedCurryHomEquiv_dinaturality_uncurried Z A B B' C φ ψ).trans
       (congrArg ((internalHomTensorUncurried Z).map ((𝟙 A) ×ₘ φ) ≫ ·)
-        (congrFun (AddEquiv.coe_toEquiv (RingedSite.derivedCurryHomEquiv
+        (congrFun (AddEquiv.coe_toEquiv (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
           (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C)) ψ).symm))
 
 end Crossing
@@ -288,7 +288,7 @@ companion clause in the source variable is tensorHomEquivNaturalLeft_ringedSpace
 theorem tensorHomEquivDinatural_ringedSpace :
     Transpose.TensorHomEquivDinatural (Stacks.SheafOfModules.derivedSheafHom Z.sheaf)
       (internalHomTensorUncurried Z)
-      (fun A B C => (RingedSite.derivedCurryHomEquiv
+      (fun A B C => (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).toEquiv) := by
   intro A B B' C φ ψ
   convert derivedCurryHomEquiv_dinaturality_uncurried_toEquiv Z A B B' C φ ψ using 1

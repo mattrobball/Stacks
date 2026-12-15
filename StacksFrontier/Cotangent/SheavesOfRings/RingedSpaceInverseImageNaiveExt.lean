@@ -39,18 +39,20 @@ followed by `f⁻¹NL_{𝒪_Y/𝒜} = NL_{f⁻¹𝒪_Y/f⁻¹𝒜}` (Tag 08TM,
 The model of the derived categories is `HasDerivedCategory.standard` as a local instance.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (A : TopCat.Sheaf CommRingCat.{u} Y.carrier)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y) (A : TopCat.Sheaf CommRingCat.{u} Y.carrier)
   (a : A ⟶ Y.sheaf)
 
 /-- `NL_{𝒪_Y/𝒜}` as a complex of `𝒪_Y`-modules. -/
@@ -129,7 +131,7 @@ def presentationExtEquivDerivedPullback (E : X.carrier.Presheaf (Type u))
 
 /-! ### The case of `NL_{Y/S}`, read on `NL_{X_A/S}` -/
 
-variable {S : RingedSpace.{u, u}} (t : Y ⟶ S)
+variable {S : AlgebraicGeometry.RingedSpace.{u, u}} (t : Y ⟶ S)
 
 /-- The structure map `π⁻¹𝒪_Y ⟶ 𝒪_{X_A}` of the projection of the inverse-image ringed space is
 the identity: `𝒪_{X_A}` *is* `π⁻¹𝒪_Y`. -/
@@ -215,3 +217,4 @@ theorem relativeNaiveCotangentExtEquivDerivedPullback_naturality
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

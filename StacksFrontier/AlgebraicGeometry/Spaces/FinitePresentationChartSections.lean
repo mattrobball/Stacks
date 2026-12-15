@@ -66,15 +66,17 @@ with both comparisons bijective because both modules are free.
 * [Stacks Project, Tag 05VG](https://stacks.math.columbia.edu/tag/05VG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Space
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
@@ -94,11 +96,11 @@ theorem module_finitePresentation_sections_of_presentation (G : Modules.{u, u} B
     Module.FinitePresentation (chartRing B S hS F hF W.left) (G.val.obj (op W.left)) := by
   obtain ⟨n, k, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hcok⟩⟩ := hV
   have _ : HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1}
       ((smallEtaleRingedSite B S hS F hF).J.over V)
   have _ : ((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
       AddCommGrpCat.{u + 1} :=
-    _root_.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u}
+    SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u}
       ((smallEtaleRingedSite B S hS F hF).J.over V)
   have _ : Epi b := Cofork.IsColimit.epi hcok
   have hab' : a.val ≫ b.val = 0 := by
@@ -132,8 +134,9 @@ theorem module_finitePresentation_sections_of_presentation (G : Modules.{u, u} B
 end AlgebraicGeometry.Space.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 variable {B S hS F hF}
@@ -176,7 +179,7 @@ membership in a span then makes finitely many relations over the chart generate 
 theorem module_finitePresentation_sections_of_isCartesian_of_isFinitePresentationOnSite
     (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
     (hfp : SheafOfModules.IsFinitePresentationOnSite G) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Module.FinitePresentation (chartRing B S hS F hF W) (G.val.obj (op W)) := by
   classical
   have hfin : Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)) :=
@@ -330,10 +333,10 @@ This is the étale-local reading of finite presentation used by the conventions 
 and it is the hypothesis `hfp` of `AlgebraicGeometry.Space`'s
 `isFiniteTypeQuasicoherentIdeal_fittingIdeal` (Stacks 0CZ5). -/
 theorem module_finitePresentation_sections_of_isFinitePresentationOnSite
-    (G : Modules.{u, u} B S hS F hF) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS F hF) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hfp : SheafOfModules.IsFinitePresentationOnSite G) :
     ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.FinitePresentation (chartRing B S hS F hF W) (G.val.obj (op W)) :=
   fun W hW => module_finitePresentation_sections_of_isCartesian_of_isFinitePresentationOnSite G
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF G hG) hfp W hW
@@ -341,3 +344,4 @@ theorem module_finitePresentation_sections_of_isFinitePresentationOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

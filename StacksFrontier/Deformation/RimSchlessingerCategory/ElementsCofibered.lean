@@ -32,10 +32,11 @@ The value of an element of the strict fibre over `A` is `Deformation.elementsFib
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v u₁
 
@@ -43,7 +44,7 @@ universe u v u₁
 groupoids. -/
 theorem isCofiberedInGroupoids_elementsProjection {𝒞 : Type u} [Category.{v} 𝒞]
     (G : 𝒞 ⥤ Type u₁) : IsCofiberedInGroupoids (Functor.Elements.π G) := by
-  change Functor.IsFiberedInGroupoids (Functor.Elements.π G).op
+  change CategoryTheory.Functor.IsFiberedInGroupoids (Functor.Elements.π G).op
   constructor
   · intro V U f x hx
     rcases V with ⟨V⟩
@@ -101,3 +102,4 @@ theorem elementsFiberValue_map {𝒞 : Type u} [Category.{v} 𝒞]
 end
 
 end Deformation
+end Stacks

@@ -31,15 +31,17 @@ compatibly with the isomorphism `f⁻¹(Z) ⟶ Z`, so `K_Z ⟶ V ×_X V` factors
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- In a cartesian square, a point whose image lies in the image of one leg of the cospan is in the
 range of the opposite leg of the square. -/
@@ -125,3 +127,4 @@ theorem mem_range_diag_or_mem_range_of_isIso_pullback_fst
 end AlgebraicGeometry.Space
 
 end
+end Stacks

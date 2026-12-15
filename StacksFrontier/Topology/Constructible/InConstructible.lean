@@ -60,6 +60,7 @@ constructible in `X`, and let `F ⊆ E` be constructible in the topological subs
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology TopologicalSpace
 
 universe u
@@ -313,3 +314,4 @@ theorem isConstructibleSet_of_isConstructibleSet_in_constructible
   exact isConstructibleSet_of_isConstructible (isConstructible_image_aux n U V hUo hUr hVo hVr E
     hEeq F (isConstructible_of_isConstructibleSet hF))
 
+end Stacks

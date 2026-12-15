@@ -142,10 +142,10 @@ public theorem isIso_of_isClosedImmersion_of_ker_le_baseIdealSheaf_pow {W Z : Sc
   set OZ : SheafOfModules.{u} Z.ringCatSheaf := SheafOfModules.unit Z.ringCatSheaf
   set τ : OW ⟶ (Scheme.Modules.pushforward i).obj OZ :=
     SheafOfModules.unitToPushforwardObjUnit i.toRingCatSheafHom
-  have : OZ.IsCoherent := inferInstanceAs (SheafOfModules.unit Z.ringCatSheaf).IsCoherent
-  have : ((Scheme.Modules.pushforward i).obj OZ).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent OZ) := inferInstanceAs (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf))
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj OZ)) :=
     AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i OZ
-  have : (kernel (C := SheafOfModules.{u} W.ringCatSheaf) τ).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (kernel (C := SheafOfModules.{u} W.ringCatSheaf) τ)) :=
     SheafOfModules.kernel_isCoherent τ
   set F : AlgebraicGeometry.SheafOfModules.CoherentModules W.ringCatSheaf :=
     ⟨kernel (C := SheafOfModules.{u} W.ringCatSheaf) τ, inferInstance⟩
@@ -194,7 +194,7 @@ public theorem adicRigidity : AlgebraicGeometry.AdicRigidity A I := by
   intro W Z fW _ i _ hfac
   refine isIso_of_isClosedImmersion_of_ker_le_baseIdealSheaf_pow A I fW i fun n => ?_
   obtain ⟨k, hk⟩ := hfac n
-  have hker : i.ker ≤ (pullback.fst fW (adicThickeningι A I n)).ker := by
+  have hker : i.ker ≤ (pullback.fst fW (AlgebraicGeometry.adicThickeningι A I n)).ker := by
     rw [← hk, Scheme.Hom.ker_comp, ← Scheme.IdealSheafData.map_bot i]
     exact Scheme.IdealSheafData.map_mono i bot_le
   rw [← baseIdealSheaf_pow]

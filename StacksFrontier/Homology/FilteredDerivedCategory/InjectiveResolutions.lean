@@ -78,11 +78,13 @@ differentials with the differential of `T(I^•)`; `R^nT(X)` for a bounded below
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe v v' u u' w w'
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section Injective
 
@@ -92,13 +94,13 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 are injective in degree `n`, every step `F^p K^n` of the filtration is injective. -/
 lemma injective_filtration_obj_X_of_injective_gr (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (n : ℤ) (hK : ∃ q : ℤ, IsZero ((K.filtration.obj (op q)).X n))
-    (hgr : ∀ p : ℤ, Injective (((FilteredObject.gr p).obj K).X n)) (p : ℤ) :
+    (hgr : ∀ p : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj K).X n)) (p : ℤ) :
     Injective ((K.filtration.obj (op p)).X n) := by
   obtain ⟨q, hq⟩ := hK
   by_cases hpq : p ≤ q
   · exact Stacks.FilteredDerived.ForgetCommutes.injective_filtration_obj_X_of_isZero K n q hq hgr
       (q - p).toNat p (by omega)
-  · exact (hq.of_mono ((K.filtration.step (opHomOfLE (not_le.1 hpq).le)).f n)).injective
+  · exact (hq.of_mono (((CategoryTheory.Filtration.step K.filtration (opHomOfLE (not_le.1 hpq).le))).f n)).injective
 
 end Injective
 
@@ -106,6 +108,7 @@ end Injective
 end CochainComplex
 
 namespace CategoryTheory.FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {I : Type*} [Category* I]
 
@@ -117,7 +120,7 @@ def mapOfMono (G : C ⥤ D) (A : FilteredObject C I)
   X := G.obj A.X
   filtration := ⟨{
     obj i := MonoOver.mk (G.map (A.filtration.ι.app i))
-    map f := MonoOver.homMk (G.map (A.filtration.step f)) (by
+    map f := MonoOver.homMk (G.map ((Filtration.step A.filtration f))) (by
       simp [← G.map_comp])
     map_id _ := Subsingleton.elim _ _
     map_comp _ _ := Subsingleton.elim _ _ }⟩
@@ -125,20 +128,21 @@ def mapOfMono (G : C ⥤ D) (A : FilteredObject C I)
 variable (G : C ⥤ D) (A : FilteredObject C I) (h : ∀ i, Mono (G.map (A.filtration.ι.app i)))
 
 /-- The underlying object of `G(A)` is `G` of the underlying object of `A`. -/
-@[simp] lemma mapOfMono_X : (A.mapOfMono G h).X = G.obj A.X := rfl
+@[simp] lemma mapOfMono_X : ((CategoryTheory.FilteredObject.mapOfMono (A := A) G h)).X = G.obj A.X := rfl
 /-- The `i`-th step of `G(A)` is `G(F^i A)`. -/
 lemma mapOfMono_filtration_obj (i : I) :
-    (A.mapOfMono G h).filtration.obj i = G.obj (A.filtration.obj i) := rfl
+    ((CategoryTheory.FilteredObject.mapOfMono (A := A) G h)).filtration.obj i = G.obj (A.filtration.obj i) := rfl
 /-- The inclusion of the `i`-th step of `G(A)` is `G` of the inclusion `F^i A ⟶ A`. -/
 @[simp] lemma mapOfMono_filtration_ι_app (i : I) :
-    (A.mapOfMono G h).filtration.ι.app i = G.map (A.filtration.ι.app i) := rfl
+    ((CategoryTheory.FilteredObject.mapOfMono (A := A) G h)).filtration.ι.app i = G.map (A.filtration.ι.app i) := rfl
 /-- The steps of `G(A)` are `G` of the steps of `A`. -/
 @[simp] lemma mapOfMono_filtration_step {i j : I} (f : i ⟶ j) :
-    (A.mapOfMono G h).filtration.step f = G.map (A.filtration.step f) := rfl
+    (Filtration.step ((CategoryTheory.FilteredObject.mapOfMono (A := A) G h)).filtration f) = G.map ((Filtration.step A.filtration f)) := rfl
 
 end CategoryTheory.FilteredObject
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section
 
@@ -165,7 +169,7 @@ noncomputable def cokernelMapIsoOfInjective {X Y : CochainComplex A ℤ} (f : X 
 
 /-- In a complex of filtered injective objects every step `F^p I^n` is injective. -/
 lemma injective_filtration_obj_X_of_isFilteredInjective
-    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (evalFil I n).IsFilteredInjective)
+    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
     (i : ℤᵒᵖ) (n : ℤ) : Injective ((I.filtration.obj i).X n) := by
   obtain ⟨⟨p, q, hp, hq⟩, hgr⟩ := (isFilteredInjective_evalFil_iff I n).1 (hI n)
   exact injective_filtration_obj_X_of_injective_gr I n ⟨q, hq⟩ hgr i.unop
@@ -175,7 +179,7 @@ lemma injective_filtration_obj_X_of_isFilteredInjective
 injective. -/
 @[ega "0 13.6.4" "partial"]
 lemma mono_map_filtration_ι_of_isFilteredInjective
-    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (evalFil I n).IsFilteredInjective)
+    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
     (i : ℤᵒᵖ) :
     Mono ((T.mapHomologicalComplex (ComplexShape.up ℤ)).map (I.filtration.ι.app i)) := by
   refine HomologicalComplex.mono_of_mono_f _ fun n => ?_
@@ -191,19 +195,19 @@ injective objects of `𝒜`, filtered by the subcomplexes `T(F^p I^•)`. Its gr
 ([Stacks, Tag 05U0]) and hence of `RT` of any filtered complex of which `I^•` is a filtered
 injective resolution ([Stacks, Tag 05U2]). -/
 noncomputable def mapFilteredInjective
-    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (evalFil I n).IsFilteredInjective) :
+    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n))) :
     FilteredObject (CochainComplex B ℤ) ℤᵒᵖ :=
-  I.mapOfMono _ (mono_map_filtration_ι_of_isFilteredInjective T I hI)
+  (CategoryTheory.FilteredObject.mapOfMono (A := I) _ (mono_map_filtration_ι_of_isFilteredInjective T I hI))
 
 /-- The underlying complex of `T(I^•)` is `T` applied termwise to `I^•`. -/
 @[simp] lemma mapFilteredInjective_X
-    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (evalFil I n).IsFilteredInjective) :
+    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n))) :
     (mapFilteredInjective T I hI).X = (T.mapHomologicalComplex (ComplexShape.up ℤ)).obj I.X :=
   rfl
 
 /-- The inclusion `F^p T(I^•) ⟶ T(I^•)` is `T` of the inclusion `F^p I^• ⟶ I^•`. -/
 @[simp] lemma mapFilteredInjective_filtration_ι_app
-    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (evalFil I n).IsFilteredInjective)
+    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
     (i : ℤᵒᵖ) : (mapFilteredInjective T I hI).filtration.ι.app i =
       (T.mapHomologicalComplex (ComplexShape.up ℤ)).map (I.filtration.ι.app i) :=
   rfl
@@ -211,17 +215,17 @@ noncomputable def mapFilteredInjective
 /-- `gr^p T(I^•) ≅ T(gr^p I^•)` for a complex `I^•` of filtered injective objects
 ([Stacks, Tag 015T]). -/
 noncomputable def gradedPieceMapFilteredInjectiveIso
-    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (evalFil I n).IsFilteredInjective)
+    (I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (hI : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
     (p : ℤ) :
-    (FilteredObject.gr p).obj (mapFilteredInjective T I hI) ≅
-      (T.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr p).obj I) :=
-  cokernelMapIsoOfInjective T (I.filtration.step (FilteredObject.succHom p))
+    (CategoryTheory.FilteredObject.gr p).obj (mapFilteredInjective T I hI) ≅
+      (T.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr p).obj I) :=
+  cokernelMapIsoOfInjective T ((CategoryTheory.Filtration.step I.filtration (CategoryTheory.FilteredObject.succHom p)))
     (injective_filtration_obj_X_of_isFilteredInjective I hI _)
 
 /-- The graded pieces of a filtered complex vanishing in degrees `< a` vanish in degrees `< a`. -/
 lemma isStrictlyGE_gr (K : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (a : ℤ)
-    [K.X.IsStrictlyGE a] (p : ℤ) : ((FilteredObject.gr p).obj K).IsStrictlyGE a := by
-  rw [isStrictlyGE_iff]
+    [K.X.IsStrictlyGE a] (p : ℤ) : ((CategoryTheory.FilteredObject.gr p).obj K).IsStrictlyGE a := by
+  rw [_root_.CochainComplex.isStrictlyGE_iff]
   intro n hn
   have h0 : IsZero ((K.filtration.obj (op p)).X n) :=
     (K.X.isZero_of_isStrictlyGE a n hn).of_mono ((K.filtration.ι.app (op p)).f n)
@@ -265,8 +269,8 @@ the induced filtration", ega "0 13.6.4" "E_1, abutment, biregular"]
 theorem exists_spectralSequence_rightDerivedFunctorPlus
     [HasDerivedCategory.{w} A] [EnoughInjectives A] (T : A ⥤ B) [T.Additive]
     {K I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ} (a b : ℤ) [K.X.IsStrictlyGE a]
-    [I.X.IsStrictlyGE b] (hK : K.filtration.IsDegreewiseFinite) (α : K ⟶ I)
-    (hα : filteredQuasiIso A α) (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective)
+    [I.X.IsStrictlyGE b] (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (α : K ⟶ I)
+    (hα : filteredQuasiIso A α) (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
     (F : ∀ (_p n : ℤ), Subobject ((mapFilteredInjective T I hI).X.X n))
     (hF : ∀ p n : ℤ, F p n =
       Subobject.mk (((mapFilteredInjective T I hI).filtration.ι.app (op p)).f n))
@@ -299,7 +303,7 @@ theorem exists_spectralSequence_rightDerivedFunctorPlus
         (DerivedCategory.Plus.homologyFunctor B (p + q)).obj
           (T.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj
             ((HomotopyCategory.Plus.quotient A).obj
-              ⟨(FilteredObject.gr p).obj K, ⟨a, isStrictlyGE_gr K a p⟩⟩))))) ∧
+              ⟨(CategoryTheory.FilteredObject.gr p).obj K, ⟨a, isStrictlyGE_gr K a p⟩⟩))))) ∧
       (∀ n : ℤ, {p : ℤ | ¬ IsZero
         (((spectralSequenceOf (mapFilteredInjective T I hI) F hF).page 0).X (p, n - p))}.Finite) ∧
       (∀ p q : ℤ, ∃ b : ℤ, ∀ (r : ℤ) (hr : 0 ≤ r), b ≤ r →
@@ -325,7 +329,7 @@ theorem exists_spectralSequence_rightDerivedFunctorPlus
   have hfinI := fun n => ((isFilteredInjective_evalFil_iff I n).1 (hI n)).1
   have hinjgr := fun p n => ((isFilteredInjective_evalFil_iff I n).1 (hI n)).2 p
   obtain ⟨e, -, hδ, -, -, hE1⟩ := exists_iso_spectralSequence_page M F hF Z hZ D hD
-  have hM : M.filtration.IsDegreewiseFinite := by
+  have hM : (CategoryTheory.Filtration.IsDegreewiseFinite M.filtration) := by
     intro n
     obtain ⟨p, q, hp, hq⟩ := hfinI n
     exact ⟨p, q, inferInstanceAs (IsIso (T.map ((I.filtration.ι.app (op p)).f n))),
@@ -341,7 +345,7 @@ theorem exists_spectralSequence_rightDerivedFunctorPlus
       (fun p => ⟨b, isStrictlyGE_gr M b p⟩)
       (fun p => (HomotopyCategory.Plus.quotient B).mapIso
         (ObjectProperty.isoMk (CochainComplex.plus B) (X := ⟨_, ⟨b, isStrictlyGE_gr M b p⟩⟩)
-          (Y := ⟨(T.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((FilteredObject.gr p).obj I),
+          (Y := ⟨(T.mapHomologicalComplex (ComplexShape.up ℤ)).obj ((CategoryTheory.FilteredObject.gr p).obj I),
             ⟨b, have := isStrictlyGE_gr I b p; inferInstance⟩⟩)
           (gradedPieceMapFilteredInjectiveIso T I hI p))) p
     exact ⟨φ ≪≫ (homologyQhQuotientIso ⟨_, ⟨b, isStrictlyGE_gr M b p⟩⟩ (p + q)).symm ≪≫
@@ -379,8 +383,8 @@ variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u'} [Category.{v'} 
 filtered injective objects. -/
 noncomputable def mapFilteredInjectiveMap (T : A ⥤ B) [T.Additive]
     {I J : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ} (γ : I ⟶ J)
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective)
-    (hJ : ∀ n : ℤ, (evalFil J n).IsFilteredInjective) :
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
+    (hJ : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil J n))) :
     mapFilteredInjective T I hI ⟶ mapFilteredInjective T J hJ :=
   FilteredObject.homMk ((T.mapHomologicalComplex _).map γ.hom)
     (fun i => (T.mapHomologicalComplex _).map (γ.natTrans.app i))
@@ -390,7 +394,7 @@ noncomputable def mapFilteredInjectiveMap (T : A ⥤ B) [T.Additive]
 /-- `mapFilteredInjectiveMap` sends the identity to the identity. -/
 lemma mapFilteredInjectiveMap_id (T : A ⥤ B) [T.Additive]
     {I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ}
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective) :
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n))) :
     mapFilteredInjectiveMap T (𝟙 I) hI hI = 𝟙 _ := by
   ext1
   exact (T.mapHomologicalComplex _).map_id _
@@ -398,9 +402,9 @@ lemma mapFilteredInjectiveMap_id (T : A ⥤ B) [T.Additive]
 /-- `mapFilteredInjectiveMap` is compatible with composition. -/
 lemma mapFilteredInjectiveMap_comp (T : A ⥤ B) [T.Additive]
     {I J M : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ} (γ : I ⟶ J) (δ : J ⟶ M)
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective)
-    (hJ : ∀ n : ℤ, (evalFil J n).IsFilteredInjective)
-    (hM : ∀ n : ℤ, (evalFil M n).IsFilteredInjective) :
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
+    (hJ : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil J n)))
+    (hM : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil M n))) :
     mapFilteredInjectiveMap T (γ ≫ δ) hI hM =
       mapFilteredInjectiveMap T γ hI hJ ≫ mapFilteredInjectiveMap T δ hJ hM := by
   ext1
@@ -448,8 +452,8 @@ lemma FilteredHomotopic.comp_right {M N Y : FilteredObject (CochainComplex A ℤ
 injective objects gives filtered homotopic morphisms. -/
 lemma FilteredHomotopic.mapFilteredInjectiveMap (T : A ⥤ B) [T.Additive]
     {I J : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ} {γ γ' : I ⟶ J}
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective)
-    (hJ : ∀ n : ℤ, (evalFil J n).IsFilteredInjective) (h : FilteredHomotopic γ γ') :
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
+    (hJ : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil J n))) (h : FilteredHomotopic γ γ') :
     FilteredHomotopic (mapFilteredInjectiveMap T γ hI hJ) (mapFilteredInjectiveMap T γ' hI hJ) := by
   obtain ⟨h, hh⟩ := h
   exact ⟨T.mapHomotopy h, fun i j p => ⟨T.map (hh i j p).choose, by
@@ -461,8 +465,8 @@ quasi-isomorphism's target into a bounded below complex of filtered injective ob
 from its source, uniquely up to filtered homotopy. -/
 @[ega "0 13.6.3" "special case", sga "2 VIII 1.4" "more general"]
 lemma filteredHomotopic_lift {K L J : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ}
-    (hK : K.filtration.IsDegreewiseFinite) (hL : L.filtration.IsDegreewiseFinite)
-    (b : ℤ) [J.X.IsStrictlyGE b] (hJ : ∀ n : ℤ, (evalFil J n).IsFilteredInjective)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (hL : (CategoryTheory.Filtration.IsDegreewiseFinite L.filtration))
+    (b : ℤ) [J.X.IsStrictlyGE b] (hJ : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil J n)))
     (α : K ⟶ L) (hα : filteredQuasiIso A α) :
     (∀ γ : K ⟶ J, ∃ β : L ⟶ J, FilteredHomotopic (α ≫ β) γ) ∧
       ∀ β β' : L ⟶ J, FilteredHomotopic (α ≫ β) (α ≫ β') → FilteredHomotopic β β' := by
@@ -488,7 +492,7 @@ homotopic to `α` induces the identity on the pages `E_r`, `r ≥ 1`, given uniq
 filtered homotopy of lifts along `α`. -/
 private theorem spectralSequenceMap_eq_id_of_filteredHomotopic (T : A ⥤ B) [T.Additive]
     {K I : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ}
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective) (α : K ⟶ I)
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n))) (α : K ⟶ I)
     (hu : ∀ β β' : I ⟶ I, FilteredHomotopic (α ≫ β) (α ≫ β') → FilteredHomotopic β β')
     (γ₀ : I ⟶ I) (h₀ : FilteredHomotopic (α ≫ γ₀) α) (r : ℤ) (hr : 1 ≤ r) :
     (filteredSpectralSequenceMap (mapFilteredInjectiveMap T γ₀ hI hI)).hom r (by omega) =
@@ -516,10 +520,10 @@ choices on `E_r` for `r ≥ 1`",
   ega "0 13.6.4" "E_r indep. of choices"]
 theorem exists_spectralSequenceMap_rightDerivedFunctorPlus
     {K L I J : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ}
-    (hK : K.filtration.IsDegreewiseFinite)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration))
     (a b : ℤ) [I.X.IsStrictlyGE a] [J.X.IsStrictlyGE b]
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective)
-    (hJ : ∀ n : ℤ, (evalFil J n).IsFilteredInjective)
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
+    (hJ : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil J n)))
     (α : K ⟶ I) (hα : filteredQuasiIso A α) (β : L ⟶ J) (f : K ⟶ L) :
     (∃ γ : I ⟶ J, FilteredHomotopic (α ≫ γ) (f ≫ β)) ∧
       ∀ γ γ' : I ⟶ J, FilteredHomotopic (α ≫ γ) (f ≫ β) →
@@ -541,9 +545,9 @@ morphism of spectral sequences induced by `γ ≫ δ` is the composite of those 
 @[stacks 015W "the construction is compatible with composition"]
 theorem filteredHomotopic_comp_and_spectralSequenceMap_comp
     {K L M I J P : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ}
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective)
-    (hJ : ∀ n : ℤ, (evalFil J n).IsFilteredInjective)
-    (hP : ∀ n : ℤ, (evalFil P n).IsFilteredInjective)
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
+    (hJ : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil J n)))
+    (hP : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil P n)))
     (α : K ⟶ I) (β : L ⟶ J) (ε : M ⟶ P) (f : K ⟶ L) (g : L ⟶ M) (γ : I ⟶ J) (δ : J ⟶ P)
     (hγ : FilteredHomotopic (α ≫ γ) (f ≫ β)) (hδ : FilteredHomotopic (β ≫ δ) (g ≫ ε)) :
     FilteredHomotopic (α ≫ γ ≫ δ) ((f ≫ g) ≫ ε) ∧
@@ -566,10 +570,10 @@ the terms `(E_r, d_r)`, `r ≥ 1`, do not depend on the choice of resolution. -/
 @[stacks 015W "the terms `(E_r, d_r)` for `r ≥ 1` do not depend on any choices",
   ega "0 13.6.4" "partial"]
 theorem isIso_spectralSequenceMap_rightDerivedFunctorPlus
-    {K I I' : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ} (hK : K.filtration.IsDegreewiseFinite)
+    {K I I' : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ} (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration))
     (a a' : ℤ) [I.X.IsStrictlyGE a] [I'.X.IsStrictlyGE a']
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective)
-    (hI' : ∀ n : ℤ, (evalFil I' n).IsFilteredInjective)
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n)))
+    (hI' : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I' n)))
     (α : K ⟶ I) (hα : filteredQuasiIso A α) (α' : K ⟶ I') (hα' : filteredQuasiIso A α')
     (γ : I ⟶ I') (hγ : FilteredHomotopic (α ≫ γ) α') :
     (∀ (r : ℤ) (hr : 1 ≤ r),
@@ -578,9 +582,9 @@ theorem isIso_spectralSequenceMap_rightDerivedFunctorPlus
     ∀ γ₀ : I ⟶ I, FilteredHomotopic (α ≫ γ₀) α → ∀ (r : ℤ) (hr : 1 ≤ r),
       (filteredSpectralSequenceMap (mapFilteredInjectiveMap T γ₀ hI hI)).hom r (by omega) =
         𝟙 _ := by
-  have hIfin : I.filtration.IsDegreewiseFinite := fun n =>
+  have hIfin : (CategoryTheory.Filtration.IsDegreewiseFinite I.filtration) := fun n =>
     ((isFilteredInjective_evalFil_iff I n).1 (hI n)).1
-  have hI'fin : I'.filtration.IsDegreewiseFinite := fun n =>
+  have hI'fin : (CategoryTheory.Filtration.IsDegreewiseFinite I'.filtration) := fun n =>
     ((isFilteredInjective_evalFil_iff I' n).1 (hI' n)).1
   have HI := filteredHomotopic_lift hK hIfin a hI α hα
   have HI' := filteredHomotopic_lift hK hI'fin a' hI' α' hα'
@@ -603,3 +607,4 @@ theorem isIso_spectralSequenceMap_rightDerivedFunctorPlus
 end Functoriality
 
 end CochainComplex
+end Stacks

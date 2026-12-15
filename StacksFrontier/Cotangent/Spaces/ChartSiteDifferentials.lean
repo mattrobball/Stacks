@@ -67,19 +67,21 @@ inverse image of Tag 03D2 followed by extension of scalars along `i♯`.
   right-hand side is formed from `Ω_{𝒪/Λ̲}` and `i^*Ω_{𝒪/Λ̲}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 /-! ### Sheafification of abelian presheaves on the chart site -/
 
@@ -103,7 +105,7 @@ structure sheaf of the small étale site of `X`, the structure sheaf of the sour
 of the diagram of Tag 08VK. -/
 abbrev chartStructureSheaf : Sheaf (topology Λ B hS X hX) CommRingCat.{u + 1} :=
   (inverseImageCommRingFunctor (liftedProjection Λ B hS X hX)).obj
-    (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
+    (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
 
 /-- `Ω_{𝒪/Λ̲}`: the sheaf of relative differentials of the affine-functions sheaf `𝒪` over the
 constant sheaf `Λ̲` on the site of polynomial charts, taken along the structure map
@@ -171,3 +173,4 @@ theorem horizontalModuleInverseImage_additive :
 end AlgebraicGeometry.Space.PolynomialChart
 
 end
+end Stacks

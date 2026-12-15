@@ -43,15 +43,17 @@ of `s` contained in a fixed one, `W₀`; these stages are cofinal among the open
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : S)
   (W₀ : AffineOpenNhds S s) (U : S.Opens)
 
 /-! ### The stages `U ∪ W` -/
@@ -104,7 +106,7 @@ theorem isPullback_glueingStage (j : Over W₀) :
       (opensSpecStalkStageToW B S hS s W₀ U j) (glueingStageToU B S hS s W₀ U j)
       (glueingStageToW B S hS s W₀ U j) := by
   have := mono_mkIdTerminal_from_glueingStage B S hS s W₀ U j
-  refine IsPullback.of_comp_mono'
+  refine CategoryTheory.IsPullback.of_comp_mono'
     (Over.mkIdTerminal.from ((glueingStageSiteDiagram B S hS s W₀ U).obj j)) ?_
   convert isPullback_opensSpecStalkStage B S hS s W₀ U j using 1 <;>
     exact Over.mkIdTerminal.hom_ext _ _
@@ -116,8 +118,8 @@ theorem range_union_glueingStage (j : Over W₀)
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (glueingStageToW B S hS s W₀ U j)) := by
   obtain ⟨x, hx⟩ := x
   rcases TopologicalSpace.Opens.mem_sup.1 hx with hxU | hxW
-  · exact Or.inl ⟨⟨x, hxU⟩, Scheme.homOfLE_apply' (le_sup_left : U ≤ _) x hxU⟩
-  · exact Or.inr ⟨⟨x, hxW⟩, Scheme.homOfLE_apply' (le_sup_right : _ ≤ U ⊔ _) x hxW⟩
+  · exact Or.inl ⟨⟨x, hxU⟩, AlgebraicGeometry.Scheme.homOfLE_apply' (le_sup_left : U ≤ _) x hxU⟩
+  · exact Or.inr ⟨⟨x, hxW⟩, AlgebraicGeometry.Scheme.homOfLE_apply' (le_sup_right : _ ≤ U ⊔ _) x hxW⟩
 
 /-! ### The compatibilities of the stages with `U`, with the neighbourhoods and with the cone -/
 
@@ -167,13 +169,13 @@ namespace FinitePresentationSpacesOver
 theorem isEquivalence_glueingFunctor_glueingStage (j : Over W₀) :
     (glueingFunctor B S hS (isPullback_glueingStage B S hS s W₀ U j).w).IsEquivalence :=
   isEquivalence_glueingFunctor_of_mono_hom B S hS (isPullback_glueingStage B S hS s W₀ U j)
-    (inferInstanceAs (IsOpenImmersion (S.homOfLE (le_sup_left : U ≤ U ⊔ j.left.obj.val))))
-    (inferInstanceAs (IsOpenImmersion
+    (inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (S.homOfLE (le_sup_left : U ≤ U ⊔ j.left.obj.val))))
+    (inferInstanceAs (AlgebraicGeometry.IsOpenImmersion
       (S.homOfLE (le_sup_right : j.left.obj.val ≤ U ⊔ j.left.obj.val))))
     (range_union_glueingStage B S hS s W₀ U j)
     (BigFppfOver.isOpenImmersion_opensObj_hom B S hS U)
     (isOpenImmersion_restrictedAffineOpenNhdsSiteDiagram_obj_hom B S hS s W₀ j)
-    (inferInstanceAs (Mono (Scheme.Opens.ι (X := S) (U ⊔ j.left.obj.val))))
+    (inferInstanceAs (Mono (AlgebraicGeometry.Scheme.Opens.ι (X := S) (U ⊔ j.left.obj.val))))
 
 /-! ### Stacks 0E91 -/
 
@@ -224,7 +226,7 @@ to `Spec 𝒪_{S, s}`, together with the canonical identification of their furth
 `V`. -/
 noncomputable def specStalkStageColimitFunctor :
     StageColimit B S hS (glueingStageSiteDiagram B S hS s W₀ U) ⥤
-      IsoComma (baseChange B S hS (opensSpecStalkApexToU B S hS s W₀ U))
+      CategoryTheory.IsoComma (baseChange B S hS (opensSpecStalkApexToU B S hS s W₀ U))
         (baseChange B S hS (opensSpecStalkApexToM B S hS s W₀ U)) :=
   StageColimit.glueingColimitFunctor B S hS
     (glueingSquare B S hS (isPullback_glueingStage B S hS s W₀ U)
@@ -269,7 +271,7 @@ theorem isEquivalence_specStalkStageColimitFunctor (hU : IsRetrocompact (U : Set
     (∀ j : Over W₀, U ≤ U ⊔ j.left.obj.val ∧ s ∈ U ⊔ j.left.obj.val) ∧
       (∀ U' : S.Opens, U ≤ U' → s ∈ U' → ∃ j : Over W₀, U ⊔ j.left.obj.val ≤ U') ∧
         (BigFppfOver.toScheme B S hS).obj (restrictedSpecStalkSiteCone B S hS s W₀).pt =
-            Spec (S.presheaf.stalk s) ∧
+            AlgebraicGeometry.Spec (S.presheaf.stalk s) ∧
           (BigFppfOver.toScheme B S hS).obj (opensSpecStalkSiteObj B S hS s W₀ U) =
               (S.fromSpecStalk s ⁻¹ᵁ U).toScheme ∧
             (specStalkStageColimitFunctor B S hS s W₀ U).IsEquivalence :=
@@ -285,3 +287,4 @@ end FinitePresentationSpacesOver
 end AlgebraicGeometry
 
 end
+end Stacks

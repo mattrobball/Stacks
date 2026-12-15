@@ -64,7 +64,7 @@ open TensorProduct
 
 namespace Stacks.DifferentialOperator.TensorIdentity
 
-open LinearMap (commSMul commSMul_apply commSMul_zero_left commSMul_add_left commSMul_zero_right
+open _root_.Stacks.LinearMap (commSMul commSMul_apply commSMul_zero_left commSMul_add_left commSMul_zero_right
   commSMul_add_right commSMul_comp isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero
   isDifferentialOperatorOfOrderLE_succ_iff zero_isDifferentialOperatorOfOrderLE
   isDifferentialOperatorOfOrderLE_add isDifferentialOperatorOfOrderLE_postcomp)
@@ -203,8 +203,8 @@ include halg hsmul hsmul' in
 /-- The order bound of Lemma 0G37: if `D` is a differential operator of order at most `k` relative
 to `R → A`, then `D ⊗ id_N` is one of order at most `k` relative to `B → A ⊗[R] B`. -/
 public lemma order_rTensorB (k : ℕ) {D : M →ₗ[R] M'}
-    (hD : D.IsDifferentialOperatorOfOrderLE A k) :
-    (rTensorB halg hsmul hsmul' D).IsDifferentialOperatorOfOrderLE (A ⊗[R] B) k := by
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (rTensorB halg hsmul hsmul' D)) (A ⊗[R] B) k) := by
   induction k generalizing D with
   | zero =>
     refine isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero.mpr
@@ -214,7 +214,7 @@ public lemma order_rTensorB (k : ℕ) {D : M →ₗ[R] M'}
       rTensorB_zero, LinearMap.comp_zero]
   | succ k ih =>
     refine isDifferentialOperatorOfOrderLE_succ_iff.mpr (forall_commSMul_of_tmul
-      (P := fun E => E.IsDifferentialOperatorOfOrderLE (A ⊗[R] B) k)
+      (P := fun E => (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) (A ⊗[R] B) k))
       (fun E F hE hF => isDifferentialOperatorOfOrderLE_add hE hF) _ fun a b => ?_)
     rw [commSMul_rTensorB]
     exact isDifferentialOperatorOfOrderLE_postcomp _
@@ -233,7 +233,7 @@ omit [IsScalarTower R B N] in
 /-- `D ⊗ id_N` is the unique `B`-linear map `M ⊗[R] N → M' ⊗[R] N` sending `m ⊗ n` to `D m ⊗ n`,
 and it is a differential operator of order at most `k` relative to `B → A ⊗[R] B`. -/
 public theorem solution {k : ℕ} {D : M →ₗ[R] M'}
-    (hD : D.IsDifferentialOperatorOfOrderLE A k)
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k))
     (halg : ∀ b : B, algebraMap B (A ⊗[R] B) b = 1 ⊗ₜ[R] b)
     (hsmul : ∀ (a : A) (b : B) (m : M) (n : N),
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n))
@@ -241,7 +241,7 @@ public theorem solution {k : ℕ} {D : M →ₗ[R] M'}
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n)) :
     ∃! D' : M ⊗[R] N →ₗ[B] M' ⊗[R] N,
       (∀ (m : M) (n : N), D' (m ⊗ₜ[R] n) = D m ⊗ₜ[R] n) ∧
-        D'.IsDifferentialOperatorOfOrderLE (A ⊗[R] B) k :=
+        (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D') (A ⊗[R] B) k) :=
   ⟨rTensorB halg hsmul hsmul' D, ⟨rTensorB_tmul halg hsmul hsmul' D,
     order_rTensorB halg hsmul hsmul' k hD⟩,
     fun F hF => eq_rTensorB halg hsmul hsmul' F hF.1⟩
@@ -352,7 +352,7 @@ through `algebraMap B (A ⊗[R] B) b = 1 ⊗ₜ b` on the factor `N` that `D ⊗
 `order_rTensorB` the order bound and `eq_rTensorB` its uniqueness. The `B`-algebra structure on
 `A ⊗[R] B` and the actions on `M ⊗[R] N`, `M' ⊗[R] N` are hypotheses because Mathlib has no such
 instances; `halg`, `hsmul` and `hsmul'` pin them to the canonical ones. See the module docstring."]
-public def rTensorB
+public def _root_.Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.rTensorB
     (halg : ∀ b : B, algebraMap B (A ⊗[R] B) b = 1 ⊗ₜ[R] b)
     (hsmul : ∀ (a : A) (b : B) (m : M) (n : N),
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n))
@@ -364,34 +364,34 @@ public def rTensorB
 omit [IsScalarTower R A M] [IsScalarTower R A M'] [IsScalarTower R B N] in
 /-- `D ⊗ id_N` sends `m ⊗ n` to `D m ⊗ n`. -/
 @[stacks 0G37 "the values of `rTensorB` on pure tensors"]
-public lemma rTensorB_tmul
+public lemma _root_.Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.rTensorB_tmul
     (halg : ∀ b : B, algebraMap B (A ⊗[R] B) b = 1 ⊗ₜ[R] b)
     (hsmul : ∀ (a : A) (b : B) (m : M) (n : N),
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n))
     (hsmul' : ∀ (a : A) (b : B) (m : M') (n : N),
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n))
     (D : M →ₗ[R] M') (m : M) (n : N) :
-    rTensorB halg hsmul hsmul' D (m ⊗ₜ[R] n) = D m ⊗ₜ[R] n :=
+    Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.rTensorB halg hsmul hsmul' D (m ⊗ₜ[R] n) = D m ⊗ₜ[R] n :=
   Stacks.DifferentialOperator.TensorIdentity.rTensorB_tmul halg hsmul hsmul' D m n
 
 omit [IsScalarTower R B N] in
 /-- If `D` is a differential operator of order at most `k` relative to `R → A`, then `D ⊗ id_N` is
 one of order at most `k` relative to `B → A ⊗[R] B`. -/
 @[stacks 0G37 "the order bound on `rTensorB`"]
-public lemma order_rTensorB {k : ℕ} {D : M →ₗ[R] M'}
-    (hD : D.IsDifferentialOperatorOfOrderLE A k)
+public lemma _root_.Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.order_rTensorB {k : ℕ} {D : M →ₗ[R] M'}
+    (hD : (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k))
     (halg : ∀ b : B, algebraMap B (A ⊗[R] B) b = 1 ⊗ₜ[R] b)
     (hsmul : ∀ (a : A) (b : B) (m : M) (n : N),
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n))
     (hsmul' : ∀ (a : A) (b : B) (m : M') (n : N),
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n)) :
-    (rTensorB halg hsmul hsmul' D).IsDifferentialOperatorOfOrderLE (A ⊗[R] B) k :=
+    (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.rTensorB halg hsmul hsmul' D)) (A ⊗[R] B) k) :=
   Stacks.DifferentialOperator.TensorIdentity.order_rTensorB halg hsmul hsmul' k hD
 
 omit [IsScalarTower R A M] [IsScalarTower R A M'] [IsScalarTower R B N] in
 /-- `D ⊗ id_N` is the only `B`-linear map `M ⊗[R] N → M' ⊗[R] N` carrying `m ⊗ n` to `D m ⊗ n`. -/
 @[stacks 0G37 "uniqueness of `rTensorB`"]
-public lemma eq_rTensorB {D : M →ₗ[R] M'}
+public lemma _root_.Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.eq_rTensorB {D : M →ₗ[R] M'}
     (halg : ∀ b : B, algebraMap B (A ⊗[R] B) b = 1 ⊗ₜ[R] b)
     (hsmul : ∀ (a : A) (b : B) (m : M) (n : N),
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n))
@@ -399,7 +399,7 @@ public lemma eq_rTensorB {D : M →ₗ[R] M'}
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n))
     (D' : M ⊗[R] N →ₗ[B] M' ⊗[R] N)
     (hD' : ∀ (m : M) (n : N), D' (m ⊗ₜ[R] n) = D m ⊗ₜ[R] n) :
-    D' = rTensorB halg hsmul hsmul' D :=
+    D' = Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.rTensorB halg hsmul hsmul' D :=
   Stacks.DifferentialOperator.TensorIdentity.eq_rTensorB halg hsmul hsmul' D' hD'
 
 omit [IsScalarTower R B N] in
@@ -409,8 +409,8 @@ to `R → A`, then `D ⊗ id_N` is a differential operator of order at most `k` 
 `B → A ⊗[R] B`: there is a unique `B`-linear map `D' : M ⊗[R] N → M' ⊗[R] N` with
 `D' (m ⊗ₜ n) = D m ⊗ₜ n` which is a differential operator of order at most `k` relative to
 `B → A ⊗[R] B`. That map is `rTensorB halg hsmul hsmul' D`. -/
-public theorem existsUnique_rTensor {k : ℕ} {D : M →ₗ[R] M'}
-    (hD : D.IsDifferentialOperatorOfOrderLE A k)
+public theorem _root_.Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.existsUnique_rTensor {k : ℕ} {D : M →ₗ[R] M'}
+    (hD : (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) A k))
     (halg : ∀ b : B, algebraMap B (A ⊗[R] B) b = 1 ⊗ₜ[R] b)
     (hsmul : ∀ (a : A) (b : B) (m : M) (n : N),
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n))
@@ -418,7 +418,7 @@ public theorem existsUnique_rTensor {k : ℕ} {D : M →ₗ[R] M'}
       (a ⊗ₜ[R] b) • (m ⊗ₜ[R] n) = (a • m) ⊗ₜ[R] (b • n)) :
     ∃! D' : M ⊗[R] N →ₗ[B] M' ⊗[R] N,
       (∀ (m : M) (n : N), D' (m ⊗ₜ[R] n) = D m ⊗ₜ[R] n) ∧
-        D'.IsDifferentialOperatorOfOrderLE (A ⊗[R] B) k :=
+        (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D') (A ⊗[R] B) k) :=
     by exact Stacks.DifferentialOperator.TensorIdentity.solution hD halg hsmul hsmul'
 
 end LinearMap.IsDifferentialOperatorOfOrderLE
@@ -488,7 +488,7 @@ open TensorProduct
 
 namespace Stacks.PrincipalParts.BaseChange
 
-open LinearMap (commSMul commSMul_apply isDifferentialOperatorOfOrderLE_succ_iff
+open _root_.Stacks.LinearMap (commSMul commSMul_apply isDifferentialOperatorOfOrderLE_succ_iff
   zero_isDifferentialOperatorOfOrderLE isDifferentialOperatorOfOrderLE_add
   isDifferentialOperatorOfOrderLE_postcomp)
 
@@ -505,7 +505,7 @@ variable {R S M N N₂ : Type*} [CommRing R] [CommRing S] [Algebra R S]
 private lemma isDifferentialOperatorOfOrderLE_zero_of_span {G : Set S}
     (hG : Submodule.span R G = ⊤) {D : M →ₗ[R] N}
     (h : ∀ g ∈ G, ∀ m : M, D (g • m) = g • D m) :
-    D.IsDifferentialOperatorOfOrderLE S 0 := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S 0) := by
   have key : ∀ g ∈ Submodule.span R G, ∀ m : M, D (g • m) = g • D m := by
     intro g hg
     induction hg using Submodule.span_induction with
@@ -518,10 +518,10 @@ private lemma isDifferentialOperatorOfOrderLE_zero_of_span {G : Set S}
 /-- Order at most `k + 1` may be tested on a generating set of `S` as an `R`-module. -/
 private lemma isDifferentialOperatorOfOrderLE_succ_of_span {k : ℕ} {G : Set S}
     (hG : Submodule.span R G = ⊤) {D : M →ₗ[R] N}
-    (h : ∀ g ∈ G, (commSMul D g).IsDifferentialOperatorOfOrderLE S k) :
-    D.IsDifferentialOperatorOfOrderLE S (k + 1) := by
+    (h : ∀ g ∈ G, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (commSMul D g)) S k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S (k + 1)) := by
   rw [isDifferentialOperatorOfOrderLE_succ_iff]
-  have key : ∀ g ∈ Submodule.span R G, (commSMul D g).IsDifferentialOperatorOfOrderLE S k := by
+  have key : ∀ g ∈ Submodule.span R G, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (commSMul D g)) S k) := by
     intro g hg
     induction hg using Submodule.span_induction with
     | mem x hx => exact h x hx
@@ -555,7 +555,7 @@ variable {A : Type*} {B M P : Type u} [CommRing A] [CommRing B] [Algebra A B]
 in the proof of Lemma 09CN. -/
 @[ega "IV 16.3.8" "Affine case"]
 private lemma span_range_eq_top {k : ℕ} {D : M →ₗ[A] P}
-    (hD : D.IsUniversalDifferentialOperatorOfOrderLE B k) :
+    (hD : (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := D) B k)) :
     Submodule.span B (Set.range D) = ⊤ := by
   obtain ⟨T, hT⟩ : ∃ T : Submodule B P, Submodule.span B (Set.range D) = T := ⟨_, rfl⟩
   obtain ⟨α, -, huq⟩ := hD.2 (N := P ⧸ T) 0 (zero_isDifferentialOperatorOfOrderLE k)
@@ -601,8 +601,8 @@ omit [Algebra A B'] [IsScalarTower A A' B'] [IsScalarTower A B B'] [Algebra.IsPu
 of order at most `k` relative to `A → B`. -/
 @[sga "3 VIIA 1.2.2" "special case", sga "3 VIIA 1.3" "partial"]
 private lemma isDifferentialOperatorOfOrderLE_comp_restrictScalars (φ : M →ₗ[B] M') (k : ℕ)
-    {E : M' →ₗ[A'] N} (hE : E.IsDifferentialOperatorOfOrderLE B' k) :
-    (E.restrictScalars A ∘ₗ φ.restrictScalars A).IsDifferentialOperatorOfOrderLE B k := by
+    {E : M' →ₗ[A'] N} (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) B' k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (E.restrictScalars A ∘ₗ φ.restrictScalars A)) B k) := by
   induction k generalizing E with
   | zero =>
     replace hE : ∀ (g : B') (x : M'), E (g • x) = g • E x := hE
@@ -628,8 +628,8 @@ to `A' → B'`. This is the verification that the base change of an operator is 
 @[sga "3 VIIA 1.2.2" "partial", sga "3 VIIA 1.3" "Affine case"]
 private lemma isDifferentialOperatorOfOrderLE_of_comp_eq (φ : M →ₗ[B] M')
     (hφ : IsBaseChange A' (φ.restrictScalars A)) (χ : P →ₗ[B] N) (k : ℕ)
-    {D : M →ₗ[A] P} {E : M' →ₗ[A'] N} (hD : D.IsDifferentialOperatorOfOrderLE B k)
-    (hE : ∀ m : M, E (φ m) = χ (D m)) : E.IsDifferentialOperatorOfOrderLE B' k := by
+    {D : M →ₗ[A] P} {E : M' →ₗ[A'] N} (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) B k))
+    (hE : ∀ m : M, E (φ m) = χ (D m)) : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) B' k) := by
   induction k generalizing D E with
   | zero =>
     replace hD : ∀ (b : B) (m : M), D (b • m) = b • D m := hD
@@ -655,19 +655,19 @@ private lemma isDifferentialOperatorOfOrderLE_of_comp_eq (φ : M →ₗ[B] M')
 `A' → B'`. -/
 @[sga "3 VIIA 1.2.2" "partial"]
 private lemma isDifferentialOperatorOfOrderLE_of_tmul {k : ℕ} {D : M →ₗ[A] P} {φ : M →ₗ[B] M'}
-    (hφ : IsBaseChange A' (φ.restrictScalars A)) (hD : D.IsDifferentialOperatorOfOrderLE B k)
+    (hφ : IsBaseChange A' (φ.restrictScalars A)) (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) B k))
     (Dt : M' →ₗ[A'] B' ⊗[B] P) (hDt : ∀ m : M, Dt (φ m) = 1 ⊗ₜ[B] D m) :
-    Dt.IsDifferentialOperatorOfOrderLE B' k :=
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := Dt) B' k) :=
   isDifferentialOperatorOfOrderLE_of_comp_eq φ hφ (TensorProduct.mk B B' P 1) k hD hDt
 
 omit [Algebra A B'] [IsScalarTower A A' B'] [IsScalarTower A B B'] [Algebra.IsPushout A A' B B'] in
 /-- The base change of a universal operator is universal: an operator `E` of order at most `k`
 relative to `A' → B'` factors uniquely through `Dt` by a `B'`-linear map. -/
 private lemma existsUnique_comp_eq {k : ℕ} {D : M →ₗ[A] P} {φ : M →ₗ[B] M'}
-    (hD : D.IsUniversalDifferentialOperatorOfOrderLE B k)
+    (hD : (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := D) B k))
     (hφ : IsBaseChange A' (φ.restrictScalars A))
     (Dt : M' →ₗ[A'] B' ⊗[B] P) (hDt : ∀ m : M, Dt (φ m) = 1 ⊗ₜ[B] D m)
-    {E : M' →ₗ[A'] N} (hE : E.IsDifferentialOperatorOfOrderLE B' k) :
+    {E : M' →ₗ[A'] N} (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) B' k)) :
     ∃! α : B' ⊗[B] P →ₗ[B'] N, ∀ x : M', α (Dt x) = E x := by
   obtain ⟨γ, hγ, -⟩ := hD.2 (N := N) (E.restrictScalars A ∘ₗ φ.restrictScalars A)
     (isDifferentialOperatorOfOrderLE_comp_restrictScalars φ k hE)
@@ -710,15 +710,15 @@ public theorem solution {A : Type*} {A' B B' M M' P P' : Type u}
     [IsScalarTower A A' P'] [IsScalarTower A B P'] [IsScalarTower A' B' P']
     [IsScalarTower B B' P']
     {k : ℕ} {D : M →ₗ[A] P} {D' : M' →ₗ[A'] P'}
-    (hD : D.IsUniversalDifferentialOperatorOfOrderLE B k)
+    (hD : (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := D) B k))
     (φ : M →ₗ[B] M') (hφ : IsBaseChange A' (φ.restrictScalars A))
-    (hD' : D'.IsUniversalDifferentialOperatorOfOrderLE B' k)
+    (hD' : (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := D') B' k))
     (ψ : P →ₗ[B] P') (hψ : ∀ m : M, ψ (D m) = D' (φ m)) :
     IsBaseChange A' (ψ.restrictScalars A) := by
   -- The base change `Dt = D ⊗ 1` of `D`, an operator of order at most `k` over `A' → B'`.
   obtain ⟨Dt, hDt⟩ : ∃ Dt : M' →ₗ[A'] B' ⊗[B] P, ∀ m : M, Dt (φ m) = 1 ⊗ₜ[B] D m :=
     ⟨hφ.lift ((TensorProduct.mk B B' P 1).restrictScalars A ∘ₗ D), fun m => hφ.lift_eq _ m⟩
-  have hDtord : Dt.IsDifferentialOperatorOfOrderLE B' k :=
+  have hDtord : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := Dt) B' k) :=
     isDifferentialOperatorOfOrderLE_of_tmul hφ hD.1 Dt hDt
   -- The two comparison maps between `B' ⊗[B] P` and `P'`, and their composites.
   obtain ⟨η, hη, -⟩ := existsUnique_comp_eq hD hφ Dt hDt hD'.1
@@ -870,7 +870,7 @@ are modules of principal parts. Then the map `ψ : P → P'` of Remark 09CP, i.e
 rather than as chosen constructions, and both base changes in Mathlib's `IsBaseChange` form. The
 map of Remark 09CP is the hypothesis `hψ`, which pins it since a universal `D` generates `P` over
 `B`. See the module docstring."]
-public theorem isBaseChange
+public theorem _root_.Stacks.LinearMap.IsUniversalDifferentialOperatorOfOrderLE.isBaseChange
     [CommRing A] [CommRing A'] [CommRing B] [CommRing B']
     [Algebra A A'] [Algebra A B] [Algebra A B'] [Algebra A' B'] [Algebra B B']
     [IsScalarTower A A' B'] [IsScalarTower A B B'] [Algebra.IsPushout A A' B B']
@@ -883,9 +883,9 @@ public theorem isBaseChange
     [IsScalarTower A A' P'] [IsScalarTower A B P'] [IsScalarTower A' B' P']
     [IsScalarTower B B' P']
     {k : ℕ} {D : M →ₗ[A] P} {D' : M' →ₗ[A'] P'}
-    (hD : D.IsUniversalDifferentialOperatorOfOrderLE B k)
+    (hD : (Stacks.LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := D) B k))
     (φ : M →ₗ[B] M') (hφ : IsBaseChange A' (φ.restrictScalars A))
-    (hD' : D'.IsUniversalDifferentialOperatorOfOrderLE B' k)
+    (hD' : (Stacks.LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := D') B' k))
     (ψ : P →ₗ[B] P') (hψ : ∀ m : M, ψ (D m) = D' (φ m)) :
     IsBaseChange A' (ψ.restrictScalars A) :=
   Stacks.PrincipalParts.BaseChange.solution (B' := B') hD φ hφ hD' ψ hψ

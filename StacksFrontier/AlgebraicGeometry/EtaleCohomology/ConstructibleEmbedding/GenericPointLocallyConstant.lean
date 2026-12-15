@@ -37,11 +37,11 @@ namespace Stacks.EtaleCohomology
 
 section Topology
 
-variable {Y T : Scheme.{u}} [IsIntegral Y] [IsNormal Y] (q : T ⟶ Y) [Etale q]
+variable {Y T : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] (q : T ⟶ Y) [Etale q]
 
-omit [IsNormal Y] in
+omit [AlgebraicGeometry.IsNormal Y] in
 /-- An integral scheme étale over `Y` has its generic point over the generic point of `Y`. -/
-theorem etale_genericPoint_eq {Z : Scheme.{u}} [IsIntegral Z] (p : Z ⟶ Y) [Etale p] :
+theorem etale_genericPoint_eq {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (p : Z ⟶ Y) [Etale p] :
     p (genericPoint Z) = genericPoint Y := by
   have h : p (genericPoint Z) ∈ genericPoints Y :=
     genericPoints_image_of_generalizingMap p.base (Flat.generalizingMap p)
@@ -57,20 +57,20 @@ private theorem eq_and_eq_of_subsingleton_pullback {X₁ X₂ S : Scheme.{u}} (f
   rw [← hx₁, ← hx₂, ← hy₁, ← hy₂, Subsingleton.elim w₁ w₂]
   exact ⟨rfl, rfl⟩
 
-omit [IsNormal Y] in
+omit [AlgebraicGeometry.IsNormal Y] in
 /-- An integral scheme étale over `Y` has at most one point over the generic point of `Y`. -/
-theorem eq_of_etale_of_eq_genericPoint {Z : Scheme.{u}} [IsIntegral Z] (p : Z ⟶ Y) [Etale p]
+theorem eq_of_etale_of_eq_genericPoint {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (p : Z ⟶ Y) [Etale p]
     {z₁ z₂ : Z} (h₁ : p z₁ = genericPoint Y) (h₂ : p z₂ = genericPoint Y) : z₁ = z₂ := by
   have := subsingleton_pullback_genericPointInclusion (X := Y) (Z := Z) p
   exact (eq_and_eq_of_subsingleton_pullback p (genericPointInclusion Y)
     (h₁.trans (genericPointInclusion_closedPoint Y).symm)
     (h₂.trans (genericPointInclusion_closedPoint Y).symm)).1
 
-omit [IsNormal Y] in
+omit [AlgebraicGeometry.IsNormal Y] in
 /-- Two points of `T` over the generic point of `Y` which lie in a common integral open of `T`
 are equal. -/
 theorem eq_of_mem_range_of_isIntegral {Z : Scheme.{u}} (e : Z ⟶ T) [IsOpenImmersion e]
-    [IsIntegral Z] {t₁ t₂ : T} (ht₁ : t₁ ∈ Set.range e.base) (ht₂ : t₂ ∈ Set.range e.base)
+    [AlgebraicGeometry.IsIntegral Z] {t₁ t₂ : T} (ht₁ : t₁ ∈ Set.range e.base) (ht₂ : t₂ ∈ Set.range e.base)
     (h₁ : q t₁ = genericPoint Y) (h₂ : q t₂ = genericPoint Y) : t₁ = t₂ := by
   obtain ⟨z₁, rfl⟩ := ht₁
   obtain ⟨z₂, rfl⟩ := ht₂
@@ -89,10 +89,10 @@ theorem injective_pullbackFst_genericPointInclusion :
     ⟨fun a b => by simpa using congrArg iso.inv (Subsingleton.elim (iso.hom a) (iso.hom b))⟩
   exact (eq_and_eq_of_subsingleton_pullback e π hz (hz.trans hp)).2
 
-omit [IsNormal Y] in
+omit [AlgebraicGeometry.IsNormal Y] in
 /-- The image of the generic point of an integral open of `T` lies in the generic fibre. -/
 theorem mem_range_pullbackFst_of_isIntegral {Z : Scheme.{u}} (e : Z ⟶ T) [IsOpenImmersion e]
-    [IsIntegral Z] :
+    [AlgebraicGeometry.IsIntegral Z] :
     e (genericPoint Z) ∈ Set.range (pullback.fst q (genericPointInclusion Y)) := by
   rw [Scheme.Pullback.range_fst, range_genericPointInclusion Y]
   exact etale_genericPoint_eq (e ≫ q)
@@ -175,7 +175,7 @@ variable (Λ : Type r) [Ring Λ] (M : Type (max (u + 1) r)) [AddCommGroup M] [Mo
 comparison `𝓛_Y(M) ⟶ g_* 𝓛_{κ(ξ)}(M)` along the inclusion `g` of the generic point is an
 isomorphism. -/
 instance isIso_locallyConstantToDirectImage_genericPointInclusion (Y : Scheme.{u})
-    [IsIntegral Y] [IsNormal Y] :
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] :
     IsIso (locallyConstantToDirectImage.{u, r} Λ M (genericPointInclusion Y)) := by
   refine isIso_of_bijective_app Λ _ fun W => ?_
   have : Etale W.hom := W.prop

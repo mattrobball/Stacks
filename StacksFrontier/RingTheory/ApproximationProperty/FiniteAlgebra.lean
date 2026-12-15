@@ -35,11 +35,12 @@ the approximation property of `A` produces the solution `∑ₗ yᵢₗ wₗ` of
 * [Stacks Project, Tag 07BX](https://stacks.math.columbia.edu/tag/07BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing TensorProduct
 
 namespace IsLocalRing.HasApproximationProperty
 
@@ -196,3 +197,4 @@ theorem of_finite {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 end IsLocalRing.HasApproximationProperty
 
 end
+end Stacks

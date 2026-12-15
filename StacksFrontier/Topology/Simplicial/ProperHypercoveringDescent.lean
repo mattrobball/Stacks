@@ -104,7 +104,7 @@ abbrev inverseImage := (augmentationTopoi Y X a).inverseImage
 abbrev directImage := (augmentationTopoi Y X a).pushforward
 
 /-- Inverse image `a^{-1} : Ab(X) ⥤ Ab(U_Zar)` of sheaves of abelian groups. -/
-abbrev abelianInverseImage := Sites.abelianInverseImage (augmentationTopoi Y X a)
+abbrev abelianInverseImage := CategoryTheory.Sites.abelianInverseImage (augmentationTopoi Y X a)
 
 /-- Direct image `a_* : Ab(U_Zar) ⥤ Ab(X)` of sheaves of abelian groups. -/
 abbrev abelianDirectImage :=

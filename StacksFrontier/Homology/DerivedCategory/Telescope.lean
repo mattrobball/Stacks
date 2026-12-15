@@ -8,6 +8,7 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u v
 
 
@@ -344,3 +345,4 @@ public theorem freeHomProductEquiv_precompose_telescope
   congr 1
   ext other
   simp
+end Stacks

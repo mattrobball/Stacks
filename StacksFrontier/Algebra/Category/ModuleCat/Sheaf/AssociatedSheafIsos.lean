@@ -78,7 +78,7 @@ variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{w}}
 
 /-- The universe lift of a presheaf of modules: the presheaf of modules whose sections on `U`
 are `ULift` of the sections of `M`, over the same presheaf of rings. -/
-def uliftObj (M : PresheafOfModules.{z} R) : PresheafOfModules.{max z t} R where
+def _root_.Stacks.PresheafOfModules.uliftObj (M : PresheafOfModules.{z} R) : PresheafOfModules.{max z t} R where
   obj U := ModuleCat.of _ (ULift.{t} (M.obj U))
   map {U V} f := ModuleCat.ofHom
     (R := R.obj U)
@@ -100,18 +100,18 @@ def uliftObj (M : PresheafOfModules.{z} R) : PresheafOfModules.{max z t} R where
 /-- The restriction maps of `PresheafOfModules.uliftObj M` are those of `M` on the lifted
 sections. -/
 @[simp]
-lemma uliftObj_map_apply (M : PresheafOfModules.{z} R) {U V : Cᵒᵖ} (f : U ⟶ V)
-    (m : (uliftObj.{_, _, _, _, t} M).obj U) :
-    (uliftObj.{_, _, _, _, t} M).map f m = ULift.up (M.map f m.down) := rfl
+lemma _root_.Stacks.PresheafOfModules.uliftObj_map_apply (M : PresheafOfModules.{z} R) {U V : Cᵒᵖ} (f : U ⟶ V)
+    (m : (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M).obj U) :
+    (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M).map f m = ULift.up (M.map f m.down) := rfl
 
 /-- The underlying presheaf of abelian groups of `PresheafOfModules.uliftObj M` is that of `M`
 composed with the universe lift of abelian groups. -/
-lemma uliftObj_presheaf (M : PresheafOfModules.{z} R) :
-    (uliftObj.{_, _, _, _, t} M).presheaf = M.presheaf ⋙ AddCommGrpCat.uliftFunctor.{t} := rfl
+lemma _root_.Stacks.PresheafOfModules.uliftObj_presheaf (M : PresheafOfModules.{z} R) :
+    (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M).presheaf = M.presheaf ⋙ AddCommGrpCat.uliftFunctor.{t} := rfl
 
 /-- The universe lift of a morphism of presheaves of modules. -/
-def uliftMap {M N : PresheafOfModules.{z} R} (φ : M ⟶ N) :
-    uliftObj.{_, _, _, _, t} M ⟶ uliftObj.{_, _, _, _, t} N where
+def _root_.Stacks.PresheafOfModules.uliftMap {M N : PresheafOfModules.{z} R} (φ : M ⟶ N) :
+    Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M ⟶ Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} N where
   app U := ModuleCat.ofHom
     (R := R.obj U)
     (X := ModuleCat.of (R.obj U) (ULift.{t} (M.obj U)))
@@ -125,22 +125,22 @@ def uliftMap {M N : PresheafOfModules.{z} R} (φ : M ⟶ N) :
 
 /-- `PresheafOfModules.uliftMap φ` acts as `φ` on the lifted sections. -/
 @[simp]
-lemma uliftMap_app_apply {M N : PresheafOfModules.{z} R} (φ : M ⟶ N) (U : Cᵒᵖ)
-    (m : (uliftObj.{_, _, _, _, t} M).obj U) :
-    Hom.app (uliftMap.{_, _, _, _, t} φ) U m = ULift.up (Hom.app φ U m.down) := rfl
+lemma _root_.Stacks.PresheafOfModules.uliftMap_app_apply {M N : PresheafOfModules.{z} R} (φ : M ⟶ N) (U : Cᵒᵖ)
+    (m : (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M).obj U) :
+    Hom.app (Stacks.PresheafOfModules.uliftMap.{_, _, _, _, t} φ) U m = ULift.up (Hom.app φ U m.down) := rfl
 
 /-- The universe-lifting functor on presheaves of modules. -/
 @[simps]
-def uliftFunctor : PresheafOfModules.{z} R ⥤ PresheafOfModules.{max z t} R where
-  obj M := uliftObj.{_, _, _, _, t} M
-  map φ := uliftMap.{_, _, _, _, t} φ
+def _root_.Stacks.PresheafOfModules.uliftFunctor : PresheafOfModules.{z} R ⥤ PresheafOfModules.{max z t} R where
+  obj M := Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M
+  map φ := Stacks.PresheafOfModules.uliftMap.{_, _, _, _, t} φ
   map_id M := by ext U m; rfl
   map_comp φ ψ := by ext U m; rfl
 
 /-- On underlying presheaves of abelian groups, `PresheafOfModules.uliftMap φ` is `φ` whiskered
 by the universe lift of abelian groups. -/
-lemma toPresheaf_map_uliftMap {M N : PresheafOfModules.{z} R} (φ : M ⟶ N) :
-    (toPresheaf R).map (uliftMap.{_, _, _, _, t} φ) =
+lemma _root_.Stacks.PresheafOfModules.toPresheaf_map_uliftMap {M N : PresheafOfModules.{z} R} (φ : M ⟶ N) :
+    (toPresheaf R).map (Stacks.PresheafOfModules.uliftMap.{_, _, _, _, t} φ) =
       Functor.whiskerRight ((toPresheaf R).map φ) AddCommGrpCat.uliftFunctor.{t} := rfl
 
 end ULift
@@ -154,7 +154,7 @@ variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
 
 /-- The image sieve of a lifted section under the universe lift of `f` is the image sieve of the
 section under `f`. -/
-lemma imageSieve_whiskerRight_uliftFunctor {U : C}
+lemma _root_.Stacks.CategoryTheory.Presheaf.imageSieve_whiskerRight_uliftFunctor {U : C}
     (s : (G ⋙ AddCommGrpCat.uliftFunctor.{t}).obj (op U)) :
     imageSieve (Functor.whiskerRight f AddCommGrpCat.uliftFunctor.{t}) s = imageSieve f s.down := by
   ext V i
@@ -164,7 +164,7 @@ lemma imageSieve_whiskerRight_uliftFunctor {U : C}
 
 /-- The equalizer sieve of two lifted sections is the equalizer sieve of the sections they
 lift. -/
-lemma equalizerSieve_whiskerRight_uliftFunctor {U : C}
+lemma _root_.Stacks.CategoryTheory.Presheaf.equalizerSieve_whiskerRight_uliftFunctor {U : C}
     (x y : (F ⋙ AddCommGrpCat.uliftFunctor.{t}).obj (op U)) :
     equalizerSieve (F := F ⋙ AddCommGrpCat.uliftFunctor.{t}) x y =
       equalizerSieve x.down y.down := by
@@ -174,18 +174,18 @@ lemma equalizerSieve_whiskerRight_uliftFunctor {U : C}
 
 /-- The universe lift of a locally surjective morphism of presheaves of abelian groups is locally
 surjective. -/
-instance isLocallySurjective_whiskerRight_uliftFunctor [IsLocallySurjective J f] :
+instance _root_.Stacks.CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_uliftFunctor [IsLocallySurjective J f] :
     IsLocallySurjective J (Functor.whiskerRight f AddCommGrpCat.uliftFunctor.{t}) where
   imageSieve_mem s := by
-    rw [imageSieve_whiskerRight_uliftFunctor]
+    rw [Stacks.CategoryTheory.Presheaf.imageSieve_whiskerRight_uliftFunctor]
     exact imageSieve_mem J f _
 
 /-- The universe lift of a locally injective morphism of presheaves of abelian groups is locally
 injective. -/
-instance isLocallyInjective_whiskerRight_uliftFunctor [IsLocallyInjective J f] :
+instance _root_.Stacks.CategoryTheory.Presheaf.isLocallyInjective_whiskerRight_uliftFunctor [IsLocallyInjective J f] :
     IsLocallyInjective J (Functor.whiskerRight f AddCommGrpCat.uliftFunctor.{t}) where
   equalizerSieve_mem x y h := by
-    rw [equalizerSieve_whiskerRight_uliftFunctor]
+    rw [Stacks.CategoryTheory.Presheaf.equalizerSieve_whiskerRight_uliftFunctor]
     exact equalizerSieve_mem J f _ _ (congrArg ULift.down h)
 
 end CategoryTheory.Presheaf
@@ -197,16 +197,16 @@ section ULift
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
 /-- The universe lift of a sheaf of modules. -/
-def uliftObj (F : SheafOfModules.{z} R) : SheafOfModules.{max z t} R where
-  val := PresheafOfModules.uliftObj.{_, _, _, _, t} F.val
+def _root_.Stacks.SheafOfModules.uliftObj (F : SheafOfModules.{z} R) : SheafOfModules.{max z t} R where
+  val := Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} F.val
   isSheaf := Presheaf.isSheaf_comp_of_isSheaf J F.val.presheaf
     AddCommGrpCat.uliftFunctor.{t} F.isSheaf
 
 /-- The universe-lifting functor on sheaves of modules. -/
 @[simps]
-def uliftFunctor : SheafOfModules.{z} R ⥤ SheafOfModules.{max z t} R where
-  obj F := uliftObj.{_, _, _, _, t} F
-  map φ := { val := PresheafOfModules.uliftMap.{_, _, _, _, t} φ.val }
+def _root_.Stacks.SheafOfModules.uliftFunctor : SheafOfModules.{z} R ⥤ SheafOfModules.{max z t} R where
+  obj F := Stacks.SheafOfModules.uliftObj.{_, _, _, _, t} F
+  map φ := { val := Stacks.PresheafOfModules.uliftMap.{_, _, _, _, t} φ.val }
   map_id F := by ext U m; rfl
   map_comp φ ψ := by ext U m; rfl
 
@@ -227,58 +227,58 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 /-- The universe lift of the sheafification unit, viewed as a morphism into the universe lift
 of the associated sheaf. -/
-def uliftSheafifyUnit (M : PresheafOfModules.{z} R₀) :
-    uliftObj.{_, _, _, _, t} M ⟶
+def _root_.Stacks.PresheafOfModules.uliftSheafifyUnit (M : PresheafOfModules.{z} R₀) :
+    Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M ⟶
       (SheafOfModules.forget R ⋙ restrictScalars α).obj
-        (SheafOfModules.uliftObj.{_, _, _, _, t} ((sheafification.{z} α).obj M)) :=
-  uliftMap.{_, _, _, _, t} ((sheafificationAdjunction.{z} α).unit.app M)
+        (Stacks.SheafOfModules.uliftObj.{_, _, _, _, t} ((sheafification.{z} α).obj M)) :=
+  Stacks.PresheafOfModules.uliftMap.{_, _, _, _, t} ((sheafificationAdjunction.{z} α).unit.app M)
 
 /-- The comparison morphism from the associated sheaf of a universe lift to the universe lift
 of the associated sheaf. -/
-def sheafifyULiftHom (M : PresheafOfModules.{z} R₀) :
-    (sheafification.{max z t} α).obj (uliftObj.{_, _, _, _, t} M) ⟶
-      SheafOfModules.uliftObj.{_, _, _, _, t} ((sheafification.{z} α).obj M) :=
+def _root_.Stacks.PresheafOfModules.sheafifyULiftHom (M : PresheafOfModules.{z} R₀) :
+    (sheafification.{max z t} α).obj (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M) ⟶
+      Stacks.SheafOfModules.uliftObj.{_, _, _, _, t} ((sheafification.{z} α).obj M) :=
   ((sheafificationAdjunction.{max z t} α).homEquiv _ _).symm
-    (uliftSheafifyUnit.{_, _, _, _, t} α M)
+    (Stacks.PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} α M)
 
 /-- The comparison from the associated sheaf of a universe lift to the universe lift of the
 associated sheaf is an isomorphism. -/
-instance isIso_sheafifyULiftHom (M : PresheafOfModules.{z} R₀) :
-    IsIso (sheafifyULiftHom.{_, _, _, _, t} α M) := by
+instance _root_.Stacks.PresheafOfModules.isIso_sheafifyULiftHom (M : PresheafOfModules.{z} R₀) :
+    IsIso (Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α M) := by
   have fac : (toPresheaf R₀).map ((sheafificationAdjunction.{max z t} α).unit.app
-        (uliftObj.{_, _, _, _, t} M)) ≫
+        (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M)) ≫
       (toPresheaf R₀).map ((SheafOfModules.forget R ⋙ restrictScalars α).map
-        (sheafifyULiftHom.{_, _, _, _, t} α M)) =
-      (toPresheaf R₀).map (uliftSheafifyUnit.{_, _, _, _, t} α M) := by
+        (Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α M)) =
+      (toPresheaf R₀).map (Stacks.PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} α M) := by
     rw [← Functor.map_comp]
-    exact congrArg (toPresheaf R₀).map (sheafificationAdjunction_unit_comp_homEquiv_symm α _)
+    exact congrArg (toPresheaf R₀).map (Stacks.PresheafOfModules.sheafificationAdjunction_unit_comp_homEquiv_symm α _)
   have h₁ : Presheaf.IsLocallyInjective J
-      ((toPresheaf R₀).map (uliftSheafifyUnit.{_, _, _, _, t} α M)) :=
+      ((toPresheaf R₀).map (Stacks.PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} α M)) :=
     inferInstanceAs (Presheaf.IsLocallyInjective J (Functor.whiskerRight
       ((toPresheaf R₀).map ((sheafificationAdjunction.{z} α).unit.app M))
       AddCommGrpCat.uliftFunctor.{t}))
   have h₂ : Presheaf.IsLocallySurjective J
-      ((toPresheaf R₀).map (uliftSheafifyUnit.{_, _, _, _, t} α M)) :=
+      ((toPresheaf R₀).map (Stacks.PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} α M)) :=
     inferInstanceAs (Presheaf.IsLocallySurjective J (Functor.whiskerRight
       ((toPresheaf R₀).map ((sheafificationAdjunction.{z} α).unit.app M))
       AddCommGrpCat.uliftFunctor.{t}))
   have h₃ := Presheaf.isLocallyInjective_of_isLocallyInjective_of_isLocallySurjective_fac J
     _ fac
   have h₄ := Presheaf.isLocallySurjective_of_isLocallySurjective_fac J fac
-  have : IsIso ((SheafOfModules.toSheaf R).map (sheafifyULiftHom.{_, _, _, _, t} α M)) :=
+  have : IsIso ((SheafOfModules.toSheaf R).map (Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α M)) :=
     (Sheaf.isLocallyBijective_iff_isIso (A := AddCommGrpCat.{max z t})
-      ((SheafOfModules.toSheaf R).map (sheafifyULiftHom.{_, _, _, _, t} α M))).mp ⟨h₃, h₄⟩
+      ((SheafOfModules.toSheaf R).map (Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α M))).mp ⟨h₃, h₄⟩
   exact isIso_of_reflects_iso _ (SheafOfModules.toSheaf R)
 
 /-- The comparison `sheafifyULiftHom` carries the lift of a section into the sheafification to
 the lift of its image. -/
-lemma sheafifyULiftHom_unit_apply (M : PresheafOfModules.{z} R₀) (U : Cᵒᵖ) (x : M.obj U) :
-    Hom.app (sheafifyULiftHom.{_, _, _, _, t} α M).val U
+lemma _root_.Stacks.PresheafOfModules.sheafifyULiftHom_unit_apply (M : PresheafOfModules.{z} R₀) (U : Cᵒᵖ) (x : M.obj U) :
+    Hom.app (Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α M).val U
         (Hom.app ((sheafificationAdjunction.{max z t} α).unit.app
-          (uliftObj.{_, _, _, _, t} M)) U (ULift.up x)) =
+          (Stacks.PresheafOfModules.uliftObj.{_, _, _, _, t} M)) U (ULift.up x)) =
       ULift.up (Hom.app ((sheafificationAdjunction.{z} α).unit.app M) U x) :=
-  hom_congr_apply' (sheafificationAdjunction_unit_comp_homEquiv_symm α
-    (uliftSheafifyUnit.{_, _, _, _, t} α M)) U (ULift.up x)
+  Stacks.PresheafOfModules.hom_congr_apply' (Stacks.PresheafOfModules.sheafificationAdjunction_unit_comp_homEquiv_symm α
+    (Stacks.PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} α M)) U (ULift.up x)
 
 end SheafifyULift
 
@@ -286,7 +286,7 @@ end PresheafOfModules
 
 namespace Stacks.AssociatedSheaf
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open scoped TensorProduct
 
 section Comparison

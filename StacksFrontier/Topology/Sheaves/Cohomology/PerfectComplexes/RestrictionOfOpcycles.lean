@@ -55,12 +55,14 @@ is the same repackaging for restriction along an arrow of a ringed site.
 * [Stacks Project, Tag 08CP](https://stacks.math.columbia.edu/tag/08CP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 open StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace.PseudoCoherence
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -93,3 +95,4 @@ theorem isDirectSummandOfFiniteFree_opcycles_restrictComplex
 end AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 end
+end Stacks

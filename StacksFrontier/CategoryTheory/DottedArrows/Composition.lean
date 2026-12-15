@@ -85,7 +85,8 @@ with a factorization datum, namely a `1`-morphism `b : T ⟶ Y` and a `2`-morphi
 @[expose] public section
 
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open CategoryTheory.Bicategory
 
 namespace CategoryTheory
@@ -777,7 +778,7 @@ theorem compose_unique_lift {S T X Y Z : B} (x : S ⟶ X) (j : S ⟶ T) (f : X �
 @[stacks 0H1B, stacks 0CLF]
 theorem compose_isFiberedInGroupoids {S T X Y Z : B} (x : S ⟶ X) (j : S ⟶ T) (f : X ⟶ Y)
     (g : Y ⟶ Z) (z : T ⟶ Z) (γ : (j ≫ z) ⟶ (x ≫ f ≫ g)) :
-    (compose x j f g z γ).IsFiberedInGroupoids where
+    (Functor.IsFiberedInGroupoids (compose x j f g z γ)) where
   exists_lift := by
     intro V U ψ u hu
     obtain ⟨v, φ, hv, eq⟩ := compose_lift x j f g z γ ψ u hu
@@ -849,3 +850,4 @@ theorem nonempty_of_lower_upper {S T X Y Z : B} (x : S ⟶ X) (j : S ⟶ T) (f :
 end DottedArrow
 
 end CategoryTheory
+end Stacks

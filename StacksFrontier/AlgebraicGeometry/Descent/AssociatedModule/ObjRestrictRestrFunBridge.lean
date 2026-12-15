@@ -111,9 +111,10 @@ below.  The instances the equivalence needs — continuity of both directions of
 * [Stacks Project, Tag 04TT](https://stacks.math.columbia.edu/tag/04TT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t v₁ u₁ u w
 
@@ -156,8 +157,9 @@ public theorem homRestr_eq_homRestr_of_app {V U U' : C} (g : V ⟶ U) (g' : V �
 end InternalHom
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `restrFun` is restriction to the slice -/
 
@@ -348,7 +350,7 @@ residue. -/
 public theorem associatedModuleRefinedDatum_of_forall_objRestrict
     (h : ∀ (G : SheafOfModules.{u} (structureSheaf B S hS)) (J : Type (u + 1))
       (Y : J → BigFppfOver B S hS), (topology B S hS).CoversTop Y →
-      (objHypercover B S hS Y).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S →
+      (objHypercover B S hS Y).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S →
       (∀ j, HasLocalAssociatedModule B S hS G (Y j)) →
       ∃ (𝓕 : S.Modules) (_ : 𝓕.IsQuasicoherent)
         (θ : ∀ j, (objRestrict B S hS (Y j)).obj ((associatedModule B S hS).obj 𝓕) ≅
@@ -364,9 +366,10 @@ public theorem associatedModuleRefinedDatum_of_forall_objRestrict
   refine ⟨PreZeroHypercover.singleton.{u + 1} (𝟙 S), ?_,
     (canonicalDescentFunctor _).obj ⟨𝓕, h𝓕⟩, fun _ => ?_⟩
   · rw [PreZeroHypercover.presieve₀_singleton]
-    exact Scheme.Hom.singleton_mem_fpqcPrecoverage (𝟙 S)
+    exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage (𝟙 S)
   · exact essImage_associatedModuleQcoh_of_forall_objRestrict B S hS G Y hY 𝓕 h𝓕 θ hθ
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -39,30 +39,30 @@ namespace Stacks.Algebraization
 /-- The closure of a specialization is contained in the closure of the point. -/
 private lemma closureSingleton_le_of_mem_closure {Y : Scheme.{u}} {y y' : Y}
     (hspec : y ∈ closure ({y'} : Set Y)) :
-    IrreducibleCloseds.closureSingleton y ≤ IrreducibleCloseds.closureSingleton y' :=
+    TopologicalSpace.IrreducibleCloseds.closureSingleton y ≤ TopologicalSpace.IrreducibleCloseds.closureSingleton y' :=
   (specializes_iff_mem_closure.mpr hspec).closure_subset
 
 /-- If the last ascending leg of `s` is trivial, the closure of a specialization `y` of the
 endpoint lies in its last lower endpoint. -/
 private lemma closureSingleton_le_V_last
-    {Y : Scheme.{u}} [IsNoetherian Y] {Z : Closeds Y} {y y' : Y}
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {Z : Closeds Y} {y y' : Y}
     (s : DistanceSystem Y Z y') (hspec : y ∈ closure ({y'} : Set Y))
     (hfinal : s.V (Fin.last s.k) = s.W (Fin.last s.k)) :
-    IrreducibleCloseds.closureSingleton y ≤ s.V (Fin.last s.k) := by
+    TopologicalSpace.IrreducibleCloseds.closureSingleton y ≤ s.V (Fin.last s.k) := by
   rw [hfinal, s.W_last_eq_closureSingleton]
   exact closureSingleton_le_of_mem_closure hspec
 
 /-- Replace the last pair of endpoints of a system ending at `y'` by the closure of a
 specialization `y` of `y'`, when the last ascending leg is trivial. -/
 private abbrev replaceTerminal
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y) {y y' : Y}
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y) {y y' : Y}
     (s : DistanceSystem Y Z y')
     (hspec : y ∈ closure ({y'} : Set Y))
     (hfinal : s.V (Fin.last s.k) = s.W (Fin.last s.k)) :
     DistanceSystem Y Z y where
   k := s.k
-  V := fun i => if i = Fin.last s.k then IrreducibleCloseds.closureSingleton y else s.V i
-  W := fun i => if i = Fin.last s.k then IrreducibleCloseds.closureSingleton y else s.W i
+  V := fun i => if i = Fin.last s.k then TopologicalSpace.IrreducibleCloseds.closureSingleton y else s.V i
+  W := fun i => if i = Fin.last s.k then TopologicalSpace.IrreducibleCloseds.closureSingleton y else s.W i
   V_le_W := by
     intro i
     by_cases hi : i = Fin.last s.k
@@ -81,7 +81,7 @@ private abbrev replaceTerminal
   V_zero_subset := by
     by_cases hzero : (⟨0, Nat.zero_lt_succ s.k⟩ : Fin (s.k + 1)) = Fin.last s.k
     · simp only [ite_eq_left hzero]
-      have hA : (IrreducibleCloseds.closureSingleton y : Set Y) ⊆
+      have hA : (TopologicalSpace.IrreducibleCloseds.closureSingleton y : Set Y) ⊆
           (s.V (Fin.last s.k) : Set Y) := closureSingleton_le_V_last s hspec hfinal
       have hs0 := s.V_zero_subset
       change (s.V (⟨0, Nat.zero_lt_succ s.k⟩ : Fin (s.k + 1)) : Set Y) ⊆ (Z : Set Y) at hs0
@@ -93,13 +93,13 @@ private abbrev replaceTerminal
 /-- Append a trivial leg at the closure of a specialization `y` of `y'` to a system
 ending at `y'`. -/
 private abbrev appendTerminal
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y) {y y' : Y}
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y) {y y' : Y}
     (s : DistanceSystem Y Z y')
     (hspec : y ∈ closure ({y'} : Set Y)) :
     DistanceSystem Y Z y where
   k := s.k + 1
-  V := Fin.snoc s.V (IrreducibleCloseds.closureSingleton y)
-  W := Fin.snoc s.W (IrreducibleCloseds.closureSingleton y)
+  V := Fin.snoc s.V (TopologicalSpace.IrreducibleCloseds.closureSingleton y)
+  W := Fin.snoc s.W (TopologicalSpace.IrreducibleCloseds.closureSingleton y)
   V_le_W := by
     intro i
     refine Fin.lastCases ?_ (fun j => ?_) i
@@ -119,7 +119,7 @@ private abbrev appendTerminal
 /-- Replacing the last pair of endpoints does not increase the weight: the last ascending
 leg stays trivial and the last descending leg can only grow. -/
 private lemma replaceTerminal_weight_le
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y) {y y' : Y}
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y) {y y' : Y}
     (s : DistanceSystem Y Z y')
     (hspec : y ∈ closure ({y'} : Set Y))
     (hfinal : s.V (Fin.last s.k) = s.W (Fin.last s.k)) :
@@ -140,7 +140,7 @@ private lemma replaceTerminal_weight_le
       have hV : (replaceTerminal Y Z s hspec hfinal).V (Fin.last s.k) ≤
           s.V (Fin.last s.k) := by
         have hVlast : (replaceTerminal Y Z s hspec hfinal).V (Fin.last s.k) =
-            IrreducibleCloseds.closureSingleton y := by
+            TopologicalSpace.IrreducibleCloseds.closureSingleton y := by
           simp
         rw [hVlast]
         exact closureSingleton_le_V_last s hspec hfinal
@@ -174,7 +174,7 @@ private lemma replaceTerminal_weight_le
 /-- Appending a trivial leg does not increase the weight: the extra leg costs one in the
 leading `k`, and the new strict descending leg saves at least one in the maximum. -/
 private lemma appendTerminal_weight_le
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y) {y y' : Y}
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y) {y y' : Y}
     (s : DistanceSystem Y Z y')
     (hspec : y ∈ closure ({y'} : Set Y))
     (hne : y ≠ y')
@@ -199,8 +199,8 @@ private lemma appendTerminal_weight_le
       simp [Fin.val_last]
     rw [hd, Nat.sub_zero, Fin.sum_univ_castSucc]
     simp [Fin.val_castSucc, Fin.val_last]
-  have hstrict : IrreducibleCloseds.closureSingleton y <
-      IrreducibleCloseds.closureSingleton y' := by
+  have hstrict : TopologicalSpace.IrreducibleCloseds.closureSingleton y <
+      TopologicalSpace.IrreducibleCloseds.closureSingleton y' := by
     refine lt_of_le_of_ne (closureSingleton_le_of_mem_closure hspec) fun heq => hne ?_
     have hsets : closure ({y} : Set Y) = closure ({y'} : Set Y) := by
       simpa using congrArg (fun V : IrreducibleCloseds Y => (V : Set Y)) heq
@@ -265,7 +265,7 @@ private lemma appendTerminal_weight_le
 Noetherian scheme are stable under specialization. -/
 @[stacks 0EIY "sublevel_specialization_stable"]
 public theorem distanceFunction_sublevel_stableUnderSpecialization
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y) (k : ℕ∞) :
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y) (k : ℕ∞) :
     StableUnderSpecialization {y : Y | distanceFunction Y Z y ≤ k} := by
   classical
   intro y' y hspecializes hy'

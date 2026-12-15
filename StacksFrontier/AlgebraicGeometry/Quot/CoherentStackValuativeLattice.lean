@@ -24,18 +24,20 @@ type with `j^*G = F_K`.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A lattice in the direct image from the generic fibre.**  Let `f : X ⟶ Y` be of finite
 presentation, `R` a domain with fraction field `K`, `h : U ⟶ T` a morphism of test schemes
@@ -44,19 +46,19 @@ generic fibre.  For every quasi-coherent `𝒪_{X_U}`-module `F_K` of finite typ
 quasi-coherent submodule `G ⊆ j_*F_K` of finite type such that `j^*G ⟶ j^*j_*F_K ⟶ F_K`, the
 inclusion followed by the counit, is an isomorphism. -/
 theorem exists_lattice_modulePushforward_baseChangeMap {X Y : AlgebraicSpaces B S hS}
-    (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (R : Type u) [CommRing R] [IsDomain R] (K : Type u) [Field K] [Algebra R K]
-    [IsFractionRing R K] (hR : B.Contains (Spec (.of R))) (hK : B.Contains (Spec (.of K)))
-    (b : Spec (.of R) ⟶ S) {U T : SchemesOver Y} (h : U ⟶ T)
+    [IsFractionRing R K] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (b : AlgebraicGeometry.Spec (.of R) ⟶ S) {U T : SchemesOver Y} (h : U ⟶ T)
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
-        siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
+        siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b) ⟶
           siteObject B S hS hR b) h)
     (F : Modules.{u, u} B S hS (baseChangeSpace f U).obj (baseChangeSpace f U).property)
-    (hFq : F.IsQuasicoherentOnSite) (hFf : F.IsFiniteType) :
+    (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) (hFf : F.IsFiniteType) :
     ∃ G : Subobject ((modulePushforward B S hS (baseChangeMap f h)).obj F),
-      (G : Modules.{u, u} B S hS (baseChangeSpace f T).obj
-        (baseChangeSpace f T).property).IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite (G : Modules.{u, u} B S hS (baseChangeSpace f T).obj
+        (baseChangeSpace f T).property)) ∧
       (G : Modules.{u, u} B S hS (baseChangeSpace f T).obj
           (baseChangeSpace f T).property).IsFiniteType ∧
       IsIso ((modulePullback B S hS (baseChangeMap f h)).map G.arrow ≫
@@ -73,7 +75,7 @@ theorem exists_lattice_modulePushforward_baseChangeMap {X Y : AlgebraicSpaces B 
   have hmono : (modulePullback B S hS (baseChangeMap f h)).PreservesMonomorphisms :=
     CategoryTheory.preservesMonomorphisms_of_preservesLimitsOfShape _
   have hH := isQuasicoherentOnSite_modulePushforward_baseChangeMap_of_isHomLift f R K h hh F hFq
-  have : ((modulePushforward B S hS (baseChangeMap f h)).obj F).IsQuasicoherentOnSite := hH
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (baseChangeMap f h)).obj F)) := hH
   have hcounit := isIso_modulePullbackAdjunction_counit_app_baseChangeMap_of_epi f R K h hh F hFq
   have hcol := nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_qcqs B S hS hZ
     (baseChangeSpace f T).obj (baseChangeSpace f T).property hT.1 hT.2
@@ -84,3 +86,4 @@ theorem exists_lattice_modulePushforward_baseChangeMap {X Y : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

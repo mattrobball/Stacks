@@ -31,20 +31,22 @@ and the approximation property of henselian G-rings.
 * `AlgebraicGeometry.CurveFamily.exists_contraction_of_isGRing_localization`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- An isomorphism of schemes of the site, read in the site over the integers. -/
-def integerSiteIso {T T' : Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T') (e : T ≅ T') :
+def integerSiteIso {T T' : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T') (e : T ≅ T') :
     integerSiteObject B hZ hT ≅ integerSiteObject B hZ hT' where
   hom := integerSiteMap B hZ hT hT' e.hom
   inv := integerSiteMap B hZ hT' hT e.inv
@@ -53,7 +55,7 @@ def integerSiteIso {T T' : Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
 
 /-- Composition of morphisms of schemes of the site, read on representable presheaves. -/
 @[reassoc]
-theorem yoneda_map_integerSiteMap_comp {T T' T'' : Scheme.{u}} {hT : B.Contains T}
+theorem yoneda_map_integerSiteMap_comp {T T' T'' : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
     {hT' : B.Contains T'} {hT'' : B.Contains T''} (f : T ⟶ T') (g : T' ⟶ T'') :
     yoneda.map (integerSiteMap B hZ hT hT' f) ≫ yoneda.map (integerSiteMap B hZ hT' hT'' g) =
       yoneda.map (integerSiteMap B hZ hT hT'' (f ≫ g)) :=
@@ -70,16 +72,16 @@ open CompletionSubalgebra
 variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
 
 /-- The spectra of the residue fields of `Λ` and of its completion, identified. -/
-def residueSpecIso : Spec (.of (ResidueField Λ)) ≅ Spec (.of (ResidueField (Completion Λ))) where
-  hom := Spec.map (CommRingCat.ofHom (AdicCompletion.residueFieldCompletionEquiv Λ).symm.toRingHom)
-  inv := Spec.map (CommRingCat.ofHom (AdicCompletion.residueFieldCompletionEquiv Λ).toRingHom)
+def residueSpecIso : AlgebraicGeometry.Spec (.of (ResidueField Λ)) ≅ AlgebraicGeometry.Spec (.of (ResidueField (Completion Λ))) where
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AdicCompletion.residueFieldCompletionEquiv Λ).symm.toRingHom)
+  inv := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AdicCompletion.residueFieldCompletionEquiv Λ).toRingHom)
   hom_inv_id := by
-    rw [← Spec.map_comp, ← Spec.map_id]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id]
     congr 1
     ext x
     exact (AdicCompletion.residueFieldCompletionEquiv Λ).symm_apply_apply x
   inv_hom_id := by
-    rw [← Spec.map_comp, ← Spec.map_id]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id]
     congr 1
     ext x
     exact (AdicCompletion.residueFieldCompletionEquiv Λ).apply_symm_apply x
@@ -135,33 +137,33 @@ variable (B hZ) {R : Type u} [CommRing R]
 
 /-- `Spec R_𝔭^∧ ⟶ Spec R` in the site over the integers, with source the vertex of
 `AlgebraicGeometry.CompletionSubalgebra.cone` for `R`-subalgebras. -/
-abbrev localCompletionSiteMap (hR : B.Contains (Spec (.of R)))
-    (hΛ' : B.Contains (Spec (.of (Completion (Localization.AtPrime p))))) :
+abbrev localCompletionSiteMap (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (hΛ' : B.Contains (AlgebraicGeometry.Spec (.of (Completion (Localization.AtPrime p))))) :
     (BigAffineFppf.inclusion B integerBase hZ).obj
         (cone (Completion (Localization.AtPrime p)) R B hZ hΛ').pt ⟶ integerSiteObject B hZ hR :=
   integerSiteMap B hZ hΛ' hR
-    (Spec.map (CommRingCat.ofHom (algebraMap R (Completion (Localization.AtPrime p)))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Completion (Localization.AtPrime p)))))
 
 /-- The closed point of `Spec R_𝔭^∧` in the site over the integers, with target the vertex of
 `AlgebraicGeometry.CompletionSubalgebra.cone` for `R`-subalgebras. -/
 abbrev localCompletionClosedPoint
-    (hκ' : B.Contains (Spec (.of (ResidueField (Completion (Localization.AtPrime p))))))
-    (hΛ' : B.Contains (Spec (.of (Completion (Localization.AtPrime p))))) :
+    (hκ' : B.Contains (AlgebraicGeometry.Spec (.of (ResidueField (Completion (Localization.AtPrime p))))))
+    (hΛ' : B.Contains (AlgebraicGeometry.Spec (.of (Completion (Localization.AtPrime p))))) :
     integerSiteObject B hZ hκ' ⟶
       (BigAffineFppf.inclusion B integerBase hZ).obj
         (cone (Completion (Localization.AtPrime p)) R B hZ hΛ').pt :=
-  integerSiteMap B hZ hκ' hΛ' (closedPoint (Completion (Localization.AtPrime p)))
+  integerSiteMap B hZ hκ' hΛ' (ContractionUniquenessComplete.closedPoint (Completion (Localization.AtPrime p)))
 
 /-- `Spec R[s] ⟶ Spec R` in the site over the integers, for an `R`-subalgebra `R[s] ⊆ R_𝔭^∧`, with
 source the stage of `AlgebraicGeometry.CompletionSubalgebra.diagram`. -/
-abbrev localSubSiteMap (hR : B.Contains (Spec (.of R)))
-    (hΛ' : B.Contains (Spec (.of (Completion (Localization.AtPrime p)))))
+abbrev localSubSiteMap (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (hΛ' : B.Contains (AlgebraicGeometry.Spec (.of (Completion (Localization.AtPrime p)))))
     (s : (Finset (Completion (Localization.AtPrime p)))ᵒᵖ) :
     (BigAffineFppf.inclusion B integerBase hZ).obj
         ((diagram (Completion (Localization.AtPrime p)) R B hZ hΛ').obj s) ⟶
       integerSiteObject B hZ hR :=
   integerSiteMap B hZ (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' s.unop) hR
-    (Spec.map (CommRingCat.ofHom
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R (sub (Completion (Localization.AtPrime p)) R s.unop))))
 
 end Localization
@@ -187,58 +189,58 @@ and `h` restricts to `h₀` on them. -/
 theorem exists_contraction_of_isGRing_localization
     {R : Type u} [CommRing R] [IsNoetherianRing R] (p : Ideal R) [p.IsPrime]
     (hGR : IsGRing (Localization.AtPrime p))
-    (hR : B.Contains (Spec (.of R))) (hκ : B.Contains (Spec (.of p.ResidueField)))
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hκ : B.Contains (AlgebraicGeometry.Spec (.of p.ResidueField)))
     (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hR)
-    {X₀ : Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ Spec (.of p.ResidueField))
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of p.ResidueField))
     (ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj)
     (hι : IsPullback ι (yoneda.map (integerSiteMap B hZ hX₀ hκ pX₀)) (F.toBaseYonedaOfEq hF)
       (yoneda.map (integerSiteMap B hZ hκ hR
-        (Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField))))))
-    {Y₀ : Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ Spec (.of p.ResidueField))
-    [IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField))))))
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of p.ResidueField))
+    [AlgebraicGeometry.IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR1 : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR1 : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit X₀.ringCatSheaf))) :
     ∃ (D : Type u) (_ : CommRing D) (_ : Algebra R D) (_ : Algebra.Etale R D) (pD : Ideal D)
       (_ : pD.IsPrime) (hpD : p = pD.comap (algebraMap R D)),
       Function.Bijective (Ideal.ResidueField.map p pD (algebraMap R D) hpD) ∧
-      ∃ (hD : B.Contains (Spec (.of D))) (θ : pD.ResidueField →+* p.ResidueField),
-        (Spec.map (CommRingCat.ofHom θ) ≫
-            Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R D)) =
-            Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)) ∧
+      ∃ (hD : B.Contains (AlgebraicGeometry.Spec (.of D))) (θ : pD.ResidueField →+* p.ResidueField),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D)) =
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)) ∧
         ∃ (G : CurveFamily B hZ) (hG : G.base = integerSiteObject B hZ hD)
           (h : ((F.ofBaseEq hF).pullback (integerSiteMap B hZ hD hR
-            (Spec.map (CommRingCat.ofHom (algebraMap R D))))).total.obj ⟶ G.total.obj),
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))).total.obj ⟶ G.total.obj),
           h ≫ G.toBaseYonedaOfEq hG = ((F.ofBaseEq hF).pullback (integerSiteMap B hZ hD hR
-            (Spec.map (CommRingCat.ofHom (algebraMap R D))))).toBaseYoneda ∧
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))).toBaseYoneda ∧
           ∃ ιD : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ ((F.ofBaseEq hF).pullback
               (integerSiteMap B hZ hD hR
-                (Spec.map (CommRingCat.ofHom (algebraMap R D))))).total.obj,
+                (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))).total.obj,
             ιD ≫ ((F.ofBaseEq hF).pullbackHom (integerSiteMap B hZ hD hR
-              (Spec.map (CommRingCat.ofHom (algebraMap R D))))).totalMap.hom = ι ∧
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))).totalMap.hom = ι ∧
             IsPullback ιD (yoneda.map (integerSiteMap B hZ hX₀ hκ pX₀))
               ((F.ofBaseEq hF).pullback (integerSiteMap B hZ hD hR
-                (Spec.map (CommRingCat.ofHom (algebraMap R D))))).toBaseYoneda
-              (yoneda.map (integerSiteMap B hZ hκ hD (Spec.map (CommRingCat.ofHom θ) ≫
-                Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))))) ∧
+                (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))).toBaseYoneda
+              (yoneda.map (integerSiteMap B hZ hκ hD (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+                AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))))) ∧
             ∃ j : yoneda.obj (integerSiteObject B hZ hY₀) ⟶ G.total.obj,
               IsPullback j (yoneda.map (integerSiteMap B hZ hY₀ hκ pY₀)) (G.toBaseYonedaOfEq hG)
-                (yoneda.map (integerSiteMap B hZ hκ hD (Spec.map (CommRingCat.ofHom θ) ≫
-                  Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))))) ∧
+                (yoneda.map (integerSiteMap B hZ hκ hD (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+                  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))))) ∧
               ιD ≫ h = yoneda.map (integerSiteMap B hZ hX₀ hY₀ h₀) ≫ j := by
   classical
   have : IsNoetherianRing (Localization.AtPrime p) :=
     IsLocalization.isNoetherianRing p.primeCompl _ inferInstance
   have := isNoetherianRing_adicCompletion (Localization.AtPrime p)
   -- the local ring, its completion and their residue fields
-  have hΛ : B.Contains (Spec (.of (Localization.AtPrime p))) :=
+  have hΛ : B.Contains (AlgebraicGeometry.Spec (.of (Localization.AtPrime p))) :=
     BigFppfSite.contains_spec_of_mk_lt_cutoff B
       ((Cardinal.mk_le_of_isLocalization p.primeCompl (Localization.AtPrime p)).trans_lt
         (max_lt B.aleph0_lt_cutoff (BigFppfSite.mk_lt_cutoff_of_contains_spec B hR)))
-  have hΛ' : B.Contains (Spec (.of (Completion (Localization.AtPrime p)))) :=
+  have hΛ' : B.Contains (AlgebraicGeometry.Spec (.of (Completion (Localization.AtPrime p)))) :=
     BigFppfSite.contains_spec_adicCompletion B hΛ _
-  have hκ' : B.Contains (Spec (.of (ResidueField (Completion (Localization.AtPrime p))))) := by
+  have hκ' : B.Contains (AlgebraicGeometry.Spec (.of (ResidueField (Completion (Localization.AtPrime p))))) := by
     refine BigFppfSite.contains_spec_of_mk_lt_cutoff B ?_
     calc Cardinal.mk (ResidueField (Completion (Localization.AtPrime p))) =
           Cardinal.mk p.ResidueField :=
@@ -258,12 +260,12 @@ theorem exists_contraction_of_isGRing_localization
       (by simp)
   -- the closed point of the completion lies over the point `𝔭`
   have K1 : (residueSpecIso (Localization.AtPrime p)).inv ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)) =
-        closedPoint (Completion (Localization.AtPrime p)) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R (Completion (Localization.AtPrime p)))) := by
-    change Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)) =
+        ContractionUniquenessComplete.closedPoint (Completion (Localization.AtPrime p)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Completion (Localization.AtPrime p)))) := by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (AdicCompletion.residueFieldCompletionEquiv (Localization.AtPrime p)).toRingHom) ≫ _ = _
-    rw [← Spec.map_comp, ← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     rfl
   -- the family over the completion and its closed fibre
   let F' := (F.ofBaseEq hF).pullback (localCompletionSiteMap B hZ p hR hΛ')
@@ -276,7 +278,7 @@ theorem exists_contraction_of_isGRing_localization
       (F.toBaseYonedaOfEq hF)
       (yoneda.map (localCompletionClosedPoint B hZ p hκ' hΛ') ≫
         yoneda.map (localCompletionSiteMap B hZ p hR hΛ')) :=
-    IsPullback.of_eq (hiso hι Ψ.symm) rfl (yoneda_map_integerSiteMap_comp _ _) rfl
+    CategoryTheory.IsPullback.of_eq (hiso hι Ψ.symm) rfl (yoneda_map_integerSiteMap_comp _ _) rfl
       ((yoneda_map_integerSiteMap_comp _ _).trans
         ((congrArg (fun f => yoneda.map (integerSiteMap B hZ hκ' hR f)) K1).trans
           (yoneda_map_integerSiteMap_comp _ _).symm))
@@ -292,7 +294,7 @@ theorem exists_contraction_of_isGRing_localization
         (pX₀ ≫ (residueSpecIso (Localization.AtPrime p)).hom)))
       (F'.toBaseYonedaOfEq hF')
       (yoneda.map (integerSiteMap B hZ hκ' hΛ'
-        (closedPoint (Completion (Localization.AtPrime p))))) := by
+        (ContractionUniquenessComplete.closedPoint (Completion (Localization.AtPrime p))))) := by
     rwa [eF']
   -- the contraction over the completion
   obtain ⟨G', hG', h', hh', j', hj', hιh'⟩ := exists_contraction_of_isAdicComplete hΛ' hκ'
@@ -325,14 +327,14 @@ theorem exists_contraction_of_isGRing_localization
       localSubSiteMap B hZ p hR hΛ' i = localCompletionSiteMap B hZ p hR hΛ' := by
     change integerSiteMap B hZ hΛ'
         (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' i.unop)
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (sub (Completion (Localization.AtPrime p)) R i.unop).val.toRingHom)) ≫
       integerSiteMap B hZ (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' i.unop) hR
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R (sub (Completion (Localization.AtPrime p)) R i.unop)))) =
       integerSiteMap B hZ hΛ' hR
-        (Spec.map (CommRingCat.ofHom (algebraMap R (Completion (Localization.AtPrime p)))))
-    rw [integerSiteMap_comp, ← Spec.map_comp]
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Completion (Localization.AtPrime p)))))
+    rw [integerSiteMap_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
   have hπρ : yoneda.map ((BigAffineFppf.inclusion B integerBase hZ).map
       ((cone (Completion (Localization.AtPrime p)) R B hZ hΛ').π.app i)) ≫
@@ -364,53 +366,53 @@ theorem exists_contraction_of_isGRing_localization
     StacksDraft.ArtinApproximation.exists_etaleApproximation_mem_maximalIdeal_pow p hGR 1 le_rfl
       (sub (Completion (Localization.AtPrime p)) R k.unop).val.toRingHom (RingHom.ext fun _ => rfl)
   obtain ⟨θ₁, hθ₁⟩ := exists_residueField_hom_of_etaleApproximation p pD hpD hres χ hcong
-  have hD : B.Contains (Spec (.of D)) :=
+  have hD : B.Contains (AlgebraicGeometry.Spec (.of D)) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
-      (Spec.map (CommRingCat.ofHom (algebraMap R D))) hR
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))) hR
   let θ : pD.ResidueField →+* p.ResidueField :=
     (AdicCompletion.residueFieldCompletionEquiv (Localization.AtPrime p)).symm.toRingHom.comp θ₁
   -- the point `t` of `Spec D` and its compatibilities
-  have K2 : (Spec.map (CommRingCat.ofHom θ₁) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))) ≫
-        Spec.map (CommRingCat.ofHom χ) =
-      closedPoint (Completion (Localization.AtPrime p)) ≫
-        Spec.map (CommRingCat.ofHom
+  have K2 : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ₁) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ) =
+      ContractionUniquenessComplete.closedPoint (Completion (Localization.AtPrime p)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (sub (Completion (Localization.AtPrime p)) R k.unop).val.toRingHom) := by
-    rw [← Spec.map_comp, ← Spec.map_comp, ← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext e
     exact hθ₁ e
-  have Kt : Spec.map (CommRingCat.ofHom θ) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)) =
-      (residueSpecIso (Localization.AtPrime p)).hom ≫ Spec.map (CommRingCat.ofHom θ₁) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)) := by
-    change _ = Spec.map (CommRingCat.ofHom (AdicCompletion.residueFieldCompletionEquiv
+  have Kt : AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)) =
+      (residueSpecIso (Localization.AtPrime p)).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ₁) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)) := by
+    change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AdicCompletion.residueFieldCompletionEquiv
       (Localization.AtPrime p)).symm.toRingHom) ≫ _
-    simp only [← Spec.map_comp]
+    simp only [← AlgebraicGeometry.Spec.map_comp]
     rfl
   have K2' : (residueSpecIso (Localization.AtPrime p)).hom ≫
-      closedPoint (Completion (Localization.AtPrime p)) ≫
-        Spec.map (CommRingCat.ofHom
+      ContractionUniquenessComplete.closedPoint (Completion (Localization.AtPrime p)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (sub (Completion (Localization.AtPrime p)) R k.unop).val.toRingHom) =
-      (Spec.map (CommRingCat.ofHom θ) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))) ≫
-          Spec.map (CommRingCat.ofHom χ) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ) := by
     rw [Kt, Category.assoc, K2]
-  have K3 : (Spec.map (CommRingCat.ofHom θ) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R D)) =
-      Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)) := by
-    have e1 : Spec.map (CommRingCat.ofHom (algebraMap R D)) = Spec.map (CommRingCat.ofHom χ) ≫
-        Spec.map (CommRingCat.ofHom
+  have K3 : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)) := by
+    have e1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D)) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R (sub (Completion (Localization.AtPrime p)) R k.unop))) := by
-      rw [← Spec.map_comp, ← hχR]
+      rw [← AlgebraicGeometry.Spec.map_comp, ← hχR]
       rfl
-    have e2 : Spec.map (CommRingCat.ofHom
+    have e2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (sub (Completion (Localization.AtPrime p)) R k.unop).val.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R (sub (Completion (Localization.AtPrime p)) R k.unop))) =
-        Spec.map (CommRingCat.ofHom (algebraMap R (Completion (Localization.AtPrime p)))) := by
-      rw [← Spec.map_comp]
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Completion (Localization.AtPrime p)))) := by
+      rw [← AlgebraicGeometry.Spec.map_comp]
       rfl
     rw [e1, ← Category.assoc, ← K2', Category.assoc, Category.assoc, e2, ← K1,
       Iso.hom_inv_id_assoc]
@@ -418,24 +420,24 @@ theorem exists_contraction_of_isGRing_localization
   let τ : integerSiteObject B hZ hD ⟶ (BigAffineFppf.inclusion B integerBase hZ).obj
       ((diagram (Completion (Localization.AtPrime p)) R B hZ hΛ').obj k) :=
     integerSiteMap B hZ hD (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' k.unop)
-      (Spec.map (CommRingCat.ofHom χ))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ))
   have hτ : τ ≫ (BigAffineFppf.inclusion B integerBase hZ).map
       ((diagram (Completion (Localization.AtPrime p)) R B hZ hΛ').map s) ≫
         localSubSiteMap B hZ p hR hΛ' i =
-        integerSiteMap B hZ hD hR (Spec.map (CommRingCat.ofHom (algebraMap R D))) := by
+        integerSiteMap B hZ hD hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))) := by
     change integerSiteMap B hZ hD
         (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' k.unop)
-        (Spec.map (CommRingCat.ofHom χ)) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ)) ≫
       integerSiteMap B hZ (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' k.unop)
         (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' i.unop)
-        (Spec.map (CommRingCat.ofHom (Subalgebra.inclusion
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Subalgebra.inclusion
           (Algebra.adjoin_mono (Finset.coe_subset.mpr (leOfHom s.unop)))).toRingHom)) ≫
       integerSiteMap B hZ (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' i.unop) hR
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R (sub (Completion (Localization.AtPrime p)) R i.unop)))) = _
     rw [integerSiteMap_comp, integerSiteMap_comp]
     congr 1
-    rw [← Spec.map_comp, ← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     change χ (Subalgebra.inclusion (Algebra.adjoin_mono (Finset.coe_subset.mpr (leOfHom s.unop)))
@@ -444,23 +446,23 @@ theorem exists_contraction_of_isGRing_localization
     exact RingHom.congr_fun hχR x
   -- the base change of `F` to `Spec D`
   let FD := (F.ofBaseEq hF).pullback
-    (integerSiteMap B hZ hD hR (Spec.map (CommRingCat.ofHom (algebraMap R D))))
+    (integerSiteMap B hZ hD hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))
   have sqFD := F.isPullback_pullbackHom_yoneda hF
-    (integerSiteMap B hZ hD hR (Spec.map (CommRingCat.ofHom (algebraMap R D))))
+    (integerSiteMap B hZ hD hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))
   have eι : yoneda.map (integerSiteMap B hZ hκ hR
-      (Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)))) =
-      yoneda.map (integerSiteMap B hZ hκ hD (Spec.map (CommRingCat.ofHom θ) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)))) ≫
-      yoneda.map (integerSiteMap B hZ hD hR (Spec.map (CommRingCat.ofHom (algebraMap R D)))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)))) =
+      yoneda.map (integerSiteMap B hZ hκ hD (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)))) ≫
+      yoneda.map (integerSiteMap B hZ hD hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D)))) :=
     ((yoneda_map_integerSiteMap_comp _ _).trans
       (congrArg (fun f => yoneda.map (integerSiteMap B hZ hκ hR f)) K3)).symm
   obtain ⟨ιD, hιDe, hιD⟩ : ∃ ιD : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ FD.total.obj,
       ιD ≫ ((F.ofBaseEq hF).pullbackHom (integerSiteMap B hZ hD hR
-        (Spec.map (CommRingCat.ofHom (algebraMap R D))))).totalMap.hom = ι ∧
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))).totalMap.hom = ι ∧
       IsPullback ιD (yoneda.map (integerSiteMap B hZ hX₀ hκ pX₀)) FD.toBaseYoneda
-        (yoneda.map (integerSiteMap B hZ hκ hD (Spec.map (CommRingCat.ofHom θ) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))))) :=
-    ⟨_, sqFD.lift_fst _ _ _, IsPullback.of_right' (IsPullback.of_eq hι rfl rfl rfl eι) sqFD⟩
+        (yoneda.map (integerSiteMap B hZ hκ hD (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))))) :=
+    ⟨_, sqFD.lift_fst _ _ _, IsPullback.of_right' (CategoryTheory.IsPullback.of_eq hι rfl rfl rfl eι) sqFD⟩
   -- the base change of `F` to the stage `k`
   let Fk := (Fi.ofBaseEq hFi).pullback ((BigAffineFppf.inclusion B integerBase hZ).map
     ((diagram (Completion (Localization.AtPrime p)) R B hZ hΛ').map s))
@@ -470,13 +472,13 @@ theorem exists_contraction_of_isGRing_localization
   have sqKB := sqK.paste_horiz sqB
   let mF : FD.total.obj ⟶ Fk.total.obj := sqKB.lift
     ((F.ofBaseEq hF).pullbackHom (integerSiteMap B hZ hD hR
-      (Spec.map (CommRingCat.ofHom (algebraMap R D))))).totalMap.hom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))).totalMap.hom
     (FD.toBaseYoneda ≫ yoneda.map τ)
     (by
       rw [Category.assoc, ← yoneda.map_comp, ← yoneda.map_comp, hτ]
       exact sqFD.w)
   have hmF1 : mF ≫ _ = ((F.ofBaseEq hF).pullbackHom (integerSiteMap B hZ hD hR
-      (Spec.map (CommRingCat.ofHom (algebraMap R D))))).totalMap.hom := sqKB.lift_fst _ _ _
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))))).totalMap.hom := sqKB.lift_fst _ _ _
   have hmF2 : mF ≫ Fk.toBaseYoneda = FD.toBaseYoneda ≫ yoneda.map τ := sqKB.lift_snd _ _ _
   -- the family `G` over `Spec D` and the morphism `h`
   let Gk := (Gi.ofBaseEq hGi).pullback ((BigAffineFppf.inclusion B integerBase hZ).map
@@ -516,29 +518,29 @@ theorem exists_contraction_of_isGRing_localization
   have e4 : Ψ.hom ≫ yoneda.map (localCompletionClosedPoint B hZ p hκ' hΛ') ≫
       yoneda.map ((BigAffineFppf.inclusion B integerBase hZ).map
         ((cone (Completion (Localization.AtPrime p)) R B hZ hΛ').π.app k)) =
-        yoneda.map (integerSiteMap B hZ hκ hD (Spec.map (CommRingCat.ofHom θ) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)))) ≫ yoneda.map τ := by
+        yoneda.map (integerSiteMap B hZ hκ hD (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)))) ≫ yoneda.map τ := by
     change yoneda.map (integerSiteMap B hZ hκ hκ' (residueSpecIso (Localization.AtPrime p)).hom) ≫
         yoneda.map (integerSiteMap B hZ hκ' hΛ'
-          (closedPoint (Completion (Localization.AtPrime p)))) ≫
+          (ContractionUniquenessComplete.closedPoint (Completion (Localization.AtPrime p)))) ≫
           yoneda.map (integerSiteMap B hZ hΛ'
             (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' k.unop)
-            (Spec.map (CommRingCat.ofHom
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (sub (Completion (Localization.AtPrime p)) R k.unop).val.toRingHom))) =
-      yoneda.map (integerSiteMap B hZ hκ hD (Spec.map (CommRingCat.ofHom θ) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)))) ≫
+      yoneda.map (integerSiteMap B hZ hκ hD (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)))) ≫
         yoneda.map (integerSiteMap B hZ hD
           (contains_sub (Completion (Localization.AtPrime p)) R B hΛ' k.unop)
-          (Spec.map (CommRingCat.ofHom χ)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ)))
     rw [yoneda_map_integerSiteMap_comp, yoneda_map_integerSiteMap_comp,
       yoneda_map_integerSiteMap_comp, K2']
-  have hj3 := IsPullback.of_eq (hiso (hj1.paste_horiz hεGsq) Ψ) rfl e3 rfl e4
+  have hj3 := CategoryTheory.IsPullback.of_eq (hiso (hj1.paste_horiz hεGsq) Ψ) rfl e3 rfl e4
   obtain ⟨j, hjτ, hj⟩ : ∃ j : yoneda.obj (integerSiteObject B hZ hY₀) ⟶ G.total.obj,
       j ≫ ((Gk.ofBaseEq hGk).pullbackHom τ).totalMap.hom =
         ((j' ≫ iG.hom) ≫ εG.totalMap.hom) ∧
       IsPullback j (yoneda.map (integerSiteMap B hZ hY₀ hκ pY₀)) G.toBaseYoneda
-        (yoneda.map (integerSiteMap B hZ hκ hD (Spec.map (CommRingCat.ofHom θ) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))))) :=
+        (yoneda.map (integerSiteMap B hZ hκ hD (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField))))) :=
     ⟨_, sqG.lift_fst _ _ _, IsPullback.of_right' hj3 sqG⟩
   -- the fibre of `F_D` maps to the base change of `F` to the stage `k` compatibly
   have hεFc' : εF.totalMap.hom ≫ ((Fi.ofBaseEq hFi).pullbackHom
@@ -576,3 +578,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

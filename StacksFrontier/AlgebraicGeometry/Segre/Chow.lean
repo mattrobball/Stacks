@@ -38,15 +38,17 @@ proved, and nothing in this repository proves it.
 * [Stacks Project, Tag 01WD](https://stacks.math.columbia.edu/tag/01WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Chow's lemma over a Noetherian base (Stacks 0200), granted a monomorphism between the
 integral models of projective space.** A separated morphism of finite type over a Noetherian base
@@ -56,7 +58,7 @@ isomorphism over a dense open subscheme of the source.
 The single hypothesis is `AlgebraicGeometry.HasSegreMonoZ`: for all `n` and `m` there are an `N`
 and a monomorphism `ℙⁿ_ℤ ×_{Spec ℤ} ℙᵐ_ℤ ⟶ ℙᴺ_ℤ`. -/
 theorem hasDenseChowModification_of_hasSegreMonoZ (h : HasSegreMonoZ.{u}) (f : X ⟶ S)
-    [IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     HasDenseChowModification f :=
   hasDenseChowModification_of_hasSegreEmbedding
     (hasSegreEmbedding_of_hasSegreEmbeddingZ (hasSegreEmbeddingZ_of_hasSegreMonoZ h) S) f
@@ -65,10 +67,11 @@ theorem hasDenseChowModification_of_hasSegreMonoZ (h : HasSegreMonoZ.{u}) (f : X
 form consumed by the proof of Chow's lemma over a quasi-compact quasi-separated base (Stacks
 0202).** -/
 theorem hasChowModification_of_hasSegreMonoZ (h : HasSegreMonoZ.{u}) (f : X ⟶ S)
-    [IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     HasChowModification f :=
   (hasDenseChowModification_of_hasSegreMonoZ h f).hasChowModification
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -118,7 +118,7 @@ commutative ring `A` and let `N` be an `A`-module. If `R₁` and `R₂` both pre
 of `A` at `p`, and `M₁` and `M₂` both present the localization of `N` at `p`, over `R₁` and `R₂`
 respectively, then the depths of `M₁` over `R₁` and of `M₂` over `R₂` along the maximal ideals
 agree. -/
-public theorem depth_eq_of_isLocalizedModule
+public theorem _root_.Stacks.Module.depth_eq_of_isLocalizedModule
     {A : Type u} [CommRing A] (p : Ideal A) [p.IsPrime]
     {N : Type u} [AddCommGroup N] [Module A N]
     (R₁ : Type u) [CommRing R₁] [Algebra A R₁] [IsLocalization.AtPrime R₁ p]
@@ -129,14 +129,14 @@ public theorem depth_eq_of_isLocalizedModule
     (f₂ : N →ₗ[A] M₂) (hf₂ : IsLocalizedModule p.primeCompl f₂) :
     letI : IsLocalRing R₁ := IsLocalization.AtPrime.isLocalRing R₁ p
     letI : IsLocalRing R₂ := IsLocalization.AtPrime.isLocalRing R₂ p
-    Module.depth R₁ (IsLocalRing.maximalIdeal R₁) M₁ =
-      Module.depth R₂ (IsLocalRing.maximalIdeal R₂) M₂ := by
+    Stacks.Module.depth R₁ (IsLocalRing.maximalIdeal R₁) M₁ =
+      Stacks.Module.depth R₂ (IsLocalRing.maximalIdeal R₂) M₂ := by
   have _ := hf₁
   have _ := hf₂
   let _ : IsLocalRing R₁ := IsLocalization.AtPrime.isLocalRing R₁ p
   let _ : IsLocalRing R₂ := IsLocalization.AtPrime.isLocalRing R₂ p
-  change Module.depth R₁ (IsLocalRing.maximalIdeal R₁) M₁ =
-      Module.depth R₂ (IsLocalRing.maximalIdeal R₂) M₂
+  change Stacks.Module.depth R₁ (IsLocalRing.maximalIdeal R₁) M₁ =
+      Stacks.Module.depth R₂ (IsLocalRing.maximalIdeal R₂) M₂
   let e : R₁ ≃ₐ[A] R₂ := IsLocalization.algEquiv p.primeCompl R₁ R₂
   let _ : Algebra R₁ R₂ := RingHom.toAlgebra (e : R₁ →+* R₂)
   let _ : Module R₁ M₂ := Module.compHom M₂ (algebraMap R₁ R₂)
@@ -147,12 +147,12 @@ public theorem depth_eq_of_isLocalizedModule
     rw [show (algebraMap R₁ R₂) (algebraMap A R₁ a) = algebraMap A R₂ a from e.commutes a]
     exact algebraMap_smul R₂ a m
   have hsurj : Function.Surjective (algebraMap R₁ R₂) := e.surjective
-  have h1 : Module.depth R₁ (IsLocalRing.maximalIdeal R₁) M₂ =
-      Module.depth R₂ (IsLocalRing.maximalIdeal R₂) M₂ := by
-    rw [Module.depth_eq_depth_map_algebraMap (A := R₁) (B := R₂) hsurj,
+  have h1 : Stacks.Module.depth R₁ (IsLocalRing.maximalIdeal R₁) M₂ =
+      Stacks.Module.depth R₂ (IsLocalRing.maximalIdeal R₂) M₂ := by
+    rw [Stacks.Module.depth_eq_depth_map_algebraMap (A := R₁) (B := R₂) hsurj,
       IsLocalRing.map_maximalIdeal_of_surjective (algebraMap R₁ R₂) hsurj]
   refine Eq.trans ?_ h1
-  exact Module.depth_eq_depth_of_linearEquiv _
+  exact Stacks.Module.depth_eq_depth_of_linearEquiv _
     ((IsLocalizedModule.linearEquiv p.primeCompl f₁ f₂).extendScalarsOfIsLocalization
       p.primeCompl R₁)
 
@@ -166,7 +166,7 @@ This is `Module.depth_le_depth_at_prime_over` ([Stacks, Tag 0AUK] for the decomp
 on), moved off the concrete `Localization.AtPrime`/`LocalizedModule` models by
 `Module.depth_eq_of_isLocalizedModule`. -/
 @[ega "IV 5.7.9" "(5.7.9.2) for M = B"]
-public theorem depth_le_depth_of_isLocalization_atPrime
+public theorem _root_.Stacks.Module.depth_le_depth_of_isLocalization_atPrime
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] [IsNoetherianRing A]
     [Module.Finite A B]
     (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime]
@@ -177,26 +177,26 @@ public theorem depth_le_depth_of_isLocalization_atPrime
     (Bq : Type u) [CommRing Bq] [Algebra B Bq] [IsLocalization.AtPrime Bq q] :
     letI : IsLocalRing Ap := IsLocalization.AtPrime.isLocalRing Ap p
     letI : IsLocalRing Bq := IsLocalization.AtPrime.isLocalRing Bq q
-    Module.depth Ap (IsLocalRing.maximalIdeal Ap) Bp ≤
-      Module.depth Bq (IsLocalRing.maximalIdeal Bq) Bq := by
+    Stacks.Module.depth Ap (IsLocalRing.maximalIdeal Ap) Bp ≤
+      Stacks.Module.depth Bq (IsLocalRing.maximalIdeal Bq) Bq := by
   let _ : IsLocalRing Ap := IsLocalization.AtPrime.isLocalRing Ap p
   let _ : IsLocalRing Bq := IsLocalization.AtPrime.isLocalRing Bq q
-  change Module.depth Ap (IsLocalRing.maximalIdeal Ap) Bp ≤
-      Module.depth Bq (IsLocalRing.maximalIdeal Bq) Bq
-  have hL : Module.depth Ap (IsLocalRing.maximalIdeal Ap) Bp =
-      Module.depth (Localization.AtPrime p) (IsLocalRing.maximalIdeal (Localization.AtPrime p))
+  change Stacks.Module.depth Ap (IsLocalRing.maximalIdeal Ap) Bp ≤
+      Stacks.Module.depth Bq (IsLocalRing.maximalIdeal Bq) Bq
+  have hL : Stacks.Module.depth Ap (IsLocalRing.maximalIdeal Ap) Bp =
+      Stacks.Module.depth (Localization.AtPrime p) (IsLocalRing.maximalIdeal (Localization.AtPrime p))
         (LocalizedModule p.primeCompl B) :=
-    depth_eq_of_isLocalizedModule p Ap Bp g hg (Localization.AtPrime p)
+    Stacks.Module.depth_eq_of_isLocalizedModule p Ap Bp g hg (Localization.AtPrime p)
       (LocalizedModule p.primeCompl B) (LocalizedModule.mkLinearMap p.primeCompl B) inferInstance
-  have hR : Module.depth (Localization.AtPrime q)
+  have hR : Stacks.Module.depth (Localization.AtPrime q)
         (IsLocalRing.maximalIdeal (Localization.AtPrime q))
         (LocalizedModule q.primeCompl B) =
-      Module.depth Bq (IsLocalRing.maximalIdeal Bq) Bq :=
-    depth_eq_of_isLocalizedModule q (Localization.AtPrime q) (LocalizedModule q.primeCompl B)
+      Stacks.Module.depth Bq (IsLocalRing.maximalIdeal Bq) Bq :=
+    Stacks.Module.depth_eq_of_isLocalizedModule q (Localization.AtPrime q) (LocalizedModule q.primeCompl B)
       (LocalizedModule.mkLinearMap q.primeCompl B) inferInstance Bq Bq
       (Algebra.linearMap B Bq) inferInstance
   rw [hL, ← hR]
-  exact Module.depth_le_depth_at_prime_over (M := B) p q hq
+  exact Stacks.Module.depth_le_depth_at_prime_over (M := B) p q hq
 
 end Module
 
@@ -240,7 +240,7 @@ public theorem depth_stalk_pushforwardAlgebra_le_depth_stalk {X Y : Scheme.{u}}
     X.presheaf.algebra_section_stalk (U := W) ⟨f y, hxW⟩
   let _ : Algebra Γ(Y, f ⁻¹ᵁ W) (Y.presheaf.stalk y) :=
     Y.presheaf.algebra_section_stalk (U := f ⁻¹ᵁ W) ⟨y, hyV⟩
-  let _ := affineStalkModule (AlgebraSheaf.underlyingModule (pushforwardAlgebra f)) W (f y) hxW
+  let _ := AlgebraicGeometry.affineStalkModule (AlgebraSheaf.underlyingModule (pushforwardAlgebra f)) W (f y) hxW
   have _ : IsScalarTower Γ(X, W) (X.presheaf.stalk (f y))
       ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f)).presheaf.stalk (f y)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
@@ -258,8 +258,8 @@ public theorem depth_stalk_pushforwardAlgebra_le_depth_stalk {X Y : Scheme.{u}}
     (hW.primeIdealOf ⟨f y, hxW⟩).asIdeal (hV.primeIdealOf ⟨y, hyV⟩).asIdeal hq
     (X.presheaf.stalk (f y))
     ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f)).presheaf.stalk (f y))
-    (affineGerm (AlgebraSheaf.underlyingModule (pushforwardAlgebra f)) W (f y) hxW)
-    (affineGerm_isLocalized
+    (AlgebraicGeometry.affineGerm (AlgebraSheaf.underlyingModule (pushforwardAlgebra f)) W (f y) hxW)
+    (AlgebraicGeometry.affineGerm_isLocalized
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra f)) W hW (f y) hxW)
     (Y.presheaf.stalk y)
 
@@ -289,13 +289,13 @@ public theorem extendedEtale_depth_ge_two :
         (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
         (Y.presheaf.stalk y) := by
   intro Y f y hy
-  have hcoh : _root_.SheafOfModules.IsCoherent
+  have hcoh : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   have hqcB : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have hftB : SheafOfModules.IsFiniteType.{u, u, u}
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   have _ : IsAffineHom (extendedEtaleToBase j π hdepth) :=
     isAffineHom_extendedEtaleToBase j π hdepth
   have e : AlgebraSheaf.underlyingModule

@@ -37,7 +37,8 @@ which is `smallToBig_inverseImage_factor`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,8 +63,8 @@ private theorem sheafPullbackCocontinuous_heq
     {J J' : GrothendieckTopology C} {K K' : GrothendieckTopology D}
     [HasWeakSheafify J A] [HasWeakSheafify J' A]
     (hJ : J = J') (hK : K = K') :
-    F.sheafPullbackCocontinuous A J K ≍
-      F.sheafPullbackCocontinuous A J' K' := by
+    (CategoryTheory.Functor.sheafPullbackCocontinuous F A J K) ≍
+      (CategoryTheory.Functor.sheafPullbackCocontinuous F A J' K') := by
   cases hJ
   cases hK
   rfl
@@ -86,10 +87,10 @@ private noncomputable def smallToBig_inverseImage_factor
     smallZariskiToBigZariskiFunctor_isCocontinuous B T S f
   let : W.IsContinuous J L :=
     smallZariskiToBigZariskiFunctor_isContinuous B T S f
-  let αW := W.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) J L
-  let αV := V.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) K L
+  let αW := (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous W
+    (Type (u + 1)) J L)
+  let αV := (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous V
+    (Type (u + 1)) K L)
   simpa [smallZariskiToBigZariskiMorphism, bigZariskiMorphism,
     smallZariskiProjection, W, U, V, J, K, L] using
       (αW.trans (Functor.sheafPushforwardContinuousComp U V (Type (u + 1)) J K L).symm ≪≫
@@ -135,13 +136,13 @@ public noncomputable def bigZariskiBaseChange_pushforwardIso
     simpa [J] using BigZariskiOver.topology_eq_over B T'
   have hS' : BigZariskiOver.topology B S'.obj S'.property = J.over S' := by
     simpa [J] using BigZariskiOver.topology_eq_over B S'
-  let e := J.overMapPushforwardBaseChange (Type (u + 1)) h.toCommSq
-  haveI : IsIso e := J.isIso_overMapPushforwardBaseChange
-    (Type (u + 1)) h
-  let αg := (Over.map g).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) (J.over S') (J.over S)
-  let αg' := (Over.map g').sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) (J.over T') (J.over T)
+  let e := (CategoryTheory.GrothendieckTopology.overMapPushforwardBaseChange J (Type (u + 1)) h.toCommSq)
+  haveI : IsIso e := (CategoryTheory.GrothendieckTopology.isIso_overMapPushforwardBaseChange J
+    (Type (u + 1)) h)
+  let αg := (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map g)
+    (Type (u + 1)) (J.over S') (J.over S))
+  let αg' := (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map g')
+    (Type (u + 1)) (J.over T') (J.over T))
   convert (Functor.isoWhiskerLeft
         ((Over.map f).sheafPushforwardCocontinuous (Type (u + 1)) (J.over T) (J.over S)) αg ≪≫
       asIso e ≪≫
@@ -220,3 +221,4 @@ public noncomputable def smallZariskiBaseChange_pushforwardIso
     smallZariskiBaseChange_pushforwardIso_aux B g' f' f g h)
 
 end AlgebraicGeometry
+end Stacks

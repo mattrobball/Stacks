@@ -58,11 +58,13 @@ the arguments of that functor do, and those mention no `K`.
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -83,7 +85,7 @@ variable (X : RingedSite.{u, u, u})
   (I : SheafOfModules.Submodule
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
   {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The cone of the pinned presentation of [Stacks, Tag 0A0E] along the completion unit,
@@ -131,3 +133,4 @@ theorem eq_adicQuotientReduction_of_dual_comp_eq
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

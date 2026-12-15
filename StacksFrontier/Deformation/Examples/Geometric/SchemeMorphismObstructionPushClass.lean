@@ -36,9 +36,10 @@ that the class is natural in the coefficient module along morphisms of deformati
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq)
 
 universe u
@@ -74,9 +75,9 @@ and let `θ : 𝒪_P ⟶ 𝒪_{P'}` be compatible with the `k`-algebra structure
 induce `𝒪_X ⊗_k g` on the ideals. Then the class of `P'` in
 `Ext¹_{𝒪_X}(Lf^*NL_{Y/k}, 𝒪_X ⊗_k N)` is the class of `P` pushed forward along `g`. -/
 theorem pulledNaiveCotangentTransfer_extClass_of_hom {M N : FGModuleCat.{u} k} (g : M ⟶ N)
-    (P : RingedSpaceThickening.AlgebraSquareZeroExtension (schemeMorphismInverseImageBase f pY)
+    (P : AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension (schemeMorphismInverseImageBase f pY)
       (schemeMorphismPushCoefficients f pY M))
-    (P' : RingedSpaceThickening.AlgebraSquareZeroExtension (schemeMorphismInverseImageBase f pY)
+    (P' : AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension (schemeMorphismInverseImageBase f pY)
       (schemeMorphismPushCoefficients f pY N))
     (θ : P.sheaf ⟶ P'.sheaf) (hbase : P.base ≫ θ = P'.base)
     (hred : θ ≫ P'.reduction = P.reduction)
@@ -86,20 +87,20 @@ theorem pulledNaiveCotangentTransfer_extClass_of_hom {M N : FGModuleCat.{u} k} (
         (((schemeMorphismCoefficientSheafFunctor f pY).map g).val.app V).hom (P.ideal.app V z)) :
     haveI := P.reduction_surjective
     haveI := P'.reduction_surjective
-    RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom pY.toLRSHom.toShHom
+    AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom pY.toLRSHom.toShHom
         (schemeMorphismCoefficientSheaf f pY N) P'.toPresented.extClass =
       (schemeMorphismObstructionExtFunctor f pY).map g
-        (RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom
+        (AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom
           pY.toLRSHom.toShHom (schemeMorphismCoefficientSheaf f pY M) P.toPresented.extClass) := by
   have := P.reduction_surjective
   have := P'.reduction_surjective
-  refine (congrArg (RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom
+  refine (congrArg (AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom
     pY.toLRSHom.toShHom (schemeMorphismCoefficientSheaf f pY N))
-    (RingedSpaceThickening.AlgebraSquareZeroExtension.extClass_comp_eq_extClass_of_hom P P'
+    (AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.extClass_comp_eq_extClass_of_hom P P'
       ((RingedSpaceModuleAdjunction.modulePushforward
-        (RingedSpace.inverseImageSourceInclusion f.toLRSHom.toShHom)).map
+        (AlgebraicGeometry.RingedSpace.inverseImageSourceInclusion f.toLRSHom.toShHom)).map
           ((schemeMorphismCoefficientSheafFunctor f pY).map g)) θ hbase hred hideal).symm).trans ?_
-  exact RingedSpaceThickening.pulledNaiveCotangentTransfer_naturality f.toLRSHom.toShHom
+  exact AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentTransfer_naturality f.toLRSHom.toShHom
     pY.toLRSHom.toShHom ((schemeMorphismCoefficientSheafFunctor f pY).map g) _
 
 variable (M : FGModuleCat.{u} k)
@@ -114,7 +115,7 @@ variable (M : FGModuleCat.{u} k)
 def schemeMorphismObstructionPush : (schemeMorphismObstructionExtFunctor f pY).obj M :=
   haveI := (schemeMorphismPushExtension f pY yε
     (schemeMorphismSourceIdeal f pY yε)).reduction_surjective
-  RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom pY.toLRSHom.toShHom
+  AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom pY.toLRSHom.toShHom
     (schemeMorphismCoefficientSheaf f pY M)
     (schemeMorphismPushExtension f pY yε (schemeMorphismSourceIdeal f pY yε)).toPresented.extClass
 
@@ -124,7 +125,7 @@ theorem schemeMorphismObstructionPush_def :
     haveI := (schemeMorphismPushExtension f pY yε
       (schemeMorphismSourceIdeal f pY yε)).reduction_surjective
     schemeMorphismObstructionPush f pY M yε =
-      RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom pY.toLRSHom.toShHom
+      AlgebraicGeometry.RingedSpaceThickening.pulledNaiveCotangentTransfer f.toLRSHom.toShHom pY.toLRSHom.toShHom
         (schemeMorphismCoefficientSheaf f pY M)
         (schemeMorphismPushExtension f pY yε
           (schemeMorphismSourceIdeal f pY yε)).toPresented.extClass :=
@@ -163,3 +164,4 @@ theorem schemeMorphismObstructionPush_isIsomorphic
 end Deformation.Examples
 
 end
+end Stacks

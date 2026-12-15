@@ -41,29 +41,31 @@ precisely the step that the proof of [Stacks, Tag 0BQR] performs by hand on an a
 an ample section.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Category
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Category
 open HomologicalComplex
 
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 /-- A zero object of the derived category lies in `D^{≥ n}(𝒜)` for every `n`. -/
 theorem isGE_of_isZero {X : DerivedCategory C} (hX : IsZero X) (n : ℤ) : X.IsGE n := by
-  rw [isGE_iff]
-  exact fun i _ => (homologyFunctor C i).map_isZero hX
+  rw [_root_.DerivedCategory.isGE_iff]
+  exact fun i _ => (_root_.DerivedCategory.homologyFunctor C i).map_isZero hX
 
 /-- A morphism of cochain complexes that becomes zero in the derived category induces the zero
 morphism on homology in every degree. -/
 theorem homologyMap_eq_zero_of_Q_map_eq_zero {K L : CochainComplex C ℤ} (f : K ⟶ L) (n : ℤ)
-    (hf : Q.map f = 0) : homologyMap f n = 0 := by
-  have h := homologyFunctorFactors_hom_naturality f n
+    (hf : _root_.DerivedCategory.Q.map f = 0) : homologyMap f n = 0 := by
+  have h := _root_.DerivedCategory.homologyFunctorFactors_hom_naturality f n
   rw [hf, Functor.map_zero, zero_comp] at h
-  exact (cancel_epi ((homologyFunctorFactors C n).hom.app K)).1 (h.symm.trans comp_zero.symm)
+  exact (cancel_epi ((_root_.DerivedCategory.homologyFunctorFactors C n).hom.app K)).1 (h.symm.trans comp_zero.symm)
 
 section
 
@@ -86,8 +88,8 @@ theorem cochainHomFromSingleOfCycles_f :
   simp [cochainHomFromSingleOfCycles]
 
 /-- The morphism `M[-j] ⟶ Q.obj D` of `D(𝒜)` attached to a cocycle `M ⟶ Z^j(D)`. -/
-def homFromSingleOfCycles : (singleFunctor C j).obj M ⟶ Q.obj D :=
-  Q.map (cochainHomFromSingleOfCycles v)
+def homFromSingleOfCycles : (_root_.DerivedCategory.singleFunctor C j).obj M ⟶ _root_.DerivedCategory.Q.obj D :=
+  _root_.DerivedCategory.Q.map (cochainHomFromSingleOfCycles v)
 
 omit [HasDerivedCategory C] in
 /-- The morphism induced on `Hʲ` by the morphism of complexes attached to a cocycle
@@ -117,15 +119,15 @@ end
 /-- **For an object of `D^{≥ j}(𝒜)` every nonzero morphism `M ⟶ Hʲ(K)` comes from a nonzero
 morphism `M[-j] ⟶ K`.** -/
 theorem exists_hom_singleFunctor_ne_zero_of_isGE (K : DerivedCategory C) (j : ℤ) [K.IsGE j]
-    {M : C} (ψ : M ⟶ (homologyFunctor C j).obj K) (hψ : ψ ≠ 0) :
-    ∃ φ : (singleFunctor C j).obj M ⟶ K, φ ≠ 0 := by
-  obtain ⟨D, hD, ⟨e⟩⟩ := exists_iso_Q_obj_of_isGE K j
+    {M : C} (ψ : M ⟶ (_root_.DerivedCategory.homologyFunctor C j).obj K) (hψ : ψ ≠ 0) :
+    ∃ φ : (_root_.DerivedCategory.singleFunctor C j).obj M ⟶ K, φ ≠ 0 := by
+  obtain ⟨D, hD, ⟨e⟩⟩ := _root_.DerivedCategory.exists_iso_Q_obj_of_isGE K j
   have := hD
   have hd : D.d (j - 1) j = 0 :=
     (D.isZero_of_isStrictlyGE j (j - 1) (by lia)).eq_of_src _ _
   have : IsIso (D.homologyπ j) := D.isIso_homologyπ (j - 1) j (by simp) hd
-  obtain ⟨α⟩ : Nonempty ((homologyFunctor C j).obj K ≅ D.homology j) :=
-    ⟨(homologyFunctor C j).mapIso e ≪≫ (homologyFunctorFactors C j).app D⟩
+  obtain ⟨α⟩ : Nonempty ((_root_.DerivedCategory.homologyFunctor C j).obj K ≅ D.homology j) :=
+    ⟨(_root_.DerivedCategory.homologyFunctor C j).mapIso e ≪≫ (_root_.DerivedCategory.homologyFunctorFactors C j).app D⟩
   refine ⟨homFromSingleOfCycles (ψ ≫ α.hom ≫ inv (D.homologyπ j)) ≫ e.inv, fun h => ?_⟩
   refine homFromSingleOfCycles_ne_zero _ ?_ (zero_of_comp_mono e.inv h)
   rw [assoc, assoc, IsIso.inv_hom_id, comp_id]
@@ -143,26 +145,26 @@ The conclusion is that `K` is zero as soon as every morphism `M[-j] ⟶ K` out o
 member of the family vanishes. -/
 theorem isZero_of_isGE_of_forall_hom_singleFunctor_eq_zero
     (B G : ObjectProperty C) (K : DerivedCategory C) (j₀ : ℤ) (hKge : K.IsGE j₀)
-    (hKB : ∀ n : ℤ, B ((homologyFunctor C n).obj K))
+    (hKB : ∀ n : ℤ, B ((_root_.DerivedCategory.homologyFunctor C n).obj K))
     (hG : ∀ F : C, B F → ¬ IsZero F → ∃ M : C, G M ∧ ∃ ψ : M ⟶ F, ψ ≠ 0)
-    (hvan : ∀ M : C, G M → ∀ (j : ℤ) (φ : (singleFunctor C j).obj M ⟶ K), φ = 0) :
+    (hvan : ∀ M : C, G M → ∀ (j : ℤ) (φ : (_root_.DerivedCategory.singleFunctor C j).obj M ⟶ K), φ = 0) :
     IsZero K := by
   classical
   have := hKge
   rw [isZero_iff_forall_isZero_homology]
   by_contra hc
   obtain ⟨n₀, hn₀⟩ := not_forall.1 hc
-  have hvanlow : ∀ i : ℤ, i < j₀ → IsZero ((homologyFunctor C i).obj K) := fun i hi =>
-    isZero_of_isGE K j₀ i hi
+  have hvanlow : ∀ i : ℤ, i < j₀ → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj K) := fun i hi =>
+    _root_.DerivedCategory.isZero_of_isGE K j₀ i hi
   have hle : j₀ ≤ n₀ := by
     by_contra hlt
     exact hn₀ (hvanlow n₀ (by lia))
   have hk : ∀ i : ℤ, j₀ ≤ i → j₀ + ((i - j₀).toNat : ℤ) = i := fun i hi => by omega
-  have hex : ∃ k : ℕ, ¬ IsZero ((homologyFunctor C (j₀ + (k : ℤ))).obj K) :=
+  have hex : ∃ k : ℕ, ¬ IsZero ((_root_.DerivedCategory.homologyFunctor C (j₀ + (k : ℤ))).obj K) :=
     ⟨(n₀ - j₀).toNat, by rwa [hk n₀ hle]⟩
   have hfind := Nat.find_spec hex
   have hge : K.IsGE (j₀ + (Nat.find hex : ℤ)) := by
-    rw [isGE_iff]
+    rw [_root_.DerivedCategory.isGE_iff]
     intro i hi
     by_cases h : i < j₀
     · exact hvanlow i h
@@ -178,3 +180,4 @@ theorem isZero_of_isGE_of_forall_hom_singleFunctor_eq_zero
 end DerivedCategory
 
 end
+end Stacks

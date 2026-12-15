@@ -57,15 +57,17 @@ one proved here:
 * [Stacks Project, Tag 05YZ](https://stacks.math.columbia.edu/tag/05YZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X Y : AlgebraicSpaces B S hS)
 
 /-- **The chart of a composite chart, followed by a morphism of algebraic spaces.**  Both sides
@@ -104,7 +106,7 @@ theorem exists_inducesSmallEtaleRingedToposHom (hψ : ψ.IsLocallyRinged)
     (ObjectProperty.homMk l)
     (fun T c => HasSomeChartSection B S hS X.obj
         (fun W : {W : SmallEtale B S hS Y.obj //
-            IsAffine ((BigFppfOver.toScheme B S hS).obj
+            AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
               ((SmallEtale.toOver B S hS Y.obj).obj W))} =>
           ψ.toToposHom.inverseImage.obj (smallEtaleChartSheaf B S hS Y W.val)) T c ∧
       ∃ r : T ⟶ A, yoneda.map r ≫ b = c)
@@ -206,3 +208,4 @@ theorem existsUnique_spaceHom_twoIso_of_smallEtaleRingedToposIso' {A : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

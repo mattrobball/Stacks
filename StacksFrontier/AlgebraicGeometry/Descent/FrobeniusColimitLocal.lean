@@ -22,41 +22,43 @@ the Frobenius twist by the `p`-th power, so this is the bijectivity of
 `StacksFrontier.AlgebraicGeometry.Descent.FrobeniusColimitFunctions`, applied entrywise.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y : Scheme.{u}} {p : ℕ} [Fact p.Prime] {hY : IsInCharacteristic Y p}
+variable {Y : AlgebraicGeometry.Scheme.{u}} {p : ℕ} [Fact p.Prime] {hY : IsInCharacteristic Y p}
 
 /-! ### Iterated twists -/
 
 variable (p hY) in
 /-- `H_m`: the `m`-fold Frobenius of `H`, with `H_{m+1} = F ≫ H_m`. -/
-def frobPow {T : Scheme.{u}} (H : T ⟶ Y) : ℕ → (T ⟶ Y)
+def frobPow {T : AlgebraicGeometry.Scheme.{u}} (H : T ⟶ Y) : ℕ → (T ⟶ Y)
   | 0 => H
   | m + 1 => frobOf p hY (frobPow H m) ≫ frobPow H m
 
 /-- Iterated Frobenius twists are compatible with precomposition: if `u ≫ H = H'` then
 `u ≫ H_m = H'_m` for every `m`. -/
-lemma comp_frobPow {T T' : Scheme.{u}} (u : T' ⟶ T) {H : T ⟶ Y} {H' : T' ⟶ Y}
+lemma comp_frobPow {T T' : AlgebraicGeometry.Scheme.{u}} (u : T' ⟶ T) {H : T ⟶ Y} {H' : T' ⟶ Y}
     (hu : u ≫ H = H') : ∀ m, u ≫ frobPow p hY H m = frobPow p hY H' m
   | 0 => hu
   | m + 1 => comp_frobOf_comp u (comp_frobPow u hu m)
 
 variable (p hY) in
 /-- The `m`-fold Frobenius twist. -/
-def twistIter {T : Scheme.{u}} {H : T ⟶ Y} {A B : Y.Modules} :
+def twistIter {T : AlgebraicGeometry.Scheme.{u}} {H : T ⟶ Y} {A B : Y.Modules} :
     ∀ m, HomAt H A B → HomAt (frobPow p hY H m) A B
   | 0 => id
   | m + 1 => fun φ ↦ twist p hY (twistIter m φ)
 
 section Iter
 
-variable {T T' : Scheme.{u}} {H : T ⟶ Y} {A B C : Y.Modules}
+variable {T T' : AlgebraicGeometry.Scheme.{u}} {H : T ⟶ Y} {A B C : Y.Modules}
 
 /-- The iterated twist preserves composition. -/
 lemma twistIter_comp (m : ℕ) (φ : HomAt H A B) (ψ : HomAt H B C) :
@@ -67,7 +69,7 @@ lemma twistIter_comp (m : ℕ) (φ : HomAt H A B) (ψ : HomAt H B C) :
 
 /-- The iterated twist sends identities to identities. -/
 lemma twistIter_id (m : ℕ) :
-    twistIter p hY m (𝟙 ((Scheme.Modules.pullback H).obj A)) = 𝟙 _ := by
+    twistIter p hY m (𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback H).obj A)) = 𝟙 _ := by
   induction m with
   | zero => rfl
   | succ m ih => exact (congrArg (twist p hY) ih).trans twist_id
@@ -101,33 +103,33 @@ end Iter
 
 /-! ### Scalars of endomorphisms of objects isomorphic to the structure sheaf -/
 
-open Scheme.Modules in
+open _root_.AlgebraicGeometry.Scheme.Modules in
 /-- The function by which an endomorphism of an object isomorphic to `𝒪_T` acts. -/
-def scal {T : Scheme.{u}} {P : T.Modules} (α : P ≅ Scheme.unitModule T) (θ : P ⟶ P) : Γ(T, ⊤) :=
-  unitScalar (α.inv ≫ θ ≫ α.hom)
+def scal {T : AlgebraicGeometry.Scheme.{u}} {P : T.Modules} (α : P ≅ Scheme.unitModule T) (θ : P ⟶ P) : Γ(T, ⊤) :=
+  AlgebraicGeometry.Scheme.Modules.unitScalar (α.inv ≫ θ ≫ α.hom)
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 section Scal
 
-variable {T : Scheme.{u}} {P : T.Modules}
+variable {T : AlgebraicGeometry.Scheme.{u}} {P : T.Modules}
 
 /-- The scalar of an endomorphism does not depend on the chosen isomorphism with `𝒪_T`. -/
 lemma scal_indep (α β : P ≅ Scheme.unitModule T) (θ : P ⟶ P) : scal β θ = scal α θ := by
   unfold scal
   have e : β.inv ≫ θ ≫ β.hom = (β.inv ≫ α.hom) ≫ (α.inv ≫ θ ≫ α.hom) ≫ (α.inv ≫ β.hom) := by
     simp
-  have hw : unitScalar (β.inv ≫ α.hom) * unitScalar (α.inv ≫ β.hom) = 1 := by
-    rw [← unitScalar_comp]
+  have hw : AlgebraicGeometry.Scheme.Modules.unitScalar (β.inv ≫ α.hom) * AlgebraicGeometry.Scheme.Modules.unitScalar (α.inv ≫ β.hom) = 1 := by
+    rw [← AlgebraicGeometry.Scheme.Modules.unitScalar_comp]
     have : (β.inv ≫ α.hom) ≫ α.inv ≫ β.hom = 𝟙 _ := by simp
-    rw [this, unitScalar_id]
-  rw [e, unitScalar_comp, unitScalar_comp, mul_left_comm, hw, mul_one]
+    rw [this, AlgebraicGeometry.Scheme.Modules.unitScalar_id]
+  rw [e, AlgebraicGeometry.Scheme.Modules.unitScalar_comp, AlgebraicGeometry.Scheme.Modules.unitScalar_comp, mul_left_comm, hw, mul_one]
 
 /-- The scalar of a composite is the product of the scalars. -/
 lemma scal_comp (α : P ≅ Scheme.unitModule T) (θ θ' : P ⟶ P) :
     scal α (θ ≫ θ') = scal α θ * scal α θ' := by
   unfold scal
-  rw [← unitScalar_comp]
+  rw [← AlgebraicGeometry.Scheme.Modules.unitScalar_comp]
   congr 1
   simp
 
@@ -135,30 +137,30 @@ lemma scal_comp (α : P ≅ Scheme.unitModule T) (θ θ' : P ⟶ P) :
 lemma scal_sub (α : P ≅ Scheme.unitModule T) (θ θ' : P ⟶ P) :
     scal α (θ - θ') = scal α θ - scal α θ' := by
   unfold scal
-  rw [← unitScalar_sub, Preadditive.sub_comp, Preadditive.comp_sub]
+  rw [← AlgebraicGeometry.Scheme.Modules.unitScalar_sub, Preadditive.sub_comp, Preadditive.comp_sub]
 
 /-- An endomorphism is determined by its scalar. -/
 lemma scal_injective (α : P ≅ Scheme.unitModule T) : Function.Injective (scal α) := by
   intro θ θ' h
-  have := unitScalar_injective h
+  have := AlgebraicGeometry.Scheme.Modules.unitScalar_injective h
   simpa using congrArg (fun t ↦ α.hom ≫ t ≫ α.inv) this
 
 /-- Every global function is the scalar of some endomorphism. -/
 lemma scal_surjective (α : P ≅ Scheme.unitModule T) : Function.Surjective (scal α) := by
   intro a
-  obtain ⟨θ, hθ⟩ := unitScalar_surjective a
+  obtain ⟨θ, hθ⟩ := AlgebraicGeometry.Scheme.Modules.unitScalar_surjective a
   refine ⟨α.hom ≫ θ ≫ α.inv, ?_⟩
   unfold scal
   simpa using hθ
 
 /-- The scalar of the pullback of an endomorphism along `u` is the pullback `u.appTop` of its
 scalar, for any identifications of the objects with the structure sheaves. -/
-lemma scal_pullback {T' : Scheme.{u}} (u : T' ⟶ T) {Q : T'.Modules} (α : P ≅ Scheme.unitModule T)
-    (α' : Q ≅ Scheme.unitModule T') (γ : (Scheme.Modules.pullback u).obj P ≅ Q) (θ : P ⟶ P) :
-    scal α' (γ.inv ≫ (Scheme.Modules.pullback u).map θ ≫ γ.hom) = u.appTop (scal α θ) := by
-  rw [scal_indep (γ.symm ≪≫ (Scheme.Modules.pullback u).mapIso α ≪≫ pullbackUnitIso u) α']
+lemma scal_pullback {T' : AlgebraicGeometry.Scheme.{u}} (u : T' ⟶ T) {Q : T'.Modules} (α : P ≅ Scheme.unitModule T)
+    (α' : Q ≅ Scheme.unitModule T') (γ : (AlgebraicGeometry.Scheme.Modules.pullback u).obj P ≅ Q) (θ : P ⟶ P) :
+    scal α' (γ.inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback u).map θ ≫ γ.hom) = u.appTop (scal α θ) := by
+  rw [scal_indep (γ.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback u).mapIso α ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso u) α']
   unfold scal
-  rw [← unitScalar_pullback u]
+  rw [← AlgebraicGeometry.Scheme.Modules.unitScalar_pullback u]
   congr 1
   simp only [Iso.trans_inv, Iso.trans_hom, Iso.symm_inv, Iso.symm_hom, Functor.mapIso_inv,
     Functor.mapIso_hom, Category.assoc, Iso.hom_inv_id_assoc, Functor.map_comp]
@@ -169,7 +171,7 @@ end Scal
 
 section UnitCase
 
-variable {T T' : Scheme.{u}}
+variable {T T' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The rank-one endomorphisms over `K : T ⟶ Y`: those of `K^*𝒪_Y`. -/
 abbrev unitScal (K : T ⟶ Y) (θ : HomAt K (Scheme.unitModule Y) (Scheme.unitModule Y)) :
@@ -182,14 +184,14 @@ lemma unitScal_homRes (u : T' ⟶ T) {K : T ⟶ Y} {K' : T' ⟶ Y} (hu : u ≫ K
     (θ : HomAt K (Scheme.unitModule Y) (Scheme.unitModule Y)) :
     unitScal K' (homRes u hu θ) = u.appTop (unitScal K θ) :=
   scal_pullback u (Scheme.Modules.pullbackUnitIso K) (Scheme.Modules.pullbackUnitIso K')
-    ((Scheme.Modules.pullbackComp u K).app _ ≪≫ (Scheme.Modules.pullbackCongr hu).app _) θ
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp u K).app _ ≪≫ (pullbackCongr hu).app _) θ
 
 /-- The Frobenius twist raises the scalar of an endomorphism of `K^*𝒪_Y` to the `p`-th power. -/
 lemma unitScal_twist {K : T ⟶ Y} (θ : HomAt K (Scheme.unitModule Y) (Scheme.unitModule Y)) :
     unitScal (frobOf p hY K ≫ K) (twist p hY θ) = unitScal K θ ^ p := by
   have := scal_pullback (frobOf p hY K) (Scheme.Modules.pullbackUnitIso K)
     (Scheme.Modules.pullbackUnitIso (frobOf p hY K ≫ K))
-    ((Scheme.Modules.pullbackComp (frobOf p hY K) K).app _) θ
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (frobOf p hY K) K).app _) θ
   exact this.trans (absoluteFrobenius_app_apply _ _ _ ⊤ _)
 
 /-- The `m`-fold Frobenius twist raises the scalar of an endomorphism of `K^*𝒪_Y` to the
@@ -223,7 +225,7 @@ end UnitCase
 
 /-- A decomposition of `K^*A` as a finite direct sum of copies of `K^*𝒪_Y`, recorded by
 injections and projections whose composites sum to the identity. -/
-structure FreeDecomp {T : Scheme.{u}} (K : T ⟶ Y) (A : Y.Modules) where
+structure FreeDecomp {T : AlgebraicGeometry.Scheme.{u}} (K : T ⟶ Y) (A : Y.Modules) where
   /-- the rank -/
   n : ℕ
   /-- the injections -/
@@ -235,7 +237,7 @@ structure FreeDecomp {T : Scheme.{u}} (K : T ⟶ Y) (A : Y.Modules) where
 
 namespace FreeDecomp
 
-variable {T T' : Scheme.{u}} {K : T ⟶ Y} {A B : Y.Modules}
+variable {T T' : AlgebraicGeometry.Scheme.{u}} {K : T ⟶ Y} {A B : Y.Modules}
 
 /-- **A morphism is the sum of its matrix entries**, placed by the decompositions. -/
 lemma reconstruct (DA : FreeDecomp K A) (DB : FreeDecomp K B) (a : HomAt K A B) :
@@ -275,7 +277,7 @@ private lemma exists_forall_le_of_fin {a b : ℕ} (m : Fin a → Fin b → ℕ) 
     Finset.le_sup (f := fun jl : Fin a × Fin b ↦ m jl.1 jl.2) (Finset.mem_univ (j, l))⟩
 
 /-- The twist of a matrix entry is the matrix entry of the twist. -/
-private lemma twistIter_entry {T : Scheme.{u}} {K : T ⟶ Y} {A B : Y.Modules} (DA : FreeDecomp K A)
+private lemma twistIter_entry {T : AlgebraicGeometry.Scheme.{u}} {K : T ⟶ Y} {A B : Y.Modules} (DA : FreeDecomp K A)
     (DB : FreeDecomp K B) (m : ℕ) (a : HomAt K A B) (j : Fin DA.n) (l : Fin DB.n) :
     (DA.twistIter p hY m).ι j ≫ twistIter p hY m a ≫ (DB.twistIter p hY m).π l =
       twistIter p hY m (DA.ι j ≫ a ≫ DB.π l) := by
@@ -293,13 +295,13 @@ lemma pow_prime_pow_eq_of_sub_pow_eq_zero {R : Type*} [CommRing R] (hR : (p : R)
 
 omit [Fact p.Prime] in
 /-- `p` vanishes in the global functions of a scheme over `Y`. -/
-lemma cast_eq_zero_of_over (hY : IsInCharacteristic Y p) {T : Scheme.{u}} (H : T ⟶ Y) :
+lemma cast_eq_zero_of_over (hY : IsInCharacteristic Y p) {T : AlgebraicGeometry.Scheme.{u}} (H : T ⟶ Y) :
     (p : Γ(T, ⊤)) = 0 :=
   isInCharacteristic_of_hom H p hY
 
 /-- **Injectivity in the affine free case.** -/
-theorem exists_twistIter_eq_of_homRes_eq {V X' : Scheme.{u}} [CompactSpace V] (H : V ⟶ Y)
-    (ρ : X' ⟶ V) [Surjective ρ] {A B : Y.Modules} (DA : FreeDecomp H A) (DB : FreeDecomp H B)
+theorem exists_twistIter_eq_of_homRes_eq {V X' : AlgebraicGeometry.Scheme.{u}} [CompactSpace V] (H : V ⟶ Y)
+    (ρ : X' ⟶ V) [AlgebraicGeometry.Surjective ρ] {A B : Y.Modules} (DA : FreeDecomp H A) (DB : FreeDecomp H B)
     (a b : HomAt H A B) (hab : homRes ρ rfl a = homRes ρ rfl b) :
     ∃ m, twistIter p hY m a = twistIter p hY m b := by
   classical
@@ -326,8 +328,8 @@ theorem exists_twistIter_eq_of_homRes_eq {V X' : Scheme.{u}} [CompactSpace V] (H
   rw [twistIter_entry DA DB M a j l, twistIter_entry DA DB M b j l, hM j l]
 
 /-- **Surjectivity in the affine free case.** -/
-theorem exists_homRes_eq_twistIter {V X' : Scheme.{u}} [IsAffine V] (H : V ⟶ Y)
-    (ρ : X' ⟶ V) [IsProper ρ] [Surjective ρ] [GeometricallyConnected ρ] {A B : Y.Modules}
+theorem exists_homRes_eq_twistIter {V X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (H : V ⟶ Y)
+    (ρ : X' ⟶ V) [AlgebraicGeometry.IsProper ρ] [AlgebraicGeometry.Surjective ρ] [AlgebraicGeometry.GeometricallyConnected ρ] {A B : Y.Modules}
     (DA : FreeDecomp H A) (DB : FreeDecomp H B) (c : HomAt (ρ ≫ H) A B) :
     ∃ m, ∃ a : HomAt (frobPow p hY H m) A B,
       homRes ρ (comp_frobPow ρ rfl m) a = twistIter p hY m c := by
@@ -366,3 +368,4 @@ theorem exists_homRes_eq_twistIter {V X' : Scheme.{u}} [IsAffine V] (H : V ⟶ Y
 end AlgebraicGeometry
 
 end
+end Stacks

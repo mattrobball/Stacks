@@ -46,9 +46,10 @@ site conditions are read.
 * [Stacks Project, Tag 03FE](https://stacks.math.columbia.edu/tag/03FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w uX vX uY vY uZ vZ
 
@@ -87,3 +88,4 @@ public theorem HomGeneral.comp_fsharp (f : HomGeneral X Y) (g : HomGeneral Y Z) 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

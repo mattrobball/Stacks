@@ -85,14 +85,16 @@ declarations it would need.
 * [Stacks Project, Tag 08PR](https://stacks.math.columbia.edu/tag/08PR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Augmented simplicial algebras and simplicial objects over the target -/
 
@@ -241,3 +243,4 @@ end BaseChange
 end CommAlgCat
 
 end
+end Stacks

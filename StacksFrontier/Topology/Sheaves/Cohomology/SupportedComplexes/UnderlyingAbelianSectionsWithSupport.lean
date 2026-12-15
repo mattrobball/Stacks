@@ -66,7 +66,7 @@ isomorphism in the homotopy category.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.OpenSubspace
 open Stacks.Cohomology.Localization (derivedUnit_isIsoOnKInjective
   enoughKInjectives rightDerived_of_kInjectives)
@@ -274,7 +274,7 @@ private lemma hasRightDerivedFunctor_of_grothendieckAbelian {C : Type (u + 1)} [
     [Abelian C] [IsGrothendieckAbelian.{u} C] {H : Type (u + 1)} [Category.{u + 1} H]
     (F : HomotopyCategory C (ComplexShape.up ℤ) ⥤ H) :
     F.HasRightDerivedFunctor (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) := by
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
       u + 1, u + 1, u + 1, u + 1, u + 1} F
       (Stacks.Cohomology.Localization.enoughKInjectives (C := C))).1
   infer_instance

@@ -42,16 +42,18 @@ Nothing here is registered: Stacks 07SL is registered on the base in its bounded
 * [Stacks Project, Tag 07RP](https://stacks.math.columbia.edu/tag/07RP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] MorphismProperty.relative_isStableUnderBaseChange
 
@@ -75,41 +77,41 @@ private theorem exists_affine_etale_chart_square {X₀ Y₀ : (BigFppfOver B S h
     (hY₀qs : IsAbsolutelyQuasiSeparated B S hS hZ Y₀)
     (fp : IsLocallyOfFinitePresentation B S hS f₀) :
     ∃ (U V : BigFppfOver B S hS) (b : yoneda.obj U ⟶ Y₀) (a : yoneda.obj V ⟶ X₀) (r : V ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
       yoneda.map r ≫ b = a ≫ f₀ ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r) := by
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r) := by
   have hEtMul := isMultiplicative_presheaf_etale B S hS
   have hSuMul := isMultiplicative_presheaf_surjective B S hS
   /- A square of affine étale charts of `f₀`: `b : V₀ ⟶ Y₀` étale surjective, `cover` an étale
   surjective chart of `X₀ ×_{Y₀} V₀`, `a : U₀ ⟶ X₀` and `r : U₀ ⟶ V₀` the composites. -/
   obtain ⟨U, b, hU, hbS, hbE⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y₀ hY₀).mp hY₀qc
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-  have hfibSpace : IsAlgebraicSpace B S hS (pullback f₀ b) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hfibSpace : IsAlgebraicSpace B S hS (Limits.pullback f₀ b) :=
     isAlgebraicSpace_pullback B S hS f₀ b hX₀ (isAlgebraicSpace_yoneda B S hS U) hY₀
-  have hfib : IsQuasiCompactSpace B S hS (pullback f₀ b) :=
+  have hfib : IsQuasiCompactSpace B S hS (Limits.pullback f₀ b) :=
     isQuasiCompactSpace_pullback B S hS hZ f₀ b hX₀ hY₀ hX₀qc
       (isQuasiCompactSpace_yoneda_obj B S hS inferInstance) hY₀qs
   obtain ⟨V, cover, hV, hcS, hcE⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS _ hfibSpace).mp hfib
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
   have hbE' := (isEtale_iff_presheaf_of_yoneda B S hS b).mp hbE
   have hcE' := (isEtale_iff_presheaf_of_yoneda B S hS cover).mp hcE
   let r : V ⟶ U := yoneda.preimage (cover ≫ pullback.snd f₀ b)
   let a : yoneda.obj V ⟶ X₀ := cover ≫ pullback.fst f₀ b
   have haE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a :=
     MorphismProperty.comp_mem _ _ _ hcE'
       (MorphismProperty.of_isPullback (IsPullback.of_hasPullback f₀ b).flip hbE')
   have haS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a :=
     MorphismProperty.comp_mem _ _ _ hcS
       (MorphismProperty.of_isPullback (IsPullback.of_hasPullback f₀ b).flip hbS)
   have hcomm : yoneda.map r ≫ b = a ≫ f₀ := by
@@ -125,11 +127,11 @@ private theorem isEtale_pullbackMap_iff_etale_pullback_snd
     (hB₀ : IsAlgebraicSpace B S hS B₀) {U V : BigFppfOver B S hS} (b : yoneda.obj U ⟶ Y₀)
     (a : yoneda.obj V ⟶ X₀) (r : V ⟶ U)
     (haE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
     (haS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
     (hbE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map r ≫ b = a ≫ f₀) (B' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hB' : IsAlgebraicSpace B S hS B') (t : B' ⟶ B₀) {W : BigFppfOver B S hS}
     (p : yoneda.obj W ⟶ B') (q : W ⟶ U) (hp : IsPullback p (yoneda.map q) t (b ≫ y)) :
@@ -138,9 +140,9 @@ private theorem isEtale_pullbackMap_iff_etale_pullback_snd
   set f' := pullback.map t x t y (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀])
   have hf₁ : f' ≫ pullback.fst t y = pullback.fst t x := by simp [f']
   have hf₂ : f' ≫ pullback.snd t y = pullback.snd t x ≫ f₀ := by simp [f']
-  have hX' : IsAlgebraicSpace B S hS (pullback t x) :=
+  have hX' : IsAlgebraicSpace B S hS (Limits.pullback t x) :=
     isAlgebraicSpace_pullback B S hS t x hB' hX₀ hB₀
-  have hY' : IsAlgebraicSpace B S hS (pullback t y) :=
+  have hY' : IsAlgebraicSpace B S hS (Limits.pullback t y) :=
     isAlgebraicSpace_pullback B S hS t y hB' hY₀ hB₀
   -- the base change of the chart square
   have hσ := (IsPullback.of_hasPullback r q).map yoneda
@@ -149,9 +151,9 @@ private theorem isEtale_pullbackMap_iff_etale_pullback_snd
   have hp' : IsPullback (yoneda.map (pullback.snd r q) ≫ p) (yoneda.map (pullback.fst r q))
       t (a ≫ x) := by
     simpa only [hbase] using (hσ.paste_vert hp.flip).flip
-  let a' : yoneda.obj (pullback r q) ⟶ pullback t x :=
+  let a' : yoneda.obj (Limits.pullback r q) ⟶ Limits.pullback t x :=
     pullback.lift (yoneda.map (pullback.snd r q) ≫ p) (yoneda.map (pullback.fst r q) ≫ a) hp'.w
-  let b' : yoneda.obj W ⟶ pullback t y := pullback.lift p (yoneda.map q ≫ b) hp.w
+  let b' : yoneda.obj W ⟶ Limits.pullback t y := pullback.lift p (yoneda.map q ≫ b) hp.w
   have sa : IsPullback (yoneda.map (pullback.fst r q)) a' a (pullback.snd t x) := by
     refine IsPullback.of_bot (t := (IsPullback.of_hasPullback t x).flip) ?_
       (pullback.lift_snd _ _ _).symm
@@ -206,9 +208,9 @@ private theorem LimitBridge.π_app_comp_preimage_baseMap {C : AffineChartSystem 
 base change to the limit of a chart system is étale, then so is its base change to some chart. -/
 private theorem LimitBridge.exists_etale_map_pullback_snd [IsCofiltered (Over i₀)]
     {C : AffineChartSystem B S hS i₀ D U₀ f₀} (L : C.LimitBridge) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (r : V ⟶ (BigAffineFppf.inclusion B S hS).obj U₀)
-    (hr : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r))
+    (hr : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r))
     (h : AlgebraicGeometry.Etale
       ((BigFppfOver.toScheme B S hS).map (pullback.snd r (yoneda.preimage L.toBase)))) :
     ∃ j : Over i₀, AlgebraicGeometry.Etale
@@ -223,20 +225,20 @@ private theorem LimitBridge.exists_etale_map_pullback_snd [IsCofiltered (Over i�
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) :=
     fun g => C.isAffineHom_map g
   have := C.isAffine_obj j₀
-  have hj₀aff : IsAffine (T.obj (C.siteDiagram.obj j₀)) := C.isAffine_obj j₀
-  have hUaff : IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj U₀)) := U₀.property
+  have hj₀aff : AlgebraicGeometry.IsAffine (T.obj (C.siteDiagram.obj j₀)) := C.isAffine_obj j₀
+  have hUaff : AlgebraicGeometry.IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj U₀)) := U₀.property
   have hfstAff : _root_.AlgebraicGeometry.IsAffineHom
       (pullback.fst (T.map r) (T.map (yoneda.preimage (C.baseMap j₀)))) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _).flip
-      (isAffineHom_of_isAffine (T.map (yoneda.preimage (C.baseMap j₀))))
-  have : IsAffine X₁.left :=
-    isAffine_of_isAffineHom (pullback.fst (T.map r) (T.map (yoneda.preimage (C.baseMap j₀))))
-  have hY₁aff : IsAffine Y₁.left := C.isAffine_obj j₀
-  have : LocallyOfFinitePresentation φ₁.left :=
+      (AlgebraicGeometry.isAffineHom_of_isAffine (T.map (yoneda.preimage (C.baseMap j₀))))
+  have : AlgebraicGeometry.IsAffine X₁.left :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (pullback.fst (T.map r) (T.map (yoneda.preimage (C.baseMap j₀))))
+  have hY₁aff : AlgebraicGeometry.IsAffine Y₁.left := C.isAffine_obj j₀
+  have : AlgebraicGeometry.LocallyOfFinitePresentation φ₁.left :=
     MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback (T.map r) (T.map (yoneda.preimage (C.baseMap j₀)))) hr
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let cL := T.mapCone L.cone
   have hqL : cL.π.app j₀ ≫ T.map (yoneda.preimage (C.baseMap j₀)) =
@@ -244,8 +246,8 @@ private theorem LimitBridge.exists_etale_map_pullback_snd [IsCofiltered (Over i�
     change T.map (L.cone.π.app j₀) ≫ _ = _
     rw [← Functor.map_comp, L.π_app_comp_preimage_baseMap j₀]
   have : AlgebraicGeometry.Etale ((Over.pullback (cL.π.app j₀)).map φ₁).left := by
-    refine (prop_overPullback_map_left_iff_pullback_snd _ fbase (cL.π.app j₀)).mpr ?_
-    exact (prop_iteratedPullback_snd_iff T _ r (yoneda.preimage (C.baseMap j₀))
+    refine (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd _ fbase (cL.π.app j₀)).mpr ?_
+    exact (CategoryTheory.prop_iteratedPullback_snd_iff T _ r (yoneda.preimage (C.baseMap j₀))
       (yoneda.preimage L.toBase) (cL.π.app j₀) hqL).mpr h
   obtain ⟨jj, hjj⟩ := exists_etale_pullback_of_isLimit C.schemeDiagram cL L.schemeIsLimit j₀
     X₁ Y₁ φ₁
@@ -253,9 +255,9 @@ private theorem LimitBridge.exists_etale_map_pullback_snd [IsCofiltered (Over i�
       T.map (yoneda.preimage (C.baseMap jj.left)) := by
     change T.map (C.siteDiagram.map jj.hom) ≫ _ = _
     rw [← Functor.map_comp, C.siteDiagram_map_comp_preimage_baseMap jj.hom]
-  refine ⟨jj.left, (prop_iteratedPullback_snd_iff T _ r (yoneda.preimage (C.baseMap j₀))
+  refine ⟨jj.left, (CategoryTheory.prop_iteratedPullback_snd_iff T _ r (yoneda.preimage (C.baseMap j₀))
     (yoneda.preimage (C.baseMap jj.left)) (C.schemeDiagram.map jj.hom) hqj).mp ?_⟩
-  exact (prop_overPullback_map_left_iff_pullback_snd _ fbase (C.schemeDiagram.map jj.hom)).mp hjj
+  exact (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd _ fbase (C.schemeDiagram.map jj.hom)).mp hjj
 
 end AffineChartSystem
 
@@ -317,3 +319,4 @@ theorem exists_isEtale_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [Preord
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,6 +47,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -59,8 +60,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe w₁ w₂ w₃ w₄ w₅ w₆ u
 
@@ -90,7 +91,7 @@ for `Γ(Cris(X/S), -)`.** -/
 theorem rightAcyclic_globalSections_baseForget_obj_of_injective
     [HasDerivedCategory.{w₁} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w₂} AddCommGrpCat.{u + 1}] (I : BaseModuleSheaf S) [Injective I] :
-    (globalSections S).rightAcyclic ((baseForget S).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (globalSections S) ((baseForget S).obj I)) :=
   Stacks.Cohomology.GlobalSections.rightAcyclic_Γ_sheafCompose_forget₂_obj_of_injective.{w₁, w₂, u}
     (smallTopology S) Γ(S.S.scheme, ⊤) I
 
@@ -115,7 +116,7 @@ instance instHasSheafifyAmbientModuleSheaf :
 /-- Sheaves of `A`-modules on `T_Zar` have enough injectives. -/
 instance instEnoughInjectivesAmbientModuleSheaf : EnoughInjectives (AmbientModuleSheaf B) :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u, u + 2} _ _
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u, u + 2} _ _
 
 /-- `Ext`-groups of abelian sheaves on `T_Zar` exist in `Type (u + 1)`. -/
 local instance hasExtAmbient :
@@ -172,7 +173,7 @@ theorem rightAcyclic_ambientGlobalSections_ambientForget_obj_of_injective
       (Sheaf (Opens.grothendieckTopology B.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w₂} AddCommGrpCat.{u + 1}] (I : AmbientModuleSheaf B) [Injective I] :
     haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
-    (ambientGlobalSections B).rightAcyclic ((ambientForget B).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (ambientGlobalSections B) ((ambientForget B).obj I)) :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   Stacks.Cohomology.GlobalSections.rightAcyclic_Γ_sheafCompose_forget₂_obj_of_injective.{w₁, w₂,
     u + 1} (Opens.grothendieckTopology B.obj.thickening.target.scheme) Γ(S.S.scheme, ⊤) I
@@ -311,7 +312,7 @@ theorem globalSectionsToAmbient_app_ΓRes (G : Sheaf (smallTopology S) AddCommGr
     (globalSectionsToAmbient B).app G ≫ Sheaf.ΓRes ((abelianAmbientRestriction B).obj G) W =
       Sheaf.ΓRes G (op (B.restrictOpen W.unop)) := by
   have := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
-  rw [← Sheaf.ΓNatIsoLim_hom_app_comp_π, ← Sheaf.ΓNatIsoLim_hom_app_comp_π]
+  rw [← CategoryTheory.Sheaf.ΓNatIsoLim_hom_app_comp_π, ← CategoryTheory.Sheaf.ΓNatIsoLim_hom_app_comp_π]
   exact globalSectionsToAmbient_app_comp B G W.unop
 
 /-- **The `A`-linear restriction forgets to the abelian one**: the square formed with the two
@@ -378,7 +379,7 @@ variable [HasDerivedCategory.{w₁} (BaseModuleSheaf S)]
 `linearGlobalSectionsToAmbient`. -/
 def derivedLinearGlobalSectionsToAmbient :
     derivedBaseLinearGlobalSectionsFunctor S ⟶
-      (linearAmbientRestriction B).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (linearAmbientRestriction B)) ⋙
         (ambientLinearGlobalSections B).rightDerivedFunctorPlus :=
   Stacks.Cohomology.DerivedBaseChangePlus.derivedPushTrans _ (linearGlobalSectionsToAmbient B)
 
@@ -400,7 +401,7 @@ forgetting is conservative on `D⁺`. -/
 theorem isIso_derivedLinearGlobalSectionsToAmbient_app
     (X : DerivedCategory.Plus (BaseModuleSheaf S))
     (h : IsIso ((derivedGlobalSectionsToAmbient B).app
-      ((baseForget S).mapDerivedCategoryPlus.obj X))) :
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (baseForget S)).obj X))) :
     IsIso ((derivedLinearGlobalSectionsToAmbient B).app X) := by
   have := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   have hsq := Stacks.Cohomology.DerivedBaseChangePlus.derivedPushTrans_baseChange
@@ -425,7 +426,7 @@ theorem isIso_derivedLinearGlobalSectionsToAmbient_app
       (ambientLinearGlobalSections B) (ambientGlobalSections B)
       (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1}) (ambientForget B)
       (ambientLinearGlobalSectionsForgetIso B).hom).app
-        ((linearAmbientRestriction B).mapDerivedCategoryPlus.obj X)) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (linearAmbientRestriction B)).obj X)) := by
     have e := Stacks.Cohomology.DerivedBaseChangePlus.derivedBaseChangePlusIso_inv
       (ambientForget B) (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1})
       (ambientLinearGlobalSections B) (ambientGlobalSections B)
@@ -438,11 +439,11 @@ theorem isIso_derivedLinearGlobalSectionsToAmbient_app
     (linearAmbientRestriction B) (ambientForget B) (baseForget S) (abelianAmbientRestriction B)
     (linearAmbientRestrictionForgetHom B) X
   rw [← derivedGlobalSectionsToAmbient_eq_derivedPushTrans] at hsq
-  have : IsIso ((forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
-      AddCommGrpCat.{u + 1}).mapDerivedCategoryPlus.map
+  have : IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
+      AddCommGrpCat.{u + 1})).map
         ((derivedLinearGlobalSectionsToAmbient B).app X)) := by
-    change IsIso ((forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
-      AddCommGrpCat.{u + 1}).mapDerivedCategoryPlus.map
+    change IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))
+      AddCommGrpCat.{u + 1})).map
         ((Stacks.Cohomology.DerivedBaseChangePlus.derivedPushTrans _
           (linearGlobalSectionsToAmbient B)).app X))
     have h' := (congrArg IsIso hsq).mpr (@IsIso.comp_isIso _ _ _ _ _ _ _ h₀ h)
@@ -450,7 +451,7 @@ theorem isIso_derivedLinearGlobalSectionsToAmbient_app
           (ambientLinearGlobalSections B) (ambientGlobalSections B)
           (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1}) (ambientForget B)
           (ambientLinearGlobalSectionsForgetIso B).hom).app
-            ((linearAmbientRestriction B).mapDerivedCategoryPlus.obj X) ≫
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus (linearAmbientRestriction B)).obj X) ≫
           (ambientGlobalSections B).rightDerivedFunctorPlus.map
             ((Stacks.Cohomology.DerivedBaseChangePlus.derivedCompTrans
               (linearAmbientRestriction B) (ambientForget B) (baseForget S)
@@ -468,3 +469,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

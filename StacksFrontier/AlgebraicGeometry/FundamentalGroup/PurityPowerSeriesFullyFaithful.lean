@@ -115,11 +115,11 @@ after `AlgebraicGeometry.pullbackGlobalSections_eq_unit` removes the transport a
 private theorem pullbackUnitIso_pullbackGlobalSections {X Y : Scheme.{u}} (f : X ⟶ Y)
     (t : Γ(Y, ⊤)) :
     Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom ⊤
-        (pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) t) = f.appTop t := by
+        (AlgebraicGeometry.pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) t) = f.appTop t := by
   have h1 := congrArg
     (fun φ : Γ(SheafOfModules.unit Y.ringCatSheaf, ⊤) ⟶
         Γ((Scheme.Modules.pullback f).obj (SheafOfModules.unit Y.ringCatSheaf), ⊤) => φ t)
-    (pullbackGlobalSections_eq_unit f (SheafOfModules.unit Y.ringCatSheaf))
+    (AlgebraicGeometry.pullbackGlobalSections_eq_unit f (SheafOfModules.unit Y.ringCatSheaf))
   exact (congrArg (fun z => Scheme.Modules.Hom.app
       (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom ⊤ z) h1).trans
     (Stacks.AlgebraicGeometry.PicardBaseChange.pullbackUnitIso_hom_pullbackUnitSections f t)
@@ -169,30 +169,30 @@ private theorem pullbackUnitIso_pullbackSectionsMap {S : Scheme.{u}} {A B : Over
     (s : Γ((Scheme.Modules.pullback B.hom).obj (SheafOfModules.unit S.ringCatSheaf), ⊤)) :
     Scheme.Modules.Hom.app
           (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso A.hom).hom ⊤
-          (pullbackSectionsMap (SheafOfModules.unit S.ringCatSheaf) g s) =
+          (AlgebraicGeometry.pullbackSectionsMap (SheafOfModules.unit S.ringCatSheaf) g s) =
       g.left.appTop (Scheme.Modules.Hom.app
         (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso B.hom).hom ⊤ s) := by
   have h' : (⊤ : A.left.Opens) ≤ g.left ⁻¹ᵁ (⊤ : B.left.Opens) := by simp
-  have hcan : pullbackSectionsMap (SheafOfModules.unit S.ringCatSheaf) g s =
+  have hcan : AlgebraicGeometry.pullbackSectionsMap (SheafOfModules.unit S.ringCatSheaf) g s =
       Scheme.Modules.Hom.app
         (Stacks.AlgebraicGeometry.ModuleLimits.canHom g.left B.hom A.hom (Over.w g)
           (SheafOfModules.unit S.ringCatSheaf)) ⊤
-        (pullbackGlobalSections g.left
+        (AlgebraicGeometry.pullbackGlobalSections g.left
           ((Scheme.Modules.pullback B.hom).obj (SheafOfModules.unit S.ringCatSheaf)) s) := by
-    rw [pullbackSectionsMap_eq_comp (SheafOfModules.unit S.ringCatSheaf) g h' s,
-      pullbackGlobalSections_eq_pullbackSection g.left _ h' s]
+    rw [AlgebraicGeometry.pullbackSectionsMap_eq_comp (SheafOfModules.unit S.ringCatSheaf) g h' s,
+      AlgebraicGeometry.pullbackGlobalSections_eq_pullbackSection g.left _ h' s]
     rfl
   rw [hcan]
   have hcc := congrArg
     (fun χ : (Scheme.Modules.pullback g.left).obj
         ((Scheme.Modules.pullback B.hom).obj (SheafOfModules.unit S.ringCatSheaf)) ⟶
         SheafOfModules.unit A.left.ringCatSheaf =>
-      Scheme.Modules.Hom.app χ ⊤ (pullbackGlobalSections g.left
+      Scheme.Modules.Hom.app χ ⊤ (AlgebraicGeometry.pullbackGlobalSections g.left
         ((Scheme.Modules.pullback B.hom).obj (SheafOfModules.unit S.ringCatSheaf)) s))
     (canHom_comp_pullbackUnitIso g.left B.hom A.hom (Over.w g))
   refine hcc.trans (Eq.trans (congrArg (fun z => Scheme.Modules.Hom.app
       (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g.left).hom ⊤ z)
-    (pullbackGlobalSections_natural g.left
+    (AlgebraicGeometry.pullbackGlobalSections_natural g.left
       (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso B.hom).hom s).symm) ?_)
   exact pullbackUnitIso_pullbackGlobalSections g.left _
 

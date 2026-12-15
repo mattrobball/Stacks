@@ -101,17 +101,19 @@ independent universes.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SemiRepresentable
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.SemiRepresentable
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
 attribute [local instance] componentwiseTopology_hasSheafCompose_forget₂
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 attribute [local implicit_reducible] LocalizationSites.sourceTopology
@@ -419,3 +421,4 @@ theorem familyComponentLowerShriek_exact (X : RingedSite.{u, u, u})
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

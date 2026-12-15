@@ -103,13 +103,15 @@ of `StacksFrontier/AlgebraicGeometry/QuasiCoherent/ReconstructionGlobalForm.lean
 * [Stacks Project, Lemma 17.23.3 (Tag 0B8L)](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- One object is named through two chains of definitions — the structure sheaf of a scheme as
 `AlgebraicGeometry.Scheme.ringCatSheaf` and as
@@ -131,11 +133,11 @@ This is `mapIso` of the native sheaf tensor bifunctor, whiskered on the left by 
 image. It is what lets the rigidity theorem
 `AlgebraicGeometry.eq_of_iso_pullbackTensorFunctor_of_range_subset` be fed an invertible sheaf
 that arrives in a different presentation from the one it names. -/
-def pullbackTensorFunctorIsoOfSheafIso {X W : Scheme.{u}} (g : W ⟶ X)
+def pullbackTensorFunctorIsoOfSheafIso {X W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ X)
     {N N' : SheafOfModules.{u} W.ringCatSheaf} (e : N ≅ N') :
     pullbackTensorFunctor g N ≅ pullbackTensorFunctor g N' :=
   Functor.isoWhiskerLeft (ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf))
-    (Functor.isoWhiskerLeft (Scheme.Modules.pullback g)
+    (Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback g)
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).mapIso
         (X := N) (Y := N') e))
 
@@ -157,15 +159,15 @@ resulting equalities are reassembled by `AlgebraicGeometry.Scheme.Cover.hom_ext`
 
 Nothing is assumed about `g'`; that it too lands in `U` is proved inside the affine-source
 statement. -/
-theorem eq_of_iso_pullbackTensorFunctor_of_isInvertible {W X : Scheme.{u}} [CompactSpace X]
-    [QuasiSeparatedSpace X] (g g' : W ⟶ X) (U : X.Opens) (hU : IsAffineOpen U)
+theorem eq_of_iso_pullbackTensorFunctor_of_isInvertible {W X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
+    [QuasiSeparatedSpace X] (g g' : W ⟶ X) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (N N' : SheafOfModules.{u} W.ringCatSheaf)
     [Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N]
     [Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N']
     (θ : pullbackTensorFunctor g N ≅ pullbackTensorFunctor g' N')
     (hg : Set.range g ⊆ (U : Set X)) :
     g = g' := by
-  refine Scheme.Cover.hom_ext W.affineCover g g' fun x => ?_
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext W.affineCover g g' fun x => ?_
   obtain ⟨M, hM, ⟨e⟩⟩ :=
     exists_module_invertible_iso_pullback_tilde_of_hom (W.affineCover.f x) N inferInstance
   obtain ⟨M', hM', ⟨e'⟩⟩ :=
@@ -173,11 +175,11 @@ theorem eq_of_iso_pullbackTensorFunctor_of_isInvertible {W X : Scheme.{u}} [Comp
   refine eq_of_iso_pullbackTensorFunctor_of_range_subset _ _ U hU M M' ?_ ?_
   · exact (pullbackTensorFunctorIsoOfSheafIso _ e).symm ≪≫
       (pullbackTensorFunctorPullbackIso g (W.affineCover.f x) N).symm ≪≫
-      Functor.isoWhiskerRight θ (Scheme.Modules.pullback (W.affineCover.f x)) ≪≫
+      Functor.isoWhiskerRight θ (AlgebraicGeometry.Scheme.Modules.pullback (W.affineCover.f x)) ≪≫
       pullbackTensorFunctorPullbackIso g' (W.affineCover.f x) N' ≪≫
       pullbackTensorFunctorIsoOfSheafIso _ e'
   · rintro z ⟨y, rfl⟩
-    exact hg ⟨W.affineCover.f x y, (Scheme.Hom.comp_apply _ _ _).symm⟩
+    exact hg ⟨W.affineCover.f x y, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm⟩
 
 /-! ### The overlap compatibility for two charts -/
 
@@ -195,7 +197,7 @@ to the overlap are invertible by [Stacks, Tag 0B8L], and the conclusion is
 `AlgebraicGeometry.eq_of_iso_pullbackTensorFunctor_of_isInvertible`.  Note that the overlap is
 not required to be quasi-compact: that hypothesis was only needed for the weaker statement
 `AlgebraicGeometry.range_eq_of_chartIso_overlap` about images. -/
-theorem homOfLE_comp_eq_of_chartIso_overlap {X Y : Scheme.{u}} [CompactSpace X]
+theorem homOfLE_comp_eq_of_chartIso_overlap {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X]
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -215,7 +217,7 @@ theorem homOfLE_comp_eq_of_chartIso_overlap {X Y : Scheme.{u}} [CompactSpace X]
     (α₂ : E ⋙ quasicoherentRestriction V₂.ι ≅ quasicoherentRestriction U₂.ι ⋙ F₂)
     (β₂ : F₂ ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent V₂.toScheme.ringCatSheaf) ≅
       pullbackTensorFunctor f₂.hom L₂)
-    (hU₁ : IsAffineOpen U₁) :
+    (hU₁ : AlgebraicGeometry.IsAffineOpen U₁) :
     Y.homOfLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁) ≫ f₁.hom ≫ U₁.ι =
       Y.homOfLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂) ≫ f₂.hom ≫ U₂.ι := by
   have h₁ := @Stacks.RingedSpace.modulePullback_isInvertible _ _
@@ -242,11 +244,11 @@ by `AlgebraicGeometry.exists_isOpenCover_schemeIso_mirrorOverlapCompatible_of_is
 This is `AlgebraicGeometry.exists_isOpenCover_schemeIso_invertibleSheaf_of_isAffineOpenCover`
 with the functors `F i`, the invertible sheaves `L i` and the two per-chart isomorphisms all
 consumed by `AlgebraicGeometry.homOfLE_comp_eq_of_chartIso_overlap`. -/
-theorem exists_isOpenCover_schemeIso_overlapCompatible_of_isAffineOpenCover {X Y : Scheme.{u}}
+theorem exists_isOpenCover_schemeIso_overlapCompatible_of_isAffineOpenCover {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
-    {ι : Type u} (U : ι → X.Opens) (hUaff : ∀ i, IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
+    {ι : Type u} (U : ι → X.Opens) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
     ∃ (V : ι → Y.Opens) (f : ∀ i, (V i).toScheme ≅ (U i).toScheme),
       IsOpenCover V ∧
         ∀ i j, Y.homOfLE (inf_le_left : V i ⊓ V j ≤ V i) ≫ (f i).hom ≫ (U i).ι =
@@ -263,3 +265,4 @@ theorem exists_isOpenCover_schemeIso_overlapCompatible_of_isAffineOpenCover {X Y
 end AlgebraicGeometry
 
 end
+end Stacks

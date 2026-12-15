@@ -85,19 +85,21 @@ not type-correct, so the spelling has to be fixed before any rewriting.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction of regular functions along a composite -/
 
@@ -144,11 +146,11 @@ and `Ideal.eq_of_le_of_forall_map_le` applied to `J` and to the sum of `J` with 
 ideal of the section identifies the two. -/
 theorem mem_of_forall_restrict_mem_map (Z : AlgebraicSpaces B S hS)
     {V : SmallEtale B S hS Z.obj}
-    (hV : IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     {T : Sieve V} (hT : T ∈ SmallEtale.topology B S hS Z.obj V)
     (J : Ideal (chartSectionsRing B S hS Z V)) {s : chartSectionsRing B S hS Z V}
     (hs : ∀ ⦃W : SmallEtale B S hS Z.obj⦄ (g : W ⟶ V), T g →
-      IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         chartSectionsRestrict B S hS Z g s ∈
           Ideal.map (chartSectionsRestrict B S hS Z g) J) :
     s ∈ J := by
@@ -350,8 +352,8 @@ structure map `f♯` carries that relation to `Y` by
 theorem restrict_chartIdealPullbackHom_mem_of_isAffine
     (hI : IsCartesianOnAffineCharts (hF := X.property) I.toSheafOfModules)
     {Q Z : SmallEtale B S hS X.obj} (p : Z ⟶ Q)
-    (hQ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q))
-    (hZ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z))
+    (hQ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z))
     {V : SmallEtale B S hS Y.obj} (n : V ⟶ (smallBaseChange B S hS f hf).obj Z)
     {b : chartSectionsRing B S hS X Z} (hb : b ∈ chartSectionsIdeal B S hS X I Z) :
     chartSectionsRestrict B S hS Y n (chartIdealPullbackHom B S hS f hf Z b) ∈
@@ -389,9 +391,9 @@ a covering of `V`.  Over an affine member the statement is
 theorem restrict_chartIdealPullbackHom_mem_map
     (hI : IsCartesianOnAffineCharts (hF := X.property) I.toSheafOfModules)
     {Q P : SmallEtale B S hS X.obj} (p : P ⟶ Q)
-    (hQ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q))
+    (hQ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q))
     {V : SmallEtale B S hS Y.obj} (m : V ⟶ (smallBaseChange B S hS f hf).obj P)
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     {b : chartSectionsRing B S hS X P} (hb : b ∈ chartSectionsIdeal B S hS X I P) :
     chartSectionsRestrict B S hS Y m (chartIdealPullbackHom B S hS f hf P b) ∈
       Ideal.map (chartSectionsRestrict B S hS Y
@@ -443,9 +445,9 @@ a restricted pullback of a section of `I` over that product chart, and
 theorem pullbackChartIdeal_le_map
     (hI : IsCartesianOnAffineCharts (hF := X.property) I.toSheafOfModules)
     (Q : SmallEtale B S hS X.obj)
-    (hQ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q))
+    (hQ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q))
     (V : SmallEtale B S hS Y.obj) (v : V ⟶ (smallBaseChange B S hS f hf).obj Q)
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     pullbackChartIdeal B S hS f hf I V ≤
       Ideal.map (chartSectionsRestrict B S hS Y v)
         (Ideal.map (chartIdealPullbackHom B S hS f hf Q)
@@ -470,3 +472,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

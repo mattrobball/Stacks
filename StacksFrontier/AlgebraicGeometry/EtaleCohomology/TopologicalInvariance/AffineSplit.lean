@@ -82,61 +82,61 @@ section has fibre degrees bounded by `n` and descends by the induction hypothesi
 pieces are reassembled by `Stacks.Etale.exists_etale_pullback_iso_of_isCompl`. -/
 theorem exists_isAffine_etale_over_of_boundsFiberDegrees_succ (n : ℕ)
     (hn : EssSurjAffineEtalePullbackBounded.{u} n)
-    (f : X ⟶ Y) [UniversalHomeomorphism f]
+    (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {U : Scheme.{u}} (p : U ⟶ X) (hp : Etale p) (hU : IsAffine U) (hpaff : IsAffineHom p)
-    (hdeg : BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ)) :
-    ∃ (W : Scheme.{u}) (w : W ⟶ Y) (_ : Etale w) (_ : IsAffine W) (h : pullback f w ⟶ U),
+    (hdeg : AlgebraicGeometry.BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ)) :
+    ∃ (W : Scheme.{u}) (w : W ⟶ Y) (_ : Etale w) (_ : IsAffine W) (h : Limits.pullback f w ⟶ U),
       Surjective h ∧ h ≫ p = pullback.fst f w ∧
       ∃ (V : Scheme.{u}) (q : V ⟶ W) (_ : Etale q) (_ : IsAffine V)
-        (e : pullback q (pullback.snd f w) ≅ pullback p (pullback.fst f w)),
+        (e : Limits.pullback q (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w)),
           e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd q (pullback.snd f w) := by
   have _ : Etale p := hp
   have _ : IsAffine U := hU
   have _ : IsAffineHom p := hpaff
   obtain ⟨hint, -, -⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
   have _ : IsAffineHom f := (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp hint).2
   obtain ⟨W, w, hw, hWaff, h, hhsurj, hh⟩ := exists_isAffine_etale_domination f p
   have _ : Etale w := hw
   have _ : IsAffine W := hWaff
   -- the base change of `f` along `w`, a universal homeomorphism of affine schemes
-  have hfW : UniversalHomeomorphism (pullback.snd f w) := by
-    rw [universalHomeomorphism_iff]
+  have hfW : AlgebraicGeometry.UniversalHomeomorphism (pullback.snd f w) := by
+    rw [AlgebraicGeometry.universalHomeomorphism_iff]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback f w) ((universalHomeomorphism_iff f).mp inferInstance)
-  have _ : UniversalHomeomorphism (pullback.snd f w) := hfW
-  have _ : IsAffine (pullback f w) := inferInstance
+      (IsPullback.of_hasPullback f w) ((AlgebraicGeometry.universalHomeomorphism_iff f).mp inferInstance)
+  have _ : AlgebraicGeometry.UniversalHomeomorphism (pullback.snd f w) := hfW
+  have _ : IsAffine (Limits.pullback f w) := inferInstance
   -- the base change of `p` along `X ×_Y W ⟶ X`, with its section coming from `h`
   have _ : Etale (pullback.snd p (pullback.fst f w)) := inferInstance
   have _ : IsSeparated (pullback.snd p (pullback.fst f w)) := inferInstance
-  have _ : IsAffine (pullback p (pullback.fst f w)) := inferInstance
+  have _ : IsAffine (Limits.pullback p (pullback.fst f w)) := inferInstance
   -- an abstract section `s`, which is an open immersion
-  obtain ⟨s, hsec, _⟩ : ∃ s : pullback f w ⟶ pullback p (pullback.fst f w),
-      s ≫ pullback.snd p (pullback.fst f w) = 𝟙 (pullback f w) ∧ IsOpenImmersion s :=
-    have hcomm : h ≫ p = 𝟙 (pullback f w) ≫ pullback.fst f w := by rw [hh, Category.id_comp]
-    have hsec := pullback.lift_snd h (𝟙 (pullback f w)) hcomm
-    ⟨_, hsec, Unramified.section_isOpenImmersion _ _ hsec⟩
+  obtain ⟨s, hsec, _⟩ : ∃ s : Limits.pullback f w ⟶ Limits.pullback p (pullback.fst f w),
+      s ≫ pullback.snd p (pullback.fst f w) = 𝟙 (Limits.pullback f w) ∧ IsOpenImmersion s :=
+    have hcomm : h ≫ p = 𝟙 (Limits.pullback f w) ≫ pullback.fst f w := by rw [hh, Category.id_comp]
+    have hsec := pullback.lift_snd h (𝟙 (Limits.pullback f w)) hcomm
+    ⟨_, hsec, AlgebraicGeometry.Unramified.section_isOpenImmersion _ _ hsec⟩
   -- the degree bound drops by one on the complement of the section
-  have hπdeg : BoundsFiberDegrees (pullback.snd p (pullback.fst f w)) ((n + 1 : ℕ) : ℤ) :=
+  have hπdeg : AlgebraicGeometry.BoundsFiberDegrees (pullback.snd p (pullback.fst f w)) ((n + 1 : ℕ) : ℤ) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := fun {_ _ : Scheme.{u}} (k : _ ⟶ _) ↦ BoundsFiberDegrees k ((n + 1 : ℕ) : ℤ))
+      (P := fun {_ _ : Scheme.{u}} (k : _ ⟶ _) ↦ AlgebraicGeometry.BoundsFiberDegrees k ((n + 1 : ℕ) : ℤ))
       (IsPullback.of_hasPullback p (pullback.fst f w)) hdeg
-  have hRdeg := boundsFiberDegrees_offSection (pullback.snd p (pullback.fst f w))
+  have hRdeg := AlgebraicGeometry.boundsFiberDegrees_offSection (pullback.snd p (pullback.fst f w))
     s hsec n hπdeg
   -- the induction hypothesis descends the complement of the section
-  have hRaff := isAffine_offSection (pullback.snd p (pullback.fst f w))
+  have hRaff := AlgebraicGeometry.isAffine_offSection (pullback.snd p (pullback.fst f w))
     s hsec
   obtain ⟨V', q', hq', -, e', he'⟩ := hn (pullback.snd f w) hfW inferInstance inferInstance
-    (offSection (pullback.snd p (pullback.fst f w))
+    (AlgebraicGeometry.offSection (pullback.snd p (pullback.fst f w))
       s hsec).toScheme
-    ((offSection (pullback.snd p (pullback.fst f w))
+    ((AlgebraicGeometry.offSection (pullback.snd p (pullback.fst f w))
       s hsec).ι ≫
         pullback.snd p (pullback.fst f w)) inferInstance hRaff hRdeg
   -- the copy of `X ×_Y W` descends trivially
-  have hid : IsPullback (pullback.snd f w) (𝟙 (pullback f w)) (𝟙 W) (pullback.snd f w) :=
+  have hid : IsPullback (pullback.snd f w) (𝟙 (Limits.pullback f w)) (𝟙 W) (pullback.snd f w) :=
     IsPullback.of_id_snd
   have h₁ : ∃ (V : Scheme.{u}) (q : V ⟶ W) (_ : Etale q)
-      (e : pullback q (pullback.snd f w) ≅ pullback f w),
+      (e : Limits.pullback q (pullback.snd f w) ≅ Limits.pullback f w),
       e.hom ≫ (s ≫ pullback.snd p (pullback.fst f w)) = pullback.snd q (pullback.snd f w) := by
     refine ⟨W, 𝟙 W, inferInstance, hid.isoPullback.symm, ?_⟩
     rw [hsec, Category.comp_id, ← cancel_epi hid.isoPullback.hom]
@@ -144,11 +144,11 @@ theorem exists_isAffine_etale_over_of_boundsFiberDegrees_succ (n : ℕ)
   -- the two descents assemble
   obtain ⟨V, q, hq, e, he⟩ := exists_etale_pullback_iso_of_isCompl (pullback.snd f w)
     (pullback.snd p (pullback.fst f w)) s
-    (offSection (pullback.snd p (pullback.fst f w))
+    (AlgebraicGeometry.offSection (pullback.snd p (pullback.fst f w))
       s hsec).ι
     (by
       rw [Scheme.Opens.opensRange_ι]
-      exact isCompl_opensRange_offSection (pullback.snd p (pullback.fst f w))
+      exact AlgebraicGeometry.isCompl_opensRange_offSection (pullback.snd p (pullback.fst f w))
         s hsec)
     h₁ ⟨V', q', hq', e', he'⟩
   have hVaff : IsAffine V :=

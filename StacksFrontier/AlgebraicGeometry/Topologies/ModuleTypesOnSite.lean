@@ -103,6 +103,7 @@ its condition.
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -110,6 +111,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v w m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -256,8 +258,8 @@ This is the finite refinement of `SheafOfModules.HasGlobalPresentation`, and the
 rings and the module sections may live in different universes. -/
 noncomputable def HasFiniteGlobalPresentation (F : SheafOfModules.{m} R) : Prop :=
   ∃ (n k : ℕ) (P Q : SheafOfModules.{max u v w m} R)
-    (ι : ∀ _ : Fin n, uliftForPresentation.{u, v, w, w, max u v m} (unit R) ⟶ P)
-    (κ : ∀ _ : Fin k, uliftForPresentation.{u, v, w, w, max u v m} (unit R) ⟶ Q),
+    (ι : ∀ _ : Fin n, uliftForPresentation.{u, v, w, w, max u v m} (_root_.SheafOfModules.unit R) ⟶ P)
+    (κ : ∀ _ : Fin k, uliftForPresentation.{u, v, w, w, max u v m} (_root_.SheafOfModules.unit R) ⟶ Q),
     Nonempty (IsColimit (Cofan.mk P ι)) ∧ Nonempty (IsColimit (Cofan.mk Q κ)) ∧
       ∃ (a : Q ⟶ P) (b : P ⟶ uliftForPresentation.{u, v, w, m, max u v w} F)
         (hab : a ≫ b = 0), Nonempty (IsColimit (CokernelCofork.ofπ b hab))
@@ -323,13 +325,14 @@ abbrev isFinitePresentationOnSite (R : Sheaf J RingCat.{w}) :
 presentation. -/
 instance instIsFinitePresentationOnSiteFullSubcategoryObj
     (F : (isFinitePresentationOnSite R).FullSubcategory) :
-    F.obj.IsFinitePresentationOnSite := F.property
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite F.obj) := F.property
 
 end FinitePresentationOnSite
 
 end SheafOfModules
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 open Opposite
 
@@ -414,6 +417,7 @@ noncomputable def relations (M : PresheafOfModules.{m} R) {U : C} {n : ℕ}
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Opposite
 
@@ -549,3 +553,4 @@ add_to_sga "6 II 2.4.3" SheafOfModules.IsFinitePresentation
 add_to_ega "0 5.2.5" SheafOfModules.IsFinitePresentation
 
 end
+end Stacks

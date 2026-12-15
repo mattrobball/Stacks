@@ -53,6 +53,7 @@ two identities are equalities of homomorphisms and descend to the homotopy categ
   functor is [Tag 0FQQ](https://stacks.math.columbia.edu/tag/0FQQ).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -222,3 +223,4 @@ theorem precompHomotopyNatTrans_comp (f : M ⟶ N) (g : N ⟶ L) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

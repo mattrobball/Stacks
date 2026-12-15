@@ -49,7 +49,8 @@ identified by `AlgebraicGeometry.ModuliEllipticCurves.RepresentsComparisons.uniq
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
@@ -67,38 +68,39 @@ theorem CategoryTheory.Limits.isPullback_prodMap_id_snd {C : Type*} [Category C]
     simp only [prod.lift_fst, ← h₁, Category.assoc, prod.map_fst, Category.comp_id]
 
 namespace AlgebraicGeometry.ModuliEllipticCurves
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.Morphisms.isFinite_isZariskiLocalAtTarget
   Stacks.Morphisms.isFinite_respectsIso
 
-variable {S S' P : Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
+variable {S S' P : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S} {E' : PointedFamily S'}
 
 /-- **The fibre product `S ×_{𝓜₁,₁} S'` is finite over `S × S'`**, when the first family is the
 restriction of the Weierstrass family along a morphism `S ⟶ W` (witnessed by a triple `x₀` whose
 second morphism is the identity) and the second family is an elliptic curve. -/
 theorem RepresentsComparisons.isFinite_prodLift (r : RepresentsComparisons E E' P)
     (x₀ : Comparison Weierstrass.family.{u} E S) (hx₀ : x₀.snd = 𝟙 S) (hE' : E'.IsElliptic) :
-    IsFinite (prod.lift (r.homEquiv P (𝟙 P)).fst (r.homEquiv P (𝟙 P)).snd) := by
+    AlgebraicGeometry.IsFinite (prod.lift (r.homEquiv P (𝟙 P)).fst (r.homEquiv P (𝟙 P)).snd) := by
   set F := prod.lift (r.homEquiv P (𝟙 P)).fst (r.homEquiv P (𝟙 P)).snd
   choose U hU x hx using
     Weierstrass.localWeierstrassAt_of_noetherian Weierstrass.localWeierstrassNoetherian E' hE'
   let m (s : S') : S ⨯ (U s).toScheme ⟶ S ⨯ S' := prod.map (𝟙 S) (U s).ι
   have hm (s : S') : IsPullback (m s) prod.snd prod.snd (U s).ι :=
-    isPullback_prodMap_id_snd S (U s).ι
-  have : ∀ s, IsOpenImmersion (m s) := fun s ↦
-    MorphismProperty.of_isPullback (P := @IsOpenImmersion) (hm s).flip inferInstance
+    CategoryTheory.Limits.isPullback_prodMap_id_snd S (U s).ι
+  have : ∀ s, AlgebraicGeometry.IsOpenImmersion (m s) := fun s ↦
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) (hm s).flip inferInstance
   have hcov : ⨆ s, (m s).opensRange = ⊤ := by
     let q : S ⨯ S' ⟶ S' := prod.snd
     refine eq_top_iff.2 fun z _ ↦ TopologicalSpace.Opens.mem_iSup.2 ⟨q z, ?_⟩
     obtain ⟨y, hy⟩ : q z ∈ Set.range (U (q z)).ι := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact hU _
-    obtain ⟨w, hw₁, hw₂⟩ := Scheme.Pullback.exists_preimage_pullback (f := q)
+    obtain ⟨w, hw₁, hw₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := q)
       (g := (U (q z)).ι) z y hy.symm
     refine ⟨(hm (q z)).isoPullback.inv w, ?_⟩
-    rwa [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst]
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top (fun s ↦ (m s).opensRange) hcov fun s ↦ ?_
-  refine (MorphismProperty.arrow_mk_iso_iff @IsFinite (morphismRestrictOpensRange F (m s))).2 ?_
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst]
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (fun s ↦ (m s).opensRange) hcov fun s ↦ ?_
+  refine (MorphismProperty.arrow_mk_iso_iff @AlgebraicGeometry.IsFinite (AlgebraicGeometry.morphismRestrictOpensRange F (m s))).2 ?_
   let r₁ := r.restrictSnd (U s)
   let FU := prod.lift (r₁.homEquiv _ (𝟙 _)).fst (r₁.homEquiv _ (𝟙 _)).snd
   have hpb : IsPullback (r.restrictSndOpen (U s)).ι FU F (m s) := by
@@ -107,12 +109,12 @@ theorem RepresentsComparisons.isFinite_prodLift (r : RepresentsComparisons E E' 
         simpa only [FU, prod.lift_snd] using r.restrictSnd_snd (U s)
       have e₂ : F ≫ prod.snd = (r.homEquiv P (𝟙 P)).snd := by simp [F]
       rw [e₁, e₂]
-      exact (isPullback_morphismRestrict (r.homEquiv P (𝟙 P)).snd (U s)).flip
+      exact (AlgebraicGeometry.isPullback_morphismRestrict (r.homEquiv P (𝟙 P)).snd (U s)).flip
     · refine prod.hom_ext ?_ ?_
       · simp only [F, FU, m, Category.assoc, prod.lift_fst, prod.map_fst, Category.comp_id]
         exact (r.restrictSnd_fst (U s)).symm
       · simp only [F, FU, m, Category.assoc, prod.lift_snd, prod.map_snd, prod.lift_snd_assoc]
-        rw [r.restrictSnd_snd (U s), morphismRestrict_ι]
+        rw [r.restrictSnd_snd (U s), AlgebraicGeometry.morphismRestrict_ι]
   let r₂ := (Weierstrass.representsComparisons_coordinateChange.ofComparisons x₀ (x s) hx₀
     (hx s)).ofFamilyIso E.pullbackIdIso (FamilyIso.refl _)
   have hFU : FU = (RepresentsComparisons.uniqueIso r₁ r₂).hom ≫
@@ -124,16 +126,17 @@ theorem RepresentsComparisons.isFinite_prodLift (r : RepresentsComparisons E E' 
     · simp only [FU, prod.lift_snd]
       rw [← RepresentsComparisons.uniqueIso_hom_snd r₁ r₂]
       rfl
-  have : IsFinite (prod.lift
+  have : AlgebraicGeometry.IsFinite (prod.lift
       (Weierstrass.representsComparisons_coordinateChange.{u}.homEquiv _ (𝟙 _)).fst
       (Weierstrass.representsComparisons_coordinateChange.{u}.homEquiv _ (𝟙 _)).snd) := by
     rw [Weierstrass.representsComparisons_coordinateChange_homEquiv_id_fst,
       Weierstrass.representsComparisons_coordinateChange_homEquiv_id_snd]
     exact Weierstrass.isFinite_prodLift_actionMap_productToBase
-  have : IsFinite FU := by
+  have : AlgebraicGeometry.IsFinite FU := by
     rw [hFU]
     infer_instance
   rw [← hpb.isoPullback_inv_snd]
   infer_instance
 
 end AlgebraicGeometry.ModuliEllipticCurves
+end Stacks

@@ -14,6 +14,7 @@ implies the second.
 * `isCatenaryRingSaturated_of_isCatenary`: `Ring.IsCatenary A` implies `IsCatenaryRingSaturated A`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -28,3 +29,4 @@ theorem isCatenaryRingSaturated_of_isCatenary {A : Type u} [CommRing A]
   exact (hn (covToLT s) hsp hsq s.step).trans (hn (covToLT t) htp htq t.step).symm
 
 end
+end Stacks

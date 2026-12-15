@@ -60,9 +60,10 @@ cartesian square of presheaves.
 * [Stacks Project, Tag 06P6](https://stacks.math.columbia.edu/tag/06P6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory MonObj
 
 universe v u
@@ -144,7 +145,7 @@ private theorem presheaf_diagonal_iff_identity (P : MorphismProperty Scheme.{u})
     MorphismProperty.presheaf
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme 𝒞 S hS)) (η[G]).left :=
   ⟨fun h ↦ (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-      (isPullback_section_diagonal G.hom (η[G]).left (identity_comp_hom 𝒞 S hS G)) h,
+      (CategoryTheory.Limits.isPullback_section_diagonal G.hom (η[G]).left (identity_comp_hom 𝒞 S hS G)) h,
     fun he ↦ (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (isPullback_diagonal_identity 𝒞 S hS G).flip he⟩
 
@@ -171,7 +172,7 @@ theorem isQuasiSeparated_iff_identity_isQuasiCompact (G : GroupAlgebraicSpace �
     IsQuasiSeparated 𝒞 S hS G.obj.X.hom ↔
       IsQuasiCompact 𝒞 S hS (η[G.obj.X]).left :=
   ⟨fun h ↦ isQuasiCompact_of_isPullback 𝒞 S hS
-      (isPullback_section_diagonal G.obj.X.hom (η[G.obj.X]).left
+      (CategoryTheory.Limits.isPullback_section_diagonal G.obj.X.hom (η[G.obj.X]).left
         (identity_comp_hom 𝒞 S hS G.obj.X)) h,
     fun he ↦ isQuasiCompact_of_isPullback 𝒞 S hS
       (isPullback_diagonal_identity 𝒞 S hS G.obj.X).flip he⟩
@@ -179,3 +180,4 @@ theorem isQuasiSeparated_iff_identity_isQuasiCompact (G : GroupAlgebraicSpace �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -209,7 +209,7 @@ public def normalForms (F : Finset (Place K →₀ ℤ)) : Finset (GL (Fin n) (A
 /-- The image in `A` of the unit `κ ∈ Kˣ` of `principalAdeles K` is `diag κ`. -/
 public theorem coe_map_diagP_mk0 {κ : K} (hκ : κ ≠ 0) :
     (((Units.map (diagP k K).toMonoidHom (Units.mk0 κ hκ) : (principalAdeles K)ˣ) :
-      principalAdeles K) : AdeleRing K) = diag k K κ := rfl
+      principalAdeles K) : AdeleRing K) = GlobalFunctionField.diag k K κ := rfl
 
 /-- The divisor of `λ diag(κ) / idelOfDiv D` vanishes when `div λ = D - div κ`. -/
 public theorem idelDiv_mul_diagUnit_mul_inv {lam : (AdeleRing K)ˣ} {D : Place K →₀ ℤ} {κ : K}
@@ -223,7 +223,7 @@ public theorem integralUnit_inv_mul_mul_diag_eq {lam δ : (AdeleRing K)ˣ} {κ :
     {u : (integralAdeles K)ˣ}
     (hu : ((u : integralAdeles K) : AdeleRing K) = ((lam * diagUnit k hκ * δ⁻¹ :
       (AdeleRing K)ˣ) : AdeleRing K)) :
-    ((((u⁻¹ : (integralAdeles K)ˣ) : integralAdeles K) : AdeleRing K) * lam) * diag k K κ =
+    ((((u⁻¹ : (integralAdeles K)ˣ) : integralAdeles K) : AdeleRing K) * lam) * GlobalFunctionField.diag k K κ =
       δ := by
   have h1 : ((((u⁻¹ : (integralAdeles K)ˣ) : integralAdeles K)) : AdeleRing K) *
       (((u : integralAdeles K)) : AdeleRing K) = 1 := by
@@ -232,7 +232,7 @@ public theorem integralUnit_inv_mul_mul_diag_eq {lam δ : (AdeleRing K)ˣ} {κ :
   have h2 : ((δ⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) * (δ : AdeleRing K) = 1 := Units.inv_mul _
   linear_combination (δ : AdeleRing K) * h1 -
     ((((u⁻¹ : (integralAdeles K)ˣ) : integralAdeles K) : AdeleRing K) * (lam : AdeleRing K) *
-      diag k K κ * h2)
+      GlobalFunctionField.diag k K κ * h2)
 
 /-- **Normalizing the diagonal**: if `div λ_i = D_i - div κ_i`, a diagonal element of `GL_n(O)`
 on the left and one of `GL_n(K)` on the right turn an upper triangular `t` with diagonal `λ` into
@@ -251,7 +251,7 @@ public theorem exists_isUpperTriangularWith_idelOfDiv {t : GL (Fin n) (AdeleRing
   have hmat : ∀ p q, ((mapO K n (diagonalGL fun i => (u i)⁻¹) * t * mapK K n (diagonalGL κ') :
       GL (Fin n) (AdeleRing K)) : Matrix (Fin n) (Fin n) (AdeleRing K)) p q =
       ((((u p)⁻¹ : (integralAdeles K)ˣ) : integralAdeles K) : AdeleRing K) *
-        (t : Matrix (Fin n) (Fin n) (AdeleRing K)) p q * diag k K (κ q) := by
+        (t : Matrix (Fin n) (Fin n) (AdeleRing K)) p q * GlobalFunctionField.diag k K (κ q) := by
     intro p q
     rw [Units.val_mul, Units.val_mul, coe_map_diagonalGL, coe_map_diagonalGL,
       mul_diagonal, diagonal_mul]

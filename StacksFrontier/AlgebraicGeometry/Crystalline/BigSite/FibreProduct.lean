@@ -80,10 +80,11 @@ equalizers through `nonempty_finite_limits_tfae`.
 * [Stacks Project, Tag 07HN](https://stacks.math.columbia.edu/tag/07HN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 open Stacks.Thickenings
 
 universe u
@@ -223,7 +224,7 @@ subscheme of the ordinary fibre product of the underlying schemes,
 `Crystalline.DividedPowerScheme.underlyingPullbackComparison_isClosedImmersion`, so the comparison
 is a monomorphism and the two projections may be compared there. -/
 theorem pullbackUnderlying_hom_ext {T T' R : DividedPowerScheme.{u}} (f : T ⟶ R) (f' : T' ⟶ R)
-    {Z : Scheme.{u}} {h k : Z ⟶ (pullback f f').scheme}
+    {Z : Scheme.{u}} {h k : Z ⟶ (Limits.pullback f f').scheme}
     (hfst : h ≫ (pullback.fst f f').hom = k ≫ (pullback.fst f f').hom)
     (hsnd : h ≫ (pullback.snd f f').hom = k ≫ (pullback.snd f f').hom) : h = k := by
   have := DividedPowerScheme.underlyingPullbackComparison_isClosedImmersion f f'
@@ -264,8 +265,8 @@ product of the thickened schemes.**  The closed fibre of a fibre product of divi
 is the fibre product of the closed fibres, [Stacks, Tag 07ME], and each closed fibre is the
 corresponding thickened scheme by `Crystalline.SchemeThickening.closedFiberSourceIso`. -/
 def pullbackClosedFiberSourceIso :
-    DividedPowerScheme.closedFiber (pullback f.targetHom g.targetHom) ≅
-      pullback f.sourceHom g.sourceHom :=
+    DividedPowerScheme.closedFiber (Limits.pullback f.targetHom g.targetHom) ≅
+      Limits.pullback f.sourceHom g.sourceHom :=
   haveI := DividedPowerScheme.closedFiberPullbackComparison_isIso f.targetHom g.targetHom
   asIso (DividedPowerScheme.closedFiberPullbackComparison f.targetHom g.targetHom) ≪≫
     asIso (pullback.map _ _ f.sourceHom g.sourceHom
@@ -306,15 +307,15 @@ theorem pullbackClosedFiberSourceIso_hom_snd :
 schemes, identified with the closed fibre of the fibre product of the ambient divided power
 schemes, included into the latter. -/
 def pullbackImmersion :
-    pullback f.sourceHom g.sourceHom ⟶ (pullback f.targetHom g.targetHom).scheme :=
+    Limits.pullback f.sourceHom g.sourceHom ⟶ (Limits.pullback f.targetHom g.targetHom).scheme :=
   (pullbackClosedFiberSourceIso f g).inv ≫
-    DividedPowerScheme.closedFiberι (pullback f.targetHom g.targetHom)
+    DividedPowerScheme.closedFiberι (Limits.pullback f.targetHom g.targetHom)
 
 /-- The immersion of the fibre product is compatible with a pair of maps out of the fibre products
 which commute with the identifications of the thickened schemes with the closed fibres. -/
 private theorem pullbackImmersion_comp_hom {D : SchemeThickening.{u}}
-    (Q : pullback f.targetHom g.targetHom ⟶ D.target)
-    (P : pullback f.sourceHom g.sourceHom ⟶ D.source)
+    (Q : Limits.pullback f.targetHom g.targetHom ⟶ D.target)
+    (P : Limits.pullback f.sourceHom g.sourceHom ⟶ D.source)
     (h : (pullbackClosedFiberSourceIso f g).hom ≫ P =
       DividedPowerScheme.closedFiberMap Q ≫ D.closedFiberSourceIso.hom) :
     pullbackImmersion f g ≫ Q.hom = P ≫ D.immersion := by
@@ -344,7 +345,7 @@ immersion gives surjectivity of the first factor. -/
 theorem pullbackImmersion_isThickening : IsThickening (pullbackImmersion f g) := by
   have : IsClosedImmersion (pullbackImmersion f g) :=
     show IsClosedImmersion ((pullbackClosedFiberSourceIso f g).inv ≫
-      DividedPowerScheme.closedFiberι (pullback f.targetHom g.targetHom)) from inferInstance
+      DividedPowerScheme.closedFiberι (Limits.pullback f.targetHom g.targetHom)) from inferInstance
   refine ⟨inferInstance, ?_⟩
   have := DividedPowerScheme.underlyingPullbackComparison_isClosedImmersion
     f.targetHom g.targetHom
@@ -373,11 +374,11 @@ theorem pullbackImmersion_isThickening : IsThickening (pullbackImmersion f g) :=
 ideal of the immersion of the fibre product.**  The immersion differs from the closed fibre
 inclusion by an isomorphism, which does not change the ideal sheaf. -/
 theorem pullbackImmersion_ideal
-    (V : (pullback f.targetHom g.targetHom).scheme.affineOpens) :
-    (pullback f.targetHom g.targetHom).ideal.obj (op (V : _)) =
+    (V : (Limits.pullback f.targetHom g.targetHom).scheme.affineOpens) :
+    (Limits.pullback f.targetHom g.targetHom).ideal.obj (op (V : _)) =
       (pullbackImmersion f g).ker.ideal V := by
   have hker : (pullbackImmersion f g).ker =
-      (DividedPowerScheme.closedFiberι (pullback f.targetHom g.targetHom)).ker :=
+      (DividedPowerScheme.closedFiberι (Limits.pullback f.targetHom g.targetHom)).ker :=
     Scheme.Hom.ker_comp_of_isIso _ _
   rw [hker, ker_ideal_closedFiberι]
 
@@ -387,8 +388,8 @@ schemes and of the ambient divided power schemes, with the immersion between the
 `X` through the first projection. -/
 def pullbackObject : Thickening S where
   thickening :=
-    { source := pullback f.sourceHom g.sourceHom
-      target := pullback f.targetHom g.targetHom
+    { source := Limits.pullback f.sourceHom g.sourceHom
+      target := Limits.pullback f.targetHom g.targetHom
       immersion := pullbackImmersion f g
       isThickening := pullbackImmersion_isThickening f g
       ideal_eq_ker := pullbackImmersion_ideal f g }
@@ -514,3 +515,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

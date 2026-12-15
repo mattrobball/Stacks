@@ -95,6 +95,7 @@ is raised anywhere.
 * [Stacks Project, Tag 07J0](https://stacks.math.columbia.edu/tag/07J0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -104,7 +105,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -128,7 +129,7 @@ variable (F : SheafOfModules.{u} (structureSheaf S)) (i e : ℕ) {n m : SimplexC
 is a declaration of its own so that the application is elaborated once for the statement and
 once for the proof, each within its own heartbeat budget. -/
 abbrev levelFormsCrossingSquareAuxStatement : Prop :=
-  type_of% (@_root_.Crystalline.tensorFormsLevelComposite_naturality_of_levels
+  type_of% (@tensorFormsLevelComposite_naturality_of_levels
         (Γ(S.S.scheme, ⊤) : Type u) _
         (wholeSpaceLevelEnvelope hp n.len)
         (Γ((wholeSpaceLevelObj hp e n).obj.thickening.target.scheme, ⊤) : Type u)
@@ -147,7 +148,7 @@ abbrev levelFormsCrossingSquareAuxStatement : Prop :=
         (wholeSpaceLevelEnvelope_prime_nilpotent hp n.len)
         (wholeSpaceLevelEnvelope_prime_nilpotent hp m.len)
         (wholeSpaceLevelComparison hp n.len) (wholeSpaceLevelComparison hp m.len)
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+        (uniformLevel (affineSituation S hp) + e)
         (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n.len e).1
         (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n.len e).2
         (isPAdicLevel_wholeSpaceEnvelopeDPRing hp m.len e).1
@@ -168,15 +169,15 @@ abbrev levelFormsCrossingSquareAuxStatement : Prop :=
           _ _ (wholeSpaceEnvelopeRingLevelEquiv hp m.len e)
           (isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv hp m.len e)
           (isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv_symm hp m.len e))
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) _
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) _
+        (uniformLevel (affineSituation S hp) + e) _
+        (uniformLevel (affineSituation S hp) + e) _
         ((wholeSpaceLevelComparison hp m.len).quotientSystem.cutoff +
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))
+          (uniformLevel (affineSituation S hp) + e))
         ((wholeSpaceLevelComparison hp n.len).quotientSystem.cutoff +
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))
+          (uniformLevel (affineSituation S hp) + e))
         ((wholeSpaceLevelComparison hp n.len).quotientSystem.cutoff +
           ((wholeSpaceLevelComparison hp m.len).quotientSystem.cutoff +
-            (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)))
+            (uniformLevel (affineSituation S hp) + e)))
         rfl rfl rfl (Nat.add_left_comm _ _ _)
         (levelSectionsModuleTop hp F e n : Type u) _ _
         (levelSectionsModule hp F n e) (levelSectionsModuleAtLevel hp F n e)
@@ -225,7 +226,7 @@ exterior power inside a tensor product — is by itself most of a heartbeat budg
 application above is the rest of one.  **No heartbeat limit is raised**; the two halves are two
 declarations.  **No tag attribute is placed.** -/
 theorem levelFormsCrossingSquareAux : levelFormsCrossingSquareAuxStatement hp F i e φ :=
-  @_root_.Crystalline.tensorFormsLevelComposite_naturality_of_levels
+  @tensorFormsLevelComposite_naturality_of_levels
       (Γ(S.S.scheme, ⊤) : Type u) _
       (wholeSpaceLevelEnvelope hp n.len)
       (Γ((wholeSpaceLevelObj hp e n).obj.thickening.target.scheme, ⊤) : Type u)
@@ -244,7 +245,7 @@ theorem levelFormsCrossingSquareAux : levelFormsCrossingSquareAuxStatement hp F 
       (wholeSpaceLevelEnvelope_prime_nilpotent hp n.len)
       (wholeSpaceLevelEnvelope_prime_nilpotent hp m.len)
       (wholeSpaceLevelComparison hp n.len) (wholeSpaceLevelComparison hp m.len)
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+      (uniformLevel (affineSituation S hp) + e)
       (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n.len e).1
       (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n.len e).2
       (isPAdicLevel_wholeSpaceEnvelopeDPRing hp m.len e).1
@@ -265,15 +266,15 @@ theorem levelFormsCrossingSquareAux : levelFormsCrossingSquareAuxStatement hp F 
         _ _ (wholeSpaceEnvelopeRingLevelEquiv hp m.len e)
         (isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv hp m.len e)
         (isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv_symm hp m.len e))
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) _
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) _
+      (uniformLevel (affineSituation S hp) + e) _
+      (uniformLevel (affineSituation S hp) + e) _
       ((wholeSpaceLevelComparison hp m.len).quotientSystem.cutoff +
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))
+        (uniformLevel (affineSituation S hp) + e))
       ((wholeSpaceLevelComparison hp n.len).quotientSystem.cutoff +
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))
+        (uniformLevel (affineSituation S hp) + e))
       ((wholeSpaceLevelComparison hp n.len).quotientSystem.cutoff +
         ((wholeSpaceLevelComparison hp m.len).quotientSystem.cutoff +
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)))
+          (uniformLevel (affineSituation S hp) + e)))
       rfl rfl rfl (Nat.add_left_comm _ _ _)
       (levelSectionsModuleTop hp F e n : Type u) _ _
       (levelSectionsModule hp F n e) (levelSectionsModuleAtLevel hp F n e)
@@ -427,7 +428,7 @@ theorem levelFormsUliftEquiv_naturality {q r : SimplexCategory} (ψ : q ⟶ r)
     (x : ULift.{u + 1, u} (levelFormsTensor hp F i e q)) :
     (levelFormsUliftEquiv hp F i e r
         (ULift.up (levelFormsTensorRestriction hp F i e ψ x.down))).down =
-      _root_.Crystalline.cosimplicialModuleTransition (levelFormsCosimplicialModule hp F i e) ψ
+      cosimplicialModuleTransition (levelFormsCosimplicialModule hp F i e) ψ
         (levelFormsUliftEquiv hp F i e q x).down :=
   (levelTensorFormsEquiv_naturality hp F i e ψ x.down).symm
 
@@ -443,9 +444,9 @@ This is `Crystalline.cosimplicialModuleForgetUliftIso` on the degreewise
 sections of a presheaf of `AddCommGrpCat.{u + 1}` carry.  **No tag attribute is placed.** -/
 def levelCosimplicialFormsPresheafIso :
     levelCosimplicialSections (wholeSpaceSystem S hp) (tensorDifferentialFormsPresheaf F i) e ≅
-      (_root_.Crystalline.cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
+      (cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
           (levelFormsCosimplicialModule hp F i e) ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u} :=
-  _root_.Crystalline.cosimplicialModuleForgetUliftIso (levelFormsCosimplicialModule hp F i e)
+  cosimplicialModuleForgetUliftIso (levelFormsCosimplicialModule hp F i e)
     (levelCosimplicialSections (wholeSpaceSystem S hp) (tensorDifferentialFormsPresheaf F i) e)
     (levelFormsUliftEquiv hp F i e) fun ψ x ↦
       (congrArg (fun y ↦ (levelFormsUliftEquiv hp F i e _ y).down)
@@ -467,7 +468,7 @@ tag attribute is placed**: this is the input of
 `...SmallSite.vanishing07LF_of_levelCosimplicialSectionsIso`, not a clause of a tag. -/
 def levelCosimplicialSectionsFormsIso (hF : IsLocallyQuasiCoherent F) :
     levelCosimplicialSections (wholeSpaceSystem S hp) (tensorDifferentialFormsSheaf F i).obj e ≅
-      (_root_.Crystalline.cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
+      (cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
           (levelFormsCosimplicialModule hp F i e) ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u} :=
   (levelCosimplicialSectionsSheafifyIso hp F hF i e).symm ≪≫
     levelCosimplicialFormsPresheafIso hp F i e
@@ -505,3 +506,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

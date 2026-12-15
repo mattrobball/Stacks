@@ -63,15 +63,17 @@ the square underlying `Q₀` is the canonical one there on the nose — and
 * [Stacks Project, Tag 04T2](https://stacks.math.columbia.edu/tag/04T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒜 ℬ 𝒞 𝒟 : AlgebraicStacks.{u, w} B S hS} {g : 𝒞 ⟶ ℬ} {f : 𝒜 ⟶ ℬ}
 
 /-- **Cancelling the inner square of a pasted rectangle of algebraic stacks.** Let `P` be a
@@ -85,27 +87,28 @@ This is the converse of `CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst`, 
 `AlgebraicGeometry.Stack.isTwoFibreProduct_pasteInnerSq` with the canonical 2-fibre product taken
 among algebraic stacks. -/
 noncomputable def isTwoFibreProduct_pasteInnerSqAlgebraicStacks
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
-    {k : 𝒟 ⟶ 𝒞} {Sq : Bicategory.TwoCommSq (k ≫ g) f}
-    (hSq : Bicategory.IsTwoFibreProduct Sq)
-    (p : Bicategory.TwoCommSq.PreHom (Bicategory.pasteOuterSq k Sq) P) :
-    Bicategory.IsTwoFibreProduct (Bicategory.pasteInnerSq P p) := by
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    {k : 𝒟 ⟶ 𝒞} {Sq : CategoryTheory.Bicategory.TwoCommSq (k ≫ g) f}
+    (hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq)
+    (p : CategoryTheory.Bicategory.TwoCommSq.PreHom (CategoryTheory.Bicategory.pasteOuterSq k Sq) P) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct (CategoryTheory.Bicategory.pasteInnerSq P p) := by
   classical
   set Q₀ := twoFibreProductSquareAlgebraicStacks B S hS k P.fst with hQ₀def
-  have hQ₀ : Bicategory.IsTwoFibreProduct Q₀ :=
+  have hQ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₀ :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS k P.fst
-  set q := Bicategory.twoFibreProductPreHom hQ₀ (Bicategory.pasteInnerSq P p) with hqdef
+  set q := CategoryTheory.Bicategory.twoFibreProductPreHom hQ₀ (CategoryTheory.Bicategory.pasteInnerSq P p) with hqdef
   have hequiv :
-      (Bicategory.pasteFstPreHom P Q₀ p q).hom.hom.hom.toFunctor.IsEquivalence :=
+      (CategoryTheory.Bicategory.pasteFstPreHom P Q₀ p q).hom.hom.hom.toFunctor.IsEquivalence :=
     isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hSq
-      (Bicategory.isTwoFibreProduct_pasteFst P hP Q₀ hQ₀)
-      (Bicategory.pasteFstPreHom P Q₀ p q)
-  exact Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst P hP Q₀ hQ₀)
+      (CategoryTheory.Bicategory.pasteFstPreHom P Q₀ p q)
+  exact CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         k.hom P.fst.hom)
       q.underlying hequiv)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

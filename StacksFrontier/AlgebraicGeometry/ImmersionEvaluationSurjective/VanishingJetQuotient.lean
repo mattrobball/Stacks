@@ -206,11 +206,11 @@ theorem finrank_vanishingEvalQuotient_of_isClosed [IsAlgClosed k] [Smooth f]
   let : IsScalarTower k (X.presheaf.stalk x) (vanishingEvalQuotient f L x) :=
     ⟨fun c r m => mul_smul (baseGerm f x c) r m⟩
   have : IsRegularLocalRing (X.presheaf.stalk x) :=
-    isRegularLocalRing_stalk_of_smooth_over_field f x
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field f x
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNoetherianRing (X.presheaf.stalk x) := inferInstance
   have hbij : Function.Bijective (algebraMap k (ResidueField (X.presheaf.stalk x))) :=
-    bijective_algebraMap_residueField_of_isClosed f x hx
+    AlgebraicGeometry.bijective_algebraMap_residueField_of_isClosed f x hx
   have ek : k ≃ₐ[k] ResidueField (X.presheaf.stalk x) :=
     AlgEquiv.ofBijective (Algebra.ofId k _) hbij
   have hres : Module.finrank k (ResidueField (X.presheaf.stalk x)) = 1 := by
@@ -223,7 +223,7 @@ theorem finrank_vanishingEvalQuotient_of_isClosed [IsAlgClosed k] [Smooth f]
     rw [hres, one_mul] at hmul
     have hreg := (IsRegularLocalRing.iff_finrank_cotangentSpace
       (X.presheaf.stalk x)).mp inferInstance
-    rw [← topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f x hx, hdim] at hreg
+    rw [← AlgebraicGeometry.topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f x hx, hdim] at hreg
     rw [← hmul]
     exact_mod_cast hreg
   rw [← hcot]

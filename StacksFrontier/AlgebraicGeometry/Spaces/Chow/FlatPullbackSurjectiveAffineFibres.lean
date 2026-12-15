@@ -46,13 +46,15 @@ As in `StacksFrontier.AlgebraicGeometry.Spaces.Chow.AffineBundleSurjectivity`, s
 * [Stacks Project, Tag 04XZ](https://stacks.math.columbia.edu/tag/04XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section ClosedPushforward
 
@@ -103,7 +105,7 @@ theorem flatPullbackMap_cycleGroupClosedPushforward (sX : X ⟶ D.space) (hX : D
     (isGood_ι_of_isClosedSubspace D sX hX _ hPc) (Z.ι ≫ sY)
     (isGood_ι_of_isClosedSubspace D sY hY Z hZ) sX hX sY hY
     (fromPreimage_comp_structureMorphism D sX sY f hbase Z) rfl rfl hbase r hflat hr
-    (Subfunctor.isPullback_preimage f Z) hproper m (m + (r : ℤ)) rfl β
+    (CategoryTheory.Subfunctor.isPullback_preimage f Z) hproper m (m + (r : ℤ)) rfl β
 
 /-- Flat pullback of cycles commutes with pushforward along the inclusion of a closed subspace,
 for every flat morphism of good algebraic spaces over the base: the closed-immersion case of the
@@ -140,3 +142,4 @@ end AffineSpaceFibres
 end AlgebraicGeometry.Space
 
 end
+end Stacks

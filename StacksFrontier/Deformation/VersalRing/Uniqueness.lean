@@ -93,7 +93,8 @@ unfolds that functor, whereas the equivalence is applied to an argument directly
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u v w u₃ v₃ uC vC
 
@@ -426,7 +427,7 @@ private lemma eqToHom_cancel_mid {A : Type*} [Category A] {X Y Z W V : A}
 product produces an object of the former whose base is only propositionally equal to the base of
 the given object; the counit of the equivalence transports the point along that identification. -/
 noncomputable def presentationPoint (P : PresentationGroupoid p U f hOver)
-    (q : TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f) :
+    (q : CategoryTheory.TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f) :
     P.arrows.obj q.base :=
   let E := P.fibreProductEquivalence
   let j := E.inverse.obj q
@@ -437,13 +438,13 @@ noncomputable def presentationPoint (P : PresentationGroupoid p U f hOver)
 transporting the point of the source along the base map of a morphism gives the point of the
 target. -/
 lemma presentationPoint_naturality (P : PresentationGroupoid p U f hOver)
-    {q r : TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f}
+    {q r : CategoryTheory.TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f}
     (a : q ⟶ r) :
     P.arrows.map a.hbase (presentationPoint P q) = presentationPoint P r := by
   let E := P.fibreProductEquivalence
   let j := E.inverse.map a
   have hj := j.map_val
-  have hn := congrArg TwoFibreProductOver.Hom.hbase (E.counitIso.hom.naturality a)
+  have hn := congrArg CategoryTheory.TwoFibreProductOver.Hom.hbase (E.counitIso.hom.naturality a)
   have ho := Functor.congr_hom P.fibreProductOverBase j
   dsimp only [Functor.comp_map, Functor.Elements.π_map] at ho
   change (E.functor.map j).hbase = _ at ho
@@ -485,7 +486,7 @@ private lemma projection_map_eq {A : C ⥤ Type (max vF2 uU)}
 /-- The source of the point attached to an object of the two-fibre product is the second of the
 two elements of `U` that object consists of. -/
 lemma presentationPoint_source (P : PresentationGroupoid p U f hOver)
-    (q : TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f) :
+    (q : CategoryTheory.TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f) :
     (P.source.app q.base (presentationPoint P q)).down = U.map (eqToHom q.hy) q.y.val := by
   let E := P.fibreProductEquivalence
   let j := E.inverse.obj q
@@ -510,7 +511,7 @@ lemma presentationPoint_source (P : PresentationGroupoid p U f hOver)
 /-- The target of the point attached to an object of the two-fibre product is the first of the
 two elements of `U` that object consists of. -/
 lemma presentationPoint_target (P : PresentationGroupoid p U f hOver)
-    (q : TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f) :
+    (q : CategoryTheory.TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p f f) :
     (P.target.app q.base (presentationPoint P q)).down = U.map (eqToHom q.hx) q.x.val := by
   let E := P.fibreProductEquivalence
   let j := E.inverse.obj q
@@ -592,7 +593,7 @@ private noncomputable def twoFibreProductObjOfIsos {p : F ⥤ ArtinianLocalAlgCa
     (τb : BasedFunctor.comp (restrictedRepresentableMap b.base)
       (associatedMorphism hp ξ pushforwards).toBasedFunctor ≅
         (associatedMorphism hp η pushforwards).toBasedFunctor) (n : ℕ) :
-    TwoFibreProductOver (Functor.Elements.π (restrictedCoyoneda ξ.base))
+    CategoryTheory.TwoFibreProductOver (Functor.Elements.π (restrictedCoyoneda ξ.base))
       (Functor.Elements.π (restrictedCoyoneda ξ.base)) p
       (associatedMorphism hp ξ pushforwards).toBasedFunctor.toFunctor
       (associatedMorphism hp ξ pushforwards).toBasedFunctor.toFunctor := by
@@ -642,7 +643,7 @@ private theorem exists_adicSection_presentationGroupoid
   let Y := (associatedMorphism hp η pushforwards).toBasedFunctor.toFunctor
   let Q := twoFibreProductObjOfIsos hp pushforwards τa τb
   let : Category.{max v v₃ w}
-      (TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p X.toFunctor
+      (CategoryTheory.TwoFibreProductOver (Functor.Elements.π U) (Functor.Elements.π U) p X.toFunctor
         X.toFunctor) :=
     CategoryTheory.TwoFibreProductOver.instCategory (p𝒳 := Functor.Elements.π U)
       (p𝒴 := Functor.Elements.π U) (p𝒮 := p) (F := X.toFunctor) (G := X.toFunctor)
@@ -747,3 +748,4 @@ theorem formallyHomotopic_of_isVersal
 end
 
 end Deformation
+end Stacks

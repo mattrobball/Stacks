@@ -173,19 +173,21 @@ chart, and the conclusion names no chart.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Injectivity of the base change comparison of a submodule -/
 
 section Submodule
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **The base change comparison of a module with an injective map into a module cartesian over
@@ -251,7 +253,7 @@ theorem surjective_sectionsBaseChange_of_surjective_app
 
 end Submodule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The injectivity half of Descent 03DX(2) for a sheaf of ideals of `𝒪_X`, unconditionally.**
 For every morphism of affine étale charts the base change comparison of a sheaf submodule of the
@@ -270,8 +272,8 @@ comparison; see
 theorem injective_sectionsBaseChange_submodule_unit (X : AlgebraicSpaces B S hS)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     {U V : SmallEtale B S hS X.obj} (f : V ⟶ U)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     Function.Injective (sectionsBaseChange I.toSheafOfModules f) :=
   injective_sectionsBaseChange_of_injective_app I.ι f
     (flat_chartRestrict_of_isAffine f hU hV)
@@ -291,8 +293,8 @@ larger one. -/
 theorem isCartesianOnAffineCharts_submodule_unit_of_surjective (X : AlgebraicSpaces B S hS)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hsurj : ∀ U V : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
-        IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
           ∀ f : V ⟶ U, Function.Surjective (sectionsBaseChange I.toSheafOfModules f)) :
     IsCartesianOnAffineCharts I.toSheafOfModules := fun U V hU hV f =>
   ⟨injective_sectionsBaseChange_submodule_unit B S hS X I f hU hV, hsurj U V hU hV f⟩
@@ -337,7 +339,7 @@ theorem isCartesianOnAffineCharts_submodule_unit_of_surjective_app
     {G : Modules.{u, u} B S hS X.obj X.property} (φ : G ⟶ I.toSheafOfModules)
     (hG : IsCartesianOnAffineCharts G)
     (hφ : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Function.Surjective (φ.val.app (op W))) :
     IsCartesianOnAffineCharts I.toSheafOfModules :=
   isCartesianOnAffineCharts_submodule_unit_of_surjective B S hS X I
@@ -354,7 +356,7 @@ implication is the unconditional
 the unconditional `AlgebraicGeometry.Space.definingIdealSheaf_isCartesianOnAffineCharts`. -/
 theorem isQuasicoherentOnSite_definingIdealSheaf (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) :
-    (definingIdealSheaf B S hS X Z).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (definingIdealSheaf B S hS X Z).toSheafOfModules) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z)
 
@@ -409,10 +411,10 @@ tag itself is carried there by
 noncomputable def closedSubspaceIdealOrderIso_of_surjective_sectionsBaseChange
     (X : AlgebraicSpaces B S hS)
     (hsurj : ∀ I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule,
-      I.toSheafOfModules.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) →
         ∀ U V : SmallEtale B S hS X.obj,
-          IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
-            IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+          AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+            AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
               ∀ f : V ⟶ U, Function.Surjective (sectionsBaseChange I.toSheafOfModules f)) :
     {e : ClosedSubspaces B S hS X.obj ≃o (QuasicoherentIdeals B S hS X)ᵒᵈ //
       ∀ (Z : ClosedSubspaces B S hS X.obj) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
@@ -455,7 +457,7 @@ presented as the tag.  It is not an obstruction: `h03DX` is proved, in exactly t
 documentation for why it is not discharged in this file. -/
 noncomputable def closedSubspaceIdealOrderIso_of_h03DX (X : AlgebraicSpaces B S hS)
     (h03DX : ∀ G : Modules.{u, u} B S hS X.obj X.property,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G) :
+      (SheafOfModules.IsQuasicoherentOnSite G) → IsCartesianOnAffineCharts G) :
     {e : ClosedSubspaces B S hS X.obj ≃o (QuasicoherentIdeals B S hS X)ᵒᵈ //
       ∀ (Z : ClosedSubspaces B S hS X.obj) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
         (OrderDual.ofDual (e Z)).val.obj U =
@@ -469,3 +471,4 @@ noncomputable def closedSubspaceIdealOrderIso_of_h03DX (X : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

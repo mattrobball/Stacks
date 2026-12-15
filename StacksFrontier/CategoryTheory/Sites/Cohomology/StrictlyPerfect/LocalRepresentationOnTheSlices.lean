@@ -75,13 +75,15 @@ boundedness argument of
 * [Stacks Project, Tag 0FPV](https://stacks.math.columbia.edu/tag/0FPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
@@ -194,7 +196,7 @@ theorem exists_coveringSieve_restrictComplexMap (V : X.C)
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O) W).mapHomologicalComplex
     (ComplexShape.up ℤ) with hGW
   refine ⟨χ.inv.app E ≫ T.map γ ≫ χ.hom.app F, ?_⟩
-  refine Functor.mapDerivedCategory_map_eq_of_Q_eq
+  refine CategoryTheory.Functor.mapDerivedCategory_map_eq_of_Q_eq
     (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) W) α b s hs hα _ ?_
   have h1 : (χ.inv.app E ≫ T.map γ ≫ χ.hom.app F) ≫ GW.map s =
       χ.inv.app E ≫ T.map (γ ≫ ((SheafOfModules.overFunctor.{w}
@@ -298,14 +300,14 @@ theorem mapDerivedCategory_map_eq_restrictComplexMapAlong {V W : X.C} (g : W ⟶
   set ψ := Stacks.SheafOfModules.overFunctorMapComplexIso.{w}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g with hψ
   have h1 : DerivedCategory.Q.map (β ≫ GV.map s) = DerivedCategory.Q.map (GV.map b) :=
-    Functor.Q_map_eq_of_mapDerivedCategory_map_eq
+    CategoryTheory.Functor.Q_map_eq_of_mapDerivedCategory_map_eq
       (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V)
       α b s hs hα β hβ
   have h2 : DerivedCategory.Q.map (H.map (β ≫ GV.map s)) =
       DerivedCategory.Q.map (H.map (GV.map b)) :=
-    Functor.Q_map_mapHomologicalComplex_eq_of_Q_map_eq
+    CategoryTheory.Functor.Q_map_mapHomologicalComplex_eq_of_Q_map_eq
       (SheafOfModules.overMap.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g) h1
-  refine Functor.mapDerivedCategory_map_eq_of_Q_eq
+  refine CategoryTheory.Functor.mapDerivedCategory_map_eq_of_Q_eq
     (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) W) α b s hs hα _ ?_
   have hmid : H.map (β ≫ GV.map s) = H.map β ≫ (GV ⋙ H).map s := H.map_comp _ _
   have hstep : restrictComplexMapAlong X g β ≫ GW.map s =
@@ -322,3 +324,4 @@ theorem mapDerivedCategory_map_eq_restrictComplexMapAlong {V W : X.C} (g : W ⟶
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

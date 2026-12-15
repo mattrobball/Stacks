@@ -150,11 +150,11 @@ def reindexGlobalModuleCohomologyIso (M : SheafOfModules.{max u v r w} R) (n : �
   have : PreservesFiniteLimits res := hres.1
   have : PreservesFiniteColimits res := hres.2
   have : res.PreservesHomology := Functor.preservesHomologyOfExact res
-  exact (Functor.rightDerivedIsoOfNatIso
+  exact (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (reindexGlobalSectionsIso.{u, v, r, max u v r w} J' e R) n).app M ≪≫
     Stacks.RightDerivedComp.objIso Φ (injectiveResolution M)
-      (Functor.isZero_rightDerived_of_exact Φ M) (Γ' ⋙ res) n ≪≫
-    (Functor.rightDerivedCompIso Γ' res n).app (Φ.obj M)
+      (CategoryTheory.Functor.isZero_rightDerived_of_exact Φ M) (Γ' ⋙ res) n ≪≫
+    (CategoryTheory.Functor.rightDerivedCompIso Γ' res n).app (Φ.obj M)
 
 /-- **Transport along an equivalence of sites commutes with raising the universe of the
 sections**: both send `M` to the sheaf `X' ↦ ULift (M(e X'))`. -/

@@ -64,15 +64,15 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)}
+  {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}] in
 /-- **Moving a section of the structure sheaf inside the scalar attached by `φ`.** The scalar
 attached to `e` times a section `t` of the structure sheaf is the scalar attached to `t • e`;
 this uses the commutativity of the structure sheaf, since `φ` is linear and so produces the
 product in the other order. -/
-theorem unitScalar_mul (φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp))
-    (W : Cᵒᵖ) (e : F.val.obj W) (t : (toRingCat J Osharp).obj.obj W) :
+theorem unitScalar_mul (φ : F ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp))
+    (W : Cᵒᵖ) (e : F.val.obj W) (t : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj W) :
     unitScalar φ W e * t = unitScalar φ W (t • e) := by
   have h1 : φ.val.app W (t • e) = t • φ.val.app W e := map_smul _ _ _
   have h2 : unitScalar φ W (t • e) = t * unitScalar φ W e := h1
@@ -82,8 +82,8 @@ theorem unitScalar_mul (φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp))
 /-- **A scalar attached by `φ` kills every section of the quotient coming from a section of the
 structure sheaf.** Such a product is the image under the quotient map of a section in the image
 of `φ`, and the quotient map kills the image of `φ`. -/
-theorem smul_koszulQuotientπ_eq_zero (φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp))
-    (W : Cᵒᵖ) (e : F.val.obj W) (t : (toRingCat J Osharp).obj.obj W) :
+theorem smul_koszulQuotientπ_eq_zero (φ : F ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp))
+    (W : Cᵒᵖ) (e : F.val.obj W) (t : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj W) :
     unitScalar φ W e • (koszulQuotientπ φ).val.app W t = 0 := by
   have hlin : unitScalar φ W e • (koszulQuotientπ φ).val.app W t
       = (koszulQuotientπ φ).val.app W (unitScalar φ W e * t) := (map_smul _ _ _).symm
@@ -97,14 +97,14 @@ theorem smul_koszulQuotientπ_eq_zero (φ : F ⟶ SheafOfModules.unit (toRingCat
 quotient is, after restriction along the arrows of a covering sieve, the image of a section of
 the structure sheaf, where the product with a scalar attached by `φ` vanishes; the quotient is a
 sheaf, so the product vanishes outright. -/
-theorem smul_koszulQuotient_eq_zero (φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp))
+theorem smul_koszulQuotient_eq_zero (φ : F ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp))
     (U : Cᵒᵖ) (e : F.val.obj U) (s : (koszulQuotient φ).val.obj U) :
     unitScalar φ U e • s = 0 := by
   obtain ⟨S, hS, hlift⟩ := EpiMono.exists_covering_of_epi (koszulQuotientπ φ) s
   refine eq_zero_of_locally_eq_zero _ hS fun {V} g hg => ?_
   obtain ⟨t, ht⟩ := hlift g hg
   have hs : (koszulQuotient φ).val.map g.op s = (koszulQuotientπ φ).val.app (op V) t := ht.symm
-  have hnat : (toRingCat J Osharp).obj.map g.op (unitScalar φ U e)
+  have hnat : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.map g.op (unitScalar φ U e)
       = unitScalar φ (op V) (F.val.map g.op e) :=
     (PresheafOfModules.naturality_apply φ.val g.op e).symm
   rw [PresheafOfModules.map_smul, hs, hnat]
@@ -114,8 +114,8 @@ theorem smul_koszulQuotient_eq_zero (φ : F ⟶ SheafOfModules.unit (toRingCat J
 `O♯/I`.** This is the form in which the coefficients of the Koszul differential on the exterior
 basis appear: each is a sign times a scalar attached by `φ` to a tautological generator. -/
 theorem mul_unitScalar_smul_koszulQuotient_eq_zero
-    (φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp)) (U : Cᵒᵖ)
-    (c : (toRingCat J Osharp).obj.obj U) (e : F.val.obj U)
+    (φ : F ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)) (U : Cᵒᵖ)
+    (c : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) (e : F.val.obj U)
     (s : (koszulQuotient φ).val.obj U) : (c * unitScalar φ U e) • s = 0 := by
   rw [mul_smul, smul_koszulQuotient_eq_zero, smul_zero]
 

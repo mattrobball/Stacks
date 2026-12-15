@@ -50,14 +50,14 @@ standard open `D₊(σ f · ψ f)` of `L`. -/
 theorem puncturedConeAlgebra_sections_basicOpen (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     (puncturedConeAlgebra (truncationConeData 𝒜)).right.obj.obj
         (op (Proj.basicOpen 𝒜 f)) =
-      Γ(AlgebraicGeometry.Proj (grading 𝒜),
-        Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f)) := by
-  have hopen : (openUInL 𝒜).ι ''ᵁ (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ Proj.basicOpen 𝒜 f) =
-      Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f) := by
+      Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜),
+        Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)) := by
+  have hopen : (openUInL 𝒜).ι ''ᵁ (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ Proj.basicOpen 𝒜 f) =
+      Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) := by
     rw [Scheme.Hom.comp_preimage, pi_preimage_basicOpen 𝒜 f d hf hd,
       Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
       openUInL_inf_basicOpen 𝒜 f d hf hd, sigmaMulPsi]
-  exact congrArg (fun U => Γ(AlgebraicGeometry.Proj (grading 𝒜), U)) hopen
+  exact congrArg (fun U => Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜), U)) hopen
 
 /-- The sections of the direct image of the structure sheaf of the punctured cone over a standard
 open `D₊(f)` of `P = Proj A` are the localization of `A` at `f`:
@@ -69,7 +69,7 @@ def puncturedConeAlgebraSectionsEquivAway (hf : f ∈ 𝒜 d) (hd : 0 < d) :
         (op (Proj.basicOpen 𝒜 f)) ≃+*
       Localization.Away f :=
   ((eqToIso (puncturedConeAlgebra_sections_basicOpen 𝒜 d hf hd)).commRingCatIsoToRingEquiv.trans
-      (Proj.basicOpenIsoAway (grading 𝒜) (sigmaMulPsi 𝒜 f)
+      (Proj.basicOpenIsoAway (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)
         (sigmaMulPsi_mem_grading 𝒜 d hf) hd).commRingCatIsoToRingEquiv.symm).trans
     (puncturedRingEquiv 𝒜 d hf)
 
@@ -85,7 +85,7 @@ def puncturedConeAlgebraSectionsRingEquiv (hf : f ∈ 𝒜 d) (hd : 0 < d) :
       (⨁ m : ℤ, ↥(puncturedGrading 𝒜 d hf m)) :=
   letI := gradedRingPuncturedGrading 𝒜 d hf
   ((eqToIso (puncturedConeAlgebra_sections_basicOpen 𝒜 d hf hd)).commRingCatIsoToRingEquiv.trans
-      (Proj.basicOpenIsoAway (grading 𝒜) (sigmaMulPsi 𝒜 f)
+      (Proj.basicOpenIsoAway (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)
         (sigmaMulPsi_mem_grading 𝒜 d hf) hd).commRingCatIsoToRingEquiv.symm).trans
     (DirectSum.decomposeRingEquiv (puncturedGrading 𝒜 d hf))
 

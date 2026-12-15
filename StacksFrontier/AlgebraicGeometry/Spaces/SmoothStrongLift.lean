@@ -47,15 +47,17 @@ conclusion and is what the proof naturally delivers.
 * [Stacks Project, Tag 07K4](https://stacks.math.columbia.edu/tag/07K4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -82,7 +84,7 @@ theorem exists_siteObject_of_opens (W : BigFppfOver B S hS)
       _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map m) ∧
       Set.range ((BigFppfOver.toScheme B S hS).map m).base = (A : Set _) ∧
-      (IsAffineOpen A → IsAffine ((BigFppfOver.toScheme B S hS).obj A')) := by
+      (AlgebraicGeometry.IsAffineOpen A → AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A')) := by
   have hcontains : B.Contains A.toScheme :=
     Scheme.size_lt_of_isOpenImmersion A.ι W.left.property
   let cs : B.obj hcontains ⟶ W.left := B.inclusion.preimage
@@ -103,7 +105,7 @@ private theorem exists_affine_siteObject_of_mem (W : BigFppfOver B S hS)
     ∃ (A : ((BigFppfOver.toScheme B S hS).obj W).Opens) (A' : BigFppfOver B S hS) (m : A' ⟶ W),
       x ∈ A ∧ _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map m) ∧
       Set.range ((BigFppfOver.toScheme B S hS).map m).base = (A : Set _) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A') := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A') := by
   obtain ⟨_, ⟨A, hAaff, rfl⟩, hxA, -⟩ :=
     ((BigFppfOver.toScheme B S hS).obj W).isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ x) isOpen_univ
@@ -194,7 +196,7 @@ theorem exists_isEtaleCovering_lift_of_isSmooth_of_isThickeningHom
     (hcomm : a ≫ f = i ≫ b) :
     ∃ (Z : points B S hS T'.obj → BigFppfOver B S hS)
       (q : ∀ p, yoneda.obj (Z p) ⟶ T'.obj),
-      (∀ p, IsAffine ((BigFppfOver.toScheme B S hS).obj (Z p))) ∧
+      (∀ p, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z p))) ∧
       IsEtaleCovering B S hS (fun p ↦ yoneda.obj (Z p)) q ∧
       ∀ p, ∃ ψ : yoneda.obj (Z p) ⟶ X.obj,
         ψ ≫ f.hom = q p ≫ b.hom ∧
@@ -218,7 +220,7 @@ theorem exists_isEtaleCovering_lift_of_isSmooth_of_isThickeningHom
   have hc₀et : IsEtale B S hS c₀ := (isEtale_iff_presheaf_of_yoneda B S hS c₀).2 hc₀e
   have key : ∀ p : points B S hS T'.obj,
       ∃ (Zp : BigFppfOver B S hS) (q : yoneda.obj Zp ⟶ T'.obj),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Zp) ∧ IsEtale B S hS q ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Zp) ∧ IsEtale B S hS q ∧
         p ∈ Set.range (pointsMap B S hS (yoneda.obj Zp) q) ∧
         ∃ ψ : yoneda.obj Zp ⟶ X.obj, ψ ≫ f.hom = q ≫ b.hom ∧
           pullback.snd i.hom q ≫ ψ = pullback.fst i.hom q ≫ a.hom := by
@@ -295,12 +297,12 @@ theorem exists_isEtaleCovering_lift_of_isSmooth_of_isThickeningHom
         rw [← hnN₀range]
         exact Set.mem_range_self x
       simpa using hx
-    set nUS := IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map uM)
+    set nUS := AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map uM)
       ((BigFppfOver.toScheme B S hS).map nN₀ ≫ (BigFppfOver.toScheme B S hS).map d) hran
       with hnUS
     have hnUSfac : nUS ≫ (BigFppfOver.toScheme B S hS).map uM =
         (BigFppfOver.toScheme B S hS).map nN₀ ≫ (BigFppfOver.toScheme B S hS).map d :=
-      IsOpenImmersion.lift_fac _ _ _
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     obtain ⟨nU, hnUmap⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS
       (X := N) (Y := U) nUS (by
         rw [← toScheme_map_comp_hom B S hS uM, ← Category.assoc, hnUSfac, Category.assoc,
@@ -350,7 +352,7 @@ theorem exists_isEtaleCovering_lift_of_isSmooth_of_isThickeningHom
     -- The smooth morphism of affine schemes `U ⟶ P` and the lifting problem over it.
     set cU : yoneda.obj U ⟶ Zsp.obj := yoneda.map (uM ≫ mU) ≫ c₀ with hcU
     have hcUpre : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf cU := by
       refine (isEtale_iff_presheaf_of_yoneda B S hS cU).1
         (isEtale_yoneda_map_comp B S hS (uM ≫ mU) ?_ c₀ hc₀et)
@@ -472,3 +474,4 @@ theorem exists_isEtaleCovering_lift_of_isSmooth_of_isThickeningHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

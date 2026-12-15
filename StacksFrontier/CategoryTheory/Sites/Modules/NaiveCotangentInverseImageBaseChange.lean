@@ -47,7 +47,7 @@ namespace Stacks.Sheaves.RingedToposModules
 
 section DirectImageRestrictScalarsTranspose
 
-open CategoryTheory Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe w w' v u v' u'
 
@@ -63,8 +63,8 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 /-- The underlying sheaf of sets of the restriction of scalars along `c` of the direct image of
 `M`, written as the direct image of the underlying sheaf of sets of `M`. -/
 lemma moduleSheaf_restrictScalars_directImageModules :
-    Sheaf.moduleSheaf O' ((SheafOfModules.restrictScalars c).obj ((directImageModules f O).obj M)) =
-      f.pushforward.obj (Sheaf.moduleSheaf (inverseImageRingSheaf f O) M) := rfl
+    CategoryTheory.Sheaf.moduleSheaf O' ((SheafOfModules.restrictScalars c).obj ((directImageModules f O).obj M)) =
+      f.pushforward.obj (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) M) := rfl
 
 /-- **The comparison of the direct image with restriction of scalars, transposed.** For a
 morphism of sheaves of sets `g` into the underlying sheaf of sets of the restriction of scalars
@@ -72,9 +72,9 @@ of a direct image, the transpose across `f⁻¹ ⊣ f_*` of `g` followed by the 
 transpose of `g` itself, read through the identity of underlying sheaves of sets. -/
 lemma homEquiv_symm_comp_moduleSheafFunctor_map_directImageModulesRestrictScalarsIso
     {X : Sheaf K (Type w')}
-    (g : X ⟶ Sheaf.moduleSheaf O' ((SheafOfModules.restrictScalars c).obj
+    (g : X ⟶ CategoryTheory.Sheaf.moduleSheaf O' ((SheafOfModules.restrictScalars c).obj
       ((directImageModules f O).obj M))) :
-    (f.adj.homEquiv _ _).symm (g ≫ (Sheaf.moduleSheafFunctor O').map
+    (f.adj.homEquiv _ _).symm (g ≫ (CategoryTheory.Sheaf.moduleSheafFunctor O').map
         (directImageModulesRestrictScalarsIso f c M).hom) =
       (f.adj.homEquiv _ _).symm
           (g ≫ eqToHom (moduleSheaf_restrictScalars_directImageModules f c M)) ≫
@@ -92,28 +92,28 @@ lemma homEquiv_symm_comp_moduleSheafFunctor_map_directImageModulesRestrictScalar
 as local sections, have equal images in the direct image of the underlying sheaf of sets. -/
 lemma sectionsFunctor_map_eqToHom_moduleSheaf_restrictScalars_directImageModules_congr
     {O₁ O₂ : Sheaf K RingCat.{w'}} (c₁ : O₁ ⟶ O) (c₂ : O₂ ⟶ O) (V : Dᵒᵖ)
-    (y₁ : (Sheaf.sectionsFunctor K V).obj (Sheaf.moduleSheaf O₁
+    (y₁ : (CategoryTheory.Sheaf.sectionsFunctor K V).obj (CategoryTheory.Sheaf.moduleSheaf O₁
       ((SheafOfModules.restrictScalars c₁).obj ((directImageModules f O).obj M))))
-    (y₂ : (Sheaf.sectionsFunctor K V).obj (Sheaf.moduleSheaf O₂
+    (y₂ : (CategoryTheory.Sheaf.sectionsFunctor K V).obj (CategoryTheory.Sheaf.moduleSheaf O₂
       ((SheafOfModules.restrictScalars c₂).obj ((directImageModules f O).obj M))))
     (h : @Eq ↥(((SheafOfModules.restrictScalars c₁).obj ((directImageModules f O).obj M)).val.obj V)
       y₁ y₂) :
-    (Sheaf.sectionsFunctor K V).map
+    (CategoryTheory.Sheaf.sectionsFunctor K V).map
         (eqToHom (moduleSheaf_restrictScalars_directImageModules f c₁ M)) y₁ =
-      (Sheaf.sectionsFunctor K V).map
+      (CategoryTheory.Sheaf.sectionsFunctor K V).map
         (eqToHom (moduleSheaf_restrictScalars_directImageModules f c₂ M)) y₂ :=
   h
 
 /-- The comparison of the direct image with restriction of scalars is the identity on local
 sections of the underlying sheaves of sets. -/
 lemma sectionsFunctor_map_eqToHom_moduleSheaf_directImageModules_restrictScalars (V : Dᵒᵖ)
-    (y : (Sheaf.sectionsFunctor K V).obj (Sheaf.moduleSheaf O'
+    (y : (CategoryTheory.Sheaf.sectionsFunctor K V).obj (CategoryTheory.Sheaf.moduleSheaf O'
       ((SheafOfModules.restrictScalars c).obj ((directImageModules f O).obj M)))) :
-    (Sheaf.sectionsFunctor K V).map
+    (CategoryTheory.Sheaf.sectionsFunctor K V).map
       (eqToHom (moduleSheaf_directImageModules_restrictScalars f c M)) y = y := by
   have h1 := moduleSheaf_restrictScalars c ((directImageModules f O).obj M)
-  have h12 : Sheaf.moduleSheaf O ((directImageModules f O).obj M) =
-      Sheaf.moduleSheaf O ((SheafOfModules.restrictScalars (ringUnit f O)).obj
+  have h12 : CategoryTheory.Sheaf.moduleSheaf O ((directImageModules f O).obj M) =
+      CategoryTheory.Sheaf.moduleSheaf O ((SheafOfModules.restrictScalars (ringUnit f O)).obj
         ((pushforwardModuleFunctor f (inverseImageRingSheaf f O)).obj M)) := rfl
   have h2 := moduleSheaf_restrictScalars (ringUnit f O)
     ((pushforwardModuleFunctor f (inverseImageRingSheaf f O)).obj M)
@@ -122,20 +122,20 @@ lemma sectionsFunctor_map_eqToHom_moduleSheaf_directImageModules_restrictScalars
         ((SheafOfModules.restrictScalars (inverseImageRingMap f c)).obj M))
   have h4 := moduleSheaf_pullbackModuleObj_restrictScalars K f.pushforward
     (inverseImageRingMap f c) M
-  have h5 : Sheaf.moduleSheaf (pushforwardRingSheaf f (inverseImageRingSheaf f O))
+  have h5 : CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f (inverseImageRingSheaf f O))
         ((pushforwardModuleFunctor f (inverseImageRingSheaf f O)).obj M) =
-      Sheaf.moduleSheaf (pullbackRingSheaf K f.pushforward (inverseImageRingSheaf f O))
+      CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf K f.pushforward (inverseImageRingSheaf f O))
         (pullbackModuleObj K f.pushforward (inverseImageRingSheaf f O) M) := rfl
-  have h6 : Sheaf.moduleSheaf (pullbackRingSheaf K f.pushforward (inverseImageRingSheaf f O'))
+  have h6 : CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf K f.pushforward (inverseImageRingSheaf f O'))
         (pullbackModuleObj K f.pushforward (inverseImageRingSheaf f O')
           ((SheafOfModules.restrictScalars (inverseImageRingMap f c)).obj M)) =
-      Sheaf.moduleSheaf (pushforwardRingSheaf f (inverseImageRingSheaf f O'))
+      CategoryTheory.Sheaf.moduleSheaf (pushforwardRingSheaf f (inverseImageRingSheaf f O'))
         ((pushforwardModuleFunctor f (inverseImageRingSheaf f O')).obj
           ((SheafOfModules.restrictScalars (inverseImageRingMap f c)).obj M)) := rfl
-  have h7 : Sheaf.moduleSheaf O' ((SheafOfModules.restrictScalars (ringUnit f O')).obj
+  have h7 : CategoryTheory.Sheaf.moduleSheaf O' ((SheafOfModules.restrictScalars (ringUnit f O')).obj
         ((pushforwardModuleFunctor f (inverseImageRingSheaf f O')).obj
           ((SheafOfModules.restrictScalars (inverseImageRingMap f c)).obj M))) =
-      Sheaf.moduleSheaf O' ((directImageModules f O').obj
+      CategoryTheory.Sheaf.moduleSheaf O' ((directImageModules f O').obj
         ((SheafOfModules.restrictScalars (inverseImageRingMap f c)).obj M)) := rfl
   have hsplit : eqToHom (moduleSheaf_directImageModules_restrictScalars f c M) =
       eqToHom h1 ≫ eqToHom h12 ≫ eqToHom h2 ≫ eqToHom h5 ≫ eqToHom h4.symm ≫ eqToHom h6 ≫
@@ -148,8 +148,8 @@ lemma sectionsFunctor_map_eqToHom_moduleSheaf_directImageModules_restrictScalars
 /-- The underlying sheaf of sets of a direct image is the direct image of the underlying sheaf of
 sets. -/
 lemma moduleSheaf_directImageModules (F : SheafOfModules.{w} (inverseImageRingSheaf f O)) :
-    Sheaf.moduleSheaf O ((directImageModules f O).obj F) =
-      f.pushforward.obj (Sheaf.moduleSheaf (inverseImageRingSheaf f O) F) := rfl
+    CategoryTheory.Sheaf.moduleSheaf O ((directImageModules f O).obj F) =
+      f.pushforward.obj (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) F) := rfl
 
 /-- The transpose across Stacks 03D3 of a morphism out of an inverse image is, on underlying
 sheaves of sets, the transpose of its underlying morphism of sheaves of sets, read through the
@@ -157,9 +157,9 @@ identification of the underlying sheaf of sets of a direct image. -/
 lemma moduleSheafFunctor_map_toposModulesHomEquiv_comp_eqToHom
     {G : SheafOfModules.{w'} O} {F : SheafOfModules.{w} (inverseImageRingSheaf f O)}
     (x : (inverseImageModules f O).obj G ⟶ F) :
-    (Sheaf.moduleSheafFunctor O).map (toposModulesHomEquiv f O G F x) ≫
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map (toposModulesHomEquiv f O G F x) ≫
         eqToHom (moduleSheaf_directImageModules f F) =
-      f.adj.homEquiv _ _ ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map x) :=
+      f.adj.homEquiv _ _ ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map x) :=
   rfl
 
 omit [K.HasSheafCompose (forget RingCat)] in
@@ -168,8 +168,8 @@ underlying sheaves of sets, read through the two identifications of underlying s
 sets. -/
 lemma moduleSheafFunctor_map_restrictScalars_map_eq_eqToHom
     {R R' : Sheaf K RingCat.{w'}} (a : R ⟶ R') {N N' : SheafOfModules.{w'} R'} (y : N ⟶ N') :
-    (Sheaf.moduleSheafFunctor R).map ((SheafOfModules.restrictScalars a).map y) =
-      eqToHom (moduleSheaf_restrictScalars a N) ≫ (Sheaf.moduleSheafFunctor R').map y ≫
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map ((SheafOfModules.restrictScalars a).map y) =
+      eqToHom (moduleSheaf_restrictScalars a N) ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R').map y ≫
         eqToHom (moduleSheaf_restrictScalars a N').symm :=
   rfl
 
@@ -183,7 +183,7 @@ section ConormalClassChar
 
 universe w w' v u v' u'
 
-open CategoryTheory Stacks.Sites.Conormal
+open _root_.CategoryTheory Stacks.Sites.Conormal
 
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
@@ -247,11 +247,11 @@ lemma moduleSheafFunctor_map_commModulesAdjunction_homEquiv_comp_eqToHom
     (F : SheafOfModules.{max u v w}
       (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj B)))
     (x : (inverseImageCommModules.{w, w', v, u, v', u'} f B).obj G ⟶ F) :
-    (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} B)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} B)).map
         ((commModulesAdjunction.{w, w', v, u, v', u'} f B).homEquiv G F x) ≫
         eqToHom (moduleSheaf_directImageModules f F) =
       f.adj.homEquiv _ _
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
             (f.inverseImageRing.obj B))).map x) := by
   rw [show (commModulesAdjunction.{w, w', v, u, v', u'} f B).homEquiv =
@@ -282,13 +282,13 @@ lemma moduleSheafFunctor_map_conormalIdealDirectImageRestrictEquiv
       (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj B)))
     (x : conormalModule.{w', v', u'} K φ ⟶
       (directImageCommModules.{w, w', v, u, v', u'} f B).obj M) :
-    (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
         (conormalIdealDirectImageRestrictEquiv f φ M (conormalDirectImageIdealEquiv f φ M x)) =
-      (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
           (conormalClassHom φ) ≫
         eqToHom (moduleSheaf_restrictScalars (presentationRingHom.{w', v', u'} K φ)
           (conormalModule.{w', v', u'} K φ)) ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
           (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} B)).map x ≫
         eqToHom (moduleSheaf_restrictScalars (presentationRingHom.{w', v', u'} K φ)
           ((directImageCommModules.{w, w', v, u, v', u'} f B).obj M)).symm ≫
@@ -298,11 +298,11 @@ lemma moduleSheafFunctor_map_conormalIdealDirectImageRestrictEquiv
     conormalModuleHomEquivOf_eq_conormalClassHom_comp, Functor.map_comp, Functor.map_comp,
     moduleSheafFunctor_map_restrictScalars_map_eq_eqToHom, directImageRestrictScalarsIso]
   exact (congrArg (fun t =>
-    ((Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
           (conormalClassHom φ) ≫
         eqToHom (moduleSheaf_restrictScalars (presentationRingHom.{w', v', u'} K φ)
           (conormalModule.{w', v', u'} K φ)) ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
           (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} B)).map x ≫
         eqToHom (moduleSheaf_restrictScalars (presentationRingHom.{w', v', u'} K φ)
           ((directImageCommModules.{w, w', v, u, v', u'} f B).obj M)).symm) ≫ t)
@@ -315,52 +315,52 @@ transpose of the comparison is the transpose of the identification `f⁻¹ℐ �
 class map of `f⁻¹φ`. -/
 lemma homEquiv_inverseImageIdealIso_hom_comp_inverseImageConormalClassHom :
     f.adj.homEquiv
-        ((Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).obj
           (idealSheaf.{w', v', u'} K (presentationRingHom.{w', v', u'} K φ)))
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
             (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).obj
           ((SheafOfModules.restrictScalars
             (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ)).obj
             (conormalModule.{w, v, u} J (f.inverseImageRing.map φ))))
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
             (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
           ((inverseImageIdealIso.{w, w', v, u, v', u'} f φ).hom ≫
             inverseImageConormalClassHom f φ)) ≫
         f.pushforward.map (eqToHom (moduleSheaf_restrictScalars
           (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ)
           (conormalModule.{w, v, u} J (f.inverseImageRing.map φ)))) =
-      (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
           (conormalClassHom φ) ≫
         eqToHom (moduleSheaf_restrictScalars (presentationRingHom.{w', v', u'} K φ)
           (conormalModule.{w', v', u'} K φ)) ≫
         f.adj.homEquiv
-          ((Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} B)).obj
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} B)).obj
             (conormalModule.{w', v', u'} K φ))
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj B))).obj
             (conormalModule.{w, v, u} J (f.inverseImageRing.map φ)))
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj B))).map
             (inverseImageConormalIso f φ).hom) := by
   have h1 : f.adj.homEquiv
-        ((Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).obj
           (idealSheaf.{w', v', u'} K (presentationRingHom.{w', v', u'} K φ)))
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
             (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).obj
           ((SheafOfModules.restrictScalars
             (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ)).obj
             (conormalModule.{w, v, u} J (f.inverseImageRing.map φ))))
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
             (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
           ((inverseImageIdealIso.{w, w', v, u, v', u'} f φ).hom ≫
             inverseImageConormalClassHom f φ)) =
-      (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
           (conormalIdealDirectImageRestrictEquiv f φ _ (conormalDirectImageIdealEquiv f φ _
             (conormalInverseImageAdjunctionEquiv.{w, w', v, u, v', u'} f φ
               (conormalModule.{w, v, u} J (f.inverseImageRing.map φ))
               (inverseImageConormalIso f φ).hom))) ≫
         eqToHom rfl := by
-    have step := congrArg (Sheaf.moduleSheafFunctor
+    have step := congrArg (CategoryTheory.Sheaf.moduleSheafFunctor
       (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
       (inverseImageIdealIso_hom_comp_inverseImageConormalClassHom f φ)
     exact ((congrArg _ (step.trans
@@ -381,7 +381,7 @@ namespace Stacks.SheafOfModules
 
 section VariableDerivation
 
-open CategoryTheory Stacks.Sites.FreeAlgebra Stacks.Sheaves.RingedToposModules
+open _root_.CategoryTheory Stacks.Sites.FreeAlgebra Stacks.Sheaves.RingedToposModules
 
 universe w₁ v₁ u₁
 
@@ -396,16 +396,16 @@ lemma sectionsFunctor_map_variableSheaf_comp_derivationSheafHom
       (Stacks.SheafOfModules.Tensor.ringSheaf (freeAlgebraSheaf K A (underlyingPresheaf K B))))
     (Dr : PresheafOfModulesOfCommRing.Derivation' N.val
       (freeAlgebraSheafCoefficientMap K A (underlyingPresheaf K B)).hom)
-    (V : Dᵒᵖ) (b : (Sheaf.sectionsFunctor K V).obj
+    (V : Dᵒᵖ) (b : (CategoryTheory.Sheaf.sectionsFunctor K V).obj
       ((sheafCompose K (forget CommRingCat.{w₁})).obj B)) :
     @Eq ↥(N.val.obj V)
-      ((Sheaf.sectionsFunctor K V).map (variableSheaf K A B ≫ derivationSheafHom _ N Dr) b)
+      ((CategoryTheory.Sheaf.sectionsFunctor K V).map (variableSheaf K A B ≫ derivationSheafHom _ N Dr) b)
       (Dr.d ((freeAlgebraSheafVariable K A (underlyingPresheaf K B)).app V b)) :=
   rfl
 
 end VariableDerivation
 
-open CategoryTheory in
+open _root_.CategoryTheory in
 /-- Two transports of a morphism into the underlying sheaf of sets of a sheaf of modules along
 restrictions of scalars agree on local sections. -/
 lemma sectionsFunctor_map_comp_eqToHom_moduleSheaf_restrictScalars_symm_congr.{w₀, v₀, u₀}
@@ -424,7 +424,7 @@ lemma sectionsFunctor_map_comp_eqToHom_moduleSheaf_restrictScalars_symm_congr.{w
 
 section FreeAlgebraDerivationExt
 
-open CategoryTheory Stacks.Sites.FreeAlgebra
+open _root_.CategoryTheory Stacks.Sites.FreeAlgebra
 
 universe w₁ v₁ u₁
 
@@ -495,11 +495,11 @@ section InverseImageBaseChange
 
 universe u v w u' v' w'
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.SheafOfModules
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.ToposPushforward
-open CategoryTheory.Sheaf (inverseImageTargetModules)
+open _root_.Stacks.CategoryTheory.Sheaf (inverseImageTargetModules)
 
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
@@ -519,12 +519,12 @@ lemma inverseImageNaiveCotangentZeroDerivationEquiv_d_variable
       (Stacks.SheafOfModules.Tensor.ringSheaf (f.inverseImageRing.obj B)))
     (h : (inverseImageModules f (Tensor.ringSheaf.{u', v', max u' v' w'} B)).obj
         (canonicalConormalSequence.{v', u', max u' v' w', max u' v' w'} K A B a).X₂ ⟶ M)
-    (U : Cᵒᵖ) (x : (Sheaf.sectionsFunctor J U).obj
+    (U : Cᵒᵖ) (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj
       (f.inverseImage.obj ((sheafCompose K (forget CommRingCat.{max u' v' w'})).obj B))) :
     (inverseImageNaiveCotangentZeroDerivationEquiv J K f a M h).d
         ((freeAlgebraSheafVariable J (f.inverseImageRing.obj A)
           (underlyingPresheaf J (f.inverseImageRing.obj B))).app U x) =
-      (Sheaf.sectionsFunctor J U).map ((f.adj.homEquiv _ _).symm
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map ((f.adj.homEquiv _ _).symm
         (variableSheaf K A B ≫ derivationSheafHom _ _
           ((pushforwardZeroDerivation J K f a M h).postcomp
             (directImageModulesRestrictScalarsIso f
@@ -533,8 +533,8 @@ lemma inverseImageNaiveCotangentZeroDerivationEquiv_d_variable
   have hz : (freeAlgebraSheafVariable J (f.inverseImageRing.obj A)
         (underlyingPresheaf J (f.inverseImageRing.obj B))).app U x =
       (inverseImageFreeAlgebraIso f A B).hom.hom.app U
-        ((Sheaf.sectionsFunctor J U).map (f.inverseImage.map (variableSheaf K A B)) x) :=
-    (congrArg (fun m => (Sheaf.sectionsFunctor J U).map m x)
+        ((CategoryTheory.Sheaf.sectionsFunctor J U).map (f.inverseImage.map (variableSheaf K A B)) x) :=
+    (congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J U).map m x)
       (inverseImage_variableSheaf_comp_inverseImageFreeAlgebraHom f A B)).symm
   refine (congrArg (fun z => (inverseImageNaiveCotangentZeroDerivationEquiv J K f a M h).d z)
     hz).trans ?_
@@ -556,7 +556,7 @@ lemma inverseImageNaiveCotangentZeroDerivationEquiv_d_variable
   rw [Equiv.apply_symm_apply] at h1
   have h3 := (Equiv.eq_symm_apply _).2 h1.symm
   have h4 := congrArg (fun m => f.inverseImage.map (variableSheaf K A B) ≫ m) h3
-  exact congrArg (fun m => (Sheaf.sectionsFunctor J U).map m x)
+  exact congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J U).map m x)
     (h4.trans (f.adj.homEquiv_naturality_left_symm _ _).symm)
 
 variable {A' : Sheaf K CommRingCat.{max u' v' w'}} (a' : A' ⟶ B) (φ : A ⟶ A') (hf : a = φ ≫ a')
@@ -629,12 +629,12 @@ lemma inverseImageNaiveCotangentZeroDerivationEquiv_d_variable'
       (Stacks.SheafOfModules.Tensor.ringSheaf (f.inverseImageRing.obj B)))
     (h : (inverseImageModules f (Tensor.ringSheaf.{u', v', max u' v' w'} B)).obj
         (canonicalConormalSequence.{v', u', max u' v' w', max u' v' w'} K A B a).X₂ ⟶ M)
-    (U : Cᵒᵖ) (x : (Sheaf.sectionsFunctor J U).obj
+    (U : Cᵒᵖ) (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj
       (f.inverseImage.obj ((sheafCompose K (forget CommRingCat.{max u' v' w'})).obj B))) :
     (inverseImageNaiveCotangentZeroDerivationEquiv J K f a M h).d
         ((freeAlgebraSheafVariable J (f.inverseImageRing.obj A)
           (underlyingPresheaf J (f.inverseImageRing.obj B))).app U x) =
-      (Sheaf.sectionsFunctor J U).map ((f.adj.homEquiv _ _).symm
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map ((f.adj.homEquiv _ _).symm
         ((variableSheaf K A B ≫ derivationSheafHom _ _ (pushforwardZeroDerivation J K f a M h)) ≫
           eqToHom (moduleSheaf_restrictScalars_directImageModules f
             (presentationRingHom.{max u' v' w', v', u'} K (canonicalPresentation K A B a)) M)) ≫
@@ -657,10 +657,10 @@ lemma inverseImageNaiveCotangentZeroDerivationEquiv_d_variable'
           (presentationRingHom.{max u' v' w', v', u'} K (canonicalPresentation K A B a))
             M).hom.val) =
       (variableSheaf K A B ≫ derivationSheafHom _ _ (pushforwardZeroDerivation J K f a M h)) ≫
-        (Sheaf.moduleSheafFunctor _).map (directImageModulesRestrictScalarsIso f
+        (CategoryTheory.Sheaf.moduleSheafFunctor _).map (directImageModulesRestrictScalarsIso f
           (presentationRingHom.{max u' v' w', v', u'} K (canonicalPresentation K A B a)) M).hom :=
     (congrArg (variableSheaf K A B ≫ ·) e1).trans (Category.assoc _ _ _).symm
-  exact congrArg (fun m => (Sheaf.sectionsFunctor J U).map m x)
+  exact congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J U).map m x)
     ((congrArg (f.adj.homEquiv _ _).symm e2).trans e3)
 
 /-- **The values at the variables of the derivation attached to a morphism out of the inverse
@@ -672,7 +672,7 @@ noncomputable def pushforwardZeroVariableHom
     (h : (inverseImageModules f (Tensor.ringSheaf.{u', v', max u' v' w'} B)).obj
         (canonicalConormalSequence.{v', u', max u' v' w', max u' v' w'} K A B a).X₂ ⟶ M) :
     (sheafCompose K (forget CommRingCat.{max u' v' w'})).obj B ⟶
-      f.pushforward.obj (Sheaf.moduleSheaf
+      f.pushforward.obj (CategoryTheory.Sheaf.moduleSheaf
         (inverseImageRingSheaf f (Tensor.ringSheaf.{u', v', max u' v' w'} B)) M) :=
   (variableSheaf K A B ≫ derivationSheafHom _ _ (pushforwardZeroDerivation J K f a M h)) ≫
     eqToHom (moduleSheaf_restrictScalars_directImageModules f
@@ -693,9 +693,9 @@ lemma pushforwardZeroVariableHom_naturality
           (naiveCotangentTensorMapOfBase.{v', u', max u' v' w', max u' v' w'} K A B a A' a' φ hf)
           ≫ k) =
       pushforwardZeroVariableHom J K f a' M k := by
-  refine Sheaf.hom_ext_sections fun V b => ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V b => ?_
   unfold pushforwardZeroVariableHom
-  rw [(Sheaf.sectionsFunctor K V).map_comp_apply, (Sheaf.sectionsFunctor K V).map_comp_apply]
+  rw [(CategoryTheory.Sheaf.sectionsFunctor K V).map_comp_apply, (CategoryTheory.Sheaf.sectionsFunctor K V).map_comp_apply]
   refine sectionsFunctor_map_eqToHom_moduleSheaf_restrictScalars_directImageModules_congr f
     (M := M) _ _ V _ _ ?_
   have h1 := sectionsFunctor_map_variableSheaf_comp_derivationSheafHom K A B _
@@ -715,12 +715,12 @@ lemma inverseImageNaiveCotangentZeroDerivationEquiv_d_variable''
       (Stacks.SheafOfModules.Tensor.ringSheaf (f.inverseImageRing.obj B)))
     (h : (inverseImageModules f (Tensor.ringSheaf.{u', v', max u' v' w'} B)).obj
         (canonicalConormalSequence.{v', u', max u' v' w', max u' v' w'} K A B a).X₂ ⟶ M)
-    (U : Cᵒᵖ) (x : (Sheaf.sectionsFunctor J U).obj
+    (U : Cᵒᵖ) (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj
       (f.inverseImage.obj ((sheafCompose K (forget CommRingCat.{max u' v' w'})).obj B))) :
     (inverseImageNaiveCotangentZeroDerivationEquiv J K f a M h).d
         ((freeAlgebraSheafVariable J (f.inverseImageRing.obj A)
           (underlyingPresheaf J (f.inverseImageRing.obj B))).app U x) =
-      (Sheaf.sectionsFunctor J U).map ((f.adj.homEquiv _ _).symm
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map ((f.adj.homEquiv _ _).symm
         (pushforwardZeroVariableHom J K f a M h) ≫
         eqToHom (Stacks.Sheaves.RingedToposModules.moduleSheaf_restrictScalars
           (inverseImageRingMap f
@@ -737,7 +737,7 @@ lemma inverseImageNaiveCotangentZeroDerivationEquiv_d_variable_naturality
       (Stacks.SheafOfModules.Tensor.ringSheaf (f.inverseImageRing.obj B)))
     (k : (inverseImageModules f (Tensor.ringSheaf.{u', v', max u' v' w'} B)).obj
         (canonicalConormalSequence.{v', u', max u' v' w', max u' v' w'} K A' B a').X₂ ⟶ M)
-    (U : Cᵒᵖ) (x : (Sheaf.sectionsFunctor J U).obj
+    (U : Cᵒᵖ) (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj
       (f.inverseImage.obj ((sheafCompose K (forget CommRingCat.{max u' v' w'})).obj B))) :
     (inverseImageNaiveCotangentZeroDerivationEquiv J K f a M
         ((inverseImageModules f (Tensor.ringSheaf.{u', v', max u' v' w'} B)).map

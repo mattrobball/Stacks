@@ -68,7 +68,7 @@ are stated in `StacksFrontier.AlgebraicGeometry.DeRham.SmoothFiltrationGradedPie
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
 
 universe u
 
@@ -79,8 +79,8 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 /-- The inverse image `f^{-1}Ω^•_{Y/S}` of the relative de Rham complex of the target, a complex
 of `(f∘g)^{-1}𝒪_S`-modules on `X`. -/
 abbrev pulledBackDeRhamComplex :=
-  ((_root_.pullback (relativeBase f g)).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-    (Scheme.Hom.deRhamComplex g)
+  ((pullback (relativeBase f g)).mapHomologicalComplex (ComplexShape.up ℕ)).obj
+    (AlgebraicGeometry.Scheme.Hom.deRhamComplex g)
 
 /-- **The filtration of `Ω^•_{X/S}` of Stacks Section 50.12**: its `k`-th step, for `k ≥ 1`, is
 the image of the wedge map out of `Tot(f^{-1}σ^{≥k}Ω^•_{Y/S} ⊗ Ω^•_{X/S})`, and its steps in
@@ -92,8 +92,8 @@ abbrev deRhamSmoothFiltration :
   AlgebraicGeometry.SheafOfModules.wedgeFiltered (X := X.toRingedSpace)
     (A := (TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)
     (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
-    (Scheme.Hom.deRhamAlgebras (f ≫ g))
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
     (pulledBackDeRhamComplex f g) (Stacks.DeRhamPullback.deRhamPullbackChain f g)
 
 /-- **Stacks Project, Section 0FMK.** For `f : X ⟶ Y` over a base `S`, the canonical pullback map
@@ -110,17 +110,17 @@ Tot(f^{-1}σ_{≥k}Ω^•_{Y/S} ⊗_{p^{-1}O_S} Ω^•_{X/S}), a decreasing filt
 subcomplexes with F^0Ω^•_{X/S} = Ω^•_{X/S}; it holds for every f, smooth or not"]
 theorem deRhamSmoothFiltration_spec :
     (deRhamSmoothFiltration f g).X = deRhamCochainComplex (f ≫ g) ∧
-      (∀ k : ℤ, (deRhamSmoothFiltration f g).filtration.subobject (op k) =
+      (∀ k : ℤ, (CategoryTheory.Filtration.subobject (deRhamSmoothFiltration f g).filtration (op k)) =
         AlgebraicGeometry.SheafOfModules.wedgeFiltrationStep
-          (Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (f ≫ g)))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
           (pulledBackDeRhamComplex f g)
           (Stacks.DeRhamPullback.deRhamPullbackChain f g) k) ∧
       Antitone (AlgebraicGeometry.SheafOfModules.wedgeFiltrationStep
-        (Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras (f ≫ g)))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
         (pulledBackDeRhamComplex f g)
         (Stacks.DeRhamPullback.deRhamPullbackChain f g)) ∧
       ∀ k : ℤ, k ≤ 0 → IsIso ((deRhamSmoothFiltration f g).filtration.ι.app (op k)) :=

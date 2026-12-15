@@ -76,15 +76,17 @@ and the inverse image of modules is a left adjoint at the universe of the scheme
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Colimits
 
@@ -205,7 +207,7 @@ theorem isKernelOnFlatObjects_of_isLimit (hE : QuasicoherentKernelsOnFlatObjects
   have hι := app_comp_ι_app he x
   have hbij : Function.Bijective (e.hom.hom.val.app (op x)) := by
     rw [← ConcreteCategory.isIso_iff_bijective]
-    exact inferInstanceAs (IsIso (((SheafOfModules.evaluation _ (op x))).map
+    exact inferInstanceAs (IsIso (((_root_.SheafOfModules.evaluation _ (op x))).map
       ((ObjectProperty.ι _).map e.hom)))
   refine ⟨fun a b hab => hbij.1 ((hc₀ x hx).1 ?_), fun s hs => ?_⟩
   · rw [hι, hι, hab]
@@ -277,3 +279,4 @@ end Flat
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

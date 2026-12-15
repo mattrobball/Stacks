@@ -52,15 +52,17 @@ dévissage consumes are theorems.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1), the closure properties.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t s
 
@@ -89,16 +91,16 @@ theorem exists_coneTriangle_leftOrthogonal_iso
       (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal T.obj₃ ∧
       Nonempty (Δ ≅
         (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q.mapTriangle.obj T) := by
-  have hres : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have hres : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
       (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal).HasLeftResolutions :=
     fun Y => by
       obtain ⟨P, hP, f, hf⟩ := exists_quasiIso_leftOrthogonal_acyclic_rep.{u, v, w, t, s} X K Y
       exact ⟨{ X₁ := ⟨P, hP⟩, w := f, hw := hf }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
     (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
     (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
     (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal
   have : ((acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal.ι ⋙
@@ -106,7 +108,7 @@ theorem exists_coneTriangle_leftOrthogonal_iso
       ((quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).inverseImage
         (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
         (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
         (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal)
       (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q
@@ -135,7 +137,7 @@ theorem exists_coneTriangle_leftOrthogonal_iso
 quasi-coherent, quasi-coherence is a weak Serre class and `hqcsum`, a direct sum of
 quasi-coherent `O`-modules is quasi-coherent. -/
 theorem derivedCategoryB_tensorWithComplexDerived_obj_of_hqcsum
-    [ObjectProperty.IsWeakSerreClass (tensorModOQuasicoherent.{u, v, w, t, s} X)]
+    [CategoryTheory.ObjectProperty.IsWeakSerreClass (tensorModOQuasicoherent.{u, v, w, t, s} X)]
     (hqcsum : ∀ {ι : Type (max u v w t s)} (Mf : ι → TensorModO.{u, v, w, t, s} X)
       (c : Cofan Mf), IsColimit c →
       (∀ i, tensorModOQuasicoherent.{u, v, w, t, s} X (Mf i)) →
@@ -220,7 +222,7 @@ theorem derivedCategoryB_tensorWithComplexDerived_obj_of_hqcsum
 
 /-- The standard model of the derived category of the ambient modules on the site of opens of a
 scheme. -/
-local instance hasDerivedCategorySchemeRingedSite (Y : Scheme.{u}) :
+local instance hasDerivedCategorySchemeRingedSite (Y : AlgebraicGeometry.Scheme.{u}) :
     HasDerivedCategory.{u + 1, u, u + 1} (TensorModO.{u, u, u, u, u}
       (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite Y)) :=
   HasDerivedCategory.standard _
@@ -228,7 +230,7 @@ local instance hasDerivedCategorySchemeRingedSite (Y : Scheme.{u}) :
 /-- On the site of opens of a scheme, quasi-coherence of ambient modules is the quasi-coherence
 of its sheaves of modules: the site and the sections of the structure sheaf lie in one
 universe. -/
-theorem tensorModOQuasicoherent_schemeRingedSite_eq (Y : Scheme.{u}) :
+theorem tensorModOQuasicoherent_schemeRingedSite_eq (Y : AlgebraicGeometry.Scheme.{u}) :
     tensorModOQuasicoherent.{u, u, u, u, u}
         (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite Y) =
       SheafOfModules.isQuasicoherent Y.ringCatSheaf := by
@@ -237,8 +239,8 @@ theorem tensorModOQuasicoherent_schemeRingedSite_eq (Y : Scheme.{u}) :
 
 /-- Quasi-coherence on the site of opens of a scheme is a weak Serre class: it contains the zero
 module and is closed under kernels, cokernels and extensions. -/
-instance tensorModOQuasicoherent_schemeRingedSite_isWeakSerreClass (Y : Scheme.{u}) :
-    ObjectProperty.IsWeakSerreClass
+instance tensorModOQuasicoherent_schemeRingedSite_isWeakSerreClass (Y : AlgebraicGeometry.Scheme.{u}) :
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (tensorModOQuasicoherent.{u, u, u, u, u}
         (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite Y)) := by
   rw [tensorModOQuasicoherent_schemeRingedSite_eq Y]
@@ -246,7 +248,7 @@ instance tensorModOQuasicoherent_schemeRingedSite_isWeakSerreClass (Y : Scheme.{
 
 /-- A colimit of quasi-coherent modules on the site of opens of a scheme is quasi-coherent;
 applied to a cofan, this is closure under direct sums. -/
-theorem tensorModOQuasicoherent_schemeRingedSite_colimit (Y : Scheme.{u}) {ι : Type u}
+theorem tensorModOQuasicoherent_schemeRingedSite_colimit (Y : AlgebraicGeometry.Scheme.{u}) {ι : Type u}
     (Mf : ι → TensorModO.{u, u, u, u, u}
       (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite Y))
     (c : Cofan Mf) (hc : IsColimit c)
@@ -262,7 +264,7 @@ theorem tensorModOQuasicoherent_schemeRingedSite_colimit (Y : Scheme.{u}) {ι : 
 cohomology sheaves, `(E, d) = Hom(K, K)`. Then `- ⊗_E^𝐋 K : D(E, d) ⟶ D(O_X)` of Tag 09LX has
 image contained in `D_QCoh(O_X)`."* The scheme is read as the ringed site of its opens. -/
 @[stacks 09M3 "for the site of opens of the scheme"]
-theorem derivedCategoryB_tensorWithComplexDerived_obj_scheme (Y : Scheme.{u})
+theorem derivedCategoryB_tensorWithComplexDerived_obj_scheme (Y : AlgebraicGeometry.Scheme.{u})
     (K : CochainComplex (ModO.{u, u, u, u}
       (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite Y)) ℤ)
     (hK : tensorModOQuasicoherentDerived.{u, u, u, u, u}
@@ -284,7 +286,7 @@ theorem derivedCategoryB_tensorWithComplexDerived_obj_scheme (Y : Scheme.{u})
 /-- **Stacks 09M3.** Every cohomology sheaf of `M ⊗_E^𝐋 K` is a quasi-coherent `O_Y`-module, for
 `Y` a scheme and `K` a complex of `O_Y`-modules with quasi-coherent cohomology sheaves. -/
 @[stacks 09M3]
-theorem derivedCategoryB_isQuasicoherent_tensorWithComplexDerived_obj_scheme (Y : Scheme.{u})
+theorem derivedCategoryB_isQuasicoherent_tensorWithComplexDerived_obj_scheme (Y : AlgebraicGeometry.Scheme.{u})
     (K : CochainComplex (ModO.{u, u, u, u}
       (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite Y)) ℤ)
     (hK : tensorModOQuasicoherentDerived.{u, u, u, u, u}
@@ -306,3 +308,4 @@ theorem derivedCategoryB_isQuasicoherent_tensorWithComplexDerived_obj_scheme (Y 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

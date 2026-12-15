@@ -61,8 +61,8 @@ for which the direction "invertible ⟹ Gorenstein" is stated as well.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -81,9 +81,9 @@ private theorem isInvertible_of_curriedTensor_iso {C : Type*} [Category C]
     (M M' : MonoidalCategory C) (B : @BraidedCategory C _ M')
     (e : @curriedTensor C _ M ≅ @curriedTensor C _ M')
     (u : @tensorUnit C _ M.toMonoidalCategoryStruct ≅ @tensorUnit C _ M'.toMonoidalCategoryStruct)
-    {K : C} (h : @MonoidalCategory.IsInvertible _ _ M K) :
-    @MonoidalCategory.IsInvertible _ _ M' K :=
-  @MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _ M _ _ M' B (𝟭 _)
+    {K : C} (h : @CategoryTheory.MonoidalCategory.IsInvertible _ _ M K) :
+    @CategoryTheory.MonoidalCategory.IsInvertible _ _ M' K :=
+  @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _ M _ _ M' B (𝟭 _)
     (fun A B => (e.app A).app B) u _ h
 
 /-! ### The affine case -/
@@ -107,7 +107,7 @@ public theorem isInvertible_derivedTilde_of_isGorensteinRing (R : CommRingCat.{u
     (hR : Dualizing.IsGorensteinRing R)
     {ω : DerivedCategory (ModuleCat.{u} R)} (hω : Dualizing.IsDualizingComplex ω) :
     letI := Stacks.SheafOfModules.derivedMonoidalStructure (Spec R).sheaf
-    MonoidalCategory.IsInvertible ((derivedTildeStructureSheafModules R).obj ω) := by
+    CategoryTheory.MonoidalCategory.IsInvertible ((derivedTildeStructureSheafModules R).obj ω) := by
   let := Stacks.SheafOfModules.derivedMonoidalStructure (Spec R).sheaf
   let := Stacks.SheafOfModules.derivedSymmetricStructure (Spec R).sheaf
   have hA := (Dualizing.exists_isDualizingComplex_iff_regularModule.{u, u} (R : Type u) hR).mp
@@ -141,9 +141,9 @@ compared by `CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of
 public theorem isInvertible_restrictD_of_isGorenstein [AlgebraicGeometry.IsGorenstein X]
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K) (U : X.Opens)
     (hU : IsAffineOpen U) :
-    letI := RingedSite.derivedTensorMonoidal
+    letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal
       ((Stacks.SheafOfModules.ringedSite X.sheaf).over U)
-    MonoidalCategory.IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD
         (Stacks.SheafOfModules.ringedSite X.sheaf) U).obj K) := by
   have : HasSheafify ((Opens.grothendieckTopology X).over U) AddCommGrpCat.{u} := inferInstance
@@ -154,7 +154,7 @@ public theorem isInvertible_restrictD_of_isGorenstein [AlgebraicGeometry.IsGoren
   have h := isInvertible_derivedTilde_of_isGorensteinRing Γ(X, U)
     (isGorensteinRing_sections U hU) hω
   -- the reseated structure on `Spec Γ(U)` back to the structure of 0FPT
-  have h1 : @MonoidalCategory.IsInvertible _ _
+  have h1 : @CategoryTheory.MonoidalCategory.IsInvertible _ _
       (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (Spec Γ(X, U)).sheaf)
       ((derivedTildeStructureSheafModules Γ(X, U)).obj ω) :=
     isInvertible_of_curriedTensor_iso
@@ -175,7 +175,7 @@ public theorem isInvertible_restrictD_of_isGorenstein [AlgebraicGeometry.IsGoren
         e.symm) h2
   have h4 := Stacks.SheafOfModules.OverEquivTensor.isInvertible_of_isInvertible_overEquiv X U _ h3
   exact isInvertible_of_curriedTensor_iso _ _
-      (RingedSite.derivedTensorSymmetric
+      (AlgebraicGeometry.RingedSite.derivedTensorSymmetric
         ((Stacks.SheafOfModules.ringedSite X.sheaf).over U)).toBraidedCategory
       (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso
         (Stacks.SheafOfModules.OverEquivTensor.sliceRingSheaf X U)
@@ -194,8 +194,8 @@ re-seated monoidal structure the glueing is stated at is then compared with the 
 [Stacks, Tag 0FPT]. -/
 public theorem isInvertible_dualizingComplex_of_isGorenstein [AlgebraicGeometry.IsGorenstein X]
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K) :
-    letI := Scheme.Modules.derivedMonoidal X
-    MonoidalCategory.IsInvertible K := by
+    letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
+    CategoryTheory.MonoidalCategory.IsInvertible K := by
   have hY : (Stacks.SheafOfModules.ringedSite X.sheaf).J.CoversTop
       (fun V : X.affineOpens => (V : X.Opens)) :=
     (Opens.coversTop_iff _ _).2 (TopologicalSpace.IsOpenCover.mk (iSup_affineOpens_eq_top X))
@@ -203,8 +203,8 @@ public theorem isInvertible_dualizingComplex_of_isGorenstein [AlgebraicGeometry.
     (Stacks.SheafOfModules.ringedSite X.sheaf) hY K
     (fun V => isInvertible_restrictD_of_isGorenstein K hK V V.property)
   exact isInvertible_of_curriedTensor_iso
-      (RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)) _
-      (Scheme.Modules.derivedSymmetric X).toBraidedCategory
+      (AlgebraicGeometry.RingedSite.derivedTensorMonoidal (Stacks.SheafOfModules.ringedSite X.sheaf)) _
+      (AlgebraicGeometry.Scheme.Modules.derivedSymmetric X).toBraidedCategory
       (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.sheaf
         (Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDerivedTensorProduct.{u, u + 1}
           (Stacks.SheafOfModules.canonicalDerivedTensorProduct
@@ -218,8 +218,8 @@ dualizing complex `ω_X^•` is Gorenstein if and only if `ω_X^•` is an inver
 public theorem isGorenstein_iff_isInvertible_dualizingComplex [IsLocallyNoetherian X]
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K) :
     AlgebraicGeometry.IsGorenstein X ↔
-      letI := Scheme.Modules.derivedMonoidal X
-      MonoidalCategory.IsInvertible K :=
+      letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
+      CategoryTheory.MonoidalCategory.IsInvertible K :=
   ⟨fun _ => isInvertible_dualizingComplex_of_isGorenstein K hK,
     isGorenstein_of_isInvertible_dualizingComplex K hK⟩
 

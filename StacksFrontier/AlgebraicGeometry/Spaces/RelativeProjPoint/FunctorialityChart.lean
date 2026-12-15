@@ -47,10 +47,11 @@ open subspace `U(ψ) ⊆ Q` and the morphism `r_ψ : U(ψ) ⟶ P` of Stacks 085F
 * [Stacks Project, Tag 084B](https://stacks.math.columbia.edu/tag/084B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
@@ -212,8 +213,8 @@ theorem isPullback_chartToSubfunctor (T : BigFppfOver B S hS) (f : yoneda.obj T 
       hψ.relativeMapSubfunctor.ι (dQ.fibreToSpace T f) := by
   have hmono : Mono (hψ.chartIncl T f) := mono_openSubHom_of_opens _ _
   have hkey := hψ.range_yoneda_map_chartIncl T f
-  have hsq := Subfunctor.isPullback_fromPreimage hψ.relativeMapSubfunctor (dQ.fibreToSpace T f)
-  have hiso := Subfunctor.isIso_lift hkey.le hkey.ge
+  have hsq := CategoryTheory.Subfunctor.isPullback_fromPreimage hψ.relativeMapSubfunctor (dQ.fibreToSpace T f)
+  have hiso := CategoryTheory.Subfunctor.isIso_lift hkey.le hkey.ge
   have hfac : hψ.chartToSubfunctor T f =
       Subfunctor.lift (yoneda.map (hψ.chartIncl T f)) hkey.le ≫
         hψ.relativeMapSubfunctor.fromPreimage (dQ.fibreToSpace T f) := by
@@ -286,7 +287,7 @@ theorem sectionOfPoint_chart (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
 
 /-- A section of the relative Proj depends only on the point, not on the proof that it lies
 over the base. -/
-theorem _root_.AlgebraicGeometry.Space.RelativeProjPoints.sectionOfPoint_congr
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.sectionOfPoint_congr
     (d : RelativeProjPoints B S hS πP) (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
     {T' : BigFppfOver B S hS} (r : T' ⟶ T) {u v : yoneda.obj T' ⟶ P} (huv : u = v)
     (hu : u ≫ πP = yoneda.map r ≫ f) (hv : v ≫ πP = yoneda.map r ≫ f) :
@@ -484,7 +485,7 @@ theorem isPullback_chartTransition :
       (hψ.chartToSubfunctor Px.U Px.toSpace) (hψ.chartToSubfunctor Px.U Px.toSpace) := by
   have hR := hψ.isPullback_chartToSubfunctor Px.R (yoneda.map Px.target ≫ Px.toSpace)
   rw [← hcT] at hR
-  refine IsPullback.kernelPair_of_baseChange (hψ.isPullback_chartToSubfunctor Px.U Px.toSpace)
+  refine CategoryTheory.IsPullback.kernelPair_of_baseChange (hψ.isPullback_chartToSubfunctor Px.U Px.toSpace)
     hR hK ?_ ?_ (hψ.yoneda_map_chartTransition_chartToSubfunctor cT hcT)
     (hψ.yoneda_map_chartTransition_chartToSubfunctor cS hcS) <;>
   rw [← Functor.map_comp, chartTransition_chartIncl, Functor.map_comp]
@@ -522,7 +523,7 @@ def chartPresentation (hG : IsAlgebraicSpace B S hS hψ.relativeMapSubfunctor.to
   isPullback := hψ.isPullback_chartTransition Px cT cS hcT hcS hK
 
 /-- The source projection of the presentation `Q = Q_U / Q_R` lies over the atlas of `Q`. -/
-theorem _root_.AlgebraicGeometry.Space.RelativeProjPoints.map_presentationSource_comp_fibreToSpace
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.map_presentationSource_comp_fibreToSpace
     (d : RelativeProjPoints B S hS πQ) :
     yoneda.map (d.presentationSource Px) ≫ d.fibreToSpace Px.U Px.toSpace =
       d.fibreToSpace Px.R (yoneda.map Px.target ≫ Px.toSpace) :=
@@ -600,3 +601,4 @@ end RelativeProjHomPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

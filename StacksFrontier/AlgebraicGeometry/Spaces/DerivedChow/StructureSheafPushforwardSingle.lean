@@ -28,6 +28,7 @@ Noetherian. These are the two halves of clause (5) of Stacks 0CTR over a Noether
 * [Stacks Project, Tag 08IK](https://stacks.math.columbia.edu/tag/08IK)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -37,15 +38,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z : AlgebraicSpaces B S hS}
 
 /-- The direct image of the structure sheaf along a closed immersion is supported on the image
@@ -84,7 +86,7 @@ theorem cohomologySupportedOn_single_structureSheafPushforward (i : Z ⟶ X)
 algebraic space.** For a closed immersion `i : Z ⟶ X` into a Noetherian algebraic space, the
 complex `i_*𝒪_Z[0]` is pseudo-coherent: by Stacks 08IK, its only cohomology sheaf `i_*𝒪_Z` being
 coherent. -/
-theorem isPseudoCoherent_single_structureSheafPushforward (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isPseudoCoherent_single_structureSheafPushforward (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hX : IsNoetherian B S hS hZ X.obj) (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom) :
     (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent
       ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj
@@ -107,3 +109,4 @@ theorem isPseudoCoherent_single_structureSheafPushforward (hZ : B.Contains (⊤_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

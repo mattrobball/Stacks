@@ -63,7 +63,7 @@ variable (k : Type u) [CommRing k]
 /-- A point lies in the range of the punctured chart exactly when the coordinate does not
 belong to it. -/
 private theorem mem_range_puncturedChart_iff {x : Spec (CommRingCat.of (Polynomial k))} :
-    x ∈ Set.range (projectiveLinePuncturedChart k).base ↔
+    x ∈ Set.range (AlgebraicGeometry.projectiveLinePuncturedChart k).base ↔
       (Polynomial.X : Polynomial k) ∉ (x : PrimeSpectrum (Polynomial k)).asIdeal := by
   change (x : PrimeSpectrum (Polynomial k)) ∈
       Set.range (PrimeSpectrum.comap (Polynomial.toLaurent (R := k))) ↔ _
@@ -73,11 +73,11 @@ private theorem mem_range_puncturedChart_iff {x : Spec (CommRingCat.of (Polynomi
   exact PrimeSpectrum.mem_basicOpen _ _
 
 /-- The overlap of two distinct charts is the punctured chart, up to an isomorphism. -/
-private theorem gluingData_f_eq_iso_comp (i j : (projectiveLineGluingData k).J) (h : i ≠ j) :
-    ∃ u : (projectiveLineGluingData k).V (i, j) ≅ Spec (CommRingCat.of (LaurentPolynomial k)),
-      (projectiveLineGluingData k).f i j = u.hom ≫ projectiveLinePuncturedChart k := by
+private theorem gluingData_f_eq_iso_comp (i j : (AlgebraicGeometry.projectiveLineGluingData k).J) (h : i ≠ j) :
+    ∃ u : (AlgebraicGeometry.projectiveLineGluingData k).V (i, j) ≅ Spec (CommRingCat.of (LaurentPolynomial k)),
+      (AlgebraicGeometry.projectiveLineGluingData k).f i j = u.hom ≫ AlgebraicGeometry.projectiveLinePuncturedChart k := by
   refine ⟨eqToIso (dite_eq_right h), ?_⟩
-  change (projectiveLineGluingData' k).f' i j = _
+  change (AlgebraicGeometry.projectiveLineGluingData' k).f' i j = _
   dsimp only [CategoryTheory.GlueData'.f']
   split_ifs with h'
   · exact absurd h' h
@@ -86,63 +86,63 @@ private theorem gluingData_f_eq_iso_comp (i j : (projectiveLineGluingData k).J) 
 /-- A point in the range of the punctured chart is one at which the coordinate is invertible,
 so the coordinate does not belong to it. -/
 theorem notMem_of_mem_range_puncturedChart {x : Spec (CommRingCat.of (Polynomial k))}
-    (h : x ∈ Set.range (projectiveLinePuncturedChart k).base) :
+    (h : x ∈ Set.range (AlgebraicGeometry.projectiveLinePuncturedChart k).base) :
     (Polynomial.X : Polynomial k) ∉ (x : PrimeSpectrum (Polynomial k)).asIdeal :=
   (mem_range_puncturedChart_iff k).mp h
 
 /-- Every overlap of two distinct charts of the projective line lands in the punctured
 chart. -/
-theorem range_gluingData_f_subset (i j : (projectiveLineGluingData k).J) (h : i ≠ j) :
-    Set.range ((projectiveLineGluingData k).f i j).base ⊆
-      Set.range (projectiveLinePuncturedChart k).base := by
+theorem range_gluingData_f_subset (i j : (AlgebraicGeometry.projectiveLineGluingData k).J) (h : i ≠ j) :
+    Set.range ((AlgebraicGeometry.projectiveLineGluingData k).f i j).base ⊆
+      Set.range (AlgebraicGeometry.projectiveLinePuncturedChart k).base := by
   obtain ⟨u, hu⟩ := gluingData_f_eq_iso_comp k i j h
   rintro x ⟨z, rfl⟩
   exact ⟨u.hom z, by rw [← Scheme.Hom.comp_apply, ← hu]; rfl⟩
 
 /-- A point of one chart at which the coordinate vanishes does not lie in the image of any
 other chart: the two charts overlap exactly where the coordinate is invertible. -/
-theorem notMem_range_ι_of_X_mem (i₀ i : (projectiveLineGluingData k).J) (hne : i₀ ≠ i)
+theorem notMem_range_ι_of_X_mem (i₀ i : (AlgebraicGeometry.projectiveLineGluingData k).J) (hne : i₀ ≠ i)
     (x : Spec (CommRingCat.of (Polynomial k)))
     (hx : (Polynomial.X : Polynomial k) ∈ (x : PrimeSpectrum (Polynomial k)).asIdeal) :
-    ((projectiveLineGluingData k).ι i₀) x ∉
-      Set.range ((projectiveLineGluingData k).ι i).base := by
+    ((AlgebraicGeometry.projectiveLineGluingData k).ι i₀) x ∉
+      Set.range ((AlgebraicGeometry.projectiveLineGluingData k).ι i).base := by
   rintro ⟨y, hy⟩
-  obtain ⟨z, hz, -⟩ := ((projectiveLineGluingData k).ι_eq_iff i₀ i x y).mp hy.symm
+  obtain ⟨z, hz, -⟩ := ((AlgebraicGeometry.projectiveLineGluingData k).ι_eq_iff i₀ i x y).mp hy.symm
   dsimp only at hz
   exact notMem_of_mem_range_puncturedChart k
     (range_gluingData_f_subset k _ _ hne ⟨z, hz⟩) hx
 
 /-- A point of one chart at which the coordinate does not vanish lies in the image of every
 other chart: the two charts overlap exactly where the coordinate is invertible. -/
-theorem mem_range_ι_of_X_notMem (i₀ i : (projectiveLineGluingData k).J) (hne : i₀ ≠ i)
+theorem mem_range_ι_of_X_notMem (i₀ i : (AlgebraicGeometry.projectiveLineGluingData k).J) (hne : i₀ ≠ i)
     (x : Spec (CommRingCat.of (Polynomial k)))
     (hx : (Polynomial.X : Polynomial k) ∉ (x : PrimeSpectrum (Polynomial k)).asIdeal) :
-    ((projectiveLineGluingData k).ι i₀) x ∈
-      Set.range ((projectiveLineGluingData k).ι i).base := by
+    ((AlgebraicGeometry.projectiveLineGluingData k).ι i₀) x ∈
+      Set.range ((AlgebraicGeometry.projectiveLineGluingData k).ι i).base := by
   obtain ⟨u, hu⟩ := gluingData_f_eq_iso_comp k i₀ i hne
   have hx' := (mem_range_puncturedChart_iff k).mpr hx
   obtain ⟨z, hz'⟩ : ∃ z : Spec (CommRingCat.of (LaurentPolynomial k)),
-      projectiveLinePuncturedChart k z = x := hx'
-  refine ⟨((projectiveLineGluingData k).t i₀ i ≫ (projectiveLineGluingData k).f i i₀) (u.inv z),
-    (((projectiveLineGluingData k).ι_eq_iff i₀ i x _).mpr ⟨u.inv z, ?_, rfl⟩).symm⟩
-  change ((projectiveLineGluingData k).f i₀ i) (u.inv z) = x
-  have h₂ : (u.hom ≫ projectiveLinePuncturedChart k) (u.inv z) = x := by
+      AlgebraicGeometry.projectiveLinePuncturedChart k z = x := hx'
+  refine ⟨((AlgebraicGeometry.projectiveLineGluingData k).t i₀ i ≫ (AlgebraicGeometry.projectiveLineGluingData k).f i i₀) (u.inv z),
+    (((AlgebraicGeometry.projectiveLineGluingData k).ι_eq_iff i₀ i x _).mpr ⟨u.inv z, ?_, rfl⟩).symm⟩
+  change ((AlgebraicGeometry.projectiveLineGluingData k).f i₀ i) (u.inv z) = x
+  have h₂ : (u.hom ≫ AlgebraicGeometry.projectiveLinePuncturedChart k) (u.inv z) = x := by
     rw [Scheme.Hom.comp_apply, Scheme.inv_hom_apply]
     exact hz'
   exact (congrArg (fun g => g (u.inv z)) hu).trans h₂
 
 /-- The image under a chart immersion of a closed set contained in the vanishing locus of the
 coordinate is closed in the projective line. -/
-theorem isClosed_image_ι (i₀ : (projectiveLineGluingData k).J)
-    {Z : Set ((projectiveLineGluingData k).U i₀)} (hZ : IsClosed Z)
+theorem isClosed_image_ι (i₀ : (AlgebraicGeometry.projectiveLineGluingData k).J)
+    {Z : Set ((AlgebraicGeometry.projectiveLineGluingData k).U i₀)} (hZ : IsClosed Z)
     (hZX : ∀ x ∈ Z, (Polynomial.X : Polynomial k) ∈ (x : PrimeSpectrum (Polynomial k)).asIdeal) :
-    IsClosed (((projectiveLineGluingData k).ι i₀) '' Z) := by
-  rw [← isOpen_compl_iff, (projectiveLineGluingData k).isOpen_iff]
+    IsClosed (((AlgebraicGeometry.projectiveLineGluingData k).ι i₀) '' Z) := by
+  rw [← isOpen_compl_iff, (AlgebraicGeometry.projectiveLineGluingData k).isOpen_iff]
   intro i
   rw [Set.preimage_compl, isOpen_compl_iff]
   obtain rfl | hne := eq_or_ne i₀ i
   · rwa [Set.preimage_image_eq _
-      ((projectiveLineGluingData k).ι i₀).isOpenEmbedding.injective]
+      ((AlgebraicGeometry.projectiveLineGluingData k).ι i₀).isOpenEmbedding.injective]
   · convert isClosed_empty
     ext y
     simp only [Set.mem_preimage, Set.mem_image, Set.mem_empty_iff_false, iff_false, not_exists,
@@ -196,7 +196,7 @@ theorem X_mem_of_mem_range_specMap_evalRingHom_zero
 /-- The range of an integral point obtained as the origin of a chart is the image of the
 origin. -/
 private theorem range_terminalFrom_comp_origin_comp
-    (c : Spec (CommRingCat.of (Polynomial (ULift.{u} ℤ))) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (c : Spec (CommRingCat.of (Polynomial (ULift.{u} ℤ))) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     Set.range (AlgebraicGeometry.specULiftZIsTerminal.from (⊤_ Scheme.{u}) ≫
         Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : ULift.{u} ℤ))) ≫ c) =
       c '' Set.range (Spec.map (CommRingCat.ofHom
@@ -206,8 +206,8 @@ private theorem range_terminalFrom_comp_origin_comp
     Set.image_univ]
 
 /-- The image of the origin under a chart immersion is closed in the projective line. -/
-private theorem isClosed_image_ι_origin (i₀ : (projectiveLineGluingData (ULift.{u} ℤ)).J) :
-    IsClosed (((projectiveLineGluingData (ULift.{u} ℤ)).ι i₀) ''
+private theorem isClosed_image_ι_origin (i₀ : (AlgebraicGeometry.projectiveLineGluingData (ULift.{u} ℤ)).J) :
+    IsClosed (((AlgebraicGeometry.projectiveLineGluingData (ULift.{u} ℤ)).ι i₀) ''
       Set.range (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : ULift.{u} ℤ))))) :=
   isClosed_image_ι (ULift.{u} ℤ) i₀
     (range_specMap_evalRingHom_zero.symm ▸
@@ -217,7 +217,7 @@ private theorem isClosed_image_ι_origin (i₀ : (projectiveLineGluingData (ULif
 /-- The zero point of `ℙ¹_ℤ` is the image of the origin of the first chart. -/
 theorem range_integralZeroSection :
     Set.range (integralZeroSection.{u}) =
-      (projectiveLineXChart (ULift.{u} ℤ)) ''
+      (AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)) ''
         Set.range (Spec.map (CommRingCat.ofHom
           (Polynomial.evalRingHom (0 : ULift.{u} ℤ)))) :=
   range_terminalFrom_comp_origin_comp _
@@ -225,7 +225,7 @@ theorem range_integralZeroSection :
 /-- The infinity point of `ℙ¹_ℤ` is the image of the origin of the second chart. -/
 theorem range_integralInfinitySection :
     Set.range (integralInfinitySection.{u}) =
-      (projectiveLineYChart (ULift.{u} ℤ)) ''
+      (AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)) ''
         Set.range (Spec.map (CommRingCat.ofHom
           (Polynomial.evalRingHom (0 : ULift.{u} ℤ)))) :=
   range_terminalFrom_comp_origin_comp _
@@ -234,13 +234,13 @@ theorem range_integralInfinitySection :
 theorem isClosed_range_integralZeroSection :
     IsClosed (Set.range (integralZeroSection.{u})) := by
   rw [range_integralZeroSection]
-  exact isClosed_image_ι_origin (projectiveLineXIndex (ULift.{u} ℤ))
+  exact isClosed_image_ι_origin (AlgebraicGeometry.projectiveLineXIndex (ULift.{u} ℤ))
 
 /-- The infinity point of `ℙ¹_ℤ` is a closed subset. -/
 theorem isClosed_range_integralInfinitySection :
     IsClosed (Set.range (integralInfinitySection.{u})) := by
   rw [range_integralInfinitySection]
-  exact isClosed_image_ι_origin (projectiveLineYIndex (ULift.{u} ℤ))
+  exact isClosed_image_ι_origin (AlgebraicGeometry.projectiveLineYIndex (ULift.{u} ℤ))
 
 end IntegralSections
 

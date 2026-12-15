@@ -101,97 +101,97 @@ public theorem residueDegree_comp_of_bijective {k : Type u} [Field k] {X X' : Sc
     (g : X' ⟶ X) (h : X ⟶ Spec (.of k)) (x' : X')
     (hbij : Function.Bijective (g.residueFieldMap x').hom) :
     residueDegree (g ≫ h) x' = residueDegree h (g x') := by
-  let : Algebra k (X.residueField (g x')) := (fieldToResidue h (g x')).hom.toAlgebra
-  let : Algebra k (X'.residueField x') := (fieldToResidue (g ≫ h) x').hom.toAlgebra
+  let : Algebra k (X.residueField (g x')) := (AlgebraicGeometry.fieldToResidue h (g x')).hom.toAlgebra
+  let : Algebra k (X'.residueField x') := (AlgebraicGeometry.fieldToResidue (g ≫ h) x').hom.toAlgebra
   let e : X.residueField (g x') ≃ₐ[k] X'.residueField x' :=
     AlgEquiv.ofBijective
       { toRingHom := (g.residueFieldMap x').hom
         commutes' := fun c => by
-          change _ = (fieldToResidue (g ≫ h) x').hom c
+          change _ = (AlgebraicGeometry.fieldToResidue (g ≫ h) x').hom c
           rw [fieldToResidue_comp]
           rfl } hbij
   exact e.toLinearEquiv.finrank_eq.symm
 
 section Pullback
 
-variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (q : T ⟶ S) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme} (q : T ⟶ S) (Λ : Type r) [CommRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{max (u + 1) r} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  (F : Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) r} Λ))
+      (ModuleCat.{max (u + 1) r} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) r} Λ))
 
 /-- The inverse image of the bounded site, read on Mathlib's site, is Mathlib's inverse image. -/
 public def sheafEquivSmallEtalePullObjIso :
-    (SmallEtale.sheafEquiv B T.obj T.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj
-        (smallEtalePullObj B q F) ≅
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B T.obj T.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj
+        (AlgebraicGeometry.smallEtalePullObj B q F) ≅
       (etaleModuleInverseImage.{u, r} Λ (fS B q)).obj
-        ((SmallEtale.sheafEquiv B S.obj S.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj F) :=
-  ((SmallEtale.sheafEquivPullbackBaseChangeIso B q (ModuleCat.{max (u + 1) r} Λ)
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj F) :=
+  ((AlgebraicGeometry.SmallEtale.sheafEquivPullbackBaseChangeIso B q (ModuleCat.{max (u + 1) r} Λ)
     (etaleModuleInverseImageAdj.{u, r} Λ (fS B q))
     (Functor.sheafAdjunctionContinuous (AlgebraicGeometry.smallEtaleBaseChange B q)
-      (ModuleCat.{max (u + 1) r} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property))).app F).symm
+      (ModuleCat.{max (u + 1) r} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property))).app F).symm
 
 /-- **The stalk of an inverse image is the stalk at the image geometric point.** -/
-public def etaleModuleStalk_smallEtalePullObjIso (s : GeometricPoint T.obj) :
-    (etaleModuleStalkFunctor.{u, max (u + 1) r, r} B T Λ s).obj (smallEtalePullObj B q F) ≅
-      (etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ (s.map (fS B q))).obj F :=
-  ((sheafEquivCompSheafFiberIso.{u, max (u + 1) r, r} B T Λ s).app
-      (smallEtalePullObj B q F)).symm ≪≫
+public def etaleModuleStalk_smallEtalePullObjIso (s : AlgebraicGeometry.GeometricPoint T.obj) :
+    (AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B T Λ s).obj (AlgebraicGeometry.smallEtalePullObj B q F) ≅
+      (AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ (s.map (fS B q))).obj F :=
+  ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, max (u + 1) r, r} B T Λ s).app
+      (AlgebraicGeometry.smallEtalePullObj B q F)).symm ≪≫
     ((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)).mapIso
       (sheafEquivSmallEtalePullObjIso B q Λ F) ≪≫
     (etaleModuleStalkPullbackIso Λ (fS B q) s.hom).app _ ≪≫
-    (sheafEquivCompSheafFiberIso.{u, max (u + 1) r, r} B S Λ (s.map (fS B q))).app F
+    (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, max (u + 1) r, r} B S Λ (s.map (fS B q))).app F
 
 /-- The stalks of an inverse image are finite when those of the sheaf are. -/
 public theorem finite_etaleModuleStalk_smallEtalePullObj
-    (hfin : ∀ s : GeometricPoint S.obj,
-      Module.Finite Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ s).obj F))
-    (s : GeometricPoint T.obj) :
+    (hfin : ∀ s : AlgebraicGeometry.GeometricPoint S.obj,
+      Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ s).obj F))
+    (s : AlgebraicGeometry.GeometricPoint T.obj) :
     Module.Finite Λ
-      ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B T Λ s).obj (smallEtalePullObj B q F)) :=
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B T Λ s).obj (AlgebraicGeometry.smallEtalePullObj B q F)) :=
   have := hfin (s.map (fS B q))
   Module.Finite.equiv (etaleModuleStalk_smallEtalePullObjIso B q Λ F s).symm.toLinearEquiv
 
 /-- The stalks of an inverse image are projective when those of the sheaf are. -/
 public theorem projective_etaleModuleStalk_smallEtalePullObj
-    (hproj : ∀ s : GeometricPoint S.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ s).obj F))
-    (s : GeometricPoint T.obj) :
+    (hproj : ∀ s : AlgebraicGeometry.GeometricPoint S.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ s).obj F))
+    (s : AlgebraicGeometry.GeometricPoint T.obj) :
     Module.Projective Λ
-      ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B T Λ s).obj (smallEtalePullObj B q F)) :=
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B T Λ s).obj (AlgebraicGeometry.smallEtalePullObj B q F)) :=
   have := hproj (s.map (fS B q))
   Module.Projective.of_equiv (etaleModuleStalk_smallEtalePullObjIso B q Λ F s).symm.toLinearEquiv
 
 /-- **The local factor of an inverse image** at a closed point whose residue field maps
 isomorphically onto that of its image. -/
 public theorem charSeries_closedPointFrobenius_smallEtalePullObj
-    (hfin : ∀ s : GeometricPoint S.obj,
-      Module.Finite Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ s).obj F))
-    (hproj : ∀ s : GeometricPoint S.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ s).obj F))
+    (hfin : ∀ s : AlgebraicGeometry.GeometricPoint S.obj,
+      Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ s).obj F))
+    (hproj : ∀ s : AlgebraicGeometry.GeometricPoint S.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B S Λ s).obj F))
     {k : Type u} [Field k] [Finite k] (gS : S.obj ⟶ Spec (.of k)) [LocallyOfFiniteType gS]
     (gT : T.obj ⟶ Spec (.of k)) [LocallyOfFiniteType gT] (t : closedPoints T.obj)
     (ht : (fS B q) t.val ∈ closedPoints S.obj)
     (hbij : Function.Bijective ((fS B q).residueFieldMap t.val).hom) (n : ℕ) :
-    haveI := finite_sheafFiber_sheafEquiv B T Λ (geometricPointAt T.obj t.val)
-      (smallEtalePullObj B q F) (finite_etaleModuleStalk_smallEtalePullObj B q Λ F hfin _)
-    haveI := projective_sheafFiber_sheafEquiv B T Λ (smallEtalePullObj B q F)
+    haveI := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B T Λ (geometricPointAt T.obj t.val)
+      (AlgebraicGeometry.smallEtalePullObj B q F) (finite_etaleModuleStalk_smallEtalePullObj B q Λ F hfin _)
+    haveI := projective_sheafFiber_sheafEquiv B T Λ (AlgebraicGeometry.smallEtalePullObj B q F)
       (geometricPointAt T.obj t.val) (projective_etaleModuleStalk_smallEtalePullObj B q Λ F hproj _)
-    haveI := finite_sheafFiber_sheafEquiv B S Λ (geometricPointAt S.obj ((fS B q) t.val))
+    haveI := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B S Λ (geometricPointAt S.obj ((fS B q) t.val))
       F (hfin _)
     haveI := projective_sheafFiber_sheafEquiv B S Λ F
       (geometricPointAt S.obj ((fS B q) t.val)) (hproj _)
     ProjectiveDeterminant.charSeries
-        (closedPointFrobenius.{u, max (u + 1) r, r} B T Λ (smallEtalePullObj B q F) gT t) n =
+        (closedPointFrobenius.{u, max (u + 1) r, r} B T Λ (AlgebraicGeometry.smallEtalePullObj B q F) gT t) n =
       ProjectiveDeterminant.charSeries
         (closedPointFrobenius.{u, max (u + 1) r, r} B S Λ F gS ⟨_, ht⟩) n := by
-  have := finite_sheafFiber_sheafEquiv B T Λ (geometricPointAt T.obj t.val)
-    (smallEtalePullObj B q F) (finite_etaleModuleStalk_smallEtalePullObj B q Λ F hfin _)
-  have := projective_sheafFiber_sheafEquiv B T Λ (smallEtalePullObj B q F)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B T Λ (geometricPointAt T.obj t.val)
+    (AlgebraicGeometry.smallEtalePullObj B q F) (finite_etaleModuleStalk_smallEtalePullObj B q Λ F hfin _)
+  have := projective_sheafFiber_sheafEquiv B T Λ (AlgebraicGeometry.smallEtalePullObj B q F)
     (geometricPointAt T.obj t.val) (projective_etaleModuleStalk_smallEtalePullObj B q Λ F hproj _)
-  have := finite_sheafFiber_sheafEquiv B S Λ (geometricPointAt S.obj ((fS B q) t.val))
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B S Λ (geometricPointAt S.obj ((fS B q) t.val))
     F (hfin _)
   have := projective_sheafFiber_sheafEquiv B S Λ F
     (geometricPointAt S.obj ((fS B q) t.val)) (hproj _)
@@ -201,24 +201,24 @@ public theorem charSeries_closedPointFrobenius_smallEtalePullObj
     (A := ModuleCat.{max (u + 1) r} Λ) |>.mapIso (sheafEquivSmallEtalePullObjIso B q Λ F)
   have : Module.Finite Λ ((Scheme.pointSmallEtale (geometricPointAt T.obj t.val).hom).sheafFiber
       (A := ModuleCat.{max (u + 1) r} Λ) |>.obj ((etaleModuleInverseImage.{u, r} Λ
-        (fS B q)).obj ((SmallEtale.sheafEquiv B S.obj S.property
+        (fS B q)).obj ((AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property
           (ModuleCat.{max (u + 1) r} Λ)).functor.obj F))) :=
     Module.Finite.equiv φ.toLinearEquiv
   have : Module.Projective Λ ((Scheme.pointSmallEtale (geometricPointAt T.obj t.val).hom).sheafFiber
       (A := ModuleCat.{max (u + 1) r} Λ) |>.obj ((etaleModuleInverseImage.{u, r} Λ
-        (fS B q)).obj ((SmallEtale.sheafEquiv B S.obj S.property
+        (fS B q)).obj ((AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property
           (ModuleCat.{max (u + 1) r} Λ)).functor.obj F))) :=
     Module.Projective.of_equiv φ.toLinearEquiv
   have hnat := frobeniusStalk_naturality (ModuleCat.{max (u + 1) r} Λ) T.obj t.val
     (sheafEquivSmallEtalePullObjIso B q Λ F).hom
-  have h : closedPointFrobenius.{u, max (u + 1) r, r} B T Λ (smallEtalePullObj B q F) gT t =
+  have h : closedPointFrobenius.{u, max (u + 1) r, r} B T Λ (AlgebraicGeometry.smallEtalePullObj B q F) gT t =
       φ.toLinearEquiv.symm.conj (frobeniusStalk (ModuleCat.{max (u + 1) r} Λ) T.obj t.val
         ((etaleModuleInverseImage.{u, r} Λ (fS B q)).obj
-          ((SmallEtale.sheafEquiv B S.obj S.property
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property
             (ModuleCat.{max (u + 1) r} Λ)).functor.obj F))).hom := by
     have h' : frobeniusStalk (ModuleCat.{max (u + 1) r} Λ) T.obj t.val
-        ((SmallEtale.sheafEquiv B T.obj T.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj
-          (smallEtalePullObj B q F)) = φ.hom ≫ frobeniusStalk (ModuleCat.{max (u + 1) r} Λ) T.obj
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B T.obj T.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj
+          (AlgebraicGeometry.smallEtalePullObj B q F)) = φ.hom ≫ frobeniusStalk (ModuleCat.{max (u + 1) r} Λ) T.obj
             t.val _ ≫ φ.inv := by
       change _ = (Scheme.pointSmallEtale (geometricPointAt T.obj t.val).hom).sheafFiber.map
         (sheafEquivSmallEtalePullObjIso B q Λ F).hom ≫ _ ≫ φ.inv
@@ -235,25 +235,25 @@ end Pullback
 
 section Stratification
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{max (u + 1) r} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
-  (hfin : ∀ s : GeometricPoint X.obj,
-    Module.Finite Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj F))
-  (hproj : ∀ s : GeometricPoint X.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj F))
+      (ModuleCat.{max (u + 1) r} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
+  (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj F))
+  (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj F))
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  (s : ConstructibleStratification B X ⊤)
+  (s : AlgebraicGeometry.ConstructibleStratification B X ⊤)
 
 omit [Finite k] in
 include f in
 /-- A point of a stratum is closed exactly when its image is. -/
 public theorem isClosed_singleton_stratum_iff (i : Fin s.n) (z : (s.piece i).obj) :
-    IsClosed ({z} : Set (s.piece i).obj) ↔
-      IsClosed ({(fS B (s.inclusion i)) z} : Set X.obj) := by
+    _root_.IsClosed ({z} : Set (s.piece i).obj) ↔
+      _root_.IsClosed ({(fS B (s.inclusion i)) z} : Set X.obj) := by
   have : IsImmersion (fS B (s.inclusion i)) := s.isImmersion i
   have : JacobsonSpace X.obj := LocallyOfFiniteType.jacobsonSpace f
   constructor
@@ -286,7 +286,7 @@ public def stratificationClosedPointsEquiv :
         rw [← s.covers, TopologicalSpace.Opens.coe_top]
         trivial
       obtain ⟨i, z, hz⟩ := Set.mem_iUnion.1 hx
-      have hzc : IsClosed ({z} : Set (s.piece i).obj) :=
+      have hzc : _root_.IsClosed ({z} : Set (s.piece i).obj) :=
         (isClosed_singleton_stratum_iff B X f s i z).2 (by
           rw [show (fS B (s.inclusion i)) z = x.val from hz]
           exact x.property)
@@ -316,7 +316,7 @@ public theorem lFunctionOfFiniteProjectiveStalks_eq_prod_stratification :
         haveI := noetherianSpace_stratum B X f s i
         haveI : IsImmersion (fS B (s.inclusion i)) := s.isImmersion i
         lFunctionOfFiniteProjectiveStalks.{u, max (u + 1) r, r} B (s.piece i) Λ
-          (smallEtalePullObj B (s.inclusion i) F) (fS B (s.inclusion i) ≫ f)
+          (AlgebraicGeometry.smallEtalePullObj B (s.inclusion i) F) (fS B (s.inclusion i) ≫ f)
           (finite_etaleModuleStalk_smallEtalePullObj B (s.inclusion i) Λ F hfin)
           (projective_etaleModuleStalk_smallEtalePullObj B (s.inclusion i) Λ F hproj) := by
   refine EulerSystem.eulerProduct_eq_prod_of_sigmaEquiv _ _
@@ -335,16 +335,16 @@ public theorem lFunctionOfFiniteProjectiveStalks_eq_prod_stratification :
 
 /-- **`L(X, F) = ∏_i L(Z_i, F|_{Z_i})` for a constructible flat sheaf** (Tag 03UV on `X`). -/
 public theorem constructibleFlatLFunction_eq_prod_stratification
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{max (u + 1) r} Λ)]
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
     constructibleFlatLFunction B X Λ F f hF =
       ∏ i : Fin s.n,
         haveI := noetherianSpace_stratum B X f s i
         haveI : IsImmersion (fS B (s.inclusion i)) := s.isImmersion i
         lFunctionOfFiniteProjectiveStalks.{u, max (u + 1) r, r} B (s.piece i) Λ
-          (smallEtalePullObj B (s.inclusion i) F) (fS B (s.inclusion i) ≫ f)
+          (AlgebraicGeometry.smallEtalePullObj B (s.inclusion i) F) (fS B (s.inclusion i) ≫ f)
           (finite_etaleModuleStalk_smallEtalePullObj B (s.inclusion i) Λ F
             (finite_etaleModuleStalk_of_isConstructibleFlatModuleSheaf B X Λ F hF))
           (projective_etaleModuleStalk_smallEtalePullObj B (s.inclusion i) Λ F

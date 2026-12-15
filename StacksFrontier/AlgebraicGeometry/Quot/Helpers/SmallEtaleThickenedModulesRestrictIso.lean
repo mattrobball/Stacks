@@ -26,10 +26,11 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules (hom_ext_moduleSheafFunctor)
 
 universe v u v₁ u₁ v₂ u₂ w
@@ -54,14 +55,14 @@ theorem restrictIso_hom_comp_map_hom_app_eq
     (θ : (D.baseHom.comp (pushforwardRingToposHom i₂ X.O)).toToposHom.pushforward ≅
       (pushforwardRingToposHom i₁ X.O).toToposHom.pushforward)
     (hE : ∀ M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O),
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i₁))).map
           (E.hom.app M) =
-        θ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
+        θ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
     (C : i₂.pushforwardModules ⋙ D.j.pushforwardModules ≅ i₁.pushforwardModules)
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hC : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y₁.O)).map
+    (hC : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y₁.O)).map
           (C.hom.app M) =
-        θ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
+        θ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
     (D.restrictIso ((thickenedModulesFunctor i₂).obj M)).hom ≫
         (structureRestrict i₁).map (E.hom.app M) = C.hom.app M := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U ↦
@@ -72,12 +73,13 @@ theorem restrictIso_hom_comp_map_hom_app_eq
 end Deformation.ToposThickening.ThickeningTargetMorphism
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.ToposThickening
 
 universe u'
 
-variable {B : BigFppfSite.{u'}} {S : Scheme.{u'}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u'}} {S : AlgebraicGeometry.Scheme.{u'}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **`g_*f_* ≅ (f ≫ g)_*` of Stacks 03LU is `g_*f_* ≅ (f ≫ g)_*` on underlying sheaves of
@@ -86,11 +88,11 @@ theorem moduleSheafFunctor_map_modulePushforwardCompIso'_hom_app
     (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : SheafOfModules.{u'} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS X).O)) :
-    (Sheaf.moduleSheafFunctor.{u', u', u' + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u', u', u' + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos B S hS Z).O)).map
           ((modulePushforwardCompIso' B S hS f g).hom.app M) =
       (smallEtaleThickeningTargetPushforwardIso f g (f ≫ g) rfl).hom.app
-        (Sheaf.moduleSheaf.{u', u', u' + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+        (CategoryTheory.Sheaf.moduleSheaf.{u', u', u' + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedTopos B S hS X).O) M) := by
   have h1 := RingedToposHom.moduleSheafFunctor_map_pushforwardModulesCompIso_inv_app
     (smallEtaleRingedToposHom B S hS f) (smallEtaleRingedToposHom B S hS g) M
@@ -98,7 +100,7 @@ theorem moduleSheafFunctor_map_modulePushforwardCompIso'_hom_app
       (compRingedToposHom B S hS f g) (smallEtaleRingedToposHom B S hS (f ≫ g))
       (compToposPushforwardIso B S hS f g) (compStructureRingMap B S hS f g)
       (ringSheafMap_compStructureRingMap B S hS f g) (structureRingMap_comp B S hS f g) M
-  exact ((Sheaf.moduleSheafFunctor.{u', u', u' + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+  exact ((CategoryTheory.Sheaf.moduleSheafFunctor.{u', u', u' + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
     (smallEtaleRingedTopos B S hS Z).O)).map_comp _ _).trans ((congrArg₂ (· ≫ ·) h1 h2).trans
       ((Category.id_comp _).trans (Category.comp_id _).symm))
 
@@ -123,3 +125,4 @@ theorem restrictIso_hom_comp_map_smallEtaleThickenedModulesCompIso_hom_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

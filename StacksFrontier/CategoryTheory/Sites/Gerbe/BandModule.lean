@@ -29,11 +29,13 @@ presheaf of `R`-modules (`CategoryTheory.Functor.exists_bandSmul`).
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe w w' v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
   (p : 𝒮 ⥤ 𝒞) [p.IsPreFibered] (J : GrothendieckTopology 𝒞)
@@ -70,7 +72,7 @@ variable
     pullbackFiberHom (smul U x r a) g = smul V (pullbackFiber p x g) (R.map g.op r)
       (pullbackFiberHom a g))
   (hsh : Presieve.IsSheaf J (𝒢.obj ⋙ forget CommGrpCat.{w}))
-  (hne : p.LocallyNonempty J)
+  (hne : (LocallyNonempty p J))
   (hlc : ∀ (U : 𝒞) (x y : p.Fiber U), ∃ S ∈ J U, ∀ ⦃V : 𝒞⦄ (f : V ⟶ U), S f →
     Nonempty (pullbackFiber p x f ≅ pullbackFiber p y f))
 
@@ -176,7 +178,7 @@ variable
     pullbackFiberHom (smul U x r a) g = smul V (pullbackFiber p x g) (R.map g.op r)
       (pullbackFiberHom a g))
   (hsh : Presieve.IsSheaf J (𝒢.obj ⋙ forget CommGrpCat.{w}))
-  (hne : p.LocallyNonempty J)
+  (hne : (LocallyNonempty p J))
   (hlc : ∀ (U : 𝒞) (x y : p.Fiber U), ∃ S ∈ J U, ∀ ⦃V : 𝒞⦄ (f : V ⟶ U), S f →
     Nonempty (pullbackFiber p x f ≅ pullbackFiber p y f))
 
@@ -237,7 +239,7 @@ theorem exists_bandSmul :
       map_mul (ConcreteCategory.hom (𝒢.obj.map g.op)) (bsmul U r a) (bsmul U r b), hΘmul, spec,
       spec, hcomp]
   · rw [spec, map_one (ConcreteCategory.hom (𝒢.obj.map g.op)), Θ_one hΘmul, hid]
-  · rw [spec, map_add (ConcreteCategory.hom (R.map g.op)) r s, hadd,
+  · rw [spec, _root_.map_add (ConcreteCategory.hom (R.map g.op)) r s, hadd,
       map_mul (ConcreteCategory.hom (𝒢.obj.map g.op)), hΘmul, spec, spec]
   · rw [spec, map_zero (ConcreteCategory.hom (R.map g.op)), hzero,
       map_one (ConcreteCategory.hom (𝒢.obj.map g.op)), Θ_one hΘmul]
@@ -248,3 +250,4 @@ theorem exists_bandSmul :
 end Module
 
 end CategoryTheory.Functor
+end Stacks

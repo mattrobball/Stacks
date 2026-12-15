@@ -138,7 +138,7 @@ equivalently the canonical map `K ⊗_A B → L` is an isomorphism, so the fibre
 Indeed `K ⊗_A B` is the localization of `B` at that image (`IsLocalization.tensorRight`); the
 image consists of nonzerodivisors, so `K ⊗_A B` is a domain; and it is integral over the field
 `K`, hence itself a field, so every nonzero element of `B` is already inverted in it. -/
-theorem IsLocalization.algebraMapSubmonoid_nonZeroDivisors_of_isIntegral
+theorem _root_.Stacks.IsLocalization.algebraMapSubmonoid_nonZeroDivisors_of_isIntegral
     (A B : Type*) [CommRing A] [IsDomain A] [CommRing B] [IsDomain B] [Algebra A B]
     [FaithfulSMul A B] [Algebra.IsIntegral A B] (K : Type*) [Field K] [Algebra A K]
     [IsFractionRing A K] (L : Type*) [CommRing L] [Algebra B L] [IsFractionRing B L] :
@@ -167,7 +167,7 @@ end GenericFibre
 /-- An ideal of an algebra `S` over a domain `R` misses the image of the nonzero elements of `R`
 exactly when it contracts to the zero ideal of `R`. Geometrically: a point of `Spec S` lies in
 the fibre over the generic point of `Spec R` exactly when it dominates `Spec R`. -/
-theorem Ideal.disjoint_algebraMapSubmonoid_nonZeroDivisors_iff_under_eq_bot
+theorem _root_.Stacks.Ideal.disjoint_algebraMapSubmonoid_nonZeroDivisors_iff_under_eq_bot
     {R S : Type*} [CommRing R] [IsDomain R] [CommRing S] [Algebra R S] (P : Ideal S) :
     Disjoint (Algebra.algebraMapSubmonoid S R⁰ : Set S) (P : Set S) ↔ P.under R = ⊥ := by
   rw [Set.disjoint_left, Submodule.eq_bot_iff]

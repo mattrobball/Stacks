@@ -150,15 +150,17 @@ relative notion of the same name — the source's conclusion is about `U ⟶ �
 * [Stacks Project, Tag 0CIL](https://stacks.math.columbia.edu/tag/0CIL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open substacks and their points -/
 
@@ -181,7 +183,7 @@ abbrev OpenSubstack.pointSet {𝒰 : AlgebraicStacks.{u, w} B S hS} (W : OpenSub
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- The site object on `Spec k` over `S`, as `Stacks 06PU` spells it. -/
 abbrev fieldPointObject : BigFppfOver B S hS :=
@@ -323,3 +325,4 @@ theorem exists_openSubstack_isEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

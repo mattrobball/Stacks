@@ -43,6 +43,7 @@ arrows `B → A_i` of `WAdm^{count}`.
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -100,3 +101,4 @@ public theorem isTaut_pi {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopol
 end TopologicalRing
 
 end
+end Stacks

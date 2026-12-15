@@ -18,11 +18,13 @@ annihilator: `εa = 0` exactly when `a ∈ εA`.
   `mul_eq_zero_iff_mem_span_of_algEquiv_dualNumber`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TrivSqZeroExt
 
 namespace DualNumber
+open scoped _root_.DualNumber
 
 variable {k : Type*} [Field k]
 
@@ -83,3 +85,4 @@ theorem IsLocalRing.maximalIdeal_eq_span_of_algEquiv_dualNumber :
 end Transport
 
 end
+end Stacks

@@ -49,15 +49,17 @@ rather than by an expensive unfolding of `SheafOfModules.restrictScalars`.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u v u₁ v₁ w₁
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, max u v}) {U V : X.C} (f : V ⟶ U)
 
@@ -158,3 +160,4 @@ public def relocalizationPullbackIsoOverMap :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

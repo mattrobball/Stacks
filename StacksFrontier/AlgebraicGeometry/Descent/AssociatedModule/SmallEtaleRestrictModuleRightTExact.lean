@@ -142,17 +142,19 @@ instance at `ε` of no tag of its own.
 * [Stacks Project, Tag 0D6S](https://stacks.math.columbia.edu/tag/0D6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
   (exists_quasiIso_isKInjective_sheafOfModules)
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheaf B S hS))]
   [HasDerivedCategory.{w} (SheafOfModules.{u} S.ringCatSheaf)]
 
@@ -167,7 +169,7 @@ those vanish on a module quasi-coherent on the site by
 `AlgebraicGeometry.SmallEtale.isZero_rightDerived_restrictModuleOfSheaf`, which is
 [Stacks, Tag 03DW] at `ε`. -/
 theorem isLE_derivedRestrictModule_obj_single_of_isQuasicoherentOnSite
-    (M : SheafOfModules.{u} (structureSheaf B S hS)) (hM : M.IsQuasicoherentOnSite) (n : ℤ) :
+    (M : SheafOfModules.{u} (structureSheaf B S hS)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (n : ℤ) :
     ((derivedRestrictModule.{w, w} B S hS).obj
       ((DerivedCategory.singleFunctor _ n).obj M)).IsLE n := by
   rw [DerivedCategory.isLE_iff]
@@ -189,8 +191,8 @@ hypothesis-free left t-exactness `AlgebraicGeometry.SmallEtale.isGE_derivedRestr
 says that `Rε_*` is t-exact there. -/
 theorem isLE_derivedRestrictModule_obj_of_isGE
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheaf B S hS)) i).obj E).IsQuasicoherentOnSite)
+    (hE : ∀ i : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (SheafOfModules.{u} (structureSheaf B S hS)) i).obj E)))
     (a b : ℤ) (ha : E.IsGE a) (hb : E.IsLE b) :
     ((derivedRestrictModule.{w, w} B S hS).obj E).IsLE b := by
   have := ha
@@ -218,8 +220,8 @@ with quasi-coherent cohomology, so `isLE_derivedRestrictModule_obj_of_isGE` puts
 The unbounded case is not proved; see the module documentation for the one step it needs. -/
 theorem isIso_homologyRestrictModuleEdge_app_of_bounded (i : ℤ)
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheaf B S hS)) n).obj E).IsQuasicoherentOnSite)
+    (hE : ∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (SheafOfModules.{u} (structureSheaf B S hS)) n).obj E)))
     (a b : ℤ) (ha : E.IsGE a) (hb : E.IsLE b) :
     IsIso ((homologyRestrictModuleEdge.{w} B S hS i).app E) := by
   have := ha
@@ -228,8 +230,8 @@ theorem isIso_homologyRestrictModuleEdge_app_of_bounded (i : ℤ)
   have hFGE : F.IsGE a := inferInstanceAs (((DerivedCategory.TStructure.t.truncLT i).obj E).IsGE a)
   have hFLE : F.IsLE (i - 1) :=
     DerivedCategory.TStructure.t.isLE_of_le _ (i - 1) (i - 1) le_rfl
-  have hFq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheaf B S hS)) n).obj F).IsQuasicoherentOnSite := by
+  have hFq : ∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (SheafOfModules.{u} (structureSheaf B S hS)) n).obj F)) := by
     intro n
     by_cases hn : n < i
     · have := DerivedCategory.isIso_homologyMap_mor₁_of_isGE₃
@@ -273,8 +275,8 @@ the direct image along `ε` of a module quasi-coherent on the site is quasi-cohe
 `AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule`. -/
 theorem isQuasicoherent_homology_derivedRestrictModule_of_bounded (i : ℤ)
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheaf B S hS)) n).obj E).IsQuasicoherentOnSite)
+    (hE : ∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (SheafOfModules.{u} (structureSheaf B S hS)) n).obj E)))
     (a b : ℤ) (ha : E.IsGE a) (hb : E.IsLE b) :
     ((DerivedCategory.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf) i).obj
       ((derivedRestrictModule.{w, w} B S hS).obj E)).IsQuasicoherent := by
@@ -289,8 +291,8 @@ theorem isQuasicoherent_homology_derivedRestrictModule_of_bounded (i : ℤ)
 This is `isQuasicoherent_homology_derivedRestrictModule_of_bounded` read in every degree. -/
 theorem derivedRestrictModule_mem_of_bounded
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheaf B S hS)) n).obj E).IsQuasicoherentOnSite)
+    (hE : ∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (SheafOfModules.{u} (structureSheaf B S hS)) n).obj E)))
     (a b : ℤ) (ha : E.IsGE a) (hb : E.IsLE b) :
     DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)
       ((derivedRestrictModule.{w, w} B S hS).obj E) :=
@@ -299,3 +301,4 @@ theorem derivedRestrictModule_mem_of_bounded
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

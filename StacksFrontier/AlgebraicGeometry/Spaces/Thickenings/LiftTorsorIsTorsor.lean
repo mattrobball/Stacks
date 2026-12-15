@@ -50,15 +50,17 @@ statement, already accounted for on `AlgebraicGeometry.Space.liftsSubfunctor` an
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 /-- **The sheaf of lifts is locally nonempty**, granted that `q` is smooth: every étale chart of
@@ -105,3 +107,4 @@ theorem isTorsor_liftPseudoTorsor {p : X' ⟶ Bb} {q : Y ⟶ Bb}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

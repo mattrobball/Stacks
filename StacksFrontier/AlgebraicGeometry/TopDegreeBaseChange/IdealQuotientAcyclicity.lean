@@ -190,7 +190,7 @@ theorem isZero_rightDerived_cokernel_idealMultiples_of_dim_le
     (S : Set (X : Type u)) (hS : IsClosed S) [NoetherianSpace S] {d p : ℕ}
     (hdim : topologicalKrullDim S ≤ (d : WithBot ℕ∞)) (hp : d < p)
     (hzl : ∀ x : (X : Type u), x ∉ S → ∃ a ∈ I, x ∈ X.basicOpen a) :
-    IsZero (((moduleGlobalSections X).rightDerived p).obj (cokernel (idealMultiples X I F))) :=
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj (cokernel (idealMultiples X I F))) :=
   Stacks.CohomologyVanishing.isZero_rightDerived_moduleGlobalSections_of_forall_stalk_isZero
     X S hS hdim hp _ fun x hx => isZero_stalk_cokernel_idealMultiples X I F (hzl x hx)
 
@@ -202,7 +202,7 @@ theorem isZero_rightDerivedPlus_cokernel_idealMultiples_of_dim_le
     (S : Set (X : Type u)) (hS : IsClosed S) [NoetherianSpace S] {d : ℕ} {i : ℤ}
     (hdim : topologicalKrullDim S ≤ (d : WithBot ℕ∞)) (hi : (d : ℤ) < i)
     (hzl : ∀ x : (X : Type u), x ∉ S → ∃ a ∈ I, x ∈ X.basicOpen a) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus i).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) i)).obj
       (cokernel (idealMultiples X I F))) :=
   Stacks.CohomologyVanishing.isZero_rightDerivedPlus_moduleGlobalSections_of_forall_stalk_isZero
     X S hS hdim hi _ fun x hx => isZero_stalk_cokernel_idealMultiples X I F (hzl x hx)
@@ -268,7 +268,7 @@ theorem isZero_rightDerived_cokernel_idealMultiples_baseMaximalIdeal [IsNoetheri
     {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] (F : X.Modules) {d p : ℕ}
     (hdim : topologicalKrullDim (f.fiber (IsLocalRing.closedPoint A)) ≤ (d : WithBot ℕ∞))
     (hp : d < p) :
-    IsZero (((moduleGlobalSections X).rightDerived p).obj
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj
       (cokernel (idealMultiples X (baseMaximalIdeal f) F))) := by
   have _ : IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have _ : CompactSpace (X : Type u) := QuasiCompact.compactSpace_of_compactSpace f

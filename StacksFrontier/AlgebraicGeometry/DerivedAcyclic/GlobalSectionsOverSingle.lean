@@ -16,18 +16,20 @@ module `Γ(X, F)` placed in degree zero, in `D(A)`.
 * `AlgebraicGeometry.derivedGlobalSectionsOverSingleIso`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology (sectionsFunctor)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
   [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)]
 
 /-- **`RΓ(X, F[0]) = Γ(X, F)[0]`** for a quasi-coherent module `F` without higher cohomology,
@@ -44,9 +46,9 @@ def derivedGlobalSectionsOverSingleIso (F : X.Modules) [hqcF : F.IsQuasicoherent
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 F).symm hqcF
     · exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_isZero
         (HomologicalComplex.isZero_single_obj_X _ _ _ _ hn)
-  have hacyclic : ∀ n, (sectionsFunctor X ⊤).rightAcyclic (K.X n) := fun n => by
+  have hacyclic : ∀ n, (CategoryTheory.Functor.rightAcyclic (sectionsFunctor X ⊤) (K.X n)) := fun n => by
     rcases eq_or_ne n 0 with rfl | hn
-    · exact (sectionsFunctor X ⊤).rightAcyclic.prop_of_iso
+    · exact (CategoryTheory.Functor.rightAcyclic (sectionsFunctor X ⊤)).prop_of_iso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 F).symm
         ((CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ F).2 hF)
     · refine (CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ _).2 fun p hp => ?_
@@ -68,3 +70,4 @@ def derivedGlobalSectionsOverSingleIso (F : X.Modules) [hqcF : F.IsQuasicoherent
 end AlgebraicGeometry
 
 end
+end Stacks

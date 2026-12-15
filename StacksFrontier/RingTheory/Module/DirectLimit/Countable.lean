@@ -561,7 +561,7 @@ presented modules says exactly that `M` is Mittag-Leffler — and that `M` is sp
 set. Then there is a nonempty countable directed subset `J' ⊆ J` such that `M`, with the canonical
 maps `M i → M` for `i ∈ J'`, is a colimit of the restricted system: `M = colim_{i ∈ J'} M i`. -/
 @[stacks 059W "Mittag-Leffler as 059E (3); finite presentation of the members is unused"]
-public theorem ModuleCat.exists_countable_directedOn_isColimit_whisker
+public theorem _root_.Stacks.ModuleCat.exists_countable_directedOn_isColimit_whisker
     {R : Type u} [Ring R] [Small.{w} R] {J : Type v} [Preorder J] [IsDirectedOrder J] [Nonempty J]
     {F : J ⥤ ModuleCat.{w} R}
     (hfac : ∀ i : J, ∃ (j : J) (u : i ⟶ j), ∀ (k : J) (v : i ⟶ k),

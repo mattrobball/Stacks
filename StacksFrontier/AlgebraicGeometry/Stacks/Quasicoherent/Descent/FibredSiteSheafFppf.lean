@@ -60,17 +60,19 @@ available at every object.
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The restriction of a quasi-coherent module on `𝒳_τ` to `𝒳/x` is a sheaf for the localized
 inherited fppf topology.**  Its inverse image on `(Sch/U)_τ`, `U` the scheme `x` lies over, is
@@ -81,7 +83,7 @@ sites `𝒳_τ/x ≌ (Sch/U)_τ` of Stacks 06WI carries that back, its functor b
 two localized fppf topologies. -/
 public theorem isSheaf_fppf_over_of_isQuasicoherentOnSite (τ : SiteKind)
     {M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ)}
-    (hM : M.IsQuasicoherentOnSite) (x : 𝒳) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (x : 𝒳) :
     Presheaf.IsSheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
       ((Over.forget x).op ⋙ M.val.presheaf) := by
   have hbig : Presheaf.IsSheaf (BigFppfOver.topology B (baseScheme' B S hS p x)
@@ -107,3 +109,4 @@ public theorem isSheaf_fppf_over_of_isQuasicoherentOnSite (τ : SiteKind)
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

@@ -70,7 +70,7 @@ Noetherian. -/
 @[ega "I 6.1.4" "special case"]
 local instance isLocallyNoetherian_idealSheafData_subscheme {X : Scheme.{u}}
     [IsLocallyNoetherian X] (J : X.IdealSheafData) : IsLocallyNoetherian J.subscheme :=
-  isLocallyNoetherian_of_isImmersion J.subschemeι
+  AlgebraicGeometry.isLocallyNoetherian_of_isImmersion J.subschemeι
 
 section Dictionary
 
@@ -87,7 +87,7 @@ a unit `f` of the total ring of fractions of `O` the order of vanishing of `f` a
 induced identification of `Frac(O ⧸ 𝔭)` with the function field of `Y`. -/
 theorem minimalPrimeOrd_eq_ord_of_ringEquiv_stalk (p : minimalPrimes (X.presheaf.stalk x))
     (hdim : ringKrullDim (X.presheaf.stalk x ⧸ (p : Ideal (X.presheaf.stalk x))) = 1)
-    {Y : Scheme.{u}} [IsIntegral Y] [IsLocallyNoetherian Y] {z : Y}
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] {z : Y}
     (e : (X.presheaf.stalk x ⧸ (p : Ideal (X.presheaf.stalk x))) ≃+* Y.presheaf.stalk z)
     {K : Type*} [CommRing K] [Algebra (X.presheaf.stalk x) K]
     [IsFractionRing (X.presheaf.stalk x) K] (f : K) (hf : IsUnit f) :

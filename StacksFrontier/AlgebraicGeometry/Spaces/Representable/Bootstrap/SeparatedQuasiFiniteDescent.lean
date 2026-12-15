@@ -123,15 +123,17 @@ proposition does not in fact depend on which witness is chosen.
 * [Stacks Project, Tag 0421](https://stacks.math.columbia.edu/tag/0421)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site of `S` (instance search times out without
 this shortcut). -/
@@ -184,7 +186,7 @@ theorem isCovering_fppf_pullback_fst_of_isRepresentableByAlgebraicSpaces
     (hgLfp : HasProperty B S hS (locallyOfFinitePresentationProperty B S hS) g hgRep)
     (U : BigFppfOver B S hS) (ξ : yoneda.obj U ⟶ G) :
     Topology.IsCovering .fppf B S hS (I := PUnit.{v + 1})
-      (Yi := fun _ => pullback ξ g) (g := fun _ => pullback.fst ξ g) := by
+      (Yi := fun _ => Limits.pullback ξ g) (g := fun _ => pullback.fst ξ g) := by
   refine ⟨isAlgebraicSpace_yoneda B S hS U, (fun _ => hgRep U ξ), ?_⟩
   refine { target_isAlgebraicSpace := isAlgebraicSpace_yoneda B S hS U
            source_isAlgebraicSpace := fun _ => hgRep U ξ
@@ -226,12 +228,12 @@ theorem hasProperty_of_isPullback_of_fppfCover
   -- The two base changes of the square along `ξ`, as objects of the category of algebraic
   -- spaces over `S`.
   let UObj : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
-  let XObj : AlgebraicSpaces B S hS := ⟨pullback ξ b, hbRep U ξ⟩
-  let YObj : AlgebraicSpaces B S hS := ⟨pullback ξ g, hgRep U ξ⟩
+  let XObj : AlgebraicSpaces B S hS := ⟨Limits.pullback ξ b, hbRep U ξ⟩
+  let YObj : AlgebraicSpaces B S hS := ⟨Limits.pullback ξ g, hgRep U ξ⟩
   let q : XObj ⟶ UObj := ObjectProperty.homMk (pullback.fst ξ b)
   let cover : YObj ⟶ UObj := ObjectProperty.homMk (pullback.fst ξ g)
   let AObj : AlgebraicSpaces B S hS :=
-    ⟨pullback (pullback.snd ξ g) a, isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces
+    ⟨Limits.pullback (pullback.snd ξ g) a, isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces
       B S hS a (pullback.snd ξ g) haRep (hgRep U ξ)⟩
   let s : AObj ⟶ YObj := ObjectProperty.homMk (pullback.fst (pullback.snd ξ g) a)
   -- `P` holds for the base change of `a` along the algebraic-space-valued point
@@ -248,7 +250,7 @@ theorem hasProperty_of_isPullback_of_fppfCover
       (IsPullback.of_hasPullback (pullback.snd ξ g) a).flip sq.flip
   have hright : IsPullback (pullback.snd ξ b) (pullback.fst ξ b) b ξ :=
     (IsPullback.of_hasPullback ξ b).flip
-  let kRaw : pullback (pullback.snd ξ g) a ⟶ pullback ξ b :=
+  let kRaw : Limits.pullback (pullback.snd ξ g) a ⟶ Limits.pullback ξ b :=
     hright.lift (pullback.snd (pullback.snd ξ g) a ≫ f)
       (pullback.fst (pullback.snd ξ g) a ≫ pullback.fst ξ g)
       (by rw [hpaste.w, Category.assoc])
@@ -259,7 +261,7 @@ theorem hasProperty_of_isPullback_of_fppfCover
     exact IsPullback.of_right' hpaste hright
   -- Locality on the base finishes.
   have hcov : Topology.IsCovering .fppf B S hS (I := PUnit.{v + 1})
-      (Yi := fun _ => pullback ξ g) (g := fun _ => pullback.fst ξ g) :=
+      (Yi := fun _ => Limits.pullback ξ g) (g := fun _ => pullback.fst ξ g) :=
     isCovering_fppf_pullback_fst_of_isRepresentableByAlgebraicSpaces B S hS g hgRep hgSurj
       hgFlat hgLfp U ξ
   apply MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd (P := P)
@@ -290,7 +292,7 @@ theorem relativelyRepresentable_of_hasProperty_separated_locallyQuasiFinite
   refine (CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable b).2
     fun U ξ => ?_
   exact isRepresentable_of_locallyQuasiFinite_separated B S hS
-    (pullback (yonedaEquiv.symm ξ) b) (yoneda.obj U) (hbRep U (yonedaEquiv.symm ξ))
+    (Limits.pullback (yonedaEquiv.symm ξ) b) (yoneda.obj U) (hbRep U (yonedaEquiv.symm ξ))
     (isAlgebraicSpace_yoneda B S hS U) (pullback.fst (yonedaEquiv.symm ξ) b) inferInstance
     (hbLqf U (yonedaEquiv.symm ξ)) (hbSep U (yonedaEquiv.symm ξ))
 
@@ -311,11 +313,11 @@ private theorem presheaf_sepLqfLft_of_isSeparated_of_isLocallyQuasiFinite
     (hsep : IsSeparated B S hS r) (hlqf : IsLocallyQuasiFinite B S hS r) :
     ((@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} ⊓
         @AlgebraicGeometry.LocallyOfFiniteType.{u} :
-      MorphismProperty Scheme.{u}).inverseImage
+      MorphismProperty AlgebraicGeometry.Scheme.{u}).inverseImage
       (BigFppfOver.toScheme B S hS)).presheaf r := by
   have hPbc : MorphismProperty.IsStableUnderBaseChange
       (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} ⊓
-        @AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+        @AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isStableUnderBaseChange.{u}
   have := isSeparated_respectsIso B S hS
   have hc : IsAlgebraicSpace B S hS (yoneda.obj c) := isAlgebraicSpace_yoneda B S hS c
@@ -359,27 +361,27 @@ theorem relativelyRepresentable_of_isPullback_of_flat_surjective
     yoneda.relativelyRepresentable b := by
   have hPbc : MorphismProperty.IsStableUnderBaseChange
       (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} ⊓
-        @AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+        @AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isStableUnderBaseChange.{u}
-  refine (MorphismProperty.presheaf_of_forall_presheaf_pullback_snd
+  refine (CategoryTheory.MorphismProperty.presheaf_of_forall_presheaf_pullback_snd
     ((@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} ⊓
       @AlgebraicGeometry.LocallyOfFiniteType.{u} :
-      MorphismProperty Scheme.{u}).inverseImage (BigFppfOver.toScheme B S hS))
+      MorphismProperty AlgebraicGeometry.Scheme.{u}).inverseImage (BigFppfOver.toScheme B S hS))
     (f := b) ?_).rep
   intro a₀ η
   obtain ⟨c, u, hus, hue⟩ := (hgRep a₀ η).exists_atlas
   have hcS : IsAlgebraicSpace B S hS (yoneda.obj c) := isAlgebraicSpace_yoneda B S hS c
   have ha₀S : IsAlgebraicSpace B S hS (yoneda.obj a₀) := isAlgebraicSpace_yoneda B S hS a₀
-  have hFg : IsAlgebraicSpace B S hS (pullback η g) := hgRep a₀ η
+  have hFg : IsAlgebraicSpace B S hS (Limits.pullback η g) := hgRep a₀ η
   have hueS : IsEtale B S hS u := (isEtale_iff_presheaf_of_yoneda B S hS u).2 hue
   have husS : IsSurjective B S hS u := isSurjective_of_presheafSurjective B S hS u hus
   have huf : IsFlat B S hS u :=
     holdsOnEveryEtaleChart_of_isEtale B S hS
-      (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (fun _ h ↦ have := h; inferInstance) hFg hueS
   have hul : IsLocallyOfFinitePresentation B S hS u :=
     holdsOnEveryEtaleChart_of_isEtale B S hS
-      (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (fun _ h ↦ have := h; inferInstance) hFg hueS
   obtain ⟨q, hq⟩ : ∃ q : c ⟶ a₀, yoneda.map q = u ≫ pullback.fst η g :=
     ⟨yoneda.preimage (u ≫ pullback.fst η g), yoneda.map_preimage _⟩
@@ -392,14 +394,14 @@ theorem relativelyRepresentable_of_isPullback_of_flat_surjective
     exact isSurjective_comp B S hS husS (hgSurj a₀ η)
   have hqf : _root_.AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) := by
     refine (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-      _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget q).1 ?_
+      Flat.isEtaleLocalOnSourceAndTarget q).1 ?_
     change IsFlat B S hS (yoneda.map q)
     rw [hq]
     exact isFlat_comp B S hS hcS hFg ha₀S u (pullback.fst η g) huf (hgFlat a₀ η)
   have hqp : _root_.AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map q) := by
     refine (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-      _root_.AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget q).1 ?_
+      LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget q).1 ?_
     change IsLocallyOfFinitePresentation B S hS (yoneda.map q)
     rw [hq]
     exact isLocallyOfFinitePresentation_comp B S hS hcS hFg ha₀S u (pullback.fst η g) hul
@@ -583,10 +585,10 @@ theorem isRepresentableByAlgebraicSpaces_of_comp_of_flat_surjective
   have hsq : IsPullback (pullback.snd (pullback.snd ξ b) a)
       (pullback.fst (pullback.snd ξ b) a) a (pullback.snd ξ b) :=
     (IsPullback.of_hasPullback (pullback.snd ξ b) a).flip
-  have hX : IsAlgebraicSpace B S hS (pullback (pullback.snd ξ b) a) :=
+  have hX : IsAlgebraicSpace B S hS (Limits.pullback (pullback.snd ξ b) a) :=
     (hcomp U ξ).of_iso (pullbackLeftPullbackSndIso ξ b a).symm
-  have hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback ξ b) :=
-    Presheaf.isSheaf_pullback _ ξ b (isAlgebraicSpace_yoneda B S hS U).isSheaf hG hH
+  have hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (Limits.pullback ξ b) :=
+    CategoryTheory.Presheaf.isSheaf_pullback _ ξ b (isAlgebraicSpace_yoneda B S hS U).isSheaf hG hH
   exact hbootstrap (pullback.fst (pullback.snd ξ b) a) hY hX
     (isRepresentableByAlgebraicSpaces_of_isPullback B S hS _ _ a _ hsq haRep)
     (hasProperty_of_isPullback B S hS (surjectiveMorphismProperty B S hS) _ _ a _ hsq haRep haSurj)
@@ -635,3 +637,4 @@ theorem isBootstrapAlgebraicSpaceAlongFlatSurjection_iff :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

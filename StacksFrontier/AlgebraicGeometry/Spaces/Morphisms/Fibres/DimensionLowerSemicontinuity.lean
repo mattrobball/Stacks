@@ -49,17 +49,19 @@ flat and of finite presentation, which is the case already treated.
 * [Stacks Project, Tag 0D4P](https://stacks.math.columbia.edu/tag/0D4P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site exist; stated directly since instance search
 through the functor category times out. -/
@@ -81,9 +83,9 @@ theorem fiberDimension_yoneda_map_class {U V : BigFppfOver B S hS} (h : U ⟶ V)
     (hft : IsFiniteType B S hS (yoneda.map h))
     (p : FieldValuedPoint B S hS (yoneda.obj V)) :
     fiberDimension B S hS (yoneda.map h) (p.class B S hS (yoneda.obj V)) =
-      ((BigFppfOver.toScheme B S hS).map h).fiberDimension (schemePoint B S hS V p) := by
+      (AlgebraicGeometry.Scheme.Hom.fiberDimension ((BigFppfOver.toScheme B S hS).map h) (schemePoint B S hS V p)) := by
   classical
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget h).mp hft.1
   have hvalue : (yonedaEquiv.symm p.value :
@@ -102,7 +104,7 @@ theorem fiberDimension_yoneda_map_class {U V : BigFppfOver B S hS} (h : U ⟶ V)
       (IsPullback.of_hasPullback p.value h)).flip
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj
       (p.siteObject B S hS (yoneda.obj V))) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have hpre : ((BigFppfOver.toScheme B S hS).map (pullback.fst p.value h)) ⁻¹'
       {(IsLocalRing.closedPoint p.carrier :
         (BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS (yoneda.obj V)))} = Set.univ :=
@@ -111,32 +113,32 @@ theorem fiberDimension_yoneda_map_class {U V : BigFppfOver B S hS} (h : U ⟶ V)
   have hfibre : topologicalKrullDim
         (((BigFppfOver.toScheme B S hS).map (pullback.fst p.value h)).fiber
           (IsLocalRing.closedPoint p.carrier)) =
-      topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj (pullback p.value h)) :=
+      topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj (Limits.pullback p.value h)) :=
     IsHomeomorph.topologicalKrullDim_eq _
       (Homeomorph.isHomeomorph
         ((((BigFppfOver.toScheme B S hS).map (pullback.fst p.value h)).fiberHomeo _).trans
           ((Homeomorph.setCongr hpre).trans
             (Homeomorph.Set.univ
-              ((BigFppfOver.toScheme B S hS).obj (pullback p.value h))))))
+              ((BigFppfOver.toScheme B S hS).obj (Limits.pullback p.value h))))))
   calc fiberDimension B S hS (yoneda.map h) (p.class B S hS (yoneda.obj V))
-      = dimension B S hS (pullback (yonedaEquiv.symm p.value) (yoneda.map h))
+      = dimension B S hS (Limits.pullback (yonedaEquiv.symm p.value) (yoneda.map h))
         (isAlgebraicSpace_pullback B S hS (yonedaEquiv.symm p.value) (yoneda.map h)
           (isAlgebraicSpace_yoneda B S hS (p.siteObject B S hS (yoneda.obj V)))
           (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)) :=
         (fiberDimension_eq_dimension_pullback B S hS (yoneda.map h)
           (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V) hft p).1
-    _ = dimension B S hS (yoneda.obj (pullback p.value h))
-          (isAlgebraicSpace_yoneda B S hS (pullback p.value h)) :=
-        (dimension_eq_of_iso B S hS (isAlgebraicSpace_yoneda B S hS (pullback p.value h))
+    _ = dimension B S hS (yoneda.obj (Limits.pullback p.value h))
+          (isAlgebraicSpace_yoneda B S hS (Limits.pullback p.value h)) :=
+        (dimension_eq_of_iso B S hS (isAlgebraicSpace_yoneda B S hS (Limits.pullback p.value h))
           (isAlgebraicSpace_pullback B S hS (yonedaEquiv.symm p.value) (yoneda.map h)
             (isAlgebraicSpace_yoneda B S hS (p.siteObject B S hS (yoneda.obj V)))
             (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V))
           (hsite.isoIsPullback _ _ (IsPullback.of_hasPullback _ _))).symm
-    _ = topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj (pullback p.value h)) :=
-        dimension_yoneda_eq_topologicalKrullDim B S hS (pullback p.value h)
-    _ = ((BigFppfOver.toScheme B S hS).map (pullback.fst p.value h)).fiberDimension
-          (IsLocalRing.closedPoint p.carrier) := hfibre.symm
-    _ = ((BigFppfOver.toScheme B S hS).map h).fiberDimension (schemePoint B S hS V p) :=
+    _ = topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj (Limits.pullback p.value h)) :=
+        dimension_yoneda_eq_topologicalKrullDim B S hS (Limits.pullback p.value h)
+    _ = (AlgebraicGeometry.Scheme.Hom.fiberDimension ((BigFppfOver.toScheme B S hS).map (pullback.fst p.value h))
+          (IsLocalRing.closedPoint p.carrier)) := hfibre.symm
+    _ = (AlgebraicGeometry.Scheme.Hom.fiberDimension ((BigFppfOver.toScheme B S hS).map h) (schemePoint B S hS V p)) :=
         congrFun (Scheme.Hom.fiberDimension_eq_of_isPullback hscheme) _
 
 /-- For a morphism of the big fppf site over `S` which is flat and of finite presentation on
@@ -145,11 +147,11 @@ is lower semicontinuous: it is the fibre-dimension function of the morphism of s
 through the homeomorphism of Stacks 03BX, which is lower semicontinuous by Stacks 0D4H. -/
 theorem lowerSemicontinuous_fiberDimension_yoneda_map {U V : BigFppfOver B S hS} (h : U ⟶ V)
     (hft : IsFiniteType B S hS (yoneda.map h))
-    (hflat : Flat ((BigFppfOver.toScheme B S hS).map h))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h))
     (hfp : FinitePresentation ((BigFppfOver.toScheme B S hS).map h)) :
     LowerSemicontinuous (fiberDimension B S hS (yoneda.map h)) := by
   have hcomp : fiberDimension B S hS (yoneda.map h) =
-      ((BigFppfOver.toScheme B S hS).map h).fiberDimension ∘
+      (AlgebraicGeometry.Scheme.Hom.fiberDimension ((BigFppfOver.toScheme B S hS).map h)) ∘
         schemePointsHomeomorph B S hS V := by
     funext z
     obtain ⟨p, rfl⟩ := Quot.exists_rep z
@@ -188,12 +190,12 @@ schemes, and passing to a surjective étale chart of the source does not change 
 fibre-dimension function. -/
 private theorem lowerSemicontinuous_fiberDimension_pullback_of_isAffine
     (hflat : IsFlat B S hS f) (hfp : IsFinitePresentation B S hS f)
-    (W : BigFppfOver B S hS) (hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (W : BigFppfOver B S hS) (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (g : yoneda.obj W ⟶ Y) :
     LowerSemicontinuous (fiberDimension B S hS (pullback.snd f g)) := by
   classical
   have hW := isAlgebraicSpace_yoneda B S hS W
-  have hP : IsAlgebraicSpace B S hS (pullback f g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
     isAlgebraicSpace_pullback B S hS f g hX hW hY
   have hpb := AlgebraicSpaces.isPullback_fiberProduct B S hS
     (ObjectProperty.homMk f : (⟨X, hX⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩)
@@ -204,22 +206,22 @@ private theorem lowerSemicontinuous_fiberDimension_pullback_of_isAffine
       hpb hfp
   have hflatq : IsFlat B S hS (pullback.snd f g) :=
     (isFlat_isStableUnderBaseChange B S hS).of_isPullback hpb hflat
-  have hPqc : IsQuasiCompactSpace B S hS (pullback f g) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback f g) :=
     isQuasiCompactSpace_of_iso B S hS (pullbackSymmetry g f)
       (hfp.2.1 (yoneda.obj W) hW (isQuasiCompactSpace_yoneda_obj B S hS inferInstance) g)
   obtain ⟨A, a, hAaff, haSurj, haEtale⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS
-      (pullback f g) hP).mp hPqc
+      (Limits.pullback f g) hP).mp hPqc
   have haEt := presheaf_etale_of_isEtale B S hS haEtale
   have hh : yoneda.map (yoneda.preimage (a ≫ pullback.snd f g)) = a ≫ pullback.snd f g :=
     yoneda.map_preimage _
-  have hAaffine : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
+  have hAaffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
   have hc : yoneda.map (yoneda.preimage (a ≫ pullback.snd f g)) ≫ 𝟙 (yoneda.obj W) =
       a ≫ pullback.snd f g := by rw [hh, Category.comp_id]
-  have hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (a ≫ pullback.snd f g))) :=
     hfpq.1 A W a (𝟙 (yoneda.obj W)) _ haEt (presheaf_etale_id B S hS W) hc
-  have hflatS : Flat ((BigFppfOver.toScheme B S hS).map
+  have hflatS : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (a ≫ pullback.snd f g))) :=
     hflatq A W a (𝟙 (yoneda.obj W)) _ haEt (presheaf_etale_id B S hS W) hc
   have hfpS : FinitePresentation ((BigFppfOver.toScheme B S hS).map
@@ -298,7 +300,7 @@ theorem lowerSemicontinuous_fiberDimension_pullback_snd_yoneda
   have hcover : (⋃ O : ((BigFppfOver.toScheme B S hS).obj U).affineOpens,
       ((O : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
         Set ((BigFppfOver.toScheme B S hS).obj U))) = Set.univ := by
-    rw [← TopologicalSpace.Opens.coe_iSup, iSup_affineOpens_eq_top,
+    rw [← TopologicalSpace.Opens.coe_iSup, AlgebraicGeometry.iSup_affineOpens_eq_top,
       TopologicalSpace.Opens.coe_top]
   rw [isOpen_iff_of_cover (fun O : ((BigFppfOver.toScheme B S hS).obj U).affineOpens ↦
     (O : ((BigFppfOver.toScheme B S hS).obj U).Opens).is_open') hcover]
@@ -339,3 +341,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

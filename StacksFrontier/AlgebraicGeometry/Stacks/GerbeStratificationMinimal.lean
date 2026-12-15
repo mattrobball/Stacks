@@ -55,15 +55,17 @@ Minimality follows: a member of the coarser partition is a union of strata, the 
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A gerbe over a scheme is a gerbe.** The scheme stack `(Sch/T)_fppf` is representable by
 the algebraic space `T`, so a gerbe over it is a gerbe in the absolute sense of Stacks 06QC. -/
@@ -75,14 +77,15 @@ theorem IsGerbeOverScheme.isGerbe {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
-open Polynomial
+open _root_.Polynomial
 
 namespace AlgebraicGeometry.PPowerWeighted
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100] ULift.algebra'
 
 /-- The base `Spec ℤ` of the site. -/
-local macro "𝒵" : term => `(Spec (CommRingCat.of (ULift ℤ)))
+local macro "𝒵" : term => `(_root_.AlgebraicGeometry.Spec (CommRingCat.of (ULift ℤ)))
 
 variable {𝒞 : BigFppfSite.{u}}
 
@@ -90,25 +93,25 @@ variable {𝒞 : BigFppfSite.{u}}
 
 section AlgebraSite
 
-variable {R : Type u} [CommRing R] (hR : 𝒞.Contains (Spec (.of R)))
-  (A : Type u) [CommRing A] [Algebra R A] (hA : 𝒞.Contains (Spec (.of A)))
+variable {R : Type u} [CommRing R] (hR : 𝒞.Contains (AlgebraicGeometry.Spec (.of R)))
+  (A : Type u) [CommRing A] [Algebra R A] (hA : 𝒞.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- `Spec A` as an object of the site over `Spec ℤ`. -/
 noncomputable abbrev algSiteObject : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) :=
-  siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hA (specULiftZIsTerminal.from _)
+  siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hA (AlgebraicGeometry.specULiftZIsTerminal.from _)
 
 /-- The morphism `Spec A ⟶ Spec R` of the site defined by the structure map of the algebra. -/
 noncomputable def algSiteHom :
     algSiteObject A hA ⟶ siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR
-      (specULiftZIsTerminal.from _) :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) (by
+      (AlgebraicGeometry.specULiftZIsTerminal.from _) :=
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) (by
     ext
-    exact specULiftZIsTerminal.hom_ext _ _)
+    exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
 
 /-- The underlying morphism of schemes of `algSiteHom` is `Spec.map` of the structure map. -/
 theorem toScheme_map_algSiteHom :
     (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map (algSiteHom hR A hA) =
-      Spec.map (CommRingCat.ofHom (algebraMap R A)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) :=
   rfl
 
 /-- The ring map of a composite with `algSiteHom`. -/
@@ -121,7 +124,7 @@ theorem siteHomEquiv_comp_algSiteHom {V : BigFppfOver 𝒞 𝒵 (Space.contains_
 
 /-- The `R`-algebra structure on the global sections of an object `W` over `Spec R`. -/
 noncomputable abbrev overAlgebra
-    (W : Over (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (specULiftZIsTerminal.from _))) :
+    (W : Over (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (AlgebraicGeometry.specULiftZIsTerminal.from _))) :
     Algebra R Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W.left, ⊤) :=
   (siteHomEquiv hR _ W.left W.hom).hom.toAlgebra
 
@@ -129,7 +132,7 @@ noncomputable abbrev overAlgebra
 of the site over `Spec R`, a morphism `W ⟶ Spec A` over `Spec R` is an `R`-algebra map
 `A ⟶ Γ(W)`, for the algebra structure on `Γ(W)` given by the structure morphism of `W`. -/
 noncomputable def overHomEquiv
-    (W : Over (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (specULiftZIsTerminal.from _))) :
+    (W : Over (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (AlgebraicGeometry.specULiftZIsTerminal.from _))) :
     letI := overAlgebra hR W
     (W ⟶ Over.mk (algSiteHom hR A hA)) ≃
       (A →ₐ[R] Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W.left, ⊤)) :=
@@ -153,7 +156,7 @@ noncomputable def overHomEquiv
 
 /-- The algebra map attached to a morphism over `Spec R` is its ring map. -/
 theorem overHomEquiv_apply
-    (W : Over (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (specULiftZIsTerminal.from _)))
+    (W : Over (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (AlgebraicGeometry.specULiftZIsTerminal.from _)))
     (m : W ⟶ Over.mk (algSiteHom hR A hA)) (x : A) :
     overHomEquiv hR A hA W m x = (siteHomEquiv hA _ W.left m.left).hom x :=
   rfl
@@ -161,7 +164,7 @@ theorem overHomEquiv_apply
 /-- **Naturality of `overHomEquiv`**: precomposition with a morphism `u` over `Spec R` is
 restriction of functions along `u`. -/
 theorem overHomEquiv_comp
-    {W₁ W₂ : Over (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (specULiftZIsTerminal.from _))}
+    {W₁ W₂ : Over (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (AlgebraicGeometry.specULiftZIsTerminal.from _))}
     (u : W₁ ⟶ W₂) (m : W₂ ⟶ Over.mk (algSiteHom hR A hA)) (x : A) :
     overHomEquiv hR A hA W₁ (u ≫ m) x = restrict u.left (overHomEquiv hR A hA W₂ m x) := by
   rw [overHomEquiv_apply, overHomEquiv_apply, Over.comp_left, siteHomEquiv_comp]
@@ -169,19 +172,19 @@ theorem overHomEquiv_comp
 
 /-- `Spec A ⟶ Spec R` is flat exactly when `A` is a flat `R`-module. -/
 theorem flat_toScheme_map_algSiteHom_iff :
-    Flat ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map (algSiteHom hR A hA)) ↔
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).map (algSiteHom hR A hA)) ↔
       Module.Flat R A := by
-  rw [toScheme_map_algSiteHom, HasRingHomProperty.Spec_iff (P := @Flat),
+  rw [toScheme_map_algSiteHom, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat),
     CommRingCat.hom_ofHom, RingHom.flat_algebraMap_iff]
 
 include hR in
 variable {A} in
 /-- `Spec A` belongs to the site as soon as `Spec R` does and `A` is of finite type over `R`. -/
-theorem contains_of_finiteType [Algebra.FiniteType R A] : 𝒞.Contains (Spec (.of A)) := by
-  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
-    HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance)
+theorem contains_of_finiteType [Algebra.FiniteType R A] : 𝒞.Contains (AlgebraicGeometry.Spec (.of A)) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance)
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
-    (Spec.map (CommRingCat.ofHom (algebraMap R A))) hR
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) hR
 
 end AlgebraSite
 
@@ -193,28 +196,28 @@ variable {k : Type u} [CommRing k]
 
 /-- The affine line `Spec k[s]` belongs to the site as soon as `U` does: it is the closed
 subscheme `x_1 = x_2 = ⋯ = 0` of `U`. -/
-theorem contains_line (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
-    𝒞.Contains (Spec (.of k[X])) := by
-  let φ : MvPolynomial ℕ k →ₐ[k] k[X] := MvPolynomial.aeval fun j => if j = 0 then X else 0
+theorem contains_line (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
+    𝒞.Contains (AlgebraicGeometry.Spec (.of k[X])) := by
+  let φ : MvPolynomial ℕ k →ₐ[k] k[X] := MvPolynomial.aeval fun j => if j = 0 then Polynomial.X else 0
   have hφ : Function.Surjective φ := fun q => ⟨Polynomial.aeval (MvPolynomial.X 0) q, by
     rw [← Polynomial.aeval_algHom_apply]
     simp [φ]⟩
-  have := IsClosedImmersion.spec_of_surjective
+  have := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (φ : MvPolynomial ℕ k →+* k[X])) hφ
   exact Scheme.size_lt_of_isClosedImmersion
-    (Spec.map (CommRingCat.ofHom (φ : MvPolynomial ℕ k →+* k[X]))) hU
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ : MvPolynomial ℕ k →+* k[X]))) hU
 
 /-- The affine line `Spec k[s]` as an object of the site over `Spec ℤ`. -/
-noncomputable abbrev lineSiteObject (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable abbrev lineSiteObject (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) :=
-  siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (contains_line hU) (specULiftZIsTerminal.from _)
+  siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) (contains_line hU) (AlgebraicGeometry.specULiftZIsTerminal.from _)
 
-variable {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- The point of `U` over the affine line `Spec k[s]` with coordinates the given polynomials. -/
 noncomputable def linePoint (c : ℕ → k[X]) : lineSiteObject hU ⟶ totalSiteObject 𝒞 k hU :=
-  pointOfCoords ((Scheme.ΓSpecIso (.of k[X])).inv.hom.comp Polynomial.C)
-    (fun j => (Scheme.ΓSpecIso (.of k[X])).inv.hom (c j))
+  pointOfCoords ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k[X])).inv.hom.comp Polynomial.C)
+    (fun j => (AlgebraicGeometry.Scheme.ΓSpecIso (.of k[X])).inv.hom (c j))
 
 /-- The coordinates of the restriction of `linePoint c` to an object `W` over the line are the
 images of the polynomials `c j` in `Γ(W)`. -/
@@ -225,15 +228,15 @@ theorem coord_comp_linePoint (W : Over (lineSiteObject hU)) (c : ℕ → k[X]) (
 
 /-- The reduced line: `Spec k[s]` is reduced over a domain. -/
 theorem isReduced_lineSiteObject [IsDomain k] :
-    IsReduced ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj (lineSiteObject hU)) :=
-  inferInstanceAs (IsReduced (Spec (.of k[X])))
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj (lineSiteObject hU)) :=
+  inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of k[X])))
 
 end Line
 
 /-- A unit `γ` fixes a `W`-point `h` of `U` exactly when it fixes each of its coordinates,
 `γ ^ p ^ j * h_j = h_j`. -/
 theorem actMap_eq_self_iff_forall_coord (p : ℕ) {k : Type u} [CommRing k]
-    {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+    {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
     {W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
     (γ : (Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W, ⊤))ˣ)
     (h : W ⟶ totalSiteObject 𝒞 k hU) :
@@ -245,13 +248,13 @@ theorem actMap_eq_self_iff_forall_coord (p : ℕ) {k : Type u} [CommRing k]
 
 section Stabilizer
 
-variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- The coordinates of the test point over the affine line `Spec k[s]` joining the strata `X_a`
 and `X_b`: `x_a = s`, `x_b = 1` when `b` is finite, and all other coordinates `0`. Away from
 `s = 0` it lies in `X_a`, and at `s = 0` in `X_b`. -/
 noncomputable def testCoords (a : ℕ) (b : WithTop ℕ) : ℕ → k[X] := fun j =>
-  if j = a then X else if (j : WithTop ℕ) = b then 1 else 0
+  if j = a then Polynomial.X else if (j : WithTop ℕ) = b then 1 else 0
 
 /-- **The stabilizer of the test point.** Over an object `W` of the site over `Spec k[s]`, a unit
 `γ` of `Γ(W)` fixes the test point joining `X_a` and `X_b` exactly when `γ ^ p ^ b = 1` (for `b`
@@ -263,9 +266,9 @@ theorem actMap_comp_linePoint_eq_self_iff {a : ℕ} {b : WithTop ℕ} (hab : (a 
     actMap p γ (W.hom ≫ linePoint (testCoords a b)) = W.hom ≫ linePoint (testCoords a b) ↔
       (∀ n : ℕ, (n : WithTop ℕ) = b → γ ^ p ^ n = 1) ∧
         algebraMap k[X] Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W.left, ⊤)
-            X * ((γ ^ p ^ a : _ˣ) : _) =
+            Polynomial.X * ((γ ^ p ^ a : _ˣ) : _) =
           algebraMap k[X] Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj W.left, ⊤)
-            X := by
+            Polynomial.X := by
   let := overAlgebra (contains_line hU) W
   have hc : ∀ j, coord (W.hom ≫ linePoint (testCoords a b)) j =
       algebraMap k[X] _ (testCoords a b j) := fun j => coord_comp_linePoint W _ j
@@ -341,8 +344,8 @@ end Stabilizer
 
 section Flat
 
-variable {R : Type u} [CommRing R] (hR : 𝒞.Contains (Spec (.of R)))
-  (A : Type u) [CommRing A] [Algebra R A] (hA : 𝒞.Contains (Spec (.of A)))
+variable {R : Type u} [CommRing R] (hR : 𝒞.Contains (AlgebraicGeometry.Spec (.of R)))
+  (A : Type u) [CommRing A] [Algebra R A] (hA : 𝒞.Contains (AlgebraicGeometry.Spec (.of A)))
 
 open Stack.AlgebraicStacks in
 /-- **An automorphism sheaf of a gerbe corepresented by an algebra is flat.** Let `x` be an object
@@ -360,12 +363,12 @@ theorem module_flat_of_isGerbe {𝒳 : Stack.AlgebraicStacks.{u, w} 𝒞 𝒵 (S
     (hgerbe : Stack.AlgebraicStacks.IsGerbe 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
       (Stack.fullSubcategoryAlgebraicStack 𝒳 Q hQ))
     (x : 𝒳.val.val.p.Fiber
-      (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (specULiftZIsTerminal.from _)))
+      (siteObject 𝒞 𝒵 (Space.contains_specULiftZ 𝒞) hR (AlgebraicGeometry.specULiftZIsTerminal.from _)))
     (hx : Q x.val) :
     letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
-    ∀ (e : ∀ W, (W ⟶ Over.mk (algSiteHom hR A hA)) ≃ (𝒳.val.val.p.isomPresheaf x x).obj (op W)),
+    ∀ (e : ∀ W, (W ⟶ Over.mk (algSiteHom hR A hA)) ≃ ((CategoryTheory.Functor.isomPresheaf 𝒳.val.val.p x x)).obj (op W)),
       (∀ ⦃W₁ W₂⦄ (u : W₁ ⟶ W₂) (m : W₂ ⟶ Over.mk (algSiteHom hR A hA)),
-        e W₁ (u ≫ m) = (𝒳.val.val.p.isomPresheaf x x).map u.op (e W₂ m)) →
+        e W₁ (u ≫ m) = ((CategoryTheory.Functor.isomPresheaf 𝒳.val.val.p x x)).map u.op (e W₂ m)) →
       Module.Flat R A := by
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   intro e he
@@ -416,39 +419,39 @@ end Coarsening
 
 /-- The stabilizer algebra over the line belongs to the site. -/
 theorem contains_stabilizerAlgebra {k : Type u} [CommRing k]
-    (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) (m N : ℕ) :
-    𝒞.Contains (Spec (.of (StabilizerAlgebra k m N))) :=
+    (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) (m N : ℕ) :
+    𝒞.Contains (AlgebraicGeometry.Spec (.of (StabilizerAlgebra k m N))) :=
   contains_of_finiteType (contains_line hU)
 
 /-- The stabilizer algebra without root of unity over the line belongs to the site. -/
 theorem contains_stabilizerAlgebraInfty {k : Type u} [CommRing k]
-    (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) (m : ℕ) :
-    𝒞.Contains (Spec (.of (StabilizerAlgebraInfty k m))) :=
+    (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) (m : ℕ) :
+    𝒞.Contains (AlgebraicGeometry.Spec (.of (StabilizerAlgebraInfty k m))) :=
   contains_of_finiteType (contains_line hU)
 
 /-! ### The test object over the line is not in a gerbe -/
 
 section Core
 
-variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- `AlgebraicGeometry.PPowerWeighted.chartIsomEquiv_naturality` along an arbitrary morphism of
 the slice. -/
 theorem chartIsomEquiv_map {T : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
     (h h' : T ⟶ totalSiteObject 𝒞 k hU) {W₁ W₂ : Over T} (u : W₁ ⟶ W₂)
-    (s : ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.isomPresheaf (chartFiber.{u, w} p h)
-        (chartFiber.{u, w} p h')).obj (op W₂)) :
+    (s : ((CategoryTheory.Functor.isomPresheaf (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p (chartFiber.{u, w} p h)
+        (chartFiber.{u, w} p h'))).obj (op W₂)) :
     (chartIsomEquiv.{u, w} p h h' W₁.hom
-        (((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.isomPresheaf (chartFiber.{u, w} p h)
-          (chartFiber.{u, w} p h')).map u.op s)).val =
+        (((CategoryTheory.Functor.isomPresheaf (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p (chartFiber.{u, w} p h)
+          (chartFiber.{u, w} p h'))).map u.op s)).val =
       Units.map (restrict u.left).toMonoidHom (chartIsomEquiv.{u, w} p h h' W₂.hom s).val := by
   have key : ∀ {V V' : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)} (f₂ : V ⟶ T)
       (g : V' ⟶ V) (f₁ : V' ⟶ T) (e : g ≫ f₂ = f₁)
-      (s : ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.isomPresheaf
-        (chartFiber.{u, w} p h) (chartFiber.{u, w} p h')).obj (op (Over.mk f₂))),
+      (s : ((CategoryTheory.Functor.isomPresheaf (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+        (chartFiber.{u, w} p h) (chartFiber.{u, w} p h'))).obj (op (Over.mk f₂))),
       (chartIsomEquiv.{u, w} p h h' f₁
-        (((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.isomPresheaf (chartFiber.{u, w} p h)
-          (chartFiber.{u, w} p h')).map (Over.homMk g e : Over.mk f₁ ⟶ Over.mk f₂).op s)).val =
+        (((CategoryTheory.Functor.isomPresheaf (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p (chartFiber.{u, w} p h)
+          (chartFiber.{u, w} p h'))).map (Over.homMk g e : Over.mk f₁ ⟶ Over.mk f₂).op s)).val =
         Units.map (restrict g).toMonoidHom (chartIsomEquiv.{u, w} p h h' f₂ s).val := by
     rintro V V' f₂ g _ rfl s
     exact chartIsomEquiv_naturality.{u, w} p h h' f₂ g s
@@ -503,7 +506,7 @@ end Core
 
 section TestPoints
 
-variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- The field-valued point of `𝒳 = [U/𝐆_m]` attached to a field-valued point `q` of the scheme
 stack of `W` and a `W`-point `h` of `U`: the chart object of the composite `q ⟶ W ⟶ U`, in the
@@ -541,7 +544,7 @@ theorem pointsMap_fibreObjectStackMap_chartFiber
   refine (Stack.pointsMap_class _ _ _ _ _ _ _ _).trans
     ((Stack.class_eq_class_iff_hasCommonExtension _ _ _ _ _ _ _).2
       ⟨chartFieldPoint.{u, w} p h q, ⟨?_⟩, ⟨𝟙 _⟩⟩)
-  let L := Functor.TwoYoneda.chosenLift (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+  let L := CategoryTheory.Functor.TwoYoneda.chosenLift (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
     (weightedQuotientStack.{u, w} 𝒞 k p hU).val.isFiberedInGroupoids W (chartFiber.{u, w} p h)
     q.obj
   have hL : (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsStronglyCartesian q.obj.hom L.φ :=
@@ -557,7 +560,7 @@ theorem isPointInStratumAt_testCoords {F : Type*} [CommRing F] (hF : IsField F) 
     {a : ℕ} {b : WithTop ℕ} (hab : (a : WithTop ℕ) < b) :
     IsPointInStratumAt a (fun j => φ (testCoords a b j)) ∨
       IsPointInStratumAt b (fun j => φ (testCoords a b j)) := by
-  by_cases hs : φ X = 0
+  by_cases hs : φ Polynomial.X = 0
   · right
     induction b using WithTop.recTopCoe with
     | top =>
@@ -595,7 +598,7 @@ end TestPoints
 
 section TwoStrata
 
-variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- Every point of the line maps, under the test point joining `X_a` and `X_b`, into
 `|𝒳_a| ∪ |𝒳_b|`. -/
@@ -614,7 +617,7 @@ theorem pointsMap_chartFiber_linePoint_mem {a : ℕ} {b : WithTop ℕ} (hab : (a
   | h q =>
     rw [pointsMap_fibreObjectStackMap_chartFiber]
     let e : (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj q.obj.left ≅
-        Spec (.of q.carrier) :=
+        AlgebraicGeometry.Spec (.of q.carrier) :=
       (BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).mapIso (eqToIso q.over) ≪≫ q.isSpec
     let x := e.inv.base (IsLocalRing.closedPoint q.carrier)
     have hF := isField_of_iso_spec e
@@ -634,7 +637,7 @@ theorem pointsMap_chartFiber_linePoint_mem {a : ℕ} {b : WithTop ℕ} (hab : (a
       mem_stratumSubfunctor_iff]
     have hc : coord (q.obj.hom ≫ linePoint (testCoords a b)) =
         fun j => (siteHomEquiv (contains_line hU) _ q.obj.left q.obj.hom).hom (testCoords a b j) :=
-      funext (coord_comp_linePoint q.obj _)
+      _root_.funext (coord_comp_linePoint q.obj _)
     rw [hc]
     exact isPointInStratumAt_testCoords hF _ hab
 
@@ -671,7 +674,7 @@ end TwoStrata
 
 section Minimal
 
-variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+variable (p : ℕ) {k : Type u} [CommRing k] {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- **The strata cover `|𝒳|`**: every point of `𝒳 = [U/𝐆_m]` lies in some stratum `|𝒳_a|`, being
 the image of a point of `U`, which lies in some stratum `X_a`. -/
@@ -738,3 +741,4 @@ end Minimal
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

@@ -112,13 +112,15 @@ conditional.
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 section Annihilator
 
@@ -655,3 +657,4 @@ end TorsionSpreadOut
 end Algebra
 
 end
+end Stacks

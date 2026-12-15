@@ -51,7 +51,7 @@ over `k`, with no hypothesis on the characteristic.
 
 open AlgebraicGeometry CategoryTheory Opposite
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheafModule degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheafModule degreeSection)
 
 universe u
 
@@ -65,7 +65,7 @@ variable (k : Type u) [Field k]
 projective morphism `𝐏ⁿ_k ⟶ Spec k`. -/
 theorem isProjective_comp_projToSpecCoeff (n : ℕ) {Z : Scheme.{u}}
     (i : Z ⟶ AlgebraicGeometry.Proj (polyGrading k n)) [IsClosedImmersion i] :
-    IsProjective (i ≫ projToSpecCoeff k n) :=
+    AlgebraicGeometry.IsProjective (i ≫ projToSpecCoeff k n) :=
   Stacks.QuasiProjectiveCompactification.isProjective_comp_of_isClosedImmersion i _
     inferInstance (Stacks.WeilDeRham.isProjective_projToSpecCoeff k n)
 
@@ -85,7 +85,7 @@ scheme `𝐏ⁿ_k`. -/
 theorem isEffectiveCartierDivisor_zeroScheme_degreeSection (n d : ℕ) (F : polyGrading k n d)
     (hF : (F : MvPolynomial (Fin (n + 1)) k) ≠ 0) :
     Stacks.Divisors.IsEffectiveCartierDivisor
-      (zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
+      (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
         (twistingSheafModule (polyGrading k n) (d : ℤ)) (degreeSection (polyGrading k n) d F)) := by
   have ht := Stacks.PresheafOfModules.sectionOfTop_val_top
     (twistingSheafModule (polyGrading k n) (d : ℤ)).val (degreeSection (polyGrading k n) d F)
@@ -98,11 +98,11 @@ It is a relative effective Cartier divisor over `k` (flatness over a field being
 `𝐏^{m+1}_k`, which has relative dimension `m + 1`. -/
 theorem relativeDimension_zeroScheme_degreeSection (m d : ℕ) (F : polyGrading k (m + 1) d)
     (hF : (F : MvPolynomial (Fin (m + 1 + 1)) k) ≠ 0) :
-    RelativeDimension
-      ((zeroScheme (AlgebraicGeometry.Proj (polyGrading k (m + 1)))
+    AlgebraicGeometry.RelativeDimension
+      ((AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k (m + 1)))
         (twistingSheafModule (polyGrading k (m + 1)) (d : ℤ))
         (degreeSection (polyGrading k (m + 1)) d F)).subschemeι ≫ projToSpecCoeff k (m + 1)) m :=
-  relativeDimension_of_isRelativeEffectiveCartierDivisor (projToSpecCoeff k (m + 1)) m
+  AlgebraicGeometry.relativeDimension_of_isRelativeEffectiveCartierDivisor (projToSpecCoeff k (m + 1)) m
     (Stacks.WeilDeRham.relativeDimension_projToSpecCoeff k (m + 1)) _
     ⟨isEffectiveCartierDivisor_zeroScheme_degreeSection k (m + 1) d F hF,
       flat_of_to_spec_field k _⟩
@@ -112,8 +112,8 @@ theorem relativeDimension_zeroScheme_degreeSection (m d : ℕ) (F : polyGrading 
 sequence `0 ⟶ 𝒪(-d) ⟶ 𝒪 ⟶ 𝒪_Z ⟶ 0` identifies `H⁰(Z, 𝒪_Z)` with `H⁰(𝐏ⁿ_k, 𝒪) = k`. -/
 theorem finrank_structureSheafCohomology_zero_zeroScheme_degreeSection (n d : ℕ) (hn : 2 ≤ n)
     (hd : 0 < d) (F : polyGrading k n d) (hF : (F : MvPolynomial (Fin (n + 1)) k) ≠ 0) :
-    Module.finrank k (structureSheafCohomology
-      ((zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
+    Module.finrank k (AlgebraicGeometry.structureSheafCohomology
+      ((AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
         (twistingSheafModule (polyGrading k n) (d : ℤ))
         (degreeSection (polyGrading k n) d F)).subschemeι ≫ projToSpecCoeff k n) 0) = 1 := by
   obtain ⟨e⟩ := Cohomology.nonempty_structureSheafCohomologyIsoTwistCohomologyZero k n 0 d
@@ -128,18 +128,18 @@ are one-dimensional over `k`, while an empty scheme has zero global functions. N
 point is needed. -/
 theorem nonempty_subscheme_zeroScheme_degreeSection (n d : ℕ) (hn : 2 ≤ n) (hd : 0 < d)
     (F : polyGrading k n d) (hF : (F : MvPolynomial (Fin (n + 1)) k) ≠ 0) :
-    Nonempty (zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
+    Nonempty (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
       (twistingSheafModule (polyGrading k n) (d : ℤ))
       (degreeSection (polyGrading k n) d F)).subscheme := by
-  set J := zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
+  set J := AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
     (twistingSheafModule (polyGrading k n) (d : ℤ)) (degreeSection (polyGrading k n) d F)
   by_contra h
   rw [not_nonempty_iff] at h
   let : Algebra k Γ(J.subscheme, ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (J.subschemeι ≫ projToSpecCoeff k n).appTop).hom.toAlgebra
-  have h2 : Module.finrank k (structureSheafCohomology (J.subschemeι ≫ projToSpecCoeff k n) 0) =
+  have h2 : Module.finrank k (AlgebraicGeometry.structureSheafCohomology (J.subschemeι ≫ projToSpecCoeff k n) 0) =
       Module.finrank k Γ(J.subscheme, ⊤) :=
-    finrank_structureSheafCohomology_zero_eq_finrank_globalSections k _
+    AlgebraicGeometry.finrank_structureSheafCohomology_zero_eq_finrank_globalSections k _
   rw [finrank_structureSheafCohomology_zero_zeroScheme_degreeSection k n d hn hd F hF,
     Module.finrank_zero_of_subsingleton] at h2
   exact one_ne_zero h2

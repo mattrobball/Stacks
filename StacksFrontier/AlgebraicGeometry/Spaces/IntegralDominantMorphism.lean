@@ -105,13 +105,15 @@ chart by Stacks 03IL.
 * [Stacks Project, Tag 0EDC](https://stacks.math.columbia.edu/tag/0EDC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -119,7 +121,7 @@ attribute [local instance] pointTopology
 whose target is locally Noetherian, together with a generic point of each of the two point
 spaces. -/
 structure IntegralDominantMorphismSituation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The source of the morphism. -/
   source : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   /-- The target of the morphism. -/
@@ -132,7 +134,7 @@ structure IntegralDominantMorphismSituation
   isAlgebraicSpace_target : IsAlgebraicSpace B S hS target
   /-- The target is locally Noetherian. -/
   locallyNoetherian_target : HasEtaleLocalProperty B S hS target
-    (fun T : Scheme.{u} => IsLocallyNoetherian T)
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
   /-- The source is integral. -/
   isIntegralSpace_source : IsIntegralSpace B S hS source
   /-- The target is integral. -/
@@ -156,7 +158,7 @@ structure IntegralDominantMorphismSituation
 
 /-! ### The dimension inequality -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0EDC, the dimension inequality.** Let `f : X ⟶ Y` be a dominant morphism locally
 of finite type of integral algebraic spaces over `S` with `Y` locally Noetherian, and let `x`
@@ -202,7 +204,7 @@ theorem dimension_le_dimension_add_transcendenceDegree
 
 section Chains
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- A chain `z 0, …, z n` of nontrivial specializations in a Kolmogorov space — each `z (i + 1)`
 a generization of `z i`, distinct from it — witnesses that the Krull dimension of the space is
@@ -353,7 +355,7 @@ private theorem exists_chart_specializes_chain {X : (BigFppfOver B S hS)ᵒᵖ �
     (hX : IsAlgebraicSpace B S hS X) (hdec : IsDecentSpace B S hS X) (U : BigFppfOver B S hS)
     (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (n : ℕ) (z : ℕ → points B S hS X) (u : points B S hS (yoneda.obj U))
     (hu : pointsMap B S hS (yoneda.obj U) φ u = z 0) (hstep : ∀ i < n, z (i + 1) ⤳ z i) :
@@ -380,9 +382,9 @@ dimension of the space is the Krull dimension of the chart. -/
 private theorem surjective_pointsMap_and_dimension_eq {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (hSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
     (hEt : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a) :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a) :
     Function.Surjective (pointsMap B S hS (yoneda.obj U) a) ∧
       dimension B S hS X hX = topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) := by
   have hpts := (presheafSurjective_iff_isSurjective_yoneda B S hS X hX U a).mp hSurj
@@ -395,7 +397,7 @@ private theorem surjective_pointsMap_and_dimension_eq {X : (BigFppfOver B S hS)�
 
 /-! ### The equality for a proper morphism -/
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 /-- **Stacks 0EDC, equality for a proper morphism.** Let `f : X ⟶ Y` be a dominant morphism
 locally of finite type of integral algebraic spaces over `S` with `Y` locally Noetherian, and
 let `x` and `y` be generic points of `|X|` and `|Y|`. If `f` is proper and the transcendence
@@ -462,7 +464,7 @@ theorem dimension_eq_dimension_add_transcendenceDegree
       representative := p₀
       point := IsLocalRing.closedPoint p₀.carrier
       maps_to := hq₀ }
-  have hLft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+  have hLft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
     s.isLocallyOfFiniteType U V a b h haEt hbEt hcomm.symm
   have hrdeg : residueFieldTranscendenceDegree ((BigFppfOver.toScheme B S hS).map h)
       (c.sourcePoint B S hS) = r :=
@@ -511,7 +513,7 @@ theorem dimension_eq_dimension_add_transcendenceDegree
     have _ : QuasiSober (((BigFppfOver.toScheme B S hS).map h).fiber
         (((BigFppfOver.toScheme B S hS).map h) (c.sourcePoint B S hS))) :=
       inferInstanceAs (QuasiSober ((((BigFppfOver.toScheme B S hS).map h).fiber
-        (((BigFppfOver.toScheme B S hS).map h) (c.sourcePoint B S hS)) : Scheme.{u})))
+        (((BigFppfOver.toScheme B S hS).map h) (c.sourcePoint B S hS)) : AlgebraicGeometry.Scheme.{u})))
     obtain ⟨ζ, hζstep, hζne⟩ := exists_specializes_chain_of_natCast_le_topologicalKrullDim
       _ e (le_trans (by exact_mod_cast he) hfibre)
     set ι := ((BigFppfOver.toScheme B S hS).map h).fiberι
@@ -633,3 +635,4 @@ theorem dimension_eq_dimension_add_transcendenceDegree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -73,7 +73,7 @@ def transposeCx (f : R ⟶ A) {P : CochainComplex (ModuleCat.{u} R) ℤ}
     (g : P ⟶
       ((ModuleCat.restrictScalars.{u} f.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj Z) :
     (ext f).obj P ⟶ Z :=
-  ((Adjunction.mapHomologicalComplexAdjunction (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom)
+  ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom)
     (ComplexShape.up ℤ)).homEquiv P Z).symm g
 
 /-- Transposing along `f ≫ β` the composite of `g` with the base-change map `A ⊗_R N ⟶ A' ⊗_R N`
@@ -94,8 +94,8 @@ end Transpose
 
 section Phi
 
-variable {R A A' : CommRingCat.{u}} (P N : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
-  (hN : N.KFlat)
+variable {R A A' : CommRingCat.{u}} (P N : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
+  (hN : (Stacks.CochainComplex.KFlat N))
 
 /-- **`Hom_{K(R)}(P, A ⊗_R N) ⟶ Hom(L(Spec f)^*P̃, L(Spec f)^*Ñ)`**: transpose along extension of
 scalars, pass to the derived category of `A`, sheafify, and read the result through `Θ`. -/
@@ -106,7 +106,7 @@ def Φ (f : R ⟶ A)
   (Θ f P hP).hom ≫
     (tilde.functor A).mapDerivedCategory.map
       ((DerivedCategory.quotientCompQhIso (ModuleCat.{u} A)).inv.app ((ext f).obj P) ≫
-      DerivedCategory.Qh.map (((Adjunction.mapHomotopyCategoryAdjunction
+      DerivedCategory.Qh.map (((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
         (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom) (ComplexShape.up ℤ)).homEquiv
           ((Qh R).obj P) ((Qh A).obj ((ext f).obj N))).symm ψ) ≫
       (DerivedCategory.quotientCompQhIso (ModuleCat.{u} A)).hom.app ((ext f).obj N)) ≫
@@ -202,7 +202,7 @@ theorem Φ_comp_tau (f : R ⟶ A) (f' : R ⟶ A') (β : A ⟶ A') (hβ : f ≫ �
 /-- **`Φ` is bijective** when `A ⊗_R P` is K-projective. -/
 theorem Φ_bijective (f : R ⟶ A) [((ext f).obj P).IsKProjective] :
     Function.Bijective (Φ P N hP hN f) := by
-  have h1 := ((Adjunction.mapHomotopyCategoryAdjunction
+  have h1 := ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom) (ComplexShape.up ℤ)).homEquiv
       ((Qh R).obj P) ((Qh A).obj ((ext f).obj N))).symm.bijective
   have h2 := CochainComplex.IsKProjective.Qh_map_bijective ((ext f).obj P)
@@ -210,7 +210,7 @@ theorem Φ_bijective (f : R ⟶ A) [((ext f).obj P).IsKProjective] :
   have h3 := (Iso.homCongr ((DerivedCategory.quotientCompQhIso (ModuleCat.{u} A)).app
     ((ext f).obj P)) ((DerivedCategory.quotientCompQhIso (ModuleCat.{u} A)).app
       ((ext f).obj N))).bijective
-  have h4 := (StandardModel.mapDerivedCategoryFullyFaithful A).map_bijective
+  have h4 := (AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful A).map_bijective
     (DerivedCategory.Q.obj ((ext f).obj P)) (DerivedCategory.Q.obj ((ext f).obj N))
   have h5 := (Iso.homCongr (Θ f P hP).symm (Θ f N hN).symm).bijective
   exact h5.comp (h4.comp (h3.comp (h2.comp h1)))
@@ -327,7 +327,7 @@ section Main
 variable [IsDirected J (· ≤ ·)] [Nonempty J]
   (hcol : Stacks.IsStagesColimit (fun i j (h : i ≤ j) (x : S.A i) => S.β h x)
     (fun j (x : S.A j) => S.γ j x))
-  (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (hN : N.KFlat)
+  (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N))
   [hKP : ∀ j, ((ext (S.φ j)).obj P).IsKProjective] [hKPlim : ((ext S.φlim).obj P).IsKProjective]
   (W : Finset ℤ)
   (hW : ∀ n : ℤ, n ∉ W → IsZero (P.X n) ∨

@@ -29,9 +29,10 @@ placed in degree zero is the pullback of the module placed in degree zero.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -42,9 +43,10 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 /-- **A quasi-coherent module placed in degree zero has quasi-coherent homology sheaves.** -/
-theorem isQuasicoherent_homology_singleFunctor {X : Scheme.{u}} (M : X.Modules)
+theorem isQuasicoherent_homology_singleFunctor {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (hM : M.IsQuasicoherent) (n : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules n).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj M)).IsQuasicoherent := by
@@ -57,7 +59,7 @@ theorem isQuasicoherent_homology_singleFunctor {X : Scheme.{u}} (M : X.Modules)
 
 /-- Quasi-coherence of the homology sheaves transports along an isomorphism in the derived
 category. -/
-theorem isQuasicoherent_homology_of_iso {X : Scheme.{u}} {A B : DerivedCategory X.Modules}
+theorem isQuasicoherent_homology_of_iso {X : AlgebraicGeometry.Scheme.{u}} {A B : DerivedCategory X.Modules}
     (e : A ≅ B) (h : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj B).IsQuasicoherent)
     (n : ℤ) : ((DerivedCategory.homologyFunctor X.Modules n).obj A).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
@@ -65,9 +67,9 @@ theorem isQuasicoherent_homology_of_iso {X : Scheme.{u}} {A B : DerivedCategory 
 
 /-- The ordinary pullback of a module placed in degree zero is the pullback of the module placed
 in degree zero. -/
-def pullbackComplexSingleIso {X X' : Scheme.{u}} (g' : X' ⟶ X) (M : X.Modules) :
+def pullbackComplexSingleIso {X X' : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (M : X.Modules) :
     DerivedCategory.Q.obj ((pullbackComplex g'.toLRSHom.toShHom).obj (singleDegreeComplex M)) ≅
-      (DerivedCategory.singleFunctor X'.Modules 0).obj ((Scheme.Modules.pullback g').obj M) :=
+      (DerivedCategory.singleFunctor X'.Modules 0).obj ((AlgebraicGeometry.Scheme.Modules.pullback g').obj M) :=
   DerivedCategory.Q.mapIso
       ((HomologicalComplex.singleMapHomologicalComplex
         (StacksDraft.KFlat.modulePullback g'.toLRSHom.toShHom) (ComplexShape.up ℤ) 0).app M) ≪≫
@@ -76,3 +78,4 @@ def pullbackComplexSingleIso {X X' : Scheme.{u}} (g' : X' ⟶ X) (M : X.Modules)
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 end
+end Stacks

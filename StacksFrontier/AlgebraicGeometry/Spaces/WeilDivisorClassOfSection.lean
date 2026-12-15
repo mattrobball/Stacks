@@ -83,17 +83,19 @@ part (1), 0EPV and 0EPW, so that these declarations compose with those.
 * [Stacks Project, Tag 0ENR](https://stacks.math.columbia.edu/tag/0ENR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u z
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (hdec : IsDecentSpace B S hS X)
 variable (E : GenericFractionEmbedding B S hS hX hdec)
@@ -169,7 +171,7 @@ subspace over which the nonzero meromorphic section `s` generates `ℒ`. -/
   support of div_ℒ(s) supplied by Stacks 0EPS from the open subspace U over which s
   generates ℒ"]
 def divisorClassOfSectionOfGenerating
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hirr : IrreducibleSpace (points B S hS X)) (L : Modules.{u, max u z} B S hS X hX)
     (s : MeromorphicSection.{u, z} B S hS X hX L)
     (ratio : LocalRatioFamily.{u, z} B S hS hX hdec L)
@@ -185,7 +187,7 @@ def divisorClassOfSectionOfGenerating
 /-- The Weil divisor class of `ℒ` built from a generating open subspace is the class of
 `div_ℒ(s)`. -/
 theorem divisorClassOfSectionOfGenerating_eq
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hirr : IrreducibleSpace (points B S hS X)) (L : Modules.{u, max u z} B S hS X hX)
     (s : MeromorphicSection.{u, z} B S hS X hX L)
     (ratio : LocalRatioFamily.{u, z} B S hS hX hdec L)
@@ -220,3 +222,4 @@ theorem PicardDivisorData.divisorClass_eq_divisorClassOfSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

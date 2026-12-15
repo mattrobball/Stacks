@@ -14,13 +14,15 @@ import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Fibres.Dimension
   étale member holds for the whole space.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -32,8 +34,8 @@ of `X` which holds for `W`, and which for every elementary distinguished square
 and `V` affine passes from `W₁` to `W₂`, holds for `X`. -/
 @[stacks 09IT]
 public theorem qcqs_induction_on_enlargement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
@@ -101,3 +103,4 @@ public theorem qcqs_induction_on_enlargement
 end AlgebraicGeometry.Space
 
 end
+end Stacks

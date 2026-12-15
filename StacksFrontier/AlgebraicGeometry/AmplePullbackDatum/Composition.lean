@@ -59,7 +59,7 @@ the two spellings, so the pulled-back module's invertibility is reinstated by ha
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleLocallyClosed (pullbackModule)
 open Stacks.AmplePullbackPart1 (tensorPullbackPowModule)

@@ -14,9 +14,11 @@ concrete ring such as `ℤ`.
 
 @[expose] public section
 
+namespace Stacks
 open Cardinal Submodule
 
 namespace Module
+open scoped _root_.Module
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
@@ -60,3 +62,4 @@ theorem LinearMap.ker_ne_bot_of_span_finset_card_lt {n : ℕ} {s : Finset M}
 
 end Ring
 
+end Stacks

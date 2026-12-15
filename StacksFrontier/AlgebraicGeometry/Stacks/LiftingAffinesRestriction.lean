@@ -21,15 +21,17 @@ along a 1-morphism `b` out of an algebraic space `U'`, an algebraic space with a
   morphism of algebraic spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Bicategory
+open _root_.CategoryTheory Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The relative property of the second leg, read on a first leg out of an algebraic
 space.** -/
@@ -44,13 +46,13 @@ theorem prop_representingMap_fst_of_isTwoFibreProduct
     {snd : (algebraicSpaceStackFunctor.{u, w} B S hS).obj I ⟶
       (algebraicSpaceStackFunctor.{u, w} B S hS).obj V}
     {γ : fst ≫ x ≅ snd ≫ y}
-    (hP : Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y))
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y))
     (hy : HasRelativeProperty.{u, u, u + 1, v} B S hS P y.hom
       (isRepresentableByAlgebraicSpaces_of_space_source y)) :
     P (ObjectProperty.homMk (representingMap B S hS _ _ I.obj U.obj
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _) fst.hom) : I ⟶ U) := by
-  let Q := (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y).underlying
+  let Q := (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y).underlying
   exact prop_representingMap_of_hasRelativeProperty.{u, v} B S hS P y.hom
     (isRepresentableByAlgebraicSpaces_of_space_source y) hy
     ((algebraicSpaceStackFunctor.{u, w} B S hS).obj U).val x.hom Q
@@ -72,7 +74,7 @@ theorem exists_factor_of_twoIso {U₁' U₂' U₁ U₂ T : AlgebraicSpaces B S h
     {a₂ : (algebraicSpaceStackFunctor.{u, w} B S hS).obj U₂ ⟶ 𝒳}
     (γ₁ : (algebraicSpaceStackFunctor.{u, w} B S hS).map iU₁ ≫ b₁ ≅ a₁ ≫ ι)
     {γ₂ : (algebraicSpaceStackFunctor.{u, w} B S hS).map iU₂ ≫ b₂ ≅ a₂ ≫ ι}
-    (h₂ : Bicategory.IsTwoFibreProduct (⟨_, _, _, γ₂⟩ : Bicategory.TwoCommSq b₂ ι))
+    (h₂ : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ₂⟩ : CategoryTheory.Bicategory.TwoCommSq b₂ ι))
     (e₁ : T ⟶ U₁') (e₂ : T ⟶ U₂')
     (η : (algebraicSpaceStackFunctor.{u, w} B S hS).map e₁ ≫ b₁ ≅
       (algebraicSpaceStackFunctor.{u, w} B S hS).map e₂ ≫ b₂)
@@ -82,13 +84,13 @@ theorem exists_factor_of_twoIso {U₁' U₂' U₁ U₂ T : AlgebraicSpaces B S h
         (algebraicSpaceStackFunctor.{u, w} B S hS).map k₂ ≫ a₂) := by
   subst hk₁
   let F := algebraicSpaceStackFunctor.{u, w} B S hS
-  let N : Bicategory.TwoCommSq b₂ ι :=
+  let N : CategoryTheory.Bicategory.TwoCommSq b₂ ι :=
     { pt := F.obj T
       fst := F.map e₂
       snd := F.map k₁ ≫ a₁
       iso := η.symm ≪≫ eqToIso (by rw [Functor.map_comp]) ≪≫ α_ _ _ _ ≪≫
         whiskerLeftIso (F.map k₁) γ₁ ≪≫ (α_ _ _ _).symm }
-  let m := Bicategory.twoFibreProductPreHom h₂ N
+  let m := CategoryTheory.Bicategory.twoFibreProductPreHom h₂ N
   have he : F.map e₂ = m.hom ≫ F.map iU₂ := eq_of_hom₂_algebraicSpaceStackFunctor_obj m.isoFst.hom
   let k₂ : T ⟶ U₂ := ObjectProperty.homMk (representingMap B S hS _ _ T.obj U₂.obj
     (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -107,18 +109,18 @@ theorem exists_smooth_factor_of_isTwoFibreProduct {U' U T K : AlgebraicSpaces B 
     {b : (algebraicSpaceStackFunctor.{u, w} B S hS).obj U' ⟶ 𝒳'} {iU : U ⟶ U'}
     {a : (algebraicSpaceStackFunctor.{u, w} B S hS).obj U ⟶ 𝒳}
     {γU : (algebraicSpaceStackFunctor.{u, w} B S hS).map iU ≫ b ≅ a ≫ ι}
-    (hU : Bicategory.IsTwoFibreProduct (⟨_, _, _, γU⟩ : Bicategory.TwoCommSq b ι))
+    (hU : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γU⟩ : CategoryTheory.Bicategory.TwoCommSq b ι))
     (xT : (algebraicSpaceStackFunctor.{u, w} B S hS).obj T ⟶ 𝒳)
     (hxT : IsRelativelySmooth.{u, u, u + 1} B S hS xT.hom)
     {G : (algebraicSpaceStackFunctor.{u, w} B S hS).obj T ⟶ 𝒳'} (θ : xT ≫ ι ≅ G)
     {k₁ : K ⟶ U'} {k₂ : K ⟶ T}
     {γN : (algebraicSpaceStackFunctor.{u, w} B S hS).map k₁ ≫ b ≅
       (algebraicSpaceStackFunctor.{u, w} B S hS).map k₂ ≫ G}
-    (hN : Bicategory.IsTwoFibreProduct (⟨_, _, _, γN⟩ : Bicategory.TwoCommSq b G)) :
+    (hN : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γN⟩ : CategoryTheory.Bicategory.TwoCommSq b G)) :
     ∃ m : K ⟶ U, m ≫ iU = k₁ ∧ Space.IsSmooth B S hS m.hom := by
   let F := algebraicSpaceStackFunctor.{u, w} B S hS
-  let P : Bicategory.TwoCommSq b ι := ⟨_, _, _, γU⟩
-  let N : Bicategory.TwoCommSq b G := ⟨_, _, _, γN⟩
+  let P : CategoryTheory.Bicategory.TwoCommSq b ι := ⟨_, _, _, γU⟩
+  let N : CategoryTheory.Bicategory.TwoCommSq b G := ⟨_, _, _, γN⟩
   let inner := innerSquareOfOuter B S hS P hU θ N
   let m : K ⟶ U := ObjectProperty.homMk (representingMap B S hS _ _ K.obj U.obj
     (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -136,26 +138,27 @@ theorem exists_smooth_factor_of_isTwoFibreProduct {U' U T K : AlgebraicSpaces B 
 
 /-- **A 2-fibre product stays one when its legs are replaced by 2-isomorphic ones.** -/
 noncomputable def isTwoFibreProduct_ofComparison_id {𝒜 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS}
-    {f : 𝒜 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} (P : Bicategory.TwoCommSq f g) (hP : Bicategory.IsTwoFibreProduct P)
+    {f : 𝒜 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} (P : CategoryTheory.Bicategory.TwoCommSq f g) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     {a : P.pt ⟶ 𝒜} {b : P.pt ⟶ 𝒴} (ea : a ≅ 𝟙 P.pt ≫ P.fst) (eb : b ≅ 𝟙 P.pt ≫ P.snd) :
-    Bicategory.IsTwoFibreProduct (P.ofComparison (𝟙 P.pt) ea eb) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    CategoryTheory.Bicategory.IsTwoFibreProduct (P.ofComparison (𝟙 P.pt) ea eb) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
       (isTwoFibreProduct_underlying_algebraicStacks B S hS P hP)
-      (Bicategory.TwoCommSq.PreHom.ofComparison P (𝟙 P.pt) ea eb).underlying
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofComparison P (𝟙 P.pt) ea eb).underlying
       (inferInstanceAs (𝟭 _).IsEquivalence))
 
 /-- **A pullback square of algebraic spaces is a 2-fibre product of algebraic stacks.** -/
 noncomputable def isTwoFibreProduct_of_isPullback {T P Q R : AlgebraicSpaces B S hS}
     {p : T ⟶ P} {q : T ⟶ Q} {a : P ⟶ R} {c : Q ⟶ R} (h : IsPullback p.hom q.hom a.hom c.hom) :
-    Bicategory.IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor.{u, w} B S hS).obj T,
+    CategoryTheory.Bicategory.IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor.{u, w} B S hS).obj T,
       (algebraicSpaceStackFunctor.{u, w} B S hS).map p,
       (algebraicSpaceStackFunctor.{u, w} B S hS).map q,
       Bicategory.InducedBicategory.isoMk (fibredCategorySquare h.w).iso⟩ :
-        Bicategory.TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map a)
+        CategoryTheory.Bicategory.TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map a)
           ((algebraicSpaceStackFunctor.{u, w} B S hS).map c)) :=
-  Bicategory.isTwoFibreProduct_of_underlying (isTwoFibreProduct_fibredCategorySquare h)
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying (isTwoFibreProduct_fibredCategorySquare h)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -45,6 +45,7 @@ public import Mathlib.RingTheory.Spectrum.Prime.Chevalley
 
 @[expose] public section
 
+namespace Stacks
 open PrimeSpectrum
 
 /-- The preimage of a basic open under `PrimeSpectrum.comap φ` is the basic
@@ -273,3 +274,4 @@ theorem PrimeSpectrum.isConstructible_comap_image_of_finiteType
     Topology.IsConstructible (PrimeSpectrum.comap φ '' E) :=
   PrimeSpectrum.isConstructible_comap_image
     (RingHom.FinitePresentation.of_finiteType.mp hφ) hE
+end Stacks

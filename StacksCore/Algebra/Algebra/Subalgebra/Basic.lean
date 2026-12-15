@@ -7,6 +7,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 /-- Users need to provide their own simp lemmas for `algebraMap` and `SMul`. -/
 @[reducible] def Algebra.ofMapLE
     {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
@@ -22,7 +23,8 @@ theorem IsScalarTower.ofMapLE {R S : Type*} [CommSemiring R] [Semiring S] [Algeb
     letI := Algebra.ofMapLE h
     IsScalarTower R' S' S :=
   letI := Algebra.ofMapLE h
-  ⟨fun x y z ↦ smul_assoc x.val y.val z⟩
+  ⟨fun x y z ↦ IsScalarTower.smul_assoc x.val y.val z⟩
 
 add_to_stacks 074A Subalgebra.algebra
 add_to_stacks 074A Subalgebra.isScalarTower_mid
+end Stacks

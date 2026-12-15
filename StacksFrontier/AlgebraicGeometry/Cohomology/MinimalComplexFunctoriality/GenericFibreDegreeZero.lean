@@ -36,10 +36,11 @@ conclusion produces a global section of `L` which does not vanish on the closed 
 * [Stacks Project, Tag 0BCC](https://stacks.math.columbia.edu/tag/0BCC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -178,3 +179,4 @@ end Generic
 end StacksDraft.Perfect.FibreCycleLift
 
 end
+end Stacks

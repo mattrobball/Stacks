@@ -120,7 +120,7 @@ public theorem completedStalkDepth_eq_of_iso {X : Scheme.{u}} (I : X.IdealSheafD
     completedStalkDepth I F x p = completedStalkDepth I G x p := by
   let eStalk : formalStalk F x ≅ formalStalk G x :=
     lim.mapIso (Functor.isoWhiskerRight ((ObjectProperty.ι _).mapIso e) (stalkModuleFunctor x))
-  let eFormal := AdicCompletion.congr (IdealSheafData.stalk I x) eStalk.toLinearEquiv
+  let eFormal := AdicCompletion.congr (AlgebraicGeometry.IdealSheafData.stalk I x) eStalk.toLinearEquiv
   exact Module.depth_eq_depth_of_linearEquiv _
     (LinearEquiv.ofBijective (LocalizedModule.map p.asIdeal.primeCompl eFormal.toLinearMap)
       ⟨LocalizedModule.map_injective _ _ eFormal.injective,
@@ -249,12 +249,12 @@ public theorem exists_completionIso_depthTwoOffFormalLocus
       Nonempty ((completionFunctor S.U.toScheme (idealOnOpen S)).obj H ≅ F) ∧
         FormalSectionsII.DepthTwoOffFormalLocus S.A S.I S.a H.obj := by
   obtain ⟨G, ⟨e⟩⟩ := halg
-  have _ : G.obj.IsCoherent := G.property
+  have _ : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   have hGstrict := satisfiesStrictDepthInequalities_of_iso S e.symm 1 (1 + d) hstrict
-  have hdual : LocallyHasDualizingComplex S.U.toScheme :=
-    locallyHasDualizingComplex_of_locallyOfFiniteType S.U.ι K hK
+  have hdual : AlgebraicGeometry.LocallyHasDualizingComplex S.U.toScheme :=
+    AlgebraicGeometry.locallyHasDualizingComplex_of_locallyOfFiniteType S.U.ι K hK
   have hdepth : ∀ x z : S.U.toScheme, x ∉ depthTwoLocus S → z ∈ depthTwoLocus S →
-      IsImmediateSpecialization x z →
+      TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (S.U.toScheme.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (S.U.toScheme.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.obj.val.presheaf x) := by

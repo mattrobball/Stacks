@@ -49,13 +49,15 @@ change (part (3)). The weighting is nonnegative, `0 ≤ w x`.
 * [Stacks Project, Tag 0F3B](https://stacks.math.columbia.edu/tag/0F3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v t
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
   CategoryTheory.Limits.comp_preservesFiniteColimits
@@ -110,8 +112,8 @@ parts (2) and (3) live. The first assertion on its own is \
   sga "4 XVII 6.2.5" "special case"]
 public theorem exists_weighting_weightedTrace_of_isGeometricallyUnibranch
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [IsLocallyNoetherian Y.obj] (hY : IsGeometricallyUnibranch Y.obj) :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsLocallyNoetherian Y.obj] (hY : IsGeometricallyUnibranch Y.obj) :
     ∃ w : X.obj → ℤ,
       -- the weighting of the first assertion, which the trace maps below belong to
       IsWeighting (B.inclusion.map f) w ∧
@@ -283,7 +285,7 @@ public theorem exists_weighting_weightedTrace_of_isGeometricallyUnibranch
                     modPullG.mapDerivedCategory ≫
                   (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso
                     (𝟭 (ModuleSheaf.{u, u + 1, u} B Y Λ)) modPullG).inv)) := by
-  let : IsLocallyNoetherian (B.inclusion.obj Y) := inferInstanceAs (IsLocallyNoetherian Y.obj)
+  let : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj Y) := inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian Y.obj)
   obtain ⟨w, hw, hnonneg, -, hdesc⟩ :=
     exists_weighting_genericSeparableDegree_of_isGeometricallyUnibranch (B.inclusion.map f) hY
   refine ⟨w, hw, hnonneg, hdesc, existsUnique_hasWeightedTraceStalks.{u, u + 1} B f hw,
@@ -310,8 +312,8 @@ behaviour on geometric stalks prescribed by Stacks 0GKG, and those trace maps ar
 `F`. -/
 public theorem exists_weighting_weightedTrace_sheaf_of_isGeometricallyUnibranch
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [IsLocallyNoetherian Y.obj] (hY : IsGeometricallyUnibranch Y.obj) :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsLocallyNoetherian Y.obj] (hY : IsGeometricallyUnibranch Y.obj) :
     ∃ w : X.obj → ℤ,
       IsWeighting (B.inclusion.map f) w ∧
       (∀ x : X.obj, 0 ≤ w x) ∧
@@ -325,7 +327,7 @@ public theorem exists_weighting_weightedTrace_sheaf_of_isGeometricallyUnibranch
           HasWeightedTraceStalks.{u, v} B f w F τF →
           HasWeightedTraceStalks.{u, v} B f w G τG →
             (fShriekFunctor.{u, v} B f).map ((abPullback.{u, v} B f).map φ) ≫ τG = τF ≫ φ := by
-  let : IsLocallyNoetherian (B.inclusion.obj Y) := inferInstanceAs (IsLocallyNoetherian Y.obj)
+  let : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj Y) := inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian Y.obj)
   obtain ⟨w, hw, hnonneg, -, -⟩ :=
     exists_weighting_genericSeparableDegree_of_isGeometricallyUnibranch (B.inclusion.map f) hY
   exact ⟨w, hw, hnonneg, existsUnique_hasWeightedTraceStalks.{u, v} B f hw,
@@ -337,8 +339,8 @@ scheme carries a nonnegative weighting whose trace maps `Tr_{f, w, F} : f_! f^{-
 are unique and are functorial in `F`. -/
 public theorem exists_weighting_weightedTrace_sheaf_of_isNormal
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [IsLocallyNoetherian Y.obj] [IsNormal Y.obj] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsLocallyNoetherian Y.obj] [IsNormal Y.obj] :
     ∃ w : X.obj → ℤ,
       IsWeighting (B.inclusion.map f) w ∧
       (∀ x : X.obj, 0 ≤ w x) ∧
@@ -358,3 +360,4 @@ public theorem exists_weighting_weightedTrace_sheaf_of_isNormal
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

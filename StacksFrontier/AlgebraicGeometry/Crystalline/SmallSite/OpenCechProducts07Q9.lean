@@ -39,6 +39,7 @@ comma categories of the inclusion of the chaotic subsite into the affine objects
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -48,7 +49,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -154,7 +155,7 @@ theorem wholeSpaceSystemOf_hom_ext_of_isAffineObject (B : CrystallineThickening 
   let f : ∀ i, X ⟶ Z i := fun i ↦ StructuredArrow.homMk (v i) rfl
   let f' : ∀ i, X' ⟶ Z i := fun i ↦ StructuredArrow.homMk (v i)
     (ObjectProperty.hom_ext _ (h i).symm)
-  obtain ⟨P, t, t', ht⟩ := IsCofiltered.exists_comp_eq_comp_of_finite f f'
+  obtain ⟨P, t, t', ht⟩ := CategoryTheory.IsCofiltered.exists_comp_eq_comp_of_finite f f'
   have heq : (wholeι S).map t.right = (wholeι S).map t'.right :=
     wholeSpaceSystemOf_hom_ext hp g hg P.right _ _ fun i ↦
       congrArg (fun x : P ⟶ Z i ↦ (wholeι S).map x.right) (ht i)
@@ -253,3 +254,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

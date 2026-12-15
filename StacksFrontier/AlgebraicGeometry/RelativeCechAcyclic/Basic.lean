@@ -99,7 +99,7 @@ instance for `Functor.rightDerived` and no `IsZero (∏ᶜ _)` from pointwise va
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -130,7 +130,7 @@ and `CategoryTheory.Functor.exists_spectralSequence_rightDerivedFunctorPlus_comp
 @[ega "0 12.2.4" "special case"]
 public theorem rightAcyclic_pushforward_obj_injective (j : U ⟶ X) (f : X ⟶ S) (I : U.Modules)
     (hI : Injective I) :
-    (Scheme.Modules.pushforward f).rightAcyclic ((Scheme.Modules.pushforward j).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f) ((Scheme.Modules.pushforward j).obj I)) :=
   @Stacks.RelativeLeray.rightAcyclic_modulePushforward_obj_injective.{u} _ _ _
     (Stacks.SchemeCohomology.hom j) (Stacks.SchemeCohomology.hom f) I hI
 
@@ -155,7 +155,7 @@ public theorem isZero_rightDerived_pushforward_comp (j : U ⟶ X) (f : X ⟶ S) 
 `Functor.rightDerivedPlus`. -/
 public theorem isZero_rightDerivedPlus_pushforward_comp (j : U ⟶ X) (f : X ⟶ S) [IsAffineHom j]
     [IsAffineHom (j ≫ f)] (F : U.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : 0 < i) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj
       ((Scheme.Modules.pushforward j).obj F)) := by
   obtain ⟨n, hn⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, (Int.toNat_of_nonneg hi.le).symm⟩
   rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff
@@ -171,8 +171,8 @@ The pushforward is a right adjoint, hence left exact, so part (2) of [Stacks, Ta
 the vanishing of `isZero_rightDerivedPlus_pushforward_comp` into right acyclicity. -/
 public theorem rightAcyclic_pushforward_comp (j : U ⟶ X) (f : X ⟶ S) [IsAffineHom j]
     [IsAffineHom (j ≫ f)] (F : U.Modules) [F.IsQuasicoherent] :
-    (Scheme.Modules.pushforward f).rightAcyclic ((Scheme.Modules.pushforward j).obj F) :=
-  ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (Scheme.Modules.pushforward f)
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f) ((Scheme.Modules.pushforward j).obj F)) :=
+  ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (Scheme.Modules.pushforward f)
       ((Scheme.Modules.pushforward j).obj F)).2 inferInstance).2
     fun i hi ↦ isZero_rightDerivedPlus_pushforward_comp j f F i hi
 
@@ -209,9 +209,9 @@ public theorem rightAcyclic_relativeCechFactor (f : X ⟶ S) (A : Over X) [IsAff
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     [IsAffineHom (pullback.diagonal (terminal.from S))]
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
-    (Scheme.Modules.pushforward f).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
       ((Scheme.Modules.pushforward A.hom).obj
-        ((Scheme.Modules.pullback A.hom).obj F.obj)) := by
+        ((Scheme.Modules.pullback A.hom).obj F.obj))) := by
   have hj : IsAffineHom A.hom :=
     Stacks.AlgebraicGeometry.RelativeCechComplex.isAffineHom_of_isAffine_source _
   have hjf : IsAffineHom (A.hom ≫ f) :=

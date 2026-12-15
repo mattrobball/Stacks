@@ -66,21 +66,23 @@ the braiding, since the reflexive power recursion tensors the new factor on the 
 * [Stacks Project, Tag 01PW](https://stacks.math.columbia.edu/tag/01PW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive toDoubleDual unitModule)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules)
 
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (V : X.Opens)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] (V : X.Opens)
 
 /-! ### The hull tensor product restricted to an open where both factors are invertible -/
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The ordinary tensor product of the restrictions of two `𝒪_X`-modules invertible on `V` is
 invertible on `V`, by [Stacks, Tag 01CT] (1). -/
 theorem isInvertible_tensorObj_restrict_modules (A B : X.Modules)
@@ -99,38 +101,38 @@ theorem isInvertible_tensorObj_restrict_modules (A B : X.Modules)
 product restricts to the tensor product of the restrictions by [Stacks, Tag 01CD], which is
 invertible, hence reflexive; so the canonical map to the double dual restricts to an
 isomorphism on that open. -/
-def tensorObjRestrictIso (hV : IsIntegral V.toScheme) (A B : CoherentReflexiveModules X)
+def tensorObjRestrictIso (hV : AlgebraicGeometry.IsIntegral V.toScheme) (A B : CoherentReflexiveModules X)
     (hA : SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
-      (Scheme.Modules.restrict A.obj.obj V.ι))
+      (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj V.ι))
     (hB : SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
-      (Scheme.Modules.restrict B.obj.obj V.ι)) :
-    Scheme.Modules.restrict (tensorObj A B).obj.obj V.ι ≅
-      Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj V.ι)
-        (Scheme.Modules.restrict B.obj.obj V.ι) :=
+      (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj V.ι)) :
+    AlgebraicGeometry.Scheme.Modules.restrict (tensorObj A B).obj.obj V.ι ≅
+      Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj V.ι)
+        (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj V.ι) :=
   haveI := hV
-  haveI : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
+  haveI : AlgebraicGeometry.IsLocallyNoetherian V.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι
   haveI hT : SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
-      (Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj V.ι)
-        (Scheme.Modules.restrict B.obj.obj V.ι)) :=
+      (Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj V.ι)
+        (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj V.ι)) :=
     isInvertible_tensorObj_restrict_modules V A.obj.obj B.obj.obj hA hB
-  haveI hcoh : _root_.SheafOfModules.IsCoherent
+  haveI hcoh : Root.SheafOfModules.IsCoherent
       (Scheme.Modules.tensorObj A.obj.obj B.obj.obj) :=
     (ordinaryTensor A B).property
-  haveI : (Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj V.ι)
-      (Scheme.Modules.restrict B.obj.obj V.ι)).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj V.ι)
+      (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj V.ι))) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible V.toScheme _
-  haveI : ((Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict V.ι).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict V.ι)) :=
     Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isCoherent X V _ hcoh
   let e : (Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict V.ι ≅
-      Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj V.ι)
-        (Scheme.Modules.restrict B.obj.obj V.ι) :=
+      Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj V.ι)
+        (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj V.ι) :=
     Stacks.AlgebraicGeometry.RestrictionSections.restrictTensorIso V.ι A.obj.obj B.obj.obj
   haveI : IsReflexive ((Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict V.ι) :=
     Stacks.AlgebraicGeometry.ReflexiveEquivalence.isReflexive_of_iso e.symm
       (isReflexive_of_isInvertible V.toScheme _)
   haveI := Stacks.AlgebraicGeometry.ReflexiveEquivalence.isIso_restrict_toDoubleDual V
     (Scheme.Modules.tensorObj A.obj.obj B.obj.obj) ‹_›
-  (asIso ((Scheme.Modules.restrictFunctor V.ι).map
+  (asIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map
     (toDoubleDual (Scheme.Modules.tensorObj A.obj.obj B.obj.obj)))).symm ≪≫ e
 
 /-! ### The reflexive powers on the open -/
@@ -140,16 +142,16 @@ variable (F : CoherentReflexiveModules X)
 /-- **Every reflexive power of `ℱ` is invertible on an open where `ℱ` is**, by induction: the
 zeroth power is the structure sheaf, and the hull tensor product restricts to the ordinary
 tensor product of two invertible modules. -/
-theorem isInvertible_reflexivePower_restrict (hV : IsIntegral V.toScheme)
+theorem isInvertible_reflexivePower_restrict (hV : AlgebraicGeometry.IsIntegral V.toScheme)
     (hF : SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
-      (Scheme.Modules.restrict F.obj.obj V.ι)) :
+      (AlgebraicGeometry.Scheme.Modules.restrict F.obj.obj V.ι)) :
     ∀ n : ℕ, SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
-      (Scheme.Modules.restrict (reflexivePower F n).obj.obj V.ι)
+      (AlgebraicGeometry.Scheme.Modules.restrict (reflexivePower F n).obj.obj V.ι)
   | 0 =>
     have : Stacks.SheafOfModules.IsInvertible V.toScheme.presheaf V.toScheme.ringCatSheaf.property
-        (Scheme.Modules.restrict (unitModule X) V.ι) :=
+        (AlgebraicGeometry.Scheme.Modules.restrict (unitModule X) V.ι) :=
       Stacks.SheafOfModules.isInvertible_of_iso _ _
-        (Scheme.Modules.restrictUnitIso V.ι).symm
+        (AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).symm
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ ‹_›
   | n + 1 =>
     have := isInvertible_reflexivePower_restrict hV hF n
@@ -166,29 +168,30 @@ reflexive powers of [Stacks, Tag 0EBN] restrict to the ordinary integer tensor p
 `tensorObjRestrictIso`, so the recursion `ℱ^{[n + 1]} = (ℱ ⊗ ℱ^{[n]})^{∨∨}` becomes the
 ordinary recursion, matched with the successor comparison of tensor powers through the
 braiding. -/
-def reflexivePowerRestrictIso (hV : IsIntegral V.toScheme)
+def reflexivePowerRestrictIso (hV : AlgebraicGeometry.IsIntegral V.toScheme)
     [hF : SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
-      (Scheme.Modules.restrict F.obj.obj V.ι)] :
+      (AlgebraicGeometry.Scheme.Modules.restrict F.obj.obj V.ι)] :
     ∀ n : ℕ,
-      Scheme.Modules.restrict (reflexivePower F n).obj.obj V.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrict (reflexivePower F n).obj.obj V.ι ≅
         Stacks.SheafOfModules.Invertible.tensorPower V.toScheme.sheaf.obj
-          V.toScheme.ringCatSheaf.property (Scheme.Modules.restrict F.obj.obj V.ι) (n : ℤ)
-  | 0 => Scheme.Modules.restrictUnitIso V.ι
+          V.toScheme.ringCatSheaf.property (AlgebraicGeometry.Scheme.Modules.restrict F.obj.obj V.ι) (n : ℤ)
+  | 0 => AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι
   | n + 1 =>
     haveI := isInvertible_reflexivePower_restrict V F hV hF n
     tensorObjRestrictIso V hV F (reflexivePower F n) hF ‹_› ≪≫
       Stacks.SheafOfModules.Invertible.tensorProductIso V.toScheme.sheaf.obj
-          V.toScheme.ringCatSheaf.property (Iso.refl (Scheme.Modules.restrict F.obj.obj V.ι))
+          V.toScheme.ringCatSheaf.property (Iso.refl (AlgebraicGeometry.Scheme.Modules.restrict F.obj.obj V.ι))
           (reflexivePowerRestrictIso hV n) ≪≫
         Stacks.SheafOfModules.Invertible.tensorProductBraiding V.toScheme.sheaf.obj
             V.toScheme.ringCatSheaf.property _ _ ≪≫
           Stacks.SheafOfModules.Invertible.tensorPowerSuccIso V.toScheme.sheaf.obj
-              V.toScheme.ringCatSheaf.property (Scheme.Modules.restrict F.obj.obj V.ι)
+              V.toScheme.ringCatSheaf.property (AlgebraicGeometry.Scheme.Modules.restrict F.obj.obj V.ι)
               (n : ℤ) ≪≫
             Stacks.SheafOfModules.Invertible.tensorPowerReindex V.toScheme.sheaf.obj
-              V.toScheme.ringCatSheaf.property (Scheme.Modules.restrict F.obj.obj V.ι)
+              V.toScheme.ringCatSheaf.property (AlgebraicGeometry.Scheme.Modules.restrict F.obj.obj V.ι)
               (show (n : ℤ) + 1 = ((n + 1 : ℕ) : ℤ) by push_cast; ring)
 
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

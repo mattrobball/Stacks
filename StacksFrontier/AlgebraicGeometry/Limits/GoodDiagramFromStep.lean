@@ -81,13 +81,15 @@ and exercises none of the content of Tag 0CNN. The realisation corollary is the 
 statement, and it is conditional on the single-affine step.
 -/
 
+namespace Stacks
 universe u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 @[expose] public section
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 
@@ -100,11 +102,11 @@ This is `AlgebraicGeometry.LimitDescent.hasFinitePresentationModels` rewritten f
 argument order. The content is that theorem's; this is a restatement of it. -/
 @[sga "3 VIB 10.0" "(ii), special case", sga "4 VII 5.2" "b: noetherian stages"]
 theorem exists_finitePresentationModel_pullbackIso (D : LimitNoetherianSituation.{u, u} I)
-    (X' : Scheme.{u}) (p : X' ⟶ D.limitScheme) (hp : FinitePresentation p) :
-    ∃ (j : I) (W : Scheme.{u}) (w : W ⟶ D.system.obj (op j)) (_ : FinitePresentation w)
+    (X' : AlgebraicGeometry.Scheme.{u}) (p : X' ⟶ D.limitScheme) (hp : FinitePresentation p) :
+    ∃ (j : I) (W : AlgebraicGeometry.Scheme.{u}) (w : W ⟶ D.system.obj (op j)) (_ : FinitePresentation w)
       (e : X' ≅ pullback (D.limitCone.π.app (op j)) w),
       e.hom ≫ pullback.fst (D.limitCone.π.app (op j)) w = p := by
-  have haff : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.system.map a) := fun a ↦
+  have haff : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.system.map a) := fun a ↦
     D.transition_affine a
   have hcs : ∀ i : Iᵒᵖ, CompactSpace (D.system.obj i) := fun i ↦
     have := D.noetherian i.unop; inferInstance
@@ -131,8 +133,8 @@ The single hypothesis beyond those of the tag is
 tag itself asserts the conclusion outright. -/
 theorem nonempty_goodDiagram_of_isOneAffineOpenStep
     (hstep : Scheme.FiniteTypeApproximation.IsOneAffineOpenStep.{u})
-    (D : LimitNoetherianSituation.{u, u} I) {X : Scheme.{u}} (f : X ⟶ D.limitScheme)
-    [LocallyOfFiniteType f] [QuasiCompact f] [QuasiSeparated f] :
+    (D : LimitNoetherianSituation.{u, u} I) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ D.limitScheme)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     Nonempty (GoodDiagram D f) := by
   have : CompactSpace X := D.compactSpace_of_quasiCompact_toLimitScheme f
   have : QuasiSeparatedSpace X := D.quasiSeparatedSpace_of_quasiSeparated_toLimitScheme f
@@ -168,12 +170,13 @@ need not be affine and the morphism need not be an immersion, so this realisatio
 degenerate one of `nonempty_goodDiagram_id`. -/
 theorem nonempty_goodDiagram_of_isOneAffineOpenStep_of_isAffineHom
     (hstep : Scheme.FiniteTypeApproximation.IsOneAffineOpenStep.{u})
-    (R : Type u) [CommRing R] {X : Scheme.{u}}
+    (R : Type u) [CommRing R] {X : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ (specLimitNoetherianSituation R).limitScheme)
-    [IsAffineHom f] [LocallyOfFiniteType f] :
+    [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.LocallyOfFiniteType f] :
     Nonempty (GoodDiagram (specLimitNoetherianSituation R) f) :=
   nonempty_goodDiagram_of_isOneAffineOpenStep hstep (specLimitNoetherianSituation R) f
 
 end AlgebraicGeometry.LimitNoetherianSituation
 
 end
+end Stacks

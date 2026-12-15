@@ -50,9 +50,10 @@ injective hull of the residue field and is therefore only an existence statement
 * [Stacks Project, Tag 0AXC](https://stacks.math.columbia.edu/tag/0AXC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -101,3 +102,4 @@ theorem nonempty_iso_dualizingDerivedHom_residueFieldSingleShiftOne
 end Dualizing
 
 end
+end Stacks

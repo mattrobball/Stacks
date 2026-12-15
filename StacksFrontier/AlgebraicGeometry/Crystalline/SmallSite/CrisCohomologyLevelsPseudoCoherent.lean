@@ -47,6 +47,7 @@ and this file is stated in them.
 * [Stacks Project, Tag 09AV](https://stacks.math.columbia.edu/tag/09AV)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -59,12 +60,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- For an exact functor `E`, the inverse of `Qh ∘ E ≅ E ∘ Qh` at `K` followed by `E` of
 `Qh(K) ≅ Q(K)` is `Qh(E K) ≅ Q(E K)` followed by the inverse of `Q ∘ E ≅ E ∘ Q`. -/
@@ -76,8 +78,8 @@ theorem mapDerivedCategoryFactorsh_inv_app_comp_map_quotientCompQhIso_hom
     E.mapDerivedCategoryFactorsh.inv.app ((HomotopyCategory.quotient _ _).obj K) ≫
         E.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso 𝒜).hom.app K) =
       (DerivedCategory.quotientCompQhIso ℬ).hom.app _ ≫ E.mapDerivedCategoryFactors.inv.app K := by
-  have h1 := E.quotientCompQhIso_inv_app_comp_Qh_map_comp_mapDerivedCategory_map
-    (𝟙 ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
+  have h1 := (quotientCompQhIso_inv_app_comp_Qh_map_comp_mapDerivedCategory_map E
+    (𝟙 ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)))
   have e1 : DerivedCategory.Qh.map ((HomotopyCategory.quotient ℬ (ComplexShape.up ℤ)).map
       (𝟙 ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) = 𝟙 _ :=
     (congrArg DerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map_id _)).trans
@@ -106,18 +108,18 @@ values on complexes.** For ring maps `f : R ⟶ S`, `g : S ⟶ T` and `h = g ∘
 the unbounded derived category, the comparison `derivedRestrictScalarsComp` of [Stacks, Tag 0CQF].
 -/
 theorem ι_map_app_eq_derivedRestrictScalarsComp_hom_app
-    (ρ : (ModuleCat.restrictScalars.{max u v} g).mapDerivedCategoryPlus ⋙
-        (ModuleCat.restrictScalars.{max u v} f).mapDerivedCategoryPlus ⟶
-      (ModuleCat.restrictScalars.{max u v} h).mapDerivedCategoryPlus)
+    (ρ : (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{max u v} g)) ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{max u v} f)) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{max u v} h)))
     (hρ : ∀ L : HomotopyCategory.Plus (ModuleCat.{max u v} T),
-      (ModuleCat.restrictScalars.{max u v} f).mapDerivedCategoryPlusFactorsh.inv.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (ModuleCat.restrictScalars.{max u v} f)).inv.app
           ((ModuleCat.restrictScalars.{max u v} g).mapHomotopyCategoryPlus.obj L) ≫
-        (ModuleCat.restrictScalars.{max u v} f).mapDerivedCategoryPlus.map
-          ((ModuleCat.restrictScalars.{max u v} g).mapDerivedCategoryPlusFactorsh.inv.app L) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{max u v} f)).map
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (ModuleCat.restrictScalars.{max u v} g)).inv.app L) ≫
           ρ.app (DerivedCategory.Plus.Qh.obj L) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
           (ModuleCat.restrictScalarsComp'.{max u v} f g h w).inv).app L) ≫
-        (ModuleCat.restrictScalars.{max u v} h).mapDerivedCategoryPlusFactorsh.inv.app L)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (ModuleCat.restrictScalars.{max u v} h)).inv.app L)
     (Y : DerivedCategory.Plus (ModuleCat.{max u v} T)) :
     DerivedCategory.Plus.ι.map (ρ.app Y) =
       (derivedRestrictScalarsComp.{u, v} f g h w).hom.app (DerivedCategory.Plus.ι.obj Y) := by
@@ -125,11 +127,11 @@ theorem ι_map_app_eq_derivedRestrictScalarsComp_hom_app
   let Ff := ModuleCat.restrictScalars.{max u v} f
   let Fh := ModuleCat.restrictScalars.{max u v} h
   suffices H : (Functor.whiskerRight ρ DerivedCategory.Plus.ι :
-        (Fg.mapDerivedCategoryPlus ⋙ Ff.mapDerivedCategoryPlus) ⋙ DerivedCategory.Plus.ι ⟶
-          Fh.mapDerivedCategoryPlus ⋙ DerivedCategory.Plus.ι) =
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus Fg) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus Ff)) ⋙ DerivedCategory.Plus.ι ⟶
+          (CategoryTheory.Functor.mapDerivedCategoryPlus Fh) ⋙ DerivedCategory.Plus.ι) =
       (Functor.whiskerLeft DerivedCategory.Plus.ι (derivedRestrictScalarsComp.{u, v} f g h w).hom :
-        (Fg.mapDerivedCategoryPlus ⋙ Ff.mapDerivedCategoryPlus) ⋙ DerivedCategory.Plus.ι ⟶
-          Fh.mapDerivedCategoryPlus ⋙ DerivedCategory.Plus.ι) from
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus Fg) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus Ff)) ⋙ DerivedCategory.Plus.ι ⟶
+          (CategoryTheory.Functor.mapDerivedCategoryPlus Fh) ⋙ DerivedCategory.Plus.ι) from
     NatTrans.congr_app H Y
   refine Localization.natTrans_ext DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso (ModuleCat.{max u v} T)) (fun L ↦ ?_)
@@ -153,11 +155,11 @@ theorem ι_map_app_eq_derivedRestrictScalarsComp_hom_app
     e1.trans (DerivedCategory.Plus.ι.map_comp _ _)
   have hn := (derivedRestrictScalarsComp.{u, v} f g h w).hom.naturality
     ((DerivedCategory.quotientCompQhIso (ModuleCat.{max u v} T)).hom.app K)
-  have hFg := Fg.mapDerivedCategoryFactorsh_inv_app_comp_map_quotientCompQhIso_hom K
-  have hFf := Ff.mapDerivedCategoryFactorsh_inv_app_comp_map_quotientCompQhIso_hom
-    ((Fg.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
+  have hFg := (CategoryTheory.Functor.mapDerivedCategoryFactorsh_inv_app_comp_map_quotientCompQhIso_hom Fg K)
+  have hFf := (CategoryTheory.Functor.mapDerivedCategoryFactorsh_inv_app_comp_map_quotientCompQhIso_hom Ff
+    ((Fg.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
   have hD := derivedRestrictScalarsComp_factors.{u, v} f g h w K
-  have hU := Fh.quotientCompQhIso_inv_app_comp_Qh_map_comp_mapDerivedCategory_map c
+  have hU := (CategoryTheory.Functor.quotientCompQhIso_inv_app_comp_Qh_map_comp_mapDerivedCategory_map Fh c)
   have e2 : Ff.mapDerivedCategoryFactorsh.inv.app
         ((HomotopyCategory.quotient _ _).obj
           ((Fg.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) ≫
@@ -191,6 +193,7 @@ end RestrictComposition
 end StacksDraft.DerivedInverseLimit
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 namespace IsPAdicLevel
 
@@ -429,7 +432,7 @@ theorem isNilpotent_prime_level {e : ℕ} (he : S.IsLevel e) :
 
 end LevelTransition
 
-open DerivedCategory StacksDraft.DerivedInverseLimit
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory StacksDraft.DerivedInverseLimit
 
 /-- The adjoint transposes of a morphism under two adjunctions with the same right adjoint are
 isomorphisms together. -/
@@ -467,9 +470,9 @@ def levelPhi (n : ℕ) : levelKn S h₀ N (n + 1) ⟶
   Plus.ι.map (derivedChangeBaseBigGlobalSectionsMap
       (S.levelTransition (h₀.mul n) (h₀.mul (n + 1)) (tower_le n.le_succ)) (𝟙 S.X)
       (S.levelTransition_condition _ _ _) ((S.levelPullback (h₀.mul (n + 1))).obj N)) ≫
-    Plus.ι.map ((ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom
+    Plus.ι.map ((CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom
       (S.levelTransition (h₀.mul n) (h₀.mul (n + 1)) (tower_le n.le_succ))
-        )).mapDerivedCategoryPlus.map
+        ))).map
       ((derivedBigModuleGlobalSections (S.levelSituation (h₀.mul n))).map
         ((S.levelPullbackCompIso (h₀.mul n) (h₀.mul (n + 1)) (tower_le n.le_succ)).hom.app N)))
 
@@ -657,3 +660,5 @@ theorem levels_isPseudoCoherentIn_and_isIso_levelProj
 end GlobalCrystallineSituation.SmallSite
 
 end Crystalline
+end
+end Stacks

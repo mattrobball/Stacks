@@ -69,6 +69,7 @@ map come from `σ` being an automorphism.
 * [Stacks Project, Tag 0315](https://stacks.math.columbia.edu/tag/0315)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -394,3 +395,4 @@ end CompletedPolynomial
 end Rig.PerturbedPresentation
 
 end
+end Stacks

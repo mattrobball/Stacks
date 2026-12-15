@@ -54,15 +54,17 @@ are spelled as the spaces they are composed with. Sections into the conormal mod
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Composing with the inverse of a composite of three isomorphisms, one at a time. -/
 theorem comp_trans_trans_inv {C : Type*} [Category C] {U P Q Q' Q'' : C} (σ : U ⟶ Q'')
@@ -179,7 +181,7 @@ section Conormal
 
 variable {T T' : BigFppfOver B S hS} (j : T ⟶ T')
   (hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j))
-  (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+  (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
 
 /-- The global section `c` of the defining ideal sheaf of a closed subspace `T ⊆ T'`, `c` a
 function on `T'` vanishing on `T`. -/
@@ -282,3 +284,4 @@ end Conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

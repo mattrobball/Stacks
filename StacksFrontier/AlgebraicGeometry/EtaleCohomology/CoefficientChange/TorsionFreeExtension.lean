@@ -93,7 +93,7 @@ variable (Λ : Type r) [CommRing Λ] (X : Scheme.{u})
 abbrev intSectionsFunctor (V : X.Etaleᵒᵖ) :
     EtaleIntModules.{u, r} X ⥤ ModuleCat.{max (u + 1) r} ℤ :=
   sheafToPresheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) r} ℤ) ⋙
-    (evaluation X.Etaleᵒᵖ (ModuleCat.{max (u + 1) r} ℤ)).obj V
+    (CategoryTheory.evaluation X.Etaleᵒᵖ (ModuleCat.{max (u + 1) r} ℤ)).obj V
 
 /-- **A short exact sequence of sheaves of `ℤ`-modules is left exact on sections.**  Only left
 exactness holds: the sheaf image of `S.f` can be strictly bigger than its sectionwise image, so

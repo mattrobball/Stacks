@@ -105,7 +105,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.Fibres
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 /-- **The transition morphisms of the diagram of fibres are affine** as soon as those of the
 diagrams of sources and of targets are, by `isAffineHom_pullback_map`. -/
@@ -150,30 +150,30 @@ factorization `c.pt ⟶ Y₀ ⟶ D.obj j` of the projection with `c.pt ⟶ Y₀ 
 
 A finite étale cover of `c.pt` comes from one of a stage (`exists_finiteEtale_model`); pulled back
 to `Y₀` it is the base change of a cover of `Y`, whose pullback to `X` is the required cover. -/
-theorem essSurj_finiteEtaleBaseChange_of_isLimit_of_factors {I : Type u} [Category.{u} I]
+theorem _root_.Stacks.AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_isLimit_of_factors {I : Type u} [Category.{u} I]
     [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     {X : Scheme.{u}} (g : c.pt ⟶ X)
     (h : ∀ j : I, ∃ (Y Y₀ : Scheme.{u}) (a : X ⟶ Y) (r : Y₀ ⟶ Y) (z : c.pt ⟶ Y₀)
-      (w : Y₀ ⟶ D.obj j), (finiteEtaleBaseChange r).EssSurj ∧ z ≫ r = g ≫ a ∧
+      (w : Y₀ ⟶ D.obj j), (Stacks.AlgebraicGeometry.finiteEtaleBaseChange r).EssSurj ∧ z ≫ r = g ≫ a ∧
         z ≫ w = c.π.app j) :
-    (finiteEtaleBaseChange g).EssSurj := by
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChange g).EssSurj := by
   refine ⟨fun Q => ?_⟩
-  obtain ⟨j, B, ⟨ε⟩⟩ := exists_finiteEtale_model D c hc Q
+  obtain ⟨j, B, ⟨ε⟩⟩ := Stacks.AlgebraicGeometry.exists_finiteEtale_model D c hc Q
   obtain ⟨Y, Y₀, a, r, z, w, hr, hzr, hzw⟩ := h j
-  let W := (finiteEtaleBaseChange w).obj B
-  let V := (finiteEtaleBaseChange r).objPreimage W
-  refine ⟨(finiteEtaleBaseChange a).obj V, ⟨?_⟩⟩
-  exact (finiteEtaleBaseChangeComp g a (g ≫ a) rfl).symm.app V ≪≫
-    (finiteEtaleBaseChangeComp z r (g ≫ a) hzr.symm).app V ≪≫
-    (finiteEtaleBaseChange z).mapIso ((finiteEtaleBaseChange r).objObjPreimageIso W) ≪≫
-    (finiteEtaleBaseChangeComp z w (c.π.app j) hzw.symm).symm.app B ≪≫ ε.symm
+  let W := (Stacks.AlgebraicGeometry.finiteEtaleBaseChange w).obj B
+  let V := (Stacks.AlgebraicGeometry.finiteEtaleBaseChange r).objPreimage W
+  refine ⟨(Stacks.AlgebraicGeometry.finiteEtaleBaseChange a).obj V, ⟨?_⟩⟩
+  exact (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp g a (g ≫ a) rfl).symm.app V ≪≫
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp z r (g ≫ a) hzr.symm).app V ≪≫
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChange z).mapIso ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange r).objObjPreimageIso W) ≪≫
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp z w (c.π.app j) hzw.symm).symm.app B ≪≫ ε.symm
 
 /-- The closed point of the spectrum of a local ring, as `Spec` of the quotient by the maximal
 ideal, agrees with the spectrum of the residue field at the closed point up to an isomorphism
 over `Spec A`. -/
-theorem exists_isIso_comp_specMap_mk_eq_fromSpecResidueField (A : Type u) [CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isIso_comp_specMap_mk_eq_fromSpecResidueField (A : Type u) [CommRing A]
     [IsLocalRing A] (s : Spec (.of A)) (hs : s = closedPoint (CommRingCat.of A)) :
     ∃ θ : Spec ((Spec (.of A)).residueField s) ⟶ Spec (.of (A ⧸ maximalIdeal A)),
       IsIso θ ∧ θ ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A))) =
@@ -195,41 +195,41 @@ theorem exists_isIso_comp_specMap_mk_eq_fromSpecResidueField (A : Type u) [CommR
 /-- Essential surjectivity of base change to the closed fibre `X ×_{Spec A} Spec (A/𝔪)` follows
 from essential surjectivity of base change to the scheme-theoretic fibre over the closed point,
 the two differing by an isomorphism over `X`. -/
-theorem essSurj_finiteEtaleBaseChange_closedFibre_of_fiber (A : Type u) [CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.essSurj_finiteEtaleBaseChange_closedFibre_of_fiber (A : Type u) [CommRing A]
     [IsLocalRing A] {X : Scheme.{u}} (p : X ⟶ Spec (.of A))
-    (h : (finiteEtaleBaseChange (pullback.fst p
+    (h : (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst p
       ((Spec (.of A)).fromSpecResidueField (closedPoint (CommRingCat.of A))))).EssSurj) :
-    (finiteEtaleBaseChange (pullback.fst p
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst p
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A)))))).EssSurj := by
-  obtain ⟨θ, hθ, hθc⟩ := exists_isIso_comp_specMap_mk_eq_fromSpecResidueField A _ rfl
+  obtain ⟨θ, hθ, hθc⟩ := Stacks.AlgebraicGeometry.exists_isIso_comp_specMap_mk_eq_fromSpecResidueField A _ rfl
   let g := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A)))
-  have h' : (finiteEtaleBaseChange (pullback.fst p (θ ≫ g))).EssSurj := by rwa [hθc]
+  have h' : (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst p (θ ≫ g))).EssSurj := by rwa [hθc]
   let M : pullback p g ⟶ pullback p (θ ≫ g) :=
     pullback.map p g p (θ ≫ g) (𝟙 _) (inv θ) (𝟙 _) (by simp) (by simp)
   have hM : pullback.fst p g = M ≫ pullback.fst p (θ ≫ g) := by
     simp only [M, pullback.map, pullback.lift_fst, Category.comp_id]
   rw [hM]
-  exact essSurj_finiteEtaleBaseChange_comp_of_isIso M _ h'
+  exact Stacks.AlgebraicGeometry.essSurj_finiteEtaleBaseChange_comp_of_isIso M _ h'
 
 /-- **The local rings of a scheme of finite type over `ℤ` are G-rings** (Stacks 07PX): such a
 local ring is essentially of finite type over a local ring of `Spec ℤ`, which is a G-ring. -/
-theorem isGRing_stalk_of_locallyOfFiniteType_terminal {S : Scheme.{u}}
-    [LocallyOfFiniteType (terminal.from S)] (x : S) : IsGRing (S.presheaf.stalk x) := by
+theorem _root_.Stacks.AlgebraicGeometry.isGRing_stalk_of_locallyOfFiniteType_terminal {S : Scheme.{u}}
+    [LocallyOfFiniteType (terminal.from S)] (x : S) : Stacks.IsGRing (S.presheaf.stalk x) := by
   let t : ⊤_ Scheme.{u} ≅ Spec (.of (ULift.{u} ℤ)) :=
     terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal
   let g : S ⟶ Spec (.of (ULift.{u} ℤ)) := terminal.from S ≫ t.hom
-  have hZ : IsGRing (ULift.{u} ℤ) := by
+  have hZ : Stacks.IsGRing (ULift.{u} ℤ) := by
     have hsurj : Function.Surjective (algebraMap ℤ (ULift.{u} ℤ)) := fun y =>
       ⟨y.down, by ext; simp⟩
     have : Algebra.FiniteType ℤ (ULift.{u} ℤ) :=
       RingHom.finiteType_algebraMap.mp (RingHom.FiniteType.of_surjective _ hsurj)
-    exact isGRing_basic_examples.{0, u}.2.2.2.2 ℤ (ULift.{u} ℤ) isGRing_basic_examples.{0, 0}.2.2.1
-  have hT := StacksDraft.ArtinApproximation.isGRing_stalk_spec (ULift.{u} ℤ) hZ (g x)
+    exact Stacks.isGRing_basic_examples.{0, u}.2.2.2.2 ℤ (ULift.{u} ℤ) Stacks.isGRing_basic_examples.{0, 0}.2.2.1
+  have hT := Stacks.StacksDraft.ArtinApproximation.isGRing_stalk_spec (ULift.{u} ℤ) hZ (g x)
   let : Algebra ((Spec (.of (ULift.{u} ℤ))).presheaf.stalk (g x)) (S.presheaf.stalk x) :=
     (g.stalkMap x).hom.toAlgebra
   have : Algebra.EssFiniteType ((Spec (.of (ULift.{u} ℤ))).presheaf.stalk (g x))
       (S.presheaf.stalk x) := LocallyOfFiniteType.stalkMap g x
-  exact isGRing_of_essFiniteType hT
+  exact Stacks.isGRing_of_essFiniteType hT
 
 /-- **The factorization through a henselian local G-ring at one stage.** Let `p : X ⟶ Spec A` be a
 morphism to the spectrum of a henselian local ring, and let `X ⟶ Xᵢ`, `Spec A ⟶ Sᵢ` be a
@@ -239,10 +239,10 @@ Noetherian G-ring and it maps to `A`. If Tag 0A48 holds over henselian local G-r
 fibre of `p` over the closed point maps to the closed fibre of `Xᵢ ×_{Sᵢ} Spec Aᵢʰ`, compatibly
 with `X ⟶ Xᵢ ×_{Sᵢ} Spec Aᵢʰ`, and that closed fibre maps to the fibre of `fᵢ`, compatibly with the
 maps from the fibre of `p`. -/
-theorem exists_factorization_fiber_closedPoint_of_isGRing
-    (hG : ∀ (R : Type u) [CommRing R] [HenselianLocalRing R], IsGRing R →
+theorem _root_.Stacks.AlgebraicGeometry.exists_factorization_fiber_closedPoint_of_isGRing
+    (hG : ∀ (R : Type u) [CommRing R] [HenselianLocalRing R], Stacks.IsGRing R →
       ∀ {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R)), IsProper q →
-        (finiteEtaleBaseChange (pullback.fst q (Spec.map (CommRingCat.ofHom
+        (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst q (Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (maximalIdeal R)))))).IsEquivalence)
     (A : Type u) [CommRing A] [HenselianLocalRing A] {X Xᵢ Sᵢ : Scheme.{u}}
     (p : X ⟶ Spec (.of A)) (fᵢ : Xᵢ ⟶ Sᵢ) [IsProper fᵢ] [LocallyOfFiniteType (terminal.from Sᵢ)]
@@ -251,7 +251,7 @@ theorem exists_factorization_fiber_closedPoint_of_isGRing
     ∃ (Y Y₀ : Scheme.{u}) (b : X ⟶ Y) (r : Y₀ ⟶ Y)
       (z : pullback p ((Spec (.of A)).fromSpecResidueField s) ⟶ Y₀)
       (v : Y₀ ⟶ pullback fᵢ (Sᵢ.fromSpecResidueField (π s))),
-      (finiteEtaleBaseChange r).EssSurj ∧ z ≫ r = pullback.fst _ _ ≫ b ∧
+      (Stacks.AlgebraicGeometry.finiteEtaleBaseChange r).EssSurj ∧ z ≫ r = pullback.fst _ _ ≫ b ∧
         z ≫ v = pullback.lift (pullback.fst _ _ ≫ a)
           (pullback.snd _ _ ≫ Spec.map (π.residueFieldMap s))
           (by
@@ -260,14 +260,14 @@ theorem exists_factorization_fiber_closedPoint_of_isGRing
   classical
   -- the local ring of `Sᵢ` at the image of the closed point is a Noetherian local G-ring
   let Aᵢ := Sᵢ.presheaf.stalk (π s)
-  have hGᵢ : IsGRing Aᵢ := isGRing_stalk_of_locallyOfFiniteType_terminal (π s)
+  have hGᵢ : Stacks.IsGRing Aᵢ := Stacks.AlgebraicGeometry.isGRing_stalk_of_locallyOfFiniteType_terminal (π s)
   have : IsNoetherianRing Aᵢ := hGᵢ.1
   -- its henselization `B` is a henselian local Noetherian G-ring
-  obtain ⟨B, _, _, _, hB⟩ := exists_isHenselization_residueField Aᵢ
-  obtain ⟨Bsh, _, _, _, hBsh⟩ := exists_isHenselization_separableClosure Aᵢ
+  obtain ⟨B, _, _, _, hB⟩ := Stacks.IsLocalRing.exists_isHenselization_residueField Aᵢ
+  obtain ⟨Bsh, _, _, _, hBsh⟩ := Stacks.IsLocalRing.exists_isHenselization_separableClosure Aᵢ
   have : HenselianLocalRing B := hB.henselian
-  have : IsLocalHom (algebraMap Aᵢ B) := IsHenselization.isLocalHom (L := ResidueField Aᵢ)
-  have hGB : IsGRing B := (isGRing_henselization_and_strictHenselization Aᵢ B Bsh
+  have : IsLocalHom (algebraMap Aᵢ B) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField Aᵢ)
+  have hGB : Stacks.IsGRing B := (Stacks.isGRing_henselization_and_strictHenselization Aᵢ B Bsh
     (SeparableClosure (ResidueField Aᵢ)) hGᵢ).1
   -- `B` maps to `A` over `Aᵢ`, by the universal property of the henselization
   obtain ⟨ψ₀, hψ₀, hψ₀π⟩ : ∃ ψ₀ : Aᵢ ⟶ CommRingCat.of A,
@@ -277,10 +277,10 @@ theorem exists_factorization_fiber_closedPoint_of_isGRing
       Scheme.Spec_stalkClosedPointTo_fromSpecStalk π⟩
   let : Algebra Aᵢ A := ψ₀.hom.toAlgebra
   have : IsLocalHom (algebraMap Aᵢ A) := hψ₀
-  let ψ : B →ₐ[Aᵢ] A := HenselianLocalRing.indEtaleAlgHom (Sh := A) hB.ind_etale
-    (IsHenselization.residueField_map_bijective (R := Aᵢ) (Rh := B)).2
-  have hψ : IsLocalHom ψ.toRingHom := ⟨(HenselianLocalRing.isLocalHom_indEtaleAlgHom (Sh := A)
-    hB.ind_etale (IsHenselization.residueField_map_bijective (R := Aᵢ) (Rh := B)).2).map_nonunit⟩
+  let ψ : B →ₐ[Aᵢ] A := Stacks.HenselianLocalRing.indEtaleAlgHom (Sh := A) hB.ind_etale
+    (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := Aᵢ) (Rh := B)).2
+  have hψ : IsLocalHom ψ.toRingHom := ⟨(Stacks.HenselianLocalRing.isLocalHom_indEtaleAlgHom (Sh := A)
+    hB.ind_etale (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := Aᵢ) (Rh := B)).2).map_nonunit⟩
   have hψη : CommRingCat.ofHom (algebraMap Aᵢ B) ≫ CommRingCat.ofHom ψ.toRingHom = ψ₀ := by
     ext x
     exact ψ.commutes x
@@ -301,7 +301,7 @@ theorem exists_factorization_fiber_closedPoint_of_isGRing
   let r : Y₀ ⟶ Y := pullback.fst q mkB
   have hEq := hG B hGB q inferInstance
   -- the closed point of `Spec A` maps to the closed fibre of `Y`
-  obtain ⟨θ, -, hθ⟩ := exists_isIso_comp_specMap_mk_eq_fromSpecResidueField A s hs
+  obtain ⟨θ, -, hθ⟩ := Stacks.AlgebraicGeometry.exists_isIso_comp_specMap_mk_eq_fromSpecResidueField A s hs
   have hle : maximalIdeal B ≤ (maximalIdeal A).comap ψ.toRingHom :=
     (IsLocalRing.maximalIdeal_comap ψ.toRingHom).ge
   let τ := θ ≫ Spec.map (CommRingCat.ofHom (Ideal.quotientMap (maximalIdeal A) ψ.toRingHom hle))
@@ -357,21 +357,21 @@ from a finite étale cover of one of those fibres (Tags 01ZM, 01ZO, 07RP). The l
 back to the closed fibre of `Xᵢ ×_{Sᵢ} Spec 𝒪_{Sᵢ,sᵢ}ʰ`, which is proper over the henselian local
 G-ring `𝒪_{Sᵢ,sᵢ}ʰ` (Tags 07PX, 07QR), where the hypothesis lifts it; and `X` maps to
 `Xᵢ ×_{Sᵢ} Spec 𝒪_{Sᵢ,sᵢ}ʰ` because `𝒪_{Sᵢ,sᵢ}ʰ` maps to `A`. -/
-theorem essSurj_finiteEtaleBaseChange_fiber_closedPoint_of_isGRing
-    (hG : ∀ (R : Type u) [CommRing R] [HenselianLocalRing R], IsGRing R →
+theorem _root_.Stacks.AlgebraicGeometry.essSurj_finiteEtaleBaseChange_fiber_closedPoint_of_isGRing
+    (hG : ∀ (R : Type u) [CommRing R] [HenselianLocalRing R], Stacks.IsGRing R →
       ∀ {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R)), IsProper q →
-        (finiteEtaleBaseChange (pullback.fst q (Spec.map (CommRingCat.ofHom
+        (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst q (Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (maximalIdeal R)))))).IsEquivalence)
     (A : Type u) [CommRing A] [HenselianLocalRing A] {X : Scheme.{u}}
     (p : X ⟶ Spec (.of A)) [IsProper p] (s : Spec (.of A))
     (hs : s = closedPoint (CommRingCat.of A)) :
-    (finiteEtaleBaseChange (pullback.fst p ((Spec (.of A)).fromSpecResidueField s))).EssSurj := by
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst p ((Spec (.of A)).fromSpecResidueField s))).EssSurj := by
   obtain ⟨I, hI, hne, hdir, D, c, hproper, hftype, haff, ⟨hc⟩, ⟨iso⟩⟩ :=
-    exists_isLimit_isProper_finiteType_arrow p
+    Stacks.AlgebraicGeometry.exists_isLimit_isProper_finiteType_arrow p
   let := hI
   let := hne
   let := hdir
-  have : IsCofilteredOrEmpty Iᵒᵖ := isCofilteredOrEmpty_opposite_of_isDirected
+  have : IsCofilteredOrEmpty Iᵒᵖ := Stacks.AlgebraicGeometry.isCofilteredOrEmpty_opposite_of_isDirected
   have : Nonempty Iᵒᵖ := Nonempty.map op hne
   have : IsCofiltered Iᵒᵖ := ⟨⟩
   have : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom ((D ⋙ Arrow.leftFunc).map g) :=
@@ -412,9 +412,9 @@ theorem essSurj_finiteEtaleBaseChange_fiber_closedPoint_of_isGRing
     (Arrow.rightFunc.mapCone c') s
   have := Stacks.AlgebraicGeometry.Fibres.quasiSeparatedSpace_fiberDiagram_obj φ
     (Arrow.rightFunc.mapCone c') s
-  refine essSurj_finiteEtaleBaseChange_of_isLimit_of_factors _ _ hFib _ fun j => ?_
+  refine Stacks.AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_isLimit_of_factors _ _ hFib _ fun j => ?_
   have : LocallyOfFiniteType (terminal.from (D.obj j).right) := (hftype j).1
-  exact exists_factorization_fiber_closedPoint_of_isGRing hG
+  exact Stacks.AlgebraicGeometry.exists_factorization_fiber_closedPoint_of_isGRing hG
     A p (D.obj j).hom (c'.π.app j).left (c'.π.app j).right (c'.π.app j).w s hs
 
 /-- **Tag 0A48 for a henselian local ring, from the G-ring case.** Let `A` be a henselian local
@@ -424,33 +424,33 @@ change to the closed fibre `X ×_{Spec A} Spec (A/𝔪)` is an equivalence on fi
 Full faithfulness is reduced to essential surjectivity for the schemes finite étale over `X` by
 `isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianPair_of_essSurj`, and essential
 surjectivity is `essSurj_finiteEtaleBaseChange_fiber_closedPoint_of_isGRing`. -/
-theorem isEquivalence_finiteEtaleBaseChange_closedFibre_of_isGRing
-    (hG : ∀ (R : Type u) [CommRing R] [HenselianLocalRing R], IsGRing R →
+theorem _root_.Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_closedFibre_of_isGRing
+    (hG : ∀ (R : Type u) [CommRing R] [HenselianLocalRing R], Stacks.IsGRing R →
       ∀ {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R)), IsProper q →
-        (finiteEtaleBaseChange (pullback.fst q (Spec.map (CommRingCat.ofHom
+        (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst q (Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (maximalIdeal R)))))).IsEquivalence)
     (A : Type u) [CommRing A] [HenselianLocalRing A] {X : Scheme.{u}}
     (p : X ⟶ Spec (.of A)) [IsProper p] :
-    (finiteEtaleBaseChange (pullback.fst p
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst p
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A)))))).IsEquivalence :=
-  isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianPair_of_essSurj A (maximalIdeal A)
-    (henselianPair_maximalIdeal A) p fun P =>
-      have := isProper_comp_of_finiteEtaleOver p P
-      essSurj_finiteEtaleBaseChange_closedFibre_of_fiber A (P.hom ≫ p)
-        (essSurj_finiteEtaleBaseChange_fiber_closedPoint_of_isGRing hG A (P.hom ≫ p) _ rfl)
+  Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianPair_of_essSurj A (maximalIdeal A)
+    (Stacks.henselianPair_maximalIdeal A) p fun P =>
+      have := Stacks.AlgebraicGeometry.isProper_comp_of_finiteEtaleOver p P
+      Stacks.AlgebraicGeometry.essSurj_finiteEtaleBaseChange_closedFibre_of_fiber A (P.hom ≫ p)
+        (Stacks.AlgebraicGeometry.essSurj_finiteEtaleBaseChange_fiber_closedPoint_of_isGRing hG A (P.hom ≫ p) _ rfl)
 
 /-- **Stage 3 of the proof of Tag 0A48: the general henselian local ring.** The conclusion of
 Tag 0A48 for every henselian local ring, `ProperHenselianFiniteEtaleEquivalence`, follows from its
 restriction to henselian local Noetherian G-rings. -/
-theorem properHenselianFiniteEtaleEquivalence_of_isGRing
-    (hG : ∀ (R : Type u) [CommRing R] [HenselianLocalRing R], IsGRing R →
+theorem _root_.Stacks.AlgebraicGeometry.properHenselianFiniteEtaleEquivalence_of_isGRing
+    (hG : ∀ (R : Type u) [CommRing R] [HenselianLocalRing R], Stacks.IsGRing R →
       ∀ {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R)), IsProper q →
-        (finiteEtaleBaseChange (pullback.fst q (Spec.map (CommRingCat.ofHom
+        (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst q (Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (maximalIdeal R)))))).IsEquivalence) :
-    ProperHenselianFiniteEtaleEquivalence.{u} :=
+    Stacks.AlgebraicGeometry.ProperHenselianFiniteEtaleEquivalence.{u} :=
   fun R _ _ _ p hp =>
     have := hp
-    isEquivalence_finiteEtaleBaseChange_closedFibre_of_isGRing hG R p
+    Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_closedFibre_of_isGRing hG R p
 
 /-! ### The three stages of Tag 0A48 together -/
 
@@ -464,15 +464,15 @@ This composes the three stages of the source's proof: the complete case
 (`properCompleteLocalFiniteEtaleEquivalence_of_adicFiniteAlgebraAlgebraization`), the henselian
 local Noetherian G-ring case (`isEquivalence_finiteEtaleBaseChange_of_isProper_of_isGRing`) and
 the general case (`properHenselianFiniteEtaleEquivalence_of_isGRing`). -/
-theorem properHenselianFiniteEtaleEquivalence_of_adicFiniteAlgebraAlgebraization
+theorem _root_.Stacks.AlgebraicGeometry.properHenselianFiniteEtaleEquivalence_of_adicFiniteAlgebraAlgebraization
     (halg : ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
       [IsAdicComplete (IsLocalRing.maximalIdeal R) R] {Y : Scheme.{u}} (p : Y ⟶ Spec (.of R)),
-      IsProper p → AdicFiniteAlgebraAlgebraization R (IsLocalRing.maximalIdeal R) p) :
-    ProperHenselianFiniteEtaleEquivalence.{u} := by
-  refine properHenselianFiniteEtaleEquivalence_of_isGRing ?_
+      IsProper p → Stacks.AlgebraicGeometry.AdicFiniteAlgebraAlgebraization R (IsLocalRing.maximalIdeal R) p) :
+    Stacks.AlgebraicGeometry.ProperHenselianFiniteEtaleEquivalence.{u} := by
+  refine Stacks.AlgebraicGeometry.properHenselianFiniteEtaleEquivalence_of_isGRing ?_
   intro R _ _ hG Y q hq
-  exact isEquivalence_finiteEtaleBaseChange_of_isProper_of_isGRing
-    (properCompleteLocalFiniteEtaleEquivalence_of_adicFiniteAlgebraAlgebraization halg) R hG q
+  exact Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_of_isProper_of_isGRing
+    (Stacks.AlgebraicGeometry.properCompleteLocalFiniteEtaleEquivalence_of_adicFiniteAlgebraAlgebraization halg) R hG q
 
 /-- **Stacks Project, Tag 0A48.** Let `A` be a henselian local ring and `X` a proper scheme over
 `A` with closed fibre `X₀ = X ×_{Spec A} Spec (A ⧸ 𝔪)`. Then base change
@@ -490,14 +490,14 @@ Noetherian ring, is `adicFiniteAlgebraAlgebraization_of_isProper` (from Stacks 0
   sga "4½ Arcata 4.2.1" "more general",
   sga "7 IX 2.2.4" "more general",
   sga "7 XIII 1.2.1" "more general"]
-theorem isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing
+theorem _root_.Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing
     (A : Type u) [CommRing A] [HenselianLocalRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
     [IsProper f] :
-    (finiteEtaleBaseChange (pullback.fst f
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst f
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A)))))).IsEquivalence :=
-  properHenselianFiniteEtaleEquivalence_of_adicFiniteAlgebraAlgebraization
+  Stacks.AlgebraicGeometry.properHenselianFiniteEtaleEquivalence_of_adicFiniteAlgebraAlgebraization
     (fun R _ _ _ _ _ p hp => have := hp
-      adicFiniteAlgebraAlgebraization_of_isProper R (IsLocalRing.maximalIdeal R) p)
+      Stacks.AlgebraicGeometry.adicFiniteAlgebraAlgebraization_of_isProper R (IsLocalRing.maximalIdeal R) p)
     A f inferInstance
 
 /-- Tag 0A48 (`isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing`) in the
@@ -505,8 +505,8 @@ shape `ProperHenselianFiniteEtaleEquivalence` consumed by the fundamental-group 
 @[ega "IV 18.5.15" "local Henselian case",
   sga "3 X 4.0" "more general",
   sga "7 IX 2.2.4" "more general"]
-theorem properHenselianFiniteEtaleEquivalence : ProperHenselianFiniteEtaleEquivalence.{u} :=
+theorem _root_.Stacks.AlgebraicGeometry.properHenselianFiniteEtaleEquivalence : Stacks.AlgebraicGeometry.ProperHenselianFiniteEtaleEquivalence.{u} :=
   fun R _ _ _ p hp => have := hp
-    isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing R p
+    Stacks.AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing R p
 
 end AlgebraicGeometry

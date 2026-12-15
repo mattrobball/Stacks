@@ -59,15 +59,17 @@ are compared argument by argument, and the projection to morphisms is taken only
 abstract pasting lemma, at variables.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The cocycle condition of a chart-scheme module system.**  For composable morphisms
@@ -76,10 +78,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 `AlgebraicGeometry.Scheme.Modules.pullbackComp` of pullbacks of modules on schemes. -/
 def IsChartSchemeModuleCocycle (M : ∀ U : SmallEtale B S hS X.obj, (chartScheme U).Modules)
     (τ : ∀ {V U : SmallEtale B S hS X.obj} (g : V ⟶ U),
-      (Scheme.Modules.pullback (chartSchemeMap g)).obj (M U) ≅ M V) : Prop :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).obj (M U) ≅ M V) : Prop :=
   ∀ {W V U : SmallEtale B S hS X.obj} (g : V ⟶ U) (h : W ⟶ V),
-    (Scheme.Modules.pullback (chartSchemeMap h)).map (τ g).hom ≫ (τ h).hom =
-      (Scheme.Modules.pullbackComp (chartSchemeMap h) (chartSchemeMap g)).hom.app (M U) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap h)).map (τ g).hom ≫ (τ h).hom =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (chartSchemeMap h) (chartSchemeMap g)).hom.app (M U) ≫
         (τ (h ≫ g)).hom
 
 /-- **A chart-scheme module system on an algebraic space `X`**: a quasi-coherent module `M U` on
@@ -93,7 +95,7 @@ structure ChartSchemeModuleSystem where
   isQuasicoherent : ∀ U : SmallEtale B S hS X.obj, SheafOfModules.IsQuasicoherent (M U)
   /-- the transition isomorphisms `g^*(M U) ≅ M V` -/
   τ : ∀ {V U : SmallEtale B S hS X.obj} (g : V ⟶ U),
-    (Scheme.Modules.pullback (chartSchemeMap g)).obj (M U) ≅ M V
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).obj (M U) ≅ M V
   /-- the cocycle condition -/
   cocycle : IsChartSchemeModuleCocycle B S hS X M τ
 
@@ -116,7 +118,7 @@ def chartModule (U : SmallEtale B S hS X.obj) :
 
 /-- The chart module read on the represented algebraic space is quasi-coherent. -/
 theorem isQuasicoherentOnSite_chartModule (U : SmallEtale B S hS X.obj) :
-    (𝓜.chartModule U).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (𝓜.chartModule U)) :=
   ((representedQuasicoherentSchemeEquivalence B S hS (chartFppfObject B S hS X U)).functor.obj
     (𝓜.qcohObj U)).property
 
@@ -167,8 +169,8 @@ private theorem qcohTransition_cocycle {W V U : SmallEtale B S hS X.obj} (f : V 
       (𝓜.qcohTransition (g ≫ f)).hom := by
   have h := 𝓜.cocycle f g
   ext1
-  change (Scheme.Modules.pullbackComp (chartSchemeMap g) (chartSchemeMap f)).inv.app (𝓜.M U) ≫
-      (Scheme.Modules.pullback (chartSchemeMap g)).map (𝓜.τ f).hom ≫ (𝓜.τ g).hom =
+  change (AlgebraicGeometry.Scheme.Modules.pullbackComp (chartSchemeMap g) (chartSchemeMap f)).inv.app (𝓜.M U) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).map (𝓜.τ f).hom ≫ (𝓜.τ g).hom =
     (𝓜.τ (g ≫ f)).hom
   rw [h, Iso.inv_hom_id_app_assoc]
 
@@ -187,8 +189,8 @@ abbrev qcohPullbackTransition {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g
     quasicoherentPullbackObj B S hS ((SmallEtale.toOver B S hS X.obj).map g)
         (quasicoherentPullbackObj B S hS ((SmallEtale.toOver B S hS X.obj).map f) (𝓜.qcohObj U)) ≅
       quasicoherentPullbackObj B S hS ((SmallEtale.toOver B S hS X.obj).map g) (𝓜.qcohObj V) :=
-  ObjectProperty.isoMk _ ((Scheme.Modules.pullback
-    (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+  ObjectProperty.isoMk _ ((AlgebraicGeometry.Scheme.Modules.pullback
+    (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
       ((SmallEtale.toOver B S hS X.obj).map g).left)).mapIso (𝓜.τ f))
 
 /-- The naturality of `AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso` at
@@ -262,7 +264,7 @@ def glue : Modules.{u, u} B S hS X.obj X.property :=
   (chartModuleGlueingEquivalence B S hS X).inverse.obj 𝓜.glueingData
 
 /-- The component at a chart of an isomorphism of chartwise glueing data. -/
-def _root_.AlgebraicGeometry.Space.ChartModuleGlueingData.isoApp
+def _root_.Stacks.AlgebraicGeometry.Space.ChartModuleGlueingData.isoApp
     {D E : ChartModuleGlueingData B S hS X} (e : D ≅ E) (U : SmallEtale B S hS X.obj) :
     D.sheaf U ≅ E.sheaf U where
   hom := ChartModuleGlueingData.Hom.app e.hom U
@@ -298,7 +300,7 @@ theorem glueChartModuleIso_hom_transition {V U : SmallEtale B S hS X.obj} (f : V
 
 /-- **The glued module is quasi-coherent**: its restriction to every étale chart is the
 quasi-coherent module attached to the chart module. -/
-theorem isQuasicoherentOnSite_glue : 𝓜.glue.IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_glue : (SheafOfModules.IsQuasicoherentOnSite 𝓜.glue) :=
   (isQuasicoherentOnSite_iff_forall_chartModuleRestriction B S hS X _).2 fun U ↦
     SheafOfModules.IsQuasicoherentOnSite.of_iso (𝓜.glueChartModuleIso U).symm
       (𝓜.isQuasicoherentOnSite_chartModule U)
@@ -308,7 +310,7 @@ theorem isQuasicoherentOnSite_glue : 𝓜.glue.IsQuasicoherentOnSite :=
 def restrictToChartSchemeGlueIso (U : SmallEtale B S hS X.obj) :
     restrictToChartScheme B S hS X.obj X.property 𝓜.glue U ≅ 𝓜.M U :=
   restrictToChartSchemeIsoRestrictModule B S hS X 𝓜.glue 𝓜.isQuasicoherentOnSite_glue U ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         (chartScheme U) (chartFppfObject B S hS X U).left.property).mapIso
       ((representedSmallEtaleModuleEquivalence B S hS (chartFppfObject B S hS X U)).inverse.mapIso
         ((chartModuleRestrictionIsoChartSmallEtaleRestriction B S hS X 𝓜.glue U).symm ≪≫
@@ -321,3 +323,4 @@ end ChartSchemeModuleSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

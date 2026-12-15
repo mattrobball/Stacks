@@ -39,7 +39,7 @@ second vertex is perfect when the other two are.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace StrictlyPerfect
+open TopologicalSpace _root_.Stacks.StrictlyPerfect
 open scoped ZeroObject
 
 namespace Stacks.Cohomology.PerfectTriangulatedSubcategory

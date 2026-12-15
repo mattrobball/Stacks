@@ -38,22 +38,24 @@ isomorphism on the kernels of the two differentials.  The proof:
 * [Stacks Project, Tag 0D0Z](https://stacks.math.columbia.edu/tag/0D0Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
-  TensorProduct Stacks.Cohomology.SiteModules Algebra
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
+  _root_.TensorProduct Stacks.Cohomology.SiteModules _root_.Algebra _root_.TensorProduct.Algebra _root_.CategoryTheory.Algebra
 
 universe u
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.NaiveCotangentFinitePresentation
 
 attribute [local instance] chartDiagramAlgebraInst
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-! ### The adjunct of `H ⊗_Γ 𝒪 ≅ 𝒦|_V` -/
@@ -111,8 +113,8 @@ theorem chartH1ShortComplex_exact : (chartH1ShortComplex B S hS f d).Exact := by
 
 /-! ### `M ↦ M ⊗_Γ 𝒪` preserves kernels -/
 
-variable (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-  (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+variable (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+  (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
 
 include hU in
 /-- `M ↦ M ⊗_Γ 𝒪` preserves monomorphisms on the slice at an affine chart. -/
@@ -272,3 +274,4 @@ theorem isIso_chartKernelMap :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

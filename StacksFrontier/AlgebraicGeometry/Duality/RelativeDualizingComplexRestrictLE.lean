@@ -53,11 +53,11 @@ spelling, which is that of `IsRelativeDualizingComplex`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Duality.UpperShriekDuality (pullCompIso)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing
+open _root_.Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing
 
 universe u
 
@@ -132,42 +132,42 @@ namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f) {U V : X.Opens} (hVU : V ≤ U)
+variable {X S : Scheme.{u}} {f : X ⟶ S} (D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f) {U V : X.Opens} (hVU : V ≤ U)
 
 /-- The map `V ×_S V ⟶ U ×_S U` induced by `V ⊆ U`. -/
-abbrev pullbackOpensMapOfLE :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullbackOpensMapOfLE :
     pullback (V.ι ≫ f) (V.ι ≫ f) ⟶ pullback (U.ι ≫ f) (U.ι ≫ f) :=
   pullback.map _ _ _ _ (X.homOfLE hVU) (X.homOfLE hVU) (𝟙 S) (by simp) (by simp)
 
 /-- `V ×_S V ⟶ U ×_S U ⟶ X ×_S X` is the inclusion of `V ×_S V`. -/
-theorem pullbackOpensMapOfLE_comp :
-    pullbackOpensMapOfLE (f := f) hVU ≫ pullbackOpensMap (f := f) U.ι =
-      pullbackOpensMap (f := f) V.ι := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullbackOpensMapOfLE_comp :
+    Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullbackOpensMapOfLE (f := f) hVU ≫ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullbackOpensMap (f := f) U.ι =
+      Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullbackOpensMap (f := f) V.ι := by
   ext <;> simp
 
 /-- The map `W_V ⟶ W_U` of restricted diagonal opens induced by `V ⊆ U`. -/
-def restrictMapOfLE : (D.restrict V.ι).W ⟶ (D.restrict U.ι).W :=
-  pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ pullbackOpensMapOfLE (f := f) hVU)
-    (by rw [pullback.condition, Category.assoc, pullbackOpensMapOfLE_comp hVU])
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictMapOfLE : (D.restrict V.ι).W ⟶ (D.restrict U.ι).W :=
+  pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullbackOpensMapOfLE (f := f) hVU)
+    (by rw [pullback.condition, Category.assoc, Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.pullbackOpensMapOfLE_comp hVU])
 
 /-- `W_V ⟶ W_U ⟶ W` is the inclusion of `W_V`. -/
 @[reassoc]
-theorem restrictMapOfLE_restrictInclusion :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictMapOfLE_restrictInclusion :
     D.restrictMapOfLE hVU ≫ D.restrictInclusion U.ι = D.restrictInclusion V.ι :=
   pullback.lift_fst _ _ _
 
 /-- `W_V ⟶ W_U` lies over `V ⟶ U` along the first projections. -/
 @[reassoc]
-theorem restrictMapOfLE_proj :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictMapOfLE_proj :
     D.restrictMapOfLE hVU ≫ (D.restrict U.ι).proj = (D.restrict V.ι).proj ≫ X.homOfLE hVU := by
-  simp only [restrict, proj, restrictMapOfLE]
+  simp only [Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrict, Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.proj, Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictMapOfLE]
   rw [pullback.lift_snd_assoc, Category.assoc]
   exact congrArg (_ ≫ ·) (pullback.lift_fst _ _ _)
 
 /-- `resComp`'s two constituents, read as `pullCompIso`. -/
-theorem derivedPullbackCompObj_trans_congrObj_hom {Y Z T : Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.derivedPullbackCompObj_trans_congrObj_hom {Y Z T : Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ T)
     (k : Y ⟶ T) (w : a ≫ b = k) (K : DerivedCategory T.Modules) :
-    (Scheme.derivedPullbackCompObj a b K ≪≫ Scheme.derivedPullbackCongrObj w K).hom =
+    (Stacks.AlgebraicGeometry.Scheme.derivedPullbackCompObj a b K ≪≫ Stacks.AlgebraicGeometry.Scheme.derivedPullbackCongrObj w K).hom =
       (pullCompIso a b k w).hom.app K := by
   subst w
   refine Eq.trans ?_ (pullCompIso_hom_app_rfl a b K).symm
@@ -175,14 +175,14 @@ theorem derivedPullbackCompObj_trans_congrObj_hom {Y Z T : Scheme.{u}} (a : Y �
 
 omit D in
 /-- `resComp` is `pullCompIso` along `V ⟶ U ⟶ X`. -/
-theorem resComp_eq_pullCompIso (M : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.resComp_eq_pullCompIso (M : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
     resComp hVU M = (pullCompIso (X.homOfLE hVU) U.ι V.ι (X.homOfLE_ι hVU)).app M :=
-  Iso.ext (derivedPullbackCompObj_trans_congrObj_hom _ _ _ (X.homOfLE_ι hVU) M)
+  Iso.ext (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.derivedPullbackCompObj_trans_congrObj_hom _ _ _ (X.homOfLE_ι hVU) M)
 
 /-- The composition isomorphisms of derived pullback along `W_V ⟶ W_U ⟶ W`: restricting
 `L pr₁^*M|_W` to `W_V` directly or through `W_U` agree, read through
 `L pr₁^*(Lj_U^*M)|_{W_U}` and the restriction from `U` to `V`. -/
-theorem restrictProjIso_comp_eq (M : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictProjIso_comp_eq (M : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
     (pullCompIso (D.restrictMapOfLE hVU) (D.restrictInclusion U.ι) (D.restrictInclusion V.ι)
         (D.restrictMapOfLE_restrictInclusion hVU)).hom.app ((pull D.proj).obj M) ≫
         (D.restrictProjIso V.ι M).hom =
@@ -206,7 +206,7 @@ theorem restrictProjIso_comp_eq (M : DerivedCategory (OXMod.{u, u} X.toRingedSpa
     (X.homOfLE_ι hVU) w₁ rfl M
   have h₃ := pullCompIso_assoc (D.restrictMapOfLE hVU) (D.restrict U.ι).proj U.ι
     (D.restrictMapOfLE_proj hVU) rfl w₁ w₂ M
-  dsimp only [restrictProjIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv]
+  dsimp only [Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictProjIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv]
   exact Stacks.Duality.RelativeDualizingRestrictLE.comp_cocycle_chase
     (pull (D.restrictMapOfLE hVU)) (pull (D.restrict V.ι).proj)
     ((pullCompIso (D.restrictMapOfLE hVU) (D.restrictInclusion U.ι) (D.restrictInclusion V.ι)
@@ -229,7 +229,7 @@ theorem restrictProjIso_comp_eq (M : DerivedCategory (OXMod.{u, u} X.toRingedSpa
 
 /-- **The restriction of `ζ` to an open `U`**: `restrictXi` at `U.ι`, read in the spelling of
 `derivedPullbackProj`. -/
-def restrictXiProj (U : X.Opens) (M : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictXiProj (U : X.Opens) (M : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj M) :
     (D.restrict U.ι).diagonalObject ⟶
       (D.restrict U.ι).derivedPullbackProj ((derivedPullback U.ι.toLRSHom.toShHom).obj M) :=
@@ -237,7 +237,7 @@ def restrictXiProj (U : X.Opens) (M : DerivedCategory (OXMod.{u, u} X.toRingedSp
 
 /-- **`restrictXiProj` is natural in the object**: restricting `ζ ≫ L pr₁^*φ` is restricting
 `ζ` and then applying `L pr₁^*(φ|_U)`. -/
-theorem restrictXiProj_comp_derivedPullbackProjMap (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictXiProj_comp_derivedPullbackProjMap (U : X.Opens)
     {M N : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj M) (φ : M ⟶ N) :
     D.restrictXiProj U N (ζ ≫ D.derivedPullbackProjMap φ) =
@@ -262,7 +262,7 @@ theorem restrictXiProj_comp_derivedPullbackProjMap (U : X.Opens)
 /-- **`restrictXiProj` is compatible with shrinking the open.** For opens `V ⊆ U` of `X`, if
 the restrictions of `ζ_M` and `ζ_N` to `U` are related by `φ : M|_U ⟶ N|_U`, their
 restrictions to `V` are related by the restriction of `φ` to `V`. -/
-theorem restrictXiProj_comp_derivedPullbackProjMap_of_le
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictXiProj_comp_derivedPullbackProjMap_of_le
     {M N : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (ζM : D.diagonalObject ⟶ D.derivedPullbackProj M)
     (ζN : D.diagonalObject ⟶ D.derivedPullbackProj N)
@@ -317,7 +317,7 @@ theorem restrictXiProj_comp_derivedPullbackProjMap_of_le
     (hz ζM).symm (hz ζN).symm (D.restrictProjIso U.ι M) (D.restrictProjIso U.ι N)
     (D.restrictProjIso V.ι M).hom (D.restrictProjIso V.ι N).hom
     ((pull (D.restrict U.ι).proj).map φ) _ hT hU
-  rw [resComp_eq_pullCompIso hVU M, resComp_eq_pullCompIso hVU N]
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.resComp_eq_pullCompIso hVU M, Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.resComp_eq_pullCompIso hVU N]
   exact key
 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
@@ -327,19 +327,19 @@ namespace AlgebraicGeometry.Scheme.Hom
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
-  {D : DiagonalOpen f} {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
+  {D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f} {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
   {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
 
 /-- **The restriction of a relative dualizing complex to an open `U` is a relative dualizing
 complex**, with `ξ` restricted by `DiagonalOpen.restrictXiProj`. -/
-theorem IsRelativeDualizingComplex.restrictProj
-    (hK : IsRelativeDualizingComplex f
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.restrictProj
+    (hK : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
     (U : X.Opens) :
-    IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.restrict U.ι)
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.restrict U.ι)
       ((derivedPullback U.ι.toLRSHom.toShHom).obj K) (D.restrictXiProj U K ξ) :=
   hK.restrict U.ι
 

@@ -45,6 +45,7 @@ and an invertible cohomology sheaf there (Stacks 0E6P, 0E6R for schemes).
 * [Stacks Project, Tag 0E6R](https://stacks.math.columbia.edu/tag/0E6R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 
 -- This file uses the locally small derived-category models below, which are not
@@ -54,18 +55,19 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1764Prereq
+open scoped _root_.AlgebraicGeometry
 
 section Scheme
 
-variable {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S) [IsProper f] [Flat f]
-  [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+  [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
-omit [IsAffine S] [IsProper f] [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- A surjective at-worst-nodal morphism of relative dimension one has Gorenstein fibres,
 equidimensional of dimension one, each presented by the scheme-theoretic fibre. -/
 theorem curveFibres_hasGorensteinCurveFibres_of_isAtWorstNodal
@@ -83,8 +85,8 @@ theorem isZero_homology_relativeDualizingComplex_of_isAtWorstNodal
     (hi : i ≠ -1) :
     IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj
       (C1590Private.relativeDualizingComplex f).obj) := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   exact (Stacks.Duality.CurveFibres.isZero_homology_relativeDualizingComplex f
     (curveFibres_hasGorensteinCurveFibres_of_isAtWorstNodal f hf hsurj) i hi).of_iso
     (((StacksDraft.DerivedModel.modelEquivCompHomologyFunctorIso
@@ -155,31 +157,31 @@ theorem exists_toScheme_map_eq_of_chart (hX : IsPrestableCurveFamily B hZ X)
     exact AlgebraicSpaces.isPullback_hom B integerBase hZ
       (isPullback_pullback_fst_comp_of_chart ρ hsq)
   obtain ⟨-, hdim, -, -⟩ := C1590Private.fibre_properties_of_isPrestableCurveFamily hX Q _ _ hpres
-  have hne : Nonempty (T.obj (pullback q ρ)) := by
+  have hne : Nonempty (T.obj (Limits.pullback q ρ)) := by
     by_contra h
-    have : IsEmpty (T.obj (pullback q ρ)) := not_nonempty_iff.1 h
+    have : IsEmpty (T.obj (Limits.pullback q ρ)) := not_nonempty_iff.1 h
     rw [(topologicalKrullDim_eq_bot_iff_isEmpty _).2 inferInstance] at hdim
     exact absurd hdim (by decide)
   obtain ⟨y⟩ := hne
   refine ⟨T.map (pullback.fst q ρ) y, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← T.map_comp, pullback.condition, T.map_comp,
-    Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← T.map_comp, pullback.condition, T.map_comp,
+    AlgebraicGeometry.Scheme.Hom.comp_apply]
   change (T.obj U).fromSpecResidueField u _ = u
   exact (T.obj U).fromSpecResidueField_apply u _
 
 /-- The morphism of schemes underlying a scheme chart of a family of curves is proper. -/
 theorem isProper_toScheme_map_of_chart
     (hsq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ)) :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) :=
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) :=
   X.isProper_toScheme_map_of_isPullback_schemeSpaceMap hsq
 
 /-- The morphism of schemes underlying a scheme chart of a family of curves is proper, flat and
 locally of finite presentation. -/
 private theorem isProper_flat_lfp_toScheme_map_of_chart
     (hsq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ)) :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) ∧
-      Flat ((BigFppfOver.toScheme B integerBase hZ).map q) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map q) :=
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map q) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map q) :=
   ⟨isProper_toScheme_map_of_chart hsq, X.flat_toScheme_map_of_isPullback hsq,
     X.locallyOfFinitePresentation_toScheme_map_of_isPullback hsq⟩
 
@@ -194,7 +196,7 @@ def homologyChartIso
     (D : Space.RelativeDualizingComplex B.contains_terminal X.toBase X.proper X.flat
       X.finitePresentation)
     (hsq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ))
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] (i : ℤ) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] (i : ℤ) :
     haveI := isProper_toScheme_map_of_chart hsq
     (@DerivedCategory.homologyFunctor _ _ _ (HasDerivedCategory.standard _) i).obj
         ((Space.smallEtaleDerivedModulePullback B integerBase hZ p).obj D.ω) ≅
@@ -224,7 +226,7 @@ theorem isZero_homology_chart (hX : IsPrestableCurveFamily B hZ X)
     (D : Space.RelativeDualizingComplex B.contains_terminal X.toBase X.proper X.flat
       X.finitePresentation)
     (hsq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ))
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] (i : ℤ) (hi : i ≠ -1) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] (i : ℤ) (hi : i ≠ -1) :
     IsZero ((@DerivedCategory.homologyFunctor _ _ _ (HasDerivedCategory.standard _) i).obj
         ((Space.smallEtaleDerivedModulePullback B integerBase hZ p).obj D.ω)) := by
   obtain ⟨_, _, _⟩ := isProper_flat_lfp_toScheme_map_of_chart hsq
@@ -242,7 +244,7 @@ theorem isInvertibleModule_homology_chart (hX : IsPrestableCurveFamily B hZ X)
     (D : Space.RelativeDualizingComplex B.contains_terminal X.toBase X.proper X.flat
       X.finitePresentation)
     (hsq : IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ))
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] :
     Space.IsInvertibleModule (schemeSpace Z)
       ((@DerivedCategory.homologyFunctor
         (SheafOfModules (Space.ringedToposStructureRingSheaf B integerBase hZ (schemeSpace Z))) _ _
@@ -270,7 +272,7 @@ theorem exists_affine_chart (X : CurveFamily B hZ)
     (x : Space.points B integerBase hZ X.total.obj) :
     ∃ (U Z : BigFppfOver B integerBase hZ) (φ : U ⟶ X.base) (q : Z ⟶ U)
       (p : schemeSpace Z ⟶ X.total),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
         Space.IsEtale B integerBase hZ p.hom ∧
         IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ) ∧
         x ∈ Set.range (Space.pointsMap B integerBase hZ (schemeSpace Z).obj p.hom) := by
@@ -278,18 +280,18 @@ theorem exists_affine_chart (X : CurveFamily B hZ)
   let s₀ : T.obj X.base := Space.pointsEquivScheme B integerBase hZ X.base
     (Space.pointsMap B integerBase hZ X.total.obj X.toBase.hom x)
   obtain ⟨U, Z, φ, q, p, hφ, ⟨u, hu⟩, hsq⟩ := C1590Private.hasEtaleLocalSchemeCharts B hZ X s₀
-  obtain ⟨A, hA, huA, -⟩ := exists_isAffineOpen_mem_and_subset (X := T.obj U) (x := u)
+  obtain ⟨A, hA, huA, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := T.obj U) (x := u)
     (U := ⊤) trivial
-  have : IsAffine A.toScheme := hA
+  have : AlgebraicGeometry.IsAffine A.toScheme := hA
   have hAc : B.Contains A.toScheme := B.contains_of_mono A.ι U.left.property
   let ι : BigFppfOver.siteObjectOver B integerBase hZ U hAc A.ι ⟶ U :=
     BigFppfOver.siteMapOver B integerBase hZ U hAc A.ι
   have hsqA := isPullback_pullback_fst_comp_of_chart ι hsq
-  have : IsAffine (T.obj (BigFppfOver.siteObjectOver B integerBase hZ U hAc A.ι)) :=
-    inferInstanceAs (IsAffine A.toScheme)
-  have het : Etale (T.map (ι ≫ φ)) := by
-    have : Etale (T.map φ) := hφ
-    have : Etale (T.map ι) := inferInstanceAs (Etale A.ι)
+  have : AlgebraicGeometry.IsAffine (T.obj (BigFppfOver.siteObjectOver B integerBase hZ U hAc A.ι)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine A.toScheme)
+  have het : AlgebraicGeometry.Etale (T.map (ι ≫ φ)) := by
+    have : AlgebraicGeometry.Etale (T.map φ) := hφ
+    have : AlgebraicGeometry.Etale (T.map ι) := inferInstanceAs (AlgebraicGeometry.Etale A.ι)
     rw [T.map_comp]
     infer_instance
   have hpet : Space.IsEtale B integerBase hZ (schemeSpaceMap (pullback.fst q ι) ≫ p).hom :=
@@ -303,7 +305,7 @@ theorem exists_affine_chart (X : CurveFamily B hZ)
         ((Space.pointsEquivScheme B integerBase hZ _).symm a) := by
     rw [Space.ChartBranch.pointsEquivScheme_symm_pointsMap]
     apply (Space.pointsEquivScheme B integerBase hZ X.base).injective
-    rw [Equiv.apply_symm_apply, T.map_comp, Scheme.Hom.comp_apply, ha, hu]
+    rw [Equiv.apply_symm_apply, T.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ha, hu]
     rfl
   obtain ⟨w, hw, -⟩ := Space.exists_points_of_isPullback B integerBase hZ
     (AlgebraicSpaces.isPullback_hom B integerBase hZ hsqA) x
@@ -315,3 +317,4 @@ end Chart
 end AlgebraicGeometry.C1764Prereq
 
 end
+end Stacks

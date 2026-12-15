@@ -41,6 +41,7 @@ Both reductions are applied to the criterion that AB5 holds as soon as the colim
 preserves monomorphisms, `CategoryTheory.hasExactColimitsOfShape_of_preservesMono`.
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -298,3 +299,4 @@ theorem ab5OfSize_of_exactSmallFilteredColimits {E : Type z} [Category.{r, z} E]
 end CategoryTheory
 
 end
+end Stacks

@@ -85,7 +85,9 @@ type ascription does not suffice.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry hiding denominatorIdeal denominatorIdealι
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding denominatorIdeal denominatorIdealι
+open _root_.Stacks.Root.AlgebraicGeometry
 open CategoryTheory TopologicalSpace Opposite
 open Stacks.DenominatorIdeal Stacks.DenominatorColonIdeal Stacks.DenominatorLocalRatio
 open Stacks.UnitStalk (unitModule unitStalkLinearEquiv unitStalkLinearEquiv_germ)
@@ -243,7 +245,7 @@ section of `𝒪_X` to the germ of that section in the unit module. -/
 theorem mem_germs_iff_unitStalkLinearEquiv_mem_range (x : X) (z : X.presheaf.stalk x) :
     z ∈ germs X L s x ↔
       unitStalkLinearEquiv X x z ∈
-        LinearMap.range (AlgebraicGeometry.stalkLinearMap (denominatorIdealDecl X L s)
+        LinearMap.range (stalkLinearMap (denominatorIdealDecl X L s)
           (unitModule X) (denominatorIdealιDecl X L s) x) := by
   constructor
   · rintro ⟨W, hxW, g, ⟨d, rfl⟩, rfl⟩
@@ -275,7 +277,7 @@ theorem comap_range_stalkLinearMap_eq_denominatorIdeal {V : Opens X} (hV : IsAff
             algebraMap Γ(X, V) Γ(X, X.basicOpen f) b * v})
     {x : X} (hx : x ∈ V) :
     Submodule.comap (unitStalkLinearEquiv X x).toLinearMap
-        (LinearMap.range (AlgebraicGeometry.stalkLinearMap (denominatorIdealDecl X L s)
+        (LinearMap.range (stalkLinearMap (denominatorIdealDecl X L s)
           (unitModule X) (denominatorIdealιDecl X L s) x)) =
       Ideal.denominatorIdeal (X.presheaf.germ V x hx a) (X.presheaf.germ V x hx b) :=
   SetLike.ext fun z =>
@@ -291,7 +293,7 @@ theorem exists_affineOpen_comap_range_stalkLinearMap_eq
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf (O X).property L) (x : X) :
     ∃ (V : Opens X) (hxV : x ∈ V), IsAffineOpen V ∧ ∃ a b : Γ(X, V),
       Submodule.comap (unitStalkLinearEquiv X x).toLinearMap
-          (LinearMap.range (AlgebraicGeometry.stalkLinearMap (denominatorIdealDecl X L s)
+          (LinearMap.range (stalkLinearMap (denominatorIdealDecl X L s)
             (unitModule X) (denominatorIdealιDecl X L s) x)) =
         Ideal.denominatorIdeal (X.presheaf.germ V x hxV a) (X.presheaf.germ V x hxV b) := by
   obtain ⟨V, hxV, hVaff, a, b, -, hbas⟩ :=

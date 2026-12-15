@@ -88,11 +88,13 @@ along inducing maps. The dimension of `Spec ℚ[X]` is `ringKrullDim ℚ + 1 = 1
 relative dimension, smooth, geometrically irreducible, counterexample
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat Polynomial PrimeSpectrum
+open _root_.AlgebraicGeometry CategoryTheory CommRingCat Polynomial PrimeSpectrum
 
 namespace Algebra.PointAndAffineLine
+open scoped _root_.Algebra
 
 /-- The `ℚ × ℚ`-algebra `ℚ × ℚ[X]`: a point over one factor of the base and the affine line
 over the other. Its structure map is the componentwise product of `algebraMap ℚ ℚ` and
@@ -122,7 +124,7 @@ public theorem geometricallyIrreducible :
     rw [GeometricallyIrreducible.eq_geometrically]; infer_instance
   rw [show (algebraMap (ℚ × ℚ) (ℚ × ℚ[X])) = (algebraMap ℚ ℚ).prodMap (algebraMap ℚ ℚ[X]) from
     RingHom.algebraMap_toAlgebra _]
-  exact IsZariskiLocalAtTarget.specMap_prodMap _ _
+  exact AlgebraicGeometry.IsZariskiLocalAtTarget.specMap_prodMap _ _
     (Algebra.isGeometricallyIrreducible_self ℚ) (Algebra.isGeometricallyIrreducible_polynomial ℚ)
 
 /-- A prime of `ℚ × ℚ[X]` contracting to `Ideal.prod ⊥ ⊤` is `Ideal.prod ⊥ ⊤` itself: by the
@@ -206,6 +208,7 @@ public theorem one_le_topologicalKrullDim_fibreLine : (1 : WithBot ℕ∞) ≤ t
 end Algebra.PointAndAffineLine
 
 namespace Algebra
+open scoped _root_.Algebra
 
 open Algebra.PointAndAffineLine in
 /-- **The relative dimension of a smooth algebra with geometrically irreducible fibres does not
@@ -235,3 +238,4 @@ public theorem not_forall_relativeDimension_eq_topologicalKrullDim_fiber :
 end Algebra
 
 end
+end Stacks

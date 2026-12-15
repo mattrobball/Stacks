@@ -62,11 +62,13 @@ the generic point and a distinct closed point, which bounds the local dimension 
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Polynomial
+open _root_.CategoryTheory Limits _root_.Polynomial
 
 namespace AlgebraicGeometry.ThickenedOrigin
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -87,35 +89,35 @@ def restrictionHom (n : ℕ) : chartRing k n ⟶ puncturedRing k :=
     (RingEquiv.toCommRingCatIso (awayEquiv k n).symm).hom
 
 /-- The inclusion of the punctured line `{x ≠ 0}` into the `n`-th chart. -/
-def chartInclusion (n : ℕ) : Spec (puncturedRing k) ⟶ Spec (chartRing k n) :=
-  Spec.map (restrictionHom k n)
+def chartInclusion (n : ℕ) : AlgebraicGeometry.Spec (puncturedRing k) ⟶ AlgebraicGeometry.Spec (chartRing k n) :=
+  AlgebraicGeometry.Spec.map (restrictionHom k n)
 
 /-- The inclusion of the punctured line into the `n`-th chart is an open immersion. -/
-instance (n : ℕ) : IsOpenImmersion (chartInclusion k n) := by
-  rw [chartInclusion, restrictionHom, Spec.map_comp]
+instance (n : ℕ) : AlgebraicGeometry.IsOpenImmersion (chartInclusion k n) := by
+  rw [chartInclusion, restrictionHom, AlgebraicGeometry.Spec.map_comp]
   infer_instance
 
 /-- The diagram of the glueing: the punctured line, included into every chart. -/
-def diagram : WidePushoutShape ℕ ⥤ Scheme.{u} :=
-  WidePushoutShape.wideSpan (Spec (puncturedRing k)) (fun n => Spec (chartRing k n))
+def diagram : WidePushoutShape ℕ ⥤ AlgebraicGeometry.Scheme.{u} :=
+  WidePushoutShape.wideSpan (AlgebraicGeometry.Spec (puncturedRing k)) (fun n => AlgebraicGeometry.Spec (chartRing k n))
     (chartInclusion k)
 
 /-- Every morphism of the glueing diagram is an open immersion. -/
-instance {i j : WidePushoutShape ℕ} (g : i ⟶ j) : IsOpenImmersion ((diagram k).map g) := by
+instance {i j : WidePushoutShape ℕ} (g : i ⟶ j) : AlgebraicGeometry.IsOpenImmersion ((diagram k).map g) := by
   rcases g with _ | n
   · exact (CategoryTheory.Functor.map_id (diagram k) i).symm ▸ inferInstance
-  · exact (inferInstance : IsOpenImmersion (chartInclusion k n))
+  · exact (inferInstance : AlgebraicGeometry.IsOpenImmersion (chartInclusion k n))
 
 /-- **The affine line with infinitely many origins, the `n`-th thickened to order `n`**: the
 glueing of the charts `Spec (A n)` along their common open `{x ≠ 0}`. -/
-def T : Scheme.{u} := colimit (diagram k)
+def T : AlgebraicGeometry.Scheme.{u} := colimit (diagram k)
 
 /-- The `n`-th chart `Spec (A n) ⟶ T`. -/
-def chart (n : ℕ) : Spec (chartRing k n) ⟶ T k := colimit.ι (diagram k) (some n)
+def chart (n : ℕ) : AlgebraicGeometry.Spec (chartRing k n) ⟶ T k := colimit.ι (diagram k) (some n)
 
 /-- Each chart `Spec (A n) ⟶ T` is an open immersion. -/
-instance (n : ℕ) : IsOpenImmersion (chart k n) :=
-  inferInstanceAs (IsOpenImmersion (colimit.ι (diagram k) (some n)))
+instance (n : ℕ) : AlgebraicGeometry.IsOpenImmersion (chart k n) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (colimit.ι (diagram k) (some n)))
 
 /-- The punctured line lies in the glueing compatibly with every chart. -/
 theorem chartInclusion_chart (n : ℕ) :
@@ -124,11 +126,11 @@ theorem chartInclusion_chart (n : ℕ) :
 
 /-- Every point of `T` lies on some chart. -/
 theorem exists_chart_apply_eq (x : T k) :
-    ∃ (n : ℕ) (y : Spec (chartRing k n)), chart k n y = x := by
-  obtain ⟨i, y, hy⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (diagram k) x
+    ∃ (n : ℕ) (y : AlgebraicGeometry.Spec (chartRing k n)), chart k n y = x := by
+  obtain ⟨i, y, hy⟩ := AlgebraicGeometry.Scheme.IsLocallyDirected.ι_jointly_surjective (diagram k) x
   cases i with
   | none =>
-    let y' : Spec (puncturedRing k) := y
+    let y' : AlgebraicGeometry.Spec (puncturedRing k) := y
     refine ⟨0, chartInclusion k 0 y', ?_⟩
     rw [← hy, ← chartInclusion_chart k 0]
     rfl
@@ -136,7 +138,7 @@ theorem exists_chart_apply_eq (x : T k) :
 
 /-- The open cover of `T` by its charts. -/
 def chartCover : (T k).OpenCover :=
-  Scheme.Cover.mkOfCovers ℕ (fun n => Spec (chartRing k n)) (chart k) (exists_chart_apply_eq k)
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers ℕ (fun n => AlgebraicGeometry.Spec (chartRing k n)) (chart k) (exists_chart_apply_eq k)
 
 /-- The composite `k[t] ⟶ A n ⟶ k[x][1/x]` does not depend on `n`: it sends `t` to `0`. -/
 theorem chartHom_restrictionHom (n : ℕ) :
@@ -162,60 +164,60 @@ theorem chartHom_restrictionHom (n : ℕ) :
     simp
 
 /-- The morphism `f : T ⟶ 𝔸¹ = Spec k[t]`, given on the `n`-th chart by `t ↦ ε`. -/
-def toLine : T k ⟶ Spec (lineRing k) :=
+def toLine : T k ⟶ AlgebraicGeometry.Spec (lineRing k) :=
   colimit.desc (diagram k) (WidePushoutShape.mkCocone
-    (Spec.map (CommRingCat.ofHom
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((algebraMap (Polynomial k) (Localization.Away (X : Polynomial k))).comp
         ((Polynomial.C).comp (Polynomial.evalRingHom 0)))))
-    (fun n => Spec.map (CommRingCat.ofHom (chartHom k n)))
+    (fun n => AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartHom k n)))
     (fun n => by
-      change Spec.map (restrictionHom k n) ≫ _ = _
-      rw [← Spec.map_comp, chartHom_restrictionHom]))
+      change AlgebraicGeometry.Spec.map (restrictionHom k n) ≫ _ = _
+      rw [← AlgebraicGeometry.Spec.map_comp, chartHom_restrictionHom]))
 
 /-- On the `n`-th chart, `f` is `Spec` of the map `k[t] ⟶ A n`, `t ↦ ε`. -/
 @[reassoc (attr := simp)]
 theorem chart_toLine (n : ℕ) :
-    chart k n ≫ toLine k = Spec.map (CommRingCat.ofHom (chartHom k n)) :=
+    chart k n ≫ toLine k = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartHom k n)) :=
   colimit.ι_desc _ _
 
 /-- The structure morphism `𝔸¹ ⟶ Spec k` of the target line. -/
-def lineToBase : Spec (lineRing k) ⟶ Spec (.of k) :=
-  Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))
+def lineToBase : AlgebraicGeometry.Spec (lineRing k) ⟶ AlgebraicGeometry.Spec (.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))
 
 /-- The line `𝔸¹` is locally of finite type over `k`. -/
-instance : LocallyOfFiniteType (lineToBase k) := by
-  rw [lineToBase, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+instance : AlgebraicGeometry.LocallyOfFiniteType (lineToBase k) := by
+  rw [lineToBase, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   change (algebraMap k (Polynomial k)).FiniteType
   exact (RingHom.finiteType_algebraMap).2 inferInstance
 
 /-- The morphism `f : T ⟶ 𝔸¹` is locally of finite type. -/
-instance : LocallyOfFiniteType (toLine k) := by
-  have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType)
-  refine IsZariskiLocalAtSource.of_openCover (P := @LocallyOfFiniteType) (chartCover k)
+instance : AlgebraicGeometry.LocallyOfFiniteType (toLine k) := by
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.LocallyOfFiniteType) (chartCover k)
     fun (n : ℕ) => ?_
-  change LocallyOfFiniteType (chart k n ≫ toLine k)
-  rw [chart_toLine, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  change AlgebraicGeometry.LocallyOfFiniteType (chart k n ≫ toLine k)
+  rw [chart_toLine, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact finiteType_toAlgebra_chartHom k n
 
 /-- `T` is locally Noetherian. -/
-instance : IsLocallyNoetherian (T k) := LocallyOfFiniteType.isLocallyNoetherian (toLine k)
+instance : AlgebraicGeometry.IsLocallyNoetherian (T k) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (toLine k)
 
 /-- The underlying space of `T` is Jacobson. -/
-instance : JacobsonSpace (T k) := LocallyOfFiniteType.jacobsonSpace (toLine k)
+instance : JacobsonSpace (T k) := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (toLine k)
 
 /-- `T` is universally catenary, being locally of finite type over the field `k`. -/
 theorem isUniversallyCatenary_T : Scheme.IsUniversallyCatenary (T k) :=
   Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_field k (toLine k ≫ lineToBase k)
 
 /-- The origin `t = 0` of the target line. -/
-def lineOrigin : Spec (lineRing k) :=
+def lineOrigin : AlgebraicGeometry.Spec (lineRing k) :=
   ⟨Ideal.span {(X : Polynomial k)}, (Stacks.NodalCurve.isMaximal_span_X k).isPrime⟩
 
 /-- **`f` maps every point of `T` to the origin**, the section `ε` being nilpotent on every
 chart. -/
 theorem toLine_apply (x : T k) : toLine k x = lineOrigin k := by
   obtain ⟨n, y, rfl⟩ := exists_chart_apply_eq k x
-  rw [← Scheme.Hom.comp_apply, chart_toLine, Spec.map_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, chart_toLine, AlgebraicGeometry.Spec.map_apply]
   refine PrimeSpectrum.ext ((Stacks.NodalCurve.isMaximal_span_X k).eq_of_le
     (PrimeSpectrum.comap _ y).isPrime.ne_top ?_).symm
   rw [Ideal.span_le, Set.singleton_subset_iff]
@@ -229,24 +231,24 @@ of `t`. -/
 theorem toLine_appTop_injective : Function.Injective (toLine k).appTop := by
   rw [injective_iff_map_eq_zero]
   intro a ha
-  have hn : ∀ n, chartHom k n ((Scheme.ΓSpecIso (lineRing k)).hom a) = 0 := fun n => by
-    have h := congrArg (fun z => (Scheme.ΓSpecIso (chartRing k n)).hom
+  have hn : ∀ n, chartHom k n ((AlgebraicGeometry.Scheme.ΓSpecIso (lineRing k)).hom a) = 0 := fun n => by
+    have h := congrArg (fun z => (AlgebraicGeometry.Scheme.ΓSpecIso (chartRing k n)).hom
       ((chart k n).appTop z)) ha
     simp only [map_zero] at h
     rw [← h]
-    change _ = ((chart k n ≫ toLine k).appTop ≫ (Scheme.ΓSpecIso (chartRing k n)).hom) a
-    rw [chart_toLine, Scheme.ΓSpecIso_naturality]
+    change _ = ((chart k n ≫ toLine k).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (chartRing k n)).hom) a
+    rw [chart_toLine, AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
     rfl
   have h0 := eq_zero_of_forall_chartHom_eq_zero k _ hn
-  simpa using congrArg (Scheme.ΓSpecIso (lineRing k)).inv h0
+  simpa using congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (lineRing k)).inv h0
 
 /-- **The scheme theoretic image of `f` is the whole line**: a closed immersion into `𝔸¹` through
 which `f` factors is an isomorphism. -/
-theorem isIso_of_isClosedImmersion {W : Scheme.{u}} (i : W ⟶ Spec (lineRing k))
-    [IsClosedImmersion i] (h : T k ⟶ W) (hh : h ≫ i = toLine k) : IsIso i := by
-  rw [IsClosedImmersion.isIso_iff_ker_eq_bot]
-  refine eq_bot_iff.2 ((Scheme.Hom.le_ker_comp h i).trans (hh ▸ le_of_eq ?_))
-  rw [Scheme.ker_of_isAffine, ← Scheme.IdealSheafData.equivOfIsAffine_symm_apply,
+theorem isIso_of_isClosedImmersion {W : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ AlgebraicGeometry.Spec (lineRing k))
+    [AlgebraicGeometry.IsClosedImmersion i] (h : T k ⟶ W) (hh : h ≫ i = toLine k) : IsIso i := by
+  rw [AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot]
+  refine eq_bot_iff.2 ((AlgebraicGeometry.Scheme.Hom.le_ker_comp h i).trans (hh ▸ le_of_eq ?_))
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine, ← AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine_symm_apply,
     (RingHom.injective_iff_ker_eq_bot _).1 (toLine_appTop_injective k), map_bot]
 
 section Topology
@@ -258,7 +260,7 @@ instance : Nontrivial (puncturedRing k) := by
   exact nontrivial_of_ne _ _ fun h1 => one_ne_zero (h (by simpa using h1))
 
 /-- The punctured line has a point. -/
-instance : Nonempty (Spec (puncturedRing k)) :=
+instance : Nonempty (AlgebraicGeometry.Spec (puncturedRing k)) :=
   inferInstanceAs (Nonempty (PrimeSpectrum (Localization.Away (X : Polynomial k))))
 
 /-- The nilradical `(ε)` of `A n` is prime: it is the kernel of the reduction onto the domain
@@ -267,18 +269,18 @@ theorem isPrime_span_epsilon (n : ℕ) : (Ideal.span {epsilon k n}).IsPrime :=
   ker_reduction k n ▸ RingHom.ker_isPrime (reduction k n)
 
 /-- Each chart `Spec (A n)` is irreducible. -/
-instance (n : ℕ) : IrreducibleSpace (Spec (chartRing k n)) := by
+instance (n : ℕ) : IrreducibleSpace (AlgebraicGeometry.Spec (chartRing k n)) := by
   change IrreducibleSpace (PrimeSpectrum (Polynomial (Polynomial k) ⧸ chartIdeal k n))
   rw [PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical, nilradical_eq_span_epsilon]
   exact isPrime_span_epsilon k n
 
 
 /-- The generic point `(ε)` of the `n`-th chart. -/
-def chartGenericPoint (n : ℕ) : Spec (chartRing k n) :=
+def chartGenericPoint (n : ℕ) : AlgebraicGeometry.Spec (chartRing k n) :=
   ⟨Ideal.span {epsilon k n}, isPrime_span_epsilon k n⟩
 
 /-- The generic point `(ε)` of a chart specializes to every point of the chart. -/
-theorem chartGenericPoint_specializes (n : ℕ) (y : Spec (chartRing k n)) :
+theorem chartGenericPoint_specializes (n : ℕ) (y : AlgebraicGeometry.Spec (chartRing k n)) :
     chartGenericPoint k n ⤳ y := by
   refine (PrimeSpectrum.le_iff_specializes
     (chartGenericPoint k n : PrimeSpectrum (Polynomial (Polynomial k) ⧸ chartIdeal k n)) y).1 ?_
@@ -313,8 +315,8 @@ theorem one_le_topologicalKrullDimAt_of_specializes {Y : Type*} [TopologicalSpac
     (fun h => hne (congrArg Subtype.val h))
 
 /-- **Every point of a chart has local dimension `1`.** -/
-theorem topologicalKrullDimAt_chart (n : ℕ) (y : Spec (chartRing k n)) :
-    topologicalKrullDimAt (Spec (chartRing k n)) y = 1 := by
+theorem topologicalKrullDimAt_chart (n : ℕ) (y : AlgebraicGeometry.Spec (chartRing k n)) :
+    topologicalKrullDimAt (AlgebraicGeometry.Spec (chartRing k n)) y = 1 := by
   refine le_antisymm ((topologicalKrullDimAt_le_topologicalKrullDim y).trans ?_) ?_
   · change topologicalKrullDim (PrimeSpectrum (Polynomial (Polynomial k) ⧸ chartIdeal k n)) ≤ 1
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_quotient_chartIdeal]
@@ -324,7 +326,7 @@ theorem topologicalKrullDimAt_chart (n : ℕ) (y : Spec (chartRing k n)) :
 /-- **Every point of `T` has local dimension `1`.** -/
 theorem topologicalKrullDimAt_T (x : T k) : topologicalKrullDimAt (T k) x = 1 := by
   obtain ⟨n, y, rfl⟩ := exists_chart_apply_eq k x
-  rw [(chart k n).isOpenEmbedding.topologicalKrullDimAt_eq, topologicalKrullDimAt_chart]
+  rw [(Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (chart k n).isOpenEmbedding), topologicalKrullDimAt_chart]
 
 /-- **`T` is irreducible**: every chart meets the image of the first chart in a dense open. -/
 instance : IrreducibleSpace (T k) := by
@@ -342,18 +344,18 @@ instance : IrreducibleSpace (T k) := by
     refine closure_mono ?_ (image_closure_subset_closure_image (chart k n).continuous ⟨y, hy, rfl⟩)
     rintro _ ⟨_, ⟨z, rfl⟩, rfl⟩
     refine ⟨chartInclusion k 0 z, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, chartInclusion_chart,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, chartInclusion_chart,
       chartInclusion_chart]
   have h := hV.closure
   rw [hcl] at h
   exact (irreducibleSpace_def _).2 h
 
 /-- The generic point `(0)` of the line. -/
-def lineGenericPoint : Spec (lineRing k) := ⟨⊥, Ideal.isPrime_bot⟩
+def lineGenericPoint : AlgebraicGeometry.Spec (lineRing k) := ⟨⊥, Ideal.isPrime_bot⟩
 
 /-- **Every point of the line `𝔸¹` has local dimension `1`.** -/
-theorem topologicalKrullDimAt_line (y : Spec (lineRing k)) :
-    topologicalKrullDimAt (Spec (lineRing k)) y = 1 := by
+theorem topologicalKrullDimAt_line (y : AlgebraicGeometry.Spec (lineRing k)) :
+    topologicalKrullDimAt (AlgebraicGeometry.Spec (lineRing k)) y = 1 := by
   refine le_antisymm ((topologicalKrullDimAt_le_topologicalKrullDim y).trans ?_) ?_
   · change topologicalKrullDim (PrimeSpectrum (Polynomial k)) ≤ 1
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_polynomial]
@@ -376,7 +378,7 @@ theorem topologicalKrullDimAt_fiber_toLine (x : T k) :
   have hemb : Topology.IsOpenEmbedding (Subtype.val : (toLine k) ⁻¹' {toLine k x} → T k) :=
     (huniv ▸ isOpen_univ : IsOpen ((toLine k) ⁻¹' {toLine k x})).isOpenEmbedding_subtypeVal
   rw [topologicalKrullDimAt_eq_of_homeomorph ((toLine k).fiberHomeo (toLine k x)),
-    ← hemb.topologicalKrullDimAt_eq]
+    ← (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hemb)]
   exact topologicalKrullDimAt_T k _
 
 end Topology
@@ -384,3 +386,4 @@ end Topology
 end AlgebraicGeometry.ThickenedOrigin
 
 end
+end Stacks

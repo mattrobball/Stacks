@@ -820,7 +820,7 @@ attribute [local instance] pushforwardLaxMonoidal
 include radj in
 /-- The tensorator of the direct image is the adjoint transpose of the oplax tensorator of the
 inverse image followed by the two counits, by construction. -/
-theorem mu_pushforwardLaxMonoidal (X Y : SheafOfModules.{u} (toRingCat K Psharp)) :
+theorem mu_pushforwardLaxMonoidal (X Y : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)) :
     Functor.LaxMonoidal.μ (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)) X Y =
       (SheafOfModules.pullbackPushforwardAdjunction.{u} (sheafRingHom α hO hP)).homEquiv _ _
         (Functor.OplaxMonoidal.δ (self := (pullbackStrictMonoidal α hO hP).toOplaxMonoidal)
@@ -840,7 +840,7 @@ tensor of the same two sections, read over `F V`. -/
 theorem isPushforwardMuSections : IsPushforwardMuSections α hO hP := by
   intro X Y V x y
   refine Eq.trans (SheafOfModules.hom_congr_app_apply (mu_pushforwardLaxMonoidal α hO hP X Y) V
-    ((tensorSheafUnit ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj X)
+    ((Stacks.PresheafOfModules.tensorSheafUnit ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj X)
       ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj Y)).app V
         (x ⊗ₜ y))) ?_
   refine Eq.trans (homEquiv_val_app α hO hP _ _
@@ -873,7 +873,7 @@ theorem isPushforwardMuSections : IsPushforwardMuSections α hO hP := by
     (pullSec α hO hP ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj X) V x)
     (pullSec α hO hP ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj Y) V
       y)) ?_
-  exact congrArg₂ (fun p q => (tensorSheafUnit X Y).app (F.op.obj V) (p ⊗ₜ q))
+  exact congrArg₂ (fun p q => (Stacks.PresheafOfModules.tensorSheafUnit X Y).app (F.op.obj V) (p ⊗ₜ q))
     (counit_pullSec α hO hP X V x) (counit_pullSec α hO hP Y V y)
 
 
@@ -887,71 +887,71 @@ monoidal functor expresses the left unitor of `f_*(𝟙_)` through `ε`, the ten
 `f_*` of the left unitor, and the other three players have section formulas. -/
 theorem isPushforwardEpsilonSections : IsPushforwardEpsilonSections α hO hP := by
   intro V
-  have hsm : ∀ r : (toRingCat K Psharp).obj.obj (F.op.obj V),
-      r • (1 : (toRingCat K Psharp).obj.obj (F.op.obj V)) = r := fun r => by simp
+  have hsm : ∀ r : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V),
+      r • (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V)) = r := fun r => by simp
   have hA : (λ_ ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj
-          (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))))).hom.val.app V
-        ((tensorSheafUnit (𝟙_ (SheafOfModules.{u} (toRingCat J Osharp)))
+          (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))))).hom.val.app V
+        ((Stacks.PresheafOfModules.tensorSheafUnit (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)))
             ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj
-              (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))))).app V
-          (oneSec V ⊗ₜ (1 : (toRingCat K Psharp).obj.obj (F.op.obj V)))) =
-      (1 : (toRingCat K Psharp).obj.obj (F.op.obj V)) :=
+              (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))))).app V
+          (oneSec V ⊗ₜ (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V)))) =
+      (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V)) :=
     (Stacks.TensorSheafWorld.leftUnitor_hom_val_app_tensorSheafUnit Osharp hO
       ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj
-        (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))) V (oneSec V)
-      (1 : (toRingCat K Psharp).obj.obj (F.op.obj V))).trans (one_smul _ _)
+        (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))) V (oneSec V)
+      (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V))).trans (one_smul _ _)
   have hB : (Functor.LaxMonoidal.ε
             (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)) ▷
           (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj
-            (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))) ≫
+            (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))) ≫
         Functor.LaxMonoidal.μ (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP))
-            (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))
-            (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))) ≫
+            (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))
+            (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))) ≫
           (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).map
-            (λ_ (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))).hom).val.app V
-        ((tensorSheafUnit (𝟙_ (SheafOfModules.{u} (toRingCat J Osharp)))
+            (λ_ (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))).hom).val.app V
+        ((Stacks.PresheafOfModules.tensorSheafUnit (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)))
             ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj
-              (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))))).app V
-          (oneSec V ⊗ₜ (1 : (toRingCat K Psharp).obj.obj (F.op.obj V)))) =
+              (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))))).app V
+          (oneSec V ⊗ₜ (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V)))) =
       (Functor.LaxMonoidal.ε
         (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP))).val.app V (oneSec V) := by
     refine Eq.trans (SheafOfModules.comp_val_app_apply
       (Functor.LaxMonoidal.ε (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)) ▷
         (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj
-          (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))))
+          (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))))
       (Functor.LaxMonoidal.μ (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP))
-          (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))
-          (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))) ≫
+          (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))
+          (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))) ≫
         (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).map
-          (λ_ (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))).hom) V _) ?_
+          (λ_ (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))).hom) V _) ?_
     refine Eq.trans (congrArg _ (Stacks.TensorSheafWorld.whiskerRight_val_app_tensorSheafUnit
       Osharp hO V
       (Functor.LaxMonoidal.ε (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)))
       ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).obj
-        (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))) (oneSec V)
-      (1 : (toRingCat K Psharp).obj.obj (F.op.obj V)))) ?_
+        (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))) (oneSec V)
+      (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V)))) ?_
     refine Eq.trans (SheafOfModules.comp_val_app_apply
       (Functor.LaxMonoidal.μ (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP))
-        (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))
-        (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))))
+        (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))
+        (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))))
       ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).map
-        (λ_ (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))).hom) V _) ?_
+        (λ_ (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))).hom) V _) ?_
     refine Eq.trans (congrArg _ (isPushforwardMuSections α hO hP
-      (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))
-      (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))) V
+      (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))
+      (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))) V
       ((Functor.LaxMonoidal.ε
         (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP))).val.app V (oneSec V))
-      (1 : (toRingCat K Psharp).obj.obj (F.op.obj V)))) ?_
+      (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V)))) ?_
     refine Eq.trans (Stacks.TensorSheafWorld.leftUnitor_hom_val_app_tensorSheafUnit Psharp hP
-      (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp))) (F.op.obj V)
+      (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp))) (F.op.obj V)
       ((Functor.LaxMonoidal.ε
         (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP))).val.app V (oneSec V))
-      (1 : (toRingCat K Psharp).obj.obj (F.op.obj V))) ?_
+      (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj (F.op.obj V))) ?_
     exact hsm _
   exact hB.symm.trans ((SheafOfModules.hom_congr_app_apply
     (Functor.LaxMonoidal.left_unitality
       (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP))
-      (𝟙_ (SheafOfModules.{u} (toRingCat K Psharp)))) V _).symm.trans hA)
+      (𝟙_ (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat K Psharp)))) V _).symm.trans hA)
 
 end Stacks.DifferentialGradedPullbackConstruction
 

@@ -54,24 +54,26 @@ appears in the statement.
 * [Stacks Project, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 section Coprod
 
-variable {S Y₁ Y₂ : Scheme.{u}} (g₁ : Y₁ ⟶ S) (g₂ : Y₂ ⟶ S)
+variable {S Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (g₁ : Y₁ ⟶ S) (g₂ : Y₂ ⟶ S)
 
 /-- A property of morphisms which is Zariski local at the source holds for `coprod.desc g₁ g₂`
 as soon as it holds for `g₁` and for `g₂`: the two coprojections are an open cover of the
 coproduct. -/
-theorem IsZariskiLocalAtSource.coprodDesc {P : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtSource P] (h₁ : P g₁) (h₂ : P g₂) : P (coprod.desc g₁ g₂) := by
-  refine IsZariskiLocalAtSource.of_openCover (coprodOpenCover.{_, 0} Y₁ Y₂) ?_
+theorem IsZariskiLocalAtSource.coprodDesc {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtSource P] (h₁ : P g₁) (h₂ : P g₂) : P (coprod.desc g₁ g₂) := by
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (AlgebraicGeometry.coprodOpenCover.{_, 0} Y₁ Y₂) ?_
   rintro (⟨⟩ | ⟨⟩)
   · change P (coprod.inl ≫ coprod.desc g₁ g₂)
     rwa [coprod.inl_desc]
@@ -79,25 +81,25 @@ theorem IsZariskiLocalAtSource.coprodDesc {P : MorphismProperty Scheme.{u}}
     rwa [coprod.inr_desc]
 
 /-- **The morphism out of a binary coproduct described by two flat morphisms is flat.** -/
-instance flat_coprod_desc [Flat g₁] [Flat g₂] : Flat (coprod.desc g₁ g₂) := by
-  have : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
-  exact IsZariskiLocalAtSource.coprodDesc g₁ g₂ ‹Flat g₁› ‹Flat g₂›
+instance flat_coprod_desc [AlgebraicGeometry.Flat g₁] [AlgebraicGeometry.Flat g₂] : AlgebraicGeometry.Flat (coprod.desc g₁ g₂) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+  exact IsZariskiLocalAtSource.coprodDesc g₁ g₂ ‹AlgebraicGeometry.Flat g₁› ‹AlgebraicGeometry.Flat g₂›
 
 /-- `coprod.desc g₁ g₂` restricts to `g₁` along the first coprojection, on points. -/
 private theorem coprod_desc_inl_apply (y : Y₁) :
     coprod.desc g₁ g₂ ((coprod.inl : Y₁ ⟶ Y₁ ⨿ Y₂) y) = g₁ y := by
-  rw [← Scheme.Hom.comp_apply, coprod.inl_desc]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc]
 
 /-- `coprod.desc g₁ g₂` restricts to `g₂` along the second coprojection, on points. -/
 private theorem coprod_desc_inr_apply (y : Y₂) :
     coprod.desc g₁ g₂ ((coprod.inr : Y₂ ⟶ Y₁ ⨿ Y₂) y) = g₂ y := by
-  rw [← Scheme.Hom.comp_apply, coprod.inr_desc]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]
 
 /-- **The morphism out of a binary coproduct described by two jointly surjective morphisms is
 surjective.** -/
 theorem surjective_coprod_desc (h : Set.range g₁ ∪ Set.range g₂ = Set.univ) :
-    Surjective (coprod.desc g₁ g₂) := by
+    AlgebraicGeometry.Surjective (coprod.desc g₁ g₂) := by
   refine ⟨fun s ↦ ?_⟩
   have hs : s ∈ Set.range g₁ ∪ Set.range g₂ := h ▸ Set.mem_univ s
   obtain (⟨y, hy⟩ | ⟨y, hy⟩) := hs
@@ -118,19 +120,19 @@ theorem preimage_coprod_desc (U : Set S) :
     simp [coprod_desc_inr_apply]
   have hcov : Set.range (coprod.inl : Y₁ ⟶ Y₁ ⨿ Y₂) ∪
       Set.range (coprod.inr : Y₂ ⟶ Y₁ ⨿ Y₂) = Set.univ := by
-    simpa using (isCompl_range_inl_inr Y₁ Y₂).sup_eq_top
+    simpa using (AlgebraicGeometry.isCompl_range_inl_inr Y₁ Y₂).sup_eq_top
   rw [← e₁, ← e₂, Set.image_preimage_eq_inter_range, Set.image_preimage_eq_inter_range,
     ← Set.inter_union_distrib_left, hcov, Set.inter_univ]
 
 /-- **The morphism out of a binary coproduct described by two quasi-compact morphisms is
 quasi-compact.** -/
-instance quasiCompact_coprod_desc [QuasiCompact g₁] [QuasiCompact g₂] :
-    QuasiCompact (coprod.desc g₁ g₂) := by
+instance quasiCompact_coprod_desc [AlgebraicGeometry.QuasiCompact g₁] [AlgebraicGeometry.QuasiCompact g₂] :
+    AlgebraicGeometry.QuasiCompact (coprod.desc g₁ g₂) := by
   refine ⟨fun U hU hU' ↦ ?_⟩
   rw [preimage_coprod_desc g₁ g₂ U]
-  exact ((QuasiCompact.isCompact_preimage (f := g₁) U hU hU').image
+  exact ((AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := g₁) U hU hU').image
       (coprod.inl : Y₁ ⟶ Y₁ ⨿ Y₂).continuous).union
-    ((QuasiCompact.isCompact_preimage (f := g₂) U hU hU').image
+    ((AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := g₂) U hU hU').image
       (coprod.inr : Y₂ ⟶ Y₁ ⨿ Y₂).continuous)
 
 end Coprod
@@ -179,15 +181,15 @@ theorem zeroLocus_subset_range_comap_of_bijective_quotientMap (f : A →+* Ah) (
 as soon as `A / I ⟶ Ah / IAh` is bijective. -/
 theorem surjective_coprod_desc_specMap (f : A →+* Ah) (I : Ideal A)
     (hq : Function.Bijective (Ideal.quotientMap (I.map f) f Ideal.le_comap_map))
-    (U : (Spec (CommRingCat.of A)).Opens)
-    (hU : (U : Set ↥(Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ) :
-    Surjective (coprod.desc (Spec.map (CommRingCat.ofHom f)) U.ι) := by
+    (U : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens)
+    (hU : (U : Set ↥(AlgebraicGeometry.Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ) :
+    AlgebraicGeometry.Surjective (coprod.desc (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) U.ι) := by
   refine surjective_coprod_desc _ _ (Set.eq_univ_of_forall fun p ↦ ?_)
   by_cases hp : p ∈ PrimeSpectrum.zeroLocus (I : Set A)
   · exact Or.inl (show p ∈ Set.range (PrimeSpectrum.comap f) from
       zeroLocus_subset_range_comap_of_bijective_quotientMap f I hq hp)
   · refine Or.inr ?_
-    rwa [Scheme.Opens.range_ι, hU]
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι, hU]
 
 /-- **The two-member family `{Spec Ah ⟶ Spec A, Spec A ∖ V(I) ⟶ Spec A}` is an fpqc covering**,
 read as the single morphism out of the coproduct of its two members, for `Ah` a flat `A`-algebra
@@ -196,20 +198,20 @@ theorem singleton_coprod_desc_specMap_mem_fpqcPrecoverage [Algebra A Ah] (I : Id
     (hflat : Module.Flat A Ah)
     (hq : Function.Bijective
       (Ideal.quotientMap (I.map (algebraMap A Ah)) (algebraMap A Ah) Ideal.le_comap_map))
-    (hI : I.FG) (U : (Spec (CommRingCat.of A)).Opens)
-    (hU : (U : Set ↥(Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ) :
-    Presieve.singleton (coprod.desc (Spec.map (CommRingCat.ofHom (algebraMap A Ah))) U.ι)
-      ∈ Scheme.fpqcPrecoverage (Spec (CommRingCat.of A)) := by
-  have _ : Flat (Spec.map (CommRingCat.ofHom (algebraMap A Ah))) :=
+    (hI : I.FG) (U : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens)
+    (hU : (U : Set ↥(AlgebraicGeometry.Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ) :
+    Presieve.singleton (coprod.desc (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ah))) U.ι)
+      ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (AlgebraicGeometry.Spec (CommRingCat.of A)) := by
+  have _ : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ah))) :=
     have := hflat
     Stacks.AffineCartesianBaseChange.flat_specMap_algebraMap A Ah
-  have hcpt : IsCompact (U : Set ↥(Spec (CommRingCat.of A))) := by
+  have hcpt : IsCompact (U : Set ↥(AlgebraicGeometry.Spec (CommRingCat.of A))) := by
     rw [hU]
     exact (PrimeSpectrum.isCompact_isOpen_iff_ideal.mpr ⟨I, hI, rfl⟩).1
   have _ : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hcpt
-  have _ : Surjective (coprod.desc (Spec.map (CommRingCat.ofHom (algebraMap A Ah))) U.ι) :=
+  have _ : AlgebraicGeometry.Surjective (coprod.desc (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ah))) U.ι) :=
     surjective_coprod_desc_specMap _ I hq U hU
-  exact Scheme.Hom.singleton_mem_fpqcPrecoverage _
+  exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage _
 
 /-! ### The closed fibre is unchanged -/
 
@@ -218,16 +220,16 @@ theorem singleton_coprod_desc_specMap_mem_fpqcPrecoverage [Algebra A Ah] (I : Id
 sits in the commuting square identifying `V(IAh) ⊆ Spec Ah` with `V(I) ⊆ Spec A`. -/
 theorem exists_isIso_specMap_quotientMk_of_bijective_quotientMap (f : A →+* Ah) (I : Ideal A)
     (hq : Function.Bijective (Ideal.quotientMap (I.map f) f Ideal.le_comap_map)) :
-    ∃ e : Spec (CommRingCat.of (Ah ⧸ I.map f)) ≅ Spec (CommRingCat.of (A ⧸ I)),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map f))) ≫
-          Spec.map (CommRingCat.ofHom f) := by
+    ∃ e : AlgebraicGeometry.Spec (CommRingCat.of (Ah ⧸ I.map f)) ≅ AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ I)),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map f))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) := by
   let q : CommRingCat.of (A ⧸ I) ⟶ CommRingCat.of (Ah ⧸ I.map f) :=
     CommRingCat.ofHom (Ideal.quotientMap (I.map f) f Ideal.le_comap_map)
   have _ : IsIso q := (ConcreteCategory.isIso_iff_bijective q).mpr hq
-  refine ⟨asIso (Spec.map q), ?_⟩
-  change Spec.map q ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) = _
-  rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
+  refine ⟨asIso (AlgebraicGeometry.Spec.map q), ?_⟩
+  change AlgebraicGeometry.Spec.map q ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) = _
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
     Ideal.quotientMap_comp_mk Ideal.le_comap_map]
 
 end Henselization
@@ -246,7 +248,7 @@ theorem flat_specMap_algebraMap_henselization (A : Type u) [CommRing A] (I : Ide
         ∀ f : A →+* B, I ≤ J.comap f →
           ∃! g : Ah →+* B,
             g.comp (algebraMap A Ah) = f ∧ I.map (algebraMap A Ah) ≤ J.comap g) :
-    Flat (Spec.map (CommRingCat.ofHom (algebraMap A Ah))) :=
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ah))) :=
   have := (flat_henselization_and_bijective_quotientMap A I Ah hh hι).1
   Stacks.AffineCartesianBaseChange.flat_specMap_algebraMap A Ah
 
@@ -261,10 +263,10 @@ theorem singleton_coprod_desc_specMap_henselization_mem_fpqcPrecoverage
         ∀ f : A →+* B, I ≤ J.comap f →
           ∃! g : Ah →+* B,
             g.comp (algebraMap A Ah) = f ∧ I.map (algebraMap A Ah) ≤ J.comap g)
-    (U : (Spec (CommRingCat.of A)).Opens)
-    (hU : (U : Set ↥(Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ) :
-    Presieve.singleton (coprod.desc (Spec.map (CommRingCat.ofHom (algebraMap A Ah))) U.ι)
-      ∈ Scheme.fpqcPrecoverage (Spec (CommRingCat.of A)) :=
+    (U : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens)
+    (hU : (U : Set ↥(AlgebraicGeometry.Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ) :
+    Presieve.singleton (coprod.desc (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ah))) U.ι)
+      ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (AlgebraicGeometry.Spec (CommRingCat.of A)) :=
   have h := flat_henselization_and_bijective_quotientMap A I Ah hh hι
   singleton_coprod_desc_specMap_mem_fpqcPrecoverage I h.1
     (bijective_quotientMap_congr (algebraMap A Ah) (pow_one I) (h.2 1)) hI U hU
@@ -274,3 +276,4 @@ end HenselizationPair
 end AlgebraicGeometry
 
 end
+end Stacks

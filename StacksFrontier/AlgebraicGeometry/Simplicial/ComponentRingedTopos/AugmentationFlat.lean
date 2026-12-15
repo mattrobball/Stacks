@@ -47,9 +47,10 @@ inverse-image form. The augmentation is an arbitrary morphism of ringed topoi ou
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -61,20 +62,20 @@ variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCa
 /-- The canonical morphism `g_n` from a simplicial component to the total ringed topos is flat. -/
 theorem componentRingedToposHom_isFlat (n : SimplexCategory) :
     (componentRingedToposHom S O n).IsFlat :=
-  SheafOfModules.isFlatMapULift_of_isIso _ inferInstance
+  AlgebraicGeometry.SheafOfModules.isFlatMapULift_of_isIso _ inferInstance
 
 section Augmentation
 
-variable {D : RingedSite.{u, u, u}}
+variable {D : AlgebraicGeometry.RingedSite.{u, u, u}}
   [D.J.HasSheafCompose (forget RingCat.{u})]
   [D.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
-  (a : RingedToposHom (totalRingedTopos S O) D)
+  (a : AlgebraicGeometry.RingedToposHom (totalRingedTopos S O) D)
 
 /-- The augmentation of a simplicial component, `a_n = a ∘ g_n`: the canonical morphism from the
 component of simplicial degree `n` to the total ringed topos, followed by the augmentation of the
 total ringed topos. -/
 def componentRingedAugmentation (n : SimplexCategory) :
-    RingedToposHom (componentRingedTopos S O n) D :=
+    AlgebraicGeometry.RingedToposHom (componentRingedTopos S O n) D :=
   a.comp (componentRingedToposHom S O n)
 
 /-- The geometric morphism underlying `a_n` is the component morphism of topoi followed by the
@@ -92,7 +93,7 @@ theorem componentRingedAugmentation_fSharpInverseImage (n : SimplexCategory) :
       (inverseImageCommRingComp a.toToposHom (componentMorphism S n)).inv.app D.O ≫
         (inverseImageCommRingFunctor (componentMorphism S n)).map a.fSharpInverseImage ≫
           (componentRingedTopos_restrictionIso S n).hom.app O :=
-  (RingedToposHom.comp_fSharpInverseImage a (componentRingedToposHom S O n)).trans
+  (AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage a (componentRingedToposHom S O n)).trans
     (congrArg
       (fun m ↦ (inverseImageCommRingComp a.toToposHom (componentMorphism S n)).inv.app D.O ≫
         (inverseImageCommRingFunctor (componentMorphism S n)).map a.fSharpInverseImage ≫ m)
@@ -103,7 +104,7 @@ sheafification inverts are the locally bijective ones. -/
 private theorem sheafifyAux {E : Type u} [Category.{u} E] (K : GrothendieckTopology E) :
     HasWeakSheafify K AddCommGrpCat.{u} ∧ K.WEqualsLocallyBijective AddCommGrpCat.{u} :=
   ⟨(GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} K).isRightAdjoint,
-    SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} K⟩
+    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} K⟩
 
 /-- If the augmentation `a` of the total ringed topos is flat, then so is the augmentation `a_n`
 of every simplicial component. -/
@@ -116,19 +117,19 @@ theorem componentRingedAugmentation_isFlat (ha : a.IsFlat) (n : SimplexCategory)
     ⟨_, ⟨(componentMorphism S n).adj⟩⟩
   have hΦ' : Limits.PreservesFiniteLimits ((componentMorphism S n).inverseImage) :=
     (componentMorphism S n).preservesFiniteLimits
-  have h0 : SheafOfModules.IsFlatMap a.fSharpInverseImage :=
-    (SheafOfModules.isFlatMapULift_iff_isFlatMap a.fSharpInverseImage).mp ha
-  have h1 : SheafOfModules.IsFlatMap
+  have h0 : AlgebraicGeometry.SheafOfModules.IsFlatMap a.fSharpInverseImage :=
+    (AlgebraicGeometry.SheafOfModules.isFlatMapULift_iff_isFlatMap a.fSharpInverseImage).mp ha
+  have h1 : AlgebraicGeometry.SheafOfModules.IsFlatMap
       ((inverseImageCommRingFunctor (componentMorphism S n)).map a.fSharpInverseImage) :=
     Stacks.Sheaves.ToposPullback.isFlatMap_pullbackCommRingSheafMap
       ((componentMorphism S n).inverseImage) a.fSharpInverseImage h0
-  have h2 : SheafOfModules.IsFlatMap
+  have h2 : AlgebraicGeometry.SheafOfModules.IsFlatMap
       (componentRingedAugmentation S O a n).fSharpInverseImage := by
     rw [componentRingedAugmentation_fSharpInverseImage]
-    exact SheafOfModules.isFlatMap_comp_iso
+    exact AlgebraicGeometry.SheafOfModules.isFlatMap_comp_iso
       (((inverseImageCommRingComp a.toToposHom (componentMorphism S n)).app D.O).symm)
       ((componentRingedTopos_restrictionIso S n).app O) h1
-  exact (SheafOfModules.isFlatMapULift_iff_isFlatMap
+  exact (AlgebraicGeometry.SheafOfModules.isFlatMapULift_iff_isFlatMap
     (componentRingedAugmentation S O a n).fSharpInverseImage).mpr h2
 
 end Augmentation
@@ -136,3 +137,4 @@ end Augmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

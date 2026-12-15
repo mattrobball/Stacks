@@ -54,28 +54,30 @@ The scheme `X` is assumed normal and locally Noetherian.
 * [Stacks Project, Tag 02IZ](https://stacks.math.columbia.edu/tag/02IZ)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory Order
+open _root_.CategoryTheory _root_.Order
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Every point other than the generic point of an integral scheme of dimension one has
 codimension one.** -/
-theorem coheight_eq_one_of_ne_genericPoint (S : Scheme.{u}) [IsIntegral S]
+theorem coheight_eq_one_of_ne_genericPoint (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral S]
     (hdim : topologicalKrullDim S = 1) {s : S} (hs : s ≠ genericPoint S) :
     coheight s = 1 := by
   have h : (coheight s : WithBot ℕ∞) = 1 :=
-    (ringKrullDim_stalk_eq_coheight s).symm.trans
+    (AlgebraicGeometry.ringKrullDim_stalk_eq_coheight s).symm.trans
       (Stacks.AlgebraicGeometry.AmpleDimensionOne.ringKrullDim_stalk_eq_one_of_ne_genericPoint
         S hdim hs)
   exact_mod_cast h
 
 section Plumbing
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
 
 /-- The local ring of `X` at `x` is an algebra over the local ring of `S` at the image of `x`, by
 the stalk map of `f`. -/
@@ -91,18 +93,18 @@ lemma isLocalHom_algebraMap_stalkAlgebraOfHom :
 
 /-- **The local ring of `X` at `x` is faithfully flat over the local ring of `S` below it when `f`
 is flat.** -/
-lemma faithfullyFlat_stalkAlgebraOfHom [Flat f] :
+lemma faithfullyFlat_stalkAlgebraOfHom [AlgebraicGeometry.Flat f] :
     letI := stalkAlgebraOfHom f x
     Module.FaithfullyFlat (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) := by
   let := stalkAlgebraOfHom f x
-  have : Module.Flat (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) := Flat.stalkMap f x
+  have : Module.Flat (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) := AlgebraicGeometry.Flat.stalkMap f x
   have : IsLocalHom (algebraMap (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x)) :=
     isLocalHom_algebraMap_stalkAlgebraOfHom f x
   exact Module.FaithfullyFlat.of_flat_of_isLocalHom
 
 /-- For `f` flat the structure map of the local ring of `X` at `x` over the local ring of `S`
 below it is injective. -/
-lemma faithfulSMul_stalkAlgebraOfHom [Flat f] :
+lemma faithfulSMul_stalkAlgebraOfHom [AlgebraicGeometry.Flat f] :
     letI := stalkAlgebraOfHom f x
     FaithfulSMul (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) := by
   let := stalkAlgebraOfHom f x
@@ -111,7 +113,7 @@ lemma faithfulSMul_stalkAlgebraOfHom [Flat f] :
 
 /-- **The two local rings form an extension of discrete valuation rings** when `f` is flat and
 both local rings are discrete valuation rings. -/
-lemma isExtension_stalkAlgebraOfHom [Flat f]
+lemma isExtension_stalkAlgebraOfHom [AlgebraicGeometry.Flat f]
     [IsDomain (S.presheaf.stalk (f.base x))]
     [IsDiscreteValuationRing (S.presheaf.stalk (f.base x))]
     [IsDomain (X.presheaf.stalk x)] [IsDiscreteValuationRing (X.presheaf.stalk x)] :
@@ -124,16 +126,16 @@ lemma isExtension_stalkAlgebraOfHom [Flat f]
 
 /-- **The local ring of `X` at `x` is essentially of finite type over the local ring of `S` below
 it** when `f` is locally of finite type. -/
-lemma essFiniteType_stalkAlgebraOfHom [LocallyOfFiniteType f] :
+lemma essFiniteType_stalkAlgebraOfHom [AlgebraicGeometry.LocallyOfFiniteType f] :
     letI := stalkAlgebraOfHom f x
     Algebra.EssFiniteType (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) := by
   let := stalkAlgebraOfHom f x
   change RingHom.EssFiniteType (f.stalkMap x).hom
-  exact LocallyOfFiniteType.stalkMap f x
+  exact AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
 
 /-- For `f` flat the composite of the stalk map with the map of `𝒪_{X, x}` into its fraction
 field is injective. -/
-lemma injective_algebraMap_stalkFractionRingOverBase [Flat f] [IsDomain (X.presheaf.stalk x)] :
+lemma injective_algebraMap_stalkFractionRingOverBase [AlgebraicGeometry.Flat f] [IsDomain (X.presheaf.stalk x)] :
     letI := stalkAlgebraOfHom f x
     Function.Injective
       (algebraMap (S.presheaf.stalk (f.base x)) (FractionRing (X.presheaf.stalk x))) := by
@@ -148,7 +150,7 @@ lemma injective_algebraMap_stalkFractionRingOverBase [Flat f] [IsDomain (X.presh
 of `𝒪_{S, f x}` into it extends to the fraction field of `𝒪_{S, f x}`, which for `S` integral is
 the function field of `S`. -/
 @[instance_reducible]
-def algebraFunctionFieldStalkFractionRing [IsIntegral S] [Flat f]
+def algebraFunctionFieldStalkFractionRing [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.Flat f]
     [IsDomain (X.presheaf.stalk x)] :
     Algebra S.functionField (FractionRing (X.presheaf.stalk x)) :=
   let := stalkAlgebraOfHom f x
@@ -156,7 +158,7 @@ def algebraFunctionFieldStalkFractionRing [IsIntegral S] [Flat f]
 
 /-- The map of `𝒪_{S, f x}` into the fraction field of `𝒪_{X, x}` factors through the function
 field of `S`. -/
-lemma isScalarTower_functionFieldStalkFractionRing [IsIntegral S] [Flat f]
+lemma isScalarTower_functionFieldStalkFractionRing [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.Flat f]
     [IsDomain (X.presheaf.stalk x)] :
     letI := stalkAlgebraOfHom f x
     letI := algebraFunctionFieldStalkFractionRing f x
@@ -170,15 +172,15 @@ lemma isScalarTower_functionFieldStalkFractionRing [IsIntegral S] [Flat f]
 
 end Plumbing
 
-variable {X S : Scheme.{u}} [IsIntegral S] (f : X ⟶ S) [Flat f] [LocallyOfFiniteType f]
-  [IsNormal X] [IsLocallyNoetherian X]
+variable {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral S] (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
+  [IsNormal X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- **The local ring at a generic point of a non-generic fibre is a discrete valuation ring.**
 Here `f` is flat, `X` is normal and locally Noetherian, and `S` is integral, locally Noetherian
 and of dimension one. -/
 @[ega "II 7.1.6" "special case"]
-lemma isDiscreteValuationRing_stalk_of_mem_genericPoints_over_base [IsLocallyNoetherian S]
+lemma isDiscreteValuationRing_stalk_of_mem_genericPoints_over_base [AlgebraicGeometry.IsLocallyNoetherian S]
     (hdim : topologicalKrullDim S = 1) (x : X) (hs : f.base x ≠ genericPoint S)
     (hg : f.asFiber x ∈ genericPoints (f.fiber (f.base x))) :
     IsDiscreteValuationRing (X.presheaf.stalk x) :=
@@ -189,7 +191,7 @@ lemma isDiscreteValuationRing_stalk_of_mem_genericPoints_over_base [IsLocallyNoe
 /-- The local ring at a point other than the generic point of a one-dimensional base is a
 discrete valuation ring. -/
 private lemma isDiscreteValuationRing_stalk_of_ne_genericPoint [IsNormal S]
-    [IsLocallyNoetherian S] (hdim : topologicalKrullDim S = 1) {s : S}
+    [AlgebraicGeometry.IsLocallyNoetherian S] (hdim : topologicalKrullDim S = 1) {s : S}
     (hs : s ≠ genericPoint S) : IsDiscreteValuationRing (S.presheaf.stalk s) :=
   isDiscreteValuationRing_stalk_of_coheight_eq_one (X := S)
     (coheight_eq_one_of_ne_genericPoint S hdim hs)
@@ -200,7 +202,7 @@ ring `𝒪_{S, f x}` of the base and the local ring `𝒪_{X, x}` are discrete v
 fraction fields the function field of `S` and `Frac 𝒪_{X, x}`, the second an extension of the
 first; this is the base-change package of Tag 09EM for the finite extension `L` of the function
 field, together with the formal smoothness of Tag 09EN(2). -/
-def IsSolutionForStalkOverBase [IsNormal S] [IsLocallyNoetherian S]
+def IsSolutionForStalkOverBase [IsNormal S] [AlgebraicGeometry.IsLocallyNoetherian S]
     (hdim : topologicalKrullDim S = 1) (x : X) (hs : f.base x ≠ genericPoint S)
     (hg : f.asFiber x ∈ genericPoints (f.fiber (f.base x)))
     (L : Type u) [Field L] [Algebra S.functionField L]
@@ -228,7 +230,7 @@ Noetherian scheme `S` of dimension one, and `x : X` a generic point of an irredu
 its own fibre, that fibre not the generic one, there is a finite extension `L` of the function
 field of `S` which is a solution for the extension of discrete valuation rings
 `𝒪_{S, f x} → 𝒪_{X, x}`. -/
-theorem exists_finite_extension_isSolutionForStalkOverBase [IsNormal S] [IsLocallyNoetherian S]
+theorem exists_finite_extension_isSolutionForStalkOverBase [IsNormal S] [AlgebraicGeometry.IsLocallyNoetherian S]
     (hdim : topologicalKrullDim S = 1) (x : X) (hs : f.base x ≠ genericPoint S)
     (hg : f.asFiber x ∈ genericPoints (f.fiber (f.base x))) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra S.functionField L)
@@ -265,7 +267,7 @@ an irreducible component of its own fibre, none of those fibres the generic one.
 finite extension `L` of the function field of `S` is a solution for every extension of discrete
 valuation rings `𝒪_{S, f (x i)} → 𝒪_{X, x i}`. -/
 theorem exists_finite_extension_forall_isSolutionForStalkOverBase [IsNormal S]
-    [IsLocallyNoetherian S] (hdim : topologicalKrullDim S = 1)
+    [AlgebraicGeometry.IsLocallyNoetherian S] (hdim : topologicalKrullDim S = 1)
     {ι : Type} [Finite ι] (x : ι → X)
     (hs : ∀ i, f.base (x i) ≠ genericPoint S)
     (hg : ∀ i, f.asFiber (x i) ∈ genericPoints (f.fiber (f.base (x i)))) :
@@ -312,3 +314,4 @@ theorem exists_finite_extension_forall_isSolutionForStalkOverBase [IsNormal S]
 end AlgebraicGeometry
 
 end
+end Stacks

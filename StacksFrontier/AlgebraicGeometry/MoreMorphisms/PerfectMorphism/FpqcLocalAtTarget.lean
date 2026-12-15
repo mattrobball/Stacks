@@ -75,17 +75,19 @@ performs is a flat one.
 * [The Stacks Project, Lemma 15.83.3 (068Y)](https://stacks.math.columbia.edu/tag/068Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MorphismProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe w u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem isPerfectModule_of_faithfullyFlat_baseChange
     {R S M N : Type u} [CommRing R] [CommRing S] [Algebra R S]
@@ -198,7 +200,7 @@ private theorem perfect_of_faithfullyFlat_baseChange
 
 /-- **The algebra content of Stacks 069B**, as a statement about `RingHom.CodescendsAlong`:
 perfectness of ring maps codescends along faithfully flat ring maps. -/
-public theorem _root_.RingHom.Perfect.codescendsAlong_faithfullyFlat :
+public theorem _root_.Stacks.RingHom.Perfect.codescendsAlong_faithfullyFlat :
     RingHom.CodescendsAlong @RingHom.Perfect.{u, u} @RingHom.FaithfullyFlat := by
   intro R S R' S' _ _ _ _ _ _ _ _ _ _ _ _ hQ hP
   have : Module.FaithfullyFlat R R' := RingHom.faithfullyFlat_algebraMap_iff.mp hQ
@@ -219,64 +221,64 @@ public instance perfect_isStableUnderFlatBaseChange :
 from an affine scheme to `Spec R` follows from perfectness of its base change along a surjective
 flat morphism `Spec S ⟶ Spec R`. -/
 private lemma perfect_of_pullback_fst_Spec {R S T : CommRingCat.{u}}
-    {f : Spec T ⟶ Spec R} {g : Spec S ⟶ Spec R}
-    (hf : (@Surjective ⊓ @Flat : MorphismProperty Scheme.{u}) f)
+    {f : AlgebraicGeometry.Spec T ⟶ AlgebraicGeometry.Spec R} {g : AlgebraicGeometry.Spec S ⟶ AlgebraicGeometry.Spec R}
+    (hf : (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) f)
     (hfst : Perfect (pullback.fst f g)) : Perfect g := by
   have := perfect_respectsIso.{u}
-  refine of_pullback_fst_Spec_of_codescendsAlong (@Perfect.{u}) (@Surjective ⊓ @Flat)
+  refine AlgebraicGeometry.of_pullback_fst_Spec_of_codescendsAlong (@Perfect.{u}) (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat)
     RingHom.Perfect.codescendsAlong_faithfullyFlat (fun {_ _ φ} hφ => ?_)
-    (fun {_ _ _} => HasRingHomProperty.Spec_iff (P := (@Perfect.{u}))) hf hfst
-  have _ : Surjective (Spec.map φ) := hφ.1
+    (fun {_ _ _} => AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := (@Perfect.{u}))) hf hfst
+  have _ : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) := hφ.1
   rw [RingHom.FaithfullyFlat.iff_flat_and_comap_surjective]
-  exact ⟨(HasRingHomProperty.Spec_iff (P := @Flat)).mp hφ.2, (Spec.map φ).surjective⟩
+  exact ⟨(AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mp hφ.2, (AlgebraicGeometry.Spec.map φ).surjective⟩
 
 /-- The descent step for a covering morphism out of an affine scheme, the target of the descended
 morphism being arbitrary: perfectness is Zariski local at the source, so the target may be
 covered by affine opens and `perfect_of_pullback_fst_Spec` applied over each. -/
-private lemma perfect_of_pullback_fst_SpecMap {R S : CommRingCat.{u}} {Y : Scheme.{u}}
-    (φ : R ⟶ S) {g : Y ⟶ Spec R}
-    (hf : (@Surjective ⊓ @Flat : MorphismProperty Scheme.{u}) (Spec.map φ))
-    (hfst : Perfect (pullback.fst (Spec.map φ) g)) : Perfect g := by
-  rw [IsZariskiLocalAtSource.iff_of_openCover (P := (@Perfect.{u})) Y.affineCover]
+private lemma perfect_of_pullback_fst_SpecMap {R S : CommRingCat.{u}} {Y : AlgebraicGeometry.Scheme.{u}}
+    (φ : R ⟶ S) {g : Y ⟶ AlgebraicGeometry.Spec R}
+    (hf : (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) (AlgebraicGeometry.Spec.map φ))
+    (hfst : Perfect (pullback.fst (AlgebraicGeometry.Spec.map φ) g)) : Perfect g := by
+  rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover (P := (@Perfect.{u})) Y.affineCover]
   intro i
-  let ι : pullback (Spec.map φ) (Y.affineCover.f i ≫ g) ⟶ pullback (Spec.map φ) g :=
+  let ι : pullback (AlgebraicGeometry.Spec.map φ) (Y.affineCover.f i ≫ g) ⟶ pullback (AlgebraicGeometry.Spec.map φ) g :=
     pullback.map _ _ _ _ (𝟙 _) (Y.affineCover.f i) (𝟙 _) (by simp) (by simp)
-  have _ : IsOpenImmersion ι := Scheme.pullback_map_isOpenImmersion _ _ _ _ _ _ _ _ _
-  have heq : pullback.fst (Spec.map φ) (Y.affineCover.f i ≫ g) =
-      ι ≫ pullback.fst (Spec.map φ) g := (pullback.lift_fst _ _ _).symm
-  exact perfect_of_pullback_fst_Spec hf (heq ▸ IsZariskiLocalAtSource.comp hfst ι)
+  have _ : AlgebraicGeometry.IsOpenImmersion ι := AlgebraicGeometry.Scheme.pullback_map_isOpenImmersion _ _ _ _ _ _ _ _ _
+  have heq : pullback.fst (AlgebraicGeometry.Spec.map φ) (Y.affineCover.f i ≫ g) =
+      ι ≫ pullback.fst (AlgebraicGeometry.Spec.map φ) g := (pullback.lift_fst _ _ _).symm
+  exact perfect_of_pullback_fst_Spec hf (heq ▸ AlgebraicGeometry.IsZariskiLocalAtSource.comp hfst ι)
 
 /-- **Perfectness satisfies fpqc descent**, hypothesis (3) of Tag 02KP for the fpqc topology: if
 the base change of a morphism along a surjective flat quasi-compact morphism is perfect, then so
 is the morphism. -/
 public instance perfect_descendsAlong_surjective_inf_flat_inf_quasiCompact :
     MorphismProperty.DescendsAlong (@Perfect.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := by
   have := perfect_isZariskiLocalAtTarget.{u}
   have := Stacks.Descent.isStableUnderBaseChange_surjective_inf_flat_inf_quasiCompact.{u}
-  have := Flat.instIsMultiplicativeScheme.{u}.toContainsIdentities
-  have : MorphismProperty.ContainsIdentities (@IsLocalIso : MorphismProperty Scheme.{u}) :=
+  have := AlgebraicGeometry.Flat.instIsMultiplicativeScheme.{u}.toContainsIdentities
+  have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.IsLocalIso : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
-  have hflatsrc : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
-  have : MorphismProperty.RespectsIso (@IsLocalIso : MorphismProperty Scheme.{u}) :=
-    (inferInstance : IsZariskiLocalAtSource (@IsLocalIso : MorphismProperty Scheme.{u})).toRespects
-  refine IsZariskiLocalAtTarget.descendsAlong (@Perfect.{u})
-    (@Surjective ⊓ @Flat ⊓ @QuasiCompact) fun {R X Y} f g hf hfst => ?_
+  have hflatsrc : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsLocalIso : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    (inferInstance : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.IsLocalIso : MorphismProperty AlgebraicGeometry.Scheme.{u})).toRespects
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.descendsAlong (@Perfect.{u})
+    (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) fun {R X Y} f g hf hfst => ?_
   obtain ⟨⟨hsurj, hflat⟩, hqc⟩ := hf
-  have _ : Surjective f := hsurj
-  have _ : Flat f := hflat
-  have _ : CompactSpace X := (quasiCompact_iff_compactSpace f).mp hqc
+  have _ : AlgebraicGeometry.Surjective f := hsurj
+  have _ : AlgebraicGeometry.Flat f := hflat
+  have _ : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp hqc
   obtain ⟨T, p, hp, hploc, hT⟩ :=
-    X.exists_hom_isAffine_of_isZariskiLocalAtSource @IsLocalIso
-  have _ : IsAffine T := hT
-  have _ : IsLocalIso p := hploc
-  have _ : Surjective p := hp
-  have hk : IsLocalIso (T.isoSpec.inv ≫ p) :=
-    (MorphismProperty.cancel_left_of_respectsIso (P := @IsLocalIso) T.isoSpec.inv p).mpr hploc
-  have _ : Flat (T.isoSpec.inv ≫ p) :=
-    IsLocalIso.le_of_isZariskiLocalAtSource @Flat _ _ (T.isoSpec.inv ≫ p) hk
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective ((T.isoSpec.inv ≫ p) ≫ f)
+    X.exists_hom_isAffine_of_isZariskiLocalAtSource @AlgebraicGeometry.IsLocalIso
+  have _ : AlgebraicGeometry.IsAffine T := hT
+  have _ : AlgebraicGeometry.IsLocalIso p := hploc
+  have _ : AlgebraicGeometry.Surjective p := hp
+  have hk : AlgebraicGeometry.IsLocalIso (T.isoSpec.inv ≫ p) :=
+    (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsLocalIso) T.isoSpec.inv p).mpr hploc
+  have _ : AlgebraicGeometry.Flat (T.isoSpec.inv ≫ p) :=
+    AlgebraicGeometry.IsLocalIso.le_of_isZariskiLocalAtSource @AlgebraicGeometry.Flat _ _ (T.isoSpec.inv ≫ p) hk
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective ((T.isoSpec.inv ≫ p) ≫ f)
   refine perfect_of_pullback_fst_SpecMap φ ?_ ?_
   · rw [hφ]
     exact ⟨inferInstance, inferInstance⟩
@@ -294,7 +296,7 @@ Both implications are part of `CategoryTheory.MorphismProperty.IsLocalAtTarget`;
 out as a single `Iff` by `AlgebraicGeometry.perfect_iff_of_fpqcCover`. -/
 @[stacks 069B, sga "6 IV 3.1.1" "special case"]
 public instance perfect_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@Perfect.{u}) Scheme.fpqcPrecoverage :=
+    MorphismProperty.IsLocalAtTarget (@Perfect.{u}) AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   have := perfect_isZariskiLocalAtTarget.{u}
   have := perfect_descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
@@ -303,8 +305,8 @@ public instance perfect_isLocalAtTarget_fpqc :
 fpqc covering of its target is perfect.
 
 This spells out both directions of `AlgebraicGeometry.perfect_isLocalAtTarget_fpqc`. -/
-public theorem perfect_iff_of_fpqcCover {X S : Scheme.{u}} (f : X ⟶ S)
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage S) :
+public theorem perfect_iff_of_fpqcCover {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     Perfect f ↔ ∀ i, Perfect (pullback.snd f (𝒰.f i)) :=
   have := perfect_isLocalAtTarget_fpqc.{u}
   IsLocalAtTarget.iff_of_zeroHypercover (P := (@Perfect.{u})) 𝒰
@@ -312,3 +314,4 @@ public theorem perfect_iff_of_fpqcCover {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

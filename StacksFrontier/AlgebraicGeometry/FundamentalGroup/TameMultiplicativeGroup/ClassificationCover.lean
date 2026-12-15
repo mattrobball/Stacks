@@ -18,44 +18,46 @@ ring map `Γ(Y) → Ω` of `y` takes values in the image of the base point
 * `AlgebraicGeometry.TameMultiplicativeGroup.exists_forall_mem_range_towerPoint_of_fiber`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open _root_.CategoryTheory _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
 /-- The spectrum of the structure map `k[x]_x → Γ(Y)` is the structure morphism `Y → 𝐆_m`,
 precomposed with `Spec Γ(Y) ≅ Y`. -/
 theorem specMap_strHom (Y : FiniteEtaleOver (Gm k)) :
-    Spec.map (strHom Y) = Y.left.isoSpec.inv ≫ homGm Y := by
+    AlgebraicGeometry.Spec.map (strHom Y) = Y.left.isoSpec.inv ≫ homGm Y := by
   rw [hom_eq_strHom, Iso.inv_hom_id_assoc]
 
 /-- The structure map `k[x]_x → Γ(Y)` of a finite étale cover is finite. -/
 theorem finite_strHom (Y : FiniteEtaleOver (Gm k)) : (strHom Y).hom.Finite := by
-  have : IsFinite (homGm Y) := Y.prop.1
-  rw [← IsFinite.SpecMap_iff, specMap_strHom]
+  have : AlgebraicGeometry.IsFinite (homGm Y) := Y.prop.1
+  rw [← AlgebraicGeometry.IsFinite.SpecMap_iff, specMap_strHom]
   infer_instance
 
 /-- The structure map `k[x]_x → Γ(Y)` of a finite étale cover is formally unramified. -/
 theorem formallyUnramified_strHom (Y : FiniteEtaleOver (Gm k)) :
     (strHom Y).hom.FormallyUnramified := by
-  have : Etale (homGm Y) := Y.prop.2
-  have h : Etale (Spec.map (strHom Y)) := by
+  have : AlgebraicGeometry.Etale (homGm Y) := Y.prop.2
+  have h : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (strHom Y)) := by
     rw [specMap_strHom]
     infer_instance
-  exact ((HasRingHomProperty.Spec_iff (P := @Etale)).mp h).formallyUnramified
+  exact ((AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp h).formallyUnramified
 
 /-- If a cover `Y → 𝐆_m` is tamely ramified in codimension one along `j`, then so is
 `Spec Γ(Y) → Spec k[x]_x`. -/
 theorem isTamelyRamifiedInCodimensionOne_strHom {Y : FiniteEtaleOver (Gm k)}
-    {j : Gm k ⟶ Spec (.of k[X])}
+    {j : Gm k ⟶ AlgebraicGeometry.Spec (.of k[X])}
     (h : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne j Y.hom) :
     Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne j
-      (Spec.map (CommRingCat.ofHom (strHom Y).hom)) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (strHom Y).hom)) :=
   Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne.of_iso (Iso.refl _) Y.left.isoSpec
     (Category.id_comp _) (by
       rw [Iso.refl_hom, Category.comp_id, CommRingCat.ofHom_hom]
@@ -64,7 +66,7 @@ theorem isTamelyRamifiedInCodimensionOne_strHom {Y : FiniteEtaleOver (Gm k)}
 /-- For a point `y` of `Y` over the geometric generic point, the composite `k[x]_x → Γ(Y) → Ω`
 is the base map `baseHom k`. -/
 theorem pointRingHom_comp_strHom {Y : FiniteEtaleOver (Gm k)}
-    (y : Spec (CommRingCat.of (Omega k)) ⟶ Y.left)
+    (y : AlgebraicGeometry.Spec (CommRingCat.of (Omega k)) ⟶ Y.left)
     (hy : y ≫ homGm Y = (genericGeometricPoint k).hom) :
     (pointRingHom y).hom.comp (strHom Y).hom = baseHom k :=
   congrArg CommRingCat.Hom.hom ((comp_hom_eq_iff y).mp hy)
@@ -86,3 +88,4 @@ theorem exists_forall_mem_range_towerPoint_of_fiber (Y : TameCover k)
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

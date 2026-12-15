@@ -99,15 +99,17 @@ not assumed.
 * [Stacks Project, Tag 0AYF](https://stacks.math.columbia.edu/tag/0AYF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A factorization `f = f' ≫ ν` of a morphism of algebraic spaces over `S` through an
 integral morphism `ν : X' ⟶ X` exhibits `X'` as the **normalization of `X` in `Y`** when every
@@ -150,11 +152,11 @@ Such an `R` is in any case the reduction, by `AlgebraicGeometry.Space.eq_reducti
 theorem hasEtaleLocalProperty_isReduced_of_reducedClosedSubspace
     (hnorm : IsRelativeNormalization B S hS f ν f')
     (hX' : IsAlgebraicSpace B S hS X') (hY : IsAlgebraicSpace B S hS Y)
-    (hYred : HasEtaleLocalProperty B S hS Y fun T : Scheme.{u} => IsReduced T)
+    (hYred : HasEtaleLocalProperty B S hS Y fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
     (R : Subfunctor X') (hR : IsClosedSubspace B S hS R)
-    (hRred : HasEtaleLocalProperty B S hS R.toFunctor fun T : Scheme.{u} => IsReduced T)
+    (hRred : HasEtaleLocalProperty B S hS R.toFunctor fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
     (hfull : Set.range (pointsMap B S hS R.toFunctor R.ι) = Set.univ) :
-    HasEtaleLocalProperty B S hS X' fun T : Scheme.{u} => IsReduced T := by
+    HasEtaleLocalProperty B S hS X' fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T := by
   -- the morphism from the reduced space `Y` factors through the reduction of `X'`
   obtain ⟨g, hg⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset B S hS hX' hY R hR
     hYred f').mpr (by rw [hfull]; exact Set.subset_univ _)
@@ -196,8 +198,8 @@ point set of `X'`. -/
 @[stacks 0AYF]
 theorem hasEtaleLocalProperty_isReduced (hnorm : IsRelativeNormalization B S hS f ν f')
     (hX' : IsAlgebraicSpace B S hS X') (hY : IsAlgebraicSpace B S hS Y)
-    (hYred : HasEtaleLocalProperty B S hS Y fun T : Scheme.{u} => IsReduced T) :
-    HasEtaleLocalProperty B S hS X' fun T : Scheme.{u} => IsReduced T :=
+    (hYred : HasEtaleLocalProperty B S hS Y fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :
+    HasEtaleLocalProperty B S hS X' fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T :=
   hnorm.hasEtaleLocalProperty_isReduced_of_reducedClosedSubspace hX' hY hYred
     (reduction B S hS X' hX') (isAlgebraicSpaceStructure_reduction B S hS X' hX').1
     (hasEtaleLocalProperty_isReduced_reduction B S hS X' hX')
@@ -208,7 +210,7 @@ end IsRelativeNormalization
 /-! ### Integral morphisms out of a finite coproduct of schemes -/
 
 /-- The coproduct over `Option ι` splits off the component at `none`. -/
-private noncomputable def sigmaOptionIso {ι : Type v} [Finite ι] (Y : Option ι → Scheme.{u}) :
+private noncomputable def sigmaOptionIso {ι : Type v} [Finite ι] (Y : Option ι → AlgebraicGeometry.Scheme.{u}) :
     (∐ Y) ≅ Y none ⨿ (∐ fun i => Y (some i)) where
   hom := Sigma.desc (Option.rec coprod.inl fun i => Sigma.ι (fun i => Y (some i)) i ≫ coprod.inr)
   inv := coprod.desc (Sigma.ι Y none) (Sigma.desc fun i => Sigma.ι Y (some i))
@@ -232,14 +234,14 @@ component is integral.
 This is the integral counterpart of `AlgebraicGeometry.isFinite_sigmaDesc`, proved by the same
 induction on the index type; the binary case is Mathlib's instance for the codiagonal of two
 integral morphisms. -/
-private instance isIntegralHom_sigmaDesc {ι : Type v} [Finite ι] {X : Scheme.{u}}
-    {Y : ι → Scheme.{u}} {f : ∀ i, Y i ⟶ X}
+private instance isIntegralHom_sigmaDesc {ι : Type v} [Finite ι] {X : AlgebraicGeometry.Scheme.{u}}
+    {Y : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Y i ⟶ X}
     [∀ i, _root_.AlgebraicGeometry.IsIntegralHom (f i)] :
     _root_.AlgebraicGeometry.IsIntegralHom (Sigma.desc f) := by
   revert X Y f
   let P : Type v → Prop := fun ι => ∀ (hι : Finite ι),
     letI : Finite ι := hι
-    (∀ {X : Scheme.{u}} {Y : ι → Scheme.{u}} {f : ∀ i, Y i ⟶ X}
+    (∀ {X : AlgebraicGeometry.Scheme.{u}} {Y : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Y i ⟶ X}
       [∀ i, _root_.AlgebraicGeometry.IsIntegralHom (f i)],
       _root_.AlgebraicGeometry.IsIntegralHom (Sigma.desc f))
   have hp : P ι := by
@@ -255,9 +257,9 @@ private instance isIntegralHom_sigmaDesc {ι : Type v} [Finite ι] {X : Scheme.{
       rw [← heq]
       infer_instance
     · intro hι X Y f h
-      have : IsEmpty (∐ Y : Scheme.{u}) :=
+      have : IsEmpty (∐ Y : AlgebraicGeometry.Scheme.{u}) :=
         ⟨fun x => isEmptyElim ((Sigma.desc fun i => i.elim :
-          (∐ Y) ⟶ (∅ : Scheme.{u})).base x)⟩
+          (∐ Y) ⟶ (∅ : AlgebraicGeometry.Scheme.{u})).base x)⟩
       infer_instance
     · intro ι hι ih hOption X Y f h
       have hf' := ih (Finite.of_fintype ι) (Y := fun i => Y (some i)) (f := fun i => f (some i))
@@ -340,7 +342,7 @@ theorem isRelativeNormalization_coproduct {I : Type v} [Finite I]
     have : ∀ i, _root_.AlgebraicGeometry.IsIntegralHom (T.map (p i)) := hp
     have hdint : _root_.AlgebraicGeometry.IsIntegralHom (T.map d) := by
       rw [hd]; exact isIntegralHom_sigmaDesc
-    have hWaff : IsAffine (T.obj W) := isAffine_of_isIntegralHom (T.map d) hdint hU
+    have hWaff : AlgebraicGeometry.IsAffine (T.obj W) := isAffine_of_isIntegralHom (T.map d) hdint hU
     have hcolim := BigFppfOver.isColimit_yoneda_sigmaCofan B S hS V
     let as : ∀ i, J.yoneda.obj (V i) ⟶ Ns i := fun i => ⟨a i⟩
     let νsh : ∀ i, Ns i ⟶ Xs := fun i => ⟨νs i⟩
@@ -385,3 +387,4 @@ theorem isRelativeNormalization_coproduct {I : Type v} [Finite I]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

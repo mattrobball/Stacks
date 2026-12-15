@@ -54,15 +54,16 @@ first-order thickening `U ⊂ U'` with `𝒪_{U'} ≅ 𝒜|_{U_Zar}`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 
 /-- A ring surjecting onto a local ring with a nil kernel is local. -/
-theorem _root_.IsLocalRing.of_surjective_of_isNilpotent_of_map_eq_zero {R S : Type*} [CommRing R]
+theorem _root_.Stacks.IsLocalRing.of_surjective_of_isNilpotent_of_map_eq_zero {R S : Type*} [CommRing R]
     [CommRing S] [IsLocalRing S] (φ : R →+* S) (hφ : Function.Surjective φ)
     (hker : ∀ r, φ r = 0 → IsNilpotent r) : IsLocalRing R := by
   have hunit : ∀ a : R, IsUnit (φ a) → IsUnit a := by
@@ -81,8 +82,9 @@ theorem _root_.IsLocalRing.of_surjective_of_isNilpotent_of_map_eq_zero {R S : Ty
 
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} (A : TopCat.Sheaf CommRingCat.{u} X) (π : A ⟶ X.sheaf)
+variable {X : AlgebraicGeometry.Scheme.{u}} (A : TopCat.Sheaf CommRingCat.{u} X) (π : A ⟶ X.sheaf)
 
 /-- The stalk map of a map of sheaves of rings `π : 𝒜 ⟶ 𝒪_X`. -/
 abbrev sheafStalkMap (x : X) :=
@@ -90,7 +92,7 @@ abbrev sheafStalkMap (x : X) :=
 
 /-- If `π : 𝒜 ⟶ 𝒪_X` kills only sections of square zero, so does every stalk map. -/
 theorem sheafStalkMap_mul_self_eq_zero
-    (hsq : ∀ (V : (Opens X)ᵒᵖ) (a : A.presheaf.obj V), π.hom.app V a = 0 → a * a = 0)
+    (hsq : ∀ (V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (a : A.presheaf.obj V), π.hom.app V a = 0 → a * a = 0)
     (x : X) (g : A.presheaf.stalk x) (hg : sheafStalkMap A π x g = 0) : g * g = 0 := by
   obtain ⟨V, hxV, a, rfl⟩ := TopCat.Presheaf.exists_germ_eq A.presheaf g
   rw [sheafStalkMap, TopCat.Presheaf.stalkFunctor_map_germ_apply] at hg
@@ -106,7 +108,7 @@ theorem sheafStalkMap_mul_self_eq_zero
 /-- If `π : 𝒜 ⟶ 𝒪_X` is locally surjective and kills only sections of square zero, the stalks
 of `𝒜` are local rings. -/
 theorem isLocalRing_stalk_of_squareZero (hπ : TopCat.Presheaf.IsLocallySurjective π.hom)
-    (hsq : ∀ (V : (Opens X)ᵒᵖ) (a : A.presheaf.obj V), π.hom.app V a = 0 → a * a = 0)
+    (hsq : ∀ (V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (a : A.presheaf.obj V), π.hom.app V a = 0 → a * a = 0)
     (x : X) : IsLocalRing (A.presheaf.stalk x) := by
   have hs := (TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks π.hom).1 hπ x
   let : IsLocalRing ((TopCat.Presheaf.stalkFunctor CommRingCat x).obj X.sheaf.obj) :=
@@ -117,13 +119,13 @@ theorem isLocalRing_stalk_of_squareZero (hπ : TopCat.Presheaf.IsLocallySurjecti
 /-- The space of `X` carrying a sheaf of rings `𝒜` with a locally surjective map `𝒜 ⟶ 𝒪_X`
 killing only sections of square zero, as a locally ringed space. -/
 def thickenedLocallyRingedSpace (hπ : TopCat.Presheaf.IsLocallySurjective π.hom)
-    (hsq : ∀ (V : (Opens X)ᵒᵖ) (a : A.presheaf.obj V), π.hom.app V a = 0 → a * a = 0) :
-    LocallyRingedSpace.{u} where
+    (hsq : ∀ (V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (a : A.presheaf.obj V), π.hom.app V a = 0 → a * a = 0) :
+    AlgebraicGeometry.LocallyRingedSpace.{u} where
   toSheafedSpace := Stacks.Thickenings.thickenedSpace X A
   isLocalRing := isLocalRing_stalk_of_squareZero A π hπ hsq
 
 variable (hπ : TopCat.Presheaf.IsLocallySurjective π.hom)
-  (hsq : ∀ (V : (Opens X)ᵒᵖ) (a : A.presheaf.obj V), π.hom.app V a = 0 → a * a = 0)
+  (hsq : ∀ (V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (a : A.presheaf.obj V), π.hom.app V a = 0 → a * a = 0)
 
 /-- The canonical inclusion `X ⟶ (X, 𝒜)` of sheafed spaces, given by `π` on sections. -/
 def thickenedInclusion : X.toSheafedSpace ⟶ Stacks.Thickenings.thickenedSpace X A :=
@@ -159,30 +161,30 @@ theorem thickenedInclusion_isLocalHom (x : X) :
 /-- The canonical inclusion `X ⟶ (X, 𝒜)` as a morphism of locally ringed spaces: its stalk maps
 are surjections of local rings. -/
 def thickenedInclusionLRS : X.toLocallyRingedSpace ⟶ thickenedLocallyRingedSpace A π hπ hsq :=
-  LocallyRingedSpace.homMk (thickenedInclusion A π) fun x =>
+  AlgebraicGeometry.LocallyRingedSpace.homMk (thickenedInclusion A π) fun x =>
     thickenedInclusion_isLocalHom A π hπ hsq x
 
 /-- The structure morphism `(X, 𝒜) ⟶ Spec ℤ` of locally ringed spaces. -/
 def thickenedToSpecZLRS :
     thickenedLocallyRingedSpace A π hπ hsq ⟶
-      (Spec (CommRingCat.of (ULift.{u} ℤ))).toLocallyRingedSpace :=
+      (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).toLocallyRingedSpace :=
   (thickenedLocallyRingedSpace A π hπ hsq).toΓSpec ≫
-    Spec.locallyRingedSpaceMap
+    AlgebraicGeometry.Spec.locallyRingedSpaceMap
       (CommRingCat.ofHom ((Int.castRingHom _).comp ULift.ringEquiv.toRingHom))
 
 /-- The square-zero extension of `𝒪_X` by `𝒜`, over `Spec ℤ`: the data of Stacks 05YV for a
 locally surjective `π : 𝒜 ⟶ 𝒪_X` with a prescribed quasi-coherent square-zero kernel. -/
 def squareZeroExtensionOverSpecZ (I : X.Modules) (hI : I.IsQuasicoherent)
-    (ι : ∀ V : (Opens X)ᵒᵖ, I.val.obj V →+ A.presheaf.obj V)
-    (naturality : ∀ {V W : (Opens X)ᵒᵖ} (g : V ⟶ W) (x : I.val.obj V),
+    (ι : ∀ V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ, I.val.obj V →+ A.presheaf.obj V)
+    (naturality : ∀ {V W : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ} (g : V ⟶ W) (x : I.val.obj V),
       ι W (I.val.map g x) = A.presheaf.map g (ι V x))
-    (mem_kernel : ∀ (V : (Opens X)ᵒᵖ) (x : I.val.obj V), π.hom.app V (ι V x) = 0)
-    (exact_kernel : ∀ (V : (Opens X)ᵒᵖ) (a : A.presheaf.obj V),
+    (mem_kernel : ∀ (V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (x : I.val.obj V), π.hom.app V (ι V x) = 0)
+    (exact_kernel : ∀ (V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (a : A.presheaf.obj V),
       π.hom.app V a = 0 → ∃! x, ι V x = a)
-    (smul_lift : ∀ (V : (Opens X)ᵒᵖ) (a : A.presheaf.obj V) (x : I.val.obj V),
+    (smul_lift : ∀ (V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (a : A.presheaf.obj V) (x : I.val.obj V),
       ι V (((I.val.obj V).smul (π.hom.app V a)).asHom x) = a * ι V x)
-    (square_zero : ∀ (V : (Opens X)ᵒᵖ) (x y : I.val.obj V), ι V x * ι V y = 0) :
-    Stacks.Thickenings.SquareZeroExtension (specULiftZIsTerminal.from X) where
+    (square_zero : ∀ (V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (x y : I.val.obj V), ι V x * ι V y = 0) :
+    Stacks.Thickenings.SquareZeroExtension (AlgebraicGeometry.specULiftZIsTerminal.from X) where
   A := A
   π := π
   locallySurjective_π := hπ
@@ -191,10 +193,10 @@ def squareZeroExtensionOverSpecZ (I : X.Modules) (hI : I.IsQuasicoherent)
   inclusion_sheaf := HEq.rfl
   toBase := (thickenedToSpecZLRS A π hπ hsq).toShHom
   over_base := by
-    have h := specULiftZIsTerminal.hom_ext
-      (Scheme.Hom.mk (thickenedInclusionLRS A π hπ hsq ≫ thickenedToSpecZLRS A π hπ hsq))
-      (specULiftZIsTerminal.from X)
-    exact congrArg (fun g : X ⟶ Spec (CommRingCat.of (ULift.{u} ℤ)) => g.toLRSHom.toShHom) h
+    have h := AlgebraicGeometry.specULiftZIsTerminal.hom_ext
+      (AlgebraicGeometry.Scheme.Hom.mk (thickenedInclusionLRS A π hπ hsq ≫ thickenedToSpecZLRS A π hπ hsq))
+      (AlgebraicGeometry.specULiftZIsTerminal.from X)
+    exact congrArg (fun g : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) => g.toLRSHom.toShHom) h
   I := I
   quasicoherent := hI
   ι := ι
@@ -206,17 +208,17 @@ def squareZeroExtensionOverSpecZ (I : X.Modules) (hI : I.IsQuasicoherent)
 
 section Realized
 
-variable {T : Scheme.{u}} {g : X ⟶ T} (E' : Stacks.Thickenings.SquareZeroExtension g)
+variable {T : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ T} (E' : Stacks.Thickenings.SquareZeroExtension g)
 
 /-- In a square-zero extension of schemes, a section killed by the surjection squares to zero. -/
-theorem squareZeroExtension_mul_self_eq_zero (V : (Opens X)ᵒᵖ) (a : E'.A.presheaf.obj V)
+theorem squareZeroExtension_mul_self_eq_zero (V : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (a : E'.A.presheaf.obj V)
     (ha : E'.π.hom.app V a = 0) : a * a = 0 := by
   obtain ⟨x, rfl, -⟩ := E'.exact_kernel V a ha
   exact E'.square_zero V x x
 
 /-- The space of `X` with the sheaf of rings `𝒜` of a square-zero extension, as a locally
 ringed space. -/
-abbrev realizedLRS : LocallyRingedSpace.{u} :=
+abbrev realizedLRS : AlgebraicGeometry.LocallyRingedSpace.{u} :=
   thickenedLocallyRingedSpace E'.A E'.π E'.locallySurjective_π
     (squareZeroExtension_mul_self_eq_zero E')
 
@@ -224,21 +226,21 @@ abbrev realizedLRS : LocallyRingedSpace.{u} :=
 carrying `𝒜`. -/
 def realizedIso (r : Stacks.Thickenings.Realization E') :
     r.ambient.toLocallyRingedSpace ≅ realizedLRS E' :=
-  LocallyRingedSpace.isoOfSheafedSpaceIso r.sheafedIso
+  AlgebraicGeometry.LocallyRingedSpace.isoOfSheafedSpaceIso r.sheafedIso
 
 /-- **The thickening realizing a square-zero extension, on the nose.** The underlying space of
 `X` with structure sheaf *equal* to `𝒜`, as a scheme. -/
-def realizedScheme : Scheme.{u} :=
-  LocallyRingedSpace.IsOpenImmersion.scheme (realizedLRS E') (by
+def realizedScheme : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.scheme (realizedLRS E') (by
     intro x
     let r := (Stacks.Thickenings.squareZeroExtension_realization E').some
-    obtain ⟨R, h, hh, y, hy⟩ := Scheme.exists_Spec_apply_eq ((realizedIso E' r).inv.base x)
+    obtain ⟨R, h, hh, y, hy⟩ := AlgebraicGeometry.Scheme.exists_Spec_apply_eq ((realizedIso E' r).inv.base x)
     refine ⟨R, h.toLRSHom ≫ (realizedIso E' r).hom, ⟨y, ?_⟩, ?_⟩
     · change (realizedIso E' r).hom.base (h.base y) = x
       rw [hy]
       exact ConcreteCategory.congr_hom
         (congrArg (fun q => q.base) (realizedIso E' r).inv_hom_id) x
-    · exact LocallyRingedSpace.IsOpenImmersion.comp h.toLRSHom (realizedIso E' r).hom)
+    · exact AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.comp h.toLRSHom (realizedIso E' r).hom)
 
 /-- The locally ringed space of `AlgebraicGeometry.Scheme.realizedScheme` is
 `AlgebraicGeometry.Scheme.realizedLRS`. -/
@@ -249,26 +251,26 @@ theorem realizedScheme_toLocallyRingedSpace :
 /-- The inclusion `X ⟶ X'` of a scheme into the scheme realizing a square-zero extension of its
 structure sheaf: the identity on spaces, `π` on sections. -/
 def realizedInclusion : X ⟶ realizedScheme E' :=
-  Scheme.Hom.mk (thickenedInclusionLRS E'.A E'.π E'.locallySurjective_π
+  AlgebraicGeometry.Scheme.Hom.mk (thickenedInclusionLRS E'.A E'.π E'.locallySurjective_π
     (squareZeroExtension_mul_self_eq_zero E'))
 
 /-- The canonical inclusion `X ⟶ (X, 𝒜)` is the inclusion of the square-zero extension. -/
 theorem thickenedInclusion_eq_inclusion : thickenedInclusion E'.A E'.π = E'.inclusion := by
   apply InducedCategory.hom_ext
-  apply PresheafedSpace.hext
+  apply AlgebraicGeometry.PresheafedSpace.hext
   · exact E'.inclusion_base.symm
   · exact E'.inclusion_sheaf.symm
 
 /-- The identification of the scheme of a realization of Stacks 05YV with `realizedScheme`. -/
 def realizedSchemeIso (r : Stacks.Thickenings.Realization E') : r.ambient ≅ realizedScheme E' :=
-  Scheme.fullyFaithfulForgetToLocallyRingedSpace.preimageIso (realizedIso E' r)
+  AlgebraicGeometry.Scheme.fullyFaithfulForgetToLocallyRingedSpace.preimageIso (realizedIso E' r)
 
 /-- The inclusion `X ⟶ X'` followed by the identification with the scheme of a realization is the
 immersion of the realization. -/
 theorem realizedInclusion_comp_realizedSchemeIso_inv (r : Stacks.Thickenings.Realization E') :
     realizedInclusion E' ≫ (realizedSchemeIso E' r).inv = r.immersion := by
-  apply Scheme.forgetToLocallyRingedSpace.map_injective
-  apply LocallyRingedSpace.Hom.ext'
+  apply AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace.map_injective
+  apply AlgebraicGeometry.LocallyRingedSpace.Hom.ext'
   have h : thickenedInclusion E'.A E'.π ≫ r.sheafedIso.inv = r.immersion.toLRSHom.toShHom := by
     rw [thickenedInclusion_eq_inclusion, ← r.inclusion_eq, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
@@ -288,8 +290,9 @@ end Realized
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 variable (U : SmallEtale B S hS X.obj)
 
@@ -309,14 +312,14 @@ theorem chartSheaf_obj (V : (chartScheme U).Opens) :
 /-- The surjection `𝒜|_{U_Zar} ⟶ 𝒪_U`. -/
 def chartπ : E.chartSheaf U ⟶ (chartScheme U).sheaf :=
   ⟨(Functor.whiskerLeft (chartOpens B S hS U).op E.π.hom : _ ⟶
-      (chartScheme U).restrictFunctor.op ⋙ (Over.forget (chartScheme U)).op ⋙ Scheme.Γ) ≫
-    (Scheme.restrictFunctorΓ (X := chartScheme U)).hom⟩
+      (chartScheme U).restrictFunctor.op ⋙ (Over.forget (chartScheme U)).op ⋙ AlgebraicGeometry.Scheme.Γ) ≫
+    (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme U)).hom⟩
 
 /-- The value of `𝒜|_{U_Zar} ⟶ 𝒪_U` on sections over an open `V` is that of `𝒜 ⟶ 𝒪_X` over the
 chart `V` cuts out, followed by the comparison `Γ(V, ⊤) ≅ Γ(U, V)`. -/
 theorem chartπ_app (V : (chartScheme U).Opens) (a : (E.chartSheaf U).presheaf.obj (op V)) :
     (E.chartπ U).hom.app (op V) a =
-      (Scheme.restrictFunctorΓ (X := chartScheme U)).hom.app (op V)
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme U)).hom.app (op V)
         (E.π.hom.app (op ((chartOpens B S hS U).obj V)) a) :=
   rfl
 
@@ -343,7 +346,7 @@ theorem chartι_naturality {V W : (Opens (chartScheme U))ᵒᵖ} (g : V ⟶ W)
 
 /-- The comparison `Γ(V, ⊤) ≅ Γ(U, V)` at an open of the chart, as a ring isomorphism. -/
 abbrev chartΓEquiv (V : (Opens (chartScheme U))ᵒᵖ) :=
-  ((Scheme.restrictFunctorΓ (X := chartScheme U)).app V).commRingCatIsoToRingEquiv
+  ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme U)).app V).commRingCatIsoToRingEquiv
 
 /-- The value of `𝒜|_{U_Zar} ⟶ 𝒪_U` on sections, through the ring isomorphism
 `AlgebraicGeometry.Space.SquareZeroExtension.chartΓEquiv`. -/
@@ -422,7 +425,7 @@ theorem chart_mul_self_eq_zero (V : (Opens (chartScheme U))ᵒᵖ)
 of `X`: the restriction of the extension sheaf, of the surjection and of the quasi-coherent
 kernel to the Zariski opens of `U` (Descent, Proposition 35.9.4 for the kernel). -/
 def chartExtension :
-    Stacks.Thickenings.SquareZeroExtension (specULiftZIsTerminal.from (chartScheme U)) :=
+    Stacks.Thickenings.SquareZeroExtension (AlgebraicGeometry.specULiftZIsTerminal.from (chartScheme U)) :=
   Scheme.squareZeroExtensionOverSpecZ (E.chartSheaf U) (E.chartπ U)
     (E.isLocallySurjective_chartπ U) (E.chart_mul_self_eq_zero U) (E.chartKernel U)
     (isQuasicoherent_chartRestrictionSheaf B S hS X E.I E.quasicoherent U) (E.chartι U)
@@ -431,7 +434,7 @@ def chartExtension :
 
 /-- **The chart thickening `U'`** of an étale chart `U` of `X`: the scheme with the underlying
 space of `U` and structure sheaf `𝒜|_{U_Zar}` on the nose. -/
-abbrev chartRealizedScheme : Scheme.{u} :=
+abbrev chartRealizedScheme : AlgebraicGeometry.Scheme.{u} :=
   Scheme.realizedScheme (E.chartExtension U)
 
 /-- The inclusion `U ⟶ U'` of an étale chart into its chart thickening. -/
@@ -452,3 +455,4 @@ theorem chartRealizedScheme_presheaf_obj (V : (Opens (chartScheme U))ᵒᵖ) :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

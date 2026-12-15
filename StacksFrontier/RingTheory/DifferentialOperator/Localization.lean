@@ -75,7 +75,7 @@ with taking commutators and preserves order at most `0` preserves every order.
 
 namespace Stacks.DifferentialOperator.LocalExtension
 
-open LinearMap (commSMul commSMul_apply commSMul_zero_left commSMul_sub_left commSMul_mul_apply
+open _root_.Stacks.LinearMap (commSMul commSMul_apply commSMul_zero_left commSMul_sub_left commSMul_mul_apply
   commSMul_mul commSMul_comm isDifferentialOperatorOfOrderLE_zero_iff
   isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero
   isDifferentialOperatorOfOrderLE_succ_iff zero_isDifferentialOperatorOfOrderLE
@@ -97,11 +97,11 @@ variable {R S M M₂ N N₂ : Type*} [CommSemiring R] [CommSemiring S] [Algebra 
 `0` preserves order at most `k` for every `k`. This is the shape of every functoriality of the
 order below. -/
 private lemma order_map {Φ : (M →ₗ[R] N) → (M₂ →ₗ[R] N₂)}
-    (h0 : ∀ D : M →ₗ[R] N, D.IsDifferentialOperatorOfOrderLE S 0 →
-      (Φ D).IsDifferentialOperatorOfOrderLE S 0)
+    (h0 : ∀ D : M →ₗ[R] N, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S 0) →
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (Φ D)) S 0))
     (hcomm : ∀ (D : M →ₗ[R] N) (g : S), Φ (commSMul D g) = commSMul (Φ D) g) {k : ℕ}
-    {D : M →ₗ[R] N} (hD : D.IsDifferentialOperatorOfOrderLE S k) :
-    (Φ D).IsDifferentialOperatorOfOrderLE S k := by
+    {D : M →ₗ[R] N} (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (Φ D)) S k) := by
   induction k generalizing D with
   | zero => exact h0 D hD
   | succ k ih =>
@@ -112,15 +112,15 @@ private lemma order_map {Φ : (M →ₗ[R] N) → (M₂ →ₗ[R] N₂)}
 /-- Postcomposition with the multiplication by `c : S` preserves the order of a differential
 operator. -/
 private lemma order_postcomp_smul {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) (c : S) :
-    (Algebra.lsmul R R N c ∘ₗ D).IsDifferentialOperatorOfOrderLE S k :=
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) (c : S) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (Algebra.lsmul R R N c ∘ₗ D)) S k) :=
   isDifferentialOperatorOfOrderLE_postcomp (Algebra.lsmul S S N c) hD
 
 /-- Precomposition with the multiplication by `c : S` preserves the order of a differential
 operator. -/
 private lemma order_precomp_smul {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) (c : S) :
-    (D ∘ₗ Algebra.lsmul R R M c).IsDifferentialOperatorOfOrderLE S k :=
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) (c : S) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D ∘ₗ Algebra.lsmul R R M c)) S k) :=
   order_map (Φ := fun D => D ∘ₗ Algebra.lsmul R R M c)
     (fun D hD g m => by
       change D (c • g • m) = g • D (c • m)
@@ -202,7 +202,7 @@ include T in
 differential operator of order at most `0` relative to `R → S'`. -/
 private lemma order_zero_of_smul {E : M' →ₗ[R] N'}
     (h : ∀ (s : S) (x : M'), E (s • x) = s • E x) :
-    E.IsDifferentialOperatorOfOrderLE S' 0 := fun t x =>
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S' 0) := fun t x =>
   (({ toFun := E, map_add' := map_add E, map_smul' := h } :
     M' →ₗ[S] N').extendScalarsOfIsLocalization T S').map_smul t x
 
@@ -212,9 +212,9 @@ include T in
 /-- Multiplication by an element of `T` may be cancelled from the right: an operator whose
 composition with it has order at most `k` has order at most `k`. -/
 private lemma order_of_comp_smul {k : ℕ} {G : M' →ₗ[R] N'} (u : T)
-    (h : (G ∘ₗ Algebra.lsmul R R M' (algebraMap S S' (u : S))).IsDifferentialOperatorOfOrderLE
-      S' k) :
-    G.IsDifferentialOperatorOfOrderLE S' k := by
+    (h : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (G ∘ₗ Algebra.lsmul R R M' (algebraMap S S' (u : S))))
+      S' k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := G) S' k) := by
   obtain ⟨w, hw⟩ := IsLocalization.map_units S' u
   have hG : G = (G ∘ₗ Algebra.lsmul R R M' (algebraMap S S' (u : S)))
       ∘ₗ Algebra.lsmul R R M' ((w⁻¹ : S'ˣ) : S') := by
@@ -233,8 +233,8 @@ of whose commutators with elements of the image of `S` have order at most `k` ha
 `k + 1`: every `t : S'` satisfies `t * u = b` with `b : S` and `u ∈ T`, and multiplication by `u`
 is invertible. This replaces the appeal to Lemma 0G35 in the source. -/
 private lemma order_succ_of_commSMul_algebraMap {k : ℕ} {F : M' →ₗ[R] N'}
-    (h : ∀ b : S, (commSMul F (algebraMap S S' b)).IsDifferentialOperatorOfOrderLE S' k) :
-    F.IsDifferentialOperatorOfOrderLE S' (k + 1) := by
+    (h : ∀ b : S, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (commSMul F (algebraMap S S' b))) S' k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := F) S' (k + 1)) := by
   refine isDifferentialOperatorOfOrderLE_succ_iff.mpr fun t => ?_
   obtain ⟨⟨b, u⟩, hbu⟩ := IsLocalization.surj T t
   refine order_of_comp_smul T u ?_
@@ -255,7 +255,7 @@ include S' in
 /-- An operator of finite order kills the kernel of the localization map: if `c • p = c • q` for
 some `c ∈ T`, then `D p = D q`. -/
 private lemma apply_eq_of_smul_eq {k : ℕ} {D : M →ₗ[R] N'}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) (c : T) {p q : M} (h : (c : S) • p = (c : S) • q) :
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) (c : T) {p q : M} (h : (c : S) • p = (c : S) • q) :
     D p = D q := by
   induction k generalizing D with
   | zero =>
@@ -274,7 +274,7 @@ omit [Algebra R S'] [IsScalarTower R S S'] [Module R M'] [Module S' M']
 include S' in
 /-- An operator of finite order kills the kernel of the localization map. -/
 private lemma apply_eq_of_map_eq (f : M →ₗ[S] M') [IsLocalizedModule T f] {k : ℕ}
-    {D : M →ₗ[R] N'} (hD : D.IsDifferentialOperatorOfOrderLE S k) {p q : M} (h : f p = f q) :
+    {D : M →ₗ[R] N'} (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) {p q : M} (h : f p = f q) :
     D p = D q := by
   obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := T) (f := f) h
   exact apply_eq_of_smul_eq (S' := S') T hD c (by simpa [Submonoid.smul_def] using hc)
@@ -293,7 +293,7 @@ omit [Algebra R S] [IsScalarTower R S S'] [Module R M] [IsScalarTower R S M]
 /-- An operator of order at most `k` on the localization which vanishes on the image of `M` is
 zero: this is the uniqueness half of Lemma 0G36. -/
 private lemma eq_zero_of_comp_eq_zero (f : M →ₗ[S] M') [IsLocalizedModule T f] {k : ℕ}
-    {F : M' →ₗ[R] N'} (hF : F.IsDifferentialOperatorOfOrderLE S' k) (hf : ∀ m : M, F (f m) = 0)
+    {F : M' →ₗ[R] N'} (hF : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := F) S' k)) (hf : ∀ m : M, F (f m) = 0)
     (x : M') : F x = 0 := by
   obtain ⟨m, s, hs⟩ := exists_smul_eq_map T f x
   induction k generalizing F with
@@ -314,8 +314,8 @@ omit [Algebra R S] [IsScalarTower R S S'] [Module R M] [IsScalarTower R S M]
 /-- Two operators of order at most `k` on the localization which agree on the image of `M` are
 equal. -/
 private lemma ext_of_comp_eq (f : M →ₗ[S] M') [IsLocalizedModule T f] {k : ℕ}
-    {F₁ F₂ : M' →ₗ[R] N'} (h₁ : F₁.IsDifferentialOperatorOfOrderLE S' k)
-    (h₂ : F₂.IsDifferentialOperatorOfOrderLE S' k) (h : ∀ m : M, F₁ (f m) = F₂ (f m)) :
+    {F₁ F₂ : M' →ₗ[R] N'} (h₁ : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := F₁) S' k))
+    (h₂ : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := F₂) S' k)) (h : ∀ m : M, F₁ (f m) = F₂ (f m)) :
     F₁ = F₂ := by
   refine LinearMap.ext fun x => sub_eq_zero.mp ?_
   have hx := eq_zero_of_comp_eq_zero T f (isDifferentialOperatorOfOrderLE_sub h₁ h₂)
@@ -336,7 +336,7 @@ omit [IsScalarTower R S S'] in
 uniqueness of extensions. -/
 private lemma extension_mul_apply (f : M →ₗ[S] M') [IsLocalizedModule T f] {k : ℕ}
     {D : M →ₗ[R] N'} {E : S → M' →ₗ[R] N'}
-    (hEord : ∀ b : S, (E b).IsDifferentialOperatorOfOrderLE S' k)
+    (hEord : ∀ b : S, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (E b)) S' k))
     (hEext : ∀ (b : S) (m : M), E b (f m) = commSMul D b m) (b c : S) (x : M') :
     E (b * c) x = E b (c • x) + b • E c x := by
   have key : E (b * c) = E b ∘ₗ Algebra.lsmul R R M' c + Algebra.lsmul R R N' b ∘ₗ E c := by
@@ -354,7 +354,7 @@ omit [IsScalarTower R S S'] [IsScalarTower R S M'] in
 extensions, since `[[D, b], c] = [[D, c], b]`. -/
 private lemma commSMul_extension_comm (f : M →ₗ[S] M') [IsLocalizedModule T f] {k : ℕ}
     {D : M →ₗ[R] N'} {E : S → M' →ₗ[R] N'}
-    (hEord : ∀ b : S, (E b).IsDifferentialOperatorOfOrderLE S' k)
+    (hEord : ∀ b : S, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (E b)) S' k))
     (hEext : ∀ (b : S) (m : M), E b (f m) = commSMul D b m) (b c : S) :
     commSMul (E b) (algebraMap S S' c) = commSMul (E c) (algebraMap S S' b) := by
   refine ext_of_comp_eq T f (isDifferentialOperatorOfOrderLE_commSMul (hEord _) _)
@@ -368,8 +368,8 @@ omit [IsScalarTower R S S'] in
 `x` does not depend on the representative: for two pairs `(m, s)` and `(n, u)` with
 `s • x = f m` and `u • x = f n` one has `u • (D m - E_s x) = s • (D n - E_u x)`. -/
 private lemma smul_sub_smul_comm (f : M →ₗ[S] M') [IsLocalizedModule T f] {k : ℕ}
-    {D : M →ₗ[R] N'} (hD : D.IsDifferentialOperatorOfOrderLE S (k + 1)) {E : S → M' →ₗ[R] N'}
-    (hEord : ∀ b : S, (E b).IsDifferentialOperatorOfOrderLE S' k)
+    {D : M →ₗ[R] N'} (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S (k + 1))) {E : S → M' →ₗ[R] N'}
+    (hEord : ∀ b : S, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (E b)) S' k))
     (hEext : ∀ (b : S) (m : M), E b (f m) = commSMul D b m) {x : M'} {m n : M} {s u : T}
     (hs : (s : S) • x = f m) (hu : (u : S) • x = f n) :
     (u : S) • (D m - E (s : S) x) = (s : S) • (D n - E (u : S) x) := by
@@ -387,8 +387,8 @@ private lemma smul_sub_smul_comm (f : M →ₗ[S] M') [IsLocalizedModule T f] {k
 omit [IsScalarTower R S S'] in
 /-- The extension has a value at every `x`, characterised by every representative of `x`. -/
 private lemma exists_smul_eq_sub (f : M →ₗ[S] M') [IsLocalizedModule T f] {k : ℕ}
-    {D : M →ₗ[R] N'} (hD : D.IsDifferentialOperatorOfOrderLE S (k + 1)) {E : S → M' →ₗ[R] N'}
-    (hEord : ∀ b : S, (E b).IsDifferentialOperatorOfOrderLE S' k)
+    {D : M →ₗ[R] N'} (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S (k + 1))) {E : S → M' →ₗ[R] N'}
+    (hEord : ∀ b : S, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (E b)) S' k))
     (hEext : ∀ (b : S) (m : M), E b (f m) = commSMul D b m) (x : M') :
     ∃ y : N', ∀ (m : M) (s : T), (s : S) • x = f m → (s : S) • y = D m - E (s : S) x := by
   obtain ⟨n, u, hu⟩ := exists_smul_eq_map T f x
@@ -452,7 +452,7 @@ omit [IsScalarTower R S S'] [IsScalarTower R S M'] in
 `D` with `b`. This is the second half of the source's computation. -/
 private lemma sub_smul_eq_of_spec (f : M →ₗ[S] M') [IsLocalizedModule T f] {k : ℕ}
     {D : M →ₗ[R] N'} {E : S → M' →ₗ[R] N'}
-    (hEord : ∀ b : S, (E b).IsDifferentialOperatorOfOrderLE S' k)
+    (hEord : ∀ b : S, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (E b)) S' k))
     (hEext : ∀ (b : S) (m : M), E b (f m) = commSMul D b m) {F : M' → N'}
     (hF : ∀ (x : M') (m : M) (s : T), (s : S) • x = f m → (s : S) • F x = D m - E (s : S) x)
     (b : S) (x : M') : F (b • x) - b • F x = E b x := by
@@ -479,8 +479,8 @@ omit [IsScalarTower R S S'] in
 with values in a module over the localization `S'`, extends to an operator `T⁻¹M → N'` of order at
 most `k` relative to `R → S'`. -/
 private lemma exists_extension (f : M →ₗ[S] M') [IsLocalizedModule T f] :
-    ∀ (k : ℕ) (D : M →ₗ[R] N'), D.IsDifferentialOperatorOfOrderLE S k →
-      ∃ E : M' →ₗ[R] N', E.IsDifferentialOperatorOfOrderLE S' k ∧ ∀ m : M, E (f m) = D m := by
+    ∀ (k : ℕ) (D : M →ₗ[R] N'), (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k) →
+      ∃ E : M' →ₗ[R] N', (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S' k) ∧ ∀ m : M, E (f m) = D m := by
   intro k
   induction k with
   | zero =>
@@ -524,9 +524,9 @@ has a unique extension `E : T⁻¹M → T⁻¹N` of order at most `k` relative t
 a unique such `E` with `E ∘ f = g ∘ D` for the localization maps `f : M → T⁻¹M` and
 `g : N → T⁻¹N`. -/
 public theorem solution {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) (T : Submonoid S) [IsLocalization T S']
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) (T : Submonoid S) [IsLocalization T S']
     (f : M →ₗ[S] M') (g : N →ₗ[S] N') [IsLocalizedModule T f] [IsLocalizedModule T g] :
-    ∃! E : M' →ₗ[R] N', E.IsDifferentialOperatorOfOrderLE S' k ∧
+    ∃! E : M' →ₗ[R] N', (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S' k) ∧
       E ∘ₗ f.restrictScalars R = g.restrictScalars R ∘ₗ D := by
   obtain ⟨E, hEord, hEext⟩ :=
     exists_extension (S' := S') T f k (g.restrictScalars R ∘ₗ D)
@@ -629,10 +629,10 @@ maps `f : M → T⁻¹M` and `g : N → T⁻¹N`. -/
 the extension is relative to `R → S'`, as in the source's proof. `extends` is spelled as the
 equation `E ∘ₗ f.restrictScalars R = g.restrictScalars R ∘ₗ D`, so the source's canonical maps
 are pinned; the case `k = 0` is `IsLocalizedModule.lift`. See the module docstring."]
-public theorem existsUnique_extension {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) (T : Submonoid S) [IsLocalization T S']
+public theorem _root_.Stacks.LinearMap.IsDifferentialOperatorOfOrderLE.existsUnique_extension {k : ℕ} {D : M →ₗ[R] N}
+    (hD : (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) (T : Submonoid S) [IsLocalization T S']
     (f : M →ₗ[S] M') (g : N →ₗ[S] N') [IsLocalizedModule T f] [IsLocalizedModule T g] :
-    ∃! E : M' →ₗ[R] N', E.IsDifferentialOperatorOfOrderLE S' k ∧
+    ∃! E : M' →ₗ[R] N', (Stacks.LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S' k) ∧
       E ∘ₗ f.restrictScalars R = g.restrictScalars R ∘ₗ D :=
   Stacks.DifferentialOperator.LocalExtension.solution hD T f g
 

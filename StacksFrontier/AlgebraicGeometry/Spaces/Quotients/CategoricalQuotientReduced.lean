@@ -73,17 +73,19 @@ that one fact.
 * [Stacks Project, Tag 0356](https://stacks.math.columbia.edu/tag/0356)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Base : AlgebraicSpaces B S hS}
 
 /-! ### The categorical core -/
@@ -136,13 +138,13 @@ private theorem hasEtaleLocalProperty_isReduced_of_universal
     (Q : ObjectProperty (Over Base))
     (hQred : ∀ (Z : Subfunctor X.left.obj) (hZ : IsClosedSubspace B S hS Z),
       Set.range (pointsMap B S hS Z.toFunctor Z.ι) = Set.univ →
-      HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : Scheme.{u} => IsReduced Y) →
+      HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) →
       Q (closedSubspaceOver (X := X) Z hZ))
     (hQX : Q X) (hInv : IsInvariant j φ.left)
     (hUniversal : ∀ (Y : Over Base), Q Y → ∀ (ψ : U ⟶ Y),
       IsInvariant j ψ.left → ∃! χ : X ⟶ Y, φ ≫ χ = ψ)
-    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : Scheme.{u} => IsReduced Y)) :
-    HasEtaleLocalProperty B S hS X.left.obj (fun Y : Scheme.{u} => IsReduced Y) := by
+    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
+    HasEtaleLocalProperty B S hS X.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
   classical
   set Z := reducedClosedSubspace B S hS X.left.obj X.left.property Set.univ isClosed_univ
     with hZdef
@@ -152,7 +154,7 @@ private theorem hasEtaleLocalProperty_isReduced_of_universal
   have hZsupport : Set.range (pointsMap B S hS Z.toFunctor Z.ι) = Set.univ :=
     range_pointsMap_ι_reducedClosedSubspace B S hS X.left.obj X.left.property Set.univ
       isClosed_univ
-  have hZred : HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : Scheme.{u} => IsReduced Y) :=
+  have hZred : HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS X.left.obj X.left.property
       Set.univ isClosed_univ
   let Zsp : AlgebraicSpaces B S hS := ⟨Z.toFunctor, hZclosed.1⟩
@@ -182,7 +184,7 @@ private theorem hasEtaleLocalProperty_isReduced_of_universal
   have : Mono e.left := show Mono zi from inferInstance
   let eAS : Y.left ≅ X.left := (Over.forget Base).mapIso (isoOfCategoricalFactorization φ ψ e
     (Over.OverMorphism.ext hfacAS) (hUniversal Y hQY ψ hψ) (hUniversal X hQX φ hInv))
-  exact hasEtaleLocalProperty_of_iso B S hS (fun Y : Scheme.{u} => IsReduced Y)
+  exact hasEtaleLocalProperty_of_iso B S hS (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)
     ((ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
       IsAlgebraicSpace B S hS F)).mapIso eAS) hZred
 
@@ -192,8 +194,8 @@ algebraic space is reduced. Unconditional. -/
 theorem isReduced_of_isCategoricalQuotient
     {R U X : Over Base} (j : PreRelation R U) (φ : U ⟶ X)
     (hφ : IsCategoricalQuotient j φ)
-    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : Scheme.{u} => IsReduced Y)) :
-    HasEtaleLocalProperty B S hS X.left.obj (fun Y : Scheme.{u} => IsReduced Y) :=
+    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
+    HasEtaleLocalProperty B S hS X.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   hasEtaleLocalProperty_isReduced_of_universal j φ (fun _ => True)
     (fun _ _ _ _ => trivial) trivial hφ.1 (fun Y _ => hφ.2 Y) hU
 
@@ -204,12 +206,12 @@ The reduction of the target is separated because its inclusion is a closed immer
 separated morphism by Stacks 04CH, and the target is separated — Stacks 04ZH, part (1). -/
 @[stacks 049W "separated algebraic spaces"]
 theorem isReduced_of_isCategoricalQuotientInSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {R U X : Over Base} (j : PreRelation R U) (φ : U ⟶ X)
     (hφ : IsCategoricalQuotientIn
       (fun Y : Over Base => IsAbsolutelySeparated B S hS hZ Y.left.obj) j φ)
-    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : Scheme.{u} => IsReduced Y)) :
-    HasEtaleLocalProperty B S hS X.left.obj (fun Y : Scheme.{u} => IsReduced Y) := by
+    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
+    HasEtaleLocalProperty B S hS X.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
   obtain ⟨-, -, hX, hInv, hUniversal⟩ := hφ
   refine hasEtaleLocalProperty_isReduced_of_universal j φ
     (fun Y : Over Base => IsAbsolutelySeparated B S hS hZ Y.left.obj) ?_ hX hInv
@@ -226,12 +228,12 @@ The inclusion of the reduction of the target is a closed immersion, hence separa
 quasi-separatedness from the target. -/
 @[stacks 049W "quasi-separated algebraic spaces"]
 theorem isReduced_of_isCategoricalQuotientInQuasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {R U X : Over Base} (j : PreRelation R U) (φ : U ⟶ X)
     (hφ : IsCategoricalQuotientIn
       (fun Y : Over Base => IsAbsolutelyQuasiSeparated B S hS hZ Y.left.obj) j φ)
-    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : Scheme.{u} => IsReduced Y)) :
-    HasEtaleLocalProperty B S hS X.left.obj (fun Y : Scheme.{u} => IsReduced Y) := by
+    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
+    HasEtaleLocalProperty B S hS X.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
   obtain ⟨-, -, hX, hInv, hUniversal⟩ := hφ
   refine hasEtaleLocalProperty_isReduced_of_universal j φ
     (fun Y : Over Base => IsAbsolutelyQuasiSeparated B S hS hZ Y.left.obj) ?_ hX hInv
@@ -249,12 +251,12 @@ The inclusion of the reduction of the target is a closed immersion, hence separa
 separatedness from the target. -/
 @[stacks 049W "locally separated algebraic spaces"]
 theorem isReduced_of_isCategoricalQuotientInLocallySeparated
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {R U X : Over Base} (j : PreRelation R U) (φ : U ⟶ X)
     (hφ : IsCategoricalQuotientIn
       (fun Y : Over Base => IsAbsolutelyLocallySeparated B S hS hZ Y.left.obj) j φ)
-    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : Scheme.{u} => IsReduced Y)) :
-    HasEtaleLocalProperty B S hS X.left.obj (fun Y : Scheme.{u} => IsReduced Y) := by
+    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
+    HasEtaleLocalProperty B S hS X.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
   obtain ⟨-, -, hX, hInv, hUniversal⟩ := hφ
   refine hasEtaleLocalProperty_isReduced_of_universal j φ
     (fun Y : Over Base => IsAbsolutelyLocallySeparated B S hS hZ Y.left.obj) ?_ hX hInv
@@ -275,8 +277,8 @@ theorem isReduced_of_isCategoricalQuotientInDecent
     {R U X : Over Base} (j : PreRelation R U) (φ : U ⟶ X)
     (hφ : IsCategoricalQuotientIn
       (fun Y : Over Base => IsDecentSpace B S hS Y.left.obj) j φ)
-    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : Scheme.{u} => IsReduced Y)) :
-    HasEtaleLocalProperty B S hS X.left.obj (fun Y : Scheme.{u} => IsReduced Y) := by
+    (hU : HasEtaleLocalProperty B S hS U.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
+    HasEtaleLocalProperty B S hS X.left.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
   obtain ⟨-, -, hX, hInv, hUniversal⟩ := hφ
   refine hasEtaleLocalProperty_isReduced_of_universal j φ
     (fun Y : Over Base => IsDecentSpace B S hS Y.left.obj) ?_ hX hInv hUniversal hU
@@ -292,10 +294,10 @@ Unconditional: the reduction of a scheme is its closed subscheme cut out by the 
 a morphism from a reduced scheme factors uniquely through it by Stacks 0356. -/
 @[stacks 049W "schemes", sga "3 VIB 9.2" "more general"]
 theorem isReduced_of_isCategoricalQuotientInSchemes
-    {T : Scheme.{u}} {R U X : Over T} (j : Stacks.Groupoids.PreRelation R U)
+    {T : AlgebraicGeometry.Scheme.{u}} {R U X : Over T} (j : Stacks.Groupoids.PreRelation R U)
     (φ : U ⟶ X) (hφ : IsCategoricalQuotientInSchemes j φ)
-    (hU : IsReduced U.left) : IsReduced X.left := by
-  have : IsReduced U.left := hU
+    (hU : AlgebraicGeometry.IsReduced U.left) : AlgebraicGeometry.IsReduced X.left := by
+  have : AlgebraicGeometry.IsReduced U.left := hU
   let i : X.left.nilradical.subscheme ⟶ X.left := X.left.nilradical.subschemeι
   obtain ⟨g, hg, -⟩ := Scheme.existsUnique_lift_nilradical_subschemeι φ.left
   let Y : Over T := Over.mk (i ≫ X.hom)
@@ -310,8 +312,9 @@ theorem isReduced_of_isCategoricalQuotientInSchemes
   have : Mono e.left := show Mono i from inferInstance
   let eRed : Y.left ≅ X.left := (Over.forget T).mapIso (isoOfCategoricalFactorization φ ψ e
     (Over.OverMorphism.ext hψFactor) (hφ.2 Y ψ hψ) (hφ.2 X φ hφ.1))
-  exact ObjectProperty.prop_of_iso IsReduced eRed X.left.isReduced_reduction
+  exact ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced eRed (AlgebraicGeometry.Scheme.isReduced_reduction X.left)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

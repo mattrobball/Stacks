@@ -187,7 +187,7 @@ clause (3) of [Stacks, Tag 03RR], whose rank half is not in this file; the proje
 degree two, which is the `q = 2` clause of [Stacks, Tag 03RQ], is
 `Stacks.EtaleCohomology.nonempty_sheafH_rootsOfUnitySheaf_two_addEquivZMod_smoothCurve` below. -/
 theorem subsingleton_sheafH_rootsOfUnitySheaf_two_iff_smoothCurve {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g]
     [Smooth g] {n : ℕ} (hn0 : n ≠ 0)
     (hn : IsUnit ((n : ℕ) : Γ(X, ⊤))) :
     Subsingleton
@@ -210,7 +210,7 @@ computation consumes. Together with
 `Stacks.EtaleCohomology.subsingleton_sheafH_rootsOfUnitySheaf_smoothCurve` in the degrees `q ≥ 3`
 this gives `H^q_étale(X, μ_n) = 0` for all `q ≥ 2` from that one divisibility statement. -/
 theorem subsingleton_sheafH_rootsOfUnitySheaf_two_of_nsmul_surjective {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g]
     [Smooth g] {n : ℕ} (hn0 : n ≠ 0)
     (hn : IsUnit ((n : ℕ) : Γ(X, ⊤)))
     (hdiv : Function.Surjective
@@ -239,7 +239,7 @@ This is a partial form of [Stacks, Tag 03RR](https://stacks.math.columbia.edu/ta
 statement is
 `AlgebraicGeometry.etaleCohomology_rootsOfUnity_affineSmoothCurve_of_compactification`. -/
 theorem subsingleton_sheafH_rootsOfUnitySheaf_two_le_of_nsmul_surjective {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g]
     [Smooth g] {n : ℕ} (hn0 : n ≠ 0)
     (hn : IsUnit ((n : ℕ) : Γ(X, ⊤)))
     (hdiv : Function.Surjective
@@ -319,7 +319,7 @@ different isomorphism. On the other site the isomorphism is pinned by the degree
 This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ); the full
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
 theorem nonempty_sheafH_rootsOfUnitySheaf_two_addEquivZMod_smoothCurve {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g]
     [Smooth g] {n : ℕ} (hn0 : n ≠ 0)
     (hn : IsUnit ((n : ℕ) : Γ(X, ⊤)))
     (d : Sheaf.H.{u + 1, u + 1} (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} X) 1 →+ ZMod n)

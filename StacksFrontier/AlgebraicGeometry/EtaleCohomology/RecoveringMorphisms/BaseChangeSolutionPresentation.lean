@@ -33,20 +33,22 @@ source side.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y)
 
 /-! ### The universal property of the fibre product on the small étale sites -/
 
 /-- A morphism of a full subcategory is a morphism of the ambient category. -/
-def smallEtaleHomEquivOverHom {S : Scheme.{u}} {hS : B.Contains S}
+def smallEtaleHomEquivOverHom {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (U V : SmallEtale B S hS) : (U ⟶ V) ≃ (U.obj ⟶ V.obj) where
   toFun k := k.hom
   invFun m := ObjectProperty.homMk m
@@ -163,15 +165,15 @@ chart read over `Y`.**  Both are the ring map induced on global functions by the
 theorem smallEtaleCoeff_appTopHom (U : SmallEtale B X.obj X.property) :
     smallEtaleCoeff B X.obj X.property (bigEtaleAppTopHom f) U =
       (B.inclusion.map U.obj.hom ≫ B.inclusion.map f).appTop.hom := by
-  rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
   rfl
 
 /-! ### The solution presentation of the base change -/
 
 section Presentation
 
-variable [IsAffine (B.inclusion.obj Y)] (V : SmallEtale B Y.obj Y.property)
-  [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] {n : ℕ}
+variable [AlgebraicGeometry.IsAffine (B.inclusion.obj Y)] (V : SmallEtale B Y.obj Y.property)
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] {n : ℕ}
   (P : Fin n → MvPolynomial (Fin n) Γ(B.inclusion.obj Y, ⊤))
   (pres : Stacks.EtaleCohomology.StandardPresentationOver
     ((SmallEtale.toScheme B Y.obj Y.property).obj V) (B.inclusion.map V.obj.hom) P)
@@ -243,3 +245,4 @@ end Presentation
 end AlgebraicGeometry
 
 end
+end Stacks

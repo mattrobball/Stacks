@@ -277,11 +277,11 @@ theorem exists_hom_twist_prodPowFamily
     {s : Fin (n + 1) → Γ(tensorPowModule X L a, ⊤)}
     {t : Fin (m + 1) → Γ(tensorPowModule X L b, ⊤)} (hs : GeneratesStalks s)
     (ht : GeneratesStalks t) :
-    ∃ p : X ⟶ projectiveSpaceOver (n * m + n + m) S,
+    ∃ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S,
       p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} (n * m + n + m))) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n * m + n + m))) = f ∧
       (∀ i, (nvCover (prodPowFamily L hc s t) i).ι ≫ p ≫
-          projectiveSpaceOver.toIntegralAtUniverse (n * m + n + m) S =
+          AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse (n * m + n + m) S =
         toProjectiveSpaceAtUniverse (chartRatio (prodPowFamily L hc s t) i)
           (span_range_chartRatio (prodPowFamily L hc s t) i)) ∧
       Nonempty (tensorPowModule X L c ≅ (Scheme.Modules.pullback p).obj
@@ -309,10 +309,10 @@ produces, and it differs from `Stacks.AmpleProjectiveImmersion.HasImmersionTwist
 the family: the source's induction multiplies families, so the family is what has to be carried. -/
 def FamilyImmersionTwist (d : ℤ) : Prop :=
   ∃ (n : ℕ) (s : Fin (n + 1) → Γ(tensorPowModule X L d, ⊤)), GeneratesStalks s ∧
-    ∀ p : X ⟶ projectiveSpaceOver n S,
+    ∀ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
       p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f →
-        (∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f →
+        (∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
           toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) →
         IsImmersion p
 
@@ -333,17 +333,17 @@ in it. -/
 def ProductFamilyImmersion : Prop :=
   ∀ (a b : ℤ) (n m : ℕ) (s : Fin (n + 1) → Γ(tensorPowModule X L a, ⊤))
       (t : Fin (m + 1) → Γ(tensorPowModule X L b, ⊤)), GeneratesStalks s → GeneratesStalks t →
-    (∀ p : X ⟶ projectiveSpaceOver n S,
+    (∀ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
       p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f →
-        (∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f →
+        (∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
           toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) →
         IsImmersion p) →
-    ∀ q : X ⟶ projectiveSpaceOver (n * m + n + m) S,
+    ∀ q : X ⟶ AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S,
       q ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} (n * m + n + m))) = f →
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n * m + n + m))) = f →
         (∀ i, (nvCover (prodPowFamily L (rfl : a + b = a + b) s t) i).ι ≫ q ≫
-            projectiveSpaceOver.toIntegralAtUniverse (n * m + n + m) S =
+            AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse (n * m + n + m) S =
           toProjectiveSpaceAtUniverse (chartRatio (prodPowFamily L rfl s t) i)
             (span_range_chartRatio (prodPowFamily L rfl s t) i)) →
           IsImmersion q
@@ -474,10 +474,10 @@ theorem exists_immersion_projectiveSpaceOver_of_isAmple (hL : IsAmple X L)
     (hch : Stacks.AmpleImmersionReduction.ChartImmersion f L)
     (hgen : EventuallyGeneratesStalksPowers L) (hpfi : ProductFamilyImmersion f L) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (tensorPowModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :=
   exists_immersion_projectiveSpaceOver_of_isAmple' f L hL
@@ -499,10 +499,10 @@ example {X S : Scheme.{u}} (f : X ⟶ S) (L : X.Modules) [IsInvertibleModule X L
     (hch : Stacks.AmpleImmersionReduction.ChartImmersion f L)
     (hgen : EventuallyGeneratesStalksPowers L) (hpfi : ProductFamilyImmersion f L) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (tensorPowModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :=
   exists_immersion_projectiveSpaceOver_of_isAmple f L hL htw hch hgen hpfi

@@ -60,9 +60,9 @@ blowup of `Bsp` in `Z` and assume that `F` is locally free of rank `k` on the op
 * [Stacks Project, Tag 0CZN](https://stacks.math.columbia.edu/tag/0CZN)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -170,33 +170,33 @@ namespace Module
 `g` be a nonzerodivisor of `R` generating the `k`-th Fitting ideal of `M`.  Assume that `M`
 becomes finite locally free of rank `k` after inverting `g`.  Then the quotient of `M` by its
 `g`-power torsion is finite locally free of rank `k`. -/
-theorem isFiniteLocallyFreeOfRank_quotient_primaryComponent
+theorem _root_.Stacks.Module.isFiniteLocallyFreeOfRank_quotient_primaryComponent
     {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
     (k : ℕ) (g : R) (hreg : g ∈ nonZeroDivisors R)
-    (hfit : fittingIdeal (R := R) (M := M) (k : ℤ) = Ideal.span {g})
-    (hf : Module.IsFiniteLocallyFreeOfRank (Localization.Away g)
+    (hfit : Stacks.fittingIdeal (R := R) (M := M) (k : ℤ) = Ideal.span {g})
+    (hf : Stacks.Module.IsFiniteLocallyFreeOfRank (Localization.Away g)
       (LocalizedModule.Away g M) k) :
-    Module.IsFiniteLocallyFreeOfRank R (M ⧸ Ideal.primaryComponent M (Ideal.span {g})) k := by
-  apply ((finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R)
+    Stacks.Module.IsFiniteLocallyFreeOfRank R (M ⧸ Ideal.primaryComponent M (Ideal.span {g})) k := by
+  apply ((Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R)
     (M := M ⧸ Ideal.primaryComponent M (Ideal.span {g})) k).out 2 1).mp
   exact ⟨Stacks.Fitting.fittingIdeal_pred_quotient_primaryComponent_eq_bot k g hreg hf,
     Stacks.Fitting.fittingIdeal_quotient_primaryComponent_eq_top k g hfit⟩
 
 /-- Finite local freeness of a fixed rank transports along a linear equivalence. -/
-theorem isFiniteLocallyFreeOfRank_of_linearEquiv {R : Type u} {M N : Type v} [CommRing R]
+theorem _root_.Stacks.Module.isFiniteLocallyFreeOfRank_of_linearEquiv {R : Type u} {M N : Type v} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Module.Finite R M]
-    (e : M ≃ₗ[R] N) (k : ℕ) (h : Module.IsFiniteLocallyFreeOfRank R M k) :
-    Module.IsFiniteLocallyFreeOfRank R N k := by
+    (e : M ≃ₗ[R] N) (k : ℕ) (h : Stacks.Module.IsFiniteLocallyFreeOfRank R M k) :
+    Stacks.Module.IsFiniteLocallyFreeOfRank R N k := by
   have : Module.Finite R N := Module.Finite.equiv e
   obtain ⟨hlo, hhi⟩ :=
-    ((finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := M) k).out 1 2).mp h
-  apply ((finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := N) k).out 2 1).mp
-  refine ⟨?_, by rwa [← fittingIdeal_eq_of_linearEquiv e k]⟩
+    ((Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := M) k).out 1 2).mp h
+  apply ((Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := N) k).out 2 1).mp
+  refine ⟨?_, by rwa [← Stacks.fittingIdeal_eq_of_linearEquiv e k]⟩
   cases k with
-  | zero => simp [fittingIdeal]
+  | zero => simp [Stacks.fittingIdeal]
   | succ n =>
     rw [show (((n + 1 : ℕ) : ℤ) - 1) = (n : ℤ) by omega] at hlo ⊢
-    rwa [← fittingIdeal_eq_of_linearEquiv e n]
+    rwa [← Stacks.fittingIdeal_eq_of_linearEquiv e n]
 
 end Module
 
@@ -206,21 +206,21 @@ namespace AlgebraicGeometry.Space
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! #### Local vanishing of regular functions -/
 
 /-- A regular function on an étale chart whose restrictions
 (`AlgebraicGeometry.Space.chartRestrict`) to the members of a covering sieve vanish is zero. -/
-theorem eq_zero_of_chartRestrict_eq_zero (X : AlgebraicSpaces B S hS)
-    {V : SmallEtale B S hS X.obj} (x : chartRing B S hS X.obj X.property V) (T : Sieve V)
-    (hT : T ∈ SmallEtale.topology B S hS X.obj V)
-    (hx : ∀ ⦃W : SmallEtale B S hS X.obj⦄ (m : W ⟶ V), T m →
-      chartRestrict (hF := X.property) m x = 0) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_zero_of_chartRestrict_eq_zero (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    {V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (x : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V) (T : Sieve V)
+    (hT : T ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj V)
+    (hx : ∀ ⦃W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj⦄ (m : W ⟶ V), T m →
+      Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) m x = 0) :
     x = 0 := by
   have hsep := (SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.obj X.property).O))).isSheaf.isSeparated
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))).isSheaf.isSeparated
   exact hsep _ _ hT x 0 fun _ m hm ↦ by rw [map_zero]; exact hx m hm
 
 /-! #### The sections of a module over the charts of an open subspace -/
@@ -228,83 +228,83 @@ theorem eq_zero_of_chartRestrict_eq_zero (X : AlgebraicSpaces B S hS)
 /-- Let `f : X ⟶ Y` be an étale morphism of algebraic spaces and `G` an `𝒪_Y`-module.  If the
 sections of `f^*G` over a chart `V` of `X` are finite locally free of rank `k`, so are the
 sections of `G` over the composite chart of `Y`. -/
-theorem isFiniteLocallyFreeOfRank_sections_smallEtalePostcomp
-    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (k : ℕ) (V : SmallEtale B S hS X.obj)
-    (hV : Module.IsFiniteLocallyFreeOfRank (chartRing B S hS X.obj X.property V)
-      (((modulePullback B S hS f).obj G).val.obj (op V)) k) :
-    Module.IsFiniteLocallyFreeOfRank
-      (chartRing B S hS Y.obj Y.property ((smallEtalePostcomp B S hS f hf).obj V))
-      (G.val.obj (op ((smallEtalePostcomp B S hS f hf).obj V))) k := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_sections_smallEtalePostcomp
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (k : ℕ) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (hV : Stacks.Module.IsFiniteLocallyFreeOfRank (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+      (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G).val.obj (op V)) k) :
+    Stacks.Module.IsFiniteLocallyFreeOfRank
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V))
+      (G.val.obj (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj V))) k := by
   have := hV.finite
-  have e : (((modulePullback B S hS f).obj G).val.obj (op V)) ≃ₗ[chartRing B S hS X.obj
+  have e : (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G).val.obj (op V)) ≃ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj
       X.property V]
-      (((etaleModulePullback.{u, u} B S hS f hf).obj G).val.obj (op V)) :=
+      (((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS f hf).obj G).val.obj (op V)) :=
     ((SheafOfModules.evaluation
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
-        (op V)).mapIso ((modulePullbackIsoEtaleModulePullback B S hS f hf).app G)).toLinearEquiv
-  exact Module.isFiniteLocallyFreeOfRank_of_linearEquiv e k hV
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O))
+        (op V)).mapIso ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).app G)).toLinearEquiv
+  exact Stacks.Module.isFiniteLocallyFreeOfRank_of_linearEquiv e k hV
 
 /-- If a module `G` on `X` is finite locally free of rank `k` on the open complement of a
 closed subspace `Z`, the charts of the complement whose composite chart of `X` is affine and
 carries sections of `G` finite locally free of rank `k` generate a covering sieve of every chart
 of the complement. -/
-theorem freeRankPresieve_complementChart_mem_topology (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (G : Modules.{u, u} B S hS X.obj X.property) (k : ℕ)
-    (h : RingedSite.IsFiniteLocallyFreeOfRank
-      (smallEtaleRingedSite B S hS (openComplementSpace B S hS X Z).obj
-        (openComplementSpace B S hS X Z).property)
-      ((modulePullback B S hS (openComplementHom B S hS X Z)).obj G) k)
-    (U₀ : SmallEtale B S hS (openComplementSpace B S hS X Z).obj) :
-    Sieve.generate (fun (V₀ : SmallEtale B S hS (openComplementSpace B S hS X Z).obj) _ =>
-      IsAffine (chartScheme ((complementChart B S hS X Z).obj V₀)) ∧
-        Module.IsFiniteLocallyFreeOfRank
-          (chartRing B S hS X.obj X.property ((complementChart B S hS X Z).obj V₀))
-          (G.val.obj (op ((complementChart B S hS X Z).obj V₀))) k)
-      ∈ SmallEtale.topology B S hS (openComplementSpace B S hS X Z).obj U₀ := by
-  refine (SmallEtale.topology B S hS (openComplementSpace B S hS X Z).obj).superset_covering ?_
-    (freeRankPresieve_mem_topology_of_isFiniteLocallyFreeOfRank B S hS
-      (openComplementSpace B S hS X Z).obj (openComplementSpace B S hS X Z).property
-      ((modulePullback B S hS (openComplementHom B S hS X Z)).obj G) k h U₀)
+theorem _root_.Stacks.AlgebraicGeometry.Space.freeRankPresieve_complementChart_mem_topology (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (k : ℕ)
+    (h : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS X Z).obj
+        (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS X Z).property)
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.openComplementHom B S hS X Z)).obj G) k)
+    (U₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS X Z).obj) :
+    Sieve.generate (fun (V₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS X Z).obj) _ =>
+      IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme ((Stacks.AlgebraicGeometry.Space.complementChart B S hS X Z).obj V₀)) ∧
+        Stacks.Module.IsFiniteLocallyFreeOfRank
+          (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property ((Stacks.AlgebraicGeometry.Space.complementChart B S hS X Z).obj V₀))
+          (G.val.obj (op ((Stacks.AlgebraicGeometry.Space.complementChart B S hS X Z).obj V₀))) k)
+      ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS X Z).obj U₀ := by
+  refine (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS X Z).obj).superset_covering ?_
+    (Stacks.AlgebraicGeometry.Space.freeRankPresieve_mem_topology_of_isFiniteLocallyFreeOfRank B S hS
+      (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS X Z).obj (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS X Z).property
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.openComplementHom B S hS X Z)).obj G) k h U₀)
   rintro W m ⟨V₀, t, ff, ⟨hVaff, hVfree⟩, hcomp⟩
-  exact ⟨V₀, t, ff, ⟨hVaff, isFiniteLocallyFreeOfRank_sections_smallEtalePostcomp B S hS
-    (openComplementHom B S hS X Z) (isEtale_openComplementHom B S hS X Z) G k V₀ hVfree⟩, hcomp⟩
+  exact ⟨V₀, t, ff, ⟨hVaff, Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_sections_smallEtalePostcomp B S hS
+    (Stacks.AlgebraicGeometry.Space.openComplementHom B S hS X Z) (Stacks.AlgebraicGeometry.Space.isEtale_openComplementHom B S hS X Z) G k V₀ hVfree⟩, hcomp⟩
 
 /-! #### Sections of a cokernel over a chart -/
 
 /-- The sections of a sheaf submodule over a chart are exactly the kernel of the projection
 onto the cokernel, over an arbitrary chart. -/
-theorem exact_app_cokernel_π {X : AlgebraicSpaces B S hS}
-    {M : Modules.{u, u} B S hS X.obj X.property} (K : M.Submodule) (V : SmallEtale B S hS X.obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exact_app_cokernel_π {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (K : M.Submodule) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
     Function.Exact (K.ι.val.app (op V)) ((cokernel.π K.ι).val.app (op V)) := by
-  let _ : Abelian (Modules.{u, u} B S hS X.obj X.property) := SheafOfModules.instAbelian _
+  let _ : Abelian (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) := SheafOfModules.instAbelian _
   rw [LinearMap.exact_iff]
   exact ((ShortComplex.moduleCat_exact_iff_range_eq_ker _).mp
     ((ShortComplex.exact_cokernel K.ι).map_of_mono_of_preservesKernel
       (SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS X.obj X.property).O)) (op V))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)) (op V))
       inferInstance inferInstance)).symm
 
 /-- The projection onto the cokernel of the inclusion of a sheaf submodule `K` is surjective on
 the sections over every affine chart. -/
-def HasAffineChartCokernelSurjectivity {X : AlgebraicSpaces B S hS}
-    {M : Modules.{u, u} B S hS X.obj X.property} (K : M.Submodule) : Prop :=
-  ∀ V : SmallEtale B S hS X.obj,
-    IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+def _root_.Stacks.AlgebraicGeometry.Space.HasAffineChartCokernelSurjectivity {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (K : M.Submodule) : Prop :=
+  ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+    IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) →
       Function.Surjective ((cokernel.π K.ι).val.app (op V))
 
 /-- For every affine étale chart `V` on which the `k`-th Fitting ideal of the finite sections of
 `M` is generated by a single element `g`, the sections of `M` over `V` become finite locally free
 of rank `k` after inverting `g`. -/
-def IsChartwiseFreeAwayFromPrincipalFitting {X : AlgebraicSpaces B S hS}
-    (M : Modules.{u, u} B S hS X.obj X.property) (k : ℕ) : Prop :=
-  ∀ (V : SmallEtale B S hS X.obj),
-    IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
-    ∀ (hfin : Module.Finite (chartRing B S hS X.obj X.property V) (M.val.obj (op V)))
-      (g : chartRing B S hS X.obj X.property V),
-      @fittingIdealOnChart B S hS X.obj X.property M k V hfin = Ideal.span {g} →
-        Module.IsFiniteLocallyFreeOfRank (Localization.Away g)
+def _root_.Stacks.AlgebraicGeometry.Space.IsChartwiseFreeAwayFromPrincipalFitting {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (k : ℕ) : Prop :=
+  ∀ (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj),
+    IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) →
+    ∀ (hfin : Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V) (M.val.obj (op V)))
+      (g : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V),
+      @Stacks.AlgebraicGeometry.Space.fittingIdealOnChart B S hS X.obj X.property M k V hfin = Ideal.span {g} →
+        Stacks.Module.IsFiniteLocallyFreeOfRank (Localization.Away g)
           (LocalizedModule.Away g (M.val.obj (op V))) k
 
 /-- Affine chart diagrams whose target chart comes from the open complement are cofinal over
@@ -315,43 +315,43 @@ be an affine étale chart of `X` on which the `k`-th Fitting ideal of `f^*G` is 
 single element `g`.  For every property `Q` of charts of `Y` implying affineness and holding over
 a covering of every chart of `Y ∖ Z`, the sources of affine chart diagrams over `f` whose target
 chart satisfies `Q` generate a covering sieve of the basic open of `g` in `V`. -/
-def HasComplementChartDiagrams {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (Z : ClosedSubspaces B S hS Y.obj) (G : Modules.{u, u} B S hS Y.obj
+def _root_.Stacks.AlgebraicGeometry.Space.HasComplementChartDiagrams {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS Y.obj) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj
         Y.property) (k : ℕ) : Prop :=
-  ∀ (V : SmallEtale B S hS X.obj), IsAffine (chartScheme V) →
-    ∀ (hfin : Module.Finite (chartRing B S hS X.obj X.property V)
-        (((modulePullback B S hS f).obj G).val.obj (op V)))
-      (g : chartRing B S hS X.obj X.property V),
-      @fittingIdealOnChart B S hS X.obj X.property ((modulePullback B S hS f).obj G) k V hfin =
+  ∀ (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj), IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme V) →
+    ∀ (hfin : Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+        (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G).val.obj (op V)))
+      (g : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V),
+      @Stacks.AlgebraicGeometry.Space.fittingIdealOnChart B S hS X.obj X.property ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G) k V hfin =
           Ideal.span {g} →
-      ∀ Q : SmallEtale B S hS Y.obj → Prop,
-        (∀ W : SmallEtale B S hS Y.obj, Q W → IsAffine (chartScheme W)) →
-        (∀ U₀ : SmallEtale B S hS (openComplementSpace B S hS Y Z).obj,
+      ∀ Q : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj → Prop,
+        (∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, Q W → IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme W)) →
+        (∀ U₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS Y Z).obj,
           Sieve.generate
-            (fun (V₀ : SmallEtale B S hS (openComplementSpace B S hS Y Z).obj) _ =>
-              Q ((complementChart B S hS Y Z).obj V₀)) ∈
-              SmallEtale.topology B S hS (openComplementSpace B S hS Y Z).obj U₀) →
-        Sieve.generate (fun (U : SmallEtale B S hS X.obj)
-            (_ : U ⟶ openChart B S hS X.obj V ((chartScheme V).basicOpen g)) =>
-          ∃ (d : ChartDiagram B S hS X.obj Y.obj f.hom) (_ : d.U = U),
-            IsAffine (chartScheme d.U) ∧ IsAffine (chartScheme d.V) ∧ Q d.V) ∈
-          SmallEtale.topology B S hS X.obj
-            (openChart B S hS X.obj V ((chartScheme V).basicOpen g))
+            (fun (V₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS Y Z).obj) _ =>
+              Q ((Stacks.AlgebraicGeometry.Space.complementChart B S hS Y Z).obj V₀)) ∈
+              Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS Y Z).obj U₀) →
+        Sieve.generate (fun (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+            (_ : U ⟶ Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g)) =>
+          ∃ (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom) (_ : d.U = U),
+            IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme d.U) ∧ IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme d.V) ∧ Q d.V) ∈
+          Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj
+            (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g))
 
 /-- The cofinality of affine chart diagrams over the open complement,
 `AlgebraicGeometry.Space.HasComplementChartDiagrams`, holds when `Z` is the closed subspace cut out
 by the `k`-th Fitting ideal of `G`. -/
-theorem hasComplementChartDiagrams_of_eq {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (Z : ClosedSubspaces B S hS Y.obj) (G : Modules.{u, u} B S hS Y.obj Y.property) (k : ℕ)
-    (hGcart : IsCartesianOnAffineCharts G)
-    (hGfin : ∀ W : SmallEtale B S hS Y.obj, IsAffine (chartScheme W) →
-      Module.Finite (chartRing B S hS Y.obj Y.property W) (G.val.obj (op W)))
-    (hdiag : IsCartesianOnAffineChartDiagrams B S hS f G)
-    (hpbcart : IsCartesianOnAffineCharts ((modulePullback B S hS f).obj G))
-    (hZ : definingIdealSheaf B S hS Y Z = fittingIdeal B S hS Y.obj Y.property G k) :
-    HasComplementChartDiagrams B S hS f Z G k :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasComplementChartDiagrams_of_eq {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS Y.obj) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (k : ℕ)
+    (hGcart : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G)
+    (hGfin : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme W) →
+      Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property W) (G.val.obj (op W)))
+    (hdiag : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineChartDiagrams B S hS f G)
+    (hpbcart : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G))
+    (hZ : Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS Y Z = Stacks.AlgebraicGeometry.Space.fittingIdeal B S hS Y.obj Y.property G k) :
+    Stacks.AlgebraicGeometry.Space.HasComplementChartDiagrams B S hS f Z G k :=
   fun V hVaff hfin g hfit Q hQaff hQ ↦
-    generate_complementChartDiagram_mem_topology B S hS f Z G k hGcart hGfin hdiag hpbcart hZ
+    Stacks.AlgebraicGeometry.Space.generate_complementChartDiagram_mem_topology B S hS f Z G k hGcart hGfin hdiag hpbcart hZ
       V hVaff hfin g hfit Q hQaff hQ
 
 /-- Let `f : X ⟶ Y` be a morphism of algebraic spaces and `G` an `𝒪_Y`-module which is finite
@@ -359,105 +359,105 @@ locally free of rank `k` on the open complement of a closed subspace `Z ⊆ Y`. 
 diagrams with target over the complement are cofinal over the basic open of a Fitting generator
 (the hypothesis `hcd`), the sections of `f^*G` over an affine chart on which the `k`-th Fitting
 ideal is generated by `g` become finite locally free of rank `k` after inverting `g`. -/
-theorem isChartwiseFreeAwayFromPrincipalFitting_of_hasComplementChartDiagrams
-    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (Z : ClosedSubspaces B S hS Y.obj)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (k : ℕ)
-    (hdiag : IsCartesianOnAffineChartDiagrams B S hS f G)
-    (hGfin : ∀ W : SmallEtale B S hS Y.obj, IsAffine (chartScheme W) →
-      Module.Finite (chartRing B S hS Y.obj Y.property W) (G.val.obj (op W)))
-    (hpbcart : IsCartesianOnAffineCharts ((modulePullback B S hS f).obj G))
-    (hcd : HasComplementChartDiagrams B S hS f Z G k)
-    (h : RingedSite.IsFiniteLocallyFreeOfRank
-      (smallEtaleRingedSite B S hS (openComplementSpace B S hS Y Z).obj
-        (openComplementSpace B S hS Y Z).property)
-      ((modulePullback B S hS (openComplementHom B S hS Y Z)).obj G) k) :
-    IsChartwiseFreeAwayFromPrincipalFitting B S hS ((modulePullback B S hS f).obj G) k := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isChartwiseFreeAwayFromPrincipalFitting_of_hasComplementChartDiagrams
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS Y.obj)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (k : ℕ)
+    (hdiag : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineChartDiagrams B S hS f G)
+    (hGfin : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme W) →
+      Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property W) (G.val.obj (op W)))
+    (hpbcart : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G))
+    (hcd : Stacks.AlgebraicGeometry.Space.HasComplementChartDiagrams B S hS f Z G k)
+    (h : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS Y Z).obj
+        (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS Y Z).property)
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.openComplementHom B S hS Y Z)).obj G) k) :
+    Stacks.AlgebraicGeometry.Space.IsChartwiseFreeAwayFromPrincipalFitting B S hS ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G) k := by
   classical
   intro V hVaff hfin g hfit
   have := hfin
-  let _ : Algebra (chartRing B S hS X.obj X.property V)
-      (chartRing B S hS X.obj X.property
-        (openChart B S hS X.obj V ((chartScheme V).basicOpen g))) :=
-    chartAlgebra (hF := X.property)
-      (openChartInclusion B S hS X.obj V ((chartScheme V).basicOpen g))
-  have hloc : IsLocalization.Away g (chartRing B S hS X.obj X.property
-      (openChart B S hS X.obj V ((chartScheme V).basicOpen g))) :=
-    isLocalization_away_chartRing_openChart_basicOpen B S hS X.property V hVaff g
+  let _ : Algebra (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property
+        (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g))) :=
+    Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := X.property)
+      (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g))
+  have hloc : IsLocalization.Away g (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property
+      (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g))) :=
+    Stacks.AlgebraicGeometry.Space.isLocalization_away_chartRing_openChart_basicOpen B S hS X.property V hVaff g
   have hcov := hcd V hVaff hfin g hfit
-    (fun W ↦ IsAffine (chartScheme W) ∧
-      Module.IsFiniteLocallyFreeOfRank (chartRing B S hS Y.obj Y.property W)
+    (fun W ↦ IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme W) ∧
+      Stacks.Module.IsFiniteLocallyFreeOfRank (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property W)
         (G.val.obj (op W)) k)
     (fun _ hW ↦ hW.1)
-    (freeRankPresieve_complementChart_mem_topology B S hS Y Z G k h)
+    (Stacks.AlgebraicGeometry.Space.freeRankPresieve_complementChart_mem_topology B S hS Y Z G k h)
   have hkill : ∀ n : ℕ, k = n + 1 →
-      ∀ x ∈ @fittingIdealOnChart B S hS X.obj X.property
-        ((modulePullback B S hS f).obj G) n V hfin,
-        chartRestrict (hF := X.property)
-          (openChartInclusion B S hS X.obj V ((chartScheme V).basicOpen g)) x = 0 := by
+      ∀ x ∈ @Stacks.AlgebraicGeometry.Space.fittingIdealOnChart B S hS X.obj X.property
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G) n V hfin,
+        Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property)
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g)) x = 0 := by
     intro n hn x hx
-    refine eq_zero_of_chartRestrict_eq_zero B S hS X _ _ hcov fun W m hm ↦ ?_
+    refine Stacks.AlgebraicGeometry.Space.eq_zero_of_chartRestrict_eq_zero B S hS X _ _ hcov fun W m hm ↦ ?_
     obtain ⟨U, t, ff, ⟨d, hdU, hdUaff, hdVaff, -, hV₀free⟩, hfacm⟩ := hm
     subst hdU
-    have hGfinV : Module.Finite (chartRing B S hS Y.obj Y.property d.V) (G.val.obj (op d.V)) :=
+    have hGfinV : Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (G.val.obj (op d.V)) :=
       hGfin d.V hdVaff
     have e := (hdiag d hdUaff hdVaff).some
-    have hPfinU := module_finite_sections_modulePullback (f := f) (G := G) (d := d) e
-    have hbotV : @fittingIdealOnChart B S hS Y.obj Y.property G n d.V hGfinV = ⊥ := by
-      obtain ⟨hlow, -⟩ := ((finiteLocallyFreeOfRank_fittingIdeal_tfae
-        (R := chartRing B S hS Y.obj Y.property d.V) (M := G.val.obj (op d.V)) k).out 1
+    have hPfinU := Stacks.AlgebraicGeometry.Space.module_finite_sections_modulePullback (f := f) (G := G) (d := d) e
+    have hbotV : @Stacks.AlgebraicGeometry.Space.fittingIdealOnChart B S hS Y.obj Y.property G n d.V hGfinV = ⊥ := by
+      obtain ⟨hlow, -⟩ := ((Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae
+        (R := Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (M := G.val.obj (op d.V)) k).out 1
             2).mp hV₀free
       rwa [hn, show (((n + 1 : ℕ) : ℤ) - 1) = (n : ℤ) by omega] at hlow
-    have hbotU : @fittingIdealOnChart B S hS X.obj X.property
-        ((modulePullback B S hS f).obj G) n d.U hPfinU = ⊥ := by
-      rw [fittingIdealOnChart_modulePullback n e, hbotV, Ideal.map_bot]
-    have hmem : chartRestrict (hF := X.property)
-        (ff ≫ openChartInclusion B S hS X.obj V ((chartScheme V).basicOpen g)) x ∈
-        @fittingIdealOnChart B S hS X.obj X.property
-          ((modulePullback B S hS f).obj G) n d.U hPfinU :=
-      fittingIdealOnChart_map_le_of_surjective_chartBaseChange
-        ((modulePullback B S hS f).obj G) n _
+    have hbotU : @Stacks.AlgebraicGeometry.Space.fittingIdealOnChart B S hS X.obj X.property
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G) n d.U hPfinU = ⊥ := by
+      rw [Stacks.AlgebraicGeometry.Space.fittingIdealOnChart_modulePullback n e, hbotV, Ideal.map_bot]
+    have hmem : Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property)
+        (ff ≫ Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g)) x ∈
+        @Stacks.AlgebraicGeometry.Space.fittingIdealOnChart B S hS X.obj X.property
+          ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G) n d.U hPfinU :=
+      Stacks.AlgebraicGeometry.Space.fittingIdealOnChart_map_le_of_surjective_chartBaseChange
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G) n _
         (hpbcart V d.U hVaff hdUaff _).2 (Ideal.mem_map_of_mem _ hx)
     rw [hbotU] at hmem
-    have hm' : m ≫ openChartInclusion B S hS X.obj V ((chartScheme V).basicOpen g) =
-        t ≫ (ff ≫ openChartInclusion B S hS X.obj V ((chartScheme V).basicOpen g)) := by
+    have hm' : m ≫ Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g) =
+        t ≫ (ff ≫ Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g)) := by
       rw [← hfacm, Category.assoc]
-    calc chartRestrict (hF := X.property) m (chartRestrict (hF := X.property)
-            (openChartInclusion B S hS X.obj V ((chartScheme V).basicOpen g)) x)
-        = chartRestrict (hF := X.property)
-            (m ≫ openChartInclusion B S hS X.obj V ((chartScheme V).basicOpen g)) x := by
-          rw [chartRestrict_comp]; rfl
-      _ = chartRestrict (hF := X.property) t (chartRestrict (hF := X.property)
-            (ff ≫ openChartInclusion B S hS X.obj V ((chartScheme V).basicOpen g)) x) := by
-          rw [hm', chartRestrict_comp]; rfl
-      _ = 0 := (congrArg (chartRestrict (hF := X.property) t)
+    calc Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) m (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property)
+            (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g)) x)
+        = Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property)
+            (m ≫ Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g)) x := by
+          rw [Stacks.AlgebraicGeometry.Space.chartRestrict_comp]; rfl
+      _ = Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) t (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property)
+            (ff ≫ Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g)) x) := by
+          rw [hm', Stacks.AlgebraicGeometry.Space.chartRestrict_comp]; rfl
+      _ = 0 := (congrArg (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := X.property) t)
           (Ideal.mem_bot.mp hmem)).trans (map_zero _)
-  apply ((finiteLocallyFreeOfRank_fittingIdeal_tfae (R := Localization.Away g)
+  apply ((Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae (R := Localization.Away g)
     (M := LocalizedModule.Away g
-      (((modulePullback B S hS f).obj G).val.obj (op V))) k).out 2 1).mp
-  have hbase := (_root_.fittingIdeal_basic_properties.{u, u, u, u}
-    (R := chartRing B S hS X.obj X.property V)
-    (M := ((modulePullback B S hS f).obj G).val.obj (op V))).2.2.1
+      (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G).val.obj (op V))) k).out 2 1).mp
+  have hbase := (Stacks.fittingIdeal_basic_properties.{u, u, u, u}
+    (R := Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+    (M := ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G).val.obj (op V))).2.2.1
     (Localization.Away g)
-  have hfit' : _root_.fittingIdeal (R := chartRing B S hS X.obj X.property V)
-      (M := ((modulePullback B S hS f).obj G).val.obj (op V)) (k : ℤ) = Ideal.span {g} := hfit
+  have hfit' : Stacks.fittingIdeal (R := Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+      (M := ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G).val.obj (op V)) (k : ℤ) = Ideal.span {g} := hfit
   refine ⟨?_, ?_⟩
   · cases k with
-    | zero => simp [_root_.fittingIdeal]
+    | zero => simp [Stacks.fittingIdeal]
     | succ n =>
       rw [show (((n + 1 : ℕ) : ℤ) - 1) = (n : ℤ) by omega,
-        _root_.fittingIdeal_eq_of_linearEquiv
+        Stacks.fittingIdeal_eq_of_linearEquiv
           (LocalizedModule.equivTensorProduct (Submonoid.powers g)
-            (((modulePullback B S hS f).obj G).val.obj (op V))) n, hbase n]
+            (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G).val.obj (op V))) n, hbase n]
       refine (Ideal.map_eq_bot_iff_le_ker _).mpr fun x hx ↦ ?_
       obtain ⟨s, hsx⟩ := (IsLocalization.map_eq_zero_iff (Submonoid.powers g)
-        (chartRing B S hS X.obj X.property
-          (openChart B S hS X.obj V ((chartScheme V).basicOpen g))) x).mp
+        (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property
+          (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).basicOpen g))) x).mp
         (hkill n rfl x hx)
       exact (IsLocalization.map_eq_zero_iff (Submonoid.powers g)
         (Localization.Away g) x).mpr ⟨s, hsx⟩
-  · rw [_root_.fittingIdeal_eq_of_linearEquiv
+  · rw [Stacks.fittingIdeal_eq_of_linearEquiv
         (LocalizedModule.equivTensorProduct (Submonoid.powers g)
-          (((modulePullback B S hS f).obj G).val.obj (op V))) k, hbase k, hfit',
+          (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G).val.obj (op V))) k, hbase k, hfit',
       Ideal.map_span]
     simpa using Ideal.span_singleton_eq_top.mpr
       (IsLocalization.Away.algebraMap_isUnit (S := Localization.Away g) g)
@@ -470,32 +470,32 @@ that the projection onto the cokernel of `K ⟶ M` is surjective on sections ove
 through every point of every chart some affine chart carries a nonzerodivisor `g` generating the
 `k`-th Fitting ideal of the sections of `M`, with the sections of `K` the `g`-power torsion.  Then
 the cokernel of `K ⟶ M` is finite locally free of rank `k`. -/
-theorem isFiniteLocallyFreeOfRank_cokernel_of_pointwise_principal_fitting
-    (X : AlgebraicSpaces B S hS) (M : Modules.{u, u} B S hS X.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_cokernel_of_pointwise_principal_fitting
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
         X.property) (K : M.Submodule) (k : ℕ)
-    (hMcart : IsCartesianOnAffineCharts M)
-    (hKcart : IsCartesianOnAffineCharts K.toSheafOfModules)
-    (hcoker : HasAffineChartCokernelSurjectivity B S hS K)
-    (hfree : IsChartwiseFreeAwayFromPrincipalFitting B S hS M k)
-    (hpt : ∀ (W : SmallEtale B S hS X.obj) (z : chartScheme W),
-      ∃ (V : SmallEtale B S hS X.obj) (m : V ⟶ W) (g : chartRing B S hS X.obj X.property V)
-        (hfin : Module.Finite (chartRing B S hS X.obj X.property V) (M.val.obj (op V))),
-        IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) ∧
-        g ∈ nonZeroDivisors (chartRing B S hS X.obj X.property V) ∧
-        @fittingIdealOnChart B S hS X.obj X.property M k V hfin = Ideal.span {g} ∧
+    (hMcart : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts M)
+    (hKcart : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts K.toSheafOfModules)
+    (hcoker : Stacks.AlgebraicGeometry.Space.HasAffineChartCokernelSurjectivity B S hS K)
+    (hfree : Stacks.AlgebraicGeometry.Space.IsChartwiseFreeAwayFromPrincipalFitting B S hS M k)
+    (hpt : ∀ (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (z : Stacks.AlgebraicGeometry.Space.chartScheme W),
+      ∃ (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (m : V ⟶ W) (g : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
+        (hfin : Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V) (M.val.obj (op V))),
+        IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) ∧
+        g ∈ nonZeroDivisors (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V) ∧
+        @Stacks.AlgebraicGeometry.Space.fittingIdealOnChart B S hS X.obj X.property M k V hfin = Ideal.span {g} ∧
         (∀ s : M.val.obj (op V), s ∈ K.toSubmodule.obj (op V) ↔
           s ∈ Ideal.primaryComponent (M.val.obj (op V)) (Ideal.span {g})) ∧
-        ∃ z' : chartScheme V, (BigFppfOver.toScheme B S hS).map
-          ((SmallEtale.toOver B S hS X.obj).map m) z' = z) :
-    RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property)
+        ∃ z' : Stacks.AlgebraicGeometry.Space.chartScheme V, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+          ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map m) z' = z) :
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property)
       (cokernel K.ι) k := by
-  have hcart : IsCartesianOnAffineCharts (cokernel K.ι) :=
-    isCartesianOnAffineCharts_cokernel K.ι (cokernel.π K.ι) hcoker
-      (fun V _ ↦ exact_app_cokernel_π B S hS K V) hKcart hMcart
-  refine isFiniteLocallyFreeOfRank_of_freeRankPresieve B S hS X.obj X.property (cokernel
+  have hcart : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (cokernel K.ι) :=
+    Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_cokernel K.ι (cokernel.π K.ι) hcoker
+      (fun V _ ↦ Stacks.AlgebraicGeometry.Space.exact_app_cokernel_π B S hS K V) hKcart hMcart
+  refine Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_of_freeRankPresieve B S hS X.obj X.property (cokernel
       K.ι) hcart k
     fun W ↦ ?_
-  refine smallEtale_sieve_of_pointwise_covering B S hS X.obj W _ fun z ↦ ?_
+  refine Stacks.AlgebraicGeometry.Space.smallEtale_sieve_of_pointwise_covering B S hS X.obj W _ fun z ↦ ?_
   obtain ⟨V, m, g, hfin, hVaff, hreg, hfit, hK, z', hz'⟩ := hpt W z
   refine ⟨V, m, ⟨V, 𝟙 _, m, ⟨hVaff, ?_⟩, Category.id_comp m⟩, z', hz'⟩
   have := hfin
@@ -504,13 +504,13 @@ theorem isFiniteLocallyFreeOfRank_cokernel_of_pointwise_principal_fitting
     fun s ↦ ⟨by rintro ⟨t, rfl⟩; exact t.property, fun hs ↦ ⟨⟨s, hs⟩, rfl⟩⟩
   have hker : LinearMap.ker ((cokernel.π K.ι).val.app (op V)).hom =
       Ideal.primaryComponent (M.val.obj (op V)) (Ideal.span {g}) :=
-    Submodule.ext fun s ↦ ((exact_app_cokernel_π B S hS K V s).trans (hrangeK s)).trans (hK s)
-  have hQ : Module.IsFiniteLocallyFreeOfRank (chartRing B S hS X.obj X.property V)
+    Submodule.ext fun s ↦ ((Stacks.AlgebraicGeometry.Space.exact_app_cokernel_π B S hS K V s).trans (hrangeK s)).trans (hK s)
+  have hQ : Stacks.Module.IsFiniteLocallyFreeOfRank (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property V)
       (M.val.obj (op V) ⧸
         Ideal.primaryComponent (M.val.obj (op V)) (Ideal.span {g})) k :=
-    Module.isFiniteLocallyFreeOfRank_quotient_primaryComponent k g hreg hfit
+    Stacks.Module.isFiniteLocallyFreeOfRank_quotient_primaryComponent k g hreg hfit
       (hfree V hVaff hfin g hfit)
-  exact Module.isFiniteLocallyFreeOfRank_of_linearEquiv
+  exact Stacks.Module.isFiniteLocallyFreeOfRank_of_linearEquiv
     ((Submodule.quotEquivOfEq _ _ hker.symm).trans
       (LinearMap.quotKerEquivOfSurjective ((cokernel.π K.ι).val.app (op V)).hom
         (hcoker V hVaff))) k hQ
@@ -519,141 +519,141 @@ theorem isFiniteLocallyFreeOfRank_cokernel_of_pointwise_principal_fitting
 
 section Stacks0D0Q
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
 /-- Let `F` be a finite type quasi-coherent module on an algebraic space `Bsp`, let `Z ⊆ Bsp` be
 the closed subspace cut out by the `k`-th Fitting ideal sheaf of `F`, let `b : Bsp' ⟶ Bsp` be the
 blowup of `Bsp` in `Z`, and assume that `F` is locally free of rank `k` on the open complement
 `Bsp ∖ Z`.  Then the strict transform of `F` is locally free of rank `k`. -/
 @[stacks 0D0Q]
-theorem isFiniteLocallyFreeOfRank_strictTransformSheaf
-    {Bsp Bsp' : AlgebraicSpaces B S hS} (F : Modules.{u, u} B S hS Bsp.obj Bsp.property) (k : ℕ)
-    (Z : ClosedSubspaces B S hS Bsp.obj)
-    (hZ : definingIdealSheaf B S hS Bsp Z = fittingIdeal B S hS Bsp.obj Bsp.property F k)
-    {b : Bsp' ⟶ Bsp} (hb : IsBlowupAlong B S hS Z b) (hFqc : F.IsQuasicoherentOnSite)
-    (hFfin : ∀ W : SmallEtale B S hS Bsp.obj,
-      IsAffine ((SmallEtale.toOver B S hS Bsp.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
-        Module.Finite (chartRing B S hS Bsp.obj Bsp.property W) (F.val.obj (op W)))
-    (h : RingedSite.IsFiniteLocallyFreeOfRank
-      (smallEtaleRingedSite B S hS (openComplementSpace B S hS Bsp Z).obj
-        (openComplementSpace B S hS Bsp Z).property)
-      ((modulePullback B S hS (openComplementHom B S hS Bsp Z)).obj F) k) :
-    RingedSite.IsFiniteLocallyFreeOfRank
-      (smallEtaleRingedSite B S hS (strictTransformPullback B S hS (𝟙 Bsp) b).obj
-        (strictTransformPullback B S hS (𝟙 Bsp) b).property)
-      (strictTransformSheaf B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val F) k := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_strictTransformSheaf
+    {Bsp Bsp' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Bsp.obj Bsp.property) (k : ℕ)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS Bsp.obj)
+    (hZ : Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS Bsp Z = Stacks.AlgebraicGeometry.Space.fittingIdeal B S hS Bsp.obj Bsp.property F k)
+    {b : Bsp' ⟶ Bsp} (hb : Stacks.AlgebraicGeometry.Space.IsBlowupAlong B S hS Z b) (hFqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (hFfin : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Bsp.obj,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Bsp.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W) →
+        Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS Bsp.obj Bsp.property W) (F.val.obj (op W)))
+    (h : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS Bsp Z).obj
+        (Stacks.AlgebraicGeometry.Space.openComplementSpace B S hS Bsp Z).property)
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.openComplementHom B S hS Bsp Z)).obj F) k) :
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).obj
+        (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property)
+      (Stacks.AlgebraicGeometry.Space.strictTransformSheaf B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val F) k := by
   classical
-  have hdiag : IsCartesianOnAffineChartDiagrams B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b) F :=
-    isCartesianOnAffineChartDiagrams_of_isQuasicoherentOnSite B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b) F hFqc
-  have hpb : ((modulePullback B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F).IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b) F hFqc
-  have hMcart : IsCartesianOnAffineCharts ((modulePullback B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F) :=
-    isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS
-      (strictTransformPullback B S hS (𝟙 Bsp) b).obj
-      (strictTransformPullback B S hS (𝟙 Bsp) b).property _ hpb
-  have hcd : HasComplementChartDiagrams B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b) Z F k :=
-    hasComplementChartDiagrams_of_eq B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b) Z F k
-      (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Bsp.obj Bsp.property F hFqc)
+  have hdiag : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineChartDiagrams B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) F :=
+    Stacks.AlgebraicGeometry.Space.isCartesianOnAffineChartDiagrams_of_isQuasicoherentOnSite B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) F hFqc
+  have hpb : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F)) :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) F hFqc
+  have hMcart : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F) :=
+    Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).obj
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property _ hpb
+  have hcd : Stacks.AlgebraicGeometry.Space.HasComplementChartDiagrams B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) Z F k :=
+    Stacks.AlgebraicGeometry.Space.hasComplementChartDiagrams_of_eq B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) Z F k
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Bsp.obj Bsp.property F hFqc)
       hFfin hdiag hMcart hZ
-  have hcl : IsClosedSubspace B S hS
-      (exceptionalPreimage B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val) :=
-    exceptionalPreimage_isClosedSubspace B S hS (𝟙 Bsp) b
-      (preimageClosedSubspace b Z).val (preimageClosedSubspace b Z).property
+  have hcl : Stacks.AlgebraicGeometry.Space.IsClosedSubspace B S hS
+      (Stacks.AlgebraicGeometry.Space.exceptionalPreimage B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val) :=
+    Stacks.AlgebraicGeometry.Space.exceptionalPreimage_isClosedSubspace B S hS (𝟙 Bsp) b
+      (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).property
   have hTclosed : IsClosed
-      (exceptionalPreimageSet B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val) :=
-    isClosed_range_pointsMap_of_isClosedImmersion B S hS
-      (strictTransformPullback B S hS (𝟙 Bsp) b).property _ hcl.2
-  have hOopen := isOpenSubspace_openComplement B S hS
-    (strictTransformPullback B S hS (𝟙 Bsp) b).property
-    (exceptionalPreimage B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val) hcl
-  have hOqc : IsQuasiCompact B S hS (openComplement B S hS
-      (exceptionalPreimage B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val)).ι :=
-    isQuasiCompact_of_isAffineHom' B S hS _ hOopen.1
-      (strictTransformPullback B S hS (𝟙 Bsp) b).property
-      (isAffineHom_ι_openComplement_of_isEffectiveCartierDivisor B S hS
-        (strictTransformPullback B S hS (𝟙 Bsp) b)
-        ⟨exceptionalPreimage B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val, hcl⟩
-        (isEffectiveCartierDivisor_exceptionalPreimage_id hb))
-  have hKcart : IsCartesianOnAffineCharts
-      (supportedSectionsSubmodule B S hS (strictTransformPullback B S hS (𝟙 Bsp) b).obj
-        (strictTransformPullback B S hS (𝟙 Bsp) b).property
-        (exceptionalPreimageSet B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val)
-        ((modulePullback B S hS
-          (strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F)).toSheafOfModules :=
-    (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS
-      (strictTransformPullback B S hS (𝟙 Bsp) b).obj
-      (strictTransformPullback B S hS (𝟙 Bsp) b).property _).mp
-      (isQuasicoherentOnSite_supportedSectionsSubmodule B S hS
-        (strictTransformPullback B S hS (𝟙 Bsp) b).property _ hpb hTclosed hOopen
-        (range_pointsMap_ι_openComplement B S hS _) hOqc)
-  have hcoker : HasAffineChartCokernelSurjectivity B S hS
-      (supportedSectionsSubmodule B S hS (strictTransformPullback B S hS (𝟙 Bsp) b).obj
-        (strictTransformPullback B S hS (𝟙 Bsp) b).property
-        (exceptionalPreimageSet B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val)
-        ((modulePullback B S hS
-          (strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F)) :=
-    fun V hV ↦ surjective_val_app_cokernel_π_of_h03DW
-      (supportedSectionsSubmodule B S hS (strictTransformPullback B S hS (𝟙 Bsp) b).obj
-        (strictTransformPullback B S hS (𝟙 Bsp) b).property
-        (exceptionalPreimageSet B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val)
-        ((modulePullback B S hS
-          (strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F)).ι
+      (Stacks.AlgebraicGeometry.Space.exceptionalPreimageSet B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val) :=
+    Stacks.AlgebraicGeometry.Space.isClosed_range_pointsMap_of_isClosedImmersion B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property _ hcl.2
+  have hOopen := Stacks.AlgebraicGeometry.Space.isOpenSubspace_openComplement B S hS
+    (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property
+    (Stacks.AlgebraicGeometry.Space.exceptionalPreimage B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val) hcl
+  have hOqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS (Stacks.AlgebraicGeometry.Space.openComplement B S hS
+      (Stacks.AlgebraicGeometry.Space.exceptionalPreimage B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val)).ι :=
+    Stacks.AlgebraicGeometry.Space.isQuasiCompact_of_isAffineHom' B S hS _ hOopen.1
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property
+      (Stacks.AlgebraicGeometry.Space.isAffineHom_ι_openComplement_of_isEffectiveCartierDivisor B S hS
+        (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b)
+        ⟨Stacks.AlgebraicGeometry.Space.exceptionalPreimage B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val, hcl⟩
+        (Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_exceptionalPreimage_id hb))
+  have hKcart : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts
+      (Stacks.AlgebraicGeometry.Space.supportedSectionsSubmodule B S hS (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).obj
+        (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property
+        (Stacks.AlgebraicGeometry.Space.exceptionalPreimageSet B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS
+          (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F)).toSheafOfModules :=
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).obj
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property _).mp
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_supportedSectionsSubmodule B S hS
+        (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property _ hpb hTclosed hOopen
+        (Stacks.AlgebraicGeometry.Space.range_pointsMap_ι_openComplement B S hS _) hOqc)
+  have hcoker : Stacks.AlgebraicGeometry.Space.HasAffineChartCokernelSurjectivity B S hS
+      (Stacks.AlgebraicGeometry.Space.supportedSectionsSubmodule B S hS (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).obj
+        (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property
+        (Stacks.AlgebraicGeometry.Space.exceptionalPreimageSet B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS
+          (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F)) :=
+    fun V hV ↦ Stacks.AlgebraicGeometry.Space.surjective_val_app_cokernel_π_of_h03DW
+      (Stacks.AlgebraicGeometry.Space.supportedSectionsSubmodule B S hS (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).obj
+        (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property
+        (Stacks.AlgebraicGeometry.Space.exceptionalPreimageSet B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS
+          (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F)).ι
       (fun {_P _Q} q hq hk Y hY ↦
-        surjective_val_app_of_epi_of_kernel_isCartesian_unconditional B S hS
-          (strictTransformPullback B S hS (𝟙 Bsp) b) q hq hk Y hY)
+        Stacks.AlgebraicGeometry.Space.surjective_val_app_of_epi_of_kernel_isCartesian_unconditional B S hS
+          (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b) q hq hk Y hY)
       hKcart hMcart V hV
-  have hcomm : (strictTransformPullbackToBlowUp B S hS (𝟙 Bsp) b).hom ≫ b.hom =
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b).hom := by
-    have h1 : strictTransformPullbackToBlowUp B S hS (𝟙 Bsp) b ≫ b =
-        strictTransformPullbackToSource B S hS (𝟙 Bsp) b := by
-      rw [← (AlgebraicSpaces.isPullback_fiberProduct B S hS (𝟙 Bsp) b).w, Category.comp_id]
+  have hcomm : (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToBlowUp B S hS (𝟙 Bsp) b).hom ≫ b.hom =
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b).hom := by
+    have h1 : Stacks.AlgebraicGeometry.Space.strictTransformPullbackToBlowUp B S hS (𝟙 Bsp) b ≫ b =
+        Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b := by
+      rw [← (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B S hS (𝟙 Bsp) b).w, Category.comp_id]
     exact congrArg
-      (fun φ : strictTransformPullback B S hS (𝟙 Bsp) b ⟶ Bsp ↦ φ.hom) h1
-  have hDZ : (⟨exceptionalPreimage B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val,
-        exceptionalPreimage_isClosedSubspace B S hS (𝟙 Bsp) b
-          (preimageClosedSubspace b Z).val (preimageClosedSubspace b Z).property⟩ :
-        ClosedSubspaces B S hS (strictTransformPullback B S hS (𝟙 Bsp) b).obj) =
-      preimageClosedSubspace (strictTransformPullbackToSource B S hS (𝟙 Bsp) b) Z :=
+      (fun φ : Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b ⟶ Bsp ↦ φ.hom) h1
+  have hDZ : (⟨Stacks.AlgebraicGeometry.Space.exceptionalPreimage B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val,
+        Stacks.AlgebraicGeometry.Space.exceptionalPreimage_isClosedSubspace B S hS (𝟙 Bsp) b
+          (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).property⟩ :
+        Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).obj) =
+      Stacks.AlgebraicGeometry.Space.preimageClosedSubspace (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) Z :=
     Subtype.ext ((Subfunctor.preimage_comp Z.val
-      (strictTransformPullbackToBlowUp B S hS (𝟙 Bsp) b).hom b.hom).symm.trans
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToBlowUp B S hS (𝟙 Bsp) b).hom b.hom).symm.trans
       (congrArg (fun φ ↦ Z.val.preimage φ) hcomm))
-  refine isFiniteLocallyFreeOfRank_cokernel_of_pointwise_principal_fitting B S hS
-    (strictTransformPullback B S hS (𝟙 Bsp) b)
-    ((modulePullback B S hS (strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F)
-    (supportedSectionsSubmodule B S hS (strictTransformPullback B S hS (𝟙 Bsp) b).obj
-      (strictTransformPullback B S hS (𝟙 Bsp) b).property
-      (exceptionalPreimageSet B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val)
-      ((modulePullback B S hS
-        (strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F))
+  refine Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_cokernel_of_pointwise_principal_fitting B S hS
+    (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b)
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F)
+    (Stacks.AlgebraicGeometry.Space.supportedSectionsSubmodule B S hS (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).obj
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b).property
+      (Stacks.AlgebraicGeometry.Space.exceptionalPreimageSet B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val)
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS
+        (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b)).obj F))
     k hMcart hKcart hcoker
-    (isChartwiseFreeAwayFromPrincipalFitting_of_hasComplementChartDiagrams B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b) Z F k hdiag hFfin hMcart hcd h)
+    (Stacks.AlgebraicGeometry.Space.isChartwiseFreeAwayFromPrincipalFitting_of_hasComplementChartDiagrams B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) Z F k hdiag hFfin hMcart hcd h)
     fun W z ↦ ?_
   obtain ⟨d, m, g, hUaff, hVaff, hreg, hgen, z₂, hz₂⟩ :=
-    exists_chartDiagram_isRegular_span_definingIdealAt B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b) _
-      (hasEffectiveCartierEtalePullbacks_exceptionalPreimage_id hb) W z
+    Stacks.AlgebraicGeometry.Space.exists_chartDiagram_isRegular_span_definingIdealAt B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) _
+      (Stacks.AlgebraicGeometry.Space.hasEffectiveCartierEtalePullbacks_exceptionalPreimage_id hb) W z
   have := hFfin d.V hVaff
-  have hfinU := module_finite_sections_modulePullback
-    (f := strictTransformPullbackToSource B S hS (𝟙 Bsp) b) (G := F) (d := d)
+  have hfinU := Stacks.AlgebraicGeometry.Space.module_finite_sections_modulePullback
+    (f := Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) (G := F) (d := d)
     (hdiag d hUaff hVaff).some
   refine ⟨d.U, m, g, hfinU, hUaff, hreg.mem_nonZeroDivisors, ?_, ?_, z₂, hz₂⟩
-  · refine Eq.trans (fittingIdealOnChart_modulePullback_eq_definingIdealAt B S hS
-      (strictTransformPullbackToSource B S hS (𝟙 Bsp) b) F hFqc hFfin hdiag k Z hZ d
+  · refine Eq.trans (Stacks.AlgebraicGeometry.Space.fittingIdealOnChart_modulePullback_eq_definingIdealAt B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullbackToSource B S hS (𝟙 Bsp) b) F hFqc hFfin hdiag k Z hZ d
       hUaff hVaff) ?_
     rwa [← hDZ]
-  · exact fun s ↦ mem_supportedSectionsSubmodule_iff_mem_primaryComponent B S hS
-      (strictTransformPullback B S hS (𝟙 Bsp) b)
-      ⟨exceptionalPreimage B S hS (𝟙 Bsp) b (preimageClosedSubspace b Z).val,
-        exceptionalPreimage_isClosedSubspace B S hS (𝟙 Bsp) b
-          (preimageClosedSubspace b Z).val (preimageClosedSubspace b Z).property⟩
+  · exact fun s ↦ Stacks.AlgebraicGeometry.Space.mem_supportedSectionsSubmodule_iff_mem_primaryComponent B S hS
+      (Stacks.AlgebraicGeometry.Space.strictTransformPullback B S hS (𝟙 Bsp) b)
+      ⟨Stacks.AlgebraicGeometry.Space.exceptionalPreimage B S hS (𝟙 Bsp) b (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val,
+        Stacks.AlgebraicGeometry.Space.exceptionalPreimage_isClosedSubspace B S hS (𝟙 Bsp) b
+          (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).val (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace b Z).property⟩
       _ hpb d.U hUaff g hgen s
 
 end Stacks0D0Q

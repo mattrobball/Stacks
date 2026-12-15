@@ -7,7 +7,8 @@ import StacksCore.GroupTheory.Index
 
 @[expose] public section
 
-open Subgroup
+namespace Stacks
+open _root_.Subgroup
 
 /-- For `g : G` and `m n : ℕ`, the element `g ^ gcd m n` lies in `⟨g ^ n⟩` iff `g ^ m` does. -/
 theorem pow_gcd_mem_zpowers_pow_iff {G : Type*} [Group G] (g : G) (m n : ℕ) :
@@ -39,6 +40,7 @@ theorem pow_mem_zpowers_pow_iff_of_dvd {G : Type*} [Group G] {g : G}
     Nat.gcd_eq_left hn, eq_comm, Nat.gcd_eq_right_iff_dvd]
 
 namespace IsCyclic
+open scoped _root_.IsCyclic
 
 /-- If `gen` generates `G`, its image in `G ⧸ S` has order `S.index`. -/
 private theorem orderOf_mk_eq_index {G : Type*} [Group G] [IsCyclic G] {gen : G}
@@ -56,7 +58,7 @@ theorem index_zpowers_pow {G : Type*} [Group G] [IsCyclic G]
     (zpowers (gen ^ n)).index = n := by
   obtain rfl | hn0 := n.eq_zero_or_pos
   · rw [pow_zero, zpowers_one_eq_bot, index_bot, ← zero_dvd_iff]
-    exact hn.trans <| orderOf_dvd_natCard _
+    exact hn.trans <| _root_.orderOf_dvd_natCard _
   rw [← orderOf_mk_eq_index hgen]
   refine (orderOf_eq_iff hn0).mpr ⟨?_, ?_⟩
   · simp [← QuotientGroup.mk_pow]
@@ -82,7 +84,7 @@ theorem subgroup_eq_zpowers_index {G : Type*} [Group G] [IsCyclic G]
   have hsi : S.index ∣ orderOf gen := by
     simpa [orderOf_eq_card_of_forall_mem_zpowers hgen] using S.index_dvd_card
   have : (zpowers (gen ^ S.index)).FiniteIndex := ⟨by rwa [index_zpowers_pow hgen hsi]⟩
-  refine eq_of_le_of_index_le (zpowers_le_of_mem ?_) ?_
+  refine Stacks.Subgroup.eq_of_le_of_index_le (zpowers_le_of_mem ?_) ?_
   · rw [← QuotientGroup.eq_one_iff, QuotientGroup.mk_pow]
     exact pow_card_eq_one'
   · rw [index_zpowers_pow hgen hsi]
@@ -121,3 +123,4 @@ theorem card_dvd_iff_le {G : Type*} [Group G] [Finite G] [IsCyclic G] (S₁ S₂
     mul_dvd_mul_iff_left Nat.card_pos.ne']
 
 end IsCyclic
+end Stacks

@@ -82,21 +82,21 @@ local domain, so `Stacks.NormalDepth.two_le_depth_of_isIntegrallyClosed` applies
 
 This is the depth hypothesis of the direct-image coherence step
 `Stacks.LocalCohomology.isCoherent_pushforward_restrict_of_two_le_depth_of_notMem`. -/
-theorem two_le_depth_stalk_of_two_le_ringKrullDim {X : Scheme.{u}} [IsLocallyNoetherian X]
-    [IsNormal X] (x : X)
+theorem _root_.Stacks.AlgebraicGeometry.two_le_depth_stalk_of_two_le_ringKrullDim {X : Scheme.{u}} [IsLocallyNoetherian X]
+    [Stacks.AlgebraicGeometry.IsNormal X] (x : X)
     (hdim : (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x)) :
-    (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
+    (2 : ℕ∞) ≤ Stacks.Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) :=
-  have : IsIntegrallyClosed (X.presheaf.stalk x) := IsNormal.stalk_normal x
+  have : IsIntegrallyClosed (X.presheaf.stalk x) := Stacks.AlgebraicGeometry.IsNormal.stalk_normal x
   Stacks.NormalDepth.two_le_depth_of_isIntegrallyClosed _ hdim
 
 /-- The same bound with the dimension hypothesis read on the space: the codimension of a point,
 `Order.coheight`, is the Krull dimension of its local ring by [Stacks, Tag 02IZ]. -/
-theorem two_le_depth_stalk_of_two_le_coheight {X : Scheme.{u}} [IsLocallyNoetherian X]
-    [IsNormal X] (x : X) (hx : (2 : ℕ∞) ≤ coheight x) :
-    (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
+theorem _root_.Stacks.AlgebraicGeometry.two_le_depth_stalk_of_two_le_coheight {X : Scheme.{u}} [IsLocallyNoetherian X]
+    [Stacks.AlgebraicGeometry.IsNormal X] (x : X) (hx : (2 : ℕ∞) ≤ coheight x) :
+    (2 : ℕ∞) ≤ Stacks.Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) :=
-  two_le_depth_stalk_of_two_le_ringKrullDim x
+  Stacks.AlgebraicGeometry.two_le_depth_stalk_of_two_le_ringKrullDim x
     (by
       rw [ringKrullDim_stalk_eq_coheight]
       exact (WithBot.coe_le_coe.mpr hx : ((2 : ℕ∞) : WithBot ℕ∞) ≤ (coheight x : WithBot ℕ∞)))

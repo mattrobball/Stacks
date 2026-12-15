@@ -48,9 +48,10 @@ which is what the ideal of minors of the differentials of a finite free model su
 * [Stacks Project, Tag 054C](https://stacks.math.columbia.edu/tag/054C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open scoped Set.Notation
 
@@ -59,6 +60,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.DerivedFibreBetti
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The affine case -/
 
@@ -70,9 +72,9 @@ The function is `StacksDraft.Perfect.fibreBetti` of a pseudo-coherent object of 
 `PrimeSpectrum R` by `StacksDraft.Perfect.isConstructible_fibreBetti_preimage`; the points of
 `Spec R` are the primes of `R` and the two topologies agree. -/
 public theorem isConstructible_derivedFiberBetti_spec_preimage (R : CommRingCat.{u})
-    (E : DerivedCategory (Spec R).Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace) E) (i : ℤ) (n : ℕ) :
-    IsConstructible (derivedFiberBetti (Spec R) E hE i ⁻¹' {n}) := by
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace) E) (i : ℤ) (n : ℕ) :
+    IsConstructible (derivedFiberBetti (AlgebraicGeometry.Spec R) E hE i ⁻¹' {n}) := by
   obtain ⟨M, hM, hbetti⟩ := exists_isPseudoCoherent_derivedFiberBetti_eq R E hE
   rw [hbetti i]
   exact StacksDraft.Perfect.isConstructible_fibreBetti_preimage.{u} M hM i n
@@ -101,19 +103,19 @@ minors of a matrix is the unit ideal exactly when r is at most its rank \
 (StacksDraft.MinorRank.minorIdeal_eq_top_iff_le_rank), so the locus where the rank at p is at \
 least r is the complement of the zero locus of a finitely generated ideal and hence \
 retrocompact, which is what semi-continuity does not give"]
-public theorem isLocallyConstructible_derivedFiberBetti_preimage (X : Scheme.{u})
+public theorem isLocallyConstructible_derivedFiberBetti_preimage (X : AlgebraicGeometry.Scheme.{u})
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (i : ℤ) (n : ℕ) :
     IsLocallyConstructible (derivedFiberBetti X E hE i ⁻¹' {n}) := by
   refine (isLocallyConstructible_iff_forall_affineOpens _).2 fun U => ?_
   -- `Spec Γ(X, U)` is homeomorphic to the subspace `U` of `X`
-  have hoi : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
-  let e : ↥(Spec Γ(X, U.val)) ≃ₜ ↥((U.val : Set X)) :=
-    (Scheme.Hom.isOpenEmbedding (f := U.property.fromSpec)).isEmbedding.toHomeomorph.trans
+  have hoi : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  let e : ↥(AlgebraicGeometry.Spec Γ(X, U.val)) ≃ₜ ↥((U.val : Set X)) :=
+    (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (f := U.property.fromSpec)).isEmbedding.toHomeomorph.trans
       (Homeomorph.setCongr U.property.range_fromSpec)
-  refine (e.isConstructible_preimage_iff _).1 ?_
+  refine ((Homeomorph.isConstructible_preimage_iff e _)).1 ?_
   have hpre : e ⁻¹' ((U.val : Set X) ↓∩ (derivedFiberBetti X E hE i ⁻¹' {n})) =
-      derivedFiberBetti (Spec Γ(X, U.val))
+      derivedFiberBetti (AlgebraicGeometry.Spec Γ(X, U.val))
         ((derivedPullback U.property.fromSpec.toLRSHom.toShHom).obj E)
         (isPseudoCoherent_derivedPullback U.property.fromSpec E hE) i ⁻¹' {n} := by
     rw [derivedFiberBetti_derivedPullback U.property.fromSpec E hE i]
@@ -124,3 +126,4 @@ public theorem isLocallyConstructible_derivedFiberBetti_preimage (X : Scheme.{u}
 end AlgebraicGeometry.DerivedFibreBetti
 
 end
+end Stacks

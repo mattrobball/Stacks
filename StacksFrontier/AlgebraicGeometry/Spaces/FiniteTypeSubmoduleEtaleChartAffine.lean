@@ -37,18 +37,20 @@ affineness enters only through the affine case of the section form of Stacks 082
 * [Stacks Project, Tag 0853](https://stacks.math.columbia.edu/tag/0853)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A finite type quasi-coherent submodule over a quasi-compact étale chart of an affine
 algebraic space is dominated by one on the space.**  For `ℱ` a quasi-coherent module on an
@@ -63,19 +65,19 @@ over affine charts of `V`, so each lies in a finite type quasi-coherent submodul
 of those contains them all, hence contains `𝒢` after restriction. -/
 theorem exists_isFiniteType_le_etaleSubmoduleRestrict_of_isAffineSpace
     {V : AlgebraicSpaces B S hS} (hVa : IsAffineSpace B S hS V.obj)
-    {F : Modules.{u, u} B S hS V.obj V.property} (hF : F.IsQuasicoherentOnSite)
+    {F : Modules.{u, u} B S hS V.obj V.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     {Y : AlgebraicSpaces B S hS} (g : Y ⟶ V) (hg : IsEtale B S hS g.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (G : ((etaleModulePullback.{u, u} B S hS g hg).obj F).Submodule)
     (hG : G.toSheafOfModules.IsFiniteType) :
     ∃ K : F.Submodule,
-      (K.toSheafOfModules.IsQuasicoherentOnSite ∧ K.toSheafOfModules.IsFiniteType) ∧
+      ((SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧ K.toSheafOfModules.IsFiniteType) ∧
         G ≤ etaleSubmoduleRestrict B S hS g hg K := by
   classical
   obtain ⟨ι, hι, T, s, hTaff, -, hgen⟩ :=
     exists_finite_affine_sections_of_isFiniteType B S hS hYqc G hG
   have := hι
-  have haff : ∀ i, IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have haff : ∀ i, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj
       ((smallEtalePostcomp B S hS g hg).obj (T i))) := hTaff
   choose K hK hmem using fun i =>
     exists_submodule_isFiniteType_mem_of_isAffineSpace B S hS V.property hVa F hF
@@ -88,3 +90,4 @@ theorem exists_isFiniteType_le_etaleSubmoduleRestrict_of_isAffineSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

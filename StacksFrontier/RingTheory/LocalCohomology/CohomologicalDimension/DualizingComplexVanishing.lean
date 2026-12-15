@@ -236,7 +236,7 @@ private theorem subsingleton_homology_of_isNormalizedDualizingComplex_of_lt
   let S := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)
   have hsupport : Module.supportDim A A = (d : WithBot ℕ∞) := by
     rw [Module.supportDim_self_eq_ringKrullDim, hd]
-  have hExt : Subsingleton (DerivedCategory.Ext S K i) := by
+  have hExt : Subsingleton (CategoryTheory.DerivedCategory.Ext S K i) := by
     refine not_nontrivial_iff_subsingleton.mp fun hnt ↦ ?_
     have := (Dualizing.ext_degree_mem_Icc_of_nontrivial K hK d hsupport i hnt).1
     omega

@@ -50,6 +50,7 @@ The underlying statement is about an arbitrary localization: morphisms of `C` in
 * [Stacks Project, Tag 0FT5](https://stacks.math.columbia.edu/tag/0FT5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Localization.Construction
@@ -57,6 +58,7 @@ open CategoryTheory CategoryTheory.Localization.Construction
 /-! ### Morphisms into a local object of a localized category -/
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 universe v u
 
@@ -141,6 +143,7 @@ end CategoryTheory.MorphismProperty
 /-! ### Morphisms in the derived category of a sheaf of differential graded algebras -/
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 universe t a m v u
 
@@ -174,7 +177,7 @@ noncomputable def derivedHomEquivHomotopyHom {M N I : DifferentialGradedModule.{
         (toDerivedCategory.{t, a, m} A).obj ((HomotopyCategory.quotient A).obj N)) ≃
       ((HomotopyCategory.quotient A).obj M ⟶ (HomotopyCategory.quotient A).obj I) :=
   ((Iso.refl _).homCongr (toDerivedCategoryIso b hb)).trans
-    (MorphismProperty.localizationHomEquiv hI ((HomotopyCategory.quotient A).obj M)).symm
+    (CategoryTheory.MorphismProperty.localizationHomEquiv hI ((HomotopyCategory.quotient A).obj M)).symm
 
 /-- The inverse of `derivedHomEquivHomotopyHom` sends a homotopy class `f : M ⟶ I` to its image in
 `D(A, d)` composed with the inverse of the given quasi-isomorphism. -/
@@ -194,7 +197,7 @@ theorem isIso_quotient_map_of_quasiIso_of_isLocal
     (hI' : (quasiIsomorphisms.{t, a, m} A).isLocal ((HomotopyCategory.quotient A).obj I'))
     {w : I ⟶ I'} (hw : QuasiIso w.toHomologicalComplex) :
     IsIso ((HomotopyCategory.quotient A).map w) :=
-  MorphismProperty.isIso_of_isLocal hI hI' ((quasiIsomorphisms_quotient_map_iff w).2 hw)
+  CategoryTheory.MorphismProperty.isIso_of_isLocal hI hI' ((quasiIsomorphisms_quotient_map_iff w).2 hw)
 
 /-- Every functor out of `K(Mod(A, d))` sends a quasi-isomorphism between two right differential
 graded modules which are local for the quasi-isomorphisms to an isomorphism. -/
@@ -210,3 +213,4 @@ theorem isIso_map_quotient_map_of_quasiIso_of_isLocal {D : Type*} [Category D]
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

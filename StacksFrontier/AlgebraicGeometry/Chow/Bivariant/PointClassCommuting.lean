@@ -215,8 +215,8 @@ theorem bivariantCommute_of_isBivariantProperPushforward
       pullback.fst (h ≫ f₁) t ≫ (h ≫ f₁) := by
     rw [← Category.assoc, bivariantPushforwardBaseChange_fst, Category.assoc]
   obtain ⟨z, hz_fst, hz_snd⟩ :
-      ∃ z : pullback f₂ (pullback.fst (h ≫ f₁) t ≫ (h ≫ f₁)) ⟶
-          pullback f₂ (pullback.fst f₁ t ≫ f₁),
+      ∃ z : Limits.pullback f₂ (pullback.fst (h ≫ f₁) t ≫ (h ≫ f₁)) ⟶
+          Limits.pullback f₂ (pullback.fst f₁ t ≫ f₁),
         z ≫ pullback.fst f₂ (pullback.fst f₁ t ≫ f₁) =
             pullback.fst f₂ (pullback.fst (h ≫ f₁) t ≫ (h ≫ f₁)) ∧
           z ≫ pullback.snd f₂ (pullback.fst f₁ t ≫ f₁) =
@@ -320,8 +320,8 @@ variable {C : ChowSituation.{u}} {X Z W T : Scheme.{u}} (sX : X ⟶ C.S) (sZ : Z
 
 /-- The canonical isomorphism `W ×_S T ≅ (W ×_S Z) ×_Z T`. -/
 def pointClassBaseChangeIso :
-    pullback (g ≫ sX) (t ≫ sZ) ≅
-      pullback (bivariantPushforwardBaseChange g sX sZ ≫ pullback.snd sX sZ) t :=
+    Limits.pullback (g ≫ sX) (t ≫ sZ) ≅
+      Limits.pullback (bivariantPushforwardBaseChange g sX sZ ≫ pullback.snd sX sZ) t :=
   (pullbackLeftPullbackSndIso (g ≫ sX) sZ t).symm.trans
     (pullback.congrHom (bivariantPushforwardBaseChange_snd g sX sZ).symm (rfl : t = t))
 
@@ -646,7 +646,7 @@ the library quantifies rather than parameterizes. -/
 form of Stacks 0FA2, for the base being the spectrum of a field; hfund, hEPK and hgen are the \
 prerequisites of Stacks 0FBW, hS1 is Stacks 02S1, hpp is Stacks 02S2, hRG is Stacks 02RG, h71 is \
 Stacks 0B71 and hgys is the isomorphism case of Stacks 02TA"]
-theorem bivariantCommute_bivariantToBase [Subsingleton C.S] [IsIntegral C.S]
+theorem bivariantCommute_bivariantToBase [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S]
     (c : bivariantToBase C G sX p)
     (c' : BivariantClass C G (f ≫ sZ) sZ f rfl q)
     (hpp : ProperPushforwardDescends C) (hS1 : FlatPullbackDescends C)
@@ -719,7 +719,7 @@ commuting and the equality of the two composites. -/
 @[stacks 0FBX "the equality of the two composites c ∘ c' = c' ∘ c of the tag, as operations on \
 every test Chow group; the hypotheses are those of \
 Stacks.Chow.bivariantCommute_bivariantToBase"]
-theorem bivariantToBase_commuteCompositeCap_eq [Subsingleton C.S] [IsIntegral C.S]
+theorem bivariantToBase_commuteCompositeCap_eq [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S]
     (c : bivariantToBase C G sX p)
     (c' : BivariantClass C G (f ≫ sZ) sZ f rfl q)
     (hpp : ProperPushforwardDescends C) (hS1 : FlatPullbackDescends C)

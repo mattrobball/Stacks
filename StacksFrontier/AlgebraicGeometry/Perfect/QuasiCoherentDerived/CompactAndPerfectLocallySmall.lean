@@ -61,15 +61,17 @@ is what `CategoryTheory.Pretriangulated.exists_isHomotopyColimit_of_compactlyGen
 * [The Stacks Project, Proposition 13.37.6 (09SR)](https://stacks.math.columbia.edu/tag/09SR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (R : CommRingCat.{u}) [hS : HasDerivedCategory.{w₁} (Spec R).Modules]
+variable (R : CommRingCat.{u}) [hS : HasDerivedCategory.{w₁} (AlgebraicGeometry.Spec R).Modules]
   [HasDerivedCategory.{w₂} (ModuleCat.{u} R)]
 
 /-- Derived sheafification, read as taking values in the quasi-coherent derived category, is
@@ -77,12 +79,12 @@ additive: it is so after the faithful inclusion of the full subcategory, where i
 functor of the exact functor `M ↦ M̃`. -/
 instance derivedTilde_additive : (derivedTilde R).Additive :=
   have _h : (derivedTilde R ⋙ ObjectProperty.ι
-      (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf))).Additive :=
-    inferInstanceAs ((tilde.functor R).mapDerivedCategory).Additive
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf))).Additive :=
+    inferInstanceAs ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory).Additive
   Functor.additive_of_comp_faithful (derivedTilde R)
-    (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)))
+    (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)))
 
 /-- **The affine case of [Stacks, Tag 09M1], at an arbitrary chosen derived category.** Let `R` be
 a ring and let `K` be an object of `D_QCoh(𝒪_{Spec R})`, for any chosen model of `D(R)` and any
@@ -102,23 +104,24 @@ particular at the locally small AlgebraicGeometry.Scheme.Modules.hasDerivedCateg
 companion AlgebraicGeometry.isCompactObject_iff_isPerfect_spec says nothing. The global case is \
 not covered here"]
 theorem isCompactObject_iff_isPerfect_spec_of_model
-    (K : Stacks.Duality.quasiCoherentDerivedCategory (Spec R)) :
-    IsCompactObject.{u} K ↔
-      @Stacks.Cohomology.PerfectComplexes.IsPerfect (Spec R).toRingedSpace hS K.obj := by
+    (K : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.Spec R)) :
+    CategoryTheory.IsCompactObject.{u} K ↔
+      @Stacks.Cohomology.PerfectComplexes.IsPerfect (AlgebraicGeometry.Spec R).toRingedSpace hS K.obj := by
   let M := (derivedTilde R).asEquivalence.inverse.obj K
   have hKe : (derivedTilde R).obj M ≅ K := (derivedTilde R).asEquivalence.counitIso.app K
-  have hKobj : (tilde.functor R).mapDerivedCategory.obj M ≅ K.obj :=
-    (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf))).mapIso hKe
-  exact Iff.trans ⟨isCompactObject_of_iso hKe, isCompactObject_of_iso hKe.symm⟩
-    ((isCompactObject_iff_isCompactObject_obj (derivedTilde R) M).symm.trans
+  have hKobj : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M ≅ K.obj :=
+    (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf))).mapIso hKe
+  exact Iff.trans ⟨CategoryTheory.isCompactObject_of_iso hKe, CategoryTheory.isCompactObject_of_iso hKe.symm⟩
+    ((CategoryTheory.isCompactObject_iff_isCompactObject_obj (derivedTilde R) M).symm.trans
       ((StacksDraft.Perfect.AnyModel.isPerfect_iff_isCompactObject_max.{u, u} M).symm.trans
         ((isPerfect_tilde_iff_of_model M).symm.trans
           ⟨fun h => @Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, w₁}
-              (Spec R).toRingedSpace hS _ _ hKobj h,
+              (AlgebraicGeometry.Spec R).toRingedSpace hS _ _ hKobj h,
             fun h => @Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, w₁}
-              (Spec R).toRingedSpace hS _ _ hKobj.symm h⟩)))
+              (AlgebraicGeometry.Spec R).toRingedSpace hS _ _ hKobj.symm h⟩)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

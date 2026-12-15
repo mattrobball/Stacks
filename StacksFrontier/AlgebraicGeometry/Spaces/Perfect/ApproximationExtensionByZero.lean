@@ -55,6 +55,7 @@ The restricted triple is `(j^{-1}T, E|_V, m)` with `E|_V` the image of `E` under
 * [Stacks Project, Tag 08GU](https://stacks.math.columbia.edu/tag/08GU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -65,13 +66,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -101,8 +103,8 @@ theorem isPerfect_lowerShriek_of_cohomologySupportedOn
     (RingedSite.isPerfect_of_isZero _
       (isZero_edsOpen_and_edsInter_of_cohomologySupportedOn B S hS hsq _
         (cohomologySupportedOn_lowerShriek_of_cohomologySupportedOn B S hS hsq P hPs)).1) ?_
-  exact RingedSite.IsPerfect.of_iso _ hP (asIso ((etaleModuleLowerShriekAdjunction B S hS
-    (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.unit.app P))
+  exact RingedSite.IsPerfect.of_iso _ hP (asIso ((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS
+    (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq))).unit.app P))
 
 /-- **Stacks 08HK.**  Let `(U ⊆ X, j : V ⟶ X)` be an elementary distinguished square of algebraic
 spaces over a scheme `S` and set `T = |X| \ |U|`.  If `E` is a perfect object of `D(𝒪_V)`
@@ -126,12 +128,12 @@ theorem isPerfect_derivedPushforward_of_isPerfect_of_cohomologySupportedOn
       (edsEtalePreimageComplementPoints B S hS hsq) E) :
     (smallEtaleRingedSite B S hS W.obj W.property).IsPerfect (RpushD.obj E) := by
   have h := isIso_supportedShriekToPushforward_of_supported B S hS hsq
-    (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory adjPush E hEs
+    (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq))) adjPush E hEs
   exact RingedSite.IsPerfect.of_iso _ (isPerfect_lowerShriek_of_cohomologySupportedOn B S hS hsq E
     hE hEs) (asIso (supportedShriekToPushforward B S hS hsq
-      (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-        (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory adjPush E
+      (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+        (isEtale_edsEtaleHom B S hS hsq))) adjPush E
       (isIso_unit_derivedShriek_of_cohomologySupportedOn B S hS hsq _ E hEs)))
 
 /-- The truncation `E ⟶ τ_{≥m}E` of an object of a derived category, with its two properties: it
@@ -169,8 +171,8 @@ theorem isIso_homology_counit_of_supportedFrom (E : DerivedCategory
         edsComplementPoints B S hS Uo)
     (i : ℤ) (hi : m ≤ i) :
     IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS W.obj W.property) i).map
-      ((etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-        (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.counit.app E)) := by
+      ((CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+        (isEtale_edsEtaleHom B S hS hsq))).counit.app E)) := by
   let adj := (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
     (isEtale_edsEtaleHom B S hS hsq))
   let sh := etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)
@@ -186,16 +188,16 @@ theorem isIso_homology_counit_of_supportedFrom (E : DerivedCategory
     · have := hπ k hk
       exact fun x hx => hsupp k hk
         ((supportOfSheaf_eq_of_iso B S hS W (asIso ((H k).map π))).ge hx)
-  have hcτ : IsIso (adj.mapDerivedCategory.counit.app τ) :=
-    isIso_counit_derivedRestrict_of_cohomologySupportedOn B S hS hsq adj.mapDerivedCategory τ hτs
+  have hcτ : IsIso ((CategoryTheory.Adjunction.mapDerivedCategory adj).counit.app τ) :=
+    isIso_counit_derivedRestrict_of_cohomologySupportedOn B S hS hsq (CategoryTheory.Adjunction.mapDerivedCategory adj) τ hτs
   have hπi := hπ i hi
   have h1 : IsIso ((DerivedCategory.homologyFunctor _ i).map (r.mapDerivedCategory.map π)) :=
-    (r.isIso_homologyFunctor_map_mapDerivedCategory_map_iff π i).2 inferInstance
+    ((CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff r π i)).2 inferInstance
   have hrπ : IsIso ((H i).map (sh.mapDerivedCategory.map (r.mapDerivedCategory.map π))) :=
-    (sh.isIso_homologyFunctor_map_mapDerivedCategory_map_iff _ i).2 inferInstance
-  have hcomp := congrArg (H i).map (adj.mapDerivedCategory.counit.naturality π)
+    ((CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff sh _ i)).2 inferInstance
+  have hcomp := congrArg (H i).map ((CategoryTheory.Adjunction.mapDerivedCategory adj).counit.naturality π)
   simp only [Functor.comp_map, Functor.id_map, Functor.map_comp] at hcomp
-  have : IsIso ((H i).map (adj.mapDerivedCategory.counit.app E) ≫ (H i).map π) := by
+  have : IsIso ((H i).map ((CategoryTheory.Adjunction.mapDerivedCategory adj).counit.app E) ≫ (H i).map π) := by
     rw [← hcomp]
     infer_instance
   exact IsIso.of_isIso_comp_right _ ((H i).map π)
@@ -241,7 +243,7 @@ theorem approximationHolds_of_approximationHolds_edsEtale
       (Set.preimage_mono hTU)
   let c : sh.mapDerivedCategory.obj ((quasicoherentDerivedEtalePullback B S hS
       (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)).obj E).obj ⟶ E.obj :=
-    adj.mapDerivedCategory.counit.app E.obj
+    (CategoryTheory.Adjunction.mapDerivedCategory adj).counit.app E.obj
   have hcounit : ∀ i : ℤ, m ≤ i →
       IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS W.obj W.property) i).map c) :=
     isIso_homology_counit_of_supportedFrom B S hS hsq E.obj m
@@ -255,13 +257,13 @@ theorem approximationHolds_of_approximationHolds_edsEtale
     have h₁ : IsIso ((DerivedCategory.homologyFunctor
         (Modules.{u, u} B S hS W.obj W.property) i).map
         (sh.mapDerivedCategory.map α)) :=
-      sh.isIso_homologyFunctor_map_mapDerivedCategory_map α i (hαiso i hi)
+      (CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map sh α i (hαiso i hi))
     have h₂ := hcounit i hi.le
     rw [Functor.map_comp]
     infer_instance
   · have h₁ : Epi ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS W.obj W.property) m).map
         (sh.mapDerivedCategory.map α)) :=
-      sh.epi_homologyFunctor_map_mapDerivedCategory_map α m hαepi
+      (CategoryTheory.Functor.epi_homologyFunctor_map_mapDerivedCategory_map sh α m hαepi)
     have h₂ := hcounit m le_rfl
     rw [Functor.map_comp]
     exact epi_comp' h₁ (IsIso.epi_of_iso _)
@@ -271,3 +273,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

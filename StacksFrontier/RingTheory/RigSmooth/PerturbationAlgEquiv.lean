@@ -36,9 +36,10 @@ The precision at which the lifting lemma concludes is immaterial: the final step
 * [Stacks Project, Tag 0GA6](https://stacks.math.columbia.edu/tag/0GA6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.LocalCohomology.UniformityIII
+open _root_.CategoryTheory Stacks.LocalCohomology.UniformityIII
 
 universe u
 
@@ -191,3 +192,4 @@ public theorem exists_algEquiv_of_perturbation {t m : ℕ}
 end Rig.PerturbedPresentation
 
 end
+end Stacks

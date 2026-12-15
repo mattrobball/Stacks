@@ -51,22 +51,24 @@ explicitly. Since it is a proof of a proposition, the group so obtained is the g
 * [Stacks Project, Tag 0F8A](https://stacks.math.columbia.edu/tag/0F8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Perfect.BoundedLocallyFreeComplexes
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] hasDerivedCategoryStandardRingedSiteModules
 
 /-- **A finite locally free module on a locally Noetherian scheme is coherent**, in the sense
 that cuts out the category `Coh(𝒪_X)` whose Grothendieck group is `K'₀(X)`. -/
-theorem isCoherent_of_isFiniteLocallyFree_of_isLocallyNoetherian {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (M : X.Modules)
+theorem isCoherent_of_isFiniteLocallyFree_of_isLocallyNoetherian {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (M : X.Modules)
     (hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
     Stacks.SheafOfModules.coherentModules X.ringCatSheaf M :=
   (Stacks.AlgebraicGeometry.GrothendieckGroupAffine.isCoherent_iff_isCoherent' M).2
@@ -82,25 +84,25 @@ of [Stacks, Tag 0FDI] (`AlgebraicGeometry.exists_addEquiv_K0_coherentKZero_of_is
 applies because a quasi-compact regular scheme is Noetherian.
 
 This is the first sentence of the proof of [Stacks, Tag 0FEY]: `K'₀(X) = K₀(X) = K₀(Vect(X))`. -/
-def regularVectorBundleKZeroAddEquiv (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X) :
+def regularVectorBundleKZeroAddEquiv (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X) :
     VectorBundleKZero X ≃+ CoherentKZero X :=
   haveI := isLocallyNoetherian_of_isRegular hX
-  haveI : IsNoetherian X := ⟨⟩
+  haveI : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   haveI := AlgebraicGeometry.IsRegular.hasResolutionProperty X hX
   (vectorBundleKZeroAddEquiv X).trans
     (exists_addEquiv_K0_coherentKZero_of_isRegular X hX).choose
 
 /-- **The isomorphism `K₀(Vect(X)) ≃+ K'₀(X)` on classes.**  The class of a coherent sheaf which
 is finite locally free goes to its class in `K'₀(X)`. -/
-theorem regularVectorBundleKZeroAddEquiv_classOf (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X)
+theorem regularVectorBundleKZeroAddEquiv_classOf (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X)
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hF : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F.obj) :
     regularVectorBundleKZeroAddEquiv X hX (VectorBundleKZero.classOf X F.obj) =
       @KZero.mk _ _ (coherentModulesAbelian X) F := by
   have := isLocallyNoetherian_of_isRegular hX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have := AlgebraicGeometry.IsRegular.hasResolutionProperty X hX
   change (exists_addEquiv_K0_coherentKZero_of_isRegular X hX).choose
     (vectorBundleKZeroAddEquiv X (VectorBundleKZero.classOf X F.obj)) = _
@@ -109,8 +111,8 @@ theorem regularVectorBundleKZeroAddEquiv_classOf (X : Scheme.{u}) [CompactSpace 
 
 /-- **The isomorphism `K₀(Vect(X)) ≃+ K'₀(X)` on the class of a finite locally free module `ℰ`**:
 the image is the class of `ℰ` as a coherent sheaf. -/
-theorem regularVectorBundleKZeroAddEquiv_classOf' (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X) (E : X.Modules)
+theorem regularVectorBundleKZeroAddEquiv_classOf' (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X) (E : X.Modules)
     (hE : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
     regularVectorBundleKZeroAddEquiv X hX (VectorBundleKZero.classOf X E) =
       @KZero.mk _ _ (coherentModulesAbelian X)
@@ -121,3 +123,4 @@ theorem regularVectorBundleKZeroAddEquiv_classOf' (X : Scheme.{u}) [CompactSpace
 end AlgebraicGeometry
 
 end
+end Stacks

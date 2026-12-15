@@ -88,9 +88,10 @@ proof, so that the statement itself mentions no auxiliary algebra instance.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -330,3 +331,4 @@ theorem isPseudoCoherent_diagonal (R A : Type u) [CommRing R] [CommRing A] [Alge
 end
 
 end Dualizing
+end Stacks

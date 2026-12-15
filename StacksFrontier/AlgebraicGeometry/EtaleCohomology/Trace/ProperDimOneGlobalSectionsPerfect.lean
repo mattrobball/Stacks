@@ -52,13 +52,13 @@ degree two of a torsion sheaf; the Tor criterion
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Abelian HomologicalComplex
-open StacksDraft.Perfect StacksDraft.Perfect.TorTotal
+open _root_.Stacks.StacksDraft.Perfect _root_.Stacks.StacksDraft.Perfect.TorTotal
 
 universe u r
 
@@ -72,7 +72,7 @@ private lemma subsingleton_ext_of_torsionSheafProperty [IsSeparated f] [LocallyO
     [QuasiCompact f] (hdim : topologicalKrullDim Y ≤ 1)
     {F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) r}}
     (hF : Stacks.Torsion.torsionSheafProperty Y.smallEtaleTopology F) (q : ℕ) (hq : 2 < q) :
-    Subsingleton (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y) F q) :=
+    Subsingleton (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y) F q) :=
   ({ k := Ω, X := Y, structureMorphism := f, dimension_le_one := hdim, F := F,
      isTorsion := hF } : Stacks.EtaleCohomology.TorsionSheafSituation.{u, r}
     ).isVanishingAboveDegreeTwo q hq
@@ -87,9 +87,9 @@ include f hdim in
 separated of finite type and of dimension at most one over an algebraically closed field. -/
 lemma subsingleton_ext_sheafForget_of_dimLEOne
     (G : Stacks.EtaleCohomology.EtaleModules.{u, r} Λ Y) (q : ℕ) (hq : 2 < q) :
-    Subsingleton (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
+    Subsingleton (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
       ((Stacks.EtaleResolution.sheafForget Λ Y).obj G) q) := by
-  have h : Subsingleton (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
+  have h : Subsingleton (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
       ((sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r})).obj G)
         q) :=
     subsingleton_ext_of_torsionSheafProperty f hdim (torsionSheafProperty_forget₂ G) q hq
@@ -103,7 +103,7 @@ lemma subsingleton_ext_twistComplex_cycles_of_dimLEOne
     (R : CochainComplex (FiniteFree.{max (u + 1) r} Λ) ℤ)
     (I : CochainComplex (Stacks.EtaleCohomology.EtaleModules.{u, r} Λ Y) ℤ)
     [HasMapBifunctor R I (twist.{u, r} D Y) (ComplexShape.up ℤ)] (n : ℤ) (q : ℕ) (hq : 2 < q) :
-    Subsingleton (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
+    Subsingleton (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
       ((twistComplex D Y R I).cycles n) q) :=
   subsingleton_ext_of_torsionSheafProperty f hdim
     (torsionSheafProperty_twistComplex_cycles D _ R I n) q hq
@@ -186,15 +186,15 @@ variable [IsProper f] (hdim : topologicalKrullDim Y ≤ 1)
 include f hdim in
 /-- **The cohomology of a constructible sheaf of modules on `Y` is finite** (Tag 0A57), for `Y`
 proper and of dimension at most one over an algebraically closed field. -/
-lemma finite_ext_sheafForget_of_dimLEOne (B : BigEtaleSite.{u}) (hY : B.Contains Y)
+lemma finite_ext_sheafForget_of_dimLEOne (B : AlgebraicGeometry.BigEtaleSite.{u}) (hY : B.Contains Y)
     (G : Stacks.EtaleCohomology.EtaleModules.{u, r} Λ Y)
     (hcon : Stacks.EtaleCohomology.IsConstructibleEtaleAbelianSheaf.{u, r} B Y hY
       ((sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) r} Λ)
         AddCommGrpCat.{max (u + 1) r})).obj G))
     (q : ℕ) :
-    Finite (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
+    Finite (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
       ((Stacks.EtaleResolution.sheafForget Λ Y).obj G) q) := by
-  have h : Finite (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
+  have h : Finite (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
       ((sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r})).obj G)
         q) :=
     ({ k := Ω, X := Y, structureMorphism := f, dimension_le_one := hdim,
@@ -211,7 +211,7 @@ include f hdim in
 proper and of dimension at most one over an algebraically closed field, when the stalks of `G`
 are finite projective and its underlying abelian sheaf is constructible. -/
 theorem isPerfect_etaleModuleDerivedGlobalSections_single_of_dimLEOne
-    (B : BigEtaleSite.{u}) (hY : B.Contains Y)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hY : B.Contains Y)
     (G : Stacks.EtaleCohomology.EtaleModules.{u, r} Λ Y)
     (hG : ∀ y : Y,
       Module.Finite Λ (((geometricSitePoint.{u, r} _ y).sheafFiber
@@ -263,7 +263,7 @@ theorem isPerfect_etaleModuleDerivedGlobalSections_single_of_dimLEOne
         have := (hpos n).1
         exact Module.Finite.of_finite
   refine StacksDraft.Perfect.isPerfect_of_iso
-    (Functor.rightDerivedFunctorPlusInjectiveResolutionIso
+    (CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso
       (Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, r} Λ Y) G Ires ≪≫
       DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
         (Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology _
@@ -285,7 +285,7 @@ necessarily commutative, and `K ∈ D⁺(Y_étale, Λ)` lying in `D_ctf(Y_étale
 global sections `RΓ(Y, K)` form a perfect complex of `Λ`-modules. This is the argument of
 [Stacks, Tag 03TV] for an arbitrary such `Y`. -/
 theorem isPerfect_etaleModuleDerivedGlobalSections_of_isCtf_of_dimLEOne
-    (B : BigEtaleSite.{u}) (Y : B.Scheme) (Λ : Type r) [Ring Λ] [Finite Λ]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (Y : B.Scheme) (Λ : Type r) [Ring Λ] [Finite Λ]
     {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (f : Y.obj ⟶ Spec (.of Ω)) [IsProper f]
     (hdim : topologicalKrullDim Y.obj ≤ 1)
     (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ Y.obj))
@@ -299,7 +299,7 @@ theorem isPerfect_etaleModuleDerivedGlobalSections_of_isCtf_of_dimLEOne
       (quasiSeparatedSpace_of_isAffine (Spec (.of Ω))) inferInstance
   obtain ⟨C, a, b, ha, hb, hC, ⟨e⟩⟩ := (isCtf_iff_of_qcqs B Λ _).1 hK
   -- `K` is the class of the bounded complex `C`
-  let eL : DerivedCategory.Plus.Qh.obj (Functor.plusObj C ⟨a, ha⟩) ≅ K :=
+  let eL : DerivedCategory.Plus.Qh.obj (CategoryTheory.Functor.plusObj C ⟨a, ha⟩) ≅ K :=
     DerivedCategory.Plus.ι.preimageIso ((DerivedCategory.quotientCompQhIso _).app C ≪≫ e)
   refine StacksDraft.Perfect.isPerfect_of_iso (DerivedCategory.Plus.ι.mapIso
     ((etaleModuleDerivedGlobalSections.{u, r} Λ Y.obj).mapIso eL.symm)) ?_
@@ -326,7 +326,7 @@ ring, not necessarily commutative, and `K ∈ D_ctf(X_étale, Λ)`. Then the der
 of the restriction of `K` to `X_{k̄}` form a perfect complex of `Λ`-modules. This is
 [Stacks, Tag 03TV] without the hypothesis that `X` is a projective curve. -/
 theorem isPerfect_etaleModuleDerivedGlobalSections_fieldBaseChange_of_isCtf_of_dimLEOne
-    (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ] [Finite Λ] {k : Type u} [Field k]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ] [Finite Λ] {k : Type u} [Field k]
     (gk : X.obj ⟶ Spec (.of k)) [IsProper gk] (hdim : topologicalKrullDim X.obj ≤ 1)
     (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
     (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X.obj))
@@ -334,8 +334,8 @@ theorem isPerfect_etaleModuleDerivedGlobalSections_fieldBaseChange_of_isCtf_of_d
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       ((etaleModuleDerivedGlobalSections.{u, r} Λ
         (Stacks.Frobenius.fieldBaseChange (Over.mk gk) kbar)).obj
-        ((etaleModuleInverseImage.{u, r} Λ
-          (Stacks.Frobenius.fieldBaseChangeProj (Over.mk gk) kbar)).mapDerivedCategoryPlus.obj
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ
+          (Stacks.Frobenius.fieldBaseChangeProj (Over.mk gk) kbar))).obj
             K))) := by
   have hY : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk gk) kbar) :=
     ProjectiveCurveBaseChange.contains_fieldBaseChange gk kbar B X.property inferInstance
@@ -345,9 +345,9 @@ theorem isPerfect_etaleModuleDerivedGlobalSections_fieldBaseChange_of_isCtf_of_d
   have : IsProper (pullback.snd (Over.mk gk).hom (Stacks.Frobenius.specAlgebraMap k kbar)) :=
     inferInstanceAs (IsProper (pullback.snd gk _))
   have hd : topologicalKrullDim Y'.obj ≤ 1 :=
-    (topologicalKrullDim_pullback_spec_algebraMap k kbar gk).trans_le hdim
+    (AlgebraicGeometry.topologicalKrullDim_pullback_spec_algebraMap k kbar gk).trans_le hdim
   let F := etaleModuleInverseImage.{u, r} Λ (Stacks.Frobenius.fieldBaseChangeProj (Over.mk gk) kbar)
-  let eF : F.mapDerivedCategoryPlus ⋙ DerivedCategory.Plus.ι ≅
+  let eF : (CategoryTheory.Functor.mapDerivedCategoryPlus F) ⋙ DerivedCategory.Plus.ι ≅
       DerivedCategory.Plus.ι ⋙ F.mapDerivedCategory :=
     ObjectProperty.liftCompιIso (DerivedCategory.TStructure.t.plus) _ _
   exact isPerfect_etaleModuleDerivedGlobalSections_of_isCtf_of_dimLEOne B Y' Λ

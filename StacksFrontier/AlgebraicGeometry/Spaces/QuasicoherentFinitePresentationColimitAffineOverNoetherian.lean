@@ -25,6 +25,7 @@ finite presentation, over a small filtered index category.
 * [Stacks Project, Tag 07UW](https://stacks.math.columbia.edu/tag/07UW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -34,16 +35,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.CategoryTheory.FilteredColimitCokernelPresentation (IsCompactDiagram
   exists_small_isColimit_cokernel)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 07UW.**  Let `f : X ⟶ Y` be an affine morphism of algebraic spaces over a scheme `S`
 with `Y` Noetherian.  Then every quasi-coherent `𝒪_X`-module is a filtered colimit of
@@ -51,7 +53,7 @@ with `Y` Noetherian.  Then every quasi-coherent `𝒪_X`-module is a filtered co
 theorem exists_isColimit_isFinitePresentation_of_isAffineHom
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (hY : IsNoetherian B S hS hZ Y.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (K : Type u) (inst : SmallCategory K),
       let _ := inst
       ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS X.obj X.property)
@@ -67,7 +69,7 @@ theorem exists_isColimit_isFinitePresentation_of_isAffineHom
   obtain ⟨I, instI, hfilI, H, cH, e, hHfp, ⟨hcolH⟩, hepie, hqcH⟩ :=
     exists_epi_isColimit_isFinitePresentation_of_isAffineHom B S hS hZ hNoeth hpush hpull hepi
       f hf hY F hF
-  have hkerqc : (kernel e).IsQuasicoherentOnSite :=
+  have hkerqc : (SheafOfModules.IsQuasicoherentOnSite (kernel e)) :=
     isQuasicoherentOnSite_kernel_of_isCartesian B S hS X.obj X.property e
       (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X.obj X.property)
   obtain ⟨J, instJ, hfilJ, G, cG, e', hGfp, ⟨hcolG⟩, hepie', -⟩ :=
@@ -104,3 +106,4 @@ theorem exists_isColimit_isFinitePresentation_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

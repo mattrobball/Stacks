@@ -39,6 +39,7 @@ graded modules, and the resulting additive forgetful functor
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v w w'
@@ -134,3 +135,4 @@ end DifferentialGradedModule
 add_to_stacks 09JI "differential graded modules" DifferentialGradedModule
 add_to_stacks 09JI "homomorphisms" DifferentialGradedModule.Hom
 add_to_stacks 09JI "the category" DifferentialGradedModule.instCategory
+end Stacks

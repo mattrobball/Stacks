@@ -50,7 +50,9 @@ element of `A`.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 open scoped NNReal
 
@@ -667,3 +669,4 @@ public theorem exists_mem_maximalIdeal_radical_span_eq_of_isIntegral
     exact pow_ne_zero (n * k) (hxn q) he.symm
 
 end IsLocalRing
+end Stacks

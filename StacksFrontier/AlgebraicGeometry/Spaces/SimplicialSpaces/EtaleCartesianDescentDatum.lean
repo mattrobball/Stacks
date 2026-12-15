@@ -28,15 +28,17 @@ fppf covering, through the local lifts of edges and triangles of the hypercoveri
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Pseudofunctor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Pseudofunctor
 open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 open scoped Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleComponent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-! ### The degeneracy `U_0 → U_1` -/
@@ -72,7 +74,7 @@ section Rigidity
 
 variable (hyp : IsFppfHypercovering A) (hdesc : EffectiveFppfDescent B S hS)
   (G : Sheaf (situation A).totalTopology (Type (u + 1)))
-  (hG : SimplicialSiteSituation.IsCartesianSheaf (situation A) G)
+  (hG : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) G)
 
 /-- The comparison isomorphism pulled back along a triangle whose edge `d₀` is degenerate is
 the identity, up to the equality of the two vertices of that edge. -/
@@ -246,7 +248,7 @@ section Descend
 
 variable (hyp : IsFppfHypercovering A) (hdesc : EffectiveFppfDescent B S hS)
   (G : Sheaf (situation A).totalTopology (Type (u + 1)))
-  (hG : SimplicialSiteSituation.IsCartesianSheaf (situation A) G)
+  (hG : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) G)
 
 /-- The comparison isomorphism, transported to a morphism between the inverse images along the
 edge morphism of the two inverse images of `G_0` to `U_0 ×_X U_0`. -/
@@ -384,7 +386,7 @@ theorem descendedComparison_cocycle (x₁ x₂ x₃ : (descentPullback₃ A).pul
     x₁ x₃ w₁₃ (by rw [hz₀, Category.assoc, e₁₁]) (by rw [hz₂, Category.assoc, e₁₀])
   apply pullHom_injective (c₄ ≫ c₃ ≫ c₂ ≫ c₁) (σ ≫ A.left.map (vertex₂ 0).op)
     (σ ≫ A.left.map (vertex₂ 2).op) hz₀ hz₂ (fun a b h => hdesc.map_injective hc h)
-  rw [pullHom_comp (gf₂ := σ ≫ A.left.map (vertex₂ 1).op)
+  rw [CategoryTheory.Pseudofunctor.pullHom_comp (gf₂ := σ ≫ A.left.map (vertex₂ 1).op)
       (hgf₂ := hz₁),
     pullHom_pullHom, pullHom_pullHom, pullHom_pullHom,
     pullHom_descendedComparison_of_lift hyp hdesc G hG _ _ hk₂ _ _ _ _
@@ -434,3 +436,4 @@ theorem cartesianDescentDatum_hom_edge :
 end Descend
 
 end AlgebraicGeometry.Space.EtaleComponent
+end Stacks

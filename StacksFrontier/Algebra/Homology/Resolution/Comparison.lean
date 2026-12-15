@@ -87,11 +87,12 @@ by multiplication by an odd integer in both degrees, so there is more than one l
   with the Lemmas 00LQ, 00LR and 00LS it uses.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory HomologicalComplex
+open _root_.CategoryTheory HomologicalComplex
 
 section Homotopy
 
@@ -162,6 +163,7 @@ private lemma isIso_homologyMap_mapOp_of_comp_π_eq {X Y : C} (P : ProjectiveRes
 end Projective
 
 namespace CategoryTheory.ObjectProperty.LeftResolution
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- A resolution of an `R`-module by free modules (Stacks 00LQ), read as a projective resolution:
 a free module is projective. -/
@@ -177,6 +179,7 @@ private def toProjectiveResolutionOfFree {R : Type u} [Ring R] {M : ModuleCat.{v
 end CategoryTheory.ObjectProperty.LeftResolution
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Stacks 00LT.** Let `R` be a ring, let `M₁`, `M₂`, `N` be `R`-modules, let `F` be a free
 resolution of `M₁`, let `G` be a free resolution of `M₂`, let `φ : M₁ → M₂` be a module map and
@@ -191,8 +194,8 @@ the two cohomology groups interchanged, since `Hom_R(-, N)` is contravariant; se
 docstring."]
 public theorem homologyMap_linearYoneda_eq_and_isIso_and_eq_id {R : Type u} [CommRing R]
     {M₁ M₂ : ModuleCat.{v} R} (N : ModuleCat.{v} R)
-    (F : ObjectProperty.LeftResolution (fun P : ModuleCat.{v} R => Module.Free R P) M₁)
-    (G : ObjectProperty.LeftResolution (fun P : ModuleCat.{v} R => Module.Free R P) M₂)
+    (F : CategoryTheory.ObjectProperty.LeftResolution (fun P : ModuleCat.{v} R => Module.Free R P) M₁)
+    (G : CategoryTheory.ObjectProperty.LeftResolution (fun P : ModuleCat.{v} R => Module.Free R P) M₂)
     (φ : M₁ ⟶ M₂) (α : F.complex ⟶ G.complex)
     (hα : α ≫ G.π = F.π ≫ (ChainComplex.single₀ (ModuleCat.{v} R)).map φ) (i : ℕ) :
     (∀ β : F.complex ⟶ G.complex,
@@ -463,3 +466,4 @@ theorem lift_unique_up_to_homotopy {M N : Type*} [AddCommGroup M] [Module R M]
   exact ⟨h, hh0.symm, fun i => sub_eq_iff_eq_add.mp (nextSpec i (seq i)).symm⟩
 
 end
+end Stacks

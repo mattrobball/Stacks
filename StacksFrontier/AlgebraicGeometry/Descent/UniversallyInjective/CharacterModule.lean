@@ -52,6 +52,7 @@ expressed against the maps induced by `h ⊗ 1`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u v
@@ -150,3 +151,4 @@ theorem exists_functorialCharacterModuleSplitting
     | add y y' hy hy' => rw [map_add, map_add, hy, hy']
 
 end Functorial
+end Stacks

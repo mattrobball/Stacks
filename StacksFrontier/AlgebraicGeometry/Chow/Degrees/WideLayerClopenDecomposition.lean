@@ -111,7 +111,7 @@ theorem cycle_eq_sum_properPushforward_opensRestrict (C : ChowSituation.{u}) (sV
 
 /-- A quasi-compact scheme locally of finite type over the base is Noetherian. -/
 private theorem isNoetherian_of_locallyOfFiniteType (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] [CompactSpace X] : IsNoetherian X :=
+    [LocallyOfFiniteType f] [CompactSpace X] : AlgebraicGeometry.IsNoetherian X :=
   { __ := LocallyOfFiniteType.isLocallyNoetherian f }
 
 /-- The class in the wide dimension layer of a cycle on a quasi-compact scheme vanishes as soon as
@@ -164,7 +164,7 @@ class of a `k`-cycle with coefficients the principal divisor `div(g)` vanishes. 
 theorem cycleDimensionLayerWideHom_eq_zero_of_isRationallyEquivalentToZero (C : ChowSituation.{u})
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [CompactSpace X] (k : ℤ)
     (hint : ∀ (Y : Scheme.{u}) (q : Y ⟶ C.S) [LocallyOfFiniteType q] [CompactSpace Y]
-      [IsIntegral Y] [IsLocallyNoetherian Y],
+      [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y],
       schemeDeltaDimension C q = ((k + 1 : ℤ) : EInt) → ∀ (g : (rationalFunctions Y)ˣ)
         (b : CycleGroup C q k),
         b.val = principalCycle Y
@@ -174,15 +174,15 @@ theorem cycleDimensionLayerWideHom_eq_zero_of_isRationallyEquivalentToZero (C : 
     cycleDimensionLayerWideHom C sX k α = 0 := by
   obtain ⟨J, W, hW, hDim, hLocal, g, hg⟩ := hα
   have := isNoetherian_of_locallyOfFiniteType C sX
-  have hfin : IsFinite (Sigma.desc fun j ↦ (W j).subschemeι) :=
-    isFinite_sigmaDesc_of_locallyFinite _
+  have hfin : IsFinite (Limits.Sigma.desc fun j ↦ (W j).subschemeι) :=
+    AlgebraicGeometry.isFinite_sigmaDesc_of_locallyFinite _
       (by simpa only [Scheme.IdealSheafData.range_subschemeι] using hLocal)
   have he : ∀ j, (Sigma.ι (fun j ↦ (W j).subscheme) j).isoOpensRange.hom ≫
       (Sigma.ι (fun j ↦ (W j).subscheme) j).opensRange.ι ≫
-        (Sigma.desc fun j ↦ (W j).subschemeι) = (W j).subschemeι := fun j ↦ by
+        (Limits.Sigma.desc fun j ↦ (W j).subschemeι) = (W j).subschemeι := fun j ↦ by
     rw [← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι, Sigma.ι_comp_desc]
   obtain ⟨c, hc, hres⟩ := exists_properPushforward_eq_of_isClopenDecomposition C sX
-    (Sigma.desc fun j ↦ (W j).subschemeι) k
+    (Limits.Sigma.desc fun j ↦ (W j).subschemeι) k
     (isClopenDecomposition_opensRange_sigmaι fun j ↦ (W j).subscheme)
     (fun j ↦ (W j).subschemeι)
     (fun j ↦ (Sigma.ι (fun j ↦ (W j).subscheme) j).isoOpensRange.hom) he
@@ -191,9 +191,9 @@ theorem cycleDimensionLayerWideHom_eq_zero_of_isRationallyEquivalentToZero (C : 
       rw [hg x]
       exact finsum_congr fun j ↦ by
         rw [← properPushforward_subschemePrincipalDivisorCycle C sX k (W j) (hW j) (hDim j) (g j)]
-  have := QuasiCompact.compactSpace_of_compactSpace (Sigma.desc fun j ↦ (W j).subschemeι)
+  have := QuasiCompact.compactSpace_of_compactSpace (Limits.Sigma.desc fun j ↦ (W j).subschemeι)
   refine cycleDimensionLayerWideHom_eq_zero_of_properPushforwardHom_eq C _ sX
-    (Sigma.desc fun j ↦ (W j).subschemeι) rfl k hc ?_
+    (Limits.Sigma.desc fun j ↦ (W j).subschemeι) rfl k hc ?_
   refine cycleDimensionLayerWideHom_eq_zero_of_isClopenDecomposition_of_properPushforward C _ k
     (isClopenDecomposition_opensRange_sigmaι fun j ↦ (W j).subscheme)
     (fun j ↦ (Sigma.ι (fun j ↦ (W j).subscheme) j).isoOpensRange.hom)
@@ -210,7 +210,7 @@ rationally equivalent to zero. -/
 theorem cycleDimensionLayerWideHom_eq_zero_of_mem_rationalEquivalences (C : ChowSituation.{u})
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [CompactSpace X] (k : ℤ)
     (hint : ∀ (Y : Scheme.{u}) (q : Y ⟶ C.S) [LocallyOfFiniteType q] [CompactSpace Y]
-      [IsIntegral Y] [IsLocallyNoetherian Y],
+      [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y],
       schemeDeltaDimension C q = ((k + 1 : ℤ) : EInt) → ∀ (g : (rationalFunctions Y)ˣ)
         (b : CycleGroup C q k),
         b.val = principalCycle Y

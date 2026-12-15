@@ -91,14 +91,16 @@ derived complete along `I`" is still not available, and no part of Tag 0BLX is r
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open scoped IsMulCommutative
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -153,7 +155,7 @@ variable (X : RingedSite.{u, u, u}) (A : Type u) [CommRing A]
 /-- **`RΓ(𝒞, -)` preserves countable products**, by [Stacks, Tag 08U1]: `Mod(𝒪)` is Grothendieck
 abelian, countable products of `A`-modules are exact, and `Γ(𝒞, -)` preserves them. -/
 theorem preservesLimit_derivedGlobalSectionsOverUnbounded
-    (G : Functor (Discrete ℕ)
+    (G : CategoryTheory.Functor (Discrete ℕ)
       (DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))) :
     PreservesLimit G (derivedGlobalSectionsOverUnbounded X A ρ) := by
   have _ :=
@@ -270,7 +272,7 @@ what the passage from it to the hypothesis here would need. -/
 theorem isDerivedComplete_derivedGlobalSectionsOverUnbounded_of_forall (I : Ideal A)
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (hK : ∀ a ∈ I, IsDerivedCompleteAt K (globalSectionScalar X A ρ a)) :
-    _root_.IsDerivedComplete I ((derivedGlobalSectionsOverUnbounded X A ρ).obj K) :=
+    Stacks.IsDerivedComplete I ((derivedGlobalSectionsOverUnbounded X A ρ).obj K) :=
   fun a ha ↦ isDerivedCompleteAt_derivedGlobalSectionsOverUnbounded X A ρ a K (hK a ha)
 
 end Completeness
@@ -278,3 +280,4 @@ end Completeness
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

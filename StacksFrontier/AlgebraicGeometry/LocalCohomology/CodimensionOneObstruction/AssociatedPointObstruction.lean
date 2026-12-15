@@ -117,7 +117,7 @@ theorem not_isCoherent_pushforward_restrict_of_height_quotient_le_one [IsLocally
         (Ideal.Quotient.mk (hV₀.primeIdealOf ⟨x, hxz.mem_open V₀.isOpen hz⟩).asIdeal)).height ≤ 1)
     (hass : Stacks.Divisors.IsAssociatedPoint F x)
     {U : X.Opens} (hxU : x ∈ U) (hzU : z ∉ U) :
-    ¬ ((Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι)).IsCoherent := by
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι))) := by
   intro hcoh
   have hx : x ∈ V₀ := hxz.mem_open V₀.isOpen hz
   let := moduleOfLE F (inf_le_right : U ⊓ V₀ ≤ V₀)
@@ -151,7 +151,7 @@ theorem not_isCoherent_pushforward_restrict_of_isAssociatedPoint [IsLocallyNoeth
     (hI : I = Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)))
     (z' : I.subscheme) (hzU : I.subschemeι z' ∉ U)
     (hdim : ringKrullDim (I.subscheme.presheaf.stalk z') ≤ 1) :
-    ¬ ((Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι)).IsCoherent := by
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι))) := by
   have hsupp : (I.support : Set X) = (Closeds.closure ({x} : Set X) : Set X) := by
     rw [hI]
     exact Scheme.IdealSheafData.coe_support_vanishingIdeal _
@@ -192,7 +192,7 @@ theorem not_isCoherent_pushforward_of_isAssociatedPoint [IsLocallyNoetherian X]
     (hI : I = Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)))
     (z' : I.subscheme) (hzU : I.subschemeι z' ∉ U)
     (hdim : ringKrullDim (I.subscheme.presheaf.stalk z') ≤ 1) :
-    ¬ ((Scheme.Modules.pushforward U.ι).obj 𝓕).IsCoherent := by
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj 𝓕)) := by
   intro hcoh
   have := isQuasicoherent_of_isCoherent ((Scheme.Modules.pushforward U.ι).obj 𝓕)
   let e : ((Scheme.Modules.pushforward U.ι).obj 𝓕).restrict U.ι ≅ 𝓕 :=

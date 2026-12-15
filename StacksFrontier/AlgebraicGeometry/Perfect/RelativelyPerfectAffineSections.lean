@@ -20,27 +20,29 @@ coverings by `X` and `S` themselves.
 * `AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_iff_derivedSections_of_isAffine`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace StacksDraft.TorAmplitude
+open _root_.CategoryTheory _root_.TopologicalSpace StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X] [IsAffine S]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
 
 /-- **Stacks 0DI2 for affine schemes.** For `f : X ⟶ S` a flat morphism of affine schemes locally
 of finite presentation and `E ∈ D_QCoh(𝒪_X)`, `E` is `S`-perfect exactly when `RΓ(X, E)` is
 pseudo-coherent and has finite Tor dimension over `Γ(S, 𝒪_S)`. -/
-theorem isPerfectRelativeTo_iff_derivedSections_of_isAffine [Flat f]
-    [LocallyOfFinitePresentation f] (E : DerivedCategory X.Modules)
+theorem isPerfectRelativeTo_iff_derivedSections_of_isAffine [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) :
-    f.IsPerfectRelativeTo
+    (IsPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) E ↔
+          (RingedSpace.inverseImage S.toRingedSpace f.base)) E) ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedSectionsUnbounded X ⊤).obj E) ∧
         HasFiniteTorDimensionCanonical Γ(S, ⊤)
           ((ModuleCat.restrictScalars f.appTop.hom).mapDerivedCategory.obj
@@ -53,15 +55,16 @@ theorem isPerfectRelativeTo_iff_derivedSections_of_isAffine [Flat f]
   have ht₁ := htor.out 1 2
   have ht₂ := htor.out 1 3
   have happ : f.appLE ⊤ ⊤ le_top = f.appTop := f.appLE_eq_app
-  refine and_congr ⟨fun h => hp₁.1 h ⊤ (isAffineOpen_top X) ⊤ (isAffineOpen_top S) le_top,
-    fun h => hp₂.2 ⟨PUnit, fun _ => ⟨⊤, isAffineOpen_top S⟩, iSup_const,
-      fun _ => ⟨PUnit, fun _ => ⟨⊤, isAffineOpen_top X⟩, iSup_const, fun _ => h⟩⟩⟩ ?_
-  refine ⟨fun h => ?_, fun h => ht₂.2 ⟨PUnit, fun _ => ⟨⊤, isAffineOpen_top S⟩,
-    iSup_const, fun _ => ⟨PUnit, fun _ => ⟨⊤, isAffineOpen_top X⟩, iSup_const,
+  refine and_congr ⟨fun h => hp₁.1 h ⊤ (AlgebraicGeometry.isAffineOpen_top X) ⊤ (AlgebraicGeometry.isAffineOpen_top S) le_top,
+    fun h => hp₂.2 ⟨PUnit, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩, iSup_const,
+      fun _ => ⟨PUnit, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩, iSup_const, fun _ => h⟩⟩⟩ ?_
+  refine ⟨fun h => ?_, fun h => ht₂.2 ⟨PUnit, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩,
+    iSup_const, fun _ => ⟨PUnit, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩, iSup_const,
       fun _ => ⟨le_top, by rwa [happ]⟩⟩⟩⟩
-  have := ht₁.1 h ⊤ (isAffineOpen_top X) ⊤ (isAffineOpen_top S) le_top
+  have := ht₁.1 h ⊤ (AlgebraicGeometry.isAffineOpen_top X) ⊤ (AlgebraicGeometry.isAffineOpen_top S) le_top
   rwa [happ] at this
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

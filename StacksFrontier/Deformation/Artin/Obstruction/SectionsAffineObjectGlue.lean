@@ -67,9 +67,10 @@ that tag. The clauses they serve are the `map_id`, `map_comp` and `map_local` fi
 * [Stacks Project, Tag 07YG](https://stacks.math.columbia.edu/tag/07YG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -79,7 +80,7 @@ namespace Deformation.Artin
 
 section Site
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **The base of the target is the base change of the base of the source.** For a map
 `a → b` of site algebras over `S`, the composite `Spec b → Spec a → S` of the spectrum of the
@@ -95,7 +96,7 @@ theorem SiteAlgebra.Hom.specMap_comp_toScheme {a b : SiteAlgebra B S hS}
   rw [← f.specMap_spec, ← CategoryTheory.Functor.map_comp]
   exact congrArg B.inclusion.map (Over.w f.specMap)
 
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- The ring map of an identity morphism of affine objects is the identity of `CommRingCat`. -/
 theorem AffineObject.Hom.ofHom_ringMap_id (P : AffineObject B S hS p) :
@@ -168,8 +169,8 @@ variable {S W : Scheme.{u}} (q : W ⟶ S)
 
 /-- The equality of fibre products induced by an equality of objects over `S`. -/
 theorem baseChangeObj_congr {T T' : Over S} (e : T = T') :
-    pullback T.hom q = pullback T'.hom q :=
-  congrArg (fun U : Over S => pullback U.hom q) e
+    Limits.pullback T.hom q = Limits.pullback T'.hom q :=
+  congrArg (fun U : Over S => Limits.pullback U.hom q) e
 
 /-- **The base-change immersion is multiplicative**: it is the `left` component of the image of
 a functor. -/
@@ -179,7 +180,7 @@ theorem baseChangeMap_comp' {T T' T'' : Over S} (α : T'' ⟶ T') (β : T' ⟶ T
 
 /-- **The base change of a transport is a transport.** -/
 theorem baseChangeMap_eqToHom {T T' : Over S} (h : T = T')
-    (h' : pullback T.hom q = pullback T'.hom q) :
+    (h' : Limits.pullback T.hom q = Limits.pullback T'.hom q) :
     baseChangeMap q (eqToHom h) = eqToHom h' := by
   subst h
   simp [baseChangeMap]
@@ -236,7 +237,7 @@ through the equality of the two bases. This is the `AffineObject`-level fact tha
 `map_local` of clause (2) of Stacks 07YG rest on for the example of Stacks 07YH. -/
 theorem baseChangeMap_quotHom_id (ψ : A ⟶ A) (hψ : Spec.map ψ = 𝟙 (Spec A)) (t : Spec A ⟶ S)
     (h : quotOver ψ t = Over.mk t)
-    (h' : pullback (quotOver ψ t).hom q = pullback (Over.mk t).hom q) :
+    (h' : Limits.pullback (quotOver ψ t).hom q = Limits.pullback (Over.mk t).hom q) :
     baseChangeMap q (quotHom ψ t) = eqToHom h' := by
   rw [quotHom_eq_eqToHom ψ hψ t h, baseChangeMap_eqToHom q h h']
 
@@ -246,8 +247,8 @@ equality of the two bases. This is the `AffineObject`-level fact that `map_comp`
 Stacks 07YG rests on for the example of Stacks 07YH. -/
 theorem baseChangeMap_quotHom_comp (ψ₁ : A ⟶ A₁) (ψ₂ : A₁ ⟶ A₂) (t : Spec A ⟶ S)
     (h : quotOver (ψ₁ ≫ ψ₂) t = quotOver ψ₂ (Spec.map ψ₁ ≫ t))
-    (h' : pullback (quotOver (ψ₁ ≫ ψ₂) t).hom q =
-      pullback (quotOver ψ₂ (Spec.map ψ₁ ≫ t)).hom q) :
+    (h' : Limits.pullback (quotOver (ψ₁ ≫ ψ₂) t).hom q =
+      Limits.pullback (quotOver ψ₂ (Spec.map ψ₁ ≫ t)).hom q) :
     baseChangeMap q (quotHom (ψ₁ ≫ ψ₂) t) =
       eqToHom h' ≫ baseChangeMap q (quotHom ψ₂ (Spec.map ψ₁ ≫ t)) ≫
         baseChangeMap q (quotHom ψ₁ t) := by
@@ -260,7 +261,7 @@ morphism without rewriting inside a dependent type. -/
 theorem baseChangeMap_quotHom_of_eq_comp (ψ : A ⟶ A₂) (ψ₁ : A ⟶ A₁) (ψ₂ : A₁ ⟶ A₂)
     (hψ : ψ = ψ₁ ≫ ψ₂) (t : Spec A ⟶ S)
     (h : quotOver ψ t = quotOver ψ₂ (Spec.map ψ₁ ≫ t))
-    (h' : pullback (quotOver ψ t).hom q = pullback (quotOver ψ₂ (Spec.map ψ₁ ≫ t)).hom q) :
+    (h' : Limits.pullback (quotOver ψ t).hom q = Limits.pullback (quotOver ψ₂ (Spec.map ψ₁ ≫ t)).hom q) :
     baseChangeMap q (quotHom ψ t) =
       eqToHom h' ≫ baseChangeMap q (quotHom ψ₂ (Spec.map ψ₁ ≫ t)) ≫
         baseChangeMap q (quotHom ψ₁ t) := by
@@ -273,8 +274,8 @@ end Quot
 
 section AffineObjectGlue
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Type v}
-  [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {W : Scheme.{u}} (q : W ⟶ S)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Type v}
+  [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {W : Scheme.{u}} (q : W ⟶ S)
 
 /-- **The base of the target of a morphism of affine objects is the base change of the base of
 its source.** This is `SiteAlgebra.Hom.specMap_comp_toScheme` read in the spelling of the
@@ -287,8 +288,8 @@ theorem quotOver_affineHom_eq {P Q : AffineObject B S hS p} (h : AffineObject.Ho
 identity morphism of an affine object is the identity of `W_A`, read through the equality of the
 two bases. -/
 theorem baseChangeMap_quotHom_affineHom_id (P : AffineObject B S hS p)
-    (h' : pullback (quotOver (CommRingCat.ofHom (AffineObject.Hom.id P).alg.ringMap)
-        P.alg.toScheme).hom q = pullback (Over.mk P.alg.toScheme).hom q) :
+    (h' : Limits.pullback (quotOver (CommRingCat.ofHom (AffineObject.Hom.id P).alg.ringMap)
+        P.alg.toScheme).hom q = Limits.pullback (Over.mk P.alg.toScheme).hom q) :
     baseChangeMap q (quotHom (CommRingCat.ofHom (AffineObject.Hom.id P).alg.ringMap)
       P.alg.toScheme) = eqToHom h' :=
   baseChangeMap_quotHom_id q _ (AffineObject.Hom.specMap_ofHom_ringMap_id P) _
@@ -307,9 +308,9 @@ composite of morphisms of affine objects is the composite of the two base-change
 read through the equality of the two bases. -/
 theorem baseChangeMap_quotHom_affineHom_comp {P Q R : AffineObject B S hS p}
     (h : AffineObject.Hom P Q) (k : AffineObject.Hom Q R)
-    (h' : pullback (quotOver (CommRingCat.ofHom (h.comp k).alg.ringMap)
+    (h' : Limits.pullback (quotOver (CommRingCat.ofHom (h.comp k).alg.ringMap)
           P.alg.toScheme).hom q =
-      pullback (quotOver (CommRingCat.ofHom k.alg.ringMap)
+      Limits.pullback (quotOver (CommRingCat.ofHom k.alg.ringMap)
         (Spec.map (CommRingCat.ofHom h.alg.ringMap) ≫ P.alg.toScheme)).hom q) :
     baseChangeMap q (quotHom (CommRingCat.ofHom (h.comp k).alg.ringMap) P.alg.toScheme) =
       eqToHom h' ≫
@@ -324,3 +325,4 @@ end AffineObjectGlue
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

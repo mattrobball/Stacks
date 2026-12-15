@@ -30,12 +30,14 @@ separatedness, as in the source.
 * [Stacks Project, Tag 047L](https://stacks.math.columbia.edu/tag/047L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open MonoidalCategory MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -43,15 +45,16 @@ universe u
 separated. -/
 @[stacks 047L, sga "3 VIB 1.1" "(2), special case", sga "3 VIB 6.2.4", sga "3 VIII 6.5" "partial"]
 theorem isSeparated_of_groupScheme_over_field {k : Type u} [Field k]
-    (G : Grp (Over (Spec (.of k)))) : G.X.left.IsSeparated := by
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) : G.X.left.IsSeparated := by
   let : GrpObj (Over.mk G.X.hom) :=
     GrpObj.ofIso (show G.X ≅ Over.mk G.X.hom from Over.isoMk (Iso.refl _))
-  let : IsSeparated G.X.hom :=
+  let : AlgebraicGeometry.IsSeparated G.X.hom :=
     (isSeparated_iff_isClosedImmersion_one G.X.hom).2 inferInstance
   exact ⟨by
     simpa using
-      (show IsSeparated (G.X.hom ≫ terminal.from (Spec (.of k))) from inferInstance)⟩
+      (show AlgebraicGeometry.IsSeparated (G.X.hom ≫ terminal.from (AlgebraicGeometry.Spec (.of k))) from inferInstance)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

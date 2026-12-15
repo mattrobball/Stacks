@@ -93,16 +93,18 @@ point at each other when these files are next deduplicated.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
 
 /-- **`ᗮ(Pᗮ) ≤ P` from localization triangles.** If every object `X` sits in a distinguished
 triangle `W ⟶ X ⟶ Z ⟶ W⟦1⟧` with `W` in `P` and `Z` right orthogonal to `P`, then an object
@@ -110,7 +112,7 @@ left orthogonal to everything right orthogonal to `P` lies in `P`.
 
 The morphism `X ⟶ Z` vanishes, so the identity of `X` factors through `W ⟶ X`, exhibiting `X`
 as a retract of `W`. -/
-lemma leftOrthogonal_rightOrthogonal_le_of_exists_localizationTriangle (P : ObjectProperty C)
+lemma leftOrthogonal_rightOrthogonal_le_of_exists_localizationTriangle (P : CategoryTheory.ObjectProperty C)
     [P.IsStableUnderRetracts]
     (h : ∀ X : C, ∃ (W Z : C) (a : W ⟶ X) (b : X ⟶ Z) (c : Z ⟶ W⟦(1 : ℤ)⟧),
       Triangle.mk a b c ∈ distTriang C ∧ P W ∧ P.rightOrthogonal Z) :
@@ -129,7 +131,7 @@ to `P` lies in `P`.
 The morphism `f` vanishes, so in the rotated triangle `Z ⟶ W ⟶ X⟦1⟧ ⟶ Z⟦1⟧` the last morphism
 is zero and the identity of `X⟦1⟧` factors through `W ⟶ X⟦1⟧`, exhibiting `X⟦1⟧` as a retract
 of the cone `W`. -/
-lemma leftOrthogonal_rightOrthogonal_le_of_exists_resolution (P : ObjectProperty C)
+lemma leftOrthogonal_rightOrthogonal_le_of_exists_resolution (P : CategoryTheory.ObjectProperty C)
     [P.IsClosedUnderIsomorphisms] [P.IsStableUnderShift ℤ] [P.IsStableUnderRetracts]
     (h : ∀ X : C, ∃ (Z W : C) (f : X ⟶ Z) (g : Z ⟶ W) (i : W ⟶ X⟦(1 : ℤ)⟧),
       Triangle.mk f g i ∈ distTriang C ∧ P.rightOrthogonal Z ∧ P W) :
@@ -137,7 +139,7 @@ lemma leftOrthogonal_rightOrthogonal_le_of_exists_resolution (P : ObjectProperty
   intro X hX
   obtain ⟨Z, W, f, g, i, hT, hZ, hW⟩ := h X
   obtain ⟨s, hs⟩ := Triangle.coyoneda_exact₃ _ (rot_of_distTriang _ hT) (𝟙 (X⟦(1 : ℤ)⟧))
-    (by rw [Triangle.rotate_mor₃, Triangle.mk_mor₁, hX f hZ, Functor.map_zero, neg_zero]
+    (by rw [Triangle.rotate_mor₃, Triangle.mk_mor₁, hX f hZ, CategoryTheory.Functor.map_zero, neg_zero]
         exact comp_zero)
   have hX1 : P (X⟦(1 : ℤ)⟧) := P.prop_of_retract ⟨s, i, hs.symm⟩ hW
   rwa [P.prop_shift_iff_of_isStableUnderShift] at hX1
@@ -148,8 +150,8 @@ namespace DGCategory
 
 universe v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R] (C : DGCategory.{v, u} R)
 
@@ -214,7 +216,7 @@ be tested on the generators in each degree, and there full faithfulness of `Φ` 
 theorem rightOrthogonal_yonedaLocalizing_obj (D : ObjectProperty C.K) [D.IsStableUnderShift ℤ]
     (hGD : ∀ i, D.leftOrthogonal (G i : C.K)) {Y : C.K} (hY : D Y) :
     (yonedaLocalizing C G).rightOrthogonal (((yonedaDGFunctor C).onK).obj Y) := by
-  have key : ((ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}).rightOrthogonal
+  have key : ((localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i)))).rightOrthogonal
       (((yonedaDGFunctor C).onK).obj Y) := by
     rw [rightOrthogonal_localizingClosure_iff']
     rintro M ⟨i⟩ n g
@@ -287,3 +289,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

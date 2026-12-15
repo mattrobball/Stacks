@@ -30,19 +30,21 @@ and `higherDirectImageCompOfAcyclic` (Stacks 0734).
 * [Stacks Project, Tag 08GC](https://stacks.math.columbia.edu/tag/08GC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` which is locally of finite type,
 with `Y` locally Noetherian, and let `𝓕` be a coherent `𝒪_X`-module with support proper over
@@ -51,7 +53,7 @@ with `Y` locally Noetherian, and let `𝓕` be a coherent `𝒪_X`-module with s
 theorem isCoherent_rightDerived_modulePushforward_of_properSupport
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (hsupp : HasProperSupport B S hS X.property Y.property f.hom hf
         ((SheafOfModules.toSheaf _).obj F))
@@ -63,3 +65,5 @@ theorem isCoherent_rightDerived_modulePushforward_of_properSupport
     (higherDirectImageCompOfAcyclic f) p
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -48,13 +48,15 @@ so it needs neither flatness nor a hypothesis on the characteristic, and the deg
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.AssociatedSheaf
 open scoped TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -75,7 +77,7 @@ noncomputable abbrev exteriorPowerSource (R : CommRingCat.{u}) (M : ModuleCat.{u
 
 section Presheaf
 
-variable (R : CommRingCat.{u}) (X : RingedSpace.{u, u}) (α : ↥R →+* X.presheaf.obj (op ⊤))
+variable (R : CommRingCat.{u}) (X : AlgebraicGeometry.RingedSpace.{u, u}) (α : ↥R →+* X.presheaf.obj (op ⊤))
   (M : ModuleCat.{u} R) (n : ℕ)
 
 /-- The base-change comparison `𝒪(U) ⊗_R ⋀ⁿ_R M ≅ ⋀ⁿ_{𝒪(U)}(𝒪(U) ⊗_R M)` over one open.
@@ -126,19 +128,19 @@ section Comparison
 variable (R : CommRingCat.{u}) (M : ModuleCat.{u} R) (n : ℕ)
 
 /-- The `n`-th exterior power of the sheaf associated to `M` on `Spec R`. -/
-noncomputable abbrev specTildeExteriorPower : (Spec R).Modules :=
+noncomputable abbrev specTildeExteriorPower : (AlgebraicGeometry.Spec R).Modules :=
   (specTildeAlgebras R M).exteriorPower n
 
 /-- The associated sheaf of the `n`-th exterior power is canonically the `n`-th exterior power
 of the associated sheaf, the exterior-power part of [Stacks, Tag 01I8]. -/
 noncomputable def tildeExteriorPowerIso :
-    tilde (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) ≅ specTildeExteriorPower R M n :=
+    AlgebraicGeometry.tilde (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) ≅ specTildeExteriorPower R M n :=
   (tildeAssociatedSheafNatIso R).val.app (exteriorPowerSource R M n) ≪≫
     (PresheafOfModules.sheafification
-        (𝟙 (structureSheafRing (Spec R).toRingedSpace).obj)).mapIso
-      (specTildeExteriorPowerPresheafIso R (Spec R).toRingedSpace
-        (Scheme.ΓSpecIso R).inv.hom M n) ≪≫
-    SheafOfModules.presheafModelExteriorPowerIso (Opens.grothendieckTopology ↥(Spec R))
+        (𝟙 (structureSheafRing (AlgebraicGeometry.Spec R).toRingedSpace).obj)).mapIso
+      (specTildeExteriorPowerPresheafIso R (AlgebraicGeometry.Spec R).toRingedSpace
+        (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom M n) ≪≫
+    SheafOfModules.presheafModelExteriorPowerIso (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R))
       (specTildePresheaf R M) (specTildeAlgebras R M) (specTildeModel R M) (n : ℤ)
 
 end Comparison
@@ -146,3 +148,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

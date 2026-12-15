@@ -53,9 +53,10 @@ crossing is made by declaring `structureSheafRing` locally `implicit_reducible`.
 * [Stacks Project, Tag 0FPB](https://stacks.math.columbia.edu/tag/0FPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedAdjunction derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.Cohomology.DerivedProjectionFormula (pullbackTensorComparison)
@@ -107,3 +108,4 @@ theorem isIso_adjunctionTensorMapRight_of_quasicoherent {X S : Scheme.{u}} (f : 
 end AlgebraicGeometry
 
 end
+end Stacks

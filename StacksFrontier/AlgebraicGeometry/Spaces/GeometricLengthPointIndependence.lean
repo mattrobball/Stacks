@@ -96,15 +96,17 @@ Stacks 05VP is available only there; the definition itself is polymorphic.
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- The length of the Zariski stalk of `φ^* F` at a point `p` of an étale scheme chart `W` of
@@ -146,7 +148,7 @@ Stacks 05VP identifies `F_{x̄}` with `(φ^* F)_u ⊗_{𝒪_{U, u}} 𝒪_{X, x̄
 lengths (`AlgebraicGeometry.Space.length_chartStalkTensorEtaleLocalRing`). -/
 theorem geometricLength_eq_chartZariskiLength {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     geometricLength B S hS ⟨X, hX⟩ x F =
       chartZariskiLength.{u, u} B S hS hX V.chart (chartPoint B S hS X V) F := by
   have : IsIso (chartStalkTensorComparison B S hS hX V F) :=
@@ -166,7 +168,7 @@ Every neighbourhood computes the same length
 (`AlgebraicGeometry.Space.nonempty_smallEtaleNeighborhood`). -/
 @[stacks 0EE1 "conditions (1) and (3)"]
 theorem geometricLength_eq_iff_forall_etaleChart {x : GeometricPoint B S hS X}
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite] (d : ℕ∞) :
+    (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)] (d : ℕ∞) :
     geometricLength B S hS ⟨X, hX⟩ x F = d ↔
       ∀ V : SmallEtaleNeighborhood x,
         chartZariskiLength.{u, u} B S hS hX V.chart (chartPoint B S hS X V) F = d := by
@@ -183,7 +185,7 @@ exchange of quantifiers which Stacks 0EE1 asserts: the length agrees on some ét
 chart exactly when it agrees on every one. -/
 @[stacks 0EE1 "conditions (1) and (2)"]
 theorem geometricLength_eq_iff_exists_etaleChart {x : GeometricPoint B S hS X}
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite] (d : ℕ∞) :
+    (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)] (d : ℕ∞) :
     geometricLength B S hS ⟨X, hX⟩ x F = d ↔
       ∃ V : SmallEtaleNeighborhood x,
         chartZariskiLength.{u, u} B S hS hX V.chart (chartPoint B S hS X V) F = d := by
@@ -217,7 +219,7 @@ and the same length of a Zariski stalk. -/
 theorem geometricLength_eq_of_dominates {x y : GeometricPoint B S hS X}
     (f : y.val.siteObject ⟶ x.val.siteObject)
     (hf : X.map f.op x.val.value = y.val.value) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     geometricLength B S hS ⟨X, hX⟩ x F = geometricLength B S hS ⟨X, hX⟩ y F := by
   obtain ⟨V⟩ := nonempty_smallEtaleNeighborhood hX x
   rw [geometricLength_eq_chartZariskiLength B S hS hX V F,
@@ -237,7 +239,7 @@ unchanged along a domination
 @[stacks 0EE1 "independence of the chosen geometric point above a point of the space"]
 theorem geometricLength_eq_of_image_eq (x y : GeometricPoint B S hS X)
     (h : x.image = y.image) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     geometricLength B S hS ⟨X, hX⟩ x F = geometricLength B S hS ⟨X, hX⟩ y F := by
   obtain ⟨r, ⟨fx, hfx⟩, ⟨fy, hfy⟩⟩ :=
     GeometricPoint.exists_common_extension x y (rfl : x.LiesOver x.image) h.symm
@@ -247,3 +249,4 @@ theorem geometricLength_eq_of_image_eq (x y : GeometricPoint B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

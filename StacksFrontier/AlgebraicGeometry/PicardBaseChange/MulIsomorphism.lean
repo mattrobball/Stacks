@@ -106,10 +106,10 @@ open PresheafOfModules TopologicalSpace AlgebraicGeometry
 open Stacks.SheafOfModules (unitOne)
 open Stacks.SheafOfModules.Invertible
 open Stacks.AlgebraicGeometry.ModuleLimits (pullbackTensorIso)
-open AlgebraicGeometry.Scheme.Modules (pullbackUnitIso)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackUnitIso)
 open Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.AlgebraicGeometry.PicardBaseChange
-open AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
 
 universe v u w w₁ w₂ w₃ w₄
 
@@ -124,7 +124,7 @@ Surjectivity of `μ ⊗_R S` is the hypothesis of
 `Module.Invertible.exists_mulEquiv_of_lTensor_surjective`, and this is how the geometry
 supplies it: the base changes are the sections of the pullbacks, `ν` is the pulled-back
 multiplication, and the value `1` comes from the triviality of the pullback of `L`. -/
-theorem Module.surjective_lTensor_of_pairing
+theorem _root_.Stacks.Module.surjective_lTensor_of_pairing
     {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S]
     {M : Type w₁} [AddCommGroup M] [Module R M]
     {N : Type w₂} [AddCommGroup N] [Module R N]
@@ -138,7 +138,7 @@ theorem Module.surjective_lTensor_of_pairing
     (m₀ : M') (n₀ : N') (hone : ν (m₀ ⊗ₜ[S] n₀) = 1) :
     Function.Surjective (μ.lTensor S) := by
   classical
-  set I : Submodule S S :=
+  set I : _root_.Submodule S S :=
     Submodule.span S (Set.range fun q : M × N => algebraMap R S (μ (q.1 ⊗ₜ[R] q.2))) with hI
   have hgen : ∀ s t, ν (ρM s ⊗ₜ[S] ρN t) ∈ I := by
     intro s t
@@ -153,7 +153,7 @@ theorem Module.surjective_lTensor_of_pairing
       (fun a m h => by rw [← TensorProduct.smul_tmul', map_smul]; exact I.smul_mem _ h)
       (fun m₁ m₂ h₁ h₂ => by rw [TensorProduct.add_tmul, map_add]; exact I.add_mem h₁ h₂)
   have hone' : (1 : S) ∈ I := hone ▸ hall m₀ n₀
-  set K : Submodule R S :=
+  set K : _root_.Submodule R S :=
     LinearMap.range ((TensorProduct.rid R S).toLinearMap ∘ₗ μ.lTensor S) with hK
   have hmul : ∀ x ∈ I, ∀ a : S, a * x ∈ K := by
     intro x hx
@@ -287,7 +287,7 @@ than as its first tensor power.  This is
 `Stacks.SheafOfModules.Invertible.sectionMulNegOne` evaluates. -/
 def mulNegOneIso (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf
   O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ (O) (forget₂ CommRingCat RingCat) (hO)⟩).obj
         (L)).obj ((tensorPower O hO L (-1)))) ≅
@@ -298,7 +298,7 @@ def mulNegOneIso (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafifica
 /-- On the product of two sections, `mulNegOneIso` is `sectionMulNegOne`. -/
 theorem mulNegOneIso_toSheafify (L : SheafOfModules.{w}
   (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] (U : Cᵒᵖ) (s : L.val.obj U)
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] (U : Cᵒᵖ) (s : L.val.obj U)
     (t : (tensorPower O hO L (-1)).val.obj U) :
     Hom.app (mulNegOneIso O hO L).hom.val U
         (Hom.app ((structureSheafificationAdjunction O hO).unit.app

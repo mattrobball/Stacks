@@ -68,7 +68,7 @@ theorem projective_uliftIntAddCommGrp : Projective (AddCommGrpCat.of (ULift.{u} 
 
 /-- `ULift ℤ` is a compact object of `AddCommGrpCat`. -/
 theorem isCompactObject_uliftIntAddCommGrp :
-    IsCompactObject.{u} (AddCommGrpCat.of (ULift.{u} ℤ)) :=
+    CategoryTheory.IsCompactObject.{u} (AddCommGrpCat.of (ULift.{u} ℤ)) :=
   (CategoryTheory.isCompactObject_iff_isCompactObject_obj uliftIntModuleForget.{u}
       (ModuleCat.of (ULift.{u} ℤ) (ULift.{u} ℤ))).mp
     StacksDraft.Perfect.isCompactObject_regularModule

@@ -34,12 +34,14 @@ so no universe of the spaces has to grow to accommodate a large index hom univer
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Topology
 
 universe v u
 universe v'
 
 namespace TopCat
+open scoped _root_.TopCat
 
 section CofilteredBasis
 
@@ -54,7 +56,7 @@ case where the chosen basis of each factor is the collection of *all* open sets.
 lemma isTopologicalBasis_preimage_open (hC : IsLimit C) :
     IsTopologicalBasis
       {U : Set C.pt | ∃ (j : J) (V : Set (F.obj j)), IsOpen V ∧ U = C.π.app j ⁻¹' V} := by
-  refine isTopologicalBasis_cofiltered_limit F C hC (fun _ => {U | IsOpen U})
+  refine TopCat.isTopologicalBasis_cofiltered_limit F C hC (fun _ => {U | IsOpen U})
     (fun _ => isTopologicalBasis_opens) (fun _ => isOpen_univ)
     (fun _ U1 U2 hU1 hU2 => hU1.inter hU2) ?_
   exact fun _ _ f _ hV => hV.preimage (F.map f).hom.continuous
@@ -555,3 +557,4 @@ theorem spectralDiagram_proj_isSpectralMap
   isCompact_preimage_of_isOpen _ hUopen hUcomp :=
     D.isCompact_projFun_preimage j hUopen hUcomp
 
+end Stacks

@@ -39,7 +39,8 @@ starts from.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite _root_.AlgebraicGeometry
 
 namespace Deformation.Artin
 
@@ -50,8 +51,8 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 
 section InfIsom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [p.IsFibered]
   {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {x : X} (hx : p.obj x = algebraOver A B S hS toS hA)
@@ -60,7 +61,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 abbrev fiberPt : p.Fiber (algebraOver A B S hS toS hA) := ⟨x, hx⟩
 
 /-- An object of the big fppf site of `Spec A`, read in the slice over `Spec A`. -/
-abbrev sliceOver (T : BigFppfOver B (Spec (.of A)) hA) : Over (algebraOver A B S hS toS hA) :=
+abbrev sliceOver (T : AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA) : Over (algebraOver A B S hS toS hA) :=
   (Over.iteratedSliceBackward (algebraOver A B S hS toS hA)).obj T
 
 section Point
@@ -151,9 +152,9 @@ theorem infEnd_isHomLift (M : SiteModule D B)
 noncomputable def infIsomSec (M : SiteModule D B)
     (θ : trivialDeformation D B S hS toSD hD p x' hx' hp M ⟶
       trivialDeformation D B S hS toSD hD p x' hx' hp M) :
-    pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
+    CategoryTheory.Functor.pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
         (squareZeroOver D B (Spec (.of A)) hA toSD₀ M)).hom ⟶
-      pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
+      CategoryTheory.Functor.pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
         (squareZeroOver D B (Spec (.of A)) hA toSD₀ M)).hom :=
   have := infEnd_isHomLift p hp hx' M θ
   cartesianCmpEnd p hp (fiberPt p hx) (infRetract p hp hx' φ' M) _ (sqzSliceIso toSD₀ s hs M).hom
@@ -164,9 +165,9 @@ the comparison with the chosen pullback intertwines `θ` and `g`. -/
 theorem infIsomSec_spec (M : SiteModule D B)
     (θ : trivialDeformation D B S hS toSD hD p x' hx' hp M ⟶
       trivialDeformation D B S hS toSD hD p x' hx' hp M)
-    (g : pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
+    (g : CategoryTheory.Functor.pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
         (squareZeroOver D B (Spec (.of A)) hA toSD₀ M)).hom ⟶
-      pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
+      CategoryTheory.Functor.pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
         (squareZeroOver D B (Spec (.of A)) hA toSD₀ M)).hom) :
     haveI := infEnd_isHomLift p hp hx' M θ
     g = infIsomSec p hp hx toSD₀ s hs hx' φ' M θ ↔
@@ -208,7 +209,7 @@ private theorem morRestrict_cartesianCmpEnd_trivialDeformation (M : SiteModule D
     [p.IsHomLift (𝟙 (squareZeroOver D B S hS toSD M)) θ']
     (hθ : θ₁ ≫ (trivialDeformation D B S hS toSD hD p x' hx' hp M).val.hom =
       (trivialDeformation D B S hS toSD hD p x' hx' hp M).val.hom ≫ θ') :
-    morRestrict p (fiberPt p hx) (fiberPt p hx)
+    CategoryTheory.Functor.morRestrict p (fiberPt p hx) (fiberPt p hx)
         ((Over.iteratedSliceBackward (algebraOver A B S hS toS hA)).map
           (squareZeroArrow D B (Spec (.of A)) hA toSD₀ hD M))
         (cartesianCmpEnd p hp (fiberPt p hx) (infRetract p hp hx' φ' M) _
@@ -228,7 +229,7 @@ identity over `Spec D`. -/
 theorem infIsomSec_restrict (M : SiteModule D B)
     (θ : trivialDeformation D B S hS toSD hD p x' hx' hp M ⟶
       trivialDeformation D B S hS toSD hD p x' hx' hp M) :
-    morRestrict p (fiberPt p hx) (fiberPt p hx)
+    CategoryTheory.Functor.morRestrict p (fiberPt p hx) (fiberPt p hx)
         ((Over.iteratedSliceBackward (algebraOver A B S hS toS hA)).map
           (squareZeroArrow D B (Spec (.of A)) hA toSD₀ hD M))
         (infIsomSec p hp hx toSD₀ s hs hx' φ' M θ) = 𝟙 _ := by
@@ -250,11 +251,11 @@ theorem infIsomSec_injective (M : SiteModule D B) :
 /-- Every section of `Mor(x, x)` over `Spec D[M]` restricting to the identity over `Spec D` is
 the section attached to an endomorphism of the trivial deformation of `x'`. -/
 theorem exists_infIsomSec_eq (M : SiteModule D B)
-    (g : pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
+    (g : CategoryTheory.Functor.pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
         (squareZeroOver D B (Spec (.of A)) hA toSD₀ M)).hom ⟶
-      pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
+      CategoryTheory.Functor.pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
         (squareZeroOver D B (Spec (.of A)) hA toSD₀ M)).hom)
-    (hg : morRestrict p (fiberPt p hx) (fiberPt p hx)
+    (hg : CategoryTheory.Functor.morRestrict p (fiberPt p hx) (fiberPt p hx)
         ((Over.iteratedSliceBackward (algebraOver A B S hS toS hA)).map
           (squareZeroArrow D B (Spec (.of A)) hA toSD₀ hD M)) g = 𝟙 _) :
     ∃ θ, infIsomSec p hp hx toSD₀ s hs hx' φ' M θ = g := by
@@ -287,11 +288,11 @@ identity over `Spec D`.** -/
 noncomputable def infIsomEquiv (M : SiteModule D B) :
     (trivialDeformation D B S hS toSD hD p x' hx' hp M ⟶
         trivialDeformation D B S hS toSD hD p x' hx' hp M) ≃
-      {g : pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
+      {g : CategoryTheory.Functor.pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
           (squareZeroOver D B (Spec (.of A)) hA toSD₀ M)).hom ⟶
-        pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
+        CategoryTheory.Functor.pullbackFiber p (fiberPt p hx) (sliceOver (toS := toS)
           (squareZeroOver D B (Spec (.of A)) hA toSD₀ M)).hom //
-        morRestrict p (fiberPt p hx) (fiberPt p hx)
+        CategoryTheory.Functor.morRestrict p (fiberPt p hx) (fiberPt p hx)
           ((Over.iteratedSliceBackward (algebraOver A B S hS toS hA)).map
             (squareZeroArrow D B (Spec (.of A)) hA toSD₀ hD M)) g = 𝟙 _} :=
   Equiv.ofBijective (fun θ ↦ ⟨infIsomSec p hp hx toSD₀ s hs hx' φ' M θ,
@@ -340,7 +341,7 @@ theorem morRestrict_infIsomSec
     (θ₂ : trivialDeformation D₂ B S hS toS₂ h₂ p x₂ hx₂ hp M₂ ⟶
       trivialDeformation D₂ B S hS toS₂ h₂ p x₂ hx₂ hp M₂)
     (hθ : θ₁.val.right ≫ k = k ≫ θ₂.val.right) :
-    morRestrict p (fiberPt p hx) (fiberPt p hx)
+    CategoryTheory.Functor.morRestrict p (fiberPt p hx) (fiberPt p hx)
         ((Over.iteratedSliceBackward (algebraOver A B S hS toS hA)).map H₀)
         (infIsomSec p hp hx toS₂₀ s₂ hs₂ hx₂ φ₂ M₂ θ₂) =
       infIsomSec p hp hx toS₁₀ s₁ hs₁ hx₁ φ₁ M₁ θ₁ := by
@@ -356,3 +357,4 @@ theorem morRestrict_infIsomSec
 end InfIsom
 
 end Deformation.Artin
+end Stacks

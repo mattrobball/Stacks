@@ -49,9 +49,10 @@ is the body of `Deformation.Artin.IsOpenVersality` without that hypothesis, whic
 openness hypothesis of Artin's criterion is stated.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -67,10 +68,10 @@ public abbrev HasOpenVersality {S : Scheme.{u}} {X : Type v₁} [Category.{w₁}
     (q : X ⥤ Over S) : Prop :=
   ∀ (U : Over S), LocallyOfFiniteType U.hom →
     ∀ (x : X) (hx : q.obj x = U) (u₀ : U.left),
-      IsFiniteTypePoint u₀ →
+      AlgebraicGeometry.IsFiniteTypePoint u₀ →
       IsVersalAt U q u₀ x hx →
       ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
-        ∀ (u : U.left), u ∈ V.carrier → IsFiniteTypePoint u → IsVersalAt U q u x hx
+        ∀ (u : U.left), u ∈ V.carrier → AlgebraicGeometry.IsFiniteTypePoint u → IsVersalAt U q u x hx
 
 /-! ### Transport along a fully faithful functor over the base -/
 
@@ -166,9 +167,9 @@ theorem hasOpenVersality_of_fullyFaithful (q₁ : X₁ ⥤ Over S) (q₂ : X₂ 
 /-- **Openness of versality transports along an equivalence over the big fppf site.** If `P`
 and `Q` are equivalent over the big fppf site of `S` and `P` (composed with the inclusion into
 the schemes over `S`) has openness of versality, so has `Q`. -/
-theorem hasOpenVersality_of_equivalenceOver {B : BigFppfSite.{u}} {hS : B.Contains S}
-    {P : X₁ ⥤ BigFppfOver B S hS} {Q : X₂ ⥤ BigFppfOver B S hS}
-    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS) P Q)
+theorem hasOpenVersality_of_equivalenceOver {B : AlgebraicGeometry.BigFppfSite.{u}} {hS : B.Contains S}
+    {P : X₁ ⥤ AlgebraicGeometry.BigFppfOver B S hS} {Q : X₂ ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := AlgebraicGeometry.BigFppfOver B S hS) P Q)
     (h : HasOpenVersality (P ⋙ Over.post B.inclusion)) :
     HasOpenVersality (Q ⋙ Over.post B.inclusion) := by
   have : e.inv.functor.IsEquivalence := e.toEquivalence.isEquivalence_inverse
@@ -460,3 +461,4 @@ end BaseChange
 end Deformation.Artin
 
 end
+end Stacks

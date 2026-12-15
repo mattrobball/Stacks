@@ -43,6 +43,7 @@ formal scheme the fpqc sheaf condition reduces to the existence of amalgamations
 * [Stacks Project, Tag 0AI2](https://stacks.math.columbia.edu/tag/0AI2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -50,6 +51,7 @@ open CategoryTheory Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The size condition is always satisfiable -/
 
@@ -61,7 +63,7 @@ theorem exists_isSizeBoundedFormalScheme {X : LTRS.{u}} (hX : IsFormalScheme X) 
   choose U hU A hlin hadm he using hX
   obtain ⟨κ, -, -, -, hκ⟩ := exists_size_cutoff
     (Set.range fun i : Σ x : ↥X, IdealsOfDefinition (A x).α =>
-      Spec (spfQuotient (A i.1).α i.2))
+      AlgebraicGeometry.Spec (spfQuotient (A i.1).α i.2))
   exact ⟨κ, fun x =>
     ⟨U x, hU x, A x, hlin x, hadm x, fun I => hκ _ ⟨⟨x, I⟩, rfl⟩, he x⟩⟩
 
@@ -87,16 +89,16 @@ instance faithful_formalSchemePointsFunctor : formalSchemePointsFunctor.{u}.Fait
 schemes reduces to the existence of an amalgamation for every compatible family of points over
 an fpqc covering sieve. -/
 theorem isSheaf_fpqcTopology_formalSchemePoints_of_exists_isAmalgamation (X : FormalScheme.{u})
-    (hglue : ∀ (T : Scheme.{u}) (R : Sieve T), R ∈ Scheme.fpqcTopology.{u} T →
+    (hglue : ∀ (T : AlgebraicGeometry.Scheme.{u}) (R : Sieve T), R ∈ AlgebraicGeometry.Scheme.fpqcTopology.{u} T →
       ∀ x : Presieve.FamilyOfElements (formalSchemePoints X) R.arrows,
         x.Compatible → ∃ t, x.IsAmalgamation t) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
   fun _ R hR =>
     (isSeparated_fpqcTopology_formalSchemePoints X R hR).isSheafFor (hglue _ R hR)
 
 /-- The points of a scheme `Z` seen as a formal scheme, over a test scheme `T`, are the
 morphisms of schemes `T ⟶ Z`. -/
-noncomputable def formalSchemePointsSchemeEquiv (Z T : Scheme.{u}) :
+noncomputable def formalSchemePointsSchemeEquiv (Z T : AlgebraicGeometry.Scheme.{u}) :
     (yoneda.obj Z).obj (op T) ≃ (formalSchemePoints (schemeToFormalScheme.obj Z)).obj (op T) where
   toFun ψ := schemeToFormalScheme.map ψ
   invFun φ := schemeToFormalScheme.preimage φ
@@ -106,8 +108,8 @@ noncomputable def formalSchemePointsSchemeEquiv (Z T : Scheme.{u}) :
 /-- The functor of points of a scheme seen as a formal scheme satisfies the sheaf condition,
 gluing included, for fpqc coverings of schemes. -/
 @[stacks 0AI2 "sheaf condition with gluing, for a scheme seen as a formal scheme"]
-theorem isSheaf_fpqcTopology_formalSchemePoints_schemeToFormalScheme (Z : Scheme.{u}) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u}
+theorem isSheaf_fpqcTopology_formalSchemePoints_schemeToFormalScheme (Z : AlgebraicGeometry.Scheme.{u}) :
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u}
       (formalSchemePoints (schemeToFormalScheme.obj Z)) :=
   Presieve.isSheaf_of_nat_equiv (fun {T} => formalSchemePointsSchemeEquiv Z T)
     (fun _ _ f x => schemeToFormalScheme.map_comp f x)
@@ -116,12 +118,13 @@ theorem isSheaf_fpqcTopology_formalSchemePoints_schemeToFormalScheme (Z : Scheme
 /-- The functor of points of a formal scheme isomorphic to a scheme satisfies the sheaf
 condition, gluing included, for fpqc coverings of schemes. -/
 @[stacks 0AI2 "sheaf condition with gluing, for a formal scheme isomorphic to a scheme"]
-theorem isSheaf_fpqcTopology_formalSchemePoints_of_iso {X : FormalScheme.{u}} {Z : Scheme.{u}}
+theorem isSheaf_fpqcTopology_formalSchemePoints_of_iso {X : FormalScheme.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ schemeToFormalScheme.obj Z) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
   Presieve.isSheaf_iso _ (formalSchemePointsFunctor.mapIso e).symm
     (isSheaf_fpqcTopology_formalSchemePoints_schemeToFormalScheme Z)
 
 end AlgebraicGeometry
 
 end
+end Stacks

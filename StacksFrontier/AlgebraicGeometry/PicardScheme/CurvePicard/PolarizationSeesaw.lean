@@ -43,11 +43,11 @@ namespace Stacks.PicardFunctor
 
 section BaseChange
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
 
 /-- **The base change of a morphism of test schemes** `g : T' ⟶ T` is `𝟙 × g`. -/
-theorem baseChangeMap_eq_lift {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
+theorem baseChangeMap_eq_lift {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
     baseChangeMap B hX hk f g =
       (lift (fst (curveOver B hX hk f) ((Over.post (X := B.obj hk) B.inclusion).obj T'))
         (snd _ _ ≫ (Over.post (X := B.obj hk) B.inclusion).map g) :
@@ -69,18 +69,18 @@ theorem baseChangeMap_eq_lift {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' �
 
 end BaseChange
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable]
 
 /-! ### Classifying maps of negatives and of `φ^*`-pullbacks -/
 
 /-- The classifying map of `-x` is the inverse of that of `x`. -/
-theorem classifyingMap_neg (T : BigFppfOver B (Spec (.of k)) hk) {x : picardAt B hX hk f T}
+theorem classifyingMap_neg (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) {x : picardAt B hX hk f T}
     (hx : HasDegreeZero B hX hk f σ hσ T x) :
     classifyingMap B hX hk f σ hσ T (-x) (hasDegreeZero_neg B hX hk f σ hσ hx) =
       (classifyingMap B hX hk f σ hσ T x hx)⁻¹ := by
@@ -96,7 +96,7 @@ theorem classifyingMap_neg (T : BigFppfOver B (Spec (.of k)) hk) {x : picardAt B
 variable [IsAlgClosed k] (Ψ : X ⟶ X) (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f)
 
 /-- `(Ψ × 1)^*` preserves classes with degree-zero fibres. -/
-theorem hasDegreeZero_endoBaseChangeMap (T : BigFppfOver B (Spec (.of k)) hk)
+theorem hasDegreeZero_endoBaseChangeMap (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     {x : picardAt B hX hk f T} (hx : HasDegreeZero B hX hk f σ hσ T x) :
     HasDegreeZero B hX hk f σ hσ T
       (Stacks.Picard.schemePullbackClass (endoBaseChangeMap B hX hk f Ψ hΨ T) x) := by
@@ -112,7 +112,7 @@ theorem hasDegreeZero_endoBaseChangeMap (T : BigFppfOver B (Spec (.of k)) hk)
   exact SetLike.coe_mem _
 
 /-- **The classifying map of `(Ψ × 1)^* x` is that of `x` followed by `Ψ^*` on the Jacobian.** -/
-theorem classifyingMap_endoBaseChangeMap (T : BigFppfOver B (Spec (.of k)) hk)
+theorem classifyingMap_endoBaseChangeMap (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     {x : picardAt B hX hk f T} (hx : HasDegreeZero B hX hk f σ hσ T x) :
     classifyingMap B hX hk f σ hσ T
         (Stacks.Picard.schemePullbackClass (endoBaseChangeMap B hX hk f Ψ hΨ T) x)
@@ -135,21 +135,21 @@ section Polarization
 
 attribute [local instance] isAbelianVariety_jacobian
 
-instance isVariety_curveOver : IsVariety k (curveOver B hX hk f).hom :=
-  inferInstanceAs (IsVariety k (B.inclusion.map f))
+instance isVariety_curveOver : AlgebraicGeometry.IsVariety k (curveOver B hX hk f).hom :=
+  inferInstanceAs (AlgebraicGeometry.IsVariety k (B.inclusion.map f))
 
 instance isProper_curveOver : IsProper (curveOver B hX hk f).hom :=
   inferInstanceAs (IsProper (B.inclusion.map f))
 
 instance smoothOfRelativeDimension_curveOver :
     SmoothOfRelativeDimension 1 (curveOver B hX hk f).hom :=
-  smoothOfRelativeDimension_one_of_isCurve k (B.inclusion.map f)
+  AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k (B.inclusion.map f)
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
-  [IsProper (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
+  [IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 theorem topologicalKrullDim_curveOver : topologicalKrullDim (curveOver B hX hk f).left = 1 :=
-  IsCurve.topologicalKrullDim_eq_one (f := B.inclusion.map f)
+  AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := B.inclusion.map f)
 
 include hσ in
 /-- **The base point `c₀`** as a point `C^0 ⟶ C` of the curve over `k`. -/
@@ -160,7 +160,7 @@ def curvePowerZeroBasePoint :
 variable
   (L : SheafOfModules.{u} (structureSheafRing (jacobianGrp B hX hk f σ hσ).X.left.toRingedSpace))
   (hL : Stacks.SheafOfModules.IsInvertible (jacobianGrp B hX hk f σ hσ).X.left.presheaf
-    (jacobianGrp B hX hk f σ hσ).X.left.ringCatIsSheaf L)
+    (AlgebraicGeometry.Scheme.ringCatIsSheaf (jacobianGrp B hX hk f σ hσ).X.left) L)
 
 /-- **The polarization class** `Λ_L = B(aj ∘ pr_X, pr_J)` on `X ×_k J` of an invertible module `L`
 on the Jacobian, with `B(x, y) = [(x + y)^* L] - [x^* L] - [y^* L]`. -/
@@ -171,7 +171,7 @@ abbrev polarizationClass : picardAt B hX hk f (picardSchemeDegreeComponent B hX 
     (Additive.ofMul (snd (curveOver B hX hk f) (jacobianGrp B hX hk f σ hσ).X))
 
 /-- The restriction of the polarization class along `g : T ⟶ J` is `B(aj ∘ pr_X, g ∘ pr_T)`. -/
-theorem picardMap_polarizationClass {T : BigFppfOver B (Spec (.of k)) hk}
+theorem picardMap_polarizationClass {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (g : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0) :
     picardMap B hX hk f g (polarizationClass B hX hk f σ hσ L hL) =
       Stacks.QuadraticMap.cubeBilin (Stacks.CurvePower.classQ (jacobianGrp B hX hk f σ hσ).X L hL)
@@ -192,7 +192,7 @@ variable {L hL} (hΛ : HasDegreeZero B hX hk f σ hσ _ (polarizationClass B hX 
 include hcl in
 /-- If `Λ_L` has classifying map `-𝟙_J`, its restriction along `g : T ⟶ J` has classifying map
 `-g`. -/
-theorem classifyingMap_picardMap_polarizationClass {T : BigFppfOver B (Spec (.of k)) hk}
+theorem classifyingMap_picardMap_polarizationClass {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (g : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0) :
     classifyingMap B hX hk f σ hσ T (picardMap B hX hk f g (polarizationClass B hX hk f σ hσ L hL))
         (hasDegreeZero_picardMap B hX hk f σ hσ g hΛ) =
@@ -213,16 +213,16 @@ open Stacks.CurvePower
 /-- A morphism `C^m ⟶ C` as a morphism of test schemes. -/
 abbrev powerHomCurve {m : ℕ} (y : power (curveOver B hX hk f) m ⟶ curveOver B hX hk f) :
     powerObj B hX hk f m ⟶ curveObj B hX hk f :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).preimage y
+  (AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).preimage y
 
 /-- A morphism `C^m ⟶ J` as a morphism of test schemes. -/
 abbrev powerHomJac {m : ℕ}
     (y : power (curveOver B hX hk f) m ⟶ (jacobianGrp B hX hk f σ hσ).X) :
     powerObj B hX hk f m ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0 :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).preimage y
+  (AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).preimage y
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 theorem post_map_powerHomCurve {m : ℕ}
     (y : power (curveOver B hX hk f) m ⟶ curveOver B hX hk f) :
@@ -235,7 +235,7 @@ theorem post_map_powerHomJac {m : ℕ}
     (Over.post (X := B.obj hk) B.inclusion).map (powerHomJac B hX hk f σ hσ y) = y :=
   Functor.FullyFaithful.map_preimage _ _
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
   [IsAlgClosed k] in
 /-- **The Abel–Jacobi class restricted to `C^m` along `y`** is `[Γ_y] - [Γ_{c₀}]`. -/
 theorem picardMap_abelJacobiClass {m : ℕ}
@@ -260,9 +260,9 @@ theorem picardMap_abelJacobiClass {m : ℕ}
   · exact Stacks.Hilbert.HilbertFamily.schemePullbackClass_picardClass _ _ _
       (Stacks.Hilbert.pointIdeal_comap_familyBaseChangeMap _ y _).symm
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
   [IsAlgClosed k] in
 theorem comp_constantPoint {T : Over (Spec (.of k))} (y : T ⟶ curveOver B hX hk f) :
     y ≫ constantPoint B hX hk f σ hσ = toUnit T ≫ curvePowerZeroBasePoint B hX hk f σ hσ := by
@@ -285,15 +285,15 @@ theorem curvePowerZeroBasePoint_comp_abelJacobi :
   rw [picardMap_abelJacobiClass, comp_constantPoint, sub_eq_zero]
   congr 2
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
   [IsAlgClosed k] in
 /-- The second projection `C^2 ⟶ C^1` is the reindexing by the second coordinate. -/
 theorem reindex_one_eq_snd :
     reindex (curveOver B hX hk f) (fun _ : Fin 1 => (1 : Fin 2)) =
       snd (curveOver B hX hk f) (power (curveOver B hX hk f) 1) := by
-  refine hom_ext 1 fun i => ?_
+  refine CurvePower.hom_ext 1 fun i => ?_
   fin_cases i
   rw [reindex_coord]
   rfl
@@ -301,7 +301,7 @@ theorem reindex_one_eq_snd :
 variable
   (L : SheafOfModules.{u} (structureSheafRing (jacobianGrp B hX hk f σ hσ).X.left.toRingedSpace))
   (hL : Stacks.SheafOfModules.IsInvertible (jacobianGrp B hX hk f σ hσ).X.left.presheaf
-    (jacobianGrp B hX hk f σ hσ).X.left.ringCatIsSheaf L)
+    (AlgebraicGeometry.Scheme.ringCatIsSheaf (jacobianGrp B hX hk f σ hσ).X.left) L)
 
 /-- `Q` of a morphism `C^m ⟶ J` factoring through `C^0` vanishes. -/
 theorem classQ_toPowerZero_comp {m : ℕ}
@@ -335,8 +335,8 @@ abbrev sectionRestrict (c : power (curveOver B hX hk f) 0 ⟶ curveOver B hX hk 
     picardAt B hX hk f (powerObj B hX hk f 1) →+ PowerPic (curveOver B hX hk f) 1 :=
   Stacks.Picard.schemePullbackClassHom (insertPoint (curveOver B hX hk f) c 1 0).left
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 theorem insertPoint_comp_snd (c : power (curveOver B hX hk f) 0 ⟶ curveOver B hX hk f) :
     (insertPoint (curveOver B hX hk f) c 1 0).left ≫
@@ -344,14 +344,14 @@ theorem insertPoint_comp_snd (c : power (curveOver B hX hk f) 0 ⟶ curveOver B 
   have h : insertPoint (curveOver B hX hk f) c 1 0 ≫
       (snd (curveOver B hX hk f) (power (curveOver B hX hk f) 1) :
         power (curveOver B hX hk f) (1 + 1) ⟶ power (curveOver B hX hk f) 1) = 𝟙 _ := by
-    refine hom_ext 1 fun i => ?_
+    refine CurvePower.hom_ext 1 fun i => ?_
     fin_cases i
     exact (Category.assoc _ _ _).trans ((insertPoint_coord_succAbove (curveOver B hX hk f) c 1 0
       0).trans (Category.id_comp _).symm)
   exact congrArg Over.Hom.left h
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k] in
 theorem sectionRestrict_pullSndP (c : power (curveOver B hX hk f) 0 ⟶ curveOver B hX hk f)
     (N : PowerPic (curveOver B hX hk f) 1) :
@@ -360,19 +360,19 @@ theorem sectionRestrict_pullSndP (c : power (curveOver B hX hk f) 0 ⟶ curveOve
     (baseChangeProj B hX hk f (powerObj B hX hk f 1)) N).trans ?_
   rw [insertPoint_comp_snd, Stacks.Picard.schemePullbackClass_id]
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
   [IsAlgClosed k] in
 theorem sectionRestrict_diagP (c : power (curveOver B hX hk f) 0 ⟶ curveOver B hX hk f) :
     sectionRestrict B hX hk f c (diagP B hX hk f) = pointClass (curveOver B hX hk f) c :=
   schemePullbackClass_insertPoint_diagClass (curveOver B hX hk f) c
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
   [IsAlgClosed k] in
 theorem sectionRestrict_fibreP (c : power (curveOver B hX hk f) 0 ⟶ curveOver B hX hk f) :
     sectionRestrict B hX hk f c (fibreP B hX hk f σ hσ) = 0 :=
   schemePullbackClass_insertPoint_fibreClass (curveOver B hX hk f) c _
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [(picardFunctor B hX hk f).IsRepresentable]
   [IsAlgClosed k] in
 /-- The restriction of the Abel–Jacobi class along the coordinate `C^1 ⟶ C` is `Δ - F₀`. -/
 theorem picardMap_abelJacobiClass_coord :

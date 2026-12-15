@@ -47,9 +47,11 @@ morphisms of schemes, which is where the source places it.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A local homomorphism between Noetherian local rings is étale if it is flat, formally
 unramified, and essentially of finite type. -/
@@ -62,6 +64,7 @@ abbrev IsEtaleLocalHom {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 end RingHom
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The induced homomorphism of local rings of an algebra that is étale at a prime is flat. -/
 private lemma flat_localRingHom_of_isEtaleAt
@@ -143,3 +146,4 @@ theorem isEtaleAt_iff_isEtaleLocalHom
       ((Algebra.isUnramifiedAt_iff_map_eq A p q).mp inferInstance).2
 
 end Algebra
+end Stacks

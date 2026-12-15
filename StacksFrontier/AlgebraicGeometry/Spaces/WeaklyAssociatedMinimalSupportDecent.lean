@@ -122,17 +122,19 @@ carried here.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- Let `X` be an algebraic space over `S` all of whose chart fibres are finite — in
@@ -149,7 +151,7 @@ version below,
 which assumes only the source's hypotheses. -/
 theorem
     isWeaklyAssociatedPoint_of_mem_supportOfSheaf_of_specializes_of_isQuasicoherent_restrictToChart
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hdecent : HasFiniteChartFibersAtEveryPoint B S hS X.obj)
     (hqc : ∀ U : SmallEtale B S hS X.obj, (restrictToChart B S hS X.property F U).IsQuasicoherent)
     (x : points B S hS X.obj)
@@ -205,7 +207,7 @@ support is weakly associated to `F`. -/
 @[stacks 0CUM "with decency read as condition (α) of Stacks 03JX, which is all Stacks 03K5 \
 needs, and with no assumed inputs"]
 theorem isWeaklyAssociatedPoint_of_mem_supportOfSheaf_of_specializes
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hdecent : HasFiniteChartFibersAtEveryPoint B S hS X.obj)
     (x : points B S hS X.obj)
     (hx : x ∈ supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F))
@@ -219,3 +221,4 @@ theorem isWeaklyAssociatedPoint_of_mem_supportOfSheaf_of_specializes
 end AlgebraicGeometry.Space
 
 end
+end Stacks

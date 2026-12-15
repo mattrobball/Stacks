@@ -71,7 +71,7 @@ abbrev specialFibre {X : Scheme.{u}} (f : X ⟶ base k) : Scheme.{u} := thickeni
 /-- The structure morphism of the special fibre to `Spec k`, through `k ⟶ k⟦t⟧ / (t)`. -/
 instance specialFibre.over {X : Scheme.{u}} (f : X ⟶ base k) :
     (specialFibre f).Over (Spec (.of k)) where
-  hom := pullback.snd f (adicThickeningι (PowerSeries k) (uniformizer k) 0) ≫
+  hom := pullback.snd f (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) 0) ≫
     Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k ⧸ uniformizer k ^ (0 + 1))))
 
 /-- A scheme `Y` over `k` **has a loop of rational curves**: there are `m ≥ 2` pairwise distinct
@@ -86,8 +86,8 @@ def HasLoopOfRationalCurves (k : Type u) [Field k] (Y : Scheme.{u}) [Y.Over (Spe
     Function.Injective C ∧ Function.Injective x ∧
     (∀ i, IsNode k Y (x i)) ∧
     (∀ i, x i ∈ (C i : Set Y) ∧ x i ∈ (C (finRotate m i) : Set Y)) ∧
-    ∀ i, Nonempty (Over.mk (Y.reducedComponentι (C i) ≫ (Y ↘ Spec (.of k))) ≅
-      Over.mk (projectiveLine k ↘ Spec (.of k)))
+    ∀ i, Nonempty (Over.mk ((AlgebraicGeometry.Scheme.reducedComponentι Y (C i)) ≫ (Y ↘ Spec (.of k))) ≅
+      Over.mk (AlgebraicGeometry.projectiveLine k ↘ Spec (.of k)))
 
 /-- **The standing data of Section 0AF8**: an algebraically closed field `k` which is not the
 algebraic closure of a finite field; a morphism `f : X ⟶ S = Spec k⟦t⟧` which is projective and
@@ -105,7 +105,7 @@ structure Situation (k : Type u) [Field k] where
   /-- The family over `S = Spec k⟦t⟧`. -/
   f : X ⟶ base k
   /-- `f` is projective. -/
-  isProjective : IsProjective f
+  isProjective : AlgebraicGeometry.IsProjective f
   /-- `f` is flat. -/
   flat : Flat f
   /-- The fibres of `f` are geometrically connected. -/
@@ -116,7 +116,7 @@ structure Situation (k : Type u) [Field k] where
   nodal : HasAtWorstNodalSingularities k (specialFibre f)
   /-- The irreducible components of the special fibre are smooth. -/
   smooth_components : ∀ Z : irreducibleComponents (specialFibre f),
-    Smooth ((specialFibre f).reducedComponentι Z ≫ (specialFibre f ↘ Spec (.of k)))
+    Smooth ((AlgebraicGeometry.Scheme.reducedComponentι (specialFibre f) Z) ≫ (specialFibre f ↘ Spec (.of k)))
   /-- The dual graph of the special fibre has a loop consisting of rational curves. -/
   hasLoop : HasLoopOfRationalCurves k (specialFibre f)
   /-- `X` is regular. -/
@@ -126,7 +126,7 @@ structure Situation (k : Type u) [Field k] where
   /-- The group structure of `A₀`. -/
   [grp : GrpObj A₀]
   /-- `A₀` is an abelian variety. -/
-  isAbelianVariety : IsAbelianVariety k A₀
+  isAbelianVariety : AlgebraicGeometry.IsAbelianVariety k A₀
   /-- `A₀` is non-zero. -/
   nonzero : ¬ IsIso A₀.hom
 

@@ -79,9 +79,10 @@ covered by flat objects.  The non-exactness of `i` asserted in the preamble is t
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -92,7 +93,7 @@ add_to_stacks 0GQL "the inclusion QCoh(𝒪_𝒳) → Mod(𝒪_𝒳) is right ex
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [HasFiniteColimits (quasicoherentModules.{u, u + 1, u, u} B S hS p hp)]
   [PreservesFiniteColimits
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -142,7 +143,7 @@ namespace AlgebraicGeometry.Stack
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (hinc : ∀ F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS p hp,
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp
       ((FibredSite.toSiteModules.{u, u + 1, u, u} B S hS p hp .etale).obj F).val)
@@ -289,3 +290,4 @@ def isLimitKernelForkFlatBaseChangeQuasicoherator
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

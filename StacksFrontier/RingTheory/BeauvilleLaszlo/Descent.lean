@@ -53,14 +53,15 @@ again and `M` is finitely presented and flat, hence projective.
 * [Stacks Project, Tag 0BP6](https://stacks.math.columbia.edu/tag/0BP6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace BeauvilleLaszlo
 
 section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 section TensorGluing
 
@@ -724,7 +725,7 @@ end
 
 section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -853,3 +854,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

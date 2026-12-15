@@ -45,9 +45,11 @@ schemes, which is what makes the second system a system of spectra as well.
 * [Stacks Project, Tag 0974](https://stacks.math.columbia.edu/tag/0974)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -68,11 +70,11 @@ def stratificationRingDiagram : Finset A ⥤ CommRingCat where
     simpa using (stratificationRingMap_comp _ _ _ (leOfHom f) (leOfHom g)).symm
 
 /-- The inverse system of finite stratification schemes `X_E = Spec A_E`. -/
-def stratificationSchemeDiagram : (Finset A)ᵒᵖ ⥤ Scheme :=
-  (stratificationRingDiagram (A := A)).op ⋙ Scheme.Spec
+def stratificationSchemeDiagram : (Finset A)ᵒᵖ ⥤ AlgebraicGeometry.Scheme :=
+  (stratificationRingDiagram (A := A)).op ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- A closed stratum is affine: it is a coproduct of affine schemes over a finite index. -/
-theorem closedStrata_isAffine (E : Finset A) : IsAffine (closedStrata E) := by
+theorem closedStrata_isAffine (E : Finset A) : AlgebraicGeometry.IsAffine (closedStrata E) := by
   classical
   have := finite_subtype_subset_finset E
   dsimp [closedStrata]
@@ -80,7 +82,7 @@ theorem closedStrata_isAffine (E : Finset A) : IsAffine (closedStrata E) := by
 
 /-- The inverse system of finite closed strata `Z_E`, with the transition maps restricted from
 the transition maps of the ambient affine schemes. -/
-def closedStrataDiagram : (Finset A)ᵒᵖ ⥤ Scheme where
+def closedStrataDiagram : (Finset A)ᵒᵖ ⥤ AlgebraicGeometry.Scheme where
   obj i := closedStrata i.unop
   map f := (closedStrataTransition _ _ (leOfHom f.unop)).val
   map_id i := by
@@ -113,7 +115,7 @@ def closedStrataDiagram : (Finset A)ᵒᵖ ⥤ Scheme where
           rw [Category.assoc]
           apply congrArg (fun q => closedStrataMap E₃ ≫ q)
           rw [stratificationSchemeMap, stratificationSchemeMap, stratificationSchemeMap,
-            ← Spec.map_comp, Spec.map_inj]
+            ← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
           simpa only [CommRingCat.ofHom_comp] using
             congrArg CommRingCat.ofHom (stratificationRingMap_comp E₁ E₂ E₃ h₁₂ h₂₃)
         _ = t₁₃.val ≫ closedStrataMap E₁ := t₁₃.property.symm
@@ -137,9 +139,9 @@ theorem closedStrataTransition_comp (E₁ E₂ E₃ : Finset A) (h₁₂ : E₁ 
 @[reducible] def closedSectionDiagram : Finset A ⥤ CommRingCat where
   obj E := Γ(closedStrata E, ⊤)
   map f := (closedStrataTransition _ _ (leOfHom f)).val.appTop
-  map_id E := by rw [closedStrataTransition_refl, Scheme.Hom.id_appTop]
+  map_id E := by rw [closedStrataTransition_refl, AlgebraicGeometry.Scheme.Hom.id_appTop]
   map_comp f g := by
-    rw [← closedStrataTransition_comp _ _ _ (leOfHom f) (leOfHom g), Scheme.Hom.comp_appTop]
+    rw [← closedStrataTransition_comp _ _ _ (leOfHom f) (leOfHom g), AlgebraicGeometry.Scheme.Hom.comp_appTop]
 
 /-- The transition map of global sections is the one induced by the transition map of closed
 strata. -/
@@ -149,8 +151,8 @@ theorem closedSectionDiagram_map (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂) :
   rfl
 
 /-- The inverse system of the spectra of the global sections of the finite closed strata. -/
-@[reducible] def closedSchemeDiagram : (Finset A)ᵒᵖ ⥤ Scheme :=
-  (closedSectionDiagram (A := A)).op ⋙ Scheme.Spec
+@[reducible] def closedSchemeDiagram : (Finset A)ᵒᵖ ⥤ AlgebraicGeometry.Scheme :=
+  (closedSectionDiagram (A := A)).op ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- The direct limit of a direct system of commutative rings indexed by the finite subsets
 of `A`. -/
@@ -203,28 +205,28 @@ def ringDirectLimitIsColimit (D : Finset A ⥤ CommRingCat) :
 
 /-- The cone exhibiting `Spec A_w` over the finite-stage schemes `X_E`. -/
 def stratificationLimitCone : Cone (stratificationSchemeDiagram (A := A)) :=
-  Scheme.Spec.mapCone (ringDirectLimitCocone (stratificationRingDiagram (A := A))).op
+  AlgebraicGeometry.Scheme.Spec.mapCone (ringDirectLimitCocone (stratificationRingDiagram (A := A))).op
 
 /-- `Spec A_w` is the limit of the finite-stage schemes `X_E`. -/
 def stratificationLimitCone_isLimit : IsLimit (stratificationLimitCone (A := A)) :=
-  isLimitOfPreserves Scheme.Spec
+  isLimitOfPreserves AlgebraicGeometry.Scheme.Spec
     (ringDirectLimitIsColimit (stratificationRingDiagram (A := A))).op
 
 /-- The cone exhibiting the spectrum of the direct limit of sections over the finite closed
 strata. -/
 @[reducible] def closedLimitCone : Cone (closedSchemeDiagram (A := A)) :=
-  Scheme.Spec.mapCone (ringDirectLimitCocone (closedSectionDiagram (A := A))).op
+  AlgebraicGeometry.Scheme.Spec.mapCone (ringDirectLimitCocone (closedSectionDiagram (A := A))).op
 
 /-- The spectrum of the direct limit of sections is the limit of the finite closed strata. -/
 def closedLimitCone_isLimit : IsLimit (closedLimitCone (A := A)) :=
-  isLimitOfPreserves Scheme.Spec
+  isLimitOfPreserves AlgebraicGeometry.Scheme.Spec
     (ringDirectLimitIsColimit (closedSectionDiagram (A := A))).op
 
 /-- The projection of the limiting cone at a finite stage is the spectrum of the
 colimit-ring map. -/
 theorem stratificationLimitCone_π_app (E : Finset A) :
     (stratificationLimitCone (A := A)).π.app (Opposite.op E) =
-      Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) := by
   simp [stratificationLimitCone, ringDirectLimitCocone, stratificationRingDiagram,
     stratificationColimitMap]
   congr 1
@@ -233,29 +235,29 @@ theorem stratificationLimitCone_π_app (E : Finset A) :
 direct-limit structure map. -/
 theorem closedLimitCone_π_app (E : Finset A) :
     (closedLimitCone (A := A)).π.app (Opposite.op E) =
-      Spec.map ((ringDirectLimitCocone (closedSectionDiagram (A := A))).ι.app E) :=
+      AlgebraicGeometry.Spec.map ((ringDirectLimitCocone (closedSectionDiagram (A := A))).ι.app E) :=
   rfl
 
 /-- Global sections of a closed immersion of affine schemes are surjective. -/
 theorem closedStrataMap_appTop_surjective (E : Finset A) :
     Function.Surjective (closedStrataMap E).appTop := by
-  have : IsClosedImmersion (closedStrataMap E) := closedStrataMap_isClosedImmersion E
-  exact (IsClosedImmersion.isAffine_surjective_of_isAffine (closedStrataMap E)).2
+  have : AlgebraicGeometry.IsClosedImmersion (closedStrataMap E) := closedStrataMap_isClosedImmersion E
+  exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (closedStrataMap E)).2
 
 /-- The ring map from `A_E` to the global sections of the closed stratum `Z_E`. -/
 def closedStrataRingMap (E : Finset A) :
     CommRingCat.of (stratificationRing E) ⟶ (closedSectionDiagram (A := A)).obj E :=
-  (Scheme.ΓSpecIso (.of (stratificationRing E))).inv ≫ (closedStrataMap E).appTop
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of (stratificationRing E))).inv ≫ (closedStrataMap E).appTop
 
 /-- The ring map onto the sections of a closed stratum is surjective. -/
 theorem closedStrataRingMap_surjective (E : Finset A) :
     Function.Surjective (closedStrataRingMap E).hom := by
   intro y
   obtain ⟨z, hz⟩ := closedStrataMap_appTop_surjective E y
-  refine ⟨(Scheme.ΓSpecIso (.of (stratificationRing E))).hom.hom z, ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of (stratificationRing E))).hom.hom z, ?_⟩
   change (closedStrataMap E).appTop.hom
-      ((Scheme.ΓSpecIso (.of (stratificationRing E))).inv.hom
-        ((Scheme.ΓSpecIso (.of (stratificationRing E))).hom.hom z)) = y
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (stratificationRing E))).inv.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (stratificationRing E))).hom.hom z)) = y
   rw [Iso.hom_inv_id_apply]
   exact hz
 
@@ -266,13 +268,13 @@ theorem closedStrataRingMap_naturality (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂
     (closedStrataRingMap E₂).hom (stratificationRingMap E₁ E₂ h x) =
       ((closedSectionDiagram (A := A)).map (homOfLE h)).hom ((closedStrataRingMap E₁).hom x) := by
   have ht : (closedStrataMap E₁).appTop ≫ (closedStrataTransition E₁ E₂ h).val.appTop =
-      (Spec.map (CommRingCat.ofHom (stratificationRingMap E₁ E₂ h))).appTop ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationRingMap E₁ E₂ h))).appTop ≫
         (closedStrataMap E₂).appTop :=
-    congrArg Scheme.Hom.appTop (closedStrataTransition E₁ E₂ h).property
+    congrArg AlgebraicGeometry.Scheme.Hom.appTop (closedStrataTransition E₁ E₂ h).property
   have hmap : CommRingCat.ofHom (stratificationRingMap E₁ E₂ h) ≫ closedStrataRingMap E₂ =
       closedStrataRingMap E₁ ≫ (closedStrataTransition E₁ E₂ h).val.appTop := by
     dsimp only [closedStrataRingMap]
-    rw [← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc, ← ht, ← Category.assoc]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc, ← ht, ← Category.assoc]
   simpa only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply,
     closedSectionDiagram_map] using congr($(hmap).hom x)
 
@@ -328,24 +330,24 @@ theorem closedStrataRingMap_comp_ι (E : Finset A) :
     stratificationColimitMap, ringDirectLimitCocone]
 
 /-- The spectrum `X_w` of the colimit of the finite stratification rings. -/
-abbrev stratificationLimitScheme : Scheme.{u} :=
-  Spec (.of (stratificationColimitRing (A := A)))
+abbrev stratificationLimitScheme : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (stratificationColimitRing (A := A)))
 
 /-- The canonical limiting diagram of finite stratifications and its closed subdiagram. The
 stage identifications specify the transition maps, and the cones exhibit `X_w` and `Z` as the
 respective limits. -/
 structure StratificationLimit (A : Type u) [CommRing A] where
   /-- The inverse system of finite stratification schemes. -/
-  schemeDiagram : (Finset A)ᵒᵖ ⥤ Scheme.{u}
+  schemeDiagram : (Finset A)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}
   /-- Its identification with the schemes `X_E`. -/
   schemeStage : ∀ E : Finset A,
-    schemeDiagram.obj (Opposite.op E) ≅ Spec (.of (stratificationRing E))
+    schemeDiagram.obj (Opposite.op E) ≅ AlgebraicGeometry.Spec (.of (stratificationRing E))
   /-- The specified transition map between stages. -/
   schemeTransition : ∀ (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂),
     schemeDiagram.map (homOfLE h).op ≫ (schemeStage E₁).hom =
       (schemeStage E₂).hom ≫ stratificationSchemeMap E₁ E₂ h
   /-- The inverse system of finite closed strata. -/
-  closedDiagram : (Finset A)ᵒᵖ ⥤ Scheme.{u}
+  closedDiagram : (Finset A)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}
   /-- Its identification with the schemes `Z_E`. -/
   closedStage : ∀ E : Finset A, closedDiagram.obj (Opposite.op E) ≅ closedStrata E
   /-- The specified transition map between closed strata. -/
@@ -358,11 +360,11 @@ structure StratificationLimit (A : Type u) [CommRing A] where
   /-- The projection is induced by the colimit-ring map at each stage. -/
   schemeProjection_spec : ∀ E : Finset A,
     schemeProjection.app (Opposite.op E) ≫ (schemeStage E).hom =
-      Spec.map (CommRingCat.ofHom (stratificationColimitMap E))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitMap E))
   /-- `Spec A_w` is the limit of the finite-stage schemes. -/
   schemeIsLimit : IsLimit (Cone.mk (stratificationLimitScheme (A := A)) schemeProjection)
   /-- The limiting closed subscheme `Z`. -/
-  closedScheme : Scheme.{u}
+  closedScheme : AlgebraicGeometry.Scheme.{u}
   /-- The canonical cone from `Z` to the finite closed strata. -/
   closedProjection : (Functor.const (Finset A)ᵒᵖ).obj closedScheme ⟶ closedDiagram
   /-- `Z` is the limit of the finite closed strata. -/
@@ -374,7 +376,7 @@ structure StratificationLimit (A : Type u) [CommRing A] where
     inclusion ≫ schemeProjection.app (Opposite.op E) ≫ (schemeStage E).hom =
       closedProjection.app (Opposite.op E) ≫ (closedStage E).hom ≫ closedStrataMap E
   /-- The limit of the closed strata is a closed subscheme. -/
-  isClosedImmersion : IsClosedImmersion inclusion
+  isClosedImmersion : AlgebraicGeometry.IsClosedImmersion inclusion
 
 /-- **Stacks 0974.** The canonical closed subscheme `Z = lim Z_E` of
 `X_w = Spec A_w = lim X_E`. -/
@@ -388,7 +390,7 @@ def stratificationLimit : StratificationLimit A := by
         closedDiagram := closedSchemeDiagram (A := A)
         closedStage := fun E => by
           have := closedStrata_isAffine E
-          exact (Scheme.isoSpec (closedStrata E)).symm
+          exact (AlgebraicGeometry.Scheme.isoSpec (closedStrata E)).symm
         closedTransition := ?_
         schemeProjection := (stratificationLimitCone (A := A)).π
         schemeProjection_spec := ?_
@@ -396,7 +398,7 @@ def stratificationLimit : StratificationLimit A := by
         closedScheme := (closedLimitCone (A := A)).pt
         closedProjection := (closedLimitCone (A := A)).π
         closedIsLimit := ?_
-        inclusion := Spec.map (CommRingCat.ofHom
+        inclusion := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (stratificationLimitToClosedLimitRingMap (A := A)))
         inclusion_spec := ?_
         isClosedImmersion := ?_ }
@@ -406,15 +408,15 @@ def stratificationLimit : StratificationLimit A := by
   · intro E₁ E₂ h
     have := closedStrata_isAffine E₁
     have := closedStrata_isAffine E₂
-    have hIso := Scheme.isoSpec_inv_naturality (closedStrataTransition E₁ E₂ h).val
-    change Spec.map ((closedSectionDiagram (A := A)).map (homOfLE h)) ≫
-        (Scheme.isoSpec (closedStrata E₁)).inv =
-      (Scheme.isoSpec (closedStrata E₂)).inv ≫ (closedStrataTransition E₁ E₂ h).val
+    have hIso := AlgebraicGeometry.Scheme.isoSpec_inv_naturality (closedStrataTransition E₁ E₂ h).val
+    change AlgebraicGeometry.Spec.map ((closedSectionDiagram (A := A)).map (homOfLE h)) ≫
+        (AlgebraicGeometry.Scheme.isoSpec (closedStrata E₁)).inv =
+      (AlgebraicGeometry.Scheme.isoSpec (closedStrata E₂)).inv ≫ (closedStrataTransition E₁ E₂ h).val
     rw [closedSectionDiagram_map]
     exact hIso
   · intro E
-    change Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) ≫ 𝟙 _ =
-      Spec.map (CommRingCat.ofHom (stratificationColimitMap E))
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) ≫ 𝟙 _ =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitMap E))
     simp
   · change IsLimit (stratificationLimitCone (A := A))
     exact stratificationLimitCone_isLimit (A := A)
@@ -422,33 +424,33 @@ def stratificationLimit : StratificationLimit A := by
     exact closedLimitCone_isLimit (A := A)
   · intro E
     have := closedStrata_isAffine E
-    have hspec : Spec.map (closedStrataRingMap E) =
-        (Scheme.isoSpec (closedStrata E)).inv ≫ closedStrataMap E := by
-      change Spec.map ((Scheme.ΓSpecIso (CommRingCat.of (stratificationRing E))).inv ≫
+    have hspec : AlgebraicGeometry.Spec.map (closedStrataRingMap E) =
+        (AlgebraicGeometry.Scheme.isoSpec (closedStrata E)).inv ≫ closedStrataMap E := by
+      change AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (stratificationRing E))).inv ≫
         (closedStrataMap E).appTop) = _
-      rw [Spec.map_comp, ← Scheme.isoSpec_Spec_inv]
-      exact Scheme.isoSpec_inv_naturality (closedStrataMap E)
+      rw [AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Scheme.isoSpec_Spec_inv]
+      exact AlgebraicGeometry.Scheme.isoSpec_inv_naturality (closedStrataMap E)
     have e1 : (stratificationLimitCone (A := A)).π.app (Opposite.op E) ≫ 𝟙 _ =
-        Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) :=
       (Category.comp_id _).trans (stratificationLimitCone_π_app E)
     have e2 : (closedLimitCone (A := A)).π.app (Opposite.op E) ≫
-          ((Scheme.isoSpec (closedStrata E)).inv ≫ closedStrataMap E) =
-        Spec.map ((ringDirectLimitCocone (closedSectionDiagram (A := A))).ι.app E) ≫
-          Spec.map (closedStrataRingMap E) := by
+          ((AlgebraicGeometry.Scheme.isoSpec (closedStrata E)).inv ≫ closedStrataMap E) =
+        AlgebraicGeometry.Spec.map ((ringDirectLimitCocone (closedSectionDiagram (A := A))).ι.app E) ≫
+          AlgebraicGeometry.Spec.map (closedStrataRingMap E) := by
       rw [closedLimitCone_π_app, ← hspec]
-    have e3 : Spec.map (CommRingCat.ofHom (stratificationLimitToClosedLimitRingMap (A := A))) ≫
-          Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) =
-        Spec.map ((ringDirectLimitCocone (closedSectionDiagram (A := A))).ι.app E) ≫
-          Spec.map (closedStrataRingMap E) := by
-      rw [← Spec.map_comp, ← Spec.map_comp, closedStrataRingMap_comp_ι]
+    have e3 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationLimitToClosedLimitRingMap (A := A))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (stratificationColimitMap E)) =
+        AlgebraicGeometry.Spec.map ((ringDirectLimitCocone (closedSectionDiagram (A := A))).ι.app E) ≫
+          AlgebraicGeometry.Spec.map (closedStrataRingMap E) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, closedStrataRingMap_comp_ι]
       rfl
-    exact ((congrArg (fun q => Spec.map (CommRingCat.ofHom
+    exact ((congrArg (fun q => AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (stratificationLimitToClosedLimitRingMap (A := A))) ≫ q) e1).trans e3).trans e2.symm
-  · exact IsClosedImmersion.spec_of_surjective _
+  · exact AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
       (stratificationLimitToClosedLimitRingMap_surjective (A := A))
 
 /-- The limiting closed subscheme `Z = lim Z_E` of `X_w`, as a scheme in its own right. -/
-abbrev stratificationLimitClosedScheme : Scheme.{u} :=
+abbrev stratificationLimitClosedScheme : AlgebraicGeometry.Scheme.{u} :=
   (stratificationLimit (A := A)).closedScheme
 
 /-- The closed immersion `Z ⟶ X_w` of the limiting closed subscheme. -/
@@ -458,9 +460,10 @@ abbrev stratificationLimitInclusion :
 
 /-- The inclusion `Z ⟶ X_w` is a closed immersion. -/
 instance stratificationLimitInclusion_isClosedImmersion :
-    IsClosedImmersion (stratificationLimitInclusion (A := A)) :=
+    AlgebraicGeometry.IsClosedImmersion (stratificationLimitInclusion (A := A)) :=
   (stratificationLimit (A := A)).isClosedImmersion
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

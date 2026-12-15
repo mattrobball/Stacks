@@ -104,9 +104,9 @@ a fragment. 01YE, 01YF, 01YG and 01YH all remain open.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 open Opposite
-open AlgebraicGeometry.CoherentAbelian
+open _root_.Stacks.AlgebraicGeometry.CoherentAbelian
 open Stacks.AlgebraicGeometry.CoherentDevissage
 open Stacks.AlgebraicGeometry.DevissageBounded
 
@@ -131,7 +131,7 @@ attribute [local instance] hasFiniteBiproducts_modules
 /-- **A coherent module in the class carries the one-step filtration `0 ↪ N`.** -/
 theorem hasDevissageWith_single {Q : X.Modules → Prop}
     (hQ : ∀ {M N : X.Modules}, (M ≅ N) → Q M → Q N)
-    {N : X.Modules} (hN : N.IsCoherent) (hQN : Q N) : HasDevissageWith Q N :=
+    {N : X.Modules} (hN : (Root.SheafOfModules.IsCoherent N)) (hQN : Q N) : HasDevissageWith Q N :=
   have hz : IsZero (⊤_ X.Modules) := isZero_terminal
   have _hmono : Mono (0 : (⊤_ X.Modules) ⟶ N) := ⟨fun g h _ => hz.eq_of_tgt g h⟩
   have he : cokernel (0 : (⊤_ X.Modules) ⟶ N) ≅ N := cokernelZeroIsoTarget
@@ -179,10 +179,10 @@ private theorem biproduct_const_induction (N : X.Modules) (P : X.Modules → Pro
       (IH {k : J // k ≠ j} inferInstance inferInstance hsubcard))
 
 /-- **A finite biproduct of copies of a coherent module is coherent.** -/
-theorem isCoherent_biproduct_const (N : X.Modules) (hN : N.IsCoherent) :
+theorem isCoherent_biproduct_const (N : X.Modules) (hN : (Root.SheafOfModules.IsCoherent N)) :
     ∀ (n : ℕ) (J : Type) (_ : Fintype J) (_ : DecidableEq J), Fintype.card J = n →
-      (⨁ fun _ : J => N).IsCoherent :=
-  biproduct_const_induction N (fun M => M.IsCoherent) isCoherent_of_isZero
+      Root.SheafOfModules.IsCoherent ((⨁ fun _ : J => N) : X.Modules) :=
+  biproduct_const_induction N (fun M => (Root.SheafOfModules.IsCoherent M)) isCoherent_of_isZero
     (fun e => isCoherent_of_iso' e) fun J _ _ j hck =>
       isCoherent_X₂_of_shortExact (shortExact_biproduct_ι N J j) hN hck
 
@@ -190,7 +190,7 @@ theorem isCoherent_biproduct_const (N : X.Modules) (hN : N.IsCoherent) :
 dévissage filtration with quotients in `Q`** — the filtration by the factors. -/
 theorem hasDevissageWith_biproduct_const {Q : X.Modules → Prop}
     (hQ : ∀ {M N : X.Modules}, (M ≅ N) → Q M → Q N)
-    (N : X.Modules) (hN : N.IsCoherent) (hQN : Q N) :
+    (N : X.Modules) (hN : (Root.SheafOfModules.IsCoherent N)) (hQN : Q N) :
     ∀ (n : ℕ) (J : Type) (_ : Fintype J) (_ : DecidableEq J), Fintype.card J = n →
       HasDevissageWith Q (⨁ fun _ : J => N) :=
   biproduct_const_induction N (HasDevissageWith Q) hasDevissageWith_of_isZero
@@ -212,8 +212,8 @@ def pushforwardCoproductConstIso {W : Scheme.{u}} (i : W ⟶ X) (M : W.Modules) 
 /-- **The direct image of a finite coproduct of copies of a module is coherent** as soon as the
 direct image of that module is. -/
 theorem isCoherent_pushforward_coproduct_const {W : Scheme.{u}} (i : W ⟶ X) (M : W.Modules)
-    (hM : ((Scheme.Modules.pushforward i).obj M).IsCoherent) (r : ℕ) :
-    ((Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => M)).IsCoherent :=
+    (hM : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj M))) (r : ℕ) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => M))) :=
   isCoherent_of_iso' (pushforwardCoproductConstIso i M r)
     (isCoherent_biproduct_const _ hM r (Fin r) inferInstance inferInstance (Fintype.card_fin r))
 
@@ -238,7 +238,7 @@ it. -/
 theorem hasDevissageWith_pushforward_coproduct_const {Q : X.Modules → Prop}
     (hQ : ∀ {M N : X.Modules}, (M ≅ N) → Q M → Q N)
     {W : Scheme.{u}} (i : W ⟶ X) (M : W.Modules)
-    (hMc : ((Scheme.Modules.pushforward i).obj M).IsCoherent)
+    (hMc : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj M)))
     (hQM : Q ((Scheme.Modules.pushforward i).obj M)) (r : ℕ) :
     HasDevissageWith Q ((Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => M)) :=
   hasDevissageWith_of_iso (pushforwardCoproductConstIso i M r).symm
@@ -249,7 +249,7 @@ theorem hasDevissageWith_pushforward_coproduct_const {Q : X.Modules → Prop}
 class `Stacks.AlgebraicGeometry.DevissageBounded.IsIdealPushforward` — by definition, with the
 identity isomorphism. -/
 theorem isIdealPushforward_pushforward {W : Scheme.{u}} (i : W ⟶ X) (hi : IsClosedImmersion i)
-    (hW : IsIntegral W) (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
+    (hW : AlgebraicGeometry.IsIntegral W) (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
     (hIq : I.toSheafOfModules.IsQuasicoherent) :
     IsIdealPushforward ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) :=
   ⟨W, i, hi, hW, I, hIq, ⟨Iso.refl _⟩⟩
@@ -258,7 +258,7 @@ theorem isIdealPushforward_pushforward {W : Scheme.{u}} (i : W ⟶ X) (hi : IsCl
 lies in `S` lies in the confined class
 `Stacks.AlgebraicGeometry.ConfinedDevissage.IsIdealPushforwardIn S`. -/
 theorem isIdealPushforwardIn_pushforward {S : Set X} {W : Scheme.{u}} (i : W ⟶ X)
-    (hi : IsClosedImmersion i) (hW : IsIntegral W)
+    (hi : IsClosedImmersion i) (hW : AlgebraicGeometry.IsIntegral W)
     (I : (SheafOfModules.unit W.ringCatSheaf).Submodule)
     (hIq : I.toSheafOfModules.IsQuasicoherent) (hr : Set.range i.base ⊆ S) :
     ConfinedDevissage.IsIdealPushforwardIn S
@@ -347,13 +347,13 @@ Tag 01YE alone. What it removes from the standing hypothesis is exactly the filt
 which is now proved. -/
 def HasKilledIdealCoproductSub (X : Scheme.{u}) : Prop :=
   ∀ Z : Closeds X, IsIrreducible (Z : Set X) →
-    ∀ Q : X.Modules, Q.IsQuasicoherent → Q.IsCoherent →
+    ∀ Q : X.Modules, Q.IsQuasicoherent → (Root.SheafOfModules.IsCoherent Q) →
       (∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-          (⊤ : Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
-      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : IsIntegral W) (r : ℕ)
+          (⊤ : _root_.Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
+      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : AlgebraicGeometry.IsIntegral W) (r : ℕ)
         (I : (SheafOfModules.unit W.ringCatSheaf).Submodule),
         I.toSheafOfModules.IsQuasicoherent ∧
-          ((Scheme.Modules.pushforward i).obj I.toSheafOfModules).IsCoherent ∧
+          (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) ∧
           ∃ φ : (Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ Q,
             Mono φ ∧ SheafOfModules.supp (cokernel φ) ⊂ (Z : Set X)
 
@@ -370,10 +370,10 @@ theorem hasKilledIdealDevissage_of_hasKilledIdealCoproductSub
     (h : HasKilledIdealCoproductSub X) : HasKilledIdealDevissage X := by
   intro Z hZirr Q hQq hQc hkill
   obtain ⟨W, i, hi, hW, r, I, hIq, hIc, φ, hmono, hsupp⟩ := h Z hZirr Q hQq hQc hkill
-  have hAc : ((Scheme.Modules.pushforward i).obj
-      (∐ fun _ : Fin r => I.toSheafOfModules)).IsCoherent :=
+  have hAc : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+      (∐ fun _ : Fin r => I.toSheafOfModules))) :=
     isCoherent_pushforward_coproduct_const i I.toSheafOfModules hIc r
-  have hCc : (cokernel φ).IsCoherent := isCoherent_cokernel' φ hAc hQc
+  have hCc : (Root.SheafOfModules.IsCoherent (cokernel φ)) := isCoherent_cokernel' φ hAc hQc
   refine hasDevissageWith_trans' isIdealPushforward_or_supp_ssubset_of_iso' φ hQc ?_ ?_
   · exact hasDevissageWith_pushforward_coproduct_const isIdealPushforward_or_supp_ssubset_of_iso'
       i I.toSheafOfModules hIc
@@ -389,14 +389,14 @@ on `Z`, whose range is `Z` — and it is what [Stacks, Tag 01YH] consumes, throu
 The caveats recorded on `HasKilledIdealCoproductSub` apply verbatim here. -/
 def HasKilledIdealCoproductSubIn (X : Scheme.{u}) : Prop :=
   ∀ Z : Closeds X, IsIrreducible (Z : Set X) →
-    ∀ Q : X.Modules, Q.IsQuasicoherent → Q.IsCoherent →
+    ∀ Q : X.Modules, Q.IsQuasicoherent → (Root.SheafOfModules.IsCoherent Q) →
       (∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-          (⊤ : Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
-      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : IsIntegral W) (r : ℕ)
+          (⊤ : _root_.Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
+      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : AlgebraicGeometry.IsIntegral W) (r : ℕ)
         (I : (SheafOfModules.unit W.ringCatSheaf).Submodule),
         I.toSheafOfModules.IsQuasicoherent ∧
           Set.range i.base ⊆ (Z : Set X) ∧
-          ((Scheme.Modules.pushforward i).obj I.toSheafOfModules).IsCoherent ∧
+          (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) ∧
           ∃ φ : (Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ Q,
             Mono φ ∧ SheafOfModules.supp (cokernel φ) ⊂ (Z : Set X)
 
@@ -408,10 +408,10 @@ theorem hasKilledIdealDevissageIn_of_hasKilledIdealCoproductSubIn
     (h : HasKilledIdealCoproductSubIn X) : HasKilledIdealDevissageIn X := by
   intro Z hZirr Q hQq hQc hkill
   obtain ⟨W, i, hi, hW, r, I, hIq, hrange, hIc, φ, hmono, hsupp⟩ := h Z hZirr Q hQq hQc hkill
-  have hAc : ((Scheme.Modules.pushforward i).obj
-      (∐ fun _ : Fin r => I.toSheafOfModules)).IsCoherent :=
+  have hAc : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+      (∐ fun _ : Fin r => I.toSheafOfModules))) :=
     isCoherent_pushforward_coproduct_const i I.toSheafOfModules hIc r
-  have hCc : (cokernel φ).IsCoherent := isCoherent_cokernel' φ hAc hQc
+  have hCc : (Root.SheafOfModules.IsCoherent (cokernel φ)) := isCoherent_cokernel' φ hAc hQc
   refine hasDevissageWith_trans' isIdealPushforwardIn_or_supp_ssubset_of_iso φ hQc ?_ ?_
   · exact hasDevissageWith_pushforward_coproduct_const
       isIdealPushforwardIn_or_supp_ssubset_of_iso i I.toSheafOfModules hIc
@@ -426,17 +426,17 @@ integral closed subscheme, holds on every coherent module.
 This is the statement of Tag 01YG verbatim with the single added hypothesis
 `HasKilledIdealCoproductSub X`, which replaces the `HasKilledIdealDevissage X` of
 `Stacks.AlgebraicGeometry.IrreducibleDevissage.property_of_hasKilledIdealDevissage`. -/
-theorem property_of_hasKilledIdealCoproductSub (X : Scheme.{u}) [IsNoetherian X]
+theorem property_of_hasKilledIdealCoproductSub (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (h : HasKilledIdealCoproductSub X)
     (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F :=
   property_of_hasKilledIdealDevissage X
     (hasKilledIdealDevissage_of_hasKilledIdealCoproductSub h) P hzero hext hideal
 

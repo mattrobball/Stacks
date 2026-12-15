@@ -41,21 +41,23 @@ comparison across that renaming is
 * [Stacks Project, Tag 06YJ](https://stacks.math.columbia.edu/tag/06YJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Extension of scalars is additive, being a left adjoint.  Re-attached as a local instance by
 every file downstream of this one. -/
@@ -74,7 +76,7 @@ local instance additive_pullbackModules_ofRepresentedSpaceMap {V V' : BigFppfOve
 /-- The associated-module functor of an affine representable is additive, at the spelling used
 downstream. -/
 local instance additive_associated_ofAffineRepresentable (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
     (representedAffineAssociated B S hS V).Additive :=
   additive_representedAffineAssociated B S hS V
 
@@ -166,3 +168,4 @@ theorem representedAffineDerivedExtensionCompIso_comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

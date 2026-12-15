@@ -103,15 +103,17 @@ the positive fact that the fibre is finite locally free of a rank at most `n`.
 * [Stacks Project, Tag 03BU](https://stacks.math.columbia.edu/tag/03BU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Pullback instances of `FibreDegreeStratification`, which instance search does not find
 under Lean v4.35.0. -/
@@ -147,12 +149,12 @@ isomorphism of objects of the slice induced by `e` and the functoriality of `X`.
 theorem exists_fieldValuedPoint_comp_eq
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {k : Type u} [Field k]
     (T : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
     (ξ : yoneda.obj T ⟶ X) :
     ∃ (p : FieldValuedPoint B S hS X)
       (ε : T ≅ FieldValuedPoint.siteObject B S hS X p),
       yoneda.map ε.hom ≫ yonedaEquiv.symm p.value = ξ := by
-  have hk : B.Contains (Spec (CommRingCat.of k)) := by
+  have hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)) := by
     unfold BigFppfSite.Contains
     rw [← Scheme.size_congr e]
     exact T.left.property
@@ -190,7 +192,7 @@ representing the fibre over `a` becomes, after composing its right-hand leg with
 pullback of the cospan of which the fibre over `yoneda.map i.hom ≫ a` is the first. -/
 theorem presheafFibreProperty_iff_of_precomp_iso
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V A A' : BigFppfOver B S hS}
-    {P : MorphismProperty Scheme.{u}} [P.RespectsIso] [P.IsStableUnderBaseChange]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso] [P.IsStableUnderBaseChange]
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (a : yoneda.obj A ⟶ X) (i : A' ≅ A) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
@@ -239,27 +241,27 @@ which `AlgebraicGeometry.Space.HasUniversallyBoundedFibers` quantifies, by
 `AlgebraicGeometry.Space.presheafFibreProperty_iff_of_precomp_iso`. The remaining hypothesis
 `h086R` is Tag 086R, the same stratification for a morphism of schemes. -/
 theorem exists_antitone_openSubspaces_iff_fibreDegree_ge_siteDatum_of_h086R
-    (h086R : ∀ {Z Y : Scheme.{u}} (g : Z ⟶ Y), Flat g → LocallyOfFinitePresentation g →
-      _root_.AlgebraicGeometry.IsSeparated g → LocallyQuasiFinite g →
+    (h086R : ∀ {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y), AlgebraicGeometry.Flat g → AlgebraicGeometry.LocallyOfFinitePresentation g →
+      _root_.AlgebraicGeometry.IsSeparated g → AlgebraicGeometry.LocallyQuasiFinite g →
       ∃ V : ℕ → Y.Opens, V 0 = ⊤ ∧ Antitone V ∧
-        ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : Spec (.of k) ⟶ Y),
-          (∃ h : Spec (.of k) ⟶ (V d).toScheme, h ≫ (V d).ι = c) ↔
+        ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : AlgebraicGeometry.Spec (.of k) ⟶ Y),
+          (∃ h : AlgebraicGeometry.Spec (.of k) ⟶ (V d).toScheme, h ≫ (V d).ι = c) ↔
             (¬ _root_.AlgebraicGeometry.IsFinite (pullback.fst c g) ∨
               ∃ r : ℕ, d ≤ r ∧
                 Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst c g) r))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (V : BigFppfOver B S hS) (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (f : yoneda.obj V ⟶ X)
-    (hfetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hfetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     ∃ U : ℕ → Subfunctor X,
       (∀ d, IsOpenSubspace B S hS (U d)) ∧ U 0 = ⊤ ∧ Antitone U ∧
       ∀ (d : ℕ) (k : Type u) (_ : Field k) (T : BigFppfOver B S hS),
-        ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) →
+        ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) →
         ∀ ξ : yoneda.obj T ⟶ X,
           (∃ g : yoneda.obj T ⟶ (U d).toFunctor, g ≫ (U d).ι = ξ) ↔
           (¬ (MorphismProperty.inverseImage
-                (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+                (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
                 (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst ξ f) ∨
             ∃ r : ℕ, d ≤ r ∧
               (MorphismProperty.inverseImage
@@ -268,9 +270,9 @@ theorem exists_antitone_openSubspaces_iff_fibreDegree_ge_siteDatum_of_h086R
   have hrep : yoneda.relativelyRepresentable f :=
     relativelyRepresentable_of_isAlgebraicSpace B S hS hX f
   have _hfinIso : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-      (P := (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}))
+      (P := (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   have hEtale : IsEtale B S hS f := isEtale_of_presheaf_etale B S hS hfetale
   obtain ⟨U, hUopen, hU0, hUanti, hUiff⟩ :=
     exists_antitone_openSubspaces_iff_fibreDegree_ge_of_h086R B S hS h086R hX V f
@@ -281,7 +283,7 @@ theorem exists_antitone_openSubspaces_iff_fibreDegree_ge_siteDatum_of_h086R
   refine ⟨U, hUopen, hU0, hUanti, fun d k _ T e ξ => ?_⟩
   obtain ⟨p, ε, hpε⟩ := exists_fieldValuedPoint_comp_eq B S hS T e ξ
   have htrans1 := presheafFibreProperty_iff_of_precomp_iso B S hS
-    (P := (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})) f hrep
+    (P := (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) f hrep
     (yonedaEquiv.symm p.value) ε
   have htrans2 : ∀ r : ℕ, _ ↔ _ := fun r => presheafFibreProperty_iff_of_precomp_iso B S hS
     (P := Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r) f hrep
@@ -319,18 +321,18 @@ theorem hasUniversallyBoundedFibers_restrict_of_forall_not_factorsThrough
     (hj : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
     (n : ℕ) (G : Subfunctor X)
     (hG : ∀ (k : Type u) (_ : Field k) (T : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         (∃ g : yoneda.obj T ⟶ G.toFunctor, g ≫ G.ι = ξ) ↔
         (¬ (MorphismProperty.inverseImage
-              (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+              (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst ξ f) ∨
           ∃ r : ℕ, n + 1 ≤ r ∧
             (MorphismProperty.inverseImage
               (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r)
               (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst ξ f)))
     (hempty : ∀ (k : Type u) (_ : Field k) (T : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         ¬ ∃ g : yoneda.obj T ⟶ G.toFunctor, g ≫ G.ι = ξ) :
     HasUniversallyBoundedFibers B S hS W (yoneda.map j ≫ f) :=
@@ -340,3 +342,4 @@ theorem hasUniversallyBoundedFibers_restrict_of_forall_not_factorsThrough
 end AlgebraicGeometry.Space
 
 end
+end Stacks

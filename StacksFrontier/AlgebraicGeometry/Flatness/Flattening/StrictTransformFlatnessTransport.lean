@@ -70,10 +70,11 @@ composite-centre material in
 * [Stacks Project, Tag 05B9](https://stacks.math.columbia.edu/tag/05B9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
@@ -238,7 +239,7 @@ theorem nonempty_pullback_strictTransformSheaf_iso_of_flat {Y T : Scheme.{u}} (f
       (exceptionalIdeal I)).ι :=
     isAffineHom_preimage_ι (pullback.snd f (blowUpToBase I)) (exceptionalIdeal I).support.compl
   refine ⟨?_⟩
-  change (Scheme.Modules.pullback k).obj (cokernel (supportedSectionsι
+  change (Scheme.Modules.pullback k).obj (cokernel (AlgebraicGeometry.Scheme.Modules.supportedSectionsι
       (Stacks.StrictTransform.exceptionalPreimage f (blowUpToBase I) (exceptionalIdeal I))
       ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F))) ≅ _
   rw [Stacks.StrictTransform.exceptionalPreimage_eq_compl f (blowUpToBase I) (exceptionalIdeal I)]
@@ -385,3 +386,4 @@ theorem exists_isOpenImmersion_strictTransformSheaf_iso_restrict (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

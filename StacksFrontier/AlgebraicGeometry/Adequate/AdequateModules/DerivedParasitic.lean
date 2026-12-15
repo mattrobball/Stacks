@@ -87,39 +87,39 @@ section Triangulated
 variable {A A' : Type*} [Category A] [Abelian A] [HasDerivedCategory A]
   [Category A'] [Abelian A'] [HasDerivedCategory A']
   {P : ObjectProperty A} {Q : ObjectProperty A'}
-  [(derivedCategoryB P).IsTriangulated] [(derivedCategoryB Q).IsTriangulated]
+  [(Stacks.DerivedCategoryB.derivedCategoryB P).IsTriangulated] [(Stacks.DerivedCategoryB.derivedCategoryB Q).IsTriangulated]
 
 section Right
 
 variable (R : DerivedCategory A ⥤ DerivedCategory A')
-  (hR : ∀ K : DerivedCategory A, derivedCategoryB P K → derivedCategoryB Q (R.obj K))
+  (hR : ∀ K : DerivedCategory A, Stacks.DerivedCategoryB.derivedCategoryB P K → Stacks.DerivedCategoryB.derivedCategoryB Q (R.obj K))
   [R.CommShift ℤ]
 
 /-- The restriction of a functor commuting with the shifts commutes with the shifts. -/
-public instance commShift_liftRight : (liftRight R hR).CommShift ℤ :=
-  inferInstanceAs (((derivedCategoryB Q).lift _ _).CommShift ℤ)
+public instance _root_.Stacks.DerivedCategoryB.commShift_liftRight : (Stacks.DerivedCategoryB.liftRight R hR).CommShift ℤ :=
+  inferInstanceAs (((Stacks.DerivedCategoryB.derivedCategoryB Q).lift _ _).CommShift ℤ)
 
 /-- The restriction of a triangulated functor to two triangulated subcategories `D_B` it
 preserves is triangulated. -/
-public instance isTriangulated_liftRight [R.IsTriangulated] : (liftRight R hR).IsTriangulated :=
-  inferInstanceAs ((derivedCategoryB Q).lift _ _).IsTriangulated
+public instance _root_.Stacks.DerivedCategoryB.isTriangulated_liftRight [R.IsTriangulated] : (Stacks.DerivedCategoryB.liftRight R hR).IsTriangulated :=
+  inferInstanceAs ((Stacks.DerivedCategoryB.derivedCategoryB Q).lift _ _).IsTriangulated
 
 end Right
 
 section Left
 
 variable (L : DerivedCategory A' ⥤ DerivedCategory A)
-  (hL : ∀ K : DerivedCategory A', derivedCategoryB Q K → derivedCategoryB P (L.obj K))
+  (hL : ∀ K : DerivedCategory A', Stacks.DerivedCategoryB.derivedCategoryB Q K → Stacks.DerivedCategoryB.derivedCategoryB P (L.obj K))
   [L.CommShift ℤ]
 
 /-- The restriction of a functor commuting with the shifts commutes with the shifts. -/
-public instance commShift_liftLeft : (liftLeft L hL).CommShift ℤ :=
-  inferInstanceAs (((derivedCategoryB P).lift _ _).CommShift ℤ)
+public instance _root_.Stacks.DerivedCategoryB.commShift_liftLeft : (Stacks.DerivedCategoryB.liftLeft L hL).CommShift ℤ :=
+  inferInstanceAs (((Stacks.DerivedCategoryB.derivedCategoryB P).lift _ _).CommShift ℤ)
 
 /-- The restriction of a triangulated functor to two triangulated subcategories `D_B` it
 preserves is triangulated. -/
-public instance isTriangulated_liftLeft [L.IsTriangulated] : (liftLeft L hL).IsTriangulated :=
-  inferInstanceAs ((derivedCategoryB P).lift _ _).IsTriangulated
+public instance _root_.Stacks.DerivedCategoryB.isTriangulated_liftLeft [L.IsTriangulated] : (Stacks.DerivedCategoryB.liftLeft L hL).IsTriangulated :=
+  inferInstanceAs ((Stacks.DerivedCategoryB.derivedCategoryB P).lift _ _).IsTriangulated
 
 end Left
 
@@ -129,12 +129,12 @@ variable (G : A ⥤ A') [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteC
   [Q.IsClosedUnderIsomorphisms] (hGQ : ∀ X : A, P X → Q (G.obj X))
 
 /-- The functor `D_B(A) ⥤ D_B'(A')` induced by an exact functor commutes with the shifts. -/
-public instance commShift_mapDerivedCategoryB : (mapDerivedCategoryB G hGQ).CommShift ℤ :=
-  inferInstanceAs (((derivedCategoryB Q).lift _ _).CommShift ℤ)
+public instance _root_.Stacks.DerivedCategoryB.commShift_mapDerivedCategoryB : (Stacks.DerivedCategoryB.mapDerivedCategoryB G hGQ).CommShift ℤ :=
+  inferInstanceAs (((Stacks.DerivedCategoryB.derivedCategoryB Q).lift _ _).CommShift ℤ)
 
 /-- The functor `D_B(A) ⥤ D_B'(A')` induced by an exact functor is triangulated. -/
-public instance isTriangulated_mapDerivedCategoryB : (mapDerivedCategoryB G hGQ).IsTriangulated :=
-  inferInstanceAs ((derivedCategoryB Q).lift _ _).IsTriangulated
+public instance _root_.Stacks.DerivedCategoryB.isTriangulated_mapDerivedCategoryB : (Stacks.DerivedCategoryB.mapDerivedCategoryB G hGQ).IsTriangulated :=
+  inferInstanceAs ((Stacks.DerivedCategoryB.derivedCategoryB Q).lift _ _).IsTriangulated
 
 end Exact
 
@@ -151,15 +151,15 @@ variable {A A' : Type*} [Category A] [Abelian A] [HasDerivedCategory A]
 /-- **The kernel of the derived functor of an exact functor.** A complex is killed by the functor
 induced on derived categories by an exact functor `G` exactly when `G` kills each of its
 cohomology objects, since `G` commutes with taking cohomology. -/
-public theorem isZero_mapDerivedCategory_obj_iff (K : DerivedCategory A) :
+public theorem _root_.Stacks.DerivedCategoryB.isZero_mapDerivedCategory_obj_iff (K : DerivedCategory A) :
     IsZero (G.mapDerivedCategory.obj K) ↔
       ∀ n : ℤ, IsZero (G.obj ((DerivedCategory.homologyFunctor A n).obj K)) := by
   refine ⟨fun h n => ?_, fun h => ?_⟩
   · exact (((DerivedCategory.homologyFunctor A' n).map_isZero h)).of_iso
-      ((mapDerivedCategoryHomologyIso G n).app K).symm
+      ((Stacks.DerivedCategoryB.mapDerivedCategoryHomologyIso G n).app K).symm
   · have hK : ∀ n : ℤ, IsZero ((DerivedCategory.homologyFunctor A' n).obj
         (G.mapDerivedCategory.obj K)) :=
-      fun n => (h n).of_iso ((mapDerivedCategoryHomologyIso G n).app K)
+      fun n => (h n).of_iso ((Stacks.DerivedCategoryB.mapDerivedCategoryHomologyIso G n).app K)
     have : IsIso (0 : G.mapDerivedCategory.obj K ⟶ G.mapDerivedCategory.obj K) :=
       (DerivedCategory.isIso_iff A' _).2 fun n => (hK n).isIso (hK n) _
     exact (IsZero.iff_id_eq_zero _).2 ((cancel_mono
@@ -170,12 +170,12 @@ variable {P : ObjectProperty A} {Q : ObjectProperty A'} [Q.IsClosedUnderIsomorph
 
 /-- A complex of `D_B(A)` is killed by the functor `D_B(A) ⥤ D_B'(A')` induced by an exact
 functor `G` exactly when `G` kills each of its cohomology objects. -/
-public theorem isZero_mapDerivedCategoryB_obj_iff (K : (derivedCategoryB P).FullSubcategory) :
-    IsZero ((mapDerivedCategoryB G hGQ).obj K) ↔
+public theorem _root_.Stacks.DerivedCategoryB.isZero_mapDerivedCategoryB_obj_iff (K : (Stacks.DerivedCategoryB.derivedCategoryB P).FullSubcategory) :
+    IsZero ((Stacks.DerivedCategoryB.mapDerivedCategoryB G hGQ).obj K) ↔
       ∀ n : ℤ, IsZero (G.obj ((DerivedCategory.homologyFunctor A n).obj K.obj)) := by
-  rw [← isZero_mapDerivedCategory_obj_iff G]
-  exact ⟨fun h => (derivedCategoryB Q).ι.map_isZero h,
-    fun h => IsZero.of_full_of_faithful_of_isZero (derivedCategoryB Q).ι _ h⟩
+  rw [← Stacks.DerivedCategoryB.isZero_mapDerivedCategory_obj_iff G]
+  exact ⟨fun h => (Stacks.DerivedCategoryB.derivedCategoryB Q).ι.map_isZero h,
+    fun h => IsZero.of_full_of_faithful_of_isZero (Stacks.DerivedCategoryB.derivedCategoryB Q).ι _ h⟩
 
 end Kernel
 
@@ -185,7 +185,7 @@ namespace Stacks.Adequate
 
 universe d d' u
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-! ### `D_Adeq(𝒪)` and `D_QCoh(S)` are triangulated -/
 
@@ -211,7 +211,7 @@ end Triangulated
 /-- The parasitic adequate `𝒪`-modules on a chosen big `τ`-site over `S`, as a property of all
 `𝒪`-modules: the subcategory `𝒞` of [Stacks, Tag 070X] read inside `Mod(𝒪)`. -/
 public def BigSite.parasiticModule : ObjectProperty (SheafOfModules.{u} B.structureSheaf) :=
-  fun F => IsAdequate B F ∧ IsParasitic S B.toOver F.val
+  fun F => IsAdequate B F ∧ AlgebraicGeometry.IsParasitic S B.toOver F.val
 
 /-- A module is parasitic adequate exactly when it is adequate and, as an adequate module, lies
 in the subcategory `𝒞 ⊂ Adeq(𝒪)` of [Stacks, Tag 06ZN]. -/
@@ -233,7 +233,7 @@ variable [HasSheafify B.topology AddCommGrpCat.{u}]
 /-- **The parasitic adequate modules are a weak Serre subcategory of `Mod(𝒪)`.** They are the
 kernel of the exact functor `v : Adeq(𝒪) ⥤ QCoh(𝒪_S)` inside the weak Serre subcategory
 `Adeq(𝒪)`. -/
-public theorem BigSite.isWeakSerreClass_parasiticModule : B.parasiticModule.IsWeakSerreClass := by
+public theorem BigSite.isWeakSerreClass_parasiticModule : (CategoryTheory.ObjectProperty.IsWeakSerreClass B.parasiticModule) := by
   have := adequate_isWeakSerreClass B
   have hiff := B.parasiticModule_iff_isZero
   let G := B.restrictModuleOfSheaf
@@ -316,7 +316,7 @@ public theorem BigSite.isLocalization_trW_derivedParasitic_of_adjunction
     Rf.IsLocalization ((BigSite.derivedParasitic.{d, u} B).inverseImage
       (BigSite.derivedAdequate.{u, u, d} B).ι).trW := by
   rw [← hker]
-  exact Functor.isLocalization_trW_kernel_of_leftAdjoint adj
+  exact CategoryTheory.Functor.isLocalization_trW_kernel_of_leftAdjoint adj
 
 end Stacks.Adequate
 

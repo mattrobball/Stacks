@@ -41,6 +41,7 @@ jointly surjective family of such squares are.
 * [Stacks Project, Tag 05V5](https://stacks.math.columbia.edu/tag/05V5)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -55,16 +56,17 @@ attribute [local instance] AlgebraicGeometry.Space.sheafTensor_additive_inverseI
   AlgebraicGeometry.Space.sheafTensor_obj_additive_inverseImageRingedSite_over
   AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_inverseImageRingedSite_over
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Étale morphisms do not change the stalk rings -/
 
@@ -180,7 +182,7 @@ end ModuleCat
 
 section Stalk
 
-open AlgebraicGeometry.BaseChangeTorAmplitude (hasTorAmplitudeCanonical_of_iso)
+open _root_.Stacks.AlgebraicGeometry.BaseChangeTorAmplitude (hasTorAmplitudeCanonical_of_iso)
 
 variable {X' X Y' Y : AlgebraicSpaces B S hS} (a : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
   (b : Y' ⟶ Y)
@@ -394,9 +396,9 @@ theorem isPerfectRelativeToCanonical_of_forall_isEtale {ι : Type*}
       change (BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS (Xi i).obj).map m'' ≫ p) _ = _
       rw [← hw, ← hw'']
-      simp only [Functor.map_comp, Scheme.Hom.comp_apply]
+      simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
       refine congrArg ((BigFppfOver.toScheme B S hS).map p) ?_
-      rw [← Scheme.Hom.comp_apply, ← Functor.map_comp]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp]
       rfl
   · exact hasTorAmplitude_slice_of_forall_geometricPoint f _ V lo hi hV
 
@@ -419,3 +421,4 @@ end EtaleLocal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -84,18 +84,20 @@ morphism of the site exactly when it holds for the underlying morphism of scheme
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Representable
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- The final algebraic space over `S` is a final presheaf on the big fppf site of `S`. -/
 noncomputable def terminalSpace_obj_isTerminal :
@@ -114,7 +116,7 @@ theorem iso_hom_comp_hom_eq_yoneda_map (G : Over (terminalSpace C S hS).obj)
 the sense of Stacks 03MJ, for the structure morphism of a presheaf over the final algebraic
 space over `S` represented by an object `T` of the site exactly when it holds for the structure
 morphism of `T`, read as a scheme over `S`. -/
-theorem holdsOnEveryEtaleChart_hom_iff_of_iso_yoneda {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_hom_iff_of_iso_yoneda {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P) (G : Over (terminalSpace C S hS).obj)
     (T : BigFppfOver C S hS) (e : yoneda.obj T ≅ G.left) :
     HoldsOnEveryEtaleChart C S hS P G.hom ↔ P ((toSchemeOver C S hS).obj T).hom := by
@@ -127,7 +129,7 @@ an object `T` of the site is a smooth morphism of algebraic spaces exactly when 
 over `S`. -/
 theorem isSmooth_hom_iff_smooth_of_iso_yoneda (G : Over (terminalSpace C S hS).obj)
     (T : BigFppfOver C S hS) (e : yoneda.obj T ≅ G.left) :
-    IsSmooth C S hS G.hom ↔ Smooth ((toSchemeOver C S hS).obj T).hom :=
+    IsSmooth C S hS G.hom ↔ AlgebraicGeometry.Smooth ((toSchemeOver C S hS).obj T).hom :=
   holdsOnEveryEtaleChart_hom_iff_of_iso_yoneda Smooth.isEtaleLocalOnSourceAndTarget G T e
 
 /-- The structure morphism of a presheaf over the final algebraic space over `S` represented by
@@ -136,7 +138,7 @@ when `T` is locally of finite type over `S`. -/
 theorem isLocallyOfFiniteType_hom_iff_of_iso_yoneda (G : Over (terminalSpace C S hS).obj)
     (T : BigFppfOver C S hS) (e : yoneda.obj T ≅ G.left) :
     IsLocallyOfFiniteType C S hS G.hom ↔
-      LocallyOfFiniteType ((toSchemeOver C S hS).obj T).hom :=
+      AlgebraicGeometry.LocallyOfFiniteType ((toSchemeOver C S hS).obj T).hom :=
   holdsOnEveryEtaleChart_hom_iff_of_iso_yoneda
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget G T e
 
@@ -179,16 +181,16 @@ end Representable
 section CharacteristicZero
 
 variable {k : Type u} [Field k] [CharZero k] {C : BigFppfSite.{u}}
-  {hk : C.Contains (Spec (.of k))}
+  {hk : C.Contains (AlgebraicGeometry.Spec (.of k))}
 
 /-- **Stacks 047N** for a group object over the final algebraic space over `Spec k`, `k` of
 characteristic `0`, whose underlying presheaf is represented by an object `T` of the site
 locally of finite type over `k`: its structure morphism is smooth. -/
-theorem isSmooth_hom_of_charZero_of_iso_yoneda (G : Over (terminalSpace C (Spec (.of k)) hk).obj)
-    [GrpObj G] (T : BigFppfOver C (Spec (.of k)) hk) (e : yoneda.obj T ≅ G.left)
-    (hT : LocallyOfFiniteType ((toSchemeOver C (Spec (.of k)) hk).obj T).hom) :
-    IsSmooth C (Spec (.of k)) hk G.hom := by
-  let : GrpObj (Over.mk ((toSchemeOver C (Spec (.of k)) hk).obj T).hom) :=
+theorem isSmooth_hom_of_charZero_of_iso_yoneda (G : Over (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj)
+    [GrpObj G] (T : BigFppfOver C (AlgebraicGeometry.Spec (.of k)) hk) (e : yoneda.obj T ≅ G.left)
+    (hT : AlgebraicGeometry.LocallyOfFiniteType ((toSchemeOver C (AlgebraicGeometry.Spec (.of k)) hk).obj T).hom) :
+    IsSmooth C (AlgebraicGeometry.Spec (.of k)) hk G.hom := by
+  let : GrpObj (Over.mk ((toSchemeOver C (AlgebraicGeometry.Spec (.of k)) hk).obj T).hom) :=
     grpObjOfIsoYoneda G T e
   exact (isSmooth_hom_iff_smooth_of_iso_yoneda G T e).2
     (smooth_of_groupScheme_of_charZero k _ _)
@@ -202,10 +204,10 @@ locally of finite type: its structure morphism is smooth. -/
   sga "3 VIB 1.6.1" "special case",
   sga "3 XV 6.5" "partial",
   sga "3 XVII 5.5" "partial"]
-theorem isSmooth_hom_of_charZero (G : Over (terminalSpace C (Spec (.of k)) hk).obj)
+theorem isSmooth_hom_of_charZero (G : Over (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj)
     [GrpObj G] [G.left.IsRepresentable]
-    (hlft : IsLocallyOfFiniteType C (Spec (.of k)) hk G.hom) :
-    IsSmooth C (Spec (.of k)) hk G.hom :=
+    (hlft : IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.hom) :
+    IsSmooth C (AlgebraicGeometry.Spec (.of k)) hk G.hom :=
   isSmooth_hom_of_charZero_of_iso_yoneda G _ G.left.reprW
     ((isLocallyOfFiniteType_hom_iff_of_iso_yoneda G _ G.left.reprW).1 hlft)
 
@@ -225,18 +227,18 @@ over `k`",
   sga "3 XV 6.5" "special case",
   sga "3 XVII 5.5" "more general"]
 theorem GroupAlgebraicSpace.isSmooth_of_charZero
-    (G : GroupAlgebraicSpace C (Spec (.of k)) hk (terminalSpace C (Spec (.of k)) hk).obj
-      (terminalSpace C (Spec (.of k)) hk).property)
+    (G : GroupAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj
+      (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property)
     [G.obj.X.left.IsRepresentable]
-    (hlft : IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom) :
-    IsSmooth C (Spec (.of k)) hk G.obj.X.hom :=
+    (hlft : IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom) :
+    IsSmooth C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom :=
   isSmooth_hom_of_charZero G.obj.X hlft
 
 end CharacteristicZero
 
 section GroupSchemeInSite
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- The product of the final algebraic space with a presheaf represented by an object of the site
 is represented by that object. -/
@@ -275,7 +277,7 @@ theorem GroupAlgebraicSpace.isAlgebraicSpace_ofGroupSchemeInSite (G : BigFppfOve
   isAlgebraicSpace_of_iso C S hS (GroupAlgebraicSpace.ofGroupSchemeInSiteIsoYoneda G hG)
     (isAlgebraicSpace_yoneda C S hS G)
 
-variable {k : Type u} [Field k] [CharZero k] {hk : C.Contains (Spec (.of k))}
+variable {k : Type u} [Field k] [CharZero k] {hk : C.Contains (AlgebraicGeometry.Spec (.of k))}
 
 /-- **Stacks 047N** in the formalism of group schemes, read on group algebraic spaces. Let `k`
 be a field of characteristic `0` and let `G` be a locally algebraic group scheme over `k` lying in
@@ -288,11 +290,11 @@ space over `Spec k` attached to `G` by Stacks 043I is smooth over `Spec k`. -/
   sga "3 XV 6.5" "special case",
   sga "3 XVII 5.5" "partial"]
 theorem GroupAlgebraicSpace.isSmooth_ofGroupSchemeInSite_of_charZero
-    (G : BigFppfOver C (Spec (.of k)) hk) (hG : GrpObj ((toSchemeOver C (Spec (.of k)) hk).obj G))
-    (hlft : LocallyOfFiniteType ((toSchemeOver C (Spec (.of k)) hk).obj G).hom) :
-    IsSmooth C (Spec (.of k)) hk
-      (GroupAlgebraicSpace.ofGroupSchemeInSite C (Spec (.of k)) hk
-        (terminalSpace C (Spec (.of k)) hk).obj (terminalSpace C (Spec (.of k)) hk).property
+    (G : BigFppfOver C (AlgebraicGeometry.Spec (.of k)) hk) (hG : GrpObj ((toSchemeOver C (AlgebraicGeometry.Spec (.of k)) hk).obj G))
+    (hlft : AlgebraicGeometry.LocallyOfFiniteType ((toSchemeOver C (AlgebraicGeometry.Spec (.of k)) hk).obj G).hom) :
+    IsSmooth C (AlgebraicGeometry.Spec (.of k)) hk
+      (GroupAlgebraicSpace.ofGroupSchemeInSite C (AlgebraicGeometry.Spec (.of k)) hk
+        (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property
         G hG).obj.X.hom :=
   isSmooth_hom_of_charZero_of_iso_yoneda _ G (GroupAlgebraicSpace.ofGroupSchemeInSiteIsoYoneda G hG)
     hlft
@@ -302,9 +304,10 @@ end GroupSchemeInSite
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k] [CharZero k] {C : BigFppfSite.{u}}
-  {hk : C.Contains (Spec (.of k))}
+  {hk : C.Contains (AlgebraicGeometry.Spec (.of k))}
 
 /-- **The quotient stack of a group scheme over a field of characteristic `0` is algebraic.**
 Let `k` be a field of characteristic `0`, let `G` be a group algebraic space over `Spec k`
@@ -316,14 +319,15 @@ which is a scheme locally of finite type over `k`, acting on an algebraic space 
 groupoid (`AlgebraicGeometry.Stack.isAlgebraicStack_quotientStackOfAction`), with the
 bootstrap theorem Stacks 04S6 supplied by `AlgebraicGeometry.Stack.bootstrap04S6`. -/
 theorem isAlgebraicStack_quotientStackOfAction_of_charZero
-    (G X : Over (Space.terminalSpace C (Spec (.of k)) hk).obj) [GrpObj G] [ModObj G X]
-    (hG : IsAlgebraicSpace C (Spec (.of k)) hk G.left)
-    (hX : IsAlgebraicSpace C (Spec (.of k)) hk X.left) [G.left.IsRepresentable]
-    (hlft : Space.IsLocallyOfFiniteType C (Spec (.of k)) hk G.hom) :
-    IsAlgebraicStack.{u, w} C (Spec (.of k)) hk
-      (quotientStackOfAction (Space.terminalSpace C (Spec (.of k)) hk) G X hG hX) :=
+    (G X : Over (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj) [GrpObj G] [ModObj G X]
+    (hG : IsAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk G.left)
+    (hX : IsAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk X.left) [G.left.IsRepresentable]
+    (hlft : Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.hom) :
+    IsAlgebraicStack.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk
+      (quotientStackOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G X hG hX) :=
   isAlgebraicStack_quotientStackOfAction _ G X hG hX (Space.isSmooth_hom_of_charZero G hlft)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

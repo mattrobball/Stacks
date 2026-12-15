@@ -81,15 +81,17 @@ covers no tag.
 * [Stacks Project, Tag 06Y6](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open CochainComplex.ExtendScalars
 open scoped TensorProduct
 
 universe u
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 variable {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A)
 
@@ -177,3 +179,4 @@ theorem IsTensorBaseChangeIso.hom_eq_extendScalarsMonoidalIso_hom
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

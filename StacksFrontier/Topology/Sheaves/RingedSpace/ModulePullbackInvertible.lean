@@ -26,10 +26,11 @@ Let `f : X ⟶ Y` be a morphism of ringed spaces and let `L` be an invertible sh
 * [Stacks Project, Tag 0B8K](https://stacks.math.columbia.edu/tag/0B8K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 open Stacks.SheafOfModules.Invertible (isInvertible_iff_exists_tensor_iso_unit
   isInvertible_of_tensor_iso_unit)
 
@@ -64,3 +65,4 @@ theorem modulePullback_isInvertible_scheme {X Y : Scheme.{u}} (f : X ⟶ Y) (L :
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

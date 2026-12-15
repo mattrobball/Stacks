@@ -44,7 +44,8 @@ No new public definitions are introduced.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -811,3 +812,4 @@ def restrictStablePiecesHom
 attribute [local implicit_reducible] restrictStablePiecesHom
 
 end AlgebraicGeometry.GroupoidScheme
+end Stacks

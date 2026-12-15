@@ -27,16 +27,18 @@ morphisms out of the free module of rank one.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.ToposThickening
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Model
 
@@ -96,3 +98,4 @@ theorem moduleResUnitHom_comp_mapIso_trans_hom_of_modules
 end Model
 
 end AlgebraicGeometry.Space
+end Stacks

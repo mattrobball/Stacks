@@ -57,6 +57,7 @@ scalar multiples of the identity, which is
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -139,6 +140,7 @@ end Graded
 end SymPow
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -162,14 +164,14 @@ public theorem irrelevant_le_map_gradedSymAlgMap (g : LinearMap.GeneralLinearGro
 acting on one-dimensional quotients of `V` by precomposition with `g`. -/
 public noncomputable def map (g : LinearMap.GeneralLinearGroup k V) :
     projectiveSpaceOfModule k V ⟶ projectiveSpaceOfModule k V :=
-  Proj.map (SymPow.gradedSymAlgMap (g : V →ₗ[k] V)) (irrelevant_le_map_gradedSymAlgMap k V g)
+  AlgebraicGeometry.Proj.map (SymPow.gradedSymAlgMap (g : V →ₗ[k] V)) (irrelevant_le_map_gradedSymAlgMap k V g)
 
 /-- The identity induces the identity morphism. -/
 @[simp]
 public theorem map_one : map k V 1 = 𝟙 _ := by
   unfold map
   have h : ((1 : LinearMap.GeneralLinearGroup k V) : V →ₗ[k] V) = LinearMap.id := rfl
-  simp only [h, SymPow.gradedSymAlgMap_id, Proj.map_id]
+  simp only [h, SymPow.gradedSymAlgMap_id, AlgebraicGeometry.Proj.map_id]
 
 /-- The construction is contravariantly functorial: a product acts by the composite in the
 opposite order. -/
@@ -179,7 +181,7 @@ public theorem map_mul (g h : LinearMap.GeneralLinearGroup k V) :
   have heq : ((g * h : LinearMap.GeneralLinearGroup k V) : V →ₗ[k] V) =
       (g : V →ₗ[k] V) ∘ₗ (h : V →ₗ[k] V) := rfl
   simp only [heq, SymPow.gradedSymAlgMap_comp]
-  exact Proj.map_comp _ _ (irrelevant_le_map_gradedSymAlgMap k V h)
+  exact AlgebraicGeometry.Proj.map_comp _ _ (irrelevant_le_map_gradedSymAlgMap k V h)
     (irrelevant_le_map_gradedSymAlgMap k V g)
 
 /-- A linear endomorphism which is a scalar multiple of the identity acts on the degree-`n`
@@ -240,7 +242,7 @@ public theorem map_eq_id_of_eq_smul_id (g : LinearMap.GeneralLinearGroup k V) (c
         projectiveSpaceOfModule k V ⟶ projectiveSpaceOfModule k V).base := by
     ext p
     exact hpoint p
-  apply Scheme.Hom.ext hbase
+  apply AlgebraicGeometry.Scheme.Hom.ext hbase
   intro U
   ext s : 2
   apply Subtype.ext
@@ -304,7 +306,7 @@ public abbrev ClosedPoints := {p : projectiveSpaceOfModule k V // IsClosed ({p} 
 public noncomputable instance : MulAction (ProjGenLinGroup k V) (ClosedPoints k V) :=
   let toEnd : Aut (projectiveSpaceOfModule k V) →* Function.End (ClosedPoints k V) :=
     { toFun e p := ⟨e.asIso.hom p.val, by
-        have h := (Scheme.homeoOfIso e.asIso).isClosedMap _ p.property
+        have h := (AlgebraicGeometry.Scheme.homeoOfIso e.asIso).isClosedMap _ p.property
         rw [Set.image_singleton] at h
         exact h⟩
       map_one' := funext fun _ => Subtype.ext rfl
@@ -323,3 +325,4 @@ public theorem coe_smul_closedPoints (g : ProjGenLinGroup k V) (p : ClosedPoints
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

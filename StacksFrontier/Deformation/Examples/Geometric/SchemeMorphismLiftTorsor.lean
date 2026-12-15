@@ -113,11 +113,12 @@ so that the statements of [Stacks Project, Tag 0CK2] elaborate.
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open RingedSpaceModuleAdjunction
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open Stacks.Immersion
 open Stacks.Thickenings
 
@@ -372,3 +373,4 @@ theorem exists_simplyTransitive_addAction_globalLiftsOverBase
 end Deformation.Examples
 
 end
+end Stacks

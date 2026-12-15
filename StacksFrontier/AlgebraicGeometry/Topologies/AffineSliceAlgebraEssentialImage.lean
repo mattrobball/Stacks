@@ -66,7 +66,7 @@ namespace AlgebraicGeometry
 
 /-- The unit of `AlgebraicGeometry.algΓAlgSpecAdjunction R` is an isomorphism at every object of
 `Over (Spec R)` with affine total space. -/
-instance isIso_unit_algΓAlgSpecAdjunction {R : CommRingCat.{u}} (V : Over (Spec R))
+instance _root_.Stacks.AlgebraicGeometry.isIso_unit_algΓAlgSpecAdjunction {R : CommRingCat.{u}} (V : Over (Spec R))
     [IsAffine V.left] : IsIso ((algΓAlgSpecAdjunction R).unit.app V) :=
   haveI : (algSpec R).Full := algSpec.instFull
   haveI : (algSpec R).Faithful := algSpec.instFaithful
@@ -78,48 +78,48 @@ variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left]
 /-- The equivalence of the slice of schemes at `Spec Γ(U.left, 𝒪)` with the slice of `Over S` at
 `U`: the transport along `AlgebraicGeometry.specOverAffineBaseRingIso` followed by the
 slice-of-slice equivalence. -/
-def overAffineSliceEquiv : Over (Spec (overAffineBaseRing U)) ≌ Over U :=
-  (Over.mapIso (specOverAffineBaseRingIso U)).trans (Over.iteratedSliceEquiv U).symm
+def _root_.Stacks.AlgebraicGeometry.overAffineSliceEquiv : Over (Spec (Stacks.AlgebraicGeometry.overAffineBaseRing U)) ≌ Over U :=
+  (Over.mapIso (Stacks.AlgebraicGeometry.specOverAffineBaseRingIso U)).trans (Over.iteratedSliceEquiv U).symm
 
 /-- `AlgebraicGeometry.overAffineAlgSpec` is `AlgebraicGeometry.algSpec` followed by the
 equivalence `AlgebraicGeometry.overAffineSliceEquiv`. -/
-theorem overAffineAlgSpec_eq_comp_overAffineSliceEquiv :
-    overAffineAlgSpec U =
-      algSpec (overAffineBaseRing U) ⋙ (overAffineSliceEquiv U).functor := rfl
+theorem _root_.Stacks.AlgebraicGeometry.overAffineAlgSpec_eq_comp_overAffineSliceEquiv :
+    Stacks.AlgebraicGeometry.overAffineAlgSpec U =
+      algSpec (Stacks.AlgebraicGeometry.overAffineBaseRing U) ⋙ (Stacks.AlgebraicGeometry.overAffineSliceEquiv U).functor := rfl
 
 /-- An object `V` of `Over U` is the spectrum of an algebra over the coordinate ring of `U.left`,
 over `U`, exactly when the scheme `V.left.left` underlying it is affine. -/
-theorem essImage_overAffineAlgSpec {V : Over U} :
-    (overAffineAlgSpec U).essImage V ↔ IsAffine V.left.left :=
+theorem _root_.Stacks.AlgebraicGeometry.essImage_overAffineAlgSpec {V : Over U} :
+    (Stacks.AlgebraicGeometry.overAffineAlgSpec U).essImage V ↔ IsAffine V.left.left :=
   (Stacks.CategoryTheory.essImage_comp_equivalence_functor
-    (algSpec (overAffineBaseRing U)) (overAffineSliceEquiv U)).trans essImage_algSpec
+    (algSpec (Stacks.AlgebraicGeometry.overAffineBaseRing U)) (Stacks.AlgebraicGeometry.overAffineSliceEquiv U)).trans essImage_algSpec
 
 /-- For `V` an object of `Over U` whose underlying scheme is affine, the unit of
 `AlgebraicGeometry.overAffineAlgAdjunction U` is an isomorphism at `V`. -/
-instance isIso_unit_overAffineAlgAdjunction (V : Over U) [IsAffine V.left.left] :
-    IsIso ((overAffineAlgAdjunction U).unit.app V) :=
-  ((overAffineAlgAdjunction U).isIso_unit_app_iff_mem_essImage).mpr
-    ((essImage_overAffineAlgSpec U).mpr ‹IsAffine V.left.left›)
+instance _root_.Stacks.AlgebraicGeometry.isIso_unit_overAffineAlgAdjunction (V : Over U) [IsAffine V.left.left] :
+    IsIso ((Stacks.AlgebraicGeometry.overAffineAlgAdjunction U).unit.app V) :=
+  ((Stacks.AlgebraicGeometry.overAffineAlgAdjunction U).isIso_unit_app_iff_mem_essImage).mpr
+    ((Stacks.AlgebraicGeometry.essImage_overAffineAlgSpec U).mpr ‹IsAffine V.left.left›)
 
 /-- `AlgebraicGeometry.isIso_unit_overAffineAlgAdjunction` for an object of `Over U` presented as
 `CategoryTheory.Over.mk` of a morphism `f : W ⟶ U` of `Over S` with `W.left` affine. -/
-instance isIso_unit_overAffineAlgAdjunction_mk {W : Over S} (f : W ⟶ U) [IsAffine W.left] :
-    IsIso ((overAffineAlgAdjunction U).unit.app (Over.mk f)) :=
+instance _root_.Stacks.AlgebraicGeometry.isIso_unit_overAffineAlgAdjunction_mk {W : Over S} (f : W ⟶ U) [IsAffine W.left] :
+    IsIso ((Stacks.AlgebraicGeometry.overAffineAlgAdjunction U).unit.app (Over.mk f)) :=
   haveI : IsAffine (Over.mk f).left.left := ‹IsAffine W.left›
-  isIso_unit_overAffineAlgAdjunction U (Over.mk f)
+  Stacks.AlgebraicGeometry.isIso_unit_overAffineAlgAdjunction U (Over.mk f)
 
 /-- An object of the slice at `U` with affine underlying scheme is isomorphic, in `Over U`, to the
 spectrum of its coordinate algebra, by the inverse of the unit of
 `AlgebraicGeometry.overAffineAlgAdjunction U`. -/
-def overAffineAlgSpecΓIso (V : Over U) [IsAffine V.left.left] :
-    (overAffineAlgSpec U).obj ((overAffineAlgΓ U).obj V) ≅ V :=
-  (asIso ((overAffineAlgAdjunction U).unit.app V)).symm
+def _root_.Stacks.AlgebraicGeometry.overAffineAlgSpecΓIso (V : Over U) [IsAffine V.left.left] :
+    (Stacks.AlgebraicGeometry.overAffineAlgSpec U).obj ((Stacks.AlgebraicGeometry.overAffineAlgΓ U).obj V) ≅ V :=
+  (asIso ((Stacks.AlgebraicGeometry.overAffineAlgAdjunction U).unit.app V)).symm
 
 /-- `AlgebraicGeometry.overAffineAlgSpecΓIso` for an object of `Over U` presented as
 `CategoryTheory.Over.mk` of a morphism `f : W ⟶ U` of `Over S` with `W.left` affine. -/
-def overAffineAlgSpecΓIsoMk {W : Over S} (f : W ⟶ U) [IsAffine W.left] :
-    (overAffineAlgSpec U).obj ((overAffineAlgΓ U).obj (Over.mk f)) ≅ Over.mk f :=
-  (asIso ((overAffineAlgAdjunction U).unit.app (Over.mk f))).symm
+def _root_.Stacks.AlgebraicGeometry.overAffineAlgSpecΓIsoMk {W : Over S} (f : W ⟶ U) [IsAffine W.left] :
+    (Stacks.AlgebraicGeometry.overAffineAlgSpec U).obj ((Stacks.AlgebraicGeometry.overAffineAlgΓ U).obj (Over.mk f)) ≅ Over.mk f :=
+  (asIso ((Stacks.AlgebraicGeometry.overAffineAlgAdjunction U).unit.app (Over.mk f))).symm
 
 end AlgebraicGeometry
 

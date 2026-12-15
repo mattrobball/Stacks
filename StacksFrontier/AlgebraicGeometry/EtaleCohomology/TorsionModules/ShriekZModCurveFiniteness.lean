@@ -34,9 +34,9 @@ universe lift (`Stacks.EtaleCohomology.finite_sheafH_of_etaleUlift_iso`).
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -56,7 +56,7 @@ preserves colimits, hence pointwise left Kan extensions, and sheafification on t
 site. -/
 def extensionByZeroUliftIso :
     etaleUlift.{r} U ⋙ extensionByZero.{u, r} j ≅ extensionByZero.{u, 0} j ⋙ etaleUlift.{r} X :=
-  asIso (coefficientPullbackTwoSquare (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+  asIso (coefficientPullbackTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
     X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{r, u + 1})
 
 /-- The universe lift of `j_!(A̲)` is `j_!` of the constant sheaf on the universe lift of `A`. -/
@@ -74,13 +74,13 @@ end Ulift
 
 section Constructible
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (U : SmallEtale B X.obj X.property)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (U : AlgebraicGeometry.SmallEtale B X.obj X.property)
   [∀ (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) AddCommGrpCat.{u + 1}]
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) AddCommGrpCat.{u + 1}]
 
 /-- The transport to the small étale site of Tag 021B of `j_!(A̲)` on Mathlib's site, for the
 structure morphism `j` of an object `U` of the former, is the extension by zero of `A̲` there.
@@ -88,22 +88,22 @@ Extension by zero commutes with the passage between the two sites
 (`AlgebraicGeometry.SmallEtale.sheafEquivExtensionByZeroIso`), and so does the constant sheaf. -/
 def sheafEquivInverseAbelianShriekConstantIso (A : AddCommGrpCat.{u + 1}) :
     haveI : Etale (B.inclusion.map U.obj.hom) := U.property
-    (SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).inverse.obj
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).inverse.obj
         ((etaleAbelianShriekConstant.{u, 0} (B.inclusion.map U.obj.hom)).obj A) ≅
-      (abelianExtensionByZero B X.obj X.property U).obj
-        ((constantSheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+      (AlgebraicGeometry.abelianExtensionByZero B X.obj X.property U).obj
+        ((constantSheaf (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
           AddCommGrpCat.{u + 1}).obj A) := by
   haveI : Etale (B.inclusion.map U.obj.hom) := U.property
-  let E := SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}
-  let EU := SmallEtale.sheafEquiv B U.obj.left.obj U.obj.left.property AddCommGrpCat.{u + 1}
-  let iT := SmallEtale.sheafEquivExtensionByZeroIso B X.obj X.property U AddCommGrpCat.{u + 1}
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}
+  let EU := AlgebraicGeometry.SmallEtale.sheafEquiv B U.obj.left.obj U.obj.left.property AddCommGrpCat.{u + 1}
+  let iT := AlgebraicGeometry.SmallEtale.sheafEquivExtensionByZeroIso B X.obj X.property U AddCommGrpCat.{u + 1}
     (extensionByZeroAdj.{u, 0} (B.inclusion.map U.obj.hom))
-    (abelianExtensionByZeroAdjunction B X.obj X.property U)
+    (AlgebraicGeometry.abelianExtensionByZeroAdjunction B X.obj X.property U)
   let rc := (Stacks.Cohomology.DenseSubsiteGlobal.constantSheafRestrictionIso
-    (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+    (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
     U.obj.left.obj.smallEtaleTopology
-    (SmallEtale.toEtaleSite B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1}).app A
-  let d : EU.functor.obj ((constantSheaf (SmallEtale.topology B U.obj.left.obj
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1}).app A
+  let d : EU.functor.obj ((constantSheaf (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj
         U.obj.left.property) AddCommGrpCat.{u + 1}).obj A) ≅
       (constantSheaf U.obj.left.obj.smallEtaleTopology AddCommGrpCat.{u + 1}).obj A :=
     EU.functor.mapIso rc.symm ≪≫ EU.counitIso.app _
@@ -121,8 +121,8 @@ theorem isConstructibleEtaleAbelianSheaf_extensionByZero_constantSheaf
     haveI : Etale (B.inclusion.map U.obj.hom) := U.property
     IsConstructibleEtaleAbelianSheaf.{u, 0} B X.obj X.property
       ((etaleAbelianShriekConstant.{u, 0} (B.inclusion.map U.obj.hom)).obj A) :=
-  isConstructibleAbelianSheaf_congr B X (sheafEquivInverseAbelianShriekConstantIso B X U A).symm
-    (isConstructibleAbelianSheaf_abelianShriekConstant B X A U)
+  AlgebraicGeometry.isConstructibleAbelianSheaf_congr B X (sheafEquivInverseAbelianShriekConstantIso B X U A).symm
+    (AlgebraicGeometry.isConstructibleAbelianSheaf_abelianShriekConstant B X A U)
 
 end Constructible
 
@@ -139,9 +139,9 @@ Tag 021B of `X` with structure morphism `j`, and `ℓ` a prime which is prime to
 of `k` or such that `X` is proper. Then `H^q(X, j_!(ℤ/ℓ))` is finite for every `q`, at every
 coefficient universe. -/
 theorem finite_rightDerived_etaleAbelianShriekConstant_zmod {k : Type u} [Field k]
-    [IsAlgClosed k] (B : BigEtaleSite.{u}) (X : B.Scheme) (π : X.obj ⟶ Spec (.of k))
+    [IsAlgClosed k] (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (π : X.obj ⟶ Spec (.of k))
     [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π]
-    (hdim : topologicalKrullDim X.obj ≤ 1) (U : SmallEtale B X.obj X.property)
+    (hdim : topologicalKrullDim X.obj ≤ 1) (U : AlgebraicGeometry.SmallEtale B X.obj X.property)
     [CompactSpace U.obj.left.obj] [QuasiSeparatedSpace U.obj.left.obj]
     (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : ℓ.Coprime (ringExpChar k) ∨ IsProper π) (q : ℕ) :
     haveI : Etale (B.inclusion.map U.obj.hom) := U.property
@@ -151,8 +151,8 @@ theorem finite_rightDerived_etaleAbelianShriekConstant_zmod {k : Type u} [Field 
   have : Etale (B.inclusion.map U.obj.hom) := U.property
   have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace π
   have : QuasiSeparatedSpace X.obj := quasiSeparatedSpace_of_quasiSeparated π
-  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, 0} B
+  have := AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, 0} B
   let j := B.inclusion.map U.obj.hom
   let A₀ := AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ))
   let G₀ := (etaleAbelianShriekConstant.{u, 0} j).obj A₀
@@ -204,10 +204,10 @@ theorem finite_rightDerived_etaleAbelianShriekConstant_zmod_of_isAffine {k : Typ
     Finite (((Sheaf.Γ Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) r}).rightDerived q).obj
       ((etaleAbelianShriekConstant.{u, r} e).obj
         (AddCommGrpCat.of (ULift.{max (u + 1) r} (ZMod ℓ))))) := by
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small ({Y, W} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({Y, W} : Set Scheme.{u})
   have hY : B.Contains Y := hB Y (by simp)
   have hW : B.Contains W := hB W (by simp)
-  let U : SmallEtale B Y hY :=
+  let U : AlgebraicGeometry.SmallEtale B Y hY :=
     ⟨Over.mk (ObjectProperty.homMk e : B.obj W hW ⟶ B.obj Y hY), (inferInstance : Etale e)⟩
   have : CompactSpace U.obj.left.obj := inferInstanceAs (CompactSpace W)
   have : QuasiSeparatedSpace U.obj.left.obj := inferInstanceAs (QuasiSeparatedSpace W)

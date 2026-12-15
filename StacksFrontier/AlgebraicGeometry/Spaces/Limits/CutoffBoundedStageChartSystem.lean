@@ -56,15 +56,17 @@ declarations about the stages alone are used as they are.
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits Cardinal
+open _root_.CategoryTheory Opposite Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Scheme limits of represented systems bounded by the cutoff -/
 
@@ -163,8 +165,9 @@ end ChartDiagram
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.IsCutoffBoundedSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The limit of a system bounded by the cutoff -/
 
@@ -471,7 +474,7 @@ theorem isLimit_toScheme_limChartCone :
 
 section Descent
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
   (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
   (hTqc : IsQuasiCompactSpace B S hS (yoneda.obj T.obj.left))
@@ -498,7 +501,7 @@ omit [IsCofiltered I] in
 /-- The hypotheses of the limit theorems for schemes, for the base changes of a chart. -/
 private theorem laterStageChartDiagram_hypotheses (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
     (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
     (hTqc : IsQuasiCompactSpace B S hS (yoneda.obj T.obj.left))
@@ -526,7 +529,7 @@ theorem exists_gpb_limToStage_eq
       gpb (limToStage B S hS D hc hD hAffine T s) x = y := by
   obtain ⟨hlim⟩ := isLimit_toScheme_limChartCone B S hS D hc hD hAffine T
   obtain ⟨_, _, _⟩ := laterStageChartDiagram_hypotheses B S hS D T hD hAffine hZ hQc hQs hTqc hTqs
-  obtain ⟨s, x, hx⟩ := exists_appTop_π_eq_of_isLimit _ _ hlim y
+  obtain ⟨s, x, hx⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isLimit _ _ hlim y
   exact ⟨s, x, hx.symm⟩
 
 include hc hD hAffine hZ hQc hQs hTqc hTqs in
@@ -541,10 +544,11 @@ theorem exists_gpb_stageToStage_eq {s : Over j}
       gpb (stageToStage B S hS D hD hAffine T d) x₂ := by
   obtain ⟨hlim⟩ := isLimit_toScheme_limChartCone B S hS D hc hD hAffine T
   obtain ⟨_, _, _⟩ := laterStageChartDiagram_hypotheses B S hS D T hD hAffine hZ hQc hQs hTqc hTqs
-  exact exists_app_map_eq_map_of_isLimit _ _ hlim (U := ⊤) isCompact_univ x₁ x₂ h
+  exact AlgebraicGeometry.exists_app_map_eq_map_of_isLimit _ _ hlim (U := ⊤) isCompact_univ x₁ x₂ h
 
 end Descent
 
 end AlgebraicGeometry.Space.IsCutoffBoundedSystem
 
 end
+end Stacks

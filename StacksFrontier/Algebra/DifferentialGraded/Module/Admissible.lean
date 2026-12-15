@@ -35,6 +35,7 @@ modules.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace DifferentialGradedModule
@@ -92,3 +93,4 @@ structure IsAdmissibleShortExact {K L M : DifferentialGradedModule A}
   admissibleEpi : IsAdmissibleEpi g
 
 end DifferentialGradedModule
+end Stacks

@@ -21,7 +21,8 @@ structure morphism of `F (X', 𝟙)`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -133,3 +134,4 @@ theorem representing_pair_unique (p : 𝒮 ⥤ 𝒞) {X X' : 𝒞} (j : Represen
   ⟨representing_object_unique p j j', representingPairIso p j j', representingPairIso_over p j j'⟩
 
 end StacksRepresentableCFG
+end Stacks

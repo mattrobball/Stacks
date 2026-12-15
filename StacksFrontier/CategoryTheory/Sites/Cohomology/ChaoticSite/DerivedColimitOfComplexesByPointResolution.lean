@@ -85,7 +85,7 @@ total left derived functor, whose naturality in the complex is
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
-open Stacks.CategoryHomology StacksDraft.TotalComplexQuasiIso
+open Stacks.CategoryHomology _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 namespace Stacks.ChaoticSite.ModuleValued
 

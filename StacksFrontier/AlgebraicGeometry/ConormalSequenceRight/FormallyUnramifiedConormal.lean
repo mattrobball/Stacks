@@ -86,11 +86,11 @@ Two equal morphisms `r = r'` out of the source give the same sheaf of relative d
 and the canonical maps into the two presentations differ by the resulting `eqToHom`. -/
 theorem relativeDifferentialsMap_comp_eqToHom {Z X S : Scheme.{u}} (f : Z ⟶ X) (p : X ⟶ S)
     {r r' : Z ⟶ S} (hrr : r = r') (g g' : S ⟶ S) (hc : f ≫ p = r ≫ g) (hc' : f ≫ p = r' ≫ g') :
-    Scheme.Hom.relativeDifferentialsMap f p r g hc ≫
-        eqToHom (congrArg (fun q : Z ⟶ S => Scheme.Hom.relativeDifferentials q) hrr) =
-      Scheme.Hom.relativeDifferentialsMap f p r' g' hc' := by
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f p r g hc ≫
+        eqToHom (congrArg (fun q : Z ⟶ S => AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) hrr) =
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f p r' g' hc' := by
   subst hrr
-  simpa using Scheme.Hom.relativeDifferentialsMap_eq_of_comm g g' hc hc'
+  simpa using AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_eq_of_comm g g' hc hc'
 
 open Stacks.Thickenings
 
@@ -116,12 +116,12 @@ restriction along `ι` of the canonical map `(h')^*Ω_{X/S} ⟶ Ω_{Z'/S}` is an
 `ι^*Ω_{Z'/S}` is `ι^*(h')^*Ω_{X/S} = h^*Ω_{X/S}`. -/
 noncomputable def universalThickeningDifferentialsIso :
     (Scheme.Modules.pullback (universalFirstOrderThickening h).inclusion).obj
-        (Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
           ((universalFirstOrderThickening h).toBase ≫ p)) ≅
-      (Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials p) :=
+      (Scheme.Modules.pullback h).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   haveI := Stacks.Thickenings.isIso_thickeningRelativeDifferentialsMap
     (universalFirstOrderThickening h).isUniversal p
-  (asIso (Scheme.Hom.thickeningRelativeDifferentialsMap
+  (asIso (AlgebraicGeometry.Scheme.Hom.thickeningRelativeDifferentialsMap
         (universalFirstOrderThickening h).inclusion
         (universalFirstOrderThickening h).toBase p)).symm ≪≫
     (Scheme.Modules.pullbackComp (universalFirstOrderThickening h).inclusion
@@ -135,14 +135,14 @@ noncomputable def universalThickeningDifferentialsIso :
 canonical maps of the stacked square is the canonical map of its outer square. -/
 theorem universalThickeningDifferentialsIso_inv_comp :
     (universalThickeningDifferentialsIso h p).inv ≫
-        Scheme.Hom.relativeDifferentialsMap (universalFirstOrderThickening h).inclusion
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (universalFirstOrderThickening h).inclusion
           ((universalFirstOrderThickening h).toBase ≫ p) (h ≫ p) (𝟙 S)
           (inclusion_comp_toBase_comp' h p) =
-      Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) := by
-  have hb := Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) := by
+  have hb := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap
     (universalFirstOrderThickening h).toBase p
     ((universalFirstOrderThickening h).toBase ≫ p) (𝟙 S) (by simp)
-  have hi := Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap
+  have hi := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap
     (universalFirstOrderThickening h).inclusion
     ((universalFirstOrderThickening h).toBase ≫ p) (h ≫ p) (𝟙 S)
     (inclusion_comp_toBase_comp' h p)
@@ -150,13 +150,13 @@ theorem universalThickeningDifferentialsIso_inv_comp :
     (universalFirstOrderThickening h).isUniversal.inclusion_toBase).eq_relativeDifferentialsMap
       (𝟙 S) (by simp))
   simp [universalThickeningDifferentialsIso,
-    Scheme.Hom.thickeningRelativeDifferentialsMap]
+    AlgebraicGeometry.Scheme.Hom.thickeningRelativeDifferentialsMap]
 
 /-- The same identity read on the other side of the identification. -/
 theorem universalThickeningDifferentialsIso_hom_comp :
     (universalThickeningDifferentialsIso h p).hom ≫
-        Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) =
-      Scheme.Hom.relativeDifferentialsMap (universalFirstOrderThickening h).inclusion
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) =
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (universalFirstOrderThickening h).inclusion
         ((universalFirstOrderThickening h).toBase ≫ p) (h ≫ p) (𝟙 S)
         (inclusion_comp_toBase_comp' h p) := by
   rw [← universalThickeningDifferentialsIso_inv_comp h p, Iso.hom_inv_id_assoc]
@@ -185,7 +185,7 @@ thickening**, read in `Z.Modules`. This is
 noncomputable def idealConormalFirstArrow :
     idealConormalModules h ⟶
       (Scheme.Modules.pullback (universalFirstOrderThickening h).inclusion).obj
-        (Scheme.Hom.relativeDifferentials ((universalFirstOrderThickening h).toBase ≫ p)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials ((universalFirstOrderThickening h).toBase ≫ p)) :=
   conormalDifferential (universalFirstOrderThickening h).inclusion
     ((universalFirstOrderThickening h).toBase ≫ p)
 
@@ -193,7 +193,7 @@ noncomputable def idealConormalFirstArrow :
 thickening compose to zero. -/
 theorem idealConormalFirstArrow_comp_relativeDifferentialsMap :
     idealConormalFirstArrow h p ≫
-      Scheme.Hom.relativeDifferentialsMap (universalFirstOrderThickening h).inclusion
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (universalFirstOrderThickening h).inclusion
         ((universalFirstOrderThickening h).toBase ≫ p)
         ((universalFirstOrderThickening h).inclusion ≫
           ((universalFirstOrderThickening h).toBase ≫ p)) (𝟙 S) (by simp) = 0 :=
@@ -205,14 +205,14 @@ the first arrow of [Stacks, Tag 01UZ] for the closed immersion `ι : Z ⟶ Z'` o
 its target moved onto `h^*Ω_{X/S}` by [Stacks, Tag 04FB]. -/
 noncomputable def idealConormalDifferential :
     idealConormalModules h ⟶
-      (Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials p) :=
+      (Scheme.Modules.pullback h).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   idealConormalFirstArrow h p ≫ (universalThickeningDifferentialsIso h p).hom
 
 /-- The first arrow, followed by the second, vanishes. The composite is the one of
 [Stacks, Tag 01UZ] for `ι` over `h' ≫ p`, whose target has only been renamed. -/
 theorem idealConormalDifferential_comp_relativeDifferentialsMap :
     idealConormalDifferential h p ≫
-      Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) = 0 := by
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) = 0 := by
   rw [idealConormalDifferential, Category.assoc,
     universalThickeningDifferentialsIso_hom_comp,
     ← relativeDifferentialsMap_comp_eqToHom (universalFirstOrderThickening h).inclusion
@@ -231,7 +231,7 @@ It is the first arrow of [Stacks, Tag 01UZ] for the closed immersion `ι : Z ⟶
 @[stacks 04FC "the first arrow induced by the universal derivation"]
 noncomputable def universalConormalDifferential :
     Stacks.ConormalSequenceUnramifiedPair.conormalSheafModules h ⟶
-      (Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials p) :=
+      (Scheme.Modules.pullback h).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   (idealConormalModulesIso h).inv ≫ idealConormalDifferential h p
 
 /-- **[Stacks, Tag 04FC], the two arrows form a complex.** The composite
@@ -239,7 +239,7 @@ noncomputable def universalConormalDifferential :
 [Stacks, Tag 01UZ] for the inclusion into the universal first-order thickening does. -/
 theorem universalConormalDifferential_comp_relativeDifferentialsMap :
     universalConormalDifferential h p ≫
-      Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) = 0 := by
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) = 0 := by
   rw [universalConormalDifferential, Category.assoc,
     idealConormalDifferential_comp_relativeDifferentialsMap, comp_zero]
 
@@ -248,7 +248,7 @@ theorem universalConormalDifferential_comp_relativeDifferentialsMap :
 `𝒪_Z`-modules. -/
 noncomputable def universalConormalShortComplex : ShortComplex Z.Modules :=
   ShortComplex.mk (universalConormalDifferential h p)
-    (Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp))
     (universalConormalDifferential_comp_relativeDifferentialsMap h p)
 
 /-- **The conormal sequence of `h` is the conormal sequence of the inclusion into the universal
@@ -260,7 +260,7 @@ noncomputable def universalConormalShortComplexIso :
         ((universalFirstOrderThickening h).toBase ≫ p) ≅
       universalConormalShortComplex h p :=
   ShortComplex.isoMk (idealConormalModulesIso h) (universalThickeningDifferentialsIso h p)
-    (eqToIso (congrArg (fun q : Z ⟶ S => Scheme.Hom.relativeDifferentials q)
+    (eqToIso (congrArg (fun q : Z ⟶ S => AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)
       (inclusion_comp_toBase_comp h p)))
     (by
       dsimp only [universalConormalShortComplex, conormalShortComplex,
@@ -308,16 +308,16 @@ sheaf of the formally unramified morphism to the pullback of the relative differ
 target. -/
 noncomputable example :
     Stacks.Thickenings.universalConormalSheaf h ⟶
-      (Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials p) :=
+      (Scheme.Modules.pullback h).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   universalConormalDifferential h p
 
 /-- `04FC "exactness at the middle term"`: the two arrows compose to zero and the sequence they
 form is exact at the pulled-back relative differentials. -/
 example :
     ∃ hc : universalConormalDifferential h p ≫
-        Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) = 0,
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) = 0,
       (ShortComplex.mk (universalConormalDifferential h p)
-        (Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)) hc).Exact :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp)) hc).Exact :=
   ⟨universalConormalDifferential_comp_relativeDifferentialsMap h p,
     universalConormalShortComplex_exact h p⟩
 

@@ -125,15 +125,17 @@ category (2) with the opposite of the affine étale site of the reduction of `Sp
 * [Stacks Project, Tag 0DEF](https://stacks.math.columbia.edu/tag/0DEF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### A quotient system is determined by a continuous homomorphism into it -/
 
@@ -428,3 +430,4 @@ theorem isEquivalence_etaleCompletionCharts :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

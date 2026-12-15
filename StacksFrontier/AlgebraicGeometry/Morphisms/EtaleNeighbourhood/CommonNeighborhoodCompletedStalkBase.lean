@@ -59,9 +59,10 @@ isolated as the purely ring-theoretic `adicCompletion_comp_eq_of_comp_algebraMap
 * [Stacks Project, Tag 0CAV](https://stacks.math.columbia.edu/tag/0CAV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing AdicCompletion
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -73,7 +74,7 @@ local ring of `Spec R` at its closed point. -/
 private theorem stalkHomAt_specMap_fromSpecStalk {X : Scheme.{u}} {x : X} {R : CommRingCat.{u}}
     [IsLocalRing R] (f : X.presheaf.stalk x ⟶ R) [IsLocalHom f.hom]
     (h : (Spec.map f ≫ X.fromSpecStalk x) (closedPoint R) = x) :
-    (Spec.map f ≫ X.fromSpecStalk x).stalkHomAt h =
+    (AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map f ≫ X.fromSpecStalk x) h) =
       (stalkClosedPointIso R).inv.hom.comp f.hom :=
   congrArg CommRingCat.Hom.hom ((Iso.eq_comp_inv _).mpr
     ((Category.assoc _ _ _).trans (stalkCongr_comp_stalkClosedPointTo f h)))
@@ -81,7 +82,7 @@ private theorem stalkHomAt_specMap_fromSpecStalk {X : Scheme.{u}} {x : X} {R : C
 /-- The map of local rings induced by a morphism at the image of a point, read with the trivial
 transport, is the stalk map itself. -/
 private theorem stalkHomAt_rfl {W V : Scheme.{u}} (q : W ⟶ V) (w : W) :
-    q.stalkHomAt (rfl : q w = q w) = (q.stalkMap w).hom := by
+    (AlgebraicGeometry.Scheme.Hom.stalkHomAt q (rfl : q w = q w)) = (q.stalkMap w).hom := by
   refine congrArg CommRingCat.Hom.hom ?_
   simp only [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl,
     Category.id_comp]
@@ -96,8 +97,8 @@ private theorem comp_stalkHomAt_eq_of_comp_stalkHomAt_eq {V W W' : Scheme.{u}} {
     [CommRing C] {q : W ⟶ V} {q' : W' ⟶ V} {w : W} {w' : W'} {p z : V}
     (h : q w = p) (h' : q' w' = p) (hz : p = z)
     {g : W.presheaf.stalk w →+* C} {g' : W'.presheaf.stalk w' →+* C}
-    (hcomp : g.comp (q.stalkHomAt (h.trans hz)) = g'.comp (q'.stalkHomAt (h'.trans hz))) :
-    g.comp (q.stalkHomAt h) = g'.comp (q'.stalkHomAt h') := by
+    (hcomp : g.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt q (h.trans hz))) = g'.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt q' (h'.trans hz)))) :
+    g.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt q h)) = g'.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt q' h')) := by
   subst hz
   exact hcomp
 
@@ -176,7 +177,7 @@ private theorem comp_algebraMap_stalkHomAt_eq {S V X Xσ Yσ : Scheme.{u}} {s : 
     (ν : AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s) →+*
       V.presheaf.stalk c)
     (hνsurj : Function.Surjective ν)
-    (hν : bS.stalkHomAt hbS = ν.comp (algebraMap (S.presheaf.stalk s)
+    (hν : (AlgebraicGeometry.Scheme.Hom.stalkHomAt bS hbS) = ν.comp (algebraMap (S.presheaf.stalk s)
       (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))))
     {ι : AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) →+*
       AdicCompletion (maximalIdeal (Xσ.presheaf.stalk xσ)) (Xσ.presheaf.stalk xσ)}
@@ -185,15 +186,15 @@ private theorem comp_algebraMap_stalkHomAt_eq {S V X Xσ Yσ : Scheme.{u}} {s : 
         (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))) =
       (algebraMap (Xσ.presheaf.stalk xσ)
         (AdicCompletion (maximalIdeal (Xσ.presheaf.stalk xσ))
-          (Xσ.presheaf.stalk xσ))).comp (pX1.stalkHomAt hxσ))
+          (Xσ.presheaf.stalk xσ))).comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt pX1 hxσ)))
     (φ : AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) ≃+*
       AdicCompletion (maximalIdeal (Yσ.presheaf.stalk yσ)) (Yσ.presheaf.stalk yσ))
     (hφ : φ.toRingHom.comp ((algebraMap (X.presheaf.stalk x)
         (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))).comp
-          (fX.stalkHomAt hfx)) =
+          ((AlgebraicGeometry.Scheme.Hom.stalkHomAt fX hfx))) =
       (algebraMap (Yσ.presheaf.stalk yσ)
         (AdicCompletion (maximalIdeal (Yσ.presheaf.stalk yσ))
-          (Yσ.presheaf.stalk yσ))).comp ((pY2 ≫ bS).stalkHomAt hbase)) :
+          (Yσ.presheaf.stalk yσ))).comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pY2 ≫ bS) hbase))) :
     ((RingEquiv.ofBijective ι hbij).symm.trans φ).toRingHom.comp
         ((algebraMap (Xσ.presheaf.stalk xσ)
             (AdicCompletion (maximalIdeal (Xσ.presheaf.stalk xσ))
@@ -204,23 +205,23 @@ private theorem comp_algebraMap_stalkHomAt_eq {S V X Xσ Yσ : Scheme.{u}} {s : 
         (AdicCompletion (maximalIdeal (Yσ.presheaf.stalk yσ))
           (Yσ.presheaf.stalk yσ))).comp (pY2.stalkMap yσ).hom := by
   have key : ∀ {W : Scheme.{u}} (m : W ⟶ V) {w : W} (hw : m w = c),
-      ((m.stalkHomAt hw).comp ν).comp (algebraMap (S.presheaf.stalk s)
+      (((AlgebraicGeometry.Scheme.Hom.stalkHomAt m hw)).comp ν).comp (algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))) =
-      (m ≫ bS).stalkHomAt (comp_apply_eq m bS hw hbS) := fun m _ hw =>
-    (congrArg (fun z => (m.stalkHomAt hw).comp z) hν.symm).trans
-      (Scheme.Hom.stalkHomAt_comp m bS hw hbS).symm
+      (AlgebraicGeometry.Scheme.Hom.stalkHomAt (m ≫ bS) (comp_apply_eq m bS hw hbS)) := fun m _ hw =>
+    (congrArg (fun z => ((AlgebraicGeometry.Scheme.Hom.stalkHomAt m hw)).comp z) hν.symm).trans
+      (AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp m bS hw hbS).symm
   have hρ := key pY2 hyσ
   have hρ' := (key pX2 hxσ').trans ((stalkHomAt_congr hcond (comp_apply_eq pX2 bS hxσ' hbS)
-    (comp_apply_eq pX1 fX hxσ hfx)).trans (Scheme.Hom.stalkHomAt_comp pX1 fX hxσ hfx))
+    (comp_apply_eq pX1 fX hxσ hfx)).trans (AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp pX1 fX hxσ hfx))
   have hstar := adicCompletion_comp_eq_of_comp_algebraMap_eq
     (maximalIdeal (S.presheaf.stalk s)) hJ hρ' hρ (map_maximalIdeal_le _) hbij hι φ hφ
   have hcancel : (((RingEquiv.ofBijective ι hbij).symm.trans φ).toRingHom.comp
         (algebraMap (Xσ.presheaf.stalk xσ)
           (AdicCompletion (maximalIdeal (Xσ.presheaf.stalk xσ))
-            (Xσ.presheaf.stalk xσ)))).comp (pX2.stalkHomAt hxσ') =
+            (Xσ.presheaf.stalk xσ)))).comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt pX2 hxσ')) =
       (algebraMap (Yσ.presheaf.stalk yσ)
         (AdicCompletion (maximalIdeal (Yσ.presheaf.stalk yσ))
-          (Yσ.presheaf.stalk yσ))).comp (pY2.stalkHomAt hyσ) :=
+          (Yσ.presheaf.stalk yσ))).comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt pY2 hyσ)) :=
     RingHom.ext fun z => by
       obtain ⟨a, rfl⟩ := hνsurj z
       exact RingHom.congr_fun hstar a
@@ -260,7 +261,7 @@ public theorem exists_common_neighborhood_of_bijective_completionMapAt
       S.fromSpecStalk s)))
     (hxσ : pullback.fst fX _ xσ = x)
     (hxσ' : pullback.snd fX _ xσ = closedPoint _)
-    (hbij : Function.Bijective ((pullback.fst fX _).completionMapAt hxσ))
+    (hbij : Function.Bijective ((AlgebraicGeometry.Scheme.Hom.completionMapAt (pullback.fst fX _) hxσ)))
     (N : ℕ) (hN : 1 ≤ N)
     (φ : AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) ≃+*
       AdicCompletion (maximalIdeal ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
@@ -272,18 +273,18 @@ public theorem exists_common_neighborhood_of_bijective_completionMapAt
       S.fromSpecStalk s) yσ = s)
     (hφ : φ.toRingHom.comp ((algebraMap (X.presheaf.stalk x)
         (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))).comp
-          (fX.stalkHomAt hfx)) =
+          ((AlgebraicGeometry.Scheme.Hom.stalkHomAt fX hfx))) =
       (algebraMap ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
             T.fromSpecStalk t)).presheaf.stalk yσ)
           (AdicCompletion (maximalIdeal ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
               T.fromSpecStalk t)).presheaf.stalk yσ))
             ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
               T.fromSpecStalk t)).presheaf.stalk yσ))).comp
-        ((pullback.snd gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
+        ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
           Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
             (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
-          S.fromSpecStalk s).stalkHomAt hbase)) :
-    ∃ (U : EtaleNeighborhood (pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
+          S.fromSpecStalk s) hbase))) :
+    ∃ (U : AlgebraicGeometry.EtaleNeighborhood (pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
           T.fromSpecStalk t)) yσ)
       (q : U.scheme ⟶ pullback fX (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
@@ -308,7 +309,7 @@ public theorem exists_common_neighborhood_of_bijective_completionMapAt
       (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
         S.fromSpecStalk s)) yσ xσ (hyσ.trans hxσ'.symm) N hN
-      ((RingEquiv.ofBijective ((pullback.fst fX _).completionMapAt hxσ) hbij).symm.trans φ)
+      ((RingEquiv.ofBijective ((AlgebraicGeometry.Scheme.Hom.completionMapAt (pullback.fst fX _) hxσ)) hbij).symm.trans φ)
       (comp_algebraMap_stalkHomAt_eq (maximalIdeal (S.presheaf.stalk s)).fg_of_isNoetherianRing
         fX hfx _ hbS (pullback.fst fX _) _ _ hxσ hxσ' hyσ pullback.condition.symm
         hbase ((stalkClosedPointIso (CommRingCat.of (AdicCompletion
@@ -321,3 +322,4 @@ public theorem exists_common_neighborhood_of_bijective_completionMapAt
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

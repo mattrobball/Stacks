@@ -66,17 +66,19 @@ is locally of finite type, quasi-compact because `Spec k` is and `q` is quasi-co
 * [Stacks Project, Tag 0G0Q](https://stacks.math.columbia.edu/tag/0G0Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Shrink
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Base change of a morphism over `S` to a smaller open of the base preserves being an
 isomorphism. -/
@@ -84,14 +86,14 @@ theorem isIso_overPullback_of_le {X Y : Over S} (p : X ⟶ Y) {U V : S.Opens} (h
     (hV : IsIso ((Over.pullback V.ι).map p).left) :
     IsIso ((Over.pullback U.ι).map p).left := by
   rw [← S.homOfLE_ι hUV]
-  exact overPullback_map_comp (MorphismProperty.isomorphisms Scheme.{u}) V.ι (S.homOfLE hUV) p hV
+  exact overPullback_map_comp (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}) V.ι (S.homOfLE hUV) p hV
 
 /-- Base change along an isomorphism of bases reflects being an isomorphism. -/
-theorem isIso_left_of_isIso_overPullback_of_isIso {A B : Scheme.{u}} (t : A ⟶ B) [IsIso t]
+theorem isIso_left_of_isIso_overPullback_of_isIso {A B : AlgebraicGeometry.Scheme.{u}} (t : A ⟶ B) [IsIso t]
     {P Q : Over B} (m : P ⟶ Q) (hm : IsIso ((Over.pullback t).map m).left) : IsIso m.left := by
   have : IsIso (Limits.pullback.fst P.hom t) := inferInstance
   have : IsIso (Limits.pullback.fst Q.hom t) := inferInstance
-  exact (MorphismProperty.arrow_mk_iso_iff (P := MorphismProperty.isomorphisms Scheme.{u})
+  exact (MorphismProperty.arrow_mk_iso_iff (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
     (Arrow.isoMk (asIso (Limits.pullback.fst P.hom t)) (asIso (Limits.pullback.fst Q.hom t))
       (overPullback_isPullback t P Q m).w)).mp hm
 
@@ -105,9 +107,9 @@ theorem isIso_overPullback_map {X Y : Over S} (p : X ⟶ Y) (U : S.Opens)
 /-- Two morphisms out of a common source, proper over a Noetherian base `S` and flat over `S` at
 the points above `s`, which are both isomorphisms on the fibre over `s`, have targets isomorphic
 over an open neighbourhood of `s`. -/
-theorem exists_opens_nonempty_overPullback_iso_of_isIso_fiber [IsNoetherian S]
+theorem exists_opens_nonempty_overPullback_iso_of_isIso_fiber [AlgebraicGeometry.IsNoetherian S]
     {X Y Z : Over S} (a : Z ⟶ X) (b : Z ⟶ Y)
-    [IsProper X.hom] [IsProper Y.hom] [IsProper Z.hom] (s : S)
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] [AlgebraicGeometry.IsProper Z.hom] (s : S)
     (hZflat : ∀ z : Z.left, Z.hom z = s →
       AlgebraicGeometry.IsFlatAt Z.hom.toLRSHom.toShHom z)
     (ha : IsIso ((Over.pullback (S.fromSpecResidueField s)).map a).left)
@@ -128,7 +130,7 @@ end Shrink
 
 section RationalPoint
 
-variable {k : Type u} [Field k] {S : Scheme.{u}}
+variable {k : Type u} [Field k] {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The residue field at a `k`-rational point is `k`.** A section `s : Spec k ⟶ S` of a
 structure morphism `q : S ⟶ Spec k` is `Spec.map ψ ≫ S.fromSpecResidueField x` for the point `x`
@@ -136,38 +138,38 @@ it picks out and an isomorphism `ψ : κ(x) ⟶ k`.
 
 This is the existential form of `AlgebraicGeometry.isIso_descResidueField_of_isSection`, which
 names the isomorphism. -/
-theorem exists_isIso_residueField_hom_of_isSection {q : S ⟶ Spec (.of k)}
-    {s : Spec (.of k) ⟶ S} (hs : s ≫ q = 𝟙 _) :
+theorem exists_isIso_residueField_hom_of_isSection {q : S ⟶ AlgebraicGeometry.Spec (.of k)}
+    {s : AlgebraicGeometry.Spec (.of k) ⟶ S} (hs : s ≫ q = 𝟙 _) :
     ∃ ψ : S.residueField (s.base (IsLocalRing.closedPoint k)) ⟶ CommRingCat.of k,
       IsIso ψ ∧
-        Spec.map ψ ≫ S.fromSpecResidueField (s.base (IsLocalRing.closedPoint k)) = s :=
-  ⟨S.descResidueField (Scheme.stalkClosedPointTo s),
+        AlgebraicGeometry.Spec.map ψ ≫ S.fromSpecResidueField (s.base (IsLocalRing.closedPoint k)) = s :=
+  ⟨S.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo s),
     isIso_descResidueField_of_isSection q s hs,
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k S s⟩
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k S s⟩
 
 /-- A morphism over `S` which is an isomorphism after base change along a `k`-rational point `s`
 is an isomorphism after base change along the residue field of the point `s` picks out. -/
-theorem isIso_overPullback_fromSpecResidueField_of_isSection {q : S ⟶ Spec (.of k)}
-    {s : Spec (.of k) ⟶ S} (hs : s ≫ q = 𝟙 _) {X Y : Over S} (p : X ⟶ Y)
+theorem isIso_overPullback_fromSpecResidueField_of_isSection {q : S ⟶ AlgebraicGeometry.Spec (.of k)}
+    {s : AlgebraicGeometry.Spec (.of k) ⟶ S} (hs : s ≫ q = 𝟙 _) {X Y : Over S} (p : X ⟶ Y)
     (h : IsIso ((Over.pullback s).map p).left) :
     IsIso ((Over.pullback
       (S.fromSpecResidueField (s.base (IsLocalRing.closedPoint k)))).map p).left := by
   obtain ⟨ψ, hψ, hfac⟩ := exists_isIso_residueField_hom_of_isSection hs
-  have h₁ : IsIso ((Over.pullback (Spec.map ψ ≫
+  have h₁ : IsIso ((Over.pullback (AlgebraicGeometry.Spec.map ψ ≫
       S.fromSpecResidueField (s.base (IsLocalRing.closedPoint k)))).map p).left := by
     rw [hfac]; exact h
-  have h₂ := (overPullback_map_comp_iff (MorphismProperty.isomorphisms Scheme.{u})
-    (S.fromSpecResidueField (s.base (IsLocalRing.closedPoint k))) (Spec.map ψ) p).mp h₁
+  have h₂ := (overPullback_map_comp_iff (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
+    (S.fromSpecResidueField (s.base (IsLocalRing.closedPoint k))) (AlgebraicGeometry.Spec.map ψ) p).mp h₁
   have := hψ
-  have : IsIso (Spec.map ψ) := inferInstance
-  exact isIso_left_of_isIso_overPullback_of_isIso (Spec.map ψ) _ h₂
+  have : IsIso (AlgebraicGeometry.Spec.map ψ) := inferInstance
+  exact isIso_left_of_isIso_overPullback_of_isIso (AlgebraicGeometry.Spec.map ψ) _ h₂
 
 end RationalPoint
 
 section ConstantFamily
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S)
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- **The constant family restricts to a constant family.** Over an open `U ⊆ S` the constant
 family `Y_s ×_k S` is the constant family `Y_s ×_k U` with the same fibre: both are the pullback
@@ -184,9 +186,9 @@ and flat over `S` at the points above `s`, with `S`-morphisms to `X` and to `Y` 
 isomorphisms on the fibre of `S` at the point `s` picks out, makes `Y` constant near `s`: there
 is an open `U ⊆ S` containing `s` with `Y|_U ≅ Y_s ×_k U` over `U`. -/
 theorem exists_opens_nonempty_iso_constantFamily_of_isIso_fibre
-    [LocallyOfFiniteType q] [QuasiCompact q] [IsProper g]
+    [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.IsProper g]
     {Z : Over S} (a : Z ⟶ Over.mk (constantFamilyπ q g s)) (b : Z ⟶ Over.mk g)
-    [IsProper Z.hom]
+    [AlgebraicGeometry.IsProper Z.hom]
     (hZflat : ∀ z : Z.left, Z.hom z = s.base (IsLocalRing.closedPoint k) →
       AlgebraicGeometry.IsFlatAt Z.hom.toLRSHom.toShHom z)
     (ha : IsIso ((Over.pullback
@@ -196,13 +198,13 @@ theorem exists_opens_nonempty_iso_constantFamily_of_isIso_fibre
     ∃ U : S.Opens, Set.range s.base ⊆ (U : Set S) ∧
       Nonempty ((Over.pullback U.ι).obj (Over.mk g) ≅
         Over.mk (Limits.pullback.snd (fibreAtRationalPointπ g s) (U.ι ≫ q))) := by
-  have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-  have : CompactSpace S := QuasiCompact.compactSpace_of_compactSpace q
-  have : IsNoetherian S := ⟨⟩
-  have : IsProper (Over.mk (constantFamilyπ q g s)).hom := by
+  have : AlgebraicGeometry.IsLocallyNoetherian S := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+  have : CompactSpace S := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q
+  have : AlgebraicGeometry.IsNoetherian S := ⟨⟩
+  have : AlgebraicGeometry.IsProper (Over.mk (constantFamilyπ q g s)).hom := by
     dsimp only [Over.mk_hom, constantFamilyπ, fibreAtRationalPointπ]
     infer_instance
-  have : IsProper (Over.mk g).hom := by dsimp only [Over.mk_hom]; infer_instance
+  have : AlgebraicGeometry.IsProper (Over.mk g).hom := by dsimp only [Over.mk_hom]; infer_instance
   obtain ⟨U, hsU, ⟨e⟩⟩ := exists_opens_nonempty_overPullback_iso_of_isIso_fiber b a
     (s.base (IsLocalRing.closedPoint k)) hZflat hb ha
   refine ⟨U, Set.range_subset_iff.mpr fun p => ?_, ⟨e ≪≫ constantFamilyOverPullbackIso q g s U⟩⟩
@@ -214,9 +216,9 @@ previous statement with the two fibrewise hypotheses taken, as in [Stacks, Tag 0
 `k`-rational point `s : Spec k ⟶ S` itself rather than along the residue field of the point it
 picks out. -/
 theorem exists_opens_nonempty_iso_constantFamily_of_isIso_fibre_of_isSection
-    [LocallyOfFiniteType q] [QuasiCompact q] [IsProper g] (hs : s ≫ q = 𝟙 _)
+    [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.IsProper g] (hs : s ≫ q = 𝟙 _)
     {Z : Over S} (a : Z ⟶ Over.mk (constantFamilyπ q g s)) (b : Z ⟶ Over.mk g)
-    [IsProper Z.hom]
+    [AlgebraicGeometry.IsProper Z.hom]
     (hZflat : ∀ z : Z.left, Z.hom z = s.base (IsLocalRing.closedPoint k) →
       AlgebraicGeometry.IsFlatAt Z.hom.toLRSHom.toShHom z)
     (ha : IsIso ((Over.pullback s).map a).left)
@@ -233,3 +235,4 @@ end ConstantFamily
 end AlgebraicGeometry
 
 end
+end Stacks

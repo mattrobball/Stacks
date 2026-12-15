@@ -68,9 +68,10 @@ consumer anything: every consumer of the global derived hom is already diagonal.
 * [Stacks Project, Tag 0A90](https://stacks.math.columbia.edu/tag/0A90)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory Opposite CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -282,3 +283,4 @@ theorem sheafHomGlobalHomologyEquivDerivedCategoryHom_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

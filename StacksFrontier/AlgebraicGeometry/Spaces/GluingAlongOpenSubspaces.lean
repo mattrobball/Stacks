@@ -64,9 +64,10 @@ subspace `e₁(X₁₂) ⊆ X₁` and the open immersion `e₁(X₁₂) ≅ X₁
 * [Stacks Project, Tag 0F45](https://stacks.math.columbia.edu/tag/0F45)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -79,8 +80,9 @@ theorem CategoryTheory.Subfunctor.inv_toRange_comp_of_mono {C : Type*} [Category
   rw [IsIso.inv_comp_eq, Subfunctor.toRange_ι]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **One application of Stacks 0DVJ to two open immersions.**  For open immersions
 `e₁ : X₁₂ ⟶ X₁` and `e₂ : X₁₂ ⟶ X₂` there are an algebraic space `W`, a morphism
@@ -178,16 +180,16 @@ theorem isPullback_of_isClosedImmersion_lift
   have hN : IsOpenSubspace B S hS N :=
     isOpenSubspace_preimage B S hS i₁.hom R W.property X₁.property hR
   have hRι : inv (Subfunctor.toRange i₂.hom) ≫ i₂.hom = R.ι :=
-    Subfunctor.inv_toRange_comp_of_mono i₂.hom
+    CategoryTheory.Subfunctor.inv_toRange_comp_of_mono i₂.hom
   let γ : N.toFunctor ⟶ X₂.obj := R.fromPreimage i₁.hom ≫ inv (Subfunctor.toRange i₂.hom)
   have hγ : γ ≫ i₂.hom = N.ι ≫ i₁.hom := by
     simpa only [γ, Category.assoc, hRι] using Subfunctor.fromPreimage_ι R i₁.hom
   have hγg : N.ι ≫ i₁.hom ≫ g.hom = γ ≫ i₂.hom ≫ g.hom := by
     rw [← Category.assoc, ← hγ, Category.assoc]
-  let Γ : N.toFunctor ⟶ pullback (i₁.hom ≫ g.hom) (i₂.hom ≫ g.hom) := pullback.lift N.ι γ hγg
+  let Γ : N.toFunctor ⟶ Limits.pullback (i₁.hom ≫ g.hom) (i₂.hom ≫ g.hom) := pullback.lift N.ι γ hγg
   set c := (pullback.lift e₁.hom e₂.hom hg :
-        X₁₂.obj ⟶ pullback (i₁.hom ≫ g.hom) (i₂.hom ≫ g.hom)) with hcdef
-  have hP : IsAlgebraicSpace B S hS (pullback (i₁.hom ≫ g.hom) (i₂.hom ≫ g.hom)) :=
+        X₁₂.obj ⟶ Limits.pullback (i₁.hom ≫ g.hom) (i₂.hom ≫ g.hom)) with hcdef
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback (i₁.hom ≫ g.hom) (i₂.hom ≫ g.hom)) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS _ _ X₁.property X₂.property Y.property
   have hcR : IsClosedSubspace B S hS (Subfunctor.range c) :=
     isClosedSubspace_range_of_isClosedImmersion B S hS c X₁₂.property hc
@@ -200,7 +202,7 @@ theorem isPullback_of_isClosedImmersion_lift
   let κ : D'.toFunctor ⟶ X₁₂.obj :=
     Subfunctor.lift (D'.ι ≫ N.ι) hD'le ≫ inv (Subfunctor.toRange e₁.hom)
   have hκ : κ ≫ e₁.hom = D'.ι ≫ N.ι := by
-    simp only [κ, Category.assoc, Subfunctor.inv_toRange_comp_of_mono, Subfunctor.lift_ι]
+    simp only [κ, Category.assoc, CategoryTheory.Subfunctor.inv_toRange_comp_of_mono, Subfunctor.lift_ι]
   have hD'Γ : D'.ι ≫ Γ = κ ≫ c := by
     refine pullback.hom_ext ?_ ?_
     · simp only [Category.assoc, Γ, c, pullback.lift_fst, hκ]
@@ -225,7 +227,7 @@ theorem isPullback_of_isClosedImmersion_lift
   let Γ' : N.toFunctor ⟶ X₁₂.obj :=
     Subfunctor.lift Γ hrange ≫ inv (Subfunctor.toRange c)
   have hΓ' : Γ' ≫ c = Γ := by
-    simp only [Γ', Category.assoc, Subfunctor.inv_toRange_comp_of_mono, Subfunctor.lift_ι]
+    simp only [Γ', Category.assoc, CategoryTheory.Subfunctor.inv_toRange_comp_of_mono, Subfunctor.lift_ι]
   have hΓ'e : Γ' ≫ e₁.hom = N.ι := by
     have h1 : Γ' ≫ c ≫ pullback.fst _ _ = Γ ≫ pullback.fst _ _ := by
       rw [← Category.assoc, hΓ']
@@ -233,7 +235,7 @@ theorem isPullback_of_isClosedImmersion_lift
   have hNe : N ≤ Subfunctor.range e₁.hom := by
     rw [← Subfunctor.range_ι N, ← hΓ'e]
     exact Subfunctor.range_comp_le _ _
-  have hinv := Subfunctor.inv_toRange_comp_of_mono e₁.hom
+  have hinv := CategoryTheory.Subfunctor.inv_toRange_comp_of_mono e₁.hom
   refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk hw' (fun s => ?_) ?_ ?_ ?_)
   · have hs : Subfunctor.range s.fst ≤ N := by
       rw [hNdef, ← Subfunctor.image_le_iff, ← Subfunctor.range_comp, s.condition]
@@ -259,7 +261,7 @@ variable {P X X' Y Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 theorem isClosedImmersion_mapDesc_of_isPullback {a : P ⟶ X} {b : P ⟶ Y} {f : X ⟶ Z}
     {h : Y ⟶ Z} (hpb : IsPullback a b f h) (g : Z ⟶ T)
     (hc : IsClosedImmersion B S hS (pullback.lift a b
-      (by rw [← Category.assoc, hpb.w, Category.assoc]) : P ⟶ pullback (f ≫ g) (h ≫ g))) :
+      (by rw [← Category.assoc, hpb.w, Category.assoc]) : P ⟶ Limits.pullback (f ≫ g) (h ≫ g))) :
     IsClosedImmersion B S hS (pullback.mapDesc f h g) := by
   have h1 : pullback.mapDesc f h g ≫ pullback.fst _ _ = pullback.fst f h :=
     (pullback.lift_fst _ _ _).trans (Category.comp_id _)
@@ -293,10 +295,10 @@ theorem isClosedImmersion_lift_of_iso {a : P ⟶ X} {b : P ⟶ Y} {f : X ⟶ T} 
     (φ : X ≅ X') {f' : X' ⟶ T} (hf : f = φ.hom ≫ f') :
     IsClosedImmersion B S hS (pullback.lift (f := f') (g := h) (a ≫ φ.hom) b
       (by rw [Category.assoc, ← hf, w])) := by
-  let m : pullback f h ⟶ pullback f' h :=
+  let m : Limits.pullback f h ⟶ Limits.pullback f' h :=
     pullback.lift (pullback.fst f h ≫ φ.hom) (pullback.snd f h)
       (by rw [Category.assoc, ← hf, pullback.condition])
-  let m' : pullback f' h ⟶ pullback f h :=
+  let m' : Limits.pullback f' h ⟶ Limits.pullback f h :=
     pullback.lift (pullback.fst f' h ≫ φ.inv) (pullback.snd f' h)
       (by rw [Category.assoc, hf, Iso.inv_hom_id_assoc, pullback.condition])
   have hm : IsIso m := by
@@ -343,7 +345,7 @@ theorem isSeparated_of_isPullback_of_isClosedImmersion_lift
     rw [hi₂, Category.assoc, Iso.inv_hom_id_assoc]
   have hP : ∀ {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ Y.obj) (b : G ⟶ Y.obj),
       IsAlgebraicSpace B S hS F → IsAlgebraicSpace B S hS G →
-        IsAlgebraicSpace B S hS (pullback a b) := fun a b hF hG =>
+        IsAlgebraicSpace B S hS (Limits.pullback a b) := fun a b hF hG =>
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS a b hF hG Y.property
   refine isSeparated_of_elementaryDistinguishedSquare B S hS W.property Y.property g.hom Uw i₁.hom
     hsq ?_ hg₁
@@ -384,7 +386,7 @@ Being locally of finite type is local on the source for the fppf topology (Stack
 `{Uw ⊆ W, V ⟶ W}` is an étale covering.  The space `W` is quasi-compact, being covered by the
 quasi-compact `Uw` and `V`, and a morphism from a quasi-compact space to a quasi-separated one
 is quasi-compact. -/
-theorem isFiniteType_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isFiniteType_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {V W Y : AlgebraicSpaces B S hS} {Uw : Subfunctor W.obj} {f : V ⟶ W}
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uw f.hom) (g : W ⟶ Y)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
@@ -433,3 +435,4 @@ theorem isFiniteType_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

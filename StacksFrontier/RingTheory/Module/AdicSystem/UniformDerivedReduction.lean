@@ -58,7 +58,7 @@ of the cones, and hence uniform inverses — is [Stacks, Tag 08Q2] and is done i
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite LiftAcyclic CategoryTheory.InverseSequence
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.LiftAcyclic _root_.Stacks.CategoryTheory.InverseSequence
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -127,7 +127,7 @@ theorem Q_map_reductionComplexSystemMap_app (I : Ideal A)
 
 /-- A map of short complexes of modules sending every cycle into the boundaries vanishes on
 homology. -/
-theorem _root_.CategoryTheory.ShortComplex.homologyMap_eq_zero_of_mem_range
+theorem _root_.Stacks.CategoryTheory.ShortComplex.homologyMap_eq_zero_of_mem_range
     {S T : ShortComplex (ModuleCat.{u} A)} (φ : S ⟶ T)
     (h : ∀ x : S.X₂, S.g x = 0 → φ.τ₂ x ∈ LinearMap.range T.f.hom) :
     ShortComplex.homologyMap φ = 0 := by
@@ -162,7 +162,7 @@ theorem homologyMap_reductionTransition_eq_zero (I : Ideal A)
   have hex : LinearMap.ker (C.sc d).g.hom ≤ LinearMap.range (C.sc d).f.hom :=
     (ShortComplex.moduleCat_exact_iff_ker_sub_range _).1 ((HomologicalComplex.exactAt_iff C d).1 hd)
   refine ⟨k, fun n m h hm => ?_⟩
-  apply ShortComplex.homologyMap_eq_zero_of_mem_range
+  apply CategoryTheory.ShortComplex.homologyMap_eq_zero_of_mem_range
   intro x hx
   obtain ⟨x₀, rfl⟩ := Submodule.mkQ_surjective _ x
   -- `d x₀ ∈ I^(n+k) C^{d'}`
@@ -346,7 +346,7 @@ above `t`, then the transition `P/I^kP ⟶ P/I^k'P` of the derived reductions of
 map out of an object of `D(A)` without cohomology above `a - t - 1`, where `M` has no terms below
 `a`. -/
 theorem comp_Q_map_reductionTransition_eq_zero (I : Ideal A)
-    {P M : CochainComplex (ModuleCat.{u} A) ℤ} (p : P ⟶ M) (hP : P.KFlat)
+    {P M : CochainComplex (ModuleCat.{u} A) ℤ} (p : P ⟶ M) (hP : (Stacks.CochainComplex.KFlat P))
     (hp : IsIso (DerivedCategory.Q.map p)) (a : ℤ) [M.IsStrictlyGE a] (t : ℕ) {k k' : ℕ}
     (hk : k' ≤ k)
     (hlift : HasLiftVanishingAbove (ProjectiveResolution.of (ModuleCat.of A (A ⧸ I ^ k))).π'
@@ -362,8 +362,8 @@ theorem comp_Q_map_reductionTransition_eq_zero (I : Ideal A)
   have : QuasiIso p := (DerivedCategory.isIso_Q_map_iff_quasiIso _ p).1 hp
   have : CochainComplex.IsProjectiveResolution R.π' := isProjectiveResolution_π' R
   have : CochainComplex.IsProjectiveResolution R'.π' := isProjectiveResolution_π' R'
-  have hF : R.cochainComplex.KFlat := CochainComplex.KFlat.kFlat_projectiveResolution R
-  have hF' : R'.cochainComplex.KFlat := CochainComplex.KFlat.kFlat_projectiveResolution R'
+  have hF : (Stacks.CochainComplex.KFlat R.cochainComplex) := CochainComplex.KFlat.kFlat_projectiveResolution R
+  have hF' : (Stacks.CochainComplex.KFlat R'.cochainComplex) := CochainComplex.KFlat.kFlat_projectiveResolution R'
   let u := (TrightCochain P).map R.π'
   let u' := (TrightCochain P).map R'.π'
   let v : (TrightCochain P).obj R.cochainComplex ⟶ (TrightCochain M).obj R.cochainComplex :=
@@ -421,7 +421,7 @@ Noetherian ring there are `t` and `c₀` such that every transition of the deriv
 `M` over at least `c₀` steps kills every map out of an object without cohomology above
 `a - t - 1`. -/
 theorem exists_tail_reductionComplexSystem [IsNoetherianRing A] (I : Ideal A)
-    {P M : CochainComplex (ModuleCat.{u} A) ℤ} (p : P ⟶ M) (hP : P.KFlat)
+    {P M : CochainComplex (ModuleCat.{u} A) ℤ} (p : P ⟶ M) (hP : (Stacks.CochainComplex.KFlat P))
     (hp : IsIso (DerivedCategory.Q.map p)) (a : ℤ) [M.IsStrictlyGE a] :
     ∃ t c₀ : ℕ, ∀ n m : ℕ, (h : n ≤ m) → n + c₀ ≤ m → ∀ (W : DerivedCategory (ModuleCat.{u} A)),
       W.IsLE (a - t - 1) → ∀ g : W ⟶ DerivedCategory.Q.obj ((reductionComplexSystem I P).obj
@@ -472,7 +472,7 @@ theorem derivedReduction_hasUniformInverses [IsNoetherianRing A] (I : Ideal A)
   obtain ⟨a, b, hMa, hMb⟩ := hMbounded
   obtain ⟨b', hPb⟩ := hPbounded
   have : ∀ i, Module.Flat A (P.X i) := fun i => (hPfinite i).2
-  have hP : P.KFlat := CochainComplex.KFlat.kFlat_of_flat P b'
+  have hP : (Stacks.CochainComplex.KFlat P) := CochainComplex.KFlat.kFlat_of_flat P b'
   obtain ⟨t, c₀, htail⟩ := exists_tail_reductionComplexSystem I p hP hp a
   have hMb' : M.IsStrictlyLE (max b b') := M.isStrictlyLE_of_le b (max b b') (le_max_left _ _)
   have hPb' : P.IsStrictlyLE (max b b') := P.isStrictlyLE_of_le b' (max b b') (le_max_right _ _)

@@ -51,15 +51,17 @@ construction of the equivalence.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ChartDiagramMoves
 
@@ -188,10 +190,10 @@ attribute [local irreducible] AlgebraicGeometry.Space.representedSmallEtaleEquiv
 `r^*(F|_{T_Zar}) ≅ (φ^*F)|_{T'_Zar}`, followed by the comparison of Stacks 03LU read on the small
 Zariski site. -/
 theorem schemeReadingPullbackIso_hom_app_top (N : Modules.{u, u} B S hS Y.obj Y.property)
-    (hN : N.IsQuasicoherentOnSite) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (ψ : representedAlgebraicSpace B S hS T ⟶ Y)
-    (z : Γ((Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
+    (z : Γ((AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
         (schemeReading N ψ), ⊤)) :
     (schemeReadingPullbackIso N hN g (ψ := ψ) rfl).hom.app ⊤ z =
       ((SmallEtale.restrictModule (associatedBigEtaleSite B)
@@ -214,11 +216,11 @@ section of `φ^*P` at the base-changed chart, restricted to the top chart of `T'
 theorem representedZariskiModulePullbackIso_hom_pullbackSection_readingTop
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (P : SheafOfModules.{u} (representedStructureRingSheaf B S hS T))
-    (hP : P.IsQuasicoherentOnSite) (s : P.val.obj (op (readingTopChart T))) :
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (s : P.val.obj (op (readingTopChart T))) :
     (representedZariskiModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g) P
         hP).hom.app ⊤
       (pullbackSectionHom
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
+        (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
         (representedZariskiModule B S hS T P) ⊤ ⊤ le_top (readingTopSectionsAddEquiv T P s)) =
       readingTopSectionsAddEquiv T' ((modulePullback B S hS (representedSpaceMap B S hS g)).obj P)
         (modulePullbackChartSection B S hS (representedSpaceMap B S hS g) P
@@ -237,7 +239,7 @@ theorem representedZariskiModulePullbackIso_hom_pullbackSection_readingTop
 /-- **The chart section of the reading along a composite point is the comparison of readings
 applied to the pulled-back chart section.** -/
 theorem chartReadingSection_comp (N : Modules.{u, u} B S hS Y.obj Y.property)
-    (hN : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS Y.obj) {T' T : BigFppfOver B S hS}
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS Y.obj) {T' T : BigFppfOver B S hS}
     (g : T' ⟶ T) (v : T ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
     {ψ : representedAlgebraicSpace B S hS T ⟶ Y} (hψ : ψ.hom = yoneda.map v ≫ V.obj.hom)
     {ψ' : representedAlgebraicSpace B S hS T' ⟶ Y} (w : representedSpaceMap B S hS g ≫ ψ = ψ')
@@ -245,7 +247,7 @@ theorem chartReadingSection_comp (N : Modules.{u, u} B S hS Y.obj Y.property)
     chartReadingSection N V (g ≫ v) hψ' x =
       (schemeReadingPullbackIso N hN g w).hom.app ⊤
         (pullbackSectionHom
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
           (schemeReading N ψ) ⊤ ⊤ le_top (chartReadingSection N V v hψ x)) := by
   subst w
   refine (chartReadingSection_eq N V (g ≫ v) hψ' x).trans ?_
@@ -352,7 +354,7 @@ pulled-back θ.**  For a chart diagram `d` over `f : X ⟶ Y`, with `g = d.g`, t
 back through the identification of the reading of `f^*N` with the reading of `N` along the
 composite. -/
 theorem chartSectionsReadingEquiv_modulePullbackChartSection {X : AlgebraicSpaces B S hS}
-    (f : X ⟶ Y) (N : Modules.{u, u} B S hS Y.obj Y.property) (hN : N.IsQuasicoherentOnSite)
+    (f : X ⟶ Y) (N : Modules.{u, u} B S hS Y.obj Y.property) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (w : representedSpaceMap B S hS d.g ≫ chartToSpace B S hS Y d.V =
       chartToSpace B S hS X d.U ≫ f)
@@ -362,7 +364,7 @@ theorem chartSectionsReadingEquiv_modulePullbackChartSection {X : AlgebraicSpace
       (schemeReadingModulePullbackIso f N (chartToSpace B S hS X d.U)).inv.app ⊤
         ((schemeReadingPullbackIso N hN d.g w).hom.app ⊤
           (pullbackSectionHom
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
+            (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
             (schemeReading N (chartToSpace B S hS Y d.V)) ⊤ ⊤ le_top
             (chartSectionsReadingEquiv N d.V x))) := by
   have hψ' : (chartToSpace B S hS X d.U ≫ f).hom = yoneda.map (d.g ≫ 𝟙 _) ≫ d.V.obj.hom := by
@@ -381,7 +383,7 @@ theorem chartSectionsReadingEquiv_modulePullbackChartSection {X : AlgebraicSpace
   refine Eq.trans ?_ ((chartReadingSection_comp N hN d.V d.g (𝟙 _) (chartToSpace_hom_eq d.V) w hψ'
     x).trans (congrArg (fun z => (schemeReadingPullbackIso N hN d.g w).hom.app ⊤
       (pullbackSectionHom
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
+        (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
         (schemeReading N (chartToSpace B S hS Y d.V)) ⊤ ⊤ le_top z))
       (chartSectionsReadingEquiv_apply N d.V x).symm))
   refine Eq.trans ?_ (chartReadingSection_eq N d.V (d.g ≫ 𝟙 _) hψ' x).symm
@@ -395,3 +397,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

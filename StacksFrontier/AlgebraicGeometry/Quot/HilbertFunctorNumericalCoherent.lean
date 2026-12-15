@@ -40,15 +40,17 @@ the fibre product `Quot_{𝒪_X/X/B} ×_{Coh_{X/B}} Coh^P_{X/B}`.  This is how S
 * [Stacks Project, Tag 0DP6](https://stacks.math.columbia.edu/tag/0DP6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y)
 
 /-- Products of presheaves on the big fppf site (instance search times out without this
@@ -133,7 +135,7 @@ of `Coh_{X/B}` is a flat closed subfunctor**: its inclusion is representable by 
 immersions. -/
 theorem relative_closedImmersion_flat_hilbertCondition_of_isLocallyConstant :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (hilbertCondition f hf (fun A => ∀ j t, ψ A j t = Q j)
           (CoherentSituation.numerical_points_of_hom Q hψ)).ι :=
@@ -146,7 +148,7 @@ by morphisms which are open and closed immersions. -/
 theorem relative_openImmersion_closedImmersion_hilbertCondition_of_isLocallyConstant [Finite J] :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (hilbertCondition f hf (fun A => ∀ j t, ψ A j t = Q j)
           (CoherentSituation.numerical_points_of_hom Q hψ)).ι :=
@@ -158,3 +160,4 @@ end Points
 end AlgebraicGeometry.Space
 
 end
+end Stacks

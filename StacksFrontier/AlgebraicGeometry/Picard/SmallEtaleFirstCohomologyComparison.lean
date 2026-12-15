@@ -80,7 +80,7 @@ universe t u
 namespace Stacks.Picard.SmallEtaleSite
 
 open Stacks.AlgebraicGeometry.ReflexiveModules (schemeRingedSite)
-open AlgebraicGeometry.SmallEtale (associatedModule associatedModulePicardAddEquiv
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (associatedModule associatedModulePicardAddEquiv
   associatedModulePicardAddEquiv_classOf commRingStructureSheaf isInvertible_associatedModule
   structure_isSheaf zariskiStructureIsSheaf)
 
@@ -89,8 +89,8 @@ attribute [local instance] etalePicardGroupAddCommGroup
   AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
   AlgebraicGeometry.SmallEtale.etalePicardAddCommGroup
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  [HasExt.{t} (Sheaf (smallEtaleRingedSite B S hS).J AddCommGrpCat.{u})]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  [HasExt.{t} (Sheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).J AddCommGrpCat.{u})]
 
 /-- **Stacks Project, Tag 03P8, the étale identification with the Picard group.** For any scheme
 `S` of a big étale site there is a canonical isomorphism of abelian groups
@@ -104,7 +104,7 @@ Picard isomorphism of the associated-module functor,
 Proposition 03DX (2) read on Picard groups. -/
 def etaleH1UnitsAddEquivZariskiPicardGroup :
     Sheaf.H (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf
-        (smallEtaleRingedSite B S hS)) 1 ≃+
+        (AlgebraicGeometry.smallEtaleRingedSite B S hS)) 1 ≃+
       Stacks.SheafOfModules.Picard.PicardGroup S.presheaf (zariskiStructureIsSheaf S) :=
   (etaleH1UnitsAddEquivPicardGroup B S hS).trans
     (associatedModulePicardAddEquiv B S hS).symm
@@ -119,7 +119,7 @@ namely `H¹_étale(S, 𝐆_m) = Pic(S) = H¹_Zar(S, 𝐆_m)` through
 opens, `Stacks.Picard.ZariskiSite.zariskiH1UnitsAddEquivPicardGroup`. -/
 def etaleH1UnitsAddEquivZariskiH1Units :
     Sheaf.H (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf
-        (smallEtaleRingedSite B S hS)) 1 ≃+
+        (AlgebraicGeometry.smallEtaleRingedSite B S hS)) 1 ≃+
       Sheaf.H (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (schemeRingedSite S)) 1 :=
   (etaleH1UnitsAddEquivZariskiPicardGroup B S hS).trans
     (Stacks.Picard.ZariskiSite.zariskiH1UnitsAddEquivPicardGroup S).symm
@@ -136,11 +136,11 @@ theorem etaleH1UnitsAddEquivZariskiPicardGroup_symm_classOf
     (etaleH1UnitsAddEquivZariskiPicardGroup B S hS).symm
         (Stacks.SheafOfModules.Picard.classOf S.presheaf (zariskiStructureIsSheaf S) L hL) =
       Stacks.Cohomology.Torsors.torsorIsoClassesEquivH1
-        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS))
+        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS))
         (Quotient.mk (Stacks.Cohomology.Torsors.torsorSetoid
-            (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS)))
-          (Stacks.Cohomology.Torsors.Generators.generatorTorsor' (smallEtaleRingedSite B S hS)
-            (smallEtaleRingedSite_isLocallyRinged B S hS) ((associatedModule B S hS).obj L)
+            (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS)))
+          (Stacks.Cohomology.Torsors.Generators.generatorTorsor' (AlgebraicGeometry.smallEtaleRingedSite B S hS)
+            (AlgebraicGeometry.smallEtaleRingedSite_isLocallyRinged B S hS) ((associatedModule B S hS).obj L)
             (isInvertible_associatedModule B S hS L hL)).torsor) := by
   rw [← etaleH1UnitsAddEquivPicardGroup_symm_classOf B S hS ((associatedModule B S hS).obj L)
     (isInvertible_associatedModule B S hS L hL)]
@@ -157,11 +157,11 @@ theorem etaleH1UnitsAddEquivZariskiH1Units_symm_classOf
     (hL : Stacks.SheafOfModules.IsInvertible S.presheaf (zariskiStructureIsSheaf S) L) :
     etaleH1UnitsAddEquivZariskiH1Units B S hS
         (Stacks.Cohomology.Torsors.torsorIsoClassesEquivH1
-          (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS))
+          (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS))
           (Quotient.mk (Stacks.Cohomology.Torsors.torsorSetoid
-              (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS)))
-            (Stacks.Cohomology.Torsors.Generators.generatorTorsor' (smallEtaleRingedSite B S hS)
-              (smallEtaleRingedSite_isLocallyRinged B S hS) ((associatedModule B S hS).obj L)
+              (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS)))
+            (Stacks.Cohomology.Torsors.Generators.generatorTorsor' (AlgebraicGeometry.smallEtaleRingedSite B S hS)
+              (AlgebraicGeometry.smallEtaleRingedSite_isLocallyRinged B S hS) ((associatedModule B S hS).obj L)
               (isInvertible_associatedModule B S hS L hL)).torsor)) =
       Stacks.Cohomology.Torsors.torsorIsoClassesEquivH1
         (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (schemeRingedSite S))

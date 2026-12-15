@@ -29,9 +29,10 @@ of [Stacks Project, Tag 0D3F].
 * [Stacks Project, Tag 0D3F](https://stacks.math.columbia.edu/tag/0D3F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -86,8 +87,9 @@ theorem comp_trans_mapIso_symm_trans_eqToIso_trans_app_inv_eq {𝒜 𝒜' ℰ Φ
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Pullback
 
@@ -130,7 +132,7 @@ variable {W : AlgebraicSpaces B S hS} {T' : BigFppfOver B S hS} (g : W ⟶ schem
 module of `g⁻¹(Z) ⊆ W`: through `AlgebraicGeometry.Space.conormalModulePreimageIso` it is the
 pullback to `g⁻¹(Z)` of the section `g^♯a` of the ideal of `g⁻¹(Z)`. -/
 theorem baseRingTensorSection_conormalModulePreimageIso_inv (hg : IsFlat B S hS g.hom)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (a : closedSubspaceBaseIdeal B S hS Z) :
     baseRingTensorSection B S hS _
         (baseRingHomOfMap (subspaceInclusion B S hS W (preimageSubspace B S hS g Z) ≫ g))
@@ -166,7 +168,7 @@ image of `e⁻¹ : I ≅ ψ^*N`, the transport along `φ₀ = φ₁ ∘ ψ` and
 map `ψ` and the isomorphism `E` are variables, so that a concrete instance is checked through the
 equation `hE` rather than by unfolding. -/
 theorem baseRingTensorSection_comp_inv_of_eq_conormalModulePreimageIso_trans
-    (hg : IsFlat B S hS g.hom) (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hg : IsFlat B S hS g.hom) (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     {R₁ : Type u} [CommRing R₁] (ψ : baseRing B S hS T' →+* R₁) (hψ : Function.Surjective ψ)
     (φ₁ : R₁ →+* modelGlobalFunctions B S hS
       ⟨(preimageSubspace B S hS g Z).val.toFunctor, (preimageSubspace B S hS g Z).property.1⟩)
@@ -206,10 +208,10 @@ variable {T : BigFppfOver B S hS} (j : T ⟶ T')
 module of `g⁻¹(T) ⊆ W`, through `AlgebraicGeometry.Space.conormalModulePreimageRangeIso`, where
 `e` identifies `N`, read as an `R'`-module, with the ideal of `T` in `R'`. -/
 theorem baseRingTensorSection_conormalModulePreimageRangeIso_inv (hg : IsFlat B S hS g.hom)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (N : ModuleCat.{u} (baseRing B S hS T))
     (e : (ModuleCat.restrictScalars.{u}
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj N ≅
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj N ≅
       ModuleCat.of (baseRing B S hS T')
         (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))) (n : N) :
     baseRingTensorSection B S hS _ (baseRingHomOfMap (preimageRangeProjection B S hS g j hj)) N n ≫
@@ -218,8 +220,8 @@ theorem baseRingTensorSection_conormalModulePreimageRangeIso_inv (hg : IsFlat B 
         (subspaceInclusion B S hS W (preimageSubspace B S hS g (rangeSubspace B S hS j hj)))
         (preimageIdealSection B S hS g (rangeSubspace B S hS j hj) (e.hom.hom n)) :=
   baseRingTensorSection_comp_inv_of_eq_conormalModulePreimageIso_trans B S hS g _ hg hT' _
-    (have : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
-    (IsClosedImmersion.isAffine_surjective_of_isAffine ((BigFppfOver.toScheme B S hS).map j)).2)
+    (have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine ((BigFppfOver.toScheme B S hS).map j)).2)
     _ (by rw [← preimageRangeProjection_comp]; exact baseRingHomOfMap_comp B S hS _ j) N e n
     (conormalModulePreimageRangeIso B S hS g j hj hg hT' N e) rfl
 
@@ -234,22 +236,22 @@ theorem coe_eqToIso_hom_moduleOf_ideal {R : Type u} [CommRing R] {I I' : Ideal R
 module of `g⁻¹(T) ⊆ W`, through `AlgebraicGeometry.Space.conormalModulePreimageSquareZeroIso`, for
 `a` in the square-zero ideal `I = Ker(Γ(T', 𝒪) → Γ(T, 𝒪))` read as a `Γ(T, 𝒪)`-module. -/
 theorem baseRingTensorSection_conormalModulePreimageSquareZeroIso_inv (hg : IsFlat B S hS g.hom)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    (hsq : RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom ^ 2 = ⊥)
-    (a : RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom) :
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hsq : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom ^ 2 = ⊥)
+    (a : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom) :
     baseRingTensorSection B S hS _ (baseRingHomOfMap (preimageRangeProjection B S hS g j hj))
         (RingHom.squareZeroKer _
           (haveI := hT'
-          (IsClosedImmersion.isAffine_surjective_of_isAffine
+          (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
             ((BigFppfOver.toScheme B S hS).map j)).2) hsq) a ≫
         (conormalModulePreimageSquareZeroIso B S hS g j hj hg hT' hsq).inv =
       modulePullbackGlobalSection B S hS
         (subspaceInclusion B S hS W (preimageSubspace B S hS g (rangeSubspace B S hS j hj)))
         (preimageIdealSection B S hS g (rangeSubspace B S hS j hj)
           ⟨a.val, (closedSubspaceBaseIdeal_rangeSubspace B S hS j hj).symm ▸ a.property⟩) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
-  have hψ : Function.Surjective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine ((BigFppfOver.toScheme B S hS).map j)).2
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
+  have hψ : Function.Surjective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom :=
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine ((BigFppfOver.toScheme B S hS).map j)).2
   let e := RingHom.restrictScalarsSquareZeroKerIso _ hψ hsq ≪≫
     eqToIso (congrArg (fun I : Ideal (baseRing B S hS T') => ModuleCat.of _ I)
       (closedSubspaceBaseIdeal_rangeSubspace B S hS j hj).symm)
@@ -270,3 +272,4 @@ end Conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -407,13 +407,15 @@ about; no choice is involved, in contrast to the identifications discussed above
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The polynomial algebra `A[x]` in one variable is a polynomial algebra over `A`, on the
 one-element set of variables. This is the hypothesis that the distinguished triangle of
@@ -425,6 +427,7 @@ public theorem isPolynomialAlgebra_polynomial (A : Type u) [CommRing A] :
 end Algebra
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B C : CommAlgCat.{max u v} A)
 
@@ -485,3 +488,4 @@ public theorem cotangentComplexProductMap_snd :
 end CommAlgCat
 
 end
+end Stacks

@@ -38,6 +38,7 @@ next.
 * [Stacks Project, Tag 0EK1](https://stacks.math.columbia.edu/tag/0EK1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -45,10 +46,11 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Lifting along a single thickening -/
 
-variable {Y Z : Scheme.{u}} (j : Y ⟶ Z) (hj : Stacks.Thickenings.IsThickening j)
+variable {Y Z : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ Z) (hj : Stacks.Thickenings.IsThickening j)
 
 /-- **The lift of a finite étale cover along a thickening.** Base change along a thickening is an
 equivalence by [Stacks, Tag 0BQB], so a cover of the thickened subscheme has a preimage. -/
@@ -65,7 +67,7 @@ public def liftFiniteEtaleAlongThickeningIso (A : FiniteEtaleOver Y) :
 
 /-! ### The tower along a sequence of thickenings -/
 
-variable {W : ℕ → Scheme.{u}} (k : ∀ n, W n ⟶ W (n + 1))
+variable {W : ℕ → AlgebraicGeometry.Scheme.{u}} (k : ∀ n, W n ⟶ W (n + 1))
   (hk : ∀ n, Stacks.Thickenings.IsThickening (k n))
 
 /-- **The tower of finite étale covers over a sequence of thickenings.** The stage `0` is the
@@ -94,8 +96,8 @@ public theorem finiteEtaleTowerOfThickenings_zero (A : FiniteEtaleOver (W 0)) :
 subscheme.** The inclusions `Z_n ⟶ Z_{n+1}` of the infinitesimal neighbourhoods of an immersion
 are first-order thickenings, so `AlgebraicGeometry.finiteEtaleTowerOfThickenings` applies; the
 given cover of `Z` is transported to the bottom stage `Z_0`, which is isomorphic to `Z`. -/
-public def finiteEtaleTowerOfInfinitesimalNeighbourhoods {X : Scheme.{u}} (i : Z ⟶ X)
-    [IsImmersion i] (A : FiniteEtaleOver Z) (n : ℕ) :
+public def finiteEtaleTowerOfInfinitesimalNeighbourhoods {X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsImmersion i] (A : FiniteEtaleOver Z) (n : ℕ) :
     FiniteEtaleOver (Stacks.Thickenings.nthOrderInfinitesimalNeighbourhood i n) :=
   finiteEtaleTowerOfThickenings (Stacks.Thickenings.nthOrderSucc i)
     (Stacks.Thickenings.nthOrderSucc_isThickening i)
@@ -103,8 +105,8 @@ public def finiteEtaleTowerOfInfinitesimalNeighbourhoods {X : Scheme.{u}} (i : Z
 
 /-- Each stage of the tower over the infinitesimal neighbourhoods restricts to the previous
 one. -/
-public def finiteEtaleTowerOfInfinitesimalNeighbourhoodsIso {X : Scheme.{u}} (i : Z ⟶ X)
-    [IsImmersion i] (A : FiniteEtaleOver Z) (n : ℕ) :
+public def finiteEtaleTowerOfInfinitesimalNeighbourhoodsIso {X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsImmersion i] (A : FiniteEtaleOver Z) (n : ℕ) :
     (finiteEtaleBaseChange (Stacks.Thickenings.nthOrderSucc i n)).obj
         (finiteEtaleTowerOfInfinitesimalNeighbourhoods i A (n + 1)) ≅
       finiteEtaleTowerOfInfinitesimalNeighbourhoods i A n :=
@@ -114,8 +116,8 @@ public def finiteEtaleTowerOfInfinitesimalNeighbourhoodsIso {X : Scheme.{u}} (i 
 
 /-- The bottom stage of the tower over the infinitesimal neighbourhoods is the given cover,
 transported along the isomorphism of `Z` with its zeroth infinitesimal neighbourhood. -/
-public theorem finiteEtaleTowerOfInfinitesimalNeighbourhoods_zero {X : Scheme.{u}} (i : Z ⟶ X)
-    [IsImmersion i] (A : FiniteEtaleOver Z) :
+public theorem finiteEtaleTowerOfInfinitesimalNeighbourhoods_zero {X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsImmersion i] (A : FiniteEtaleOver Z) :
     finiteEtaleTowerOfInfinitesimalNeighbourhoods i A 0 =
       (finiteEtaleBaseChange (Stacks.Thickenings.nthOrderZeroIso i).inv).obj A :=
   rfl
@@ -123,3 +125,4 @@ public theorem finiteEtaleTowerOfInfinitesimalNeighbourhoods_zero {X : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

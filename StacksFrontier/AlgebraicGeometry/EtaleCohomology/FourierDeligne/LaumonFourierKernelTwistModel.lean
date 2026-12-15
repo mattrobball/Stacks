@@ -63,8 +63,8 @@ variable (k : Type u) [Field k] [Fintype k] {A : Type u} [CommRing A] [Algebra k
   (ψ : AddChar k O)
 
 /-- **The Artin–Schreier character of `f ∘ ψ` is `f` applied to that of `ψ`.** -/
-theorem artinSchreierCharacter_compAddChar (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) :
+theorem artinSchreierCharacter_compAddChar (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) :
     artinSchreierCharacter k A g (f.toMonoidHom.compAddChar ψ) x p₀ =
       (Units.map f.toMonoidHom).comp (artinSchreierCharacter k A g ψ x p₀) := by
   ext σ
@@ -108,18 +108,18 @@ attribute [local instance] padicIntAlgebraOfRat
 
 variable (k' : Type u) [Field k'] [Fintype k'] {ℓ : ℕ} [Fact ℓ.Prime] {E : Type} [Field E]
   [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] (ψ' : AddChar k' E)
-  (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-  (pK : (finiteEtaleFiberFunctor z).obj (Stacks.ArtinSchreier.cover k'
+  (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+  (pK : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj (Stacks.ArtinSchreier.cover k'
     (Polynomial (Polynomial k')) (Polynomial.C Polynomial.X * Polynomial.X))) {m : ℕ}
-  (σO : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+  (σO : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
     GL (Fin m) (integralClosure ℤ_[ℓ] E))
 
 /-- **The twist `pr₁^* σ_O ⊗ ψ_O(-χ_{x t})` of an `O_E`-representation of `π₁(𝔸¹_x)`**, a
 representation of `π₁(Spec k'[x][t])` over `O_E`, `ψ_O` being `ψ'` with values in `O_E`. -/
 def laumonFourierTwistModel :
-    EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z →*
+    AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z →*
       GL (Fin m) (integralClosure ℤ_[ℓ] E) :=
-  characterTwist (σO.comp (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
+  characterTwist (σO.comp (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
     (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial (Polynomial k'))
       (Polynomial.C Polynomial.X * Polynomial.X) (padicIntegerRingAddChar ψ') z pK)
 
@@ -131,7 +131,7 @@ theorem map_comp_laumonFourierTwistModel (k : ℕ) :
         (laumonFourierTwistModel k' ψ' z pK σO) =
       characterTwist (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk
         (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ k}))).comp σO).comp
-          (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
+          (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
         (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial (Polynomial k'))
           (Polynomial.C Polynomial.X * Polynomial.X)
           ((Ideal.Quotient.mk
@@ -147,25 +147,25 @@ have. -/
 theorem isOpen_ker_map_laumonFourierTwistModel
     (hσO : ∀ k : ℕ, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk
       (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ k}))).comp σO).ker :
-        Set (EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
+        Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
     (k : ℕ) :
     IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk
       (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ k}))).comp
         (laumonFourierTwistModel k' ψ' z pK σO)).ker :
-      Set (EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z)) := by
+      Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z)) := by
   rw [map_comp_laumonFourierTwistModel]
   refine isOpen_ker_characterTwist _ _ ?_
     (Stacks.ArtinSchreier.isOpen_ker_artinSchreierCharacter k' (Polynomial (Polynomial k'))
       _ _ _ z pK)
   rw [← MonoidHom.comap_ker, Subgroup.coe_comap]
-  exact (hσO k).preimage (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).continuous
+  exact (hσO k).preimage (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).continuous
 
 variable (n : ℕ) (a : k')
-  (p₀ : (finiteEtaleFiberFunctor z).obj
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
     (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonFourierKernel k' n a)))
-  (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+  (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
     GL (Fin m) E)
-  (p₁ : (finiteEtaleFiberFunctor (z.map (laumonFamilyPr₁ k'))).obj
+  (p₁ : (AlgebraicGeometry.finiteEtaleFiberFunctor (z.map (laumonFamilyPr₁ k'))).obj
     (Stacks.ArtinSchreier.cover k' (Polynomial k') (Polynomial.C a * Polynomial.X ^ n)))
 
 /-- **The Artin–Schreier character of the Fourier kernel `a xⁿ + x t`** is the product of the
@@ -175,7 +175,7 @@ theorem artinSchreierCharacter_laumonFourierKernel :
         (laumonFourierKernel k' n a) ψ' z p₀ =
       (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
           (Polynomial.C a * Polynomial.X ^ n) ψ' (z.map (laumonFamilyPr₁ k')) p₁).comp
-          (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom *
+          (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom *
         Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial (Polynomial k'))
           (Polynomial.C Polynomial.X * Polynomial.X) ψ' z pK := by
   let φ : Polynomial k' →ₐ[k'] Polynomial (Polynomial k') := Polynomial.CAlgHom
@@ -201,7 +201,7 @@ theorem map_laumonFourierTwistModel (T₁ : GL (Fin m) E)
       (T₁⁻¹ : GL (Fin m) E).val * (characterTwist σ₁ (Stacks.ArtinSchreier.artinSchreierCharacter
         k' (Polynomial k') (Polynomial.C a * Polynomial.X ^ n) ψ' (z.map (laumonFamilyPr₁ k'))
           p₁) g).val * T₁.val)
-    (g : EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z) :
+    (g : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z) :
     (laumonFourierTwistModel k' ψ' z pK σO g).val.map (algebraMap (integralClosure ℤ_[ℓ] E) E) =
       (T₁⁻¹ : GL (Fin m) E).val * (laumonFourierFamilyRep k' ψ' n a z p₀ σ₁ g).val * T₁.val := by
   rw [laumonFourierTwistModel, laumonFourierFamilyRep, characterTwist_val, characterTwist_val,
@@ -220,28 +220,28 @@ section Fourier
 attribute [local instance] HasDerivedCategory.standard
 
 variable (k' : Type u) [Field k'] [Fintype k'] (Λ : Type) [CommRing Λ] [Finite Λ]
-  (ψ : AddChar k' Λ) (B : BigEtaleSite.{u})
+  (ψ : AddChar k' Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **`H¹` of the Fourier transform of a lisse matrix sheaf is `R¹pr₂!` of the lisse sheaf of the
 twist** `pr₁^* σ ⊗ ψ(-χ_{x t})` on Laumon's plane (pieces P2 and P2b), for any representation `τ`
 equal to the twist. -/
 theorem nonempty_homology_fourierTransform_iso_lowerShriekHomology_lisse
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k')).obj
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k')).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial k') Polynomial.X))
-    (j : CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
-    (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (jg : CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyProjection k' B hS hL))))
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (pK : (finiteEtaleFiberFunctor z).obj (Stacks.ArtinSchreier.cover k'
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
+    (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyProjection k' B hS hL))))
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (pK : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj (Stacks.ArtinSchreier.cover k'
       (Polynomial (Polynomial k')) (Polynomial.C Polynomial.X * Polynomial.X))) {m : ℕ}
-    (σ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) Λ)
-    (hσ : IsOpen (σ.ker : Set (EtaleFundamentalGroup (Spec (.of (Polynomial k')))
+    (hσ : IsOpen (σ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k')))
       (z.map (laumonFamilyPr₁ k')))))
-    (τ : EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z →* GL (Fin m) Λ)
-    (hτ : IsOpen (τ.ker : Set (EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z)))
-    (hστ : characterTwist (σ.comp (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z →* GL (Fin m) Λ)
+    (hτ : IsOpen (τ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z)))
+    (hστ : characterTwist (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
       (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial (Polynomial k'))
         (Polynomial.C Polynomial.X * Polynomial.X) ψ z pK) = τ) :
     Nonempty ((DerivedCategory.Plus.homologyFunctor _ 1).obj

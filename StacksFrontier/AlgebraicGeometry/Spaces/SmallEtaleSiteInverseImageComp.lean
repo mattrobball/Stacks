@@ -78,18 +78,20 @@ which are harmless:  the two functors are one function applied to two equal argu
 * [Stacks Project, Tag 0736](https://stacks.math.columbia.edu/tag/0736)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open Stacks.Sheaves.RingedToposModules (pushforwardModules
   pullbackAdjPushforwardModules)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The inverse image of `𝒪`-modules along a morphism of algebraic spaces, in the shape the base
 change map of **Stacks 0736** consumes: the inverse image of **Stacks 03D6**, part (2) of the
@@ -165,3 +167,4 @@ theorem siteInverseImageComp'_rfl (f : X ⟶ Y) (g : Y ⟶ Z) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

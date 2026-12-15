@@ -59,11 +59,13 @@ localization, rather than by exhibiting an explicit element.
 * [Stacks Project, Tag 0DY4](https://stacks.math.columbia.edu/tag/0DY4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- At a prime that is not maximal, the module of differentials of the residue field is
 nonzero: passing to a maximal ideal above it strictly drops the transcendence degree of the
@@ -275,3 +277,4 @@ theorem finiteDimensional_derivation_iff_ringKrullDim_le_zero
 end Algebra
 
 end
+end Stacks

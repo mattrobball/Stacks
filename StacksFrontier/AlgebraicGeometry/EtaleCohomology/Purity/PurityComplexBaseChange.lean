@@ -152,7 +152,7 @@ below homotopy category: the induced map of complexes is `α_M` in degree `0` an
 objects elsewhere. -/
 theorem isIso_mapHomotopyCategoryPlusNatTrans_app_single {F G : A ⥤ B} [F.Additive]
     [G.Additive] (α : F ⟶ G) (M : A) (hM : IsIso (α.app M)) :
-    IsIso ((Functor.mapHomotopyCategoryPlusNatTrans α).app
+    IsIso ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) := by
   have : ∀ n : ℤ, IsIso (((NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app
       ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj M)).f n) := by
@@ -166,7 +166,7 @@ theorem isIso_mapHomotopyCategoryPlusNatTrans_app_single {F G : A ⥤ B} [F.Addi
   have : IsIso ((NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app
       ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj M)) :=
     HomologicalComplex.Hom.isIso_of_components _
-  have : IsIso ((HomotopyCategory.Plus.ι B).map ((Functor.mapHomotopyCategoryPlusNatTrans α).app
+  have : IsIso ((HomotopyCategory.Plus.ι B).map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj M))) := by
     change IsIso ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
       ((NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app
@@ -214,16 +214,16 @@ _root_.Stacks.Cohomology.DerivedBaseChangePlus.isIso_homology_zero_derivedBaseCh
   set β := Stacks.Cohomology.DerivedBaseChangePlus.derivedBaseChangePlus F F' G G' α
   set H0 := DerivedCategory.Plus.homologyFunctor B' 0
   refine (NatTrans.isIso_app_iff_of_iso (Functor.whiskerRight β H0)
-    ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M).symm).1 ?_
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M).symm).1 ?_
   change IsIso (H0.map (β.app (DerivedCategory.Plus.Qh.obj K)))
   have hfac := congrArg H0.map
     (Stacks.Cohomology.DerivedBaseChangePlus.derivedBaseChangePlus_fac F F' G G' α K)
   rw [Functor.map_comp] at hfac
   have h1 :
-      IsIso (H0.map (G.mapDerivedCategoryPlus.map (F.rightDerivedFunctorPlusUnith.app K))) := by
-    let e : G.mapDerivedCategoryPlus ⋙ H0 ≅ DerivedCategory.Plus.homologyFunctor B 0 ⋙ G :=
+      IsIso (H0.map ((CategoryTheory.Functor.mapDerivedCategoryPlus G).map (F.rightDerivedFunctorPlusUnith.app K))) := by
+    let e : (CategoryTheory.Functor.mapDerivedCategoryPlus G) ⋙ H0 ≅ DerivedCategory.Plus.homologyFunctor B 0 ⋙ G :=
       Functor.isoWhiskerLeft DerivedCategory.Plus.ι (Stacks.Homology.derivedHomologyIso G 0)
-    have h0 := (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+    have h0 := (CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
       F _ F.rightDerivedFunctorPlusUnith).2.2.2 inferInstance M
     have : IsIso (G.map ((DerivedCategory.Plus.homologyFunctor B 0).map
         (F.rightDerivedFunctorPlusUnith.app K))) := inferInstance
@@ -231,11 +231,11 @@ _root_.Stacks.Cohomology.DerivedBaseChangePlus.isIso_homology_zero_derivedBaseCh
   have hα := isIso_mapHomotopyCategoryPlusNatTrans_app_single α M hM
   have h2 : IsIso (H0.map (F'.rightDerivedFunctorPlusUnith.app
       (G'.mapHomotopyCategoryPlus.obj K))) := by
-    have h0 := (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+    have h0 := (CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
       F' _ F'.rightDerivedFunctorPlusUnith).2.2.2 inferInstance (G'.obj M)
     exact (NatTrans.isIso_app_iff_of_iso
       (Functor.whiskerRight F'.rightDerivedFunctorPlusUnith H0)
-      ((Functor.mapHomotopyCategoryPlusSingleFunctor G' 0).app M)).2 h0
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusSingleFunctor G' 0).app M)).2 h0
   have h3 : IsIso (H0.map
       ((Stacks.Cohomology.DerivedBaseChangePlus.derivedBaseChangePlusAux F F' G G' α).app K)) := by
     rw [Stacks.Cohomology.DerivedBaseChangePlus.derivedBaseChangePlusAux_app]
@@ -283,7 +283,7 @@ theorem isZero_homology_etaleModuleDerivedDirectImage_single {T S : Scheme.{u}} 
       ((etaleModuleDerivedDirectImage.{u, 0} Λ h).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj Y))) := by
   rcases hm with hm | hm
-  · exact ((Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+  · exact ((CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
       (etaleModuleDirectImage.{u, 0} Λ h) _
       (etaleModuleDirectImage.{u, 0} Λ h).rightDerivedFunctorPlusUnith).1 m hm).obj Y
   · obtain ⟨q, rfl⟩ : ∃ q : ℕ, m = q := ⟨m.toNat, by omega⟩
@@ -317,7 +317,7 @@ theorem isZero_homology_derivedDirectImage_inverseImage_single {U U₀ U' U₀' 
   (isZero_homology_etaleModuleDerivedDirectImage_single Λ j' _ h2' m hm).of_iso
     ((DerivedCategory.Plus.homologyFunctor _ m).mapIso
       ((etaleModuleDerivedDirectImage.{u, 0} Λ j').mapIso
-        ((etaleModuleInverseImage.{u, 0} Λ u₀).mapDerivedCategoryPlusObjSingleIso _ ≪≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleInverseImage.{u, 0} Λ u₀) _) ≪≫
           (DerivedCategory.Plus.singleFunctor _ 0).mapIso
             (etaleModuleInverseImageRestrictionSquareIso Λ j j' u' u₀ w H))))
 

@@ -47,7 +47,7 @@ universe w
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -57,20 +57,20 @@ variable {X Y : RingedSite.{w, w, w}}
   [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [EnoughInjectives (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))]
   [EnoughInjectives (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
   (hf : f.IsFlat)
   (A : ObjectProperty
     (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))))
   (A' : ObjectProperty
     (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))))
-  [A.IsWeakSerreClass] [A'.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
   (hA : ∀ M, A' M → A (f.toModulesHom.pullbackModules.obj M))
 
 include hf hA in
 omit
   [EnoughInjectives (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))]
   [EnoughInjectives (SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))]
-  [A'.IsWeakSerreClass] in
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- **Stacks 0D7V for a morphism of ringed topoi**, the assertion that derived pullback
 restricts: for a flat `f` with `f^*𝒜' ⊂ 𝒜`, `Lf^*` carries `D_{𝒜'}(𝒪')` into `D_𝒜(𝒪)`. -/
 @[stacks 0D7V "derived pullback"]
@@ -80,7 +80,7 @@ theorem derivedCategoryB_derivedPullback_obj
     (hK : DerivedCategoryB.derivedCategoryB A' K) :
     DerivedCategoryB.derivedCategoryB A ((DerivedPullbackOfToposHom.derivedPullback f).obj K) :=
   have := preservesFiniteLimits_pullbackModules f hf
-  have := RingedToposHom.pullbackModules_preservesFiniteColimits f
+  have := AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits f
   derivedCategoryB_obj_of_iso_adjunctionUnboundedEquivalence f.toModulesHom.pullbackModules
     (derivedPullbackNatIso f) A A' hA K hK
 
@@ -122,7 +122,7 @@ theorem derivedCategoryB_derivedPushforward_obj :
         DerivedCategoryB.derivedCategoryB A' ((derivedPushforward (X := X) (Y := Y) f).obj K) :=
   fun K hK ↦
   have := preservesFiniteLimits_pullbackModules f hf
-  have := RingedToposHom.pullbackModules_preservesFiniteColimits f
+  have := AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits f
   have := DerivedPullbackOfToposHom.derivedPullback_isTriangulated_general f
   derivedCategoryB_rightAdjoint_obj_of_iso_adjunctionUnboundedEquivalence
     f.toModulesHom.pullbackModules
@@ -140,7 +140,7 @@ def derivedPullbackEquivalenceUnbounded :
     (DerivedCategoryB.derivedCategoryB A').FullSubcategory ≌
       (DerivedCategoryB.derivedCategoryB A).FullSubcategory :=
   haveI := preservesFiniteLimits_pullbackModules f hf
-  haveI := RingedToposHom.pullbackModules_preservesFiniteColimits f
+  haveI := AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits f
   haveI := DerivedPullbackOfToposHom.derivedPullback_isTriangulated_general f
   equivalenceUnboundedAdjunctionUnboundedEquivalence f.toModulesHom.pullbackModules
     (derivedPullbackPushforwardAdjunctionOfToposHom f)

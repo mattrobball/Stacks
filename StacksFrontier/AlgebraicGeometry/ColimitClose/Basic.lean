@@ -186,11 +186,11 @@ theorem affineSections_of_qcqs {X : Scheme.{u}} (F : X.Modules)
   have hobj := @obj_ofHom_of_mono X F _ (submoduleι N) (mono_submoduleι N) U.val
   rw [ofHom_submoduleι N] at hobj
   obtain ⟨t, ht⟩ := hobj.le hsU
-  refine ⟨⟨N.toSubobject,
+  refine ⟨⟨(SheafOfModules.Submodule.toSubobject N),
     SubmoduleRelativeLocality.isQuasicoherent_of_iso (toSubobjectIso N).symm hNqc,
     AlgebraicGeometry.Modules.isFiniteType_of_iso (toSubobjectIso N).symm hNft⟩,
     (toSubobjectIso N).inv.app U.val t, ?_⟩
-  have hinv : (toSubobjectIso N).inv ≫ (N.toSubobject).arrow = submoduleι N :=
+  have hinv : (toSubobjectIso N).inv ≫ ((SheafOfModules.Submodule.toSubobject N)).arrow = submoduleι N :=
     (Iso.inv_comp_eq _).2 (toSubobjectIso_hom_comp N).symm
   exact (congrArg (fun f : (N.toSheafOfModules : X.Modules) ⟶ F =>
     Scheme.Modules.Hom.app f U.val t) hinv).trans ht

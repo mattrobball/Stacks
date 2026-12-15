@@ -91,7 +91,7 @@ untouched. -/
 public theorem baseChangeMember_target_le :
     (Scheme.Modules.pullbackComp (relativeProjChart s' W')
           (relativeProjBaseChange g Φ hΦ)).hom.app (moduleSheaf ℳ)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂)
               (moduleSheafChartIso ℳ W₂)
               (AlgebraicGeometry.Proj.map (gradedBaseChange g Φ W₂.val W'.val h₂)
                 (irrelevant_le_gradedBaseChange g Φ W₂ W' h₂ hΦ))
@@ -105,7 +105,7 @@ public theorem baseChangeMember_target_le :
             ≪≫ moduleSheafChartIso ℳ' W').inv
       = (Scheme.Modules.pullbackComp (relativeProjChart s' W')
             (relativeProjBaseChange g Φ hΦ)).hom.app (moduleSheaf ℳ)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₁)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₁)
               (moduleSheafChartIso ℳ W₁)
               (AlgebraicGeometry.Proj.map (gradedBaseChange g Φ W₁.val W'.val h₁)
                 (irrelevant_le_gradedBaseChange g Φ W₁ W' h₁ hΦ))

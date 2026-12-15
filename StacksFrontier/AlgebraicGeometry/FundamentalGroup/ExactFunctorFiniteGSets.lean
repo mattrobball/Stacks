@@ -50,7 +50,7 @@ prefix name that constant.
 
 namespace Stacks.FundamentalGroup
 
-export CategoryTheory (nonempty_iso_forget_of_preservesFiniteLimits_and_colimits)
+export _root_.Stacks.CategoryTheory (nonempty_iso_forget_of_preservesFiniteLimits_and_colimits)
 
 end Stacks.FundamentalGroup
 

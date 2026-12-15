@@ -92,7 +92,7 @@ namespace StacksDraft.PseudoCoherence
 /-- Extension of scalars along a flat ring map `f : P → T` carries an ideal `I` of `P` to the
 ideal `I T` it generates: the base change `T ⊗_P I` maps onto `I T` always, and injectively
 because `T` is flat over `P`. -/
-def extendScalarsIdealIso {P T : Type u} [CommRing P] [CommRing T] (f : P →+* T)
+def _root_.Stacks.StacksDraft.PseudoCoherence.extendScalarsIdealIso {P T : Type u} [CommRing P] [CommRing T] (f : P →+* T)
     (hf : f.Flat) (I : Ideal P) :
     (ModuleCat.extendScalars f).obj (ModuleCat.of P I) ≅ ModuleCat.of T (I.map f) := by
   letI : Algebra P T := f.toAlgebra
@@ -131,11 +131,11 @@ concentrated in degree zero with value `M`, whose image in the derived category 
 tested by `IsModulePseudoCoherent` and whose termwise base change is the complex concentrated in
 degree zero with value `T ⊗_P M`. -/
 @[sga "6 III 1.10" "clause b), special case"]
-theorem isModulePseudoCoherent_of_extendScalars_of_faithfullyFlat
+theorem _root_.Stacks.StacksDraft.PseudoCoherence.isModulePseudoCoherent_of_extendScalars_of_faithfullyFlat
     {P T : Type u} [CommRing P] [CommRing T] (f : P →+* T) (hf : f.FaithfullyFlat)
     (M : ModuleCat.{u} P)
-    (h : IsModulePseudoCoherent (R := T) ((ModuleCat.extendScalars.{u, u, u} f).obj M)) :
-    IsModulePseudoCoherent (R := P) M := by
+    (h : Stacks.StacksDraft.PseudoCoherence.IsModulePseudoCoherent (R := T) ((ModuleCat.extendScalars.{u, u, u} f).obj M)) :
+    Stacks.StacksDraft.PseudoCoherence.IsModulePseudoCoherent (R := P) M := by
   set K := (CochainComplex.singleFunctor (ModuleCat.{u} P) 0).obj M
   have e1 : (DerivedCategory.singleFunctor (ModuleCat.{u} P) 0).obj M ≅
       DerivedCategory.Q.obj K :=
@@ -147,14 +147,14 @@ theorem isModulePseudoCoherent_of_extendScalars_of_faithfullyFlat
     DerivedCategory.Q.mapIso ((HomologicalComplex.singleMapHomologicalComplex
       (ModuleCat.extendScalars.{u, u, u} f) (ComplexShape.up ℤ) 0).app M) ≪≫
       ((DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} T) 0).app _).symm
-  exact IsPseudoCoherent.ofIso
-    ((isPseudoCoherentFrom_and_isPseudoCoherent_of_faithfullyFlat_baseChange.{u, u, u}
-      f hf K 0).2 (IsPseudoCoherent.ofIso h e2.symm)) e1.symm
+  exact Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherent.ofIso
+    ((Stacks.StacksDraft.PseudoCoherence.isPseudoCoherentFrom_and_isPseudoCoherent_of_faithfullyFlat_baseChange.{u, u, u}
+      f hf K 0).2 (Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherent.ofIso h e2.symm)) e1.symm
 
 /-- Pseudo-coherence of a module depends only on its isomorphism class. -/
-theorem IsModulePseudoCoherent.ofIso {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (e : M ≅ N)
-    (hM : IsModulePseudoCoherent (R := R) M) : IsModulePseudoCoherent (R := R) N :=
-  IsPseudoCoherent.ofIso hM ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).mapIso e)
+theorem _root_.Stacks.StacksDraft.PseudoCoherence.IsModulePseudoCoherent.ofIso {R : Type u} [Ring R] {M N : ModuleCat.{u} R} (e : M ≅ N)
+    (hM : Stacks.StacksDraft.PseudoCoherence.IsModulePseudoCoherent (R := R) M) : Stacks.StacksDraft.PseudoCoherence.IsModulePseudoCoherent (R := R) N :=
+  Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherent.ofIso hM ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).mapIso e)
 
 end StacksDraft.PseudoCoherence
 
@@ -201,7 +201,7 @@ pseudo-coherence of `I T` as a `T`-module, Stacks 066C localizes that away from 
 `P_f → T_f` is faithfully flat because `D(f)` lies in the image of `Spec T → Spec P`, so Stacks
 068R descends pseudo-coherence to `I P_f` as a `P_f`-module, and Stacks 0697 read backwards
 returns `R → P_f ⧸ I P_f`, which is the localization of `P ⧸ I` away from the image of `f`. -/
-private theorem _root_.Algebra.PseudoCoherent.localizationAway_quotient
+private theorem _root_.Stacks.Algebra.PseudoCoherent.localizationAway_quotient
     {R P T : Type u} [CommRing R] [CommRing P] [CommRing T]
     [Algebra R P] [Algebra P T] [Algebra R T] [IsScalarTower R P T]
     [Module.Flat R P] [Algebra.FinitePresentation R P]
@@ -299,7 +299,7 @@ inside one of them the localized step applies and gives pseudo-coherence of `R �
 `f` obtained this way cover `Spec (P ⧸ I)`, so the locality of pseudo-coherence on the target
 assembles them into `R → P ⧸ I`. -/
 @[ega "IV 17.7.5" "special case"]
-theorem _root_.Algebra.PseudoCoherent.of_syntomic_faithfullyFlat
+theorem _root_.Stacks.Algebra.PseudoCoherent.of_syntomic_faithfullyFlat
     {R A : Type u} (A' : Type u) [CommRing R] [CommRing A] [CommRing A']
     [Algebra R A] [Algebra A A'] [Algebra R A'] [IsScalarTower R A A']
     [Algebra.Syntomic A A'] [Module.FaithfullyFlat A A']

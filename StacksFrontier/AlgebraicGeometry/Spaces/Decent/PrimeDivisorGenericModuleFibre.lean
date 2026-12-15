@@ -63,17 +63,19 @@ The module `ℒ` ranges over `Modules.{u, u}`, as for
 * [Stacks Project, Tag 0EPR](https://stacks.math.columbia.edu/tag/0EPR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -89,7 +91,7 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
       ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
         (Z.genericChart B S hS hX hdec).point))
     R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- **The fibre `ℒ_ξ ⊗_B κ(ξ)` of `ℒ_ξ` at the generic point of a prime divisor**, where
 `B = 𝒪^h_{X, ξ}` and `κ(ξ)` is its residue field, as a `κ(ξ)`-module.
@@ -183,3 +185,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

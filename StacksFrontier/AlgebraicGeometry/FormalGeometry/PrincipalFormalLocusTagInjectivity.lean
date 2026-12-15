@@ -90,7 +90,7 @@ to some open `W ∋ x` already vanishes, and then the germ of `s` vanishes at ev
 
 No quasi-coherence, finiteness or Noetherian hypothesis is used: this is a statement about an
 arbitrary sheaf of modules. -/
-theorem isOpen_germ_eq_zero {X : Scheme.{u}} (F : X.Modules) (V : X.Opens) (s : Γ(F, V)) :
+theorem _root_.Stacks.AlgebraicGeometry.isOpen_germ_eq_zero {X : Scheme.{u}} (F : X.Modules) (V : X.Opens) (s : Γ(F, V)) :
     IsOpen {x : X | x ∈ V ∧ ∀ hx : x ∈ V, F.presheaf.germ V x hx s = 0} := by
   rw [isOpen_iff_forall_mem_open]
   rintro x ⟨hxV, hgerm⟩
@@ -108,37 +108,37 @@ theorem isOpen_germ_eq_zero {X : Scheme.{u}} (F : X.Modules) (V : X.Opens) (s : 
       (TopCat.Presheaf.germ (C := Ab.{u}) F.val.presheaf W y hy)) hres).trans (map_zero _))
 
 /-- The open subset of `V` consisting of the points at which the germ of `s` vanishes. -/
-def germVanishingOpens {X : Scheme.{u}} (F : X.Modules) (V : X.Opens) (s : Γ(F, V)) : X.Opens :=
-  ⟨{x : X | x ∈ V ∧ ∀ hx : x ∈ V, F.presheaf.germ V x hx s = 0}, isOpen_germ_eq_zero F V s⟩
+def _root_.Stacks.AlgebraicGeometry.germVanishingOpens {X : Scheme.{u}} (F : X.Modules) (V : X.Opens) (s : Γ(F, V)) : X.Opens :=
+  ⟨{x : X | x ∈ V ∧ ∀ hx : x ∈ V, F.presheaf.germ V x hx s = 0}, Stacks.AlgebraicGeometry.isOpen_germ_eq_zero F V s⟩
 
 /-- A point lies in `germVanishingOpens F V s` if and only if it lies in `V` and the germ of `s` at
 it vanishes. -/
-theorem mem_germVanishingOpens {X : Scheme.{u}} (F : X.Modules) (V : X.Opens) (s : Γ(F, V))
+theorem _root_.Stacks.AlgebraicGeometry.mem_germVanishingOpens {X : Scheme.{u}} (F : X.Modules) (V : X.Opens) (s : Γ(F, V))
     (x : X) :
-    x ∈ germVanishingOpens F V s ↔
+    x ∈ Stacks.AlgebraicGeometry.germVanishingOpens F V s ↔
       x ∈ V ∧ ∀ hx : x ∈ V, F.presheaf.germ V x hx s = 0 :=
   Iff.rfl
 
 /-- The locus `germVanishingOpens F V s` is contained in `V`. -/
-theorem germVanishingOpens_le {X : Scheme.{u}} (F : X.Modules) (V : X.Opens) (s : Γ(F, V)) :
-    germVanishingOpens F V s ≤ V :=
+theorem _root_.Stacks.AlgebraicGeometry.germVanishingOpens_le {X : Scheme.{u}} (F : X.Modules) (V : X.Opens) (s : Γ(F, V)) :
+    Stacks.AlgebraicGeometry.germVanishingOpens F V s ≤ V :=
   fun _ hx => hx.1
 
 /-- **A section with vanishing germs is zero.** A section of a sheaf of modules all of whose
 germs vanish is zero, by the sheaf condition. -/
-theorem eq_zero_of_forall_germ_eq_zero {X : Scheme.{u}} (F : X.Modules) (V : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.eq_zero_of_forall_germ_eq_zero {X : Scheme.{u}} (F : X.Modules) (V : X.Opens)
     (s : Γ(F, V)) (h : ∀ (x : X) (hx : x ∈ V), F.presheaf.germ V x hx s = 0) :
     s = 0 :=
   TopCat.Presheaf.section_ext ((SheafOfModules.toSheaf X.ringCatSheaf).obj F) V s 0
     fun z hz => (h z hz).trans (map_zero _).symm
 
 /-- A section restricts to zero on the open locus where its germ vanishes. -/
-theorem res_germVanishingOpens_eq_zero {X : Scheme.{u}} (F : X.Modules) (V : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.res_germVanishingOpens_eq_zero {X : Scheme.{u}} (F : X.Modules) (V : X.Opens)
     (s : Γ(F, V)) :
-    F.presheaf.map (homOfLE (germVanishingOpens_le F V s)).op s = 0 := by
-  refine eq_zero_of_forall_germ_eq_zero F _ _ fun x hx => ?_
+    F.presheaf.map (homOfLE (Stacks.AlgebraicGeometry.germVanishingOpens_le F V s)).op s = 0 := by
+  refine Stacks.AlgebraicGeometry.eq_zero_of_forall_germ_eq_zero F _ _ fun x hx => ?_
   refine (TopCat.Presheaf.germ_res_apply F.val.presheaf
-    (homOfLE (germVanishingOpens_le F V s)) x hx s).trans ?_
+    (homOfLE (Stacks.AlgebraicGeometry.germVanishingOpens_le F V s)) x hx s).trans ?_
   exact hx.2 _
 
 end AlgebraicGeometry
@@ -154,11 +154,11 @@ variable (A : Type u) [CommRing A] (I a : Ideal A)
 section killed by the comparison at `V`. It is a neighbourhood because the germ of such a
 section vanishes at every point of the formal locus, by Krull's intersection theorem in the form
 `Stacks.Algebraization.germ_eq_zero_of_comparisonAt_apply_eq_zero`. -/
-def germVanishingNeighbourhood [IsNoetherianRing A] [F.IsCoherent]
+def germVanishingNeighbourhood [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)]
     (V : OpensNearVanishing A I a) (s : ToType ((sectionsNearVanishing A I a F).obj V))
     (hsz : ConcreteCategory.hom (comparisonAt A I a F V) s = 0) :
     OpensNearVanishing A I a where
-  openSet := germVanishingOpens F V.openSet s
+  openSet := AlgebraicGeometry.germVanishingOpens F V.openSet s
   contains_vanishing x hx :=
     have hsupp : x ∈ (idealSheafNearVanishing A I a).support :=
       mem_support_baseIdealSheaf I (complementZeroLocus A a).ι hx
@@ -168,10 +168,10 @@ def germVanishingNeighbourhood [IsNoetherianRing A] [F.IsCoherent]
 /-- The open set underlying `germVanishingNeighbourhood A I a F V s hsz` is
 `germVanishingOpens F V.openSet s`. -/
 @[simp]
-theorem germVanishingNeighbourhood_openSet [IsNoetherianRing A] [F.IsCoherent]
+theorem germVanishingNeighbourhood_openSet [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)]
     (V : OpensNearVanishing A I a) (s : ToType ((sectionsNearVanishing A I a F).obj V))
     (hsz : ConcreteCategory.hom (comparisonAt A I a F V) s = 0) :
-    (germVanishingNeighbourhood A I a F V s hsz).openSet = germVanishingOpens F V.openSet s :=
+    (germVanishingNeighbourhood A I a F V s hsz).openSet = AlgebraicGeometry.germVanishingOpens F V.openSet s :=
   rfl
 
 /-- **The comparison map of Stacks 0EG2 is always a monomorphism.** For every coherent module
@@ -185,7 +185,7 @@ filtered. If the comparison kills it then the germs of `s` vanish along the form
 germ of `s` vanishes is again a neighbourhood of the formal locus; and `s` restricts to zero
 there, by `AlgebraicGeometry.res_germVanishingOpens_eq_zero`, so its class in the colimit is
 zero. -/
-theorem mono_comparisonMap [IsNoetherianRing A] [F.IsCoherent] :
+theorem mono_comparisonMap [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)] :
     Mono (comparisonMap A I a F) := by
   have hforget : PreservesFilteredColimitsOfSize.{0, u} (forget Ab.{u}) :=
     preservesFilteredColimitsOfSize_of_univLE.{u, u, 0, u} _
@@ -194,10 +194,10 @@ theorem mono_comparisonMap [IsNoetherianRing A] [F.IsCoherent] :
   obtain ⟨V, s, rfl⟩ := Concrete.colimit_exists_rep (sectionsNearVanishing A I a F) z
   rw [← ConcreteCategory.comp_apply, colimit_ι_comp_comparisonMap] at hz
   have hle : (germVanishingNeighbourhood A I a F V s hz).openSet ≤ V.openSet :=
-    germVanishingOpens_le F V.openSet s
+    AlgebraicGeometry.germVanishingOpens_le F V.openSet s
   have hres : ConcreteCategory.hom ((sectionsNearVanishing A I a F).map
       (⟨hle⟩ : V ⟶ germVanishingNeighbourhood A I a F V s hz)) s = 0 :=
-    res_germVanishingOpens_eq_zero F V.openSet s
+    AlgebraicGeometry.res_germVanishingOpens_eq_zero F V.openSet s
   rw [← colimit.w (sectionsNearVanishing A I a F)
     (⟨hle⟩ : V ⟶ germVanishingNeighbourhood A I a F V s hz),
     ConcreteCategory.comp_apply, hres, map_zero]
@@ -219,7 +219,7 @@ finite, and `f` is not assumed to lie in `𝔞`. -/
 theorem mono_principalComparisonMap (A : Type u) [CommRing A] [IsNoetherianRing A] (f : A)
     (a : Ideal A) (M : ModuleCat.{u} A) [Module.Finite A M] :
     Mono (principalComparisonMap A f a M) :=
-  have _ : (complementTilde A a M).IsCoherent := isCoherent_complementTilde A a M
+  have _ : (Root.SheafOfModules.IsCoherent (complementTilde A a M)) := isCoherent_complementTilde A a M
   mono_comparisonMap A (Ideal.span {f}) a (complementTilde A a M)
 
 /-- The injectivity half of Stacks 0EIH in concrete form: the underlying map of abelian groups

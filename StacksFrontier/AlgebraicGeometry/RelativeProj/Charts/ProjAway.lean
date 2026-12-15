@@ -142,8 +142,8 @@ public theorem opensRange_map (h : IsAwayDegreewise φ g) (hg : g ∈ 𝒜 0)
     letI := isOpenImmersion_map h hg hirr
     (Proj.map φ hirr).opensRange = Proj.basicOpen 𝒜 g := by
   have hoi := isOpenImmersion_map h hg hirr
-  refine Proj.opens_eq_of_awayι_preimage_eq 𝒜 fun {i} hi b hb => ?_
-  rw [Proj.awayι_preimage_basicOpen_zero 𝒜 b hb hi ⟨g, hg⟩,
+  refine AlgebraicGeometry.Proj.opens_eq_of_awayι_preimage_eq 𝒜 fun {i} hi b hb => ?_
+  rw [AlgebraicGeometry.Proj.awayι_preimage_basicOpen_zero 𝒜 b hb hi ⟨g, hg⟩,
     ← chartElem_eq_fromZeroRingHom hg hb]
   apply TopologicalSpace.Opens.ext
   refine Eq.trans ?_ (range_specMap_awayMap h hg hb)

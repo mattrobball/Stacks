@@ -33,13 +33,15 @@ approximations are complexes over opens, so no derived category of an open subsp
 * [Stacks Project, Tag 08CM](https://stacks.math.columbia.edu/tag/08CM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- **A perfect object on a quasi-compact ringed space has cohomology vanishing in all large
 degrees.** That is, there is an integer `b` with `Hⁱ(K) = 0` for every `i > b`. -/
@@ -57,3 +59,4 @@ theorem exists_isZero_homology_of_isPerfect {X : RingedSpace.{u, u}} [CompactSpa
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

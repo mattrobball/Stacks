@@ -85,20 +85,22 @@ of the site, which only reduce when the assignments are not built by tactic.
 * [Stacks Project, Tag 0D3Y](https://stacks.math.columbia.edu/tag/0D3Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The terminal scheme as an ambient base -/
 
 /-- Every big fppf site contains the terminal scheme `Spec (ULift ℤ)`: its size is `ℵ₀`, which is
 below the cutoff of any big fppf site. -/
 theorem BigFppfSite.contains_integerBase (B : BigFppfSite.{u}) : B.Contains integerBase.{u} := by
-  change integerBase.{u}.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size integerBase.{u}) < B.cutoff
   simpa [integerBase, Scheme.size_Spec] using B.aleph0_lt_cutoff
 
 /-- The schemes of the big fppf site of `B`, read as schemes over the terminal scheme: the
@@ -106,14 +108,14 @@ structure morphism is the unique morphism to `AlgebraicGeometry.integerBase`. -/
 @[ega "I 3.3.15" "special case"]
 def schemeOverIntegers (B : BigFppfSite.{u}) :
     B.Schemes ⥤ BigFppfOver B integerBase B.contains_integerBase where
-  obj X := Over.mk (ObjectProperty.homMk (specULiftZIsTerminal.from X.obj))
-  map f := Over.homMk f (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+  obj X := Over.mk (ObjectProperty.homMk (AlgebraicGeometry.specULiftZIsTerminal.from X.obj))
+  map f := Over.homMk f (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
 
 /-! ### Transferring a property of schemes to the algebraic space it represents -/
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A quasi-compact morphism of schemes of the site represents a quasi-compact morphism of
 algebraic spaces in the sense of Stacks 03HE.
@@ -121,13 +123,13 @@ algebraic spaces in the sense of Stacks 03HE.
 This is the direction of `AlgebraicGeometry.Space.isQuasiCompact_of_presheaf_quasiCompact` that
 needs no representability hypothesis beyond the one Yoneda supplies. -/
 theorem isQuasiCompact_yoneda_map {X Y : BigFppfOver B S hS} (f : X ⟶ Y)
-    (hf : QuasiCompact ((BigFppfOver.toScheme B S hS).map f)) :
+    (hf : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f)) :
     IsQuasiCompact B S hS (yoneda.map f) := by
   have := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  have : (MorphismProperty.inverseImage (@QuasiCompact.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     ⟨fun hs hg => MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @QuasiCompact) (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
+      (P := @AlgebraicGeometry.QuasiCompact) (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
   exact isQuasiCompact_of_presheaf_quasiCompact B S hS (MorphismProperty.relative_map hf)
 
 end Space
@@ -201,10 +203,10 @@ theorem isProperFlat_yoneda_structureMapOverIntegers (X : PolarizedFamily B) :
   · exact Space.holdsOnEveryEtaleChart_yoneda_map B integerBase B.contains_integerBase
       Flat.isEtaleLocalOnSourceAndTarget _ X.flat
   · rw [Space.isSeparated_yoneda_map_iff]
-    exact (inferInstance : IsSeparated X.toBase)
+    exact (inferInstance : AlgebraicGeometry.IsSeparated X.toBase)
   · exact Space.holdsOnEveryEtaleChart_yoneda_map B integerBase B.contains_integerBase
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget _
-      (inferInstance : LocallyOfFiniteType X.toBase)
+      (inferInstance : AlgebraicGeometry.LocallyOfFiniteType X.toBase)
   · exact Space.universallyClosed_yoneda_map B integerBase B.contains_integerBase _
       (inferInstance : _root_.AlgebraicGeometry.UniversallyClosed X.toBase)
 
@@ -318,3 +320,4 @@ theorem forgetPolarization_map_base {X Y : PolarizedFamily B} (f : X ⟶ Y) :
 end AlgebraicGeometry
 
 end
+end Stacks

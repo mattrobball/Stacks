@@ -90,16 +90,18 @@ arguments are all arbitrary, so that its defining equation carries no proof term
   composition law for the map of Stacks 04CP.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inverse image of a map of modules, with its data named -/
 
@@ -280,10 +282,10 @@ public theorem mono_pullback_universalThickeningCompConormalLowerMap_of_chart
     (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ (universalThickeningCompConormalBase B S hS i hZ hY hfac).obj)
     (haEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hm : Mono ((modulePullback B S hS (ObjectProperty.homMk a :
         schemeSpace U ⟶ universalThickeningCompConormalBase B S hS i hZ hY hfac)).map
@@ -370,3 +372,4 @@ end Chain
 end AlgebraicGeometry.Space
 
 end
+end Stacks

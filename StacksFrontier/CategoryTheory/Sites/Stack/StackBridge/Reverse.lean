@@ -77,19 +77,22 @@ They are bridges, and the tag stays with the result that is already proved.
 * [Stacks 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 variable {p : 𝒳 ⥤ 𝒞} [p.IsFibered]
 
 /-! ### Reading the chosen pullbacks as restrictions
@@ -109,9 +112,9 @@ be compared with the chosen pullbacks without an `eta` step. -/
 def fiberHomOfFibreHom {U : 𝒞} {x y : p.Fiber U} {g : x.val ⟶ y.val}
     (hg : FibreHom p x.val y.val x.property y.property g) : x ⟶ y :=
   ⟨g, by
-    have : p.IsHomLift (eqToHom x.property ≫ eqToHom y.property.symm) g := hg
-    refine IsHomLift.of_fac' p (𝟙 U) g x.property y.property ?_
-    simpa using IsHomLift.fac' p (eqToHom x.property ≫ eqToHom y.property.symm) g⟩
+    have : p.IsHomLift (CategoryTheory.eqToHom x.property ≫ CategoryTheory.eqToHom y.property.symm) g := hg
+    refine CategoryTheory.IsHomLift.of_fac' p (𝟙 U) g x.property y.property ?_
+    simpa using CategoryTheory.IsHomLift.fac' p (CategoryTheory.eqToHom x.property ≫ CategoryTheory.eqToHom y.property.symm) g⟩
 
 omit [p.IsFibered] in
 /-- The underlying morphism of the total category of
@@ -119,13 +122,13 @@ omit [p.IsFibered] in
 @[simp]
 lemma fiberInclusion_map_fiberHomOfFibreHom {U : 𝒞} {x y : p.Fiber U} {g : x.val ⟶ y.val}
     (hg : FibreHom p x.val y.val x.property y.property g) :
-    Fiber.fiberInclusion.map (fiberHomOfFibreHom hg) = g := rfl
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (fiberHomOfFibreHom hg) = g := rfl
 
 /-- The chosen pullback of `x` along `f`, read as a restriction of `x` along `f`: the chosen
 cartesian lift is strongly cartesian over `f`. -/
 noncomputable def pullbackRestriction {U : 𝒞} (x : p.Fiber U) {V : 𝒞} (f : V ⟶ U) :
     Restriction p f x.val x.property :=
-  Restriction.ofCartesian (pullbackFiber p x f).property x.property (IsPreFibered.pullbackMap
+  Restriction.ofCartesian (pullbackFiber p x f).property x.property (CategoryTheory.Functor.IsPreFibered.pullbackMap
       x.property f)
     inferInstance
 
@@ -138,7 +141,7 @@ lemma pullbackRestriction_pt {U : 𝒞} (x : p.Fiber U) {V : 𝒞} (f : V ⟶ U)
 lift. -/
 @[simp]
 lemma pullbackRestriction_hom {U : 𝒞} (x : p.Fiber U) {V : 𝒞} (f : V ⟶ U) :
-    (pullbackRestriction x f).hom = IsPreFibered.pullbackMap x.property f := rfl
+    (pullbackRestriction x f).hom = CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f := rfl
 
 /-- The canonical comparison of two chosen-pullback restrictions of one object is the contraction
 `CategoryTheory.Functor.pullbackFiberCompIso'` of the iterated chosen pullback followed by the
@@ -147,15 +150,15 @@ such a morphism is unique. -/
 lemma compTo_pullbackRestriction {U V W : 𝒞} (x : p.Fiber U) (f : V ⟶ U) (g : W ⟶ V)
     {m : W ⟶ U} (hm : m = g ≫ f) :
     Restriction.compTo p g f hm (pullbackRestriction x f) (pullbackRestriction x m) =
-      Fiber.fiberInclusion.map (pullbackFiberCompIso' x f g m hm.symm).inv ≫
-        IsPreFibered.pullbackMap (pullbackFiber p x f).property g := by
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberCompIso' x f g m hm.symm).inv ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p x f).property g := by
   refine (Restriction.eq_compTo g f hm (pullbackRestriction x f) (pullbackRestriction x m) _
     ?_ ?_).symm
   · have h0 : p.IsHomLift (𝟙 W ≫ g)
-        (Fiber.fiberInclusion.map (pullbackFiberCompIso' x f g m hm.symm).inv ≫
-          IsPreFibered.pullbackMap (pullbackFiber p x f).property g) := inferInstance
+        (CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberCompIso' x f g m hm.symm).inv ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p x f).property g) := inferInstance
     exact isHomLift_of_eq h0 (by simp)
-  · exact (Category.assoc _ _ _).trans (pullbackFiberCompIso'_inv_fac x f g m hm.symm)
+  · exact (CategoryTheory.Category.assoc _ _ _).trans (pullbackFiberCompIso'_inv_fac x f g m hm.symm)
 
 /-- **The translation of `CategoryTheory.Functor.IsRestrictionOf` for the chosen pullbacks.** The
 base change `CategoryTheory.Functor.baseChangeFiberMor` of a morphism between chosen pullbacks is
@@ -168,20 +171,20 @@ lemma isRestrictionOf_pullbackRestriction {Ux Uy V W : 𝒞} {x : p.Fiber Ux} {y
     (ψ : pullbackFiber p x fx ⟶ pullbackFiber p y fy) :
     IsRestrictionOf p g hmx hmy (pullbackRestriction x fx) (pullbackRestriction y fy)
       (pullbackRestriction x mx) (pullbackRestriction y my)
-      (Fiber.fiberInclusion.map ψ)
-      (Fiber.fiberInclusion.map (baseChangeFiberMor ψ g mx hmx.symm my hmy.symm)) := by
+      (CategoryTheory.Functor.Fiber.fiberInclusion.map ψ)
+      (CategoryTheory.Functor.Fiber.fiberInclusion.map (baseChangeFiberMor ψ g mx hmx.symm my hmy.symm)) := by
   have hfib : baseChangeFiberMor ψ g mx hmx.symm my hmy.symm ≫
       (pullbackFiberCompIso' y fy g my hmy.symm).inv =
       (pullbackFiberCompIso' x fx g mx hmx.symm).inv ≫ pullbackFiberHom ψ g := by
     simp [baseChangeFiberMor]
-  have key : Fiber.fiberInclusion.map (baseChangeFiberMor ψ g mx hmx.symm my hmy.symm) ≫
-      (Fiber.fiberInclusion.map (pullbackFiberCompIso' y fy g my hmy.symm).inv ≫
-        IsPreFibered.pullbackMap (pullbackFiber p y fy).property g) =
-      (Fiber.fiberInclusion.map (pullbackFiberCompIso' x fx g mx hmx.symm).inv ≫
-        IsPreFibered.pullbackMap (pullbackFiber p x fx).property
-            g) ≫ Fiber.fiberInclusion.map ψ := by
-    rw [← Category.assoc, ← Fiber.fiberInclusion.map_comp, hfib, Fiber.fiberInclusion.map_comp,
-      Category.assoc, pullbackFiberHom_fac, Category.assoc]
+  have key : CategoryTheory.Functor.Fiber.fiberInclusion.map (baseChangeFiberMor ψ g mx hmx.symm my hmy.symm) ≫
+      (CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberCompIso' y fy g my hmy.symm).inv ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p y fy).property g) =
+      (CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberCompIso' x fx g mx hmx.symm).inv ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p x fx).property
+            g) ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map ψ := by
+    rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, hfib, CategoryTheory.Functor.Fiber.fiberInclusion.map_comp,
+      CategoryTheory.Category.assoc, pullbackFiberHom_fac, CategoryTheory.Category.assoc]
   change _ ≫ Restriction.compTo p g fy hmy (pullbackRestriction y fy) (pullbackRestriction y my) =
     Restriction.compTo p g fx hmx (pullbackRestriction x fx) (pullbackRestriction x mx) ≫ _
   rwa [compTo_pullbackRestriction, compTo_pullbackRestriction]
@@ -192,14 +195,14 @@ cartesian, so the square determines the base change. -/
 lemma pullbackFiberHom_eq_iff_fac {U V : 𝒞} {x y : p.Fiber U} (f : V ⟶ U) (m : x ⟶ y)
     (ψ : pullbackFiber p x f ⟶ pullbackFiber p y f) :
     pullbackFiberHom m f = ψ ↔
-      IsPreFibered.pullbackMap x.property f ≫ Fiber.fiberInclusion.map m =
-        Fiber.fiberInclusion.map ψ ≫ IsPreFibered.pullbackMap y.property f := by
+      CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map m =
+        CategoryTheory.Functor.Fiber.fiberInclusion.map ψ ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f := by
   constructor
   · rintro rfl
     exact (pullbackFiberHom_fac m f).symm
   · intro hfac
-    refine fiber_hom_ext_of_cartesian f (IsPreFibered.pullbackMap y.property f)
-      (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
+    refine fiber_hom_ext_of_cartesian f (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f)
+      (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
     rw [pullbackFiberHom_fac, hfac]
 
 /-! ### Compatibility over an overlap
@@ -234,7 +237,7 @@ lemma baseChangeFiberMor_eq_of_comparison {S : 𝒞} {x y : p.Fiber S} {V W Z : 
       (pullbackFiberCompIso' y fx ε q h₁).hom =
     (pullbackFiberCompIso' x fy ε' q h₂).inv ≫ pullbackFiberHom ψ' ε' ≫
       (pullbackFiberCompIso' y fy ε' q h₂).hom
-  rw [Iso.inv_comp_eq, ← Category.assoc, ← Category.assoc, ← hcomm2]
+  rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, ← hcomm2]
   simp
 
 /-- The components of a morphism of the canonical descent data of `x` and `y` relative to a family
@@ -259,7 +262,7 @@ lemma baseChangeFiberMor_hom_eq {S : 𝒞} {I : Type w} {X : I → 𝒞} {f : �
 
 /-! ### Condition (2) of Stacks 026F -/
 
-variable {J : GrothendieckTopology 𝒞}
+variable {J : CategoryTheory.GrothendieckTopology 𝒞}
 
 /-- **The gluing statement for the presheaf `Mor(x, y)` of Stacks 02ZB along a covering family,
 from condition (2) of Stacks 02ZI.** A family of morphisms `ψ i : (f i)^* x ⟶ (f i)^* y` between
@@ -274,47 +277,47 @@ overlaps, which is where `HasPullbacks` is used; the compatibility it asks for o
 the hypothesis, also for that of `ψ j`. That `p` is fibred in groupoids is used only to discharge
 the invertibility decorations of 02ZI: every morphism of a fibre is an isomorphism. -/
 theorem existsUnique_fiberHom_of_isStackInGroupoids [HasPullbacks 𝒞]
-    (h : p.IsStackInGroupoids.{w} J) {S : 𝒞} {I : Type w} {X : I → 𝒞} (f : ∀ i, X i ⟶ S)
-    (hf : Sieve.ofArrows X f ∈ J S) {x y : p.Fiber S}
+    (h : (IsStackInGroupoids.{w} p J)) {S : 𝒞} {I : Type w} {X : I → 𝒞} (f : ∀ i, X i ⟶ S)
+    (hf : CategoryTheory.Sieve.ofArrows X f ∈ J S) {x y : p.Fiber S}
     (ψ : ∀ i, pullbackFiber p x (f i) ⟶ pullbackFiber p y (f i))
     (hψ : ∀ (i j : I) {Z : 𝒞} (ε : Z ⟶ X i) (ε' : Z ⟶ X j) (q : Z ⟶ S)
       (h₁ : ε ≫ f i = q) (h₂ : ε' ≫ f j = q),
       baseChangeFiberMor (ψ i) ε q h₁ q h₁ = baseChangeFiberMor (ψ j) ε' q h₂ q h₂) :
     ∃! m : x ⟶ y, ∀ i, pullbackFiberHom m (f i) = ψ i := by
-  have hVij : ∀ i j, IsPullback (Limits.pullback.fst (f i) (f j))
-      (Limits.pullback.snd (f i) (f j)) (f i) (f j) :=
-    fun i j => IsPullback.of_hasPullback (f i) (f j)
+  have hVij : ∀ i j, CategoryTheory.IsPullback (pullback.fst (f i) (f j))
+      (pullback.snd (f i) (f j)) (f i) (f j) :=
+    fun i j => CategoryTheory.IsPullback.of_hasPullback (f i) (f j)
   have hsh := h.isom_isSheaf (U := S) x.val y.val x.property y.property X f hf
-    (fun i j => Limits.pullback (f i) (f j))
-    (fun i j => Limits.pullback.fst (f i) (f j))
-    (fun i j => Limits.pullback.snd (f i) (f j)) hVij
+    (fun i j => pullback (f i) (f j))
+    (fun i j => pullback.fst (f i) (f j))
+    (fun i j => pullback.snd (f i) (f j)) hVij
     (fun i => pullbackRestriction x (f i)) (fun i => pullbackRestriction y (f i))
-    (fun i j => pullbackRestriction x (Limits.pullback.fst (f i) (f j) ≫ f i))
-    (fun i j => pullbackRestriction y (Limits.pullback.fst (f i) (f j) ≫ f i))
-  have hiso : ∀ {V : 𝒞} {a b : p.Fiber V} (m : a ⟶ b), IsIso (Fiber.fiberInclusion.map m) := by
+    (fun i j => pullbackRestriction x (pullback.fst (f i) (f j) ≫ f i))
+    (fun i j => pullbackRestriction y (pullback.fst (f i) (f j) ≫ f i))
+  have hiso : ∀ {V : 𝒞} {a b : p.Fiber V} (m : a ⟶ b), CategoryTheory.IsIso (CategoryTheory.Functor.Fiber.fiberInclusion.map m) := by
     intro V a b m
     have := h.isFiberedInGroupoids.fiber_isGroupoid V
     infer_instance
-  obtain ⟨g, ⟨hgfib, hgiso, hgr⟩, huniq⟩ := hsh (fun i => Fiber.fiberInclusion.map (ψ i))
+  obtain ⟨g, ⟨hgfib, hgiso, hgr⟩, huniq⟩ := hsh (fun i => CategoryTheory.Functor.Fiber.fiberInclusion.map (ψ i))
     (fun i => fibreHom_of_fiberHom (ψ i)) (fun i => hiso (ψ i)) (by
       intro i j
-      refine ⟨Fiber.fiberInclusion.map (baseChangeFiberMor (ψ i)
-        (Limits.pullback.fst (f i) (f j)) _ rfl _ rfl), fibreHom_of_fiberHom _, ?_, ?_⟩
+      refine ⟨CategoryTheory.Functor.Fiber.fiberInclusion.map (baseChangeFiberMor (ψ i)
+        (pullback.fst (f i) (f j)) _ rfl _ rfl), fibreHom_of_fiberHom _, ?_, ?_⟩
       · exact isRestrictionOf_pullbackRestriction (f i) (f i)
-          (Limits.pullback.fst (f i) (f j)) rfl rfl (ψ i)
-      · have hbc := hψ i j (Limits.pullback.fst (f i) (f j)) (Limits.pullback.snd (f i) (f j))
-          (Limits.pullback.fst (f i) (f j) ≫ f i) rfl (hVij i j).w.symm
+          (pullback.fst (f i) (f j)) rfl rfl (ψ i)
+      · have hbc := hψ i j (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j))
+          (pullback.fst (f i) (f j) ≫ f i) rfl (hVij i j).w.symm
         rw [hbc]
         exact isRestrictionOf_pullbackRestriction (f j) (f j)
-          (Limits.pullback.snd (f i) (f j)) (hVij i j).w (hVij i j).w (ψ j))
+          (pullback.snd (f i) (f j)) (hVij i j).w (hVij i j).w (ψ j))
   refine ⟨fiberHomOfFibreHom hgfib, fun i => ?_, fun m' hm' => ?_⟩
   · rw [pullbackFiberHom_eq_iff_fac, fiberInclusion_map_fiberHomOfFibreHom]
     exact hgr i
-  · have hinc : Fiber.fiberInclusion.map m' = g := by
+  · have hinc : CategoryTheory.Functor.Fiber.fiberInclusion.map m' = g := by
       refine huniq _ ⟨fibreHom_of_fiberHom m', ?_, fun i => ?_⟩
       · exact hiso m'
       · exact (pullbackFiberHom_eq_iff_fac (f i) m' (ψ i)).1 (hm' i)
-    exact Fiber.fiberInclusion.map_injective
+    exact CategoryTheory.Functor.Fiber.fiberInclusion.map_injective
       (hinc.trans (fiberInclusion_map_fiberHomOfFibreHom hgfib).symm)
 
 /-- **Condition (2) of Stacks 02ZI makes descent of morphisms along a covering family fully
@@ -324,10 +327,10 @@ on morphisms are the uniqueness and the existence halves of
 `CategoryTheory.Functor.existsUnique_fiberHom_of_isStackInGroupoids`, whose compatibility
 hypothesis is supplied by `CategoryTheory.Functor.baseChangeFiberMor_hom_eq`. -/
 theorem nonempty_fullyFaithful_toDescentData_of_isStackInGroupoids [HasPullbacks 𝒞]
-    (h : p.IsStackInGroupoids.{w} J) {S : 𝒞} {I : Type w} {X : I → 𝒞} (f : ∀ i, X i ⟶ S)
-    (hf : Sieve.ofArrows X f ∈ J S) :
+    (h : (IsStackInGroupoids.{w} p J)) {S : 𝒞} {I : Type w} {X : I → 𝒞} (f : ∀ i, X i ⟶ S)
+    (hf : CategoryTheory.Sieve.ofArrows X f ∈ J S) :
     Nonempty ((IsFibered.pullbackPseudofunctor p).toDescentData f).FullyFaithful := by
-  rw [Functor.FullyFaithful.nonempty_iff_map_bijective]
+  rw [CategoryTheory.Functor.FullyFaithful.nonempty_iff_map_bijective]
   intro x y
   have key : ∀ ξ : ((IsFibered.pullbackPseudofunctor p).toDescentData f).obj x ⟶
       ((IsFibered.pullbackPseudofunctor p).toDescentData f).obj y,
@@ -337,11 +340,11 @@ theorem nonempty_fullyFaithful_toDescentData_of_isStackInGroupoids [HasPullbacks
   constructor
   · intro m m' hmm
     have h2 : ∀ i, pullbackFiberHom m' (f i) = pullbackFiberHom m (f i) :=
-      fun i => (congrArg (fun ξ => Pseudofunctor.DescentData.Hom.hom ξ i) hmm).symm
-    exact (key (Functor.map _ m)).unique (fun _ => rfl) h2
+      fun i => (congrArg (fun ξ => CategoryTheory.Pseudofunctor.DescentData.Hom.hom ξ i) hmm).symm
+    exact (key (CategoryTheory.Functor.map _ m)).unique (fun _ => rfl) h2
   · intro ξ
     obtain ⟨m, hm, -⟩ := key ξ
-    exact ⟨m, Pseudofunctor.DescentData.hom_ext hm⟩
+    exact ⟨m, CategoryTheory.Pseudofunctor.DescentData.hom_ext hm⟩
 
 /-- **Condition (2) of Stacks 02ZI makes the pullback pseudofunctor a prestack.** Every covering
 sieve is the sieve generated by the family of all of its arrows
@@ -350,12 +353,12 @@ sieve is the sieve generated by the family of all of its arrows
 Mathlib's `CategoryTheory.Pseudofunctor.IsPrestack.of_isPrestackFor` then passes from the covering
 sieves of `𝒞` to the sheaf condition on the localized sites. -/
 theorem isPrestack_of_isStackInGroupoids [HasPullbacks 𝒞]
-    (h : p.IsStackInGroupoids.{max u₁ v₁} J) :
+    (h : (IsStackInGroupoids.{max u₁ v₁} p J)) :
     (IsFibered.pullbackPseudofunctor p).IsPrestack J := by
-  refine Pseudofunctor.IsPrestack.of_isPrestackFor (fun S R hR => ?_)
-  rw [← Presieve.ofArrows_category R.arrows, Pseudofunctor.isPrestackFor_ofArrows_iff]
+  refine CategoryTheory.Pseudofunctor.IsPrestack.of_isPrestackFor (fun S R hR => ?_)
+  rw [← CategoryTheory.Presieve.ofArrows_category R.arrows, CategoryTheory.Pseudofunctor.isPrestackFor_ofArrows_iff]
   exact nonempty_fullyFaithful_toDescentData_of_isStackInGroupoids h _
-    (by rwa [Sieve.ofArrows_category])
+    (by rwa [CategoryTheory.Sieve.ofArrows_category])
 
 /-- **Condition (2) of Stacks 026F from condition (2) of Stacks 02ZI.** Over a base with fibre
 products, and at index universe `max u₁ v₁`, the sheaf condition for the `Isom` presheaves relative
@@ -366,7 +369,7 @@ Both hypotheses are necessary: without fibre products the conditions of 02ZI say
 covering sieve, and at a smaller index universe they constrain only the covering families indexed
 by a type in that universe, which is a strictly weaker hypothesis. -/
 theorem isMorSheaf_of_isStackInGroupoids [HasPullbacks 𝒞]
-    (h : p.IsStackInGroupoids.{max u₁ v₁} J) (U : 𝒞) (x y : p.Fiber U) :
+    (h : (IsStackInGroupoids.{max u₁ v₁} p J)) (U : 𝒞) (x y : p.Fiber U) :
     IsMorSheaf p J U x y :=
   (isPrestack_pullbackPseudofunctor_iff p J).1 (isPrestack_of_isStackInGroupoids h) U x y
 
@@ -375,3 +378,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

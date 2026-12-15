@@ -102,7 +102,7 @@ theorem isIso_degreewise_comp_unit_iff_quasiIso
 /-- `Ψ` reflects quasi-isomorphisms of complexes of sheaves of `Λ̲`-modules. -/
 theorem quasiIso_of_quasiIso_etaleRingedForget_map {Z : Scheme.{u}}
     {K L : CochainComplex (SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ Z)).O)) ℤ} (φ : K ⟶ L)
     (h : QuasiIso
       (((etaleRingedForget.{u, r} Λ Z).mapHomologicalComplex (ComplexShape.up ℤ)).map φ)) :
@@ -113,7 +113,7 @@ theorem quasiIso_of_quasiIso_etaleRingedForget_map {Z : Scheme.{u}}
 being a right adjoint. -/
 local instance etaleRingedToposHom_pushforwardModules_additive {Z Z' : Scheme.{u}} (h : Z ⟶ Z') :
     (etaleRingedToposHom.{u, r} Λ h).pushforwardModules.Additive :=
-  (RingedToposHom.pullbackAdjPushforwardModules
+  (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
     (etaleRingedToposHom.{u, r} Λ h)).right_adjoint_additive
 
 
@@ -229,7 +229,7 @@ of sheaves of `Λ̲`-modules on `X_étale`, if the localized étale degreewise b
 module base change map of the square of constant ringed topoi at `I`, followed by the unit. -/
 theorem isIso_etaleRingedBaseChangeUnitComposite_of_isIso
     (I : CochainComplex (SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ X)).O)) ℤ)
     (hα : IsIso (DerivedCategory.Q.map
         ((etaleModuleComplexBaseChangeUnbounded.{u, r} Λ f g g' f' w).app
@@ -287,36 +287,36 @@ theorem isIso_etaleRingedBaseChangeUnitComposite_of_isIso
     _ _ _ _ _ _ _ _
     (etaleRingedPullbackComparison.{u, r} Λ g) (etaleRingedPushforwardComparison.{u, r} Λ f)
     (etaleRingedPullbackComparison.{u, r} Λ g') (etaleRingedPushforwardComparison.{u, r} Λ f')
-    (RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
+    (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
       (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w))
     β
     (fun M => Stacks.CategoryTheory.BaseChange.map
-      (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
-      (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f'))
-      (RingedToposHom.TwoIso.squarePullbackIso
-        (X' := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f'))
+      (AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackIso
+        (X' := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ X')))
-        (X := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (X := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ X)))
-        (Y' := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (Y' := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ Y')))
-        (Y := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (Y := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ Y)))
         (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)) (Iso.refl _) M)
     ?_ ?_ I s'
-    (RingedToposHom.TwoIso.moduleBaseChangeComplex
+    (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex
       (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w) I)
     ?_
     (tc ≫ ((etaleRingedForget.{u, r} Λ X').mapHomologicalComplex (ComplexShape.up ℤ)).map s')
     ?_ (quasiIso_of_quasiIso_etaleRingedForget_map.{u, r} Λ _) hV
   · intro M
-    simp only [RingedToposHom.TwoIso.moduleBaseChange, Stacks.CategoryTheory.BaseChange.map,
+    simp only [AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange, Stacks.CategoryTheory.BaseChange.map,
       Stacks.CategoryTheory.BaseChange.twoSquare,
       Stacks.CategoryTheory.BaseChange.pullbackComparison,
       Iso.refl_inv, Category.comp_id]
   · exact hA
   · intro n
-    simp only [RingedToposHom.TwoIso.moduleBaseChangeComplex_f]
+    simp only [AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex_f]
   · intro n
     rw [HomologicalComplex.comp_f, htc, Functor.mapHomologicalComplex_map_f]
 

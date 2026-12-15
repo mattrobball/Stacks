@@ -232,8 +232,8 @@ theorem dimension_compAt {X : (SmoothProjectiveScheme k).FullSubcategory} {d : �
     exact ⟨⟨x, hx⟩⟩
   have : LocallyOfFiniteType (compAt X i).obj.hom :=
     inferInstanceAs (LocallyOfFiniteType ((compOpens X (idxEquiv X i)).ι ≫ X.obj.hom))
-  rw [topologicalKrullDim_eq_of_relativeDimension (compAt X i).obj.hom
-    (RelativeDimension.comp_isOpenImmersion _ _ hX.relativeDimension)] at h
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_of_relativeDimension (compAt X i).obj.hom
+    (AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ hX.relativeDimension)] at h
   exact_mod_cast h.symm
 
 /-- The untwisted trace `a ↦ ∑_i ∫_{X_i} a_i` on the degree-`2d` parts. -/

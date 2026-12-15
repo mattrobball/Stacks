@@ -63,9 +63,10 @@ same expression, and the multiplication is only found by instance search for the
   of differential graded algebras.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -229,3 +230,4 @@ def baseChangeRegularBimoduleIso :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

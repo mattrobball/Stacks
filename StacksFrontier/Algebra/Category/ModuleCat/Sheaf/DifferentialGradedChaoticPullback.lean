@@ -53,13 +53,15 @@ presheaf of section modules, `pullbackSystem`, is realized as a right differenti
 * [Stacks Project, Section 24.17 (Tag 0FRT)](https://stacks.math.columbia.edu/tag/0FRT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t m v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -222,7 +224,7 @@ theorem sectionRestrictAdd_comp (M : DifferentialGradedModule.{t, m, m} A) {U V 
 
 omit [(⊥ : GrothendieckTopology C').HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
 /-- Restriction of the ring of total sections along an identity morphism is the identity. -/
-theorem _root_.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_id
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_id
     (B : DifferentialGradedAlgebra.{t, m} (Stacks.SheafOfModules.Tensor.ringSheaf Osharp'))
     (U : C'ᵒᵖ) (x : B.toGradedAlgebra.totalSections U) : B.sectionRestrictRing (𝟙 U) x = x := by
   refine DFunLike.congr_fun (DirectSum.ringHom_ext (g := RingHom.id _) fun n p ↦ ?_) x
@@ -233,7 +235,7 @@ theorem _root_.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_id
 omit [(⊥ : GrothendieckTopology C').HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
 /-- Restriction of the ring of total sections along a composite is the composite of the
 restrictions. -/
-theorem _root_.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_comp
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_comp
     (B : DifferentialGradedAlgebra.{t, m} (Stacks.SheafOfModules.Tensor.ringSheaf Osharp'))
     {U V W : C'ᵒᵖ} (a : V ⟶ U) (b : W ⟶ V) (x : B.toGradedAlgebra.totalSections W) :
     B.sectionRestrictRing (b ≫ a) x = B.sectionRestrictRing a (B.sectionRestrictRing b x) := by
@@ -283,7 +285,7 @@ abbrev pullbackBimodule (U' : C'ᵒᵖ) :
 
 /-- The sections over `U'` of the pullback of `M`: `M(F U') ⊗_{A(F U')} A'(U')`. -/
 abbrev pullbackSections (M : DifferentialGradedModule.{t, m, m} A) (U' : C'ᵒᵖ) :
-    _root_.DifferentialGradedModule.{m, m, m} (A'.sectionAlgebra U') :=
+    Stacks.DifferentialGradedModule.{m, m, m} (A'.sectionAlgebra U') :=
   (DifferentialGraded.Bimodule.tensorDGFunctor (pullbackBimodule φ U')).functor.obj
     (M.sectionModule (F.op.obj U'))
 
@@ -310,7 +312,7 @@ theorem pullbackBimodule_action (U' : C'ᵒᵖ) (n q : ℤ)
         (pullbackBimodule φ U').rightModule.M) =
       (φ.sectionHom U').toAlgebraHom (a : (A.sectionAlgebra (F.op.obj U')).A) *
         (show (A'.sectionAlgebra U').A from y.val) :=
-  _root_.DifferentialGradedModule.regularBimoduleStructure_action (φ.sectionHom U') n q a y
+  Stacks.DifferentialGradedModule.regularBimoduleStructure_action (φ.sectionHom U') n q a y
 
 omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   [(⊥ : GrothendieckTopology C').HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
@@ -327,7 +329,7 @@ def pullbackRestrLinear (M : DifferentialGradedModule.{t, m, m} A) {U' V' : C'�
     (a : V' ⟶ U') :=
   uliftBilinear (M.sectionModule (F.op.obj V')).module
     (pullbackBimodule φ V').rightModule.module
-    (_root_.DifferentialGradedModule.restrictScalars (A'.sectionRestriction a)
+    (Stacks.DifferentialGradedModule.restrictScalars (A'.sectionRestriction a)
       (pullbackSections φ M U')).module
     (AddMonoidHom.mk' (fun x ↦ AddMonoidHom.mk' (fun y ↦
         pullbackPure φ M U' ((M.sectionModuleRestriction (F.op.map a)).toFun x)
@@ -358,7 +360,7 @@ def pullbackRestrBalanced (M : DifferentialGradedModule.{t, m, m} A) {U' V' : C'
     (a : V' ⟶ U') :
     DifferentialGraded.Bimodule.BalancedBilinearMap (M.sectionModule (F.op.obj V'))
       (pullbackBimodule φ V')
-      (_root_.DifferentialGradedModule.restrictScalars (A'.sectionRestriction a)
+      (Stacks.DifferentialGradedModule.restrictScalars (A'.sectionRestriction a)
         (pullbackSections φ M U')) where
   toLinearMap := pullbackRestrLinear φ M a
   map_grading p q x y :=
@@ -413,8 +415,8 @@ def pullbackRestrBalanced (M : DifferentialGradedModule.{t, m, m} A) {U' V' : C'
 
 /-- **Extensionality for additive maps out of a relative tensor product**: two additive maps out
 of `M ⊗_A N` agreeing on the pure tensors are equal. -/
-theorem tensorObj_addHom_ext {B B' : _root_.DifferentialGradedAlgebra (ULift.{m} ℤ)}
-    (N : DifferentialGraded.Bimodule B B') (X : _root_.DifferentialGradedModule.{m, m, m} B)
+theorem tensorObj_addHom_ext {B B' : Stacks.DifferentialGradedAlgebra (ULift.{m} ℤ)}
+    (N : DifferentialGraded.Bimodule B B') (X : Stacks.DifferentialGradedModule.{m, m, m} B)
     {P : Type*} [AddCommGroup P]
     (f g : ((DifferentialGraded.Bimodule.tensorDGFunctor N).functor.obj X).M →+ P)
     (h : ∀ (x : X.M) (y : N.rightModule.M),
@@ -439,8 +441,8 @@ theorem tensorObj_addHom_ext {B B' : _root_.DifferentialGradedAlgebra (ULift.{m}
         (congrArg g hr).symm)))
 
 /-- Two additive maps out of `M ⊗_A N` agreeing on the pure tensors agree on every element. -/
-private theorem tensorObj_addHom_apply_ext {B B' : _root_.DifferentialGradedAlgebra (ULift.{m} ℤ)}
-    (N : DifferentialGraded.Bimodule B B') (X : _root_.DifferentialGradedModule.{m, m, m} B)
+private theorem tensorObj_addHom_apply_ext {B B' : Stacks.DifferentialGradedAlgebra (ULift.{m} ℤ)}
+    (N : DifferentialGraded.Bimodule B B') (X : Stacks.DifferentialGradedModule.{m, m, m} B)
     {P : Type*} [AddCommGroup P]
     (f g : ((DifferentialGraded.Bimodule.tensorDGFunctor N).functor.obj X).M →+ P)
     (h : ∀ (x : X.M) (y : N.rightModule.M),
@@ -453,7 +455,7 @@ private theorem tensorObj_addHom_apply_ext {B B' : _root_.DifferentialGradedAlge
 `x ⊗ b ↦ x|_{F a} ⊗ b|_a`, from `M(F V') ⊗ A'(V')` to `M(F U') ⊗ A'(U')` read over `A'(V')`. -/
 def pullbackRestr (M : DifferentialGradedModule.{t, m, m} A) {U' V' : C'ᵒᵖ} (a : V' ⟶ U') :
     (pullbackSections φ M V').Hom
-      (_root_.DifferentialGradedModule.restrictScalars (A'.sectionRestriction a)
+      (Stacks.DifferentialGradedModule.restrictScalars (A'.sectionRestriction a)
         (pullbackSections φ M U')) :=
   ((DifferentialGraded.Bimodule.tensorDGFunctor (pullbackBimodule φ V')).universal _ _
     (pullbackRestrBalanced φ M a)).choose
@@ -578,18 +580,18 @@ def pullbackSectionsIso (M : DifferentialGradedModule.{t, m, m} A) (U' : C'ᵒ�
 
 section TensorHomotopy
 
-variable {B B' : _root_.DifferentialGradedAlgebra.{m, m} (ULift.{m} ℤ)}
+variable {B B' : Stacks.DifferentialGradedAlgebra.{m, m} (ULift.{m} ℤ)}
   (N : DifferentialGraded.Bimodule B B')
 
 /-- A homotopy tensored with a bimodule, as a homogeneous map of degree `-1`. -/
-def tensorHomotopyMap {L L' : _root_.DifferentialGradedModule.{m, m, m} B} {f g : L ⟶ L'}
-    (H : _root_.DifferentialGradedModule.Homotopy f g) :=
+def tensorHomotopyMap {L L' : Stacks.DifferentialGradedModule.{m, m, m} B} {f g : L ⟶ L'}
+    (H : Stacks.DifferentialGradedModule.Homotopy f g) :=
   (DifferentialGraded.Bimodule.tensorDGFunctor N).functor.map
-    (_root_.DifferentialGradedModule.homotopyToHomogeneousMap B H)
+    (Stacks.DifferentialGradedModule.homotopyToHomogeneousMap B H)
 
 /-- A homotopy `H` tensored with a bimodule sends `x ⊗ y` to `H(x) ⊗ y`. -/
-theorem tensorHomotopyMap_pure {L L' : _root_.DifferentialGradedModule.{m, m, m} B}
-    {f g : L ⟶ L'} (H : _root_.DifferentialGradedModule.Homotopy f g) (x : L.M)
+theorem tensorHomotopyMap_pure {L L' : Stacks.DifferentialGradedModule.{m, m, m} B}
+    {f g : L ⟶ L'} (H : Stacks.DifferentialGradedModule.Homotopy f g) (x : L.M)
     (y : N.rightModule.M) :
     (tensorHomotopyMap N H).val
         (((DifferentialGraded.Bimodule.tensorDGFunctor N).pure L).toLinearMap x y) =
@@ -598,12 +600,12 @@ theorem tensorHomotopyMap_pure {L L' : _root_.DifferentialGradedModule.{m, m, m}
   (DifferentialGraded.Bimodule.tensorDGFunctor N).map_pure _ x y
 
 /-- A homomorphism tensored with a bimodule, read through the differential graded functor. -/
-abbrev tensorMapFun {L L' : _root_.DifferentialGradedModule.{m, m, m} B} (f : L ⟶ L') :=
+abbrev tensorMapFun {L L' : Stacks.DifferentialGradedModule.{m, m, m} B} (f : L ⟶ L') :=
   ((DifferentialGraded.Bimodule.tensorDGFunctor N).functor.map
-    (_root_.DifferentialGradedModule.cocycleOfHom B f).val).val
+    (Stacks.DifferentialGradedModule.cocycleOfHom B f).val).val
 
 /-- A homomorphism `f` tensored with a bimodule sends `x ⊗ y` to `f(x) ⊗ y`. -/
-theorem tensorMapFun_pure {L L' : _root_.DifferentialGradedModule.{m, m, m} B} (f : L ⟶ L')
+theorem tensorMapFun_pure {L L' : Stacks.DifferentialGradedModule.{m, m, m} B} (f : L ⟶ L')
     (x : L.M) (y : N.rightModule.M) :
     tensorMapFun N f (((DifferentialGraded.Bimodule.tensorDGFunctor N).pure L).toLinearMap x y) =
       ((DifferentialGraded.Bimodule.tensorDGFunctor N).pure L').toLinearMap (f.toFun x) y :=
@@ -611,8 +613,8 @@ theorem tensorMapFun_pure {L L' : _root_.DifferentialGradedModule.{m, m, m} B} (
 
 /-- For a homotopy `H` between `f` and `g`, the tensored maps satisfy
 `f ⊗ 1 - g ⊗ 1 = d ∘ (H ⊗ 1) + (H ⊗ 1) ∘ d`. -/
-theorem tensorHomotopy_eq {L L' : _root_.DifferentialGradedModule.{m, m, m} B} {f g : L ⟶ L'}
-    (H : _root_.DifferentialGradedModule.Homotopy f g)
+theorem tensorHomotopy_eq {L L' : Stacks.DifferentialGradedModule.{m, m, m} B} {f g : L ⟶ L'}
+    (H : Stacks.DifferentialGradedModule.Homotopy f g)
     (z : ((DifferentialGraded.Bimodule.tensorDGFunctor N).functor.obj L).M) :
     tensorMapFun N f z - tensorMapFun N g z =
       ((DifferentialGraded.Bimodule.tensorDGFunctor N).functor.obj L').d
@@ -658,9 +660,9 @@ theorem tensorHomotopy_eq {L L' : _root_.DifferentialGradedModule.{m, m, m} B} {
 
 /-- **A homotopy tensored with a bimodule**: `x ⊗ y ↦ h(x) ⊗ y` is a homotopy between the
 tensored homomorphisms. -/
-def tensorHomotopy {L L' : _root_.DifferentialGradedModule.{m, m, m} B} {f g : L ⟶ L'}
-    (H : _root_.DifferentialGradedModule.Homotopy f g) :
-    _root_.DifferentialGradedModule.Homotopy
+def tensorHomotopy {L L' : Stacks.DifferentialGradedModule.{m, m, m} B} {f g : L ⟶ L'}
+    (H : Stacks.DifferentialGradedModule.Homotopy f g) :
+    Stacks.DifferentialGradedModule.Homotopy
       ((DifferentialGraded.Bimodule.tensorCompFunctor N).map f)
       ((DifferentialGraded.Bimodule.tensorCompFunctor N).map g) where
   toLinearMap :=
@@ -688,9 +690,9 @@ theorem Homotopy.sectionRestrictAdd_sectionsAdd {M N : DifferentialGradedModule.
     (PresheafOfModules.naturality_apply (h.app n).val a p).symm
 
 /-- The tensored homotopy `tensorHomotopy N H` sends `x ⊗ y` to `H(x) ⊗ y`. -/
-theorem tensorHomotopy_pure {B B' : _root_.DifferentialGradedAlgebra.{m, m} (ULift.{m} ℤ)}
-    (N : DifferentialGraded.Bimodule B B') {L L' : _root_.DifferentialGradedModule.{m, m, m} B}
-    {f g : L ⟶ L'} (H : _root_.DifferentialGradedModule.Homotopy f g) (x : L.M)
+theorem tensorHomotopy_pure {B B' : Stacks.DifferentialGradedAlgebra.{m, m} (ULift.{m} ℤ)}
+    (N : DifferentialGraded.Bimodule B B') {L L' : Stacks.DifferentialGradedModule.{m, m, m} B}
+    {f g : L ⟶ L'} (H : Stacks.DifferentialGradedModule.Homotopy f g) (x : L.M)
     (y : N.rightModule.M) :
     (tensorHomotopy N H).toLinearMap
         (((DifferentialGraded.Bimodule.tensorDGFunctor N).pure L).toLinearMap x y) =
@@ -734,3 +736,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

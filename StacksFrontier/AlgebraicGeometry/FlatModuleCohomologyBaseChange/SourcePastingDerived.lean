@@ -185,7 +185,7 @@ variable {C₀ : Type u₃} {C : Type u₄} {D : Type u₅}
 /-- An isomorphism of additive functors is, degreewise, `mapPlus` of its `hom`. -/
 theorem mapHomotopyCategoryPlusNatIso_hom_app {A : Type u₀} [Category.{v₀} A] [Abelian A]
     {E H : A ⥤ C₀} [E.Additive] [H.Additive] (e : E ≅ H) (K : HomotopyCategory.Plus A) :
-    (Functor.mapHomotopyCategoryPlusNatIso e).hom.app K = (mapPlus e.hom).app K :=
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).hom.app K = (mapPlus e.hom).app K :=
   rfl
 
 /-- The comparison for a composite agrees with the degreewise image of the comparison of the
@@ -194,7 +194,7 @@ theorem mapHomotopyCategoryPlusCompIso_hom_app_eq (E' : C₀ ⥤ C) (F' : C ⥤ 
     [E'.Additive] [F'.Additive] [R₁.Additive] (cR' : E' ⋙ F' ≅ R₁)
     (K : HomotopyCategory.Plus C₀) :
     (Functor.mapHomotopyCategoryPlusCompIso cR').hom.app K =
-      (Functor.mapHomotopyCategoryPlusNatIso cR').hom.app K :=
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso cR').hom.app K :=
   rfl
 
 end Target
@@ -238,10 +238,10 @@ def pasteSourceTargetIso (cR' : E' ⋙ F' ≅ R₁) (cG : G'' ≅ G₀) :
     G''.rightDerivedFunctorPlus ⋙ E'.rightDerivedFunctorPlus ⋙ F'.rightDerivedFunctorPlus ≅
       G₀.rightDerivedFunctorPlus ⋙ R₁.rightDerivedFunctorPlus :=
   Functor.isoWhiskerLeft G''.rightDerivedFunctorPlus
-      (Functor.rightDerivedFunctorPlusCompIso E' F').symm ≪≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso E' F').symm ≪≫
     Functor.isoWhiskerLeft G''.rightDerivedFunctorPlus
-      (Functor.rightDerivedFunctorPlusNatIso cR') ≪≫
-    Functor.isoWhiskerRight (Functor.rightDerivedFunctorPlusNatIso cG)
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso cR') ≪≫
+    Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso cG)
       R₁.rightDerivedFunctorPlus
 
 /-- The component of `pasteSourceTargetIso` at `M`, as the composite of its three factors: the
@@ -250,12 +250,12 @@ under `cR'`, and the image under `RR₁` of the invariance under `cG`. -/
 theorem pasteSourceTargetIso_hom_app (cR' : E' ⋙ F' ≅ R₁) (cG : G'' ≅ G₀)
     (M : DerivedCategory.Plus A₀) :
     (pasteSourceTargetIso E' F' G'' R₁ G₀ cR' cG).hom.app M =
-      (Functor.rightDerivedFunctorPlusCompIso E' F').inv.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso E' F').inv.app
           (G''.rightDerivedFunctorPlus.obj M) ≫
-        (Functor.rightDerivedFunctorPlusNatIso cR').hom.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso cR').hom.app
           (G''.rightDerivedFunctorPlus.obj M) ≫
         R₁.rightDerivedFunctorPlus.map
-          ((Functor.rightDerivedFunctorPlusNatIso cG).hom.app M) := by
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso cG).hom.app M) := by
   simp [pasteSourceTargetIso]
 
 /-- The part of the pasting identity that lives over the target: the iterated derived-functor
@@ -283,19 +283,19 @@ theorem unit_comp_pasteSourceTargetIso (cR' : E' ⋙ F' ≅ R₁) (cG : G'' ≅ 
       F'.rightDerivedFunctorPlus.map
         (E'.rightDerivedFunctorPlusUnith.app (G''.mapHomotopyCategoryPlus.obj K)) =
       (E' ⋙ F').rightDerivedFunctorPlusUnith.app (G''.mapHomotopyCategoryPlus.obj K) ≫
-        (Functor.rightDerivedFunctorPlusComp E' F').app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusComp E' F').app
           (DerivedCategory.Plus.Qh.obj (G''.mapHomotopyCategoryPlus.obj K)) := by
-    rw [Functor.rightDerivedFunctorPlusComp_fac_app,
+    rw [CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app,
       map_mapHomotopyCategoryPlusCompIso_inv_app E' F' DerivedCategory.Plus.Qh
         (G''.mapHomotopyCategoryPlus.obj K)]
     exact (Category.id_comp _).symm
   have hE := unit_comp_rightDerivedFunctorPlusNatIso_hom cG K
   rw [pasteSourceTargetIso_hom_app]
   refine targetChase hA
-    ((Functor.rightDerivedFunctorPlusComp E' F').naturality
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusComp E' F').naturality
       (G''.rightDerivedFunctorPlusUnith.app K)).symm
-    ((Functor.rightDerivedFunctorPlusCompIso E' F').hom_inv_id_app _)
-    ((Functor.rightDerivedFunctorPlusNatIso cR').hom.naturality
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIso E' F').hom_inv_id_app _)
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso cR').hom.naturality
       (G''.rightDerivedFunctorPlusUnith.app K))
     (unit_comp_rightDerivedFunctorPlusNatIso_hom cR'
       (G''.mapHomotopyCategoryPlus.obj K)) ?_
@@ -469,9 +469,9 @@ private theorem isIso_unit_app_of_injective {A' B' : Type*} [Category* A'] [Cate
     [Abelian A'] [Abelian B'] [EnoughInjectives A'] (Φ : A' ⥤ B') [Φ.Additive]
     (K : HomotopyCategory.Plus A') (hK : ∀ n : ℤ, Injective (K.obj.as.X n)) :
     IsIso (Φ.rightDerivedFunctorPlusUnith.app K) := by
-  refine Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
+  refine CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
   have := hK n
-  exact Functor.rightAcyclic_of_injective _ _
+  exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- If the derived-functor unit of `F` is invertible at `K`, the `onHomotopy` comparison is
 invertible at `K` exactly when the descended comparison is invertible at `Qh K`. -/

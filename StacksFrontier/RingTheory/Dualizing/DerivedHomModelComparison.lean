@@ -85,9 +85,10 @@ mathematical objects. The tags in the chain are carried where they belong — [S
 * [Stacks Project, Tag 0A9F](https://stacks.math.columbia.edu/tag/0A9F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u
 
@@ -151,3 +152,4 @@ theorem nonempty_derivedHom_locallySmall_iso_of_standard_iso (f : A →+* B)
 end Dualizing.AnyModel
 
 end
+end Stacks

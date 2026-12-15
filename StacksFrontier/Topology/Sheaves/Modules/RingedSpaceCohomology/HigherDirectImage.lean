@@ -30,7 +30,7 @@ that chosen resolution with the given one.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -133,7 +133,7 @@ theorem injective_smul_germ_coordT (ξ : space 𝒞) :
   have hgerm : (twist 𝒞).presheaf.germ ⊤ ξ trivial (coordT 𝒞) =
       gf • (twist 𝒞).presheaf.germ W ξ hξW e := by
     rw [← (twist 𝒞).presheaf.germ_res_apply (homOfLE le_top) ξ hξU (coordT 𝒞), ← hf,
-      Scheme.Modules.germ_smul (twist 𝒞) hξU, heU,
+      AlgebraicGeometry.Scheme.Modules.germ_smul (twist 𝒞) hξU, heU,
       (twist 𝒞).presheaf.germ_res_apply (homOfLE hUW) ξ hξU e]
   intro x y hxy
   replace hxy : x • (twist 𝒞).presheaf.germ ⊤ ξ trivial (coordT 𝒞) =
@@ -159,7 +159,7 @@ theorem mono_mulT : Mono (mulT 𝒞) := by
       ((SheafOfModules.toSheaf (space 𝒞).ringCatSheaf).map (mulT 𝒞)).hom a
     refine h1.trans ?_
     change (twist 𝒞).presheaf.germ U ξ hξ (((mulT 𝒞).val.app (op U)).hom a) = _
-    rw [mulT_app, Scheme.Modules.germ_smul (twist 𝒞) hξ,
+    rw [mulT_app, AlgebraicGeometry.Scheme.Modules.germ_smul (twist 𝒞) hξ,
       (twist 𝒞).presheaf.germ_res_apply (homOfLE le_top) ξ hξ (coordT 𝒞)]
   intro y₁ y₂ hy
   obtain ⟨U₁, hξ₁, a₁, rfl⟩ := O.presheaf.exists_germ_eq y₁

@@ -76,7 +76,7 @@ theorem _root_.Stacks.Flatness.small_of_module_finite (A : Type v₂) [CommRing 
 
 /-- A finitely generated submodule each of whose elements is annihilated by some element of a
 multiplicative subset is annihilated by a single element of that subset. -/
-theorem _root_.Submodule.exists_mem_smul_eq_zero_of_fg {R : Type*} {M : Type*} [CommRing R]
+theorem _root_.Stacks.Submodule.exists_mem_smul_eq_zero_of_fg {R : Type*} {M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] (S : Submonoid R) (K : Submodule R M) (hK : K.FG)
     (htor : ∀ x ∈ K, ∃ s ∈ S, s • x = 0) : ∃ s ∈ S, ∀ x ∈ K, s • x = 0 := by
   classical
@@ -95,7 +95,7 @@ theorem _root_.Submodule.exists_mem_smul_eq_zero_of_fg {R : Type*} {M : Type*} [
 a surjective `A`-linear map whose kernel lies inside `I • M`, and a monoid `T` acts on both
 modules compatibly with `q`, then the condition "every element of `T` acts injectively modulo
 `I`" descends from `M` to `N'`. -/
-theorem fibre_smul_mem_of_surjective {A : Type*} [CommRing A] (I : Ideal A)
+theorem _root_.Stacks.AlgebraicGeometry.fibre_smul_mem_of_surjective {A : Type*} [CommRing A] (I : Ideal A)
     {M : Type*} {N' : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N'] [Module A N']
     (q : M →ₗ[A] N') (hq : Function.Surjective q)
     (hker : LinearMap.ker q ≤ I • (⊤ : Submodule A M))
@@ -115,7 +115,7 @@ theorem fibre_smul_mem_of_surjective {A : Type*} [CommRing A] (I : Ideal A)
 
 /-- **The Noetherian closed fibre.** For a local ring `A` and an `A`-algebra `B` of finite type,
 the closed fibre `B ⧸ 𝔪_A B` is a Noetherian ring. -/
-theorem isNoetherianRing_quotient_map_maximalIdeal {A : Type u₁} [CommRing A] [IsLocalRing A]
+theorem _root_.Stacks.AlgebraicGeometry.isNoetherianRing_quotient_map_maximalIdeal {A : Type u₁} [CommRing A] [IsLocalRing A]
     (B : Type u₂) [CommRing B] [Algebra A B] [Algebra.FiniteType A B] :
     IsNoetherianRing (B ⧸ Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A)) := by
   have hker : ∀ a ∈ IsLocalRing.maximalIdeal A,
@@ -139,7 +139,7 @@ theorem isNoetherianRing_quotient_map_maximalIdeal {A : Type u₁} [CommRing A] 
 `B ⧸ J` Noetherian and let `N₀` be a finite `B`-module. Then some `s` of a given multiplicative
 subset `S` absorbs every other one modulo `J`: whenever an element of `S` carries `y` into
 `J N₀`, already `s` does. -/
-theorem exists_mem_smul_mem_smul_top_of_isNoetherianRing_quotient {B : Type u₂} [CommRing B]
+theorem _root_.Stacks.AlgebraicGeometry.exists_mem_smul_mem_smul_top_of_isNoetherianRing_quotient {B : Type u₂} [CommRing B]
     (J : Ideal B) [IsNoetherianRing (B ⧸ J)] (S : Submonoid B)
     (N₀ : Type w) [AddCommGroup N₀] [Module B N₀] [Module.Finite B N₀] :
     ∃ s ∈ S, ∀ u ∈ S, ∀ y : N₀, u • y ∈ J • (⊤ : Submodule B N₀) →
@@ -162,7 +162,7 @@ theorem exists_mem_smul_mem_smul_top_of_isNoetherianRing_quotient {B : Type u₂
       smul_mem' := by
         rintro c a ⟨u, hu, ha⟩
         exact ⟨u, hu, by rw [smul_comm, ha, smul_zero]⟩ }
-  obtain ⟨sb, hsbmem, hsb⟩ := Submodule.exists_mem_smul_eq_zero_of_fg
+  obtain ⟨sb, hsbmem, hsb⟩ := Stacks.Submodule.exists_mem_smul_eq_zero_of_fg
     (S.map (algebraMap B (B ⧸ J))) K (IsNoetherian.noetherian K)
     (fun _ ⟨u, hu, hux⟩ ↦ ⟨algebraMap B (B ⧸ J) u, ⟨u, hu, rfl⟩, hux⟩)
   obtain ⟨s, hs, rfl⟩ := hsbmem
@@ -173,25 +173,25 @@ theorem exists_mem_smul_mem_smul_top_of_isNoetherianRing_quotient {B : Type u₂
 
 namespace PureSpreadout
 
-variable (Y : FinitelyPresentedLocalizedModuleSituation.{v₁, v₂, v₃, v₄})
+variable (Y : Stacks.AlgebraicGeometry.FinitelyPresentedLocalizedModuleSituation.{v₁, v₂, v₃, v₄})
 
 /-- **Step 1 of the proof of Stacks 0AT8: clearing denominators.** In the situation of Stacks
 0AT6 the module `N` is the localization at `S` of a finitely presented `B`-module.
 
 This is Stacks 05N6 applied to the identity map of `N`, which is a localization at `S` because
 `N` is already a module over the localization. -/
-theorem exists_finitePresentation_isLocalizedModule :
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.exists_finitePresentation_isLocalizedModule :
     ∃ (N₀ : Type v₂) (_ : AddCommGroup N₀) (_ : Module Y.B N₀) (φ : N₀ →ₗ[Y.B] Y.N),
       Module.FinitePresentation Y.B N₀ ∧ IsLocalizedModule Y.S φ := by
   have _hid : IsLocalizedModule Y.S (LinearMap.id : Y.N →ₗ[Y.B] Y.N) :=
     isLocalizedModule_id Y.S Y.N Y.Bₛ
   obtain ⟨N₀, _, _, φ, _, hloc, hfp⟩ :=
-    Module.exists_finite_isLocalizedModule_comp Y.S Y.Bₛ (LinearMap.id : Y.N →ₗ[Y.B] Y.N)
+    Stacks.Module.exists_finite_isLocalizedModule_comp Y.S Y.Bₛ (LinearMap.id : Y.N →ₗ[Y.B] Y.N)
   exact ⟨N₀, ‹_›, ‹_›, LinearMap.id ∘ₗ φ, hfp inferInstance, hloc⟩
 
 /-- The closed fibre of a module over the local base ring and over the algebra agree: extending
 the maximal ideal to the algebra does not change the submodule it generates. -/
-theorem mem_maximalIdeal_smul_top_iff {R : Type*} {S : Type*} {M : Type*}
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_iff {R : Type*} {S : Type*} {M : Type*}
     [CommRing R] [CommRing S] [IsLocalRing R] [Algebra R S]
     [AddCommGroup M] [Module S M] [Module R M] [IsScalarTower R S M] (x : M) :
     x ∈ IsLocalRing.maximalIdeal R • (⊤ : Submodule R M) ↔
@@ -203,7 +203,7 @@ theorem mem_maximalIdeal_smul_top_iff {R : Type*} {S : Type*} {M : Type*}
   rw [h, Submodule.restrictScalars_mem]
 
 /-- `Spec` of an abstract localization away from an element is an open immersion. -/
-theorem isOpenImmersion_specMap_of_isLocalization_away {B : Type v₂} [CommRing B] (t : B)
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.isOpenImmersion_specMap_of_isLocalization_away {B : Type v₂} [CommRing B] (t : B)
     (C : Type v₂) [CommRing C] [Algebra B C] [IsLocalization.Away t C] :
     IsOpenImmersion (Scheme.Spec.map (CommRingCat.ofHom (algebraMap B C)).op) := by
   let e : Localization.Away t ≃ₐ[B] C :=
@@ -226,7 +226,7 @@ section Constructor
 
 /-- An `R`-action obtained by restriction along `R → S → T` is the restriction of the
 `S`-action. -/
-theorem _root_.IsScalarTower.of_tower_algebra (R : Type*) (S : Type*) (T : Type*) (M : Type*)
+theorem _root_.Stacks.IsScalarTower.of_tower_algebra (R : Type*) (S : Type*) (T : Type*) (M : Type*)
     [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T]
     [IsScalarTower R S T] [AddCommMonoid M] [Module R M] [Module S M] [Module T M]
     [IsScalarTower R T M] [IsScalarTower S T M] : IsScalarTower R S M := by
@@ -240,7 +240,7 @@ the universe of the situation's module, yields a pure spreadout.
 
 The test-module universe `u₅` of the resulting universal injectivity is free: it is the free
 universe of `Stacks.UniversalInjectivity.universallyInjectivePoly_of_isLocalizedModule`. -/
-theorem nonempty_of_data [IsLocalRing Y.A] (t : Y.B) (C : Type v₂) [CommRing C]
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.nonempty_of_data [IsLocalRing Y.A] (t : Y.B) (C : Type v₂) [CommRing C]
     [Algebra Y.B C] [IsLocalization.Away t C] [Algebra Y.A C] [IsScalarTower Y.A Y.B C]
     [Algebra C Y.Bₛ] [IsScalarTower Y.B C Y.Bₛ]
     [Module C Y.N] [IsScalarTower C Y.Bₛ Y.N] [IsScalarTower Y.B C Y.N] [IsScalarTower Y.A C Y.N]
@@ -251,20 +251,20 @@ theorem nonempty_of_data [IsLocalRing Y.A] (t : Y.B) (C : Type v₂) [CommRing C
     (hfib : ∀ s ∈ Y.S, ∀ y : N',
       s • y ∈ IsLocalRing.maximalIdeal Y.A • (⊤ : Submodule Y.A N') →
         y ∈ IsLocalRing.maximalIdeal Y.A • (⊤ : Submodule Y.A N')) :
-    Nonempty (PureSpreadout.{v₁, v₂, v₃, v₄, u₅} Y) := by
+    Nonempty (Stacks.AlgebraicGeometry.PureSpreadout.{v₁, v₂, v₃, v₄, u₅} Y) := by
   have hT : ∀ s ∈ Y.S, s ∈ nonZeroSMulDivisors Y.B (N' ⧸
       (Ideal.map (algebraMap Y.A Y.B) (IsLocalRing.maximalIdeal Y.A) •
         (⊤ : Submodule Y.B N'))) := by
     intro s hs y
     obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ y
     rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero,
-      ← mem_maximalIdeal_smul_top_iff, Submodule.Quotient.mk_eq_zero,
-      ← mem_maximalIdeal_smul_top_iff]
+      ← Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_iff, Submodule.Quotient.mk_eq_zero,
+      ← Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_iff]
     exact hfib s hs x
   refine ⟨{
     C := C
     N' := N'
-    isOpenImmersion := isOpenImmersion_specMap_of_isLocalization_away t C
+    isOpenImmersion := Stacks.AlgebraicGeometry.PureSpreadout.isOpenImmersion_specMap_of_isLocalization_away t C
     finitePresentation := inferInstance
     projective := inferInstance
     localizationMap := g
@@ -277,7 +277,7 @@ theorem nonempty_of_data [IsLocalRing Y.A] (t : Y.B) (C : Type v₂) [CommRing C
 /-- **The constructor for the pure spreadout of Stacks 0AT8, with the spreadout module in an
 arbitrary universe.** Only smallness relative to the universe of the situation's module is
 required. -/
-theorem nonempty_of_small [IsLocalRing Y.A] (t : Y.B) (C : Type v₂) [CommRing C]
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.nonempty_of_small [IsLocalRing Y.A] (t : Y.B) (C : Type v₂) [CommRing C]
     [Algebra Y.B C] [IsLocalization.Away t C] [Algebra Y.A C] [IsScalarTower Y.A Y.B C]
     [Algebra C Y.Bₛ] [IsScalarTower Y.B C Y.Bₛ]
     [Module C Y.N] [IsScalarTower C Y.Bₛ Y.N] [IsScalarTower Y.B C Y.N] [IsScalarTower Y.A C Y.N]
@@ -288,8 +288,8 @@ theorem nonempty_of_small [IsLocalRing Y.A] (t : Y.B) (C : Type v₂) [CommRing 
     (hfib : ∀ s ∈ Y.S, ∀ y : M,
       s • y ∈ IsLocalRing.maximalIdeal Y.A • (⊤ : Submodule Y.A M) →
         y ∈ IsLocalRing.maximalIdeal Y.A • (⊤ : Submodule Y.A M)) :
-    Nonempty (PureSpreadout.{v₁, v₂, v₃, v₄, u₅} Y) := by
-  have _tABM : IsScalarTower Y.A Y.B M := IsScalarTower.of_tower_algebra Y.A Y.B C M
+    Nonempty (Stacks.AlgebraicGeometry.PureSpreadout.{v₁, v₂, v₃, v₄, u₅} Y) := by
+  have _tABM : IsScalarTower Y.A Y.B M := Stacks.IsScalarTower.of_tower_algebra Y.A Y.B C M
   obtain ⟨N', ⟨q⟩⟩ := Small.equiv_small.{v₄} (α := M)
   let _acg : AddCommGroup N' := q.symm.addCommGroup
   let ead : N' ≃+ M := q.symm.addEquiv
@@ -307,9 +307,9 @@ theorem nonempty_of_small [IsLocalRing Y.A] (t : Y.B) (C : Type v₂) [CommRing 
       ((g ∘ₗ (ead.linearEquiv C).toLinearMap).restrictScalars Y.B) :=
     IsLocalizedModule.of_linearEquiv_right Y.S (g.restrictScalars Y.B)
       ((ead.linearEquiv C).restrictScalars Y.B)
-  refine nonempty_of_data Y t C N' (g ∘ₗ (ead.linearEquiv C).toLinearMap) ?_
+  refine Stacks.AlgebraicGeometry.PureSpreadout.nonempty_of_data Y t C N' (g ∘ₗ (ead.linearEquiv C).toLinearMap) ?_
   intro s hs y hy
-  exact fibre_smul_mem_of_surjective _ (ead.linearEquiv Y.A).symm.toLinearMap
+  exact Stacks.AlgebraicGeometry.fibre_smul_mem_of_surjective _ (ead.linearEquiv Y.A).symm.toLinearMap
     (ead.linearEquiv Y.A).symm.surjective (by simp) (T := Y.S)
     (fun s x ↦ (ead.linearEquiv Y.B).symm.map_smul s x) (fun s x ↦ hfib s s.property x) ⟨s, hs⟩ y hy
 

@@ -70,17 +70,19 @@ input is [Stacks, Tag 0C4T], and both tags are carried where they are stated.
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
   {e : projectiveLineProj k ≅ D.subscheme}
 
 /-- **`H¹(E, 𝒪_X(-dE)|_E) = 0` for an exceptional curve of the first kind.** The restriction of
@@ -92,7 +94,7 @@ public theorem
     IsExceptionalCurveOfFirstKind.isZero_rightDerived_one_sections_pullback_negativeTwist_pow
     (hE : IsExceptionalCurveOfFirstKind D k e) (d : ℕ) :
     IsZero (((Stacks.Cohomology.sectionsFunctor D.subscheme ⊤).rightDerived 1).obj
-      ((Scheme.Modules.pullback D.subschemeι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
         (Stacks.Divisors.negativeTwist (D ^ d)))) := by
   refine IsZero.of_iso ?_
     (((Stacks.Cohomology.sectionsFunctor D.subscheme ⊤).rightDerived 1).mapIso
@@ -113,8 +115,8 @@ hypothesis of `AlgebraicGeometry.Scheme.IdealSheafData.surjective_thickeningRest
 public theorem isZero_rightDerived_one_sections_pushforward_pullback_negativeTwist_pow
     (hE : IsExceptionalCurveOfFirstKind D k e) (d : ℕ) :
     IsZero (((Stacks.Cohomology.sectionsFunctor X ⊤).rightDerived 1).obj
-      ((Scheme.Modules.pushforward D.subschemeι).obj
-        ((Scheme.Modules.pullback D.subschemeι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
           (Stacks.Divisors.negativeTwist (D ^ d))))) :=
   Stacks.Cohomology.ClosedImmersion.isZero_rightDerived_one_sectionsFunctor_pushforward
     D.subschemeι _ (hE.isZero_rightDerived_one_sections_pullback_negativeTwist_pow d)
@@ -130,7 +132,7 @@ public theorem IsExceptionalCurveOfFirstKind.surjective_thickeningRestriction
     (hE : IsExceptionalCurveOfFirstKind D k e) (m : ℕ) :
     Function.Surjective (thickeningRestriction D m) :=
   have : Stacks.Divisors.IsEffectiveCartierDivisor D := hE.isEffectiveCartierDivisor
-  _root_.AlgebraicGeometry.Scheme.IdealSheafData.surjective_thickeningRestriction D m
+  IdealSheafData.surjective_thickeningRestriction D m
     (hE.isZero_rightDerived_one_sections_pushforward_pullback_negativeTwist_pow (m + 1))
 
 /-- **The projections out of the ring of compatible functions on the thickenings of an
@@ -139,7 +141,7 @@ the restriction of a compatible family of global functions on all of them. -/
 public theorem IsExceptionalCurveOfFirstKind.surjective_formalNeighborhoodProjection
     (hE : IsExceptionalCurveOfFirstKind D k e) (n : ℕ) :
     Function.Surjective (formalNeighborhoodProjection D n) :=
-  _root_.AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodProjection D
+  IdealSheafData.surjective_formalNeighborhoodProjection D
     hE.surjective_thickeningRestriction n
 
 /-- **The residue ring of the formal neighbourhood of an exceptional curve of the first kind is a
@@ -156,3 +158,4 @@ public theorem IsExceptionalCurveOfFirstKind.isField_quotient_formalNeighborhood
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

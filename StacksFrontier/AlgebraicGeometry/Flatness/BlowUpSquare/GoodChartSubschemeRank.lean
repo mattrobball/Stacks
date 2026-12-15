@@ -28,7 +28,8 @@ cohomology computation of Tag 0GTA identifies with the reduction of `H^n(M^•)_
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -58,10 +59,11 @@ private theorem finrank_eq_of_linearEquiv {R M N : Type*} [CommRing R] [AddCommG
   e.finrank_eq
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Divisors.Eta (derivedEtaData)
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
   (M : DerivedCategory X.Modules) (hM : RingedSpace.IsPerfect (X := X.toRingedSpace) M)
 
 include hD in
@@ -102,8 +104,8 @@ theorem free_finrank_stalk_homology_goodChartSubscheme
     RingedSpace.moduleStalk (X := (((standardSituation D hD M hM).goodChartSubscheme
       hS).subscheme).toRingedSpace) _ t
   have hxD : goodChartSubschemeIncl hS t ∈ (standardSituation D hD M hM).D.supportSet :=
-    (standardSituation D hD M hM).D.mem_supportSet_subschemeι
-      (((standardSituation D hD M hM).goodChartSubscheme hS).subschemeι t)
+    (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_subschemeι (standardSituation D hD M hM).D
+      (((standardSituation D hD M hM).goodChartSubscheme hS).subschemeι t))
   obtain ⟨C, hI, hxU, hCW⟩ := (standardSituation D hD M hM).exists_good_chart_le_locallyFreeLocus
     hS _ hxD hx
   let T := (standardSituation D hD M hM).goodChartSubscheme hS
@@ -132,7 +134,7 @@ theorem free_finrank_stalk_homology_goodChartSubscheme
     fun i => free_finite_of_linearEquiv _ _
       (stalkHomologyTildeModelEquiv C.U.property M _ C.representsDerivedIso i x hxU)
       (((standardSituation D hD M hM).mem_locallyFreeLocus_iff x).mp hx i)
-  have hq := IsAffineOpen.comap_primeIdealOf_appLE (f := goodChartSubschemeIncl hS)
+  have hq := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := goodChartSubschemeIncl hS)
     C.U.val C.U.property V.val V.property (C.subschemeChartOpen_le hS) ht
   have hq' : (V.property.primeIdealOf ⟨t, ht⟩).asIdeal.comap φ =
       (C.U.property.primeIdealOf ⟨x, hxU⟩).asIdeal := congrArg PrimeSpectrum.asIdeal hq
@@ -150,3 +152,4 @@ theorem free_finrank_stalk_homology_goodChartSubscheme
       (finrank_eq_of_linearEquiv _ _ eX).symm⟩
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
+end Stacks

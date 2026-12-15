@@ -66,7 +66,7 @@ binding the module universe to that of the coefficient rings cannot be iterated.
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open CategoryTheory Opposite _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.SheafOfModules.InternalHom
 

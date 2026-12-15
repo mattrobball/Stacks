@@ -24,17 +24,18 @@ Two steps of the essential surjectivity in **Stacks 07X8**.
   1-morphism realizes the image of the formal object.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-variable {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- A realization from arrows lying over the inclusions of the thickenings. -/
 def FormalObject.Realization.ofIsHomLift (ξ : FormalObject B S hS p)
@@ -60,7 +61,7 @@ attribute [-instance] CategoryTheory.catToReflQuiver in
 /-- **Case I of Stacks 07X8.** Every formal object of the category fibred in groupoids represented
 by an object `Xo` of the big fppf site, whose complete local base belongs to the site, is realized
 by an object over that base. -/
-theorem FormalObject.exists_realization_overForget (Xo : BigFppfOver B S hS)
+theorem FormalObject.exists_realization_overForget (Xo : AlgebraicGeometry.BigFppfOver B S hS)
     (ζ : FormalObject B S hS (Over.forget Xo)) (hA : B.Contains (Spec (.of ζ.base.R))) :
     ∃ (x : Over Xo) (hx : (Over.forget Xo).obj x = baseOver B S hS ζ.base hA),
       Nonempty (ζ.Realization hA x hx) := by
@@ -77,13 +78,13 @@ theorem FormalObject.exists_realization_overForget (Xo : BigFppfOver B S hS)
     simp only [a]
     rw [← Over.w (ζ.transition n), htl]
     simp
-  let a' : ∀ n, ζ.base.truncation n ⟶ (BigFppfOver.toScheme B S hS).obj Xo := fun n =>
-    (BigFppfOver.toScheme B S hS).map (a n)
+  let a' : ∀ n, ζ.base.truncation n ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Xo := fun n =>
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (a n)
   have haS : ∀ n, a' n ≫ B.inclusion.map Xo.hom = ζ.base.truncationToS n := fun n =>
     (Functor.map_comp _ _ _).symm.trans (congrArg B.inclusion.map (Over.w (a n)))
-  have ha' : ∀ n, adicThickeningSucc ζ.base.R (maximalIdeal ζ.base.R) n ≫ a' (n + 1) = a' n :=
+  have ha' : ∀ n, AlgebraicGeometry.adicThickeningSucc ζ.base.R (maximalIdeal ζ.base.R) n ≫ a' (n + 1) = a' n :=
     fun n =>
-      (Functor.map_comp _ _ _).symm.trans (congrArg (BigFppfOver.toScheme B S hS).map (ha n))
+      (Functor.map_comp _ _ _).symm.trans (congrArg (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (ha n))
   obtain ⟨bm, hbm⟩ := exists_lift_of_adicThickening (R := ζ.base.R) a' ha'
   have hbmS : bm ≫ B.inclusion.map Xo.hom = ζ.base.toS := by
     refine hom_ext_of_adicThickening (R := ζ.base.R) fun n => ?_
@@ -94,7 +95,7 @@ theorem FormalObject.exists_realization_overForget (Xo : BigFppfOver B S hS)
       apply ObjectProperty.hom_ext; exact hbmS)
   let x : Over Xo := Over.mk xh
   have hrtb : ∀ n, restrictionToBase B S hS ζ.base hA ζ.contains n ≫ x.hom = a n := fun n =>
-    (BigFppfOver.toScheme B S hS).map_injective (hbm n)
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective (hbm n)
   refine ⟨x, rfl, ⟨FormalObject.Realization.ofIsHomLift ζ hA rfl
     (fun n => Over.homMk (eqToHom (ζ.level_eq n) ≫
       restrictionToBase B S hS ζ.base hA ζ.contains n) (by
@@ -109,22 +110,23 @@ theorem FormalObject.exists_realization_overForget (Xo : BigFppfOver B S hS)
 
 /-- **Realizations are carried along 1-morphisms.** -/
 def FormalObject.Realization.map
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (P : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)} (P : 𝒳 ⟶ 𝒴)
     {ξ : FormalObject B S hS 𝒳.val.p} {hA : B.Contains (Spec (.of ξ.base.R))} {x : 𝒳.val.obj}
     {hx : 𝒳.val.p.obj x = baseOver B S hS ξ.base hA} (R : ξ.Realization hA x hx) :
-    (FormalObject.map B S hS 𝒳 𝒴 P ξ).Realization hA ((CatFiberedInGroupoids.homFunctor P).obj x)
-      ((Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p P) x).trans hx) :=
+    (FormalObject.map B S hS 𝒳 𝒴 P ξ).Realization hA ((CategoryTheory.CatFiberedInGroupoids.homFunctor P).obj x)
+      ((Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p P) x).trans hx) :=
   FormalObject.Realization.ofIsHomLift (FormalObject.map B S hS 𝒳 𝒴 P ξ) hA _
-    (fun n => (CatFiberedInGroupoids.homFunctor P).map (R.r n))
+    (fun n => (CategoryTheory.CatFiberedInGroupoids.homFunctor P).map (R.r n))
     (fun n => by
       have := R.isHomLift n
       exact BasedFunctor.preserves_isHomLift P.hom
         (restrictionToBase B S hS ξ.base hA ξ.contains n) (R.r n))
     (fun n => by
-      change (CatFiberedInGroupoids.homFunctor P).map (ξ.transition n) ≫
-        (CatFiberedInGroupoids.homFunctor P).map (R.r (n + 1)) = _
+      change (CategoryTheory.CatFiberedInGroupoids.homFunctor P).map (ξ.transition n) ≫
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor P).map (R.r (n + 1)) = _
       rw [← Functor.map_comp, R.comp_transition])
 
 end Deformation.Artin
 
 end
+end Stacks

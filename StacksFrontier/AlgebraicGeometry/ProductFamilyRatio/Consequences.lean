@@ -134,10 +134,10 @@ theorem exists_immersion_projectiveSpaceOver_of_isAmple {S : Scheme.{u}} (f : X 
     (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L) [LocallyOfFiniteType f]
     (hgen : Stacks.ProductFamilyTwist.EventuallyGeneratesStalksPowers L) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (tensorPowModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :=
   Stacks.ProductFamilyTwist.exists_immersion_projectiveSpaceOver_of_isAmple f L hL

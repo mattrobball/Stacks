@@ -37,11 +37,13 @@ way exist as soon as the ambient category has pullbacks, by
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 section FiniteProducts
 
@@ -70,8 +72,8 @@ theorem prop_hom_pt_of_isLimit_fan {V : C} :
     intro Y c hc hY
     have : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
     have : HasProduct Y := hasProduct_unique Y
-    exact P.prop_hom_of_iso
-      (hc.conePointUniqueUpToIso (limit.isLimit _) ≪≫ productUniqueIso Y) (hY _)
+    exact (MorphismProperty.prop_hom_of_iso P
+      (hc.conePointUniqueUpToIso (limit.isLimit _) ≪≫ productUniqueIso Y) (hY _))
   | succ n ih =>
     intro Y c hc hY
     have : HasProduct (fun i : Fin (n + 1) ↦ Y i.succ) :=
@@ -86,12 +88,13 @@ theorem prop_hom_pt_of_isLimit_fan {V : C} :
       rw [pullback.condition]
       exact P.comp_mem _ _ (P.pullback_snd _ _ (hY 0))
         (ih (productIsProduct _) fun a ↦ hY a.succ)
-    exact P.prop_hom_of_iso
-      (hc.conePointUniqueUpToIso (extendFanIsLimit Y (productIsProduct _) hc₂)) hpt
+    exact (MorphismProperty.prop_hom_of_iso P
+      (hc.conePointUniqueUpToIso (extendFanIsLimit Y (productIsProduct _) hc₂)) hpt)
 
 end FiniteProducts
 
 namespace Over
+open scoped _root_.CategoryTheory.MorphismProperty.Over
 
 variable {T : Type u} [Category.{v} T] (P : MorphismProperty T) [P.IsStableUnderComposition]
   {X : T} (U₀ : MorphismProperty.Over P ⊤ X) {A : Type*} [Category A] (D : A ⥤ T)
@@ -159,3 +162,4 @@ def isLimitMapConeSystemOverCone (V : MorphismProperty.Over P ⊤ X) (g : V ⟶ 
 end Over
 
 end CategoryTheory.MorphismProperty
+end Stacks

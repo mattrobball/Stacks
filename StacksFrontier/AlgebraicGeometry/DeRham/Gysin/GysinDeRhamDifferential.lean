@@ -178,15 +178,17 @@ instantiations are instances of statements whose tags are recorded on them, and
 * [Stacks Project, Tag 0FKQ](https://stacks.math.columbia.edu/tag/0FKQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Perfect.AbelianFraction (abelianSheaf abHom)
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -502,3 +504,4 @@ public theorem gysinFormulaCommutesWithDeRham_of_formFractionClass (π : X ⟶ S
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

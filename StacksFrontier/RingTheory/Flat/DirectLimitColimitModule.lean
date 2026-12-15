@@ -32,6 +32,7 @@ deduce Stacks 05UU: part (1), and part (2) for `M = colim_i M_i` itself.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksColimitRingsFlat
 
 open TensorProduct
@@ -265,3 +266,4 @@ theorem flat_colimit :
   ⟨fun N _ _ hN => flat_of_forall_flat G φ N hN, flat_directLimit_of_flat M f⟩
 
 end StacksColimitRingsFlat
+end Stacks

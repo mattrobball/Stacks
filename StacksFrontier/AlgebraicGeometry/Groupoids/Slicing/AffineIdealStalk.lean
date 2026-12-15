@@ -61,6 +61,7 @@ extended ideal, whose statement is indexed by `algebraMap` and so does not match
 * [Stacks Project, Tag 0461](https://stacks.math.columbia.edu/tag/0461)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -68,9 +69,10 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y Z : Scheme.{u}} (i : Z ⟶ Y) {V : Y.Opens} (hV : IsAffineOpen V)
-  (hW : IsAffineOpen (i ⁻¹ᵁ V)) (hsurj : Function.Surjective (i.app V).hom)
+variable {Y Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Y) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+  (hW : AlgebraicGeometry.IsAffineOpen (i ⁻¹ᵁ V)) (hsurj : Function.Surjective (i.app V).hom)
   {z : Z} (hz : i z ∈ V)
 
 /-- The map from `Γ(Y, V) ⧸ J` to the quotient of the local ring of `Y` at a point of `V` by the
@@ -117,8 +119,8 @@ public theorem isLocalization_quotientStalk (J : Ideal Γ(Y, V)) :
 private lemma comap_primeIdealOf_app_self :
     Ideal.comap (i.app V).hom (hW.primeIdealOf (⟨z, hz⟩ : (i ⁻¹ᵁ V))).asIdeal =
       (hV.primeIdealOf (⟨i z, hz⟩ : V)).asIdeal := by
-  have h := IsAffineOpen.comap_primeIdealOf_appLE (f := i) V hV (i ⁻¹ᵁ V) hW le_rfl hz
-  rw [Scheme.Hom.appLE_eq_app] at h
+  have h := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := i) V hV (i ⁻¹ᵁ V) hW le_rfl hz
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] at h
   exact congrArg PrimeSpectrum.asIdeal h
 
 include hsurj in
@@ -196,3 +198,4 @@ public theorem quotientStalkEquivStalkOfSurjectiveApp_mk_germ (c : Γ(Y, V)) :
 end AlgebraicGeometry
 
 end
+end Stacks

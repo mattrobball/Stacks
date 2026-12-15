@@ -47,6 +47,7 @@ the restriction morphisms of `𝓕`.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 open CategoryTheory TopologicalSpace
@@ -77,3 +78,4 @@ theorem underlyingPresheafSets_map
     (underlyingPresheafSets F 𝓕).map f = F.map (𝓕.map f) :=
   rfl
 
+end Stacks

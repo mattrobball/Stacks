@@ -87,15 +87,17 @@ whose content is the spectral-sequence argument of which this is one input.
 * [Stacks Project, Tag 072C](https://stacks.math.columbia.edu/tag/072C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The source of a monomorphism into a presheaf separated over `S` is separated over `S`.**
 A monomorphism of presheaves is a separated morphism, so this is [Stacks, Tag 04ZH]
@@ -163,7 +165,7 @@ theorem isSeparatedOver_underlying_selfProd (U : SpacesEtale B S hS X)
           ((final_isTerminal B S hS X).uniqueUpToIso hT))).symm
   | succ n ih =>
       have hpb : IsSeparatedOver B S hS
-          (pullback U.obj.hom.hom (selfProd B S hS X U n).obj.hom.hom) :=
+          (Limits.pullback U.obj.hom.hom (selfProd B S hS X U n).obj.hom.hom) :=
         isSeparatedOver_of_isSeparated B S hS ih
           (isSeparated_pullbackSnd B S hS (selfProd B S hS X U n).obj.hom.hom hsep)
       refine isSeparatedOver_source_of_iso B S hS ?_ hpb
@@ -249,3 +251,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

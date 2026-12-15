@@ -40,9 +40,10 @@ and `P` is perfect.
   with surjective transition maps, `lim M_n ⟶ ∏ M_n ⟶ ∏ M_n` is short exact.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -189,3 +190,4 @@ end Modules
 end CategoryTheory.Limits
 
 end
+end Stacks

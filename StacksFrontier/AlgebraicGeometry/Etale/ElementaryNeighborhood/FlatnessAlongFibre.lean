@@ -61,9 +61,10 @@ an open immersion is flat.
 * [Stacks Project, Tag 05KV](https://stacks.math.columbia.edu/tag/05KV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -162,7 +163,7 @@ private theorem elementaryBase_residueFieldMap_closedPoint {S : Scheme.{u}} {s :
 
 private noncomputable def fiberToLocalPullback {X S : Scheme.{u}} (f : X ⟶ S)
     (s : S) (U : AlgebraicGeometry.EtaleNeighborhood S s) (hU : U.IsElementary) :
-    f.fiber s ⟶ pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase) := by
+    f.fiber s ⟶ Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase) := by
   let q := U.scheme.fromSpecStalk U.point ≫ U.toBase
   refine pullback.lift (f.fiberι s)
     (f.fiberToSpecResidueField s ≫ localBasePointMap U hU) ?_
@@ -207,7 +208,7 @@ private theorem fiberToLocalPullback_snd_closedPoint {X S : Scheme.{u}}
 
 private theorem closedFiberPoint_ext {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
     (U : AlgebraicGeometry.EtaleNeighborhood S s) (hU : U.IsElementary)
-    (p q : ↥(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)))
+    (p q : ↥(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)))
     (hp : pullback.snd f (U.scheme.fromSpecStalk U.point ≫ U.toBase) p =
       IsLocalRing.closedPoint (U.scheme.presheaf.stalk U.point))
     (hq : pullback.snd f (U.scheme.fromSpecStalk U.point ≫ U.toBase) q =
@@ -241,7 +242,7 @@ private theorem closedFiberPoint_ext {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
 private theorem exists_fiberToLocalPullback_eq {X S : Scheme.{u}}
     (f : X ⟶ S) (s : S) (U : AlgebraicGeometry.EtaleNeighborhood S s)
     (hU : U.IsElementary)
-    (z : ↥(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)))
+    (z : ↥(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)))
     (hz : pullback.snd f (U.scheme.fromSpecStalk U.point ≫ U.toBase) z =
       IsLocalRing.closedPoint (U.scheme.presheaf.stalk U.point)) :
     ∃ y : f.fiber s, fiberToLocalPullback f s U hU y = z := by
@@ -272,7 +273,7 @@ private def LocalFlatNeighborhoodData {X S : Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) (s : S) (x : X) : Prop :=
   ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (_ : U.IsElementary),
     let g := U.scheme.fromSpecStalk U.point ≫ U.toBase
-    let P : Scheme.{u} := pullback f g
+    let P : Scheme.{u} := Limits.pullback f g
     ∃ (z : P) (_ : pullback.fst f g z = x)
       (_ : ∀ z' : P, pullback.fst f g z' = x → z' = z)
       (V : P.Opens), z ∈ V ∧
@@ -286,17 +287,17 @@ private theorem exists_local_flat_open_containing_fibrePoint {X S : Scheme.{u}}
     (hF : ∀ x : X, f x = s → AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (y : f.fiber s) :
     ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (hU : U.IsElementary)
-      (z : ↥(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)))
+      (z : ↥(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)))
       (_ : pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) z = f.fiberι s y)
-      (_ : ∀ z' : ↥(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
+      (_ : ∀ z' : ↥(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
         pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) z' = f.fiberι s y → z' = z)
-      (V : (pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens),
+      (V : (Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens),
       z ∈ V ∧
         AlgebraicGeometry.IsFlatOver
-          (((V.ι : V.toScheme ⟶ pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) ≫
+          (((V.ι : V.toScheme ⟶ Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) ≫
             pullback.snd f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).toLRSHom.toShHom)
           ((Scheme.Modules.pullback
-            ((V.ι : V.toScheme ⟶ pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) ≫
+            ((V.ι : V.toScheme ⟶ Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) ≫
               pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase))).obj F) ∧
     fiberToLocalPullback f s U hU y ∈ V := by
   classical
@@ -308,7 +309,7 @@ private theorem exists_local_flat_open_containing_fibrePoint {X S : Scheme.{u}}
   have hres : LocalFlatNeighborhoodData f F s x := hys ▸ hres₀
   change ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (_ : U.IsElementary),
       let g := U.scheme.fromSpecStalk U.point ≫ U.toBase
-      let P : Scheme.{u} := pullback f g
+      let P : Scheme.{u} := Limits.pullback f g
       ∃ (z : P) (_ : pullback.fst f g z = x)
         (_ : ∀ z' : P, pullback.fst f g z' = x → z' = z)
         (V : P.Opens), z ∈ V ∧
@@ -382,8 +383,8 @@ private theorem localTransition_over {S : Scheme.{u}} {s : S}
 
 private noncomputable def refinementPullbackMap {X S : Scheme.{u}} (f : X ⟶ S)
     {s : S} {W U : AlgebraicGeometry.ElementaryEtaleNeighborhood S s} (φ : W ⟶ U) :
-    pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase) ⟶
-      pullback f (U.obj.scheme.fromSpecStalk U.obj.point ≫ U.obj.toBase) := by
+    Limits.pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase) ⟶
+      Limits.pullback f (U.obj.scheme.fromSpecStalk U.obj.point ≫ U.obj.toBase) := by
   refine pullback.lift (pullback.fst f _) (pullback.snd f _ ≫ localTransition φ) ?_
   calc
     pullback.fst f _ ≫ f = pullback.snd f _ ≫
@@ -468,16 +469,16 @@ private noncomputable def modulePullbackCompIso {X Y Z : Scheme.{u}} {k : X ⟶ 
 private theorem flatOnRefinementPreimage {X S : Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) [F.IsQuasicoherent] {s : S}
     {W U : AlgebraicGeometry.ElementaryEtaleNeighborhood S s} (φ : W ⟶ U)
-    (V : (pullback f (U.obj.scheme.fromSpecStalk U.obj.point ≫ U.obj.toBase)).Opens)
+    (V : (Limits.pullback f (U.obj.scheme.fromSpecStalk U.obj.point ≫ U.obj.toBase)).Opens)
     (hV : AlgebraicGeometry.IsFlatOver
-      (((V.ι : V.toScheme ⟶ pullback f
+      (((V.ι : V.toScheme ⟶ Limits.pullback f
         (U.obj.scheme.fromSpecStalk U.obj.point ≫ U.obj.toBase)) ≫
           pullback.snd f (U.obj.scheme.fromSpecStalk U.obj.point ≫ U.obj.toBase)).toLRSHom.toShHom)
       ((Scheme.Modules.pullback
-        ((V.ι : V.toScheme ⟶ pullback f
+        ((V.ι : V.toScheme ⟶ Limits.pullback f
           (U.obj.scheme.fromSpecStalk U.obj.point ≫ U.obj.toBase)) ≫
             pullback.fst f (U.obj.scheme.fromSpecStalk U.obj.point ≫ U.obj.toBase))).obj F)) :
-    let P := pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)
+    let P := Limits.pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)
     let m := refinementPullbackMap f φ
     let V' := m ⁻¹ᵁ V
     AlgebraicGeometry.IsFlatOver
@@ -488,8 +489,8 @@ private theorem flatOnRefinementPreimage {X S : Scheme.{u}} (f : X ⟶ S)
           (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase))).obj F) := by
   let qU := U.obj.scheme.fromSpecStalk U.obj.point ≫ U.obj.toBase
   let qW := W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase
-  let P_U := pullback f qU
-  let P_W := pullback f qW
+  let P_U := Limits.pullback f qU
+  let P_W := Limits.pullback f qW
   let m := refinementPullbackMap f φ
   let V' : P_W.Opens := m ⁻¹ᵁ V
   let k : V'.toScheme ⟶ V.toScheme := m ∣_ V
@@ -531,7 +532,7 @@ theorem exists_elementaryEtaleNeighborhood_open_flat_along_fibre
     (hF : ∀ x : X, f x = s → AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (_ : U.IsElementary),
       let g := U.scheme.fromSpecStalk U.point ≫ U.toBase
-      let P : Scheme.{u} := pullback f g
+      let P : Scheme.{u} := Limits.pullback f g
       ∃ (V : P.Opens),
         (∀ z : P, pullback.snd f g z = IsLocalRing.closedPoint _ → z ∈ V) ∧
           AlgebraicGeometry.IsFlatOver
@@ -543,17 +544,17 @@ theorem exists_elementaryEtaleNeighborhood_open_flat_along_fibre
     let T : Scheme := f.fiber s
     have hdata : ∀ y : T,
         ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s) (hU : U.IsElementary)
-          (z : ↥(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)))
+          (z : ↥(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)))
           (_ : pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) z = f.fiberι s y)
-          (_ : ∀ z' : ↥(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
+          (_ : ∀ z' : ↥(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
             pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) z' = f.fiberι s y → z' = z)
-          (V : (pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens),
+          (V : (Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens),
           z ∈ V ∧
             AlgebraicGeometry.IsFlatOver
-              (((V.ι : V.toScheme ⟶ pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) ≫
+              (((V.ι : V.toScheme ⟶ Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) ≫
                 pullback.snd f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).toLRSHom.toShHom)
               ((Scheme.Modules.pullback
-                ((V.ι : V.toScheme ⟶ pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) ≫
+                ((V.ι : V.toScheme ⟶ Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)) ≫
                   pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase))).obj F) ∧
             fiberToLocalPullback f s U hU y ∈ V := by
       intro y
@@ -584,9 +585,9 @@ theorem exists_elementaryEtaleNeighborhood_open_flat_along_fibre
     let φ : ∀ i : {y : T // y ∈ I}, W ⟶ E i.val := fun i =>
       Classical.choice (hW' i.val i.property)
     let Vref : ∀ i : {y : T // y ∈ I},
-        (pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)).Opens :=
+        (Limits.pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)).Opens :=
       fun i => (refinementPullbackMap f (φ i)) ⁻¹ᵁ V i.val
-    let Vunion : (pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)).Opens :=
+    let Vunion : (Limits.pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)).Opens :=
       ⨆ i : {y : T // y ∈ I}, Vref i
     refine ⟨W.obj, W.property, ?_⟩
     dsimp only
@@ -606,7 +607,7 @@ theorem exists_elementaryEtaleNeighborhood_open_flat_along_fibre
     · intro z
       obtain ⟨i, hzi⟩ := TopologicalSpace.Opens.mem_iSup.mp z.property
       let Vi := Vref i
-      let P := pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)
+      let P := Limits.pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)
       let qW := W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase
       let j : Vunion.toScheme ⟶ P := Vunion.ι
       let ji : Vi.toScheme ⟶ P := Vi.ι
@@ -651,3 +652,4 @@ theorem exists_elementaryEtaleNeighborhood_open_flat_along_fibre
 end AlgebraicGeometry.ElementaryEtaleFlatness
 
 end
+end Stacks

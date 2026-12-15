@@ -69,7 +69,7 @@ first, because it is the one whose tensorator has a section formula.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace PresheafOfModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace PresheafOfModules
 
 open scoped TensorProduct
 

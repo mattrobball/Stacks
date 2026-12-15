@@ -58,6 +58,7 @@ classes, `I.rlp = (monomorphisms SSet).rlp`.
 * [Stacks, Tag 08NL](https://stacks.math.columbia.edu/tag/08NL)
 -/
 
+namespace Stacks
 section
 
 open CategoryTheory MorphismProperty Simplicial
@@ -65,6 +66,7 @@ open CategoryTheory MorphismProperty Simplicial
 universe u
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- **Stacks 08NL**.
 The class of *trivial Kan fibrations*: the morphisms `f : X ⟶ Y` of simplicial sets having the
@@ -75,7 +77,7 @@ is, such that `X₀ → Y₀` is surjective and, for `n ≥ 1`, every commutativ
   single right lifting property against all boundary inclusions, the case `n = 0` \
   being the surjectivity since `∂Δ[0] = ⊥`", expose]
 public def trivialKanFibrations : MorphismProperty SSet.{u} :=
-  modelCategoryQuillen.I.rlp
+  _root_.SSet.modelCategoryQuillen.I.rlp
 deriving IsMultiplicative, RespectsIso, IsStableUnderRetracts
 
 /-- **Stacks 08NN**.
@@ -88,7 +90,7 @@ public instance trivialKanFibrations_isStableUnderBaseChange :
 
 /-- The trivial Kan fibrations are the right lifting class of the boundary inclusions. -/
 public lemma trivialKanFibrations_eq_rlp_I :
-    trivialKanFibrations.{u} = modelCategoryQuillen.I.rlp :=
+    trivialKanFibrations.{u} = _root_.SSet.modelCategoryQuillen.I.rlp :=
   rfl
 
 /-- A morphism of simplicial sets is a trivial Kan fibration if and only if it has the right
@@ -96,7 +98,7 @@ lifting property with respect to every boundary inclusion `∂Δ[n].ι`, one `n`
 public lemma trivialKanFibrations_iff {X Y : SSet.{u}} (f : X ⟶ Y) :
     trivialKanFibrations f ↔ ∀ n : ℕ, HasLiftingProperty ∂Δ[n].ι f := by
   rw [trivialKanFibrations_eq_rlp_I]
-  refine ⟨fun hf n ↦ hf _ (modelCategoryQuillen.boundary_ι_mem_I n), ?_⟩
+  refine ⟨fun hf n ↦ hf _ (_root_.SSet.modelCategoryQuillen.boundary_ι_mem_I n), ?_⟩
   rintro hf _ _ _ ⟨n⟩
   exact hf n
 
@@ -105,14 +107,14 @@ public lemma trivialKanFibrations_iff {X Y : SSet.{u}} (f : X ⟶ Y) :
 is a `0`-simplex of `Y` and a filler is a `0`-simplex of `X` above it. -/
 public lemma hasLiftingProperty_boundary_zero_ι_iff {X Y : SSet.{u}} (f : X ⟶ Y) :
     HasLiftingProperty ∂Δ[0].ι f ↔ Function.Surjective (f.app (Opposite.op ⦋0⦌)) := by
-  have init : Limits.IsInitial (∂Δ[0] : SSet.{u}) := boundary_zero ▸ Subcomplex.isInitialBot
+  have init : Limits.IsInitial (∂Δ[0] : SSet.{u}) := _root_.SSet.boundary_zero ▸ _root_.SSet.Subcomplex.isInitialBot
   refine ⟨fun _ y ↦ ?_, fun hf ↦ ⟨fun {_ b} _ ↦ ?_⟩⟩
-  · have sq : CommSq (init.to X) ∂Δ[0].ι f (yonedaEquiv.symm y) := ⟨init.hom_ext _ _⟩
-    refine ⟨yonedaEquiv sq.lift, ?_⟩
-    rw [← yonedaEquiv_comp, sq.fac_right, Equiv.apply_symm_apply]
-  · obtain ⟨x, hx⟩ := hf (yonedaEquiv b)
-    refine ⟨⟨⟨yonedaEquiv.symm x, init.hom_ext _ _, yonedaEquiv.injective ?_⟩⟩⟩
-    rw [yonedaEquiv_comp, Equiv.apply_symm_apply, hx]
+  · have sq : CommSq (init.to X) ∂Δ[0].ι f (_root_.SSet.yonedaEquiv.symm y) := ⟨init.hom_ext _ _⟩
+    refine ⟨_root_.SSet.yonedaEquiv sq.lift, ?_⟩
+    rw [← _root_.SSet.yonedaEquiv_comp, sq.fac_right, Equiv.apply_symm_apply]
+  · obtain ⟨x, hx⟩ := hf (_root_.SSet.yonedaEquiv b)
+    refine ⟨⟨⟨_root_.SSet.yonedaEquiv.symm x, init.hom_ext _ _, _root_.SSet.yonedaEquiv.injective ?_⟩⟩⟩
+    rw [_root_.SSet.yonedaEquiv_comp, Equiv.apply_symm_apply, hx]
 
 /-- The two clauses of [Stacks, Tag 08NL]: a morphism of simplicial sets is a trivial Kan
 fibration if and only if `X₀ → Y₀` is surjective and, for every `n ≥ 1`, it has the right lifting
@@ -225,6 +227,7 @@ open CategoryTheory Limits MorphismProperty
 universe w w' v v' u u'
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- **A trivial Kan fibration lifts against any degreewise injective map.** For a trivial Kan
 fibration `f : X ⟶ Y` of simplicial sets, every solid commutative square
@@ -245,7 +248,7 @@ precisely the right lifting class of the monomorphisms of simplicial sets. -/
   termwise injective\" is `monomorphisms SSet`"]
 public theorem trivialKanFibrations_eq_rlp_monomorphisms :
     trivialKanFibrations.{u} = (monomorphisms SSet.{u}).rlp :=
-  rlp_monomorphisms.symm
+  _root_.SSet.rlp_monomorphisms.symm
 
 /-- **A product of trivial Kan fibrations is a trivial Kan fibration.** If `f i : X i ⟶ Y i` is
 a family of trivial Kan fibrations of simplicial sets, that is, of morphisms having the right
@@ -257,7 +260,7 @@ morphism `∏ X i ⟶ ∏ Y i` between any products of the `X i` and of the `Y i
   source says \"a set\""]
 public instance isStableUnderProductsOfShape_trivialKanFibrations (J : Type w) :
     trivialKanFibrations.{u}.IsStableUnderProductsOfShape J :=
-  modelCategoryQuillen.I.rlp_isStableUnderProductsOfShape J
+  _root_.SSet.modelCategoryQuillen.I.rlp_isStableUnderProductsOfShape J
 
 section FilteredColimits
 
@@ -472,6 +475,7 @@ public theorem CategoryTheory.MorphismProperty.rlp_limit_π_zero {C : Type u} [C
     limit.hom_ext fun ⟨t⟩ ↦ by rw [Category.assoc, hL t, (l t).property], hL 0⟩⟩⟩
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- **Stacks 08NP**.
 The composition of two trivial Kan fibrations is a trivial Kan fibration. -/
@@ -490,7 +494,7 @@ public theorem trivialKanFibrations_limit_π_zero (F : ℕᵒᵖ ⥤ SSet.{u})
     (h : ∀ t : ℕ, trivialKanFibrations (F.map (homOfLE (Nat.le_succ t)).op)) :
     trivialKanFibrations (limit.π F (Opposite.op 0)) := by
   rw [trivialKanFibrations_eq_rlp_I] at h ⊢
-  exact modelCategoryQuillen.I.rlp_limit_π_zero F h
+  exact (CategoryTheory.MorphismProperty.rlp_limit_π_zero _root_.SSet.modelCategoryQuillen.I F h)
 
 end SSet
 
@@ -533,17 +537,18 @@ section
 
 universe u
 
-open CategoryTheory Simplicial MonoidalCategory
+open _root_.CategoryTheory Simplicial MonoidalCategory
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- A morphism `k : X ⊗ Δ[1] ⟶ Y` whose restrictions to the two ends of the interval are `f` and
 `g`, as a homotopy from `f` to `g`. This is the missing constructor of `SSet.Homotopy`, which is
 `SSet.RelativeMorphism.Homotopy` for the subcomplexes `⊥`: its relativity condition is vacuous, `⊥`
 having no simplices in any degree, but the structure's default tactic does not discharge it. -/
 @[simps]
-def Homotopy.ofEnds {X Y : SSet.{u}} {f g : X ⟶ Y} (k : X ⊗ Δ[1] ⟶ Y) (hk₀ : ι₀ ≫ k = f)
-    (hk₁ : ι₁ ≫ k = g) : Homotopy f g :=
+def Homotopy.ofEnds {X Y : SSet.{u}} {f g : X ⟶ Y} (k : X ⊗ Δ[1] ⟶ Y) (hk₀ : _root_.SSet.ι₀ ≫ k = f)
+    (hk₁ : _root_.SSet.ι₁ ≫ k = g) : _root_.SSet.Homotopy f g :=
   { h := k, h₀ := hk₀, h₁ := hk₁,
     rel := by
       ext m ⟨x, a⟩
@@ -558,8 +563,8 @@ theorem exists_section_of_trivialKanFibrations {X Y : SSet.{u}} (f : X ⟶ Y)
     refine hf _ ?_
     rw [MorphismProperty.monomorphisms.iff]
     infer_instance
-  have hsq : CommSq (Subcomplex.isInitialBot.to X) (⊥ : Y.Subcomplex).ι f (𝟙 Y) :=
-    ⟨Subcomplex.isInitialBot.hom_ext _ _⟩
+  have hsq : CommSq (_root_.SSet.Subcomplex.isInitialBot.to X) (⊥ : Y.Subcomplex).ι f (𝟙 Y) :=
+    ⟨_root_.SSet.Subcomplex.isInitialBot.hom_ext _ _⟩
   exact ⟨hsq.lift, hsq.fac_right⟩
 
 /-- Let `f : X ⟶ Y` have the right lifting property against every monomorphism of simplicial
@@ -568,16 +573,16 @@ sets, and let `a b : X ⟶ X` satisfy `a ≫ f = f` and `b ≫ f = f`. Then ther
 theorem exists_cylinder_lift {X Y : SSet.{u}} (f : X ⟶ Y) (a b : X ⟶ X)
     (hf : (MorphismProperty.monomorphisms SSet).rlp f)
     (ha : a ≫ f = f) (hb : b ≫ f = f) :
-    ∃ H : X ⊗ Δ[1] ⟶ X, ι₀ ≫ H = a ∧ ι₁ ≫ H = b := by
+    ∃ H : X ⊗ Δ[1] ⟶ X, _root_.SSet.ι₀ ≫ H = a ∧ _root_.SSet.ι₁ ≫ H = b := by
   have hconst : ∀ {d : ℕ} (q : (∂Δ[1] : SSet) _⦋d⦌) (j : Fin (d + 1)),
-      (stdSimplex.objEquiv ((∂Δ[1]).ι.app _ q)).toOrderHom j =
-        (stdSimplex.objEquiv ((∂Δ[1]).ι.app _ q)).toOrderHom 0 := by
+      (_root_.SSet.stdSimplex.objEquiv ((∂Δ[1]).ι.app _ q)).toOrderHom j =
+        (_root_.SSet.stdSimplex.objEquiv ((∂Δ[1]).ι.app _ q)).toOrderHom 0 := by
     intro d q j
     have hq : (∂Δ[1]).ι.app _ q ∈ (∂Δ[1] : (Δ[1]).Subcomplex).obj _ := by
       rw [Subfunctor.ι_app, TypeCat.ofHom_apply]
       exact q.property
-    obtain ⟨c, hc⟩ := (mem_boundary_iff_notMem_range _).mp hq
-    rw [stdSimplex.objEquiv_toOrderHom_apply, stdSimplex.objEquiv_toOrderHom_apply]
+    obtain ⟨c, hc⟩ := (_root_.SSet.mem_boundary_iff_notMem_range _).mp hq
+    rw [_root_.SSet.stdSimplex.objEquiv_toOrderHom_apply, _root_.SSet.stdSimplex.objEquiv_toOrderHom_apply]
     have hj : ((∂Δ[1]).ι.app _ q j).val ≠ c.val := fun e => hc ⟨j, Fin.ext e⟩
     have h0 : ((∂Δ[1]).ι.app _ q 0).val ≠ c.val := fun e => hc ⟨0, Fin.ext e⟩
     have hj' := ((∂Δ[1]).ι.app _ q j).isLt
@@ -592,13 +597,13 @@ theorem exists_cylinder_lift {X Y : SSet.{u}} (f : X ⟶ Y) (a b : X ⟶ X)
     · rw [← cancel_mono (∂Δ[1]).ι]
       simpa using h =≫ SemiCartesianMonoidalCategory.snd _ _
   let v : ∀ k, (X ⊗ (∂Δ[1] : SSet)).obj k → Fin 2 := fun k p =>
-    (stdSimplex.objEquiv ((∂Δ[1]).ι.app k
+    (_root_.SSet.stdSimplex.objEquiv ((∂Δ[1]).ι.app k
       ((SemiCartesianMonoidalCategory.snd X (∂Δ[1] : SSet)).app k p))).toOrderHom 0
   have hv : ∀ {k k' : SimplexCategoryᵒᵖ} (g : k ⟶ k') (p : (X ⊗ (∂Δ[1] : SSet)).obj k),
       v k' ((X ⊗ (∂Δ[1] : SSet)).map g p) = v k p := by
     rintro ⟨⟨d⟩⟩ ⟨⟨d'⟩⟩ g p
     dsimp only [v]
-    rw [NatTrans.naturality_apply, NatTrans.naturality_apply, stdSimplex.map_apply,
+    rw [NatTrans.naturality_apply, NatTrans.naturality_apply, _root_.SSet.stdSimplex.map_apply,
       Equiv.apply_symm_apply, SimplexCategory.comp_toOrderHom, OrderHom.comp_coe,
       Function.comp_apply]
     exact hconst _ _
@@ -614,37 +619,37 @@ theorem exists_cylinder_lift {X Y : SSet.{u}} (f : X ⟶ Y) (a b : X ⟶ X)
         refine ConcreteCategory.hom_ext _ _ fun p => ?_
         rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply, TypeCat.ofHom_apply,
           TypeCat.ofHom_apply, hv, NatTrans.naturality_apply, NatTrans.naturality_apply] }
-  have hmem : ∀ i : Fin 2, (stdSimplex.obj₀Equiv.symm i)
+  have hmem : ∀ i : Fin 2, (_root_.SSet.stdSimplex.obj₀Equiv.symm i)
       ∈ (∂Δ[1] : (Δ[1]).Subcomplex).obj (Opposite.op ⦋0⦌) := by
-    rw [boundary_obj_eq_univ 0 1]
+    rw [_root_.SSet.boundary_obj_eq_univ 0 1]
     exact fun _ => Set.mem_univ _
   have hrange : ∀ i : Fin 2,
-      Subcomplex.range (SSet.const (X := X) (stdSimplex.obj₀Equiv.symm i)) ≤ ∂Δ[1] := by
+      _root_.SSet.Subcomplex.range (SSet.const (X := X) (_root_.SSet.stdSimplex.obj₀Equiv.symm i)) ≤ ∂Δ[1] := by
     rintro i k _ ⟨x, rfl⟩
     rw [SSet.const_app, TypeCat.ofHom_apply]
     exact (∂Δ[1] : (Δ[1]).Subcomplex).map _ (hmem i)
   let endpt : Fin 2 → (X ⟶ X ⊗ (∂Δ[1] : SSet)) := fun i =>
-    CartesianMonoidalCategory.lift (𝟙 X) (Subcomplex.lift _ (hrange i))
+    CartesianMonoidalCategory.lift (𝟙 X) (_root_.SSet.Subcomplex.lift _ (hrange i))
   have endpt_snd : ∀ i : Fin 2,
       endpt i ≫ SemiCartesianMonoidalCategory.snd X (∂Δ[1] : SSet) ≫ (∂Δ[1]).ι =
-        SSet.const (stdSimplex.obj₀Equiv.symm i) := by
+        SSet.const (_root_.SSet.stdSimplex.obj₀Equiv.symm i) := by
     intro i
     dsimp only [endpt]
-    rw [CartesianMonoidalCategory.lift_snd_assoc, Subcomplex.lift_ι]
+    rw [CartesianMonoidalCategory.lift_snd_assoc, _root_.SSet.Subcomplex.lift_ι]
   have endpt_factor : ∀ i : Fin 2, endpt i ≫ (X ◁ (∂Δ[1]).ι) =
-      CartesianMonoidalCategory.lift (𝟙 X) (SSet.const (stdSimplex.obj₀Equiv.symm i)) := by
+      CartesianMonoidalCategory.lift (𝟙 X) (SSet.const (_root_.SSet.stdSimplex.obj₀Equiv.symm i)) := by
     intro i
     dsimp only [endpt]
-    rw [CartesianMonoidalCategory.lift_whiskerLeft, Subcomplex.lift_ι]
+    rw [CartesianMonoidalCategory.lift_whiskerLeft, _root_.SSet.Subcomplex.lift_ι]
   have endpt_value : ∀ (i : Fin 2) (k : SimplexCategoryᵒᵖ) (x : X.obj k),
       v k ((endpt i).app k x) = i := by
     intro i k x
     dsimp only [v]
     rw [← NatTrans.comp_app_apply, ← NatTrans.comp_app_apply, endpt_snd,
-      SSet.const_app, TypeCat.ofHom_apply, stdSimplex.map_apply, Equiv.apply_symm_apply,
+      SSet.const_app, TypeCat.ofHom_apply, _root_.SSet.stdSimplex.map_apply, Equiv.apply_symm_apply,
       SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply,
-      Quiver.Hom.unop_op, SimplexCategory.const_apply, stdSimplex.objEquiv_toOrderHom_apply]
-    exact stdSimplex.obj₀Equiv.{0}.apply_symm_apply i
+      Quiver.Hom.unop_op, SimplexCategory.const_apply, _root_.SSet.stdSimplex.objEquiv_toOrderHom_apply]
+    exact _root_.SSet.stdSimplex.obj₀Equiv.{0}.apply_symm_apply i
   have endpt_top : ∀ i : Fin 2, endpt i ≫ topMap = sel i := by
     intro i
     ext k x
@@ -675,7 +680,7 @@ theorem exists_cylinder_lift {X Y : SSet.{u}} (f : X ⟶ Y) (a b : X ⟶ X)
 is homotopic to `𝟙 X`. -/
 theorem exists_homotopy_comp_id {X Y : SSet.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
     (hf : trivialKanFibrations f) (hg : g ≫ f = 𝟙 Y) :
-    Nonempty (Homotopy (f ≫ g) (𝟙 X)) := by
+    Nonempty (_root_.SSet.Homotopy (f ≫ g) (𝟙 X)) := by
   rw [trivialKanFibrations_eq_rlp_monomorphisms] at hf
   obtain ⟨H, h₀, h₁⟩ := exists_cylinder_lift f (f ≫ g) (𝟙 X) hf
     (by rw [Category.assoc, hg, Category.comp_id]) (Category.id_comp f)
@@ -689,15 +694,16 @@ against every boundary inclusion `∂Δ[n] ↪ Δ[n]` — is a homotopy equivale
 theorem trivialKanFibrations_isHomotopyEquiv
     {X Y : SSet.{u}} (f : X ⟶ Y) (hf : trivialKanFibrations f) :
     ∃ g : Y ⟶ X,
-      Nonempty (Homotopy (f ≫ g) (𝟙 X)) ∧
-      Nonempty (Homotopy (g ≫ f) (𝟙 Y)) := by
+      Nonempty (_root_.SSet.Homotopy (f ≫ g) (𝟙 X)) ∧
+      Nonempty (_root_.SSet.Homotopy (g ≫ f) (𝟙 Y)) := by
   obtain ⟨g, hg⟩ := exists_section_of_trivialKanFibrations f hf
   refine ⟨g, exists_homotopy_comp_id f g hf hg, ?_⟩
-  rw [hg, Homotopy]
-  exact ⟨RelativeMorphism.Homotopy.refl _⟩
+  rw [hg, _root_.SSet.Homotopy]
+  exact ⟨_root_.SSet.RelativeMorphism.Homotopy.refl _⟩
 
 end SSet
 
 end
 
 end
+end Stacks

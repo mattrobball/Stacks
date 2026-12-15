@@ -56,13 +56,15 @@ algebraic stack (Stacks 0D5A) enters.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -71,8 +73,8 @@ scheme proper over a field whose topological Krull dimension is at most one is C
 exactly when that scheme is Cohen–Macaulay. -/
 theorem isCohenMacaulayFamily_curveFamilyOfProperOverField_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     IsCohenMacaulayFamily B hZ (curveFamilyOfProperOverFieldEqSpec B hZ g k hW hproper hdim) ↔
       IsCohenMacaulay ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
@@ -97,8 +99,8 @@ algebraic spaces are all discharged, so the family of curves is
 `AlgebraicGeometry.curveFamilyOfProperOverFieldEqSpec`. -/
 theorem lifts_cohenMacaulayCurves_iff_of_properOverField
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     (∃ Y : CurvesCM B hZ, Y.obj = curveFamilyOfProperOverFieldEqSpec B hZ g k hW hproper hdim) ↔
       IsCohenMacaulay ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
@@ -115,11 +117,11 @@ Nothing is assumed beyond properness of the morphism of schemes and the dimensio
 are the source's own hypotheses. -/
 theorem lifts_cohenMacaulayCurvesInclusion_curveFamilyOfProperOverField_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     (∃ Y : (cohenMacaulayCurvesFibered B hZ).based.obj,
-        (CatFiberedInGroupoids.homFunctor (cohenMacaulayCurvesInclusion B hZ)).obj Y =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (cohenMacaulayCurvesInclusion B hZ)).obj Y =
           curveFamilyOfProperOverFieldEqSpec B hZ g k hW hproper hdim) ↔
       IsCohenMacaulay ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
   (lifts_cohenMacaulayCurvesInclusion_iff B hZ _).trans
@@ -152,13 +154,13 @@ dimension. -/
 theorem exists_cohenMacaulayCurves_openSubstack :
     ∃ U : Stack.FiberedOpenSubstack (curvesFiberedCategory B hZ),
       (∀ F : CurveFamily B hZ,
-        (∃ Y : U.toFibered.val.obj, (CatFiberedInGroupoids.homFunctor U.inclusion).obj Y = F) ↔
+        (∃ Y : U.toFibered.val.obj, (CategoryTheory.CatFiberedInGroupoids.homFunctor U.inclusion).obj Y = F) ↔
           IsCohenMacaulayFamily B hZ F) ∧
       (∀ {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-          (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-          (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+          (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+          (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
           (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1),
-        (∃ Y : U.toFibered.val.obj, (CatFiberedInGroupoids.homFunctor U.inclusion).obj Y =
+        (∃ Y : U.toFibered.val.obj, (CategoryTheory.CatFiberedInGroupoids.homFunctor U.inclusion).obj Y =
             curveFamilyOfProperOverFieldEqSpec B hZ g k hW hproper hdim) ↔
           IsCohenMacaulay ((BigFppfOver.toScheme B integerBase hZ).obj T)) := by
   let U := curvesFiberedOpenSubstackOfBaseLocus B hZ
@@ -174,3 +176,4 @@ theorem exists_cohenMacaulayCurves_openSubstack :
 end AlgebraicGeometry
 
 end
+end Stacks

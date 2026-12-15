@@ -47,9 +47,10 @@ the Zariski topology, the empty sieve covers an empty affine open.
 * [Stacks Project, Tag 0F1L](https://stacks.math.columbia.edu/tag/0F1L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -80,21 +81,22 @@ private lemma comp_map_op_comp {C : Type u} [Category.{v} C] {D : Type*} [Catego
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A family of morphisms with empty index type into an empty scheme is a Zariski covering. -/
-private lemma presieve₀_mem_zariskiPrecoverage_of_isEmpty {T : Scheme.{u}} (hT : IsEmpty T)
+private lemma presieve₀_mem_zariskiPrecoverage_of_isEmpty {T : AlgebraicGeometry.Scheme.{u}} (hT : IsEmpty T)
     {E : PreZeroHypercover.{w} T} (hE : IsEmpty E.I₀) :
-    E.presieve₀ ∈ Scheme.zariskiPrecoverage T := by
+    E.presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage T := by
   have := hT
   have := hE
   rw [show E.presieve₀ = ⊥ from Presieve.ofArrows_of_isEmpty _]
-  exact Scheme.bot_mem_precoverage _ T
+  exact AlgebraicGeometry.Scheme.bot_mem_precoverage _ T
 
 namespace SmallAffineZariski
 
 section Covering
 
-variable {B : BigZariskiSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigZariskiSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A finite family of standard opens of an affine open `U` of `S` that covers `U` generates a
 Zariski covering sieve of `U`: the family is combinatorially equivalent to a selected covering
@@ -103,7 +105,7 @@ standard while shrinking its index type into the selected one. -/
 public lemma generate_mem_topology_of_standardCover {U : SmallAffineZariski B S hS}
     (E : PreZeroHypercover.{u + 1} U)
     (hcover : (E.map (toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((toScheme B S hS).obj U))
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((toScheme B S hS).obj U))
     (hfinite : Finite E.I₀)
     (hstandard : ∀ i, ∃ f : Γ((toScheme B S hS).obj U, ⊤),
       ∃ e : (toScheme B S hS).obj (E.X i) ≅
@@ -118,7 +120,7 @@ public lemma generate_mem_topology_of_standardCover {U : SmallAffineZariski B S 
     B.covering_representative ⟨K.obj U, E.map K⟩ hz
   obtain ⟨targeteq, hcomb⟩ := hcomb
   cases targeteq
-  change (E.map K).CombinatoriallyEquivalent representative at hcomb
+  change (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (E.map K) representative) at hcomb
   obtain ⟨indices, sourceeq, arroweq⟩ := hcomb.2
   let refined : PreZeroHypercover.{u + 1} U :=
     ⟨Set.range indices, fun i => E.X i.val, fun i => E.f i.val⟩
@@ -128,14 +130,14 @@ public lemma generate_mem_topology_of_standardCover {U : SmallAffineZariski B S 
       obtain ⟨i', hi'⟩ := i.property
       change representative.presieve₀ (K.map (E.f i.val))
       rw [← hi']
-      refine representative.presieve₀_of_eq i' _ (sourceeq i').symm ?_
+      refine (CategoryTheory.PreZeroHypercover.presieve₀_of_eq representative i' _ (sourceeq i').symm) ?_
       have harrow := (eqToHom (sourceeq i').symm ≫= arroweq i').symm
       rwa [eqToHom_trans_assoc, eqToHom_refl, Category.id_comp] at harrow
     · rintro T a ⟨i⟩
-      exact (refined.map K).presieve₀_of_eq ⟨indices i, ⟨i, rfl⟩⟩ _
-        (sourceeq i) (arroweq i)
+      exact (CategoryTheory.PreZeroHypercover.presieve₀_of_eq (refined.map K) ⟨indices i, ⟨i, rfl⟩⟩ _
+        (sourceeq i) (arroweq i))
   have hrefinedZariski :
-      ((refined.map K).map B.inclusion).presieve₀ ∈ Scheme.zariskiPretopology _ := by
+      ((refined.map K).map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPretopology _ := by
     rw [PreZeroHypercover.presieve₀_map, hmap, ← PreZeroHypercover.presieve₀_map]
     exact hbounded.1
   have hrefined : IsCovering B S hS ⟨U, refined⟩ :=
@@ -152,7 +154,7 @@ end Covering
 
 section Squares
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A square of affine opens of `S` is a standard open cover square when it is cartesian and its
 two maps to the bottom right corner `U` are isomorphic to the inclusions of two standard opens
@@ -175,13 +177,13 @@ end Squares
 
 namespace IsStandardOpenCoverSquare
 
-variable {B : BigZariskiSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigZariskiSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {sq : Square (SmallAffineZariski B S hS)}
 
 /-- The first of the two maps of a standard open cover square to its bottom right corner is an
 open immersion. -/
 public lemma isOpenImmersion_map_f₂₄ (hsq : IsStandardOpenCoverSquare B S hS sq) :
-    IsOpenImmersion ((toScheme B S hS).map sq.f₂₄) := by
+    AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map sq.f₂₄) := by
   obtain ⟨f, g, eV, eW, hV, hW, hcov, hpull⟩ := hsq
   rw [hV]
   infer_instance
@@ -189,7 +191,7 @@ public lemma isOpenImmersion_map_f₂₄ (hsq : IsStandardOpenCoverSquare B S hS
 /-- The second of the two maps of a standard open cover square to its bottom right corner is an
 open immersion. -/
 public lemma isOpenImmersion_map_f₃₄ (hsq : IsStandardOpenCoverSquare B S hS sq) :
-    IsOpenImmersion ((toScheme B S hS).map sq.f₃₄) := by
+    AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map sq.f₃₄) := by
   obtain ⟨f, g, eV, eW, hV, hW, hcov, hpull⟩ := hsq
   rw [hW]
   infer_instance
@@ -199,7 +201,7 @@ open immersion. -/
 public lemma mono_f₁₂ (hsq : IsStandardOpenCoverSquare B S hS sq) : Mono sq.f₁₂ := by
   have himm := hsq.isOpenImmersion_map_f₃₄
   obtain ⟨f, g, eV, eW, hV, hW, hcov, hpull⟩ := hsq
-  have : IsOpenImmersion ((toScheme B S hS).map sq.f₁₂) :=
+  have : AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map sq.f₁₂) :=
     MorphismProperty.of_isPullback hpull.flip himm
   exact (toScheme B S hS).mono_of_mono_map inferInstance
 
@@ -231,8 +233,8 @@ public lemma ofTwoArrows_mem_topology (hsq : IsStandardOpenCoverSquare B S hS sq
   let family : PreZeroHypercover.{u + 1} sq.X₄ :=
     ⟨ULift WalkingPair, fun i => WalkingPair.casesOn i.down sq.X₂ sq.X₃,
       fun i => WalkingPair.casesOn i.down sq.f₂₄ sq.f₃₄⟩
-  have hrange : ∀ {X : Scheme.{u}} {V : ((toScheme B S hS).obj sq.X₄).Opens}
-      (φ : X ⟶ (toScheme B S hS).obj sq.X₄) [IsOpenImmersion φ] (e : X ≅ V.toScheme),
+  have hrange : ∀ {X : AlgebraicGeometry.Scheme.{u}} {V : ((toScheme B S hS).obj sq.X₄).Opens}
+      (φ : X ⟶ (toScheme B S hS).obj sq.X₄) [AlgebraicGeometry.IsOpenImmersion φ] (e : X ≅ V.toScheme),
       φ = e.hom ≫ V.ι → φ.opensRange = V := by
     intro X V φ _ e h
     subst h
@@ -240,10 +242,10 @@ public lemma ofTwoArrows_mem_topology (hsq : IsStandardOpenCoverSquare B S hS sq
     change Set.range (V.ι ∘ e.hom) = _
     rw [Set.range_comp, Set.range_eq_univ.mpr e.hom.surjective, Set.image_univ]
     exact congrArg (fun W : ((toScheme B S hS).obj sq.X₄).Opens => W.carrier)
-      (Scheme.Opens.opensRange_ι V)
+      (AlgebraicGeometry.Scheme.Opens.opensRange_ι V)
   have hcoverFamily : (family.map (toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage _ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.zariskiPrecoverage _ := by
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x => ?_, ?_⟩
     · have hx : x ∈ ((toScheme B S hS).map sq.f₂₄).opensRange ⊔
           ((toScheme B S hS).map sq.f₃₄).opensRange := by
@@ -282,10 +284,10 @@ public lemma op_map_isPullback (hsq : IsStandardOpenCoverSquare B S hS sq)
       rfl
     · obtain ⟨c', rfl, rfl⟩ := PullbackCone.IsLimit.lift' hpullback.isLimit _ _ hab
       have hc : c.fst ≫ F.obj.map sq.f₁₂.op = c.snd ≫ F.obj.map sq.f₁₃.op := c.condition
-      exact comp_map_op_comp F.obj sq.f₁₂ sq.f₁₃ hc c'
+      exact CategoryTheory.comp_map_op_comp F.obj sq.f₁₂ sq.f₁₃ hc c'
     · obtain ⟨c', rfl, rfl⟩ := PullbackCone.IsLimit.lift' hpullback.isLimit _ _ hab.symm
       have hc : c.snd ≫ F.obj.map sq.f₁₃.op = c.fst ≫ F.obj.map sq.f₁₂.op := c.condition.symm
-      exact comp_map_op_comp F.obj sq.f₁₃ sq.f₁₂ hc c'
+      exact CategoryTheory.comp_map_op_comp F.obj sq.f₁₃ sq.f₁₂ hc c'
     · obtain rfl : a = b := (cancel_mono sq.f₃₄).mp hab
       rfl
   · intro c
@@ -302,26 +304,26 @@ public lemma op_map_isPullback (hsq : IsStandardOpenCoverSquare B S hS sq)
 Yoneda's lemma for sheaves this is the statement that every sheaf of sets takes the square to a
 cartesian square of sections. -/
 public lemma isPushout_sheafifiedYoneda (hsq : IsStandardOpenCoverSquare B S hS sq) :
-    (sq.map (Sheaf.sheafifiedYoneda (topology B S hS))).IsPushout := by
+    (sq.map (CategoryTheory.Sheaf.sheafifiedYoneda (topology B S hS))).IsPushout := by
   rw [Square.isPushout_iff_op_map_yoneda_isPullback]
   intro F
   refine (Square.IsPullback.iff_of_equiv _ (sq.op.map F.obj)
-    (Sheaf.sectionEquiv (topology B S hS)) (Sheaf.sectionEquiv (topology B S hS))
-    (Sheaf.sectionEquiv (topology B S hS)) (Sheaf.sectionEquiv (topology B S hS))
+    (CategoryTheory.Sheaf.sectionEquiv (topology B S hS)) (CategoryTheory.Sheaf.sectionEquiv (topology B S hS))
+    (CategoryTheory.Sheaf.sectionEquiv (topology B S hS)) (CategoryTheory.Sheaf.sectionEquiv (topology B S hS))
     ?_ ?_ ?_ ?_).mpr (hsq.op_map_isPullback F)
-  all_goals ext a; exact Sheaf.sectionEquiv_map_comp (topology B S hS) _ a
+  all_goals ext a; exact CategoryTheory.Sheaf.sectionEquiv_map_comp (topology B S hS) _ a
 
 /-- The top map of a standard open cover square stays a monomorphism after sheafified Yoneda. -/
 public lemma mono_sheafifiedYoneda_map_f₁₂ (hsq : IsStandardOpenCoverSquare B S hS sq) :
-    Mono ((Sheaf.sheafifiedYoneda (topology B S hS)).map sq.f₁₂) := by
+    Mono ((CategoryTheory.Sheaf.sheafifiedYoneda (topology B S hS)).map sq.f₁₂) := by
   have := hsq.mono_f₁₂
-  exact Sheaf.mono_sheafifiedYoneda_map _
+  exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map _
 
 end IsStandardOpenCoverSquare
 
 section AlmostChaotic
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The almost chaotic topology on the affine opens of `S`: an empty affine open is covered by
 every sieve, in particular by the empty one, and every other affine open only by the maximal
@@ -386,3 +388,4 @@ end SmallAffineZariski
 end AlgebraicGeometry
 
 end
+end Stacks

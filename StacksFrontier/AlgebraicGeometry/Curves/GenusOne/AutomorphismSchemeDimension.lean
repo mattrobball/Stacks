@@ -61,7 +61,8 @@ algebraically closed field. A rational point exists because `k` is algebraically
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
@@ -79,10 +80,11 @@ theorem WeierstrassCurve.exists_variableChange_of_j_eq_of_ringEquiv {F K : Type*
   simpa [RingEquiv.symm_comp] using this
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 open ModuliEllipticCurves
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Weierstrass presentations at rational points -/
 
@@ -90,24 +92,24 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 For a rational point `q`, there is a triple comparing the Weierstrass family with the diagonal
 family over `Spec k`, whose morphism to `X` is `q`. -/
 theorem exists_weierstrassComparison (hE : (diagonalFamily f).IsElliptic)
-    (q : Spec (.of k) ⟶ X) :
-    ∃ y : Comparison Weierstrass.family.{u} (diagonalFamily f) (Spec (.of k)), y.snd = q := by
+    (q : AlgebraicGeometry.Spec (.of k) ⟶ X) :
+    ∃ y : Comparison Weierstrass.family.{u} (diagonalFamily f) (AlgebraicGeometry.Spec (.of k)), y.snd = q := by
   obtain ⟨U, hU, x, hx⟩ := Weierstrass.localWeierstrassAt_of_noetherian
     Weierstrass.localWeierstrassNoetherian _ hE (q (IsLocalRing.closedPoint k))
   have hrange : Set.range q ⊆ Set.range U.ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨t, rfl⟩
     rw [Subsingleton.elim t (IsLocalRing.closedPoint k)]
     exact hU
-  refine ⟨x.baseChange (IsOpenImmersion.lift U.ι q hrange), ?_⟩
-  change IsOpenImmersion.lift U.ι q hrange ≫ x.snd = q
-  rw [hx, IsOpenImmersion.lift_fac]
+  refine ⟨x.baseChange (AlgebraicGeometry.IsOpenImmersion.lift U.ι q hrange), ?_⟩
+  change AlgebraicGeometry.IsOpenImmersion.lift U.ι q hrange ≫ x.snd = q
+  rw [hx, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 variable {f} in
 /-- The isomorphism of pointed families over `Spec k` from the restriction of the Weierstrass
 family along the first morphism of a triple `y` with `y.snd = q` to `(X, q)`. -/
-def weierstrassFamilyIso {q : Spec (.of k) ⟶ X} (hq : q ≫ f = 𝟙 _)
-    (y : Comparison Weierstrass.family.{u} (diagonalFamily f) (Spec (.of k))) (hy : y.snd = q) :
+def weierstrassFamilyIso {q : AlgebraicGeometry.Spec (.of k) ⟶ X} (hq : q ≫ f = 𝟙 _)
+    (y : Comparison Weierstrass.family.{u} (diagonalFamily f) (AlgebraicGeometry.Spec (.of k))) (hy : y.snd = q) :
     FamilyIso (Weierstrass.family.pullback y.fst) (pointedFamily f q hq) :=
   (y.familyIsoOfSnd hy).trans (diagonalFamilyPointIso f q hq)
 
@@ -115,14 +117,14 @@ def weierstrassFamilyIso {q : Spec (.of k) ⟶ X} (hq : q ≫ f = 𝟙 _)
 
 section Finite
 
-variable [IsProper f] [SmoothOfRelativeDimension 1 f]
+variable [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
   (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (hg : genus f = 1)
-  (p : Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _)
-  {P : Scheme.{u}} (r : RepresentsComparisons (pointedFamily f p hp) (diagonalFamily f) P)
+  (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _)
+  {P : AlgebraicGeometry.Scheme.{u}} (r : RepresentsComparisons (pointedFamily f p hp) (diagonalFamily f) P)
 include h0 hg
 
 /-- The projection `Spec k ×_{𝓜₁,₁} X ⟶ Spec k × X` is finite. -/
-theorem isFinite_comparisonProjection : IsFinite (comparisonProjection f p hp r) := by
+theorem isFinite_comparisonProjection : AlgebraicGeometry.IsFinite (comparisonProjection f p hp r) := by
   have hE := isElliptic_diagonalFamily f h0 hg p hp
   obtain ⟨y, hy⟩ := exists_weierstrassComparison f hE p
   exact r.isFinite_prodLift (Comparison.ofFamilyIso y.fst (𝟙 _)
@@ -130,7 +132,7 @@ theorem isFinite_comparisonProjection : IsFinite (comparisonProjection f p hp r)
 
 /-- **The morphism `G ⟶ X, ψ ↦ ψ(p)` from the automorphism scheme is finite.** -/
 theorem isFinite_autScheme_toCurve :
-    IsFinite (pullback.snd (comparisonProjection f p hp r) (graphOf f)) := by
+    AlgebraicGeometry.IsFinite (pullback.snd (comparisonProjection f p hp r) (graphOf f)) := by
   have := isFinite_comparisonProjection f h0 hg p hp r
   infer_instance
 
@@ -140,30 +142,30 @@ end Finite
 
 section Transitive
 
-variable [IsProper f] [SmoothOfRelativeDimension 1 f]
+variable [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
   (h0 : Module.finrank k (structureSheafCohomology f 0) = 1) (hg : genus f = 1)
-  [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsAlgClosed k]
+  [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsAlgClosed k]
 include h0 hg
 
 /-- **Any two pointed curves `(X, p)` and `(X, q)` are isomorphic** over an algebraically closed
 field: there is a triple comparing `(X, p)` over `Spec k` with the diagonal family whose
 morphism to `X` is `q`. -/
-theorem exists_comparison_of_isAlgClosed (p q : Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _)
+theorem exists_comparison_of_isAlgClosed (p q : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _)
     (hq : q ≫ f = 𝟙 _) :
-    ∃ w : Comparison (pointedFamily f p hp) (diagonalFamily f) (Spec (.of k)),
+    ∃ w : Comparison (pointedFamily f p hp) (diagonalFamily f) (AlgebraicGeometry.Spec (.of k)),
       w.fst = 𝟙 _ ∧ w.snd = q := by
   have hE := isElliptic_diagonalFamily f h0 hg p hp
   obtain ⟨J, hJ⟩ := (diagonalFamily f).exists_jInvariant hE
   obtain ⟨yp, hyp⟩ := exists_weierstrassComparison f hE p
   obtain ⟨yq, hyq⟩ := exists_weierstrassComparison f hE q
   -- the `j`-invariant of the diagonal family is a constant
-  have : IsIso f.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv f.appTop
+  have : IsIso f.appTop := IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv f.appTop
   obtain ⟨c, hc⟩ : ∃ c, f.appTop c = J :=
     ⟨inv f.appTop J, by
       rw [← ConcreteCategory.comp_apply, IsIso.inv_hom_id]
       rfl⟩
-  have hj : ∀ (s : Spec (.of k) ⟶ X), s ≫ f = 𝟙 _ →
-      ∀ y : Comparison Weierstrass.family.{u} (diagonalFamily f) (Spec (.of k)), y.snd = s →
+  have hj : ∀ (s : AlgebraicGeometry.Spec (.of k) ⟶ X), s ≫ f = 𝟙 _ →
+      ∀ y : Comparison Weierstrass.family.{u} (diagonalFamily f) (AlgebraicGeometry.Spec (.of k)), y.snd = s →
         (Weierstrass.curveAt y.fst).j = c := by
     intro s hs y hy
     rw [hJ, hy, ← hc]
@@ -172,7 +174,7 @@ theorem exists_comparison_of_isAlgClosed (p q : Spec (.of k) ⟶ X) (hp : p ≫ 
     rfl
   -- so the two Weierstrass equations differ by a coordinate change
   obtain ⟨γ, hγ⟩ := WeierstrassCurve.exists_variableChange_of_j_eq_of_ringEquiv
-    (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv _ _
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv _ _
     ((hj p hp yp hyp).trans (hj q hq yq hyq).symm)
   let g := Weierstrass.productLift (Weierstrass.toGroup γ) yq.fst
   have hg₁ : g ≫ Weierstrass.actionMap.{u} = yp.fst := by
@@ -192,19 +194,19 @@ theorem exists_comparison_of_isAlgClosed (p q : Spec (.of k) ⟶ X) (hp : p ≫ 
     (Weierstrass.family.pullbackFamilyIsoOfEq hz₁.symm)).trans z.familyIso).trans
     (Weierstrass.family.pullbackFamilyIsoOfEq hz₂)).trans (yq.familyIsoOfSnd hyq)), rfl, rfl⟩
 
-variable (p : Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _)
-  {P : Scheme.{u}} (r : RepresentsComparisons (pointedFamily f p hp) (diagonalFamily f) P)
+variable (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ f = 𝟙 _)
+  {P : AlgebraicGeometry.Scheme.{u}} (r : RepresentsComparisons (pointedFamily f p hp) (diagonalFamily f) P)
 
 /-- **The morphism `G ⟶ X, ψ ↦ ψ(p)` from the automorphism scheme is surjective** over an
 algebraically closed field. -/
 theorem surjective_autScheme_toCurve :
-    Surjective (pullback.snd (comparisonProjection f p hp r) (graphOf f)) := by
+    AlgebraicGeometry.Surjective (pullback.snd (comparisonProjection f p hp r) (graphOf f)) := by
   have := isFinite_autScheme_toCurve f h0 hg p hp r
   set π := pullback.snd (comparisonProjection f p hp r) (graphOf f)
   have hpts : closedPoints X ⊆ Set.range π := by
     intro x hx
-    let q := pointOfClosedPoint f x hx
-    have hq : q ≫ f = 𝟙 _ := pointOfClosedPoint_comp f x hx
+    let q := AlgebraicGeometry.pointOfClosedPoint f x hx
+    have hq : q ≫ f = 𝟙 _ := AlgebraicGeometry.pointOfClosedPoint_comp f x hx
     obtain ⟨w, hw₁, hw₂⟩ := exists_comparison_of_isAlgClosed f h0 hg p q hp hq
     let u := (r.homEquiv _).symm w
     have hu : u ≫ comparisonProjection f p hp r = q ≫ graphOf f := by
@@ -213,12 +215,12 @@ theorem surjective_autScheme_toCurve :
           Category.assoc, prod.lift_fst, hq]
       · rw [Category.assoc, prod.lift_snd, ← r.snd_homEquiv, Equiv.apply_symm_apply, hw₂,
           Category.assoc, prod.lift_snd, Category.comp_id]
-    let t : Spec (.of k) := IsLocalRing.closedPoint k
+    let t : AlgebraicGeometry.Spec (.of k) := IsLocalRing.closedPoint k
     refine ⟨pullback.lift u q hu t, ?_⟩
-    rw [← pointOfClosedPoint_apply f x hx t]
+    rw [← AlgebraicGeometry.pointOfClosedPoint_apply f x hx t]
     change (pullback.lift u q hu ≫ pullback.snd _ _) t = q t
     rw [pullback.lift_snd]
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
   have h := π.isClosedMap.isClosed_range.closure_subset_iff.2 hpts
   rw [closure_closedPoints] at h
   exact ⟨fun x ↦ h (Set.mem_univ x)⟩
@@ -238,15 +240,15 @@ end Transitive
 section Curve
 
 /-- On a proper curve over an algebraically closed field the global functions are the constants. -/
-theorem isIso_globalSections_of_isAlgClosed [IsAlgClosed k] [IsProper f] [IsCurve k f] :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+theorem isIso_globalSections_of_isAlgClosed [IsAlgClosed k] [AlgebraicGeometry.IsProper f] [IsCurve k f] :
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   have : IsProperVariety k f := (isProperVariety_iff k f).2 ⟨inferInstance, inferInstance⟩
   rw [ConcreteCategory.isIso_iff_bijective]
   exact Stacks.AlgebraicGeometry.UnitsNormalProper.bijective_structMap k f
 
-variable [IsAlgClosed k] [IsProper f] [Smooth f] [IsCurve k f]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [IsCurve k f]
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- On a proper curve over an algebraically closed field `dim_k H⁰(X, 𝒪_X) = 1`. -/
 theorem finrank_structureSheafCohomology_zero_of_isAlgClosed :
     Module.finrank k (structureSheafCohomology f 0) = 1 := by
@@ -254,13 +256,13 @@ theorem finrank_structureSheafCohomology_zero_of_isAlgClosed :
   rw [(structureSheafCohomologyIsoCohomologyOverField k f 0).toLinearEquiv.finrank_eq]
   exact finrank_cohomologyOverField_unit_zero_eq_one f
 
-omit [IsProper f] in
+omit [AlgebraicGeometry.IsProper f] in
 /-- A curve over an algebraically closed field has a rational point. -/
-theorem exists_section_of_isAlgClosed : ∃ p : Spec (.of k) ⟶ X, p ≫ f = 𝟙 _ := by
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+theorem exists_section_of_isAlgClosed : ∃ p : AlgebraicGeometry.Spec (.of k) ⟶ X, p ≫ f = 𝟙 _ := by
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
   obtain ⟨y, hy⟩ : (closedPoints X).Nonempty := Set.ne_empty_iff_nonempty.1 fun h ↦
     Set.empty_ne_univ (by rw [← closure_empty (X := X), ← h, closure_closedPoints])
-  exact ⟨pointOfClosedPoint f y hy, pointOfClosedPoint_comp f y hy⟩
+  exact ⟨AlgebraicGeometry.pointOfClosedPoint f y hy, AlgebraicGeometry.pointOfClosedPoint_comp f y hy⟩
 
 /-- **Stacks Project, Tag 0DSV**, genus one. **The automorphism group scheme of a smooth proper
 curve of genus one over an algebraically closed field has dimension one.** The automorphism
@@ -270,8 +272,8 @@ scheme representing it has dimension one. -/
 an algebraically closed field exists and has dimension one"]
 theorem autScheme_topologicalKrullDim_eq_one_of_genus_eq_one
     (hg : genus f = 1) :
-    (∃ G : Over (Spec (.of k)), Nonempty ((Scheme.autFunctor (Over.mk f)).RepresentableBy G)) ∧
-      ∀ (G : Over (Spec (.of k))), (Scheme.autFunctor (Over.mk f)).RepresentableBy G →
+    (∃ G : Over (AlgebraicGeometry.Spec (.of k)), Nonempty ((Scheme.autFunctor (Over.mk f)).RepresentableBy G)) ∧
+      ∀ (G : Over (AlgebraicGeometry.Spec (.of k))), (Scheme.autFunctor (Over.mk f)).RepresentableBy G →
         topologicalKrullDim G.left = 1 := by
   have := smoothOfRelativeDimension_one_of_isCurve k f
   have := isIso_globalSections_of_isAlgClosed f
@@ -287,3 +289,4 @@ theorem autScheme_topologicalKrullDim_eq_one_of_genus_eq_one
 end Curve
 
 end AlgebraicGeometry.GenusOne
+end Stacks

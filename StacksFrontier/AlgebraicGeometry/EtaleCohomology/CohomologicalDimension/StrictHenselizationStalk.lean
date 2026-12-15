@@ -32,15 +32,17 @@ with `R^q f_* 𝓕` by `Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIso
 categories through which it passes are the standard models, the model it is stated with.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Stacks.EtaleCohomology AlgebraicGeometry.Scheme
+open Stacks.EtaleCohomology _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
@@ -52,7 +54,7 @@ attribute [local instance high]
 `s` of `S` and an abelian sheaf `𝓕` on `X_étale`, the stalk at `s` of `R^q f_* 𝓕` vanishes exactly
 when `H^q(X ×_S Spec(𝒪^{sh}_{S,s}), p⁻¹𝓕)` does. -/
 theorem isZero_stalk_rightDerived_iff_subsingleton_sheafH (B : BigEtaleSite.{u})
-    {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (s : GeometricPoint S) (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (q : ℕ) :
     IsZero ((smallEtaleStalkAb s.hom).obj (((smallEtalePushforwardAb f).rightDerived q).obj F)) ↔
       Subsingleton (Sheaf.H.{u + 1, u + 1}
@@ -70,3 +72,4 @@ theorem isZero_stalk_rightDerived_iff_subsingleton_sheafH (B : BigEtaleSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -120,13 +120,15 @@ as a cofiltered limit.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Filtered colimits of commutative rings -/
 
@@ -170,13 +172,13 @@ lemma exists_eq_ι_app_of_isColimit' {J : Type v} [Category.{u} J] [IsFiltered J
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Scheme-theoretic images of morphisms of the site -/
 
 /-- A morphism of the site whose underlying morphism of schemes has a base-change stable
 property has that property relatively, as a morphism of representable presheaves. -/
-theorem presheaf_yoneda_map_of_property' (P : MorphismProperty Scheme.{u})
+theorem presheaf_yoneda_map_of_property' (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] {R V : BigFppfOver B S hS} (j : R ⟶ V)
     (hj : P ((BigFppfOver.toScheme B S hS).map j)) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
@@ -220,7 +222,7 @@ theorem exists_schemeImage_site' {A V : BigFppfOver B S hS} (f : A ⟶ V) :
         ((BigFppfOver.toScheme B S hS).map f).imageι]
     change ((BigFppfOver.toScheme B S hS).map f).toImage ≫
       ((BigFppfOver.toScheme B S hS).map f).imageι = (BigFppfOver.toScheme B S hS).map f
-    rw [Scheme.Hom.toImage_imageι]
+    rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι]
   refine ⟨Over.mk (qI ≫ V.hom), Over.homMk qI, Over.homMk lI (by
     change lI ≫ (qI ≫ V.hom) = A.hom
     rw [← Category.assoc, hlI, f.w]), eqToIso (by rfl), ?_, ?_⟩
@@ -276,11 +278,11 @@ theorem ker_le_of_mem_schemeTheoreticImageSubfunctor {A V T : BigFppfOver B S hS
     rw [Category.assoc, ← hq, ← Functor.map_comp, hr]
   calc ((BigFppfOver.toScheme B S hS).map g).ker
       = ((BigFppfOver.toScheme B S hS).map g).imageι.ker :=
-        (Scheme.IdealSheafData.ker_subschemeι _).symm
+        (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι _).symm
     _ ≤ (((BigFppfOver.toScheme B S hS).map r ≫ e.hom) ≫
           ((BigFppfOver.toScheme B S hS).map g).imageι).ker :=
-        Scheme.Hom.le_ker_comp _ _
-    _ = ((BigFppfOver.toScheme B S hS).map t).ker := congrArg Scheme.Hom.ker hfac
+        AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+    _ = ((BigFppfOver.toScheme B S hS).map t).ker := congrArg AlgebraicGeometry.Scheme.Hom.ker hfac
 
 /-! ### Closed subspaces from closed immersions -/
 
@@ -299,7 +301,7 @@ theorem isClosedSubspace_range_of_isClosedImmersion
       _ = (Subfunctor.range p).ι := by simp
   exact heq ▸ MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
     (asIso (Subfunctor.toRange p)).inv p hp
 
@@ -335,14 +337,14 @@ theorem isAffineHom_of_isPullback' {F F' G G' : (BigFppfOver B S hS)ᵒᵖ ⥤ T
 of algebraic spaces in the sense of Stacks 03FR. -/
 theorem isEtale_of_presheaf_etale' {V : BigFppfOver B S hS}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : yoneda.obj V ⟶ F)
-    (hp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p) :
     IsEtale B S hS p := by
   have := etale_isStableUnderComposition.{u}
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage (BigFppfOver.toScheme B S hS)
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   intro T ψ hψ
@@ -356,45 +358,45 @@ end Space
 morphisms to affine schemes whose functions generate.** If every regular function on `Y` is
 pulled back from one of the `Z i`, and the kernel of `a` dies on `t` after composing with
 each `p i`, then the kernel of `a` dies on `t`. -/
-theorem ker_le_of_stagewise_ker_le' {J : Type v} {Y A T : Scheme.{u}} [IsAffine Y]
-    (Z : J → Scheme.{u}) (hZ : ∀ i, IsAffine (Z i)) (p : ∀ i, Y ⟶ Z i) (a : A ⟶ Y) (t : T ⟶ Y)
+theorem ker_le_of_stagewise_ker_le' {J : Type v} {Y A T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
+    (Z : J → AlgebraicGeometry.Scheme.{u}) (hZ : ∀ i, AlgebraicGeometry.IsAffine (Z i)) (p : ∀ i, Y ⟶ Z i) (a : A ⟶ Y) (t : T ⟶ Y)
     (hgen : ∀ x : Γ(Y, ⊤), ∃ i y, (p i).appTop y = x)
     (hker : ∀ i, (a ≫ p i).ker ≤ (t ≫ p i).ker) : a.ker ≤ t.ker := by
-  refine Scheme.IdealSheafData.le_of_isAffine ?_
-  simp only [Scheme.ker_of_isAffine, Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl, op_id]
+  refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_isAffine ?_
+  simp only [AlgebraicGeometry.Scheme.ker_of_isAffine, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl, op_id]
   rw [Y.presheaf.map_id]
   simp only [CommRingCat.hom_id, Ideal.map_id]
   intro x hx
   obtain ⟨i, y, rfl⟩ := hgen x
-  have hYi : IsAffine (Z i) := hZ i
-  have hi := hker i ⟨⊤, isAffineOpen_top (Z i)⟩
-  simp only [Scheme.ker_of_isAffine, Scheme.IdealSheafData.ofIdealTop_ideal,
+  have hYi : AlgebraicGeometry.IsAffine (Z i) := hZ i
+  have hi := hker i ⟨⊤, AlgebraicGeometry.isAffineOpen_top (Z i)⟩
+  simp only [AlgebraicGeometry.Scheme.ker_of_isAffine, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal,
     homOfLE_refl, op_id] at hi
   rw [(Z i).presheaf.map_id] at hi
   simp only [CommRingCat.hom_id, Ideal.map_id] at hi
-  simpa only [RingHom.mem_ker, Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using
-    hi (by simpa only [RingHom.mem_ker, Scheme.Hom.comp_appTop,
+  simpa only [RingHom.mem_ker, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using
+    hi (by simpa only [RingHom.mem_ker, AlgebraicGeometry.Scheme.Hom.comp_appTop,
       CommRingCat.comp_apply] using hx)
 
 namespace Space
 
 section Helpers
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism from a representable presheaf which is étale in the sense of Stacks 03FR is
 relatively étale: test the definition against the identity of the source. -/
 theorem etale_presheaf_of_isEtale' {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ F) (hp : IsEtale B S hS p) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p := by
   simpa using hp U (𝟙 (yoneda.obj U)) (presheaf_etale_id B S hS U)
 
 /-- The projections of the chosen limiting cone of a Noetherian limit system are affine
 morphisms: they are, up to the comparison isomorphism with the chosen limit of the diagram,
 the projections of that limit, and those are affine by Stacks 07SF, part (1). -/
-lemma isAffineHom_limitCone_π {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+lemma isAffineHom_limitCone_π {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
     [Nonempty I] [IsDirectedOrder I] (D : NoetherianLimitSystem B S hS hZ I)
     (hSize : Cardinal.mk I < B.cutoff.ord.cof) (k : Iᵒᵖ) :
     IsAffineHom B S hS (D.limitCone.π.app k) := by
@@ -413,8 +415,8 @@ end Helpers
 
 namespace GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ D.limitCone.pt}
     (G : GoodDiagram B S hS hZ D f) {U₀ : BigAffineFppf B S hS}
@@ -514,7 +516,7 @@ lemma isPullback_limitChart_stage
 
 /-- A property of presheaf morphisms induced by a property of schemes passes to the base change
 of a morphism having it. -/
-private lemma presheaf_of_isPullback {P : MorphismProperty Scheme.{u}}
+private lemma presheaf_of_isPullback {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {F F' G G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F' ⟶ F} {q : F' ⟶ G'} {f : F ⟶ G}
     {g : G' ⟶ G} (h : IsPullback p q f g)
     (hq : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f) :
@@ -526,7 +528,7 @@ private lemma presheaf_of_isPullback {P : MorphismProperty Scheme.{u}}
 
 /-- A base-change stable property of the chosen chart of the model passes to the chart of the
 base change of the model to the limit space. -/
-lemma presheaf_limitChart {P : MorphismProperty Scheme.{u}}
+lemma presheaf_limitChart {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (L : AffineChartSystem.LimitBridge (modelChartSystem G a))
     (ha : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf a) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
@@ -535,7 +537,7 @@ lemma presheaf_limitChart {P : MorphismProperty Scheme.{u}}
 
 /-- A base-change stable property of the chosen chart of the model passes to the chart of the
 base change of the model to a later stage. -/
-lemma presheaf_stageChart {P : MorphismProperty Scheme.{u}} (j : Over (op G.index))
+lemma presheaf_stageChart {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (j : Over (op G.index))
     (ha : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf a) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
       (stageChart G a j) :=
@@ -559,10 +561,10 @@ theorem exists_appTop_eq_of_limitChart
     ∃ (j : Over (op G.index)) (y : Γ((modelChartSystem G a).schemeDiagram.obj j, ⊤)),
       ((BigFppfOver.toScheme B S hS).map (L.cone.π.app j)).appTop y = s := by
   have haff : ∀ b : (Over (op G.index))ᵒᵖ,
-      IsAffine ((((modelChartSystem G a).siteDiagram ⋙
+      AlgebraicGeometry.IsAffine ((((modelChartSystem G a).siteDiagram ⋙
         BigFppfOver.toScheme B S hS).op.obj b).unop) :=
     fun b => (modelChartSystem G a).isAffine_obj b.unop
-  have hcolim := isColimitOfPreserves Scheme.Γ L.schemeIsLimit.op
+  have hcolim := isColimitOfPreserves AlgebraicGeometry.Scheme.Γ L.schemeIsLimit.op
   obtain ⟨j, y, hy⟩ := exists_eq_ι_app_of_isColimit' hcolim s
   exact ⟨j.unop, y, hy⟩
 
@@ -574,7 +576,7 @@ scheme-theoretic image of the chart `X ×_{B ×_{B_i} W} (B ×_{B_i} U₀)` of `
 object of the site because `X ⟶ B ×_{B_i} W` is a closed immersion. -/
 lemma schemeTheoreticImage_chart_eq_preimage_stageImage
     (hX : IsAlgebraicSpace B S hS X)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hqc : ∀ j : Over (op G.index), IsQuasiCompact B S hS (stageMap G j))
     (L : AffineChartSystem.LimitBridge (modelChartSystem G a)) (j : Over (op G.index)) :
@@ -615,9 +617,9 @@ regular function on it is pulled back from one of those; there the ideal of `X` 
 lies in `X_{i'}`. -/
 theorem imageInter_le_range_induced_of_chart
     (hX : IsAlgebraicSpace B S hS X)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hqc : ∀ j : Over (op G.index), IsQuasiCompact B S hS (stageMap G j))
     (L : AffineChartSystem.LimitBridge (modelChartSystem G a)) :
@@ -627,13 +629,13 @@ theorem imageInter_le_range_induced_of_chart
   have hmono : Mono G.induced := mono_of_isClosedImmersion B S hS _ G.isClosedImmersion
   have hRalg : IsAlgebraicSpace B S hS (Subfunctor.range G.induced).toFunctor :=
     isAlgebraicSpace_of_iso B S hS (asIso (Subfunctor.toRange G.induced)) hX
-  have hclE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hclE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (limitChart G a L) :=
     presheaf_limitChart G a L hetale
-  have hclS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hclS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (limitChart G a L) :=
     presheaf_limitChart G a L hsurj
-  have hCLaff : IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) := L.isAffine_pt
+  have hCLaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) := L.isAffine_pt
   have hciA : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       (G.isClosedImmersion.rep.snd (limitChart G a L))) :=
     G.isClosedImmersion.property (limitChart G a L) _ _
@@ -773,3 +775,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

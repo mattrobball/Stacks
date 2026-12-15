@@ -131,15 +131,15 @@ no global equations are assumed: the read-off is unconditional at Tag 0G86's own
 `relativeDifferentialFormsAlgebra π` in degrees `p` and `c`, which is unconditional too. -/
 def gysinWedgeTopDegreeMap (p : ℤ) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).obj
-          (relativeDifferentialForms π p)).obj
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p)).obj
         (Stacks.Perfect.SupportedFraction.supportCohomologySheaf hT
-          (relativeDifferentialForms π (c : ℤ)) (c : ℤ)) ⟶
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) (c : ℤ)) ⟶
       Stacks.Perfect.SupportedFraction.supportCohomologySheaf hT
-        (relativeDifferentialForms π (p + (c : ℤ))) (c : ℤ) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + (c : ℤ))) (c : ℤ) :=
   haveI := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms π c
-  supportedTopDegreeMulMap T hT c hcut (relativeDifferentialForms π (c : ℤ))
-    (relativeDifferentialForms π p) (relativeDifferentialForms π (p + (c : ℤ)))
-    (SheafOfModules.GradedAlgebra.mulSheaf (relativeDifferentialFormsAlgebra π) p (c : ℤ))
+  supportedTopDegreeMulMap T hT c hcut (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + (c : ℤ)))
+    (SheafOfModules.GradedAlgebra.mulSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) p (c : ℤ))
 
 include hcut in
 /-- The map of [Stacks, Tag 0G88] is the degree-`c` read-off of the multiplication of
@@ -148,9 +148,9 @@ those two. -/
 theorem gysinWedgeTopDegreeMap_eq (p : ℤ) :
     gysinWedgeTopDegreeMap π T hT c hcut p =
       haveI := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms π c
-      supportedTopDegreeMulMap T hT c hcut (relativeDifferentialForms π (c : ℤ))
-        (relativeDifferentialForms π p) (relativeDifferentialForms π (p + (c : ℤ)))
-        (SheafOfModules.GradedAlgebra.mulSheaf (relativeDifferentialFormsAlgebra π) p (c : ℤ)) :=
+      supportedTopDegreeMulMap T hT c hcut (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + (c : ℤ)))
+        (SheafOfModules.GradedAlgebra.mulSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) p (c : ℤ)) :=
   rfl
 
 end Stacks.Gysin

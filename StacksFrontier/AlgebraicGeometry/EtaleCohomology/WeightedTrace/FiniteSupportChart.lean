@@ -53,20 +53,22 @@ alone:
 * [Stacks Project, Tag 0F6M](https://stacks.math.columbia.edu/tag/0F6M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Target
 
 variable (B : BigEtaleSite.{u}) {Y : B.Scheme} (V : SmallEtale B Y.obj Y.property)
 
 /-- The structure morphism of an object of the small étale site of `Y` is étale. -/
-public theorem etale_finiteSupportChartTarget : Etale (B.inclusion.map V.obj.hom) :=
+public theorem etale_finiteSupportChartTarget : AlgebraicGeometry.Etale (B.inclusion.map V.obj.hom) :=
   V.property
 
 end Target
@@ -100,14 +102,14 @@ public theorem isPullback_baseChangeChartProj :
 
 /-- The projection `X_V ⟶ V` is locally of finite type, being a base change of `f`. -/
 public instance locallyOfFiniteType_baseChangeChartProj
-    [LocallyOfFiniteType (B.inclusion.map f)] :
-    LocallyOfFiniteType (baseChangeChartProj B f V) :=
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
+    AlgebraicGeometry.LocallyOfFiniteType (baseChangeChartProj B f V) :=
   MorphismProperty.of_isPullback (isPullback_baseChangeChartProj B f V) inferInstance
 
 /-- The projection `X_V ⟶ V` is locally quasi-finite, being a base change of `f`. -/
 public instance locallyQuasiFinite_baseChangeChartProj
-    [LocallyQuasiFinite (B.inclusion.map f)] :
-    LocallyQuasiFinite (baseChangeChartProj B f V) :=
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] :
+    AlgebraicGeometry.LocallyQuasiFinite (baseChangeChartProj B f V) :=
   MorphismProperty.of_isPullback (isPullback_baseChangeChartProj B f V) inferInstance
 
 end BaseChangeChart
@@ -141,7 +143,7 @@ public theorem finiteSupportChart_comm :
 open subscheme of `V ×_Y X`, and the two fibre products of the same cospan are canonically
 isomorphic. -/
 public theorem isOpenImmersion_finiteSupportChartLift :
-    IsOpenImmersion (pullback.lift (finiteSupportChartToSource B f V E)
+    AlgebraicGeometry.IsOpenImmersion (pullback.lift (finiteSupportChartToSource B f V E)
       (finiteSupportChartProj B f V E) (finiteSupportChart_comm B f V E)) := by
   have heq : pullback.lift (finiteSupportChartToSource B f V E)
       (finiteSupportChartProj B f V E) (finiteSupportChart_comm B f V E) =
@@ -159,18 +161,18 @@ public theorem isOpenImmersion_finiteSupportChartLift :
 finite over `V` factors through the canonical open of `E`, as a closed immersion which is still
 finite over `V` and whose image is the part of `E` lying in that open. -/
 public theorem exists_isClosedImmersion_isFinite_range_finiteSupportChart :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ (finiteSupportOpen B f V E).toScheme), IsClosedImmersion i ∧
-      IsFinite (i ≫ finiteSupportChartProj B f V E) ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ (finiteSupportOpen B f V E).toScheme), AlgebraicGeometry.IsClosedImmersion i ∧
+      AlgebraicGeometry.IsFinite (i ≫ finiteSupportChartProj B f V E) ∧
       Set.range i.base = (finiteSupportOpen B f V E).ι.base ⁻¹' E.val := by
   obtain ⟨Z, i₀, hi₀, hfin, hrange⟩ := E.property
   have hsub : Set.range i₀.base ⊆ Set.range (finiteSupportOpen B f V E).ι.base := by
-    rw [hrange, Scheme.Opens.range_ι]
+    rw [hrange, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact subset_supportOpen B X.obj X.property (baseChange B f V) E.val
       (finiteSupport_isLocallyClosed B f V E)
   obtain ⟨i, hfac⟩ : ∃ i : Z ⟶ (finiteSupportOpen B f V E).toScheme,
       i ≫ (finiteSupportOpen B f V E).ι = i₀ :=
-    ⟨IsOpenImmersion.lift (finiteSupportOpen B f V E).ι i₀ hsub,
-      IsOpenImmersion.lift_fac _ _ hsub⟩
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift (finiteSupportOpen B f V E).ι i₀ hsub,
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hsub⟩
   have happ (z : Z) : (finiteSupportOpen B f V E).ι.base (i.base z) = i₀.base z := by
     rw [← hfac]
     rfl
@@ -183,36 +185,36 @@ public theorem exists_isClosedImmersion_isFinite_range_finiteSupportChart :
       obtain ⟨z, hz⟩ : (finiteSupportOpen B f V E).ι.base x ∈ Set.range i₀.base := by
         rwa [hrange]
       exact ⟨z, (finiteSupportOpen B f V E).ι.isOpenEmbedding.injective ((happ z).trans hz)⟩
-  have hcompimm : IsImmersion (i ≫ (finiteSupportOpen B f V E).ι) := by rwa [hfac]
-  have himm : IsImmersion i := IsImmersion.of_comp i (finiteSupportOpen B f V E).ι
+  have hcompimm : AlgebraicGeometry.IsImmersion (i ≫ (finiteSupportOpen B f V E).ι) := by rwa [hfac]
+  have himm : AlgebraicGeometry.IsImmersion i := AlgebraicGeometry.IsImmersion.of_comp i (finiteSupportOpen B f V E).ι
   have hclosed : IsClosed (Set.range i.base) := by
     rw [hrange']
     exact isClosed_supportOpen_preimage B X.obj X.property (baseChange B f V) E.val
       (finiteSupport_isLocallyClosed B f V E)
-  refine ⟨Z, i, IsClosedImmersion.of_isPreimmersion i hclosed, ?_, hrange'⟩
+  refine ⟨Z, i, AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion i hclosed, ?_, hrange'⟩
   rwa [finiteSupportChartProj, ← Category.assoc, hfac]
 
 /-- The projection of the chart of a finite support is locally of finite type, being an open
 immersion followed by a base change of `f`. -/
 public instance locallyOfFiniteType_finiteSupportChartProj
-    [LocallyOfFiniteType (B.inclusion.map f)] :
-    LocallyOfFiniteType (finiteSupportChartProj B f V E) :=
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
+    AlgebraicGeometry.LocallyOfFiniteType (finiteSupportChartProj B f V E) :=
   inferInstanceAs
-    (LocallyOfFiniteType ((finiteSupportOpen B f V E).ι ≫ baseChangeChartProj B f V))
+    (AlgebraicGeometry.LocallyOfFiniteType ((finiteSupportOpen B f V E).ι ≫ baseChangeChartProj B f V))
 
 /-- The projection of the chart of a finite support is locally quasi-finite, being an open
 immersion followed by a base change of `f`. -/
 public instance locallyQuasiFinite_finiteSupportChartProj
-    [LocallyQuasiFinite (B.inclusion.map f)] :
-    LocallyQuasiFinite (finiteSupportChartProj B f V E) :=
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] :
+    AlgebraicGeometry.LocallyQuasiFinite (finiteSupportChartProj B f V E) :=
   inferInstanceAs
-    (LocallyQuasiFinite ((finiteSupportOpen B f V E).ι ≫ baseChangeChartProj B f V))
+    (AlgebraicGeometry.LocallyQuasiFinite ((finiteSupportOpen B f V E).ι ≫ baseChangeChartProj B f V))
 
 /-- **The fibre integral over the chart of a finite support is locally constant.** For a
 locally constant `s` on the canonical open of `E` supported in `E`, the fibre integral of `s`
 against a weighting `w` of `f` is locally constant on `V`. -/
 public theorem isLocallyConstant_fibreIntegral_finiteSupportChart
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     {w : X.obj → ℤ} (hw : IsWeighting (B.inclusion.map f) w)
     {s : (finiteSupportOpen B f V E).toScheme → ℤ} (hs : IsLocallyConstant s)
     (hsupp : ∀ x, s x ≠ 0 → x ∈ (finiteSupportOpen B f V E).ι.base ⁻¹' E.val) :
@@ -226,7 +228,7 @@ public theorem isLocallyConstant_fibreIntegral_finiteSupportChart
 
 /-- **The fibre integral over the chart of a finite support is additive in the section.** -/
 public theorem fibreIntegral_add_finiteSupportChart
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (w : X.obj → ℤ) {s₁ s₂ : (finiteSupportOpen B f V E).toScheme → ℤ}
     (hs₁ : IsLocallyConstant s₁) (hs₂ : IsLocallyConstant s₂)
     (hs : IsLocallyConstant fun x => s₁ x + s₂ x)
@@ -247,7 +249,7 @@ public theorem fibreIntegral_add_finiteSupportChart
 `s · w`.** In particular it does not depend on the subscheme structure chosen to witness that
 `E` is finite over `V`. -/
 public theorem fibreIntegral_eq_separableDegreeWeightedFiberSum_finiteSupportChart
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (w : X.obj → ℤ) {s : (finiteSupportOpen B f V E).toScheme → ℤ}
     (hs : IsLocallyConstant s)
     (hsupp : ∀ x, s x ≠ 0 → x ∈ (finiteSupportOpen B f V E).ι.base ⁻¹' E.val) :
@@ -265,3 +267,4 @@ end Chart
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

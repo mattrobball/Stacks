@@ -67,10 +67,11 @@ other development; the two Picard carriers are not bridged.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPowerSuccIso tensorPowerReindex
   tensorProductLeftUnitor)
 open Stacks.SheafOfModules.Picard (PicardGroup classOf classOf_eq_classOf_iff classOf_tensor
@@ -207,3 +208,4 @@ public theorem exists_trivializedPower_classOf_iff (S : Scheme.{u}) (n : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

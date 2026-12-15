@@ -29,18 +29,20 @@ for a simpler reason: sections over `V` of `ε^*T` are flat base change, an exac
   quasi-isomorphism of complexes of `A`-modules.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsT_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.HypercohomologyEdge Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
 
 universe u
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (Spec A))
+variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec A))
 
 /-- Sections over `V`, as abelian groups. -/
 abbrev secAb (V : Site A B hX) : Mod A B hX ⥤ AddCommGrpCat.{u} :=
@@ -54,7 +56,7 @@ lemma secAb_eq (V : Site A B hX) :
 /-- **Sections over an affine étale object turn a K-injective resolution of `ε^* Ĩ` into a
 quasi-isomorphism.** -/
 theorem quasiIso_secA_map (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V))
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (J : CochainComplex (Mod A B hX) ℤ)
     [J.IsKInjective] (ι : ((epsT A B hX).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶ J)
     [QuasiIso ι] :
@@ -72,15 +74,15 @@ theorem quasiIso_secA_map (V : Site A B hX)
         isIso_homologyComparison_of_exact _ _ q
       have : IsIso ((homologyComparison (underlyingPresheaf (O A B hX)) J q).app (op V)) := by
         refine isIso_homologyComparison_app_of_acyclic_cover (O A B hX) J inferInstance
-          (fun W => AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj W))
-          (SmallEtale.hasEnoughObjects_isAffine B (Spec A) hX) ?_ hV q
+          (fun W => AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj W))
+          (SmallEtale.hasEnoughObjects_isAffine B (AlgebraicGeometry.Spec A) hX) ?_ hV q
         intro W hW p hp m
         have e : J.homology m ≅ (epsT A B hX).obj (I.homology m) := by
           exact (asIso (HomologicalComplex.homologyMap ι m)).symm ≪≫
             asIso (homologyComparison (epsT A B hX) I m)
-        exact (SmallEtale.isZero_rightDerived_evaluation_of_isAffine B (Spec A) hX _
+        exact (SmallEtale.isZero_rightDerived_evaluation_of_isAffine B (AlgebraicGeometry.Spec A) hX _
           (isQuasicoherentOnSite_epsT A B hX _) W hW p hp).of_iso
-          (((SheafOfModules.evaluation (O A B hX) (op W)).rightDerived p).mapIso e)
+          (((_root_.SheafOfModules.evaluation (O A B hX) (op W)).rightDerived p).mapIso e)
       exact IsIso.comp_isIso' inferInstance this
     have hG : IsIso (homologyComparison F
         (((epsT A B hX).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) q) := by
@@ -109,3 +111,4 @@ theorem quasiIso_secA_map (V : Site A B hX)
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

@@ -34,9 +34,11 @@ together with injectivity, exactness, and surjectivity.
 
 @[expose] public section
 
-open Filter IsLocalRing Polynomial
+namespace Stacks
+open Filter _root_.IsLocalRing _root_.Polynomial
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- The degree of a polynomial computing the Hilbert–Samuel function of `N`, read in `ℕ∞`, is
 the dimension of the support of `N`: the degree does not depend on the ideal of definition,
@@ -161,8 +163,8 @@ theorem hilbertSamuelMultiplicity_additive_of_exact
     {f : M' →ₗ[R] M} {g : M →ₗ[R] M''}
     (hf : Function.Injective f) (hfg : Function.Exact f g) (hg : Function.Surjective g)
     (hd : Module.supportDim R M ≤ (d : WithBot ℕ∞)) :
-    I.hilbertSamuelMultiplicity M d =
-      I.hilbertSamuelMultiplicity M' d + I.hilbertSamuelMultiplicity M'' d := by
+    (hilbertSamuelMultiplicity I M d) =
+      (hilbertSamuelMultiplicity I M' d) + (hilbertSamuelMultiplicity I M'' d) := by
   obtain ⟨P', hP'⟩ := exists_computesHilbertSamuelPoly I hI M'
   obtain ⟨P, hP⟩ := exists_computesHilbertSamuelPoly I hI M
   obtain ⟨P'', hP''⟩ := exists_computesHilbertSamuelPoly I hI M''
@@ -187,3 +189,4 @@ theorem hilbertSamuelMultiplicity_additive_of_exact
   ring
 
 end Ideal
+end Stacks

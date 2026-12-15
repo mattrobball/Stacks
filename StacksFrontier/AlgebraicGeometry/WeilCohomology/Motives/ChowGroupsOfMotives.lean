@@ -118,12 +118,12 @@ variable (X : (SmoothProjectiveScheme k).FullSubcategory)
 def dimensionLocus (d : ℕ) : ((toScheme k).obj X).Opens where
   carrier := {x | topologicalKrullDimAt (X.obj.hom.fiber (X.obj.hom x)) (X.obj.hom.asFiber x) =
     (d : WithBot ℕ∞)}
-  is_open' := (isLocallyConstant_fiberDimensionAt_of_smooth X.obj.hom).isOpen_fiber _
+  is_open' := (AlgebraicGeometry.isLocallyConstant_fiberDimensionAt_of_smooth X.obj.hom).isOpen_fiber _
 
 /-- The locus of `X` where `X` has dimension `d` is open and closed. -/
 theorem isClopen_dimensionLocus (d : ℕ) :
     IsClopen (dimensionLocus X d : Set ((toScheme k).obj X)) :=
-  ⟨(isLocallyConstant_fiberDimensionAt_of_smooth X.obj.hom).isClosed_fiber _,
+  ⟨(AlgebraicGeometry.isLocallyConstant_fiberDimensionAt_of_smooth X.obj.hom).isClosed_fiber _,
     (dimensionLocus X d).is_open'⟩
 
 /-- **The piece `X_d`**: the open and closed subscheme of `X` where `X` has dimension `d`, as a
@@ -135,7 +135,7 @@ def dimensionPiece (d : ℕ) : (SmoothProjectiveScheme k).FullSubcategory :=
 instance smoothOfRelativeDimension_dimensionPiece (d : ℕ) :
     SmoothOfRelativeDimension d (dimensionPiece X d).obj.hom :=
   Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq _ d fun x => by
-    refine (fiberDimensionAt_eq_of_open_square (dimensionLocus X d).ι X.obj.hom
+    refine (AlgebraicGeometry.fiberDimensionAt_eq_of_open_square (dimensionLocus X d).ι X.obj.hom
       (dimensionPiece X d).obj.hom (𝟙 _)
       (Category.comp_id ((dimensionLocus X d).ι ≫ X.obj.hom)).symm
       x).trans ?_

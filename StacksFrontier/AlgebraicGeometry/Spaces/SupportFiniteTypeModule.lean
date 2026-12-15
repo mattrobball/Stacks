@@ -60,17 +60,19 @@ affine étale chart.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 07TZ.** Let `X` be an algebraic space over a scheme `S` and let `F` be a
 quasi-coherent `𝒪_X`-module of finite type.  Then
@@ -91,7 +93,7 @@ two conclusions of clause (3) are
 @[stacks 07TZ]
 theorem supportOfSheaf_of_isQuasicoherentOnSite_isFiniteTypeOnSite
     (X : AlgebraicSpaces B S hS) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hft : SheafOfModules.IsFiniteTypeOnSite F) :
     IsClosed (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)) ∧
       (∀ (x : GeometricPoint B S hS X.obj) (pt : points B S hS X.obj), x.LiesOver pt →
         (pt ∈ supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) ↔
@@ -117,3 +119,4 @@ theorem supportOfSheaf_of_isQuasicoherentOnSite_isFiniteTypeOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,7 +56,7 @@ pin the spelling, and nothing transports along an equality of sheaves of rings.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -65,7 +65,7 @@ namespace Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.Sites Stacks.SheafOfModules
 open Stacks.AlgebraicGeometry.QuasiRegular
 open Stacks.RingedSpace
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
   (J : (structureSheafModule X).Submodule)

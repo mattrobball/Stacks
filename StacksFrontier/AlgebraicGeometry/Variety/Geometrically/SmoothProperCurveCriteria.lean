@@ -53,23 +53,25 @@ connected when `X_{k̄}` is.
 * [Stacks Project, Tag 0387](https://stacks.math.columbia.edu/tag/0387)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Connectedness of the base change of a scheme over `k` along `Spec K → Spec k` descends to the
 base change along `Spec k' → Spec k` for an intermediate field `k ⊂ k' ⊂ K`: the projection
 `X_K → X_{k'}` is surjective. -/
 theorem connectedSpace_pullback_of_connectedSpace_pullback_comp (k' K : Type u) [Field k']
-    [Field K] (g : Spec (.of k') ⟶ Spec (.of k)) (y : Spec (.of K) ⟶ Spec (.of k'))
-    (h : ConnectedSpace ↥(pullback f (y ≫ g))) : ConnectedSpace ↥(pullback f g) := by
-  have : ConnectedSpace ↥(pullback y (pullback.fst g f)) :=
+    [Field K] (g : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k)) (y : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k'))
+    (h : ConnectedSpace ↥(Limits.pullback f (y ≫ g))) : ConnectedSpace ↥(Limits.pullback f g) := by
+  have : ConnectedSpace ↥(Limits.pullback y (pullback.fst g f)) :=
     (pullbackRightPullbackFstIso g f y).schemeIsoToHomeo.connectedSpace_iff.mpr
       ((pullbackSymmetry f (y ≫ g)).schemeIsoToHomeo.connectedSpace_iff.mp h)
   exact (pullbackSymmetry g f).schemeIsoToHomeo.connectedSpace_iff.mp
@@ -80,20 +82,20 @@ theorem connectedSpace_pullback_of_connectedSpace_pullback_comp (k' K : Type u) 
 closure of `k` is connected (Stacks 0387, through the separable closure inside the algebraic
 closure). -/
 theorem geometricallyConnected_of_connectedSpace_pullback_algebraicClosure
-    (h : ConnectedSpace ↥(pullback f
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) :
-    GeometricallyConnected f := by
+    (h : ConnectedSpace ↥(Limits.pullback f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) :
+    AlgebraicGeometry.GeometricallyConnected f := by
   rw [geometricallyConnected_iff_connectedSpace_baseChange k (SeparableClosure k) f]
   refine connectedSpace_pullback_of_connectedSpace_pullback_comp k f (SeparableClosure k)
     (AlgebraicClosure k) _
-    (Spec.map (CommRingCat.ofHom (algebraMap (SeparableClosure k) (AlgebraicClosure k)))) ?_
-  have hcomp : Spec.map (CommRingCat.ofHom (algebraMap (SeparableClosure k) (AlgebraicClosure k)))
-      ≫ Spec.map (CommRingCat.ofHom (algebraMap k (SeparableClosure k))) =
-      Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (SeparableClosure k) (AlgebraicClosure k)))) ?_
+  have hcomp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (SeparableClosure k) (AlgebraicClosure k)))
+      ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (SeparableClosure k))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
   rwa [hcomp]
 
-variable [IsProper f]
+variable [AlgebraicGeometry.IsProper f]
 
 /-- **Stacks 0E81, the equivalence of conditions (2)(b)–(2)(e).** For a proper scheme `X` over a
 field `k` the following are equivalent:
@@ -104,23 +106,23 @@ field `k` the following are equivalent:
 4. `X_{k̄}` is a smooth curve over the algebraic closure `k̄` of `k`. -/
 theorem smooth_dimOne_tfae_geometricallyConnected_isCurve_algebraicClosure :
     List.TFAE [
-      Smooth f ∧ topologicalKrullDim X = 1 ∧ IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop),
-      Smooth f ∧ topologicalKrullDim X = 1 ∧ GeometricallyConnected f,
-      Smooth f ∧ topologicalKrullDim X = 1 ∧ GeometricallyIntegral f,
+      AlgebraicGeometry.Smooth f ∧ topologicalKrullDim X = 1 ∧ IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop),
+      AlgebraicGeometry.Smooth f ∧ topologicalKrullDim X = 1 ∧ AlgebraicGeometry.GeometricallyConnected f,
+      AlgebraicGeometry.Smooth f ∧ topologicalKrullDim X = 1 ∧ AlgebraicGeometry.GeometricallyIntegral f,
       IsCurve (AlgebraicClosure k) (pullback.snd f
-          (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) ∧
-        Smooth (pullback.snd f
-          (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))] := by
-  let g : Spec (.of (AlgebraicClosure k)) ⟶ Spec (.of k) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
-  have hdim : topologicalKrullDim ↥(pullback f g) = topologicalKrullDim X :=
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) ∧
+        AlgebraicGeometry.Smooth (pullback.snd f
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))] := by
+  let g : AlgebraicGeometry.Spec (.of (AlgebraicClosure k)) ⟶ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
+  have hdim : topologicalKrullDim ↥(Limits.pullback f g) = topologicalKrullDim X :=
     topologicalKrullDim_baseChange k (AlgebraicClosure k) (pullback.fst f g) (pullback.snd f g) f
       (IsPullback.of_hasPullback f g)
-  have h03 (hsm : Smooth f) : List.TFAE [
-      IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop),
-      GeometricallyConnected f,
-      GeometricallyIrreducible f,
-      GeometricallyIntegral f] := by
+  have h03 (hsm : AlgebraicGeometry.Smooth f) : List.TFAE [
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop),
+      AlgebraicGeometry.GeometricallyConnected f,
+      AlgebraicGeometry.GeometricallyIrreducible f,
+      AlgebraicGeometry.GeometricallyIntegral f] := by
     have := hsm
     exact isIso_globalSections_tfae_geometricallyConnected_irreducible_integral k f
       (isGeometricallyNormal_of_smooth f)
@@ -130,21 +132,22 @@ theorem smooth_dimOne_tfae_geometricallyConnected_isCurve_algebraicClosure :
     rintro ⟨hs, hd, hi⟩
     have := hs
     have := hi
-    have : IsIntegral (pullback f g) :=
-      GeometricallyIntegral.isIntegral_of_subsingleton (pullback.snd f g)
+    have : AlgebraicGeometry.IsIntegral (Limits.pullback f g) :=
+      AlgebraicGeometry.GeometricallyIntegral.isIntegral_of_subsingleton (pullback.snd f g)
     have : IsVariety (AlgebraicClosure k) (pullback.snd f g) := IsVariety.mk
     exact ⟨(isCurve_iff _ _).mpr ⟨inferInstance, hdim.trans hd⟩, inferInstance⟩
   tfae_have 4 → 2 := by
     rintro ⟨hc, hs⟩
     refine ⟨?_, hdim.symm.trans hc.topologicalKrullDim_eq_one, ?_⟩
-    · refine (MorphismProperty.IsLocalAtTarget.iff_of_forall_pullbackSnd (P := @Smooth)
-        (K := Scheme.fpqcPrecoverage) (Scheme.Hom.singleton_mem_fpqcPrecoverage g)).mpr ?_
+    · refine (MorphismProperty.IsLocalAtTarget.iff_of_forall_pullbackSnd (P := @AlgebraicGeometry.Smooth)
+        (K := AlgebraicGeometry.Scheme.fpqcPrecoverage) (AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage g)).mpr ?_
       rintro _ _ _ ⟨⟩
       exact hs
-    · have : IsIntegral (pullback f g) := hc.toIsIntegral
+    · have : AlgebraicGeometry.IsIntegral (Limits.pullback f g) := hc.toIsIntegral
       exact geometricallyConnected_of_connectedSpace_pullback_algebraicClosure k f inferInstance
   tfae_finish
 
 end AlgebraicGeometry
 
 end
+end Stacks

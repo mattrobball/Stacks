@@ -113,7 +113,7 @@ theorem isRationallyEquivalentToZeroWithin_gysinRuleInter_cycle_sub_restricted
       (((integralComponentAt x).support : Set X) ∩
         (((Stacks.Divisors.zeroScheme X L s).support : Set X) ∩
           ((Stacks.Divisors.zeroScheme X L' s').support : Set X))) := by
-  have : IsIntegral (integralComponentAt ξ).subscheme := isIntegral_integralComponentAt ξ
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt ξ).subscheme := isIntegral_integralComponentAt ξ
   have : IsLocallyNoetherian (integralComponentAt ξ).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian ((integralComponentAt ξ).subschemeι ≫ p)
   have hiff : zeroSchemeInter L L' s s' ≤ integralComponentAt zD ↔
@@ -358,7 +358,7 @@ end Situation
 
 section Swap
 
-variable {Y : Scheme.{u}} [IsIntegral Y] [IsLocallyNoetherian Y] {M M' : Y.Modules}
+variable {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] {M M' : Y.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]
   [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M']
 
@@ -973,7 +973,7 @@ theorem isRationallyEquivalentToZeroWithin_properPushforward_gysinGysinComponent
 
 /-- The left hand side of the key formula of a datum, as a `k`-cycle on an integral scheme of
 delta-dimension `k + 2`. -/
-def leftCycleGroup {Y : Scheme.{u}} [IsIntegral Y] (D : KeyFormulaData Y) (q : Y ⟶ C.S)
+def leftCycleGroup {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (D : KeyFormulaData Y) (q : Y ⟶ C.S)
     [LocallyOfFiniteType q] (hn : schemeDeltaDimension C q = ((k + 2 : ℤ) : EInt)) :
     CycleGroup C q k :=
   ⟨D.leftCycle C q, by
@@ -982,7 +982,7 @@ def leftCycleGroup {Y : Scheme.{u}} [IsIntegral Y] (D : KeyFormulaData Y) (q : Y
 
 /-- The coefficients of `leftCycleGroup` are those of the left hand side of the key formula. -/
 @[simp]
-theorem leftCycleGroup_apply {Y : Scheme.{u}} [IsIntegral Y] (D : KeyFormulaData Y) (q : Y ⟶ C.S)
+theorem leftCycleGroup_apply {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (D : KeyFormulaData Y) (q : Y ⟶ C.S)
     [LocallyOfFiniteType q] (hn : schemeDeltaDimension C q = ((k + 2 : ℤ) : EInt)) (w : Y) :
     (leftCycleGroup C k D q hn).val w = D.leftCoeff C q w := rfl
 
@@ -1306,7 +1306,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
 cycles of `W`, pushed forward to `X`, differ by a cycle rationally equivalent to zero with
 witnesses inside `W ∩ D ∩ D'`. -/
 theorem isRationallyEquivalentToZeroWithin_gysinGysinComponentCycle_sub_component (ξ : X)
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme) (hWξ : integralComponentAt ξ = W)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme) (hWξ : integralComponentAt ξ = W)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)) :
     IsRationallyEquivalentToZeroWithin C p k
       (properPushforward C ((zeroSchemeInter L L' s s').subschemeι ≫

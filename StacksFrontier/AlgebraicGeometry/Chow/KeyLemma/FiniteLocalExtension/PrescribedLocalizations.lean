@@ -11,6 +11,7 @@ Transport of the glued subalgebra along an algebra isomorphism, and the main the
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 universe u v w
@@ -149,3 +150,4 @@ public theorem exists_finite_local_extension_with_prescribed_localizations
     isLocalHom_of_comp (algebraMap A B) e.toRingHom
   exact ⟨B, inferInstance, inferInstance, inferInstance, inferInstance,
     prescribed_localizations_of_algEquiv q hq Bᵢ e hTinj hTresidue hTtorsion ℓ hloc⟩
+end Stacks

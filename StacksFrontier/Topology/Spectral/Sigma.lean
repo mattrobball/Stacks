@@ -15,6 +15,7 @@ basis of quasi-compact opens is quasi-separated.
   quasi-separated.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Set TopologicalSpace
@@ -43,3 +44,4 @@ theorem quasiSeparatedSpace_sigma {ι : Type*} (X : ι → Type*) [∀ i, Topolo
       exact hij (congrArg Sigma.fst hv).symm
 
 end
+end Stacks

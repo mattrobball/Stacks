@@ -74,10 +74,11 @@ root class of [Stacks, Tag 01BW] rather than to the distinct `Stacks.SheafOfModu
 * [Stacks Project, Tag 01E5](https://stacks.math.columbia.edu/tag/01E5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 open Stacks.ProjCoherentCohomologyFinite Stacks.AlgebraicGeometry.CoherentImageBaseIso
 open AlgebraicGeometry.CoherentImageLocalBase
 
@@ -115,8 +116,8 @@ comes back along the isomorphism by
 `Stacks.AlgebraicGeometry.CoherentImageBaseIso.isCoherent_rightDerived_comp_isIso_iff`. -/
 theorem isCoherent_rightDerived_of_isProjectiveMorphism_affineBase {T : Scheme.{u}} [IsAffine T]
     [IsLocallyNoetherian T] {Y : Scheme.{u}} (g : Y ⟶ T) (hg : IsProjectiveMorphism g)
-    (G : Y.Modules) (hG : G.IsCoherent) (q : ℕ) :
-    (((Scheme.Modules.pushforward g).rightDerived q).obj G).IsCoherent := by
+    (G : Y.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (q : ℕ) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived q).obj G)) := by
   have hproper : IsProper g := isProper_of_isProjectiveMorphism g hg
   have := hG
   have hGqc : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
@@ -132,9 +133,9 @@ theorem isCoherent_rightDerived_of_isProjectiveMorphism_affineBase {T : Scheme.{
 coherent.** The base is covered by affine opens, `g` restricts to an H-projective morphism over
 each of them, and coherence of a higher direct image is local on the base. -/
 theorem isCoherent_rightDerived_of_isProjectiveMorphism {Y T : Scheme.{u}} (g : Y ⟶ T)
-    [IsLocallyNoetherian T] (hg : IsProjectiveMorphism g) (G : Y.Modules) (hG : G.IsCoherent)
+    [IsLocallyNoetherian T] (hg : IsProjectiveMorphism g) (G : Y.Modules) (hG : (Root.SheafOfModules.IsCoherent G))
     (q : ℕ) :
-    (((Scheme.Modules.pushforward g).rightDerived q).obj G).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived q).obj G)) := by
   have := hG
   refine isCoherent_rightDerived_of_cover g G q
     (fun j : T.affineCover.I₀ => (T.affineCover.f j).opensRange)
@@ -154,8 +155,8 @@ definition states this for `pullback.snd f (𝒰.f i)`, which is isomorphic as a
 @[stacks 02O4]
 theorem isCoherent_rightDerived_of_isLocallyProjective {X S : Scheme.{u}} (f : X ⟶ S)
     [IsLocallyNoetherian S] (hf : IsLocallyProjectiveMorphism f) (F : X.Modules)
-    (hF : F.IsCoherent) (i : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerived i).obj F).IsCoherent := by
+    (hF : (Root.SheafOfModules.IsCoherent F)) (i : ℕ) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived i).obj F)) := by
   obtain ⟨𝒰, hproj⟩ := hf
   have := hF
   refine isCoherent_rightDerived_of_cover f F i
@@ -171,3 +172,4 @@ end LocallyProjectiveCoherentImage
 end AlgebraicGeometry
 
 end
+end Stacks

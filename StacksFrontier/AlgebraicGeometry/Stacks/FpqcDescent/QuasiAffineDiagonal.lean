@@ -41,19 +41,21 @@ uses neither.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 section FiberedInGroupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` *is
 quasi-affine* when every algebraic space representing its base change along a scheme-valued point
@@ -67,22 +69,22 @@ abbrev IsQuasiAffineHom (f : 𝒳 ⟶ 𝒴) : Prop :=
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsQuasiAffineHom B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
 
 end FiberedInGroupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The isomorphism spaces of an algebraic stack with quasi-affine diagonal are quasi-affine.**
 For objects `x`, `y` of the fibre over `U`, the structural morphism of `Isom(x, y)`, read as a
 morphism of algebraic spaces over `S`, is quasi-affine in the sense of Stacks 03WL. -/
 theorem isQuasiAffineHom_isomSpace
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (hΔ : IsQuasiAffineHom B S hS (diagonal.{u, u, u} B S hS 𝒳)) (U : BigFppfOver B S hS)
     (x y : 𝒳.val.p.Fiber U) :
@@ -92,30 +94,30 @@ theorem isQuasiAffineHom_isomSpace
           ⟨isomSpace B S hS 𝒳 U x y, isAlgebraicSpace_isomSpace B S hS 𝒳 h𝒳 U x y⟩)).hom := by
   have hp := 𝒳.isFiberedInGroupoids
   have hpf : 𝒳.val.p.IsFibered := hp.isFibered
-  have h₁ := Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p U x
-  have h₂ := Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p U y
+  have h₁ := CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p U x
+  have h₂ := CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p U y
   have hY : pairFunctor h₁ h₂ ⋙ ProdP 𝒳.val.p = Over.map U.hom := pairFunctor_comp h₁ h₂
   refine hΔ U (pairFunctor h₁ h₂) hY _ _ ?_
   exact (nonempty_equivalenceOver_fst_iff hp hY _).2
-    ⟨Functor.isoWhiskerRight (Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.p U x y hp)
+    ⟨Functor.isoWhiskerRight (CategoryTheory.Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.p U x y hp)
       uliftFunctor.{u, u}⟩
 
 /-- The underlying presheaf of `Isom(x, y)` read as an algebraic space over `S` is the presheaf
 of pairs `(φ, m)` of a morphism `φ : V ⟶ U` and an isomorphism `m : φ^* x ≅ φ^* y`. -/
 theorem isomSpace_spacesOverSmallerBase_left
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) (U : BigFppfOver B S hS)
     (x y : 𝒳.val.p.Fiber U) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
       ⟨isomSpace B S hS 𝒳 U x y, isAlgebraicSpace_isomSpace B S hS 𝒳 h𝒳 U x y⟩).obj.left =
-      OverShriek.presheaf ((Over.iteratedSliceForward (Over.mk U.hom)).op ⋙
+      CategoryTheory.OverShriek.presheaf ((Over.iteratedSliceForward (Over.mk U.hom)).op ⋙
         isomSpace B S hS 𝒳 U x y) :=
   rfl
 
 section Pairs
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (T : BigFppfOver B S hS)
   {Z₁ Z₂ : BigFppfOver B T.left.obj T.left.property ⥤ 𝒳.val.obj}
   (h₁ : Z₁ ⋙ 𝒳.val.p = Over.map T.hom) (h₂ : Z₂ ⋙ 𝒳.val.p = Over.map T.hom)
@@ -132,7 +134,7 @@ theorem isAlgebraicSpace_pairIsomPresheaf (h𝒳 : IsAlgebraicStack.{u, w} B S h
     IsAlgebraicSpace B T.left.obj T.left.property (pairIsomPresheaf B S hS 𝒳 T h₁ h₂) := by
   have hp := 𝒳.isFiberedInGroupoids
   obtain ⟨hg, -, hdiag, -⟩ := h𝒳
-  have he : CatFiberedInGroupoids.mk 𝒳.val hg = 𝒳 := Subtype.ext rfl
+  have he : CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val hg = 𝒳 := Subtype.ext rfl
   rw [he] at hdiag
   have hY : pairFunctor h₁ h₂ ⋙ ProdP 𝒳.val.p = Over.map T.hom := pairFunctor_comp h₁ h₂
   obtain ⟨F, hF, hE⟩ := hdiag T (pairFunctor h₁ h₂) hY
@@ -164,7 +166,7 @@ theorem exists_pairIsomSpace_representing (h𝒳 : IsAlgebraicStack.{u, w} B S h
     ∃ (Q : BigFppfOver B S hS) (π : Q ⟶ T)
       (e : yoneda.obj Q ≅ (pairIsomSpace B S hS 𝒳 T h₁ h₂ h𝒳).obj.left),
       e.hom ≫ (pairIsomSpace B S hS 𝒳 T h₁ h₂ h𝒳).obj.hom = yoneda.map π ∧
-        _root_.AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map π) := by
+        AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map π) := by
   have hq := Space.presheaf_isQuasiAffineHom_of_isQuasiAffineHom_of_isAlgebraicSpace B S hS
     (pairIsomSpace B S hS 𝒳 T h₁ h₂ h𝒳).property (isAlgebraicSpace_yoneda B S hS (Over.mk T.hom))
     (isQuasiAffineHom_pairIsomSpace B S hS 𝒳 T h₁ h₂ h𝒳 hΔ)
@@ -177,3 +179,4 @@ end Pairs
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

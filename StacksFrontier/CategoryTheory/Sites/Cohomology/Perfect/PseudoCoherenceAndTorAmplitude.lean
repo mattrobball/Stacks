@@ -84,14 +84,14 @@ universe u v d
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, v, 0})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, 0})
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{0}]
 variable [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{0}]
 
 /-- A perfect complex of `O`-modules is `m`-pseudo-coherent for every `m`: the strictly perfect
 local models of a perfect complex map to it by quasi-isomorphisms, which are isomorphisms on
 cohomology in all degrees. -/
-theorem isPseudoCoherentComplex_of_isPerfectComplex
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplex_of_isPerfectComplex
     {E : CochainComplex (SheafOfModules.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (hE : X.IsPerfectComplex E) :
     X.IsPseudoCoherentComplex E := by
@@ -108,12 +108,12 @@ variable [HasDerivedCategory.{d} (SheafOfModules.{0} (Stacks.SheafOfModules.Tens
 
 /-- A perfect object of `D(O)` is pseudo-coherent. This is the first clause of the implication
 (1) ⟹ (2) of Stacks 08G8. -/
-theorem isPseudoCoherent_of_isPerfect
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect
     {E : DerivedCategory (SheafOfModules.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (hE : X.IsPerfect E) :
     X.IsPseudoCoherent E := by
   obtain ⟨K, hK, e⟩ := hE
-  exact ⟨K, isPseudoCoherentComplex_of_isPerfectComplex X hK, e⟩
+  exact ⟨K, Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentComplex_of_isPerfectComplex X hK, e⟩
 
 end AlgebraicGeometry.RingedSite
 
@@ -121,40 +121,40 @@ end AlgebraicGeometry.RingedSite
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 section AnyUniverse
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} (X.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (X.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 variable
   [∀ U : X.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
 
 attribute [local instance] sliceTensorAdditive sliceTensorObjAdditive sliceHasMapBifunctor
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)] in
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)] in
 /-- **An object represented by a strictly perfect complex has finite Tor dimension.** A strictly
 perfect complex is bounded and its terms are direct summands of finite free `O`-modules, hence
 flat, so it is a bounded flat representative and the easy direction of Stacks 08G1 gives Tor
@@ -164,8 +164,8 @@ The site's universes are arbitrary here, on the diagonal;
 `hasFiniteTorDimension_of_isStrictlyPerfect_model` is this statement for a site in `Type`. -/
 theorem hasFiniteTorDimension_of_isStrictlyPerfect_model_anyUniverse (V : X.C)
     (T' : DerivedTensorProduct.{u, u, u, d} (X.over V))
-    (F : RingedSite.DerivedModules.{u, u, u, d} (X.over V))
-    {P : CochainComplex (RingedSite.Modules.{u, u, u} (X.over V)) ℤ}
+    (F : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} (X.over V))
+    {P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (X.over V)) ℤ}
     (hP : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf (X.over V).O) P)
     (e : DerivedCategory.Q.obj P ≅ F) :
     HasFiniteTorDimension T' F := by
@@ -192,7 +192,7 @@ The site's universes are arbitrary here, on the diagonal;
 `locallyHasFiniteTorDimension_of_isPerfect` is this statement for a site in `Type`. -/
 theorem locallyHasFiniteTorDimension_of_isPerfect_anyUniverse
     (T : ∀ U : X.C, DerivedTensorProduct.{u, u, u, d} (X.over U))
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (hE : X.IsPerfect E) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (hE : X.IsPerfect E) :
     LocallyHasFiniteTorDimension T E := by
   obtain ⟨Ecpx, hEcpx, ⟨eE⟩⟩ := hE
   intro U
@@ -218,42 +218,42 @@ end AnyUniverse
 
 section TypeZero
 
-variable {X : RingedSite.{0, 0, 0}}
+variable {X : AlgebraicGeometry.RingedSite.{0, 0, 0}}
   [HasSheafify X.J AddCommGrpCat.{0}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{0}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{0}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} (X.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (X.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 variable
   [∀ U : X.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{0, 0, 0, 0, 0} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{0, 0, 0} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
 
 attribute [local instance] sliceTensorAdditive sliceTensorObjAdditive sliceHasMapBifunctor
 
 omit [HasSheafify X.J AddCommGrpCat.{0}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{0, 0, 0} X)] in
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} X)] in
 /-- **An object represented by a strictly perfect complex has finite Tor dimension.** A strictly
 perfect complex is bounded and its terms are direct summands of finite free `O`-modules, hence
 flat, so it is a bounded flat representative and the easy direction of Stacks 08G1 gives Tor
 amplitude in the interval between its lowest and highest nonzero degrees. -/
 theorem hasFiniteTorDimension_of_isStrictlyPerfect_model (V : X.C)
     (T' : DerivedTensorProduct.{0, 0, 0, d} (X.over V))
-    (F : RingedSite.DerivedModules.{0, 0, 0, d} (X.over V))
-    {P : CochainComplex (RingedSite.Modules.{0, 0, 0} (X.over V)) ℤ}
+    (F : AlgebraicGeometry.RingedSite.DerivedModules.{0, 0, 0, d} (X.over V))
+    {P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{0, 0, 0} (X.over V)) ℤ}
     (hP : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf (X.over V).O) P)
     (e : DerivedCategory.Q.obj P ≅ F) :
     HasFiniteTorDimension T' F :=
@@ -268,7 +268,7 @@ computes the restriction of `E` because the given quasi-isomorphism becomes an i
 the derived category of the slice. -/
 theorem locallyHasFiniteTorDimension_of_isPerfect
     (T : ∀ U : X.C, DerivedTensorProduct.{0, 0, 0, d} (X.over U))
-    (E : RingedSite.DerivedModules.{0, 0, 0, d} X) (hE : X.IsPerfect E) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{0, 0, 0, d} X) (hE : X.IsPerfect E) :
     LocallyHasFiniteTorDimension T E :=
   locallyHasFiniteTorDimension_of_isPerfect_anyUniverse T E hE
 

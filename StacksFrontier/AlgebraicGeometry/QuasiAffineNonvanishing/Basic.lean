@@ -91,7 +91,7 @@ namespace Topology
 
 /-- In a finite subset of a T0 space, every point specializes to a point that is maximal for the
 specialization order inside that subset. -/
-theorem exists_maximal_specializes {X : Type u} [TopologicalSpace X] [T0Space X]
+theorem _root_.Stacks.Topology.exists_maximal_specializes {X : Type u} [TopologicalSpace X] [T0Space X]
     {E : Set X} (hE : E.Finite) {x : X} (hx : x ∈ E) :
     ∃ y ∈ E, x ⤳ y ∧ ∀ z ∈ E, y ⤳ z → z = y := by
   classical
@@ -289,7 +289,7 @@ namespace AlgebraicGeometry.Scheme
 
 /-- A point of a scheme lies in the basic open of a global section exactly when that section is
 outside the prime of `Γ(X, ⊤)` corresponding to the point. -/
-theorem mem_basicOpen_iff_notMem_toSpecΓ (X : Scheme.{u}) (r : Γ(X, ⊤)) (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.mem_basicOpen_iff_notMem_toSpecΓ (X : Scheme.{u}) (r : Γ(X, ⊤)) (x : X) :
     x ∈ X.basicOpen r ↔ r ∉ (X.toSpecΓ.base x).asIdeal := by
   rw [← X.toSpecΓ_preimage_basicOpen r]
   exact PrimeSpectrum.mem_basicOpen r _
@@ -297,7 +297,7 @@ theorem mem_basicOpen_iff_notMem_toSpecΓ (X : Scheme.{u}) (r : Γ(X, ⊤)) (x :
 /-- **Prime avoidance for basic opens.** If every point of a finite set `E ⊆ W` has a basic open
 of a global section around it inside `W`, then a *single* basic open of a global section
 contains `E` and is contained in `W`. -/
-theorem exists_basicOpen_subset_of_finite {X : Scheme.{u}} {E : Set X} (hE : E.Finite)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_basicOpen_subset_of_finite {X : Scheme.{u}} {E : Set X} (hE : E.Finite)
     (W : X.Opens)
     (hb : ∀ x ∈ E, ∃ r : Γ(X, ⊤), x ∈ X.basicOpen r ∧ X.basicOpen r ≤ W) :
     ∃ g : Γ(X, ⊤), E ⊆ X.basicOpen g ∧ X.basicOpen g ≤ W := by
@@ -318,35 +318,35 @@ theorem exists_basicOpen_subset_of_finite {X : Scheme.{u}} {E : Set X} (hE : E.F
     rw [Ideal.subset_union_prime x₀ x₀ (fun i _ _ _ => (X.toSpecΓ.base i).isPrime)]
     rintro ⟨i, hi, hle⟩
     rw [Set.Finite.mem_toFinset] at hi
-    exact ((X.mem_basicOpen_iff_notMem_toSpecΓ _ _).mp (hr i hi).1) (hle (hmem i hi))
+    exact (((Stacks.AlgebraicGeometry.Scheme.mem_basicOpen_iff_notMem_toSpecΓ X _ _)).mp (hr i hi).1) (hle (hmem i hi))
   obtain ⟨g, hgI, hgnot⟩ := Set.not_subset.mp hnot
   refine ⟨g, fun x hx => ?_, fun y hy => ?_⟩
   · change x ∈ X.basicOpen g
-    rw [X.mem_basicOpen_iff_notMem_toSpecΓ]
+    rw [(Stacks.AlgebraicGeometry.Scheme.mem_basicOpen_iff_notMem_toSpecΓ X)]
     intro hcon
     exact hgnot (Set.mem_biUnion (by simpa using hx) hcon)
   · replace hy : y ∈ X.basicOpen g := hy
-    rw [X.mem_basicOpen_iff_notMem_toSpecΓ] at hy
+    rw [(Stacks.AlgebraicGeometry.Scheme.mem_basicOpen_iff_notMem_toSpecΓ X)] at hy
     change y ∈ W
     by_contra hyW
     refine hy (Ideal.span_le.mpr ?_ hgI)
     rintro _ ⟨x, hx, rfl⟩
     by_contra hcon
-    exact hyW ((hr x hx).2 ((X.mem_basicOpen_iff_notMem_toSpecΓ _ _).mpr hcon))
+    exact hyW ((hr x hx).2 (((Stacks.AlgebraicGeometry.Scheme.mem_basicOpen_iff_notMem_toSpecΓ X _ _)).mpr hcon))
 
 /-- On a quasi-affine scheme a finite set inside an open `W` lies in a basic open of a global
 section contained in `W`. -/
-theorem exists_basicOpen_subset_of_finite_of_isQuasiAffine (X : Scheme.{u}) [X.IsQuasiAffine]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_basicOpen_subset_of_finite_of_isQuasiAffine (X : Scheme.{u}) [X.IsQuasiAffine]
     {E : Set X} (hE : E.Finite) (W : X.Opens) (hEW : E ⊆ W) :
     ∃ g : Γ(X, ⊤), E ⊆ X.basicOpen g ∧ X.basicOpen g ≤ W :=
-  exists_basicOpen_subset_of_finite hE W fun x hx => by
+  Stacks.AlgebraicGeometry.Scheme.exists_basicOpen_subset_of_finite hE W fun x hx => by
     obtain ⟨_, ⟨rx, _, rfl⟩, hxr, hrW⟩ :=
       Opens.isBasis_iff_nbhd.mp (IsQuasiAffine.isBasis_basicOpen X) (hEW hx)
     exact ⟨rx, hxr, hrW⟩
 
 /-- On a quasi-affine scheme, two points neither of which specializes to the other are separated
 by a basic open of a global section. -/
-theorem exists_mem_basicOpen_notMem_of_not_specializes (X : Scheme.{u}) [X.IsQuasiAffine]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_mem_basicOpen_notMem_of_not_specializes (X : Scheme.{u}) [X.IsQuasiAffine]
     {x y : X} (h : ¬ y ⤳ x) :
     ∃ r : Γ(X, ⊤), x ∈ X.basicOpen r ∧ y ∉ X.basicOpen r := by
   have hx : x ∈ (⟨(closure {y})ᶜ, isClosed_closure.isOpen_compl⟩ : X.Opens) := by
@@ -373,17 +373,17 @@ contained in `W`.
 Affineness of the nonvanishing locus, the third assertion of Tag 0F20, is Tag 01PV and is not
 proved here; the global generation hypothesis is Tag 01QE together with Tag 01Q3 and is not
 proved here either. -/
-theorem exists_sections_finite_subset_nonvanishingOpen [Y.IsQuasiAffine]
-    (L : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_sections_finite_subset_nonvanishingOpen [Y.IsQuasiAffine]
+    (L : SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace))
     [Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property L]
+      (Stacks.structureSheafRing Y.toRingedSpace).property L]
     (hgen : ∀ y : Y, ∃ s : L.sections, y ∈ nonvanishingLocus (X := Y.toRingedSpace) L s)
     {E : Set Y} (hE : E.Finite) (W : Y.Opens) (hEW : E ⊆ W) :
     ∃ s : L.sections,
       E ⊆ nonvanishingOpen (X := Y.toRingedSpace) L s ∧
       nonvanishingOpen (X := Y.toRingedSpace) L s ≤ W := by
   classical
-  obtain ⟨g, hEg, hgW⟩ := Y.exists_basicOpen_subset_of_finite_of_isQuasiAffine hE W hEW
+  obtain ⟨g, hEg, hgW⟩ := (Stacks.AlgebraicGeometry.Scheme.exists_basicOpen_subset_of_finite_of_isQuasiAffine Y hE W hEW)
   set E' : Set Y := {y | y ∈ E ∧ ∀ z ∈ E, y ⤳ z → z = y} with hE'def
   have hE'fin : E'.Finite := hE.subset fun _ hy => hy.1
   set T : Finset Y := hE'fin.toFinset with hTdef
@@ -398,7 +398,7 @@ theorem exists_sections_finite_subset_nonvanishingOpen [Y.IsQuasiAffine]
     rintro ⟨y, z⟩
     by_cases h : y ∈ T ∧ z ∈ T ∧ z ≠ y
     · obtain ⟨hy, hz, hzy⟩ := h
-      obtain ⟨r, hr⟩ := Y.exists_mem_basicOpen_notMem_of_not_specializes (x := y) (y := z)
+      obtain ⟨r, hr⟩ := (Stacks.AlgebraicGeometry.Scheme.exists_mem_basicOpen_notMem_of_not_specializes Y (x := y) (y := z))
         fun hsp => hzy (((hmemT z).mp hz).2 y ((hmemT y).mp hy).1 hsp).symm
       exact ⟨r, fun _ _ _ => hr⟩
     · exact ⟨1, fun h1 h2 h3 => absurd ⟨h1, h2, h3⟩ h⟩
@@ -426,7 +426,7 @@ theorem exists_sections_finite_subset_nonvanishingOpen [Y.IsQuasiAffine]
   choose mm hmm using hgen'
   set g₀ : Y.toRingedSpace.presheaf.obj (op ⊤) := g with hg₀
   refine ⟨sectionsOfTop L (g₀ • ∑ y ∈ T, e y • mm y), fun x hx => ?_, fun x hx => ?_⟩
-  · obtain ⟨y, hyE, hxy, hymax⟩ := Topology.exists_maximal_specializes hE hx
+  · obtain ⟨y, hyE, hxy, hymax⟩ := Stacks.Topology.exists_maximal_specializes hE hx
     have hyT : y ∈ T := (hmemT y).mpr ⟨hyE, hymax⟩
     have hykey : y ∈ nonvanishingLocus (X := Y.toRingedSpace) L
         (sectionsOfTop L (g₀ • ∑ z ∈ T, e z • mm z)) := by
@@ -442,16 +442,16 @@ theorem exists_sections_finite_subset_nonvanishingOpen [Y.IsQuasiAffine]
 /-- **The two inclusions of Stacks Project, Tag 0F20 for a globally trivial invertible
 module.** A module isomorphic to the structure sheaf is generated by its global sections, so the
 global generation hypothesis of `exists_sections_finite_subset_nonvanishingOpen` is automatic. -/
-theorem exists_sections_finite_subset_nonvanishingOpen_of_isTrivial [Y.IsQuasiAffine]
-    (L : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_sections_finite_subset_nonvanishingOpen_of_isTrivial [Y.IsQuasiAffine]
+    (L : SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace))
     [Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property L]
-    (eL : SheafOfModules.unit (structureSheafRing Y.toRingedSpace) ≅ L)
+      (Stacks.structureSheafRing Y.toRingedSpace).property L]
+    (eL : SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace) ≅ L)
     {E : Set Y} (hE : E.Finite) (W : Y.Opens) (hEW : E ⊆ W) :
     ∃ s : L.sections,
       E ⊆ nonvanishingOpen (X := Y.toRingedSpace) L s ∧
       nonvanishingOpen (X := Y.toRingedSpace) L s ≤ W := by
-  refine exists_sections_finite_subset_nonvanishingOpen Y L (fun y => ?_) hE W hEW
+  refine Stacks.AlgebraicGeometry.Scheme.Modules.exists_sections_finite_subset_nonvanishingOpen Y L (fun y => ?_) hE W hEW
   refine ⟨SheafOfModules.sectionsMap eL.hom (unitSections Y.toRingedSpace), ?_⟩
   rw [nonvanishingLocus_sectionsMap Y.toRingedSpace eL (unitSections Y.toRingedSpace),
     nonvanishingLocus_unitSections]

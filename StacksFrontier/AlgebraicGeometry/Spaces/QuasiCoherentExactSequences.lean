@@ -95,16 +95,18 @@ Stacks 03M1.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r m
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {D : Type u} [Category.{v} D] [Abelian D] {M N : D} (f : M ⟶ N)
 
@@ -121,6 +123,7 @@ theorem shortExact_coimage :
 end CategoryTheory.Abelian
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -143,7 +146,7 @@ theorem isClosedUnderKernels_isQuasicoherentOnSite_of_ulift
     rintro _ ⟨f, k, hk, hM, hN⟩
     refine IsQuasicoherentOnSite.of_iso
       (IsLimit.conePointUniqueUpToIso (kernelIsKernel f) hk) ?_
-    have lift : ∀ {X : SheafOfModules.{m} R}, X.IsQuasicoherentOnSite →
+    have lift : ∀ {X : SheafOfModules.{m} R}, (IsQuasicoherentOnSite X) →
         IsQuasicoherentOnSite
           ((uliftForPresentationFunctor.{u, v, r, m, max u v r} (R := R)).obj X) :=
       fun hX => isQuasicoherentOnSite_uliftForPresentation hX
@@ -164,8 +167,8 @@ kernel of the second map, and quasi-coherence is assumed closed under kernels. -
 theorem IsQuasicoherentOnSite.X₁_of_shortExact
     [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderKernels]
     {T : ShortComplex (SheafOfModules.{m} R)} (hT : T.ShortExact)
-    (h₂ : T.X₂.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite) :
-    T.X₁.IsQuasicoherentOnSite :=
+    (h₂ : (IsQuasicoherentOnSite T.X₂)) (h₃ : (IsQuasicoherentOnSite T.X₃)) :
+    (IsQuasicoherentOnSite T.X₁) :=
   (isQuasicoherentOnSite.{u, v, r, m} R).prop_of_isLimit_kernelFork hT.fIsKernel h₂ h₃
 
 /-- **Stacks 03M1(4), the quotient.**  In a short exact sequence of modules on a site, if the
@@ -174,8 +177,8 @@ cokernel of the first map, and quasi-coherence is assumed closed under cokernels
 theorem IsQuasicoherentOnSite.X₃_of_shortExact
     [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderCokernels]
     {T : ShortComplex (SheafOfModules.{m} R)} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₂ : T.X₂.IsQuasicoherentOnSite) :
-    T.X₃.IsQuasicoherentOnSite :=
+    (h₁ : (IsQuasicoherentOnSite T.X₁)) (h₂ : (IsQuasicoherentOnSite T.X₂)) :
+    (IsQuasicoherentOnSite T.X₃) :=
   (isQuasicoherentOnSite.{u, v, r, m} R).prop_of_isColimit_cokernelCofork hT.gIsCokernel h₁ h₂
 
 /-- **Stacks 03M1(3), kernels, from Stacks 03M1(4).**  If quasi-coherence of modules on a site
@@ -188,19 +191,19 @@ the short exact sequence whose middle term is `N` and whose quotient is the coke
 theorem isClosedUnderKernels_isQuasicoherentOnSite
     [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderCokernels]
     (h : ∀ T : ShortComplex (SheafOfModules.{m} R), T.ShortExact →
-      T.X₂.IsQuasicoherentOnSite → T.X₃.IsQuasicoherentOnSite → T.X₁.IsQuasicoherentOnSite) :
+      (IsQuasicoherentOnSite T.X₂) → (IsQuasicoherentOnSite T.X₃) → (IsQuasicoherentOnSite T.X₁)) :
     (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderKernels where
   kernels_le := by
     rintro _ ⟨f, k, hk, hM, hN⟩
     refine IsQuasicoherentOnSite.of_iso
       (IsLimit.conePointUniqueUpToIso (kernelIsKernel f) hk) ?_
-    have hcoker : (cokernel f).IsQuasicoherentOnSite :=
+    have hcoker : (IsQuasicoherentOnSite (cokernel f)) :=
       (isQuasicoherentOnSite.{u, v, r, m} R).prop_cokernel f hM hN
-    have himage : (kernel (cokernel.π f)).IsQuasicoherentOnSite :=
-      h _ (Abelian.shortExact_image f) hN hcoker
-    have hcoimage : (cokernel (kernel.ι f)).IsQuasicoherentOnSite :=
+    have himage : (IsQuasicoherentOnSite (kernel (cokernel.π f))) :=
+      h _ (CategoryTheory.Abelian.shortExact_image f) hN hcoker
+    have hcoimage : (IsQuasicoherentOnSite (cokernel (kernel.ι f))) :=
       IsQuasicoherentOnSite.of_iso (Abelian.coimageIsoImage f).symm himage
-    exact h _ (Abelian.shortExact_coimage f) hM hcoimage
+    exact h _ (CategoryTheory.Abelian.shortExact_coimage f) hM hcoimage
 
 /-- **Stacks 03M1(3), cokernels, from Stacks 03M1(4).**  If quasi-coherence of modules on a site
 passes to the quotient of a short exact sequence and is closed under kernels, then it is closed
@@ -212,27 +215,28 @@ short exact sequence whose sub-object is the kernel of `f` and whose middle term
 theorem isClosedUnderCokernels_isQuasicoherentOnSite
     [(isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderKernels]
     (h : ∀ T : ShortComplex (SheafOfModules.{m} R), T.ShortExact →
-      T.X₁.IsQuasicoherentOnSite → T.X₂.IsQuasicoherentOnSite → T.X₃.IsQuasicoherentOnSite) :
+      (IsQuasicoherentOnSite T.X₁) → (IsQuasicoherentOnSite T.X₂) → (IsQuasicoherentOnSite T.X₃)) :
     (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderCokernels where
   cokernels_le := by
     rintro _ ⟨f, k, hk, hM, hN⟩
     refine IsQuasicoherentOnSite.of_iso
       (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel f) hk) ?_
-    have hker : (kernel f).IsQuasicoherentOnSite :=
+    have hker : (IsQuasicoherentOnSite (kernel f)) :=
       (isQuasicoherentOnSite.{u, v, r, m} R).prop_kernel f hM hN
-    have hcoimage : (cokernel (kernel.ι f)).IsQuasicoherentOnSite :=
-      h _ (Abelian.shortExact_coimage f) hker hM
-    have himage : (kernel (cokernel.π f)).IsQuasicoherentOnSite :=
+    have hcoimage : (IsQuasicoherentOnSite (cokernel (kernel.ι f))) :=
+      h _ (CategoryTheory.Abelian.shortExact_coimage f) hker hM
+    have himage : (IsQuasicoherentOnSite (kernel (cokernel.π f))) :=
       IsQuasicoherentOnSite.of_iso (Abelian.coimageIsoImage f) hcoimage
-    exact h _ (Abelian.shortExact_image f) himage hN
+    exact h _ (CategoryTheory.Abelian.shortExact_image f) himage hN
 
 end Abelian
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks 03M1(4), the sub-object, on an algebraic space.**  In a short exact sequence of
@@ -243,8 +247,8 @@ theorem isQuasicoherentOnSite_X₁_of_shortExact
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderKernels]
     {T : ShortComplex (Modules.{u, u} B S hS F hF)} (hT : T.ShortExact)
-    (h₂ : T.X₂.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite) :
-    T.X₁.IsQuasicoherentOnSite :=
+    (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁) :=
   SheafOfModules.IsQuasicoherentOnSite.X₁_of_shortExact hT h₂ h₃
 
 /-- **Stacks 03M1(4), the quotient, on an algebraic space.**  In a short exact sequence of
@@ -255,10 +259,11 @@ theorem isQuasicoherentOnSite_X₃_of_shortExact
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels]
     {T : ShortComplex (Modules.{u, u} B S hS F hF)} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₂ : T.X₂.IsQuasicoherentOnSite) :
-    T.X₃.IsQuasicoherentOnSite :=
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃) :=
   SheafOfModules.IsQuasicoherentOnSite.X₃_of_shortExact hT h₁ h₂
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

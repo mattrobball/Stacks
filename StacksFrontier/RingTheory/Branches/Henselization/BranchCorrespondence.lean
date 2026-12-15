@@ -80,14 +80,15 @@ hence flat.
 * [The Stacks Project, Tag 0C25](https://stacks.math.columbia.edu/tag/0C25)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u u' v w
 
 section GeometricBranches
 
-open Topology
-open scoped TensorProduct
+open _root_.Topology
+open scoped _root_.TensorProduct
 
 /-- The structure map of a henselization is local. -/
 private theorem isLocalHom_of_isHenselization
@@ -158,7 +159,7 @@ private theorem existsUnique_maximal_integralClosure_henselization
   exact existsUnique_maximal_of_integral_tensorProduct A Ah
     (integralClosure A (FractionRing (A ⧸ nilradical A))) q hq.isPrime
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- An ind-étale algebra is flat: it is a filtered colimit of étale algebras, and by
 Stacks 092N such a colimit is weakly étale, hence flat. -/
@@ -284,7 +285,7 @@ private theorem quotientMap_isIntegral_of_eq_comap
   rw [hc]
   exact RingHom.IsIntegral.trans _ _ he hq
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- For an integral `A`-algebra `B` and a local `A`-algebra `C` whose maximal ideal is extended
 from `A` and whose residue field is a separably closed extension of that of `A`, the fibre of
 `Spec (B ⊗[A] C) → Spec B` over a maximal ideal `m'` is parametrized by the embeddings of the
@@ -585,7 +586,7 @@ end GeometricBranches
 
 section HenselizationBijection
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- Let `A'` be the integral closure of a local ring `A` in the total ring of fractions of its
 reduction, and let `Aʰ` be a henselization of `A`. Contraction from `A' ⊗[A] Aʰ` is bijective
@@ -620,3 +621,4 @@ theorem bijective_maximalIdeals_and_minimalPrimes_of_henselization
 end HenselizationBijection
 
 end
+end Stacks

@@ -62,7 +62,7 @@ through `RingHom.toAlgebra`.
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.RelativeDifferentialStalk
 
 universe u
@@ -96,12 +96,12 @@ structural map of `f` is `f`'s stalk map.  This is
 public theorem isScalarTower_stalk :
     letI := algebraStalkMap f x
     letI := algebraStalkInverseImage f x
-    letI := algebraStalk (inverseImageStructureMap f).hom x
+    letI := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
     IsScalarTower (ToType (S.presheaf.stalk (f x))) (inverseImageStalk f x)
       (ToType (X.sheaf.presheaf.stalk x)) := by
   let := algebraStalkMap f x
   let := algebraStalkInverseImage f x
-  let := algebraStalk (inverseImageStructureMap f).hom x
+  let := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
   refine IsScalarTower.of_algebraMap_eq' ?_
   simp only [RingHom.algebraMap_toAlgebra]
   exact SheafifyStalk.stalkMap_hom_eq_comp f x
@@ -125,13 +125,13 @@ which is surjective. -/
 public noncomputable def kaehlerStalkBaseEquiv :
     letI := algebraStalkMap f x
     letI := algebraStalkInverseImage f x
-    letI := algebraStalk (inverseImageStructureMap f).hom x
+    letI := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
     KaehlerDifferential (ToType (S.presheaf.stalk (f x))) (ToType (X.sheaf.presheaf.stalk x))
       ≃ₗ[ToType (X.sheaf.presheaf.stalk x)]
       KaehlerDifferential (inverseImageStalk f x) (ToType (X.sheaf.presheaf.stalk x)) := by
   letI := algebraStalkMap f x
   letI := algebraStalkInverseImage f x
-  letI := algebraStalk (inverseImageStructureMap f).hom x
+  letI := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
   letI := isScalarTower_stalk f x
   exact kaehlerMapEquivOfSurjective _ _ _ (surjective_algebraMap_stalkInverseImage f x)
 
@@ -146,23 +146,23 @@ the change of base ring `Stacks.RelativeDifferentialStalkMap.kaehlerStalkBaseEqu
 public noncomputable def relativeDifferentialsStalkKaehlerEquiv :
     letI := algebraStalkMap f x
     ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        (Scheme.Hom.relativeDifferentials f).val.presheaf x)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x)
       ≃ₗ[ToType (X.sheaf.presheaf.stalk x)]
       KaehlerDifferential (ToType (S.presheaf.stalk (f x)))
         (ToType (X.sheaf.presheaf.stalk x)) := by
   letI := algebraStalkMap f x
   letI := algebraStalkInverseImage f x
-  letI := algebraStalk (inverseImageStructureMap f).hom x
+  letI := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
   exact (relativeDifferentialsStalkLinearEquiv f x).trans (kaehlerStalkBaseEquiv f x).symm
 
 /-- `Stacks.RelativeDifferentialStalkMap.relativeDifferentialsStalkKaehlerEquiv` is the composite
 of its two constituents. -/
 public theorem relativeDifferentialsStalkKaehlerEquiv_apply
     (m : ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-      (Scheme.Hom.relativeDifferentials f).val.presheaf x)) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x)) :
     letI := algebraStalkMap f x
     letI := algebraStalkInverseImage f x
-    letI := algebraStalk (inverseImageStructureMap f).hom x
+    letI := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
     relativeDifferentialsStalkKaehlerEquiv f x m =
       (kaehlerStalkBaseEquiv f x).symm (relativeDifferentialsStalkLinearEquiv f x m) :=
   rfl
@@ -175,14 +175,14 @@ public theorem relativeDifferentialsStalkKaehlerEquiv_germ_d
     letI := algebraStalkMap f x
     relativeDifferentialsStalkKaehlerEquiv f x
         (TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
-          (Scheme.Hom.relativeDifferentials f).val.presheaf (nhdOpen i) x (mem_nhdOpen i)
-          ((Scheme.Hom.universalRelativeDerivation f).d a)) =
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf (nhdOpen i) x (mem_nhdOpen i)
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d a)) =
       KaehlerDifferential.D (ToType (S.presheaf.stalk (f x)))
         (ToType (X.sheaf.presheaf.stalk x))
         (X.sheaf.presheaf.germ (nhdOpen i) x (mem_nhdOpen i) a) := by
   let := algebraStalkMap f x
   let := algebraStalkInverseImage f x
-  let := algebraStalk (inverseImageStructureMap f).hom x
+  let := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
   let := isScalarTower_stalk f x
   rw [relativeDifferentialsStalkKaehlerEquiv_apply,
     relativeDifferentialsStalkLinearEquiv_germ_d]

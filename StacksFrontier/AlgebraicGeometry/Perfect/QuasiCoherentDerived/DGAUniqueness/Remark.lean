@@ -42,15 +42,15 @@ The identification of the composite rests on the comparison
 * [Stacks Project, Tag 0FQJ](https://stacks.math.columbia.edu/tag/0FQJ)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.isClosedUnderIsomorphisms_qcohDerivedProperty
-attribute [local instance] AlgebraicGeometry.isTriangulated_qcohDerivedProperty
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.isClosedUnderIsomorphisms_qcohDerivedProperty
+attribute [local instance] Stacks.AlgebraicGeometry.isTriangulated_qcohDerivedProperty
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open Stacks.Duality.CompactBoundedness StacksDraft.DerivedModel
+open Stacks.Duality.CompactBoundedness _root_.Stacks.StacksDraft.DerivedModel
 
 universe u w
 
@@ -59,60 +59,60 @@ namespace AlgebraicGeometry
 /-- The scheme read as a ringed site. -/
 local notation "𝒮" X => Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite X
 
-attribute [local instance] modulesLinearOfSite
+attribute [local instance] Stacks.AlgebraicGeometry.modulesLinearOfSite
 
-attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory
+attribute [local instance 10000] Stacks.DifferentialGradedModule.instPretriangulatedHomotopyCategory
 
 section Comparison
 
 variable {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
-  (R : Type u) [CommRing R] [Linear R (RingedSite.TensorModO.{u, u, u, u, u} (𝒮 X))]
-  [RingedSite.ScalarSections.{u, u, u, u, u, u} (𝒮 X) R]
-  {K L : CochainComplex (RingedSite.ModO.{u, u, u, u} (𝒮 X)) ℤ}
-  (hK : IsPerfectGeneratorRepresentative X K) (hL : IsPerfectGeneratorRepresentative X L)
+  (R : Type u) [CommRing R] [Linear R (Stacks.AlgebraicGeometry.RingedSite.TensorModO.{u, u, u, u, u} (𝒮 X))]
+  [Stacks.AlgebraicGeometry.RingedSite.ScalarSections.{u, u, u, u, u, u} (𝒮 X) R]
+  {K L : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.ModO.{u, u, u, u} (𝒮 X)) ℤ}
+  (hK : Stacks.AlgebraicGeometry.IsPerfectGeneratorRepresentative X K) (hL : Stacks.AlgebraicGeometry.IsPerfectGeneratorRepresentative X L)
 
 include hK hL in
 /-- For two complexes `K`, `L` of the construction of Tag 09M5, the comparison
 `θ : (- ⊗_A^𝐋 Hom(L, K)) ⊗_B^𝐋 L ⟶ - ⊗_A^𝐋 K` is an isomorphism. -/
-theorem isIso_tensorHomComparisonDerived_of_isPerfectGeneratorRepresentative :
-    IsIso (RingedSite.tensorHomComparisonDerived (𝒮 X) R K L) := by
+theorem _root_.Stacks.AlgebraicGeometry.isIso_tensorHomComparisonDerived_of_isPerfectGeneratorRepresentative :
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.tensorHomComparisonDerived (𝒮 X) R K L) := by
   have := hK.isKInjective
   have := hL.isKInjective
-  have := RingedSite.tensorWithComplexDerived_lift_isEquivalence_of_isCompactGeneratorOver.{u, u,
-    u, u, u, u} (𝒮 X) R L (qcohDerivedProperty X) (hL.tensor_mem R) qcohDerivedProperty_sum hL.mem
+  have := Stacks.AlgebraicGeometry.RingedSite.tensorWithComplexDerived_lift_isEquivalence_of_isCompactGeneratorOver.{u, u,
+    u, u, u, u} (𝒮 X) R L (Stacks.AlgebraicGeometry.qcohDerivedProperty X) (hL.tensor_mem R) Stacks.AlgebraicGeometry.qcohDerivedProperty_sum hL.mem
     hL.isCompactObject hL.generates
-  exact RingedSite.isIso_tensorHomComparisonDerived (𝒮 X) R K L (qcohDerivedProperty X)
+  exact Stacks.AlgebraicGeometry.RingedSite.isIso_tensorHomComparisonDerived (𝒮 X) R K L (Stacks.AlgebraicGeometry.qcohDerivedProperty X)
     (hK.tensor_mem R) (hL.tensor_mem R)
 
 /-- `θ`, read in `D_QCoh(𝒪_X)`: `(- ⊗_A^𝐋 Hom(L, K)) ⋙ (- ⊗_B^𝐋 L) ≅ - ⊗_A^𝐋 K`, as functors to
 `D_QCoh(𝒪_X)`. -/
-def derivedTensorHom_comp_dgaModelEquivalenceIso :
-    RingedSite.derivedTensorHom (𝒮 X) R K L ⋙ (dgaModelEquivalence R hL).functor ≅
-      (dgaModelEquivalence R hK).functor :=
-  ((qcohDerivedProperty X).fullyFaithfulι.whiskeringRight _).preimageIso
-    (@asIso _ _ _ _ (RingedSite.tensorHomComparisonDerived (𝒮 X) R K L)
-      (isIso_tensorHomComparisonDerived_of_isPerfectGeneratorRepresentative R hK hL))
+def _root_.Stacks.AlgebraicGeometry.derivedTensorHom_comp_dgaModelEquivalenceIso :
+    Stacks.AlgebraicGeometry.RingedSite.derivedTensorHom (𝒮 X) R K L ⋙ (Stacks.AlgebraicGeometry.dgaModelEquivalence R hL).functor ≅
+      (Stacks.AlgebraicGeometry.dgaModelEquivalence R hK).functor :=
+  ((Stacks.AlgebraicGeometry.qcohDerivedProperty X).fullyFaithfulι.whiskeringRight _).preimageIso
+    (@asIso _ _ _ _ (Stacks.AlgebraicGeometry.RingedSite.tensorHomComparisonDerived (𝒮 X) R K L)
+      (Stacks.AlgebraicGeometry.isIso_tensorHomComparisonDerived_of_isPerfectGeneratorRepresentative R hK hL))
 
 /-- **The composite `D(A, d) → D_QCoh(𝒪_X) → D(B, d)` is `- ⊗_A^𝐋 Hom(L, K)`**, at the standard
 model of `D(𝒪_X)`. -/
-def dgaModelEquivalence_functor_comp_inverseIso :
-    (dgaModelEquivalence R hK).functor ⋙ (dgaModelEquivalence R hL).inverse ≅
-      RingedSite.derivedTensorHom (𝒮 X) R K L :=
-  Functor.isoWhiskerRight (derivedTensorHom_comp_dgaModelEquivalenceIso R hK hL).symm _ ≪≫
+def _root_.Stacks.AlgebraicGeometry.dgaModelEquivalence_functor_comp_inverseIso :
+    (Stacks.AlgebraicGeometry.dgaModelEquivalence R hK).functor ⋙ (Stacks.AlgebraicGeometry.dgaModelEquivalence R hL).inverse ≅
+      Stacks.AlgebraicGeometry.RingedSite.derivedTensorHom (𝒮 X) R K L :=
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.derivedTensorHom_comp_dgaModelEquivalenceIso R hK hL).symm _ ≪≫
     Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ (dgaModelEquivalence R hL).unitIso.symm ≪≫ Functor.rightUnitor _
+    Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.dgaModelEquivalence R hL).unitIso.symm ≪≫ Functor.rightUnitor _
 
 /-- **The composite `D(A, d) → D_QCoh(𝒪_X) → D(B, d)` is `- ⊗_A^𝐋 Hom(L, K)`**, at every model
 `h` of `D(𝒪_X)`. -/
-def dgaModelEquivalenceAt_inverse_comp_functorIso (h : HasDerivedCategory.{w} X.Modules) :
-    (dgaModelEquivalenceAt R hK h).inverse ⋙ (dgaModelEquivalenceAt R hL h).functor ≅
-      RingedSite.derivedTensorHom (𝒮 X) R K L :=
+def _root_.Stacks.AlgebraicGeometry.dgaModelEquivalenceAt_inverse_comp_functorIso (h : HasDerivedCategory.{w} X.Modules) :
+    (Stacks.AlgebraicGeometry.dgaModelEquivalenceAt R hK h).inverse ⋙ (Stacks.AlgebraicGeometry.dgaModelEquivalenceAt R hL h).functor ≅
+      Stacks.AlgebraicGeometry.RingedSite.derivedTensorHom (𝒮 X) R K L :=
   Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft (dgaModelEquivalence R hK).functor
+    Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.dgaModelEquivalence R hK).functor
       ((Functor.associator _ _ _).symm ≪≫
-        Functor.isoWhiskerRight (qcohModelEquiv X h).unitIso.symm _ ≪≫
+        Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.qcohModelEquiv X h).unitIso.symm _ ≪≫
         Functor.leftUnitor _) ≪≫
-    dgaModelEquivalence_functor_comp_inverseIso R hK hL
+    Stacks.AlgebraicGeometry.dgaModelEquivalence_functor_comp_inverseIso R hK hL
 
 end Comparison
 
@@ -144,67 +144,67 @@ of `- ⊗_A^𝐋 K`.
 3. The composite equivalence `D(A, d) ≌ D_QCoh(X) ≌ D(B, d)` has functor isomorphic to
    `- ⊗_A^𝐋 Ω'` and quasi-inverse isomorphic to `- ⊗_B^𝐋 Ω`. -/
 @[stacks 09SU]
-theorem exists_dga_quasiCoherentDerived_linearEquivalence_and_derivedTensor_iso
+theorem _root_.Stacks.AlgebraicGeometry.exists_dga_quasiCoherentDerived_linearEquivalence_and_derivedTensor_iso
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] {R : CommRingCat.{u}}
     (f : X ⟶ Spec R) [h : HasDerivedCategory.{w} X.Modules] :
-    letI := overRingLinear f
-    letI := overRingScalarSections f
-    (∃ K : CochainComplex (RingedSite.ModO.{u, u, u, u} (𝒮 X)) ℤ,
-      ∃ hK : IsPerfectGeneratorRepresentative X K,
-        (dgaModelEquivalenceAt R hK h).functor.Linear R ∧
-          ∃ _ : (dgaModelEquivalenceAt R hK h).functor.CommShift ℤ,
-            (dgaModelEquivalenceAt R hK h).functor.IsTriangulated) ∧
-    ∀ (K L : CochainComplex (RingedSite.ModO.{u, u, u, u} (𝒮 X)) ℤ)
-      (hK : IsPerfectGeneratorRepresentative X K) (hL : IsPerfectGeneratorRepresentative X L),
+    letI := Stacks.AlgebraicGeometry.overRingLinear f
+    letI := Stacks.AlgebraicGeometry.overRingScalarSections f
+    (∃ K : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.ModO.{u, u, u, u} (𝒮 X)) ℤ,
+      ∃ hK : Stacks.AlgebraicGeometry.IsPerfectGeneratorRepresentative X K,
+        (Stacks.AlgebraicGeometry.dgaModelEquivalenceAt R hK h).functor.Linear R ∧
+          ∃ _ : (Stacks.AlgebraicGeometry.dgaModelEquivalenceAt R hK h).functor.CommShift ℤ,
+            (Stacks.AlgebraicGeometry.dgaModelEquivalenceAt R hK h).functor.IsTriangulated) ∧
+    ∀ (K L : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.ModO.{u, u, u, u} (𝒮 X)) ℤ)
+      (hK : Stacks.AlgebraicGeometry.IsPerfectGeneratorRepresentative X K) (hL : Stacks.AlgebraicGeometry.IsPerfectGeneratorRepresentative X L),
       -- `Ω' = Hom(L, K)`: an `(A, B)`-bimodule, by pre- and postcomposition
-      (RingedSite.homBimodule (𝒮 X) R K L).rightModule =
-          (RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).functor.obj
-            (RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K) ∧
-        (∀ (n : ℤ) (a : (RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).algebra.grading n),
-          (RingedSite.homBimodule (𝒮 X) R K L).leftAction.val.action n a =
-            DifferentialGradedModule.homogeneousMapToCochain _
-              ((RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).functor.map
-                ((RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).algebraHom n a))) ∧
+      (Stacks.AlgebraicGeometry.RingedSite.homBimodule (𝒮 X) R K L).rightModule =
+          (Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).functor.obj
+            (Stacks.AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K) ∧
+        (∀ (n : ℤ) (a : (Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).algebra.grading n),
+          (Stacks.AlgebraicGeometry.RingedSite.homBimodule (𝒮 X) R K L).leftAction.val.action n a =
+            Stacks.DifferentialGradedModule.homogeneousMapToCochain _
+              ((Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).functor.map
+                ((Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).algebraHom n a))) ∧
         -- `Ω' = Hom(L, K)`: a differential graded `A^{opp} ⊗_R B`-module (Tag 0FQJ)
-        (∃ N : DifferentialGradedModule.{u, u, u} (DifferentialGraded.Bimodule.tensorAlgebra
-            (RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).algebra
-            (RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).algebra),
-          Nonempty ((DifferentialGraded.Bimodule.tensorEquivalence _ _).equivalence.inverse.obj N ≅
-            RingedSite.homBimodule (𝒮 X) R K L)) ∧
+        (∃ N : Stacks.DifferentialGradedModule.{u, u, u} (Stacks.DifferentialGraded.Bimodule.tensorAlgebra
+            (Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).algebra
+            (Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).algebra),
+          Nonempty ((Stacks.DifferentialGraded.Bimodule.tensorEquivalence _ _).equivalence.inverse.obj N ≅
+            Stacks.AlgebraicGeometry.RingedSite.homBimodule (𝒮 X) R K L)) ∧
         -- `Ω = Hom(K, L)`: a `(B, A)`-bimodule, by pre- and postcomposition
-        (RingedSite.homBimodule (𝒮 X) R L K).rightModule =
-          (RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).functor.obj
-            (RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) L) ∧
-        (∀ (n : ℤ) (b : (RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).algebra.grading n),
-          (RingedSite.homBimodule (𝒮 X) R L K).leftAction.val.action n b =
-            DifferentialGradedModule.homogeneousMapToCochain _
-              ((RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).functor.map
-                ((RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).algebraHom n b))) ∧
+        (Stacks.AlgebraicGeometry.RingedSite.homBimodule (𝒮 X) R L K).rightModule =
+          (Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).functor.obj
+            (Stacks.AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) L) ∧
+        (∀ (n : ℤ) (b : (Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).algebra.grading n),
+          (Stacks.AlgebraicGeometry.RingedSite.homBimodule (𝒮 X) R L K).leftAction.val.action n b =
+            Stacks.DifferentialGradedModule.homogeneousMapToCochain _
+              ((Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).functor.map
+                ((Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).algebraHom n b))) ∧
         -- `Ω = Hom(K, L)`: a differential graded `B^{opp} ⊗_R A`-module (Tag 0FQJ)
-        (∃ N : DifferentialGradedModule.{u, u, u} (DifferentialGraded.Bimodule.tensorAlgebra
-            (RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).algebra
-            (RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).algebra),
-          Nonempty ((DifferentialGraded.Bimodule.tensorEquivalence _ _).equivalence.inverse.obj N ≅
-            RingedSite.homBimodule (𝒮 X) R L K)) ∧
+        (∃ N : Stacks.DifferentialGradedModule.{u, u, u} (Stacks.DifferentialGraded.Bimodule.tensorAlgebra
+            (Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R L).algebra
+            (Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, u} (𝒮 X) R K).algebra),
+          Nonempty ((Stacks.DifferentialGraded.Bimodule.tensorEquivalence _ _).equivalence.inverse.obj N ≅
+            Stacks.AlgebraicGeometry.RingedSite.homBimodule (𝒮 X) R L K)) ∧
         -- the composite `D(A, d) ≌ D_QCoh(X) ≌ D(B, d)` is `- ⊗_A^𝐋 Ω'`, with quasi-inverse
         -- `- ⊗_B^𝐋 Ω`
-        Nonempty (((dgaModelEquivalenceAt R hK h).symm.trans
-            (dgaModelEquivalenceAt R hL h)).functor ≅
-          RingedSite.derivedTensorHom (𝒮 X) R K L) ∧
-        Nonempty (((dgaModelEquivalenceAt R hK h).symm.trans
-            (dgaModelEquivalenceAt R hL h)).inverse ≅
-          RingedSite.derivedTensorHom (𝒮 X) R L K) := by
-  let := overRingLinear f
-  let := overRingScalarSections f
+        Nonempty (((Stacks.AlgebraicGeometry.dgaModelEquivalenceAt R hK h).symm.trans
+            (Stacks.AlgebraicGeometry.dgaModelEquivalenceAt R hL h)).functor ≅
+          Stacks.AlgebraicGeometry.RingedSite.derivedTensorHom (𝒮 X) R K L) ∧
+        Nonempty (((Stacks.AlgebraicGeometry.dgaModelEquivalenceAt R hK h).symm.trans
+            (Stacks.AlgebraicGeometry.dgaModelEquivalenceAt R hL h)).inverse ≅
+          Stacks.AlgebraicGeometry.RingedSite.derivedTensorHom (𝒮 X) R L K) := by
+  let := Stacks.AlgebraicGeometry.overRingLinear f
+  let := Stacks.AlgebraicGeometry.overRingScalarSections f
   refine ⟨?_, fun K L hK hL => ⟨rfl, fun n a => rfl,
-    ⟨_, ⟨((DifferentialGraded.Bimodule.tensorEquivalence _ _).equivalence.unitIso.app _).symm⟩⟩,
+    ⟨_, ⟨((Stacks.DifferentialGraded.Bimodule.tensorEquivalence _ _).equivalence.unitIso.app _).symm⟩⟩,
     rfl, fun n b => rfl,
-    ⟨_, ⟨((DifferentialGraded.Bimodule.tensorEquivalence _ _).equivalence.unitIso.app _).symm⟩⟩,
-    ⟨dgaModelEquivalenceAt_inverse_comp_functorIso R hK hL h⟩,
-    ⟨dgaModelEquivalenceAt_inverse_comp_functorIso R hL hK h⟩⟩⟩
-  obtain ⟨G, hG, hgen⟩ := exists_isPerfect_generator_stdDerived X
-  obtain ⟨K, hKinj, ⟨i⟩⟩ := RingedSite.exists_isKInjective_liftComplex_iso (𝒮 X) G
-  have hK : IsPerfectGeneratorRepresentative X K :=
+    ⟨_, ⟨((Stacks.DifferentialGraded.Bimodule.tensorEquivalence _ _).equivalence.unitIso.app _).symm⟩⟩,
+    ⟨Stacks.AlgebraicGeometry.dgaModelEquivalenceAt_inverse_comp_functorIso R hK hL h⟩,
+    ⟨Stacks.AlgebraicGeometry.dgaModelEquivalenceAt_inverse_comp_functorIso R hL hK h⟩⟩⟩
+  obtain ⟨G, hG, hgen⟩ := Stacks.AlgebraicGeometry.exists_isPerfect_generator_stdDerived X
+  obtain ⟨K, hKinj, ⟨i⟩⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_isKInjective_liftComplex_iso (𝒮 X) G
+  have hK : Stacks.AlgebraicGeometry.IsPerfectGeneratorRepresentative X K :=
     { isKInjective := hKinj
       isPerfect := @Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1}
         X.toRingedSpace (HasDerivedCategory.standard _) _ _ i.symm hG
@@ -214,7 +214,7 @@ theorem exists_dga_quasiCoherentDerived_linearEquivalence_and_derivedTensor_iso
         have h₀ := hz n (((CategoryTheory.shiftFunctor _ n).mapIso i).hom ≫ g)
         rw [← Iso.inv_hom_id_assoc ((CategoryTheory.shiftFunctor _ n).mapIso i) g, h₀,
           comp_zero] }
-  exact ⟨K, hK, inferInstance, dgaModelEquivalenceAt_isTriangulated R hK h⟩
+  exact ⟨K, hK, inferInstance, Stacks.AlgebraicGeometry.dgaModelEquivalenceAt_isTriangulated R hK h⟩
 
 end AlgebraicGeometry
 

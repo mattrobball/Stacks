@@ -26,6 +26,7 @@ Reducedness is local on the cover of Stacks tag 0804,
 * [Stacks Project, Tag 0808](https://stacks.math.columbia.edu/tag/0808)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -33,8 +34,9 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The affine blowup algebra of a reduced ring is reduced: it is a subring of a localization
 of that ring, and a localization of a reduced ring is reduced. -/
@@ -50,15 +52,16 @@ theorem isReduced_blowUpAffineChartRing (U : X.affineOpens) (a : I.ideal U)
 /-- **Stacks Project, Tag 0808.** The blowup of a reduced scheme in a quasi-coherent ideal is
 reduced. -/
 @[stacks 0808, instance]
-theorem isReduced_blowUp [IsReduced X] : IsReduced (blowUp I) := by
-  rw [IsReduced.iff_of_openCover _ (blowUpAffineChartCover I)]
+theorem isReduced_blowUp [AlgebraicGeometry.IsReduced X] : AlgebraicGeometry.IsReduced (blowUp I) := by
+  rw [AlgebraicGeometry.IsReduced.iff_of_openCover _ (blowUpAffineChartCover I)]
   intro j
   have hU : _root_.IsReduced (X.presheaf.obj (.op j.1.val)) :=
-    (affine_isReduced_iff (.of (X.presheaf.obj (.op j.1.val)))).mp
-      (isReduced_of_isOpenImmersion j.1.property.isoSpec.inv)
-  exact (affine_isReduced_iff (.of (blowUpAffineChartRing I j.1 j.2))).mpr
+    (AlgebraicGeometry.affine_isReduced_iff (.of (X.presheaf.obj (.op j.1.val)))).mp
+      (AlgebraicGeometry.isReduced_of_isOpenImmersion j.1.property.isoSpec.inv)
+  exact (AlgebraicGeometry.affine_isReduced_iff (.of (blowUpAffineChartRing I j.1 j.2))).mpr
     (isReduced_blowUpAffineChartRing I j.1 j.2)
 
 end AlgebraicGeometry
 
 end
+end Stacks

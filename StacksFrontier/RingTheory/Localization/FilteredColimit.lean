@@ -41,6 +41,7 @@ The element whose powers are inverted is `cA.ι.app j₀ (r j₀)` for an arbitr
 it is independent of that choice precisely because `r` is a compatible family.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -48,6 +49,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace CommRingCat.FilteredColimits
+open scoped _root_.CommRingCat _root_.CommRingCat.FilteredColimits
 
 variable {J : Type u} [Category.{u} J] [IsFiltered J] {A : J ⥤ CommRingCat.{u}}
 
@@ -134,3 +136,4 @@ theorem isLocalizationAway_of_isColimit {B : J ⥤ CommRingCat.{u}} (φ : A ⟶ 
 end CommRingCat.FilteredColimits
 
 end
+end Stacks

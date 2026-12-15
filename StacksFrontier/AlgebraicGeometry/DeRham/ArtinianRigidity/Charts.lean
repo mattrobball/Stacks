@@ -109,7 +109,7 @@ theorem isAffineOpen_box {U : X.Opens} (hU : IsAffineOpen U) {V : (trivialDef σ
   have : IsAffine U.toScheme := hU
   have : IsAffine V.toScheme := hV
   have : IsAffine (⊤ : (Spec A).Opens).toScheme := isAffineOpen_top _
-  isAffineOpen_inf_preimage f (trivialMap σ f) (S₀ := ⊤) le_top le_top
+  AlgebraicGeometry.isAffineOpen_inf_preimage f (trivialMap σ f) (S₀ := ⊤) le_top le_top
 
 /-- The sections of the graph neighbourhood over a box: the restriction from the box is
 surjective with kernel `I_Γ^N`. -/

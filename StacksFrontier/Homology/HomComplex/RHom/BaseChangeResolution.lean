@@ -145,8 +145,8 @@ theorem derivedHomBaseChange_eq_of_models
             (𝟙 (Opposite.op K),
               φ.hom ≫
                 (DerivedCategory.Q.map
-                    (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
-                      uA} f).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app X) ≫
+                    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
+                      uA} f) (ComplexShape.up ℤ))).unit.app X) ≫
                   (ModuleCat.restrictScalars.{max uR uA uM, uR,
                       uA} f).mapDerivedCategoryFactors.inv.app
                       (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
@@ -164,8 +164,8 @@ theorem derivedHomBaseChange_eq_of_models
             comparison.app (((ModuleCat.restrictScalars.{max uR uA uM, uR,
                 uA} f).mapHomologicalComplex (ComplexShape.up ℤ)).obj Y) ≫
               DerivedCategory.Q.map
-                (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
-                  uA} f).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app Y)) ≫
+                (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
+                  uA} f) (ComplexShape.up ℤ))).counit.app Y)) ≫
           ψ.inv := by
   let : (ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).isLeftAdjoint

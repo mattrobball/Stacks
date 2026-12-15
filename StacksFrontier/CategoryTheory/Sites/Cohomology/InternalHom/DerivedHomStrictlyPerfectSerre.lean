@@ -39,13 +39,15 @@ coherent cohomology, used in the proof of Stacks 0D0T.
 * [Stacks Project, Tag 0D0S](https://stacks.math.columbia.edu/tag/0D0S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -231,3 +233,4 @@ theorem derivedCategoryB_derivedSheafHom_of_isStrictlyPerfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

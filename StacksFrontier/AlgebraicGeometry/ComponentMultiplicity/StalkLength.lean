@@ -125,8 +125,8 @@ theorem stalkLength_add_of_shortExact {X : Scheme.{u}} (S : ShortComplex X.Modul
     stalkLength S.X₂ x = stalkLength S.X₁ x + stalkLength S.X₃ x := by
   have := hS.mono_f
   have := hS.epi_g
-  have hfi := _root_.AlgebraicGeometry.stalk_map_injective_of_mono S.f x
-  have hgs := _root_.AlgebraicGeometry.stalk_map_surjective_of_epi S.g x
+  have hfi := stalk_map_injective_of_mono S.f x
+  have hgs := stalk_map_surjective_of_epi S.g x
   have hex := (ShortComplex.ab_exact_iff_function_exact
     (SheafOfModules.stalkShortComplex X.ringCatSheaf S x)).1
     ((SheafOfModules.exact_iff_stalkShortComplex_exact X.ringCatSheaf S).1 hS.exact x)
@@ -156,7 +156,7 @@ theorem stalkLength_pushforward {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmers
 theorem stalkLength_eq_zero_of_notMem_range {X Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (M : Z.Modules) (x : X) (hx : x ∉ Set.range i.base) :
     stalkLength ((Scheme.Modules.pushforward i).obj M) x = 0 := by
-  have hsupp : x ∉ _root_.SheafOfModules.supp ((Scheme.Modules.pushforward i).obj M) := by
+  have hsupp : x ∉ SheafOfModules.supp ((Scheme.Modules.pushforward i).obj M) := by
     intro hmem
     refine hx ?_
     have := Stacks.AlgebraicGeometry.CoherentDevissageGlue.supp_pushforward_subset_support_ker

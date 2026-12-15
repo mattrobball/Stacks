@@ -118,21 +118,23 @@ the invertible and structure-sheaf clauses of Stacks 07UB that feed it are carri
 * [Stacks Project, Tag 0EDF](https://stacks.math.columbia.edu/tag/0EDF)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Twist
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- One twisting step on the small étale ringed site of the algebraic space `F`: the tensor
@@ -184,7 +186,7 @@ form `Stacks.SheafOfModules.Invertible.tensorPower_isInvertible`, and an inverti
 locally Noetherian algebraic space is coherent on the site, which is the invertibility clause of
 Stacks 07UB. -/
 theorem isCoherentOnSite_tensorPower
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (L : Modules.{u, u} B S hS F hF)
     [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).property L]
@@ -209,7 +211,7 @@ The tensor power is coherent by `isCoherentOnSite_tensorPower` and a tensor prod
 modules coherent on a ringed site is coherent on it, which is the coherent clause of
 Stacks 03L6; that step needs no hypothesis on the space. -/
 theorem isCoherentOnSite_twistStep
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (L : Modules.{u, u} B S hS F hF)
     [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).property L]
@@ -227,7 +229,7 @@ theorem isCoherentOnSite_twistStep
 
 /-- Any chain of twisting steps preserves coherence on the small étale ringed site. -/
 theorem isCoherentOnSite_foldl_twistStep
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {d : ℕ} (L : Fin d → Modules.{u, u} B S hS F hF)
     [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).property (L j)]
@@ -242,7 +244,7 @@ theorem isCoherentOnSite_foldl_twistStep
 
 /-- **The twist of a module coherent on the small étale ringed site is coherent on that site.** -/
 theorem isCoherentOnSite_twistedModule
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {d : ℕ} (M : Modules.{u, u} B S hS F hF) (L : Fin d → Modules.{u, u} B S hS F hF)
     [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).property (L j)]
@@ -254,7 +256,7 @@ theorem isCoherentOnSite_twistedModule
 is `AlgebraicGeometry.Space.IsCoherent` of Stacks 07UA, which at this module universe follows
 from coherence on the site. -/
 theorem isCoherent_twistedModule
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {d : ℕ} (M : Modules.{u, u} B S hS F hF) (L : Fin d → Modules.{u, u} B S hS F hF)
     [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).property (L j)]
@@ -271,7 +273,7 @@ Raising the universe of the sections preserves coherence on the site by
 `SheafOfModules.isCoherentOnSite_uliftForPresentation` and quasi-coherence by
 `SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'`. -/
 theorem isCoherent_twistedModuleUlift
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {d : ℕ} (M : Modules.{u, u} B S hS F hF) (L : Fin d → Modules.{u, u} B S hS F hF)
     [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).property (L j)]
@@ -280,7 +282,7 @@ theorem isCoherent_twistedModuleUlift
   have h := isCoherent_twistedModule B S hS F hF M L n hM
   { __ := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'.{u + 1, u, u, u,
             max (u + 1) w} h.toIsQuasicoherentOnSite
-    __ := SheafOfModules.isCoherentOnSite_uliftForPresentation.{u + 1, u, u, u, max (u + 1) w}
+    __ := Root.SheafOfModules.isCoherentOnSite_uliftForPresentation.{u + 1, u, u, u, max (u + 1) w}
             _ h.toIsCoherentOnSite }
 
 end Twist
@@ -289,8 +291,8 @@ end Twist
 
 section Intersection
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (X Z : AlgebraicSpaces B (Spec (.of k)) hk)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk)
 
 /-- **The twists of `i_*𝒪_Z` by tensor powers of invertible modules are coherent.**
 
@@ -307,26 +309,27 @@ coherent module are coherent by `AlgebraicGeometry.Space.isCoherent_twistedModul
 This is exactly what makes the intersection number of Stacks 0EDF an unconditional definition:
 the Euler characteristics it sums are those of these modules. -/
 theorem isCoherent_twistedModuleUlift_structureSheafPushforward {d : ℕ}
-    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    (i : Z ⟶ X) (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (i : Z ⟶ X) (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
     (n : Fin d → ℤ) :
-    IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) L n) :=
-  have hX : HasEtaleLocalProperty B (Spec (.of k)) hk X.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+    IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n) :=
+  have hX : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X.obj
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk X.obj X.property f hf
-  have : Fact (HasEtaleLocalProperty B (Spec (.of k)) hk X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hX⟩
-  isCoherent_twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property _ L n
-    (isCoherent_structureSheafPushforward B (Spec (.of k)) hk hX i hi)
+  have : Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X.obj
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hX⟩
+  isCoherent_twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _ L n
+    (isCoherent_structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk hX i hi)
 
 end Intersection
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

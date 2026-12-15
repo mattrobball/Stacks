@@ -102,7 +102,7 @@ development and isolate one residual equation; they are not clauses of a tag's s
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.SheafOfModules (ringedSite)
 open Stacks.Cohomology.UnboundedHigherDirectImage (derivedPreimageHomPresheafValueEquiv_map)
 

@@ -31,6 +31,7 @@ topology exactly when the quasi-compact opens are closed.
 
 @[expose] public section
 
+namespace Stacks
 open Topology
 
 variable {X : Type*} [TopologicalSpace X]
@@ -101,3 +102,4 @@ theorem spectralSpace_profinite_tfae [SpectralSpace X] :
   tfae_have 4 → 2 := t2Space_of_qcOpen_isClosed
   tfae_have 2 → 1 := fun h => ⟨inferInstance, h, @totallyDisconnectedSpace_of_t2 X _ _ h⟩
   tfae_finish
+end Stacks

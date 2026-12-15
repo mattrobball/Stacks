@@ -102,7 +102,7 @@ with `g`. The comparison morphism `m : P ⟶ V ×_W Z`, characterized by its two
 exhibits `P` as the base change of `V ×_W Z` along `α`. -/
 theorem isPullback_of_fst_snd {A V W Z P : Scheme.{u}} {α : A ⟶ V} {v : V ⟶ W} {g : Z ⟶ W}
     {π₁ : P ⟶ A} {π₂ : P ⟶ Z} (hP : IsPullback π₁ π₂ (α ≫ v) g)
-    (m : P ⟶ pullback v g) (hm₁ : m ≫ pullback.fst v g = π₁ ≫ α)
+    (m : P ⟶ Limits.pullback v g) (hm₁ : m ≫ pullback.fst v g = π₁ ≫ α)
     (hm₂ : m ≫ pullback.snd v g = π₂) :
     IsPullback m π₁ (pullback.fst v g) α := by
   refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk hm₁ ?_ ?_ ?_ ?_)
@@ -145,15 +145,15 @@ not be surjective, whereas Tag 0245 asks for a covering family. That localizatio
 statement follows from `Stacks.Etale.EtaleDescentAlongFpqcAffineCover`, where `w` is surjective
 and no affineness of the base remains. -/
 def EtaleDescentAlongAffineCover : Prop :=
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), UniversalHomeomorphism f → IsAffine X → IsAffine Y →
+  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), AlgebraicGeometry.UniversalHomeomorphism f → IsAffine X → IsAffine Y →
     ∀ (W : Scheme.{u}) (w : W ⟶ Y), Etale w → IsAffine W →
       ∀ (U : Scheme.{u}) (p : U ⟶ X), Etale p → IsAffine U →
         Set.range p.base ⊆ Set.range (pullback.snd w f).base →
         ∀ (V'' : Scheme.{u}) (v'' : V'' ⟶ W), Etale v'' → IsAffine V'' →
-          ∀ e : pullback v'' (pullback.fst w f) ≅ pullback p (pullback.snd w f),
+          ∀ e : Limits.pullback v'' (pullback.fst w f) ≅ Limits.pullback p (pullback.snd w f),
             e.hom ≫ pullback.snd p (pullback.snd w f) =
               pullback.snd v'' (pullback.fst w f) →
-            ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (eU : pullback q f ≅ U),
+            ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (eU : Limits.pullback q f ≅ U),
               eU.hom ≫ p = pullback.snd q f
 
 /-! ### The geometric half of the inductive step -/
@@ -175,55 +175,55 @@ statement that a binary coproduct of schemes remains one after base change, whic
 Kampen property of `CategoryTheory.FinitaryExtensive`. -/
 theorem exists_affine_etale_coproduct_pullback_iso {n : ℕ}
     (ih : EssSurjAffineEtalePullbackBounded.{u} n) {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] [IsAffine X] [IsAffine Y] {W : Scheme.{u}} (w : W ⟶ Y)
+    [AlgebraicGeometry.UniversalHomeomorphism f] [IsAffine X] [IsAffine Y] {W : Scheme.{u}} (w : W ⟶ Y)
     (hw : Etale w) (hWaff : IsAffine W) {U : Scheme.{u}} (p : U ⟶ X) (hp : Etale p)
-    (hU : IsAffine U) (hdeg : BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ))
-    (k : (pullback w f : Scheme.{u}) ⟶ U) (hk : k ≫ p = pullback.snd w f) :
+    (hU : IsAffine U) (hdeg : AlgebraicGeometry.BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ))
+    (k : (Limits.pullback w f : Scheme.{u}) ⟶ U) (hk : k ≫ p = pullback.snd w f) :
     ∃ (V'' : Scheme.{u}) (v'' : V'' ⟶ W) (_ : Etale v'') (_ : IsAffine V'')
-      (e : pullback v'' (pullback.fst w f) ≅ pullback p (pullback.snd w f)),
+      (e : Limits.pullback v'' (pullback.fst w f) ≅ Limits.pullback p (pullback.snd w f)),
       e.hom ≫ pullback.snd p (pullback.snd w f) = pullback.snd v'' (pullback.fst w f) := by
   have _ : Etale w := hw
   -- the base change `W_X ⟶ W` of `f` is a universal homeomorphism of affine schemes
-  have hfW : UniversalHomeomorphism (pullback.fst w f) := by
-    rw [universalHomeomorphism_iff]
+  have hfW : AlgebraicGeometry.UniversalHomeomorphism (pullback.fst w f) := by
+    rw [AlgebraicGeometry.universalHomeomorphism_iff]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback w f).flip ((universalHomeomorphism_iff f).mp inferInstance)
+      (IsPullback.of_hasPullback w f).flip ((AlgebraicGeometry.universalHomeomorphism_iff f).mp inferInstance)
   -- the base change of `p` to `W_X`, and the section of it given by `k`
   have _ : Etale (pullback.snd p (pullback.snd w f)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback p (pullback.snd w f)) hp
-  obtain ⟨s, hs⟩ : ∃ s : (pullback w f : Scheme.{u}) ⟶ (pullback p (pullback.snd w f)),
+  obtain ⟨s, hs⟩ : ∃ s : (Limits.pullback w f : Scheme.{u}) ⟶ (Limits.pullback p (pullback.snd w f)),
       s ≫ pullback.snd p (pullback.snd w f) = 𝟙 _ :=
     ⟨pullback.lift k (𝟙 _) (by rwa [Category.id_comp]), pullback.lift_snd _ _ _⟩
-  have _ : IsOpenImmersion s := isOpenImmersion_of_isSection _ s hs
+  have _ : IsOpenImmersion s := AlgebraicGeometry.isOpenImmersion_of_isSection _ s hs
   -- the complement of the section, with its fibre degrees bounded by `n`
-  have hRaff : IsAffine (sectionComplement (pullback.snd p (pullback.snd w f)) s hs).toScheme :=
-    isAffine_sectionComplement _ s hs
-  have hdegR : BoundsFiberDegrees
-      ((sectionComplement (pullback.snd p (pullback.snd w f)) s hs).ι ≫
+  have hRaff : IsAffine (AlgebraicGeometry.sectionComplement (pullback.snd p (pullback.snd w f)) s hs).toScheme :=
+    AlgebraicGeometry.isAffine_sectionComplement _ s hs
+  have hdegR : AlgebraicGeometry.BoundsFiberDegrees
+      ((AlgebraicGeometry.sectionComplement (pullback.snd p (pullback.snd w f)) s hs).ι ≫
         pullback.snd p (pullback.snd w f)) ((n : ℕ) : ℤ) :=
-    boundsFiberDegrees_sectionComplement _ s hs n
-      (boundsFiberDegrees_of_isPullback (IsPullback.of_hasPullback p (pullback.snd w f)) hdeg)
+    AlgebraicGeometry.boundsFiberDegrees_sectionComplement _ s hs n
+      (AlgebraicGeometry.boundsFiberDegrees_of_isPullback (IsPullback.of_hasPullback p (pullback.snd w f)) hdeg)
   -- the affine case for the bound `n`, applied to the complement over `W_X ⟶ W`
   obtain ⟨V', q', hq', hV'aff, e', he'⟩ := ih (pullback.fst w f) hfW inferInstance hWaff
-    (sectionComplement (pullback.snd p (pullback.snd w f)) s hs).toScheme
-    ((sectionComplement (pullback.snd p (pullback.snd w f)) s hs).ι ≫
+    (AlgebraicGeometry.sectionComplement (pullback.snd p (pullback.snd w f)) s hs).toScheme
+    ((AlgebraicGeometry.sectionComplement (pullback.snd p (pullback.snd w f)) s hs).ι ≫
       pullback.snd p (pullback.snd w f)) inferInstance hRaff hdegR
   -- the two summands of `V'' = W ⨿ V'`
   have hinl : (coprod.inl : W ⟶ (W ⨿ V' : Scheme.{u})) ≫ coprod.desc (𝟙 W) q' = 𝟙 W :=
     coprod.inl_desc _ _
   have hinr : (coprod.inr : V' ⟶ (W ⨿ V' : Scheme.{u})) ≫ coprod.desc (𝟙 W) q' = q' :=
     coprod.inr_desc _ _
-  obtain ⟨a, ha₁, ha₂⟩ : ∃ a : (pullback w f : Scheme.{u}) ⟶
-      pullback (coprod.desc (𝟙 W) q') (pullback.fst w f),
+  obtain ⟨a, ha₁, ha₂⟩ : ∃ a : (Limits.pullback w f : Scheme.{u}) ⟶
+      Limits.pullback (coprod.desc (𝟙 W) q') (pullback.fst w f),
       a ≫ pullback.fst (coprod.desc (𝟙 W) q') (pullback.fst w f) =
           pullback.fst w f ≫ coprod.inl ∧
         a ≫ pullback.snd (coprod.desc (𝟙 W) q') (pullback.fst w f) = 𝟙 _ :=
     ⟨pullback.lift (pullback.fst w f ≫ coprod.inl) (𝟙 _)
       (by rw [Category.assoc, hinl, Category.comp_id, Category.id_comp]),
       pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
-  obtain ⟨b, hb₁, hb₂⟩ : ∃ b : (sectionComplement (pullback.snd p (pullback.snd w f)) s hs).toScheme
-      ⟶ pullback (coprod.desc (𝟙 W) q') (pullback.fst w f),
+  obtain ⟨b, hb₁, hb₂⟩ : ∃ b : (AlgebraicGeometry.sectionComplement (pullback.snd p (pullback.snd w f)) s hs).toScheme
+      ⟶ Limits.pullback (coprod.desc (𝟙 W) q') (pullback.fst w f),
       b ≫ pullback.fst (coprod.desc (𝟙 W) q') (pullback.fst w f) =
           (e'.inv ≫ pullback.fst q' (pullback.fst w f)) ≫ coprod.inr ∧
         b ≫ pullback.snd (coprod.desc (𝟙 W) q') (pullback.fst w f) =
@@ -233,7 +233,7 @@ theorem exists_affine_etale_coproduct_pullback_iso {n : ℕ}
       (by simp only [Category.assoc, hinr]; rw [pullback.condition]),
       pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
   -- the two summands pull back to the two Cartesian squares the van Kampen property wants
-  have hP₁ : IsPullback (pullback.fst w f) (𝟙 (pullback w f : Scheme.{u}))
+  have hP₁ : IsPullback (pullback.fst w f) (𝟙 (Limits.pullback w f : Scheme.{u}))
       ((coprod.inl : W ⟶ (W ⨿ V' : Scheme.{u})) ≫ coprod.desc (𝟙 W) q') (pullback.fst w f) := by
     rw [hinl]
     exact (IsPullback.of_horiz_isIso (CommSq.mk (by simp))).flip
@@ -256,16 +256,16 @@ theorem exists_affine_etale_coproduct_pullback_iso {n : ℕ}
       (pullback.fst (coprod.desc (𝟙 W) q') (pullback.fst w f))
       ha₁.symm hb₁.symm).mpr ⟨sq₁, sq₂⟩
   obtain ⟨hcolB⟩ : Nonempty (IsColimit (BinaryCofan.mk s
-      (sectionComplement (pullback.snd p (pullback.snd w f)) s hs).ι)) := by
+      (AlgebraicGeometry.sectionComplement (pullback.snd p (pullback.snd w f)) s hs).ι)) := by
     refine nonempty_isColimit_binaryCofanMk_of_isCompl s _ ?_
     rw [Scheme.Opens.opensRange_ι]
-    exact isCompl_opensRange_sectionComplement (pullback.snd p (pullback.snd w f)) s hs
+    exact AlgebraicGeometry.isCompl_opensRange_sectionComplement (pullback.snd p (pullback.snd w f)) s hs
   have hA : a ≫ (hcolA.coconePointUniqueUpToIso hcolB).hom = s :=
     hcolA.comp_coconePointUniqueUpToIso_hom hcolB ⟨WalkingPair.left⟩
   have hB : b ≫ (hcolA.coconePointUniqueUpToIso hcolB).hom =
-      (sectionComplement (pullback.snd p (pullback.snd w f)) s hs).ι :=
+      (AlgebraicGeometry.sectionComplement (pullback.snd p (pullback.snd w f)) s hs).ι :=
     hcolA.comp_coconePointUniqueUpToIso_hom hcolB ⟨WalkingPair.right⟩
-  refine ⟨(W ⨿ V' : Scheme.{u}), coprod.desc (𝟙 W) q', etale_coprod _ _ inferInstance hq',
+  refine ⟨(W ⨿ V' : Scheme.{u}), coprod.desc (𝟙 W) q', AlgebraicGeometry.etale_coprod _ _ inferInstance hq',
     inferInstance, hcolA.coconePointUniqueUpToIso hcolB, ?_⟩
   refine hcolA.hom_ext ?_
   rintro ⟨(_ | _)⟩
@@ -294,13 +294,13 @@ theorem essSurjAffineEtalePullbackBounded_succ (hdesc : EtaleDescentAlongAffineC
     EssSurjAffineEtalePullbackBounded.{u} (n + 1) := by
   intro X Y f hf hX hY U p hp hU hdeg
   obtain ⟨_, -, -⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hf
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hf
   -- Tag 04DW with an affine dominating scheme
   obtain ⟨W, w, hw, hWaff, k₀, hk₀surj, hk₀⟩ :=
     EtaleCohomology.exists_affine_etale_surjective_pullback f
       (EtaleCohomology.isHomeomorph_base_of_universalHomeomorphism f).isClosedEmbedding p hp
   -- read the domination over `pullback w f` rather than over `pullback f w`
-  obtain ⟨k, hksurj, hk⟩ : ∃ k : (pullback w f : Scheme.{u}) ⟶ U,
+  obtain ⟨k, hksurj, hk⟩ : ∃ k : (Limits.pullback w f : Scheme.{u}) ⟶ U,
       Surjective k ∧ k ≫ p = pullback.snd w f :=
     ⟨(pullbackSymmetry w f).hom ≫ k₀, inferInstance, by
       rw [Category.assoc, hk₀, pullbackSymmetry_hom_comp_fst]⟩
@@ -312,7 +312,7 @@ theorem essSurjAffineEtalePullbackBounded_succ (hdesc : EtaleDescentAlongAffineC
     rintro x ⟨u, rfl⟩
     obtain ⟨t, ht⟩ := hksurj.surj u
     refine ⟨t, ?_⟩
-    simpa [ht] using (congrArg (fun m : (pullback w f : Scheme.{u}) ⟶ X ↦ m.base t) hk).symm
+    simpa [ht] using (congrArg (fun m : (Limits.pullback w f : Scheme.{u}) ⟶ X ↦ m.base t) hk).symm
   -- the descent of `V''` from `W` to `Y`
   obtain ⟨V, q, hq, eU, heU⟩ :=
     hdesc f hf hX hY W w hw hWaff U p hp hU himg V'' v'' hv'' hV''aff e he
@@ -334,7 +334,7 @@ and surjective morphism of schemes is an equivalence from the schemes étale ove
 the schemes étale over the source. -/
 theorem etalePullback_isEquivalence_of_etaleDescentAlongAffineCover
     (hdesc : EtaleDescentAlongAffineCover.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f]
-    [UniversallyInjective f] [Surjective f] :
+    [AlgebraicGeometry.UniversallyInjective f] [Surjective f] :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
     letI : MorphismProperty.IsStableUnderBaseChangeAlong
@@ -343,8 +343,8 @@ theorem etalePullback_isEquivalence_of_etaleDescentAlongAffineCover
     (show Y.Etale ⥤ X.Etale from
       MorphismProperty.Over.pullback
         (@Etale : MorphismProperty Scheme.{u}) ⊤ f).IsEquivalence :=
-  have : UniversalHomeomorphism f :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
+  have : AlgebraicGeometry.UniversalHomeomorphism f :=
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
       ⟨inferInstance, inferInstance, inferInstance⟩
   etalePullback_isEquivalence_of_forall_exists_pullback_iso f
     (exists_etale_pullback_iso_of_essSurjAffine

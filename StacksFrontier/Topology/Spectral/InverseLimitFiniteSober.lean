@@ -32,6 +32,7 @@ Note that functoriality of the transition maps (`f le_rfl = id` and
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 open Filter Set Topology TopologicalSpace
@@ -195,3 +196,4 @@ theorem spectralSpace_inverseLimit [Nonempty I] [IsDirectedOrder I] [∀ i, Fini
     .of_isTopologicalBasis' hbasis fun p => by simpa using hc p p
   have : QuasiSeparatedSpace (inverseLimit f) := .of_isTopologicalBasis hbasis hc
   constructor
+end Stacks

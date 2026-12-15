@@ -56,7 +56,7 @@ standard model of the derived categories. -/
 theorem affineLineKummerGenerator (k : Type u) [Field k] : AffineLineKummerGenerator k := by
   intro N hN0 hN ht Ω _ _ x hx y
   have : NeZero N := ⟨hN0⟩
-  set g := (Scheme.pointSmallEtale x).toPresheafFiber ((opensToEtale (affineLine k)).obj ⊤) y
+  set g := (Scheme.pointSmallEtale x).toPresheafFiber ((AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤) y
     (kummerTarget (punctured k).ι N).obj
     (localKummerClass (punctured k).ι hN0 hN ⊤ (coordinate k) ht) with hg
   have hinj : Function.Injective (fun n : ZMod N => n.val • g) := by

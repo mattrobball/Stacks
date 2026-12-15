@@ -83,7 +83,8 @@ rest on the affine-local description of the ideal.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open scoped TensorProduct
 
 universe u
@@ -130,12 +131,12 @@ sections of a module: the canonical map `𝒪_X ⟶ K_X`, read in `RingCat`. -/
 abbrev toTotalQuotientRingSheaf :
     Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf ⟶
       Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-        X.totalQuotientSheaf :=
+        (Scheme.totalQuotientSheaf X) :=
   Stacks.Sheaves.RingedToposModules.commRingSheafMap (Opens.grothendieckTopology X)
-    X.toTotalQuotientSheaf.hom
+    (Scheme.toTotalQuotientSheaf X).hom
     (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
     (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-      X.totalQuotientSheaf).property
+      (Scheme.totalQuotientSheaf X)).property
 
 /-- The sheaf `K_X(L)` of meromorphic sections of `L`, read as a sheaf of `𝒪_X`-modules by
 restriction of scalars along `𝒪_X ⟶ K_X`. -/
@@ -167,16 +168,16 @@ theorem toMeromorphicSectionSheafAsModule_val_app_apply
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf))
     (V : (Opens X)ᵒᵖ) (x : L.val.obj V) :
     ((toMeromorphicSectionSheafAsModule X L).val.app V).hom x =
-      letI := (X.toTotalQuotientSheaf.hom.app V).hom.toAlgebra
+      letI := ((Scheme.toTotalQuotientSheaf X).hom.app V).hom.toAlgebra
       (CategoryTheory.toSheafify (Opens.grothendieckTopology X)
-          ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRings X.toTotalQuotientSheaf.hom).obj
+          ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRings (Scheme.toTotalQuotientSheaf X).hom).obj
             L.val).presheaf).app V
-        ((1 : X.totalQuotientSheaf.obj.obj V) ⊗ₜ[X.sheaf.obj.obj V] x) :=
+        ((1 : (Scheme.totalQuotientSheaf X).obj.obj V) ⊗ₜ[X.sheaf.obj.obj V] x) :=
   (congrArg (fun φ => (φ.val.app V).hom x)
     (Stacks.Sheaves.ChangeOfRings.changeOfRingsRestrictScalarsAdjunction_unit_app
       (Opens.grothendieckTopology X) (toTotalQuotientSheaf X.sheaf) L)).trans
-    (letI := (X.toTotalQuotientSheaf.hom.app V).hom.toAlgebra
-    Stacks.PresheafOfModules.ChangeOfRings.unitApp_apply X.toTotalQuotientSheaf.hom _ V x)
+    (letI := ((Scheme.toTotalQuotientSheaf X).hom.app V).hom.toAlgebra
+    Stacks.PresheafOfModules.ChangeOfRings.unitApp_apply (Scheme.toTotalQuotientSheaf X).hom _ V x)
 
 /-- Multiplication by a meromorphic section `s` of `L`, as a map `𝒪_X ⟶ K_X(L)` of sheaves of
 `𝒪_X`-modules. -/
@@ -254,11 +255,12 @@ theorem denominatorIdeal_section_mono
     (hs : IsRegularMeromorphicSection X.sheaf L s) :
     Mono (denominatorIdealMul X L s) := by
   have hmul : Mono (meromorphicSectionMul X L s) := by
-    refine SheafOfModules.mono_of_forall_app_injective _ fun V a b hab => ?_
+    refine CategoryTheory.SheafOfModules.mono_of_forall_app_injective _ fun V a b hab => ?_
     refine toTotalQuotientSheaf_app_injective X V.unop
-      (SheafOfModules.app_injective_of_mono hs V ?_)
+      (CategoryTheory.SheafOfModules.app_injective_of_mono hs V ?_)
     exact (meromorphicSectionMul_val_app X L s V a).symm.trans
       (hab.trans (meromorphicSectionMul_val_app X L s V b))
   exact pullback.snd_of_mono
 
 end AlgebraicGeometry
+end Stacks

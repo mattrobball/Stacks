@@ -123,21 +123,21 @@ end Stacks.SheafOfModules.ExactSections
 
 namespace AlgebraicGeometry.FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type*} [Category* 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type*} [Category* 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **Every object of the associated étale site is covered by objects lying over affine schemes
 along flat morphisms.** The family is the cartesian lift of an affine open covering of the scheme
 below the object, which is a chosen étale covering family of the big site and consists of open
 immersions up to isomorphism. -/
-theorem exists_affine_flat_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.exists_affine_flat_etale_ofArrows (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (W : 𝒳) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳) (φ : ∀ j, y j ⟶ W),
-      (∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))) ∧
+      (∀ j, IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj (y j)))) ∧
         (∀ j, Flat (B.inclusion.map (p.map (φ j)).left)) ∧
-          Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS p .etale W := by
+          Sieve.ofArrows y φ ∈ Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale W := by
   classical
   let U := (B.inclusion.obj (p.obj W).left).affineOpenCover.openCover
-  obtain ⟨V, hV, ⟨α, hα⟩, β, hβ⟩ := exists_isCovering_tautologicallyEquivalent_openCover B
+  obtain ⟨V, hV, ⟨α, hα⟩, β, hβ⟩ := Stacks.AlgebraicGeometry.exists_isCovering_tautologicallyEquivalent_openCover B
     (p.obj W).left U
   have hVaff : ∀ j, IsAffine (B.inclusion.obj (V.X j)) := by
     intro j
@@ -153,7 +153,7 @@ theorem exists_affine_flat_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : �
     change Flat ((V.map B.inclusion).f j)
     rw [← he]
     infer_instance
-  have hVet : IsEtaleCovering ⟨(p.obj W).left, V⟩ := by
+  have hVet : Stacks.AlgebraicGeometry.IsEtaleCovering ⟨(p.obj W).left, V⟩ := by
     change (V.map B.inclusion).presieve₀ ∈ Scheme.precoverage @Etale _
     refine (Scheme.presieve₀_mem_precoverage_iff (V.map B.inclusion)).2 ⟨fun x => ?_, fun j => ?_⟩
     · obtain ⟨i, z, rfl⟩ := U.exists_eq x
@@ -163,10 +163,10 @@ theorem exists_affine_flat_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : �
     · obtain ⟨e, he⟩ := hβ j
       rw [← he]
       infer_instance
-  let Vobj (j : V.I₀) : BigFppfOver B S hS := Over.mk (V.f j ≫ (p.obj W).hom)
+  let Vobj (j : V.I₀) : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Over.mk (V.f j ≫ (p.obj W).hom)
   let vmap (j : V.I₀) : Vobj j ⟶ p.obj W := Over.homMk (V.f j)
   have hBcover : Sieve.ofArrows Vobj vmap ∈
-      BigFppfOver.baseOverTopology B S hS .etale (p.obj W) := by
+      Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS .etale (p.obj W) := by
     change Sieve.ofArrows Vobj vmap ∈ (B.etaleTopology.over (B.obj hS)) (p.obj W)
     rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
     change Sieve.ofArrows V.X V.f ∈ B.etaleTopology (p.obj W).left
@@ -185,7 +185,7 @@ theorem exists_affine_flat_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : �
     refine (Sieve.mem_ofArrows_iff _ _ _).2 ⟨j, eqToHom (hdom j).symm, ?_⟩
     simp [hfac j]
   have : p.IsFibered := hp.isFibered
-  have heq : ∀ {V₁ V₂ : BigFppfOver B S hS} (h : V₁ = V₂) (m : V₂ ⟶ p.obj W),
+  have heq : ∀ {V₁ V₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (h : V₁ = V₂) (m : V₂ ⟶ p.obj W),
       Flat (B.inclusion.map m.left) → Flat (B.inclusion.map (eqToHom h ≫ m).left) := by
     rintro _ _ rfl m hm
     simpa using hm
@@ -194,9 +194,9 @@ theorem exists_affine_flat_etale_ofArrows (hp : p.IsFiberedInGroupoids) (W : �
     exact hVaff j
   · rw [hfac j]
     exact heq (hdom j) (vmap j) (hVflat j)
-  · refine (Functor.isInheritedTopology_inheritedTopology p
-      (BigFppfOver.baseOverTopology B S hS .etale) y φ fun j => hp.isStronglyCartesian (φ j)).2 ?_
-    refine (BigFppfOver.baseOverTopology B S hS .etale).superset_covering ?_ hBcover
+  · refine (Stacks.CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS .etale) y φ fun j => hp.isStronglyCartesian (φ j)).2 ?_
+    refine (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS .etale).superset_covering ?_ hBcover
     intro Z g hg
     rw [Sieve.mem_ofArrows_iff] at hg
     obtain ⟨j, a, rfl⟩ := hg
@@ -207,24 +207,24 @@ end AlgebraicGeometry.FibredSite
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : AlgebraicStacks.{u, w} B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **A sieve on a flat object containing every arrow out of a flat object lying over an affine
 scheme is a covering sieve** of the étale site of `𝒳`, and so of every finer site. -/
-theorem mem_associatedTopology_of_forall_flatObject_isAffine {x : 𝒳.val.val.obj}
-    (hx : flatObject B S hS 𝒳.val x) (T : Sieve x)
-    (hT : ∀ ⦃y : 𝒳.val.val.obj⦄ (f : y ⟶ x), flatObject B S hS 𝒳.val y →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) → T f) :
-    T ∈ BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale x := by
-  obtain ⟨I, y, φ, haff, hflat, hcov⟩ := FibredSite.exists_affine_flat_etale_ofArrows B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.mem_associatedTopology_of_forall_flatObject_isAffine {x : 𝒳.val.val.obj}
+    (hx : Stacks.AlgebraicGeometry.Stack.flatObject B S hS 𝒳.val x) (T : Sieve x)
+    (hT : ∀ ⦃y : 𝒳.val.val.obj⦄ (f : y ⟶ x), Stacks.AlgebraicGeometry.Stack.flatObject B S hS 𝒳.val y →
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) → T f) :
+    T ∈ Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale x := by
+  obtain ⟨I, y, φ, haff, hflat, hcov⟩ := Stacks.AlgebraicGeometry.FibredSite.exists_affine_flat_etale_ofArrows B S hS
     𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x
   refine GrothendieckTopology.superset_covering _ ?_ hcov
   rintro Z g ⟨Z', a, b, ⟨j⟩, rfl⟩
-  exact T.downward_closed (hT (φ j) (flatObject_of_flat B S hS 𝒳 (φ j) (hflat j) hx) (haff j)) a
+  exact T.downward_closed (hT (φ j) (Stacks.AlgebraicGeometry.Stack.flatObject_of_flat B S hS 𝒳 (φ j) (hflat j) hx) (haff j)) a
 
 /-- The sieve of the arrows along which a section of a sheaf of modules restricts to zero. -/
-private def vanishingSieve {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
+private def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.vanishingSieve {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} {M : SheafOfModules.{u} R} {U : C}
     (s : M.val.obj (op U)) : Sieve U where
   arrows _ g := M.val.map g.op s = 0
@@ -236,12 +236,12 @@ private def vanishingSieve {C : Type u'} [Category.{v'} C] {J : GrothendieckTopo
     exact LinearMap.map_zero _
 
 /-- A section vanishes if it vanishes locally on each member of a covering family. -/
-private theorem eq_zero_of_forall_pullback_vanishingSieve_mem {C : Type u'} [Category.{v'} C]
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.eq_zero_of_forall_pullback_vanishingSieve_mem {C : Type u'} [Category.{v'} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} [HasSheafify J AddCommGrpCat.{u}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] {M : SheafOfModules.{u} R} {U : C}
     (s : M.val.obj (op U)) (E : PreZeroHypercover.{w} U) (hE : Sieve.generate E.presieve₀ ∈ J U)
-    (h : ∀ i, (vanishingSieve s).pullback (E.f i) ∈ J (E.X i)) : s = 0 := by
-  refine Stacks.SheafOfModules.eq_zero_of_locally_eq_zero s (J.transitive hE (vanishingSieve s) ?_)
+    (h : ∀ i, (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.vanishingSieve s).pullback (E.f i) ∈ J (E.X i)) : s = 0 := by
+  refine Stacks.SheafOfModules.eq_zero_of_locally_eq_zero s (J.transitive hE (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.vanishingSieve s) ?_)
     fun _ g hg => hg
   rintro Y g ⟨Y', a, b, ⟨i⟩, rfl⟩
   rw [Sieve.pullback_comp]
@@ -253,11 +253,11 @@ contains a finite family of affine objects whose rings of functions are jointly 
 over the ring of the base; over affine objects the sections of a quasi-coherent module are a base
 change of each other (**Descent, Proposition 03DX**), and membership in an image descends along a
 faithfully flat base change. This is the descent half of **Stacks 03DW**. -/
-theorem surjective_app_of_epi_of_isAffineOver
-    {P N : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.surjective_app_of_epi_of_isAffineOver
+    {P N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf)}
-    (hP : P.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (b : P ⟶ N) [Epi b]
-    {x : 𝒳.val.val.obj} (hx : IsAffineOver B S hS (𝒳.val.val.p.obj x)) :
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (b : P ⟶ N) [Epi b]
+    {x : 𝒳.val.val.obj} (hx : Stacks.AlgebraicGeometry.IsAffineOver B S hS (𝒳.val.val.p.obj x)) :
     Function.Surjective (b.val.app (op x)) := by
   classical
   intro n
@@ -265,24 +265,24 @@ theorem surjective_app_of_epi_of_isAffineOver
   let hp := 𝒳.val.isFiberedInGroupoids
   obtain ⟨R, hR, hRn⟩ := Stacks.SheafOfModules.ExactSections.exists_covering_restrict_eq_of_epi b n
   have hS' : (Sieve.overEquiv (Over.mk (𝟙 x))).symm R ∈
-      ((BigFppfOver.associatedTopology B S hS p .fppf).over x) (Over.mk (𝟙 x)) := by
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) (Over.mk (𝟙 x)) := by
     rw [GrothendieckTopology.mem_over_iff]
     simpa using hR
   obtain ⟨k, Y, a, haff, hmem, -, hfppf⟩ :=
-    FibredSite.exists_finite_affine_fppf_ofArrows_le_over B S hS p hp (𝟙 x) hx _ hS'
-  let A := FibredSite.objRing B S hS p x
-  let Bi : Fin k → Type u := fun i => FibredSite.objRing B S hS p (Y i).left
-  let (i : Fin k) : Algebra A (Bi i) := FibredSite.objAlgebra B S hS p (a i).left
-  let (i : Fin k) : Algebra Γ((BigFppfOver.toScheme B S hS).obj (p.obj (Over.mk (𝟙 x)).left), ⊤)
-      Γ((BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left), ⊤) :=
-    FibredSite.objAlgebra B S hS p (a i).left
+    Stacks.AlgebraicGeometry.FibredSite.exists_finite_affine_fppf_ofArrows_le_over B S hS p hp (𝟙 x) hx _ hS'
+  let A := Stacks.AlgebraicGeometry.FibredSite.objRing B S hS p x
+  let Bi : Fin k → Type u := fun i => Stacks.AlgebraicGeometry.FibredSite.objRing B S hS p (Y i).left
+  let (i : Fin k) : Algebra A (Bi i) := Stacks.AlgebraicGeometry.FibredSite.objAlgebra B S hS p (a i).left
+  let (i : Fin k) : Algebra Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj (Over.mk (𝟙 x)).left), ⊤)
+      Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left), ⊤) :=
+    Stacks.AlgebraicGeometry.FibredSite.objAlgebra B S hS p (a i).left
   have : Module.FaithfullyFlat A (∀ i, Bi i) :=
-    FibredSite.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage B S hS p Y a hx haff
+    Stacks.AlgebraicGeometry.FibredSite.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage B S hS p Y a hx haff
       hfppf (fun _ => rfl)
-  let := FibredSite.objModule B S hS p hp P x
-  let := FibredSite.objModule B S hS p hp N x
-  let (i : Fin k) := FibredSite.objModule B S hS p hp P (Y i).left
-  let (i : Fin k) := FibredSite.objModule B S hS p hp N (Y i).left
+  let := Stacks.AlgebraicGeometry.FibredSite.objModule B S hS p hp P x
+  let := Stacks.AlgebraicGeometry.FibredSite.objModule B S hS p hp N x
+  let (i : Fin k) := Stacks.AlgebraicGeometry.FibredSite.objModule B S hS p hp P (Y i).left
+  let (i : Fin k) := Stacks.AlgebraicGeometry.FibredSite.objModule B S hS p hp N (Y i).left
   let (i : Fin k) : Module A (P.val.obj (op (Y i).left)) :=
     Module.compHom _ (algebraMap A (Bi i))
   let (i : Fin k) : Module A (N.val.obj (op (Y i).left)) :=
@@ -299,53 +299,53 @@ theorem surjective_app_of_epi_of_isAffineOver
     { toFun := b.val.app (op (Y i).left)
       map_add' := map_add _
       map_smul' := fun c m => (b.val.app (op (Y i).left)).hom.map_smul c m }
-  obtain ⟨q, hq⟩ := Module.BaseChange.mem_range_of_forall_mem_range_of_liftBaseChange A Bi bT bW
-    (fun i => FibredSite.restrictionLinear P (a i).left)
-    (fun i => FibredSite.restrictionLinear N (a i).left)
+  obtain ⟨q, hq⟩ := Stacks.Module.BaseChange.mem_range_of_forall_mem_range_of_liftBaseChange A Bi bT bW
+    (fun i => Stacks.AlgebraicGeometry.FibredSite.restrictionLinear P (a i).left)
+    (fun i => Stacks.AlgebraicGeometry.FibredSite.restrictionLinear N (a i).left)
     (fun i q => (PresheafOfModules.naturality_apply b.val (a i).left.op q).symm)
-    (fun i => (FibredSite.bijective_liftBaseChange_of_eq_restriction P hP (a i).left hx (haff i)
+    (fun i => (Stacks.AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_eq_restriction P hP (a i).left hx (haff i)
       _ fun _ => rfl).2)
-    (fun i => (FibredSite.bijective_liftBaseChange_of_eq_restriction N hN (a i).left hx (haff i)
+    (fun i => (Stacks.AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_eq_restriction N hN (a i).left hx (haff i)
       _ fun _ => rfl).1)
     (n := n) fun i => hRn (a i).left ((Sieve.overEquiv_symm_iff _ _).1 (hmem i))
   exact ⟨q, hq⟩
 
 /-- The restriction of quasi-coherent modules to the sheaves of modules of one of the associated
 sites changes no presheaf of modules and no map between them, so it is additive. -/
-instance additive_toSiteModules (τ : SiteKind) :
-    (FibredSite.toSiteModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
+instance _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.additive_toSiteModules (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    (Stacks.AlgebraicGeometry.FibredSite.toSiteModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids τ).Additive where
   map_add := rfl
 
 /-- The short complex of sheaves of modules on the site of `τ` underlying a short complex of
 quasi-coherent modules. -/
-abbrev siteShortComplex (τ : SiteKind) {F G H : quasicoherentModules B S hS 𝒳} (α : F ⟶ G)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.siteShortComplex (τ : Stacks.AlgebraicGeometry.SiteKind) {F G H : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳} (α : F ⟶ G)
     (β : G ⟶ H) (w : α ≫ β = 0) :
-    ShortComplex (SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
+    ShortComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids τ)) :=
   (ShortComplex.mk α β w).map
-    (FibredSite.toSiteModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ)
+    (Stacks.AlgebraicGeometry.FibredSite.toSiteModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ)
 
 variable {B S hS 𝒳}
 
 /-- **Exactness in `QCoh(𝒪_𝒳)` gives exactness on sections over flat affine objects.** -/
-theorem exists_eq_of_exact_of_flatObject {F G H : quasicoherentModules B S hS 𝒳} {α : F ⟶ G}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.exists_eq_of_exact_of_flatObject {F G H : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳} {α : F ⟶ G}
     {β : G ⟶ H} {w : α ≫ β = 0} (hex : (ShortComplex.mk α β w).Exact) {x : 𝒳.val.val.obj}
-    (hx : flatObject B S hS 𝒳.val x)
-    (haff : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)))
+    (hx : Stacks.AlgebraicGeometry.Stack.flatObject B S hS 𝒳.val x)
+    (haff : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)))
     (g : G.obj.val.obj (op x)) (hg : β.hom.val.app (op x) g = 0) :
     ∃ f : F.obj.val.obj (op x), α.hom.val.app (op x) f = g := by
   have : Epi (kernel.lift β α w) := (ShortComplex.mk α β w).exact_iff_epi_kernel_lift.1 hex
-  have : (quasicoherentInclusion B S hS 𝒳).IsLeftAdjoint :=
-    (coheratorAdjunction B S hS 𝒳).isLeftAdjoint
-  obtain ⟨hinj, hrange⟩ := injective_and_range_eq_ker_of_isLimit_kernelFork B S hS 𝒳 β
+  have : (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentInclusion B S hS 𝒳).IsLeftAdjoint :=
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.coheratorAdjunction B S hS 𝒳).isLeftAdjoint
+  obtain ⟨hinj, hrange⟩ := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.injective_and_range_eq_ker_of_isLimit_kernelFork B S hS 𝒳 β
     (kernelIsKernel β) x hx
   obtain ⟨κ, hκ⟩ : g ∈ LinearMap.range ((kernel.ι β).hom.val.app (op x)).hom := by
     change g ∈ LinearMap.range ((KernelFork.ofι (kernel.ι β) (kernel.condition β)).ι.hom.val.app
       (op x)).hom
     rwa [hrange]
-  obtain ⟨f, hf⟩ := surjective_app_of_epi_of_isAffineOver B S hS 𝒳 F.property (kernel β).property
-    ((quasicoherentInclusion B S hS 𝒳).map (kernel.lift β α w)) haff κ
+  obtain ⟨f, hf⟩ := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.surjective_app_of_epi_of_isAffineOver B S hS 𝒳 F.property (kernel β).property
+    ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentInclusion B S hS 𝒳).map (kernel.lift β α w)) haff κ
   refine ⟨f, ?_⟩
   have h1 : α.hom.val.app (op x) f =
       (kernel.ι β).hom.val.app (op x) ((kernel.lift β α w).hom.val.app (op x) f) :=
@@ -359,30 +359,30 @@ open Stacks.SheafOfModules.ExactSections in
 covering by flat objects, the class of a cycle; on a flat object over an affine scheme that cycle
 is a boundary, by `AlgebraicGeometry.Stack.AlgebraicStacks.exists_eq_of_exact_of_flatObject`; and
 such objects cover every flat object. -/
-theorem isParasitic_homology_of_exact (τ : SiteKind)
-    (hτ : BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale ≤
-      BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)
-    {F G H : quasicoherentModules B S hS 𝒳} {α : F ⟶ G} {β : G ⟶ H} {w : α ≫ β = 0}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isParasitic_homology_of_exact (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (hτ : Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale ≤
+      Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)
+    {F G H : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳} {α : F ⟶ G} {β : G ⟶ H} {w : α ≫ β = 0}
     (hex : (ShortComplex.mk α β w).Exact) :
-    IsParasitic B S hS 𝒳 τ (siteShortComplex B S hS 𝒳 τ α β w).homology.val := by
+    Stacks.AlgebraicGeometry.Stack.IsParasitic B S hS 𝒳 τ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.siteShortComplex B S hS 𝒳 τ α β w).homology.val := by
   intro x hx
-  let T := siteShortComplex B S hS 𝒳 τ α β w
-  let J := BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ
+  let T := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.siteShortComplex B S hS 𝒳 τ α β w
+  let J := Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ
   suffices key : ∀ h : T.homology.val.obj (op x), h = 0 from
     ⟨fun h₁ h₂ => (key h₁).trans (key h₂).symm⟩
   intro h
   obtain ⟨R, hR, hRh⟩ := exists_covering_restrict_eq_of_epi T.homologyπ h
   obtain ⟨E, hEflat, hEcov, hEle⟩ :=
-    exists_flatObject_covering_le_of_mem_associatedTopology B S hS 𝒳 τ hx R hR
-  refine eq_zero_of_forall_pullback_vanishingSieve_mem h E hEcov fun i => hτ _
-    (mem_associatedTopology_of_forall_flatObject_isAffine B S hS 𝒳 (hEflat i) _
+    Stacks.AlgebraicGeometry.Stack.exists_flatObject_covering_le_of_mem_associatedTopology B S hS 𝒳 τ hx R hR
+  refine Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.eq_zero_of_forall_pullback_vanishingSieve_mem h E hEcov fun i => hτ _
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.mem_associatedTopology_of_forall_flatObject_isAffine B S hS 𝒳 (hEflat i) _
       fun v e hv hva => ?_)
   obtain ⟨c, hc⟩ := hRh (E.f i) (hEle _ _ (E.presieve₀_f i))
   let c' := T.cycles.val.map e.op c
   have hk : T.iCycles.val.app (op v) c' ∈ LinearMap.ker (T.g.val.app (op v)).hom := by
     rw [← (iCycles_app_injective_and_range T (op v)).2]
     exact ⟨c', rfl⟩
-  obtain ⟨f, hf⟩ := exists_eq_of_exact_of_flatObject hex hv hva _ hk
+  obtain ⟨f, hf⟩ := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.exists_eq_of_exact_of_flatObject hex hv hva _ hk
   have hc' : c' = T.toCycles.val.app (op v) f :=
     (iCycles_app_injective_and_range T (op v)).1
       (hf.symm.trans (iCycles_app_toCycles_app T (op v) f).symm)
@@ -403,27 +403,27 @@ an injection onto the kernel of `β`, let `α' : 𝓕 ⟶ 𝓚` lift `α`, and l
 `α'` and be an epimorphism of modules. If the homology of `𝓕 ⟶ 𝓖 ⟶ 𝓗` in `Mod(𝒳_τ, 𝒪_𝒳)`, for a
 topology `τ` coarser than the fppf one, is parasitic, then so is `𝓒`: a section of `𝓒` at a flat
 object comes locally from a section of `𝓚`, that is from a cycle, which is locally a boundary. -/
-theorem isParasitic_of_isParasitic_homology (τ : SiteKind)
-    {F G H Kq Cq : quasicoherentModules B S hS 𝒳} {α : F ⟶ G} {β : G ⟶ H} {w : α ≫ β = 0}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isParasitic_of_isParasitic_homology (τ : Stacks.AlgebraicGeometry.SiteKind)
+    {F G H Kq Cq : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳} {α : F ⟶ G} {β : G ⟶ H} {w : α ≫ β = 0}
     (ι : Kq ⟶ G) (α' : F ⟶ Kq) (hα' : α' ≫ ι = α)
-    (hK : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
+    (hK : ∀ x : 𝒳.val.val.obj, Stacks.AlgebraicGeometry.Stack.flatObject B S hS 𝒳.val x →
       Function.Injective (ι.hom.val.app (op x)).hom ∧
         LinearMap.range (ι.hom.val.app (op x)).hom = LinearMap.ker (β.hom.val.app (op x)).hom)
-    (π : Kq ⟶ Cq) (hπ : α' ≫ π = 0) [Epi ((quasicoherentInclusion B S hS 𝒳).map π)]
-    (hpar : IsParasitic B S hS 𝒳 τ (siteShortComplex B S hS 𝒳 τ α β w).homology.val) :
-    IsParasitic B S hS 𝒳 .fppf Cq.obj.val := by
-  let T := siteShortComplex B S hS 𝒳 τ α β w
-  let Jf := BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf
-  let Jτ := BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ
+    (π : Kq ⟶ Cq) (hπ : α' ≫ π = 0) [Epi ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentInclusion B S hS 𝒳).map π)]
+    (hpar : Stacks.AlgebraicGeometry.Stack.IsParasitic B S hS 𝒳 τ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.siteShortComplex B S hS 𝒳 τ α β w).homology.val) :
+    Stacks.AlgebraicGeometry.Stack.IsParasitic B S hS 𝒳 .fppf Cq.obj.val := by
+  let T := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.siteShortComplex B S hS 𝒳 τ α β w
+  let Jf := Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf
+  let Jτ := Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ
   intro x hx
   suffices key : ∀ c : Cq.obj.val.obj (op x), c = 0 from
     ⟨fun c₁ c₂ => (key c₁).trans (key c₂).symm⟩
   intro c
   obtain ⟨R, hR, hRc⟩ := exists_covering_restrict_eq_of_epi
-    ((quasicoherentInclusion B S hS 𝒳).map π) c
+    ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentInclusion B S hS 𝒳).map π) c
   obtain ⟨E, hEflat, hEcov, hEle⟩ :=
-    exists_flatObject_covering_le_of_mem_associatedTopology B S hS 𝒳 .fppf hx R hR
-  refine eq_zero_of_forall_pullback_vanishingSieve_mem c E hEcov fun j => ?_
+    Stacks.AlgebraicGeometry.Stack.exists_flatObject_covering_le_of_mem_associatedTopology B S hS 𝒳 .fppf hx R hR
+  refine Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.eq_zero_of_forall_pullback_vanishingSieve_mem c E hEcov fun j => ?_
   obtain ⟨κ, hκ⟩ := hRc (E.f j) (hEle _ _ (E.presieve₀_f j))
   obtain ⟨c', hc'⟩ : ι.hom.val.app (op (E.X j)) κ ∈
       LinearMap.range (T.iCycles.val.app (op (E.X j))).hom := by
@@ -437,11 +437,11 @@ theorem isParasitic_of_isParasitic_homology (τ : SiteKind)
     (ShortComplex.mk T.toCycles T.homologyπ T.toCycles_comp_homologyπ)
     (ShortComplex.exact_of_g_is_cokernel _ T.homologyIsCokernel) c' hπ'
   obtain ⟨E₂, hE₂flat, hE₂cov, hE₂le⟩ :=
-    exists_flatObject_covering_le_of_mem_associatedTopology B S hS 𝒳 τ (hEflat j) W₂ hW₂
-  refine BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p τ _
+    Stacks.AlgebraicGeometry.Stack.exists_flatObject_covering_le_of_mem_associatedTopology B S hS 𝒳 τ (hEflat j) W₂ hW₂
+  refine Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p τ _
     (Jτ.superset_covering ?_ hE₂cov)
   rintro V e ⟨V', a₂, b₂, ⟨l⟩, rfl⟩
-  refine ((vanishingSieve c).pullback (E.f j)).downward_closed ?_ a₂
+  refine ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.vanishingSieve c).pullback (E.f j)).downward_closed ?_ a₂
   obtain ⟨t, ht⟩ := hW₂s (E₂.f l) (hE₂le _ _ (E₂.presieve₀_f l))
   let g₂ := (E₂.f l).op
   have e1 : ι.hom.val.app (op (E₂.X l)) (Kq.obj.val.map g₂ κ) =
@@ -474,21 +474,21 @@ theorem isParasitic_of_isParasitic_homology (τ : SiteKind)
 /-- **Parasitic homology in `Mod(𝒳_τ, 𝒪_𝒳)` gives exactness in `QCoh(𝒪_𝒳)`**, for a topology `τ`
 coarser than the fppf one. The cokernel in `QCoh(𝒪_𝒳)` of the map from `𝓕` to the kernel of `β` is
 quasi-coherent and parasitic (`isParasitic_of_isParasitic_homology`), hence zero. -/
-theorem exact_of_isParasitic_homology (τ : SiteKind)
-    {F G H : quasicoherentModules B S hS 𝒳} {α : F ⟶ G} {β : G ⟶ H} {w : α ≫ β = 0}
-    (hpar : IsParasitic B S hS 𝒳 τ (siteShortComplex B S hS 𝒳 τ α β w).homology.val) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.exact_of_isParasitic_homology (τ : Stacks.AlgebraicGeometry.SiteKind)
+    {F G H : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳} {α : F ⟶ G} {β : G ⟶ H} {w : α ≫ β = 0}
+    (hpar : Stacks.AlgebraicGeometry.Stack.IsParasitic B S hS 𝒳 τ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.siteShortComplex B S hS 𝒳 τ α β w).homology.val) :
     (ShortComplex.mk α β w).Exact := by
-  let i := quasicoherentInclusion B S hS 𝒳
-  have : i.IsLeftAdjoint := (coheratorAdjunction B S hS 𝒳).isLeftAdjoint
-  have hC := isParasitic_of_isParasitic_homology τ (kernel.ι β) (kernel.lift β α w)
+  let i := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentInclusion B S hS 𝒳
+  have : i.IsLeftAdjoint := (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.coheratorAdjunction B S hS 𝒳).isLeftAdjoint
+  have hC := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isParasitic_of_isParasitic_homology τ (kernel.ι β) (kernel.lift β α w)
     (kernel.lift_ι β α w)
-    (fun x hx => injective_and_range_eq_ker_of_isLimit_kernelFork B S hS 𝒳 β (kernelIsKernel β)
+    (fun x hx => Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.injective_and_range_eq_ker_of_isLimit_kernelFork B S hS 𝒳 β (kernelIsKernel β)
       x hx)
     (cokernel.π (kernel.lift β α w)) (cokernel.condition _) hpar
-  have : (i.obj (cokernel (kernel.lift β α w))).IsQuasicoherentOnSite :=
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite (i.obj (cokernel (kernel.lift β α w)))) :=
     (cokernel (kernel.lift β α w)).property
   have h0 : 𝟙 (i.obj (cokernel (kernel.lift β α w))) = 0 :=
-    eq_zero_of_isQuasicoherentOnSite_of_isParasitic B S hS 𝒳
+    Stacks.AlgebraicGeometry.Stack.eq_zero_of_isQuasicoherentOnSite_of_isParasitic B S hS 𝒳
       (T := i.obj (cokernel (kernel.lift β α w))) hC _
   have hz : IsZero (cokernel (kernel.lift β α w)) := by
     rw [IsZero.iff_id_eq_zero]
@@ -508,20 +508,20 @@ The abelian structure of `QCoh(𝒪_𝒳)` is
 computed in `Mod(𝒳_τ, 𝒪_𝒳)` is the homology of the complex `𝓕 ⟶ 𝓖 ⟶ 𝓗` regarded as a complex of
 sheaves of modules on the site of `τ` (**Stacks 06TP**), and parasitic is **Stacks 0773**. -/
 @[stacks 0776]
-theorem tfae_exact_isParasitic_homology {F G H : quasicoherentModules B S hS 𝒳} (α : F ⟶ G)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.tfae_exact_isParasitic_homology {F G H : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳} (α : F ⟶ G)
     (β : G ⟶ H) (w : α ≫ β = 0) :
     List.TFAE [(ShortComplex.mk α β w).Exact,
-      IsParasitic B S hS 𝒳 .etale ((ShortComplex.mk α β w).map
-        (FibredSite.toSiteModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+      Stacks.AlgebraicGeometry.Stack.IsParasitic B S hS 𝒳 .etale ((ShortComplex.mk α β w).map
+        (Stacks.AlgebraicGeometry.FibredSite.toSiteModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           .etale)).homology.val,
-      IsParasitic B S hS 𝒳 .fppf ((ShortComplex.mk α β w).map
-        (FibredSite.toSiteModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+      Stacks.AlgebraicGeometry.Stack.IsParasitic B S hS 𝒳 .fppf ((ShortComplex.mk α β w).map
+        (Stacks.AlgebraicGeometry.FibredSite.toSiteModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           .fppf)).homology.val] := by
-  tfae_have 1 → 2 := isParasitic_homology_of_exact .etale le_rfl
-  tfae_have 1 → 3 := isParasitic_homology_of_exact .fppf
-    (BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p .etale)
-  tfae_have 2 → 1 := exact_of_isParasitic_homology .etale
-  tfae_have 3 → 1 := exact_of_isParasitic_homology .fppf
+  tfae_have 1 → 2 := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isParasitic_homology_of_exact .etale le_rfl
+  tfae_have 1 → 3 := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isParasitic_homology_of_exact .fppf
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p .etale)
+  tfae_have 2 → 1 := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.exact_of_isParasitic_homology .etale
+  tfae_have 3 → 1 := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.exact_of_isParasitic_homology .fppf
   tfae_finish
 
 end AlgebraicGeometry.Stack.AlgebraicStacks

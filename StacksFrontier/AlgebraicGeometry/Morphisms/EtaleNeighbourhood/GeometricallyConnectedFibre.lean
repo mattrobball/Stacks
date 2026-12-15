@@ -38,36 +38,38 @@ field of an étale neighbourhood (Tag 02LF).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Connectedness of the fibre of a base change at a point is the connectedness of the
 pullback of the fibre over the residue field along the residue field extension. -/
-private lemma connectedSpace_fiber_iff_baseChange {P X S U : Scheme.{u}}
+private lemma connectedSpace_fiber_iff_baseChange {P X S U : AlgebraicGeometry.Scheme.{u}}
     {a : P ⟶ X} {b : P ⟶ U} {f : X ⟶ S} {g : U ⟶ S}
     (h : IsPullback a b f g) (y : U) : ConnectedSpace (b.fiber y) ↔
     ConnectedSpace (pullback (f.fiberToSpecResidueField (g y))
-      (Spec.map (g.residueFieldMap y)) : Scheme.{u}) :=
-  ((isPullback_fiberToSpecResidueField_of_isPullback h y).flip.isoIsPullback
+      (AlgebraicGeometry.Spec.map (g.residueFieldMap y)) : AlgebraicGeometry.Scheme.{u}) :=
+  ((AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback h y).flip.isoIsPullback
     _ _ (IsPullback.of_hasPullback _ _).flip).hom.homeomorph.connectedSpace_iff
 
 /-- Connectedness of a base change along a field extension only depends on the extension up to
 isomorphism of extensions. -/
 private lemma connectedSpace_pullback_of_algEquiv {k k' K : Type u}
     [Field k] [Field k'] [Field K] [Algebra k k'] [Algebra k K]
-    (e : k' ≃ₐ[k] K) {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    (e : k' ≃ₐ[k] K) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (h : ConnectedSpace (pullback f
-      (Spec.map (CommRingCat.ofHom (algebraMap k k'))) : Scheme.{u})) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) : AlgebraicGeometry.Scheme.{u})) :
     ConnectedSpace (pullback f
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) := by
-  let i : Spec (.of k') ⟶ Spec (.of K) := Spec.map e.symm.toRingEquiv.toCommRingCatIso.hom
-  have hi : Spec.map (CommRingCat.ofHom (algebraMap k k')) =
-      i ≫ Spec.map (CommRingCat.ofHom (algebraMap k K)) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}) := by
+  let i : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of K) := AlgebraicGeometry.Spec.map e.symm.toRingEquiv.toCommRingCatIso.hom
+  have hi : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) =
+      i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) := by
     dsimp [i]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     change (algebraMap k k') x = e.symm ((algebraMap k K) x)
@@ -83,8 +85,8 @@ if and only if the fibre at the distinguished point after pullback to every éta
 is connected. -/
 @[stacks 03GZ]
 theorem geometricallyConnected_fiber_iff_forall_etaleNeighborhood
-    {X S : Scheme.{u}} (f : X ⟶ S) (s : S) :
-    GeometricallyConnected (f.fiberToSpecResidueField s) ↔
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S) :
+    AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField s) ↔
       ∀ U : EtaleNeighborhood S s,
         ConnectedSpace ((pullback.snd f U.toBase).fiber U.point) := by
   refine ⟨fun hf U => (connectedSpace_fiber_iff_baseChange
@@ -103,9 +105,10 @@ theorem geometricallyConnected_fiber_iff_forall_etaleNeighborhood
   cases U with
   | mk T y g heq =>
     cases heq
-    have hm : Spec.map (g.residueFieldMap y) =
-        Spec.map (CommRingCat.ofHom
+    have hm : AlgebraicGeometry.Spec.map (g.residueFieldMap y) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap (S.residueField (g y)) (T.residueField y))) := rfl
     exact (pullback.congrHom rfl hm).hom.homeomorph.connectedSpace_iff.mp hU
 
 end AlgebraicGeometry
+end Stacks

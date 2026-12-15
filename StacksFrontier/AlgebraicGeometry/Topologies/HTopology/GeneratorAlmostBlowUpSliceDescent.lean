@@ -50,20 +50,22 @@ implication between nonemptiness statements, which is what
 * [Stacks Project, Tag 0EVI](https://stacks.math.columbia.edu/tag/0EVI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigHOver B S hS)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigHOver B S hS)
 
 /-- The underlying scheme of an object of the slice of the big h category over `S` at `U`. -/
-public abbrev sliceToScheme : Over U ⥤ Scheme.{u} :=
+public abbrev sliceToScheme : Over U ⥤ AlgebraicGeometry.Scheme.{u} :=
   Over.forget U ⋙ BigHOver.toScheme B S hS
 
 /-- The subterminal presheaf of truth values of a property of objects of the slice which is
@@ -90,18 +92,18 @@ public theorem of_localOnGenerators
     (hmono : ∀ {Y Y' : Over U}, (Y' ⟶ Y) → Ψ Y → Ψ Y')
     (hzar : ∀ (Y : Over U) (E : PreZeroHypercover.{u + 1} Y),
       (E.map (sliceToScheme B S hS U)).presieve₀ ∈
-        Scheme.zariskiPrecoverage ((sliceToScheme B S hS U).obj Y) →
+        AlgebraicGeometry.Scheme.zariskiPrecoverage ((sliceToScheme B S hS U).obj Y) →
       (∀ i, Ψ (E.X i)) → Ψ Y)
     (haff : ∀ (Y Y' : Over U) (g : Y' ⟶ Y),
-      IsAffine ((sliceToScheme B S hS U).obj Y) →
-      Flat ((sliceToScheme B S hS U).map g) →
-      IsProper ((sliceToScheme B S hS U).map g) →
-      Surjective ((sliceToScheme B S hS U).map g) →
+      AlgebraicGeometry.IsAffine ((sliceToScheme B S hS U).obj Y) →
+      AlgebraicGeometry.Flat ((sliceToScheme B S hS U).map g) →
+      AlgebraicGeometry.IsProper ((sliceToScheme B S hS U).map g) →
+      AlgebraicGeometry.Surjective ((sliceToScheme B S hS U).map g) →
       FinitePresentation ((sliceToScheme B S hS U).map g) →
       Ψ Y' → Ψ Y)
     (hone : ∀ (X X' Z E : Over U) (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
         (I : ((sliceToScheme B S hS U).obj X).IdealSheafData),
-      IsAffine ((sliceToScheme B S hS U).obj X) →
+      AlgebraicGeometry.IsAffine ((sliceToScheme B S hS U).obj X) →
       IsAlmostBlowUpSquare I ((sliceToScheme B S hS U).map b) →
       Nonempty (Over.mk ((sliceToScheme B S hS U).map z) ≅ Over.mk I.subschemeι) →
       IsPullback ((sliceToScheme B S hS U).map e) ((sliceToScheme B S hS U).map q)
@@ -111,7 +113,7 @@ public theorem of_localOnGenerators
       Ψ Z → Ψ X' → Ψ X)
     (htwo : ∀ (X X' Z E : Over U) (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
         (I : ((sliceToScheme B S hS U).obj X).IdealSheafData),
-      IsAffine ((sliceToScheme B S hS U).obj X) →
+      AlgebraicGeometry.IsAffine ((sliceToScheme B S hS U).obj X) →
       IsAlmostBlowUpSquare I ((sliceToScheme B S hS U).map b) →
       Nonempty (Over.mk ((sliceToScheme B S hS U).map z) ≅ Over.mk I.subschemeι) →
       IsPullback ((sliceToScheme B S hS U).map e) ((sliceToScheme B S hS U).map q)
@@ -175,3 +177,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

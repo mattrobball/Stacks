@@ -43,7 +43,7 @@ rule and then the outer one gives the locally finite sum of the values of the ou
 extension on the cycles the inner rule attaches to the `W_j`. -/
 theorem IntegralComponentRule.extendCycleGroup_comp_of_presentation
     (R₁ : IntegralComponentRule C p q g (k + 1)) (R₂ : IntegralComponentRule C q r h k)
-    {J : Type u} (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    {J : Type u} (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p (k + 1 + 1))

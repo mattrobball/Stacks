@@ -61,20 +61,22 @@ moved, and `AlgebraicGeometry.FiniteFreeAlgebra.StructureIso` is determined by i
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {d : ℕ} [NeZero d]
 
 /-- Over an affine base, the degree-`d` cover attached to a point `y` of the scheme of structure
 constants is the spectrum of the algebra of the free `d`-dimensional structure that `y`
 classifies. -/
-theorem exists_isPullback_specCover_universalCoverHom {T : Scheme.{u}} [IsAffine T]
+theorem exists_isPullback_specCover_universalCoverHom {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (y : T ⟶ scheme.{u} d) :
     ∃ p, IsPullback
       ((specCover ((representation.{u} d).equiv T y)).hom ≫ T.isoSpec.inv) p y
@@ -86,12 +88,12 @@ theorem exists_isPullback_specCover_universalCoverHom {T : Scheme.{u}} [IsAffine
       (representation.{u} d).equiv T y := by
     rw [halg]; exact map_universalStructure d y
   have hcomm : T.isoSpec.inv ≫ y =
-      Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(scheme.{u} d, ⊤) ↥Γ(T, ⊤))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(scheme.{u} d, ⊤) ↥Γ(T, ⊤))) ≫
         (scheme.{u} d).isoSpec.inv := by
     simp only [halg, CommRingCat.ofHom_hom]
-    exact (Scheme.isoSpec_inv_naturality y).symm
+    exact (AlgebraicGeometry.Scheme.isoSpec_inv_naturality y).symm
   have hright : IsPullback T.isoSpec.inv
-      (Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(scheme.{u} d, ⊤) ↥Γ(T, ⊤)))) y
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(scheme.{u} d, ⊤) ↥Γ(T, ⊤)))) y
       (scheme.{u} d).isoSpec.inv := IsPullback.of_horiz_isIso ⟨hcomm⟩
   have key : ∃ p, IsPullback
       ((specCover (map (algebraMap ↥Γ(scheme.{u} d, ⊤) ↥Γ(T, ⊤))
@@ -105,7 +107,7 @@ theorem exists_isPullback_specCover_universalCoverHom {T : Scheme.{u}} [IsAffine
 `d`-dimensional structures: a unit-fixing matrix `g` over the global sections of `T` carries the
 structure classified by a point `y` of the scheme of structure constants to the structure
 classified by the image of `y` under the conjugation action. -/
-noncomputable def conjugationStructureIsoOf {T : Scheme.{u}} (rep : Representation.{u} d)
+noncomputable def conjugationStructureIsoOf {T : AlgebraicGeometry.Scheme.{u}} (rep : Representation.{u} d)
     (laws : ConjugationPreservesAlgebraLaws.{u} d) (g : UnitFixingMatrix Γ(T, ⊤) d)
     (y : T ⟶ scheme.{u} d) :
     StructureIso (rep.equiv T y) (rep.equiv T (conjugationOnPointsOf rep laws T g y)) where
@@ -126,7 +128,7 @@ noncomputable def conjugationStructureIsoOf {T : Scheme.{u}} (rep : Representati
 global sections of `T` induces an isomorphism, over `Spec Γ(T, 𝒪_T)`, of the spectra of the
 structure classified by a point `y` and of the structure classified by the image of `y` under
 the conjugation action. -/
-noncomputable def conjugationSpecIsoOf {T : Scheme.{u}} (rep : Representation.{u} d)
+noncomputable def conjugationSpecIsoOf {T : AlgebraicGeometry.Scheme.{u}} (rep : Representation.{u} d)
     (laws : ConjugationPreservesAlgebraLaws.{u} d) (g : UnitFixingMatrix Γ(T, ⊤) d)
     (y : T ⟶ scheme.{u} d) :
     specCover (rep.equiv T y) ≅
@@ -135,7 +137,7 @@ noncomputable def conjugationSpecIsoOf {T : Scheme.{u}} (rep : Representation.{u
 
 /-- `AlgebraicGeometry.FiniteFreeAlgebra.conjugationSpecIsoOf` for the representation of
 Stacks 05YM. -/
-noncomputable def conjugationSpecIso {T : Scheme.{u}}
+noncomputable def conjugationSpecIso {T : AlgebraicGeometry.Scheme.{u}}
     (laws : ConjugationPreservesAlgebraLaws.{u} d) (g : UnitFixingMatrix Γ(T, ⊤) d)
     (y : T ⟶ scheme.{u} d) :
     specCover ((representation.{u} d).equiv T y) ≅
@@ -146,7 +148,7 @@ noncomputable def conjugationSpecIso {T : Scheme.{u}}
 degree-`d` cover attached to a point `y` of the scheme of structure constants and the one
 attached to its image under the conjugation action of a unit-fixing matrix are isomorphic as
 schemes over the base. -/
-theorem exists_iso_pullback_universalCoverHom_conjugation {T : Scheme.{u}} [IsAffine T]
+theorem exists_iso_pullback_universalCoverHom_conjugation {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (laws : ConjugationPreservesAlgebraLaws.{u} d) (g : UnitFixingMatrix Γ(T, ⊤) d)
     (y : T ⟶ scheme.{u} d) :
     ∃ e : pullback (universalCoverHom.{u} d) y ≅
@@ -168,3 +170,4 @@ theorem exists_iso_pullback_universalCoverHom_conjugation {T : Scheme.{u}} [IsAf
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

@@ -30,13 +30,15 @@ All declarations are in the namespace `CochainComplex.DerivedExtensionScalars`.
 * [Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w w'
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
@@ -90,3 +92,4 @@ theorem quasiIso_extendRestrictScalarsAdj_counit_of_isIPowerTorsion (f : R →+*
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

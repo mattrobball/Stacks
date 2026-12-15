@@ -68,13 +68,13 @@ is bijective for every open `V ⊇ Y`
 public theorem isNeighbourhoodSectionsComplete_of_isIso_zeroSchemeComparison (k : Type u) [Field k]
     (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
-    (F : X.Modules) [F.IsCoherent] [F.IsQuasicoherent]
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [F.IsQuasicoherent]
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > ((1 : ℤ) : EInt))
     (hiso : IsIso (zeroSchemeComparison X L s F 0)) :
-    IsNeighbourhoodSectionsComplete (zeroScheme X L s).subschemeι F :=
+    IsNeighbourhoodSectionsComplete (AlgebraicGeometry.zeroScheme X L s).subschemeι F :=
   isNeighbourhoodSectionsComplete_of_isInfinitesimalSectionsComplete _ F
-    (isInfinitesimalSectionsComplete_of_isIso_comparison _ F (zeroScheme X L s)
+    (isInfinitesimalSectionsComplete_of_isIso_comparison _ F (AlgebraicGeometry.zeroScheme X L s)
       (zeroSchemeTowerIdeal_succ_le X L s) (Scheme.IdealSheafData.ker_subschemeι _).symm hiso)
     fun V hV => bijective_presheaf_map_of_depthAddDim_gt k f L hL s F hdepth
       (by rwa [Scheme.IdealSheafData.range_subschemeι] at hV)
@@ -83,7 +83,7 @@ public theorem isNeighbourhoodSectionsComplete_of_isIso_zeroSchemeComparison (k 
 public theorem isFiniteLocallyFree_tensorPowerModules (X : Scheme.{u}) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (m : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Scheme.Modules.tensorPowerModules L m) :=
+      (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L m) :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
     (R := X.ringCatSheaf) _ 1
     (hM := Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X _)
@@ -91,7 +91,7 @@ public theorem isFiniteLocallyFree_tensorPowerModules (X : Scheme.{u}) (L : X.Mo
 /-- The tensor powers of an invertible module on a locally Noetherian scheme are coherent. -/
 public theorem isCoherent_tensorPowerModules (X : Scheme.{u}) [IsLocallyNoetherian X]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (m : ℤ) :
-    (Scheme.Modules.tensorPowerModules L m).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L m)) :=
   Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible (X := X) _
 
 /-- **Full faithfulness of completion along `Y = Z(s)`.** If `colim_𝒱 Γ(V, 𝓛^{⊗ m}) ⟶
@@ -101,12 +101,12 @@ functor `colim_𝒱 Coh(𝒪_V) ⟶ Coh(X, 𝓘)` is fully faithful on finite lo
 public theorem completionFullyFaithfulComplete_zeroScheme (k : Type u) [Field k] (X : Scheme.{u})
     (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤))
-    (hsec : ∀ m : ℕ, IsNeighbourhoodSectionsComplete (zeroScheme X L s).subschemeι
-      (Scheme.Modules.tensorPowerModules L (m : ℤ))) :
-    NeighbourhoodCompletion.CompletionFullyFaithfulComplete (zeroScheme X L s).subschemeι := by
+    (hsec : ∀ m : ℕ, IsNeighbourhoodSectionsComplete (AlgebraicGeometry.zeroScheme X L s).subschemeι
+      (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L (m : ℤ))) :
+    NeighbourhoodCompletion.CompletionFullyFaithfulComplete (AlgebraicGeometry.zeroScheme X L s).subschemeι := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have hample : AlgebraicGeometry.Scheme.Modules.IsAmple X L :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mpr hL
   refine (NeighbourhoodCompletion.implications_among_conditions _).2.2.1

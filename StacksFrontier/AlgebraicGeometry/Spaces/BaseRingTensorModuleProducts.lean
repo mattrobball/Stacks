@@ -37,22 +37,24 @@ In the proof of Stacks 0D3F this identifies, for `Φ = 𝒪_X ⊗_R -` and a tes
 * [Stacks Project, Tag 0BKY](https://stacks.math.columbia.edu/tag/0BKY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [-instance] CategoryTheory.Limits.hasProduct_comp_obj
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A countable product of quasi-coherent `𝒪_X`-modules is a derived product.** Placing
 `𝒪_X`-modules in degree zero preserves the product of a countable family of quasi-coherent
@@ -61,7 +63,7 @@ Stacks 01XB), and the affine étale charts cover the small étale site of `X`, s
 injective resolutions resolves the product (Stacks 0BKY). -/
 theorem preservesLimit_singleFunctor_of_isQuasicoherentOnSite
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (M : ℕ → Modules.{u, u} B S hS F hF) (hM : ∀ n, (M n).IsQuasicoherentOnSite) :
+    (M : ℕ → Modules.{u, u} B S hS F hF) (hM : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (M n))) :
     PreservesLimit (Discrete.functor M)
       (DerivedCategory.singleFunctor (Modules.{u, u} B S hS F hF) 0) :=
   have : EssentiallySmall.{u} (smallEtaleRingedSite B S hS F hF).C := by
@@ -102,8 +104,9 @@ theorem bijective_comp_single_piComparison_baseRingTensorModule
   have := preservesLimit_singleFunctor_of_isQuasicoherentOnSite B S hS X.obj X.property
     (fun n : ℕ => (baseRingTensorModule B S hS X φ).obj (M.obj ⟨n⟩))
     (fun _n => isQuasicoherentOnSite_baseRingTensorModule B S hS X φ _)
-  bijective_comp_single_piComparison (baseRingTensorModule B S hS X φ) M Y hY
+  CategoryTheory.Limits.bijective_comp_single_piComparison (baseRingTensorModule B S hS X φ) M Y hY
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

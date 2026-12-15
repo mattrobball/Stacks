@@ -22,6 +22,7 @@ This is the two-out-of-three step of the dévissages proving finiteness of the g
 * `CategoryTheory.Pretriangulated.moduleFinite_hom_obj₂_of_distinguished`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -51,3 +52,4 @@ theorem moduleFinite_hom_obj₂_of_distinguished (O : D) (T : Triangle D)
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

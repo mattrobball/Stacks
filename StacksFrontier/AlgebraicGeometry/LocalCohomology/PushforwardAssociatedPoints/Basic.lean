@@ -67,8 +67,8 @@ direct image along an open immersion `j : U ⟶ X` into a locally Noetherian sch
 then the direct image of `H` along `j` is coherent. -/
 theorem isCoherent_pushforward_of_mono {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X)
     [IsOpenImmersion j] {H F : U.Modules} [H.IsQuasicoherent] (φ : H ⟶ F) [Mono φ]
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj H).IsCoherent := by
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj H)) := by
   exact Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono
     ((Scheme.Modules.pushforward j).map φ)
 

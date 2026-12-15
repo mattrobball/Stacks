@@ -33,7 +33,7 @@ defining ideal.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.QuasiRegular
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
@@ -61,8 +61,8 @@ def quotientDefiningIdealEquiv {Z U : Scheme.{u}} (j : Z ⟶ U) [IsClosedImmersi
 theorem map_germ_span_range {X : Scheme.{u}} {V : X.Opens} {r : ℕ} (f : Fin r → Γ(X, V))
     (y : X) (hy : y ∈ V) :
     (Ideal.span (Set.range f)).map (X.presheaf.germ V y hy).hom =
-      _root_.Jid (RegularIdealSheaf.germFamily X.toRingedSpace V f y hy) := by
-  rw [Ideal.map_span, _root_.Jid, ← Set.range_comp]
+      Jid (RegularIdealSheaf.germFamily X.toRingedSpace V f y hy) := by
+  rw [Ideal.map_span, Jid, ← Set.range_comp]
   rfl
 
 /-- If the defining ideal of `j : Z ⟶ U` is generated over an affine open `V` by a family `f` of

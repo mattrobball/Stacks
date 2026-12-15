@@ -502,11 +502,11 @@ def abelianPushforwardPairIso
     (CategoryTheory.Sites.AbelianSheaf.equivalence J₃).symm
   let E₄ : CommGrp (Sheaf J₄ (Type w)) ≌ Sheaf J₄ AddCommGrpCat.{w} :=
     (CategoryTheory.Sites.AbelianSheaf.equivalence J₄).symm
-  Equivalence.conjugateCompIso E₁ E₂ E₄ (commGrpPushforward J₁ f)
+  CategoryTheory.Equivalence.conjugateCompIso E₁ E₂ E₄ (commGrpPushforward J₁ f)
       (commGrpPushforward J₂ g) ≪≫
     Functor.isoWhiskerLeft E₁.inverse
       (Functor.isoWhiskerRight (commGrpPushforwardPairIso f g f' g' α) E₄.functor) ≪≫
-    (Equivalence.conjugateCompIso E₁ E₃ E₄ (commGrpPushforward J₁ f')
+    (CategoryTheory.Equivalence.conjugateCompIso E₁ E₃ E₄ (commGrpPushforward J₁ f')
       (commGrpPushforward J₃ g')).symm
 
 end Pair
@@ -575,29 +575,29 @@ universe u v w v' w' dX dY dF dG
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Cohomology.UnboundedComplexes Stacks.Topos.AbelianPushforward
 
-attribute [local instance] hasSheafCompose_forget_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
 /-! #### The restriction of abelian sheaves and its exactness -/
 
 section Restriction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hF : IsAlgebraicSpace B S hS F)
-  (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+  (e : Stacks.StacksRepresentableCFG.EquivalenceOver p
+    (Stacks.CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- **Stacks 073M, equation 075K, at abelian coefficients.** The restriction
 `ℱ|_{F_étale} = i_F^{-1}ℱ = π_{F,*}ℱ` of an abelian sheaf on the inherited étale site of `𝒳` to
 the small étale site of the algebraic space `F`: the direct image of abelian sheaves along the
 morphism of topoi underlying `π_F`. -/
-abbrev abelianRestrictionFunctor :
-    Sheaf (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u} ⥤
-      Sheaf (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u} :=
-  abelianPushforward (FibredSite.associatedRingedTopos B S hS p hp .etale).J
-    (projectionRingedToposHom B S hS F p hp hF e).toToposHom
+abbrev _root_.Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor :
+    Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u} ⥤
+      Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u} :=
+  abelianPushforward (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J
+    (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF e).toToposHom
 
 /-- **Stacks 073M, equation 075K.** On underlying sheaves of sets the restriction of abelian
 sheaves is restriction along the functor `u_F : F_étale ⥤ 𝒳`, that is,
@@ -606,159 +606,159 @@ sheaves is restriction along the functor `u_F : F_étale ⥤ 𝒳`, that is,
 This identifies `abelianRestrictionFunctor` with the source's `(-)|_{F_étale}`. It is
 `Stacks.Topos.AbelianPushforward.abelianPushforward_forgetIso` — the identity isomorphism — read
 through `AlgebraicGeometry.Space.projectionRingedToposHom_pushforward`. -/
-def abelianRestrictionFunctor_forgetIso :
-    letI := restrictionFunctor_isContinuous B S hS F p hp e
-    abelianRestrictionFunctor B S hS F p hp hF e ⋙
-        sheafCompose (SmallEtale.topology B S hS F) (forget AddCommGrpCat.{u}) ≅
-      sheafCompose (BigFppfOver.associatedTopology B S hS p .etale)
+def _root_.Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor_forgetIso :
+    letI := Stacks.AlgebraicGeometry.Space.restrictionFunctor_isContinuous B S hS F p hp e
+    Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF e ⋙
+        sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (forget AddCommGrpCat.{u}) ≅
+      sheafCompose (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale)
           (forget AddCommGrpCat.{u}) ⋙
-        (restrictionFunctor B S hS F p e).sheafPushforwardContinuous (Type u)
-          (SmallEtale.topology B S hS F)
-          (BigFppfOver.associatedTopology B S hS p .etale) :=
+        (Stacks.AlgebraicGeometry.Space.restrictionFunctor B S hS F p e).sheafPushforwardContinuous (Type u)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
+          (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .etale) :=
   abelianPushforward_forgetIso _ _
 
 variable
-  [HasSheafify (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}]
-  [HasSheafify (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}]
-  [(FibredSite.associatedRingedTopos B S hS p hp .etale).J.WEqualsLocallyBijective
+  [HasSheafify (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}]
+  [HasSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}]
+  [(Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J.WEqualsLocallyBijective
     AddCommGrpCat.{u}]
 
-omit [HasSheafify (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}] in
 /-- **The restriction of abelian sheaves to the small étale site of `F` preserves
 epimorphisms.** This is Stacks 04DB's alternative (1) for `π_F`, carried from sheaves of sets to
 abelian sheaves: the restriction of sheaves of sets preserves epimorphisms because the functor
 `u_F : F_étale ⥤ 𝒳` of Stacks 073M is continuous *and* cocontinuous, which is
 `AlgebraicGeometry.Space.preservesEpimorphisms_projectionRingedToposHom_pushforward`. -/
-theorem preservesEpimorphisms_abelianRestrictionFunctor :
-    (abelianRestrictionFunctor B S hS F p hp hF e).PreservesEpimorphisms :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesEpimorphisms_abelianRestrictionFunctor :
+    (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF e).PreservesEpimorphisms :=
   preservesEpimorphisms_abelianPushforward _ _
-    (preservesEpimorphisms_projectionRingedToposHom_pushforward B S hS F p hp hF e)
+    (Stacks.AlgebraicGeometry.Space.preservesEpimorphisms_projectionRingedToposHom_pushforward B S hS F p hp hF e)
 
 /-- **The restriction of abelian sheaves to the small étale site of `F` is right exact.** This
 is the half of exactness of `π_{F,*}` that has content; left exactness is adjointness. -/
-theorem preservesFiniteColimits_abelianRestrictionFunctor :
-    PreservesFiniteColimits (abelianRestrictionFunctor B S hS F p hp hF e) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_abelianRestrictionFunctor :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF e) :=
   (abelianPushforward_exact_of_preservesEpimorphisms _ _
-    (preservesEpimorphisms_abelianRestrictionFunctor B S hS F p hp hF e)).2
+    (Stacks.AlgebraicGeometry.Space.preservesEpimorphisms_abelianRestrictionFunctor B S hS F p hp hF e)).2
 
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_abelianRestrictionFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_abelianRestrictionFunctor
 
 
 /-- **The restriction of abelian sheaves to the small étale site of `F` is exact.** This is the
 source's closing step in the proof of Stacks 075N, "because the restriction functors `π_{F,*}`
 and `π_{G,*}` are exact". -/
-theorem exactFunctor_abelianRestrictionFunctor :
-    exactFunctor (Sheaf (FibredSite.associatedRingedTopos B S hS p hp .etale).J
+theorem _root_.Stacks.AlgebraicGeometry.Space.exactFunctor_abelianRestrictionFunctor :
+    exactFunctor (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J
         AddCommGrpCat.{u})
-      (Sheaf (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u})
-      (abelianRestrictionFunctor B S hS F p hp hF e) :=
+      (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u})
+      (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF e) :=
   abelianPushforward_exact_of_preservesEpimorphisms _ _
-    (preservesEpimorphisms_abelianRestrictionFunctor B S hS F p hp hF e)
+    (Stacks.AlgebraicGeometry.Space.preservesEpimorphisms_abelianRestrictionFunctor B S hS F p hp hF e)
 
 end Restriction
 
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_abelianRestrictionFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_abelianRestrictionFunctor
 
 /-! #### Clause (1) of Stacks 075N -/
 
 section Clause
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
-  (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
-  (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (fStack : 𝒳 ⥤ 𝒴) (hfStack : p.IsFibredOneMorphism q fStack)
+  (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : 𝒴 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) (hG : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS G)
+  (eF : Stacks.StacksRepresentableCFG.EquivalenceOver p
+    (Stacks.CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+  (eG : Stacks.StacksRepresentableCFG.EquivalenceOver q
+    (Stacks.CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (fStack : 𝒳 ⥤ 𝒴) (hfStack : (Stacks.CategoryTheory.Functor.IsFibredOneMorphism p q fStack))
   [∀ P : 𝒳ᵒᵖ ⥤ Type u, fStack.op.HasPointwiseRightKanExtension P]
 
 /-- **The direct image of abelian sheaves along the 1-morphism** `f : 𝒳 ⥤ 𝒴`, that is `f_*` of
 Stacks 06TW at abelian coefficients: the direct image of abelian sheaves along the morphism of
 topoi underlying `AlgebraicGeometry.FibredSite.ringedToposMorphism`. -/
-abbrev abelianDirectImageFibred :
-    Sheaf (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u} ⥤
-      Sheaf (FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u} :=
-  abelianPushforward (FibredSite.associatedRingedTopos B S hS p hp .etale).J
-    (FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale).toToposHom
+abbrev _root_.Stacks.AlgebraicGeometry.Space.abelianDirectImageFibred :
+    Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u} ⥤
+      Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u} :=
+  abelianPushforward (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J
+    (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale).toToposHom
 
 /-- **The direct image of abelian sheaves along the induced morphism of algebraic spaces**
 `f : F ⟶ G`, that is `f_{small,*}` of Stacks 03G2 at abelian coefficients, taken at
 `AlgebraicGeometry.Space.inducedAlgebraicSpacesHom` — the source's "induced morphism of
 algebraic spaces", which is derived from the 1-morphism and the two presentations and is
 therefore not a parameter of clause (1). -/
-abbrev abelianDirectImageSpace :
-    Sheaf (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u} ⥤
-      Sheaf (smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u} :=
-  abelianPushforward (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J
-    (smallEtaleRingedToposHom B S hS
-      (inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)).toToposHom
+abbrev _root_.Stacks.AlgebraicGeometry.Space.abelianDirectImageSpace :
+    Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u} ⥤
+      Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u} :=
+  abelianPushforward (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)).toToposHom
 
 variable
-  [HasSheafify (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}]
-  [HasSheafify (FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u}]
-  [HasSheafify (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}]
-  [HasSheafify (smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u}]
-  [(FibredSite.associatedRingedTopos B S hS p hp .etale).J.WEqualsLocallyBijective
+  [HasSheafify (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}]
+  [HasSheafify (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u}]
+  [HasSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}]
+  [HasSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u}]
+  [(Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J.WEqualsLocallyBijective
     AddCommGrpCat.{u}]
-  [(FibredSite.associatedRingedTopos B S hS q hq .etale).J.WEqualsLocallyBijective
+  [(Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J.WEqualsLocallyBijective
     AddCommGrpCat.{u}]
   [HasDerivedCategory.{dX}
-    (Sheaf (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u})]
+    (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u})]
   [HasDerivedCategory.{dY}
-    (Sheaf (FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u})]
+    (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u})]
   [HasDerivedCategory.{dF}
-    (Sheaf (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u})]
+    (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u})]
   [HasDerivedCategory.{dG}
-    (Sheaf (smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u})]
+    (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u})]
   [IsGrothendieckAbelian.{u}
-    (Sheaf (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u})]
+    (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u})]
   [IsGrothendieckAbelian.{u}
-    (Sheaf (FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u})]
+    (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u})]
   [IsGrothendieckAbelian.{u}
-    (Sheaf (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u})]
+    (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u})]
   (Rf : DerivedCategory
-      (Sheaf (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}) ⥤
+      (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}) ⥤
     DerivedCategory
-      (Sheaf (FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u}))
+      (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u}))
   (RprojG : DerivedCategory
-      (Sheaf (FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u}) ⥤
-    DerivedCategory (Sheaf (smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u}))
+      (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u}) ⥤
+    DerivedCategory (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u}))
   (RprojF : DerivedCategory
-      (Sheaf (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}) ⥤
-    DerivedCategory (Sheaf (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}))
+      (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u}) ⥤
+    DerivedCategory (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}))
   (RfSpace : DerivedCategory
-      (Sheaf (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}) ⥤
-    DerivedCategory (Sheaf (smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u}))
+      (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u}) ⥤
+    DerivedCategory (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨G, hG⟩).J AddCommGrpCat.{u}))
   (αf : mapToDerivedCategory
-      (abelianDirectImageFibred B S hS p q hp hq fStack hfStack) ⟶
+      (Stacks.AlgebraicGeometry.Space.abelianDirectImageFibred B S hS p q hp hq fStack hfStack) ⟶
     DerivedCategory.Qh ⋙ Rf)
-  (αprojG : mapToDerivedCategory (abelianRestrictionFunctor B S hS G q hq hG eG) ⟶
+  (αprojG : mapToDerivedCategory (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS G q hq hG eG) ⟶
     DerivedCategory.Qh ⋙ RprojG)
-  (αprojF : mapToDerivedCategory (abelianRestrictionFunctor B S hS F p hp hF eF) ⟶
+  (αprojF : mapToDerivedCategory (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF eF) ⟶
     DerivedCategory.Qh ⋙ RprojF)
   (αfSpace : mapToDerivedCategory
-      (abelianDirectImageSpace B S hS F G p q hF hG eF eG fStack hfStack) ⟶
+      (Stacks.AlgebraicGeometry.Space.abelianDirectImageSpace B S hS F G p q hF hG eF eG fStack hfStack) ⟶
     DerivedCategory.Qh ⋙ RfSpace)
   [Rf.IsRightDerivedFunctor αf (HomotopyCategory.quasiIso
-    (Sheaf (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u})
+    (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u})
     (ComplexShape.up ℤ))]
   [RprojG.IsRightDerivedFunctor αprojG (HomotopyCategory.quasiIso
-    (Sheaf (FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u})
+    (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J AddCommGrpCat.{u})
     (ComplexShape.up ℤ))]
   [RprojF.IsRightDerivedFunctor αprojF (HomotopyCategory.quasiIso
-    (Sheaf (FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u})
+    (Sheaf (Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J AddCommGrpCat.{u})
     (ComplexShape.up ℤ))]
   [RfSpace.IsRightDerivedFunctor αfSpace (HomotopyCategory.quasiIso
-    (Sheaf (smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u})
+    (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨F, hF⟩).J AddCommGrpCat.{u})
     (ComplexShape.up ℤ))]
 
-omit [(FibredSite.associatedRingedTopos B S hS p hp .etale).J.WEqualsLocallyBijective
+omit [(Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS p hp .etale).J.WEqualsLocallyBijective
     AddCommGrpCat.{u}]
-  [(FibredSite.associatedRingedTopos B S hS q hq .etale).J.WEqualsLocallyBijective
+  [(Stacks.AlgebraicGeometry.FibredSite.associatedRingedTopos B S hS q hq .etale).J.WEqualsLocallyBijective
     AddCommGrpCat.{u}] in
 /-- The comparison `Rf_* ⋙ Rπ_{G,*} ⟶ Rπ_{F,*} ⋙ Rf_{small,*}` of the two derived composites of
 abelian sheaves around the square of Stacks 073N is an isomorphism.
@@ -776,20 +776,20 @@ There is no hypothesis. The 2-isomorphism of the two legs, Stacks 073N, is
 `π_{F,*}` — is *not* a hypothesis either: at abelian coefficients it is
 `Stacks.Topos.AbelianPushforward.isKInjective_mapHomologicalComplex_abelianPushforward`, proved
 for every morphism of topoi. -/
-theorem isIso_restrictedAbelianDerivedDirectImageComparison :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_restrictedAbelianDerivedDirectImageComparison :
     IsIso (twoLegsDerivedComparison
-      (abelianDirectImageFibred B S hS p q hp hq fStack hfStack)
-      (abelianRestrictionFunctor B S hS G q hq hG eG)
-      (abelianRestrictionFunctor B S hS F p hp hF eF)
-      (abelianDirectImageSpace B S hS F G p q hF hG eF eG fStack hfStack)
+      (Stacks.AlgebraicGeometry.Space.abelianDirectImageFibred B S hS p q hp hq fStack hfStack)
+      (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS G q hq hG eG)
+      (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF eF)
+      (Stacks.AlgebraicGeometry.Space.abelianDirectImageSpace B S hS F G p q hF hG eF eG fStack hfStack)
       Rf RprojG RprojF RfSpace αf αprojG αprojF αfSpace
       (abelianPushforwardPairIso
-        (FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale).toToposHom
-        (projectionRingedToposHom B S hS G q hq hG eG).toToposHom
-        (projectionRingedToposHom B S hS F p hp hF eF).toToposHom
-        (smallEtaleRingedToposHom B S hS
-          (inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)).toToposHom
-        (restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
+        (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale).toToposHom
+        (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG).toToposHom
+        (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF).toToposHom
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+          (Stacks.AlgebraicGeometry.Space.inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)).toToposHom
+        (Stacks.AlgebraicGeometry.Space.restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
           fStack hfStack).e)
       (computesDerivedComp_of_preservesKInjective _ _ _ _
         (preservesKInjective_abelianPushforward _ _))) :=
@@ -823,32 +823,32 @@ reason for the closing step, is proved; and so is Stacks 075L part (2) for degre
 and degreewise `f_*`, which at abelian coefficients holds for every morphism of topoi because an
 inverse image of abelian sheaves is exact (Stacks 04JC), and which is the one place where
 clause (2) needs a different argument, the module statement being false by Stacks 0758. -/
-def restrictedAbelianDerivedDirectImageIso :
-    Rf ⋙ (abelianRestrictionFunctor B S hS G q hq hG eG).mapDerivedCategory ≅
-      (abelianRestrictionFunctor B S hS F p hp hF eF).mapDerivedCategory ⋙ RfSpace :=
+def _root_.Stacks.AlgebraicGeometry.Space.restrictedAbelianDerivedDirectImageIso :
+    Rf ⋙ (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS G q hq hG eG).mapDerivedCategory ≅
+      (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF eF).mapDerivedCategory ⋙ RfSpace :=
   have := isRightDerivedFunctor_mapDerivedCategoryFactorsh_inv.{u}
-    (abelianRestrictionFunctor B S hS G q hq hG eG)
+    (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS G q hq hG eG)
   have := isRightDerivedFunctor_mapDerivedCategoryFactorsh_inv.{u}
-    (abelianRestrictionFunctor B S hS F p hp hF eF)
+    (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF eF)
   twoLegsDerivedIso
-    (abelianDirectImageFibred B S hS p q hp hq fStack hfStack)
-    (abelianRestrictionFunctor B S hS G q hq hG eG)
-    (abelianRestrictionFunctor B S hS F p hp hF eF)
-    (abelianDirectImageSpace B S hS F G p q hF hG eF eG fStack hfStack)
+    (Stacks.AlgebraicGeometry.Space.abelianDirectImageFibred B S hS p q hp hq fStack hfStack)
+    (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS G q hq hG eG)
+    (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF eF)
+    (Stacks.AlgebraicGeometry.Space.abelianDirectImageSpace B S hS F G p q hF hG eF eG fStack hfStack)
     Rf
-    (abelianRestrictionFunctor B S hS G q hq hG eG).mapDerivedCategory
-    (abelianRestrictionFunctor B S hS F p hp hF eF).mapDerivedCategory
+    (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS G q hq hG eG).mapDerivedCategory
+    (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF eF).mapDerivedCategory
     RfSpace αf
-    (abelianRestrictionFunctor B S hS G q hq hG eG).mapDerivedCategoryFactorsh.inv
-    (abelianRestrictionFunctor B S hS F p hp hF eF).mapDerivedCategoryFactorsh.inv
+    (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS G q hq hG eG).mapDerivedCategoryFactorsh.inv
+    (Stacks.AlgebraicGeometry.Space.abelianRestrictionFunctor B S hS F p hp hF eF).mapDerivedCategoryFactorsh.inv
     αfSpace
     (abelianPushforwardPairIso
-      (FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale).toToposHom
-      (projectionRingedToposHom B S hS G q hq hG eG).toToposHom
-      (projectionRingedToposHom B S hS F p hp hF eF).toToposHom
-      (smallEtaleRingedToposHom B S hS
-        (inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)).toToposHom
-      (restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
+      (Stacks.AlgebraicGeometry.FibredSite.ringedToposMorphism B S hS p q hp hq fStack hfStack .etale).toToposHom
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS G q hq hG eG).toToposHom
+      (Stacks.AlgebraicGeometry.Space.projectionRingedToposHom B S hS F p hp hF eF).toToposHom
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+        (Stacks.AlgebraicGeometry.Space.inducedAlgebraicSpacesHom B S hS F G p q hF hG eF eG fStack hfStack)).toToposHom
+      (Stacks.AlgebraicGeometry.Space.restrictionRingedSquareInducedAlgebraicSpaces B S hS F G p q hp hq hF hG eF eG
         fStack hfStack).e)
     (computesDerivedComp_of_isIso _ _ _ _)
     (computesDerivedComp_of_preservesKInjective _ _ _ _

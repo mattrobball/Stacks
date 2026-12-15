@@ -35,17 +35,19 @@ into `Q` with equal composites to `P` agree.
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {Z : AlgebraicSpaces B S hS} (M N : Modules.{u, u} B S hS Z.obj Z.property)
 
 /-- The restriction of a morphism `p^*M ⟶ p^*N` along `g : Q ⟶ P`, as a morphism
@@ -54,8 +56,8 @@ noncomputable def moduleHomRestrict {P Q : AlgebraicSpaces B S hS} (g : Q ⟶ P)
     (q : Q ⟶ Z) (h : g ≫ p = q)
     (x : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p).obj N) :
     (modulePullback B S hS q).obj M ⟶ (modulePullback B S hS q).obj N :=
-  (pullbackComparison B S hS g p q h M).hom ≫ (modulePullback B S hS g).map x ≫
-    (pullbackComparison B S hS g p q h N).inv
+  (QuasiCoherentDescent.pullbackComparison B S hS g p q h M).hom ≫ (modulePullback B S hS g).map x ≫
+    (QuasiCoherentDescent.pullbackComparison B S hS g p q h N).inv
 
 variable {M N}
 
@@ -101,9 +103,9 @@ theorem moduleHomRestrict_map {P Q : AlgebraicSpaces B S hS} (g : Q ⟶ P) (p : 
 module. -/
 theorem pullbackComparison_hom_naturality {P Q : AlgebraicSpaces B S hS} (g : Q ⟶ P)
     (p : P ⟶ Z) (q : Q ⟶ Z) (h : g ≫ p = q) (f : M ⟶ N) :
-    (pullbackComparison B S hS g p q h M).hom ≫
+    (QuasiCoherentDescent.pullbackComparison B S hS g p q h M).hom ≫
         (modulePullback B S hS g).map ((modulePullback B S hS p).map f) =
-      (modulePullback B S hS q).map f ≫ (pullbackComparison B S hS g p q h N).hom := by
+      (modulePullback B S hS q).map f ≫ (QuasiCoherentDescent.pullbackComparison B S hS g p q h N).hom := by
   subst h
   rw [pullbackComparison_rfl, pullbackComparison_rfl]
   exact ((modulePullbackCompIso B S hS g p).inv.naturality f).symm
@@ -193,9 +195,9 @@ private theorem comp_trans_symm_iff {C : Type*} [Category C] {A A' B B' Y Y' : C
 along that equality followed by the comparison at the composite. -/
 theorem pullbackComparison_eq_trans {A P T : AlgebraicSpaces B S hS} (g : T ⟶ P) (p : P ⟶ A)
     (v : T ⟶ A) (hv : g ≫ p = v) (M : Modules.{u, u} B S hS A.obj A.property) :
-    pullbackComparison B S hS g p v hv M =
+    QuasiCoherentDescent.pullbackComparison B S hS g p v hv M =
       eqToIso (congrArg (fun q : T ⟶ A => (modulePullback B S hS q).obj M) hv.symm) ≪≫
-        pullbackComparison B S hS g p (g ≫ p) rfl M := by
+        QuasiCoherentDescent.pullbackComparison B S hS g p (g ≫ p) rfl M := by
   subst hv
   exact (Iso.refl_trans _).symm
 
@@ -210,8 +212,8 @@ theorem map_comp_canonicalComparison_iff {P Q T : AlgebraicSpaces B S hS} (g : Q
         (canonicalComparison a b g g hab M).hom ≫ (modulePullback B S hS b).map y ↔
       moduleHomRestrict M N a g (a ≫ g) rfl y = moduleHomRestrict M N b g (a ≫ g) hab.symm y := by
   have hc : ∀ X : Modules.{u, u} B S hS P.obj P.property, canonicalComparison a b g g hab X =
-      (pullbackComparison B S hS a g (a ≫ g) rfl X).symm ≪≫
-        (pullbackComparison B S hS b g (a ≫ g) hab.symm X).symm.symm := fun X => by
+      (QuasiCoherentDescent.pullbackComparison B S hS a g (a ≫ g) rfl X).symm ≪≫
+        (QuasiCoherentDescent.pullbackComparison B S hS b g (a ≫ g) hab.symm X).symm.symm := fun X => by
     rw [Iso.symm_symm_eq, pullbackComparison_eq_trans b g (a ≫ g) hab.symm X,
       canonicalComparison]
   rw [hc M, hc N]
@@ -444,3 +446,4 @@ theorem moduleHomRestrict_eq_of_factor_through {P Q L T : AlgebraicSpaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

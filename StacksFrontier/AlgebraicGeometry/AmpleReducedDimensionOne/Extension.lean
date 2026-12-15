@@ -99,7 +99,7 @@ quasi-compactness of the closed immersion instead.
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open Stacks.Topology.Irreducible
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry.Scheme.IdealSheafData (vanishingIdeal)
 
 universe u
@@ -327,7 +327,7 @@ theorem unitRestrict_app_eq_zero_of_unit_app_eq_zero (k : ℕ)
   have key : Stacks.RingedSpace.pullbackUnit g.toLRSHom.toShHom
       ((Stacks.RingedSpace.pullbackFunctor i.toLRSHom.toShHom).obj
         (AlgebraicGeometry.Scheme.Modules.tensorPowerModules N ((k : ℕ) : ℤ)))
-      ((opensMap i.toLRSHom.toShHom).op.obj (op (⊤ : Y.Opens)))
+      ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj (op (⊤ : Y.Opens)))
       ((_root_.SheafOfModules.sectionsMap
         (AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso i N k).inv σ).eval (op ⊤)) = 0 :=
     unit_app_eq_zero_of_hom g
@@ -338,8 +338,8 @@ theorem unitRestrict_app_eq_zero_of_unit_app_eq_zero (k : ℕ)
   exact Eq.trans (congrArg (fun z => PresheafOfModules.Hom.app
     (Stacks.AffineClosedUnion.pullbackCompHom g i
       (AlgebraicGeometry.Scheme.Modules.tensorPowerModules N ((k : ℕ) : ℤ))).val
-    ((opensMap g.toLRSHom.toShHom).op.obj
-      ((opensMap i.toLRSHom.toShHom).op.obj (op (⊤ : Y.Opens)))) z) key) (map_zero _)
+    ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj
+      ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj (op (⊤ : Y.Opens)))) z) key) (map_zero _)
 
 /-- **The preimage of the nonvanishing locus of the extended section is the nonvanishing locus of
 the section it extends.**  Tag 0H78 identifies the preimage with the nonvanishing locus of the

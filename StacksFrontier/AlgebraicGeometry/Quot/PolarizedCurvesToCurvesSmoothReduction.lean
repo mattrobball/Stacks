@@ -78,11 +78,13 @@ There are no new definitions.
 * [Stacks Project, Tag 0DPJ](https://stacks.math.columbia.edu/tag/0DPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -149,3 +151,4 @@ theorem
 end AlgebraicGeometry
 
 end
+end Stacks

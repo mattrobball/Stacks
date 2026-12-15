@@ -43,15 +43,17 @@ which Stacks 0DNT asks for finiteness of an algebraic stack over its base.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 section AutSpace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **`Mor(x, x)` of a point `x` of `𝒳` over `U`, on the big fppf site of `U`.** For a category
@@ -60,7 +62,7 @@ abbrev autSpace (U : BigFppfOver B S hS)
     (x : (haveI := 𝒳.val.isFiberedInGroupoids.isFibered; 𝒳.val.val.p.Fiber U)) :
     (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u :=
   letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
-  (Over.iteratedSliceBackward U).op ⋙ 𝒳.val.val.p.morPresheaf x x
+  (Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.morPresheaf 𝒳.val.val.p x x)
 
 /-- `Isom(x, x)` is the whole of `Mor(x, x)`. -/
 def isomSpaceIsoAutSpace (U : BigFppfOver B S hS) (x : 𝒳.val.val.p.Fiber U) :
@@ -97,7 +99,7 @@ end AutSpace
 
 section SpaceToBase
 
-variable (B : BigFppfSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
+variable (B : BigFppfSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
   (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B T hT F)
 
 /-- **The 1-morphism from the category of elements of a presheaf to the terminal object.** -/
@@ -106,14 +108,14 @@ def spaceToBase :
   (algebraicSpaceStackMap.{u, w} B T hT hF (isAlgebraicSpace_yoneda B T hT _)
       (Space.toYonedaId B T hT F)).hom ≫
     equivalenceOverInvMap B T hT (yoneda.obj (Over.mk (𝟙 (B.obj hT))))
-      (PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk (𝟙 (B.obj hT))))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk (𝟙 (B.obj hT))))
 
 /-- The backward 1-morphism of the representing equivalence of the terminal object is smooth. -/
 theorem isSmooth_equivalenceOverInvMap_terminal :
     AlgebraicStacks.IsSmooth B T hT
       (Bicategory.InducedBicategory.mkHom
         (equivalenceOverInvMap B T hT (yoneda.obj (Over.mk (𝟙 (B.obj hT))))
-          (PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk (𝟙 (B.obj hT))))) :
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk (𝟙 (B.obj hT))))) :
         algebraicSpaceStack.{u, w} B T hT (yoneda.obj (Over.mk (𝟙 (B.obj hT))))
             (isAlgebraicSpace_yoneda B T hT _) ⟶
           schemeStack.{u, w} B T hT (Over.mk (𝟙 (B.obj hT)))) := by
@@ -127,7 +129,7 @@ theorem isSmooth_equivalenceOverInvMap_terminal :
   obtain ⟨hrep, hrel⟩ := isRelativelySmooth_equivalenceOverInvMap
     (𝒳 := schemeFibredCategory B T hT (Over.mk (𝟙 (B.obj hT)))) B T hT
     (yoneda.obj (Over.mk (𝟙 (B.obj hT)))) (isAlgebraicSpace_yoneda B T hT _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk (𝟙 (B.obj hT))))
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (Over.mk (𝟙 (B.obj hT))))
   exact (hasPropertyOnSomeSmoothDiagram_iff_relative B T hT Psm
     (Space.isSmoothLocalOnSourceAndTarget_smooth B T hT)
     (isAlgebraicStack_fibredCategory.{u, w} B T hT _ (isAlgebraicSpace_yoneda B T hT _))
@@ -153,3 +155,4 @@ theorem hasPropertyOnEverySmoothDiagram_spaceToBase
 end SpaceToBase
 
 end AlgebraicGeometry.Stack
+end Stacks

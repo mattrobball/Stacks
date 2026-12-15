@@ -44,7 +44,7 @@ section FixedPoints
 
 variable {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
 
-open Polynomial in
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 /-- An element of an extension field of the finite field `k` fixed by `z ↦ z ^ #k` lies in `k`. -/
 lemma exists_algebraMap_eq_of_pow_card_eq (z : kbar) (hz : z ^ Fintype.card k = z) :
     ∃ c : k, algebraMap k kbar c = z := by
@@ -83,7 +83,7 @@ theorem exists_rationalPoint_of_specMap_comp_eq (σ : kbar ≃ₐ[k] kbar)
     ∃ x : Spec (.of k) ⟶ X, x ≫ f = 𝟙 _ ∧ specAlgebraMap k kbar ≫ x = a := by
   obtain ⟨⟨y, ι⟩, rfl⟩ := (Scheme.SpecToEquivOfField kbar X).symm.surjective a
   simp only [Scheme.SpecToEquivOfField_symm_apply] at ha hfix ⊢
-  have hι : fieldToResidue f y ≫ ι = CommRingCat.ofHom (algebraMap k kbar) :=
+  have hι : AlgebraicGeometry.fieldToResidue f y ≫ ι = CommRingCat.ofHom (algebraMap k kbar) :=
     (fromSpecResidueField_comp_eq_iff f kbar y ι).1 ha
   have hισ : ι ≫ CommRingCat.ofHom σ.toAlgHom.toRingHom = ι := by
     have h1 :
@@ -92,7 +92,7 @@ theorem exists_rationalPoint_of_specMap_comp_eq (σ : kbar ≃ₐ[k] kbar)
       simp only [Scheme.SpecToEquivOfField_symm_apply, Spec.map_comp, Category.assoc]
       exact hfix
     exact sigma_mk_injective (i := y) ((Scheme.SpecToEquivOfField kbar X).symm.injective h1)
-  have hsurj : Function.Surjective (fieldToResidue f y).hom := by
+  have hsurj : Function.Surjective (AlgebraicGeometry.fieldToResidue f y).hom := by
     intro t
     have ht : (ι.hom t) ^ Fintype.card k = ι.hom t := by
       rw [← hσ]
@@ -102,12 +102,12 @@ theorem exists_rationalPoint_of_specMap_comp_eq (σ : kbar ≃ₐ[k] kbar)
     rw [← hc]
     exact congrArg (fun φ => φ.hom c) hι
   let e : k ≃+* X.residueField y :=
-    RingEquiv.ofBijective (fieldToResidue f y).hom ⟨(fieldToResidue f y).hom.injective, hsurj⟩
-  have he : ∀ c : k, e c = (fieldToResidue f y).hom c := fun _ => rfl
+    RingEquiv.ofBijective (AlgebraicGeometry.fieldToResidue f y).hom ⟨(AlgebraicGeometry.fieldToResidue f y).hom.injective, hsurj⟩
+  have he : ∀ c : k, e c = (AlgebraicGeometry.fieldToResidue f y).hom c := fun _ => rfl
   refine ⟨Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫ X.fromSpecResidueField y, ?_, ?_⟩
   · exact ((fromSpecResidueField_comp_eq_iff f k y (CommRingCat.ofHom e.symm.toRingHom)).2 (by
       ext c
-      change e.symm ((fieldToResidue f y).hom c) = c
+      change e.symm ((AlgebraicGeometry.fieldToResidue f y).hom c) = c
       rw [← he, RingEquiv.symm_apply_apply])).trans (Spec.map_id (CommRingCat.of k))
   · rw [← Category.assoc, ← Spec.map_comp]
     congr 2
@@ -135,8 +135,8 @@ lemma comp_geometricFrobenius_left (a : Spec (.of kbar) ⟶ Y.left) :
       Spec.map (CommRingCat.ofHom (arithmeticFrobenius k kbar p q hcard).toAlgHom.toRingHom) ≫
         a := by
   have hk : IsInCharacteristic (Spec (.of kbar)) p := isInCharacteristic_specAlgebraMap k kbar p
-  rw [geometricFrobenius_left_eq_absoluteFrobeniusPow, ← absoluteFrobeniusPow_naturality a p hk,
-    specMap_eq_absoluteFrobeniusPow _ p q hk (fun z => by
+  rw [geometricFrobenius_left_eq_absoluteFrobeniusPow, ← AlgebraicGeometry.absoluteFrobeniusPow_naturality a p hk,
+    AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow _ p q hk (fun z => by
       simp [arithmeticFrobenius, iterateFrobenius_def])]
 
 omit [Etale Y.hom] [IsFinite Y.hom] in
@@ -352,7 +352,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_eq_sum_of_etale'
       ((etaleModuleDerivedGlobalSections.{u, r} Λ (Spec (.of kbar))).obj
         ((etaleModuleDerivedDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
           (fieldBaseChangeRestriction.{u, r} Λ Y kbar C)))))
-    (hstalk : ∀ s : GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hstalk : ∀ s : AlgebraicGeometry.GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           C.obj))) :

@@ -37,31 +37,33 @@ resulting modifications.
 * [Stacks Project, Tag 0B3X](https://stacks.math.columbia.edu/tag/0B3X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Over CategoryTheory.ObjectProperty
+open _root_.CategoryTheory.Over _root_.CategoryTheory.ObjectProperty
 
 /-- Base change along a morphism whose image lies in an open `V` inverts the structure morphism
 of any object of `Over S` whose restriction to `V` is an isomorphism. -/
-theorem isIso_pullback_hom_of_range_le {S T : Scheme.{u}} (g : T ⟶ S) (V : S.Opens)
+theorem isIso_pullback_hom_of_range_le {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (V : S.Opens)
     (hle : Set.range g ⊆ (V : Set S)) {X : Over S}
     (hX : IsIso ((Over.pullback V.ι).obj X).hom) :
     IsIso ((Over.pullback g).obj X).hom := by
-  have hrange : Set.range g ⊆ Set.range V.ι := by rwa [Scheme.Opens.range_ι]
+  have hrange : Set.range g ⊆ Set.range V.ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   have hiso : IsIso ((Over.pullback
-      (IsOpenImmersion.lift V.ι g hrange ≫ V.ι)).obj X).hom := by
-    refine (isIso_hom_iff_of_iso ((Over.pullbackComp
-      (IsOpenImmersion.lift V.ι g hrange) V.ι).app X)).mpr ?_
+      (AlgebraicGeometry.IsOpenImmersion.lift V.ι g hrange ≫ V.ι)).obj X).hom := by
+    refine (CategoryTheory.Over.isIso_hom_iff_of_iso ((Over.pullbackComp
+      (AlgebraicGeometry.IsOpenImmersion.lift V.ι g hrange) V.ι).app X)).mpr ?_
     change IsIso (pullback.snd ((Over.pullback V.ι).obj X).hom
-      (IsOpenImmersion.lift V.ι g hrange))
+      (AlgebraicGeometry.IsOpenImmersion.lift V.ι g hrange))
     infer_instance
-  rwa [IsOpenImmersion.lift_fac] at hiso
+  rwa [AlgebraicGeometry.IsOpenImmersion.lift_fac] at hiso
 
 namespace FinitePresentationAwayPointsSituation
 
@@ -81,13 +83,13 @@ private theorem openAwayProperty_eq_pglueProperty :
   let eOpen := D.S.isoOfEq D.complementOfClosedPoints_liftedPoints
   have hincl : eOpen.hom ≫ D.complement.ι =
       (complementOfClosedPoints D.liftedPoints D.liftedPoints_mem_closedPoints).ι :=
-    Scheme.isoOfEq_hom_ι D.S D.complementOfClosedPoints_liftedPoints
+    AlgebraicGeometry.Scheme.isoOfEq_hom_ι D.S D.complementOfClosedPoints_liftedPoints
   change IsIso ((Over.pullback D.complement.ι).obj X.obj).hom ↔
     IsIso ((Over.pullback
       ((complementOfClosedPoints D.liftedPoints
         D.liftedPoints_mem_closedPoints).ι)).obj X.obj).hom
   rw [← hincl]
-  exact (isIso_pullback_obj_hom_iff_of_isoComp D.complement.ι eOpen X.obj).symm
+  exact (CategoryTheory.Over.isIso_pullback_obj_hom_iff_of_isoComp D.complement.ι eOpen X.obj).symm
 
 private theorem inf_openAwayProperty_eq :
     (isFinitePresentationOver D.S ⊓ D.openAwayProperty) =
@@ -190,7 +192,7 @@ private noncomputable def baseChangeComparisonIso (B : BaseChangeFunctor D) :
 the open complement of the whole family by the finitely many other distinguished points, and
 adjoining finitely many points to a quasi-compact set leaves it quasi-compact. -/
 private theorem quasiCompact_puncturedOpen (i : Fin D.n) :
-    QuasiCompact (GlueingNearPoint.puncturedOpen (D.points_closed i)).ι := by
+    AlgebraicGeometry.QuasiCompact (GlueingNearPoint.puncturedOpen (D.points_closed i)).ι := by
   have hbase : IsRetrocompact (D.complement : Set D.S) :=
     GlueingNearPoint.isRetrocompact_of_quasiCompact_ι _ D.complement_quasiCompact
   have hretro :
@@ -210,7 +212,7 @@ private theorem quasiCompact_puncturedOpen (i : Fin D.n) :
     rw [hset]
     exact (hbase hUcomp hUopen).union
       ((Set.Finite.sdiff (Set.finite_range D.points)).inter_of_left U).isCompact
-  exact quasiCompact_iff_isSpectralMap.mpr
+  exact AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mpr
     (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp hretro)
 
 /-- The open complement of the distinguished points lies in the open complement of any one of
@@ -218,7 +220,7 @@ them. -/
 private theorem range_complement_le_puncturedOpen (j : Fin D.n) :
     Set.range D.complement.ι ⊆
       (GlueingNearPoint.puncturedOpen (D.points_closed j) : Set D.S) := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   intro x hx
   exact fun hcon ↦ hx ⟨j, hcon.symm⟩
 
@@ -227,7 +229,7 @@ specializing to `s i` that equals the closed point `s j` forces `i = j`. -/
 private theorem range_fromSpecStalk_le_puncturedOpen {i j : Fin D.n} (hij : j ≠ i) :
     Set.range (D.S.fromSpecStalk (D.points i)) ⊆
       (GlueingNearPoint.puncturedOpen (D.points_closed j) : Set D.S) := by
-  rw [Scheme.range_fromSpecStalk]
+  rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
   intro x hx hcon
   have hspec : D.points j ⤳ D.points i := by
     have hx' : x ⤳ D.points i := hx
@@ -321,3 +323,4 @@ theorem finitePresentationAwayPointsBaseChange_isEquivalence_unconditional
 end AlgebraicGeometry
 
 end
+end Stacks

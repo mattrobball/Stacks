@@ -6,6 +6,7 @@ public import Mathlib.NumberTheory.FunctionField
 
 @[expose] public section
 
+namespace Stacks
 open IntermediateField algebraAdjoinAdjoin
 
 /-- In a function field `K` over `F`, any element `y ∈ K` that is transcendental over `F`
@@ -21,3 +22,4 @@ theorem Transcendental.isTranscendenceBasis
   · have := FunctionField.finiteDimensional_of_adjoin_transcendental hy
     rw [Set.range_const]
     exact .trans _ F⟮y⟯ _
+end Stacks

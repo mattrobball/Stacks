@@ -19,22 +19,25 @@ take `g ∘ i`.
   of it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra.FormallySmooth
+open scoped _root_.Algebra _root_.Algebra.FormallySmooth
 
 /-- Formal smoothness passes to retracts: if `i : A →ₐ[R] B` admits an `R`-algebra retraction
 `r : B →ₐ[R] A` and `B` is formally smooth over `R`, then so is `A`. -/
 theorem of_retract {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
-    [Algebra R A] [Algebra R B] [FormallySmooth R B]
+    [Algebra R A] [Algebra R B] [Algebra.FormallySmooth R B]
     (i : A →ₐ[R] B) (r : B →ₐ[R] A) (hri : r.comp i = AlgHom.id R A) :
-    FormallySmooth R A := by
-  apply FormallySmooth.of_comp_surjective
+    Algebra.FormallySmooth R A := by
+  apply Algebra.FormallySmooth.of_comp_surjective
   intro T _ _ I hI f
-  obtain ⟨g, hg⟩ := FormallySmooth.comp_surjective R B I hI (f.comp r)
+  obtain ⟨g, hg⟩ := Algebra.FormallySmooth.comp_surjective R B I hI (f.comp r)
   refine ⟨g.comp i, ?_⟩
   rw [← AlgHom.comp_assoc, hg, AlgHom.comp_assoc, hri, AlgHom.comp_id]
 
 end Algebra.FormallySmooth
 
 end
+end Stacks

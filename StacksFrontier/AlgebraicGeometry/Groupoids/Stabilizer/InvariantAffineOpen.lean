@@ -70,16 +70,18 @@ in its existential form, so the statement is the source's without a chosen witne
 * [Stacks Project, Tag 03BC](https://stacks.math.columbia.edu/tag/03BC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
 
 /-! ### The saturation of a subset, read through the equivalence relation -/
 
@@ -160,13 +162,13 @@ implementation notes. -/
 theorem exists_isInvariantOpen_isAffineOpen_mem
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     (u : G.objects.left)
-    (hu : ∃ W : G.objects.left.Opens, IsAffineOpen W ∧
+    (hu : ∃ W : G.objects.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧
       G.target.left.base '' (G.source.left.base ⁻¹' {u}) ⊆ (W : Set G.objects.left)) :
-    ∃ V : G.objects.left.Opens, IsInvariantOpen G V ∧ IsAffineOpen V ∧ u ∈ V := by
+    ∃ V : G.objects.left.Opens, IsInvariantOpen G V ∧ AlgebraicGeometry.IsAffineOpen V ∧ u ∈ V := by
   obtain ⟨W, hWaff, hTW⟩ := hu
-  have hs : IsFinite G.source.left :=
+  have hs : AlgebraicGeometry.IsFinite G.source.left :=
     ((isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).mp inferInstance).1
-  have ht : IsFinite G.target.left :=
+  have ht : AlgebraicGeometry.IsFinite G.target.left :=
     ((isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).mp inferInstance).1
   have hTfin : (G.target.left.base '' (G.source.left.base ⁻¹' {u})).Finite :=
     (G.source.left.finite_preimage_singleton u).image _
@@ -176,10 +178,10 @@ theorem exists_isInvariantOpen_isAffineOpen_mem
   have hTW' : G.target.left.base '' (G.source.left.base ⁻¹' {u}) ⊆
       (G.target.left.base '' (G.source.left.base ⁻¹' (W : Set G.objects.left)ᶜ))ᶜ :=
     fun x hx => notMem_saturation_compl_of_subset G u hTW hx
-  obtain ⟨f, hfT, hfW'⟩ := hWaff.exists_basicOpen_subset_of_finite hTfin
-    (fun x hx => hTW hx) ⟨_, hsatClosed.isOpen_compl⟩ hTW'
-  have hPaff : IsAffineOpen (G.source.left ⁻¹ᵁ G.objects.left.basicOpen f) :=
-    IsAffineHom.isAffine_preimage _ (hWaff.basicOpen f)
+  obtain ⟨f, hfT, hfW'⟩ := (IsAffineOpen.exists_basicOpen_subset_of_finite hWaff hTfin
+    (fun x hx => hTW hx) ⟨_, hsatClosed.isOpen_compl⟩ hTW')
+  have hPaff : AlgebraicGeometry.IsAffineOpen (G.source.left ⁻¹ᵁ G.objects.left.basicOpen f) :=
+    AlgebraicGeometry.IsAffineHom.isAffine_preimage _ (hWaff.basicOpen f)
   have hle : G.source.left ⁻¹ᵁ G.objects.left.basicOpen f ≤ G.target.left ⁻¹ᵁ W := by
     intro r hr
     exact target_mem_of_source_notMem_saturation_compl G (hfW' hr)
@@ -190,7 +192,7 @@ theorem exists_isInvariantOpen_isAffineOpen_mem
   have hbo : G.arrows.left.basicOpen a =
       (G.source.left ⁻¹ᵁ G.objects.left.basicOpen f) ⊓
         G.target.left ⁻¹ᵁ G.objects.left.basicOpen f :=
-    Scheme.basicOpen_appLE _ _ _ hle f
+    AlgebraicGeometry.Scheme.basicOpen_appLE _ _ _ hle f
   let : Algebra Γ(G.objects.left, G.objects.left.basicOpen f)
       Γ(G.arrows.left, G.source.left ⁻¹ᵁ G.objects.left.basicOpen f) :=
     (G.source.left.app (G.objects.left.basicOpen f)).hom.toAlgebra
@@ -232,15 +234,16 @@ neighbourhood `V` of `u` satisfies `s⁻¹(V) = t⁻¹(V)`. -/
 theorem exists_isAffineOpen_source_preimage_eq_target_preimage_mem
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     (u : G.objects.left)
-    (hu : ∃ W : G.objects.left.Opens, IsAffineOpen W ∧
+    (hu : ∃ W : G.objects.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧
       G.target.left.base '' (G.source.left.base ⁻¹' {u}) ⊆ (W : Set G.objects.left)) :
     ∃ V : G.objects.left.Opens,
       G.source.left.base ⁻¹' (V : Set G.objects.left) =
         G.target.left.base ⁻¹' (V : Set G.objects.left) ∧
-      IsAffineOpen V ∧ u ∈ V := by
+      AlgebraicGeometry.IsAffineOpen V ∧ u ∈ V := by
   obtain ⟨V, hVinv, hVaff, hVu⟩ := exists_isInvariantOpen_isAffineOpen_mem G u hu
   exact ⟨V, source_preimage_eq_target_preimage G hVinv, hVaff, hVu⟩
 
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

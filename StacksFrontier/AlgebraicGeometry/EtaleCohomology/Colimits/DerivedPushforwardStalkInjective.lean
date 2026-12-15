@@ -53,16 +53,16 @@ theorem isIso_comp_app_of_isIso₄ {C D : Type*} [Category* C] [Category* D] {F�
 
 section Assembly
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y)
-  (s : GeometricPoint Y)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y)
+  (s : AlgebraicGeometry.GeometricPoint Y)
   [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ))]
-  [((Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hY f s))
+  [((Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hY f s))
         Ab.{u + 1}).mapHomotopyCategory (.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso
-        (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hY f s)) Ab.{u + 1}) (.up ℤ))]
+        (Sheaf (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hY f s)) Ab.{u + 1}) (.up ℤ))]
 
 omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
@@ -71,25 +71,25 @@ omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
 image of a bounded below complex of injective sheaves. -/
 theorem isIso_derivedGlobalSectionsUnit_pullback
     (hacyc : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hY f s))
-        Ab.{u + 1}).rightAcyclic
-        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hY f s)).obj I))
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hY f s))
+        Ab.{u + 1})
+        ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)).obj I)))
     (J : CochainComplex (Sheaf (smallEtaleTopology X) Ab.{u + 1}) ℤ) (n : ℤ)
     [CochainComplex.IsStrictlyGE J n]
     (hJ : ∀ k, Injective (J.X k)) :
-    IsIso ((smallEtaleDerivedGlobalSectionsUnit (strictHenselizationBaseChange B hY f s)).app
+    IsIso ((smallEtaleDerivedGlobalSectionsUnit (AlgebraicGeometry.strictHenselizationBaseChange B hY f s)).app
       ((HomotopyCategory.quotient
-        (Sheaf (smallEtaleTopology (strictHenselizationBaseChange B hY f s)) Ab.{u + 1})
+        (Sheaf (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hY f s)) Ab.{u + 1})
         (.up ℤ)).obj
         (((smallEtalePullbackAb
-          (strictHenselizationBaseChangeToSource B hY f s)).mapHomologicalComplex
+          (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)).mapHomologicalComplex
           (.up ℤ)).obj J))) := by
-  let Z := strictHenselizationBaseChange B hY f s
+  let Z := AlgebraicGeometry.strictHenselizationBaseChange B hY f s
   have : EnoughInjectives (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     smallEtaleAbSheaf_enoughInjectives Z
   have : IsGrothendieckAbelian.{u + 1} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     isGrothendieckAbelian_sheaf_smallEtale_objectUniverse Z
-  let p := smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hY f s)
+  let p := smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)
   let K := (p.mapHomologicalComplex (.up ℤ)).obj J
   have : CochainComplex.IsStrictlyGE K n :=
     (CochainComplex.isStrictlyGE_iff K n).2 fun k hk =>
@@ -132,14 +132,14 @@ omit [((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
 injective sheaves, given degree zero on injective sheaves. -/
 theorem isIso_derivedPushforwardStalkUnit_of_injective
     (hacyc : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hY f s))
-        Ab.{u + 1}).rightAcyclic
-        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hY f s)).obj I))
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hY f s))
+        Ab.{u + 1})
+        ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)).obj I)))
     (hC : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      IsIso ((pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app I))
+      IsIso ((AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app I))
     (J : CochainComplex (Sheaf (smallEtaleTopology X) Ab.{u + 1}) ℤ) (n : ℤ)
     [CochainComplex.IsStrictlyGE J n] (hJ : ∀ k, Injective (J.X k)) :
-    IsIso ((derivedPushforwardStalkToStrictHenselizationSectionsUnit B hY f s).app
+    IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSectionsUnit B hY f s).app
       ((HomotopyCategory.quotient (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)).obj J)) := by
   refine isIso_comp_app_of_isIso₄ _ _ _ _ _ (NatIso.isIso_app_of_isIso _ _)
     (NatIso.isIso_app_of_isIso _ _) (NatIso.isIso_app_of_isIso _ _) ?_
@@ -148,7 +148,7 @@ theorem isIso_derivedPushforwardStalkUnit_of_injective
   · refine @Functor.map_isIso _ _ _ _ _ _ _ _ ?_
     rw [Stacks.DerivedFunctor.mapHomotopyCategoryOfComp, NatTrans.comp_app]
     erw [NatTrans.mapHomotopyCategory_app]
-    generalize pushforwardStalkToStrictHenselizationSectionsAb B hY f s = τ at hC ⊢
+    generalize AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hY f s = τ at hC ⊢
     refine IsIso.comp_isIso' ?_ inferInstance
     refine @Functor.map_isIso _ _ _ _ _ _ _ _ ?_
     refine @HomologicalComplex.Hom.isIso_of_components _ _ _ _ _ _ _ _ (fun k => ?_)
@@ -160,14 +160,14 @@ theorem isIso_derivedPushforwardStalkUnit_of_injective
 bounded below complex of injectives. -/
 theorem isIso_derivedPushforwardStalk_quotient_of_injective
     (hacyc : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hY f s))
-        Ab.{u + 1}).rightAcyclic
-        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hY f s)).obj I))
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hY f s))
+        Ab.{u + 1})
+        ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)).obj I)))
     (hC : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      IsIso ((pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app I))
+      IsIso ((AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app I))
     (J : CochainComplex (Sheaf (smallEtaleTopology X) Ab.{u + 1}) ℤ) (n : ℤ)
     [CochainComplex.IsStrictlyGE J n] (hJ : ∀ k, Injective (J.X k)) :
-    IsIso ((derivedPushforwardStalkToStrictHenselizationSections B hY f s).app
+    IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hY f s).app
       (DerivedCategory.Qh.obj
         ((HomotopyCategory.quotient (Sheaf (smallEtaleTopology X) Ab.{u + 1})
           (.up ℤ)).obj J))) := by
@@ -175,7 +175,7 @@ theorem isIso_derivedPushforwardStalk_quotient_of_injective
   have := isIso_derivedPushforwardUnit_of_isKInjective f J
     (CochainComplex.isKInjective_of_injective J n)
   have hU := isIso_derivedPushforwardStalkUnit_of_injective B hY f s hacyc hC J n hJ
-  rw [← derivedPushforwardStalkToStrictHenselizationSections_fac_app] at hU
+  rw [← AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections_fac_app] at hU
   exact IsIso.of_isIso_comp_left ((smallEtaleDerivedStalkAb s.hom).map
     ((smallEtaleDerivedPushforwardAbUnit f).app
       ((HomotopyCategory.quotient (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)).obj J))) _
@@ -185,13 +185,13 @@ two hypotheses, the canonical map `(Rf_*K)_s ⟶ RΓ(X ×_Y Spec 𝒪^{sh}_{Y,s}
 isomorphism for every bounded below `K`: resolve `K` by a bounded below complex of injectives. -/
 theorem isIso_derivedPushforwardStalk_of_isGE_of_injective
     (hacyc : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hY f s))
-        Ab.{u + 1}).rightAcyclic
-        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hY f s)).obj I))
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hY f s))
+        Ab.{u + 1})
+        ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)).obj I)))
     (hC : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      IsIso ((pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app I))
+      IsIso ((AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app I))
     (K : DerivedCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1})) (n : ℤ) [K.IsGE n] :
-    IsIso ((derivedPushforwardStalkToStrictHenselizationSections B hY f s).app K) := by
+    IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hY f s).app K) := by
   have : EnoughInjectives (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     smallEtaleAbSheaf_enoughInjectives X
   obtain ⟨L, _, ⟨eL⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isGE K n
@@ -210,13 +210,13 @@ isomorphism and `p⁻¹I` is acyclic for global sections, then the canonical map
 `(Rf_*G)_s ⟶ RΓ(X ×_Y Spec 𝒪^{sh}_{Y,s}, p⁻¹G)` is an isomorphism for every abelian sheaf `G`. -/
 theorem isIso_derivedPushforwardStalk_single_of_injective
     (hacyc : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hY f s))
-        Ab.{u + 1}).rightAcyclic
-        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hY f s)).obj I))
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hY f s))
+        Ab.{u + 1})
+        ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)).obj I)))
     (hC : ∀ I : Sheaf (smallEtaleTopology X) Ab.{u + 1}, Injective I →
-      IsIso ((pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app I))
+      IsIso ((AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hY f s).app I))
     (G : Sheaf (smallEtaleTopology X) Ab.{u + 1}) :
-    IsIso ((derivedPushforwardStalkToStrictHenselizationSections B hY f s).app
+    IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hY f s).app
       ((DerivedCategory.singleFunctor _ 0).obj G)) := by
   exact isIso_derivedPushforwardStalk_of_isGE_of_injective B hY f s hacyc hC _ 0
 

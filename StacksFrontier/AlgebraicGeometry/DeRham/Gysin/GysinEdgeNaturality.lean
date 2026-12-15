@@ -12,17 +12,17 @@ public import StacksFrontier.AlgebraicGeometry.DeRham.Gysin.GysinEdgeUnitLaw
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open Stacks.Cohomology.SupportedComplexes RingedSpaceModuleAdjunction
+open Stacks.Cohomology.SupportedComplexes _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.Tensor (sheafTensor)
-open AlgebraicGeometry.SheafOfModules (moduleDerived multiplicationInt tensorBifunctorNat)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived multiplicationInt tensorBifunctorNat)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 open Stacks.Perfect.SupportedQuasicoherent (derivedSupportedPushforward)
 open DerivedCategory
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRham.GysinCupHodge
 

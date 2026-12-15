@@ -54,9 +54,10 @@ equivalence carries.
 * [Stacks Project, Tag 07WC](https://stacks.math.columbia.edu/tag/07WC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w y z x a u₁ uR mR vR
 
@@ -1818,3 +1819,4 @@ end
 end Deformation
 
 end
+end Stacks

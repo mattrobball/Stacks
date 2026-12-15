@@ -41,11 +41,11 @@ comparison of the two realizations, and the cup product is
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange AlgebraicGeometry.ProperSmoothDeRham
+open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.BoxKunneth
 open Stacks.Cohomology.DerivedGlobalCupProduct Stacks.Cohomology.LerayCupPairing
-open Stacks.DerivedTensor.RingedSite AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open Stacks.DerivedTensor.RingedSite _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open scoped CategoryTheory.Prod TensorProduct
 
 universe u
@@ -106,7 +106,7 @@ def deRhamClassIso (c : X ⟶ S) (n : ℤ) :
     letI := @HasDerivedCategory.standard.{u, u + 1}
     (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S.toRingedSpace)) n).obj
         ((sectionsOverBase (inverseImageBaseProjection c)).obj
-          (DerivedCategory.Q.obj (leftComplex c (Scheme.Hom.deRhamDiffOpCochainComplex c)))) ≅
+          (DerivedCategory.Q.obj (leftComplex c (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex c)))) ≅
       (restrictGlobal (inverseImageBaseProjection c)).obj
         (cohomologyModule (DerivedCategory.Q.obj (deRhamCochainComplex c)) n) :=
   letI := @HasDerivedCategory.standard.{u, u + 1}
@@ -126,13 +126,13 @@ def deRhamPull {X' S' X'' S'' : Scheme.{u}} (g' : X' ⟶ X'') (f : X'' ⟶ S'') 
     cohomologyModule (DerivedCategory.Q.obj (deRhamCochainComplex f')) m :=
   letI := @HasDerivedCategory.standard.{u, u + 1}
   (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras f')
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))
       m).hom.hom
-    ((Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom
+    ((AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom
       ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
         m).inv.hom x))
 
 /-- The pullback of a class along a comparison `φ : M ≅ Ω^•_{X/S}` followed by the comparison of
@@ -163,8 +163,8 @@ private theorem homologyPullback_comp_pullbackFormsOfEq {X X' S S' : Scheme.{u}}
     (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (inverseImageBase f))) m) φ x
   have h₃ := deRhamCohomologyPullback_eq_homologyPullback_ofEq g' f' f g w h e m
     ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
       m).inv.hom x)
   have h₄ := congrArg (fun t => ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing
       (inverseImageBase f'))) m).map
@@ -172,8 +172,8 @@ private theorem homologyPullback_comp_pullbackFormsOfEq {X X' S S' : Scheme.{u}}
       (Stacks.Cohomology.HomologyPullback.homologyPullback h
         (DerivedCategory.Q.obj (deRhamComplexInt f)) m t))
     ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
       m).inv_hom_id_apply x)
   refine (Stacks.Cohomology.HomologyPullback.map_map_comp_apply _ _ _ _ _).trans ?_
   refine (congrArg _ ((congrArg (Stacks.Cohomology.HomologyPullback.homologyPullback h
@@ -190,7 +190,7 @@ theorem homologyPullback_fstFormsQ (i : ℤ)
         (inverseImageBase (pullback.fst a b ≫ a)))) i).map
         ((baseSections (inverseImageBase (pullback.fst a b ≫ a))).map (fstFormsQ a b))).hom
       (Stacks.Cohomology.HomologyPullback.homologyPullback (fstProjection a b)
-        (DerivedCategory.Q.obj (leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a))) i
+        (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))) i
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (inverseImageBase a))) i).map
           ((baseSections (inverseImageBase a)).map
             (DerivedCategory.Q.map (leftComplexDeRhamIso a).inv))).hom x)) =
@@ -211,7 +211,7 @@ theorem homologyPullback_sndFormsQ (j : ℤ)
         (inverseImageBase (pullback.fst a b ≫ a)))) j).map
         ((baseSections (inverseImageBase (pullback.fst a b ≫ a))).map (sndFormsQ a b))).hom
       (Stacks.Cohomology.HomologyPullback.homologyPullback (sndProjection a b)
-        (DerivedCategory.Q.obj (rightComplex b (Scheme.Hom.deRhamDiffOpCochainComplex b))) j
+        (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) j
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (inverseImageBase b))) j).map
           ((baseSections (inverseImageBase b)).map
             (DerivedCategory.Q.map (leftComplexDeRhamIso b).inv))).hom y)) =
@@ -266,9 +266,9 @@ theorem deRhamGlobalKunnethMap_crossProduct (hS : IsField (baseRing S.toRingedSp
         ((crossProductCast _ _ i j (i + j) rfl).hom
           ((deRhamClassIso a i).inv x ⊗ₜ (deRhamClassIso b j).inv y))) =
       AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup
-        (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))) i j
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))) i j
         (deRhamPull (pullback.fst a b) a (pullback.fst a b ≫ a) (𝟙 S) (fst_comp_eq a b) i x)
         (deRhamPull (pullback.snd a b) b (pullback.fst a b ≫ a) (𝟙 S) (snd_comp_eq a b) j y) := by
   let := @HasDerivedCategory.standard.{u, u + 1}
@@ -277,8 +277,8 @@ theorem deRhamGlobalKunnethMap_crossProduct (hS : IsField (baseRing S.toRingedSp
     (inverseImageBaseProjection b) (fstProjection a b) (sndProjection a b)
     (inverseImageBaseProjection (pullback.fst a b ≫ a)) (fstProjection_comp a b)
     (sndProjection_comp a b) hS
-    (DerivedCategory.Q.obj (leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a)))
-    (DerivedCategory.Q.obj (rightComplex b (Scheme.Hom.deRhamDiffOpCochainComplex b))) i j
+    (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)))
+    (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) i j
     (((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (inverseImageBase a))) i).map
       ((baseSections (inverseImageBase a)).map
         (DerivedCategory.Q.map (leftComplexDeRhamIso a).inv))).hom x)
@@ -289,9 +289,9 @@ theorem deRhamGlobalKunnethMap_crossProduct (hS : IsField (baseRing S.toRingedSp
     (boxTotalDerivedComparison_deRhamBoxTotalKunnethIso a b) (i + j)
     ((cupPairing (cupProductOnSpace (inverseImageBase (pullback.fst a b ≫ a)))
       ((derivedPullback (fstProjection a b)).obj
-        (DerivedCategory.Q.obj (leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a))))
+        (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))))
       ((derivedPullback (sndProjection a b)).obj
-        (DerivedCategory.Q.obj (rightComplex b (Scheme.Hom.deRhamDiffOpCochainComplex b))))
+        (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))))
         i j).hom
       (Stacks.Cohomology.HomologyPullback.homologyPullback (fstProjection a b) _ i
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (inverseImageBase a))) i).map
@@ -318,32 +318,32 @@ theorem deRhamGlobalKunnethMap_crossProduct (hS : IsField (baseRing S.toRingedSp
       (ComplexShape.up ℤ)).map (deRhamBoxTotalKunnethIso a b).hom)) (i + j)
     (((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S.toRingedSpace)) (i + j)).map
       ((sectionsOverBase (inverseImageBaseProjection (pullback.fst a b ≫ a))).map
-      (boxTotalDerivedComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-        (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0
-        (boxTotalComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-          (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0)))).hom
+      (boxTotalDerivedComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+        (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0
+        (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+          (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0)))).hom
       (((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S.toRingedSpace)) (i + j)).map
         (kunnethGlobalMap (inverseImageBaseProjection a)
         (inverseImageBaseProjection b) (fstProjection a b) (sndProjection a b)
         (inverseImageBaseProjection (pullback.fst a b ≫ a)) (fstProjection_comp a b)
         (sndProjection_comp a b) (cupProductOnSpace S.toRingedSpace)
-        (DerivedCategory.Q.obj (leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a)))
-        (DerivedCategory.Q.obj (rightComplex b (Scheme.Hom.deRhamDiffOpCochainComplex b))))).hom
+        (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)))
+        (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))))).hom
         ((crossProductCast _ _ i j (i + j) rfl).hom
           ((deRhamClassIso a i).inv x ⊗ₜ (deRhamClassIso b j).inv y))))
   have hs₂ := sectionsOverBaseHomologyLerayIso_naturality
     (inverseImageBaseProjection (pullback.fst a b ≫ a))
-    (boxTotalDerivedComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-        (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0
-        (boxTotalComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-          (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0)) (i + j)
+    (boxTotalDerivedComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+        (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0
+        (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+          (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0)) (i + j)
     (((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S.toRingedSpace)) (i + j)).map
         (kunnethGlobalMap (inverseImageBaseProjection a)
         (inverseImageBaseProjection b) (fstProjection a b) (sndProjection a b)
         (inverseImageBaseProjection (pullback.fst a b ≫ a)) (fstProjection_comp a b)
         (sndProjection_comp a b) (cupProductOnSpace S.toRingedSpace)
-        (DerivedCategory.Q.obj (leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a)))
-        (DerivedCategory.Q.obj (rightComplex b (Scheme.Hom.deRhamDiffOpCochainComplex b))))).hom
+        (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)))
+        (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))))).hom
         ((crossProductCast _ _ i j (i + j) rfl).hom
           ((deRhamClassIso a i).inv x ⊗ₜ (deRhamClassIso b j).inv y)))
   have hc := congrArg₂ (fun u v =>
@@ -386,10 +386,10 @@ theorem deRhamGlobalKunnethMap_crossProduct (hS : IsField (baseRing S.toRingedSp
       (((DerivedCategory.homologyFunctor
       (ModuleCat.{u} (baseRing (inverseImageBase (pullback.fst a b ≫ a)))) (i + j)).map
       ((baseSections (inverseImageBase (pullback.fst a b ≫ a))).map
-        (boxTotalDerivedComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-          (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0
-          (boxTotalComparison a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-            (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0)))).hom t))) hcore).trans ?_
+        (boxTotalDerivedComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+          (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0
+          (boxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+            (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0)))).hom t))) hcore).trans ?_
   refine hbox.trans ?_
   refine (Stacks.Cohomology.HomologyPullback.map_map_comp_apply _ _ _ _ _).trans ?_
   refine (congrArg _ hnat.symm).trans ?_

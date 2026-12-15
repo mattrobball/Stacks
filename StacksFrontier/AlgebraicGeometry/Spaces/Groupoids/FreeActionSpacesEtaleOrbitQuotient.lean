@@ -109,19 +109,21 @@ No finiteness of `G` is used. Finiteness enters the geometry of Stacks 0727 only
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Refining a field-valued point along a covering sieve -/
 
 section SieveArrow
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve on the field spectrum of a field-valued point contains an arrow from
 the field spectrum of a field-valued point refining it.**
@@ -173,7 +175,7 @@ end SieveArrow
 
 namespace SpacesEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- **A section of `U ×_X U` is determined by its two projections.** The algebraic space
@@ -200,7 +202,7 @@ end SpacesEtale
 
 section Refinement
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS} {G : Type u} [Group G] {Y : SpacesEtale B S hS X}
 
 /-- The morphism `⟨ψ, g · φ⟩ : V ⟶ Y ×_X Y` attached to two morphisms `φ ψ : V ⟶ Y` of the
@@ -232,14 +234,14 @@ theorem translationPair_comp_snd (act : G →* Aut Y) {V : SpacesEtale B S hS X}
 morphisms, the diagonal of an object of the site being an open immersion. -/
 def translationLocus (act : G →* Aut Y) {V : SpacesEtale B S hS X} (φ ψ : V ⟶ Y) (g : G) :
     SpacesEtale B S hS X :=
-  pullback (translationPair act φ ψ g) (SpacesEtale.diagTwo B S hS X Y)
+  Limits.pullback (translationPair act φ ψ g) (SpacesEtale.diagTwo B S hS X Y)
 
 /-- **On the open equalizer locus the two morphisms are translates of each other**, so the
 projection of that locus to `V` belongs to the sieve of arrows along which `φ` and `ψ` become
 translates. -/
 theorem translationLocus_fst_mem_translationSieve (act : G →* Aut Y)
     {V : SpacesEtale B S hS X} (φ ψ : V ⟶ Y) (g : G) :
-    translationSieve act φ ψ
+    CategoryTheory.translationSieve act φ ψ
       (pullback.fst (translationPair act φ ψ g) (SpacesEtale.diagTwo B S hS X Y)) := by
   refine ⟨g, ?_⟩
   have h := pullback.condition (f := translationPair act φ ψ g)
@@ -283,11 +285,11 @@ over `X` is again an object of the site, it maps to `Y`, and it is surjective on
 `V` by Tag 03H4. -/
 theorem SpacesEtale.splittingSieve_mem_of_isSurjective
     (hsurj : IsSurjective B S hS Y.obj.hom.hom) (V : SpacesEtale B S hS X) :
-    splittingSieve Y V ∈ SpacesEtale.topology B S hS X V := by
+    CategoryTheory.splittingSieve Y V ∈ SpacesEtale.topology B S hS X V := by
   classical
   rw [SpacesEtale.mem_topology_iff_sievePointwiseCover]
   intro x
-  refine ⟨pullback (SpacesEtale.toFinal B S hS V) (SpacesEtale.toFinal B S hS Y),
+  refine ⟨Limits.pullback (SpacesEtale.toFinal B S hS V) (SpacesEtale.toFinal B S hS Y),
     pullback.fst _ _, ⟨pullback.snd _ _⟩, ?_⟩
   obtain ⟨w, hw⟩ := hsurj (pointsMap B S hS _
     ((SpacesEtale.toSpaces B S hS X).map (SpacesEtale.toFinal B S hS V)).hom x)
@@ -301,7 +303,7 @@ theorem actsFreelyOnObject_of_eq_one_of_nonempty (act : G →* Aut Y)
     (hfr : ∀ {T : (BigFppfOver B S hS)ᵒᵖ} (ξ : (SpacesEtale.underlying B S hS X Y).obj.obj T),
       Nonempty ((BigFppfOver.toScheme B S hS).obj T.unop) →
       ∀ g : G, ((SpacesEtale.toSpaces B S hS X).map (act g).asIso.hom).hom.app T ξ = ξ → g = 1) :
-    ActsFreelyOnObject act (SpacesEtale.topology B S hS X) := by
+    CategoryTheory.ActsFreelyOnObject act (SpacesEtale.topology B S hS X) := by
   classical
   intro V φ g hφ
   by_cases hV : IsEmpty (points B S hS (SpacesEtale.underlying B S hS X V).obj)
@@ -360,7 +362,7 @@ theorem exists_translation_point (act : G →* Aut Y)
     rw [← hval]
     exact NatTrans.naturality_apply ((SpacesEtale.toSpaces B S hS X).map χ).hom f.op p.value
   have hcancel : (act g).asIso.hom ≫ (act g⁻¹).asIso.hom = 𝟙 Y := by
-    rw [← act_hom_mul, inv_mul_cancel, act_hom_one]
+    rw [← CategoryTheory.act_hom_mul, inv_mul_cancel, CategoryTheory.act_hom_one]
   have hkey : ((SpacesEtale.toSpaces B S hS X).map ψ).hom.app
         (op (FieldValuedPoint.siteObject B S hS _ p')) p'.value =
       ((SpacesEtale.toSpaces B S hS X).map (act g⁻¹).asIso.hom).hom.app
@@ -407,7 +409,7 @@ theorem translationSieve_mem_of_orbitSieve (act : G →* Aut Y)
               ((SpacesEtale.underlying B S hS X Y).obj.map f.op η) =
             (SpacesEtale.underlying B S hS X Y).obj.map f.op ξ)
     {V : SpacesEtale B S hS X} (φ ψ : V ⟶ Y) :
-    translationSieve act φ ψ ∈ SpacesEtale.topology B S hS X V := by
+    CategoryTheory.translationSieve act φ ψ ∈ SpacesEtale.topology B S hS X V := by
   classical
   rw [SpacesEtale.mem_topology_iff_sievePointwiseCover]
   intro x
@@ -422,7 +424,7 @@ end Refinement
 
 section Quotient
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {G : Type u} [Group G]
     {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} [∀ T, MulAction G (W.obj T)]
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
@@ -523,7 +525,7 @@ theorem eq_one_of_smul_eq {T : (BigFppfOver B S hS)ᵒᵖ} (ξ : W.obj T)
 `CategoryTheory.ActsFreelyOnObject`: a morphism `φ : V ⟶ W` of the site fixed by `g` forces
 `g = 1`, unless the empty sieve covers `V`. -/
 theorem actsFreelyOnObject_orbitQuotientAut :
-    ActsFreelyOnObject (orbitQuotientAut hnat hW hfree)
+    CategoryTheory.ActsFreelyOnObject (orbitQuotientAut hnat hW hfree)
       (SpacesEtale.topology B S hS (orbitQuotientSpace hnat hW hfree)) :=
   actsFreelyOnObject_of_eq_one_of_nonempty (orbitQuotientAut hnat hW hfree)
     fun ξ hT _ h => eq_one_of_smul_eq hfree ξ hT h
@@ -532,7 +534,7 @@ theorem actsFreelyOnObject_orbitQuotientAut :
 quotient morphism of a free action being surjective on points. -/
 theorem splittingSieve_mem_spacesEtale
     (V : SpacesEtale B S hS (orbitQuotientSpace hnat hW hfree)) :
-    splittingSieve (orbitQuotientEtaleSource hnat hW hfree) V ∈
+    CategoryTheory.splittingSieve (orbitQuotientEtaleSource hnat hW hfree) V ∈
       SpacesEtale.topology B S hS (orbitQuotientSpace hnat hW hfree) V :=
   SpacesEtale.splittingSieve_mem_of_isSurjective
     (isSurjective_toOrbitQuotient hnat hW hfree) V
@@ -545,7 +547,7 @@ image in `W/G` are translates of each other along a covering sieve of the big fp
 theorem translationSieve_mem_spacesEtale
     {V : SpacesEtale B S hS (orbitQuotientSpace hnat hW hfree)}
     (φ ψ : V ⟶ orbitQuotientEtaleSource hnat hW hfree) :
-    translationSieve (orbitQuotientAut hnat hW hfree) φ ψ ∈
+    CategoryTheory.translationSieve (orbitQuotientAut hnat hW hfree) φ ψ ∈
       SpacesEtale.topology B S hS (orbitQuotientSpace hnat hW hfree) V :=
   translationSieve_mem_of_orbitSieve (orbitQuotientAut hnat hW hfree)
     (fun ξ η hξη => ⟨orbitSieve B S hS G W hnat ξ η,
@@ -555,7 +557,7 @@ theorem translationSieve_mem_spacesEtale
 
 /-- **`W` is a `G`-torsor over the final object of the spaces-étale site of `W/G`.** -/
 theorem isTorsorObject_orbitQuotientAut :
-    IsTorsorObject (orbitQuotientAut hnat hW hfree)
+    CategoryTheory.IsTorsorObject (orbitQuotientAut hnat hW hfree)
       (SpacesEtale.topology B S hS (orbitQuotientSpace hnat hW hfree)) where
   splittingSieve_mem := splittingSieve_mem_spacesEtale hnat hW hfree
   translationSieve_mem φ ψ := translationSieve_mem_spacesEtale hnat hW hfree φ ψ
@@ -569,7 +571,7 @@ spaces-étale site of the algebraic space `W/G`*, so that the torsor theory of
 `CategoryTheory.IsOrbitQuotient` and the character twist of Stacks 0727 may be instantiated
 there. -/
 theorem isOrbitQuotient_orbitQuotientAut :
-    IsOrbitQuotient (orbitQuotientAut hnat hW hfree)
+    CategoryTheory.IsOrbitQuotient (orbitQuotientAut hnat hW hfree)
       (SpacesEtale.topology B S hS (orbitQuotientSpace hnat hW hfree))
       ((SpacesEtale.final_isTerminal B S hS (orbitQuotientSpace hnat hW hfree)).from
         (orbitQuotientEtaleSource hnat hW hfree)) :=
@@ -581,3 +583,4 @@ end Quotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

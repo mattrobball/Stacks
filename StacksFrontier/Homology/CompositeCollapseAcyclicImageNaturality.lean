@@ -84,7 +84,7 @@ theorem isoRightDerivedObjOfAcyclic_hom_comp_homologyFunctor_map {X Y : D}
   have hw : ε ≫ (φ ≫ δ') = ε ≫ (δ ≫ ψ) := by
     rw [← Category.assoc, hφ, Category.assoc, hδ', ← Category.assoc, hδ,
       InjectiveResolution.desc_commutes]
-  obtain ⟨h⟩ := InjectiveResolution.nonempty_descHomotopy_of_quasiIso J' ε hw
+  obtain ⟨h⟩ := CategoryTheory.InjectiveResolution.nonempty_descHomotopy_of_quasiIso J' ε hw
   have hh := (T.mapHomotopy h).homologyMap_eq n
   rw [← cancel_mono ((HomologicalComplex.homologyFunctor E (ComplexShape.up ℕ) n).map
     ((T.mapHomologicalComplex _).map δ')), Category.assoc, Category.assoc, hY, hnat,

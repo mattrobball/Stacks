@@ -40,15 +40,17 @@ atlas it produces is locally Noetherian. That is the reading under which the
 * [Stacks Project, Tag 0DRU](https://stacks.math.columbia.edu/tag/0DRU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DRU.** An algebraic stack over `S` is *pseudo-catenary* when it admits a smooth
 surjective 1-morphism from a scheme of the big fppf site over `S` whose underlying scheme is
@@ -56,8 +58,9 @@ locally Noetherian and universally catenary. -/
 @[stacks 0DRU]
 abbrev IsPseudoCatenary (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) : Prop :=
   Stack.HasPropertyOnSomeSchemeAtlas B S hS
-    (fun X : Scheme.{u} => ∃ h : IsLocallyNoetherian X, @Scheme.IsUniversallyCatenary X h) 𝒳
+    (fun X : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian X, @Scheme.IsUniversallyCatenary X h) 𝒳
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

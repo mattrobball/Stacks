@@ -422,16 +422,16 @@ private lemma isIso_Γ_map_of_bijective_terminal {Z : Scheme.{u}}
       (isTerminalEtaleMkId Z)) φ).2 ?_
   exact (isIso_iff_bijective _).2 hφ
 
-variable (k : Type u) [Field k] [IsSepClosed k] (B : BigEtaleSite.{u}) (hX : B.Contains X)
+variable (k : Type u) [Field k] [IsSepClosed k] (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
   (f : X ⟶ Spec (.of k)) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ Spec (.of k))
 
 /-- The strict henselization of a scheme over a separably closed field at a geometric point is
 geometrically connected over the field. -/
-private lemma geometricallyConnected_strictHenselizationToBase_comp (x : GeometricPoint X) :
-    GeometricallyConnected (strictHenselizationToBase B X hX x ≫ f) := by
-  have : ConnectedSpace (strictHenselization B X hX x) :=
-    connectedSpace_primeSpectrum_of_isLocalRing (etaleLocalRing B X hX x)
-  exact (geometricallyConnected_iff_connectedSpace k _).2 inferInstance
+private lemma geometricallyConnected_strictHenselizationToBase_comp (x : AlgebraicGeometry.GeometricPoint X) :
+    GeometricallyConnected (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) := by
+  have : ConnectedSpace (AlgebraicGeometry.strictHenselization B X hX x) :=
+    connectedSpace_primeSpectrum_of_isLocalRing (AlgebraicGeometry.etaleLocalRing B X hX x)
+  exact (AlgebraicGeometry.geometricallyConnected_iff_connectedSpace k _).2 inferInstance
 
 /-- **A cartesian square whose left side is flat, quasi-compact and geometrically connected**:
 its base change map is bijective on global sections. -/
@@ -453,38 +453,38 @@ quasi-compact and quasi-separated, `ι⁻¹` of the base change map is bijective
 over `Z`. -/
 private theorem isIso_Γ_inverseImage_smallEtaleSetBaseChange (sq : IsPullback h e f g)
     [QuasiCompact g] [QuasiSeparated g] (F : Sheaf (smallEtaleTopology T) (Type (u + 1)))
-    (x : GeometricPoint X) :
-    IsIso ((Sheaf.Γ (smallEtaleTopology (strictHenselization B X hX x)) (Type (u + 1))).map
-      ((smallEtaleInverseImage.{u, 0} (strictHenselizationToBase B X hX x)).map
+    (x : AlgebraicGeometry.GeometricPoint X) :
+    IsIso ((Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselization B X hX x)) (Type (u + 1))).map
+      ((smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.strictHenselizationToBase B X hX x)).map
         ((smallEtaleSetBaseChange.{u, 0} e h g f sq.w.symm).app F))) := by
   have : QuasiCompact h := MorphismProperty.of_isPullback sq.flip inferInstance
   have : QuasiSeparated h := MorphismProperty.of_isPullback sq.flip inferInstance
-  have : GeometricallyConnected (strictHenselizationToBase B X hX x ≫ f) :=
+  have : GeometricallyConnected (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) :=
     geometricallyConnected_strictHenselizationToBase_comp k B hX f x
-  have wf : strictHenselizationToBase B X hX x ≫ f =
-      (strictHenselizationToBase B X hX x ≫ f) ≫ 𝟙 (Spec (.of k)) := (Category.comp_id _).symm
-  have sq' : IsPullback (pullback.snd h (strictHenselizationToBase B X hX x))
-      (pullback.fst h (strictHenselizationToBase B X hX x) ≫ e)
-      (strictHenselizationToBase B X hX x ≫ f) g :=
-    (IsPullback.of_hasPullback h (strictHenselizationToBase B X hX x)).flip.paste_vert sq
+  have wf : AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f =
+      (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) ≫ 𝟙 (Spec (.of k)) := (Category.comp_id _).symm
+  have sq' : IsPullback (pullback.snd h (AlgebraicGeometry.strictHenselizationToBase B X hX x))
+      (pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫ e)
+      (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) g :=
+    (IsPullback.of_hasPullback h (AlgebraicGeometry.strictHenselizationToBase B X hX x)).flip.paste_vert sq
   have wt : 𝟙 T ≫ g = g ≫ 𝟙 (Spec (.of k)) := (Category.id_comp _).trans (Category.comp_id _).symm
-  have wc : pullback.fst h (strictHenselizationToBase B X hX x) ≫ e =
-      (pullback.fst h (strictHenselizationToBase B X hX x) ≫ e) ≫ 𝟙 T :=
+  have wc : pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫ e =
+      (pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫ e) ≫ 𝟙 T :=
     (Category.comp_id _).symm
   have ht := isIso_Γ_map_smallEtaleSetBaseChange_strictHenselization B X hX x h
     ((smallEtaleInverseImage.{u, 0} e).obj F)
   have hs' := isIso_Γ_smallEtaleSetBaseChange_of_geometricallyConnected
-    (strictHenselizationToBase B X hX x ≫ f) (pullback.snd h (strictHenselizationToBase B X hX x))
-    (pullback.fst h (strictHenselizationToBase B X hX x) ≫ e) g sq'
+    (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) (pullback.snd h (AlgebraicGeometry.strictHenselizationToBase B X hX x))
+    (pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫ e) g sq'
     ((smallEtaleInverseImage.{u, 0} (𝟙 T)).obj F)
   have ht' := baseChange_isIso_of_etale.{u, 0} (𝟙 T) g g (𝟙 (Spec (.of k))) wt
     IsPullback.of_id_fst F
   exact isIso_map_inverseImage_smallEtaleSetBaseChange_of_cube.{u, 0} e h g f sq.w.symm
-    (strictHenselizationToBase B X hX x) (pullback.snd h (strictHenselizationToBase B X hX x))
-    (pullback.fst h (strictHenselizationToBase B X hX x)) pullback.condition
-    (strictHenselizationToBase B X hX x ≫ f) (𝟙 (Spec (.of k))) wf
-    (pullback.fst h (strictHenselizationToBase B X hX x) ≫ e) g sq'.w.symm (𝟙 T) wt wc
-    (Sheaf.Γ (smallEtaleTopology (strictHenselization B X hX x)) (Type (u + 1))) F
+    (AlgebraicGeometry.strictHenselizationToBase B X hX x) (pullback.snd h (AlgebraicGeometry.strictHenselizationToBase B X hX x))
+    (pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x)) pullback.condition
+    (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) (𝟙 (Spec (.of k))) wf
+    (pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫ e) g sq'.w.symm (𝟙 T) wt wc
+    (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselization B X hX x)) (Type (u + 1))) F
     ((smallEtaleInverseImage.{u, 0} e).obj F) rfl ht ht' hs'
 
 /-- **The stalk at a geometric point is the global sections of the inverse image to the strict
@@ -492,28 +492,28 @@ henselization.** For a geometric point `x̄` of `X` with strict henselization
 `ι : Spec(O^{sh}_{X,x̄}) ⟶ X`, the stalk functor at `x̄` on sheaves of sets is isomorphic to `ι⁻¹`
 followed by global sections. -/
 @[sga "4 VIII 4.8", sga "4 VIII 7.7"]
-private def sheafFiberIsoInverseImageGammaStrictHenselization (x : GeometricPoint X) :
+private def sheafFiberIsoInverseImageGammaStrictHenselization (x : AlgebraicGeometry.GeometricPoint X) :
     (pointSmallEtale x.hom).sheafFiber (A := Type (u + 1)) ≅
-      smallEtaleInverseImage.{u, 0} (strictHenselizationToBase B X hX x) ⋙
-        Sheaf.Γ (smallEtaleTopology (strictHenselization B X hX x)) (Type (u + 1)) :=
+      smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.strictHenselizationToBase B X hX x) ⋙
+        Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselization B X hX x)) (Type (u + 1)) :=
   eqToIso (congrArg (fun y : Spec (.of x.residueField) ⟶ X =>
       (pointSmallEtale y).sheafFiber (A := Type (u + 1)))
-      (geometricPointToStrictHenselization_comp B X hX x).symm) ≪≫
-    (smallEtaleInverseImageStalkIso.{0, u} (strictHenselizationToBase B X hX x)
-      (geometricPointToStrictHenselization B X hX x)).symm ≪≫
-    Functor.isoWhiskerLeft (smallEtaleInverseImage.{u, 0} (strictHenselizationToBase B X hX x))
-      (sheafFiberClosedPointIsoGamma.{u, 0} (geometricPointToStrictHenselization B X hX x)
-        (geometricPointToStrictHenselization_base_default B X hX x))
+      (AlgebraicGeometry.geometricPointToStrictHenselization_comp B X hX x).symm) ≪≫
+    (smallEtaleInverseImageStalkIso.{0, u} (AlgebraicGeometry.strictHenselizationToBase B X hX x)
+      (AlgebraicGeometry.geometricPointToStrictHenselization B X hX x)).symm ≪≫
+    Functor.isoWhiskerLeft (smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.strictHenselizationToBase B X hX x))
+      (sheafFiberClosedPointIsoGamma.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization B X hX x)
+        (AlgebraicGeometry.geometricPointToStrictHenselization_base_default B X hX x))
 
 /-- **Stalks at a geometric point detect isomorphisms through the strict henselization.** A map
 of sheaves of sets on the small étale site of `X` is bijective on stalks at a geometric point `x̄`
 if and only if its inverse image to the strict henselization `Spec(O^{sh}_{X,x̄})` is bijective on
 global sections. -/
 theorem isIso_sheafFiber_map_iff_isIso_Γ_map_inverseImage_strictHenselization
-    (x : GeometricPoint X) {P Q : Sheaf (smallEtaleTopology X) (Type (u + 1))} (φ : P ⟶ Q) :
+    (x : AlgebraicGeometry.GeometricPoint X) {P Q : Sheaf (smallEtaleTopology X) (Type (u + 1))} (φ : P ⟶ Q) :
     IsIso ((pointSmallEtale x.hom).sheafFiber.map φ) ↔
-      IsIso ((Sheaf.Γ (smallEtaleTopology (strictHenselization B X hX x)) (Type (u + 1))).map
-        ((smallEtaleInverseImage.{u, 0} (strictHenselizationToBase B X hX x)).map φ)) :=
+      IsIso ((Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselization B X hX x)) (Type (u + 1))).map
+        ((smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.strictHenselizationToBase B X hX x)).map φ)) :=
   NatIso.isIso_map_iff (sheafFiberIsoInverseImageGammaStrictHenselization B hX x) φ
 
 omit hX in
@@ -560,16 +560,16 @@ theorem isIso_smallEtaleSetBaseChange_of_isSepClosed_of_quasiCompact
     (F : Sheaf (smallEtaleTopology T) (Type (u + 1))) :
     IsIso ((smallEtaleSetBaseChange.{u, 0} e h g f sq.w.symm).app F) := by
   have := small_single.{u} X
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small ({X} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({X} : Set Scheme.{u})
   have hX : B.Contains X := hB X rfl
-  refine isIso_of_geometricStalk_family.{0, u} (fun z : X ↦ (GeometricPoint.ofPoint X z).hom) ?_ _
+  refine isIso_of_geometricStalk_family.{0, u} (fun z : X ↦ (AlgebraicGeometry.GeometricPoint.ofPoint X z).hom) ?_ _
     fun z ↦ ?_
   · refine Set.eq_univ_iff_forall.mpr fun z ↦ Set.mem_iUnion.mpr ⟨z, default, ?_⟩
-    exact GeometricPoint.ofPoint_liesOver X z
+    exact AlgebraicGeometry.GeometricPoint.ofPoint_liesOver X z
   · exact (NatIso.isIso_map_iff
-      (sheafFiberIsoInverseImageGammaStrictHenselization B hX (GeometricPoint.ofPoint X z)) _).2
+      (sheafFiberIsoInverseImageGammaStrictHenselization B hX (AlgebraicGeometry.GeometricPoint.ofPoint X z)) _).2
       (isIso_Γ_inverseImage_smallEtaleSetBaseChange k B hX f h e g sq F
-        (GeometricPoint.ofPoint X z))
+        (AlgebraicGeometry.GeometricPoint.ofPoint X z))
 
 end SepClosedField
 

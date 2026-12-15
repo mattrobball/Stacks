@@ -91,25 +91,25 @@ theorem not_isCoherent_pushforward_of_isAssociatedPrime_completedStalk_le_one {U
     {I : X.IdealSheafData}
     (hI : I = Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({j x} : Set X)))
     (z : I.subscheme) (hz : I.subschemeι z ∉ j.opensRange)
-    {p : PrimeSpectrum (I.subscheme.completedLocalRingCat z)}
-    (hp : IsAssociatedPrimeStacks (I.subscheme.completedLocalRingCat z)
-      (I.subscheme.completedLocalRingCat z) p.asIdeal)
-    (hdim : ringKrullDim (I.subscheme.completedLocalRingCat z ⧸ p.asIdeal) ≤ 1) :
-    ¬ ((Scheme.Modules.pushforward j).obj F).IsCoherent := by
+    {p : PrimeSpectrum ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z))}
+    (hp : IsAssociatedPrimeStacks ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z))
+      ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z)) p.asIdeal)
+    (hdim : ringKrullDim ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z) ⧸ p.asIdeal) ≤ 1) :
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)) := by
   subst hI
   have := p.isPrime
   have : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme :=
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure _
   have : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme :=
     Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set U))).subscheme :=
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure _
-  rcases eq_or_ne p.asIdeal (maximalIdeal ((Scheme.IdealSheafData.vanishingIdeal
-      (Closeds.closure ({j x} : Set X))).subscheme.completedLocalRingCat z)) with hmax | hmax
+  rcases eq_or_ne p.asIdeal (maximalIdeal ((AlgebraicGeometry.Scheme.completedLocalRingCat (Scheme.IdealSheafData.vanishingIdeal
+      (Closeds.closure ({j x} : Set X))).subscheme z))) with hmax | hmax
   · -- The maximal ideal is never associated: `z` is not the generic point of `closure {j x}`.
     obtain ⟨j', hj', comm⟩ := Scheme.IdealSheafData.exists_isOpenImmersion_pointClosure j x
     have := hj'
@@ -146,18 +146,18 @@ closure", ega "IV 7.2.3" "b) => c)", ega "IV 5.11.4" "necessity", ega "IV 7.2.2"
 theorem two_le_ringKrullDim_quotient_completedStalk_of_isCoherent_pushforward
     {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
     {F : U.Modules} [F.IsQuasicoherent]
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) :
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F))) :
     ∀ (x : U) (φ : pointClosureStructureSheaf x ⟶ F), Mono φ →
       ∀ I : X.IdealSheafData,
         I = Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({j x} : Set X)) →
         ∀ z : I.subscheme, I.subschemeι z ∉ j.opensRange →
-          ∀ p : PrimeSpectrum (I.subscheme.completedLocalRingCat z),
-            IsAssociatedPrimeStacks (I.subscheme.completedLocalRingCat z)
-              (I.subscheme.completedLocalRingCat z) p.asIdeal →
-            2 ≤ ringKrullDim (I.subscheme.completedLocalRingCat z ⧸ p.asIdeal) := by
+          ∀ p : PrimeSpectrum ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z)),
+            IsAssociatedPrimeStacks ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z))
+              ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z)) p.asIdeal →
+            2 ≤ ringKrullDim ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z) ⧸ p.asIdeal) := by
   intro x φ hφ I hI z hz p hp
   have := hφ
-  have key : ¬ ringKrullDim (I.subscheme.completedLocalRingCat z ⧸ p.asIdeal) ≤ 1 := fun hdim =>
+  have key : ¬ ringKrullDim ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z) ⧸ p.asIdeal) ≤ 1 := fun hdim =>
     not_isCoherent_pushforward_of_isAssociatedPrime_completedStalk_le_one j x φ hI z hz hp hdim hF
   exact Order.succ_le_of_lt (not_le.mp key)
 

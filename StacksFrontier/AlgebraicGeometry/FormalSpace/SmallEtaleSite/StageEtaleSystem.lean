@@ -95,9 +95,10 @@ below a chosen one.
 * [Stacks Project, Tag 0DEE](https://stacks.math.columbia.edu/tag/0DEE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -125,14 +126,14 @@ variable (D : QuotientSystem B S hS R)
 /-- The inclusion of the quotient stage at `J` into the formal spectrum, read at the type the
 base change data of a chart uses. -/
 abbrev stageInclusion (J : WeakIdeals R) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj (D.diagram.obj J)) ⟶ formalSpectrum D :=
   formalSpectrumInclusion D J
 
 /-- The stage inclusions of a formal spectrum are compatible with the transitions of its
 quotient stages. -/
 theorem map_comp_stageInclusion {J K : WeakIdeals R} (g : J ⟶ K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D.diagram.map g)) ≫ stageInclusion D K =
       stageInclusion D J :=
   colimit.w (formalSpectrumDiagram D) g
@@ -151,7 +152,7 @@ abbrev obj (J : WeakIdeals R) : BigFppfOver B S hS := (data D hX Y J).obj
 
 /-- The projection of the chosen model at `J` to the source of the chart. -/
 abbrev fst (J : WeakIdeals R) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (obj D hX Y J) ⟶ Y.obj.left :=
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (obj D hX Y J) ⟶ Y.obj.left :=
   (data D hX Y J).fst
 
 /-- The projection of the chosen model at `J` to the quotient stage at `J`. -/
@@ -162,17 +163,17 @@ abbrev proj (J : WeakIdeals R) :
 /-- The chosen model at `J` is the fibre product of the chart with the stage inclusion. -/
 theorem isPullback (J : WeakIdeals R) :
     IsPullback (fst D hX Y J)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (proj D hX Y J))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (proj D hX Y J))
       Y.obj.hom (stageInclusion D J) :=
   (data D hX Y J).isPullback
 
 /-- The square over which the transition of the chosen stage models is induced. -/
 theorem transSquare {J K : WeakIdeals R} (g : J ⟶ K) :
     fst D hX Y J ≫ Y.obj.hom =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (proj D hX Y J ≫ (BigAffineFppf.inclusion B S hS).map (D.diagram.map g)) ≫
         stageInclusion D K := by
-  rw [(Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, Category.assoc,
+  rw [(CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, Category.assoc,
     map_comp_stageInclusion D g]
   exact (isPullback D hX Y J).w
 
@@ -181,23 +182,23 @@ cartesian square at `K` and the full faithfulness of the sheafified Yoneda embed
 def trans {J K : WeakIdeals R} (g : J ⟶ K) : obj D hX Y J ⟶ obj D hX Y K :=
   (sheafifiedYonedaFF B S hS).preimage
     ((isPullback D hX Y K).lift (fst D hX Y J)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (proj D hX Y J ≫ (BigAffineFppf.inclusion B S hS).map (D.diagram.map g)))
       (transSquare D hX Y g))
 
 /-- The image of the transition under the sheafified Yoneda embedding is the morphism induced
 by the cartesian square at `K`. -/
 theorem map_trans {J K : WeakIdeals R} (g : J ⟶ K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (trans D hX Y g) =
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (trans D hX Y g) =
       (isPullback D hX Y K).lift (fst D hX Y J)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (proj D hX Y J ≫ (BigAffineFppf.inclusion B S hS).map (D.diagram.map g)))
         (transSquare D hX Y g) :=
   (sheafifiedYonedaFF B S hS).map_preimage _
 
 /-- The transition of the chosen stage models commutes with the projections to the chart. -/
 theorem trans_fst {J K : WeakIdeals R} (g : J ⟶ K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (trans D hX Y g) ≫
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (trans D hX Y g) ≫
         fst D hX Y K = fst D hX Y J := by
   rw [map_trans, IsPullback.lift_fst]
 
@@ -207,13 +208,13 @@ theorem trans_proj {J K : WeakIdeals R} (g : J ⟶ K) :
     trans D hX Y g ≫ proj D hX Y K =
       proj D hX Y J ≫ (BigAffineFppf.inclusion B S hS).map (D.diagram.map g) := by
   apply (sheafifiedYonedaFF B S hS).map_injective
-  rw [(Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, map_trans,
+  rw [(CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, map_trans,
     IsPullback.lift_snd]
 
 /-- A morphism of chosen stage models compatible with the projections to the chart and to the
 quotient stages is the transition. -/
 theorem trans_unique {J K : WeakIdeals R} (g : J ⟶ K) (m : obj D hX Y J ⟶ obj D hX Y K)
-    (hfst : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ fst D hX Y K =
+    (hfst : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ fst D hX Y K =
       fst D hX Y J)
     (hproj : m ≫ proj D hX Y K =
       proj D hX Y J ≫ (BigAffineFppf.inclusion B S hS).map (D.diagram.map g)) :
@@ -230,12 +231,12 @@ def diagram : WeakIdeals R ⥤ BigFppfOver B S hS where
   map g := trans D hX Y g
   map_id J := by
     refine (trans_unique D hX Y (𝟙 J) (𝟙 _) ?_ ?_).symm
-    · rw [(Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_id]
+    · rw [(CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_id]
       exact Category.id_comp _
     · simp
   map_comp {J K L} g h := by
     refine (trans_unique D hX Y (g ≫ h) _ ?_ ?_).symm
-    · rw [(Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, Category.assoc,
+    · rw [(CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, Category.assoc,
         trans_fst, trans_fst]
     · rw [Category.assoc, trans_proj, ← Category.assoc, trans_proj, Category.assoc,
         ← (BigAffineFppf.inclusion B S hS).map_comp, ← D.diagram.map_comp]
@@ -243,10 +244,10 @@ def diagram : WeakIdeals R ⥤ BigFppfOver B S hS where
 /-- The transition square of the chosen stage models is cartesian: the model at `J` is the
 fibre product of the model at `K` with the stage transition. -/
 theorem isPullback_trans {J K : WeakIdeals R} (g : J ⟶ K) :
-    IsPullback ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (trans D hX Y g))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (proj D hX Y J))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (proj D hX Y K))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (trans D hX Y g))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (proj D hX Y J))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (proj D hX Y K))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D.diagram.map g))) := by
   refine IsPullback.of_right ?_ ?_ (isPullback D hX Y K)
   · rw [trans_fst, map_comp_stageInclusion]
@@ -258,9 +259,9 @@ theorem isPullback_site_trans {J K : WeakIdeals R} (g : J ⟶ K) :
     IsPullback (trans D hX Y g) (proj D hX Y J) (proj D hX Y K)
       ((BigAffineFppf.inclusion B S hS).map (D.diagram.map g)) := by
   let := bigFppfOver_subcanonical B S hS
-  let : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Faithful :=
+  let : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Faithful :=
     (sheafifiedYonedaFF B S hS).faithful
-  let : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Full :=
+  let : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Full :=
     (sheafifiedYonedaFF B S hS).full
   exact IsPullback.of_map_of_faithful _ (isPullback_trans D hX Y g)
 
@@ -465,3 +466,4 @@ end StageEtale
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

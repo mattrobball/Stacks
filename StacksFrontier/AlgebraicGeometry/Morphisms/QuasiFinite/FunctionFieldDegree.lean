@@ -66,6 +66,7 @@ is `Stacks.Chow.dominantFunctionFieldMap_comp`; given it, multiplicativity is
 * [Stacks Project, Tag 02NZ](https://stacks.math.columbia.edu/tag/02NZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -73,10 +74,11 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Degree
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **Stacks Project, Tag 02NY.** The *degree of `X` over `Y`* for a morphism `f : X ⟶ Y` of
 integral schemes which is locally of finite type and dominant: the degree
@@ -85,12 +87,12 @@ integral schemes which is locally of finite type and dominant: the degree
 This is a positive integer whenever that extension is finite, which is the case the source
 defines it in; see `AlgebraicGeometry.degreeOver_pos`. -/
 @[stacks 02NY]
-noncomputable def degreeOver (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [LocallyOfFiniteType f] [IsDominant f] : ℕ :=
+noncomputable def degreeOver (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsDominant f] : ℕ :=
   letI := (dominantFunctionFieldMap f).toAlgebra
   Module.finrank Y.functionField X.functionField
 
-variable [IsIntegral X] [IsIntegral Y] [LocallyOfFiniteType f] [IsDominant f]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsDominant f]
 
 /-- The degree of `X` over `Y` is the degree of the extension of function fields induced by `f`,
 computed against any algebra structure whose structure map is that extension. -/
@@ -115,8 +117,8 @@ theorem degreeOver_pos
 
 end Degree
 
-variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsIntegral X] [IsIntegral Y] [IsIntegral Z] [IsDominant f] [IsDominant g]
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+  [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.IsDominant g]
   [Algebra Y.functionField X.functionField] [Algebra Z.functionField Y.functionField]
   [Algebra Z.functionField X.functionField]
 
@@ -152,3 +154,4 @@ theorem finrank_functionField_comp
 end AlgebraicGeometry
 
 end
+end Stacks

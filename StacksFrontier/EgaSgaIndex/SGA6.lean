@@ -198,7 +198,7 @@ add_to_sga "6 0 2.9" "special case" AlgebraicGeometry.Flat.instFstScheme
 add_to_sga "6 0 2.9" "special case" AlgebraicGeometry.Flat.instSndScheme
 add_to_sga "6 0 2.9" "affine case" Module.Flat.iff_lTensor_exact'
 add_to_sga "6 0 2.9" "affine case" Module.Flat.iff_rTensor_exact
-add_to_sga "6 0 2.11" "affine step" Submodule.localized'_comap_restrictScalars
+add_to_sga "6 0 2.11" "affine step" Stacks.Submodule.localized'_comap_restrictScalars
 add_to_sga "6 0 4.3" "Map (4.1), special case" Algebra.Extension.cotangentComplex_mk
 add_to_sga "6 0 4.4" "partial" Algebra.Extension.CotangentSpace
 add_to_sga "6 0 4.4" "partial" Algebra.Extension.cotangentComplex_mk
@@ -246,7 +246,7 @@ add_to_sga "6 I 1.3" "partial" Module.Finite.exists_fin_quot_equiv
 add_to_sga "6 I 1.3" "more general" Module.FinitePresentation.fg_ker
 add_to_sga "6 I 1.3" "partial" Module.FinitePresentation.fg_ker_iff
 add_to_sga "6 I 1.3" "partial" Module.Presentation.finite
-add_to_sga "6 I 1.3" "more general" Module.projective_iff_lift_map_range_le
+add_to_sga "6 I 1.3" "more general" Stacks.Module.projective_iff_lift_map_range_le
 add_to_sga "6 I 1.3" "more general" Module.projective_lifting_property
 add_to_sga "6 I 1.3" "special case" ModuleCat.isFG
 add_to_sga "6 I 1.3" "more general" ModuleCat.projective_of_categoryTheory_projective
@@ -303,7 +303,7 @@ add_to_sga "6 I 7.9" "special case" PiTensorProduct.dualDistribEquivOfBasis
 add_to_sga "6 I 7.9" "special case" TensorProduct.dualDistribEquiv
 add_to_sga "6 I 8.1.1" "E = A clause, via S = R" Algebra.trace_algebraMap
 add_to_sga "6 I 8.1.1" "E = A clause" Algebra.trace_self
-add_to_sga "6 I 8.1.1" "E = A clause" Algebra.trace_self'
+add_to_sga "6 I 8.1.1" "E = A clause" Stacks.Algebra.trace_self'
 add_to_sga "6 I 8.1.1" "E = A clause" Algebra.trace_self_apply
 add_to_sga "6 I 8.1.1" "special case" LinearMap.trace_eq_contract
 add_to_sga "6 I 8.1.1" "special case" LinearMap.trace_eq_contract'
@@ -402,8 +402,8 @@ add_to_sga "6 III 4.6.1" AlgebraicGeometry.Scheme.Hom.fiberι
 add_to_sga "6 III 5.4" "special case" IsLocallyConstant
 add_to_sga "6 III 5.4.1" "special case" AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank
 add_to_sga "6 III 5.4.1" "special case" Module.isLocallyConstant_rankAtStalk_freeLocus
-add_to_sga "6 III 5.4.1" "special case" Submodule.exists_mem_addIdeal_and_span_image_eq_top
-add_to_sga "6 IV 1.6" CategoryTheory.ObjectProperty.IsWeakSerreClass
+add_to_sga "6 III 5.4.1" "special case" Stacks.Submodule.exists_mem_addIdeal_and_span_image_eq_top
+add_to_sga "6 IV 1.6" Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass
 add_to_sga "6 IV 2.1" HasDerivedCategory.standard
 add_to_sga "6 IV 2.1" "partial" ModuleCat
 add_to_sga "6 IV 2.6" "more general" Bimod

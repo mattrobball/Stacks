@@ -89,10 +89,11 @@ image of `A ∖ {0}`, which is the ring of the fibre of `Spec Aˆ ⟶ Spec A` ov
 * [Stacks Project, Tag 08AR](https://stacks.math.columbia.edu/tag/08AR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped TensorProduct nonZeroDivisors
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.TensorProduct nonZeroDivisors
 
 universe u
 
@@ -139,6 +140,7 @@ private theorem isNormalRing_adicCompletion_integralClosure_of_finite
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-theoretic preliminaries -/
 
@@ -196,3 +198,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

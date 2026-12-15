@@ -83,13 +83,15 @@ goal mixing `e` with `(e : R →+* S)`.
 * [Stacks Project, Tag 0H2L](https://stacks.math.columbia.edu/tag/0H2L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of associated primes along a ring isomorphism -/
 
@@ -127,16 +129,16 @@ theorem hasNoEmbeddedAssociatedPrimes_of_ringEquiv {R S : Type*} [CommRing R] [C
 
 /-! ### Absence of embedded points on the scheme-theoretic support -/
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- On an affine open of a locally Noetherian scheme, the sections of a quasi-coherent module
 with no embedded associated points have no embedded associated primes.  This is the affine
 translation of the hypothesis of [Stacks, Tag 02OM] through [Stacks, Tag 02OK]. -/
-theorem hasNoEmbeddedAssociatedPrimes_sections [IsLocallyNoetherian X]
+theorem hasNoEmbeddedAssociatedPrimes_sections [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) [F.IsQuasicoherent] (hF : HasNoEmbeddedAssociatedPoints F)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     HasNoEmbeddedAssociatedPrimes Γ(X, U) Γ(F, U) := by
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   intro p hp q hq hqp
   set xp : PrimeSpectrum Γ(X, U) := ⟨p, hp.isPrime⟩
   set xq : PrimeSpectrum Γ(X, U) := ⟨q, hq.isPrime⟩
@@ -159,22 +161,22 @@ theorem hasNoEmbeddedAssociatedPrimes_sections [IsLocallyNoetherian X]
 /-- **[Stacks, Tag 02OM].** The closed subscheme cut out by the annihilator of a coherent module
 with no embedded associated points has no embedded points. -/
 @[stacks 02OM "absence of embedded points on the support"]
-theorem hasNoEmbeddedPoints_annihilatorIdeal_subscheme [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (hF : HasNoEmbeddedAssociatedPoints F) :
+theorem hasNoEmbeddedPoints_annihilatorIdeal_subscheme [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : HasNoEmbeddedAssociatedPoints F) :
     HasNoEmbeddedPoints (annihilatorIdeal' F).subscheme := by
   obtain ⟨_, _⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
   set I := annihilatorIdeal' F
   set i := I.subschemeι
-  have : IsLocallyNoetherian I.subscheme := LocallyOfFiniteType.isLocallyNoetherian i
+  have : AlgebraicGeometry.IsLocallyNoetherian I.subscheme := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
   intro z hz
   obtain ⟨hzAss, y, hyAss, hspec, hne⟩ := hz
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (i.base z)) isOpen_univ
-  have hVaff : IsAffineOpen (i ⁻¹ᵁ U) := hU.preimage i
+  have hVaff : AlgebraicGeometry.IsAffineOpen (i ⁻¹ᵁ U) := hU.preimage i
   have hzV : z ∈ i ⁻¹ᵁ U := hxU
   have hyV : y ∈ i ⁻¹ᵁ U := (hspec.map i.continuous).mem_open U.is_open' hxU
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have hfin : Module.Finite Γ(X, U) Γ(F, U) :=
     Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F hU
   have hNoQuot : HasNoEmbeddedAssociatedPrimes
@@ -185,13 +187,13 @@ theorem hasNoEmbeddedPoints_annihilatorIdeal_subscheme [IsLocallyNoetherian X]
   have hideal : I.ideal ⟨U, hU⟩ = Module.annihilator Γ(X, U) Γ(F, U) :=
     annihilatorIdeal_ideal F ⟨U, hU⟩
   have : IsNoetherianRing Γ(I.subscheme, i ⁻¹ᵁ U) :=
-    IsLocallyNoetherian.component_noetherian ⟨i ⁻¹ᵁ U, hVaff⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨i ⁻¹ᵁ U, hVaff⟩
   have hNoV : HasNoEmbeddedAssociatedPrimes
       Γ(I.subscheme, i ⁻¹ᵁ U) Γ(I.subscheme, i ⁻¹ᵁ U) :=
     hasNoEmbeddedAssociatedPrimes_of_ringEquiv
       ((I.subschemeObjIso ⟨U, hU⟩).commRingCatIsoToRingEquiv.trans
         (Ideal.quotientEquivAlgOfEq Γ(X, U) hideal).toRingEquiv) hNoQuot
-  have hO : (SheafOfModules.unit I.subscheme.ringCatSheaf).IsCoherent :=
+  have hO : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit I.subscheme.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent I.subscheme
   have : (SheafOfModules.unit I.subscheme.ringCatSheaf).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
@@ -207,11 +209,11 @@ theorem hasNoEmbeddedPoints_annihilatorIdeal_subscheme [IsLocallyNoetherian X]
       (hVaff.primeIdealOf ⟨z, hzV⟩).asIdeal := by
     refine (PrimeSpectrum.le_iff_specializes _ _).mpr
       (hVaff.fromSpec.isOpenEmbedding.isInducing.specializes_iff.mp ?_)
-    simpa only [IsAffineOpen.fromSpec_primeIdealOf] using hspec
+    simpa only [AlgebraicGeometry.IsAffineOpen.fromSpec_primeIdealOf] using hspec
   have hpq : hVaff.primeIdealOf ⟨y, hyV⟩ = hVaff.primeIdealOf ⟨z, hzV⟩ :=
     PrimeSpectrum.ext (hNoV (hAss z hzV hzAss) (hAss y hyV hyAss) hqle)
   exact hne (by
-    simpa only [IsAffineOpen.fromSpec_primeIdealOf] using congrArg hVaff.fromSpec hpq)
+    simpa only [AlgebraicGeometry.IsAffineOpen.fromSpec_primeIdealOf] using congrArg hVaff.fromSpec hpq)
 
 /-! ### The ideal sheaf and its coherence -/
 
@@ -284,10 +286,10 @@ private theorem annihilatorSheaf_sections_affine (F : X.Modules) [F.IsQuasicoher
 opens are the sections of a coherent subsheaf of the structure sheaf, namely the annihilator
 sheaf of [Stacks, Tag 0H2H]. -/
 @[stacks 02OM "coherence of the defining ideal"]
-theorem exists_isCoherent_submodule_eq_annihilatorIdeal [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] :
+theorem exists_isCoherent_submodule_eq_annihilatorIdeal [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ I : (SheafOfModules.unit X.ringCatSheaf).Submodule,
-      I.toSheafOfModules.IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧
         I = Stacks.SheafOfModules.annihilatorSheaf X.toRingedSpace F ∧
           ∀ U : X.affineOpens, (annihilatorIdeal' F).ideal U =
             (show Ideal Γ(X, U.val) from I.toSubmodule.obj (op U.val)) := by
@@ -301,7 +303,7 @@ theorem exists_isCoherent_submodule_eq_annihilatorIdeal [IsLocallyNoetherian X]
   · -- The two coherence predicates of the library agree; 0H2L is proved for the other one.
     exact CoherentAbelian.isCoherent_of_stacksIsCoherent
       (@Stacks.SheafOfModules.isCoherent_annihilatorSheaf.{u} X.toRingedSpace F hO
-        (CoherentAbelian.stacksIsCoherent_of_isCoherent (inferInstanceAs F.IsCoherent)))
+        (CoherentAbelian.stacksIsCoherent_of_isCoherent (inferInstanceAs (Root.SheafOfModules.IsCoherent F))))
   · rw [annihilatorIdeal_ideal F U]
     exact (annihilatorSheaf_sections_affine F U).symm
 
@@ -316,15 +318,15 @@ private alias associatedPoints_eq_of_iso := associatedPoints_eq_of_moduleIso
 /-- **[Stacks, Tag 02OM].** Every quasi-coherent module on the scheme-theoretic support whose
 direct image is `F` is itself coherent. -/
 @[stacks 02OM "coherence of the descended sheaf"]
-theorem isCoherent_of_pushforward_iso_annihilatorIdeal_subscheme [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (G : (annihilatorIdeal' F).subscheme.Modules)
+theorem isCoherent_of_pushforward_iso_annihilatorIdeal_subscheme [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (G : (annihilatorIdeal' F).subscheme.Modules)
     [G.IsQuasicoherent]
-    (e : (Scheme.Modules.pushforward (annihilatorIdeal' F).subschemeι).obj G ≅ F) :
-    G.IsCoherent := by
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward (annihilatorIdeal' F).subschemeι).obj G ≅ F) :
+    (Root.SheafOfModules.IsCoherent G) := by
   obtain ⟨_, _⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
-  have : IsLocallyNoetherian (annihilatorIdeal' F).subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian (annihilatorIdeal' F).subschemeι
+  have : AlgebraicGeometry.IsLocallyNoetherian (annihilatorIdeal' F).subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (annihilatorIdeal' F).subschemeι
   have : G.IsFiniteType :=
     (isFiniteType_iff_pushforward_isFiniteType (annihilatorIdeal' F).subschemeι G).2
       (isFiniteType_of_scheme_iso e.symm)
@@ -333,16 +335,16 @@ theorem isCoherent_of_pushforward_iso_annihilatorIdeal_subscheme [IsLocallyNoeth
 /-- **[Stacks, Tag 02OM].** Every quasi-coherent module on the scheme-theoretic support whose
 direct image is `F` inherits from `F` the absence of embedded associated points. -/
 @[stacks 02OM "absence of embedded associated points on the descended sheaf"]
-theorem hasNoEmbeddedAssociatedPoints_of_pushforward_iso [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (hF : HasNoEmbeddedAssociatedPoints F)
+theorem hasNoEmbeddedAssociatedPoints_of_pushforward_iso [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : HasNoEmbeddedAssociatedPoints F)
     (G : (annihilatorIdeal' F).subscheme.Modules) [G.IsQuasicoherent]
-    (e : (Scheme.Modules.pushforward (annihilatorIdeal' F).subschemeι).obj G ≅ F) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward (annihilatorIdeal' F).subschemeι).obj G ≅ F) :
     HasNoEmbeddedAssociatedPoints G := by
   obtain ⟨_, _⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
   set i := (annihilatorIdeal' F).subschemeι
-  have : IsLocallyNoetherian (annihilatorIdeal' F).subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian i
+  have : AlgebraicGeometry.IsLocallyNoetherian (annihilatorIdeal' F).subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
   have himg : i '' Stacks.Divisors.associatedPoints G =
       Stacks.Divisors.associatedPoints F := by
     rw [image_associatedPoints_eq_associatedPoints_pushforward i G]
@@ -356,7 +358,7 @@ theorem hasNoEmbeddedAssociatedPoints_of_pushforward_iso [IsLocallyNoetherian X]
 `F` has full support: the scheme-theoretic support is exactly the support of `F`. -/
 theorem supp_eq_univ_of_pushforward_iso (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (G : (annihilatorIdeal' F).subscheme.Modules)
-    (e : (Scheme.Modules.pushforward (annihilatorIdeal' F).subschemeι).obj G ≅ F) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward (annihilatorIdeal' F).subschemeι).obj G ≅ F) :
     SheafOfModules.supp G = Set.univ := by
   refine Set.eq_univ_of_forall fun z => ?_
   have hx : (annihilatorIdeal' F).subschemeι.base z ∈ SheafOfModules.supp F := by
@@ -364,14 +366,14 @@ theorem supp_eq_univ_of_pushforward_iso (F : X.Modules) [F.IsQuasicoherent] [F.I
     exact (annihilatorIdeal' F).range_subschemeι.le (Set.mem_range_self z)
   -- A stalk of `F` at a point of the support is nontrivial, and `i` is a closed embedding,
   -- so the stalk of `G` at `z` is nontrivial too: it is the stalk of `i_* G ≅ F` at `i z`.
-  let T := Scheme.Modules.toPresheaf X ⋙
+  let T := AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙
     TopCat.Presheaf.stalkFunctor Ab.{u} ((annihilatorIdeal' F).subschemeι.base z)
   have hF : Nontrivial (T.obj F) :=
     (SheafOfModules.mem_supp_iff_nontrivial_stalk F _).mp hx
   have hpush : Nontrivial
-      (T.obj ((Scheme.Modules.pushforward (annihilatorIdeal' F).subschemeι).obj G)) := by
+      (T.obj ((AlgebraicGeometry.Scheme.Modules.pushforward (annihilatorIdeal' F).subschemeι).obj G)) := by
     exact (ConcreteCategory.bijective_of_isIso (T.mapIso e.symm).hom).1.nontrivial
-  let P := (Scheme.Modules.toPresheaf (annihilatorIdeal' F).subscheme).obj G
+  let P := (AlgebraicGeometry.Scheme.Modules.toPresheaf (annihilatorIdeal' F).subscheme).obj G
   let α := P.stalkPushforward Ab (annihilatorIdeal' F).subschemeι.base z
   have hα : IsIso α :=
     TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing Ab
@@ -411,30 +413,31 @@ private theorem annihilatorIdeal_smul_eq_zero (F : X.Modules) [F.IsQuasicoherent
 Noetherian scheme descends along the inclusion of its scheme-theoretic support to a coherent
 module with full support and again no embedded associated points. -/
 @[stacks 02OM "existence and properties of the descended sheaf"]
-theorem exists_coherent_module_on_annihilatorIdeal_subscheme [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (hF : HasNoEmbeddedAssociatedPoints F) :
+theorem exists_coherent_module_on_annihilatorIdeal_subscheme [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : HasNoEmbeddedAssociatedPoints F) :
     ∃ G : (annihilatorIdeal' F).subscheme.Modules,
-      G.IsCoherent ∧ HasNoEmbeddedAssociatedPoints G ∧
+      (Root.SheafOfModules.IsCoherent G) ∧ HasNoEmbeddedAssociatedPoints G ∧
         SheafOfModules.supp G = Set.univ ∧
-          Nonempty ((Scheme.Modules.pushforward
+          Nonempty ((AlgebraicGeometry.Scheme.Modules.pushforward
             (annihilatorIdeal' F).subschemeι).obj G ≅ F) := by
   obtain ⟨_, _⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
   set i := (annihilatorIdeal' F).subschemeι
-  have : IsLocallyNoetherian (annihilatorIdeal' F).subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian i
-  have hunit : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app F) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (annihilatorIdeal' F).subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
+  have hunit : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app F) :=
     Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero i F
       (annihilatorIdeal_smul_eq_zero F)
-  have hGcoh : ((Scheme.Modules.pullback i).obj F).IsCoherent := isCoherent_pullback i F
-  have : ((Scheme.Modules.pullback i).obj F).IsQuasicoherent :=
+  have hGcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback i).obj F)) := isCoherent_pullback i F
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback i).obj F).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
-      ((Scheme.Modules.pullback i).obj F)).1
-  set e := (asIso ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app F)).symm
-  exact ⟨(Scheme.Modules.pullback i).obj F, hGcoh,
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj F)).1
+  set e := (asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app F)).symm
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullback i).obj F, hGcoh,
     hasNoEmbeddedAssociatedPoints_of_pushforward_iso F hF _ e,
     supp_eq_univ_of_pushforward_iso F _ e, ⟨e⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

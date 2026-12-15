@@ -22,24 +22,26 @@ input is the hypothesis, read through
 `AlgebraicGeometry.Space.epi_modulePushforward_map_conjugate_edsShriekEtaleComparison`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
   isGrothendieckAbelian_modules
 
 attribute [local instance 5000] modulePushforward_additive
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The surjectivity property of a module `M` on `U` consumed by the degree-one Mayer–Vietoris
 step: for every affine algebraic space `V` étale over `U`, every quasi-compact open subspace
@@ -114,7 +116,7 @@ theorem restrictionHigherDirectImagesVanish_of_eq {Y U T : AlgebraicSpaces B S h
 
 /-- **The inductive step**, at an elementary distinguished square on `W`, for the restrictions
 of `M` along `e : W ⟶ U` and `e` precomposed with the three members of the square. -/
-theorem restrictionHigherDirectImagesVanish_of_eds (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem restrictionHigherDirectImagesVanish_of_eds (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -145,7 +147,7 @@ theorem restrictionHigherDirectImagesVanish_of_eds (hZ : B.Contains (⊤_ Scheme
   have hopen : IsOpenImmersion B S hS (edsSnd B S hS hsq).hom := by
     let Q : MorphismProperty (BigFppfOver B S hS) :=
       MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)
     let _ : Q.presheaf.IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange Q
@@ -191,7 +193,7 @@ theorem restrictionHigherDirectImagesVanish_of_eds (hZ : B.Contains (⊤_ Scheme
 
 /-- The inductive step of `isZero_rightDerived_restriction_of_restrictionUnitPushforwardEpi`, in
 the shape of the induction principle of Stacks 08GP. -/
-theorem restrictionHigherDirectImagesVanishOn_of_eds (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem restrictionHigherDirectImagesVanishOn_of_eds (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X U T : AlgebraicSpaces B S hS} (i : X ⟶ U) (hi : IsEtale B S hS i.hom)
     (hT : IsAffineSpace B S hS T.obj) (h : X ⟶ T) (M : Modules.{u, u} B S hS U.obj U.property)
     (hE : RestrictionUnitPushforwardEpi B S hS M) (W V : SpacesEtale B S hS X)
@@ -203,7 +205,7 @@ theorem restrictionHigherDirectImagesVanishOn_of_eds (hZ : B.Contains (⊤_ Sche
     (hPU : RestrictionHigherDirectImagesVanishOn B S hS i hi h M Uo.toFunctor
         (Uo.ι ≫ W.obj.hom.hom))
     (hPV : RestrictionHigherDirectImagesVanishOn B S hS i hi h M V.obj.left.obj V.obj.hom.hom)
-    (hPpb : RestrictionHigherDirectImagesVanishOn B S hS i hi h M (pullback Uo.ι f)
+    (hPpb : RestrictionHigherDirectImagesVanishOn B S hS i hi h M (Limits.pullback Uo.ι f)
       (pullback.fst Uo.ι f ≫ Uo.ι ≫ W.obj.hom.hom)) :
     RestrictionHigherDirectImagesVanishOn B S hS i hi h M W.obj.left.obj W.obj.hom.hom := by
   intro hY hg
@@ -234,10 +236,10 @@ theorem restrictionHigherDirectImagesVanishOn_of_eds (hZ : B.Contains (⊤_ Sche
 any morphism from a quasi-compact quasi-separated algebraic space étale over `U` to an affine
 algebraic space. -/
 theorem isZero_rightDerived_restriction_of_restrictionUnitPushforwardEpi
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X U T : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X U T : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (i : X ⟶ U) (hi : IsEtale B S hS i.hom) (hT : IsAffineSpace B S hS T.obj) (h : X ⟶ T)
-    (M : Modules.{u, u} B S hS U.obj U.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS U.obj U.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hE : RestrictionUnitPushforwardEpi B S hS M) :
     RestrictionHigherDirectImagesVanish B S hS i hi h M := by
   have key := qcqs_induction_on_self B S hS hZ X hXqc hXqs
@@ -260,3 +262,4 @@ theorem isZero_rightDerived_restriction_of_restrictionUnitPushforwardEpi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

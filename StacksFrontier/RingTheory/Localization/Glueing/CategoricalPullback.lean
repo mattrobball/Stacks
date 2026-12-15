@@ -30,6 +30,7 @@ This content is provided locally and untagged: the tagged providers live on anot
 these declarations are to be collapsed onto them at merge.
 -/
 
+namespace Stacks
 open CategoryTheory
 open CategoryTheory.Limits
 open scoped ChangeOfRings
@@ -114,3 +115,4 @@ noncomputable def extensionOfScalarsToPullback.{u, uB', uB, uA', uA}
 end
 
 end ModuleGlueing
+end Stacks

@@ -47,13 +47,14 @@ and none is imposed: nilpotence of the kernel plays no part in a size bound.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
 universe u
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A)))
 
 include hA in
 /-- A commutative ring of cardinality at most `max ℵ₀ #A` has its spectrum in a big fppf site
@@ -62,7 +63,7 @@ under the size bound of Stacks 000R (9). -/
 public theorem contains_spec_of_mk_le (C : Type u) [CommRing C]
     (h : Cardinal.mk C ≤ max Cardinal.aleph0 (Cardinal.mk A)) :
     B.Contains (Spec (.of C)) :=
-  Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hA h
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hA h
 
 include hA in
 /-- The trivial square-zero extension `C[M]` of a commutative ring `C` by a `C`-module `M`,
@@ -101,3 +102,4 @@ public theorem isSiteModule_of_mk_le (M : ModuleCat.{u} A)
   contains_spec_squareZeroRing_of_mk_le B hA A M (le_max_right _ _) hM
 
 end Deformation.Artin
+end Stacks

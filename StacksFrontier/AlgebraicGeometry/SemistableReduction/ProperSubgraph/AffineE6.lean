@@ -35,10 +35,12 @@ and derives the nonexistence from the `D₅` bounds.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
-open Matrix
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The `E₆` incidence data -/
 
@@ -262,7 +264,7 @@ public lemma intersection_eq_e6Matrix (T : NumericalType) (hcount : 6 < T.compon
       (2 : ℚ) • Pi.single (i 0) 1 + (3 : ℚ) • Pi.single (i 1) 1 +
       (4 : ℚ) • Pi.single (i 2) 1 + (3 : ℚ) • Pi.single (i 3) 1 +
       (2 : ℚ) • Pi.single (i 4) 1 + (2 : ℚ) • Pi.single (i 5) 1
-    have hq := dotProduct_mulVec_nonpos_of_positive_kernel
+    have hq := Stacks.Matrix.dotProduct_mulVec_nonpos_of_positive_kernel
       hA hoff hm hAm x
     have hquad : x ⬝ᵥ (A *ᵥ x) = -4 * (wL : ℚ) + 8 * (p : ℚ) := by
       simp only [x, Matrix.mulVec_add, Matrix.mulVec_smul,
@@ -455,9 +457,9 @@ public theorem not_exists_seven_minusTwoIndices_with_affineE6_edges
       hAoff _ _ dil, hAoff _ _ (Ne.symm dil), hAoff _ _ djk, hAoff _ _ (Ne.symm djk),
       hAoff _ _ djl, hAoff _ _ (Ne.symm djl)]
   have hxquad : x ⬝ᵥ (A *ᵥ x) = 0 :=
-    le_antisymm (dotProduct_mulVec_nonpos_of_positive_kernel hAsymm hAoff hmpos hAm x)
+    le_antisymm (Stacks.Matrix.dotProduct_mulVec_nonpos_of_positive_kernel hAsymm hAoff hmpos hAm x)
       hxquad_nonneg
-  obtain ⟨q, hxq⟩ := (dotProduct_mulVec_eq_zero_iff_of_positive_kernel hAsymm hAoff hmpos hAm
+  obtain ⟨q, hxq⟩ := (Stacks.Matrix.dotProduct_mulVec_eq_zero_iff_of_positive_kernel hAsymm hAoff hmpos hAm
     hconn (x := x)).mp hxquad
   obtain ⟨z, hz⟩ : ∃ z : Fin T.componentCount, z ∉ indices.toFinset := by
     by_contra! hall
@@ -482,3 +484,4 @@ public theorem not_exists_seven_minusTwoIndices_with_affineE6_edges
   norm_num [Pi.smul_apply] at hxfq
 
 end AlgebraicGeometry.NumericalType
+end Stacks

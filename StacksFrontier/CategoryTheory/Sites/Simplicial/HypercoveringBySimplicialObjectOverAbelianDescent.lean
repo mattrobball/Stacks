@@ -43,9 +43,10 @@ of Stacks 0DHJ.
 * [Stacks Project, Section 09X8](https://stacks.math.columbia.edu/tag/09X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 open Stacks.Topos.AbelianPushforward
 
 universe u
@@ -95,7 +96,7 @@ def associatedTotalAbEquivalence :
     Sheaf (SimplicialOver.totalTopology J U) AddCommGrpCat.{u} ≌
       SimplicialSemiRepresentable.TotalAbelianSheavesOver J X
         (associatedSimplicialObject.{u} U a) :=
-  Equivalence.mk (fromAssociatedTotalAb U a J) (toAssociatedTotalAb U a J)
+  CategoryTheory.Equivalence.mk (fromAssociatedTotalAb U a J) (toAssociatedTotalAb U a J)
     (Functor.sheafPushforwardContinuousComp'
         (eqToIso (toAssociatedTotal_comp_fromAssociatedTotal U a))
         AddCommGrpCat.{u} (SimplicialOver.totalTopology J U) (associatedTotalTopology U a J)
@@ -349,3 +350,4 @@ end Descent
 end CategoryTheory.SimplicialOver
 
 end
+end Stacks

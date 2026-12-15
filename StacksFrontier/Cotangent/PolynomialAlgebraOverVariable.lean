@@ -44,11 +44,13 @@ Deciding `i = i₀` needs `DecidableEq ι`, which is taken classically.
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **A polynomial algebra, read over `A[x]` by sending `x` to one of its variables, is a
 polynomial algebra over `A[x]` on the remaining variables.**
@@ -142,3 +144,4 @@ theorem isPolynomialAlgebra_polynomial_of_algEquiv_X {A P : Type u} [CommRing A]
 end MvPolynomial
 
 end
+end Stacks

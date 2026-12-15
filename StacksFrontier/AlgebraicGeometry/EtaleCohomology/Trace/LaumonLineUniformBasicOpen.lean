@@ -191,7 +191,7 @@ public theorem exists_laumonLine_uniform_basicOpen [Finite k]
     intro m hm
     obtain ⟨h, hmh, hQ⟩ := hF m (Or.inr (hfac m hm))
     refine ⟨h, hQ, exists_ne_forall_map_dvd_X_pow_sub_X_pow (hfac m hm) fun hd => hmh ?_⟩
-    have := map_dvd laumonIterToPlane hd
+    have := _root_.map_dvd laumonIterToPlane hd
     rwa [laumonIterToPlane_laumonPlaneToIter, laumonIterToPlane_C] at this
   choose! hl hlQ il jl hijl hdl using hline
   set S := (UniqueFactorizationMonoid.normalizedFactors c).toFinset

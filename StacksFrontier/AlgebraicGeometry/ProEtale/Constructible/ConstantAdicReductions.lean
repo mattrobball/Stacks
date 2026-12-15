@@ -138,54 +138,56 @@ module to be finite over the Noetherian base.
 * [Stacks Project, Tag 09BV](https://stacks.math.columbia.edu/tag/09BV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The identity of `X`, viewed as an object of the small pro-étale site of `X`, is terminal. -/
-def isTerminalProEtId (X : Scheme.{u}) : IsTerminal (Scheme.ProEt.mk (𝟙 X)) :=
+def isTerminalProEtId (X : AlgebraicGeometry.Scheme.{u}) : IsTerminal (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) :=
   IsTerminal.ofUniqueHom
     (fun U => MorphismProperty.Over.homMk U.hom (Category.comp_id _) trivial)
     (fun U m => by
       apply (MorphismProperty.Comma.forgetFullyFaithful
-        (Functor.id Scheme.{u}) (Functor.fromPUnit X) _).map_injective
+        (Functor.id AlgebraicGeometry.Scheme.{u}) (Functor.fromPUnit X) _).map_injective
       refine CommaMorphism.ext ?_ (Subsingleton.elim _ _)
       change m.left = U.hom
       exact (Category.comp_id m.left).symm.trans m.w)
 
-variable (X : Scheme.{u}) (Λ : Type v) [CommRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [CommRing Λ]
 
 section Annihilated
 
-variable [HasWeakSheafify (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))]
+variable [HasWeakSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))]
 
 /-- The constant sheaf of a module annihilated by an ideal is annihilated by that ideal. -/
 theorem isAnnihilatedBy_constantSheaf (J : Ideal Λ) (B : ModuleCat.{w} Λ)
     (hB : ∀ a ∈ J, ∀ b : B, a • b = 0) :
     IsAnnihilatedBy X Λ J
-      ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj B) := by
+      ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj B) := by
   intro U a ha x
-  refine ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj B).property.isSeparated
-    _ _ (Presheaf.imageSieve_mem (Scheme.ProEt.topology X)
-      (toSheafify (Scheme.ProEt.topology X) ((Functor.const (X.ProEt)ᵒᵖ).obj B)) x) _ _ ?_
+  refine ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj B).property.isSeparated
+    _ _ (Presheaf.imageSieve_mem (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) ((Functor.const (X.ProEt)ᵒᵖ).obj B)) x) _ _ ?_
   rintro Y q ⟨m, hm⟩
-  have h2 : (((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj B).obj.map q.op).hom x
-      = (Stacks.ConstantSheaf.constantUnitApp (Scheme.ProEt.topology X) B (op Y)).hom m := hm.symm
+  have h2 : (((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj B).obj.map q.op).hom x
+      = (Stacks.ConstantSheaf.constantUnitApp (AlgebraicGeometry.Scheme.ProEt.topology X) B (op Y)).hom m := hm.symm
   rw [map_zero, map_smul, h2, ← map_smul, show a • m = 0 from hB a ha m, map_zero]
 
-omit [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
+omit [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
 /-- An ideal annihilating a sheaf annihilates the value of a constant sheaf isomorphic to it,
 as soon as some object of the site is not sheaf theoretically empty. -/
 theorem smul_top_eq_bot_of_constantSheaf_iso (J : Ideal Λ)
-    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ Scheme.ProEt.topology X U) (N : ModuleCat.{w} Λ)
-    {H : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)} (hH : IsAnnihilatedBy X Λ J H)
-    (e : (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅ H) :
+    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ AlgebraicGeometry.Scheme.ProEt.topology X U) (N : ModuleCat.{w} Λ)
+    {H : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)} (hH : IsAnnihilatedBy X Λ J H)
+    (e : (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅ H) :
     J • (⊤ : Submodule Λ (N : Type w)) = ⊥ := by
   obtain ⟨U, hU⟩ := hne
   have hinj : Function.Injective (e.hom.hom.app (op U)).hom :=
@@ -195,29 +197,29 @@ theorem smul_top_eq_bot_of_constantSheaf_iso (J : Ideal Λ)
       rfl
   refine le_antisymm (Submodule.smul_le.2 fun a ha m _ => ?_) bot_le
   refine (Submodule.mem_bot _).2
-    (Stacks.ConstantSheaf.injective_constantUnitApp (Scheme.ProEt.topology X) N hU (hinj ?_))
+    (Stacks.ConstantSheaf.injective_constantUnitApp (AlgebraicGeometry.Scheme.ProEt.topology X) N hU (hinj ?_))
   rw [map_smul, map_smul, map_zero, map_zero]
   exact hH U a ha _
 
 /-- The constant-sheaf adjunction on the small pro-étale site, with global sections taken over
 the identity of `X`. -/
 abbrev constantSheafAdjId :
-    constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ) ⊣
-      (sheafSections (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
-        (op (Scheme.ProEt.mk (𝟙 X))) :=
+    constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ) ⊣
+      (sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
+        (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))) :=
   constantSheafAdj _ _ (isTerminalProEtId X)
 
-omit [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
+omit [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
 /-- Morphisms out of the constant sheaf of a quotient module are determined by their
 composition with the constant sheaf of the quotient map. -/
 theorem constantSheaf_quotient_hom_ext {A : ModuleCat.{w} Λ} (P : Submodule Λ A)
-    {H : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)}
-    (φ φ' : (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
+    {H : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)}
+    (φ φ' : (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
         (ModuleCat.of Λ (A ⧸ P)) ⟶ H)
-    (h : (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
+    (h : (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
           (ModuleCat.ofHom P.mkQ) ≫ φ =
-        (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
+        (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
           (ModuleCat.ofHom P.mkQ) ≫ φ') :
     φ = φ' := by
   have hepi : Epi (ModuleCat.ofHom P.mkQ) :=
@@ -232,10 +234,10 @@ by the ideal `J`: it is annihilated by `J` and initial among morphisms out of `A
 annihilated by `J`. -/
 theorem isQuotientBy_constantSheaf (J : Ideal Λ) (A : ModuleCat.{w} Λ) :
     IsQuotientBy X Λ J
-      ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj A)
-      ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
+      ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj A)
+      ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
         (ModuleCat.of Λ (A ⧸ (J • ⊤ : Submodule Λ A))))
-      ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
+      ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
         (ModuleCat.ofHom (J • (⊤ : Submodule Λ A)).mkQ)) := by
   refine ⟨isAnnihilatedBy_constantSheaf X Λ J _ ?_, ?_⟩
   · intro a ha b
@@ -248,8 +250,8 @@ theorem isQuotientBy_constantSheaf (J : Ideal Λ) (A : ModuleCat.{w} Λ) :
           (((constantSheafAdjId X Λ).homEquiv A H) f).hom (by
             refine Submodule.smul_le.2 fun r hr n _ => ?_
             simp only [LinearMap.mem_ker, map_smul]
-            exact hH (Scheme.ProEt.mk (𝟙 X)) r hr _)))
-    have hl : (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
+            exact hH (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) r hr _)))
+    have hl : (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
         (ModuleCat.ofHom (J • (⊤ : Submodule Λ A)).mkQ) ≫ l = f := by
       refine ((constantSheafAdjId X Λ).homEquiv A H).injective ?_
       rw [(constantSheafAdjId X Λ).homEquiv_naturality_left, Equiv.apply_symm_apply]
@@ -262,14 +264,14 @@ section QuotientBy
 
 /-- A sheaf annihilated by an ideal is annihilated by every smaller ideal. -/
 theorem IsAnnihilatedBy.mono {J J' : Ideal Λ} (hJ : J' ≤ J)
-    {H : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)}
+    {H : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)}
     (hH : IsAnnihilatedBy X Λ J H) : IsAnnihilatedBy X Λ J' H :=
   fun U a ha x => hH U a (hJ ha) x
 
 /-- Two quotients of a sheaf of modules by the same ideal are isomorphic, by an isomorphism
 carrying one quotient map to the other. -/
 def isQuotientByIso {J : Ideal Λ}
-    {F G G' : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)} {q : F ⟶ G} {q' : F ⟶ G'}
+    {F G G' : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)} {q : F ⟶ G} {q' : F ⟶ G'}
     (h : IsQuotientBy X Λ J F G q) (h' : IsQuotientBy X Λ J F G' q') : G ≅ G' where
   hom := (h.2 G' h'.1 q').choose
   inv := (h'.2 G h.1 q).choose
@@ -287,14 +289,14 @@ def isQuotientByIso {J : Ideal Λ}
 /-- The comparison isomorphism between two quotients by one ideal carries the first quotient
 map to the second. -/
 theorem isQuotientByIso_hom_comp {J : Ideal Λ}
-    {F G G' : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)} {q : F ⟶ G} {q' : F ⟶ G'}
+    {F G G' : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)} {q : F ⟶ G} {q' : F ⟶ G'}
     (h : IsQuotientBy X Λ J F G q) (h' : IsQuotientBy X Λ J F G' q') :
     q ≫ (isQuotientByIso X Λ h h').hom = q' :=
   (h.2 G' h'.1 q').choose_spec.1
 
 /-- Being the quotient by an ideal is transported along an isomorphism of the source. -/
 theorem isQuotientBy_of_iso {J : Ideal Λ}
-    {F F' G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)} {q : F ⟶ G} (e : F' ≅ F)
+    {F F' G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)} {q : F ⟶ G} (e : F' ≅ F)
     (h : IsQuotientBy X Λ J F G q) : IsQuotientBy X Λ J F' G (e.hom ≫ q) := by
   refine ⟨h.1, fun H hH f => ⟨(h.2 H hH (e.inv ≫ f)).choose, ?_, fun y hy => ?_⟩⟩
   · change (e.hom ≫ q) ≫ _ = f
@@ -306,8 +308,8 @@ theorem isQuotientBy_of_iso {J : Ideal Λ}
     rw [← hy, Category.assoc, ← Category.assoc e.inv e.hom, e.inv_hom_id, Category.id_comp]
 
 variable (I : Ideal Λ)
-  (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
-  (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+  (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+  (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
   (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q)
 
 /-- The transition map `F / IⁿF ⟶ F / IᵐF` of the adic quotient tower, for `m ≤ n`, exhibits
@@ -345,19 +347,19 @@ end QuotientBy
 section Main
 
 variable [IsNoetherianRing Λ]
-  [HasSheafify (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))]
+  [HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))]
 
 /-- If `N̲ ≅ Qₙ` in an adic quotient tower, then `(N ⧸ IᵐN)̲ ≅ Qₘ` for `m ≤ n`. -/
 private def constantSheaf_quotient_iso_tower (I : Ideal Λ)
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
-    (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
     (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q)
     (hq : ∀ n : ℕ, IsQuotientBy X Λ (I ^ n) F (Q.obj (op n)) (q.app (op n)))
     {m n : ℕ} (hmn : m ≤ n) {N : ModuleCat.{w} Λ}
-    (e : (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅ Q.obj (op n)) :
-    (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
+    (e : (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅ Q.obj (op n)) :
+    (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
         (ModuleCat.of Λ ((N : Type w) ⧸ (I ^ m • ⊤ : Submodule Λ (N : Type w)))) ≅
       Q.obj (op m) :=
   isQuotientByIso X Λ (isQuotientBy_constantSheaf X Λ (I ^ m) N)
@@ -373,30 +375,30 @@ The hypothesis is stronger than the source's, which asks finite type of `F / IF`
 `exists_finite_isAdicComplete_constantSheaf_iso_of_isConstant` is the same statement under the
 source's hypotheses and is the declaration that carries the attribute. -/
 theorem exists_isAdicComplete_constantSheaf_iso_of_isConstant (I : Ideal Λ)
-    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ Scheme.ProEt.topology X U)
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
-    (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ AlgebraicGeometry.Scheme.ProEt.topology X U)
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
     (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q)
     (hq : ∀ n : ℕ, IsQuotientBy X Λ (I ^ n) F (Q.obj (op n)) (q.app (op n)))
     (hconst : ∀ n : ℕ, ∃ N : ModuleCat.{w} Λ, Module.Finite Λ (N : Type w) ∧
-      Nonempty ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
+      Nonempty ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
         Q.obj (op n))) :
     ∃ M : ModuleCat.{w} Λ, IsAdicComplete I (M : Type w) ∧
       Module.Finite Λ ((M : Type w) ⧸ (I • ⊤ : Submodule Λ (M : Type w))) ∧
       (∀ n : ℕ, Module.Finite Λ ((M : Type w) ⧸ (I ^ n • ⊤ : Submodule Λ (M : Type w)))) ∧
       ∀ n : ℕ, Nonempty ((adicQuotientModuleSystem Λ I M ⋙
-        constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj (op n) ≅
+        constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj (op n) ≅
           Q.obj (op n)) := by
   classical
   have hIFG : I.FG := IsNoetherian.noetherian I
   choose N hNfin hNiso using hconst
-  set e : ∀ n : ℕ, (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj (N n) ≅
+  set e : ∀ n : ℕ, (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj (N n) ≅
       Q.obj (op n) := fun n => (hNiso n).some
   have key : ∀ n : ℕ,
-      (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
+      (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj
           (ModuleCat.of Λ ((N (n + 1) : Type w) ⧸
             (I ^ n • ⊤ : Submodule Λ (N (n + 1) : Type w)))) ≅
-        (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj (N n) := fun n =>
+        (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj (N n) := fun n =>
     constantSheaf_quotient_iso_tower X Λ I F Q q hq (Nat.le_succ n) (e (n + 1)) ≪≫ (e n).symm
   have hψ : ∀ n : ℕ, ∃ ψ : N (n + 1) ⟶ N n, Function.Surjective ψ.hom ∧
       LinearMap.ker ψ.hom = (I ^ n • ⊤ : Submodule Λ (N (n + 1) : Type w)) := by
@@ -409,7 +411,7 @@ theorem exists_isAdicComplete_constantSheaf_iso_of_isConstant (I : Ideal Λ)
       (I ^ n • ⊤ : Submodule Λ (N (n + 1) : Type w)))
     have := Module.finitePresentation_of_finite Λ (N n : Type w)
     exact Stacks.ConstantSheaf.exists_surjective_ker_eq_of_constantSheaf_quotient_iso
-      (Scheme.ProEt.topology X) hne (N (n + 1)) (N n) _ (key n)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) hne (N (n + 1)) (N n) _ (key n)
   choose ψ hψsurj hψker using hψ
   let S : Stacks.AdicCompletion.InverseLimit.InverseSystem I :=
     { M := fun n => (N n : Type w)
@@ -422,7 +424,7 @@ theorem exists_isAdicComplete_constantSheaf_iso_of_isConstant (I : Ideal Λ)
       ((Submodule.quotEquivOfEq _ _ (by rw [pow_one])).trans (S.quotientEquiv hIFG 1)).symm
   · have := hNfin n
     exact Module.Finite.equiv (S.quotientEquiv hIFG n).symm
-  · exact ⟨(constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).mapIso
+  · exact ⟨(constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).mapIso
       (LinearEquiv.toModuleIso (S.quotientEquiv hIFG n)) ≪≫ e n⟩
 
 /-- If every reduction `F / IⁿF` of a sheaf of `Λ`-modules is a constant sheaf and `F / IF` is
@@ -430,20 +432,20 @@ the constant sheaf of a finite module, then every reduction is the constant shea
 module: `Iⁿ` annihilates the value at level `n`, whose reduction modulo `I` is a quotient of the
 value at level one, so Nakayama applies. -/
 theorem exists_finite_constantSheaf_iso_of_isConstant (I : Ideal Λ)
-    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ Scheme.ProEt.topology X U)
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
-    (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ AlgebraicGeometry.Scheme.ProEt.topology X U)
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
     (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q)
     (hq : ∀ n : ℕ, IsQuotientBy X Λ (I ^ n) F (Q.obj (op n)) (q.app (op n)))
     (hconst : ∀ n : ℕ, ∃ N : ModuleCat.{w} Λ,
-      Nonempty ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
+      Nonempty ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
         Q.obj (op n)))
     (hfin : ∃ N : ModuleCat.{w} Λ, Module.Finite Λ (N : Type w) ∧
-      Nonempty ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
+      Nonempty ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
         Q.obj (op 1)))
     (n : ℕ) :
     ∃ N : ModuleCat.{w} Λ, Module.Finite Λ (N : Type w) ∧
-      Nonempty ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
+      Nonempty ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
         Q.obj (op n)) := by
   obtain ⟨N, ⟨e⟩⟩ := hconst n
   obtain ⟨N₁, hN₁fin, ⟨e₁⟩⟩ := hfin
@@ -461,7 +463,7 @@ theorem exists_finite_constantSheaf_iso_of_isConstant (I : Ideal Λ)
       have := Module.finitePresentation_of_finite Λ (N₁ : Type w)
       have hfin1 : Module.Finite Λ
           ((N : Type w) ⧸ (I ^ 1 • ⊤ : Submodule Λ (N : Type w))) :=
-        Stacks.ConstantSheaf.finite_of_constantSheaf_iso (Scheme.ProEt.topology X) hne N₁ _
+        Stacks.ConstantSheaf.finite_of_constantSheaf_iso (AlgebraicGeometry.Scheme.ProEt.topology X) hne N₁ _
           (e₁ ≪≫ hcomp.symm)
       exact hfin1.equiv (Submodule.quotEquivOfEq _ _ (by rw [pow_one]))
   exact Module.Finite.of_pow_smul_top_eq_bot I (N : Type w) hnil hred
@@ -473,23 +475,23 @@ and whose first reduction is of finite type. Then there is an `I`-adically compl
 reductions is termwise isomorphic to the adic quotient tower of `F`. -/
 @[stacks 09BV "the finite complete coefficient module and its termwise constant reductions"]
 theorem exists_finite_isAdicComplete_constantSheaf_iso_of_isConstant (I : Ideal Λ)
-    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ Scheme.ProEt.topology X U)
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
-    (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (hne : ∃ U : X.ProEt, (⊥ : Sieve U) ∉ AlgebraicGeometry.Scheme.ProEt.topology X U)
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
     (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q)
     (hq : ∀ n : ℕ, IsQuotientBy X Λ (I ^ n) F (Q.obj (op n)) (q.app (op n)))
     (hconst : ∀ n : ℕ, ∃ N : ModuleCat.{w} Λ,
-      Nonempty ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
+      Nonempty ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
         Q.obj (op n)))
     (hfin : ∃ N : ModuleCat.{w} Λ, Module.Finite Λ (N : Type w) ∧
-      Nonempty ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
+      Nonempty ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj N ≅
         Q.obj (op 1))) :
     ∃ M : ModuleCat.{w} Λ, IsAdicComplete I (M : Type w) ∧
       Module.Finite Λ ((M : Type w) ⧸ (I • ⊤ : Submodule Λ (M : Type w))) ∧
       Module.Finite (AdicCompletion I Λ) (AdicCompletion I (M : Type w)) ∧
       (∀ n : ℕ, Module.Finite Λ ((M : Type w) ⧸ (I ^ n • ⊤ : Submodule Λ (M : Type w)))) ∧
       ∀ n : ℕ, Nonempty ((adicQuotientModuleSystem Λ I M ⋙
-        constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj (op n) ≅
+        constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj (op n) ≅
           Q.obj (op n)) := by
   obtain ⟨M, hMcomplete, hMfin, hMfinpow, hMiso⟩ :=
     exists_isAdicComplete_constantSheaf_iso_of_isConstant X Λ I hne F Q q hq
@@ -502,16 +504,16 @@ end Main
 
 section Compatible
 
-variable [HasWeakSheafify (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))]
+variable [HasWeakSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))]
   (I : Ideal Λ) (M : ModuleCat.{w} Λ)
 
-omit [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
+omit [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
 /-- The constant sheaf functor preserves epimorphisms, being a left adjoint. -/
 theorem epi_constantSheaf_map {A B : ModuleCat.{w} Λ} (φ : A ⟶ B) [Epi φ] :
-    Epi ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map φ) :=
+    Epi ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map φ) :=
   ⟨fun {H} u v huv => ((constantSheafAdjId X Λ).homEquiv _ H).injective
     ((cancel_epi φ).1 ((((constantSheafAdjId X Λ).homEquiv_naturality_left φ u).symm.trans
       (congrArg _ huv)).trans ((constantSheafAdjId X Λ).homEquiv_naturality_left φ v)))⟩
@@ -519,8 +521,8 @@ theorem epi_constantSheaf_map {A B : ModuleCat.{w} Λ} (φ : A ⟶ B) [Epi φ] :
 /-- The tower of constant sheaves of the adic quotients `M / IⁿM`, whose limit is the completed
 constant sheaf of `M`. -/
 abbrev constantAdicQuotientTower :
-    ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ) :=
-  adicQuotientModuleSystem Λ I M ⋙ constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)
+    ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ) :=
+  adicQuotientModuleSystem Λ I M ⋙ constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)
 
 /-- The transition map of the adic quotient tower of a module is reduction of a representative:
 it carries the class of `x` in `M / Iⁿ⁺¹M` to the class of `x` in `M / IⁿM`. -/
@@ -546,13 +548,13 @@ theorem surjective_adicQuotient_transitionMap (n : ℕ) :
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ y
   exact ⟨Submodule.Quotient.mk x, adicQuotient_transitionMap_mk Λ I M n x⟩
 
-omit [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
+omit [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
 /-- Every transition map of the tower of constant sheaves of the adic quotients of `M` is an
 epimorphism. -/
 theorem epi_constantAdicQuotientTower_map ⦃m n : ℕᵒᵖ⦄ (f : m ⟶ n) :
     Epi ((constantAdicQuotientTower X Λ I M).map f) := by
-  refine Functor.epi_map_of_epi_succ (fun k => ?_) f
+  refine CategoryTheory.Functor.epi_map_of_epi_succ (fun k => ?_) f
   have : Epi ((adicQuotientModuleSystem Λ I M).map (homOfLE (Nat.le_succ k)).op) :=
     (ModuleCat.epi_iff_surjective _).2 (surjective_adicQuotient_transitionMap Λ I M k)
   exact epi_constantSheaf_map X Λ
@@ -567,16 +569,16 @@ def adicQuotientCone : (Functor.const ℕᵒᵖ).obj M ⟶ adicQuotientModuleSys
 /-- The cone of quotient maps `M̲ ⟶ (M / IⁿM)̲`. -/
 def constantAdicQuotientCone :
     (Functor.const ℕᵒᵖ).obj
-        ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj M) ⟶
+        ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj M) ⟶
       constantAdicQuotientTower X Λ I M :=
   NatTrans.ofOpSequence
-    (fun n => (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
+    (fun n => (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
       ((adicQuotientCone Λ I M).app (op n)))
     (fun n => by
       have hnat := (adicQuotientCone Λ I M).naturality (homOfLE (Nat.le_add_right n 1)).op
       simp only [Functor.const_obj_map] at hnat ⊢
       rw [show (constantAdicQuotientTower X Λ I M).map (homOfLE (Nat.le_add_right n 1)).op =
-            (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
+            (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).map
               ((adicQuotientModuleSystem Λ I M).map (homOfLE (Nat.le_add_right n 1)).op) from rfl,
         ← CategoryTheory.Functor.map_comp, ← hnat, CategoryTheory.Functor.map_comp,
         CategoryTheory.Functor.map_id])
@@ -590,30 +592,30 @@ theorem isQuotientBy_constantAdicQuotientTower_map ⦃m n : ℕᵒᵖ⦄ (f : m 
       ((constantAdicQuotientTower X Λ I M).obj n)
       ((constantAdicQuotientTower X Λ I M).map f) := by
   exact isQuotientBy_tower_map X Λ I
-    ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj M)
+    ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)).obj M)
     (constantAdicQuotientTower X Λ I M) (constantAdicQuotientCone X Λ I M)
     (fun k => isQuotientBy_constantSheaf X Λ (I ^ k) M) f
 
-omit [HasWeakSheafify (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
-  [(Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
+omit [HasWeakSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).WEqualsLocallyBijective (ModuleCat.{w} Λ)]
+  [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (forget (ModuleCat.{w} Λ))] in
 /-- Isomorphisms descend along the transition maps of two towers each of whose transition maps
 exhibits its target as the quotient by the relevant power of `I`: the induced map of quotients is
 the descent, and `isQuotientByIso_hom_comp` is the square it has to make commute. -/
 theorem descendsIsos_of_isQuotientBy_map
-    {A B : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ)}
+    {A B : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ)}
     (hA : ∀ ⦃m n : ℕᵒᵖ⦄ (f : m ⟶ n),
       IsQuotientBy X Λ (I ^ n.unop) (A.obj m) (A.obj n) (A.map f))
     (hB : ∀ ⦃m n : ℕᵒᵖ⦄ (f : m ⟶ n),
       IsQuotientBy X Λ (I ^ n.unop) (B.obj m) (B.obj n) (B.map f)) :
-    Functor.DescendsIsos A B := fun _ _ f α =>
+    CategoryTheory.Functor.DescendsIsos A B := fun _ _ f α =>
   ⟨isQuotientByIso X Λ (hA f) (isQuotientBy_of_iso X Λ α (hB f)),
     isQuotientByIso_hom_comp X Λ (hA f) (isQuotientBy_of_iso X Λ α (hB f))⟩
 
 /-- Isomorphisms descend along the transition maps of the tower of constant sheaves of the adic
 quotients of `M`. -/
 theorem descendsIsos_constantAdicQuotientTower_self :
-    Functor.DescendsIsos (constantAdicQuotientTower X Λ I M)
+    CategoryTheory.Functor.DescendsIsos (constantAdicQuotientTower X Λ I M)
       (constantAdicQuotientTower X Λ I M) :=
   descendsIsos_of_isQuotientBy_map X Λ I (isQuotientBy_constantAdicQuotientTower_map X Λ I M)
     (isQuotientBy_constantAdicQuotientTower_map X Λ I M)
@@ -621,11 +623,11 @@ theorem descendsIsos_constantAdicQuotientTower_self :
 /-- Isomorphisms descend from the tower of constant sheaves of the adic quotients of `M` to the
 adic quotient tower of a sheaf `F`. -/
 theorem descendsIsos_constantAdicQuotientTower
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
-    (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
+    (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{w} Λ))
     (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q)
     (hq : ∀ n : ℕ, IsQuotientBy X Λ (I ^ n) F (Q.obj (op n)) (q.app (op n))) :
-    Functor.DescendsIsos (constantAdicQuotientTower X Λ I M) Q :=
+    CategoryTheory.Functor.DescendsIsos (constantAdicQuotientTower X Λ I M) Q :=
   descendsIsos_of_isQuotientBy_map X Λ I (isQuotientBy_constantAdicQuotientTower_map X Λ I M)
     (isQuotientBy_tower_map X Λ I F Q q hq)
 
@@ -634,3 +636,4 @@ end Compatible
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

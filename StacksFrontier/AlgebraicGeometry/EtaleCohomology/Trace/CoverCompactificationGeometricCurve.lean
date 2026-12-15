@@ -40,11 +40,13 @@ proof of [Stacks, Tag 03VK].
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A smooth scheme over a perfect field whose base change to an algebraic closure is connected
 is geometrically irreducible**: the algebraic closure is a separable closure, so the scheme is
@@ -52,28 +54,28 @@ geometrically connected ([Stacks, Tag 0387]), and a geometrically connected smoo
 geometrically irreducible. -/
 theorem geometricallyIrreducible_of_connectedSpace_pullback_isAlgClosure {k : Type u} [Field k]
     [PerfectField k] (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [LocallyOfFiniteType f] [QuasiCompact f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (h : ConnectedSpace
-      ↥(pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) :
-    GeometricallyIrreducible f :=
+      ↥(Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) :
+    AlgebraicGeometry.GeometricallyIrreducible f :=
   geometricallyIrreducible_of_geometricallyConnected_of_smooth f
     ((geometricallyConnected_iff_connectedSpace_baseChange k kbar f).2 h)
 
 namespace CoverCompactification
 
-variable {k : Type u} [Field k] {U Ub V : Scheme.{u}} {pUb : Ub ⟶ Spec (.of k)} {jU : U ⟶ Ub}
+variable {k : Type u} [Field k] {U Ub V : AlgebraicGeometry.Scheme.{u}} {pUb : Ub ⟶ AlgebraicGeometry.Spec (.of k)} {jU : U ⟶ Ub}
   {f : V ⟶ U} [ConnectedSpace V] (C : CoverCompactification k pUb jU f)
 
 /-- **The compactification of a geometrically irreducible cover is geometrically irreducible**:
 `V` is a dense open of `V̄`. -/
-theorem geometricallyIrreducible_q (h : GeometricallyIrreducible (C.j ≫ C.q)) :
-    GeometricallyIrreducible C.q :=
+theorem geometricallyIrreducible_q (h : AlgebraicGeometry.GeometricallyIrreducible (C.j ≫ C.q)) :
+    AlgebraicGeometry.GeometricallyIrreducible C.q :=
   geometricallyIrreducible_of_dense_isOpenImmersion C.j C.q C.j.denseRange h
 
 omit [ConnectedSpace ↥V] in
 /-- `V` is geometrically irreducible over `k` through `V̄` as soon as it is through `U`. -/
-theorem geometricallyIrreducible_j_comp_q {pU : U ⟶ Spec (.of k)} (hjU : jU ≫ pUb = pU)
-    (h : GeometricallyIrreducible (f ≫ pU)) : GeometricallyIrreducible (C.j ≫ C.q) := by
+theorem geometricallyIrreducible_j_comp_q {pU : U ⟶ AlgebraicGeometry.Spec (.of k)} (hjU : jU ≫ pUb = pU)
+    (h : AlgebraicGeometry.GeometricallyIrreducible (f ≫ pU)) : AlgebraicGeometry.GeometricallyIrreducible (C.j ≫ C.q) := by
   have e : C.j ≫ C.q = f ≫ pU := by rw [← C.hq, reassoc_of% C.w, hjU]
   rw [e]
   exact h
@@ -81,7 +83,7 @@ theorem geometricallyIrreducible_j_comp_q {pU : U ⟶ Spec (.of k)} (hjU : jU �
 /-- **`V̄_K` is a curve over `K`** for every extension `K` of `k`, if `V` is geometrically
 irreducible over `k`. -/
 theorem isCurve_fieldBaseChange (K : Type u) [Field K] [Algebra k K]
-    (h : GeometricallyIrreducible (C.j ≫ C.q)) :
+    (h : AlgebraicGeometry.GeometricallyIrreducible (C.j ≫ C.q)) :
     IsCurve K (pullback.snd (Over.mk C.q).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
   have := C.geometricallyIrreducible_q h
   isCurve_pullback_snd k K C.q
@@ -89,15 +91,16 @@ theorem isCurve_fieldBaseChange (K : Type u) [Field K] [Algebra k K]
 omit [ConnectedSpace ↥V] in
 /-- `V̄_K` is smooth over `K`. -/
 theorem smooth_fieldBaseChange (K : Type u) [Field K] [Algebra k K] :
-    Smooth (pullback.snd (Over.mk C.q).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
-  inferInstanceAs (Smooth (pullback.snd C.q _))
+    AlgebraicGeometry.Smooth (pullback.snd (Over.mk C.q).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
+  inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd C.q _))
 
 omit [ConnectedSpace ↥V] in
 /-- `V̄_K` is proper over `K`. -/
 theorem isProper_fieldBaseChange (K : Type u) [Field K] [Algebra k K] :
-    IsProper (pullback.snd (Over.mk C.q).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
-  inferInstanceAs (IsProper (pullback.snd C.q _))
+    AlgebraicGeometry.IsProper (pullback.snd (Over.mk C.q).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
+  inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd C.q _))
 
 end CoverCompactification
 
 end AlgebraicGeometry
+end Stacks

@@ -25,9 +25,10 @@ below `g φ`, read through `q`, are the same map.
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u v w w₂ v₂
 
@@ -41,7 +42,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 section InverseImage
 
 variable {𝒴 : Type v₂} [Category.{w₂} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hq : q.IsFiberedInGroupoids) (g : 𝒳 ⥤ 𝒴) (hgq : (g ⋙ q).IsFiberedInGroupoids)
+  (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (g : 𝒳 ⥤ 𝒴) (hgq : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ q)))
 
 /-- **The map `a_{small}^♯` of Stacks 06WC below an arrow `φ : x' ⟶ x` of `𝒳` and below its
 image `g φ` in `𝒴` are the same map.**
@@ -70,3 +71,4 @@ end InverseImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

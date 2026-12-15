@@ -85,9 +85,10 @@ modules is locally surjective, by
 * [Stacks Project, Tag 07UC](https://stacks.math.columbia.edu/tag/07UC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m t
 
@@ -131,7 +132,7 @@ and is not used by this statement. -/
 public theorem isCoherentOnSite_X₂_of_shortExact
     (_h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
-    [Balanced (SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
+    [CategoryTheory.Balanced (SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))]
     {T : ShortComplex (SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))}
@@ -176,7 +177,7 @@ and not one of the source, so the tag is registered on the form free of it,
 public theorem isCoherent_X₂_of_shortExact
     (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
-    [Balanced (SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
+    [CategoryTheory.Balanced (SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))]
     {T : ShortComplex (SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))}
@@ -206,7 +207,7 @@ notion of Stacks 0GR6 and carries no comparison hypothesis. -/
 public theorem isCoherentModule_X₂_of_shortExact
     (_h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
-    [Balanced (SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
+    [CategoryTheory.Balanced (SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))]
     (hfp : ∀ M : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl),
@@ -224,3 +225,4 @@ public theorem isCoherentModule_X₂_of_shortExact
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

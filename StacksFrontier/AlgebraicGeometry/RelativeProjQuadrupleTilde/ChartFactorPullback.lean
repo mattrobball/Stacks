@@ -26,12 +26,12 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {S Y T T' : Scheme.{u}}
 
 /-- **The identification of `h^*N` with `g^*M` is compatible with a further pullback.** -/
-theorem pullbackIsoOfRestrictIso_comp (f : Y ⟶ S) [IsOpenImmersion f] {N : S.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso_comp (f : Y ⟶ S) [IsOpenImmersion f] {N : S.Modules}
     {M : Y.Modules} (e : N.restrict f ≅ M) (g : T ⟶ Y) {h : T ⟶ S} (hfac : h = g ≫ f)
     (k : T' ⟶ T) {h' : T' ⟶ S} (hk : k ≫ h = h') (hfac' : h' = (k ≫ g) ≫ f) :
-    pullbackIsoOfRestrictIso f e (k ≫ g) hfac' =
-      (pullbackCompIsoOfEq k h hk N).symm ≪≫
-        (pullback k).mapIso (pullbackIsoOfRestrictIso f e g hfac) ≪≫ (pullbackComp k g).app M := by
+    Stacks.AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso f e (k ≫ g) hfac' =
+      (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq k h hk N).symm ≪≫
+        (pullback k).mapIso (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso f e g hfac) ≪≫ (pullbackComp k g).app M := by
   subst hfac' hfac
   ext : 1
   have hassoc := congrArg (fun φ => φ.app N) (pseudofunctor_associativity k g f)
@@ -71,10 +71,10 @@ theorem moduleSheafPullbackChartIso_comp (W : s.base.affineOpens)
     (hfac : h = g ≫ relativeProjChart s W) (k : T' ⟶ T) {h' : T' ⟶ relativeProj s}
     (hk : k ≫ h = h') (hfac' : h' = (k ≫ g) ≫ relativeProjChart s W) :
     moduleSheafPullbackChartIso ℳ W (k ≫ g) hfac' =
-      (pullbackCompIsoOfEq k h hk (moduleSheaf ℳ)).symm ≪≫
+      (AlgebraicGeometry.pullbackCompIsoOfEq k h hk (moduleSheaf ℳ)).symm ≪≫
         (Scheme.Modules.pullback k).mapIso (moduleSheafPullbackChartIso ℳ W g hfac) ≪≫
           (Scheme.Modules.pullbackComp k g).app (moduleChart ℳ W) :=
-  Scheme.Modules.pullbackIsoOfRestrictIso_comp _ _ g hfac k hk hfac'
+  AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso_comp _ _ g hfac k hk hfac'
 
 end Stacks.RelativeProj.Situation
 

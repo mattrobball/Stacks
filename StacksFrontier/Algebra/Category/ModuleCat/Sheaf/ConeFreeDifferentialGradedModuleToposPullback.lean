@@ -82,14 +82,16 @@ characterized lives over.
 * [Stacks Project, Tag 0FS5](https://stacks.math.columbia.edu/tag/0FS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks Stacks.SheafOfGradedSets Stacks.Sheaves.RingedToposModules
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open DifferentialGradedModule
 
@@ -108,13 +110,13 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
   [G.LaxMonoidal] [G.Additive]
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
   (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
-  (ν : toSetSheaf (toRingCat J Osharp) ⋙ f.pushforward ≅
-    G ⋙ toSetSheaf (toRingCat K Psharp))
+  (ν : toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp) ⋙ f.pushforward ≅
+    G ⋙ toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp))
   (ψ : A ⟶ toposPushforwardAlgebra G B) (hψ : ψ.IsUnital)
   (S : SheafOfGradedSets.{w} K)
 
@@ -356,7 +358,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [HasSheafify Y.J (Type w)]
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -400,3 +402,4 @@ end Predicate
 end SheafOfModules
 
 end
+end Stacks

@@ -32,13 +32,15 @@ needed.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.AffineSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {C : Scheme.{u}} {n m : ℕ} (M : Matrix (Fin n) (Fin m) Γ(C, ⊤))
+variable {C : AlgebraicGeometry.Scheme.{u}} {n m : ℕ} (M : Matrix (Fin n) (Fin m) Γ(C, ⊤))
 
 /-- The linear map `𝔸^n_C ⟶ 𝔸^m_C` of a matrix of functions, on row vectors. -/
 def linMap : 𝔸(ULift.{u} (Fin n); C) ⟶ 𝔸(ULift.{u} (Fin m); C) :=
@@ -56,61 +58,61 @@ def zeroSec : C ⟶ 𝔸(ULift.{u} (Fin m); C) := homOfVector (𝟙 C) 0
 
 /-- **The scheme of solutions** of the linear equations of `M`: the fibre of the linear map over
 the zero section. -/
-abbrev linEqScheme : Scheme.{u} := pullback (linMap M) (zeroSec C m)
+abbrev linEqScheme : AlgebraicGeometry.Scheme.{u} := pullback (linMap M) (zeroSec C m)
 
 /-- The projection of the scheme of solutions to the base. -/
 abbrev linEqProj : linEqScheme M ⟶ C := pullback.snd _ _
 
 /-- The linear map `linMap M` is an affine morphism. -/
-instance isAffineHom_linMap : IsAffineHom (linMap M) := by
-  have : IsAffineHom (linMap M ≫ 𝔸(ULift.{u} (Fin m); C) ↘ C) := by rw [linMap_over]; infer_instance
-  exact IsAffineHom.of_comp (linMap M) (𝔸(ULift.{u} (Fin m); C) ↘ C)
+instance isAffineHom_linMap : AlgebraicGeometry.IsAffineHom (linMap M) := by
+  have : AlgebraicGeometry.IsAffineHom (linMap M ≫ 𝔸(ULift.{u} (Fin m); C) ↘ C) := by rw [linMap_over]; infer_instance
+  exact AlgebraicGeometry.IsAffineHom.of_comp (linMap M) (𝔸(ULift.{u} (Fin m); C) ↘ C)
 
 /-- The linear map `linMap M` is locally of finite presentation. -/
-instance locallyOfFinitePresentation_linMap : LocallyOfFinitePresentation (linMap M) := by
-  have : LocallyOfFinitePresentation (linMap M ≫ 𝔸(ULift.{u} (Fin m); C) ↘ C) := by
+instance locallyOfFinitePresentation_linMap : AlgebraicGeometry.LocallyOfFinitePresentation (linMap M) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (linMap M ≫ 𝔸(ULift.{u} (Fin m); C) ↘ C) := by
     rw [linMap_over]; infer_instance
   exact locallyOfFinitePresentation_of_comp (linMap M) (𝔸(ULift.{u} (Fin m); C) ↘ C)
 
 /-- The projection `linEqProj M` of the scheme of solutions to `C` is affine. -/
-instance isAffineHom_linEqProj : IsAffineHom (linEqProj M) :=
-  MorphismProperty.of_isPullback (P := @IsAffineHom)
+instance isAffineHom_linEqProj : AlgebraicGeometry.IsAffineHom (linEqProj M) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsAffineHom)
     (IsPullback.of_hasPullback (linMap M) (zeroSec C m)) inferInstance
 
 /-- The projection `linEqProj M` of the scheme of solutions to `C` is locally of finite
 presentation. -/
-instance locallyOfFinitePresentation_linEqProj : LocallyOfFinitePresentation (linEqProj M) :=
-  MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation)
+instance locallyOfFinitePresentation_linEqProj : AlgebraicGeometry.LocallyOfFinitePresentation (linEqProj M) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
     (IsPullback.of_hasPullback (linMap M) (zeroSec C m)) inferInstance
 
 /-- A morphism into affine space is the vector of its coordinates. -/
-theorem eq_homOfVector {T : Scheme.{u}} {k : Type u} (a : T ⟶ 𝔸(k; C)) :
+theorem eq_homOfVector {T : AlgebraicGeometry.Scheme.{u}} {k : Type u} (a : T ⟶ 𝔸(k; C)) :
     a = homOfVector (a ≫ 𝔸(k; C) ↘ C) (fun i => a.appTop (coord C i)) := by
   ext1
   · simp
   · rename_i i; simp
 
 /-- The coordinates of `homOfVector` determine the vector. -/
-theorem homOfVector_injective {T : Scheme.{u}} {k : Type u} (t : T ⟶ C) {v w : k → Γ(T, ⊤)}
+theorem homOfVector_injective {T : AlgebraicGeometry.Scheme.{u}} {k : Type u} (t : T ⟶ C) {v w : k → Γ(T, ⊤)}
     (h : homOfVector t v = homOfVector t w) : v = w :=
   funext fun i => by
     have := congrArg (fun f : T ⟶ 𝔸(k; C) => f.appTop (coord C i)) h
     simpa using this
 
 /-- The coordinates of the composite of a vector with the linear map. -/
-theorem homOfVector_linMap {T : Scheme.{u}} (t : T ⟶ C) (v : Fin n → Γ(T, ⊤)) :
+theorem homOfVector_linMap {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ C) (v : Fin n → Γ(T, ⊤)) :
     homOfVector t (fun j => v j.down) ≫ linMap M =
       homOfVector t (fun k => Matrix.vecMul v (M.map t.appTop.hom) k.down) := by
   ext1
   · simp
   · rename_i k
-    simp only [linMap, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+    simp only [linMap, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
       homOfVector_appTop_coord, map_sum, map_mul, Matrix.vecMul, dotProduct, Matrix.map_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, homOfVector_over]
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, homOfVector_over]
 
 /-- The zero section, precomposed. -/
-theorem comp_zeroSec {T : Scheme.{u}} (t : T ⟶ C) : t ≫ zeroSec C m = homOfVector t 0 := by
+theorem comp_zeroSec {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ C) : t ≫ zeroSec C m = homOfVector t 0 := by
   rw [zeroSec, comp_homOfVector, Category.comp_id]
   congr 1
   funext k
@@ -118,7 +120,7 @@ theorem comp_zeroSec {T : Scheme.{u}} (t : T ⟶ C) : t ≫ zeroSec C m = homOfV
 
 /-- A morphism into the scheme of solutions over `t`, read in affine space, is the vector of its
 coordinates over `t`. -/
-theorem fst_eq_homOfVector {T : Scheme.{u}} (t : T ⟶ C) (x : T ⟶ linEqScheme M)
+theorem fst_eq_homOfVector {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ C) (x : T ⟶ linEqScheme M)
     (hx : x ≫ linEqProj M = t) :
     x ≫ pullback.fst _ _ = homOfVector t (fun j => (x ≫ pullback.fst _ _).appTop (coord C j)) := by
   refine (eq_homOfVector _).trans ?_
@@ -129,7 +131,7 @@ theorem fst_eq_homOfVector {T : Scheme.{u}} (t : T ⟶ C) (x : T ⟶ linEqScheme
   rw [homOfVector_over, Category.comp_id, hx]
 
 /-- **Morphisms into the scheme of solutions over `t : T ⟶ C` are the solutions over `T`.** -/
-def linEqHomEquiv {T : Scheme.{u}} (t : T ⟶ C) :
+def linEqHomEquiv {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ C) :
     {x : T ⟶ linEqScheme M // x ≫ linEqProj M = t} ≃
       {v : Fin n → Γ(T, ⊤) // Matrix.vecMul v (M.map t.appTop.hom) = 0} where
   toFun x := ⟨fun j => (x.val ≫ pullback.fst _ _).appTop (coord C ⟨j⟩), by
@@ -162,13 +164,14 @@ def linEqHomEquiv {T : Scheme.{u}} (t : T ⟶ C) :
 
 /-- `AlgebraicGeometry.linEqHomEquiv` is natural in `T`: precomposition with `g : T' ⟶ T` is
 pullback of the solution along `g`. -/
-theorem linEqHomEquiv_comp {T T' : Scheme.{u}} (t : T ⟶ C) (g : T' ⟶ T)
+theorem linEqHomEquiv_comp {T T' : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ C) (g : T' ⟶ T)
     (x : {x : T ⟶ linEqScheme M // x ≫ linEqProj M = t}) :
     (linEqHomEquiv M (g ≫ t) ⟨g ≫ x.val, by rw [Category.assoc, x.property]⟩).val =
       fun j => g.appTop ((linEqHomEquiv M t x).val j) := by
   funext j
   change (g ≫ x.val ≫ pullback.fst _ _).appTop _ = _
-  simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
   rfl
 
 end AlgebraicGeometry
+end Stacks

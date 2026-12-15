@@ -52,7 +52,7 @@ theorem subsingleton_ext_constantModuleSheaf_zmod_of_proper {k : Type u} [Field 
     [IsSepClosed k] {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) [IsProper g] (d : ℕ)
     (hdim : topologicalKrullDim T ≤ d) (N : ℕ) [NeZero N] (K : EtaleModules.{u, 0} (ZMod N) T)
     (q : ℕ) (hq : 2 * d < q) :
-    Subsingleton (Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} (ZMod N)
+    Subsingleton (Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} (ZMod N)
       T.smallEtaleTopology) K q) := by
   have h : Subsingleton (Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian T (ZMod N)).obj K) q) :=
     properSeparablyClosedSheafHVanishingStatement_of_properDirectImageVanishingStatement
@@ -62,7 +62,7 @@ theorem subsingleton_ext_constantModuleSheaf_zmod_of_proper {k : Type u} [Field 
 
 variable {ℓ : ℕ} [NeZero ℓ] {k : Type u} [Field k] [IsSepClosed k] {W : Scheme.{u}}
   {f : W ⟶ Spec (.of k)} [QuasiCompact f]
-  (jc : CompactificationOf (Over.mk f))
+  (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`H^q_c(Z, M) = 0` for `q > 2 dim Z`.** For a closed subscheme `i : Z → W` of dimension at
 most `d` and a compactification `j : W → X̄`, `Ext^q_X̄(Λ, j_! i_* M) = 0` for `q > 2d`: it is
@@ -71,7 +71,7 @@ theorem subsingleton_ext_extensionByZero_directImage_of_closed
     [TopologicalSpace.NoetherianSpace jc.space] {Z : Scheme.{u}} (i : Z ⟶ W)
     [IsClosedImmersion i] (d : ℕ) (hd : topologicalKrullDim Z ≤ d)
     (M : EtaleModules.{u, 0} (ZMod ℓ) Z) (q : ℕ) (hq : 2 * d < q) :
-    Subsingleton (Ext (unitSheaf (X := jc.space) ℓ)
+    Subsingleton (Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj M)) q) := by
   let t := (jc.closedImmersion i).toImage
@@ -90,15 +90,15 @@ theorem subsingleton_ext_extensionByZero_directImage_of_closed
   have hdimZ : topologicalKrullDim (jc.restrictClosed i).space ≤ d :=
     calc topologicalKrullDim (jc.restrictClosed i).space
         ≤ topologicalKrullDim (Set.range t.base) :=
-          topologicalKrullDim_le_of_isOpen_of_dense k _ (jc.restrictClosed i).toBase _
+          AlgebraicGeometry.topologicalKrullDim_le_of_isOpen_of_dense k _ (jc.restrictClosed i).toBase _
             t.isOpenEmbedding.isOpen_range t.denseRange
       _ = topologicalKrullDim Z :=
           t.isOpenEmbedding.isEmbedding.toHomeomorph.isHomeomorph.topologicalKrullDim_eq.symm
       _ ≤ d := hd
-  have : Subsingleton (Ext (unitSheaf (X := jc.closedSpace i) ℓ) (uS.obj M) q) :=
+  have : Subsingleton (Abelian.Ext (unitSheaf (X := jc.closedSpace i) ℓ) (uS.obj M) q) :=
     subsingleton_ext_constantModuleSheaf_zmod_of_proper (jc.restrictClosed i).toBase d hdimZ ℓ _
       q hq
-  have hι : Subsingleton (Ext (unitSheaf (X := jc.space) ℓ)
+  have hι : Subsingleton (Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) ι).obj (uS.obj M)) q) := by
     refine Function.Injective.subsingleton
       (f := fun x => (Ext.mk₀ ((etaleModuleInverseImageConstantIso.{u, 0} (ZMod ℓ) ι).app
@@ -121,7 +121,7 @@ theorem bijective_ext_extensionByZero_counit_of_closed [TopologicalSpace.Noether
     (U : W.Opens) {Z : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i]
     (hiU : Set.range U.ι.base = (Set.range i.base)ᶜ) (d : ℕ) (hd : topologicalKrullDim Z ≤ d)
     (L : EtaleModules.{u, 0} (ZMod ℓ) W) (q : ℕ) (hq : 2 * d + 1 < q) :
-    Function.Bijective (fun x : Ext (unitSheaf (X := jc.space) ℓ)
+    Function.Bijective (fun x : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) U.ι).obj L)) q =>
       x.comp (Ext.mk₀ ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).map
@@ -129,7 +129,7 @@ theorem bijective_ext_extensionByZero_counit_of_closed [TopologicalSpace.Noether
   let Φ := etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion
   obtain ⟨h, hS⟩ := shortExact_etaleModuleExtensionByZero_directImage (ZMod ℓ) i U.ι hiU L
   have hS' := hS.map_of_exact Φ
-  have hvan : ∀ m, 2 * d < m → Subsingleton (Ext (unitSheaf (X := jc.space) ℓ)
+  have hvan : ∀ m, 2 * d < m → Subsingleton (Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       (Φ.obj ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) i).obj L))) m) := fun m hm =>
     subsingleton_ext_extensionByZero_directImage_of_closed jc i d hd _ m hm

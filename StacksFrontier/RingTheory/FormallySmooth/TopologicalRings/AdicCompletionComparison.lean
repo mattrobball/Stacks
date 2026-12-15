@@ -68,11 +68,12 @@ section
 
 @[expose] public section
 
+namespace Stacks
 universe u_bridge
 
 open scoped Topology Uniformity
 
-open Filter Set Function
+open Filter Set _root_.Function
 
 namespace AdicCompletionBridge
 
@@ -520,3 +521,4 @@ theorem faithfullyFlat_coeRingHom {R : Type*} [CommRing R] [IsNoetherianRing R]
     ext r
     exact (uniformCompletionRingEquiv I).injective (by simp)
   rwa [he] at h
+end Stacks

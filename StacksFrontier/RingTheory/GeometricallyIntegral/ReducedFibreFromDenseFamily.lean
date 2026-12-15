@@ -74,13 +74,15 @@ constructibility criterion of Stacks 053Z, not here.
 * [Stacks Project, Tag 0579](https://stacks.math.columbia.edu/tag/0579)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The affine case of Stacks 056E for reducedness.** A commutative ring `R` is reduced as soon
 as it carries a finite family `g` whose multiplication map `r ↦ (gⱼ r)ⱼ` is injective and all of
@@ -166,3 +168,4 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyReducedFibreLocus_of_denseF
 end Algebra
 
 end
+end Stacks

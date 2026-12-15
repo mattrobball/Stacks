@@ -43,15 +43,17 @@ summands recorded as a covering by monomorphisms with empty pairwise intersectio
 * [Stacks Project, Tag 04TB](https://stacks.math.columbia.edu/tag/04TB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- **A covering sieve is refined by a disjoint union of its members.** For a covering sieve `R`
 of an object `T` of the big fppf site of `S` there are a family `Wᵢ ⟶ T` of members of `R`,
@@ -67,10 +69,10 @@ theorem exists_single_cover_of_mem_topology {T : BigFppfOver C S hS} {R : Sieve 
       (∀ i, Mono (j i)) ∧ Sieve.ofArrows Wi j ∈ BigFppfOver.topology C S hS V ∧
       (∀ {i k}, i ≠ k → ∀ {Y : BigFppfOver C S hS} (a : Y ⟶ Wi i) (b : Y ⟶ Wi k),
         a ≫ j i = b ≫ j k → ⊥ ∈ BigFppfOver.topology C S hS Y) ∧
-      (∀ i, Etale (C.inclusion.map (j i).left)) ∧
+      (∀ i, AlgebraicGeometry.Etale (C.inclusion.map (j i).left)) ∧
       (∀ x : C.inclusion.obj V.left, ∃ i, x ∈ Set.range (C.inclusion.map (j i).left)) ∧
-      Flat (C.inclusion.map f.left) ∧ LocallyOfFinitePresentation (C.inclusion.map f.left) ∧
-      Surjective (C.inclusion.map f.left) := by
+      AlgebraicGeometry.Flat (C.inclusion.map f.left) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map f.left) ∧
+      AlgebraicGeometry.Surjective (C.inclusion.map f.left) := by
   classical
   obtain ⟨W, hcard, hsize, hmem⟩ := exists_small_fppf_refinement_in_sieve C S hS hR
   have hW i : C.Contains (W.X i) := (hsize i).trans_lt T.left.property
@@ -79,13 +81,13 @@ theorem exists_single_cover_of_mem_topology {T : BigFppfOver C S hS} {R : Sieve 
   let fi i : Wi i ⟶ T := Over.homMk (wi i)
   have hfi i : R (fi i) := (Sieve.overEquiv_iff _ _).mp (hmem i (hW i))
   have hsum : C.Contains (∐ (fun i => (BigFppfOver.toScheme C S hS).obj (Wi i))) :=
-    (schemeSize_coproduct_le W.X T.left.obj.size T.left.obj.aleph0_le_size hcard
+    (schemeSize_coproduct_le W.X (AlgebraicGeometry.Scheme.size T.left.obj) (AlgebraicGeometry.Scheme.aleph0_le_size T.left.obj) hcard
       hsize).trans_lt T.left.property
   obtain ⟨V, j, ⟨hV⟩, e, he⟩ := exists_coproduct_of_contains C S hS Wi hsum
   obtain ⟨hm, hj, hd⟩ := coproduct_cover C S hS Wi V j e he
   let f : V ⟶ T := Cofan.IsColimit.desc hV fi
   have hfac i : j i ≫ f = fi i := Cofan.IsColimit.fac hV fi i
-  have hmap : e.hom ≫ C.inclusion.map f.left = Sigma.desc W.f := by
+  have hmap : e.hom ≫ C.inclusion.map f.left = Limits.Sigma.desc W.f := by
     refine Sigma.hom_ext _ _ fun i => ?_
     rw [← Category.assoc, he i]
     change C.inclusion.map (j i).left ≫ C.inclusion.map f.left = _
@@ -95,51 +97,51 @@ theorem exists_single_cover_of_mem_topology {T : BigFppfOver C S hS} {R : Sieve 
     exact C.inclusion.map_preimage (X := C.obj (hW i)) (Y := T.left) (W.f i)
   have := W.flat
   have := W.lfp
-  have hfFlat : Flat (C.inclusion.map f.left) := by
-    have : MorphismProperty.RespectsIso (@Flat.{u}) := Flat.isStableUnderBaseChange.respectsIso
-    apply (MorphismProperty.cancel_left_of_respectsIso (@Flat.{u}) e.hom _).mp
+  have hfFlat : AlgebraicGeometry.Flat (C.inclusion.map f.left) := by
+    have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) := AlgebraicGeometry.Flat.isStableUnderBaseChange.respectsIso
+    apply (MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.Flat.{u}) e.hom _).mp
     rw [hmap]
     infer_instance
-  have hfLfp : LocallyOfFinitePresentation (C.inclusion.map f.left) := by
-    have : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
-    have : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation.{u}) :=
-      locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso
+  have hfLfp : AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map f.left) := by
+    have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+    have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+      AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso
     apply (MorphismProperty.cancel_left_of_respectsIso
-      (@LocallyOfFinitePresentation.{u}) e.hom _).mp
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) e.hom _).mp
     rw [hmap]
-    exact IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFinitePresentation.{u}) W.lfp
-  have hfSurj : Surjective (C.inclusion.map f.left) := by
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) W.lfp
+  have hfSurj : AlgebraicGeometry.Surjective (C.inclusion.map f.left) := by
     refine ⟨fun t => ?_⟩
     obtain ⟨i, a, ha⟩ := W.jointly_surjective t
     refine ⟨e.hom ((Sigma.ι W.X i) a), ?_⟩
     exact (congrArg (fun q : W.X i ⟶ T.left.obj => q a)
       (show Sigma.ι W.X i ≫ e.hom ≫ C.inclusion.map f.left = W.f i by
         rw [hmap, Sigma.ι_comp_desc])).trans ha
-  have hopen i : Etale (C.inclusion.map (j i).left) := by
-    change Etale ((BigFppfOver.toScheme C S hS).map (j i))
+  have hopen i : AlgebraicGeometry.Etale (C.inclusion.map (j i).left) := by
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme C S hS).map (j i))
     rw [← he i]
     infer_instance
   have hjs (x : C.inclusion.obj V.left) :
       ∃ i, x ∈ Set.range (C.inclusion.map (j i).left) := by
     obtain ⟨y, rfl⟩ := e.hom.homeomorph.surjective x
     obtain ⟨⟨i, a⟩, rfl⟩ :=
-      (sigmaMk (fun i => (BigFppfOver.toScheme C S hS).obj (Wi i))).surjective y
+      (AlgebraicGeometry.sigmaMk (fun i => (BigFppfOver.toScheme C S hS).obj (Wi i))).surjective y
     refine ⟨i, a, ?_⟩
     change (BigFppfOver.toScheme C S hS).map (j i) a = _
-    rw [← he i, Scheme.Hom.comp_apply, sigmaMk_mk]
+    rw [← he i, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.sigmaMk_mk]
     rfl
   exact ⟨W.ι, Wi, fi, V, j, f, hfi, hfac, hm, hj, hd, hopen, hjs, hfFlat, hfLfp, hfSurj⟩
 
 /-- The one-member family given by a surjective, flat, locally finitely presented morphism of the
 big fppf site is an fppf covering of the underlying schemes. -/
 private theorem singleton_presieve₀_mem_fppfPrecoverage {U V : BigFppfOver C S hS} (v : V ⟶ U)
-    (hflat : Flat (C.inclusion.map v.left))
-    (hlfp : LocallyOfFinitePresentation (C.inclusion.map v.left))
-    (hsurj : Surjective (C.inclusion.map v.left)) :
+    (hflat : AlgebraicGeometry.Flat (C.inclusion.map v.left))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map v.left))
+    (hsurj : AlgebraicGeometry.Surjective (C.inclusion.map v.left)) :
     ((PreZeroHypercover.singleton v).map (BigFppfOver.toScheme C S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme C S hS).obj U) := by
-  rw [PreZeroHypercover.presieve₀, Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme C S hS).obj U) := by
+  rw [PreZeroHypercover.presieve₀, AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun t => ?_, fun _ => ⟨hflat, hlfp⟩⟩
   obtain ⟨z, hz⟩ := hsurj.surj t
   exact ⟨PUnit.unit, z, hz⟩
@@ -157,9 +159,9 @@ theorem exists_isAlgebraicSpace_of_single_cover {T : BigFppfOver C S hS}
     (P : (Over T)ᵒᵖ ⥤ Type w)
     (hP : Presheaf.IsSheaf ((BigFppfOver.topology C S hS).over T) P)
     {V : BigFppfOver C S hS} (v : V ⟶ T)
-    (hflat : Flat (C.inclusion.map v.left))
-    (hlfp : LocallyOfFinitePresentation (C.inclusion.map v.left))
-    (hsurj : Surjective (C.inclusion.map v.left))
+    (hflat : AlgebraicGeometry.Flat (C.inclusion.map v.left))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map v.left))
+    (hsurj : AlgebraicGeometry.Surjective (C.inclusion.map v.left))
     (F₀ : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hF₀ : IsAlgebraicSpace C V.left.obj V.left.property F₀)
     (e₀ : F₀ ⋙ uliftFunctor.{w, u} ≅
@@ -275,3 +277,4 @@ theorem exists_isAlgebraicSpace_of_single_cover {T : BigFppfOver C S hS}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

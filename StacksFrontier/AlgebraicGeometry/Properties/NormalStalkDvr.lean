@@ -20,17 +20,19 @@ normalization of a reducible scheme.
 
 public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local ring of a locally Noetherian normal scheme at a point of codimension one is a
 discrete valuation ring.** -/
-theorem isDiscreteValuationRing_stalk_of_coheight_eq_one {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsNormal X] {x : X} (hx : Order.coheight x = 1) :
+theorem isDiscreteValuationRing_stalk_of_coheight_eq_one {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] {x : X} (hx : Order.coheight x = 1) :
     IsDiscreteValuationRing (X.presheaf.stalk x) := by
   have hdim : ringKrullDim (X.presheaf.stalk x) = 1 := by
-    rw [ringKrullDim_stalk_eq_coheight, hx]; rfl
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, hx]; rfl
   have h5 : IsNoetherianRing (X.presheaf.stalk x) ∧ IsLocalRing (X.presheaf.stalk x) ∧
       IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x) ∧
       ringKrullDim (X.presheaf.stalk x) = 1 :=
@@ -40,3 +42,4 @@ theorem isDiscreteValuationRing_stalk_of_coheight_eq_one {X : Scheme.{u}}
   exact h1.choose_spec
 
 end AlgebraicGeometry
+end Stacks

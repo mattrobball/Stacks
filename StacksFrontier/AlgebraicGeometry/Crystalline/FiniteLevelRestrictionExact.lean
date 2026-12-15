@@ -65,6 +65,7 @@ tower's *arrows* are still missing; see that file for what remains.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -74,7 +75,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -116,7 +117,7 @@ theorem exactFunctor_pAdicLevelSheafRestriction {e : ℕ} (he : IsPAdicLevel I �
     (X : Scheme.{u}) (toCF : X ⟶ DividedPowerScheme.closedFiber (specBase I γ))
     (hX : ∀ x : X, IsNilpotent (p : X.presheaf.stalk x)) :
     exactFunctor _ _ (pAdicLevelSheafRestriction I γ p he X toCF hX) :=
-  Functor.exactFunctor_sheafPushforwardContinuous_of_isCocontinuous _ _ _
+  CategoryTheory.Functor.exactFunctor_sheafPushforwardContinuous_of_isCocontinuous _ _ _
 
 /-- **Restriction of abelian sheaves between two finite levels `Cris(X/S_e) ⟶ Cris(X/S_m)` is
 exact**, for `m ≤ e`.  This is the arrow of the tower of [Stacks, Tag 07MV] at the level of
@@ -126,7 +127,7 @@ theorem exactFunctor_pAdicLevelStepSheafRestriction {m e : ℕ} (hm : IsPAdicLev
     (toCF : X ⟶ DividedPowerScheme.closedFiber (specBase I γ))
     (hX : ∀ x : X, IsNilpotent (p : X.presheaf.stalk x)) :
     exactFunctor _ _ (pAdicLevelStepSheafRestriction I γ p hm he hme X toCF hX) :=
-  Functor.exactFunctor_sheafPushforwardContinuous_of_isCocontinuous _ _ _
+  CategoryTheory.Functor.exactFunctor_sheafPushforwardContinuous_of_isCocontinuous _ _ _
 
 /-- Restriction of abelian sheaves to a finite level preserves finite limits. -/
 instance preservesFiniteLimits_pAdicLevelSheafRestriction {e : ℕ} (he : IsPAdicLevel I γ p e)
@@ -165,3 +166,4 @@ end Level
 end Crystalline
 
 end
+end Stacks

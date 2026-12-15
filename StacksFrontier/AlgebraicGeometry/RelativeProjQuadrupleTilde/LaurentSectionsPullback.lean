@@ -34,7 +34,7 @@ it, over the whole of `T`, into a homomorphism of graded rings
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry MonoidalCategory
 open Stacks.RingedSpace Stacks.PullbackTensorCoherence
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 

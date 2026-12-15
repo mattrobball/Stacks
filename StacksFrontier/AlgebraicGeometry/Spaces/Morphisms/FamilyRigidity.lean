@@ -73,13 +73,15 @@ something they discharge.
 * [Stacks Project, Tag 0AEL](https://stacks.math.columbia.edu/tag/0AEL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The kernel pair of a product projection -/
 
@@ -231,7 +233,7 @@ section Dense
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {T X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Two morphisms agreeing on a dense part are equal.** Let `X` be a reduced algebraic space
@@ -245,7 +247,7 @@ the dense part is used; neither is its algebraicity. -/
 @[ega "I 7.2.2.1" "more general"]
 theorem eq_of_eq_on_dense (hT : IsAlgebraicSpace B S hS T) (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun W : Scheme.{u} => IsReduced W))
+    (hXred : HasEtaleLocalProperty B S hS X (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (q : Y ⟶ T) (hq : IsSeparated B S hS q) (f g : X ⟶ Y) (hfg : f ≫ q = g ≫ q)
     (U : Subfunctor X) (hdense : Dense (Set.range (pointsMap B S hS U.toFunctor U.ι)))
     (hU : U.ι ≫ f = U.ι ≫ g) :
@@ -269,7 +271,7 @@ section Rigidity
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {T L Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Family rigidity.** Let `L`, `Y` and `Z` be algebraic spaces over `S`, with `Z` separated
@@ -286,7 +288,7 @@ theorem eq_comp_snd_of_fibrePair_eq_on_dense [HasBinaryProduct L Y]
     (hT : IsAlgebraicSpace B S hS T) (ht : IsTerminal T)
     (hZ : IsAlgebraicSpace B S hS Z)
     (hLY : IsAlgebraicSpace B S hS (L ⨯ (L ⨯ Y)))
-    (hred : HasEtaleLocalProperty B S hS (L ⨯ (L ⨯ Y)) (fun W : Scheme.{u} => IsReduced W))
+    (hred : HasEtaleLocalProperty B S hS (L ⨯ (L ⨯ Y)) (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (q : Z ⟶ T) (hq : IsSeparated B S hS q) (h : L ⨯ Y ⟶ Z)
     (σ : Y ⟶ L ⨯ Y) (hσ : σ ≫ prod.snd = 𝟙 Y)
     (U : Subfunctor (L ⨯ (L ⨯ Y)))
@@ -318,7 +320,7 @@ theorem exists_eq_comp_snd_of_contracted_on_dense {J : (BigFppfOver B S hS)ᵒ�
     (hT : IsAlgebraicSpace B S hS T) (ht : IsTerminal T)
     (hZ : IsAlgebraicSpace B S hS Z)
     (hLY : IsAlgebraicSpace B S hS (L ⨯ (L ⨯ Y)))
-    (hred : HasEtaleLocalProperty B S hS (L ⨯ (L ⨯ Y)) (fun W : Scheme.{u} => IsReduced W))
+    (hred : HasEtaleLocalProperty B S hS (L ⨯ (L ⨯ Y)) (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (q : Z ⟶ T) (hq : IsSeparated B S hS q) (h : L ⨯ Y ⟶ Z)
     (σ : Y ⟶ L ⨯ Y) (hσ : σ ≫ prod.snd = 𝟙 Y)
     (j : J ⟶ Y) [Mono j] (c : J ⟶ Z) (hc : prod.map (𝟙 L) j ≫ h = prod.snd ≫ c)
@@ -347,7 +349,7 @@ section Density
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {L J Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} [HasBinaryProduct L J]
   [HasBinaryProduct L Y]
 
@@ -398,7 +400,7 @@ section RigidityBase
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {T L J Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Family rigidity, with the density read on the base.** Let `L`, `J`, `Y` and `Z` be
@@ -425,7 +427,7 @@ theorem exists_eq_comp_snd_of_contracted_on_dense_base [HasBinaryProduct L J]
     (hT : IsAlgebraicSpace B S hS T) (ht : IsTerminal T)
     (hZ : IsAlgebraicSpace B S hS Z)
     (hLY : IsAlgebraicSpace B S hS (L ⨯ (L ⨯ Y)))
-    (hred : HasEtaleLocalProperty B S hS (L ⨯ (L ⨯ Y)) (fun W : Scheme.{u} => IsReduced W))
+    (hred : HasEtaleLocalProperty B S hS (L ⨯ (L ⨯ Y)) (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (hopen : IsOpenMap (pointsMap B S hS (L ⨯ Y) (prod.snd : L ⨯ Y ⟶ Y)))
     (hopen' : IsOpenMap (pointsMap B S hS (L ⨯ (L ⨯ Y)) (prod.snd : L ⨯ (L ⨯ Y) ⟶ L ⨯ Y)))
     (q : Z ⟶ T) (hq : IsSeparated B S hS q) (h : L ⨯ Y ⟶ Z)
@@ -441,3 +443,4 @@ end RigidityBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -129,8 +129,8 @@ the transposed bifunctor at `K` and `M`.  The two sides are the same complex; th
 identification in a single declaration so that the two spellings — the one the single-row
 comparison of Tag 06YQ produces and the one a consumer of a one-sided tensor product uses —
 never have to be reconciled inside a proof. -/
-theorem rowComplex_flip_eq (M : A) (K : CochainComplex B ℤ) :
-    rowComplex F.flip K M = ((F.obj M).mapHomologicalComplex (ComplexShape.up ℤ)).obj K :=
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.rowComplex_flip_eq (M : A) (K : CochainComplex B ℤ) :
+    Stacks.CochainComplex.KFlatBifunctor.rowComplex F.flip K M = ((F.obj M).mapHomologicalComplex (ComplexShape.up ℤ)).obj K :=
   rfl
 
 /-- **A left factor concentrated in degree zero makes the total complex the termwise one.**  If
@@ -144,28 +144,28 @@ complexes — so that the column becomes the row `0` and the single-row comparis
 concentrated in the row `0` is the shift by `-0` of that row, by
 `StacksDraft.TotalSingleRow.totalSingleRowUnit`, and that shift is undone by
 `shiftFunctorZero'`. -/
-theorem acyclic_mapHomologicalComplex_of_acyclic_totalComplex (M : A) (K : CochainComplex B ℤ)
-    (h : (totalComplex F ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj M) K).Acyclic) :
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.acyclic_mapHomologicalComplex_of_acyclic_totalComplex (M : A) (K : CochainComplex B ℤ)
+    (h : (Stacks.CochainComplex.KFlatBifunctor.totalComplex F ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj M) K).Acyclic) :
     (((F.obj M).mapHomologicalComplex (ComplexShape.up ℤ)).obj K).Acyclic := by
   have hflipTot : ∀ (K₁ : HomologicalComplex B (ComplexShape.up ℤ))
       (K₂ : HomologicalComplex A (ComplexShape.up ℤ)),
       K₁.HasMapBifunctor K₂ F.flip (ComplexShape.up ℤ) := fun _ _ ↦ inferInstance
-  have hflip : (totalComplex F.flip K
+  have hflip : (Stacks.CochainComplex.KFlatBifunctor.totalComplex F.flip K
       ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj M)).Acyclic := fun j ↦
     (h j).of_iso (HomologicalComplex.mapBifunctorFlipIso
       ((HomologicalComplex.single A (ComplexShape.up ℤ) 0).obj M) K F
         (ComplexShape.up ℤ)).symm
-  have e := mapBifunctorSingleIso F.flip K M 0
-  have : (StacksDraft.TotalSingleRow.singleRow (rowComplex F.flip K M) 0).HasTotal
+  have e := Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F.flip K M 0
+  have : (Stacks.StacksDraft.TotalSingleRow.singleRow (Stacks.CochainComplex.KFlatBifunctor.rowComplex F.flip K M) 0).HasTotal
       (ComplexShape.up ℤ) := HomologicalComplex₂.hasTotal_of_iso e _
-  have htot : ((StacksDraft.TotalSingleRow.singleRow (rowComplex F.flip K M) 0).total
+  have htot : ((Stacks.StacksDraft.TotalSingleRow.singleRow (Stacks.CochainComplex.KFlatBifunctor.rowComplex F.flip K M) 0).total
       (ComplexShape.up ℤ)).Acyclic := fun j ↦
     (hflip j).of_iso (HomologicalComplex₂.total.mapIso e (ComplexShape.up ℤ))
-  have := StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit (rowComplex F.flip K M) 0
-  have hrow : (rowComplex F.flip K M).Acyclic := fun j ↦
+  have := Stacks.StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit (Stacks.CochainComplex.KFlatBifunctor.rowComplex F.flip K M) 0
+  have hrow : (Stacks.CochainComplex.KFlatBifunctor.rowComplex F.flip K M).Acyclic := fun j ↦
     ((htot j).of_iso
-      (asIso (StacksDraft.TotalSingleRow.totalSingleRowUnit
-        (rowComplex F.flip K M) 0)).symm).of_iso
+      (asIso (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit
+        (Stacks.CochainComplex.KFlatBifunctor.rowComplex F.flip K M) 0)).symm).of_iso
       ((CategoryTheory.shiftFunctorZero' (CochainComplex D ℤ) (-0 : ℤ) neg_zero).app _)
   exact hrow
 

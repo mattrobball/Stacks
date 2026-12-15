@@ -115,6 +115,7 @@ checks definitional equality at default transparency. This is the pattern the au
   steps of the resolution tower.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -963,3 +964,4 @@ def resolutionPropertyIFiltration : PropertyIFiltration (resolutionTotal M) wher
 end DifferentialGradedModule
 
 end
+end Stacks

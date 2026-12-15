@@ -35,6 +35,7 @@ derivation, so separating the axioms lets those statements be used on the lift.
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
@@ -76,3 +77,4 @@ public theorem IsGradedDerivation.of_d_sq_zero (𝒜 : ℕ → Submodule R A)
 end DividedPowers.TateResolution
 
 end
+end Stacks

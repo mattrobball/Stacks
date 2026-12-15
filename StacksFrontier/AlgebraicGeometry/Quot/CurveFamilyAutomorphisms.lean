@@ -33,11 +33,13 @@ over the scheme `U` read as an algebraic space.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -104,3 +106,4 @@ noncomputable abbrev autFunctorProjection (F : CurveFamily B hZ) :
 end CurveFamily
 
 end AlgebraicGeometry
+end Stacks

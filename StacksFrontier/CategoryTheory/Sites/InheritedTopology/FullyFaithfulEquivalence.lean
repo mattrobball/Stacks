@@ -36,12 +36,14 @@ pullbacks up to `CategoryTheory.Functor.mapPullbackFiberIso'`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
 
 /-- **Stacks 046N**. Let `(𝒞, J)` be a site, let `p : 𝒳 ⥤ 𝒞` and `q : 𝒴 ⥤ 𝒞` be stacks over `𝒞`
 and let `F : 𝒳 ⥤ 𝒴` be a fully faithful 1-morphism of fibred categories over `𝒞`. Then the
@@ -53,8 +55,8 @@ following are equivalent:
    functor induced by `F` on the fibres over the source of `f`. -/
 @[stacks 046N]
 theorem isEquivalenceOver_iff_locallyEssSurjOnFibers
-    {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴} {J : GrothendieckTopology 𝒞}
-    (h₁ : p.IsStack J) (h₂ : q.IsStack J) (hF : IsFibredOneMorphism p q F)
+    {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴} {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (h₁ : (IsStack p J)) (h₂ : (IsStack q J)) (hF : IsFibredOneMorphism p q F)
     [F.Full] [F.Faithful] :
     Nonempty (IsEquivalenceOver p q F) ↔ LocallyEssSurjOnFibers h₂.isFibered hF.comp_eq J := by
   have hp : p.IsFibered := h₁.isFibered
@@ -76,3 +78,4 @@ theorem isEquivalenceOver_iff_locallyEssSurjOnFibers
       (exists_vertical_iso_of_fiber_essSurj hF.comp_eq hess)⟩
 
 end CategoryTheory.Functor
+end Stacks

@@ -57,8 +57,8 @@ public theorem formallySmooth_residueField_tensor_stalk [LocallyOfFinitePresenta
       (Stacks.SmoothAtClosedFibre.residue_kappaToFibreStalk f x)
   exact formallySmooth_residueField_tensor_of_quotient
     (Stacks.SmoothAtClosedFibre.kappaToFibreStalk f x).hom
-    (quotientStalkEquivFiberStalk f x)
-    (fun r => (quotientStalkEquivFiberStalk_mk f x _).trans (hkey r).symm)
+    (AlgebraicGeometry.quotientStalkEquivFiberStalk f x)
+    (fun r => (AlgebraicGeometry.quotientStalkEquivFiberStalk_mk f x _).trans (hkey r).symm)
     (Stacks.SmoothAtClosedFibre.formallySmooth_kappaToFibreStalk f x h)
 
 /-- For a morphism locally of finite presentation, if the induced map of local rings at `x` is

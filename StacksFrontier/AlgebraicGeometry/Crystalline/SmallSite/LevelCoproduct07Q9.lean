@@ -36,6 +36,7 @@ whole of `X`.
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,7 +46,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -119,7 +120,7 @@ theorem envelopeZero_hom_ext {B : CompletedCrystallineThickening.{u, u, u} s}
 morphism out of it, is the coprojection into `D(0)` followed by the projection onto the same level
 and the composite of the `j`-th vertex map with the morphism. -/
 theorem coprojection_comp_envelopeLevelProjection_comp {Y :
-      _root_.Crystalline.CrystallineThickening.{u, u, u} s} (n e : ℕ) (j : Fin (n + 1))
+      Crystalline.CrystallineThickening.{u, u, u} s} (n e : ℕ) (j : Fin (n + 1))
     (χ : ((affineLevelSystem s g hg).obj ⦋n⦌).obj (op e) ⟶ Y) :
     completedEnvelopeCoprojection s g hg n j ≫ envelopeLevelProjection s g hg n e ≫
         (crystallineToCompleted s).map χ =
@@ -141,7 +142,7 @@ theorem coprojection_comp_envelopeLevelProjection_comp {Y :
 /-- Two morphisms out of a finite level of `D(n)` are equal if their composites with the projection
 and every coprojection agree. -/
 private theorem eq_of_coprojection_comp_envelopeLevelProjection_comp_eq
-    {Y : _root_.Crystalline.CrystallineThickening.{u, u, u} s} {n e : ℕ}
+    {Y : Crystalline.CrystallineThickening.{u, u, u} s} {n e : ℕ}
     (χ χ' : ((affineLevelSystem s g hg).obj ⦋n⦌).obj (op e) ⟶ Y)
     (h : ∀ j : Fin (n + 1),
       completedEnvelopeCoprojection s g hg n j ≫ envelopeLevelProjection s g hg n e ≫
@@ -156,7 +157,7 @@ private theorem eq_of_coprojection_comp_envelopeLevelProjection_comp_eq
 /-- The projection onto a deeper level, followed by a morphism that factors through the level
 drop, is the projection onto the shallower level followed by the remaining factor. -/
 private theorem envelopeLevelProjection_comp_map_comp {Y :
-      _root_.Crystalline.CrystallineThickening.{u, u, u} s} (n : ℕ) {e e' : ℕ} (h : e ≤ e')
+      Crystalline.CrystallineThickening.{u, u, u} s} (n : ℕ) {e e' : ℕ} (h : e ≤ e')
     (χ : ((affineLevelSystem s g hg).obj ⦋n⦌).obj (op e) ⟶ Y) :
     envelopeLevelProjection s g hg n e' ≫ (crystallineToCompleted s).map
         (((affineLevelSystem s g hg).obj ⦋n⦌).map (homOfLE h).op ≫ χ) =
@@ -166,7 +167,7 @@ private theorem envelopeLevelProjection_comp_map_comp {Y :
 /-- **A morphism out of a finite level of `D(n)` is determined by its composites with the vertex
 maps**, for a target in `Cris(C/A)`.  This is the uniqueness half of [Stacks, Tag 07L4], read on
 the finite levels. -/
-theorem affineLevelSystem_hom_ext {Y : _root_.Crystalline.CrystallineThickening.{u, u, u} s}
+theorem affineLevelSystem_hom_ext {Y : Crystalline.CrystallineThickening.{u, u, u} s}
     {n e : ℕ} (χ χ' : ((affineLevelSystem s g hg).obj ⦋n⦌).obj (op e) ⟶ Y)
     (h : ∀ i : Fin (n + 1),
       ((affineLevelSystem s g hg).map (SimplexCategory.const ⦋0⦌ ⦋n⦌ i)).app (op e) ≫ χ =
@@ -180,7 +181,7 @@ theorem affineLevelSystem_hom_ext {Y : _root_.Crystalline.CrystallineThickening.
 /-- **A family of morphisms out of a finite level of `D(0)` is induced, at a deeper level, by a
 morphism out of the corresponding level of `D(n)`**, for a target in `Cris(C/A)`. This is the
 existence half of [Stacks, Tag 07L4], read on the finite levels. -/
-theorem exists_affineLevelSystem_desc (Y : _root_.Crystalline.CrystallineThickening.{u, u, u} s)
+theorem exists_affineLevelSystem_desc (Y : Crystalline.CrystallineThickening.{u, u, u} s)
     (n e : ℕ) (ψ : Fin (n + 1) → (((affineLevelSystem s g hg).obj ⦋0⦌).obj (op e) ⟶ Y)) :
     ∃ (e' : ℕ) (hee' : e ≤ e') (χ : ((affineLevelSystem s g hg).obj ⦋n⦌).obj (op e') ⟶ Y),
       ∀ i : Fin (n + 1),
@@ -223,7 +224,7 @@ variable {S : GlobalCrystallineSituation.{u}} (hp : IsNilpotent (S.p : Γ(S.X, �
 of `Cris(Γ(X, ⊤)/Γ(S, ⊤))` out of `L`.**  The bijection is the hom-set bijection of the
 adjunction underlying the inverse of `wholeSiteEquivLittleAffine`. -/
 def wholeHomEquiv (C : WholeSpaceThickening S)
-    (L : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
+    (L : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)) :
     ((wholeι S).obj C ⟶ (wholeι S).obj ((wholeSiteEquivLittleAffine hp).inverse.obj L).unop) ≃
       (L ⟶ (wholeSiteEquivLittleAffine hp).functor.obj (op C)) :=
   (fullyFaithfulWholeι S).homEquiv.symm.trans <|
@@ -232,7 +233,7 @@ def wholeHomEquiv (C : WholeSpaceThickening S)
 /-- `wholeHomEquiv` turns postcomposition with a transported morphism into precomposition with the
 morphism itself. -/
 theorem wholeHomEquiv_comp (C : WholeSpaceThickening S)
-    {L L' : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
+    {L L' : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
     (k : (wholeι S).obj C ⟶ (wholeι S).obj ((wholeSiteEquivLittleAffine hp).inverse.obj L).unop)
     (φ : L' ⟶ L) :
     wholeHomEquiv hp C L'
@@ -289,3 +290,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

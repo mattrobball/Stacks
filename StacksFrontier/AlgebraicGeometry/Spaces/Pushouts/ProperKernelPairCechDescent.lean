@@ -33,15 +33,17 @@ Stacks 0GHL in the proof of Stacks 0AGG.
 * [Stacks Project, Tag 0AGG](https://stacks.math.columbia.edu/tag/0AGG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (p : Y ⟶ X)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -352,7 +354,7 @@ theorem moveLift_eq_of_move {Z : Over X.obj} (v : Z ⟶ (Over.map p.hom).obj E.o
 /-- The move operation of `E`, as a `CategoryTheory.FamilyTransport` on the one-member family
 `E₀ ⟶ Y ⟶ X'`. -/
 def cechTransport :
-    FamilyTransport (fun _ : PUnit.{1} => (Over.map p.hom).obj E.obj₀)
+    CategoryTheory.FamilyTransport (fun _ : PUnit.{1} => (Over.map p.hom).obj E.obj₀)
       (fun _ => Over.mk p.hom) (fun _ => Descent.structureMap p.hom E.obj₀) where
   move v y := E.cechMove v y
   comp_move k v y := by
@@ -425,7 +427,7 @@ theorem cechDescentData_transport_move {Z : Over X.obj}
     E.cechDescentData.transport.move (i := PUnit.unit) (j := PUnit.unit) v y =
       E.cechMove v y := by
   change prod.lift v y ≫ (E.cechTransport.gluing PUnit.unit PUnit.unit).hom.left ≫ prod.snd = _
-  rw [FamilyTransport.gluing_hom, prod.lift_snd, E.cechTransport.comp_move, prod.lift_fst,
+  rw [CategoryTheory.FamilyTransport.gluing_hom, prod.lift_snd, E.cechTransport.comp_move, prod.lift_fst,
     prod.lift_snd]
   rfl
 
@@ -600,7 +602,7 @@ variable {V : Descent.AlgebraicSpacesOver (B := B) (S := S) (hS := hS) X.obj}
   (ψ : fibreDatum p V ≅ E.cechDescentData)
 
 /-- The identification of `V ×_{X'} Y` with `E₀`, as presheaves. -/
-def ec : pullback V.obj.hom p.hom ≅ E.term 0 where
+def ec : Limits.pullback V.obj.hom p.hom ≅ E.term 0 where
   hom := (compIso ψ).hom.left
   inv := (compIso ψ).inv.left
   hom_inv_id := congrArg Over.Hom.left (compIso ψ).hom_inv_id
@@ -842,3 +844,4 @@ theorem etaleComparisonIsEquivalence_cechCocone {B₀ : AlgebraicSpaces B S hS} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

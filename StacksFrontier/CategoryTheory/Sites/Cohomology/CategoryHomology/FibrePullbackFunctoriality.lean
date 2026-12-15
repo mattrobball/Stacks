@@ -56,25 +56,25 @@ variable {D : Type uD} [Category.{vD} D] {C : Type uC} [Category.{uC} C]
   (p : C ⥤ D) [p.IsFibered] (F : Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC})
   (t : ∀ {V V' : D} (h : V' ⟶ V),
     ((Functor.Fiber.fiberInclusion (p := p) (S := V)).op ⋙ F) ⟶
-      ((Functor.chosenPullbacks p).pullbackFunctor h).op ⋙
+      ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor h).op ⋙
         ((Functor.Fiber.fiberInclusion (p := p) (S := V')).op ⋙ F))
   (ht : ∀ {V V' : D} (h : V' ⟶ V) (x : p.Fiber V),
-    (t h).app (.op x) = F.map (.op ((Functor.chosenPullbacks p).map h x)))
+    (t h).app (.op x) = F.map (.op ((CategoryTheory.Functor.chosenPullbacks p).map h x)))
 
 include ht in
 /-- The map on fibre homology induced by the chosen pullback along an identity morphism is the
 identity. -/
 theorem categoryHomologyMap_pullbackFunctor_id (n : ℕ) (V : D) :
     categoryHomologyMap.{uC, uC, max w uD vD uC}
-      ((Functor.chosenPullbacks p).pullbackFunctor (𝟙 V)) (t (𝟙 V)) n = 𝟙 _ := by
+      ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor (𝟙 V)) (t (𝟙 V)) n = 𝟙 _ := by
   rw [categoryHomologyMap_iso.{uC, uC, max w uD vD uC} _ _
-    ((Functor.chosenPullbacks p).pullbackFunctorIdIso V) (t (𝟙 V)) (𝟙 _) ?_,
+    ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctorIdIso V) (t (𝟙 V)) (𝟙 _) ?_,
     categoryHomologyMap_id.{uC, max w uD vD uC}]
   refine NatTrans.ext (funext fun x => ?_)
   change (t (𝟙 V)).app x =
     𝟙 _ ≫ F.map ((Functor.Fiber.fiberInclusion.map
-      ((Functor.chosenPullbacks p).objIdIso x.unop).hom).op)
-  rw [Category.id_comp, Functor.ChoiceOfPullbacks.fiberInclusion_map_objIdIso_hom]
+      ((CategoryTheory.Functor.chosenPullbacks p).objIdIso x.unop).hom).op)
+  rw [Category.id_comp, CategoryTheory.Functor.ChoiceOfPullbacks.fiberInclusion_map_objIdIso_hom]
   exact ht (𝟙 V) x.unop
 
 include ht in
@@ -82,22 +82,22 @@ include ht in
 the chosen pullback along `f` followed by the map induced by the chosen pullback along `g`. -/
 theorem categoryHomologyMap_pullbackFunctor_comp (n : ℕ) {W V U : D} (g : W ⟶ V) (f : V ⟶ U) :
     categoryHomologyMap.{uC, uC, max w uD vD uC}
-        ((Functor.chosenPullbacks p).pullbackFunctor (g ≫ f)) (t (g ≫ f)) n =
+        ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor (g ≫ f)) (t (g ≫ f)) n =
       categoryHomologyMap.{uC, uC, max w uD vD uC}
-          ((Functor.chosenPullbacks p).pullbackFunctor f) (t f) n ≫
+          ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor f) (t f) n ≫
         categoryHomologyMap.{uC, uC, max w uD vD uC}
-          ((Functor.chosenPullbacks p).pullbackFunctor g) (t g) n := by
+          ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor g) (t g) n := by
   rw [categoryHomologyMap_iso.{uC, uC, max w uD vD uC} _ _
-    ((Functor.chosenPullbacks p).pullbackFunctorCompIso g f) (t (g ≫ f))
-    (t f ≫ Functor.whiskerLeft ((Functor.chosenPullbacks p).pullbackFunctor f).op (t g)) ?_,
+    ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctorCompIso g f) (t (g ≫ f))
+    (t f ≫ Functor.whiskerLeft ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor f).op (t g)) ?_,
     categoryHomologyMap_comp.{uC, uC, uC, max w uD vD uC}]
   refine NatTrans.ext (funext fun x => ?_)
   change (t (g ≫ f)).app x =
-    ((t f).app x ≫ (t g).app (.op ((Functor.chosenPullbacks p).obj f x.unop))) ≫
+    ((t f).app x ≫ (t g).app (.op ((CategoryTheory.Functor.chosenPullbacks p).obj f x.unop))) ≫
       F.map ((Functor.Fiber.fiberInclusion.map
-        ((Functor.chosenPullbacks p).objCompIso g f x.unop).hom).op)
-  rw [ht (g ≫ f) x.unop, ht f x.unop, ht g ((Functor.chosenPullbacks p).obj f x.unop),
-    ← (Functor.chosenPullbacks p).objCompIso_hom_fac g f x.unop]
+        ((CategoryTheory.Functor.chosenPullbacks p).objCompIso g f x.unop).hom).op)
+  rw [ht (g ≫ f) x.unop, ht f x.unop, ht g ((CategoryTheory.Functor.chosenPullbacks p).obj f x.unop),
+    ← (CategoryTheory.Functor.chosenPullbacks p).objCompIso_hom_fac g f x.unop]
   simp only [CategoryTheory.op_comp, F.map_comp]
   exact (Category.assoc (obj := AddCommGrpCat.{max w uD vD uC}) _ _ _).symm
 

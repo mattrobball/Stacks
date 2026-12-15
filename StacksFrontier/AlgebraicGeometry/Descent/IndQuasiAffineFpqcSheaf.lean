@@ -70,20 +70,22 @@ the affine-base case of Stacks 0APK suffices; the restriction recorded in
 * [Stacks Project, Tag 0AP4](https://stacks.math.columbia.edu/tag/0AP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 /-- **Affineness of morphisms of algebraic spaces is fpqc local on the base**, which is
 [Stacks, Tag 041Z](https://stacks.math.columbia.edu/tag/041Z). -/
 @[stacks 041Z]
-theorem isLocalAtTarget_isAffineHom_fpqc (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isLocalAtTarget_isAffineHom_fpqc (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     MorphismProperty.IsLocalAtTarget
       (fun {X Y} (f : X ⟶ Y) => IsAffineHom B S hS f.hom :
@@ -102,7 +104,7 @@ end Space
 
 namespace IsAlgebraicSpace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
 variable {hS : B.Contains S} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An algebraic space is a sheaf for the fpqc topology**, which is
@@ -110,7 +112,7 @@ variable {hS : B.Contains S} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 @[stacks 0APL]
 theorem isSheaf_fpqc (hF : IsAlgebraicSpace B S hS F) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   refine isSheaf_fpqc_of_legs_of_restrictOpen hF ?_ ?_ ?_
   · intro T T' g D _ _ _ _ _ _ E I _ U hU hE hEinv W hWinv hWE
     exact DescentDatum.preimage_specMap_legs_subsetΓSpecImage D E U hU hE hEinv W hWinv hWE
@@ -141,7 +143,7 @@ consumers in this development use — a finite covering of an affine object of t
 objects, with the conclusion read as representability of a base change by an affine object of the
 site — which does not imply it. -/
 @[ega "IV 2.7.1" "(xiii), special case"]
-theorem isEffectiveAffineDescentAlongFpqc (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isEffectiveAffineDescentAlongFpqc (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     IsEffectiveAffineDescentAlongFpqc B S hS :=
   isEffectiveAffineDescentAlongFpqc_of_isSheaf_fpqc B S hS
@@ -152,3 +154,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

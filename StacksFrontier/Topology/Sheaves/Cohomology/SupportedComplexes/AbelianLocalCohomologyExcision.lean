@@ -107,13 +107,13 @@ homological algebra it uses is tagged where it is proved ([Stacks, Tag 015Z] and
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopCat TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (supportedSections supportedSectionsSheaf
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (supportedSections supportedSectionsSheaf
   supportedSectionsSheafι)
 
 universe u
@@ -135,8 +135,8 @@ sheaves on the open subset viewed as a topological space.  This is Mathlib's
 `TopologicalSpace.Opens.sheafRestrict`; only the spelling of the target category differs, and the
 spelling is what the instances below are keyed on. -/
 abbrev abelianRestrictOpen (U : Opens X) :
-    Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
-      Sheaf (Opens.grothendieckTopology ((Opens.toTopCat X).obj U)) AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
+      CategoryTheory.Sheaf (Opens.grothendieckTopology ((Opens.toTopCat X).obj U)) AddCommGrpCat.{u} :=
   U.sheafRestrict
 
 /-! ### Restriction of abelian sheaves to an open subset is exact -/

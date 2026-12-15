@@ -34,15 +34,17 @@ presheaf morphism is the isomorphism by which the forgetful functor preserves fi
 * [Stacks Project, Tag 0ARN](https://stacks.math.columbia.edu/tag/0ARN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A proper morphism of formal algebraic spaces is separated.** Let `f : X ⟶ Y` be a proper
 morphism of fppf sheaves on the big fppf site of `S` (Definition 0AM6). Then the relative
@@ -52,7 +54,7 @@ theorem IsProper.isSeparatedMorphism {X Y : FppfSheaf B S hS} {f : X ⟶ Y}
     (hf : IsProper B S hS f) : IsSeparatedMorphism B S hS f := by
   obtain ⟨hrep, hprop⟩ := hf
   let R := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let L := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))
   -- The relative diagonal of the underlying morphism of presheaves.
@@ -70,14 +72,14 @@ theorem IsProper.isSeparatedMorphism {X Y : FppfSheaf B S hS} {f : X ⟶ Y}
     apply MorphismProperty.relative.of_exists
     intro U a
     let g := a ≫ pullback.fst f.hom f.hom ≫ f.hom
-    let s : (uliftYoneda.{u + 1}).obj U ⟶ pullback f.hom g :=
+    let s : (uliftYoneda.{u + 1}).obj U ⟶ Limits.pullback f.hom g :=
       pullback.lift (a ≫ pullback.fst f.hom f.hom) (𝟙 _) (by simp [g])
-    let t : (uliftYoneda.{u + 1}).obj U ⟶ pullback f.hom g :=
+    let t : (uliftYoneda.{u + 1}).obj U ⟶ Limits.pullback f.hom g :=
       pullback.lift (a ≫ pullback.snd f.hom f.hom) (𝟙 _) (by
         simp only [g, Category.id_comp, Category.assoc]
         rw [pullback.condition])
     let b : (uliftYoneda.{u + 1}).obj U ⟶
-        pullback (pullback.snd f.hom g) (pullback.snd f.hom g) :=
+        Limits.pullback (pullback.snd f.hom g) (pullback.snd f.hom g) :=
       pullback.lift s t (by simp only [s, t, pullback.lift_snd])
     let c := pullback.map (pullback.snd f.hom g) (pullback.snd f.hom g) f.hom f.hom
       (pullback.fst f.hom g) (pullback.fst f.hom g) g pullback.condition.symm
@@ -91,7 +93,7 @@ theorem IsProper.isSeparatedMorphism {X Y : FppfSheaf B S hS} {f : X ⟶ Y}
     refine ⟨r.pullback b, r.fst b ≫ pullback.fst f.hom g, r.snd b, ?_, hp.property_snd b⟩
     have hc : IsPullback (r.fst b ≫ pullback.fst f.hom g) ((uliftYoneda.{u + 1}).map (r.snd b))
         (pullback.diagonal f.hom) (b ≫ c) :=
-      (r.isPullback b).paste_horiz (isPullback_diagonal_pullback_snd f.hom g)
+      (r.isPullback b).paste_horiz (CategoryTheory.Limits.isPullback_diagonal_pullback_snd f.hom g)
     rwa [hbc'] at hc
   -- The relative diagonal of the sheaf morphism, read on presheaves.
   have hdiag : (pullback.diagonal f).hom =
@@ -117,3 +119,4 @@ theorem IsProper.isSeparatedMorphism {X Y : FppfSheaf B S hS} {f : X ⟶ Y}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

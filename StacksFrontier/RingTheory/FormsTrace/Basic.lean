@@ -45,17 +45,17 @@ theorem formsMap_wedgeMul (q p : ℕ) (ω : ⋀[A]^q Ω[A⁄ℤ]) (η : ⋀[A]^p
 
 /-- **The pull-back of forms commutes with the de Rham differential**: `f^*(dω) = d(f^*ω)`. -/
 theorem formsMap_deRhamDifferential (p : ℕ) (ω : ⋀[A]^p Ω[A⁄ℤ]) :
-    formsMap A B (p + 1) (deRhamDifferential p ω) = deRhamDifferential p (formsMap A B p ω) := by
+    formsMap A B (p + 1) (KaehlerDifferential.deRhamDifferential p ω) = KaehlerDifferential.deRhamDifferential p (formsMap A B p ω) := by
   have key : ∀ ω ∈ Submodule.span ℤ (Set.range fun a : Fin (p + 1) → A =>
       a 0 • exteriorPower.ιMulti A p fun i => D ℤ A (a i.succ)),
-      formsMap A B (p + 1) (deRhamDifferential p ω) =
-        deRhamDifferential p (formsMap A B p ω) := by
+      formsMap A B (p + 1) (KaehlerDifferential.deRhamDifferential p ω) =
+        KaehlerDifferential.deRhamDifferential p (formsMap A B p ω) := by
     intro ω hω
     induction hω using Submodule.span_induction with
     | mem x hx =>
       obtain ⟨a, rfl⟩ := hx
-      rw [deRhamDifferential_smul_ιMulti_D, formsMap_ιMulti, map_smulₛₗ, formsMap_ιMulti]
-      have := deRhamDifferential_smul_ιMulti_D (A := ℤ) (B := B) p
+      rw [KaehlerDifferential.deRhamDifferential_smul_ιMulti_D, formsMap_ιMulti, map_smulₛₗ, formsMap_ιMulti]
+      have := KaehlerDifferential.deRhamDifferential_smul_ιMulti_D (A := ℤ) (B := B) p
         (fun i => algebraMap A B (a i))
       simp only [KaehlerDifferential.map_D] at this ⊢
       exact this.symm

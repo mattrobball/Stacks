@@ -115,9 +115,10 @@ morphisms of presheaves, so no passage to the category of algebraic spaces is ne
 * [Stacks Project, Tag 08S2](https://stacks.math.columbia.edu/tag/08S2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
@@ -125,12 +126,12 @@ universe u
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_FiniteOrderMorphismMonomorphism
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
-    HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    HasPullbacks ((AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_FiniteOrderMorphismMonomorphism
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X Y Z : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -143,13 +144,13 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The self-fibre-product `X' ×_{Y'} X'` of the ambient morphism is an algebraic space over
 `S`, by Stacks 02X2. -/
-theorem isAlgebraicSpace_selfPullback : IsAlgebraicSpace B S hS (pullback M.f' M.f') :=
+theorem isAlgebraicSpace_selfPullback : IsAlgebraicSpace B S hS (Limits.pullback M.f' M.f') :=
   isAlgebraicSpace_pullback B S hS M.f' M.f' M.X'.property M.X'.property M.Y'.property
 
 /-- The self-fibre-product `X' ×_{Y'} X'` of the ambient morphism, as an algebraic space
 over `S`. -/
 abbrev selfPullbackSpace : AlgebraicSpaces B S hS :=
-  ⟨pullback M.f' M.f', M.isAlgebraicSpace_selfPullback⟩
+  ⟨Limits.pullback M.f' M.f', M.isAlgebraicSpace_selfPullback⟩
 
 /-- The first projection `X' ×_{Y'} X' ⟶ X'`, as a morphism of algebraic spaces over `S`. -/
 abbrev selfPullbackFst : M.selfPullbackSpace ⟶ M.X' :=
@@ -194,7 +195,7 @@ def firstProjection : CartesianFiniteOrderMorphismOfThickenings B S hS where
   targetFiniteOrder := M.sourceFiniteOrder
   morphism := Arrow.homMk (M.X.fromPreimage (pullback.fst M.f' M.f'))
     (pullback.fst M.f' M.f') (Subfunctor.fromPreimage_ι M.X _)
-  cartesian := Subfunctor.isPullback_preimage (pullback.fst M.f' M.f') M.X
+  cartesian := CategoryTheory.Subfunctor.isPullback_preimage (pullback.fst M.f' M.f') M.X
 
 /-- The morphism of smaller spaces of the derived diagram is the canonical map out of the
 inverse image of `X` along the first projection of `X' ×_{Y'} X'`. -/
@@ -306,3 +307,4 @@ theorem mono_iff : Mono M.f ↔ Mono M.f' := by
 end AlgebraicGeometry.Space.CartesianFiniteOrderMorphismOfThickenings
 
 end
+end Stacks

@@ -95,15 +95,15 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- **The divisor of a coordinate section**: the zero scheme of `Σⱼ q^*(cⱼ) · p^*(wⱼ)` on
 `X ×_k T`. -/
-def coordDivisor (c : Fin n → Γ(T, ⊤)) : (pullback f g).IdealSheafData :=
-  zeroScheme (pullback f g) ((Scheme.Modules.pullback (pullback.fst f g)).obj L)
+def coordDivisor (c : Fin n → Γ(T, ⊤)) : (Limits.pullback f g).IdealSheafData :=
+  AlgebraicGeometry.zeroScheme (Limits.pullback f g) ((Scheme.Modules.pullback (pullback.fst f g)).obj L)
     (coordSection (pullback.fst f g) (pullback.snd f g) L w c)
 
 /-- The inverse image of `coordDivisor` in the fibre over `t` is the zero scheme of the
 coordinate section with coordinates the residues of `c` at `t`. -/
 theorem comap_fiberι_coordDivisor (c : Fin n → Γ(T, ⊤)) (t : T) :
     (coordDivisor k f L w g c).comap ((pullback.snd f g).fiberι t) =
-      zeroScheme _ ((Scheme.Modules.pullback
+      AlgebraicGeometry.zeroScheme _ ((Scheme.Modules.pullback
         ((pullback.snd f g).fiberι t ≫ pullback.fst f g)).obj L)
       (coordSection ((pullback.snd f g).fiberι t ≫ pullback.fst f g)
         ((pullback.snd f g).fiberToSpecResidueField t) L w
@@ -113,28 +113,28 @@ theorem comap_fiberι_coordDivisor (c : Fin n → Γ(T, ⊤)) (t : T) :
 
 /-- A smooth projective curve over `k` with an invertible module is quasi-coherent, compact,
 quasi-separated and geometrically integral. -/
-private theorem curve_instances [IsAlgClosed k] [IsProjectiveVariety k f] :
-    L.IsQuasicoherent ∧ CompactSpace X ∧ QuasiSeparatedSpace X ∧ GeometricallyIntegral f :=
-  ⟨isQuasicoherent_of_isInvertible L, (quasiCompact_iff_compactSpace f).mp inferInstance,
+private theorem curve_instances [IsAlgClosed k] [AlgebraicGeometry.IsProjectiveVariety k f] :
+    L.IsQuasicoherent ∧ CompactSpace X ∧ QuasiSeparatedSpace X ∧ AlgebraicGeometry.GeometricallyIntegral f :=
+  ⟨AlgebraicGeometry.isQuasicoherent_of_isInvertible L, (quasiCompact_iff_compactSpace f).mp inferInstance,
     (quasiSeparated_iff_quasiSeparatedSpace f).mp inferInstance, geometricallyIntegral k f⟩
 
-variable [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
 
 /-- An invertible module on a smooth projective curve over `k` is quasi-coherent. -/
-theorem isQuasicoherent_of_curve : L.IsQuasicoherent := isQuasicoherent_of_isInvertible L
+theorem isQuasicoherent_of_curve : L.IsQuasicoherent := AlgebraicGeometry.isQuasicoherent_of_isInvertible L
 
 include k f in
-omit [IsAlgClosed k] [IsCurve k f] [Smooth f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] in
 /-- The underlying space of a smooth projective curve over `k` is compact. -/
 theorem compactSpace_of_curve : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
 
 include k f in
-omit [IsAlgClosed k] [IsCurve k f] [Smooth f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] in
 /-- The underlying space of a smooth projective curve over `k` is quasi-separated. -/
 theorem quasiSeparatedSpace_of_curve : QuasiSeparatedSpace X :=
   (quasiSeparated_iff_quasiSeparatedSpace f).mp inferInstance
 
-omit [IsCurve k f] [Smooth f] in
+omit [AlgebraicGeometry.IsCurve k f] [Smooth f] in
 /-- **The divisor of a unimodular coordinate section is cut out on every fibre by a nonzero
 section**: its inverse image in every fibre of `X ×_k T ⟶ T` is an effective Cartier divisor. -/
 theorem isEffectiveCartierDivisor_comap_fiberι_coordDivisor (c : Fin n → Γ(T, ⊤))
@@ -143,11 +143,11 @@ theorem isEffectiveCartierDivisor_comap_fiberι_coordDivisor (c : Fin n → Γ(T
       ((coordDivisor k f L w g c).comap ((pullback.snd f g).fiberι t)) := by
   obtain ⟨_, _, _, _⟩ := curve_instances k f L
   rw [comap_fiberι_coordDivisor]
-  exact isEffectiveCartierDivisor_zeroScheme_of_ne_zero _ _
+  exact AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_of_ne_zero _ _
     (coordSection_ne_zero_of_isPullback (isPullback_fiberι_comp_fst f g t) L w _
       (residue_coords_ne_zero c hc t))
 
-omit [IsCurve k f] in
+omit [AlgebraicGeometry.IsCurve k f] in
 /-- **The divisor of a unimodular coordinate section is a relative effective Cartier divisor**
 over `T` ([Stacks, Tag 062Y]). -/
 theorem isRelativeEffectiveCartierDivisor_coordDivisor (c : Fin n → Γ(T, ⊤))
@@ -155,10 +155,10 @@ theorem isRelativeEffectiveCartierDivisor_coordDivisor (c : Fin n → Γ(T, ⊤)
     Stacks.Divisors.IsRelativeEffectiveCartierDivisor (pullback.snd f g)
       (coordDivisor k f L w g c) :=
   Stacks.Divisors.isRelativeEffectiveCartierDivisor_of_isLocallyPrincipal_of_fibres _ _
-    (isLocallyPrincipal_zeroScheme _ _ _)
+    (AlgebraicGeometry.isLocallyPrincipal_zeroScheme _ _ _)
     (isEffectiveCartierDivisor_comap_fiberι_coordDivisor k f L w g c hc)
 
-omit [IsCurve k f] in
+omit [AlgebraicGeometry.IsCurve k f] in
 /-- The divisor of a unimodular coordinate section is an effective Cartier divisor on `X ×_k T`. -/
 theorem isEffectiveCartierDivisor_coordDivisor (c : Fin n → Γ(T, ⊤))
     (hc : Ideal.span (Set.range c) = ⊤) :
@@ -175,54 +175,54 @@ theorem isFiniteLocallyFree_coordDivisor (c : Fin n → Γ(T, ⊤))
   have : SmoothOfRelativeDimension 1 (pullback.snd f g) :=
     (smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback
       (IsPullback.of_hasPullback f g) ‹_›
-  exact (isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper _ _).mpr
+  exact (AlgebraicGeometry.isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper _ _).mpr
     (isRelativeEffectiveCartierDivisor_coordDivisor k f L w g c hc)
 
 /-- **Over a field the zero scheme of a nonzero section of an invertible module has rank the
 degree of the module.** -/
 theorem isFiniteLocallyFreeOfRank_zeroScheme_of_field {K : Type u} [Field K] {F : Scheme.{u}}
-    (Q : F ⟶ Spec (.of K)) [IsProper Q] [IsIntegral F] (hdimF : topologicalKrullDim F ≤ 1)
+    (Q : F ⟶ Spec (.of K)) [IsProper Q] [AlgebraicGeometry.IsIntegral F] (hdimF : topologicalKrullDim F ≤ 1)
     (M : F.Modules) [hM : SheafOfModules.IsInvertible F.sheaf.obj F.ringCatSheaf.property M]
     (σ : Γ(M, ⊤)) (hσ : σ ≠ 0) {d : ℕ}
-    (hd : @invertibleCurveDegree K _ F Q _ hdimF M hM = d) :
-    Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((zeroScheme F M σ).subschemeι ≫ Q) d := by
-  have hZ : Stacks.Divisors.IsEffectiveCartierDivisor (zeroScheme F M σ) :=
-    isEffectiveCartierDivisor_zeroScheme_of_ne_zero M σ hσ
-  have hfin : IsFinite ((zeroScheme F M σ).subschemeι ≫ Q) :=
-    isFinite_divisorSubscheme K Q hdimF (zeroScheme F M σ)
-  have hreg := (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection F M
+    (hd : @AlgebraicGeometry.invertibleCurveDegree K _ F Q _ hdimF M hM = d) :
+    Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((AlgebraicGeometry.zeroScheme F M σ).subschemeι ≫ Q) d := by
+  have hZ : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.zeroScheme F M σ) :=
+    AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_of_ne_zero M σ hσ
+  have hfin : IsFinite ((AlgebraicGeometry.zeroScheme F M σ).subschemeι ≫ Q) :=
+    AlgebraicGeometry.isFinite_divisorSubscheme K Q hdimF (AlgebraicGeometry.zeroScheme F M σ)
+  have hreg := (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection F M
     (Stacks.Divisors.sectionsOfTop M σ)).mp (by
       rw [Stacks.Divisors.sectionsOfTop_eval_top]
       exact hZ)
-  have hdeg := invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_unit_zeroScheme K Q hdimF M
+  have hdeg := AlgebraicGeometry.invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_unit_zeroScheme K Q hdimF M
     (Stacks.Divisors.sectionsOfTop M σ) hreg
   rw [Stacks.Divisors.sectionsOfTop_eval_top] at hdeg
-  let : Algebra K Γ((zeroScheme F M σ).subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ ((zeroScheme F M σ).subschemeι ≫ Q).appTop).hom.toAlgebra
+  let : Algebra K Γ((AlgebraicGeometry.zeroScheme F M σ).subscheme, ⊤) :=
+    ((Scheme.ΓSpecIso (.of K)).inv ≫ ((AlgebraicGeometry.zeroScheme F M σ).subschemeι ≫ Q).appTop).hom.toAlgebra
   rw [Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_finrank_of_specTarget _ d rfl]
-  have hfr := finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections K
-    ((zeroScheme F M σ).subschemeι ≫ Q)
+  have hfr := AlgebraicGeometry.finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections K
+    ((AlgebraicGeometry.zeroScheme F M σ).subschemeι ≫ Q)
   refine ⟨?_, ?_⟩
-  · have h1 := ((zeroScheme F M σ).subschemeι ≫ Q).finite_appTop
+  · have h1 := ((AlgebraicGeometry.zeroScheme F M σ).subschemeι ≫ Q).finite_appTop
     have h2 : ((Scheme.ΓSpecIso (.of K)).inv).hom.Finite :=
       RingHom.Finite.of_surjective _
         (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of K)).inv).2
     exact (RingHom.Finite.comp h1 h2 : RingHom.Finite _)
-  · have : (Module.finrank K Γ((zeroScheme F M σ).subscheme, ⊤) : ℤ) = d := by
+  · have : (Module.finrank K Γ((AlgebraicGeometry.zeroScheme F M σ).subscheme, ⊤) : ℤ) = d := by
       rw [← hfr, ← hdeg, hd]
     exact_mod_cast this
 
-omit [IsCurve k f] [Smooth f] in
+omit [AlgebraicGeometry.IsCurve k f] [Smooth f] in
 /-- **Over a field point of `Spec k` the divisor of a nonzero coordinate section has rank the
 degree of `L`**, for any cartesian square `F = X ×_k K`. -/
 theorem isFiniteLocallyFreeOfRank_zeroScheme_coordSection_field {K : Type u} [Field K]
     {F : Scheme.{u}} {P : F ⟶ X} {Q : F ⟶ Spec (.of K)} {m : Spec (.of K) ⟶ Spec (.of k)}
     (H : IsPullback P Q f m) (c : Fin n → Γ(Spec (.of K), ⊤)) (hc : c ≠ 0)
     (hdim : topologicalKrullDim X ≤ 1) {d : ℕ}
-    (hd : @invertibleCurveDegree k _ X f _ hdim L
+    (hd : @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim L
       (by exact ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L›) = d) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      ((zeroScheme F ((Scheme.Modules.pullback P).obj L) (coordSection P Q L w c)).subschemeι ≫ Q)
+      ((AlgebraicGeometry.zeroScheme F ((Scheme.Modules.pullback P).obj L) (coordSection P Q L w c)).subschemeι ≫ Q)
       d := by
   let : Algebra k K := (Spec.fullyFaithful.preimage m).unop.hom.toAlgebra
   have hm : Spec.map (CommRingCat.ofHom (algebraMap k K)) = m := by
@@ -231,9 +231,9 @@ theorem isFiniteLocallyFreeOfRank_zeroScheme_coordSection_field {K : Type u} [Fi
   rw [← hm] at H
   obtain ⟨_, _, _, hgi⟩ := curve_instances k f L
   have : IsProper Q := MorphismProperty.of_isPullback H inferInstance
-  have : IsIntegral F := hgi.geometrically_isIntegral _ _ _ H
+  have : AlgebraicGeometry.IsIntegral F := hgi.geometrically_isIntegral _ _ _ H
   have hdimF : topologicalKrullDim F ≤ 1 :=
-    (topologicalKrullDim_baseChange k K P Q f H).trans_le hdim
+    (AlgebraicGeometry.topologicalKrullDim_baseChange k K P Q f H).trans_le hdim
   refine isFiniteLocallyFreeOfRank_zeroScheme_of_field Q hdimF _ _
     (coordSection_ne_zero_of_isPullback H L w c hc) ?_
   have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
@@ -241,14 +241,14 @@ theorem isFiniteLocallyFreeOfRank_zeroScheme_coordSection_field {K : Type u} [Fi
   have : SheafOfModules.IsInvertible F.presheaf F.ringCatSheaf.property
       ((Scheme.Modules.pullback P).obj L) :=
     Stacks.Divisors.pullback_isInvertible P L
-  exact ((invertibleCurveDegree_eq_curveDegree_one K Q hdimF _).trans
-    ((curveDegree_baseChange_field k K P Q f H hdim L 1).trans
-      (invertibleCurveDegree_eq_curveDegree_one k f hdim L).symm)).trans hd
+  exact ((AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree_one K Q hdimF _).trans
+    ((AlgebraicGeometry.curveDegree_baseChange_field k K P Q f H hdim L 1).trans
+      (AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree_one k f hdim L).symm)).trans hd
 
 /-- **The divisor of a unimodular coordinate section has degree `deg L` over `T`.** -/
 theorem isFiniteLocallyFreeOfRank_coordDivisor (c : Fin n → Γ(T, ⊤))
     (hc : Ideal.span (Set.range c) = ⊤) (hdim : topologicalKrullDim X ≤ 1) {d : ℕ}
-    (hd : @invertibleCurveDegree k _ X f _ hdim L
+    (hd : @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim L
       (by exact ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L›) = d) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((coordDivisor k f L w g c).subschemeι ≫ pullback.snd f g) d := by

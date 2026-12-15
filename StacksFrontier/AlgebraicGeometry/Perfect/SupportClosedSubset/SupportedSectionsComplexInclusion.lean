@@ -54,8 +54,8 @@ functor `j_*`; the hypothesis that `ℐ^•|_U` is K-injective is Stacks 08BS.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open CategoryTheory.Pretriangulated
-open ExtensionByZeroModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RestrictionCover
 open Stacks.Cohomology.SectionsWithSupport (openComplement)
 open Stacks.Cohomology.SupportedComplexes

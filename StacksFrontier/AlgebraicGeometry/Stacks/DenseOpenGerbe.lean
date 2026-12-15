@@ -92,24 +92,26 @@ and of Stacks 06PR with the fibre product `G ×_U W`. The gerbe is then given by
 * [Stacks Project, Tag 06FJ](https://stacks.math.columbia.edu/tag/06FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- Changing the base of a groupoid in algebraic spaces leaves the projection of Stacks 044R
 unchanged. -/
-theorem toFunctor_quotientStackProjection_changeBase {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem toFunctor_quotientStackProjection_changeBase {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {Z Z' : AlgebraicSpaces B S hS} (i : Z ⟶ Z')
     (G : GroupoidInAlgebraicSpaces B S hS Z) :
     (quotientStackProjection (GroupoidInAlgebraicSpaces.changeBase i G)).toFunctor =
       (quotientStackProjection G).toFunctor :=
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The presentation of Stacks 04T3 built from a self-intersection presentation datum has
 smooth and surjective chart.** Let `f : 𝒮_W ⟶ 𝒳` be a 1-morphism which is smooth and surjective,
@@ -123,10 +125,10 @@ theorem isSmooth_isSurjective_presentationObjectMorphism_of_selfIntersection
     (hFsm : AlgebraicStacks.IsSmooth B S hS F) (hFsurj : IsSurjective B S hS F)
     {U R : AlgebraicSpaces B S hS}
     {eU : StacksRepresentableCFG.EquivalenceOver
-      (schemeFibredCategory B S hS W).val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p}
+      (schemeFibredCategory B S hS W).val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p}
     {eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeFibredCategory B S hS W) 𝒳.val F.hom.hom).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p}
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p}
     (sp : SelfIntersection.SelfIntersectionPresentation eU eR)
     (hG : GroupoidInAlgebraicSpaces.IsSmooth B S hS sp.groupoid)
     (e : StacksRepresentableCFG.EquivalenceOver (quotientStack sp.groupoid).p 𝒳.val.val.p)
@@ -143,7 +145,7 @@ theorem isSmooth_isSurjective_presentationObjectMorphism_of_selfIntersection
   let k : schemeStack.{u, w} B S hS W ⟶ presentationObjectAlgebraicStack B S hS P :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
       ⟨sp.sourcePresentation.hom.functor, sp.sourcePresentation.hom.w⟩)
-  have hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom) :=
+  have hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) :=
     sp.sourcePresentation.toEquivalence.isEquivalence_functor
   let α : F.hom.hom.toFunctor ≅ sp.sourcePresentation.hom.functor ⋙
       ((quotientStackProjection P.groupoid).toFunctor ⋙ e.hom.functor) :=
@@ -167,7 +169,7 @@ theorem isSmooth_isSurjective_presentationObjectMorphism_of_selfIntersection
     (BasedNatIso.mkNatIso (F := F.hom.hom) (G := BasedFunctor.comp
       ⟨sp.sourcePresentation.hom.functor, sp.sourcePresentation.hom.w⟩ p.hom.hom) α hα))
   refine ⟨P, hasPropertyOnSomeSmoothDiagram_of_isEquivalence B S hS _ p.hom F.hom k.hom hk
-    (Bicategory.InducedBicategory.isoHom θ) hFsm, ?_⟩
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom θ) hFsm, ?_⟩
   intro x
   obtain ⟨y, hy⟩ := hFsurj x
   rw [AlgebraicStacks.pointsMap_eq_of_hom₂ B S hS θ.hom, AlgebraicStacks.pointsMap_comp] at hy
@@ -182,13 +184,13 @@ theorem exists_groupoidPresentation_isSmooth_isSurjective (𝒳 : AlgebraicStack
         IsSurjective B S hS (presentationObjectMorphismAlgebraicStacks B S hS P) := by
   have h𝒳 := 𝒳.property
   obtain ⟨_hfib, ⟨⟨-, -⟩, -, W, f, hf, hfprop⟩⟩ := id h𝒳
-  let 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     schemeFibredCategory B S hS W
   let F : schemeStack.{u, w} B S hS W ⟶ 𝒳 :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom f)
   let U : AlgebraicSpaces B S hS := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩
   let eU : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p :=
+      𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p :=
     sliceElementsEquivalenceOver W
   obtain ⟨Robj, hRobj, ⟨eR₀⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack
@@ -197,7 +199,7 @@ theorem exists_groupoidPresentation_isSmooth_isSurjective (𝒳 : AlgebraicStack
   let R : AlgebraicSpaces B S hS := ⟨Robj, hRobj⟩
   let eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳.val F.hom.hom).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p := eR₀
   have hsmooth : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.smoothMorphismProperty B S hS) F.hom hf :=
     fun V y hy G hG he => (hfprop V y hy G hG he).2
@@ -236,23 +238,23 @@ theorem prop_presentationStabilizer_of_inertiaProjection
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
           (inertiaAlgebraicStack B S hS 𝒳).val.val.p 𝒳.val.val.p y
-          (CatFiberedInGroupoids.homFunctor (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Q (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     Q (GroupoidInAlgebraicSpaces.stabilizerToObjects P.groupoid) := by
   let sq := (inertiaPresentationSquareAlgebraicStacks B S hS P).swap
-  have hsq : Bicategory.IsTwoFibreProduct sq :=
-    Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_inertiaPresentationSquareAlgebraicStacks
+  have hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_inertiaPresentationSquareAlgebraicStacks
       B S hS P)
-  have hsqU : Bicategory.IsTwoFibreProduct sq.underlying :=
-    Bicategory.isTwoFibreProduct_underlying
+  have hsqU : CategoryTheory.Bicategory.IsTwoFibreProduct sq.underlying :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_underlying
       (twoFibreProductSquareAlgebraicStacks B S hS
         (presentationObjectMorphismAlgebraicStacks B S hS P)
         (inertiaProjectionAlgebraicStacks B S hS 𝒳)) hsq
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
   have hbase := relativeProperty_baseChange.{u, u, u} B S hS Q _ _ _
     (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom
     (presentationObjectMorphismAlgebraicStacks B S hS P).hom sq.underlying hsqU hQ
@@ -298,9 +300,9 @@ theorem hasEtaleLocalProperty_isReduced_presentationObjects
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (hred : IsReducedStack B S hS 𝒳)
     (P : GroupoidPresentation B S hS 𝒳.val.val)
     (hp : AlgebraicStacks.IsSmooth B S hS (presentationObjectMorphismAlgebraicStacks B S hS P)) :
-    Space.HasEtaleLocalProperty B S hS P.groupoid.objects.obj (fun T : Scheme.{u} => IsReduced T) :=
-  (exists_space_atlas_iff_forall_space B S hS (fun T : Scheme.{u} => IsReduced T) 𝒳).1
-    ((exists_scheme_atlas_iff_exists_space_atlas B S hS (fun T : Scheme.{u} => IsReduced T)
+    Space.HasEtaleLocalProperty B S hS P.groupoid.objects.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
+  (exists_space_atlas_iff_forall_space B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) 𝒳).1
+    ((exists_scheme_atlas_iff_exists_space_atlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
       𝒳).1 hred) P.groupoid.objects.obj P.groupoid.objects.property
     (presentationObjectMorphismAlgebraicStacks B S hS P) hp
 
@@ -463,9 +465,9 @@ theorem isSmooth_isSurjective_pointsWithinOpenSubstackLift {𝒳 : AlgebraicStac
   let g := pointsWithinOpenSubstackLift B S hS Ω hΩ hV q hqΩ.subset
   refine ⟨AlgebraicStacks.isSmooth_of_comp_isOpenImmersion B S hS g W.inclusion
     W.isOpenImmersion hqsm (isRepresentableByAlgebraicSpace_fibredCategory B S hS V hV), ?_⟩
-  have : (CatFiberedInGroupoids.homFunctor W.inclusion.hom).Full :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor W.inclusion.hom).Full :=
     inferInstanceAs W.property.ι.Full
-  have : (CatFiberedInGroupoids.homFunctor W.inclusion.hom).Faithful :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor W.inclusion.hom).Faithful :=
     inferInstanceAs W.property.ι.Faithful
   intro y
   have hy : AlgebraicStacks.pointsMap B S hS W.inclusion y ∈ W.pointSet B S hS := ⟨y, rfl⟩
@@ -477,26 +479,26 @@ theorem isSmooth_isSurjective_pointsWithinOpenSubstackLift {𝒳 : AlgebraicStac
 section InertiaFullyFaithful
 
 variable {𝒬 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒬 ⟶ 𝒳)
-  (hf : (CatFiberedInGroupoids.homFunctor f.hom).FullyFaithful)
+  (hf : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).FullyFaithful)
 
 /-- The comparison `I_𝒬 ⟶ I_𝒳 ×_𝒳 𝒬` of Stacks 06R5 for a 1-morphism of algebraic stacks, as a
 1-morphism of categories fibred in groupoids into the canonical 2-fibre product of Stacks 003Q. -/
 noncomputable def inertiaFullyFaithfulComparisonAlgebraicStacks :
     (inertiaAlgebraicStack B S hS 𝒬).val ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom f.hom).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := inertiaPullbackComparison 𝒬.val.val.p 𝒳.val.val.p f.hom.hom.toFunctor
+    { toFunctor := CategoryTheory.inertiaPullbackComparison 𝒬.val.val.p 𝒳.val.val.p f.hom.hom.toFunctor
         f.hom.hom.w
-      w := (inertiaPullbackComparison_isEquivalenceOver 𝒬.val.val.p 𝒳.val.val.p
+      w := (CategoryTheory.inertiaPullbackComparison_isEquivalenceOver 𝒬.val.val.p 𝒳.val.val.p
         f.hom.hom.toFunctor f.hom.hom.w hf).elim (fun e => e.functor_over) }
 
 /-- The inertia square of Stacks 06R5 of a fully faithful 1-morphism `f : 𝒬 ⟶ 𝒳`, as a square of
 categories fibred in groupoids: the canonical 2-fibre product square of the cospan
 `I_𝒳 ⟶ 𝒳 ⟵ 𝒬` reindexed along the comparison of Stacks 06R5. -/
 noncomputable def inertiaFullyFaithfulCatSquare :
-    Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom f.hom :=
-  (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom f.hom :=
+  (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom f.hom).precompose
     (inertiaFullyFaithfulComparisonAlgebraicStacks B S hS f hf)
 
@@ -513,7 +515,7 @@ I_𝒬 ----> I_𝒳
 
 with apex the inertia of `𝒬`. -/
 noncomputable def inertiaFullyFaithfulSquareAlgebraicStacks :
-    Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳) f where
+    CategoryTheory.Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳) f where
   pt := inertiaAlgebraicStack B S hS 𝒬
   fst := Bicategory.InducedBicategory.mkHom (inertiaFullyFaithfulCatSquare B S hS f hf).fst
   snd := Bicategory.InducedBicategory.mkHom (inertiaFullyFaithfulCatSquare B S hS f hf).snd
@@ -535,12 +537,12 @@ The comparison of Stacks 06R5, `CategoryTheory.inertiaPullbackComparison_isEquiv
 equivalence onto the canonical 2-fibre product, and the 2-category of algebraic stacks is a full
 sub-2-category of categories fibred in groupoids. -/
 noncomputable def isTwoFibreProduct_inertiaFullyFaithfulSquareAlgebraicStacks :
-    Bicategory.IsTwoFibreProduct (inertiaFullyFaithfulSquareAlgebraicStacks B S hS f hf) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-      (Bicategory.TwoCommSq.PreHom.ofPrecompose _ _)
-      ((inertiaPullbackComparison_isEquivalenceOver 𝒬.val.val.p 𝒳.val.val.p
+    CategoryTheory.Bicategory.IsTwoFibreProduct (inertiaFullyFaithfulSquareAlgebraicStacks B S hS f hf) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecompose _ _)
+      ((CategoryTheory.inertiaPullbackComparison_isEquivalenceOver 𝒬.val.val.p 𝒳.val.val.p
         f.hom.hom.toFunctor f.hom.hom.w hf).elim (fun e => e.isEquivalence)))
 
 end InertiaFullyFaithful
@@ -551,9 +553,9 @@ algebraic stacks with apex the algebraic stack of `X ×_Z Y`; its filler is an i
 noncomputable def algebraicSpaceStackPullbackSquare
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (a : X ⟶ Z) (b : Y ⟶ Z) :
-    Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hX hZ a)
+    CategoryTheory.Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hX hZ a)
       (algebraicSpaceStackMap.{u, w} B S hS hY hZ b) where
-  pt := algebraicSpaceStack.{u, w} B S hS (pullback a b)
+  pt := algebraicSpaceStack.{u, w} B S hS (Limits.pullback a b)
     (isAlgebraicSpace_pullback B S hS a b hX hY hZ)
   fst := Bicategory.InducedBicategory.mkHom (associatedMap B S hS (pullback.fst a b)).val
   snd := Bicategory.InducedBicategory.mkHom (associatedMap B S hS (pullback.snd a b)).val
@@ -566,9 +568,9 @@ stacks** (Stacks 04T2 read through Stacks 0458): the square
 noncomputable def isTwoFibreProduct_algebraicSpaceStackPullbackSquare
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (a : X ⟶ Z) (b : Y ⟶ Z) :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (algebraicSpaceStackPullbackSquare.{u, w} B S hS hX hY hZ a b) :=
-  Bicategory.isTwoFibreProduct_of_underlying
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
     (isTwoFibreProduct_fibredCategorySquare (IsPullback.of_hasPullback a b))
 
 /-- **Flatness and local finite presentation from one smooth diagram.** Let `c : 𝒵 ⟶ 𝒴` be a
@@ -584,7 +586,7 @@ theorem AlgebraicStacks.isFlat_and_isLocallyOfFinitePresentation_of_smoothDiagra
     (h : U ⟶ V) (e : (associatedMap B S hS h).val ≫ b ≅ a ≫ c.hom)
     (ha : IsRelativelySmooth B S hS a)
     (hasurj : IsSurjectiveOnObjects B S hS (fibredCategory B S hS U).val.p 𝒵.val.val.p
-      (CatFiberedInGroupoids.homFunctor a))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a))
     (hb : IsRelativelySmooth B S hS b)
     (hflat : Space.IsFlat B S hS h) (hlfp : Space.IsLocallyOfFinitePresentation B S hS h) :
     AlgebraicStacks.IsFlat B S hS c ∧ AlgebraicStacks.IsLocallyOfFinitePresentation B S hS c :=
@@ -647,28 +649,28 @@ theorem exists_openSubstack_dense_isGerbe (𝒳 : AlgebraicStacks.{u, w} B S hS)
     let g := pointsWithinOpenSubstackLift B S hS Ω hΩ hWalg q le_rfl
     obtain ⟨hgsm, hgsurj⟩ :=
       isSmooth_isSurjective_pointsWithinOpenSubstackLift B S hS Ω hΩ hWalg q rfl hq
-    have hff : (CatFiberedInGroupoids.homFunctor ι.hom).FullyFaithful :=
+    have hff : (CategoryTheory.CatFiberedInGroupoids.homFunctor ι.hom).FullyFaithful :=
       ObjectProperty.fullyFaithfulι _
     let A := inertiaFullyFaithfulSquareAlgebraicStacks B S hS ι hff
     have hA := isTwoFibreProduct_inertiaFullyFaithfulSquareAlgebraicStacks B S hS ι hff
-    let K : Bicategory.TwoCommSq A.snd g :=
+    let K : CategoryTheory.Bicategory.TwoCommSq A.snd g :=
       twoFibreProductSquareAlgebraicStacks B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒰) g
-    have hK : Bicategory.IsTwoFibreProduct K :=
+    have hK : CategoryTheory.Bicategory.IsTwoFibreProduct K :=
       isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ g
-    have hAK := Bicategory.isTwoFibreProduct_paste hA hK
+    have hAK := CategoryTheory.Bicategory.isTwoFibreProduct_paste hA hK
     let Bsq := inertiaPresentationSquareAlgebraicStacks B S hS P
     have hB := isTwoFibreProduct_inertiaPresentationSquareAlgebraicStacks B S hS P
-    let Csq : Bicategory.TwoCommSq Bsq.snd j :=
+    let Csq : CategoryTheory.Bicategory.TwoCommSq Bsq.snd j :=
       algebraicSpaceStackPullbackSquare.{u, w} B S hS
         (GroupoidInAlgebraicSpaces.stabilizerOverBase P.groupoid).property hWalg hU
         (GroupoidInAlgebraicSpaces.stabilizerToObjects P.groupoid).hom W.ι
-    have hC : Bicategory.IsTwoFibreProduct Csq :=
+    have hC : CategoryTheory.Bicategory.IsTwoFibreProduct Csq :=
       isTwoFibreProduct_algebraicSpaceStackPullbackSquare.{u, w} B S hS _ hWalg hU _ W.ι
-    have hO := Bicategory.isTwoFibreProduct_paste hB hC
-    let O : Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳) (g ≫ ι) :=
+    have hO := CategoryTheory.Bicategory.isTwoFibreProduct_paste hB hC
+    let O : CategoryTheory.Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳) (g ≫ ι) :=
       Bsq.paste Csq
-    let m : Bicategory.TwoCommSq.PreHom O (A.paste K) := _root_.Quotient.out (hAK.from O)
-    have hm : (CatFiberedInGroupoids.homFunctor m.hom.hom).IsEquivalence :=
+    let m : CategoryTheory.Bicategory.TwoCommSq.PreHom O (A.paste K) := _root_.Quotient.out (hAK.from O)
+    have hm : (CategoryTheory.CatFiberedInGroupoids.homFunctor m.hom.hom).IsEquivalence :=
       isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hO hAK m
     -- the smooth 1-morphism `𝒮_{G ×_U W} ⟶ I_𝒰`
     have hgrel : IsRelativelySmooth B S hS g.hom :=
@@ -677,18 +679,18 @@ theorem exists_openSubstack_dense_isGerbe (𝒳 : AlgebraicStacks.{u, w} B S hS)
     have hKfst : IsRelativelySmooth B S hS K.fst.hom :=
       isRelativelySmooth_baseChange.{u, u, u} B S hS _ _ _ g.hom
         (inertiaProjectionAlgebraicStacks B S hS 𝒰).hom K.underlying
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
         hgrel
     have ha : IsRelativelySmooth B S hS (m.hom ≫ K.fst).hom :=
       isRelativelySmooth_of_isEquivalence_comp B S hS m.hom.hom K.fst.hom hm hKfst
     have hasurj : IsSurjective B S hS (m.hom ≫ K.fst) :=
       isSurjective_comp B S hS m.hom K.fst (surjective_pointsMap_of_isEquivalence B S hS m.hom hm)
-        (isSurjective_of_isTwoFibreProduct B S hS K.swap (Bicategory.isTwoFibreProduct_swap hK)
+        (isSurjective_of_isTwoFibreProduct B S hS K.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hK)
           hgsurj)
     let e : (associatedMap B S hS
         (pullback.snd (GroupoidInAlgebraicSpaces.stabilizerToObjects P.groupoid).hom W.ι)).val ≫
           g.hom ≅ (m.hom ≫ K.fst).hom ≫ (inertiaProjectionAlgebraicStacks B S hS 𝒰).hom :=
-      Bicategory.InducedBicategory.isoHom
+      CategoryTheory.Bicategory.InducedBicategory.isoHom
         (Bicategory.whiskerRightIso m.isoSnd g ≪≫ Bicategory.associator _ _ _ ≪≫
           Bicategory.whiskerLeftIso m.hom K.iso.symm ≪≫ (Bicategory.associator _ _ _).symm)
     obtain ⟨hIflat, hIlfp⟩ :=
@@ -705,3 +707,4 @@ theorem exists_openSubstack_dense_isGerbe (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -25,16 +25,17 @@ homology comparison of an exact functor with a composition isomorphism `F ⋙ G 
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp totalDerivedExtensionScalarsComp_comparison
   derivedExtensionScalarsAdjunction)
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -172,6 +173,7 @@ private theorem unit_merge_chase {K₀ K₁ K₂ D₀ D₁ D₂ : Type*} [Catego
 end Mate
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### The mate relations of the composition isomorphism for derived extension of scalars -/
 
@@ -240,11 +242,11 @@ omit [HasDerivedCategory (ModuleCat A)] [HasDerivedCategory (ModuleCat B)]
 degreewise adjunctions of `CategoryTheory.Adjunction.mapHomologicalComplex`. -/
 private theorem unit_comp_extendScalarsComp_inv_app_obj
     (P : CochainComplex (ModuleCat.{u} A) ℤ) :
-    ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app P ≫
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).unit.app P ≫
         ((ModuleCat.restrictScalars.{u} f).mapHomologicalComplex (ComplexShape.up ℤ)).map
-            (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} g).mapHomologicalComplex
-                  (ComplexShape.up ℤ)).unit.app
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} g)
+                  (ComplexShape.up ℤ))).unit.app
                 (((ModuleCat.extendScalars.{u, u, u} f).mapHomologicalComplex
                   (ComplexShape.up ℤ)).obj P) ≫
               ((ModuleCat.restrictScalars.{u} g).mapHomologicalComplex
@@ -256,8 +258,8 @@ private theorem unit_comp_extendScalarsComp_inv_app_obj
               (ComplexShape.up ℤ)).hom.app
             (((ModuleCat.extendScalars.{u, u, u} (g.comp f)).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj P) =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app P := by
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (g.comp f))
+        (ComplexShape.up ℤ))).unit.app P := by
   ext i : 1
   exact unit_comp_extendScalarsComp_inv_app f g (P.X i)
 
@@ -452,13 +454,13 @@ private theorem mapHomologicalComplexHomologyIso_compNatIso_hom_app
     [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     [PreservesFiniteLimits H] [PreservesFiniteColimits H]
     (e : F ⋙ G ≅ H) (n : ℤ) (K : CochainComplex C₁ ℤ) :
-    (G.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app
+    ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G (ComplexShape.up ℤ) n)).hom.app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
-        G.map ((F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K) ≫
+        G.map (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K) ≫
           e.hom.app ((HomologicalComplex.homologyFunctor C₁ (ComplexShape.up ℤ) n).obj K) =
       (HomologicalComplex.homologyFunctor C₃ (ComplexShape.up ℤ) n).map
           ((Functor.mapHomologicalComplexCompIso e (ComplexShape.up ℤ)).hom.app K) ≫
-        (H.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K :=
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso H (ComplexShape.up ℤ) n)).hom.app K :=
   mapHomologyIso_compNatIso_hom F G H e (K.sc n)
 
 section Derived
@@ -470,13 +472,13 @@ localization.** It is the comparison on complexes, conjugated by the factorizati
 degreewise action of `F` and of the homology functors through the category of complexes. -/
 private theorem mapDerivedCategoryHomologyIso_hom_app_Q (F : C₁ ⥤ C₂) [F.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] (n : ℤ) (K : CochainComplex C₁ ℤ) :
-    (F.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj K) =
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app (DerivedCategory.Q.obj K) =
       (DerivedCategory.homologyFunctor C₂ n).map (F.mapDerivedCategoryFactors.hom.app K) ≫
         (DerivedCategory.homologyFunctorFactors C₂ n).hom.app
             ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
-          (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+          ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K ≫
             F.map ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app K) := by
-  simp only [Functor.mapDerivedCategoryHomologyIso, Functor.mapDerivedCategoryHomologyIsoAux,
+  simp only [CategoryTheory.Functor.mapDerivedCategoryHomologyIso, CategoryTheory.Functor.mapDerivedCategoryHomologyIsoAux,
     Localization.liftNatIso_hom, Localization.liftNatTrans_app,
     Localization.Lifting.compLeft_iso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app,
@@ -494,15 +496,15 @@ variable (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃) (H : C₁ ⥤ C₃)
 of the localization.** -/
 private theorem mapDerivedCategoryCompNatIso_homologyIso_hom_app_Q
     (e : F ⋙ G ≅ H) (n : ℤ) (K : CochainComplex C₁ ℤ) :
-    (G.mapDerivedCategoryHomologyIso n).hom.app
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n)).hom.app
           (F.mapDerivedCategory.obj (DerivedCategory.Q.obj K)) ≫
-        G.map ((F.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj K)) ≫
+        G.map (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app (DerivedCategory.Q.obj K)) ≫
           e.hom.app ((DerivedCategory.homologyFunctor C₁ n).obj (DerivedCategory.Q.obj K)) =
       (DerivedCategory.homologyFunctor C₃ n).map
           ((RingTheory.TorIndependence.mapDerivedCategoryCompNatIso F G H e).hom.app
             (DerivedCategory.Q.obj K)) ≫
-        (H.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj K) := by
-  have N1 := (G.mapDerivedCategoryHomologyIso n).hom.naturality
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso H n)).hom.app (DerivedCategory.Q.obj K) := by
+  have N1 := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n)).hom.naturality
     (F.mapDerivedCategoryFactors.hom.app K)
   rw [mapDerivedCategoryHomologyIso_hom_app_Q F n K,
     mapDerivedCategoryHomologyIso_hom_app_Q H n K,
@@ -527,20 +529,20 @@ comparison for `F` and then by `e`, is the cohomology of
 `RingTheory.TorIndependence.mapDerivedCategoryCompNatIso` followed by the comparison for `H`. -/
 public theorem mapDerivedCategoryCompNatIso_homologyIso_hom_app
     (e : F ⋙ G ≅ H) (n : ℤ) (X : DerivedCategory C₁) :
-    (G.mapDerivedCategoryHomologyIso n).hom.app (F.mapDerivedCategory.obj X) ≫
-        G.map ((F.mapDerivedCategoryHomologyIso n).hom.app X) ≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n)).hom.app (F.mapDerivedCategory.obj X) ≫
+        G.map (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app X) ≫
           e.hom.app ((DerivedCategory.homologyFunctor C₁ n).obj X) =
       (DerivedCategory.homologyFunctor C₃ n).map
           ((RingTheory.TorIndependence.mapDerivedCategoryCompNatIso F G H e).hom.app X) ≫
-        (H.mapDerivedCategoryHomologyIso n).hom.app X := by
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso H n)).hom.app X := by
   have key : Functor.whiskerLeft F.mapDerivedCategory
-          (G.mapDerivedCategoryHomologyIso n).hom ≫
-        Functor.whiskerRight (F.mapDerivedCategoryHomologyIso n).hom G ≫
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n)).hom ≫
+        Functor.whiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom G ≫
           Functor.whiskerLeft (DerivedCategory.homologyFunctor C₁ n) e.hom =
       Functor.whiskerRight
           (RingTheory.TorIndependence.mapDerivedCategoryCompNatIso F G H e).hom
           (DerivedCategory.homologyFunctor C₃ n) ≫
-        (H.mapDerivedCategoryHomologyIso n).hom := by
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso H n)).hom := by
     refine Localization.natTrans_ext DerivedCategory.Q
       (HomologicalComplex.quasiIso C₁ (ComplexShape.up ℤ)) (fun K => ?_)
     dsimp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
@@ -552,3 +554,4 @@ end Derived
 end HomologyComposition
 
 end
+end Stacks

@@ -94,6 +94,7 @@ morphisms needs and that Mathlib does not state:
   structures on `(F ⋙ G) ⋙ H` and on `F ⋙ G ⋙ H` are not definitionally equal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
@@ -103,6 +104,7 @@ open CategoryTheory Category Limits ComplexShape Pretriangulated
 universe v₄ v₅ u₄ u₅
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **The shift-sequence morphism of a composite.**  If `π : C ⥤ D` commutes with the shift and
 `H : D ⥤ A` carries a shift sequence, then the shift sequence of `π ⋙ H` is the one of `H`
@@ -187,7 +189,7 @@ theorem mapδ_cancel (π : C ⥤ D) [π.CommShift ℤ] [π.Faithful] {Y Z Y' Z' 
     f ≫ v⟦(1 : ℤ)⟧' = u ≫ f' := by
   apply π.map_injective
   have h1 := mapδ_naturality π f (f ≫ v⟦(1 : ℤ)⟧') (𝟙 _) v (by simp)
-  rw [Functor.map_id, id_comp] at h1
+  rw [CategoryTheory.Functor.map_id, id_comp] at h1
   rw [← comp_mapδ, h1] at h
   dsimp [mapδ] at h
   exact (cancel_mono ((π.commShiftIso (1 : ℤ)).hom.app Z')).1 h
@@ -216,6 +218,7 @@ end Mapδ
 end CategoryTheory.Functor
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   {S : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact)
@@ -231,18 +234,19 @@ category eliminated: that statement computes the connecting morphism of the imag
 triangle in `K(C)`, and the image determines it because
 `HomotopyCategory.homologyFunctorFactors` is an isomorphism. -/
 theorem homologyδOfTriangle_triangle_eq (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
-    CochainComplex.homologyδOfTriangle (triangle S.f) n₀ n₁ h =
-      HomologicalComplex.homologyMap (descShortComplex S) n₀ ≫ hS.δ n₀ n₁ h := by
-  have k₁ := homologySequenceδ_triangleh hS n₀ n₁ h
-  rw [CochainComplex.homologySequenceδ_quotient_mapTriangle_obj (triangle S.f) n₀ n₁ h] at k₁
+    CochainComplex.homologyδOfTriangle (_root_.CochainComplex.mappingCone.triangle S.f) n₀ n₁ h =
+      HomologicalComplex.homologyMap (_root_.CochainComplex.mappingCone.descShortComplex S) n₀ ≫ hS.δ n₀ n₁ h := by
+  have k₁ := _root_.CochainComplex.mappingCone.homologySequenceδ_triangleh hS n₀ n₁ h
+  rw [CochainComplex.homologySequenceδ_quotient_mapTriangle_obj (_root_.CochainComplex.mappingCone.triangle S.f) n₀ n₁ h] at k₁
   have k₂ := (cancel_epi ((HomotopyCategory.homologyFunctorFactors C (up ℤ) n₀).hom.app
-    (mappingCone S.f))).1 k₁
+    (_root_.CochainComplex.mappingCone S.f))).1 k₁
   exact (cancel_mono ((HomotopyCategory.homologyFunctorFactors C (up ℤ) n₁).inv.app S.X₁)).1
     (k₂.trans (Category.assoc _ _ _).symm)
 
 end CochainComplex.mappingCone
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {S : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact)
@@ -255,14 +259,14 @@ the mapping-cone triangle of `S.f` is, by
 `DerivedCategory.triangleOfSES`; the connecting morphisms in cohomology therefore differ by the
 same factor. -/
 theorem homologySequenceδ_mapTriangle_mappingCone_triangle (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
-    HomologySequence.δ (Q.mapTriangle.obj (CochainComplex.mappingCone.triangle S.f)) n₀ n₁ h =
-      (homologyFunctor C n₀).map (Q.map (CochainComplex.mappingCone.descShortComplex S)) ≫
-        HomologySequence.δ (triangleOfSES hS) n₀ n₁ h := by
-  have e₁ : (Q.mapTriangle.obj (CochainComplex.mappingCone.triangle S.f)).mor₃ =
-      Q.map (CochainComplex.mappingCone.descShortComplex S) ≫ triangleOfSESδ hS :=
-    (descShortComplex_triangleOfSESδ hS).symm
-  exact (congrArg (fun (m : Q.obj (CochainComplex.mappingCone S.f) ⟶ (Q.obj S.X₁)⟦(1 : ℤ)⟧) ↦
-      (homologyFunctor C 0).shiftMap m n₀ n₁ (by omega)) e₁).trans
+    DerivedCategory.HomologySequence.δ (DerivedCategory.Q.mapTriangle.obj (CochainComplex.mappingCone.triangle S.f)) n₀ n₁ h =
+      (DerivedCategory.homologyFunctor C n₀).map (DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex S)) ≫
+        DerivedCategory.HomologySequence.δ (DerivedCategory.triangleOfSES hS) n₀ n₁ h := by
+  have e₁ : (DerivedCategory.Q.mapTriangle.obj (CochainComplex.mappingCone.triangle S.f)).mor₃ =
+      DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex S) ≫ DerivedCategory.triangleOfSESδ hS :=
+    (DerivedCategory.descShortComplex_triangleOfSESδ hS).symm
+  exact (congrArg (fun (m : DerivedCategory.Q.obj (CochainComplex.mappingCone S.f) ⟶ (DerivedCategory.Q.obj S.X₁)⟦(1 : ℤ)⟧) ↦
+      (DerivedCategory.homologyFunctor C 0).shiftMap m n₀ n₁ (by omega)) e₁).trans
     (Functor.shiftMap_comp' _ _ _ _ _ (by omega))
 
 /-- **The snake-lemma connecting morphism of a short exact sequence of cochain complexes is the
@@ -275,25 +279,26 @@ Both sides are obtained from the mapping cone of `S.f`: the left by the snake le
 by the octahedron-free construction of `triangleOfSES`.  The comparison is the one Mathlib
 proves in the homotopy category, transported along the localization. -/
 theorem homologySequenceδ_triangleOfSES (n₀ n₁ : ℤ) (h : (up ℤ).Rel n₀ n₁) :
-    (homologyFunctorFactors C n₀).hom.app S.X₃ ≫ hS.δ n₀ n₁ h =
-      HomologySequence.δ (triangleOfSES hS) n₀ n₁ h ≫
-        (homologyFunctorFactors C n₁).hom.app S.X₁ := by
+    (DerivedCategory.homologyFunctorFactors C n₀).hom.app S.X₃ ≫ hS.δ n₀ n₁ h =
+      DerivedCategory.HomologySequence.δ (DerivedCategory.triangleOfSES hS) n₀ n₁ h ≫
+        (DerivedCategory.homologyFunctorFactors C n₁).hom.app S.X₁ := by
   have := CochainComplex.mappingCone.quasiIso_descShortComplex hS
   have hA := CochainComplex.homologyFunctorFactors_hom_app_homologyδOfTriangle
     (CochainComplex.mappingCone.triangle S.f) n₀ n₁ h
   rw [CochainComplex.mappingCone.homologyδOfTriangle_triangle_eq hS n₀ n₁ h,
     homologySequenceδ_mapTriangle_mappingCone_triangle hS n₀ n₁ h] at hA
-  refine (cancel_epi ((homologyFunctor C n₀).map
-    (Q.map (CochainComplex.mappingCone.descShortComplex S)))).1 ?_
+  refine (cancel_epi ((DerivedCategory.homologyFunctor C n₀).map
+    (DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex S)))).1 ?_
   exact (Category.assoc _ _ _).symm.trans
     (((congrArg (fun z ↦ z ≫ hS.δ n₀ n₁ h)
-        (homologyFunctorFactors_hom_naturality
+        (DerivedCategory.homologyFunctorFactors_hom_naturality
           (CochainComplex.mappingCone.descShortComplex S) n₀)).trans
       ((Category.assoc _ _ _).trans hA)).trans (Category.assoc _ _ _))
 
 end DerivedCategory
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {ι ι' : Type*}
   {c : ComplexShape ι} {c' : ComplexShape ι'} (e : c.Embedding c')
@@ -304,9 +309,9 @@ for cycles (`HomologicalComplex.extendCyclesIso_hom_naturality`) and for homolog
 of the snake diagram at the source degree. -/
 theorem extendOpcyclesIso_hom_naturality {K L : HomologicalComplex C c} (φ : K ⟶ L)
     {i : ι} {i' : ι'} (hi : e.f i = i') :
-    opcyclesMap (extendMap φ e) i' ≫ (L.extendOpcyclesIso e hi).hom =
-      (K.extendOpcyclesIso e hi).hom ≫ opcyclesMap φ i := by
-  simp [← cancel_epi ((K.extend e).pOpcycles i'), extendMap_f φ e hi]
+    _root_.HomologicalComplex.opcyclesMap (_root_.HomologicalComplex.extendMap φ e) i' ≫ (L.extendOpcyclesIso e hi).hom =
+      (K.extendOpcyclesIso e hi).hom ≫ _root_.HomologicalComplex.opcyclesMap φ i := by
+  simp [← cancel_epi ((K.extend e).pOpcycles i'), _root_.HomologicalComplex.extendMap_f φ e hi]
 
 /-- **The map from opcycles to cycles is compatible with extension along `e`.**  This is the
 middle vertical map of the snake diagram; it is pinned down by
@@ -317,14 +322,15 @@ theorem extendOpcyclesIso_hom_opcyclesToCycles (K : HomologicalComplex C c) {i j
     (K.extendOpcyclesIso e hi).hom ≫ K.opcyclesToCycles i j =
       (K.extend e).opcyclesToCycles i' j' ≫ (K.extendCyclesIso e hj).hom := by
   rw [← cancel_epi ((K.extend e).pOpcycles i'), ← cancel_mono (K.iCycles j), assoc, assoc,
-    assoc, assoc, pOpcycles_extendOpcyclesIso_hom_assoc,
-    pOpcycles_opcyclesToCycles_iCycles, extendCyclesIso_hom_iCycles,
-    pOpcycles_opcyclesToCycles_iCycles_assoc, K.extend_d_eq e hi hj, assoc, assoc,
+    assoc, assoc, _root_.HomologicalComplex.pOpcycles_extendOpcyclesIso_hom_assoc,
+    _root_.HomologicalComplex.pOpcycles_opcyclesToCycles_iCycles, _root_.HomologicalComplex.extendCyclesIso_hom_iCycles,
+    _root_.HomologicalComplex.pOpcycles_opcyclesToCycles_iCycles_assoc, K.extend_d_eq e hi hj, assoc, assoc,
     Iso.inv_hom_id, comp_id]
 
 end HomologicalComplex
 
 namespace ComplexShape.Embedding
+open scoped _root_.ComplexShape.Embedding
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {ι ι' : Type*}
   {c : ComplexShape ι} {c' : ComplexShape ι'} (e : c.Embedding c')
@@ -355,6 +361,7 @@ theorem shortExact_map_extendFunctor (hS : S.ShortExact) :
 end ComplexShape.Embedding
 
 namespace HomologicalComplex.HomologySequence
+open scoped _root_.HomologicalComplex _root_.HomologicalComplex.HomologySequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {ι ι' : Type*}
   {c : ComplexShape ι} {c' : ComplexShape ι'} (e : c.Embedding c')
@@ -367,13 +374,13 @@ to the sequence itself.**  Its four lines are `HomologicalComplex.extendHomology
 these isomorphisms with `homologyι`, with `opcyclesToCycles` and with `homologyπ`. -/
 noncomputable def extendSnakeInputHom (hS : S.ShortExact) {i j : ι} (hij : c.Rel i j)
     {i' j' : ι'} (hi : e.f i = i') (hj : e.f j = j') (hij' : c'.Rel i' j') :
-    snakeInput (e.shortExact_map_extendFunctor hS) i' j' hij' ⟶ snakeInput hS i j hij where
+    _root_.HomologicalComplex.HomologySequence.snakeInput ((Stacks.ComplexShape.Embedding.shortExact_map_extendFunctor e hS)) i' j' hij' ⟶ _root_.HomologicalComplex.HomologySequence.snakeInput hS i j hij where
   f₀ :=
     { τ₁ := (S.X₁.extendHomologyIso e hi).hom
       τ₂ := (S.X₂.extendHomologyIso e hi).hom
       τ₃ := (S.X₃.extendHomologyIso e hi).hom
-      comm₁₂ := (extendHomologyIso_hom_naturality S.f e hi).symm
-      comm₂₃ := (extendHomologyIso_hom_naturality S.g e hi).symm }
+      comm₁₂ := (_root_.HomologicalComplex.extendHomologyIso_hom_naturality S.f e hi).symm
+      comm₂₃ := (_root_.HomologicalComplex.extendHomologyIso_hom_naturality S.g e hi).symm }
   f₁ :=
     { τ₁ := (S.X₁.extendOpcyclesIso e hi).hom
       τ₂ := (S.X₂.extendOpcyclesIso e hi).hom
@@ -384,17 +391,17 @@ noncomputable def extendSnakeInputHom (hS : S.ShortExact) {i j : ι} (hij : c.Re
     { τ₁ := (S.X₁.extendCyclesIso e hj).hom
       τ₂ := (S.X₂.extendCyclesIso e hj).hom
       τ₃ := (S.X₃.extendCyclesIso e hj).hom
-      comm₁₂ := (extendCyclesIso_hom_naturality S.f e hj).symm
-      comm₂₃ := (extendCyclesIso_hom_naturality S.g e hj).symm }
+      comm₁₂ := (_root_.HomologicalComplex.extendCyclesIso_hom_naturality S.f e hj).symm
+      comm₂₃ := (_root_.HomologicalComplex.extendCyclesIso_hom_naturality S.g e hj).symm }
   f₃ :=
     { τ₁ := (S.X₁.extendHomologyIso e hj).hom
       τ₂ := (S.X₂.extendHomologyIso e hj).hom
       τ₃ := (S.X₃.extendHomologyIso e hj).hom
-      comm₁₂ := (extendHomologyIso_hom_naturality S.f e hj).symm
-      comm₂₃ := (extendHomologyIso_hom_naturality S.g e hj).symm }
-  comm₀₁ := by ext <;> apply extendHomologyIso_hom_homologyι
+      comm₁₂ := (_root_.HomologicalComplex.extendHomologyIso_hom_naturality S.f e hj).symm
+      comm₂₃ := (_root_.HomologicalComplex.extendHomologyIso_hom_naturality S.g e hj).symm }
+  comm₀₁ := by ext <;> apply _root_.HomologicalComplex.extendHomologyIso_hom_homologyι
   comm₁₂ := by ext <;> apply extendOpcyclesIso_hom_opcyclesToCycles
-  comm₂₃ := by ext <;> exact (homologyπ_extendHomologyIso_hom _ e _).symm
+  comm₂₃ := by ext <;> exact (_root_.HomologicalComplex.homologyπ_extendHomologyIso_hom _ e _).symm
 
 /-- **The connecting morphism of the extension of a short exact sequence of complexes is the
 connecting morphism of the sequence itself**, read through
@@ -402,10 +409,11 @@ connecting morphism of the sequence itself**, read through
 and `extendSnakeInputHom` is a morphism between those diagrams. -/
 theorem δ_extendFunctor (hS : S.ShortExact) {i j : ι} (hij : c.Rel i j)
     {i' j' : ι'} (hi : e.f i = i') (hj : e.f j = j') (hij' : c'.Rel i' j') :
-    (e.shortExact_map_extendFunctor hS).δ i' j' hij' ≫ (S.X₁.extendHomologyIso e hj).hom =
+    ((Stacks.ComplexShape.Embedding.shortExact_map_extendFunctor e hS)).δ i' j' hij' ≫ (S.X₁.extendHomologyIso e hj).hom =
       (S.X₃.extendHomologyIso e hi).hom ≫ hS.δ i j hij :=
   ShortComplex.SnakeInput.naturality_δ (extendSnakeInputHom e hS hij hi hj hij')
 
 end HomologicalComplex.HomologySequence
 
 end
+end Stacks

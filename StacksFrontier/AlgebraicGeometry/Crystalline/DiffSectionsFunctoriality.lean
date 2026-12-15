@@ -39,6 +39,7 @@ carries the square-zero summand to the square-zero summand by it.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -48,8 +49,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -90,7 +91,7 @@ thickening is the differential section of its image. -/
 theorem crysSheafRingMap_siteMap_diffSection (g : A ⟶ B) (ω : crysDiffSections B) :
     crysSheafRingMap (firstOrderThickeningSiteMap g) (firstOrderThickeningDiffSection B ω) =
       firstOrderThickeningDiffSection A (crysDiffSectionsMap g ω) := by
-  refine sqZeroExt_ext ?_ rfl
+  refine PresheafOfModules.sqZeroExt_ext ?_ rfl
   change (ambientHom g).app ⊤ (0 : crysSheafRing S B) = 0
   exact map_zero ((ambientHom g).app ⊤).hom
 
@@ -110,3 +111,4 @@ theorem crysDiffSectionsMap_comp {C : Thickening S} (g : A ⟶ B) (h : B ⟶ C)
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

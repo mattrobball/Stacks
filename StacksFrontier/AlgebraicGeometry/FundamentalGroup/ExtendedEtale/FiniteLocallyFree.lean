@@ -140,8 +140,8 @@ from the trivialising open by
 `Stacks.AlgebraicGeometry.ReflexiveEquivalence.isReflexive_stalk_of_isReflexive_stalk_restrict`,
 and [Stacks, Tag 0AY3] (2) ⇒ (1) concludes. -/
 public theorem isReflexive_of_isFiniteLocallyFree {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
-    (hF : Scheme.Modules.IsFiniteLocallyFree F) : IsReflexive F := by
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
+    (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) : IsReflexive F := by
   have hfp : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
   have hdfp : (dualSheaf F).IsFinitePresentation := isFinitePresentation_dualSheaf F
   refine isReflexive_of_forall_isReflexive_stalk F fun x => ?_
@@ -156,7 +156,7 @@ This is [Stacks, Tag 02KB] condition (3): a finite flat morphism onto a locally 
 is finite locally free, and an étale morphism is flat. -/
 public theorem isFiniteLocallyFree_underlyingModule_pushforwardAlgebra {U V : Scheme.{u}}
     [IsLocallyNoetherian U] (π : V ⟶ U) [IsFinite π] [Etale π] :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra π)) :=
   have hflat : Flat π := (Etale.iff_flat_and_formallyUnramified.mp inferInstance).1
   have h : Stacks.Morphisms.IsFiniteLocallyFree π :=
@@ -170,14 +170,14 @@ free by [Stacks, Tag 02KB], hence coherent and reflexive. -/
 public theorem isReflexive_underlyingModule_pushforwardAlgebra {U V : Scheme.{u}}
     [IsLocallyNoetherian U] (π : V ⟶ U) [IsFinite π] [Etale π] :
     IsReflexive (AlgebraSheaf.underlyingModule (pushforwardAlgebra π)) :=
-  have _hcoh : _root_.SheafOfModules.IsCoherent
+  have _hcoh : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra π)) :=
     isCoherent_underlyingModule_pushforwardAlgebra π
-  have hflf : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+  have hflf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra π)) :=
     isFiniteLocallyFree_underlyingModule_pushforwardAlgebra π
   isReflexive_of_isFiniteLocallyFree _
-    ((Scheme.Modules.isFiniteLocallyFree_iff _).mpr hflf)
+    ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr hflf)
 
 /-- **The two module-level assertions of [Stacks, Tag 0EY6], with the coherent extension as the
 only hypothesis.** Let `j : U ⟶ X` be an open immersion into a locally Noetherian scheme whose
@@ -190,13 +190,13 @@ carries. -/
 public theorem isCoherent_and_isReflexive_underlyingModule_pushforwardAlgebra_of_extension'
     {U X V : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
     (π : V ⟶ U) [IsFinite π] [Etale π] (E : X.Modules)
-    [_root_.SheafOfModules.IsCoherent E]
+    [Root.SheafOfModules.IsCoherent E]
     (e : E.restrict j.opensRange.ι ≅
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))).restrict j.opensRange.ι)
     (hdepth : ∀ x : X, x ∉ (j.opensRange : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
         (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) ∧
       IsReflexive (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
   have : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j

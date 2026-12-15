@@ -37,7 +37,7 @@ rational point `0` of `P¹_k`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GradedCategory MonoidalCategory
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.GradedCategory MonoidalCategory
   Idempotents AlgebraicGeometry Stacks.Chow
 
 universe u

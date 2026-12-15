@@ -41,13 +41,15 @@ is proved: `refinementsCofiltered`, `germDeathSpreads`, `stalkZeroOffClosure`,
   Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Germ death at the centres of small rank from germ death at valuation rings**, with every
 étale-sheaf and scheme input proved except the stalk
@@ -62,6 +64,7 @@ theorem centeredGermDeath_of_valuationGermDeath_of_stable {n : ℕ}
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 open ZariskiRiemann in
 /-- **The vanishing above `d_V` of Stacks 0DC6 from germ death in the limit of the proper
@@ -90,3 +93,4 @@ theorem gabberVanishing_of_centerLimitGermDeath' {S : Scheme.{u}}
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

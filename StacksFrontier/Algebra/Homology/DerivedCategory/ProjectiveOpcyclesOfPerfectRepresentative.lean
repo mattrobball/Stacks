@@ -43,11 +43,13 @@ monomorphism, `𝟙 - ψ ≫ fromOpcycles` descends to a section of `Y.X n ⟶ Y
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -58,8 +60,8 @@ theorem Q_map_eq_zero_of_isStrictlyGE {P : CochainComplex A ℤ} (c d : ℤ) [P.
     (f : DerivedCategory.Q.obj P ⟶
       DerivedCategory.Q.obj ((HomologicalComplex.single A (ComplexShape.up ℤ) m).obj N)) :
     f = 0 := by
-  have : P.IsKProjective := isKProjective_of_projective P d
-  obtain ⟨g, hg⟩ := (IsKProjective.Qh_map_bijective P
+  have : P.IsKProjective := _root_.CochainComplex.isKProjective_of_projective P d
+  obtain ⟨g, hg⟩ := (_root_.CochainComplex.IsKProjective.Qh_map_bijective P
     ((HomotopyCategory.quotient _ _).obj ((HomologicalComplex.single A (ComplexShape.up ℤ) m).obj
       N))).2
     ((DerivedCategory.quotientCompQhIso _).hom.app P ≫ f ≫
@@ -84,7 +86,7 @@ theorem exists_retraction_fromOpcycles_of_iso_Q_obj (Y : CochainComplex A ℤ) (
     [P.IsStrictlyGE c] [P.IsStrictlyLE d] [∀ i, Projective (P.X i)]
     (e : DerivedCategory.Q.obj Y ≅ DerivedCategory.Q.obj P) (n : ℤ) (hn : n ≤ c) :
     ∃ ψ : Y.X n ⟶ Y.opcycles (n - 1), Y.fromOpcycles (n - 1) n ≫ ψ = 𝟙 _ := by
-  have : Y.IsKProjective := isKProjective_of_projective Y b
+  have : Y.IsKProjective := _root_.CochainComplex.isKProjective_of_projective Y b
   let N := Y.opcycles (n - 1)
   let S := (HomologicalComplex.single A (ComplexShape.up ℤ) (n - 1)).obj N
   let φ : Y ⟶ S := HomologicalComplex.mkHomToSingle (Y.pOpcycles (n - 1))
@@ -94,7 +96,7 @@ theorem exists_retraction_fromOpcycles_of_iso_Q_obj (Y : CochainComplex A ℤ) (
       (e.inv ≫ DerivedCategory.Q.map φ)
     simpa using (cancel_epi e.inv).1 (h0.trans (comp_zero).symm)
   have hK : (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map φ = 0 := by
-    apply (IsKProjective.Qh_map_bijective Y ((HomotopyCategory.quotient _ _).obj S)).1
+    apply (_root_.CochainComplex.IsKProjective.Qh_map_bijective Y ((HomotopyCategory.quotient _ _).obj S)).1
     rw [Functor.map_zero]
     have hnat := (DerivedCategory.quotientCompQhIso A).hom.naturality φ
     rw [hQ, comp_zero] at hnat
@@ -160,10 +162,10 @@ theorem projective_opcycles_of_projective_opcycles (Y : CochainComplex A ℤ) (b
     [Y.IsStrictlyLE b] [∀ i, Projective (Y.X i)] (m : ℤ) [Y.IsGE m]
     (hm : Projective (Y.opcycles m)) (n : ℤ) (hn : n ≤ m) : Projective (Y.opcycles n) := by
   have : (Y.truncGE m).IsStrictlyLE b := by
-    rw [isStrictlyLE_iff]
+    rw [_root_.CochainComplex.isStrictlyLE_iff]
     intro i hi
     have : Epi ((Y.πTruncGE m).f i) := by
-      unfold πTruncGE
+      unfold _root_.CochainComplex.πTruncGE
       infer_instance
     exact IsZero.of_epi ((Y.πTruncGE m).f i) (Y.isZero_of_isStrictlyLE b i hi)
   have : ∀ i, Projective ((Y.truncGE m).X i) := projective_truncGE_X Y m hm
@@ -171,3 +173,4 @@ theorem projective_opcycles_of_projective_opcycles (Y : CochainComplex A ℤ) (b
     (asIso (DerivedCategory.Q.map (Y.πTruncGE m))) n hn
 
 end CochainComplex
+end Stacks

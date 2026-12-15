@@ -32,15 +32,17 @@ Reading 03DX(2) back the other way turns the conclusion into quasi-coherence of 
 * [Stacks Project, Tag 03ZP](https://stacks.math.columbia.edu/tag/03ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The direct image of a quasi-coherent module along a finite morphism of algebraic spaces
 is quasi-coherent.**
@@ -51,9 +53,9 @@ along a finite morphism because the base-change square of rings of a morphism of
 of the target is a pushout. -/
 theorem isQuasicoherentOnSite_smallBaseChangeModulePushforward
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsFinite B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite) :
-    ((smallBaseChangeModulePushforward B S hS f
-      (relativelyRepresentable_hom_of_isFinite B S hS f hf)).obj F).IsQuasicoherentOnSite :=
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((smallBaseChangeModulePushforward B S hS f
+      (relativelyRepresentable_hom_of_isFinite B S hS f hf)).obj F)) :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS Y.obj Y.property _).2
     (isCartesianOnAffineCharts_smallBaseChangeModulePushforward B S hS f
       (relativelyRepresentable_hom_of_isFinite B S hS f hf) F hf.isAffineHom
@@ -62,3 +64,4 @@ theorem isQuasicoherentOnSite_smallBaseChangeModulePushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

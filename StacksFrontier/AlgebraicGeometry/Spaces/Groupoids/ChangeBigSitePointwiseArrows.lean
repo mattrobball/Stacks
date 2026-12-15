@@ -51,11 +51,13 @@ fails to match.
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite Deformation
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite Deformation
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -94,7 +96,7 @@ private theorem exists_eqToHom_mapId_inv (K : I ⥤ Cat.{w, w}) (X : I) (x : K.o
 
 end Transports
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -191,3 +193,4 @@ theorem changeBigSiteQuotientMap_map_pointwiseToQuotientStack (W : BigFppfOver B
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

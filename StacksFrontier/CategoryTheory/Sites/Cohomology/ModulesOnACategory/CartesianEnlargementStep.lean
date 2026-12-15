@@ -46,7 +46,7 @@ restriction map of `O` without it.
 open CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.ModulesOnACategory.CartesianObjects (commRingOfComm)
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology (sectionsBaseChange)
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 namespace Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 

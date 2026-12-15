@@ -94,9 +94,10 @@ source for want of a library site for the point topology of Stacks 04XL.
 * [Stacks Project, Tag 075W](https://stacks.math.columbia.edu/tag/075W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory
 
@@ -214,10 +215,11 @@ theorem eqToHom_comp_hom_comp_eqToHom_comp_inv {C : Type*} [Category C]
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The inclusion of a 2-fibre product along a thickening is a thickening of algebraic
 spaces.** If `W = 𝒳 ×_{𝒳'} W'` along a thickening `ι : 𝒳 ⟶ 𝒳'`, with `W`, `W'` algebraic spaces
@@ -229,9 +231,9 @@ theorem isThickeningHom_of_isTwoFibreProduct {𝒳 𝒳' : AlgebraicStacks.{u, w
     {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
     {x' : (algebraicSpaceStackFunctor B S hS).obj W' ⟶ 𝒳'} {i : W ⟶ W'}
     {α : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'}
-    (h : IsTwoFibreProduct
+    (h : CategoryTheory.Bicategory.IsTwoFibreProduct
       (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-        (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι x')) :
+        (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι x')) :
     Space.IsThickeningHom B S hS i := by
   have hth : IsThickening ((algebraicSpaceStackFunctor.{u, w} B S hS).map i) :=
     isThickening_baseChange B S hS ι x' _ h hι
@@ -266,9 +268,9 @@ theorem isSmooth_fst_of_isTwoFibreProduct {𝒳' : AlgebraicStacks.{u, w} B S hS
     {x'' : (algebraicSpaceStackFunctor B S hS).obj W'' ⟶ 𝒳'} {p : I ⟶ W'} {q : I ⟶ W''}
     {γ : (algebraicSpaceStackFunctor B S hS).map p ≫ x' ≅
       (algebraicSpaceStackFunctor B S hS).map q ≫ x''}
-    (h : IsTwoFibreProduct
+    (h : CategoryTheory.Bicategory.IsTwoFibreProduct
       (⟨(algebraicSpaceStackFunctor B S hS).obj I, (algebraicSpaceStackFunctor B S hS).map p,
-        (algebraicSpaceStackFunctor B S hS).map q, γ⟩ : TwoCommSq x' x''))
+        (algebraicSpaceStackFunctor B S hS).map q, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x' x''))
     (hx'' : AlgebraicStacks.IsSmooth B S hS x'') :
     Space.IsSmooth B S hS p.hom :=
   (isSmooth_algebraicSpaceStackFunctor_map_iff.{u, w} p).1
@@ -283,14 +285,14 @@ theorem exists_comp_eq_of_isTwoFibreProduct {𝒳 𝒳' : AlgebraicStacks.{u, w}
     {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
     {x' : (algebraicSpaceStackFunctor B S hS).obj W' ⟶ 𝒳'} {i : W ⟶ W'}
     {α : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'}
-    (h : IsTwoFibreProduct
+    (h : CategoryTheory.Bicategory.IsTwoFibreProduct
       (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-        (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι x'))
+        (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι x'))
     {T : AlgebraicSpaces B S hS} (t : T ⟶ W')
     (y : (algebraicSpaceStackFunctor B S hS).obj T ⟶ 𝒳)
     (e₀ : y ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map t ≫ x') :
     ∃ v : T ⟶ W, v ≫ i = t := by
-  let d := twoFibreProductPreHom h (⟨_, y, _, e₀⟩ : TwoCommSq ι x')
+  let d := CategoryTheory.Bicategory.twoFibreProductPreHom h (⟨_, y, _, e₀⟩ : CategoryTheory.Bicategory.TwoCommSq ι x')
   let v : T ⟶ W := ObjectProperty.homMk (representingMap B S hS _ _ T.obj W.obj
     (StacksRepresentableCFG.EquivalenceOver.refl _)
     (StacksRepresentableCFG.EquivalenceOver.refl _) d.hom.hom)
@@ -333,10 +335,10 @@ theorem exists_isEtaleCovering_ambientComparison_of_lifting
       Space.IsSmooth B S hS f.hom → ∀ {i : T ⟶ T'}, Space.IsThickeningHom B S hS i →
       ∀ (a : T ⟶ X) (b : T' ⟶ Y), a ≫ f = i ≫ b →
       ∃ (Z : Space.points B S hS T'.obj → BigFppfOver B S hS)
-        (q : ∀ p, yoneda.obj (Z p) ⟶ T'.obj),
-        (∀ p, IsAffine ((BigFppfOver.toScheme B S hS).obj (Z p))) ∧
-        Space.IsEtaleCovering B S hS (fun p ↦ yoneda.obj (Z p)) q ∧
-        ∀ p, ∃ ψ : yoneda.obj (Z p) ⟶ X.obj,
+        (q : ∀ p, CategoryTheory.yoneda.obj (Z p) ⟶ T'.obj),
+        (∀ p, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z p))) ∧
+        Space.IsEtaleCovering B S hS (fun p ↦ CategoryTheory.yoneda.obj (Z p)) q ∧
+        ∀ p, ∃ ψ : CategoryTheory.yoneda.obj (Z p) ⟶ X.obj,
           ψ ≫ f.hom = q p ≫ b.hom ∧
           pullback.snd i.hom (q p) ≫ ψ = pullback.fst i.hom (q p) ≫ a.hom)
     (hι : IsThickening ι) {W W' W'' : AlgebraicSpaces B S hS}
@@ -348,10 +350,10 @@ theorem exists_isEtaleCovering_ambientComparison_of_lifting
     {i : W ⟶ W'} {i'' : W ⟶ W''}
     {α' : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'}
     {α'' : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i'' ≫ x''}
-    (h' : IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-        (algebraicSpaceStackFunctor B S hS).map i, α'⟩ : TwoCommSq ι x'))
-    (h'' : IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-        (algebraicSpaceStackFunctor B S hS).map i'', α''⟩ : TwoCommSq ι x'')) :
+    (h' : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
+        (algebraicSpaceStackFunctor B S hS).map i, α'⟩ : CategoryTheory.Bicategory.TwoCommSq ι x'))
+    (h'' : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
+        (algebraicSpaceStackFunctor B S hS).map i'', α''⟩ : CategoryTheory.Bicategory.TwoCommSq ι x'')) :
     ∃ (K : Type (u + 1)) (V : K → AlgebraicSpaces B S hS) (f' : ∀ k, V k ⟶ W')
       (f'' : ∀ k, V k ⟶ W'')
       (γ : ∀ k, (algebraicSpaceStackFunctor B S hS).map (f'' k) ≫ x'' ≅
@@ -414,7 +416,7 @@ theorem exists_isEtaleCovering_ambientComparison_of_lifting
         eqToHom (algebraicSpaceStackFunctor_map_comp_whisker_eq hw₂.symm x'') ≫
           ((algebraicSpaceStackFunctor B S hS).map g ◁ (α''.inv ≫ α'.hom)) ≫
           eqToHom (algebraicSpaceStackFunctor_map_comp_whisker_eq h₁.w x') :=
-      Bicategory.whiskerLeft_comparison_eq ((algebraicSpaceStackFunctor B S hS).map e)
+      CategoryTheory.Bicategory.whiskerLeft_comparison_eq ((algebraicSpaceStackFunctor B S hS).map e)
         ((algebraicSpaceStackFunctor B S hS).map g) ((algebraicSpaceStackFunctor B S hS).map (ψ' k))
         ((algebraicSpaceStackFunctor B S hS).map δ) ((algebraicSpaceStackFunctor B S hS).map p)
         ((algebraicSpaceStackFunctor B S hS).map q) x' x'' α' α'' γ
@@ -433,26 +435,26 @@ theorem exists_isEtaleCovering_ambientComparison_of_lifting
           eqToIso (algebraicSpaceStackFunctor_map_comp_whisker_eq hab x'') ≪≫
           whiskerLeftIso ((algebraicSpaceStackFunctor B S hS).map b) (γk k))
     have h₂ : IsPullback g e (δ ≫ q) (ψ' k ≫ q) :=
-      IsPullback.of_isPullback_of_cancel h₁ hw₂ hcancel hfac
+      CategoryTheory.IsPullback.of_isPullback_of_cancel h₁ hw₂ hcancel hfac
     refine ⟨?_, U, e, g, h₁, h₂, hc⟩
     -- `f''_k` is étale, by the étale clause of Stacks 0CJC
     have hf'et : Space.IsEtale B S hS (ψ' k ≫ p).hom := hcov'.etale k
     have hget : Space.IsEtale B S hS g.hom :=
       Space.isEtale_of_isPullback B S hS e g (ψ' k ≫ p) (δ ≫ p) h₁.flip hf'et
     -- `W_k = 𝒳 ×_{𝒳'} W'_k`, pasting `W = 𝒳 ×_{𝒳'} W'` with `W_k = W ×_{W'} W'_k`
-    let Psq : TwoCommSq ι x' := ⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
+    let Psq : CategoryTheory.Bicategory.TwoCommSq ι x' := ⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
       (algebraicSpaceStackFunctor B S hS).map (δ ≫ p), α'⟩
     have hpb := AlgebraicSpaces.isPullback_hom B S hS h₁
-    let Tsq : TwoCommSq Psq.snd ((algebraicSpaceStackFunctor B S hS).map (ψ' k ≫ p)) :=
+    let Tsq : CategoryTheory.Bicategory.TwoCommSq Psq.snd ((algebraicSpaceStackFunctor B S hS).map (ψ' k ≫ p)) :=
       algebraicSpaceStackSquare.{u, w} B S hS W.property (V k).property W'.property U.property
         hpb.w
-    have hT : IsTwoFibreProduct Tsq :=
+    have hT : CategoryTheory.Bicategory.IsTwoFibreProduct Tsq :=
       isTwoFibreProduct_algebraicSpaceStackSquare.{u, w} B S hS W.property (V k).property
         W'.property U.property hpb
-    have hU : IsTwoFibreProduct (Psq.paste Tsq) := isTwoFibreProduct_paste h' hT
+    have hU : CategoryTheory.Bicategory.IsTwoFibreProduct (Psq.paste Tsq) := CategoryTheory.Bicategory.isTwoFibreProduct_paste h' hT
     have hTeq : Tsq.fst ≫ Psq.snd = Tsq.snd ≫ (algebraicSpaceStackFunctor B S hS).map (ψ' k ≫ p) :=
       eq_of_hom₂_algebraicSpaceStackFunctor_obj (Y := W') Tsq.iso.hom
-    have hα := TwoCommSq.paste_iso_hom_of_eqToHom Psq Tsq hTeq
+    have hα := CategoryTheory.Bicategory.TwoCommSq.paste_iso_hom_of_eqToHom Psq Tsq hTeq
       ((subsingleton_hom₂_algebraicSpaceStackFunctor_obj (Y := W') _ _).elim _ _)
     have hΓ : (whiskerLeftIso ((algebraicSpaceStackFunctor B S hS).map e) (γk k)).hom =
         eqToHom (algebraicSpaceStackFunctor_map_comp_whisker_eq hw₂.symm x'') ≫
@@ -465,7 +467,7 @@ theorem exists_isEtaleCovering_ambientComparison_of_lifting
         eqToHom rfl ≫ ((algebraicSpaceStackFunctor B S hS).map g ◁ α''.hom) ≫
           eqToHom (algebraicSpaceStackFunctor_map_comp_whisker_eq hw₂ x'') := by
       rw [hα]
-      exact eqToHom_comp_hom_comp_eqToHom_comp_inv _ _ _ _
+      exact CategoryTheory.eqToHom_comp_hom_comp_eqToHom_comp_inv _ _ _ _
         (whiskerLeftIso ((algebraicSpaceStackFunctor B S hS).map g) α')
         (whiskerLeftIso ((algebraicSpaceStackFunctor B S hS).map g) α'')
         (whiskerLeftIso ((algebraicSpaceStackFunctor B S hS).map e) (γk k)) hΓ
@@ -510,10 +512,10 @@ theorem exists_isEtaleCovering_ambientComparison
     {i : W ⟶ W'} {i'' : W ⟶ W''}
     {α' : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x'}
     {α'' : x ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i'' ≫ x''}
-    (h' : IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-        (algebraicSpaceStackFunctor B S hS).map i, α'⟩ : TwoCommSq ι x'))
-    (h'' : IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
-        (algebraicSpaceStackFunctor B S hS).map i'', α''⟩ : TwoCommSq ι x'')) :
+    (h' : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
+        (algebraicSpaceStackFunctor B S hS).map i, α'⟩ : CategoryTheory.Bicategory.TwoCommSq ι x'))
+    (h'' : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨(algebraicSpaceStackFunctor B S hS).obj W, x,
+        (algebraicSpaceStackFunctor B S hS).map i'', α''⟩ : CategoryTheory.Bicategory.TwoCommSq ι x'')) :
     ∃ (K : Type (u + 1)) (V : K → AlgebraicSpaces B S hS) (f' : ∀ k, V k ⟶ W')
       (f'' : ∀ k, V k ⟶ W'')
       (γ : ∀ k, (algebraicSpaceStackFunctor B S hS).map (f'' k) ≫ x'' ≅
@@ -533,3 +535,4 @@ theorem exists_isEtaleCovering_ambientComparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

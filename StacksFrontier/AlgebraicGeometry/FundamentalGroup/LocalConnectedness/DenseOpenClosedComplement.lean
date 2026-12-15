@@ -74,30 +74,30 @@ universe u
 namespace AlgebraicGeometry
 
 /-- The first projection of a base change, computed on a morphism of schemes over the base. -/
-private alias over_pullback_map_left_fst := GlueingNearPoint.over_pullback_map_fst
+private alias _root_.Stacks.AlgebraicGeometry.over_pullback_map_left_fst := Stacks.AlgebraicGeometry.GlueingNearPoint.over_pullback_map_fst
 
 /-- The second projection of a base change is unchanged by a morphism of schemes over the
 base. -/
-private lemma over_pullback_map_left_snd {C : Type*} [Category C] [HasPullbacks C]
+private lemma _root_.Stacks.AlgebraicGeometry.over_pullback_map_left_snd {C : Type*} [Category C] [HasPullbacks C]
     {B T : C} (p : T ⟶ B) {X Y : Over B} (f : X ⟶ Y) :
     ((Over.pullback p).map f).left ≫ pullback.snd Y.hom p = pullback.snd X.hom p := by
   simp [Over.pullback]
 
 /-- A morphism over the base is sent by base change to `f` as soon as it is compatible with `f`
 on the first projections. -/
-private lemma over_pullback_map_eq_of_fst {S T : Scheme.{u}} (j : T ⟶ S) {A B : Over S}
+private lemma _root_.Stacks.AlgebraicGeometry.over_pullback_map_eq_of_fst {S T : Scheme.{u}} (j : T ⟶ S) {A B : Over S}
     (g : A ⟶ B) (f : (Over.pullback j).obj A ⟶ (Over.pullback j).obj B)
     (h : f.left ≫ pullback.fst B.hom j = pullback.fst A.hom j ≫ g.left) :
     (Over.pullback j).map g = f := by
   ext1
   apply pullback.hom_ext
-  · rw [over_pullback_map_left_fst, h]
-  · rw [over_pullback_map_left_snd]
+  · rw [Stacks.AlgebraicGeometry.over_pullback_map_left_fst, h]
+  · rw [Stacks.AlgebraicGeometry.over_pullback_map_left_snd]
     simpa only [Over.pullback_obj_hom] using f.w.symm
 
 /-- At a point `x` outside an open `U` all of whose outside points are closed, the local scheme
 `Spec 𝒪_{X,x}` meets `U` exactly in the punctured spectrum of `𝒪_{X,x}`. -/
-public lemma preimage_fromSpecStalk_eq_puncturedSpectrum
+public lemma _root_.Stacks.AlgebraicGeometry.preimage_fromSpecStalk_eq_puncturedSpectrum
     {X : Scheme.{u}} (U : X.Opens) (x : X) (hx : x ∉ U)
     (hclosed : ∀ y : X, y ∉ U → IsClosed ({y} : Set X)) :
     (X.fromSpecStalk x) ⁻¹ᵁ U = puncturedSpectrum (X.presheaf.stalk x) := by
@@ -117,7 +117,7 @@ public lemma preimage_fromSpecStalk_eq_puncturedSpectrum
     simpa only [Scheme.fromSpecStalk_closedPoint] using hpx.symm
 
 /-- The pullback of a dominant morphism along an open map is dominant. -/
-private theorem isDominant_pullback_snd_of_isOpenMap
+private theorem _root_.Stacks.AlgebraicGeometry.isDominant_pullback_snd_of_isOpenMap_private
     {D X V : Scheme.{u}} (d : D ⟶ X) [IsDominant d]
     (i : V ⟶ X) (hi : IsOpenMap i) : IsDominant (pullback.snd d i) := by
   constructor
@@ -129,7 +129,7 @@ private theorem isDominant_pullback_snd_of_isOpenMap
 `d : D ⟶ X` be dominant, let `f : D ⟶ Y` be a morphism, and suppose that on each member of an
 open cover of `X` a morphism to `Y` over `S` is given which agrees with `f` on the pullback of
 `d`. Then these morphisms glue to a single morphism `X ⟶ Y` over `S` restricting to `f`. -/
-public theorem exists_hom_of_openCover_of_isDominant
+public theorem _root_.Stacks.AlgebraicGeometry.exists_hom_of_openCover_of_isDominant
     {D X Y S : Scheme.{u}} (d : D ⟶ X) [IsDominant d]
     (p : X ⟶ S) (q : Y ⟶ S) [IsFinite q] [Etale q]
     (f : D ⟶ Y)
@@ -145,8 +145,9 @@ public theorem exists_hom_of_openCover_of_isDominant
     let c := a ≫ 𝒰.f i
     have hc : c = b ≫ 𝒰.f j := pullback.condition
     have : IsDominant (pullback.snd d c) :=
-      isDominant_pullback_snd_of_isOpenMap d c c.isOpenEmbedding.isOpenMap
-    refine eq_of_isDominant_of_finiteEtale q
+      Stacks.AlgebraicGeometry.isDominant_pullback_snd_of_isOpenMap_private d c
+        c.isOpenEmbedding.isOpenMap
+    refine Stacks.AlgebraicGeometry.eq_of_isDominant_of_finiteEtale q
       (by simpa only [c, a, b, Category.assoc, hg] using congrArg (fun k => k ≫ p) hc)
       (pullback.snd d c) ?_
     let li : pullback d c ⟶ pullback d (𝒰.f i) :=
@@ -172,7 +173,7 @@ restrictions to `V`. At a point `y` of `A` for which the trace of `V` on the loc
 its image is the punctured spectrum with connected strict henselizations, the
 morphism `f` extends over an open neighbourhood of `y`, compatibly with `f` on the pullback
 of `V`. -/
-private theorem exists_openImmersion_extension_of_notMem
+private theorem _root_.Stacks.AlgebraicGeometry.exists_openImmersion_extension_of_notMem
     (X : Scheme.{u}) (V : X.Opens) (hV : IsRetrocompact (V : Set X))
     (A B : Over X) (hA : IsFinite A.hom ∧ Etale A.hom)
     (hB : IsFinite B.hom ∧ Etale B.hom)
@@ -180,26 +181,26 @@ private theorem exists_openImmersion_extension_of_notMem
     (y : A.left)
     (hpunct : (X.fromSpecStalk (A.hom y)) ⁻¹ᵁ V =
       puncturedSpectrum (X.presheaf.stalk (A.hom y)))
-    (hconn : IsConnectedPuncturedStrictHenselization (X.presheaf.stalk (A.hom y))) :
+    (hconn : Stacks.AlgebraicGeometry.IsConnectedPuncturedStrictHenselization (X.presheaf.stalk (A.hom y))) :
     ∃ (W : Scheme.{u}) (i : W ⟶ A.left) (_ : IsOpenImmersion i) (g : W ⟶ B.left),
       g ≫ B.hom = i ≫ A.hom ∧ y ∈ Set.range i ∧
       pullback.fst (pullback.fst A.hom V.ι) i ≫ f.left ≫ pullback.fst B.hom V.ι =
         pullback.snd (pullback.fst A.hom V.ι) i ≫ g := by
-  let Y : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ A.hom hA
-  let Z : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ B.hom hB
-  let fV : (finiteEtaleBaseChange V.ι).obj Y ⟶ (finiteEtaleBaseChange V.ι).obj Z :=
+  let Y : Stacks.AlgebraicGeometry.FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ A.hom hA
+  let Z : Stacks.AlgebraicGeometry.FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ B.hom hB
+  let fV : (Stacks.AlgebraicGeometry.finiteEtaleBaseChange V.ι).obj Y ⟶ (Stacks.AlgebraicGeometry.finiteEtaleBaseChange V.ι).obj Z :=
     MorphismProperty.Over.homMk f.left f.w
   obtain ⟨W, hVW, hxW, t, htZ, hext⟩ :=
-    exists_opens_extension_of_connected_puncturedSpectrum V hV (A.hom y) hpunct hconn Y Z fV
+    Stacks.AlgebraicGeometry.exists_opens_extension_of_connected_puncturedSpectrum V hV (A.hom y) hpunct hconn Y Z fV
   let t' : pullback A.hom W.ι ⟶ B.left := t
   have htZ' : t' ≫ B.hom = pullback.snd A.hom W.ι ≫ W.ι := htZ
-  have hext' : openPullbackMap A.hom hVW ≫ t' = f.left ≫ pullback.fst B.hom V.ι := hext
+  have hext' : Stacks.AlgebraicGeometry.openPullbackMap A.hom hVW ≫ t' = f.left ≫ pullback.fst B.hom V.ι := hext
   have hcond : pullback.fst A.hom W.ι ≫ A.hom = pullback.snd A.hom W.ι ≫ W.ι :=
     pullback.condition
-  have hmi : openPullbackMap A.hom hVW ≫ pullback.fst A.hom W.ι =
-      pullback.fst A.hom V.ι := openPullbackMap_fst A.hom hVW
+  have hmi : Stacks.AlgebraicGeometry.openPullbackMap A.hom hVW ≫ pullback.fst A.hom W.ι =
+      pullback.fst A.hom V.ι := Stacks.AlgebraicGeometry.openPullbackMap_fst A.hom hVW
   have hkey : pullback.fst (pullback.fst A.hom V.ι) (pullback.fst A.hom W.ι) ≫
-      openPullbackMap A.hom hVW =
+      Stacks.AlgebraicGeometry.openPullbackMap A.hom hVW =
       pullback.snd (pullback.fst A.hom V.ι) (pullback.fst A.hom W.ι) := by
     apply (cancel_mono (pullback.fst A.hom W.ι)).mp
     rw [Category.assoc, hmi]
@@ -215,12 +216,12 @@ open of `X` all of whose outside points have, as local scheme, a punctured spect
 connected strict henselizations. Then every morphism of the restrictions to `V` of two finite
 étale covers of `X` is the restriction of a morphism over `X`. -/
 @[sga "1 XIII 4.7" "partial"]
-private theorem exists_extension_of_local_full
+private theorem _root_.Stacks.AlgebraicGeometry.exists_extension_of_local_full
     (X : Scheme.{u}) (V : X.Opens) [IsDominant V.ι]
     (hV : IsRetrocompact (V : Set X))
     (hpunct : ∀ x : X, x ∉ V →
       (X.fromSpecStalk x) ⁻¹ᵁ V = puncturedSpectrum (X.presheaf.stalk x))
-    (hconn : ∀ x : X, x ∉ V → IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x))
+    (hconn : ∀ x : X, x ∉ V → Stacks.AlgebraicGeometry.IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x))
     (A B : Over X) (hA : IsFinite A.hom ∧ Etale A.hom)
     (hB : IsFinite B.hom ∧ Etale B.hom)
     (f : (Over.pullback V.ι).obj A ⟶ (Over.pullback V.ι).obj B) :
@@ -253,7 +254,7 @@ private theorem exists_extension_of_local_full
         rw [Scheme.Pullback.range_fst]
         exact ⟨⟨A.hom y, hy⟩, rfl⟩
       · rw [(cancel_mono d).mp (pullback.condition (f := d) (g := d))]
-    · exact exists_openImmersion_extension_of_notMem X V hV A B hA hB f y
+    · exact Stacks.AlgebraicGeometry.exists_openImmersion_extension_of_notMem X V hV A B hA hB f y
         (hpunct _ hy) (hconn _ hy)
   choose W i hi g hg hy he using hex
   have (y : A.left) : IsOpenImmersion (i y) := hi y
@@ -264,12 +265,12 @@ private theorem exists_extension_of_local_full
     mem₀ := by
       rw [Scheme.presieve₀_mem_precoverage_iff]
       exact ⟨fun y => ⟨y, hy y⟩, inferInstance⟩ }
-  obtain ⟨g₀, hg₀, hdg⟩ := exists_hom_of_openCover_of_isDominant d A.hom B.hom f₀ 𝒰 g hg he
-  exact ⟨Over.homMk g₀ hg₀, over_pullback_map_eq_of_fst _ _ f hdg.symm⟩
+  obtain ⟨g₀, hg₀, hdg⟩ := Stacks.AlgebraicGeometry.exists_hom_of_openCover_of_isDominant d A.hom B.hom f₀ 𝒰 g hg he
+  exact ⟨Over.homMk g₀ hg₀, Stacks.AlgebraicGeometry.over_pullback_map_eq_of_fst _ _ f hdg.symm⟩
 
 /-- Along an isomorphism, every morphism of base changes is the base change of a morphism over
 the original base. -/
-private theorem exists_overHom_of_isIso
+private theorem _root_.Stacks.AlgebraicGeometry.exists_overHom_of_isIso
     {S T : Scheme.{u}} (j : T ⟶ S) [IsIso j] (A B : Over S)
     (f : (Over.pullback j).obj A ⟶ (Over.pullback j).obj B) :
     ∃ g : A ⟶ B, (Over.pullback j).map g = f := by
@@ -279,19 +280,19 @@ private theorem exists_overHom_of_isIso
       have fw : f.left ≫ pullback.snd B.hom j = pullback.snd A.hom j := f.w
       rw [← Category.assoc f.left, fw, ← pullback.condition]
       simp)
-  exact ⟨g, over_pullback_map_eq_of_fst _ _ f (by simp [g])⟩
+  exact ⟨g, Stacks.AlgebraicGeometry.over_pullback_map_eq_of_fst _ _ f (by simp [g])⟩
 
 /-- **Fullness of restriction along a dense quasi-compact open immersion.** Let `j : T ⟶ S` be
 a dominant quasi-compact open immersion all of whose outside points have, as local scheme, a
 punctured spectrum with connected strict henselizations. Then every morphism of the base changes
 along `j` of two finite étale covers of `S` is the base change of a morphism over `S`. -/
-private theorem exists_extension_of_openImmersion_local_full
+private theorem _root_.Stacks.AlgebraicGeometry.exists_extension_of_openImmersion_local_full
     {S T : Scheme.{u}} (j : T ⟶ S) [IsOpenImmersion j] [IsDominant j]
     [QuasiCompact j]
     (hpunct : ∀ x : S, x ∉ j.opensRange →
       (S.fromSpecStalk x) ⁻¹ᵁ j.opensRange = puncturedSpectrum (S.presheaf.stalk x))
     (hconn : ∀ x : S, x ∉ j.opensRange →
-      IsConnectedPuncturedStrictHenselization (S.presheaf.stalk x))
+      Stacks.AlgebraicGeometry.IsConnectedPuncturedStrictHenselization (S.presheaf.stalk x))
     (A B : Over S) (hA : IsFinite A.hom ∧ Etale A.hom)
     (hB : IsFinite B.hom ∧ Etale B.hom)
     (f : (Over.pullback j).obj A ⟶ (Over.pullback j).obj B) :
@@ -312,9 +313,9 @@ private theorem exists_extension_of_openImmersion_local_full
     eqToIso (congrArg (fun k : T ⟶ S => Over.pullback k) hj) ≪≫
       Over.pullbackComp e.hom V.ι
   let f' := (α.app A).inv ≫ f ≫ (α.app B).hom
-  obtain ⟨fV, hfV⟩ := exists_overHom_of_isIso e.hom
+  obtain ⟨fV, hfV⟩ := Stacks.AlgebraicGeometry.exists_overHom_of_isIso e.hom
     ((Over.pullback V.ι).obj A) ((Over.pullback V.ι).obj B) f'
-  obtain ⟨g, hg⟩ := exists_extension_of_local_full S V hV hpunct hconn A B hA hB fV
+  obtain ⟨g, hg⟩ := Stacks.AlgebraicGeometry.exists_extension_of_local_full S V hV hpunct hconn A B hA hB fV
   refine ⟨g, ?_⟩
   apply (cancel_mono (α.app B).hom).mp
   calc
@@ -327,19 +328,19 @@ every point of `X ∖ U` is closed and that the punctured spectrum of every stri
 its local ring is connected. Then restriction of finite étale covers along `j` is fully
 faithful. -/
 @[stacks 0BSA]
-public theorem fullyFaithful_finiteEtaleBaseChange_of_quasiCompact_of_isClosed_compl
+public theorem _root_.Stacks.AlgebraicGeometry.fullyFaithful_finiteEtaleBaseChange_of_quasiCompact_of_isClosed_compl
     {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [IsDominant j]
     [QuasiCompact j]
     (hclosed : ∀ x : X, x ∉ Set.range j.base → IsClosed ({x} : Set X))
     (hconnected : ∀ x : X, x ∉ Set.range j.base →
-      IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x)) :
-    Nonempty (finiteEtaleBaseChange j).FullyFaithful := by
+      Stacks.AlgebraicGeometry.IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x)) :
+    Nonempty (Stacks.AlgebraicGeometry.finiteEtaleBaseChange j).FullyFaithful := by
   classical
-  let F := finiteEtaleBaseChange j
-  have : F.Faithful := faithful_finiteEtaleBaseChange_of_isDominant j
+  let F := Stacks.AlgebraicGeometry.finiteEtaleBaseChange j
+  have : F.Faithful := Stacks.AlgebraicGeometry.faithful_finiteEtaleBaseChange_of_isDominant j
   have : F.Full := ⟨fun {A B} f => by
-    obtain ⟨g, hg⟩ := exists_extension_of_openImmersion_local_full j
-      (fun x hx => preimage_fromSpecStalk_eq_puncturedSpectrum j.opensRange x hx hclosed)
+    obtain ⟨g, hg⟩ := Stacks.AlgebraicGeometry.exists_extension_of_openImmersion_local_full j
+      (fun x hx => Stacks.AlgebraicGeometry.preimage_fromSpecStalk_eq_puncturedSpectrum j.opensRange x hx hclosed)
       hconnected
       (Over.mk A.hom) (Over.mk B.hom) A.prop B.prop f.hom
     refine ⟨MorphismProperty.Over.homMk g.left g.w, ?_⟩

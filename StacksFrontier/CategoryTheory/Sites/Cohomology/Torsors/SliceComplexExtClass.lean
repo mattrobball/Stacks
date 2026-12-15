@@ -58,7 +58,7 @@ theorem exists_cechAugmentationPre_eq_pushCochain (hE : E.sieve₀ ∈ K U)
   obtain ⟨hl⟩ := nonempty_isLimit_kernelFork_cechAugmentationPre.{a} K E hE S.X₃
   have hex := ShortComplex.exact_of_f_is_kernel
     (ShortComplex.mk (cechAugmentationPre.{a} E S.X₃.obj)
-      (((cechComplexFunctor E (A := AddCommGrpCat.{max a u v w})).obj S.X₃.obj).d 0 1)
+      (((CechSite.cechComplexFunctor E (A := AddCommGrpCat.{max a u v w})).obj S.X₃.obj).d 0 1)
       (cechAugmentationPre_comp_d.{a, w, v, u} E S.X₃.obj)) hl
   rw [ShortComplex.ab_exact_iff] at hex
   have h0 : cechDifferential E S.X₃.obj 0 (pushCochain E S.g.hom 0 b) = 0 := by

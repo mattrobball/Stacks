@@ -66,15 +66,17 @@ that base change was constructed.
 * [Stacks Project, Tag 0DS9](https://stacks.math.columbia.edu/tag/0DS9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W U U' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -192,7 +194,7 @@ private theorem exists_pointed_chart_pullback
     rw [hχ, Category.assoc, Category.assoc, hsq.isoPullback_inv_snd, pullback.lift_snd,
       ← Category.assoc, IsPullback.isoPullback_hom_snd]
   have hχetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf χ := by
     rw [hχ]
     exact MorphismProperty.RespectsIso.precomp _ _ _
@@ -229,7 +231,7 @@ private theorem exists_pointed_chart_over_isPullback (k : W ⟶ U)
         N.point ≫ qq = Q.point ∧ N.point ≫ pr = V.point ∧
           IsPullback (yoneda.map pr) (yoneda.map qq)
             (V.chart.obj.hom ≫ k) Q.chart.obj.hom := by
-  have hetsn : Etale ((BigFppfOver.toScheme B S hS).map
+  have hetsn : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (Q.chart.property.rep.snd (V.chart.obj.hom ≫ k))) :=
     Q.chart.property.property_snd _
   have hcompat : yoneda.map Q.point ≫ Q.chart.obj.hom =
@@ -312,7 +314,7 @@ theorem exists_pointed_chart_square_of_isPullback
       (gsnd : M.chart.obj.left ⟶ P.chart.obj.left)
       (gh : P.chart.obj.left ⟶ Q.chart.obj.left)
       (gk : N.chart.obj.left ⟶ Q.chart.obj.left),
-      IsAffine (chartScheme N.chart) ∧ IsAffine (chartScheme Q.chart) ∧
+      AlgebraicGeometry.IsAffine (chartScheme N.chart) ∧ AlgebraicGeometry.IsAffine (chartScheme Q.chart) ∧
         M.chart.obj.hom ≫ π₁ = yoneda.map gfst ≫ N.chart.obj.hom ∧
           P.chart.obj.hom ≫ h = yoneda.map gh ≫ Q.chart.obj.hom ∧
             M.point ≫ gfst = N.point ∧ P.point ≫ gh = Q.point ∧
@@ -402,12 +404,12 @@ theorem ringKrullDim_closedFibre_eq_of_chart_isPullback_of_isClosed
     (N : SmallEtaleNeighborhood (geometricPointMap π₁ a))
     (gfst : M.chart.obj.left ⟶ N.chart.obj.left)
     (hcomm₁ : M.chart.obj.hom ≫ π₁ = yoneda.map gfst ≫ N.chart.obj.hom)
-    (hpoint₁ : M.point ≫ gfst = N.point) (hNaff : IsAffine (chartScheme N.chart))
+    (hpoint₁ : M.point ≫ gfst = N.point) (hNaff : AlgebraicGeometry.IsAffine (chartScheme N.chart))
     (P : SmallEtaleNeighborhood (geometricPointMap π₂ a))
     (Q : SmallEtaleNeighborhood (geometricPointMap h (geometricPointMap π₂ a)))
     (gh : P.chart.obj.left ⟶ Q.chart.obj.left)
     (hcomm₂ : P.chart.obj.hom ≫ h = yoneda.map gh ≫ Q.chart.obj.hom)
-    (hpoint₂ : P.point ≫ gh = Q.point) (hQaff : IsAffine (chartScheme Q.chart))
+    (hpoint₂ : P.point ≫ gh = Q.point) (hQaff : AlgebraicGeometry.IsAffine (chartScheme Q.chart))
     (gsnd : M.chart.obj.left ⟶ P.chart.obj.left)
     (gk : N.chart.obj.left ⟶ Q.chart.obj.left)
     (hsq : IsPullback ((BigFppfOver.toScheme B S hS).map gsnd)
@@ -424,7 +426,7 @@ theorem ringKrullDim_closedFibre_eq_of_chart_isPullback_of_isClosed
                              (chartGeometricPoint M).residueField)))} : Set _)) :
     ringKrullDim (closedFibreEtaleLocalRing B S hS hZ π₁ a) =
       ringKrullDim (closedFibreEtaleLocalRing B S hS hU' h (geometricPointMap π₂ a)) := by
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map gh) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map gh) :=
     hh _ _ P.chart.obj.hom Q.chart.obj.hom gh P.chart.property Q.chart.property hcomm₂.symm
   have hps : ((BigFppfOver.toScheme B S hS).map gsnd)
       ((chartGeometricPoint M).hom
@@ -478,7 +480,7 @@ theorem exists_chart_square_ringKrullDim_closedFibre_eq_of_isPullback
       (gsnd : M.chart.obj.left ⟶ P.chart.obj.left)
       (gh : P.chart.obj.left ⟶ Q.chart.obj.left)
       (gk : N.chart.obj.left ⟶ Q.chart.obj.left),
-      IsAffine (chartScheme N.chart) ∧ IsAffine (chartScheme Q.chart) ∧
+      AlgebraicGeometry.IsAffine (chartScheme N.chart) ∧ AlgebraicGeometry.IsAffine (chartScheme Q.chart) ∧
         M.chart.obj.hom ≫ π₁ = yoneda.map gfst ≫ N.chart.obj.hom ∧
           P.chart.obj.hom ≫ h = yoneda.map gh ≫ Q.chart.obj.hom ∧
             M.point ≫ gfst = N.point ∧ P.point ≫ gh = Q.point ∧
@@ -508,3 +510,4 @@ theorem exists_chart_square_ringKrullDim_closedFibre_eq_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

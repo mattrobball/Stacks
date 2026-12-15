@@ -108,7 +108,7 @@ This is `Stacks.Chow.firstChernClassCapOfInvertible_integral_cycle` read through
 immersion. -/
 @[stacks 02SO "integral component formula"]
 theorem firstChernClassCapOfInvertible_integral (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     firstChernClassCapOfInvertible C p k L
         (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
@@ -123,7 +123,7 @@ presentation `α = ∑ n_j [W_j]` of a `(k+1)`-cycle, `c₁(L) ∩ α` is the cl
 `∑ n_j c₁(L) ∩ [W_j]`. -/
 @[stacks 02SO "locally finite component formula"]
 theorem firstChernClassCapOfInvertible_finsum {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))
@@ -149,7 +149,7 @@ The instance of Stacks 02S2 that `Stacks.Chow.properChowPushforward` requires is
 inclusion of `W` into the zero scheme being a closed immersion. -/
 @[stacks 02T8 "integral component contained in the zero scheme"]
 theorem gysinHomomorphismOfInvertible_of_le (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinHomomorphismOfInvertible C p k L s
@@ -166,7 +166,7 @@ theorem gysinHomomorphismOfInvertible_of_le (W : X.IdealSheafData)
 /-- The locally finite component formula for the Gysin map of an invertible module. -/
 @[stacks 02T8 "locally finite component formula"]
 theorem gysinHomomorphismOfInvertible_finsum {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))

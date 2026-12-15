@@ -55,7 +55,7 @@ of the blowup.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct
-open AssociatedGraded Stacks.AlgebraicGeometry.ReflexiveModules Stacks.SymmetricAway
+open _root_.Stacks.AssociatedGraded Stacks.AlgebraicGeometry.ReflexiveModules Stacks.SymmetricAway
 open scoped Stacks.ProjectiveCompletion
 
 universe u
@@ -87,7 +87,7 @@ end Stacks.RelativeSpec
 
 namespace Stacks.Blowup
 
-open HomogeneousLocalization
+open _root_.HomogeneousLocalization
 
 variable {R : Type u} [CommRing R] (I : Ideal R) (a : R) (ha : a ∈ I)
 
@@ -243,7 +243,7 @@ theorem infinityReesAwayEquiv_structure :
     from hp]
   have h2 : Subalgebra.equivOfEq _ _ (affineBlowup_eq_affineBlowupAlgebra _ _)
       (algebraMap _ _ (infinityChartSectionsEquiv U p)) =
-      algebraMap _ (blowUpAffineChartRing (infinityCentreIdeal i.ker) (infinityChartAffineOpen U)
+      algebraMap _ (AlgebraicGeometry.blowUpAffineChartRing (infinityCentreIdeal i.ker) (infinityChartAffineOpen U)
         ⟨infinityChartSectionsEquiv U Polynomial.X,
           infinityChartSectionsEquiv_mem i.ker U _ (X_mem_infinityChartIdeal _)⟩)
         (infinityChartSectionsEquiv U p) := rfl
@@ -306,7 +306,7 @@ theorem blowupAtInfinityChartS_eq_awayι :
   have h1 : (Spec.map (CommRingCat.ofHom (infinityReesAwayEquiv i U).toRingHom) ≫
         Proj.awayι (centreReesGrading i U) (infinityReesCoordinate i U)
           (infinityReesCoordinate_mem i U) one_pos ≫ infinityReesChart i U) ≫
-      blowUpToBase (infinityCentreIdeal i.ker) =
+      AlgebraicGeometry.blowUpToBase (infinityCentreIdeal i.ker) =
       blowupAtInfinityChartS i.ker U ≫ blowupAtInfinityToLine i.ker := by
     change _ ≫ blowupAtInfinityToLine i.ker = _
     rw [blowupAtInfinityChartS, blowupAtInfinityPolyChart_comp, Category.assoc, Category.assoc,
@@ -315,7 +315,7 @@ theorem blowupAtInfinityChartS_eq_awayι :
     simp only [Category.assoc]
     rw [← Spec.map_comp_assoc, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc,
       infinityReesAwayEquiv_structure i U]
-  exact (blowUpLift_unique _ _ hg _ rfl).trans (blowUpLift_unique _ _ hg _ h1).symm
+  exact (AlgebraicGeometry.blowUpLift_unique _ _ hg _ rfl).trans (AlgebraicGeometry.blowUpLift_unique _ _ hg _ h1).symm
 
 end ReesChartS
 
@@ -360,7 +360,7 @@ theorem exceptionalChartGradedInv_centreChartCoordinate :
 theorem exceptionalChartProjMap_comp_exceptionalChartProjInv :
     exceptionalChartProjMap i U hi ≫ exceptionalChartProjInv i U hi = 𝟙 _ := by
   rw [exceptionalChartProjMap, exceptionalChartProjInv, ← Proj.map_comp, ← Proj.map_id]
-  exact Proj.map_congr (exceptionalChartGradedInv_comp_hom i U hi) _ _
+  exact AlgebraicGeometry.Proj.map_congr (exceptionalChartGradedInv_comp_hom i U hi) _ _
 
 /-- **The chart of `𝐏(𝒞 ⊕ 𝒪_Z)` over `Z ∩ U`, followed by `𝐏(𝒞 ⊕ 𝒪_Z) ≅ E`, is the chart of `E`
 over `U`** after `Proj Γ(Z ∩ U, Sym(𝒞 ⊕ 𝒪_Z)) ≅ Proj B`. -/
@@ -389,11 +389,11 @@ variable [IsLocallyNoetherian Z]
 /-- The ring map `Γ(Z ∩ U, Sym(𝒞)) ⟶ Γ(Z ∩ U, Sym(𝒞_{Z/X})) ⟶ Γ(Z ∩ U, 𝒞_{Z/X,*})` of the
 embedding `C_ZX ⟶ N` over an affine open `U` of `X`. -/
 abbrev normalConeEmbeddingRingHom (U : X.affineOpens) :
-    (Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf
         (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).right.obj.obj
         (op (i ⁻¹ᵁ U.val)) ⟶
       (Stacks.Conormal.conormalAlgebraSheaf i).right.obj.obj (op (i ⁻¹ᵁ U.val)) :=
-  (Scheme.Modules.symmetricAlgebraSheafMap Z
+  (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap Z
       (VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection).right.hom.app
       (op (i ⁻¹ᵁ U.val)) ≫
     (Stacks.Conormal.conormalSymmetricAlgebraSheafHom i).right.hom.app (op (i ⁻¹ᵁ U.val))
@@ -414,24 +414,24 @@ theorem normalConeChart_normalConeEmbedding_toCompletion (U : X.affineOpens) :
     (Stacks.Conormal.isQuasicoherent_conormalAlgebraSheaf i)
     (Stacks.Conormal.conormalSymmetricAlgebraSheafHom i) (subschemeAffineOpen i U)
   have e2 := Stacks.RelativeSpec.chart_relativeSpectrumMapOfAlgebraHom
-    ⟨Z, Scheme.Modules.symmetricAlgebraSheaf Z
+    ⟨Z, AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z
       (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)⟩
     (Stacks.Conormal.normalBundleAlgebra i) inferInstance
-    (Scheme.Modules.symmetricAlgebraSheafMap Z
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap Z
       (VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection)
     (subschemeAffineOpen i U)
   rw [Stacks.RelativeSpec.relativeSpectrumMapOfAlgebraHom_eq] at e2
   have e2' : (Stacks.RelativeSpec.gluedSpectrum (Stacks.Conormal.normalBundleSituation i)).chart
-        (subschemeAffineOpen i U) ≫ (Scheme.Modules.vectorBundleMap Z
+        (subschemeAffineOpen i U) ≫ (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z
           (VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection).left =
-      Spec.map ((Scheme.Modules.symmetricAlgebraSheafMap Z
+      Spec.map ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap Z
           (VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection).right.hom.app
           (op (i ⁻¹ᵁ U.val))) ≫
-        (Stacks.RelativeSpec.gluedSpectrum ⟨Z, Scheme.Modules.symmetricAlgebraSheaf Z
+        (Stacks.RelativeSpec.gluedSpectrum ⟨Z, AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z
           (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)⟩).chart
           (subschemeAffineOpen i U) :=
     (congrArg (fun f => _ ≫ Over.Hom.left f)
-      (Scheme.Modules.vectorBundleMap_eq_relativeSpecMapOfAlgebraHom (X := Z)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_eq_relativeSpecMapOfAlgebraHom (X := Z)
         (f := (VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection))).trans
       e2
   have e1' : normalConeChart i U ≫ Stacks.Conormal.normalConeToNormalBundle i =
@@ -488,7 +488,7 @@ theorem exists_conormalSymmetricSectionsEquiv_ι_eq_classOfPow {x : Γ(X, U.val)
         classOfPow _ 1 ⟨x, by simpa using hx⟩ := by
   have := isIso_conormalDegreeOneSurjection_ofIsRegularImmersion i hi
   set σ := (VirtualNormalBundle.ofIsRegularImmersion i hi).conormalDegreeOneSurjection
-  set y := (affineSectionsEquiv i U inferInstance).equiv 1
+  set y := (AlgebraicGeometry.affineSectionsEquiv i U inferInstance).equiv 1
     (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) 1
       ⟨x, by simpa [AssociatedGraded.ring_power_eq] using hx⟩)
   refine ⟨(inv σ).app (i ⁻¹ᵁ U.val) y, ?_⟩
@@ -612,7 +612,7 @@ theorem completionChartRingHom_reesAwayMk_zero
     (E := dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)
     (isAffineOpen_centrePreimage i U) s
   have h4 : (normalConeEmbeddingRingHom i hi U).hom
-      (((Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf
+      (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf
         (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).hom.hom.app
           (op (i ⁻¹ᵁ U.val))).hom s) =
       ((Stacks.Conormal.conormalAlgebraSheaf i).hom.hom.app (op (i ⁻¹ᵁ U.val))).hom s :=
@@ -814,7 +814,7 @@ theorem normalConeChart_normalConeToExceptionalDivisor_subschemeι :
 abbrev completionChartAwayHom :
     CommRingCat.of (HomogeneousLocalization.Away (centreReesGrading i U)
         (infinityReesCoordinate i U)) ⟶
-      (Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf
         (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).right.obj.obj
         (op (i ⁻¹ᵁ U.val)) :=
   CommRingCat.ofHom (HomogeneousLocalization.map
@@ -828,7 +828,7 @@ abbrev completionChartAwayHom :
       (R := HomogeneousLocalization.Away ((completionAlgebra (dualSheaf
         (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).grading (i ⁻¹ᵁ U.val))
         (Stacks.ProjectiveCompletion.infinitySection _ (i ⁻¹ᵁ U.val)))
-      (S := ((Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf
+      (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf
         (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle)).right.obj.obj
           (op (i ⁻¹ᵁ U.val)) : CommRingCat))
       (Stacks.ProjectiveCompletion.chartRingEquiv

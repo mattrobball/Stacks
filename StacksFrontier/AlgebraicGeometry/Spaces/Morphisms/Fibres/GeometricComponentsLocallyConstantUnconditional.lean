@@ -51,17 +51,19 @@ compares them with those of the fibre product `X_U ×_U Spec k`, in which `b` is
 * [Stacks Project, Tag 0E0R](https://stacks.math.columbia.edu/tag/0E0R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The global functions of the fibre over a field-valued point, on both sites -/
 
@@ -74,44 +76,44 @@ reading the result on `F` (`AlgebraicGeometry.Space.globalFunctionsRelocalizeEqu
 constant `c` of the `k`-algebra of global functions of `F`. -/
 theorem globalFunctionsRelocalizeEquiv_globalFunctionsMap_relocalizeToYoneda
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : FieldValuedPoint B S hS Y)
-    (F : (BigFppfOver B (Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u)
+    (F : (BigFppfOver B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u)
     (hΛ : IsAlgebraicSpace B S hS
-      ((OverShriek.relocalizePresheafFunctor (p.siteObject B S hS Y).hom).obj F))
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor (p.siteObject B S hS Y).hom).obj F))
     (c : p.carrier) :
-    globalFunctionsRelocalizeEquiv B (Spec (.of p.carrier)) S p.contained hS
+    globalFunctionsRelocalizeEquiv B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS
         (p.siteObject B S hS Y).hom F
         (globalFunctionsMap B S hS
-          (ObjectProperty.homMk (OverShriek.relocalizeToYoneda (p.siteObject B S hS Y).hom F) :
+          (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda (p.siteObject B S hS Y).hom F) :
             (⟨_, hΛ⟩ : AlgebraicSpaces B S hS) ⟶ schemeSpace (p.siteObject B S hS Y))
           ((globalFunctionsYonedaRingEquiv B S hS (p.siteObject B S hS Y)).symm
-            ((Scheme.ΓSpecIso (.of p.carrier)).inv c))) =
-      algebraMap p.carrier (globalFunctions B (Spec (.of p.carrier)) p.contained F) c := by
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv c))) =
+      algebraMap p.carrier (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained F) c := by
   let a := (p.siteObject B S hS Y).hom
   let Λ' : AlgebraicSpaces B S hS := ⟨_, hΛ⟩
   let rTY : Λ' ⟶ schemeSpace (p.siteObject B S hS Y) :=
-    ObjectProperty.homMk (OverShriek.relocalizeToYoneda a F)
+    ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda a F)
   let ι : globalFunctions' B S hS (yoneda.obj (p.siteObject B S hS Y)) :=
     (globalFunctionsYonedaRingEquiv B S hS (p.siteObject B S hS Y)).symm
-      ((Scheme.ΓSpecIso (.of p.carrier)).inv c)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv c)
   refine Subtype.ext (funext fun V => ?_)
   rw [globalFunctionsRelocalizeEquiv_apply]
-  let ψ := relocalizeOverHom B (Spec (.of p.carrier)) S p.contained hS a
-    ((SmallEtale.toOver B (Spec (.of p.carrier)) p.contained F).obj V.unop)
+  let ψ := relocalizeOverHom B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS a
+    ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained F).obj V.unop)
   have hψ : yoneda.map ψ ≫ ((SmallEtale.inclusion B S hS (yoneda.obj (p.siteObject B S hS Y))).obj
       (idEtaleChart B S hS (p.siteObject B S hS Y))).hom =
       ((SmallEtale.inclusion B S hS Λ'.obj).obj
-        ((SmallEtale.relocalizeEquivalence B (Spec (.of p.carrier)) S p.contained hS a
+        ((SmallEtale.relocalizeEquivalence B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS a
           F).functor.obj V.unop)).hom ≫ rTY.hom := by
     ext W x
     exact Over.OverMorphism.ext rfl
   refine (globalFunctionsMap_val_chart B S hS rTY (idEtaleChart B S hS _)
-    ((SmallEtale.relocalizeEquivalence B (Spec (.of p.carrier)) S p.contained hS a
+    ((SmallEtale.relocalizeEquivalence B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS a
       F).functor.obj V.unop) ψ hψ ι).trans ?_
   have hc : ι.val (op (idEtaleChart B S hS (p.siteObject B S hS Y))) =
-      (Scheme.ΓSpecIso (.of p.carrier)).inv c :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv c :=
     (globalFunctionsYonedaRingEquiv_apply B S hS _ ι).symm.trans
       ((globalFunctionsYonedaRingEquiv B S hS _).apply_symm_apply _)
-  exact (congrArg (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op).hom hc).trans rfl
+  exact (congrArg (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op).hom hc).trans rfl
 
 variable {U : BigFppfOver B S hS} {P : AlgebraicSpaces B S hS} (g : P ⟶ schemeSpace U)
   (p : FieldValuedPoint B S hS (yoneda.obj U))
@@ -122,23 +124,23 @@ variable {U : BigFppfOver B S hS} {P : AlgebraicSpaces B S hS} (g : P ⟶ scheme
 the global functions of the fibre of `g` formed over the site of `Spec k`. -/
 theorem h0FibreRank_eq_toENat_rank_globalFunctions_fibreOverFieldValuedPoint :
     h0FibreRank B S hS g p = Cardinal.toENat (Module.rank p.carrier
-      (globalFunctions B (Spec (.of p.carrier)) p.contained
+      (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (fibreOverFieldValuedPoint B S hS g.hom p))) := by
   let F := fiberOverField B S hS g.hom p
   let β : yoneda.obj (p.siteObject B S hS _) ⟶ yoneda.obj U := yonedaEquiv.symm p.value
-  have hQ : IsAlgebraicSpace B S hS (pullback g.hom β) :=
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback g.hom β) :=
     isAlgebraicSpace_pullback B S hS g.hom β P.property (isAlgebraicSpace_yoneda B S hS _)
       (isAlgebraicSpace_yoneda B S hS U)
   let Q : AlgebraicSpaces B S hS := ⟨_, hQ⟩
   let E := extendFiberOverFieldIso B S hS g.hom p
   have hΛ : IsAlgebraicSpace B S hS
-      ((OverShriek.relocalizePresheafFunctor (p.siteObject B S hS _).hom).obj F) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor (p.siteObject B S hS _).hom).obj F) :=
     isAlgebraicSpace_of_iso B S hS E.symm hQ
   let Λ : AlgebraicSpaces B S hS := ⟨_, hΛ⟩
   let I : Λ ≅ Q := (ObjectProperty.fullyFaithfulι _).preimageIso E
   let snd : Q ⟶ schemeSpace (p.siteObject B S hS _) := ObjectProperty.homMk (pullback.snd g.hom β)
   have hI : I.hom ≫ snd =
-      ObjectProperty.homMk (OverShriek.relocalizeToYoneda (p.siteObject B S hS _).hom F) :=
+      ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda (p.siteObject B S hS _).hom F) :=
     ObjectProperty.hom_ext _ (extendFiberOverFieldIso_hom_snd B S hS g.hom p)
   have hw : β = (schemeSpaceMap p.value).hom := by
     rw [schemeSpaceMap_hom, Equiv.symm_apply_eq]
@@ -151,22 +153,22 @@ theorem h0FibreRank_eq_toENat_rank_globalFunctions_fibreOverFieldValuedPoint :
       pullback.snd g.hom (schemeSpaceMap p.value).hom
     exact (pullback.lift_snd _ _ _).trans (Category.comp_id _)
   let σ : globalFunctions' B S hS (h0Fibre B S hS g p).obj ≃+*
-      globalFunctions B (Spec (.of p.carrier)) p.contained F :=
+      globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained F :=
     ((globalFunctionsMapEquiv B S hS J).symm.trans (globalFunctionsMapEquiv B S hS I)).trans
-      (globalFunctionsRelocalizeEquiv B (Spec (.of p.carrier)) S p.contained hS
+      (globalFunctionsRelocalizeEquiv B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS
         (p.siteObject B S hS _).hom F)
   have hσ : σ.toRingHom.comp (h0FibreAlgebraMap B S hS g p) =
       baseToGlobalFunctions p.carrier B p.contained F := by
     refine RingHom.ext fun c => ?_
     let ι : globalFunctions' B S hS (schemeSpace (p.siteObject B S hS _)).obj :=
       (globalFunctionsYonedaRingEquiv B S hS (p.siteObject B S hS _)).symm
-        ((Scheme.ΓSpecIso (.of p.carrier)).inv c)
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv c)
     have h1 : (globalFunctionsMapEquiv B S hS J).symm
         (globalFunctionsMap B S hS (h0FibreProj B S hS g p) ι) =
           globalFunctionsMap B S hS snd ι := by
       rw [RingEquiv.symm_apply_eq, ← hJ, globalFunctionsMap_comp]
       rfl
-    change globalFunctionsRelocalizeEquiv B (Spec (.of p.carrier)) S p.contained hS
+    change globalFunctionsRelocalizeEquiv B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS
         (p.siteObject B S hS _).hom F (globalFunctionsMap B S hS I.hom
           ((globalFunctionsMapEquiv B S hS J).symm
             (globalFunctionsMap B S hS (h0FibreProj B S hS g p) ι))) = _
@@ -214,9 +216,9 @@ theorem isLocallyConstant_numberGeometricConnectedComponents
     intro v
     obtain ⟨q, hq⟩ := exists_geometricRepresentative B S hS (yoneda.obj W) (e.symm v)
     have : IsAlgClosed q.val.carrier := q.property
-    have hredq : HasEtaleLocalProperty B (Spec (.of q.val.carrier)) q.val.contained
+    have hredq : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of q.val.carrier)) q.val.contained
         (fibreOverFieldValuedPoint B S hS g.hom q.val)
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T) := by
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T) := by
       have hw : IsGeometricallyReducedFibreAt B S hS (pullback.snd f V.obj.hom) P.property hW
           q.image := by
         change q.image ∈ geometricallyReducedFibreLocus B S hS _ _ _
@@ -254,3 +256,4 @@ end LocallyConstant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

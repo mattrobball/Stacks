@@ -86,9 +86,10 @@ source as `u_φ ∘ u_n` appear in the reverse textual order below.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
 
 universe u
 
@@ -159,7 +160,7 @@ theorem componentSiteFunctor_comp_eq {m n : SimplexCategory} (φ : m ⟶ n) :
 /-- The functor attached to a simplicial degree is a morphism of sites from the site of that
 degree to the augmentation site, being a composite of two such. -/
 theorem componentSiteFunctor_isMorphismOfSites (n : SimplexCategory) :
-    (a.componentSiteFunctor n).IsMorphismOfSites K (C.coverage n).toGrothendieck :=
+    (Functor.IsMorphismOfSites (a.componentSiteFunctor n) K (C.coverage n).toGrothendieck) :=
   a.isMorphismOfSites.comp
     (C.isMorphismOfSites (SimplexCategory.const (SimplexCategory.mk 0) n 0))
 
@@ -234,3 +235,4 @@ end SimplicialSite
 end CategoryTheory
 
 end
+end Stacks

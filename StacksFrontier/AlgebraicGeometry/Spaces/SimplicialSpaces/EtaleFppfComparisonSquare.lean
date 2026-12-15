@@ -55,28 +55,30 @@ simplicial degrees.
 * [Stacks Project, Section 0DE7](https://stacks.math.columbia.edu/tag/0DE7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Pseudofunctor (CoGrothendieck)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Pseudofunctor (CoGrothendieck)
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 open EtaleComponent
 
 /-- The localization functor of the fppf total site, after the comparison of the two
 presentations of that site, computes underlying morphisms of algebraic spaces. -/
-theorem totalForget_map_toAssociatedTotal_left {X Y : Grothendieck (SimplicialOver.slices A.left)}
+theorem totalForget_map_toAssociatedTotal_left {X Y : Grothendieck (CategoryTheory.SimplicialOver.slices A.left)}
     (g : X ⟶ Y) :
-    ((SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
-      ((SimplicialOver.toAssociatedTotal A.left A.hom).map g)).left = g.fiber.left := by
-  have h := Functor.congr_hom (SimplicialOver.toAssociatedTotal_comp_totalForget A.left A.hom) g
+    ((CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
+      ((CategoryTheory.SimplicialOver.toAssociatedTotal A.left A.hom).map g)).left = g.fiber.left := by
+  have h := Functor.congr_hom (CategoryTheory.SimplicialOver.toAssociatedTotal_comp_totalForget A.left A.hom) g
   have h' := congrArg Over.Hom.left h
   rw [Over.comp_left, Over.comp_left, Over.eqToHom_left, Over.eqToHom_left,
     augmentationFunctor_map_left] at h'
@@ -86,7 +88,7 @@ theorem totalForget_map_toAssociatedTotal_left {X Y : Grothendieck (SimplicialOv
 computes the underlying morphism of algebraic spaces of a morphism of `U_étale`. -/
 theorem totalForget_map_etaleToFppfTotal_left
     {X Y : CoGrothendieck (etaleSimplicialSite A).totalPseudofunctor} (f : X ⟶ Y) :
-    ((SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
+    ((CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
       ((etaleToFppfTotal A).map f)).left = etaleTotalHomLeft A f :=
   totalForget_map_toAssociatedTotal_left A ((etaleToSlicesTotal A).map f)
 
@@ -97,7 +99,7 @@ variable {A}
 /-- The object `(k, V ×_X U_k)` of `U_étale` attached to an object `V` étale over `X`. -/
 abbrev etaleBaseTotal (k : SimplexCategory) (V : SpacesEtale B S hS A.right) :
     (etaleSimplicialSite A).situation.totalCategory :=
-  (SimplicialSiteSituation.componentFunctor (etaleSimplicialSite A).situation k).obj
+  (CategoryTheory.SimplicialSiteSituation.componentFunctor (etaleSimplicialSite A).situation k).obj
     (EtaleComponent.baseObj k V)
 
 /-- Its image `V ×_X U_k / U_k` in the fppf total site. -/
@@ -107,7 +109,7 @@ abbrev fppfBaseTotal (k : SimplexCategory) (V : SpacesEtale B S hS A.right) :
 
 /-- The projection `V ×_X U_k ⟶ V`, over `X`. -/
 def fppfBaseProjection (k : SimplexCategory) (V : SpacesEtale B S hS A.right) :
-    (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).obj (fppfBaseTotal k V) ⟶
+    (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).obj (fppfBaseTotal k V) ⟶
       (SpacesEtale.inclusion B S hS A.right).obj V :=
   Over.homMk ((spacesBaseChange B S hS (A.hom.app (op k))).projection.app V)
     ((spacesBaseChange B S hS (A.hom.app (op k))).isPullback V).w
@@ -117,7 +119,7 @@ def fppfBaseProjection (k : SimplexCategory) (V : SpacesEtale B S hS A.right) :
 product. -/
 def fppfToBaseHom (c : (fppfTotalSituation A).totalCategory) {k : SimplexCategory}
     (β : c.base ⟶ op k) (V : SpacesEtale B S hS A.right)
-    (f : (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).obj c ⟶
+    (f : (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).obj c ⟶
       (SpacesEtale.inclusion B S hS A.right).obj V) :
     c ⟶ fppfBaseTotal k V := by
   let pb := (spacesBaseChange B S hS (A.hom.app (op k))).isPullback V
@@ -141,14 +143,14 @@ theorem totalForget_map_mk_left {b b' : SimplexCategoryᵒᵖ}
     {W : Over ((fppfHypercover A).obj b |>.obj PUnit.unit)}
     {W' : Over ((fppfHypercover A).obj b' |>.obj PUnit.unit)} (β : b ⟶ b')
     (α : (Over.map (((fppfHypercover A).map β).φ PUnit.unit)).obj W ⟶ W') :
-    ((SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
+    ((CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
       (⟨β, CategoryTheory.Sigma.SigmaHom.mk α⟩ :
         (⟨b, ⟨PUnit.unit, W⟩⟩ : (fppfTotalSituation A).totalCategory) ⟶
           ⟨b', ⟨PUnit.unit, W'⟩⟩)).left =
       α.left.left := by
-  simp only [SimplicialSemiRepresentable.totalForget, Grothendieck.functorFromOfEq, Over.comp_left]
+  simp only [CategoryTheory.SimplicialSemiRepresentable.totalForget, CategoryTheory.Grothendieck.functorFromOfEq, Over.comp_left]
   exact (congrArg (fun t ↦ Over.Hom.left t ≫ α.left.left)
-    (eqToHom_app (SimplicialSemiRepresentable.totalForget_fib_eq (fppfHypercover A) β)
+    (eqToHom_app (CategoryTheory.SimplicialSemiRepresentable.totalForget_fib_eq (fppfHypercover A) β)
       ⟨PUnit.unit, W⟩)).trans (Category.id_comp _)
 
 /-- The localization functor on a morphism into `V ×_X U_k / U_k` given by its fibre component,
@@ -158,7 +160,7 @@ private theorem totalForget_map_mk_comp_projection_left {b : SimplexCategoryᵒ�
     {W : Over ((fppfHypercover A).obj b |>.obj PUnit.unit)} (β : b ⟶ op k)
     (α : (Over.map (((fppfHypercover A).map β).φ PUnit.unit)).obj W ⟶
       (fppfBaseTotal k V).fiber.2) :
-    ((SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
+    ((CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
         (⟨β, CategoryTheory.Sigma.SigmaHom.mk α⟩ :
           (⟨b, ⟨PUnit.unit, W⟩⟩ : (fppfTotalSituation A).totalCategory) ⟶ fppfBaseTotal k V) ≫
       fppfBaseProjection k V).left = α.left.left ≫ (fppfBaseProjection k V).left :=
@@ -167,9 +169,9 @@ private theorem totalForget_map_mk_comp_projection_left {b : SimplexCategoryᵒ�
 /-- The localization functor `fppfToBaseHom` against the projection is the given morphism. -/
 theorem totalForget_map_fppfToBaseHom_comp (c : (fppfTotalSituation A).totalCategory)
     {k : SimplexCategory} (β : c.base ⟶ op k) (V : SpacesEtale B S hS A.right)
-    (f : (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).obj c ⟶
+    (f : (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).obj c ⟶
       (SpacesEtale.inclusion B S hS A.right).obj V) :
-    (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map (fppfToBaseHom c β V f) ≫
+    (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map (fppfToBaseHom c β V f) ≫
       fppfBaseProjection k V = f := by
   obtain ⟨b, ⟨⟨⟩, W⟩⟩ := c
   refine Over.OverMorphism.ext ?_
@@ -180,9 +182,9 @@ theorem totalForget_map_fppfToBaseHom_comp (c : (fppfTotalSituation A).totalCate
 with the projection to `V`**: they are factorizations through a fibre product. -/
 theorem fppfToBase_hom_ext {c : (fppfTotalSituation A).totalCategory} {k : SimplexCategory}
     {V : SpacesEtale B S hS A.right} (g g' : c ⟶ fppfBaseTotal k V) (hb : g.base = g'.base)
-    (hl : (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map g ≫
+    (hl : (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map g ≫
         fppfBaseProjection k V =
-      (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map g' ≫
+      (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map g' ≫
         fppfBaseProjection k V) : g = g' := by
   obtain ⟨b, ⟨⟨⟩, W⟩⟩ := c
   obtain ⟨β, φ⟩ := g
@@ -206,8 +208,8 @@ theorem fppfToBase_hom_ext {c : (fppfTotalSituation A).totalCategory} {k : Simpl
 map `ψ : [k] ⟶ [m]` is compatible with the projections to `V`. -/
 theorem totalForget_map_cart_comp_projection {k m : SimplexCategory} (ψ : k ⟶ m)
     (V : SpacesEtale B S hS A.right) :
-    (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map ((etaleToFppfTotal A).map
-        ((SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A) ψ).app
+    (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map ((etaleToFppfTotal A).map
+        ((CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A) ψ).app
           (EtaleComponent.baseObj k V))) ≫ fppfBaseProjection k V = fppfBaseProjection m V :=
   Over.OverMorphism.ext ((congrArg (· ≫ (fppfBaseProjection k V).left)
     (totalForget_map_etaleToFppfTotal_left A _)).trans
@@ -221,8 +223,8 @@ theorem totalForget_map_ι_comp_projection {k : SimplexCategory}
     (g : (EtaleComponent.baseObj k V' : EtaleComponent A k) ⟶ EtaleComponent.baseObj k V)
     (hg : g.hom.hom.left ≫ (spacesBaseChange B S hS (A.hom.app (op k))).projection.app V =
       (spacesBaseChange B S hS (A.hom.app (op k))).projection.app V' ≫ f.hom.left) :
-    (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map ((etaleToFppfTotal A).map
-        ((SimplicialSiteSituation.componentFunctor (etaleSimplicialSite A).situation k).map g)) ≫
+    (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map ((etaleToFppfTotal A).map
+        ((CategoryTheory.SimplicialSiteSituation.componentFunctor (etaleSimplicialSite A).situation k).map g)) ≫
       fppfBaseProjection k V =
     fppfBaseProjection k V' ≫ (SpacesEtale.inclusion B S hS A.right).map f :=
   Over.OverMorphism.ext ((congrArg (· ≫ (fppfBaseProjection k V).left)
@@ -249,19 +251,19 @@ variable (A)
 /-- The localization functor `V/U_n ↦ V/X` from the fppf total site to `(Spaces/X)_fppf` is
 continuous. -/
 instance totalForget_isContinuous_fppfTopology :
-    (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).IsContinuous
+    (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).IsContinuous
       (fppfTotalSituation A).totalTopology ((fppfTopology B S hS).over A.right) := by
   rw [← fppfPretopology_toGrothendieck B S hS]
-  exact SimplicialSemiRepresentable.totalForget_isContinuous
+  exact CategoryTheory.SimplicialSemiRepresentable.totalForget_isContinuous
     ((fppfPretopology B S hS).toGrothendieck.over A.right) (fppfHypercover A)
 
 /-- The localization functor `V/U_n ↦ V/X` from the fppf total site to `(Spaces/X)_fppf` is
 cocontinuous. -/
 instance totalForget_isCocontinuous_fppfTopology :
-    (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).IsCocontinuous
+    (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).IsCocontinuous
       (fppfTotalSituation A).totalTopology ((fppfTopology B S hS).over A.right) := by
   rw [← fppfPretopology_toGrothendieck B S hS]
-  exact SimplicialSemiRepresentable.totalForget_isCocontinuous
+  exact CategoryTheory.SimplicialSemiRepresentable.totalForget_isCocontinuous
     ((fppfPretopology B S hS).toGrothendieck.over A.right) (fppfHypercover A)
 
 /-- **The augmentation `a_fppf : Sh((Spaces/U)_{fppf,total}) → Sh((Spaces/X)_fppf)`** of
@@ -271,16 +273,16 @@ def fppfAugmentationTypesMorphism :
     MorphismOfTopoi (Sheaf (fppfTotalSituation A).totalTopology (Type (u + 1)))
       (Sheaf ((fppfTopology B S hS).over A.right) (Type (u + 1))) where
   pushforward :=
-    (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).sheafPushforwardCocontinuous
+    (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).sheafPushforwardCocontinuous
       (Type (u + 1)) (fppfTotalSituation A).totalTopology ((fppfTopology B S hS).over A.right)
   inverseImage :=
-    (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).sheafPushforwardContinuous
+    (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).sheafPushforwardContinuous
       (Type (u + 1)) (fppfTotalSituation A).totalTopology ((fppfTopology B S hS).over A.right)
-  adj := (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).sheafAdjunctionCocontinuous
+  adj := (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).sheafAdjunctionCocontinuous
     (Type (u + 1)) (fppfTotalSituation A).totalTopology ((fppfTopology B S hS).over A.right)
   preservesFiniteLimits :=
-    Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _
-      (SimplicialSemiRepresentable.totalForget (fppfHypercover A)) (Type (u + 1))
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _
+      (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)) (Type (u + 1))
 
 /-! ### The square of Stacks 0DH5 on direct images -/
 
@@ -288,7 +290,7 @@ def fppfAugmentationTypesMorphism :
 `U_étale`. -/
 abbrev etaleAugmentationDiagram
     (F : Sheaf (etaleSimplicialSite A).situation.totalTopology (Type (u + 1))) :=
-  SimplicialSiteSituation.Augmentation.pushforwardDiagram (etaleSimplicialSite A).situation
+  CategoryTheory.SimplicialSiteSituation.Augmentation.pushforwardDiagram (etaleSimplicialSite A).situation
     (Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
     (etaleAugmentation A) F
 
@@ -307,9 +309,9 @@ def fppfAugmentationConeLeg (G : Sheaf (fppfTotalSituation A).totalTopology (Typ
     fppfAugmentationComposite A G ⟶
       (etaleAugmentationDiagram A ((etaleFppfComparisonMorphism A).pushforward.obj G)).obj k :=
   ⟨{ app := fun V ↦
-        ((SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op.ran.obj G.obj).map
+        ((CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op.ran.obj G.obj).map
             (fppfBaseProjection k V.unop).op ≫
-          ((SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op.ranCounit.app
+          ((CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op.ranCounit.app
             G.obj).app (op (fppfBaseTotal k V.unop))
      naturality := fun V₁ V₂ f ↦ by
         have hg := transition_map_augmentationFunctor (A := A)
@@ -320,10 +322,10 @@ def fppfAugmentationConeLeg (G : Sheaf (fppfTotalSituation A).totalTopology (Typ
           (by
             rw [hg]
             exact (spacesBaseChange B S hS (A.hom.app (op k))).projection.naturality f.unop)
-        change ((SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op.ran.obj G.obj).map
+        change ((CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op.ran.obj G.obj).map
             ((SpacesEtale.inclusion B S hS A.right).map f.unop).op ≫ _ =
           _ ≫ G.obj.map ((etaleToFppfTotal A).map
-            ((SimplicialSiteSituation.componentFunctor (etaleSimplicialSite A).situation k).map
+            ((CategoryTheory.SimplicialSiteSituation.componentFunctor (etaleSimplicialSite A).situation k).map
               ((EtaleComponent.transition (SimplexCategory.const (SimplexCategory.mk 0) k 0)).map
                 (EtaleComponent.augmentationFunctor.map f.unop)))).op
         exact ranObj_map_comp_counit _ _ _ _ _ _ key }⟩
@@ -336,22 +338,22 @@ theorem etaleAugmentationDiagram_map_hom_app
     (F : Sheaf (etaleSimplicialSite A).situation.totalTopology (Type (u + 1)))
     {m n : SimplexCategory} (φ : m ⟶ n) (V : (SpacesEtale B S hS A.right)ᵒᵖ) :
     ((etaleAugmentationDiagram A F).map φ).hom.app V =
-      F.obj.map ((SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A)
+      F.obj.map ((CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A)
         φ).app (EtaleComponent.baseObj m V.unop)).op := by
   have hinv :=
-    SimplicialSite.ContinuousAugmentation.transitionPushforwardIso_inv_app_hom_app_eq_eqToHom
+    CategoryTheory.SimplicialSite.ContinuousAugmentation.transitionPushforwardIso_inv_app_hom_app_eq_eqToHom
       (etaleAugmentation A) φ
-      ((SimplicialSiteSituation.restrict (etaleSimplicialSite A).situation n).obj F) V rfl
+      ((CategoryTheory.SimplicialSiteSituation.restrict (etaleSimplicialSite A).situation n).obj F) V rfl
   have hhi := congrArg (fun t ↦ t.hom.app V)
-    ((SimplicialSiteSituation.Augmentation.transitionPushforwardIso
+    ((CategoryTheory.SimplicialSiteSituation.Augmentation.transitionPushforwardIso
       (etaleSimplicialSite A).situation _ _ (etaleAugmentation A) φ).hom_inv_id_app
-        ((SimplicialSiteSituation.restrict (etaleSimplicialSite A).situation n).obj F))
+        ((CategoryTheory.SimplicialSiteSituation.restrict (etaleSimplicialSite A).situation n).obj F))
   simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app,
     ObjectProperty.FullSubcategory.id_hom, NatTrans.id_app] at hhi
   rw [hinv] at hhi
   have h₂ := (Category.comp_id _).symm.trans hhi
   refine Eq.trans ?_ ((congrArg (fun t ↦ F.obj.map
-      ((SimplicialSiteSituation.continuousInclusionTransition
+      ((CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition
         (etaleSimplicialSite A) φ).app (EtaleComponent.baseObj m V.unop)).op ≫ t) h₂).trans
       (Category.comp_id _))
   rfl
@@ -364,7 +366,7 @@ theorem etaleAugmentationDiagram_comparison_map_hom_app
     ((etaleAugmentationDiagram A ((etaleFppfComparisonMorphism A).pushforward.obj G)).map
         φ).hom.app V =
       ((etaleFppfComparisonMorphism A).pushforward.obj G).obj.map
-        ((SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A) φ).app
+        ((CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A) φ).app
           (EtaleComponent.baseObj m V.unop)).op :=
   etaleAugmentationDiagram_map_hom_app A ((etaleFppfComparisonMorphism A).pushforward.obj G) φ V
 
@@ -378,9 +380,9 @@ theorem fppfAugmentationConeLeg_comp_app
           φ).hom.app V =
       (fppfAugmentationConeLeg G n).hom.app V := by
   rw [etaleAugmentationDiagram_comparison_map_hom_app A G φ V]
-  have key : (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
+  have key : (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map
       ((etaleToFppfTotal A).map
-        ((SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A) φ).app
+        ((CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A) φ).app
           (EtaleComponent.baseObj m V.unop))) ≫ fppfBaseProjection m V.unop =
       fppfBaseProjection n V.unop ≫ 𝟙 _ :=
     (totalForget_map_cart_comp_projection φ V.unop).trans (Category.comp_id _).symm
@@ -412,10 +414,10 @@ cosimplicial object of the category of objects of the fppf total site over `V/X`
 transitions are the images of the Cartesian arrows of `U_étale`. -/
 def fppfBaseArrows (V : SpacesEtale B S hS A.right) :
     SimplexCategory ⥤ StructuredArrow (op ((SpacesEtale.inclusion B S hS A.right).obj V))
-      (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op where
+      (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op where
   obj k := StructuredArrow.mk (fppfBaseProjection k V).op
   map {k m} ψ := StructuredArrow.homMk ((etaleToFppfTotal A).map
-      ((SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A) ψ).app
+      ((CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition (etaleSimplicialSite A) ψ).app
         (EtaleComponent.baseObj k V))).op
       (congrArg Quiver.Hom.op (totalForget_map_cart_comp_projection ψ V))
   map_id k := by
@@ -436,7 +438,7 @@ total site over `V/X`, in the simplicial degree of `c`: the factorization of `c`
 `V ×_X U_n / U_n`. -/
 abbrev fppfBaseArrowsFactor {V : SpacesEtale B S hS A.right}
     (j : StructuredArrow (op ((SpacesEtale.inclusion B S hS A.right).obj V))
-      (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op) :
+      (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op) :
     CostructuredArrow (fppfBaseArrows V) j :=
   CostructuredArrow.mk (Y := j.right.unop.base.unop)
     (StructuredArrow.homMk (fppfToBaseHom j.right.unop (𝟙 _) V j.hom.unop).op
@@ -447,9 +449,9 @@ abbrev fppfBaseArrowsFactor {V : SpacesEtale B S hS A.right}
 the base change in the simplicial degree of the object. -/
 theorem nonempty_hom_fppfBaseArrowsFactor {V : SpacesEtale B S hS A.right}
     {j : StructuredArrow (op ((SpacesEtale.inclusion B S hS A.right).obj V))
-      (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op}
+      (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).op}
     (Q : CostructuredArrow (fppfBaseArrows V) j) : Nonempty (Q ⟶ fppfBaseArrowsFactor j) := by
-  have hw : (SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map Q.hom.right.unop ≫
+  have hw : (CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)).map Q.hom.right.unop ≫
       fppfBaseProjection Q.left V = j.hom.unop :=
     congrArg Quiver.Hom.unop (StructuredArrow.w Q.hom)
   refine ⟨CostructuredArrow.homMk Q.hom.right.unop.base.unop ?_⟩
@@ -495,7 +497,7 @@ def fppfAugmentationConeIsLimitApp
       ((sheafToPresheaf _ _).mapCone (fppfAugmentationCone G))) :=
   IsLimit.ofIsoLimit ((IsLimit.postcomposeHomEquiv (fppfBaseArrowsDiagramIso G V) _).symm
     ((Functor.Initial.isLimitWhiskerEquiv (fppfBaseArrows V.unop) _).symm
-      ((SimplicialSemiRepresentable.totalForget
+      ((CategoryTheory.SimplicialSemiRepresentable.totalForget
           (fppfHypercover A)).op.isPointwiseRightKanExtensionRanCounit
         G.obj (op ((SpacesEtale.inclusion B S hS A.right).obj V.unop)))))
     (Cone.ext (Iso.refl _) fun _ ↦ (Category.comp_id _).trans (Category.id_comp _).symm)
@@ -513,12 +515,12 @@ theorem fppfAugmentationConeLeg_naturality
     (fppfSpacesEtaleMorphism A.right).pushforward.map
         ((fppfAugmentationTypesMorphism A).pushforward.map f) ≫ fppfAugmentationConeLeg G' k =
       fppfAugmentationConeLeg G k ≫
-        (SimplicialSiteSituation.Augmentation.componentPushforward
+        (CategoryTheory.SimplicialSiteSituation.Augmentation.componentPushforward
           (etaleSimplicialSite A).situation (Cat.of (SpacesEtale B S hS A.right))
           (SpacesEtale.topology B S hS A.right) (etaleAugmentation A) k).map
           ((etaleFppfComparisonMorphism A).pushforward.map f) := by
   refine ObjectProperty.hom_ext _ (NatTrans.ext (funext fun V ↦ ?_))
-  let L := SimplicialSemiRepresentable.totalForget (fppfHypercover A)
+  let L := CategoryTheory.SimplicialSemiRepresentable.totalForget (fppfHypercover A)
   have h₁ := (L.op.ran.map f.hom).naturality (fppfBaseProjection k V.unop).op
   have h₂ := NatTrans.congr_app (L.op.ranCounit.naturality f.hom) (op (fppfBaseTotal k V.unop))
   change (L.op.ran.map f.hom).app _ ≫ (L.op.ran.obj G'.obj).map (fppfBaseProjection k V.unop).op ≫
@@ -549,7 +551,7 @@ def fppfComparisonSquarePushforwardIso :
         (limit.isLimit _) k
       have e₂ := (fppfAugmentationConeIsLimit G).conePointUniqueUpToIso_hom_comp
         (limit.isLimit _) k
-      have e₃ := SimplicialSiteSituation.Augmentation.pushforward_map_comp_projection
+      have e₃ := CategoryTheory.SimplicialSiteSituation.Augmentation.pushforward_map_comp_projection
         (etaleSimplicialSite A).situation (Cat.of (SpacesEtale B S hS A.right))
         (SpacesEtale.topology B S hS A.right) (etaleAugmentation A)
         ((etaleFppfComparisonMorphism A).pushforward.map f) k
@@ -575,3 +577,4 @@ def fppfComparisonSquareInverseImageIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -144,10 +144,10 @@ The relative singular subscheme of a fibre is the inverse image of `Sing(f)`
 a scheme over a field, flat and locally of finite presentation, equidimensional of dimension one
 — that subscheme cuts out the nonsmooth locus ([Stacks, Tag 0C3K]). -/
 public theorem mem_relativeSingular_iff_not_smoothAt_fiber {X S : Scheme.{u}} (f : X ⟶ S)
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f) (x : X) :
-    x ∈ Set.range (relativeSingularIdeal f).subschemeι.base ↔
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) (x : X) :
+    x ∈ Set.range (AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base ↔
       ¬ InfinitesimalLifting.SmoothAt (f.fiberToSpecResidueField (f x)) (f.asFiber x) := by
-  obtain ⟨hflat, hlfp, hrd, -⟩ := (isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf
+  obtain ⟨hflat, hlfp, hrd, -⟩ := (AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf
   have : Flat f := hflat
   have : LocallyOfFinitePresentation f := hlfp
   have : LocallyOfFiniteType f := inferInstance
@@ -156,20 +156,20 @@ public theorem mem_relativeSingular_iff_not_smoothAt_fiber {X S : Scheme.{u}} (f
     dsimp only [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
     infer_instance
   have := hLOFT
-  have hRD : RelativeDimension (f.fiberToSpecResidueField (f x)) 1 :=
+  have hRD : AlgebraicGeometry.RelativeDimension (f.fiberToSpecResidueField (f x)) 1 :=
     Stacks.Curves.relativeDimension_one_of_equidimensional ↥(S.residueField (f x))
       (f.fiberToSpecResidueField (f x)) hequi hdim
   have hfibmem : f.asFiber x ∈
-        Set.range (relativeSingularIdeal (f.fiberToSpecResidueField (f x))).subschemeι.base ↔
-      x ∈ Set.range (relativeSingularIdeal f).subschemeι.base := by
-    have hrange : Set.range ((relativeSingularIdeal f).comap (f.fiberι (f x))).subschemeι.base =
-        (f.fiberι (f x)).base ⁻¹' Set.range (relativeSingularIdeal f).subschemeι.base := by
+        Set.range (AlgebraicGeometry.relativeSingularIdeal (f.fiberToSpecResidueField (f x))).subschemeι.base ↔
+      x ∈ Set.range (AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base := by
+    have hrange : Set.range ((AlgebraicGeometry.relativeSingularIdeal f).comap (f.fiberι (f x))).subschemeι.base =
+        (f.fiberι (f x)).base ⁻¹' Set.range (AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base := by
       simp only [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.support_comap,
         TopologicalSpace.Closeds.coe_preimage]
-    rw [← relativeSingularIdeal_comap_fiberι f (f x), hrange, Set.mem_preimage,
+    rw [← AlgebraicGeometry.relativeSingularIdeal_comap_fiberι f (f x), hrange, Set.mem_preimage,
       show (f.fiberι (f x)).base (f.asFiber x) = x from by simp]
   rw [← hfibmem]
-  exact mem_fittingIdeal_relativeDifferentials_iff_not_smoothAt
+  exact AlgebraicGeometry.mem_fittingIdeal_relativeDifferentials_iff_not_smoothAt
     (f.fiberToSpecResidueField (f x)) 1 hRD (f.asFiber x)
 
 /-- **A singular point of a fibre of an at-worst-nodal family of relative dimension one is a
@@ -187,28 +187,28 @@ which is the same separability carried to the fibre's own residue field by
 `AlgebraicGeometry.nonempty_fiberResidueFieldAlgEquiv`. Tag 0C4E then gives depth one and the
 Fitting-ideal condition, which is condition (5) of Tag 0C4D. -/
 public theorem isNode_asFiber_of_mem_relativeSingular {X S : Scheme.{u}} (f : X ⟶ S)
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f) {x : X}
-    (hx : x ∈ Set.range (relativeSingularIdeal f).subschemeι.base) :
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) {x : X}
+    (hx : x ∈ Set.range (AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base) :
     letI := f.fiberOverSpecResidueField (f x)
     Stacks.Curves.IsNode (S.residueField (f x)) (f.fiber (f x)) (f.asFiber x) := by
-  obtain ⟨hflat, hlfp, hrd, hfib⟩ := (isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf
+  obtain ⟨hflat, hlfp, hrd, hfib⟩ := (AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf
   have : Flat f := hflat
   have : LocallyOfFinitePresentation f := hlfp
   have : LocallyOfFiniteType f := inferInstance
-  have : Unramified ((relativeSingularIdeal f).subschemeι ≫ f) := hf.2
+  have : AlgebraicGeometry.Unramified ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι ≫ f) := hf.2
   obtain ⟨z, hz⟩ := hx
   subst hz
-  set x : X := (relativeSingularIdeal f).subschemeι.base z
+  set x : X := (AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base z
   let := f.fiberOverSpecResidueField (f x)
   let : Algebra ↥(S.residueField (f x)) ↥(X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra
   -- the residue field extension at `x` is separable: `Sing(f)` is unramified over `S`
   have hsepX : Algebra.IsSeparable ↥(S.residueField (f x)) ↥(X.residueField x) :=
     Stacks.Curves.isSeparable_residueField_of_unramified_comp f
-      (relativeSingularIdeal f).subschemeι z
+      (AlgebraicGeometry.relativeSingularIdeal f).subschemeι z
   -- hence `x` is a closed point of its fibre
   have hcl : IsClosed ({f.asFiber x} : Set (f.fiber (f x))) :=
-    isClosed_asFiber_of_isAlgebraic_residueField f x inferInstance
+    AlgebraicGeometry.isClosed_asFiber_of_isAlgebraic_residueField f x inferInstance
   obtain ⟨hequi, hdim⟩ := hrd (f x) ⟨f.asFiber x⟩
   obtain ⟨hlci, hZfib⟩ := hfib (f x)
   have hLOFT : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
@@ -229,7 +229,7 @@ public theorem isNode_asFiber_of_mem_relativeSingular {X S : Scheme.{u}} (f : X 
     ((Scheme.ΓSpecIso (.of ↥(S.residueField (f x)))).inv ≫
       (f.fiberToSpecResidueField (f x)).appTop ≫
         (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
-  obtain ⟨e⟩ := nonempty_fiberResidueFieldAlgEquiv f x
+  obtain ⟨e⟩ := AlgebraicGeometry.nonempty_fiberResidueFieldAlgEquiv f x
   have hsepF : Algebra.IsSeparable ↥(S.residueField (f x))
       ↥((f.fiber (f x)).residueField (f.asFiber x)) := AlgEquiv.Algebra.isSeparable e.symm
   -- Tag 0C4D, condition (5) implies condition (1)
@@ -252,12 +252,12 @@ by a base of finite type over the integers; that reduction is
 `Stacks.NodalEtaleLocalStructure.nonempty_standardNodalDiagram_of_mem_relativeSingular` is this
 statement with both discharged through it. -/
 public theorem nonempty_standardNodalDiagram_of_isNode_of_isGRing {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] (hf : IsAtWorstNodalOfRelativeDimensionOne f) (x : X)
+    [IsLocallyNoetherian S] (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) (x : X)
     (hG : IsGRing (S.presheaf.stalk (f x)))
     (hnode : letI := f.fiberOverSpecResidueField (f x)
       Stacks.Curves.IsNode (S.residueField (f x)) (f.fiber (f x)) (f.asFiber x)) :
     Nonempty (StandardNodalDiagram f x) := by
-  obtain ⟨hflat, hlfp, hrd, -⟩ := (isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf
+  obtain ⟨hflat, hlfp, hrd, -⟩ := (AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf
   have : Flat f := hflat
   have : LocallyOfFinitePresentation f := hlfp
   have : LocallyOfFiniteType f := inferInstance
@@ -268,7 +268,7 @@ public theorem nonempty_standardNodalDiagram_of_isNode_of_isGRing {X S : Scheme.
   have := hEt
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian eW
   have hpt : eW.base ((pullback.snd f eW).base t') = f.base x := by
-    have hc := congrArg (fun φ : (pullback f eW : Scheme.{u}) ⟶ S => φ.base t')
+    have hc := congrArg (fun φ : (Limits.pullback f eW : Scheme.{u}) ⟶ S => φ.base t')
       (pullback.condition (f := f) (g := eW))
     simp only [Scheme.Hom.comp_apply] at hc
     rw [← hc, ht']
@@ -310,8 +310,8 @@ and Artin approximation for the standard nodal family turns that formal datum in
 `nonempty_standardNodalDiagram_of_exists_algEquiv_adicCompletion`); the diagram then descends
 along the étale base change by `StandardNodalDiagram.compEtale`. -/
 public theorem nonempty_standardNodalDiagram_of_mem_relativeSingular {X S : Scheme.{u}}
-    (f : X ⟶ S) (hf : IsAtWorstNodalOfRelativeDimensionOne f) {x : X}
-    (hxsing : x ∈ Set.range (relativeSingularIdeal f).subschemeι.base) :
+    (f : X ⟶ S) (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) {x : X}
+    (hxsing : x ∈ Set.range (AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base) :
     Nonempty (StandardNodalDiagram f x) := by
   refine nonempty_standardNodalDiagram_of_finiteTypeOverInt ?_ f hf hxsing
   intro S' X' f' x' _ _ hLN _ hG hf' hx'
@@ -350,7 +350,7 @@ the source's own first step carries, is \
 `nonempty_standardNodalDiagram_of_mem_relativeSingular`, and the two agree by \
 `mem_relativeSingular_iff_not_smoothAt_fiber` ([Stacks, Tags 0C3I and 0C3K])"]
 public theorem nonempty_standardNodalDiagram_of_isAtWorstNodal {X S : Scheme.{u}} (f : X ⟶ S)
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f) {x : X}
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) {x : X}
     (hxsing : ¬ InfinitesimalLifting.SmoothAt (f.fiberToSpecResidueField (f x))
       (f.asFiber x)) :
     Nonempty (StandardNodalDiagram f x) :=

@@ -230,7 +230,7 @@ private lemma range_pow_eq_ker_of_deltaFunctor {R : Sheaf J RingCat.{w}} {A : Ty
     (α : End (𝟭 (SheafOfModules.{max u v} R))) (f : A)
     (obj : ℕ → SheafOfModules.{max u v} R) (map : ∀ n, obj (n + 1) ⟶ obj n)
     (h : Condition1 α obj map)
-    (D : DeltaFunctor (SheafOfModules.{max u v} R) (ModuleCat.{m} A)) (p n : ℕ)
+    (D : CategoryTheory.DeltaFunctor (SheafOfModules.{max u v} R) (ModuleCat.{m} A)) (p n : ℕ)
     (hscalar : ∀ (N : SheafOfModules.{max u v} R) (y : (D.functor p).obj N),
       ((D.functor p).map (α.asHom.app N)).hom y = f • y) :
     LinearMap.range (LinearMap.lsmul A

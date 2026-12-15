@@ -89,9 +89,11 @@ space — is the one proved here.
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology TopologicalSpace
 
 namespace TopologicalSpace.IrreducibleCloseds
+open scoped _root_.TopologicalSpace.IrreducibleCloseds
 
 variable {X : Type*} [TopologicalSpace X] {U : Set X}
 
@@ -114,14 +116,14 @@ def comapOpenEmbedding (Y : IrreducibleCloseds X) (hf : IsOpenEmbedding f)
 @[simp]
 lemma coe_comapOpenEmbedding (Y : IrreducibleCloseds X) (hf : IsOpenEmbedding f)
     (h : (f ⁻¹' (Y : Set X)).Nonempty) :
-    (Y.comapOpenEmbedding hf h : Set W) = f ⁻¹' (Y : Set X) :=
+    ((Stacks.TopologicalSpace.IrreducibleCloseds.comapOpenEmbedding Y hf h) : Set W) = f ⁻¹' (Y : Set X) :=
   rfl
 
 /-- The closure in `X` of the trace of `Y` is `Y` again: an irreducible closed set is the closure
 of its intersection with any open set meeting it. -/
 lemma map_comapOpenEmbedding (Y : IrreducibleCloseds X) (hf : IsOpenEmbedding f)
     (h : (f ⁻¹' (Y : Set X)).Nonempty) :
-    map f hf.continuous (Y.comapOpenEmbedding hf h) = Y :=
+    _root_.TopologicalSpace.IrreducibleCloseds.map f hf.continuous ((Stacks.TopologicalSpace.IrreducibleCloseds.comapOpenEmbedding Y hf h)) = Y :=
   SetLike.coe_injective <| closure_image_preimage_of_isPreirreducible f hf.isOpenMap
     (Y : Set X) h Y.isIrreducible.isPreirreducible Y.isClosed
 
@@ -131,9 +133,9 @@ or separation hypothesis is needed. -/
 @[stacks 02I4, ega "0 14.2.3" "Y irreducible"]
 theorem coheight_comapOpenEmbedding (Y : IrreducibleCloseds X) (hf : IsOpenEmbedding f)
     (h : (f ⁻¹' (Y : Set X)).Nonempty) :
-    Order.coheight Y = Order.coheight (Y.comapOpenEmbedding hf h) := by
-  conv_lhs => rw [← Y.map_comapOpenEmbedding hf h]
-  exact hf.coheight_map (Y.comapOpenEmbedding hf h)
+    Order.coheight Y = Order.coheight ((Stacks.TopologicalSpace.IrreducibleCloseds.comapOpenEmbedding Y hf h)) := by
+  conv_lhs => rw [← (Stacks.TopologicalSpace.IrreducibleCloseds.map_comapOpenEmbedding Y hf h)]
+  exact hf.coheight_map ((Stacks.TopologicalSpace.IrreducibleCloseds.comapOpenEmbedding Y hf h))
 
 end OpenEmbedding
 
@@ -154,29 +156,29 @@ preirreducible once it is nonempty. -/
 @[ega "0 2.1.6"]
 def restrictOpen (Y : IrreducibleCloseds X) (hU : IsOpen U)
     (h : ((Y : Set X) ∩ U).Nonempty) : IrreducibleCloseds U :=
-  Y.comapOpenEmbedding hU.isOpenEmbedding_subtypeVal
-    (nonempty_preimage_val_of_inter_nonempty h)
+  (Stacks.TopologicalSpace.IrreducibleCloseds.comapOpenEmbedding Y hU.isOpenEmbedding_subtypeVal
+    (nonempty_preimage_val_of_inter_nonempty h))
 
 /-- The underlying set of `Y.restrictOpen hU h` is the preimage `Subtype.val ⁻¹' Y` in `U`. -/
 @[simp]
 lemma coe_restrictOpen (Y : IrreducibleCloseds X) (hU : IsOpen U)
     (h : ((Y : Set X) ∩ U).Nonempty) :
-    (Y.restrictOpen hU h : Set U) = Subtype.val ⁻¹' (Y : Set X) :=
+    ((Stacks.TopologicalSpace.IrreducibleCloseds.restrictOpen Y hU h) : Set U) = Subtype.val ⁻¹' (Y : Set X) :=
   rfl
 
 /-- The image of `Y.restrictOpen hU h` in `X` is `Y ∩ U`. -/
 @[simp]
 lemma image_coe_restrictOpen (Y : IrreducibleCloseds X) (hU : IsOpen U)
     (h : ((Y : Set X) ∩ U).Nonempty) :
-    Subtype.val '' (Y.restrictOpen hU h : Set U) = (Y : Set X) ∩ U := by
+    Subtype.val '' ((Stacks.TopologicalSpace.IrreducibleCloseds.restrictOpen Y hU h) : Set U) = (Y : Set X) ∩ U := by
   simp [inter_comm]
 
 /-- The closure in `X` of `Y ∩ U` is `Y`, for `Y` irreducible closed in `X` and `U ⊆ X` open
 meeting `Y`. -/
 lemma map_subtypeVal_restrictOpen (Y : IrreducibleCloseds X) (hU : IsOpen U)
     (h : ((Y : Set X) ∩ U).Nonempty) :
-    map (Subtype.val : U → X) continuous_subtypeVal (Y.restrictOpen hU h) = Y :=
-  Y.map_comapOpenEmbedding hU.isOpenEmbedding_subtypeVal _
+    _root_.TopologicalSpace.IrreducibleCloseds.map (Subtype.val : U → X) continuous_subtypeVal ((Stacks.TopologicalSpace.IrreducibleCloseds.restrictOpen Y hU h)) = Y :=
+  (Stacks.TopologicalSpace.IrreducibleCloseds.map_comapOpenEmbedding Y hU.isOpenEmbedding_subtypeVal _)
 
 /-- **Stacks 02I4**.
 Let `X` be a topological space, `Y ⊆ X` an irreducible closed subset and `U ⊆ X` an open subset
@@ -189,7 +191,8 @@ docstring. No sobriety or separation hypothesis is needed. -/
 @[stacks 02I4, ega "0 14.2.3" "Y irreducible"]
 theorem coheight_restrictOpen (Y : IrreducibleCloseds X) (hU : IsOpen U)
     (h : ((Y : Set X) ∩ U).Nonempty) :
-    Order.coheight Y = Order.coheight (Y.restrictOpen hU h) :=
-  Y.coheight_comapOpenEmbedding hU.isOpenEmbedding_subtypeVal _
+    Order.coheight Y = Order.coheight ((Stacks.TopologicalSpace.IrreducibleCloseds.restrictOpen Y hU h)) :=
+  (Stacks.TopologicalSpace.IrreducibleCloseds.coheight_comapOpenEmbedding Y hU.isOpenEmbedding_subtypeVal _)
 
 end TopologicalSpace.IrreducibleCloseds
+end Stacks

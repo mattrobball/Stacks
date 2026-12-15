@@ -52,13 +52,15 @@ coherence isomorphism `AlgebraicGeometry.Scheme.Modules.pullbackComp` between `(
 * [Stacks Project, Tag 0FLV](https://stacks.math.columbia.edu/tag/0FLV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe t a v₁ u₁ u
 
 namespace SheafOfModules.Hom
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Hom
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -69,10 +71,11 @@ theorem congr_val_app {M N : SheafOfModules.{a} R} {φ ψ : M ⟶ N} (h : φ = �
 end SheafOfModules.Hom
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 section RingedSpace
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) {F : SheafOfModules.{u} (structureSheafRing Y)}
   {A : GradedAlgebra.{u, u} (structureSheafRing Y)} {ι : F ⟶ A.piece 1}
@@ -108,7 +111,7 @@ end RingedSpace
 
 section Composition
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 variable {Z Y X : RingedSpace.{u, u}} (f : Y ⟶ X) (f' : Z ⟶ Y)
   {F : SheafOfModules.{u} (structureSheafRing X)} {A : GradedAlgebra.{u, u} (structureSheafRing X)}
@@ -181,10 +184,11 @@ end Composition
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open SheafOfModules.GradedAlgebra
 
-variable {X' X S' S : Scheme.{u}}
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical map on relative differential forms is the canonical comparison of Stacks 01CI
 attached to the degree-one generator `f^*Ω_{X/S} ⟶ Ω^1_{X'/S'}` of the square, namely the
@@ -200,12 +204,12 @@ theorem relativeDifferentialFormsMap_eq_pullbackComparison (f : X' ⟶ X) (p : X
   (pullbackComparison_comp_unitalHom f.toLRSHom.toShHom
       (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials p))
       (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
-        ((Scheme.Modules.pullback f).obj (relativeDifferentials p))).1
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p))).1
       (relativeDifferentialFormsComparison f p p' g hcomm) n).trans
     (pullbackComparison_congr f.toLRSHom.toShHom _
       (relativeDifferentialFormsComparison_generator f p p' g hcomm) _ _ n)
 
-variable {X'' : Scheme.{u}} {S'' : Scheme.{u}}
+variable {X'' : AlgebraicGeometry.Scheme.{u}} {S'' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical maps on relative differentials of two horizontally composable commuting
 squares compose, as an equation of morphisms. The base morphism `g''` of the outer square is
@@ -215,8 +219,8 @@ theorem relativeDifferentialsMap_pullbackComp (f : X' ⟶ X) (f' : X'' ⟶ X') (
     (hcomm : f ≫ p = p' ≫ g) (hcomm' : f' ≫ p' = p'' ≫ g')
     (hcomm'' : (f' ≫ f) ≫ p = p'' ≫ g'') :
     relativeDifferentialsMap (f' ≫ f) p p'' g'' hcomm'' =
-      (Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentials p) ≫
-        (Scheme.Modules.pullback f').map (relativeDifferentialsMap f p p' g hcomm) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentials p) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback f').map (relativeDifferentialsMap f p p' g hcomm) ≫
           relativeDifferentialsMap f' p' p'' g' hcomm' :=
   (((isRelativeDifferentialsMap_relativeDifferentialsMap f p p' g hcomm).comp
     (isRelativeDifferentialsMap_relativeDifferentialsMap f' p' p'' g'
@@ -234,13 +238,13 @@ theorem relativeDifferentialFormsMap_comp (f : X' ⟶ X) (f' : X'' ⟶ X') (p : 
     (hcomm : f ≫ p = p' ≫ g) (hcomm' : f' ≫ p' = p'' ≫ g')
     (hcomm'' : (f' ≫ f) ≫ p = p'' ≫ g'') (n : ℤ) :
     relativeDifferentialFormsMap (f' ≫ f) p p'' g'' hcomm'' n =
-      (Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentialForms p n) ≫
-        (Scheme.Modules.pullback f').map (relativeDifferentialFormsMap f p p' g hcomm n) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentialForms p n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback f').map (relativeDifferentialFormsMap f p p' g hcomm n) ≫
           relativeDifferentialFormsMap f' p' p'' g' hcomm' n := by
   have hκ : relativeDifferentialsMap (f' ≫ f) p p'' g'' hcomm'' ≫
         Scheme.Modules.exteriorGenerator (relativeDifferentials p'') =
-      ((Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentials p) ≫
-          (Scheme.Modules.pullback f').map (relativeDifferentialsMap f p p' g hcomm)) ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentials p) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback f').map (relativeDifferentialsMap f p p' g hcomm)) ≫
         (relativeDifferentialsMap f' p' p'' g' hcomm' ≫
           Scheme.Modules.exteriorGenerator (relativeDifferentials p'')) := by
     rw [(relativeDifferentialsMap_pullbackComp f f' p p' p'' g g' g'' hcomm hcomm'
@@ -254,23 +258,24 @@ theorem relativeDifferentialFormsMap_comp (f : X' ⟶ X) (f' : X'' ⟶ X') (p : 
           (((Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
                 (relativeDifferentials p'')).1.comp
               (relativeDifferentialsMap f' p' p'' g' hcomm')).comp
-            ((Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentials p) ≫
-              (Scheme.Modules.pullback f').map
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentials p) ≫
+              (AlgebraicGeometry.Scheme.Modules.pullback f').map
                 (relativeDifferentialsMap f p p' g hcomm))) n).trans
       ((pullbackComparison_comp f.toLRSHom.toShHom f'.toLRSHom.toShHom
           (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials p))
           (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials p'))
           ((Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials p'')).1.comp
             (relativeDifferentialsMap f' p' p'' g' hcomm'))
-          (Scheme.Modules.pullbackComp f' f).inv ?_ n).trans ?_))
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp f' f).inv ?_ n).trans ?_))
   · intro M U x
     exact SheafOfModules.Hom.congr_val_app (pullbackComp_unit f' f M) U x
   · exact congrArg₂ (fun a b =>
-      (Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentialForms p n) ≫
-        (Scheme.Modules.pullback f').map a ≫ b)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f' f).inv.app (relativeDifferentialForms p n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback f').map a ≫ b)
       (relativeDifferentialFormsMap_eq_pullbackComparison f p p' g hcomm n).symm
       (relativeDifferentialFormsMap_eq_pullbackComparison f' p' p'' g' hcomm' n).symm
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -40,9 +40,10 @@ localization, and it is what pseudo-coherence of the base morphism supplies thro
 * [Stacks Project, Tag 065I](https://stacks.math.columbia.edu/tag/065I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -80,3 +81,4 @@ public theorem isModuleRelativelyPseudoCoherent_mvPolynomial_of_relative
 end PseudoCoherence
 
 end
+end Stacks

@@ -35,15 +35,17 @@ reindexing the refinement — produced indexed by a `Finite` type — onto `Fin 
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A cartesian presheaf of modules over the chart rings of the small affine étale site of `S`
 has flat cartesian refinements at every object.**  A covering sieve of an object is refined by a
@@ -64,12 +66,12 @@ theorem hasFlatCartesianRefinement_affineChartRings
     (smallAffineEtale_covering_finite_flat B S hS) T hT
   have _ := hfin
   obtain ⟨cnt, ⟨e⟩⟩ := Finite.exists_equiv_fin E.I₀
-  obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+  obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     (E.map (SmallAffineEtale.toScheme B S hS))).mp hE
   have hcov' : ∀ x : (SmallAffineEtale.toScheme B S hS).obj W, ∃ i : E.I₀,
       x ∈ Set.range ((SmallAffineEtale.toScheme B S hS).map (E.f i)) := hcov
   have hfl' : ∀ i : E.I₀,
-      Flat ((SmallAffineEtale.toScheme B S hS).map (E.f i)) := hfl
+      AlgebraicGeometry.Flat ((SmallAffineEtale.toScheme B S hS).map (E.f i)) := hfl
   refine ⟨cnt, fun i => E.X (e.symm i), fun i => E.f (e.symm i), fun _ => trivial,
     fun i => hES _ (Sieve.le_generate E.presieve₀ _ _ (Presieve.ofArrows.mk (e.symm i))),
     ?_, fun i => hM _⟩
@@ -102,3 +104,4 @@ theorem module_finite_sections_affineChart_of_locally_generates
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

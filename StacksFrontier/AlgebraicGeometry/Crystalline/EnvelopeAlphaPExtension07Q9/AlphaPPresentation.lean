@@ -36,6 +36,7 @@ lift `λ ∈ D` of `c`, and asserts that the `p`-adically completed divided powe
 * [Stacks Project, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,7 +48,7 @@ attribute [local instance high]
 
 noncomputable section
 
-open CategoryTheory DividedPowers
+open _root_.CategoryTheory _root_.DividedPowers
 
 universe u v w
 
@@ -118,39 +119,39 @@ end DividedPowerEnvelope
 a `p`-adically Hausdorff target.  No continuity is needed: a ring map carries `(p)^n` into
 `(p)^n`. -/
 public theorem ringHom_ext_pAdicCompletion {R : Type*} [CommRing R] {S : Type*} [CommRing S]
-    (p : ℕ) [IsHausdorff (pAdicIdeal (A := S) p) S]
-    (g₁ g₂ : AdicCompletion (pAdicIdeal (A := R) p) R →+* S)
-    (h : ∀ x, g₁ (AdicCompletion.of (pAdicIdeal (A := R) p) R x) =
-      g₂ (AdicCompletion.of (pAdicIdeal (A := R) p) R x)) :
+    (p : ℕ) [IsHausdorff (DividedPowers.pAdicIdeal (A := S) p) S]
+    (g₁ g₂ : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R →+* S)
+    (h : ∀ x, g₁ (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) R x) =
+      g₂ (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) R x)) :
     g₁ = g₂ := by
-  have key : ∀ (φ : AdicCompletion (pAdicIdeal (A := R) p) R →+* S) (n : ℕ)
-      (z : AdicCompletion (pAdicIdeal (A := R) p) R),
-      z ∈ (pAdicIdeal (A := R) p ^ n).map
-          (algebraMap R (AdicCompletion (pAdicIdeal (A := R) p) R)) →
-        φ z ∈ pAdicIdeal (A := S) p ^ n := by
+  have key : ∀ (φ : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R →+* S) (n : ℕ)
+      (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R),
+      z ∈ (DividedPowers.pAdicIdeal (A := R) p ^ n).map
+          (algebraMap R (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R)) →
+        φ z ∈ DividedPowers.pAdicIdeal (A := S) p ^ n := by
     intro φ n z hz
-    have h1 : φ z ∈ Ideal.map φ ((pAdicIdeal (A := R) p ^ n).map
-        (algebraMap R (AdicCompletion (pAdicIdeal (A := R) p) R))) :=
+    have h1 : φ z ∈ Ideal.map φ ((DividedPowers.pAdicIdeal (A := R) p ^ n).map
+        (algebraMap R (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R))) :=
       Ideal.mem_map_of_mem _ hz
     rw [Ideal.map_map, Ideal.map_pow,
-      pAdicIdeal_map (φ.comp (algebraMap R
-        (AdicCompletion (pAdicIdeal (A := R) p) R))) p] at h1
+      DividedPowers.pAdicIdeal_map (φ.comp (algebraMap R
+        (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R))) p] at h1
     exact h1
   ext z
-  have hhaus : IsHausdorff (pAdicIdeal (A := S) p) S := ‹_›
+  have hhaus : IsHausdorff (DividedPowers.pAdicIdeal (A := S) p) S := ‹_›
   refine sub_eq_zero.mp (hhaus.haus _ fun n => ?_)
   obtain ⟨a, ha⟩ := AdicCompletion.exists_sub_mem_map_pow
-    (pAdicIdeal (A := R) p) (pAdicIdeal_fg p) n z
+    (DividedPowers.pAdicIdeal (A := R) p) (DividedPowers.pAdicIdeal_fg p) n z
   have h1 := key g₁ n _ ha
   have h2 := key g₂ n _ ha
   have ha' : g₁ (algebraMap R _ a) = g₂ (algebraMap R _ a) := h a
-  have hsub := Submodule.sub_mem (pAdicIdeal (A := S) p ^ n : Ideal S) h1 h2
+  have hsub := Submodule.sub_mem (DividedPowers.pAdicIdeal (A := S) p ^ n : Ideal S) h1 h2
   rw [map_sub, map_sub, ha', sub_sub_sub_cancel_right] at hsub
   rw [SModEq.sub_mem, sub_zero, Ideal.smul_eq_mul, Ideal.mul_top]
   exact hsub
 
 /-- The canonical map to an adic completion is its algebra map. -/
-public theorem _root_.AdicCompletion.of_eq_algebraMap {R : Type*} [CommRing R] (I : Ideal R)
+public theorem _root_.Stacks.AdicCompletion.of_eq_algebraMap {R : Type*} [CommRing R] (I : Ideal R)
     (x : R) : AdicCompletion.of I R x = algebraMap R (AdicCompletion I R) x :=
   rfl
 
@@ -158,8 +159,8 @@ public theorem _root_.AdicCompletion.of_eq_algebraMap {R : Type*} [CommRing R] (
 power ideal, with the completed divided powers of [Stacks, Tag 07KD]. -/
 public abbrev pAdicCompletedDPRing (R : DividedPowerRing.{u}) (p : ℕ)
     (hp : IsNilpotent (Ideal.Quotient.mk R.ideal (p : R))) : DividedPowerRing.{u} :=
-  .of (AdicCompletion (pAdicIdeal (A := R) p) R) (completionIdeal R.ideal p hp)
-    (completedDividedPowers R.ideal R.dividedPowers p hp).val
+  .of (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R) (DividedPowers.completionIdeal R.ideal p hp)
+    (DividedPowers.completedDividedPowers R.ideal R.dividedPowers p hp).val
 
 
 /-! ### The extension ring over a divided power ring in which `p` is nilpotent -/
@@ -201,21 +202,21 @@ end PrimeRing
 /-- The `p`-adic completion of a divided power ring is `p`-adically complete. -/
 public instance pAdicCompletedDPRing.isAdicComplete (R : DividedPowerRing.{u}) (p : ℕ)
     (hp : IsNilpotent (Ideal.Quotient.mk R.ideal (p : R))) :
-    IsAdicComplete (pAdicIdeal (A := pAdicCompletedDPRing R p hp) p)
+    IsAdicComplete (DividedPowers.pAdicIdeal (A := pAdicCompletedDPRing R p hp) p)
       (pAdicCompletedDPRing R p hp) :=
-  isAdicComplete_pAdicIdeal_adicCompletion p
+  DividedPowers.isAdicComplete_pAdicIdeal_adicCompletion p
 
 /-- **A divided power morphism into a `p`-adically complete divided power ring extends to the
 completion** ([Stacks, Tag 07KD]), in the bundled form used below. -/
 public theorem exists_dpMorphism_pAdicCompletedDPRing (R T : DividedPowerRing.{u}) (p : ℕ)
-    [Fact p.Prime] [Algebra (IntegersAtPrime p) R] [Algebra (IntegersAtPrime p) T]
+    [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) R] [Algebra (DividedPowers.IntegersAtPrime p) T]
     (hR : IsNilpotent (Ideal.Quotient.mk R.ideal (p : R)))
     (hT : IsNilpotent (Ideal.Quotient.mk T.ideal (p : T)))
-    [IsAdicComplete (pAdicIdeal (A := T) p) T]
+    [IsAdicComplete (DividedPowers.pAdicIdeal (A := T) p) T]
     (f : DPMorphism R.dividedPowers T.dividedPowers) :
     ∃ g : DPMorphism (pAdicCompletedDPRing R p hR).dividedPowers T.dividedPowers,
       ∀ x, g (AdicCompletion.of _ _ x) = f x := by
-  obtain ⟨g, hg⟩ := exists_dPMorphism_from_completion R.ideal R.dividedPowers T.ideal
+  obtain ⟨g, hg⟩ := DividedPowers.exists_dPMorphism_from_completion R.ideal R.dividedPowers T.ideal
     T.dividedPowers p hR hT f
   exact ⟨g, fun x => RingHom.congr_fun hg x⟩
 
@@ -308,7 +309,7 @@ end Situation
 
 section Core
 
-open PthRootExtension MvPolynomial
+open PthRootExtension _root_.MvPolynomial
 
 variable (s : AffineCrystallineSituation.{u, v}) (c : s.C) {κ κ' : Type w}
   (g : MvPolynomial κ s.A →ₐ[s.A] s.C)
@@ -324,18 +325,18 @@ public abbrev envelopeCompletedDPRing : DividedPowerRing.{max u w} :=
 public abbrev envelopeCompletionDP :
     DPMorphism (polynomialDividedPowerEnvelope s g).object.dividedPowers
       (envelopeCompletedDPRing s g).dividedPowers :=
-  completionDPMorphism _ _ s.p (polynomialDividedPowerEnvelope_prime_nilpotent s g)
+  DividedPowers.completionDPMorphism _ _ s.p (polynomialDividedPowerEnvelope_prime_nilpotent s g)
 
 variable {s c g g' e}
 
 /-- The renaming of the old variables carries the kernel of `P → C` into that of `P' → C'`. -/
 public theorem alphaP_rename_mem_ker
-    (hsome : ∀ k, g' (X (e (some k))) = algebraMap s.C (alphaPSituation s c).C (g (X k)))
+    (hsome : ∀ k, g' (_root_.MvPolynomial.X (e (some k))) = algebraMap s.C (alphaPSituation s c).C (g (_root_.MvPolynomial.X k)))
     (x : MvPolynomial κ s.A) :
     g' (rename (e ∘ some) x) = algebraMap s.C (alphaPSituation s c).C (g x) :=
   aeval_rename_eq_algebraMap g' g (e ∘ some) hsome x
 
-variable (hsome : ∀ k, g' (X (e (some k))) = algebraMap s.C (alphaPSituation s c).C (g (X k)))
+variable (hsome : ∀ k, g' (_root_.MvPolynomial.X (e (some k))) = algebraMap s.C (alphaPSituation s c).C (g (_root_.MvPolynomial.X k)))
 
 /-- **The map of envelopes `E → E'`** induced by the inclusion `P → P'` of the presentations. -/
 public def alphaPEnvelopeMap :
@@ -396,3 +397,4 @@ end Crystalline
 end
 
 end
+end Stacks

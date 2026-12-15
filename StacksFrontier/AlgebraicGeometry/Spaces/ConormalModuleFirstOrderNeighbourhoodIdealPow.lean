@@ -69,8 +69,8 @@ no description of the sections of an inverse image is needed.
 * [Stacks Project, Tag 05ZV](https://stacks.math.columbia.edu/tag/05ZV)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -91,7 +91,7 @@ Indeed `F' ψ` is invertible when precomposition with `ψ` is a bijection onto t
 every `G' N`; it is injective because `ψ` is an epimorphism, and surjective when every such `θ`
 kills the kernel of `ψ`, which is checked after applying the faithful `G` and pulling back along
 the epimorphic unit. -/
-theorem isIso_map_of_comp_homEquiv_eq_zero {C D E : Type*} [Category C] [Category D]
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_map_of_comp_homEquiv_eq_zero {C D E : Type*} [Category C] [Category D]
     [Category E] [Abelian C] [Abelian D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [G.Faithful]
     {F' : D ⥤ E} {G' : E ⥤ D} (adj' : F' ⊣ G')
     {A : C} {B : D} (ψ : F.obj A ⟶ B) [Epi ψ] [Epi (adj.unit.app A)]
@@ -197,76 +197,76 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.IdealPowerSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Neighbourhood
 
-variable (X : AlgebraicSpaces B S hS) (Z Z' : ClosedSubspaces B S hS X.obj)
+variable (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (Z Z' : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
 
 /-- The transpose `𝓘_Z ⟶ j_*𝓘_{Z/Z'}` of the map of defining ideal sheaves of the square of a pair
 of closed subspaces `Z, Z' ⊆ X`, along the inclusion `j : Z' ⟶ X`, kills only sections lying in
 the defining ideal of `Z'`: followed by the inclusion `j_*𝓘_{Z/Z'} ⊆ j_*𝒪_{Z'}` it is the
 inclusion `𝓘_Z ⊆ 𝒪_X` followed by the structure map `j^♯`, whose kernel is the defining ideal of
 `Z'`. -/
-private theorem mem_definingIdealAt_of_homEquiv_idealSheafMap_eq_zero
-    (V : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (x : (definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj V)
-    (hx : ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z')).homEquiv _ _
-      (idealSheafMap B S hS (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z) Z
-        (subspaceInclusion B S hS X Z')
-        (preimageProjection B S hS (subspaceInclusion B S hS X Z') Z)
-        (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Z') Z))).val.app V x
+private theorem _root_.Stacks.AlgebraicGeometry.Space.mem_definingIdealAt_of_homEquiv_idealSheafMap_eq_zero
+    (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj V)
+    (hx : ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')).homEquiv _ _
+      (Stacks.AlgebraicGeometry.Space.idealSheafMap B S hS (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z) Z
+        (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')
+        (Stacks.AlgebraicGeometry.Space.preimageProjection B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
+        (Stacks.AlgebraicGeometry.Space.conormalEtaleRestrictionSquare B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z))).val.app V x
         = 0) :
-    (x.val : (structureRingSheaf B S hS X).obj.obj V) ∈ definingIdealAt B S hS X Z' V := by
-  have E := idealSheafMap_comp_definingIdealSheaf_ι B S hS
-    (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z) Z
-    (subspaceInclusion B S hS X Z')
-    (preimageProjection B S hS (subspaceInclusion B S hS X Z') Z)
-    (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Z') Z)
-  have E' := congrArg ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z')).homEquiv
+    (x.val : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj V) ∈ Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z' V := by
+  have E := Stacks.AlgebraicGeometry.Space.idealSheafMap_comp_definingIdealSheaf_ι B S hS
+    (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z) Z
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')
+    (Stacks.AlgebraicGeometry.Space.preimageProjection B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
+    (Stacks.AlgebraicGeometry.Space.conormalEtaleRestrictionSquare B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
+  have E' := congrArg ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')).homEquiv
     _ _) E
-  have E'' := ((modulePullbackAdjunction B S hS
-      (subspaceInclusion B S hS X Z')).homEquiv_naturality_right _ _).symm.trans (E'.trans
-    ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z')).homEquiv_naturality_left
+  have E'' := ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')).homEquiv_naturality_right _ _).symm.trans (E'.trans
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')).homEquiv_naturality_left
       _ _))
   have hsec := congrArg (fun m => m.val.app V x) E''
   have hT := congrArg (fun m => m.hom.app V x.val)
-    (moduleSheafFunctor_map_homEquiv_structureModulePullbackMap B S hS
-      (subspaceInclusion B S hS X Z'))
+    (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_homEquiv_structureModulePullbackMap B S hS
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z'))
   simp only at hsec hT
-  refine (mem_definingIdealAt_iff B S hS X Z' V x.val).2 ?_
+  refine (Stacks.AlgebraicGeometry.Space.mem_definingIdealAt_iff B S hS X Z' V x.val).2 ?_
   refine Eq.trans hT.symm (Eq.trans hsec.symm ?_)
-  exact (congrArg (fun y => ((modulePushforward B S hS (subspaceInclusion B S hS X Z')).map
-    (definingIdealSheaf B S hS _
-      (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z)).ι).val.app V y) hx).trans
+  exact (congrArg (fun y => ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')).map
+    (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS _
+      (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)).ι).val.app V y) hx).trans
     (map_zero _)
 
 /-- A direct image along the inclusion `Z' ⟶ X` of a direct image along the inclusion of the
 inverse image of `Z` in `Z'` is annihilated by the defining ideal of `Z`. -/
-private theorem smul_eq_zero_modulePushforward_preimage
-    (N : Modules.{u, u} B S hS
-      (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z).val.toFunctor
-      (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z).property.1)
-    (V : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (structureRingSheaf B S hS X).obj.obj V)
-    (ha : a ∈ definingIdealAt B S hS X Z V) :
-    letI M := (modulePushforward B S hS (subspaceInclusion B S hS X Z')).obj
-        ((modulePushforward B S hS (subspaceInclusion B S hS _
-          (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z))).obj N)
-    letI : Module ((structureRingSheaf B S hS X).obj.obj V) (M.val.obj V) := (M.val.obj V).isModule
+private theorem _root_.Stacks.AlgebraicGeometry.Space.smul_eq_zero_modulePushforward_preimage
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS
+      (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z).val.toFunctor
+      (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z).property.1)
+    (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ) (a : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj V)
+    (ha : a ∈ Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z V) :
+    letI M := (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')).obj
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS _
+          (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z))).obj N)
+    letI : Module ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj V) (M.val.obj V) := (M.val.obj V).isModule
     ∀ m : M.val.obj V, a • m = 0 := by
-  have hann := annihilatedByKerIdeal_of_essImage_modulePushforward B S hS
-    (subspaceInclusion B S hS _
-      (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z) ≫
-        subspaceInclusion B S hS X Z')
-    ⟨N, ⟨((modulePushforwardCompIso B S hS
-          (subspaceInclusion B S hS _
-            (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z))
-          (subspaceInclusion B S hS X Z')).app N).symm⟩⟩
-  refine hann V a ((SheafOfModules.mem_kerIdeal _ V a).2 ?_)
-  exact kernelIdealSheaf_le_comp B S hS _ (subspaceInclusion B S hS X Z)
-    (preimageProjection B S hS (subspaceInclusion B S hS X Z') Z)
-    (subspaceInclusion B S hS X Z')
-    (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Z') Z) V ha
+  have hann := Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_of_essImage_modulePushforward B S hS
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS _
+      (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z) ≫
+        Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')
+    ⟨N, ⟨((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS
+          (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS _
+            (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z))
+          (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')).app N).symm⟩⟩
+  refine hann V a ((Stacks.SheafOfModules.mem_kerIdeal _ V a).2 ?_)
+  exact Stacks.AlgebraicGeometry.Space.kernelIdealSheaf_le_comp B S hS _ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.preimageProjection B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')
+    (Stacks.AlgebraicGeometry.Space.conormalEtaleRestrictionSquare B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z) V ha
 
 /-- **The inverse image along `Z ⟶ Z'` of the map of defining ideal sheaves is invertible.**
 Let `Z'` be the first order infinitesimal neighbourhood of a closed subspace `Z` of `X`, with
@@ -278,33 +278,33 @@ direct image along the closed immersion `j` is faithful, the unit at `𝓘_Z` is
 the map of ideal sheaves is an epimorphism by the surjectivity clause of
 [Stacks Project, Tag 04CQ], and a section of `𝓘_Z` killed by its transpose lies in the defining
 ideal `𝓘_Z²` of `Z'`, which every morphism into a module annihilated by `𝓘_Z` kills. -/
-theorem isIso_modulePullback_map_idealSheafMap_of_isFirstOrderNeighbourhood
-    (h : IsFirstOrderNeighbourhood B S hS X Z Z') :
-    IsIso ((modulePullback B S hS (subspaceInclusion B S hS _
-        (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z))).map
-      (idealSheafMap B S hS (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z) Z
-        (subspaceInclusion B S hS X Z')
-        (preimageProjection B S hS (subspaceInclusion B S hS X Z') Z)
-        (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Z') Z))) := by
-  have hj : IsClosedImmersion B S hS (subspaceInclusion B S hS X Z').hom := Z'.property.2
-  have := (fullyFaithfulModulePushforward B S hS _ hj).faithful
-  have := epi_idealSheafMap B S hS (subspaceInclusion B S hS X Z') Z
-  have := epi_modulePullbackAdjunction_unit_of_essImage_of_annihilated B S hS _ hj
-    (fun M hM => essImage_modulePushforward_of_annihilatedByKerIdeal B S hS _ hj M hM)
-    (definingIdealSheaf B S hS X Z).toSheafOfModules
-  refine Adjunction.isIso_map_of_comp_homEquiv_eq_zero (modulePullbackAdjunction B S hS _)
-    (modulePullbackAdjunction B S hS _) _ ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_modulePullback_map_idealSheafMap_of_isFirstOrderNeighbourhood
+    (h : Stacks.AlgebraicGeometry.Space.IsFirstOrderNeighbourhood B S hS X Z Z') :
+    IsIso ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS _
+        (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z))).map
+      (Stacks.AlgebraicGeometry.Space.idealSheafMap B S hS (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z) Z
+        (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')
+        (Stacks.AlgebraicGeometry.Space.preimageProjection B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
+        (Stacks.AlgebraicGeometry.Space.conormalEtaleRestrictionSquare B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z))) := by
+  have hj : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z').hom := Z'.property.2
+  have := (Stacks.AlgebraicGeometry.Space.fullyFaithfulModulePushforward B S hS _ hj).faithful
+  have := Stacks.AlgebraicGeometry.Space.epi_idealSheafMap B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z
+  have := Stacks.AlgebraicGeometry.Space.epi_modulePullbackAdjunction_unit_of_essImage_of_annihilated B S hS _ hj
+    (fun M hM => Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_of_annihilatedByKerIdeal B S hS _ hj M hM)
+    (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules
+  refine Stacks.CategoryTheory.Adjunction.isIso_map_of_comp_homEquiv_eq_zero (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS _)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS _) _ ?_
   intro N θ P k hk
   ext V x
   have hy := congrArg (fun m => m.val.app V x) hk
-  have h2 : ((k.val.app V x).val : (structureRingSheaf B S hS X).obj.obj V) ∈
-      (idealPow (definingIdealSheaf B S hS X Z) 2).obj V := by
+  have h2 : ((k.val.app V x).val : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj V) ∈
+      (idealPow (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) 2).obj V := by
     rw [← h]
-    exact mem_definingIdealAt_of_homEquiv_idealSheafMap_eq_zero B S hS X Z Z' V
+    exact Stacks.AlgebraicGeometry.Space.mem_definingIdealAt_of_homEquiv_idealSheafMap_eq_zero B S hS X Z Z' V
       (k.val.app V x) (hy.trans rfl)
-  exact (apply_eq_zero_of_mem_idealPow_two (definingIdealSheaf B S hS X Z)
-    ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z')).homEquiv _ _ θ)
-    (fun V a ha m => smul_eq_zero_modulePushforward_preimage B S hS X Z Z' N V a ha m)
+  exact (apply_eq_zero_of_mem_idealPow_two (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z)
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')).homEquiv _ _ θ)
+    (fun V a ha m => Stacks.AlgebraicGeometry.Space.smul_eq_zero_modulePushforward_preimage B S hS X Z Z' N V a ha m)
     (k.val.app V x) h2).trans rfl
 
 /-- **[Stacks Project, Tag 05ZX] for a closed immersion.**  Let `Z` be a closed subspace of an
@@ -320,35 +320,35 @@ followed by the inverse image of the map of defining ideal sheaves, which is inv
 `AlgebraicGeometry.Space.isIso_modulePullback_map_idealSheafMap_of_isFirstOrderNeighbourhood`.
 The statement for an immersion is
 `AlgebraicGeometry.Space.isIso_immersionLiftConormalMap`. -/
-theorem isIso_conormalMap_firstOrderNeighbourhood
-    (h : IsFirstOrderNeighbourhood B S hS X Z Z') :
-    IsIso (conormalMap B S hS
-      (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z) Z
-      (subspaceInclusion B S hS X Z')
-      (preimageProjection B S hS (subspaceInclusion B S hS X Z') Z)
-      (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Z') Z)) := by
-  have hc := isIso_conormalPullbackComparison B S hS
-    (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z) Z
-    (subspaceInclusion B S hS X Z')
-    (preimageProjection B S hS (subspaceInclusion B S hS X Z') Z)
-    (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Z') Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_conormalMap_firstOrderNeighbourhood
+    (h : Stacks.AlgebraicGeometry.Space.IsFirstOrderNeighbourhood B S hS X Z Z') :
+    IsIso (Stacks.AlgebraicGeometry.Space.conormalMap B S hS
+      (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z) Z
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')
+      (Stacks.AlgebraicGeometry.Space.preimageProjection B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
+      (Stacks.AlgebraicGeometry.Space.conormalEtaleRestrictionSquare B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)) := by
+  have hc := Stacks.AlgebraicGeometry.Space.isIso_conormalPullbackComparison B S hS
+    (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z) Z
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')
+    (Stacks.AlgebraicGeometry.Space.preimageProjection B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
+    (Stacks.AlgebraicGeometry.Space.conormalEtaleRestrictionSquare B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
   have hp : @IsIso _ _
-      ((modulePullback B S hS (subspaceInclusion B S hS _
-          (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z))).obj
-        ((modulePullback B S hS (subspaceInclusion B S hS X Z')).obj
-          (definingIdealSheaf B S hS X Z).toSheafOfModules))
-      (conormalModule B S hS _ (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z))
-      ((modulePullback B S hS (subspaceInclusion B S hS _
-          (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z))).map
-        (idealSheafMap B S hS (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z) Z
-          (subspaceInclusion B S hS X Z')
-          (preimageProjection B S hS (subspaceInclusion B S hS X Z') Z)
-          (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Z') Z))) :=
-    isIso_modulePullback_map_idealSheafMap_of_isFirstOrderNeighbourhood B S hS X Z Z' h
-  rw [conormalMap_eq B S hS (preimageSubspace B S hS (subspaceInclusion B S hS X Z') Z) Z
-    (subspaceInclusion B S hS X Z')
-    (preimageProjection B S hS (subspaceInclusion B S hS X Z') Z)
-    (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X Z') Z)]
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS _
+          (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z))).obj
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')).obj
+          (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules))
+      (Stacks.AlgebraicGeometry.Space.conormalModule B S hS _ (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z))
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS _
+          (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z))).map
+        (Stacks.AlgebraicGeometry.Space.idealSheafMap B S hS (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z) Z
+          (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')
+          (Stacks.AlgebraicGeometry.Space.preimageProjection B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
+          (Stacks.AlgebraicGeometry.Space.conormalEtaleRestrictionSquare B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z))) :=
+    Stacks.AlgebraicGeometry.Space.isIso_modulePullback_map_idealSheafMap_of_isFirstOrderNeighbourhood B S hS X Z Z' h
+  rw [Stacks.AlgebraicGeometry.Space.conormalMap_eq B S hS (Stacks.AlgebraicGeometry.Space.preimageSubspace B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z) Z
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z')
+    (Stacks.AlgebraicGeometry.Space.preimageProjection B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)
+    (Stacks.AlgebraicGeometry.Space.conormalEtaleRestrictionSquare B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z') Z)]
   exact IsIso.comp_isIso
 
 end Neighbourhood

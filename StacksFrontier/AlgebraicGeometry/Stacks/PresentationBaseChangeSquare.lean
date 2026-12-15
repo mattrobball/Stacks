@@ -106,16 +106,18 @@ on the nose. This is the same detour
 * [Stacks Project, Tag 04Y6](https://stacks.math.columbia.edu/tag/04Y6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u w u₁ v₁ u₂ v₂
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 𝒳' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 attribute [local implicit_reducible] liftedObjectSpace liftedSpace liftedFibredCategory
 
@@ -219,7 +221,7 @@ variable {W W₂ : BigFppfOver B S hS}
 lies over and the section it names. -/
 theorem obj_eq_of_sectionOfObj (v : (objectStack P).val.obj)
     (h : (objectStack P).val.p.obj v = W) :
-    (⟨W, Discrete.mk (PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) v h)⟩ :
+    (⟨W, Discrete.mk (CategoryTheory.PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P) v h)⟩ :
         (objectStack P).val.obj) = v := by
   obtain rfl := h
   rfl
@@ -258,12 +260,12 @@ theorem relation_iso_hom_eq_of_sectionOfObj_eq
     {ρ ρ' : (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.obj}
     (hρ : (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.p.obj ρ = W)
     (hρ' : (SelfIntersection.relation B S hS (objectStack P) 𝒳 (atlasMap P).hom).val.p.obj ρ' = W)
-    (hs : PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) ρ hρ =
-      PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) ρ' hρ')
+    (hs : CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) ρ hρ =
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P) ρ' hρ')
     (hx : ρ.x = ρ'.x) (hy : ρ.y = ρ'.y) :
     ρ.iso.hom = eqToHom (congrArg (atlasMap P).hom.toFunctor.obj hx) ≫ ρ'.iso.hom ≫
       eqToHom (congrArg (atlasMap P).hom.toFunctor.obj hy).symm := by
-  have i := PresheafOfCategories.fiberIsoOfSectionOfObj_eq (atlasRelationEquivalence P) hρ hρ' hs
+  have i := CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq (atlasRelationEquivalence P) hρ hρ' hs
   have hlift : (SelfIntersection.relation B S hS (objectStack P) 𝒳
       (atlasMap P).hom).val.p.IsHomLift (𝟙 W) (Functor.Fiber.fiberInclusion.map
           i.hom) := i.hom.property
@@ -271,9 +273,9 @@ theorem relation_iso_hom_eq_of_sectionOfObj_eq
       (objectStack P).val.p.obj v' = W → (objectStack P).val.p.IsHomLift (𝟙 W) φ →
         φ = eqToHom h := fun φ h hW hφ =>
     objectStack_hom_unique P (𝟙 W) _ _ hφ
-      (by rw [← hW]; exact Functor.isHomLift_id_eqToHom (objectStack P).val.p h)
-  have hax := key _ hx (ρ'.hx.trans hρ') (TwoFibreProductOver.isHomLift_a _ (𝟙 W) hlift)
-  have hby := key _ hy (ρ'.hy.trans hρ') (TwoFibreProductOver.isHomLift_b _ (𝟙 W) hlift)
+      (by rw [← hW]; exact CategoryTheory.Functor.isHomLift_id_eqToHom (objectStack P).val.p h)
+  have hax := key _ hx (ρ'.hx.trans hρ') (CategoryTheory.TwoFibreProductOver.isHomLift_a _ (𝟙 W) hlift)
+  have hby := key _ hy (ρ'.hy.trans hρ') (CategoryTheory.TwoFibreProductOver.isHomLift_b _ (𝟙 W) hlift)
   have hw : (atlasMap P).hom.toFunctor.map (eqToHom hx : ρ.x ⟶ ρ'.x) ≫ ρ'.iso.hom =
       ρ.iso.hom ≫ (atlasMap P).hom.toFunctor.map (eqToHom hy : ρ.y ⟶ ρ'.y) := by
     rw [← hax, ← hby]
@@ -288,7 +290,7 @@ the point of the arrow space it names. -/
 theorem basedFunctor_map_pointwiseToQuotientStack_of_base_id
     (r : P.groupoid.arrows.obj.obj (op W))
     (n : (⟨W, P.groupoid.source.hom.app (op W) r⟩ :
-          (presheafOfGroupoids
+          (CategoryTheory.presheafOfGroupoids
             (evaluationGroupoidFunctor P.groupoid.toGroupoidInFunctors)).obj) ⟶
         ⟨W, P.groupoid.target.hom.app (op W) r⟩)
     (hb : n.base = 𝟙 W)
@@ -323,12 +325,12 @@ variable (a : P.groupoid.objects.obj.obj (op W)) (bb : P.groupoid.objects.obj.ob
 section Factorisation
 
 variable
-  (n : (⟨W, a⟩ : (presheafOfGroupoids
+  (n : (⟨W, a⟩ : (CategoryTheory.presheafOfGroupoids
     (evaluationGroupoidFunctor P.groupoid.toGroupoidInFunctors)).obj) ⟶ ⟨W₂, bb⟩)
-  (ea : (⟨W, a⟩ : (presheafOfGroupoids
+  (ea : (⟨W, a⟩ : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor P.groupoid.toGroupoidInFunctors)).obj) =
     ⟨W, P.groupoid.source.hom.app (op W) r⟩)
-  (ety : (⟨W, P.groupoid.objects.obj.map k.op bb⟩ : (presheafOfGroupoids
+  (ety : (⟨W, P.groupoid.objects.obj.map k.op bb⟩ : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor P.groupoid.toGroupoidInFunctors)).obj) =
     ⟨W, P.groupoid.target.hom.app (op W) r⟩)
 
@@ -465,11 +467,11 @@ variable {W : BigFppfOver B S hS}
 variable {U' R' : AlgebraicSpaces B S hS}
 variable
   (eU' : StacksRepresentableCFG.EquivalenceOver
-    (baseChangedAtlasSquare P g).pt.val.p (presheafOfCategories (U'.obj ⋙ typeToCat)).p)
+    (baseChangedAtlasSquare P g).pt.val.p (CategoryTheory.presheafOfCategories (U'.obj ⋙ typeToCat)).p)
   (eR' : StacksRepresentableCFG.EquivalenceOver
     (SelfIntersection.relation B S hS (baseChangedAtlasSquare P g).pt 𝒳'
       (baseChangedAtlas P g).hom).val.p
-    (presheafOfCategories (R'.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R'.obj ⋙ typeToCat)).p)
 
 /-- **The image under `pr` of a section of `U'` names the projection of the chosen representative
 of that section.** This is what makes the two legs of the square comparable. -/
@@ -478,7 +480,7 @@ theorem prObjects_app_eq (c : U'.obj.obj (op W)) :
       (baseChangedAtlasSquare P g).fst.hom.toFunctor.obj
         (SelfIntersection.representingObj eU' c) := by
   have h1 : (prObjects P g eU').app (op W) c =
-      PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P)
+      CategoryTheory.PresheafOfCategories.sectionOfObj (atlasObjectEquivalence P)
         ((baseChangedAtlasSquare P g).fst.hom.toFunctor.obj
           (SelfIntersection.representingObj eU' c))
         ((Functor.congr_obj (baseChangedAtlasSquare P g).fst.hom.w
@@ -496,7 +498,7 @@ variable (h𝒳' : IsAlgebraicStack.{u, w} B S hS 𝒳'.val)
 
 /-- The pointwise groupoid presentation of the quotient stack of the base-changed groupoid. -/
 noncomputable abbrev bcPointwise : BasedCategory (BigFppfOver B S hS) :=
-  presheafOfGroupoids (evaluationGroupoidFunctor
+  CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
     (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid.toGroupoidInFunctors)
 
 /-- The upper and right legs of the square of Stacks 04Y6, read on the pointwise groupoid
@@ -610,7 +612,7 @@ noncomputable abbrev bcRelationArrow : (SelfIntersection.relation B S hS
 /-- The image under `pr` of the arrow of `U' ×_{𝒳'} U'` names the point of `R` the image arrow
 names. -/
 theorem sectionOfObj_bcRelationFunctor :
-    PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
+    CategoryTheory.PresheafOfCategories.sectionOfObj (atlasRelationEquivalence P)
         ((bcRelationFunctor P g).obj (bcRelationArrow P g eU' eR' h𝒳 h𝒳' m)) rfl =
       (prArrows P g eR').app (op X.base)
         (SelfIntersection.pointwiseSection eU' eR'
@@ -720,10 +722,10 @@ theorem bcPointwiseLower_map :
         (SelfIntersection.pointwiseSection eU' eR'
           (SelfIntersection.isFiberedInSetoids_source eU') m))
       ((quotientPointwiseMap (pr P g eU' eR' h𝒳 h𝒳')).toFunctor.map m)
-      (congrArg (fun z => (⟨X.base, z⟩ : (presheafOfGroupoids
+      (congrArg (fun z => (⟨X.base, z⟩ : (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor P.groupoid.toGroupoidInFunctors)).obj))
         (prArrows_source_pointwiseSection P g eU' eR' h𝒳 h𝒳' m).symm)
-      (congrArg (fun z => (⟨X.base, z⟩ : (presheafOfGroupoids
+      (congrArg (fun z => (⟨X.base, z⟩ : (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor P.groupoid.toGroupoidInFunctors)).obj))
         ((prObjects_app_map P g eU' eR' h𝒳 h𝒳' m).trans
           (prArrows_target_pointwiseSection P g eU' eR' h𝒳 h𝒳' m).symm))
@@ -834,16 +836,16 @@ section Square
 /-- The universe lift of a category fibred in groupoids, as a 1-morphism over the big fppf site:
 the target of Stacks 0436 at the universes the stackification works at. -/
 noncomputable abbrev stackUliftUp
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     𝒴.val ⥤ᵇ SelfIntersection.stackUlift 𝒴 :=
-  ⟨BasedCategory.uliftUp 𝒴.val, BasedCategory.uliftUp_comp 𝒴.val⟩
+  ⟨CategoryTheory.BasedCategory.uliftUp 𝒴.val, CategoryTheory.BasedCategory.uliftUp_comp 𝒴.val⟩
 
 /-- The comparison bringing the universe lift of a category fibred in groupoids back down to it,
 as a 1-morphism over the big fppf site. -/
 noncomputable abbrev stackUliftDown
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     SelfIntersection.stackUlift 𝒴 ⥤ᵇ 𝒴.val :=
-  ⟨BasedCategory.uliftDown 𝒴.val, BasedCategory.uliftDown_comp 𝒴.val⟩
+  ⟨CategoryTheory.BasedCategory.uliftDown 𝒴.val, CategoryTheory.BasedCategory.uliftDown_comp 𝒴.val⟩
 
 /-- **The upper and right legs of the square of Stacks 04Y6**, with the presenting 1-morphism of
 the base-changed presentation written as the canonical morphism of Stacks 04T4 (5), which it is. -/
@@ -867,9 +869,9 @@ noncomputable def bcRestrictedUpperIso :
       BasedFunctor.comp
         (quotientPrestackDown (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid)
         (bcPointwiseUpper P g eU' eR' h𝒳 h𝒳') :=
-  have hdown : (BasedCategory.uliftDown 𝒳'.val ⋙ 𝒳'.val.p :
+  have hdown : (CategoryTheory.BasedCategory.uliftDown 𝒳'.val ⋙ 𝒳'.val.p :
       (SelfIntersection.stackUlift 𝒳').obj ⥤ BigFppfOver B S hS) =
-      (SelfIntersection.stackUlift 𝒳').p := BasedCategory.uliftDown_comp 𝒳'.val
+      (SelfIntersection.stackUlift 𝒳').p := CategoryTheory.BasedCategory.uliftDown_comp 𝒳'.val
   let unitU : BasedFunctor.comp
         (toQuotientStackBased (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid)
         (SelfIntersection.canonicalMapToStack eU' eR'
@@ -882,7 +884,7 @@ noncomputable def bcRestrictedUpperIso :
       (Functor.isoWhiskerRight
         (SelfIntersection.unitCanonicalMapUlift eU' eR'
           (SelfIntersection.isFiberedInSetoids_source eU') h𝒳')
-        (BasedCategory.uliftDown 𝒳'.val))
+        (CategoryTheory.BasedCategory.uliftDown 𝒳'.val))
       (fun A => CategoryTheory.Functor.isHomLift_map_of_comp_eq_general hdown
         (𝟙 ((quotientPrestack
           (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid).p.obj A))
@@ -890,7 +892,7 @@ noncomputable def bcRestrictedUpperIso :
           (SelfIntersection.isFiberedInSetoids_source eU') h𝒳').hom.app A)
         (SelfIntersection.isHomLift_unitCanonicalMapUlift_app eU' eR'
           (SelfIntersection.isFiberedInSetoids_source eU') h𝒳' A))
-  BasedCategory.whiskerRightIso unitU g.hom
+  CategoryTheory.BasedCategory.whiskerRightIso unitU g.hom
 
 /-- **The left and lower legs, restricted to the pointwise groupoid presentation of `[U'/R']`**:
 the unit of Stacks 046Q identifies the restriction of `[pr]` with the pointwise map of `pr`
@@ -911,7 +913,7 @@ noncomputable def bcRestrictedLowerIso :
             quotientStack P.groupoid) :=
     BasedNatIso.mkNatIso (quotientMapExtensionUnit (pr P g eU' eR' h𝒳 h𝒳'))
       (quotientMapExtensionUnit_hom_isHomLift (pr P g eU' eR' h𝒳 h𝒳'))
-  BasedCategory.whiskerRightIso unitL P.basedFunctor
+  CategoryTheory.BasedCategory.whiskerRightIso unitL P.basedFunctor
 
 /-- **The square of Stacks 04Y6 2-commutes after restriction to the pointwise groupoid
 presentation of `[U'/R']`**: there the comparison is the comparison isomorphism of the chosen
@@ -924,7 +926,7 @@ noncomputable def bcRestrictedSquare :
         (toQuotientStackBased (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid)
         (bcSquareLower P g eU' eR' h𝒳 h𝒳') :=
   ((bcRestrictedUpperIso P g eU' eR' h𝒳 h𝒳').trans
-      (BasedCategory.whiskerLeftIso
+      (CategoryTheory.BasedCategory.whiskerLeftIso
         (quotientPrestackDown (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid)
         (bcPointwiseBasedIso P g eU' eR' h𝒳 h𝒳').symm)).trans
     (bcRestrictedLowerIso P g eU' eR' h𝒳 h𝒳').symm
@@ -932,36 +934,36 @@ noncomputable def bcRestrictedSquare :
 /-- The upper and right legs, lifted to the universe at which the stackification works, as an
 object of the morphism category of Stacks 02ZG. -/
 noncomputable def bcUpperFibredMor :
-    Functor.FibredMor
+    CategoryTheory.Functor.FibredMor
       (quotientStack (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid).p
       (SelfIntersection.stackUlift 𝒳).p :=
   ⟨(BasedFunctor.comp (bcSquareUpperCan P g eU' eR' h𝒳 h𝒳')
       (stackUliftUp 𝒳)).toFunctor,
-    (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibredOneMorphism
+    (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibredOneMorphism
       (BasedFunctor.comp (bcSquareUpperCan P g eU' eR' h𝒳 h𝒳') (stackUliftUp 𝒳)).w⟩
 
 /-- The left and lower legs, lifted to the universe at which the stackification works, as an
 object of the morphism category of Stacks 02ZG. -/
 noncomputable def bcLowerFibredMor :
-    Functor.FibredMor
+    CategoryTheory.Functor.FibredMor
       (quotientStack (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid).p
       (SelfIntersection.stackUlift 𝒳).p :=
   ⟨(BasedFunctor.comp (bcSquareLower P g eU' eR' h𝒳 h𝒳')
       (stackUliftUp 𝒳)).toFunctor,
-    (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibredOneMorphism
+    (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibredOneMorphism
       (BasedFunctor.comp (bcSquareLower P g eU' eR' h𝒳 h𝒳') (stackUliftUp 𝒳)).w⟩
 
 /-- Restriction of 1-morphisms into the universe lift of `𝒳` along the stackification map of the
 pointwise groupoid presentation of `[U'/R']`, the functor of Stacks 04W9 through which the filler
 of the square is produced. -/
 noncomputable abbrev bcRestrictMor :
-    Functor.FibredMor
+    CategoryTheory.Functor.FibredMor
         (quotientStack (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid).p
         (SelfIntersection.stackUlift 𝒳).p ⥤
-      Functor.FibredMor
+      CategoryTheory.Functor.FibredMor
         (quotientPrestack (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid).p
         (SelfIntersection.stackUlift 𝒳).p :=
-  Functor.restrictMor (q := (SelfIntersection.stackUlift 𝒳).p)
+  CategoryTheory.Functor.restrictMor (q := (SelfIntersection.stackUlift 𝒳).p)
     (isFibredOneMorphism_toQuotientStack
       (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid)
 
@@ -970,8 +972,8 @@ presentation of `[U'/R']` is full on 1-morphisms into the universe lift of `𝒳
 by Stacks 026F. -/
 theorem full_bcRestrictMor : (bcRestrictMor P g eU' eR' h𝒳 h𝒳').Full :=
   have : (SelfIntersection.stackUlift 𝒳).p.IsFibered :=
-    (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
-  Functor.Stackification.restrict_full
+    (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
+  CategoryTheory.Functor.Stackification.restrict_full
     (isFibredOneMorphism_toQuotientStack
       (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid)
     (isLocallyBijective_toQuotientStack
@@ -982,8 +984,8 @@ theorem full_bcRestrictMor : (bcRestrictMor P g eU' eR' h𝒳 h𝒳').Full :=
 /-- **Stacks 04W9**: that restriction is faithful. -/
 theorem faithful_bcRestrictMor : (bcRestrictMor P g eU' eR' h𝒳 h𝒳').Faithful :=
   have : (SelfIntersection.stackUlift 𝒳).p.IsFibered :=
-    (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
-  Functor.Stackification.restrict_faithful
+    (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
+  CategoryTheory.Functor.Stackification.restrict_faithful
     (isFibredOneMorphism_toQuotientStack
       (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid)
     (SelfIntersection.isStack_stackUlift h𝒳).isMorSheaf
@@ -996,9 +998,9 @@ noncomputable def bcRestrictedSquareMor :
         (bcUpperFibredMor P g eU' eR' h𝒳 h𝒳') ≅
       (bcRestrictMor P g eU' eR' h𝒳 h𝒳').obj
         (bcLowerFibredMor P g eU' eR' h𝒳 h𝒳') :=
-  let α := BasedCategory.whiskerRightIso (bcRestrictedSquare P g eU' eR' h𝒳 h𝒳')
+  let α := CategoryTheory.BasedCategory.whiskerRightIso (bcRestrictedSquare P g eU' eR' h𝒳 h𝒳')
     (stackUliftUp 𝒳)
-  Functor.FibredMor.isoMk
+  CategoryTheory.Functor.FibredMor.isoMk
     ((BasedNatTrans.forgetful
       (quotientPrestack (baseChangedPresentation P g h𝒳 h𝒳' eU' eR').groupoid)
       (SelfIntersection.stackUlift 𝒳)).mapIso α)
@@ -1019,9 +1021,9 @@ of Stacks 04T4 (5).** The square 2-commutes: the two legs into the universe lift
 2-isomorphic by Stacks 04W9, and the universe lift is undone by its own comparison. -/
 noncomputable def bcSquareIsoCan :
     bcSquareUpperCan P g eU' eR' h𝒳 h𝒳' ≅ bcSquareLower P g eU' eR' h𝒳 h𝒳' :=
-  BasedCategory.whiskerRightIso
+  CategoryTheory.BasedCategory.whiskerRightIso
     (BasedNatIso.mkNatIso
-      (Functor.fibredMorNatIso (bcSquareFibredMorIso P g eU' eR' h𝒳 h𝒳'))
+      (CategoryTheory.Functor.fibredMorNatIso (bcSquareFibredMorIso P g eU' eR' h𝒳 h𝒳'))
       (fun A => (bcSquareFibredMorIso P g eU' eR' h𝒳 h𝒳').hom.isHomLift A))
     (stackUliftDown 𝒳)
 
@@ -1100,10 +1102,10 @@ theorem exists_baseChangedPresentationSquare
     ∃ P' : GroupoidPresentation B S hS 𝒳'.val,
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (baseChangedAtlasSquare P g).pt.val.p
-        (presheafOfCategories (P'.groupoid.objects.obj ⋙ typeToCat)).p) ∧
+        (CategoryTheory.presheafOfCategories (P'.groupoid.objects.obj ⋙ typeToCat)).p) ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (atlasRelationBaseChangeSquare P g).pt.val.p
-        (presheafOfCategories (P'.groupoid.arrows.obj ⋙ typeToCat)).p) ∧
+        (CategoryTheory.presheafOfCategories (P'.groupoid.arrows.obj ⋙ typeToCat)).p) ∧
       ∃ pr' : GroupoidInAlgebraicSpaces.Hom P'.groupoid P.groupoid,
         Nonempty (BasedFunctor.comp P'.basedFunctor g.hom ≅
           BasedFunctor.comp (quotientStackMap pr') P.basedFunctor) := by
@@ -1122,3 +1124,4 @@ end BaseChange
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

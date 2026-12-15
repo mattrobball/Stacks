@@ -17,17 +17,19 @@ spectral sequence, proved here by dimension shifting along an injective embeddin
   for the direct images along an étale morphism followed by any morphism of algebraic spaces.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A A' B : Type*} [Category* A] [Category* A'] [Category* B] [Abelian A] [Abelian A']
   [Abelian B] [EnoughInjectives A] [EnoughInjectives A']
@@ -74,8 +76,8 @@ theorem isZero_rightDerived_map_of_comp (j : A' ⥤ A) [j.Additive] [PreservesFi
     -- `R^q j` vanishes on the quotient
     have hjQ : ∀ q : ℕ, IsZero ((j.rightDerived (q + 1)).obj (cokernel ι)) := fun q =>
       (isZero_rightDerived_succ_iff_of_shortExact j hS (q + 1)
-        (isZero_rightDerived_obj_injective_succ j q _)
-        (isZero_rightDerived_obj_injective_succ j (q + 1) _)).1 (hj (q + 1))
+        (Functor.isZero_rightDerived_obj_injective_succ j q _)
+        (Functor.isZero_rightDerived_obj_injective_succ j (q + 1) _)).1 (hj (q + 1))
     have hFQ : IsZero (((j ⋙ h).rightDerived (p + 1)).obj (cokernel ι)) :=
       (isZero_rightDerived_succ_iff_of_shortExact (j ⋙ h) hS (p + 1)
         ((j ⋙ h).isZero_rightDerived_obj_injective_succ p (Injective.under M))
@@ -89,13 +91,14 @@ end CategoryTheory.Functor
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
   isGrothendieckAbelian_modules
 
 attribute [local instance 5000] modulePushforward_additive
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Leray for an étale morphism without higher direct images.**  If `j : Y ⟶ X` is étale and
 `R^q j_*M = 0` for `q ≥ 1`, then `R^{p+1}(j ≫ f)_*M = 0` forces `R^{p+1} f_*(j_*M) = 0`. -/
@@ -108,10 +111,11 @@ theorem isZero_rightDerived_modulePushforward_obj_of_isEtale {X Y Z : AlgebraicS
   have := preservesInjectiveObjects_modulePushforward_of_isEtale B S hS j hj
   have := preservesFiniteLimits_modulePushforward B S hS j
   have := preservesFiniteLimits_modulePushforward B S hS f
-  exact Functor.isZero_rightDerived_map_of_comp _ _ p M hj0 <|
+  exact CategoryTheory.Functor.isZero_rightDerived_map_of_comp _ _ p M hj0 <|
     hp.of_iso ((Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
       (modulePushforwardCompIso B S hS j f) (p + 1)).app M)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

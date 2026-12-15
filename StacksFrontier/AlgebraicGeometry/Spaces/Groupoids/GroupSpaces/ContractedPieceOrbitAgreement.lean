@@ -57,25 +57,27 @@ points, which is exactly the form 0AEM consumes — the source passes to the alg
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (K : Type u) [Field K] [IsAlgClosed K] (B : BigFppfSite.{u})
-  (hK : B.Contains (Spec (CommRingCat.of K))) (m : ℕ)
+  (hK : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K))) (m : ℕ)
 
 /-! ### Preirreducibility of the point space of a reduced closed subspace -/
 
 /-- **The point space of the reduced closed subspace on a preirreducible closed set of points
 is preirreducible.** The subspace is a closed subspace of Stacks 03IQ, so its map on points is
 a topological embedding by [Stacks, Tag 0ABJ] with image the given set. -/
-theorem preirreducibleSpace_points_reducedClosedSubspace (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem preirreducibleSpace_points_reducedClosedSubspace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (T : Set (points B S hS X)) (hT : IsClosed T) (hirr : IsPreirreducible T) :
     PreirreducibleSpace
@@ -89,7 +91,7 @@ theorem preirreducibleSpace_points_reducedClosedSubspace (B : BigFppfSite.{u}) (
 
 /-! ### The agreement of the translates on two rational points -/
 
-variable {Z : (BigFppfOver B (Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
+variable {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK)ᵒᵖ ⥤ Type u}
   (z : Z ⟶ baseFunctor K B hK)
   (f : projectiveLinePower K B hK (Fin m) ⟶ Z)
 
@@ -112,17 +114,17 @@ algebraic space finite over `Spec K`, and such a factorisation is constant on th
 points of a space with irreducible point space when the field is algebraically closed. -/
 theorem exists_isOpenSubspace_forall_comp_matrixAut_comp_eq
     (C : Subfunctor (projectiveLinePower K B hK (Fin m))) (ζ : baseFunctor K B hK ⟶ Z)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of K)) hK Z)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of K)) hK z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of K)) hK z)
-    (hC : IsClosedSubspace B (Spec (CommRingCat.of K)) hK C)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
+    (hC : IsClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK C)
     (hconst : C.ι ≫ f = toBaseFunctor K B hK C.toFunctor ≫ ζ)
-    (hCirr : PreirreducibleSpace (points B (Spec (CommRingCat.of K)) hK C.toFunctor)) :
+    (hCirr : PreirreducibleSpace (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK C.toFunctor)) :
     ∃ U : Subfunctor (generalLinearTwoPowerFunctor K B hK m),
-      IsOpenSubspace B (Spec (CommRingCat.of K)) hK U ∧
-      (generalLinearTwoPowerFieldValuedPoint K B hK m 1).class B (Spec (CommRingCat.of K)) hK
+      IsOpenSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U ∧
+      (generalLinearTwoPowerFieldValuedPoint K B hK m 1).class B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
           (generalLinearTwoPowerFunctor K B hK m) ∈
-        Set.range (pointsMap B (Spec (CommRingCat.of K)) hK U.toFunctor U.ι) ∧
+        Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U.toFunctor U.ι) ∧
       ∀ (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) K)
           (s : baseFunctor K B hK ⟶ U.toFunctor),
         s ≫ U.ι = yoneda.map (generalLinearTwoPowerSitePoint K B hK m M) →
@@ -157,19 +159,19 @@ The two points are not required to be distinct; the induction of 0AEM applies th
 it has already arranged to be distinct. -/
 theorem exists_isOpenSubspace_forall_comp_matrixAut_comp_eq_of_factors
     (C : Subfunctor (projectiveLinePower K B hK (Fin m))) (ζ : baseFunctor K B hK ⟶ Z)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of K)) hK Z)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of K)) hK z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of K)) hK z)
-    (hC : IsClosedSubspace B (Spec (CommRingCat.of K)) hK C)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
+    (hC : IsClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK C)
     (hconst : C.ι ≫ f = toBaseFunctor K B hK C.toFunctor ≫ ζ)
-    (hCirr : PreirreducibleSpace (points B (Spec (CommRingCat.of K)) hK C.toFunctor))
+    (hCirr : PreirreducibleSpace (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK C.toFunctor))
     (x y : baseFunctor K B hK ⟶ projectiveLinePower K B hK (Fin m))
     (hx : ∃ l, l ≫ C.ι = x) (hy : ∃ l, l ≫ C.ι = y) :
     ∃ U : Subfunctor (generalLinearTwoPowerFunctor K B hK m),
-      IsOpenSubspace B (Spec (CommRingCat.of K)) hK U ∧
-      (generalLinearTwoPowerFieldValuedPoint K B hK m 1).class B (Spec (CommRingCat.of K)) hK
+      IsOpenSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U ∧
+      (generalLinearTwoPowerFieldValuedPoint K B hK m 1).class B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
           (generalLinearTwoPowerFunctor K B hK m) ∈
-        Set.range (pointsMap B (Spec (CommRingCat.of K)) hK U.toFunctor U.ι) ∧
+        Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U.toFunctor U.ι) ∧
       ∀ (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) K)
           (s : baseFunctor K B hK ⟶ U.toFunctor),
         s ≫ U.ι = yoneda.map (generalLinearTwoPowerSitePoint K B hK m M) →
@@ -193,29 +195,29 @@ produces the contracted piece together with two distinct `K`-rational points of 
 statement supplies the closed set, its irreducibility, and the two factorisations through the
 subspace, and `AlgebraicGeometry.Space.rationalPointOfClosedPoint_ne` their distinctness. -/
 theorem exists_isOpenSubspace_forall_comp_matrixAut_comp_eq_reducedClosedSubspace
-    (T : Set (points B (Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m))))
+    (T : Set (points B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK (projectiveLinePower K B hK (Fin m))))
     (hT : IsClosed T) (hTirr : IsPreirreducible T) (ζ : baseFunctor K B hK ⟶ Z)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of K)) hK Z)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of K)) hK z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of K)) hK z)
-    (hconst : (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK Z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK z)
+    (hconst : (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
           (projectiveLinePower K B hK (Fin m))
           (isAlgebraicSpace_projectiveLinePowerFin K B hK m) T hT).ι ≫ f =
-      toBaseFunctor K B hK (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+      toBaseFunctor K B hK (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
           (projectiveLinePower K B hK (Fin m))
           (isAlgebraicSpace_projectiveLinePowerFin K B hK m) T hT).toFunctor ≫ ζ)
     (x y : baseFunctor K B hK ⟶ projectiveLinePower K B hK (Fin m))
-    (hx : ∃ l, l ≫ (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (hx : ∃ l, l ≫ (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK (Fin m))
       (isAlgebraicSpace_projectiveLinePowerFin K B hK m) T hT).ι = x)
-    (hy : ∃ l, l ≫ (reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (hy : ∃ l, l ≫ (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK (Fin m))
       (isAlgebraicSpace_projectiveLinePowerFin K B hK m) T hT).ι = y) :
     ∃ U : Subfunctor (generalLinearTwoPowerFunctor K B hK m),
-      IsOpenSubspace B (Spec (CommRingCat.of K)) hK U ∧
-      (generalLinearTwoPowerFieldValuedPoint K B hK m 1).class B (Spec (CommRingCat.of K)) hK
+      IsOpenSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U ∧
+      (generalLinearTwoPowerFieldValuedPoint K B hK m 1).class B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
           (generalLinearTwoPowerFunctor K B hK m) ∈
-        Set.range (pointsMap B (Spec (CommRingCat.of K)) hK U.toFunctor U.ι) ∧
+        Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK U.toFunctor U.ι) ∧
       ∀ (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) K)
           (s : baseFunctor K B hK ⟶ U.toFunctor),
         s ≫ U.ι = yoneda.map (generalLinearTwoPowerSitePoint K B hK m M) →
@@ -223,13 +225,14 @@ theorem exists_isOpenSubspace_forall_comp_matrixAut_comp_eq_reducedClosedSubspac
           y ≫ (projectiveLinePowerFunctorMatrixAut K B hK m M).hom ≫ f :=
   exists_isOpenSubspace_forall_comp_matrixAut_comp_eq_of_factors K B hK m z f _ ζ hZ hz_sep
     hz_lft
-    (isClosedSubspace_reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK (Fin m))
       (isAlgebraicSpace_projectiveLinePowerFin K B hK m) T hT) hconst
-    (preirreducibleSpace_points_reducedClosedSubspace B (Spec (CommRingCat.of K)) hK
+    (preirreducibleSpace_points_reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of K)) hK
       (projectiveLinePower K B hK (Fin m))
       (isAlgebraicSpace_projectiveLinePowerFin K B hK m) T hT hTirr) x y hx hy
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

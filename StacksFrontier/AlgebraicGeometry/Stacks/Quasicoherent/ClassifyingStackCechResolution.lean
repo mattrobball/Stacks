@@ -32,18 +32,20 @@ quasi-isomorphism, and its terms at an injective module are injective.
 * `AlgebraicGeometry.Stack.injective_classifyingCechComplex_obj_X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   (G : Space.GroupAlgebraicSpace C S hS (Space.terminalSpace C S hS).obj
     (Space.terminalSpace C S hS).property)
   (hG : Space.IsSmooth C S hS G.obj.X.hom)
@@ -57,14 +59,14 @@ abbrev classifyingAtlasSource : AlgebraicStacks.{u, w} C S hS :=
 abbrev classifyingAtlasFunctor :
     (classifyingAtlasSource.{u, w} (C := C) (S := S) (hS := hS)).val.val.obj ⥤
       (classifyingAlgebraicStack.{u, w} G hG).val.val.obj :=
-  CatFiberedInGroupoids.homFunctor (classifyingAtlas.{u, w} G hG).hom
+  CategoryTheory.CatFiberedInGroupoids.homFunctor (classifyingAtlas.{u, w} G hG).hom
 
 /-- The atlas is a `1`-morphism of categories fibred in groupoids. -/
 theorem isFibredOneMorphism_classifyingAtlasFunctor :
-    (classifyingAtlasSource.{u, w} (C := C) (S := S) (hS := hS)).val.val.p.IsFibredOneMorphism
+    (CategoryTheory.Functor.IsFibredOneMorphism (classifyingAtlasSource.{u, w} (C := C) (S := S) (hS := hS)).val.val.p
       (classifyingAlgebraicStack.{u, w} G hG).val.val.p
-      (classifyingAtlasFunctor.{u, w} G hG) :=
-  Functor.isFibredOneMorphism_of_isFiberedInGroupoids
+      (classifyingAtlasFunctor.{u, w} G hG)) :=
+  CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids
     (classifyingAlgebraicStack.{u, w} G hG).val.isFiberedInGroupoids
     (classifyingAtlas.{u, w} G hG).hom.hom.w
 
@@ -156,3 +158,4 @@ theorem injective_classifyingCechComplex_obj_X
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

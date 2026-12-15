@@ -32,13 +32,15 @@ the representable comparisons are characterized by
 `CategoryTheory.Sheaf.sheafPullbackSheafifiedYonedaIso_hom_comp`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u₁
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u₁} [Category.{v} C] {D : Type u₁} [Category.{v} D]
   {E : Type u₁} [Category.{v} E]
@@ -130,3 +132,4 @@ public theorem sheafPullbackComp'_hom_app_sheafifiedYoneda (U : C) :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

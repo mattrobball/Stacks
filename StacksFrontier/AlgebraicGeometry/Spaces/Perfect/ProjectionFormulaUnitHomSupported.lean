@@ -22,6 +22,7 @@ the image of an étale `V ⟶ X`, i.e. `(U, V ⟶ X)` is an elementary distingui
   `Z`, restriction to `V` is an isomorphism on morphisms out of the structure sheaf.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedToposModules
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -30,18 +31,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Square
 
@@ -85,7 +87,7 @@ theorem cohomologySupportedOn_smallEtaleDerivedTensor_of_left
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS W.obj W.property) i).obj
         (((smallEtaleDerivedTensor B S hS W).obj A).obj N))) :=
     (Functor.map_isZero (DerivedCategory.homologyFunctor _ i) hB).of_iso
-      (((etaleModulePullback.{u, u} B S hS j hj).mapDerivedCategoryHomologyIso i).app _).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS j hj) i)).app _).symm
   have hy := (supportOfSheaf_eq_empty_iff_isZero B S hS (edsOpen B S hS hsq) _).2 hH
   rw [supportOfSheaf_toSheaf_etaleModulePullback] at hy
   exact (Set.eq_empty_iff_forall_notMem.1 hy) y hx
@@ -96,7 +98,7 @@ theorem qcohDerived_etaleModulePullback_mapDerivedCategory {V : AlgebraicSpaces 
     (A : DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) (hA : QcohDerived B S hS W A) :
     QcohDerived B S hS V ((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategory.obj A) :=
   fun n => SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategoryHomologyIso n).app A).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) n)).app A).symm
     (isQuasicoherentOnSite_etaleModulePullback B S hS g hg _ (hA n))
 
 /-- **Restriction to the étale member of the square is bijective on morphisms into an object
@@ -236,3 +238,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

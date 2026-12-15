@@ -77,6 +77,7 @@ applies.
 * [Stacks Project, Tag 0DMZ](https://stacks.math.columbia.edu/tag/0DMZ)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedToposModules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
@@ -97,16 +98,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open scoped Stacks.StandardDerivedModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
   (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
 
@@ -158,16 +160,17 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open scoped Stacks.StandardDerivedModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
   (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
 
@@ -365,18 +368,19 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open scoped Stacks.StandardDerivedModel
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 
-open StacksDraft.Perfect.FibreCycleLift (unitComplex)
+open _root_.Stacks.StacksDraft.Perfect.FibreCycleLift (unitComplex)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If a functor kills a map conjugated by two isomorphisms, it kills the map. -/
 private theorem map_eq_zero_of_map_conj_eq_zero {C D : Type*} [Category C] [Category D]
@@ -387,7 +391,7 @@ private theorem map_eq_zero_of_map_conj_eq_zero {C D : Type*} [Category C] [Cate
 
 section Unit
 
-variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- `Φ(R[0]) ≅ 𝒪[0]`, read on the unit complex. -/
 private abbrev representedAffineUnitComplexIso :
@@ -413,8 +417,8 @@ end Unit
 
 section BaseChange
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
 
 /-- **A map out of the unit with nonzero derived fibre stays nonzero after pullback.** If
 `y : R[0] ⟶ RΓ(E)` has nonzero derived extension of scalars along `R ⟶ R'`, then the derived
@@ -490,25 +494,26 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
-open StacksDraft.Perfect.FibreCycleLift (unitComplex)
+open _root_.Stacks.StacksDraft.Perfect.FibreCycleLift (unitComplex)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open scoped Stacks.StandardDerivedModel
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A global section not vanishing on the closed fibre**, over an affine base whose ring is a
 valuation ring. See the module documentation. -/
 private theorem exists_section_modulePullback_ne_zero_of_valuationRing
-    {U Uκ UK : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Uκ)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj UK)]
+    {U Uκ UK : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Uκ)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UK)]
     [IsDomain Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)]
     [ValuationRing Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)]
     (gκ : Uκ ⟶ U) (gK : UK ⟶ U)
@@ -573,28 +578,29 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.TensorPower (tensorPower)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The ring homomorphism of global functions of a morphism of spectra in the site, read through
 the identifications `Γ(Spec R, ⊤) ≅ R`. -/
 private theorem representedAffineCommRingCatHom_specSiteObjectMap_apply {R C : Type u} [CommRing R]
-    [CommRing C] (θ : R →+* C) (hR : B.Contains (Spec (.of R))) (hC : B.Contains (Spec (.of C)))
-    (a : Spec (.of R) ⟶ S) (x : Γ(Spec (.of R), ⊤)) :
+    [CommRing C] (θ : R →+* C) (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hC : B.Contains (AlgebraicGeometry.Spec (.of C)))
+    (a : AlgebraicGeometry.Spec (.of R) ⟶ S) (x : Γ(AlgebraicGeometry.Spec (.of R), ⊤)) :
     (representedAffineCommRingCatHom B S hS (specSiteObjectMap θ hR hC a)).hom x =
-      (Scheme.ΓSpecIso (.of C)).inv (θ ((Scheme.ΓSpecIso (.of R)).hom x)) := by
-  have h := (Iso.eq_comp_inv _).2 (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom θ))
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of C)).inv (θ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom x)) := by
+  have h := (Iso.eq_comp_inv _).2 (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom θ))
   exact congrArg (fun φ => φ.hom x) h
 
 /-- The ring of global functions of the spectrum of a ring, as a ring isomorphic to it. -/
-private abbrev gammaSpecRingEquiv (R : Type u) [CommRing R] : Γ(Spec (.of R), ⊤) ≃+* R :=
-  (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
+private abbrev gammaSpecRingEquiv (R : Type u) [CommRing R] : Γ(AlgebraicGeometry.Spec (.of R), ⊤) ≃+* R :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
 
 /-- **The section lift over the spectrum of a valuation ring.** Let `R` be a valuation ring with
 fraction field `K`, `f : X ⟶ Spec R` proper, flat and of finite presentation, and `X_κ`, `X_K`
@@ -603,20 +609,20 @@ nonzero section has a global section whose restriction to `X_κ` is nonzero. -/
 private theorem exists_section_modulePullback_ne_zero_of_valuationRing_spec
     (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (ring_mem : B.Contains (Spec (.of R)))
-    (res_mem : B.Contains (Spec (.of (IsLocalRing.ResidueField R))))
-    (field_mem : B.Contains (Spec (.of K))) (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (res_mem : B.Contains (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))))
+    (field_mem : B.Contains (AlgebraicGeometry.Spec (.of K))) (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {X X₀ XK : AlgebraicSpaces B S hS}
     (f : X ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS ring_mem base))
     (hfp : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hf : IsFinitePresentation B S hS f.hom)
     (f₀ : X₀ ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS res_mem
-      (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)))
     (j₀ : X₀ ⟶ X)
     (sq₀ : IsPullback j₀ f₀ f ((schemeSpaceFunctor B S hS).map
       (specSiteObjectMap (IsLocalRing.residue R) ring_mem res_mem base)))
     (fK : XK ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)))
     (jK : XK ⟶ X)
     (sqK : IsPullback jK fK f ((schemeSpaceFunctor B S hS).map
       (specSiteObjectMap (algebraMap R K) ring_mem field_mem base)))
@@ -626,14 +632,14 @@ private theorem exists_section_modulePullback_ne_zero_of_valuationRing_spec
   let eR := gammaSpecRingEquiv R
   let eκ := gammaSpecRingEquiv (IsLocalRing.ResidueField R)
   let eK := gammaSpecRingEquiv K
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS ring_mem base)) :=
-    inferInstanceAs (IsAffine (Spec _))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS res_mem
-      (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base))) :=
-    inferInstanceAs (IsAffine (Spec _))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base))) :=
-    inferInstanceAs (IsAffine (Spec _))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS ring_mem base)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS res_mem
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base))) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS field_mem
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base))) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   have hdom : IsDomain Γ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS ring_mem base), ⊤) :=
     Function.Injective.isDomain eR.toRingHom eR.injective
   have : ValuationRing
@@ -646,10 +652,10 @@ private theorem exists_section_modulePullback_ne_zero_of_valuationRing_spec
     · right
       simpa using map_dvd eR.symm.toRingHom h
   have hκ : IsField Γ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS res_mem
-      (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)), ⊤) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)), ⊤) :=
     MulEquiv.isField (Field.toIsField _) eκ.toMulEquiv
   have hK : IsField Γ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)), ⊤) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)), ⊤) :=
     MulEquiv.isField (Field.toIsField _) eK.toMulEquiv
   have hκapp := representedAffineCommRingCatHom_specSiteObjectMap_apply (hS := hS)
     (IsLocalRing.residue R) ring_mem res_mem base
@@ -677,7 +683,7 @@ private theorem exists_section_modulePullback_ne_zero_of_valuationRing_spec
     rw [hKapp', hKapp'] at hxy
     exact eR.injective (IsFractionRing.injective R K (eK.symm.injective hxy))
   have hfrac : ∀ k : Γ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)), ⊤), ∃ a c,
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)), ⊤), ∃ a c,
       (representedAffineCommRingCatHom B S hS
         (specSiteObjectMap (algebraMap R K) ring_mem field_mem base)).hom c ≠ 0 ∧
         k * (representedAffineCommRingCatHom B S hS
@@ -717,20 +723,20 @@ trivial.** See the module documentation. -/
 private theorem nonempty_iso_structureModule_of_valuationRing
     (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (ring_mem : B.Contains (Spec (.of R)))
-    (res_mem : B.Contains (Spec (.of (IsLocalRing.ResidueField R))))
-    (field_mem : B.Contains (Spec (.of K))) (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (res_mem : B.Contains (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))))
+    (field_mem : B.Contains (AlgebraicGeometry.Spec (.of K))) (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {X X₀ XK : AlgebraicSpaces B S hS}
     (f : X ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS ring_mem base))
     (hfp : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hf : IsFinitePresentation B S hS f.hom)
     (f₀ : X₀ ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS res_mem
-      (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)))
     (j₀ : X₀ ⟶ X)
     (sq₀ : IsPullback j₀ f₀ f ((schemeSpaceFunctor B S hS).map
       (specSiteObjectMap (IsLocalRing.residue R) ring_mem res_mem base)))
     (fK : XK ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)))
     (jK : XK ⟶ X)
     (sqK : IsPullback jK fK f ((schemeSpaceFunctor B S hS).map
       (specSiteObjectMap (algebraMap R K) ring_mem field_mem base)))
@@ -797,20 +803,20 @@ private theorem nonempty_iso_structureModule_of_valuationRing
 private theorem eq_of_picardPullback_eq_of_valuationRing
     (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (ring_mem : B.Contains (Spec (.of R)))
-    (res_mem : B.Contains (Spec (.of (IsLocalRing.ResidueField R))))
-    (field_mem : B.Contains (Spec (.of K))) (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (res_mem : B.Contains (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))))
+    (field_mem : B.Contains (AlgebraicGeometry.Spec (.of K))) (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {X X₀ XK : AlgebraicSpaces B S hS}
     (f : X ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS ring_mem base))
     (hfp : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hf : IsFinitePresentation B S hS f.hom)
     (f₀ : X₀ ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS res_mem
-      (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)))
     (j₀ : X₀ ⟶ X)
     (sq₀ : IsPullback j₀ f₀ f ((schemeSpaceFunctor B S hS).map
       (specSiteObjectMap (IsLocalRing.residue R) ring_mem res_mem base)))
     (fK : XK ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)))
     (jK : XK ⟶ X)
     (sqK : IsPullback jK fK f ((schemeSpaceFunctor B S hS).map
       (specSiteObjectMap (algebraMap R K) ring_mem field_mem base)))
@@ -836,13 +842,14 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace PicardSituation
 
@@ -875,19 +882,19 @@ theorem isFlat_baseChangeInclusion (h : IsFlat B S hS s.f.hom) (T : s.SchemesOve
 /-- Under the hypothesis of Stacks 0D27, the global functions of the base change to the
 spectrum of a field form a field. -/
 private theorem isField_globalFunctions_baseChange (hstein : s.StructureSheafMapIso)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (a : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (a : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS hk a) ⟶ s.base) :
     IsField (globalFunctions B S hS (s.baseChange (CostructuredArrow.mk h)).obj) := by
   let e := RingEquiv.ofBijective (baseChangeGlobalFunctions s.f (CostructuredArrow.mk h))
     (bijective_baseChangeGlobalFunctions hstein (CostructuredArrow.mk h))
-  have hΓ : IsField Γ(Spec (.of k), ⊤) :=
+  have hΓ : IsField Γ(AlgebraicGeometry.Spec (.of k), ⊤) :=
     MulEquiv.isField (Field.toIsField _) (gammaSpecRingEquiv k).toMulEquiv
   exact MulEquiv.isField hΓ e.symm.toMulEquiv
 
 /-- Under the hypothesis of Stacks 0D27, the global functions of the base change to the
 spectrum of a field form a nonzero ring. -/
 private theorem nontrivial_globalFunctions_baseChange (hstein : s.StructureSheafMapIso)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (a : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (a : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS hk a) ⟶ s.base) :
     Nontrivial (globalFunctions B S hS (s.baseChange (CostructuredArrow.mk h)).obj) :=
   (s.isField_globalFunctions_baseChange hstein k hk a h).nontrivial
@@ -901,7 +908,7 @@ test scheme `T` is identified with `Pic_{X/B}(T)`, naturally in `T`. Then `q` sa
 private theorem valuativeUniquenessUpToExtension_of_represents
     (hflat : IsFlat B S hS s.f.hom) (hfp : IsFinitePresentation B S hS s.f.hom)
     (hproper : IsProper B S hS s.f.hom) (hstein : s.StructureSheafMapIso)
-    (hint : ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (a : Spec (.of k) ⟶ S)
+    (hint : ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (a : AlgebraicGeometry.Spec (.of k) ⟶ S)
       (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS hk a) ⟶ s.base),
       IsIntegralSpace B S hS (s.baseChange (CostructuredArrow.mk h)).obj)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (q : F ⟶ s.base.obj)
@@ -955,10 +962,10 @@ private theorem valuativeUniquenessUpToExtension_of_represents
   rw [← hL, ← hN]
   congr 1
   -- the closed and generic fibres over `R'`
-  let base' := Spec.map (CommRingCat.ofHom φ) ≫ base
+  let base' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ base
   let h' := (schemeSpaceFunctor B S hS).map (specSiteObjectMap φ ring_mem ring_mem' base) ≫ h
   let T' : s.SchemesOver := CostructuredArrow.mk h'
-  have res_mem' : B.Contains (Spec (.of (IsLocalRing.ResidueField R'))) :=
+  have res_mem' : B.Contains (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R'))) :=
     BigFppfSite.contains_spec_of_mk_lt_cutoff B ((Cardinal.mk_le_of_surjective
       (Ideal.Quotient.mk_surjective (I := IsLocalRing.maximalIdeal R'))).trans_lt
         (BigFppfSite.mk_lt_cutoff_of_contains_spec B ring_mem'))
@@ -982,13 +989,14 @@ end
 
 section Valuative
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The uniqueness part of the valuative criterion up to an extension of valuation rings, read
@@ -996,15 +1004,15 @@ with the points of `Type u`-valued presheaves given by `CategoryTheory.yoneda`. 
 private def UniquenessUpToExtension (f : X ⟶ Y) : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (ring_mem : B.Contains (Spec (.of R))) (field_mem : B.Contains (Spec (.of K)))
-    (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R))) (field_mem : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (a b : yoneda.obj (siteObject B S hS ring_mem base) ⟶ X),
     a ≫ f = b ≫ f →
     yoneda.map (specSiteObjectMap (algebraMap R K) ring_mem field_mem base) ≫ a =
       yoneda.map (specSiteObjectMap (algebraMap R K) ring_mem field_mem base) ≫ b →
     ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : ValuationRing R')
       (K' : Type u) (_ : Field K') (_ : Algebra R' K') (_ : IsFractionRing R' K')
-      (ring_mem' : B.Contains (Spec (.of R'))) (_ : B.Contains (Spec (.of K')))
+      (ring_mem' : B.Contains (AlgebraicGeometry.Spec (.of R'))) (_ : B.Contains (AlgebraicGeometry.Spec (.of K')))
       (φ : R →+* R') (ψ : K →+* K'),
       IsLocalHom φ ∧ (algebraMap R' K').comp φ = ψ.comp (algebraMap R K) ∧
         yoneda.map (specSiteObjectMap φ ring_mem ring_mem' base) ≫ a =
@@ -1047,7 +1055,7 @@ private theorem existence_pullbackDiagonal_of_uniquenessUpToExtension (f : X ⟶
   set b := q.special ≫ pullback.snd f f with hb
   have hab : a ≫ f = b ≫ f := by
     rw [ha, hb, Category.assoc, Category.assoc, pullback.condition]
-  have hgen : ∀ (pr : pullback f f ⟶ X), pullback.diagonal f ≫ pr = 𝟙 X →
+  have hgen : ∀ (pr : Limits.pullback f f ⟶ X), pullback.diagonal f ≫ pr = 𝟙 X →
       yoneda.map fr ≫ q.special ≫ pr = q.generic := by
     intro pr hpr
     have hc := q.comm
@@ -1059,34 +1067,34 @@ private theorem existence_pullbackDiagonal_of_uniquenessUpToExtension (f : X ⟶
     hval q.R q.K q.ring_mem q.field_mem q.base a b hab hK
   set sO := specSiteObjectMap (hS := hS) φ q.ring_mem ring_mem' q.base with hsO
   set fr' := specSiteObjectMap (hS := hS) (algebraMap R' K') ring_mem' field_mem'
-    (Spec.map (CommRingCat.ofHom φ) ≫ q.base) with hfr'
-  have hSpec : Spec.map (CommRingCat.ofHom ψ) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) =
-      Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ Spec.map (CommRingCat.ofHom φ) := by
-    rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ q.base) with hfr'
+  have hSpec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
       ← CommRingCat.ofHom_comp, hfrac]
   set gO : siteObject B S hS field_mem'
-      (Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-        (Spec.map (CommRingCat.ofHom φ) ≫ q.base)) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ q.base)) ⟶
       siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom ψ)) :
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) :
       B.obj field_mem' ⟶ B.obj q.field_mem) (by
         ext1
-        change Spec.map (CommRingCat.ofHom ψ) ≫
-            (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) =
-          Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-            (Spec.map (CommRingCat.ofHom φ) ≫ q.base)
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ q.base)
         rw [← Category.assoc, hSpec, Category.assoc]) with hgO
   have hsquare : gO ≫ fr = fr' ≫ sO := by
     apply siteObject_hom_ext
-    change Spec.map (CommRingCat.ofHom ψ) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) =
-      Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ Spec.map (CommRingCat.ofHom φ)
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
     exact hSpec
   let square : ValuativeSquare (pullback.diagonal f) :=
     { R := R', K := K', ring_mem := ring_mem', field_mem := field_mem'
-      base := Spec.map (CommRingCat.ofHom φ) ≫ q.base
+      base := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ q.base
       generic := yoneda.map gO ≫ q.generic
       special := yoneda.map sO ≫ q.special
       comm := by
@@ -1138,15 +1146,15 @@ theorem isSeparated_of_isQuasiSeparated_of_valuativeUniquenessUpToExtension
   have hRep : yoneda.relativelyRepresentable (pullback.diagonal f) :=
     relativelyRepresentable_pullbackDiagonal B S hS f hX
   have hUC' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (pullback.diagonal f) :=
     (presheaf_universallyClosed_iff B S hS hX hdAlg hRep).2
       (universallyClosed_of_isQuasiCompact_of_valuativeCriterion_existence hX hdAlg
         (pullback.diagonal f) hqs
         (existence_pullbackDiagonal_of_uniquenessUpToExtension f hu))
   have hProperLqf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      ((@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS))) (pullback.diagonal f) := by
     refine ⟨hRep, ?_⟩
     intro V W g fst snd hp
@@ -1160,10 +1168,10 @@ theorem isSeparated_of_isQuasiSeparated_of_valuativeUniquenessUpToExtension
       ((BigFppfOver.toScheme B S hS).map snd) := hsep
     have h2 : _root_.AlgebraicGeometry.UniversallyClosed
       ((BigFppfOver.toScheme B S hS).map snd) := huc
-    have h3 : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) := hlft
+    have h3 : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) := hlft
     exact ⟨_root_.AlgebraicGeometry.IsProper.mk, hlqf⟩
   have hFinite : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (pullback.diagonal f) := by
     refine MorphismProperty.relative_monotone (F := yoneda) ?_ _ hProperLqf
     intro V W g hg
@@ -1183,13 +1191,14 @@ end Valuative
 
 section Separated
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.PicardSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {s : PicardSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {s : PicardSituation B S hS}
   {H : AlgebraicSpaces B S hS} {p : H ⟶ s.base}
   (c : spacePointsOver p ⋙ uliftFunctor.{u + 1, u} ≅ s.picardFunctor)
 
@@ -1233,7 +1242,7 @@ theorem isSeparated_of_isQuasiSeparated_of_hasIntegralGeometricFibres
     (hgeom : HasIntegralGeometricFibres B S hS s.f.hom)
     (hqs : IsQuasiSeparated B S hS p.hom) :
     IsSeparated B S hS p.hom := by
-  have hint : ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (a : Spec (.of k) ⟶ S)
+  have hint : ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (a : AlgebraicGeometry.Spec (.of k) ⟶ S)
       (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS hk a) ⟶ s.base),
       IsIntegralSpace B S hS (s.baseChange (CostructuredArrow.mk h)).obj :=
     fun k _ hk a h => isIntegralSpace_baseChangeSpace_of_hasIntegralGeometricFibres s.f hgeom
@@ -1248,3 +1257,4 @@ end AlgebraicGeometry.Space.PicardSituation
 end Separated
 
 end
+end Stacks

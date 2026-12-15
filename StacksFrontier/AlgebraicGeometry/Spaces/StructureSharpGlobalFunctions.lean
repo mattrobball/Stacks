@@ -63,15 +63,17 @@ proved here.
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
 
 /-! ### The structure map is bijective on sections -/
@@ -134,7 +136,7 @@ theorem chartPullback_terminalChartIndex
     (a : ToType ((structureRingSheaf B S hS Y).obj.obj (op V))) :
     chartPullback B S hS f V j a =
       chartPullbackRingHom B S hS f V (terminalChartIndex B S hS f V hV j.right.unop) a :=
-  congrArg (fun m ↦ (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom a)
+  congrArg (fun m ↦ (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom a)
     (chartBaseChangeMap_terminalChartIndex B S hS f V hV j)
 
 /-! ### The regular functions on the chart as the global functions of `X` -/
@@ -200,7 +202,7 @@ spaces whose target is the algebraic space represented by a scheme `U₀` over t
 noncomputable def schemeChartGlobalFunctionsRingEquiv {X : AlgebraicSpaces B S hS}
     (U₀ : BigFppfOver B S hS) (f : X ⟶ (schemeSpaceFunctor B S hS).obj U₀)
     (hf : IsIso (structureSharp B S hS f)) :
-    ToType (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj U₀))) ≃+*
+    ToType (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj U₀))) ≃+*
       globalFunctions B S hS X.obj :=
   terminalChartPullbackRingEquiv B S hS f (idEtaleChart B S hS U₀)
     (by change IsIso (𝟙 ((schemeSpaceFunctor B S hS).obj U₀)); infer_instance) hf
@@ -208,3 +210,4 @@ noncomputable def schemeChartGlobalFunctionsRingEquiv {X : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

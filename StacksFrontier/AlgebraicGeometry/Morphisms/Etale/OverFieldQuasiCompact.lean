@@ -36,6 +36,7 @@ the field, so the hypothesis is the weakest one that gives a compact source.
 * [Stacks Project, Tag 02GL](https://stacks.math.columbia.edu/tag/02GL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -43,29 +44,30 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A compact disjoint union of inhabited schemes has finitely many summands.** The open images
 of the summands cover the total space, and the point `z i` of the `i`-th summand lies in no other
 image, so every index occurs in a finite subcover. -/
-theorem finite_index_of_iso_sigma {I : Type u} {Z : I → Scheme.{u}} {U : Scheme.{u}}
+theorem finite_index_of_iso_sigma {I : Type u} {Z : I → AlgebraicGeometry.Scheme.{u}} {U : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace U] (e : U ≅ ∐ Z) (z : ∀ i, Z i) : Finite I := by
   classical
   have hOopen (i : I) : IsOpen ((Sigma.ι Z i).opensRange.carrier : Set ↥(∐ Z)) :=
     (Sigma.ι Z i).opensRange.is_open'
   have hCover : (Set.univ : Set ↥U) ⊆ ⋃ i, e.hom ⁻¹' (Sigma.ι Z i).opensRange.carrier := by
     intro x _hx
-    obtain ⟨⟨i, y⟩, hy⟩ := (sigmaMk Z).surjective (e.hom x)
-    rw [sigmaMk_mk] at hy
+    obtain ⟨⟨i, y⟩, hy⟩ := (AlgebraicGeometry.sigmaMk Z).surjective (e.hom x)
+    rw [AlgebraicGeometry.sigmaMk_mk] at hy
     exact Set.mem_iUnion.mpr ⟨i, y, hy⟩
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover _
     (fun i ↦ e.hom.continuous.isOpen_preimage _ (hOopen i)) hCover
   have hall (i : I) : i ∈ t := by
-    have hsurj : Surjective e.hom := inferInstance
+    have hsurj : AlgebraicGeometry.Surjective e.hom := inferInstance
     obtain ⟨x, hx⟩ := hsurj.surj (Sigma.ι Z i (z i))
     obtain ⟨j, hj, w, hw⟩ := by
       simpa only [Set.mem_iUnion, exists_prop] using ht (Set.mem_univ x)
     have heq : Sigma.ι Z j w = Sigma.ι Z i (z i) := hw.trans hx
-    exact (Sigma.mk.inj ((sigmaι_eq_iff Z j i w (z i)).mp heq)).1 ▸ hj
+    exact (Sigma.mk.inj ((AlgebraicGeometry.sigmaι_eq_iff Z j i w (z i)).mp heq)).1 ▸ hj
   exact Finite.of_finite_univ (t.finite_toSet.subset fun i _ ↦ hall i)
 
 /-- **A quasi-compact scheme étale over a field is a finite disjoint union of spectra of finite
@@ -73,22 +75,23 @@ separable extensions of that field**, compatibly with its morphism to the spectr
 This sharpens `AlgebraicGeometry.etale_iff_iso_coproduct_spectra_finite_separable`, whose index
 type carries no finiteness, by counting the summands of a quasi-compact source. -/
 theorem Etale.exists_finite_iso_coproduct_spectra_finite_separable
-    (k : Type u) [Field k] {U : Scheme.{u}} (f : U ⟶ Spec (.of k)) [Etale f] [QuasiCompact f] :
+    (k : Type u) [Field k] {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.QuasiCompact f] :
     ∃ (I : Type u) (_ : Finite I) (K : I → Type u) (_ : ∀ i, Field (K i))
       (_ : ∀ i, Algebra k (K i)) (_ : ∀ i, Module.Finite k (K i))
       (_ : ∀ i, Algebra.IsSeparable k (K i))
-      (e : U ≅ ∐ fun i ↦ Spec (.of (K i))),
+      (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
       e.hom ≫ Sigma.desc (fun i ↦
-        Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) = f := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) = f := by
   obtain ⟨I, K, hK, hAlg, hFin, hSep, e, he⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable k f).mp inferInstance
   let (i : I) : Field (K i) := hK i
   have hcompact : CompactSpace ↥U :=
-    ⟨by simpa using QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
+    ⟨by simpa using AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
   have hfinite : Finite I :=
-    finite_index_of_iso_sigma e fun i ↦ (inferInstance : Inhabited (Spec (.of (K i)))).default
+    finite_index_of_iso_sigma e fun i ↦ (inferInstance : Inhabited (AlgebraicGeometry.Spec (.of (K i)))).default
   exact ⟨I, hfinite, K, hK, hAlg, hFin, hSep, e, he⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

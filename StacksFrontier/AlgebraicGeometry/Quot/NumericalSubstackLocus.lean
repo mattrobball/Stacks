@@ -73,33 +73,36 @@ algebraic.
 * [Stacks Project, Tag 08W5](https://stacks.math.columbia.edu/tag/08W5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Opens
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Opens
 
 /-- A morphism of schemes factors through an open subscheme exactly when its image lies in it. -/
-theorem exists_comp_ι_eq_iff_range_subset {X Y : Scheme.{u}} (U : X.Opens) (h : Y ⟶ X) :
+theorem exists_comp_ι_eq_iff_range_subset {X Y : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (h : Y ⟶ X) :
     (∃ l : Y ⟶ U.toScheme, l ≫ U.ι = h) ↔ Set.range h ⊆ U := by
-  refine ⟨?_, fun hU => ⟨IsOpenImmersion.lift U.ι h (by rwa [Scheme.Opens.range_ι]),
-    IsOpenImmersion.lift_fac _ _ _⟩⟩
+  refine ⟨?_, fun hU => ⟨AlgebraicGeometry.IsOpenImmersion.lift U.ι h (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]),
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩⟩
   rintro ⟨l, rfl⟩
-  rw [← Scheme.Opens.range_ι U, Scheme.Hom.comp_base, TopCat.coe_comp]
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι U, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp]
   exact Set.range_comp_subset_range _ _
 
 end AlgebraicGeometry.Scheme.Opens
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Opens
+open Scheme.Opens _root_.AlgebraicGeometry.Scheme.Opens
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- The test scheme `T` of an object `(T, g, 𝓕)` of `Coh_{X/Y}`, as a scheme. -/
-abbrev CoherentObject.testScheme (A : CoherentObject D) : Scheme.{u} :=
+abbrev CoherentObject.testScheme (A : CoherentObject D) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj A.T.left
 
 /-- The morphism of test schemes underlying a morphism of `Coh_{X/Y}`. -/
@@ -172,9 +175,9 @@ theorem isOpenAndClosedCondition_of_locally_factors {ι : Sort*} {β : Type*}
     (χ : ∀ A : CoherentObject D, ι → A.testScheme → β) (c : ι → β)
     (hχ : ∀ {A' A : CoherentObject D} (φ : CoherentHom A' A) (i : ι) (t : A'.testScheme),
       χ A' i t = χ A i (φ.baseScheme t))
-    (hfac : ∀ (A : CoherentObject D) (t : A.testScheme), ∃ (T' : Scheme.{u})
+    (hfac : ∀ (A : CoherentObject D) (t : A.testScheme), ∃ (T' : AlgebraicGeometry.Scheme.{u})
       (p : T' ⟶ A.testScheme) (t' : T'), p t' = t ∧ IsOpenMap p ∧ ∃ V ∈ 𝓝 t',
-        ∃ (T₀ : Scheme.{u}) (_ : IsLocallyNoetherian T₀) (g : T' → T₀) (χ₀ : ι → T₀ → β),
+        ∃ (T₀ : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsLocallyNoetherian T₀) (g : T' → T₀) (χ₀ : ι → T₀ → β),
           ContinuousAt g t' ∧ (∀ i, IsLocallyConstant (χ₀ i)) ∧
             ∀ i, ∀ y ∈ V, χ A i (p y) = χ₀ i (g y)) :
     IsOpenAndClosedCondition D fun A => ∀ i t, χ A i t = c i := by
@@ -190,3 +193,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

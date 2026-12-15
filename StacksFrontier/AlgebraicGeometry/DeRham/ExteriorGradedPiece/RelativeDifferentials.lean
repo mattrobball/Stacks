@@ -10,9 +10,10 @@ The graded pieces of the wedge filtration instantiated at the transitivity seque
 splitting-independent comparison onto it, globally and over an open on which the sequence splits.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 attribute [local instance] SheafOfModules.monoidalSheaves
 attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
@@ -23,12 +24,13 @@ universe u
 /-! ### The graded pieces of the forms of a morphism of schemes -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open _root_.AlgebraicGeometry.SheafOfModules
 
 universe v
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **`gr^kΩ^n_{X/S}`**, the `k`-th graded piece of the filtration of `Ω^n_{X/S}` by the forms
 pulled back from `Y`, for the total degree `n = k + 1 + m`. It is the image of
@@ -41,10 +43,10 @@ defined for every `f`. This is the object whose identification with
 `f^{-1}Ω^k_{Y/S} ⊗_{f^{-1}𝒪_Y} Ω^{n-k}_{X/Y}` is the content of [Stacks, Section 0FMK]. -/
 noncomputable abbrev relativeDifferentialsExteriorGraded (f : X ⟶ Y) (g : Y ⟶ S) (k m : ℕ) :
     X.Modules :=
-  _root_.SheafOfModules.exteriorGraded
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+  SheafOfModules.exteriorGraded
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
       (relativeDifferentialsShortComplex f g).X₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
       (relativeDifferentialsShortComplex f g).X₂)
     (relativeDifferentialsShortComplex f g).f k m
 
@@ -57,12 +59,12 @@ transitivity sequence `0 ⟶ f^*Ω_{Y/S} ⟶ Ω_{X/S} ⟶ Ω_{X/Y} ⟶ 0` over a
 does not depend on the chosen splitting. -/
 noncomputable abbrev relativeDifferentialsSplittingToExteriorGraded (f : X ⟶ Y) (g : Y ⟶ S)
     (U : X.Opens) (sp : (relativeDifferentialsShortComplexRestrict f g U).Splitting) (k m : ℕ) :=
-  _root_.SheafOfModules.splittingToExteriorGraded
-    (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+  SheafOfModules.splittingToExteriorGraded
+    (SheafOfModules.ringedSpaceAlgebras (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace
       (relativeDifferentialsShortComplexRestrict f g U).X₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+    (SheafOfModules.ringedSpaceAlgebras (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace
       (relativeDifferentialsShortComplexRestrict f g U).X₃)
-    (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+    (SheafOfModules.ringedSpaceAlgebras (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace
       (relativeDifferentialsShortComplexRestrict f g U).X₂)
     sp k m
 
@@ -83,7 +85,7 @@ theorem relativeDifferentialsSplittingToExteriorGraded_eq (f : X ⟶ Y) (g : Y �
     (sp sp' : (relativeDifferentialsShortComplexRestrict f g U).Splitting) (k m : ℕ) :
     relativeDifferentialsSplittingToExteriorGraded f g U sp' k m =
       relativeDifferentialsSplittingToExteriorGraded f g U sp k m :=
-  _root_.SheafOfModules.splittingToExteriorGraded_eq _ _ _ sp sp' k m
+  SheafOfModules.splittingToExteriorGraded_eq _ _ _ sp sp' k m
 
 /-- **The splitting-free comparison onto `gr^kΩ^n_{X/S}`, in the shape [Stacks, Section 0FMK]
 states it**: for `f : X ⟶ Y` smooth over a base `S` and `n = k + 1 + m`,
@@ -103,22 +105,22 @@ That those local isomorphisms glue to make *this* morphism one is
 `AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsExteriorGradedComparison` in
 `StacksFrontier.AlgebraicGeometry.DeRham.SmoothGradedComparisonGlobal`. -/
 noncomputable def relativeDifferentialsExteriorGradedComparison (f : X ⟶ Y) (g : Y ⟶ S)
-    [Smooth f] (k m : ℕ) :
+    [AlgebraicGeometry.Smooth f] (k m : ℕ) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.toRingedSpace.sheaf).obj
-          ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          ((SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
             (relativeDifferentialsShortComplex f g).X₁).exteriorPower k)).obj
-        ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        ((SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
           (relativeDifferentialsShortComplex f g).X₃).exterior.piece ((m + 1 : ℕ) : ℤ)) ⟶
       relativeDifferentialsExteriorGraded f g k m :=
   have hSE : (relativeDifferentialsShortComplex f g).ShortExact :=
     shortExact_relativeDifferentialsShortComplex f g
       (Stacks.Smooth.formallySmoothScheme_of_smooth f)
-  _root_.SheafOfModules.exteriorGradedQuotientComparison
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+  SheafOfModules.exteriorGradedQuotientComparison
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
       (relativeDifferentialsShortComplex f g).X₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
       (relativeDifferentialsShortComplex f g).X₃)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
       (relativeDifferentialsShortComplex f g).X₂)
     hSE.exact hSE.epi_g k m
 
@@ -131,9 +133,9 @@ those local answers agree; the globalization is
 `AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsExteriorGradedComparison` in
 `StacksFrontier.AlgebraicGeometry.DeRham.SmoothGradedComparisonGlobal`, which gives invertibility
 outright and so subsumes this half. -/
-theorem epi_relativeDifferentialsExteriorGradedComparison (f : X ⟶ Y) (g : Y ⟶ S) [Smooth f]
+theorem epi_relativeDifferentialsExteriorGradedComparison (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.Smooth f]
     (k m : ℕ) : Epi (relativeDifferentialsExteriorGradedComparison f g k m) :=
-  _root_.SheafOfModules.epi_exteriorGradedQuotientComparison _ _ _ _ _ k m
+  SheafOfModules.epi_exteriorGradedQuotientComparison _ _ _ _ _ k m
 
 /-- **The local Künneth comparison onto the graded piece of the forms of a morphism of schemes is
 a monomorphism.** It is a split monomorphism, the retraction being
@@ -141,7 +143,7 @@ a monomorphism.** It is a split monomorphism, the retraction being
 theorem mono_relativeDifferentialsSplittingToExteriorGraded (f : X ⟶ Y) (g : Y ⟶ S) (U : X.Opens)
     (sp : (relativeDifferentialsShortComplexRestrict f g U).Splitting) (k m : ℕ) :
     Mono (relativeDifferentialsSplittingToExteriorGraded f g U sp k m) :=
-  _root_.SheafOfModules.mono_splittingToExteriorGraded _ _ _ sp k m
+  SheafOfModules.mono_splittingToExteriorGraded _ _ _ sp k m
 
 /-- **The comparison of [Stacks, Section 0FMK] over an open on which the transitivity sequence
 splits**:
@@ -154,12 +156,12 @@ all by itself.
 provides such a splitting around every point of a smooth `f`. -/
 noncomputable abbrev relativeDifferentialsExteriorGradedComparisonRestrict (f : X ⟶ Y) (g : Y ⟶ S)
     (U : X.Opens) (sp : (relativeDifferentialsShortComplexRestrict f g U).Splitting) (k m : ℕ) :=
-  _root_.SheafOfModules.exteriorGradedQuotientComparison
-    (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+  SheafOfModules.exteriorGradedQuotientComparison
+    (SheafOfModules.ringedSpaceAlgebras (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace
       (relativeDifferentialsShortComplexRestrict f g U).X₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+    (SheafOfModules.ringedSpaceAlgebras (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace
       (relativeDifferentialsShortComplexRestrict f g U).X₃)
-    (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+    (SheafOfModules.ringedSpaceAlgebras (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace
       (relativeDifferentialsShortComplexRestrict f g U).X₂)
     sp.exact sp.epi_g k m
 
@@ -178,8 +180,9 @@ identifications agree with each other. That they glue to an isomorphism of the g
 theorem isIso_relativeDifferentialsExteriorGradedComparisonRestrict (f : X ⟶ Y) (g : Y ⟶ S)
     (U : X.Opens) (sp : (relativeDifferentialsShortComplexRestrict f g U).Splitting) (k m : ℕ) :
     IsIso (relativeDifferentialsExteriorGradedComparisonRestrict f g U sp k m) :=
-  _root_.SheafOfModules.isIso_exteriorGradedQuotientComparison_of_splitting _ _ _ _ _ sp k m
+  SheafOfModules.isIso_exteriorGradedQuotientComparison_of_splitting _ _ _ _ _ sp k m
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

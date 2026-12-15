@@ -129,7 +129,7 @@ noncomputable instance hasPointwiseRightDerivedSectionsWithSupportIn
       (HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (ComplexShape.up ℤ)) := by
   have : EnoughInjectives (ModuleCat.{max u v} A) := ModuleCat.enoughInjectives A
   let F := sectionsWithSupportInFunctor.{u, v} A T
-  exact (hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
         max u v, max (u + 1) (v + 1), max (u + 1) (v + 1),
         max (u + 1) (v + 1), max (u + 1) (v + 1), max (u + 1) (v + 1)}
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)

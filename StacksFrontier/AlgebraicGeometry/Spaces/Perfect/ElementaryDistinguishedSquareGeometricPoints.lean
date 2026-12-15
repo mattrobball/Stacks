@@ -56,13 +56,15 @@ sends to the section of `x̄`; no extension of the field is allowed.
 * [Stacks Project, Tag 03JJ](https://stacks.math.columbia.edu/tag/03JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w v' u' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -86,7 +88,7 @@ private theorem existsUnique_app_eq_of_isIso_fromPreimage {C : Type u'} [Categor
 
 section ReducedClosed
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A field-valued point is a section of the reduced closed subspace on a closed set of points
 exactly when the point it represents lies in that set. -/
@@ -101,10 +103,10 @@ theorem FieldValuedPoint.mem_obj_reducedClosedSubspace_iff_class_mem
       FieldValuedPoint B S hS (reducedClosedSubspace B S hS W hW Z hZ).toFunctor).class
         B S hS _, rfl⟩
   · have hred : HasEtaleLocalProperty B S hS (yoneda.obj (p.siteObject B S hS W))
-        (fun Y : Scheme.{u} => IsReduced Y) := by
+        (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
       refine hasEtaleLocalProperty_of_representable B S hS _ _ (p.siteObject B S hS W)
         (Iso.refl _) ?_
-      change IsReduced (Spec (.of p.carrier))
+      change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of p.carrier))
       infer_instance
     obtain ⟨g, hg⟩ := (exists_lift_reducedClosedSubspace_iff_pointsMap_range_subset B S hS W hW
       Z hZ (isAlgebraicSpace_yoneda B S hS _) hred (yonedaEquiv.symm p.value)).2 (by
@@ -125,7 +127,7 @@ private theorem existsUnique_iff_nonempty_and_subsingleton {α : Type*} (p : α 
 
 section Lifts
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The lifts of a geometric point `x` of `W` along a morphism `g : Y ⟶ W`: the sections of `Y`
 over the field spectrum carried by `x` which `g` sends to the section carried by `x`. -/
@@ -173,7 +175,7 @@ end Lifts
 
 section Square
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
   (U : Subfunctor W) (f : V ⟶ W)
 
@@ -228,3 +230,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

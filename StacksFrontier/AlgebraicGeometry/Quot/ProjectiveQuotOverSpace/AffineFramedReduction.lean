@@ -30,7 +30,7 @@ type.
 * [Stacks Project, Tag 083R](https://stacks.math.columbia.edu/tag/083R)
 -/
 
-attribute [local instance] AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule
+attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule
 
 @[expose] public noncomputable section
 
@@ -38,48 +38,48 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
 
-open ProjectiveQuot
+open _root_.Stacks.AlgebraicGeometry.ProjectiveQuot
 
 universe u
 
-variable {B : BigFppfSite.{u}} {n : ℕ}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {n : ℕ}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
 /-- The pullback of `𝓛` to a base change is the `𝓛` of the pasted frame (Stacks 03LU). -/
-def twistingModuleBaseChangeIso {D : Space.QuotSituation B integerBase B.contains_integerBase}
-    (E : ProjectiveFrame B n D) {Y' : AlgebraicSpaces B integerBase B.contains_integerBase}
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBaseChangeIso {D : Stacks.AlgebraicGeometry.Space.QuotSituation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
+    (E : Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.ProjectiveFrame B n D) {Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
     (p : Y' ⟶ D.Y) :
-    (Space.modulePullback B integerBase B.contains_integerBase
-        (D.baseChangedSourceProjection p)).obj (twistingModule E) ≅
-      twistingModule (E.baseChange p) :=
-  (Space.modulePullbackCompIso B integerBase B.contains_integerBase
-    (D.baseChangedSourceProjection p) E.toProjective).app (twistingModuleBase B n)
+    (Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+        (D.baseChangedSourceProjection p)).obj (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E) ≅
+      Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule (E.baseChange p) :=
+  (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+    (D.baseChangedSourceProjection p) E.toProjective).app (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n)
 
 /-- **The reduction of Stacks 0DPB to framed affine bases.**  If over every affine scheme `W`
 every framed Quot situation with module of finite type has `Quot^{P, 𝓛}` represented by a scheme
 proper over `W`, then for every framed situation `F/X/B` with `F` of finite type,
 `Quot^{P, 𝓛}_{F/X/B}` is an algebraic space proper over `B`. -/
-theorem isProperAlgebraicSpaceOver_hilbertPolynomialQuot_twistingModule_of_affine {P : ℤ → ℤ}
-    (haff : ∀ (D' : Space.QuotSituation B integerBase B.contains_integerBase)
-      (E' : ProjectiveFrame B n D') (W : BigFppfOver B integerBase B.contains_integerBase)
-      (_ : schemeSpace W ≅ D'.Y), IsAffine ((𝒯).obj W) →
-        SheafOfModules.IsFiniteTypeOnSite D'.F →
-          D'.IsRepresentedProper (D'.hilbertPolynomialQuot (twistingModule E') P))
-    (D : Space.QuotSituation B integerBase B.contains_integerBase) (E : ProjectiveFrame B n D)
-    (hft : SheafOfModules.IsFiniteTypeOnSite D.F) :
-    D.IsProperAlgebraicSpaceOver (D.hilbertPolynomialQuot (twistingModule E) P) := by
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isProperAlgebraicSpaceOver_hilbertPolynomialQuot_twistingModule_of_affine {P : ℤ → ℤ}
+    (haff : ∀ (D' : Stacks.AlgebraicGeometry.Space.QuotSituation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase)
+      (E' : Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.ProjectiveFrame B n D') (W : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase)
+      (_ : Stacks.AlgebraicGeometry.schemeSpace W ≅ D'.Y), IsAffine ((𝒯).obj W) →
+        Stacks.SheafOfModules.IsFiniteTypeOnSite D'.F →
+          D'.IsRepresentedProper (D'.hilbertPolynomialQuot (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E') P))
+    (D : Stacks.AlgebraicGeometry.Space.QuotSituation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase) (E : Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.ProjectiveFrame B n D)
+    (hft : Stacks.SheafOfModules.IsFiniteTypeOnSite D.F) :
+    D.IsProperAlgebraicSpaceOver (D.hilbertPolynomialQuot (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E) P) := by
   refine D.isProperAlgebraicSpaceOver_hilbertPolynomialQuot_of_isRepresentedProper
-    (twistingModule E) P fun W ξ hW => ?_
-  let p : schemeSpace W ⟶ D.Y := ObjectProperty.homMk (Y := D.Y) (X := schemeSpace W) ξ
-  exact Space.QuotSituation.IsRepresentedProper.of_eq
-    (Space.QuotSituation.hilbertPolynomialQuot_congr (D := D.canonicalBaseChanged p) _
-      (hL := Space.isInvertible_modulePullback B integerBase B.contains_integerBase
-        (D.baseChangedSourceProjection p) (twistingModule E))
-      (hL' := isInvertible_twistingModule (E.baseChange p))
-      (twistingModuleBaseChangeIso E p) P).symm
+    (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E) P fun W ξ hW => ?_
+  let p : Stacks.AlgebraicGeometry.schemeSpace W ⟶ D.Y := ObjectProperty.homMk (Y := D.Y) (X := Stacks.AlgebraicGeometry.schemeSpace W) ξ
+  exact Stacks.AlgebraicGeometry.Space.QuotSituation.IsRepresentedProper.of_eq
+    (Stacks.AlgebraicGeometry.Space.QuotSituation.hilbertPolynomialQuot_congr (D := D.canonicalBaseChanged p) _
+      (hL := Stacks.AlgebraicGeometry.Space.isInvertible_modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+        (D.baseChangedSourceProjection p) (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E))
+      (hL' := Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule (E.baseChange p))
+      (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBaseChangeIso E p) P).symm
     (haff (D.canonicalBaseChanged p) (E.baseChange p) W (Iso.refl _) hW
-      (Space.isFiniteTypeOnSite_modulePullback B integerBase B.contains_integerBase _ D.F hft))
+      (Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase _ D.F hft))
 
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 

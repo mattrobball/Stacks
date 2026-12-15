@@ -40,9 +40,10 @@ choice.
 * [Stacks Project, Tag 0D8B](https://stacks.math.columbia.edu/tag/0D8B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation Opposite
 
 universe u
 
@@ -131,3 +132,4 @@ def rightDerivedGlobalSectionsIsoOfHypercovering (n : ℕ) :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

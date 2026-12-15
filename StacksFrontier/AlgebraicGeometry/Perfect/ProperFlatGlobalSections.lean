@@ -481,14 +481,14 @@ degree.
 Conditional on `AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase`,
 the affine-base case of [Stacks, Tag 02O5]; see the implementation notes. -/
 theorem moduleFinite_homology_baseAlternatingCechComplex [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] [LinearOrder I]
+    [(Root.SheafOfModules.IsCoherent F)] [LinearOrder I]
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (haffineBase : ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u}) (m : ℕ) :
     Module.Finite A ((baseAlternatingCechComplex f U hU F).homology (m : ℤ)) := by
   have := (CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
-  have hplus : (((Scheme.Modules.pushforward f).rightDerivedPlus (m : ℤ)).obj F).IsCoherent :=
+  have hplus : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (m : ℤ))).obj F)) :=
     haffineBase X (Spec (.of A)) f inferInstance inferInstance inferInstance F ‹_› m
-  have hnat : (((Scheme.Modules.pushforward f).rightDerived m).obj F).IsCoherent :=
+  have hnat : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived m).obj F)) :=
     CoherentDevissage.isCoherent_of_iso
       ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) m).app F)
   have hfin : Module.Finite A
@@ -553,7 +553,7 @@ include hU in
 conditionally on the affine-base case of [Stacks, Tag 02O5]; in negative degrees the cohomology
 vanishes and no hypothesis is used. -/
 theorem moduleFinite_homology_derivedGlobalSectionsOverBase [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] [LinearOrder I]
+    [(Root.SheafOfModules.IsCoherent F)] [LinearOrder I]
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (haffineBase : ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u}) (i : ℤ) :
     Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
@@ -575,7 +575,7 @@ degree, which over a Noetherian ring is pseudo-coherence by [Stacks, Tag 066E].
 Conditional on `AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase`;
 see the implementation notes. -/
 theorem isPseudoCoherent_derivedGlobalSectionsOverBase [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] [Finite I] [LinearOrder I]
+    [(Root.SheafOfModules.IsCoherent F)] [Finite I] [LinearOrder I]
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (haffineBase : ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u}) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent (derivedGlobalSectionsOverBase f F) := by
@@ -599,7 +599,7 @@ the affine-base case of [Stacks, Tag 02O5], which `isPerfect_derivedGlobalSectio
 That is the only hypothesis here beyond the source's own, and the finite-Tor-dimension half
 (`hasFlatRepresentative_derivedGlobalSectionsOverBase`) does not use it. -/
 theorem isPerfect_derivedGlobalSectionsOverBase [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] [Finite I] [LinearOrder I] (hUaff : ∀ i, IsAffineOpen (U i))
+    [(Root.SheafOfModules.IsCoherent F)] [Finite I] [LinearOrder I] (hUaff : ∀ i, IsAffineOpen (U i))
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (hflat : IsFlatOver f.toLRSHom.toShHom F)
     (haffineBase : ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u}) :
@@ -641,7 +641,7 @@ hypothesis-free form of that tag. The finite-Tor-dimension half,
   sga "6 0 3.1" "affine-target flat case",
   sga "6 0 4.1" "special case",
   sga "6 XIV 2.2" "special case"]
-theorem isPerfect_derivedGlobalSections [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
+theorem isPerfect_derivedGlobalSections [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     StacksDraft.Perfect.IsPerfect (derivedGlobalSectionsOverBase f F) := by
   classical

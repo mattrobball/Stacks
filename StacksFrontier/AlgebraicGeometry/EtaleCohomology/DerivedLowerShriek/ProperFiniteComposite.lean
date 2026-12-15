@@ -34,10 +34,10 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) {Ybar T V : B.Scheme} (qbar : Ybar ⟶ T) (t : T ⟶ V)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {Ybar T V : B.Scheme} (qbar : Ybar ⟶ T) (t : T ⟶ V)
   [IsProper (B.inclusion.map qbar)] [IsFinite (B.inclusion.map t)]
   [LocallyOfFinitePresentation (B.inclusion.map t)] (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
 
@@ -59,7 +59,7 @@ theorem isConstructible_homology_derivedLowerShriek_ofProper_comp_isFinite_of_ha
     (hK : HasConstantCohomologyPlus Λ M K) (n : ℤ) :
     IsBigSiteConstructibleEtaleModule B V Λ ((DerivedCategory.Plus.homologyFunctor _ n).obj
       ((derivedLowerShriek.{u, 0} (B.inclusion.map qbar ≫ B.inclusion.map t)
-        (CompactificationOf.ofProper _) Λ).obj K)) := by
+        (AlgebraicGeometry.CompactificationOf.ofProper _) Λ).obj K)) := by
   let cM := (constantSheaf Ybar.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M
   let L := (etaleModuleDerivedExtensionByZero.{u, 0} Λ (𝟙 Ybar.obj)).obj K
   -- the cohomology of `L = (𝟙)_! K` is that of `K`
@@ -67,7 +67,7 @@ theorem isConstructible_homology_derivedLowerShriek_ofProper_comp_isFinite_of_ha
       Nonempty ((DerivedCategory.Plus.homologyFunctor _ q).obj L ≅ cM) := by
     intro q
     obtain ⟨e⟩ := nonempty_homology_etaleModuleDerivedExtensionByZero_iso B (𝟙 Ybar.obj)
-      (CompactificationOf.ofProper (𝟙 Ybar.obj)) Λ K q
+      (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 Ybar.obj)) Λ K q
     let e' := e ≪≫ (etaleModuleExtensionByZeroIdIso Λ Ybar.obj).app _
     exact isZero_or_nonempty_iso_of_iso e' (hK q)
   -- the cohomology sheaves of `Rq̄_* L` are constructible, by Stacks 0GKW
@@ -84,7 +84,7 @@ theorem isConstructible_homology_derivedLowerShriek_ofProper_comp_isFinite_of_ha
   have h₁ : ∀ q : ℤ, IsBigSiteConstructibleEtaleModule B T Λ
       ((DerivedCategory.Plus.homologyFunctor _ q).obj
         ((etaleModuleDerivedDirectImage.{u, 0} Λ (B.inclusion.map qbar)).obj L)) := fun q =>
-    (Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj
+    (CategoryTheory.Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj
       (etaleModuleDirectImage.{u, 0} Λ (B.inclusion.map qbar)) P
       (IsBigSiteConstructibleEtaleModule B T Λ) (fun F hF p => hF.elim
         (fun h => isConstructibleEtaleModule_of_isZero B Λ T
@@ -111,7 +111,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_ofProper_comp_isF
     (hmM : ∀ x : M, m • x = 0) (n : ℤ) :
     IsBigSiteConstructibleEtaleModule B V Λ ((DerivedCategory.Plus.homologyFunctor _ n).obj
       ((derivedLowerShriek.{u, 0} (B.inclusion.map qbar ≫ B.inclusion.map t)
-        (CompactificationOf.ofProper _) Λ).obj
+        (AlgebraicGeometry.CompactificationOf.ofProper _) Λ).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((constantSheaf Ybar.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M)))) :=
   isConstructible_homology_derivedLowerShriek_ofProper_comp_isFinite_of_hasConstantCohomology

@@ -167,11 +167,11 @@ universe u
 
 section Underived
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-! ### The mixed tensor product over `f⁻¹O'` -/
 
@@ -340,7 +340,7 @@ private theorem map_prod_refl_iso_naturality {C D E : Type*} [Category C] [Categ
 
 section Derived
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -357,7 +357,7 @@ variable {X Y : RingedSite.{u, u, u}}
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (invRing f)).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (invRing f)).obj M).Additive]
   [∀ (A B : CochainComplex (SheafOfModules.{u}
@@ -581,7 +581,7 @@ attribute [local instance] Stacks.Cohomology.MixedDerivedTensor.mixedModelsRight
 
 section Tag
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -598,7 +598,7 @@ variable {X Y : RingedSite.{u, u, u}}
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (invRing f)).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (invRing f)).obj M).Additive]
   [∀ (A B : CochainComplex (SheafOfModules.{u}
@@ -674,7 +674,7 @@ lemma mixedTotalPullbackIso_hom_naturality
     (mixedTensorPullbackIso f) (fun u e ↦ mixedTensorPullbackIso_naturality_fst f u e)
     (fun a _ _ v ↦ mixedTensorPullbackIso_naturality_snd f a v) φ a
 
-variable (hmos : f.u.IsMorphismOfSites Y.J X.J)
+variable (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 omit
   [∀ (A B : CochainComplex (SheafOfModules.{u}
@@ -701,7 +701,7 @@ theorem mixedModelsRight_pullbackComplex
     mixedModelsRight f ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
       ((pullbackComplex (auxHomG f)).obj G)) :=
   ⟨kFlat_pullbackComplex' (auxHomG f) hmos G hG hflatG,
-    fun i ↦ RingedToposSiteHom.pullbackPreservesIsFlat (auxHomG f) hmos _ (hflatG i)⟩
+    fun i ↦ AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat (auxHomG f) hmos _ (hflatG i)⟩
 
 section Models
 

@@ -64,9 +64,10 @@ elements of the inverse limit are invariant under transition maps.
 * [Stacks Project, Tag 0AIC](https://stacks.math.columbia.edu/tag/0AIC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -133,13 +134,13 @@ private lemma mono_sheafifiedYoneda_inclusion_map
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {U V : BigAffineFppf B S hS} (φ : U ⟶ V)
     (hφ : IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map φ)) :
-    Mono ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    Mono ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((BigAffineFppf.inclusion B S hS).map φ)) := by
   let : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
     ((BigAffineFppf.inclusion B S hS).map φ)) := hφ
   have hm : Mono ((BigFppfOver.toScheme B S hS).map
       ((BigAffineFppf.inclusion B S hS).map φ)) := inferInstance
-  exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying (BigFppfOver.topology B S hS)
+  exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying (BigFppfOver.topology B S hS)
     (BigFppfOver.toScheme B S hS) ((BigAffineFppf.inclusion B S hS).map φ) hm
 
 /-- The injection of a stage into the colimit of a directed presentation by affine thickenings
@@ -153,8 +154,8 @@ private lemma mono_colimit_ι_of_isThickening
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (i : I) :
     Mono (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) :=
-  Sheaf.mono_colimit_ι_of_mono_transition _
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) :=
+  CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition _
     (fun _ _ q => mono_sheafifiedYoneda_inclusion_map B S hS (D.map q) (hD q).1) i
 
 /-- The transition morphisms of a presentation are compatible with the colimit injections. -/
@@ -163,15 +164,15 @@ private lemma sheafifiedYoneda_map_comp_colimit_ι_comp_inv
     (I : Type (u + 1)) [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ BigAffineFppf B S hS)
     (e : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) {i i' : I} (t : i ⟶ i') :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) {i i' : I} (t : i ⟶ i') :
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D.map t)) ≫
       colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i' ≫ e.inv =
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i' ≫ e.inv =
     colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv := by
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv := by
   exact colimit.w_assoc (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) t _
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) t _
 
 /-- A morphism into a stage of a presentation by affine thickenings is determined by the
 morphism to the presented sheaf that it induces: the colimit injection of the stage is a
@@ -184,31 +185,31 @@ private theorem stage_hom_unique
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     {U : BigAffineFppf B S hS} {k : I₁} (a b : U ⟶ D₁.obj k)
-    (hab : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hab : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map a) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map b) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv) :
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv) :
     a = b := by
   have : Mono (colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k) :=
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k) :=
     mono_colimit_ι_of_isThickening B S hS I₁ D₁ hD₁ k
-  have hs : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have hs : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map a) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map b) := by
     apply (cancel_mono (colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k)).1
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k)).1
     apply (cancel_mono e₁.inv).1
     simpa only [Category.assoc] using hab
   exact Functor.map_injective (F := BigAffineFppf.inclusion B S hS)
     (Functor.map_injective
-      (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) hs)
+      (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) hs)
 
 /-- A morphism from a stage of one presentation to a sheaf factors through a stage of a
 presentation by affine thickenings which is as late as we please. -/
@@ -219,15 +220,15 @@ private theorem exists_factor_above
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (e : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (V : BigAffineFppf B S hS)
-    (y : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (y : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj V) ⟶ X) (i : I) :
     ∃ (m : I) (_ : i ≤ m) (c : V ⟶ D.obj m),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map c) ≫
         colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) m ≫ e.inv = y := by
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) m ≫ e.inv = y := by
   obtain ⟨n, c, hc⟩ := exists_factor_to_affine_stage B S hS X I D hD e V y
   obtain ⟨m, him, hnm⟩ := (inferInstance : IsDirected I (· ≤ ·)).directed i n
   exact ⟨m, him, c ≫ D.map (homOfLE hnm), by
@@ -243,24 +244,24 @@ private theorem comp_eq_map_of_over
     (hD₀ : ∀ ⦃i j : I₀⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₀.map f)))
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (I₁ : Type (u + 1)) [Preorder I₁] [Nonempty I₁] [IsDirected I₁ (· ≤ ·)]
     (D₁ : I₁ ⥤ BigAffineFppf B S hS)
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     {i m : I₀} {k : I₁} (u : i ⟶ m) (a : D₀.obj i ⟶ D₁.obj k) (b : D₁.obj k ⟶ D₀.obj m)
-    (ha : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (ha : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map a) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv =
       colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv)
-    (hb : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv)
+    (hb : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map b) ≫
         colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) m ≫ e₀.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) m ≫ e₀.inv =
       colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv) :
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv) :
     a ≫ b = D₀.map u := by
   apply stage_hom_unique B S hS X I₀ D₀ hD₀ e₀
   simp only [Functor.map_comp, Category.assoc, hb, ha,
@@ -278,25 +279,25 @@ public theorem isThickening_of_factor_stage
     (hD₀ : ∀ ⦃i j : I₀⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₀.map f)))
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (I₁ : Type (u + 1)) [Preorder I₁] [Nonempty I₁] [IsDirected I₁ (· ≤ ·)]
     (D₁ : I₁ ⥤ BigAffineFppf B S hS)
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (i : I₀) (k : I₁) (g : D₀.obj i ⟶ D₁.obj k)
-    (hg : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hg : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map g) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv =
       colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv) :
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv) :
     Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map g) := by
   let G₀ := D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let G₁ := D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   obtain ⟨m, hi, c', hc'⟩ := exists_factor_above B S hS X I₀ D₀ hD₀ e₀
     (D₁.obj k) (colimit.ι G₁ k ≫ e₁.inv) i
   obtain ⟨L, hkL, d', hd'⟩ := exists_factor_above B S hS X I₁ D₁ hD₁ e₁
@@ -364,19 +365,19 @@ private theorem stageΓ_apply_eq_of_over
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     {U : BigAffineFppf B S hS}
-    {y : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    {y : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj U) ⟶ X}
     {k k' : I₁} (a : U ⟶ D₁.obj k) (b : U ⟶ D₁.obj k')
-    (ha : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (ha : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map a) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv = y)
-    (hb : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv = y)
+    (hb : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map b) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k' ≫ e₁.inv = y)
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k' ≫ e₁.inv = y)
     (s : RingCat.sectionsSubring
       (sectionDiagram B S hS D₁ ⋙ forget₂ CommRingCat RingCat.{u})) :
     stageΓ B S hS a (s.val (op k)) = stageΓ B S hS b (s.val (op k')) := by
@@ -404,19 +405,19 @@ public theorem stageΓ_apply_eq_of_over'
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     {U : BigAffineFppf B S hS}
-    {y : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    {y : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj U) ⟶ X}
     {k k' : I₁} (a : U ⟶ D₁.obj k) (b : U ⟶ D₁.obj k')
-    (ha : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (ha : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map a) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv = y)
-    (hb : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv = y)
+    (hb : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map b) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k' ≫ e₁.inv = y)
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k' ≫ e₁.inv = y)
     (s : RingCat.sectionsSubring
       (sectionDiagram B S hS D₁ ⋙ forget₂ CommRingCat RingCat.{u})) :
     stageΓ' B S hS a (s.val (op k)) = stageΓ' B S hS b (s.val (op k')) :=
@@ -430,20 +431,20 @@ private def sectionsRingHomOfFactorization
     (I₀ : Type (u + 1)) [Preorder I₀] [Nonempty I₀] [IsDirected I₀ (· ≤ ·)]
     (D₀ : I₀ ⥤ BigAffineFppf B S hS)
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (I₁ : Type (u + 1)) [Preorder I₁] [Nonempty I₁] [IsDirected I₁ (· ≤ ·)]
     (D₁ : I₁ ⥤ BigAffineFppf B S hS)
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (idx : I₀ → I₁) (fac : ∀ i, D₀.obj i ⟶ D₁.obj (idx i))
-    (hfac : ∀ i, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hfac : ∀ i, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (fac i)) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (idx i) ≫ e₁.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (idx i) ≫ e₁.inv =
       colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv) :
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv) :
     RingCat.sectionsSubring
         (sectionDiagram B S hS D₁ ⋙ forget₂ CommRingCat RingCat.{u}) →+*
       RingCat.sectionsSubring
@@ -472,27 +473,27 @@ private theorem sectionsRingHomOfFactorization_comp_apply
     (hD₀ : ∀ ⦃i j : I₀⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₀.map f)))
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (I₁ : Type (u + 1)) [Preorder I₁] [Nonempty I₁] [IsDirected I₁ (· ≤ ·)]
     (D₁ : I₁ ⥤ BigAffineFppf B S hS)
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (idx : I₀ → I₁) (fac : ∀ i, D₀.obj i ⟶ D₁.obj (idx i))
-    (hfac : ∀ i, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hfac : ∀ i, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (fac i)) ≫
         colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (idx i) ≫ e₁.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (idx i) ≫ e₁.inv =
       colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv)
     (jdx : I₁ → I₀) (gac : ∀ k, D₁.obj k ⟶ D₀.obj (jdx k))
-    (hgac : ∀ k, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hgac : ∀ k, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (gac k)) ≫
         colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (jdx k) ≫ e₀.inv =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (jdx k) ≫ e₀.inv =
       colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv)
     (s : RingCat.sectionsSubring
       (sectionDiagram B S hS D₁ ⋙ forget₂ CommRingCat RingCat.{u})) :
     sectionsRingHomOfFactorization B S hS X I₁ D₁ e₁ I₀ D₀ hD₀ e₀ jdx gac hgac
@@ -504,7 +505,7 @@ private theorem sectionsRingHomOfFactorization_comp_apply
   rw [← stageΓ_comp_apply]
   have key := stageΓ_apply_eq_of_over B S hS X I₁ D₁ hD₁ e₁
     (y := colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) m.unop ≫ e₁.inv)
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) m.unop ≫ e₁.inv)
     (gac m.unop ≫ fac (jdx m.unop)) (𝟙 (D₁.obj m.unop))
     (by simp only [Functor.map_comp, Category.assoc, hfac, hgac]) (by simp) s
   rw [stageΓ_id_apply] at key
@@ -520,24 +521,24 @@ sheaf have isomorphic limits. -/
     (hD₀ : ∀ ⦃i j : I₀⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₀.map f)))
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (I₁ : Type (u + 1)) [Preorder I₁] [Nonempty I₁] [IsDirected I₁ (· ≤ ·)]
     (D₁ : I₁ ⥤ BigAffineFppf B S hS)
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     (sectionDiagram B S hS D₀ ⋙ forget CommRingCat.{u}).sections ≃+*
       (sectionDiagram B S hS D₁ ⋙ forget CommRingCat.{u}).sections := by
   classical
   choose idx fac hfac using fun i : I₀ =>
     exists_factor_to_affine_stage B S hS X I₁ D₁ hD₁ e₁ (D₀.obj i)
       (colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv)
   choose jdx gac hgac using fun k : I₁ =>
     exists_factor_to_affine_stage B S hS X I₀ D₀ hD₀ e₀ (D₁.obj k)
       (colimit.ι (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) k ≫ e₁.inv)
   exact
     { toFun := sectionsRingHomOfFactorization B S hS X I₁ D₁ e₁ I₀ D₀ hD₀ e₀ jdx gac hgac
       invFun := sectionsRingHomOfFactorization B S hS X I₀ D₀ e₀ I₁ D₁ hD₁ e₁ idx fac hfac
@@ -559,13 +560,13 @@ public theorem surjective_sectionsRingEquivOfPresentations
     (hD₀ : ∀ ⦃i j : I₀⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₀.map f)))
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (I₁ : Type (u + 1)) [Preorder I₁] [Nonempty I₁] [IsDirected I₁ (· ≤ ·)]
     (D₁ : I₁ ⥤ BigAffineFppf B S hS)
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     Function.Surjective
       (sectionsRingEquivOfPresentations B S hS X I₀ D₀ hD₀ e₀ I₁ D₁ hD₁ e₁) :=
   (sectionsRingEquivOfPresentations B S hS X I₀ D₀ hD₀ e₀ I₁ D₁ hD₁ e₁).surjective
@@ -584,20 +585,20 @@ public theorem hasSurjectiveSectionProjections_of_presentations
     (hD₀ : ∀ ⦃i j : I₀⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₀.map f)))
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (I₁ : Type (u + 1)) [Preorder I₁] [Nonempty I₁] [IsDirected I₁ (· ≤ ·)]
     (D₁ : I₁ ⥤ BigAffineFppf B S hS)
     (hD₁ : ∀ ⦃i j : I₁⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₁.map f)))
     (e₁ : X ≅ colimit (D₁ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (h₁ : HasSurjectiveSectionProjections B S hS D₁) :
     HasSurjectiveSectionProjections B S hS D₀ := by
   classical
   choose idx fac hfac using fun i : I₀ =>
     exists_factor_to_affine_stage B S hS X I₁ D₁ hD₁ e₁ (D₀.obj i)
       (colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e₀.inv)
   intro m y
   have hth : Stacks.Thickenings.IsThickening
       ((BigAffineFppf.toScheme B S hS).map (fac m)) :=
@@ -641,7 +642,7 @@ public theorem not_hasSomeSurjectivePresentation_of_presentation
     (hD₀ : ∀ ⦃i j : I₀⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D₀.map f)))
     (e₀ : X ≅ colimit (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (h₀ : ¬ HasSurjectiveSectionProjections B S hS D₀) :
     ¬ HasSomeSurjectivePresentation B S hS X := by
   intro hX
@@ -655,3 +656,4 @@ public theorem not_hasSomeSurjectivePresentation_of_presentation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

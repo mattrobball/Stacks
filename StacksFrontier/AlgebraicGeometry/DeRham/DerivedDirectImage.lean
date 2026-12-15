@@ -115,7 +115,7 @@ namespace CategoryTheory.Functor
 placed in degree zero: `RF(M[0]) ≅ (F M)[0]`. A homology-preserving functor inverts
 quasi-isomorphisms already on the homotopy category, so the unit of its right derived functor is
 invertible and no resolution intervenes. -/
-def objSingleIsoOfPreservesHomology {A : Type*} [Category* A] [Abelian A]
+def _root_.Stacks.CategoryTheory.Functor.objSingleIsoOfPreservesHomology {A : Type*} [Category* A] [Abelian A]
     [HasDerivedCategory A] [EnoughInjectives A] {B : Type*} [Category* B] [Abelian B]
     [HasDerivedCategory B] (F : A ⥤ B) [F.Additive] [F.PreservesHomology] (M : A) :
     F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor A 0).obj M) ≅
@@ -123,9 +123,9 @@ def objSingleIsoOfPreservesHomology {A : Type*} [Category* A] [Abelian A]
   have hu : IsIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj M)) :=
     (NatTrans.isIso_iff_isIso_app _).mp
-      (F.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology) _
+      ((Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology F)) _
   refine F.rightDerivedFunctorPlus.mapIso
-    ((Functor.singleFunctorPlusIsoCompQh 0).app M) ≪≫
+    ((Stacks.CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app M) ≪≫
     (asIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj M))).symm ≪≫ ?_
   exact DerivedCategory.Plus.ι.preimageIso
@@ -148,18 +148,18 @@ degree and with no hypothesis on the morphism. This is the per-degree form of th
 clause of [Stacks, Tag 01CL]: the sheaf of relative differentials is quasi-coherent, and a cover
 presenting it presents each of its exterior powers over the same opens, so the quasi-coherent data
 of `Ω_{X/S}` transfer to `Ω^n_{X/S}` without shrinking the cover. -/
-theorem isQuasicoherent_relativeDifferentialForms (n : ℕ) :
-    (relativeDifferentialForms f (n : ℤ)).IsQuasicoherent := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ)).IsQuasicoherent := by
   obtain ⟨c⟩ := _root_.SheafOfModules.IsQuasicoherent.nonempty_quasicoherentData
-    (M := relativeDifferentials f)
+    (M := Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
   refine _root_.SheafOfModules.QuasicoherentData.isQuasicoherent
-    (M := relativeDifferentialForms f (n : ℤ))
+    (M := Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ))
     { I := c.I
       X := c.X
       coversTop := c.coversTop
       presentation := fun i => ?_ }
   exact (Stacks.SheafOfModules.nonempty_presentation_exteriorPower_over (c.X i)
-    (relativeDifferentials f) (deRhamAlgebras f) (c.presentation i) n).some
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (c.presentation i) n).some
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -174,19 +174,19 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 /-- The ringed space `(X, f^{-1}𝒪_S)`: the space of `X` equipped with the inverse image of the
 structure sheaf of the base. This is where the relative de Rham complex lives. -/
 abbrev inverseImageBase : RingedSpace.{u} :=
-  RingedSpace.inverseImage S.toRingedSpace f.base
+  AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base
 
 /-- The projection `(X, f^{-1}𝒪_S) ⟶ S`: the morphism of ringed spaces with underlying map that
 of `f` and structure map the unit `𝒪_S ⟶ f_*f^{-1}𝒪_S`. -/
 abbrev inverseImageBaseProjection : inverseImageBase f ⟶ S.toRingedSpace :=
-  RingedSpace.inverseImageProjection S.toRingedSpace f.base
+  AlgebraicGeometry.RingedSpace.inverseImageProjection S.toRingedSpace f.base
 
 /-- The morphism of ringed spaces `(X, 𝒪_X) ⟶ (X, f^{-1}𝒪_S)`: the identity on spaces, with
 structure map the structural `f^{-1}𝒪_S ⟶ 𝒪_X`. -/
 def toInverseImageBase : X.toRingedSpace ⟶ inverseImageBase f :=
   InducedCategory.homMk
     { base := 𝟙 X.carrier
-      c := (inverseImageStructureMap f).hom }
+      c := (AlgebraicGeometry.inverseImageStructureMap f).hom }
 
 /-- **The morphism of ringed spaces underlying `f` factors through `(X, f^{-1}𝒪_S)`.** The
 structure map of the composite is the unit followed by the direct image of the structural map,
@@ -205,26 +205,26 @@ theorem pushforward_toInverseImageBase :
     pushforward (toInverseImageBase f) =
       _root_.SheafOfModules.restrictScalars
         ((sheafCompose _ (forget₂ CommRingCat.{u} RingCat.{u})).map
-          (inverseImageStructureMap f)) :=
+          (AlgebraicGeometry.inverseImageStructureMap f)) :=
   rfl
 
 /-- Restriction of scalars along `f^{-1}𝒪_S ⟶ 𝒪_X` is left exact: it does not change the
 underlying sheaf of abelian groups. -/
 instance preservesFiniteLimits_pushforward_toInverseImageBase :
     PreservesFiniteLimits (pushforward (toInverseImageBase f)) :=
-  (Scheme.Hom.exactFunctor_scalarRestriction f).1
+  (AlgebraicGeometry.Scheme.Hom.exactFunctor_scalarRestriction f).1
 
 /-- Restriction of scalars along `f^{-1}𝒪_S ⟶ 𝒪_X` is right exact: it does not change the
 underlying sheaf of abelian groups. -/
 instance preservesFiniteColimits_pushforward_toInverseImageBase :
     PreservesFiniteColimits (pushforward (toInverseImageBase f)) :=
-  (Scheme.Hom.exactFunctor_scalarRestriction f).2
+  (AlgebraicGeometry.Scheme.Hom.exactFunctor_scalarRestriction f).2
 
 /-- Sheaves of modules on a ringed space form an abelian category. Instance search does not
 cross the abbreviation, so the instance is restated at these binders. Both universes are the
 universe of the schemes in this file. -/
 local instance abelian_modules (Y : RingedSpace.{u, u}) : Abelian (Modules Y) :=
-  _root_.AlgebraicGeometry.SheafOfModules.instAbelianSheafOfModules _
+  AlgebraicGeometry.SheafOfModules.instAbelianSheafOfModules _
 
 /-- Sheaves of modules on a ringed space form a Grothendieck abelian category. -/
 local instance isGrothendieckAbelian_modules (Y : RingedSpace.{u, u}) :
@@ -243,13 +243,13 @@ factorization of `f` is a hypothesis rather than a rewrite: Leray's composition 
 beyond restriction of scalars. -/
 def relativePushforwardHigherIsoOfFactors (g : X.toRingedSpace ⟶ S.toRingedSpace)
     (hg : toInverseImageBase f ≫ inverseImageBaseProjection f = g) (M : X.Modules) (q : ℤ) :
-    ((relativePushforward f).rightDerivedPlus q).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (relativePushforward f) q)).obj
         ((pushforward (toInverseImageBase f)).obj M) ≅
-      ((pushforward g).rightDerivedPlus q).obj M := by
+      ((CategoryTheory.Functor.rightDerivedPlus (pushforward g) q)).obj M := by
   subst hg
   exact (DerivedCategory.Plus.homologyFunctor S.Modules q).mapIso
     (((pushforward (inverseImageBaseProjection f)).rightDerivedFunctorPlus.mapIso
-        ((pushforward (toInverseImageBase f)).objSingleIsoOfPreservesHomology M)).symm ≪≫
+        ((CategoryTheory.Functor.objSingleIsoOfPreservesHomology (pushforward (toInverseImageBase f)) M))).symm ≪≫
       (higherDirectImagesCompIso (toInverseImageBase f) (inverseImageBaseProjection f)).app
         ((DerivedCategory.Plus.singleFunctor X.Modules 0).obj M))
 
@@ -257,9 +257,9 @@ def relativePushforwardHigherIsoOfFactors (g : X.toRingedSpace ⟶ S.toRingedSpa
 restricted to `f^{-1}𝒪_S`**: computing `R^q` of the direct image of `f^{-1}𝒪_S`-modules on the
 restriction of scalars of `M` gives `R^q f_*M`. -/
 def relativePushforwardHigherIso (M : X.Modules) (q : ℤ) :
-    ((relativePushforward f).rightDerivedPlus q).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (relativePushforward f) q)).obj
         ((pushforward (toInverseImageBase f)).obj M) ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus q).obj M :=
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) q)).obj M :=
   relativePushforwardHigherIsoOfFactors f _ (toInverseImageBase_comp f) M q
 
 /-- **The higher direct images of a quasi-coherent `𝒪_X`-module, taken in `Mod(f^{-1}𝒪_S)`, are
@@ -267,7 +267,7 @@ quasi-coherent.** By the comparison above they are the usual higher direct image
 quasi-coherent along a quasi-compact and quasi-separated morphism by [Stacks, Tag 01XJ]. -/
 theorem isQuasicoherent_relativePushforward_higher [QuasiCompact f] [QuasiSeparated f]
     (M : X.Modules) (hM : M.IsQuasicoherent) (q : ℤ) :
-    (((relativePushforward f).rightDerivedPlus q).obj
+    (((CategoryTheory.Functor.rightDerivedPlus (relativePushforward f) q)).obj
       ((pushforward (toInverseImageBase f)).obj M)).IsQuasicoherent := by
   have : M.IsQuasicoherent := hM
   exact (_root_.SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso
@@ -284,21 +284,21 @@ theorem weakSerre_homology_total {C : Type*} [Category* C] [Abelian C]
     [K.HasTotal (ComplexShape.up ℤ)]
     (hK : ∀ n : ℤ,
       {pq : ℤ × ℤ | pq.1 + pq.2 = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite)
-    (P : ObjectProperty C) [P.IsWeakSerreClass]
+    (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (hP : ∀ p q, P ((K.X p).homology q)) (n : ℤ) :
     P ((K.total (ComplexShape.up ℤ)).homology n) := by
-  let L := K.totalFiltration₁
+  let L := (HomologicalComplex₂.totalFiltration₁ K)
   let F := fun p n => Subobject.mk ((L.filtration.ι.app (.op p)).f n)
   let Z := FilteredComplexSpectralSequence.cycles L.X F
   let D := FilteredComplexSpectralSequence.boundaries L.X F
   obtain ⟨E, e, α, hδ, -⟩ := CochainComplex.exists_cohomologicalSpectralSequence
     L F (fun _ _ => rfl) Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl)
-  obtain ⟨β, -⟩ := (K.exists_iso_pages_totalFiltration₁ F (fun _ _ => rfl)
-    Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl) E e hδ).2.1
-  exact (K.isBounded_and_converges_totalFiltration₁ hK F (fun _ _ => rfl)
+  obtain ⟨β, -⟩ := ((HomologicalComplex₂.exists_iso_pages_totalFiltration₁ K F (fun _ _ => rfl)
+    Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl) E e hδ)).2.1
+  exact ((HomologicalComplex₂.isBounded_and_converges_totalFiltration₁ K hK F (fun _ _ => rfl)
     Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl)
     (fun n p => imageSubobject (HomologicalComplex.homologyMap
-      (L.filtration.ι.app (.op p)) n)) (fun _ _ => rfl) E e).2.2.2.2
+      (L.filtration.ι.app (.op p)) n)) (fun _ _ => rfl) E e)).2.2.2.2
     P 1 zero_le_one (fun p q => P.prop_of_iso (β p q).symm (hP p q)) n
 
 /-! ### The derived direct image of the relative de Rham complex -/
@@ -307,7 +307,7 @@ theorem weakSerre_homology_total {C : Type*} [Category* C] [Abelian C]
 of `f^{-1}𝒪_S`-modules, which is the indexing the derived category uses. -/
 abbrev deRhamCochainComplex : CochainComplex (Modules (inverseImageBase f)) ℤ :=
   (show CochainComplex (Modules (inverseImageBase f)) ℕ from
-    Scheme.Hom.deRhamComplex f).extend ComplexShape.embeddingUpNat
+    AlgebraicGeometry.Scheme.Hom.deRhamComplex f).extend ComplexShape.embeddingUpNat
 
 /-- The extended de Rham complex is concentrated in nonnegative degrees. -/
 instance isStrictlyGE_deRhamCochainComplex : (deRhamCochainComplex f).IsStrictlyGE 0 where
@@ -350,20 +350,20 @@ theorem isQuasicoherent_homology_derivedDeRhamDirectImage [QuasiCompact f] [Quas
   -- rings only after unfolding that definition, which instance search will not do, so the
   -- property is named at the spelling the columns are stated at.
   let P := _root_.SheafOfModules.isQuasicoherent (ringCatSheaf S.toRingedSpace)
-  have : P.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerreClass S
   have hcol (a b : ℤ) : P ((L.X a).homology b) := by
     by_cases ha : 0 ≤ a
     · obtain ⟨e, -⟩ := hSS.1 b
       refine P.prop_of_iso (e a).symm ?_
       lift a to ℕ using ha
-      refine P.prop_of_iso ((F.rightDerivedPlus b).mapIso
+      refine P.prop_of_iso (((CategoryTheory.Functor.rightDerivedPlus F b)).mapIso
         ((show CochainComplex (Modules (inverseImageBase f)) ℕ from
-            Scheme.Hom.deRhamComplex f).extendXIso
+            AlgebraicGeometry.Scheme.Hom.deRhamComplex f).extendXIso
           ComplexShape.embeddingUpNat (i := a) rfl)).symm ?_
-      rw [Scheme.Hom.deRhamComplex_X]
+      rw [AlgebraicGeometry.Scheme.Hom.deRhamComplex_X]
       exact isQuasicoherent_relativePushforward_higher f _
-        (Scheme.Hom.isQuasicoherent_relativeDifferentialForms f a) b
+        (AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f a) b
     · exact P.prop_of_isZero
         ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) b).map_isZero
           (hp a (lt_of_not_ge ha)))

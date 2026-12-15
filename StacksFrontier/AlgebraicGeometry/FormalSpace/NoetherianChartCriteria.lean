@@ -62,11 +62,13 @@ The proof of Stacks 0ANG uses four facts about its class of rings, proved here f
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -105,7 +107,7 @@ theorem classIsStableUnderFinitePi_isNoetherianAdic :
   have : ∀ k, IsNoetherianRing (A k) := fun k ↦ (h k).2
   exact ⟨Rig.isAdic_pi A fun k ↦ (h k).1, inferInstance⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The charts of a locally Noetherian formal algebraic space are charts of the class
 `WAdm^{Noeth}`.** An affine formal algebraic space representable étale over a locally
@@ -202,3 +204,4 @@ theorem hasProperty_tfae_of_isLocallyNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

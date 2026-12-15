@@ -24,6 +24,7 @@ by a unit.
   paths differ by a unit.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_representedZariskiPullbackOnHomotopy
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
@@ -37,13 +38,14 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D D' E : Type*} [Category C] [Category D] [Category D'] [Category E]
 
@@ -51,13 +53,13 @@ variable {C D D' E : Type*} [Category C] [Category D] [Category D'] [Category E]
 agree after its comparison morphism at every localized object. -/
 theorem leftDerived_comp_app_ext {Q : C ⥤ D} (W : MorphismProperty C) [Q.IsLocalization W]
     (L : D ⥤ D') {F : C ⥤ D'} (cmp : Q ⋙ L ⟶ F) (Φ : D' ⥤ E)
-    [(L ⋙ Φ).IsLeftDerivedFunctor ((Functor.associator _ _ _).inv ≫ whiskerRight cmp Φ) W]
+    [(L ⋙ Φ).IsLeftDerivedFunctor ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight cmp Φ) W]
     (G : D ⥤ E) (a b : ∀ N, G.obj N ⟶ Φ.obj (L.obj N))
     (ha : ∀ ⦃N N' : D⦄ (f : N ⟶ N'), G.map f ≫ a N' = a N ≫ Φ.map (L.map f))
     (hb : ∀ ⦃N N' : D⦄ (f : N ⟶ N'), G.map f ≫ b N' = b N ≫ Φ.map (L.map f))
     (h : ∀ P, a (Q.obj P) ≫ Φ.map (cmp.app P) = b (Q.obj P) ≫ Φ.map (cmp.app P)) (N : D) :
     a N = b N := by
-  have e := Functor.leftDerived_ext (L ⋙ Φ) ((Functor.associator _ _ _).inv ≫ whiskerRight cmp Φ) W
+  have e := Functor.leftDerived_ext (L ⋙ Φ) ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight cmp Φ) W
     G ⟨a, ha⟩ ⟨b, hb⟩ (by
       ext P
       simpa using h P)
@@ -66,6 +68,7 @@ theorem leftDerived_comp_app_ext {Q : C ⥤ D} (W : MorphismProperty C) [Q.IsLoc
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Chase
 
@@ -89,8 +92,8 @@ private theorem pathDerived_naturality_chase (F : M ⥤ E) (H : K ⥤ M)
 
 end Chase
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {U' U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (g : U' ⟶ U)
 
 /-- Naturality of `representedAffineZariskiPathDerived`. -/
@@ -99,13 +102,13 @@ theorem representedAffineZariskiPathDerived_naturality
       (HasDerivedCategory.standard _)} (f : N ⟶ N') :
     (Stacks.Duality.derivedPullback (B.inclusion.map g.left)).map
         ((Stacks.Duality.derivedPullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).map
-          ((tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).mapDerivedCategory.map
+          ((AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).mapDerivedCategory.map
             ((Stacks.Injectives.grothendieckModelEquiv.{u}
               (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))).functor.map f))) ≫
       representedAffineZariskiPathDerived g N' =
     representedAffineZariskiPathDerived g N ≫
       (Stacks.Duality.derivedPullback ((BigFppfOver.toScheme B S hS).obj U').isoSpec.hom).map
-        ((tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U', ⊤)).mapDerivedCategory.map
+        ((AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U', ⊤)).mapDerivedCategory.map
           ((Stacks.Injectives.grothendieckModelEquiv.{u}
             (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U', ⊤))).functor.map
             ((@CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars.functor.{u, u, u}
@@ -117,14 +120,14 @@ theorem representedAffineZariskiPathDerived_naturality
                 (HasDerivedCategory.standard _))).map f))) :=
   pathDerived_naturality_chase
     (Stacks.Duality.derivedPullback ((BigFppfOver.toScheme B S hS).obj U').isoSpec.hom)
-    (tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U', ⊤)).mapDerivedCategory
+    (AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U', ⊤)).mapDerivedCategory
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     ((Stacks.Duality.derivedPullbackCompIso (B.inclusion.map g.left)
       ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).hom.naturality _)
     (Stacks.Duality.derivedPullback_map_comp_eqToHom (isoSpec_hom_square g) _)
     ((Stacks.Duality.derivedPullbackCompIso
       ((BigFppfOver.toScheme B S hS).obj U').isoSpec.hom
-      (Spec.map (representedAffineCommRingCatHom B S hS g))).inv.naturality _)
+      (AlgebraicGeometry.Spec.map (representedAffineCommRingCatHom B S hS g))).inv.naturality _)
     ((affinePullbackComparison _ _ (representedAffineCommRingCatHom B S hS g)).hom.naturality _)
     ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsModelIso
       (representedAffineCommRingCatHom B S hS g).hom).inv.naturality f)
@@ -310,7 +313,7 @@ theorem exists_isUnit_representedAffineZariskiBaseChange :
   refine (exists_isUnit_representedAffinePathModuleZ g).elim fun c hc => ?_
   refine ⟨hc.1.unit, fun N => ?_⟩
   have := isLeftDerivedFunctor_representedAffineToposDerivedExtension_comp B S hS g
-  exact Functor.leftDerived_comp_app_ext (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
+  exact CategoryTheory.Functor.leftDerived_comp_app_ext (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
     (representedAffineDerivedExtension B S hS g).functor
     (representedAffineDerivedExtension B S hS g).comparison
     (representedAffineToposDerivedAssociated B S hS U')
@@ -323,3 +326,5 @@ theorem exists_isUnit_representedAffineZariskiBaseChange :
 end
 
 end AlgebraicGeometry.Space
+end
+end Stacks

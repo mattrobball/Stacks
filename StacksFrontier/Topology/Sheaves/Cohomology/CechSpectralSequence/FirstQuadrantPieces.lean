@@ -72,9 +72,9 @@ lemma isFirstQuadrant_totalE₂SpectralSequence₂Functor_of_isZero_pageTwo
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     (h : ∀ x : ℤ × ℤ, x.1 < 0 ∨ x.2 < 0 →
       IsZero ((((totalE₂SpectralSequence₂Functor C).obj K).page 2 le_rfl).X x)) :
-    SpectralSequence.IsFirstQuadrant (u := fun r => (r, 1 - r))
+    CategoryTheory.SpectralSequence.IsFirstQuadrant (u := fun r => (r, 1 - r))
       ((totalE₂SpectralSequence₂Functor C).obj K) :=
-  SpectralSequence.isFirstQuadrant_of_isZero_page _ h
+  CategoryTheory.SpectralSequence.isFirstQuadrant_of_isZero_page _ h
 
 /-- **The second spectral sequence of a double complex as a first-quadrant `E₂` cohomological
 spectral sequence, functorially in the double complex.** This is item (c) of the implementation
@@ -86,18 +86,18 @@ of the spectral sequence of every double complex vanishes outside the first quad
 second page. -/
 def totalE₂SpectralSequenceNat₂Functor
     (hF : ∀ K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ),
-      SpectralSequence.IsFirstQuadrant (u := fun r => (r, 1 - r))
+      CategoryTheory.SpectralSequence.IsFirstQuadrant (u := fun r => (r, 1 - r))
         ((totalE₂SpectralSequence₂Functor C).obj K)) :
     HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ) ⥤
       E₂CohomologicalSpectralSequenceNat C :=
-  SpectralSequence.natRestrictE₂Comp (totalE₂SpectralSequence₂Functor C) hF
+  CategoryTheory.SpectralSequence.natRestrictE₂Comp (totalE₂SpectralSequence₂Functor C) hF
 
 /-- The pages of `totalE₂SpectralSequenceNat₂Functor` are the first-quadrant restrictions of the
 pages of `totalE₂SpectralSequence₂Functor`. -/
 @[simp]
 lemma totalE₂SpectralSequenceNat₂Functor_obj_page
     (hF : ∀ K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ),
-      SpectralSequence.IsFirstQuadrant (u := fun r => (r, 1 - r))
+      CategoryTheory.SpectralSequence.IsFirstQuadrant (u := fun r => (r, 1 - r))
         ((totalE₂SpectralSequence₂Functor C).obj K))
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)) (r : ℤ) (hr : 2 ≤ r) :
     ((totalE₂SpectralSequenceNat₂Functor C hF).obj K).page r hr =

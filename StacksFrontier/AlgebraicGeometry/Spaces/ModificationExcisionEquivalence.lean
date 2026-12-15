@@ -71,15 +71,17 @@ modification.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Presheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Presheaf Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {V W : AlgebraicSpaces B S hS}
 
@@ -103,28 +105,28 @@ theorem isModification_depProd (f : V ⟶ W) (hf : IsEtale B S hS f.hom)
     (hsep : IsSeparated B S hS f.hom) (T : Subfunctor W.obj)
     (hT : IsClosedSubspace B S hS T) (hfT : IsIso (T.fromPreimage f.hom))
     (Y : Modification B S hS ((openComplement B S hS T).preimage f.hom)) :
-    IsModification B S hS (openComplement B S hS T) ((depProd f.hom).obj Y.obj) := by
+    IsModification B S hS (openComplement B S hS T) ((CategoryTheory.Presheaf.depProd f.hom).obj Y.obj) := by
   have hY := isIso_fromPreimage_modification B S hS f T Y
   refine ⟨?_, isIso_pullback_snd_depProdπ B S hS f.hom (openComplement B S hS T) Y.obj
     Y.property.2⟩
   refine isAlgebraicSpace_of_excisionBaseSource' B S hS f hf hsep T hT hfT
     (isSheaf_depProdObj B S hS f.hom Y.obj V.property.isSheaf W.property.isSheaf
       Y.property.1.isSheaf)
-    (depProdπ f.hom Y.obj) ?_
+    (CategoryTheory.Presheaf.depProdπ f.hom Y.obj) ?_
   rintro (_ | _)
   · -- The leg `X ×_{g,W,f} V`, which the counit identifies with `Y`.
-    change IsAlgebraicSpace B S hS (pullback (depProdπ f.hom Y.obj) f.hom)
+    change IsAlgebraicSpace B S hS (Limits.pullback (CategoryTheory.Presheaf.depProdπ f.hom Y.obj) f.hom)
     have hiso := isIso_depProdCounitApp_left B S hS V.property W.property f.hom hf hsep T hfT
       Y.obj hY Y.property.1.isSheaf
     exact AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS (@asIso _ _ _ _ _ hiso)
       Y.property.1
   · -- The leg `X ×_{g,W} W⁰`, which rigidity identifies with the open subspace `W⁰`.
     change IsAlgebraicSpace B S hS
-      ((openComplement B S hS T).preimage (depProdπ f.hom Y.obj)).toFunctor
-    have : IsIso ((openComplement B S hS T).fromPreimage (depProdπ f.hom Y.obj)) :=
+      ((openComplement B S hS T).preimage (CategoryTheory.Presheaf.depProdπ f.hom Y.obj)).toFunctor
+    have : IsIso ((openComplement B S hS T).fromPreimage (CategoryTheory.Presheaf.depProdπ f.hom Y.obj)) :=
       isIso_fromPreimage_depProdπ B S hS f.hom (openComplement B S hS T) Y.obj hY
     exact AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS
-      (asIso ((openComplement B S hS T).fromPreimage (depProdπ f.hom Y.obj)))
+      (asIso ((openComplement B S hS T).fromPreimage (CategoryTheory.Presheaf.depProdπ f.hom Y.obj)))
       (isOpenSubspace_openComplement B S hS W.property T hT).1
 
 /-! ### Essential surjectivity, and the equivalence -/
@@ -142,7 +144,7 @@ theorem essSurj_baseChangeFunctor (f : V ⟶ W) (T : Subfunctor W.obj)
   mem_essImage Y := by
     have hiso := isIso_depProdCounitApp B S hS V.property W.property f.hom hf hsep T hfT
       Y.obj (isIso_fromPreimage_modification B S hS f T Y) Y.property.1.isSheaf
-    exact ⟨⟨(depProd f.hom).obj Y.obj, isModification_depProd B S hS f hf hsep T hT hfT Y⟩,
+    exact ⟨⟨(CategoryTheory.Presheaf.depProd f.hom).obj Y.obj, isModification_depProd B S hS f hf hsep T hT hfT Y⟩,
       ⟨ObjectProperty.isoMk _ (@asIso _ _ _ _ _ hiso)⟩⟩
 
 /-- **Stacks 0BGY.** Let `f : V ⟶ W` be a separated étale morphism of algebraic spaces over a
@@ -179,3 +181,4 @@ def baseChangeEquivalence (f : V ⟶ W) (T : Subfunctor W.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

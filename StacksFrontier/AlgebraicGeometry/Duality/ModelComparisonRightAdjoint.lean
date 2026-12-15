@@ -81,12 +81,12 @@ model.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.ObjectProperty
-open StacksDraft.DerivedModel
+open _root_.Stacks.StacksDraft.DerivedModel
 
 universe u
 
@@ -135,13 +135,13 @@ theorem isDualizingComplex_properRightAdjoint_obj
     @IsDualizingComplex X _ (HasDerivedCategory.standard X.Modules)
       ((properRightAdjoint f).obj K).obj := by
   refine (isDualizingComplex_modelEquiv_iff (HasDerivedCategory.standard X.Modules)
-    (Scheme.Modules.hasDerivedCategory X) ((properRightAdjoint f).obj K).obj).1 ?_
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) ((properRightAdjoint f).obj K).obj).1 ?_
   refine isDualizingComplex_of_iso
     ((ObjectProperty.ι _).mapIso
       ((StandardModel.twistedInverseImageModelIso f).app K)).symm ?_
   exact isDualizingComplex_twistedInverseImage_obj_of_isProper f _
     ((isDualizingComplex_modelEquiv_iff (HasDerivedCategory.standard Y.Modules)
-      (Scheme.Modules.hasDerivedCategory Y) K.obj).2 hK)
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y) K.obj).2 hK)
 
 end Stacks.Duality
 

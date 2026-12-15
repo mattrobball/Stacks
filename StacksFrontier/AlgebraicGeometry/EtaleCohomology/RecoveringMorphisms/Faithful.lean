@@ -65,13 +65,15 @@ site of a scheme is only defined relative to such a choice.
 * [Stacks Project, Tag 04LW](https://stacks.math.columbia.edu/tag/04LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Corepresentability
 
@@ -206,30 +208,30 @@ public def structureSharp {X Y : B.Scheme} (a : X ⟶ Y) :
           (SmallEtale.topology B Y.obj Y.property)
           (SmallEtale.topology B X.obj X.property)).obj
         (SmallEtale.commRingStructureSheaf B X.obj X.property) :=
-  ⟨Functor.whiskerRight (NatTrans.op (smallEtaleProjection B a)) Scheme.Γ⟩
+  ⟨Functor.whiskerRight (NatTrans.op (smallEtaleProjection B a)) AlgebraicGeometry.Scheme.Γ⟩
 
 /-- The structure map is pullback of global functions along the base-change projection. -/
 public theorem structureSharp_hom_app {X Y : B.Scheme} (a : X ⟶ Y)
     (V : SmallEtale B Y.obj Y.property) :
     (structureSharp B a).hom.app (op V) =
-      Scheme.Γ.map (op (B.inclusion.map (pullback.fst V.obj.hom a))) := rfl
+      AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map (pullback.fst V.obj.hom a))) := rfl
 
 /-- The structure sheaf of the small étale site of `S`, as a sheaf of sets. This is the sheaf
 on which a 2-morphism of the ringed topoi is evaluated. -/
-public def setStructureSheaf (S : Scheme.{u}) (hS : B.Contains S) :
+public def setStructureSheaf (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Sheaf (SmallEtale.topology B S hS) (Type u) :=
-  ⟨(SmallEtale.toScheme B S hS).op ⋙ Scheme.Γ ⋙ forget CommRingCat.{u},
+  ⟨(SmallEtale.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat.{u},
     (isSheaf_iff_isSheaf_of_type _ _).2 (SmallEtale.isSheaf_globalSections B S hS)⟩
 
 /-- An open subscheme of `Y`, regarded as an object of the small étale site of `Y`. -/
 private def smallEtaleOpenObject (Y : B.Scheme) (U : (B.inclusion.obj Y).Opens) :
     SmallEtale B Y.obj Y.property :=
   ⟨Over.mk (B.inclusion.preimage
-      (show B.inclusion.obj ⟨(↑U : Scheme.{u}),
+      (show B.inclusion.obj ⟨(↑U : AlgebraicGeometry.Scheme.{u}),
             lt_of_le_of_lt (Scheme.size_coe_opens_le _ U) Y.property⟩ ⟶ B.inclusion.obj Y
         from U.ι)),
     by
-      change Etale (B.inclusion.map (B.inclusion.preimage _))
+      change AlgebraicGeometry.Etale (B.inclusion.map (B.inclusion.preimage _))
       rw [B.inclusion.map_preimage]
       infer_instance⟩
 
@@ -239,20 +241,20 @@ private theorem smallEtaleOpenObject_hom (Y : B.Scheme) (U : (B.inclusion.obj Y)
   B.inclusion.map_preimage _
 
 /-- Equal open immersions have the same image. -/
-private theorem opensRange_eq_of_eq {X Y : Scheme.{u}} {f g : X ⟶ Y} [IsOpenImmersion f]
-    [IsOpenImmersion g] (h : f = g) : f.opensRange = g.opensRange := by
+private theorem opensRange_eq_of_eq {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} [AlgebraicGeometry.IsOpenImmersion f]
+    [AlgebraicGeometry.IsOpenImmersion g] (h : f = g) : f.opensRange = g.opensRange := by
   subst h
   rfl
 
 /-- The structure morphism of the étale object attached to an open is an open immersion. -/
 private theorem isOpenImmersion_map_openObject_hom (Y : B.Scheme) (U : (B.inclusion.obj Y).Opens) :
-    IsOpenImmersion (B.inclusion.map (smallEtaleOpenObject B Y U).obj.hom) := by
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (smallEtaleOpenObject B Y U).obj.hom) := by
   rw [smallEtaleOpenObject_hom]
   exact U.instIsOpenImmersionι
 
 private theorem isOpenImmersion_map_pullbackSnd {X Y : B.Scheme} (c : X ⟶ Y)
     (U : (B.inclusion.obj Y).Opens) :
-    IsOpenImmersion (B.inclusion.map (pullback.snd (smallEtaleOpenObject B Y U).obj.hom c)) := by
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (pullback.snd (smallEtaleOpenObject B Y U).obj.hom c)) := by
   have := isOpenImmersion_map_openObject_hom B Y U
   rw [← PreservesPullback.iso_hom_snd B.inclusion (smallEtaleOpenObject B Y U).obj.hom c]
   infer_instance
@@ -273,9 +275,9 @@ private theorem opensRange_map_pullbackSnd {X Y : B.Scheme} (c : X ⟶ Y)
         pullback.snd (B.inclusion.map i) (B.inclusion.map c)).opensRange :=
       opensRange_eq_of_eq (PreservesPullback.iso_hom_snd B.inclusion i c).symm
     _ = (pullback.snd (B.inclusion.map i) (B.inclusion.map c)).opensRange :=
-      Scheme.Hom.opensRange_comp_of_isIso _ _
+      AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso _ _
     _ = (B.inclusion.map c) ⁻¹ᵁ U := by
-      rw [Scheme.Hom.opensRange_pullbackSnd, hiRange]
+      rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd, hiRange]
 
 private theorem top_le_preimage_map_pullbackSnd {X Y : B.Scheme} (c : X ⟶ Y)
     (U : (B.inclusion.obj Y).Opens) :
@@ -303,45 +305,45 @@ private theorem preimage_eq_of_iso {X Y : B.Scheme} (a b : X ⟶ Y)
   have : IsIso eOver.left :=
     ((Over.forget (B.obj X.obj X.property)).mapIso (asIso eOver)).isIso_hom
   have hiso : IsIso (B.inclusion.map eOver.left) := Functor.map_isIso _ eOver.left
-  have : IsOpenImmersion (B.inclusion.map eOver.left ≫
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map eOver.left ≫
       B.inclusion.map (pullback.snd (smallEtaleOpenObject B Y U).obj.hom b)) :=
-    @IsOpenImmersion.comp _ _ _ _ _ (IsOpenImmersion.of_isIso _)
+    @AlgebraicGeometry.IsOpenImmersion.comp _ _ _ _ _ (AlgebraicGeometry.IsOpenImmersion.of_isIso _)
       (isOpenImmersion_map_pullbackSnd B b U)
   have hRange : (B.inclusion.map eOver.left ≫
       B.inclusion.map (pullback.snd (smallEtaleOpenObject B Y U).obj.hom b)).opensRange =
         (B.inclusion.map (pullback.snd (smallEtaleOpenObject B Y U).obj.hom a)).opensRange :=
     @opensRange_eq_of_eq _ _ _ _ ‹_› (isOpenImmersion_map_pullbackSnd B a U) hOver
   rw [← opensRange_map_pullbackSnd B a U, ← opensRange_map_pullbackSnd B b U, ← hRange]
-  exact @Scheme.Hom.opensRange_comp_of_isIso _ _ _ _ _ hiso (isOpenImmersion_map_pullbackSnd B b U)
+  exact @AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso _ _ _ _ _ hiso (isOpenImmersion_map_pullbackSnd B b U)
 
 /-- Restriction of a section along a commutative square whose left edge is the projection from
 a fibre product: pulling `s` back to the fibre product along `p` agrees with pulling it back
 along `f` first and then along `q`. -/
-private theorem pullback_appLE_section {A Z W : Scheme.{u}}
+private theorem pullback_appLE_section {A Z W : AlgebraicGeometry.Scheme.{u}}
     (V : W.Opens) (p : A ⟶ V.toScheme) (q : A ⟶ Z) (f : Z ⟶ W)
     (h : p ≫ V.ι = q ≫ f) (s : Γ(W, V)) :
     (p.appLE ⊤ ⊤ (by simp)) ((V.ι.appLE V ⊤ (by simp)) s) =
       (q.appLE (f ⁻¹ᵁ V) ⊤ (by
-        rw [← Scheme.Hom.comp_preimage, ← h]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← h]
         simp)) (f.app V s) := by
   have eA : (⊤ : A.Opens) ≤ p ⁻¹ᵁ (⊤ : V.toScheme.Opens) := by simp
   have eV : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := by simp
   have ePV : (⊤ : A.Opens) ≤ (p ≫ V.ι) ⁻¹ᵁ V := fun x _ => (p.base x).property
   have eQF : (⊤ : A.Opens) ≤ (q ≫ f) ⁻¹ᵁ V := h ▸ ePV
   have eQ : (⊤ : A.Opens) ≤ q ⁻¹ᵁ (f ⁻¹ᵁ V) := by
-    simpa only [Scheme.Hom.comp_preimage] using eQF
-  have hp := Scheme.Hom.appLE_comp_appLE p V.ι V ⊤ ⊤ eV eA
-  have hq := Scheme.Hom.appLE_comp_appLE q f V (f ⁻¹ᵁ V) ⊤ le_rfl eQ
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_preimage] using eQF
+  have hp := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE p V.ι V ⊤ ⊤ eV eA
+  have hq := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE q f V (f ⁻¹ᵁ V) ⊤ le_rfl eQ
   calc
     (p.appLE ⊤ ⊤ eA) ((V.ι.appLE V ⊤ eV) s) = ((p ≫ V.ι).appLE V ⊤ ePV) s := by
-      simpa [Scheme.Hom.appLE, Scheme.Opens.ι_preimage_self] using congrArg (fun φ => φ s) hp
+      simpa [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Opens.ι_preimage_self] using congrArg (fun φ => φ s) hp
     _ = ((q ≫ f).appLE V ⊤ eQF) s := by simp only [h]
     _ = (q.appLE (f ⁻¹ᵁ V) ⊤ eQ) ((f.appLE V (f ⁻¹ᵁ V) le_rfl) s) :=
       (congrArg (fun φ => φ s) hq).symm
-    _ = (q.appLE (f ⁻¹ᵁ V) ⊤ eQ) (f.app V s) := by rw [Scheme.Hom.appLE_eq_app]
+    _ = (q.appLE (f ⁻¹ᵁ V) ⊤ eQ) (f.app V s) := by rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
 
 /-- An open immersion with image `U` restricts to an isomorphism on the sections over `U`. -/
-private theorem openImmersion_appLE_isIso {A Z : Scheme.{u}} (f : A ⟶ Z) [IsOpenImmersion f]
+private theorem openImmersion_appLE_isIso {A Z : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ Z) [AlgebraicGeometry.IsOpenImmersion f]
     (U : Z.Opens) (hU : f.opensRange = U) (hpre : ⊤ ≤ f ⁻¹ᵁ U) :
     IsIso (f.appLE U ⊤ hpre) := by
   have hpreEq : f ⁻¹ᵁ U = ⊤ := by
@@ -369,11 +371,11 @@ private theorem app_top_map_pullbackFst {X Y : B.Scheme} (c : X ⟶ Y)
       B.inclusion.map (pullback.snd (smallEtaleOpenObject B Y U).obj.hom c) ≫ B.inclusion.map c
     rw [← Functor.map_comp]
     exact congrArg B.inclusion.map pullback.condition
-  rw [Scheme.Hom.app_eq_appLE
+  rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE
     (f := B.inclusion.map (pullback.fst (smallEtaleOpenObject B Y U).obj.hom c))]
   exact pullback_appLE_section U _ _ _ hsq s
 
-private theorem base_eq_of_preimage_eq {X Y : Scheme.{u}} {f g : X ⟶ Y}
+private theorem base_eq_of_preimage_eq {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y}
     (h : ∀ U : Y.Opens, f ⁻¹ᵁ U = g ⁻¹ᵁ U) : f.toLRSHom.base = g.toLRSHom.base := by
   apply TopCat.hom_ext
   apply ContinuousMap.ext
@@ -402,7 +404,7 @@ private theorem app_eq_of_baseChange_iso {X Y : B.Scheme} (a b : X ⟶ Y)
   let qA := B.inclusion.map (pullback.snd (smallEtaleOpenObject B Y U).obj.hom a)
   let qB := B.inclusion.map (pullback.snd (smallEtaleOpenObject B Y U).obj.hom b)
   let φ := B.inclusion.map ((SmallEtale.inclusion B X.obj X.property).map e.inv).left
-  have : IsOpenImmersion qB := isOpenImmersion_map_pullbackSnd B b U
+  have : AlgebraicGeometry.IsOpenImmersion qB := isOpenImmersion_map_pullbackSnd B b U
   have hφ : φ ≫ qA = qB :=
     congrArg B.inclusion.map ((SmallEtale.inclusion B X.obj X.property).map e.inv).w
   have hqA : ⊤ ≤ qA ⁻¹ᵁ W := by
@@ -416,10 +418,10 @@ private theorem app_eq_of_baseChange_iso {X Y : B.Scheme} (a b : X ⟶ Y)
           ((B.inclusion.map a).app U s) := by
     simpa only [ConcreteCategory.comp_apply] using
       congrArg (fun g => g ((B.inclusion.map a).app U s))
-        (Scheme.Hom.map_appLE' (f := qA) (top_le_preimage_map_pullbackSnd B a U) hpre.symm)
+        (AlgebraicGeometry.Scheme.Hom.map_appLE' (f := qA) (top_le_preimage_map_pullbackSnd B a U) hpre.symm)
   have hc : qA.appLE W ⊤ hqA ≫ φ.app ⊤ = qB.appLE W ⊤ hqB := by
-    rw [Scheme.Hom.app_eq_appLE (f := φ)]
-    exact (Scheme.Hom.appLE_comp_appLE φ qA W ⊤ ⊤ hqA (fun _ _ => trivial)).trans
+    rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE (f := φ)]
+    exact (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE φ qA W ⊤ ⊤ hqA (fun _ _ => trivial)).trans
       (by congr 1)
   have hcomp (z) : φ.app ⊤ (qA.appLE W ⊤ hqA z) = qB.appLE W ⊤ hqB z :=
     congrArg (fun g => g z) hc
@@ -456,7 +458,7 @@ public theorem eq_of_smallEtale_twoIso {X Y : B.Scheme} (a b : X ⟶ Y)
     preimage_eq_of_iso B a b U
       (exists_iso_of_sheafPushforwardContinuous_iso _ _ _ _ t
         (smallEtaleOpenObject B Y U)).choose
-  refine B.inclusion.map_injective (Scheme.Hom.ext (base_eq_of_preimage_eq hpre) fun U => ?_)
+  refine B.inclusion.map_injective (AlgebraicGeometry.Scheme.Hom.ext (base_eq_of_preimage_eq hpre) fun U => ?_)
   ext s
   obtain ⟨e, he⟩ := exists_iso_of_sheafPushforwardContinuous_iso _ _ _ _ t
     (smallEtaleOpenObject B Y U)
@@ -492,3 +494,4 @@ public theorem eq_of_smallEtale_twoIso_comm {X Y : B.Scheme} (a b : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

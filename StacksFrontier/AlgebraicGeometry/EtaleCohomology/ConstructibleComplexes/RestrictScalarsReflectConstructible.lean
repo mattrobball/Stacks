@@ -41,9 +41,10 @@ the loci where a cokernel in `𝒞` has a nonzero stalk are constructible (Tag 0
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -123,14 +124,14 @@ theorem isConstructibleModuleSheaf_of_isConstructibleModuleSheaf_restrictScalars
     SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X R
   let φ := smallEtaleRestrictScalars B X ρ
   let PR := isConstructibleModuleSheafProperty.{u, u + 1, 0} B X R
-  have : PR.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass PR) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, 0, 0} B X R
   let PΛ := isConstructibleModuleSheafProperty.{u, u + 1, 0} B X Λ
-  have : PΛ.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass PΛ) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, 0, 0} B X Λ
   let C : ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :=
     PR.inverseImage φ
-  have : C.IsWeakSerreClass := inferInstance
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass C) := inferInstance
   have hgenΛ : ∀ U : SmallEtale B X.obj X.property, IsQCQSEtaleObject B X U →
       PΛ (moduleShriekConstant.{u, 0, 0} B X Λ U) := fun U hU => by
     have hc : CompactSpace U.obj.left.obj := hU.1
@@ -178,11 +179,11 @@ theorem isConstructibleModuleSheaf_of_isConstructibleModuleSheaf_restrictScalars
     have hcons : ∀ s : Finset (Discrete A), Topology.IsConstructible
         {x : X.obj | ∃ t : GeometricPoint X.obj, t.LiesOver x ∧
           ¬ IsZero (etaleStalk B X.obj X.property t
-            (cokernel ((Sigma.desc fun a : {a // a ∈ s} =>
+            (cokernel ((Limits.Sigma.desc fun a : {a // a ∈ s} =>
               Sigma.ι (fun a => moduleShriekConstant.{u, 0, 0} B X Λ (U a)) a.val.as) ≫
                 q)).obj)} := by
       intro s
-      let f := (Sigma.desc fun a : {a // a ∈ s} =>
+      let f := (Limits.Sigma.desc fun a : {a // a ∈ s} =>
         Sigma.ι (fun a => moduleShriekConstant.{u, 0, 0} B X Λ (U a)) a.val.as) ≫ q
       have hsum : C (∐ fun a : {a // a ∈ s} => moduleShriekConstant.{u, 0, 0} B X Λ (U a.val.as)) :=
         C.prop_coproduct fun a => hgenC _ (hU _)
@@ -209,7 +210,7 @@ theorem isConstructibleModuleSheaf_of_isConstructibleModuleSheaf_restrictScalars
       (Sigma.reindex s.equivFin.symm
           (fun a : {a // a ∈ s} =>
             moduleShriekConstant.{u, 0, 0} B X Λ (U a.val.as))).hom ≫
-        ((Sigma.desc fun a : {a // a ∈ s} =>
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} =>
           Sigma.ι (fun a => moduleShriekConstant.{u, 0, 0} B X Λ (U a)) a.val.as) ≫ q), ?_⟩
     have := hs
     infer_instance
@@ -228,3 +229,4 @@ theorem isConstructibleModuleSheaf_of_isConstructibleModuleSheaf_restrictScalars
 end AlgebraicGeometry
 
 end
+end Stacks

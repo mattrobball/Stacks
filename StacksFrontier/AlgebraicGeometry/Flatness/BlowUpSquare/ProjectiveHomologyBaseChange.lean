@@ -65,72 +65,72 @@ namespace CochainComplex
 variable {C D : Type*} [Category* C] [Abelian C] [Category* D] [Abelian D]
 
 /-- The complex of the cohomology objects of `K`, with zero differentials. -/
-def homologyComplex (K : CochainComplex C ℤ) : CochainComplex C ℤ where
+def _root_.Stacks.CochainComplex.homologyComplex (K : CochainComplex C ℤ) : CochainComplex C ℤ where
   X i := K.homology i
   d _ _ := 0
 
 /-- The term of `K.homologyComplex` in degree `i` is the cohomology object `K.homology i`. -/
-@[simp] lemma homologyComplex_X (K : CochainComplex C ℤ) (i : ℤ) :
-    K.homologyComplex.X i = K.homology i := rfl
+@[simp] lemma _root_.Stacks.CochainComplex.homologyComplex_X (K : CochainComplex C ℤ) (i : ℤ) :
+    (Stacks.CochainComplex.homologyComplex K).X i = K.homology i := rfl
 
 /-- The differentials of `K.homologyComplex` are zero. -/
-@[simp] lemma homologyComplex_d (K : CochainComplex C ℤ) (i j : ℤ) :
-    K.homologyComplex.d i j = 0 := rfl
+@[simp] lemma _root_.Stacks.CochainComplex.homologyComplex_d (K : CochainComplex C ℤ) (i j : ℤ) :
+    (Stacks.CochainComplex.homologyComplex K).d i j = 0 := rfl
 
 /-- The terms of `K.homologyComplex` are projective when the cohomology objects of `K` are. -/
-instance (K : CochainComplex C ℤ) [∀ i, Projective (K.homology i)] (i : ℤ) :
-    Projective (K.homologyComplex.X i) :=
+instance _root_.Stacks.CochainComplex.instProjectiveXIntHomologyComplexOfHomology (K : CochainComplex C ℤ) [∀ i, Projective (K.homology i)] (i : ℤ) :
+    Projective ((Stacks.CochainComplex.homologyComplex K).X i) :=
   inferInstanceAs (Projective (K.homology i))
 
 /-- When every cohomology object is projective, the map from the complex of cohomology objects
 to `K` given by a choice of sections of the projections from the cycles onto the cohomology. -/
-def homologyComplexSection (K : CochainComplex C ℤ) [∀ i, Projective (K.homology i)] :
-    K.homologyComplex ⟶ K where
+def _root_.Stacks.CochainComplex.homologyComplexSection (K : CochainComplex C ℤ) [∀ i, Projective (K.homology i)] :
+    (Stacks.CochainComplex.homologyComplex K) ⟶ K where
   f i := Projective.factorThru (𝟙 (K.homology i)) (K.homologyπ i) ≫ K.iCycles i
   comm' i j _ := by
-    rw [homologyComplex_d, zero_comp, Category.assoc, HomologicalComplex.iCycles_d, comp_zero]
+    rw [Stacks.CochainComplex.homologyComplex_d, zero_comp, Category.assoc, HomologicalComplex.iCycles_d, comp_zero]
 
 /-- The chosen map from the complex of cohomology objects is a quasi-isomorphism. -/
-lemma quasiIso_homologyComplexSection (K : CochainComplex C ℤ)
-    [∀ i, Projective (K.homology i)] : QuasiIso K.homologyComplexSection := by
+lemma _root_.Stacks.CochainComplex.quasiIso_homologyComplexSection (K : CochainComplex C ℤ)
+    [∀ i, Projective (K.homology i)] : QuasiIso (Stacks.CochainComplex.homologyComplexSection K) := by
   rw [quasiIso_iff]
   intro i
   rw [quasiIsoAt_iff_isIso_homologyMap]
-  have hπ := K.homologyComplex.isIso_homologyπ (i - 1) i (by simp) rfl
-  have hι := K.homologyComplex.isIso_iCycles i (i + 1) (by simp) rfl
-  have heq : K.homologyComplex.homologyπ i ≫ HomologicalComplex.homologyMap
-      K.homologyComplexSection i = K.homologyComplex.iCycles i := by
+  have hπ := (Stacks.CochainComplex.homologyComplex K).isIso_homologyπ (i - 1) i (by simp) rfl
+  have hι := (Stacks.CochainComplex.homologyComplex K).isIso_iCycles i (i + 1) (by simp) rfl
+  have heq : (Stacks.CochainComplex.homologyComplex K).homologyπ i ≫ HomologicalComplex.homologyMap
+      (Stacks.CochainComplex.homologyComplexSection K) i = (Stacks.CochainComplex.homologyComplex K).iCycles i := by
     rw [HomologicalComplex.homologyπ_naturality]
-    have hc : HomologicalComplex.cyclesMap K.homologyComplexSection i =
-        K.homologyComplex.iCycles i ≫ Projective.factorThru (𝟙 (K.homology i)) (K.homologyπ i) := by
+    have hc : HomologicalComplex.cyclesMap (Stacks.CochainComplex.homologyComplexSection K) i =
+        (Stacks.CochainComplex.homologyComplex K).iCycles i ≫ Projective.factorThru (𝟙 (K.homology i)) (K.homologyπ i) := by
       apply (cancel_mono (K.iCycles i)).mp
       rw [HomologicalComplex.cyclesMap_i]
       exact (Category.assoc _ _ _).symm
     rw [hc, Category.assoc]
-    exact (congrArg (K.homologyComplex.iCycles i ≫ ·)
+    exact (congrArg ((Stacks.CochainComplex.homologyComplex K).iCycles i ≫ ·)
       (Projective.factorThru_comp (𝟙 (K.homology i)) (K.homologyπ i))).trans
       (Category.comp_id _)
-  have : IsIso (K.homologyComplex.homologyπ i ≫
-      HomologicalComplex.homologyMap K.homologyComplexSection i) := heq ▸ hι
-  exact IsIso.of_isIso_comp_left (K.homologyComplex.homologyπ i) _
+  have : IsIso ((Stacks.CochainComplex.homologyComplex K).homologyπ i ≫
+      HomologicalComplex.homologyMap (Stacks.CochainComplex.homologyComplexSection K) i) := heq ▸ hι
+  exact IsIso.of_isIso_comp_left ((Stacks.CochainComplex.homologyComplex K).homologyπ i) _
 
 /-- **The cohomology of a bounded above complex of projectives with projective cohomology commutes
 with every additive functor.**  Such a complex is K-projective, as is the complex of its
 cohomology objects, so the quasi-isomorphism between them is a homotopy equivalence, which every
 additive functor preserves. -/
-def mapHomologyIsoOfProjective (K : CochainComplex C ℤ) (b : ℤ) [K.IsStrictlyLE b]
+def _root_.Stacks.CochainComplex.mapHomologyIsoOfProjective (K : CochainComplex C ℤ) (b : ℤ) [K.IsStrictlyLE b]
     [∀ i, Projective (K.X i)] [∀ i, Projective (K.homology i)] (F : C ⥤ D) [F.Additive]
     (n : ℤ) :
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homology n ≅ F.obj (K.homology n) := by
-  have : K.homologyComplex.IsStrictlyLE b := by
+  have : (Stacks.CochainComplex.homologyComplex K).IsStrictlyLE b := by
     rw [isStrictlyLE_iff]
     intro i hi
     exact (K.sc i).isZero_homology_of_isZero_X₂ (K.isZero_of_isStrictlyLE b i hi)
   have := K.isKProjective_of_projective b
-  have := K.homologyComplex.isKProjective_of_projective b
-  have := K.quasiIso_homologyComplexSection
-  let h := ((IsKProjective.quasiIso_iff K.homologyComplexSection).mp this).choose
-  let L := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K.homologyComplex
+  have := (Stacks.CochainComplex.homologyComplex K).isKProjective_of_projective b
+  have := (Stacks.CochainComplex.quasiIso_homologyComplexSection K)
+  let h := ((IsKProjective.quasiIso_iff (Stacks.CochainComplex.homologyComplexSection K)).mp this).choose
+  let L := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj (Stacks.CochainComplex.homologyComplex K)
   have hd (i j : ℤ) : L.d i j = 0 := F.map_zero _ _
   exact ((F.mapHomotopyEquiv h).toHomologyIso n).symm ≪≫
     (L.isoHomologyπ (n - 1) n (by simp) (hd _ _)).symm ≪≫ L.iCyclesIso n (n + 1) (by simp) (hd _ _)
@@ -144,7 +144,7 @@ variable {R : Type u} [CommRing R] {X₀ X₁ X₂ : Type u} [AddCommGroup X₀]
 
 /-- A submodule of a projective module with projective quotient is projective, being a direct
 summand. -/
-theorem projective_submodule_of_projective_quotient [Module.Projective R X₂]
+theorem _root_.Stacks.Module.projective_submodule_of_projective_quotient [Module.Projective R X₂]
     (N : Submodule R X₂) (hQ : Module.Projective R (X₂ ⧸ N)) : Module.Projective R N := by
   obtain ⟨s, hs⟩ := Module.projective_lifting_property N.mkQ LinearMap.id
     (Submodule.mkQ_surjective _)
@@ -160,7 +160,7 @@ theorem projective_submodule_of_projective_quotient [Module.Projective R X₂]
   exact Module.Projective.of_split N.subtype ρ hρ
 
 /-- The cohomology `ker g ⧸ im f` of a complex `X₀ → X₁ → X₂` injects into `X₁ ⧸ im f`. -/
-theorem injective_mapQ_subtype_ker (f : X₀ →ₗ[R] X₁) (g : X₁ →ₗ[R] X₂) :
+theorem _root_.Stacks.Module.injective_mapQ_subtype_ker (f : X₀ →ₗ[R] X₁) (g : X₁ →ₗ[R] X₂) :
     Function.Injective (((LinearMap.range f).submoduleOf (LinearMap.ker g)).mapQ
       (LinearMap.range f) (LinearMap.ker g).subtype fun _ h => h) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -172,7 +172,7 @@ theorem injective_mapQ_subtype_ker (f : X₀ →ₗ[R] X₁) (g : X₁ →ₗ[R]
       ((Submodule.Quotient.mk_eq_zero (LinearMap.range f)).mp hz')
 
 /-- For a complex `X₀ → X₁ → X₂`, the sequence `ker g ⧸ im f → X₁ ⧸ im f → im g` is exact. -/
-theorem exact_mapQ_subtype_ker_liftQ_rangeRestrict (f : X₀ →ₗ[R] X₁) (g : X₁ →ₗ[R] X₂)
+theorem _root_.Stacks.Module.exact_mapQ_subtype_ker_liftQ_rangeRestrict (f : X₀ →ₗ[R] X₁) (g : X₁ →ₗ[R] X₂)
     (hfg : g ∘ₗ f = 0) :
     Function.Exact (((LinearMap.range f).submoduleOf (LinearMap.ker g)).mapQ
       (LinearMap.range f) (LinearMap.ker g).subtype fun _ h => h)
@@ -191,7 +191,7 @@ theorem exact_mapQ_subtype_ker_liftQ_rangeRestrict (f : X₀ →ₗ[R] X₁) (g 
 projective and `X₂ ⧸ im g` projective.  If its cohomology is free at every maximal ideal, then
 the cohomology is finite projective and so is `X₁ ⧸ im f`: the image of `g` is a direct summand
 of `X₂`, so `X₁ ⧸ im f` is the direct sum of the cohomology and the image of `g`. -/
-theorem projective_homology_and_quotient_of_free_localization
+theorem _root_.Stacks.Module.projective_homology_and_quotient_of_free_localization
     (f : X₀ →ₗ[R] X₁) (g : X₁ →ₗ[R] X₂) (hfg : g ∘ₗ f = 0)
     [Module.Finite R X₀] [Module.Finite R X₁] [Module.Projective R X₁] [Module.Projective R X₂]
     (hQ : Module.Projective R (X₂ ⧸ LinearMap.range g))
@@ -202,7 +202,7 @@ theorem projective_homology_and_quotient_of_free_localization
       Module.Projective R (LinearMap.ker g ⧸ (LinearMap.range f).submoduleOf (LinearMap.ker g))) ∧
       Module.Projective R (X₁ ⧸ LinearMap.range f) := by
   set H := LinearMap.ker g ⧸ (LinearMap.range f).submoduleOf (LinearMap.ker g)
-  have := projective_submodule_of_projective_quotient (LinearMap.range g) hQ
+  have := Stacks.Module.projective_submodule_of_projective_quotient (LinearMap.range g) hQ
   let e : X₁ ⧸ LinearMap.range f →ₗ[R] LinearMap.range g :=
     (LinearMap.range f).liftQ g.rangeRestrict
       (by rwa [LinearMap.ker_rangeRestrict, LinearMap.range_le_ker_iff])
@@ -215,8 +215,8 @@ theorem projective_homology_and_quotient_of_free_localization
   let ι : H →ₗ[R] X₁ ⧸ LinearMap.range f :=
     ((LinearMap.range f).submoduleOf (LinearMap.ker g)).mapQ (LinearMap.range f)
       (LinearMap.ker g).subtype fun _ h => h
-  have hι : Function.Injective ι := injective_mapQ_subtype_ker f g
-  have hexact : Function.Exact ι e := exact_mapQ_subtype_ker_liftQ_rangeRestrict f g hfg
+  have hι : Function.Injective ι := Stacks.Module.injective_mapQ_subtype_ker f g
+  have hexact : Function.Exact ι e := Stacks.Module.exact_mapQ_subtype_ker_liftQ_rangeRestrict f g hfg
   have : Module.FinitePresentation R X₁ := Module.finitePresentation_of_projective R X₁
   have : Module.FinitePresentation R (X₁ ⧸ LinearMap.range f) :=
     Module.finitePresentation_of_surjective (LinearMap.range f).mkQ
@@ -239,7 +239,7 @@ namespace CochainComplex
 variable {R : Type u} [CommRing R]
 
 /-- The cohomology of a complex of modules is the explicit quotient `ker dⁱ / im dⁱ⁻¹`. -/
-def homologyLinearEquiv (K : CochainComplex (ModuleCat.{u} R) ℤ) (i : ℤ) :
+def _root_.Stacks.CochainComplex.homologyLinearEquiv (K : CochainComplex (ModuleCat.{u} R) ℤ) (i : ℤ) :
     K.homology (i + 1) ≃ₗ[R] (LinearMap.ker (K.d (i + 1) (i + 1 + 1)).hom ⧸
       (LinearMap.range (K.d i (i + 1)).hom).submoduleOf
         (LinearMap.ker (K.d (i + 1) (i + 1 + 1)).hom)) :=
@@ -252,7 +252,7 @@ def homologyLinearEquiv (K : CochainComplex (ModuleCat.{u} R) ℤ) (i : ℤ) :
 /-- If the cokernel of `dⁱ⁺¹` is projective, then the explicit cohomology `ker dⁱ⁺¹ / im dⁱ` of a
 complex of finite projective modules free at every maximal ideal is finite projective, and so is
 the cokernel of `dⁱ`. -/
-theorem finite_projective_homology_and_quotient_of_free_localization
+theorem _root_.Stacks.CochainComplex.finite_projective_homology_and_quotient_of_free_localization
     (K : CochainComplex (ModuleCat.{u} R) ℤ)
     (hK : ∀ i, Module.Finite R (K.X i) ∧ Module.Projective R (K.X i))
     (hH : ∀ i (m : Ideal R) (_ : m.IsMaximal), Module.Free (Localization.AtPrime m)
@@ -269,24 +269,24 @@ theorem finite_projective_homology_and_quotient_of_free_localization
   have := (hK (i + 1)).1
   have := (hK (i + 1)).2
   have := (hK (i + 1 + 1)).2
-  refine Module.projective_homology_and_quotient_of_free_localization (K.d i (i + 1)).hom
+  refine Stacks.Module.projective_homology_and_quotient_of_free_localization (K.d i (i + 1)).hom
     (K.d (i + 1) (i + 1 + 1)).hom (by rw [← ModuleCat.hom_comp, K.d_comp_d, ModuleCat.hom_zero]) hQ
     fun m hm => ?_
   have := hH (i + 1) m hm
   exact Module.Free.of_equiv (IsLocalizedModule.mapEquiv m.primeCompl
     (LocalizedModule.mkLinearMap m.primeCompl _) (LocalizedModule.mkLinearMap m.primeCompl _)
-    (Localization.AtPrime m) (K.homologyLinearEquiv i))
+    (Localization.AtPrime m) ((Stacks.CochainComplex.homologyLinearEquiv K i)))
 
 /-- **The cohomology of a bounded above complex of finite projective modules which is free at
 every maximal ideal is finite projective.**  Descending induction on the degree shows that the
 cokernel of every differential is projective, by
 `Module.projective_homology_and_quotient_of_free_localization`. -/
-theorem finite_projective_homology_of_free_localization (K : CochainComplex (ModuleCat.{u} R) ℤ)
+theorem _root_.Stacks.CochainComplex.finite_projective_homology_of_free_localization (K : CochainComplex (ModuleCat.{u} R) ℤ)
     (b : ℤ) [K.IsStrictlyLE b] (hK : ∀ i, Module.Finite R (K.X i) ∧ Module.Projective R (K.X i))
     (hH : ∀ i (m : Ideal R) (_ : m.IsMaximal), Module.Free (Localization.AtPrime m)
       (LocalizedModule m.primeCompl (K.homology i))) (n : ℤ) :
     Module.Finite R (K.homology n) ∧ Module.Projective R (K.homology n) := by
-  have step := K.finite_projective_homology_and_quotient_of_free_localization hK hH
+  have step := (Stacks.CochainComplex.finite_projective_homology_and_quotient_of_free_localization K hK hH)
   have key : ∀ j i : ℤ, i + 1 = j →
       Module.Projective R (K.X j ⧸ LinearMap.range (K.d i j).hom) := by
     have hz : ∀ j i : ℤ, b < j → i + 1 = j →
@@ -305,11 +305,11 @@ theorem finite_projective_homology_of_free_localization (K : CochainComplex (Mod
     exact (step i (ih (i + 1) rfl)).2
   obtain ⟨i, rfl⟩ : ∃ i, n = i + 1 := ⟨n - 1, by omega⟩
   obtain ⟨⟨hfin, hproj⟩, -⟩ := step i (key _ _ rfl)
-  exact ⟨Module.Finite.equiv (K.homologyLinearEquiv i).symm,
-    Module.Projective.of_equiv (K.homologyLinearEquiv i).symm⟩
+  exact ⟨Module.Finite.equiv ((Stacks.CochainComplex.homologyLinearEquiv K i)).symm,
+    Module.Projective.of_equiv ((Stacks.CochainComplex.homologyLinearEquiv K i)).symm⟩
 
 /-- Extension of scalars of a finite projective module is finite projective. -/
-theorem finite_projective_extendScalars {A B : Type u} [CommRing A] [CommRing B] (ψ : A →+* B)
+theorem _root_.Stacks.CochainComplex.finite_projective_extendScalars {A B : Type u} [CommRing A] [CommRing B] (ψ : A →+* B)
     (P : ModuleCat.{u} A) (h : Module.Finite A P ∧ Module.Projective A P) :
     Module.Finite B ((ModuleCat.extendScalars ψ).obj P) ∧
       Module.Projective B ((ModuleCat.extendScalars ψ).obj P) := by
@@ -322,7 +322,7 @@ theorem finite_projective_extendScalars {A B : Type u} [CommRing A] [CommRing B]
 the localization of `A` at the inverse image of a prime `q` of `B`, then `B ⊗_A P` becomes finite
 free of the same rank over the localization of `B` at `q`. -/
 @[ega "III 7.9.1" "more general"]
-theorem free_finite_finrank_extendScalars_extendScalars {A B : Type u} [CommRing A] [CommRing B]
+theorem _root_.Stacks.CochainComplex.free_finite_finrank_extendScalars_extendScalars {A B : Type u} [CommRing A] [CommRing B]
     (ψ : A →+* B) (P : ModuleCat.{u} A) (q : Ideal B) [q.IsPrime]
     (Lp : Type u) [CommRing Lp] [Algebra A Lp] [IsLocalization.AtPrime Lp (q.comap ψ)]
     (Lq : Type u) [CommRing Lq] [Algebra B Lq] [IsLocalization.AtPrime Lq q]
@@ -401,13 +401,14 @@ def etaCyclesEquiv (f : A) (K : CochainComplex (ModuleCat.{u} A) ℤ)
   left_inv _ := rfl
   right_inv _ := rfl
 
+set_option maxHeartbeats 800000 in
 /-- The cohomology of the décalage is the quotient of its cocycles by its coboundaries, both
 read in the ambient localization. -/
 def etaHomologyLinearEquiv (f : A) (K : CochainComplex (ModuleCat.{u} A) ℤ)
     (hK : ∀ i, IsSMulRegular (K.X i) f) (j : ℤ) :
     (EtaComplex.etaObject f K).homology (j + 1) ≃ₗ[A]
       Heta (FTFComplex.ofCochainComplex f K hK) j :=
-  (EtaComplex.etaObject f K).homologyLinearEquiv j ≪≫ₗ
+  (Stacks.CochainComplex.homologyLinearEquiv (EtaComplex.etaObject f K) j) ≪≫ₗ
     Submodule.Quotient.equiv _ _ (etaCyclesEquiv f K hK j) (by
       ext z
       rw [Submodule.mem_map_equiv]
@@ -432,7 +433,7 @@ theorem nonempty_etaHomologyLinearEquiv_of_isSMulRegular (f : A)
     Nonempty ((EtaComplex.etaObject f K).homology n ≃ₗ[A] K.homology n) := by
   obtain ⟨j, rfl⟩ : ∃ j, n = j + 1 := ⟨n - 1, by omega⟩
   let C := FTFComplex.ofCochainComplex f K hK
-  let e₀ : Hcohom C j ≃ₗ[A] K.homology (j + 1) := (K.homologyLinearEquiv j).symm
+  let e₀ : Hcohom C j ≃ₗ[A] K.homology (j + 1) := ((Stacks.CochainComplex.homologyLinearEquiv K j)).symm
   have hker : LinearMap.ker (etaCohomologyMap C j) = ⊥ := by
     rw [eq_bot_iff]
     intro ξ hξ
@@ -446,13 +447,13 @@ end Stacks.Decalage.Cohomology
 
 namespace AlgebraicGeometry
 
-open AlgebraicGeometry.Scheme.Modules (fiberRank)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (fiberRank)
 
 /-- **The fibre rank of `M̃` at a prime where `M` localizes to a finite free module** is the rank
 of that localization: the stalk of `M̃` is the base change of `M` to the stalk of the structure
 sheaf. -/
 @[ega "III 7.9.1" "more general"]
-theorem fiberRank_tilde_eq_finrank_extendScalars {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
+theorem _root_.Stacks.AlgebraicGeometry.fiberRank_tilde_eq_finrank_extendScalars {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
     (p : PrimeSpectrum R) :
     letI : Algebra R ((Spec R).presheaf.stalk p) := StructureSheaf.stalkAlgebra R p
     Module.Free ((Spec R).presheaf.stalk p)
@@ -475,7 +476,7 @@ theorem fiberRank_tilde_eq_finrank_extendScalars {R : CommRingCat.{u}} (M : Modu
     tilde.instIsLocalizedModuleCarrierCarrierOfCarrierStalkAbPresheafPrimeComplAsIdealHomToStalk M p
   let eBase : A ⊗[R] M ≃ₗ[A] N := (IsLocalizedModule.isBaseChange p.asIdeal.primeCompl A f).equiv
   let e : (ModuleCat.extendScalars (algebraMap R A)).obj M ≃ₗ[A] N :=
-    (StacksDraft.TorAmplitude.FaithfullyFlat.extendScalarsCarrierEquiv R A M).trans eBase
+    (Stacks.StacksDraft.TorAmplitude.FaithfullyFlat.extendScalarsCarrierEquiv R A M).trans eBase
   have : Module.Free A N := Module.Free.of_equiv e
   let x : Spec R := p
   have : Nontrivial A := inferInstanceAs (Nontrivial ((Spec R).presheaf.stalk x))
@@ -487,7 +488,7 @@ theorem fiberRank_tilde_eq_finrank_extendScalars {R : CommRingCat.{u}} (M : Modu
 
 /-- A finite projective module becomes finite free after extension of scalars to a stalk of the
 spectrum. -/
-theorem free_finite_extendScalars_stalk {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
+theorem _root_.Stacks.AlgebraicGeometry.free_finite_extendScalars_stalk {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
     [Module.Finite R M] [Module.Projective R M] (p : PrimeSpectrum R) :
     letI : Algebra R ((Spec R).presheaf.stalk p) := StructureSheaf.stalkAlgebra R p
     Module.Free ((Spec R).presheaf.stalk p)
@@ -498,14 +499,14 @@ theorem free_finite_extendScalars_stalk {R : CommRingCat.{u}} (M : ModuleCat.{u}
   let : Algebra R A := StructureSheaf.stalkAlgebra R p
   let x : Spec R := p
   have : IsLocalRing A := (Spec R).isLocalRing x
-  let e := StacksDraft.TorAmplitude.FaithfullyFlat.extendScalarsCarrierEquiv R A M
+  let e := Stacks.StacksDraft.TorAmplitude.FaithfullyFlat.extendScalarsCarrierEquiv R A M
   have : Module.Free A (A ⊗[R] M) := Module.free_of_flat_of_isLocalRing
   exact ⟨Module.Free.of_equiv e.symm, Module.Finite.equiv e.symm⟩
 
 /-- **The fibre rank of the pullback of a finite projective module along a morphism of affine
 schemes.**  The fibre rank of `(B ⊗_A P)^~` at a point `z` of `Spec B` is the fibre rank of `P̃`
 at the image of `z` in `Spec A`. -/
-theorem fiberRank_tilde_extendScalars {A B : CommRingCat.{u}} (φ : A ⟶ B) (P : ModuleCat.{u} A)
+theorem _root_.Stacks.AlgebraicGeometry.fiberRank_tilde_extendScalars {A B : CommRingCat.{u}} (φ : A ⟶ B) (P : ModuleCat.{u} A)
     [Module.Finite A P] [Module.Projective A P] (z : PrimeSpectrum B) :
     fiberRank (tilde ((ModuleCat.extendScalars φ.hom).obj P)) z =
       fiberRank (tilde P) (PrimeSpectrum.comap φ.hom z) := by
@@ -516,12 +517,12 @@ theorem fiberRank_tilde_extendScalars {A B : CommRingCat.{u}} (φ : A ⟶ B) (P 
   have : IsLocalization.AtPrime Lq z.asIdeal := StructureSheaf.IsLocalization.to_stalk B z
   have : IsLocalization.AtPrime Lp (z.asIdeal.comap φ.hom) :=
     StructureSheaf.IsLocalization.to_stalk A (PrimeSpectrum.comap φ.hom z)
-  obtain ⟨hfree, hfin⟩ := free_finite_extendScalars_stalk P (PrimeSpectrum.comap φ.hom z)
+  obtain ⟨hfree, hfin⟩ := Stacks.AlgebraicGeometry.free_finite_extendScalars_stalk P (PrimeSpectrum.comap φ.hom z)
   obtain ⟨hfree', hfin', hrank⟩ :=
-    CochainComplex.free_finite_finrank_extendScalars_extendScalars φ.hom P z.asIdeal Lp Lq
+    Stacks.CochainComplex.free_finite_finrank_extendScalars_extendScalars φ.hom P z.asIdeal Lp Lq
       hfree hfin
-  rw [fiberRank_tilde_eq_finrank_extendScalars _ z hfree' hfin',
-    fiberRank_tilde_eq_finrank_extendScalars _ _ hfree hfin, hrank]
+  rw [Stacks.AlgebraicGeometry.fiberRank_tilde_eq_finrank_extendScalars _ z hfree' hfin',
+    Stacks.AlgebraicGeometry.fiberRank_tilde_eq_finrank_extendScalars _ _ hfree hfin, hrank]
 
 end AlgebraicGeometry
 

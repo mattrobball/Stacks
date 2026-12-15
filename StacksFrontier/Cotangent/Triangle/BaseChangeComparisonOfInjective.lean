@@ -49,13 +49,15 @@ every statement below assumes exactly what the remark assumes: that `B → C` is
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {B C : CommAlgCat.{u} A}
 
@@ -132,3 +134,4 @@ theorem eq_baseChangedCotangentComplexIsoOfInjective (f : B ⟶ C)
 end CommAlgCat
 
 end
+end Stacks

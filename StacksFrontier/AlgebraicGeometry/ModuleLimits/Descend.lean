@@ -86,7 +86,7 @@ universe v u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /- `AlgebraicGeometry.Scheme.Modules` is a plain definition carrying its own `Category`
 instance, whose `Hom` field is `AlgebraicGeometry.Scheme.Modules.Hom` rather than
@@ -104,13 +104,13 @@ attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 def AffinePushforwardFaithful : Prop :=
   ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] {M N : X.Modules},
     M.IsQuasicoherent → N.IsQuasicoherent → ∀ g h : M ⟶ N,
-      (pushforward f).map g = (pushforward f).map h → g = h
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).map g = (AlgebraicGeometry.Scheme.Modules.pushforward f).map h → g = h
 
 /-- For an affine morphism of schemes `f`, the counit of `pullback f ⊣ pushforward f` is an
 epimorphism at every quasi-coherent module. -/
 def AffineCounitEpi : Prop :=
   ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] (M : X.Modules), M.IsQuasicoherent →
-    Epi ((pullbackPushforwardAdjunction f).counit.app M)
+    Epi ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app M)
 
 /-- Faithfulness of pushforward along an affine morphism on quasi-coherent modules implies that
 the counit of `pullback f ⊣ pushforward f` is an epimorphism there. -/
@@ -118,9 +118,9 @@ theorem affineCounitEpi_of_affinePushforwardFaithful
     (hfaith : AffinePushforwardFaithful.{u}) : AffineCounitEpi.{u} := by
   intro X Y f _ M hMq
   let _ := hMq
-  let adj := pullbackPushforwardAdjunction f
-  let ε : (Scheme.Modules.pullback f).obj ((pushforward f).obj M) ⟶ M := adj.counit.app M
-  have hqc : ((Scheme.Modules.pullback f).obj ((pushforward f).obj M)).IsQuasicoherent :=
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f
+  let ε : (Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M) ⟶ M := adj.counit.app M
+  have hqc : ((Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M)).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback f _ inferInstance
   have hck : (cokernel ε).IsQuasicoherent := by
     let _ := hqc
@@ -128,9 +128,9 @@ theorem affineCounitEpi_of_affinePushforwardFaithful
   apply Abelian.epi_of_cokernel_π_eq_zero
   refine hfaith f hMq hck (cokernel.π ε) 0 ?_
   rw [Functor.map_zero]
-  calc (pushforward f).map (cokernel.π ε)
-      = adj.unit.app ((pushforward f).obj M) ≫
-          (pushforward f).map ε ≫ (pushforward f).map (cokernel.π ε) := by
+  calc (AlgebraicGeometry.Scheme.Modules.pushforward f).map (cokernel.π ε)
+      = adj.unit.app ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward f).map ε ≫ (AlgebraicGeometry.Scheme.Modules.pushforward f).map (cokernel.π ε) := by
         rw [← Category.assoc, adj.right_triangle_components]
         exact (Category.id_comp _).symm
     _ = 0 := by
@@ -146,7 +146,7 @@ theorem exists_epi_app_of_epi_desc {X : Scheme.{u}} [CompactSpace X]
     (φ : D ⟶ (Functor.const J).obj M)
     [Epi (colimit.desc D (Cocone.mk M φ))] :
     ∃ j, Epi (φ.app j) := by
-  have : IsConnected J := IsFiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsFiltered.isConnected J
   let H := image φ
   let ψ := image.ι φ
   let π := factorThruImage φ
@@ -192,10 +192,10 @@ theorem exists_finitePresentation_epi_pullback (hepi : AffineCounitEpi.{u})
     ∃ G : Y.Modules, G.IsFinitePresentation ∧
       ∃ p : (Scheme.Modules.pullback f).obj G ⟶ M, Epi p := by
   obtain ⟨J, _, _, _, E, φ, hE, ⟨hc⟩⟩ :=
-    _root_.AlgebraicGeometry.exists_directed_system_of_isFinitePresentation Y
-      ((pushforward f).obj M)
-  let ε : (Scheme.Modules.pullback f).obj ((pushforward f).obj M) ⟶ M :=
-    (pullbackPushforwardAdjunction f).counit.app M
+    exists_directed_system_of_isFinitePresentation Y
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M)
+  let ε : (Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M) ⟶ M :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app M
   have : Epi ε := hepi f M inferInstance
   let T := E ⋙ Scheme.Modules.pullback f
   let c := (Scheme.Modules.pullback f).mapCocone (Cocone.mk _ φ)
@@ -241,9 +241,9 @@ theorem exists_isFinitePresentation_pullback_iso_of_inputs
       ∃ (j : I) (e : j ⟶ i) (φj : (Scheme.Modules.pullback (D.map e)).obj F ⟶
         (Scheme.Modules.pullback (D.map e)).obj G),
         (Scheme.Modules.pullback (c.π.app j)).map φj ≫
-            (pullbackComp (c.π.app j) (D.map e)).hom.app G ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackComp (c.π.app j) (D.map e)).hom.app G ≫
             (pullbackCongr (c.w e)).hom.app G =
-          (pullbackComp (c.π.app j) (D.map e)).hom.app F ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (c.π.app j) (D.map e)).hom.app F ≫
             (pullbackCongr (c.w e)).hom.app F ≫ φ)
     (F : c.pt.Modules) [F.IsFinitePresentation] :
     ∃ (i : I) (Fᵢ : (D.obj i).Modules),
@@ -280,7 +280,7 @@ theorem exists_isFinitePresentation_pullback_iso_of_inputs
     Stacks.SheafOfModules.isFinitePresentation_cokernel φj
   refine ⟨j, cokernel φj, hfp, ?_⟩
   let E (K : (D.obj i).Modules) :=
-    (pullbackComp (c.π.app j) (D.map e)).app K ≪≫ (pullbackCongr (c.w e)).app K
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (c.π.app j) (D.map e)).app K ≪≫ (pullbackCongr (c.w e)).app K
   let eC : cokernel ((Scheme.Modules.pullback (c.π.app j)).map φj) ≅ cokernel φ :=
     cokernel.mapIso _ _ (E H) (E G) hφj
   let hpC : IsColimit (CokernelCofork.ofπ p (kernel.condition p)) :=
@@ -310,9 +310,9 @@ theorem exists_isFinitePresentation_pullback_iso_of_card_inputs
       ∃ (j : I) (e : j ⟶ i) (φj : (Scheme.Modules.pullback (D.map e)).obj F ⟶
         (Scheme.Modules.pullback (D.map e)).obj G),
         (Scheme.Modules.pullback (c.π.app j)).map φj ≫
-            (pullbackComp (c.π.app j) (D.map e)).hom.app G ≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackComp (c.π.app j) (D.map e)).hom.app G ≫
             (pullbackCongr (c.w e)).hom.app G =
-          (pullbackComp (c.π.app j) (D.map e)).hom.app F ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (c.π.app j) (D.map e)).hom.app F ≫
             (pullbackCongr (c.w e)).hom.app F ≫ φ)
     (F : c.pt.Modules) [F.IsFinitePresentation] :
     ∃ (i : I) (Fᵢ : (D.obj i).Modules),

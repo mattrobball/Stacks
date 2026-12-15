@@ -41,6 +41,7 @@ non-positive degrees.
 * [Stacks Project, Tag 08SX](https://stacks.math.columbia.edu/tag/08SX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,13 +54,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t t' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
 
 /-- **`L_{X/T}` on the small étale site of `X`**: the cotangent complex of the transported
@@ -97,7 +99,7 @@ Stacks 08SU formed on the model, whose cohomology sheaves are coherent, and whic
 above. -/
 theorem exists_isCoherent_homology_isBoundedAbove_cotangentComplexDerived
     (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) [IsNoetherianRing (baseRing B S hS T)] :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) [IsNoetherianRing (baseRing B S hS T)] :
     ∃ (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
       (_ : (modelModulesEquiv B S hS X).functor.mapDerivedCategory.obj E ≅
         (modelRingedToposHom f).cotangentComplexDerived),
@@ -118,3 +120,4 @@ theorem exists_isCoherent_homology_isBoundedAbove_cotangentComplexDerived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -97,7 +97,7 @@ open Stacks.Ample (unitModule)
 /-- A finite free module on a locally Noetherian scheme is coherent: it is a finite coproduct of
 copies of the structure sheaf, hence quasi-coherent and of finite type. -/
 private lemma isCoherent_free_of_finite {X : Scheme.{u}} [IsLocallyNoetherian X] (ι : Type u)
-    [Finite ι] : (SheafOfModules.free (R := X.ringCatSheaf) ι : X.Modules).IsCoherent := by
+    [Finite ι] : (Root.SheafOfModules.IsCoherent (SheafOfModules.free (R := X.ringCatSheaf) ι : X.Modules)) := by
   have hqc : (SheafOfModules.free (R := X.ringCatSheaf) ι : X.Modules).IsQuasicoherent := by
     change (∐ fun _ : ι => SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent
     exact Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_sigma _
@@ -108,15 +108,15 @@ coherent. -/
 @[ega "I 10.11.1" "special case"]
 private lemma isCoherent_idealPowerMultiple_unit {X : Scheme.{u}} [IsLocallyNoetherian X]
     (K : X.IdealSheafData) (n : ℕ) :
-    ((idealPowerMultiple K n (unitModule X)).toModules).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple K n (unitModule X))))) := by
   have hO := AlgebraicGeometry.unit_isQuasicoherent_and_isFiniteType (X := X)
   have _ : (unitModule X).IsQuasicoherent := hO.1
   have _ : (unitModule X).IsFiniteType := hO.2
-  have _ : ((idealPowerMultiple K n (unitModule X)).toModules).IsQuasicoherent :=
+  have _ : ((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple K n (unitModule X)))).IsQuasicoherent :=
     idealPowerMultiple_isQuasicoherent K n (unitModule X)
-  have _ : ((idealPowerMultiple K n (unitModule X)).toModules).IsFiniteType :=
+  have _ : ((AlgebraicGeometry.SheafOfModules.Submodule.toModules (idealPowerMultiple K n (unitModule X)))).IsFiniteType :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_of_mono
-      (idealPowerMultiple K n (unitModule X)).ιModules
+      (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (idealPowerMultiple K n (unitModule X)))
   exact Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType _
 
 section
@@ -129,9 +129,9 @@ attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 `φ : N ⟶ F''` is a morphism to the middle term together with an epimorphism onto `N` with
 coherent kernel, and the resulting square commutes. -/
 private lemma exists_epi_of_epi_pullback {X : Scheme.{u}} (S : ShortComplex X.Modules)
-    {N E : X.Modules} (hE : E.IsCoherent) (hN : N.IsCoherent) (φ : N ⟶ S.X₃)
-    (q : E ⟶ pullback S.g φ) (hq : Epi q) [Epi S.g] :
-    ∃ (m : E ⟶ S.X₂) (p : E ⟶ N), Epi p ∧ (kernel p).IsCoherent ∧ m ≫ S.g = p ≫ φ :=
+    {N E : X.Modules} (hE : (Root.SheafOfModules.IsCoherent E)) (hN : (Root.SheafOfModules.IsCoherent N)) (φ : N ⟶ S.X₃)
+    (q : E ⟶ Limits.pullback S.g φ) (hq : Epi q) [Epi S.g] :
+    ∃ (m : E ⟶ S.X₂) (p : E ⟶ N), Epi p ∧ (Root.SheafOfModules.IsCoherent (kernel p)) ∧ m ≫ S.g = p ≫ φ :=
   have := hq
   have := hE
   have := hN
@@ -146,7 +146,7 @@ end
 /-- A coherent module on the complement of the zero locus of an ideal in the spectrum of a
 Noetherian ring is a quotient of a finite free module. -/
 theorem exists_epi_free_of_isCoherent (A : Type u) [CommRing A] [IsNoetherianRing A] (a : Ideal A)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent] :
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (ι : Type u) (_ : Finite ι)
       (p : SheafOfModules.free (R := (complementZeroLocus A a : Scheme).ringCatSheaf) ι ⟶ F),
       Epi p := by
@@ -163,8 +163,8 @@ theorem exists_epi_free_of_isCoherent (A : Type u) [CommRing A] [IsNoetherianRin
 
 /-- A section of a coherent module over an open `V` of a Noetherian scheme is the value on the
 unit section of a morphism out of a power of an ideal sheaf whose support misses `V`. -/
-theorem exists_idealPower_hom_of_section {X : Scheme.{u}} [IsNoetherian X] (V : X.Opens)
-    (F : X.Modules) [F.IsCoherent] (s : Γ(F, V)) :
+theorem exists_idealPower_hom_of_section {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (V : X.Opens)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (s : Γ(F, V)) :
     ∃ (K : X.IdealSheafData) (n : ℕ)
       (φ : (idealPowerMultiple K n (SheafOfModules.unit X.ringCatSheaf)).toSheafOfModules ⟶ F),
       (∀ x ∈ V, x ∉ K.support) ∧
@@ -184,8 +184,8 @@ theorem exists_idealPower_hom_of_section {X : Scheme.{u}} [IsNoetherian X] (V : 
     simp
   clear_value K
   subst hVK
-  have _ : ((Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple K 1
-      (unitModule X)).toModules).IsFiniteType :=
+  have _ : ((AlgebraicGeometry.SheafOfModules.Submodule.toModules (Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple K 1
+      (unitModule X)))).IsFiniteType :=
     (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       _ _ (isCoherent_idealPowerMultiple_unit K 1)).2
   obtain ⟨n, φ, hφ⟩ :=
@@ -202,7 +202,7 @@ the third term over an open `V`, a finite free module maps to the middle term an
 of an ideal sheaf missing `V`, compatibly with a morphism realizing `s`. -/
 theorem exists_finite_lifting_generators (A : Type u) [CommRing A] [IsNoetherianRing A]
     (a : Ideal A) (S : ShortComplex (complementZeroLocus A a : Scheme).Modules)
-    (hS : S.ShortExact) [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    (hS : S.ShortExact) [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (V : (complementZeroLocus A a : Scheme).Opens) (s : Γ(S.X₃, V)) :
     ∃ (K : (complementZeroLocus A a : Scheme).IdealSheafData) (n : ℕ)
       (φ : (idealPowerMultiple K n
@@ -213,7 +213,7 @@ theorem exists_finite_lifting_generators (A : Type u) [CommRing A] [IsNoetherian
       (p : SheafOfModules.free (R := (complementZeroLocus A a : Scheme).ringCatSheaf) ι ⟶
         (idealPowerMultiple K n
           (SheafOfModules.unit (complementZeroLocus A a : Scheme).ringCatSheaf)).toSheafOfModules),
-      Epi p ∧ (kernel p).IsCoherent ∧ m ≫ S.g = p ≫ φ ∧
+      Epi p ∧ (Root.SheafOfModules.IsCoherent (kernel p)) ∧ m ≫ S.g = p ≫ φ ∧
       (∀ x ∈ V, x ∉ K.support) ∧
       ∀ t : Γ((idealPowerMultiple K n
           (SheafOfModules.unit (complementZeroLocus A a : Scheme).ringCatSheaf)).toSheafOfModules,
@@ -226,9 +226,10 @@ theorem exists_finite_lifting_generators (A : Type u) [CommRing A] [IsNoetherian
   have _ : Epi S.g := hS.epi_g
   have hN := isCoherent_idealPowerMultiple_unit K n
   obtain ⟨j, hj, hSE⟩ := AdequateFunctor.exists_shortExact_pullback hS φ
-  have _ : (pullback S.g φ).IsCoherent :=
-    AlgebraicGeometry.CoherentAbelian.isCoherent_X₂_of_shortExact hSE ‹S.X₁.IsCoherent› hN
-  obtain ⟨ι, hι, q, hq⟩ := exists_epi_free_of_isCoherent A a (pullback S.g φ)
+  have hPullback : Root.SheafOfModules.IsCoherent (Limits.pullback S.g φ) :=
+    AlgebraicGeometry.CoherentAbelian.isCoherent_X₂_of_shortExact hSE ‹(Root.SheafOfModules.IsCoherent S.X₁)› hN
+  obtain ⟨ι, hι, q, hq⟩ := @exists_epi_free_of_isCoherent A inferInstance inferInstance a
+    (Limits.pullback S.g φ) hPullback
   obtain ⟨m, p, hp, hker, hcomm⟩ :=
     exists_epi_of_epi_pullback S (isCoherent_free_of_finite ι) hN φ q hq
   exact ⟨K, n, φ, ι, hι, m, p, hp, hker, hcomm, hsupp, hφ⟩

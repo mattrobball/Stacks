@@ -951,7 +951,7 @@ private theorem stableImageSum_moduleFinite
 
 section DerivedDelta
 
-open CategoryTheory.Pretriangulated CategoryTheory.Functor
+open _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -1037,7 +1037,7 @@ private def extendedHomotopyHomologyIso (F : C ⥤ D) [F.Additive] (p : ℕ) :
     (isoWhiskerRight (F.mapHomotopyCategoryFactors (.up ℕ)) _).symm
 
 private def rightDerivedPlusIso (F : C ⥤ D) [F.Additive] (p : ℕ) :
-    F.rightDerivedPlus (p : ℤ) ≅ F.rightDerived p := by
+    (CategoryTheory.Functor.rightDerivedPlus F (p : ℤ)) ≅ F.rightDerived p := by
   let R := injectiveResolutionsPlus C
   let H := DerivedCategory.Plus.homologyFunctor D (p : ℤ)
   let η := whiskerLeft R F.rightDerivedFunctorPlusUnith
@@ -1121,7 +1121,7 @@ private noncomputable def singleδι
 morphisms `singleFunctorPlusδ`. -/
 noncomputable def singleFunctorPlusDelta
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C] :
-    Functor.DeltaFunctorStructure C (DerivedCategory.Plus C)
+    CategoryTheory.Functor.DeltaFunctorStructure C (DerivedCategory.Plus C)
       (DerivedCategory.Plus.singleFunctor C 0) where
   δ hS := singleFunctorPlusδ hS
   distinguished hS := singleTrianglePlus_distinguished hS
@@ -1194,7 +1194,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable [Small.{v} A] [UnivLE.{max w v, v}]
 
-private def cohomologyDelta : DeltaFunctor (ModuleSheaf.{u, v, w} A X) (ModuleCat.{v} A) := by
+private def cohomologyDelta : CategoryTheory.DeltaFunctor (ModuleSheaf.{u, v, w} A X) (ModuleCat.{v} A) := by
   let E := (sheafSections (Opens.grothendieckTopology X) (ModuleCat.{v} A)).obj (op ⊤)
   have : E.Additive := sections_additive
   exact Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives E

@@ -39,7 +39,7 @@ The hypothesis `P_i(T_i) ∈ J` (with `d_i ≥ 1`) is what forces the image into
 
 /-- The zero locus of a finite infimum of ideals is the union of their zero loci:
 a prime contains `⨅ i, I i` if and only if it contains some `I i`. -/
-theorem PrimeSpectrum.zeroLocus_iInf {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
+theorem _root_.Stacks.PrimeSpectrum.zeroLocus_iInf {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
     (I : ι → Ideal R) :
     PrimeSpectrum.zeroLocus ((⨅ i, I i : Ideal R) : Set R) =
       ⋃ i, PrimeSpectrum.zeroLocus ((I i : Ideal R) : Set R) := by
@@ -282,7 +282,7 @@ open PrimeSpectrum
 /-- **Stacks Tag 07M3.** If the closure of the image of `V(J)` under `Spec(φ)` is
 disjoint from `V(I)`, then there is `f ∈ R` mapping to `1` in `R/I` with `φ(f) ∈ J`. -/
 @[stacks 07M3]
-theorem exists_quotient_eq_one_and_map_mem {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
+theorem _root_.Stacks.exists_quotient_eq_one_and_map_mem {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
     (I : Ideal R) (J : Ideal S)
     (h : closure ((PrimeSpectrum.comap φ) '' (PrimeSpectrum.zeroLocus (J : Set S)))
         ∩ PrimeSpectrum.zeroLocus (I : Set R) = ∅) :

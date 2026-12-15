@@ -26,19 +26,21 @@ the groupoid (Stacks 0441).
   transported identifications satisfies the cocycle law, resp. the unit law.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 section Predicates
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The cocycle law, written with composition. -/
 theorem TransitionCocycle.eq_comp {W V Z : AlgebraicSpaces B S hS}
@@ -152,7 +154,7 @@ theorem TransitionUnit.of_transitionReindex_eq {W W' V Z : AlgebraicSpaces B S h
 
 end Predicates
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} (Γ : GroupoidInAlgebraicSpaces B S hS A)
   {Z V : AlgebraicSpaces B S hS} (ρ : Γ.objects ⟶ Z) (M : Modules.{u, u} B S hS Z.obj Z.property)
   {a b : V ⟶ Z} (α : (modulePullback B S hS a).obj M ⟶ (modulePullback B S hS b).obj M)
@@ -163,12 +165,12 @@ def transitionOfReindex :
     (modulePullback B S hS Γ.target).obj ((modulePullback B S hS ρ).obj M) ⟶
       (modulePullback B S hS Γ.source).obj ((modulePullback B S hS ρ).obj M) :=
   modulePullbackUnflatten ρ
-    (comp₃ (pullbackTransport M ha) (modulePullbackReindex τ α) (pullbackTransport M hb))
+    (CategoryTheory.comp₃ (pullbackTransport M ha) (modulePullbackReindex τ α) (pullbackTransport M hb))
 
 /-- `AlgebraicGeometry.Space.transitionOfReindex` unfolded. -/
 theorem transitionOfReindex_eq :
     transitionOfReindex Γ ρ M α τ ha hb = modulePullbackUnflatten ρ
-      (comp₃ (pullbackTransport M ha) (modulePullbackReindex τ α) (pullbackTransport M hb)) :=
+      (CategoryTheory.comp₃ (pullbackTransport M ha) (modulePullbackReindex τ α) (pullbackTransport M hb)) :=
   rfl
 
 /-- Flattened, the induced transition morphism is the composite of `τ^*α` with the two
@@ -177,7 +179,7 @@ theorem modulePullbackFlatten_transitionOfReindex :
     modulePullbackFlatten ρ (transitionOfReindex Γ ρ M α τ ha hb) =
       pullbackTransport M ha ≫ modulePullbackReindex τ α ≫ pullbackTransport M hb :=
   (modulePullbackFlatten_unflatten ρ _).trans
-    (comp₃_eq (pullbackTransport M ha) (modulePullbackReindex τ α) (pullbackTransport M hb))
+    (CategoryTheory.comp₃_eq (pullbackTransport M ha) (modulePullbackReindex τ α) (pullbackTransport M hb))
 
 /-- **The cocycle law for the induced transition morphism.** -/
 theorem transitionOfReindex_cocycle
@@ -227,7 +229,7 @@ theorem transitionOfReindex_unit (hunit : TransitionUnit B S hS M α (identityAr
     transitionReindex_eq_modulePullbackReindex,
     modulePullbackFlatten_pullbackTransport ρ _ M E, transitionOfReindex_eq,
     modulePullbackFlatten_reindex_unflatten B S hS ρ _ (identityArrow Γ),
-    comp₃_eq (pullbackTransport M ha) (modulePullbackReindex τ α) (pullbackTransport M hb),
+    CategoryTheory.comp₃_eq (pullbackTransport M ha) (modulePullbackReindex τ α) (pullbackTransport M hb),
     modulePullbackReindex_comp₃ B S hS _ _ _ _,
     modulePullbackReindex_pullbackTransport _ ha M e₁,
     modulePullbackReindex_pullbackTransport _ hb M e₂,
@@ -239,7 +241,7 @@ theorem transitionOfReindex_unit (hunit : TransitionUnit B S hS M α (identityAr
 /-- **A quasi-coherent module on a groupoid from a transition morphism on another space**
 (Stacks 0441): `(ρ^*ℳ, τ^*α)`, given the cocycle and the unit law of `α` at the images of the
 composable pairs and of the unit. -/
-def quasicoherentModuleOfReindex (hM : M.IsQuasicoherentOnSite)
+def quasicoherentModuleOfReindex (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hcoc : TransitionCocycle B S hS M α (firstArrow Γ ≫ τ) (secondArrow Γ ≫ τ) (Γ.comp ≫ τ))
     (hunit : TransitionUnit B S hS M α (identityArrow Γ ≫ τ)) :
     QuasicoherentModule B S hS Γ where
@@ -253,7 +255,7 @@ def quasicoherentModuleOfReindex (hM : M.IsQuasicoherentOnSite)
 
 section Transported
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism whose reindexings are transported identifications satisfies the cocycle
 law**, at a triple whose endpoints match in `U`. -/
@@ -277,7 +279,7 @@ theorem transitionCocycle_of_descentTransport {U Y Z V W : AlgebraicSpaces B S h
   have haR' : xP ≫ π = R ≫ a := (congrArg (· ≫ π) h₁.symm).trans haR
   have hbR' : yQ ≫ π = R ≫ b := (congrArg (· ≫ π) h₃.symm).trans hbR
   refine hαR.trans ((descentTransport_congr ι haR hbR hR h₁ h₃ haR' hbR' hPQ).trans ?_)
-  refine Eq.symm ((comp₃_congr rfl (comp₃_congr hαP rfl hαQ) rfl).trans ?_)
+  refine Eq.symm ((CategoryTheory.comp₃_congr rfl (CategoryTheory.comp₃_congr hαP rfl hαQ) rfl).trans ?_)
   refine (congrArg (fun z => pullbackTransport M ht ≫ (descentTransport π u ι haP hbP hP ≫ z) ≫
     pullbackTransport M hs.symm)
       (pullbackTransport_comp_descentTransport ι haQ hbQ hQ hm haQ')).trans ?_
@@ -302,3 +304,4 @@ end Transported
 end AlgebraicGeometry.Space
 
 end
+end Stacks

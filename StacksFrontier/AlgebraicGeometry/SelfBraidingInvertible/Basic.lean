@@ -298,19 +298,19 @@ theorem braiding_comp_toSheafify [HasWeakSheafify J AddCommGrpCat.{w}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (h𝒪 : Presheaf.IsSheaf J (structureRingPresheaf 𝒪))
     (P : PresheafOfModulesOfCommRing.{w} 𝒪) (hP : HasLocallySymmetricSquare 𝒪 J P) :
-    (β_ P P).hom ≫ toSheafify 𝒪 h𝒪 (P ⊗ P) = toSheafify 𝒪 h𝒪 (P ⊗ P) := by
+    (β_ P P).hom ≫ SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P) = SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P) := by
   refine PresheafOfModules.hom_ext fun U ↦ ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_)
   obtain ⟨S, hS, hsym⟩ := hP U.unop
-  refine Stacks.SheafRankOne.isSeparated_val 𝒪 h𝒪 ((sheafify 𝒪 h𝒪).obj (P ⊗ P))
+  refine Stacks.SheafRankOne.isSeparated_val 𝒪 h𝒪 ((SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj (P ⊗ P))
     U.unop S hS _ _ fun Y f hf ↦ ?_
   have key : (P ⊗ P).map f.op ((β_ P P).hom.app U x) = (P ⊗ P).map f.op x := by
     rw [← PresheafOfModules.naturality_apply (β_ P P).hom f.op x,
       braiding_app_eq_id P (op Y) (hsym f hf)]
     rfl
-  have h1 := (PresheafOfModules.naturality_apply (toSheafify 𝒪 h𝒪 (P ⊗ P)) f.op
+  have h1 := (PresheafOfModules.naturality_apply (SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P)) f.op
     ((β_ P P).hom.app U x)).symm
-  have h2 := PresheafOfModules.naturality_apply (toSheafify 𝒪 h𝒪 (P ⊗ P)) f.op x
-  exact h1.trans ((congrArg (fun z ↦ (toSheafify 𝒪 h𝒪 (P ⊗ P)).app (op Y) z) key).trans h2)
+  have h2 := PresheafOfModules.naturality_apply (SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P)) f.op x
+  exact h1.trans ((congrArg (fun z ↦ (SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P)).app (op Y) z) key).trans h2)
 
 end Sheafify
 
@@ -336,12 +336,12 @@ theorem braiding_eq_id_of_locallySymmetric
     (hL : HasLocallySymmetricSquare 𝒪 J L.val) : (β_ L L).hom = 𝟙 (L ⊗ L) :=
   Stacks.SectionRingGeometric.braiding_eq_id_of_iso
     ((Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).app L).symm
-    (Stacks.SectionRingGeometric.braiding_eq_id_of_localization (sheafify 𝒪 h𝒪)
+    (Stacks.SectionRingGeometric.braiding_eq_id_of_localization (SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪)
       (Stacks.SheafInternalHom.localIso 𝒪 h𝒪) (Iso.refl _) L.val
       ((Stacks.SectionRingGeometric.map_eq_of_unit_comp_eq (sheafifyAdjunction 𝒪 h𝒪)
           (β_ L.val L.val).hom (𝟙 (L.val ⊗ L.val))
           ((braiding_comp_toSheafify h𝒪 L.val hL).trans (id_comp _).symm)).trans
-        ((sheafify 𝒪 h𝒪).map_id _)))
+        ((SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map_id _)))
 
 /-- **An invertible sheaf of modules on an arbitrary site has trivial self-braiding**: the
 braiding `β_ L L` is the identity. This is the hypothesis that the coherence of the canonical

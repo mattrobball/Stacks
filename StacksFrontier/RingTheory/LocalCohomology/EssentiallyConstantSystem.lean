@@ -421,7 +421,7 @@ public theorem isEssentiallyConstantWith_of_isMittagLeffler_of_eventually_inject
     (hML : IsMittagLefflerCategorical F) {n : ℕ}
     (hninj : ∀ m : ℕ, n ≤ m → Function.Injective (ModuleCat.homEquiv (c.π.app (op m)))) :
     ∃ (j : ℕᵒᵖ) (σ : F.obj j ⟶ c.pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith F c j σ := by
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith F c j σ := by
   let p (m : ℕ) : ToType c.pt →ₗ[A] F.obj (op m) := ModuleCat.homEquiv (c.π.app (op m))
   let t {a b : ℕ} (h : a ≤ b) : F.obj (op b) →ₗ[A] F.obj (op a) :=
     ModuleCat.homEquiv (F.map (homOfLE h).op)
@@ -481,7 +481,7 @@ public theorem isEssentiallyConstantWith_of_isMittagLeffler_of_isArtinian
     {A : Type u} [CommRing A] {F : ℕᵒᵖ ⥤ ModuleCat.{v} A} {c : Cone F} (hc : IsLimit c)
     (hML : IsMittagLefflerCategorical F) (hArt : IsArtinian A (ToType c.pt)) :
     ∃ (j : ℕᵒᵖ) (σ : F.obj j ⟶ c.pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith F c j σ :=
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith F c j σ :=
   let ⟨_, hninj⟩ := eventually_injective_cone_projection hc hArt
   isEssentiallyConstantWith_of_isMittagLeffler_of_eventually_injective hc hML hninj
 

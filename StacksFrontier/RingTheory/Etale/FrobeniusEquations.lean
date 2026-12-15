@@ -23,7 +23,9 @@ nothing to the Jacobian, which is therefore the identity matrix.
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra
+open scoped _root_.Algebra
 
 universe u
 
@@ -66,3 +68,4 @@ theorem frobeniusEquationAlgebra_isEtale
     (Q.isStandardSmoothOfRelativeDimension (by simp [Algebra.Presentation.dimension]))
 
 end Algebra
+end Stacks

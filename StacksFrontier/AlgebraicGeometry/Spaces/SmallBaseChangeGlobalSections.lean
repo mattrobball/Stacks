@@ -43,15 +43,17 @@ and records the same statement for `𝒪_{X'}`-modules and the direct image
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' : AlgebraicSpaces B S hS} (f : X' ⟶ X) (hf : yoneda.relativelyRepresentable f.hom)
 
 /-- Restriction of a compatible family of sections over the étale charts of `X'` to the
@@ -157,3 +159,4 @@ theorem sectionsMap_sectionsSmallBaseChange {M N : Modules.{u, u} B S hS X'.obj 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -73,16 +73,18 @@ assumptions on the members bundled as instance-valued witnesses.
 * [Grothendieck and Dieudonné, *Éléments de géométrie algébrique*][EGA], 0, 4.1.4
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme is normal if each stalk of its structure sheaf is a normal domain. -/
-@[stacks 033I] class IsNormal (X : Scheme.{u}) : Prop where
+@[stacks 033I] class IsNormal (X : AlgebraicGeometry.Scheme.{u}) : Prop where
   /-- Every local ring of a normal scheme is a domain. -/
   stalk_isDomain (x : X) : IsDomain (X.presheaf.stalk x)
   /-- Every local ring of a normal scheme is normal. -/
@@ -93,7 +95,7 @@ attribute [instance] IsNormal.stalk_isDomain
 
 /-- A scheme is normal exactly when each stalk of its structure sheaf admits a domain structure
 with respect to which it is normal. -/
-@[simp] theorem isNormal_iff_stalk_normal (X : Scheme.{u}) :
+@[simp] theorem isNormal_iff_stalk_normal (X : AlgebraicGeometry.Scheme.{u}) :
     IsNormal X ↔
       ∀ x : X, ∃ _h : IsDomain (X.presheaf.stalk x),
         IsIntegrallyClosed (X.presheaf.stalk x) :=
@@ -110,7 +112,7 @@ private theorem normal_of_equiv {R S : Type*} [CommRing R] [CommRing S]
 
 /-- The stalk at the point of an affine open corresponding to a prime ideal of its section ring is
 the localization at that prime. -/
-private theorem nonempty_localization_equiv_stalk {X : Scheme.{u}} (U : X.affineOpens)
+private theorem nonempty_localization_equiv_stalk {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens)
     (y : PrimeSpectrum Γ(X, U)) (x : X) (hx : U.property.fromSpec y = x) :
     Nonempty (Localization.AtPrime y.asIdeal ≃+* X.presheaf.stalk x) := by
   subst hx
@@ -123,7 +125,7 @@ private theorem nonempty_localization_equiv_stalk {X : Scheme.{u}} (U : X.affine
 
 /-- Normality of the section ring of an affine open gives normality of the stalk at each of its
 points. -/
-private theorem normalStalk_of_normalAffineSections {X : Scheme.{u}}
+private theorem normalStalk_of_normalAffineSections {X : AlgebraicGeometry.Scheme.{u}}
     (U : X.affineOpens) (x : U.val)
     (hU : IsNormalRing Γ(X, U)) :
     ∃ _h : IsDomain (X.presheaf.stalk x),
@@ -134,7 +136,7 @@ private theorem normalStalk_of_normalAffineSections {X : Scheme.{u}}
   exact normal_of_equiv e ⟨(hU y.asIdeal).1, (hU y.asIdeal).2⟩
 
 /-- A normal scheme has normal section ring on every affine open. -/
-private theorem normalAffineSections_of_normal {X : Scheme.{u}}
+private theorem normalAffineSections_of_normal {X : AlgebraicGeometry.Scheme.{u}}
     (hX : IsNormal X) (U : X.affineOpens) :
     IsNormalRing Γ(X, U) := by
   rw [isNormalRing_iff]
@@ -144,7 +146,7 @@ private theorem normalAffineSections_of_normal {X : Scheme.{u}}
   exact ⟨hd, hc⟩
 
 /-- Every open subscheme of a normal scheme is normal. -/
-private theorem isNormal_open_of_isNormal {X : Scheme.{u}}
+private theorem isNormal_open_of_isNormal {X : AlgebraicGeometry.Scheme.{u}}
     (hX : IsNormal X) (U : X.Opens) :
     IsNormal U.toScheme :=
   (isNormal_iff_stalk_normal _).2 fun x => normal_of_equiv
@@ -154,7 +156,7 @@ private theorem isNormal_open_of_isNormal {X : Scheme.{u}}
 section ring on every affine open, on one affine open covering, or to the existence of an
 open covering by normal open subschemes. -/
 @[stacks 033J "equivalent conditions"]
-public theorem isNormal_tfae (X : Scheme.{u}) :
+public theorem isNormal_tfae (X : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsNormal X,
       ∀ U : X.affineOpens, IsNormalRing Γ(X, U),
@@ -165,7 +167,7 @@ public theorem isNormal_tfae (X : Scheme.{u}) :
         IsOpenCover U ∧ ∀ i, IsNormal (U i).toScheme] := by
   classical
   tfae_have 1 → 2 := normalAffineSections_of_normal
-  tfae_have 2 → 3 := fun hX => ⟨X.affineOpens, id, .mk (iSup_affineOpens_eq_top X), hX⟩
+  tfae_have 2 → 3 := fun hX => ⟨X.affineOpens, id, .mk (AlgebraicGeometry.iSup_affineOpens_eq_top X), hX⟩
   tfae_have 3 → 1 := by
     rintro ⟨I, U, hU, hN⟩
     refine (isNormal_iff_stalk_normal X).2 fun x => ?_
@@ -184,22 +186,22 @@ public theorem isNormal_tfae (X : Scheme.{u}) :
 
 /-- **Stacks Project, Tag 033J.** Every open subscheme of a normal scheme is normal. -/
 @[stacks 033J "open subschemes"]
-public instance isNormal_open {X : Scheme.{u}} [IsNormal X]
+public instance isNormal_open {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X]
     (U : X.Opens) : IsNormal U.toScheme :=
   isNormal_open_of_isNormal (inferInstance : IsNormal X) U
 
 /-- A normal scheme is reduced. -/
 @[stacks 033K, ega "II 7.3.7" "partial", ega "IV 20.4.12" "partial"]
-instance isReduced_of_isNormal (X : Scheme.{u}) [IsNormal X] : IsReduced X :=
-  isReduced_of_isReduced_stalk X
+instance isReduced_of_isNormal (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] : AlgebraicGeometry.IsReduced X :=
+  AlgebraicGeometry.isReduced_of_isReduced_stalk X
 
 /-- **Stacks Project, Tag 033L.** An integral scheme is normal if and only if the ring of
 sections on every nonempty affine open is a normal domain. -/
 @[stacks 033L]
-public theorem isNormal_iff_forall_affineOpen_normal (X : Scheme.{u}) [IsIntegral X] :
+public theorem isNormal_iff_forall_affineOpen_normal (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     IsNormal X ↔
       ∀ U : X.affineOpens, ∀ _hU : Nonempty U.val,
-        letI : IsDomain Γ(X, U.val) := IsIntegral.component_integral U.val
+        letI : IsDomain Γ(X, U.val) := AlgebraicGeometry.IsIntegral.component_integral U.val
         IsIntegrallyClosed Γ(X, U.val) := by
   rw [isNormal_iff_stalk_normal]
   constructor
@@ -212,7 +214,7 @@ public theorem isNormal_iff_forall_affineOpen_normal (X : Scheme.{u}) [IsIntegra
   · intro hX x
     let U : X.affineOpens :=
       ⟨(X.affineCover.f (X.affineCover.idx x)).opensRange,
-        isAffineOpen_opensRange (X.affineCover.f (X.affineCover.idx x))⟩
+        AlgebraicGeometry.isAffineOpen_opensRange (X.affineCover.f (X.affineCover.idx x))⟩
     let xU : U.val := ⟨x, X.affineCover.covers x⟩
     let y := U.property.primeIdealOf xU
     have : Nonempty U.val := ⟨xU⟩
@@ -228,7 +230,7 @@ public theorem isNormal_iff_forall_affineOpen_normal (X : Scheme.{u}) [IsIntegra
 /-- A section of the function field lying in every local ring comes from a global section.
 This is the `⊤` case of
 `AlgebraicGeometry.exists_germToFunctionField_eq_of_forall_mem_range`. -/
-private lemma exists_global_of_mem_all_stalks (X : Scheme.{u}) [IsIntegral X]
+private lemma exists_global_of_mem_all_stalks (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (z : X.functionField)
     (hz : ∀ x : X, ∃ a : X.presheaf.stalk x,
       algebraMap (X.presheaf.stalk x) X.functionField a = z) :
@@ -238,7 +240,7 @@ private lemma exists_global_of_mem_all_stalks (X : Scheme.{u}) [IsIntegral X]
 
 /-- The ring of global sections of an integral normal scheme is a normal domain. -/
 @[stacks 0358, ega "II 8.8.6.1"]
-theorem normal_globalSections (X : Scheme.{u}) [IsIntegral X] [IsNormal X] :
+theorem normal_globalSections (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X] :
     IsIntegrallyClosed Γ(X, ⊤) := by
   classical
   have : Nonempty (⊤ : X.Opens) := ⟨⟨Nonempty.some inferInstance, trivial⟩⟩
@@ -261,14 +263,14 @@ theorem normal_globalSections (X : Scheme.{u}) [IsIntegral X] [IsNormal X] :
     let : Algebra Γ(X, ⊤) (X.presheaf.stalk x) :=
       (X.presheaf.germ ⊤ x trivial).hom.toAlgebra
     have : IsScalarTower Γ(X, ⊤) (X.presheaf.stalk x) X.functionField :=
-      functionField_isScalarTower X ⊤ ⟨x, trivial⟩
+      AlgebraicGeometry.functionField_isScalarTower X ⊤ ⟨x, trivial⟩
     exact (isIntegrallyClosed_iff X.functionField).mp (IsNormal.stalk_normal x) hz'.tower_top
   obtain ⟨a, ha⟩ := exists_global_of_mem_all_stalks X (φ z) hz_stalk
   exact ⟨a, φ.injective ((hφ a).trans ha)⟩
 
 /-- On a normal scheme whose quasi-compact opens have finitely many irreducible components,
 every point has an irreducible open neighbourhood. -/
-private theorem exists_open_irreducible_nhds {X : Scheme.{u}}
+private theorem exists_open_irreducible_nhds {X : AlgebraicGeometry.Scheme.{u}}
     [IsNormal X]
     (hX : ∀ (U : X.Opens), IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) : ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ IsIrreducible V := by
@@ -306,7 +308,7 @@ private theorem exists_open_irreducible_nhds {X : Scheme.{u}}
     exact (IrreducibleSpace.isIrreducible_univ (PrimeSpectrum (A i))).image _
       continuous_sigmaMk.continuousOn
   have hWirred : IsIrreducible W := hSirred.image eTop.symm eTop.symm.continuous.continuousOn
-  have : IsOpenImmersion hU.fromSpec := IsAffineOpen.isOpenImmersion_fromSpec hU
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := AlgebraicGeometry.IsAffineOpen.isOpenImmersion_fromSpec hU
   exact ⟨hU.fromSpec.base '' W, hU.fromSpec.isOpenEmbedding.isOpenMap _ hWopen,
     ⟨p, ⟨eTop p, rfl, eTop.symm_apply_apply p⟩, hU.fromSpec_primeIdealOf ⟨x, hxU⟩⟩,
     hWirred.image _ hU.fromSpec.isOpenEmbedding.continuous.continuousOn⟩
@@ -344,7 +346,7 @@ private theorem component_open_of_local_irreducible {X : Type*} [TopologicalSpac
 /-- Normality is local on an open cover: a scheme covered by normal schemes is normal. Each
 stalk of the covered scheme is isomorphic to a stalk of a member of the cover, and normality of
 a local ring only depends on its isomorphism class. -/
-theorem isNormal_of_openCover {X : Scheme.{u}} (𝒰 : X.OpenCover)
+theorem isNormal_of_openCover {X : AlgebraicGeometry.Scheme.{u}} (𝒰 : X.OpenCover)
     (h𝒰 : ∀ i, IsNormal (𝒰.X i)) : IsNormal X := by
   refine (isNormal_iff_stalk_normal X).2 fun x => ?_
   obtain ⟨i, y, rfl⟩ := 𝒰.exists_eq x
@@ -355,23 +357,23 @@ theorem isNormal_of_openCover {X : Scheme.{u}} (𝒰 : X.OpenCover)
 normal if and only if it is isomorphic to a coproduct of normal integral schemes. -/
 @[stacks 0357]
 public theorem isNormal_iff_exists_iso_coproduct
-    {X : Scheme.{u}}
+    {X : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ (U : X.Opens), IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     IsNormal X ↔
-      ∃ (ι : Type u) (Y : ι → Scheme.{u})
-          (_ : ∀ i, IsNormal (Y i)) (_ : ∀ i, IsIntegral (Y i)),
+      ∃ (ι : Type u) (Y : ι → AlgebraicGeometry.Scheme.{u})
+          (_ : ∀ i, IsNormal (Y i)) (_ : ∀ i, AlgebraicGeometry.IsIntegral (Y i)),
         Nonempty (X ≅ ∐ Y) := by
   classical
   refine ⟨fun _ => ?_, fun ⟨_, Y, hnormalY, _, ⟨e⟩⟩ =>
-    isNormal_of_openCover ((sigmaOpenCover Y).pushforwardIso e.inv) hnormalY⟩
+    isNormal_of_openCover ((AlgebraicGeometry.sigmaOpenCover Y).pushforwardIso e.inv) hnormalY⟩
   have hLocal := exists_open_irreducible_nhds hX
   have hOpen (C : irreducibleComponents X) : IsOpen (C : Set X) :=
     component_open_of_local_irreducible C C.property hLocal
-  let Y : irreducibleComponents X → Scheme.{u} := fun C =>
-    Scheme.Opens.toScheme (⟨(C : Set X), hOpen C⟩ : X.Opens)
+  let Y : irreducibleComponents X → AlgebraicGeometry.Scheme.{u} := fun C =>
+    AlgebraicGeometry.Scheme.Opens.toScheme (⟨(C : Set X), hOpen C⟩ : X.Opens)
   let α (C : irreducibleComponents X) : Y C ⟶ X :=
-    Scheme.Opens.ι (⟨(C : Set X), hOpen C⟩ : X.Opens)
-  have (C : irreducibleComponents X) : IsOpenImmersion (α C) := inferInstance
+    AlgebraicGeometry.Scheme.Opens.ι (⟨(C : Set X), hOpen C⟩ : X.Opens)
+  have (C : irreducibleComponents X) : AlgebraicGeometry.IsOpenImmersion (α C) := inferInstance
   have hcover : ⨆ C, (α C).opensRange = ⊤ := by
     apply top_unique
     intro x hx
@@ -380,9 +382,9 @@ public theorem isNormal_iff_exists_iso_coproduct
       irreducibleComponent_mem_irreducibleComponents x⟩, ?_⟩
     change x ∈ (α ⟨irreducibleComponent x,
       irreducibleComponent_mem_irreducibleComponents x⟩).opensRange
-    rw [Scheme.Hom.mem_opensRange]
+    rw [AlgebraicGeometry.Scheme.Hom.mem_opensRange]
     exact ⟨⟨x, mem_irreducibleComponent⟩, rfl⟩
-  have hdisj : Pairwise (fun C D : irreducibleComponents X =>
+  have hdisj : _root_.Pairwise (fun C D : irreducibleComponents X =>
       Disjoint (α C).opensRange (α D).opensRange) := by
     intro C D hCD
     apply disjoint_iff.mpr
@@ -392,8 +394,8 @@ public theorem isNormal_iff_exists_iso_coproduct
     simp only [Opens.coe_inf, Opens.coe_bot, Set.mem_inter_iff,
       Set.mem_empty_iff_false, iff_false, not_and]
     intro hxC hxD
-    obtain ⟨yC, rfl⟩ := Scheme.Hom.mem_opensRange.mp hxC
-    obtain ⟨yD, heq⟩ := Scheme.Hom.mem_opensRange.mp hxD
+    obtain ⟨yC, rfl⟩ := AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp hxC
+    obtain ⟨yD, heq⟩ := AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp hxD
     obtain ⟨V, hVopen, hxV, hVirr⟩ := hLocal (α C yC)
     have hCmem : α C yC ∈ (C : Set X) := yC.property
     have hDmem : α C yC ∈ (D : Set X) := by
@@ -402,24 +404,25 @@ public theorem isNormal_iff_exists_iso_coproduct
     exact hCD (Subtype.ext (component_eq_of_open_irreducible_nhd (C : Set X) (D : Set X)
       C.property D.property V hVopen hVirr ⟨α C yC, hCmem, hxV⟩ ⟨α C yC, hDmem, hxV⟩))
   have hcol : Nonempty (IsColimit (Cofan.mk X α)) :=
-    nonempty_isColimit_cofanMk_of α hcover hdisj
+    AlgebraicGeometry.nonempty_isColimit_cofanMk_of α hcover hdisj
   have hnormalY (C) : IsNormal (Y C) := isNormal_open (⟨(C : Set X), hOpen C⟩ : X.Opens)
-  have hintegralY : ∀ C, IsIntegral (Y C) := by
+  have hintegralY : ∀ C, AlgebraicGeometry.IsIntegral (Y C) := by
     intro C
     have : IsNormal (Y C) := hnormalY C
     have : IrreducibleSpace (Y C) := by
       change IrreducibleSpace (↑(C : Set X))
       exact Subtype.irreducibleSpace C.property.1
-    exact isIntegral_of_irreducibleSpace_of_isReduced (Y C)
+    exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced (Y C)
   exact ⟨irreducibleComponents X, Y, hnormalY, hintegralY,
     ⟨(Classical.choice hcol).coconePointUniqueUpToIso (colimit.isColimit _)⟩⟩
 
 /-- A coproduct of normal schemes is normal. The summands form an open cover of the coproduct,
 and normality is local on an open cover. -/
-theorem isNormal_sigma {ι : Type u} [Small.{u} ι] (Y : ι → Scheme.{u})
+theorem isNormal_sigma {ι : Type u} [Small.{u} ι] (Y : ι → AlgebraicGeometry.Scheme.{u})
     (hY : ∀ i, IsNormal (Y i)) : IsNormal (∐ Y) :=
-  isNormal_of_openCover (sigmaOpenCover Y) hY
+  isNormal_of_openCover (AlgebraicGeometry.sigmaOpenCover Y) hY
 
 end AlgebraicGeometry
 
 end
+end Stacks

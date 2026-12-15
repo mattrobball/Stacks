@@ -146,15 +146,17 @@ of [Stacks Project, Tag 04AM] needs and not a new assertion of either tag.
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation
@@ -202,10 +204,10 @@ This is `AlgebraicGeometry.Space.chartDifferentialsAssociatedCotangentIso` at th
 the two étale charts of `q` are where [Stacks Project, Tag 04CU] is used. -/
 def chartSourceIso
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     (modulePullback C S hS (chartToSpace C S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) P.subEtaleChart)).obj
@@ -252,14 +254,14 @@ it is a linear equivalence — so the composite is built here as an isomorphism 
 rather than as a bare bijection. -/
 def actionSectionAddEquiv
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     (liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart) ≃+ P.ActionSection :=
   letI := P.isAffineAmbient
-  letI : IsAffine (chartScheme P.subEtaleChart) := P.isAffineSub
+  letI : AlgebraicGeometry.IsAffine (chartScheme P.subEtaleChart) := P.isAffineSub
   haveI := P.isFirstOrderThickening.1
   haveI : AlgebraicGeometry.IsImmersion P.inclScheme := inferInstance
   haveI : (P.chartCotangent).IsQuasicoherent :=
@@ -295,10 +297,10 @@ of a declaration which also has to elaborate the first factor, so the two have t
 not two. -/
 def actionSectionEquiv
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     (liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart) ≃ P.ActionSection :=
   (actionSectionAddEquiv C S hS P hw hv).toEquiv
@@ -307,10 +309,10 @@ def actionSectionEquiv
 additive.** -/
 theorem actionSectionEquiv_add
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (g₁ g₂ : (liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart)) :
     actionSectionEquiv C S hS P hw hv (g₁ + g₂) =
@@ -322,3 +324,4 @@ end ChartLiftPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,6 +34,7 @@ contains `Eₙ ⊗^L K`. This is the formal step of the proof of Stacks 0CRW.
 * [Stacks Project, Tag 090Z](https://stacks.math.columbia.edu/tag/090Z)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_representedAffineDerivedSections
@@ -46,11 +47,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -58,7 +60,7 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
   isGrothendieckAbelian_ringedToposStructureRingSheaf
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`RΓ(X, (hocolim Eₙ) ⊗^L K) = hocolim RΓ(X, Eₙ ⊗^L K)`** in `D(A)`, for `p : X ⟶ Spec A`
 quasi-compact and quasi-separated, `Eₙ` perfect and `K ∈ D_QCoh(𝒪_X)`: coprojections
@@ -66,15 +68,15 @@ quasi-compact and quasi-separated, `Eₙ` perfect and `K ∈ D_QCoh(𝒪_X)`: co
 `RΓ(X, P ⊗^L K)` as a derived colimit. -/
 theorem isHomotopyColimitCocone_representedAffineDerivedSections_tensor
     {X : AlgebraicSpaces B S hS} (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (p : X ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
     (hpqc : IsQuasiCompact B S hS p.hom) (hpqs : IsQuasiSeparated B S hS p.hom)
     (E : ℕ ⥤ DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : ∀ n, (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect (E.obj n))
     {P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)} {c : ∀ n, E.obj n ⟶ P}
-    (hc : IsHomotopyColimitCocone E c)
+    (hc : CategoryTheory.Pretriangulated.IsHomotopyColimitCocone E c)
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (hK : QcohDerived B S hS X K) :
-    IsHomotopyColimitCocone
+    CategoryTheory.Pretriangulated.IsHomotopyColimitCocone
       (E ⋙ (smallEtaleDerivedTensor B S hS X).flip.obj K ⋙ derivedModulePushforward B S hS p ⋙
         representedAffineDerivedSections B S hS T)
       fun n ↦ (representedAffineDerivedSections B S hS T).map
@@ -90,7 +92,7 @@ theorem isHomotopyColimitCocone_representedAffineDerivedSections_tensor
     Stacks.SheafOfModules.DerivedTensorProduct.preservesColimitsOfShape_tensor_flip_obj Tt K _
   have : PreservesColimitsOfShape (Discrete ℕ) G₁ :=
     preservesColimitsOfShape_of_equiv (Discrete.equivalence Equiv.ulift) _
-  have h₁ := @IsHomotopyColimitCocone.map _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hc G₁
+  have h₁ := @CategoryTheory.Pretriangulated.IsHomotopyColimitCocone.map _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hc G₁
     (Tt.commShift_left K) (Tt.exact_left K) _ _
   have hq : ∀ n, QcohDerived B S hS X ((E ⋙ G₁).obj n) := fun n =>
     qcohDerived_smallEtaleDerivedTensor X _ _ (qcohDerived_of_isPerfect _ _ _ X _ (hE n)) hK
@@ -100,7 +102,7 @@ theorem isHomotopyColimitCocone_representedAffineDerivedSections_tensor
       (derivedModulePushforward B S hS p) :=
     preservesColimit_derivedModulePushforward B S hS p hpqc hpqs _ fun k => hq k.down
   have : PreservesColimit (Discrete.functor (E ⋙ G₁).obj) (derivedModulePushforward B S hS p) :=
-    preservesColimit_discrete_of_equiv Equiv.ulift.{u} (E ⋙ G₁).obj _
+    CategoryTheory.Limits.preservesColimit_discrete_of_equiv Equiv.ulift.{u} (E ⋙ G₁).obj _
   have h₂ := h₁.map (derivedModulePushforward B S hS p)
   have hq₂ : ∀ n, QcohDerived B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
       (((E ⋙ G₁) ⋙ derivedModulePushforward B S hS p).obj n) := fun n =>
@@ -118,20 +120,20 @@ quasi-separated, `p : X ⟶ Spec A` quasi-compact and quasi-separated and `q = f
 natural in `K` exhibiting the derived colimit for every such `K`. -/
 theorem exists_isHomotopyColimitCocone_derivedSections_pullback_of_isHomotopyColimit
     {U X : AlgebraicSpaces B S hS} (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : U ⟶ X)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : U ⟶ X)
     (p : X ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
     (q : U ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩) (hq : f ≫ p = q)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hpqc : IsQuasiCompact B S hS p.hom) (hpqs : IsQuasiSeparated B S hS p.hom)
     (E : ℕ ⥤ DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : ∀ n, (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect (E.obj n))
-    (hP : IsHomotopyColimit E ((derivedModulePushforward B S hS f).obj (structureDerived U))) :
+    (hP : CategoryTheory.Pretriangulated.IsHomotopyColimit E ((derivedModulePushforward B S hS f).obj (structureDerived U))) :
     ∃ ι : ∀ n, (smallEtaleDerivedTensor B S hS X).obj (E.obj n) ⋙
         derivedModulePushforward B S hS p ⋙ representedAffineDerivedSections B S hS T ⟶
           smallEtaleDerivedModulePullback B S hS f ⋙ derivedModulePushforward B S hS q ⋙
             representedAffineDerivedSections B S hS T,
       ∀ K, QcohDerived B S hS X K →
-        IsHomotopyColimitCocone
+        CategoryTheory.Pretriangulated.IsHomotopyColimitCocone
           (E ⋙ (smallEtaleDerivedTensor B S hS X).flip.obj K ⋙
             derivedModulePushforward B S hS p ⋙ representedAffineDerivedSections B S hS T)
           fun n ↦ (ι n).app K := by
@@ -166,3 +168,4 @@ theorem exists_isHomotopyColimitCocone_derivedSections_pullback_of_isHomotopyCol
 end AlgebraicGeometry.Space
 
 end
+end Stacks

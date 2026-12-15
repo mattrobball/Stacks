@@ -55,7 +55,8 @@ Here `f^*G` is the pullback *defined by the adjunction*
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace Limits Opposite
 
 namespace RingedSpaceModuleAdjunction
 
@@ -1273,3 +1274,4 @@ lemma exists_modulePullbackStalkLinearEquiv {X Y : RingedSpace.{u, u}} (f : X ‚ü
     exact (asIso k).hom_inv_id_apply _)
 
 end RingedSpaceModuleAdjunction
+end Stacks

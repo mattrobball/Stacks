@@ -44,6 +44,7 @@ resulting characterization `Module.Flat.prod_iff`.
 * [Stacks Project, Tag 05FS](https://stacks.math.columbia.edu/tag/05FS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -51,6 +52,7 @@ open scoped TensorProduct
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [CommRing R]
 
@@ -104,26 +106,26 @@ private def sndProd : (A × B) →ₗ[A × B] B where
     rfl
 
 /-- `A` is projective over `A × B`: it is the direct summand `A × 0`. -/
-private theorem projective_fst : Projective (A × B) A :=
-  Projective.of_split (R := A × B) (inlProd A B) (fstProd A B) (LinearMap.ext fun _ => rfl)
+private theorem projective_fst : _root_.Module.Projective (A × B) A :=
+  _root_.Module.Projective.of_split (R := A × B) (inlProd A B) (fstProd A B) (LinearMap.ext fun _ => rfl)
 
 /-- `B` is projective over `A × B`: it is the direct summand `0 × B`. -/
-private theorem projective_snd : Projective (A × B) B :=
-  Projective.of_split (R := A × B) (inrProd A B) (sndProd A B) (LinearMap.ext fun _ => rfl)
+private theorem projective_snd : _root_.Module.Projective (A × B) B :=
+  _root_.Module.Projective.of_split (R := A × B) (inrProd A B) (sndProd A B) (LinearMap.ext fun _ => rfl)
 
 /-- If the base changes of `M` to `A` and to `B` are projective over `A` and over `B`, then
 the base change to `A × B` is projective over `A × B`. -/
-theorem Projective.of_prod_tensorProduct (hA : Projective A (A ⊗[R] M))
-    (hB : Projective B (B ⊗[R] M)) : Projective (A × B) ((A × B) ⊗[R] M) := by
-  have hA' : Projective (A × B) (A ⊗[R] M) :=
+theorem Projective.of_prod_tensorProduct (hA : _root_.Module.Projective A (A ⊗[R] M))
+    (hB : _root_.Module.Projective B (B ⊗[R] M)) : _root_.Module.Projective (A × B) ((A × B) ⊗[R] M) := by
+  have hA' : _root_.Module.Projective (A × B) (A ⊗[R] M) :=
     have := projective_fst A B
     have := hA
-    Projective.trans (A × B) A (A ⊗[R] M)
-  have hB' : Projective (A × B) (B ⊗[R] M) :=
+    _root_.Module.Projective.trans (A × B) A (A ⊗[R] M)
+  have hB' : _root_.Module.Projective (A × B) (B ⊗[R] M) :=
     have := projective_snd A B
     have := hB
-    Projective.trans (A × B) B (B ⊗[R] M)
-  refine Projective.of_split (R := A × B)
+    _root_.Module.Projective.trans (A × B) B (B ⊗[R] M)
+  refine _root_.Module.Projective.of_split (R := A × B)
     ((TensorProduct.AlgebraTensorModule.map (fstProd A B) (LinearMap.id (R := R) (M := M))).prod
       (TensorProduct.AlgebraTensorModule.map (sndProd A B) (LinearMap.id (R := R) (M := M))))
     (TensorProduct.AlgebraTensorModule.map (inlProd A B) (LinearMap.id (R := R) (M := M)) ∘ₗ
@@ -164,11 +166,11 @@ This is the way faithful flatness of `R → R_f × R^∧` is checked in Stacks 0
   ega "0 6.4.2" "more general",
   sga "1 IV 2.1" "(i), special case"]
 theorem faithfullyFlat_prod_of_forall_ne_top {A B : Type v} [AddCommGroup A] [Module R A]
-    [AddCommGroup B] [Module R B] [Flat R A] [Flat R B]
+    [AddCommGroup B] [Module R B] [_root_.Module.Flat R A] [_root_.Module.Flat R B]
     (h : ∀ m : Ideal R, m.IsMaximal →
       m • (⊤ : Submodule R A) ≠ ⊤ ∨ m • (⊤ : Submodule R B) ≠ ⊤) :
-    FaithfullyFlat R (A × B) := by
-  rw [FaithfullyFlat.iff_flat_and_proper_ideal]
+    _root_.Module.FaithfullyFlat R (A × B) := by
+  rw [_root_.Module.FaithfullyFlat.iff_flat_and_proper_ideal]
   refine ⟨Flat.prod, fun I hI hc => ?_⟩
   obtain ⟨m, hm, hle⟩ := I.exists_le_maximal hI
   have hmc : m • (⊤ : Submodule R (A × B)) = ⊤ :=
@@ -181,3 +183,4 @@ theorem faithfullyFlat_prod_of_forall_ne_top {A B : Type v} [AddCommGroup A] [Mo
 end Module
 
 end
+end Stacks

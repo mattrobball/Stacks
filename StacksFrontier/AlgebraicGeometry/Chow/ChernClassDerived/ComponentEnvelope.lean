@@ -88,27 +88,27 @@ neighbourhood. -/
 theorem locallyFinite_irreducibleComponents [IsLocallyNoetherian X] :
     LocallyFinite fun Z : irreducibleComponents X ↦ (Z : Set X) := by
   have h := TopologicalSpace.IsLocallyNoetherianSpace.locallyFinite_image_irreducibleComponents
-    (isLocallyNoetherianSpace_of_isLocallyNoetherian X) (f := id) Topology.IsClosedEmbedding.id
+    (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian X) (f := id) Topology.IsClosedEmbedding.id
   simpa using h
 
 /-- A quasi-compact irreducible component of `X`, with its reduced induced closed subscheme
 structure, is a quasi-compact scheme: its closed immersion into `X` is an embedding with the
 component as range. -/
 theorem compactSpace_reducedComponent (Z : irreducibleComponents X)
-    (hZ : IsCompact (Z : Set X)) : CompactSpace (X.reducedComponent Z) := by
+    (hZ : IsCompact (Z : Set X)) : CompactSpace ((AlgebraicGeometry.Scheme.reducedComponent X Z)) := by
   rw [← isCompact_univ_iff]
-  refine (X.reducedComponentι Z).isClosedEmbedding.isEmbedding.isCompact_iff.2 ?_
+  refine ((AlgebraicGeometry.Scheme.reducedComponentι X Z)).isClosedEmbedding.isEmbedding.isCompact_iff.2 ?_
   rw [Set.image_univ]
-  exact (X.range_reducedComponentι Z).symm ▸ hZ
+  exact ((AlgebraicGeometry.Scheme.range_reducedComponentι X Z)).symm ▸ hZ
 
 /-- A quasi-compact irreducible component of a locally Noetherian scheme, with its reduced
 induced closed subscheme structure, is a Noetherian scheme: it is locally Noetherian because its
 closed immersion into `X` is locally of finite type. -/
 @[ega "II 6.5.1" "partial"]
 theorem isNoetherian_reducedComponent [IsLocallyNoetherian X] (Z : irreducibleComponents X)
-    (hZ : IsCompact (Z : Set X)) : IsNoetherian (X.reducedComponent Z) := by
-  have : IsLocallyNoetherian (X.reducedComponent Z) :=
-    LocallyOfFiniteType.isLocallyNoetherian (X.reducedComponentι Z)
+    (hZ : IsCompact (Z : Set X)) : AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.Scheme.reducedComponent X Z)) := by
+  have : IsLocallyNoetherian ((AlgebraicGeometry.Scheme.reducedComponent X Z)) :=
+    LocallyOfFiniteType.isLocallyNoetherian ((AlgebraicGeometry.Scheme.reducedComponentι X Z))
   have := compactSpace_reducedComponent X Z hZ
   exact ⟨⟩
 
@@ -132,14 +132,14 @@ further to `X'ᵢ` with an unchanged residue field. -/
 theorem exists_isEnvelope_sigma_of_isCompact_irreducibleComponents [IsLocallyNoetherian X]
     (hqc : ∀ Z ∈ irreducibleComponents X, IsCompact Z) :
     ∃ (I : Type u) (W : I → Scheme.{u}) (g : ∀ i, W i ⟶ X),
-      IsEnvelope (Sigma.desc g) ∧ ∀ i, IsNoetherian (W i) ∧ HasResolutionProperty (W i) ∧
+      AlgebraicGeometry.IsEnvelope (Limits.Sigma.desc g) ∧ ∀ i, AlgebraicGeometry.IsNoetherian (W i) ∧ AlgebraicGeometry.HasResolutionProperty (W i) ∧
         IsAffineHom (pullback.diagonal (terminal.from (W i))) := by
   classical
-  have hnoeth : ∀ Z : irreducibleComponents X, IsNoetherian (X.reducedComponent Z) :=
+  have hnoeth : ∀ Z : irreducibleComponents X, AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.Scheme.reducedComponent X Z)) :=
     fun Z ↦ isNoetherian_reducedComponent X Z (hqc Z.val Z.property)
-  have key : ∀ Z : irreducibleComponents X, ∃ (T : Scheme.{u}) (h : T ⟶ X.reducedComponent Z),
-      FinitePresentation h ∧ IsProper h ∧ IsCompletelyDecomposed h ∧
-        ∃ (J : Type u) (N : J → T.Modules), T.IsAmpleFamily N := by
+  have key : ∀ Z : irreducibleComponents X, ∃ (T : Scheme.{u}) (h : T ⟶ (AlgebraicGeometry.Scheme.reducedComponent X Z)),
+      AlgebraicGeometry.FinitePresentation h ∧ IsProper h ∧ AlgebraicGeometry.IsCompletelyDecomposed h ∧
+        ∃ (J : Type u) (N : J → T.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily T N) := by
     intro Z
     have := hnoeth Z
     exact exists_finitePresentation_proper_completelyDecomposed_isAmpleFamily_of_isNoetherian _
@@ -147,41 +147,41 @@ theorem exists_isEnvelope_sigma_of_isCompact_irreducibleComponents [IsLocallyNoe
   choose _J _N hN using hamp
   have hsurj : ∀ Z : irreducibleComponents X, Function.Surjective (g Z) :=
     fun Z w ↦ (hcd Z w).imp fun _ h ↦ h.1
-  have hp : ∀ Z : irreducibleComponents X, IsProper (g Z ≫ X.reducedComponentι Z) := by
+  have hp : ∀ Z : irreducibleComponents X, IsProper (g Z ≫ (AlgebraicGeometry.Scheme.reducedComponentι X Z)) := by
     intro Z
     have := hproper Z
     infer_instance
-  refine ⟨irreducibleComponents X, W, fun Z ↦ g Z ≫ X.reducedComponentι Z, ⟨?_, ?_⟩, fun Z ↦ ?_⟩
+  refine ⟨irreducibleComponents X, W, fun Z ↦ g Z ≫ (AlgebraicGeometry.Scheme.reducedComponentι X Z), ⟨?_, ?_⟩, fun Z ↦ ?_⟩
   · have hrange : ∀ Z : irreducibleComponents X,
-        Set.range (g Z ≫ X.reducedComponentι Z) = (Z : Set X) := by
+        Set.range (g Z ≫ (AlgebraicGeometry.Scheme.reducedComponentι X Z)) = (Z : Set X) := by
       intro Z
-      rw [← X.range_reducedComponentι Z]
+      rw [← (AlgebraicGeometry.Scheme.range_reducedComponentι X Z)]
       refine Set.Subset.antisymm ?_ ?_
       · rintro y ⟨v, rfl⟩
         exact ⟨g Z v, rfl⟩
       · rintro y ⟨w, rfl⟩
         obtain ⟨v, hv⟩ := hsurj Z w
         exact ⟨v, by rw [← hv]; rfl⟩
-    exact isProper_sigmaDesc_of_locallyFinite W (fun Z ↦ g Z ≫ X.reducedComponentι Z)
+    exact isProper_sigmaDesc_of_locallyFinite W (fun Z ↦ g Z ≫ (AlgebraicGeometry.Scheme.reducedComponentι X Z))
       (by simpa only [hrange] using locallyFinite_irreducibleComponents X)
-  · refine (isCompletelyDecomposedFamily_iff _).2 fun x ↦ ?_
+  · refine (AlgebraicGeometry.isCompletelyDecomposedFamily_iff _).2 fun x ↦ ?_
     obtain ⟨Z, hZ, hxZ⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible _
       (isIrreducible_singleton (x := x))
-    obtain ⟨w, hw⟩ : x ∈ Set.range (X.reducedComponentι ⟨Z, hZ⟩) := by
-      rw [X.range_reducedComponentι ⟨Z, hZ⟩]
+    obtain ⟨w, hw⟩ : x ∈ Set.range ((AlgebraicGeometry.Scheme.reducedComponentι X ⟨Z, hZ⟩)) := by
+      rw [(AlgebraicGeometry.Scheme.range_reducedComponentι X ⟨Z, hZ⟩)]
       exact hxZ rfl
     obtain ⟨v, hv, hviso⟩ := hcd ⟨Z, hZ⟩ w
-    have h₁ : IsIso ((X.reducedComponentι ⟨Z, hZ⟩).residueFieldMap (g ⟨Z, hZ⟩ v)) :=
-      Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks _ _
+    have h₁ : IsIso (((AlgebraicGeometry.Scheme.reducedComponentι X ⟨Z, hZ⟩)).residueFieldMap (g ⟨Z, hZ⟩ v)) :=
+      AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks _ _
     refine ⟨⟨Z, hZ⟩, v, ?_, ?_⟩
-    · change X.reducedComponentι ⟨Z, hZ⟩ (g ⟨Z, hZ⟩ v) = x
+    · change (AlgebraicGeometry.Scheme.reducedComponentι X ⟨Z, hZ⟩ (g ⟨Z, hZ⟩ v)) = x
       rw [hv, hw]
     · rw [Scheme.residueFieldMap_comp]
       exact IsIso.comp_isIso' h₁ hviso
   · have := hnoeth Z
     have := hproper Z
-    have hWnoeth : IsNoetherian (W Z) := AlgebraicGeometry.isNoetherian_source_of_isProper (g Z)
-    have hres : HasResolutionProperty (W Z) :=
+    have hWnoeth : AlgebraicGeometry.IsNoetherian (W Z) := AlgebraicGeometry.isNoetherian_source_of_isProper (g Z)
+    have hres : AlgebraicGeometry.HasResolutionProperty (W Z) :=
       hasResolutionProperty_of_isAmpleFamily_of_isNoetherian (hN Z)
     exact ⟨hWnoeth, hres,
       AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian (W Z)⟩

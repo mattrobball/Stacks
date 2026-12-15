@@ -44,15 +44,17 @@ modules.
 * [Stacks Project, Lemma 20.46.4 (Tag 09UA)](https://stacks.math.columbia.edu/tag/09UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.SheafOfModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.Cohomology.ProjectionFormulaPerfect.hasSheafifyOpens
@@ -63,7 +65,7 @@ attribute [local instance] Stacks.Cohomology.ProjectionFormulaPerfect.hasSheafif
 derived categories of the two schemes being read at their ringed sites of opens. This is Stacks
 09UA, transported along the equivalence of the ringed-space and the ringed-site notions of
 perfectness. -/
-theorem isPerfect_ringedSite_derivedPullback {X Y : Scheme.{u}} (f : Y ⟶ X)
+theorem isPerfect_ringedSite_derivedPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (G : DerivedCategory (StructureSheafModules X.sheaf))
     (hG : (ringedSite X.sheaf).IsPerfect G) :
     (ringedSite Y.sheaf).IsPerfect ((derivedPullback f.toLRSHom.toShHom).obj G) :=
@@ -77,8 +79,8 @@ theorem isPerfect_ringedSite_derivedPullback {X Y : Scheme.{u}} (f : Y ⟶ X)
 the shifts of `G` is zero. Then `Lf^*G` generates `D_QCoh(𝒪_Y)` in the same sense.
 
 This is the case of an affine morphism of Stacks 0BQT, implication (1) ⇒ (3). -/
-theorem isZero_of_forall_shift_derivedPullback_hom_eq_zero {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsAffineHom f] (G : DerivedCategory (StructureSheafModules X.sheaf))
+theorem isZero_of_forall_shift_derivedPullback_hom_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsAffineHom f] (G : DerivedCategory (StructureSheafModules X.sheaf))
     (hgen : ∀ L : DerivedCategory (StructureSheafModules X.sheaf),
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor
           (StructureSheafModules X.sheaf) i).obj L).IsQuasicoherent) →
@@ -107,3 +109,4 @@ theorem isZero_of_forall_shift_derivedPullback_hom_eq_zero {X Y : Scheme.{u}} (f
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -190,7 +190,7 @@ theorem hom_ext_of_pullback_map_eq_fpqc {S : Scheme.{u}} {I : Type v} {X : I →
     Precoverage.mem_coverings_of_isPullback f hf v _ (fun i ↦ Limits.pullback.snd v (f i))
       fun i ↦ IsPullback.of_hasPullback v (f i)
   obtain ⟨K, hK, A, g, hmem, hle⟩ :=
-    exists_affineCover_flat_sieve_le_of_mem_fpqcPrecoverage
+    AlgebraicGeometry.exists_affineCover_flat_sieve_le_of_mem_fpqcPrecoverage
       (fun i ↦ Limits.pullback.fst v (f i)) hbc
   refine hom_ext_of_pullback_map_eq_of_mem_fpqcPrecoverage_of_isAffine g hmem fun k ↦ ?_
   obtain ⟨W, b, c, hc, hfac⟩ :=
@@ -227,12 +227,12 @@ half, the gluing of morphisms, is not proved here.  Compare
 from the fpqc prestack condition — a hypothesis that contains the surjective half as well. -/
 theorem faithful_canonicalDescentFunctor_fpqc {S : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
     (f : ∀ i, X i ⟶ S) (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S) :
-    (canonicalDescentFunctor f).Faithful where
+    (AlgebraicGeometry.canonicalDescentFunctor f).Faithful where
   map_injective {_M _N φ ψ} hφ := by
     apply ObjectProperty.hom_ext
     refine hom_ext_of_pullback_map_eq_fpqc f hf fun i ↦ ?_
-    exact (canonicalDescentFunctor_map_hom_hom f φ i).symm.trans
-      ((congrArg (fun θ ↦ θ.hom.hom i) hφ).trans (canonicalDescentFunctor_map_hom_hom f ψ i))
+    exact (AlgebraicGeometry.canonicalDescentFunctor_map_hom_hom f φ i).symm.trans
+      ((congrArg (fun θ ↦ θ.hom.hom i) hφ).trans (AlgebraicGeometry.canonicalDescentFunctor_map_hom_hom f ψ i))
 
 end Stacks.Descent
 

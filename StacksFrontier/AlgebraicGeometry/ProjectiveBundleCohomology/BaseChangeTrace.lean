@@ -18,7 +18,7 @@ base change maps to the same identifications for `E'`.
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -45,12 +45,12 @@ public theorem symmetricSituationPullbackHom_zero_pieceZeroIso :
   have h1 := Stacks.RingedSpace.pullbackGradedAlgebra_one_eval g.toLRSHom.toShHom
     (Stacks.RelativeProj.symmetricSituationOfQuasicoherent S E).algebra U.unop
   have h2 := (Stacks.RelativeProj.symmetricSituationPullbackHom g E E' hE).map_one
-    (op ((opensMap g.toLRSHom.toShHom).obj U.unop))
+    (op ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).obj U.unop))
   have h3 :=
-    Stacks.SymGraded.pieceZeroIso_hom_one E' (op ((opensMap g.toLRSHom.toShHom).obj U.unop))
+    Stacks.SymGraded.pieceZeroIso_hom_one E' (op ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).obj U.unop))
   have h4 := Stacks.SymGraded.pieceZeroIso_hom_one E U
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine Eq.trans ?_
     (congrArg ((Stacks.PullbackAlgebra.pullbackUnitIso g.toLRSHom.toShHom).hom.val.app _)
     (pullbackUnit_naturality g.toLRSHom.toShHom _ U _)).symm
@@ -63,14 +63,14 @@ public theorem symmetricSituationPullbackHom_zero_pieceZeroIso :
     ((((Stacks.RelativeProj.symmetricSituationPullbackHom g E E' hE).app 0).val.app _).hom.map_smul
       _ _)).trans ?_
   refine (((Stacks.SymGraded.pieceZeroIso E').hom.val.app _).hom.map_smul _ _).trans ?_
-  refine (congrArg (fun t => @id (S'.ringCatSheaf.obj.obj ((opensMap g.toLRSHom.toShHom).op.obj U))
+  refine (congrArg (fun t => @id (S'.ringCatSheaf.obj.obj ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj U))
     (sharp g.toLRSHom.toShHom U c) • ((Stacks.SymGraded.pieceZeroIso E').hom.val.app _).hom
     ((((Stacks.RelativeProj.symmetricSituationPullbackHom g E E' hE).app 0).val.app _).hom t))
     h1.symm).trans ?_
-  refine (congrArg (fun t => @id (S'.ringCatSheaf.obj.obj ((opensMap g.toLRSHom.toShHom).op.obj U))
+  refine (congrArg (fun t => @id (S'.ringCatSheaf.obj.obj ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj U))
     (sharp g.toLRSHom.toShHom U c) • ((Stacks.SymGraded.pieceZeroIso E').hom.val.app _).hom t)
     h2).trans ?_
-  refine (congrArg (fun t => @id (S'.ringCatSheaf.obj.obj ((opensMap g.toLRSHom.toShHom).op.obj U))
+  refine (congrArg (fun t => @id (S'.ringCatSheaf.obj.obj ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj U))
     (sharp g.toLRSHom.toShHom U c) • t) h3).trans ?_
   refine Eq.trans ?_ (congrArg (sharp g.toLRSHom.toShHom U)
     (((Stacks.SymGraded.pieceZeroIso E).hom.val.app U).hom.map_smul c _)).symm
@@ -121,7 +121,7 @@ public theorem higherBaseChangeNat_comp_rightDerivedIso {X X' T T' : Scheme.{u}}
       (Scheme.Modules.pullback g₀).map
           ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) q).hom.app F) ≫
         Stacks.AlgebraicGeometry.HigherDirectImageBaseChange.higherBaseChange f g₀ f' g' w q F ≫
-        ((Scheme.Modules.pushforward f').rightDerivedPlus (q : ℤ)).map θ := by
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (q : ℤ))).map θ := by
   rw [(Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f') q).hom.naturality θ]
   unfold Stacks.AlgebraicGeometry.HigherDirectImageBaseChange.higherBaseChangeNat
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc]

@@ -91,7 +91,7 @@ for `X` of dimension `d`. -/
 theorem gradeEquiv_blockAct (htr : e.PreservesTrace)
     {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d d' : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y d')
-    (z : W.H (prod X Y)) (i : ℤ) (a : W.grade X i) :
+    (z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (i : ℤ) (a : W.grade X i) :
     e.gradeEquiv Y i (W.blockAct hA.perfectPairing hX hY z i a) =
       ((e.κ ^ (-(d : ℤ)) : Fˣ) : F) •
         W'.blockAct hA'.perfectPairing hX hY (e.equiv _ z) i (e.gradeEquiv X i a) := by
@@ -99,14 +99,14 @@ theorem gradeEquiv_blockAct (htr : e.PreservesTrace)
   obtain ⟨b, rfl⟩ := (e.gradeEquiv Y _).surjective b'
   have hL : W'.traceProj Y d' hY ((e.gradeEquiv Y i (W.blockAct hA.perfectPairing hX hY z i a) :
       W'.H Y) * (e.gradeEquiv Y _ b : W'.H Y)) = ((e.κ ^ (d' : ℤ) : Fˣ) : F) *
-      W.traceProj (prod X Y) (d + d') (isNonemptyEquidimensional_prod hX hY)
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + d') (isNonemptyEquidimensional_prod hX hY)
         (z * W.pull (fst X Y) a * W.pull (snd X Y) b) := by
     rw [coe_gradeEquiv, coe_gradeEquiv, ← map_mul, traceProj_equiv e htr, blockAct_spec]
   have hR : W'.traceProj Y d' hY (((((e.κ ^ (-(d : ℤ)) : Fˣ) : F) •
       W'.blockAct hA'.perfectPairing hX hY (e.equiv _ z) i (e.gradeEquiv X i a) : W'.grade Y i) :
         W'.H Y) * (e.gradeEquiv Y _ b : W'.H Y)) = ((e.κ ^ (-(d : ℤ)) : Fˣ) : F) *
       (((e.κ ^ ((d + d' : ℕ) : ℤ) : Fˣ) : F) *
-        W.traceProj (prod X Y) (d + d') (isNonemptyEquidimensional_prod hX hY)
+        W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + d') (isNonemptyEquidimensional_prod hX hY)
           (z * W.pull (fst X Y) a * W.pull (snd X Y) b)) := by
     rw [SetLike.val_smul, smul_mul_assoc, map_smul, blockAct_spec, coe_gradeEquiv, coe_gradeEquiv,
       ← e.equiv_pull, ← e.equiv_pull, ← map_mul, ← map_mul, traceProj_equiv e htr, smul_eq_mul]
@@ -119,16 +119,16 @@ theorem gradeEquiv_blockAct (htr : e.PreservesTrace)
 theorem equiv_corrClass (hγ : e.PreservesCycleClass)
     (X Y : (SmoothProjectiveScheme k).FullSubcategory)
     (d r i : ℤ) (t : Correspondence (fieldChowSituation k) X.obj.hom Y.obj.hom d r) :
-    e.equiv (prod X Y) (W.corrClass X Y d r i t) =
+    e.equiv (WeilCohomology.SmoothProjectiveScheme.prod X Y) (W.corrClass X Y d r i t) =
       ((e.κ ^ i : Fˣ) : F) • W'.corrClass X Y d r i t := by
   induction t using TensorProduct.inductionOn with
   | add t t' h h' => rw [map_add, map_add, h, h', map_add, smul_add]
   | tmul q α =>
     rw [corrClass_tmul, corrClass_tmul, map_smul, smul_comm]
     congr 1
-    change e.equiv _ ((W.cycleClassCoord (prod X Y) i _ : W.grade (prod X Y) (2 * i)) :
-      W.H (prod X Y)) = _ • ((W'.cycleClassCoord (prod X Y) i _ : W'.grade (prod X Y) (2 * i)) :
-        W'.H (prod X Y))
+    change e.equiv _ ((W.cycleClassCoord (WeilCohomology.SmoothProjectiveScheme.prod X Y) i _ : W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * i)) :
+      W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) = _ • ((W'.cycleClassCoord (WeilCohomology.SmoothProjectiveScheme.prod X Y) i _ : W'.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * i)) :
+        W'.H (WeilCohomology.SmoothProjectiveScheme.prod X Y))
     rw [← coe_gradeEquiv, e.gradeEquiv_cycleClassCoord hγ, SetLike.val_smul]
 
 /-- **`e` commutes with extension by zero.** -/

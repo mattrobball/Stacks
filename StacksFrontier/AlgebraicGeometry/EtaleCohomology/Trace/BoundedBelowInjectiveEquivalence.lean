@@ -61,18 +61,20 @@ equivalence — is
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v u
 
 namespace HomotopyCategory
 
-variable (A : Type u) [Category.{v} A] [Abelian A]
+variable (A : Type u) [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
 
 /-- The property of an object of the homotopy category of cochain complexes that it is
 strictly bounded below and all its terms are injective. -/
-def plusInjective : ObjectProperty (HomotopyCategory A (.up ℤ)) :=
-  fun K ↦ (∃ n : ℤ, CochainComplex.IsStrictlyGE K.as n) ∧ ∀ i : ℤ, Injective (K.as.X i)
+def plusInjective : CategoryTheory.ObjectProperty (HomotopyCategory A (.up ℤ)) :=
+  fun K ↦ (∃ n : ℤ, CochainComplex.IsStrictlyGE K.as n) ∧ ∀ i : ℤ, CategoryTheory.Injective (K.as.X i)
 
 /-- The category `K⁺(I)` of bounded below complexes of injective objects up to homotopy. -/
 abbrev PlusInjective := (plusInjective A).FullSubcategory
@@ -83,7 +85,7 @@ variable [HasDerivedCategory.{w} A]
 
 /-- The canonical functor `K⁺(I) ⥤ D⁺(A)`, the restriction of the localization functor. -/
 def toDerivedPlus : PlusInjective A ⥤ DerivedCategory.Plus A :=
-  ObjectProperty.lift DerivedCategory.TStructure.t.plus
+  CategoryTheory.ObjectProperty.lift DerivedCategory.TStructure.t.plus
     ((plusInjective A).ι ⋙ DerivedCategory.Qh) (by
       rintro ⟨K, ⟨n, hn⟩, _⟩
       refine ⟨n, K.as, (DerivedCategory.quotientCompQhIso A).app K.as, ?_⟩
@@ -93,26 +95,26 @@ def toDerivedPlus : PlusInjective A ⥤ DerivedCategory.Plus A :=
 private lemma nonempty_fullyFaithful_toDerivedPlus :
     Nonempty ((toDerivedPlus A ⋙ DerivedCategory.Plus.ι).FullyFaithful) := by
   change Nonempty (((plusInjective A).ι ⋙ DerivedCategory.Qh).FullyFaithful)
-  rw [Functor.FullyFaithful.nonempty_iff_map_bijective]
+  rw [CategoryTheory.Functor.FullyFaithful.nonempty_iff_map_bijective]
   rintro ⟨X, hX⟩ ⟨Y, hY⟩
   obtain ⟨I, rfl⟩ := HomotopyCategory.quotient_obj_surjective Y
   obtain ⟨n, hn⟩ := hY.1
-  let _ : ∀ n, Injective (I.X n) := hY.2
+  let _ : ∀ n, CategoryTheory.Injective (I.X n) := hY.2
   exact (CochainComplex.Qh_map_bijective_of_injective_of_plus X I ⟨n, hn⟩).comp
     (((plusInjective A).fullyFaithfulι).map_bijective _ _)
 
-private lemma essSurj_toDerivedPlus [EnoughInjectives A] :
+private lemma essSurj_toDerivedPlus [CategoryTheory.EnoughInjectives A] :
     (toDerivedPlus A).EssSurj := by
   refine ⟨fun Y ↦ ?_⟩
   obtain ⟨n, hn⟩ := Y.property
   obtain ⟨K, hK, ⟨e⟩⟩ := Y.obj.exists_iso_Q_obj_of_isGE n
   obtain ⟨R, -, hR⟩ := CochainComplex.exists_injectiveResolution_isStrictlyGE n K
-  have : IsIso (DerivedCategory.Q.map R.ι) :=
+  have : CategoryTheory.IsIso (DerivedCategory.Q.map R.ι) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso A R.ι).mpr R.quasiIso
   exact ⟨⟨(HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj R.cocomplex,
     ⟨⟨n, hR⟩, R.injective⟩⟩, ⟨(DerivedCategory.TStructure.t.plus).fullyFaithfulι.preimageIso
     ((DerivedCategory.quotientCompQhIso A).app R.cocomplex ≪≫
-      (asIso (DerivedCategory.Q.map R.ι)).symm ≪≫ e.symm)⟩⟩
+      (CategoryTheory.asIso (DerivedCategory.Q.map R.ι)).symm ≪≫ e.symm)⟩⟩
 
 /-- **Stacks 03T6, part (3).** If `A` has enough injectives and `I ⊆ A` is the additive
 subcategory of injectives, then `D⁺(A) ≅ K⁺(I)`: the canonical functor from the bounded below
@@ -122,7 +124,7 @@ an equivalence of categories. That it is an equivalence of triangulated categori
 `isTriangulated_toDerivedPlusEquivalence`. -/
 @[stacks 03T6 "(3): the equivalence of categories K⁺(I) ⥤ D⁺(A)",
   sga "4½ Etat_0 3.2.3" "(3)", sga "4½ Etat_0 3.1.4"]
-theorem isEquivalence_toDerivedPlus [EnoughInjectives A] :
+theorem isEquivalence_toDerivedPlus [CategoryTheory.EnoughInjectives A] :
     (toDerivedPlus A).IsEquivalence := by
   let hff := (Classical.choice (nonempty_fullyFaithful_toDerivedPlus A)).ofCompFaithful
   exact ⟨hff.faithful, hff.full, essSurj_toDerivedPlus A⟩
@@ -132,3 +134,4 @@ end PlusInjective
 end HomotopyCategory
 
 end CategoryTheory
+end Stacks

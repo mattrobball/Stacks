@@ -13,6 +13,7 @@ matrix algebra, so the Brauer group is trivial.
 
 @[expose] public section
 
+namespace Stacks
 namespace BrauerGroup
 
 universe u
@@ -30,3 +31,4 @@ instance instUniqueOfIsAlgClosed : Unique (BrauerGroup k) where
   uniq := eq_one_of_isAlgClosed k
 
 end BrauerGroup
+end Stacks

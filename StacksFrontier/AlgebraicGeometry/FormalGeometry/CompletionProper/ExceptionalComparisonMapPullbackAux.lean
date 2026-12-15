@@ -154,7 +154,7 @@ private lemma completionFunctor_map_quotient_unop {Z : Scheme.{u}}
 
 section Comparison
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (g : X ⟶ Y)
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (g : X ⟶ Y)
   (J : Y.IdealSheafData)
 
 /-- The pullback of a coherent module, as an object of the category of coherent modules on the
@@ -267,7 +267,7 @@ end Comparison
 /-! ### The comparison isomorphism -/
 
 /-- Pullback commutes with completion: `g^*(M^) ≅ (g^*M)^`. -/
-public def pullbackCompletionIso {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+public def pullbackCompletionIso {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (g : X ⟶ Y) (J : Y.IdealSheafData)
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf) :
     (coherentAdicPullback g J).obj ((Stacks.Algebraization.completionFunctor Y J).obj M) ≅
@@ -280,7 +280,7 @@ public def pullbackCompletionIso {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetheri
 /-- The comparison is normalised by the projections: the pullback of the `n`-th projection
 `M ⟶ M / 𝒥 ⁿ⁺¹M`, read through the comparison, is the `n`-th projection of `g^*M`. -/
 public lemma pullbackCompletionIso_hom_app_projection {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] (g : X ⟶ Y) (J : Y.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (g : X ⟶ Y) (J : Y.IdealSheafData)
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf) (n : ℕ) :
     (Scheme.Modules.pullback g).map
         (Stacks.Algebraization.completionProjection Y J M n) ≫
@@ -292,7 +292,7 @@ public lemma pullbackCompletionIso_hom_app_projection {X Y : Scheme.{u}}
 
 /-- Naturality of the comparison in the module. -/
 public lemma pullbackCompletionIso_naturality {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] (g : X ⟶ Y) (J : Y.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (g : X ⟶ Y) (J : Y.IdealSheafData)
     {M N : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf} (a : M ⟶ N) :
     ((coherentAdicPullback g J).map ((Stacks.Algebraization.completionFunctor Y J).map a)).hom ≫
         (pullbackCompletionIso g J N).hom.hom =

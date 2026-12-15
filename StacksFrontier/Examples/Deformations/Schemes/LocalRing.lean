@@ -61,9 +61,10 @@ The algebra structure on the local ring of `X` is the one induced by the structu
 * [Stacks Project, Tag 0DZM](https://stacks.math.columbia.edu/tag/0DZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -360,3 +361,4 @@ theorem localRingDeformationFunctor_map
 end Deformation.Examples
 
 end
+end Stacks

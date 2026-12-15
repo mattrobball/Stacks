@@ -69,21 +69,23 @@ the hypothesis here is `Topology.IsClosedEmbedding i.hom.base`, exactly as in St
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open TopologicalSpace
 open RingedSpaceModuleAdjunction StrictlyPerfect
 
 universe d u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {Z X : RingedSpace.{u, u}} (i : Z ⟶ X)
+variable {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X)
 
 /-- The structure sheaf of rings of a ringed space as used by the pseudo-coherence development
 and the one used by the pushforward/pullback development are the same construction. -/
-public theorem structureSheafOfRings_eq_ringSheaf (X : RingedSpace.{u, u}) :
+public theorem structureSheafOfRings_eq_ringSheaf (X : AlgebraicGeometry.RingedSpace.{u, u}) :
     StrictlyPerfect.structureSheafOfRings X = structureSheafRing X :=
   rfl
 
@@ -213,3 +215,4 @@ public def derivedPushforwardOXModFactors (hi : Topology.IsClosedEmbedding i.hom
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

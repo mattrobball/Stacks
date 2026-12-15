@@ -53,7 +53,8 @@ the two adjunctions in play, without unfolding the transport.
 
 @[expose] public section
 
-open CategoryTheory Opposite Limits MonoidalCategory CartesianMonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory Opposite Limits MonoidalCategory CartesianMonoidalCategory
 
 universe v u
 
@@ -895,3 +896,4 @@ end TwoObjects
 end
 
 end CategoryTheory.OverShriek
+end Stacks

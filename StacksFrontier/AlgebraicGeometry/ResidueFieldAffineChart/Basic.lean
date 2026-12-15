@@ -31,23 +31,25 @@ structure supplied by `letI` rather than by an instance, since a scheme can be a
 more than one way.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The canonical morphism `Spec κ(x) ⟶ X` is evaluation at `x` on global sections.** -/
-theorem Scheme.fromSpecResidueField_appTop (X : Scheme.{u}) (x : X) :
+theorem Scheme.fromSpecResidueField_appTop (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (X.fromSpecResidueField x).appTop =
-      X.Γevaluation x ≫ (Scheme.ΓSpecIso (X.residueField x)).inv := by
-  rw [Scheme.fromSpecResidueField, Scheme.Hom.comp_appTop, Scheme.fromSpecStalk_appTop]
-  simp only [Category.assoc, Scheme.Γevaluation]
-  simp [← Scheme.ΓSpecIso_inv_naturality, Scheme.evaluation]
+      X.Γevaluation x ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (X.residueField x)).inv := by
+  rw [AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.fromSpecStalk_appTop]
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.Γevaluation]
+  simp [← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, AlgebraicGeometry.Scheme.evaluation]
 
 /-- **A point whose residue field is a finite extension of the base field is closed.**
 If `f : X ⟶ Spec k` is locally of finite type and `κ(x)` is a finite `k`-module, then `{x}` is
@@ -57,30 +59,31 @@ This is the converse of the familiar direction and is what lets a closed point b
 commutative algebra: the degree bound of a residue extension is an algebraic statement, while
 being a closed point is a topological one. -/
 theorem isClosed_singleton_of_module_finite_residueField {k : Type u} [Field k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f] (x : X)
-    (h : letI := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop ≫
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
+    (h : letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop ≫
           X.Γevaluation x).hom.toAlgebra
         Module.Finite k (X.residueField x)) :
     IsClosed ({x} : Set X) := by
-  let := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop ≫
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop ≫
     X.Γevaluation x).hom.toAlgebra
   have : Module.Finite k (X.residueField x) := h
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
-  rw [isClosed_singleton_iff_locallyOfFiniteType]
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
+  rw [AlgebraicGeometry.isClosed_singleton_iff_locallyOfFiniteType]
   have hcomp : ((X.fromSpecResidueField x ≫ f).appTop).hom =
-      (Scheme.ΓSpecIso (X.residueField x)).inv.hom.comp
+      (AlgebraicGeometry.Scheme.ΓSpecIso (X.residueField x)).inv.hom.comp
         (f.appTop ≫ X.Γevaluation x).hom := by
-    rw [Scheme.Hom.comp_appTop, Scheme.fromSpecResidueField_appTop, ← Category.assoc,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Scheme.fromSpecResidueField_appTop, ← Category.assoc,
       CommRingCat.hom_comp]
-  have hft : LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := by
-    rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType), hcomp,
+  have hft : AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := by
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType), hcomp,
       RingHom.finiteType_respectsIso.cancel_right_isIso
-        (f.appTop ≫ X.Γevaluation x) (Scheme.ΓSpecIso (X.residueField x)).inv,
+        (f.appTop ≫ X.Γevaluation x) (AlgebraicGeometry.Scheme.ΓSpecIso (X.residueField x)).inv,
       ← RingHom.finiteType_respectsIso.cancel_left_isIso
-        (Scheme.ΓSpecIso (CommRingCat.of k)).inv (f.appTop ≫ X.Γevaluation x)]
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv (f.appTop ≫ X.Γevaluation x)]
     exact inferInstanceAs (Algebra.FiniteType k (X.residueField x))
-  exact locallyOfFiniteType_of_comp (X.fromSpecResidueField x) f
+  exact AlgebraicGeometry.locallyOfFiniteType_of_comp (X.fromSpecResidueField x) f
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -73,9 +73,10 @@ follows from it.
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
@@ -97,6 +98,7 @@ lemma IsDirectSummandOfFiniteFree.of_retract {F G : SheafOfModules.{0} R} (ρ : 
   rw [Category.assoc, ← Category.assoc i, hir, Category.id_comp, ρ.retract]
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {R}
 
@@ -206,3 +208,4 @@ theorem exists_isStrictlyPerfect_boundedAbove_of_approximation
 end SheafOfModules
 
 end
+end Stacks

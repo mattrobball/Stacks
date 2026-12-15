@@ -29,11 +29,13 @@ presentation of `Λ` as a directed colimit of étale `R`-algebras.
 
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 section AwayTensor
 
@@ -394,3 +396,4 @@ theorem exists_etale_algEquiv_of_strictHenselization
 end Descent
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

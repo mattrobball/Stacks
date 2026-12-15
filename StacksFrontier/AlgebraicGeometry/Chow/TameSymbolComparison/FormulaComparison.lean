@@ -72,7 +72,7 @@ extension `A ⊆ B` with a power of `𝔪` killing `B/A`, and local factorizatio
 
 @[expose] public noncomputable section
 
-open IsLocalRing Module.FiniteLength AlgebraicGeometry
+open IsLocalRing _root_.Stacks.Module.FiniteLength AlgebraicGeometry
 
 universe u v
 
@@ -191,7 +191,7 @@ theorem determinantAutomorphism_singletonQuotientMulEquiv_eq_norm_pow (q : Maxim
     {t s : B} (ht : ∀ q' : MaximalSpectrum B, q' ≠ q → t ∉ q'.asIdeal) (hs : s ∉ q.asIdeal)
     (h : IsCoprime t s) (hL : IsFiniteLength A (singletonQuotient B t)) :
     letI := Stacks.Length.isLocalHom_algebraMap_localization (A := A) q
-    (determinantAutomorphism (singletonQuotientMulEquiv (R := A) t s h) hL : ResidueField A) =
+    (AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := A) t s h) hL : ResidueField A) =
       Algebra.norm (ResidueField A)
           (residue (Localization.AtPrime q.asIdeal)
             (algebraMap B (Localization.AtPrime q.asIdeal) s)) ^
@@ -264,10 +264,10 @@ of multiplication by `y` on `B/xB` and by `x` on `B/yB`. -/
 theorem regularAlgebraSymbol_eq_of_isCoprime (x y : nonZeroDivisors B)
     (h : IsCoprime (x : B) (y : B)) :
     regularAlgebraSymbol A hdim x y =
-      (determinantAutomorphism (singletonQuotientMulEquiv (R := A) (x : B) (y : B) h)
+      (AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := A) (x : B) (y : B) h)
         (isFiniteLength_singletonQuotient hdim _
             (isRegular_iff_mem_nonZeroDivisors.mpr x.property)))⁻¹ *
-      determinantAutomorphism (singletonQuotientMulEquiv (R := A) (y : B) (x : B) h.symm)
+      AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := A) (y : B) (x : B) h.symm)
         (isFiniteLength_singletonQuotient hdim _
             (isRegular_iff_mem_nonZeroDivisors.mpr y.property)) :=
   finiteAlgebraSymbol_of_isCoprime _ _ _ _ h _ _ _
@@ -727,7 +727,7 @@ theorem regularModuleSymbol_eq_regularAlgebraSymbol {B : Type v} [CommRing B] [A
       (isRegular_iff_mem_nonZeroDivisors.mpr x.property).isSMulRegular
       (isRegular_iff_mem_nonZeroDivisors.mpr y.property).isSMulRegular
       ((Module.supportDim_self_eq_ringKrullDim A).trans hdim),
-    moduleSymbol_eq_of_ker_coker_supportDim_le_zero (Algebra.linearMap A B) x y _ _ (hsm hx)
+    AlgebraicGeometry.moduleSymbol_eq_of_ker_coker_supportDim_le_zero (Algebra.linearMap A B) x y _ _ (hsm hx)
       (hsm hy) _ hdimB hker hcoker,
     moduleSymbol_eq_finiteAlgebraSymbol hdimB x y (hsm hx) (hsm hy)
       (isRegular_iff_mem_nonZeroDivisors.mpr hx) (isRegular_iff_mem_nonZeroDivisors.mpr hy)]
@@ -747,7 +747,7 @@ theorem regularModuleSymbol_eq_tameSymbolValue (hdim : ringKrullDim A = 1)
       regularModuleSymbol_eq_one_of_isUnit hdim x y hu.1 hu.2]
   have hnu : ¬ ∀ i, IsUnit (![(x : A), (y : A)] i) := fun h ↦
     hu ⟨by simpa using h 0, by simpa using h 1⟩
-  obtain ⟨B, _, _, ⟨P⟩⟩ := exists_tameSymbolPreparation_of_ringKrullDim_eq_one (le_refl 2)
+  obtain ⟨B, _, _, ⟨P⟩⟩ := AlgebraicGeometry.exists_tameSymbolPreparation_of_ringKrullDim_eq_one (le_refl 2)
     ![(x : A), (y : A)]
     (fun k ↦ by fin_cases k <;> simpa using isRegular_iff_mem_nonZeroDivisors.mpr (by simp))
     hnu hdim

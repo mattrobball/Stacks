@@ -21,27 +21,29 @@ isomorphism: condition (2) of [Stacks, Tag 0E2T] holds for `θ`.
   criterion.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite StrictlyPerfect
+open _root_.CategoryTheory Opposite StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
 
 /-- **The map that a generator of `Hom(Δ_*𝒪_X, E)` defines is invertible** as soon as
 `R𝓗om(Δ_*𝒪_X, E) ≅ Δ_*𝒪_X`: the formal criterion `CategoryTheory.isIso_curry_symm_mul_comp`
 at the tensor–internal-hom bijection of Stacks 08DI, with the section `a ↦ a ⊗ 1` of the
 derived multiplication. -/
 theorem isIso_diagonalAction_of_isRankOneHom (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (_h : IsRankOneHom D.diagonalObject (D.derivedPullbackProj K))
+    (_h : CategoryTheory.IsRankOneHom D.diagonalObject (D.derivedPullbackProj K))
     (θ : D.diagonalObject ⟶ D.derivedPullbackProj K)
     (hθ : Function.Bijective (fun c : D.diagonalObject ⟶ D.diagonalObject => c ≫ θ))
     (ψ : D.diagonalObject ≅
@@ -58,7 +60,7 @@ theorem isIso_diagonalAction_of_isRankOneHom (K : DerivedCategory (OXMod.{u, u} 
             (D.derivedPullbackProj K) g :=
     fun c g => Stacks.SheafOfModules.derivedSheafHomTensorEquiv_naturality_source D.W.sheaf
       _ _ c g
-  have key := isIso_curry_symm_mul_comp_of_addEquiv
+  have key := CategoryTheory.isIso_curry_symm_mul_comp_of_addEquiv
     ((Stacks.SheafOfModules.derivedTensor D.W.sheaf).flip.obj D.diagonalObject)
     (fun Z => Stacks.SheafOfModules.derivedSheafHomTensorEquiv D.W.sheaf Z D.diagonalObject
       (D.derivedPullbackProj K)) hcurry
@@ -73,3 +75,4 @@ theorem isIso_diagonalAction_of_isRankOneHom (K : DerivedCategory (OXMod.{u, u} 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

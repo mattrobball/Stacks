@@ -67,9 +67,9 @@ variable (X : Scheme.{u}) (ι : Type u) [Finite ι]
 are universal for a pairwise-commuting degree-one generator of `𝒪_X^ι`, so each descends to
 the other. -/
 def symmetricAlgebraFreeDesc : SheafOfModules.GradedAlgebra.UnitalHom
-    (Scheme.Modules.symmetricAlgebra X (Stacks.SymGraded.freeModule (X := X) ι))
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X (Stacks.SymGraded.freeModule (X := X) ι))
     (Stacks.Coherent.polyAlgebra X ι) :=
-  (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X
+  (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X
       (Stacks.SymGraded.freeModule (X := X) ι)).isUniversal.desc _ _
     (SheafOfModules.isSymmetricAlgebra_sheafifiedSymmetricAlgebra
       (Opens.grothendieckTopology ↥X)
@@ -80,7 +80,7 @@ def symmetricAlgebraFreeDesc : SheafOfModules.GradedAlgebra.UnitalHom
 instance isIso_symmetricAlgebraFreeDesc_app (n : ℤ) :
     IsIso ((symmetricAlgebraFreeDesc X ι).app n) :=
   inferInstanceAs (IsIso
-    (((Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X
+    (((AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X
         (Stacks.SymGraded.freeModule (X := X) ι)).isUniversal.pieceIso
       (SheafOfModules.isSymmetricAlgebra_sheafifiedSymmetricAlgebra
         (Opens.grothendieckTopology ↥X)
@@ -99,9 +99,9 @@ theorem surjective_symmetricAlgebraFreeDesc_app (n : ℤ) (W : (Opens ↥X)ᵒ�
 sections in every degree, so it transports. -/
 instance isCommutative_symmetricAlgebraFree :
     (Stacks.Coherent.polyAlgebra X ι).IsCommutative :=
-  letI : (Scheme.Modules.symmetricAlgebra X
+  letI : (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X
       (Stacks.SymGraded.freeModule (X := X) ι)).IsCommutative :=
-    ⟨Scheme.Modules.symmetricAlgebra_mul_comm X _⟩
+    ⟨AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X _⟩
   SheafOfModules.GradedAlgebra.UnitalHom.isCommutative_of_surjective
     (symmetricAlgebraFreeDesc X ι) (surjective_symmetricAlgebraFreeDesc_app X ι)
 
@@ -130,7 +130,7 @@ theorem isNoetherianRing_total_symmetricAlgebraFree {V : X.Opens} (hV : IsAffine
     isNoetherianRing_of_ringEquiv (MvPolynomial ι Γ(X, V))
       (SymmetricAlgebra.equivMvPolynomial b).symm.toRingEquiv
   have : IsNoetherianRing
-      ((Scheme.Modules.symmetricAlgebra X
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X
         (Stacks.SymGraded.freeModule (X := X) ι)).toPresheafGradedAlgebra.Total (op V)) :=
     isNoetherianRing_of_ringEquiv
       (SymmetricAlgebra Γ(X, V) Γ(Stacks.SymGraded.freeModule (X := X) ι, V))

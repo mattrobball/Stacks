@@ -135,7 +135,7 @@ ring generated in degree one. -/
   ega "II 8.6.4" "partial",
   ega "III 2.3.4" "(i)"]
 theorem isInvertibleModule_twistingSheaf (d : ℤ) :
-    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 d) :=
+    Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d) :=
   Stacks.AlgebraicGeometry.TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin 𝒜
     (adjoin_degreeOne_eq_top 𝒜 x hx hgen) d
 
@@ -163,7 +163,7 @@ theorem commonDegreeCover_degree : (commonDegreeCover 𝒜 x hx hgen).degree = 1
 invertible. -/
 theorem isAmple_twistingSheaf_one :
     letI := isInvertibleModule_twistingSheaf 𝒜 x hx hgen 1
-    Stacks.Ample.IsAmple (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) :=
+    Stacks.Ample.IsAmple (AlgebraicGeometry.Proj 𝒜) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) :=
   let := isInvertibleModule_twistingSheaf 𝒜 x hx hgen 1
   let := compactSpace 𝒜 x hgen
   Stacks.ProjectiveSpace.isAmple_twistingSheaf_of_commonDegreeCover 𝒜
@@ -173,10 +173,10 @@ theorem isAmple_twistingSheaf_one :
 theorem isQuotientOfNegativeTwists :
     letI := isInvertibleModule_twistingSheaf 𝒜 x hx hgen 1
     Stacks.AmpleGlobalGeneration.IsQuotientOfNegativeTwists (AlgebraicGeometry.Proj 𝒜)
-      (twistingSheaf 𝒜 1) :=
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) :=
   let := isInvertibleModule_twistingSheaf 𝒜 x hx hgen 1
   Stacks.AmpleLocalGeneration.isQuotientOfNegativeTwists_of_isAmple
-    (X := AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1)
+    (X := AlgebraicGeometry.Proj 𝒜) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)
     (isAmple_twistingSheaf_one 𝒜 x hx hgen)
 
 omit hx in
@@ -190,7 +190,7 @@ theorem isNoetherian_proj [IsNoetherianRing (𝒜 0)] :
 `A(d)` on `Proj` of a Noetherian graded ring. -/
 @[ega "III 2.3.4" "special case"]
 theorem isCoherent_twistingSheaf [IsNoetherianRing (𝒜 0)] (d : ℤ) :
-    _root_.SheafOfModules.IsCoherent (twistingSheaf 𝒜 d) :=
+    Root.SheafOfModules.IsCoherent (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d) :=
   have := isNoetherianRing 𝒜 x hgen
   AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistingSheaf 𝒜
     (adjoin_degreeOne_eq_top 𝒜 x hx hgen) d
@@ -201,9 +201,9 @@ target of an epimorphism from a finite direct sum `⨁_{j = 1, …, r} 𝒪(d_j)
 The ample machine supplies this for `𝒪(1)` ample and invertible, and the tensor powers of `𝒪(1)`
 are the twisting sheaves. -/
 theorem exists_epi_coproduct_twistingSheaf
-    (F : (AlgebraicGeometry.Proj 𝒜).Modules) (hF : _root_.SheafOfModules.IsCoherent F) :
+    (F : (AlgebraicGeometry.Proj 𝒜).Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ (r : ℕ) (d : Fin r → ℤ),
-      ∃ φ : (∐ fun j : Fin r => twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ :=
+      ∃ φ : (∐ fun j : Fin r => AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ :=
   let := isInvertibleModule_twistingSheaf 𝒜 x hx hgen 1
   open Stacks.AlgebraicGeometry.ProjTwistPowers in
   exists_epi_coproduct_twistingSheaf_of_isCoherent_of_adjoin 𝒜

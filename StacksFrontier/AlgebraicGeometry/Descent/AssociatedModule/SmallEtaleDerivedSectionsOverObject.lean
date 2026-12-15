@@ -175,9 +175,10 @@ in general, and a tag is not restated at an instance.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.Localization (sectionsOverObject)
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
   (homotopySections exists_quasiIso_isKInjective_sheafOfModules)
@@ -200,7 +201,7 @@ for a ringed site with its three universes collapsed, written out at
 abbrev sectionsOverObjectForget (U : SmallEtale B S hS) :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O) ⥤
       AddCommGrpCat.{u} :=
-  SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O)
+  _root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O)
       (op U) ⋙
     forget₂ (ModuleCat.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).obj.obj (op U)))
@@ -216,7 +217,7 @@ operation on presheaves is precomposition with the opposite of
 `AlgebraicGeometry.SmallEtale.opensToSmallEtale`, and restricting the scalars along the structure
 map leaves the underlying abelian group alone. -/
 theorem restrictModuleOfSheaf_comp_sectionsOverObject (V : S.Opens) :
-    restrictModuleOfSheaf B S hS ⋙ sectionsOverObject S.zariskiRingedSite V =
+    restrictModuleOfSheaf B S hS ⋙ sectionsOverObject (AlgebraicGeometry.Scheme.zariskiRingedSite S) V =
       sectionsOverObjectForget B S hS ((opensToSmallEtale B S hS).obj V) := rfl
 
 section FreeDerivedCategory
@@ -281,11 +282,11 @@ def derivedSectionsOverObjectRestrictModuleIso (V : S.Opens) :
     derivedSectionsOverObject.{w} B S hS ((opensToSmallEtale B S hS).obj V) ≅
       derivedRestrictModule.{w, w} B S hS ⋙
         Stacks.DerivedFunctor.totalRightDerived
-          (SheafOfModules.evaluation.{u} S.ringCatSheaf (op V) ⋙
+          (_root_.SheafOfModules.evaluation.{u} S.ringCatSheaf (op V) ⋙
             forget₂ (ModuleCat.{u} (S.ringCatSheaf.obj.obj (op V))) AddCommGrpCat.{u}) :=
   (Stacks.Cohomology.LerayUnbounded.derivedCompIsoOfComputes
     (restrictModuleOfSheaf B S hS)
-    (SheafOfModules.evaluation.{u} S.ringCatSheaf (op V) ⋙
+    (_root_.SheafOfModules.evaluation.{u} S.ringCatSheaf (op V) ⋙
       forget₂ (ModuleCat.{u} (S.ringCatSheaf.obj.obj (op V))) AddCommGrpCat.{u})
     _ (Iso.refl _) (computesSecond_restrictModule B S hS _)).symm
 
@@ -302,7 +303,7 @@ def cohomologyOverObjectRestrictModuleIso (V : S.Opens) (i : ℤ) :
         DerivedCategory.homologyFunctor AddCommGrpCat.{u} i ≅
       derivedRestrictModule.{w, w} B S hS ⋙
         Stacks.DerivedFunctor.totalRightDerived
-          (SheafOfModules.evaluation.{u} S.ringCatSheaf (op V) ⋙
+          (_root_.SheafOfModules.evaluation.{u} S.ringCatSheaf (op V) ⋙
             forget₂ (ModuleCat.{u} (S.ringCatSheaf.obj.obj (op V))) AddCommGrpCat.{u}) ⋙
         DerivedCategory.homologyFunctor AddCommGrpCat.{u} i :=
   Functor.isoWhiskerRight (derivedSectionsOverObjectRestrictModuleIso.{w} B S hS V)
@@ -333,7 +334,7 @@ theorem hasRightDerivedFunctor_moduleSections (U : SmallEtale B S hS) :
       (structureSheaf B S hS) U).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} (structureSheaf B S hS)) (ComplexShape.up ℤ)) :=
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
     (homotopySections.{u + 1, u, u, u} (structureSheaf B S hS) U)
     (exists_quasiIso_isKInjective_sheafOfModules (structureSheaf B S hS))).1
@@ -359,16 +360,16 @@ are isomorphic but not equal — they are not even definitionally equal, their v
 differing in the object slot — and a module over one is only a module over the other after
 transport. -/
 theorem restrictModuleOfSheaf_comp_moduleSections (V : S.Opens) :
-    SheafOfModules.evaluation.{u} (structureSheaf B S hS)
+    _root_.SheafOfModules.evaluation.{u} (structureSheaf B S hS)
           (op ((opensToSmallEtale B S hS).obj V)) ⋙
         ModuleCat.restrictScalars.{u} ((structureMap B S hS).hom.app (op V)).hom =
-      restrictModuleOfSheaf B S hS ⋙ SheafOfModules.evaluation.{u} S.ringCatSheaf (op V) := rfl
+      restrictModuleOfSheaf B S hS ⋙ _root_.SheafOfModules.evaluation.{u} S.ringCatSheaf (op V) := rfl
 
 /-- Module-valued sections at `ε(V)` followed by the restriction of scalars along the structure
 map of `ε` is additive: on a morphism both functors act by acting on the underlying map of
 presheaves, and restricting scalars leaves that map alone. -/
 instance additive_moduleSections_comp_restrictScalars (V : S.Opens) :
-    (SheafOfModules.evaluation.{u} (structureSheaf B S hS)
+    (_root_.SheafOfModules.evaluation.{u} (structureSheaf B S hS)
           (op ((opensToSmallEtale B S hS).obj V)) ⋙
         ModuleCat.restrictScalars.{u} ((structureMap B S hS).hom.app (op V)).hom).Additive where
   map_add := by intros; rfl
@@ -403,14 +404,14 @@ the orientation in which the underived statement is an equality; see
 def derivedModuleSectionsRestrictModuleIso (V : S.Opens)
     [HasDerivedCategory.{w} (ModuleCat.{u} (S.ringCatSheaf.obj.obj (op V)))] :
     Stacks.DerivedFunctor.totalRightDerived
-        (SheafOfModules.evaluation.{u} (structureSheaf B S hS)
+        (_root_.SheafOfModules.evaluation.{u} (structureSheaf B S hS)
             (op ((opensToSmallEtale B S hS).obj V)) ⋙
           ModuleCat.restrictScalars.{u} ((structureMap B S hS).hom.app (op V)).hom) ≅
       derivedRestrictModule.{w, w} B S hS ⋙
         Stacks.DerivedFunctor.totalRightDerived
-          (SheafOfModules.evaluation.{u} S.ringCatSheaf (op V)) :=
+          (_root_.SheafOfModules.evaluation.{u} S.ringCatSheaf (op V)) :=
   (Stacks.Cohomology.LerayUnbounded.derivedCompIsoOfComputes
-    (restrictModuleOfSheaf B S hS) (SheafOfModules.evaluation.{u} S.ringCatSheaf (op V))
+    (restrictModuleOfSheaf B S hS) (_root_.SheafOfModules.evaluation.{u} S.ringCatSheaf (op V))
     _ (Iso.refl _) (computesSecond_restrictModule B S hS _)).symm
 
 end ModuleValued
@@ -459,11 +460,11 @@ sheaf of an object of `D(𝒪_S)` is the sheafification of its cohomology preshe
 def higherDirectImageIsoSheafifyCohomologyPresheafRestrictModule (i : ℤ) :
     derivedRestrictModule.{u + 1, u + 1} B S hS ⋙
         DerivedCategory.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf) i ≅
-      derivedRestrictModule.{u + 1, u + 1} B S hS ⋙ derivedSectionsPresheaf S.zariskiRingedSite ⋙
+      derivedRestrictModule.{u + 1, u + 1} B S hS ⋙ derivedSectionsPresheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S) ⋙
         DerivedCategory.homologyFunctor (PresheafOfModules.{u} S.ringCatSheaf.obj) i ⋙
         PresheafOfModules.sheafification (𝟙 S.ringCatSheaf.obj) :=
   (Functor.isoWhiskerLeft (derivedRestrictModule.{u + 1, u + 1} B S hS)
-    (sheafificationCohomologyPresheafIso S.zariskiRingedSite i)).symm
+    (sheafificationCohomologyPresheafIso (AlgebraicGeometry.Scheme.zariskiRingedSite S) i)).symm
 
 /-- **The clause of Stacks 0D6I on values on objects of the target site, at `ε`.**  The value on
 an open `V` of `S` of the cohomology presheaf of `Rε_* K` is the hypercohomology
@@ -473,16 +474,16 @@ This is Stacks 0BKV on the small Zariski site of `S` —
 `Stacks.Cohomology.SiteCohomologyPresheaf.cohomologyPresheafEvaluationIso` — composed with
 `Rε_*`. -/
 def cohomologyPresheafEvaluationRestrictModuleIso (V : S.Opens) (i : ℤ) :
-    derivedRestrictModule.{u + 1, u + 1} B S hS ⋙ derivedSectionsPresheaf S.zariskiRingedSite ⋙
+    derivedRestrictModule.{u + 1, u + 1} B S hS ⋙ derivedSectionsPresheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S) ⋙
         DerivedCategory.homologyFunctor (PresheafOfModules.{u} S.ringCatSheaf.obj) i ⋙
         PresheafOfModules.evaluation S.ringCatSheaf.obj (Opposite.op V) ⋙
         forget₂ (ModuleCat.{u} (S.ringCatSheaf.obj.obj (Opposite.op V))) AddCommGrpCat.{u} ≅
       derivedRestrictModule.{u + 1, u + 1} B S hS ⋙
-        @Stacks.Cohomology.Localization.derivedSectionsOverObject S.zariskiRingedSite V
+        @Stacks.Cohomology.Localization.derivedSectionsOverObject (AlgebraicGeometry.Scheme.zariskiRingedSite S) V
           (inferInstance : HasDerivedCategory.{u + 1} (SheafOfModules.{u} S.ringCatSheaf)) _ ⋙
         DerivedCategory.homologyFunctor AddCommGrpCat.{u} i :=
   Functor.isoWhiskerLeft (derivedRestrictModule.{u + 1, u + 1} B S hS)
-    (cohomologyPresheafEvaluationIso S.zariskiRingedSite V i)
+    (cohomologyPresheafEvaluationIso (AlgebraicGeometry.Scheme.zariskiRingedSite S) V i)
 
 /-- **The clause of Stacks 0D6I on values read on the source site, at `ε`.**  The value on an
 open `V` of `S` of the cohomology presheaf of `Rε_* K` is the hypercohomology `H^i(ε(V), K)` over
@@ -492,7 +493,7 @@ the source displays.
 It is `H^i(V, Rε_* K)` by Stacks 0BKV on the small Zariski site, and that is `H^i(ε(V), K)` by
 the displayed equality `cohomologyOverObjectRestrictModuleIso`. -/
 def cohomologyPresheafSourceValueRestrictModuleIso (V : S.Opens) (i : ℤ) :
-    derivedRestrictModule.{u + 1, u + 1} B S hS ⋙ derivedSectionsPresheaf S.zariskiRingedSite ⋙
+    derivedRestrictModule.{u + 1, u + 1} B S hS ⋙ derivedSectionsPresheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S) ⋙
         DerivedCategory.homologyFunctor (PresheafOfModules.{u} S.ringCatSheaf.obj) i ⋙
         PresheafOfModules.evaluation S.ringCatSheaf.obj (Opposite.op V) ⋙
         forget₂ (ModuleCat.{u} (S.ringCatSheaf.obj.obj (Opposite.op V))) AddCommGrpCat.{u} ≅
@@ -522,12 +523,12 @@ morphism only because the small étale site has its objects one universe up. -/
 def cohomologySheavesOfDerivedRestrictModule (i : ℤ) :
     (derivedRestrictModule.{u + 1, u + 1} B S hS ⋙
           DerivedCategory.homologyFunctor (SheafOfModules.{u} S.ringCatSheaf) i ≅
-        derivedRestrictModule.{u + 1, u + 1} B S hS ⋙ derivedSectionsPresheaf S.zariskiRingedSite ⋙
+        derivedRestrictModule.{u + 1, u + 1} B S hS ⋙ derivedSectionsPresheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S) ⋙
           DerivedCategory.homologyFunctor (PresheafOfModules.{u} S.ringCatSheaf.obj) i ⋙
           PresheafOfModules.sheafification (𝟙 S.ringCatSheaf.obj)) ×
       (∀ V : S.Opens,
           derivedRestrictModule.{u + 1, u + 1} B S hS ⋙
-              derivedSectionsPresheaf S.zariskiRingedSite ⋙
+              derivedSectionsPresheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S) ⋙
               DerivedCategory.homologyFunctor (PresheafOfModules.{u} S.ringCatSheaf.obj) i ⋙
               PresheafOfModules.evaluation S.ringCatSheaf.obj (Opposite.op V) ⋙
               forget₂ (ModuleCat.{u} (S.ringCatSheaf.obj.obj (Opposite.op V)))
@@ -536,13 +537,13 @@ def cohomologySheavesOfDerivedRestrictModule (i : ℤ) :
               DerivedCategory.homologyFunctor AddCommGrpCat.{u} i) ×
       (∀ V : S.Opens,
           derivedRestrictModule.{u + 1, u + 1} B S hS ⋙
-              derivedSectionsPresheaf S.zariskiRingedSite ⋙
+              derivedSectionsPresheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S) ⋙
               DerivedCategory.homologyFunctor (PresheafOfModules.{u} S.ringCatSheaf.obj) i ⋙
               PresheafOfModules.evaluation S.ringCatSheaf.obj (Opposite.op V) ⋙
               forget₂ (ModuleCat.{u} (S.ringCatSheaf.obj.obj (Opposite.op V)))
                 AddCommGrpCat.{u} ≅
             derivedRestrictModule.{u + 1, u + 1} B S hS ⋙
-              @Stacks.Cohomology.Localization.derivedSectionsOverObject S.zariskiRingedSite V
+              @Stacks.Cohomology.Localization.derivedSectionsOverObject (AlgebraicGeometry.Scheme.zariskiRingedSite S) V
                 (inferInstance : HasDerivedCategory.{u + 1} (SheafOfModules.{u} S.ringCatSheaf)) _ ⋙
               DerivedCategory.homologyFunctor AddCommGrpCat.{u} i) :=
   ⟨higherDirectImageIsoSheafifyCohomologyPresheafRestrictModule B S hS i,
@@ -554,3 +555,4 @@ end StandardDerivedCategory
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

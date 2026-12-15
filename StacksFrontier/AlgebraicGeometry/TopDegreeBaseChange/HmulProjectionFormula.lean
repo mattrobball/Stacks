@@ -62,7 +62,7 @@ the conversion is stated as `hkey` with its type written out and used as a rewri
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.IntegralTransformQcoh
+open _root_.Stacks.AlgebraicGeometry.IntegralTransformQcoh
 open Stacks.AlgebraicGeometry.ProjectionFormula
 open Stacks.RingedSpace
 open scoped CategoryTheory.Prod

@@ -245,7 +245,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -269,7 +269,7 @@ Both factors are normalizations: `Stacks.Algebraization.completionProjection_com
 the projection as the quotient projection of `f_*𝓕`, and
 `Stacks.Coherent.directImageQuotientComparison_π` is the defining property of `δ`. -/
 public theorem completionProjection_comp_directImageQuotientComparison {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f] (K : Y.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f] (K : Y.IdealSheafData)
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) (n : ℕ) :
     completionProjection Y K (properPushforwardCoherent f F) n ≫
         (eqToHom (completionFunctor_obj Y K (properPushforwardCoherent f F) n) ≫
@@ -326,8 +326,8 @@ composite of the quotient projection of `𝓕₂` with `χ`.
 
 `χ` is not assumed to be an isomorphism, nor `ν` to be a base-change comparison: the computation
 carries them along. -/
-public theorem completionProjection_comp_levelComparison {X₂ Y₂ : Scheme.{u}} [IsNoetherian X₂]
-    [IsNoetherian Y₂] (f₂ : X₂ ⟶ Y₂) [IsProper f₂] (K₂ : Y₂.IdealSheafData)
+public theorem completionProjection_comp_levelComparison {X₂ Y₂ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X₂]
+    [AlgebraicGeometry.IsNoetherian Y₂] (f₂ : X₂ ⟶ Y₂) [IsProper f₂] (K₂ : Y₂.IdealSheafData)
     (F₂ : AlgebraicGeometry.SheafOfModules.CoherentModules X₂.ringCatSheaf) (n : ℕ)
     {W : X₂.Modules} (χ : idealPowerQuotient (K₂.comap f₂) (n + 1) F₂.obj ⟶ W)
     {T : Y₂.Modules} (ν : (Scheme.Modules.pushforward f₂).obj W ⟶ T) {P : F₂.obj ⟶ W}
@@ -382,7 +382,7 @@ right-hand side.
 No relation between `ι`, `θ`, `μ`, `χ`, `ν` and `P` beyond these four equations is used, and
 none of `ι`, `θ`, `χ`, `ν` is assumed to be an isomorphism. -/
 public theorem completedComparison_comp_directImageQuotientComparison {X Y X₂ Y₂ : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] [IsNoetherian X₂] [IsNoetherian Y₂] (f : X ⟶ Y)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian X₂] [AlgebraicGeometry.IsNoetherian Y₂] (f : X ⟶ Y)
     [IsProper f] (g : Y₂ ⟶ Y) (f₂ : X₂ ⟶ Y₂) [IsProper f₂] (K : Y.IdealSheafData)
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (F₂ : AlgebraicGeometry.SheafOfModules.CoherentModules X₂.ringCatSheaf) (n : ℕ)
@@ -444,7 +444,7 @@ public theorem completedComparison_comp_directImageQuotientComparison {X Y X₂ 
 section Squares
 
 variable (B : Type u) [CommRing B] [IsNoetherianRing B] (J : Ideal B) {X' : Scheme.{u}}
-  [IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
+  [AlgebraicGeometry.IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
 
 omit [AlgebraicGeometry.IsNoetherian X'] in
@@ -593,9 +593,9 @@ public theorem adicBaseChangeCompletedComparison_directImageQuotientComparison (
               ((adicIdealSheaf B J).comap (adicCompletionSpecMap B J)) (n + 1)
               (adicBaseChangeCoherent B J π 𝓕).obj) ≫
           adicBaseChangeLevelComparison B J π 𝓕 n := by
-  have : 𝓕.obj.IsCoherent := 𝓕.property
+  have : (Root.SheafOfModules.IsCoherent 𝓕.obj) := 𝓕.property
   have : 𝓕.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent _
-  have : (idealPowerQuotient ((adicIdealSheaf B J).comap π) (n + 1) 𝓕.obj).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (idealPowerQuotient ((adicIdealSheaf B J).comap π) (n + 1) 𝓕.obj)) :=
     (coherentAnnihilatedBy_idealPowerQuotient ((adicIdealSheaf B J).comap π) n 𝓕.obj
       𝓕.property).1
   have : (idealPowerQuotient ((adicIdealSheaf B J).comap π) (n + 1) 𝓕.obj).IsQuasicoherent :=
@@ -1122,9 +1122,9 @@ public theorem adicBaseChangeDirectImageComparison_square
       (Scheme.Modules.pullback (adicCompletionSpecMap B J)).map
         ((directImageComparison π (adicIdealSheaf B J) G 𝓕 β).app (op n) ≫
           eqToHom (pushforward_completion_obj π (adicIdealSheaf B J) 𝓕 n)) := by
-  have : 𝓕.obj.IsCoherent := 𝓕.property
+  have : (Root.SheafOfModules.IsCoherent 𝓕.obj) := 𝓕.property
   have : 𝓕.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent _
-  have : (idealPowerQuotient ((adicIdealSheaf B J).comap π) (n + 1) 𝓕.obj).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (idealPowerQuotient ((adicIdealSheaf B J).comap π) (n + 1) 𝓕.obj)) :=
     (coherentAnnihilatedBy_idealPowerQuotient ((adicIdealSheaf B J).comap π) n 𝓕.obj
       𝓕.property).1
   have : (idealPowerQuotient ((adicIdealSheaf B J).comap π) (n + 1) 𝓕.obj).IsQuasicoherent :=

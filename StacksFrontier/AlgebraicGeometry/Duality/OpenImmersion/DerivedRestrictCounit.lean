@@ -86,18 +86,18 @@ variable {C₁ C₂ D₁ D₂ : Type*} [Category* C₁] [Category* C₂] [Catego
 /-- The comparison `(F ⋙ L₁) ⋙ G' ⟶ L₂ ⋙ 𝟭 D₂` whose descent along `L₂` is
 `CategoryTheory.Adjunction.derivedε`: the underived counit, read through the comparison `α` for
 the left derived functor. -/
-private def derivedεSrc : (F ⋙ L₁) ⋙ G' ⟶ L₂ ⋙ 𝟭 D₂ :=
+private def _root_.Stacks.CategoryTheory.Adjunction.derivedεSrc : (F ⋙ L₁) ⋙ G' ⟶ L₂ ⋙ 𝟭 D₂ :=
   (Functor.associator _ _ _).hom ≫ whiskerLeft F α ≫ (Functor.associator _ _ _).inv ≫
     whiskerRight adj.counit _ ≫ L₂.leftUnitor.hom ≫ L₂.rightUnitor.inv
 
-private lemma derivedε_eq_rightDerivedDesc :
+private lemma _root_.Stacks.CategoryTheory.Adjunction.derivedε_eq_rightDerivedDesc :
     adj.derivedε W₂ α β = (F' ⋙ G').rightDerivedDesc
-      (whiskerRight β G' ≫ (Functor.associator _ _ _).hom) W₂ (𝟭 D₂) (derivedεSrc adj α) :=
+      (whiskerRight β G' ≫ (Functor.associator _ _ _).hom) W₂ (𝟭 D₂) (Stacks.CategoryTheory.Adjunction.derivedεSrc adj α) :=
   rfl
 
-private lemma derivedεSrc_app (X : C₂) :
-    (derivedεSrc adj α).app X = α.app (F.obj X) ≫ L₂.map (adj.counit.app X) := by
-  simp [derivedεSrc]
+private lemma _root_.Stacks.CategoryTheory.Adjunction.derivedεSrc_app (X : C₂) :
+    (Stacks.CategoryTheory.Adjunction.derivedεSrc adj α).app X = α.app (F.obj X) ≫ L₂.map (adj.counit.app X) := by
+  simp [Stacks.CategoryTheory.Adjunction.derivedεSrc]
 
 /-- **The counit of a derived adjunction is invertible when the underived one is.** Let
 `adj : G ⊣ F` be an adjunction, let `G'` be a left derived functor of `G` with comparison `α` and
@@ -110,16 +110,16 @@ adjunction; equivalently, `F'` is fully faithful.
 The derived counit is by construction the descent of `α` followed by the underived counit, so
 under these hypotheses it descends an isomorphism; the identity functor is then a second right
 derived functor of the same functor, and uniqueness of right derived functors does the rest. -/
-lemma isIso_derivedε [IsIso α] [IsIso adj.counit] : IsIso (adj.derivedε W₂ α β) := by
-  have happ : ∀ X : C₂, IsIso ((derivedεSrc adj α).app X) := fun X => by
+lemma _root_.Stacks.CategoryTheory.Adjunction.isIso_derivedε [IsIso α] [IsIso adj.counit] : IsIso (adj.derivedε W₂ α β) := by
+  have happ : ∀ X : C₂, IsIso ((Stacks.CategoryTheory.Adjunction.derivedεSrc adj α).app X) := fun X => by
     have : IsIso (α.app (F.obj X)) := NatIso.isIso_app_of_isIso α _
     have : IsIso (adj.counit.app X) := NatIso.isIso_app_of_isIso adj.counit X
-    rw [derivedεSrc_app]
+    rw [Stacks.CategoryTheory.Adjunction.derivedεSrc_app]
     infer_instance
-  have : IsIso (derivedεSrc adj α) := NatIso.isIso_of_isIso_app _
-  rw [derivedε_eq_rightDerivedDesc,
+  have : IsIso (Stacks.CategoryTheory.Adjunction.derivedεSrc adj α) := NatIso.isIso_of_isIso_app _
+  rw [Stacks.CategoryTheory.Adjunction.derivedε_eq_rightDerivedDesc,
     ← Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc]
-  exact Functor.isRightDerivedFunctor_of_inverts W₂ (𝟭 D₂) (asIso (derivedεSrc adj α)).symm
+  exact Functor.isRightDerivedFunctor_of_inverts W₂ (𝟭 D₂) (asIso (Stacks.CategoryTheory.Adjunction.derivedεSrc adj α)).symm
 
 end CategoryTheory.Adjunction
 
@@ -132,7 +132,7 @@ variable {C₁ : Type*} [Category* C₁] [Abelian C₁] {C₂ : Type*} [Category
 `adj.counit` is. -/
 private lemma isIso_mapHomologicalComplex_counit (adj : F ⊣ G) [IsIso adj.counit]
     {ι : Type*} (c : ComplexShape ι) :
-    IsIso (adj.mapHomologicalComplex c).counit :=
+    IsIso ((CategoryTheory.Adjunction.mapHomologicalComplex adj c)).counit :=
   (NatIso.mapHomologicalComplex (asIso adj.counit) c).isIso_hom
 
 /-- **The counit of an adjunction read on homotopy categories is invertible when the underived
@@ -179,7 +179,7 @@ theorem isIso_derivedAdjunction_counit [IsIso adj.counit] :
     dsimp only [derivedAdjunction]
     rw [Adjunction.derived_counit]
   rw [hcounit]
-  exact Adjunction.isIso_derivedε _ _ _ _
+  exact CategoryTheory.Adjunction.isIso_derivedε _ _ _ _
 
 end
 

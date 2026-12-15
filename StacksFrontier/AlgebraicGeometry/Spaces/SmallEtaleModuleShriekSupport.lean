@@ -64,6 +64,7 @@ no smallness hypothesis, and the two indexings are identified by
 * [Stacks Project, Tag 0798](https://stacks.math.columbia.edu/tag/0798)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -71,13 +72,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The fibre at the point of the site and the set-valued geometric stalk -/
 
@@ -164,7 +166,7 @@ theorem cohomologySupportedOn_mapDerivedCategory_etaleModuleLowerShriek
     CohomologySupportedOn B S hS Y.obj Y.property T
       ((etaleModuleLowerShriek B S hS f hf).mapDerivedCategory.obj K) := by
   intro i
-  have he := ((etaleModuleLowerShriek B S hS f hf).mapDerivedCategoryHomologyIso i).app K
+  have he := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleLowerShriek B S hS f hf) i)).app K
   have h2 : supportOfSheaf B S hS Y.obj
         ((SheafOfModules.toSheaf (etaleRingSheaf B S hS Y)).obj
           ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).obj
@@ -183,3 +185,4 @@ end Shriek
 end AlgebraicGeometry.Space
 
 end
+end Stacks

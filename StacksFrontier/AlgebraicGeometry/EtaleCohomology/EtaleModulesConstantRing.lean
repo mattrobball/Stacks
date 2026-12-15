@@ -96,7 +96,7 @@ abbrev etaleModuleForgetAb :
 def etaleModuleSheafEquivalence :
     EtaleModules.{u, r} Λ X ≌
       SheafOfModules.{max (u + 1) r} (etaleConstantRingSheaf.{u, r} Λ X) :=
-  (Sheaf.coefficientEquivalence X.smallEtaleTopology
+  (CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology
     (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{max (u + 1) r}
         (ULift.ringEquiv : ULift.{u + 1} Λ ≃+* Λ))).trans
     (sheafifiedConstRingModulesEquivalence.{max (u + 1) r, max (u + 1) r, u, u + 1}
@@ -107,7 +107,7 @@ def etaleModuleSheafEquivalence :
 /-- Changing the coefficients along `ModuleCat Λ ≌ ModuleCat (ULift Λ)` does not change the
 underlying abelian sheaves. -/
 def uliftCoefficientCompForget :
-    (Sheaf.coefficientEquivalence X.smallEtaleTopology
+    (CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology
       (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{max (u + 1) r}
         (ULift.ringEquiv : ULift.{u + 1} Λ ≃+* Λ))).functor ⋙
         sheafCompose X.smallEtaleTopology
@@ -126,7 +126,7 @@ def etaleModuleSheafEquivalenceFunctorCompToSheaf :
         SheafOfModules.toSheaf (etaleConstantRingSheaf.{u, r} Λ X) ≅
       etaleModuleForgetAb.{u, r} Λ X :=
   Functor.associator
-      (Sheaf.coefficientEquivalence X.smallEtaleTopology
+      (CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology
         (ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{max (u + 1) r}
           (ULift.ringEquiv : ULift.{u + 1} Λ ≃+* Λ))).functor
       (sheafifiedConstRingModulesEquivalence.{max (u + 1) r, max (u + 1) r, u, u + 1}

@@ -49,7 +49,7 @@ monoidal and braided structures on `X.Modules` are local instances.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.TensorPowers (natTensorPow)
 

@@ -119,15 +119,17 @@ that it is the same datum the two halves take.
 * [Stacks Project, Tag 09RS](https://stacks.math.columbia.edu/tag/09RS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The degree-`n` square map at the `kernelIdealSheafZPow` spelling -/
 
@@ -372,3 +374,4 @@ end ImmersionLawStacks
 end AlgebraicGeometry.Space
 
 end
+end Stacks

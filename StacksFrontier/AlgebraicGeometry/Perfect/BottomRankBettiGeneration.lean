@@ -78,9 +78,10 @@ the derived pullback at the locally small model, where it says nothing about
 * [The Stacks Project, Lemma 36.9.1 (0C3D)](https://stacks.math.columbia.edu/tag/0C3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -206,3 +207,4 @@ public theorem isClosed_derivedFiberBetti_eq_of_le (E : DerivedCategory X.Module
 end AlgebraicGeometry.BottomRankStratum
 
 end
+end Stacks

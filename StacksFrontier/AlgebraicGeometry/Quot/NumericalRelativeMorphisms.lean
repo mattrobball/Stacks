@@ -118,11 +118,13 @@ algebraic stacks.
 * [Stacks Project, Tag 0CZY](https://stacks.math.columbia.edu/tag/0CZY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -132,7 +134,7 @@ attribute [local instance] pointTopology
 
 section Invariants
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The fibrewise numerical invariants of the families classified by the Hilbert functor of
@@ -259,7 +261,7 @@ end Invariants
 
 section Numerical
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q) {I : Type v}
@@ -433,3 +435,4 @@ end Numerical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

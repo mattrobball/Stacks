@@ -26,6 +26,7 @@ closed fibre at a point is the local ring of the total space modulo the ideal of
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open Algebra
 
 /-- Along a surjective ring map `A → A'`, a localization of `A'` at a prime `𝔮'` is its
@@ -46,6 +47,7 @@ theorem IsLocalization.algebraMapSubmonoid_primeCompl_of_surjective {A A' A'q : 
   infer_instance
 
 namespace Algebra.IsPushout
+open scoped _root_.Algebra.IsPushout
 
 variable {R R' A A' : Type*} [CommRing R] [CommRing R'] [CommRing A] [CommRing A']
   [Algebra R R'] [Algebra R A] [Algebra R A'] [Algebra R' A'] [Algebra A A']
@@ -108,3 +110,4 @@ theorem of_isLocalization_atPrime_of_surjective (h : Function.Surjective (algebr
   exact (Algebra.IsPushout.comp_iff R Rp R' R'p (T := Aq) (T' := A'q)).1 h₃
 
 end Algebra.IsPushout
+end Stacks

@@ -69,9 +69,10 @@ morphisms of `C/A` with the same underlying morphism of `C`, whose sources diffe
 associativity.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 namespace CategoryTheory.OverShriek
 
@@ -190,3 +191,4 @@ theorem subsingleton_of_injective_relocalizeToYoneda
 end CategoryTheory.OverShriek
 
 end
+end Stacks

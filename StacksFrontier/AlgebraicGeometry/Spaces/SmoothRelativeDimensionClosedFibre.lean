@@ -50,17 +50,19 @@ points where the germ property holds is open.
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -90,16 +92,16 @@ theorem holdsOnEveryEtaleChartAtPoint_smoothOfRelativeDimension_of_closedFibre
     (t : (BigFppfOver.toScheme B S hS).obj T)
     (T₀ : BigFppfOver B S hS) (t₀ : T₀ ⟶ T)
     (e : (BigFppfOver.toScheme B S hS).obj T₀ ≅
-      Spec (((BigFppfOver.toScheme B S hS).obj T).residueField t))
+      AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T).residueField t))
     (he : e.hom ≫ ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField t =
       (BigFppfOver.toScheme B S hS).map t₀)
     (n : ℕ)
-    (hfib : HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n)
+    (hfib : HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.SmoothOfRelativeDimension n)
       (pullback.snd f (yoneda.map t₀)))
     (x : points B S hS Y) (hx : pointsToScheme B S hS T (pointsMap B S hS Y f x) = t) :
     HoldsOnEveryEtaleChartAtPoint B S hS
-      (MorphismOfGerms.HasRepresentativeWithProperty (@SmoothOfRelativeDimension n)) f x := by
-  let P : MorphismProperty Scheme.{u} := @SmoothOfRelativeDimension n
+      (MorphismOfGerms.HasRepresentativeWithProperty (@AlgebraicGeometry.SmoothOfRelativeDimension n)) f x := by
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.SmoothOfRelativeDimension n
   have hP : IsEtaleLocalOnSourceAndTarget P :=
     isEtaleLocalOnSourceAndTarget_smoothOfRelativeDimension n
   have hQ := MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget P hP
@@ -126,8 +128,8 @@ theorem holdsOnEveryEtaleChartAtPoint_smoothOfRelativeDimension_of_closedFibre
       maps_to := c.maps_to }
   refine (holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS _ hQ f x c').2 ?_
   let φ : TT.obj c.U ⟶ TT.obj T := TT.map h'
-  have : Flat φ := hflat c.U T c.a (𝟙 _) h' c.a_etale hid hcomm
-  have : LocallyOfFinitePresentation φ := hlfp c.U T c.a (𝟙 _) h' c.a_etale hid hcomm
+  have : AlgebraicGeometry.Flat φ := hflat c.U T c.a (𝟙 _) h' c.a_etale hid hcomm
+  have : AlgebraicGeometry.LocallyOfFinitePresentation φ := hlfp c.U T c.a (𝟙 _) h' c.a_etale hid hcomm
   -- The chart point lies over `t`.
   have hv : φ (c'.sourcePoint B S hS) = t := by
     have hsp : c'.sourcePoint B S hS =
@@ -145,7 +147,7 @@ theorem holdsOnEveryEtaleChartAtPoint_smoothOfRelativeDimension_of_closedFibre
   have hpbW : IsPullback (yoneda.map p₁) (yoneda.map p₂) (yoneda.map h') (yoneda.map t₀) :=
     (IsPullback.of_hasPullback h' t₀).map yoneda
   have hcomm' : c.a ≫ f = yoneda.map h' := by rw [← hcomm, Category.comp_id]
-  let a₀ : yoneda.obj (Limits.pullback h' t₀) ⟶ pullback f (yoneda.map t₀) :=
+  let a₀ : yoneda.obj (Limits.pullback h' t₀) ⟶ Limits.pullback f (yoneda.map t₀) :=
     pullback.lift (yoneda.map p₁ ≫ c.a) (yoneda.map p₂)
       (by rw [Category.assoc, hcomm', hpbW.w])
   have ha₀fst : a₀ ≫ pullback.fst f (yoneda.map t₀) = yoneda.map p₁ ≫ c.a :=
@@ -157,7 +159,7 @@ theorem holdsOnEveryEtaleChartAtPoint_smoothOfRelativeDimension_of_closedFibre
       (v₁₃ := yoneda.map t₀) (h₂₂ := f) ?_ ha₀fst (IsPullback.of_hasPullback _ _).flip
     rw [ha₀snd, hcomm']
     exact hpbW.flip
-  have ha₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ha₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       TT).presheaf a₀ := presheaf_of_isPullback B S hS hsq.flip c.a_etale
   have hPp₂ : P (TT.map p₂) :=
     hfib _ T₀ a₀ (𝟙 _) p₂ ha₀ (presheaf_etale_of_iso B S hS (Iso.refl _))
@@ -174,7 +176,7 @@ theorem holdsOnEveryEtaleChartAtPoint_smoothOfRelativeDimension_of_closedFibre
       (hF.isoIsPullback _ _ hpbS).hom ≫ TT.map p₂ ≫ e.hom := by
     rw [← Category.assoc, IsPullback.isoIsPullback_hom_snd, Category.assoc, Iso.inv_hom_id,
       Category.comp_id]
-  have : SmoothOfRelativeDimension n (φ.fiberToSpecResidueField t) := by
+  have : AlgebraicGeometry.SmoothOfRelativeDimension n (φ.fiberToSpecResidueField t) := by
     rw [hfac]
     exact MorphismProperty.RespectsIso.precomp P _ _
       (MorphismProperty.RespectsIso.postcomp P _ _ hPp₂)
@@ -197,14 +199,14 @@ theorem holdsOnEveryEtaleChart_smoothOfRelativeDimension_of_closedFibre
     (t : (BigFppfOver.toScheme B S hS).obj T) (ht : ∀ s, s ⤳ t)
     (T₀ : BigFppfOver B S hS) (t₀ : T₀ ⟶ T)
     (e : (BigFppfOver.toScheme B S hS).obj T₀ ≅
-      Spec (((BigFppfOver.toScheme B S hS).obj T).residueField t))
+      AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T).residueField t))
     (he : e.hom ≫ ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField t =
       (BigFppfOver.toScheme B S hS).map t₀)
     (n : ℕ)
-    (hfib : HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n)
+    (hfib : HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.SmoothOfRelativeDimension n)
       (pullback.snd f (yoneda.map t₀))) :
-    HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n) f := by
-  let P : MorphismProperty Scheme.{u} := @SmoothOfRelativeDimension n
+    HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.SmoothOfRelativeDimension n) f := by
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.SmoothOfRelativeDimension n
   have hP : IsEtaleLocalOnSourceAndTarget P :=
     isEtaleLocalOnSourceAndTarget_smoothOfRelativeDimension n
   have hT := isAlgebraicSpace_yoneda B S hS T
@@ -244,3 +246,4 @@ theorem holdsOnEveryEtaleChart_smoothOfRelativeDimension_of_closedFibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

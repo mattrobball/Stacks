@@ -59,9 +59,10 @@ of this site are affine — the affine base change of Tag 01I9.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
@@ -633,3 +634,4 @@ public abbrev baseChangeComplex : CochainComplex (ModuleCat.{u} A) ℤ ⥤
 end AlgebraicGeometry.BigAffineFppf
 
 end
+end Stacks

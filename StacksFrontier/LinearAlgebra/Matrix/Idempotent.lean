@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.LocalRing.Module
 # Idempotent matrices over a local ring are classified by rank
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Matrix Module LinearMap
@@ -145,3 +146,4 @@ lemma Matrix.trace_eq_rank_of_isIdempotentElem (M : Matrix (Fin n) (Fin n) K)
     Matrix.finrank_range_mulVecLin]
 
 end
+end Stacks

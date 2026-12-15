@@ -127,7 +127,7 @@ theorem subsingleton_picardGroup_puncturedSpectrum_of_completeIntersection
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (hA : LocalCompleteIntersection.IsCompleteIntersectionRing A)
     (hdim : 4 ≤ ringKrullDim A) :
-    Subsingleton (Stacks.Divisors.puncturedSpectrum A).toScheme.picardGroup :=
+    Subsingleton (AlgebraicGeometry.Scheme.picardGroup (Stacks.Divisors.puncturedSpectrum A).toScheme) :=
   subsingleton_picardGroup_puncturedSpectrum_of_isCompleteIntersectionRing A
     (fun B _ _ _ _ g hg hgnzd hdepth =>
       have hreg : IsSMulRegular B g := Module.Flat.isSMulRegular_of_nonZeroDivisors hgnzd

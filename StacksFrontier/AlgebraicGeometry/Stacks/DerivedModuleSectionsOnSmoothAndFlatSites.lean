@@ -58,18 +58,20 @@ sheaves `ambientRingStructureSheaf` are used here.
 * [Stacks Project, Tag 0788](https://stacks.math.columbia.edu/tag/0788)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedLowerShriek.BigSite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 namespace FlatFppf
@@ -80,7 +82,7 @@ attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 /-- Sheafification of abelian presheaves with sections in `Type (u + 1)` on the flat-fppf site. -/
 theorem hasSheafify_inclusionTopology_succ :
     HasSheafify (inclusionTopology B S hS 𝒳) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- On the flat-fppf site, sheafification of abelian presheaves with sections in `Type (u + 1)`
 inverts exactly the locally bijective morphisms. -/
@@ -91,7 +93,7 @@ theorem wEqualsLocallyBijective_inclusionTopology_succ :
 /-- Sheafification of abelian presheaves with sections in `Type (u + 1)` on the fppf site. -/
 theorem hasSheafify_fppfTopology_succ :
     HasSheafify (fppfTopology B S hS 𝒳) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- On the fppf site, sheafification of abelian presheaves with sections in `Type (u + 1)`
 inverts exactly the locally bijective morphisms. -/
@@ -171,7 +173,7 @@ namespace LisseEtale
 site. -/
 theorem hasSheafify_inclusionTopology_succ :
     HasSheafify (inclusionTopology.{u, w} B S hS 𝒳) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- On the lisse-étale site, sheafification of abelian presheaves with sections in
 `Type (u + 1)` inverts exactly the locally bijective morphisms. -/
@@ -183,7 +185,7 @@ theorem wEqualsLocallyBijective_inclusionTopology_succ :
 theorem hasSheafify_etaleTopology_succ :
     HasSheafify (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
       AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- On the étale site, sheafification of abelian presheaves with sections in `Type (u + 1)`
 inverts exactly the locally bijective morphisms. -/
@@ -291,3 +293,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

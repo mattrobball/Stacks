@@ -75,6 +75,7 @@ statement needs.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
@@ -82,11 +83,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     {A : Sheaf (smallEtaleRingedSite B S hS F hF).J RingCat.{u}}
     (α : Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O ⟶ A)
@@ -97,11 +99,11 @@ a type `I` as a direct sum of `I` copies of the unit `A`-module to a colimiting 
 constant family at the restriction of scalars of that unit, and a direct sum of quasi-coherent
 `𝒪_F`-modules is quasi-coherent. -/
 theorem isQuasicoherentOnSite_restrictScalars_free
-    (hA : ((SheafOfModules.restrictScalars.{u} α).obj
-      (SheafOfModules.unit A)).IsQuasicoherentOnSite)
+    (hA : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj
+      (SheafOfModules.unit A))))
     (I : Type u) :
-    ((SheafOfModules.restrictScalars.{u} α).obj
-      (SheafOfModules.free.{u} (R := A) I)).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj
+      (SheafOfModules.free.{u} (R := A) I))) := by
   have hc : IsColimit (Cofan.mk
       ((SheafOfModules.restrictScalars.{u} α).obj (SheafOfModules.free.{u} (R := A) I))
       (fun i : I ↦ (SheafOfModules.restrictScalars.{u} α).map (SheafOfModules.ιFree i))) :=
@@ -115,9 +117,9 @@ two restrictions of scalars are: restriction of scalars preserves finite limits,
 comparison is an isomorphism, and the kernel of a morphism of quasi-coherent `𝒪_F`-modules is
 quasi-coherent. -/
 theorem isQuasicoherentOnSite_restrictScalars_kernel {M N : SheafOfModules.{u} A} (φ : M ⟶ N)
-    (hM : ((SheafOfModules.restrictScalars.{u} α).obj M).IsQuasicoherentOnSite)
-    (hN : ((SheafOfModules.restrictScalars.{u} α).obj N).IsQuasicoherentOnSite) :
-    ((SheafOfModules.restrictScalars.{u} α).obj (kernel φ)).IsQuasicoherentOnSite :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj M)))
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj N))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj (kernel φ))) :=
   have := hM
   have := hN
   SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -128,3 +130,4 @@ theorem isQuasicoherentOnSite_restrictScalars_kernel {M N : SheafOfModules.{u} A
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,13 +57,15 @@ a nodal family over an affine base
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -82,14 +84,14 @@ theorem hasSemistableFibreAt_iff_of_isPullback {G : CurveFamily B hZ}
 
 /-- Having genus at least one and no rational tail is invariant under isomorphism over the
 field. -/
-theorem hasPositiveGenusNoRationalTail_iff_of_iso {k : Type u} [Field k] {W W₀ : Scheme.{u}}
-    {g : W ⟶ Spec (.of k)} {g₀ : W₀ ⟶ Spec (.of k)} [IsProper g₀] (e : W ≅ W₀)
+theorem hasPositiveGenusNoRationalTail_iff_of_iso {k : Type u} [Field k] {W W₀ : AlgebraicGeometry.Scheme.{u}}
+    {g : W ⟶ AlgebraicGeometry.Spec (.of k)} {g₀ : W₀ ⟶ AlgebraicGeometry.Spec (.of k)} [AlgebraicGeometry.IsProper g₀] (e : W ≅ W₀)
     (he : e.hom ≫ g₀ = g) :
     HasPositiveGenusNoRationalTail k g ↔ HasPositiveGenusNoRationalTail k g₀ := by
   subst he
-  let : W₀.Over (Spec (.of k)) := ⟨g₀⟩
-  let : W.Over (Spec (.of k)) := ⟨e.hom ≫ g₀⟩
-  have : IsProper (W₀ ↘ Spec (.of k)) := ‹IsProper g₀›
+  let : W₀.Over (AlgebraicGeometry.Spec (.of k)) := ⟨g₀⟩
+  let : W.Over (AlgebraicGeometry.Spec (.of k)) := ⟨e.hom ≫ g₀⟩
+  have : AlgebraicGeometry.IsProper (W₀ ↘ AlgebraicGeometry.Spec (.of k)) := ‹AlgebraicGeometry.IsProper g₀›
   refine and_congr (by rw [genus_comp_iso_eq k g₀ e]) ?_
   exact (forall_not_isRationalTail_iff_of_isIso (k := k) (Y := W) e.hom rfl).symm
 
@@ -102,7 +104,7 @@ theorem exists_isOpen_semistableFibreLocus_of_isAffine (hω : HasNodalRelativeDu
     {G : CurveFamily B hZ} (hG : IsPrestableCurveFamily B hZ G) {U Z : BigFppfOver B integerBase hZ}
     {φ : U ⟶ G.base} {q : Z ⟶ U} {p : schemeSpace Z ⟶ G.total}
     (hsq : IsPullback p (schemeSpaceMap q) G.toBase (schemeSpaceMap φ))
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] {g : ℕ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U)] {g : ℕ}
     (hgU : ∀ u', (BigFppfOver.toScheme B integerBase hZ).map φ u' ∈ G.genusLocus g)
     (u : (BigFppfOver.toScheme B integerBase hZ).obj U)
     (hu : (BigFppfOver.toScheme B integerBase hZ).map φ u ∈ semistableFibreLocus G) :
@@ -111,10 +113,10 @@ theorem exists_isOpen_semistableFibreLocus_of_isAffine (hω : HasNodalRelativeDu
   let T := BigFppfOver.toScheme B integerBase hZ
   have : PreservesLimitsOfShape WalkingCospan T :=
     Space.preservesLimitsOfShape_walkingCospan_toScheme B integerBase hZ
-  have : Flat (T.map q) := G.flat_toScheme_map_of_isPullback hsq
-  have : LocallyOfFinitePresentation (T.map q) :=
+  have : AlgebraicGeometry.Flat (T.map q) := G.flat_toScheme_map_of_isPullback hsq
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map q) :=
     G.locallyOfFinitePresentation_toScheme_map_of_isPullback hsq
-  have : IsProper (T.map q) := G.isProper_toScheme_map_of_isPullback_schemeSpaceMap hsq
+  have : AlgebraicGeometry.IsProper (T.map q) := G.isProper_toScheme_map_of_isPullback_schemeSpaceMap hsq
   have hnod : IsAtWorstNodalOfRelativeDimensionOne (T.map q) :=
     (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
       isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget q).1
@@ -144,14 +146,14 @@ theorem exists_isOpen_semistableFibreLocus_of_isAffine (hω : HasNodalRelativeDu
   have hfibT : ∀ u', IsPullback (T.map (pullback.fst q (ρ u'))) (T.map (pullback.snd q (ρ u')))
       (T.map q) ((T.obj U).fromSpecResidueField u') := fun u' =>
     (IsPullback.of_hasPullback q (ρ u')).map T
-  let e : ∀ u', T.obj (pullback q (ρ u')) ≅ (T.map q).fiber u' := fun u' => (hfibT u').isoPullback
+  let e : ∀ u', T.obj (Limits.pullback q (ρ u')) ≅ (T.map q).fiber u' := fun u' => (hfibT u').isoPullback
   have he : ∀ u', (e u').hom ≫ (T.map q).fiberToSpecResidueField u' =
       T.map (pullback.snd q (ρ u')) := fun u' => (hfibT u').isoPullback_hom_snd
   -- the fibres of the chart are proper nodal curves with `H⁰ = κ(u)`
   have hfib : ∀ u' : T.obj U, topologicalKrullDim ((T.map q).fiber u') = 1 ∧
-      IsIso ((Scheme.ΓSpecIso ((T.obj U).residueField u')).inv ≫
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso ((T.obj U).residueField u')).inv ≫
         ((T.map q).fiberToSpecResidueField u').appTop) ∧
-      (let : ((T.map q).fiber u').Over (Spec ((T.obj U).residueField u')) :=
+      (let : ((T.map q).fiber u').Over (AlgebraicGeometry.Spec ((T.obj U).residueField u')) :=
           ⟨(T.map q).fiberToSpecResidueField u'⟩;
         Stacks.Curves.HasAtWorstNodalSingularities ((T.obj U).residueField u')
           ((T.map q).fiber u')) := by
@@ -161,7 +163,7 @@ theorem exists_isOpen_semistableFibreLocus_of_isAffine (hω : HasNodalRelativeDu
     obtain ⟨-, h₁, h₂, h₃⟩ := prestable_properties_of_iso (e u').symm
       ((Iso.inv_comp_eq _).2 (he u').symm) ⟨hp, hdim, hH0, hnodal⟩
     exact ⟨h₁, h₂, h₃⟩
-  have hpr : ∀ u', IsProper (Y := Spec (.of ((T.obj U).residueField u')))
+  have hpr : ∀ u', AlgebraicGeometry.IsProper (Y := AlgebraicGeometry.Spec (.of ((T.obj U).residueField u')))
       ((T.map q).fiberToSpecResidueField u') := fun u' =>
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (T.map q) _) inferInstance
   -- the semistable fibre locus and the genus loci, read on the scheme-theoretic fibres
@@ -211,15 +213,15 @@ theorem exists_isOpen_semistableFibreLocus_of_chart (hω : HasNodalRelativeDuali
   obtain ⟨g, hg⟩ := exists_mem_genusLocus G (T.map φ u)
   let Vg : (T.obj U).Opens := ⟨T.map φ ⁻¹' G.genusLocus g,
     (hgo G hG g).preimage (T.map φ).continuous⟩
-  obtain ⟨A, hA, huA, hAV⟩ := exists_isAffineOpen_mem_and_subset (X := T.obj U) (x := u) (U := Vg)
+  obtain ⟨A, hA, huA, hAV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := T.obj U) (x := u) (U := Vg)
     hg
-  have : IsAffine A.toScheme := hA
+  have : AlgebraicGeometry.IsAffine A.toScheme := hA
   have hAc : B.Contains A.toScheme := B.contains_of_mono A.ι U.left.property
   -- the chart restricted to `A`
   let ι : BigFppfOver.siteObjectOver B integerBase hZ U hAc A.ι ⟶ U :=
     BigFppfOver.siteMapOver B integerBase hZ U hAc A.ι
-  have : IsAffine (T.obj (BigFppfOver.siteObjectOver B integerBase hZ U hAc A.ι)) :=
-    inferInstanceAs (IsAffine A.toScheme)
+  have : AlgebraicGeometry.IsAffine (T.obj (BigFppfOver.siteObjectOver B integerBase hZ U hAc A.ι)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine A.toScheme)
   obtain ⟨N, huN, hN⟩ := exists_isOpen_semistableFibreLocus_of_isAffine hω hG
     (isPullback_schemeSpaceMap_pullback_fst_comp hsq ι)
     (g := g) (fun a => hAV a.property) (⟨u, huA⟩ : A.toScheme) hu
@@ -238,7 +240,7 @@ theorem isOpen_semistableFibreLocus (h0E6F : HasEtaleLocalSchemeCharts B hZ)
   let T := BigFppfOver.toScheme B integerBase hZ
   refine isOpen_iff_forall_mem_open.2 fun s hs => ?_
   obtain ⟨U, Z, φ, q, p, hφ, ⟨u, hu⟩, hsq⟩ := h0E6F G s
-  have : Etale (T.map φ) := hφ
+  have : AlgebraicGeometry.Etale (T.map φ) := hφ
   obtain ⟨N, huN, hN⟩ := exists_isOpen_semistableFibreLocus_of_chart hω hgo hG hsq u
     (hu ▸ hs)
   refine ⟨T.map φ '' N, ?_, (T.map φ).isOpenMap _ N.is_open', ⟨u, huN, hu⟩⟩
@@ -270,3 +272,4 @@ theorem prestableSemistableFibresOpen : PrestableSemistableFibresOpen B hZ :=
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

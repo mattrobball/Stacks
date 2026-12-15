@@ -42,6 +42,7 @@ injective in characteristic `p`.
 * [Stacks Project, Tag 0CNF](https://stacks.math.columbia.edu/tag/0CNF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -49,6 +50,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private abbrev pGoodSet (A B : Type u) [CommRing A] [CommRing B] (φ : A →+* B)
     (p : ℕ) : Set B :=
@@ -197,7 +199,7 @@ private theorem mem_pGoodSet_of_universalHomeomorphism
       (IsLocalization.Away.map (Localization.Away (p : A))
         (Localization.Away (φ (p : A))) φ (p : A)))
     (hUH : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom φ).op)) (b : B) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op)) (b : B) :
     b ∈ pGoodSet A B φ p := by
   let : Algebra A B := φ.toAlgebra
   have hAlg : algebraMap A B = φ := RingHom.algebraMap_toAlgebra φ
@@ -233,8 +235,8 @@ private theorem locallyNilpotentKer_and_pow_mem_range_of_universalHomeomorphism
       (IsLocalization.Away.map (Localization.Away (p : A))
         (Localization.Away (φ (p : A))) φ (p : A)))
     (hUH : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom φ).op)) :
-    (RingHom.ker φ).LocallyNilpotent ∧
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op)) :
+    (Ideal.LocallyNilpotent (RingHom.ker φ)) ∧
       ∀ b : B, ∃ n : ℕ,
         (p : B) ^ n * b ∈ Set.range φ ∧ b ^ (p ^ n) ∈ Set.range φ := by
   have hhomeo : IsHomeomorph (PrimeSpectrum.comap φ) :=
@@ -256,14 +258,14 @@ private theorem specMap_comp_injective_of_pow_mem_range
     (hp : Nat.Prime p)
     (hpow : ∀ b : B, ∃ n : ℕ,
       (p : B) ^ n * b ∈ Set.range φ ∧ b ^ (p ^ n) ∈ Set.range φ) (K : Type u) [Field K] :
-    Function.Injective (fun g : Spec (.of K) ⟶ Spec (.of B) =>
-      g ≫ Scheme.Spec.map (CommRingCat.ofHom φ).op) := by
+    Function.Injective (fun g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of B) =>
+      g ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op) := by
   intro g₁ g₂ h
-  obtain ⟨α, rfl⟩ := Scheme.Spec.map_surjective g₁
-  obtain ⟨β, rfl⟩ := Scheme.Spec.map_surjective g₂
+  obtain ⟨α, rfl⟩ := AlgebraicGeometry.Scheme.Spec.map_surjective g₁
+  obtain ⟨β, rfl⟩ := AlgebraicGeometry.Scheme.Spec.map_surjective g₂
   have hcat : α ≫ (CommRingCat.ofHom φ).op = β ≫ (CommRingCat.ofHom φ).op := by
-    apply Scheme.Spec.map_injective
-    simpa only [Scheme.Spec.map_comp] using h
+    apply AlgebraicGeometry.Scheme.Spec.map_injective
+    simpa only [AlgebraicGeometry.Scheme.Spec.map_comp] using h
   have hcomp : (α.unop.hom).comp φ = (β.unop.hom).comp φ := by
     simpa only [unop_comp, Quiver.Hom.unop_op, CommRingCat.hom_comp,
       CommRingCat.hom_ofHom] using congrArg (fun g => g.unop.hom) hcat
@@ -279,16 +281,16 @@ private theorem specMap_comp_injective_of_pow_mem_range
       have : CharP K p := (CharP.charP_iff_prime_eq_zero hp).2 hpK
       exact injective_pow_prime_power_of_char hp hpowK
     · exact mul_left_cancel₀ (pow_ne_zero n hpK) hmulK
-  exact congrArg Scheme.Spec.map (congrArg Quiver.Hom.op (CommRingCat.hom_ext hαβ))
+  exact congrArg AlgebraicGeometry.Scheme.Spec.map (congrArg Quiver.Hom.op (CommRingCat.hom_ext hαβ))
 
 private theorem universalHomeomorphism_of_locallyNilpotentKer_and_pow_mem_range
     {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) (p : ℕ)
     (hp : Nat.Prime p)
-    (hker : (RingHom.ker φ).LocallyNilpotent)
+    (hker : (Ideal.LocallyNilpotent (RingHom.ker φ)))
     (hpow : ∀ b : B, ∃ n : ℕ,
       (p : B) ^ n * b ∈ Set.range φ ∧ b ^ (p ^ n) ∈ Set.range φ) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom φ).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op) := by
   let : Algebra A B := φ.toAlgebra
   have hAlg : algebraMap A B = φ := RingHom.algebraMap_toAlgebra φ
   have hhomeo : IsHomeomorph (PrimeSpectrum.comap φ) :=
@@ -303,15 +305,15 @@ private theorem universalHomeomorphism_of_locallyNilpotentKer_and_pow_mem_range
     refine IsIntegral.of_pow (pow_pos hp.pos n) ?_
     rw [← ha]
     exact φ.isIntegralElem_map
-  have hint : IsIntegralHom (Scheme.Spec.map (CommRingCat.ofHom φ).op) := by
-    change IsIntegralHom (Spec.map (CommRingCat.ofHom φ))
-    exact IsIntegralHom.SpecMap_iff.mpr hφInt
-  let f : Spec (.of B) ⟶ Spec (.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom φ).op
+  have hint : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op) := by
+    change AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    exact AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr hφInt
+  let f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mpr
-    ⟨hint, ((tfae_universallyInjective f).out 2 1).mp
+    ⟨hint, ((AlgebraicGeometry.tfae_universallyInjective f).out 2 1).mp
       (specMap_comp_injective_of_pow_mem_range φ p hp hpow),
-      (surjective_iff f).mpr hhomeo.surjective⟩
+      (AlgebraicGeometry.surjective_iff f).mpr hhomeo.surjective⟩
 
 /-- A ring map that is an isomorphism after inverting a prime induces a universal
 homeomorphism on spectra precisely when its kernel is locally nilpotent and
@@ -325,8 +327,8 @@ theorem universalHomeomorphism_iff_locallyNilpotent_ker_and_pow_mem_range
       (IsLocalization.Away.map (Localization.Away (p : A))
         (Localization.Away (φ (p : A))) φ (p : A))) :
     UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom φ).op) ↔
-      (RingHom.ker φ).LocallyNilpotent ∧
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op) ↔
+      (Ideal.LocallyNilpotent (RingHom.ker φ)) ∧
         ∀ b : B, ∃ n : ℕ,
           (p : B) ^ n * b ∈ Set.range φ ∧ b ^ (p ^ n) ∈ Set.range φ :=
   ⟨locallyNilpotentKer_and_pow_mem_range_of_universalHomeomorphism φ p hp hφ,
@@ -336,3 +338,4 @@ theorem universalHomeomorphism_iff_locallyNilpotent_ker_and_pow_mem_range
 end AlgebraicGeometry
 
 end
+end Stacks

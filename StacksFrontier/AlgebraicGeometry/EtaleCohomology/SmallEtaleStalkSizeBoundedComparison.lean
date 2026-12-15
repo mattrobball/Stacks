@@ -23,16 +23,18 @@ germs.
 * [Stacks Project, Tag 040R](https://stacks.math.columbia.edu/tag/040R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Torsion Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
 
 /-- The identification of the two stalks carries the germ at an étale neighbourhood `(U, x)` of
 `t` inside the size-bounded site to the germ at the same neighbourhood on the small étale site. -/
@@ -45,12 +47,13 @@ theorem ι_etaleStalkIsoSmallEtaleStalkAb_hom (t : GeometricPoint X)
           (SmallEtale.topology B X hX) X.smallEtaleTopology).obj F).obj)
         (op ((geometricPointFiber B X hX t).elementsMk U x)) ≫
         (etaleStalkIsoSmallEtaleStalkAb B hX t F).hom =
-      (Scheme.pointSmallEtale t.hom).toPresheafFiber ((SmallEtale.toEtaleSite B X hX).obj U)
+      (AlgebraicGeometry.Scheme.pointSmallEtale t.hom).toPresheafFiber ((SmallEtale.toEtaleSite B X hX).obj U)
         (Over.homMk x.val x.property) F.obj :=
   Functor.Final.ι_colimitIso_hom (neighborhoodInclusionPublic B X hX t).op
-    ((Functor.Elements.π (Scheme.pointSmallEtale t.hom).fiber).op ⋙ F.obj)
+    ((Functor.Elements.π (AlgebraicGeometry.Scheme.pointSmallEtale t.hom).fiber).op ⋙ F.obj)
     (op ((geometricPointFiber B X hX t).elementsMk U x))
 
 end AlgebraicGeometry
 
 end
+end Stacks

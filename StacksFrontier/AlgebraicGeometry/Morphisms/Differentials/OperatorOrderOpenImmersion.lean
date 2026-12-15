@@ -53,6 +53,7 @@ scalars of the two sides, related by the ring isomorphism `Scheme.Hom.appIso`, a
 operator between modules is unchanged under such a change of scalars.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -60,6 +61,7 @@ open CategoryTheory Opposite TopologicalSpace
 universe u
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 /-- The order of a differential operator is unchanged when the ring of scalars is replaced by one
 acting through a surjective ring homomorphism. -/
@@ -69,7 +71,7 @@ theorem isDifferentialOperatorOfOrderLE_iff_of_surjective {S T M N : Type*}
     (σ : S →+* T) (hσ : Function.Surjective σ)
     (hM : ∀ (s : S) (m : M), s • m = σ s • m) (hN : ∀ (s : S) (n : N), s • n = σ s • n)
     (k : ℕ) (D : M →ₗ[ℤ] N) :
-    D.IsDifferentialOperatorOfOrderLE S k ↔ D.IsDifferentialOperatorOfOrderLE T k := by
+    (IsDifferentialOperatorOfOrderLE (operatorMap := D) S k) ↔ (IsDifferentialOperatorOfOrderLE (operatorMap := D) T k) := by
   induction k generalizing D with
   | zero =>
     constructor
@@ -98,17 +100,18 @@ theorem isDifferentialOperatorOfOrderLE_iff_of_surjective {S T M N : Type*}
 end LinearMap
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 
 /-- A section of the structure sheaf of the target of a morphism of schemes, restricted to an open
 of the source, is the image of a section of the inverse image of that structure sheaf. -/
-theorem appLE_mem_range_sectionRingHom {W Y : Scheme.{u}} (p : W ⟶ Y) (V : Y.Opens)
+theorem appLE_mem_range_sectionRingHom {W Y : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Y) (V : Y.Opens)
     (U : W.Opens) (h : U ≤ p ⁻¹ᵁ V) (b : Γ(Y, V)) :
-    ∃ a, DiffOp.sectionRingHom p.relativeStructureSheafMap (op U) a = p.appLE V U h b := by
+    ∃ a, DiffOp.sectionRingHom (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) (op U) a = p.appLE V U h b := by
   let adj := TopCat.Sheaf.pullbackPushforwardAdjunction RingCat.{u} p.base
   let P := (TopCat.Sheaf.pullback RingCat.{u} p.base).obj Y.ringCatSheaf
-  let φ := p.relativeStructureSheafMap
+  let φ := (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p)
   let η := adj.unit.app Y.ringCatSheaf
   refine ⟨P.obj.map (homOfLE h).op (η.hom.app (op V) b), ?_⟩
   have he : η ≫ (TopCat.Sheaf.pushforward RingCat.{u} p.base).map φ = p.toRingCatSheafHom :=
@@ -126,7 +129,7 @@ end AlgebraicGeometry
 
 namespace DiffOp.RawOp
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 /-- An operator on the local sections of modules on `W` is *linear over the base* `p : W ⟶ Y` if it
 commutes with multiplication by every section of the structure sheaf of `Y` restricted to an open
@@ -142,7 +145,7 @@ inverse image of the structure sheaf of the base: every section of that inverse 
 the image of a section of the structure sheaf of the base. -/
 theorem isO1Linear_of_isBaseLinear {W Y : Scheme.{u}} (p : W ⟶ Y) {M M' : W.Modules}
     {U : W.Opens} (D : DiffOp.RawOp M M' U) (hnat : D.IsNatural) (hD : D.IsBaseLinear p) :
-    D.IsO1Linear p.relativeStructureSheafMap := by
+    D.IsO1Linear (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) := by
   intro T a s
   apply TopCat.Presheaf.IsSheaf.section_ext M'.isSheaf
   intro x hx
@@ -150,7 +153,7 @@ theorem isO1Linear_of_isBaseLinear {W Y : Scheme.{u}} (p : W ⟶ Y) {M M' : W.Mo
     Y.ringCatSheaf W.ringCatSheaf p.toRingCatSheafHom T.left a x hx
   refine ⟨W₀, hW₀, hxW, ?_⟩
   change W.presheaf.map (homOfLE hW₀).op
-      (DiffOp.sectionRingHom p.relativeStructureSheafMap (op T.left) a) =
+      (DiffOp.sectionRingHom (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) (op T.left) a) =
     p.appLE V W₀ hV b at hb
   have hn (z : Γ(M, T.left)) :
       D (Over.mk (homOfLE (hW₀.trans T.hom.le))) (M.presheaf.map (homOfLE hW₀).op z) =
@@ -160,7 +163,7 @@ theorem isO1Linear_of_isBaseLinear {W Y : Scheme.{u}} (p : W ⟶ Y) {M M' : W.Mo
   have e (N : W.Modules) (z : Γ(N, T.left)) :
       N.presheaf.map (homOfLE hW₀).op
           (@SMul.smul Γ(W, T.left) Γ(N, T.left) inferInstance
-            (DiffOp.sectionRingHom p.relativeStructureSheafMap (op T.left) a) z) =
+            (DiffOp.sectionRingHom (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) (op T.left) a) z) =
         p.appLE V W₀ hV b • N.presheaf.map (homOfLE hW₀).op z :=
     (AffineDiffOp.modules_presheaf_map_smul N hW₀ _ z).trans
       (congrArg (fun r => r • N.presheaf.map (homOfLE hW₀).op z) hb)
@@ -173,7 +176,7 @@ theorem isO1Linear_of_isBaseLinear {W Y : Scheme.{u}} (p : W ⟶ Y) {M M' : W.Mo
 base. -/
 theorem isBaseLinear_of_isO1Linear {W Y : Scheme.{u}} (p : W ⟶ Y) {M M' : W.Modules}
     {U : W.Opens} (D : DiffOp.RawOp M M' U)
-    (hD : D.IsO1Linear p.relativeStructureSheafMap) : D.IsBaseLinear p := by
+    (hD : D.IsO1Linear (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p)) : D.IsBaseLinear p := by
   intro T V h b s
   obtain ⟨a, ha⟩ := appLE_mem_range_sectionRingHom p V T.left h b
   rw [← ha]
@@ -183,25 +186,26 @@ theorem isBaseLinear_of_isO1Linear {W Y : Scheme.{u}} (p : W ⟶ Y) {M M' : W.Mo
 the structure sheaf of the base is the same as linearity over the base. -/
 theorem isO1Linear_iff_isBaseLinear {W Y : Scheme.{u}} (p : W ⟶ Y) {M M' : W.Modules}
     {U : W.Opens} (D : DiffOp.RawOp M M' U) (hnat : D.IsNatural) :
-    D.IsO1Linear p.relativeStructureSheafMap ↔ D.IsBaseLinear p :=
+    D.IsO1Linear (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) ↔ D.IsBaseLinear p :=
   ⟨isBaseLinear_of_isO1Linear p D, isO1Linear_of_isBaseLinear p D hnat⟩
 
 end DiffOp.RawOp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 
 /-- **The order of a differential operator, sectionwise.** An operator on the local sections of
 modules on `X` is a differential operator of order at most `k` on `X/Y` exactly when it is
 compatible with restriction of sections, is linear over the base, and is a differential operator of
 order at most `k` between the modules of sections over each open. -/
-theorem isDiffOpOfOrder_iff_sections {X Y : Scheme.{u}} (p : X ⟶ Y) {M M' : X.Modules}
+theorem isDiffOpOfOrder_iff_sections {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) {M M' : X.Modules}
     {U : X.Opens} (k : ℕ) (D : DiffOp.RawOp M M' U) :
-    DiffOp.IsDiffOpOfOrder p.relativeStructureSheafMap k D ↔
+    DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) k D ↔
       D.IsNatural ∧ D.IsBaseLinear p ∧
-        ∀ T : Over U, (D T).toIntLinearMap.IsDifferentialOperatorOfOrderLE
-          (X.ringCatSheaf.obj.obj (op T.left)) k :=
+        ∀ T : Over U, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D T).toIntLinearMap)
+          (X.ringCatSheaf.obj.obj (op T.left)) k) :=
   ⟨fun h ↦ ⟨DiffOp.RawOp.isNatural_of_isDiffOpOfOrder _ k D h,
       DiffOp.RawOp.isBaseLinear_of_isO1Linear p D
         (DiffOp.RawOp.isO1Linear_of_isDiffOpOfOrder _ k D h),
@@ -212,13 +216,13 @@ theorem isDiffOpOfOrder_iff_sections {X Y : Scheme.{u}} (p : X ⟶ Y) {M M' : X.
 
 section OpenImmersion
 
-variable {Z W Y : Scheme.{u}} (j : Z ⟶ W) [IsOpenImmersion j] (p : W ⟶ Y)
+variable {Z W Y : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ W) [AlgebraicGeometry.IsOpenImmersion j] (p : W ⟶ Y)
 
 /-- An open of the source of an open immersion lies over an open of the base exactly when its image
 does. -/
 theorem image_le_preimage_iff {V : Y.Opens} {U : Z.Opens} :
     j ''ᵁ U ≤ p ⁻¹ᵁ V ↔ U ≤ (j ≫ p) ⁻¹ᵁ V := by
-  rw [Scheme.Hom.comp_preimage]
+  rw [Hom.comp_preimage]
   exact ⟨fun h ↦ (j.preimage_image_eq U).ge.trans (j.preimage_mono h),
     fun h ↦ (j.image_mono h).trans (j.image_preimage_le _)⟩
 
@@ -231,11 +235,11 @@ theorem appIso_inv_comp_appLE (V : Y.Opens) (U : Z.Opens) (h : U ≤ (j ≫ p) �
   have e2 : U ≤ j ⁻¹ᵁ (j ''ᵁ U) := (j.preimage_image_eq U).ge
   calc (j ≫ p).appLE V U h ≫ (j.appIso U).inv
       = (p.appLE V (j ''ᵁ U) h' ≫ j.appLE (j ''ᵁ U) U e2) ≫ (j.appIso U).inv := by
-        rw [Scheme.Hom.appLE_comp_appLE]
+        rw [Hom.appLE_comp_appLE]
     _ = p.appLE V (j ''ᵁ U) h' ≫ (j.appLE (j ''ᵁ U) U e2 ≫ (j.appIso U).inv) :=
         Category.assoc _ _ _
     _ = p.appLE V (j ''ᵁ U) h' := by
-        rw [Scheme.Hom.appLE_appIso_inv,
+        rw [Hom.appLE_appIso_inv,
           show (homOfLE ((j.image_mono e2).trans
               (j.image_preimage_eq_opensRange_inf (j ''ᵁ U) ▸ inf_le_right))
                 : j ''ᵁ U ⟶ j ''ᵁ U) = 𝟙 _ from Subsingleton.elim _ _]
@@ -293,9 +297,9 @@ theorem ringCatAppIsoInv_surjective (U : Z.Opens) :
 immersion does not depend on which of the two structure sheaves provides the scalars. -/
 theorem sectionOrder_restrict_iff (M M' : W.Modules) (U : Z.Opens) (k : ℕ)
     (D : M.val.obj (op (j ''ᵁ U)) →+ M'.val.obj (op (j ''ᵁ U))) :
-    D.toIntLinearMap.IsDifferentialOperatorOfOrderLE (Z.ringCatSheaf.obj.obj (op U)) k ↔
-      D.toIntLinearMap.IsDifferentialOperatorOfOrderLE
-        (W.ringCatSheaf.obj.obj (op (j ''ᵁ U))) k :=
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D.toIntLinearMap) (Z.ringCatSheaf.obj.obj (op U)) k) ↔
+      (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D.toIntLinearMap)
+        (W.ringCatSheaf.obj.obj (op (j ''ᵁ U))) k) :=
   LinearMap.isDifferentialOperatorOfOrderLE_iff_of_surjective (ringCatAppIsoInv j U)
     (ringCatAppIsoInv_surjective j U) (Scheme.Modules.ringCat_restrict_smul j M U)
     (Scheme.Modules.ringCat_restrict_smul j M' U) k _
@@ -338,8 +342,8 @@ corresponding global operator on the restrictions to `Z` is a differential opera
 most `k` on `Z/Y`. -/
 theorem isDiffOpOfOrder_iff_isGlobalDiffOpOfOrder_restrict (M M' : W.Modules) (k : ℕ)
     (D : DiffOp.RawOp M M' j.opensRange) :
-    DiffOp.IsDiffOpOfOrder p.relativeStructureSheafMap k D ↔
-      DiffOp.IsGlobalDiffOpOfOrder (j ≫ p).relativeStructureSheafMap k
+    DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) k D ↔
+      DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (j ≫ p)) k
         (rawOpEquivGlobalOpRestrict j M M' D) := by
   rw [isDiffOpOfOrder_iff_sections]
   constructor
@@ -362,9 +366,9 @@ immersion `j : Z ⟶ W`, are the differential operators of order at most `k` on 
 restrictions of those modules to `Z`. -/
 noncomputable def diffOpEquivGlobalDiffOpRestrict (M M' : W.Modules) (k : ℕ) :
     {D : DiffOp.RawOp M M' j.opensRange //
-        DiffOp.IsDiffOpOfOrder p.relativeStructureSheafMap k D} ≃
+        DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) k D} ≃
       {E : DiffOp.GlobalOp (M.restrict j) (M'.restrict j) //
-        DiffOp.IsGlobalDiffOpOfOrder (j ≫ p).relativeStructureSheafMap k E} :=
+        DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (j ≫ p)) k E} :=
   Equiv.subtypeEquiv (rawOpEquivGlobalOpRestrict j M M')
     (isDiffOpOfOrder_iff_isGlobalDiffOpOfOrder_restrict j p M M' k)
 
@@ -372,7 +376,7 @@ noncomputable def diffOpEquivGlobalDiffOpRestrict (M M' : W.Modules) (k : ℕ) :
 the open. -/
 theorem diffOpEquivGlobalDiffOpRestrict_coe_apply (M M' : W.Modules) (k : ℕ)
     (D : {D : DiffOp.RawOp M M' j.opensRange //
-      DiffOp.IsDiffOpOfOrder p.relativeStructureSheafMap k D}) (V : Z.Opens) :
+      DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap p) k D}) (V : Z.Opens) :
     (diffOpEquivGlobalDiffOpRestrict j p M M' k D).val (op V) = D.val (imageOver j V) := rfl
 
 end OpenImmersion
@@ -380,3 +384,4 @@ end OpenImmersion
 end AlgebraicGeometry
 
 end
+end Stacks

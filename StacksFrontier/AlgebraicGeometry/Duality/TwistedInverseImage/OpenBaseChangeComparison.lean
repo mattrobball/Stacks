@@ -39,7 +39,7 @@ in particular the first is invertible on `D^+_QCoh` for `f` proper over a Noethe
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -297,7 +297,7 @@ end Generic
 section Proper
 
 variable {U X V Y : Scheme.{u}} (j' : U ⟶ X) (f' : U ⟶ V) (f : X ⟶ Y) (j : V ⟶ Y)
-  [IsOpenImmersion j] [IsNoetherian Y] [IsProper f]
+  [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
 
 /-- **The base change map of twisted inverse images along an open immersion is invertible on
 `D^+_QCoh`** ([Stacks, Tag 0A9P] read through derived pullback): for `Y` Noetherian, `f` proper

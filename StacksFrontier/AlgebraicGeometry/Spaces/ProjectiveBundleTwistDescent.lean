@@ -45,32 +45,34 @@ two pullbacks of `𝒪(1)` carrying the one quotient to the other.
 * [Stacks Project, Tag 0ERT](https://stacks.math.columbia.edu/tag/0ERT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The scheme-level shape -/
 
 section Shape
 
-variable {PR PU U R : Scheme.{u}} {t s : PR ⟶ PU} {ρ : PU ⟶ U} {ρR : PR ⟶ R} {tX sX : R ⟶ U}
+variable {PR PU U R : AlgebraicGeometry.Scheme.{u}} {t s : PR ⟶ PU} {ρ : PU ⟶ U} {ρR : PR ⟶ R} {tX sX : R ⟶ U}
   (ht : t ≫ ρ = ρR ≫ tX) (hs : s ≫ ρ = ρR ≫ sX) {EU : U.Modules} {ER : R.Modules}
   {TU : PU.Modules} {TR : PR.Modules}
-  (univU : (Scheme.Modules.pullback ρ).obj EU ⟶ TU)
-  (univR : (Scheme.Modules.pullback ρR).obj ER ⟶ TR)
-  (cT : ER ≅ (Scheme.Modules.pullback tX).obj EU) (cS : ER ≅ (Scheme.Modules.pullback sX).obj EU)
-  (θt : (Scheme.Modules.pullback t).obj TU ≅ TR) (θs : (Scheme.Modules.pullback s).obj TU ≅ TR)
+  (univU : (AlgebraicGeometry.Scheme.Modules.pullback ρ).obj EU ⟶ TU)
+  (univR : (AlgebraicGeometry.Scheme.Modules.pullback ρR).obj ER ⟶ TR)
+  (cT : ER ≅ (AlgebraicGeometry.Scheme.Modules.pullback tX).obj EU) (cS : ER ≅ (AlgebraicGeometry.Scheme.Modules.pullback sX).obj EU)
+  (θt : (AlgebraicGeometry.Scheme.Modules.pullback t).obj TU ≅ TR) (θs : (AlgebraicGeometry.Scheme.Modules.pullback s).obj TU ≅ TR)
 
 /-- The canonical identification `t^*ρ^*E_U ≅ ρ_R^*tX^*E_U` along a commutative square
 `t ≫ ρ = ρ_R ≫ tX`. -/
-abbrev squarePullbackIso : (Scheme.Modules.pullback t).obj ((Scheme.Modules.pullback ρ).obj EU) ≅
-    (Scheme.Modules.pullback ρR).obj ((Scheme.Modules.pullback tX).obj EU) :=
-  (Scheme.Modules.pullbackComp t ρ).app EU ≪≫ (Scheme.Modules.pullbackCongr ht).app EU ≪≫
-    ((Scheme.Modules.pullbackComp ρR tX).app EU).symm
+abbrev squarePullbackIso : (AlgebraicGeometry.Scheme.Modules.pullback t).obj ((AlgebraicGeometry.Scheme.Modules.pullback ρ).obj EU) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback ρR).obj ((AlgebraicGeometry.Scheme.Modules.pullback tX).obj EU) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp t ρ).app EU ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr ht).app EU ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp ρR tX).app EU).symm
 
 /-- **Two base-change comparisons of a tautological quotient along the two legs of a relation
 combine into a comparison of the two pullbacks of the twist.**  If the pullback of `univU` along
@@ -78,31 +80,31 @@ combine into a comparison of the two pullbacks of the twist.**  If the pullback 
 likewise along `s`, then `t^* univU ≫ θt ≫ θs⁻¹` is the canonical identification
 `t^*ρ^*E_U ≅ s^*ρ^*E_U` through `ρ_R^*E_R`, followed by `s^* univU`. -/
 theorem pullback_map_comp_eq_of_twistSpec
-    (spect : (Scheme.Modules.pullback t).map univU ≫ θt.hom =
-      (Scheme.Modules.pullbackComp t ρ).hom.app EU ≫
-        (Scheme.Modules.pullbackCongr ht).hom.app EU ≫
-        (Scheme.Modules.pullbackComp ρR tX).inv.app EU ≫
-        (Scheme.Modules.pullback ρR).map cT.inv ≫ univR)
-    (specs : (Scheme.Modules.pullback s).map univU ≫ θs.hom =
-      (Scheme.Modules.pullbackComp s ρ).hom.app EU ≫
-        (Scheme.Modules.pullbackCongr hs).hom.app EU ≫
-        (Scheme.Modules.pullbackComp ρR sX).inv.app EU ≫
-        (Scheme.Modules.pullback ρR).map cS.inv ≫ univR) :
-    (Scheme.Modules.pullback t).map univU ≫ θt.hom ≫ θs.inv =
-      ((squarePullbackIso ht).hom ≫ (Scheme.Modules.pullback ρR).map cT.inv ≫
-        (Scheme.Modules.pullback ρR).map cS.hom ≫ (squarePullbackIso hs).inv) ≫
-        (Scheme.Modules.pullback s).map univU := by
-  have hs' : (Scheme.Modules.pullback s).map univU =
-      ((Scheme.Modules.pullbackComp s ρ).hom.app EU ≫
-        (Scheme.Modules.pullbackCongr hs).hom.app EU ≫
-        (Scheme.Modules.pullbackComp ρR sX).inv.app EU ≫
-        (Scheme.Modules.pullback ρR).map cS.inv ≫ univR) ≫ θs.inv := by
+    (spect : (AlgebraicGeometry.Scheme.Modules.pullback t).map univU ≫ θt.hom =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp t ρ).hom.app EU ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr ht).hom.app EU ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ρR tX).inv.app EU ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ρR).map cT.inv ≫ univR)
+    (specs : (AlgebraicGeometry.Scheme.Modules.pullback s).map univU ≫ θs.hom =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp s ρ).hom.app EU ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hs).hom.app EU ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ρR sX).inv.app EU ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ρR).map cS.inv ≫ univR) :
+    (AlgebraicGeometry.Scheme.Modules.pullback t).map univU ≫ θt.hom ≫ θs.inv =
+      ((squarePullbackIso ht).hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback ρR).map cT.inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ρR).map cS.hom ≫ (squarePullbackIso hs).inv) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback s).map univU := by
+  have hs' : (AlgebraicGeometry.Scheme.Modules.pullback s).map univU =
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp s ρ).hom.app EU ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hs).hom.app EU ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp ρR sX).inv.app EU ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ρR).map cS.inv ≫ univR) ≫ θs.inv := by
     rw [← specs, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   rw [hs', reassoc_of% spect]
   simp only [Iso.trans_hom, Iso.trans_inv, Iso.app_hom, Iso.app_inv, Iso.symm_hom, Iso.symm_inv,
     Category.assoc, Iso.inv_hom_id_app_assoc, Iso.hom_inv_id_app_assoc]
   congr 3
-  rw [← Functor.map_comp_assoc (Scheme.Modules.pullback ρR) cS.hom cS.inv, Iso.hom_inv_id,
+  rw [← Functor.map_comp_assoc (AlgebraicGeometry.Scheme.Modules.pullback ρR) cS.hom cS.inv, Iso.hom_inv_id,
     CategoryTheory.Functor.map_id, Category.id_comp]
 
 end Shape
@@ -111,7 +113,7 @@ end Shape
 
 section Canonical
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The comparisons of an inverse image with the iterated inverse image along two equal
 morphisms differ by the transport along the equality. -/
@@ -163,8 +165,8 @@ end Canonical
 
 section ChartTwist
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
 
 /-- The twist `𝒪(1)` of the chart bundle `𝐏(ℰ|_V)`. -/
 abbrev chartBundleTwist (V : SmallEtale B S hS X.obj) : (chartBundle E V).Modules :=
@@ -172,14 +174,14 @@ abbrev chartBundleTwist (V : SmallEtale B S hS X.obj) : (chartBundle E V).Module
 
 /-- The tautological quotient `π_V^* ℰ|_V ⟶ 𝒪(1)` of the chart bundle. -/
 abbrev chartBundleTautological (V : SmallEtale B S hS X.obj) :
-    (Scheme.Modules.pullback (chartBundleToChart E V)).obj (chartBundleModule E V) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E V)).obj (chartBundleModule E V) ⟶
       chartBundleTwist E V :=
   Stacks.RelativeProj.tautologicalDatumUniv (chartBundleModule E V)
 
 /-- The comparison `h^* 𝒪_{𝐏(ℰ|_V)}(1) ≅ 𝒪_{𝐏(ℰ|_{V'})}(1)` of the twists along a morphism of
 charts. -/
 abbrev chartBundleTwistIso {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
-    (Scheme.Modules.pullback (chartBundleMap E h)).obj (chartBundleTwist E V) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleMap E h)).obj (chartBundleTwist E V) ≅
       chartBundleTwist E V' :=
   Stacks.RelativeProj.tautologicalDatumTwistBaseChangeIso (chartSchemeMapOfSite h)
     (chartBundleModule E V) (chartBundleModule E V') (chartBundleModuleIso E h)
@@ -188,17 +190,17 @@ abbrev chartBundleTwistIso {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
 the tautological quotient of `𝐏(ℰ|_{V'})`, through the canonical identification of the pulled-back
 module. -/
 theorem chartBundleTwistIso_spec {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
-    (Scheme.Modules.pullback (chartBundleMap E h)).map (chartBundleTautological E V) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleMap E h)).map (chartBundleTautological E V) ≫
         (chartBundleTwistIso E h).hom =
-      (Scheme.Modules.pullbackComp (chartBundleMap E h) (chartBundleToChart E V)).hom.app
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (chartBundleMap E h) (chartBundleToChart E V)).hom.app
           (chartBundleModule E V) ≫
-        (Scheme.Modules.pullbackCongr
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr
           (Stacks.RelativeProj.projectiveBundleBaseChange_comp_projectiveBundleToBase
             (chartSchemeMapOfSite h) (chartBundleModule E V) (chartBundleModule E V')
             (chartBundleModuleIso E h))).hom.app (chartBundleModule E V) ≫
-        (Scheme.Modules.pullbackComp (chartBundleToChart E V')
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (chartBundleToChart E V')
           (chartSchemeMapOfSite h)).inv.app (chartBundleModule E V) ≫
-        (Scheme.Modules.pullback (chartBundleToChart E V')).map (chartBundleModuleIso E h).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E V')).map (chartBundleModuleIso E h).inv ≫
         chartBundleTautological E V' :=
   Stacks.RelativeProj.tautologicalDatumTwistBaseChangeIso_spec (chartSchemeMapOfSite h)
     (chartBundleModule E V) (chartBundleModule E V') (chartBundleModuleIso E h)
@@ -211,21 +213,21 @@ tautological quotient of `𝐏(ℰ|_{V'})`: the comparison of the two pulled-bac
 pulled-back modules through `π_{V'}^* ℰ|_{V'}`. -/
 theorem chartBundleTautological_pullback_comparison {V V' : SmallEtale B S hS X.obj}
     (h₁ h₂ : V' ⟶ V) :
-    (Scheme.Modules.pullback (chartBundleMap E h₁)).map (chartBundleTautological E V) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleMap E h₁)).map (chartBundleTautological E V) ≫
         (chartBundleTwistIso E h₁).hom ≫ (chartBundleTwistIso E h₂).inv =
       ((squarePullbackIso (EU := chartBundleModule E V)
           (Stacks.RelativeProj.projectiveBundleBaseChange_comp_projectiveBundleToBase
             (chartSchemeMapOfSite h₁) (chartBundleModule E V) (chartBundleModule E V')
             (chartBundleModuleIso E h₁) : chartBundleMap E h₁ ≫ chartBundleToChart E V =
               chartBundleToChart E V' ≫ chartSchemeMapOfSite h₁)).hom ≫
-        (Scheme.Modules.pullback (chartBundleToChart E V')).map (chartBundleModuleIso E h₁).inv ≫
-        (Scheme.Modules.pullback (chartBundleToChart E V')).map (chartBundleModuleIso E h₂).hom ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E V')).map (chartBundleModuleIso E h₁).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E V')).map (chartBundleModuleIso E h₂).hom ≫
         (squarePullbackIso (EU := chartBundleModule E V)
           (Stacks.RelativeProj.projectiveBundleBaseChange_comp_projectiveBundleToBase
             (chartSchemeMapOfSite h₂) (chartBundleModule E V) (chartBundleModule E V')
             (chartBundleModuleIso E h₂) : chartBundleMap E h₂ ≫ chartBundleToChart E V =
               chartBundleToChart E V' ≫ chartSchemeMapOfSite h₂)).inv) ≫
-        (Scheme.Modules.pullback (chartBundleMap E h₂)).map (chartBundleTautological E V) := by
+        (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleMap E h₂)).map (chartBundleTautological E V) := by
   have key := pullback_map_comp_eq_of_twistSpec (t := chartBundleMap E h₁)
     (s := chartBundleMap E h₂) (ρ := chartBundleToChart E V) (ρR := chartBundleToChart E V')
     (tX := chartSchemeMapOfSite h₁) (sX := chartSchemeMapOfSite h₂)
@@ -248,8 +250,8 @@ end ChartTwist
 
 section QuotientReading
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) (hE : E.IsQuasicoherentOnSite)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) (hE : (SheafOfModules.IsQuasicoherentOnSite E))
 
 /-- The morphism of readings on the scheme of `T` of `N ⟶ L` determined by a morphism
 `univ : ρ^*ℰ_Y ⟶ T_U` of modules on the scheme of `T`, through the reading `κ₀` of
@@ -258,8 +260,8 @@ def quotientReadingOf {T Y : BigFppfOver B S hS} {ρ : T ⟶ Y}
     {ψY : representedAlgebraicSpace B S hS Y ⟶ X} {ψU : representedAlgebraicSpace B S hS T ⟶ X}
     (wρ : representedSpaceMap B S hS ρ ≫ ψY = ψU)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
-    (univ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
         (schemeReading E ψY) ⟶ TU)
     {N L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
     (εL : representedZariskiModule B S hS T L ≅ TU)
@@ -276,8 +278,8 @@ end QuotientReading
 
 section Bundle
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The twist of a chart bundle is quasi-coherent, being invertible. -/
@@ -331,7 +333,7 @@ abbrev projectiveBundleChartModule :
 
 /-- The inverse image `φ^*π^*ℰ` is quasi-coherent on the site. -/
 theorem isQuasicoherentOnSite_projectiveBundleChartModule :
-    (projectiveBundleChartModule E hfree).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (projectiveBundleChartModule E hfree)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ E hE)
 
@@ -346,7 +348,7 @@ def projectiveBundleChartTwist :
 
 /-- The twist `𝒪_{P_U}(1)` of the presenting chart bundle is quasi-coherent on the site. -/
 theorem isQuasicoherentOnSite_projectiveBundleChartTwist :
-    (projectiveBundleChartTwist E hfree).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (projectiveBundleChartTwist E hfree)) :=
   ((representedQuasicoherentSchemeEquivalence B S hS
     (projectiveBundleChartPresentation E hfree).U).functor.obj
       ⟨chartBundleTwist E (bundleBaseChart X), isQuasicoherent_chartBundleTwist E _⟩).property
@@ -482,20 +484,20 @@ end Assembly'
 
 section Relation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 omit hE in
 /-- A commutative square of the site, read on the underlying morphisms of schemes. -/
 theorem schemeHom_comp_eq_of_eq {P' P Y' Y : BigFppfOver B S hS} {t : P' ⟶ P} {ρ : P ⟶ Y}
     {ρ' : P' ⟶ Y'} {t' : Y' ⟶ Y} (heq : t ≫ ρ = ρ' ≫ t') :
-    _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t.left ≫
-        _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left =
-      _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left ≫
-        _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t'.left :=
+    AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t.left ≫
+        AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left =
+      AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left ≫
+        AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t'.left :=
   congrArg (fun x : P' ⟶ Y =>
-    _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left) heq
+    AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left) heq
 
 /-- The relation chart of the presentation of `X`. -/
 abbrev bundleRelationChart (X : AlgebraicSpaces B S hS) : SmallEtale B S hS X.obj :=
@@ -515,8 +517,8 @@ end Relation
 
 section Descent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 omit hE in
@@ -597,8 +599,8 @@ section Generic
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) (hE : E.IsQuasicoherentOnSite)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) (hE : (SheafOfModules.IsQuasicoherentOnSite E))
 
 /-- The comparison of the two pullbacks of a tautological quotient over a relation through the
 two commutative squares, as a named proposition. -/
@@ -610,26 +612,26 @@ def TwistComparisonHyp {T' T Y' Y : BigFppfOver B S hS} (g g' : T' ⟶ T) (ρ : 
     (heqg : g ≫ ρ = ρ' ≫ tX) (heqg' : g' ≫ ρ = ρ' ≫ sX)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
     {TR : ((BigFppfOver.toScheme B S hS).obj T').Modules}
-    (univ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
         (schemeReading E ψY) ⟶ TU)
-    (θ₁ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj TU ≅
+    (θ₁ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj TU ≅
         TR)
-    (θ₂ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).obj TU ≅
+    (θ₂ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).obj TU ≅
         TR) : Prop :=
-  (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
+  (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
           univ ≫ θ₁.hom ≫ θ₂.inv =
       ((squarePullbackIso (EU := schemeReading E ψY) (schemeHom_comp_eq_of_eq heqg)).hom ≫
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
           (associatedBigEtaleSite B) ρ'.left)).map (schemeReadingPullbackIso E hE tX wtX).hom ≫
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
           (associatedBigEtaleSite B) ρ'.left)).map (schemeReadingPullbackIso E hE sX wsX).inv ≫
         (squarePullbackIso (EU := schemeReading E ψY) (schemeHom_comp_eq_of_eq heqg')).inv) ≫
-        (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).map
           univ
 
 /-- The reading of a morphism `q : N ⟶ L` of modules on `T` is a given morphism `univ` of
@@ -639,8 +641,8 @@ def QuotientReadingHyp {T Y : BigFppfOver B S hS} {ρ : T ⟶ Y}
     {ψY : representedAlgebraicSpace B S hS Y ⟶ X} {ψU : representedAlgebraicSpace B S hS T ⟶ X}
     (wρ : representedSpaceMap B S hS ρ ≫ ψY = ψU)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
-    (univ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
         (schemeReading E ψY) ⟶ TU)
     {N L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
     (εL : representedZariskiModule B S hS T L ≅ TU) (q : N ⟶ L)
@@ -657,7 +659,7 @@ theorem representedZariski_map_canonical_reading {T' T : BigFppfOver B S hS} (g 
     {ψU : representedAlgebraicSpace B S hS T ⟶ X} {ψR : representedAlgebraicSpace B S hS T' ⟶ X}
     (wa : representedSpaceMap B S hS g ≫ ψU = ψR) (wb : representedSpaceMap B S hS g' ≫ ψU = ψR)
     {N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (κ₀ : N ≅ (modulePullback B S hS ψU).obj E) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (κ₀ : N ≅ (modulePullback B S hS ψU).obj E) :
     (representedZariskiModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
         N hN).hom ≫
       (SmallEtale.restrictModule (associatedBigEtaleSite B)
@@ -669,14 +671,14 @@ theorem representedZariski_map_canonical_reading {T' T : BigFppfOver B S hS} (g 
           ((modulePullback B S hS (representedSpaceMap B S hS g')).mapIso κ₀ ≪≫
             (QuasiCoherentDescent.pullbackComparison B S hS (representedSpaceMap B S hS g') ψU ψR
               wb E).symm).symm).hom)) =
-      (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
           ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).mapIso
             ((representedSmallEtaleModuleEquivalence B S hS T).inverse.mapIso κ₀)).hom ≫
         (schemeReadingPullbackIso E hE g wa).hom ≫ (schemeReadingPullbackIso E hE g' wb).inv ≫
-        (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).map
           ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).mapIso
             ((representedSmallEtaleModuleEquivalence B S hS T).inverse.mapIso κ₀)).inv ≫
@@ -713,18 +715,18 @@ theorem representedZariski_map_comp_reading
     (heqg : g ≫ ρ = ρ' ≫ tX) (heqg' : g' ≫ ρ = ρ' ≫ sX)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
     {TR : ((BigFppfOver.toScheme B S hS).obj T').Modules}
-    (univ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
         (schemeReading E ψY) ⟶ TU)
-    (θ₁ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj TU ≅
+    (θ₁ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj TU ≅
         TR)
-    (θ₂ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).obj TU ≅
+    (θ₂ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).obj TU ≅
         TR)
     (hsch : TwistComparisonHyp E hE g g' ρ ρ' tX sX wtX wsX heqg heqg' univ θ₁ θ₂)
     {N L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (hL : L.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     (εL : representedZariskiModule B S hS T L ≅ TU) (q : N ⟶ L)
     (κ₀ : N ≅ (modulePullback B S hS ψU).obj E)
     (hq : (SmallEtale.restrictModule (associatedBigEtaleSite B)
@@ -741,11 +743,11 @@ theorem representedZariski_map_comp_reading
           ((modulePullback B S hS (representedSpaceMap B S hS g)).map q)) ≫
       ((representedZariskiModulePullbackIso B S hS g
           (relativelyRepresentable_yoneda_map B S hS g) L hL).inv ≫
-        (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
           εL.hom ≫ θ₁.hom ≫ θ₂.inv ≫
-        (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).map
           εL.inv ≫
         (representedZariskiModulePullbackIso B S hS g'
           (relativelyRepresentable_yoneda_map B S hS g') L hL).hom) =
@@ -763,12 +765,12 @@ theorem representedZariski_map_comp_reading
         ((representedSmallEtaleModuleEquivalence B S hS T').inverse.map
           ((modulePullback B S hS (representedSpaceMap B S hS g')).map q)) :=
   descent_assembly_shape_of_squares
-    (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left))
-    (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left))
-    (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left))
+    (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left))
+    (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left))
+    (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left))
     ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
         ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map q))
@@ -843,18 +845,18 @@ theorem exists_pullback_map_comp_eq_of_reading
     (heqg : g ≫ ρ = ρ' ≫ tX) (heqg' : g' ≫ ρ = ρ' ≫ sX)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
     {TR : ((BigFppfOver.toScheme B S hS).obj T').Modules}
-    (univ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
         (schemeReading E ψY) ⟶ TU)
-    (θ₁ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj TU ≅
+    (θ₁ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj TU ≅
         TR)
-    (θ₂ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).obj TU ≅
+    (θ₂ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).obj TU ≅
         TR)
     (hsch : TwistComparisonHyp E hE g g' ρ ρ' tX sX wtX wsX heqg heqg' univ θ₁ θ₂)
     {N L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (hL : L.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     (εL : representedZariskiModule B S hS T L ≅ TU) (q : N ⟶ L)
     (κ₀ : N ≅ (modulePullback B S hS ψU).obj E)
     (hq : QuotientReadingHyp E hE wρ univ εL q κ₀) :
@@ -868,11 +870,11 @@ theorem exists_pullback_map_comp_eq_of_reading
     ((modulePullback B S hS (representedSpaceMap B S hS g')).obj L) hqL).2
     ((representedZariskiModulePullbackIso B S hS g
         (relativelyRepresentable_yoneda_map B S hS g) L hL).inv ≫
-      (Scheme.Modules.pullback
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback
+        (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
         εL.hom ≫ θ₁.hom ≫ θ₂.inv ≫
-      (Scheme.Modules.pullback
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback
+        (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g'.left)).map
         εL.inv ≫
       (representedZariskiModulePullbackIso B S hS g'
         (relativelyRepresentable_yoneda_map B S hS g') L hL).hom)
@@ -891,8 +893,8 @@ section Concrete
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- **The comparison of the two pullbacks of the tautological quotient over a pair of morphisms
@@ -1010,3 +1012,4 @@ end Concrete
 end AlgebraicGeometry.Space
 
 end
+end Stacks

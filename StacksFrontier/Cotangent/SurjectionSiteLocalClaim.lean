@@ -70,9 +70,10 @@ that applies to an arbitrary additive functor, taking for the chain `K j = W_{n+
 * [Stacks Project, Tag 08Q2](https://stacks.math.columbia.edu/tag/08Q2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe w u v
 
@@ -441,3 +442,4 @@ end LocalComplex
 end StacksDraft.PolynomialLocalComplex
 
 end
+end Stacks

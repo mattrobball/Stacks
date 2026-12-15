@@ -46,9 +46,10 @@ the source's nonpositive cohomological degrees.
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -65,7 +66,7 @@ public noncomputable def koszulPowerTransition {r : ℕ} (f : Fin r → A) :
     ∀ (m n : ℕ), n ≤ m →
       (Koszul.seqComplex (fun i ↦ f i ^ (m + 1)) ⟶
         Koszul.seqComplex (fun i ↦ f i ^ (n + 1))) :=
-  Classical.choose (_root_.koszulPowerComplexes_form_inverseSystem f)
+  Classical.choose (koszulPowerComplexes_form_inverseSystem f)
 
 /-- **The selected transition map is the explicit one**: scaling the `i`-th coordinate of `Aʳ` by
 `f i ^ (m - n)` and taking the induced map of exterior powers.  The selection is a
@@ -77,8 +78,8 @@ Without this the transition maps of `AdicKoszul.canonicalKoszulPowerSystem` are 
 equation relating that tower to another model of the Koszul complex can be stated. -/
 @[ega "III 1.1.6"]
 public theorem koszulPowerTransition_eq {r : ℕ} (f : Fin r → A) (m n : ℕ) (h : n ≤ m) :
-    koszulPowerTransition f m n h = _root_.transition f m n h :=
-  _root_.choose_koszulPowerComplexes_form_inverseSystem_eq f m n h
+    koszulPowerTransition f m n h = transition f m n h :=
+  choose_koszulPowerComplexes_form_inverseSystem_eq f m n h
 
 /-- The canonical map from the ring in degree zero to a Koszul complex on a positive power of a
 finite sequence, selected compatibly with `AdicKoszul.koszulPowerTransition` from Stacks 0BKC. -/
@@ -86,7 +87,7 @@ public noncomputable def koszulPowerUnitChain {r : ℕ} (f : Fin r → A) : ∀ 
     (ChainComplex.single₀ (ModuleCat.{u} A)).obj (ModuleCat.of A A) ⟶
       Koszul.seqComplex (fun i ↦ f i ^ (n + 1)) :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (_root_.koszulPowerComplexes_form_inverseSystem f))))
+    (Classical.choose_spec (koszulPowerComplexes_form_inverseSystem f))))
 
 /-- The canonical map from `A[0]` to the cohomologically indexed Koszul complex on the
 `(n + 1)`-st powers of `f`. -/
@@ -186,7 +187,7 @@ universe enlargement used to form tensor products. -/
 public theorem KoszulPowerCompletion.isDerivedLimit {r : ℕ} {f : Fin r → A}
     {T : CochainComplex.DerivedTensor.DerivedTensorProduct (ULift.{v} A)}
     (C : KoszulPowerCompletion f T) (K : DerivedCategory (ModuleCat.{v} A)) :
-    IsDerivedLimit (tensorKoszulPowerSystem f T K)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorKoszulPowerSystem f T K)
       ((derivedUniverseLift A).obj (C.functor.obj K)) := by
   obtain ⟨δ, hδ⟩ := C.milnor K
   exact ⟨Pi.lift fun n ↦ (C.projection n).app K, δ, hδ⟩
@@ -194,3 +195,4 @@ public theorem KoszulPowerCompletion.isDerivedLimit {r : ℕ} {f : Fin r → A}
 end AdicKoszul
 
 end
+end Stacks

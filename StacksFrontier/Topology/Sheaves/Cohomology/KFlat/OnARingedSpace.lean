@@ -56,12 +56,14 @@ the same goal twice at two spellings.
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 open StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -146,3 +148,4 @@ theorem kFlat_mappingCone {K L : CochainComplex (Modules X) ℤ} (α : K ⟶ L)
 end AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 end
+end Stacks

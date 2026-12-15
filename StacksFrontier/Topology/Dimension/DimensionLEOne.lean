@@ -61,7 +61,7 @@ finitely many irreducible closed pieces.
 @[expose] public section
 
 open Set Order TopologicalSpace Topology
-open IrreducibleCloseds (closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton)
 
 universe u
 

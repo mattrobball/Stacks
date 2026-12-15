@@ -42,6 +42,7 @@ assembles into a map of complexes
 * [Stacks Project, Tag 0G3D](https://stacks.math.columbia.edu/tag/0G3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -49,6 +50,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {V : Type u} [Category.{v} V] [Abelian V] {ι : Type*}
   {c : ComplexShape ι}
@@ -56,9 +58,9 @@ variable {V : Type u} [Category.{v} V] [Abelian V] {ι : Type*}
 variable [DecidableEq ι] in
 /-- The inverse of the isomorphism `homology_j ≅ A` of a single complex, through the cocycles. -/
 theorem singleObjHomologySelfIso_inv (A : V) (r : ι) :
-    (singleObjHomologySelfIso c r A).inv =
-      (singleObjCyclesSelfIso c r A).inv ≫ ((single V c r).obj A).homologyπ r := by
-  simp only [singleObjHomologySelfIso, Iso.trans_inv, Iso.symm_inv]
+    (_root_.HomologicalComplex.singleObjHomologySelfIso c r A).inv =
+      (_root_.HomologicalComplex.singleObjCyclesSelfIso c r A).inv ≫ ((_root_.HomologicalComplex.single V c r).obj A).homologyπ r := by
+  simp only [_root_.HomologicalComplex.singleObjHomologySelfIso, Iso.trans_inv, Iso.symm_inv]
   congr 1
 
 section Top
@@ -88,8 +90,8 @@ theorem d_comp_topToHomology (i : ι) : K.d i r ≫ topToHomology K hrj hz = 0 :
 variable [DecidableEq ι] in
 /-- **The comparison of a complex with the single complex on its cohomology in a degree out of
 which the differential vanishes.** -/
-def toSingleTopCohomology : K ⟶ (single V c r).obj (K.homology r) :=
-  mkHomToSingle (topToHomology K hrj hz) (fun i _ => d_comp_topToHomology K hrj hz i)
+def toSingleTopCohomology : K ⟶ (_root_.HomologicalComplex.single V c r).obj (K.homology r) :=
+  _root_.HomologicalComplex.mkHomToSingle (topToHomology K hrj hz) (fun i _ => d_comp_topToHomology K hrj hz i)
 
 variable [DecidableEq ι] in
 /-- In degree `r`, the comparison map is the canonical map `K.X r ⟶ K.homology r` followed by the
@@ -97,19 +99,19 @@ identification of the degree-`r` term of the single complex with `K.homology r`.
 @[simp]
 theorem toSingleTopCohomology_f :
     (toSingleTopCohomology K hrj hz).f r =
-      topToHomology K hrj hz ≫ (singleObjXSelf c r (K.homology r)).inv :=
-  mkHomToSingle_f _ _
+      topToHomology K hrj hz ≫ (_root_.HomologicalComplex.singleObjXSelf c r (K.homology r)).inv :=
+  _root_.HomologicalComplex.mkHomToSingle_f _ _
 
 /-- **The canonical map to the top cohomology is natural**: a map of complexes commutes with it and
 with the induced map on cohomology. -/
 theorem topToHomology_naturality {K L : HomologicalComplex V c} (φ : K ⟶ L) {r j : ι}
     (hrj : c.next r = j) (hzK : K.d r j = 0) (hzL : L.d r j = 0) :
-    φ.f r ≫ topToHomology L hrj hzL = topToHomology K hrj hzK ≫ homologyMap φ r := by
-  rw [topToHomology, topToHomology, Category.assoc, homologyπ_naturality, ← Category.assoc,
+    φ.f r ≫ topToHomology L hrj hzL = topToHomology K hrj hzK ≫ _root_.HomologicalComplex.homologyMap φ r := by
+  rw [topToHomology, topToHomology, Category.assoc, _root_.HomologicalComplex.homologyπ_naturality, ← Category.assoc,
     ← Category.assoc]
   congr 1
-  rw [← cancel_mono (L.iCycles r), Category.assoc, liftCycles_i, Category.comp_id,
-    Category.assoc, cyclesMap_i, ← Category.assoc, liftCycles_i, Category.id_comp]
+  rw [← cancel_mono (L.iCycles r), Category.assoc, _root_.HomologicalComplex.liftCycles_i, Category.comp_id,
+    Category.assoc, _root_.HomologicalComplex.cyclesMap_i, ← Category.assoc, _root_.HomologicalComplex.liftCycles_i, Category.id_comp]
 
 variable [DecidableEq ι] in
 /-- **The comparison is natural in the complex**: a map of complexes `φ : K ⟶ L` commutes with the
@@ -117,9 +119,9 @@ comparisons and with the map induced by `φ` on cohomology in degree `r`. -/
 theorem toSingleTopCohomology_naturality {K L : HomologicalComplex V c} (φ : K ⟶ L) {r j : ι}
     (hrj : c.next r = j) (hzK : K.d r j = 0) (hzL : L.d r j = 0) :
     φ ≫ toSingleTopCohomology L hrj hzL =
-      toSingleTopCohomology K hrj hzK ≫ (single V c r).map (homologyMap φ r) := by
-  refine to_single_hom_ext ?_
-  rw [comp_f, comp_f, toSingleTopCohomology_f, toSingleTopCohomology_f, single_map_f_self]
+      toSingleTopCohomology K hrj hzK ≫ (_root_.HomologicalComplex.single V c r).map (_root_.HomologicalComplex.homologyMap φ r) := by
+  refine _root_.HomologicalComplex.to_single_hom_ext ?_
+  rw [_root_.HomologicalComplex.comp_f, _root_.HomologicalComplex.comp_f, toSingleTopCohomology_f, toSingleTopCohomology_f, _root_.HomologicalComplex.single_map_f_self]
   simp only [Category.assoc]
   rw [Iso.inv_hom_id_assoc, ← Category.assoc, ← Category.assoc]
   congr 1
@@ -129,26 +131,26 @@ variable [DecidableEq ι] in
 /-- **The comparison induces on cohomology in degree `r` the inverse of Mathlib's
 identification of the cohomology of a single complex with its value.** -/
 theorem homologyMap_toSingleTopCohomology :
-    homologyMap (toSingleTopCohomology K hrj hz) r =
-      (singleObjHomologySelfIso c r (K.homology r)).inv := by
-  rw [← cancel_epi (K.homologyπ r), homologyπ_naturality,
+    _root_.HomologicalComplex.homologyMap (toSingleTopCohomology K hrj hz) r =
+      (_root_.HomologicalComplex.singleObjHomologySelfIso c r (K.homology r)).inv := by
+  rw [← cancel_epi (K.homologyπ r), _root_.HomologicalComplex.homologyπ_naturality,
     singleObjHomologySelfIso_inv, ← Category.assoc]
   congr 1
-  rw [← cancel_mono (((single V c r).obj (K.homology r)).iCycles r), cyclesMap_i,
-    toSingleTopCohomology, mkHomToSingle_f, topToHomology]
+  rw [← cancel_mono (((_root_.HomologicalComplex.single V c r).obj (K.homology r)).iCycles r), _root_.HomologicalComplex.cyclesMap_i,
+    toSingleTopCohomology, _root_.HomologicalComplex.mkHomToSingle_f, topToHomology]
   simp only [Category.assoc]
-  rw [show (singleObjCyclesSelfIso c r (K.homology r)).inv ≫
-        ((single V c r).obj (K.homology r)).iCycles r =
-      (singleObjXSelf c r (K.homology r)).inv from by
-        rw [← cancel_epi (singleObjCyclesSelfIso c r (K.homology r)).hom,
-          Iso.hom_inv_id_assoc, singleObjCyclesSelfIso_hom, Category.assoc, Iso.hom_inv_id,
+  rw [show (_root_.HomologicalComplex.singleObjCyclesSelfIso c r (K.homology r)).inv ≫
+        ((_root_.HomologicalComplex.single V c r).obj (K.homology r)).iCycles r =
+      (_root_.HomologicalComplex.singleObjXSelf c r (K.homology r)).inv from by
+        rw [← cancel_epi (_root_.HomologicalComplex.singleObjCyclesSelfIso c r (K.homology r)).hom,
+          Iso.hom_inv_id_assoc, _root_.HomologicalComplex.singleObjCyclesSelfIso_hom, Category.assoc, Iso.hom_inv_id,
           Category.comp_id],
     ← Category.assoc, iCycles_comp_liftCycles_id K hrj hz, Category.id_comp]
 
 variable [DecidableEq ι] in
 /-- **The comparison is an isomorphism on cohomology in degree `r`.** -/
 instance isIso_homologyMap_toSingleTopCohomology :
-    IsIso (homologyMap (toSingleTopCohomology K hrj hz) r) := by
+    IsIso (_root_.HomologicalComplex.homologyMap (toSingleTopCohomology K hrj hz) r) := by
   rw [homologyMap_toSingleTopCohomology]
   infer_instance
 
@@ -157,8 +159,8 @@ Mathlib's identification of the cohomology with the opcycles in a degree out of 
 differential vanishes. -/
 theorem topToHomology_comp_isoHomologyι :
     topToHomology K hrj hz ≫ (K.isoHomologyι r j hrj hz).hom = K.pOpcycles r := by
-  rw [topToHomology, Category.assoc, isoHomologyι_hom, homology_π_ι, ← Category.assoc,
-    liftCycles_i, Category.id_comp]
+  rw [topToHomology, Category.assoc, _root_.HomologicalComplex.isoHomologyι_hom, _root_.HomologicalComplex.homology_π_ι, ← Category.assoc,
+    _root_.HomologicalComplex.liftCycles_i, Category.id_comp]
 
 /-- The canonical map `K.X r ⟶ K.homology r` is the projection to the opcycles followed by the
 identification of the opcycles with the cohomology. -/
@@ -218,11 +220,11 @@ variable [DecidableEq ι] in
 /-- **The comparison of a complex with the single complex on any object receiving its top
 cohomology** factors through the comparison with the single complex on the cohomology itself. -/
 theorem mkHomToSingle_topToHomology_comp :
-    mkHomToSingle (topToHomology K hrj hz ≫ g)
+    _root_.HomologicalComplex.mkHomToSingle (topToHomology K hrj hz ≫ g)
         (fun i _ => d_comp_topToHomology_comp K hrj hz g i) =
-      toSingleTopCohomology K hrj hz ≫ (single V c r).map g := by
-  refine to_single_hom_ext ?_
-  rw [mkHomToSingle_f, comp_f, toSingleTopCohomology_f, single_map_f_self]
+      toSingleTopCohomology K hrj hz ≫ (_root_.HomologicalComplex.single V c r).map g := by
+  refine _root_.HomologicalComplex.to_single_hom_ext ?_
+  rw [_root_.HomologicalComplex.mkHomToSingle_f, _root_.HomologicalComplex.comp_f, toSingleTopCohomology_f, _root_.HomologicalComplex.single_map_f_self]
   simp only [Category.assoc]
   rw [Iso.inv_hom_id_assoc]
 
@@ -230,10 +232,10 @@ variable [DecidableEq ι] in
 /-- **The comparison with the single complex on an object isomorphic to the top cohomology is an
 isomorphism on cohomology in degree `r`.** -/
 theorem isIso_homologyMap_mkHomToSingle [IsIso g] :
-    IsIso (homologyMap (mkHomToSingle (topToHomology K hrj hz ≫ g)
+    IsIso (_root_.HomologicalComplex.homologyMap (_root_.HomologicalComplex.mkHomToSingle (topToHomology K hrj hz ≫ g)
       (fun i _ => d_comp_topToHomology_comp K hrj hz g i)) r) := by
-  rw [mkHomToSingle_topToHomology_comp, homologyMap_comp]
-  have : IsIso ((single V c r).map g) := ((single V c r).mapIso (asIso g)).isIso_hom
+  rw [mkHomToSingle_topToHomology_comp, _root_.HomologicalComplex.homologyMap_comp]
+  have : IsIso ((_root_.HomologicalComplex.single V c r).map g) := ((_root_.HomologicalComplex.single V c r).mapIso (asIso g)).isIso_hom
   infer_instance
 
 end Desc
@@ -243,3 +245,4 @@ end Top
 end HomologicalComplex
 
 end
+end Stacks

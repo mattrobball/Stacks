@@ -21,12 +21,13 @@ pushforward upstairs.
   groupoids.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v u₁ v₁ u₂ v₂
 
 variable {C : Type u} [Category.{v} C] {𝓐 : BasedCategory.{v₁, u₁} C}
@@ -72,3 +73,4 @@ end
 end Deformation
 
 end
+end Stacks

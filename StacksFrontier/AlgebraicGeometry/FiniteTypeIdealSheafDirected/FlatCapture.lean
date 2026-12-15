@@ -121,15 +121,15 @@ theorem map_comap_snd_le_comap_map (A : W.IdealSheafData) (g : W ⟶ Y) (q : T �
     (A.comap (pullback.snd q g)).map (pullback.fst q g) ≤ (A.map g).comap q := by
   rw [map_eq_ker_subschemeι_comp A g,
     map_eq_ker_subschemeι_comp (A.comap (pullback.snd q g)) (pullback.fst q g),
-    ← ker_pullback_snd_eq_comap q (A.subschemeι ≫ g)]
-  let a : pullback (A.subschemeι ≫ g) q ⟶ pullback q g :=
+    ← AlgebraicGeometry.ker_pullback_snd_eq_comap q (A.subschemeι ≫ g)]
+  let a : Limits.pullback (A.subschemeι ≫ g) q ⟶ Limits.pullback q g :=
     pullback.lift (pullback.snd _ _) (pullback.fst _ _ ≫ A.subschemeι)
       (by rw [Category.assoc, ← pullback.condition])
-  let b : pullback (A.subschemeι ≫ g) q ⟶ pullback (pullback.snd q g) A.subschemeι :=
+  let b : Limits.pullback (A.subschemeι ≫ g) q ⟶ Limits.pullback (pullback.snd q g) A.subschemeι :=
     pullback.lift a (pullback.fst _ _) (pullback.lift_snd _ _ _)
   have hb : b ≫ pullback.fst _ _ = a := pullback.lift_fst _ _ _
   have ha' : a ≫ pullback.fst q g = pullback.snd _ _ := pullback.lift_fst _ _ _
-  let u : pullback (A.subschemeι ≫ g) q ⟶ (A.comap (pullback.snd q g)).subscheme :=
+  let u : Limits.pullback (A.subschemeι ≫ g) q ⟶ (A.comap (pullback.snd q g)).subscheme :=
     b ≫ (A.comapIso (pullback.snd q g)).inv
   have hu : u ≫ (A.comap (pullback.snd q g)).subschemeι ≫ pullback.fst q g =
       pullback.snd (A.subschemeι ≫ g) q := by
@@ -163,7 +163,7 @@ theorem le_comap_ker_of_mk_inf_le {Z V : Scheme.{u}} (f : Z ⟶ X) [Mono f] [Qua
     (a : V ⟶ X) [Mono a] [Flat a] (I : V.IdealSheafData)
     (h : Subobject.mk f ⊓ Subobject.mk a ≤ Subobject.mk (I.subschemeι ≫ a)) :
     I ≤ f.ker.comap a := by
-  rw [← ker_pullback_snd_eq_comap a f]
+  rw [← AlgebraicGeometry.ker_pullback_snd_eq_comap a f]
   have hf : (Subobject.mk (I.subschemeι ≫ a)).Factors (pullback.snd f a ≫ a) :=
     Subobject.factors_of_le _ h ((Subobject.inf_factors _).2
       ⟨(Subobject.mk_factors_iff _ _).2 ⟨pullback.fst f a, pullback.condition⟩,
@@ -197,13 +197,13 @@ type sheaves of ideals below `K'` produced by
 theorem exists_isFiniteType_le_comap_eq_of_flat [CompactSpace X] [QuasiSeparatedSpace X]
     (K : X.IdealSheafData) {ι : Type*} [Finite ι] {V : ι → Scheme.{u}} (A : ∀ i, V i ⟶ X)
     [∀ i, IsOpenImmersion (A i)] [∀ i, CompactSpace (V i)]
-    (I : ∀ i, (V i).IdealSheafData) (hI : ∀ i, (I i).IsFiniteType)
+    (I : ∀ i, (V i).IdealSheafData) (hI : ∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (I i)))
     (hcompat : ∀ i j, Subobject.mk ((I i).subschemeι ≫ A i) ⊓ Subobject.mk (A j) =
       Subobject.mk ((I j).subschemeι ≫ A j) ⊓ Subobject.mk (A i))
     (hIK : ∀ i, I i ≤ K.comap (A i)) [CompactSpace T] (q : T ⟶ X) [Flat q]
-    (ID : T.IdealSheafData) (hID : ID.IsFiniteType) (hIDK : ID ≤ K.comap q)
+    (ID : T.IdealSheafData) (hID : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType ID)) (hIDK : ID ≤ K.comap q)
     (hIDI : ∀ i, ID.comap (pullback.fst q (A i)) ≤ (I i).comap (pullback.snd q (A i))) :
-    ∃ J : X.IdealSheafData, J.IsFiniteType ∧ J ≤ K ∧ (∀ i, J.comap (A i) = I i) ∧
+    ∃ J : X.IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ K ∧ (∀ i, J.comap (A i) = I i) ∧
       ID ≤ J.comap q := by
   classical
   have := Fintype.ofFinite ι
@@ -223,7 +223,7 @@ theorem exists_isFiniteType_le_comap_eq_of_flat [CompactSpace X] [QuasiSeparated
   obtain ⟨J₁, hJ₁, hJ₁K', hIDJ₁⟩ := exists_isFiniteType_le_of_le_comap q K' ID hID hIDK'
   choose J₂ hJ₂ hJ₂K' hIJ₂ using fun i =>
     exists_isFiniteType_le_of_le_comap (A i) K' (I i) (hI i) (hK'A i).ge
-  have hJft : (J₁ ⊔ Finset.univ.sup J₂).IsFiniteType :=
+  have hJft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (J₁ ⊔ Finset.univ.sup J₂)) :=
     hJ₁.sup (Finset.sup_induction isFiniteType_bot (fun a ha b hb => ha.sup hb)
       fun i _ => hJ₂ i)
   have hJK' : J₁ ⊔ Finset.univ.sup J₂ ≤ K' := sup_le hJ₁K' (Finset.sup_le fun i _ => hJ₂K' i)

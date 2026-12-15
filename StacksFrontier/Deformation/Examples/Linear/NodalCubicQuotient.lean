@@ -47,6 +47,7 @@ injectivity is `ker_qOneToQuotOmega` (layer eleven), and the localization step t
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -85,3 +86,4 @@ theorem map_span_omegaP :
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

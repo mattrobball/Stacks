@@ -83,7 +83,7 @@ section Stack
 open AlgebraicGeometry.Stack Opposite
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
-attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
+attribute [local instance] AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology
   enoughInjectives_fppfSiteModules_of_essentiallySmall
   Stacks.Cohomology.AcyclicCover.evaluation_additive
   SheafOfModules.isGrothendieckAbelian_of_essentiallySmall
@@ -109,7 +109,7 @@ over any big fppf site containing Spec k[x], E = sum of O_X[m] in D_LQCoh^fbc(O_
 in D_LQCoh^fbc(O_S), with LQCoh^fbc the class of the Verdier quotient D_QCoh of 07B6 and Rf_* the \
 unbounded total derived direct image"]
 theorem exists_not_derivedCategoryB_lqcFbcFppf_derivedPushforward (p : ℕ) [Fact p.Prime]
-    {k : Type u} [Field k] [CharP k p] (𝒞 : BigFppfSite.{u})
+    {k : Type u} [Field k] [CharP k p] (𝒞 : AlgebraicGeometry.BigFppfSite.{u})
     (hS : 𝒞.Contains (Spec (.of (Polynomial k)))) :
     ∃ (𝒳 𝒴 : AlgebraicStacks.{u, w} 𝒞 (Spec (.of (Polynomial k))) hS) (f : 𝒳 ⟶ 𝒴),
       IsQuasiCompactMorphism 𝒞 _ hS f ∧ AlgebraicStacks.IsQuasiSeparated 𝒞 _ hS f ∧
@@ -126,7 +126,7 @@ theorem exists_not_derivedCategoryB_lqcFbcFppf_derivedPushforward (p : ℕ) [Fac
   refine ⟨fppfModulesShiftedUnitSum 𝒞 _ hS _, ?_, ?_⟩
   · rw [derivedCategoryB_lqcFbcFppf_eq]
     exact derivedCategoryB_lqcohSheafFbcFppfModules_fppfModulesShiftedUnitSum 𝒞
-      (associatedBigEtaleSite 𝒞) rfl _ hS _
+      (AlgebraicGeometry.associatedBigEtaleSite 𝒞) rfl _ hS _
   · rw [derivedCategoryB_lqcFbcFppf_eq]
     exact not_derivedCategoryB_of_retracts (𝒴 := baseStack.{u, w} 𝒞 hS) 𝒞 hS Polynomial.X
       (affineSchemeStack.isDomain_sectionsRing_terminalObj_polynomial.{u, w} 𝒞 hS)
@@ -150,7 +150,7 @@ quasi-separated `f : 𝒳 ⟶ 𝒴` such that, for every choice of derived categ
 algebraic stacks, so it does not induce D_QCoh(O_X) -> D_QCoh(O_Y) on the Verdier quotients of \
 07B6; Rf_* is the unbounded total derived direct image"]
 theorem exists_isQuasiCompact_isQuasiSeparated_not_derivedCategoryB_derivedPushforward :
-    ∃ (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S)
+    ∃ (𝒞 : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S)
       (𝒳 𝒴 : AlgebraicStacks.{u, w} 𝒞 S hS) (f : 𝒳 ⟶ 𝒴),
       IsQuasiCompactMorphism 𝒞 S hS f ∧ AlgebraicStacks.IsQuasiSeparated 𝒞 S hS f ∧
       ∀ [HasDerivedCategory.{t} (fppfModules 𝒞 S hS 𝒳)]
@@ -160,7 +160,7 @@ theorem exists_isQuasiCompact_isQuasiSeparated_not_derivedCategoryB_derivedPushf
             ¬ DerivedCategoryB.derivedCategoryB (lqcFbcFppf 𝒞 S hS 𝒴)
               ((fppfModulesDerivedPushforward 𝒞 S hS f).obj E) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  obtain ⟨𝒞, hS⟩ := BigFppfSite.exists_contains (Spec (.of (Polynomial (ULift.{u} (ZMod 2)))))
+  obtain ⟨𝒞, hS⟩ := AlgebraicGeometry.BigFppfSite.exists_contains (Spec (.of (Polynomial (ULift.{u} (ZMod 2)))))
   exact ⟨𝒞, _, hS, exists_not_derivedCategoryB_lqcFbcFppf_derivedPushforward.{u, w, t} 2 𝒞 hS⟩
 
 end Stack

@@ -14,13 +14,15 @@ existence statement `AlgebraicGeometry.exists_pinchedProjectiveLine`
 ([Stacks Project, Tag 0DJC](https://stacks.math.columbia.edu/tag/0DJC)).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
@@ -43,30 +45,30 @@ attribute [local instance] pinchedStructureMorphism_isSeparated
 attribute [local instance] pinchedNormalizationMorphism_surjective
 
 private theorem projectiveLine_isIntegral :
-    IsIntegral (projectiveLine K) := by
+    AlgebraicGeometry.IsIntegral (projectiveLine K) := by
   let D := projectiveLineGluingData K
-  have : ∀ i : D.openCover.I₀, IsReduced (D.openCover.X i) := by
-    change ∀ i : D.J, IsReduced (D.U i)
+  have : ∀ i : D.openCover.I₀, AlgebraicGeometry.IsReduced (D.openCover.X i) := by
+    change ∀ i : D.J, AlgebraicGeometry.IsReduced (D.U i)
     rintro ⟨i⟩
-    cases i <;> change IsReduced (Spec (.of (Polynomial K))) <;> infer_instance
-  have : IsReduced (projectiveLine K) :=
-    IsReduced.of_openCover _ D.openCover
+    cases i <;> change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (Polynomial K))) <;> infer_instance
+  have : AlgebraicGeometry.IsReduced (projectiveLine K) :=
+    AlgebraicGeometry.IsReduced.of_openCover _ D.openCover
   let i := projectiveLineXChart K
   let j := projectiveLineYChart K
-  have hrange : ∀ f : Spec (.of (Polynomial K)) ⟶ projectiveLine K,
+  have hrange : ∀ f : AlgebraicGeometry.Spec (.of (Polynomial K)) ⟶ projectiveLine K,
       IsIrreducible (Set.range f.base) := fun f => by
     simpa only [Set.image_univ] using
-      (IrreducibleSpace.isIrreducible_univ (Spec (.of (Polynomial K)))).image
+      (IrreducibleSpace.isIrreducible_univ (AlgebraicGeometry.Spec (.of (Polynomial K)))).image
         f.base f.continuous.continuousOn
   have hi := hrange i
   have hj := hrange j
   have hmeet : (Set.range i.base ∩ Set.range j.base).Nonempty := by
-    let z : Spec (.of (LaurentPolynomial K)) := ⟨⊥, inferInstance⟩
+    let z : AlgebraicGeometry.Spec (.of (LaurentPolynomial K)) := ⟨⊥, inferInstance⟩
     refine ⟨i (projectiveLinePuncturedChart K z),
       ⟨_, rfl⟩, ?_⟩
     refine ⟨projectiveLinePuncturedChart K
       ((projectiveLineInversionIso K).hom z), ?_⟩
-    exact congrArg (fun f : Spec (.of (LaurentPolynomial K)) ⟶
+    exact congrArg (fun f : AlgebraicGeometry.Spec (.of (LaurentPolynomial K)) ⟶
       projectiveLine K => f z)
         (projectiveLineInversion_comp_charts K)
   have hirr := isIrreducible_union_of_isOpen hi hj
@@ -80,7 +82,7 @@ private theorem projectiveLine_isIntegral :
   rw [hcover] at hirr
   have : IrreducibleSpace (projectiveLine K) :=
     (irreducibleSpace_def _).mpr hirr
-  exact isIntegral_of_irreducibleSpace_of_isReduced _
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 attribute [local instance] projectiveLine_isIntegral
 
@@ -98,10 +100,10 @@ private theorem projectiveLine_isNormal :
     change IsDomain ((D.U i).presheaf.stalk y)
     rcases i with ⟨i⟩
     cases i <;>
-      change IsDomain ((Spec (.of (Polynomial K))).presheaf.stalk y) <;>
+      change IsDomain ((AlgebraicGeometry.Spec (.of (Polynomial K))).presheaf.stalk y) <;>
       exact Function.Injective.isDomain
-        (Spec.stalkIso (.of (Polynomial K)) y).commRingCatIsoToRingEquiv
-        (Spec.stalkIso (.of (Polynomial K)) y).commRingCatIsoToRingEquiv.injective
+        (AlgebraicGeometry.Spec.stalkIso (.of (Polynomial K)) y).commRingCatIsoToRingEquiv
+        (AlgebraicGeometry.Spec.stalkIso (.of (Polynomial K)) y).commRingCatIsoToRingEquiv.injective
   have : IsDomain ((projectiveLine K).presheaf.stalk
       (D.openCover.f i y)) := Function.Injective.isDomain e e.injective
   refine ⟨inferInstance, ?_⟩
@@ -118,11 +120,11 @@ attribute [local instance] projectiveLine_isProper
 /-- A property of morphisms local on the source, stable under composition and satisfied by finite
 morphisms and open immersions, holds for the normalization morphism. -/
 private theorem pinchedNormalizationMorphism_property [Module.Finite k K]
-    (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P] [P.IsStableUnderComposition]
-    (hfin : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f], P f)
-    (hopen : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f], P f) :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P] [P.IsStableUnderComposition]
+    (hfin : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f], P f)
+    (hopen : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f], P f) :
     P (pinchedNormalizationMorphism k K).val := by
-  apply IsZariskiLocalAtSource.of_openCover (P := P) (projectiveLineGluingData K).openCover
+  apply AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := P) (projectiveLineGluingData K).openCover
   rintro ⟨i⟩
   cases i
   · change P (projectiveLineXChart K ≫ _)
@@ -134,8 +136,8 @@ private theorem pinchedNormalizationMorphism_property [Module.Finite k K]
     exact hopen _
 
 private theorem pinchedNormalizationMorphism_locallyOfFiniteType [Module.Finite k K] :
-    LocallyOfFiniteType (pinchedNormalizationMorphism k K).val :=
-  pinchedNormalizationMorphism_property k K @LocallyOfFiniteType (fun _ => inferInstance)
+    AlgebraicGeometry.LocallyOfFiniteType (pinchedNormalizationMorphism k K).val :=
+  pinchedNormalizationMorphism_property k K @AlgebraicGeometry.LocallyOfFiniteType (fun _ => inferInstance)
     fun _ => inferInstance
 
 /- `genericPoints_map_of_openImmersion` stood here: the same statement as
@@ -157,22 +159,22 @@ This is the single direction of
 [Stacks Project, Tag 0H7D](https://stacks.math.columbia.edu/tag/0H7D) used below. Tag 0H7D has
 no formalization in this library yet, so the statement is kept private and untagged here;
 DELETE this lemma and use the tagged equivalence as soon as 0H7D lands. -/
-private theorem isIso_normalization_of_isNormal (Y : Scheme.{u})
+private theorem isIso_normalization_of_isNormal (Y : AlgebraicGeometry.Scheme.{u})
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
     [IsNormal Y] : IsIso (Scheme.normalization Y hY) := by
-  have : IsNormal (Scheme.normalizationScheme Y hY) := Y.isNormal_normalizationScheme hY
+  have : IsNormal (Scheme.normalizationScheme Y hY) := (AlgebraicGeometry.Scheme.isNormal_normalizationScheme Y hY)
   obtain ⟨s, hs, -⟩ := Scheme.existsUnique_lift_normalization hY (𝟙 Y) (by simp)
   obtain ⟨_, _, huniq⟩ := Scheme.existsUnique_lift_normalization hY
     (Scheme.normalization Y hY)
-    (fun η => (Y.isBirational_normalization hY).bijOn.mapsTo η.property)
+    (fun η => ((AlgebraicGeometry.Scheme.isBirational_normalization Y hY)).bijOn.mapsTo η.property)
   exact ⟨⟨s, (huniq _ (by simp only [Category.assoc, hs, Category.comp_id])).trans
     (huniq (𝟙 _) (by simp)).symm, hs⟩⟩
 
 private theorem exists_iso_normalization_of_integral_birational
-    {X Y : Scheme.{u}}
+    {X Y : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
-    (α : Y ⟶ X) [IsIntegralHom α] [IsNormal Y]
+    (α : Y ⟶ X) [AlgebraicGeometry.IsIntegralHom α] [IsNormal Y]
     (hcomponents : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents (α ⁻¹ᵁ U)).Finite)
     (hbirational : ∀ U : X.Opens, IsCompact (U : Set X) →
@@ -203,7 +205,7 @@ private theorem exists_iso_normalization_of_integral_birational
     _ = α := by simp
 
 
-private theorem finite_irreducibleComponents_open {Y : Scheme.{u}}
+private theorem finite_irreducibleComponents_open {Y : AlgebraicGeometry.Scheme.{u}}
     [IrreducibleSpace Y] (U : Y.Opens) : (irreducibleComponents U).Finite := by
   classical
   cases isEmpty_or_nonempty U with
@@ -219,28 +221,28 @@ private theorem finite_irreducibleComponents_open {Y : Scheme.{u}}
     exact Set.finite_singleton _
 
 private theorem pinchedNormalizationMorphism_isFinite [Module.Finite k K] :
-    IsFinite (pinchedNormalizationMorphism k K).val := by
-  have : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
-    (IsFinite.SpecMap_iff _).mpr
+    AlgebraicGeometry.IsFinite (pinchedNormalizationMorphism k K).val := by
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr
       (RingHom.finite_algebraMap.mpr inferInstance)
-  have : IsProper ((pinchedNormalizationMorphism k K).val ≫
+  have : AlgebraicGeometry.IsProper ((pinchedNormalizationMorphism k K).val ≫
       (pinchedStructureMorphism k K).val) := by
     rw [pinchedNormalizationMorphism_comp]
     infer_instance
-  have := IsProper.of_comp (pinchedNormalizationMorphism k K).val
+  have := AlgebraicGeometry.IsProper.of_comp (pinchedNormalizationMorphism k K).val
     (pinchedStructureMorphism k K).val
-  have : LocallyQuasiFinite (pinchedNormalizationMorphism k K).val :=
-    pinchedNormalizationMorphism_property k K @LocallyQuasiFinite (fun _ => inferInstance)
+  have : AlgebraicGeometry.LocallyQuasiFinite (pinchedNormalizationMorphism k K).val :=
+    pinchedNormalizationMorphism_property k K @AlgebraicGeometry.LocallyQuasiFinite (fun _ => inferInstance)
       fun _ => inferInstance
-  exact IsFinite.of_isProper_of_locallyQuasiFinite _
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite _
 
-private theorem birational_of_common_open {Y Z W : Scheme.{u}}
+private theorem birational_of_common_open {Y Z W : AlgebraicGeometry.Scheme.{u}}
     [IrreducibleSpace Y] [IrreducibleSpace Z] [IrreducibleSpace W]
     (f : Y ⟶ Z) (i : W ⟶ Y) (j : W ⟶ Z)
-    [IsOpenImmersion i] [IsOpenImmersion j] (h : i ≫ f = j) :
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j] (h : i ≫ f = j) :
     IsBirational f := by
-  have hi := genericPoint_eq_of_isOpenImmersion i
-  have hj := genericPoint_eq_of_isOpenImmersion j
+  have hi := AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion i
+  have hj := AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion j
   have hf : f (genericPoint Y) = genericPoint Z := by
     rw [← hi, ← hj]
     exact congrArg (fun g : W ⟶ Z => g (genericPoint W)) h
@@ -251,7 +253,7 @@ private theorem birational_of_common_open {Y Z W : Scheme.{u}}
     rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hx
     subst x
     have hc : IsIso ((i ≫ f).stalkMap (genericPoint W)) := by rw [h]; infer_instance
-    rw [Scheme.Hom.stalkMap_comp] at hc
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hc
     have : IsIso (f.stalkMap (i (genericPoint W)) ≫ i.stalkMap (genericPoint W)) := hc
     rw [← hi]
     exact IsIso.of_isIso_comp_right _ (i.stalkMap (genericPoint W))
@@ -278,39 +280,39 @@ private theorem pinchedNormalizationMorphism_normalization [Module.Finite k K] :
 
 section
 
-open Opposite TopologicalSpace
+open Opposite _root_.TopologicalSpace
 
 /-- The functor of sections over an open `U` of a scheme, typed as a functor out of the
 category of modules on that scheme. Pinning this spelling is what lets the additivity and
 exactness instances below be found at the use sites. -/
-private noncomputable abbrev sectionsFunctor (X : Scheme.{u}) (U : X.Opens) :
+private noncomputable abbrev sectionsFunctor (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     X.Modules ⥤ AddCommGrpCat := secF X.ringCatSheaf U
 
-private theorem sectionsFunctor_additive (X : Scheme.{u}) (U : X.Opens) :
+private theorem sectionsFunctor_additive (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     (sectionsFunctor X U).Additive := ⟨by intro M N f g; rfl⟩
 
 attribute [local instance] sectionsFunctor_additive
 
-private theorem sectionsFunctor_preservesFiniteLimits (X : Scheme.{u}) (U : X.Opens) :
+private theorem sectionsFunctor_preservesFiniteLimits (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     PreservesFiniteLimits (sectionsFunctor X U) := by
   change PreservesFiniteLimits
-    (SheafOfModules.evaluation X.ringCatSheaf (op U) ⋙ forget₂ _ AddCommGrpCat)
+    (_root_.SheafOfModules.evaluation X.ringCatSheaf (op U) ⋙ forget₂ _ AddCommGrpCat)
   infer_instance
 
 attribute [local instance] sectionsFunctor_preservesFiniteLimits
 
-private theorem sectionsFunctor_preservesZeroMorphisms (X : Scheme.{u}) (U : X.Opens) :
+private theorem sectionsFunctor_preservesZeroMorphisms (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     (sectionsFunctor X U).PreservesZeroMorphisms := inferInstance
 
 attribute [local instance] sectionsFunctor_preservesZeroMorphisms
 
-private theorem sectionsFunctor_preservesLimit_parallelPair (X : Scheme.{u}) (U : X.Opens)
+private theorem sectionsFunctor_preservesLimit_parallelPair (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     {A B : X.Modules} (f g : A ⟶ B) :
     PreservesLimit (parallelPair f g) (sectionsFunctor X U) := inferInstance
 
 attribute [local instance] sectionsFunctor_preservesLimit_parallelPair
 
-private theorem glue_two_sections {X : Scheme.{u}} (F : X.Modules)
+private theorem glue_two_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (U V : X.Opens) (hUV : U ⊔ V = ⊤)
     (a : F.presheaf.obj (op U)) (b : F.presheaf.obj (op V))
     (hab : F.presheaf.map (homOfLE inf_le_left).op a =
@@ -341,7 +343,7 @@ private theorem glue_two_sections {X : Scheme.{u}} (F : X.Modules)
       W ⊤ (fun _ => homOfLE le_top) hw t ht)
   exact ⟨s, hs false, hs true⟩
 
-private theorem sections_eq_of_two_restrictions {X : Scheme.{u}} (F : X.Modules)
+private theorem sections_eq_of_two_restrictions {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (U V : X.Opens) (hUV : U ⊔ V = ⊤)
     (a b : F.presheaf.obj (op ⊤))
     (hU : F.presheaf.map (homOfLE (show U ≤ ⊤ from le_top)).op a =
@@ -351,7 +353,7 @@ private theorem sections_eq_of_two_restrictions {X : Scheme.{u}} (F : X.Modules)
   TopCat.Sheaf.eq_of_locally_eq₂ (F := ⟨F.presheaf, F.isSheaf⟩)
     (homOfLE le_top) (homOfLE le_top) hUV.ge a b hU hV
 
-private theorem sections_primitive_of_vanishing {X : Scheme.{u}}
+private theorem sections_primitive_of_vanishing {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) (I : InjectiveResolution F) (U : X.Opens)
     (hU : IsZero (Hgroup X.ringCatSheaf U 1 F))
     (s : (I.cocomplex.X 1).presheaf.obj (op U))
@@ -365,7 +367,7 @@ private theorem sections_primitive_of_vanishing {X : Scheme.{u}}
   have he' := (HomologicalComplex.exactAt_iff' _ 0 1 2 (by simp) (by simp)).mp he
   exact (ShortComplex.ab_exact_iff _).mp he' s hs
 
-private theorem sections_primitive_zero {X : Scheme.{u}}
+private theorem sections_primitive_zero {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) (I : InjectiveResolution F) (U : X.Opens)
     (s : (I.cocomplex.X 0).presheaf.obj (op U))
     (hs : ((I.cocomplex.d 0 1).val.app (op U)) s = 0) :
@@ -376,31 +378,31 @@ private theorem sections_primitive_zero {X : Scheme.{u}}
     inferInstance inferInstance
   exact (ShortComplex.ab_exact_iff _).mp he s hs
 
-private theorem hom_restrict {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G)
+private theorem hom_restrict {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (f : F ⟶ G)
     {U V : X.Opens} (h : U ≤ V) (s : F.presheaf.obj (op V)) :
     f.val.app (op U) (F.presheaf.map (homOfLE h).op s) =
       G.presheaf.map (homOfLE h).op (f.val.app (op V) s) :=
   PresheafOfModules.naturality_apply f.val _ s
 
-private theorem hom_sub {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) {U : X.Opens}
+private theorem hom_sub {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) {U : X.Opens}
     (a b : F.presheaf.obj (op U)) :
     f.val.app (op U) (a - b) = f.val.app (op U) a - f.val.app (op U) b := map_sub _ a b
 
-private theorem hom_add {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) {U : X.Opens}
+private theorem hom_add {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) {U : X.Opens}
     (a b : F.presheaf.obj (op U)) :
     f.val.app (op U) (a + b) = f.val.app (op U) a + f.val.app (op U) b := map_add _ a b
 
-private theorem restrict_sub {X : Scheme.{u}} (F : X.Modules) {U V : X.Opens} (h : U ≤ V)
+private theorem restrict_sub {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {U V : X.Opens} (h : U ≤ V)
     (a b : F.presheaf.obj (op V)) :
     F.presheaf.map (homOfLE h).op (a - b) =
       F.presheaf.map (homOfLE h).op a - F.presheaf.map (homOfLE h).op b := map_sub _ a b
 
-private theorem restrict_add {X : Scheme.{u}} (F : X.Modules) {U V : X.Opens} (h : U ≤ V)
+private theorem restrict_add {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {U V : X.Opens} (h : U ≤ V)
     (a b : F.presheaf.obj (op V)) :
     F.presheaf.map (homOfLE h).op (a + b) =
       F.presheaf.map (homOfLE h).op a + F.presheaf.map (homOfLE h).op b := map_add _ a b
 
-private theorem restrict_restrict {X : Scheme.{u}} (F : X.Modules)
+private theorem restrict_restrict {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     {U V W : X.Opens} (h : U ≤ V) (h' : V ≤ W)
     (s : F.presheaf.obj (op W)) :
     F.presheaf.map (homOfLE h).op (F.presheaf.map (homOfLE h').op s) =
@@ -408,13 +410,13 @@ private theorem restrict_restrict {X : Scheme.{u}} (F : X.Modules)
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
-private theorem hom_comp_zero_apply {X : Scheme.{u}} {F G H : X.Modules}
+private theorem hom_comp_zero_apply {X : AlgebraicGeometry.Scheme.{u}} {F G H : X.Modules}
     (f : F ⟶ G) (g : G ⟶ H) (h : f ≫ g = 0)
     (U : X.Opens) (s : F.presheaf.obj (op U)) :
     g.val.app (op U) (f.val.app (op U) s) = 0 :=
   congrArg (fun a : F ⟶ H => a.val.app (op U) s) h
 
-private theorem cohomology_one_vanishes_of_two_opens {X : Scheme.{u}}
+private theorem cohomology_one_vanishes_of_two_opens {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) (U V : X.Opens) (hUV : U ⊔ V = ⊤)
     (hU : IsZero (Hgroup X.ringCatSheaf U 1 F))
     (hV : IsZero (Hgroup X.ringCatSheaf V 1 F))
@@ -515,12 +517,12 @@ private lemma rightDerivedCompIsoOfPreservesHomology
     T.mapIso (I.isoRightDerivedObj G n).symm⟩
 
 private theorem genus_eq_zero_of_isZero_Hgroup {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (h : IsZero (Hgroup X.ringCatSheaf ⊤ 1 (SheafOfModules.unit X.ringCatSheaf))) :
     genus f = 0 := by
-  have : (moduleSpecΓFunctor (R := .of k)).Additive :=
+  have : (AlgebraicGeometry.moduleSpecΓFunctor (R := .of k)).Additive :=
     ⟨by intro M N φ ψ; ext x; rfl⟩
-  let G := Scheme.Modules.pushforward f ⋙ moduleSpecΓFunctor
+  let G := AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ AlgebraicGeometry.moduleSpecΓFunctor
   let T := forget₂ (ModuleCat k) AddCommGrpCat
   obtain ⟨e⟩ := rightDerivedCompIsoOfPreservesHomology G T
     (SheafOfModules.unit X.ringCatSheaf) 1
@@ -536,8 +538,8 @@ private theorem pinchedStructureMorphism_genus :
   let j := pinchedChartB k K
   let U := i ''ᵁ ⊤
   let V := j ''ᵁ ⊤
-  have hU : IsAffineOpen U := by simpa [U] using isAffineOpen_opensRange i
-  have hV : IsAffineOpen V := by simpa [V] using isAffineOpen_opensRange j
+  have hU : AlgebraicGeometry.IsAffineOpen U := by simpa [U] using AlgebraicGeometry.isAffineOpen_opensRange i
+  have hV : AlgebraicGeometry.IsAffineOpen V := by simpa [V] using AlgebraicGeometry.isAffineOpen_opensRange j
   have hUV : U ⊔ V = ⊤ := by
     apply top_unique
     intro z _
@@ -549,10 +551,10 @@ private theorem pinchedStructureMorphism_genus :
     (SheafOfModules.unit (pinchedCurve k K).ringCatSheaf) U V hUV
   · exact Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen _ _ U hU 1 (by decide)
   · exact Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen _ _ V hV 1 (by decide)
-  · have : IsOpenImmersion (Spec.map (CommRingCat.ofHom (pinchedToLaurent k K))) :=
+  · have : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pinchedToLaurent k K))) :=
       isOpenImmersion_pinchedPuncturedChart k K
-    have h : IsPullback (Spec.map (CommRingCat.ofHom (pinchedToLaurent k K)))
-        (Spec.map (CommRingCat.ofHom (pinchedFromSecondChart K))) i j := by
+    have h : IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pinchedToLaurent k K)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pinchedFromSecondChart K))) i j := by
       rw [pinchedFromSecondChart_spec]
       exact pinchedCharts_isPullback k K
     change ∀ t : Γ(pinchedCurve k K, U ⊓ V), ∃ a b,
@@ -572,15 +574,15 @@ normalization is `ℙ¹_K`. -/
 @[stacks 0DJC]
 theorem exists_pinchedProjectiveLine [Module.Finite k K]
     (hK : 1 < Module.finrank k K) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-      (iA : Spec (.of (pinchedPolynomialRing k K)) ⟶ X)
-      (iB : Spec (.of (Polynomial K)) ⟶ X)
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+      (iA : AlgebraicGeometry.Spec (.of (pinchedPolynomialRing k K)) ⟶ X)
+      (iB : AlgebraicGeometry.Spec (.of (Polynomial K)) ⟶ X)
       (ν : projectiveLine K ⟶ X)
-      (xA : Spec (.of (pinchedPolynomialRing k K))),
-      IsOpenImmersion iA ∧
-      IsOpenImmersion iB ∧
-      (iA ≫ f = Spec.map (CommRingCat.ofHom (pinchedPolynomialConstant k K))) ∧
-      (iB ≫ f = Spec.map (CommRingCat.ofHom
+      (xA : AlgebraicGeometry.Spec (.of (pinchedPolynomialRing k K))),
+      AlgebraicGeometry.IsOpenImmersion iA ∧
+      AlgebraicGeometry.IsOpenImmersion iB ∧
+      (iA ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pinchedPolynomialConstant k K))) ∧
+      (iB ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((Polynomial.C : K →+* Polynomial K).comp (algebraMap k K)))) ∧
       (Set.range iA.base ∪ Set.range iB.base = Set.univ) ∧
       (let pA := pinchedPuncturedChart k K
@@ -592,8 +594,8 @@ theorem exists_pinchedProjectiveLine [Module.Finite k K]
         (Subring.subtype (pinchedPolynomialRing k K))) ∧
       (singularLocus X = {iA.base xA}) ∧
       IsCurve k f ∧
-      IsProper f ∧
-      IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧
+      AlgebraicGeometry.IsProper f ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ∧
       genus f = 0 ∧
       (projectiveLineXChart K ≫ ν =
         pinchedNormalizationAffineChart k K ≫ iA) ∧
@@ -606,7 +608,7 @@ theorem exists_pinchedProjectiveLine [Module.Finite k K]
   suffices h :
       singularLocus (pinchedCurve k K) =
           {(pinchedChartA k K).base (pinchedOrigin k K)} ∧
-      IsProper (pinchedStructureMorphism k K).val ∧
+      AlgebraicGeometry.IsProper (pinchedStructureMorphism k K).val ∧
       genus (pinchedStructureMorphism k K).val = 0 ∧
       (∃ hX : ∀ U : (pinchedCurve k K).Opens, IsCompact (U : Set (pinchedCurve k K)) →
           (irreducibleComponents U).Finite,
@@ -641,3 +643,4 @@ theorem exists_pinchedProjectiveLine [Module.Finite k K]
 end AlgebraicGeometry
 
 end
+end Stacks

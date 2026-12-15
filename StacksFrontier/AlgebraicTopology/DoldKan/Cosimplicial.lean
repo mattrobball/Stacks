@@ -36,11 +36,13 @@ exact equivalence `CoSimp(A) ≌ CoCh_{≥0}(A)`.
 * [Stacks, Tag 019A](https://stacks.math.columbia.edu/tag/019A)
 -/
 
-open CategoryTheory Limits Simplicial Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Simplicial Opposite
 
 universe v u
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 section DualDoldKan
 
@@ -49,31 +51,31 @@ variable (A : Type u) [Category.{v} A] [Abelian A]
 /-! ### Exactness of the Moore cochain complex functor -/
 
 private lemma additive_alternatingCofaceMapComplex :
-    (alternatingCofaceMapComplex A).Additive where
+    (AlgebraicTopology.alternatingCofaceMapComplex A).Additive where
 
 attribute [local instance] additive_alternatingCofaceMapComplex
 
 private lemma preservesLimit_parallelPair_cofaceMap {U V : CosimplicialObject A} (f : U ⟶ V) :
-    PreservesLimit (parallelPair f 0) (alternatingCofaceMapComplex A) where
+    PreservesLimit (parallelPair f 0) (AlgebraicTopology.alternatingCofaceMapComplex A) where
   preserves {_} hc := ⟨HomologicalComplex.isLimitOfEval _ _ fun n =>
     ((evaluation_preservesLimit_of_hasKernel_app f ⦋n⦌).preserves hc).some⟩
 
 private lemma preservesColimit_parallelPair_cofaceMap {U V : CosimplicialObject A} (f : U ⟶ V) :
-    PreservesColimit (parallelPair f 0) (alternatingCofaceMapComplex A) where
+    PreservesColimit (parallelPair f 0) (AlgebraicTopology.alternatingCofaceMapComplex A) where
   preserves {_} hc := ⟨HomologicalComplex.isColimitOfEval _ _ fun n =>
     ((evaluation_preservesColimit_of_hasCokernel_app f ⦋n⦌).preserves hc).some⟩
 
 private lemma preservesFiniteLimits_alternatingCofaceMapComplex :
-    PreservesFiniteLimits (alternatingCofaceMapComplex A) := by
+    PreservesFiniteLimits (AlgebraicTopology.alternatingCofaceMapComplex A) := by
   have : ∀ {U V : CosimplicialObject A} (f : U ⟶ V),
-      PreservesLimit (parallelPair f 0) (alternatingCofaceMapComplex A) :=
+      PreservesLimit (parallelPair f 0) (AlgebraicTopology.alternatingCofaceMapComplex A) :=
     fun f => preservesLimit_parallelPair_cofaceMap A f
   exact Functor.preservesFiniteLimits_of_preservesKernels _
 
 private lemma preservesFiniteColimits_alternatingCofaceMapComplex :
-    PreservesFiniteColimits (alternatingCofaceMapComplex A) := by
+    PreservesFiniteColimits (AlgebraicTopology.alternatingCofaceMapComplex A) := by
   have : ∀ {U V : CosimplicialObject A} (f : U ⟶ V),
-      PreservesColimit (parallelPair f 0) (alternatingCofaceMapComplex A) :=
+      PreservesColimit (parallelPair f 0) (AlgebraicTopology.alternatingCofaceMapComplex A) :=
     fun f => preservesColimit_parallelPair_cofaceMap A f
   exact Functor.preservesFiniteColimits_of_preservesCokernels _
 
@@ -116,7 +118,7 @@ private lemma isEquivalence_revFunctor : (revFunctor A).IsEquivalence := by
 @[implicit_reducible]
 private noncomputable def normalizedCochainComplexFunctor :
     CosimplicialObject A ⥤ CochainComplex A ℕ :=
-  revFunctor A ⋙ (dualize A).obj (op (normalizedMooreComplex Aᵒᵖ))
+  revFunctor A ⋙ (dualize A).obj (op (AlgebraicTopology.normalizedMooreComplex Aᵒᵖ))
 
 /-! ### The sign twist -/
 
@@ -144,14 +146,14 @@ private def zsmulIso {X : A} (z : ℤ) (hz : z * z = 1) : X ≅ X where
     simp [smul_smul, hz]
 
 private lemma alternatingCofaceMapComplex_d (V : CosimplicialObject A) (n : ℕ) :
-    ((alternatingCofaceMapComplex A).obj V).d n (n + 1) =
-      AlternatingCofaceMapComplex.objD V n := by
-  simp [alternatingCofaceMapComplex, AlternatingCofaceMapComplex.obj]
+    ((AlgebraicTopology.alternatingCofaceMapComplex A).obj V).d n (n + 1) =
+      AlgebraicTopology.AlternatingCofaceMapComplex.objD V n := by
+  simp [AlgebraicTopology.alternatingCofaceMapComplex, AlgebraicTopology.AlternatingCofaceMapComplex.obj]
 
 private lemma objD_revFunctor (U : CosimplicialObject A) (n : ℕ) :
-    AlternatingCofaceMapComplex.objD ((revFunctor A).obj U) n
-      = (-1 : ℤ) ^ (n + 1) • AlternatingCofaceMapComplex.objD U n := by
-  simp only [AlternatingCofaceMapComplex.objD, revFunctor_δ, Finset.smul_sum, smul_smul]
+    AlgebraicTopology.AlternatingCofaceMapComplex.objD ((revFunctor A).obj U) n
+      = (-1 : ℤ) ^ (n + 1) • AlgebraicTopology.AlternatingCofaceMapComplex.objD U n := by
+  simp only [AlgebraicTopology.AlternatingCofaceMapComplex.objD, revFunctor_δ, Finset.smul_sum, smul_smul]
   refine Fintype.sum_equiv Fin.revPerm _ _ fun i => ?_
   have hsum : ((i.rev : ℕ)) + ((i : ℕ)) = n + 1 := by
     rw [Fin.val_rev]; omega
@@ -213,14 +215,14 @@ private lemma existsUnique_congr_left {X Q Z : A} {p q : X ⟶ Q} (hpq : p = q) 
 /-- The comparison `s(U) ≅ s(U ∘ rev)`, the identity in degree `n` up to the sign
 `(-1)^{n(n+1)/2}`. -/
 private noncomputable def signIso :
-    alternatingCofaceMapComplex A ≅ revFunctor A ⋙ alternatingCofaceMapComplex A :=
+    AlgebraicTopology.alternatingCofaceMapComplex A ≅ revFunctor A ⋙ AlgebraicTopology.alternatingCofaceMapComplex A :=
   NatIso.ofComponents
     (fun U => HomologicalComplex.Hom.isoOfComponents
       (fun n => zsmulIso A (sign n) (sign_mul_self n))
       (fun i j hij => by
         obtain rfl : i + 1 = j := hij
-        have h : ((revFunctor A ⋙ alternatingCofaceMapComplex A).obj U).d i (i + 1)
-            = (-1 : ℤ) ^ (i + 1) • ((alternatingCofaceMapComplex A).obj U).d i (i + 1) :=
+        have h : ((revFunctor A ⋙ AlgebraicTopology.alternatingCofaceMapComplex A).obj U).d i (i + 1)
+            = (-1 : ℤ) ^ (i + 1) • ((AlgebraicTopology.alternatingCofaceMapComplex A).obj U).d i (i + 1) :=
           (alternatingCofaceMapComplex_d A ((revFunctor A).obj U) i).trans
             ((objD_revFunctor A U i).trans
               (congrArg (fun d => (-1 : ℤ) ^ (i + 1) • d)
@@ -231,22 +233,22 @@ private noncomputable def signIso :
       exact comp_zsmul_id_eq A _ _ (sign n) rfl)
 
 private lemma dualS_d (U : CosimplicialObject A) (n : ℕ) :
-    (((dualize A).obj (op (alternatingFaceMapComplex Aᵒᵖ))).obj U).d n (n + 1)
-      = AlternatingCofaceMapComplex.objD U n := by
-  rw [AlternatingCofaceMapComplex.d_eq_unop_d]
+    (((dualize A).obj (op (AlgebraicTopology.alternatingFaceMapComplex Aᵒᵖ))).obj U).d n (n + 1)
+      = AlgebraicTopology.AlternatingCofaceMapComplex.objD U n := by
+  rw [AlgebraicTopology.AlternatingCofaceMapComplex.d_eq_unop_d]
   exact congrArg Quiver.Hom.unop
-    (alternatingFaceMapComplex_obj_d ((cosimplicialSimplicialEquiv A).functor.obj (op U)) n)
+    (AlgebraicTopology.alternatingFaceMapComplex_obj_d ((cosimplicialSimplicialEquiv A).functor.obj (op U)) n)
 
 /-- The Moore cochain complex functor is the dualization of Mathlib's alternating face map complex
 functor for `Aᵒᵖ`. -/
 private noncomputable def isoDualS :
-    alternatingCofaceMapComplex A ≅ (dualize A).obj (op (alternatingFaceMapComplex Aᵒᵖ)) :=
+    AlgebraicTopology.alternatingCofaceMapComplex A ≅ (dualize A).obj (op (AlgebraicTopology.alternatingFaceMapComplex Aᵒᵖ)) :=
   NatIso.ofComponents
     (fun U => HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _)
       (fun i j hij => by
         obtain rfl : i + 1 = j := hij
-        have h : (((dualize A).obj (op (alternatingFaceMapComplex Aᵒᵖ))).obj U).d i (i + 1)
-            = ((alternatingCofaceMapComplex A).obj U).d i (i + 1) := by
+        have h : (((dualize A).obj (op (AlgebraicTopology.alternatingFaceMapComplex Aᵒᵖ))).obj U).d i (i + 1)
+            = ((AlgebraicTopology.alternatingCofaceMapComplex A).obj U).d i (i + 1) := by
           rw [dualS_d, alternatingCofaceMapComplex_d]
         exact (Category.id_comp _).trans (h.trans (Category.comp_id _).symm)))
     (fun f => by
@@ -255,9 +257,9 @@ private noncomputable def isoDualS :
 
 /-- The projection `π : s ⟶ Q`. -/
 private noncomputable def pi :
-    alternatingCofaceMapComplex A ⟶ normalizedCochainComplexFunctor A :=
+    AlgebraicTopology.alternatingCofaceMapComplex A ⟶ normalizedCochainComplexFunctor A :=
   (signIso A).hom ≫ Functor.whiskerLeft (revFunctor A)
-    ((isoDualS A).hom ≫ (dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op)
+    ((isoDualS A).hom ≫ (dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op)
 
 /-- The simplicial object of `Aᵒᵖ` whose normalized Moore complex is `Q(U)`: the dual of `U`
 precomposed with `SimplexCategory.rev`. -/
@@ -267,9 +269,9 @@ private def dualRev (U : CosimplicialObject A) : SimplicialObject Aᵒᵖ :=
 
 private lemma pi_app_f (U : CosimplicialObject A) (n : ℕ) :
     ((pi A).app U).f n
-      = sign n • ((NormalizedMooreComplex.objX (dualRev A U) n).arrow).unop := by
+      = sign n • ((AlgebraicTopology.NormalizedMooreComplex.objX (dualRev A U) n).arrow).unop := by
   have h : ((pi A).app U).f n = (sign n • 𝟙 (U.obj ⦋n⦌)) ≫ (𝟙 (U.obj ⦋n⦌) ≫
-      ((NormalizedMooreComplex.objX (dualRev A U) n).arrow).unop) := rfl
+      ((AlgebraicTopology.NormalizedMooreComplex.objX (dualRev A U) n).arrow).unop) := rfl
   exact h.trans (zsmul_id_comp_id_comp A (sign n) _)
 
 /-! ### The degreewise description of `π` -/
@@ -298,8 +300,8 @@ private lemma dualRev_δ (U : CosimplicialObject A) {n : ℕ} (i : Fin (n + 1)) 
 
 /-- The arrow of Mathlib's normalized Moore subobject kills the faces `δ i.succ`. -/
 private lemma arrow_comp_δ (X : SimplicialObject Aᵒᵖ) (n : ℕ) (i : Fin (n + 1)) :
-    (NormalizedMooreComplex.objX X (n + 1)).arrow ≫ X.δ i.succ = 0 := by
-  rw [NormalizedMooreComplex.objX_add_one,
+    (AlgebraicTopology.NormalizedMooreComplex.objX X (n + 1)).arrow ≫ X.δ i.succ = 0 := by
+  rw [AlgebraicTopology.NormalizedMooreComplex.objX_add_one,
     ← Subobject.factorThru_arrow _ _
       (Subobject.finset_inf_arrow_factors Finset.univ _ i (Finset.mem_univ i)),
     Category.assoc, kernelSubobject_arrow_comp, comp_zero]
@@ -309,28 +311,28 @@ universal property of the cokernel of the family of cofaces `δ i.castSucc`, `i 
 private lemma existsUnique_arrow_unop (U : CosimplicialObject A) (n : ℕ) {Z : A}
     (g : U.obj ⦋n + 1⦌ ⟶ Z)
     (hg : ∀ i : Fin (n + 1), U.δ i.castSucc ≫ g = 0) :
-    ∃! k, ((NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow).unop ≫ k = g := by
-  have hfac : (NormalizedMooreComplex.objX (dualRev A U) (n + 1)).Factors g.op := by
-    rw [NormalizedMooreComplex.objX_add_one]
+    ∃! k, ((AlgebraicTopology.NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow).unop ≫ k = g := by
+  have hfac : (AlgebraicTopology.NormalizedMooreComplex.objX (dualRev A U) (n + 1)).Factors g.op := by
+    rw [AlgebraicTopology.NormalizedMooreComplex.objX_add_one]
     refine (Subobject.finset_inf_factors _).mpr fun i _ => kernelSubobject_factors _ _ ?_
     rw [dualRev_δ]
     exact congrArg Quiver.Hom.op (hg i.rev)
-  have hw : ((NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow).unop ≫
+  have hw : ((AlgebraicTopology.NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow).unop ≫
       (Subobject.factorThru _ g.op hfac).unop = g :=
     congrArg Quiver.Hom.unop (Subobject.factorThru_arrow _ g.op hfac)
   refine ⟨_, hw, fun y hy => ?_⟩
-  exact (cancel_epi ((NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow).unop).mp
+  exact (cancel_epi ((AlgebraicTopology.NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow).unop).mp
     (hy.trans hw.symm)
 
 private lemma isIso_pi_app_f_zero (U : CosimplicialObject A) : IsIso (((pi A).app U).f 0) := by
-  have h : ((pi A).app U).f 0 = ((NormalizedMooreComplex.objX (dualRev A U) 0).arrow).unop :=
+  have h : ((pi A).app U).f 0 = ((AlgebraicTopology.NormalizedMooreComplex.objX (dualRev A U) 0).arrow).unop :=
     (pi_app_f A U 0).trans (by rw [sign_zero, one_smul])
   refine isIso_of_eq A h ?_
   exact inferInstanceAs (IsIso ((⊤ : Subobject ((dualRev A U).obj (op ⦋0⦌))).arrow).unop)
 
 private lemma δ_comp_arrow_unop (U : CosimplicialObject A) (n : ℕ) (i : Fin (n + 1)) :
-    U.δ i.castSucc ≫ ((NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow).unop = 0 := by
-  have h : (NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow ≫
+    U.δ i.castSucc ≫ ((AlgebraicTopology.NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow).unop = 0 := by
+  have h : (AlgebraicTopology.NormalizedMooreComplex.objX (dualRev A U) (n + 1)).arrow ≫
       (dualRev A U).δ i.rev.succ = 0 := arrow_comp_δ A _ n i.rev
   rw [dualRev_δ, Fin.rev_rev] at h
   exact congrArg Quiver.Hom.unop h
@@ -379,49 +381,49 @@ private lemma comp_inv_comp_hom_comp {D : Type*} [Category D] {X Y Z : D} (e : X
     (t : Z ⟶ Y) (ht : t ≫ g = 𝟙 Z) : (t ≫ e.inv) ≫ (e.hom ≫ g) = 𝟙 Z := by
   rw [Category.assoc, Iso.inv_hom_id_assoc, ht]
 
-private lemma isSplitMono_inclusion : IsSplitMono (inclusionOfMooreComplex Aᵒᵖ) := by
+private lemma isSplitMono_inclusion : IsSplitMono (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ) := by
   obtain ⟨D, e, he⟩ := exists_degenerateComplex Aᵒᵖ
   exact ⟨⟨e.inv ≫ biprod.fst, by rw [← he]; simp⟩⟩
 
 private lemma isSplitEpi_pi : IsSplitEpi (pi A) := by
   have := isSplitMono_inclusion A
   have : IsSplitEpi (Functor.whiskerLeft (revFunctor A)
-      ((isoDualS A).hom ≫ (dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op)) := by
+      ((isoDualS A).hom ≫ (dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op)) := by
     have h : Functor.whiskerLeft (revFunctor A)
-        ((isoDualS A).hom ≫ (dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op)
+        ((isoDualS A).hom ≫ (dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op)
         = ((Functor.whiskeringLeft (CosimplicialObject A) (CosimplicialObject A)
             (CochainComplex A ℕ)).obj (revFunctor A)).map
-          ((isoDualS A).hom ≫ (dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op) := rfl
+          ((isoDualS A).hom ≫ (dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op) := rfl
     rw [h]
     infer_instance
   obtain ⟨⟨t, ht⟩⟩ := this
   have h2 : pi A = (signIso A).hom ≫ Functor.whiskerLeft (revFunctor A)
-      ((isoDualS A).hom ≫ (dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op) := rfl
+      ((isoDualS A).hom ≫ (dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op) := rfl
   refine IsSplitEpi.mk' ⟨t ≫ (signIso A).inv, ?_⟩
   exact (congrArg (fun q => (t ≫ (signIso A).inv) ≫ q) h2).trans
     (comp_inv_comp_hom_comp (signIso A) _ t ht)
 
 private lemma quasiIso_inclusion (Y : SimplicialObject Aᵒᵖ) :
-    QuasiIso (inclusionOfMooreComplexMap Y) :=
-  (DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex (Y := Y)).quasiIso_hom
+    QuasiIso (AlgebraicTopology.inclusionOfMooreComplexMap Y) :=
+  (AlgebraicTopology.DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex (Y := Y)).quasiIso_hom
 
 private lemma quasiIso_unop_inclusion (Y : SimplicialObject Aᵒᵖ) :
     QuasiIso ((HomologicalComplex.unopFunctor A (ComplexShape.down ℕ)).map
-      (inclusionOfMooreComplexMap Y).op) := by
+      (AlgebraicTopology.inclusionOfMooreComplexMap Y).op) := by
   have := quasiIso_inclusion A Y
   infer_instance
 
 private lemma quasiIso_dualize_inclusion (V : CosimplicialObject A) :
-    QuasiIso (((dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op).app V) := by
-  have h : ((dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op).app V
+    QuasiIso (((dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op).app V) := by
+  have h : ((dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op).app V
       = (HomologicalComplex.unopFunctor A (ComplexShape.down ℕ)).map
-        (inclusionOfMooreComplexMap
+        (AlgebraicTopology.inclusionOfMooreComplexMap
           ((cosimplicialSimplicialEquiv A).functor.obj (op V))).op := rfl
   exact quasiIso_of_eq A h (quasiIso_unop_inclusion A _)
 
 private lemma quasiIso_pi (U : CosimplicialObject A) : QuasiIso ((pi A).app U) := by
   have h : (pi A).app U = ((signIso A).hom.app U ≫ (isoDualS A).hom.app ((revFunctor A).obj U)) ≫
-      ((dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op).app ((revFunctor A).obj U) :=
+      ((dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op).app ((revFunctor A).obj U) :=
     (Category.assoc _ _ _).symm
   have : IsIso ((signIso A).hom.app U ≫
       (isoDualS A).hom.app ((revFunctor A).obj U)) := inferInstance
@@ -433,7 +435,7 @@ private lemma isEquivalence_normalizedCochainComplexFunctor :
   have := isEquivalence_revFunctor A
   have := isEquivalence_normalizedMooreComplex Aᵒᵖ
   exact inferInstanceAs ((revFunctor A ⋙ (((cosimplicialSimplicialEquiv A).functor ⋙
-    normalizedMooreComplex Aᵒᵖ).rightOp ⋙
+    AlgebraicTopology.normalizedMooreComplex Aᵒᵖ).rightOp ⋙
     HomologicalComplex.unopFunctor A (ComplexShape.down ℕ))).IsEquivalence)
 
 /-- **Stacks 019I**.
@@ -448,10 +450,10 @@ epimorphism in the functor category, which is the functorial direct sum decompos
   sga "4 XVII 5.5.3" "Dold–Puppe equivalence",
   sga "4½ Fonctions_L 1.4" "N is an equivalence"]
 public theorem exists_normalizedCochainComplex :
-    (PreservesFiniteLimits (alternatingCofaceMapComplex A) ∧
-      PreservesFiniteColimits (alternatingCofaceMapComplex A)) ∧
+    (PreservesFiniteLimits (AlgebraicTopology.alternatingCofaceMapComplex A) ∧
+      PreservesFiniteColimits (AlgebraicTopology.alternatingCofaceMapComplex A)) ∧
     ∃ (Q : CosimplicialObject A ⥤ CochainComplex A ℕ)
-      (π : alternatingCofaceMapComplex A ⟶ Q),
+      (π : AlgebraicTopology.alternatingCofaceMapComplex A ⟶ Q),
       (∀ U : CosimplicialObject A, IsIso ((π.app U).f 0)) ∧
       (∀ (U : CosimplicialObject A) (n : ℕ),
         ∃ e : cokernel (Sigma.desc (f := fun _ : Fin (n + 1) => U.obj ⦋n⦌)
@@ -512,20 +514,20 @@ end HomotopyUnop
 private lemma homotopyEquivalences_unopFunctor_map_inclusion (Y : SimplicialObject Aᵒᵖ) :
     HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℕ)
       ((HomologicalComplex.unopFunctor A (ComplexShape.down ℕ)).map
-        (inclusionOfMooreComplexMap Y).op) :=
+        (AlgebraicTopology.inclusionOfMooreComplexMap Y).op) :=
   ⟨homotopyEquivUnop
-    (DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex (Y := Y)), rfl⟩
+    (AlgebraicTopology.DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex (Y := Y)), rfl⟩
 
 private lemma homotopyEquivalences_dualize_inclusion (V : CosimplicialObject A) :
     HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℕ)
-      (((dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op).app V) :=
+      (((dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op).app V) :=
   homotopyEquivalences_unopFunctor_map_inclusion A
     ((cosimplicialSimplicialEquiv A).functor.obj (op V))
 
 private lemma homotopyEquivalences_pi (U : CosimplicialObject A) :
     HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℕ) ((pi A).app U) := by
   have h : (pi A).app U = ((signIso A).hom.app U ≫ (isoDualS A).hom.app ((revFunctor A).obj U)) ≫
-      ((dualize A).map (inclusionOfMooreComplex Aᵒᵖ).op).app ((revFunctor A).obj U) :=
+      ((dualize A).map (AlgebraicTopology.inclusionOfMooreComplex Aᵒᵖ).op).app ((revFunctor A).obj U) :=
     (Category.assoc _ _ _).symm
   obtain ⟨E, hE⟩ := homotopyEquivalences_dualize_inclusion A ((revFunctor A).obj U)
   rw [h, ← hE]
@@ -539,7 +541,7 @@ an isomorphism in degree `0` and, in degree `n + 1`, a cokernel of the cofaces `
 `i ≤ n`, such that each `π.app U : s(U) ⟶ Q(U)` is a homotopy equivalence of cochain complexes. -/
 public theorem exists_normalizedCochainComplex_homotopyEquivalences :
     ∃ (Q : CosimplicialObject A ⥤ CochainComplex A ℕ)
-      (π : alternatingCofaceMapComplex A ⟶ Q),
+      (π : AlgebraicTopology.alternatingCofaceMapComplex A ⟶ Q),
       (∀ U : CosimplicialObject A, IsIso ((π.app U).f 0)) ∧
       (∀ (U : CosimplicialObject A) (n : ℕ),
         ∃ e : cokernel (Sigma.desc (f := fun _ : Fin (n + 1) => U.obj ⦋n⦌)
@@ -553,3 +555,4 @@ public theorem exists_normalizedCochainComplex_homotopyEquivalences :
 end DualDoldKan
 
 end AlgebraicTopology
+end Stacks

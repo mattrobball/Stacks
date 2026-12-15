@@ -180,13 +180,13 @@ namespace MorphismOfTopoi
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
   [HasWeakSheafify J (Type w)] [HasWeakSheafify K (Type w)]
-  (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
+  (f : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
   {T : C} (hT : IsTerminal T) {T' : D} (hT' : IsTerminal T')
 
 /-- **Stacks 093R, the constant case.** The inverse image of a morphism of topoi between the
 topoi of sheaves of sets on two sites with final objects carries the constant sheaf on a set to
 the constant sheaf on that set. -/
-public def constantSheafIso :
+public def _root_.Stacks.MorphismOfTopoi.constantSheafIso :
     constantSheaf K (Type w) ⋙ f.inverseImage ≅ constantSheaf J (Type w) :=
   have := f.preservesFiniteLimits
   Stacks.ConstantSheaf.inverseImageConstantSheafIso f.adj hT hT'
@@ -195,7 +195,7 @@ include f hT hT' in
 /-- **Stacks 093R, the constant case.** The inverse image of a constant sheaf of sets along a
 morphism of topoi is constant. -/
 @[stacks 093R "constant sheaves of sets, for an arbitrary morphism of topoi"]
-public lemma isConstant_inverseImage (G : Sheaf K (Type w)) [Sheaf.IsConstant K G] :
+public lemma _root_.Stacks.MorphismOfTopoi.isConstant_inverseImage (G : Sheaf K (Type w)) [Sheaf.IsConstant K G] :
     Sheaf.IsConstant J (f.inverseImage.obj G) :=
   have := f.preservesFiniteLimits
   Stacks.ConstantSheaf.isConstant_obj f.adj hT hT' G

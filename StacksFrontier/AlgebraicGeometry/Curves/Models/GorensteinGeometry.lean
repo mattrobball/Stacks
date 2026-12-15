@@ -87,7 +87,7 @@ variable (S : RegularModelSituation.{u})
 
 /-- The total space of a regular model is a Gorenstein scheme, being regular (Tag 0DWG). -/
 public theorem isGorensteinScheme : AlgebraicGeometry.IsGorenstein S.X :=
-  isGorenstein_of_isRegular S.X S.regular
+  AlgebraicGeometry.isGorenstein_of_isRegular S.X S.regular
 
 /-! ### Part (1): the model morphism is Gorenstein of relative dimension one -/
 
@@ -100,7 +100,7 @@ predicate of Tag 0C04 takes a proof of it as an argument. -/
 @[stacks 0C60 "part (1): Gorenstein morphism"]
 public theorem isGorenstein_model :
     ∃ hf : ∀ y : Spec (.of S.R), IsLocallyNoetherian (S.X_to_R.fiber y),
-      S.X_to_R.IsGorenstein hf := by
+      (AlgebraicGeometry.Scheme.Hom.IsGorenstein S.X_to_R hf) := by
   let : AlgebraicGeometry.IsGorenstein S.X := S.isGorensteinScheme
   let : IsLocallyNoetherian (Spec (CommRingCat.of S.R)) := inferInstance
   obtain ⟨hf, hG⟩ := Stacks.Duality.isGorenstein_of_flat S.X_to_R
@@ -138,10 +138,10 @@ public def genericFiberIsoFiberBot :
 /-- The fibre of a regular model over the generic point of `Spec(R)` is integral, being
 isomorphic to the smooth curve `C`. -/
 public theorem isIntegral_fiber_genericPoint :
-    IsIntegral (S.X_to_R.fiber (genericPoint (Spec (.of S.R)))) := by
-  have hC : IsIntegral S.C := inferInstance
-  have hgen : IsIntegral S.genericFiber := IsIntegral.of_isIso S.genericFiberIso.hom
-  have hBot : IsIntegral (S.X_to_R.fiber (⊥ : PrimeSpectrum S.R)) :=
+    AlgebraicGeometry.IsIntegral (S.X_to_R.fiber (genericPoint (Spec (.of S.R)))) := by
+  have hC : AlgebraicGeometry.IsIntegral S.C := inferInstance
+  have hgen : AlgebraicGeometry.IsIntegral S.genericFiber := IsIntegral.of_isIso S.genericFiberIso.hom
+  have hBot : AlgebraicGeometry.IsIntegral (S.X_to_R.fiber (⊥ : PrimeSpectrum S.R)) :=
     IsIntegral.of_isIso S.genericFiberIsoFiberBot.hom
   simpa only [genericPoint_eq_bot_of_affine] using hBot
 
@@ -165,17 +165,17 @@ equidimensional of dimension one.
 The generic fibre is the curve `C`, so it is irreducible of dimension one; the total space is
 integral by Tag 0BCM, and Tag 0B2J transports both conclusions to the special fibre. -/
 @[stacks 0C60 "part (1): relative dimension one"]
-public theorem relativeDimension_model : RelativeDimension S.X_to_R 1 := by
-  rw [relativeDimension_iff]
+public theorem relativeDimension_model : AlgebraicGeometry.RelativeDimension S.X_to_R 1 := by
+  rw [AlgebraicGeometry.relativeDimension_iff]
   intro y hy
-  have hRint : IsIntegral (Spec (.of S.R)) := inferInstance
-  have hgenpt : IsIntegral (S.X_to_R.fiber (genericPoint (Spec (.of S.R)))) :=
+  have hRint : AlgebraicGeometry.IsIntegral (Spec (.of S.R)) := inferInstance
+  have hgenpt : AlgebraicGeometry.IsIntegral (S.X_to_R.fiber (genericPoint (Spec (.of S.R)))) :=
     S.isIntegral_fiber_genericPoint
-  have hX : IsIntegral S.X :=
+  have hX : AlgebraicGeometry.IsIntegral S.X :=
     AlgebraicGeometry.isIntegral_of_flat_of_isIntegral_genericFiber S.X_to_R
-  have hbot : IsIntegral (S.X_to_R.fiber (⊥ : PrimeSpectrum S.R)) := by
+  have hbot : AlgebraicGeometry.IsIntegral (S.X_to_R.fiber (⊥ : PrimeSpectrum S.R)) := by
     simpa only [genericPoint_eq_bot_of_affine] using S.isIntegral_fiber_genericPoint
-  rcases dvr_prime_cases S.R y with hyGeneric | hySpecial
+  rcases AlgebraicGeometry.dvr_prime_cases S.R y with hyGeneric | hySpecial
   · subst y
     exact ⟨TopologicalSpace.Equidimensional.of_preirreducibleSpace _,
       S.topologicalKrullDim_fiber_bot⟩
@@ -183,7 +183,7 @@ public theorem relativeDimension_model : RelativeDimension S.X_to_R 1 := by
     have hsurj : Function.Surjective S.X_to_R.base := by
       intro z
       have hne : Nonempty (S.X_to_R.fiber z) := by
-        rcases dvr_prime_cases S.R z with hz | hz
+        rcases AlgebraicGeometry.dvr_prime_cases S.R z with hz | hz
         · subst z; infer_instance
         · subst z; exact hy
       obtain ⟨x⟩ := hne
@@ -199,7 +199,7 @@ part (1) of Tag 0C60. -/
 public theorem isGorenstein_fiber (y : Spec (.of S.R)) :
     AlgebraicGeometry.IsGorenstein (S.X_to_R.fiber y) := by
   obtain ⟨hf, hG⟩ := S.isGorenstein_model
-  exact Scheme.Hom.isGorenstein_fiber_of_isGorenstein S.X_to_R hf hG y
+  exact AlgebraicGeometry.Scheme.Hom.isGorenstein_fiber_of_isGorenstein S.X_to_R hf hG y
 
 /-! ### Part (2): the components of the special fibre -/
 
@@ -228,8 +228,8 @@ of the special fibre `X_k` is Gorenstein. -/
 @[stacks 0C60]
 public theorem isGorenstein_model_and_specialFiberComponents :
     (∃ hf : ∀ y : Spec (.of S.R), IsLocallyNoetherian (S.X_to_R.fiber y),
-        S.X_to_R.IsGorenstein hf) ∧
-      RelativeDimension S.X_to_R 1 ∧
+        (AlgebraicGeometry.Scheme.Hom.IsGorenstein S.X_to_R hf)) ∧
+      AlgebraicGeometry.RelativeDimension S.X_to_R 1 ∧
       ∀ Z : irreducibleComponents S.specialFiber,
         AlgebraicGeometry.IsGorenstein (S.specialFiberComponentIdeal Z).subscheme :=
   ⟨S.isGorenstein_model, S.relativeDimension_model, S.isGorenstein_specialFiberComponent⟩

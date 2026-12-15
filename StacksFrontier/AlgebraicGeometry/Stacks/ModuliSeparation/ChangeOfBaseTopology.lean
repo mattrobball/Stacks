@@ -10,25 +10,27 @@ public import StacksFrontier.AlgebraicGeometry.Stacks.ChangeOfBase
 public import StacksFrontier.AlgebraicGeometry.Stacks.RepresentabilityTransport
 public import StacksFrontier.AlgebraicGeometry.Stacks.QuasiCompactStackInvariance
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- The category of elements of the lower-shriek extension `Λ_g F` of a presheaf `F` on the big
 fppf site of `S`, mapped to Construction A of the category of elements of `F`: the backward
 1-morphism of `CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver`. -/
 def relocalizeElementsChart (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    (fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)).val ⥤ᵇ
+    (fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)).val ⥤ᵇ
       (changeBaseFiberedInGroupoids B S S' hS hS' g (fibredCategory B S hS F)).val where
-  toFunctor := (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).inv.functor
-  w := (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).inv.w
+  toFunctor := (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).inv.functor
+  w := (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).inv.w
 
 /-- **Points of an algebraic-space chart are compatible with Construction A.** For a 1-morphism
 `c` from the category of elements of a presheaf `F` over `S` to a category fibred in groupoids
@@ -36,10 +38,10 @@ def relocalizeElementsChart (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
 point `x` of `F` to the point of Construction A of `𝒳` that the chart by `Λ_g F` assigns to the
 point of `Λ_g F` corresponding to `x`. -/
 theorem changeBasePointsEquiv_spacePointMap (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (c : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val) (x : Space.points B S hS F) :
     changeBasePointsEquiv B S S' hS hS' g 𝒳.val 𝒳.property (spacePointMap B S hS F 𝒳 c x) =
-      spacePointMap B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)
+      spacePointMap B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
         (BasedFunctor.comp (relocalizeElementsChart B S S' hS hS' g F)
           (changeBaseHom B S S' hS hS' g
@@ -54,9 +56,9 @@ theorem changeBasePointsEquiv_spacePointMap (F : (BigFppfOver B S hS)ᵒᵖ ⥤ 
 
 /-- The chart of Construction A of `𝒳` by the algebraic space `Λ_g F` over `S'` attached to a
 chart `c` of `𝒳` by an algebraic space `F` over `S`. -/
-def changeBaseChart (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+def changeBaseChart (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (c : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val) :
-    (fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)).val ⥤ᵇ
+    (fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)).val ⥤ᵇ
       (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val :=
   BasedFunctor.comp (relocalizeElementsChart B S S' hS hS' g F)
     (changeBaseHom B S S' hS hS' g
@@ -67,7 +69,7 @@ algebraic space `F` corresponds to the chart of Construction A by `Λ_g F`
 (`AlgebraicGeometry.Stack.changeBasePointsEquiv_spacePointMap`), and reading the points of `F`
 over the larger base is continuous. -/
 theorem continuous_changeBasePointsEquiv
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     @Continuous _ _ (pointTopology B S hS 𝒳)
       (pointTopology B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳))
       (changeBasePointsEquiv B S S' hS hS' g 𝒳.val 𝒳.property) := by
@@ -86,7 +88,7 @@ theorem continuous_changeBasePointsEquiv
 
 /-- The identity based functor of a category fibred in groupoids is an equivalence. -/
 private theorem isEquivalence_basedFunctor_id
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     Functor.IsEquivalence (BasedFunctor.id 𝒳.val).toFunctor :=
   inferInstanceAs (Functor.IsEquivalence (𝟭 _))
 
@@ -98,7 +100,7 @@ locally of finitely presented represented base changes too: both properties are 
 étale chart, which Construction A does not change (Stacks 04X5), and the chart differs from
 Construction A of `c` by an equivalence of sources. -/
 theorem flat_lfp_changeBaseChart
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (c : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val)
     (hc : IsRepresentableByAlgebraicSpaces B S hS c)
     (hfl : ∀ (V : BigFppfOver B S hS) (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
@@ -106,9 +108,9 @@ theorem flat_lfp_changeBaseChart
       (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) (fibredCategory B S hS F).val.p 𝒳.val.p y
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (fibredCategory B S hS F).val.p 𝒳.val.p y
           c.toFunctor)
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (Space.IsFlat B S hS (algebraicSpaceMap B S hS V
           ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj
               ⟨G, hG⟩)).hom ∧
@@ -122,11 +124,11 @@ theorem flat_lfp_changeBaseChart
       (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom)
-          (fibredCategory B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F)).val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
+          (fibredCategory B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)).val.p
           (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p y
           (changeBaseChart B S S' hS hS' g 𝒳 F c).toFunctor)
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (Space.IsFlat B S' hS' (algebraicSpaceMap B S' hS' V
           ((spacesOverSmallerBaseFunctor B V.left.obj S' V.left.property hS' V.hom).obj
               ⟨G, hG⟩)).hom ∧
@@ -135,7 +137,7 @@ theorem flat_lfp_changeBaseChart
               ⟨G, hG⟩)).hom) := by
   let ca : fibredCategory B S hS F ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom c
   have hreq : Functor.IsEquivalence (relocalizeElementsChart B S S' hS hS' g F).toFunctor :=
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g F).toEquivalence.isEquivalence_inverse
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F).toEquivalence.isEquivalence_inverse
   have hbeq := isEquivalence_basedFunctor_id B S' hS'
     (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
   have hflat := (hasRelativeProperty_smooth_changeBaseHom_iff B S S' hS hS' g
@@ -157,7 +159,7 @@ of finite presentation on every represented base change
 04XL); the image of an open set of points of `𝒳` is the image under that chart of the
 corresponding open set of points of `h_U`. -/
 theorem isOpenMap_changeBasePointsEquiv
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     @IsOpenMap _ _ (pointTopology B S hS 𝒳)
       (pointTopology B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳))
@@ -169,7 +171,7 @@ theorem isOpenMap_changeBasePointsEquiv
   obtain ⟨_hFib, -, -, U, fU, hfU, hAtlas⟩ := id h𝒳
   let hU := isAlgebraicSpace_yoneda B S hS U
   let Ucfg := schemeFibredCategory B S hS U
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   let aU := representationMap B S hS (yoneda.obj U) Ucfg eU
   let fa : Ucfg ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom fU
   let Xalg : AlgebraicStacks.{u, w} B S hS := ⟨𝒳, h𝒳⟩
@@ -243,7 +245,7 @@ Construction A of `𝒳` is a homeomorphism: it is continuous
 (`AlgebraicGeometry.Stack.continuous_changeBasePointsEquiv`) and open
 (`AlgebraicGeometry.Stack.isOpenMap_changeBasePointsEquiv`). -/
 theorem isHomeomorph_changeBasePointsEquiv
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     @IsHomeomorph _ _ (pointTopology B S hS 𝒳)
       (pointTopology B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳))
@@ -257,3 +259,4 @@ theorem isHomeomorph_changeBasePointsEquiv
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

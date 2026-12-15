@@ -49,7 +49,8 @@ and the generic statements keep it out of the instance problems.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory MonObj
 
 universe t v u
@@ -93,8 +94,9 @@ def ModObj.ofHomAction (a : ∀ Z : C, (Z ⟶ M) → (Z ⟶ X) → (Z ⟶ X))
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {G : Type (max (u + 1) v)} [Group G] [Small.{u} G]
   (hG : 𝒞.Contains (constantGroupScheme G S).X.left)
 
@@ -117,7 +119,7 @@ local instance (priority := high) hasLimitsOfShapeDiscrete_presheaf_absGrpQuotCo
 /-! ### Points of the constant group scheme as locally constant maps -/
 
 /-- The scheme underlying an object of the big fppf site of `S`. -/
-abbrev sch (V : BigFppfOver 𝒞 S hS) : Scheme.{u} := ((toSchemeOver 𝒞 S hS).obj V).left
+abbrev sch (V : BigFppfOver 𝒞 S hS) : AlgebraicGeometry.Scheme.{u} := ((toSchemeOver 𝒞 S hS).obj V).left
 
 /-- The morphism of schemes underlying a morphism of the big fppf site of `S`. -/
 abbrev schMap {V W : BigFppfOver 𝒞 S hS} (f : W ⟶ V) : sch W ⟶ sch V :=
@@ -176,7 +178,7 @@ theorem ptFun_mul {V : BigFppfOver 𝒞 S hS}
 morphisms, on points. -/
 theorem schMap_comp {U V W : BigFppfOver 𝒞 S hS} (h : U ⟶ W) (f : W ⟶ V) (z : sch U) :
     schMap (h ≫ f) z = schMap f (schMap h z) := by
-  rw [schMap, Functor.map_comp, Over.comp_left, Scheme.Hom.comp_apply]
+  rw [schMap, Functor.map_comp, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The morphism of schemes underlying an identity is the identity on points. -/
 theorem schMap_id {V : BigFppfOver 𝒞 S hS} (z : sch V) : schMap (𝟙 V) z = z := by
@@ -402,7 +404,7 @@ theorem actHomF_left_app (Z : Over (baseS 𝒞 S hS)) (m : Z ⟶ (ptsGS F r).obj
 /-- The section of `F` underlying the unit point of `ptsGS F r` is `1`. -/
 theorem ptSecF_one (Z : Over (baseS 𝒞 S hS)) (T : BigFppfOver 𝒞 S hS) (z : Z.left.obj (op T)) :
     ptSecF F r (1 : Z ⟶ (ptsGS F r).obj.X) T z = 1 := by
-  change (overProdFstHomMulEquiv (baseS 𝒞 S hS) (F ⋙ forget GrpCat) Z 1).app (op T) z = 1
+  change (CategoryTheory.overProdFstHomMulEquiv (baseS 𝒞 S hS) (F ⋙ forget GrpCat) Z 1).app (op T) z = 1
   rw [map_one]
   rfl
 
@@ -412,9 +414,9 @@ theorem ptSecF_mul (Z : Over (baseS 𝒞 S hS)) (m n : Z ⟶ (ptsGS F r).obj.X)
     (T : BigFppfOver 𝒞 S hS) (z : Z.left.obj (op T)) :
     ptSecF F r (m * n) T z = ptSecF F r m T z * ptSecF F r n T z := by
   have e := congrArg (fun φ : Z.left ⟶ F ⋙ forget GrpCat => φ.app (op T) z)
-    (map_mul (overProdFstHomMulEquiv (baseS 𝒞 S hS) (F ⋙ forget GrpCat) Z) m n)
+    (map_mul (CategoryTheory.overProdFstHomMulEquiv (baseS 𝒞 S hS) (F ⋙ forget GrpCat) Z) m n)
   refine e.trans ?_
-  rw [Hom.mul_def, NatTrans.comp_app_apply, lift_app_apply]
+  rw [Hom.mul_def, NatTrans.comp_app_apply, CategoryTheory.lift_app_apply]
   rfl
 
 /-- **An action given on points**: a natural action of the sections of `F` on those of `P`
@@ -423,7 +425,7 @@ is an action of the group algebraic space `ptsGS F r` on `P` over `S`. -/
 def ptsModObj (hone : ∀ V (x : P.obj (op V)), act V 1 x = x)
     (hmul : ∀ V (g h : F.obj (op V)) (x : P.obj (op V)), act V (g * h) x = act V g (act V h x)) :
     ModObj (ptsGS F r).obj.X (overBaseS P) :=
-  ModObj.ofHomAction (actHomF F r P act hnat)
+  CategoryTheory.ModObj.ofHomAction (actHomF F r P act hnat)
     (fun g m x => Over.OverMorphism.ext (by ext T z; rfl))
     (fun Z x => Over.OverMorphism.ext (by
       ext ⟨T⟩ z
@@ -469,7 +471,7 @@ variable {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace �
 object `W` of `(Sch/U)_fppf`. -/
 abbrev pbLeft {U : BigFppfOver 𝒞 S hS} {b : yoneda.obj U ⟶ B} {W : Over U}
     (k : sliceOver W ⟶ (pullbackGroup hB Gr U b).obj.X) :
-    yoneda.obj W.left ⟶ pullback Gr.obj.X.hom b :=
+    yoneda.obj W.left ⟶ Limits.pullback Gr.obj.X.hom b :=
   k.left
 
 /-- The component in `U` of a point of `G_U` over `W` is the structure morphism of `W`. -/
@@ -571,12 +573,12 @@ theorem pointsMulEquiv_symm_left_snd {T : BigFppfOver 𝒞 S hS} (β : yoneda.ob
 
 variable [HasWeakSheafify (BigFppfOver.topology 𝒞 S hS) GrpCat.{max (u + 1) v}]
   (φ : ∀ T : BigFppfOver 𝒞 S hS,
-    (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T) ≃* F.obj (op T))
+    (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T) ≃* F.obj (op T))
 
 /-- The points of `G_U` over a test object `W` of `(Sch/U)_fppf` attached to a section of the
 constant sheaf of groups through `φ`. -/
 def constPt (U : BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ baseS 𝒞 S hS) (W : Over U) :
-    (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op W.left) ≃*
+    (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op W.left) ≃*
       (sliceOver W ⟶ (pullbackGroup (isAlgebraicSpace_baseS 𝒞 S hS) (ptsGS F r) U b).obj.X) :=
   ((φ W.left).trans (GroupAlgebraicSpace.pointsMulEquiv 𝒞 S hS (baseS 𝒞 S hS) F W.left
     (yoneda.map W.hom ≫ b)).symm).trans (baseChangePts (ptsGS F r) U b W).symm
@@ -585,7 +587,7 @@ omit [Small.{u} G] in
 /-- The point of `G_U` attached to a section `g` of the constant sheaf has component `φ g` in
 the presheaf of points. -/
 theorem constPt_left_fst_snd (U : BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ baseS 𝒞 S hS)
-    (W : Over U) (g : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj
+    (W : Over U) (g : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj
       (op W.left)) :
     pbLeft (ptsGS F r) (constPt F r φ U b W g) ≫ pullback.fst _ b ≫ prod.snd =
       yonedaEquiv.symm (φ W.left g) :=
@@ -596,7 +598,7 @@ omit [Small.{u} G] in
 /-- The point of `G_U` attached to a section of the constant sheaf has component in `U` the
 structure morphism of `W`. -/
 theorem constPt_left_snd (U : BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ baseS 𝒞 S hS)
-    (W : Over U) (g : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj
+    (W : Over U) (g : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj
       (op W.left)) :
     pbLeft (ptsGS F r) (constPt F r φ U b W g) ≫ pullback.snd _ b = yoneda.map W.hom :=
   pbLeft_snd _ _
@@ -606,15 +608,15 @@ omit [HasWeakSheafify (BigFppfOver.topology 𝒞 S hS) GrpCat] in
 `U` agree. -/
 theorem pbLeft_ext {U : BigFppfOver 𝒞 S hS} {b : yoneda.obj U ⟶ baseS 𝒞 S hS}
     {T : BigFppfOver 𝒞 S hS}
-    {f g : yoneda.obj T ⟶ pullback (ptsGS F r).obj.X.hom b}
+    {f g : yoneda.obj T ⟶ Limits.pullback (ptsGS F r).obj.X.hom b}
     (h₁ : f ≫ pullback.fst _ b ≫ prod.snd = g ≫ pullback.fst _ b ≫ prod.snd)
     (h₂ : f ≫ pullback.snd _ b = g ≫ pullback.snd _ b) : f = g := by
   refine pullback.hom_ext (prod.hom_ext (baseS_ext _ _) ?_) h₂
   exact (Category.assoc _ _ _).trans (h₁.trans (Category.assoc _ _ _).symm)
 
 variable (hφ : ∀ {T T' : BigFppfOver 𝒞 S hS} (f : T' ⟶ T)
-    (g : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T)),
-    φ T' ((constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map f.op g) =
+    (g : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T)),
+    φ T' ((CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map f.op g) =
       (F ⋙ forget GrpCat).map f.op (φ T g))
 
 include hφ in
@@ -622,9 +624,9 @@ omit [Small.{u} G] in
 /-- If `φ` is natural, then `constPt` commutes with restriction along morphisms over `U`. -/
 theorem constPt_map (U : BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ baseS 𝒞 S hS)
     {V W : Over U} (f : W ⟶ V)
-    (g : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op V.left)) :
+    (g : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op V.left)) :
     constPt F r φ U b W
-        ((constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map f.left.op g) =
+        ((CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map f.left.op g) =
       sliceRestrict f ≫ constPt F r φ U b V g := by
   refine Over.OverMorphism.ext (pbLeft_ext F r ?_ ?_)
   · refine (constPt_left_fst_snd F r φ U b W _).trans ?_
@@ -694,14 +696,14 @@ theorem constGS_eq : constGS (hS := hS) hG =
 `G_S`, from the representation of the constant sheaf by `G_S` (the second clause of
 Stacks 0371). -/
 def constSheafPts (T : BigFppfOver 𝒞 S hS) :
-    (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T) ≃*
+    (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T) ≃*
       (constantGroupPointsOnSite 𝒞 S hS G hG).obj (op T) :=
   ((constantGroupSheafRepresentedByConstantGroupScheme_bigFppf 𝒞 S hS G).2.1.app
     (op T)).groupIsoToMulEquiv.trans MulEquiv.ulift
 
 /-- `AlgebraicGeometry.Space.constSheafPts` as a plain function. -/
 def cspFun (T : BigFppfOver 𝒞 S hS)
-    (g : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T)) :
+    (g : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T)) :
     (constantGroupPointsOnSite 𝒞 S hS G hG).obj (op T) :=
   constSheafPts hG T g
 
@@ -712,8 +714,8 @@ theorem cspFun_injective (T : BigFppfOver 𝒞 S hS) : Function.Injective (cspFu
 /-- The identification of sections of the constant sheaf with points of `G_S` commutes with
 restriction. -/
 theorem constSheafPts_map {T T' : BigFppfOver 𝒞 S hS} (f : T' ⟶ T)
-    (g : (constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T)) :
-    cspFun hG T' ((constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map
+    (g : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.obj (op T)) :
+    cspFun hG T' ((CategoryTheory.constantSheafOfGroups (BigFppfOver.topology 𝒞 S hS) G).presheaf.map
       f.op g) = ptsRes hG f (cspFun hG T g) :=
   congrArg ULift.down (NatTrans.naturality_apply
     (constantGroupSheafRepresentedByConstantGroupScheme_bigFppf 𝒞 S hS G).2.1.hom f.op g)
@@ -722,7 +724,7 @@ theorem constSheafPts_map {T T' : BigFppfOver 𝒞 S hS} (f : T' ⟶ T)
 constant with value `g`. -/
 theorem ptFun_constSheafPts_unit (T : BigFppfOver 𝒞 S hS) (g : G) (w : sch T) :
     ptFun hG (V := T) (constSheafPts hG T
-      (constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) G (op T) g)) w = g := by
+      (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) G (op T) g)) w = g := by
   have h := (constantGroupSheafRepresentedByConstantGroupScheme_bigFppf 𝒞 S hS G).2.2 (op T) g
   exact congrArg (fun φ : LocallyConstant (sch T) G => φ w) h
 
@@ -756,7 +758,7 @@ theorem constGS_isCompatibleAction :
   have e := constPt_left_fst_snd _
     (pointsOnSiteRepresentableBy 𝒞 S hS _ (constantGroupSiteObjectGrpObj 𝒞 S hS G hG))
     (constSheafPts hG) V β (Over.mk (𝟙 V))
-    (constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) G (op V) g)
+    (CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology 𝒞 S hS) G (op V) g)
   refine (congrArg (fun gp => actGlue hG hX₀ ρ₀ (V := V) gp x)
     ((congrArg yonedaEquiv e).trans (Equiv.apply_symm_apply _ _))).trans ?_
   exact actGlue_of_const hG hX₀ ρ₀ _ x g (ptFun_constSheafPts_unit hG V g)
@@ -764,3 +766,4 @@ theorem constGS_isCompatibleAction :
 end ConstantGroup
 
 end AlgebraicGeometry.Space
+end Stacks

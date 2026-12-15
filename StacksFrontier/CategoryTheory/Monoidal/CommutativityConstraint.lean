@@ -32,13 +32,15 @@ exists; Lemma 0HB0 computes `ψ` on the unit.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category AssociativityConstraint
+open _root_.CategoryTheory.Category AssociativityConstraint
 
 universe v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- A *commutativity constraint* for a functor `T : C × C ⥤ C`, written `(X, Y) ↦ X ⊗ Y`: a
 functorial isomorphism `ψ : X ⊗ Y ≅ Y ⊗ X` such that `ψ ∘ ψ : X ⊗ Y ⟶ X ⊗ Y` is the
@@ -65,7 +67,7 @@ def Compatible (φ : AssociativityConstraint T) : Prop :=
     tensorMap T (𝟙 X) (ψ.iso Y Z).hom ≫ (φ.iso X Z Y).hom ≫ tensorMap T (ψ.iso X Z).hom (𝟙 Y)
 
 lemma inv_eq (X Y : C) : (ψ.iso X Y).inv = (ψ.iso Y X).hom :=
-  Iso.inv_ext (ψ.hom_comp_hom X Y)
+  CategoryTheory.Iso.inv_ext (ψ.hom_comp_hom X Y)
 
 variable {ψ} {φ : AssociativityConstraint T} (h : ψ.Compatible φ) (p : UnitPair T)
 
@@ -76,17 +78,17 @@ lemma hexagon_inv (X Y Z : C) :
       tensorMap T (ψ.iso X Y).hom (𝟙 Z) ≫ (φ.iso Y X Z).inv ≫
         tensorMap T (𝟙 Y) (ψ.iso X Z).hom := by
   have e : φ.iso Y Z X ≪≫ ψ.iso (T.obj (Y, Z)) X ≪≫ φ.iso X Y Z =
-      tensorIso T (Iso.refl Y) (ψ.iso Z X) ≪≫ φ.iso Y X Z ≪≫
-        tensorIso T (ψ.iso Y X) (Iso.refl Z) :=
-    Iso.ext (h Y Z X)
-  have h' := congrArg Iso.inv e
-  simp only [Iso.trans_inv, tensorIso_inv, Iso.refl_inv, assoc, inv_eq] at h'
+      tensorIso T (CategoryTheory.Iso.refl Y) (ψ.iso Z X) ≪≫ φ.iso Y X Z ≪≫
+        tensorIso T (ψ.iso Y X) (CategoryTheory.Iso.refl Z) :=
+    CategoryTheory.Iso.ext (h Y Z X)
+  have h' := congrArg CategoryTheory.Iso.inv e
+  simp only [CategoryTheory.Iso.trans_inv, tensorIso_inv, CategoryTheory.Iso.refl_inv, assoc, inv_eq] at h'
   exact h'
 
 /-- The Mathlib braided structure with braiding `ψ` on the monoidal category
 `AssociativityConstraint.UnitPair.monoidalCategory`. -/
 @[implicit_reducible]
-noncomputable def braidedCategory : letI := p.monoidalCategory φ; BraidedCategory C :=
+noncomputable def braidedCategory : letI := p.monoidalCategory φ; CategoryTheory.BraidedCategory C :=
   letI := p.monoidalCategory φ
   { braiding := ψ.iso
     braiding_naturality_right := fun X _ _ f => ψ.naturality (𝟙 X) f
@@ -100,7 +102,7 @@ Lemma 0HB0: `(C, ⊗, φ, ψ, 𝟏)` satisfies the assumptions of Mac Lane's coh
 (Natural associativity and commutativity, Theorem 5.1). -/
 @[stacks 0HB0 "final statement: `(C, ⊗, φ, ψ, 𝟏)` with `l`, `r` satisfies the assumptions of \
 Mac Lane's coherence theorem, i.e. is a symmetric monoidal category", implicit_reducible]
-noncomputable def symmetricCategory : letI := p.monoidalCategory φ; SymmetricCategory C :=
+noncomputable def symmetricCategory : letI := p.monoidalCategory φ; CategoryTheory.SymmetricCategory C :=
   letI := p.monoidalCategory φ
   { braidedCategory h p with
     symmetry := ψ.hom_comp_hom }
@@ -111,7 +113,7 @@ lemma hom_comp_l (X : C) :
     (ψ.iso X p.obj).hom ≫ (p.l φ X).hom = (p.r φ X).hom := by
   let := p.monoidalCategory φ
   let := braidedCategory h p
-  exact braiding_leftUnitor X
+  exact CategoryTheory.braiding_leftUnitor X
 
 include h in
 /-- Stacks Lemma 0HB0 (1): `1 ∘ ψ = 1 : 𝟏 ⊗ 𝟏 ⟶ 𝟏`. -/
@@ -134,3 +136,4 @@ theorem tensorMap_id_l_eq (X Y : C) :
 end CommutativityConstraint
 
 end CategoryTheory
+end Stacks

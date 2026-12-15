@@ -28,6 +28,7 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.relBaseTop_hasSheafCompose_forget
 attribute [local instance 10000]
@@ -37,7 +38,7 @@ attribute [local instance 10000]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -58,8 +59,9 @@ theorem Iso.trans_mapIso_trans_mapIso_trans_hom {C D : Type*} [Category* C] [Cat
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotientSituation B S hS) {T T' : SchemesOver D.Y} (h : T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
 
@@ -106,3 +108,4 @@ theorem relativeSquareBasePullbackIdealIso_eq_trans :
 end AlgebraicGeometry.Space.QuotientSituation
 
 end
+end Stacks

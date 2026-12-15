@@ -64,13 +64,15 @@ objects and their morphisms in different universes, so the statement is transpor
 * [Stacks Project, Tag 098T](https://stacks.math.columbia.edu/tag/098T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -82,7 +84,7 @@ public noncomputable def smallProetaleBaseChange :
   refine (IsWeaklyEtaleOver B T.obj T.property).lift
     (SmallProetale.inclusion B S.obj S.property ⋙ Over.pullback f) ?_
   intro X
-  change WeaklyEtale (B.inclusion.map (pullback.snd X.obj.hom f))
+  change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (pullback.snd X.obj.hom f))
   exact MorphismProperty.of_isPullback
     ((IsPullback.of_hasPullback X.obj.hom f).map B.inclusion) X.property
 
@@ -173,7 +175,7 @@ end MorphismOfSites
 of sites. -/
 @[stacks 098T "part (2), morphism of sites"]
 public instance smallProetaleBaseChange_isMorphismOfSites :
-    _root_.IsMorphismOfSites.{u + 1} (smallProetaleBaseChange B T S f)
+    IsMorphismOfSites.{u + 1} (smallProetaleBaseChange B T S f)
       (SmallProetale.topology B S.obj S.property)
       (SmallProetale.topology B T.obj T.property) := by
   let F := smallProetaleBaseChange B T S f
@@ -206,17 +208,17 @@ public instance smallProetaleBaseChange_isMorphismOfSites :
   have : F'.IsContinuous J' K' :=
     Functor.isContinuous_comp (eC.inverse ⋙ F) eD.functor J' K K'
   have : RepresentablyFlat F' := inferInstance
-  have hF' : F'.IsMorphismOfSites J' K' :=
-    Functor.isMorphismOfSites_of_representablyFlat F' J' K'
-  have hF'root : _root_.IsMorphismOfSites.{u + 1} F' J' K' :=
+  have hF' : (CategoryTheory.Functor.IsMorphismOfSites F' J' K') :=
+    CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat F' J' K'
+  have hF'root : IsMorphismOfSites.{u + 1} F' J' K' :=
     rootMorphismOfSites_of_small F' J' K' hF'
-  have hC : _root_.IsMorphismOfSites.{u + 1} eC.functor J J' :=
+  have hC : IsMorphismOfSites.{u + 1} eC.functor J J' :=
     rootMorphismOfSites_of_equivalence eC J J'
-  have hD : _root_.IsMorphismOfSites.{u + 1} eD.inverse K' K :=
+  have hD : IsMorphismOfSites.{u + 1} eD.inverse K' K :=
     rootMorphismOfSites_of_equivalence_inverse eD K K'
-  have hMid : _root_.IsMorphismOfSites.{u + 1} (F' ⋙ eD.inverse) J' K :=
+  have hMid : IsMorphismOfSites.{u + 1} (F' ⋙ eD.inverse) J' K :=
     isMorphismOfSites_comp K K' J' F' eD.inverse
-  have hAll : _root_.IsMorphismOfSites.{u + 1} (eC.functor ⋙ (F' ⋙ eD.inverse)) J K :=
+  have hAll : IsMorphismOfSites.{u + 1} (eC.functor ⋙ (F' ⋙ eD.inverse)) J K :=
     isMorphismOfSites_comp K J' J eC.functor (F' ⋙ eD.inverse)
   let i : eC.functor ⋙ (F' ⋙ eD.inverse) ≅ F := by
     dsimp [F']
@@ -274,12 +276,12 @@ public noncomputable def inclusionBigBaseChangePushforwardIso :
     dsimp [F, G, H, smallProetaleToBigProetaleFunctor]
     rw [Over.mapId_eq]
     rfl
-  let hF := F.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) J K
-  let hH := H.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) J L
-  let hG := G.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) K L
+  let hF := (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous F
+    (Type (u + 1)) J K)
+  let hH := (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous H
+    (Type (u + 1)) J L)
+  let hG := (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous G
+    (Type (u + 1)) K L)
   let hInv :
       (smallProetaleToBigProetaleMorphism B T S f).inverseImage ≅
         (bigProetaleMorphism B T S f).inverseImage ⋙
@@ -318,8 +320,8 @@ public noncomputable def bigSmallProetalePushforwardCommIso :
     Functor.isContinuous_comp F I_T Js Jt Kt
   letI : (I_S ⋙ P).IsContinuous Js Kt :=
     Functor.isContinuous_comp I_S P Js Ks Kt
-  let hBig := (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso
-    (J := Kt) (K := Ks) (Type (u + 1))
+  let hBig := (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f))
+    (J := Kt) (K := Ks) (Type (u + 1)))
   exact F.sheafPushforwardContinuousComp I_T (Type (u + 1)) Js Jt Kt ≪≫
     Functor.sheafPushforwardContinuousIso
       (eqToIso (smallProetaleBaseChange_comp_inclusion B T S f))
@@ -360,19 +362,19 @@ public noncomputable def smallProetaleMorphismInclusionFactorizationIso :
 /-- The functor on small pro-étale sites induced by composing with a weakly étale `f`, left
 adjoint to base change along `f`. -/
 def smallProetaleMap {T T' : B.Scheme} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f)] :
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f)] :
     SmallProetale B T'.obj T'.property ⥤ SmallProetale B T.obj T.property := by
   refine (IsWeaklyEtaleOver B T.obj T.property).lift
     (SmallProetale.inclusion B T'.obj T'.property ⋙ Over.map f) ?_
   intro U
-  change WeaklyEtale (B.inclusion.map (U.obj.hom ≫ f))
+  change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (U.obj.hom ≫ f))
   rw [CategoryTheory.Functor.map_comp]
   have := U.property
   infer_instance
 
 /-- Composition with `f` is left adjoint to base change along `f`. -/
 def smallProetaleMapPullbackAdjunction {T T' : B.Scheme} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f)] :
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f)] :
     smallProetaleMap B f ⊣ smallProetaleBaseChange B T' T f :=
   (Over.mapPullbackAdj f).restrictFullyFaithful
     (IsWeaklyEtaleOver B T'.obj T'.property).fullyFaithfulι
@@ -381,7 +383,7 @@ def smallProetaleMapPullbackAdjunction {T T' : B.Scheme} (f : T' ⟶ T)
 
 /-- Composition with a weakly étale `f` is continuous for the small pro-étale topologies. -/
 theorem smallProetaleMap_isContinuous {T T' : B.Scheme} (f : T' ⟶ T)
-    [WeaklyEtale (B.inclusion.map f)] :
+    [AlgebraicGeometry.WeaklyEtale (B.inclusion.map f)] :
     (smallProetaleMap B f).IsContinuous
       (SmallProetale.topology B T'.obj T'.property)
       (SmallProetale.topology B T.obj T.property) := by
@@ -421,3 +423,4 @@ theorem smallProetaleMap_isContinuous {T T' : B.Scheme} (f : T' ⟶ T)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

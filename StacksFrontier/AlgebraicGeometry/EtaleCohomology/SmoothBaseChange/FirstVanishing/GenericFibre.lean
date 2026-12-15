@@ -58,7 +58,7 @@ degree zero already has vanishing image. -/
 theorem mapExactFunctor_eq_zero_of_mk₀_comp_comp_mk₀ {C D : Type*} [Category* C] [Abelian C]
     [Category* D] [Abelian D] [HasExt.{u + 1} C] [HasExt.{u + 1} D] (L : C ⥤ D) [L.Additive]
     [PreservesFiniteLimits L] [PreservesFiniteColimits L] {X X' Y Y' : C} (α : X' ⟶ X)
-    [IsIso α] (β : Y ⟶ Y') [IsIso β] {n : ℕ} (x : Ext.{u + 1} X Y n)
+    [IsIso α] (β : Y ⟶ Y') [IsIso β] {n : ℕ} (x : CategoryTheory.Abelian.Ext.{u + 1} X Y n)
     (h : ((Ext.mk₀ α).comp (x.comp (Ext.mk₀ β) (add_zero n)) (zero_add n)).mapExactFunctor L =
       0) :
     x.mapExactFunctor L = 0 := by
@@ -107,7 +107,7 @@ private local instance quasiCompact_fiberToSpecResidueField
 
 /-- A morphism from the spectrum of a field to an integral scheme which is dominant hits the
 generic point, so it factors through the spectrum of the function field. -/
-theorem exists_spec_map_comp_fromSpecResidueField_eq {S : Scheme.{u}} [IsIntegral S]
+theorem exists_spec_map_comp_fromSpecResidueField_eq {S : Scheme.{u}} [AlgebraicGeometry.IsIntegral S]
     {K : Type u} [Field K] (g : Spec (.of K) ⟶ S) [IsDominant g] :
     ∃ φ : S.residueField (genericPoint S) ⟶ .of K,
       Spec.map φ ≫ S.fromSpecResidueField (genericPoint S) = g := by
@@ -128,21 +128,21 @@ irreducible and normal**: a fibre is smooth over a field, hence normal and Noeth
 connected. -/
 theorem isNormal_and_irreducibleSpace_fiber {S U : Scheme.{u}} (f : U ⟶ S) [QuasiCompact f]
     [Smooth f] [GeometricallyConnected f] (s : S) :
-    IsNormal (f.fiber s) ∧ IrreducibleSpace (f.fiber s) := by
-  have : IsNormal (Spec (S.residueField s)) :=
-    isNormal_spec_of_isIntegrallyClosed (S.residueField s)
-  have : IsNormal (f.fiber s) := isNormal_of_smooth (f.fiberToSpecResidueField s)
+    AlgebraicGeometry.IsNormal (f.fiber s) ∧ IrreducibleSpace (f.fiber s) := by
+  have : AlgebraicGeometry.IsNormal (Spec (S.residueField s)) :=
+    AlgebraicGeometry.isNormal_spec_of_isIntegrallyClosed (S.residueField s)
+  have : AlgebraicGeometry.IsNormal (f.fiber s) := AlgebraicGeometry.isNormal_of_smooth (f.fiberToSpecResidueField s)
   have : IsLocallyNoetherian (f.fiber s) :=
     LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
-  have : IsNoetherian (f.fiber s) := {}
-  exact ⟨inferInstance, irreducibleSpace_of_isNormal_of_connectedSpace _ inferInstance⟩
+  have : AlgebraicGeometry.IsNoetherian (f.fiber s) := {}
+  exact ⟨inferInstance, AlgebraicGeometry.irreducibleSpace_of_isNormal_of_connectedSpace _ inferInstance⟩
 
 /-- **A class of `H¹` of the generic fibre is killed by a finite étale cover of the total
 space**: a Galois cover of the generic fibre of order dividing `d` kills it, and by Stacks 0EZJ
 that cover extends to a finite étale Galois cover of `U`. -/
 private theorem exists_finiteEtale_mapExactFunctor_eq_zero_of_fiber
     (h0EZJ : GaloisCoversExtendFromGenericFiber.{u}) {S U : Scheme.{u}} (f : U ⟶ S)
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsIntegral S] [IsNormal S]
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsNormal S]
     [QuasiCompact f] [QuasiSeparated f] [Smooth f] [GeometricallyConnected f]
     (σ : S ⟶ U) (hσ : σ ≫ f = 𝟙 S) [IsAlgClosed (S.residueField (genericPoint S))]
     (d : ℕ) (hd : 0 < d) (hdS : ∀ s : S, IsUnit (d : S.residueField s))
@@ -152,16 +152,16 @@ private theorem exists_finiteEtale_mapExactFunctor_eq_zero_of_fiber
         n ≫ f.fiberι (genericPoint S) = t ≫ π →
         ξ.mapExactFunctor (etaleAbelianInverseImage.{u, 0} n) = 0 := by
   obtain ⟨hnorm, hirr⟩ := isNormal_and_irreducibleSpace_fiber f (genericPoint S)
-  let x : GeometricPoint (f.fiber (genericPoint S)) :=
+  let x : AlgebraicGeometry.GeometricPoint (f.fiber (genericPoint S)) :=
     { residueField := S.residueField (genericPoint S)
-      hom := genericFiberSection f σ hσ }
+      hom := AlgebraicGeometry.genericFiberSection f σ hσ }
   obtain ⟨G, _, _, hGd, Z, z, hz, hZ⟩ := exists_finiteEtaleGaloisCover_mapExactFunctor_eq_zero
-    (@isGeometricallyUnibranch_of_isNormal _ hnorm) d hd ξ x
+    (@AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal _ hnorm) d hd ξ x
   obtain ⟨Y', eY, -⟩ := h0EZJ f σ hσ G
     (fun s => isUnit_of_dvd_unit (Nat.cast_dvd_cast hGd) (hdS s)) Z z hz
   have : ConnectedSpace U := GeometricallyConnected.connectedSpace (f := f) f.isOpenMap
   refine ⟨Y'.obj.left, Y'.obj.hom, Y'.obj.prop.1, Y'.obj.prop.2,
-    ⟨surjective_hom_of_finiteEtaleOver Y'.obj⟩, fun W' n t hnt => ?_⟩
+    ⟨AlgebraicGeometry.surjective_hom_of_finiteEtaleOver Y'.obj⟩, fun W' n t hnt => ?_⟩
   let w := pullback.lift t n hnt.symm ≫ eY.hom.left
   have hw : w ≫ Z.obj.hom = n := (Category.assoc _ _ _).trans <|
     (pullback.lift t n hnt.symm ≫= MorphismProperty.Over.w eY.hom).trans (pullback.lift_snd _ _ _)
@@ -183,7 +183,7 @@ Galois cover `Y'` of `U`. -/
 theorem exists_finiteEtale_mapExactFunctor_eq_zero_of_genericFibre
     (h03SC6 : CurveCohomologyAlgClosedInvariance.{u})
     (h0EZJ : GaloisCoversExtendFromGenericFiber.{u}) {S U : Scheme.{u}} (f : U ⟶ S)
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsIntegral S] [IsNormal S]
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsNormal S]
     [QuasiCompact f] [QuasiSeparated f] [Smooth f] [GeometricallyConnected f] [IsSeparated f]
     (σ : S ⟶ U) (hσ : σ ≫ f = 𝟙 S) [IsAlgClosed (S.residueField (genericPoint S))]
     (hdim : topologicalKrullDim (f.fiber (genericPoint S)) ≤ 1)

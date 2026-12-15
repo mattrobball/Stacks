@@ -68,11 +68,12 @@ universe and the ring universe agree.  Tag 0BZJ holds at an independent module u
 * [Stacks Project, Tag 0BZH](https://stacks.math.columbia.edu/tag/0BZH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open CategoryTheory.Functor
-open CategoryTheory.Limits
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Limits
 open StacksDraft.DerivedRingEquivIso
 
 attribute [local instance] HasDerivedCategory.standard
@@ -1004,3 +1005,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

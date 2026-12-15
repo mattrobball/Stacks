@@ -42,6 +42,7 @@ is a `D`-linear bijection (`Crystalline.taylorRoundTripEquiv`), whose inverse is
 * [Stacks Project, Proposition 60.17.4, Tag 07JH](https://stacks.math.columbia.edu/tag/07JH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -51,8 +52,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -85,16 +86,16 @@ def baseChangeLiftRaw (φ : M →+ N)
 
 /-- **The universal property of the completed base change, existence**: a semilinear map into a
 `p`-adically complete module extends along `m ↦ 1 ⊗ m`. -/
-theorem exists_baseChange_lift (hN : IsAdicComplete (pAdicIdeal (A := R) p) N) (φ : M →+ N)
+theorem exists_baseChange_lift (hN : IsAdicComplete (DividedPowers.pAdicIdeal (A := R) p) N) (φ : M →+ N)
     (hφ : ∀ (c : D) (m : M), φ (c • m) = τ (algebraMap D D' c) • φ m) :
     ∃ ψ : baseChangeCarrier p D D' M →+ N,
       (∀ (c' : D') (x : baseChangeCarrier p D D' M), ψ (c' • x) = τ c' • ψ x) ∧
         ∀ m : M, ψ (baseChangeInclusion p D D' M m) = φ m := by
   set lam := baseChangeLiftRaw D D' M τ φ hφ with hlam
-  set e := AdicCompletion.ofLinearEquiv (pAdicIdeal (A := R) p) N
+  set e := AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := R) p) N
   set ψ : baseChangeCarrier p D D' M →+ N :=
     (e.symm.toLinearMap.toAddMonoidHom).comp (PAdicCompletion.mapAddHom p D' R lam) with hψ
-  have hψof : ∀ y : D' ⊗[D] M, ψ (AdicCompletion.of (pAdicIdeal (A := D') p) _ y) = lam y := by
+  have hψof : ∀ y : D' ⊗[D] M, ψ (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) _ y) = lam y := by
     intro y
     simp only [hψ, AddMonoidHom.coe_comp, Function.comp_apply, PAdicCompletion.mapAddHom_of]
     exact AdicCompletion.ofLinearEquiv_symm_of _ _
@@ -118,7 +119,7 @@ theorem exists_baseChange_lift (hN : IsAdicComplete (pAdicIdeal (A := R) p) N) (
 
 /-- **The universal property of the completed base change, uniqueness**: two semilinear additive
 maps into a `p`-adically separated module agreeing on `m ↦ 1 ⊗ m` agree. -/
-theorem baseChangeCarrier_ext (hN : IsHausdorff (pAdicIdeal (A := R) p) N)
+theorem baseChangeCarrier_ext (hN : IsHausdorff (DividedPowers.pAdicIdeal (A := R) p) N)
     {ψ ψ' : baseChangeCarrier p D D' M →+ N}
     (hψ : ∀ (c' : D') (x : baseChangeCarrier p D D' M), ψ (c' • x) = τ c' • ψ x)
     (hψ' : ∀ (c' : D') (x : baseChangeCarrier p D D' M), ψ' (c' • x) = τ c' • ψ' x)
@@ -239,9 +240,9 @@ variable {delta : ι → (D.carrier → D.carrier)} {deltaPow : (ι →₀ ℕ) 
   (hfamD : IsThetaMonomialFamily (D : Type u) delta deltaPow)
   (hdelta : ∀ (i : ι) (a : (D : Type u)), delta i a = b.repr (d a) i)
   (htay : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (ι →₀ ℕ),
-    (∀ J ∉ T, deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ J ∉ T, deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       a - ∑ J ∈ T, ρ (deltaPow J a) * taylorMonomial D xi J ∈
-        pAdicIdeal (A := (D : Type u)) p ^ n)
+        DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n)
 
 include hfamD hdelta htay hxi in
 /-- **The round-trip comparison is `D`-linear.** -/
@@ -285,13 +286,13 @@ variable (p : ℕ) (D : DividedPowerRing.{u}) {ι : Type u} [Fintype ι] [Decida
   (hfamD : IsThetaMonomialFamily (D : Type u) delta deltaPow)
   (hdelta : ∀ (i : ι) (a : (D : Type u)), delta i a = b.repr (d a) i)
   (htay : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (ι →₀ ℕ),
-    (∀ J ∉ T, deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ J ∉ T, deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       a - ∑ J ∈ T, ρ (deltaPow J a) * taylorMonomial D xi J ∈
-        pAdicIdeal (A := (D : Type u)) p ^ n)
+        DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n)
   (htay' : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (ι →₀ ℕ),
-    (∀ J ∉ T, deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ J ∉ T, deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       ρ a - ∑ J ∈ T, deltaPow J a * taylorMonomial D (-xi) J ∈
-        pAdicIdeal (A := (D : Type u)) p ^ n)
+        DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n)
 
 /-- **The Taylor sum in the reverse direction**, `m ↦ ∑_K (-ξ)^{[K]} • θ_K m`, on `M` itself. -/
 def taylorBack : M →+ M :=
@@ -520,3 +521,4 @@ end Horizontality
 end Crystalline
 
 end
+end Stacks

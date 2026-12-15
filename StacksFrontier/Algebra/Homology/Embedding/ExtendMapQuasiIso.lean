@@ -31,11 +31,13 @@ functor is applied after the extension.
 * `HomologicalComplex.quasiIso_mapHomologicalComplex_map_extendMap_iff`: the equivalence above.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
@@ -49,14 +51,15 @@ itself is one.** Extension inserts zero objects, which the functor preserves, so
 morphisms agree up to `HomologicalComplex.mapHomologicalComplexExtendIso`; extension then neither
 creates nor destroys a quasi-isomorphism by `HomologicalComplex.quasiIso_extendMap_iff`. -/
 theorem quasiIso_mapHomologicalComplex_map_extendMap_iff :
-    QuasiIso ((F.mapHomologicalComplex c').map (extendMap f e)) ↔
+    QuasiIso ((F.mapHomologicalComplex c').map (_root_.HomologicalComplex.extendMap f e)) ↔
       QuasiIso ((F.mapHomologicalComplex c).map f) :=
   (quasiIso_iff_of_arrow_mk_iso _ _
     (Arrow.isoMk (mapHomologicalComplexExtendIso F K e).symm
       (mapHomologicalComplexExtendIso F L e).symm
       (mapHomologicalComplexExtendIso_inv_naturality F K f e).symm)).trans
-    (quasiIso_extendMap_iff _ _)
+    (_root_.HomologicalComplex.quasiIso_extendMap_iff _ _)
 
 end HomologicalComplex
 
 end
+end Stacks

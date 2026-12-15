@@ -147,9 +147,9 @@ theorem freeAbelianSheafEpsZero_apply (J : GrothendieckTopology C)
     [HasSheafify J AddCommGrpCat.{max u v w}]
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type (max u v w)))
     (F : Sheaf J AddCommGrpCat.{max u v w})
-    (uu : (freeAbelianSheafSections J A).obj F) :
-    ConcreteCategory.hom (freeAbelianSheafEpsZero J A F) uu =
-      freeAbelianSheafAugZero J A ≫ uu := rfl
+    (uu : (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J A).obj F) :
+    ConcreteCategory.hom (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsZero J A F) uu =
+      CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A ≫ uu := rfl
 
 /-- **The degree-zero augmentation of the Hom complex of the hypercovering `K`**, with its target
 written as the degree-zero term of `SectionsOver.homFreeAbelianSheafComplex`.
@@ -164,9 +164,9 @@ noncomputable def homFreeAbelianSheafEpsZero (J : GrothendieckTopology C)
     [HasSheafify J AddCommGrpCat.{max u v w}] {X : C}
     (K : SimplicialObject (Limits.FormalCoproduct.{w} (Over X)))
     (F : Sheaf J AddCommGrpCat.{max u v w}) :
-    (freeAbelianSheafSections J (associatedAugmentedSimplicialPresheafOver.{w} K)).obj F ⟶
+    (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J (associatedAugmentedSimplicialPresheafOver.{w} K)).obj F ⟶
       (SectionsOver.homFreeAbelianSheafComplex J K F).X 0 :=
-  freeAbelianSheafEpsZero J (associatedAugmentedSimplicialPresheafOver.{w} K) F
+  CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsZero J (associatedAugmentedSimplicialPresheafOver.{w} K) F
 
 /-- The degree-zero augmentation of the Hom complex is a cycle. -/
 theorem homFreeAbelianSheafEpsZero_comp_d (J : GrothendieckTopology C)
@@ -175,7 +175,7 @@ theorem homFreeAbelianSheafEpsZero_comp_d (J : GrothendieckTopology C)
     (F : Sheaf J AddCommGrpCat.{max u v w}) :
     homFreeAbelianSheafEpsZero J K F ≫
       (SectionsOver.homFreeAbelianSheafComplex J K F).d 0 1 = 0 :=
-  freeAbelianSheafEpsZero_comp_d J (associatedAugmentedSimplicialPresheafOver.{w} K) F 1 (by simp)
+  CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsZero_comp_d J (associatedAugmentedSimplicialPresheafOver.{w} K) F 1 (by simp)
 
 /-- `freeAbelianSheafEpsZero_apply` for the augmented simplicial presheaf of a simplicial formal
 coproduct, with the degree-zero augmentation of the complex of free abelian sheaves written out as
@@ -187,7 +187,7 @@ theorem freeAbelianSheafEpsZero_apply_eq_comp (J : GrothendieckTopology C)
     [HasSheafify J AddCommGrpCat.{max u v w}] {X : C}
     (K : SimplicialObject (Limits.FormalCoproduct.{w} (Over X)))
     (F : Sheaf J AddCommGrpCat.{max u v w})
-    (uu : (freeAbelianSheafSections J (associatedAugmentedSimplicialPresheafOver.{w} K)).obj F) :
+    (uu : (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J (associatedAugmentedSimplicialPresheafOver.{w} K)).obj F) :
     (ConcreteCategory.hom (homFreeAbelianSheafEpsZero J K F) uu :
           SectionsOver.freeAbelianSheaf J (K.obj (op ⦋0⦌)) ⟶ F) =
       (presheafToSheaf J AddCommGrpCat.{max u v w}).map
@@ -362,17 +362,17 @@ theorem isIso_kernelLift_homFreeAbelianSheafEpsZero (J : Pretopology C) {X : C}
       (homFreeAbelianSheafEpsZero_comp_d J.toGrothendieck K F)) := by
   refine Stacks.KernelLift.isIso_kernelLift_of_iso _ _ _
     ((preadditiveYoneda.obj F).map
-      (freeAbelianSheafAugZero J.toGrothendieck
+      (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J.toGrothendieck
         (associatedAugmentedSimplicialPresheafOver.{w} K)).op)
     ((preadditiveYoneda.obj F).map
       (((SimplicialObject.freeAbelianSheafComplexFunctor J.toGrothendieck).obj
         (associatedAugmentedSimplicialPresheafOver.{w} K).left).d 1 0).op)
-    (by rw [← Functor.map_comp, ← op_comp, d_comp_freeAbelianSheafAugZero, op_zero,
+    (by rw [← Functor.map_comp, ← op_comp, CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero, op_zero,
       Functor.map_zero])
     (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_
   · exact Eq.trans (Category.comp_id _) (Category.id_comp _).symm
   · exact Eq.trans (Category.comp_id _) (Category.id_comp _).symm
-  · convert isIso_kernelLift_freeAbelianSheafAugZero J.toGrothendieck
+  · convert CategoryTheory.SimplicialObject.Augmented.isIso_kernelLift_freeAbelianSheafAugZero J.toGrothendieck
       (associatedAugmentedSimplicialPresheafOver.{w} K)
       (isLocallySurjective_of_isHypercovering.{w} J K hK).1
       (isLocallySurjective_of_isHypercovering.{w} J K hK).2.1 F using 2

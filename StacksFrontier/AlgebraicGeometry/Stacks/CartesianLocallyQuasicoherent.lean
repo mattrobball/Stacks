@@ -39,17 +39,19 @@ quasi-coherent, although it need not be quasi-coherent.
 * [Stacks Project, Tag 0GR9](https://stacks.math.columbia.edu/tag/0GR9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The cartesian criterion for local quasi-coherence.** An étale sheaf of modules on `𝒳` whose
 base change comparisons `𝒪(y) ⊗_{𝒪(x)} G(x) ⟶ G(y)` are bijective along every arrow `y ⟶ x`
@@ -59,9 +61,9 @@ hence quasi-coherent by Descent, Proposition 03DX (2). -/
 theorem isLocallyQuasicoherent_of_bijective_restrictionBaseChange
     (G : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (hG : ∀ ⦃x y : 𝒳⦄ (g : y ⟶ x), Etale ((BigFppfOver.toScheme B S hS).map (p.map g)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
+    (hG : ∀ ⦃x y : 𝒳⦄ (g : y ⟶ x), AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p.map g)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
       Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, u}
         (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
         G.val g.op)) :
@@ -92,7 +94,7 @@ theorem isLocallyQuasicoherent_kernel_of_isCartesianBetweenAffines
     fun x y g het hx hy => ?_
   have hflat : let := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := p) g
       Module.Flat (fibredSectionRing B S hS p x) (fibredSectionRing B S hS p y) :=
-    Scheme.Hom.flat_appTop _
+    AlgebraicGeometry.Scheme.Hom.flat_appTop _
   have hK := bijective_fibredSectionsBaseChange_kernel hp φ g (hF g hx hy) (hG g hx hy) hflat
   rwa [show (fibredSectionsBaseChange hp (kernel φ) g : _ → _) = _ from
     funext (fibredSectionsBaseChange_eq_restrictionBaseChange hp (kernel φ) g)] at hK
@@ -100,3 +102,4 @@ theorem isLocallyQuasicoherent_kernel_of_isCartesianBetweenAffines
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

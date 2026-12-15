@@ -90,41 +90,41 @@ variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 include hX in
 /-- Raising a finite sum of sections of the structure sheaf to the `p ^ k`-th power raises each
 summand: the scheme is in characteristic `p`. -/
-lemma sum_pow_prime_pow_sections (V : X.Opens) (k : ℕ) {ι : Type*} (s : Finset ι)
+lemma _root_.Stacks.AlgebraicGeometry.sum_pow_prime_pow_sections (V : X.Opens) (k : ℕ) {ι : Type*} (s : Finset ι)
     (f : ι → Γ(X, V)) : (∑ i ∈ s, f i) ^ p ^ k = ∑ i ∈ s, f i ^ p ^ k :=
   Stacks.Frobenius.sum_pow_prime_pow (cast_eq_zero_of_isInCharacteristic hX V) k s f
 
 /-- **A finite family of sections of `colim_F 𝒪_X` over quasi-compact opens comes from one
 finite stage.** -/
-theorem exists_frobeniusStructureSheafι_app_eq_family [QuasiSeparatedSpace X] {T : Type*}
+theorem _root_.Stacks.AlgebraicGeometry.exists_frobeniusStructureSheafι_app_eq_family [QuasiSeparatedSpace X] {T : Type*}
     [Finite T] (U : T → X.Opens) (hU : ∀ i, IsCompact (U i : Set X))
-    (s : ∀ i, ToType ((frobeniusColimitRingSheaf X p hX).obj.obj (op (U i)))) :
+    (s : ∀ i, ToType ((Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX).obj.obj (op (U i)))) :
     ∃ (n : ℕ) (a : ∀ i, Γ(X, U i)),
-      ∀ i, (frobeniusStructureSheafι X p hX n).hom.app (op (U i)) (a i) = s i := by
+      ∀ i, (Stacks.AlgebraicGeometry.frobeniusStructureSheafι X p hX n).hom.app (op (U i)) (a i) = s i := by
   classical
   have := Fintype.ofFinite T
   choose nn aa haa using fun i =>
-    exists_frobeniusStructureSheafι_app_eq X p hX (U i) (hU i) (s i)
+    Stacks.AlgebraicGeometry.exists_frobeniusStructureSheafι_app_eq X p hX (U i) (hU i) (s i)
   refine ⟨Finset.univ.sup nn, fun i => aa i ^ p ^ (Finset.univ.sup nn - nn i), fun i => ?_⟩
   have hle : nn i ≤ Finset.univ.sup nn := Finset.le_sup (Finset.mem_univ i)
   have he : nn i + (Finset.univ.sup nn - nn i) = Finset.univ.sup nn := by omega
-  rw [show (frobeniusStructureSheafι X p hX (Finset.univ.sup nn)).hom.app (op (U i))
+  rw [show (Stacks.AlgebraicGeometry.frobeniusStructureSheafι X p hX (Finset.univ.sup nn)).hom.app (op (U i))
         (aa i ^ p ^ (Finset.univ.sup nn - nn i))
-      = (frobeniusStructureSheafι X p hX (nn i + (Finset.univ.sup nn - nn i))).hom.app
+      = (Stacks.AlgebraicGeometry.frobeniusStructureSheafι X p hX (nn i + (Finset.univ.sup nn - nn i))).hom.app
         (op (U i)) (aa i ^ p ^ (Finset.univ.sup nn - nn i)) by rw [he],
-    frobeniusStructureSheafι_pow_app, haa i]
+    Stacks.AlgebraicGeometry.frobeniusStructureSheafι_pow_app, haa i]
 
 /-- **A finite family of pairs of sections of `𝒪_X` over quasi-compact opens with equal images
 in `colim_F 𝒪_X` agrees after one common Frobenius twist.** -/
-theorem exists_pow_eq_of_frobeniusStructureSheafι_app_eq_family {T : Type*} [Finite T]
+theorem _root_.Stacks.AlgebraicGeometry.exists_pow_eq_of_frobeniusStructureSheafι_app_eq_family {T : Type*} [Finite T]
     (U : T → X.Opens) (hU : ∀ i, IsCompact (U i : Set X)) (n : ℕ) (a b : ∀ i, Γ(X, U i))
-    (h : ∀ i, (frobeniusStructureSheafι X p hX n).hom.app (op (U i)) (a i)
-      = (frobeniusStructureSheafι X p hX n).hom.app (op (U i)) (b i)) :
+    (h : ∀ i, (Stacks.AlgebraicGeometry.frobeniusStructureSheafι X p hX n).hom.app (op (U i)) (a i)
+      = (Stacks.AlgebraicGeometry.frobeniusStructureSheafι X p hX n).hom.app (op (U i)) (b i)) :
     ∃ k : ℕ, ∀ i, a i ^ p ^ k = b i ^ p ^ k := by
   classical
   have := Fintype.ofFinite T
   choose kk hkk using fun i =>
-    exists_pow_eq_of_frobeniusStructureSheafι_app_eq X p hX (U i) (hU i) n (a i) (b i) (h i)
+    Stacks.AlgebraicGeometry.exists_pow_eq_of_frobeniusStructureSheafι_app_eq X p hX (U i) (hU i) n (a i) (b i) (h i)
   exact ⟨Finset.univ.sup kk, fun i =>
     Stacks.Frobenius.pow_prime_pow_eq_of_le (Finset.le_sup (Finset.mem_univ i)) (hkk i)⟩
 

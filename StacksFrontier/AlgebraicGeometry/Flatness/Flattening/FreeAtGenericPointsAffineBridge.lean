@@ -65,28 +65,30 @@ and specialization in the open is read off in `PrimeSpectrum` through the open i
 * [Stacks Project, Tag 05IA](https://stacks.math.columbia.edu/tag/05IA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CommRingCat TopologicalSpace
+open _root_.CategoryTheory _root_.CommRingCat _root_.TopologicalSpace
 open Stacks.ModuleStalkSpecialization
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generic points of fibres, topologically -/
 
 /-- A point of `X` lies in the image of the fibre over `y` iff it lies over `y`. -/
-private theorem mem_range_fiberι_iff {X Y : Scheme.{u}} (g : X ⟶ Y) (y : Y) (z : X) :
+private theorem mem_range_fiberι_iff {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (y : Y) (z : X) :
     z ∈ Set.range (g.fiberι y) ↔ g.base z = y := by
-  rw [Scheme.Hom.range_fiberι]
+  rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]
   rfl
 
 /-- **Every point over `y` lies in the closure of the image of a generic point of the fibre over
 `y`.** The point is the image of a point of the scheme-theoretic fibre, which lies in the closure
 of the generic point there, and the closure is carried along the continuous map
 `AlgebraicGeometry.Scheme.Hom.fiberι`. -/
-theorem mem_closure_fiberι_of_isGenericPoint {X Y : Scheme.{u}} (g : X ⟶ Y) (y : Y)
+theorem mem_closure_fiberι_of_isGenericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (y : Y)
     {ξ : g.fiber y} (hξ : IsGenericPoint ξ (Set.univ : Set (g.fiber y)))
     {z : X} (hz : g.base z = y) :
     z ∈ closure ({g.fiberι y ξ} : Set X) := by
@@ -107,8 +109,8 @@ there.** The stalk of a quasi-coherent module at a point of an affine open is th
 its sections at the prime of that point, and the local ring is the localization of the functions
 at that prime, so a basis of the stalk over the local ring transports to a basis of the localized
 sections over the localized ring. -/
-theorem nonempty_basis_localizedModule_of_stalkFreeOfRank {X : Scheme.{u}} (F : X.Modules)
-    [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (p : ℕ)
+theorem nonempty_basis_localizedModule_of_stalkFreeOfRank {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hx : x ∈ U) (p : ℕ)
     (h : StalkFreeOfRank F x p) :
     Nonempty (Module.Basis (Fin p)
       (Localization.AtPrime (hU.primeIdealOf ⟨x, hx⟩).asIdeal)
@@ -156,13 +158,13 @@ converse, `rS` is prime and contracts to `r`
 hence in the closure of the generic point by
 `AlgebraicGeometry.mem_closure_fiberι_of_isGenericPoint`; read in `PrimeSpectrum` through the
 open immersion `AlgebraicGeometry.IsAffineOpen.fromSpec` that says `𝔮 ≤ rS`. -/
-theorem primeIdealOf_eq_map_appLE_of_isGenericPoint {X Y : Scheme.{u}} (g : X ⟶ Y)
-    {V : Y.Opens} (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U)
+theorem primeIdealOf_eq_map_appLE_of_isGenericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hUV : U ≤ g ⁻¹ᵁ V)
     (hflat : letI := (g.appLE V U hUV).hom.toAlgebra
       Module.Flat Γ(Y, V) Γ(X, U))
     (hgi : letI := (g.appLE V U hUV).hom.toAlgebra
-      GeometricallyIntegral (Spec.map (ofHom (algebraMap Γ(Y, V) Γ(X, U)))))
+      AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (ofHom (algebraMap Γ(Y, V) Γ(X, U)))))
     {y : Y} (hy : y ∈ V) {ξ : g.fiber y}
     (hξ : IsGenericPoint ξ (Set.univ : Set (g.fiber y))) (hmem : g.fiberι y ξ ∈ U) :
     letI := (g.appLE V U hUV).hom.toAlgebra
@@ -176,7 +178,7 @@ theorem primeIdealOf_eq_map_appLE_of_isGenericPoint {X Y : Scheme.{u}} (g : X �
   have hgx : g.base (g.fiberι y ξ) = y := (mem_range_fiberι_iff g y _).1 ⟨ξ, rfl⟩
   have hcomap : (hU.primeIdealOf ⟨g.fiberι y ξ, hmem⟩).comap
       (algebraMap Γ(Y, V) Γ(X, U)) = hV.primeIdealOf ⟨y, hy⟩ := by
-    rw [halg, IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hmem]
+    rw [halg, AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hmem]
     congr 1
     exact Subtype.ext hgx
   have hp : (Ideal.map (algebraMap Γ(Y, V) Γ(X, U))
@@ -186,18 +188,18 @@ theorem primeIdealOf_eq_map_appLE_of_isGenericPoint {X Y : Scheme.{u}} (g : X �
     ⟨Ideal.map (algebraMap Γ(Y, V) Γ(X, U)) (hV.primeIdealOf ⟨y, hy⟩).asIdeal, hp⟩ with hPdef
   have hle₁ : P.asIdeal ≤ (hU.primeIdealOf ⟨g.fiberι y ξ, hmem⟩).asIdeal :=
     Ideal.map_le_iff_le_comap.mpr (le_of_eq (congrArg PrimeSpectrum.asIdeal hcomap).symm)
-  have hPcomap : Spec.map (g.appLE V U hUV) P = hV.primeIdealOf ⟨y, hy⟩ := by
+  have hPcomap : AlgebraicGeometry.Spec.map (g.appLE V U hUV) P = hV.primeIdealOf ⟨y, hy⟩ := by
     refine PrimeSpectrum.ext ?_
     change Ideal.comap (g.appLE V U hUV).hom P.asIdeal = _
     rw [← halg]
     exact Ideal.comap_map_of_geometricallyIrreducible Γ(Y, V) Γ(X, U) _
   have hgP : g.base (hU.fromSpec P) = y := by
-    have h := IsAffineOpen.SpecMap_appLE_fromSpec g hV hU hUV
-    have h3 : ∀ z : (Spec Γ(X, U) : Scheme),
-        hV.fromSpec ((Spec.map (g.appLE V U hUV)) z) = g (hU.fromSpec z) := fun z => by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, h]
+    have h := AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec g hV hU hUV
+    have h3 : ∀ z : (AlgebraicGeometry.Spec Γ(X, U) : AlgebraicGeometry.Scheme),
+        hV.fromSpec ((AlgebraicGeometry.Spec.map (g.appLE V U hUV)) z) = g (hU.fromSpec z) := fun z => by
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, h]
     have h2 := h3 P
-    rw [hPcomap, IsAffineOpen.fromSpec_primeIdealOf] at h2
+    rw [hPcomap, AlgebraicGeometry.IsAffineOpen.fromSpec_primeIdealOf] at h2
     exact h2.symm
   have hclos : hU.fromSpec P ∈ closure ({g.fiberι y ξ} : Set X) :=
     mem_closure_fiberι_of_isGenericPoint g y hξ hgP
@@ -205,9 +207,9 @@ theorem primeIdealOf_eq_map_appLE_of_isGenericPoint {X Y : Scheme.{u}} (g : X �
     hU.fromSpec.isOpenEmbedding.isEmbedding.isInducing
   have hsp0 : hU.fromSpec.base (hU.primeIdealOf ⟨g.fiberι y ξ, hmem⟩) ⤳
       hU.fromSpec.base P := by
-    rw [specializes_iff_mem_closure, IsAffineOpen.fromSpec_primeIdealOf]
+    rw [specializes_iff_mem_closure, AlgebraicGeometry.IsAffineOpen.fromSpec_primeIdealOf]
     exact hclos
-  have hsp : (hU.primeIdealOf ⟨g.fiberι y ξ, hmem⟩ : (Spec Γ(X, U) : Scheme)) ⤳ P :=
+  have hsp : (hU.primeIdealOf ⟨g.fiberι y ξ, hmem⟩ : (AlgebraicGeometry.Spec Γ(X, U) : AlgebraicGeometry.Scheme)) ⤳ P :=
     hind.specializes_iff.mp hsp0
   exact le_antisymm ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr
     ((PrimeSpectrum.le_iff_specializes _ _).mpr hsp)) hle₁
@@ -240,16 +242,16 @@ surjection `α` is an isomorphism": the generating sections give a surjection
 (`AlgebraicGeometry.primeIdealOf_eq_map_appLE_of_isGenericPoint` and
 `AlgebraicGeometry.nonempty_basis_localizedModule_of_stalkFreeOfRank`), and
 `Module.bijective_of_forall_basis_localizedModule_genericFibre` concludes. -/
-theorem nonempty_basis_sections_of_forall_stalkFreeOfRank {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [GeometricallyIrreducible g] {V : Y.Opens} (hV : IsAffineOpen V) {U : X.Opens}
-    (hU : IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V)
+theorem nonempty_basis_sections_of_forall_stalkFreeOfRank {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.GeometricallyIrreducible g] {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ g ⁻¹ᵁ V)
     (hcov : ∀ y ∈ V, ∃ x ∈ U, g.base x = y)
     (hfp : letI := (g.appLE V U hUV).hom.toAlgebra
       Algebra.FinitePresentation Γ(Y, V) Γ(X, U))
     (hflat : letI := (g.appLE V U hUV).hom.toAlgebra
       Module.Flat Γ(Y, V) Γ(X, U))
     (hgi : letI := (g.appLE V U hUV).hom.toAlgebra
-      GeometricallyIntegral (Spec.map (ofHom (algebraMap Γ(Y, V) Γ(X, U)))))
+      AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (ofHom (algebraMap Γ(Y, V) Γ(X, U)))))
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (p : ℕ) (s : Fin p → Γ(F, U))
     (hs : Function.Surjective fun c : Fin p → Γ(X, U) ↦ ∑ i, c i • s i)
     (hstalk : ∀ (y : Y) (ξ : g.fiber y), IsGenericPoint ξ (Set.univ : Set (g.fiber y)) →
@@ -273,9 +275,9 @@ theorem nonempty_basis_sections_of_forall_stalkFreeOfRank {X Y : Scheme.{u}} (g 
   have := Ideal.isPrime_map_of_geometricallyIntegral Γ(Y, V) Γ(X, U) r
   -- the point of `V` whose prime is `r`
   set y : Y := hV.fromSpec ⟨r, hr⟩ with hydef
-  have hy : y ∈ V := hV.fromSpec_mem ⟨r, hr⟩
+  have hy : y ∈ V := (AlgebraicGeometry.IsAffineOpen.fromSpec_mem hV ⟨r, hr⟩)
   have hpy : (hV.primeIdealOf ⟨y, hy⟩).asIdeal = r :=
-    congrArg PrimeSpectrum.asIdeal (hV.primeIdealOf_fromSpec ⟨r, hr⟩ hy)
+    congrArg PrimeSpectrum.asIdeal ((AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec hV ⟨r, hr⟩ hy))
   -- the generic point of the fibre over `y`, which lies in `U`
   have : IrreducibleSpace (g.fiber y) := inferInstance
   have hξ : IsGenericPoint (genericPoint (g.fiber y)) (Set.univ : Set (g.fiber y)) :=
@@ -306,3 +308,4 @@ theorem nonempty_basis_sections_of_forall_stalkFreeOfRank {X Y : Scheme.{u}} (g 
 end AlgebraicGeometry
 
 end
+end Stacks

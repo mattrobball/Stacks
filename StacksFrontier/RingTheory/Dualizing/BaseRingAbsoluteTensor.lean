@@ -63,10 +63,11 @@ fixed up; `Dualizing.leftAction_v_coe_eq_smul` reads the formula off that unique
   bimodule.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded DifferentialGradedModule
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory DifferentialGraded DifferentialGradedModule
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -203,3 +204,4 @@ def baseAbsBalanceIso (K : DifferentialGradedModule.{u, u, u} (baseAlgebra R))
 end Dualizing
 
 end
+end Stacks

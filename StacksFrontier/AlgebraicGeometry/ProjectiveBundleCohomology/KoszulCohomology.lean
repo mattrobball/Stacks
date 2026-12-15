@@ -29,7 +29,7 @@ images at all, so the connecting morphisms identify `π_* 𝒪` with `Rⁿ π_* 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -86,8 +86,8 @@ variable {S : Scheme.{u}} (E : S.Modules) [E.IsQuasicoherent]
 public theorem isZero_rightDerivedPlus_twist_neg {n : ℕ} (hn : 1 ≤ n)
     (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) {i : ℕ} (hi1 : 1 ≤ i)
     (hin : i ≤ n) (q : ℤ) :
-    IsZero (((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase))
       q).obj (D.algebra.piece (-(i : ℤ)))) := by
   rcases lt_trichotomy q 0 with hq | rfl | hq
   · exact Stacks.RightDerivedPlus.isZero_rightDerivedPlus_obj _ q hq _

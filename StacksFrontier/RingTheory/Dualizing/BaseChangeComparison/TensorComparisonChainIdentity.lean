@@ -26,7 +26,8 @@ does not finish identifying the many spellings of the same universe levels that 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
@@ -806,3 +807,4 @@ theorem chainIdentity (K : CochainComplex (ModuleCat.{max v uR uA uRp} R) ℤ)
     K e he
 
 end Dualizing
+end Stacks

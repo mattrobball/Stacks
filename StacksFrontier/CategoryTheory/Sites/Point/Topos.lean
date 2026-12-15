@@ -161,7 +161,8 @@ infinite set rather than all sets — and the equivalence `Sh(S) ≃ Sets` for s
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 universe w₁ w₂ w v u
 
 namespace PointOfTopos
@@ -286,6 +287,7 @@ end PointOfTopos
 /-! ### Stacks 00YA (1) -/
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} [LocallySmall.{w} C]
 
@@ -300,33 +302,34 @@ definition of a morphism of topoi (Stacks 00XA). -/
 @[stacks 00YA "(1): a point of the site defines a morphism of topoi `Sh(pt) → Sh(C)`",
   sga "4 IV 6.8.7" "(ii)",
   sga "4 IV 7.1" "more general"]
-noncomputable def pointOfTopos (Φ : Point.{w} J) : PointOfTopos.{w, v, u} J where
+noncomputable def pointOfTopos (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) : PointOfTopos.{w, v, u} J where
   pushforward := Φ.skyscraperSheafFunctor
   inverseImage := Φ.sheafFiber
   adj := Φ.skyscraperSheafAdjunction
-  preservesFiniteLimits := Φ.sheafFiber_leftExact
+  preservesFiniteLimits := (sheafFiber_leftExact Φ)
 
 /-- The pushforward of the point of the topos `Sh(C)` attached to a point `Φ` of the site is
 the skyscraper sheaf functor of `Φ`. -/
 @[simp]
-theorem pointOfTopos_pushforward (Φ : Point.{w} J) :
-    (Φ.pointOfTopos).pushforward = Φ.skyscraperSheafFunctor (A := Type w) :=
+theorem pointOfTopos_pushforward (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) :
+    ((CategoryTheory.GrothendieckTopology.Point.pointOfTopos Φ)).pushforward = Φ.skyscraperSheafFunctor (A := Type w) :=
   rfl
 
 /-- The inverse image of the point of the topos `Sh(C)` attached to a point `Φ` of the site is
 the stalk functor of `Φ`. -/
 @[simp]
-theorem pointOfTopos_inverseImage (Φ : Point.{w} J) :
-    (Φ.pointOfTopos).inverseImage = Φ.sheafFiber (A := Type w) :=
+theorem pointOfTopos_inverseImage (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) :
+    ((CategoryTheory.GrothendieckTopology.Point.pointOfTopos Φ)).inverseImage = Φ.sheafFiber (A := Type w) :=
   rfl
 
 end CategoryTheory.GrothendieckTopology.Point
 
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-  (Φ : Point.{max u v} J) (F : Sheaf J (Type max u v) ⥤ Type max u v)
+  (Φ : CategoryTheory.GrothendieckTopology.Point.{max u v} J) (F : Sheaf J (Type max u v) ⥤ Type max u v)
   (α : Φ.fiber ⟶ Sheaf.sheafifiedYoneda J ⋙ F)
 
 /-- The canonical comparison from the presheaf stalk functor, restricted along
@@ -369,7 +372,7 @@ noncomputable def presheafFiberComparison :
 @[simp]
 theorem presheafFiberComparison_toPresheafFiber (G : Sheaf J (Type max u v))
     (U : C) (x : Φ.fiber.obj U) (s : G.obj.obj (Opposite.op U)) :
-    (Φ.presheafFiberComparison F α).app G (Φ.toPresheafFiber U x G.obj s) =
+    ((CategoryTheory.GrothendieckTopology.Point.presheafFiberComparison Φ F α)).app G (Φ.toPresheafFiber U x G.obj s) =
       F.map ((Sheaf.sectionEquiv J).symm s) (α.app U x) :=
   ConcreteCategory.congr_hom
     (Φ.toPresheafFiber_presheafFiberDesc (P := G.obj) _ _ U x) s
@@ -379,16 +382,16 @@ transformation on the sheafified representables. On a germ `(U, x, σ)` it is
 `F(σ)(α_U(x))`, viewing the section `σ` as a map out of `h_U^#`. -/
 @[stacks 00YA "(2): the canonical comparison from the reconstructed stalk functor"]
 noncomputable def sheafFiberComparison : Φ.sheafFiber ⟶ F where
-  app G := (Φ.presheafFiberComparison F α).app G
-  naturality _ _ f := (Φ.presheafFiberComparison F α).naturality f
+  app G := ((CategoryTheory.GrothendieckTopology.Point.presheafFiberComparison Φ F α)).app G
+  naturality _ _ f := ((CategoryTheory.GrothendieckTopology.Point.presheafFiberComparison Φ F α)).naturality f
 
 /-- The canonical comparison sends the germ of `s` at `(U, x)` to `F(s)(α_U(x))`. -/
 @[simp]
 theorem sheafFiberComparison_toPresheafFiber (G : Sheaf J (Type max u v))
     (U : C) (x : Φ.fiber.obj U) (s : G.obj.obj (Opposite.op U)) :
-    (Φ.sheafFiberComparison F α).app G (Φ.toPresheafFiber U x G.obj s) =
+    ((CategoryTheory.GrothendieckTopology.Point.sheafFiberComparison Φ F α)).app G (Φ.toPresheafFiber U x G.obj s) =
       F.map ((Sheaf.sectionEquiv J).symm s) (α.app U x) :=
-  Φ.presheafFiberComparison_toPresheafFiber F α G U x s
+  (CategoryTheory.GrothendieckTopology.Point.presheafFiberComparison_toPresheafFiber Φ F α G U x s)
 
 end CategoryTheory.GrothendieckTopology.Point
 
@@ -460,7 +463,7 @@ private theorem exists_map_uliftYonedaCocone_eq
 private theorem isCofiltered_sheafifiedYoneda_fiber
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     (p : PointOfTopos.{max u v, v, u} J) :
-    IsCofiltered (Sheaf.sheafifiedYoneda J ⋙ p.inverseImage).Elements := by
+    IsCofiltered (CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ p.inverseImage).Elements := by
   let F : C ⥤ Cᵒᵖ ⥤ Type max u v := uliftYoneda.{u}
   let G : (Cᵒᵖ ⥤ Type max u v) ⥤ Type max u v :=
     presheafToSheaf J (Type max u v) ⋙ p.inverseImage
@@ -477,10 +480,10 @@ private theorem isCofiltered_sheafifiedYoneda_fiber
 private theorem initiallySmall_sheafifiedYoneda_fiber
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     (p : PointOfTopos.{max u v, v, u} J) :
-    InitiallySmall.{max u v} (Sheaf.sheafifiedYoneda J ⋙ p.inverseImage).Elements := by
+    InitiallySmall.{max u v} (CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ p.inverseImage).Elements := by
   have : EssentiallySmall.{max u v} C := inferInstance
   have : EssentiallySmall.{max u v}
-      (Sheaf.sheafifiedYoneda J ⋙ p.inverseImage).Elements := inferInstance
+      (CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ p.inverseImage).Elements := inferInstance
   exact initiallySmall_of_essentiallySmall _
 
 private theorem sieve_uliftFunctorInclusion_isIso
@@ -532,8 +535,8 @@ fibre functors with `eqToIso`. -/
 theorem exists_sitePoint_fiber_eq {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     (p : PointOfTopos.{max u v, v, u} J) :
     ∃ Φ : GrothendieckTopology.Point.{max u v} J,
-      Φ.fiber = Sheaf.sheafifiedYoneda J ⋙ p.inverseImage := by
-  let F := Sheaf.sheafifiedYoneda J ⋙ p.inverseImage
+      Φ.fiber = CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ p.inverseImage := by
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ p.inverseImage
   have : IsCofiltered F.Elements := p.isCofiltered_sheafifiedYoneda_fiber
   have : InitiallySmall.{max u v} F.Elements :=
     p.initiallySmall_sheafifiedYoneda_fiber
@@ -568,7 +571,7 @@ theorem exists_sitePoint_fiber_eq {C : Type u} [Category.{v} C] {J : Grothendiec
 noncomputable def fiberToSheafYoneda
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     (Φ : GrothendieckTopology.Point.{max u v} J) (X : C) :
-    Φ.fiber.obj X ≅ Φ.sheafFiber.obj ((Sheaf.sheafifiedYoneda J).obj X) :=
+    Φ.fiber.obj X ≅ Φ.sheafFiber.obj ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X) :=
   ((Φ.shrinkYonedaCompPresheafFiberIso.app X).symm ≪≫
     Φ.presheafFiber.mapIso (uliftYonedaIsoShrinkYoneda.{u}.app X).symm) ≪≫
       ((Φ.presheafToSheafCompSheafFiberIso (Type max u v)).app
@@ -580,17 +583,17 @@ theorem fiberToSheafYoneda_hom_apply
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     (Φ : GrothendieckTopology.Point.{max u v} J) (X : C) (x : Φ.fiber.obj X) :
     (fiberToSheafYoneda Φ X).hom x =
-      Φ.toPresheafFiber X x ((Sheaf.sheafifiedYoneda J).obj X).obj
-        (Sheaf.sectionEquiv J (𝟙 ((Sheaf.sheafifiedYoneda J).obj X))) := by
+      Φ.toPresheafFiber X x ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X).obj
+        (CategoryTheory.Sheaf.sectionEquiv J (𝟙 ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X))) := by
   let P := uliftYoneda.{u}.obj X
   let Q := shrinkYoneda.{max u v}.obj X
   let ψ : Q ⟶ P := (uliftYonedaIsoShrinkYoneda.{u}.app X).inv
-  let η : P ⟶ ((Sheaf.sheafifiedYoneda J).obj X).obj := toSheafify J P
+  let η : P ⟶ ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X).obj := toSheafify J P
   change Φ.presheafFiber.map η
       (Φ.presheafFiber.map ψ
         (Φ.shrinkYonedaCompPresheafFiberIso.inv.app X x)) =
-      Φ.toPresheafFiber X x ((Sheaf.sheafifiedYoneda J).obj X).obj
-        (Sheaf.sectionEquiv J (𝟙 ((Sheaf.sheafifiedYoneda J).obj X)))
+      Φ.toPresheafFiber X x ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X).obj
+        (CategoryTheory.Sheaf.sectionEquiv J (𝟙 ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X)))
   rw [Φ.shrinkYonedaCompPresheafFiberIso_inv_app_toPresheafFiber,
     Φ.toPresheafFiber_naturality_apply ψ X x, Φ.toPresheafFiber_naturality_apply η X x]
   have hψ : ψ.app (Opposite.op X)
@@ -601,34 +604,34 @@ theorem fiberToSheafYoneda_hom_apply
     exact ULift.ext (Equiv.ulift_symm_down.{u, v} (𝟙 X))
   rw [hψ]
   have harg : (toSheafify J P).app (Opposite.op X) (Equiv.ulift.symm (𝟙 X)) =
-      Sheaf.sectionEquiv J (𝟙 ((Sheaf.sheafifiedYoneda J).obj X)) := by
-    simpa [P] using (Sheaf.sectionEquiv_id J X).symm
-  exact congrArg (Φ.toPresheafFiber X x ((Sheaf.sheafifiedYoneda J).obj X).obj) harg
+      CategoryTheory.Sheaf.sectionEquiv J (𝟙 ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X)) := by
+    simpa [P] using (CategoryTheory.Sheaf.sectionEquiv_id J X).symm
+  exact congrArg (Φ.toPresheafFiber X x ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X).obj) harg
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (p : PointOfTopos.{max u v, v, u} J) (Φ : GrothendieckTopology.Point.{max u v} J)
-  (e : Φ.fiber ≅ Sheaf.sheafifiedYoneda J ⋙ p.inverseImage)
+  (e : Φ.fiber ≅ CategoryTheory.Sheaf.sheafifiedYoneda J ⋙ p.inverseImage)
 
 /-- **Stacks 00YA (2).** The canonical comparison identifies the reconstructed stalk
 functor with `p.inverseImage`. -/
 @[stacks 00YA "(2): the canonical inverse-image comparison is an isomorphism"]
 theorem isIso_sheafFiberComparison :
-    IsIso (Φ.sheafFiberComparison p.inverseImage e.hom) := by
-  let α := Φ.sheafFiberComparison p.inverseImage e.hom
-  have hgen (X : C) : IsIso (α.app ((Sheaf.sheafifiedYoneda J).obj X)) := by
+    IsIso ((CategoryTheory.GrothendieckTopology.Point.sheafFiberComparison Φ p.inverseImage e.hom)) := by
+  let α := (CategoryTheory.GrothendieckTopology.Point.sheafFiberComparison Φ p.inverseImage e.hom)
+  have hgen (X : C) : IsIso (α.app ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X)) := by
     have h : (fiberToSheafYoneda Φ X).hom ≫
-        α.app ((Sheaf.sheafifiedYoneda J).obj X) = e.hom.app X := by
+        α.app ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X) = e.hom.app X := by
       ext x
       change α.app _ ((fiberToSheafYoneda Φ X).hom x) = e.hom.app X x
       rw [fiberToSheafYoneda_hom_apply,
-        GrothendieckTopology.Point.sheafFiberComparison_toPresheafFiber, Equiv.symm_apply_apply,
+        CategoryTheory.GrothendieckTopology.Point.sheafFiberComparison_toPresheafFiber, Equiv.symm_apply_apply,
         p.inverseImage.map_id]
       exact CategoryTheory.id_apply
-        (X := p.inverseImage.obj ((Sheaf.sheafifiedYoneda J).obj X))
+        (X := p.inverseImage.obj ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj X))
         (e.hom.app X x)
     exact IsIso.of_isIso_fac_left h
   have (H : Sheaf J (Type max u v)) : IsIso (α.app H) := by
-    let K := Sheaf.indexingDiagram J H ⋙ Sheaf.sheafifiedYoneda J
+    let K := CategoryTheory.Sheaf.indexingDiagram J H ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J
     have : ∀ i, IsIso ((Functor.whiskerLeft K α).app i) := fun i => hgen _
     have : IsIso (Functor.whiskerLeft K α) :=
       NatIso.isIso_of_isIso_app _
@@ -638,7 +641,7 @@ theorem isIso_sheafFiberComparison :
     have : PreservesColimit K p.inverseImage :=
       (p.adj.leftAdjoint_preservesColimits).preservesColimitsOfShape.preservesColimit
     exact isIso_app_coconePt_of_preservesColimit K α
-      (Sheaf.coconeOfRepresentable J H) (Sheaf.colimitOfRepresentable J H)
+      (CategoryTheory.Sheaf.coconeOfRepresentable J H) (CategoryTheory.Sheaf.colimitOfRepresentable J H)
   exact NatIso.isIso_of_isIso_app α
 
 /-- **Stacks 00YA (2).** The adjoint mate of the canonical comparison is an isomorphism
@@ -647,7 +650,7 @@ the given adjunctions. -/
 @[stacks 00YA "(2): recovery of the pushforward by the adjoint mate"]
 theorem isIso_conjugate_sheafFiberComparison :
     IsIso (conjugateEquiv p.adj Φ.skyscraperSheafAdjunction
-      (Φ.sheafFiberComparison p.inverseImage e.hom)) := by
+      ((CategoryTheory.GrothendieckTopology.Point.sheafFiberComparison Φ p.inverseImage e.hom))) := by
   have := p.isIso_sheafFiberComparison Φ e
   infer_instance
 
@@ -656,6 +659,7 @@ end PointOfTopos
 /-! ### `p_*E(U) = Map(u(U), E)`, and the failure of the coequalizer clause of Stacks 05UY -/
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 open Limits Opposite
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
@@ -693,7 +697,7 @@ site with fibre functor `u = Φ.fiber`, the skyscraper presheaf `u^pE` is the pr
 
 Mathlib defines it as the product `∏_{x ∈ u(U)} E`; this is the identification of that
 product with the set of functions `u(U) → E`. -/
-noncomputable def skyscraperPresheafIsoYoneda (Φ : Point.{w} J) (E : Type w) :
+noncomputable def skyscraperPresheafIsoYoneda (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) (E : Type w) :
     Φ.skyscraperPresheaf E ≅ Φ.fiber.op ⋙ CategoryTheory.yoneda.obj E :=
   NatIso.ofComponents (fun _ => piConstIso _ E)
     (fun {X Y} f => by
@@ -706,7 +710,7 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The same identification, read as a natural isomorphism in `E` after evaluating at a fixed
 object `X`: the functor `E ↦ u^pE(X)` is the functor `E ↦ Map(u(X), E)`. -/
-noncomputable def skyscraperEvalIsoCoyoneda (Φ : Point.{w} J) (X : C) :
+noncomputable def skyscraperEvalIsoCoyoneda (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) (X : C) :
     Φ.skyscraperPresheafFunctor (A := Type w) ⋙ (evaluation Cᵒᵖ (Type w)).obj (op X) ≅
       CategoryTheory.coyoneda.obj (op (Φ.fiber.obj X)) :=
   NatIso.ofComponents (fun E => piConstIso _ E)
@@ -784,7 +788,7 @@ computed objectwise, so this yields an actual counterexample to the clause as st
 (Mathlib's `GrothendieckTopology.pointBot`), whose fibre functor is `Hom(zero, -)`, so that
 `u(one) = {left, right}` has two elements. The transport of the statement below across
 `Sh(C, ⊥) ≃ PSh(C)` is `not_preservesCoequalizers_pushforward_pointOfTopos_pointBot`. -/
-theorem subsingleton_fiber_of_preservesCoequalizers (Φ : Point.{w} J)
+theorem subsingleton_fiber_of_preservesCoequalizers (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J)
     (h : PreservesColimitsOfShape WalkingParallelPair (Φ.skyscraperPresheafFunctor (A := Type w)))
     (X : C) : Subsingleton (Φ.fiber.obj X) := by
   by_contra hns
@@ -795,6 +799,7 @@ theorem subsingleton_fiber_of_preservesCoequalizers (Φ : Point.{w} J)
     PreservesColimitsOfShape WalkingParallelPair
       (Φ.skyscraperPresheafFunctor (A := Type w) ⋙ (evaluation Cᵒᵖ (Type w)).obj (op X)) :=
     inferInstance
-  exact preservesColimitsOfShape_of_natIso (Φ.skyscraperEvalIsoCoyoneda X)
+  exact preservesColimitsOfShape_of_natIso ((CategoryTheory.GrothendieckTopology.Point.skyscraperEvalIsoCoyoneda Φ X))
 
 end CategoryTheory.GrothendieckTopology.Point
+end Stacks

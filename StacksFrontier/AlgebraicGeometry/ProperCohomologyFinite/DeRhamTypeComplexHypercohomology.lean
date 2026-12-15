@@ -66,14 +66,16 @@ computed over `𝒪_X` or over `f^{-1}𝒪_S`. (1) is then (3) read through (2).
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.DeRhamDirectImage Stacks.Cohomology.CechSheaf Stacks.Cohomology.CechDerived
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamTypeComplex
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -94,7 +96,7 @@ local instance preservesFiniteColimits_restrictScalars' {R R' : Type u} [Ring R]
   intro G
   infer_instance
 
-variable {S X : Scheme.{u}} (f : X ⟶ S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-! ### Acyclicity of the terms on affine opens -/
 
@@ -102,9 +104,9 @@ variable {S X : Scheme.{u}} (f : X ⟶ S)
 open**: its cohomology over `f^{-1}𝒪_S` is its cohomology over `𝒪_X`
 (`Stacks.Cohomology.ModuleComparison.isZero_hgroup_restrictScalars_iff`), which vanishes in
 positive degree by [Stacks, Tag 01XB]. -/
-theorem isZero_rightDerived_evaluation_pushforward (V : X.Opens) (hV : IsAffineOpen V)
+theorem isZero_rightDerived_evaluation_pushforward (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (M : X.Modules) [M.IsQuasicoherent] (m : ℕ) (hm : 0 < m) :
-    IsZero (((SheafOfModules.evaluation (inverseImageBaseRing f) (op V)).rightDerived m).obj
+    IsZero (((_root_.SheafOfModules.evaluation (inverseImageBaseRing f) (op V)).rightDerived m).obj
       ((pushforward (toInverseImageBase f)).obj M)) :=
   (Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
     (inverseImageBaseRing f) V m _).2
@@ -155,8 +157,8 @@ def totalCechToDerivedSections :
 quasi-coherent `𝒪_X`-modules read over `f^{-1}𝒪_S`, the comparison
 `Tot(Č^•(𝒰, K^•)) ⟶ RΓ(X, K^•)` is an isomorphism in `D(A)`. The Čech complex is the one over
 ordered tuples (`totalCechComplex`). -/
-theorem isIso_totalCechToDerivedSections_app [IsAffineHom (pullback.diagonal (terminal.from X))]
-    (hUaff : ∀ i, IsAffineOpen (U i))
+theorem isIso_totalCechToDerivedSections_app [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i))
     (K : CochainComplex.Plus (SheafOfModules.{u} (inverseImageBaseRing f)))
     (hK : ∀ q, ∃ M : X.Modules, M.IsQuasicoherent ∧
       Nonempty (K.obj.X q ≅ (pushforward (toInverseImageBase f)).obj M)) :
@@ -168,8 +170,8 @@ theorem isIso_totalCechToDerivedSections_app [IsAffineHom (pullback.diagonal (te
     obtain ⟨M, hM, ⟨e⟩⟩ := hK q
     have := hM
     exact (isZero_rightDerived_evaluation_pushforward f _
-      (IsAffineOpen.iInf fun j => hUaff (s j)) M m hm).of_iso
-      (((SheafOfModules.evaluation (inverseImageBaseRing f) (op (⨅ k, U (s k)))).rightDerived
+      (AlgebraicGeometry.IsAffineOpen.iInf fun j => hUaff (s j)) M m hm).of_iso
+      (((_root_.SheafOfModules.evaluation (inverseImageBaseRing f) (op (⨅ k, U (s k)))).rightDerived
         m).mapIso e)
   exact IsIso.comp_isIso' (Iso.isIso_inv ((ModuleCat.restrictScalars.{u}
     (inverseImageBaseRingHom f)).mapDerivedCategoryFactors.app _))
@@ -179,8 +181,8 @@ theorem isIso_totalCechToDerivedSections_app [IsAffineHom (pullback.diagonal (te
 /-- **(2) as an isomorphism**: `RΓ(X, K^•) ≅ Tot(Č^•(𝒰, K^•))` in `D(A)` for a cover by affine
 opens of a scheme with affine diagonal and a bounded below complex with quasi-coherent terms; it
 is the component of the natural transformation `totalCechToDerivedSections`. -/
-def totalCechIsoDerivedSections [IsAffineHom (pullback.diagonal (terminal.from X))]
-    (hUaff : ∀ i, IsAffineOpen (U i))
+def totalCechIsoDerivedSections [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i))
     (K : CochainComplex.Plus (SheafOfModules.{u} (inverseImageBaseRing f)))
     (hK : ∀ q, ∃ M : X.Modules, M.IsQuasicoherent ∧
       Nonempty (K.obj.X q ≅ (pushforward (toInverseImageBase f)).obj M)) :
@@ -201,17 +203,17 @@ def quasicoherentTerms :
 terms. -/
 private theorem quasicoherentTerms_of_isCoherent
     {K : CochainComplex.Plus (SheafOfModules.{u} (inverseImageBaseRing f))}
-    (hK : ∀ q, ∃ M : X.Modules, M.IsCoherent ∧
+    (hK : ∀ q, ∃ M : X.Modules, (Root.SheafOfModules.IsCoherent M) ∧
       Nonempty (K.obj.X q ≅ (pushforward (toInverseImageBase f)).obj M)) :
     quasicoherentTerms f K := fun q => by
   obtain ⟨M, hM, he⟩ := hK q
-  exact ⟨M, _root_.isQuasicoherent_of_isCoherent M, he⟩
+  exact ⟨M, isQuasicoherent_of_isCoherent M, he⟩
 
 /-- **(2) as a natural isomorphism**: on bounded below complexes with quasi-coherent terms, the
 comparison `Tot(Č^•(𝒰, -)) ⟶ RΓ(X, -)` is a natural isomorphism of functors to `D(A)`, for a
 cover `𝒰` by affine opens of a scheme with affine diagonal. -/
-def totalCechNatIsoDerivedSections [IsAffineHom (pullback.diagonal (terminal.from X))]
-    (hUaff : ∀ i, IsAffineOpen (U i)) :
+def totalCechNatIsoDerivedSections [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) :
     (quasicoherentTerms f).ι ⋙ (CochainComplex.Plus.ι _ ⋙
         Stacks.Cech.Linear.totalCechComplexFunctor _ (inverseImageBaseRing f) ⊤ U hU ⋙
         (ModuleCat.restrictScalars.{u} (inverseImageBaseRingHom f)).mapHomologicalComplex
@@ -228,8 +230,8 @@ def totalCechNatIsoDerivedSections [IsAffineHom (pullback.diagonal (terminal.fro
 /-- The cohomology of `RΓ(X, K^•)` is the cohomology of the total Čech complex, read over `A`,
 for a cover by affine opens of a scheme with affine diagonal and a bounded below complex with
 quasi-coherent terms. -/
-def homologyDerivedSectionsIso [IsAffineHom (pullback.diagonal (terminal.from X))]
-    (hUaff : ∀ i, IsAffineOpen (U i))
+def homologyDerivedSectionsIso [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i))
     (K : CochainComplex.Plus (SheafOfModules.{u} (inverseImageBaseRing f)))
     (hK : ∀ q, ∃ M : X.Modules, M.IsQuasicoherent ∧
       Nonempty (K.obj.X q ≅ (pushforward (toInverseImageBase f)).obj M)) (j : ℤ) :
@@ -249,11 +251,11 @@ end Cech
 /-! ### (1): finiteness and vanishing of hypercohomology -/
 
 /-- A scheme proper over an affine scheme has a finite cover by affine opens. -/
-theorem exists_finite_affine_cover [IsAffine S] [IsProper f] :
-    ∃ (I : Type u) (_ : Finite I) (U : I → X.Opens), (∀ i, IsAffineOpen (U i)) ∧
+theorem exists_finite_affine_cover [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsProper f] :
+    ∃ (I : Type u) (_ : Finite I) (U : I → X.Opens), (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
       (⊤ : X.Opens) = ⨆ i, U i := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  obtain ⟨s, hs, hcov⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X)
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  obtain ⟨s, hs, hcov⟩ := (AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X)
     (U := ⊤)).mp (by simpa using isCompact_univ)
   refine ⟨s, hs.to_subtype, fun i => (i.val : X.Opens), fun i => i.val.property, ?_⟩
   rw [hcov, iSup_subtype']
@@ -264,9 +266,9 @@ complex of `f^{-1}𝒪_S`-modules each of whose terms is a coherent `𝒪_X`-mod
 `f^{-1}𝒪_S` (its differentials being only `f^{-1}𝒪_S`-linear). Then every `H^j(RΓ(X, K^•))` is
 a finite `Γ(S, 𝒪_S)`-module: by (2) it is the cohomology of the total Čech complex of a finite
 affine cover, which is finite by `moduleFinite_homology_totalCechComplex`. -/
-theorem moduleFinite_homology_derivedSections [IsAffine S] [IsLocallyNoetherian S] [IsProper f]
+theorem moduleFinite_homology_derivedSections [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsProper f]
     (K : CochainComplex.Plus (SheafOfModules.{u} (inverseImageBaseRing f)))
-    (hK : ∀ q, ∃ M : X.Modules, M.IsCoherent ∧
+    (hK : ∀ q, ∃ M : X.Modules, (Root.SheafOfModules.IsCoherent M) ∧
       Nonempty (K.obj.X q ≅ (pushforward (toInverseImageBase f)).obj M)) (j : ℤ) :
     Module.Finite Γ(S, ⊤) (hypercohomology f K j) := by
   have := isAffineHom_diagonal_of_isProper f
@@ -280,8 +282,8 @@ theorem moduleFinite_homology_derivedSections [IsAffine S] [IsLocallyNoetherian 
 `K^•` is concentrated in degrees `≤ b`, its terms are quasi-coherent `𝒪_X`-modules read over
 `f^{-1}𝒪_S`, and `X`, which has affine diagonal, is covered by `t` affine opens: by (2) and
 `isZero_homology_totalCechComplex`. -/
-theorem isZero_homology_derivedSections [IsAffineHom (pullback.diagonal (terminal.from X))]
-    {I : Type u} [Finite I] (U : I → X.Opens) (hUaff : ∀ i, IsAffineOpen (U i))
+theorem isZero_homology_derivedSections [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    {I : Type u} [Finite I] (U : I → X.Opens) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i))
     (hU : (⊤ : X.Opens) = ⨆ i, U i)
     (K : CochainComplex.Plus (SheafOfModules.{u} (inverseImageBaseRing f))) (b : ℤ)
     [K.obj.IsStrictlyLE b]
@@ -297,7 +299,7 @@ theorem isZero_homology_derivedSections [IsAffineHom (pullback.diagonal (termina
 /-- **(1), vanishing over a proper base: `H^j(X, K^•) = 0` for `j` large.** For `f` proper with
 `S` affine and `K^•` bounded with quasi-coherent terms there is `N` with `H^j(RΓ(X, K^•)) = 0` for
 all `j > N`; one may take `N = b + t - 1` for any finite affine cover by `t` opens. -/
-theorem exists_isZero_homology_derivedSections [IsAffine S] [IsProper f]
+theorem exists_isZero_homology_derivedSections [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsProper f]
     (K : CochainComplex.Plus (SheafOfModules.{u} (inverseImageBaseRing f))) (b : ℤ)
     [K.obj.IsStrictlyLE b]
     (hK : ∀ q, ∃ M : X.Modules, M.IsQuasicoherent ∧
@@ -312,7 +314,7 @@ theorem exists_isZero_homology_derivedSections [IsAffine S] [IsProper f]
 /-- **`H^j(X, K^•) = 0` below the bottom degree of `K^•`**: for `f` proper with `S` affine and
 `K^•` concentrated in degrees `≥ a` with quasi-coherent terms, `H^j(RΓ(X, K^•)) = 0` for `j < a`,
 the total Čech complex of a finite affine cover vanishing in those degrees. -/
-theorem isZero_hypercohomology_of_lt [IsAffine S] [IsProper f]
+theorem isZero_hypercohomology_of_lt [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsProper f]
     (K : CochainComplex.Plus (SheafOfModules.{u} (inverseImageBaseRing f))) (a : ℤ)
     [K.obj.IsStrictlyGE a]
     (hK : ∀ q, ∃ M : X.Modules, M.IsQuasicoherent ∧
@@ -334,14 +336,14 @@ locally Noetherian and `K^•` a bounded complex of `f^{-1}𝒪_S`-modules with 
 hypercohomology modules are finite (`moduleFinite_homology_derivedSections`) and vanish in large
 degrees (`exists_isZero_homology_derivedSections`), and over a Noetherian ring a bounded-above
 object with finite cohomology is pseudo-coherent. -/
-theorem isPseudoCoherent_derivedSections [IsAffine S] [IsLocallyNoetherian S] [IsProper f]
+theorem isPseudoCoherent_derivedSections [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsProper f]
     (K : CochainComplex.Plus (SheafOfModules.{u} (inverseImageBaseRing f))) (b : ℤ)
     [K.obj.IsStrictlyLE b]
-    (hK : ∀ q, ∃ M : X.Modules, M.IsCoherent ∧
+    (hK : ∀ q, ∃ M : X.Modules, (Root.SheafOfModules.IsCoherent M) ∧
       Nonempty (K.obj.X q ≅ (pushforward (toInverseImageBase f)).obj M)) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedSections f).obj K) := by
   have : IsNoetherianRing Γ(S, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top S⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩
   exact (StacksDraft.PseudoCoherence.pseudoCoherent_iff_boundedAbove_finite_homology
     ((derivedSections f).obj K) 0 Γ(S, ⊤)).2.1.2
     ⟨exists_isZero_homology_derivedSections f K b
@@ -351,3 +353,4 @@ theorem isPseudoCoherent_derivedSections [IsAffine S] [IsLocallyNoetherian S] [I
 end AlgebraicGeometry.DeRhamTypeComplex
 
 end
+end Stacks

@@ -49,6 +49,7 @@ case of right t-exactness of `Lg^*` (Stacks 0EX3 (c)) together with Stacks 0CTM.
 * [Stacks Project, Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -65,7 +66,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -76,12 +77,13 @@ attribute [-instance] AlgebraicGeometry.RingedSpace.hasDerivedCategoryOXMod
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Finite free modules -/
 
@@ -164,7 +166,7 @@ private theorem isZero_obj_of_isZero_obj_biprod {C D : Type*} [Category C] [Prea
 variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsProper B S hS f.hom)
   (hfl : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
   (h : ∀ p : FieldValuedPoint B S hS Y.obj, Function.Bijective (algebraMap p.carrier
-      (globalFunctions B (Spec (.of p.carrier)) p.contained
+      (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (fibreOverFieldValuedPoint B S hS f.hom p))))
   (hvan : ∀ (p : FieldValuedPoint B S hS Y.obj) (j : ℕ), 2 ≤ j →
     IsZero (((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
@@ -366,7 +368,7 @@ theorem exists_coversTop_derivedModulePushforward_iso_biprod :
         (IsPullback.of_hasPullback f (chartToSpace B S hS Y V)) hfl)
       ((isFinitePresentation_isStableUnderBaseChange (B := B) (S := S) (hS := hS)).of_isPullback
         (IsPullback.of_hasPullback f (chartToSpace B S hS Y V)) hfp)
-      _ (isPerfect_unit (pullback f (chartToSpace B S hS Y V)))
+      _ (isPerfect_unit (Limits.pullback f (chartToSpace B S hS Y V)))
   let K := (derivedModulePushforward B S hS f).obj
     ((DerivedCategory.singleFunctor _ 0).obj (SheafOfModules.unit _))
   let Good : SmallEtale B S hS Y.obj → Prop := fun V =>
@@ -537,3 +539,4 @@ theorem isIso_modulePullbackHomologyDerivedModulePushforwardBaseChangeMap_one
 end AlgebraicGeometry.Space
 
 end
+end Stacks

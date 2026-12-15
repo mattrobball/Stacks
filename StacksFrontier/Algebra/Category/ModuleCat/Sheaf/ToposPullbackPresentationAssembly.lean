@@ -183,7 +183,7 @@ end Stacks.Sheaves.PresentationTransport
 
 namespace Stacks.Sheaves.FinitePresentation
 
-open AlgebraicGeometry Stacks.Sheaves.PresentationTransport
+open _root_.AlgebraicGeometry Stacks.Sheaves.PresentationTransport
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 
 universe v u v' u' w
@@ -202,8 +202,8 @@ which transports those presentations across extension of scalars along `f⁻¹O_
 assembles them. -/
 @[stacks 03DO "part (7), finite presentation: for an arbitrary morphism of ringed topoi",
   ega "0 5.2.5" "more general"]
-instance isFinitePresentation_pullbackModules {X : RingedSite.{u, v, w}}
-    {Y : RingedSite.{u', v', w}}
+instance isFinitePresentation_pullbackModules {X : AlgebraicGeometry.RingedSite.{u, v, w}}
+    {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (forget RingCat.{w})]

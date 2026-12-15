@@ -94,9 +94,9 @@ of [Stacks, Tag 0B4T].
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -136,9 +136,9 @@ theorem isZero_rightDerived_one_pushforward_exceptionalInvertibleSheaf [IsLocall
   (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _ (by norm_num) _).mp
     ((AlgebraicGeometry.isZero_rightDerivedPlus_one_pushforward_exceptionalTwist_pointIdeal
         w hw hstalkdim).of_iso
-      (((Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase
         (Scheme.IdealSheafData.vanishingIdeal
-          (⟨{w}, hw⟩ : Closeds W)))).rightDerivedPlus 1).mapIso
+          (⟨{w}, hw⟩ : Closeds W)))) 1)).mapIso
             (AlgebraicGeometry.exceptionalInvertibleSheafIsoBlowUpTwistNegOne _)))
 
 /-- **`R¹b_*𝒪_{W'} = 0`** for the blowing up of a scheme in a closed point whose local ring is
@@ -196,7 +196,7 @@ attribute [-instance] ModuleCat.hasDerivedCategory SheafOfModules.hasDerivedCate
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable [AlgebraicGeometry.IsIntegral W] [IsNoetherian W]
+variable [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W]
 
 omit [AlgebraicGeometry.IsIntegral W] in
 /-- **`R¹b_*(𝒪_{W'}(E) ⊗ b^*L) = 0`**, the twisted branch of the dichotomy of

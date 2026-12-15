@@ -40,7 +40,9 @@ proves the main result.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open TensorProduct
 
@@ -719,3 +721,4 @@ private theorem differential_dpow_baseChange_tmul
   simp
 
 end DividedPowers.TateResolution
+end Stacks

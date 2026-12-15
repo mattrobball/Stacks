@@ -96,20 +96,22 @@ definition of Stacks 030S instead.
 * [Stacks Project, Tag 0DMS](https://stacks.math.columbia.edu/tag/0DMS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Two small étale neighbourhoods of a geometric point are refined by a third: the
 corresponding étale neighbourhoods have a common refinement by Stacks 04JW, that refinement
 is in turn refined by a scheme chart, and
 `AlgebraicGeometry.Space.EtaleNeighborhood.ofSmallEtale` is fully faithful, so the two
 comparison morphisms come from morphisms of small étale neighbourhoods. -/
-theorem SmallEtaleNeighborhood.exists_common_refinement {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem SmallEtaleNeighborhood.exists_common_refinement {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) {x : GeometricPoint B S hS F}
     (U V : SmallEtaleNeighborhood x) :
@@ -124,50 +126,50 @@ theorem SmallEtaleNeighborhood.exists_common_refinement {B : BigFppfSite.{u}} {S
 section BaseMap
 
 variable (R : Type u) [CommRing R] (B : BigFppfSite.{u})
-  (hR : B.Contains (Spec (.of R)))
-  (X : (BigFppfOver B (Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
-  (x : GeometricPoint B (Spec (.of R)) hR X)
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
+  (x : GeometricPoint B (AlgebraicGeometry.Spec (.of R)) hR X)
 
 /-- The pullback of a global function on the affine base scheme `Spec R` to the chart of a
 small étale neighbourhood of a geometric point. -/
 noncomputable def chartBaseMap (U : SmallEtaleNeighborhood x) :
-    R →+* (structurePresheaf B (Spec (.of R)) hR X).obj (Opposite.op U.chart) :=
-  ((Scheme.ΓSpecIso (.of R)).inv ≫
-    Scheme.Γ.map (B.inclusion.map
-      (((SmallEtale.toOver B (Spec (.of R)) hR X).obj U.chart).hom)).op).hom
+    R →+* (structurePresheaf B (AlgebraicGeometry.Spec (.of R)) hR X).obj (Opposite.op U.chart) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫
+    AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map
+      (((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of R)) hR X).obj U.chart).hom)).op).hom
 
 /-- The pullbacks of a global function on the base to two small étale neighbourhoods agree
 after restriction along a refinement. -/
 theorem chartBaseMap_natural {U V : SmallEtaleNeighborhood x} (f : U ⟶ V) (a : R) :
-    (structurePresheaf B (Spec (.of R)) hR X).map f.hom.op
+    (structurePresheaf B (AlgebraicGeometry.Spec (.of R)) hR X).map f.hom.op
       (chartBaseMap R B hR X x V a) = chartBaseMap R B hR X x U a := by
   have hbase : B.inclusion.map (f.hom.hom.left.left ≫ V.chart.obj.left.hom) =
       B.inclusion.map U.chart.obj.left.hom := by
     simpa only [Functor.map_comp] using congrArg B.inclusion.map f.hom.hom.left.w
-  let gV := (Scheme.ΓSpecIso (.of R)).inv ≫ Scheme.Γ.map
+  let gV := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ AlgebraicGeometry.Scheme.Γ.map
     (B.inclusion.map V.chart.obj.left.hom).op
-  let gU := (Scheme.ΓSpecIso (.of R)).inv ≫ Scheme.Γ.map
+  let gU := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ AlgebraicGeometry.Scheme.Γ.map
     (B.inclusion.map U.chart.obj.left.hom).op
-  have hspec : B.inclusion.obj (B.obj hR) = Spec (.of R) := rfl
+  have hspec : B.inclusion.obj (B.obj hR) = AlgebraicGeometry.Spec (.of R) := rfl
   have hpaths : (B.inclusion.map V.chart.obj.left.hom).op ≫
         (B.inclusion.map f.hom.hom.left.left).op =
       (B.inclusion.map U.chart.obj.left.hom).op := by
     rw [← op_comp, ← Functor.map_comp, hbase]
-  have hcomp : gV ≫ Scheme.Γ.map (B.inclusion.map f.hom.hom.left.left).op = gU := by
+  have hcomp : gV ≫ AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map f.hom.hom.left.left).op = gU := by
     simpa [gV, gU, Functor.map_comp, hspec] using
-      congrArg (fun q => (Scheme.ΓSpecIso (.of R)).inv ≫ q) (congrArg Scheme.Γ.map hpaths)
-  change (gV ≫ Scheme.Γ.map (B.inclusion.map f.hom.hom.left.left).op) a = gU a
+      congrArg (fun q => (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ q) (congrArg AlgebraicGeometry.Scheme.Γ.map hpaths)
+  change (gV ≫ AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map f.hom.hom.left.left).op) a = gU a
   exact congrArg (fun q : CommRingCat.of R ⟶ _ => q a) hcomp
 
 /-- The pullbacks of a global function on the base to two small étale neighbourhoods have the
 same germ in the étale local ring, as soon as one neighbourhood refines the other. -/
 theorem chartBaseMap_germ_eq {U V : SmallEtaleNeighborhood x} (f : U ⟶ V) (a : R) :
-    etaleLocalRingGerm B (Spec (.of R)) hR X x (Opposite.op U)
+    etaleLocalRingGerm B (AlgebraicGeometry.Spec (.of R)) hR X x (Opposite.op U)
         (chartBaseMap R B hR X x U a) =
-      etaleLocalRingGerm B (Spec (.of R)) hR X x (Opposite.op V)
+      etaleLocalRingGerm B (AlgebraicGeometry.Spec (.of R)) hR X x (Opposite.op V)
         (chartBaseMap R B hR X x V a) := by
   let D := SmallEtaleNeighborhood.sections
-    (x := x) (liftedStructurePresheaf B (Spec (.of R)) hR X)
+    (x := x) (liftedStructurePresheaf B (AlgebraicGeometry.Spec (.of R)) hR X)
   change (CategoryTheory.Limits.colimit.ι D (Opposite.op U)).hom
       (ULift.up (chartBaseMap R B hR X x U a)) =
     (CategoryTheory.Limits.colimit.ι D (Opposite.op V)).hom
@@ -181,14 +183,14 @@ theorem chartBaseMap_germ_eq {U V : SmallEtaleNeighborhood x} (f : U ⟶ V) (a :
 algebraic space over `Spec R` at a geometric point, specified by the property that it sends
 an element of `R` to the germ of the pullback of the corresponding constant function on every
 small étale neighbourhood of the point. -/
-noncomputable def baseToEtaleLocalRing (hX : IsAlgebraicSpace B (Spec (.of R)) hR X) :
-    {φ : R →+* etaleLocalRing B (Spec (.of R)) hR X x //
+noncomputable def baseToEtaleLocalRing (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of R)) hR X) :
+    {φ : R →+* etaleLocalRing B (AlgebraicGeometry.Spec (.of R)) hR X x //
       ∀ (a : R) (U : (SmallEtaleNeighborhood x)ᵒᵖ),
-        φ a = etaleLocalRingGerm B (Spec (.of R)) hR X x U
+        φ a = etaleLocalRingGerm B (AlgebraicGeometry.Spec (.of R)) hR X x U
           (chartBaseMap R B hR X x U.unop a)} := by
   let U₀ := (EtaleNeighborhood.exists_smallEtaleNeighborhood_refinement
     (EtaleNeighborhood.self hX x)).choose
-  refine ⟨(etaleLocalRingGerm B (Spec (.of R)) hR X x (Opposite.op U₀)).comp
+  refine ⟨(etaleLocalRingGerm B (AlgebraicGeometry.Spec (.of R)) hR X x (Opposite.op U₀)).comp
     (chartBaseMap R B hR X x U₀), fun a U => ?_⟩
   obtain ⟨W, ⟨f₀W, fWU⟩⟩ :=
     SmallEtaleNeighborhood.exists_common_refinement hX U₀ U.unop
@@ -202,32 +204,32 @@ reduced at* a point `x` of `X` when the étale local ring of `X` at every geomet
 above `x` is geometrically reduced as a `k`-algebra. -/
 @[stacks 0DMQ "part (1): at a point"]
 abbrev IsGeometricallyReducedAt (k : Type u) [Field k] (B : BigFppfSite.{u})
-    (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (x : points B (Spec (.of k)) hk X) : Prop :=
-  ∀ xbar : GeometricPoint B (Spec (.of k)) hk X, xbar.LiesOver x →
-    letI : Algebra k (etaleLocalRing B (Spec (.of k)) hk X xbar) :=
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (x : points B (AlgebraicGeometry.Spec (.of k)) hk X) : Prop :=
+  ∀ xbar : GeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X, xbar.LiesOver x →
+    letI : Algebra k (etaleLocalRing B (AlgebraicGeometry.Spec (.of k)) hk X xbar) :=
       (baseToEtaleLocalRing k B hk X xbar hX).val.toAlgebra
-    Algebra.IsGeometricallyReduced k (etaleLocalRing B (Spec (.of k)) hk X xbar)
+    Algebra.IsGeometricallyReduced k (etaleLocalRing B (AlgebraicGeometry.Spec (.of k)) hk X xbar)
 
 /-- **Stacks 0DMQ, part (2).** An algebraic space over a field `k` is *geometrically
 reduced* when it is geometrically reduced at every one of its points. -/
 @[stacks 0DMQ "part (2): over the field"]
 abbrev IsGeometricallyReduced (k : Type u) [Field k] (B : BigFppfSite.{u})
-    (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) : Prop :=
-  ∀ x : points B (Spec (.of k)) hk X, IsGeometricallyReducedAt k B hk X hX x
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) : Prop :=
+  ∀ x : points B (AlgebraicGeometry.Spec (.of k)) hk X, IsGeometricallyReducedAt k B hk X hX x
 
 
 /-! ### Geometric reducedness of a strict henselization -/
 
 section Henselization
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- An ind-étale algebra over a reduced ring is reduced: a nilpotent element of the algebra is
 the image of a root of `X ^ n` in an étale algebra over the base, and an étale algebra over a
 reduced ring is reduced because it is smooth over it. -/
@@ -278,7 +280,7 @@ private theorem isGeometricallyReduced_toAlgebra_congr {k : Type u} [Field k] {A
       (letI := ψ.toAlgebra; Algebra.IsGeometricallyReduced k A) := by
   rw [show φ = ψ from RingHom.ext h]
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- **The ring-theoretic content of Stacks 0DMR.** A local `k`-algebra is geometrically reduced
 over `k` exactly when its strict henselization is: an algebraic closure `k̄` of `k` turns the
 ind-étale map `A → A^{sh}` into the ind-étale map `k̄ ⊗ A → k̄ ⊗ A^{sh}`, which transports
@@ -286,12 +288,12 @@ reducedness forwards, and that map is faithfully flat, which transports it back.
 private theorem isGeometricallyReduced_strictHenselization_iff
     (k A : Type u) [Field k] [CommRing A] [IsLocalRing A] [Algebra k A]
     (κsep : Type u) [Field κsep] [Algebra (ResidueField A) κsep]
-    [IsSepClosure (ResidueField A) κsep] (T : HenselizationTower A κsep)
+    [IsSepClosure (ResidueField A) κsep] (T : Stacks.IsLocalRing.HenselizationTower A κsep)
     [Algebra k T.strictHenselization] [IsScalarTower k A T.strictHenselization] :
     Algebra.IsGeometricallyReduced k A ↔
       Algebra.IsGeometricallyReduced k T.strictHenselization := by
   have hind : (CommAlgCat.etale.{u} A).ind.{u} (CommAlgCat.of A T.strictHenselization) :=
-    IsHenselization.ind_etale_of_universe_le (R := A) (L := κsep) (Rh := T.strictHenselization)
+    Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := A) (L := κsep) (Rh := T.strictHenselization)
   let K := AlgebraicClosure k
   let : Algebra K (K ⊗[k] A) := Algebra.TensorProduct.leftAlgebra
   let : Algebra K (K ⊗[k] T.strictHenselization) := Algebra.TensorProduct.leftAlgebra
@@ -346,7 +348,7 @@ private theorem isGeometricallyReduced_strictHenselization_iff
     exact isReduced_of_ind_etale hindK
   · have : _root_.IsReduced (K ⊗[k] T.strictHenselization) := h
     have : Module.FaithfullyFlat A T.strictHenselization :=
-      IsHenselization.faithfullyFlat (R := A) (L := κsep)
+      Stacks.IsLocalRing.IsHenselization.faithfullyFlat (R := A) (L := κsep)
     have hff : Module.FaithfullyFlat (K ⊗[k] A) (K ⊗[k] T.strictHenselization) :=
       Module.FaithfullyFlat.of_linearEquiv (K ⊗[k] A)
         ((K ⊗[k] A) ⊗[A] T.strictHenselization)
@@ -355,7 +357,7 @@ private theorem isGeometricallyReduced_strictHenselization_iff
     exact RingHom.FaithfullyFlat.isReduced (R := K ⊗[k] A)
       (S := K ⊗[k] T.strictHenselization) (φ := algebraMap _ _) hff
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Geometric reducedness of a local `k`-algebra, transported along a ring isomorphism from its
 strict henselization: the two structure maps from `k` are given as ring homomorphisms, so that
 the statement can be applied to the canonically constructed algebra structures of a stalk and
@@ -363,7 +365,7 @@ of an étale local ring, which are not instances. -/
 private theorem isGeometricallyReduced_iff_of_strictHenselizationEquiv
     (k A : Type u) [Field k] [CommRing A] [IsLocalRing A] (φ : k →+* A)
     (κsep : Type u) [Field κsep] [Algebra (ResidueField A) κsep]
-    [IsSepClosure (ResidueField A) κsep] (T : HenselizationTower A κsep)
+    [IsSepClosure (ResidueField A) κsep] (T : Stacks.IsLocalRing.HenselizationTower A κsep)
     {L : Type v} [CommRing L] (e : T.strictHenselization ≃+* L) (ψ : k →+* L)
     (he : ∀ a : k, e (algebraMap A T.strictHenselization (φ a)) = ψ a) :
     (letI := φ.toAlgebra; Algebra.IsGeometricallyReduced k A) ↔
@@ -382,18 +384,18 @@ end Henselization
 
 section Charts
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-  (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- The point of the scheme underlying a small étale neighbourhood of a geometric point at
 which the local ring of the chart is taken: the image of the closed point of the field
 spectrum defining the geometric point. -/
-private noncomputable abbrev chartSchemePoint {x : GeometricPoint B (Spec (.of k)) hk X}
+private noncomputable abbrev chartSchemePoint {x : GeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X}
     (V : SmallEtaleNeighborhood x) : neighborhoodChartScheme V :=
   (chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField)
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- **The chart comparison behind Stacks 0DMR.** The étale local ring of `X` at a geometric
 point is geometrically reduced over `k` exactly when a scheme chart carrying that geometric
 point is geometrically reduced at the induced point: the étale local ring is the strict
@@ -401,15 +403,15 @@ henselization of the local ring of the chart (Stacks 04KF), geometric reducednes
 at a point is geometric reducedness of its local ring (Stacks 035W), and geometric reducedness
 is unchanged by strict henselization. -/
 private theorem isGeometricallyReduced_etaleLocalRing_iff_chart
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (x : GeometricPoint B (Spec (.of k)) hk X) (V : SmallEtaleNeighborhood x) :
-    (letI : Algebra k (etaleLocalRing B (Spec (.of k)) hk X x) :=
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (x : GeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X) (V : SmallEtaleNeighborhood x) :
+    (letI : Algebra k (etaleLocalRing B (AlgebraicGeometry.Spec (.of k)) hk X x) :=
       (baseToEtaleLocalRing k B hk X x hX).val.toAlgebra
-     Algebra.IsGeometricallyReduced k (etaleLocalRing B (Spec (.of k)) hk X x)) ↔
-      _root_.AlgebraicGeometry.IsGeometricallyReducedAt
+     Algebra.IsGeometricallyReduced k (etaleLocalRing B (AlgebraicGeometry.Spec (.of k)) hk X x)) ↔
+      AlgebraicGeometry.IsGeometricallyReducedAt
         (B.inclusion.map V.chart.obj.left.hom)
-        (schemePoint B (Spec (.of k)) hk V.chart.obj.left
-          (chartFieldValuedPoint (B := B) (S := Spec (.of k)) (hS := hk) (F := X) V)) := by
+        (schemePoint B (AlgebraicGeometry.Spec (.of k)) hk V.chart.obj.left
+          (chartFieldValuedPoint (B := B) (S := AlgebraicGeometry.Spec (.of k)) (hS := hk) (F := X) V)) := by
   have hE : (bigEtaleSiteOfFppfSite B).Contains (neighborhoodChartScheme V) :=
     V.chart.obj.left.left.property
   let b : k →+* Γ(neighborhoodChartScheme V, ⊤) := chartBaseMap k B hk X x V
@@ -419,19 +421,19 @@ private theorem isGeometricallyReduced_etaleLocalRing_iff_chart
   have step : (let := φ.toAlgebra; Algebra.IsGeometricallyReduced k
         ((neighborhoodChartScheme V).presheaf.stalk (chartSchemePoint k B hk X V))) ↔
       (let := (baseToEtaleLocalRing k B hk X x hX).val.toAlgebra;
-        Algebra.IsGeometricallyReduced k (etaleLocalRing B (Spec (.of k)) hk X x)) :=
-    isGeometricallyReduced_iff_of_strictHenselizationEquiv k _ φ _ (henselizationTower _ _)
+        Algebra.IsGeometricallyReduced k (etaleLocalRing B (AlgebraicGeometry.Spec (.of k)) hk X x)) :=
+    isGeometricallyReduced_iff_of_strictHenselizationEquiv k _ φ _ (Stacks.IsLocalRing.henselizationTower _ _)
       (strictHenselizationEquivEtaleLocalRing hX V (bigEtaleSiteOfFppfSite B) hE
-        (henselizationTower _ _))
+        (Stacks.IsLocalRing.henselizationTower _ _))
       (baseToEtaleLocalRing k B hk X x hX).val
       (fun a ↦ (strictHenselizationEquivEtaleLocalRing_germ hX V (bigEtaleSiteOfFppfSite B) hE
-        (henselizationTower _ _) (b a)).trans
+        (Stacks.IsLocalRing.henselizationTower _ _) (b a)).trans
           ((baseToEtaleLocalRing k B hk X x hX).property a (Opposite.op V)).symm)
   refine step.symm.trans (Iff.trans (isGeometricallyReduced_toAlgebra_congr fun a ↦ ?_)
-    (_root_.AlgebraicGeometry.isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk
+    (isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk
       (B.inclusion.map V.chart.obj.left.hom) (chartSchemePoint k B hk X V)).symm)
   exact ((B.inclusion.map V.chart.obj.left.hom).germ_stalkMap_apply ⊤
-    (chartSchemePoint k B hk X V) trivial ((Scheme.ΓSpecIso (.of k)).inv a)).symm
+    (chartSchemePoint k B hk X V) trivial ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv a)).symm
 
 /-- **Stacks 0DMR, from a chart whose point lies over `x`.** Geometric reducedness of the étale
 local ring at a geometric point `x̄` of `X` is geometric reducedness of any étale scheme chart
@@ -439,49 +441,49 @@ at any field-valued point above the image of `x̄`: by Stacks 05VN the geometric
 the chart, so the chart is a small étale neighbourhood of it, and by Stacks 03BU the lift and
 the given field-valued point select the same scheme point. -/
 private theorem isGeometricallyReduced_etaleLocalRing_iff_chart_of_liesOver
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X)
-    (ha : IsEtale B (Spec (.of k)) hk a)
-    (p : FieldValuedPoint B (Spec (.of k)) hk (yoneda.obj U))
-    (x : GeometricPoint B (Spec (.of k)) hk X)
-    (hp : pointsMap B (Spec (.of k)) hk (yoneda.obj U) a
-      (p.class B (Spec (.of k)) hk (yoneda.obj U)) = x.image) :
-    (letI : Algebra k (etaleLocalRing B (Spec (.of k)) hk X x) :=
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X)
+    (ha : IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a)
+    (p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U))
+    (x : GeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hp : pointsMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a
+      (p.class B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U)) = x.image) :
+    (letI : Algebra k (etaleLocalRing B (AlgebraicGeometry.Spec (.of k)) hk X x) :=
       (baseToEtaleLocalRing k B hk X x hX).val.toAlgebra
-     Algebra.IsGeometricallyReduced k (etaleLocalRing B (Spec (.of k)) hk X x)) ↔
-      _root_.AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
-        (schemePoint B (Spec (.of k)) hk U p) := by
+     Algebra.IsGeometricallyReduced k (etaleLocalRing B (AlgebraicGeometry.Spec (.of k)) hk X x)) ↔
+      AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
+        (schemePoint B (AlgebraicGeometry.Spec (.of k)) hk U p) := by
   have ha' : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf a :=
-    (isEtale_iff_presheaf_of_yoneda B (Spec (.of k)) hk a).mp ha
-  obtain ⟨y, hy, hmap⟩ := exists_geometricPoint_lift_of_isEtale B (Spec (.of k)) hk
-    (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of k)) hk U) hX a ha x
-    (p.class B (Spec (.of k)) hk (yoneda.obj U)) hp
-  obtain rfl : (⟨FieldValuedPoint.map B (Spec (.of k)) hk (yoneda.obj U) a y.val, y.property⟩ :
-      GeometricPoint B (Spec (.of k)) hk X) = x := Subtype.ext hmap
-  rw [← schemePoint_eq_of_class_eq B (Spec (.of k)) hk U y.val p hy]
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf a :=
+    (isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of k)) hk a).mp ha
+  obtain ⟨y, hy, hmap⟩ := exists_geometricPoint_lift_of_isEtale B (AlgebraicGeometry.Spec (.of k)) hk
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk U) hX a ha x
+    (p.class B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U)) hp
+  obtain rfl : (⟨FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a y.val, y.property⟩ :
+      GeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X) = x := Subtype.ext hmap
+  rw [← schemePoint_eq_of_class_eq B (AlgebraicGeometry.Spec (.of k)) hk U y.val p hy]
   exact isGeometricallyReduced_etaleLocalRing_iff_chart k B hk X hX
-    ⟨FieldValuedPoint.map B (Spec (.of k)) hk (yoneda.obj U) a y.val, y.property⟩
+    ⟨FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a y.val, y.property⟩
     ⟨⟨CostructuredArrow.mk a, ha'⟩, y.val.value, rfl⟩
 
 /-- An algebraic space has a surjective étale morphism from a scheme chart. -/
 private theorem exists_surjective_etale_chart
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
-    ∃ (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
-      IsSurjective B (Spec (.of k)) hk a ∧ IsEtale B (Spec (.of k)) hk a := by
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
+    ∃ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
+      IsSurjective B (AlgebraicGeometry.Spec (.of k)) hk a ∧ IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a := by
   obtain ⟨U, a, hsurj, ha⟩ := hX.exists_atlas
-  exact ⟨U, a, (surjective_iff_surjective_pointsMap B (Spec (.of k)) hk X hX U a).mp hsurj,
-    (isEtale_iff_presheaf_of_yoneda B (Spec (.of k)) hk a).mpr ha⟩
+  exact ⟨U, a, (surjective_iff_surjective_pointsMap B (AlgebraicGeometry.Spec (.of k)) hk X hX U a).mp hsurj,
+    (isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of k)) hk a).mpr ha⟩
 
 /-- Every point of an algebraic space lies under a field-valued point of some étale chart. -/
 private theorem exists_etale_chart_point
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) (x : points B (Spec (.of k)) hk X) :
-    ∃ (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
-      IsEtale B (Spec (.of k)) hk a ∧
-        ∃ p : FieldValuedPoint B (Spec (.of k)) hk (yoneda.obj U),
-          pointsMap B (Spec (.of k)) hk (yoneda.obj U) a
-            (p.class B (Spec (.of k)) hk (yoneda.obj U)) = x := by
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) (x : points B (AlgebraicGeometry.Spec (.of k)) hk X) :
+    ∃ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
+      IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a ∧
+        ∃ p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U),
+          pointsMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a
+            (p.class B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U)) = x := by
   obtain ⟨U, a, hsurj, ha⟩ := exists_surjective_etale_chart k B hk X hX
   obtain ⟨z, hz⟩ := hsurj x
   obtain ⟨p, rfl⟩ := Quot.exists_rep z
@@ -490,16 +492,16 @@ private theorem exists_etale_chart_point
 /-- Geometric reducedness of `X` at `x` gives geometric reducedness of any étale chart at any
 field-valued point above `x`. -/
 private theorem isGeometricallyReducedAt_chart_of_pointsMap_eq
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) {x : points B (Spec (.of k)) hk X}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) {x : points B (AlgebraicGeometry.Spec (.of k)) hk X}
     (h : IsGeometricallyReducedAt k B hk X hX x)
-    (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X)
-    (ha : IsEtale B (Spec (.of k)) hk a)
-    (p : FieldValuedPoint B (Spec (.of k)) hk (yoneda.obj U))
-    (hp : pointsMap B (Spec (.of k)) hk (yoneda.obj U) a
-      (p.class B (Spec (.of k)) hk (yoneda.obj U)) = x) :
-    _root_.AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
-      (schemePoint B (Spec (.of k)) hk U p) := by
-  obtain ⟨xbar, hxbar⟩ := exists_geometricRepresentative B (Spec (.of k)) hk X x
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X)
+    (ha : IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a)
+    (p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U))
+    (hp : pointsMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a
+      (p.class B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U)) = x) :
+    AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
+      (schemePoint B (AlgebraicGeometry.Spec (.of k)) hk U p) := by
+  obtain ⟨xbar, hxbar⟩ := exists_geometricRepresentative B (AlgebraicGeometry.Spec (.of k)) hk X x
   exact (isGeometricallyReduced_etaleLocalRing_iff_chart_of_liesOver
     k B hk X hX U a ha p xbar (hp.trans hxbar.symm)).mp (h xbar hxbar)
 
@@ -508,15 +510,15 @@ geometrically reduced at a point `x` exactly when *some* étale neighbourhood `(
 with `U` a scheme is geometrically reduced at `u`. -/
 @[stacks 0DMR "conditions (1) and (2): some étale neighbourhood"]
 theorem isGeometricallyReducedAt_iff_exists_etaleChart
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) (x : points B (Spec (.of k)) hk X) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) (x : points B (AlgebraicGeometry.Spec (.of k)) hk X) :
     IsGeometricallyReducedAt k B hk X hX x ↔
-      ∃ (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
-        IsEtale B (Spec (.of k)) hk a ∧
-          ∃ p : FieldValuedPoint B (Spec (.of k)) hk (yoneda.obj U),
-            pointsMap B (Spec (.of k)) hk (yoneda.obj U) a
-                (p.class B (Spec (.of k)) hk (yoneda.obj U)) = x ∧
-              _root_.AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
-                (schemePoint B (Spec (.of k)) hk U p) := by
+      ∃ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
+        IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a ∧
+          ∃ p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U),
+            pointsMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a
+                (p.class B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U)) = x ∧
+              AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
+                (schemePoint B (AlgebraicGeometry.Spec (.of k)) hk U p) := by
   constructor
   · intro h
     obtain ⟨U, a, ha, p, hp⟩ := exists_etale_chart_point k B hk X hX x
@@ -531,15 +533,15 @@ geometrically reduced at a point `x` exactly when *every* étale neighbourhood `
 with `U` a scheme is geometrically reduced at `u`. -/
 @[stacks 0DMR "conditions (1) and (3): every étale neighbourhood"]
 theorem isGeometricallyReducedAt_iff_forall_etaleChart
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) (x : points B (Spec (.of k)) hk X) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) (x : points B (AlgebraicGeometry.Spec (.of k)) hk X) :
     IsGeometricallyReducedAt k B hk X hX x ↔
-      ∀ (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
-        IsEtale B (Spec (.of k)) hk a →
-          ∀ p : FieldValuedPoint B (Spec (.of k)) hk (yoneda.obj U),
-            pointsMap B (Spec (.of k)) hk (yoneda.obj U) a
-                (p.class B (Spec (.of k)) hk (yoneda.obj U)) = x →
-              _root_.AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
-                (schemePoint B (Spec (.of k)) hk U p) := by
+      ∀ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
+        IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a →
+          ∀ p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U),
+            pointsMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) a
+                (p.class B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U)) = x →
+              AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
+                (schemePoint B (AlgebraicGeometry.Spec (.of k)) hk U p) := by
   constructor
   · intro h U a ha p hp
     exact isGeometricallyReducedAt_chart_of_pointsMap_eq k B hk X hX h U a ha p hp
@@ -552,22 +554,22 @@ theorem isGeometricallyReducedAt_iff_forall_etaleChart
 geometrically reduced at the scheme point of every field-valued point of the chart: every
 scheme point has a canonical field-valued representative above it. -/
 private theorem geometricallyReduced_iff_forall_fieldValuedPoint
-    (U : BigFppfOver B (Spec (.of k)) hk) :
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) :
     _root_.AlgebraicGeometry.GeometricallyReduced (B.inclusion.map U.hom) ↔
-      ∀ p : FieldValuedPoint B (Spec (.of k)) hk (yoneda.obj U),
-        _root_.AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
-          (schemePoint B (Spec (.of k)) hk U p) := by
-  rw [_root_.AlgebraicGeometry.geometricallyReduced_iff_forall_isGeometricallyReducedAt]
+      ∀ p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U),
+        AlgebraicGeometry.IsGeometricallyReducedAt (B.inclusion.map U.hom)
+          (schemePoint B (AlgebraicGeometry.Spec (.of k)) hk U p) := by
+  rw [geometricallyReduced_iff_forall_isGeometricallyReducedAt]
   refine ⟨fun h p ↦ h _, fun h u ↦ ?_⟩
-  simpa only [schemePointRepresentative_point B (Spec (.of k)) hk U u] using
-    h (schemePointRepresentative B (Spec (.of k)) hk U u)
+  simpa only [schemePointRepresentative_point B (AlgebraicGeometry.Spec (.of k)) hk U u] using
+    h (schemePointRepresentative B (AlgebraicGeometry.Spec (.of k)) hk U u)
 
 /-- Every étale scheme chart of a geometrically reduced algebraic space is geometrically
 reduced. -/
 private theorem geometricallyReduced_chart_of_isGeometricallyReduced
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) (h : IsGeometricallyReduced k B hk X hX)
-    (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X)
-    (ha : IsEtale B (Spec (.of k)) hk a) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) (h : IsGeometricallyReduced k B hk X hX)
+    (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X)
+    (ha : IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a) :
     _root_.AlgebraicGeometry.GeometricallyReduced (B.inclusion.map U.hom) :=
   (geometricallyReduced_iff_forall_fieldValuedPoint k B hk U).mpr fun p ↦
     isGeometricallyReducedAt_chart_of_pointsMap_eq k B hk X hX (h _) U a ha p rfl
@@ -577,10 +579,10 @@ geometrically reduced exactly when *some* surjective étale morphism `U → X` w
 has `U` geometrically reduced over `k`. -/
 @[stacks 0DMS "conditions (1) and (2): some surjective étale chart"]
 theorem isGeometricallyReduced_iff_exists_surjective_etaleChart
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
     IsGeometricallyReduced k B hk X hX ↔
-      ∃ (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
-        IsSurjective B (Spec (.of k)) hk a ∧ IsEtale B (Spec (.of k)) hk a ∧
+      ∃ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
+        IsSurjective B (AlgebraicGeometry.Spec (.of k)) hk a ∧ IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a ∧
           _root_.AlgebraicGeometry.GeometricallyReduced (B.inclusion.map U.hom) := by
   constructor
   · intro h
@@ -598,10 +600,10 @@ geometrically reduced exactly when *every* étale morphism `U → X` with `U` a 
 geometrically reduced over `k`. -/
 @[stacks 0DMS "conditions (1) and (3): every étale chart"]
 theorem isGeometricallyReduced_iff_forall_etaleChart
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
     IsGeometricallyReduced k B hk X hX ↔
-      ∀ (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
-        IsEtale B (Spec (.of k)) hk a →
+      ∀ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
+        IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a →
           _root_.AlgebraicGeometry.GeometricallyReduced (B.inclusion.map U.hom) := by
   exact ⟨geometricallyReduced_chart_of_isGeometricallyReduced k B hk X hX,
     fun h x ↦ (isGeometricallyReducedAt_iff_forall_etaleChart k B hk X hX x).mpr
@@ -612,3 +614,4 @@ end Charts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

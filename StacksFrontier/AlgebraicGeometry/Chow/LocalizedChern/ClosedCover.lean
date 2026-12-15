@@ -382,7 +382,7 @@ theorem idRule_snd_eq_zero_of_closedCoverSum_eq_zero
   have hx₂ := congrArg Prod.snd hγ
   change -chowPush C _ _ (pullback.snd j₁ j₂) _ k γ = x.2 at hx₂
   rw [← hx₂]
-  set m : pullback j₁ j₂ ⟶ X₂ := pullback.snd j₁ j₂ ≫ pullback.fst i₂ g with hm
+  set m : Limits.pullback j₁ j₂ ⟶ X₂ := pullback.snd j₁ j₂ ≫ pullback.fst i₂ g with hm
   have hγs : pullback.fst j₁ j₂ ≫ (pullback.fst i₁ g ≫ (i₁ ≫ sX)) = m ≫ sX₂ := by
     rw [← pullbackSnd_comp_structureMorphism_eq_fst C (g ≫ sX) j₁ j₂ _ _
       (pullbackSnd_comp_structureMorphism rfl g) (pullbackSnd_comp_structureMorphism hi₂ g),
@@ -564,7 +564,7 @@ pushforward along a morphism of test schemes. -/
 theorem closedCoverExtensionCap_proper_naturality
     (hcover : Set.range i₁ ∪ Set.range i₂ = Set.univ)
     (ha : BivariantClass.VanishesOver a (pullback.snd i₁ i₂)) {T T' : Scheme.{u}} (g : T ⟶ X)
-    [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h] (h' : pullback i₂ (h ≫ g) ⟶ pullback i₂ g)
+    [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h] (h' : Limits.pullback i₂ (h ≫ g) ⟶ Limits.pullback i₂ g)
     (sq : IsPullback (pullback.snd i₂ (h ≫ g)) h' h (pullback.snd i₂ g))
     (hfst : h' ≫ pullback.fst i₂ g = pullback.fst i₂ (h ≫ g)) (k : ℤ) :
     letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -600,7 +600,7 @@ theorem closedCoverExtensionCap_flat_naturality
     (hcover : Set.range i₁ ∪ Set.range i₂ = Set.univ)
     (ha : BivariantClass.VanishesOver a (pullback.snd i₁ i₂)) {T T' : Scheme.{u}} (g : T ⟶ X)
     [LocallyOfFiniteType g] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
-    (hr : AlgebraicGeometry.RelativeDimension h r) (h' : pullback i₂ (h ≫ g) ⟶ pullback i₂ g)
+    (hr : AlgebraicGeometry.RelativeDimension h r) (h' : Limits.pullback i₂ (h ≫ g) ⟶ Limits.pullback i₂ g)
     (sq : IsPullback (pullback.snd i₂ (h ≫ g)) h' h (pullback.snd i₂ g))
     (hfst : h' ≫ pullback.fst i₂ g = pullback.fst i₂ (h ≫ g)) (k : ℤ) :
     letI : LocallyOfFiniteType h' :=
@@ -674,15 +674,15 @@ theorem closedCoverExtensionCap_gysin_naturality
     (ha : BivariantClass.VanishesOver a (pullback.snd i₁ i₂)) {T : Scheme.{u}} (g : T ⟶ X)
     [LocallyOfFiniteType g] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback i₂ g).sheaf.obj
-      (pullback i₂ g).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback i₂ g).sheaf.obj
+      (Limits.pullback i₂ g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd i₂ g)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd i₂ g)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd i₂ g) L s
-    let E := Stacks.Divisors.zeroScheme (pullback i₂ g) L' s'
-    ∀ (e : pullback i₂ (D.subschemeι ≫ g) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback i₂ g) L' s'
+    ∀ (e : Limits.pullback i₂ (D.subschemeι ≫ g) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap i₂ g D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst i₂ g ≫ sX₂) =
         pullback.fst i₂ (D.subschemeι ≫ g) ≫ sX₂)

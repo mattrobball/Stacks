@@ -633,9 +633,9 @@ theorem cupTw_twCoord_symm (Z : (SmoothProjectiveScheme k).FullSubcategory) (i j
 /-- **Axiom (B)(b) on degree-zero classes**: `∫_{X×Y}(pr₁^*a ∪ pr₂^*b) = ∫_X a · ∫_Y b`. -/
 theorem traceZero_kunneth (hB : W.KunnethTrace) {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     (hX : IsNonemptyEquidimensional X 0) (hY : IsNonemptyEquidimensional Y 0)
-    (hXY : IsNonemptyEquidimensional (prod X Y) 0) (a : W.H X) (b : W.H Y)
+    (hXY : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod X Y) 0) (a : W.H X) (b : W.H Y)
     (ha : a ∈ W.grade X 0) (hb : b ∈ W.grade Y 0) :
-    W.traceZero (prod X Y) hXY (W.pull (fst X Y) a * W.pull (snd X Y) b)
+    W.traceZero (WeilCohomology.SmoothProjectiveScheme.prod X Y) hXY (W.pull (fst X Y) a * W.pull (snd X Y) b)
         (SetLike.GradedMul.mul_mem (W.pull_grade _ 0 a ha) (W.pull_grade _ 0 b hb)) =
       W.traceZero X hX a ha * W.traceZero Y hY b hb := by
   have h := (hB X Y 0 0 hX hY hXY).1 ((W.twCoord X _ _).symm ⟨a, ha⟩)
@@ -886,13 +886,13 @@ theorem sum_splitPull_eq_algebraMap_traceZero [Fintype (globalSections X →ₐ[
   rw [hrhs]
   -- the left-hand side, through the splitting `X × Y = ∐_σ Y`
   have hc : W.pull (fst X (spec k L)) a * W.pull (snd X (spec k L)) y ∈
-      W.grade (prod X (spec k L)) 0 :=
+      W.grade (WeilCohomology.SmoothProjectiveScheme.prod X (spec k L)) 0 :=
     mul_mem_grade_zero (W.pull_grade _ 0 a ha) (W.pull_grade _ 0 y hy)
   have hkun := traceZero_kunneth hB.kunnethTrace (isNonemptyEquidimensional_of_dimension_zero hX)
     hY hP a y ha hy
   have hcof := trace_cofan hA hB hC (splitCofan hX L) (isColimitSplitCofan hX L hsplit) hY hP
     ((W.twCoord _ _ _).symm ⟨_, hc⟩)
-  have hcof' : W.traceZero (prod X (spec k L)) hP _ hc =
+  have hcof' : W.traceZero (WeilCohomology.SmoothProjectiveScheme.prod X (spec k L)) hP _ hc =
       ∑ σ, W.traceZero (spec k L) hY (W.splitPull hX L σ a * y)
         (mul_mem_grade_zero (hψ σ) hy) := by
     refine hcof.trans (Finset.sum_congr rfl fun σ _ ↦ ?_)

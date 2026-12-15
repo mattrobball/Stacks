@@ -109,7 +109,7 @@ private theorem exists_finite_extension_of_term
     ∃ M : ModuleCat.{u} S.A, Module.Finite S.A M ∧
       Nonempty (((tilde.functor (CommRingCat.of S.A)).obj M).restrict S.U.ι ≅
         F.obj.obj (op n)) := by
-  have hc : (F.obj.obj (op n)).IsCoherent := F.property.1 n
+  have hc : (Root.SheafOfModules.IsCoherent (F.obj.obj (op n))) := F.property.1 n
   obtain ⟨hqc, hft⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       (F.obj.obj (op n))
@@ -120,8 +120,8 @@ private theorem exists_finite_extension_of_term
 -- for coherence requires more reduction than the default heartbeat budget.
 private theorem finite_module_restricted_tilde_isCoherent (M : ModuleCat.{u} S.A)
     (hM : Module.Finite S.A M) :
-    ((Scheme.Modules.pullback S.U.ι).obj
-      ((tilde.functor (CommRingCat.of S.A)).obj M)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback S.U.ι).obj
+      ((tilde.functor (CommRingCat.of S.A)).obj M))) := by
   let F := (tilde.functor (CommRingCat.of S.A)).obj M
   let : Module.Finite S.A M := hM
   have hfp : F.IsFinitePresentation :=
@@ -316,12 +316,12 @@ private lemma tilde_map_smul_apply {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
   | h m s => simp [LocalizedModule.smul'_mk]
 
 private lemma submodule_comp_eq_zero_iff {X : Scheme.{u}} {M N : X.Modules}
-    (P : M.Submodule) (f : M ⟶ N) : P.ιModules ≫ f = 0 ↔ P ≤ kernelSubmodule f := by
+    (P : M.Submodule) (f : M ⟶ N) : (AlgebraicGeometry.SheafOfModules.Submodule.ιModules P) ≫ f = 0 ↔ P ≤ kernelSubmodule f := by
   rw [le_iff_modules]
   constructor
   · intro h U x hx
     rw [kernelSubmodule_toSubmodule_obj]
-    have he := congrArg (fun g : P.asModules ⟶ N => g.val.app U) h
+    have he := congrArg (fun g : (AlgebraicGeometry.SheafOfModules.Submodule.asModules P) ⟶ N => g.val.app U) h
     exact ConcreteCategory.congr_hom he ⟨x, hx⟩
   · intro h
     ext U x
@@ -330,7 +330,7 @@ private lemma submodule_comp_eq_zero_iff {X : Scheme.{u}} {M N : X.Modules}
 
 private lemma idealPowerMultiple_comp_eq_zero_iff {X : Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) {M N : X.Modules} (f : M ⟶ N) :
-    (Stacks.Algebraization.idealPowerMultiple I n M).ιModules ≫ f = 0 ↔
+    (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I n M)) ≫ f = 0 ↔
       ∀ U : X.affineOpens, ∀ a ∈ I.ideal U ^ n, ∀ x : Γ(M, U),
         appHom f U.val (a • x) = 0 := by
   rw [submodule_comp_eq_zero_iff, Stacks.Algebraization.idealPowerMultiple_le_iff]
@@ -526,8 +526,8 @@ private lemma map_ideal_subtype_comp_zero_iff
 private lemma idealPowerMultiple_restricted_comp_zero_iff
     (M : ModuleCat.{u} S.A) (n : ℕ) {F : S.U.toScheme.Modules}
     (f : (restrictedTildeFunctor S).obj M ⟶ F) :
-    (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
-      ((restrictedTildeFunctor S).obj M)).ιModules ≫ f = 0 ↔
+    (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
+      ((restrictedTildeFunctor S).obj M))) ≫ f = 0 ↔
       (restrictedTildeFunctor S).map
         (ModuleCat.ofHom (S.I ^ n • (⊤ : Submodule S.A M)).subtype) ≫ f = 0 := by
   rw [map_ideal_subtype_comp_zero_iff (restrictedTildeAdjunction S),
@@ -583,7 +583,7 @@ type the numeral `0` has no `OfNat` instance; the lemmas below are therefore sta
 `ιModules`, the same inclusion ascribed at `X.Modules`. -/
 private abbrev powerQuotient {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ) (M : X.Modules) :
     X.Modules :=
-  cokernel (Stacks.Algebraization.idealPowerMultiple I n M).ιModules
+  cokernel (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I n M))
 
 /-- The quotient-transition clause of a coherent adic system at the two spellings of the
 inclusion of `I ^ n M`. They are definitionally equal, so this is the whole bridge between the
@@ -591,14 +591,14 @@ statements below and `Stacks.Coherent.IsCoherentAdicSystem`. -/
 private lemma exists_powerQuotient_iso_iff {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
     {M N : X.Modules} (f : M ⟶ N) :
     (∃ i : powerQuotient I n M ≅ N,
-        cokernel.π (Stacks.Algebraization.idealPowerMultiple I n M).ιModules ≫ i.hom = f) ↔
+        cokernel.π (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I n M)) ≫ i.hom = f) ↔
       ∃ i : Stacks.Algebraization.idealPowerQuotient I n M ≅ N,
         cokernel.π (Stacks.Algebraization.idealPowerMultiple I n M).ι ≫ i.hom = f :=
   Iff.rfl
 
 private theorem restrictedQuotientIsCokernel (M : ModuleCat.{u} S.A) (n : ℕ) :
-    ∃ h : (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
-        ((restrictedTildeFunctor S).obj M)).ιModules ≫
+    ∃ h : (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
+        ((restrictedTildeFunctor S).obj M))) ≫
         (restrictedTildeFunctor S).map
           (ModuleCat.ofHom (S.I ^ n • (⊤ : Submodule S.A M)).mkQ) = 0,
       Nonempty (IsColimit (CokernelCofork.ofπ _ h)) := by
@@ -646,8 +646,8 @@ public theorem restrictedTilde_idealPowerQuotient_iso (M : ModuleCat.{u} S.A) (n
 
 private lemma idealPowerMultiple_comp_iso_iff {X : Scheme.{u}} (I : X.IdealSheafData)
     (n : ℕ) {M N F : X.Modules} (e : M ≅ N) (f : N ⟶ F) :
-    (Stacks.Algebraization.idealPowerMultiple I n M).ιModules ≫ e.hom ≫ f = 0 ↔
-      (Stacks.Algebraization.idealPowerMultiple I n N).ιModules ≫ f = 0 := by
+    (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I n M)) ≫ e.hom ≫ f = 0 ↔
+      (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I n N)) ≫ f = 0 := by
   simp only [idealPowerMultiple_comp_eq_zero_iff, appHom_comp]
   constructor
   · intro h U a ha x
@@ -661,12 +661,12 @@ private lemma powerQuotient_congr {X : Scheme.{u}} (I : X.IdealSheafData) (n : �
     {M N M' N' : X.Modules} (e : M ≅ M') (d : N ≅ N')
     (f : M ⟶ N) (g : M' ⟶ N') (w : f ≫ d.hom = e.hom ≫ g)
     (h : ∃ i : powerQuotient I n M' ≅ N',
-      cokernel.π (Stacks.Algebraization.idealPowerMultiple I n M').ιModules ≫ i.hom = g) :
+      cokernel.π (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I n M')) ≫ i.hom = g) :
     ∃ i : powerQuotient I n M ≅ N,
-      cokernel.π (Stacks.Algebraization.idealPowerMultiple I n M).ιModules ≫ i.hom = f := by
+      cokernel.π (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I n M)) ≫ i.hom = f := by
   obtain ⟨hg, ⟨hc⟩⟩ := (exists_cokernel_iso_iff _ _).mp h
   let hc' := CokernelCofork.isColimitOfIsColimitOfIff hc
-    (Stacks.Algebraization.idealPowerMultiple I n M).ιModules e
+    (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple I n M)) e
     (fun {W} φ ↦ (idealPowerMultiple_comp_iso_iff I n e φ).symm)
   obtain ⟨i, hi⟩ := (exists_cokernel_iso_iff _ _).mpr ⟨_, ⟨hc'⟩⟩
   refine ⟨i ≪≫ d.symm, ?_⟩
@@ -683,8 +683,8 @@ private lemma restrictedTilde_quotient_transition
       IsIPowerTorsion S.A (N ⧸ f.range) S.a) :
     ∃ e : powerQuotient (Stacks.Algebraization.idealOnOpen S) n
         ((restrictedTildeFunctor S).obj M) ≅ (restrictedTildeFunctor S).obj N,
-      cokernel.π (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
-          ((restrictedTildeFunctor S).obj M)).ιModules ≫ e.hom =
+      cokernel.π (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
+          ((restrictedTildeFunctor S).obj M))) ≫ e.hom =
         (restrictedTildeFunctor S).map
           (ModuleCat.ofHom (f.comp (S.I ^ n • (⊤ : Submodule S.A M)).mkQ)) := by
   obtain ⟨e, he⟩ := (exists_cokernel_iso_iff _ _).mpr (restrictedQuotientIsCokernel S M n)
@@ -734,8 +734,8 @@ private lemma restrictedTilde_quotient_map_isIso (M : ModuleCat.{u} S.A) (n : �
       (ModuleCat.ofHom (S.I ^ n • (⊤ : Submodule S.A M)).mkQ)) := by
   obtain ⟨hw, ⟨hc⟩⟩ := restrictedQuotientIsCokernel S M n
   apply CokernelCofork.IsColimit.isIso_π _ hc
-  have hi : (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
-      ((restrictedTildeFunctor S).obj M)).ιModules ≫ 𝟙 _ = 0 :=
+  have hi : (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
+      ((restrictedTildeFunctor S).obj M))) ≫ 𝟙 _ = 0 :=
     (submodule_comp_eq_zero_iff _ _).mpr (h.trans_le bot_le)
   simpa using hi
 
@@ -761,7 +761,7 @@ private lemma ideal_smul_le_ker_of_annihilated {A : Type u} [CommRing A]
   exact Submodule.mem_annihilator.mp (Submodule.le_annihilator_iff.mpr h ha) _ trivial
 
 private lemma exists_finite_extension_morphism (M : ModuleCat.{u} S.A)
-    (G : S.U.toScheme.Modules) (hG : G.IsCoherent)
+    (G : S.U.toScheme.Modules) (hG : (Root.SheafOfModules.IsCoherent G))
     (φ : G ⟶ (restrictedTildeFunctor S).obj M) :
     ∃ (N : ModuleCat.{u} S.A), Module.Finite S.A N ∧
       ∃ (f : N ⟶ M) (e : (restrictedTildeFunctor S).obj N ≅ G),
@@ -873,8 +873,8 @@ private lemma reduction_torsion_of_powerQuotient
     (hN : S.I ^ n • (⊤ : Submodule S.A N) = ⊥)
     (h : ∃ e : powerQuotient (Stacks.Algebraization.idealOnOpen S) n
         ((restrictedTildeFunctor S).obj M) ≅ (restrictedTildeFunctor S).obj N,
-      cokernel.π (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
-          ((restrictedTildeFunctor S).obj M)).ιModules ≫ e.hom =
+      cokernel.π (AlgebraicGeometry.SheafOfModules.Submodule.ιModules (Stacks.Algebraization.idealPowerMultiple (Stacks.Algebraization.idealOnOpen S) n
+          ((restrictedTildeFunctor S).obj M))) ≫ e.hom =
         (restrictedTildeFunctor S).map f) :
     ∃ g : (M ⧸ S.I ^ n • (⊤ : Submodule S.A M)) →ₗ[S.A] N,
       g.comp (S.I ^ n • (⊤ : Submodule S.A M)).mkQ = f.hom ∧
@@ -899,7 +899,7 @@ private lemma reduction_torsion_of_powerQuotient
 finite modules sheafify to coherent modules on `U`. -/
 public theorem restrictedTildeSystem_isCoherent (M : ℕᵒᵖ ⥤ ModuleCat.{u} S.A)
     (hfinite : ∀ n : ℕ, Module.Finite S.A (M.obj (op n))) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} ((restrictedTildeSystem S M).obj (op n)) :=
+    Root.SheafOfModules.IsCoherent.{u} ((restrictedTildeSystem S M).obj (op n)) :=
   finite_module_restricted_tilde_isCoherent S (M.obj (op n)) (hfinite n)
 
 /-- The annihilation clause of a coherent adic system for `(M_n^~|_U)`: if `Iⁿ⁺¹` annihilates

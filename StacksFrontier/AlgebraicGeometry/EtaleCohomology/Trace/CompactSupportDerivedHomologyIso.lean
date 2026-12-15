@@ -71,10 +71,11 @@ be separable over `k`, the clause is
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 open Stacks.ContinuousCohomology Stacks.AbelianInternalHom Stacks.GroupHomology
 
 universe u
@@ -178,3 +179,4 @@ def compactSupportDerivedHomologyIso (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
 end AlgebraicGeometry
 
 end
+end Stacks

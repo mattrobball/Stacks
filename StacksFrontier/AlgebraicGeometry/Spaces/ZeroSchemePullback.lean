@@ -53,15 +53,17 @@ evaluation ideal and `f^*s = ψ^*(c) • f^*t`, and such charts cover.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two global sections that agree on `V` agree on every `Z ⟶ V`. -/
 private theorem sections_val_eq_of_restrict_eq {X : AlgebraicSpaces B S hS}
@@ -85,9 +87,9 @@ private theorem map_comp_val_eq_of_val_eq {X : AlgebraicSpaces B S hS}
 pullback of regular functions along the diagram kills the evaluation ideal of the section. -/
 theorem sectionEvaluationIdealAt_le_ker_of_modulePullbackSections_val_eq_zero
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (L : Modules.{u, u} B S hS X.obj X.property)
-    (hL : L.IsQuasicoherentOnSite) (s : L.sections) (d : ChartDiagram B S hS Y.obj X.obj f.hom)
-    (haU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hL : (SheafOfModules.IsQuasicoherentOnSite L)) (s : L.sections) (d : ChartDiagram B S hS Y.obj X.obj f.hom)
+    (haU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (h0 : (modulePullbackSections B S hS f L s).val (op d.U) = 0) :
     sectionEvaluationIdealAt B S hS X L s d.V ≤ RingHom.ker (chartDiagramRestrict B S hS f d) := by
   let := chartDiagramAlgebra B S hS f d
@@ -144,13 +146,13 @@ theorem modulePullbackSections_val_eq_zero_of_forall_le_ker {X Y : AlgebraicSpac
     (hinv : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L) (s : L.sections)
     (hle : ∀ d : ChartDiagram B S hS Y.obj X.obj f.hom,
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
         sectionEvaluationIdealAt B S hS X L s d.V ≤
           RingHom.ker (chartDiagramRestrict B S hS f d))
     (d : ChartDiagram B S hS Y.obj X.obj f.hom)
-    (haU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (haU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     (modulePullbackSections B S hS f L s).val (op d.U) = 0 := by
   obtain ⟨I, V, a, hcov, hfree⟩ := exists_generator_cover_smul_of_isInvertible B S hS X L hinv d.V
   obtain ⟨n, d', a', k, hU', hV', hT, -, hcov'⟩ :=
@@ -172,8 +174,8 @@ theorem modulePullbackSections_eq_zero_of_forall_le_ker {X Y : AlgebraicSpaces B
     (hinv : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L) (s : L.sections)
     (hle : ∀ d : ChartDiagram B S hS Y.obj X.obj f.hom,
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
         sectionEvaluationIdealAt B S hS X L s d.V ≤
           RingHom.ker (chartDiagramRestrict B S hS f d)) :
     modulePullbackSections B S hS f L s = 0 := by
@@ -204,7 +206,7 @@ theorem modulePullbackSections_eq_zero_iff_exists_comp_eq_zeroScheme
         g ≫ ObjectProperty.homMk (zeroScheme B S hS X L s).val.ι = f := by
   obtain ⟨Z, hZ⟩ := exists_definingIdealAt_eq_sectionEvaluationIdealAt_of_isInvertible B S hS X L
     s hinv
-  have hqc : L.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertible B S hS X L hinv
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite L) := isQuasicoherentOnSite_of_isInvertible B S hS X L hinv
   rw [exists_comp_eq_iff_forall_chartDiagram_definingIdealAt_le]
   constructor
   · intro h0 d hU hV
@@ -284,8 +286,8 @@ theorem sectionsMap_modulePullbackCompIso_modulePullbackSections
       modulePullbackSections B S hS (a ≫ b) M σ := by
   -- agreement over the chart of an affine chart diagram over `a`
   have hd : ∀ d : ChartDiagram B S hS X'.obj Y.obj a.hom,
-      IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
       (SheafOfModules.sectionsMap ((modulePullbackCompIso B S hS a b).hom.app M)
           (modulePullbackSections B S hS a ((modulePullback B S hS b).obj M)
             (modulePullbackSections B S hS b M σ))).val (op d.U) =
@@ -408,3 +410,4 @@ theorem zeroScheme_modulePullbackSections (X Y : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

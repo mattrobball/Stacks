@@ -108,8 +108,8 @@ Tags covered: none.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -148,7 +148,7 @@ open Stacks.EtaleCohomology.SmallEtaleLimitCohomology (conePi transportLeg)
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (D : Iᵒᵖ ⥤ Scheme.{max u v}) (c : Cone D)
-  (B : BigEtaleSite.{max u v})
+  (B : AlgebraicGeometry.BigEtaleSite.{max u v})
   (hD : ∀ i, B.Contains (D.obj i)) (hX : B.Contains c.pt) (hc : IsLimit c)
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
 
@@ -159,7 +159,7 @@ object of Mathlib's small étale site there.** `transitionBaseChangeOpensIso` at
 whose preimage is again `⊤`, followed by `Stacks.EtaleCohomology.opensToEtaleTopIso`. -/
 def transitionBaseChangeTopIso {i₀ : (sys D c B hD hX hc).I}
     {n : (sys D c B hD hX hc).I} (a : n ⟶ i₀) :
-    (SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
         (transitionBaseChangeEtaleObj D c B hD hX hc
           (opensEtaleObj B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _) ⊤) a) ≅
       Scheme.Etale.mk (𝟙 (D.obj (levelIndex D c B hD hX hc n))) :=
@@ -170,7 +170,7 @@ def transitionBaseChangeTopIso {i₀ : (sys D c B hD hX hc).I}
 of Mathlib's small étale site of the limit.** `toLimitBaseChangeOpensIso` at the open `⊤`, whose
 preimage is again `⊤`, followed by `Stacks.EtaleCohomology.opensToEtaleTopIso`. -/
 def toLimitBaseChangeTopIso {i₀ : (sys D c B hD hX hc).I} :
-    (SmallEtale.toEtaleSite B c.pt hX).obj
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B c.pt hX).obj
         (toLimitBaseChangeEtaleObj D c B hD hX hc
           (opensEtaleObj B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _) ⊤)) ≅
       Scheme.Etale.mk (𝟙 c.pt) :=
@@ -209,48 +209,48 @@ Nothing is assumed beyond the `Mono` on `V₀`, which the covering datum does no
 its consumer discharges; no identity law on the system is used or available. -/
 theorem levelDirTransition_restrict_eq_zero_of_eq_on_datum
     {i₀ : (sys D c B hD hX hc).I}
-    {V₀ : SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
+    {V₀ : AlgebraicGeometry.SmallEtale B (D.obj (levelIndex D c B hD hX hc i₀)) (hD _)}
     (hV₀ : Mono (B.inclusion.map V₀.obj.hom))
     (E : OneHypercoverDatum D c B hD hX hc i₀ V₀)
     {n m : (sys D c B hD hX hc).I} (a : n ⟶ i₀) (b : m ⟶ n)
     (t : ToType ((F.obj (levelIndex D c B hD hX hc n)).obj.obj
-      (op ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
+      (op ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
         (transitionBaseChangeEtaleObj D c B hD hX hc V₀ a)))))
     (hk : ∀ k : E.κ',
       (levelCocycleMap D c B hD hX hc F b).app
           (op (((sys D c B hD hX hc).u a).obj (E.W₀ k)))
           ((F.obj (levelIndex D c B hD hX hc n)).obj.map
-            ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
+            ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
               (E.fVn n a k)).op t) = 0) :
     (F.obj (levelIndex D c B hD hX hc m)).obj.map
         (transitionBaseChangeEtaleObjIso D c B hD hX hc V₀ a b).hom.op
         ((levelDirTransition D c B hD hX hc F b).hom.app
-          (op ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
+          (op ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
             (transitionBaseChangeEtaleObj D c B hD hX hc V₀ a))) t) = 0 := by
   have hsheaf : Presheaf.IsSheaf
-      (SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc m)) (hD _))
+      (AlgebraicGeometry.SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc m)) (hD _))
       ((levelAmbientSheaf D c B hD hX hc F m).obj ⋙ forget AddCommGrpCat.{max u v + 1}) :=
-    ((sheafCompose (SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc m)) (hD _))
+    ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B (D.obj (levelIndex D c B hD hX hc m)) (hD _))
       (forget AddCommGrpCat.{max u v + 1})).obj (levelAmbientSheaf D c B hD hX hc F m)).property
   refine Stacks.WeakSites.ColimitGlobalSections.sectionOver_eq_of_eq_on_oneHypercoverOf
     (E.isLevelDatum m (b ≫ a)) hsheaf (fun k => ?_)
   have hpin := levelCocycleMap_app_apply D c B hD hX hc F b
     (((sys D c B hD hX hc).u a).obj (E.W₀ k))
-    ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
+    ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
       (E.fVn n a k)) t
   have hmerge := presheafMap_op_apply_eq_of_comp_eq (F.obj (levelIndex D c B hD hX hc m)).obj
-    ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc m)) (hD _)).map
+    ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc m)) (hD _)).map
       (E.fVn m (b ≫ a) k))
     (transitionBaseChangeEtaleObjIso D c B hD hX hc V₀ a b).hom
     ((levelEtaleSite D c B hD hX hc m).map
       (eqToHom (Functor.congr_obj ((sys D c B hD hX hc).comp b a) (E.W₀ k))))
     ((levelTransitionIso D c B hD hX hc b).hom.app (((sys D c B hD hX hc).u a).obj (E.W₀ k)))
     ((smallEtaleBaseChange (transitionScheme D c B hD hX hc b)).map
-      ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
+      ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
         (E.fVn n a k)))
     (toEtaleSite_map_fVn_comp_transitionBaseChangeEtaleObjIso_hom D c B hD hX hc hV₀ E a b k)
     ((levelDirTransition D c B hD hX hc F b).hom.app
-      (op ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
+      (op ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
         (transitionBaseChangeEtaleObj D c B hD hX hc V₀ a))) t)
   exact (hmerge.trans (hom_apply_eq_zero _ (hpin.symm.trans (hk k)))).trans
     (hom_apply_eq_zero _ rfl).symm
@@ -378,7 +378,7 @@ theorem exists_levelDirTransition_top_eq_zero
       (levelCocycleMap D c B hD hX hc F b).app
         (op (((sys D c B hD hX hc).u (𝟙 n)).obj (E.W₀ k)))
         ((F.obj (levelIndex D c B hD hX hc n)).obj.map
-          ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
+          ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).map
             (E.fVn n (𝟙 n) k)).op
           ((F.obj (levelIndex D c B hD hX hc n)).obj.map
             (transitionBaseChangeTopIso D c B hD hX hc (𝟙 n)).hom.op s₀)) = 0 := fun k =>
@@ -387,7 +387,7 @@ theorem exists_levelDirTransition_top_eq_zero
     (𝟙 n) b ((F.obj (levelIndex D c B hD hX hc n)).obj.map
       (transitionBaseChangeTopIso D c B hD hX hc (𝟙 n)).hom.op s₀) hk
   have hnat2 : (levelDirTransition D c B hD hX hc F b).hom.app
-        (op ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
+        (op ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
           (transitionBaseChangeEtaleObj D c B hD hX hc
             (opensEtaleObj B (D.obj (levelIndex D c B hD hX hc n)) (hD _) ⊤) (𝟙 n))))
         ((F.obj (levelIndex D c B hD hX hc n)).obj.map
@@ -405,7 +405,7 @@ theorem exists_levelDirTransition_top_eq_zero
         ((F.obj (levelIndex D c B hD hX hc n)).obj.map
           (transitionBaseChangeTopIso D c B hD hX hc (𝟙 n)).hom.op)
         ((levelDirTransition D c B hD hX hc F b).hom.app
-          (op ((SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
+          (op ((AlgebraicGeometry.SmallEtale.toEtaleSite B (D.obj (levelIndex D c B hD hX hc n)) (hD _)).obj
             (transitionBaseChangeEtaleObj D c B hD hX hc
               (opensEtaleObj B (D.obj (levelIndex D c B hD hX hc n)) (hD _) ⊤) (𝟙 n)))))
         s₀).symm.trans
@@ -560,7 +560,7 @@ end DegreeZeroCocone
 section Main
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (D : Iᵒᵖ ⥤ Scheme.{max u v}) (c : Cone D) (B : BigEtaleSite.{max u v})
+  (D : Iᵒᵖ ⥤ Scheme.{max u v}) (c : Cone D) (B : AlgebraicGeometry.BigEtaleSite.{max u v})
   (hD : ∀ i, B.Contains (D.obj i)) (hX : B.Contains c.pt) (hc : IsLimit c)
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
   [∀ i : Iᵒᵖ, CompactSpace (D.obj i)] [∀ i : Iᵒᵖ, QuasiSeparatedSpace (D.obj i)]

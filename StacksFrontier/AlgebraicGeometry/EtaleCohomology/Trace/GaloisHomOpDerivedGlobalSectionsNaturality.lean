@@ -265,15 +265,15 @@ theorem rightDerivedFunctorPlusSingleIsoOfAcyclic_hom_naturality_of_isRightCance
     [R'.IsStrictlyGE n₀]
     (q : (HomologicalComplex.single C (@ComplexShape.up ℤ _ hc _) 0).obj A ⟶ R) [hq : QuasiIso q]
     (q' : (HomologicalComplex.single C (@ComplexShape.up ℤ _ hc _) 0).obj A' ⟶ R')
-    [hq' : QuasiIso q'] (hR : ∀ n, G.rightAcyclic (R.X n)) (hR' : ∀ n, G.rightAcyclic (R'.X n))
+    [hq' : QuasiIso q'] (hR : ∀ n, (CategoryTheory.Functor.rightAcyclic G (R.X n))) (hR' : ∀ n, (CategoryTheory.Functor.rightAcyclic G (R'.X n)))
     (g : R ⟶ R')
     (hg : q ≫ g = (HomologicalComplex.single C (@ComplexShape.up ℤ _ hc _) 0).map a ≫ q') :
     DerivedCategory.Q.map ((G.mapHomologicalComplex (@ComplexShape.up ℤ _ hc _)).map g) ≫
-        (G.rightDerivedFunctorPlusSingleIsoOfAcyclic A' R' n₀ q' hR').hom =
-      (G.rightDerivedFunctorPlusSingleIsoOfAcyclic A R n₀ q hR).hom ≫
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusSingleIsoOfAcyclic G A' R' n₀ q' hR')).hom =
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusSingleIsoOfAcyclic G A R n₀ q hR)).hom ≫
         DerivedCategory.Plus.ι.map
           (G.rightDerivedFunctorPlus.map ((DerivedCategory.Plus.singleFunctor C 0).map a)) :=
-  Functor.rightDerivedFunctorPlusSingleIsoOfAcyclic_hom_naturality G a R R' n₀ q q' hR hR' g hg
+  CategoryTheory.Functor.rightDerivedFunctorPlusSingleIsoOfAcyclic_hom_naturality G a R R' n₀ q q' hR hR' g hg
 
 section Derived
 

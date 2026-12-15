@@ -50,9 +50,10 @@ is an associativity of three structure maps.
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry
 
 universe u
 
@@ -100,3 +101,4 @@ def componentRingedTwoIso {m n : SimplexCategory} (φ : m ⟶ n) :
 end CategoryTheory.SimplicialSiteSituation.RingedAugmentation
 
 end
+end Stacks

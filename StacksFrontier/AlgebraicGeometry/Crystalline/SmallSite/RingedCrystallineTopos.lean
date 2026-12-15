@@ -38,6 +38,7 @@ base change map of [Stacks, Tag 07A7] exist for morphisms between them.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,7 +51,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -76,7 +77,7 @@ def commStructureSheafULift : Sheaf (smallTopology S) CommRingCat.{u + 1} :=
 
 /-- **The crystalline topos `(X/S)_cris` as a ringed topos**: the small crystalline site with the
 structure sheaf `𝒪_{X/S}`, its sections raised to the universe `u + 1` of the topos. -/
-abbrev crisRingedTopos : RingedSite.{u + 1, u, u + 1} :=
+abbrev crisRingedTopos : AlgebraicGeometry.RingedSite.{u + 1, u, u + 1} :=
   ⟨CrystallineThickening S, smallTopology S, commStructureSheafULift S⟩
 
 /-- The sheaf of rings underlying the structure sheaf of `crisRingedTopos` is
@@ -117,7 +118,7 @@ def zariskiStructureSheafULift :
 
 /-- **The small Zariski topos of `Z` as a ringed topos**, at the universe `u + 1` of sheaves of
 sets: the opens of `Z` with `𝒪_Z`, its sections raised to `u + 1`. -/
-abbrev zariskiRingedTopos : RingedSite.{u, u, u + 1} :=
+abbrev zariskiRingedTopos : AlgebraicGeometry.RingedSite.{u, u, u + 1} :=
   ⟨Opens Z.carrier, Opens.grothendieckTopology Z.carrier, zariskiStructureSheafULift Z⟩
 
 /-! ### The instances the derived functors of ringed topoi need -/
@@ -134,7 +135,7 @@ attribute [local instance] Crystalline.GlobalCrystallineSituation.SmallSite.abel
 /-- Abelian sheaves on the opens of `Z` admit sheafification at the universe `u + 1`. -/
 theorem hasSheafify_zariskiRingedTopos_addCommGrpCat :
     HasSheafify (zariskiRingedTopos Z).J AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
 
 attribute [local instance]
   Crystalline.GlobalCrystallineSituation.SmallSite.hasSheafify_zariskiRingedTopos_addCommGrpCat
@@ -143,7 +144,7 @@ attribute [local instance]
 morphisms. -/
 theorem wEqualsLocallyBijective_zariskiRingedTopos :
     (zariskiRingedTopos Z).J.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
 
 attribute [local instance]
   Crystalline.GlobalCrystallineSituation.SmallSite.wEqualsLocallyBijective_zariskiRingedTopos
@@ -167,7 +168,7 @@ topoi is `StacksZariskiSite.opensMapMorphismOfTopoi`, whose direct image is rest
 it is read in the direct image of sheaves of commutative rings through
 `Stacks.Sheaves.ToposPullback.restrictionCommRingIso`, which is the identity on sections. -/
 def zariskiRingedHom {Z' : Scheme.{u}} (φ : Z ⟶ Z') :
-    RingedToposHom (zariskiRingedTopos Z) (zariskiRingedTopos Z') where
+    AlgebraicGeometry.RingedToposHom (zariskiRingedTopos Z) (zariskiRingedTopos Z') where
   toToposHom := StacksZariskiSite.opensMapMorphismOfTopoi φ.base
   fSharp :=
     (ObjectProperty.homMk
@@ -184,3 +185,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

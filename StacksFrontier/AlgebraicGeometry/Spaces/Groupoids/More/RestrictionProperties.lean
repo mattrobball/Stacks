@@ -68,15 +68,17 @@ are assembled here, the algebraicity hypotheses being supplied by the objects th
 * [Stacks Project, Tag 04RP](https://stacks.math.columbia.edu/tag/04RP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being locally of finite type, as a property of morphisms of the category of algebraic
 spaces over `S`, is stable under composition. This is
@@ -102,8 +104,9 @@ private instance isLocallyOfFinitePresentation_isStableUnderComposition :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (Q : MorphismProperty (AlgebraicSpaces C S hS))
   [Q.IsStableUnderBaseChange] [Q.IsStableUnderComposition]
   (G : GroupoidInAlgebraicSpaces C S hS B) {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -223,3 +226,4 @@ theorem isFlat_restrict_target (ht : Space.IsFlat C S hS G.target.hom)
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

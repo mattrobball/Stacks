@@ -41,43 +41,45 @@ over `V` and a small étale neighbourhood of `z` whose chart scheme is the base 
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Factoring a field-valued point through the residue field -/
 
 /-- A morphism from the spectrum of a field factors through the residue field at its image
 point. -/
-theorem exists_specResidueField_factorization {V : Scheme.{u}} {K : Type u} [Field K]
-    (s : Spec (.of K) ⟶ V) :
+theorem exists_specResidueField_factorization {V : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (s : AlgebraicGeometry.Spec (.of K) ⟶ V) :
     ∃ (v : V) (φ : V.residueField v ⟶ CommRingCat.of K),
-      Spec.map φ ≫ V.fromSpecResidueField v = s ∧ v = s (IsLocalRing.closedPoint K) :=
-  ⟨(Scheme.SpecToEquivOfField K V s).1, (Scheme.SpecToEquivOfField K V s).2,
-    (Scheme.SpecToEquivOfField K V).symm_apply_apply s,
-    Scheme.SpecToEquivOfField_apply_fst K V s⟩
+      AlgebraicGeometry.Spec.map φ ≫ V.fromSpecResidueField v = s ∧ v = s (IsLocalRing.closedPoint K) :=
+  ⟨(AlgebraicGeometry.Scheme.SpecToEquivOfField K V s).1, (AlgebraicGeometry.Scheme.SpecToEquivOfField K V s).2,
+    (AlgebraicGeometry.Scheme.SpecToEquivOfField K V).symm_apply_apply s,
+    AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst K V s⟩
 
 /-- Let `g : U ⟶ V` be a morphism of schemes and let `s : Spec K ⟶ V` be a point of the target
 over a field, factored through the residue field at `v` as `Spec.map φ` followed by
 `Spec κ(v) ⟶ V`. Then the base change `U_v ×_{Spec κ(v)} Spec K` of the fibre of `g` at `v`
 along `φ` is the fibre product `U ×_V Spec K`. -/
 @[ega "I 3.6.4" "special case"]
-theorem isPullback_fiberBaseChange {U V : Scheme.{u}} (g : U ⟶ V) (v : V)
+theorem isPullback_fiberBaseChange {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V) (v : V)
     {K : Type u} [Field K] (φ : V.residueField v ⟶ CommRingCat.of K)
-    (s : Spec (.of K) ⟶ V) (hs : Spec.map φ ≫ V.fromSpecResidueField v = s) :
-    IsPullback (pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ) ≫ g.fiberι v)
-      (pullback.snd (g.fiberToSpecResidueField v) (Spec.map φ)) g s := by
+    (s : AlgebraicGeometry.Spec (.of K) ⟶ V) (hs : AlgebraicGeometry.Spec.map φ ≫ V.fromSpecResidueField v = s) :
+    IsPullback (pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ) ≫ g.fiberι v)
+      (pullback.snd (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)) g s := by
   rw [← hs]
-  exact (IsPullback.of_hasPullback (g.fiberToSpecResidueField v) (Spec.map φ)).paste_horiz
+  exact (IsPullback.of_hasPullback (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)).paste_horiz
     (IsPullback.of_hasPullback g (V.fromSpecResidueField v))
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `X ⟶ Y` be a morphism of presheaves on the big fppf site of `S` with `X` and `Y`
 algebraic spaces, let `q : V ⟶ Y` be a scheme chart of the target which is surjective and étale
@@ -96,12 +98,12 @@ theorem exists_smallEtaleNeighborhood_fiberBaseChange
     (hF : IsAlgebraicSpace B S hS F) (gXY : X ⟶ Y)
     (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y)
     (hqS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hqE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
-    {k' : Type u} [Field k'] (hk' : B.Contains (Spec (.of k'))) (b' : Spec (.of k') ⟶ S)
+    {k' : Type u} [Field k'] (hk' : B.Contains (AlgebraicGeometry.Spec (.of k'))) (b' : AlgebraicGeometry.Spec (.of k') ⟶ S)
     (ρ : (Over.mk (⟨b'⟩ : B.obj hk' ⟶ B.obj hS) : BigFppfOver B S hS) ⟶ V)
     {ξ : F ⟶ X} {π : F ⟶ yoneda.obj (Over.mk (⟨b'⟩ : B.obj hk' ⟶ B.obj hS))}
     (sq : IsPullback ξ π gXY (yoneda.map ρ ≫ q))
@@ -111,16 +113,16 @@ theorem exists_smallEtaleNeighborhood_fiberBaseChange
       (v : (BigFppfOver.toScheme B S hS).obj V)
       (φ : ((BigFppfOver.toScheme B S hS).obj V).residueField v ⟶ CommRingCat.of k'),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) aX ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) aX ∧
       yoneda.map gUV ≫ q = aX ≫ gXY ∧
       v = (BigFppfOver.toScheme B S hS).map ρ (IsLocalRing.closedPoint k') ∧
       Nonempty (chartScheme N.chart ≅
         pullback (((BigFppfOver.toScheme B S hS).map gUV).fiberToSpecResidueField v)
-          (Spec.map φ)) := by
+          (AlgebraicGeometry.Spec.map φ)) := by
   have hP : IsAlgebraicSpace B S hS (pullback gXY q) :=
     isAlgebraicSpace_pullback B S hS gXY q hX (isAlgebraicSpace_yoneda B S hS V) hY
   obtain ⟨U, a, haSurj, haEtale⟩ := hP.exists_atlas
@@ -135,41 +137,41 @@ theorem exists_smallEtaleNeighborhood_fiberBaseChange
     exact (IsPullback.of_hasPullback gUV ρ).map yoneda
   have sqchart := (IsPullback.of_right' hW.flip sq'.flip).flip
   have hchartEtale := (MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sqchart haEtale
   have hchartSurj := (MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sqchart haSurj
   obtain ⟨⟨N, hN⟩⟩ := exists_pointed_smallEtaleNeighborhood B S hS F hF z _ hchartSurj
     hchartEtale
   have hfstSurj := (MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sqP.flip hqS
   have hfstEtale := (MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sqP.flip hqE
   have _ : MorphismProperty.IsStableUnderComposition
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) := surjective_isStableUnderComposition.{u}
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := surjective_isStableUnderComposition.{u}
   have _ : MorphismProperty.IsStableUnderComposition
-      (@Etale.{u} : MorphismProperty Scheme.{u}) := etale_isStableUnderComposition.{u}
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := etale_isStableUnderComposition.{u}
   have _ : MorphismProperty.IsStableUnderComposition
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   have _ : MorphismProperty.IsStableUnderComposition
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   have _ : MorphismProperty.IsStableUnderComposition
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) :=
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.relative_isStableUnderComposition _
   have _ : MorphismProperty.IsStableUnderComposition
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.relative_isStableUnderComposition _
   have hpres := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  let s : Spec (.of k') ⟶ (BigFppfOver.toScheme B S hS).obj V :=
+  let s : AlgebraicGeometry.Spec (.of k') ⟶ (BigFppfOver.toScheme B S hS).obj V :=
     (BigFppfOver.toScheme B S hS).map ρ
   obtain ⟨v, φ, hs, hv⟩ := exists_specResidueField_factorization s
   exact ⟨U, gUV, a ≫ pullback.fst gXY q, N, v, φ,
@@ -185,3 +187,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

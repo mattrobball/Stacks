@@ -123,25 +123,27 @@ that it cannot find a pattern the goal displays.
 * [Stacks Project, Tag 04G2](https://stacks.math.columbia.edu/tag/04G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local irreducible] modulePullback modulePullbackCompIso modulePushforward
   modulePushforwardCompIso modulePushforwardFactoredCompIso representedSmallEtaleEquivalence
   representedSmallEtaleModuleEquivalence representedAssociatedModulePullbackIso
   representedModuleObjPullbackIso representedModulePushforwardSquareIso
   smallBaseChange structureSheaf structureSheaf' structurePresheaf
-  _root_.AlgebraicGeometry.SmallEtale.associatedModule
+  SmallEtale.associatedModule
   _root_.AlgebraicGeometry.Scheme.Modules.pullback
   _root_.AlgebraicGeometry.Scheme.Modules.pullbackComp
   _root_.AlgebraicGeometry.Scheme.Modules.pullbackId
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (T : BigFppfOver B S hS) (h : yoneda.relativelyRepresentable (yoneda.map (𝟙 T)))
 
 /-- The transport at the identity of the site does not depend on whether the identity is
@@ -161,17 +163,17 @@ theorem representedAssociatedModulePullbackIso_comp_id
     (modulePullback B S hS (representedSpaceMap B S hS (𝟙 T))).map
           (representedAssociatedModulePullbackIso B S hS (𝟙 T) h 𝓕).hom ≫
         (representedAssociatedModulePullbackIso B S hS (𝟙 T) h
-            ((Scheme.Modules.pullback
+            ((AlgebraicGeometry.Scheme.Modules.pullback
               (B.inclusion.map (Over.Hom.left (𝟙 T)))).obj 𝓕)).hom ≫
           (representedSmallEtaleModuleEquivalence B S hS T).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
-              ((Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 T)))
+              ((AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 T)))
                 (B.inclusion.map (Over.Hom.left (𝟙 T)))).hom.app 𝓕)) =
       (modulePullbackCompIso B S hS (representedSpaceMap B S hS (𝟙 T))
             (representedSpaceMap B S hS (𝟙 T))).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕)) ≫
         (representedAssociatedModulePullbackIso B S hS (𝟙 T) h 𝓕).hom :=
   (representedAssociatedModulePullbackIso_comp B S hS (𝟙 T) (𝟙 T) h h h 𝓕).trans
@@ -184,22 +186,22 @@ associated module, is the transport there followed by the associated module of t
 unit law.  No unit law of [Stacks Project, Tag 03LU] enters. -/
 theorem map_representedAssociatedModulePullbackIso_id
     (hn : ∀ 𝓖 : ((BigFppfOver.toScheme B S hS).obj T).Modules,
-      (Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 T)))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 T)))
             (B.inclusion.map (Over.Hom.left (𝟙 T)))).hom.app 𝓖 =
-        (Scheme.Modules.pullback (B.inclusion.map (Over.Hom.left (𝟙 T)))).map
-          ((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓖))
+        (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (Over.Hom.left (𝟙 T)))).map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓖))
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj T).Modules) :
     (modulePullback B S hS (representedSpaceMap B S hS (𝟙 T))).map
         ((representedAssociatedModulePullbackIso B S hS (𝟙 T) h 𝓕).hom ≫
           (representedSmallEtaleModuleEquivalence B S hS T).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
-              ((Scheme.Modules.pullbackId
+              ((AlgebraicGeometry.Scheme.Modules.pullbackId
                 ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓕))) =
       (modulePullbackCompIso B S hS (representedSpaceMap B S hS (𝟙 T))
             (representedSpaceMap B S hS (𝟙 T))).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕)) :=
     by
   have hcoc := representedAssociatedModulePullbackIso_comp_id B S hS T h 𝓕
@@ -208,27 +210,27 @@ theorem map_representedAssociatedModulePullbackIso_id
     (modulePullback B S hS (representedSpaceMap B S hS (𝟙 T)))
     (representedAssociatedModulePullbackIso B S hS (𝟙 T) h 𝓕)
     ((representedSmallEtaleModuleEquivalence B S hS T).functor.map
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
-        ((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓕)))
+        ((AlgebraicGeometry.Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓕)))
     (representedAssociatedModulePullbackIso B S hS (𝟙 T) h
-      ((Scheme.Modules.pullback (B.inclusion.map (Over.Hom.left (𝟙 T)))).obj 𝓕)).hom
+      ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (Over.Hom.left (𝟙 T)))).obj 𝓕)).hom
     ((representedSmallEtaleModuleEquivalence B S hS T).functor.map
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
-        ((Scheme.Modules.pullback (B.inclusion.map (Over.Hom.left (𝟙 T)))).map
-          ((Scheme.Modules.pullbackId
+        ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (Over.Hom.left (𝟙 T)))).map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackId
             ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓕))))
     ((modulePullbackCompIso B S hS (representedSpaceMap B S hS (𝟙 T))
           (representedSpaceMap B S hS (𝟙 T))).hom.app
       ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj (
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕)))
     hcoc
     (representedAssociatedModulePullbackIso_naturality B S hS (𝟙 T) h
-      (𝓕 := (Scheme.Modules.pullback
+      (𝓕 := (AlgebraicGeometry.Scheme.Modules.pullback
         (B.inclusion.map (Over.Hom.left (𝟙 T)))).obj 𝓕) (𝓖 := 𝓕)
-      ((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓕))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓕))
 /-- **The identity-vertical bridge: the transport of the inverse image at the identity of the
 site.**  Given the unit law `hm` of [Stacks Project, Tag 03LU] at the represented identity and the
 unit law `hn` of the Zariski inverse image, the transport of the inverse image at the identity of
@@ -246,10 +248,10 @@ theorem representedAssociatedModulePullbackIso_id_of_unitLaws
                 AlgebraicSpaces B S hS)).hom.app
           ((modulePullback B S hS (representedSpaceMap B S hS (𝟙 T))).obj Z))
     (hn : ∀ 𝓖 : ((BigFppfOver.toScheme B S hS).obj T).Modules,
-      (Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 T)))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 T)))
             (B.inclusion.map (Over.Hom.left (𝟙 T)))).hom.app 𝓖 =
-        (Scheme.Modules.pullback (B.inclusion.map (Over.Hom.left (𝟙 T)))).map
-          ((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓖))
+        (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map (Over.Hom.left (𝟙 T)))).map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓖))
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj T).Modules) :
     (representedAssociatedModulePullbackIso B S hS (𝟙 T) h 𝓕).hom =
       (eqToIso (congrArg (modulePullback B S hS) (representedSpaceMap_id B S hS T)) ≪≫
@@ -257,12 +259,12 @@ theorem representedAssociatedModulePullbackIso_id_of_unitLaws
               (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ :
                 AlgebraicSpaces B S hS)).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj (
-            (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕)) ≫
         (representedSmallEtaleModuleEquivalence B S hS T).functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
-            ((Scheme.Modules.pullbackId
+            ((AlgebraicGeometry.Scheme.Modules.pullbackId
               ((BigFppfOver.toScheme B S hS).obj T)).inv.app 𝓕)) :=
   Stacks.CategoryTheory.eq_app_comp_of_map_comp_eq
     (modulePullback B S hS (representedSpaceMap B S hS (𝟙 T)))
@@ -271,22 +273,22 @@ theorem representedAssociatedModulePullbackIso_id_of_unitLaws
         (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS))
     (representedAssociatedModulePullbackIso B S hS (𝟙 T) h 𝓕)
     ((representedSmallEtaleModuleEquivalence B S hS T).functor.map
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
-        ((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓕)))
+        ((AlgebraicGeometry.Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).hom.app 𝓕)))
     ((representedSmallEtaleModuleEquivalence B S hS T).functor.map
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
-        ((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).inv.app 𝓕)))
+        ((AlgebraicGeometry.Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj T)).inv.app 𝓕)))
     (Stacks.CategoryTheory.map_map_comp_eq_id
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
       (representedSmallEtaleModuleEquivalence B S hS T).functor _ _
-      ((Scheme.Modules.pullbackId
+      ((AlgebraicGeometry.Scheme.Modules.pullbackId
         ((BigFppfOver.toScheme B S hS).obj T)).hom_inv_id_app 𝓕))
     ((map_representedAssociatedModulePullbackIso_id B S hS T h hn 𝓕).trans
       (hm ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj (
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕))))
 
 /-- **The unit law `hm` of [Stacks Project, Tag 03LU] at the represented identity.**  The
@@ -344,12 +346,12 @@ theorem representedAssociatedModulePullbackIso_id
               (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ :
                 AlgebraicSpaces B S hS)).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj (
-            (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕)) ≫
         (representedSmallEtaleModuleEquivalence B S hS T).functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
-            ((Scheme.Modules.pullbackId
+            ((AlgebraicGeometry.Scheme.Modules.pullbackId
               ((BigFppfOver.toScheme B S hS).obj T)).inv.app 𝓕)) :=
   representedAssociatedModulePullbackIso_id_of_unitLaws B S hS T h
     (modulePullbackCompIso_hom_app_representedSpaceMap_id B S hS T)
@@ -359,3 +361,4 @@ theorem representedAssociatedModulePullbackIso_id
 end AlgebraicGeometry.Space
 
 end
+end Stacks

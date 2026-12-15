@@ -30,9 +30,10 @@ of `M` at one element of `A`.
 * [Stacks Project, Tag 0EEU](https://stacks.math.columbia.edu/tag/0EEU)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -46,7 +47,7 @@ end
 
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated MonoidalCategory
 
 open scoped ZeroObject
 
@@ -116,7 +117,7 @@ private theorem tor_tensor_flat_proZero
     ∃ c : ℕ, 0 < c ∧ ∀ n : ℕ, c ≤ n →
       ((Tor (ModuleCat.{u} A) i).obj (M ⊗ N)).map
         (torProZeroTransition I (Nat.sub_le n c)) = 0 := by
-  obtain ⟨c, hc, h⟩ := _root_.tor_pro_zero I M hi
+  obtain ⟨c, hc, h⟩ := tor_pro_zero I M hi
   refine ⟨c, hc, fun n hn => ?_⟩
   let e := torTensorFlatIso M N i
   have he := congrArg (fun k => k ≫ e.inv.app (torProZeroQuot I (n - c)))
@@ -389,7 +390,7 @@ end
 
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -407,9 +408,9 @@ public theorem derivedCompletion_iso_adicCompletion_of_finite_tensor_flat_and_lo
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} A))] :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
       fun K ↦ IsDerivedComplete I K
-    ∀ (L : Functor (DerivedCategory (ModuleCat.{u} A)) P.FullSubcategory),
+    ∀ (L : CategoryTheory.Functor (DerivedCategory (ModuleCat.{u} A)) P.FullSubcategory),
     Nonempty (L ⊣ P.ι) →
-    (∀ K, IsDerivedLimit
+    (∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit
       (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙ T.tensor.obj K)
       ((L ⋙ P.ι).obj K)) →
     let isUsual (Q : Type u) [AddCommGroup Q] [Module A Q] : Prop :=
@@ -440,3 +441,4 @@ public theorem derivedCompletion_iso_adicCompletion_of_finite_tensor_flat_and_lo
 end AdicCompletionFlatTensor
 
 end
+end Stacks

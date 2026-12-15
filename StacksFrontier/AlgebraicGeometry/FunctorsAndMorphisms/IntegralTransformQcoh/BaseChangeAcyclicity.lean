@@ -76,10 +76,11 @@ Tag 0FZH is already stated.  Degrees are the natural numbers indexing
 * [Stacks Project, Tag 089W](https://stacks.math.columbia.edu/tag/089W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -140,7 +141,7 @@ direct image of a quasi-coherent module along `f` is the same as evaluating the 
 `(f × id_Y)^*K` and taking the direct image along `f × id_Y` (Tags 02KG, 0FZE). -/
 def integralTransformIntegrandSourceChangeIso (R : Type u) [CommRing R]
     (X X' Y : Over (Spec (.of R))) (f : X' ⟶ X) [IsAffineHom f.left]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     quasicoherentPushforward f.left ⋙ integralTransformIntegrand R X Y K ≅
       integralTransformIntegrand R X' Y (sourceChangeKernel R X X' Y f K) ⋙
         Scheme.Modules.pushforward (sourceChangeMap R X X' Y f) :=
@@ -148,15 +149,15 @@ def integralTransformIntegrandSourceChangeIso (R : Type u) [CommRing R]
       (baseChangeIsoOfFunctor (isPullback_sourceChangeMap R X X' Y f)
         (SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι (fun M => M.property))
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-        ⟨(pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
-          ((pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
-          ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))) ≪≫
+        ⟨(Limits.pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
+          ((Limits.pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
+          ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))) ≪≫
     Functor.isoWhiskerLeft
       ((SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι ⋙
         Scheme.Modules.pullback (pullback.fst X'.hom Y.hom) ⋙
           Scheme.Modules.pushforward (sourceChangeMap R X X' Y f))
       ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-        ((pullback X.hom Y.hom)).presheaf ((pullback X.hom Y.hom)).ringCatSheaf.property
+        ((Limits.pullback X.hom Y.hom)).presheaf ((Limits.pullback X.hom Y.hom)).ringCatSheaf.property
             (K.obj))) ≪≫
     projectionFormulaSourceIsoOfFunctor (sourceChangeMap R X X' Y f) K.obj K.property
       ((SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι ⋙
@@ -167,7 +168,7 @@ def integralTransformIntegrandSourceChangeIso (R : Type u) [CommRing R]
         ((SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι ⋙
           Scheme.Modules.pullback (pullback.fst X'.hom Y.hom))
         ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-          ((pullback X'.hom Y.hom)).presheaf ((pullback X'.hom Y.hom)).ringCatSheaf.property
+          ((Limits.pullback X'.hom Y.hom)).presheaf ((Limits.pullback X'.hom Y.hom)).ringCatSheaf.property
           (((Scheme.Modules.pullback (sourceChangeMap R X X' Y f)).obj K.obj)))).symm)
       (Scheme.Modules.pushforward (sourceChangeMap R X X' Y f))
 
@@ -175,7 +176,7 @@ def integralTransformIntegrandSourceChangeIso (R : Type u) [CommRing R]
 single quasi-coherent module. -/
 def integralTransformIntegrandSourceChangeObjIso (R : Type u) [CommRing R]
     (X X' Y : Over (Spec (.of R))) (f : X' ⟶ X) [IsAffineHom f.left]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (F : Scheme.QuasicoherentModules X'.left) :
     (integralTransformIntegrand R X Y K).obj ((quasicoherentPushforward f.left).obj F) ≅
       (Scheme.Modules.pushforward (sourceChangeMap R X X' Y f)).obj
@@ -253,7 +254,7 @@ the integrand of `(f × id_Y)^*K` has no positive higher direct images along the
 projection of `X' ×_R Y` either. -/
 theorem isZero_rightDerived_pushforward_sourceChangeKernel (R : Type u) [CommRing R]
     (X X' Y : Over (Spec (.of R))) (f : X' ⟶ X) [IsAffineHom f.left]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : integralTransformExactKernel R X Y K)
     (F : Scheme.QuasicoherentModules X'.left) (q : ℕ) (hq : 0 < q) :
     IsZero (((Scheme.Modules.pushforward (pullback.snd X'.hom Y.hom)).rightDerived q).obj
@@ -290,14 +291,14 @@ abbrev baseChangeSourceOverSnd (T X : Over (Spec (.of R))) :
 /-- **The projection `pr_{13} : (T ×_R X) ×_R Y ⟶ T ×_R Y`**, as the change of source of
 `T ×_R Y` along the projection `T ×_R X ⟶ T`. -/
 abbrev baseChangeTargetMap (T X Y : Over (Spec (.of R))) :
-    pullback (baseChangeSourceOver R T X).hom Y.hom ⟶ pullback T.hom Y.hom :=
+    Limits.pullback (baseChangeSourceOver R T X).hom Y.hom ⟶ Limits.pullback T.hom Y.hom :=
   sourceChangeMap R T (baseChangeSourceOver R T X) Y (baseChangeSourceOverFst R T X)
 
 /-- **The kernel `pr_{23}^*K` on `(T ×_R X) ×_R Y`**, the inverse image of a quasi-coherent
 kernel on `X ×_R Y` along the change of source given by the projection `T ×_R X ⟶ X`. -/
 abbrev baseChangeKernel (T X Y : Over (Spec (.of R)))
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
-    Scheme.QuasicoherentModules (pullback (baseChangeSourceOver R T X).hom Y.hom) :=
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
+    Scheme.QuasicoherentModules (Limits.pullback (baseChangeSourceOver R T X).hom Y.hom) :=
   sourceChangeKernel R X (baseChangeSourceOver R T X) Y (baseChangeSourceOverSnd R T X) K
 
 /-- An open subscheme of `T`, as a scheme over `R` through the structure morphism of `T`. -/
@@ -355,14 +356,14 @@ instance isOpenImmersion_baseChangeOpenSourceHom (T X : Over (Spec (.of R)))
 /-- **The open immersion `(U ×_R X) ×_R Y ⟶ (T ×_R X) ×_R Y`** induced by an open subscheme `U`
 of `T`. -/
 abbrev baseChangeOpenTripleMap (T X Y : Over (Spec (.of R))) (U : T.left.Opens) :
-    pullback (baseChangeSourceOver R (openSubOver R T U) X).hom Y.hom ⟶
-      pullback (baseChangeSourceOver R T X).hom Y.hom :=
+    Limits.pullback (baseChangeSourceOver R (openSubOver R T U) X).hom Y.hom ⟶
+      Limits.pullback (baseChangeSourceOver R T X).hom Y.hom :=
   sourceChangeMap R (baseChangeSourceOver R T X)
     (baseChangeSourceOver R (openSubOver R T U) X) Y (baseChangeOpenSourceHom R T X U)
 
 /-- **The open immersion `U ×_R Y ⟶ T ×_R Y`** induced by an open subscheme `U` of `T`. -/
 abbrev baseChangeOpenTargetMap (T Y : Over (Spec (.of R))) (U : T.left.Opens) :
-    pullback (openSubOver R T U).hom Y.hom ⟶ pullback T.hom Y.hom :=
+    Limits.pullback (openSubOver R T U).hom Y.hom ⟶ Limits.pullback T.hom Y.hom :=
   sourceChangeMap R T (openSubOver R T U) Y (openSubOverHom R T U)
 
 /-- The projection `U ×_R X ⟶ X` is the projection `T ×_R X ⟶ X` restricted to `U ×_R X`. -/
@@ -412,7 +413,7 @@ Inverse image along `(U ×_R X) ×_R Y ⟶ (T ×_R X) ×_R Y` commutes with the 
 (Tag 01CD), carries `pr_{23}^*K` to the corresponding kernel over `U` and carries `pr_{12}^*F`
 to `pr_{12}^*` of the restriction of `F`. -/
 def integrandBaseChangeOpenIso (T X Y : Over (Spec (.of R))) (U : T.left.Opens)
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (F : Scheme.QuasicoherentModules (baseChangeSourceOver R T X).left) :
     (Scheme.Modules.pullback (baseChangeOpenTripleMap R T X Y U)).obj
         ((integralTransformIntegrand R (baseChangeSourceOver R T X) Y
@@ -439,8 +440,8 @@ def integrandBaseChangeOpenIso (T X Y : Over (Spec (.of R))) (U : T.left.Opens)
             (baseChangeSourceOverSnd R T X))).app K.obj ≪≫
         (Scheme.Modules.pullbackCongr hsig).app K.obj)).app _ ≪≫
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-    ⟨(pullback (baseChangeSourceOver R (openSubOver R T U) X).hom Y.hom).presheaf,
-      (pullback (baseChangeSourceOver R (openSubOver R T U) X).hom
+    ⟨(Limits.pullback (baseChangeSourceOver R (openSubOver R T U) X).hom Y.hom).presheaf,
+      (Limits.pullback (baseChangeSourceOver R (openSubOver R T U) X).hom
         Y.hom).toRingedSpace.IsSheaf⟩).obj
         (baseChangeKernel R (openSubOver R T U) X Y K).obj).mapIso
     ((Scheme.Modules.pullbackComp (baseChangeOpenTripleMap R T X Y U)
@@ -472,10 +473,10 @@ projection.**  If the vanishing of `R ^q pr_{2,*}` on `(T ×_R X) ×_R Y` implie
 `R ^q pr_{13,*}` for quasi-coherent modules, then Tag 0FZI holds. -/
 private theorem isZero_rightDerived_pushforward_baseChangeKernel_of_reflects
     (T X Y : Over (Spec (.of R))) [IsAffineHom T.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : integralTransformExactKernel R X Y K)
     (F : Scheme.QuasicoherentModules (baseChangeSourceOver R T X).left) (q : ℕ) (hq : 0 < q)
-    (h : ∀ (M : (pullback (baseChangeSourceOver R T X).hom Y.hom).Modules) [M.IsQuasicoherent],
+    (h : ∀ (M : (Limits.pullback (baseChangeSourceOver R T X).hom Y.hom).Modules) [M.IsQuasicoherent],
       IsZero (((Scheme.Modules.pushforward
           (pullback.snd (baseChangeSourceOver R T X).hom Y.hom)).rightDerived q).obj M) →
         IsZero (((Scheme.Modules.pushforward (baseChangeTargetMap R T X Y)).rightDerived q).obj
@@ -500,7 +501,7 @@ part (2).  Then `R ^q pr_{13,*}(pr_{12}^*F ⊗ pr_{23}^*K) = 0` for every quasi-
 theorem isZero_rightDerived_pushforward_baseChangeKernel_of_isAffineHom_of_quasiCompact
     (T X Y : Over (Spec (.of R))) [IsAffineHom T.hom]
     [QuasiCompact X.hom] [QuasiSeparated X.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : integralTransformExactKernel R X Y K)
     (F : Scheme.QuasicoherentModules (baseChangeSourceOver R T X).left) (q : ℕ) (hq : 0 < q) :
     IsZero (((Scheme.Modules.pushforward (baseChangeTargetMap R T X Y)).rightDerived q).obj
@@ -529,7 +530,7 @@ every `q > 0`. -/
 @[stacks 0FZI "the positive higher direct images of pr_12^*F ⊗ pr_23^*K along pr_13 vanish"]
 theorem isZero_rightDerived_pushforward_baseChangeKernel (T X Y : Over (Spec (.of R)))
     [QuasiCompact X.hom] [QuasiSeparated X.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : integralTransformExactKernel R X Y K)
     (F : Scheme.QuasicoherentModules (baseChangeSourceOver R T X).left) (q : ℕ) (hq : 0 < q) :
     IsZero (((Scheme.Modules.pushforward (baseChangeTargetMap R T X Y)).rightDerived q).obj
@@ -591,7 +592,7 @@ quasi-coherent kernel on `X ×_R Y` satisfying the two conditions of Tag 0FZH pa
 theorem isZero_rightDerived_pushforward_baseChangeKernel_of_isAffineHom
     (T X Y : Over (Spec (.of R))) [IsAffineHom T.hom]
     (hrefl : PushforwardReflectsHigherDirectImageVanishingAlongAffine.{u})
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : integralTransformExactKernel R X Y K)
     (F : Scheme.QuasicoherentModules (baseChangeSourceOver R T X).left) (q : ℕ) (hq : 0 < q) :
     IsZero (((Scheme.Modules.pushforward (baseChangeTargetMap R T X Y)).rightDerived q).obj
@@ -617,7 +618,7 @@ structure BaseChangeAcyclicityInput (T X Y : Over (Spec (.of R))) : Prop where
   /-- The question of Tag 0FZI is local on `T`: it suffices to answer it over each affine open
   subscheme of `T`, after restricting the module there. -/
   vanishingLocalOnFirstFactor :
-    ∀ (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    ∀ (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
       (F : Scheme.QuasicoherentModules (baseChangeSourceOver R T X).left) (q : ℕ),
       (∀ U : T.left.affineOpens,
           IsZero (((Scheme.Modules.pushforward (baseChangeTargetMap R
@@ -633,3 +634,4 @@ structure BaseChangeAcyclicityInput (T X Y : Over (Spec (.of R))) : Prop where
 end AlgebraicGeometry
 
 end
+end Stacks

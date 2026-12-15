@@ -87,11 +87,11 @@ theorem isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule_specField (K :
     [Field K] {F : EtaleModules.{u, 0} Λ (Spec (.of K))} (hF : IsConstructibleEtaleModule Λ F) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (Spec (.of K)).smallEtaleTopology F := by
   have : IsNoetherianRing Λ := inferInstance
-  let B := BigEtaleSite.containing (Spec (.of K))
-  have hKB : B.Contains (Spec (.of K)) := BigEtaleSite.contains_containing _
+  let B := AlgebraicGeometry.BigEtaleSite.containing (Spec (.of K))
+  have hKB : B.Contains (Spec (.of K)) := AlgebraicGeometry.BigEtaleSite.contains_containing _
   have hc : IsBigSiteConstructibleEtaleModule B (B.obj _ hKB) Λ F :=
     (isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hKB _).1 hF
-  have : IsReduced (B.obj _ hKB).obj := inferInstanceAs (IsReduced (Spec (.of K)))
+  have : AlgebraicGeometry.IsReduced (B.obj _ hKB).obj := inferInstanceAs (AlgebraicGeometry.IsReduced (Spec (.of K)))
   obtain ⟨η, hη⟩ : (genericPoints (Spec (.of K))).Nonempty :=
     Set.ne_empty_iff_nonempty.1 fun he => Set.empty_ne_univ <| by
       simpa only [he, closure_empty] using genericPoints.closure (α := Spec (.of K))
@@ -117,18 +117,18 @@ omit [Fintype k] in
 /-- **`Hⁱ(Rf_! Λ)` is locally constant of finite type on `Spec k`**, `f : 𝔸¹_k ⟶ Spec k`: it is
 constructible (Tag 0GL0). -/
 theorem isFiniteTypeLocallyConstant_homology_derivedLowerShriek_tensorUnit_affineLine
-    (j : CompactificationOf (Over.mk 𝔸f)) (i : ℤ) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) (i : ℤ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (Spec (.of k)).smallEtaleTopology
       ((DerivedCategory.Plus.homologyFunctor _ i).obj ((derivedLowerShriek.{u, 0} 𝔸f j Λ).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj
           (𝟙_ (EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))))))) := by
   have : IsNoetherianRing Λ := inferInstance
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : LocallyOfFinitePresentation 𝔸f :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 ‹_›
-  let B' := BigEtaleSite.ofSet ({Spec (.of (Polynomial k)), Spec (.of k)} : Set Scheme.{u})
-  have hX : B'.Contains (Spec (.of (Polynomial k))) := BigEtaleSite.contains_ofSet _ (by simp)
-  have hY : B'.Contains (Spec (.of k)) := BigEtaleSite.contains_ofSet _ (by simp)
+  let B' := AlgebraicGeometry.BigEtaleSite.ofSet ({Spec (.of (Polynomial k)), Spec (.of k)} : Set Scheme.{u})
+  have hX : B'.Contains (Spec (.of (Polynomial k))) := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
+  have hY : B'.Contains (Spec (.of k)) := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
   have : CompactSpace (B'.obj _ hY).obj := inferInstanceAs (CompactSpace (Spec (.of k)))
   have : QuasiSeparatedSpace (B'.obj _ hY).obj :=
     inferInstanceAs (QuasiSeparatedSpace (Spec (.of k)))
@@ -152,7 +152,7 @@ attribute [local instance] etaleModuleInverseImageSheafPullbackMonoidal
 `pr : P ⟶ W` over a `k`-scheme `W`, for `M` étale-locally free of finite rank on `W`:
 `Hⁱ(R pr_!(pr⁻¹ M)) ≅ π_W⁻¹ Hⁱ(Rf_! Λ) ⊗ M` (projection formula and proper base change). -/
 theorem isFiniteTypeLocallyConstant_homology_derivedLowerShriek_inverseImage_affineLine
-    (j : CompactificationOf (Over.mk 𝔸f)) {W P : Scheme.{u}}
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) {W P : Scheme.{u}}
     (πW : W ⟶ Spec (.of k)) {T : P ⟶ Spec (.of (Polynomial k))} {pr : P ⟶ W}
     (sq : IsPullback T pr 𝔸f πW) (M : EtaleModules.{u, 0} Λ W)
     (hM : IsLocallyFreeEtaleModule Λ M) (i : ℤ) :
@@ -162,7 +162,7 @@ theorem isFiniteTypeLocallyConstant_homology_derivedLowerShriek_inverseImage_aff
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
             ((etaleModuleInverseImage.{u, 0} Λ pr).obj M)))) := by
   have : IsNoetherianRing Λ := inferInstance
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : LocallyOfFiniteType pr :=
     MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) sq inferInstance
   have : IsSeparated pr := MorphismProperty.of_isPullback (P := @IsSeparated) sq inferInstance
@@ -198,11 +198,11 @@ theorem isFiniteTypeLocallyConstant_homology_derivedLowerShriek_inverseImage_aff
   have := hg.1; have := hg.2.1; have := hg.2.2
   let eP := (derivedLowerShriekProjectionIso pr (j.baseChange sq) M hM).app (S.obj (𝟙_ _))
   let eL : S.obj ((I pr).obj M) ≅
-      (MonoidalCategory.tensorRight ((I pr).obj M)).mapDerivedCategoryPlus.obj (S.obj (𝟙_ _)) :=
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (MonoidalCategory.tensorRight ((I pr).obj M))).obj (S.obj (𝟙_ _)) :=
     S.mapIso (λ_ _).symm ≪≫
       ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
         (MonoidalCategory.tensorRight ((I pr).obj M)) 0).app _).symm
-  let eH : H.obj ((MonoidalCategory.tensorRight M).mapDerivedCategoryPlus.obj
+  let eH : H.obj ((CategoryTheory.Functor.mapDerivedCategoryPlus (MonoidalCategory.tensorRight M)).obj
         ((derivedLowerShriek.{u, 0} pr (j.baseChange sq) Λ).obj (S.obj (𝟙_ _)))) ≅
       H.obj ((derivedLowerShriek.{u, 0} pr (j.baseChange sq) Λ).obj (S.obj (𝟙_ _))) ⊗ M :=
     H.mapIso ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusIso
@@ -222,15 +222,15 @@ theorem isFiniteTypeLocallyConstant_homology_derivedLowerShriek_inverseImage_aff
   have := hE₂.2
   exact inferInstanceAs (Module.Finite Λ (TensorProduct Λ E₁ E₂))
 
-variable (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+variable (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- **`F' = H²(Φ(Φ(F[0])))` is locally constant of finite type** for `F` étale-locally free of
 finite rank on `𝔸¹_k`: `Φ(Φ(F[0])) ≅ R pr_!(pr⁻¹(ν⁻¹ F))` on the antidiagonal, an affine line over
 `𝔸¹_u` (Fourier inversion), and `ν⁻¹ F` is locally free. -/
 theorem isFiniteTypeLocallyConstant_homology_two_fourierTransform_comp (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     (i : ℤ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ

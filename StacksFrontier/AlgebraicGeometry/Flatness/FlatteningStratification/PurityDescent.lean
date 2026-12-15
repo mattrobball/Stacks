@@ -51,15 +51,17 @@ field of the corresponding prime of the tensor product of residue fields.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Points of equal schemes which correspond under transport along the equality of schemes are
 heterogeneously equal. -/
-private theorem point_heq {X Y : Scheme.{u}} (e : X = Y) (x : X) (y : Y) (h : e ▸ x = y) :
+private theorem point_heq {X Y : AlgebraicGeometry.Scheme.{u}} (e : X = Y) (x : X) (y : Y) (h : e ▸ x = y) :
     HEq x y := by
   cases e
   exact heq_of_eq h
@@ -67,7 +69,7 @@ private theorem point_heq {X Y : Scheme.{u}} (e : X = Y) (x : X) (y : Y) (h : e 
 /-- Being elementary transports along an identification of two étale neighbourhoods given by
 equalities of their bases, their base points and their schemes compatible with their structure
 morphisms and their distinguished points. -/
-private lemma etaleNeighborhood_isElementary_of_eq {S S' : Scheme.{u}} {s : S} {s' : S'}
+private lemma etaleNeighborhood_isElementary_of_eq {S S' : AlgebraicGeometry.Scheme.{u}} {s : S} {s' : S'}
     (U : EtaleNeighborhood S s) (V : EtaleNeighborhood S' s') (eS : S = S')
     (eT : U.scheme = V.scheme) (hf : U.toBase ≫ eqToHom eS = eqToHom eT ≫ V.toBase)
     (ht : eT ▸ U.point = V.point) (hs : eS ▸ s = s') (hV : V.IsElementary) : U.IsElementary := by
@@ -100,9 +102,9 @@ private theorem prePureSituation_eq_of_cast {P Q : PrePureSituation.{u}} (hS : P
 fibre of a pointed base change which is flat at its distinguished point. -/
 @[stacks 05J9 "flat_descend_pure"]
 public theorem isPureAlong_of_flatPointedBaseChange (H : FlatPointedBaseChangeSituation.{u})
-    (P' : PrePureSituation.{u}) (eS : P'.S = H.S') (eX : P'.X = pullback H.f H.g)
+    (P' : PrePureSituation.{u}) (eS : P'.S = H.S') (eX : P'.X = Limits.pullback H.f H.g)
     (hf : eqToHom eX.symm ≫ P'.f ≫ eqToHom eS = pullback.snd H.f H.g)
-    (hF : HEq P'.F ((Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F))
+    (hF : HEq P'.F ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F))
     (hs : eS ▸ P'.s = H.s') (hpure : IsPureAlong P') :
     IsPureAlong ({ S := H.S, X := H.X, f := H.f, F := H.F, s := H.s } :
       PrePureSituation.{u}) := by
@@ -111,23 +113,23 @@ public theorem isPureAlong_of_flatPointedBaseChange (H : FlatPointedBaseChangeSi
     exists_impurity_after_flatPointedBaseChange H D hImp
   have hRes : IsIso (D.g.residueFieldMap D.t) := by
     rwa [EtaleNeighborhood.isElementary_iff] at hElem
-  have : Etale D.g := hEtale
-  have : Etale (pullback.snd D.g H.g) := inferInstance
-  let z₁ : (pullback D.g H.g : Scheme).carrier := eT ▸ D₁.t
+  have : AlgebraicGeometry.Etale D.g := hEtale
+  have : AlgebraicGeometry.Etale (pullback.snd D.g H.g) := inferInstance
+  let z₁ : (Limits.pullback D.g H.g : AlgebraicGeometry.Scheme).carrier := eT ▸ D₁.t
   let Ucan : EtaleNeighborhood H.S' H.s' :=
-    { scheme := pullback D.g H.g
+    { scheme := Limits.pullback D.g H.g
       point := z₁
       toBase := pullback.snd D.g H.g
       map_point := hts₁ }
   have hElemCan : Ucan.IsElementary := (EtaleNeighborhood.isElementary_iff _).mpr
     (pullback_snd_residueFieldMap_isIso D.g H.g z₁ (by rwa [ht₁]))
-  have : LocallyOfFiniteType (eqToHom eS₁) := inferInstance
-  have : FormallyUnramified (eqToHom eS₁) := inferInstance
-  have : Etale D₁.g := by
-    have : Etale (D₁.g ≫ eqToHom eS₁) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (eqToHom eS₁) := inferInstance
+  have : AlgebraicGeometry.FormallyUnramified (eqToHom eS₁) := inferInstance
+  have : AlgebraicGeometry.Etale D₁.g := by
+    have : AlgebraicGeometry.Etale (D₁.g ≫ eqToHom eS₁) := by
       rw [hg₁]
       infer_instance
-    exact Etale.of_comp D₁.g (eqToHom eS₁)
+    exact AlgebraicGeometry.Etale.of_comp D₁.g (eqToHom eS₁)
   let U₁ : EtaleNeighborhood P₁.S P₁.s :=
     { scheme := D₁.T
       point := D₁.t
@@ -155,22 +157,22 @@ type morphism and the module along the base-change morphism. -/
 public abbrev FlatPointedBaseChangeSituation.baseChangedSituation
     (H : FlatPointedBaseChangeSituation.{u}) : PrePureSituation.{u} where
   S := H.S'
-  X := pullback H.f H.g
+  X := Limits.pullback H.f H.g
   f := pullback.snd H.f H.g
-  F := (Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F
+  F := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F
   isFiniteType :=
     SheafOfModules.pullback_isFiniteType (pullback.fst H.f H.g).toLRSHom.toShHom H.F
   isQuasicoherent := @SheafOfModules.modulePullback_isQuasicoherent
-    (pullback H.f H.g).toRingedSpace H.X.toRingedSpace
+    (Limits.pullback H.f H.g).toRingedSpace H.X.toRingedSpace
     (pullback.fst H.f H.g).toLRSHom.toShHom H.F H.FIsQuasicoherent
   s := H.s'
 
 /-- A pre-pure situation identified field by field with the canonical base change of a flat
 pointed base change situation is that base change. -/
 private theorem situation_eq_of_fields (H : FlatPointedBaseChangeSituation.{u})
-    (P' : PrePureSituation.{u}) (eS : P'.S = H.S') (eX : P'.X = pullback H.f H.g)
+    (P' : PrePureSituation.{u}) (eS : P'.S = H.S') (eX : P'.X = Limits.pullback H.f H.g)
     (hf : eqToHom eX.symm ≫ P'.f ≫ eqToHom eS = pullback.snd H.f H.g)
-    (hF : HEq P'.F ((Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F))
+    (hF : HEq P'.F ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F))
     (hs : eS ▸ P'.s = H.s') : P' = H.baseChangedSituation :=
   prePureSituation_eq_of_cast eS eX hf hF (point_heq eS P'.s H.s' hs)
 
@@ -190,3 +192,4 @@ public theorem universallyPureAlong_of_flatPointedBaseChange
   exact h D₁ hImp
 
 end AlgebraicGeometry
+end Stacks

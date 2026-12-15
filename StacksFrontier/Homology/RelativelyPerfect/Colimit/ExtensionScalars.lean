@@ -36,18 +36,19 @@ coherence, derived base change of morphism groups, and the cocone of stage algeb
 This is part 1 of 10 of `StacksFrontier.Homology.RelativelyPerfect.Colimit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 open Stacks.HomologyColimit
 
 namespace PseudoCoherence
 
-open StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
+open _root_.Stacks.StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
     homCochainBaseChange_bijective homCochainBaseChange_tmul homCochainExtendScalars
     homCochainRestrict homComplexBaseChange linearMap_isBaseChange_of_finiteFree)
 
@@ -203,7 +204,7 @@ section KFlatComparison
 
 universe u v
 
-open MonoidalCategory HomologicalComplex
+open MonoidalCategory _root_.HomologicalComplex
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
@@ -220,7 +221,7 @@ private def tensorLeftIsoTensorModuleRight {R : Type u} [CommRing R] (N : Module
 
 private lemma quasiIso_tensorModuleRight_map {R : Type u} [CommRing R] (N : ModuleCat.{max u v} R)
     {C D : CochainComplex (ModuleCat.{max u v} R) ℤ} (s : C ⟶ D) [QuasiIso s]
-    (hC : C.KFlat) (hD : D.KFlat) :
+    (hC : (Stacks.CochainComplex.KFlat C)) (hD : (Stacks.CochainComplex.KFlat D)) :
     QuasiIso (((tensorModuleRight N).mapHomologicalComplex (.up ℤ)).map s) := by
   have ht := CochainComplex.DerivedTensor.quasiIso_tleftCochain_map s hC hD
     ((CochainComplex.singleFunctor _ 0).obj N)
@@ -239,7 +240,7 @@ private theorem isIso_derivedComparison_app_of_kFlat {R : Type u} [CommRing R]
     (α : DerivedCategory.Q ⋙ L ⟶ tensorRightComplexToDerived N)
     [L.IsLeftDerivedFunctor α
       (HomologicalComplex.quasiIso (ModuleCat.{max u v} R) (ComplexShape.up ℤ))]
-    (P : CochainComplex (ModuleCat.{max u v} R) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{max u v} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     IsIso (α.app P) := by
   let T := tensorModuleRight N
   let Uh := T.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh
@@ -341,7 +342,7 @@ public theorem isIso_derivedExtensionScalarsCompHom_app {A B C : Type u} [CommRi
   let Df := totalDerivedExtensionScalars.{u, u, v} f
   let Dg := totalDerivedExtensionScalars.{u, u, v} g
   let D := totalDerivedExtensionScalars.{u, u, v} (g.comp f)
-  have hα (P : CochainComplex (ModuleCat.{max u v} A) ℤ) (hP : P.KFlat) :
+  have hα (P : CochainComplex (ModuleCat.{max u v} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
       IsIso ((derivedExtensionScalarsCompHom.{u, v} f g).app (DerivedCategory.Q.obj P)) := by
     have hD := D.comparison_isIso_of_kFlat P hP
     have hfP := Df.comparison_isIso_of_kFlat P hP
@@ -777,3 +778,4 @@ private def stageUnderCocone {R₀ : Type uR} [CommRing R₀]
 end PseudoCoherence
 
 end
+end Stacks

@@ -52,18 +52,20 @@ the library's Stacks 0E63, 0E64, 0C19 and 0E3P.
 * [Stacks Project, Tag 0AYW](https://stacks.math.columbia.edu/tag/0AYW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ComponentDegrees
 
 /-- A one-dimensional irreducible component is the closure of a point of `genericPointsOne X`. -/
-private theorem exists_genericPointsOne_closure_eq {X : Scheme.{u}} {Z : Set X}
+private theorem exists_genericPointsOne_closure_eq {X : AlgebraicGeometry.Scheme.{u}} {Z : Set X}
     (hZ : Z ∈ irreducibleComponents X) (hdim : topologicalKrullDim Z = 1) :
     ∃ ζ : genericPointsOne X, closure ({ζ.val} : Set X) = Z := by
   have hcl : closure ({hZ.1.genericPoint} : Set X) = Z :=
@@ -76,11 +78,11 @@ private theorem exists_genericPointsOne_closure_eq {X : Scheme.{u}} {Z : Set X}
 subscheme `C` of `X` whose subscheme is integral, whose support is an irreducible component of
 `X`, and which has dimension one, is the reduced induced structure `vanishingIdeal (closure {ζ})`
 on the closure of a generic point `ζ` of `X` of dimension one: the indexing of Stacks 0B5Y. -/
-theorem exists_genericPointsOne_eq_vanishingIdeal_of_isIntegral {X : Scheme.{u}}
-    (C : X.IdealSheafData) [IsIntegral C.subscheme]
+theorem exists_genericPointsOne_eq_vanishingIdeal_of_isIntegral {X : AlgebraicGeometry.Scheme.{u}}
+    (C : X.IdealSheafData) [AlgebraicGeometry.IsIntegral C.subscheme]
     (hirr : (C.support : Set X) ∈ irreducibleComponents X)
     (hCdim : topologicalKrullDim C.subscheme = 1) :
-    ∃ ζ : genericPointsOne X, C = Scheme.IdealSheafData.vanishingIdeal
+    ∃ ζ : genericPointsOne X, C = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       ⟨closure ({ζ.val} : Set X), isClosed_closure⟩ := by
   obtain ⟨ζ, hcl⟩ := exists_genericPointsOne_closure_eq hirr
     (by rw [← Stacks.Chow.topologicalKrullDim_subscheme]; exact hCdim)
@@ -93,38 +95,38 @@ singularities, and suppose `ω_X` is ample. Every irreducible component of dimen
 `deg(ω_X|_C) > 0` (Stacks 0B5Y), while a rational tail has `deg(ω_X|_C) < 0` (Stacks 0E63) and a
 rational bridge has `deg(ω_X|_C) = 0` (Stacks 0E64). -/
 theorem forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple
-    (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [IsProper (X ↘ Spec (.of k))] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
     (hω : ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) :
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) :
     (∀ C : X.IdealSheafData, ¬ IsRationalTail k X C) ∧
       ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C := by
   obtain ⟨hinv, hL⟩ := hω
   have hpos := (isAmple_iff_forall_invertibleCurveDegree_reducedComponent_pos k
-    (X ↘ Spec (.of k)) hdim.le (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))).1 hL
+    (X ↘ AlgebraicGeometry.Spec (.of k)) hdim.le (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))).1 hL
   have : ConnectedSpace X :=
-    connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
-  have : IsNoetherian X := {}
-  have key : ∀ C : X.IdealSheafData, IsIntegral C.subscheme →
+    connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (X ↘ AlgebraicGeometry.Spec (.of k))
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (X ↘ AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsNoetherian X := {}
+  have key : ∀ C : X.IdealSheafData, AlgebraicGeometry.IsIntegral C.subscheme →
       (C.support : Set X) ∈ irreducibleComponents X →
       ∀ hCdim : topologicalKrullDim C.subscheme = 1,
       ∀ _ : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))),
-      0 < invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim.le
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))),
+      0 < invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim.le
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) := by
     intro C hint hirr hCdim _
     obtain ⟨ζ, rfl⟩ := exists_genericPointsOne_eq_vanishingIdeal_of_isIntegral C hirr hCdim
     exact hpos ζ
   refine ⟨fun C hC => ?_, fun C hC => ?_⟩
-  · have : IsIntegral C.subscheme := hC.1
+  · have : AlgebraicGeometry.IsIntegral C.subscheme := hC.1
     have h63 := invertibleCurveDegree_pullback_dualizingSheafOverField_neg_of_isRationalTail
       (k := k) (X := X) hdim hnodal C hC
     exact absurd h63 (not_lt.2 (key C hC.1 hC.2.1
@@ -142,13 +144,13 @@ theorem forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple
 one-dimensional irreducible components, each multiplicity `m_i` is positive, each
 `deg(𝓛|_{C_i})` is positive by Stacks 0B5Y, and there is at least one such component. -/
 theorem invertibleCurveDegree_pos_of_isAmple_of_isConnected (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [ConnectedSpace X]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [ConnectedSpace X]
     (hdim : topologicalKrullDim X = 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
     0 < invertibleCurveDegree k f hdim.le L := by
   classical
-  have : IsNoetherian X := isNoetherian_of_isProper_over_field k f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_over_field k f
   have : Fintype (genericPointsOne X) := (finite_genericPointsOne X).fintype
   -- a one-dimensional component exists
   obtain ⟨x⟩ : Nonempty X := inferInstance
@@ -174,19 +176,19 @@ dimension one with `H⁰(X, 𝒪_X) = k`, and suppose `ω_X` is invertible and a
 `deg ω_X > 0` because `ω_X` is ample
 (`AlgebraicGeometry.invertibleCurveDegree_pos_of_isAmple_of_isConnected`); hence `g ≥ 2`. -/
 theorem two_le_genus_of_isAmple_dualizingSheafOverField
-    (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [IsProper (X ↘ Spec (.of k))] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hω : ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) :
-    2 ≤ genus (X ↘ Spec (.of k)) := by
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) :
+    2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)) := by
   obtain ⟨hinv, hL⟩ := hω
-  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
   have hdeg := invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k
-    (X ↘ Spec (.of k)) hdim.le
-  have hpos := invertibleCurveDegree_pos_of_isAmple_of_isConnected k (X ↘ Spec (.of k)) hdim
+    (X ↘ AlgebraicGeometry.Spec (.of k)) hdim.le
+  have hpos := invertibleCurveDegree_pos_of_isAmple_of_isConnected k (X ↘ AlgebraicGeometry.Spec (.of k)) hdim
     _ hL
   rw [hdeg] at hpos
   omega
@@ -198,21 +200,21 @@ and ample: the forward direction is Stacks 0E3P, the converse
 `AlgebraicGeometry.forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple` and
 `AlgebraicGeometry.two_le_genus_of_isAmple_dualizingSheafOverField`. -/
 theorem hasGenusTwoNoRationalTailNoRationalBridge_iff_isAmple_dualizingSheafOverField
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X = 1)
     (hglob : Function.Bijective f.appTop)
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X) :
     HasGenusTwoNoRationalTailNoRationalBridge k f ↔
       ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
           (Stacks.Duality.dualizingSheafOverField f),
         Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField f) := by
-  let : X.Over (Spec (.of k)) := ⟨f⟩
-  have : IsProper (X ↘ Spec (.of k)) := inferInstanceAs (IsProper f)
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
+  have : AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper f)
   have : IsIso f.appTop := (ConcreteCategory.isIso_iff_bijective f.appTop).2 hglob
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop) :=
-    inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop) :=
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
   constructor
   · rintro ⟨hg, htail, _hp, hbridge⟩
     exact isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal htail
@@ -226,3 +228,4 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_iff_isAmple_dualizingSheafOver
 end AlgebraicGeometry
 
 end
+end Stacks

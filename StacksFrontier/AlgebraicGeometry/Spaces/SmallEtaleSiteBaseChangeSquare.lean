@@ -67,16 +67,18 @@ kernel decide that defeq inside the identity, which it does not finish.
 * [Stacks Project, Tag 0E47](https://stacks.math.columbia.edu/tag/0E47)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open Stacks.Cohomology.DerivedBaseChangePasting (transportNatTrans)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The category of `𝒪`-modules on an algebraic space, in the spelling the base change map of
 **Stacks 0736** consumes:  sheaves of modules over the structure ring sheaf of the small étale
@@ -216,3 +218,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

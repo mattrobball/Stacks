@@ -28,16 +28,18 @@ This is the transport, along an isomorphism of modules, used in the proof of Sta
 * [Stacks Project, Tag 0DPD](https://stacks.math.columbia.edu/tag/0DPD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
-  {G : Modules.{u, u} B S hS D.X.obj D.X.property} {hG : G.IsQuasicoherentOnSite} (φ : D.F ⟶
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+  {G : Modules.{u, u} B S hS D.X.obj D.X.property} {hG : (SheafOfModules.IsQuasicoherentOnSite G)} (φ : D.F ⟶
       G) [IsIso φ]
   (L : Modules.{u, u} B S hS D.X.obj D.X.property)
   [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
@@ -103,3 +105,4 @@ theorem hilbertPolynomialQuotWithModuleIso_hom_comp_toBase :
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

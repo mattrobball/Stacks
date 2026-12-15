@@ -121,7 +121,7 @@ A single universe `u`, as in the statement: `Scheme.{u}` and `SheafOfModules.{u}
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.PullbackPseudofunctor Stacks.IdealSheafRestrict
 
 universe u

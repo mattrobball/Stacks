@@ -37,15 +37,17 @@ already asks for.
 * [Stacks Project, Tag 03ZW](https://stacks.math.columbia.edu/tag/03ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Condition (4): a Zariski covering of the target -/
 
@@ -65,12 +67,12 @@ theorem isFiniteLocallyFree_presheaf_iff_exists_zariskiCover
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       ∃ (I : Type u) (U : I → Subfunctor Y),
         IsZariskiCover B S hS I U ∧
         ∀ i, (MorphismProperty.inverseImage
-          (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+          (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f (U i).ι) :=
   (presheaf_tfae B S hS _ inferInstance
     (isEffectiveDescentAlongSurjectiveEtale_isFiniteLocallyFree B S hS) hX hY f).out 1 5
@@ -98,3 +100,4 @@ theorem isFiniteLocallyFreeOfRank_presheaf_iff_exists_zariskiCover (r : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

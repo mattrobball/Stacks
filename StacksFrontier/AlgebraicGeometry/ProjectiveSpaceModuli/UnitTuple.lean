@@ -95,7 +95,7 @@ noncomputable def unitTuple (b : Fin (n + 1) → Γ(T, ⊤)) (hb : Ideal.span (S
 
 /-- The morphism to `ℙⁿ_ℤ` attached to functions spanning the unit ideal, through Tag 01NE. -/
 noncomputable def homOfCoords (b : Fin (n + 1) → Γ(T, ⊤)) (hb : Ideal.span (Set.range b) = ⊤) :
-    T ⟶ projectiveSpaceAtUniverse.{u} n :=
+    T ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
   (pointsEquiv T n).symm ⟦unitTuple b hb⟧
 
 /-- An endomorphism of `𝒪_T` acts on global sections by multiplication by its value at `1`. -/
@@ -148,7 +148,7 @@ section Pullback
 variable {T' : Scheme.{u}} (c : T' ⟶ T)
 
 /-- The bijection `pointsEquiv` turns precomposition into pullback of points. -/
-private theorem pointsEquiv_comp (g : T ⟶ projectiveSpaceAtUniverse.{u} n) :
+private theorem pointsEquiv_comp (g : T ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     pointsEquiv T' n (c ≫ g) = pullbackPoints c (pointsEquiv T n g) :=
   pointsOfHom_comp c g
 
@@ -193,7 +193,7 @@ theorem isIso_unitHomEquiv_symm_sectionsOfTop {X : Scheme.{u}} (M : X.Modules)
   have hfun : (⇑((M.unitHomEquiv.symm (Stacks.Divisors.sectionsOfTop M s)).val.app A).hom :
       Γ(X, A.unop) → Γ(M, A.unop)) =
       fun r : Γ(X, A.unop) => r • M.presheaf.map (homOfLE (le_top : A.unop ≤ ⊤)).op s :=
-    funext fun r => (Scheme.Modules.unitHomEquiv_symm_app_apply M
+    funext fun r => (AlgebraicGeometry.Scheme.Modules.unitHomEquiv_symm_app_apply M
       (Stacks.Divisors.sectionsOfTop M s) A.unop r).trans
         (by rw [Stacks.Divisors.sectionsOfTop_eval_top])
   change Function.Bijective
@@ -204,7 +204,7 @@ theorem isIso_unitHomEquiv_symm_sectionsOfTop {X : Scheme.{u}} (M : X.Modules)
 
 /-- **Every morphism to projective space is, near every point, the morphism of functions
 spanning the unit ideal on an affine open.** -/
-theorem exists_isAffineOpen_comp_eq_homOfCoords (g : T ⟶ projectiveSpaceAtUniverse.{u} n)
+theorem exists_isAffineOpen_comp_eq_homOfCoords (g : T ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
     (x : T) : ∃ (W : T.Opens) (_ : x ∈ W) (_ : IsAffineOpen W) (b : Fin (n + 1) → Γ(W, ⊤))
       (hb : Ideal.span (Set.range b) = ⊤), W.ι ≫ g = homOfCoords b hb := by
   set t := tautological g
@@ -213,7 +213,7 @@ theorem exists_isAffineOpen_comp_eq_homOfCoords (g : T ⟶ projectiveSpaceAtUniv
   obtain ⟨W, hW, hxW, hWi⟩ := exists_isAffineOpen_mem_and_subset hi
   set M' := (Scheme.Modules.pullback W.ι).obj t.bundle
   have : Stacks.Ample.IsInvertibleModule W M' := (pullbackTuple W.ι t).isInvertible
-  set s' : Fin (n + 1) → Γ(M', ⊤) := fun k => pullbackGlobalSections W.ι t.bundle (t.coord k)
+  set s' : Fin (n + 1) → Γ(M', ⊤) := fun k => AlgebraicGeometry.pullbackGlobalSections W.ι t.bundle (t.coord k)
   have hnv : ∀ y : W, y ∈ Stacks.NonvanishingOpen.nonvanishingOpen W M' (s' i) := fun y =>
     Stacks.TwistPullbackPinned.mem_nonvanishingLocus_pullbackGlobalSections W.ι t.bundle
       (t.coord i) (hWi y.property)
@@ -223,7 +223,7 @@ theorem exists_isAffineOpen_comp_eq_homOfCoords (g : T ⟶ projectiveSpaceAtUniv
   set b : Fin (n + 1) → Γ(W, ⊤) := fun k => Scheme.Modules.Hom.app β.hom ⊤ (s' k)
   have hφ1 : Scheme.Modules.Hom.app φ ⊤
       (show Γ(Stacks.Ample.unitModule W, ⊤) from (1 : Γ(W, ⊤))) = s' i := by
-    refine (Scheme.Modules.unitHomEquiv_symm_app_apply M' _ ⊤ 1).trans ?_
+    refine (AlgebraicGeometry.Scheme.Modules.unitHomEquiv_symm_app_apply M' _ ⊤ 1).trans ?_
     rw [one_smul, Stacks.Divisors.sectionsOfTop_eval_top]
     change M'.presheaf.map (𝟙 _) _ = _
     rw [M'.presheaf.map_id]

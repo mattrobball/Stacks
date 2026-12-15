@@ -35,18 +35,20 @@ quasi-coherent algebras bijectivity over `U` is an isomorphism over `V`
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The algebraic half of the source's proof of Stacks 0GUM.**  On a quasi-compact and
 quasi-separated algebraic space `Y`, an integral quasi-coherent algebra `A` which is finite and of
@@ -65,17 +67,17 @@ theorem exists_directed_isColimit_isFinite_isIsoOver
     {V : Subfunctor Y.obj} (hV : IsOpenImmersion B S hS V.ι)
     (hVqc : IsQuasiCompactSpace B S hS V.toFunctor)
     (hfinV : ∀ U : SmallEtale B S hS Y.obj,
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Subfunctor.range U.obj.hom ≤ V → RingHom.Finite (A.algebraMap (op U)))
     (hfpV : ∀ U : SmallEtale B S hS Y.obj,
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Subfunctor.range U.obj.hom ≤ V → RingHom.FinitePresentation (A.algebraMap (op U))) :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
       (D : I ⥤ AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (t : D ⟶ (Functor.const I).obj A)
       (_ : IsColimit (Cocone.mk A t)),
       ∀ i, (D.obj i).IsQuasicoherent ∧ (D.obj i).IsFinite ∧ (D.obj i).IsFinitePresentation ∧
         AlgebraSheaf.IsIsoOver V (t.app i) := by
-  have h0829 : ∀ G : Modules.{u, u} B S hS Y.obj Y.property, G.IsQuasicoherentOnSite →
+  have h0829 : ∀ G : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite G) →
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS Y.obj Y.property G)) :=
     fun G hG =>
       have := hG
@@ -99,3 +101,4 @@ theorem exists_directed_isColimit_isFinite_isIsoOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

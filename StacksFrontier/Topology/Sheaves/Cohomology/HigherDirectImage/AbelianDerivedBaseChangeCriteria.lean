@@ -176,7 +176,7 @@ followed by the comparison `R(P' ⋙ F') ⟶ RP' ⋙ RF'`, is the comparison of 
 theorem comp_rightDerivedFunctorPlusComp_app (K : HomotopyCategory.Plus A₀) :
     (DerivedCategory.Plus.Qh.map ((mapPlus ρ).app K) ≫
         (P' ⋙ F').rightDerivedFunctorPlusUnith.app (H.mapHomotopyCategoryPlus.obj K)) ≫
-      (Functor.rightDerivedFunctorPlusComp P' F').app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusComp P' F').app
         (DerivedCategory.Plus.Qh.obj (H.mapHomotopyCategoryPlus.obj K)) =
     (DerivedCategory.Plus.Qh.map ((mapPlus τ).app (P.mapHomotopyCategoryPlus.obj K)) ≫
         F'.rightDerivedFunctorPlusUnith.app
@@ -188,7 +188,7 @@ theorem comp_rightDerivedFunctorPlusComp_app (K : HomotopyCategory.Plus A₀) :
     (congrArg DerivedCategory.Plus.Qh.map (mapPlus_comp_app P P' H F F' G G' σ τ ρ hρ K) |>.trans
       (DerivedCategory.Plus.Qh.map_comp _ _))
     (map_mapHomotopyCategoryPlusCompIso_inv_app P' F' DerivedCategory.Plus.Qh _)
-    (Functor.rightDerivedFunctorPlusComp_fac_app P' F' (H.mapHomotopyCategoryPlus.obj K))
+    (CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app P' F' (H.mapHomotopyCategoryPlus.obj K))
     (F'.rightDerivedFunctorPlusUnith.naturality ((mapPlus σ).app K))
     (F'.rightDerivedFunctorPlus.map_comp _ _)
 
@@ -219,7 +219,7 @@ theorem isIso_derived_comp_app_iff [P.PreservesInjectiveObjects] [P'.PreservesIn
       (DerivedCategory.Plus.Qh.map ((mapPlus σ).app K) ≫
         P'.rightDerivedFunctorPlusUnith.app (H.mapHomotopyCategoryPlus.obj K))) :=
     (F'.rightDerivedFunctorPlus.mapIso (@asIso _ _ _ _ _ hσ')).isIso_hom
-  have hc : IsIso ((Functor.rightDerivedFunctorPlusComp P' F').app
+  have hc : IsIso ((CategoryTheory.Functor.rightDerivedFunctorPlusComp P' F').app
       (DerivedCategory.Plus.Qh.obj (H.mapHomotopyCategoryPlus.obj K))) := inferInstance
   exact (isIso_derived_app_Qh_iff (P ⋙ F) (P' ⋙ F') G H ρ e K h₁ h₄).trans
     ((isIso_iff_of_comp_eq_comp hc hR

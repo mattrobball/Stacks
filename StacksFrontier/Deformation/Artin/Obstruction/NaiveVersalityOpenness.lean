@@ -87,10 +87,11 @@ statement with the criterion proved.
 * [Stacks Project, Tag 068U](https://stacks.math.columbia.edu/tag/068U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open ComplexShape (upIntRelNegOneZero)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 open CochainComplex.DerivedExtensionScalars
 
 universe u v w
@@ -195,9 +196,9 @@ private lemma derivedExtension_localization_obj
     (g.comp (algebraMap R (Localization.Away f)))
   let loc := StacksDraft.PseudoCoherence.localizationAwayFunctorAux.{u, u} f
   have ef : loc.obj (DerivedCategory.Q.obj P) ≅ DerivedCategory.Q.obj PA := by
-    have : F.Additive := _root_.extendScalars_additive _
+    have : F.Additive := extendScalars_additive _
     have : PreservesFiniteLimits F :=
-      _root_.extendScalars_preservesFiniteLimits_of_flat' _
+      extendScalars_preservesFiniteLimits_of_flat' _
         (RingHom.flat_algebraMap_iff.mpr
           (IsLocalization.flat (Localization.Away f) (Submonoid.powers f)))
     exact F.mapDerivedCategoryFactors.app P
@@ -328,8 +329,8 @@ public abbrev derivedFibreHomologyMap {A : Type u} [CommRing A]
 
 section Versality
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
 
 /-- The object of `𝒳` attached to a charted object lies over `Spec A`, viewed as a scheme over
 `S`. -/
@@ -337,7 +338,7 @@ public theorem ChartedObject.overScheme_eq (P : ChartedObject B S hS p c) :
     (p ⋙ Over.post B.inclusion).obj P.point = Over.mk P.obj.alg.toScheme :=
   congrArg ((Over.post B.inclusion).obj) P.obj.obj.property
 
-variable (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (P : ChartedObject B S hS p c)
   (hΩ : B.Contains (Spec (squareZeroRing P.ring (differentialsModule c.ring P.ring))))
   (E : DerivedCategory (ModuleCat.{u} P.ring)) (ξ : E ⟶ P.naiveCotangent)
@@ -363,7 +364,7 @@ public structure NaiveObstructionAt where
   /-- Assumption (2): the transformation `T_x(M) ⟶ Ext⁰_A(E, M)`. -/
   tangentMap : ∀ M : SiteModule P.ring B,
     ((P.tangent hp hRS).functor.obj M : Type (max (u + 1) v w)) →
-      DerivedCategory.Ext E
+      CategoryTheory.DerivedCategory.Ext E
         ((DerivedCategory.singleFunctor (ModuleCat.{u} P.ring) 0).obj M.obj) 0
   /-- Assumption (2): the transformation is additive. -/
   tangentMap_add : ∀ (M : SiteModule P.ring B)
@@ -389,7 +390,7 @@ of Stacks 07YN, at a finite type point `u` of `Spec A`: if `ξ` is surjective on
 injective on `H^0` of the derived fibre at `u`, then `x` is versal at `u`; and conversely, if `u`
 is a closed point at which `x` is versal, then `ξ` has those two properties at `u`. -/
 public def NaiveVersalityCriterion : Prop :=
-  ∀ (_data : NaiveObstructionAt hp hRS P hΩ E ξ) (u : Spec (.of P.ring)), IsFiniteTypePoint u →
+  ∀ (_data : NaiveObstructionAt hp hRS P hΩ E ξ) (u : Spec (.of P.ring)), AlgebraicGeometry.IsFiniteTypePoint u →
     ((Function.Surjective (derivedFibreHomologyMap ξ u (-1)) ∧
         Function.Injective (derivedFibreHomologyMap ξ u 0)) →
       IsVersalAt (Over.mk P.obj.alg.toScheme) (p ⋙ Over.post B.inclusion) u P.point
@@ -424,7 +425,7 @@ public theorem exists_isOpen_isVersalAt_of_naiveObstructionAt [IsLocallyNoetheri
     (hversal : IsVersalAt (Over.mk P.obj.alg.toScheme) (p ⋙ Over.post B.inclusion) u₀ P.point
       P.overScheme_eq) :
     ∃ V : Set (Spec (.of P.ring)), IsOpen V ∧ u₀ ∈ V ∧
-      ∀ u ∈ V, IsFiniteTypePoint u →
+      ∀ u ∈ V, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt (Over.mk P.obj.alg.toScheme) (p ⋙ Over.post B.inclusion) u P.point
           P.overScheme_eq := by
   have : IsLocallyNoetherian (Spec (.of c.ring)) :=
@@ -455,7 +456,7 @@ public theorem exists_isOpen_isVersalAt_of_naiveObstructionAt [IsLocallyNoetheri
       fun h => epi_mono_of_isZero_homology_obj₃ T hT' (-1) 0 (by norm_num) h⟩
   have : u₀.asIdeal.IsPrime := u₀.isPrime
   obtain ⟨f, hf, hV⟩ := exists_basicOpen_fibreCohomologyVanishes u₀.asIdeal Cone hCpc (-1)
-    ((key u₀).mp ((hcriterion data u₀ (isFiniteTypePoint_of_isClosed_singleton hu₀)).2 hu₀ hversal))
+    ((key u₀).mp ((hcriterion data u₀ (AlgebraicGeometry.isFiniteTypePoint_of_isClosed_singleton hu₀)).2 hu₀ hversal))
   exact ⟨(PrimeSpectrum.basicOpen f : Set (PrimeSpectrum P.ring)),
     (PrimeSpectrum.basicOpen f).isOpen, hf, fun u hu hufin =>
       (hcriterion data u hufin).1 ((key u).mpr (hV u hu))⟩
@@ -465,3 +466,4 @@ end Versality
 end Deformation.Artin
 
 end
+end Stacks

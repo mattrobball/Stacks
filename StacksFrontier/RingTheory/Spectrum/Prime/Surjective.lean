@@ -40,6 +40,7 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 @[expose] public section
 
 
+namespace Stacks
 open TensorProduct
 
 /-- Condition (1): The map `Spec(S) → Spec(R)` induced by `φ` is surjective. -/
@@ -340,3 +341,4 @@ add_to_stacks 0CAN "at `I = ⊥`, where minimality over `f⁻¹(⊥)` is the tag
   be a minimal prime lying in the image" Ideal.exists_minimalPrimes_comap_eq
 add_to_ega "0 1.5.8" Ideal.exists_minimalPrimes_comap_eq
 
+end Stacks

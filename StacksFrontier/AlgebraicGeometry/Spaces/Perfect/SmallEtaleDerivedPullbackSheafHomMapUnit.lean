@@ -47,15 +47,17 @@ model), an equivalence, so its left adjoint `- ⊗^L 𝒪[0]⟦n⟧` is one too.
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence_functor_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Cohomology.DerivedInternalHomPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,7 +65,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 attribute [local instance 2000] abelian_ringedToposStructureRingSheafModules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- The translate `𝒪_X[0]⟦n⟧` of the structure sheaf of an algebraic space placed in degree
@@ -105,7 +107,7 @@ theorem isEquivalence_tensorRightOf_smallEtaleDerivedTensor_of_iso (X : Algebrai
   have :=
     (smallEtaleDerivedTensorSheafHomAdjunction B S hS X P).isEquivalence_left_of_isEquivalence_right
   exact Functor.isEquivalence_of_iso
-    (Functor.tensorRightOfUncurryIso (smallEtaleDerivedTensor B S hS X) P).symm
+    (CategoryTheory.Functor.tensorRightOfUncurryIso (smallEtaleDerivedTensor B S hS X) P).symm
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -146,3 +148,4 @@ theorem isIso_smallEtaleDerivedPullbackSheafHomMap_singleFunctor_unit (f : X ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

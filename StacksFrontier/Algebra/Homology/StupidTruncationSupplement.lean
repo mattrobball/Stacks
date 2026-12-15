@@ -18,13 +18,14 @@ For an additive functor `Φ` and a map of complexes `κ : Φ K ⟶ L`, the induc
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace StacksDraft.StupidTruncation
 
 section Functoriality
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [HasZeroObject C]
   [Preadditive D] [HasZeroObject D] (Φ : C ⥤ D) [Φ.Additive]
@@ -69,7 +70,7 @@ end Functoriality
 
 section FunctorialityShortExact
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D] (Φ : C ⥤ D)
   [Φ.Additive] [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ]
@@ -105,3 +106,4 @@ noncomputable def stupidTruncGEShortComplexMapOfHom (κ : (Φ.mapHomologicalComp
 end FunctorialityShortExact
 
 end StacksDraft.StupidTruncation
+end Stacks

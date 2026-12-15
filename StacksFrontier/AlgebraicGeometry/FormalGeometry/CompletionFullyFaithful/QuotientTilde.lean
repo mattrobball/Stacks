@@ -71,8 +71,8 @@ variable {X : Scheme.{u}} (K : X.IdealSheafData) (n : ℕ)
 
 /-- The quotient projection `𝒪_X ⟶ 𝒪_X / 𝓘ⁿ 𝒪_X` of the structure sheaf. -/
 public abbrev unitIdealPowerQuotientπ :
-    X.unitModule ⟶ idealPowerQuotient K n X.unitModule :=
-  cokernel.π (C := X.Modules) (idealPowerMultiple K n X.unitModule).ι
+    (AlgebraicGeometry.Scheme.unitModule X) ⟶ idealPowerQuotient K n (AlgebraicGeometry.Scheme.unitModule X) :=
+  cokernel.π (C := X.Modules) (idealPowerMultiple K n (AlgebraicGeometry.Scheme.unitModule X)).ι
 
 /-- Sections of the comparison of [Stacks, Tag 0EL1] at the structure sheaf form a bijection. -/
 public theorem bijective_app_top_idealPowerQuotientSubschemeIso :
@@ -163,7 +163,7 @@ public theorem mem_map_ΓSpecIso_inv_iff (x : A) :
 
 /-- The quotient `𝒪_{Spec A} / Iⁿ 𝒪_{Spec A}` of the structure sheaf of an affine spectrum. -/
 public abbrev specUnitQuotient : (Spec (CommRingCat.of A)).Modules :=
-  idealPowerQuotient (specIdealSheaf A I) n (Spec (CommRingCat.of A)).unitModule
+  idealPowerQuotient (specIdealSheaf A I) n (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of A)))
 
 /-- The quotient projection, with the structure sheaf written as the sheaf associated to `A`. -/
 public abbrev specUnitQuotientπ :

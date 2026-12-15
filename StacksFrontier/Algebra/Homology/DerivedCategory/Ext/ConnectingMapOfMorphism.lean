@@ -31,19 +31,22 @@ only if `c₁(L) ∪ KS = 0` in `H²(X, ℐ)`.
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Abelian Limits
+open _root_.CategoryTheory.Abelian _root_.CategoryTheory.Limits
 
 universe w v u
 
-variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [CategoryTheory.HasExt.{w} C]
 
 namespace ShortComplex.ShortExact
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.ShortExact
 
-variable {S₁ S₂ : ShortComplex C} (h₁ : S₁.ShortExact) (h₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂)
+variable {S₁ S₂ : CategoryTheory.ShortComplex C} (h₁ : S₁.ShortExact) (h₂ : S₂.ShortExact) (φ : S₁ ⟶ S₂)
   {G : C} {n : ℕ}
 
 /-- **The connecting map of `S₁` through a morphism `φ : S₁ ⟶ S₂` of short exact sequences**:
@@ -69,7 +72,7 @@ the long exact `Ext` sequence at `Extⁿ(G, S₁.X₃)`. -/
 theorem exists_comp_mk₀_g_eq_iff_comp_extClass_eq_zero (x : Ext.{w} G S₁.X₃ n) :
     (∃ y : Ext.{w} G S₁.X₂ n, y.comp (Ext.mk₀ S₁.g) (add_zero n) = x) ↔
       x.comp h₁.extClass rfl = 0 := by
-  have hex := (ShortComplex.ab_exact_iff_function_exact _).mp
+  have hex := (CategoryTheory.ShortComplex.ab_exact_iff_function_exact _).mp
     (Ext.covariant_sequence_exact₃' G h₁ n (n + 1) rfl)
   exact (hex x).symm
 
@@ -77,16 +80,16 @@ include h₁ in
 /-- **A class lifts along `S₁.g` if and only if its image under `φ.τ₃` pairs to zero with
 `[S₂]`**, for a morphism `φ : S₁ ⟶ S₂` of short exact sequences with `φ.τ₁` an isomorphism:
 `x ∈ Extⁿ(G, S₁.X₃)` comes from `Extⁿ(G, S₁.X₂)` if and only if `(x ∘ φ.τ₃) ∘ [S₂] = 0`. -/
-theorem comp_mk₀_τ₃_comp_extClass_eq_zero_iff [IsIso φ.τ₁] (x : Ext.{w} G S₁.X₃ n) :
+theorem comp_mk₀_τ₃_comp_extClass_eq_zero_iff [CategoryTheory.IsIso φ.τ₁] (x : Ext.{w} G S₁.X₃ n) :
     (∃ y : Ext.{w} G S₁.X₂ n, y.comp (Ext.mk₀ S₁.g) (add_zero n) = x) ↔
       (x.comp (Ext.mk₀ φ.τ₃) (add_zero n)).comp h₂.extClass rfl = 0 := by
-  rw [h₁.exists_comp_mk₀_g_eq_iff_comp_extClass_eq_zero, ← h₁.comp_extClass_comp_mk₀_τ₁ h₂ φ]
+  rw [(ShortExact.exists_comp_mk₀_g_eq_iff_comp_extClass_eq_zero h₁), ← (ShortExact.comp_extClass_comp_mk₀_τ₁ h₁ h₂ φ)]
   constructor
   · intro h
     rw [h, Ext.zero_comp]
   · intro h
-    have h' := congrArg (fun z => z.comp (Ext.mk₀ (inv φ.τ₁)) (add_zero _)) h
-    simp only [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, IsIso.hom_inv_id,
+    have h' := congrArg (fun z => z.comp (Ext.mk₀ (CategoryTheory.inv φ.τ₁)) (add_zero _)) h
+    simp only [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, CategoryTheory.IsIso.hom_inv_id,
       Ext.zero_comp] at h'
     simpa using h'
 
@@ -95,3 +98,4 @@ end ShortComplex.ShortExact
 end CategoryTheory
 
 end
+end Stacks

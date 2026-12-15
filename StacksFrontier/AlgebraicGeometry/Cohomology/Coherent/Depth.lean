@@ -44,14 +44,16 @@ API directly.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0341.** A sheaf of modules has depth `k` at `x` when its stalk has
 depth `k` over the local ring at `x`. -/
 @[stacks 0341 "part (1)"]
-abbrev SheafHasDepthAt (X : Scheme.{u})
+abbrev SheafHasDepthAt (X : AlgebraicGeometry.Scheme.{u})
     (F : SheafOfModules.{u} (structureSheafRing
       X.toRingedSpace)) (x : X)
     (k : ℕ) : Prop :=
@@ -61,7 +63,7 @@ abbrev SheafHasDepthAt (X : Scheme.{u})
 /-- **Stacks Project, Tag 0341.** A scheme has depth `k` at `x` when its local ring at `x` has
 depth `k` over itself. -/
 @[stacks 0341 "part (2)"]
-abbrev SchemeHasDepthAt (X : Scheme.{u}) (x : X) (k : ℕ) : Prop :=
+abbrev SchemeHasDepthAt (X : AlgebraicGeometry.Scheme.{u}) (x : X) (k : ℕ) : Prop :=
   Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
     (X.presheaf.stalk x) = (k : ℕ∞)
 
@@ -69,7 +71,7 @@ abbrev SchemeHasDepthAt (X : Scheme.{u}) (x : X) (k : ℕ) : Prop :=
 point its depth is at least the minimum of `k` and the dimension of the support of its
 stalk. -/
 @[stacks 0341 "part (3)", ega "IV 5.7.2" "more general"]
-abbrev SheafHasPropertySk (X : Scheme.{u})
+abbrev SheafHasPropertySk (X : AlgebraicGeometry.Scheme.{u})
     (F : SheafOfModules.{u} (structureSheafRing
       X.toRingedSpace))
     (k : ℕ) : Prop :=
@@ -85,9 +87,10 @@ add_to_stacks 0341 "part (4)" AlgebraicGeometry.HasPropertySk
 /-- **Stacks Project, Tag 0343.** A sheaf of modules is Cohen–Macaulay when it satisfies
 Serre's condition `(Sₖ)` for every `k`. -/
 @[stacks 0343, ega "IV 5.7.1"]
-abbrev SheafIsCohenMacaulay (X : Scheme.{u})
+abbrev SheafIsCohenMacaulay (X : AlgebraicGeometry.Scheme.{u})
     (F : SheafOfModules.{u} (structureSheafRing
       X.toRingedSpace)) : Prop :=
   ∀ k : ℕ, SheafHasPropertySk X F k
 
 end AlgebraicGeometry
+end Stacks

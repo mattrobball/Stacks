@@ -25,6 +25,7 @@ If moreover `R` is an algebra over a ring `K` whose residue field is formally é
 * [Stacks Project, Tag 0C1E](https://stacks.math.columbia.edu/tag/0C1E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -100,3 +101,4 @@ theorem differential_uniformizer_linearEquiv
   simp [b, v]
 
 end
+end Stacks

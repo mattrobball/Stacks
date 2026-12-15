@@ -39,7 +39,7 @@ cohomologies is a chain of `E`-linear isomorphisms commuting with the Frobenius:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -48,16 +48,16 @@ namespace Stacks.EtaleCohomology
 
 section Chains
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
 
@@ -66,25 +66,25 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
 for any algebraic closure `k̄'` of `k` isomorphic over `k` to the algebraic closure `κ̄` of `κ`:
 the field extension isomorphism of degree one, then the independence of the algebraic closure. -/
 public theorem exists_fieldExtension_algEquiv_restrictScalarsRepCoefficientSheaf_linearEquiv
-    {X : B.Scheme} [ConnectedSpace X.obj] [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+    {X : B.Scheme} [ConnectedSpace X.obj] [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
     (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (j : CompactificationOf (Over.mk f)) (κ : Type u) [Field κ] [Fintype κ] [Algebra k κ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (κ : Type u) [Field κ] [Fintype κ] [Algebra k κ]
     [Module.Finite k κ] (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra κ kbar]
-    [IsScalarTower k κ kbar] [IsNoetherian (fieldExtensionScheme B X f κ).obj]
+    [IsScalarTower k κ kbar] [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f κ).obj]
     [ConnectedSpace (fieldExtensionScheme B X f κ).obj]
-    {Y : B.Scheme} [IsNoetherian Y.obj] [ConnectedSpace Y.obj] (fY : Y.obj ⟶ Spec (.of κ))
+    {Y : B.Scheme} [AlgebraicGeometry.IsNoetherian Y.obj] [ConnectedSpace Y.obj] (fY : Y.obj ⟶ Spec (.of κ))
     [LocallyOfFiniteType fY] [QuasiCompact fY] [IsSeparated fY]
-    (jY : CompactificationOf (Over.mk fY))
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk fY))
     (α : Y ⟶ fieldExtensionScheme B X f κ) [IsIso (B.inclusion.map α)]
     (hα : B.inclusion.map α ≫ pullback.snd f (specAlgebraMap k κ) = fY)
-    {x : GeometricPoint X.obj} (y : GeometricPoint Y.obj)
-    (t : finiteEtaleFiberFunctor x ≅
-      finiteEtaleFiberFunctor ((y.map α.hom).map (fieldExtensionProj B X f κ).hom))
-    (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
+    {x : AlgebraicGeometry.GeometricPoint X.obj} (y : AlgebraicGeometry.GeometricPoint Y.obj)
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅
+      AlgebraicGeometry.finiteEtaleFiberFunctor ((y.map α.hom).map (fieldExtensionProj B X f κ).hom))
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
     (hσ' : Continuous (restrictScalarsRep b
-      (((σ.comp (etaleFundamentalGroupBasePointHom t).toMonoidHom).comp
-        (etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)).toMonoidHom).comp
-          (etaleFundamentalGroupMap α.hom y).toMonoidHom)))
+      (((σ.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom).comp
+        (AlgebraicGeometry.etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)).toMonoidHom).comp
+          (AlgebraicGeometry.etaleFundamentalGroupMap α.hom y).toMonoidHom)))
     (kbar' : Type u) [Field kbar'] [Algebra k kbar'] (σ' : kbar' ≃ₐ[k] kbar)
     (i : ℤ) (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP κ p] (hcard : Fintype.card k = p ^ q)
     (hcardκ : Fintype.card κ = p ^ q) :
@@ -129,39 +129,39 @@ with the Frobenius of `κ` and of `k`. -/
 public theorem
     exists_inverseImage_conj_fieldExtension_restrictScalarsRepCoefficientSheaf_linearEquiv
     {A₂ U' : B.Scheme} (jU : U' ⟶ A₂) [ConnectedSpace A₂.obj] [ConnectedSpace U'.obj]
-    [IsNoetherian A₂.obj] [IsNoetherian U'.obj] {z : GeometricPoint A₂.obj}
-    (L : EtaleFundamentalGroup A₂.obj z →* GL (Fin m) E) (hL : Continuous (restrictScalarsRep b L))
-    {X : B.Scheme} [ConnectedSpace X.obj] [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+    [AlgebraicGeometry.IsNoetherian A₂.obj] [AlgebraicGeometry.IsNoetherian U'.obj] {z : AlgebraicGeometry.GeometricPoint A₂.obj}
+    (L : AlgebraicGeometry.EtaleFundamentalGroup A₂.obj z →* GL (Fin m) E) (hL : Continuous (restrictScalarsRep b L))
+    {X : B.Scheme} [ConnectedSpace X.obj] [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
     (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (j : CompactificationOf (Over.mk f)) (κ : Type u) [Field κ] [Fintype κ] [Algebra k κ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (κ : Type u) [Field κ] [Fintype κ] [Algebra k κ]
     [Module.Finite k κ] (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra κ kbar]
-    [IsScalarTower k κ kbar] [IsNoetherian (fieldExtensionScheme B X f κ).obj]
+    [IsScalarTower k κ kbar] [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f κ).obj]
     [ConnectedSpace (fieldExtensionScheme B X f κ).obj]
-    {Y : B.Scheme} [IsNoetherian Y.obj] [ConnectedSpace Y.obj] (i : Y ⟶ U') (fY : Y.obj ⟶
+    {Y : B.Scheme} [AlgebraicGeometry.IsNoetherian Y.obj] [ConnectedSpace Y.obj] (i : Y ⟶ U') (fY : Y.obj ⟶
         Spec (.of κ))
     [LocallyOfFiniteType fY] [QuasiCompact fY] [IsSeparated fY]
-    (jY : CompactificationOf (Over.mk fY))
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk fY))
     (α : Y ⟶ fieldExtensionScheme B X f κ) [IsIso (B.inclusion.map α)]
     (hα : B.inclusion.map α ≫ pullback.snd f (specAlgebraMap k κ) = fY)
-    {x : GeometricPoint X.obj} (y : GeometricPoint Y.obj)
-    (t₁ : finiteEtaleFiberFunctor z ≅ finiteEtaleFiberFunctor ((y.map i.hom).map jU.hom))
+    {x : AlgebraicGeometry.GeometricPoint X.obj} (y : AlgebraicGeometry.GeometricPoint Y.obj)
+    (t₁ : AlgebraicGeometry.finiteEtaleFiberFunctor z ≅ AlgebraicGeometry.finiteEtaleFiberFunctor ((y.map i.hom).map jU.hom))
     (hρ : Continuous (restrictScalarsRep b
-      (((L.comp (etaleFundamentalGroupBasePointHom t₁).toMonoidHom).comp
-        (etaleFundamentalGroupMap jU.hom (y.map i.hom)).toMonoidHom).comp
-          (etaleFundamentalGroupMap i.hom y).toMonoidHom)))
-    (t : finiteEtaleFiberFunctor x ≅
-      finiteEtaleFiberFunctor ((y.map α.hom).map (fieldExtensionProj B X f κ).hom))
-    (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
+      (((L.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₁).toMonoidHom).comp
+        (AlgebraicGeometry.etaleFundamentalGroupMap jU.hom (y.map i.hom)).toMonoidHom).comp
+          (AlgebraicGeometry.etaleFundamentalGroupMap i.hom y).toMonoidHom)))
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅
+      AlgebraicGeometry.finiteEtaleFiberFunctor ((y.map α.hom).map (fieldExtensionProj B X f κ).hom))
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
     (hσ' : Continuous (restrictScalarsRep b
-      (((σ.comp (etaleFundamentalGroupBasePointHom t).toMonoidHom).comp
-        (etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)).toMonoidHom).comp
-          (etaleFundamentalGroupMap α.hom y).toMonoidHom)))
+      (((σ.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom).comp
+        (AlgebraicGeometry.etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)).toMonoidHom).comp
+          (AlgebraicGeometry.etaleFundamentalGroupMap α.hom y).toMonoidHom)))
     (g : GL (Fin m) E)
-    (hconj : ∀ γ, σ (etaleFundamentalGroupBasePointHom t
-        (etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)
-          (etaleFundamentalGroupMap α.hom y γ))) =
-      g⁻¹ * L (etaleFundamentalGroupBasePointHom t₁ (etaleFundamentalGroupMap jU.hom (y.map i.hom)
-        (etaleFundamentalGroupMap i.hom y γ))) * g)
+    (hconj : ∀ γ, σ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t
+        (AlgebraicGeometry.etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)
+          (AlgebraicGeometry.etaleFundamentalGroupMap α.hom y γ))) =
+      g⁻¹ * L (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₁ (AlgebraicGeometry.etaleFundamentalGroupMap jU.hom (y.map i.hom)
+        (AlgebraicGeometry.etaleFundamentalGroupMap i.hom y γ))) * g)
     (kbar' : Type u) [Field kbar'] [Algebra k kbar'] (σ' : kbar' ≃ₐ[k] kbar)
     (n : ℤ) (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP κ p] (hcard : Fintype.card k = p ^ q)
     (hcardκ : Fintype.card κ = p ^ q) :
@@ -199,40 +199,40 @@ public theorem
 public theorem
     charpoly_inverseImage_conj_fieldExtension_rationalGeometricCompactlySupportedFrobenius_eq
     {A₂ U' : B.Scheme} (jU : U' ⟶ A₂) [ConnectedSpace A₂.obj] [ConnectedSpace U'.obj]
-    [IsNoetherian A₂.obj] [IsNoetherian U'.obj] {z : GeometricPoint A₂.obj}
-    (L : EtaleFundamentalGroup A₂.obj z →* GL (Fin m) E) (hL : Continuous (restrictScalarsRep b L))
+    [AlgebraicGeometry.IsNoetherian A₂.obj] [AlgebraicGeometry.IsNoetherian U'.obj] {z : AlgebraicGeometry.GeometricPoint A₂.obj}
+    (L : AlgebraicGeometry.EtaleFundamentalGroup A₂.obj z →* GL (Fin m) E) (hL : Continuous (restrictScalarsRep b L))
     {F₀ : _} (hF₀ : F₀ = restrictScalarsRepCoefficientSheaf B A₂ z b L hL)
-    {X : B.Scheme} [ConnectedSpace X.obj] [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+    {X : B.Scheme} [ConnectedSpace X.obj] [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
     (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (j : CompactificationOf (Over.mk f)) (κ : Type u) [Field κ] [Fintype κ] [Algebra k κ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (κ : Type u) [Field κ] [Fintype κ] [Algebra k κ]
     [Module.Finite k κ] (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra κ kbar]
-    [IsScalarTower k κ kbar] [IsNoetherian (fieldExtensionScheme B X f κ).obj]
+    [IsScalarTower k κ kbar] [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f κ).obj]
     [ConnectedSpace (fieldExtensionScheme B X f κ).obj]
-    {Y : B.Scheme} [IsNoetherian Y.obj] [ConnectedSpace Y.obj] (i : Y ⟶ U') (fY : Y.obj ⟶
+    {Y : B.Scheme} [AlgebraicGeometry.IsNoetherian Y.obj] [ConnectedSpace Y.obj] (i : Y ⟶ U') (fY : Y.obj ⟶
         Spec (.of κ))
     [LocallyOfFiniteType fY] [QuasiCompact fY] [IsSeparated fY]
-    (jY : CompactificationOf (Over.mk fY))
+    (jY : AlgebraicGeometry.CompactificationOf (Over.mk fY))
     (α : Y ⟶ fieldExtensionScheme B X f κ) [IsIso (B.inclusion.map α)]
     (hα : B.inclusion.map α ≫ pullback.snd f (specAlgebraMap k κ) = fY)
-    {x : GeometricPoint X.obj} (y : GeometricPoint Y.obj)
-    (t₁ : finiteEtaleFiberFunctor z ≅ finiteEtaleFiberFunctor ((y.map i.hom).map jU.hom))
+    {x : AlgebraicGeometry.GeometricPoint X.obj} (y : AlgebraicGeometry.GeometricPoint Y.obj)
+    (t₁ : AlgebraicGeometry.finiteEtaleFiberFunctor z ≅ AlgebraicGeometry.finiteEtaleFiberFunctor ((y.map i.hom).map jU.hom))
     (hρ : Continuous (restrictScalarsRep b
-      (((L.comp (etaleFundamentalGroupBasePointHom t₁).toMonoidHom).comp
-        (etaleFundamentalGroupMap jU.hom (y.map i.hom)).toMonoidHom).comp
-          (etaleFundamentalGroupMap i.hom y).toMonoidHom)))
-    (t : finiteEtaleFiberFunctor x ≅
-      finiteEtaleFiberFunctor ((y.map α.hom).map (fieldExtensionProj B X f κ).hom))
-    (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
+      (((L.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₁).toMonoidHom).comp
+        (AlgebraicGeometry.etaleFundamentalGroupMap jU.hom (y.map i.hom)).toMonoidHom).comp
+          (AlgebraicGeometry.etaleFundamentalGroupMap i.hom y).toMonoidHom)))
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅
+      AlgebraicGeometry.finiteEtaleFiberFunctor ((y.map α.hom).map (fieldExtensionProj B X f κ).hom))
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
     (hσ' : Continuous (restrictScalarsRep b
-      (((σ.comp (etaleFundamentalGroupBasePointHom t).toMonoidHom).comp
-        (etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)).toMonoidHom).comp
-          (etaleFundamentalGroupMap α.hom y).toMonoidHom)))
+      (((σ.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom).comp
+        (AlgebraicGeometry.etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)).toMonoidHom).comp
+          (AlgebraicGeometry.etaleFundamentalGroupMap α.hom y).toMonoidHom)))
     (g : GL (Fin m) E)
-    (hconj : ∀ γ, σ (etaleFundamentalGroupBasePointHom t
-        (etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)
-          (etaleFundamentalGroupMap α.hom y γ))) =
-      g⁻¹ * L (etaleFundamentalGroupBasePointHom t₁ (etaleFundamentalGroupMap jU.hom (y.map i.hom)
-        (etaleFundamentalGroupMap i.hom y γ))) * g)
+    (hconj : ∀ γ, σ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t
+        (AlgebraicGeometry.etaleFundamentalGroupMap (fieldExtensionProj B X f κ).hom (y.map α.hom)
+          (AlgebraicGeometry.etaleFundamentalGroupMap α.hom y γ))) =
+      g⁻¹ * L (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₁ (AlgebraicGeometry.etaleFundamentalGroupMap jU.hom (y.map i.hom)
+        (AlgebraicGeometry.etaleFundamentalGroupMap i.hom y γ))) * g)
     (kbar' : Type u) [Field kbar'] [Algebra k kbar'] (σ' : kbar' ≃ₐ[k] kbar)
     (n : ℤ) (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP κ p] (hcard : Fintype.card k = p ^ q)
     (hcardκ : Fintype.card κ = p ^ q) :
@@ -278,29 +278,29 @@ pullbacks along `f₁` of `σ ∘ g_U* ∘ pr₁* ⊗ L_ψ'(a xⁿ + x t)` and a
 `σ ∘ g_U* ⊗ L_ψ'(a xⁿ + c x)` are conjugate: the maps to `π₁(U)` come from the same morphism
 `Y → U` and the Artin–Schreier characters agree along the section `t = c`. -/
 public theorem exists_conj_laumonFourierFamilyRep {Y : Scheme.{u}} [ConnectedSpace Y]
-    {yb : GeometricPoint Y} (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (σ : EtaleFundamentalGroup U ((z.map (laumonFamilyPr₁ k')).map gU) →* GL (Fin m) E)
-    (pz : (finiteEtaleFiberFunctor z).obj
+    {yb : AlgebraicGeometry.GeometricPoint Y} (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup U ((z.map (laumonFamilyPr₁ k')).map gU) →* GL (Fin m) E)
+    (pz : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonFourierKernel k' n a)))
-    (x' : GeometricPoint (Spec (.of (Polynomial k'))))
+    (x' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k'))))
     (hx' : x'.map gU = (z.map (laumonFamilyPr₁ k')).map gU)
-    (p₀ : (finiteEtaleFiberFunctor x').obj
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x').obj
       (Stacks.ArtinSchreier.cover k' (Polynomial k')
         (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)))
     (f₁ : Y ⟶ Spec (.of (Polynomial (Polynomial k')))) (f₂ : Y ⟶ Spec (.of (Polynomial k')))
     (hfc : f₁ = f₂ ≫ Spec.map (CommRingCat.ofHom (laumonFourierEvalAlgHom c).toRingHom))
-    {Φ₁ : EtaleFundamentalGroup Y yb →*
-      EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z}
-    {Φ₂ : EtaleFundamentalGroup Y yb →* EtaleFundamentalGroup (Spec (.of (Polynomial k'))) x'}
-    (hΦ₁ : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange f₁) Φ₁)
-    (hΦ₂ : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange f₂) Φ₂) :
+    {Φ₁ : AlgebraicGeometry.EtaleFundamentalGroup Y yb →*
+      AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z}
+    {Φ₂ : AlgebraicGeometry.EtaleFundamentalGroup Y yb →* AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) x'}
+    (hΦ₁ : AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange f₁) Φ₁)
+    (hΦ₂ : AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange f₂) Φ₂) :
     ∃ g : GL (Fin m) E, ∀ γ,
-      characterTwist (σ.comp (hx' ▸ (etaleFundamentalGroupMap gU x').toMonoidHom))
+      characterTwist (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap gU x').toMonoidHom))
           (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
             (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X) ψ' x' p₀)
           (Φ₂ γ) =
         g⁻¹ * laumonFourierFamilyRep k' ψ' n a z pz
-          (σ.comp (etaleFundamentalGroupMap gU (z.map (laumonFamilyPr₁ k'))).toMonoidHom)
+          (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap gU (z.map (laumonFamilyPr₁ k'))).toMonoidHom)
             (Φ₁ γ) * g := by
   have hCφ : Spec.map (CommRingCat.ofHom (laumonFourierEvalAlgHom c).toRingHom) ≫
       laumonFamilyPr₁ k' = 𝟙 _ := by
@@ -316,12 +316,12 @@ public theorem exists_conj_laumonFourierFamilyRep {Y : Scheme.{u}} [ConnectedSpa
     (laumonFourierEvalAlgHom c) _ (laumonFourierEvalAlgHom_laumonFourierKernel n a c) z pz x' p₀
     f₁ f₂ hfc hΦ₁ hΦ₂
   obtain ⟨g, hg⟩ := exists_conj_of_isEtaleFundamentalGroupHomInducedBy σ hf hΦ₁
-    ((isEtaleFundamentalGroupHomInducedBy_map (laumonFamilyPr₁ k') z).comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_map gU (z.map (laumonFamilyPr₁ k')))) hΦ₂
-    (isEtaleFundamentalGroupHomInducedBy_map_cast gU x' hx') _ _ hχ
+    ((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map (laumonFamilyPr₁ k') z).comp_baseChange
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map gU (z.map (laumonFamilyPr₁ k')))) hΦ₂
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map_cast gU x' hx') _ _ hχ
     ((laumonFourierFamilyRep k' ψ' n a z pz
-      (σ.comp (etaleFundamentalGroupMap gU (z.map (laumonFamilyPr₁ k'))).toMonoidHom)).comp Φ₁)
-    ((characterTwist (σ.comp (hx' ▸ (etaleFundamentalGroupMap gU x').toMonoidHom))
+      (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap gU (z.map (laumonFamilyPr₁ k'))).toMonoidHom)).comp Φ₁)
+    ((characterTwist (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap gU x').toMonoidHom))
       (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
         (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X) ψ' x' p₀)).comp Φ₂)
     (fun _ => rfl) (fun _ => rfl)
@@ -331,7 +331,7 @@ end Conj
 
 /-- An open of `𝔸² = Spec k'[x][t]` with a point is connected: `𝔸²` is irreducible. -/
 public theorem connectedSpace_of_isOpenImmersion_laumonPlane {k' : Type u} [Field k']
-    {B : BigEtaleSite.{u}} {hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))}
+    {B : AlgebraicGeometry.BigEtaleSite.{u}} {hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))}
     {U' : B.Scheme} (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS)
     [IsOpenImmersion (B.inclusion.map jU)] [Nonempty U'.obj] : ConnectedSpace U'.obj := by
   have hA2i : IrreducibleSpace
@@ -358,15 +358,15 @@ private theorem continuous_restrictScalarsRep_comp_comp_comp {F E : Type*} [Fiel
 induced by the base change along `(i ≫ j) ≫ 𝟙`. -/
 private theorem isEtaleFundamentalGroupHomInducedBy_basePointHom_comp_map_comp_map
     {Y U A : Scheme.{u}} [ConnectedSpace Y] [ConnectedSpace U] [ConnectedSpace A]
-    (i : Y ⟶ U) (j : U ⟶ A) (yb : GeometricPoint Y) {z : GeometricPoint A}
-    (t : finiteEtaleFiberFunctor z ≅ finiteEtaleFiberFunctor ((yb.map i).map j)) :
-    IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange ((i ≫ j) ≫ 𝟙 _))
-      (((etaleFundamentalGroupBasePointHom t).toMonoidHom.comp
-        (etaleFundamentalGroupMap j (yb.map i)).toMonoidHom).comp
-          (etaleFundamentalGroupMap i yb).toMonoidHom) :=
-  ((isEtaleFundamentalGroupHomInducedBy_map i yb).comp_baseChange
-    (isEtaleFundamentalGroupHomInducedBy_map j (yb.map i))).comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
+    (i : Y ⟶ U) (j : U ⟶ A) (yb : AlgebraicGeometry.GeometricPoint Y) {z : AlgebraicGeometry.GeometricPoint A}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor z ≅ AlgebraicGeometry.finiteEtaleFiberFunctor ((yb.map i).map j)) :
+    AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange ((i ≫ j) ≫ 𝟙 _))
+      (((AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom.comp
+        (AlgebraicGeometry.etaleFundamentalGroupMap j (yb.map i)).toMonoidHom).comp
+          (AlgebraicGeometry.etaleFundamentalGroupMap i yb).toMonoidHom) :=
+  ((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map i yb).comp_baseChange
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map j (yb.map i))).comp_baseChange
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
 
 /-- **The fibres of the Fourier family at fixed `a`, for all choices**
 ([Tag 03VH](https://stacks.math.columbia.edu/tag/03VH)): the `E`-linear Frobenius of `κ(v) = k'`
@@ -376,7 +376,7 @@ public theorem laumonFourierFamilyFibreInput : LaumonFourierFamilyFibreInput.{u}
   intro B U ℓ _ _ _ _ k _ _ e _ x E _ _ d b m σ ψ n k' _ _ _ a hS hL z hz pz hσ₁ V' U' _ _
     jV' jU g' hjV' hU v _ Y _ i fY _ _ _ hY jY kbarv _ _ _ pv nv _ _ hcardv hfin c hι hXc hX' _ _
     x' hx' p₀ hτ _ _ _ j' kbar' _ _ _ p n' _ _ hcard' hV
-  have hW : ∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  have hW : ∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) := fun n T =>
     AlgebraicGeometry.hasWeakSheafify_smallEtale_of_scheme B _ T
   subst hz
@@ -399,11 +399,11 @@ public theorem laumonFourierFamilyFibreInput : LaumonFourierFamilyFibreInput.{u}
   have : Algebra.IsAlgebraic k' kbarv := Algebra.IsAlgebraic.trans k' (V'.obj.residueField v) kbarv
   have : IsAlgClosure k' kbarv := ⟨IsAlgClosure.isAlgClosed (V'.obj.residueField v), inferInstance⟩
   -- the fibre `Y = X' ×_{k'} κ(v)`
-  have : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   let X' := Stacks.ArtinSchreier.specObject (Polynomial k') B hX'
   let f' := Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k')))
-  have hX'n : IsNoetherian X'.obj := inferInstanceAs (IsNoetherian (Spec (.of (Polynomial k'))))
+  have hX'n : AlgebraicGeometry.IsNoetherian X'.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial k'))))
   have hX'c : ConnectedSpace X'.obj := inferInstanceAs (ConnectedSpace (Spec (.of (Polynomial k'))))
   have hf'1 : LocallyOfFiniteType f' := ‹LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
     (algebraMap k' (Polynomial k'))))›
@@ -417,7 +417,7 @@ public theorem laumonFourierFamilyFibreInput : LaumonFourierFamilyFibreInput.{u}
   have := hYc
   have hα' : B.inclusion.map α ≫ pullback.snd f' (specAlgebraMap k' (V'.obj.residueField v)) = fY :=
     hα
-  have : IsNoetherian (fieldExtensionScheme B X' f' (V'.obj.residueField v)).obj :=
+  have : AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X' f' (V'.obj.residueField v)).obj :=
     isNoetherian_fieldExtensionScheme B X' f' (V'.obj.residueField v)
   have : ConnectedSpace (fieldExtensionScheme B X' f' (V'.obj.residueField v)).obj :=
     @Function.Surjective.connectedSpace _ _ _ hYc _ _
@@ -428,45 +428,45 @@ public theorem laumonFourierFamilyFibreInput : LaumonFourierFamilyFibreInput.{u}
     MorphismProperty.of_isPullback (P := @IsOpenImmersion) hU.flip hjV'
   have : Nonempty U'.obj := ⟨B.inclusion.map i (Classical.arbitrary Y.obj)⟩
   have hU'c : ConnectedSpace U'.obj := connectedSpace_of_isOpenImmersion_laumonPlane jU
-  let yb : GeometricPoint Y.obj := GeometricPoint.ofPoint Y.obj (Classical.arbitrary Y.obj)
+  let yb : AlgebraicGeometry.GeometricPoint Y.obj := AlgebraicGeometry.GeometricPoint.ofPoint Y.obj (Classical.arbitrary Y.obj)
   -- the family representation
   let gU := Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e
-  let M := (etaleFundamentalGroupMap gU (z.map (laumonFamilyPr₁ k'))).toMonoidHom
+  let M := (AlgebraicGeometry.etaleFundamentalGroupMap gU (z.map (laumonFamilyPr₁ k'))).toMonoidHom
   let ψ' := ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom
   let A2 := Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS
-  have hA2n : IsNoetherian A2.obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have hA2n : AlgebraicGeometry.IsNoetherian A2.obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   have hA2c : ConnectedSpace A2.obj :=
     inferInstanceAs (ConnectedSpace (Spec (.of (Polynomial (Polynomial k')))))
   have hσ₁' : Continuous (restrictScalarsRep b (σ.comp M)) := hσ₁
   let Lrep := laumonFourierFamilyRep k' ψ' n a z pz (σ.comp M)
   have hLrep : Continuous (restrictScalarsRep b Lrep) :=
     continuous_restrictScalarsRep_laumonFourierFamilyRep k' b ψ' n a z pz (σ.comp M) hσ₁'
-  obtain ⟨t₁⟩ := nonempty_finiteEtaleFiberFunctorIso A2.obj z ((yb.map i.hom).map jU.hom)
-  let ρK := ((Lrep.comp (etaleFundamentalGroupBasePointHom t₁).toMonoidHom).comp
-    (etaleFundamentalGroupMap jU.hom (yb.map i.hom)).toMonoidHom).comp
-      (etaleFundamentalGroupMap i.hom yb).toMonoidHom
+  obtain ⟨t₁⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso A2.obj z ((yb.map i.hom).map jU.hom)
+  let ρK := ((Lrep.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₁).toMonoidHom).comp
+    (AlgebraicGeometry.etaleFundamentalGroupMap jU.hom (yb.map i.hom)).toMonoidHom).comp
+      (AlgebraicGeometry.etaleFundamentalGroupMap i.hom yb).toMonoidHom
   have hρK : Continuous (restrictScalarsRep b ρK) :=
     continuous_restrictScalarsRep_comp_comp_comp b hLrep _ _ _
   -- the reference representation `τ` on `X'`, read on `Y` through `α` and `pr`
   let g' : Polynomial k' := Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X
-  let τ := characterTwist (σ.comp (hx' ▸ (etaleFundamentalGroupMap gU x').toMonoidHom))
+  let τ := characterTwist (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap gU x').toMonoidHom))
     (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k') g' ψ' x' p₀)
   let pr := fieldExtensionProj B X' f' (V'.obj.residueField v)
-  obtain ⟨t₃⟩ := nonempty_finiteEtaleFiberFunctorIso X'.obj x' ((yb.map α.hom).map pr.hom)
-  let τα := ((τ.comp (etaleFundamentalGroupBasePointHom t₃).toMonoidHom).comp
-    (etaleFundamentalGroupMap pr.hom (yb.map α.hom)).toMonoidHom).comp
-      (etaleFundamentalGroupMap α.hom yb).toMonoidHom
+  obtain ⟨t₃⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso X'.obj x' ((yb.map α.hom).map pr.hom)
+  let τα := ((τ.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₃).toMonoidHom).comp
+    (AlgebraicGeometry.etaleFundamentalGroupMap pr.hom (yb.map α.hom)).toMonoidHom).comp
+      (AlgebraicGeometry.etaleFundamentalGroupMap α.hom yb).toMonoidHom
   have hτα : Continuous (restrictScalarsRep b τα) :=
     continuous_restrictScalarsRep_comp_comp_comp b hτ _ _ _
   -- the two representations of `π₁(Y, ȳ)` are conjugate
-  let Φ₁' := ((etaleFundamentalGroupBasePointHom t₁).toMonoidHom.comp
-    (etaleFundamentalGroupMap jU.hom (yb.map i.hom)).toMonoidHom).comp
-      (etaleFundamentalGroupMap i.hom yb).toMonoidHom
+  let Φ₁' := ((AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₁).toMonoidHom.comp
+    (AlgebraicGeometry.etaleFundamentalGroupMap jU.hom (yb.map i.hom)).toMonoidHom).comp
+      (AlgebraicGeometry.etaleFundamentalGroupMap i.hom yb).toMonoidHom
   have hΦ₁' := isEtaleFundamentalGroupHomInducedBy_basePointHom_comp_map_comp_map i.hom jU.hom yb t₁
-  let Φ₂ := ((etaleFundamentalGroupBasePointHom t₃).toMonoidHom.comp
-    (etaleFundamentalGroupMap pr.hom (yb.map α.hom)).toMonoidHom).comp
-      (etaleFundamentalGroupMap α.hom yb).toMonoidHom
+  let Φ₂ := ((AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₃).toMonoidHom.comp
+    (AlgebraicGeometry.etaleFundamentalGroupMap pr.hom (yb.map α.hom)).toMonoidHom).comp
+      (AlgebraicGeometry.etaleFundamentalGroupMap α.hom yb).toMonoidHom
   have hΦ₂ := isEtaleFundamentalGroupHomInducedBy_basePointHom_comp_map_comp_map α.hom pr.hom yb t₃
   obtain ⟨gc, hconj⟩ := exists_conj_laumonFourierFamilyRep ψ' n a c gU z σ pz x' hx' p₀
     ((i.hom ≫ jU.hom) ≫ 𝟙 _) ((α.hom ≫ pr.hom) ≫ 𝟙 _)

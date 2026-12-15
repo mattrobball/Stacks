@@ -44,6 +44,7 @@ there.
 * [Stacks Project, Tag 024V](https://stacks.math.columbia.edu/tag/024V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -51,70 +52,71 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Unramified
+open scoped _root_.AlgebraicGeometry
 
 /-- A section of an unramified morphism is an open immersion. -/
 @[stacks 024T "part (1)"]
-public lemma section_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
+public lemma section_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [Unramified f] (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
-    IsOpenImmersion s := by
-  have hdiag : @Unramified ≤ (@IsOpenImmersion : MorphismProperty Scheme).diagonal := by
+    AlgebraicGeometry.IsOpenImmersion s := by
+  have hdiag : @Unramified ≤ (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme).diagonal := by
     intro A B g hg
-    change IsOpenImmersion (pullback.diagonal g)
+    change AlgebraicGeometry.IsOpenImmersion (pullback.diagonal g)
     let : Unramified g := hg
     infer_instance
-  let : MorphismProperty.HasOfPostcompProperty IsOpenImmersion @Unramified :=
+  let : MorphismProperty.HasOfPostcompProperty AlgebraicGeometry.IsOpenImmersion @Unramified :=
     (MorphismProperty.hasOfPostcompProperty_iff_le_diagonal).2 hdiag
-  exact MorphismProperty.of_postcomp (W := IsOpenImmersion) (W' := @Unramified)
-    s f inferInstance (by rw [hs]; exact MorphismProperty.id_mem IsOpenImmersion Y)
+  exact MorphismProperty.of_postcomp (W := AlgebraicGeometry.IsOpenImmersion) (W' := @Unramified)
+    s f inferInstance (by rw [hs]; exact MorphismProperty.id_mem AlgebraicGeometry.IsOpenImmersion Y)
 
-private lemma section_isClosedImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsSeparated f] (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
-    IsClosedImmersion s := by
-  have : IsClosedImmersion (s ≫ f) := by rw [hs]; infer_instance
-  exact IsClosedImmersion.of_comp s f
+private lemma section_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsSeparated f] (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
+    AlgebraicGeometry.IsClosedImmersion s := by
+  have : AlgebraicGeometry.IsClosedImmersion (s ≫ f) := by rw [hs]; infer_instance
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp s f
 
 /-- A section of an unramified separated morphism is both an open immersion and a closed
 immersion. -/
 @[stacks 024T "part (3)",
   ega "IV 17.9.3" "more general",
   sga "3 VIB 5.6.3" "(i) ⇒ (ii), special case"]
-public theorem section_isOpenImmersion_and_isClosedImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Unramified f] [IsSeparated f] (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
-    IsOpenImmersion s ∧ IsClosedImmersion s :=
+public theorem section_isOpenImmersion_and_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [Unramified f] [AlgebraicGeometry.IsSeparated f] (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
+    AlgebraicGeometry.IsOpenImmersion s ∧ AlgebraicGeometry.IsClosedImmersion s :=
   ⟨section_isOpenImmersion f s hs, section_isClosedImmersion f s hs⟩
 
 /-- The image of a section of an unramified separated morphism is open and closed. -/
 @[stacks 024T "part (3), the image"]
-public theorem isClopen_range_section {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Unramified f] [IsSeparated f] (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
+public theorem isClopen_range_section {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [Unramified f] [AlgebraicGeometry.IsSeparated f] (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
     IsClopen (Set.range s) :=
   have := section_isOpenImmersion f s hs
   have := section_isClosedImmersion f s hs
   ⟨s.isClosedEmbedding.isClosed_range, s.isOpenEmbedding.isOpen_range⟩
 
 private lemma exists_eq_connectedComponent_of_clopen_connected {X : Type u}
-    [TopologicalSpace X] {A : Set X} (hA : IsConnected A) (hne : A.Nonempty)
+    [TopologicalSpace X] {A : Set X} (hA : _root_.IsConnected A) (hne : A.Nonempty)
     (hclopen : IsClopen A) : ∃ x : X, A = connectedComponent x := by
   obtain ⟨x, hx⟩ := hne
   exact ⟨x, (hA.subset_connectedComponent hx).antisymm (hclopen.connectedComponent_subset hx)⟩
 
-private lemma exists_section_image_component {X Y : Scheme.{u}}
-    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [IsSeparated f]
+private lemma exists_section_image_component {X Y : AlgebraicGeometry.Scheme.{u}}
+    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [AlgebraicGeometry.IsSeparated f]
     (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
     ∃ (U : X.Opens) (sU : Y ⟶ U.toScheme),
       (∃ x : X, (U : Set X) = connectedComponent x) ∧ IsIso sU ∧ sU ≫ U.ι = s ∧
         (U : Set X) = Set.range (fun y : Y => s y) := by
-  have : IsOpenImmersion s := section_isOpenImmersion f s hs
-  have : IsClosedImmersion s := section_isClosedImmersion f s hs
+  have : AlgebraicGeometry.IsOpenImmersion s := section_isOpenImmersion f s hs
+  have : AlgebraicGeometry.IsClosedImmersion s := section_isClosedImmersion f s hs
   let U : X.Opens := s.opensRange
   let sU : Y ⟶ U.toScheme := s.isoOpensRange.hom
   have hconnected : _root_.IsConnected (Set.range s) := isConnected_range s.continuous
   have hU : ∃ x : X, (U : Set X) = connectedComponent x := by
     apply exists_eq_connectedComponent_of_clopen_connected
-    · simpa [U, Scheme.Hom.opensRange] using hconnected
+    · simpa [U, AlgebraicGeometry.Scheme.Hom.opensRange] using hconnected
     · exact hconnected.1
-    · exact ⟨(IsClosedImmersion.isClosedEmbedding s).isClosed_range,
-        by simpa [U, Scheme.Hom.opensRange] using IsOpenImmersion.isOpen_range s⟩
+    · exact ⟨(AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding s).isClosed_range,
+        by simpa [U, AlgebraicGeometry.Scheme.Hom.opensRange] using AlgebraicGeometry.IsOpenImmersion.isOpen_range s⟩
   exact ⟨U, sU, hU, inferInstance, by simp [sU, U], rfl⟩
 
 /-- A section of a separated unramified morphism onto a connected target is an isomorphism onto
@@ -122,15 +124,15 @@ a connected component of its source. -/
 @[stacks 024U "sections are component isomorphisms",
   ega "IV 17.4.9" "section is comp. iso",
   ega "IV 17.9.4" "iso onto conn. component", sga "1 I 5.3" "section iso onto comp"]
-public theorem section_isIso_onto_connectedComponent {X Y : Scheme.{u}}
-    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [IsSeparated f]
+public theorem section_isIso_onto_connectedComponent {X Y : AlgebraicGeometry.Scheme.{u}}
+    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [AlgebraicGeometry.IsSeparated f]
     (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) :
     ∃ (U : X.Opens) (sU : Y ⟶ U.toScheme),
       (∃ x : X, (U : Set X) = connectedComponent x) ∧ IsIso sU ∧ sU ≫ U.ι = s := by
   obtain ⟨U, sU, hU, hsU, hfac, _⟩ := exists_section_image_component f s hs
   exact ⟨U, sU, hU, hsU, hfac⟩
 
-private structure SectionImageComponentData {X Y : Scheme.{u}} (f : X ⟶ Y)
+private structure SectionImageComponentData {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) where
   U : X.Opens
   sU : Y ⟶ U.toScheme
@@ -139,27 +141,27 @@ private structure SectionImageComponentData {X Y : Scheme.{u}} (f : X ⟶ Y)
   factor : sU ≫ U.ι = s
   image : (U : Set X) = Set.range (fun y : Y => s y)
 
-private noncomputable def sectionImageComponentData {X Y : Scheme.{u}}
-    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [IsSeparated f]
+private noncomputable def sectionImageComponentData {X Y : AlgebraicGeometry.Scheme.{u}}
+    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [AlgebraicGeometry.IsSeparated f]
     (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) : SectionImageComponentData f s hs := by
   let h := exists_section_image_component f s hs
   obtain ⟨hcomp, hIso, hfac, himage⟩ := Classical.choose_spec (Classical.choose_spec h)
   exact ⟨_, _, hcomp, hIso, hfac, himage⟩
 
-private lemma isIso_ι_comp_of_factor {X Y : Scheme.{u}} {f : X ⟶ Y} {s : Y ⟶ X}
+private lemma isIso_ι_comp_of_factor {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {s : Y ⟶ X}
     {U : X.Opens} {sU : Y ⟶ U.toScheme} [IsIso sU] (hs : s ≫ f = 𝟙 Y) (hfac : sU ≫ U.ι = s) :
     IsIso (U.ι ≫ f) :=
   IsIso.of_isIso_fac_left (f := sU) (g := U.ι ≫ f) (h := 𝟙 Y)
     (by rw [← Category.assoc, hfac, hs])
 
-private lemma sectionImageComponent_hom_isIso {X Y : Scheme.{u}}
-    {f : X ⟶ Y} [Unramified f] [IsSeparated f] {s : Y ⟶ X} {hs : s ≫ f = 𝟙 Y}
+private lemma sectionImageComponent_hom_isIso {X Y : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ Y} [Unramified f] [AlgebraicGeometry.IsSeparated f] {s : Y ⟶ X} {hs : s ≫ f = 𝟙 Y}
     (d : SectionImageComponentData f s hs) : IsIso (d.U.ι ≫ f) := by
   have := d.iso
   exact isIso_ι_comp_of_factor hs d.factor
 
-private lemma sectionImageComponent_inv {X Y : Scheme.{u}}
-    {f : X ⟶ Y} [Unramified f] [IsSeparated f] {s : Y ⟶ X} {hs : s ≫ f = 𝟙 Y}
+private lemma sectionImageComponent_inv {X Y : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ Y} [Unramified f] [AlgebraicGeometry.IsSeparated f] {s : Y ⟶ X} {hs : s ≫ f = 𝟙 Y}
     (d : SectionImageComponentData f s hs) [IsIso (d.U.ι ≫ f)] :
     inv (d.U.ι ≫ f) = d.sU :=
   IsIso.inv_eq_of_inv_hom_id (by rw [← Category.assoc, d.factor, hs])
@@ -169,8 +171,8 @@ component corresponding to a section is exactly its image. -/
 @[stacks 024U "bijective correspondence",
   ega "IV 17.9.4" "bijection g ↦ g(Y)",
   ega "IV 17.4.9" "bijection g↦g(Y)", sga "1 I 5.3" "bijection with comps"]
-public theorem sections_equiv_connectedComponents {X Y : Scheme.{u}}
-    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [IsSeparated f] :
+public theorem sections_equiv_connectedComponents {X Y : AlgebraicGeometry.Scheme.{u}}
+    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [AlgebraicGeometry.IsSeparated f] :
     ∃ e : {s : Y ⟶ X // s ≫ f = 𝟙 Y} ≃
       {U : X.Opens // (∃ x : X, (U : Set X) = connectedComponent x) ∧ IsIso (U.ι ≫ f)},
       ∀ s, ((e s).val : Set X) = Set.range (fun y : Y => s.val y) := by
@@ -223,8 +225,8 @@ source. -/
 @[stacks 024U "uniqueness through a point",
   ega "IV 17.4.9" "\"In particular\" clause",
   ega "IV 17.9.4" "injectivity of g↦g(Y)", sga "1 I 5.3" "determined by one point"]
-public theorem section_eq_of_common_point {X Y : Scheme.{u}}
-    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [IsSeparated f]
+public theorem section_eq_of_common_point {X Y : AlgebraicGeometry.Scheme.{u}}
+    [ConnectedSpace Y] (f : X ⟶ Y) [Unramified f] [AlgebraicGeometry.IsSeparated f]
     (s t : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) (ht : t ≫ f = 𝟙 Y)
     (x : X) (y z : Y) (hsy : s y = x) (htz : t z = x) : s = t := by
   obtain ⟨U, sU, ⟨a, ha⟩, hsU, hfac, hRangeU⟩ := exists_section_image_component f s hs
@@ -246,8 +248,8 @@ public theorem section_eq_of_common_point {X Y : Scheme.{u}}
 /-- Two morphisms from a connected scheme to a separated unramified scheme over a base are equal
 if they induce the same point and the same residue-field map there. -/
 @[stacks 024V, sga "1 I 5.4"]
-public theorem eq_of_residueFieldMap_eq {S X Y : Scheme.{u}} (π : X ⟶ S)
-    [Unramified π] [IsSeparated π] [ConnectedSpace Y]
+public theorem eq_of_residueFieldMap_eq {S X Y : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ S)
+    [Unramified π] [AlgebraicGeometry.IsSeparated π] [ConnectedSpace Y]
     (f g : Y ⟶ X) (hover : f ≫ π = g ≫ π) (y : Y) (hy : f y = g y)
     (hκ : f.residueFieldMap y = (X.residueFieldCongr hy).hom ≫ g.residueFieldMap y) :
     f = g := by
@@ -256,7 +258,7 @@ public theorem eq_of_residueFieldMap_eq {S X Y : Scheme.{u}} (π : X ⟶ S)
   have : Unramified p :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback π (f ≫ π)) inferInstance
-  have : IsSeparated p :=
+  have : AlgebraicGeometry.IsSeparated p :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback π (f ≫ π)) inferInstance
   let sf : Y ⟶ P := pullback.lift f (𝟙 Y) (by simp)
@@ -267,14 +269,14 @@ public theorem eq_of_residueFieldMap_eq {S X Y : Scheme.{u}} (π : X ⟶ S)
     have hmap : Y.fromSpecResidueField y ≫ f = Y.fromSpecResidueField y ≫ g := by
       calc
         Y.fromSpecResidueField y ≫ f =
-            Spec.map (f.residueFieldMap y) ≫ X.fromSpecResidueField (f y) :=
+            AlgebraicGeometry.Spec.map (f.residueFieldMap y) ≫ X.fromSpecResidueField (f y) :=
           (f.SpecMap_residueFieldMap_fromSpecResidueField y).symm
-        _ = Spec.map ((X.residueFieldCongr hy).hom ≫ g.residueFieldMap y) ≫
+        _ = AlgebraicGeometry.Spec.map ((X.residueFieldCongr hy).hom ≫ g.residueFieldMap y) ≫
             X.fromSpecResidueField (f y) := by rw [hκ]
-        _ = Spec.map (g.residueFieldMap y) ≫
-            Spec.map (X.residueFieldCongr hy).hom ≫ X.fromSpecResidueField (f y) := by
-          simp [Spec.map_comp, Category.assoc]
-        _ = Spec.map (g.residueFieldMap y) ≫ X.fromSpecResidueField (g y) := by
+        _ = AlgebraicGeometry.Spec.map (g.residueFieldMap y) ≫
+            AlgebraicGeometry.Spec.map (X.residueFieldCongr hy).hom ≫ X.fromSpecResidueField (f y) := by
+          simp [AlgebraicGeometry.Spec.map_comp, Category.assoc]
+        _ = AlgebraicGeometry.Spec.map (g.residueFieldMap y) ≫ X.fromSpecResidueField (g y) := by
           rw [X.residueFieldCongr_fromSpecResidueField hy]
         _ = Y.fromSpecResidueField y ≫ g :=
           g.SpecMap_residueFieldMap_fromSpecResidueField y
@@ -282,8 +284,8 @@ public theorem eq_of_residueFieldMap_eq {S X Y : Scheme.{u}} (π : X ⟶ S)
       apply pullback.hom_ext
       · simpa only [Category.assoc, sf, sg, pullback.lift_fst] using hmap
       · simp only [Category.assoc, sf, sg, pullback.lift_snd]
-    simpa only [Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply] using
-      congrArg (fun k : Spec (Y.residueField y) ⟶ P ↦ k (default : Spec (Y.residueField y))) hu
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply] using
+      congrArg (fun k : AlgebraicGeometry.Spec (Y.residueField y) ⟶ P ↦ k (default : AlgebraicGeometry.Spec (Y.residueField y))) hu
   have hs : sf = sg :=
     section_eq_of_common_point p sf sg hsf hsg (sf y) y y rfl (by simp [hpoint])
   simpa only [sf, sg, pullback.lift_fst] using
@@ -292,3 +294,4 @@ public theorem eq_of_residueFieldMap_eq {S X Y : Scheme.{u}} (π : X ⟶ S)
 end AlgebraicGeometry.Unramified
 
 end
+end Stacks

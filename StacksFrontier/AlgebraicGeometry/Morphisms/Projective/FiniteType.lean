@@ -146,14 +146,14 @@ namespace AlgebraicGeometry
 variable {X S : Scheme.{u}}
 
 /-- A projective morphism is locally of finite type. -/
-theorem IsProjective.locallyOfFiniteType {f : X ⟶ S} (hf : IsProjective f) :
+theorem _root_.Stacks.AlgebraicGeometry.IsProjective.locallyOfFiniteType {f : X ⟶ S} (hf : Stacks.AlgebraicGeometry.IsProjective f) :
     LocallyOfFiniteType f := by
   obtain ⟨E, _, _, hqc, i, _, rfl⟩ := hf
   have := Stacks.SymGraded.locallyOfFiniteType_schemeProjectiveBundleToBase E hqc
   infer_instance
 
 /-- A projective morphism is quasi-compact. -/
-theorem IsProjective.quasiCompact {f : X ⟶ S} (hf : IsProjective f) : QuasiCompact f := by
+theorem _root_.Stacks.AlgebraicGeometry.IsProjective.quasiCompact {f : X ⟶ S} (hf : Stacks.AlgebraicGeometry.IsProjective f) : QuasiCompact f := by
   obtain ⟨E, _, _, hqc, i, _, rfl⟩ := hf
   have := Stacks.SymGraded.quasiCompact_schemeProjectiveBundleToBase E hqc
   infer_instance

@@ -64,19 +64,21 @@ defined as the image of that composite under `CategoryTheory.SheafOfModules.unit
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [IsIntegral X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
 
 /-- The sheaf of meromorphic functions of a scheme, read as a sheaf of (not necessarily
 commutative) rings — the form in which the `SheafOfModules` API indexes modules over it. -/
 abbrev meromorphicFunctionRingCatSheaf : Sheaf (Opens.grothendieckTopology X) RingCat.{u} :=
   Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-    X.totalQuotientSheaf
+    (Scheme.totalQuotientSheaf X)
 
 /-- The morphism from the constant presheaf on the function field to the sheaf of meromorphic
 functions: the sheafification map followed by the inverse of the comparison of Stacks 01X5
@@ -189,3 +191,4 @@ theorem isRegularMeromorphicSection_meromorphicSectionOfFunctionField (g : X.fun
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

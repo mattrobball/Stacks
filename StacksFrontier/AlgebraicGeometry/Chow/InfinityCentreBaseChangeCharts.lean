@@ -135,7 +135,7 @@ theorem specMap_infinityChartAlgebraMap_blowupAtInfinityChartS_baseChange :
       comap_infinityCentreIdeal_projectiveLineBaseChange_eq, ← h]
     exact isEffectiveCartierDivisor_comap_blowupAtInfinityChartS ℐ' U'
   have h1 : (Spec.map (CommRingCat.ofHom (infinityChartAlgebraMap (affineBaseChangeMap f hUU')
-        hI)) ≫ blowupAtInfinityChartS ℐ U) ≫ blowUpToBase (infinityCentreIdeal ℐ) =
+        hI)) ≫ blowupAtInfinityChartS ℐ U) ≫ AlgebraicGeometry.blowUpToBase (infinityCentreIdeal ℐ) =
       blowupAtInfinityChartS ℐ' U' ≫ blowupAtInfinityToLine ℐ' ≫ projectiveLineBaseChange f := by
     change _ ≫ blowupAtInfinityToLine ℐ = _
     rw [Category.assoc, blowupAtInfinityChartS, blowupAtInfinityChartS,
@@ -146,11 +146,11 @@ theorem specMap_infinityChartAlgebraMap_blowupAtInfinityChartS_baseChange :
     apply CommRingCat.hom_ext
     exact RingHom.ext fun p => infinityChartAlgebraMap_algebraMap _ hI p
   have h2 : (blowupAtInfinityChartS ℐ' U' ≫ blowupAtInfinityComap f ℐ ℐ' h) ≫
-      blowUpToBase (infinityCentreIdeal ℐ) =
+      AlgebraicGeometry.blowUpToBase (infinityCentreIdeal ℐ) =
       blowupAtInfinityChartS ℐ' U' ≫ blowupAtInfinityToLine ℐ' ≫ projectiveLineBaseChange f := by
     change _ ≫ blowupAtInfinityToLine ℐ = _
     rw [Category.assoc, blowupAtInfinityComap_comp]
-  exact (blowUpLift_unique _ _ hg _ h1).trans (blowUpLift_unique _ _ hg _ h2).symm
+  exact (AlgebraicGeometry.blowUpLift_unique _ _ hg _ h1).trans (AlgebraicGeometry.blowUpLift_unique _ _ hg _ h2).symm
 
 end Charts
 

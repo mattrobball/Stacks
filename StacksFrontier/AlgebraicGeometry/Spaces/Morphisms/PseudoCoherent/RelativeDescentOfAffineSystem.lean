@@ -48,19 +48,21 @@ limit cone along `Z ⟶ T a₀`, and a fibre product of limit cones is a limit c
 * [Stacks Project, Tag 0DKX](https://stacks.math.columbia.edu/tag/0DKX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.RelativeDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {α : Type u} [Preorder α] [IsDirected α (· ≤ ·)] [Nonempty α]
   (T : αᵒᵖ ⥤ BigFppfOver B S hS) (d : Cone T)
   (hd : IsLimit ((BigFppfOver.toScheme B S hS).mapCone d))
-  (hT : ∀ a, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj a)))
+  (hT : ∀ a, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj a)))
   (a₀ : α) {X₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B S hS X₀)
   (p₀ : X₀ ⟶ yoneda.obj (T.obj (op a₀))) (hflat : IsFlat B S hS p₀)
   (hfp : IsFinitePresentation B S hS p₀)
@@ -92,7 +94,7 @@ represented algebraic spaces of a directed system `T` of affine objects of the s
 underlying schemes have the vertex of `d` as their limit; the flat finitely presented space over
 the stage `a₀` is `p₀ : X₀ ⟶ T a₀`, its base changes to the later stages are the fibre products of
 presheaves, and its base change to the limit is a given cartesian square `X ⟶ d.pt`. -/
-def ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) : RelativeDescentSituation B S hS hZ α where
+def ofAffineSystem (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) : RelativeDescentSituation B S hS hZ α where
   Y := T ⋙ yoneda
   limitCone := yoneda.mapCone d
   isLimit := isLimitYonedaMapCone T d hd
@@ -112,7 +114,7 @@ def ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) : RelativeDescentSituatio
   initial_isAlgebraicSpace := hX₀
   initial_isFlat := hflat
   initial_isFinitePresentation := hfp
-  Xᵢ a h := pullback p₀ (affineSystemMap T h)
+  Xᵢ a h := Limits.pullback p₀ (affineSystemMap T h)
   stageX_isAlgebraicSpace a h :=
     isAlgebraicSpace_pullback B S hS _ _ hX₀ (isAlgebraicSpace_yoneda B S hS _)
       (isAlgebraicSpace_yoneda B S hS _)
@@ -148,14 +150,14 @@ attribute [local instance] IsCofiltered.isConnected in
 affine chart `Z ⟶ T a₀` is, on underlying schemes, the base change of the limit cone of the
 `T a`, `a ≥ a₀`, along `Z ⟶ T a₀`, which is a limit cone because a fibre product of limit cones
 is a limit cone (`CategoryTheory.Limits.isLimitOfIsPullbackOfIsLimit`). -/
-theorem isSchemeLimit_ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) :
+theorem isSchemeLimit_ofAffineSystem (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
     (ofAffineSystem hd hT a₀ hX₀ p₀ hflat hfp hX toInitial toLimit hpb hZ).IsSchemeLimit := by
   set D' := ofAffineSystem hd hT a₀ hX₀ p₀ hflat hfp hX toInitial toLimit hpb hZ
   let toS := BigFppfOver.toScheme B S hS
-  have : ∀ i, IsAffine ((T ⋙ toS).obj i) := hT
-  have hpt : IsAffine (toS.obj d.pt) := Scheme.isAffine_of_isLimit _ hd
+  have : ∀ i, AlgebraicGeometry.IsAffine ((T ⋙ toS).obj i) := hT
+  have hpt : AlgebraicGeometry.IsAffine (toS.obj d.pt) := AlgebraicGeometry.Scheme.isAffine_of_isLimit _ hd
   refine ⟨?_, fun Z z R => ⟨?_⟩⟩
-  · have : IsAffine (toS.obj (T.obj (op a₀))) := hT _
+  · have : AlgebraicGeometry.IsAffine (toS.obj (T.obj (op a₀))) := hT _
     exact isAffineHom_yoneda_map B S hS (U := d.pt) (V := T.obj (op a₀)) (d.π.app (op a₀))
   -- the index of the stages beyond `a₀`, and its initial inclusion
   let K := D'.LaterIndex
@@ -171,7 +173,7 @@ theorem isSchemeLimit_ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) :
       obtain ⟨c, hac, hc₀⟩ := directed_of (· ≤ ·) a a₀
       exact ⟨⟨c, hc₀⟩, ⟨homOfLE hac⟩⟩)
     (fun {_ c} _ _ => ⟨c, 𝟙 _, Subsingleton.elim _ _⟩)
-  let Y' : Kᵒᵖ ⥤ Scheme.{u} := incl.op ⋙ T ⋙ toS
+  let Y' : Kᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := incl.op ⋙ T ⋙ toS
   let L : Cone Y' := (toS.mapCone d).whisker incl.op
   have hL : IsLimit L :=
     (Functor.Initial.isLimitWhiskerEquiv incl.op _).symm hd
@@ -256,7 +258,7 @@ theorem isSchemeLimit_ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) :
 
 /-- The base changes `Xᵢ ⟶ Yᵢ` of a Situation 0DKU are proper once `X₀ ⟶ Y₀` is: properness is
 stable under base change (Stacks 04WP). -/
-theorem isProper_stageStructure_of_isProper {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type*}
+theorem isProper_stageStructure_of_isProper {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type*}
     [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation B S hS hZ I)
     (hp : IsProper B S hS D.p₀) (i : D.LaterIndex) :
     IsProper B S hS (D.stageStructure i).hom :=
@@ -267,3 +269,4 @@ theorem isProper_stageStructure_of_isProper {hZ : B.Contains (⊤_ Scheme.{u})} 
 end AlgebraicGeometry.Space.RelativeDescentSituation
 
 end
+end Stacks

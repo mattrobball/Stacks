@@ -50,44 +50,46 @@ universe lift, is `Stacks.Kummer.rootsOfUnitySection_bijective`.
 * [Stacks Project, Tag 03P4](https://stacks.math.columbia.edu/tag/03P4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
-variable {C : Type v} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
+variable {C : Type v} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
   (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
 
 /-- The section of the sheaf of units attached to a global unit determines that unit. -/
-private theorem unitsSection_injective (T : C) {a b : (Scheme.Γ.obj (op (F.obj T)))ˣ}
+private theorem unitsSection_injective (T : C) {a b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ}
     (hab : unitsSection F T a = unitsSection F T b) : a = b :=
   Additive.ofMul.injective hab
 
 /-- A global unit whose section of the sheaf of units is killed by `n` has `n`-th power one. -/
-private theorem pow_eq_one_of_nsmul_unitsSection (T : C) (a : (Scheme.Γ.obj (op (F.obj T)))ˣ)
+private theorem pow_eq_one_of_nsmul_unitsSection (T : C) (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ)
     (ha : n • unitsSection F T a = 0) : a ^ n = 1 :=
   Additive.ofMul.injective ha
 
 /-- The section of the sheaf of units attached to a global unit whose `n`-th power is one is
 killed by `n`. -/
-theorem nsmul_unitsSection_eq_zero (T : C) (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1) :
+theorem nsmul_unitsSection_eq_zero (T : C) (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1) :
     n • unitsSection F T a = 0 :=
   congrArg Additive.ofMul ha
 
 /-- The section of the sheaf of units attached to a product of global units is the sum of the
 sections attached to the factors. -/
-theorem unitsSection_mul (T : C) (a b : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+theorem unitsSection_mul (T : C) (a b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     unitsSection F T (a * b) = unitsSection F T a + unitsSection F T b :=
   ofMul_mul a b
 
 /-- Restricting the section of the sheaf of units given by a global unit pulls that unit back
 along the corresponding morphism of schemes. -/
-theorem unitsSection_restrict {T T' : C} (f : T' ⟶ T) (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) :
+theorem unitsSection_restrict {T T' : C} (f : T' ⟶ T) (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) :
     (unitsPresheaf F).map f.op (unitsSection F T a) =
-      unitsSection F T' (Units.map (Scheme.Γ.map (F.map f).op).hom.toMonoidHom a) :=
+      unitsSection F T' (Units.map (AlgebraicGeometry.Scheme.Γ.map (F.map f).op).hom.toMonoidHom a) :=
   rfl
 
 /-- **The sheaf of `n`-th roots of unity is computed section by section.** Over an object of the
@@ -134,14 +136,14 @@ theorem exists_rootsOfUnityι_app (T : C) (y : (unitsPresheaf F).obj (op T)) (hy
 
 /-- A global unit whose `n`-th power is one, as a section of the sheaf of `n`-th roots of
 unity. -/
-def rootSection (T : C) (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1) :
+def rootSection (T : C) (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1) :
     (rootsOfUnitySheaf J F h n).obj.obj (op T) :=
   (exists_rootsOfUnityι_app J F h n T (unitsSection F T a)
     (nsmul_unitsSection_eq_zero F n T a ha)).choose
 
 /-- The inclusion of the roots of unity into the units carries
 `AlgebraicGeometry.rootSection` to the corresponding section of the sheaf of units. -/
-theorem rootsOfUnityι_rootSection (T : C) (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1) :
+theorem rootsOfUnityι_rootSection (T : C) (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1) :
     (kernel.ι (powerSheaf J F h n)).hom.app (op T) (rootSection J F h n T a ha) =
       unitsSection F T a :=
   (exists_rootsOfUnityι_app J F h n T (unitsSection F T a)
@@ -149,7 +151,7 @@ theorem rootsOfUnityι_rootSection (T : C) (a : (Scheme.Γ.obj (op (F.obj T)))ˣ
 
 /-- A section of the sheaf of `n`-th roots of unity whose image in the sheaf of units is the
 section of a global unit is the `AlgebraicGeometry.rootSection` of that unit. -/
-private theorem eq_rootSection_of_unitsSection (T : C) {a : (Scheme.Γ.obj (op (F.obj T)))ˣ}
+private theorem eq_rootSection_of_unitsSection (T : C) {a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ}
     (ha : a ^ n = 1) {x : (rootsOfUnitySheaf J F h n).obj.obj (op T)}
     (hx : (kernel.ι (powerSheaf J F h n)).hom.app (op T) x = unitsSection F T a) :
     x = rootSection J F h n T a ha :=
@@ -159,20 +161,20 @@ private theorem eq_rootSection_of_unitsSection (T : C) {a : (Scheme.Γ.obj (op (
 /-- A section of the sheaf of `n`-th roots of unity has `n`-th power one as a unit. -/
 theorem pow_eq_one_rootUnit (T : C) (x : (rootsOfUnitySheaf J F h n).obj.obj (op T)) :
     (Additive.toMul ((kernel.ι (powerSheaf J F h n)).hom.app (op T) x) :
-        (Scheme.Γ.obj (op (F.obj T)))ˣ) ^ n = 1 :=
+        (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) ^ n = 1 :=
   pow_eq_one_of_nsmul_unitsSection F n T
     (Additive.toMul ((kernel.ι (powerSheaf J F h n)).hom.app (op T) x))
     ((kernelι_app_spec J F h n T).1 x)
 
 /-- **Every section of the sheaf of `n`-th roots of unity is one of these.** -/
 theorem exists_rootSection (T : C) (x : (rootsOfUnitySheaf J F h n).obj.obj (op T)) :
-    ∃ (a : (Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1), x = rootSection J F h n T a ha :=
+    ∃ (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1), x = rootSection J F h n T a ha :=
   ⟨Additive.toMul ((kernel.ι (powerSheaf J F h n)).hom.app (op T) x),
     pow_eq_one_rootUnit J F h n T x,
     eq_rootSection_of_unitsSection J F h n T (pow_eq_one_rootUnit J F h n T x) rfl⟩
 
 /-- `AlgebraicGeometry.rootSection` is injective in the unit. -/
-theorem rootSection_injective (T : C) {a b : (Scheme.Γ.obj (op (F.obj T)))ˣ} (ha : a ^ n = 1)
+theorem rootSection_injective (T : C) {a b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ} (ha : a ^ n = 1)
     (hb : b ^ n = 1) (hab : rootSection J F h n T a ha = rootSection J F h n T b hb) : a = b :=
   unitsSection_injective F T
     ((rootsOfUnityι_rootSection J F h n T a ha).symm.trans
@@ -181,7 +183,7 @@ theorem rootSection_injective (T : C) {a b : (Scheme.Γ.obj (op (F.obj T)))ˣ} (
 
 /-- `AlgebraicGeometry.rootSection` is a homomorphism: the product of units goes to the sum of
 sections. -/
-theorem rootSection_mul (T : C) (a b : (Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1)
+theorem rootSection_mul (T : C) (a b : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a ^ n = 1)
     (hb : b ^ n = 1) :
     rootSection J F h n T (a * b) (by rw [mul_pow, ha, hb, one_mul]) =
       rootSection J F h n T a ha + rootSection J F h n T b hb :=
@@ -194,10 +196,10 @@ theorem rootSection_mul (T : C) (a b : (Scheme.Γ.obj (op (F.obj T)))ˣ) (ha : a
 
 /-- `AlgebraicGeometry.rootSection` is compatible with restriction: restricting the section
 corresponds to pulling the unit back. -/
-theorem rootSection_restrict {T T' : C} (f : T' ⟶ T) (a : (Scheme.Γ.obj (op (F.obj T)))ˣ)
+theorem rootSection_restrict {T T' : C} (f : T' ⟶ T) (a : (AlgebraicGeometry.Scheme.Γ.obj (op (F.obj T)))ˣ)
     (ha : a ^ n = 1) :
     (rootsOfUnitySheaf J F h n).obj.map f.op (rootSection J F h n T a ha) =
-      rootSection J F h n T' (Units.map (Scheme.Γ.map (F.map f).op).hom.toMonoidHom a)
+      rootSection J F h n T' (Units.map (AlgebraicGeometry.Scheme.Γ.map (F.map f).op).hom.toMonoidHom a)
         (by rw [← map_pow, ha, map_one]) :=
   eq_rootSection_of_unitsSection J F h n T' _
     ((NatTrans.naturality_apply (kernel.ι (powerSheaf J F h n)).hom f.op
@@ -209,3 +211,4 @@ theorem rootSection_restrict {T T' : C} (f : T' ⟶ T) (a : (Scheme.Γ.obj (op (
 end AlgebraicGeometry
 
 end
+end Stacks

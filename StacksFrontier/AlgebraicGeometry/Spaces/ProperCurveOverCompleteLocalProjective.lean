@@ -43,13 +43,15 @@ indexed from `0` with index `n` the quotient by `𝔪 ^ (n + 1)`.
 * [Stacks Project, Tag 0A4Z](https://stacks.math.columbia.edu/tag/0A4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0AE7, from Stacks 0A4Z.** Let `(A, 𝔪, κ)` be a complete Noetherian local ring and
 `fX : X ⟶ Spec A` a proper morphism of algebraic spaces with `dim X_κ ≤ 1`. Then `X` is a
@@ -62,12 +64,12 @@ is the system of adic fibres of exactly one morphism. -/
 theorem exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [IsAdicComplete (maximalIdeal A) A]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of A)))
-    (halg : ∀ {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u},
-      IsAlgebraicSpace B (Spec (.of A)) hS X → IsAlgebraicSpace B (Spec (.of A)) hS Y →
+    (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (halg : ∀ {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u},
+      IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X → IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS Y →
       ∀ (fX : X ⟶ yoneda.obj (baseObject A B hS)) (fY : Y ⟶ yoneda.obj (baseObject A B hS)),
-      IsProper B (Spec (.of A)) hS fX → IsSeparated B (Spec (.of A)) hS fY →
-      IsFiniteType B (Spec (.of A)) hS fY →
+      IsProper B (AlgebraicGeometry.Spec (.of A)) hS fX → IsSeparated B (AlgebraicGeometry.Spec (.of A)) hS fY →
+      IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hS fY →
       ∀ (g : ∀ n, adicFibre A (maximalIdeal A) B hS (contains_adicThickening A _ B hS) fX n ⟶
           adicFibre A (maximalIdeal A) B hS (contains_adicThickening A _ B hS) fY n),
       (∀ n, g n ≫ pullback.snd fY (yoneda.map (adicThickeningMap A (maximalIdeal A) B hS
@@ -79,32 +81,32 @@ theorem exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one
         g n ≫ adicFibreSucc A (maximalIdeal A) B hS (contains_adicThickening A _ B hS) fY n) →
       ∃! φ : X ⟶ Y, ∃ hφ : φ ≫ fY = fX, ∀ n,
         adicFibreMap A (maximalIdeal A) B hS (contains_adicThickening A _ B hS) φ hφ n = g n)
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (Spec (.of A)) hS X)
-    (fX : X ⟶ yoneda.obj (baseObject A B hS)) (hproper : IsProper B (Spec (.of A)) hS fX)
-    (hdim : dimension B (Spec (.of A)) hS
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X)
+    (fX : X ⟶ yoneda.obj (baseObject A B hS)) (hproper : IsProper B (AlgebraicGeometry.Spec (.of A)) hS fX)
+    (hdim : dimension B (AlgebraicGeometry.Spec (.of A)) hS
       (adicFibre A (maximalIdeal A) B hS (contains_adicThickening A _ B hS) fX 0)
       (isAlgebraicSpace_adicFibre A _ B hS (contains_adicThickening A _ B hS) hX fX 0) ≤ 1) :
-    ∃ (Y : Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ Spec (.of A)),
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A)),
       IsProjective fY ∧ IsProjectiveMorphism fY ∧
-      ∃ e : X ≅ yoneda.obj (siteObject B (Spec (.of A)) hS hY fY),
+      ∃ e : X ≅ yoneda.obj (siteObject B (AlgebraicGeometry.Spec (.of A)) hS hY fY),
         e.hom ≫ yoneda.map (siteObjectToBase A B hS hY fY) = fX := by
   set I := maximalIdeal A
   set hSn := contains_adicThickening A I B hS
-  have hyo := isAlgebraicSpace_yoneda B (Spec (.of A)) hS
+  have hyo := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS
   have hbase := hyo (baseObject A B hS)
   -- the tower of adic fibres of `X` satisfies the hypotheses of Stacks 0E7R
   have hT := fun n => isAlgebraicSpace_adicFibre A I B hS hSn hX fX n
-  have hpb := isAlgebraicSpace_pullback B (Spec (.of A)) hS
+  have hpb := isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hS
     (yoneda.map (adicThickeningMap A I B hS hSn 0)) fX
     (hyo _) hX hbase
-  have hp0 : IsProper B (Spec (.of A)) hS
+  have hp0 : IsProper B (AlgebraicGeometry.Spec (.of A)) hS
       (pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn 0))) := by
     rw [← pullbackSymmetry_hom_comp_fst]
-    exact isProper_comp B (Spec (.of A)) hS (hT 0) hpb
+    exact isProper_comp B (AlgebraicGeometry.Spec (.of A)) hS (hT 0) hpb
       (hyo _) _ _
-      (isProper_of_isClosedImmersion B (Spec (.of A)) hS (hT 0) hpb _
-        (isClosedImmersion_of_isIso B (Spec (.of A)) hS _))
-      (isProper_pullback_fst B (Spec (.of A)) hS hX hbase
+      (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS (hT 0) hpb _
+        (isClosedImmersion_of_isIso B (AlgebraicGeometry.Spec (.of A)) hS _))
+      (isProper_pullback_fst B (AlgebraicGeometry.Spec (.of A)) hS hX hbase
         (hyo _) fX _ hproper)
   obtain ⟨Y, hY, fY, hfY, hfY', k, hk, hkpb⟩ :=
     exists_isProjective_algebraization_of_dimension_le_one A B hS
@@ -114,9 +116,9 @@ theorem exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one
       (fun n => isPullback_adicFibreSucc A I B hS hSn fX n) hp0 hdim
   -- the algebraization `Y`, as an algebraic space over `Spec A`
   set fYs := yoneda.map (siteObjectToBase A B hS hY fY)
-  have hYs := hyo (siteObject B (Spec (.of A)) hS hY fY)
-  have hfYsp : IsProper B (Spec (.of A)) hS fYs :=
-    isProper_yoneda_map B (Spec (.of A)) hS _ hfY.isProper
+  have hYs := hyo (siteObject B (AlgebraicGeometry.Spec (.of A)) hS hY fY)
+  have hfYsp : IsProper B (AlgebraicGeometry.Spec (.of A)) hS fYs :=
+    isProper_yoneda_map B (AlgebraicGeometry.Spec (.of A)) hS _ hfY.isProper
   -- the identifications `X_n ≅ Y_n` of Stacks 0E7R, as a compatible system
   set g : ∀ n, adicFibre A I B hS hSn fX n ⟶ adicFibre A I B hS hSn fYs n :=
     fun n => (hkpb n).isoPullback.hom
@@ -161,3 +163,4 @@ theorem exists_iso_isProjective_of_isProper_of_dimension_adicFibre_le_one
 end AlgebraicGeometry.Space
 
 end
+end Stacks

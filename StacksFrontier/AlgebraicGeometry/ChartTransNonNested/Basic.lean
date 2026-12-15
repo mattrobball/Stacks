@@ -299,8 +299,8 @@ local isomorphism. -/
 public theorem trans_map (i j : ι) {V W : X.Opens} (hi : V ≤ U i) (hj : V ≤ U j) (hWV : W ≤ V)
     (s : (pushforwardVal (G.hom i) (G.sheaf i)).obj (op V)) :
     G.trans i j (hWV.trans hi) (hWV.trans hj)
-        ((pushforwardVal (G.hom i) (G.sheaf i)).resLE hWV s)
-      = (pushforwardVal (G.hom j) (G.sheaf j)).resLE hWV (G.trans i j hi hj s) :=
+        ((PresheafOfModules.resLE (pushforwardVal (G.hom i) (G.sheaf i)) hWV s))
+      = (PresheafOfModules.resLE (pushforwardVal (G.hom j) (G.sheaf j)) hWV (G.trans i j hi hj s)) :=
   (G.transEquiv i j).naturality (le_inf hi hj) hWV s
 
 /-- **The cocycle condition, for an arbitrary triple of charts over an arbitrary open.**

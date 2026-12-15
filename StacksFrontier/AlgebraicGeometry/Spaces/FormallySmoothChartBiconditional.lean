@@ -110,15 +110,17 @@ source is, since it is the surjectivity used to make the local lifts cover the t
 * [Stacks Project, Tag 061K](https://stacks.math.columbia.edu/tag/061K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Étale-local formal smoothness.** A transformation `f : X ⟶ Y` of presheaves on the big
 fppf site over `S` is *étale-locally formally smooth* when every infinitesimal lifting problem
@@ -131,14 +133,14 @@ This is the conclusion of part (4) of [Stacks Project, Tag 04CY], and step (I) o
 proof of the implication (3) ⟹ (1) of [Stacks Project, Tag 061K]. It is weaker than formal
 smoothness, which asks for a single solution over `T'` itself. -/
 abbrev FormallySmoothEtaleLocally {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
-  ∀ (T T' : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T') → ∀ i : T ⟶ T',
+  ∀ (T T' : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') → ∀ i : T ⟶ T',
       IsSquareZeroClosedImmersion B S hS i → ∀ (x : X.obj (op T)) (y : Y.obj (op T')),
         f.app (op T) x = Y.map i.op y →
         ∀ t : (BigFppfOver.toScheme B S hS).obj T,
           ∃ (U' : BigFppfOver B S hS) (j : U' ⟶ T') (z : X.obj (op U')),
-            IsAffine ((BigFppfOver.toScheme B S hS).obj U') ∧
-            Etale ((BigFppfOver.toScheme B S hS).map j) ∧
+            AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U') ∧
+            AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j) ∧
             (∃ u : (BigFppfOver.toScheme B S hS).obj U',
               ((BigFppfOver.toScheme B S hS).map j).base u =
                 ((BigFppfOver.toScheme B S hS).map i).base t) ∧
@@ -160,7 +162,7 @@ square identifies the composite with `a ≫ f`. -/
 theorem formallySmooth_chart_comp_of_formallySmoothScheme {f : X ⟶ Y}
     {U V : BigFppfOver B S hS} {a : yoneda.obj U ⟶ X} {b : yoneda.obj V ⟶ Y} {ψ : U ⟶ V}
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hsq : a ≫ f = yoneda.map ψ ≫ b)
     (hψ : Stacks.Smooth.FormallySmoothScheme ((BigFppfOver.toScheme B S hS).map ψ)) :
@@ -184,13 +186,13 @@ affine étale neighbourhood of every point. No hypothesis beyond condition (3) i
 theorem formallySmoothEtaleLocally_of_surjectiveEtaleChart {f : X ⟶ Y}
     {U V : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (haSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hsq : a ≫ f = yoneda.map ψ ≫ b)
     (hψ : Stacks.Smooth.FormallySmoothScheme ((BigFppfOver.toScheme B S hS).map ψ)) :
@@ -209,7 +211,7 @@ theorem formallySmoothEtaleLocally_of_formallySmooth {f : X ⟶ Y} (hf : Formall
   intro T T' hT hT' i hi x y hxy t
   obtain ⟨z, hz₁, hz₂⟩ := hf T T' hT hT' i hi x y hxy
   refine ⟨T', 𝟙 T', z, hT', ?_, ⟨((BigFppfOver.toScheme B S hS).map i).base t, ?_⟩, ?_, ?_⟩
-  · have : Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj T')) := inferInstance
+  · have : AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj T')) := inferInstance
     simpa using this
   · simp
   · simpa using hz₂
@@ -237,13 +239,13 @@ theorem formallySmooth_of_surjectiveEtaleChart
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {U V : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (haSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hsq : a ≫ f = yoneda.map ψ ≫ b)
     (hψ : Stacks.Smooth.FormallySmoothScheme ((BigFppfOver.toScheme B S hS).map ψ)) :
@@ -294,13 +296,13 @@ theorem formallySmooth_iff_surjectiveEtaleChart
     FormallySmooth f ↔
       ∃ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b ∧
         yoneda.map ψ ≫ b = a ≫ f ∧
         Stacks.Smooth.FormallySmoothScheme ((BigFppfOver.toScheme B S hS).map ψ) := by
   constructor
@@ -340,3 +342,4 @@ theorem formallySmooth_iff_holdsOnSurjectiveEtaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

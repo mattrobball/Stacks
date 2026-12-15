@@ -71,17 +71,19 @@ restriction functor on the unit object.
 * [Stacks Project, Tag 0H96](https://stacks.math.columbia.edu/tag/0H96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u t
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The kernel of the canonical surjection from the pullback of a module to its strict transform
 along the blowup of the `r`-th Fitting ideal of the module. -/
-noncomputable abbrev strictTransformKernel {X : Scheme.{u}} (F : X.Modules) (r : ℕ) :
+noncomputable abbrev strictTransformKernel {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (r : ℕ) :
     (Stacks.StrictTransform.baseChange (𝟙 X)
       (blowUpToBase (fittingIdeal F (r : ℤ)))).Modules :=
   kernel (Stacks.StrictTransform.π (𝟙 X) (blowUpToBase (fittingIdeal F (r : ℤ)))
@@ -90,7 +92,7 @@ noncomputable abbrev strictTransformKernel {X : Scheme.{u}} (F : X.Modules) (r :
 /-- The preimage under the first projection of an open avoiding the support of an ideal sheaf `I`
 is contained in the complement of the preimage of the exceptional divisor of the blowup of `I`.
 -/
-private lemma preimage_le_exceptionalComplement {X : Scheme.{u}} (I : X.IdealSheafData)
+private lemma preimage_le_exceptionalComplement {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (U : X.Opens) (hdisj : Disjoint (U : Set X) (I.support : Set X)) :
     (Limits.pullback.fst (𝟙 X) (blowUpToBase I)) ⁻¹ᵁ U ≤
       Stacks.StrictTransform.exceptionalComplement (𝟙 X) (blowUpToBase I)
@@ -104,7 +106,7 @@ private lemma preimage_le_exceptionalComplement {X : Scheme.{u}} (I : X.IdealShe
       (Limits.pullback.condition (f := 𝟙 X) (g := blowUpToBase I))
   have hmem : (Limits.pullback.snd (𝟙 X) (blowUpToBase I)).base y ∉
       ((exceptionalIdeal I).support : Set (blowUp I)) := by
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     exact fun h ↦ Set.disjoint_left.mp hdisj hfst (hcond ▸ h)
   exact hmem
 
@@ -112,11 +114,11 @@ private lemma preimage_le_exceptionalComplement {X : Scheme.{u}} (I : X.IdealShe
 strict transform vanishes over the open on which the module is finite locally free of rank `r`:
 away from the exceptional divisor the surjection is an isomorphism. -/
 @[stacks 0ESN "kernel"]
-theorem strictTransformKernel_restrict_isZero {X : Scheme.{u}} (F : X.Modules)
+theorem strictTransformKernel_restrict_isZero {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsFinitePresentation] (U : X.Opens) (r : ℕ)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
-    IsZero ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
+    IsZero ((AlgebraicGeometry.Scheme.Modules.pullback
       ((Limits.pullback.fst (𝟙 X) (blowUpToBase (fittingIdeal F (r : ℤ)))) ⁻¹ᵁ U).ι).obj
         (strictTransformKernel F r)) := by
   have : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
@@ -124,23 +126,23 @@ theorem strictTransformKernel_restrict_isZero {X : Scheme.{u}} (F : X.Modules)
   set I : X.IdealSheafData := fittingIdeal F (r : ℤ)
   set V : (Stacks.StrictTransform.baseChange (𝟙 X) (blowUpToBase I)).Opens :=
     (Limits.pullback.fst (𝟙 X) (blowUpToBase I)) ⁻¹ᵁ U
-  have hcompl : IsIso ((Scheme.Modules.restrictFunctor
+  have hcompl : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (Stacks.StrictTransform.exceptionalComplement (𝟙 X) (blowUpToBase I)
         (exceptionalIdeal I)).ι).map
       (Stacks.StrictTransform.π (𝟙 X) (blowUpToBase I) (exceptionalIdeal I) F)) :=
     Stacks.StrictTransform.isIso_restrictFunctor_map_π (𝟙 X) (blowUpToBase I)
       (exceptionalIdeal I) F
-  have hiso : IsIso ((Scheme.Modules.restrictFunctor V.ι).map
+  have hiso : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map
       (Stacks.StrictTransform.π (𝟙 X) (blowUpToBase I) (exceptionalIdeal I) F)) :=
     Scheme.Modules.isIso_restrictFunctor_map_of_le
       (preimage_le_exceptionalComplement I U
         (disjoint_support_fittingIdeal F U r hrank)) _
-  have hzero : IsZero ((Scheme.Modules.restrictFunctor V.ι).obj
+  have hzero : IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
       (strictTransformKernel F r)) :=
-    (isZero_kernel_of_mono ((Scheme.Modules.restrictFunctor V.ι).map
+    (isZero_kernel_of_mono ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map
         (Stacks.StrictTransform.π (𝟙 X) (blowUpToBase I) (exceptionalIdeal I) F))).of_iso
-      (PreservesKernel.iso (Scheme.Modules.restrictFunctor V.ι) _)
-  exact hzero.of_iso ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app _).symm
+      (PreservesKernel.iso (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι) _)
+  exact hzero.of_iso ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app _).symm
 
 /-! ### Kernels of epimorphisms onto finite locally free modules
 
@@ -330,7 +332,7 @@ end Site
 
 /-! #### The local splitting on a scheme -/
 
-variable {Y : Scheme.{u}} {M N : Y.Modules}
+variable {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules}
 
 /-- A single section of the target of an epimorphism of modules on a scheme lifts over some
 open neighbourhood of any point of the open it lives on. -/
@@ -377,7 +379,7 @@ private lemma exists_isSplitEpi_over (f : M ⟶ N) [Epi f] {W : Y.Opens} {ι : T
 restriction to a neighbourhood of any given point. -/
 theorem exists_isSplitEpi_restrictFunctor_map (f : M ⟶ N) [Epi f]
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} N] (y : Y) :
-    ∃ V : Y.Opens, y ∈ V ∧ IsSplitEpi ((Scheme.Modules.restrictFunctor V.ι).map f) := by
+    ∃ V : Y.Opens, y ∈ V ∧ IsSplitEpi ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map f) := by
   obtain ⟨q, hfree, hfin⟩ :=
     SheafOfModules.IsFiniteLocallyFree.exists_isFiniteLocallyFreeData (M := N)
   obtain ⟨i, hi⟩ := ((_root_.Opens.coversTop_iff Y q.X).mp q.coversTop).exists_mem y
@@ -386,8 +388,8 @@ theorem exists_isSplitEpi_restrictFunctor_map (f : M ⟶ N) [Epi f]
   obtain ⟨V, hyV, hsplit⟩ := exists_isSplitEpi_over f (q.generators i).π y hi
   refine ⟨V, hyV, ?_⟩
   have := hsplit
-  exact @isSplitEpi_map_of_natIso _ _ _ _ _ _ (Scheme.Modules.overFunctorEquiv V) _ _ f
-    (inferInstanceAs (IsSplitEpi ((Scheme.Modules.overEquiv V).functor.map (f.over V))))
+  exact @isSplitEpi_map_of_natIso _ _ _ _ _ _ (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv V) _ _ f
+    (inferInstanceAs (IsSplitEpi ((AlgebraicGeometry.Scheme.Modules.overEquiv V).functor.map (f.over V))))
 
 /-! #### Finite presentation of the kernel -/
 
@@ -396,25 +398,25 @@ finitely presented: there the kernel is the cokernel of the section, whose sourc
 type and whose target is finitely presented, so Stacks tag 0H96 applies. -/
 private lemma isFinitePresentation_restrict_kernel_of_isSplitEpi (f : M ⟶ N)
     [M.IsFinitePresentation] [SheafOfModules.IsFiniteType.{u, u, u} N] (V : Y.Opens)
-    (hsplit : IsSplitEpi ((Scheme.Modules.restrictFunctor V.ι).map f)) :
+    (hsplit : IsSplitEpi ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map f)) :
     ((kernel f).restrict V.ι).IsFinitePresentation := by
   have := hsplit
   have hM : (M.restrict V.ι).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation V.toScheme.ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm
       (@Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _
         V.ι.toLRSHom.toShHom M ‹_›)
-  have hNp : SheafOfModules.IsFiniteType.{u, u, u} ((Scheme.Modules.pullback V.ι).obj N) :=
+  have hNp : SheafOfModules.IsFiniteType.{u, u, u} ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj N) :=
     @SheafOfModules.pullback_isFiniteType _ _ V.ι.toLRSHom.toShHom N ‹_›
   have hN : SheafOfModules.IsFiniteType.{u, u, u} (N.restrict V.ι) :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u}
-      ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app N).symm
   have hck :
-      (cokernel (section_ ((Scheme.Modules.restrictFunctor V.ι).map f))).IsFinitePresentation :=
+      (cokernel (section_ ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map f))).IsFinitePresentation :=
     Stacks.SheafOfModules.isFinitePresentation_cokernel _
   exact (SheafOfModules.isFinitePresentation V.toScheme.ringCatSheaf).prop_of_iso
-    (cokernelSectionIsoKernel ((Scheme.Modules.restrictFunctor V.ι).map f) ≪≫
-      (PreservesKernel.iso (Scheme.Modules.restrictFunctor V.ι) f).symm) hck
+    (cokernelSectionIsoKernel ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map f) ≪≫
+      (PreservesKernel.iso (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι) f).symm) hck
 
 /-- **The kernel of an epimorphism from a finitely presented module onto a finite locally free
 module is finitely presented.** Locally on the base the epimorphism splits, so there the kernel
@@ -447,20 +449,20 @@ strict transform is finitely presented: the strict transform is finite locally f
 surjection splits locally, and the pullback of a finitely presented module is finitely
 presented (Stacks tag 01BQ). -/
 @[stacks 0ESN "kernel"]
-theorem strictTransformKernel_isFinitePresentation {X : Scheme.{u}} (F : X.Modules)
+theorem strictTransformKernel_isFinitePresentation {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsFinitePresentation] (U : X.Opens)
     (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) (r : ℕ)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     (strictTransformKernel F r).IsFinitePresentation := by
   have : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
   have : F.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F
   set I : X.IdealSheafData := fittingIdeal F (r : ℤ)
   set p : Stacks.StrictTransform.baseChange (𝟙 X) (blowUpToBase I) ⟶ X :=
     Limits.pullback.fst (𝟙 X) (blowUpToBase I)
-  have hM : ((Scheme.Modules.pullback p).obj F).IsFinitePresentation :=
+  have hM : ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F).IsFinitePresentation :=
     @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _ p.toLRSHom.toShHom F ‹_›
-  have hMq : ((Scheme.Modules.pullback p).obj F).IsQuasicoherent :=
+  have hMq : ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ p.toLRSHom.toShHom F ‹_›
   have hrk : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.StrictTransform.sheaf (𝟙 X) (blowUpToBase I) (exceptionalIdeal I) F) r :=
@@ -475,3 +477,4 @@ theorem strictTransformKernel_isFinitePresentation {X : Scheme.{u}} (F : X.Modul
 end AlgebraicGeometry
 
 end
+end Stacks

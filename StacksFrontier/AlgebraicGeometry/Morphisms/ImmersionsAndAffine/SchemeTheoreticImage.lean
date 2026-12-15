@@ -40,8 +40,9 @@ restricted image is compared with the pullback by
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -151,3 +152,4 @@ lemma isIso_pullback_snd_imageι_comp_of_section {X Y : Scheme.{u}} (f : X ⟶ Y
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

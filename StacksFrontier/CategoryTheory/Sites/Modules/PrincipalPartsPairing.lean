@@ -120,7 +120,8 @@ together with `Stacks.Sheaves.PrincipalParts.principalPartsComparison`. The proj
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe v u w m t
 
@@ -544,3 +545,4 @@ theorem principalPartsInclusion_toSheafify_tmul_d (X : Cᵒᵖ) (x : F.val.obj X
 end Transformation
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

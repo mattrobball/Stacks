@@ -20,6 +20,7 @@ The stalks are taken in `AddCommGrpCat`, with the module structure over the stal
 by `Mathlib.Algebra.Category.ModuleCat.Stalk`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -27,6 +28,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map on module stalks induced by a morphism of presheaves of modules, as a homomorphism
 of additive groups. -/
@@ -81,3 +83,4 @@ noncomputable def stalkMapLinear
 end AlgebraicGeometry
 
 end
+end Stacks

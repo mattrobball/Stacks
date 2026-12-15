@@ -48,15 +48,17 @@ only that the decomposition is a colimit cofan, which does not by itself give co
 * [Stacks Project, Tag 0990](https://stacks.math.columbia.edu/tag/0990)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible
 
 universe t w u
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 098H, (1) implies (3), for the small pro-étale site `X.ProEt`.** Every covering
 sieve of an affine object `W` of `X.ProEt` whose ring of global sections is w-contractible
@@ -67,42 +69,42 @@ The sieve is pushed forward to a pro-étale covering sieve of the spectrum of th
 ring `Γ(W, ⊤)`, where w-contractibility refines it by a finite disjoint clopen Zariski cover;
 the members of that cover are open subschemes of `W`, hence weakly étale over `X`, so they are
 again objects of `X.ProEt`. -/
-theorem exists_clopenRefinement_of_isWContractible (W : X.ProEt) [IsAffine W.left]
+theorem exists_clopenRefinement_of_isWContractible (W : X.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
-    (R : Sieve W) (hR : R ∈ ProEt.topology X W) :
+    (R : Sieve W) (hR : R ∈ AlgebraicGeometry.Scheme.ProEt.topology X W) :
     ∃ (n : ℕ) (V : Fin n → X.ProEt) (f : (i : Fin n) → V i ⟶ W),
       IsClopenDecompositionCover (fun i ↦ (ProEtale.proetaleToScheme X).obj (V i))
           (fun i ↦ (ProEtale.proetaleToScheme X).map (f i)) ∧
-        Sieve.ofArrows V f ∈ ProEt.topology X W ∧ ∀ i, R.arrows (f i) := by
+        Sieve.ofArrows V f ∈ AlgebraicGeometry.Scheme.ProEt.topology X W ∧ ∀ i, R.arrows (f i) := by
   classical
   let e : specOf Γ(W.left, ⊤) ≅ W.left := W.left.isoSpec.symm
   have hpush : R.functorPushforward (ProEtale.proetaleToScheme X) ∈
-      Scheme.proetaleTopology W.left :=
-    (CoverPreserving.of_isContinuous (ProEtale.proetaleToScheme X) (ProEt.topology X)
-      Scheme.proetaleTopology).cover_preserve hR
+      AlgebraicGeometry.Scheme.proetaleTopology W.left :=
+    (CoverPreserving.of_isContinuous (ProEtale.proetaleToScheme X) (AlgebraicGeometry.Scheme.ProEt.topology X)
+      AlgebraicGeometry.Scheme.proetaleTopology).cover_preserve hR
   obtain ⟨n, V, g, hdec, href⟩ :=
     everyProetaleCoverHasZariskiRefinement_of_wContractible Γ(W.left, ⊤) hW
       ((R.functorPushforward (ProEtale.proetaleToScheme X)).pullback e.hom)
-      (Scheme.proetaleTopology.pullback_stable e.hom hpush)
+      (AlgebraicGeometry.Scheme.proetaleTopology.pullback_stable e.hom hpush)
   have hdecW := IsClopenDecompositionCover.comp_iso e V g hdec
-  have hoi : ∀ i, IsOpenImmersion (g i ≫ e.hom) := hdecW.openImmersion
-  have hwe : ∀ i, WeaklyEtale (g i ≫ e.hom) := fun i ↦ by
+  have hoi : ∀ i, AlgebraicGeometry.IsOpenImmersion (g i ≫ e.hom) := hdecW.openImmersion
+  have hwe : ∀ i, AlgebraicGeometry.WeaklyEtale (g i ≫ e.hom) := fun i ↦ by
     have := hoi i
     infer_instance
-  have hweW : WeaklyEtale W.hom := W.prop
-  have hwecomp : ∀ i, WeaklyEtale ((g i ≫ e.hom) ≫ W.hom) := fun i ↦ by
+  have hweW : AlgebraicGeometry.WeaklyEtale W.hom := W.prop
+  have hwecomp : ∀ i, AlgebraicGeometry.WeaklyEtale ((g i ≫ e.hom) ≫ W.hom) := fun i ↦ by
     have := hwe i
     infer_instance
   let U : Fin n → X.ProEt := fun i ↦
-    @Scheme.ProEt.mk X _ ((g i ≫ e.hom) ≫ W.hom) (hwecomp i)
+    @AlgebraicGeometry.Scheme.ProEt.mk X _ ((g i ≫ e.hom) ≫ W.hom) (hwecomp i)
   let f : ∀ i, U i ⟶ W := fun i ↦ MorphismProperty.Over.homMk (g i ≫ e.hom) rfl
-  have hqc : ∀ i, QuasiCompact (f i).hom.left := by
+  have hqc : ∀ i, AlgebraicGeometry.QuasiCompact (f i).hom.left := by
     intro i
-    change QuasiCompact (g i ≫ e.hom)
+    change AlgebraicGeometry.QuasiCompact (g i ≫ e.hom)
     have hclosed : Topology.IsClosedEmbedding (g i ≫ e.hom).base :=
       ⟨(hoi i).base_open.isEmbedding, (hdecW.clopen i).1⟩
     have _ : CompactSpace ↥(V i) := hclosed.compactSpace
-    exact quasiCompact_of_compactSpace _
+    exact AlgebraicGeometry.quasiCompact_of_compactSpace _
   have hsurj : ∀ x : W.left, ∃ i y, (f i).hom.left.base y = x := by
     intro x
     have hx : x ∈ ⋃ i, Set.range (g i ≫ e.hom).base := by
@@ -132,14 +134,14 @@ At the morphism universe `Type u` this is weak contractibility in the sense of
 `AlgebraicGeometry.ProEtale.isWeaklyContractible_of_isWContractible`. The value universe is free
 because compatibility of a family of sections indexed by a disjoint clopen decomposition is
 automatic, so nothing in the argument quantifies over sheaves. -/
-theorem surjective_sections_of_isWContractible (W : X.ProEt) [IsAffine W.left]
+theorem surjective_sections_of_isWContractible (W : X.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
-    (F G : Sheaf (ProEt.topology X) (Type t)) (φ : F ⟶ G)
+    (F G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (Type t)) (φ : F ⟶ G)
     (hφ : Sheaf.IsLocallySurjective φ) :
     Function.Surjective (φ.hom.app (op W)) :=
-  GrothendieckTopology.surjective_sections_of_clopenRefinements (ProEt.topology X)
+  CategoryTheory.GrothendieckTopology.surjective_sections_of_clopenRefinements (AlgebraicGeometry.Scheme.ProEt.topology X)
     (ProEtale.proetaleToScheme X) W
-    (fun Z hZ ↦ have _ : IsEmpty Z.left := hZ; ProEt.bot_mem_topology Z)
+    (fun Z hZ ↦ have _ : IsEmpty Z.left := hZ; AlgebraicGeometry.Scheme.ProEt.bot_mem_topology Z)
     (fun _ hf ↦ (ProEtale.proetaleToScheme X).mono_of_mono_map hf)
     (exists_clopenRefinement_of_isWContractible W hW) F G φ hφ
 
@@ -152,13 +154,13 @@ That is the universe in which sheaves of modules on this site take their section
 of `X.ProEt` lying in `Type (u + 1)` and its morphisms in `Type u`. The covering condition is
 [Stacks, Tag 0990] for this site,
 `AlgebraicGeometry.ProEtale.hasEnoughObjects_isAffine_isWeaklyContractible`. -/
-def weaklyContractibleObjectsSituation (X : Scheme.{u})
-    (O : Sheaf (ProEt.topology X) RingCat.{w}) :
+def weaklyContractibleObjectsSituation (X : AlgebraicGeometry.Scheme.{u})
+    (O : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) RingCat.{w}) :
     _root_.Stacks.WeaklyContractible.WeaklyContractibleObjectsSituation.{w, u, u + 1, u + 1}
-      X.ProEt (ProEt.topology X) where
-  B W := IsAffine W.left ∧ (ProEt.topology X).IsWeaklyContractible W
+      X.ProEt (AlgebraicGeometry.Scheme.ProEt.topology X) where
+  B W := AlgebraicGeometry.IsAffine W.left ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AlgebraicGeometry.Scheme.ProEt.topology X) W)
   isWeaklyContractible {W} hW F G φ hφ :=
-    have _ : IsAffine W.left := hW.1
+    have _ : AlgebraicGeometry.IsAffine W.left := hW.1
     surjective_sections_of_isWContractible W
       (isWContractible_globalSections_of_isWeaklyContractible W hW.2) F G φ hφ
   hasEnoughObjects := ProEtale.hasEnoughObjects_isAffine_isWeaklyContractible X
@@ -167,3 +169,4 @@ def weaklyContractibleObjectsSituation (X : Scheme.{u})
 end AlgebraicGeometry.Scheme.ProEt
 
 end
+end Stacks

@@ -116,11 +116,11 @@ universe u
 
 namespace SheafOfModules.LeftGradedModule
 
-variable {X : Scheme.{u}} {A : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+variable {X : Scheme.{u}} {A : Stacks.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
 
 /-- **A homogeneous section of a left graded module, seen in the ungraded realization, depends
 only on its degree up to the identification of the degrees.** -/
-public theorem incl_congr_heq (M : LeftGradedModule.{u, u, u} A) {W : (Opens ↥X)ᵒᵖ} {k k' : ℤ}
+public theorem _root_.Stacks.SheafOfModules.LeftGradedModule.incl_congr_heq (M : Stacks.SheafOfModules.LeftGradedModule.{u, u, u} A) {W : (Opens ↥X)ᵒᵖ} {k k' : ℤ}
     (h : k = k') (x : (M.piece k).val.obj W) (x' : (M.piece k').val.obj W) (hx : HEq x x') :
     M.incl k x = M.incl k' x' := by
   subst h
@@ -136,7 +136,7 @@ with the same proof: the comparison into the sheafification is locally bijective
 the sheafification unit of the objectwise direct sum, which is
 `Stacks.DirectSumSections.bijective_sheafifyUnit_directSum_app` — [Stacks, Tag 01AI] — at the
 quasi-compact open `V`. -/
-public theorem bijective_toUngradedSheafModule_app (M : LeftGradedModule.{u, u, u} A)
+public theorem _root_.Stacks.SheafOfModules.LeftGradedModule.bijective_toUngradedSheafModule_app (M : Stacks.SheafOfModules.LeftGradedModule.{u, u, u} A)
     {V : X.Opens} (hV : IsAffineOpen V) :
     Function.Bijective (PresheafOfModules.Hom.app M.ungradedDirectSumHom (op V)) :=
   (Stacks.PresheafOfModules.bijective_sheafifyUnit_app_iff (𝟙 X.ringCatSheaf.obj)
@@ -151,8 +151,8 @@ end SheafOfModules.LeftGradedModule
 
 namespace SheafOfModules.GradedModule
 
-variable {X : Scheme.{u}} {A : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
-  (F : SheafOfModules.GradedModule.{u, u, u} A)
+variable {X : Scheme.{u}} {A : Stacks.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+  (F : Stacks.SheafOfModules.GradedModule.{u, u, u} A)
   (hc : ∀ (i j : ℤ) (W : (Opens ↥X)ᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
     HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
 
@@ -161,7 +161,7 @@ include hc in
 graded module is the action of the ungraded realization.** This is
 `SheafOfModules.LeftGradedModule.incl_smul_incl` with the two degrees commuted, which is where
 the commutativity hypothesis `hc` is spent. -/
-public theorem incl_smul_incl_right (n m : ℤ) (W : (Opens ↥X)ᵒᵖ) (z : (F.piece n).val.obj W)
+public theorem _root_.Stacks.SheafOfModules.GradedModule.incl_smul_incl_right (n m : ℤ) (W : (Opens ↥X)ᵒᵖ) (z : (F.piece n).val.obj W)
     (a : (A.piece m).val.obj W) :
     A.toPresheafGradedAlgebra.incl m a • (F.toLeftGradedModuleOfComm hc).incl n z =
       (F.toLeftGradedModuleOfComm hc).incl (n + m) (F.smul n m W z a) :=
@@ -181,7 +181,7 @@ degreewise `AddSubgroup.closure` under the graded action is everything. Their im
 `ℱ_{d+m}`-generator of the closure by `incl_smul_incl_right`, and every section of the ungraded
 realization is a finite sum of homogeneous ones by
 `SheafOfModules.LeftGradedModule.incl_induction`. -/
-public theorem moduleFinite_total (hft : Stacks.Coherent.IsFiniteTypeOnAffine F)
+public theorem _root_.Stacks.SheafOfModules.GradedModule.moduleFinite_total (hft : Stacks.Coherent.IsFiniteTypeOnAffine F)
     (U : X.affineOpens) :
     Module.Finite (A.toPresheafGradedAlgebra.Total (op U.val))
       ((F.toLeftGradedModuleOfComm hc).Total (op U.val)) := by

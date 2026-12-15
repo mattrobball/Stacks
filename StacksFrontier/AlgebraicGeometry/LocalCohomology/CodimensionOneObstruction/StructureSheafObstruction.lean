@@ -51,7 +51,7 @@ theorem not_isCoherent_pushforward_structureSheaf_of_height_quotient_le_one
         (Ideal.Quotient.mk (hV₀.primeIdealOf ⟨x, hx⟩).asIdeal)).height ≤ 1)
     (hass : Stacks.Divisors.IsAssociatedPoint (SheafOfModules.unit X.ringCatSheaf) x)
     {S : X.Opens} (hxS : x ∈ S) (hzS : z ∉ S) :
-    ¬ ((Scheme.Modules.pushforward S.ι).obj (SheafOfModules.unit _)).IsCoherent := by
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward S.ι).obj (SheafOfModules.unit _))) := by
   intro hcoh
   have hqc : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X
@@ -81,7 +81,7 @@ theorem not_isCoherent_pushforward_structureSheaf_of_isAssociatedPoint [IsLocall
     (hI : I = Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)))
     (z' : I.subscheme) (hzS : I.subschemeι z' ∉ S)
     (hdim : ringKrullDim (I.subscheme.presheaf.stalk z') ≤ 1) :
-    ¬ ((Scheme.Modules.pushforward S.ι).obj (SheafOfModules.unit _)).IsCoherent := by
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward S.ι).obj (SheafOfModules.unit _))) := by
   have hsupp : (I.support : Set X) = (Closeds.closure ({x} : Set X) : Set X) := by
     rw [hI]
     exact Scheme.IdealSheafData.coe_support_vanishingIdeal _

@@ -30,9 +30,11 @@ the ring map. Locality uses all three conditions of `RingHom.StacksPropertyIsLoc
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Every fibre ring of a ring homomorphism over a prime of its source is reduced. -/
 def ReducedFibers {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) : Prop :=
@@ -247,3 +249,4 @@ theorem reducedFibers_propertyIsLocal :
     exact isReduced_of_injective e.symm.toRingHom e.symm.injective
 
 end RingHom
+end Stacks

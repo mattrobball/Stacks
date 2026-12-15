@@ -67,6 +67,7 @@ outer comparisons `Γ(F.restrict hU.fromSpec, ⊤) ≅ Γ(F, U)`; nothing here r
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -75,50 +76,52 @@ open scoped ChangeOfRings
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over the full preimage of an open, `AlgebraicGeometry.Scheme.Hom.appLE` is
 `AlgebraicGeometry.Scheme.Hom.app`. -/
-public theorem Scheme.Hom.appLE_preimage_self {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) :
+public theorem Scheme.Hom.appLE_preimage_self {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) :
     f.appLE U (f ⁻¹ᵁ U) le_rfl = f.app U := by
-  rw [Scheme.Hom.appLE,
+  rw [AlgebraicGeometry.Scheme.Hom.appLE,
     show (homOfLE (le_refl (f ⁻¹ᵁ U))).op = 𝟙 _ from Subsingleton.elim _ _,
     CategoryTheory.Functor.map_id, Category.comp_id]
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The pullback of a section: a section of `F` over `U` becomes, through the unit of
 `f^* ⊣ f_*`, a section of `f^*F` over `f⁻¹U`, and is restricted here to an open `V ≤ f⁻¹U`. -/
-public def pullbackSection {X Y : Scheme.{u}} (f : Y ⟶ X)
+public def pullbackSection {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (F : X.Modules) (U : X.Opens) (V : Y.Opens) (h : V ≤ f ⁻¹ᵁ U)
-    (a : F.val.obj (op U)) : ((Scheme.Modules.pullback f).obj F).val.obj (op V) :=
-  ((Scheme.Modules.pullback f).obj F).val.map (homOfLE h).op
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op U) a)
+    (a : F.val.obj (op U)) : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.obj (op V) :=
+  ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.map (homOfLE h).op
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op U) a)
 
 /-- The unit of `f^* ⊣ f_*` is natural, read on sections over an open of the target. -/
-public theorem unit_app_val_app_naturality {X Y : Scheme.{u}} (f : Y ⟶ X)
+public theorem unit_app_val_app_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     {F G : X.Modules} (t : F ⟶ G) (U : X.Opens) (a : F.val.obj (op U)) :
-    ((Scheme.Modules.pullback f).map t).val.app (op (f ⁻¹ᵁ U))
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op U) a) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).val.app (op U)
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).map t).val.app (op (f ⁻¹ᵁ U))
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op U) a) =
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).val.app (op U)
         (t.val.app (op U) a) :=
-  (congrArg (fun q : F ⟶ (Scheme.Modules.pushforward f).obj
-    ((Scheme.Modules.pullback f).obj G) => q.val.app (op U) a)
-    ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality t)).symm
+  (congrArg (fun q : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) => q.val.app (op U) a)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality t)).symm
 
 /-- Pulling a section back is natural in the module. -/
-public theorem pullbackSection_naturality {X Y : Scheme.{u}} (f : Y ⟶ X)
+public theorem pullbackSection_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     {F G : X.Modules} (t : F ⟶ G) (U : X.Opens) (V : Y.Opens)
     (h : V ≤ f ⁻¹ᵁ U) (a : F.val.obj (op U)) :
-    ((Scheme.Modules.pullback f).map t).val.app (op V) (pullbackSection f F U V h a) =
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).map t).val.app (op V) (pullbackSection f F U V h a) =
       pullbackSection f G U V h (t.val.app (op U) a) :=
-  (PresheafOfModules.naturality_apply ((Scheme.Modules.pullback f).map t).val
+  (PresheafOfModules.naturality_apply ((AlgebraicGeometry.Scheme.Modules.pullback f).map t).val
       (homOfLE h).op _).trans
     (congrArg (ConcreteCategory.hom
-      (((Scheme.Modules.pullback f).obj G).val.map (homOfLE h).op))
+      (((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.map (homOfLE h).op))
       (unit_app_val_app_naturality f t U a))
 
 /-- A morphism of modules is inverted by its inverse on sections. -/
-private theorem inv_app_eq_iff {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (V : X.Opens)
+private theorem inv_app_eq_iff {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (V : X.Opens)
     (x : M.val.obj (op V)) (y : N.val.obj (op V)) :
     e.inv.val.app (op V) y = x ↔ e.hom.val.app (op V) x = y := by
   constructor
@@ -128,7 +131,7 @@ private theorem inv_app_eq_iff {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) 
     exact congrArg (fun t => t.val.app (op V) x) e.hom_inv_id
 
 /-- Restriction maps of the presheaf of a module compose, whatever the morphism `h` is called. -/
-private theorem presheaf_map_map_apply {X : Scheme.{u}} (M : X.Modules) {U V W : X.Opens}
+private theorem presheaf_map_map_apply {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {U V W : X.Opens}
     (f : op U ⟶ op V) (g : op V ⟶ op W) (h : op U ⟶ op W) (a : M.presheaf.obj (op U)) :
     M.presheaf.map g (M.presheaf.map f a) = M.presheaf.map h a := by
   obtain rfl : h = f ≫ g := Subsingleton.elim _ _
@@ -136,73 +139,73 @@ private theorem presheaf_map_map_apply {X : Scheme.{u}} (M : X.Modules) {U V W :
 
 /-- The unit of `f^* ⊣ f_*` for a composite, read on sections: the comparison
 `(f ≫ g)^* ⟶ f^* ∘ g^*` carries the unit of the composite to the composite of the units. -/
-public theorem pullbackComp_inv_unit {X Y Z : Scheme.{u}}
+public theorem pullbackComp_inv_unit {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (M : Z.Modules) (U : Z.Opens)
     (a : M.val.obj (op U)) :
-    ((Scheme.Modules.pullbackComp f g).inv.app M).val.app (op ((f ≫ g) ⁻¹ᵁ U))
-        (((Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g)).unit.app M).val.app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app M).val.app (op ((f ≫ g) ⁻¹ᵁ U))
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g)).unit.app M).val.app
           (op U) a) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
-        ((Scheme.Modules.pullback g).obj M)).val.app (op (g ⁻¹ᵁ U))
-          (((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M).val.app (op U) a) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)).val.app (op (g ⁻¹ᵁ U))
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M).val.app (op U) a) := by
   have h := CategoryTheory.unit_conjugateEquiv
-    ((Scheme.Modules.pullbackPushforwardAdjunction g).comp
-      (Scheme.Modules.pullbackPushforwardAdjunction f))
-    (Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g))
-    (Scheme.Modules.pullbackComp f g).inv M
-  rw [Scheme.Modules.conjugateEquiv_pullbackComp_inv] at h
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).comp
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g))
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv M
+  rw [AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackComp_inv] at h
   exact (congrArg (fun t => t.val.app (op U) a) h).symm
 
 /-- Pulling a section back along a composite is pulling it back twice. -/
-public theorem pullbackSection_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem pullbackSection_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : Z.Modules) (U : Z.Opens) (W : Y.Opens) (V : X.Opens)
     (hg : W ≤ g ⁻¹ᵁ U) (hf : V ≤ f ⁻¹ᵁ W) (h : V ≤ (f ≫ g) ⁻¹ᵁ U)
     (a : M.val.obj (op U)) :
-    ((Scheme.Modules.pullbackComp f g).hom.app M).val.app (op V)
-        (pullbackSection f ((Scheme.Modules.pullback g).obj M) W V hf
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app M).val.app (op V)
+        (pullbackSection f ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) W V hf
           (pullbackSection g M U W hg a)) =
       pullbackSection (f ≫ g) M U V h a := by
-  refine (inv_app_eq_iff ((Scheme.Modules.pullbackComp f g).app M) _ _ _).1 ?_
+  refine (inv_app_eq_iff ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).app M) _ _ _).1 ?_
   symm
   have hnat₁ := PresheafOfModules.naturality_apply
-    ((Scheme.Modules.pullbackComp f g).inv.app M).val (homOfLE h).op
-    (((Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g)).unit.app M).val.app (op U) a)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app M).val (homOfLE h).op
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g)).unit.app M).val.app (op U) a)
   have hnat₂ := PresheafOfModules.naturality_apply
-    ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
-      ((Scheme.Modules.pullback g).obj M)).val (homOfLE hg).op
-    (((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M).val.app (op U) a)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)).val (homOfLE hg).op
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M).val.app (op U) a)
   dsimp only [Functor.id_obj] at hnat₂
   unfold pullbackSection
   rw [Iso.app_inv, hnat₁, pullbackComp_inv_unit, hnat₂]
-  change ConcreteCategory.hom (((Scheme.Modules.pullback f).obj
-      ((Scheme.Modules.pullback g).obj M)).val.map (homOfLE hf).op)
-    (ConcreteCategory.hom (((Scheme.Modules.pullback f).obj
-      ((Scheme.Modules.pullback g).obj M)).val.map
+  change ConcreteCategory.hom (((AlgebraicGeometry.Scheme.Modules.pullback f).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)).val.map (homOfLE hf).op)
+    (ConcreteCategory.hom (((AlgebraicGeometry.Scheme.Modules.pullback f).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)).val.map
         ((Opens.map f.base).map (homOfLE hg)).op) _) = _
   refine (PresheafOfModules.map_comp_apply
-    (((Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj M)).val)
+    (((AlgebraicGeometry.Scheme.Modules.pullback f).obj ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)).val)
     ((Opens.map f.base).map (homOfLE hg)).op (homOfLE hf).op
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
-        ((Scheme.Modules.pullback g).obj M)).val.app (op (g ⁻¹ᵁ U))
-      (((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M).val.app
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)).val.app (op (g ⁻¹ᵁ U))
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M).val.app
         (op U) a))).symm.trans ?_
   congr 2
 
 /-- Pulling a section back is compatible with transport along an equality of morphisms. -/
-public theorem pullbackSection_congr {X Y : Scheme.{u}} {f g : X ⟶ Y} (hfg : f = g)
+public theorem pullbackSection_congr {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (hfg : f = g)
     (M : Y.Modules) (U : Y.Opens) (V : X.Opens)
     (hf : V ≤ f ⁻¹ᵁ U) (hg : V ≤ g ⁻¹ᵁ U) (a : M.val.obj (op U)) :
-    ((Scheme.Modules.pullbackCongr hfg).hom.app M).val.app (op V)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hfg).hom.app M).val.app (op V)
       (pullbackSection f M U V hf a) = pullbackSection g M U V hg a := by
   subst g
   rfl
 
 /-- Over the whole preimage of the whole space the pullback of a section is just the image of
 the section under the unit of `f^* ⊣ f_*`. -/
-public theorem pullbackSection_top {X Y : Scheme.{u}} (f : Y ⟶ X) (M : X.Modules)
+public theorem pullbackSection_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (M : X.Modules)
     (h : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ (⊤ : X.Opens)) (a : M.val.obj (op (⊤ : X.Opens))) :
     pullbackSection f M ⊤ ⊤ h a =
-      ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).val.app (op ⊤) a := by
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).val.app (op ⊤) a := by
   unfold pullbackSection
   have hid : (homOfLE h).op = 𝟙 (op (⊤ : Y.Opens)) := Subsingleton.elim _ _
   rw [hid]
@@ -211,93 +214,93 @@ public theorem pullbackSection_top {X Y : Scheme.{u}} (f : Y ⟶ X) (M : X.Modul
 
 /-- Along an open immersion the comparison of the restriction with the pullback carries the
 unit of `f^* ⊣ f_*` to the restriction map. -/
-public theorem restrictFunctorIsoPullback_inv_unit {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsOpenImmersion f] (M : Y.Modules) (U : Y.Opens) (a : M.val.obj (op U)) :
-    ((Scheme.Modules.restrictFunctorIsoPullback f).inv.app M).val.app (op (f ⁻¹ᵁ U))
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).val.app (op U) a) =
+public theorem restrictFunctorIsoPullback_inv_unit {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion f] (M : Y.Modules) (U : Y.Opens) (a : M.val.obj (op U)) :
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).inv.app M).val.app (op (f ⁻¹ᵁ U))
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).val.app (op U) a) =
       M.val.map (homOfLE (f.image_preimage_le U)).op a := by
   have h := Adjunction.unit_leftAdjointUniq_hom_app
-    (Scheme.Modules.restrictAdjunction f)
-    (Scheme.Modules.pullbackPushforwardAdjunction f) M
-  have hh := congrArg (fun t => t ≫ (Scheme.Modules.pushforward f).map
-    ((Scheme.Modules.restrictFunctorIsoPullback f).inv.app M)) h
-  simp only [Scheme.Modules.restrictFunctorIsoPullback, Category.assoc, ← Functor.map_comp,
+    (AlgebraicGeometry.Scheme.Modules.restrictAdjunction f)
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f) M
+  have hh := congrArg (fun t => t ≫ (AlgebraicGeometry.Scheme.Modules.pushforward f).map
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).inv.app M)) h
+  simp only [AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback, Category.assoc, ← Functor.map_comp,
     Iso.hom_inv_id_app] at hh
   exact (congrArg (fun t => t.val.app (op U) a) hh).symm
 
 /-- Along an open immersion, pulling a section back and comparing with the restriction gives
 the restriction of the section. -/
-public theorem restrictFunctorIsoPullback_inv_pullbackSection {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsOpenImmersion f] (M : Y.Modules) (U : Y.Opens) (V : X.Opens)
+public theorem restrictFunctorIsoPullback_inv_pullbackSection {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion f] (M : Y.Modules) (U : Y.Opens) (V : X.Opens)
     (h : V ≤ f ⁻¹ᵁ U) (h' : f ''ᵁ V ≤ U) (a : M.val.obj (op U)) :
-    ((Scheme.Modules.restrictFunctorIsoPullback f).inv.app M).val.app (op V)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).inv.app M).val.app (op V)
       (pullbackSection f M U V h a) = M.val.map (homOfLE h').op a := by
   have hnat := PresheafOfModules.naturality_apply
-    ((Scheme.Modules.restrictFunctorIsoPullback f).inv.app M).val (homOfLE h).op
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).val.app (op U) a)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).inv.app M).val (homOfLE h).op
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).val.app (op U) a)
   unfold pullbackSection
   rw [hnat, restrictFunctorIsoPullback_inv_unit]
   change (M.restrict f).presheaf.map (homOfLE h).op
     (M.presheaf.map (homOfLE (f.image_preimage_le U)).op a) =
       M.presheaf.map (homOfLE h').op a
-  rw [Scheme.Modules.restrict_map]
+  rw [AlgebraicGeometry.Scheme.Modules.restrict_map]
   exact presheaf_map_map_apply M _ _ _ a
 
 /-- The map on sections over an open induced by a morphism of modules, as a linear map over the
 ring of functions on that open. -/
-public def sectionsLinearMap {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) (U : X.Opens) :
+public def sectionsLinearMap {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) (U : X.Opens) :
     Γ(M, U) →ₗ[Γ(X, U)] Γ(N, U) where
   toFun := φ.app U
   map_add' _ _ := map_add _ _ _
-  map_smul' r x := Hom.app_smul φ r x
+  map_smul' r x := AlgebraicGeometry.Scheme.Modules.Hom.app_smul φ r x
 
 @[simp]
-public lemma sectionsLinearMap_apply {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
+public lemma sectionsLinearMap_apply {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
     (U : X.Opens) (x : Γ(M, U)) : sectionsLinearMap φ U x = φ.app U x := rfl
 
 end Scheme.Modules
 
 /-- `AlgebraicGeometry.affineSectionsLinearEquiv` is the transport along the equality
 `hU.fromSpec ''ᵁ ⊤ = U`; `Scheme.Modules.restrictAppIso` is the identity. -/
-public theorem affineSectionsLinearEquiv_eq_map {X : Scheme.{u}} (M : X.Modules)
-    {U : X.Opens} (hU : IsAffineOpen U)
-    (he : hU.fromSpec ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U)
+public theorem affineSectionsLinearEquiv_eq_map {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (he : hU.fromSpec ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) = U)
     (t : Γ(M.restrict hU.fromSpec, ⊤)) :
     affineSectionsLinearEquiv M hU t = M.presheaf.map (eqToHom he.symm).op t := by
   rw [affineSectionsLinearEquiv_apply]
   rfl
 
 /-- The affine comparison of sections undoes the pullback of a section along `hU.fromSpec`. -/
-public theorem affineSectionsLinearEquiv_pullbackSection {X : Scheme.{u}} (M : X.Modules)
-    {U : X.Opens} (hU : IsAffineOpen U)
-    (h : (⊤ : (Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U)
+public theorem affineSectionsLinearEquiv_pullbackSection {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (h : (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U)
     (a : M.val.obj (op U)) :
     affineSectionsLinearEquiv M hU
-      (((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.app M).val.app (op ⊤)
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.app M).val.app (op ⊤)
         (Scheme.Modules.pullbackSection hU.fromSpec M U ⊤ h a)) = a := by
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
-  have he : hU.fromSpec ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U := by
-    rw [Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have he : hU.fromSpec ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) = U := by
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
   have h₁ := Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection
     hU.fromSpec M U ⊤ h he.le a
   have h₂ := affineSectionsLinearEquiv_eq_map M hU he
-    (((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.app M).val.app (op ⊤)
+    (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.app M).val.app (op ⊤)
       (Scheme.Modules.pullbackSection hU.fromSpec M U ⊤ h a))
   rw [h₂, h₁]
   exact (Scheme.Modules.presheaf_map_map_apply M _ _ (𝟙 _) a).trans (by simp; rfl)
 
 /-- Along `hU.fromSpec`, the comparison of the restriction with the pullback carries a section
 to the pullback of the corresponding section over `U`. -/
-public theorem restrictFunctorIsoPullback_hom_app_pullbackSection {X : Scheme.{u}}
-    (M : X.Modules) {U : X.Opens} (hU : IsAffineOpen U)
-    (h : (⊤ : (Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U)
+public theorem restrictFunctorIsoPullback_hom_app_pullbackSection {X : AlgebraicGeometry.Scheme.{u}}
+    (M : X.Modules) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (h : (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U)
     (t : Γ(M.restrict hU.fromSpec, ⊤)) :
-    ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).hom.app M).val.app (op ⊤) t =
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).hom.app M).val.app (op ⊤) t =
       Scheme.Modules.pullbackSection hU.fromSpec M U ⊤ h
         (affineSectionsLinearEquiv M hU t) := by
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   refine (Scheme.Modules.inv_app_eq_iff
-    ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app M) _ _ _).1
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app M) _ _ _).1
     ((affineSectionsLinearEquiv M hU).injective ?_)
   exact affineSectionsLinearEquiv_pullbackSection M hU h _
 
@@ -305,62 +308,62 @@ public theorem restrictFunctorIsoPullback_hom_app_pullbackSection {X : Scheme.{u
 quasi-coherent module `G` on `Spec R`, extending the scalars of the global sections of `G`
 along `φ` gives the global sections of the pullback of `G` along `Spec φ`. -/
 public def quasicoherentPullbackSectionsIso (R S : CommRingCat.{u}) (φ : R ⟶ S)
-    (G : (Spec R).Modules) [G.IsQuasicoherent] :
-    (ModuleCat.extendScalars φ.hom).obj (moduleSpecΓFunctor.obj G) ≅
-      moduleSpecΓFunctor.obj ((Scheme.Modules.pullback (Spec.map φ)).obj G) :=
-  let eG : tilde ((moduleSpecΓFunctor (R := R)).obj G) ≅ G :=
-    @CategoryTheory.asIso (Spec R).Modules (inferInstance : Category (Spec R).Modules)
-      _ _ (Scheme.Modules.fromTildeΓ G)
-      (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G)
-  (tilde.isoTop ((ModuleCat.extendScalars φ.hom).obj
-      ((moduleSpecΓFunctor (R := R)).obj G))) ≪≫
-    (moduleSpecΓFunctor (R := S)).mapIso
-      ((Scheme.Modules.pullback (Spec.map φ)).mapIso eG.symm ≪≫
-        (pullbackTildeIso R S φ).app ((moduleSpecΓFunctor (R := R)).obj G)).symm
+    (G : (AlgebraicGeometry.Spec R).Modules) [G.IsQuasicoherent] :
+    (ModuleCat.extendScalars φ.hom).obj (AlgebraicGeometry.moduleSpecΓFunctor.obj G) ≅
+      AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).obj G) :=
+  let eG : AlgebraicGeometry.tilde ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj G) ≅ G :=
+    @CategoryTheory.asIso (AlgebraicGeometry.Spec R).Modules (inferInstance : Category (AlgebraicGeometry.Spec R).Modules)
+      _ _ (AlgebraicGeometry.Scheme.Modules.fromTildeΓ G)
+      (AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G)
+  (AlgebraicGeometry.tilde.isoTop ((ModuleCat.extendScalars φ.hom).obj
+      ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj G))) ≪≫
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := S)).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).mapIso eG.symm ≪≫
+        (pullbackTildeIso R S φ).app ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj G)).symm
 
 /-- **The normalisation.** `AlgebraicGeometry.quasicoherentPullbackSectionsIso` sends `1 ⊗ m`
 to the image of `m` under the unit of `(Spec φ)^* ⊣ (Spec φ)_*`. -/
 public theorem quasicoherentPullbackSectionsIso_hom_one_tmul (R S : CommRingCat.{u})
-    (φ : R ⟶ S) (G : (Spec R).Modules) [G.IsQuasicoherent]
-    (m : (moduleSpecΓFunctor (R := R)).obj G) :
+    (φ : R ⟶ S) (G : (AlgebraicGeometry.Spec R).Modules) [G.IsQuasicoherent]
+    (m : (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj G) :
     (quasicoherentPullbackSectionsIso R S φ G).hom ((1 : S) ⊗ₜ[R, φ.hom] m) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.app G).val.app
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.Spec.map φ)).unit.app G).val.app
         (op ⊤) m := by
-  let M := (moduleSpecΓFunctor (R := R)).obj G
-  let eG : tilde M ≅ G :=
-    @CategoryTheory.asIso (Spec R).Modules (inferInstance : Category (Spec R).Modules)
-      _ _ (Scheme.Modules.fromTildeΓ G)
-      (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G)
+  let M := (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj G
+  let eG : AlgebraicGeometry.tilde M ≅ G :=
+    @CategoryTheory.asIso (AlgebraicGeometry.Spec R).Modules (inferInstance : Category (AlgebraicGeometry.Spec R).Modules)
+      _ _ (AlgebraicGeometry.Scheme.Modules.fromTildeΓ G)
+      (AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G)
   let eT := (pullbackTildeIso R S φ).app M
-  have hΓ (x : M) : (eG.hom.app ⊤) (tilde.toOpen M ⊤ x) = x := by
-    have hx := congrArg (fun g => g.hom x) (Scheme.Modules.toOpen_fromTildeΓ_app G ⊤)
+  have hΓ (x : M) : (eG.hom.app ⊤) (AlgebraicGeometry.tilde.toOpen M ⊤ x) = x := by
+    have hx := congrArg (fun g => g.hom x) (AlgebraicGeometry.Scheme.Modules.toOpen_fromTildeΓ_app G ⊤)
     have hx' := by simpa [ModuleCat.hom_comp] using hx
     exact hx'
   have hT : (eT.inv.app ⊤)
-      (tilde.toOpen ((ModuleCat.extendScalars φ.hom).obj M) ⊤ ((1 : S) ⊗ₜ[R, φ.hom] m)) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.app
-        (tilde M)).app ⊤ (tilde.toOpen M ⊤ m) := by
+      (AlgebraicGeometry.tilde.toOpen ((ModuleCat.extendScalars φ.hom).obj M) ⊤ ((1 : S) ⊗ₜ[R, φ.hom] m)) =
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.Spec.map φ)).unit.app
+        (AlgebraicGeometry.tilde M)).app ⊤ (AlgebraicGeometry.tilde.toOpen M ⊤ m) := by
     apply (ConcreteCategory.bijective_of_isIso (eT.hom.app ⊤)).injective
     have hi := congrArg (fun q => q.hom
-      (tilde.toOpen ((ModuleCat.extendScalars φ.hom).obj M) ⊤
+      (AlgebraicGeometry.tilde.toOpen ((ModuleCat.extendScalars φ.hom).obj M) ⊤
         ((1 : S) ⊗ₜ[R, φ.hom] m))) (congrArg (fun q => q.app ⊤) eT.inv_hom_id)
-    simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app] at hi
+    simp only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, AlgebraicGeometry.Scheme.Modules.Hom.id_app] at hi
     refine hi.trans ?_
     exact (pullbackTildeIso_hom_app_unit_toOpen R S φ M m).symm
-  change (moduleSpecΓFunctor (R := S)).map
-      ((Scheme.Modules.pullback (Spec.map φ)).mapIso eG.symm ≪≫ eT).symm.hom
-      ((tilde.isoTop ((ModuleCat.extendScalars φ.hom).obj M)).hom
+  change (AlgebraicGeometry.moduleSpecΓFunctor (R := S)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).mapIso eG.symm ≪≫ eT).symm.hom
+      ((AlgebraicGeometry.tilde.isoTop ((ModuleCat.extendScalars φ.hom).obj M)).hom
         ((1 : S) ⊗ₜ[R, φ.hom] m)) = _
-  rw [tilde.isoTop_hom]
-  change ((Scheme.Modules.pullback (Spec.map φ)).map eG.hom).app ⊤
+  rw [AlgebraicGeometry.tilde.isoTop_hom]
+  change ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).map eG.hom).app ⊤
       ((eT.inv.app ⊤)
-        (tilde.toOpen ((ModuleCat.extendScalars φ.hom).obj M) ⊤
+        (AlgebraicGeometry.tilde.toOpen ((ModuleCat.extendScalars φ.hom).obj M) ⊤
           ((1 : S) ⊗ₜ[R, φ.hom] m))) = _
   rw [hT]
-  have hn := (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.naturality eG.hom
-  let a : Γ((𝟭 (Spec R).Modules).obj (tilde M), ⊤) := tilde.toOpen M ⊤ m
+  have hn := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.Spec.map φ)).unit.naturality eG.hom
+  let a : Γ((𝟭 (AlgebraicGeometry.Spec R).Modules).obj (AlgebraicGeometry.tilde M), ⊤) := AlgebraicGeometry.tilde.toOpen M ⊤ m
   have hn' := congrArg (fun q => (q.app ⊤) a) hn
-  rw [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app] at hn'
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, AlgebraicGeometry.Scheme.Modules.Hom.comp_app] at hn'
   simp only [ConcreteCategory.comp_apply, Functor.id_map] at hn'
   have ha : (eG.hom.app ⊤) a = m := by simpa [a] using hΓ m
   rw [ha] at hn'
@@ -370,92 +373,92 @@ public theorem quasicoherentPullbackSectionsIso_hom_one_tmul (R S : CommRingCat.
 `AlgebraicGeometry.affinePullbackSectionsBaseChangeIso`: the pullback to `Spec Γ(Y, V)` of the
 restriction of `F` to `Spec Γ(X, U)` is the pullback along `hV.fromSpec` of `f^*F`. -/
 public def affinePullbackSectionsSquareIso
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
-    (Scheme.Modules.pullback (Spec.map (f.appLE U V hVU))).obj (F.restrict hU.fromSpec) ≅
-      (Scheme.Modules.pullback hV.fromSpec).obj ((Scheme.Modules.pullback f).obj F) :=
-  haveI : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
-  haveI : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
-  have hmaps : Spec.map (f.appLE U V hVU) ≫ hU.fromSpec = hV.fromSpec ≫ f :=
-    IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU
-  (Scheme.Modules.pullback (Spec.map (f.appLE U V hVU))).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app F) ≪≫
-    (Scheme.Modules.pullbackComp (Spec.map (f.appLE U V hVU)) hU.fromSpec).app F ≪≫
-    (Scheme.Modules.pullbackCongr hmaps).app F ≪≫
-    ((Scheme.Modules.pullbackComp hV.fromSpec f).app F).symm
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (f.appLE U V hVU))).obj (F.restrict hU.fromSpec) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback hV.fromSpec).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) :=
+  haveI : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  haveI : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+  have hmaps : AlgebraicGeometry.Spec.map (f.appLE U V hVU) ≫ hU.fromSpec = hV.fromSpec ≫ f :=
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU
+  (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (f.appLE U V hVU))).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app F) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map (f.appLE U V hVU)) hU.fromSpec).app F ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hmaps).app F ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp hV.fromSpec f).app F).symm
 
 private theorem pullbackSection_restrictFromSpec
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
-    (hg : (⊤ : (Spec Γ(Y, V)).Opens) ≤ Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤)
-    (hUtop : (⊤ : (Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U)
-    (hcomp : (⊤ : (Spec Γ(Y, V)).Opens) ≤
-      (Spec.map (f.appLE U V hVU) ≫ hU.fromSpec) ⁻¹ᵁ U)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
+    (hg : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ AlgebraicGeometry.Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤)
+    (hUtop : (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U)
+    (hcomp : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤
+      (AlgebraicGeometry.Spec.map (f.appLE U V hVU) ≫ hU.fromSpec) ⁻¹ᵁ U)
     (t : Γ(F.restrict hU.fromSpec, ⊤)) :
-    haveI : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
-    ((Scheme.Modules.pullbackComp (Spec.map (f.appLE U V hVU)) hU.fromSpec).hom.app F).val.app
+    haveI : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map (f.appLE U V hVU)) hU.fromSpec).hom.app F).val.app
         (op ⊤)
-        (((Scheme.Modules.pullback (Spec.map (f.appLE U V hVU))).map
-            ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).hom.app F)).val.app (op ⊤)
-          (Scheme.Modules.pullbackSection (Spec.map (f.appLE U V hVU))
+        (((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (f.appLE U V hVU))).map
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).hom.app F)).val.app (op ⊤)
+          (Scheme.Modules.pullbackSection (AlgebraicGeometry.Spec.map (f.appLE U V hVU))
             (F.restrict hU.fromSpec) ⊤ ⊤ hg t)) =
-      Scheme.Modules.pullbackSection (Spec.map (f.appLE U V hVU) ≫ hU.fromSpec) F U ⊤ hcomp
+      Scheme.Modules.pullbackSection (AlgebraicGeometry.Spec.map (f.appLE U V hVU) ≫ hU.fromSpec) F U ⊤ hcomp
         (affineSectionsLinearEquiv F hU t) := by
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   set bU := hU.fromSpec with hbU
-  set g := Spec.map (f.appLE U V hVU) with hgdef
+  set g := AlgebraicGeometry.Spec.map (f.appLE U V hVU) with hgdef
   set s := affineSectionsLinearEquiv F hU t with hs
   rw [Scheme.Modules.pullbackSection_naturality g
-    ((Scheme.Modules.restrictFunctorIsoPullback bU).hom.app F) ⊤ ⊤ hg t]
-  have hbUsec : ((Scheme.Modules.restrictFunctorIsoPullback bU).hom.app F).val.app (op ⊤) t =
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback bU).hom.app F) ⊤ ⊤ hg t]
+  have hbUsec : ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback bU).hom.app F).val.app (op ⊤) t =
       Scheme.Modules.pullbackSection bU F U ⊤ hUtop s :=
     restrictFunctorIsoPullback_hom_app_pullbackSection F hU hUtop t
   rw [hbUsec, Scheme.Modules.pullbackSection_comp g bU F U ⊤ ⊤ hUtop hg hcomp s]
 
 private theorem pullbackComp_inv_pullbackSection
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
-    {V : Y.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
-    (hVtop : (⊤ : (Spec Γ(Y, V)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V)
-    (hcomp' : (⊤ : (Spec Γ(Y, V)).Opens) ≤ (hV.fromSpec ≫ f) ⁻¹ᵁ U)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
+    {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    (hVtop : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V)
+    (hcomp' : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ (hV.fromSpec ≫ f) ⁻¹ᵁ U)
     (s : F.val.obj (op U)) :
-    ((Scheme.Modules.pullbackComp hV.fromSpec f).inv.app F).val.app (op ⊤)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp hV.fromSpec f).inv.app F).val.app (op ⊤)
         (Scheme.Modules.pullbackSection (hV.fromSpec ≫ f) F U ⊤ hcomp' s) =
-      Scheme.Modules.pullbackSection hV.fromSpec ((Scheme.Modules.pullback f).obj F) V ⊤ hVtop
+      Scheme.Modules.pullbackSection hV.fromSpec ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) V ⊤ hVtop
         (Scheme.Modules.pullbackSection f F U V hVU s) := by
-  exact (Scheme.Modules.inv_app_eq_iff ((Scheme.Modules.pullbackComp hV.fromSpec f).app F) _ _ _).2
+  exact (Scheme.Modules.inv_app_eq_iff ((AlgebraicGeometry.Scheme.Modules.pullbackComp hV.fromSpec f).app F) _ _ _).2
     (Scheme.Modules.pullbackSection_comp hV.fromSpec f F U V ⊤ hVU hVtop hcomp' s)
 
 /-- `AlgebraicGeometry.affinePullbackSectionsSquareIso` carries the pullback of a section of the
 restriction of `F` to the pullback of the corresponding section of `f^*F`. -/
 public theorem affinePullbackSectionsSquareIso_hom_pullbackSection
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
-    (hg : (⊤ : (Spec Γ(Y, V)).Opens) ≤ Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤)
-    (hVtop : (⊤ : (Spec Γ(Y, V)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    (hg : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ AlgebraicGeometry.Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤)
+    (hVtop : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V)
     (t : Γ(F.restrict hU.fromSpec, ⊤)) :
     (affinePullbackSectionsSquareIso f F hU hV hVU).hom.val.app (op ⊤)
-        (Scheme.Modules.pullbackSection (Spec.map (f.appLE U V hVU))
+        (Scheme.Modules.pullbackSection (AlgebraicGeometry.Spec.map (f.appLE U V hVU))
           (F.restrict hU.fromSpec) ⊤ ⊤ hg t) =
-      Scheme.Modules.pullbackSection hV.fromSpec ((Scheme.Modules.pullback f).obj F) V ⊤ hVtop
+      Scheme.Modules.pullbackSection hV.fromSpec ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) V ⊤ hVtop
         (Scheme.Modules.pullbackSection f F U V hVU (affineSectionsLinearEquiv F hU t)) := by
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
-  have : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
   set bU := hU.fromSpec with hbU
   set bV := hV.fromSpec with hbV
-  set g := Spec.map (f.appLE U V hVU) with hgdef
-  have hmaps : g ≫ bU = bV ≫ f := IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU
-  have hUtop : (⊤ : (Spec Γ(X, U)).Opens) ≤ bU ⁻¹ᵁ U := by
+  set g := AlgebraicGeometry.Spec.map (f.appLE U V hVU) with hgdef
+  have hmaps : g ≫ bU = bV ≫ f := AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU
+  have hUtop : (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) ≤ bU ⁻¹ᵁ U := by
     rw [hbU, hU.fromSpec_preimage_self]
-  have hcomp : (⊤ : (Spec Γ(Y, V)).Opens) ≤ (g ≫ bU) ⁻¹ᵁ U := by
-    simpa only [Scheme.Hom.comp_preimage] using
-      (le_trans hg (Scheme.Hom.preimage_mono g hUtop))
-  have hcomp' : (⊤ : (Spec Γ(Y, V)).Opens) ≤ (bV ≫ f) ⁻¹ᵁ U := by rw [← hmaps]; exact hcomp
+  have hcomp : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ (g ≫ bU) ⁻¹ᵁ U := by
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_preimage] using
+      (le_trans hg (AlgebraicGeometry.Scheme.Hom.preimage_mono g hUtop))
+  have hcomp' : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ (bV ≫ f) ⁻¹ᵁ U := by rw [← hmaps]; exact hcomp
   set s := affineSectionsLinearEquiv F hU t with hs
-  change (((Scheme.Modules.pullbackComp bV f).app F).inv.val.app (op ⊤)
-      (((Scheme.Modules.pullbackCongr hmaps).app F).hom.val.app (op ⊤)
-      (((Scheme.Modules.pullbackComp g bU).app F).hom.val.app (op ⊤)
-      (((Scheme.Modules.pullback g).map
-        ((Scheme.Modules.restrictFunctorIsoPullback bU).app F).hom).val.app (op ⊤)
+  change (((AlgebraicGeometry.Scheme.Modules.pullbackComp bV f).app F).inv.val.app (op ⊤)
+      (((AlgebraicGeometry.Scheme.Modules.pullbackCongr hmaps).app F).hom.val.app (op ⊤)
+      (((AlgebraicGeometry.Scheme.Modules.pullbackComp g bU).app F).hom.val.app (op ⊤)
+      (((AlgebraicGeometry.Scheme.Modules.pullback g).map
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback bU).app F).hom).val.app (op ⊤)
       (Scheme.Modules.pullbackSection g (F.restrict bU) ⊤ ⊤ hg t))))) = _
   simp only [Iso.app_hom, Iso.app_inv]
   rw [pullbackSection_restrictFromSpec f F hU hVU hg hUtop hcomp t,
@@ -466,53 +469,53 @@ public theorem affinePullbackSectionsSquareIso_hom_pullbackSection
 the pullback to `Spec Γ(Y, V)` of the restriction of `F` to `Spec Γ(X, U)` are the sections of
 `f^*F` over `V`. -/
 public def affinePullbackSectionsOuterIso
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
-    (moduleSpecΓFunctor (R := CommRingCat.of Γ(Y, V))).obj
-        ((Scheme.Modules.pullback (Spec.map (f.appLE U V hVU))).obj
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of Γ(Y, V))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (f.appLE U V hVU))).obj
           (F.restrict hU.fromSpec)) ≅
-      ModuleCat.of Γ(Y, V) Γ((Scheme.Modules.pullback f).obj F, V) :=
-  haveI : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
-  (moduleSpecΓFunctor (R := CommRingCat.of Γ(Y, V))).mapIso
+      ModuleCat.of Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V) :=
+  haveI : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+  (AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of Γ(Y, V))).mapIso
       (affinePullbackSectionsSquareIso f F hU hV hVU) ≪≫
-    (moduleSpecΓFunctor (R := CommRingCat.of Γ(Y, V))).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback hV.fromSpec).app
-        ((Scheme.Modules.pullback f).obj F)).symm ≪≫
-    (affineSectionsLinearEquiv ((Scheme.Modules.pullback f).obj F) hV).toModuleIso
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of Γ(Y, V))).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hV.fromSpec).app
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)).symm ≪≫
+    (affineSectionsLinearEquiv ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) hV).toModuleIso
 
 /-- The outer half of the base-change comparison carries the pullback of a section of the
 restriction of `F` to the pullback of the corresponding section of `F` over `U`. -/
 public theorem affinePullbackSectionsOuterIso_hom_pullbackSection
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
-    (hg : (⊤ : (Spec Γ(Y, V)).Opens) ≤ Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    (hg : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ AlgebraicGeometry.Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤)
     (t : Γ(F.restrict hU.fromSpec, ⊤)) :
     (affinePullbackSectionsOuterIso f F hU hV hVU).hom
-        (Scheme.Modules.pullbackSection (Spec.map (f.appLE U V hVU))
+        (Scheme.Modules.pullbackSection (AlgebraicGeometry.Spec.map (f.appLE U V hVU))
           (F.restrict hU.fromSpec) ⊤ ⊤ hg t) =
       Scheme.Modules.pullbackSection f F U V hVU (affineSectionsLinearEquiv F hU t) := by
-  have : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
-  have hVtop : (⊤ : (Spec Γ(Y, V)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V := by
+  have : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+  have hVtop : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ hV.fromSpec ⁻¹ᵁ V := by
     rw [hV.fromSpec_preimage_self]
-  change (affineSectionsLinearEquiv ((Scheme.Modules.pullback f).obj F) hV)
-    (((Scheme.Modules.restrictFunctorIsoPullback hV.fromSpec).inv.app
-      ((Scheme.Modules.pullback f).obj F)).val.app (op ⊤)
+  change (affineSectionsLinearEquiv ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) hV)
+    (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hV.fromSpec).inv.app
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)).val.app (op ⊤)
       ((affinePullbackSectionsSquareIso f F hU hV hVU).hom.val.app (op ⊤)
-        (Scheme.Modules.pullbackSection (Spec.map (f.appLE U V hVU))
+        (Scheme.Modules.pullbackSection (AlgebraicGeometry.Spec.map (f.appLE U V hVU))
           (F.restrict hU.fromSpec) ⊤ ⊤ hg t))) = _
   rw [affinePullbackSectionsSquareIso_hom_pullbackSection f F hU hV hVU hg hVtop t]
-  exact affineSectionsLinearEquiv_pullbackSection ((Scheme.Modules.pullback f).obj F) hV hVtop _
+  exact affineSectionsLinearEquiv_pullbackSection ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) hV hVtop _
 
 /-- The inner half of `AlgebraicGeometry.affinePullbackSectionsBaseChangeIso`. -/
 public def affinePullbackSectionsInnerIso
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hVU : V ≤ f ⁻¹ᵁ U) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hVU : V ≤ f ⁻¹ᵁ U) :
     (ModuleCat.extendScalars (f.appLE U V hVU).hom).obj
         (ModuleCat.of Γ(X, U) Γ(F, U)) ≅
-      (moduleSpecΓFunctor (R := CommRingCat.of Γ(Y, V))).obj
-        ((Scheme.Modules.pullback (Spec.map (f.appLE U V hVU))).obj
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of Γ(Y, V))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (f.appLE U V hVU))).obj
           (F.restrict hU.fromSpec)) :=
-  haveI : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  haveI : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   (ModuleCat.extendScalars (f.appLE U V hVU).hom).mapIso
       (affineSectionsLinearEquiv F hU).toModuleIso.symm ≪≫
     quasicoherentPullbackSectionsIso (CommRingCat.of Γ(X, U)) (CommRingCat.of Γ(Y, V))
@@ -521,21 +524,21 @@ public def affinePullbackSectionsInnerIso
 /-- The inner half of the base-change comparison sends `1 ⊗ a` to the pullback of the section
 of the restriction of `F` corresponding to `a`. -/
 public theorem affinePullbackSectionsInnerIso_hom_one_tmul
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
-    (hg : (⊤ : (Spec Γ(Y, V)).Opens) ≤ Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤) (a : Γ(F, U)) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
+    (hg : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ AlgebraicGeometry.Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤) (a : Γ(F, U)) :
     (affinePullbackSectionsInnerIso f F hU hVU).hom
         ((1 : Γ(Y, V)) ⊗ₜ[Γ(X, U), (f.appLE U V hVU).hom] a) =
-      Scheme.Modules.pullbackSection (Spec.map (f.appLE U V hVU))
+      Scheme.Modules.pullbackSection (AlgebraicGeometry.Spec.map (f.appLE U V hVU))
         (F.restrict hU.fromSpec) ⊤ ⊤ hg ((affineSectionsLinearEquiv F hU).symm a) := by
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   change (quasicoherentPullbackSectionsIso (CommRingCat.of Γ(X, U)) (CommRingCat.of Γ(Y, V))
       (f.appLE U V hVU) (F.restrict hU.fromSpec)).hom
       ((ModuleCat.extendScalars (f.appLE U V hVU).hom).map
         (affineSectionsLinearEquiv F hU).toModuleIso.symm.hom
         ((1 : Γ(Y, V)) ⊗ₜ[Γ(X, U), (f.appLE U V hVU).hom] a)) = _
   rw [ModuleCat.ExtendScalars.map_tmul,
-    Scheme.Modules.pullbackSection_top (Spec.map (f.appLE U V hVU))
+    Scheme.Modules.pullbackSection_top (AlgebraicGeometry.Spec.map (f.appLE U V hVU))
       (F.restrict hU.fromSpec) hg ((affineSectionsLinearEquiv F hU).symm a)]
   exact quasicoherentPullbackSectionsIso_hom_one_tmul (CommRingCat.of Γ(X, U))
     (CommRingCat.of Γ(Y, V)) (f.appLE U V hVU) (F.restrict hU.fromSpec)
@@ -545,23 +548,23 @@ public theorem affinePullbackSectionsInnerIso_hom_one_tmul
 `V ⊆ Y` affine with `V ≤ f⁻¹U` and `F` quasi-coherent, extending the scalars of `Γ(F, U)` along
 `f.appLE U V` gives the sections of `f^*F` over `V`. -/
 public def affinePullbackSectionsBaseChangeIso
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
     (ModuleCat.extendScalars (f.appLE U V hVU).hom).obj
         (ModuleCat.of Γ(X, U) Γ(F, U)) ≅
-      ModuleCat.of Γ(Y, V) Γ((Scheme.Modules.pullback f).obj F, V) :=
+      ModuleCat.of Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V) :=
   affinePullbackSectionsInnerIso f F hU hVU ≪≫ affinePullbackSectionsOuterIso f F hU hV hVU
 
 /-- **The normalisation.** `AlgebraicGeometry.affinePullbackSectionsBaseChangeIso` sends
 `1 ⊗ a` to the pullback of the section `a`. -/
 public theorem affinePullbackSectionsBaseChangeIso_one_tmul
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     (a : Γ(F, U)) :
     (affinePullbackSectionsBaseChangeIso f F hU hV hVU).hom
         ((1 : Γ(Y, V)) ⊗ₜ[Γ(X, U), (f.appLE U V hVU).hom] a) =
       Scheme.Modules.pullbackSection f F U V hVU a := by
-  have hg : (⊤ : (Spec Γ(Y, V)).Opens) ≤ Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤ := by simp
+  have hg : (⊤ : (AlgebraicGeometry.Spec Γ(Y, V)).Opens) ≤ AlgebraicGeometry.Spec.map (f.appLE U V hVU) ⁻¹ᵁ ⊤ := by simp
   change (affinePullbackSectionsOuterIso f F hU hV hVU).hom
     ((affinePullbackSectionsInnerIso f F hU hVU).hom
       ((1 : Γ(Y, V)) ⊗ₜ[Γ(X, U), (f.appLE U V hVU).hom] a)) = _
@@ -593,8 +596,8 @@ comparison: an additive map agreeing with it on every pure tensor agrees with it
 agreement on `1 ⊗ a` alone identifies the two only after `Γ(Y, V)`-linearity of the other map
 has been established separately. -/
 public theorem affinePullbackSectionsBaseChangeIso_tmul
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     (t : Γ(Y, V)) (a : Γ(F, U)) :
     (affinePullbackSectionsBaseChangeIso f F hU hV hVU).hom
         (t ⊗ₜ[Γ(X, U), (f.appLE U V hVU).hom] a) =
@@ -610,11 +613,11 @@ sections over `U` and by its map on sections of the pullbacks over `V`, and the 
 intertwines the two. Both sides are determined by their values on `1 ⊗ a`, where the square is
 the naturality of `AlgebraicGeometry.Scheme.Modules.pullbackSection`. -/
 public theorem affinePullbackSectionsBaseChangeIso_natural
-    {X Y : Scheme.{u}} (f : Y ⟶ X) {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (φ : F ⟶ G) {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
+    (φ : F ⟶ G) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) :
     (affinePullbackSectionsBaseChangeIso f F hU hV hVU).hom ≫
-        ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap ((Scheme.Modules.pullback f).map φ) V) =
+        ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) V) =
       (ModuleCat.extendScalars (f.appLE U V hVU).hom).map
           (ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap φ U)) ≫
         (affinePullbackSectionsBaseChangeIso f G hU hV hVU).hom := by
@@ -626,9 +629,10 @@ public theorem affinePullbackSectionsBaseChangeIso_natural
   have hR := affinePullbackSectionsBaseChangeIso_one_tmul f G hU hV hVU
     (Scheme.Modules.sectionsLinearMap φ U a)
   exact (congrArg (fun z =>
-      Scheme.Modules.sectionsLinearMap ((Scheme.Modules.pullback f).map φ) V z) hL).trans
+      Scheme.Modules.sectionsLinearMap ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) V z) hL).trans
     (hNat.trans (hR.symm.trans (congrArg _ hM.symm)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

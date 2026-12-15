@@ -17,6 +17,7 @@ symmetric algebra, and shows that an element of weight one is a tensor of degree
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 universe w v u z u₁ v₁
 
@@ -359,3 +360,4 @@ public lemma moduleExtension_weightOne_mem_degreeOne_large
   exact (DirectSum.decompose E y 1).property
 
 end AdequateFunctor
+end Stacks

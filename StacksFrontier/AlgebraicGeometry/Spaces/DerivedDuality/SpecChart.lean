@@ -24,7 +24,8 @@ class of all objects: the étale vanishing bound
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,3 +64,4 @@ def specDualityChart (ω : RingedSite.SchemeStdDerived (Spec R))
     (exists_etaleBound R E hX ω hω).choose_spec
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

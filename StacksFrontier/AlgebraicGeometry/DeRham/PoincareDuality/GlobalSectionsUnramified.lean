@@ -76,11 +76,12 @@ needs, since a scheme smooth over a field is regular and hence normal.
 * [Stacks Project, Tag 090W](https://stacks.math.columbia.edu/tag/090W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProperSectionsGeom (GlobalSectionsFieldDecomposition)
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,7 +95,7 @@ map. The composite is the same morphism as the restriction `Γ(X, ⊤) ⟶ Γ(X,
 proved as a term: the intermediate object is `Γ(U, ⊤)` on the left and `Γ(X, U.ι ''ᵁ ⊤)` on the
 right, which are definitionally but not syntactically equal, so a rewrite cannot type-check its
 motive. -/
-theorem Scheme.Opens.ι_appTop_comp_topIso_hom {X : Scheme.{u}} (U : X.Opens) :
+theorem Scheme.Opens.ι_appTop_comp_topIso_hom {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) :
     U.ι.appTop ≫ U.topIso.hom = X.presheaf.map (homOfLE le_top).op :=
   (X.presheaf.map_comp (homOfLE (x := U.ι ''ᵁ ⊤) le_top).op
       (eqToIso U.ι_image_top.symm).op.hom).symm.trans
@@ -104,9 +105,9 @@ theorem Scheme.Opens.ι_appTop_comp_topIso_hom {X : Scheme.{u}} (U : X.Opens) :
 the separatedness half of the sheaf axiom. Surjectivity is the gluing half: the compatibility
 condition is vacuous, because the pairwise intersections are empty and the sections of a sheaf
 over the empty open form a terminal object, hence a subsingleton. -/
-theorem bijective_restrict_of_pairwise_disjoint {X : Scheme.{u}} {ι : Type u} (U : ι → X.Opens)
+theorem bijective_restrict_of_pairwise_disjoint {X : AlgebraicGeometry.Scheme.{u}} {ι : Type u} (U : ι → X.Opens)
     (hcover : (⊤ : X.Opens) ≤ ⨆ i, U i)
-    (hdisjoint : Pairwise fun i j => Disjoint (U i) (U j)) :
+    (hdisjoint : _root_.Pairwise fun i j => Disjoint (U i) (U j)) :
     Function.Bijective
       (fun s : Γ(X, ⊤) => fun i => X.presheaf.map (homOfLE (le_top (a := U i))).op s) := by
   have hcompatible (sf : ∀ i, Γ(X, U i)) : TopCat.Presheaf.IsCompatible X.presheaf U sf := by
@@ -130,15 +131,15 @@ theorem bijective_restrict_of_pairwise_disjoint {X : Scheme.{u}} {ι : Type u} (
 
 section Components
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 include f
 
 /-- A scheme proper over a field is Noetherian: it is locally of finite type over a Noetherian
 base, hence locally Noetherian, and universally closed, hence quasi-compact. -/
-private theorem isNoetherian_of_isProper_over_field : IsNoetherian X where
-  __ := LocallyOfFiniteType.isLocallyNoetherian f
-  __ := compactSpace_of_universallyClosed f
+private theorem isNoetherian_of_isProper_over_field : AlgebraicGeometry.IsNoetherian X where
+  __ := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  __ := AlgebraicGeometry.compactSpace_of_universallyClosed f
 
 /-- The connected components of a scheme proper over a field are open: the space is locally
 Noetherian, hence locally connected. -/
@@ -147,7 +148,7 @@ Noetherian, hence locally connected. -/
   sga "3 VIA 2.3" "special case",
   sga "3 X 5.11.0" "special case"]
 private theorem locallyConnectedSpace_of_isProper_over_field : LocallyConnectedSpace X :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   (isLocallyNoetherianSpace_of_isLocallyNoetherian X).locallyConnectedSpace X
 
 /-- A scheme proper over a field has only finitely many connected components, its space being
@@ -155,11 +156,11 @@ Noetherian. -/
 @[ega "IV 4.4.1" "special case", sga "3 X 5.11.0" "special case", sga "4 XII 5.6" "partial"]
 private theorem finite_connectedComponents_of_isProper_over_field :
     Finite (_root_.ConnectedComponents X) :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := compactSpace_of_universallyClosed f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.compactSpace_of_universallyClosed f
   have : NoetherianSpace X := noetherianSpace_of_isLocallyNoetherianSpace X
     (isLocallyNoetherianSpace_of_isLocallyNoetherian X)
-  NoetherianSpace.finite_connectedComponents X
+  TopologicalSpace.NoetherianSpace.finite_connectedComponents X
 
 variable [LocallyConnectedSpace X]
 
@@ -167,11 +168,11 @@ variable [LocallyConnectedSpace X]
 immersion, the component being open and closed, so the component is again proper over the
 base. -/
 private theorem isProper_connectedComponentOpens_ι_comp (c : _root_.ConnectedComponents X) :
-    IsProper ((X.connectedComponentOpens c).ι ≫ f) :=
-  have : IsClosedImmersion (X.connectedComponentOpens c).ι :=
-    ⟨⟨(X.connectedComponentOpens c).ι.isOpenEmbedding.isEmbedding, by
-      rw [(X.connectedComponentOpens c).range_ι]
-      exact X.isClosed_connectedComponentOpens c⟩⟩
+    AlgebraicGeometry.IsProper (((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).ι ≫ f) :=
+  have : AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).ι :=
+    ⟨⟨((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).ι.isOpenEmbedding.isEmbedding, by
+      rw [((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).range_ι]
+      exact (AlgebraicGeometry.Scheme.isClosed_connectedComponentOpens X c)⟩⟩
   inferInstance
 
 variable [IsNormal X]
@@ -179,45 +180,45 @@ variable [IsNormal X]
 /-- A connected component of a normal scheme proper over a field is integral: it is normal, it is
 Noetherian, and it is connected, hence irreducible. -/
 private theorem isIntegral_connectedComponentOpens (c : _root_.ConnectedComponents X) :
-    IsIntegral (X.connectedComponentOpens c).toScheme := by
+    AlgebraicGeometry.IsIntegral ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).toScheme := by
   have := isNoetherian_of_isProper_over_field k f
-  have : IsReduced X := isReduced_of_isNormal X
-  have : CompactSpace (X.connectedComponentOpens c).toScheme :=
-    isCompact_iff_compactSpace.mp (X.isClosed_connectedComponentOpens c).isCompact
-  have : IsNoetherian (X.connectedComponentOpens c).toScheme := ⟨⟩
-  have : IsNormal (X.connectedComponentOpens c).toScheme :=
-    isNormal_open (X.connectedComponentOpens c)
-  have : ConnectedSpace (X.connectedComponentOpens c).toScheme := by
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_isNormal X
+  have : CompactSpace ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).toScheme :=
+    isCompact_iff_compactSpace.mp ((AlgebraicGeometry.Scheme.isClosed_connectedComponentOpens X c)).isCompact
+  have : AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).toScheme := ⟨⟩
+  have : IsNormal ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).toScheme :=
+    isNormal_open ((AlgebraicGeometry.Scheme.connectedComponentOpens X c))
+  have : ConnectedSpace ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).toScheme := by
     obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe c
-    have hset : ((X.connectedComponentOpens c : X.Opens) : Set X) = connectedComponent x := by
-      rw [X.coe_connectedComponentOpens, ← hx]
+    have hset : (((AlgebraicGeometry.Scheme.connectedComponentOpens X c) : X.Opens) : Set X) = connectedComponent x := by
+      rw [(AlgebraicGeometry.Scheme.coe_connectedComponentOpens X), ← hx]
       exact connectedComponents_preimage_singleton
     exact isConnected_iff_connectedSpace.mp (hset ▸ isConnected_connectedComponent)
   have := irreducibleSpace_of_isNormal_of_connectedSpace
-    (X.connectedComponentOpens c).toScheme inferInstance
-  exact isIntegral_of_irreducibleSpace_of_isReduced _
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).toScheme inferInstance
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- The ring of functions on a connected component of a normal scheme proper over a field is a
 field: the component is integral and universally closed over the base. -/
 private theorem isField_sections_connectedComponentOpens (c : _root_.ConnectedComponents X) :
-    IsField Γ(X, X.connectedComponentOpens c) := by
+    IsField Γ(X, (AlgebraicGeometry.Scheme.connectedComponentOpens X c)) := by
   have := isIntegral_connectedComponentOpens k f c
   have := isProper_connectedComponentOpens_ι_comp k f c
-  exact ((X.connectedComponentOpens c).topIso.commRingCatIsoToRingEquiv.toMulEquiv.isField_congr).mp
-    (isField_of_universallyClosed k ((X.connectedComponentOpens c).ι ≫ f))
+  exact (((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).topIso.commRingCatIsoToRingEquiv.toMulEquiv.isField_congr).mp
+    (AlgebraicGeometry.isField_of_universallyClosed k (((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).ι ≫ f))
 
-omit [IsProper f] [IsNormal X] in
+omit [AlgebraicGeometry.IsProper f] [IsNormal X] in
 /-- The structure map `k ⟶ Γ(X, U)` of a connected component, as the restriction along `U ⊆ X`
 of the structure map of `X`, factors as the structure map of `U` as a scheme over `k` followed by
 `AlgebraicGeometry.Scheme.Opens.topIso`. -/
 private theorem structureMap_connectedComponentOpens_eq (c : _root_.ConnectedComponents X) :
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ≫
-        X.presheaf.map (homOfLE (le_top (a := X.connectedComponentOpens c))).op =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫
-        ((X.connectedComponentOpens c).ι ≫ f).appTop) ≫
-          (X.connectedComponentOpens c).topIso.hom := by
-  rw [← Scheme.Opens.ι_appTop_comp_topIso_hom (X.connectedComponentOpens c),
-    Scheme.Hom.comp_appTop]
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ≫
+        X.presheaf.map (homOfLE (le_top (a := (AlgebraicGeometry.Scheme.connectedComponentOpens X c)))).op =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).ι ≫ f).appTop) ≫
+          ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).topIso.hom := by
+  rw [← Scheme.Opens.ι_appTop_comp_topIso_hom ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)),
+    AlgebraicGeometry.Scheme.Hom.comp_appTop]
   simp only [Category.assoc]
 
 /-- The map `k ⟶ Γ(X, U)` giving the functions on a connected component their `k`-algebra
@@ -225,18 +226,18 @@ structure is finite: it is the one Mathlib's finiteness statement for an integra
 closed scheme over a field describes, read through
 `AlgebraicGeometry.Scheme.Opens.topIso`. -/
 private theorem finite_structureMap_connectedComponentOpens (c : _root_.ConnectedComponents X) :
-    ((((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ≫
+    ((((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ≫
       X.presheaf.map
-        (homOfLE (le_top (a := X.connectedComponentOpens c))).op).hom).Finite := by
+        (homOfLE (le_top (a := (AlgebraicGeometry.Scheme.connectedComponentOpens X c)))).op).hom).Finite := by
   have := isIntegral_connectedComponentOpens k f c
   have := isProper_connectedComponentOpens_ι_comp k f c
   rw [structureMap_connectedComponentOpens_eq k f c]
   refine RingHom.Finite.comp ?_ ?_
   · exact RingHom.Finite.of_surjective _
-      (ConcreteCategory.bijective_of_isIso (X.connectedComponentOpens c).topIso.hom).2
-  · exact (finite_appTop_of_universallyClosed k ((X.connectedComponentOpens c).ι ≫ f)).comp
-      (RingHom.Finite.of_surjective ((Scheme.ΓSpecIso (.of k)).inv.hom) (fun x =>
-        ⟨(Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩))
+      (ConcreteCategory.bijective_of_isIso ((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).topIso.hom).2
+  · exact (AlgebraicGeometry.finite_appTop_of_universallyClosed k (((AlgebraicGeometry.Scheme.connectedComponentOpens X c)).ι ≫ f)).comp
+      (RingHom.Finite.of_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom) (fun x =>
+        ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩))
 
 end Components
 
@@ -248,18 +249,18 @@ components, each of which is integral and proper over the base.
 
 This is the shape in which Stacks Tag 0BUG hands the decomposition on. It carries no tag: Tag
 0BUG asserts it for a *reduced* proper scheme, and normality is a strictly stronger hypothesis. -/
-theorem globalSectionsFieldDecomposition_of_isNormal (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsNormal X] :
+theorem globalSectionsFieldDecomposition_of_isNormal (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [IsNormal X] :
     Nonempty (GlobalSectionsFieldDecomposition k X f) := by
   classical
   have : LocallyConnectedSpace X := locallyConnectedSpace_of_isProper_over_field k f
   have : Finite (_root_.ConnectedComponents X) :=
     finite_connectedComponents_of_isProper_over_field k f
   have : Fintype (_root_.ConnectedComponents X) := Fintype.ofFinite _
-  let U (c : _root_.ConnectedComponents X) : X.Opens := X.connectedComponentOpens c
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let U (c : _root_.ConnectedComponents X) : X.Opens := (AlgebraicGeometry.Scheme.connectedComponentOpens X c)
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   let (c : _root_.ConnectedComponents X) : Algebra k Γ(X, U c) :=
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ≫
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ≫
       X.presheaf.map (homOfLE le_top).op).hom.toAlgebra
   let restrictAll : Γ(X, ⊤) →ₐ[k] (∀ c, Γ(X, U c)) :=
     { toFun := fun s c => X.presheaf.map (homOfLE le_top).op s
@@ -269,8 +270,8 @@ theorem globalSectionsFieldDecomposition_of_isNormal (k : Type u) [Field k] {X :
       map_add' := fun a b => by ext; simp
       commutes' := fun r => by ext c; rfl }
   have hbij : Function.Bijective restrictAll :=
-    bijective_restrict_of_pairwise_disjoint U (le_of_eq X.iSup_connectedComponentOpens.symm)
-      fun _ _ h => X.disjoint_connectedComponentOpens h
+    bijective_restrict_of_pairwise_disjoint U (le_of_eq (AlgebraicGeometry.Scheme.iSup_connectedComponentOpens X).symm)
+      fun _ _ h => (AlgebraicGeometry.Scheme.disjoint_connectedComponentOpens X h)
   let idx : Fin (Fintype.card (_root_.ConnectedComponents X)) ≃ _root_.ConnectedComponents X :=
     (Fintype.equivFin (_root_.ConnectedComponents X)).symm
   refine ⟨⟨Fintype.card (_root_.ConnectedComponents X),
@@ -286,13 +287,13 @@ field**, so every `k`-derivation out of `Γ(X, 𝒪_X)` vanishes.
 A scheme smooth over `k` is regular, hence normal, so its global functions are a finite product
 of finite field extensions of `k`; and it is geometrically reduced over `k`, so each of those
 extensions is separable (Stacks Tag 0BUG), hence unramified. -/
-theorem formallyUnramified_globalSections_of_smooth (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [Smooth f] [IsProper f] :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+theorem formallyUnramified_globalSections_of_smooth (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Algebra.FormallyUnramified k Γ(X, ⊤) := by
   have : IsNormal X := isNormal_of_isRegular X (isRegular_of_smooth_over_field f)
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.GeometricallyReduced f := geometricallyReduced_of_smooth f
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   obtain ⟨D⟩ := globalSectionsFieldDecomposition_of_isNormal k f
   have hpi : Algebra.FormallyUnramified k (∀ i, D.factor i) := by
     rw [Algebra.FormallyUnramified.pi_iff]
@@ -307,3 +308,4 @@ theorem formallyUnramified_globalSections_of_smooth (k : Type u) [Field k] {X : 
 end AlgebraicGeometry
 
 end
+end Stacks

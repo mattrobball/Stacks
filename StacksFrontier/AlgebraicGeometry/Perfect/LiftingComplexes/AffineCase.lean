@@ -87,11 +87,11 @@ theorem exists_isPerfect_lift_spec (T : Set (Spec A)) (hT : IsClosed T)
     (hE : Stacks.DerivedQCoh.IsDQCoh (R := (Spec A).ringCatSheaf) E)
     (P : DerivedCategory U.toScheme.Modules)
     (hP : IsPerfect (X := U.toScheme.toRingedSpace) P)
-    (hPT : CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) P)
+    (hPT : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) P)
     (α : P ⟶ (derivedRestrict U.ι).obj E) :
     ∃ (R : DerivedCategory (Spec A).Modules) (β : R ⟶ E),
       IsPerfect (X := (Spec A).toRingedSpace) R ∧
-      CohomologySupportedOn (Spec A).ringCatSheaf T R ∧
+      AlgebraicGeometry.CohomologySupportedOn (Spec A).ringCatSheaf T R ∧
       ∃ e : P ⊞ P⟦(1 : ℤ)⟧ ≅ (derivedRestrict U.ι).obj R,
         e.hom ≫ (derivedRestrict U.ι).map β = biprod.fst ≫ α := by
   classical
@@ -125,11 +125,11 @@ theorem exists_isPerfect_lift_summand_spec (T : Set (Spec A)) (hT : IsClosed T)
     (hE : Stacks.DerivedQCoh.IsDQCoh (R := (Spec A).ringCatSheaf) E)
     (P : DerivedCategory U.toScheme.Modules)
     (hP : IsPerfect (X := U.toScheme.toRingedSpace) P)
-    (hPT : CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) P)
+    (hPT : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) P)
     (α : P ⟶ (derivedRestrict U.ι).obj E) :
     ∃ (R : DerivedCategory (Spec A).Modules) (β : R ⟶ E),
       IsPerfect (X := (Spec A).toRingedSpace) R ∧
-      CohomologySupportedOn (Spec A).ringCatSheaf T R ∧
+      AlgebraicGeometry.CohomologySupportedOn (Spec A).ringCatSheaf T R ∧
       ∃ (i : P ⟶ (derivedRestrict U.ι).obj R)
         (p : (derivedRestrict U.ι).obj R ⟶ P),
         i ≫ p = 𝟙 P ∧ i ≫ (derivedRestrict U.ι).map β = α := by

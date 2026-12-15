@@ -65,7 +65,7 @@ public theorem toStalk_comp_stalkHomAt_specMap {A B : Type u} [CommRing A] [Comm
     (φ : A →+* B) {q : PrimeSpectrum A} {p : PrimeSpectrum B}
     (hp : (Spec.map (CommRingCat.ofHom φ)) p = q) :
     StructureSheaf.toStalk A q ≫
-        CommRingCat.ofHom ((Spec.map (CommRingCat.ofHom φ)).stalkHomAt hp) =
+        CommRingCat.ofHom ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map (CommRingCat.ofHom φ)) hp)) =
       CommRingCat.ofHom φ ≫ StructureSheaf.toStalk B p := by
   have htop : ∀ (C : Type u) [CommRing C] (r : PrimeSpectrum C), StructureSheaf.toStalk C r =
       (Scheme.ΓSpecIso (CommRingCat.of C)).inv ≫
@@ -78,14 +78,14 @@ public theorem toStalk_comp_stalkHomAt_specMap {A B : Type u} [CommRing A] [Comm
     rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
     exact Scheme.ΓSpecIso_naturality (CommRingCat.ofHom φ)
   have hgerm : (Spec (CommRingCat.of A)).presheaf.germ ⊤ q trivial ≫
-      CommRingCat.ofHom ((Spec.map (CommRingCat.ofHom φ)).stalkHomAt hp) =
+      CommRingCat.ofHom ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map (CommRingCat.ofHom φ)) hp)) =
       (Spec.map (CommRingCat.ofHom φ)).appTop ≫
         (Spec (CommRingCat.of B)).presheaf.germ ⊤ p trivial := by
     subst hp
-    have hid : CommRingCat.ofHom ((Spec.map (CommRingCat.ofHom φ)).stalkHomAt
-        (rfl : (Spec.map (CommRingCat.ofHom φ)) p = (Spec.map (CommRingCat.ofHom φ)) p)) =
+    have hid : CommRingCat.ofHom ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map (CommRingCat.ofHom φ))
+        (rfl : (Spec.map (CommRingCat.ofHom φ)) p = (Spec.map (CommRingCat.ofHom φ)) p))) =
         (Spec.map (CommRingCat.ofHom φ)).stalkMap p := by
-      simp only [Scheme.Hom.stalkHomAt, TopCat.Presheaf.stalkCongr_hom,
+      simp only [AlgebraicGeometry.Scheme.Hom.stalkHomAt, TopCat.Presheaf.stalkCongr_hom,
         TopCat.Presheaf.stalkSpecializes_refl, Category.id_comp, CommRingCat.ofHom_hom]
     exact (congrArg (fun z => (Spec (CommRingCat.of A)).presheaf.germ ⊤
         ((Spec.map (CommRingCat.ofHom φ)) p) trivial ≫ z) hid).trans
@@ -151,8 +151,8 @@ public theorem exists_ringEquiv_adicCompletion_stalk_chartOriginPt
         (MvPowerSeries (Fin 2) A ⧸ Ideal.span
           {MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C h}),
       ∀ a : A, EP (algebraMap _ _
-          (((Spec.map (CommRingCat.ofHom (algebraMap A (nodalChartRing A h)))).stalkHomAt
-              (specMap_algebraMap_chartOriginPt A hh))
+          (((AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map (CommRingCat.ofHom (algebraMap A (nodalChartRing A h))))
+              (specMap_algebraMap_chartOriginPt A hh)))
             ((stalkClosedPointIso (CommRingCat.of A)).inv.hom a))) =
         algebraMap A (MvPowerSeries (Fin 2) A ⧸ Ideal.span
           {MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C h}) a := by
@@ -168,8 +168,8 @@ public theorem exists_ringEquiv_adicCompletion_stalk_chartOriginPt
       (IsLocalRing.map_ringEquiv_maximalIdeal Θ)
   refine ⟨Θc.trans E₁, fun a => ?_⟩
   have hkey : Θ
-      (((Spec.map (CommRingCat.ofHom (algebraMap A (nodalChartRing A h)))).stalkHomAt
-          (specMap_algebraMap_chartOriginPt A hh))
+      (((AlgebraicGeometry.Scheme.Hom.stalkHomAt (Spec.map (CommRingCat.ofHom (algebraMap A (nodalChartRing A h))))
+          (specMap_algebraMap_chartOriginPt A hh)))
         ((stalkClosedPointIso (CommRingCat.of A)).inv.hom a)) =
       algebraMap (nodalChartRing A h) (Localization.AtPrime (chartOrigin (maximalIdeal A) h))
         (algebraMap A (nodalChartRing A h) a) := by

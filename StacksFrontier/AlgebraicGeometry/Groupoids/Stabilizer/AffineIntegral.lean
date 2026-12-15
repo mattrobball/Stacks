@@ -31,9 +31,10 @@ integral over its subring of invariant functions `AlgebraicGeometry.invariantRin
 * [Stacks Project, Tag 03BJ](https://stacks.math.columbia.edu/tag/03BJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 noncomputable section
 
@@ -414,3 +415,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

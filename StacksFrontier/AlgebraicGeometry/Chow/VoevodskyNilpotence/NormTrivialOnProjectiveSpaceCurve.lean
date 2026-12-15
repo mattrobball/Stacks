@@ -43,7 +43,7 @@ Nothing about `H` or `π` is used beyond finite local freeness of constant rank.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules Stacks.Hilbert
 
 universe u
@@ -56,9 +56,9 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of
 smooth relative curve. -/
 def pointIdealClass (f : X ⟶ Spec (CommRingCat.of k)) [IsSeparated f]
     [SmoothOfRelativeDimension 1 f] (t : Spec (CommRingCat.of k) ⟶ X) (ht : t ≫ f = 𝟙 _) :
-    X.picardGroup :=
-  X.picardClass (negativeTwist' t.ker) (isInvertible_negativeTwist' _
-    (isEffectiveCartierDivisor_ker_section t ht))
+    (AlgebraicGeometry.Scheme.picardGroup X) :=
+  (AlgebraicGeometry.Scheme.picardClass X (negativeTwist' t.ker) (isInvertible_negativeTwist' _
+    (isEffectiveCartierDivisor_ker_section t ht)))
 
 variable {P Q : Scheme.{u}}
 
@@ -66,7 +66,7 @@ variable {P Q : Scheme.{u}}
 projection to `T` on the second. -/
 def curveFamilyMap (f : X ⟶ Spec (CommRingCat.of k)) (π : P ⟶ Q)
     (sQ : Q ⟶ Spec (CommRingCat.of k)) (g : P ⟶ X) (hg : g ≫ f = π ≫ sQ) :
-    pullback (pullback.snd f sQ) π ⟶ pullback f f :=
+    Limits.pullback (pullback.snd f sQ) π ⟶ Limits.pullback f f :=
   pullback.lift (pullback.snd _ π ≫ g) (pullback.fst _ π ≫ pullback.fst f sQ) (by
     rw [Category.assoc, hg, ← Category.assoc, ← pullback.condition, Category.assoc,
       Category.assoc, pullback.condition])
@@ -108,9 +108,9 @@ variable [IsSeparated f] [SmoothOfRelativeDimension 1 f]
 `𝒪_{X × X}(Δ) ⊗ pr₁^*𝒪_X(-x')`. -/
 def curveFamilyClass (f : X ⟶ Spec (CommRingCat.of k)) [IsSeparated f]
     [SmoothOfRelativeDimension 1 f] (x' : Spec (CommRingCat.of k) ⟶ X) (hx' : x' ≫ f = 𝟙 _) :
-    (pullback f f).picardGroup :=
+    (AlgebraicGeometry.Scheme.picardGroup (Limits.pullback f f)) :=
   pullbackPicardHom (pullback.fst f f) (pointIdealClass f x' hx') -
-    (pullback f f).picardClass (negativeTwist' (diagonalIdeal f))
+    (AlgebraicGeometry.Scheme.picardClass (Limits.pullback f f)) (negativeTwist' (diagonalIdeal f))
       (isInvertible_negativeTwist' _ (isEffectiveCartierDivisor_diagonalIdeal f))
 
 /-- **The fibres of the source's family**: over a point `t` the class of the family is
@@ -127,13 +127,13 @@ theorem pullbackPicardHom_fibreAt_curveFamilyClass (x' : Spec (CommRingCat.of k)
 /-- `𝒪_X(x - x')` exists: there is an invertible module on `X` of class `[ℐ_{x'}] - [ℐ_x]`. -/
 theorem exists_isInvertible_picardClass_eq_pointIdealClass_sub
     (x x' : Spec (CommRingCat.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
-    ∃ (L : X.Modules) (hL : IsInvertible X.presheaf X.ringCatIsSheaf L),
-      X.picardClass L hL = pointIdealClass f x' hx' - pointIdealClass f x hx :=
-  exists_picardClass_eq X.presheaf X.ringCatIsSheaf _
+    ∃ (L : X.Modules) (hL : IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L),
+      (AlgebraicGeometry.Scheme.picardClass X L hL) = pointIdealClass f x' hx' - pointIdealClass f x hx :=
+  exists_picardClass_eq X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _
 
 end Separated
 
-variable [IsCurve k f] [SmoothOfRelativeDimension 1 f]
+variable [AlgebraicGeometry.IsCurve k f] [SmoothOfRelativeDimension 1 f]
 
 /-- **The norm sheaf is trivial on projective space, for the source's family on a smooth
 curve.** Let `X` be a smooth curve over a field `k`, `x, x'` two `k`-points, and `ℒ` an
@@ -142,11 +142,11 @@ and `π : P ⟶ Q` finite locally free of rank `d > 0`, compatibly over `k`. The
 `j : ℙᵐ_k ⟶ Q` over `k`, `j^*Norm_π(g^*ℒ)` is trivial. -/
 theorem pullbackPicardClass_normInvertible_eq_zero_of_curve
     (x x' : Spec (CommRingCat.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _)
-    (L : X.Modules) (hL : IsInvertible X.presheaf X.ringCatIsSheaf L)
-    (hLc : X.picardClass L hL = pointIdealClass f x' hx' - pointIdealClass f x hx)
+    (L : X.Modules) (hL : IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
+    (hLc : (AlgebraicGeometry.Scheme.picardClass X L hL) = pointIdealClass f x' hx' - pointIdealClass f x hx)
     (π : P ⟶ Q) (d : ℕ) [Morphisms.IsFiniteLocallyFreeOfRank π d] (hd : 0 < d) (m : ℕ)
     (sQ : Q ⟶ Spec (CommRingCat.of k)) (g : P ⟶ X) (hg : g ≫ f = π ≫ sQ)
-    (j : projectiveSpaceOverRing m (CommRingCat.of k) ⟶ Q)
+    (j : AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k) ⟶ Q)
     (hj : j ≫ sQ = projectiveSpaceStructure m (Spec (CommRingCat.of k))) :
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
     haveI := hL
@@ -159,7 +159,7 @@ theorem pullbackPicardClass_normInvertible_eq_zero_of_curve
   have := hL
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   have hcl := fun (t : Spec (CommRingCat.of k) ⟶ X) (ht : t ≫ f = 𝟙 _) =>
-    IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f (isClosed_singleton_section t ht)
+    AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f (isClosed_singleton_section t ht)
   have := hcl x hx
   have := hcl x' hx'
   have : IsDomain (X.presheaf.stalk (genericPoint X)) :=
@@ -195,13 +195,13 @@ every projective space mapping to `Sⁿ(X)`.** Let `X` be a smooth curve over a 
 every `m` and every morphism `j : ℙᵐ_k ⟶ H` over `k`, `j^*Norm_π(ℒ_{i₀})` is trivial. -/
 theorem pullbackPicardClass_normInvertible_fibrePower_eq_zero
     (x x' : Spec (CommRingCat.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _)
-    (L : X.Modules) (hL : IsInvertible X.presheaf X.ringCatIsSheaf L)
-    (hLc : X.picardClass L hL = pointIdealClass f x' hx' - pointIdealClass f x hx)
+    (L : X.Modules) (hL : IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
+    (hLc : (AlgebraicGeometry.Scheme.picardClass X L hL) = pointIdealClass f x' hx' - pointIdealClass f x hx)
     {n : ℕ} (i₀ : Fin n) {H : Scheme.{u}} (sH : H ⟶ Spec (CommRingCat.of k))
     (π : (∏ᶜ fun _ : Fin n => Over.mk f).left ⟶ H)
     [Morphisms.IsFiniteLocallyFreeOfRank π n.factorial]
     (hπ : π ≫ sH = (∏ᶜ fun _ : Fin n => Over.mk f).hom) (m : ℕ)
-    (j : projectiveSpaceOverRing m (CommRingCat.of k) ⟶ H)
+    (j : AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k) ⟶ H)
     (hj : j ≫ sH = projectiveSpaceStructure m (Spec (CommRingCat.of k))) :
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π n.factorial
     haveI := hL
@@ -220,16 +220,16 @@ theorem pullbackPicardClass_normInvertible_fibrePower_eq_zero
 under the hypotheses of `Stacks.Divisors.pullbackPicardClass_normInvertible_fibrePower_eq_zero`. -/
 theorem isTrivial_pullback_normInvertible_fibrePower
     (x x' : Spec (CommRingCat.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _)
-    (L : X.Modules) (hL : IsInvertible X.presheaf X.ringCatIsSheaf L)
-    (hLc : X.picardClass L hL = pointIdealClass f x' hx' - pointIdealClass f x hx)
+    (L : X.Modules) (hL : IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
+    (hLc : (AlgebraicGeometry.Scheme.picardClass X L hL) = pointIdealClass f x' hx' - pointIdealClass f x hx)
     {n : ℕ} (i₀ : Fin n) {H : Scheme.{u}} (sH : H ⟶ Spec (CommRingCat.of k))
     (π : (∏ᶜ fun _ : Fin n => Over.mk f).left ⟶ H)
     [Morphisms.IsFiniteLocallyFreeOfRank π n.factorial]
     (hπ : π ≫ sH = (∏ᶜ fun _ : Fin n => Over.mk f).hom) (m : ℕ)
-    (j : projectiveSpaceOverRing m (CommRingCat.of k) ⟶ H)
+    (j : AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k) ⟶ H)
     (hj : j ≫ sH = projectiveSpaceStructure m (Spec (CommRingCat.of k))) :
-    IsTrivial (projectiveSpaceOverRing m (CommRingCat.of k)).presheaf
-      (projectiveSpaceOverRing m (CommRingCat.of k)).ringCatIsSheaf
+    IsTrivial (AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k)).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k)))
       ((modulePullback j.toLRSHom.toShHom).obj
         (normInvertible π
           (finiteLocallyFreeNormOfRank π n.factorial n.factorial_pos).val.toMorphismNormMap

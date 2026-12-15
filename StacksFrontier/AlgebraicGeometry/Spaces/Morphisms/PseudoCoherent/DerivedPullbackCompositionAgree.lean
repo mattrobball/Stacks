@@ -47,16 +47,18 @@ pullbacks.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_smallEtaleRingedToposHomComp
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D]
 
@@ -65,13 +67,13 @@ adjoints.**  For `F ⊣ G`, `F' ⊣ G'` and `e : G ≅ G'`, comparing `F ⊣ G'`
 `F' ⊣ G'` is the same as comparing `F ⊣ G` with `F' ⊣ G` (through `e⁻¹`). -/
 theorem leftAdjointUniq_ofNatIsoRight_eq_ofNatIsoRight_symm {F F' : C ⥤ D} {G G' : D ⥤ C}
     (adj1 : F ⊣ G) (adj2 : F' ⊣ G') (e : G ≅ G') :
-    leftAdjointUniq (adj1.ofNatIsoRight e) adj2 =
-      leftAdjointUniq adj1 (adj2.ofNatIsoRight e.symm) := by
+    Adjunction.leftAdjointUniq (adj1.ofNatIsoRight e) adj2 =
+      Adjunction.leftAdjointUniq adj1 (adj2.ofNatIsoRight e.symm) := by
   ext x
   apply (adj1.homEquiv _ _).injective
-  rw [homEquiv_leftAdjointUniq_hom_app]
-  have h := homEquiv_leftAdjointUniq_hom_app (adj1.ofNatIsoRight e) adj2 x
-  simp only [ofNatIsoRight, Adjunction.homEquiv_unit, NatTrans.comp_app,
+  rw [Adjunction.homEquiv_leftAdjointUniq_hom_app]
+  have h := Adjunction.homEquiv_leftAdjointUniq_hom_app (adj1.ofNatIsoRight e) adj2 x
+  simp only [Adjunction.ofNatIsoRight, Adjunction.homEquiv_unit, NatTrans.comp_app,
     Functor.whiskerLeft_app, Iso.symm_hom] at h ⊢
   rw [← h, Category.assoc, Category.assoc, ← e.hom.naturality_assoc, Iso.hom_inv_id_app,
     Category.comp_id]
@@ -79,12 +81,13 @@ theorem leftAdjointUniq_ofNatIsoRight_eq_ofNatIsoRight_symm {F F' : C ⥤ D} {G 
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The two comparisons of direct images along a composite agree**:
@@ -105,7 +108,7 @@ theorem pullbackModulesCompTransport_eq_compTwoIso (f : X ⟶ Y) (g : Y ⟶ Z) :
     pullbackModulesCompTransport B S hS f g =
       (smallEtaleRingedToposHom_compTwoIso B S hS f g).pullbackModulesIso := by
   unfold pullbackModulesCompTransport RingedToposHom.TwoIso.pullbackModulesIso
-  rw [Adjunction.leftAdjointUniq_ofNatIsoRight_eq_ofNatIsoRight_symm,
+  rw [CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_eq_ofNatIsoRight_symm,
     pushforwardModulesCompTransport_eq_compTwoIso]
 
 /-- **The two composition isomorphisms of derived pullback agree.** -/
@@ -156,3 +159,4 @@ theorem smallEtaleDerivedModulePullbackSquareIso_inv_app_eq {X' Y' : AlgebraicSp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

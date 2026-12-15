@@ -96,7 +96,7 @@ its own preimage under `f.app W'`, which agrees with the unit map on sections ov
 contained in `U`. -/
 theorem surjective_stalkLinearMap_structureUnitHom {X' X : Scheme.{u}} (f : X' ⟶ X)
     (U : X.Opens) [IsIso (f ∣_ U)] {x : X} (hx : x ∈ U) :
-    Function.Surjective (AlgebraicGeometry.stalkLinearMap
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap
       (unitModule X) (AlgebraSheaf.underlyingModule (pushforwardAlgebra f))
       (structureUnitHom f) x) := by
   intro t
@@ -115,7 +115,7 @@ theorem surjective_stalkLinearMap_structureUnitHom {X' X : Scheme.{u}} (f : X' �
   set a' : X.presheaf.obj (op W') := CategoryTheory.inv (f.app W') s'
   have hfa' : f.app W' a' = s' := IsIso.inv_hom_id_apply (f.app W') s'
   refine ⟨(unitModule X).presheaf.germ W' x hxW' a', ?_⟩
-  rw [stalkLinearMap_germ (unitModule X) (AlgebraSheaf.underlyingModule (pushforwardAlgebra f))
+  rw [AlgebraicGeometry.stalkLinearMap_germ (unitModule X) (AlgebraSheaf.underlyingModule (pushforwardAlgebra f))
     (structureUnitHom f) W' x hxW' a']
   have hcomp : (structureUnitHom f).val.app (op W') a' =
       (AlgebraSheaf.structureMap (pushforwardAlgebra f)).hom.app (op W') a' :=
@@ -131,8 +131,8 @@ public theorem isZero_stalk_cokernel_structureUnitHom {X' X : Scheme.{u}} (f : X
     (U : X.Opens) [IsIso (f ∣_ U)] {x : X} (hx : x ∈ U) :
     IsZero ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).obj
       (cokernel (structureUnitHom f))) :=
-  (Scheme.Modules.notMem_supp_iff_isZero_stalk (cokernel (structureUnitHom f)) x).mp
-    ((Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel
+  (AlgebraicGeometry.Scheme.Modules.notMem_supp_iff_isZero_stalk (cokernel (structureUnitHom f)) x).mp
+    ((AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel
       (structureUnitHom f) x).mp (surjective_stalkLinearMap_structureUnitHom f U hx))
 
 end Stacks.GlueSquishFactor

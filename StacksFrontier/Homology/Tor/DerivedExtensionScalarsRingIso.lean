@@ -105,9 +105,10 @@ search does not unfold.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 noncomputable section
@@ -141,7 +142,7 @@ def mapDerivedCategoryAdjunction
   letI : CatCommSq (G.mapHomologicalComplex (ComplexShape.up ℤ))
       DerivedCategory.Q DerivedCategory.Q G.mapDerivedCategory :=
     ⟨G.mapDerivedCategoryFactors.symm⟩
-  exact (adj.mapHomologicalComplex (ComplexShape.up ℤ)).localization
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).localization
     DerivedCategory.Q (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
     DerivedCategory.Q (HomologicalComplex.quasiIso D (ComplexShape.up ℤ)) _ _
 
@@ -558,3 +559,4 @@ end StacksDraft.DerivedRingIso
 end
 
 end
+end Stacks

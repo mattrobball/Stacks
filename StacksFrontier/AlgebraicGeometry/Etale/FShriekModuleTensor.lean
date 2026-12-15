@@ -251,47 +251,47 @@ namespace AlgebraicGeometry.SmallEtale
 
 universe u v r
 
-attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
 
 section Vocabulary
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] {X Y : B.Scheme} (f : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] {X Y : B.Scheme} (f : X ⟶ Y)
 
 /-- **The inverse image `f^{-1}` of sheaves of `Λ`-modules on the small étale sites** along a
 morphism of a big étale site: the sheaf pullback along small étale base change. This is the
 `Λ`-linear companion of `AlgebraicGeometry.SmallEtale.abPullback`. -/
-public def modPullback : ModuleSheaf.{u, v, r} B Y Λ ⥤ ModuleSheaf.{u, v, r} B X Λ :=
-  (smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) v r} Λ)
-    (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modPullback : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B Y Λ ⥤ Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ :=
+  (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) v r} Λ)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
 
 /-- The inverse image of sheaves of `Λ`-modules is left adjoint to the direct image. -/
-public def modPullbackAdjunction :
-    modPullback.{u, v, r} B Λ f ⊣
-      (smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v r} Λ)
-        (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property) :=
-  (smallEtaleBaseChange B f).sheafAdjunctionContinuous (ModuleCat.{max (u + 1) v r} Λ)
-    (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modPullbackAdjunction :
+    Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, r} B Λ f ⊣
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v r} Λ)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) :=
+  (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafAdjunctionContinuous (ModuleCat.{max (u + 1) v r} Λ)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
 
 /-- **The stalk at a geometric point of a sheaf of `Λ`-modules**, formed as the fibre of the
 point of the small étale site with coefficients in `Λ`-modules. -/
-public abbrev modStalkFunctor (S : B.Scheme) (s : GeometricPoint S.obj) :
-    ModuleSheaf.{u, v, r} B S Λ ⥤ ModuleCat.{max (u + 1) v r} Λ :=
-  (geometricPointSitePoint B S.obj S.property s).sheafFiber
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor (S : B.Scheme) (s : Stacks.AlgebraicGeometry.GeometricPoint S.obj) :
+    Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B S Λ ⥤ ModuleCat.{max (u + 1) v r} Λ :=
+  (Stacks.AlgebraicGeometry.geometricPointSitePoint B S.obj S.property s).sheafFiber
 
 /-- **Stacks 03Q1 for these coefficients.** The stalk of the inverse image `f^{-1}G` at a
 geometric point `x̄` of `X` is the stalk of `G` at the image of `x̄`, naturally in `G`. -/
-public def modPullbackStalkIso (x : GeometricPoint X.obj) :
-    modPullback.{u, v, r} B Λ f ⋙ modStalkFunctor.{u, v, r} B Λ X x ≅
-      modStalkFunctor.{u, v, r} B Λ Y (x.map (B.inclusion.map f)) := by
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modPullbackStalkIso (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj) :
+    Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, r} B Λ f ⋙ Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, r} B Λ X x ≅
+      Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, r} B Λ Y (x.map (B.inclusion.map f)) := by
   letI : HasProducts.{u} (ModuleCat.{max (u + 1) v r} Λ) :=
     ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
-  exact smallEtalePullbackSheafFiberIso B f x (ModuleCat.{max (u + 1) v r} Λ)
+  exact Stacks.AlgebraicGeometry.smallEtalePullbackSheafFiberIso B f x (ModuleCat.{max (u + 1) v r} Λ)
 
 /-- **The two `Λ`-module structures on an étale stalk agree.** The stalk of
 `StacksFrontier.AlgebraicGeometry.Etale.FShriekModuleStalkDecomposition`, the abelian étale stalk
 with the `Λ`-action from functoriality, is the fibre formed in `Λ`-modules. -/
-public def moduleEtaleStalkIso (S : B.Scheme) (s : GeometricPoint S.obj) :
-    moduleEtaleStalkFunctor.{u, v, r} B Λ S s ≅ modStalkFunctor.{u, v, r} B Λ S s := by
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkIso (S : B.Scheme) (s : Stacks.AlgebraicGeometry.GeometricPoint S.obj) :
+    Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkFunctor.{u, v, r} B Λ S s ≅ Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, r} B Λ S s := by
   letI : PreservesColimits
       (forget₂ (ModuleCat.{max (u + 1) v r} Λ) AddCommGrpCat.{max (u + 1) v r}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{max (u + 1) v r, r,
@@ -303,7 +303,7 @@ public def moduleEtaleStalkIso (S : B.Scheme) (s : GeometricPoint S.obj) :
       (forget₂ (ModuleCat.{max (u + 1) v r} Λ) AddCommGrpCat.{max (u + 1) v r}) :=
     ⟨fun _ => inferInstance⟩
   exact Stacks.ModuleCatLift.valueLiftSheafFiberNatIso.{max (u + 1) v r} Λ
-    (SmallEtale.topology B S.obj S.property) (geometricPointSitePoint B S.obj S.property s)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.geometricPointSitePoint B S.obj S.property s)
 
 variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
 
@@ -312,41 +312,41 @@ variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclus
 `Λ`-modules, naturally in `F`. This is the decomposition
 `AlgebraicGeometry.SmallEtale.moduleFShriekStalkNatIso` of the `Λ`-module form of Stacks 0F5F,
 transported along `moduleEtaleStalkIso`. -/
-public def modShriekStalkIso (s : GeometricPoint Y.obj) :
-    fShriekMod.{u, v, r} B Λ f ⋙ modStalkFunctor.{u, v, r} B Λ Y s ≅
-      moduleFiberStalks.{u, v, r} B Λ f s :=
-  Functor.isoWhiskerLeft (fShriekMod.{u, v, r} B Λ f)
-      (moduleEtaleStalkIso.{u, v, r} B Λ Y s).symm ≪≫
-    moduleFShriekStalkNatIso.{u, v, r} B Λ f s
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modShriekStalkIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj) :
+    Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f ⋙ Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, r} B Λ Y s ≅
+      Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, r} B Λ f s :=
+  Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f)
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkIso.{u, v, r} B Λ Y s).symm ≪≫
+    Stacks.AlgebraicGeometry.SmallEtale.moduleFShriekStalkNatIso.{u, v, r} B Λ f s
 
 /-- **The direct sum of the fibre-functor stalks over the geometric fibre**, the `Λ`-module
 `⊕_{f(x̄) = ȳ} F_x̄` with the stalks formed as fibres of points of the site with coefficients in
 `Λ`-modules. -/
-public abbrev modFiberStalks (s : GeometricPoint Y.obj) (F : ModuleSheaf.{u, v, r} B X Λ) :
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.modFiberStalks (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj) (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ) :
     ModuleCat.{max (u + 1) v r} Λ :=
-  ModuleCat.of Λ (⨁ x : GeometricFiberPoint B f s,
-    ((modStalkFunctor.{u, v, r} B Λ X (x.toGeometricPoint B f s)).obj F : Type _))
+  ModuleCat.of Λ (⨁ x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s,
+    ((Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, r} B Λ X (x.toGeometricPoint B f s)).obj F : Type _))
 
 /-- `AlgebraicGeometry.SmallEtale.moduleFiberStalks` is the direct sum of the fibre-functor
 stalks: the two differ only in which of the two equal `Λ`-module structures on a stalk each
 summand carries, and `moduleEtaleStalkIso` identifies those. -/
-public def moduleFiberStalksIso (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, r} B X Λ) :
-    (moduleFiberStalks.{u, v, r} B Λ f s).obj F ≅ modFiberStalks.{u, v, r} B Λ f s F :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalksIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, r} B Λ f s).obj F ≅ Stacks.AlgebraicGeometry.SmallEtale.modFiberStalks.{u, v, r} B Λ f s F :=
   (DirectSum.congrLinearEquiv (R := Λ)
-    (N := fun x : GeometricFiberPoint B f s =>
-      ((moduleEtaleStalkFunctor.{u, v, r} B Λ X (x.toGeometricPoint B f s)).obj F : Type _))
-    (P := fun x : GeometricFiberPoint B f s =>
-      ((modStalkFunctor.{u, v, r} B Λ X (x.toGeometricPoint B f s)).obj F : Type _))
+    (N := fun x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s =>
+      ((Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkFunctor.{u, v, r} B Λ X (x.toGeometricPoint B f s)).obj F : Type _))
+    (P := fun x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s =>
+      ((Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, r} B Λ X (x.toGeometricPoint B f s)).obj F : Type _))
     fun x =>
-      ((moduleEtaleStalkIso.{u, v, r} B Λ X (x.toGeometricPoint B f s)).app F).toLinearEquiv
+      ((Stacks.AlgebraicGeometry.SmallEtale.moduleEtaleStalkIso.{u, v, r} B Λ X (x.toGeometricPoint B f s)).app F).toLinearEquiv
       ).toModuleIso
 
 end Vocabulary
 
 section Tensor
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ]
   {X Y : B.Scheme} (f : X ⟶ Y)
 
 /-- **The tensor product `⊗_Λ` of sheaves of `Λ`-modules on a small étale site.** This is the
@@ -354,19 +354,19 @@ monoidal structure of `CategoryTheory.Sheaf.monoidalCategory`: the sheafificatio
 `V ↦ F(V) ⊗_Λ G(V)`. It is not a global instance, as in Mathlib, so a consumer activates it
 with `attribute [local instance]`. -/
 @[instance_reducible]
-public def moduleSheafMonoidal (S : B.Scheme) :
-    MonoidalCategory (ModuleSheaf.{u, v, max (u + 1) v} B S Λ) :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleSheafMonoidal (S : B.Scheme) :
+    MonoidalCategory (Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B S Λ) :=
   Sheaf.monoidalCategory _ _
 
-attribute [local instance] moduleSheafMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
 
 /-- **The stalk functor is monoidal.** The tensor product of `Λ`-modules commutes with the
 filtered colimits computing a stalk — tensoring with a fixed module has a right adjoint,
 `Λ`-modules being monoidal closed — so the fibre of the point of the site attached to a
 geometric point is a monoidal functor. -/
 @[instance_reducible]
-public def modStalkMonoidal (S : B.Scheme) (s : GeometricPoint S.obj) :
-    (modStalkFunctor.{u, v, max (u + 1) v} B Λ S s).Monoidal := by
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modStalkMonoidal (S : B.Scheme) (s : Stacks.AlgebraicGeometry.GeometricPoint S.obj) :
+    (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ S s).Monoidal := by
   letI : HasProducts.{u} (ModuleCat.{max (u + 1) v} Λ) :=
     ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
   letI : ∀ M : ModuleCat.{max (u + 1) v} Λ,
@@ -377,16 +377,16 @@ public def modStalkMonoidal (S : B.Scheme) (s : GeometricPoint S.obj) :
     ⟨fun _ => { preservesColimit := inferInstance }⟩
   infer_instance
 
-attribute [local instance] modStalkMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.modStalkMonoidal
 
 /-- **The stalk of a tensor product is the tensor product of the stalks**,
 `F_x̄ ⊗_Λ G_x̄ ≅ (F ⊗_Λ G)_x̄`. -/
-public def modStalkTensorIso (S : B.Scheme) (s : GeometricPoint S.obj)
-    (F G : ModuleSheaf.{u, v, max (u + 1) v} B S Λ) :
-    (modStalkFunctor.{u, v, max (u + 1) v} B Λ S s).obj F ⊗
-        (modStalkFunctor.{u, v, max (u + 1) v} B Λ S s).obj G ≅
-      (modStalkFunctor.{u, v, max (u + 1) v} B Λ S s).obj (F ⊗ G) :=
-  Functor.Monoidal.μIso (modStalkFunctor.{u, v, max (u + 1) v} B Λ S s) F G
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modStalkTensorIso (S : B.Scheme) (s : Stacks.AlgebraicGeometry.GeometricPoint S.obj)
+    (F G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B S Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ S s).obj F ⊗
+        (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ S s).obj G ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ S s).obj (F ⊗ G) :=
+  Functor.Monoidal.μIso (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ S s) F G
 
 section Shriek
 
@@ -394,95 +394,95 @@ variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclus
 
 /-- **The left-hand side of the projection formula, on a stalk.** The stalk at a geometric point
 `ȳ` of `Y` of `f_!F ⊗_Λ G` is `(⊕_{f(x̄) = ȳ} F_x̄) ⊗_Λ G_ȳ`. -/
-public def modShriekTensorStalkIso (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj
-        ((fShriekMod.{u, v, max (u + 1) v} B Λ f).obj F ⊗ G) ≅
-      (moduleFiberStalks.{u, v, max (u + 1) v} B Λ f s).obj F ⊗
-        (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G :=
-  (modStalkTensorIso.{u, v} B Λ Y s ((fShriekMod.{u, v, max (u + 1) v} B Λ f).obj F) G).symm ≪≫
-    tensorIso ((modShriekStalkIso.{u, v, max (u + 1) v} B Λ f s).app F) (Iso.refl _)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modShriekTensorStalkIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, max (u + 1) v} B Λ f).obj F ⊗ G) ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, max (u + 1) v} B Λ f s).obj F ⊗
+        (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G :=
+  (Stacks.AlgebraicGeometry.SmallEtale.modStalkTensorIso.{u, v} B Λ Y s ((Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, max (u + 1) v} B Λ f).obj F) G).symm ≪≫
+    tensorIso ((Stacks.AlgebraicGeometry.SmallEtale.modShriekStalkIso.{u, v, max (u + 1) v} B Λ f s).app F) (Iso.refl _)
 
 /-- **The right-hand side of the projection formula, on a stalk.** The stalk at a geometric
 point `ȳ` of `Y` of `f_!(F ⊗_Λ f^{-1}G)` is `⊕_{f(x̄) = ȳ} (F ⊗_Λ f^{-1}G)_x̄`. -/
-public def modShriekPullbackTensorStalkIso (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj
-        ((fShriekMod.{u, v, max (u + 1) v} B Λ f).obj
-          (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) ≅
-      (moduleFiberStalks.{u, v, max (u + 1) v} B Λ f s).obj
-        (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
-  (modShriekStalkIso.{u, v, max (u + 1) v} B Λ f s).app
-    (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modShriekPullbackTensorStalkIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, max (u + 1) v} B Λ f).obj
+          (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalks.{u, v, max (u + 1) v} B Λ f s).obj
+        (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
+  (Stacks.AlgebraicGeometry.SmallEtale.modShriekStalkIso.{u, v, max (u + 1) v} B Λ f s).app
+    (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
 
 end Shriek
 
 /-- **Tensoring distributes over the direct sum of stalks over the geometric fibre**,
 `(⊕_{f(x̄) = ȳ} F_x̄) ⊗_Λ N ≅ ⊕_{f(x̄) = ȳ} (F_x̄ ⊗_Λ N)`. This is the lower arrow of the stalk
 comparison square of the projection formula. -/
-public def modFiberStalksTensorIso (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ) (N : ModuleCat.{max (u + 1) v} Λ) :
-    modFiberStalks.{u, v, max (u + 1) v} B Λ f s F ⊗ N ≅
-      ModuleCat.of Λ (⨁ x : GeometricFiberPoint B f s,
-        (((modStalkFunctor.{u, v, max (u + 1) v} B Λ X
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modFiberStalksTensorIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ) (N : ModuleCat.{max (u + 1) v} Λ) :
+    Stacks.AlgebraicGeometry.SmallEtale.modFiberStalks.{u, v, max (u + 1) v} B Λ f s F ⊗ N ≅
+      ModuleCat.of Λ (⨁ x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s,
+        (((Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ X
           (x.toGeometricPoint B f s)).obj F ⊗ N : ModuleCat.{max (u + 1) v} Λ) : Type _)) := by
-  letI : DecidableEq (GeometricFiberPoint B f s) := Classical.decEq _
+  letI : DecidableEq (Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s) := Classical.decEq _
   exact (TensorProduct.directSumLeft Λ Λ
-    (fun x : GeometricFiberPoint B f s =>
-      ((modStalkFunctor.{u, v, max (u + 1) v} B Λ X
+    (fun x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s =>
+      ((Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ X
         (x.toGeometricPoint B f s)).obj F : Type _))
     ((N : Type _))).toModuleIso
 
 /-- **Stacks 03Q1 above a point of the geometric fibre, with coefficients in `Λ`-modules.** The
 stalk of `G` at a geometric point `ȳ` of `Y` is the stalk of `f^{-1}G` at a point `x̄` of the
 geometric fibre of `f` above `ȳ`. -/
-public def stalkPullbackFiberIso (s : GeometricPoint Y.obj)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (x : GeometricFiberPoint B f s) :
-    (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G ≅
-      (modStalkFunctor.{u, v, max (u + 1) v} B Λ X (x.toGeometricPoint B f s)).obj
-        ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
-  eqToIso (congrArg (fun t => (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y t).obj G)
-      (toGeometricPoint_map B f s x).symm) ≪≫
-    ((modPullbackStalkIso.{u, v, max (u + 1) v} B Λ f
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.stalkPullbackFiberIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s) :
+    (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ X (x.toGeometricPoint B f s)).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
+  eqToIso (congrArg (fun t => (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y t).obj G)
+      (Stacks.AlgebraicGeometry.SmallEtale.toGeometricPoint_map B f s x).symm) ≪≫
+    ((Stacks.AlgebraicGeometry.SmallEtale.modPullbackStalkIso.{u, v, max (u + 1) v} B Λ f
       (x.toGeometricPoint B f s)).app G).symm
 
 /-- **The summand of the stalk comparison of the projection formula** indexed by a point `x̄` of
 the geometric fibre: `F_x̄ ⊗_Λ G_ȳ ≅ (F ⊗_Λ f^{-1}G)_x̄`. -/
-public def stalkFiberSummandIso (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (x : GeometricFiberPoint B f s) :
-    (modStalkFunctor.{u, v, max (u + 1) v} B Λ X (x.toGeometricPoint B f s)).obj F ⊗
-        (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G ≅
-      (modStalkFunctor.{u, v, max (u + 1) v} B Λ X (x.toGeometricPoint B f s)).obj
-        (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
-  tensorIso (Iso.refl _) (stalkPullbackFiberIso.{u, v} B Λ f s G x) ≪≫
-    modStalkTensorIso.{u, v} B Λ X (x.toGeometricPoint B f s) F
-      ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.stalkFiberSummandIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) (x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s) :
+    (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ X (x.toGeometricPoint B f s)).obj F ⊗
+        (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ X (x.toGeometricPoint B f s)).obj
+        (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
+  tensorIso (Iso.refl _) (Stacks.AlgebraicGeometry.SmallEtale.stalkPullbackFiberIso.{u, v} B Λ f s G x) ≪≫
+    Stacks.AlgebraicGeometry.SmallEtale.modStalkTensorIso.{u, v} B Λ X (x.toGeometricPoint B f s) F
+      ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
 
 /-- The summandwise comparison of `stalkFiberSummandIso`, assembled over the geometric fibre:
 `⊕_{f(x̄) = ȳ} (F_x̄ ⊗_Λ G_ȳ) ≅ ⊕_{f(x̄) = ȳ} (F ⊗_Λ f^{-1}G)_x̄`. -/
-public def modFiberStalksSummandsIso (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    ModuleCat.of Λ (⨁ x : GeometricFiberPoint B f s,
-        (((modStalkFunctor.{u, v, max (u + 1) v} B Λ X
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modFiberStalksSummandsIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    ModuleCat.of Λ (⨁ x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s,
+        (((Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ X
           (x.toGeometricPoint B f s)).obj F ⊗
-            (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G :
+            (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G :
               ModuleCat.{max (u + 1) v} Λ) : Type _)) ≅
-      modFiberStalks.{u, v, max (u + 1) v} B Λ f s
-        (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
+      Stacks.AlgebraicGeometry.SmallEtale.modFiberStalks.{u, v, max (u + 1) v} B Λ f s
+        (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) :=
   (DirectSum.congrLinearEquiv (R := Λ)
-    (N := fun x : GeometricFiberPoint B f s =>
-      (((modStalkFunctor.{u, v, max (u + 1) v} B Λ X
+    (N := fun x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s =>
+      (((Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ X
         (x.toGeometricPoint B f s)).obj F ⊗
-          (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G :
+          (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G :
             ModuleCat.{max (u + 1) v} Λ) : Type _))
-    (P := fun x : GeometricFiberPoint B f s =>
-      ((modStalkFunctor.{u, v, max (u + 1) v} B Λ X (x.toGeometricPoint B f s)).obj
-        (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G) : Type _))
-    fun x => (stalkFiberSummandIso.{u, v} B Λ f s F G x).toLinearEquiv).toModuleIso
+    (P := fun x : Stacks.AlgebraicGeometry.SmallEtale.GeometricFiberPoint B f s =>
+      ((Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ X (x.toGeometricPoint B f s)).obj
+        (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) : Type _))
+    fun x => (Stacks.AlgebraicGeometry.SmallEtale.stalkFiberSummandIso.{u, v} B Λ f s F G x).toLinearEquiv).toModuleIso
 
 section Shriek2
 
@@ -499,22 +499,22 @@ point of the fibre is the stalk of `G` at `ȳ`.
 This is a part of [Stacks, Tag 0GKF] and not that tag: the comparison map of *sheaves* is not
 constructed, and an isomorphism of stalks not known to come from a morphism of sheaves does not
 make the two sheaves isomorphic. -/
-public def modShriekProjectionStalkIso (s : GeometricPoint Y.obj)
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
-    (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj
-        ((fShriekMod.{u, v, max (u + 1) v} B Λ f).obj F ⊗ G) ≅
-      (modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj
-        ((fShriekMod.{u, v, max (u + 1) v} B Λ f).obj
-          (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) :=
-  modShriekTensorStalkIso.{u, v} B Λ f s F G ≪≫
-    tensorIso (moduleFiberStalksIso.{u, v, max (u + 1) v} B Λ f s F) (Iso.refl _) ≪≫
-    modFiberStalksTensorIso.{u, v} B Λ f s F
-      ((modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G) ≪≫
-    modFiberStalksSummandsIso.{u, v} B Λ f s F G ≪≫
-    (moduleFiberStalksIso.{u, v, max (u + 1) v} B Λ f s
-      (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).symm ≪≫
-    (modShriekPullbackTensorStalkIso.{u, v} B Λ f s F G).symm
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.modShriekProjectionStalkIso (s : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, max (u + 1) v} B Λ f).obj F ⊗ G) ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, max (u + 1) v} B Λ f).obj
+          (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) :=
+  Stacks.AlgebraicGeometry.SmallEtale.modShriekTensorStalkIso.{u, v} B Λ f s F G ≪≫
+    tensorIso (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalksIso.{u, v, max (u + 1) v} B Λ f s F) (Iso.refl _) ≪≫
+    Stacks.AlgebraicGeometry.SmallEtale.modFiberStalksTensorIso.{u, v} B Λ f s F
+      ((Stacks.AlgebraicGeometry.SmallEtale.modStalkFunctor.{u, v, max (u + 1) v} B Λ Y s).obj G) ≪≫
+    Stacks.AlgebraicGeometry.SmallEtale.modFiberStalksSummandsIso.{u, v} B Λ f s F G ≪≫
+    (Stacks.AlgebraicGeometry.SmallEtale.moduleFiberStalksIso.{u, v, max (u + 1) v} B Λ f s
+      (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).symm ≪≫
+    (Stacks.AlgebraicGeometry.SmallEtale.modShriekPullbackTensorStalkIso.{u, v} B Λ f s F G).symm
 
 end Shriek2
 

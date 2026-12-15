@@ -62,17 +62,19 @@ fibres.
 * [Stacks Project, Tag 04Y4](https://stacks.math.columbia.edu/tag/04Y4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### The filler of the square -/
@@ -118,7 +120,7 @@ the projection `(U'', R'', s'', t'', c'') ⟶ (U, R, s, t, c)` and the descent o
 `U'' ⟶ U'`, against the cospan formed by the induced 1-morphism `[φ]` of Stacks 046Q and the
 projection `π'` of Stacks 044R. -/
 noncomputable def auxQuotientSquare (φ : Hom G G') :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom (quotientStackMap φ) :
         quotientStackInGroupoids G ⟶ quotientStackInGroupoids G')
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G') :
@@ -137,7 +139,7 @@ mediating 1-morphism of Stacks 0040 for the square of Section 78.21. On an objec
 the image of `x` in `𝒮_{U'}` and the component of the filler at `x`. -/
 noncomputable def auxQuotientComparison (φ : Hom G G') :
     (quotientStack (auxGroupoid φ)).obj ⥤ functorialityTwoFibreProductObj φ :=
-  TwoFibreProductOver.lift (quotientStack G).p (liftedFibredCategory G'.objects).p
+  CategoryTheory.TwoFibreProductOver.lift (quotientStack G).p (liftedFibredCategory G'.objects).p
     (quotientStack G').p (quotientStackMap φ).toFunctor
     (liftedQuotientStackProjection G').toFunctor
     (quotientStack (auxGroupoid φ)).p
@@ -177,11 +179,11 @@ theorem auxQuotientComparison_map_b (φ : Hom G G')
 theorem auxQuotientComparison_comp (φ : Hom G G') :
     auxQuotientComparison φ ⋙ functorialityTwoFibreProduct φ =
       (quotientStack (auxGroupoid φ)).p :=
-  TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _
 
 /-- **The comparison 1-morphism is a 1-morphism of fibred categories over the big fppf site.** -/
 theorem isFibredOneMorphism_auxQuotientComparison (φ : Hom G G') :
-    Functor.IsFibredOneMorphism (quotientStack (auxGroupoid φ)).p
+    CategoryTheory.Functor.IsFibredOneMorphism (quotientStack (auxGroupoid φ)).p
       (functorialityTwoFibreProduct φ) (auxQuotientComparison φ) :=
   (isFiberedInGroupoids_functorialityTwoFibreProduct φ).isFibredOneMorphism
     (auxQuotientComparison_comp φ)
@@ -192,9 +194,9 @@ theorem isFibredOneMorphism_auxQuotientComparison (φ : Hom G G') :
 faithful and locally essentially surjective on fibres.** -/
 noncomputable def isTwoFibreProduct_auxQuotientSquare_of (φ : Hom G G')
     (hfull : (auxQuotientComparison φ).Full) (hfaith : (auxQuotientComparison φ).Faithful)
-    (hloc : Functor.LocallyEssSurjOnFibers (isFibered_functorialityTwoFibreProduct φ)
+    (hloc : CategoryTheory.Functor.LocallyEssSurjOnFibers (isFibered_functorialityTwoFibreProduct φ)
       (isFibredOneMorphism_auxQuotientComparison φ).comp_eq (BigFppfOver.topology C S hS)) :
-    Bicategory.IsTwoFibreProduct (auxQuotientSquare φ) := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (auxQuotientSquare φ) := by
   refine Nonempty.some ?_
   let h₀ : quotientStackInGroupoids G ⟶ quotientStackInGroupoids G' :=
     Bicategory.InducedBicategory.mkHom (quotientStackMap φ)
@@ -213,12 +215,12 @@ noncomputable def isTwoFibreProduct_auxQuotientSquare_of (φ : Hom G G')
   have hce : (auxQuotientComparison φ).IsEquivalence :=
     (CategoryTheory.Equivalence.mk (auxQuotientComparison φ) hequiv.inv
       hequiv.unitIso.symm hequiv.counitIso).isEquivalence_functor
-  obtain ⟨K, hK, η, ε, hη, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over
+  obtain ⟨K, hK, η, ε, hη, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over
     (quotientStack (auxGroupoid φ)).p (functorialityTwoFibreProduct φ)
     (isFiberedInGroupoids_quotientStack (auxGroupoid φ))
     (isFiberedInGroupoids_functorialityTwoFibreProduct φ)
     (auxQuotientComparison φ) (auxQuotientComparison_comp φ) hce
-  exact ⟨Bicategory.isTwoFibreProduct_of_section hP
+  exact ⟨CategoryTheory.Bicategory.isTwoFibreProduct_of_section hP
     (k.ofSection (Bicategory.InducedBicategory.mkHom ⟨K, hK⟩)
       (Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso ε hε)))
     k.hom (Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso η hη))⟩
@@ -226,3 +228,4 @@ noncomputable def isTwoFibreProduct_auxQuotientSquare_of (φ : Hom G G')
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

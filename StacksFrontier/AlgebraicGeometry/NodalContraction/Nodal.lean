@@ -23,13 +23,15 @@ again at-worst-nodal of relative dimension one.
 * [Stacks Project, Tag 0CDF](https://stacks.math.columbia.edu/tag/0CDF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace IsLocalRing
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0CDF.** Let `R` be a discrete valuation ring and let
 `f : X ⟶ Spec R` be at-worst-nodal of relative dimension one. Let `b : X ⟶ X'` be the
@@ -49,19 +51,19 @@ at-worst-nodal of relative dimension one. -/
 @[stacks 0CDF]
 public theorem isAtWorstNodalOfRelativeDimensionOne_of_isContractionOfExceptionalCurve
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData) (κ : Type u) [Field κ]
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (κ : Type u) [Field κ]
     (e : projectiveLineProj κ ≅ D.subscheme)
-    (hE : D.IsExceptionalCurveOfFirstKind κ e)
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D κ e))
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f : X ⟶ Spec (CommRingCat.of R))
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hf : IsAtWorstNodalOfRelativeDimensionOne f) :
-    ∃ f' : X' ⟶ Spec (CommRingCat.of R),
+    ∃ f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of R),
       b ≫ f' = f ∧ IsAtWorstNodalOfRelativeDimensionOne f' := by
   obtain ⟨f', hbase, -⟩ := exists_factor_of_contraction D κ e b hb f
   refine ⟨f', hbase, ?_⟩
   have hF : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f') := hbase ▸ hf
-  have hflat : Flat f' := flat_of_isContractionOfExceptionalCurve D κ e b hb f' hF
-  have : LocallyOfFinitePresentation f' :=
+  have hflat : AlgebraicGeometry.Flat f' := flat_of_isContractionOfExceptionalCurve D κ e b hb f' hF
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
     locallyOfFinitePresentation_of_isContractionOfExceptionalCurve D κ e b hb f' hF
   obtain ⟨z, hz, hreg, hdim, hDz, ε, hε⟩ := hb.exists_blowUp_iso
   have := isIntegral_subscheme_of_iso_projectiveLineProj D κ e
@@ -79,3 +81,4 @@ public theorem isAtWorstNodalOfRelativeDimensionOne_of_isContractionOfExceptiona
 end AlgebraicGeometry
 
 end
+end Stacks

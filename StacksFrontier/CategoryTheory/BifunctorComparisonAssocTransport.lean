@@ -43,15 +43,17 @@ This file proves two facts about that condition.
 
 @[expose] public section
 
+namespace Stacks
 open scoped CategoryTheory.Prod
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 section Compatibility
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {L : C ⥤ D}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] {L : C ⥤ D}
   (A : C × C ⥤ C) (B : D × D ⥤ D)
 
 /-- **A comparison of bifunctors is compatible with two associativity constraints** when `L`
@@ -73,20 +75,20 @@ end Compatibility
 
 section Bookkeeping
 
-variable {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.{v₂} C₂]
-  {C₃ : Type u₃} [Category.{v₃} C₃] (B : C₁ × C₂ ⥤ C₃)
+variable {C₁ : Type u₁} [CategoryTheory.Category.{v₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃} C₃] (B : C₁ × C₂ ⥤ C₃)
 
 /-- Two morphisms in the second factor, each paired with an identity, compose. -/
 @[reassoc]
 lemma bifunctor_map_id_prod_comp (X : C₁) {Y Y' Y'' : C₂} (f : Y ⟶ Y') (g : Y' ⟶ Y'') :
     B.map (𝟙 X ×ₘ f) ≫ B.map (𝟙 X ×ₘ g) = B.map (𝟙 X ×ₘ (f ≫ g)) := by
-  rw [← B.map_comp, prod_comp, Category.id_comp]
+  rw [← B.map_comp, CategoryTheory.prod_comp, CategoryTheory.Category.id_comp]
 
 /-- Two morphisms in the first factor, each paired with an identity, compose. -/
 @[reassoc]
 lemma bifunctor_map_prod_id_comp {X X' X'' : C₁} (f : X ⟶ X') (g : X' ⟶ X'') (Y : C₂) :
     B.map (f ×ₘ 𝟙 Y) ≫ B.map (g ×ₘ 𝟙 Y) = B.map ((f ≫ g) ×ₘ 𝟙 Y) := by
-  rw [← B.map_comp, prod_comp, Category.id_comp]
+  rw [← B.map_comp, CategoryTheory.prod_comp, CategoryTheory.Category.id_comp]
 
 /-- A bifunctor sends a pair of identities to an identity. -/
 lemma bifunctor_map_id_prod_id (X : C₁) (Y : C₂) : B.map (𝟙 X ×ₘ 𝟙 Y) = 𝟙 (B.obj (X, Y)) :=
@@ -98,7 +100,7 @@ end Bookkeeping
 
 section Transport
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {L : C ⥤ D}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] {L : C ⥤ D}
   (hL : L.FullyFaithful) (A : C × C ⥤ C) (B : D × D ⥤ D) (τ : A ⋙ L ≅ L.prod L ⋙ B)
   (aB : ∀ U V W : D, B.obj (B.obj (U, V), W) ⟶ B.obj (U, B.obj (V, W)))
 
@@ -124,10 +126,10 @@ theorem comparisonAssociative_transportedAssociator :
     ComparisonAssociative A B τ.hom (transportedAssociator hL A B τ aB) aB := by
   intro X Y Z
   rw [map_transportedAssociator]
-  simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
-  rw [bifunctor_map_id_prod_comp, Iso.inv_hom_id_app, bifunctor_map_id_prod_id]
-  dsimp only [Functor.comp_obj, Functor.prod_obj]
-  rw [Category.comp_id]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_app_assoc]
+  rw [bifunctor_map_id_prod_comp, CategoryTheory.Iso.inv_hom_id_app, bifunctor_map_id_prod_id]
+  dsimp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.prod_obj]
+  rw [CategoryTheory.Category.comp_id]
 
 /-- **The transported constraint is the only one with which the comparison is compatible.** -/
 theorem transportedAssociator_unique
@@ -136,11 +138,11 @@ theorem transportedAssociator_unique
     aA X Y Z = transportedAssociator hL A B τ aB X Y Z := by
   apply hL.map_injective
   rw [map_transportedAssociator, reassoc_of% (h X Y Z), bifunctor_map_id_prod_comp_assoc,
-    Iso.hom_inv_id_app, bifunctor_map_id_prod_id]
-  dsimp only [Functor.comp_obj, Functor.prod_obj]
-  rw [Category.id_comp, Iso.hom_inv_id_app]
-  dsimp only [Functor.comp_obj]
-  rw [Category.comp_id]
+    CategoryTheory.Iso.hom_inv_id_app, bifunctor_map_id_prod_id]
+  dsimp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.prod_obj]
+  rw [CategoryTheory.Category.id_comp, CategoryTheory.Iso.hom_inv_id_app]
+  dsimp only [CategoryTheory.Functor.comp_obj]
+  rw [CategoryTheory.Category.comp_id]
 
 /-- The comparison at a pair of morphisms, in the form `L(A(u, v)) = τ ≫ B(Lu, Lv) ≫ τ⁻¹`. -/
 private lemma map_map_eq {X X' Y Y' : C} (u : X ⟶ X') (v : Y ⟶ Y') :
@@ -161,14 +163,14 @@ theorem transportedAssociator_naturality
   rw [L.map_comp, L.map_comp, map_transportedAssociator, map_transportedAssociator,
     map_map_eq A B τ (A.map (u ×ₘ v)) w, map_map_eq A B τ u (A.map (v ×ₘ w)),
     map_map_eq A B τ u v, map_map_eq A B τ v w]
-  simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_app_assoc]
   have e₁ : B.map ((τ.hom.app (X, Y) ≫ B.map (L.map u ×ₘ L.map v) ≫ τ.inv.app (X', Y')) ×ₘ
         L.map w) ≫ B.map (τ.hom.app (X', Y') ×ₘ 𝟙 (L.obj Z')) =
       B.map (τ.hom.app (X, Y) ×ₘ 𝟙 (L.obj Z)) ≫
         B.map (B.map (L.map u ×ₘ L.map v) ×ₘ L.map w) := by
     rw [← B.map_comp, ← B.map_comp]
     congr 1
-    apply Prod.hom_ext <;> simp
+    apply CategoryTheory.Prod.hom_ext <;> simp
   have e₂ : B.map (L.map u ×ₘ B.map (L.map v ×ₘ L.map w)) ≫
         B.map (𝟙 (L.obj X') ×ₘ τ.inv.app (Y', Z')) =
       B.map (𝟙 (L.obj X) ×ₘ τ.inv.app (Y, Z)) ≫
@@ -176,7 +178,7 @@ theorem transportedAssociator_naturality
           τ.inv.app (Y', Z'))) := by
     rw [← B.map_comp, ← B.map_comp]
     congr 1
-    apply Prod.hom_ext <;> simp
+    apply CategoryTheory.Prod.hom_ext <;> simp
   rw [reassoc_of% e₁, reassoc_of% (haB (L.map u) (L.map v) (L.map w)), reassoc_of% e₂]
 
 end Transport
@@ -185,8 +187,8 @@ end Transport
 
 section Composition
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {E : Type u₃} [Category.{v₃} E] {L₁ : C ⥤ D} {L₂ : D ⥤ E}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {E : Type u₃} [CategoryTheory.Category.{v₃} E] {L₁ : C ⥤ D} {L₂ : D ⥤ E}
   {A : C × C ⥤ C} {B : D × D ⥤ D} {B' : E × E ⥤ E}
   {α : A ⋙ L₁ ⟶ L₁.prod L₁ ⋙ B} {β : B ⋙ L₂ ⟶ L₂.prod L₂ ⋙ B'}
   {aA : ∀ X Y Z : C, A.obj (A.obj (X, Y), Z) ⟶ A.obj (X, A.obj (Y, Z))}
@@ -199,12 +201,12 @@ composite comparison `L₂α ≫ β` for `L₁ ⋙ L₂` is compatible with `aA`
 theorem ComparisonAssociative.comp (hα : ComparisonAssociative A B α aA aB)
     (hβ : ComparisonAssociative B B' β aB aB') :
     ComparisonAssociative (L := L₁ ⋙ L₂) A B'
-      (Functor.whiskerRight α L₂ ≫ Functor.whiskerLeft (L₁.prod L₁) β) aA aB' := by
+      (CategoryTheory.Functor.whiskerRight α L₂ ≫ CategoryTheory.Functor.whiskerLeft (L₁.prod L₁) β) aA aB' := by
   intro X Y Z
   have nat₁ := bifunctor_comparison_naturality B B' β (α.app (X, Y)) (𝟙 (L₁.obj Z))
   have nat₂ := bifunctor_comparison_naturality B B' β (𝟙 (L₁.obj X)) (α.app (Y, Z))
   rw [L₂.map_id] at nat₁ nat₂
-  dsimp only [Functor.comp_obj, Functor.prod_obj] at nat₁ nat₂
+  dsimp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.prod_obj] at nat₁ nat₂
   change (L₂.map (α.app (A.obj (X, Y), Z)) ≫ β.app (L₁.obj (A.obj (X, Y)), L₁.obj Z)) ≫
       B'.map ((L₂.map (α.app (X, Y)) ≫ β.app (L₁.obj X, L₁.obj Y)) ×ₘ
         𝟙 (L₂.obj (L₁.obj Z))) ≫ aB' (L₂.obj (L₁.obj X)) (L₂.obj (L₁.obj Y)) (L₂.obj (L₁.obj Z)) =
@@ -212,14 +214,15 @@ theorem ComparisonAssociative.comp (hα : ComparisonAssociative A B α aA aB)
       β.app (L₁.obj X, L₁.obj (A.obj (Y, Z)))) ≫
         B'.map (𝟙 (L₂.obj (L₁.obj X)) ×ₘ (L₂.map (α.app (Y, Z)) ≫ β.app (L₁.obj Y, L₁.obj Z)))
   rw [← bifunctor_map_prod_id_comp, ← bifunctor_map_id_prod_comp]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rw [reassoc_of% nat₁.symm]
-  dsimp only [Functor.comp_obj, Functor.prod_obj]
+  dsimp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.prod_obj]
   rw [hβ (L₁.obj X) (L₁.obj Y) (L₁.obj Z), ← L₂.map_comp_assoc,
-    ← L₂.map_comp_assoc, Category.assoc, hα X Y Z]
-  simp only [L₂.map_comp, Category.assoc]
+    ← L₂.map_comp_assoc, CategoryTheory.Category.assoc, hα X Y Z]
+  simp only [L₂.map_comp, CategoryTheory.Category.assoc]
   rw [reassoc_of% nat₂]
 
 end Composition
 
 end CategoryTheory
+end Stacks

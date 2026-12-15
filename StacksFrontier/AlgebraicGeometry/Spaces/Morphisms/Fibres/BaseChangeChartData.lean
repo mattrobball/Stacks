@@ -34,17 +34,19 @@ base-change theorems both use it.
 algebraic space, etale chart, base change, fibre
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] etale_isStableUnderComposition surjective_isStableUnderComposition
 
@@ -61,7 +63,7 @@ local instance (priority := high) hasPullback_presheaf_BaseChangeChartData
 
 public structure BaseChangeChartData
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : Y' ⟶ Y)
-    (x' : points B S hS (pullback f g)) where
+    (x' : points B S hS (Limits.pullback f g)) where
   /-- The chart of the source. -/
   U : BigFppfOver B S hS
   /-- The chart of the target. -/
@@ -79,20 +81,20 @@ public structure BaseChangeChartData
   /-- The étale chart of the new target. -/
   d : yoneda.obj V' ⟶ Y'
   /-- The étale chart of the base change, on the fibre product of the charts. -/
-  c : yoneda.obj (pullback p q) ⟶ pullback f g
+  c : yoneda.obj (Limits.pullback p q) ⟶ Limits.pullback f g
   /-- A field-valued representative of the given point of the base-changed source. -/
-  t : FieldValuedPoint B S hS (yoneda.obj (pullback p q))
+  t : FieldValuedPoint B S hS (yoneda.obj (Limits.pullback p q))
   /-- The chart of the target is étale. -/
-  vEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  vEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf v
   /-- The chart of the source is étale. -/
-  aXEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  aXEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf aX
   /-- The chart of the new target is étale. -/
-  dEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  dEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf d
   /-- The chart of the base change is étale. -/
-  cEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  cEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf c
   /-- The square over `f` commutes. -/
   commF : yoneda.map p ≫ v = aX ≫ f
@@ -103,12 +105,12 @@ public structure BaseChangeChartData
   /-- The chart of the base change lies over the chart of the new target. -/
   cSnd : c ≫ pullback.snd f g = yoneda.map (pullback.snd p q) ≫ d
   /-- The representative lies over the given point. -/
-  tClass : pointsMap B S hS (yoneda.obj (pullback p q)) c
-    (t.class B S hS (yoneda.obj (pullback p q))) = x'
+  tClass : pointsMap B S hS (yoneda.obj (Limits.pullback p q)) c
+    (t.class B S hS (yoneda.obj (Limits.pullback p q))) = x'
   /-- The chart morphism over `f` has locally Noetherian fibres. -/
-  pFiber : ∀ z, IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map p).fiber z)
+  pFiber : ∀ z, AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map p).fiber z)
   /-- The chart morphism over `g` is locally of finite type. -/
-  qLft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q)
+  qLft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q)
 
 /-- A morphism of algebraic spaces with locally Noetherian fibres and a morphism locally of
 finite type into its target admit compatible étale charts pointed over any point of the base
@@ -119,7 +121,7 @@ public theorem exists_baseChangeChartData
     (hY' : IsAlgebraicSpace B S hS Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : HasLocallyNoetherianFibersAtPoints B S hS f)
     (hg : IsLocallyOfFiniteType B S hS g)
-    (x' : points B S hS (pullback f g)) :
+    (x' : points B S hS (Limits.pullback f g)) :
     Nonempty (BaseChangeChartData B S hS f g x') := by
   obtain ⟨V, v, hvS, hvE⟩ := hY.exists_atlas
   obtain ⟨V', b₀, hb₀S, hb₀E⟩ :=
@@ -127,9 +129,9 @@ public theorem exists_baseChangeChartData
   let d := b₀ ≫ pullback.fst g v
   let q := yoneda.preimage (b₀ ≫ pullback.snd g v)
   have hq : yoneda.map q = b₀ ≫ pullback.snd g v := yoneda.map_preimage _
-  have hdS := presheafProperty_comp B S hS (@Surjective.{u}) b₀ _ hb₀S
+  have hdS := presheafProperty_comp B S hS (@AlgebraicGeometry.Surjective.{u}) b₀ _ hb₀S
     (presheafProperty_pullback_fst B S hS _ g v hvS)
-  have hdE := presheafProperty_comp B S hS (@Etale.{u}) b₀ _ hb₀E
+  have hdE := presheafProperty_comp B S hS (@AlgebraicGeometry.Etale.{u}) b₀ _ hb₀E
     (presheafProperty_pullback_fst B S hS _ g v hvE)
   have hcommG : yoneda.map q ≫ v = d ≫ g := by
     rw [hq]
@@ -139,14 +141,14 @@ public theorem exists_baseChangeChartData
   let aX := a₀ ≫ pullback.fst f v
   let p := yoneda.preimage (a₀ ≫ pullback.snd f v)
   have hp : yoneda.map p = a₀ ≫ pullback.snd f v := yoneda.map_preimage _
-  have haXE := presheafProperty_comp B S hS (@Etale.{u}) a₀ _ ha₀E
+  have haXE := presheafProperty_comp B S hS (@AlgebraicGeometry.Etale.{u}) a₀ _ ha₀E
     (presheafProperty_pullback_fst B S hS _ f v hvE)
   have hcommF : yoneda.map p ≫ v = aX ≫ f := by
     rw [hp]
     simp only [aX, Category.assoc, pullback.condition]
   let pU := pullback.fst p q
   let pV' := pullback.snd p q
-  let k₁ : yoneda.obj (pullback p q) ⟶ pullback (pullback.snd f v) (yoneda.map q) :=
+  let k₁ : yoneda.obj (Limits.pullback p q) ⟶ Limits.pullback (pullback.snd f v) (yoneda.map q) :=
     pullback.lift (yoneda.map pU ≫ a₀) (yoneda.map pV') (by
       rw [Category.assoc, ← hp, ← Functor.map_comp, ← Functor.map_comp]
       exact congrArg yoneda.map pullback.condition)
@@ -157,7 +159,7 @@ public theorem exists_baseChangeChartData
     · simp only [k₁, pullback.lift_snd]
       simpa [hp] using ((IsPullback.of_hasPullback p q).map yoneda).flip
     · simp only [k₁, pullback.lift_fst]
-  let k₂ : pullback (pullback.snd f v) (yoneda.map q) ⟶ pullback f g :=
+  let k₂ : Limits.pullback (pullback.snd f v) (yoneda.map q) ⟶ Limits.pullback f g :=
     pullback.lift (pullback.fst (pullback.snd f v) (yoneda.map q) ≫ pullback.fst f v)
       (pullback.snd (pullback.snd f v) (yoneda.map q) ≫ d) (by
         rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
@@ -171,18 +173,18 @@ public theorem exists_baseChangeChartData
       (IsPullback.of_hasPullback f g)
     simpa only [k₂, pullback.lift_fst] using hS12
   let c := k₁ ≫ k₂
-  have hcE := presheafProperty_comp B S hS (@Etale.{u}) k₁ k₂
+  have hcE := presheafProperty_comp B S hS (@AlgebraicGeometry.Etale.{u}) k₁ k₂
     (presheafProperty_of_isPullback B S hS _ hk₁ ha₀E)
     (presheafProperty_of_isPullback B S hS _ hk₂ hdE)
-  have hcS := presheafProperty_comp B S hS (@Surjective.{u}) k₁ k₂
+  have hcS := presheafProperty_comp B S hS (@AlgebraicGeometry.Surjective.{u}) k₁ k₂
     (presheafProperty_of_isPullback B S hS _ hk₁ ha₀S)
     (presheafProperty_of_isPullback B S hS _ hk₂ hdS)
   have hcFst : c ≫ pullback.fst f g = yoneda.map pU ≫ aX := by
     simp only [c, k₂, k₁, aX, Category.assoc, pullback.lift_fst_assoc, pullback.lift_fst]
   have hcSnd : c ≫ pullback.snd f g = yoneda.map pV' ≫ d := by
     simp only [c, k₂, k₁, Category.assoc, pullback.lift_snd_assoc, pullback.lift_snd]
-  obtain ⟨z, hz⟩ := (presheafSurjective_iff_isSurjective_yoneda B S hS (pullback f g)
-    (isAlgebraicSpace_pullback B S hS f g hX hY' hY) (pullback p q) c).mp hcS x'
+  obtain ⟨z, hz⟩ := (presheafSurjective_iff_isSurjective_yoneda B S hS (Limits.pullback f g)
+    (isAlgebraicSpace_pullback B S hS f g hX hY' hY) (Limits.pullback p q) c).mp hcS x'
   obtain ⟨t, rfl⟩ := Quot.exists_rep z
   exact ⟨{ U := U, V := V, V' := V', p := p, q := q, v := v, aX := aX, d := d, c := c
            t := t, vEtale := hvE, aXEtale := haXE, dEtale := hdE, cEtale := hcE
@@ -200,9 +202,9 @@ variable {B S hS}
 /-- The pointed chart on the base change carried by base-change chart data. -/
 public noncomputable def BaseChangeChartData.chartPull
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
     EtaleChartAtPoint B S hS (pullback.snd f g) x' where
-  U := pullback C.p C.q
+  U := Limits.pullback C.p C.q
   V := C.V'
   a := C.c
   b := C.d
@@ -217,8 +219,8 @@ public noncomputable def BaseChangeChartData.chartPull
 /-- The pointed chart on the original morphism carried by base-change chart data. -/
 public noncomputable def BaseChangeChartData.chartSource
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
-    EtaleChartAtPoint B S hS f (pointsMap B S hS (pullback f g) (pullback.fst f g) x') where
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    EtaleChartAtPoint B S hS f (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) x') where
   U := C.U
   V := C.V
   a := C.aX
@@ -227,24 +229,24 @@ public noncomputable def BaseChangeChartData.chartSource
   a_etale := C.aXEtale
   b_etale := C.vEtale
   comm := C.commF
-  representative := FieldValuedPoint.map B S hS (yoneda.obj (pullback C.p C.q))
+  representative := FieldValuedPoint.map B S hS (yoneda.obj (Limits.pullback C.p C.q))
     (yoneda.map (pullback.fst C.p C.q)) C.t
   point := IsLocalRing.closedPoint C.t.carrier
   maps_to := by
     change (pointsMap B S hS (yoneda.obj C.U) C.aX ∘
-      pointsMap B S hS (yoneda.obj (pullback C.p C.q))
+      pointsMap B S hS (yoneda.obj (Limits.pullback C.p C.q))
         (yoneda.map (pullback.fst C.p C.q)))
-          (C.t.class B S hS (yoneda.obj (pullback C.p C.q))) = _
-    rw [← pointsMap_comp B S hS (yoneda.obj (pullback C.p C.q))
+          (C.t.class B S hS (yoneda.obj (Limits.pullback C.p C.q))) = _
+    rw [← pointsMap_comp B S hS (yoneda.obj (Limits.pullback C.p C.q))
       (yoneda.map (pullback.fst C.p C.q)) C.aX, ← C.cFst,
-      pointsMap_comp B S hS (yoneda.obj (pullback C.p C.q)) C.c (pullback.fst f g)]
+      pointsMap_comp B S hS (yoneda.obj (Limits.pullback C.p C.q)) C.c (pullback.fst f g)]
     simp only [Function.comp_apply, C.tClass]
 
 /-- The pointed chart on the base morphism carried by base-change chart data. -/
 public noncomputable def BaseChangeChartData.chartBase
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
-    EtaleChartAtPoint B S hS g (pointsMap B S hS (pullback f g) (pullback.snd f g) x') where
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    EtaleChartAtPoint B S hS g (pointsMap B S hS (Limits.pullback f g) (pullback.snd f g) x') where
   U := C.V'
   V := C.V
   a := C.d
@@ -253,24 +255,24 @@ public noncomputable def BaseChangeChartData.chartBase
   a_etale := C.dEtale
   b_etale := C.vEtale
   comm := C.commG
-  representative := FieldValuedPoint.map B S hS (yoneda.obj (pullback C.p C.q))
+  representative := FieldValuedPoint.map B S hS (yoneda.obj (Limits.pullback C.p C.q))
     (yoneda.map (pullback.snd C.p C.q)) C.t
   point := IsLocalRing.closedPoint C.t.carrier
   maps_to := by
     change (pointsMap B S hS (yoneda.obj C.V') C.d ∘
-      pointsMap B S hS (yoneda.obj (pullback C.p C.q))
+      pointsMap B S hS (yoneda.obj (Limits.pullback C.p C.q))
         (yoneda.map (pullback.snd C.p C.q)))
-          (C.t.class B S hS (yoneda.obj (pullback C.p C.q))) = _
-    rw [← pointsMap_comp B S hS (yoneda.obj (pullback C.p C.q))
+          (C.t.class B S hS (yoneda.obj (Limits.pullback C.p C.q))) = _
+    rw [← pointsMap_comp B S hS (yoneda.obj (Limits.pullback C.p C.q))
       (yoneda.map (pullback.snd C.p C.q)) C.d, ← C.cSnd,
-      pointsMap_comp B S hS (yoneda.obj (pullback C.p C.q)) C.c (pullback.snd f g)]
+      pointsMap_comp B S hS (yoneda.obj (Limits.pullback C.p C.q)) C.c (pullback.snd f g)]
     simp only [Function.comp_apply, C.tClass]
 
 /-- The chart point of the original morphism is the image of the chart point of the base
 change. -/
 public theorem BaseChangeChartData.sourcePoint_chartSource
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
     C.chartSource.sourcePoint B S hS =
       (BigFppfOver.toScheme B S hS).map (pullback.fst C.p C.q)
         (C.chartPull.sourcePoint B S hS) := by
@@ -282,7 +284,7 @@ public theorem BaseChangeChartData.sourcePoint_chartSource
 change. -/
 public theorem BaseChangeChartData.sourcePoint_chartBase
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
     C.chartBase.sourcePoint B S hS =
       (BigFppfOver.toScheme B S hS).map (pullback.snd C.p C.q)
         (C.chartPull.sourcePoint B S hS) := by
@@ -298,7 +300,7 @@ chart morphisms, up to the canonical isomorphism of the chart of the fibre produ
 fibre product of the charts. -/
 public theorem toScheme_map_snd_of_chartData
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x') :
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x') :
     (BigFppfOver.toScheme B S hS).map (pullback.snd C.p C.q) =
       (PreservesPullback.iso (BigFppfOver.toScheme B S hS) C.p C.q).hom ≫
         pullback.snd ((BigFppfOver.toScheme B S hS).map C.p)
@@ -307,9 +309,9 @@ public theorem toScheme_map_snd_of_chartData
 
 public theorem pullFiber_of_chartData
     {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {x' : points B S hS (pullback f g)} (C : BaseChangeChartData B S hS f g x')
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map C.q)] :
-    ∀ y, IsLocallyNoetherian
+    {x' : points B S hS (Limits.pullback f g)} (C : BaseChangeChartData B S hS f g x')
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map C.q)] :
+    ∀ y, AlgebraicGeometry.IsLocallyNoetherian
       (((BigFppfOver.toScheme B S hS).map (pullback.snd C.p C.q)).fiber y) := by
   rw [toScheme_map_snd_of_chartData C]
   exact isLocallyNoetherian_fiber_iso_comp _ _
@@ -322,3 +324,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

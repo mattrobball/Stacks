@@ -85,15 +85,17 @@ appearing in `AlgebraicGeometry.projectiveSpaceMatrixToAut_hom_eq` is `M⁻¹`.
 * [Stacks Project, Tag 01NF](https://stacks.math.columbia.edu/tag/01NF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 open HomogeneousIdeal Graded
 open Stacks.AlgebraicGeometry.ProjBaseChange Stacks.ProjectiveCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -229,14 +231,14 @@ theorem irrelevant_le_map_matrixSubstGradedHom
 `AlgebraicGeometry.Proj.map` of the comparison of graded rings in the other direction. -/
 theorem projectiveSpaceOfModuleIsoProjMvPolynomial_inv_coordinateBasis :
     (projectiveSpaceOfModuleIsoProjMvPolynomial (coordinateBasis R n)).inv =
-      Proj.map (SymPow.gradedMvPolynomialHom (coordinateBasis R n))
+      AlgebraicGeometry.Proj.map (SymPow.gradedMvPolynomialHom (coordinateBasis R n))
         (irrelevant_le_map_gradedMvPolynomialHom (coordinateBasis R n)) := by
   have key : (projectiveSpaceOfModuleIsoProjMvPolynomial (coordinateBasis R n)).hom ≫
-      Proj.map (SymPow.gradedMvPolynomialHom (coordinateBasis R n))
+      AlgebraicGeometry.Proj.map (SymPow.gradedMvPolynomialHom (coordinateBasis R n))
         (irrelevant_le_map_gradedMvPolynomialHom (coordinateBasis R n)) = 𝟙 _ := by
-    rw [projectiveSpaceOfModuleIsoProjMvPolynomial_hom, ← Proj.map_comp]
+    rw [projectiveSpaceOfModuleIsoProjMvPolynomial_hom, ← AlgebraicGeometry.Proj.map_comp]
     exact (Proj_map_congr _ _ _ _
-      (SymPow.gradedMvPolynomialInv_comp_hom (coordinateBasis R n))).trans Proj.map_id
+      (SymPow.gradedMvPolynomialInv_comp_hom (coordinateBasis R n))).trans AlgebraicGeometry.Proj.map_id
   calc (projectiveSpaceOfModuleIsoProjMvPolynomial (coordinateBasis R n)).inv
       = (projectiveSpaceOfModuleIsoProjMvPolynomial (coordinateBasis R n)).inv ≫ 𝟙 _ :=
         (Category.comp_id _).symm
@@ -245,7 +247,7 @@ theorem projectiveSpaceOfModuleIsoProjMvPolynomial_inv_coordinateBasis :
 /-- **`AlgebraicGeometry.Proj.map` of the substitution by a matrix is the linear action on
 `𝐏(V)`, read on the polynomial model.** -/
 theorem projMap_matrixSubstGradedHom (M : Matrix.GeneralLinearGroup (Fin (n + 1)) R) :
-    Proj.map (matrixSubstGradedHom R n (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R))
+    AlgebraicGeometry.Proj.map (matrixSubstGradedHom R n (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R))
         (irrelevant_le_map_matrixSubstGradedHom R n M) =
       (projectiveSpaceOfModuleIsoProjMvPolynomial (coordinateBasis R n)).inv ≫
         ProjectiveSpaceOfModule.map R (Fin (n + 1) → R)
@@ -258,7 +260,7 @@ theorem projMap_matrixSubstGradedHom (M : Matrix.GeneralLinearGroup (Fin (n + 1)
             (Matrix.mulVecLin (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R)))).comp
         (SymPow.gradedMvPolynomialInv (coordinateBasis R n)) :=
     GradedRingHom.ext fun _ => rfl
-  have haction : Proj.map (SymPow.gradedSymAlgMap
+  have haction : AlgebraicGeometry.Proj.map (SymPow.gradedSymAlgMap
         (Matrix.mulVecLin (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R))) h2 =
       ProjectiveSpaceOfModule.map R (Fin (n + 1) → R)
         (Matrix.GeneralLinearGroup.toLin M) :=
@@ -268,10 +270,10 @@ theorem projMap_matrixSubstGradedHom (M : Matrix.GeneralLinearGroup (Fin (n + 1)
       (irrelevant_le_map_gradedMvPolynomialInv (coordinateBasis R n))
       (HomogeneousIdeal.irrelevant_le_map_comp h2
         (irrelevant_le_map_gradedMvPolynomialHom (coordinateBasis R n)))) hassoc,
-    Proj.map_comp _ _ (irrelevant_le_map_gradedMvPolynomialInv (coordinateBasis R n))
+    AlgebraicGeometry.Proj.map_comp _ _ (irrelevant_le_map_gradedMvPolynomialInv (coordinateBasis R n))
       (HomogeneousIdeal.irrelevant_le_map_comp h2
         (irrelevant_le_map_gradedMvPolynomialHom (coordinateBasis R n))),
-    Proj.map_comp _ _ h2 (irrelevant_le_map_gradedMvPolynomialHom (coordinateBasis R n)),
+    AlgebraicGeometry.Proj.map_comp _ _ h2 (irrelevant_le_map_gradedMvPolynomialHom (coordinateBasis R n)),
     projectiveSpaceOfModuleIsoProjMvPolynomial_inv_coordinateBasis,
     projectiveSpaceOfModuleIsoProjMvPolynomial_hom, haction, Category.assoc]
 
@@ -298,7 +300,7 @@ theorem projectiveSpaceOfModuleIso_coordinateBasis_inv :
 /-- `Stacks.ProjectiveCohomology.projModelMap` is `AlgebraicGeometry.Proj.map` of the graded
 homomorphism of a change of coefficients, spelled so that the composition law applies to it. -/
 theorem projModelMap_eq_projMap (S : Type u) [CommRing S] (φ : R →+* S) :
-    projModelMap n φ = Proj.map (polyGradedMap (Fin (n + 1)) φ)
+    projModelMap n φ = AlgebraicGeometry.Proj.map (polyGradedMap (Fin (n + 1)) φ)
       (irrelevant_le_map_polyGradedMap (Fin (n + 1)) φ) :=
   rfl
 
@@ -308,7 +310,7 @@ inverse appears because `AlgebraicGeometry.Proj.map` is contravariant. -/
 theorem projectiveSpaceMatrixToAut_hom_eq (M : Matrix.GeneralLinearGroup (Fin (n + 1)) R) :
     (projectiveSpaceMatrixToAut R n M).asIso.hom =
       (polynomialComparison R n).iso.hom ≫
-        Proj.map (matrixSubstGradedHom R n
+        AlgebraicGeometry.Proj.map (matrixSubstGradedHom R n
             ((M⁻¹ : Matrix.GeneralLinearGroup (Fin (n + 1)) R) :
               Matrix (Fin (n + 1)) (Fin (n + 1)) R))
           (irrelevant_le_map_matrixSubstGradedHom R n M⁻¹) ≫
@@ -330,13 +332,13 @@ theorem projMap_matrixSubstGradedHom_comp_projModelMap (S : Type u) [CommRing S]
     (N' : Matrix.GeneralLinearGroup (Fin (n + 1)) S)
     (hN : (N' : Matrix (Fin (n + 1)) (Fin (n + 1)) S) =
       (N : Matrix (Fin (n + 1)) (Fin (n + 1)) R).map φ) :
-    Proj.map (matrixSubstGradedHom S n (N' : Matrix (Fin (n + 1)) (Fin (n + 1)) S))
+    AlgebraicGeometry.Proj.map (matrixSubstGradedHom S n (N' : Matrix (Fin (n + 1)) (Fin (n + 1)) S))
           (irrelevant_le_map_matrixSubstGradedHom S n N') ≫
         projModelMap n φ =
       projModelMap n φ ≫
-        Proj.map (matrixSubstGradedHom R n (N : Matrix (Fin (n + 1)) (Fin (n + 1)) R))
+        AlgebraicGeometry.Proj.map (matrixSubstGradedHom R n (N : Matrix (Fin (n + 1)) (Fin (n + 1)) R))
           (irrelevant_le_map_matrixSubstGradedHom R n N) := by
-  rw [projModelMap_eq_projMap R n S φ, ← Proj.map_comp, ← Proj.map_comp]
+  rw [projModelMap_eq_projMap R n S φ, ← AlgebraicGeometry.Proj.map_comp, ← AlgebraicGeometry.Proj.map_comp]
   refine Proj_map_congr _ _ _ _ ?_
   rw [hN]
   exact (polyGradedMap_comp_matrixSubstGradedHom R n S φ
@@ -385,11 +387,11 @@ the fibre product.
 
 Both sides are morphisms into the fibre product, so it is enough to compare the two
 projections. -/
-private theorem comp_isoPullback_inv_eq {X Y T T' : Scheme.{u}} (ρ : X ⟶ Y) (pX : X ⟶ T')
+private theorem comp_isoPullback_inv_eq {X Y T T' : AlgebraicGeometry.Scheme.{u}} (ρ : X ⟶ Y) (pX : X ⟶ T')
     (pY : Y ⟶ T) (b : T' ⟶ T) [HasPullback pY b]
-    (e : X ≅ pullback pY b) (hef : e.hom ≫ pullback.fst pY b = ρ)
+    (e : X ≅ Limits.pullback pY b) (hef : e.hom ≫ pullback.fst pY b = ρ)
     (hes : e.hom ≫ pullback.snd pY b = pX)
-    (u : pullback pY b ⟶ pullback pY b) (aX : X ⟶ X) (aY : Y ⟶ Y)
+    (u : Limits.pullback pY b ⟶ Limits.pullback pY b) (aX : X ⟶ X) (aY : Y ⟶ Y)
     (huf : u ≫ pullback.fst pY b = pullback.fst pY b ≫ aY)
     (hus : u ≫ pullback.snd pY b = pullback.snd pY b)
     (haρ : aX ≫ ρ = ρ ≫ aY) (hap : aX ≫ pX = pX) :
@@ -413,40 +415,40 @@ theorem projectiveSpaceMatrixToAutOver_hom_left
 with the fibre product. -/
 theorem projectiveSpacePullbackIso_hom_left :
     (projectiveSpacePullbackIso φ n).hom.left =
-      (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom φ))).isoPullback.inv :=
+      (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom φ))).isoPullback.inv :=
   rfl
 
 /-- The pullback of the matrix action along `Spec S ⟶ Spec R` lies over the matrix action. -/
 theorem pullback_map_projectiveSpaceMatrixToAutOver_left_comp_fst
     (M : Matrix.GeneralLinearGroup (Fin (n + 1)) R) :
-    ((Over.pullback (Spec.map (ofHom φ))).map
+    ((Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map
           (projectiveSpaceMatrixToAutOver R n M).asIso.hom).left ≫
-        pullback.fst (projectiveSpaceOverRing n (.of R) ↘ Spec (.of R)) (Spec.map (ofHom φ)) =
-      pullback.fst (projectiveSpaceOverRing n (.of R) ↘ Spec (.of R)) (Spec.map (ofHom φ)) ≫
+        pullback.fst (projectiveSpaceOverRing n (.of R) ↘ AlgebraicGeometry.Spec (.of R)) (AlgebraicGeometry.Spec.map (ofHom φ)) =
+      pullback.fst (projectiveSpaceOverRing n (.of R) ↘ AlgebraicGeometry.Spec (.of R)) (AlgebraicGeometry.Spec.map (ofHom φ)) ≫
         (projectiveSpaceMatrixToAut R n M).asIso.hom :=
   pullback.lift_fst _ _ _
 
 /-- The pullback of the matrix action along `Spec S ⟶ Spec R` is a morphism over `Spec S`. -/
 theorem pullback_map_projectiveSpaceMatrixToAutOver_left_comp_snd
     (M : Matrix.GeneralLinearGroup (Fin (n + 1)) R) :
-    ((Over.pullback (Spec.map (ofHom φ))).map
+    ((Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map
           (projectiveSpaceMatrixToAutOver R n M).asIso.hom).left ≫
-        pullback.snd (projectiveSpaceOverRing n (.of R) ↘ Spec (.of R)) (Spec.map (ofHom φ)) =
-      pullback.snd (projectiveSpaceOverRing n (.of R) ↘ Spec (.of R)) (Spec.map (ofHom φ)) :=
+        pullback.snd (projectiveSpaceOverRing n (.of R) ↘ AlgebraicGeometry.Spec (.of R)) (AlgebraicGeometry.Spec.map (ofHom φ)) =
+      pullback.snd (projectiveSpaceOverRing n (.of R) ↘ AlgebraicGeometry.Spec (.of R)) (AlgebraicGeometry.Spec.map (ofHom φ)) :=
   pullback.lift_snd _ _ _
 
 /-- The underlying morphism of schemes of the base-change compatibility of the matrix action in
 the slice category. -/
 theorem pullback_map_projectiveSpaceMatrixToAutOver_left
     (M : Matrix.GeneralLinearGroup (Fin (n + 1)) R) :
-    ((Over.pullback (Spec.map (ofHom φ))).map
+    ((Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map
           (projectiveSpaceMatrixToAutOver R n M).asIso.hom).left ≫
-        (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom φ))).isoPullback.inv =
-      (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom φ))).isoPullback.inv ≫
+        (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom φ))).isoPullback.inv =
+      (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom φ))).isoPullback.inv ≫
         (projectiveSpaceMatrixToAut S n (Matrix.GeneralLinearGroup.map φ M)).asIso.hom :=
   comp_isoPullback_inv_eq _ _ _ _ _
-    (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom φ))).isoPullback_hom_fst
-    (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom φ))).isoPullback_hom_snd _ _ _
+    (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom φ))).isoPullback_hom_fst
+    (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom φ))).isoPullback_hom_snd _ _ _
     (pullback_map_projectiveSpaceMatrixToAutOver_left_comp_fst R n S φ M)
     (pullback_map_projectiveSpaceMatrixToAutOver_left_comp_snd R n S φ M)
     (projectiveSpaceMatrixToAut_hom_comp_projectiveSpaceOverRingMap R n S φ M)
@@ -465,7 +467,7 @@ component over `Spec S` it is
 `AlgebraicGeometry.projectiveSpaceMatrixToAut_hom_comp_structureMorphism`. -/
 theorem pullback_map_projectiveSpaceMatrixToAutOver
     (M : Matrix.GeneralLinearGroup (Fin (n + 1)) R) :
-    (Over.pullback (Spec.map (ofHom φ))).map (projectiveSpaceMatrixToAutOver R n M).asIso.hom ≫
+    (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map (projectiveSpaceMatrixToAutOver R n M).asIso.hom ≫
         (projectiveSpacePullbackIso φ n).hom =
       (projectiveSpacePullbackIso φ n).hom ≫
         (projectiveSpaceMatrixToAutOver S n (Matrix.GeneralLinearGroup.map φ M)).asIso.hom :=
@@ -484,8 +486,8 @@ written as a composite: the comparison with the product of the base changes, fol
 factorwise identification. -/
 theorem projectiveSpacePowerPullbackIso_hom_eq :
     (projectiveSpacePowerPullbackIso φ n m).hom =
-      Limits.piComparison (Over.pullback (Spec.map (ofHom φ)))
-          (fun _ : Fin m => (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) ≫
+      Limits.piComparison (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ)))
+          (fun _ : Fin m => (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) ≫
         (Pi.mapIso fun _ : Fin m => projectiveSpacePullbackIso φ n).hom :=
   rfl
 
@@ -493,10 +495,10 @@ theorem projectiveSpacePowerPullbackIso_hom_eq :
 power of the base change is the base change of the `i`-th coordinate. -/
 theorem projectiveSpacePowerPullbackIso_hom_π (i : Fin m) :
     (projectiveSpacePowerPullbackIso φ n m).hom ≫
-        Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of S)).asOver (Spec (.of S))) i =
-      (Over.pullback (Spec.map (ofHom φ))).map
+        Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of S)).asOver (AlgebraicGeometry.Spec (.of S))) i =
+      (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map
           (Pi.π (fun _ : Fin m =>
-            (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) i) ≫
+            (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) i) ≫
         (projectiveSpacePullbackIso φ n).hom := by
   rw [projectiveSpacePowerPullbackIso_hom_eq, Category.assoc, Pi.mapIso_hom_π,
     ← Category.assoc, Limits.piComparison_comp_π]
@@ -508,19 +510,19 @@ single-factor compatibility
 `AlgebraicGeometry.pullback_map_projectiveSpaceMatrixToAutOver`. -/
 theorem pullback_map_projectiveSpacePowerMatrixAut
     (M : Fin m → Matrix.GeneralLinearGroup (Fin (n + 1)) R) :
-    (Over.pullback (Spec.map (ofHom φ))).map (projectiveSpacePowerMatrixAut R n m M).asIso.hom ≫
+    (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map (projectiveSpacePowerMatrixAut R n m M).asIso.hom ≫
         (projectiveSpacePowerPullbackIso φ n m).hom =
       (projectiveSpacePowerPullbackIso φ n m).hom ≫
         (projectiveSpacePowerMatrixAut S n m
           (fun i => Matrix.GeneralLinearGroup.map φ (M i))).asIso.hom := by
   refine Pi.hom_ext _ _ fun i => ?_
-  have hl : ((Over.pullback (Spec.map (ofHom φ))).map
+  have hl : ((Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map
           (projectiveSpacePowerMatrixAut R n m M).asIso.hom ≫
         (projectiveSpacePowerPullbackIso φ n m).hom) ≫
-        Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of S)).asOver (Spec (.of S))) i =
-      (Over.pullback (Spec.map (ofHom φ))).map
+        Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of S)).asOver (AlgebraicGeometry.Spec (.of S))) i =
+      (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map
           (Pi.π (fun _ : Fin m =>
-            (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) i) ≫
+            (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) i) ≫
         (projectiveSpacePullbackIso φ n).hom ≫
           (projectiveSpaceMatrixToAutOver S n
             (Matrix.GeneralLinearGroup.map φ (M i))).asIso.hom := by
@@ -530,10 +532,10 @@ theorem pullback_map_projectiveSpacePowerMatrixAut
   have hr : ((projectiveSpacePowerPullbackIso φ n m).hom ≫
         (projectiveSpacePowerMatrixAut S n m
           (fun j => Matrix.GeneralLinearGroup.map φ (M j))).asIso.hom) ≫
-        Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of S)).asOver (Spec (.of S))) i =
-      (Over.pullback (Spec.map (ofHom φ))).map
+        Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of S)).asOver (AlgebraicGeometry.Spec (.of S))) i =
+      (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map
           (Pi.π (fun _ : Fin m =>
-            (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) i) ≫
+            (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) i) ≫
         (projectiveSpacePullbackIso φ n).hom ≫
           (projectiveSpaceMatrixToAutOver S n
             (Matrix.GeneralLinearGroup.map φ (M i))).asIso.hom := by
@@ -623,13 +625,13 @@ change of the self-product over `R`, followed by the projection of that base cha
 noncomputable def projectiveSpacePowerOverRingMap :
     (projectiveSpacePowerOver S n m).left ⟶ (projectiveSpacePowerOver R n m).left :=
   (projectiveSpacePowerPullbackIso φ n m).inv.left ≫
-    pullback.fst (projectiveSpacePowerOver R n m).hom (Spec.map (ofHom φ))
+    pullback.fst (projectiveSpacePowerOver R n m).hom (AlgebraicGeometry.Spec.map (ofHom φ))
 
 /-- The inverse of the identification of the base change of `ℙⁿ_R` with `ℙⁿ_S` is the comparison
 with the fibre product. -/
 theorem projectiveSpacePullbackIso_inv_left :
     (projectiveSpacePullbackIso φ n).inv.left =
-      (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom φ))).isoPullback.hom :=
+      (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom φ))).isoPullback.hom :=
   rfl
 
 /-- **The single-factor base-change morphism, read off the identification of the base change.**
@@ -637,17 +639,17 @@ Composing the comparison with the fibre product with the projection to `ℙⁿ_R
 base-change morphism `ℙⁿ_S ⟶ ℙⁿ_R`. -/
 theorem projectiveSpacePullbackIso_inv_left_comp_fst :
     (projectiveSpacePullbackIso φ n).inv.left ≫
-        pullback.fst ((projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))).hom
-          (Spec.map (ofHom φ)) =
+        pullback.fst ((projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))).hom
+          (AlgebraicGeometry.Spec.map (ofHom φ)) =
       projectiveSpaceOverRingMap n (ofHom φ) :=
-  (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom φ))).isoPullback_hom_fst
+  (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom φ))).isoPullback_hom_fst
 
 /-- **The base-change morphism of a power lies over the morphism of base schemes.** -/
 theorem projectiveSpacePowerOverRingMap_comp_hom :
     projectiveSpacePowerOverRingMap R n S φ m ≫ (projectiveSpacePowerOver R n m).hom =
-      (projectiveSpacePowerOver S n m).hom ≫ Spec.map (ofHom φ) := by
+      (projectiveSpacePowerOver S n m).hom ≫ AlgebraicGeometry.Spec.map (ofHom φ) := by
   rw [projectiveSpacePowerOverRingMap, Category.assoc, pullback.condition, ← Category.assoc]
-  exact congrArg (fun u => u ≫ Spec.map (ofHom φ))
+  exact congrArg (fun u => u ≫ AlgebraicGeometry.Spec.map (ofHom φ))
     (Over.w (projectiveSpacePowerPullbackIso φ n m).inv)
 
 /-- **The base-change morphism of a power is the single-factor base-change morphism in every
@@ -657,23 +659,23 @@ about the power to the corresponding statement about one factor. -/
 theorem projectiveSpacePowerOverRingMap_comp_pi_left (i : Fin m) :
     projectiveSpacePowerOverRingMap R n S φ m ≫
         (Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) i).left =
+          (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) i).left =
       (Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing n (.of S)).asOver (Spec (.of S))) i).left ≫
+          (projectiveSpaceOverRing n (.of S)).asOver (AlgebraicGeometry.Spec (.of S))) i).left ≫
         projectiveSpaceOverRingMap n (ofHom φ) := by
   have hπ := projectiveSpacePowerPullbackIso_hom_π R n S φ m i
   have hmove : (projectiveSpacePowerPullbackIso φ n m).inv ≫
-      (Over.pullback (Spec.map (ofHom φ))).map
+      (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).map
         (Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) i) =
+          (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) i) =
       Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing n (.of S)).asOver (Spec (.of S))) i ≫
+          (projectiveSpaceOverRing n (.of S)).asOver (AlgebraicGeometry.Spec (.of S))) i ≫
         (projectiveSpacePullbackIso φ n).inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, hπ, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
   have hleft := congrArg
     (fun u => Over.Hom.left u ≫ pullback.fst
-      ((projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))).hom (Spec.map (ofHom φ)))
+      ((projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))).hom (AlgebraicGeometry.Spec.map (ofHom φ)))
     hmove
   simp only [Over.comp_left, Over.pullback_map_left, Category.assoc, pullback.lift_fst] at hleft
   rw [projectiveSpacePullbackIso_inv_left_comp_fst R n S φ] at hleft
@@ -691,7 +693,7 @@ theorem projectiveSpacePowerOverRingMap_comp_projectiveSpacePowerMatrixAut
       (projectiveSpacePowerMatrixAut S n m
           (fun i => Matrix.GeneralLinearGroup.map φ (M i))).asIso.hom.left ≫
         projectiveSpacePowerOverRingMap R n S φ m := by
-  refine eq_of_comp_pi_left _ ((projectiveSpacePowerOver S n m).hom ≫ Spec.map (ofHom φ)) _ _
+  refine eq_of_comp_pi_left _ ((projectiveSpacePowerOver S n m).hom ≫ AlgebraicGeometry.Spec.map (ofHom φ)) _ _
     ?_ ?_ ?_
   · rw [Category.assoc, Over.w (projectiveSpacePowerMatrixAut R n m M).asIso.hom,
       projectiveSpacePowerOverRingMap_comp_hom]
@@ -742,11 +744,11 @@ variable {A : Type u} [CommRing A] (α : R →+* A) (γ : A →+* R)
 include hγ in
 /-- A ring-theoretic retraction gives a section of the morphism of spectra. -/
 theorem specMap_comp_specMap_eq_id :
-    Spec.map (ofHom γ) ≫ Spec.map (ofHom α) = 𝟙 (Spec (CommRingCat.of R)) := by
+    AlgebraicGeometry.Spec.map (ofHom γ) ≫ AlgebraicGeometry.Spec.map (ofHom α) = 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of R)) := by
   have h : CommRingCat.ofHom α ≫ CommRingCat.ofHom γ = 𝟙 (CommRingCat.of R) := by
     rw [← CommRingCat.ofHom_comp, hγ]
     exact CommRingCat.ofHom_id
-  rw [← Spec.map_comp, h, Spec.map_id]
+  rw [← AlgebraicGeometry.Spec.map_comp, h, AlgebraicGeometry.Spec.map_id]
 
 include hγ in
 /-- **Base change of `ℙⁿ` along a retraction undoes base change along the morphism it
@@ -780,12 +782,12 @@ theorem projectiveSpacePowerOverRingMap_comp_self :
 Composing the section attached to the retraction `γ` with the identification of the base change
 of `(ℙⁿ_R)^m` along `α` with `(ℙⁿ_A)^m` gives the base-change morphism of powers along `γ`. -/
 theorem pullbackSectionOfRetraction_comp_projectiveSpacePowerPullbackIso_hom_left :
-    pullbackSectionOfRetraction (projectiveSpacePowerOver R n m) (Spec.map (ofHom α))
-          (Spec.map (ofHom γ)) (specMap_comp_specMap_eq_id R α γ hγ) ≫
+    pullbackSectionOfRetraction (projectiveSpacePowerOver R n m) (AlgebraicGeometry.Spec.map (ofHom α))
+          (AlgebraicGeometry.Spec.map (ofHom γ)) (specMap_comp_specMap_eq_id R α γ hγ) ≫
         (projectiveSpacePowerPullbackIso α n m).hom.left =
       projectiveSpacePowerOverRingMap A n R γ m := by
   refine eq_of_comp_pi_left _
-    ((projectiveSpacePowerOver R n m).hom ≫ Spec.map (ofHom γ)) _ _ ?_ ?_ ?_
+    ((projectiveSpacePowerOver R n m).hom ≫ AlgebraicGeometry.Spec.map (ofHom γ)) _ _ ?_ ?_ ?_
   · rw [Category.assoc, Over.w (projectiveSpacePowerPullbackIso α n m).hom]
     exact pullbackSectionOfRetraction_comp_snd _ _ _ _
   · exact projectiveSpacePowerOverRingMap_comp_hom A n R γ m
@@ -793,16 +795,16 @@ theorem pullbackSectionOfRetraction_comp_projectiveSpacePowerPullbackIso_hom_lef
     have hπ := congrArg Over.Hom.left (projectiveSpacePowerPullbackIso_hom_π R n A α m i)
     simp only [Over.comp_left] at hπ
     have hfst : pullbackSectionOfRetraction (projectiveSpacePowerOver R n m)
-          (Spec.map (ofHom α)) (Spec.map (ofHom γ)) (specMap_comp_specMap_eq_id R α γ hγ) ≫
-        ((Over.pullback (Spec.map (ofHom α))).map (Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) i)).left =
+          (AlgebraicGeometry.Spec.map (ofHom α)) (AlgebraicGeometry.Spec.map (ofHom γ)) (specMap_comp_specMap_eq_id R α γ hγ) ≫
+        ((Over.pullback (AlgebraicGeometry.Spec.map (ofHom α))).map (Pi.π (fun _ : Fin m =>
+          (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) i)).left =
         pullback.lift ((Pi.π (fun _ : Fin m =>
-            (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) i).left)
-          ((projectiveSpacePowerOver R n m).hom ≫ Spec.map (ofHom γ))
+            (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) i).left)
+          ((projectiveSpacePowerOver R n m).hom ≫ AlgebraicGeometry.Spec.map (ofHom γ))
           (by
             rw [Category.assoc, specMap_comp_specMap_eq_id R α γ hγ, Category.comp_id]
             exact Over.w (Pi.π (fun _ : Fin m =>
-              (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) i)) := by
+              (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) i)) := by
       refine pullback.hom_ext ?_ ?_
       · rw [Category.assoc, pullback.lift_fst]
         simp only [Over.pullback_map_left, pullback.lift_fst]
@@ -815,16 +817,16 @@ theorem pullbackSectionOfRetraction_comp_projectiveSpacePowerPullbackIso_hom_lef
     refine comp_inv_eq_of_eq_comp_hom _ _ _ (pullback.hom_ext ?_ ?_)
     · exact (pullback.lift_fst _ _ _).trans
         (comp_comp_comp_comp_eq_left _ _ _ _ _
-          (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom α))).isoPullback_hom_fst
+          (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom α))).isoPullback_hom_fst
           (projectiveSpaceOverRingMap_comp_self R n α γ hγ)).symm
     · refine (pullback.lift_snd _ _ _).trans
         ((comp_comp_comp_comp_eq _ _ _ _ _ _
-            (isPullback_projectiveSpaceOverMap n (Spec.map (ofHom α))).isoPullback_hom_snd
-            (projectiveSpaceOverMap_fst n (Spec.map (ofHom γ)))).trans ?_).symm
+            (isPullback_projectiveSpaceOverMap n (AlgebraicGeometry.Spec.map (ofHom α))).isoPullback_hom_snd
+            (projectiveSpaceOverMap_fst n (AlgebraicGeometry.Spec.map (ofHom γ)))).trans ?_).symm
       exact (Category.assoc _ _ _).symm.trans
-        (congrArg (fun u => u ≫ Spec.map (ofHom γ))
+        (congrArg (fun u => u ≫ AlgebraicGeometry.Spec.map (ofHom γ))
           (Over.w (Pi.π (fun _ : Fin m =>
-            (projectiveSpaceOverRing n (.of R)).asOver (Spec (.of R))) i)))
+            (projectiveSpaceOverRing n (.of R)).asOver (AlgebraicGeometry.Spec (.of R))) i)))
 
 /-- **The family of automorphisms given by a matrix over `A`, evaluated at a point of
 `Spec A`.** Restricting the automorphism of the base change of `(ℙⁿ_R)^m` along `α` attached to
@@ -835,11 +837,11 @@ This is what makes the generic matrix over the coordinate ring of the general li
 *family*: its value at a point of the group is the automorphism that point names. -/
 theorem pullbackSectionOfRetraction_comp_projectiveSpacePowerMatrixAut
     (M : Fin m → Matrix.GeneralLinearGroup (Fin (n + 1)) A) :
-    pullbackSectionOfRetraction (projectiveSpacePowerOver R n m) (Spec.map (ofHom α))
-          (Spec.map (ofHom γ)) (specMap_comp_specMap_eq_id R α γ hγ) ≫
+    pullbackSectionOfRetraction (projectiveSpacePowerOver R n m) (AlgebraicGeometry.Spec.map (ofHom α))
+          (AlgebraicGeometry.Spec.map (ofHom γ)) (specMap_comp_specMap_eq_id R α γ hγ) ≫
         ((Aut.autMulEquivOfIso (projectiveSpacePowerPullbackIso α n m)).symm
           (projectiveSpacePowerMatrixAut A n m M)).asIso.hom.left ≫
-        pullback.fst (projectiveSpacePowerOver R n m).hom (Spec.map (ofHom α)) =
+        pullback.fst (projectiveSpacePowerOver R n m).hom (AlgebraicGeometry.Spec.map (ofHom α)) =
       (projectiveSpacePowerMatrixAut R n m
         (fun i => Matrix.GeneralLinearGroup.map γ (M i))).asIso.hom.left := by
   have hΨ : ((Aut.autMulEquivOfIso (projectiveSpacePowerPullbackIso α n m)).symm
@@ -876,7 +878,7 @@ theorem pullbackSectionOfRetraction_comp_projectiveLinePowerGeneralLinearAction
     (γ : generalLinearTwoPowerCoordinateRing k m →+* k)
     (hγ : γ.comp (algebraMap k (generalLinearTwoPowerCoordinateRing k m)) = RingHom.id k) :
     pullbackSectionOfRetraction (projectiveSpacePowerOver k 1 m)
-          (Spec.map (generalLinearTwoPowerStructureMap k m)) (Spec.map (ofHom γ))
+          (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) (AlgebraicGeometry.Spec.map (ofHom γ))
           (specMap_comp_specMap_eq_id k
             (algebraMap k (generalLinearTwoPowerCoordinateRing k m)) γ hγ) ≫
         projectiveLinePowerGeneralLinearAction k m =
@@ -899,8 +901,8 @@ subset, the same property of the single automorphism `x ↦ M · x`. -/
 theorem pullbackSectionOfRetraction_comp_projectiveLinePowerGeneralLinearAction_point
     (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) k) :
     pullbackSectionOfRetraction (projectiveSpacePowerOver k 1 m)
-          (Spec.map (generalLinearTwoPowerStructureMap k m))
-          (Spec.map (ofHom (generalLinearTwoPowerPoint k m M)))
+          (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))
+          (AlgebraicGeometry.Spec.map (ofHom (generalLinearTwoPowerPoint k m M)))
           (specMap_comp_specMap_eq_id k
             (algebraMap k (generalLinearTwoPowerCoordinateRing k m))
             (generalLinearTwoPowerPoint k m M)
@@ -919,3 +921,4 @@ end Model
 end AlgebraicGeometry
 
 end
+end Stacks

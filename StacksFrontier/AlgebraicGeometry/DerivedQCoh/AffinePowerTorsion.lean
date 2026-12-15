@@ -96,10 +96,10 @@ variable (R : Type u) [CommRing R]
 is `R`-linear (`Stacks.AlgebraicGeometry.TopDegreeBaseChange.linear_tildeFunctor`), and a
 functor induced on localizations by a linear functor is linear. -/
 theorem derivedTilde_linear :
-    letI : Linear R (Spec (CommRingCat.of R)).Modules := modulesLinear R (specBase R)
+    letI : Linear R (Spec (CommRingCat.of R)).Modules := AlgebraicGeometry.modulesLinear R (specBase R)
     Functor.Linear R
       (AlgebraicGeometry.tilde.functor (CommRingCat.of R)).mapDerivedCategory := by
-  let : Linear R (Spec (CommRingCat.of R)).Modules := modulesLinear R (specBase R)
+  let : Linear R (Spec (CommRingCat.of R)).Modules := AlgebraicGeometry.modulesLinear R (specBase R)
   let : Functor.Linear R (AlgebraicGeometry.tilde.functor (CommRingCat.of R)) :=
     linear_tildeFunctor R
   exact (Localization.functor_linear_iff DerivedCategory.Q
@@ -121,7 +121,7 @@ theorem exists_pow_smul_eq_zero_homology_of_cohomologySupportedOn (f : R)
     (N : DerivedCategory (ModuleCat.{u} (CommRingCat.of R)))
     {E' : DerivedCategory (Spec (CommRingCat.of R)).Modules}
     (e : (AlgebraicGeometry.tilde.functor (CommRingCat.of R)).mapDerivedCategory.obj N ≅ E')
-    (hE' : CohomologySupportedOn (Spec (CommRingCat.of R)).ringCatSheaf
+    (hE' : AlgebraicGeometry.CohomologySupportedOn (Spec (CommRingCat.of R)).ringCatSheaf
       (PrimeSpectrum.zeroLocus {f}) E')
     (p : ℤ) (y : (DerivedCategory.homologyFunctor (ModuleCat.{u} (CommRingCat.of R)) p).obj N) :
     ∃ k : ℕ, f ^ k • y = 0 := by
@@ -157,12 +157,12 @@ theorem exists_pow_smul_eq_zero_of_isPerfect_of_cohomologySupportedOn (f : R)
       (Spec (CommRingCat.of R)).Modules n).obj E).IsQuasicoherent)
     (hE'q : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (Spec (CommRingCat.of R)).Modules n).obj E').IsQuasicoherent)
-    (hsupp : CohomologySupportedOn (Spec (CommRingCat.of R)).ringCatSheaf
+    (hsupp : AlgebraicGeometry.CohomologySupportedOn (Spec (CommRingCat.of R)).ringCatSheaf
       (PrimeSpectrum.zeroLocus {f}) E')
     (α : E ⟶ E') :
-    letI : Linear R (Spec (CommRingCat.of R)).Modules := modulesLinear R (specBase R)
+    letI : Linear R (Spec (CommRingCat.of R)).Modules := AlgebraicGeometry.modulesLinear R (specBase R)
     ∃ k : ℕ, f ^ k • α = 0 := by
-  let : Linear R (Spec (CommRingCat.of R)).Modules := modulesLinear R (specBase R)
+  let : Linear R (Spec (CommRingCat.of R)).Modules := AlgebraicGeometry.modulesLinear R (specBase R)
   let : Functor.Linear R
       (AlgebraicGeometry.tilde.functor (CommRingCat.of R)).mapDerivedCategory :=
     derivedTilde_linear R

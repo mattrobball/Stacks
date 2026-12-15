@@ -72,12 +72,14 @@ categories are the standard ones, `HasDerivedCategory.standard`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.Localization
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {T S : B.Scheme} (f : T ⟶ S)
 
@@ -240,13 +242,13 @@ instance bigEtaleAbelianInverseImage_preservesFiniteLimits :
 /-- The inverse image `g_big^{-1}` of abelian sheaves preserves finite colimits. -/
 instance bigEtaleAbelianInverseImage_preservesFiniteColimits :
     PreservesFiniteColimits (bigEtaleAbelianInverseImage B g) := by
-  have adj := (Over.map g).sheafAdjunctionPullbackCocontinuous Ab.{u + 1}
+  have adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (Over.map g) Ab.{u + 1})
     (BigEtaleOver.topology B X.obj X.property) (BigEtaleOver.topology B Y.obj Y.property)
-  have : PreservesFiniteColimits ((Over.map g).sheafPullbackCocontinuous Ab.{u + 1}
+  have : PreservesFiniteColimits ((CategoryTheory.Functor.sheafPullbackCocontinuous (Over.map g) Ab.{u + 1})
       (BigEtaleOver.topology B X.obj X.property) (BigEtaleOver.topology B Y.obj Y.property)) :=
     (adj.leftAdjoint_preservesColimits.{u + 1, u + 1}).preservesFiniteColimits
   exact preservesFiniteColimits_of_natIso
-    ((Over.map g).sheafPullbackCocontinuousIsoSheafPushforwardContinuous Ab.{u + 1}
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map g) Ab.{u + 1})
       (BigEtaleOver.topology B X.obj X.property) (BigEtaleOver.topology B Y.obj Y.property))
 
 /-- `i_g^{-1} = π_{X, *} ∘ g_big^{-1}` on abelian sheaves: `V/X ↦ V/Y` is the inclusion of the
@@ -581,7 +583,7 @@ theorem isKInjective_bigEtaleModuleInverseImage
     (bigEtaleOverRingedTopos_wEqualsLocallyBijective B Y)
     (bigEtaleOverRingedTopos_hasWeakSheafify B X)
     (bigEtaleOverRingedTopos_wEqualsLocallyBijective B X)
-    (GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _).isRightAdjoint
+    (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _).isRightAdjoint
     (GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u} _) I ‹_›
 
 variable (D : CartesianBaseChangeSituation.{u})
@@ -594,16 +596,16 @@ theorem CartesianBaseChangeSituation.isPullback : IsPullback D.g' D.f' D.f D.gHo
 /-- The base-change comparison `T' ×_{S'} V ⟶ T ×_S V`, for `V` over `S'`, commutes with the two
 projections to `V`. -/
 theorem overPullbackBaseChangeIso_inv_app_left_fst (V : Over D.S') :
-    ((overPullbackBaseChangeIso D.g' D.f' D.f D.gHom D.isPullback).inv.app V).left ≫
+    ((CategoryTheory.overPullbackBaseChangeIso D.g' D.f' D.f D.gHom D.isPullback).inv.app V).left ≫
         pullback.fst (V.hom ≫ D.gHom) D.f = pullback.fst V.hom D.f' := by
-  simp [overPullbackBaseChangeIso, IsPullback.isoIsPullback_inv_fst]
+  simp [CategoryTheory.overPullbackBaseChangeIso, IsPullback.isoIsPullback_inv_fst]
 
 /-- `overPullbackBaseChangeIso_inv_app_left_fst` on global functions. -/
 theorem overPullbackBaseChangeIso_inv_app_left_Γ (V : Over D.S') :
-    Scheme.Γ.map (D.B.inclusion.map (pullback.fst (V.hom ≫ D.gHom) D.f)).op ≫
-        Scheme.Γ.map (D.B.inclusion.map ((overPullbackBaseChangeIso D.g' D.f' D.f D.gHom
+    AlgebraicGeometry.Scheme.Γ.map (D.B.inclusion.map (pullback.fst (V.hom ≫ D.gHom) D.f)).op ≫
+        AlgebraicGeometry.Scheme.Γ.map (D.B.inclusion.map ((CategoryTheory.overPullbackBaseChangeIso D.g' D.f' D.f D.gHom
           D.isPullback).inv.app V).left).op =
-      Scheme.Γ.map (D.B.inclusion.map (pullback.fst V.hom D.f')).op := by
+      AlgebraicGeometry.Scheme.Γ.map (D.B.inclusion.map (pullback.fst V.hom D.f')).op := by
   rw [← Functor.map_comp, ← op_comp, ← Functor.map_comp, overPullbackBaseChangeIso_inv_app_left_fst]
 
 /-- `g_big^* f_{big, *} = f'_{big, *} (g'_big)^*` on site-presented direct images of
@@ -618,17 +620,17 @@ def bigEtaleModulePushforwardInverseImageToposIso :
   let r := bigEtaleRestrictionRingedToposSiteHom D.B D.gHom
   let r' := bigEtaleRestrictionRingedToposSiteHom D.B D.g'
   let e : (a'.comp r').u ≅ (r.comp a).u :=
-    (overPullbackBaseChangeIso D.g' D.f' D.f D.gHom D.isPullback).symm
+    (CategoryTheory.overPullbackBaseChangeIso D.g' D.f' D.f D.gHom D.isPullback).symm
   letI := (a'.comp r').isContinuous
   letI := (r.comp a).isContinuous
   (a.pushforwardToposCompIso r).symm ≪≫
     SheafOfModules.pushforwardCongr₂ _ e (by
       apply ObjectProperty.hom_ext
       ext V x
-      change (Scheme.Γ.map (D.B.inclusion.map (pullback.fst (V.unop.hom ≫ D.gHom) D.f)).op ≫
-          Scheme.Γ.map (D.B.inclusion.map ((overPullbackBaseChangeIso D.g' D.f' D.f D.gHom
+      change (AlgebraicGeometry.Scheme.Γ.map (D.B.inclusion.map (pullback.fst (V.unop.hom ≫ D.gHom) D.f)).op ≫
+          AlgebraicGeometry.Scheme.Γ.map (D.B.inclusion.map ((CategoryTheory.overPullbackBaseChangeIso D.g' D.f' D.f D.gHom
             D.isPullback).inv.app V.unop).left).op) x =
-        Scheme.Γ.map (D.B.inclusion.map (pullback.fst V.unop.hom D.f')).op x
+        AlgebraicGeometry.Scheme.Γ.map (D.B.inclusion.map (pullback.fst V.unop.hom D.f')).op x
       exact congrArg (fun φ => (ConcreteCategory.hom φ) x)
         (overPullbackBaseChangeIso_inv_app_left_Γ D V.unop)) ≪≫
     r'.pushforwardToposCompIso a'
@@ -730,3 +732,4 @@ end ModuleBaseChange
 end Modules
 
 end AlgebraicGeometry
+end Stacks

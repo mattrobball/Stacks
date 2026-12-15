@@ -87,6 +87,7 @@ a consumer who knows only that the base change is invertible.
 * [Stacks Project, Tag 0B8I](https://stacks.math.columbia.edu/tag/0B8I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -94,6 +95,7 @@ universe u v w
 open TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Faithfully flat descent of invertibility.**  If `S` is a faithfully flat `R`-algebra and
 the `S`-module `S ⊗[R] M` is invertible, then `M` is an invertible `R`-module.
@@ -128,3 +130,4 @@ public theorem Invertible.of_invertible_tensorProduct {R : Type u} [CommRing R] 
 end Module
 
 end
+end Stacks

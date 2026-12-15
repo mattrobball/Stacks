@@ -64,6 +64,7 @@ inside the structure instance would be a beta-redex that the kernel unfolds at e
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
@@ -279,3 +280,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

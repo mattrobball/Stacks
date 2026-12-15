@@ -243,7 +243,7 @@ def pulledBackUnit (adjf : Lf ⊣ Rf) (TA : A × A ⥤ A) (TB : B × B ⥤ B)
     (hαf : IsIso (αf.app (J, Rf.obj K))) :
     TB.obj (Lf.obj J, Lf.obj (Rf.obj K)) ⟶ Lf.obj (Rf.obj K) :=
   haveI := hαf
-  inv (αf.app (J, Rf.obj K)) ≫ Lf.map (unitDescent adjf TA TB αf J K v)
+  CategoryTheory.inv (αf.app (J, Rf.obj K)) ≫ Lf.map (unitDescent adjf TA TB αf J K v)
 
 /-- **The trivialization transported to `A'` at `Lg (Rf K)`**: `Lg` of `unitDescent`, read
 through the comparison `αg` at `(J, Rf K)`. -/
@@ -252,7 +252,7 @@ def sourceUnit (adjf : Lf ⊣ Rf) (TA : A × A ⥤ A) (TB : B × B ⥤ B) (TA' :
     (v : TB.obj (Lf.obj J, K) ⟶ K) (hαg : IsIso (αg.app (J, Rf.obj K))) :
     TA'.obj (Lg.obj J, Lg.obj (Rf.obj K)) ⟶ Lg.obj (Rf.obj K) :=
   haveI := hαg
-  inv (αg.app (J, Rf.obj K)) ≫ Lg.map (unitDescent adjf TA TB αf J K v)
+  CategoryTheory.inv (αg.app (J, Rf.obj K)) ≫ Lg.map (unitDescent adjf TA TB αf J K v)
 
 /-- **The identification downstairs**, `ι₁` read backwards: the projection-formula map of
 `Lg ⊣ Rg` at `(Lg J, Rf K)` followed by `Rg` of the trivialization on `A'`. -/
@@ -273,7 +273,7 @@ def targetUnit (eg : Lg ⋙ Lf' ≅ Lc) (ef : Lf ⋙ Lg' ≅ Lc) (TB : B × B �
     TB'.obj (Lf'.obj (Lg.obj J), Lg'.obj W) ⟶ Lg'.obj W :=
   haveI := hαg'
   TB'.map ((pullbackComparisonIso eg ef).hom.app J ×ₘ 𝟙 (Lg'.obj W)) ≫
-    inv (αg'.app (Lf.obj J, W)) ≫ Lg'.map w
+    CategoryTheory.inv (αg'.app (Lf.obj J, W)) ≫ Lg'.map w
 
 /-- **The identification upstairs**, `ι₂` and `ι₃` read backwards: the base change map of the
 transposed square at `Lg J` in the first tensor factor, then the projection-formula map of
@@ -336,10 +336,10 @@ theorem targetUnit_comp_map_counit (adjf : Lf ⊣ Rf) (eg : Lg ⋙ Lf' ≅ Lc) (
       (𝟙 (Lf.obj J) ×ₘ adjf.counit.app K)
     simpa only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.prod_map,
       CategoryTheory.Functor.map_id] using h
-  have hnat : inv (αg'.app (Lf.obj J, Lf.obj (Rf.obj K))) ≫
+  have hnat : CategoryTheory.inv (αg'.app (Lf.obj J, Lf.obj (Rf.obj K))) ≫
       Lg'.map (TB.map (𝟙 (Lf.obj J) ×ₘ adjf.counit.app K)) =
       TB'.map (𝟙 (Lg'.obj (Lf.obj J)) ×ₘ Lg'.map (adjf.counit.app K)) ≫
-        inv (αg'.app (Lf.obj J, K)) := by
+        CategoryTheory.inv (αg'.app (Lf.obj J, K)) := by
     rw [IsIso.inv_comp_eq, ← Category.assoc, IsIso.eq_comp_inv]
     exact h0
   rw [targetUnit, targetUnit]

@@ -46,6 +46,7 @@ proof over a scheme only applies them.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 open scoped nonZeroDivisors
@@ -53,6 +54,7 @@ open scoped nonZeroDivisors
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Algebraic
 
@@ -142,11 +144,11 @@ end Algebraic
 functions is the total quotient ring of the local ring. -/
 @[stacks 02OV "part (1), for the sheaf", ega "IV 21.6.7" "partial"]
 theorem stalk_totalQuotientSheaf_isFractionRing_of_isLocallyNoetherian
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (x : X) :
-    letI : Algebra (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x) :=
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
+    letI : Algebra (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) :=
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
-        X.toTotalQuotientSheaf.hom).hom.toAlgebra
-    IsFractionRing (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x) := by
+        (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).hom.toAlgebra
+    IsFractionRing (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) := by
   let _ : Algebra (X.presheaf.stalk x) (X.presheaf.totalQuotientPresheaf.stalk x) :=
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
       X.presheaf.toTotalQuotientPresheaf).hom.toAlgebra
@@ -154,7 +156,7 @@ theorem stalk_totalQuotientSheaf_isFractionRing_of_isLocallyNoetherian
       (X.presheaf.totalQuotientPresheaf.stalk x) :=
     stalk_totalQuotientPresheaf_isFractionRing_of_isLocallyNoetherian X x
   rw [stalkFunctor_map_toTotalQuotientSheaf_hom X x]
-  let _ : Algebra (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x) :=
+  let _ : Algebra (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) :=
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map X.presheaf.toTotalQuotientPresheaf ≫
       (stalkTotalQuotientSheafIso X x).hom).hom.toAlgebra
   exact IsLocalization.isLocalization_of_algEquiv _
@@ -163,12 +165,12 @@ theorem stalk_totalQuotientSheaf_isFractionRing_of_isLocallyNoetherian
 
 /-- Over an affine open of a locally Noetherian scheme the denominators of a section of the
 sheaf of meromorphic functions lie in no associated prime of the ring of regular functions. -/
-private lemma denominators_notLe_of_mem_associatedPrimes (X : Scheme.{u})
-    [IsLocallyNoetherian X] {U : X.Opens} (hU : IsAffineOpen U)
-    (t : X.totalQuotientSheaf.presheaf.obj (op U)) {q : Ideal Γ(X, U)}
+private lemma denominators_notLe_of_mem_associatedPrimes (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (t : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op U)) {q : Ideal Γ(X, U)}
     (hqass : q ∈ associatedPrimes Γ(X, U) Γ(X, U)) :
-    ¬ denominators (X.toTotalQuotientSheaf.hom.app (op U)).hom t ≤ q := by
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    ¬ denominators ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom t ≤ q := by
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   intro hIq
   have : q.IsPrime := hqass.isPrime
   obtain ⟨x, hxU, hqx⟩ :
@@ -183,19 +185,19 @@ private lemma denominators_notLe_of_mem_associatedPrimes (X : Scheme.{u})
     X.presheaf.algebra_section_stalk ⟨x, hxU⟩
   have : IsLocalization q.primeCompl (X.presheaf.stalk x) :=
     hqx ▸ hU.isLocalization_stalk ⟨x, hxU⟩
-  let : Algebra (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x) :=
+  let : Algebra (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) :=
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
-      X.toTotalQuotientSheaf.hom).hom.toAlgebra
-  have : IsFractionRing (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x) :=
+      (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).hom.toAlgebra
+  have : IsFractionRing (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) :=
     stalk_totalQuotientSheaf_isFractionRing_of_isLocallyNoetherian X x
-  have hgerm : ∀ c : Γ(X, U), X.totalQuotientSheaf.presheaf.germ U x hxU
-      ((X.toTotalQuotientSheaf.hom.app (op U)).hom c) =
-      algebraMap (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x)
+  have hgerm : ∀ c : Γ(X, U), (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ U x hxU
+      (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom c) =
+      algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x)
         (algebraMap Γ(X, U) (X.presheaf.stalk x) c) :=
     fun c => (TopCat.Presheaf.stalkFunctor_map_germ_apply U x hxU
-      X.toTotalQuotientSheaf.hom c).symm
+      (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom c).symm
   obtain ⟨⟨a', b'⟩, hab⟩ := IsLocalization.surj (M := (X.presheaf.stalk x)⁰)
-    (X.totalQuotientSheaf.presheaf.germ U x hxU t)
+    ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ U x hxU t)
   obtain ⟨⟨c₁, d₁⟩, hc₁⟩ :=
     IsLocalization.surj (M := q.primeCompl) (b' : X.presheaf.stalk x)
   obtain ⟨⟨a₁, e₁⟩, ha₁⟩ := IsLocalization.surj (M := q.primeCompl) a'
@@ -204,27 +206,27 @@ private lemma denominators_notLe_of_mem_associatedPrimes (X : Scheme.{u})
     isFraction_denominator_mem_nonZeroDivisors _ b'.property hc₁
       (IsLocalization.map_units (X.presheaf.stalk x) d₁)
       (IsLocalization.map_units (X.presheaf.stalk x) e₁)
-  have hgzero : X.totalQuotientSheaf.presheaf.germ U x hxU
-      ((X.toTotalQuotientSheaf.hom.app (op U)).hom (c₁ * (e₁ : Γ(X, U))) * t -
-        (X.toTotalQuotientSheaf.hom.app (op U)).hom (a₁ * (d₁ : Γ(X, U)))) = 0 :=
-    map_mul_sub_eq_zero (X.totalQuotientSheaf.presheaf.germ U x hxU).hom _ _ t
-      ((congrArg (fun y => y * X.totalQuotientSheaf.presheaf.germ U x hxU t)
+  have hgzero : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ U x hxU
+      (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom (c₁ * (e₁ : Γ(X, U))) * t -
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom (a₁ * (d₁ : Γ(X, U)))) = 0 :=
+    map_mul_sub_eq_zero ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ U x hxU).hom _ _ t
+      ((congrArg (fun y => y * (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ U x hxU t)
         (hgerm (c₁ * (e₁ : Γ(X, U))))).trans
         ((mul_eq_of_isFraction (algebraMap Γ(X, U) (X.presheaf.stalk x))
-          (algebraMap (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x))
+          (algebraMap (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x))
           _ hab hc₁ ha₁).trans (hgerm (a₁ * (d₁ : Γ(X, U)))).symm))
   obtain ⟨W, hxW, iWU, iWU', hres⟩ :=
-    TopCat.Presheaf.germ_eq X.totalQuotientSheaf.presheaf x hxU hxU _ 0
+    TopCat.Presheaf.germ_eq (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf x hxU hxU _ 0
       (hgzero.trans (map_zero _).symm)
-  have hW0 : X.totalQuotientSheaf.presheaf.map iWU.op
-      ((X.toTotalQuotientSheaf.hom.app (op U)).hom (c₁ * (e₁ : Γ(X, U))) * t -
-        (X.toTotalQuotientSheaf.hom.app (op U)).hom (a₁ * (d₁ : Γ(X, U)))) = 0 :=
+  have hW0 : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map iWU.op
+      (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom (c₁ * (e₁ : Γ(X, U))) * t -
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom (a₁ * (d₁ : Γ(X, U)))) = 0 :=
     hres.trans (map_zero _)
   obtain ⟨e, heW, hxe⟩ := hU.exists_basicOpen_le (V := W) ⟨x, hxW⟩ hxU
-  have hgD : X.totalQuotientSheaf.presheaf.map (homOfLE (X.basicOpen_le e)).op
-      ((X.toTotalQuotientSheaf.hom.app (op U)).hom (c₁ * (e₁ : Γ(X, U))) * t -
-        (X.toTotalQuotientSheaf.hom.app (op U)).hom (a₁ * (d₁ : Γ(X, U)))) = 0 := by
-    refine Eq.trans ?_ ((congrArg (X.totalQuotientSheaf.presheaf.map (homOfLE heW).op)
+  have hgD : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE (X.basicOpen_le e)).op
+      (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom (c₁ * (e₁ : Γ(X, U))) * t -
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom (a₁ * (d₁ : Γ(X, U)))) = 0 := by
+    refine Eq.trans ?_ ((congrArg ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE heW).op)
       hW0).trans (map_zero _))
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
     rfl
@@ -232,19 +234,19 @@ private lemma denominators_notLe_of_mem_associatedPrimes (X : Scheme.{u})
   refine notMem_of_algebraMap_mem_nonZeroDivisors hqass
     (mul_pow_mem_nonZeroDivisors (algebraMap Γ(X, U) (X.presheaf.stalk x))
       ((X.mem_basicOpen' e ⟨x, hxU⟩).1 hxe) n hγ)
-    (hIq (pow_mul_mem_denominators (X.toTotalQuotientSheaf.hom.app (op U)).hom t n hn))
+    (hIq (pow_mul_mem_denominators ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom t n hn))
 
 /-- **The sheaf of meromorphic functions on an affine open of a locally Noetherian scheme.**
 The sections of `K_X` over an affine open `U` form the total quotient ring of `Γ(X, U)`. -/
 @[stacks 02OV "part (2)"]
 theorem isLocalization_totalQuotientSheaf_obj_of_isLocallyNoetherian
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (U : X.Opens) (hU : IsAffineOpen U) :
-    letI : Algebra Γ(X, U) (X.totalQuotientSheaf.presheaf.obj (op U)) :=
-      (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
-    IsLocalization Γ(X, U)⁰ (X.totalQuotientSheaf.presheaf.obj (op U)) := by
-  let : Algebra Γ(X, U) (X.totalQuotientSheaf.presheaf.obj (op U)) :=
-    (X.toTotalQuotientSheaf.hom.app (op U)).hom.toAlgebra
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    letI : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op U)) :=
+      ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
+    IsLocalization Γ(X, U)⁰ ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op U)) := by
+  let : Algebra Γ(X, U) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op U)) :=
+    ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom.toAlgebra
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let : Algebra Γ(X, U) (X.presheaf.totalQuotientPresheaf.obj (op U)) :=
     (X.presheaf.toTotalQuotientPresheaf.app (op U)).hom.toAlgebra
   have : IsLocalization Γ(X, U)⁰ (X.presheaf.totalQuotientPresheaf.obj (op U)) :=
@@ -254,9 +256,10 @@ theorem isLocalization_totalQuotientSheaf_obj_of_isLocallyNoetherian
       ((toSheafify (Opens.grothendieckTopology X)
         X.presheaf.totalQuotientPresheaf).app (op U)).hom
   · obtain ⟨z, ⟨s, hs⟩, hz⟩ := exists_mem_nonZeroDivisors_of_forall_notLe
-      (denominators (X.toTotalQuotientSheaf.hom.app (op U)).hom t : Ideal Γ(X, U))
+      (denominators ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom t : Ideal Γ(X, U))
       fun q hq => denominators_notLe_of_mem_associatedPrimes X hU t hq
     exact ⟨(s, ⟨z, hz⟩), by rwa [mul_comm]⟩
   · exact ⟨1, by rw [toTotalQuotientSheaf_app_injective X U hab]⟩
 
 end AlgebraicGeometry
+end Stacks

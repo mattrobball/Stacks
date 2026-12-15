@@ -75,14 +75,14 @@ Induction on `m`. The zeroth power is `𝒪_X`, whose cap product vanishes
 (`Stacks.Chow.firstChernClassCapOfInvertible_unit`); the step is
 `tensorPowSucc L (m + 1) = tensorPowSucc L m ⊗ ℒ` and the additivity of [Stacks, Tag 02SP]. -/
 theorem firstChernClassCapOfInvertible_tensorPowSucc (m : ℕ) (α : CycleGroup C p (k + 1)) :
-    firstChernClassCapOfInvertible C p k (tensorPowSucc L m) α =
+    firstChernClassCapOfInvertible C p k (AlgebraicGeometry.tensorPowSucc L m) α =
       m • firstChernClassCapOfInvertible C p k L α := by
   induction m with
   | zero =>
     rw [zero_nsmul]
     exact firstChernClassCapOfInvertible_unit C p k α
   | succ m ih =>
-    have h := firstChernClassCapOfInvertible_tensorObj C p k (tensorPowSucc L m) L α
+    have h := firstChernClassCapOfInvertible_tensorObj C p k (AlgebraicGeometry.tensorPowSucc L m) L α
     rw [ih] at h
     rw [succ_nsmul]
     exact h.symm
@@ -106,9 +106,9 @@ theorem firstChernClassCapOfInvertible_tensorPowModule
     [Stacks.Ample.IsInvertibleModule X L] (m : ℕ) (α : CycleGroup C p (k + 1)) :
     firstChernClassCapOfInvertible C p k (Stacks.Ample.tensorPowModule X L (m : ℤ)) α =
       m • firstChernClassCapOfInvertible C p k L α :=
-  (firstChernClassCapOfInvertible_congr C p k (tensorPowSucc L m)
+  (firstChernClassCapOfInvertible_congr C p k (AlgebraicGeometry.tensorPowSucc L m)
         (Stacks.Ample.tensorPowModule X L (m : ℤ))
-        (tensorPowSuccIsoTensorPowModule L m) α).symm.trans
+        (AlgebraicGeometry.tensorPowSuccIsoTensorPowModule L m) α).symm.trans
     (firstChernClassCapOfInvertible_tensorPowSucc C p k L m α)
 
 /-! ### The Weil divisor class of a tensor power -/
@@ -122,7 +122,7 @@ This is the form the divisibility arguments of chapter 45 use. Since
 section, the comparison runs through
 `Stacks.Chow.firstChernClassCapOfInvertible_fundamentalCycle_eq_firstChernClassCapFundamental`,
 which identifies it with the cap product of [Stacks, Tag 02SO] at the fundamental cycle. -/
-theorem firstChernClassCapFundamental_tensorPowModule [IsIntegral X] (d : ℤ)
+theorem firstChernClassCapFundamental_tensorPowModule [AlgebraicGeometry.IsIntegral X] (d : ℤ)
     (hd : schemeDeltaDimension C p = (d : EInt)) [Stacks.Ample.IsInvertibleModule X L] (m : ℕ) :
     firstChernClassCapFundamental C p d hd (Stacks.Ample.tensorPowModule X L (m : ℤ)) =
       m • firstChernClassCapFundamental C p d hd L :=

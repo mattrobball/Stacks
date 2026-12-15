@@ -17,9 +17,10 @@ arrow containment on sections,
 See `StacksFrontier/AlgebraicGeometry/Spaces/Groupoids/EtaleLocalizationArrowContainment.lean`
 for the overview and implementation notes.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -219,7 +220,7 @@ theorem mem_iff_mem_of_preimage_eq {D : Type v} [Category.{u} D] {X₁ X₂ : D�
 
 /-- A section of a fibre product is the one determined by its two projections. -/
 theorem eq_pullback_lift_fst_snd {D : Type v} [Category.{w} D] [HasPullbacks D]
-    {W A A' A'' : D} {f : A ⟶ A''} {g : A' ⟶ A''} (k : W ⟶ pullback f g)
+    {W A A' A'' : D} {f : A ⟶ A''} {g : A' ⟶ A''} (k : W ⟶ Limits.pullback f g)
     (hc : (k ≫ pullback.fst f g) ≫ f = (k ≫ pullback.snd f g) ≫ g) :
     k = pullback.lift (k ≫ pullback.fst f g) (k ≫ pullback.snd f g) hc :=
   pullback.hom_ext (pullback.lift_fst _ _ _).symm (pullback.lift_snd _ _ _).symm
@@ -259,7 +260,7 @@ Restated from the private declaration `pair_eq_of_subspace_eq` of
 its proof transcribed. -/
 theorem pair_eq_of_subspace_eq' {X Y U : AlgebraicSpaces C S hS} (f : X ⟶ Y)
     (q r : FiniteOpenSubspace C S hS f U) (hb : q.toBase = r.toBase)
-    (κ : pullback q.toBase.hom f.hom ⟶ pullback r.toBase.hom f.hom)
+    (κ : Limits.pullback q.toBase.hom f.hom ⟶ Limits.pullback r.toBase.hom f.hom)
     (hκ₁ : κ ≫ pullback.fst r.toBase.hom f.hom = pullback.fst q.toBase.hom f.hom)
     (hκ₂ : κ ≫ pullback.snd r.toBase.hom f.hom = pullback.snd q.toBase.hom f.hom)
     (hz : q.subspace = r.subspace.preimage κ) : q = r := by
@@ -268,7 +269,7 @@ theorem pair_eq_of_subspace_eq' {X Y U : AlgebraicSpaces C S hS} (f : X ⟶ Y)
   obtain rfl : aq = ar := hb
   have h₁ : κ ≫ pullback.fst aq.hom f.hom = pullback.fst aq.hom f.hom := hκ₁
   have h₂ : κ ≫ pullback.snd aq.hom f.hom = pullback.snd aq.hom f.hom := hκ₂
-  have hid : κ = 𝟙 (pullback aq.hom f.hom) := by
+  have hid : κ = 𝟙 (Limits.pullback aq.hom f.hom) := by
     apply pullback.hom_ext
     · rw [h₁, Category.id_comp]
     · rw [h₂, Category.id_comp]
@@ -283,7 +284,7 @@ theorem pair_eq_of_exists_lift_iff {X Y U : AlgebraicSpaces C S hS} (f : X ⟶ Y
     (q r : FiniteOpenSubspace C S hS f U) (hb : q.toBase = r.toBase)
     (hcond : pullback.fst q.toBase.hom f.hom ≫ r.toBase.hom =
       pullback.snd q.toBase.hom f.hom ≫ f.hom)
-    (hz : ∀ (V : BigFppfOver C S hS) (k : yoneda.obj V ⟶ pullback q.toBase.hom f.hom),
+    (hz : ∀ (V : BigFppfOver C S hS) (k : yoneda.obj V ⟶ Limits.pullback q.toBase.hom f.hom),
       (∃ n : yoneda.obj V ⟶ q.subspace.toFunctor, n ≫ q.subspace.ι = k) ↔
         ∃ n' : yoneda.obj V ⟶ r.subspace.toFunctor,
           n' ≫ r.subspace.ι = k ≫ pullback.lift (pullback.fst q.toBase.hom f.hom)
@@ -547,3 +548,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

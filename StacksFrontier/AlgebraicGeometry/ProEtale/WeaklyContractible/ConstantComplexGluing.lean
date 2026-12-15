@@ -41,30 +41,32 @@ of complexes over `V`, which is a quasi-isomorphism because invertibility is loc
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible Stacks.SheafMapGluing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible Stacks.SheafMapGluing
 
 universe w u
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The pieces of a clopen decomposition of a w-contractible affine are w-contractible
 affines.** Each piece is isomorphic to a clopen open subscheme
 (`AlgebraicGeometry.ProEtale.isAffine_and_isWContractible_of_isClopen`). -/
 theorem isAffineWContractible_clopenDecompositionObj {W : S.ProEt}
-    (hW : IsAffineWContractible W) {n : ℕ} {U : Fin n → Scheme.{u}}
+    (hW : IsAffineWContractible W) {n : ℕ} {U : Fin n → AlgebraicGeometry.Scheme.{u}}
     {f : (i : Fin n) → U i ⟶ W.left} (hdec : IsClopenDecompositionCover U f)
-    (hf : ∀ i, WeaklyEtale (f i ≫ W.hom)) (i : Fin n) :
+    (hf : ∀ i, AlgebraicGeometry.WeaklyEtale (f i ≫ W.hom)) (i : Fin n) :
     IsAffineWContractible (clopenDecompositionObj W f hf i) := by
   obtain ⟨hA, hC⟩ := hW
   have := hdec.openImmersion i
   obtain ⟨h₁, h₂⟩ := ProEtale.isAffine_and_isWContractible_of_isClopen hC (f i).opensRange
     (by simpa using hdec.clopen i)
   let e := (f i).isoOpensRange
-  have : IsAffine (U i) := .of_isIso e.hom
+  have : AlgebraicGeometry.IsAffine (U i) := .of_isIso e.hom
   exact ⟨this, ProEtale.isWContractible_of_ringEquiv
-    (Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv.symm h₂⟩
+    (AlgebraicGeometry.Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv.symm h₂⟩
 
 variable {R : Type (max (u + 1) w)} [Ring R]
 
@@ -75,7 +77,7 @@ over the final object are exact
 so the constant sheaf on a projective module is projective. -/
 theorem projective_constantSheaf_over_of_isAffineWContractible {W : S.ProEt}
     (hW : IsAffineWContractible W) (M : ModuleCat.{max (u + 1) w} R) [Projective M] :
-    Projective ((constantSheaf ((ProEt.topology S).over W) (ModuleCat.{max (u + 1) w} R)).obj M) :=
+    Projective ((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology S).over W) (ModuleCat.{max (u + 1) w} R)).obj M) :=
   have := hW.1
   Stacks.ConstantSheaf.projective_constantSheaf_of_surjective_app _ R Over.mkIdTerminal
     (fun φ hφ => surjective_app_over_of_isWContractible W hW.2 φ hφ) M
@@ -87,21 +89,22 @@ onto families of maps between their restrictions to the `S_proét/W_i`: this is
 `AlgebraicGeometry.Scheme.ProEt.bijective_restrict_clopenDecomposition` for the sheaf of
 morphisms. -/
 theorem bijective_overMapPullback_map_clopenDecomposition {A : Type*} [Category A]
-    (F G : Sheaf (ProEt.topology S) A) (W : S.ProEt) {n : ℕ} {U : Fin n → Scheme.{u}}
+    (F G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology S) A) (W : S.ProEt) {n : ℕ} {U : Fin n → AlgebraicGeometry.Scheme.{u}}
     {f : (i : Fin n) → U i ⟶ W.left} (hdec : IsClopenDecompositionCover U f)
-    (hf : ∀ i, WeaklyEtale (f i ≫ W.hom)) :
-    Function.Bijective (fun (ψ : ((ProEt.topology S).overPullback A W).obj F ⟶
-        ((ProEt.topology S).overPullback A W).obj G) (i : Fin n) =>
-      ((ProEt.topology S).overMapPullback A (clopenDecompositionHom W f hf i)).map ψ) :=
+    (hf : ∀ i, AlgebraicGeometry.WeaklyEtale (f i ≫ W.hom)) :
+    Function.Bijective (fun (ψ : ((AlgebraicGeometry.Scheme.ProEt.topology S).overPullback A W).obj F ⟶
+        ((AlgebraicGeometry.Scheme.ProEt.topology S).overPullback A W).obj G) (i : Fin n) =>
+      ((AlgebraicGeometry.Scheme.ProEt.topology S).overMapPullback A (clopenDecompositionHom W f hf i)).map ψ) :=
   bijective_restrict_clopenDecomposition (sheafHom F G) W f hdec hf
 
 end AlgebraicGeometry.Scheme.ProEt
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A complex locally isomorphic to a constant complex is so over a w-contractible affine.**
 Let `L` be an object of `D(X_proét, R)` and `N` a bounded above complex of projective
@@ -120,21 +123,21 @@ invertibility is local (`CategoryTheory.Sheaf.isIso_of_isIso_overMapPullback_map
 `DerivedCategory.nonempty_Q_obj_iso_of_forall_iso_map` applies. -/
 theorem nonempty_overPullback_iso_constantSheaf_of_isAffineWContractible
     {R : Type (max (u + 1) w)} [CommRing R]
-    (L : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)))
+    (L : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)))
     (N : CochainComplex (ModuleCat.{max (u + 1) w} R) ℤ) (b : ℤ)
     [N.IsStrictlyLE b] (hN : ∀ k, Module.Projective R (N.X k))
     (hloc : ∀ U : X.ProEt, ∃ (ι : Type (u + 1)) (W : ι → X.ProEt) (g : ∀ j, W j ⟶ U),
-      Sieve.ofArrows W g ∈ Scheme.ProEt.topology X U ∧ ∀ j, Nonempty
-        (((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} R)
+      Sieve.ofArrows W g ∈ AlgebraicGeometry.Scheme.ProEt.topology X U ∧ ∀ j, Nonempty
+        (((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} R)
           (W j)).mapDerivedCategory.obj L ≅
-        DerivedCategory.Q.obj (((constantSheaf ((Scheme.ProEt.topology X).over (W j))
+        DerivedCategory.Q.obj (((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over (W j))
           (ModuleCat.{max (u + 1) w} R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj N)))
     (V : X.ProEt) (hV : Scheme.ProEt.IsAffineWContractible V) :
-    Nonempty (((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} R)
+    Nonempty (((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} R)
           V).mapDerivedCategory.obj L ≅
-        DerivedCategory.Q.obj (((constantSheaf ((Scheme.ProEt.topology X).over V)
+        DerivedCategory.Q.obj (((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over V)
           (ModuleCat.{max (u + 1) w} R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj N)) := by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := ModuleCat.{max (u + 1) w} R
   let up := ComplexShape.up ℤ
   -- a complex representing `L`, and the complex of constant sheaves on `X_proét`
@@ -160,7 +163,7 @@ theorem nonempty_overPullback_iso_constantSheaf_of_isAffineWContractible
     exact ⟨lIso V ≪≫ e.symm ≪≫ DerivedCategory.Q.mapIso (cIso V).symm⟩
   -- refine the covering of `V` by a clopen decomposition
   obtain ⟨ι, W, g, hcov, hiso⟩ := hloc V
-  have hA : IsAffine V.left := hV.1
+  have hA : AlgebraicGeometry.IsAffine V.left := hV.1
   obtain ⟨n, U, f, hdec, hf, hR⟩ :=
     Scheme.ProEt.exists_clopenDecomposition_of_isWContractible V hV.2 _ hcov
   let Vi := Scheme.ProEt.clopenDecompositionObj V f hf
@@ -192,7 +195,7 @@ theorem nonempty_overPullback_iso_constantSheaf_of_isAffineWContractible
     exact Projective.of_iso ((overPullbackOverMapPullbackIso J (fi i) (A := A)).app _ ≪≫
       (Stacks.ConstantSheaf.overPullbackConstantSheafIso J A (Vi i)).symm.app (N.X k)).symm this
   refine DerivedCategory.nonempty_Q_obj_iso_of_forall_iso_map E
-    (fun ψ hψ => Sheaf.isIso_of_isIso_overMapPullback_map J fi hcovV ψ hψ) _ _ ?_ ?_
+    (fun ψ hψ => CategoryTheory.Sheaf.isIso_of_isIso_overMapPullback_map J fi hcovV ψ hψ) _ _ ?_ ?_
     (fun _ => b) (fun i => DerivedCategory.Q.mapIso (overMapPullbackComplexIso J (fi i) F) ≪≫
       e i ≪≫ DerivedCategory.Q.mapIso (overMapPullbackComplexIso J (fi i) K).symm)
   · intro k l φ ψ h
@@ -203,3 +206,4 @@ theorem nonempty_overPullback_iso_constantSheaf_of_isAffineWContractible
       hf).2 φ |>.imp fun ψ hψ i => congrFun hψ i
 
 end AlgebraicGeometry.ProEtale
+end Stacks

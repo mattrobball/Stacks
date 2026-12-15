@@ -20,6 +20,7 @@ zero along an étale morphism with the transition maps of the stages of a limit.
 * [Stacks Project, Tag 09RI](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 
@@ -27,9 +28,10 @@ attribute [local instance]
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
@@ -37,7 +39,7 @@ attribute [local instance high] HasDerivedCategory.standard
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The square of derived pullbacks around `h ≫ j = j' ≫ g`, objectwise, through the
 composition isomorphisms `AlgebraicGeometry.Space.spacesEtaleModelDerivedPullbackCompIsoOfEq`. -/
@@ -92,3 +94,5 @@ theorem spacesEtaleModelDerivedPullbackSquare_paste {Y₀ W₀ Y₁ W₁ Y₂ W�
   rw [c₁, Iso.inv_hom_id_assoc, ← c₂, Iso.inv_hom_id_map_assoc, c₃, Iso.inv_hom_id_assoc]
 
 end AlgebraicGeometry.Space
+end
+end Stacks

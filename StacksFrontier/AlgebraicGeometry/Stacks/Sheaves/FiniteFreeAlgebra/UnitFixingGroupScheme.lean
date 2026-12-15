@@ -59,13 +59,15 @@ schemes, the structure morphism is the unique one and is taken to be
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The `(i, j)` entry of the generic invertible matrix, as an element of the coordinate ring of
 `GL_d`. Its image in global sections is `AlgebraicGeometry.generalLinearCoordinateSection`. -/
@@ -99,8 +101,8 @@ abbrev unitFixingCoordinateRing : Type u :=
 
 /-- The group `G` of Stacks 05YQ as an affine scheme over the integers: the closed subscheme of
 `GL_d` where the first column of the generic matrix is the first basis vector. -/
-noncomputable abbrev unitFixingScheme : Scheme.{u} :=
-  Spec (CommRingCat.of (unitFixingCoordinateRing.{u} d))
+noncomputable abbrev unitFixingScheme : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (CommRingCat.of (unitFixingCoordinateRing.{u} d))
 
 /-- In the unit-fixing coordinate ring the first column of the generic matrix is the first
 basis vector. -/
@@ -182,47 +184,47 @@ theorem unitFixingHomEquiv_comp {A B : Type u} [CommRing A] [CommRing B]
 /-- The group-valued functor sending a scheme to the group of invertible `d` by `d` matrices
 over its ring of global sections whose first column is the first basis vector. This is the
 functor of points of `G` in Stacks 05YN. -/
-def unitFixingGroupFunctor : Scheme.{u}ᵒᵖ ⥤ GrpCat.{u} where
-  obj X := GrpCat.of (UnitFixingMatrix (Scheme.Γ.obj X) d)
-  map f := GrpCat.ofHom (UnitFixingMatrix.mapMonoidHom (Scheme.Γ.map f).hom)
+def unitFixingGroupFunctor : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ GrpCat.{u} where
+  obj X := GrpCat.of (UnitFixingMatrix (AlgebraicGeometry.Scheme.Γ.obj X) d)
+  map f := GrpCat.ofHom (UnitFixingMatrix.mapMonoidHom (AlgebraicGeometry.Scheme.Γ.map f).hom)
   map_id _ := GrpCat.ext fun _ ↦ Subtype.ext <| Units.ext <| Matrix.ext fun _ _ ↦ rfl
   map_comp _ _ := GrpCat.ext fun _ ↦ Subtype.ext <| Units.ext <| Matrix.ext fun _ _ ↦ rfl
 
 /-- Morphisms from a scheme to the unit-fixing scheme are exactly the unit-fixing invertible
 matrices over its ring of global sections. -/
-noncomputable def unitFixingSchemeHomEquiv (X : Scheme.{u}) :
-    (X ⟶ unitFixingScheme.{u} d) ≃ UnitFixingMatrix (Scheme.Γ.obj (op X)) d :=
+noncomputable def unitFixingSchemeHomEquiv (X : AlgebraicGeometry.Scheme.{u}) :
+    (X ⟶ unitFixingScheme.{u} d) ≃ UnitFixingMatrix (AlgebraicGeometry.Scheme.Γ.obj (op X)) d :=
   (specRingHomEquiv (unitFixingCoordinateRing.{u} d) X).trans
-    (unitFixingHomEquiv d (Scheme.Γ.obj (op X)))
+    (unitFixingHomEquiv d (AlgebraicGeometry.Scheme.Γ.obj (op X)))
 
 /-- `AlgebraicGeometry.FiniteFreeAlgebra.unitFixingSchemeHomEquiv` is natural: precomposing a
 morphism to the unit-fixing scheme with `f : X ⟶ Y` corresponds to extension of scalars of the
 matrix along the map on global sections induced by `f`. -/
-theorem unitFixingSchemeHomEquiv_comp {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem unitFixingSchemeHomEquiv_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ unitFixingScheme.{u} d) :
     unitFixingSchemeHomEquiv d X (f ≫ g) =
-      UnitFixingMatrix.map (Scheme.Γ.map f.op).hom (unitFixingSchemeHomEquiv d Y g) := by
+      UnitFixingMatrix.map (AlgebraicGeometry.Scheme.Γ.map f.op).hom (unitFixingSchemeHomEquiv d Y g) := by
   change unitFixingHomEquiv d _ (specRingHomEquiv _ X (f ≫ g)) = _
   rw [specRingHomEquiv_comp, unitFixingHomEquiv_comp]
   rfl
 
 /-- The unit-fixing scheme, as a scheme over the integers. -/
-noncomputable abbrev unitFixingOver : Over (Spec (CommRingCat.of (ULift.{u} ℤ))) :=
-  Over.mk (specULiftZIsTerminal.from (unitFixingScheme.{u} d))
+noncomputable abbrev unitFixingOver : Over (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) :=
+  Over.mk (AlgebraicGeometry.specULiftZIsTerminal.from (unitFixingScheme.{u} d))
 
 /-- The group-valued functor of unit-fixing matrices over global sections, on schemes over the
 integers. -/
 noncomputable abbrev unitFixingGroupOverFunctor :
-    (Over (Spec (CommRingCat.of (ULift.{u} ℤ))))ᵒᵖ ⥤ GrpCat.{u} :=
-  (Over.forget (Spec (CommRingCat.of (ULift.{u} ℤ)))).op ⋙ unitFixingGroupFunctor.{u} d
+    (Over (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))ᵒᵖ ⥤ GrpCat.{u} :=
+  (Over.forget (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))).op ⋙ unitFixingGroupFunctor.{u} d
 
 /-- Morphisms of schemes over the integers to the unit-fixing scheme are exactly the unit-fixing
 invertible matrices over global sections. -/
-noncomputable def unitFixingOverHomEquiv (X : Over (Spec (CommRingCat.of (ULift.{u} ℤ)))) :
-    (X ⟶ unitFixingOver.{u} d) ≃ UnitFixingMatrix (Scheme.Γ.obj (op X.left)) d where
+noncomputable def unitFixingOverHomEquiv (X : Over (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) :
+    (X ⟶ unitFixingOver.{u} d) ≃ UnitFixingMatrix (AlgebraicGeometry.Scheme.Γ.obj (op X.left)) d where
   toFun f := unitFixingSchemeHomEquiv d X.left f.left
   invFun g := Over.homMk ((unitFixingSchemeHomEquiv d X.left).symm g)
-    (specULiftZIsTerminal.hom_ext _ _)
+    (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   left_inv f := Over.OverMorphism.ext ((unitFixingSchemeHomEquiv d X.left).left_inv f.left)
   right_inv g := (unitFixingSchemeHomEquiv d X.left).right_inv g
 
@@ -244,3 +246,4 @@ end FiniteFreeAlgebra
 end AlgebraicGeometry
 
 end
+end Stacks

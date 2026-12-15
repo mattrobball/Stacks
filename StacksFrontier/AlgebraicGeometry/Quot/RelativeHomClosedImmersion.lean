@@ -147,9 +147,10 @@ The module universe is the universe `u` of the structure rings throughout, as it
 * [Stacks Project, Tag 02YW](https://stacks.math.columbia.edu/tag/02YW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -224,8 +225,9 @@ theorem Functor.conjHom_comp_map {C : Type*} {D₁ : Type*} {D₂ : Type*} [Cate
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : AlgebraicSpaces B S hS}
 
 /-! ### Base change of the test-scheme fibre along a morphism of the source -/
@@ -312,9 +314,9 @@ def moduleHomOverTargetIso (F : Modules.{u, u} B S hS X.obj X.property)
   inv := ↾fun α : (modulePullback B S hS Z.hom).obj F ⟶
       (modulePullback B S hS Z.hom).obj G₂ ↦ α ≫ (modulePullback B S hS Z.hom).map b.inv
   hom_inv_id := ConcreteCategory.hom_ext _ _ fun α ↦
-    Functor.comp_map_hom_map_inv (modulePullback B S hS Z.hom) b α
+    CategoryTheory.Functor.comp_map_hom_map_inv (modulePullback B S hS Z.hom) b α
   inv_hom_id := ConcreteCategory.hom_ext _ _ fun α ↦
-    Functor.comp_map_inv_map_hom (modulePullback B S hS Z.hom) b α
+    CategoryTheory.Functor.comp_map_inv_map_hom (modulePullback B S hS Z.hom) b α
 
 /-- **An isomorphism of the target module induces an isomorphism of relative Hom functors over
 the algebraic spaces over `X`.**
@@ -329,11 +331,11 @@ def moduleHomOverCongrTarget (hc : ModulePushforwardCoherence B S hS)
     moduleHomOver hc F G ≅ moduleHomOver hc F G₂ :=
   NatIso.ofComponents (fun Z ↦ moduleHomOverTargetIso F b Z.unop)
     (fun {Z Z'} m ↦ ofHom_comp_eq_comp
-      (Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
+      (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
       (fun α ↦ α ≫ (modulePullback B S hS (Opposite.unop Z').hom).map b.hom)
       (fun α ↦ α ≫ (modulePullback B S hS (Opposite.unop Z).hom).map b.hom)
-      (Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
-      fun α ↦ (Functor.conjHom_comp_map
+      (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
+      fun α ↦ (CategoryTheory.Functor.conjHom_comp_map
         (modulePullbackTriangle B S hS (Over.w m.unop)) b.hom α).symm)
 
 /-- **The relative Hom functor out of an inverse image is the relative Hom functor into the
@@ -361,7 +363,7 @@ written out: it is conjugation by the comparison of the inverse images. -/
 theorem moduleHomOver_map (hc : ModulePushforwardCoherence B S hS)
     (F G : Modules.{u, u} B S hS X.obj X.property) {Z Z' : (Over X)ᵒᵖ} (m : Z ⟶ Z') :
     (moduleHomOver hc F G).map m =
-      ↾Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) :=
+      ↾CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) :=
   rfl
 
 /-- **The base-change clause of Stacks 07U8 for `i`, in the form this file consumes.**  For
@@ -397,7 +399,7 @@ theorem isIso_moduleHomOver_map (hc : ModulePushforwardCoherence B S hS)
     IsIso ((moduleHomOver hc F G).map m) := by
   rw [moduleHomOver_map]
   exact (bijective_iff_isIso_ofHom _).mp
-    (Functor.bijective_conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) h)
+    (CategoryTheory.Functor.bijective_conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) h)
 
 /-- **Inverse image along a closed immersion is bijective on the homomorphisms into a direct
 image along it.**  For a closed immersion `j : W' ⟶ W` of algebraic spaces and an `𝒪_W`-module
@@ -415,8 +417,8 @@ theorem bijective_modulePullback_map_of_isPushforward {W W' : AlgebraicSpaces B 
     Function.Bijective (fun α : A ⟶ Bb ↦ (modulePullback B S hS j).map α) := by
   have := (fullyFaithfulModulePushforward B S hS j hj).full
   have := (fullyFaithfulModulePushforward B S hS j hj).faithful
-  exact (modulePullbackAdjunction B S hS j).bijective_map_of_isIso_unit A
-    (Adjunction.isIso_unit_app_of_iso (modulePullbackAdjunction B S hS j) e)
+  exact (CategoryTheory.Adjunction.bijective_map_of_isIso_unit (modulePullbackAdjunction B S hS j) A
+    (Adjunction.isIso_unit_app_of_iso (modulePullbackAdjunction B S hS j) e))
 
 /-- **Pulling a homomorphism back along `X'_T ⟶ X_T` is a bijection.**  For a closed immersion
 `i` and a test scheme `T` over `Y`, the relative Hom functor over the algebraic spaces over `X`
@@ -491,8 +493,8 @@ Quasi-coherence of `i_*G'` is a field of `AlgebraicGeometry.Space.HomSituation` 
 a hypothesis: it is Stacks 03M9 for the closed immersion `i`,
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_isClosedImmersion`. -/
 def pushforwardHomSituation (p : X ⟶ Y) (i : X' ⟶ X) (F : Modules.{u, u} B S hS X.obj X.property)
-    (G' : Modules.{u, u} B S hS X'.obj X'.property) (hF : F.IsQuasicoherentOnSite)
-    (hiG : ((modulePushforward B S hS i).obj G').IsQuasicoherentOnSite) :
+    (G' : Modules.{u, u} B S hS X'.obj X'.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hiG : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS i).obj G'))) :
     HomSituation B S hS where
   X := X
   base := Y
@@ -510,8 +512,8 @@ hypothesis: it is Stacks 03GA along a closed immersion,
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isClosedImmersion`. -/
 def pullbackHomSituation (p : X ⟶ Y) (i : X' ⟶ X) (F : Modules.{u, u} B S hS X.obj X.property)
     (G' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hiF : ((modulePullback B S hS i).obj F).IsQuasicoherentOnSite)
-    (hG' : G'.IsQuasicoherentOnSite) :
+    (hiF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS i).obj F)))
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) :
     HomSituation B S hS where
   X := X'
   base := Y
@@ -543,10 +545,10 @@ them supplied is `AlgebraicGeometry.Space.homFunctorClosedImmersionIso_of_isQuas
 def homFunctorClosedImmersion (hc : ModulePushforwardCoherence B S hS) (p : X ⟶ Y)
     (i : X' ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (G' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hF : F.IsQuasicoherentOnSite)
-    (hiG : ((modulePushforward B S hS i).obj G').IsQuasicoherentOnSite)
-    (hiF : ((modulePullback B S hS i).obj F).IsQuasicoherentOnSite)
-    (hG' : G'.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hiG : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS i).obj G')))
+    (hiF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS i).obj F)))
+    (hG' : (SheafOfModules.IsQuasicoherentOnSite G'))
     (hbc : TestSchemePushforwardBaseChange p i G') :
     (pushforwardHomSituation p i F G' hF hiG).homFunctor hc ≅
       (pullbackHomSituation p i F G' hiF hG').homFunctor hc :=
@@ -555,3 +557,4 @@ def homFunctorClosedImmersion (hc : ModulePushforwardCoherence B S hS) (p : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

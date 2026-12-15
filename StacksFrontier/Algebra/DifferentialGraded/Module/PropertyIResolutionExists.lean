@@ -48,9 +48,10 @@ obtained from this one by composing with Stacks 09KS, which is
 * [Stacks Project, Tag 09KU](https://stacks.math.columbia.edu/tag/09KU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -78,3 +79,4 @@ theorem exists_propertyI_resolution (A : DifferentialGradedAlgebra R)
 end DifferentialGradedModule
 
 end
+end Stacks

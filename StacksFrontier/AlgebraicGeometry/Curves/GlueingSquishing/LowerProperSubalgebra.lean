@@ -149,7 +149,7 @@ theorem exists_mem_map_primeIdealOf_notMem_range {X' X : Scheme.{u}} (f : X' ⟶
     ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map f.c).hom.toAlgebra
   have hlocB : IsLocalization (Algebra.algebraMapSubmonoid Γ(X', f ⁻¹ᵁ U)
       (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl) ((f.base _* X'.presheaf).stalk x) :=
-    IsAffineOpen.isLocalization_pushforwardStalk f hU hx
+    AlgebraicGeometry.IsAffineOpen.isLocalization_pushforwardStalk f hU hx
   have hlocA : IsLocalization.AtPrime (X.presheaf.stalk x)
       (hU.primeIdealOf ⟨x, hx⟩).asIdeal := hU.isLocalization_stalk ⟨x, hx⟩
   -- the one commuting square of germ maps
@@ -182,7 +182,7 @@ theorem exists_mem_map_primeIdealOf_notMem_range {X' X : Scheme.{u}} (f : X' ⟶
   obtain ⟨w, hw, hwn⟩ := n.property
   have hunit : IsUnit (X.presheaf.germ U x hx w) :=
     IsLocalRing.notMem_maximalIdeal.mp fun hcon =>
-      hw (IsAffineOpen.comap_maximalIdeal_germ hU (⟨x, hx⟩ : U) ▸ Ideal.mem_comap.mpr hcon)
+      hw (AlgebraicGeometry.IsAffineOpen.comap_maximalIdeal_germ hU (⟨x, hx⟩ : U) ▸ Ideal.mem_comap.mpr hcon)
   obtain ⟨v, hv⟩ := hunit
   refine ⟨j, hj, ?_⟩
   rintro ⟨a, ha⟩

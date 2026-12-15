@@ -39,14 +39,16 @@ category is the standard model.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 
 universe w w' u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
@@ -111,3 +113,4 @@ theorem preservesLimitsOfSize_derivedTensor_flip_obj_of_isPerfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

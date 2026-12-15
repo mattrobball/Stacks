@@ -24,12 +24,14 @@ is exact: it is right exact as a composite of left adjoints, and it preserves in
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A) (M : ModuleCat.{u} A)
 
@@ -89,3 +91,4 @@ theorem preservesFiniteLimits_extendScalars_comp_tensorLeft
       ((ModuleCat.mono_iff_injective _).1 hmono)
 
 end ModuleCat
+end Stacks

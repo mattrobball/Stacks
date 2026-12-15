@@ -171,13 +171,13 @@ ideal sheaf of the reduced support.** The two sets of primes coincide by
 `Stacks.Chow.mem_moduleSupport_stalk_iff_fromSpecStalk_mem_supp`, and every prime of the local
 ring is prime, so the two notions of minimality agree. -/
 theorem minimal_moduleSupport_stalk_iff_mem_minimalPrimes_reducedSupport {Y : Scheme.{u}}
-    (F : Y.Modules) [F.IsCoherent] {ξ : Y} (q : PrimeSpectrum (Y.presheaf.stalk ξ)) :
+    (F : Y.Modules) [(Root.SheafOfModules.IsCoherent F)] {ξ : Y} (q : PrimeSpectrum (Y.presheaf.stalk ξ)) :
     Minimal (· ∈ Module.support (Y.presheaf.stalk ξ) (F.presheaf.stalk ξ)) q ↔
-      q.asIdeal ∈ (IdealSheafData.stalk (reducedSupport F) ξ).minimalPrimes := by
+      q.asIdeal ∈ (AlgebraicGeometry.IdealSheafData.stalk (reducedSupport F) ξ).minimalPrimes := by
   have _ : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have hiff : ∀ p : PrimeSpectrum (Y.presheaf.stalk ξ),
       p ∈ Module.support (Y.presheaf.stalk ξ) (F.presheaf.stalk ξ) ↔
-        IdealSheafData.stalk (reducedSupport F) ξ ≤ p.asIdeal := by
+        AlgebraicGeometry.IdealSheafData.stalk (reducedSupport F) ξ ≤ p.asIdeal := by
     intro p
     rw [mem_moduleSupport_stalk_iff_fromSpecStalk_mem_supp F p,
       le_iff_fromSpecStalk_mem_support, coe_support_reducedSupport]
@@ -316,7 +316,7 @@ support as soon as the stalk of `g^* F` at `x` has finite length: the two have t
 by `Stacks.Chow.length_stalk_pullback_eq_length_quotSMulTop`, and a nonzero module of finite
 length over a local ring is supported at the closed point alone. -/
 theorem supportDim_quotSMulTop_stalk_eq_zero_of_isFiniteLength {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [IsPreimmersion g] (F : Y.Modules) [F.IsCoherent] (x : X)
+    [IsPreimmersion g] (F : Y.Modules) [(Root.SheafOfModules.IsCoherent F)] (x : X)
     (t : Y.presheaf.stalk (g x)) (ht : RingHom.ker (g.stalkMap x).hom = Ideal.span {t})
     (hx : x ∈ SheafOfModules.supp ((Scheme.Modules.pullback g).obj F))
     (hfin : IsFiniteLength (X.presheaf.stalk x)
@@ -324,7 +324,7 @@ theorem supportDim_quotSMulTop_stalk_eq_zero_of_isFiniteLength {X Y : Scheme.{u}
     Module.supportDim (Y.presheaf.stalk (g x))
       (QuotSMulTop t (F.presheaf.stalk (g x))) = 0 := by
   have _ : Module.Finite (Y.presheaf.stalk (g x)) (F.presheaf.stalk (g x)) :=
-    Scheme.Modules.finite_stalk_of_isCoherent F (g x)
+    AlgebraicGeometry.Scheme.Modules.finite_stalk_of_isCoherent F (g x)
   have hlen := length_stalk_pullback_eq_length_quotSMulTop g F x t ht
   have _ : Nontrivial (((Scheme.Modules.pullback g).obj F).presheaf.stalk x) :=
     (SheafOfModules.mem_supp_iff_nontrivial_stalk ((Scheme.Modules.pullback g).obj F) x).mp hx
@@ -349,7 +349,7 @@ This is the sheaf counterpart of
 left-hand side is the coefficient of the cycle of `g^* F`, and the right-hand side is what the
 components of the support of `F` through `g x` contribute to it. -/
 theorem sheafMultiplicity_pullback_eq_toNat_finsum_minimal_support {X Y : Scheme.{u}}
-    [IsLocallyNoetherian Y] (g : X ⟶ Y) [IsPreimmersion g] (F : Y.Modules) [F.IsCoherent] (x : X)
+    [IsLocallyNoetherian Y] (g : X ⟶ Y) [IsPreimmersion g] (F : Y.Modules) [(Root.SheafOfModules.IsCoherent F)] (x : X)
     (t : Y.presheaf.stalk (g x)) (ht : RingHom.ker (g.stalkMap x).hom = Ideal.span {t})
     (hassoc : g x ∉ Stacks.Divisors.associatedPoints F)
     (hx : x ∈ SheafOfModules.supp ((Scheme.Modules.pullback g).obj F))
@@ -363,7 +363,7 @@ theorem sheafMultiplicity_pullback_eq_toNat_finsum_minimal_support {X Y : Scheme
           ((Module.length (Localization.AtPrime q.asIdeal)
             (LocalizedModule q.asIdeal.primeCompl (F.presheaf.stalk (g x)))).toNat : ℤ) := by
   have _ : Module.Finite (Y.presheaf.stalk (g x)) (F.presheaf.stalk (g x)) :=
-    Scheme.Modules.finite_stalk_of_isCoherent F (g x)
+    AlgebraicGeometry.Scheme.Modules.finite_stalk_of_isCoherent F (g x)
   have hquot := supportDim_quotSMulTop_stalk_eq_zero_of_isFiniteLength g F x t ht hx hfin
   rw [sheafMultiplicity_pullback_eq_toNat_length_quotSMulTop g F x t ht,
     length_quotSMulTop_eq_finsum_minimal_support_of_notMem_associatedPrimes t

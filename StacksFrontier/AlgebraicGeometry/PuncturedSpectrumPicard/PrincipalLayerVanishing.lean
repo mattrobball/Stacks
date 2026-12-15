@@ -45,7 +45,7 @@ the pullback spelling of its conclusion, in terms of `Stacks.Picard.ofScheme` an
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped AlgebraicGeometry
 
 universe u

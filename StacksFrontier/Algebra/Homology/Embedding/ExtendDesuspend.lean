@@ -30,12 +30,14 @@ functorial in `K`, and its extension by zero to `ℤ` is the translate by `-1` o
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped ZeroObject
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 
@@ -310,3 +312,4 @@ theorem extend_comp_desuspendExtendIso {M K : CochainComplex C ℕ} {M₁ L : Co
 end Functor
 
 end CochainComplex
+end Stacks

@@ -80,15 +80,16 @@ contributed.
 * [Stacks Project, Tag 06K3](https://stacks.math.columbia.edu/tag/06K3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w t v₁ u₁ u₂ v₂
 
 section StrongTransOfNatTrans
 
-open CategoryTheory.Pseudofunctor Bicategory
+open _root_.CategoryTheory.Pseudofunctor Bicategory
 open scoped Pseudofunctor.StrongTrans
 
 attribute [local implicit_reducible] Cat.category StrictBicategory.category
@@ -181,8 +182,9 @@ noncomputable def evaluationNatTrans {C : Type u} [Category.{v} C]
 end Deformation.GroupoidInFunctors
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The 1-morphism from the pointwise groupoid presentation of one groupoid in algebraic spaces
@@ -219,7 +221,7 @@ functor here is accompanied by `AlgebraicGeometry.Stack.quotientStackMapFunctor_
 noncomputable def quotientStackMapFunctor {G' G : GroupoidInAlgebraicSpaces C S hS B}
     (Φ : GroupoidInAlgebraicSpaces.Hom G' G) :
     (quotientStack G').obj ⥤ (quotientStack G).obj :=
-  Functor.Stackification.extendGroupoid
+  CategoryTheory.Functor.Stackification.extendGroupoid
     (isFiberedInGroupoids_quotientPrestack G')
     (isFiberedInGroupoids_quotientStack G')
     (isStack_quotientStack G')
@@ -236,7 +238,7 @@ Stacks 02XS. -/
 theorem quotientStackMapFunctor_comp {G' G : GroupoidInAlgebraicSpaces C S hS B}
     (Φ : GroupoidInAlgebraicSpaces.Hom G' G) :
     quotientStackMapFunctor Φ ⋙ (quotientStack G).p = (quotientStack G').p :=
-  Functor.Stackification.extendGroupoid_comp_eq _ _ _ _ _ _ _ _ _
+  CategoryTheory.Functor.Stackification.extendGroupoid_comp_eq _ _ _ _ _ _ _ _ _
 
 
 /-- The 1-morphism `[Φ] : [U'/R'] ⟶ [U/R]` of Stacks 046Q induced by a morphism of groupoids in
@@ -269,10 +271,10 @@ theorem hasRelativeProperty_quotientStackMapHom_of_representingMap
     (P : MorphismProperty (AlgebraicSpaces C S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, max u t} C S hS)]
     (hf : IsRepresentableByAlgebraicSpaces C S hS (quotientStackMapHom Φ).hom)
-    (Q : Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackMapHom Φ))
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackMapHom Φ))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQfst : IsRepresentableByAlgebraicSpaces C S hS Q.fst.hom)
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
     (a : 𝒜 ⟶ 𝒞) (ha : IsRepresentableByAlgebraicSpaces C S hS a.hom)
     (p : Q.pt.val ⥤ᵇ 𝒜.val) (q : (liftedObjectSpace G).val ⥤ᵇ 𝒞.val)
     [Functor.IsEquivalence p.toFunctor] [Functor.IsEquivalence q.toFunctor]
@@ -280,13 +282,13 @@ theorem hasRelativeProperty_quotientStackMapHom_of_representingMap
     (F G₀ : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace C S hS F) (hG₀ : IsAlgebraicSpace C S hS G₀)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG₀ : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G₀ ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G₀ ⋙ typeToCat)).p)
     (hprop : P (ObjectProperty.homMk (representingMap C S hS 𝒜 𝒞 F G₀ eF eG₀ a) :
         (⟨F, hF⟩ : AlgebraicSpaces C S hS) ⟶ (⟨G₀, hG₀⟩ : AlgebraicSpaces C S hS))) :
     HasRelativeProperty C S hS P (quotientStackMapHom Φ) hf :=
-  have hsq := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
+  have hsq := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
     (quotientStackProjectionHom G) (quotientStackMapHom Φ)
   hasRelativeProperty_of_baseChange.{u, u + 1, u + 1, t} C S hS _ _ _ P
     (quotientStackMapHom Φ) (quotientStackProjectionHom G) _ hsq
@@ -316,19 +318,19 @@ theorem isImmersion_quotientStack_restrict_invariant
     (hZ : IsInvariantLocallyClosed G Z)
     (hf : IsRepresentableByAlgebraicSpaces C S hS
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ.1.1)).hom).hom)
-    (Q : Bicategory.TwoCommSq (quotientStackProjectionHom G)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G)
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ.1.1)).hom))
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQfst : IsRepresentableByAlgebraicSpaces C S hS Q.fst.hom)
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
     (a : 𝒜 ⟶ 𝒞) (ha : IsRepresentableByAlgebraicSpaces C S hS a.hom)
     (p : Q.pt.val ⥤ᵇ 𝒜.val) (q : (liftedObjectSpace G).val ⥤ᵇ 𝒞.val)
     [Functor.IsEquivalence p.toFunctor] [Functor.IsEquivalence q.toFunctor]
     (α : BasedFunctor.comp p a.hom ≅ BasedFunctor.comp Q.fst.hom q)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (Z.toFunctor ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (Z.toFunctor ⋙ typeToCat)).p)
     (eG₀ : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
     (hrep : representingMap C S hS 𝒜 𝒞 Z.toFunctor G.objects.obj eF eG₀ a = Z.ι) :
     Stack.IsImmersion C S hS
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ.1.1)).hom) :=
@@ -353,19 +355,19 @@ theorem isOpenImmersion_quotientStack_restrict_invariant
     (hZ : IsInvariantOpen G Z)
     (hf : IsRepresentableByAlgebraicSpaces C S hS
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ.1.1)).hom).hom)
-    (Q : Bicategory.TwoCommSq (quotientStackProjectionHom G)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G)
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ.1.1)).hom))
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQfst : IsRepresentableByAlgebraicSpaces C S hS Q.fst.hom)
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
     (a : 𝒜 ⟶ 𝒞) (ha : IsRepresentableByAlgebraicSpaces C S hS a.hom)
     (p : Q.pt.val ⥤ᵇ 𝒜.val) (q : (liftedObjectSpace G).val ⥤ᵇ 𝒞.val)
     [Functor.IsEquivalence p.toFunctor] [Functor.IsEquivalence q.toFunctor]
     (α : BasedFunctor.comp p a.hom ≅ BasedFunctor.comp Q.fst.hom q)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (Z.toFunctor ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (Z.toFunctor ⋙ typeToCat)).p)
     (eG₀ : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
     (hrep : representingMap C S hS 𝒜 𝒞 Z.toFunctor G.objects.obj eF eG₀ a = Z.ι) :
     Stack.IsOpenImmersion C S hS
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ.1.1)).hom) :=
@@ -390,19 +392,19 @@ theorem isClosedImmersion_quotientStack_restrict_invariant
     (hZ : IsInvariantClosed G Z)
     (hf : IsRepresentableByAlgebraicSpaces C S hS
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ.1.1)).hom).hom)
-    (Q : Bicategory.TwoCommSq (quotientStackProjectionHom G)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G)
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ.1.1)).hom))
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQfst : IsRepresentableByAlgebraicSpaces C S hS Q.fst.hom)
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
     (a : 𝒜 ⟶ 𝒞) (ha : IsRepresentableByAlgebraicSpaces C S hS a.hom)
     (p : Q.pt.val ⥤ᵇ 𝒜.val) (q : (liftedObjectSpace G).val ⥤ᵇ 𝒞.val)
     [Functor.IsEquivalence p.toFunctor] [Functor.IsEquivalence q.toFunctor]
     (α : BasedFunctor.comp p a.hom ≅ BasedFunctor.comp Q.fst.hom q)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (Z.toFunctor ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (Z.toFunctor ⋙ typeToCat)).p)
     (eG₀ : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
     (hrep : representingMap C S hS 𝒜 𝒞 Z.toFunctor G.objects.obj eF eG₀ a = Z.ι) :
     Stack.IsClosedImmersion C S hS
       (quotientStackMapHom (G.restrict (subspaceInclusion G Z hZ.1.1)).hom) :=
@@ -415,3 +417,4 @@ theorem isClosedImmersion_quotientStack_restrict_invariant
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -20,7 +20,8 @@ characteristic `p`, from finite support, from a perfect-core bound, and in gener
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -32,6 +33,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- A nonzero element of a domain stays nonzero in an extension of its fraction field. -/
 private theorem algebraMap_ne_zero_of_fractionRing_tower {A K L : Type*} [CommRing A] [IsDomain A]
@@ -718,3 +720,4 @@ theorem exists_isGalois_totallyRamified_isWeakSolution_of_charP
     (fun x hx => (hresidue x).mpr hx)
 
 end IsDiscreteValuationRing
+end Stacks

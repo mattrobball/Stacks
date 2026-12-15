@@ -52,11 +52,13 @@ the unit, so it survives the separation.
 
 @[expose] public section
 
+namespace Stacks
 universe m w
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type w} [CommRing R]
 
@@ -67,7 +69,7 @@ universe. -/
 noncomputable def tensorRightSplit (M : ModuleCat.{m} R) :
     ModuleCat.{m} R ⥤ ModuleCat.{m} R where
   obj N := ModuleCat.of R (N ⊗[R] M)
-  map {_ _} f := ofHom (LinearMap.rTensor M f.hom)
+  map {_ _} f := _root_.ModuleCat.ofHom (LinearMap.rTensor M f.hom)
   map_id _ :=
     ModuleCat.hom_ext <| TensorProduct.ext' fun _ _ ↦ rfl
   map_comp {_ _ _} _ _ :=
@@ -85,7 +87,7 @@ for a ring `R : Type w`. This is the right adjoint of
 noncomputable def ihomSplit (M : ModuleCat.{m} R) :
     ModuleCat.{m} R ⥤ ModuleCat.{m} R where
   obj N := ModuleCat.of R (M →ₗ[R] N)
-  map {_ N'} g := ofHom
+  map {_ N'} g := _root_.ModuleCat.ofHom
     { toFun := fun h ↦ g.hom ∘ₗ h
       map_add' := fun h₁ h₂ ↦ by ext x; simp
       map_smul' := fun r h ↦ by ext x; simp }
@@ -105,8 +107,8 @@ noncomputable def tensorHomAdjunctionSplit (M : ModuleCat.{m} R) :
     tensorRightSplit M ⊣ ihomSplit M :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun N P ↦
-        { toFun := fun φ ↦ ofHom (TensorProduct.curry φ.hom)
-          invFun := fun ψ ↦ ofHom (TensorProduct.lift ψ.hom)
+        { toFun := fun φ ↦ _root_.ModuleCat.ofHom (TensorProduct.curry φ.hom)
+          invFun := fun ψ ↦ _root_.ModuleCat.ofHom (TensorProduct.lift ψ.hom)
           left_inv := fun φ ↦
             ModuleCat.hom_ext <| TensorProduct.ext' fun _ _ ↦ rfl
           right_inv := fun ψ ↦ by
@@ -155,3 +157,4 @@ lemma preservesFiniteLimits_tensorRightSplit (M : ModuleCat.{m} R) [Module.Flat 
   (((tensorRightSplit M).exact_tfae.out 2 4 rfl rfl).1 (exact_map_tensorRightSplit M)).1
 
 end ModuleCat
+end Stacks

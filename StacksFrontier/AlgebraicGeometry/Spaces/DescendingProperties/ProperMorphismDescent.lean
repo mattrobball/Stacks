@@ -70,19 +70,21 @@ locally of finite type, then `f_i` is proper for some stage `i`.
 * [Stacks Project, Tag 08AJ](https://stacks.math.columbia.edu/tag/08AJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Properness of a representable morphism and of its base changes -/
 
 section Representable
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Properness of the second leg of a cartesian square depends only on the cospan: two
 cartesian squares over one cospan have isomorphic second legs. -/
@@ -113,20 +115,20 @@ theorem isProper_pullback_snd_yoneda_map_iff {V W W' : BigFppfOver B S hS}
   · intro h
     have h1 : IsProper B S hS (yoneda.map (pullback.snd w k)) :=
       isProper_snd_of_isPullback_of_isPullback B S hS _ _ (IsPullback.of_hasPullback _ _) hy h
-    exact (prop_snd_iff_of_isPullback
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u}) hsch
+    exact (CategoryTheory.prop_snd_iff_of_isPullback
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) hsch
       (IsPullback.of_hasPullback _ _)).mp ((isProper_yoneda_map_iff B S hS _).mp h1)
   · intro h
-    have h2 := (prop_snd_iff_of_isPullback
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+    have h2 := (CategoryTheory.prop_snd_iff_of_isPullback
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (IsPullback.of_hasPullback _ _) hsch).mp h
     exact isProper_snd_of_isPullback_of_isPullback B S hS _ _ hy (IsPullback.of_hasPullback _ _)
       ((isProper_yoneda_map_iff B S hS _).mpr h2)
 
 end Representable
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-- A cartesian square of presheaves whose four corners are algebraic spaces over `S`, read in
 the category of algebraic spaces over `S`. -/
@@ -215,7 +217,7 @@ theorem isPullback_of_eq_bottom {W X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 `a ≫ x` is, through its second projection, a fibre product `X ×_Y (W ×_Z Y)`. -/
 theorem exists_isPullback_snd_of_comp_right {W X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (t : W ⟶ Z) (a : X ⟶ Y) (x : Y ⟶ Z) :
-    ∃ β : pullback t (a ≫ x) ⟶ pullback t x,
+    ∃ β : Limits.pullback t (a ≫ x) ⟶ Limits.pullback t x,
       IsPullback (pullback.snd t (a ≫ x)) β a (pullback.snd t x) :=
   ⟨_, (IsPullback.of_right' (IsPullback.of_hasPullback t (a ≫ x))
     (IsPullback.of_hasPullback t x)).flip⟩
@@ -233,13 +235,13 @@ latter along a base change of `v`. -/
 private theorem exists_isPullback_paste_comp_right
     {A Z X Y T SD : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (b : A ⟶ Z) (s : X ⟶ Z) (g : Y ⟶ Z) (f₀ : X ⟶ Y) (v : T ⟶ Y) {p : SD ⟶ X}
-    {m : SD ⟶ pullback b g}
-    {m' : pullback b (pullback.fst f₀ v ≫ s) ⟶ pullback b (v ≫ g)}
+    {m : SD ⟶ Limits.pullback b g}
+    {m' : Limits.pullback b (pullback.fst f₀ v ≫ s) ⟶ Limits.pullback b (v ≫ g)}
     (hD' : IsPullback (pullback.snd b (pullback.fst f₀ v ≫ s)) m' (pullback.snd f₀ v)
       (pullback.snd b (v ≫ g)))
     (hD : IsPullback p m f₀ (pullback.snd b g)) :
-    ∃ (β : pullback b (v ≫ g) ⟶ pullback b g)
-      (ψ : pullback b (pullback.fst f₀ v ≫ s) ⟶ SD),
+    ∃ (β : Limits.pullback b (v ≫ g) ⟶ Limits.pullback b g)
+      (ψ : Limits.pullback b (pullback.fst f₀ v ≫ s) ⟶ SD),
       IsPullback ψ m' m β ∧ IsPullback (pullback.snd b (v ≫ g)) β v (pullback.snd b g) := by
   obtain ⟨β, sq⟩ := exists_isPullback_snd_of_comp_right b v g
   obtain ⟨ψ, h⟩ := exists_isPullback_of_comp_eq β
@@ -389,7 +391,7 @@ noncomputable def baseChangeTarget : MorphismDescentSituation B S hS hZ I where
   transition_affine := D.transition_affine
   limit_isAlgebraicSpace := D.limit_isAlgebraicSpace
   initial := D.initial
-  source₀ := pullback D.map₀ v
+  source₀ := Limits.pullback D.map₀ v
   target₀ := T₀
   sourceToBase := pullback.fst D.map₀ v ≫ D.sourceToBase
   targetToBase := v ≫ D.targetToBase
@@ -493,7 +495,7 @@ theorem exists_isProper_mapAt_of_siteContainsBaseChangeLimits
       D.target₀_isAlgebraicSpace).mp D.target₀_quasiCompact
   have hchartSurj : IsSurjective B S hS chart :=
     isSurjective_of_presheafSurjective B S hS chart hchartS
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hT : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   have hTqc : IsQuasiCompactSpace B S hS (yoneda.obj U) :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS U hU
@@ -617,10 +619,10 @@ theorem exists_isProper_mapAt_of_siteContainsBaseChangeLimits
     exact (isFiniteType_comp_isIso_iff B S hS u e₀.inv).mpr huft
   have hVc : CompactSpace ((BigFppfOver.toScheme B S hS).obj V) :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS hVqc
-  have hj₀aff : IsAffine ((BigFppfOver.toScheme B S hS).obj (sys.siteDiagram.obj j₀)) :=
+  have hj₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (sys.siteDiagram.obj j₀)) :=
     sys.isAffine_obj j₀
   have hj₀c : CompactSpace ((BigFppfOver.toScheme B S hS).obj (sys.siteDiagram.obj j₀)) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have hj₀qs :
       QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj (sys.siteDiagram.obj j₀)) :=
     inferInstance
@@ -628,8 +630,8 @@ theorem exists_isProper_mapAt_of_siteContainsBaseChangeLimits
     (isQuasiSeparated_yoneda_map_iff B S hS w).mp
       (isQuasiSeparated_of_isSeparated B S hS hwsep)
   have hVqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj V) :=
-    quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map w)
-  have hwlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map w)
+  have hwlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w) :=
     (isLocallyOfFiniteType_yoneda_map_iff B S hS w).mp hwft.1
   have hAff : ∀ {a b : Over (op D.initial)} (g : a ⟶ b),
       _root_.AlgebraicGeometry.IsAffineHom (sys.schemeDiagram.map g) :=
@@ -642,7 +644,7 @@ theorem exists_isProper_mapAt_of_siteContainsBaseChangeLimits
   have : QuasiSeparatedSpace (sys.schemeDiagram.obj j₀) := hj₀qs
   have : CompactSpace (Over.mk (𝟙 (sys.schemeDiagram.obj j₀))).left := hj₀c
   have : QuasiSeparatedSpace (Over.mk (𝟙 (sys.schemeDiagram.obj j₀))).left := hj₀qs
-  have : LocallyOfFiniteType (Over.homMk ((BigFppfOver.toScheme B S hS).map w)
+  have : AlgebraicGeometry.LocallyOfFiniteType (Over.homMk ((BigFppfOver.toScheme B S hS).map w)
       (Category.comp_id _) :
       (Over.mk ((BigFppfOver.toScheme B S hS).map w) : Over (sys.schemeDiagram.obj j₀)) ⟶
         Over.mk (𝟙 (sys.schemeDiagram.obj j₀))).left := hwlft
@@ -658,8 +660,8 @@ theorem exists_isProper_mapAt_of_siteContainsBaseChangeLimits
         (Over.homMk ((BigFppfOver.toScheme B S hS).map w) (Category.comp_id _) :
           (Over.mk ((BigFppfOver.toScheme B S hS).map w) :
             Over (sys.schemeDiagram.obj j₀)) ⟶ Over.mk (𝟙 _))).left := by
-    refine (prop_overPullback_map_left_iff_pullback_snd
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+    refine (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map w) _).mpr ?_
     refine (isProper_pullback_snd_yoneda_map_iff B S hS w (br.cone.π.app j₀)).mp ?_
     exact (transfer br.cone.pt (yoneda.map (br.cone.π.app j₀))
@@ -698,8 +700,8 @@ theorem exists_isProper_mapAt_of_siteContainsBaseChangeLimits
       (D'.mapAt j.left.unop (leOfHom j.hom.unop))
       ρ (yoneda.map w) αj hwe₀ sqj).mp ?_
     refine (isProper_pullback_snd_yoneda_map_iff B S hS w (sys.siteDiagram.map g)).mpr ?_
-    exact (prop_overPullback_map_left_iff_pullback_snd
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+    exact (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map w) (sys.schemeDiagram.map g)).mp hstage
   exact universallyClosed_of_isSurjective_comp B S hS
     (isAlgebraicSpace_pullback B S hS ρ αj (isAlgebraicSpace_yoneda B S hS V)
@@ -726,3 +728,4 @@ end MorphismDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

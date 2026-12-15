@@ -48,8 +48,9 @@ cochain map is proved once for such a lift and then instantiated twice.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits Opposite
 open scoped BigOperators
 
 universe u v
@@ -534,3 +535,4 @@ public theorem perfectDerivedTrace_eq_sum_grDF (R : Type u) [Ring R]
       K.obj (K.gradedPerfect R p) e f g hg]
 
 end CategoryTheory.FilteredDerived
+end Stacks

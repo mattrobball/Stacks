@@ -33,7 +33,8 @@ of finite presentation and flat. Universal openness then follows from Mathlib's
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -72,3 +73,4 @@ theorem universallyOpen_of_syntomic {X S : Scheme.{u}} {f : X ⟶ S}
   @UniversallyOpen.of_flat _ _ f (flat hf) (locallyOfFinitePresentation hf)
 
 end AlgebraicGeometry
+end Stacks

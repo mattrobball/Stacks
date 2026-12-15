@@ -96,7 +96,7 @@ theorem basicOpen_divBySection :
   have hsec : ∀ t : L.sections,
       SheafOfModules.sectionsOfTop (X := X.toRingedSpace) L (t.eval (op ⊤)) = t :=
     fun t => SheafOfModules.Invertible.sectionsOfTop_eval_top_self (X := X.toRingedSpace) L t
-  have h := Scheme.Modules.basicOpen_eq_inf_nonvanishingOpen_of_smul_eq L
+  have h := AlgebraicGeometry.Scheme.Modules.basicOpen_eq_inf_nonvanishingOpen_of_smul_eq L
     (nonvanishingChart L (s i)) ((s k).eval (op ⊤)) ((s i).eval (op ⊤))
     (by rw [hsec (s i)]; exact le_rfl)
     (SheafOfModules.divBySection (X := X.toRingedSpace) L (s i) le_rfl
@@ -121,7 +121,7 @@ section Glue
 
 /-- The standard open `D₊(Tᵢ)` of `ℙⁿ`, named for the statements below. -/
 noncomputable abbrev standardOpen (n : ℕ) (i : Fin (n + 1)) :
-    (projectiveSpaceAtUniverse.{u} n).Opens :=
+    (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens :=
   Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))
     (MvPolynomial.X i)
 
@@ -163,7 +163,7 @@ theorem morphismAtUniverse_preimage_basicOpen (i : Fin (n + 1)) :
 standard open of `ℙⁿ`, pulled back along the projection, is again `X_{sᵢ}`. -/
 theorem morphismOver_preimage_basicOpen {S : Scheme.{u}} (f : X ⟶ S) (i : Fin (n + 1)) :
     morphismOver L s hs f ⁻¹ᵁ
-        (projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ standardOpen.{u} n i)
+        (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ standardOpen.{u} n i)
       = nonvanishingChart L (s i) := by
   rw [← Scheme.Hom.comp_preimage, morphismOver_toIntegralAtUniverse,
     morphismAtUniverse_preimage_basicOpen]

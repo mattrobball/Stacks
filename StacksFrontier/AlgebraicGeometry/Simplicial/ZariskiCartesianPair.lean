@@ -36,17 +36,19 @@ module is quasi-coherent (Stacks 0D7M).
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 open scoped Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {X : SimplicialObject Scheme.{u}}
+variable {X : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Morphisms of modules from their components -/
 
@@ -66,7 +68,7 @@ section HomOfFamily
 variable {F G : Modules X}
   (β : ∀ n : SimplexCategory, (componentModule X (op n)).obj F ⟶ (componentModule X (op n)).obj G)
   (hβ : ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (Scheme.Modules.pullback (X.map φ.op)).map (β m) ≫ componentModuleTransition X φ.op G =
+    (AlgebraicGeometry.Scheme.Modules.pullback (X.map φ.op)).map (β m) ≫ componentModuleTransition X φ.op G =
       componentModuleTransition X φ.op F ≫ β n)
 
 include hβ in
@@ -74,9 +76,9 @@ include hβ in
 the direct transitions. -/
 theorem componentModuleDirectTransition_comp_of_family {m n : SimplexCategory} (φ : m ⟶ n) :
     (componentModuleDirectTransition X φ.op).app F ≫
-        (Scheme.Modules.pushforward (X.map φ.op)).map (β n) =
+        (AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ.op)).map (β n) =
       β m ≫ (componentModuleDirectTransition X φ.op).app G := by
-  apply ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ.op)).homEquiv _ _).symm.injective
+  apply ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ.op)).homEquiv _ _).symm.injective
   rw [Adjunction.homEquiv_naturality_right_symm, Adjunction.homEquiv_naturality_left_symm]
   exact (hβ φ).symm
 
@@ -87,7 +89,7 @@ theorem presheaf_map_transitionHom_comp_of_family {m n : SimplexCategory} (φ : 
     F.val.presheaf.map (SimplicialSheafSystem.transitionHom φ.op W).op ≫
         (β n).app ((Opens.map ((zariskiSpace X).map φ.op)).obj W) =
       (β m).app W ≫ G.val.presheaf.map (SimplicialSheafSystem.transitionHom φ.op W).op :=
-  congrArg (fun t => Scheme.Modules.Hom.app t W)
+  congrArg (fun t => AlgebraicGeometry.Scheme.Modules.Hom.app t W)
     (componentModuleDirectTransition_comp_of_family β hβ φ)
 
 include hβ in
@@ -126,20 +128,20 @@ include hβ in
 /-- **The morphism assembled from a compatible family of morphisms of the components.** -/
 noncomputable def homOfFamily : F ⟶ G where
   val := PresheafOfModules.homMk (homOfFamilyPresheaf β hβ)
-    (fun U r x => Scheme.Modules.Hom.app_smul (β U.unop.degree.unop) (U := U.unop.toOpens) r x)
+    (fun U r x => AlgebraicGeometry.Scheme.Modules.Hom.app_smul (β U.unop.degree.unop) (U := U.unop.toOpens) r x)
 
 include hβ in
 /-- The components of the morphism assembled from a family are the members of the family. -/
 theorem componentModule_map_homOfFamily (n : SimplexCategory) :
     (componentModule X (op n)).map (homOfFamily β hβ) = β n :=
-  Scheme.Modules.hom_ext _ _ fun _ => rfl
+  AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun _ => rfl
 
 end HomOfFamily
 
 /-! ### The functor to pairs -/
 
 /-- The cartesian sheaves of `𝒪_X`-modules on the total Zariski site of a simplicial scheme. -/
-abbrev CartesianZariskiModule (X : SimplicialObject Scheme.{u}) :=
+abbrev CartesianZariskiModule (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :=
   ObjectProperty.FullSubcategory (IsCartesianModule X)
 
 /-- The transitions of the cartesian systems of two cartesian modules are compatible with the
@@ -157,10 +159,10 @@ variable (X) in
 degree zero with the comparison isomorphism of its two transitions to degree one. -/
 noncomputable def zariskiPairFunctor : CartesianZariskiModule X ⥤ (zariskiModuleFamily X).Pair where
   obj M := (cartesianModuleSystem X M.obj M.property).toPair
-  map f := SimplicialPseudoFamily.CartesianSystem.toPairHom
+  map f := CategoryTheory.SimplicialPseudoFamily.CartesianSystem.toPairHom
     (fun n => (componentModule X (op n)).map f.hom) (fun φ => cartesianModuleSystem_naturality f φ)
-  map_id M := SimplicialPseudoFamily.Pair.hom_ext ((componentModule X (op ⦋0⦌)).map_id M.obj)
-  map_comp f g := SimplicialPseudoFamily.Pair.hom_ext
+  map_id M := CategoryTheory.SimplicialPseudoFamily.Pair.hom_ext ((componentModule X (op ⦋0⦌)).map_id M.obj)
+  map_comp f g := CategoryTheory.SimplicialPseudoFamily.Pair.hom_ext
     ((componentModule X (op ⦋0⦌)).map_comp f.hom g.hom)
 
 /-- The functor to pairs is faithful: a morphism of cartesian modules is determined by its
@@ -168,7 +170,7 @@ component in degree zero. -/
 theorem zariskiPairFunctor_faithful : (zariskiPairFunctor X).Faithful where
   map_injective {M M'} f g h := by
     have h0 : (componentModule X (op ⦋0⦌)).map f.hom = (componentModule X (op ⦋0⦌)).map g.hom :=
-      congrArg SimplicialPseudoFamily.Pair.Hom.map h
+      congrArg CategoryTheory.SimplicialPseudoFamily.Pair.Hom.map h
     apply ObjectProperty.hom_ext
     apply hom_ext_of_componentModule
     intro n
@@ -188,17 +190,17 @@ theorem zariskiPairFunctor_full : (zariskiPairFunctor X).Full where
   map_surjective {M M'} f := by
     let N := cartesianModuleSystem X M.obj M.property
     let N' := cartesianModuleSystem X M'.obj M'.property
-    have hh : SimplicialPseudoFamily.CartesianSystem.IsCompatible N N' f.map :=
-      SimplicialPseudoFamily.CartesianSystem.isCompatible_of_comm f.comm
-    let β := SimplicialPseudoFamily.CartesianSystem.homFamily (N := N) (N' := N') (h := f.map)
+    have hh : CategoryTheory.SimplicialPseudoFamily.CartesianSystem.IsCompatible N N' f.map :=
+      CategoryTheory.SimplicialPseudoFamily.CartesianSystem.isCompatible_of_comm f.comm
+    let β := CategoryTheory.SimplicialPseudoFamily.CartesianSystem.homFamily (N := N) (N' := N') (h := f.map)
     have hβ : ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-        (Scheme.Modules.pullback (X.map φ.op)).map (β m) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (X.map φ.op)).map (β m) ≫
             componentModuleTransition X φ.op M'.obj =
           componentModuleTransition X φ.op M.obj ≫ β n := fun φ =>
-      SimplicialPseudoFamily.CartesianSystem.homFamily_naturality hh φ
-    exact ⟨ObjectProperty.homMk (homOfFamily β hβ), SimplicialPseudoFamily.Pair.hom_ext
+      CategoryTheory.SimplicialPseudoFamily.CartesianSystem.homFamily_naturality hh φ
+    exact ⟨ObjectProperty.homMk (homOfFamily β hβ), CategoryTheory.SimplicialPseudoFamily.Pair.hom_ext
       ((componentModule_map_homOfFamily β hβ ⦋0⦌).trans
-        SimplicialPseudoFamily.CartesianSystem.homFamily_zero)⟩
+        CategoryTheory.SimplicialPseudoFamily.CartesianSystem.homFamily_zero)⟩
 
 attribute [local instance] AlgebraicGeometry.SimplicialScheme.zariskiPairFunctor_full
 
@@ -220,3 +222,4 @@ instance zariskiPairFunctor_isEquivalence : (zariskiPairFunctor X).IsEquivalence
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

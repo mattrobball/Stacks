@@ -34,9 +34,10 @@ scheme, `V` an open subscheme, and `a` the reflection in a point.
 * [Stacks Project, Tag 087I](https://stacks.math.columbia.edu/tag/087I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -61,8 +62,8 @@ theorem jointlyMono₂_coprod_desc_of_free_involution {X V : C} (i : V ⟶ X) [M
     (hfree : ∀ {T : C} (b : T ⟶ V), b ≫ i = b ≫ i ≫ a → Subsingleton (T ⟶ X ⨿ V)) :
     JointlyMono₂ (coprod.desc (𝟙 X) i) (coprod.desc (𝟙 X) (i ≫ a)) := by
   refine ⟨fun _ f g ht hs => ?_⟩
-  refine hom_ext_of_coprod_cases f f g (fun W j b hj => ?_) (fun W j b hj => ?_) <;>
-    refine hom_ext_of_coprod_cases (j ≫ g) (j ≫ f) (j ≫ g)
+  refine Limits.hom_ext_of_coprod_cases f f g (fun W j b hj => ?_) (fun W j b hj => ?_) <;>
+    refine Limits.hom_ext_of_coprod_cases (j ≫ g) (j ≫ f) (j ≫ g)
       (fun Z l c hl => ?_) (fun Z l c hl => ?_) <;>
     have ht' := comp_comp_eq_of_comp_eq ht l j hj hl <;>
     have hs' := comp_comp_eq_of_comp_eq hs l j hj hl <;>
@@ -83,7 +84,7 @@ theorem exists_lift_coprod_desc_of_involution {X V T : C} (i : V ⟶ X) (a : X �
     ∃ l : T ⟶ X ⨿ V,
       l ≫ coprod.desc (𝟙 X) i = f ≫ coprod.desc (𝟙 X) i ∧
       l ≫ coprod.desc (𝟙 X) (i ≫ a) = g ≫ coprod.desc (𝟙 X) (i ≫ a) := by
-  refine exists_lift_of_coprod_cases f _ _ _ _ ?_ ?_
+  refine Limits.exists_lift_of_coprod_cases f _ _ _ _ ?_ ?_
   · intro W j b hj
     refine ⟨j ≫ g, ?_, Category.assoc _ _ _⟩
     have h' := comp_comp_eq_of_comp_eq h (𝟙 W) j hj (Category.id_comp _)
@@ -91,7 +92,7 @@ theorem exists_lift_coprod_desc_of_involution {X V T : C} (i : V ⟶ X) (a : X �
     simpa only [Category.assoc, coprod.inl_desc, Category.comp_id, Category.id_comp]
       using h'.symm
   · intro W j b hj
-    refine exists_lift_of_coprod_cases (j ≫ g) _ _ _ _ ?_ ?_
+    refine Limits.exists_lift_of_coprod_cases (j ≫ g) _ _ _ _ ?_ ?_
     · intro Z k c hk
       refine ⟨k ≫ b ≫ coprod.inr, ?_, ?_⟩
       · simp only [← Category.assoc, hj]
@@ -147,3 +148,4 @@ theorem isEquivalenceRelation_coprod_desc_of_free_involution {X V : C} (i : V �
 end CategoryTheory
 
 end
+end Stacks

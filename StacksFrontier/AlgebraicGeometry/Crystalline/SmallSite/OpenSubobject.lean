@@ -74,9 +74,10 @@ cut out by `Cris(X'/S')`, which is the category-level half of clause (d).
 * [Stacks Project, Tag 04D3](https://stacks.math.columbia.edu/tag/04D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite TopologicalSpace
 
 universe w v u
 
@@ -273,3 +274,4 @@ end EssentialImage
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

@@ -34,16 +34,18 @@ kills `H¹(X, π_* 𝒪_Y) = H¹(Y, 𝒪_Y)`.
 * [Stacks Project, Tag 0B4U](https://stacks.math.columbia.edu/tag/0B4U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (π : Y ⟶ X) (p : ℕ) [Fact p.Prime]
-  [IsIntegral X] [IsIntegral Y] [IsFinite π] [Surjective π] [IsNormal X]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X) (p : ℕ) [Fact p.Prime]
+  [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X]
   [CharP X.functionField p]
   (hpow : ∀ y : Y.functionField, ∃ k : X.functionField, dominantFunctionFieldMap π k = y ^ p)
 
@@ -92,7 +94,7 @@ theorem exists_frobenius_section (U : X.Opens) (s : Γ(Y, π ⁻¹ᵁ U)) :
         let : Algebra A (X.presheaf.stalk x.val) :=
           TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x.val, hxV⟩ : V)
         have : IsScalarTower A (X.presheaf.stalk x.val) X.functionField :=
-          functionField_isScalarTower X V ⟨x.val, hxV⟩
+          AlgebraicGeometry.functionField_isScalarTower X V ⟨x.val, hxV⟩
         have : IsScalarTower A (X.presheaf.stalk x.val) Y.functionField :=
           IsScalarTower.of_algebraMap_eq' (by
             ext a
@@ -122,7 +124,7 @@ theorem germ_frobeniusApp (U : X.Opens) (hU : genericPoint X ∈ U) (s : Γ(Y, �
       (frobeniusApp π p hpow U s)) = germY π U hU s ^ p :=
   (exists_frobenius_section π p hpow U s).choose_spec hU
 
-omit [IsFinite π] [IsNormal X] in
+omit [AlgebraicGeometry.IsFinite π] [IsNormal X] in
 /-- Sections of `𝒪_X` are determined by the images of their generic germs in `L`. -/
 theorem sections_ext_of_map {U : X.Opens} (t t' : Γ(X, U))
     (h : ∀ hU : genericPoint X ∈ U,
@@ -175,7 +177,7 @@ def frobeniusAddHom (U : X.Opens) : Γ(Y, π ⁻¹ᵁ U) →+ Γ(X, U) where
 groups. -/
 def frobeniusHom :
     (SheafOfModules.toSheaf X.ringCatSheaf).obj
-        ((Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf)) ⟶
+        ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf)) ⟶
       (SheafOfModules.toSheaf X.ringCatSheaf).obj (SheafOfModules.unit X.ringCatSheaf) :=
   ⟨{ app U := AddCommGrpCat.ofHom (frobeniusAddHom π p hpow U.unop)
      naturality {U V} i := by
@@ -189,3 +191,4 @@ def frobeniusHom :
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

@@ -80,13 +80,13 @@ are exact on a one-point space. The argument is an induction on the number of po
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace)
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen derivedSectionsOverOpen
   derivedSectionsOverOpenUnit sectionsUnitQ)
 open Stacks.Cohomology.DerivedGlobalCupProduct (globalCycleClass sectionsComplex globalSections)
@@ -95,8 +95,8 @@ open Stacks.DeRhamDirectImage (inverseImageBase)
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.HodgeWeil
 
@@ -127,7 +127,7 @@ theorem iCycles_sectionCycle (Z : RingedSpace.{u, u})
   ConcreteCategory.congr_hom (HomologicalComplex.liftCycles_i _ _ _ _ _) x
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier)
     (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
 
@@ -185,10 +185,10 @@ variable {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
 commutative square, `g'^*[ω] = [g'^*ω]` in `H^0(X', Ω^p_{X'/S'})` for every global `p`-form `ω`
 on `X`. -/
 theorem hodgePullback_hodgeSectionClass (p : ℕ)
-    (x : globalForms (Scheme.Hom.deRhamAlgebras f) p) :
-    hodgePullback g' f' f g w p 0 (hodgeSectionClass (Scheme.Hom.deRhamAlgebras f) p x) =
-      hodgeSectionClass (Scheme.Hom.deRhamAlgebras f') p
-        (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) ⊤ x) := by
+    (x : globalForms (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p) :
+    hodgePullback g' f' f g w p 0 (hodgeSectionClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p x) =
+      hodgeSectionClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) ⊤ x) := by
   rw [hodgeSectionClass_eq_globalCycleClass, hodgeSectionClass_eq_globalCycleClass]
   refine cohomologyPullback_globalClass _ _ 0 _ _ ?_
   refine (ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i
@@ -199,34 +199,34 @@ theorem hodgePullback_hodgeSectionClass (p : ℕ)
       (iCycles_sectionCycle_deRhamTerm _ p x)).trans ?_
   refine (formsSinglePushforward_f_zero_val_app g' f' f g w p (op ⊤)
     (((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-      ((Scheme.Hom.deRhamComplex f).X p)).inv.val.app (op ⊤)).hom x)).trans ?_
-  refine Eq.trans ?_ (iCycles_sectionCycle_deRhamTerm (Scheme.Hom.deRhamAlgebras f') p
-    (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) ⊤ x)).symm
+      ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)).inv.val.app (op ⊤)).hom x)).trans ?_
+  refine Eq.trans ?_ (iCycles_sectionCycle_deRhamTerm (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) ⊤ x)).symm
   rfl
 
 /-- **In degree `0` the pullback is the map on global functions**: `g'^*` sends the class of the
 function `r ∈ Γ(X, 𝒪_X)`, the form `r · 1`, to the class of `g'^♯(r) · 1`. -/
 theorem hodgePullback_hodgeSectionClass_smul_one (r : X.sheaf.obj.obj (op ⊤)) :
-    hodgePullback g' f' f g w 0 0 (hodgeSectionClass (Scheme.Hom.deRhamAlgebras f) 0
-      (show globalForms (Scheme.Hom.deRhamAlgebras f) 0 from
-        r • (Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤))) =
-      hodgeSectionClass (Scheme.Hom.deRhamAlgebras f') 0
-        (show globalForms (Scheme.Hom.deRhamAlgebras f') 0 from
+    hodgePullback g' f' f g w 0 0 (hodgeSectionClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) 0
+      (show globalForms (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) 0 from
+        r • (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤))) =
+      hodgeSectionClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') 0
+        (show globalForms (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') 0 from
           (show X'.sheaf.obj.obj (op ⊤) from (g'.app ⊤).hom r) •
-            (Scheme.Hom.deRhamAlgebras f').exterior.one.eval (op ⊤)) := by
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f').exterior.one.eval (op ⊤)) := by
   refine (hodgePullback_hodgeSectionClass g' f' f g w 0 _).trans (congrArg _ ?_)
-  refine (Scheme.Hom.relativeDifferentialFormsPullback_smul g' f f' g w 0 ⊤ r _).trans ?_
-  exact congrArg (_ • ·) (Scheme.Hom.relativeDifferentialFormsPullback_one g' f f' g w ⊤)
+  refine (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_smul g' f f' g w 0 ⊤ r _).trans ?_
+  exact congrArg (_ • ·) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one g' f f' g w ⊤)
 
 /-- **The pullback is bijective on `H^0(X, Ω^0)` when `g'^♯` is bijective on global
 functions**: both groups are the global functions, and the pullback is `g'^♯`. -/
 theorem bijective_hodgePullback_zero (h : Function.Bijective (g'.app ⊤).hom) :
     Function.Bijective (hodgePullback g' f' f g w 0 0) := by
   exact (Function.Bijective.of_comp_iff _
-    (bijective_hodgeSectionClass_smul_one (Scheme.Hom.deRhamAlgebras f))).1
+    (bijective_hodgeSectionClass_smul_one (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))).1
     ((congrArg Function.Bijective
       (funext (hodgePullback_hodgeSectionClass_smul_one g' f' f g w))).mpr
-      ((bijective_hodgeSectionClass_smul_one (Scheme.Hom.deRhamAlgebras f')).comp h))
+      ((bijective_hodgeSectionClass_smul_one (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')).comp h))
 
 /-- **The axiom (A8) for Hodge cohomology** (Section 0FID, Remark 0FWE): the pullback
 `H^0_{Hodge}(X/S) ⟶ H^0_{Hodge}(X'/S')` on the total Hodge groups of degree `0`, summand by
@@ -255,7 +255,7 @@ section Etale
 private theorem isZero_hodgeCohomologyComponent_of_card_eq {S : Scheme.{u}} (n : ℕ) :
     ∀ {Z : Scheme.{u}} (f : Z ⟶ S) [Finite Z] [DiscreteTopology Z], Nat.card Z = n →
       ∀ (p : ℕ) {q : ℤ}, q ≠ 0 →
-        IsZero (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) := by
+        IsZero (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro Z f _ _ hn p q hq
@@ -277,14 +277,14 @@ private theorem isZero_hodgeCohomologyComponent_of_card_eq {S : Scheme.{u}} (n :
   have : Subsingleton U := inferInstanceAs (Subsingleton ({x} : Set Z))
   have : Finite V := inferInstanceAs (Finite ({x}ᶜ : Set Z))
   have : DiscreteTopology V := inferInstanceAs (DiscreteTopology ({x}ᶜ : Set Z))
-  have hU : IsZero (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras (U.ι ≫ f)) p q) :=
+  have hU : IsZero (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (U.ι ≫ f)) p q) :=
     isZero_hodgeCohomologyComponent_of_subsingleton _ p hq
-  have hV : IsZero (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras (V.ι ≫ f)) p q) :=
+  have hV : IsZero (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (V.ι ≫ f)) p q) :=
     ih (Nat.card V) (hn ▸ Finite.card_subtype_lt (p := fun y => y ∈ V) (x := x) (by simp [V]))
       (V.ι ≫ f) rfl p hq
   have := ModuleCat.isZero_iff_subsingleton.mp hU
   have := ModuleCat.isZero_iff_subsingleton.mp hV
-  have : Subsingleton (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) :=
+  have : Subsingleton (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) :=
     ⟨fun a b => h.1 (Prod.ext (Subsingleton.elim _ _) (Subsingleton.elim _ _))⟩
   exact ModuleCat.isZero_of_subsingleton _
 
@@ -293,7 +293,7 @@ and discrete over `S`, `H^q(Z, Ω^p_{Z/S}) = 0` for `q ≠ 0`. The scheme is the
 its points, Hodge cohomology splits along it, and on a point global sections are exact. -/
 theorem isZero_hodgeCohomologyComponent_of_discreteTopology {Z S : Scheme.{u}} (f : Z ⟶ S)
     [Finite Z] [DiscreteTopology Z] (p : ℕ) {q : ℤ} (hq : q ≠ 0) :
-    IsZero (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) :=
+    IsZero (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) :=
   isZero_hodgeCohomologyComponent_of_card_eq _ f rfl p hq
 
 /-- **Hodge cohomology of a quasi-compact étale scheme over a locally Artinian base lives in
@@ -302,11 +302,11 @@ relative dimension `0`, so `Ω^p_{T/S} = 0` for `p ≥ 1`; it is locally quasi-f
 so `T` is locally Artinian, hence discrete, and finite since it is quasi-compact. -/
 theorem isZero_hodgeCohomologyComponent_of_etale {T S : Scheme.{u}} (f : T ⟶ S)
     [IsLocallyArtinian S] [Etale f] [CompactSpace T] {p : ℕ} {q : ℤ} (h : p ≠ 0 ∨ q ≠ 0) :
-    IsZero (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) := by
+    IsZero (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) := by
   rcases h with hp | hq
   · exact isZero_hodgeCohomologyComponent_of_smoothOfRelativeDimension f 0
       (Nat.pos_of_ne_zero hp) q
-  · have := (locallyQuasiFinite_of_etale f).2
+  · have := (AlgebraicGeometry.locallyQuasiFinite_of_etale f).2
     have : IsLocallyArtinian T := .of_locallyQuasiFinite f
     have : IsArtinianScheme T := ⟨⟩
     exact isZero_hodgeCohomologyComponent_of_discreteTopology f p hq
@@ -317,7 +317,7 @@ theorem isZero_hodgeCohomologyComponent_of_etale {T S : Scheme.{u}} (f : T ⟶ S
 theorem isZero_hodgeCohomologyComponent_of_etale_field {k : Type u} [Field k] {T : Scheme.{u}}
     (f : T ⟶ Spec (CommRingCat.of k)) [Etale f] [IsAffine T] {p : ℕ} {q : ℤ}
     (h : p ≠ 0 ∨ q ≠ 0) :
-    IsZero (hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) := by
+    IsZero (hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) := by
   have : IsLocallyArtinian (Spec (CommRingCat.of k)) := by
     rw [Scheme.isLocallyArtinianScheme_Spec]
     infer_instance

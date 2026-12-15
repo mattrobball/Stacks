@@ -38,19 +38,21 @@ comparison over `U` come from some affine `W`, and the two covers glue along `f�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}} (f : X ⟶ S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Descending a finite étale cover of `X ×_S Spec 𝒪_{S, s}` together with its identification
 over `U`** to an affine open neighbourhood `W` of `s`: there are a finite étale cover `F` of
 `f⁻¹(W)` and an identification of its part over `f⁻¹(U)` with the restriction of `Y`. -/
-theorem exists_affineOpenNhds_finiteEtale_model_of_stalk [IsLocallyNoetherian X] [QuasiCompact f]
-    [QuasiSeparated f] (s : S) (U : S.Opens) (Y : FiniteEtaleOver (f ⁻¹ᵁ U).toScheme)
+theorem exists_affineOpenNhds_finiteEtale_model_of_stalk [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (s : S) (U : S.Opens) (Y : FiniteEtaleOver (f ⁻¹ᵁ U).toScheme)
     (YO : FiniteEtaleOver (pullback f (S.fromSpecStalk s)))
     (θ : (finiteEtaleBaseChange
         (pullback.fst f (S.fromSpecStalk s) ⁻¹ᵁ (f ⁻¹ᵁ U)).ι).obj YO ≅
@@ -66,13 +68,13 @@ theorem exists_affineOpenNhds_finiteEtale_model_of_stalk [IsLocallyNoetherian X]
   obtain ⟨W₁, F₁, ⟨ε₁⟩⟩ := exists_finiteEtale_model D c hc YO
   let Ω₁ : (D.obj W₁).Opens := (f ⁻¹ᵁ W₁.opens).ι ⁻¹ᵁ (f ⁻¹ᵁ U)
   have hΩ₁ : IsCompact (Ω₁ : Set (D.obj W₁)) := by
-    have : IsLocallyNoetherian (D.obj W₁) :=
-      inferInstanceAs (IsLocallyNoetherian (f ⁻¹ᵁ W₁.opens).toScheme)
-    have : IsNoetherian (D.obj W₁) := ⟨⟩
+    have : AlgebraicGeometry.IsLocallyNoetherian (D.obj W₁) :=
+      inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (f ⁻¹ᵁ W₁.opens).toScheme)
+    have : AlgebraicGeometry.IsNoetherian (D.obj W₁) := ⟨⟩
     exact TopologicalSpace.NoetherianSpace.isCompact _
-  let Dop := opensDiagram D W₁ Ω₁
-  let cop := opensCone D c W₁ Ω₁
-  have hcop : IsLimit cop := isLimitOpensCone D c hc W₁ Ω₁
+  let Dop := AlgebraicGeometry.opensDiagram D W₁ Ω₁
+  let cop := AlgebraicGeometry.opensCone D c W₁ Ω₁
+  have hcop : IsLimit cop := AlgebraicGeometry.isLimitOpensCone D c hc W₁ Ω₁
   have (j : Over W₁) : CompactSpace (Dop.obj j) :=
     compactSpace_opensDiagram_obj_of_isCompact D W₁ Ω₁ hΩ₁ j
   have (j : Over W₁) : QuasiSeparatedSpace (Dop.obj j) :=
@@ -81,21 +83,21 @@ theorem exists_affineOpenNhds_finiteEtale_model_of_stalk [IsLocallyNoetherian X]
   have hrange (j : Over W₁) : Set.range ((D.map j.hom ⁻¹ᵁ Ω₁).ι ≫ (f ⁻¹ᵁ j.left.opens).ι) ⊆
       Set.range (f ⁻¹ᵁ U).ι := by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     have hx := x.property
     change (D.map j.hom ≫ (f ⁻¹ᵁ W₁.opens).ι) x.val ∈ f ⁻¹ᵁ U at hx
     rw [preimageAffineOpenNhdsDiagram_map_ι] at hx
     exact hx
   let κ (j : Over W₁) : (D.map j.hom ⁻¹ᵁ Ω₁).toScheme ⟶ (f ⁻¹ᵁ U).toScheme :=
-    IsOpenImmersion.lift (f ⁻¹ᵁ U).ι _ (hrange j)
+    AlgebraicGeometry.IsOpenImmersion.lift (f ⁻¹ᵁ U).ι _ (hrange j)
   have hκ (j : Over W₁) : κ j ≫ (f ⁻¹ᵁ U).ι =
       (D.map j.hom ⁻¹ᵁ Ω₁).ι ≫ (f ⁻¹ᵁ j.left.opens).ι :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   -- the comparison over the limit
   let j₀ : Over W₁ := Over.mk (𝟙 W₁)
   let Ω₀ : (f ⁻¹ᵁ W₁.opens).toScheme.Opens := D.map j₀.hom ⁻¹ᵁ Ω₁
   -- `κ j₀` followed by `f⁻¹(U) ⟶ X` is computed through any square over `f⁻¹(W₁)`
-  have hκ₀ {Z V : Scheme.{u}} (a : Z ⟶ Ω₀.toScheme) (b : Z ⟶ V) (q : V ⟶ (f ⁻¹ᵁ W₁.opens).toScheme)
+  have hκ₀ {Z V : AlgebraicGeometry.Scheme.{u}} (a : Z ⟶ Ω₀.toScheme) (b : Z ⟶ V) (q : V ⟶ (f ⁻¹ᵁ W₁.opens).toScheme)
       (ιV : V ⟶ X) (hq : q ≫ (f ⁻¹ᵁ W₁.opens).ι = ιV) (h : a ≫ Ω₀.ι = b ≫ q) :
       (a ≫ κ j₀) ≫ (f ⁻¹ᵁ U).ι = b ≫ ιV :=
     (Category.assoc _ _ _).trans ((congrArg (a ≫ ·) (hκ j₀)).trans
@@ -115,19 +117,19 @@ theorem exists_affineOpenNhds_finiteEtale_model_of_stalk [IsLocallyNoetherian X]
     exact hx
   let m := (pullback f (S.fromSpecStalk s)).homOfLE hTX
   let π₀ : T.toScheme ⟶ Ω₀.toScheme := cop.π.app j₀
-  have e1 : T.ι ≫ leg = π₀ ≫ Ω₀.ι := (Scheme.Hom.resLE_comp_ι _ _).symm
+  have e1 : T.ι ≫ leg = π₀ ≫ Ω₀.ι := (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _).symm
   have e2 : π₀ ≫ κ j₀ = m ≫ k := by
     apply (cancel_mono (f ⁻¹ᵁ U).ι).1
     have h1 : (π₀ ≫ κ j₀) ≫ (f ⁻¹ᵁ U).ι = T.ι ≫ pullback.fst f (S.fromSpecStalk s) :=
       hκ₀ _ _ leg _ hleg e1.symm
     have h2 : (m ≫ k) ≫ (f ⁻¹ᵁ U).ι = T.ι ≫ pullback.fst f (S.fromSpecStalk s) := by
-      rw [Category.assoc, morphismRestrict_ι, Scheme.homOfLE_ι_assoc]
+      rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
     exact h1.trans h2.symm
   let ψ : (finiteEtaleBaseChange π₀).obj A ≅ (finiteEtaleBaseChange π₀).obj B :=
     (finiteEtaleBaseChangeComp π₀ Ω₀.ι (T.ι ≫ leg) e1).symm.app F₁ ≪≫
     (finiteEtaleBaseChangeComp T.ι leg _ rfl).app F₁ ≪≫
     (finiteEtaleBaseChange T.ι).mapIso ε₁.symm ≪≫
-    (finiteEtaleBaseChangeComp m XP.ι T.ι (Scheme.homOfLE_ι _ _).symm).app YO ≪≫
+    (finiteEtaleBaseChangeComp m XP.ι T.ι (AlgebraicGeometry.Scheme.homOfLE_ι _ _).symm).app YO ≪≫
     (finiteEtaleBaseChange m).mapIso θ ≪≫
     (finiteEtaleBaseChangeComp m k (π₀ ≫ κ j₀) e2).symm.app Y ≪≫
     (finiteEtaleBaseChangeComp π₀ (κ j₀) _ rfl).app Y
@@ -149,15 +151,15 @@ theorem exists_affineOpenNhds_finiteEtale_model_of_stalk [IsLocallyNoetherian X]
       ((finiteEtaleBaseChange (cop.π.app j)).map χ)))
   have hAB (P : FiniteEtaleOver (Dop.obj j)) :
       CompactSpace (Over.mk P.hom).left ∧ QuasiSeparatedSpace (Over.mk P.hom).left := by
-    have : IsFinite P.hom := P.prop.1
-    have : Etale P.hom := P.prop.2
-    exact ⟨@QuasiCompact.compactSpace_of_compactSpace _ (Dop.obj j) P.hom _ inferInstance,
-      @quasiSeparatedSpace_of_quasiSeparated _ (Dop.obj j) P.hom inferInstance _⟩
-  have : Etale A'.hom := A'.prop.2
-  have : Etale B'.hom := B'.prop.2
+    have : AlgebraicGeometry.IsFinite P.hom := P.prop.1
+    have : AlgebraicGeometry.Etale P.hom := P.prop.2
+    exact ⟨@AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ (Dop.obj j) P.hom _ inferInstance,
+      @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ (Dop.obj j) P.hom inferInstance _⟩
+  have : AlgebraicGeometry.Etale A'.hom := A'.prop.2
+  have : AlgebraicGeometry.Etale B'.hom := B'.prop.2
   obtain ⟨_, _⟩ := hAB A'
   obtain ⟨_, _⟩ := hAB B'
-  have : Etale χo.left := MorphismProperty.of_postcomp @Etale (W' := @Etale) χ.left B'.hom
+  have : AlgebraicGeometry.Etale χo.left := MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) χ.left B'.hom
     inferInstance (by rw [MorphismProperty.Over.w χ]; infer_instance)
   obtain ⟨kk, g, hk⟩ := exists_isIso_baseChange_of_isIso_limitBaseChange Dop cop hcop j
     (Over.mk A'.hom) (Over.mk B'.hom) χo
@@ -170,7 +172,7 @@ theorem exists_affineOpenNhds_finiteEtale_model_of_stalk [IsLocallyNoetherian X]
   have hleft : D.map (g ≫ e).left = D.map kk.hom :=
     congrArg D.map ((Category.comp_id _).symm.trans (Over.w (g ≫ e)))
   have h1 : Dop.map (g ≫ e) ≫ Ω₀.ι = Ω.ι ≫ D.map kk.hom :=
-    (Scheme.Hom.resLE_comp_ι _ _).trans (congrArg (Ω.ι ≫ ·) hleft)
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _).trans (congrArg (Ω.ι ≫ ·) hleft)
   have h2 : κ kk = Dop.map (g ≫ e) ≫ κ j₀ := by
     apply (cancel_mono (f ⁻¹ᵁ U).ι).1
     exact (hκ kk).trans (hκ₀ _ _ _ _ (preimageAffineOpenNhdsDiagram_map_ι f s kk.hom) h1).symm
@@ -192,8 +194,8 @@ quasi-compact and quasi-separated, from a normal locally Noetherian scheme to an
 and let `U ⊆ S` be an open containing the generic point. If a finite étale cover `Y` of `f⁻¹(U)`
 agrees over `U` with a finite étale cover of `X ×_S Spec 𝒪_{S, s}`, then `Y` extends to a finite
 étale cover of `f⁻¹(U ∪ W)` for some open neighbourhood `W` of `s`. -/
-theorem exists_finiteEtale_extension_of_stalk [IsIntegral S] [IsLocallyNoetherian X] [IsNormal X]
-    [Flat f] [QuasiCompact f] [QuasiSeparated f] (s : S) (U : S.Opens)
+theorem exists_finiteEtale_extension_of_stalk [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (s : S) (U : S.Opens)
     (hη : genericPoint S ∈ U) (Y : FiniteEtaleOver (f ⁻¹ᵁ U).toScheme)
     (YO : FiniteEtaleOver (pullback f (S.fromSpecStalk s)))
     (θ : (finiteEtaleBaseChange
@@ -216,7 +218,7 @@ theorem exists_finiteEtale_extension_of_stalk [IsIntegral S] [IsLocallyNoetheria
       Nonempty (finiteEtaleBaseChange (FiniteEtaleGluing.part OU W').ι).FullyFaithful := by
     intro W'
     refine nonempty_fullyFaithful_finiteEtaleBaseChange_of_isNormal _ fun w ↦ ?_
-    obtain ⟨x', hx'w, hfx'⟩ := Flat.generalizingMap f (genericPoint_specializes (f w.val.val))
+    obtain ⟨x', hx'w, hfx'⟩ := AlgebraicGeometry.Flat.generalizingMap f (genericPoint_specializes (f w.val.val))
     have hx'U' : x' ∈ f ⁻¹ᵁ U' := hx'w.mem_open (f ⁻¹ᵁ U').isOpen w.val.property
     have h1 : (⟨x', hx'U'⟩ : X') ⤳ w.val :=
       (Topology.IsInducing.subtypeVal.specializes_iff).mp hx'w
@@ -240,14 +242,14 @@ theorem exists_finiteEtale_extension_of_stalk [IsIntegral S] [IsLocallyNoetheria
       change ρ v ∈ (Ω : Set (f ⁻¹ᵁ W.opens).toScheme)
       rw [hΩ]
       change (ρ ≫ (f ⁻¹ᵁ W.opens).ι) v ∈ f ⁻¹ᵁ U
-      rw [morphismRestrict_ι]
+      rw [AlgebraicGeometry.morphismRestrict_ι]
       exact hv
     let τ : P.toScheme ⟶ Ω.toScheme := ρ.resLE Ω P hPΩ
-    have hτ : τ ≫ Ω.ι = P.ι ≫ ρ := Scheme.Hom.resLE_comp_ι _ _
+    have hτ : τ ≫ Ω.ι = P.ι ≫ ρ := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
     have hlam : (OW.ι ∣_ OU) ≫ r = τ ≫ κ := by
       apply (cancel_mono (f ⁻¹ᵁ U).ι).1
-      rw [Category.assoc, morphismRestrict_ι, morphismRestrict_ι_assoc, Category.assoc, hκ,
-        ← Category.assoc τ, hτ, Category.assoc, morphismRestrict_ι]
+      rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.morphismRestrict_ι_assoc, Category.assoc, hκ,
+        ← Category.assoc τ, hτ, Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
     let F : FiniteEtaleOver OW.toScheme := (finiteEtaleBaseChange ρ).obj F₂
     have sqa : IsPullback (pullback.fst F.hom P.ι ≫ pullback.fst F₂.hom ρ)
         (pullback.snd F.hom P.ι) F₂.hom (P.ι ≫ ρ) :=
@@ -282,18 +284,19 @@ theorem exists_finiteEtale_extension_of_stalk [IsIntegral S] [IsLocallyNoetheria
   let j := X.homOfLE (f.preimage_mono (le_sup_left : U ≤ U'))
   have hj : Set.range j ⊆ Set.range OU.ι := by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     change ((X.homOfLE _) ≫ (f ⁻¹ᵁ U').ι) x ∈ f ⁻¹ᵁ U
-    rw [Scheme.homOfLE_ι]
+    rw [AlgebraicGeometry.Scheme.homOfLE_ι]
     exact x.property
-  let rinv : (f ⁻¹ᵁ U).toScheme ⟶ OU.toScheme := IsOpenImmersion.lift OU.ι j hj
-  have hrinv : rinv ≫ OU.ι = j := IsOpenImmersion.lift_fac _ _ _
+  let rinv : (f ⁻¹ᵁ U).toScheme ⟶ OU.toScheme := AlgebraicGeometry.IsOpenImmersion.lift OU.ι j hj
+  have hrinv : rinv ≫ OU.ι = j := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hrr : rinv ≫ r = 𝟙 _ := by
-    rw [← cancel_mono (f ⁻¹ᵁ U).ι, Category.assoc, morphismRestrict_ι, ← Category.assoc, hrinv,
-      Scheme.homOfLE_ι, Category.id_comp]
+    rw [← cancel_mono (f ⁻¹ᵁ U).ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, hrinv,
+      AlgebraicGeometry.Scheme.homOfLE_ι, Category.id_comp]
   refine ⟨Fg, ⟨(finiteEtaleBaseChangeComp rinv OU.ι j hrinv.symm).app Fg ≪≫
     (finiteEtaleBaseChange rinv).mapIso eg ≪≫
     (finiteEtaleBaseChangeComp rinv r (𝟙 _) hrr.symm).symm.app Y ≪≫
     finiteEtaleBaseChangeId.app Y⟩⟩
 
 end AlgebraicGeometry
+end Stacks

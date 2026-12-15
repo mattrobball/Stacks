@@ -67,7 +67,7 @@ derived functor `Lp^*`, transported along `DerivedCategory.quotientCompQhIso` an
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
@@ -229,7 +229,7 @@ def kunnethMapOfSheavesScheme (κ : GlobalCupProduct S.toRingedSpace)
           ((sectionsOverBase a.toLRSHom.toShHom).obj (singleD F))).obj
         ((sectionsOverBase b.toLRSHom.toShHom).obj (singleD G)) ⟶
       (sectionsOverBase (pullback.fst a b ≫ a).toLRSHom.toShHom).obj
-        (singleD (externalTensorProduct a b F G)) :=
+        (singleD (AlgebraicGeometry.externalTensorProduct a b F G)) :=
   kunnethMapOfSheaves a.toLRSHom.toShHom b.toLRSHom.toShHom
     (pullback.fst a b).toLRSHom.toShHom (pullback.snd a b).toLRSHom.toShHom
     (pullback.fst a b ≫ a).toLRSHom.toShHom rfl (toShHom_pullback_condition a b) κ F G

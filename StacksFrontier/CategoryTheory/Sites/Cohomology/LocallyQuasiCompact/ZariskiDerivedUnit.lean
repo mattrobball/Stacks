@@ -146,8 +146,8 @@ noncomputable def abelianDerivedComparisonAdjunction
         (ComplexShape.up ℤ)) DerivedCategory.Q DerivedCategory.Q
       (S.comparisonDirectImage X AddCommGrpCat.{max (u + 1) v}).mapDerivedCategory :=
     ⟨(S.comparisonDirectImage X AddCommGrpCat).mapDerivedCategoryFactors.symm⟩
-  exact ((S.abelianComparisonAdjunction.{u, w, max (u + 1) v} X).mapHomologicalComplex
-      (ComplexShape.up ℤ)).localization
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplex (S.abelianComparisonAdjunction.{u, w, max (u + 1) v} X)
+      (ComplexShape.up ℤ))).localization
     DerivedCategory.Q
     (HomologicalComplex.quasiIso
       (Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v})
@@ -171,7 +171,7 @@ theorem abelianDerivedComparisonAdjunction_unit_isIso
   let F := S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X
   let G := S.comparisonDirectImage X AddCommGrpCat.{max (u + 1) v}
   let adj : F ⊣ G := S.abelianComparisonAdjunction.{u, w, max (u + 1) v} X
-  let adjC := adj.mapHomologicalComplex (ComplexShape.up ℤ)
+  let adjC := (CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))
   have _ : IsIso adj.unit := abelianComparisonAdjunction_unit_isIso.{u, w, v} S X
   have hterm (P : CochainComplex C ℤ) : IsIso (adjC.unit.app P) := by
     have (i : ℤ) : IsIso ((adjC.unit.app P).f i) := by

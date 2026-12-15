@@ -47,18 +47,20 @@ and no list is written.
 * [Stacks Project, Tag 0GR2](https://stacks.math.columbia.edu/tag/0GR2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory AlgebraicGeometry.Stack
+open _root_.CategoryTheory AlgebraicGeometry.Stack
 
 universe u w a
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
   (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsFlat B S hS f)
 
@@ -85,14 +87,14 @@ public theorem rightDerived_sheafPushforward_iso_sheafify_derivedPresheaf (p : �
       (topology B S hS 𝒳) AddCommGrpCat.{max (u + 1) a}
     letI := IsGrothendieckAbelian.enoughInjectives
       (C := Sheaf (topology B S hS 𝒳) AddCommGrpCat.{max (u + 1) a})
-    letI := Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, a}
+    letI := CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, a}
       (siteFunctor B S hS f hf).val
       (topology B S hS 𝒳) (topology B S hS 𝒴)
     Nonempty
       (((siteFunctor B S hS f hf).val.sheafPushforwardCocontinuous
           AddCommGrpCat.{max (u + 1) a} (topology B S hS 𝒳)
           (topology B S hS 𝒴)).rightDerived p ≅
-        Functor.derivedPresheafDirectImage.{u + 1, u + 1, u, u, a}
+        CategoryTheory.Functor.derivedPresheafDirectImage.{u + 1, u + 1, u, u, a}
             (topology B S hS 𝒳) (siteFunctor B S hS f hf).val p ⋙
           presheafToSheaf (topology B S hS 𝒴) AddCommGrpCat.{max (u + 1) a}) := by
   have := siteFunctor_isCocontinuous B S hS f hf
@@ -105,9 +107,10 @@ public theorem rightDerived_sheafPushforward_iso_sheafify_derivedPresheaf (p : �
     (topology B S hS 𝒳) AddCommGrpCat.{max (u + 1) a}
   have := IsGrothendieckAbelian.enoughInjectives
     (C := Sheaf (topology B S hS 𝒳) AddCommGrpCat.{max (u + 1) a})
-  exact ⟨Functor.rightDerivedSheafPushforwardCocontinuousIso.{u + 1, u + 1, u, u, a}
+  exact ⟨CategoryTheory.Functor.rightDerivedSheafPushforwardCocontinuousIso.{u + 1, u + 1, u, u, a}
     (siteFunctor B S hS f hf).val (topology B S hS 𝒳) (topology B S hS 𝒴) p⟩
 
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

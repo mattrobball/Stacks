@@ -36,7 +36,7 @@ formula for `(π_X^*) ^ n` to Tag 03V2 for `X ×_k k_n` over `k_n`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -54,26 +54,26 @@ has `#k ^ deg x` elements. -/
 lemma natCard_residueField_eq_pow_residueDegree {k : Type u} [Field k] [Fintype k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) [Finite (X.residueField x)] :
     Nat.card (X.residueField x) = Fintype.card k ^ residueDegree f x := by
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   have : Module.Finite k (X.residueField x) := Module.Finite.of_finite
   rw [Module.natCard_eq_pow_finrank (K := k), Nat.card_eq_fintype_card]
   rfl
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [QuasiCompact f]
   (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Module.Finite k k']
-  [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f k').obj]
 
 omit [Fintype k] [Fintype k'] in
 /-- **The point side after a finite extension of the base field.**  If `k'` is an extension of

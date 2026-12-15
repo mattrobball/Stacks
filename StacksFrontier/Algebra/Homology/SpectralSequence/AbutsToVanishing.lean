@@ -21,13 +21,15 @@ so does the `n`-th term of any graded object it abuts to.
   degree `n` as soon as some page vanishes along `p + q = n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -47,24 +49,24 @@ theorem isZero_page_of_isZero_page {r₀ : ℤ} (E : CohomologicalSpectralSequen
 /-- **Vanishing propagates to the infinity page.** A term of the page `E_r` which is zero is zero
 on the infinity page. -/
 theorem isZero_pageInfinity_of_isZero_page {r₀ : ℤ} (E : CohomologicalSpectralSequence C r₀)
-    {r : ℤ} (hr : r₀ ≤ r) (pq : ℤ × ℤ) [E.HasPageInfinityAt pq]
-    (hz : IsZero ((E.page r hr).X pq)) : IsZero (E.pageInfinity pq) := by
-  have hsr : r ≤ max r (E.rMin pq) := le_max_left _ _
-  have hs0 : r₀ ≤ max r (E.rMin pq) := hr.trans hsr
-  have : E.HasEdgeMonoAtFrom pq (max r (E.rMin pq)) :=
-    ⟨(E.rToMin_LE_rMin pq).trans (le_max_right _ _)⟩
-  have : E.HasEdgeEpiAtFrom pq (max r (E.rMin pq)) :=
-    ⟨(E.rFromMin_LE_rMin pq).trans (le_max_right _ _)⟩
+    {r : ℤ} (hr : r₀ ≤ r) (pq : ℤ × ℤ) [(HasPageInfinityAt E pq)]
+    (hz : IsZero ((E.page r hr).X pq)) : IsZero ((pageInfinity E pq)) := by
+  have hsr : r ≤ max r ((rMin E pq)) := le_max_left _ _
+  have hs0 : r₀ ≤ max r ((rMin E pq)) := hr.trans hsr
+  have : (HasEdgeMonoAtFrom E pq (max r ((rMin E pq)))) :=
+    ⟨((rToMin_LE_rMin E pq)).trans (le_max_right _ _)⟩
+  have : (HasEdgeEpiAtFrom E pq (max r ((rMin E pq)))) :=
+    ⟨((rFromMin_LE_rMin E pq)).trans (le_max_right _ _)⟩
   exact IsZero.of_iso (isZero_page_of_isZero_page E hr pq hz _ hsr hs0)
-    (E.pageInfinityIso pq (max r (E.rMin pq)))
+    ((pageInfinityIso E pq (max r ((rMin E pq)))))
 
 /-- **An abutment vanishes where the infinity page vanishes.** If a spectral sequence abuts to
 `H` and every term `E_∞^{p,q}` with `p + q = n` is zero, then `H n` is zero. -/
 theorem AbutsTo.isZero_of_isZero_pageInfinity {r₀ : ℤ} {E : CohomologicalSpectralSequence C r₀}
     {H : ℤ → C} (hE : AbutsTo E H) (n : ℤ)
-    (hz : ∀ p q : ℤ, p + q = n → IsZero (E.pageInfinity (p, q))) : IsZero (H n) := by
+    (hz : ∀ p q : ℤ, p + q = n → IsZero ((pageInfinity E (p, q)))) : IsZero (H n) := by
   obtain ⟨hinf, F, hF, hbounds, hgr⟩ := hE
-  have hIso : ∀ p : ℤ, E.pageInfinity (p, n - p) ≅
+  have hIso : ∀ p : ℤ, (pageInfinity E (p, n - p)) ≅
       cokernel (Subobject.ofLE (F n (p + 1)) (F n p) (hF n (by omega))) := by
     intro p
     have heq : p + (n - p) = n := by omega
@@ -98,9 +100,10 @@ theorem AbutsTo.isZero_of_isZero_page {r₀ : ℤ} {E : CohomologicalSpectralSeq
     {H : ℤ → C} (hE : AbutsTo E H) {r : ℤ} (hr : r₀ ≤ r) (n : ℤ)
     (hz : ∀ p q : ℤ, p + q = n → IsZero ((E.page r hr).X (p, q))) : IsZero (H n) := by
   refine hE.isZero_of_isZero_pageInfinity n fun p q hpq => ?_
-  have : E.HasPageInfinityAt (p, q) := hE.1 p q
+  have : (HasPageInfinityAt E (p, q)) := hE.1 p q
   exact isZero_pageInfinity_of_isZero_page E hr (p, q) (hz p q hpq)
 
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

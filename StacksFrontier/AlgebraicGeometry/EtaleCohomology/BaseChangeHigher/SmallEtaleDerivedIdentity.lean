@@ -330,11 +330,11 @@ include hu hv w in
 public theorem smallEtaleDerivedBaseChangeAb_id_app
     (M : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) Ab.{u + 1})) :
     (smallEtaleDerivedBaseChangeAb u g g v w).app M =
-      (Functor.rightDerivedFunctorPlusIdIsoOf (smallEtalePullbackAb u)
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (smallEtalePullbackAb u)
             (smallEtalePullbackAbIdOf u hu)).hom.app
           ((smallEtalePushforwardAb g).rightDerivedFunctorPlus.obj M) ≫
         (smallEtalePushforwardAb g).rightDerivedFunctorPlus.map
-          ((Functor.rightDerivedFunctorPlusIdIsoOf (smallEtalePullbackAb v)
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (smallEtalePullbackAb v)
             (smallEtalePullbackAbIdOf v hv)).inv.app M) :=
   Stacks.Cohomology.BaseChange.derived_id_app (smallEtalePushforwardAb g)
     (smallEtalePullbackAb u) (smallEtalePullbackAb v)

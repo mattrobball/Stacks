@@ -31,6 +31,7 @@ the cohomologies ([Stacks, Tag 0CRK]), and a colimit of isomorphisms is an isomo
 * [Stacks Project, Tag 0CRK](https://stacks.math.columbia.edu/tag/0CRK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -40,9 +41,10 @@ attribute [local instance high]
 open Stacks.AlgebraicGeometry.CoherentTFAE (isQuasicoherent_isFiniteType_of_isFinitePresentation)
 open Stacks.Cohomology.CountableSections
   (preservesColimit_derivedGlobalSectionsOver_of_isQuasicoherent)
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 /-- **A natural transformation which is invertible on the terms of a homotopy colimit is
 invertible at the homotopy colimit**, when both functors carry the homotopy colimit, with its
@@ -89,6 +91,7 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u})
 
@@ -115,9 +118,9 @@ instance preservesColimitsOfShape_discrete_nat_homologyFunctor_moduleCat (R : Ty
 
 /-- A quasi-compact open of `X` is quasi-compact over `X`. -/
 theorem quasiCompact_ι_of_isCompact (U : S.X.left.Opens) (hU : IsCompact (U : Set S.X.left)) :
-    QuasiCompact U.ι :=
+    AlgebraicGeometry.QuasiCompact U.ι :=
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
-  quasiCompact_of_compactSpace _
+  AlgebraicGeometry.quasiCompact_of_compactSpace _
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The cohomology sheaves of `ℱₙ`, read in `D(𝒪_{Xₙ})`, are quasi-coherent**: in degree zero
@@ -146,8 +149,8 @@ theorem isHomotopyColimitWith_globalSectionsTensor_extendScalars (d : S.DerivedL
     {c : ∀ m, E.obj m ⟶ L}
     (hEp : ∀ m, Stacks.Cohomology.PerfectComplexes.IsPerfect
       (X := S.X.left.toRingedSpace) (E.obj m))
-    (hc : Pretriangulated.IsHomotopyColimitWith E L c) :
-    Pretriangulated.IsHomotopyColimitWith
+    (hc : CategoryTheory.Pretriangulated.IsHomotopyColimitWith E L c) :
+    CategoryTheory.Pretriangulated.IsHomotopyColimitWith
       (E ⋙ (derivedTensorProductFunctor S.X.left.toRingedSpace.sheaf).obj d.K ⋙
         derivedGlobalSectionsOver S.X.hom ⋙
         (CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsGeneral.{u, u, u}
@@ -160,8 +163,8 @@ theorem isHomotopyColimitWith_globalSectionsTensor_extendScalars (d : S.DerivedL
         derivedGlobalSectionsOver S.X.hom ⋙
         (CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsGeneral.{u, u, u}
           (S.limitProjection n)).functor).map (c m)) := by
-  have : QuasiCompact S.X.hom := S.finitePresentation.2.1
-  have : QuasiSeparated S.X.hom := S.finitePresentation.2.2
+  have : AlgebraicGeometry.QuasiCompact S.X.hom := S.finitePresentation.2.1
+  have : AlgebraicGeometry.QuasiSeparated S.X.hom := S.finitePresentation.2.2
   let TK : DerivedCategory S.X.left.Modules ⥤ DerivedCategory S.X.left.Modules :=
     (derivedTensorProductFunctor S.X.left.toRingedSpace.sheaf).obj d.K
   let : TK.CommShift ℤ :=
@@ -199,8 +202,8 @@ theorem isHomotopyColimitWith_levelTensor (n : ℕ)
     {c : ∀ m, E.obj m ⟶ L}
     (hEp : ∀ m, Stacks.Cohomology.PerfectComplexes.IsPerfect
       (X := S.X.left.toRingedSpace) (E.obj m))
-    (hc : Pretriangulated.IsHomotopyColimitWith E L c) :
-    Pretriangulated.IsHomotopyColimitWith
+    (hc : CategoryTheory.Pretriangulated.IsHomotopyColimitWith E L c) :
+    CategoryTheory.Pretriangulated.IsHomotopyColimitWith
       (E ⋙ S.levelPullback n ⋙
         (derivedTensorProductFunctor (schemeAt S.system S.X n).toRingedSpace.sheaf).obj
           (S.levelSheafStandard n) ⋙ derivedGlobalSectionsOver (S.levelStructure n))
@@ -241,8 +244,8 @@ theorem isHomotopyColimitWith_levelTensor (n : ℕ)
       (fun j => PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ _
         (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
           (S.closedImmersion n).toLRSHom.toShHom _ (hEp m)) j) i
-  have : QuasiCompact (S.levelStructure n) := (S.finitePresentation_levelStructure n).2.1
-  have : QuasiSeparated (S.levelStructure n) := (S.finitePresentation_levelStructure n).2.2
+  have : AlgebraicGeometry.QuasiCompact (S.levelStructure n) := (S.finitePresentation_levelStructure n).2.1
+  have : AlgebraicGeometry.QuasiSeparated (S.levelStructure n) := (S.finitePresentation_levelStructure n).2.2
   have : PreservesColimit (Discrete.functor ((E ⋙ Li) ⋙ TF).obj)
       (derivedGlobalSectionsOver (S.levelStructure n)) :=
     preservesColimit_derivedGlobalSectionsOver_of_isQuasicoherent (S.levelStructure n) _ hq
@@ -265,12 +268,12 @@ theorem isIso_tensorBaseChange_app_derivedPushforward_unit (d : S.DerivedLimitQC
     IsIso ((DerivedLimitQCoh.tensorBaseChange S d p n).app
       ((derivedPushforward U.ι.toLRSHom.toShHom).obj (derivedUnitObject U))) := by
   have := S.quasiCompact_ι_of_isCompact U hU
-  have : QuasiCompact S.X.hom := S.finitePresentation.2.1
-  have : QuasiSeparated S.X.hom := S.finitePresentation.2.2
+  have : AlgebraicGeometry.QuasiCompact S.X.hom := S.finitePresentation.2.1
+  have : AlgebraicGeometry.QuasiSeparated S.X.hom := S.finitePresentation.2.2
   obtain ⟨E, c₀, hEp, hc⟩ :=
     Stacks.Cohomology.CountableSections.exists_isHomotopyColimitWith_derivedPushforward_unit
       S.X.hom U.ι
-  exact Pretriangulated.isIso_app_of_isHomotopyColimitWith _ E _ c₀
+  exact CategoryTheory.Pretriangulated.isIso_app_of_isHomotopyColimitWith _ E _ c₀
     (S.isHomotopyColimitWith_globalSectionsTensor_extendScalars d n hEp hc)
     (S.isHomotopyColimitWith_levelTensor n hEp hc) fun m => h0CTE _ (hEp m)
 
@@ -364,3 +367,4 @@ theorem isIso_sectionsOverComparison_of_isIso_tensorBaseChange_of_square
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 end
+end Stacks

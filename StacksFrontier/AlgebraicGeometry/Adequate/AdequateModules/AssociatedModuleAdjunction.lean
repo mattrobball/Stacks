@@ -109,7 +109,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### A chosen big site is a site of the big fppf category -/
 
@@ -118,11 +118,11 @@ category over `S` of a chosen big fppf site with the same cutoff.** The chosen b
 localization at `S` of a big `τ`-site, and the topology of that is the topology of `τ` on the
 big fppf site `AlgebraicGeometry.bigFppfSiteOfCutoff` with the same cutoff. -/
 public theorem BigSite.exists_baseOverTopology (B : BigSite τ S) :
-    ∃ (P : BigFppfSite.{u}) (hP : P.Contains S) (_e : P.cutoff = B.cutoff),
-      HEq B.topology (BigFppfOver.baseOverTopology P S hP τ.toSiteKind) := by
+    ∃ (P : AlgebraicGeometry.BigFppfSite.{u}) (hP : P.Contains S) (_e : P.cutoff = B.cutoff),
+      HEq B.topology (AlgebraicGeometry.BigFppfOver.baseOverTopology P S hP τ.toSiteKind) := by
   obtain ⟨𝒮, hS, rfl⟩ := B.exists_eq_ofAmbient
-  exact ⟨bigFppfSiteOfCutoff τ 𝒮, hS, rfl,
-    heq_of_eq (overTopology_eq_baseOverTopology τ 𝒮 S hS)⟩
+  exact ⟨AlgebraicGeometry.bigFppfSiteOfCutoff τ 𝒮, hS, rfl,
+    heq_of_eq (AlgebraicGeometry.overTopology_eq_baseOverTopology τ 𝒮 S hS)⟩
 
 /-! ### The morphism of ringed sites `((Sch/S)_τ, 𝒪) → (S_Zar, 𝒪_S)` -/
 
@@ -155,8 +155,8 @@ public noncomputable def BigSite.associatedModuleAdjunction (B : BigSite τ S) :
 /-- A property of a chosen big site holds once it holds for the sites whose topology is the
 topology of `τ` on the big fppf category over `S`. -/
 private theorem BigSite.induction_baseOverTopology {motive : BigSite τ S → Prop} (B : BigSite τ S)
-    (h : ∀ (P : BigFppfSite.{u}) (hP : P.Contains S) isSheaf chosen,
-      motive ⟨P.cutoff, hP, BigFppfOver.baseOverTopology P S hP τ.toSiteKind, isSheaf, chosen⟩) :
+    (h : ∀ (P : AlgebraicGeometry.BigFppfSite.{u}) (hP : P.Contains S) isSheaf chosen,
+      motive ⟨P.cutoff, hP, AlgebraicGeometry.BigFppfOver.baseOverTopology P S hP τ.toSiteKind, isSheaf, chosen⟩) :
     motive B := by
   obtain ⟨κ, base_mem, J, isSheaf, chosen⟩ := B
   obtain ⟨P, hP, e, hJ⟩ := BigSite.exists_baseOverTopology ⟨κ, base_mem, J, isSheaf, chosen⟩
@@ -172,7 +172,7 @@ public theorem BigSite.isIso_associatedModuleAdjunction_unit_app (B : BigSite τ
     (F : S.Modules) [F.IsQuasicoherent] :
     IsIso (B.associatedModuleAdjunction.unit.app F) := by
   induction B using BigSite.induction_baseOverTopology with | _ P hP _ _ => ?_
-  exact BigFppfOver.isIso_baseUnit_app P S hP τ.toSiteKind F
+  exact AlgebraicGeometry.BigFppfOver.isIso_baseUnit_app P S hP τ.toSiteKind F
 
 /-- **The pullback of a quasi-coherent `𝒪_S`-module is its associated module `𝓕^a`** of
 [Stacks, Tag 03DU], whose sections over `T/S` are the global sections of the pullback of `𝓕` to
@@ -186,7 +186,7 @@ public theorem BigSite.nonempty_associatedModuleFunctor_obj_iso (B : BigSite τ 
     Nonempty (B.associatedModuleFunctor.obj F ≅
       B.associatedModule F (isSheaf_associatedPresheaf B F)) := by
   induction B using BigSite.induction_baseOverTopology with | _ P hP _ _ => ?_
-  exact ⟨BigFppfOver.baseAssociatedModuleIsoSectionsSheaf P S hP τ.toSiteKind F⟩
+  exact ⟨AlgebraicGeometry.BigFppfOver.baseAssociatedModuleIsoSectionsSheaf P S hP τ.toSiteKind F⟩
 
 /-! ### Adequacy of the associated module -/
 
@@ -244,7 +244,7 @@ public instance BigSite.additive_restrictModuleOfSheaf (B : BigSite τ S) :
 of sheaves of modules along a morphism of ringed sites. -/
 public instance BigSite.preservesFiniteLimits_restrictModuleOfSheaf (B : BigSite τ S) :
     PreservesFiniteLimits B.restrictModuleOfSheaf :=
-  SheafOfModules.preservesFiniteLimits_pushforward B.zariskiStructureMap
+  Root.SheafOfModules.preservesFiniteLimits_pushforward B.zariskiStructureMap
 
 /-- The associated-module functor on all sheaves of modules is additive, being a left adjoint
 whose right adjoint, restriction to the small Zariski site, is additive. -/
@@ -280,16 +280,16 @@ public theorem BigSite.isIso_adjunctionOfSheaf_unit_app (B : BigSite τ S)
 unit of the adjunction is an isomorphism there. -/
 public theorem BigSite.full_associatedModuleQcoh (B : BigSite τ S) :
     B.associatedModuleQcoh.Full :=
-  B.adjunctionOfSheaf.full_comp_L_of_isIso_unit_app
+  (CategoryTheory.Adjunction.full_comp_L_of_isIso_unit_app B.adjunctionOfSheaf
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.full_ι _)
-    B.isIso_adjunctionOfSheaf_unit_app
+    B.isIso_adjunctionOfSheaf_unit_app)
 
 /-- The associated-module functor is faithful on quasi-coherent modules, by
 [Stacks, Tag 0GN7]. -/
 public theorem BigSite.faithful_associatedModuleQcoh (B : BigSite τ S) :
     B.associatedModuleQcoh.Faithful :=
-  B.adjunctionOfSheaf.faithful_comp_L_of_mono_unit_app
-    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.faithful_ι _) fun M => by
+  (CategoryTheory.Adjunction.faithful_comp_L_of_mono_unit_app B.adjunctionOfSheaf
+    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.faithful_ι _)) fun M => by
       have := B.isIso_adjunctionOfSheaf_unit_app M
       exact IsIso.mono_of_iso (B.adjunctionOfSheaf.unit.app M.obj)
 

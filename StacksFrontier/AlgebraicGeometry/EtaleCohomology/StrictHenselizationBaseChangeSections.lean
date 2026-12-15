@@ -79,16 +79,16 @@ end Pasting
 
 section StrictHenselizationPullback
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- The base change `Spec(O^sh_{Z,z̄}) ×_Z W` of a morphism `k : W ⟶ Z` to the strict
 henselization of `Z` at a geometric point `z̄`. -/
-abbrev strictHenselizationPullback {Z : Scheme.{u}} (hZ : B.Contains Z) (z : GeometricPoint Z)
+abbrev strictHenselizationPullback {Z : Scheme.{u}} (hZ : B.Contains Z) (z : AlgebraicGeometry.GeometricPoint Z)
     {W : Scheme.{u}} (k : W ⟶ Z) : Scheme.{u} :=
-  pullback (strictHenselizationToBase B Z hZ z) k
+  pullback (AlgebraicGeometry.strictHenselizationToBase B Z hZ z) k
 
 variable {X S Y T : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S)
-  (x : GeometricPoint X) {h : Y ⟶ X} {e : Y ⟶ T} {g : T ⟶ S}
+  (x : AlgebraicGeometry.GeometricPoint X) {h : Y ⟶ X} {e : Y ⟶ T} {g : T ⟶ S}
 
 /-- The canonical morphism `Spec(O^sh_{X,x̄}) ×_X Y ⟶ Spec(O^sh_{S,f(x̄)}) ×_S T` attached to a
 cartesian square with `h : Y ⟶ X`, `e : Y ⟶ T` and `g : T ⟶ S`: it is the morphism of strict
@@ -96,26 +96,26 @@ henselizations on the first factor and `e` on the second. -/
 def strictHenselizationPullbackMap (sq : IsPullback h e f g) :
     strictHenselizationPullback B hX x h ⟶ strictHenselizationPullback B hS (x.map f) g :=
   pullback.lift
-    (pullback.fst (strictHenselizationToBase B X hX x) h ≫
-      strictHenselizationSquareMap B hX hS f x)
-    (pullback.snd (strictHenselizationToBase B X hX x) h ≫ e)
+    (pullback.fst (AlgebraicGeometry.strictHenselizationToBase B X hX x) h ≫
+      AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)
+    (pullback.snd (AlgebraicGeometry.strictHenselizationToBase B X hX x) h ≫ e)
     (by
-      rw [Category.assoc, strictHenselizationSquareMap_comp, Category.assoc, ← sq.w,
+      rw [Category.assoc, AlgebraicGeometry.strictHenselizationSquareMap_comp, Category.assoc, ← sq.w,
         ← Category.assoc, ← Category.assoc, pullback.condition])
 
 @[simp]
 lemma strictHenselizationPullbackMap_comp_fst (sq : IsPullback h e f g) :
     strictHenselizationPullbackMap B hX hS f x sq ≫
-        pullback.fst (strictHenselizationToBase B S hS (x.map f)) g =
-      pullback.fst (strictHenselizationToBase B X hX x) h ≫
-        strictHenselizationSquareMap B hX hS f x :=
+        pullback.fst (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g =
+      pullback.fst (AlgebraicGeometry.strictHenselizationToBase B X hX x) h ≫
+        AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x :=
   pullback.lift_fst _ _ _
 
 @[simp]
 lemma strictHenselizationPullbackMap_comp_snd (sq : IsPullback h e f g) :
     strictHenselizationPullbackMap B hX hS f x sq ≫
-        pullback.snd (strictHenselizationToBase B S hS (x.map f)) g =
-      pullback.snd (strictHenselizationToBase B X hX x) h ≫ e :=
+        pullback.snd (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g =
+      pullback.snd (AlgebraicGeometry.strictHenselizationToBase B X hX x) h ≫ e :=
   pullback.lift_snd _ _ _
 
 /-- The base change step of the proof of Stacks Tag 0F00. In a cartesian square with
@@ -123,13 +123,13 @@ lemma strictHenselizationPullbackMap_comp_snd (sq : IsPullback h e f g) :
 `Spec(O^sh_{X,x̄}) ×_X Y ⟶ Spec(O^sh_{S,f(x̄)}) ×_S T` is a base change of the morphism of
 strict henselizations `Spec(O^sh_{X,x̄}) ⟶ Spec(O^sh_{S,f(x̄)})`. -/
 theorem isPullback_strictHenselizationPullbackMap (sq : IsPullback h e f g) :
-    IsPullback (pullback.fst (strictHenselizationToBase B X hX x) h)
+    IsPullback (pullback.fst (AlgebraicGeometry.strictHenselizationToBase B X hX x) h)
       (strictHenselizationPullbackMap B hX hS f x sq)
-      (strictHenselizationSquareMap B hX hS f x)
-      (pullback.fst (strictHenselizationToBase B S hS (x.map f)) g) :=
-  isPullback_baseChange_of_isPullback sq (strictHenselizationSquareMap_comp B hX hS f x)
-    (IsPullback.of_hasPullback (strictHenselizationToBase B X hX x) h)
-    (IsPullback.of_hasPullback (strictHenselizationToBase B S hS (x.map f)) g)
+      (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)
+      (pullback.fst (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g) :=
+  isPullback_baseChange_of_isPullback sq (AlgebraicGeometry.strictHenselizationSquareMap_comp B hX hS f x)
+    (IsPullback.of_hasPullback (AlgebraicGeometry.strictHenselizationToBase B X hX x) h)
+    (IsPullback.of_hasPullback (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) g)
     (strictHenselizationPullbackMap_comp_fst B hX hS f x sq)
     (strictHenselizationPullbackMap_comp_snd B hX hS f x sq)
 
@@ -139,7 +139,7 @@ instance quasiCompact_strictHenselizationPullbackMap (sq : IsPullback h e f g) :
     QuasiCompact (strictHenselizationPullbackMap B hX hS f x sq) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_strictHenselizationPullbackMap B hX hS f x sq)
-    (inferInstanceAs (QuasiCompact (strictHenselizationSquareMap B hX hS f x)))
+    (inferInstanceAs (QuasiCompact (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)))
 
 /-- The application of Tag 0A3H in the proof of Stacks Tag 0F00. If the morphism of
 strict henselizations at a geometric point `x̄` of `X` is flat with geometrically connected
@@ -147,8 +147,8 @@ fibres, then in a cartesian square the global sections of a sheaf of sets on the
 site of `Spec(O^sh_{S,f(x̄)}) ×_S T` are the global sections of its inverse image on the small
 étale site of `Spec(O^sh_{X,x̄}) ×_X Y`, naturally in the sheaf. -/
 def globalSectionsIso_strictHenselizationPullback (sq : IsPullback h e f g)
-    (hflat : Flat (strictHenselizationSquareMap B hX hS f x))
-    (hconn : GeometricallyConnected (strictHenselizationSquareMap B hX hS f x)) :
+    (hflat : Flat (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (hconn : GeometricallyConnected (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)) :
     Sheaf.Γ (smallEtaleTopology (strictHenselizationPullback B hS (x.map f) g))
         (Type (max (u + 1) v)) ≅
       smallEtaleInverseImage.{u, v} (strictHenselizationPullbackMap B hX hS f x sq) ⋙

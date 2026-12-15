@@ -27,9 +27,11 @@ morphism over `k`, and `F` the inverse image along its base change to `k̄`).
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-variable {C₀ C₁ 𝒴 𝒵 : Type*} [Category C₀] [Category C₁] [Category 𝒴] [Category 𝒵]
+variable {C₀ C₁ 𝒴 𝒵 : Type*} [CategoryTheory.Category C₀] [CategoryTheory.Category C₁] [CategoryTheory.Category 𝒴] [CategoryTheory.Category 𝒵]
   (IY : C₀ ⥤ 𝒴) (IZ : C₁ ⥤ 𝒵) (G : C₀ ⥤ C₁) {F : 𝒴 ⥤ 𝒵} {R : 𝒵 ⥤ 𝒴} (A : F ⊣ R)
   (c : IY ⋙ F ≅ G ⋙ IZ) (DY : 𝒴 ⥤ 𝒴) (DZ : 𝒵 ⥤ 𝒵) (ν : DZ ⋙ R ≅ R ⋙ DY)
   (τY : IY ⟶ IY ⋙ DY) (τZ : IZ ⟶ IZ ⋙ DZ)
@@ -39,8 +41,8 @@ private theorem unit_comp_map_comp_eq {L M : C₀} (f : IY.obj L ⟶ IY.obj M)
     (g : IZ.obj (G.obj L) ⟶ IZ.obj (G.obj M)) (hfg : c.hom.app L ≫ g = F.map f ≫ c.hom.app M) :
     (A.unit.app (IY.obj L) ≫ R.map (c.hom.app L)) ≫ R.map g =
       f ≫ A.unit.app (IY.obj M) ≫ R.map (c.hom.app M) := by
-  rw [Category.assoc, ← R.map_comp, hfg, R.map_comp, ← Category.assoc, ← Functor.comp_map,
-    ← A.unit.naturality, Functor.id_map, Category.assoc]
+  rw [CategoryTheory.Category.assoc, ← R.map_comp, hfg, R.map_comp, ← CategoryTheory.Category.assoc, ← CategoryTheory.Functor.comp_map,
+    ← A.unit.naturality, CategoryTheory.Functor.id_map, CategoryTheory.Category.assoc]
 
 /-- **A twist relation pulls back along a base change.** -/
 theorem twist_relation_of_baseChange
@@ -57,40 +59,41 @@ theorem twist_relation_of_baseChange
     (c.hom.naturality b).symm
   generalize c.inv.app L' ≫ F.map u₀ ≫ c.hom.app L = u at hβu ⊢
   have hν := ν.hom.naturality (IZ.map (G.map b) ≫ u)
-  dsimp only [Functor.comp_map, Functor.comp_obj] at hν
+  dsimp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.comp_obj] at hν
   have hDβb := congrArg DY.map hβb
   have hDβu := congrArg DY.map hβu
   have hPB' := hPB L'
   have hPBL := hPB L
-  simp only [Functor.map_comp, Category.assoc] at hβu hν hDβb hDβu hPB' hPBL ⊢
-  rw [← cancel_epi (c.hom.app L')]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc] at hβu hν hDβb hDβu hPB' hPBL ⊢
+  rw [← CategoryTheory.cancel_epi (c.hom.app L')]
   apply (A.homEquiv _ _).injective
-  rw [← cancel_mono (ν.hom.app (IZ.obj (G.obj L))), Adjunction.homEquiv_unit,
-    Adjunction.homEquiv_unit]
-  simp only [Functor.map_comp, Category.assoc]
+  rw [← CategoryTheory.cancel_mono (ν.hom.app (IZ.obj (G.obj L))), CategoryTheory.Adjunction.homEquiv_unit,
+    CategoryTheory.Adjunction.homEquiv_unit]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   rw [reassoc_of% hβu, hPBL, reassoc_of% h₀, hν, reassoc_of% hPB', reassoc_of% hDβb, hDβu]
 
-omit [Category C₀] [Category 𝒴] in
+omit [CategoryTheory.Category C₀] [CategoryTheory.Category 𝒴] in
 /-- **A twist relation transports along isomorphisms of the objects.** If `w : I K₂' ⟶ I K₂` is an
 isomorphism carrying the twist of `K₂` to that of `K₂'` followed by `b`, and `a : K₁ ≅ K₂`,
 `a' : K₁' ≅ K₂'` with `b₁ ≫ a' = a' ≫ b`, then `I a ≫ w⁻¹ ≫ I a'⁻¹ : I K₁ ⟶ I K₁'` carries the
 twist of `K₁` to that of `K₁'` followed by `b₁`. -/
 theorem twist_relation_conj {K₁ K₂ K₁' K₂' : C₁} (a : K₁ ≅ K₂) (a' : K₁' ≅ K₂')
-    (w : IZ.obj K₂' ⟶ IZ.obj K₂) [IsIso w] (b : K₂' ⟶ K₂') (b₁ : K₁' ⟶ K₁')
+    (w : IZ.obj K₂' ⟶ IZ.obj K₂) [CategoryTheory.IsIso w] (b : K₂' ⟶ K₂') (b₁ : K₁' ⟶ K₁')
     (hb : b₁ ≫ a'.hom = a'.hom ≫ b)
     (h : w ≫ τZ.app K₂ = τZ.app K₂' ≫ DZ.map (IZ.map b) ≫ DZ.map w) :
-    τZ.app K₁ ≫ DZ.map (IZ.map a.hom ≫ inv w ≫ IZ.map a'.inv) =
-      (IZ.map a.hom ≫ inv w ≫ IZ.map a'.inv) ≫ τZ.app K₁' ≫ DZ.map (IZ.map b₁) := by
+    τZ.app K₁ ≫ DZ.map (IZ.map a.hom ≫ CategoryTheory.inv w ≫ IZ.map a'.inv) =
+      (IZ.map a.hom ≫ CategoryTheory.inv w ≫ IZ.map a'.inv) ≫ τZ.app K₁' ≫ DZ.map (IZ.map b₁) := by
   have n₁ := τZ.naturality a.hom
   have n₂ := τZ.naturality a'.inv
   have hb' : a'.inv ≫ b₁ = b ≫ a'.inv := by
-    rw [Iso.inv_comp_eq, ← Category.assoc, ← hb, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  have h' : inv w ≫ τZ.app K₂' ≫ DZ.map (IZ.map b) = τZ.app K₂ ≫ DZ.map (inv w) := by
-    rw [IsIso.inv_comp_eq, ← Category.assoc, h]
-    simp only [Category.assoc, ← DZ.map_comp, IsIso.hom_inv_id, Category.comp_id]
-  dsimp only [Functor.comp_map] at n₁ n₂
-  simp only [Functor.map_comp, Category.assoc]
+    rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Category.assoc, ← hb, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.comp_id]
+  have h' : CategoryTheory.inv w ≫ τZ.app K₂' ≫ DZ.map (IZ.map b) = τZ.app K₂ ≫ DZ.map (CategoryTheory.inv w) := by
+    rw [CategoryTheory.IsIso.inv_comp_eq, ← CategoryTheory.Category.assoc, h]
+    simp only [CategoryTheory.Category.assoc, ← DZ.map_comp, CategoryTheory.IsIso.hom_inv_id, CategoryTheory.Category.comp_id]
+  dsimp only [CategoryTheory.Functor.comp_map] at n₁ n₂
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   rw [← reassoc_of% n₁, reassoc_of% n₂, ← DZ.map_comp (IZ.map a'.inv) (IZ.map b₁),
     ← IZ.map_comp, hb', IZ.map_comp, DZ.map_comp, reassoc_of% h']
 
 end CategoryTheory.Adjunction
+end Stacks

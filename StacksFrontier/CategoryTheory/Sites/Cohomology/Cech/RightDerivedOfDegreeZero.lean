@@ -126,7 +126,7 @@ universe.
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section EnoughInjectives
 
@@ -170,12 +170,12 @@ cohomology, formed in the bounded below derived category of abelian presheaves. 
 def cechH0RightDerived (n : ℤ) :
     (Cᵒᵖ ⥤ AddCommGrpCat.{max u v w a}) ⥤ AddCommGrpCat.{max u v w a} :=
   letI := enoughInjectives_presheaf.{max w a, u, v} C
-  (cechH0Functor.{w, v, a, u} E).rightDerivedPlus n
+  (CategoryTheory.Functor.rightDerivedPlus (cechH0Functor.{w, v, a, u} E) n)
 
 /-- **Stacks 03AU.** The right derived functors of degree-zero Čech cohomology, assembled into
 a cohomological `δ`-functor by Stacks 05TE. -/
 def cechH0RightDerivedDeltaFunctor :
-    DeltaFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{max u v w a}) AddCommGrpCat.{max u v w a} :=
+    CategoryTheory.DeltaFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{max u v w a}) AddCommGrpCat.{max u v w a} :=
   letI := enoughInjectives_presheaf.{max w a, u, v} C
   Stacks.DerivedIndexing.rightDerivedPlusDeltaFunctor (cechH0Functor.{w, v, a, u} E)
     (Stacks.DerivedIndexing.derivedDeltaFunctorStructure (cechH0Functor.{w, v, a, u} E))
@@ -194,10 +194,10 @@ vanish on injective abelian presheaves, which is Stacks 015B. -/
 theorem cechH0RightDerived_isUniversal :
     (cechH0RightDerivedDeltaFunctor.{w, v, a, u} E).IsUniversal := by
   have := enoughInjectives_presheaf.{max w a, u, v} C
-  refine DeltaFunctor.isUniversal_of_isZero_injective
+  refine CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective
     (cechH0RightDerivedDeltaFunctor.{w, v, a, u} E) (fun n I _ ↦ ?_)
   rw [cechH0RightDerivedDeltaFunctor_functor]
-  exact Functor.isZero_rightDerivedPlus_obj_injective (cechH0Functor.{w, v, a, u} E)
+  exact CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (cechH0Functor.{w, v, a, u} E)
     ((n + 1 : ℕ) : ℤ) (by omega) I
 
 /-- The canonical comparison `Ȟ⁰(E, -) ≅ R⁰ Ȟ⁰(E, -)` in degree zero: it is `H⁰` of the unit of
@@ -216,7 +216,7 @@ def cechCohomologyDeltaFunctorIsoRightDerived :
   letI := enoughInjectives_presheaf.{max w a, u, v} C
   letI := isUniversal_cechCohomologyDeltaFunctor.{w, v, a, u} E
   letI := cechH0RightDerived_isUniversal.{w, v, a, u} E
-  DeltaFunctor.IsUniversal.isoOfIso (cechH0IsoRightDerivedZero.{w, v, a, u} E)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (cechH0IsoRightDerivedZero.{w, v, a, u} E)
 
 /-- The degree-zero component of `cechCohomologyDeltaFunctorIsoRightDerived` is the canonical
 comparison
@@ -228,7 +228,7 @@ theorem cechCohomologyDeltaFunctorIsoRightDerived_hom_app_zero :
   let := enoughInjectives_presheaf.{max w a, u, v} C
   let := isUniversal_cechCohomologyDeltaFunctor.{w, v, a, u} E
   let := cechH0RightDerived_isUniversal.{w, v, a, u} E
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero
     (F := (cechCohomologyDeltaFunctor.{w, v, max u v a, u} E).val)
     (G := cechH0RightDerivedDeltaFunctor.{w, v, a, u} E)
     (cechH0IsoRightDerivedZero.{w, v, a, u} E)
@@ -250,7 +250,7 @@ theorem existsUnique_cechCohomologyIsoRightDerived :
   have := cechH0RightDerived_isUniversal.{w, v, a, u} E
   exact ⟨cechCohomologyDeltaFunctorIsoRightDerived.{w, v, a, u} E,
     cechCohomologyDeltaFunctorIsoRightDerived_hom_app_zero.{w, v, a, u} E, fun e' he' ↦
-      DeltaFunctor.IsUniversal.iso_ext
+      CategoryTheory.DeltaFunctor.IsUniversal.iso_ext
         (he'.trans (cechCohomologyDeltaFunctorIsoRightDerived_hom_app_zero.{w, v, a, u} E).symm)⟩
 
 /-! ### A functor to complexes that computes a right derived functor
@@ -272,7 +272,7 @@ section Comparison
 
 variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 
-open HomologicalComplex StacksDraft.TotalComplexQuasiIso
+open _root_.HomologicalComplex StacksDraft.TotalComplexQuasiIso
 
 /-- The image of a morphism of double complexes under the flip. -/
 private abbrev flipHom {K L : HomologicalComplex₂ B (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
@@ -750,7 +750,7 @@ section Augmentation
 
 variable {B : Type*} [Category* B] [Abelian B]
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 /-- The augmentation `H⁰(K)[0] ⟶ K` of a cochain complex graded by `ℕ`. -/
 private def homologyZeroι (K : CochainComplex B ℕ) :
@@ -844,7 +844,7 @@ end Augmentation
 
 section CechComparison
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 attribute [local instance] comp_preservesFiniteLimits comp_preservesFiniteColimits
 

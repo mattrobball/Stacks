@@ -30,13 +30,15 @@ with `W` is a sheaf.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
 
 variable (W : Space.SpacesEtale T.schemeSite S T.scheme_mem X)
 
@@ -147,7 +149,7 @@ instance ringPresheaf_commSections :
 /-- An affine scheme together with an identification of the space it represents with the space
 underlying `W`, as an affine scheme étale over `W`. -/
 def ofIso (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
     (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left) :
     EtaleAffineSchemesOver W :=
   ⟨AffineSchemesOver.ofIso V₀ hV₀ e, Space.isEtale_comp T.schemeSite S T.scheme_mem
@@ -155,7 +157,7 @@ def ofIso (V₀ : T.Schemes)
 
 /-- **An affine scheme identified with `W` is a terminal affine scheme étale over `W`.** -/
 noncomputable def isTerminalOfIso (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
     (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left) :
     IsTerminal (ofIso V₀ hV₀ e) :=
   IsTerminal.ofUniqueHom
@@ -164,7 +166,7 @@ noncomputable def isTerminalOfIso (V₀ : T.Schemes)
 
 /-- The image in the slice at `W` of an affine scheme identified with `W` is terminal. -/
 noncomputable def isTerminal_toSmallSlice_ofIso (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
     (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left) :
     IsTerminal ((toSmallSlice W).obj (ofIso V₀ hV₀ e)) :=
   Over.mkIdTerminal.ofIso
@@ -175,7 +177,7 @@ noncomputable def isTerminal_toSmallSlice_ofIso (V₀ : T.Schemes)
 /-- The base change presheaf on the affine schemes étale over `W` is the restriction of the base
 change presheaf on all affine schemes over `W`. -/
 theorem baseChangePresheaf_presheaf_eq (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
     (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left)
     (M : ModuleCat.{u + 1} ((ringPresheaf (W := W)).obj (op (ofIso V₀ hV₀ e)))) :
     ((Stacks.TerminalBaseChange.baseChangePresheaf.{u + 1} (ringPresheaf (W := W))
@@ -191,7 +193,7 @@ theorem baseChangePresheaf_presheaf_eq (V₀ : T.Schemes)
 /-- **The base change presheaf `A ↦ 𝒪(A) ⊗ M` on the affine schemes étale over `W` is a
 sheaf.** -/
 theorem baseChangeIsSheaf (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
     (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left) :
     Stacks.DenseSubsiteBaseChange.BaseChangeIsSheaf (topology W)
       ((Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X).over W) (toSmallSlice W)
@@ -200,7 +202,7 @@ theorem baseChangeIsSheaf (V₀ : T.Schemes)
   have : (Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).IsContinuous
       (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X) (BigFppfSpaceOver.topology T X) :=
     (spacesEtaleInclusion_isMorphismOfSites T X).isContinuous
-  have := Functor.isContinuous_overPost_of_isContinuous
+  have := CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
     (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X) (BigFppfSpaceOver.topology T X)
     (Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X) W
   let P := (AffineSchemesOver.associatedSheaf V₀ hV₀ e).obj M
@@ -229,3 +231,4 @@ end EtaleAffineSchemesOver
 
 
 end AlgebraicGeometry.BigFppfSpaceSite
+end Stacks

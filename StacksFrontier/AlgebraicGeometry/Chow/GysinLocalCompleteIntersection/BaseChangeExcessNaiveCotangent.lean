@@ -69,7 +69,7 @@ are compared through `Stacks.Conormal.DefiningIdealBridge.conormalSheafBridge`, 
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -84,9 +84,9 @@ the canonical map `p^*Ω_{P/Y} ⟶ Ω_{P'/Y'}` of the projection `p : P' ⟶ P`.
 noncomputable abbrev baseChangeDifferentialsMap (F : SmoothFactorization f)
     (hsq : IsPullback g' f' f g) :
     (Scheme.Modules.pullback g').obj
-        ((Scheme.Modules.pullback F.imm).obj (Scheme.Hom.relativeDifferentials F.proj)) ⟶
+        ((Scheme.Modules.pullback F.imm).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials F.proj)) ⟶
       (Scheme.Modules.pullback (F.baseChange hsq).imm).obj
-        (Scheme.Hom.relativeDifferentials (F.baseChange hsq).proj) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (F.baseChange hsq).proj) :=
   Stacks.ConormalSequenceRight.pullbackSquareDifferentialsMap F.imm (F.baseChange hsq).imm g'
     (pullback.fst F.proj g) (F.baseChangeImm_fst hsq.w) F.proj (pullback.snd F.proj g) g
     pullback.condition
@@ -118,9 +118,9 @@ theorem isIso_baseChangeDifferentialsMap (F : SmoothFactorization f)
     ((Scheme.Modules.pullbackCongr (F.baseChangeImm_fst hsq.w).symm).app _) ≪≫
     ((Scheme.Modules.pullbackComp (F.baseChange hsq).imm (pullback.fst F.proj g)).app _).symm ≪≫
     (Scheme.Modules.pullback (F.baseChange hsq).imm).mapIso
-      (@asIso _ _ _ _ (Scheme.Hom.relativeDifferentialsMap (pullback.fst F.proj g) F.proj
+      (@asIso _ _ _ _ (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (pullback.fst F.proj g) F.proj
         (pullback.snd F.proj g) g pullback.condition)
-        (Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback (pullback.fst F.proj g)
+        (AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback (pullback.fst F.proj g)
           (pullback.snd F.proj g) F.proj g (IsPullback.of_hasPullback F.proj g)))).isIso_hom
 
 /-- **The excess conormal sheaf is killed by the pulled-back first arrow.** The kernel of
@@ -217,7 +217,7 @@ of `f` through a smooth morphism, it is the excess conormal sheaf
 finite locally free modules. -/
 theorem isFiniteLocallyFree_kernel_homologyMap_baseChangeMapOfComparison
     {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X} {g : Y' ⟶ Y}
-    (hf : IsLocalCompleteIntersectionMorphism f) (hf' : IsLocalCompleteIntersectionMorphism f')
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (hf' : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f')
     (hG : GysinMapExists f) (hsq : IsPullback g' f' f g) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (kernel (HomologicalComplex.homologyMap

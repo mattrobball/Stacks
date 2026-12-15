@@ -84,13 +84,13 @@ theorem affineTopDegreeFunctor_map_eq (d : ℕ)
     {M N : ModuleCat.{u} R} (g : M ⟶ N) :
     (affineTopDegreeFunctor R Z d (geometricFactor R Z F)).map g =
       (ModuleCat.restrictScalars (algebraMap R Γ(Z.left, ⊤))).map
-        (((moduleGlobalSections Z.left).rightDerived d).map
+        (((Cohomology.AffineBase.moduleGlobalSections Z.left).rightDerived d).map
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨Z.left.toRingedSpace.presheaf, Z.left.toRingedSpace.IsSheaf⟩)).map
             (𝟙 F.obj ×ₘ (Scheme.Modules.pullback Z.hom).map
               ((AlgebraicGeometry.tilde.functor (CommRingCat.of R)).map g)))) :=
   congrArg (fun z => (ModuleCat.restrictScalars (algebraMap R Γ(Z.left, ⊤))).map
-      (((moduleGlobalSections Z.left).rightDerived d).map z))
+      (((Cohomology.AffineBase.moduleGlobalSections Z.left).rightDerived d).map z))
     (tensorFactor_map_eq_uncurry_map R Z F.obj _)
 
 /-- **The unit of the geometric factor of [Stacks, Tag 0EX3] (b), inverted and written out.** The
@@ -163,7 +163,7 @@ theorem affineTopDegreeFunctorObjSelfIso_inv_eq (d : ℕ)
     (F : (_root_.SheafOfModules.isQuasicoherent Z.left.ringCatSheaf).FullSubcategory) :
     (affineTopDegreeFunctorObjSelfIso R Z d F).inv =
       (ModuleCat.restrictScalars (algebraMap R Γ(Z.left, ⊤))).map
-        (((moduleGlobalSections Z.left).rightDerived d).map
+        (((Cohomology.AffineBase.moduleGlobalSections Z.left).rightDerived d).map
           (geometricFactorFormulaObjSelfIso R Z F.obj).inv) := rfl
 
 end Stacks.AlgebraicGeometry.TopDegreeBaseChange

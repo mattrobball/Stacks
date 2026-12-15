@@ -201,7 +201,7 @@ docstring for why this is the same condition. -/
 @[stacks 0AS8 "Both parts: part (1) is the case `k = 1`. The injectivity of
 `M ⊗_R I^n/I^{n + 1} → I^nM/I^{n + 1}M` is stated as exactness of
 `M ⊗_R I^{n + 1} → M ⊗_R I^n → M/I^{n + 1}M`, an equivalent form; see the module docstring."]
-public theorem flat_quotient_pow_succ_of_flat_quotient_of_exact {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Module.flat_quotient_pow_succ_of_flat_quotient_of_exact {R : Type u} [CommRing R]
     (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R M] (k : ℕ)
     (hflat : Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M))))
     (hexact : ∀ n, 1 ≤ n → n ≤ k →
@@ -217,7 +217,7 @@ end Module
 
 namespace Stacks.Flatness.ArtinReesLocalization
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- The image of `M ⊗_R N → M ⊗_R I` lies in `Iⁿ · (M ⊗_R I)` for any submodule `N` of `I`
 contained in `Iⁿ⁺¹`. -/
@@ -415,7 +415,7 @@ local `S`. -/
 ideal and the localization is taken to be `M` itself. `M/IⁿM` is
 `M ⧸ (I ^ n • ⊤ : Submodule R M)` and `M_q` is given by `IsLocalizedModule.AtPrime q f`; see the
 module docstring.", ega "0 10.2.1" "d ⇒ a"]
-public theorem of_flat_quotient_pow {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+public theorem _root_.Stacks.Module.Flat.of_flat_quotient_pow {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [IsNoetherianRing R] [IsNoetherianRing S] (I : Ideal R)
     (M : Type*) [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [Module.Finite S M]

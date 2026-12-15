@@ -139,19 +139,21 @@ geometric input, so the binders would be unused.
 * [Stacks Project, Tag 095N](https://stacks.math.columbia.edu/tag/095N)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -204,7 +206,7 @@ public theorem isConstructibleSetSheaf_sheafifiedYoneda_of_stratification
     (hXq : QuasiSeparatedSpace X.obj) (U : SmallEtale B X.obj X.property)
     (hU : IsQCQSEtaleObject B X U) :
     IsConstructibleSetSheaf B X
-      ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
   have hc : CompactSpace U.obj.left.obj := hU.1
   have hq : QuasiSeparatedSpace U.obj.left.obj := hU.2
   have hxc : CompactSpace X.obj := hXc
@@ -229,7 +231,7 @@ public theorem isConstructibleSetSheaf_of_presentation
   have hsum : ∀ {k : ℕ} (W : Fin k → SmallEtale B X.obj X.property),
       (∀ i, IsQCQSEtaleObject B X (W i)) → IsConstructibleSetSheaf B X
         (∐ fun i =>
-          (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (W i)) :=
+          (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (W i)) :=
     fun W hW => isConstructibleSetSheaf_sigma B X _ fun i =>
       isConstructibleSetSheaf_sheafifiedYoneda_of_stratification B X h03S0 hXc hXq (W i) (hW i)
   refine isConstructibleSetSheaf_congr B X e ?_
@@ -459,3 +461,4 @@ public theorem isConstructibleAbelianSheaf_of_affineZModShriekPresentation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -24,6 +24,7 @@ generated field extensions of `k`.
 * [Stacks Project, Tag 0BXN](https://stacks.math.columbia.edu/tag/0BXN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -31,6 +32,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The contravariant functor sending a variety over `k` to its function field and a dominant
 rational map to the induced map of function fields. -/
@@ -97,3 +99,4 @@ lemma varietyEquivalenceFinitelyGeneratedFieldExtensionOpposite_functor (k : Typ
 end AlgebraicGeometry
 
 end
+end Stacks

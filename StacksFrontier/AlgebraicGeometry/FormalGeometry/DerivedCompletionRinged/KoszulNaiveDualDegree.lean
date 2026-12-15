@@ -87,18 +87,20 @@ as terms, which elaborate at default transparency.
 * [Stacks Project, Tag 08DM](https://stacks.math.columbia.edu/tag/08DM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (m : ℕ)
+  {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (m : ℕ)
 
 /-- **The degree-`n` term of the naive termwise dual of the Koszul complex is its degree-`(-n)`
 term.** The degreewise collapse of [Stacks, Tag 08DM] identifies it with `𝓗om(K^{-n}, 𝒪)`, and
@@ -106,24 +108,24 @@ term.** The degreewise collapse of [Stacks, Tag 08DM] identifies it with `𝓗om
 so internal Hom out of it into `𝒪` is that product again. -/
 def koszulNaiveDualDegreeIso (n : ℤ) :
     (sheafHomComplex X (koszulPowerComplex X f m) (structureSheafComplex X)).obj.X n ≅
-      AlternatingCech.term (koszulPowerFunctor X f m) (-n) :=
+      CategoryTheory.AlternatingCech.term (koszulPowerFunctor X f m) (-n) :=
   homStructureSheafDegreeIso X (koszulPowerComplex X f m)
       (finite_support_koszulPowerComplex X f m) n ≪≫
     internalHomPiUnitIso X (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      (AlternatingCech.Idx r (-n))
+      (CategoryTheory.AlternatingCech.Idx r (-n))
 
 /-- **The characterising clause of `koszulNaiveDualDegreeIso`.** Its component at a subset `S` of
 cardinality `-n` is the degreewise collapse followed by precomposition with the inclusion of the
 factor indexed by `S` and the trivialisation `𝓗om(𝒪, 𝒪) ≅ 𝒪`. -/
 @[reassoc]
-theorem koszulNaiveDualDegreeIso_hom_comp_π (n : ℤ) (S : AlternatingCech.Idx r (-n)) :
+theorem koszulNaiveDualDegreeIso_hom_comp_π (n : ℤ) (S : CategoryTheory.AlternatingCech.Idx r (-n)) :
     (koszulNaiveDualDegreeIso X f m n).hom ≫
-        Pi.π (fun _ : AlternatingCech.Idx r (-n) =>
+        Pi.π (fun _ : CategoryTheory.AlternatingCech.Idx r (-n) =>
           SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) S =
       (homStructureSheafDegreeIso X (koszulPowerComplex X f m)
           (finite_support_koszulPowerComplex X f m) n).hom ≫
         internalHomPre X (C := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-            (piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) S) ≫
+            (CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) S) ≫
           (Stacks.SheafOfModules.InternalHom.unitSheafInternalHomIso X
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).hom := by
   exact (Category.assoc _ _ _).trans
@@ -131,7 +133,7 @@ theorem koszulNaiveDualDegreeIso_hom_comp_π (n : ℤ) (S : AlternatingCech.Idx 
         (finite_support_koszulPowerComplex X f m) n).hom ≫ z)
       (internalHomPiUnitIso_hom_comp_π X
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-        (AlternatingCech.Idx r (-n)) S))
+        (CategoryTheory.AlternatingCech.Idx r (-n)) S))
 
 /-! ### The naive dual as a complex -/
 
@@ -156,10 +158,10 @@ identification `koszulNaiveDualDegreeIso`: `(-1)^{n'}` times the transpose of th
 differential. The transpose of a matrix of multiplications by monomials in the `f_i` is the
 Koszul contraction. -/
 def koszulNaiveDualD (n n' : ℤ) :
-    AlternatingCech.term (koszulPowerFunctor X f m) (-n) ⟶
-      AlternatingCech.term (koszulPowerFunctor X f m) (-n') :=
-  n'.negOnePow • piConstTranspose (J := AlternatingCech.Idx r (-n'))
-    (K := AlternatingCech.Idx r (-n))
+    CategoryTheory.AlternatingCech.term (koszulPowerFunctor X f m) (-n) ⟶
+      CategoryTheory.AlternatingCech.term (koszulPowerFunctor X f m) (-n') :=
+  n'.negOnePow • CategoryTheory.Limits.piConstTranspose (J := CategoryTheory.AlternatingCech.Idx r (-n'))
+    (K := CategoryTheory.AlternatingCech.Idx r (-n))
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     ((koszulPowerComplex X f m).d (-n') (-n))
 
@@ -175,8 +177,8 @@ theorem d_comp_koszulNaiveDualDegreeIso_hom (n n' : ℤ) (hnn' : n + 1 = n') :
   exact zsmulPasting X _ _ _ _ _ _ _ _
     (d_comp_homStructureSheafDegreeIso_hom X (koszulPowerComplex X f m)
       (finite_support_koszulPowerComplex X f m) n n' hnn')
-    (internalHomPre_comp_internalHomPiUnitIso_hom X (AlternatingCech.Idx r (-n'))
-      (AlternatingCech.Idx r (-n)) ((koszulPowerComplex X f m).d (-n') (-n)))
+    (internalHomPre_comp_internalHomPiUnitIso_hom X (CategoryTheory.AlternatingCech.Idx r (-n'))
+      (CategoryTheory.AlternatingCech.Idx r (-n)) ((koszulPowerComplex X f m).d (-n') (-n)))
 
 /-- The transposed differential squares to zero, since the differential of the naive dual does
 and the degreewise identification is an isomorphism. -/
@@ -193,13 +195,13 @@ themselves**: in degree `n` it is the degree-`(-n)` Koszul term, with the transp
 differential `koszulNaiveDualD`. -/
 def koszulNaiveDualComplex :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ :=
-  CochainComplex.of (fun n => AlternatingCech.term (koszulPowerFunctor X f m) (-n))
+  CochainComplex.of (fun n => CategoryTheory.AlternatingCech.term (koszulPowerFunctor X f m) (-n))
     (fun n => koszulNaiveDualD X f m n (n + 1)) (koszulNaiveDualD_comp_koszulNaiveDualD X f m)
 
 /-- The degree-`n` term of `koszulNaiveDualComplex` is the Koszul term in degree `-n`. -/
 @[simp]
 theorem koszulNaiveDualComplex_X (n : ℤ) :
-    (koszulNaiveDualComplex X f m).X n = AlternatingCech.term (koszulPowerFunctor X f m) (-n) :=
+    (koszulNaiveDualComplex X f m).X n = CategoryTheory.AlternatingCech.term (koszulPowerFunctor X f m) (-n) :=
   rfl
 
 /-- The differential of `koszulNaiveDualComplex` from degree `n` to degree `n + 1` is
@@ -207,7 +209,7 @@ theorem koszulNaiveDualComplex_X (n : ℤ) :
 @[simp]
 theorem koszulNaiveDualComplex_d (n : ℤ) :
     (koszulNaiveDualComplex X f m).d n (n + 1) = koszulNaiveDualD X f m n (n + 1) :=
-  CochainComplex.of_d (fun p => AlternatingCech.term (koszulPowerFunctor X f m) (-p))
+  CochainComplex.of_d (fun p => CategoryTheory.AlternatingCech.term (koszulPowerFunctor X f m) (-p))
     (fun p => koszulNaiveDualD X f m p (p + 1)) n
 
 /-- **The naive termwise dual of the Koszul complex IS the Koszul complex with the transposed
@@ -261,19 +263,19 @@ theorem homMap_comp_koszulNaiveDualDegreeIso_hom (n : ℤ) :
     (homMap X (koszulPowerComplexMap X f m) (𝟙 (structureSheafComplex X))).f n ≫
         (koszulNaiveDualDegreeIso X f m n).hom =
       (koszulNaiveDualDegreeIso X f (m + 1) n).hom ≫
-        AlternatingCech.mapX (koszulPowerTrans X f m) (-n) := by
-  have htr : piConstTranspose (J := AlternatingCech.Idx r (-n))
-      (K := AlternatingCech.Idx r (-n))
+        CategoryTheory.AlternatingCech.mapX (koszulPowerTrans X f m) (-n) := by
+  have htr : CategoryTheory.Limits.piConstTranspose (J := CategoryTheory.AlternatingCech.Idx r (-n))
+      (K := CategoryTheory.AlternatingCech.Idx r (-n))
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         ((koszulPowerComplexMap X f m).f (-n)) =
-      AlternatingCech.mapX (koszulPowerTrans X f m) (-n) :=
-    piConstTranspose_piMap (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      fun S : AlternatingCech.Idx r (-n) => (koszulPowerTrans X f m).app S.val
-  have h₂ := (internalHomPre_comp_internalHomPiUnitIso_hom X (AlternatingCech.Idx r (-n))
-      (AlternatingCech.Idx r (-n)) ((koszulPowerComplexMap X f m).f (-n))).trans
+      CategoryTheory.AlternatingCech.mapX (koszulPowerTrans X f m) (-n) :=
+    CategoryTheory.Limits.piConstTranspose_piMap (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+      fun S : CategoryTheory.AlternatingCech.Idx r (-n) => (koszulPowerTrans X f m).app S.val
+  have h₂ := (internalHomPre_comp_internalHomPiUnitIso_hom X (CategoryTheory.AlternatingCech.Idx r (-n))
+      (CategoryTheory.AlternatingCech.Idx r (-n)) ((koszulPowerComplexMap X f m).f (-n))).trans
     (congrArg (fun z =>
       (internalHomPiUnitIso X (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-        (AlternatingCech.Idx r (-n))).hom ≫ z) htr)
+        (CategoryTheory.AlternatingCech.Idx r (-n))).hom ≫ z) htr)
   exact pasting X _ _ _ _ _ _ _
     (homStructureSheafDegreeIso_naturality X (koszulPowerComplex X f (m + 1))
       (koszulPowerComplex X f m) (finite_support_koszulPowerComplex X f (m + 1))
@@ -294,11 +296,11 @@ degree-`(-n)` component of the transition map of the Koszul system. -/
 @[simp]
 theorem koszulNaiveDualComplexMap_f (n : ℤ) :
     (koszulNaiveDualComplexMap X f m).f n =
-      AlternatingCech.mapX (koszulPowerTrans X f m) (-n) := by
+      CategoryTheory.AlternatingCech.mapX (koszulPowerTrans X f m) (-n) := by
   have h : (koszulNaiveDualDegreeIso X f (m + 1) n).inv ≫
       ((homMap X (koszulPowerComplexMap X f m) (𝟙 (structureSheafComplex X))).f n ≫
         (koszulNaiveDualDegreeIso X f m n).hom) =
-      AlternatingCech.mapX (koszulPowerTrans X f m) (-n) := by
+      CategoryTheory.AlternatingCech.mapX (koszulPowerTrans X f m) (-n) := by
     rw [homMap_comp_koszulNaiveDualDegreeIso_hom]
     exact Iso.inv_hom_id_assoc _ _
   exact h
@@ -318,3 +320,4 @@ theorem homMap_comp_koszulNaiveDualComplexIso_hom :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

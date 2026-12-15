@@ -40,11 +40,13 @@ structures acts on coordinates by multiplication by its matrix.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type*} [CommRing R] {d : ℕ} [NeZero d]
 
@@ -541,3 +543,4 @@ noncomputable def structureIsoEquivAlgEquiv (m n : FiniteFreeAlgebra R d) :
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

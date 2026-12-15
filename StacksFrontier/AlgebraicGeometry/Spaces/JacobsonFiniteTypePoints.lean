@@ -80,17 +80,19 @@ clause (1) of Stacks 03BX, in the form
 * [Stacks Project, Tag 0BA5](https://stacks.math.columbia.edu/tag/0BA5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `X` be an algebraic space over `S` and let `φ : h_U ⟶ X` be an étale chart of `X` by a
 Jacobson scheme. Every point of the chart above a finite type point of `X` is a closed point of
@@ -99,7 +101,7 @@ theorem isClosed_singleton_of_isFiniteTypePoint_pointsMap
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {U : BigFppfOver B S hS} {φ : yoneda.obj U ⟶ X}
     (hφetale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (hUJac : JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U))
     {x : points B S hS X} (hx : IsFiniteTypePoint B S hS X x)
@@ -118,15 +120,15 @@ theorem isClosed_singleton_of_isFiniteTypePoint_pointsMap
     refine ⟨hrep.pullback φ, yoneda.preimage (hrep.fst φ), hrep.snd φ, ?_⟩
     rw [yoneda.map_preimage]
     exact hrep.isPullback φ
-  have hrEtale : Etale ((BigFppfOver.toScheme B S hS).map r) :=
+  have hrEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) :=
     hφetale.property η (yoneda.map s) r hsq.flip
-  have hsLft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map s) :=
+  have hsLft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map s) :=
     hplft R U (yoneda.map r) φ s
       ((presheaf_yoneda_map_etale_iff B S hS r).2 hrEtale) hφetale hsq.w.symm
   -- The base change is étale over the spectrum of a field, hence discrete.
   have _ : Subsingleton ((BigFppfOver.toScheme B S hS).obj A) := by
-    change Subsingleton (Spec (CommRingCat.of p.carrier)); infer_instance
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map r) :=
+    change Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)); infer_instance
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map r) :=
     (locallyQuasiFinite_of_etale ((BigFppfOver.toScheme B S hS).map r)).1
   have _ : DiscreteTopology ((BigFppfOver.toScheme B S hS).obj R) :=
     (locallyQuasiFinite_iff_discreteTopology_of_subsingleton
@@ -151,10 +153,10 @@ theorem isFiniteTypePoint_iff_isClosed_singleton
     (hdec : IsDecentSpace B S hS X)
     (hJac : ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U))
     (x : points B S hS X) :
     IsFiniteTypePoint B S hS X x ↔ IsClosed ({x} : Set (points B S hS X)) := by
@@ -202,10 +204,10 @@ theorem finiteTypePoints_eq_setOf_isClosed_singleton
     (hdec : IsDecentSpace B S hS X)
     (hJac : ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U)) :
     finiteTypePoints B S hS X = {x | IsClosed ({x} : Set (points B S hS X))} :=
   Set.ext fun x ↦ isFiniteTypePoint_iff_isClosed_singleton B S hS hX hdec hJac x
@@ -213,3 +215,4 @@ theorem finiteTypePoints_eq_setOf_isClosed_singleton
 end AlgebraicGeometry.Space
 
 end
+end Stacks

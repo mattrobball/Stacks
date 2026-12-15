@@ -103,9 +103,9 @@ variable {A B M N : Type u} {σ τ μ ν : Type u}
 
 /-- Restriction of a family of local homogeneous fractions to a smaller open. -/
 public def restrictModuleSections {V U : Opens (ProjectiveSpectrum.top ℬ)} (hVU : V ≤ U)
-    (a : moduleSections ℬ 𝒩 U) : moduleSections ℬ 𝒩 V :=
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℬ 𝒩 U) : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℬ 𝒩 V :=
   ⟨fun x => a.val ⟨x.val, hVU x.property⟩,
-      (locallyModuleFraction ℬ 𝒩).res (homOfLE hVU) a.val a.property⟩
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.locallyModuleFraction ℬ 𝒩).res (homOfLE hVU) a.val a.property⟩
 
 /-! ### Pointwise criteria -/
 
@@ -194,7 +194,7 @@ composite, is the composite of the two comparisons. -/
 public theorem fibreMap_comp (hψφ : 𝒞₊ ≤ 𝒜₊.map (ψ.comp φ))
     (fψφ : M →ₛₗ[(ψ.comp φ).toRingHom] P) (hfcomp : ∀ m : M, fψφ m = f' (f m))
     (y : ProjectiveSpectrum 𝒞)
-    (z : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun (ψ.comp φ) hψφ y)) :
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun (ψ.comp φ) hψφ y)) :
     fibreMap (ψ.comp φ) hψφ fψφ y z
       = fibreMap ψ hψ f' y (fibreMap φ hφ f (ProjectiveSpectrum.comapFun ψ hψ y) z) := by
   induction z using LocalizedModule.induction_on with

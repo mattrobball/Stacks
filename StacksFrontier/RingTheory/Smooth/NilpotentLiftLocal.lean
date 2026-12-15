@@ -21,9 +21,11 @@ every relation among the `fᵢ` in `Q` has coefficients in a prime `𝔮₀`, th
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct KaehlerDifferential IsLocalRing
 
 namespace Algebra.FormallySmooth
+open scoped _root_.Algebra _root_.Algebra.FormallySmooth
 
 /-- An element of an ideal `I ≤ 𝔪` whose class in `I/I²` lies in `𝔪 · I/I²` lies in `𝔪 I`. -/
 theorem mem_mul_of_toCotangent_mem_smul {P₀ : Type*} [CommRing P₀] {m I : Ideal P₀}
@@ -62,9 +64,9 @@ private theorem mk_mem_maximalIdeal {P : Type*} [CommRing P] [IsLocalRing P] {I 
 
 /-- **The Jacobian derivation at a local ring.** -/
 theorem exists_derivation_of_isLocalRing {R₀ P₀ : Type*} [CommRing R₀] [CommRing P₀]
-    [Algebra R₀ P₀] [IsLocalRing P₀] [FormallySmooth R₀ P₀] {r : ℕ} (f : Fin r → P₀)
+    [Algebra R₀ P₀] [IsLocalRing P₀] [_root_.Algebra.FormallySmooth R₀ P₀] {r : ℕ} (f : Fin r → P₀)
     (hfm : Ideal.span (Set.range f) ≤ maximalIdeal P₀)
-    [FormallySmooth R₀ (P₀ ⧸ Ideal.span (Set.range f))]
+    [_root_.Algebra.FormallySmooth R₀ (P₀ ⧸ Ideal.span (Set.range f))]
     (hmin : ∀ a : Fin r → P₀, ∑ i, a i * f i ∈ maximalIdeal P₀ * Ideal.span (Set.range f) →
       ∀ i, a i ∈ maximalIdeal P₀) :
     ∃ δ : Derivation R₀ P₀ (Fin r → P₀ ⧸ Ideal.span (Set.range f)),
@@ -76,7 +78,7 @@ theorem exists_derivation_of_isLocalRing {R₀ P₀ : Type*} [CommRing R₀] [Co
   have : Nontrivial A := Ideal.Quotient.nontrivial_iff.2 hItop
   have : IsLocalRing A := IsLocalRing.of_surjective' (Ideal.Quotient.mk I)
     Ideal.Quotient.mk_surjective
-  obtain ⟨L, hL⟩ := (FormallySmooth.iff_split_injection (R := R₀) (P := P₀) (A := A)
+  obtain ⟨L, hL⟩ := (_root_.Algebra.FormallySmooth.iff_split_injection (R := R₀) (P := P₀) (A := A)
     Ideal.Quotient.mk_surjective).1 inferInstance
   set N := A ⊗[P₀] Ω[P₀⁄R₀]
   let φ : (Fin r → A) →ₗ[A] N := (Pi.basisFun A (Fin r)).constr A fun i => 1 ⊗ₜ D R₀ P₀ (f i)
@@ -193,24 +195,24 @@ maximal ideal. Write `P₀ = P / JP` and `f̄ᵢ` for the images. If `P₀ / (f�
 over `R / J` and the `f̄ᵢ` are minimal generators of `(f̄)`, then `P / (f)` is formally smooth
 over `R`. -/
 theorem quotient_span_of_isLocalRing_of_reduction {R P : Type*} [CommRing R] [CommRing P]
-    [Algebra R P] [IsLocalRing P] [FormallySmooth R P] (J : Ideal R) (hJ : J ≤ nilradical R)
+    [Algebra R P] [IsLocalRing P] [_root_.Algebra.FormallySmooth R P] (J : Ideal R) (hJ : J ≤ nilradical R)
     {r : ℕ} (f : Fin r → P) (hfm : Ideal.span (Set.range f) ≤ maximalIdeal P)
     [IsLocalRing (P ⧸ J.map (algebraMap R P))]
-    [FormallySmooth (R ⧸ J) ((P ⧸ J.map (algebraMap R P)) ⧸
+    [_root_.Algebra.FormallySmooth (R ⧸ J) ((P ⧸ J.map (algebraMap R P)) ⧸
       Ideal.span (Set.range (Ideal.Quotient.mk (J.map (algebraMap R P)) ∘ f)))]
     (hmin : ∀ a : Fin r → P ⧸ J.map (algebraMap R P),
       ∑ i, a i * Ideal.Quotient.mk (J.map (algebraMap R P)) (f i) ∈
         maximalIdeal (P ⧸ J.map (algebraMap R P)) *
           Ideal.span (Set.range (Ideal.Quotient.mk (J.map (algebraMap R P)) ∘ f)) →
       ∀ i, a i ∈ maximalIdeal (P ⧸ J.map (algebraMap R P))) :
-    FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
+    _root_.Algebra.FormallySmooth R (P ⧸ Ideal.span (Set.range f)) := by
   have hJP : J.map (algebraMap R P) ≤ maximalIdeal P := by
     rw [Ideal.map_le_iff_le_comap]
     intro x hx
     have hn : IsNilpotent (algebraMap R P x) := (mem_nilradical.1 (hJ hx)).map _
     exact (mem_maximalIdeal _).2 hn.not_isUnit
-  have : FormallySmooth (R ⧸ J) (P ⧸ J.map (algebraMap R P)) :=
-    FormallySmooth.of_equiv (Algebra.TensorProduct.quotIdealMapEquivQuotTensor P J).symm
+  have : _root_.Algebra.FormallySmooth (R ⧸ J) (P ⧸ J.map (algebraMap R P)) :=
+    _root_.Algebra.FormallySmooth.of_equiv (Algebra.TensorProduct.quotIdealMapEquivQuotTensor P J).symm
   have hfm₀ : Ideal.span (Set.range (Ideal.Quotient.mk (J.map (algebraMap R P)) ∘ f)) ≤
       maximalIdeal (P ⧸ J.map (algebraMap R P)) := by
     rw [Ideal.span_le]
@@ -221,3 +223,4 @@ theorem quotient_span_of_isLocalRing_of_reduction {R P : Type*} [CommRing R] [Co
   exact quotient_span_of_derivation_reduction J hJ f (δ₀.restrictScalars R) fun i => hδ₀ i
 
 end Algebra.FormallySmooth
+end Stacks

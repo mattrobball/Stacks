@@ -30,6 +30,7 @@ in every degree, and it is a map of complexes up to the sign `-1`.
   in the module `V`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -37,6 +38,7 @@ open scoped TensorProduct
 universe u v
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-! ### The base-change map on the chosen bases -/
 
@@ -511,3 +513,4 @@ end Compare
 end MvPolynomial
 
 end
+end Stacks

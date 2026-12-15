@@ -62,6 +62,7 @@ union of locally closed subsets, the intersection `E ∩ Z` contains an open den
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 
@@ -177,3 +178,4 @@ theorem tfae_with_generic_point
     hξ.ge.trans (closure_mono (singleton_subset_iff.mpr ⟨hξE, hξ.mem⟩))
   tfae_finish
 
+end Stacks

@@ -36,21 +36,23 @@ the more general typeclass form `isCohenMacaulay_of_isEmpty`.
 * [Stacks Project, Tag 02IO](https://stacks.math.columbia.edu/tag/02IO)
 -/
 
+namespace Stacks
 public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Cohen–Macaulay scheme.** A scheme `X` is Cohen–Macaulay if every point belongs to an
 affine open `U` whose ring of sections `Γ(X, U)` is Noetherian and Cohen–Macaulay. -/
-@[stacks 02IO, ega "IV 5.7.1"] public def IsCohenMacaulay (X : Scheme.{u}) : Prop :=
+@[stacks 02IO, ega "IV 5.7.1"] public def IsCohenMacaulay (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧
     ∃ h : IsNoetherianRing Γ(X, U.val),
       @IsCohenMacaulayRing Γ(X, U.val) _ h
 
 /-- The pointwise affine-neighbourhood characterization of a Cohen–Macaulay scheme. -/
-@[simp] public theorem isCohenMacaulay_iff (X : Scheme.{u}) :
+@[simp] public theorem isCohenMacaulay_iff (X : AlgebraicGeometry.Scheme.{u}) :
     IsCohenMacaulay X ↔
       ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧
         ∃ h : IsNoetherianRing Γ(X, U.val),
@@ -58,7 +60,7 @@ affine open `U` whose ring of sections `Γ(X, U)` is Noetherian and Cohen–Maca
   Iff.rfl
 
 /-- Extract a Cohen–Macaulay affine open neighbourhood of a point. -/
-public theorem IsCohenMacaulay.exists_affineOpen {X : Scheme.{u}} (hX : IsCohenMacaulay X)
+public theorem IsCohenMacaulay.exists_affineOpen {X : AlgebraicGeometry.Scheme.{u}} (hX : IsCohenMacaulay X)
     (x : X) :
     ∃ U : X.affineOpens, x ∈ U.val ∧
       ∃ h : IsNoetherianRing Γ(X, U.val),
@@ -67,9 +69,10 @@ public theorem IsCohenMacaulay.exists_affineOpen {X : Scheme.{u}} (hX : IsCohenM
 
 /-- A scheme without points is Cohen–Macaulay. In particular, the empty scheme is
 Cohen–Macaulay. -/
-@[simp] public theorem isCohenMacaulay_of_isEmpty (X : Scheme.{u}) [IsEmpty X] :
+@[simp] public theorem isCohenMacaulay_of_isEmpty (X : AlgebraicGeometry.Scheme.{u}) [IsEmpty X] :
     IsCohenMacaulay X := fun x => isEmptyElim x
 
 end AlgebraicGeometry
 
 end
+end Stacks

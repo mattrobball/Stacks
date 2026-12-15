@@ -140,14 +140,16 @@ flat `Frac(A)`-algebra `Frac(A) ⊗_A Γ(V, 𝒪_V)` is [Stacks, Tag 07NG].
 * [Stacks Project, Tag 0BH3](https://stacks.math.columbia.edu/tag/0BH3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped TensorProduct nonZeroDivisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.TensorProduct nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-theoretic preliminaries -/
 
@@ -157,18 +159,18 @@ regular ring.** The apex of such a Cartesian square is isomorphic to `Spec (Λ �
 is regular by [Stacks, Tag 02IU]. -/
 private theorem isRegularRing_tensorProduct_of_isPullback
     (A Λ C : Type u) [CommRing A] [CommRing Λ] [CommRing C] [Algebra A Λ] [Algebra A C]
-    {P : Scheme.{u}} {p₁ : P ⟶ Spec (.of Λ)} {p₂ : P ⟶ Spec (.of C)}
-    (hsq : IsPullback p₁ p₂ (Spec.map (CommRingCat.ofHom (algebraMap A Λ)))
-      (Spec.map (CommRingCat.ofHom (algebraMap A C))))
+    {P : AlgebraicGeometry.Scheme.{u}} {p₁ : P ⟶ AlgebraicGeometry.Spec (.of Λ)} {p₂ : P ⟶ AlgebraicGeometry.Spec (.of C)}
+    (hsq : IsPullback p₁ p₂ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Λ)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))))
     (hP : IsRegular P) : IsRegularRing (Λ ⊗[A] C) := by
-  have hreg : IsRegular (Spec (.of (Λ ⊗[A] C))) :=
-    IsRegular.of_iso ((pullbackSpecIso A Λ C).symm ≪≫
+  have hreg : IsRegular (AlgebraicGeometry.Spec (.of (Λ ⊗[A] C))) :=
+    IsRegular.of_iso ((AlgebraicGeometry.pullbackSpecIso A Λ C).symm ≪≫
       (IsPullback.of_hasPullback _ _).isoIsPullback _ _ hsq) hP
-  have : IsRegularRing Γ(Spec (.of (Λ ⊗[A] C)), ⊤) :=
-    ((isRegular_tfae_cover (Spec (.of (Λ ⊗[A] C)))).out 1 2 rfl rfl).mp hreg
-      ⟨⊤, isAffineOpen_top _⟩
+  have : IsRegularRing Γ(AlgebraicGeometry.Spec (.of (Λ ⊗[A] C)), ⊤) :=
+    ((isRegular_tfae_cover (AlgebraicGeometry.Spec (.of (Λ ⊗[A] C)))).out 1 2 rfl rfl).mp hreg
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   exact IsRegularRing.of_ringEquiv
-    (Scheme.ΓSpecIso (.of (Λ ⊗[A] C))).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Λ ⊗[A] C))).commRingCatIsoToRingEquiv
 
 namespace Space
 
@@ -192,10 +194,10 @@ regularity of `V` as regularity of the scheme `Q`, and density transports along 
 `AlgebraicGeometry.Space.pointsToScheme` of clause (1) of [Stacks, Tag 03BX], which is a
 homeomorphism, so that the image of the dense point set of `V` is the dense open `Q`. -/
 public theorem exists_opens_dense_isRegular_of_isDenseOpenSubspace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Z : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Z : BigFppfOver B S hS)
     (V : Subfunctor (yoneda.obj Z)) (hVopen : IsOpenSubspace B S hS V)
     (hVdense : Dense (Set.range (pointsMap B S hS V.toFunctor V.ι)))
-    (hVreg : HasEtaleLocalProperty B S hS V.toFunctor (fun T : Scheme.{u} => IsRegular T)) :
+    (hVreg : HasEtaleLocalProperty B S hS V.toFunctor (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     ∃ Q : ((BigFppfOver.toScheme B S hS).obj Z).Opens,
       Dense (Q : Set ((BigFppfOver.toScheme B S hS).obj Z)) ∧ IsRegular Q.toScheme := by
   refine ⟨opensOfOpenSubspace B S hS Z V hVopen, ?_, ?_⟩
@@ -220,7 +222,7 @@ public theorem exists_opens_dense_isRegular_of_isDenseOpenSubspace
         (opensOfOpenSubspace B S hS Z V hVopen)) ≅ V.toFunctor :=
       rangeIsoOfIsOpenImmersion _ _ hpre ≪≫ eqToIso (by rw [hrange])
     exact (exists_atlas_iff_of_representable B S hS V.toFunctor
-      (fun T : Scheme.{u} => IsRegular T) _ e.symm).mp hVreg
+      (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) _ e.symm).mp hVreg
 
 /-- **The dense regular open of [Stacks, Tag 0BHT] at a representable target.** For every
 Noetherian domain `R` and every alteration of `Spec R` by a regular algebraic space, `Spec R` has a
@@ -230,17 +232,17 @@ representable target `Spec R` it becomes a dense regular open *subscheme* by
 `AlgebraicGeometry.Space.exists_opens_dense_isRegular_of_isDenseOpenSubspace`. -/
 public theorem denseRegularOpenOfRegularAlteration :
     ∀ (R : Type u) [CommRing R], IsDomain R → IsNoetherianRing R →
-      ∀ (B : BigFppfSite.{u}) (hR : B.Contains (Spec (.of R)))
-        (X : (BigFppfOver B (Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
+      ∀ (B : BigFppfSite.{u}) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+        (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
         (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR)))),
-        IsAlteration B (Spec (.of R)) hR g →
-        HasEtaleLocalProperty B (Spec (.of R)) hR X (fun T : Scheme.{u} => IsRegular T) →
-        ∃ V : (Spec (.of R)).Opens,
-          Dense (V : Set (Spec (.of R))) ∧ IsRegular V.toScheme := by
+        IsAlteration B (AlgebraicGeometry.Spec (.of R)) hR g →
+        HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of R)) hR X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) →
+        ∃ V : (AlgebraicGeometry.Spec (.of R)).Opens,
+          Dense (V : Set (AlgebraicGeometry.Spec (.of R))) ∧ IsRegular V.toScheme := by
   intro R _ _ _ B hR X g hg hreg
   obtain ⟨V, hVdense, hVreg⟩ :=
-    exists_isDenseOpenSubspace_hasEtaleLocalProperty_isRegular B (Spec (.of R)) hR g hg hreg
-  exact exists_opens_dense_isRegular_of_isDenseOpenSubspace B (Spec (.of R)) hR
+    exists_isDenseOpenSubspace_hasEtaleLocalProperty_isRegular B (AlgebraicGeometry.Spec (.of R)) hR g hg hreg
+  exact exists_opens_dense_isRegular_of_isDenseOpenSubspace B (AlgebraicGeometry.Spec (.of R)) hR
     (Over.mk (𝟙 (B.obj hR))) V hVdense.1 hVdense.2 hVreg
 
 /-! ### Affine étale charts of a regular alteration and their completed base change -/
@@ -249,18 +251,18 @@ public theorem denseRegularOpenOfRegularAlteration :
 [Stacks, Tag 0BHQ]. -/
 private theorem hasEtaleLocalProperty_isRegular_completionSpace_of_isAlteration
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (hAc : B.Contains (Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A))))
-    {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (hAc : B.Contains (AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A))))
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} => IsRegular T)) :
-    HasEtaleLocalProperty B (Spec (.of A)) hA (completionSpace A B hA hAc g)
-      (fun T : Scheme.{u} => IsRegular T) :=
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA (completionSpace A B hA hAc g)
+      (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) :=
   (hasEtaleLocalProperty_isRegular_completionSpace_iff_of_isProper A B hA hAc g
-    (IsAlteration.isAlgebraicSpace_source B (Spec (.of A)) hA hg)
-    (IsAlteration.isIntegralSpace_source B (Spec (.of A)) hA hg).isDecentSpace
-    (IsAlteration.isProper B (Spec (.of A)) hA hg)).mp hreg
+    (IsAlteration.isAlgebraicSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg)
+    (IsAlteration.isIntegralSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg).isDecentSpace
+    (IsAlteration.isProper B (AlgebraicGeometry.Spec (.of A)) hA hg)).mp hreg
 
 /-- **The completed base change of an étale chart of a regular alteration is regular.** Let
 `(A, 𝔪)` be a Noetherian local ring, let `g : X ⟶ Spec A` be an alteration whose source is
@@ -275,27 +277,27 @@ properness hypothesis by the properness of an alteration. The base change of the
 regularity of the base change is regularity of that chart scheme by [Stacks, Tag 03E8]. -/
 public theorem isRegular_toScheme_completionChart
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (hAc : B.Contains (Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A))))
-    {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (hAc : B.Contains (AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A))))
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} => IsRegular T))
-    (W : BigFppfOver B (Spec (.of A)) hA) (c : yoneda.obj W ⟶ X)
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
+    (W : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) (c : yoneda.obj W ⟶ X)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf c) :
-    IsRegular ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf c) :
+    IsRegular ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj
       (completionChart A B hA hAc W)) := by
   have hYreg := hasEtaleLocalProperty_isRegular_completionSpace_of_isAlteration A B hA hAc g hg hreg
-  refine (exists_atlas_iff_forall_etale B (Spec (.of A)) hA
-    (completionSpace A B hA hAc g) (fun T : Scheme.{u} => IsRegular T)
+  refine (exists_atlas_iff_forall_etale B (AlgebraicGeometry.Spec (.of A)) hA
+    (completionSpace A B hA hAc g) (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)
     (isAlgebraicSpace_completionSpace A B hA hAc g
-      (IsAlteration.isAlgebraicSpace_source B (Spec (.of A)) hA hg))).mp hYreg
+      (IsAlteration.isAlgebraicSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg))).mp hYreg
     (completionChart A B hA hAc W) (completionChartMap A B hA hAc g c) ?_
   rw [← isEtale_iff_presheaf_of_yoneda]
   exact isEtale_completionChartMap A B hA hAc g c
-    ((isEtale_iff_presheaf_of_yoneda B (Spec (.of A)) hA c).mpr hc)
+    ((isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of A)) hA c).mpr hc)
 
 /-- **An alteration of `Spec A` by an algebraic space has an affine étale chart through the
 generic point.** For `A` a domain and `g : X ⟶ Spec A` an alteration there is an object `W` of
@@ -313,46 +315,46 @@ schemes through the comparison `AlgebraicGeometry.Space.pointsToScheme` of claus
 terminal in the site. -/
 public theorem exists_isAffine_etaleChart_overGenericPoint
     (A : Type u) [CommRing A] [IsDomain A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g) :
-    ∃ (W : BigFppfOver B (Spec (.of A)) hA) (c : yoneda.obj W ⟶ X)
-      (p : (BigFppfOver.toScheme B (Spec (.of A)) hA).obj W),
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj W) ∧
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g) :
+    ∃ (W : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) (c : yoneda.obj W ⟶ X)
+      (p : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj W),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj W) ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf c ∧
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).map
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf c ∧
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map
         (Over.homMk W.hom : W ⟶ Over.mk (𝟙 (B.obj hA)))) p =
           (⊥ : PrimeSpectrum A) := by
-  have hsurj : IsSurjective B (Spec (.of A)) hA g :=
-    isSurjective_of_isProper_of_isDominant B (Spec (.of A)) hA
-      (IsAlteration.isAlgebraicSpace_target B (Spec (.of A)) hA hg) g
-      (IsAlteration.isProper B (Spec (.of A)) hA hg)
-      (IsAlteration.isDominant B (Spec (.of A)) hA hg)
-  obtain ⟨x, hx⟩ := hsurj ((schemePointsHomeomorph B (Spec (.of A)) hA
+  have hsurj : IsSurjective B (AlgebraicGeometry.Spec (.of A)) hA g :=
+    isSurjective_of_isProper_of_isDominant B (AlgebraicGeometry.Spec (.of A)) hA
+      (IsAlteration.isAlgebraicSpace_target B (AlgebraicGeometry.Spec (.of A)) hA hg) g
+      (IsAlteration.isProper B (AlgebraicGeometry.Spec (.of A)) hA hg)
+      (IsAlteration.isDominant B (AlgebraicGeometry.Spec (.of A)) hA hg)
+  obtain ⟨x, hx⟩ := hsurj ((schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of A)) hA
     (Over.mk (𝟙 (B.obj hA)))).symm (⊥ : PrimeSpectrum A))
   obtain ⟨U, a, hasurj, haetale⟩ :=
-    (IsAlteration.isAlgebraicSpace_source B (Spec (.of A)) hA hg).exists_atlas
-  obtain ⟨u, hu⟩ := (presheafSurjective_iff_isSurjective_yoneda B (Spec (.of A)) hA X
-    (IsAlteration.isAlgebraicSpace_source B (Spec (.of A)) hA hg) U a).mp hasurj x
+    (IsAlteration.isAlgebraicSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg).exists_atlas
+  obtain ⟨u, hu⟩ := (presheafSurjective_iff_isSurjective_yoneda B (AlgebraicGeometry.Spec (.of A)) hA X
+    (IsAlteration.isAlgebraicSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg) U a).mp hasurj x
   obtain ⟨W, j, v, hWaff, hjetale, hv⟩ :=
-    exists_isAffine_etaleChart_pointsMap_eq B (Spec (.of A)) hA U u
-  refine ⟨W, yoneda.map j ≫ a, pointsToScheme B (Spec (.of A)) hA W v, hWaff, ?_, ?_⟩
+    exists_isAffine_etaleChart_pointsMap_eq B (AlgebraicGeometry.Spec (.of A)) hA U u
+  refine ⟨W, yoneda.map j ≫ a, pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA W v, hWaff, ?_, ?_⟩
   · rw [← isEtale_iff_presheaf_of_yoneda]
-    exact isEtale_comp B (Spec (.of A)) hA
-      ((isEtale_iff_presheaf_of_yoneda B (Spec (.of A)) hA (yoneda.map j)).mpr hjetale)
-      ((isEtale_iff_presheaf_of_yoneda B (Spec (.of A)) hA a).mpr haetale)
+    exact isEtale_comp B (AlgebraicGeometry.Spec (.of A)) hA
+      ((isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.map j)).mpr hjetale)
+      ((isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of A)) hA a).mpr haetale)
   · have hσ : yoneda.map (Over.homMk W.hom : W ⟶ Over.mk (𝟙 (B.obj hA))) =
         (yoneda.map j ≫ a) ≫ g :=
       (comp_eq_yoneda_structureHom A B hA g (yoneda.map j ≫ a)).symm
-    have hval := pointsToScheme_pointsMap_yoneda B (Spec (.of A)) hA
+    have hval := pointsToScheme_pointsMap_yoneda B (AlgebraicGeometry.Spec (.of A)) hA
       (Over.homMk W.hom : W ⟶ Over.mk (𝟙 (B.obj hA))) v
     rw [hσ] at hval
     rw [← hval, pointsMap_comp, pointsMap_comp, Function.comp_apply, Function.comp_apply,
       hv, hu, hx]
-    exact (schemePointsHomeomorph B (Spec (.of A)) hA
+    exact (schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of A)) hA
       (Over.mk (𝟙 (B.obj hA)))).apply_symm_apply _
 
 /-- **The two conclusions of
@@ -369,27 +371,27 @@ Cartesian square is the standard one of `AlgebraicGeometry.pullbackSpecIso` and 
 contained in the contraction along `R ⟶ Γ(V, 𝒪_V)` of the prime of `Γ(V, 𝒪_V)` given by the
 point, and that contraction is the zero ideal. -/
 private theorem injective_and_isRegularRing_adicCompletion_tensorProduct
-    (R : Type u) [CommRing R] [IsDomain R] [IsLocalRing R] {V P : Scheme.{u}} [IsAffine V]
-    (q : V ⟶ Spec (.of R)) [Algebra R Γ(V, ⊤)]
+    (R : Type u) [CommRing R] [IsDomain R] [IsLocalRing R] {V P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V]
+    (q : V ⟶ AlgebraicGeometry.Spec (.of R)) [Algebra R Γ(V, ⊤)]
     (hψ : CommRingCat.ofHom (algebraMap R Γ(V, ⊤)) =
-      (Scheme.ΓSpecIso (.of R)).inv ≫ q.appTop)
-    {p₁ : P ⟶ V} {p₂ : P ⟶ Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal R) R))}
-    (hsq : IsPullback p₁ p₂ q (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ q.appTop)
+    {p₁ : P ⟶ V} {p₂ : P ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal R) R))}
+    (hsq : IsPullback p₁ p₂ q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)))))
     (hP : IsRegular P) (p : V) (hp : q p = (⊥ : PrimeSpectrum R)) :
     Function.Injective (algebraMap R Γ(V, ⊤)) ∧
       IsRegularRing (AdicCompletion (IsLocalRing.maximalIdeal R) R ⊗[R] Γ(V, ⊤)) := by
-  have hqfac : (Scheme.isoSpec V).hom ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R Γ(V, ⊤))) = q := by
-    rw [hψ, Spec.map_comp, Scheme.isoSpec_hom, ← Category.assoc,
-      ← Scheme.toSpecΓ_naturality q]
+  have hqfac : (AlgebraicGeometry.Scheme.isoSpec V).hom ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(V, ⊤))) = q := by
+    rw [hψ, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Scheme.isoSpec_hom, ← Category.assoc,
+      ← AlgebraicGeometry.Scheme.toSpecΓ_naturality q]
     simp
-  have ht : IsPullback (Scheme.isoSpec V).hom q
-      (Spec.map (CommRingCat.ofHom (algebraMap R Γ(V, ⊤)))) (𝟙 (Spec (.of R))) :=
+  have ht : IsPullback (AlgebraicGeometry.Scheme.isoSpec V).hom q
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(V, ⊤)))) (𝟙 (AlgebraicGeometry.Spec (.of R))) :=
     IsPullback.of_horiz_isIso ⟨hqfac.trans (Category.comp_id q).symm⟩
-  have hsq' : IsPullback (p₁ ≫ (Scheme.isoSpec V).hom) p₂
-      (Spec.map (CommRingCat.ofHom (algebraMap R Γ(V, ⊤))))
-      (Spec.map (CommRingCat.ofHom
+  have hsq' : IsPullback (p₁ ≫ (AlgebraicGeometry.Scheme.isoSpec V).hom) p₂
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(V, ⊤))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)))) := by
     simpa using hsq.paste_horiz ht
   have : IsRegularRing (Γ(V, ⊤) ⊗[R] AdicCompletion (IsLocalRing.maximalIdeal R) R) :=
@@ -398,13 +400,13 @@ private theorem injective_and_isRegularRing_adicCompletion_tensorProduct
   refine ⟨?_, IsRegularRing.of_ringEquiv (Algebra.TensorProduct.comm R Γ(V, ⊤)
     (AdicCompletion (IsLocalRing.maximalIdeal R) R)).toRingEquiv⟩
   rw [RingHom.injective_iff_ker_eq_bot, RingHom.ker_eq_comap_bot]
-  have hpt : Spec.map (CommRingCat.ofHom (algebraMap R Γ(V, ⊤)))
-      ((Scheme.isoSpec V).hom p) = (⊥ : PrimeSpectrum R) := by
-    rwa [← Scheme.Hom.comp_apply, hqfac]
+  have hpt : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(V, ⊤)))
+      ((AlgebraicGeometry.Scheme.isoSpec V).hom p) = (⊥ : PrimeSpectrum R) := by
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, hqfac]
   have hcomap : Ideal.comap (algebraMap R Γ(V, ⊤))
-      ((Scheme.isoSpec V).hom p).asIdeal = ⊥ :=
+      ((AlgebraicGeometry.Scheme.isoSpec V).hom p).asIdeal = ⊥ :=
     congrArg PrimeSpectrum.asIdeal
-      (hpt : PrimeSpectrum.comap (algebraMap R Γ(V, ⊤)) ((Scheme.isoSpec V).hom p) =
+      (hpt : PrimeSpectrum.comap (algebraMap R Γ(V, ⊤)) ((AlgebraicGeometry.Scheme.isoSpec V).hom p) =
         (⊥ : PrimeSpectrum R))
   exact le_antisymm (hcomap ▸ Ideal.comap_mono bot_le) bot_le
 
@@ -421,25 +423,25 @@ over the zero ideal of `R`, which makes `R ⟶ Γ(V, 𝒪_V)` injective; the bas
 `Spec (Γ(V, 𝒪_V) ⊗_R Rˆ)` by `AlgebraicGeometry.pullbackSpecIso`. -/
 public theorem exists_injective_isRegularRing_adicCompletion_tensorProduct
     (R : Type u) [CommRing R] [IsLocalRing R] [IsDomain R] [IsNoetherianRing R]
-    (B : BigFppfSite.{u}) (hR : B.Contains (Spec (.of R)))
-    (X : (BigFppfOver B (Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
+    (B : BigFppfSite.{u}) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)ᵒᵖ ⥤ Type u)
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR))))
-    (hg : IsAlteration B (Spec (.of R)) hR g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of R)) hR X (fun T : Scheme.{u} => IsRegular T)) :
-    ∃ (V : Scheme.{u}) (q : V ⟶ Spec (.of R)),
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of R)) hR g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of R)) hR X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (q : V ⟶ AlgebraicGeometry.Spec (.of R)),
       letI : Algebra R Γ(V, ⊤) :=
-        ((Scheme.ΓSpecIso (.of R)).inv ≫ q.appTop).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ q.appTop).hom.toAlgebra
       Function.Injective (algebraMap R Γ(V, ⊤)) ∧
         IsRegularRing (AdicCompletion (IsLocalRing.maximalIdeal R) R ⊗[R] Γ(V, ⊤)) := by
-  have hRc : B.Contains (Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal R) R))) :=
+  have hRc : B.Contains (AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal R) R))) :=
     B.contains_spec_adicCompletion hR _
   obtain ⟨W, c, p, hWaff, hc, hp⟩ :=
     exists_isAffine_etaleChart_overGenericPoint R B hR g hg
-  let : Algebra R Γ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj W, ⊤) :=
-    ((Scheme.ΓSpecIso (.of R)).inv ≫ ((BigFppfOver.toScheme B (Spec (.of R)) hR).map
+  let : Algebra R Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj W, ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map
       (Over.homMk W.hom : W ⟶ Over.mk (𝟙 (B.obj hR)))).appTop).hom.toAlgebra
   exact ⟨_, _, injective_and_isRegularRing_adicCompletion_tensorProduct R
-    ((BigFppfOver.toScheme B (Spec (.of R)) hR).map
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map
       (Over.homMk W.hom : W ⟶ Over.mk (𝟙 (B.obj hR)))) rfl
     (isPullback_toScheme_completionChart R B hR hRc W)
     (isRegular_toScheme_completionChart R B hR hRc g hg hreg W c hc) p hp⟩
@@ -451,16 +453,16 @@ domain: the space is normal by [Stacks, Tag 0BGT] and integral by definition of 
 and [Stacks, Tag 0BH3] applies. -/
 public theorem isNormalDomain_globalFunctions_of_isAlteration_of_isRegular
     (A : Type u) [CommRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} => IsRegular T)) :
-    IsNormalDomain (globalFunctions B (Spec (.of A)) hA X) :=
-  isNormalDomain_globalSections_of_isIntegralSpace B (Spec (.of A)) hA X
-    (IsAlteration.isAlgebraicSpace_source B (Spec (.of A)) hA hg)
-    (IsAlteration.isIntegralSpace_source B (Spec (.of A)) hA hg)
-    (isNormal_of_isRegular B (Spec (.of A)) hA X hreg)
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
+    IsNormalDomain (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) :=
+  isNormalDomain_globalSections_of_isIntegralSpace B (AlgebraicGeometry.Spec (.of A)) hA X
+    (IsAlteration.isAlgebraicSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg)
+    (IsAlteration.isIntegralSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg)
+    (isNormal_of_isRegular B (AlgebraicGeometry.Spec (.of A)) hA X hreg)
 
 /-! ### The implied properties -/
 
@@ -472,11 +474,11 @@ representable target `Spec A` by
 @[stacks 0BHU "part (1)"]
 public theorem exists_isRegularRing_localizationAway_of_isAlteration_of_isRegular
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} => IsRegular T)) :
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     ∃ a : A, a ≠ 0 ∧ IsRegularRing (Localization.Away a) := by
   obtain ⟨V, hVdense, hVreg⟩ :=
     denseRegularOpenOfRegularAlteration A inferInstance inferInstance B hA X g hg hreg
@@ -504,51 +506,51 @@ by Chow's lemma for algebraic spaces over the chart and the degree-zero case of
 @[stacks 0BHU "part (2)"]
 public theorem module_finite_integralClosure_of_isAlteration_of_isRegular
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} => IsRegular T)) :
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     Module.Finite A ↥(integralClosure A (FractionRing A)) := by
-  have hUaff : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj
-      (Over.mk (𝟙 (B.obj hA)))) := inferInstanceAs (IsAffine (Spec (.of A)))
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj
+      (Over.mk (𝟙 (B.obj hA)))) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))
   have hUred : _root_.AlgebraicGeometry.IsReduced
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (Over.mk (𝟙 (B.obj hA)))) :=
-    inferInstanceAs (_root_.AlgebraicGeometry.IsReduced (Spec (.of A)))
-  have hUnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj
-      (Over.mk (𝟙 (B.obj hA)))) := inferInstanceAs (IsLocallyNoetherian (Spec (.of A)))
-  have hYsp : IsAlgebraicSpace B (Spec (.of A)) hA (yoneda.obj (Over.mk (𝟙 (B.obj hA)))) :=
-    IsAlteration.isAlgebraicSpace_target B (Spec (.of A)) hA hg
-  have hYnoeth : HasEtaleLocalProperty B (Spec (.of A)) hA
-      (yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
-    hasEtaleLocalProperty_of_representable B (Spec (.of A)) hA _ _ _ (Iso.refl _) hUnoeth
-  have hU : ∀ V : ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (Over.mk (𝟙 (B.obj hA)))) :=
+    inferInstanceAs (_root_.AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of A)))
+  have hUnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj
+      (Over.mk (𝟙 (B.obj hA)))) := inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)))
+  have hYsp : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.obj (Over.mk (𝟙 (B.obj hA)))) :=
+    IsAlteration.isAlgebraicSpace_target B (AlgebraicGeometry.Spec (.of A)) hA hg
+  have hYnoeth : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA
+      (yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
+    hasEtaleLocalProperty_of_representable B (AlgebraicGeometry.Spec (.of A)) hA _ _ _ (Iso.refl _) hUnoeth
+  have hU : ∀ V : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj
         (Over.mk (𝟙 (B.obj hA)))).Opens,
-      IsCompact (V : Set ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj
+      IsCompact (V : Set ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj
         (Over.mk (𝟙 (B.obj hA))))) → (irreducibleComponents V).Finite :=
     fun V hV => finite_irreducibleComponents_of_isCompact _ V hV
   exact module_finite_integralClosure_of_isFinite_normalization hU (Iso.refl _)
-    (NormalizationData.isFinite_normalization_chart_of_regular_alteration B (Spec (.of A)) hA
+    (NormalizationData.isFinite_normalization_chart_of_regular_alteration B (AlgebraicGeometry.Spec (.of A)) hA
       g hg hreg hYnoeth
-      (normalizationData B (Spec (.of A)) hA hYsp
-        (hasLocallyFiniteIrreducibleComponents_of_isLocallyNoetherian B (Spec (.of A)) hA _
+      (normalizationData B (AlgebraicGeometry.Spec (.of A)) hA hYsp
+        (hasLocallyFiniteIrreducibleComponents_of_isLocallyNoetherian B (AlgebraicGeometry.Spec (.of A)) hA _
           hYsp hYnoeth))
-      hUaff (𝟙 _) (isSurjective_id B (Spec (.of A)) hA _)
-      (isEtale_id B (Spec (.of A)) hA _) hU)
+      hUaff (𝟙 _) (isSurjective_id B (AlgebraicGeometry.Spec (.of A)) hA _)
+      (isEtale_id B (AlgebraicGeometry.Spec (.of A)) hA _) hU)
 
 /-- The global functions of an alteration of `Spec A` by a regular algebraic space form a finite
 `A`-module, by the degree-zero case of [Stacks, Tag 08AR]. -/
 private theorem module_finite_globalFunctions_of_isAlteration
     (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g) :
-    Module.Finite A (globalFunctions B (Spec (.of A)) hA X) :=
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g) :
+    Module.Finite A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) :=
   module_finite_globalFunctions_of_isProper B A hA
-    ⟨X, IsAlteration.isAlgebraicSpace_source B (Spec (.of A)) hA hg⟩ g
-    (IsAlteration.isProper B (Spec (.of A)) hA hg)
-    (IsAlteration.isIntegralSpace_source B (Spec (.of A)) hA hg).1
+    ⟨X, IsAlteration.isAlgebraicSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg⟩ g
+    (IsAlteration.isProper B (AlgebraicGeometry.Spec (.of A)) hA hg)
+    (IsAlteration.isIntegralSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg).1
 
 /-- **The completed base change of the global functions of a regular alteration is normal.** For
 `A` a Noetherian local domain and `g : X ⟶ Spec A` an alteration with `X` regular, `Aˆ ⊗_A C` is a
@@ -560,47 +562,47 @@ normal ring, where `C = Γ(X, 𝒪_X)`.
 `AlgebraicGeometry.Space.isNormalRing_globalFunctions_of_isPullback`. -/
 public theorem isNormalRing_adicCompletion_tensorProduct_globalFunctions_of_isAlteration
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} => IsRegular T)) :
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     IsNormalRing (AdicCompletion (IsLocalRing.maximalIdeal A) A ⊗[A]
-      globalFunctions B (Spec (.of A)) hA X) := by
+      globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) := by
   classical
-  have hX : IsAlgebraicSpace B (Spec (.of A)) hA X :=
-    IsAlteration.isAlgebraicSpace_source B (Spec (.of A)) hA hg
-  let Xs : AlgebraicSpaces B (Spec (.of A)) hA := ⟨X, hX⟩
-  have hprop : IsProper B (Spec (.of A)) hA g := IsAlteration.isProper B (Spec (.of A)) hA hg
+  have hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X :=
+    IsAlteration.isAlgebraicSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg
+  let Xs : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA := ⟨X, hX⟩
+  have hprop : IsProper B (AlgebraicGeometry.Spec (.of A)) hA g := IsAlteration.isProper B (AlgebraicGeometry.Spec (.of A)) hA hg
   have := module_finite_globalFunctions_of_isAlteration A B hA g hg
   let Ac := AdicCompletion (IsLocalRing.maximalIdeal A) A
-  have hAc : B.Contains (Spec (.of Ac)) := B.contains_spec_adicCompletion hA _
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
-  let Ys : AlgebraicSpaces B (Spec (.of A)) hA :=
+  have hAc : B.Contains (AlgebraicGeometry.Spec (.of Ac)) := B.contains_spec_adicCompletion hA _
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
+  let Ys : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA :=
     ⟨completionSpace A B hA hAc g, isAlgebraicSpace_completionSpace A B hA hAc g hX⟩
   have hX' : IsPullback (completionProjection A B hA hAc g)
       (pullback.snd g (completionBaseMap A B hA hAc)) g
-      (yoneda.map (siteTerminalHom B (Spec (.of A)) hA (specAlgebraObj A Ac B hA hAc))) :=
+      (yoneda.map (siteTerminalHom B (AlgebraicGeometry.Spec (.of A)) hA (specAlgebraObj A Ac B hA hAc))) :=
     IsPullback.of_hasPullback g (completionBaseMap A B hA hAc)
-  have hqc : IsQuasiCompactSpace B (Spec (.of A)) hA X :=
+  have hqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X :=
     isQuasiCompactSpace_of_isProper_baseObject A B hA X hX g hprop
-  have hsep : IsAbsolutelySeparated B (Spec (.of A)) hA hZ X :=
-    (isAbsolutelySeparated_iff_isSeparatedOver B (Spec (.of A)) hA hZ inferInstance hX).mpr
-      ((isSeparatedOver_iff_isSeparated_of_isTerminal B (Spec (.of A)) hA
+  have hsep : IsAbsolutelySeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ X :=
+    (isAbsolutelySeparated_iff_isSeparatedOver B (AlgebraicGeometry.Spec (.of A)) hA hZ inferInstance hX).mpr
+      ((isSeparatedOver_iff_isSeparated_of_isTerminal B (AlgebraicGeometry.Spec (.of A)) hA
         (IsTerminal.isTerminalObj yoneda _ Over.mkIdTerminal) g).mpr hprop.1)
   have hYreg := hasEtaleLocalProperty_isRegular_completionSpace_of_isAlteration A B hA hAc g hg hreg
-  have hYnoeth : HasEtaleLocalProperty B (Spec (.of A)) hA (completionSpace A B hA hAc g)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) := by
+  have hYnoeth : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA (completionSpace A B hA hAc g)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := by
     obtain ⟨U, φ, hs, he, hr⟩ := hYreg
     exact ⟨U, φ, hs, he, isLocallyNoetherian_of_isRegular hr⟩
   obtain ⟨e⟩ := nonempty_ringEquiv_globalFunctions_baseChange A Ac hAc (X := Xs) (X' := Ys) g hX'
     hZ hqc hsep
-  have hTnoeth : IsNoetherianRing (Ac ⊗[A] globalFunctions B (Spec (.of A)) hA X) :=
+  have hTnoeth : IsNoetherianRing (Ac ⊗[A] globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) :=
     IsNoetherianRing.of_finite Ac _
-  have hGnoeth : IsNoetherianRing (globalFunctions B (Spec (.of A)) hA Ys.obj) :=
+  have hGnoeth : IsNoetherianRing (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA Ys.obj) :=
     isNoetherianRing_of_ringEquiv _ e.symm
   exact IsNormalRing.congr e (isNormalRing_globalFunctions_of_isPullback A Ac hAc (X := Xs)
-    (X' := Ys) g hX' hZ hqc hsep (isNormal_of_isRegular B (Spec (.of A)) hA _ hYreg)
+    (X' := Ys) g hX' hZ hqc hsep (isNormal_of_isRegular B (AlgebraicGeometry.Spec (.of A)) hA _ hYreg)
     hYnoeth hGnoeth)
 
 /-- **The global functions of a regular alteration of `Spec A`.** For `A` a Noetherian local
@@ -616,23 +618,23 @@ functions of `Y` are a normal ring by
 `AlgebraicGeometry.Space.isNormalRing_globalFunctions_of_isPullback`. -/
 public theorem globalFunctions_of_isAlteration_of_isRegular
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} => IsRegular T)) :
-    Module.Finite A (globalFunctions B (Spec (.of A)) hA X) ∧
-      Function.Injective (algebraMap A (globalFunctions B (Spec (.of A)) hA X)) ∧
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
+    Module.Finite A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) ∧
+      Function.Injective (algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X)) ∧
       IsNormalRing (AdicCompletion (IsLocalRing.maximalIdeal A) A ⊗[A]
-        globalFunctions B (Spec (.of A)) hA X) := by
-  let Xs : AlgebraicSpaces B (Spec (.of A)) hA :=
-    ⟨X, IsAlteration.isAlgebraicSpace_source B (Spec (.of A)) hA hg⟩
-  have hprop : IsProper B (Spec (.of A)) hA g := IsAlteration.isProper B (Spec (.of A)) hA hg
+        globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) := by
+  let Xs : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA :=
+    ⟨X, IsAlteration.isAlgebraicSpace_source B (AlgebraicGeometry.Spec (.of A)) hA hg⟩
+  have hprop : IsProper B (AlgebraicGeometry.Spec (.of A)) hA g := IsAlteration.isProper B (AlgebraicGeometry.Spec (.of A)) hA hg
   exact ⟨module_finite_globalFunctions_of_isAlteration A B hA g hg,
     injective_algebraMap_globalFunctions_of_isProper B A hA Xs g hprop
-      (isSurjective_of_isProper_of_isDominant B (Spec (.of A)) hA
-        (IsAlteration.isAlgebraicSpace_target B (Spec (.of A)) hA hg) g hprop
-        (IsAlteration.isDominant B (Spec (.of A)) hA hg)),
+      (isSurjective_of_isProper_of_isDominant B (AlgebraicGeometry.Spec (.of A)) hA
+        (IsAlteration.isAlgebraicSpace_target B (AlgebraicGeometry.Spec (.of A)) hA hg) g hprop
+        (IsAlteration.isDominant B (AlgebraicGeometry.Spec (.of A)) hA hg)),
     isNormalRing_adicCompletion_tensorProduct_globalFunctions_of_isAlteration A B hA X g hg hreg⟩
 
 /-- **The completion of the integral closure of a Noetherian local domain admitting an
@@ -646,42 +648,42 @@ normality of the completions of `B` at its maximal ideals. -/
 @[stacks 0BHU "part (3)"]
 public theorem isNormalRing_adicCompletion_integralClosure_of_isAlteration_of_isRegular
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} => IsRegular T)) :
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     IsNormalRing
       (AdicCompletion
         ((IsLocalRing.maximalIdeal A).map
           (algebraMap A ↥(integralClosure A (FractionRing A))))
         ↥(integralClosure A (FractionRing A))) := by
   obtain ⟨hfin, hinj, hCD⟩ := globalFunctions_of_isAlteration_of_isRegular A B hA X g hg hreg
-  have hnd : IsNormalDomain (globalFunctions B (Spec (.of A)) hA X) :=
+  have hnd : IsNormalDomain (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) :=
     isNormalDomain_globalFunctions_of_isAlteration_of_isRegular A B hA X g hg hreg
   have := hnd.isDomain
   have := hnd.isIntegrallyClosed
-  have : Algebra.IsIntegral A (globalFunctions B (Spec (.of A)) hA X) :=
+  have : Algebra.IsIntegral A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) :=
     Algebra.IsIntegral.of_finite A _
   have : IsNormalDomain ↥(integralClosure A (FractionRing A)) :=
     integralClosure_isNormalDomain (R := A) (S := FractionRing A) ⟨inferInstance, inferInstance⟩
-  let φ : ↥(integralClosure A (FractionRing A)) →ₐ[A] globalFunctions B (Spec (.of A)) hA X :=
+  let φ : ↥(integralClosure A (FractionRing A)) →ₐ[A] globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X :=
     integralClosureToIntegrallyClosed (K := FractionRing A) hinj
-  let : Algebra ↥(integralClosure A (FractionRing A)) (globalFunctions B (Spec (.of A)) hA X) :=
+  let : Algebra ↥(integralClosure A (FractionRing A)) (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) :=
     φ.toAlgebra
   have : IsScalarTower A ↥(integralClosure A (FractionRing A))
-      (globalFunctions B (Spec (.of A)) hA X) :=
+      (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) :=
     IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
   have hBC : Function.Injective (algebraMap ↥(integralClosure A (FractionRing A))
-      (globalFunctions B (Spec (.of A)) hA X)) :=
+      (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X)) :=
     integralClosureToIntegrallyClosed_injective hinj
   have : Module.Finite A ↥(integralClosure A (FractionRing A)) :=
     module_finite_integralClosure_of_isAlteration_of_isRegular A B hA X g hg hreg
   exact isNormalRing_adicCompletion_of_finite_injective A
-    ↥(integralClosure A (FractionRing A)) (globalFunctions B (Spec (.of A)) hA X) hBC
+    ↥(integralClosure A (FractionRing A)) (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) hBC
     (IsNormalRing.of_isIntegrallyClosed _)
     (IsNormalRing.congr (ofTensorProductAlgEquiv (IsLocalRing.maximalIdeal A)
-      (globalFunctions B (Spec (.of A)) hA X)).toRingEquiv hCD)
+      (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X)).toRingEquiv hCD)
 
 /-- **The generic formal fibre of a Noetherian local domain admitting an alteration by a regular
 algebraic space is regular.** For an affine étale chart `V` of `X` through the generic point the
@@ -693,15 +695,15 @@ by [Stacks, Tag 07NG]. Regularity of the completed base change of the chart is p
 @[stacks 0BHU "part (4)", ega "IV 7.9.3" "special case"]
 public theorem isRegularRing_genericFormalFibre_of_isAlteration_of_isRegular
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
     (g : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hg : IsAlteration B (Spec (.of A)) hA g)
-    (hreg : HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} => IsRegular T)) :
+    (hg : IsAlteration B (AlgebraicGeometry.Spec (.of A)) hA g)
+    (hreg : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     IsRegularRing ((AdicCompletion (IsLocalRing.maximalIdeal A) A) ⊗[A] (FractionRing A)) := by
   obtain ⟨V, q, hinj, hregular⟩ :=
     exists_injective_isRegularRing_adicCompletion_tensorProduct A B hA X g hg hreg
-  let : Algebra A Γ(V, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ q.appTop).hom.toAlgebra
+  let : Algebra A Γ(V, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ q.appTop).hom.toAlgebra
   have := hregular
   exact isRegularRing_tensorProduct_fractionRing_of_baseChange
     (C := AdicCompletion (IsLocalRing.maximalIdeal A) A) (R := Γ(V, ⊤))
@@ -712,3 +714,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

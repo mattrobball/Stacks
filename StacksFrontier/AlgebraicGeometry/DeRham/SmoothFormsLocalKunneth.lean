@@ -58,14 +58,16 @@ differing by a morphism that factors through `S.g`.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace CategoryTheory.ShortComplex.Splitting
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.Splitting
 
 variable {C : Type*} [Category C] [Preadditive C] {T : ShortComplex C}
 
@@ -87,6 +89,7 @@ theorem r_sub_r (sp sp' : T.Splitting) : sp.r - sp'.r = T.g ≫ sp'.s ≫ sp.r :
 end CategoryTheory.ShortComplex.Splitting
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The Künneth comparison of exterior powers along a splitting of a short complex of
 `𝒪_X`-modules is an isomorphism.** For a split short complex `0 ⟶ ℱ ⟶ ℋ ⟶ 𝒢 ⟶ 0` the wedge
@@ -94,19 +97,20 @@ product assembles `⋀^p ℱ ⊗ ⋀^q 𝒢` with `p + q = n` into `⋀^n ℋ`, 
 sub and the section of the quotient. -/
 theorem isIso_exteriorPowerProdHom_of_splitting {Z : Scheme.{u}} {T : ShortComplex Z.Modules}
     (sp : T.Splitting)
-    (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (AF : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Z.carrier) T.X₁)
-    (AG : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (AG : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Z.carrier) T.X₃)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Z.carrier) T.X₂) (n : ℕ) :
-    IsIso (_root_.SheafOfModules.exteriorPowerProdHom AF AG A T.f sp.s n) :=
-  _root_.SheafOfModules.isIso_exteriorPowerProdHom AF AG A T.f sp.r sp.s T.g sp.f_r sp.s_g
+    IsIso (SheafOfModules.exteriorPowerProdHom AF AG A T.f sp.s n) :=
+  SheafOfModules.isIso_exteriorPowerProdHom AF AG A T.f sp.r sp.s T.g sp.f_r sp.s_g
     T.zero sp.s_r sp.id n
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y S : Scheme.{u}}
 
@@ -115,7 +119,7 @@ variable {X Y S : Scheme.{u}}
 /-- The canonical map `f^*Ω_{Y/S} ⟶ Ω_{X/S}` followed by `Ω_{X/S} ⟶ Ω_{X/Y}` vanishes. -/
 theorem relativeDifferentialsMap_comp_toRelativeDifferentials_eq_zero (f : X ⟶ Y) (g : Y ⟶ S) :
     relativeDifferentialsMap f g (f ≫ g) (𝟙 S) (Category.comp_id (f ≫ g)).symm ≫
-      f.toRelativeDifferentials g = 0 :=
+      (toRelativeDifferentials f g) = 0 :=
   (toRelativeDifferentials_exact f g).elim fun h _ => h
 
 /-- **The transitivity sequence `0 ⟶ f^*Ω_{Y/S} ⟶ Ω_{X/S} ⟶ Ω_{X/Y} ⟶ 0`** of a composable
@@ -182,12 +186,12 @@ theorem exists_isIso_exteriorPowerProdHom_relativeDifferentials (f : X ⟶ Y) (g
     [Smooth f] (x : X) :
     ∃ (U : X.Opens) (_ : x ∈ U)
       (sp : (relativeDifferentialsShortComplexRestrict f g U).Splitting), ∀ n : ℕ,
-      IsIso (_root_.SheafOfModules.exteriorPowerProdHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+      IsIso (SheafOfModules.exteriorPowerProdHom
+        (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
           (relativeDifferentialsShortComplexRestrict f g U).X₁)
-        (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+        (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
           (relativeDifferentialsShortComplexRestrict f g U).X₃)
-        (_root_.SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
+        (SheafOfModules.ringedSpaceAlgebras (U : Scheme.{u}).toRingedSpace
           (relativeDifferentialsShortComplexRestrict f g U).X₂)
         (relativeDifferentialsShortComplexRestrict f g U).f sp.s n) := by
   obtain ⟨U, hxU, ⟨sp⟩⟩ := exists_nonempty_splitting_relativeDifferentialsRestrict f g x
@@ -196,3 +200,4 @@ theorem exists_isIso_exteriorPowerProdHom_relativeDifferentials (f : X ⟶ Y) (g
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

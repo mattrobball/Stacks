@@ -31,4 +31,4 @@ locally Noetherian hypothesis of the source is dropped.
 
 add_to_stacks 02OG "the equivalence of the first two conditions, for an arbitrary target; the
   source assumes it locally Noetherian"
-  AlgebraicGeometry.IsFinite.tfae_isProper_finite_preimage_singleton
+  Stacks.AlgebraicGeometry.IsFinite.tfae_isProper_finite_preimage_singleton

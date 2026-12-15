@@ -89,7 +89,7 @@ cycle of delta-dimension `k` on `X`: the principal divisor is a cycle of delta-d
 `(k + 1) - 1` on `V` by Stacks 02RO, and proper pushforward preserves the grading. -/
 theorem principalDivisorPushforward_mem_cyclesOfDimension (C : ChowSituation.{u})
     {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) :
     principalDivisorPushforward C p V hV g ∈ cyclesOfDimension C p k := by
@@ -109,7 +109,7 @@ of the pushed-forward principal divisors. -/
 @[stacks 02RW "locally finite sums of principal divisors"]
 theorem exists_principalDivisorFamilySum (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) :

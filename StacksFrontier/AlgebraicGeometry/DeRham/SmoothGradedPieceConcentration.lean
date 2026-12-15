@@ -80,7 +80,7 @@ proof; pinned by `haveI` at these binders it was not found again by the instance
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -111,8 +111,8 @@ theorem isZero_deRhamSmoothFiltration_obj_X (p n : ℤ) (hn : n < p) :
     IsZero (((deRhamSmoothFiltration f g).filtration.obj (op p)).X n) := by
   rcases le_or_gt p 0 with hp | hp
   · have := AlgebraicGeometry.SheafOfModules.isIso_wedgeFiltered_ι_of_nonpos
-      (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
       (pulledBackDeRhamComplex f g) (Stacks.DeRhamPullback.deRhamPullbackChain f g) p hp
     exact IsZero.of_iso
       (CochainComplex.isZero_of_isStrictlyGE (deRhamCochainComplex (f ≫ g)) 0 n (by omega))
@@ -140,7 +140,7 @@ def gradedPieceXIsoFiltrationX (p n : ℤ) (hn : n ≤ p) :
       ((deRhamSmoothFiltration f g).filtration.obj (op p)).X n :=
   have G : ∀ (𝒜 : Type (u + 1)) [Category.{u} 𝒜] [Abelian 𝒜]
         (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ),
-        ((FilteredObject.gr p).obj K).X n ≅
+        ((CategoryTheory.FilteredObject.gr p).obj K).X n ≅
           cokernel ((HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n).map
             (K.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)) :=
       fun 𝒜 _ _ K => PreservesCokernel.iso (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n)
@@ -167,17 +167,17 @@ the chain-map square of the projection
 Costs 22,831 heartbeats against the default budget of 200,000. -/
 theorem gradedPieceXIsoFiltrationX_inv (p n : ℤ) (hn : n ≤ p) :
     (gradedPieceXIsoFiltrationX f g p n hn).inv =
-      (FilteredObject.grMapπ (FilteredObject.succHom p) (deRhamSmoothFiltration f g)).f n := by
+      (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (deRhamSmoothFiltration f g)).f n := by
   let G : ∀ (𝒜 : Type (u + 1)) [Category.{u} 𝒜] [Abelian 𝒜]
         (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ),
-        ((FilteredObject.gr p).obj K).X n ≅
+        ((CategoryTheory.FilteredObject.gr p).obj K).X n ≅
           cokernel ((HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n).map
             (K.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)) :=
     fun 𝒜 _ _ K => PreservesCokernel.iso (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n)
       (K.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)
   have Gπ : ∀ (𝒜 : Type (u + 1)) [Category.{u} 𝒜] [Abelian 𝒜]
       (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ),
-      (FilteredObject.grMapπ (FilteredObject.succHom p) K).f n ≫ (G 𝒜 K).hom =
+      (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) K).f n ≫ (G 𝒜 K).hom =
         cokernel.π ((HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n).map
           (K.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)) :=
     fun 𝒜 _ _ K => PreservesCokernel.π_iso_hom (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n)
@@ -205,12 +205,12 @@ theorem gradedPieceXIsoFiltrationX_inv_d (p n m : ℤ) (hn : n ≤ p) :
     (gradedPieceXIsoFiltrationX f g p n hn).inv ≫
         (gradedPiece (inverseImageBase (f ≫ g)) p (deRhamSmoothFiltration f g)).d n m =
       ((deRhamSmoothFiltration f g).filtration.obj (op p)).d n m ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom p) (deRhamSmoothFiltration f g)).f m :=
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (deRhamSmoothFiltration f g)).f m :=
   Eq.trans
     (congrArg (fun u => u ≫ (gradedPiece (inverseImageBase (f ≫ g)) p
         (deRhamSmoothFiltration f g)).d n m)
       (gradedPieceXIsoFiltrationX_inv f g p n hn))
-    ((FilteredObject.grMapπ (FilteredObject.succHom p) (deRhamSmoothFiltration f g)).comm n m)
+    ((CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) (deRhamSmoothFiltration f g)).comm n m)
 
 /-- **The `p`-th graded piece of the filtration of `Ω^•_{X/S}` vanishes in degrees `< p`**, for
 every `p : ℤ`: in those degrees it is the `p`-th step

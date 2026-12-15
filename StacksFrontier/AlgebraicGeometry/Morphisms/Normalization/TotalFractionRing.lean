@@ -52,23 +52,25 @@ two properties.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If every quasi-compact open of a scheme has finitely many irreducible components,
 then a ring presenting an affine open of that scheme has finitely many minimal primes. -/
 @[stacks 035P "minimal_primes"]
 theorem finite_minimalPrimes_of_affine_open
-    {X : Scheme.{u}}
+    {X : AlgebraicGeometry.Scheme.{u}}
     {A : Type u} [CommRing A]
     (hX : ∀ (V : X.Opens), IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (U : X.Opens) (e : Spec (.of A) ≅ (U : Scheme)) :
+    (U : X.Opens) (e : AlgebraicGeometry.Spec (.of A) ≅ (U : AlgebraicGeometry.Scheme)) :
     (minimalPrimes A).Finite := by
   let f := e.hom.homeomorph
-  have hU : IsAffineOpen U := .of_isIso e.inv
+  have hU : AlgebraicGeometry.IsAffineOpen U := .of_isIso e.inv
   have : Finite ↑(irreducibleComponents U) := (hX U hU.isCompact).to_subtype
   let ce := irreducibleComponentsEquivOfIsPreirreducibleFiber
     (f := f) f.continuous f.isOpenMap
@@ -79,6 +81,7 @@ theorem finite_minimalPrimes_of_affine_open
 end AlgebraicGeometry
 
 namespace minimalPrimes
+open scoped _root_.minimalPrimes
 
 /-- The canonical `A`-algebra map from the quotient by a minimal prime of a reduced ring into
 the localization at that prime. -/
@@ -234,3 +237,4 @@ theorem integralClosure_fractionRing_algEquiv_pi_quotient
         (fun _ ↦ rfl) (fun _ ↦ rfl)))⟩
 
 end minimalPrimes
+end Stacks

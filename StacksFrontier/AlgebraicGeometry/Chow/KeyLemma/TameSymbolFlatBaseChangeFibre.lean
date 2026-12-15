@@ -74,7 +74,7 @@ is `Stacks.Chow.map_symbolValue_pow_eq_prod_maximalSpectrum`, in
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 open scoped TensorProduct
 
@@ -646,7 +646,7 @@ preparation, with the maximal ideals of the base change presented fibre by fibre
 `B` and, in each fibre, as those carrying the parameter"]
 theorem map_symbolValue_pow_eq_prod_prod_support
     {m : ℕ} (hm : Module.length A' (A' ⧸ extendedMaximalIdeal A A') = m)
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i j : Fin r)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r)
     [∀ q : MaximalSpectrum B,
       Fintype (Stacks.Length.tensorSupport A A' (P.parameter q.asIdeal))]
     [∀ (q : MaximalSpectrum B) (p : Stacks.Length.tensorSupport A A' (P.parameter q.asIdeal)),
@@ -664,7 +664,7 @@ theorem map_symbolValue_pow_eq_prod_prod_support
               (Units.map (baseChangeLocalizationHom A' p.val).toMonoidHom
                 (P.factorUnit q.asIdeal j))
               (P.exponent q.asIdeal i) (P.exponent q.asIdeal j)) := by
-  rw [TameSymbolPreparation.symbolValue, map_prod]
+  rw [AlgebraicGeometry.TameSymbolPreparation.symbolValue, map_prod]
   conv_lhs => rw [← Finset.prod_pow]
   refine Finset.prod_congr rfl fun q _ => ?_
   exact map_norm_factorizationValue_pow_eq_prod_support (A := A) (A' := A')

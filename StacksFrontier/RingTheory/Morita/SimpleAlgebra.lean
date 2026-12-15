@@ -30,12 +30,14 @@ Stacks 074E about the simple `A`-modules and their endomorphism algebras.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 variable (k : Type u) [Field k] (A : Type v) [Ring A] [Algebra k A] [IsSimpleRing A]
   [Module.Finite k A]
 
-open IsSimpleRing Matrix.Module
+open _root_.IsSimpleRing Matrix.Module
+open scoped Stacks.IsSimpleRing
 
 include k in
 /-- Stacks 074E (1): a finite simple algebra `A` over a field has a simple module, and any two
@@ -165,3 +167,4 @@ theorem toEndEndAlgHom_bijective_of_finite [Nontrivial N] :
   exact ⟨a, LinearMap.ext fun x ↦ LinearMap.congr_fun ha x⟩
 
 end finite
+end Stacks

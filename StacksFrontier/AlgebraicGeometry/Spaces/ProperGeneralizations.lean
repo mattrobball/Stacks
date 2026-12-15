@@ -34,23 +34,25 @@ made a local instance here.
 * [Stacks Project, Tag 04ZF](https://stacks.math.columbia.edu/tag/04ZF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- **Stacks 0ED2, the Noetherian property.** The proper generalizations of a point `x` of a
 locally Noetherian algebraic space over `S` form a Noetherian topological space. -/
 @[stacks 0ED2 "the Noetherian property"]
-theorem noetherianSpace_properGeneralizations (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem noetherianSpace_properGeneralizations (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (x : points B S hS X) :
     NoetherianSpace {x' : points B S hS X // x' ⤳ x ∧ x' ≠ x} := by
   obtain ⟨U, hUopen, hxU, hUN⟩ :=
@@ -62,3 +64,4 @@ theorem noetherianSpace_properGeneralizations (B : BigFppfSite.{u}) (S : Scheme.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

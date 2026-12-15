@@ -48,8 +48,9 @@ has to be carried across that transport in both directions; that is what
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe uR uA uM uV uT vT wT
 
@@ -496,3 +497,4 @@ theorem isIso_derivedHomBaseChangeMate_of_powerTorsion
   infer_instance
 
 end Dualizing.PowerTorsionBaseChange
+end Stacks

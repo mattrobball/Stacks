@@ -33,6 +33,7 @@ In Mathlib notation:
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v₁ v₂ v u₁ u₂ u
@@ -86,3 +87,4 @@ noncomputable def sheafifyRestrictionIsoSheafifyRestrictionSheafify
       (Functor.whiskerLeft u.op (toSheafify K G))) :=
     h00XL (toSheafify K G) hK
   exact @asIso _ _ _ _ _ hJ
+end Stacks

@@ -45,19 +45,21 @@ inclusion of the quasi-coherent algebras into all algebra sheaves preserves the 
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The forgetful functor from commutative rings to abelian groups, through rings. -/
@@ -83,7 +85,7 @@ private theorem preservesColimitsOfShape_sheafCompose_ringToAb (K : Type u) [Sma
     PreservesColimitsOfShape (D := Sheaf (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{u}) K
       (sheafCompose (SmallEtale.topology B S hS F) ringToAb.{u}) :=
   have := preservesSheafification_ringToAb (B := B) (S := S) (hS := hS) (F := F)
-  preservesColimitsOfShape_sheafCompose _ _ K
+  CategoryTheory.preservesColimitsOfShape_sheafCompose _ _ K
 
 /-- The underlying module functor of algebra sheaves, followed by the underlying abelian sheaf,
 is the underlying sheaf of rings followed by composition with the forgetful functor. -/
@@ -102,7 +104,7 @@ private theorem preservesColimitsOfShape_underlyingModuleFunctor (K : Type u) [S
         (hF := hF)) :=
   have := preservesColimitsOfShape_sheafCompose_ringToAb (B := B) (S := S) (hS := hS) (F := F)
     (hF := hF) K
-  have : IsConnected K := IsFiltered.isConnected K
+  have : CategoryTheory.IsConnected K := IsFiltered.isConnected K
   have : PreservesColimitsOfShape K (AlgebraSheaf.forget (B := B) (S := S) (hS := hS) (F := F)
       (hF := hF) : AlgebraSheaf.{u, u} B S hS F hF ⥤ _) :=
     AlgebraSheaf.preservesColimitsOfShape_forget K
@@ -142,7 +144,7 @@ theorem nonempty_isColimit_underlyingModule_of_isColimit {X : AlgebraicSpaces B 
   let ι := quasicoherentAlgebraInclusion B S hS X
   let U := AlgebraSheaf.underlyingModuleFunctor.{u, u} (B := B) (S := S) (hS := hS) (F := X.obj)
     (hF := X.property)
-  have : IsConnected K := IsFiltered.isConnected K
+  have : CategoryTheory.IsConnected K := IsFiltered.isConnected K
   have : HasColimitsOfShape K (AlgebraSheaf.{u, u} B S hS X.obj X.property) :=
     hasColimitsOfShape_algebraSheaf K
   have : PreservesColimitsOfShape K U := preservesColimitsOfShape_underlyingModuleFunctor K
@@ -156,3 +158,4 @@ theorem nonempty_isColimit_underlyingModule_of_isColimit {X : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

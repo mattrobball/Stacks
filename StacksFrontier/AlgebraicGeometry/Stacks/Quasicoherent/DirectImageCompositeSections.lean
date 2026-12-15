@@ -30,19 +30,21 @@ and under morphisms of `𝒯`, and proves the sections formula: if `t = (a₀, �
   morphisms of `𝒯`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] {𝒴 : Type (u + 1)} [Category.{u} 𝒴]
   {𝒯 : Type (u + 1)} [Category.{u} 𝒯]
   (q : 𝒳 ⥤ BigFppfOver B S hS) (r : 𝒴 ⥤ BigFppfOver B S hS)
-  (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+  (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (F : 𝒳 ⥤ 𝒴) (hF : F ⋙ r = q)
   (c : 𝒯 ⥤ 𝒳) (J : GrothendieckTopology 𝒯)
   [c.IsContinuous J (associatedTopology B S hS q (B.baseTopology .fppf))]
@@ -512,3 +514,4 @@ def compositeSectionsIsoOfIsTerminal {y : 𝒴} {t : CostructuredArrow (c ⋙ F)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

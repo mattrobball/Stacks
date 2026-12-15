@@ -63,9 +63,10 @@ multiple of `𝒪_X(E)`. That last input is the generation half of
 * [Stacks Project, Tag 0BXJ](https://stacks.math.columbia.edu/tag/0BXJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.RingedSpace (structureIsSheaf)
 
 attribute [local instance] MvPolynomial.gradedAlgebra
@@ -73,6 +74,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The identification `ℤ ≃+ Pic(𝐏¹_k)` carrying `m` to the class of the twist `𝒪(m)`, read in
 the Picard group `Stacks.Picard.ofScheme`. -/
@@ -91,8 +93,9 @@ public theorem projectiveLinePicardAddEquiv_apply (k : Type u) [Field k] (m : �
   rfl
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X X' : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
   [Stacks.Divisors.IsEffectiveCartierDivisor D] (e : projectiveLineProj k ≅ D.subscheme)
   (b : X ⟶ X')
 
@@ -107,8 +110,8 @@ public abbrev exceptionalDegree : Stacks.Picard.ofScheme X →+ ℤ :=
 curve is `n`, so the sequence of the tag is split by `n ↦ 𝒪_X(-nE)`. -/
 @[stacks 0C5L "the splitting: the degree of O_X(-nE) on the exceptional curve is n"]
 public theorem exceptionalDegree_negativeExceptionalMultiple
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (n : ℤ) :
-    D.exceptionalDegree k e (negativeExceptionalMultipleHom D n) = n :=
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) (n : ℤ) :
+    (IdealSheafData.exceptionalDegree D k e (negativeExceptionalMultipleHom D n)) = n :=
   exceptionalDegreeHom_negativeExceptionalMultiple D k e (projectiveLinePicardAddEquiv k) hE
     (projectiveLinePicardAddEquiv_apply k (-1)) n
 
@@ -116,16 +119,16 @@ public theorem exceptionalDegree_negativeExceptionalMultiple
 surjective onto `ℤ`, because `𝒪_X(-nE)` has degree `n`. -/
 @[stacks 0C5L "right exactness: the degree map Pic(X) ⟶ Z on the exceptional curve is \
 surjective, witnessed by the splitting n ↦ O_X(-nE)"]
-public theorem exceptionalDegree_surjective (hE : D.IsExceptionalCurveOfFirstKind k e) :
-    Function.Surjective (D.exceptionalDegree k e) := fun n =>
+public theorem exceptionalDegree_surjective (hE : (IsExceptionalCurveOfFirstKind D k e)) :
+    Function.Surjective ((IdealSheafData.exceptionalDegree D k e)) := fun n =>
   ⟨negativeExceptionalMultipleHom D n, exceptionalDegree_negativeExceptionalMultiple D k e hE n⟩
 
 /-- **The degree of `𝒪_X(E)` on the exceptional curve is `-1`**, the source's reading of the
 definition of an exceptional curve of the first kind. -/
 @[stacks 0C5L "the normalization of the degree map: O_X(E) has degree -1 on the exceptional \
 curve"]
-public theorem exceptionalDegree_picardClass (hE : D.IsExceptionalCurveOfFirstKind k e) :
-    D.exceptionalDegree k e (Stacks.Divisors.picardClass D) = -1 :=
+public theorem exceptionalDegree_picardClass (hE : (IsExceptionalCurveOfFirstKind D k e)) :
+    (IdealSheafData.exceptionalDegree D k e (Stacks.Divisors.picardClass D)) = -1 :=
   exceptionalDegreeHom_picardClass D k e (projectiveLinePicardAddEquiv k) hE
     (projectiveLinePicardAddEquiv_apply k (-1))
 
@@ -133,7 +136,7 @@ public theorem exceptionalDegree_picardClass (hE : D.IsExceptionalCurveOfFirstKi
 distinct multiples `𝒪_X(-nE)` have distinct degrees on the exceptional curve. -/
 @[stacks 0C5L "the splitting n ↦ O_X(-nE) is injective, so Z is a direct summand of Pic(X)"]
 public theorem negativeExceptionalMultipleHom_injective'
-    (hE : D.IsExceptionalCurveOfFirstKind k e) :
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) :
     Function.Injective (negativeExceptionalMultipleHom D) :=
   negativeExceptionalMultipleHom_injective D k e (projectiveLinePicardAddEquiv k) hE
     (projectiveLinePicardAddEquiv_apply k (-1))
@@ -153,16 +156,16 @@ public theorem injective_schemePullbackClassHom_of_isContraction
   Stacks.Picard.injective_schemePullbackClass_of_isIso_c b hb.isIso_c
 
 /-- The subscheme cut out by the reduced ideal sheaf of a closed point has exactly one point. -/
-private theorem subsingleton_subscheme_vanishingIdeal {Z : Scheme.{u}} (z : Z)
+private theorem subsingleton_subscheme_vanishingIdeal {Z : AlgebraicGeometry.Scheme.{u}} (z : Z)
     (hz : IsClosed ({z} : Set Z)) :
-    Subsingleton (vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)).subscheme ∧
-      Nonempty (vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)).subscheme := by
-  set I := vanishingIdeal (⟨{z}, hz⟩ : Closeds Z) with hI
+    Subsingleton (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)).subscheme ∧
+      Nonempty (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)).subscheme := by
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z) with hI
   have hrange : Set.range I.subschemeι.base = ({z} : Set Z) := by
     have h := I.range_subschemeι
     rw [h, hI]
-    exact coe_support_vanishingIdeal _
-  refine ⟨⟨fun a c => (IsClosedImmersion.isClosedEmbedding I.subschemeι).injective ?_⟩, ?_⟩
+    exact AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _
+  refine ⟨⟨fun a c => (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding I.subschemeι).injective ?_⟩, ?_⟩
   · have ha : I.subschemeι.base a ∈ Set.range I.subschemeι.base := ⟨a, rfl⟩
     have hc : I.subschemeι.base c ∈ Set.range I.subschemeι.base := ⟨c, rfl⟩
     rw [hrange, Set.mem_singleton_iff] at ha hc
@@ -172,16 +175,16 @@ private theorem subsingleton_subscheme_vanishingIdeal {Z : Scheme.{u}} (z : Z)
 
 /-- The degree on the subscheme cut out by an inverse-image ideal sheaf vanishes on classes
 pulled back from the target, when the original subscheme has exactly one point. -/
-private theorem exceptionalDegree_schemePullbackClassHom_aux {Y Y' : Scheme.{u}}
+private theorem exceptionalDegree_schemePullbackClassHom_aux {Y Y' : AlgebraicGeometry.Scheme.{u}}
     (I : Y'.IdealSheafData) (f : Y ⟶ Y') (k : Type u) [Field k]
     [Stacks.Divisors.IsEffectiveCartierDivisor (I.comap f)]
     (ε : projectiveLineProj k ≅ (I.comap f).subscheme)
     (hsub : Subsingleton I.subscheme) (hne : Nonempty I.subscheme)
     (L' : Stacks.Picard.ofScheme Y') :
-    (I.comap f).exceptionalDegree k ε (Stacks.Picard.schemePullbackClassHom f L') = 0 := by
+    (IdealSheafData.exceptionalDegree (I.comap f) k ε (Stacks.Picard.schemePullbackClassHom f L')) = 0 := by
   have := hsub
   have := hne
-  have h0 : ∀ {Z Z' : Scheme.{u}} (g : Z ⟶ Z'),
+  have h0 : ∀ {Z Z' : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Z'),
       Stacks.Picard.schemePullbackClass g (0 : Stacks.Picard.ofScheme Z') = 0 :=
     fun g => map_zero (Stacks.Picard.schemePullbackClassHom g)
   have hzero : Stacks.Picard.schemePullbackClass I.subschemeι L' = 0 :=
@@ -204,7 +207,7 @@ one-point subscheme it is contracted to, whose Picard group vanishes. -/
 degree: a class pulled back along the contraction has degree zero on the exceptional curve"]
 public theorem exceptionalDegree_schemePullbackClassHom
     (hb : IsContractionOfExceptionalCurve D b) (L' : Stacks.Picard.ofScheme X') :
-    D.exceptionalDegree k e (Stacks.Picard.schemePullbackClassHom b L') = 0 := by
+    (IdealSheafData.exceptionalDegree D k e (Stacks.Picard.schemePullbackClassHom b L')) = 0 := by
   obtain ⟨z, hz, -, -, hD, -, -⟩ := hb.exists_blowUp_iso
   subst hD
   obtain ⟨hsub, hne⟩ := subsingleton_subscheme_vanishingIdeal z hz
@@ -215,3 +218,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

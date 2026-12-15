@@ -84,15 +84,17 @@ isomorphism for a quasi-coherent module.
 * [Stacks Project, Tag 04KF](https://stacks.math.columbia.edu/tag/04KF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing Opposite _root_.TopologicalSpace
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- The local ring `𝒪_{U, u}` of the scheme underlying a small étale neighbourhood of a
@@ -105,7 +107,7 @@ noncomputable abbrev chartLocalRing {x : GeometricPoint B S hS X}
 inside the residue field of the geometric point.  Its strict henselization is `𝒪_{X, x̄}`. -/
 noncomputable abbrev chartHenselizationTower {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) :
-    HenselizationTower ↥(chartLocalRing B S hS X V)
+    IsLocalRing.HenselizationTower ↥(chartLocalRing B S hS X V)
       (separableClosure (ResidueField ↥(chartLocalRing B S hS X V))
         (chartGeometricPoint V).residueField) :=
   geometricHenselizationTower (chartScheme V.chart) (chartGeometricPoint V)
@@ -230,3 +232,4 @@ noncomputable def chartStalkTensorEtaleLocalRing {x : GeometricPoint B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

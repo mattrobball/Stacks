@@ -29,9 +29,10 @@ of algebraic spaces over `S` built on the same big fppf site of schemes as `E`.
 * [Stacks Project, Tag 0DBV](https://stacks.math.columbia.edu/tag/0DBV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -44,8 +45,9 @@ theorem CategoryTheory.Covering.isCov_pushforward_eqToHom {C : Type*} [Category 
   simpa [PreZeroHypercover.pushforward] using hE
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fppf covering families of algebraic spaces satisfy the site axioms of Stacks 000X**:
 an isomorphism is flat, locally of finite presentation and surjective, and fppf coverings are
@@ -62,7 +64,7 @@ theorem isSite_isFppfCoveringFamily : IsSite (IsFppfCoveringFamily B S hS) := by
       Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.mpr
         ⟨PUnit.unit, pointsMap_surjective_of_isIso B S hS f.hom x⟩⟩
   · exact isFppfCovering_comp B S hS _ (fun i ↦ (𝒱 i).2.I₀) _ _ _ _ h𝒰
-      (fun i ↦ Covering.isCov_pushforward_eqToHom _ (𝒱 i).2 (h i) (h𝒱 i))
+      (fun i ↦ CategoryTheory.Covering.isCov_pushforward_eqToHom _ (𝒱 i).2 (h i) (h𝒱 i))
   · refine ⟨fun i ↦ AlgebraicSpaces.fiberProduct B S hS g (𝒰.2.f i),
       fun i ↦ ObjectProperty.homMk (pullback.snd g.hom (𝒰.2.f i).hom),
       fun i ↦ ObjectProperty.homMk (pullback.fst g.hom (𝒰.2.f i).hom),
@@ -72,8 +74,9 @@ theorem isSite_isFppfCoveringFamily : IsSite (IsFppfCoveringFamily B S hS) := by
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Stacks 000X for the fppf covering families of the algebraic spaces of a big étale site,
 with index sets in the universe used by big fppf sites of algebraic spaces. -/
@@ -114,3 +117,4 @@ theorem bigFppfSpaceSite_schemeSite (E : BigEtaleSpaceSite S) :
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

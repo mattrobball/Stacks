@@ -84,7 +84,7 @@ universe u v w
 
 namespace Stacks.LocalCohomology
 
-open CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 private theorem mem_annihilator_end_iff
     {R : Type u} [CommRing R] {C : Type v} [Category.{w} C]
@@ -432,7 +432,7 @@ lemma isGE_derivedSectionsWithSupportIn
   have : X.IsGE a := (DerivedCategory.Plus.isGE_ι_obj_iff X a).mp
     (by change K.IsGE a; infer_instance)
   have : EnoughInjectives (ModuleCat.{u} A) := ModuleCat.enoughInjectives A
-  have h := Functor.isGE_rightDerivedFunctorPlus_obj
+  have h := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj
     (sectionsWithSupportInFunctor.{u, u} A T) X a
   exact (DerivedCategory.isGE_iff _ a).mpr fun i hi =>
     (DerivedCategory.Plus.isZero_homology_of_isGE

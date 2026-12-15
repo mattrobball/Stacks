@@ -119,7 +119,7 @@ variable (Z : RingedSpace.{u, u})
 The derived tensor product is a bifunctor, so `x ⊗^𝐋 y` is the composite of a component of the
 natural transformation `- ⊗^𝐋 B` applied to `x` with the image of `y` under `A' ⊗^𝐋 -`, and both
 are invertible. -/
-theorem isIso_tensorMap {A A' B B' : DerivedCategory (Mod Z.sheaf)} (x : A ⟶ A') (y : B ⟶ B')
+theorem isIso_tensorMap {A A' B B' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (x : A ⟶ A') (y : B ⟶ B')
     (hx : IsIso x) (hy : IsIso y) : IsIso (tensorMap Z x y) := by
   have := hx
   have := hy
@@ -156,8 +156,8 @@ of Stacks 08I3, and the comparison
 
 of Stacks 0FXP on `W`.  The comparison is by definition the derived tensor product of the first
 two followed by the third. -/
-theorem isIso_boxSheafHomMap (K K' : DerivedCategory (Mod X.sheaf))
-    (M M' : DerivedCategory (Mod Y.sheaf))
+theorem isIso_boxSheafHomMap (K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf))
+    (M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf))
     (hpull : IsIso (pullbackSheafHomMap p K K'))
     (hpull' : IsIso (pullbackSheafHomMap q M M'))
     (htensor : IsIso (sheafHomTensorMap W ((derivedPullbackFunctor p).obj K)
@@ -179,8 +179,8 @@ is invertible as soon as the relative Künneth morphism of Stacks 0FLP is invert
 `Stacks.Cohomology.DerivedKunnethExt.boxSheafHomMap` is invertible; by
 `Stacks.Cohomology.DerivedKunnethExt.kunnethExtMap_eq` the Künneth morphism for Ext is the first
 followed by the direct image of the second. -/
-theorem isIso_kunnethExtMap (K K' : DerivedCategory (Mod X.sheaf))
-    (M M' : DerivedCategory (Mod Y.sheaf))
+theorem isIso_kunnethExtMap (K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf))
+    (M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf))
     (hkunneth : IsIso (Stacks.Cohomology.DerivedKunneth.kunnethMap a b p q f hp hq
       (sheafHomObj X K K') (sheafHomObj Y M M')))
     (hbox : IsIso (boxSheafHomMap p q K K' M M')) :
@@ -199,7 +199,7 @@ Stacks 0FLP is invertible at the two derived internal homs and the three compari
 Stacks 08I3 and Stacks 0FXP entering
 `Stacks.Cohomology.DerivedKunnethExt.boxSheafHomMap` are invertible. -/
 theorem isIso_kunnethExtMap_of_isIso_sheafHomComparisons
-    (K K' : DerivedCategory (Mod X.sheaf)) (M M' : DerivedCategory (Mod Y.sheaf))
+    (K K' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)) (M M' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf))
     (hkunneth : IsIso (Stacks.Cohomology.DerivedKunneth.kunnethMap a b p q f hp hq
       (sheafHomObj X K K') (sheafHomObj Y M M')))
     (hpull : IsIso (pullbackSheafHomMap p K K'))
@@ -240,9 +240,9 @@ theorem isIso_kunnethExtMap_cartesian (hW : IsPullback p q a b)
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
     (htor : AlgebraicGeometry.TorIndependent a b)
     (K K' : DerivedCategory X.Modules) (M M' : DerivedCategory Y.Modules)
-    (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
+    (hK : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (hK' : IsDQCoh (R := X.ringCatSheaf) K')
-    (hM : RingedSpace.IsPerfect (X := Y.toRingedSpace) M)
+    (hM : AlgebraicGeometry.RingedSpace.IsPerfect (X := Y.toRingedSpace) M)
     (hM' : IsDQCoh (R := Y.ringCatSheaf) M') :
     IsIso (kunnethExtMap a.toLRSHom.toShHom b.toLRSHom.toShHom p.toLRSHom.toShHom
       q.toLRSHom.toShHom (p ≫ a).toLRSHom.toShHom rfl (toShHom_isPullback_w a b p q hW)

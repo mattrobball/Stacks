@@ -57,11 +57,13 @@ source to the target.  In the geometry of Stacks 04I6 this says that the compari
 * [Stacks Project, Tag 00U9](https://stacks.math.columbia.edu/tag/00U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {R : Type u} [CommRing R] {n : ℕ} (P : Fin n → MvPolynomial (Fin n) R)
 
@@ -302,3 +304,4 @@ end Etale
 end MvPolynomial
 
 end
+end Stacks

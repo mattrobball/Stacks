@@ -42,11 +42,13 @@ complex of objects of `P`, hence K-flat (Stacks 06YQ), and K-flatness passes to 
 * [The Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A : Type*} [Category A] [Abelian A] [HasColimitsOfShape ℕ A]
   [HasExactColimitsOfShape ℕ A]
@@ -100,7 +102,7 @@ theorem exists_resolution_colimit_of_flat (G : CochainComplex A ℤ) :
     omega
   have h1 : Epi ((q (i.toNat + 1)).f i) := hepi (i.toNat + 1) i
   have h2 : Epi ((G.ιTruncLE ((i.toNat + 1 : ℕ) : ℤ)).f i) :=
-    G.epi_ιTruncLE_f_of_lt _ i hlt
+    (epi_ιTruncLE_f_of_lt G _ i hlt)
   have hfac : (c.ι.app (i.toNat + 1)).f i ≫ α.f i
       = (q (i.toNat + 1)).f i ≫ (G.ιTruncLE ((i.toNat + 1 : ℕ) : ℤ)).f i :=
     congrArg (fun φ ↦ φ.f i) (hα (i.toNat + 1))
@@ -160,3 +162,4 @@ theorem exists_kFlatResolution_of_flat (G : CochainComplex A ℤ) :
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

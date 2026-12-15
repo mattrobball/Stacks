@@ -58,9 +58,10 @@ the image of `u₀`, which is all the contradiction derived in Stacks 0G2K and 0
 * [Stacks Project, Tag 0CXU](https://stacks.math.columbia.edu/tag/0CXU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 
 /-! ### Extending a section of a smooth algebraic space across a first-order thickening -/
@@ -212,18 +213,18 @@ variable {C : Type*} [Category C] (F : Cᵒᵖ ⥤ Type u)
 
 /-- The arrow of the category attached to a presheaf of sets between two of its objects, over a
 morphism along which the second section restricts to the first. -/
-def elementsHom (a b : (presheafOfCategories (F ⋙ typeToCat)).obj) (g : a.base ⟶ b.base)
+def elementsHom (a b : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) (g : a.base ⟶ b.base)
     (h : F.map g.op b.fiber.as = a.fiber.as) : a ⟶ b :=
   ⟨g, Discrete.eqToHom' h.symm⟩
 
 /-- The base of `elementsHom F a b g h` is `g`. -/
 @[simp]
-lemma elementsHom_base (a b : (presheafOfCategories (F ⋙ typeToCat)).obj) (g : a.base ⟶ b.base)
+lemma elementsHom_base (a b : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) (g : a.base ⟶ b.base)
     (h : F.map g.op b.fiber.as = a.fiber.as) : (elementsHom F a b g h).base = g := rfl
 
 /-- An arrow of the category attached to a presheaf of sets restricts the section of its target
 to the section of its source. -/
-lemma map_fiber_of_hom {a b : (presheafOfCategories (F ⋙ typeToCat)).obj} (m : a ⟶ b) :
+lemma map_fiber_of_hom {a b : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj} (m : a ⟶ b) :
     F.map m.base.op b.fiber.as = a.fiber.as :=
   (Discrete.eq_of_hom m.fiber).symm
 
@@ -235,7 +236,7 @@ end Elements
 section Sections
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
   {U V : AlgebraicGeometry.BigFppfOver B S hS} {x : 𝒳.val.obj} {hx : 𝒳.val.p.obj x = U}
   {y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj}
   {F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u}
@@ -245,8 +246,8 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 abbrev BaseChangeProduct (U V : AlgebraicGeometry.BigFppfOver B S hS) (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x = U)
     (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj) :=
-  TwoFibreProductOver (Over.map V.hom) (Over.forget U) 𝒳.val.p y
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor
+  CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U) 𝒳.val.p y
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor
 
 variable {B S hS 𝒳}
 
@@ -259,7 +260,7 @@ lemma base_hom_obj (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
 /-- The base of the object of the 2-fibre product attached to a section of `F` is the base of
 that section. -/
 lemma inv_obj_x (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    (a : (presheafOfCategories (F ⋙ typeToCat)).obj) : (e.inv.functor.obj a).x = a.base :=
+    (a : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) : (e.inv.functor.obj a).x = a.base :=
   Functor.congr_obj e.inv.w a
 
 /-- The section of `F` attached to an object of the 2-fibre product. -/
@@ -288,7 +289,7 @@ lemma map_sectionOf (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
 
 /-- The base morphism of the image of an arrow of the category attached to `F`. -/
 lemma inv_map_a (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    {a b : (presheafOfCategories (F ⋙ typeToCat)).obj} (m : a ⟶ b) :
+    {a b : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj} (m : a ⟶ b) :
     (e.inv.functor.map m).a =
       eqToHom (inv_obj_x e a) ≫ m.base ≫ eqToHom (inv_obj_x e b).symm := by
   have h := Functor.congr_hom e.inv.w m
@@ -331,7 +332,7 @@ end Sections
 section ToFirst
 
 variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)}
   {U V : AlgebraicGeometry.BigFppfOver B S hS} {x : 𝒳.val.obj} {hx : 𝒳.val.p.obj x = U}
   {y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj}
   {F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u}
@@ -339,7 +340,7 @@ variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contai
 /-- The arrow of `𝒳` from the pullback of `y` to the base of an object of the 2-fibre product
 into `x`: the comparison isomorphism of the object followed by the chosen arrow to `x`. -/
 def toFirst (Q : BaseChangeProduct B S hS 𝒳 U V x hx y) : y.obj Q.x ⟶ x :=
-  Q.iso.hom ≫ (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ Q.y).φ
+  Q.iso.hom ≫ (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ Q.y).φ
 
 /-- The arrows to `x` are compatible with arrows of the 2-fibre product. -/
 lemma map_a_toFirst {Q Q' : BaseChangeProduct B S hS 𝒳 U V x hx y} (g : Q ⟶ Q') :
@@ -349,7 +350,7 @@ lemma map_a_toFirst {Q Q' : BaseChangeProduct B S hS 𝒳 U V x hx y} (g : Q ⟶
   rw [← Category.assoc, hw, Category.assoc]
   congr 1
   exact Functor.IsStronglyCartesian.fac 𝒳.val.p Q'.y.hom
-    (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ Q'.y).φ
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ Q'.y).φ
     (Over.w g.b).symm _
 
 /-- The arrow to `x` attached to a section of `F`. -/
@@ -364,7 +365,7 @@ lemma map_toFirstOf (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
     {T D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property} (g : T ⟶
         D) (z : F.obj (op D)) :
     y.map g ≫ toFirstOf e z = toFirstOf e (F.map g.op z) := by
-  let m : (⟨T, ⟨F.map g.op z⟩⟩ : (presheafOfCategories (F ⋙ typeToCat)).obj) ⟶ ⟨D, ⟨z⟩⟩ :=
+  let m : (⟨T, ⟨F.map g.op z⟩⟩ : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) ⟶ ⟨D, ⟨z⟩⟩ :=
     elementsHom F _ _ g rfl
   have h := map_a_toFirst (e.inv.functor.map m)
   rw [inv_map_a] at h
@@ -418,7 +419,7 @@ end ToFirst
 section FromArrows
 
 variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)}
   {U V : AlgebraicGeometry.BigFppfOver B S hS} {x : 𝒳.val.obj} (hx : 𝒳.val.p.obj x = U)
   {ξ : 𝒳.val.obj} (hξ : 𝒳.val.p.obj ξ = V)
 
@@ -426,27 +427,27 @@ variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contai
 `V`. -/
 abbrev yonedaSlice : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj :=
   Over.iteratedSliceBackward V ⋙
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩).toFunctor
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩).toFunctor
 
 /-- The 2-Yoneda morphism of `ξ` lies over the slice functor. -/
 lemma yonedaSlice_comp : yonedaSlice hξ ⋙ 𝒳.val.p = Over.map V.hom := by
   change Over.iteratedSliceBackward V ⋙
-    ((Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩).toFunctor ⋙
+    ((CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩).toFunctor ⋙
       𝒳.val.p) = _
-  rw [show (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩).toFunctor ⋙
-      𝒳.val.p = Over.forget V from Functor.TwoYoneda.liftFunctor_w _ _ _ _]
+  rw [show (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩).toFunctor ⋙
+      𝒳.val.p = Over.forget V from CategoryTheory.Functor.TwoYoneda.liftFunctor_w _ _ _ _]
   rfl
 
 /-- The chosen arrow from the pullback of `ξ` to an object of the site of `V` into `ξ`. -/
 abbrev toSecond (D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property) :
     (yonedaSlice hξ).obj D ⟶ ξ :=
-  (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩
+  (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩
     ((Over.iteratedSliceBackward V).obj D)).φ
 
 /-- The chosen arrow `toSecond hξ D` into `ξ` is strongly cartesian. -/
 instance (D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property) :
     𝒳.val.p.IsStronglyCartesian ((Over.iteratedSliceBackward V).obj D).hom (toSecond hξ D) :=
-  (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩
+  (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩
     ((Over.iteratedSliceBackward V).obj D)).isStronglyCartesian
 
 /-- The chosen arrows into `ξ` are compatible with the 2-Yoneda morphism. -/
@@ -477,7 +478,7 @@ lemma map_toSecond_eq (D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.pro
       eqToHom (Functor.congr_obj (yonedaSlice_comp hξ) D) ≫
         ((Over.iteratedSliceBackward V).obj D).hom ≫ eqToHom hξ.symm := by
   have : 𝒳.val.p.IsHomLift ((Over.iteratedSliceBackward V).obj D).hom (toSecond hξ D) :=
-    (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩
       ((Over.iteratedSliceBackward V).obj D)).isStronglyCartesian.toIsHomLift
   exact IsHomLift.fac' 𝒳.val.p ((Over.iteratedSliceBackward V).obj D).hom (toSecond hξ D)
 
@@ -534,23 +535,23 @@ abbrev overOf {z : 𝒳.val.obj} (d : z ⟶ x) (d' : z ⟶ ξ) : Over U :=
 
 /-- The chosen arrow into `x` from the chosen pullback along an object of `Over U`. -/
 abbrev liftArrow (R : Over U) :
-    (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ R).y ⟶ x :=
-  (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ R).φ
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ R).y ⟶ x :=
+  (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩ R).φ
 
 /-- The chosen arrow into `x` lies over the structure morphism of the object of `Over U`. -/
 lemma map_liftArrow (R : Over U) :
     𝒳.val.p.map (liftArrow hx R) =
-      eqToHom (Functor.congr_obj (Functor.TwoYoneda.liftFunctor_w 𝒳.val.p
+      eqToHom (Functor.congr_obj (CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒳.val.p
         𝒳.isFiberedInGroupoids U ⟨x, hx⟩) R) ≫ R.hom ≫ eqToHom hx.symm := by
   have : 𝒳.val.p.IsHomLift R.hom (liftArrow hx R) :=
-    (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
       R).isStronglyCartesian.toIsHomLift
   exact IsHomLift.fac' 𝒳.val.p R.hom (liftArrow hx R)
 
 /-- The image of the chosen arrow `liftArrow hx (overOf hx hξ d d')` into `x`, preceded by an
 `eqToHom`, is the image of `d`. -/
 lemma toLift_aux {z : 𝒳.val.obj} (d : z ⟶ x) (d' : z ⟶ ξ) :
-    eqToHom ((map_siteOverOf hξ d').symm.trans (Functor.congr_obj (Functor.TwoYoneda.liftFunctor_w
+    eqToHom ((map_siteOverOf hξ d').symm.trans (Functor.congr_obj (CategoryTheory.Functor.TwoYoneda.liftFunctor_w
         𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩) (overOf hx hξ d d')).symm) ≫
       𝒳.val.p.map (liftArrow hx (overOf hx hξ d d')) = 𝒳.val.p.map d := by
   rw [map_liftArrow]
@@ -559,7 +560,7 @@ lemma toLift_aux {z : 𝒳.val.obj} (d : z ⟶ x) (d' : z ⟶ ξ) :
 /-- The comparison arrow from `z` to the chosen pullback of `x` along the morphism underlying
 `d : z ⟶ x`. -/
 def toLift {z : 𝒳.val.obj} (d : z ⟶ x) (d' : z ⟶ ξ) :
-    z ⟶ (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
+    z ⟶ (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
       (overOf hx hξ d d')).y :=
   (𝒳.isFiberedInGroupoids.unique_lift (liftArrow hx (overOf hx hξ d d')) d _
     (toLift_aux hx hξ d d')).exists.choose
@@ -567,7 +568,7 @@ def toLift {z : 𝒳.val.obj} (d : z ⟶ x) (d' : z ⟶ ξ) :
 /-- `toLift hx hξ d d'` lies over an `eqToHom`. -/
 lemma map_toLift {z : 𝒳.val.obj} (d : z ⟶ x) (d' : z ⟶ ξ) :
     𝒳.val.p.map (toLift hx hξ d d') = eqToHom ((map_siteOverOf hξ d').symm.trans
-      (Functor.congr_obj (Functor.TwoYoneda.liftFunctor_w 𝒳.val.p 𝒳.isFiberedInGroupoids U
+      (Functor.congr_obj (CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒳.val.p 𝒳.isFiberedInGroupoids U
         ⟨x, hx⟩) (overOf hx hξ d d')).symm) :=
   (𝒳.isFiberedInGroupoids.unique_lift (liftArrow hx (overOf hx hξ d d')) d _
     (toLift_aux hx hξ d d')).exists.choose_spec.1
@@ -600,7 +601,7 @@ def objOfArrows {z : 𝒳.val.obj} (d : z ⟶ x) (d' : z ⟶ ξ) :
   vertical := by
     change 𝒳.val.p.IsHomLift _ (inv (toYonedaSlice hξ d') ≫ toLift hx hξ d d')
     apply IsHomLift.of_fac' 𝒳.val.p _ _ (Functor.congr_obj (yonedaSlice_comp hξ) _)
-      (Functor.congr_obj (Functor.TwoYoneda.liftFunctor_w 𝒳.val.p 𝒳.isFiberedInGroupoids U
+      (Functor.congr_obj (CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒳.val.p 𝒳.isFiberedInGroupoids U
         ⟨x, hx⟩) (overOf hx hξ d d'))
     simp [map_toYonedaSlice, map_toLift]
 
@@ -637,7 +638,7 @@ end FromArrows
 section LocalRetraction
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
 
 /-- Arrows of `𝒳` into the source of an arrow whose underlying morphism of schemes is a
 monomorphism are determined by their composites with it. -/
@@ -681,7 +682,7 @@ theorem exists_localRetraction_of_isVersalAt [IsLocallyNoetherian S]
         (G : (AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
         AlgebraicGeometry.IsAlgebraicSpace B T.left.obj T.left.property G →
         Nonempty (G ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+          ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
             uliftFunctor.{u, v}) →
         AlgebraicGeometry.Space.IsLocallyOfFiniteType B T.left.obj T.left.property
           (terminal.from G : G ⟶
@@ -706,13 +707,13 @@ theorem exists_localRetraction_of_isVersalAt [IsLocallyNoetherian S]
       ∀ (z' : 𝒳.val.obj) (t' : z' ⟶ x) (s' : z' ⟶ w), t' ≫ r = s' ≫ cw → s' ≫ β = t' := by
   classical
   let p := 𝒳.val.p
-  have hp : p.IsFiberedInGroupoids := 𝒳.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.isFiberedInGroupoids
   let VS := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let U := p.obj x
   let U' := p.obj ξ
   let y := yonedaSlice (𝒳 := 𝒳) (rfl : p.obj ξ = U')
   have hy : y ⋙ p = Over.map U'.hom := yonedaSlice_comp (𝒳 := 𝒳) rfl
-  let f := Functor.TwoYoneda.liftBased p hp U ⟨x, rfl⟩
+  let f := CategoryTheory.Functor.TwoYoneda.liftBased p hp U ⟨x, rfl⟩
   have hrep : AlgebraicGeometry.IsRepresentableByAlgebraicSpaces B S hS f :=
     (AlgebraicGeometry.Stack.isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes
       B S hS 𝒳).mp
@@ -763,11 +764,11 @@ theorem exists_localRetraction_of_isVersalAt [IsLocallyNoetherian S]
     rw [hbase]
     exact MorphismProperty.comp_mem @LocallyOfFiniteType _ _ hu₀.1
       ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mp hfin).2
-  have hzu : let : Category (TwoFibreProductOver (Over.map U'.hom)
+  have hzu : let : Category (CategoryTheory.TwoFibreProductOver (Over.map U'.hom)
         (Over.forget U) 𝒳.val.p y
-        (Functor.TwoYoneda.liftBased 𝒳.val.p
+        (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
           𝒳.isFiberedInGroupoids U ⟨x, rfl⟩).toFunctor) :=
-            TwoFibreProductOver.instCategory
+            CategoryTheory.TwoFibreProductOver.instCategory
       let P := e.inv.functor.obj ⟨z₀.siteObject, Discrete.mk z₀.value⟩
       ∃ hP : P.x = z₀.siteObject,
         (B.inclusion.map
@@ -842,3 +843,4 @@ end LocalRetraction
 end Deformation.Artin.BaseChange
 
 end
+end Stacks

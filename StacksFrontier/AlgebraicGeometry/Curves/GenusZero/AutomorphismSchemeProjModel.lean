@@ -29,11 +29,13 @@ projective line is isomorphic to this model over `Spec k`
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.GenusZero
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -41,13 +43,14 @@ variable (k : Type u) [Field k]
 three**, `ℙ¹_{Spec k}` being projective space over `Spec k` by base change from the integers:
 the automorphism functor of `X` is representable, and every scheme representing it has
 dimension three. -/
-theorem autScheme_topologicalKrullDim_eq_three_of_iso_projectiveSpaceOver {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k))
-    (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) :
-    (∃ G : Over (Spec (.of k)), Nonempty ((Scheme.autFunctor (Over.mk f)).RepresentableBy G)) ∧
-      ∀ G : Over (Spec (.of k)), (Scheme.autFunctor (Over.mk f)).RepresentableBy G →
+theorem autScheme_topologicalKrullDim_eq_three_of_iso_projectiveSpaceOver {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))) :
+    (∃ G : Over (AlgebraicGeometry.Spec (.of k)), Nonempty ((Scheme.autFunctor (Over.mk f)).RepresentableBy G)) ∧
+      ∀ G : Over (AlgebraicGeometry.Spec (.of k)), (Scheme.autFunctor (Over.mk f)).RepresentableBy G →
         topologicalKrullDim G.left = 3 :=
   autScheme_topologicalKrullDim_eq_three_of_iso_projectiveLine k f
     (e ≪≫ (projectiveLineOverIsoProjectiveSpaceOver k).symm)
 
 end AlgebraicGeometry.GenusZero
+end Stacks

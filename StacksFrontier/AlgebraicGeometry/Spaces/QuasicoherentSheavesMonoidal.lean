@@ -80,18 +80,20 @@ constructs a functor between those.
 * [Stacks Project, Tag 03G9](https://stacks.math.columbia.edu/tag/03G9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
   modulesSymmetricCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Quasi-coherence on the small étale site contains the tensor unit.**  The unit of
@@ -102,7 +104,7 @@ theorem containsUnit_isQuasicoherentOnSite :
     ObjectProperty.ContainsUnit
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) where
-  prop_unit := SheafOfModules.isQuasicoherentOnSite_unit _
+  prop_unit := Root.SheafOfModules.isQuasicoherentOnSite_unit _
 
 attribute [local instance] AlgebraicGeometry.Space.containsUnit_isQuasicoherentOnSite
 
@@ -176,3 +178,4 @@ noncomputable def quasicoherentSheavesSymmetricCategory :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -95,11 +95,13 @@ is the implication (2) to (1) of that lemma.
 * [Stacks Project, Tag 0AQT](https://stacks.math.columbia.edu/tag/0AQT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -113,7 +115,7 @@ The source defines the notion for a morphism of locally Noetherian formal algebr
 is locally of finite type. The predicate drops those standing hypotheses and asks for the same
 lifting condition for any morphism of fppf sheaves. Under them it is the source's definition. -/
 @[stacks 0AQQ]
-abbrev IsRigSurjective (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsRigSurjective (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [IsLinearTopology R R],
@@ -135,7 +137,7 @@ rig-surjective, then so is its second factor: a lift of an adic point of the fin
 the initial source is, after composition with the first factor, a lift to the intermediate
 space. -/
 @[stacks 0AQT]
-theorem IsRigSurjective.of_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem IsRigSurjective.of_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hgf : IsRigSurjective B S hS (f ≫ g)) :
     IsRigSurjective B S hS g := by
@@ -168,7 +170,7 @@ Adicness of the intermediate lift is `hcancel`, which is **Stacks 0AQ0** for the
 applied to the composite made representable by `hformalSpectrumMap`, which is **Stacks 0AN5**,
 (3) implies (1); neither is available in this library. -/
 @[stacks 0AQR "assuming Stacks 0AN5 and, for the second factor, Stacks 0AQ0"]
-theorem IsRigSurjective.comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem IsRigSurjective.comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : IsLocallyOfFiniteType B S hS f) (hg : IsLocallyOfFiniteType B S hS g)
     (hformalSpectrumMap : ∀ (A₁ A₂ : Type u) [CommRing A₁] [TopologicalSpace A₁]
@@ -233,3 +235,4 @@ theorem IsRigSurjective.comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

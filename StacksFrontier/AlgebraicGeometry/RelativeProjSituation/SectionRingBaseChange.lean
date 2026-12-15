@@ -86,8 +86,8 @@ variable {s s' : Situation.{u}} (g : s'.base ⟶ s.base)
 private theorem map_pullbackSection_homOfLE (M : s.base.Modules) (W : s.base.Opens)
     (W' : s'.base.Opens) (h : W' ≤ g ⁻¹ᵁ W) (a : M.val.obj (op W)) :
     ((Scheme.Modules.pullback g).obj M).val.map (homOfLE h).op
-        (Scheme.Modules.pullbackSection g M W (g ⁻¹ᵁ W) le_rfl a) =
-      Scheme.Modules.pullbackSection g M W W' h a :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g M W (g ⁻¹ᵁ W) le_rfl a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g M W W' h a :=
   Stacks.AlgebraicGeometry.ModuleLimits.pullbackSection_shrink g M W (g ⁻¹ᵁ W) W' le_rfl h h a
 
 /-- **Pulling back a product of homogeneous sections.** Pulling sections back from `W` to an open
@@ -95,15 +95,15 @@ private theorem map_pullbackSection_homOfLE (M : s.base.Modules) (W : s.base.Ope
 public theorem pullbackSection_algebra_mul (i j : ℤ) (W : s.base.Opens) (W' : s'.base.Opens)
     (h : W' ≤ g ⁻¹ᵁ W) (a : (s.algebra.piece i).val.obj (op W))
     (b : (s.algebra.piece j).val.obj (op W)) :
-    Scheme.Modules.pullbackSection g (s.algebra.piece (i + j)) W W' h
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece (i + j)) W W' h
         ((s.algebra.mul i j).app (op W) a b) =
       ((Stacks.Conormal.gradedPullback g s.algebra).mul i j).app (op W')
-        (Scheme.Modules.pullbackSection g (s.algebra.piece i) W W' h a)
-        (Scheme.Modules.pullbackSection g (s.algebra.piece j) W W' h b) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece i) W W' h a)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece j) W W' h b) := by
   have h1 := Stacks.Conormal.gradedPullback_mul_pullbackSection g s.algebra i j W a b
   have h2 := ((Stacks.Conormal.gradedPullback g s.algebra).mul i j).naturality (homOfLE h).op
-      (Scheme.Modules.pullbackSection g (s.algebra.piece i) W (g ⁻¹ᵁ W) le_rfl a)
-      (Scheme.Modules.pullbackSection g (s.algebra.piece j) W (g ⁻¹ᵁ W) le_rfl b)
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece i) W (g ⁻¹ᵁ W) le_rfl a)
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece j) W (g ⁻¹ᵁ W) le_rfl b)
   rw [h1] at h2
   rwa [← map_pullbackSection_homOfLE g (s.algebra.piece (i + j)) W W' h,
     ← map_pullbackSection_homOfLE g (s.algebra.piece i) W W' h,
@@ -113,7 +113,7 @@ public theorem pullbackSection_algebra_mul (i j : ℤ) (W : s.base.Opens) (W' : 
 unit of the graded algebra to the unit of its pullback. -/
 public theorem pullbackSection_algebra_one (W : s.base.Opens) (W' : s'.base.Opens)
     (h : W' ≤ g ⁻¹ᵁ W) :
-    Scheme.Modules.pullbackSection g (s.algebra.piece 0) W W' h (s.algebra.one.eval (op W)) =
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece 0) W W' h (s.algebra.one.eval (op W)) =
       (Stacks.Conormal.gradedPullback g s.algebra).one.eval (op W') := by
   rw [← map_pullbackSection_homOfLE g (s.algebra.piece 0) W W' h,
     ← Stacks.Conormal.gradedPullback_one_eval g s.algebra W]
@@ -141,7 +141,7 @@ public theorem pieceSectionHom_apply (n : ℕ) (W : s.base.Opens) (W' : s'.base.
     (h : W' ≤ g ⁻¹ᵁ W) (a : s.sectionPieces W n) :
     pieceSectionHom g Φ n W W' h a =
       (Φ.app (n : ℤ)).val.app (op W')
-        (Scheme.Modules.pullbackSection g (s.algebra.piece (n : ℤ)) W W' h a) := rfl
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece (n : ℤ)) W W' h a) := rfl
 
 /-- **The degreewise components are multiplicative.** -/
 public theorem pieceSectionHom_mul (n m : ℕ) (W : s.base.Opens) (W' : s'.base.Opens)

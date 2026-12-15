@@ -104,8 +104,8 @@ variable {X Y Z : Scheme.{u}}
 monomorphism in both directions, so Stacks 05AE applies twice. -/
 theorem associatedPoints_congr {F G : X.Modules} (e : F ≅ G) :
     associatedPoints F = associatedPoints G :=
-  Set.Subset.antisymm (associatedPoints_subset_of_mono e.hom)
-    (associatedPoints_subset_of_mono e.inv)
+  Set.Subset.antisymm (AlgebraicGeometry.associatedPoints_subset_of_mono e.hom)
+    (AlgebraicGeometry.associatedPoints_subset_of_mono e.inv)
 
 /-- The associated points of the pullback of a module along a composite `a ≫ b` are those of
 the pullback along `b` followed by the pullback along `a`. -/
@@ -138,11 +138,11 @@ stalks. -/
 theorem associatedPoints_fiber_baseChange [SurjectiveOnStalks g] :
     associatedPoints ((Scheme.Modules.pullback ((pullback.snd f g).fiberι z)).obj
         ((Scheme.Modules.pullback (pullback.fst f g)).obj F)) =
-      baseChangeFiberMap f g z ⁻¹'
+      AlgebraicGeometry.baseChangeFiberMap f g z ⁻¹'
         associatedPoints ((Scheme.Modules.pullback (f.fiberι (g z))).obj F) := by
-  rw [associatedPoints_pullback_comp, ← baseChangeFiberMap_comp_fiberι,
+  rw [associatedPoints_pullback_comp, ← AlgebraicGeometry.baseChangeFiberMap_comp_fiberι,
     ← associatedPoints_pullback_comp]
-  exact associatedPoints_pullback_of_iso (asIso (baseChangeFiberMap f g z)) _
+  exact associatedPoints_pullback_of_iso (asIso (AlgebraicGeometry.baseChangeFiberMap f g z)) _
 
 /-- **Stacks Project, Tag 05KQ, for a base change that is surjective on stalks.** For
 `g : Y' ⟶ Y` surjective on stalks, all associated points of the fibre at `z` of the pullback of
@@ -161,8 +161,8 @@ theorem associatedPoints_fiber_subset_iff_baseChange [SurjectiveOnStalks g] :
   rw [associatedPoints_fiber_baseChange f g F z,
     show ((pullback.fst f g ⁻¹ᵁ U : (pullback f g).Opens) : Set ↥(pullback f g)) =
       pullback.fst f g ⁻¹' (U : Set X) from rfl,
-    preimage_baseChangeFiberMap_eq f g z U]
-  exact (surjective_of_isIso (baseChangeFiberMap f g z)).preimage_subset_preimage_iff
+    AlgebraicGeometry.preimage_baseChangeFiberMap_eq f g z U]
+  exact (surjective_of_isIso (AlgebraicGeometry.baseChangeFiberMap f g z)).preimage_subset_preimage_iff
 
 /-- The fibrewise containment locus of the base change of `(f, F, U)` along a morphism `g` that
 is surjective on stalks is the inverse image under `g` of the fibrewise containment locus of

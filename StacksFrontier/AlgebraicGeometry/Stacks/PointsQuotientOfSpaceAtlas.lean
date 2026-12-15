@@ -41,15 +41,17 @@ of points, not the quotient stack `[U/R]`.
 * [Stacks Project, Tag 04XK](https://stacks.math.columbia.edu/tag/04XK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The points of an algebraic space over `S` are the points of the algebraic stack it defines:
 the canonical map of the tautological chart is bijective. -/
@@ -85,7 +87,7 @@ theorem range_prod_pointsMapToSpace_eq
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {𝒳 : AlgebraicStacks.{u, w} B S hS}
     {p : algebraicSpaceStack.{u, w} B S hS F hF ⟶ 𝒳}
-    (P : Bicategory.TwoCommSq p p) (hP : Bicategory.IsTwoFibreProduct P) :
+    (P : CategoryTheory.Bicategory.TwoCommSq p p) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     Set.range (fun r : AlgebraicStacks.points B S hS P.pt =>
         (pointsMapToSpace B S hS hF P.fst r, pointsMapToSpace B S hS hF P.snd r)) =
       {q : Space.points B S hS F × Space.points B S hS F |
@@ -114,8 +116,8 @@ theorem equivalence_mem_range_prod_pointsMapToSpace
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {𝒳 : AlgebraicStacks.{u, w} B S hS}
     {p : algebraicSpaceStack.{u, w} B S hS F hF ⟶ 𝒳}
-    (P : Bicategory.TwoCommSq p p) (hP : Bicategory.IsTwoFibreProduct P) :
-    Equivalence (fun x y : Space.points B S hS F =>
+    (P : CategoryTheory.Bicategory.TwoCommSq p p) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
+    _root_.Equivalence (fun x y : Space.points B S hS F =>
       (x, y) ∈ Set.range (fun r : AlgebraicStacks.points B S hS P.pt =>
         (pointsMapToSpace B S hS hF P.fst r, pointsMapToSpace B S hS hF P.snd r))) := by
   rw [range_prod_pointsMapToSpace_eq B S hS hF P hP]
@@ -130,7 +132,7 @@ noncomputable def spacePointsQuotientEquiv
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (p : algebraicSpaceStack.{u, w} B S hS F hF ⟶ 𝒳) (hsurj : IsSurjective B S hS p) :
-    Quotient (Setoid.ker (spacePointMap B S hS F 𝒳.val p.hom.hom)) ≃
+    _root_.Quotient (Setoid.ker (spacePointMap B S hS F 𝒳.val p.hom.hom)) ≃
       AlgebraicStacks.points B S hS 𝒳 :=
   Setoid.quotientKerEquivOfSurjective _ (by
     rw [spacePointMap_eq_pointsMap_comp_spacePointsEquiv B S hS hF p]
@@ -150,3 +152,4 @@ theorem spacePointsQuotientEquiv_mk
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

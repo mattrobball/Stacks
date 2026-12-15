@@ -40,9 +40,10 @@ and Stacks 06HL turns smoothness into a power series structure. The dimension is
 * [Stacks Project, Tag 0DR3](https://stacks.math.columbia.edu/tag/0DR3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u v w u₃ v₃
 
@@ -113,3 +114,4 @@ theorem exists_ringKrullDim_isomorphismRing_eq_add
 end Deformation
 
 end
+end Stacks

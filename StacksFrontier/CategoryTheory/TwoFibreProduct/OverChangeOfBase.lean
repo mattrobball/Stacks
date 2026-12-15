@@ -81,15 +81,17 @@ the verticality check free of `inv`.
 * [Stacks Project, Tag 050H](https://stacks.math.columbia.edu/tag/050H)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒵 : Type u₄} [Category.{v₄} 𝒵]
-  {𝒯 : Type u₅} [Category.{v₅} 𝒯]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒵 : Type u₄} [CategoryTheory.Category.{v₄} 𝒵]
+  {𝒯 : Type u₅} [CategoryTheory.Category.{v₅} 𝒯]
 variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒵 : 𝒵 ⥤ 𝒞) (p𝒯 : 𝒯 ⥤ 𝒞)
   (F : 𝒳 ⥤ 𝒵) (G : 𝒴 ⥤ 𝒵) (H : 𝒵 ⥤ 𝒯)
 
@@ -102,8 +104,8 @@ def mapCospan (hF : F ⋙ p𝒵 = p𝒳) (hG : G ⋙ p𝒵 = p𝒴) :
     { base := P.base
       x := F.obj P.x
       y := G.obj P.y
-      hx := (Functor.congr_obj hF P.x).trans P.hx
-      hy := (Functor.congr_obj hG P.y).trans P.hy
+      hx := (CategoryTheory.Functor.congr_obj hF P.x).trans P.hx
+      hy := (CategoryTheory.Functor.congr_obj hG P.y).trans P.hy
       iso := P.iso
       vertical := P.vertical }
   map φ := by
@@ -115,7 +117,7 @@ def mapCospan (hF : F ⋙ p𝒵 = p𝒳) (hG : G ⋙ p𝒵 = p𝒴) :
         b := G.map φ.b
         ha := Functor.isHomLift_map_of_comp_eq hF φ.hbase φ.a
         hb := Functor.isHomLift_map_of_comp_eq hG φ.hbase φ.b
-        w := by simpa only [Functor.comp_map] using φ.w }
+        w := by simpa only [CategoryTheory.Functor.comp_map] using φ.w }
   map_id _ := by apply Hom.ext' <;> simp
   map_comp _ _ := by apply Hom.ext' <;> simp
 
@@ -131,25 +133,25 @@ noncomputable def diagonalObjIsoMapCospan (hF : F ⋙ p𝒵 = p𝒳) (hG : G ⋙
   set Q := (mapCospan p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG).obj
     ((mapBase (pT := p𝒳) (p𝒜 := p𝒴) F G H hH).obj P)
   let φ := homDiagonal hH Q P.iso.hom rfl
-  haveI : IsIso φ.hbase := by
-    change IsIso (eqToHom Q.hx)
+  haveI : CategoryTheory.IsIso φ.hbase := by
+    change CategoryTheory.IsIso (CategoryTheory.eqToHom Q.hx)
     infer_instance
-  haveI : IsIso φ.a := by
-    change IsIso (𝟙 _)
+  haveI : CategoryTheory.IsIso φ.a := by
+    change CategoryTheory.IsIso (𝟙 _)
     infer_instance
-  haveI : IsIso φ.b := by
-    change IsIso P.iso.hom
+  haveI : CategoryTheory.IsIso φ.b := by
+    change CategoryTheory.IsIso P.iso.hom
     infer_instance
   letI := isIso_of_components φ
-  let e := asIso φ
+  let e := CategoryTheory.asIso φ
   have ha : e.inv.a = 𝟙 _ := by
     have he := congrArg Hom.a e.hom_inv_id
     change 𝟙 _ ≫ e.inv.a = 𝟙 _ at he
-    exact (Category.id_comp _).symm.trans he
+    exact (CategoryTheory.Category.id_comp _).symm.trans he
   have hb : e.inv.b = P.iso.inv := by
     have he := congrArg Hom.b e.hom_inv_id
     change P.iso.hom ≫ e.inv.b = 𝟙 _ at he
-    exact (cancel_epi P.iso.hom).mp (he.trans P.iso.hom_inv_id.symm)
+    exact (CategoryTheory.cancel_epi P.iso.hom).mp (he.trans P.iso.hom_inv_id.symm)
   exact
     { hom := φ
       inv :=
@@ -159,8 +161,8 @@ noncomputable def diagonalObjIsoMapCospan (hF : F ⋙ p𝒵 = p𝒳) (hG : G ⋙
           ha := by rw [← ha]; exact e.inv.ha
           hb := by rw [← hb]; exact e.inv.hb
           w := by rw [← ha, ← hb]; exact e.inv.w }
-      hom_inv_id := Hom.ext' (Category.id_comp _) P.iso.hom_inv_id
-      inv_hom_id := Hom.ext' (Category.id_comp _) P.iso.inv_hom_id }
+      hom_inv_id := Hom.ext' (CategoryTheory.Category.id_comp _) P.iso.hom_inv_id
+      inv_hom_id := Hom.ext' (CategoryTheory.Category.id_comp _) P.iso.inv_hom_id }
 
 /-- **The comparison functor is a base change of the relative diagonal of `H`.** The square
 
@@ -178,7 +180,7 @@ noncomputable def fstCompFCompDiagonalIso (hF : F ⋙ p𝒵 = p𝒳) (hG : G ⋙
     (hH : H ⋙ p𝒯 = p𝒵) :
     fst p𝒳 p𝒴 p𝒵 F G ⋙ F ⋙ diagonal hH ≅
       mapBase (pT := p𝒳) (p𝒜 := p𝒴) F G H hH ⋙ mapCospan p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG := by
-  refine NatIso.ofComponents (diagonalObjIsoMapCospan p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH) ?_
+  refine CategoryTheory.NatIso.ofComponents (diagonalObjIsoMapCospan p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH) ?_
   intro P P' φ
   apply Hom.ext'
   · change F.map φ.a ≫ 𝟙 _ = 𝟙 _ ≫ F.map φ.a
@@ -260,25 +262,25 @@ fibred in groupoids of Stacks 02XS — can feed in its own square after unfoldin
 underlying natural isomorphism. -/
 
 /-- An elementary cancellation: from `ψ ≫ s = e₁` one gets `s ≫ e₁⁻¹ = ψ⁻¹`. -/
-lemma iso_cancel_leg {D : Type u₆} [Category.{v₆} D] {A₁ A₂ C : D} (e₁ : A₁ ≅ A₂) (s : C ≅ A₂)
+lemma iso_cancel_leg {D : Type u₆} [CategoryTheory.Category.{v₆} D] {A₁ A₂ C : D} (e₁ : A₁ ≅ A₂) (s : C ≅ A₂)
     (ψ : A₁ ≅ C) (hca : ψ.hom ≫ s.hom = e₁.hom) : s.hom ≫ e₁.inv = ψ.inv := by
-  rwa [Iso.comp_inv_eq, Iso.eq_inv_comp]
+  rwa [CategoryTheory.Iso.comp_inv_eq, CategoryTheory.Iso.eq_inv_comp]
 
 /-- An elementary cancellation: from `ψ ≫ s = e₁` and `τ ≫ s = e₂ ≫ gIso⁻¹` one gets
 `e₁⁻¹ ≫ ψ ≫ τ⁻¹ = gIso ≫ e₂⁻¹`. This is the computation that identifies the comparison
 isomorphism of a factorisation with the one the mediating 1-morphism carries. -/
-lemma iso_cancel_fst_leg {D : Type u₆} [Category.{v₆} D] {A₁ A₂ B₁ B₂ C : D} (e₁ : A₁ ≅ A₂)
+lemma iso_cancel_fst_leg {D : Type u₆} [CategoryTheory.Category.{v₆} D] {A₁ A₂ B₁ B₂ C : D} (e₁ : A₁ ≅ A₂)
     (e₂ : B₁ ≅ B₂) (τ : B₁ ≅ C) (s : C ≅ A₂) (gIso : A₂ ≅ B₂) (ψ : A₁ ⟶ C)
     (hca : ψ ≫ s.hom = e₁.hom) (hcb : τ.hom ≫ s.hom = e₂.hom ≫ gIso.inv) :
     e₁.inv ≫ ψ ≫ τ.inv = gIso.hom ≫ e₂.inv := by
   have h1 : e₁.inv ≫ ψ = s.inv := by
-    rw [Iso.inv_comp_eq, ← hca, Category.assoc, s.hom_inv_id, Category.comp_id]
+    rw [CategoryTheory.Iso.inv_comp_eq, ← hca, CategoryTheory.Category.assoc, s.hom_inv_id, CategoryTheory.Category.comp_id]
   have key : τ.hom ≫ s.hom ≫ gIso.hom ≫ e₂.inv = 𝟙 B₁ := by
-    rw [← Category.assoc, hcb]
+    rw [← CategoryTheory.Category.assoc, hcb]
     simp
   have h2 : s.hom ≫ gIso.hom ≫ e₂.inv = τ.inv := by
-    simpa only [Iso.inv_hom_id_assoc, Category.comp_id] using congrArg (τ.inv ≫ ·) key
-  rw [← Category.assoc, h1, ← h2, Iso.inv_hom_id_assoc]
+    simpa only [CategoryTheory.Iso.inv_hom_id_assoc, CategoryTheory.Category.comp_id] using congrArg (τ.inv ≫ ·) key
+  rw [← CategoryTheory.Category.assoc, h1, ← h2, CategoryTheory.Iso.inv_hom_id_assoc]
 
 -- The square's two legs are built from `fst`, `snd` and `structureFunctor` of three different
 -- 2-fibre products, and the comparison isomorphism of an object of one of them is defeq to that
@@ -291,38 +293,38 @@ identities: it reduces to the equality of the two comparison isomorphisms. State
 functors, which is what lets the two `Functor.map_id`s be used — at the composite functors
 `F ⋙ H` and `G ⋙ H` that the 2-fibre product over `𝒯` is taken along, they are not available to
 `simp`. -/
-lemma map_refl_comp_eq_comp_map_refl {𝒜 : Type*} [Category 𝒜] {ℬ : Type*} [Category ℬ]
-    {𝒮 : Type*} [Category 𝒮] (F' : 𝒜 ⥤ 𝒮) (G' : ℬ ⥤ 𝒮) {a : 𝒜} {b : ℬ}
+lemma map_refl_comp_eq_comp_map_refl {𝒜 : Type*} [CategoryTheory.Category 𝒜] {ℬ : Type*} [CategoryTheory.Category ℬ]
+    {𝒮 : Type*} [CategoryTheory.Category 𝒮] (F' : 𝒜 ⥤ 𝒮) (G' : ℬ ⥤ 𝒮) {a : 𝒜} {b : ℬ}
     {q p : F'.obj a ⟶ G'.obj b} (h : q = p) :
-    F'.map (Iso.refl a).hom ≫ q = p ≫ G'.map (Iso.refl b).hom := by
+    F'.map (CategoryTheory.Iso.refl a).hom ≫ q = p ≫ G'.map (CategoryTheory.Iso.refl b).hom := by
   simp [h]
 
 /-- The components of the inverse of a natural isomorphism into a 2-fibre product are vertical
 as soon as those of the isomorphism are. -/
-private lemma isHomLift_inv_app_of_hom {W : Type u₆} [Category.{v₆} W]
+private lemma isHomLift_inv_app_of_hom {W : Type u₆} [CategoryTheory.Category.{v₆} W]
     {pW : W ⥤ 𝒞} {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞} {F' : 𝒳 ⥤ 𝒯} {G' : 𝒴 ⥤ 𝒯}
     {A B : W ⥤ TwoFibreProductOver p𝒳 p𝒴 p𝒯 F' G'} (e : A ≅ B)
     (he : ∀ w, (structureFunctor p𝒳 p𝒴 p𝒯 F' G').IsHomLift (𝟙 (pW.obj w)) (e.hom.app w))
     (w : W) : (structureFunctor p𝒳 p𝒴 p𝒯 F' G').IsHomLift (𝟙 (pW.obj w)) (e.inv.app w) := by
   have : (structureFunctor p𝒳 p𝒴 p𝒯 F' G').IsHomLift (𝟙 (pW.obj w)) (e.app w).hom := he w
-  exact IsHomLift.lift_id_inv _ (pW.obj w) (e.app w)
+  exact CategoryTheory.IsHomLift.lift_id_inv _ (pW.obj w) (e.app w)
 
 section Cone
 
 variable {p𝒳 p𝒴 p𝒵 p𝒯 F G H}
 variable {hF : F ⋙ p𝒵 = p𝒳} {hG : G ⋙ p𝒵 = p𝒴} {hH : H ⋙ p𝒯 = p𝒵}
-  {W : Type u₆} [Category.{v₆} W] {pW : W ⥤ 𝒞}
+  {W : Type u₆} [CategoryTheory.Category.{v₆} W] {pW : W ⥤ 𝒞}
   (A : W ⥤ TwoFibreProductOver p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)) (Z : W ⥤ 𝒵)
   (τ : A ⋙ mapCospan p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG ≅ Z ⋙ diagonal hH)
 
 /-- The first leg of the filler of a test cone: the `𝒵`-valued comparison obtained by projecting
 the filler of the cone to the first factor of `𝒵 ×_𝒯 𝒵`. -/
 def changeOfBaseFstIso : (A ⋙ fst p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)) ⋙ F ≅ Z :=
-  Functor.isoWhiskerRight τ (fst p𝒵 p𝒵 p𝒯 H H)
+  CategoryTheory.Functor.isoWhiskerRight τ (fst p𝒵 p𝒵 p𝒯 H H)
 
 /-- The second leg of the filler of a test cone, obtained by projecting to the second factor. -/
 def changeOfBaseSndIso : (A ⋙ snd p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)) ⋙ G ≅ Z :=
-  Functor.isoWhiskerRight τ (snd p𝒵 p𝒵 p𝒯 H H)
+  CategoryTheory.Functor.isoWhiskerRight τ (snd p𝒵 p𝒵 p𝒯 H H)
 
 /-- The component of `changeOfBaseFstIso` at `w` is the first component of `τ.hom.app w`. -/
 @[simp] lemma changeOfBaseFstIso_hom_app (w : W) :
@@ -366,29 +368,29 @@ lemma changeOfBaseIso_hom_app_isHomLift (w : W) :
     isHomLift_a (τ.hom.app w) (𝟙 (pW.obj w)) (hτ w)
   have h2 : p𝒵.IsHomLift (𝟙 (pW.obj w)) ((τ.inv.app w).b) :=
     isHomLift_b (τ.inv.app w) (𝟙 (pW.obj w)) (isHomLift_inv_app_of_hom τ hτ w)
-  exact IsHomLift.comp_of_lift_id p𝒵 (pW.obj w) ((τ.hom.app w).a) ((τ.inv.app w).b)
+  exact CategoryTheory.IsHomLift.comp_of_lift_id p𝒵 (pW.obj w) ((τ.hom.app w).a) ((τ.inv.app w).b)
 
 variable (hA : A ⋙ structureFunctor p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H) = pW)
 
 include hA in
 /-- If `A` is a functor over `𝒞`, then so is `A` followed by the first projection. -/
 lemma changeOfBaseFst_comp_eq : (A ⋙ fst p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)) ⋙ p𝒳 = pW := by
-  rw [Functor.assoc, fst_comp_eq, hA]
+  rw [CategoryTheory.Functor.assoc, fst_comp_eq, hA]
 
 include hA in
 /-- If `A` is a functor over `𝒞`, then so is `A` followed by the second projection. -/
 lemma changeOfBaseSnd_comp_eq : (A ⋙ snd p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)) ⋙ p𝒴 = pW := by
-  rw [Functor.assoc, snd_comp_eq, hA]
+  rw [CategoryTheory.Functor.assoc, snd_comp_eq, hA]
 
 include hA in
 /-- If `A` is a functor over `𝒞`, the first factor of `A w` lies over `pW w`. -/
 lemma changeOfBaseObj_hx (w : W) : p𝒳.obj ((A.obj w).x) = pW.obj w :=
-  (A.obj w).hx.trans (show (A.obj w).base = pW.obj w from Functor.congr_obj hA w)
+  (A.obj w).hx.trans (show (A.obj w).base = pW.obj w from CategoryTheory.Functor.congr_obj hA w)
 
 include hA in
 /-- If `A` is a functor over `𝒞`, the second factor of `A w` lies over `pW w`. -/
 lemma changeOfBaseObj_hy (w : W) : p𝒴.obj ((A.obj w).y) = pW.obj w :=
-  (A.obj w).hy.trans (show (A.obj w).base = pW.obj w from Functor.congr_obj hA w)
+  (A.obj w).hy.trans (show (A.obj w).base = pW.obj w from CategoryTheory.Functor.congr_obj hA w)
 
 /-- **The mediating 1-morphism of a test cone over the cospan `(mapCospan, Δ_H)`.** It sends `w`
 to the quadruple `(pW w, (A w).x, (A w).y, φ)` with `φ` the composite of the two legs of the
@@ -432,17 +434,17 @@ lemma changeOfBaseLift_comp_structureFunctor :
 the test object, which is the comparison square of the filler. -/
 noncomputable def changeOfBaseLiftCospanIso :
     A ≅ changeOfBaseLift A Z τ hτ hA ⋙ mapBase (pT := p𝒳) (p𝒜 := p𝒴) F G H hH :=
-  NatIso.ofComponents
-    (fun w => isoMkVertical (U := pW.obj w) (Iso.refl ((A.obj w).x)) (Iso.refl ((A.obj w).y))
-      (IsHomLift.id (changeOfBaseObj_hx A hA w)) (IsHomLift.id (changeOfBaseObj_hy A hA w))
+  CategoryTheory.NatIso.ofComponents
+    (fun w => isoMkVertical (U := pW.obj w) (CategoryTheory.Iso.refl ((A.obj w).x)) (CategoryTheory.Iso.refl ((A.obj w).y))
+      (CategoryTheory.IsHomLift.id (changeOfBaseObj_hx A hA w)) (CategoryTheory.IsHomLift.id (changeOfBaseObj_hy A hA w))
       (by
-        have hbb : (τ.hom.app w) ≫ (τ.inv.app w) = 𝟙 _ := NatTrans.congr_app τ.hom_inv_id w
+        have hbb : (τ.hom.app w) ≫ (τ.inv.app w) = 𝟙 _ := CategoryTheory.NatTrans.congr_app τ.hom_inv_id w
         have hb := congrArg Hom.b hbb
         simp only [comp_b, id_b] at hb
-        have hsq := (Category.comp_id (H.map ((τ.hom.app w).a))).symm.trans (τ.hom.app w).w
+        have hsq := (CategoryTheory.Category.comp_id (H.map ((τ.hom.app w).a))).symm.trans (τ.hom.app w).w
         have key : H.map ((τ.hom.app w).a ≫ (τ.inv.app w).b) = (A.obj w).iso.hom := by
-          rw [H.map_comp, hsq, Category.assoc, ← H.map_comp, hb, Functor.map_id,
-            Category.comp_id]
+          rw [H.map_comp, hsq, CategoryTheory.Category.assoc, ← H.map_comp, hb, CategoryTheory.Functor.map_id,
+            CategoryTheory.Category.comp_id]
           exact rfl
         exact map_refl_comp_eq_comp_map_refl (F ⋙ H) (G ⋙ H) key))
     (fun {w w'} u => Hom.ext'
@@ -463,7 +465,7 @@ include hA in
 lemma changeOfBaseLiftCospanIso_hom_app_isHomLift (w : W) :
     (structureFunctor p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)).IsHomLift (𝟙 (pW.obj w))
       ((changeOfBaseLiftCospanIso A Z τ hτ hA).hom.app w) :=
-  structureFunctor_isHomLift _ (𝟙 (pW.obj w)) (IsHomLift.id (changeOfBaseObj_hx A hA w))
+  structureFunctor_isHomLift _ (𝟙 (pW.obj w)) (CategoryTheory.IsHomLift.id (changeOfBaseObj_hx A hA w))
 
 /-- **The second comparison 2-isomorphism of the factorisation**: the test cone's 1-morphism to
 `𝒵` is the mediating 1-morphism followed by the first projection and `F`. -/
@@ -502,14 +504,14 @@ lemma changeOfBaseCompat (w : W) :
           ((changeOfBaseLiftCospanIso A Z τ hτ hA).hom.app w) ≫
         (fstCompFCompDiagonalIso p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH).inv.app
           ((changeOfBaseLift A Z τ hτ hA).obj w) := by
-  have hbb : (τ.hom.app w) ≫ (τ.inv.app w) = 𝟙 _ := NatTrans.congr_app τ.hom_inv_id w
+  have hbb : (τ.hom.app w) ≫ (τ.inv.app w) = 𝟙 _ := CategoryTheory.NatTrans.congr_app τ.hom_inv_id w
   have ha : (τ.hom.app w).a ≫ (τ.inv.app w).a = 𝟙 (F.obj ((A.obj w).x)) :=
     congrArg Hom.a hbb
   have hFid : F.map (𝟙 ((A.obj w).x)) ≫ 𝟙 (F.obj ((A.obj w).x)) = 𝟙 (F.obj ((A.obj w).x)) := by
-    rw [Functor.map_id, Category.id_comp]
+    rw [CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp]
   have hGid : G.map (𝟙 ((A.obj w).y)) ≫ ((τ.hom.app w).b ≫ (τ.inv.app w).a) =
       (τ.hom.app w).b ≫ (τ.inv.app w).a := by
-    rw [Functor.map_id, Category.id_comp]
+    rw [CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp]
   exact Hom.ext' (ha.trans hFid.symm) hGid.symm
 
 /-- `changeOfBaseCompat` with the identities that a strict bicategory's unitors and associator
@@ -521,7 +523,7 @@ lemma changeOfBaseCompat_id (w : W) :
           ((changeOfBaseLiftCospanIso A Z τ hτ hA).hom.app w) ≫ 𝟙 _ ≫
         (fstCompFCompDiagonalIso p𝒳 p𝒴 p𝒵 p𝒯 F G H hF hG hH).inv.app
           ((changeOfBaseLift A Z τ hτ hA).obj w) := by
-  simpa only [Category.comp_id, Category.id_comp] using changeOfBaseCompat A Z τ hτ hA w
+  simpa only [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp] using changeOfBaseCompat A Z τ hτ hA w
 
 section Unique
 
@@ -540,10 +542,10 @@ lemma changeOfBaseCompatFst (w : W) :
     (τ.hom.app w).a ≫ iSnd.hom.app w =
       (F.mapIso ((fst p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)).mapIso (iFst.app w))).hom := by
   have h := hc w
-  rw [Category.comp_id, Category.id_comp] at h
+  rw [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp] at h
   have ha : (τ.hom.app w).a ≫ iSnd.hom.app w =
       F.map ((iFst.hom.app w).a) ≫ 𝟙 (F.obj ((γ.obj w).x)) := congrArg Hom.a h
-  exact ha.trans (Category.comp_id _)
+  exact ha.trans (CategoryTheory.Category.comp_id _)
 
 include hc in
 /-- The second component of the compatibility square of an arbitrary factorisation. -/
@@ -552,7 +554,7 @@ lemma changeOfBaseCompatSnd (w : W) :
       (G.mapIso ((snd p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)).mapIso (iFst.app w))).hom ≫
         (γ.obj w).iso.inv := by
   have h := hc w
-  rw [Category.comp_id, Category.id_comp] at h
+  rw [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp] at h
   exact congrArg Hom.b h
 
 /-- **Uniqueness of the mediating 1-morphism.** Any factorisation of a test cone over the cospan
@@ -564,9 +566,9 @@ noncomputable def changeOfBaseLiftIso : γ ≅ changeOfBaseLift A Z τ hτ hA :=
     intro w
     have : (structureFunctor p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)).IsHomLift (𝟙 (pW.obj w))
         (iFst.app w).hom := hiFst w
-    exact IsHomLift.lift_id_inv _ (pW.obj w) (iFst.app w)
-  refine liftIso γ (Functor.isoWhiskerRight iFst.symm (fst p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)))
-    (Functor.isoWhiskerRight iFst.symm (snd p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)))
+    exact CategoryTheory.IsHomLift.lift_id_inv _ (pW.obj w) (iFst.app w)
+  refine liftIso γ (CategoryTheory.Functor.isoWhiskerRight iFst.symm (fst p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)))
+    (CategoryTheory.Functor.isoWhiskerRight iFst.symm (snd p𝒳 p𝒴 p𝒯 (F ⋙ H) (G ⋙ H)))
     (fun w => isHomLift_a (iFst.inv.app w) (𝟙 (pW.obj w)) (hinv w))
     (fun w => isHomLift_b (iFst.inv.app w) (𝟙 (pW.obj w)) (hinv w)) ?_
     (changeOfBaseFst_comp_eq A hA) (changeOfBaseSnd_comp_eq A hA)
@@ -601,7 +603,7 @@ lemma changeOfBaseRelFst (w : W) :
     iFst.hom.app w ≫ (mapBase (pT := p𝒳) (p𝒜 := p𝒴) F G H hH).map
         ((changeOfBaseLiftIso A Z τ hτ hA γ iFst hiFst iSnd hc).hom.app w) =
       (changeOfBaseLiftCospanIso A Z τ hτ hA).hom.app w := by
-  have h : iFst.hom.app w ≫ iFst.inv.app w = 𝟙 (A.obj w) := NatTrans.congr_app iFst.hom_inv_id w
+  have h : iFst.hom.app w ≫ iFst.inv.app w = 𝟙 (A.obj w) := CategoryTheory.NatTrans.congr_app iFst.hom_inv_id w
   have ha : (iFst.hom.app w).a ≫ (iFst.inv.app w).a = 𝟙 ((A.obj w).x) := congrArg Hom.a h
   have hb : (iFst.hom.app w).b ≫ (iFst.inv.app w).b = 𝟙 ((A.obj w).y) := congrArg Hom.b h
   exact Hom.ext' ha hb
@@ -622,3 +624,4 @@ end Cone
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

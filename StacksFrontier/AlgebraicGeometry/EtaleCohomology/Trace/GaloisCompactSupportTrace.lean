@@ -72,27 +72,27 @@ section RootsOfUnity
 variable (kbar : Type u) [Field kbar] (n : ℕ) [NeZero n]
 
 /-- `μ_n(k̄) = μ_{#ℤ/n}(k̄)`: the identity, along `#ℤ/n = n`. -/
-def rootsOfUnityCardZModAddEquiv :
+def _root_.Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv :
     Additive (_root_.rootsOfUnity n kbar) ≃+
       Additive (_root_.rootsOfUnity (Fintype.card (ZMod n)) kbar) :=
   MulEquiv.toAdditive (MulEquiv.subgroupCongr (by rw [ZMod.card]))
 
 /-- The underlying element of `k̄` is unchanged by `rootsOfUnityCardZModAddEquiv`. -/
 @[simp]
-lemma rootsOfUnityCardZModAddEquiv_coe (z : Additive (_root_.rootsOfUnity n kbar)) :
-    (((rootsOfUnityCardZModAddEquiv kbar n z).toMul : kbarˣ) : kbar) = ((z.toMul : kbarˣ) : kbar) :=
+lemma _root_.Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv_coe (z : Additive (_root_.rootsOfUnity n kbar)) :
+    (((Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv kbar n z).toMul : kbarˣ) : kbar) = ((z.toMul : kbarˣ) : kbar) :=
   rfl
 
 variable [IsAlgClosed kbar]
 
 /-- `μ_n(k̄)` has `n` elements for `n` invertible in `k̄`. -/
-theorem natCard_additive_rootsOfUnity (hn : IsUnit ((n : ℕ) : kbar)) :
+theorem _root_.Stacks.AlgebraicGeometry.natCard_additive_rootsOfUnity (hn : IsUnit ((n : ℕ) : kbar)) :
     Nat.card (Additive (_root_.rootsOfUnity n kbar)) = n :=
   (exists_isPrimitiveRoot_of_isUnit hn).choose_spec.card_rootsOfUnity
 
 omit [IsAlgClosed kbar] in
 /-- `#ℤ/n = n` is invertible in `k̄`. -/
-theorem isUnit_card_zmod (hn : IsUnit ((n : ℕ) : kbar)) :
+theorem _root_.Stacks.AlgebraicGeometry.isUnit_card_zmod (hn : IsUnit ((n : ℕ) : kbar)) :
     IsUnit ((Fintype.card (ZMod n) : ℕ) : kbar) := by
   rw [ZMod.card]
   exact hn
@@ -196,48 +196,48 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 attribute [local instance 3000] Stacks.EtaleCohomology.etaleModules_enoughInjectives_galoisAction
   Stacks.EtaleCohomology.galoisModules_enoughInjectives_galoisAction
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
 
 /-- **`(ρ_μ)_N = μ_n`**: the image `N` of `π₁(X_k̄, η̄)` acts trivially on `μ_n(k̄)`
 (`AlgebraicGeometry.cyclotomicContinuousModule_ρ_eq_one_of_mem_range`), so the quotient map
 `μ_n ⟶ (ρ_μ)_N` is bijective; this is its inverse, `[z] ↦ z`. -/
-def cyclotomicNormalCoinvariantsAddHom :
-    letI := connectedSpace_of_isCurve B X f
-    (geometricNormalCoinvariants B X f kbar (ZMod n) y
-      (cyclotomicContinuousModule B X f kbar y n)).obj.obj.obj.V →+
+def _root_.Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    (Stacks.AlgebraicGeometry.geometricNormalCoinvariants B X f kbar (ZMod n) y
+      (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)).obj.obj.obj.V →+
         Additive (_root_.rootsOfUnity n kbar) :=
-  letI := connectedSpace_of_isCurve B X f
-  letI := connectedSpace_fieldBaseChange f kbar
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
   Stacks.Trace.coinvariantsAddLift
     ((finiteTypeContinuousModuleRepresentation (ZMod n) _
-      (cyclotomicContinuousModule B X f kbar y n)).comp
-        (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range.subtype)
+      (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)).comp
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range.subtype)
     AddEquiv.ulift.toAddMonoidHom (fun g z => by
-      have h := cyclotomicContinuousModule_ρ_eq_one_of_mem_range B X f kbar y n g.val g.property
-      change (((cyclotomicContinuousModule B X f kbar y n).obj.obj.obj.ρ g.val).asHom.hom z).down =
+      have h := Stacks.AlgebraicGeometry.cyclotomicContinuousModule_ρ_eq_one_of_mem_range B X f kbar y n g.val g.property
+      change (((Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n).obj.obj.obj.ρ g.val).asHom.hom z).down =
         z.down
       rw [h]
       rfl)
 
 omit [Smooth f] in
 /-- `[z] ↦ z`. -/
-lemma cyclotomicNormalCoinvariantsAddHom_mk
+lemma _root_.Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom_mk
     (z : ULift.{u + 1} (Additive (_root_.rootsOfUnity n kbar))) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
-    cyclotomicNormalCoinvariantsAddHom B X f kbar y n
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+    Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n
         (Stacks.Trace.coinvariantsMk ((finiteTypeContinuousModuleRepresentation (ZMod n) _
-          (cyclotomicContinuousModule B X f kbar y n)).comp
-            (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-              (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range.subtype)
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)).comp
+            (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+              (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range.subtype)
           z) = z.down :=
   rfl
 
-variable (j : CompactificationOf (Over.mk f))
+variable (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The trace `tr : H²_c(X_k̄, ℱ_μ) ⟶ ℚ/ℤ`** at `ρ_μ = μ_n(k̄)`: Tag 03VK gives
 `Ψ : H²_c(X_k̄, ℱ_μ) ≅ Hom(μ_n, (ρ_μ)_N)` (`AlgebraicGeometry.compactSupportCanonicalTwistEquiv`);
@@ -245,80 +245,80 @@ then `(ρ_μ)_N = μ_n` (`AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom`)
 the cyclic group `μ_n` is multiplication by a scalar `e ∈ ℤ/n`
 (`Stacks.CharacterModule.cyclicEndScalar`), and `e ↦ e/n` embeds `ℤ/n` in `ℚ/ℤ`. No root of
 unity is chosen. The formula is `AlgebraicGeometry.compactSupportCyclotomicTrace_apply`. -/
-def compactSupportCyclotomicTrace (hn : IsUnit ((n : ℕ) : kbar)) :
-    letI := connectedSpace_of_isCurve B X f
+def _root_.Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace (hn : IsUnit ((n : ℕ) : kbar)) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     galoisCompactSupportCohomologyGroup.{u, 0} (ZMod n) f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf B X _ (ZMod n)).obj
-            (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ) →+ AddCircle (1 : ℚ) :=
-  letI := connectedSpace_of_isCurve B X f
-  letI := connectedSpace_fieldBaseChange f kbar
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+            (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ) →+ AddCircle (1 : ℚ) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
   (Stacks.CharacterModule.zmodToRatCircle n).comp
-    ((Stacks.CharacterModule.cyclicEndScalarHom (natCard_additive_rootsOfUnity kbar n hn)).comp
-      ((AddMonoidHom.compHom (cyclotomicNormalCoinvariantsAddHom B X f kbar y n)).comp
-        ((AddMonoidHom.compHom.flip (rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom).comp
-          (compactSupportCanonicalTwistEquiv B X f kbar (ZMod n) y j (isUnit_card_zmod kbar n hn)
-            (cyclotomicContinuousModule B X f kbar y n)).toAddMonoidHom)))
+    ((Stacks.CharacterModule.cyclicEndScalarHom (Stacks.AlgebraicGeometry.natCard_additive_rootsOfUnity kbar n hn)).comp
+      ((AddMonoidHom.compHom (Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n)).comp
+        ((AddMonoidHom.compHom.flip (Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom).comp
+          (Stacks.AlgebraicGeometry.compactSupportCanonicalTwistEquiv B X f kbar (ZMod n) y j (Stacks.AlgebraicGeometry.isUnit_card_zmod kbar n hn)
+            (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)).toAddMonoidHom)))
 
 /-- **The formula for the trace**: `tr(x) = e/n`, `e` the scalar of
 `μ_n ≅ μ_{#ℤ/n} ⟶ (ρ_μ)_N = μ_n`, the middle map being `Ψ(x)`. -/
-theorem compactSupportCyclotomicTrace_apply (hn : IsUnit ((n : ℕ) : kbar))
-    (x : letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace_apply (hn : IsUnit ((n : ℕ) : kbar))
+    (x : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       galoisCompactSupportCohomologyGroup.{u, 0} (ZMod n) f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf B X _ (ZMod n)).obj
-            (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)) :
-    compactSupportCyclotomicTrace B X f kbar y n j hn x =
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+            (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)) :
+    Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace B X f kbar y n j hn x =
       Stacks.CharacterModule.zmodToRatCircle n
-        (Stacks.CharacterModule.cyclicEndScalar (natCard_additive_rootsOfUnity kbar n hn)
-          ((cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
-            ((compactSupportCanonicalTwistEquiv B X f kbar (ZMod n) y j
-              (isUnit_card_zmod kbar n hn) (cyclotomicContinuousModule B X f kbar y n) x).comp
-                (rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom))) :=
+        (Stacks.CharacterModule.cyclicEndScalar (Stacks.AlgebraicGeometry.natCard_additive_rootsOfUnity kbar n hn)
+          ((Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
+            ((Stacks.AlgebraicGeometry.compactSupportCanonicalTwistEquiv B X f kbar (ZMod n) y j
+              (Stacks.AlgebraicGeometry.isUnit_card_zmod kbar n hn) (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n) x).comp
+                (Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom))) :=
   rfl
 
 omit [Smooth f] in
 /-- `σ` acts on `(ρ_μ)_N = μ_n` as on `μ_n`. -/
-theorem cyclotomicNormalCoinvariantsAddHom_galois (σ : kbar ≃ₐ[k] kbar)
-    (c : letI := connectedSpace_of_isCurve B X f
-      (geometricNormalCoinvariants B X f kbar (ZMod n) y
-        (cyclotomicContinuousModule B X f kbar y n)).obj.obj.obj.V) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
-    cyclotomicNormalCoinvariantsAddHom B X f kbar y n
-        (geometricNormalCoinvariantsGaloisRepresentation B X f kbar (ZMod n) y
-          (cyclotomicContinuousModule B X f kbar y n) σ c) =
+theorem _root_.Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom_galois (σ : kbar ≃ₐ[k] kbar)
+    (c : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      (Stacks.AlgebraicGeometry.geometricNormalCoinvariants B X f kbar (ZMod n) y
+        (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)).obj.obj.obj.V) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+    Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n
+        (Stacks.AlgebraicGeometry.geometricNormalCoinvariantsGaloisRepresentation B X f kbar (ZMod n) y
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n) σ c) =
       Additive.ofMul (galoisRootsOfUnity k kbar n σ
-        (cyclotomicNormalCoinvariantsAddHom B X f kbar y n c).toMul) := by
-  let := connectedSpace_of_isCurve B X f
-  let := connectedSpace_fieldBaseChange f kbar
-  obtain ⟨γ, rfl⟩ := exists_geometricQuotientGaloisEquiv_mk_eq B X f kbar y σ
+        (Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n c).toMul) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  let := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+  obtain ⟨γ, rfl⟩ := Stacks.AlgebraicGeometry.exists_geometricQuotientGaloisEquiv_mk_eq B X f kbar y σ
   obtain ⟨z, rfl⟩ := Stacks.Trace.coinvariantsMk_surjective _ c
-  exact congrArg (cyclotomicNormalCoinvariantsAddHom B X f kbar y n)
-    (geometricNormalCoinvariantsGaloisRepresentation_mk B X f kbar (ZMod n) y
-      (cyclotomicContinuousModule B X f kbar y n) γ _)
+  exact congrArg (Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n)
+    (Stacks.AlgebraicGeometry.geometricNormalCoinvariantsGaloisRepresentation_mk B X f kbar (ZMod n) y
+      (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n) γ _)
 
 omit [Smooth f] in
 /-- The trace is invariant under conjugation of `Ψ(x)` by the Galois action. -/
-theorem cyclicEndScalar_rootsOfUnityHomRepresentation (hn : IsUnit ((n : ℕ) : kbar))
+theorem _root_.Stacks.AlgebraicGeometry.cyclicEndScalar_rootsOfUnityHomRepresentation (hn : IsUnit ((n : ℕ) : kbar))
     (σ : kbar ≃ₐ[k] kbar)
-    (g : letI := connectedSpace_of_isCurve B X f
+    (g : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       Additive (_root_.rootsOfUnity (Fintype.card (ZMod n)) kbar) →+
-        (geometricNormalCoinvariants B X f kbar (ZMod n) y
-          (cyclotomicContinuousModule B X f kbar y n)).obj.obj.obj.V) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
-    Stacks.CharacterModule.cyclicEndScalar (natCard_additive_rootsOfUnity kbar n hn)
-        ((cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
+        (Stacks.AlgebraicGeometry.geometricNormalCoinvariants B X f kbar (ZMod n) y
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)).obj.obj.obj.V) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+    Stacks.CharacterModule.cyclicEndScalar (Stacks.AlgebraicGeometry.natCard_additive_rootsOfUnity kbar n hn)
+        ((Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
           ((rootsOfUnityHomRepresentation k kbar (Fintype.card (ZMod n)) (ZMod n)
-            (geometricNormalCoinvariantsGaloisRepresentation B X f kbar (ZMod n) y
-              (cyclotomicContinuousModule B X f kbar y n)) σ g).comp
-                (rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom)) =
-      Stacks.CharacterModule.cyclicEndScalar (natCard_additive_rootsOfUnity kbar n hn)
-        ((cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
-          (g.comp (rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom)) := by
-  let := connectedSpace_of_isCurve B X f
-  let := connectedSpace_fieldBaseChange f kbar
+            (Stacks.AlgebraicGeometry.geometricNormalCoinvariantsGaloisRepresentation B X f kbar (ZMod n) y
+              (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)) σ g).comp
+                (Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom)) =
+      Stacks.CharacterModule.cyclicEndScalar (Stacks.AlgebraicGeometry.natCard_additive_rootsOfUnity kbar n hn)
+        ((Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
+          (g.comp (Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom)) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  let := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
   let s : Additive (_root_.rootsOfUnity n kbar) →+ Additive (_root_.rootsOfUnity n kbar) :=
     (galoisRootsOfUnity k kbar n σ).toAdditive
   let s' : Additive (_root_.rootsOfUnity n kbar) →+ Additive (_root_.rootsOfUnity n kbar) :=
@@ -329,20 +329,20 @@ theorem cyclicEndScalar_rootsOfUnityHomRepresentation (hn : IsUnit ((n : ℕ) : 
     apply Units.ext
     change σ (σ⁻¹ (((a.toMul : kbarˣ) : kbar))) = (((a.toMul : kbarˣ) : kbar))
     rw [← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]
-  have key : (cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
+  have key : (Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
       ((rootsOfUnityHomRepresentation k kbar (Fintype.card (ZMod n)) (ZMod n)
-        (geometricNormalCoinvariantsGaloisRepresentation B X f kbar (ZMod n) y
-          (cyclotomicContinuousModule B X f kbar y n)) σ g).comp
-            (rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom) =
-      s.comp (((cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
-        (g.comp (rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom)).comp s') := by
+        (Stacks.AlgebraicGeometry.geometricNormalCoinvariantsGaloisRepresentation B X f kbar (ZMod n) y
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)) σ g).comp
+            (Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom) =
+      s.comp (((Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n).comp
+        (g.comp (Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv kbar n).toAddMonoidHom)).comp s') := by
     refine AddMonoidHom.ext fun a => ?_
-    change cyclotomicNormalCoinvariantsAddHom B X f kbar y n
-        (geometricNormalCoinvariantsGaloisRepresentation B X f kbar (ZMod n) y
-          (cyclotomicContinuousModule B X f kbar y n) σ
+    change Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom B X f kbar y n
+        (Stacks.AlgebraicGeometry.geometricNormalCoinvariantsGaloisRepresentation B X f kbar (ZMod n) y
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n) σ
           (g (Additive.ofMul (galoisRootsOfUnity k kbar (Fintype.card (ZMod n)) σ⁻¹
-            (rootsOfUnityCardZModAddEquiv kbar n a).toMul)))) = _
-    rw [cyclotomicNormalCoinvariantsAddHom_galois]
+            (Stacks.AlgebraicGeometry.rootsOfUnityCardZModAddEquiv kbar n a).toMul)))) = _
+    rw [Stacks.AlgebraicGeometry.cyclotomicNormalCoinvariantsAddHom_galois]
     rfl
   rw [key]
   exact Stacks.CharacterModule.cyclicEndScalar_conj _ _ s s' hss'
@@ -351,35 +351,35 @@ theorem cyclicEndScalar_rootsOfUnityHomRepresentation (hn : IsUnit ((n : ℕ) : 
 `H²_c(X_k̄, ℱ_μ)` through `Stacks.EtaleCohomology.galoisCompactSupportGroupForgetIso`,
 `tr(σ · x) = tr(x)`. By Tag 03VK, `Ψ(σ · x) = σ ∘ Ψ(x) ∘ σ⁻¹`, and the scalar of a conjugate
 endomorphism of `μ_n` is the scalar. -/
-theorem compactSupportCyclotomicTrace_galois (hn : IsUnit ((n : ℕ) : kbar)) (σ : kbar ≃ₐ[k] kbar)
-    (x : letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace_galois (hn : IsUnit ((n : ℕ) : kbar)) (σ : kbar ≃ₐ[k] kbar)
+    (x : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       ((DerivedCategory.Plus.homologyFunctor (GaloisModules (ZMod n) k kbar) ((2 : ℕ) : ℤ)).obj
         (galoisDerivedCompactSupport (ZMod n) f j kbar
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-            ((representationSheaf B X _ (ZMod n)).obj
-              (cyclotomicContinuousModule B X f kbar y n))))).obj.obj.V) :
-    letI := connectedSpace_of_isCurve B X f
-    compactSupportCyclotomicTrace B X f kbar y n j hn
+            ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+              (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))))).obj.obj.V) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace B X f kbar y n j hn
         ((galoisCompactSupportGroupForgetIso (ZMod n) f j kbar
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-            ((representationSheaf B X _ (ZMod n)).obj
-              (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom
+            ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+              (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom
           ((((DerivedCategory.Plus.homologyFunctor (GaloisModules (ZMod n) k kbar)
             ((2 : ℕ) : ℤ)).obj (galoisDerivedCompactSupport (ZMod n) f j kbar
               ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-                ((representationSheaf B X _ (ZMod n)).obj
-                  (cyclotomicContinuousModule B X f kbar y n))))).obj.obj.ρ σ).asHom.hom x)) =
-      compactSupportCyclotomicTrace B X f kbar y n j hn
+                ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+                  (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))))).obj.obj.ρ σ).asHom.hom x)) =
+      Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace B X f kbar y n j hn
         ((galoisCompactSupportGroupForgetIso (ZMod n) f j kbar
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-            ((representationSheaf B X _ (ZMod n)).obj
-              (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom x) := by
-  let := connectedSpace_of_isCurve B X f
-  let := connectedSpace_fieldBaseChange f kbar
-  have h := compactSupportCanonicalTwistEquiv_galoisCompactSupportGroupForgetIso B X f kbar (ZMod n)
-    y j (isUnit_card_zmod kbar n hn) σ (cyclotomicContinuousModule B X f kbar y n) x
-  rw [compactSupportCyclotomicTrace_apply, compactSupportCyclotomicTrace_apply, h,
-    cyclicEndScalar_rootsOfUnityHomRepresentation B X f kbar y n hn]
+            ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+              (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom x) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  let := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+  have h := Stacks.AlgebraicGeometry.compactSupportCanonicalTwistEquiv_galoisCompactSupportGroupForgetIso B X f kbar (ZMod n)
+    y j (Stacks.AlgebraicGeometry.isUnit_card_zmod kbar n hn) σ (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n) x
+  rw [Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace_apply, Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace_apply, h,
+    Stacks.AlgebraicGeometry.cyclicEndScalar_rootsOfUnityHomRepresentation B X f kbar y n hn]
 
 /-- **The trace `H²(RΓ^Gal_c(X_k̄, ℱ_μ)) ⟶ ℚ/ℤ` as a morphism of discrete Galois modules**, after
 forgetting the `ℤ/n`-module structure, `ℚ/ℤ` with the trivial action:
@@ -392,50 +392,50 @@ spelled as in the statements of `AlgebraicGeometry.compactSupportCyclotomicTrace
 `AlgebraicGeometry.compactSupportCyclotomicTrace_galois`; without the universe annotation the
 instance is elaborated with the universe `max 1 (u + 2)` instead of `u + 2`, and comparing the two
 spellings inside an applied map exhausts the recursion depth. -/
-def compactSupportCyclotomicTraceGaloisHom [CompactSpace (kbar ≃ₐ[k] kbar)]
+def _root_.Stacks.AlgebraicGeometry.compactSupportCyclotomicTraceGaloisHom [CompactSpace (kbar ≃ₐ[k] kbar)]
     (hn : IsUnit ((n : ℕ) : kbar)) :
-    letI := connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     (Stacks.ContinuousCohomology.continuousModuleForget (ZMod n) (kbar ≃ₐ[k] kbar)).obj
         ((DerivedCategory.Plus.homologyFunctor (GaloisModules (ZMod n) k kbar) ((2 : ℕ) : ℤ)).obj
           (galoisDerivedCompactSupport (ZMod n) f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-              ((representationSheaf.{u, 0} B X _ (ZMod n)).obj
-                (cyclotomicContinuousModule B X f kbar y n))))) ⟶
+              ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X _ (ZMod n)).obj
+                (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))))) ⟶
       Stacks.ContinuousCohomology.ratCircle.{u, u + 1} (kbar ≃ₐ[k] kbar) :=
-  letI := connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   Stacks.ContinuousCohomology.ratCircleHomMkOfForget.{u, u + 1} (kbar ≃ₐ[k] kbar)
     ((DerivedCategory.Plus.homologyFunctor (GaloisModules (ZMod n) k kbar) ((2 : ℕ) : ℤ)).obj
           (galoisDerivedCompactSupport (ZMod n) f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-              ((representationSheaf.{u, 0} B X _ (ZMod n)).obj
-                (cyclotomicContinuousModule B X f kbar y n))))) _
+              ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X _ (ZMod n)).obj
+                (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))))) _
     (galoisCompactSupportGroupForgetIso (ZMod n) f j kbar
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-            ((representationSheaf.{u, 0} B X _ (ZMod n)).obj
-              (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom
-    (compactSupportCyclotomicTrace B X f kbar y n j hn)
+            ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X _ (ZMod n)).obj
+              (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom
+    (Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace B X f kbar y n j hn)
     (by
       intro σ x
-      have h := compactSupportCyclotomicTrace_galois B X f kbar y n j hn σ x
+      have h := Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace_galois B X f kbar y n j hn σ x
       rw [h])
 
 /-- `x ↦ tr(x)`. -/
-theorem compactSupportCyclotomicTraceGaloisHom_apply [CompactSpace (kbar ≃ₐ[k] kbar)]
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportCyclotomicTraceGaloisHom_apply [CompactSpace (kbar ≃ₐ[k] kbar)]
     (hn : IsUnit ((n : ℕ) : kbar))
-    (z : letI := connectedSpace_of_isCurve B X f
+    (z : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       ((DerivedCategory.Plus.homologyFunctor (GaloisModules (ZMod n) k kbar) ((2 : ℕ) : ℤ)).obj
           (galoisDerivedCompactSupport (ZMod n) f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-              ((representationSheaf.{u, 0} B X _ (ZMod n)).obj
-                (cyclotomicContinuousModule B X f kbar y n))))).obj.obj.V) :
-    letI := connectedSpace_of_isCurve B X f
-    (compactSupportCyclotomicTraceGaloisHom B X f kbar y n j hn).hom.hom.hom.hom z =
-      ULift.up (compactSupportCyclotomicTrace B X f kbar y n j hn
+              ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X _ (ZMod n)).obj
+                (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))))).obj.obj.V) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    (Stacks.AlgebraicGeometry.compactSupportCyclotomicTraceGaloisHom B X f kbar y n j hn).hom.hom.hom.hom z =
+      ULift.up (Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace B X f kbar y n j hn
         ((galoisCompactSupportGroupForgetIso (ZMod n) f j kbar
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-            ((representationSheaf.{u, 0} B X _ (ZMod n)).obj
-              (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom z)) := by
-  unfold compactSupportCyclotomicTraceGaloisHom
+            ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X _ (ZMod n)).obj
+              (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom z)) := by
+  unfold Stacks.AlgebraicGeometry.compactSupportCyclotomicTraceGaloisHom
   rw [Stacks.ContinuousCohomology.ratCircleHomMkOfForget_apply]
 
 end CyclotomicTrace
@@ -510,7 +510,7 @@ theorem etaleModuleGlobalSectionsRestrictScalars_hom_app_ΓRes {X : Scheme.{u}}
     (terminal.from U.unop).op
   have h2 := Sheaf.ΓRes_map M (terminal.from U.unop).op
   have e := etaleModuleGlobalSectionsRestrictScalars_hom_app_comp_ΓNatIso ρ X M
-  rw [Sheaf.ΓNatIsoSheafSections_hom_app_general, Sheaf.ΓNatIsoSheafSections_hom_app_general] at e
+  rw [CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general, CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general] at e
   rw [← h1, ← h2, Functor.map_comp, ← e]
   rfl
 
@@ -532,8 +532,8 @@ theorem etaleModuleGlobalSectionsDirectImageIso_hom_app_ΓRes {X Y : Scheme.{u}}
       ΓX₁.hom.app M = _
     exact (Category.assoc _ _ _).trans ((congrArg _ (Iso.inv_hom_id_app ΓX₁ M)).trans
       (Category.comp_id _))
-  rw [Sheaf.ΓNatIsoSheafSections_hom_app_general] at cR
-  exact cR.trans (Sheaf.ΓNatIsoSheafSections_hom_app_general _ _)
+  rw [CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general] at cR
+  exact cR.trans (CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general _ _)
 
 /-- **`Γ(Y, g_* -) ≅ Γ(X, -)` commutes with restriction of scalars.** -/
 theorem etaleModuleGlobalSectionsDirectImageIso_restrictScalars {X Y : Scheme.{u}} (g : X ⟶ Y)
@@ -549,7 +549,7 @@ theorem etaleModuleGlobalSectionsDirectImageIso_restrictScalars {X Y : Scheme.{u
     IsTerminal.isTerminalObj (smallEtaleBaseChange g) _ terminalIsTerminal
   have hiso : IsIso (((etaleModuleRestrictScalars ρ X).obj M).ΓRes
       (op ((smallEtaleBaseChange g).obj (⊤_ Y.Etale)))) := by
-    rw [← Sheaf.ΓNatIsoSheafSections_hom_app_general hT1 ((etaleModuleRestrictScalars ρ X).obj M)]
+    rw [← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general hT1 ((etaleModuleRestrictScalars ρ X).obj M)]
     infer_instance
   have hmono : Mono (((etaleModuleRestrictScalars ρ X).obj M).ΓRes
       (op ((smallEtaleBaseChange g).obj (⊤_ Y.Etale)))) :=
@@ -739,7 +739,7 @@ def exactFunctorPlusHomologyIso (K : CochainComplex.Plus A) (m : ℤ) :
     T.obj (K.obj.homology m) ≅ ((T.mapHomologicalComplex _).obj K.obj).homology m :=
   T.mapIso ((DerivedCategory.homologyFunctorFactors A m).app K.obj).symm ≪≫
     ((Stacks.DerivedFunctor.derivedHomologyIso T m).app (DerivedCategory.Q.obj K.obj)).symm ≪≫
-    (DerivedCategory.Plus.homologyFunctor B m).mapIso ((T.mapDerivedCategoryPlusQIso).app K) ≪≫
+    (DerivedCategory.Plus.homologyFunctor B m).mapIso (((CategoryTheory.Functor.mapDerivedCategoryPlusQIso T)).app K) ≪≫
     (DerivedCategory.homologyFunctorFactors B m).app ((T.mapHomologicalComplex _).obj K.obj)
 
 end ExactHomology
@@ -756,7 +756,7 @@ attribute [local instance 3000] Stacks.EtaleCohomology.etaleModules_enoughInject
   Stacks.EtaleCohomology.galoisModules_enoughInjectives_galoisAction
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra.IsSeparable k kbar]
 
 variable {Λ f j} in
@@ -799,9 +799,9 @@ def galoisCompactSupportResolutionGaloisIso (F : EtaleModules Λ X)
         (galoisDerivedCompactSupport Λ f j kbar
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F)) :=
   haveI := isIso_Q_map_compactSupportResolutionMap Λ f j F I
-  (galoisGlobalSections Λ (Over.mk j.toBase) kbar).homologyIsoRightDerivedFunctorPlusOfRightAcyclic
-      I.cocomplexPlus (fun n => (galoisGlobalSections Λ (Over.mk j.toBase)
-        kbar).rightAcyclic_of_injective (I.cocomplex.X n)) m ≪≫
+  (CategoryTheory.Functor.homologyIsoRightDerivedFunctorPlusOfRightAcyclic (galoisGlobalSections Λ (Over.mk j.toBase) kbar)
+      I.cocomplexPlus (fun n => (CategoryTheory.Functor.rightAcyclic_of_injective (galoisGlobalSections Λ (Over.mk j.toBase)
+        kbar) (I.cocomplex.X n))) m) ≪≫
     (DerivedCategory.Plus.homologyFunctor _ m).mapIso
       ((galoisGlobalSections Λ (Over.mk j.toBase) kbar).rightDerivedFunctorPlus.mapIso
         (asIso (DerivedCategory.Plus.Q.map (compactSupportResolutionMap F I)))).symm
@@ -816,7 +816,7 @@ lemma galoisCompactSupportForgetIso_hom_eq (K : CochainComplex.Plus (EtaleModule
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus.obj K)) ≫
         (etaleModuleGlobalSections.{u, 0} Λ
             (fieldBaseChange (Over.mk j.toBase) kbar)).rightDerivedFunctorPlus.map
-          ((Functor.mapDerivedCategoryPlusQIso (etaleModuleInverseImage.{u, 0} Λ
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleInverseImage.{u, 0} Λ
             (fieldBaseChangeProj (Over.mk j.toBase) kbar))).hom.app
               ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus.obj K)) := by
   simp only [galoisCompactSupportForgetIso, galoisCompactSupportForgetNatIso, Iso.app_hom,
@@ -855,12 +855,12 @@ theorem galoisCompactSupportResolutionGaloisIso_underlying (F : EtaleModules Λ 
   have : IsIso (DerivedCategory.Plus.Q.map (res.mapCochainComplexPlus.map ι')) :=
     isIso_Q_map_compactSupportResolutionRestrictionMap (kbar := kbar) F I
   -- (1) the inverse of `Q(ι')` against `Q ⋙ res⁺ ≅ res ⋙ Q`
-  have hq : (res.mapDerivedCategoryPlusQIso).inv.app C ≫
-      res.mapDerivedCategoryPlus.map (inv (DerivedCategory.Plus.Q.map ι')) ≫
-        (res.mapDerivedCategoryPlusQIso).hom.app J =
+  have hq : ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso res)).inv.app C ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus res).map (inv (DerivedCategory.Plus.Q.map ι')) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso res)).hom.app J =
       inv (DerivedCategory.Plus.Q.map (res.mapCochainComplexPlus.map ι')) := by
     apply IsIso.eq_inv_of_hom_inv_id
-    have hn := (res.mapDerivedCategoryPlusQIso).inv.naturality ι'
+    have hn := ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso res)).inv.naturality ι'
     simp only [Functor.comp_map] at hn
     rw [reassoc_of% hn, ← Functor.map_comp_assoc, IsIso.hom_inv_id,
       CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id_app]
@@ -870,29 +870,29 @@ theorem galoisCompactSupportResolutionGaloisIso_underlying (F : EtaleModules Λ 
   simp only [Functor.comp_map] at hfg
   have hfac := galoisDerivedGlobalSectionsForgetIso_fac Λ (Over.mk j.toBase) kbar C
   -- (3) the derived equation (★)
-  have hstar : U.mapDerivedCategoryPlus.map (Γg.mapCochainComplexPlusDerivedUnit.app C) ≫
-      U.mapDerivedCategoryPlus.map (Γg.rightDerivedFunctorPlus.map
+  have hstar : (CategoryTheory.Functor.mapDerivedCategoryPlus U).map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γg).app C) ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus U).map (Γg.rightDerivedFunctorPlus.map
         (inv (DerivedCategory.Plus.Q.map ι'))) ≫
       (galoisCompactSupportForgetIso Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F)).hom =
-      (U.mapDerivedCategoryPlusQIso).hom.app (Γg.mapCochainComplexPlus.obj C) ≫
-        Γ.mapCochainComplexPlusDerivedUnit.app (res.mapCochainComplexPlus.obj C) ≫
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso U)).hom.app (Γg.mapCochainComplexPlus.obj C) ≫
+        (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γ).app (res.mapCochainComplexPlus.obj C) ≫
         Γ.rightDerivedFunctorPlus.map
           (inv (DerivedCategory.Plus.Q.map (res.mapCochainComplexPlus.map ι'))) := by
     rw [galoisCompactSupportForgetIso_hom_eq]
-    let a := U.mapDerivedCategoryPlus.map (Γg.mapCochainComplexPlusDerivedUnit.app C)
-    let b := U.mapDerivedCategoryPlus.map (Γg.rightDerivedFunctorPlus.map
+    let a := (CategoryTheory.Functor.mapDerivedCategoryPlus U).map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γg).app C)
+    let b := (CategoryTheory.Functor.mapDerivedCategoryPlus U).map (Γg.rightDerivedFunctorPlus.map
       (inv (DerivedCategory.Plus.Q.map ι')))
     let c := (galoisDerivedGlobalSectionsForgetIso Λ (Over.mk j.toBase) kbar).hom.app
       (DerivedCategory.Plus.Q.obj J)
     let c' := (galoisDerivedGlobalSectionsForgetIso Λ (Over.mk j.toBase) kbar).hom.app
       (DerivedCategory.Plus.Q.obj C)
-    let d := Γ.rightDerivedFunctorPlus.map ((res.mapDerivedCategoryPlusQIso).hom.app J)
+    let d := Γ.rightDerivedFunctorPlus.map (((CategoryTheory.Functor.mapDerivedCategoryPlusQIso res)).hom.app J)
     let e := Γ.rightDerivedFunctorPlus.map
-      (res.mapDerivedCategoryPlus.map (inv (DerivedCategory.Plus.Q.map ι')))
-    let mi := Γ.rightDerivedFunctorPlus.map ((res.mapDerivedCategoryPlusQIso).inv.app C)
-    let mU := (U.mapDerivedCategoryPlusQIso).hom.app (Γg.mapCochainComplexPlus.obj C)
-    let uΓ := Γ.mapCochainComplexPlusDerivedUnit.app (res.mapCochainComplexPlus.obj C)
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus res).map (inv (DerivedCategory.Plus.Q.map ι')))
+    let mi := Γ.rightDerivedFunctorPlus.map (((CategoryTheory.Functor.mapDerivedCategoryPlusQIso res)).inv.app C)
+    let mU := ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso U)).hom.app (Γg.mapCochainComplexPlus.obj C)
+    let uΓ := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γ).app (res.mapCochainComplexPlus.obj C)
     have e1 : b ≫ c = c' ≫ e := hfg
     have e2 : a ≫ c' = mU ≫ uΓ ≫ mi := hfac
     have e3 : mi ≫ e ≫ d = Γ.rightDerivedFunctorPlus.map
@@ -909,7 +909,7 @@ theorem galoisCompactSupportResolutionGaloisIso_underlying (F : EtaleModules Λ 
       _ = _ := congrArg (fun t => mU ≫ uΓ ≫ t) e3
   -- (4) assemble on homology
   have hdhi := (Stacks.DerivedFunctor.derivedHomologyIso U m).inv.naturality
-    (DerivedCategory.Plus.ι.map (Γg.mapCochainComplexPlusDerivedUnit.app C ≫
+    (DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γg).app C ≫
       Γg.rightDerivedFunctorPlus.map (inv (DerivedCategory.Plus.Q.map ι'))))
   simp only [Functor.comp_map] at hdhi
   have hH := congrArg (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) m).map hstar
@@ -918,26 +918,26 @@ theorem galoisCompactSupportResolutionGaloisIso_underlying (F : EtaleModules Λ 
   let PHM := DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) m
   let fG := (DerivedCategory.homologyFunctorFactors (GaloisModules Λ k kbar) m).app
     ((Γg.mapHomologicalComplex _).obj C.obj)
-  let uG := Γg.mapCochainComplexPlusDerivedUnit.app C
+  let uG := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γg).app C
   let φ := inv (DerivedCategory.Plus.Q.map ι')
   let M := galoisDerivedCompactSupport Λ f j kbar
     ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ X) 0).obj F)
   let dHI := Stacks.DerivedFunctor.derivedHomologyIso U m
   let gc := (galoisCompactSupportForgetIso Λ f j kbar
     ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, 0} Λ X) 0).obj F)).hom
-  let mU := (U.mapDerivedCategoryPlusQIso).hom.app (Γg.mapCochainComplexPlus.obj C)
+  let mU := ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso U)).hom.app (Γg.mapCochainComplexPlus.obj C)
   let fU := (DerivedCategory.homologyFunctorFactors (ModuleCat.{u + 1} Λ) m).app
     ((U.mapHomologicalComplex _).obj (Γg.mapCochainComplexPlus.obj C).obj)
-  let uΓ := Γ.mapCochainComplexPlusDerivedUnit.app (res.mapCochainComplexPlus.obj C)
+  let uΓ := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Γ).app (res.mapCochainComplexPlus.obj C)
   let rr := Γ.rightDerivedFunctorPlus.map
     (inv (DerivedCategory.Plus.Q.map (res.mapCochainComplexPlus.map ι')))
   have hdhi' : U.map (PH.map (uG ≫ Γg.rightDerivedFunctorPlus.map φ)) ≫
       dHI.inv.app (DerivedCategory.Plus.ι.obj M) =
       dHI.inv.app (DerivedCategory.Q.obj (Γg.mapCochainComplexPlus.obj C).obj) ≫
-        PHM.map (U.mapDerivedCategoryPlus.map (uG ≫ Γg.rightDerivedFunctorPlus.map φ)) := hdhi
-  have hH' : PHM.map (U.mapDerivedCategoryPlus.map (uG ≫ Γg.rightDerivedFunctorPlus.map φ)) ≫
+        PHM.map ((CategoryTheory.Functor.mapDerivedCategoryPlus U).map (uG ≫ Γg.rightDerivedFunctorPlus.map φ)) := hdhi
+  have hH' : PHM.map ((CategoryTheory.Functor.mapDerivedCategoryPlus U).map (uG ≫ Γg.rightDerivedFunctorPlus.map φ)) ≫
       PHM.map gc = PHM.map mU ≫ PHM.map uΓ ≫ PHM.map rr :=
-    (congrArg (· ≫ PHM.map gc) ((congrArg PHM.map (U.mapDerivedCategoryPlus.map_comp uG
+    (congrArg (· ≫ PHM.map gc) ((congrArg PHM.map ((CategoryTheory.Functor.mapDerivedCategoryPlus U).map_comp uG
       (Γg.rightDerivedFunctorPlus.map φ))).trans (PHM.map_comp _ _))).trans
       ((Category.assoc _ _ _).trans (hH.trans (congrArg (PHM.map mU ≫ ·) (PHM.map_comp uΓ rr))))
   change U.map (fG.inv ≫ PH.map uG ≫ PH.map (Γg.rightDerivedFunctorPlus.map φ)) ≫
@@ -982,29 +982,29 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 attribute [local instance 3000] Stacks.EtaleCohomology.etaleModules_enoughInjectives_galoisAction
   Stacks.EtaleCohomology.galoisModules_enoughInjectives_galoisAction
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   [CompactSpace (kbar ≃ₐ[k] kbar)]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
-  (j : CompactificationOf (Over.mk f))
-  (K₀ : letI := connectedSpace_of_isCurve B X f
-    CochainComplex.InjectiveResolution
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
+  (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f))
+  (K₀ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.CochainComplex.InjectiveResolution
       ((CochainComplex.singleFunctor _ 0).obj
         ((etaleModuleExtensionByZero (ZMod n) j.immersion).obj
-          ((representationSheaf B X _ (ZMod n)).obj (cyclotomicContinuousModule B X f kbar y n)))))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)))))
 
 /-- `K = res_ℤ K₀`: the injective resolution `K₀` of `j_! ℱ_μ` as a complex of abelian sheaves. -/
-abbrev cyclotomicIntResolution :
+abbrev _root_.Stacks.AlgebraicGeometry.cyclotomicIntResolution :
     CochainComplex (EtaleModules.{u, 0} ℤ (Over.mk j.toBase).left) ℤ :=
   ((etaleModuleRestrictScalars (Int.castRingHom (ZMod n))
     (Over.mk j.toBase).left).mapHomologicalComplex _).obj K₀.cocomplex
 
 /-- **`Γ^Gal_ℤ(res_ℤ K₀) = res_ℤ Γ^Gal_{ℤ/n}(K₀)`** as complexes of discrete Galois modules
 (`Stacks.EtaleCohomology.galoisGlobalSectionsRestrictScalarsIntIso`, degreewise). -/
-def galoisHomOpGCyclotomicIso :
+def _root_.Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicIso :
     Stacks.EtaleCohomology.galoisHomOpG (Over.mk j.toBase) kbar
-        (cyclotomicIntResolution B X f kbar y n j K₀) ≅
+        (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y n j K₀) ≅
       ((Stacks.ContinuousCohomology.continuousModuleForget (ZMod n)
         (kbar ≃ₐ[k] kbar)).mapHomologicalComplex _).obj
           (((galoisGlobalSections (ZMod n) (Over.mk j.toBase) kbar).mapHomologicalComplex
@@ -1023,35 +1023,35 @@ def galoisHomOpGCyclotomicIso :
     (galoisGlobalSectionsRestrictScalarsIntIso (ZMod n) (Over.mk j.toBase) kbar) _).app K₀.cocomplex
 
 /-- **`Hᵐ(Γ^Gal_ℤ(res_ℤ K₀)) = res_ℤ Hᵐ(Γ^Gal_{ℤ/n}(K₀))`** as discrete Galois modules. -/
-def galoisHomOpGCyclotomicHomologyIso (m : ℤ) :
+def _root_.Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicHomologyIso (m : ℤ) :
     (DerivedCategory.homologyFunctor (GaloisModules ℤ k kbar) m).obj
         (DerivedCategory.Q.obj (Stacks.EtaleCohomology.galoisHomOpG (Over.mk j.toBase) kbar
-          (cyclotomicIntResolution B X f kbar y n j K₀))) ≅
+          (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y n j K₀))) ≅
       (Stacks.ContinuousCohomology.continuousModuleForget (ZMod n) (kbar ≃ₐ[k] kbar)).obj
         ((((galoisGlobalSections (ZMod n) (Over.mk j.toBase) kbar).mapHomologicalComplex
           _).obj K₀.cocomplex).homology m) :=
   (DerivedCategory.homologyFunctorFactors _ m).app _ ≪≫
     (HomologicalComplex.homologyFunctor _ _ m).mapIso
-      (galoisHomOpGCyclotomicIso B X f kbar y n j K₀) ≪≫
+      (Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicIso B X f kbar y n j K₀) ≪≫
     (Stacks.EtaleCohomology.exactFunctorPlusHomologyIso
       (Stacks.ContinuousCohomology.continuousModuleForget (ZMod n) (kbar ≃ₐ[k] kbar))
       ((galoisGlobalSections (ZMod n) (Over.mk j.toBase) kbar).mapCochainComplexPlus.obj
         K₀.cocomplexPlus) m).symm
 
 /-- **`Hᵐ(Γ^Gal_ℤ(res_ℤ K₀)) = res_ℤ Hᵐ(RΓ^Gal_c(X_k̄, ℱ_μ))`** as discrete Galois modules. -/
-def galoisHomOpGCyclotomicDerivedIso (m : ℤ) :
+def _root_.Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicDerivedIso (m : ℤ) :
     (DerivedCategory.homologyFunctor (GaloisModules ℤ k kbar) m).obj
         (DerivedCategory.Q.obj (Stacks.EtaleCohomology.galoisHomOpG (Over.mk j.toBase) kbar
-          (cyclotomicIntResolution B X f kbar y n j K₀))) ≅
-      letI := connectedSpace_of_isCurve B X f
+          (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y n j K₀))) ≅
+      letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       (Stacks.ContinuousCohomology.continuousModuleForget (ZMod n) (kbar ≃ₐ[k] kbar)).obj
         ((DerivedCategory.Plus.homologyFunctor (GaloisModules (ZMod n) k kbar) m).obj
           (galoisDerivedCompactSupport (ZMod n) f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-              ((representationSheaf B X _ (ZMod n)).obj
-                (cyclotomicContinuousModule B X f kbar y n))))) :=
-  letI := connectedSpace_of_isCurve B X f
-  galoisHomOpGCyclotomicHomologyIso B X f kbar y n j K₀ m ≪≫
+              ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+                (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))))) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicHomologyIso B X f kbar y n j K₀ m ≪≫
     (Stacks.ContinuousCohomology.continuousModuleForget (ZMod n) (kbar ≃ₐ[k] kbar)).mapIso
       (galoisCompactSupportResolutionGaloisIso (ZMod n) f j kbar _ K₀ m)
 
@@ -1059,19 +1059,19 @@ def galoisHomOpGCyclotomicDerivedIso (m : ℤ) :
 `RΓ^Gal_c(X_k̄, ℱ_μ)` (`AlgebraicGeometry.galoisHomOpGCyclotomicDerivedIso`), and `Hᵐ_c` of a
 curve vanishes for `m > 2`
 (`Stacks.EtaleCohomology.isZero_galoisCompactSupportCohomologyGroup_of_two_lt`). -/
-instance isLE_galoisHomOpG_cyclotomic :
+instance _root_.Stacks.AlgebraicGeometry.isLE_galoisHomOpG_cyclotomic :
     (DerivedCategory.Q.obj (Stacks.EtaleCohomology.galoisHomOpG (Over.mk j.toBase) kbar
-      (cyclotomicIntResolution B X f kbar y n j K₀))).IsLE 2 := by
-  let := connectedSpace_of_isCurve B X f
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y n j K₀))).IsLE 2 := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   rw [DerivedCategory.isLE_iff]
   intro i hi
-  refine IsZero.of_iso ?_ (galoisHomOpGCyclotomicDerivedIso B X f kbar y n j K₀ i)
+  refine IsZero.of_iso ?_ (Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicDerivedIso B X f kbar y n j K₀ i)
   apply Functor.map_isZero
   let U := Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} (ZMod n) (kbar ≃ₐ[k] kbar)
   have : U.Faithful :=
     ⟨fun h => ObjectProperty.hom_ext _ (ObjectProperty.hom_ext _ (Action.hom_ext _ _ h))⟩
   have hU := (isZero_galoisCompactSupportCohomologyGroup_of_two_lt f j kbar (ZMod n)
-    ((representationSheaf B X _ (ZMod n)).obj (cyclotomicContinuousModule B X f kbar y n)) i
+    ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)) i
       hi).of_iso (galoisCompactSupportGroupForgetIso (ZMod n) f j kbar _ i)
   rw [IsZero.iff_id_eq_zero]
   apply U.map_injective
@@ -1081,11 +1081,11 @@ instance isLE_galoisHomOpG_cyclotomic :
 /-- **The identification `H²(Γ^Gal_ℤ(res_ℤ K₀)) = res_ℤ H²(Γ(X̄_k̄, K₀|_{X̄_k̄}))` of underlying
 groups**: the coefficient change `Γ^Gal_ℤ(res_ℤ K₀) = res_ℤ Γ^Gal_{ℤ/n}(K₀)`, then forgetting the
 Galois action (`Stacks.EtaleCohomology.exactFunctorPlusHomologyIso`). -/
-def galoisHomOpCyclotomicUnderlyingIso :
+def _root_.Stacks.AlgebraicGeometry.galoisHomOpCyclotomicUnderlyingIso :
     (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} ℤ (kbar ≃ₐ[k] kbar)).obj
         ((DerivedCategory.homologyFunctor (GaloisModules ℤ k kbar) 2).obj
           (DerivedCategory.Q.obj (Stacks.EtaleCohomology.galoisHomOpG (Over.mk j.toBase) kbar
-            (cyclotomicIntResolution B X f kbar y n j K₀)))) ≅
+            (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y n j K₀)))) ≅
       (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom (ZMod n))).obj
         ((((etaleModuleGlobalSections.{u, 0} (ZMod n)
           (fieldBaseChange (Over.mk j.toBase) kbar)).mapHomologicalComplex _).obj
@@ -1093,7 +1093,7 @@ def galoisHomOpCyclotomicUnderlyingIso :
               (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapHomologicalComplex _).obj
                 K₀.cocomplex)).homology ((2 : ℕ) : ℤ)) :=
   (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} ℤ (kbar ≃ₐ[k] kbar)).mapIso
-      (galoisHomOpGCyclotomicHomologyIso B X f kbar y n j K₀ ((2 : ℕ) : ℤ)) ≪≫
+      (Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicHomologyIso B X f kbar y n j K₀ ((2 : ℕ) : ℤ)) ≪≫
     (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom (ZMod n))).mapIso
       (Stacks.EtaleCohomology.exactFunctorPlusHomologyIso
         (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} (ZMod n) (kbar ≃ₐ[k] kbar))
@@ -1105,16 +1105,16 @@ omit [CompactSpace (kbar ≃ₐ[k] kbar)] [Smooth f] in
 `representationSheaf.{u, 0}` (as in `AlgebraicGeometry.compactSupportCyclotomicTraceGaloisHom`) is
 the same map as with `ℱ_μ` written without the universe annotation (as in the injective resolution
 `K₀`); the two only differ in how a universe of a category instance is spelled. -/
-theorem galoisCompactSupportGroupForgetIso_hom_cyclotomic_eq :
-    letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.galoisCompactSupportGroupForgetIso_hom_cyclotomic_eq :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     (galoisCompactSupportGroupForgetIso (ZMod n) f j kbar
       ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-        ((representationSheaf.{u, 0} B X _ (ZMod n)).obj
-          (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom =
+        ((Stacks.AlgebraicGeometry.representationSheaf.{u, 0} B X _ (ZMod n)).obj
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom =
     (galoisCompactSupportGroupForgetIso (ZMod n) f j kbar
       ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-        ((representationSheaf B X _ (ZMod n)).obj
-          (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom :=
+        ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom :=
   rfl
 
 /-- **The Galois-equivariant trace `tr : H²(Γ^Gal(res_ℤ K₀)) ⟶ ℚ/ℤ`**, a morphism of discrete
@@ -1123,13 +1123,13 @@ theorem galoisCompactSupportGroupForgetIso_hom_cyclotomic_eq :
 (`AlgebraicGeometry.galoisHomOpGCyclotomicDerivedIso`), then the trace
 (`AlgebraicGeometry.compactSupportCyclotomicTraceGaloisHom`, Tag 03VK at `ρ_μ`). Its formula is
 `AlgebraicGeometry.galoisHomOpCyclotomicTrace_apply`. -/
-def galoisHomOpCyclotomicTrace (hn : IsUnit ((n : ℕ) : kbar)) :
+def _root_.Stacks.AlgebraicGeometry.galoisHomOpCyclotomicTrace (hn : IsUnit ((n : ℕ) : kbar)) :
     (DerivedCategory.homologyFunctor (GaloisModules ℤ k kbar) 2).obj
         (DerivedCategory.Q.obj (Stacks.EtaleCohomology.galoisHomOpG (Over.mk j.toBase) kbar
-          (cyclotomicIntResolution B X f kbar y n j K₀))) ⟶
+          (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y n j K₀))) ⟶
       Stacks.ContinuousCohomology.ratCircle.{u, u + 1} (kbar ≃ₐ[k] kbar) :=
-  (galoisHomOpGCyclotomicDerivedIso B X f kbar y n j K₀ ((2 : ℕ) : ℤ)).hom ≫
-    compactSupportCyclotomicTraceGaloisHom B X f kbar y n j hn
+  (Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicDerivedIso B X f kbar y n j K₀ ((2 : ℕ) : ℤ)).hom ≫
+    Stacks.AlgebraicGeometry.compactSupportCyclotomicTraceGaloisHom B X f kbar y n j hn
 
 /-- **The formula for the Galois-equivariant trace**: on underlying groups, `tr(x)` is
 `AlgebraicGeometry.compactSupportCyclotomicTrace` (Tag 03VK at `ρ_μ`, then the scalar in
@@ -1138,32 +1138,32 @@ def galoisHomOpCyclotomicTrace (hn : IsUnit ((n : ℕ) : kbar)) :
 `H²(Γ(X̄_k̄, K₀|))` under `AlgebraicGeometry.galoisHomOpCyclotomicUnderlyingIso`. The input is the
 comparison `Stacks.EtaleCohomology.galoisCompactSupportResolutionGaloisIso_underlying` of the chain
 model with `RΓ^Gal_c`. -/
-theorem galoisHomOpCyclotomicTrace_apply (hn : IsUnit ((n : ℕ) : kbar))
+theorem _root_.Stacks.AlgebraicGeometry.galoisHomOpCyclotomicTrace_apply (hn : IsUnit ((n : ℕ) : kbar))
     (x : ((DerivedCategory.homologyFunctor (GaloisModules ℤ k kbar) 2).obj
       (DerivedCategory.Q.obj (Stacks.EtaleCohomology.galoisHomOpG (Over.mk j.toBase) kbar
-        (cyclotomicIntResolution B X f kbar y n j K₀)))).obj.obj.V) :
-    ((galoisHomOpCyclotomicTrace B X f kbar y n j K₀ hn).hom.hom.hom.hom x).down =
-      compactSupportCyclotomicTrace B X f kbar y n j hn
+        (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y n j K₀)))).obj.obj.V) :
+    ((Stacks.AlgebraicGeometry.galoisHomOpCyclotomicTrace B X f kbar y n j K₀ hn).hom.hom.hom.hom x).down =
+      Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace B X f kbar y n j hn
         ((galoisCompactSupportResolutionIso (f := f) kbar _ K₀ ((2 : ℕ) : ℤ)).hom
-          ((galoisHomOpCyclotomicUnderlyingIso B X f kbar y n j K₀).hom x)) := by
-  let := connectedSpace_of_isCurve B X f
+          ((Stacks.AlgebraicGeometry.galoisHomOpCyclotomicUnderlyingIso B X f kbar y n j K₀).hom x)) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   -- The derived comparison and the class `w` of `x` in `H²(Γ^Gal(K₀))`.
-  let D := galoisHomOpGCyclotomicDerivedIso B X f kbar y n j K₀ ((2 : ℕ) : ℤ)
-  let w := (galoisHomOpGCyclotomicHomologyIso B X f kbar y n j K₀ ((2 : ℕ) : ℤ)).hom.hom.hom.hom x
-  have h1 : (galoisHomOpCyclotomicTrace B X f kbar y n j K₀ hn).hom.hom.hom.hom x =
-      (compactSupportCyclotomicTraceGaloisHom B X f kbar y n j hn).hom.hom.hom.hom
+  let D := Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicDerivedIso B X f kbar y n j K₀ ((2 : ℕ) : ℤ)
+  let w := (Stacks.AlgebraicGeometry.galoisHomOpGCyclotomicHomologyIso B X f kbar y n j K₀ ((2 : ℕ) : ℤ)).hom.hom.hom.hom x
+  have h1 : (Stacks.AlgebraicGeometry.galoisHomOpCyclotomicTrace B X f kbar y n j K₀ hn).hom.hom.hom.hom x =
+      (Stacks.AlgebraicGeometry.compactSupportCyclotomicTraceGaloisHom B X f kbar y n j hn).hom.hom.hom.hom
         (D.hom.hom.hom.hom x) := rfl
-  have e1 := h1.trans (compactSupportCyclotomicTraceGaloisHom_apply B X f kbar y n j hn
+  have e1 := h1.trans (Stacks.AlgebraicGeometry.compactSupportCyclotomicTraceGaloisHom_apply B X f kbar y n j hn
     (D.hom.hom.hom.hom x))
   have e2 := ConcreteCategory.congr_hom
-    (galoisCompactSupportGroupForgetIso_hom_cyclotomic_eq B X f kbar y n j) (D.hom.hom.hom.hom x)
+    (Stacks.AlgebraicGeometry.galoisCompactSupportGroupForgetIso_hom_cyclotomic_eq B X f kbar y n j) (D.hom.hom.hom.hom x)
   have hU := ConcreteCategory.congr_hom
     (Stacks.EtaleCohomology.galoisCompactSupportResolutionGaloisIso_underlying (ZMod n) f j kbar _
       K₀ ((2 : ℕ) : ℤ)) w
   have e3 : D.hom.hom.hom.hom x =
       ((Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} (ZMod n) (kbar ≃ₐ[k] kbar)).map
         (galoisCompactSupportResolutionGaloisIso (ZMod n) f j kbar _ K₀ ((2 : ℕ) : ℤ)).hom) w := rfl
-  have e4 : (galoisHomOpCyclotomicUnderlyingIso B X f kbar y n j K₀).hom x =
+  have e4 : (Stacks.AlgebraicGeometry.galoisHomOpCyclotomicUnderlyingIso B X f kbar y n j K₀).hom x =
       (Stacks.EtaleCohomology.exactFunctorPlusHomologyIso
         (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} (ZMod n) (kbar ≃ₐ[k] kbar))
         ((galoisGlobalSections (ZMod n) (Over.mk j.toBase) kbar).mapCochainComplexPlus.obj
@@ -1173,15 +1173,15 @@ theorem galoisHomOpCyclotomicTrace_apply (hn : IsUnit ((n : ℕ) : kbar))
   have eA := e2.trans (congrArg (ConcreteCategory.hom
     (galoisCompactSupportGroupForgetIso (ZMod n) f j kbar
       ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-        ((representationSheaf B X _ (ZMod n)).obj
-          (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom) e3)
+        ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom) e3)
   have eB := (ConcreteCategory.comp_apply
       ((Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} (ZMod n) (kbar ≃ₐ[k] kbar)).map
         (galoisCompactSupportResolutionGaloisIso (ZMod n) f j kbar _ K₀ ((2 : ℕ) : ℤ)).hom)
       (galoisCompactSupportGroupForgetIso (ZMod n) f j kbar
       ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-        ((representationSheaf B X _ (ZMod n)).obj
-          (cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom w).symm.trans hU
+        ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj
+          (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n))) ((2 : ℕ) : ℤ)).hom w).symm.trans hU
   have eC := ConcreteCategory.comp_apply (Stacks.EtaleCohomology.exactFunctorPlusHomologyIso
         (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} (ZMod n) (kbar ≃ₐ[k] kbar))
         ((galoisGlobalSections (ZMod n) (Over.mk j.toBase) kbar).mapCochainComplexPlus.obj
@@ -1192,7 +1192,7 @@ theorem galoisHomOpCyclotomicTrace_apply (hn : IsUnit ((n : ℕ) : kbar))
     e4.symm
   have eL := congrArg ULift.down e1
   beta_reduce at eA eB eC eD eL ⊢
-  exact eL.trans (congrArg (compactSupportCyclotomicTrace B X f kbar y n j hn)
+  exact eL.trans (congrArg (Stacks.AlgebraicGeometry.compactSupportCyclotomicTrace B X f kbar y n j hn)
     ((eA.trans eB).trans (eC.trans eD)))
 
 end GaloisTrace

@@ -21,9 +21,11 @@ through these four relations, and the projections by the injections.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
@@ -38,18 +40,19 @@ projections are the only maps `p', q'` with `p' ∘ i = id`, `q' ∘ j = id`, `p
   `i ∘ p + j ∘ q = id`, uniqueness of `p, q` given `i, j`, and the recognition criterion \
   (a bicone with `i ∘ p + j ∘ q = id` is a direct sum); the data of the recognition criterion \
   is Mathlib's `isBinaryBilimitOfTotal`"]
-theorem BinaryBicone.nonempty_isBilimit_iff_total_and_unique {X Y : C} (b : BinaryBicone X Y) :
+theorem BinaryBicone.nonempty_isBilimit_iff_total_and_unique {X Y : C} (b : Limits.BinaryBicone X Y) :
     (Nonempty b.IsBilimit ↔ b.fst ≫ b.inl + b.snd ≫ b.inr = 𝟙 b.pt) ∧
     (Nonempty b.IsBilimit →
       (∀ (i : X ⟶ b.pt) (j : Y ⟶ b.pt), i ≫ b.fst = 𝟙 X → j ≫ b.snd = 𝟙 Y → j ≫ b.fst = 0 →
         i ≫ b.snd = 0 → i = b.inl ∧ j = b.inr) ∧
       (∀ (p : b.pt ⟶ X) (q : b.pt ⟶ Y), b.inl ≫ p = 𝟙 X → b.inr ≫ q = 𝟙 Y → b.inr ≫ p = 0 →
         b.inl ≫ q = 0 → p = b.fst ∧ q = b.snd)) := by
-  refine ⟨⟨fun ⟨hb⟩ => IsBilimit.binary_total hb, fun h => ⟨isBinaryBilimitOfTotal b h⟩⟩,
+  refine ⟨⟨fun ⟨hb⟩ => Limits.IsBilimit.binary_total hb, fun h => ⟨Limits.isBinaryBilimitOfTotal b h⟩⟩,
     fun ⟨hb⟩ => ⟨fun i j hi hj hjp hiq => ⟨?_, ?_⟩, fun p q hp hq hjp hiq => ⟨?_, ?_⟩⟩⟩
-  · exact BinaryFan.IsLimit.hom_ext hb.isLimit (by simpa using hi) (by simpa using hiq)
-  · exact BinaryFan.IsLimit.hom_ext hb.isLimit (by simpa using hjp) (by simpa using hj)
-  · exact BinaryCofan.IsColimit.hom_ext hb.isColimit (by simpa using hp) (by simpa using hjp)
-  · exact BinaryCofan.IsColimit.hom_ext hb.isColimit (by simpa using hiq) (by simpa using hq)
+  · exact Limits.BinaryFan.IsLimit.hom_ext hb.isLimit (by simpa using hi) (by simpa using hiq)
+  · exact Limits.BinaryFan.IsLimit.hom_ext hb.isLimit (by simpa using hjp) (by simpa using hj)
+  · exact Limits.BinaryCofan.IsColimit.hom_ext hb.isColimit (by simpa using hp) (by simpa using hjp)
+  · exact Limits.BinaryCofan.IsColimit.hom_ext hb.isColimit (by simpa using hiq) (by simpa using hq)
 
 end CategoryTheory.Limits
+end Stacks

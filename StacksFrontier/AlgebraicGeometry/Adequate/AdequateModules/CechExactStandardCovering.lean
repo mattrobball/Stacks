@@ -102,7 +102,7 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- Precomposing with an isomorphism does not change the set-theoretic image of a morphism of
 schemes, an isomorphism being surjective on points. -/
@@ -126,22 +126,22 @@ affine `τ`-covering of `Spec C₀` by
 the `A'ⱼ`; only the projections are needed. -/
 public theorem hasFactoringCovering_of_proj (B : BigSite τ S) (A : CommRingCat.{u})
     (f : Spec A ⟶ S) {n : ℕ} (P : Fin n → CommAlgCat.{u} A)
-    (hstd : IsStandardCovering τ (fun j => Spec (CommRingCat.of ↥(P j)))
+    (hstd : AlgebraicGeometry.IsStandardCovering τ (fun j => Spec (CommRingCat.of ↥(P j)))
       (fun j => Spec.map (CommRingCat.ofHom (algebraMap ↥A ↥(P j)))))
-    {A' C₀ C₁ : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)}
+    {A' C₀ C₁ : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)}
     (π : ∀ j, A'.obj ⟶ P j) (iB : C₀ ⟶ C₁) (iA : A' ⟶ C₁)
     (hc : IsColimit (BinaryCofan.mk
-      ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iB)
-      ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iA))) :
+      ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iB)
+      ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iA))) :
     B.HasFactoringCovering ((affineSpecOver B A f).map iB.op) := by
   have hbc := hstd.pullback_fst (V := Spec (CommRingCat.of ↥C₀.obj))
     (Spec.map (CommRingCat.ofHom (algebraMap ↥A ↥C₀.obj)))
-  have hD : ∀ j, schemeSizeBelow B.cutoff
+  have hD : ∀ j, AlgebraicGeometry.schemeSizeBelow B.cutoff
       (Spec (CommRingCat.of (↥C₀.obj ⊗[↥A] ↥(P j)))) := fun j => by
-    change (Spec (CommRingCat.of (↥C₀.obj ⊗[↥A] ↥(P j)))).size < B.cutoff
-    rw [← Scheme.size_congr (pullbackSpecIso ↥A ↥C₀.obj ↥(P j))]
+    change (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (↥C₀.obj ⊗[↥A] ↥(P j))))) < B.cutoff
+    rw [← AlgebraicGeometry.Scheme.size_congr (pullbackSpecIso ↥A ↥C₀.obj ↥(P j))]
     exact B.size_lt_of_isStandardCovering hbc C₀.property j
-  let D : Fin n → AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff) :=
+  let D : Fin n → AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
     fun j => ⟨CommAlgCat.of ↥A (↥C₀.obj ⊗[↥A] ↥(P j)), hD j⟩
   let inc : ∀ j, C₀ ⟶ D j := fun j =>
     ObjectProperty.homMk (CommAlgCat.ofHom Algebra.TensorProduct.includeLeft)
@@ -153,7 +153,7 @@ public theorem hasFactoringCovering_of_proj (B : BigSite τ S) (A : CommRingCat.
       (affineSpecOver B A f).map (inc j).op := fun j => by
     rw [← Functor.map_comp, ← op_comp]
     exact congrArg (fun φ => (affineSpecOver B A f).map (Quiver.Hom.op φ))
-      ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map_injective
+      ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map_injective
         (BinaryCofan.IsColimit.inl_desc hc _ _))
   have hfst : ∀ j, (B.toOver.map ((affineSpecOver B A f).map (inc j).op)).left =
       (pullbackSpecIso ↥A ↥C₀.obj ↥(P j)).inv ≫
@@ -161,12 +161,12 @@ public theorem hasFactoringCovering_of_proj (B : BigSite τ S) (A : CommRingCat.
           (Spec.map (CommRingCat.ofHom (algebraMap ↥A ↥(P j)))) := fun j => by
     rw [pullbackSpecIso_inv_fst]
     rfl
-  have hri := ExtendingFunctors.respectsIso_coveringMorphismProperty.{u} τ
+  have hri := AlgebraicGeometry.ExtendingFunctors.respectsIso_coveringMorphismProperty.{u} τ
   refine ⟨ULift.{u} (Fin n), fun i => (affineSpecOver B A f).obj (op (D i.down)),
     fun i => (affineSpecOver B A f).map (dsc i.down).op, fun i => ?_, fun x => ?_⟩
   · rw [hkg i.down, hfst i.down]
     exact MorphismProperty.RespectsIso.precomp _ _ _
-      (ExtendingFunctors.coveringMorphismProperty_of_isStandardCovering τ hbc i.down)
+      (AlgebraicGeometry.ExtendingFunctors.coveringMorphismProperty_of_isStandardCovering τ hbc i.down)
   · have hx : x ∈ ⋃ j, Set.range (pullback.fst
         (Spec.map (CommRingCat.ofHom (algebraMap ↥A ↥C₀.obj)))
         (Spec.map (CommRingCat.ofHom (algebraMap ↥A ↥(P j))))) :=
@@ -191,11 +191,11 @@ passage through the product algebra of [Stacks, Tag 06VB], and nothing about `F`
 `CategoryTheory.SheafOfModules.isSheaf` is used. -/
 public theorem cechExactOn_affineSectionFunctor_pi (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf) (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (hA : schemeSizeBelow B.cutoff (Spec A)) {n : ℕ} (P : Fin n → CommAlgCat.{u} A)
-    (hstd : IsStandardCovering τ (fun j => Spec (CommRingCat.of ↥(P j)))
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A)) {n : ℕ} (P : Fin n → CommAlgCat.{u} A)
+    (hstd : AlgebraicGeometry.IsStandardCovering τ (fun j => Spec (CommRingCat.of ↥(P j)))
       (fun j => Spec.map (CommRingCat.ofHom (algebraMap ↥A ↥(P j))))) :
     AdequateFunctor.CechExactOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f)
       ⟨CommAlgCat.of ↥A (∀ j, ↥(P j)),
         schemeSizeBelow_Spec_pi B (fun j => CommRingCat.of ↥(P j))

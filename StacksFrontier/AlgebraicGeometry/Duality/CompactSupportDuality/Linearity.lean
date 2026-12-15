@@ -41,19 +41,21 @@ statement by `letI`.
 * [Stacks Project, Tag 08DK](https://stacks.math.columbia.edu/tag/08DK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
 
 /-- `R𝓗om_{𝒪_X}(-, M)` as a contravariant functor on `D(𝒪_X)`, in the scheme's spelling of
 `𝒪_X`-modules. On objects it is `AlgebraicGeometry.RingedSite.derivedDualInto`. -/
-def schemeDerivedDualFunctor {X : Scheme.{u}}
+def schemeDerivedDualFunctor {X : AlgebraicGeometry.Scheme.{u}}
     (M : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard X.Modules)) :
     letI := HasDerivedCategory.standard X.Modules
     (DerivedCategory X.Modules)ᵒᵖ ⥤ DerivedCategory X.Modules :=
@@ -167,7 +169,7 @@ def structureSheafHomLinearEquiv
       have hs : a • s = s ≫ (a • 𝟙 E) := by rw [Linear.comp_smul, Category.comp_id]
       have hΓ : (derivedGlobalSectionsOver q).map (a • 𝟙 E) =
           a • 𝟙 ((derivedGlobalSectionsOver q).obj E) :=
-        _root_.AlgebraicGeometry.derivedGlobalSectionsOver_map_smul_id (X := Over.mk q) a E
+        derivedGlobalSectionsOver_map_smul_id (X := Over.mk q) a E
       rw [hs, structureSheafHomAddEquiv_comp, hΓ, Functor.Linear.map_smul,
         CategoryTheory.Functor.map_id]
       rfl }
@@ -175,3 +177,4 @@ def structureSheafHomLinearEquiv
 end AlgebraicGeometry
 
 end
+end Stacks

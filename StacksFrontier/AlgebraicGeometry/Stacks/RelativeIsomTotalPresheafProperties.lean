@@ -38,17 +38,19 @@ finite presentation when `f` makes `𝒳` a gerbe over `𝒴`.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -56,7 +58,7 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 relative diagonal `Δ_f`; its apex is `Isom^α_{𝒳/𝒴}(x₁, x₂)`. -/
 noncomputable abbrev relativeIsomorphismSquare (f : 𝒳 ⟶ 𝒴)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (Bicategory.InducedBicategory.mkHom (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α) :
       (algebraicSpaceStack.{u, w} B S hS Z hZ).val ⟶
         twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom)
@@ -73,11 +75,11 @@ abbrev RelativeDiagonalHasProp (P : MorphismProperty (AlgebraicSpaces B S hS)) (
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
           (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val.p y
-          (CatFiberedInGroupoids.homFunctor
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor
             (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))
 
@@ -90,39 +92,39 @@ theorem prop_relativeIsomorphismTotalProj_of_relativeDiagonal
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
     (f : 𝒳 ⟶ 𝒴) (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f)
     (hP : RelativeDiagonalHasProp B S hS P f) :
-    P (ObjectProperty.homMk (PresheafOfCategories.elementsTotalProj Z
-        (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+    P (ObjectProperty.homMk (CategoryTheory.PresheafOfCategories.elementsTotalProj Z
+        (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
           𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
           (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w)) :
       (⟨relativeIsomorphismTotalPresheaf B S hS Z hZ f x₁ x₂ α,
         isAlgebraicSpace_relativeIsomorphismTotalPresheaf B S hS Z hZ f x₁ x₂ α⟩ :
           AlgebraicSpaces B S hS) ⟶ ⟨Z, hZ⟩) := by
   set R := relativeIsomorphismSquare B S hS Z hZ f x₁ x₂ α with hRdef
-  have hR : Bicategory.IsTwoFibreProduct R :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have hfst := prop_baseChange_of_isTwoFibreProduct.{u, u, u} B S hS P 𝒳.val _ _ _ _ R hR hP
   have hrep : IsRepresentableByAlgebraicSpaces B S hS R.fst.hom :=
     isRepresentableByAlgebraicSpaces_relativeIsomorphismSpaceOverSpaceProj B S hS Z hZ f x₁ x₂ α
-  set W := TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+  set W := CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
     𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
     (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w with hW
   let E := (nonempty_equivalenceOver_relativeIsomorphismSpaceOverSpaceProj B S hS Z hZ f x₁ x₂
     α).some
   let eF := ((E.compRight (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p).ofEq
       (relativeIsomorphismSpaceOverSpaceProj B S hS Z hZ f x₁ x₂ α).w).trans
-    (PresheafOfCategories.totalElementsEquivalenceOver Z W)
+    (CategoryTheory.PresheafOfCategories.totalElementsEquivalenceOver Z W)
   have h := (hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS P R.fst hrep _ Z
     (isAlgebraicSpace_relativeIsomorphismTotalPresheaf B S hS Z hZ f x₁ x₂ α) hZ eF
     (StacksRepresentableCFG.EquivalenceOver.refl _)).1 hfst
   convert h using 2
   symm
   refine morphismSpaceEquiv_eq_of_comp_eq B S hS _ _ _ _ _ _ _ _ ?_
-  have hT : PresheafOfCategories.elementsToTotal Z W ⋙
-      PresheafOfCategories.elementsMap (PresheafOfCategories.elementsTotalProj Z W) =
-      PresheafOfCategories.discreteProjection W :=
+  have hT : CategoryTheory.PresheafOfCategories.elementsToTotal Z W ⋙
+      CategoryTheory.PresheafOfCategories.elementsMap (CategoryTheory.PresheafOfCategories.elementsTotalProj Z W) =
+      CategoryTheory.PresheafOfCategories.discreteProjection W :=
     CategoryTheory.Functor.ext (fun _ => rfl) (fun _ _ _ =>
-      PresheafOfCategories.elements_hom_ext _ _ rfl)
-  have heF : eF.hom.functor = E.hom.functor ⋙ PresheafOfCategories.elementsToTotal Z W := by
+      CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ rfl)
+  have heF : eF.hom.functor = E.hom.functor ⋙ CategoryTheory.PresheafOfCategories.elementsToTotal Z W := by
     simp only [eF, StacksRepresentableCFG.EquivalenceOver.trans,
       StacksRepresentableCFG.EquivalenceOver.ofEq_hom_functor]
     rfl
@@ -133,8 +135,8 @@ theorem prop_relativeIsomorphismTotalProj_of_relativeDiagonal
 theorem isProper_relativeIsomorphismTotalProj_of_isSeparated (f : 𝒳 ⟶ 𝒴)
     (hf : AlgebraicStacks.IsSeparated B S hS f)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
-    Space.IsProper B S hS (PresheafOfCategories.elementsTotalProj Z
-      (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+    Space.IsProper B S hS (CategoryTheory.PresheafOfCategories.elementsTotalProj Z
+      (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
         𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
         (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w)) :=
   prop_relativeIsomorphismTotalProj_of_relativeDiagonal B S hS Z hZ
@@ -145,20 +147,20 @@ makes `𝒳` a gerbe over `𝒴`.** -/
 theorem isSurjective_isFlat_isLocallyOfFinitePresentation_relativeIsomorphismTotalProj
     (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsGerbeOver B S hS f)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
-    Space.IsSurjective B S hS (PresheafOfCategories.elementsTotalProj Z
-        (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+    Space.IsSurjective B S hS (CategoryTheory.PresheafOfCategories.elementsTotalProj Z
+        (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
           𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
           (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w)) ∧
-      Space.IsFlat B S hS (PresheafOfCategories.elementsTotalProj Z
-        (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+      Space.IsFlat B S hS (CategoryTheory.PresheafOfCategories.elementsTotalProj Z
+        (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
           𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
           (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w)) ∧
-      Space.IsLocallyOfFinitePresentation B S hS (PresheafOfCategories.elementsTotalProj Z
-        (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+      Space.IsLocallyOfFinitePresentation B S hS (CategoryTheory.PresheafOfCategories.elementsTotalProj Z
+        (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
           𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
           (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w)) := by
   obtain ⟨hΔsurj, hΔflat, hΔlfp⟩ := open AlgebraicStacks in
-    isSurjective_and_isFlat_and_isLocallyOfFinitePresentation_relativeDiagonal_of_isGerbeOver
+    AlgebraicStacks.isSurjective_and_isFlat_and_isLocallyOfFinitePresentation_relativeDiagonal_of_isGerbeOver
       B S hS f hf
   have hΔrep : IsRepresentableByAlgebraicSpaces B S hS
       (Stack.relativeDiagonalAlgebraicStacks B S hS f).hom.hom :=
@@ -202,3 +204,4 @@ theorem isSurjective_isFlat_isLocallyOfFinitePresentation_relativeIsomorphismTot
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

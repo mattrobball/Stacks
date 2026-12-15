@@ -132,7 +132,7 @@ theorem cechModMap_surjective (g : M ⟶ N) (hg : Function.Surjective g.hom)
 
 /-- The map induced on the degree-`p` term of the Čech complex acts componentwise: its value at
 the index `s` is the map induced on the localization at `s`. -/
-theorem cechTermMap_apply (g : M ⟶ N) (p : ℕ) (x : Cech.cechTerm f M p)
+theorem cechTermMap_apply (g : M ⟶ N) (p : ℕ) (x : Root.Cech.cechTerm f M p)
     (s : {s : Finset (Fin r) // s.card = p}) :
     (cechTermMap f g p x) s = cechModMap f g s.val (x s) := by
   induction x using DirectSum.induction_on with
@@ -163,7 +163,7 @@ theorem cechTermMap_smul (a : R) (g : M ⟶ N) (p : ℕ) :
 
 /-- An element of a term of the Čech complex lies in the range of the induced map as soon as each
 of its components lies in the range of the map induced on the corresponding localization. -/
-theorem exists_cechTermMap_eq (g : M ⟶ N) (p : ℕ) (y : Cech.cechTerm f N p)
+theorem exists_cechTermMap_eq (g : M ⟶ N) (p : ℕ) (y : Root.Cech.cechTerm f N p)
     (hy : ∀ s : {s : Finset (Fin r) // s.card = p}, ∃ z, cechModMap f g s.val z = y s) :
     ∃ x, cechTermMap f g p x = y := by
   choose c hc using hy

@@ -109,10 +109,11 @@ be stated before that presentation is available.
   none of which exist in this library.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -715,3 +716,4 @@ end Universality
 end Crystalline
 
 end
+end Stacks

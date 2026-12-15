@@ -83,14 +83,16 @@ collected as a `Finset` of its objects.
 * [Stacks Project, Tag 0399](https://stacks.math.columbia.edu/tag/0399)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Functoriality of the local scheme at a point.** A morphism of schemes `g : X ⟶ Y` carrying
 `x` to `y` induces a morphism `Spec 𝒪_{X, x} ⟶ Spec 𝒪_{Y, y}` commuting with the canonical
@@ -98,12 +100,12 @@ morphisms `Spec 𝒪_{X, x} ⟶ X` and `Spec 𝒪_{Y, y} ⟶ Y`.
 
 Stated for the existence of the morphism, with the target point given as a variable, so that no
 transport along `g x = y` appears in the conclusion. -/
-theorem exists_hom_specStalk_of_apply_eq {X Y : Scheme.{u}} (g : X ⟶ Y) (x : X) (y : Y)
+theorem exists_hom_specStalk_of_apply_eq {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (x : X) (y : Y)
     (hxy : g x = y) :
-    ∃ c : Spec (X.presheaf.stalk x) ⟶ Spec (Y.presheaf.stalk y),
+    ∃ c : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ AlgebraicGeometry.Spec (Y.presheaf.stalk y),
       c ≫ Y.fromSpecStalk y = X.fromSpecStalk x ≫ g := by
   subst hxy
-  exact ⟨Spec.map (g.stalkMap x), Scheme.SpecMap_stalkMap_fromSpecStalk g⟩
+  exact ⟨AlgebraicGeometry.Spec.map (g.stalkMap x), AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk g⟩
 
 /-- **An open of a base change captures a neighbourhood in the fibre.** Let `b : T ⟶ S` carry a
 point `y` to `s` and induce an isomorphism `κ(s) ⟶ κ(y)`, and assume that `X ×_S T` has at most
@@ -116,27 +118,27 @@ The residue field condition identifies the fibre of `X ×_S T ⟶ T` over `y` wi
 that identification. For an elementary étale neighbourhood `(U, u)` of `(S, s)` and
 `b : Spec 𝒪_{U, u} ⟶ S` both hypotheses hold, the second by
 `AlgebraicGeometry.eq_of_pullback_fst_eq`. -/
-theorem exists_isOpen_nhds_fiber_forall_mem {X S T : Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
+theorem exists_isOpen_nhds_fiber_forall_mem {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
     {s : S} {y : T} (hby : b y = s) (hres : IsIso (b.residueFieldMap y))
-    (huniq : ∀ (x : X) (p q : ↑(pullback f b)), f x = s → pullback.fst f b p = x →
+    (huniq : ∀ (x : X) (p q : ↑(Limits.pullback f b)), f x = s → pullback.fst f b p = x →
       pullback.fst f b q = x → p = q)
-    (w : f.fiber s) (V : (pullback f b).Opens)
+    (w : f.fiber s) (V : (Limits.pullback f b).Opens)
     (hw : ∃ v : V, pullback.fst f b ⁻¹' {f.fiberι s w} = {V.ι v}) :
     ∃ W : Set (f.fiber s), IsOpen W ∧ w ∈ W ∧
-      ∀ w' ∈ W, ∀ p : ↑(pullback f b),
+      ∀ w' ∈ W, ∀ p : ↑(Limits.pullback f b),
         pullback.fst f b p = f.fiberι s w' → p ∈ V := by
   obtain ⟨e, he⟩ := exists_homeomorph_fiber f b hby hres
   obtain ⟨v, hv⟩ := hw
   refine ⟨{z | (pullback.snd f b).fiberι y (e z) ∈ V}, V.is_open'.preimage
     (((pullback.snd f b).fiberι y).continuous.comp e.continuous), ?_, ?_⟩
-  · have hmem : (pullback.snd f b).fiberι y (e w) ∈ ({V.ι v} : Set ↑(pullback f b)) := by
+  · have hmem : (pullback.snd f b).fiberι y (e w) ∈ ({V.ι v} : Set ↑(Limits.pullback f b)) := by
       rw [← hv]
       exact he w
     change (pullback.snd f b).fiberι y (e w) ∈ V.carrier
     rw [Set.eq_of_mem_singleton hmem]
     exact v.property
   · intro w' hw' p hp
-    rw [huniq (f.fiberι s w') p _ (f.apply_fiberι s w') hp (he w')]
+    rw [huniq (f.fiberι s w') p _ ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s w')) hp (he w')]
     exact hw'
 
 /-- **Stacks Project, Tag 05I5 at a point of a fibre, uniformly over a neighbourhood in the
@@ -148,19 +150,19 @@ every `w'` in an open neighbourhood of `w` in `X_s`.
 This is `AlgebraicGeometry.exists_elementaryEtaleNeighborhood_isFlatOverAt_nhds` with the
 flatness clause of Tag 05I5 traded for its finite-presentation clause, which is the half that
 the proof of Tag 05KU has to transport to a union. -/
-theorem exists_elementaryEtaleNeighborhood_isFinitePresentation_nhds {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent]
+theorem exists_elementaryEtaleNeighborhood_isFinitePresentation_nhds {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent]
     [F.IsFiniteType] {s : S} (w : f.fiber s)
     (hw : IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s w)) :
     ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary) (W : Set (f.fiber s)),
       IsOpen W ∧ w ∈ W ∧
-      ∃ V : (pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens,
-        ((Scheme.Modules.pullback (V.ι ≫ pullback.fst f
+      ∃ V : (Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens,
+        ((AlgebraicGeometry.Scheme.Modules.pullback (V.ι ≫ pullback.fst f
           (U.scheme.fromSpecStalk U.point ≫ U.toBase))).obj F).IsFinitePresentation ∧
-        ∀ w' ∈ W, ∀ p : ↑(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
+        ∀ w' ∈ W, ∀ p : ↑(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
           pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) p = f.fiberι s w' →
             p ∈ V := by
-  have hfa : f (f.fiberι s w) = s := f.apply_fiberι s w
+  have hfa : f (f.fiberι s w) = s := (AlgebraicGeometry.Scheme.Hom.apply_fiberι f s w)
   obtain ⟨U₀, hU₀, V, v, huniq, hfp, -⟩ :=
     (show ExistsElementaryEtaleNeighborhoodFinitePresentationFlatOver.{u} from
           @existsElementaryEtaleNeighborhoodFinitePresentationFlatOver.{u}) f F (f.fiberι s w) hw
@@ -168,7 +170,7 @@ theorem exists_elementaryEtaleNeighborhood_isFinitePresentation_nhds {X S : Sche
   have hU : U.IsElementary := hU₀.congrPoint hfa
   obtain ⟨y, hy⟩ := exists_fromSpecStalk_eq U.point
   have hby : (U.scheme.fromSpecStalk U.point ≫ U.toBase) y = s := by
-    rw [Scheme.Hom.comp_apply, hy, U.map_point]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hy, U.map_point]
   have hres : IsIso ((U.scheme.fromSpecStalk U.point ≫ U.toBase).residueFieldMap y) :=
     isIso_residueFieldMap_fromSpecStalk_comp U.toBase U.point
       ((EtaleNeighborhood.isElementary_iff U).mp hU) hy
@@ -178,11 +180,11 @@ theorem exists_elementaryEtaleNeighborhood_isFinitePresentation_nhds {X S : Sche
   exact ⟨U, hU, W, hWo, hwW, V, hfp, hWsub⟩
 
 /-- Finite presentation of the pullback of a module along `g` passes to `i ≫ g`. -/
-private theorem isFinitePresentation_pullback_comp {X Y Z : Scheme.{u}} (i : Y ⟶ Z) (g : Z ⟶ X)
-    (F : X.Modules) (h : ((Scheme.Modules.pullback g).obj F).IsFinitePresentation) :
-    ((Scheme.Modules.pullback (i ≫ g)).obj F).IsFinitePresentation :=
+private theorem isFinitePresentation_pullback_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ Z) (g : Z ⟶ X)
+    (F : X.Modules) (h : ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).IsFinitePresentation) :
+    ((AlgebraicGeometry.Scheme.Modules.pullback (i ≫ g)).obj F).IsFinitePresentation :=
   (SheafOfModules.isFinitePresentation Y.ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.pullbackComp i g).app F)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp i g).app F)
     (@Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _ i.toLRSHom.toShHom _ h)
 
 /-- **Shrinking to the flat locus, keeping a prescribed set of points.** The square
@@ -195,24 +197,24 @@ presentation *and* flat over `T`.
 The locus in `W` where the pullback is flat over `T` is open by Tag 0399, and it contains `A` by
 base change of flatness over the base at a point, Tag 01U8. -/
 theorem exists_open_isFinitePresentation_isFlatOver_of_subset
-    {X S T P : Scheme.{u}} {f : X ⟶ S} {b : T ⟶ S} {p : P ⟶ X} {q : P ⟶ T}
-    [LocallyOfFinitePresentation f] (hpb : IsPullback p q f b)
+    {X S T P : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {b : T ⟶ S} {p : P ⟶ X} {q : P ⟶ T}
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hpb : IsPullback p q f b)
     (F : X.Modules) [hFqc : F.IsQuasicoherent] (W : P.Opens)
-    (hWfp : ((Scheme.Modules.pullback (W.ι ≫ p)).obj F).IsFinitePresentation)
+    (hWfp : ((AlgebraicGeometry.Scheme.Modules.pullback (W.ι ≫ p)).obj F).IsFinitePresentation)
     (A : Set P) (hAW : A ⊆ W.carrier)
     (hA : ∀ z ∈ A, IsFlatOverAt f.toLRSHom.toShHom F (p z)) :
     ∃ V : P.Opens, A ⊆ V.carrier ∧ V ≤ W ∧
-      ((Scheme.Modules.pullback (V.ι ≫ p)).obj F).IsFinitePresentation ∧
-      IsFlatOver (V.ι ≫ q).toLRSHom.toShHom ((Scheme.Modules.pullback (V.ι ≫ p)).obj F) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (V.ι ≫ p)).obj F).IsFinitePresentation ∧
+      IsFlatOver (V.ι ≫ q).toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback (V.ι ≫ p)).obj F) := by
   classical
-  set G : W.toScheme.Modules := (Scheme.Modules.pullback (W.ι ≫ p)).obj F with hG
+  set G : W.toScheme.Modules := (AlgebraicGeometry.Scheme.Modules.pullback (W.ι ≫ p)).obj F with hG
   have hGqc : G.IsQuasicoherent := by
     obtain ⟨σ, -⟩ := SheafOfModules.IsFinitePresentation.exists_quasicoherentData G (self := hWfp)
     exact σ.isQuasicoherent
-  have hq : LocallyOfFinitePresentation q :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb inferInstance
-  have hWq : LocallyOfFinitePresentation (W.ι ≫ q) :=
-    MorphismProperty.comp_mem @LocallyOfFinitePresentation _ _ inferInstance hq
+  have hq : AlgebraicGeometry.LocallyOfFinitePresentation q :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb inferInstance
+  have hWq : AlgebraicGeometry.LocallyOfFinitePresentation (W.ι ≫ q) :=
+    MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation _ _ inferInstance hq
   set Ω : W.toScheme.Opens :=
     ⟨{t : W.toScheme | IsFlatOverAt (W.ι ≫ q).toLRSHom.toShHom G t},
       isOpen_setOf_flatOverAt (W.ι ≫ q) G⟩
@@ -223,40 +225,40 @@ theorem exists_open_isFinitePresentation_isFlatOver_of_subset
     have hbase : IsFlatOverAt q.toLRSHom.toShHom ((modulePullback p.toLRSHom.toShHom).obj F)
         (W.ι t) := modulePullback_isFlatOverAt hpb F (W.ι t) ht
     have hcomp : IsFlatOverAt (W.ι ≫ q).toLRSHom.toShHom
-        ((Scheme.Modules.pullback W.ι).obj ((Scheme.Modules.pullback p).obj F)) t :=
-      (isFlatOverAt_iff_modulePullback_isFlatOverAt W.ι q _ t (Flat.stalkMap W.ι t)).mp hbase
+        ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F)) t :=
+      (isFlatOverAt_iff_modulePullback_isFlatOverAt W.ι q _ t (AlgebraicGeometry.Flat.stalkMap W.ι t)).mp hbase
     change IsFlatOverAt (W.ι ≫ q).toLRSHom.toShHom G t
     rw [hG]
     exact (isFlatOverAt_iff_of_moduleIso (W.ι ≫ q).toLRSHom.toShHom
-      ((Scheme.Modules.pullbackComp W.ι p).app F) t).mp hcomp
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp W.ι p).app F) t).mp hcomp
   set V : P.Opens := W.ι ''ᵁ Ω with hV
-  have hVW : V ≤ W := Scheme.Opens.ι_image_le W Ω
+  have hVW : V ≤ W := AlgebraicGeometry.Scheme.Opens.ι_image_le W Ω
   set i : V.toScheme ⟶ W.toScheme := P.homOfLE hVW with hi
   have hiι : i ≫ W.ι = V.ι := P.homOfLE_ι hVW
   have hip : V.ι ≫ p = i ≫ (W.ι ≫ p) := by rw [← Category.assoc, hiι]
   have hiq : V.ι ≫ q = i ≫ (W.ι ≫ q) := by rw [← Category.assoc, hiι]
   have hmemΩ : ∀ v : V.toScheme, i v ∈ Ω := by
-    rw [Scheme.Opens.forall_toScheme]
+    rw [AlgebraicGeometry.Scheme.Opens.forall_toScheme]
     intro z hz
     have hz' := hz
     rw [hV] at hz'
     obtain ⟨t, htΩ, hteq⟩ := hz'
     have hieq : i ⟨z, hz⟩ = t := by
-      rw [hi, Scheme.homOfLE_apply' hVW z hz]
+      rw [hi, AlgebraicGeometry.Scheme.homOfLE_apply' hVW z hz]
       exact (Subtype.ext hteq).symm
     rw [hieq]
     exact htΩ
-  have hVmod : (Scheme.Modules.pullback (V.ι ≫ p)).obj F ≅
-      (Scheme.Modules.pullback i).obj G := by
+  have hVmod : (AlgebraicGeometry.Scheme.Modules.pullback (V.ι ≫ p)).obj F ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback i).obj G := by
     rw [hip, hG]
-    exact ((Scheme.Modules.pullbackComp i (W.ι ≫ p)).app F).symm
+    exact ((AlgebraicGeometry.Scheme.Modules.pullbackComp i (W.ι ≫ p)).app F).symm
   refine ⟨V, fun z hz => ⟨⟨z, hAW hz⟩, hmemΩ' ⟨z, hAW hz⟩ (hA z hz), rfl⟩, hVW, ?_, ?_⟩
   · rw [hip]
     exact isFinitePresentation_pullback_comp i (W.ι ≫ p) F hWfp
   · intro v
     rw [(isFlatOverAt_iff_of_moduleIso (V.ι ≫ q).toLRSHom.toShHom hVmod v), hiq]
     exact (isFlatOverAt_iff_modulePullback_isFlatOverAt i (W.ι ≫ q) G v
-      (Flat.stalkMap i v)).mp (hmemΩ v)
+      (AlgebraicGeometry.Flat.stalkMap i v)).mp (hmemΩ v)
 
 /-- **Transporting an open with finitely presented pullback along a morphism of bases.** Let
 `c : T₂ ⟶ T₁` be a morphism over `S` and let `V₁` be an open of `X ×_S T₁` on which the pullback
@@ -266,23 +268,23 @@ of `F` is of finite presentation. Then the induced morphism `m : X ×_S T₂ ⟶
 
 The morphism `m` is returned together with the two properties, so that a caller may transfer
 membership in `V₁` to membership in the inverse image. -/
-theorem exists_hom_pullback_isFinitePresentation_preimage {X S T₁ T₂ : Scheme.{u}} (f : X ⟶ S)
+theorem exists_hom_pullback_isFinitePresentation_preimage {X S T₁ T₂ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     {b₁ : T₁ ⟶ S} {b₂ : T₂ ⟶ S} (c : T₂ ⟶ T₁) (hc : c ≫ b₁ = b₂) (F : X.Modules)
-    (V₁ : (pullback f b₁).Opens)
-    (h₁ : ((Scheme.Modules.pullback (V₁.ι ≫ pullback.fst f b₁)).obj F).IsFinitePresentation) :
-    ∃ (m : pullback f b₂ ⟶ pullback f b₁) (V₂ : (pullback f b₂).Opens),
-      (∀ z : ↑(pullback f b₂), pullback.fst f b₁ (m z) = pullback.fst f b₂ z) ∧
-      (∀ z : ↑(pullback f b₂), m z ∈ V₁ → z ∈ V₂) ∧
-      ((Scheme.Modules.pullback (V₂.ι ≫ pullback.fst f b₂)).obj F).IsFinitePresentation := by
-  set m : pullback f b₂ ⟶ pullback f b₁ :=
+    (V₁ : (Limits.pullback f b₁).Opens)
+    (h₁ : ((AlgebraicGeometry.Scheme.Modules.pullback (V₁.ι ≫ pullback.fst f b₁)).obj F).IsFinitePresentation) :
+    ∃ (m : Limits.pullback f b₂ ⟶ Limits.pullback f b₁) (V₂ : (Limits.pullback f b₂).Opens),
+      (∀ z : ↑(Limits.pullback f b₂), pullback.fst f b₁ (m z) = pullback.fst f b₂ z) ∧
+      (∀ z : ↑(Limits.pullback f b₂), m z ∈ V₁ → z ∈ V₂) ∧
+      ((AlgebraicGeometry.Scheme.Modules.pullback (V₂.ι ≫ pullback.fst f b₂)).obj F).IsFinitePresentation := by
+  set m : Limits.pullback f b₂ ⟶ Limits.pullback f b₁ :=
     pullback.map f b₂ f b₁ (𝟙 X) c (𝟙 S) (by simp) (by simpa using hc.symm) with hm
   have hmfst : m ≫ pullback.fst f b₁ = pullback.fst f b₂ := by
     simp only [hm, pullback.map, pullback.lift_fst, Category.comp_id]
   refine ⟨m, m ⁻¹ᵁ V₁, fun z => ?_, fun z hz => hz, ?_⟩
-  · simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : pullback f b₂ ⟶ X => k z) hmfst
+  · simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : Limits.pullback f b₂ ⟶ X => k z) hmfst
   · have heq : (m ⁻¹ᵁ V₁).ι ≫ pullback.fst f b₂ =
         (m ∣_ V₁) ≫ (V₁.ι ≫ pullback.fst f b₁) := by
-      rw [← hmfst, ← Category.assoc, ← morphismRestrict_ι m V₁, Category.assoc]
+      rw [← hmfst, ← Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι m V₁, Category.assoc]
     rw [heq]
     exact isFinitePresentation_pullback_comp _ _ F h₁
 
@@ -291,31 +293,31 @@ a quasi-coherent module `F` along `(V i).ι ≫ g` is of finite presentation for
 family of opens of `P`, then so is its pullback along the restriction of `g` to the union: the
 opens `V i` form an open — hence fpqc — covering of that union, and finite presentation descends
 along an fpqc covering by Tag 05B0. -/
-theorem isFinitePresentation_pullback_ι_iSup {P X : Scheme.{u}} (g : P ⟶ X) (F : X.Modules)
+theorem isFinitePresentation_pullback_ι_iSup {P X : AlgebraicGeometry.Scheme.{u}} (g : P ⟶ X) (F : X.Modules)
     [F.IsQuasicoherent] {I : Type u} (V : I → P.Opens)
-    (h : ∀ i, ((Scheme.Modules.pullback ((V i).ι ≫ g)).obj F).IsFinitePresentation) :
-    ((Scheme.Modules.pullback ((⨆ i, V i).ι ≫ g)).obj F).IsFinitePresentation := by
+    (h : ∀ i, ((AlgebraicGeometry.Scheme.Modules.pullback ((V i).ι ≫ g)).obj F).IsFinitePresentation) :
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((⨆ i, V i).ι ≫ g)).obj F).IsFinitePresentation := by
   have hle : ∀ i, V i ≤ ⨆ j, V j := le_iSup V
-  have hqc : ((Scheme.Modules.pullback ((⨆ i, V i).ι ≫ g)).obj F).IsQuasicoherent :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.pullback ((⨆ i, V i).ι ≫ g)).obj F).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback ((⨆ i, V i).ι ≫ g) F inferInstance
-  let 𝒰z : (⨆ i, V i).toScheme.Cover Scheme.zariskiPrecoverage :=
-    Scheme.Cover.mkOfCovers I (fun i => (V i).toScheme) (fun i => P.homOfLE (hle i))
+  let 𝒰z : (⨆ i, V i).toScheme.Cover AlgebraicGeometry.Scheme.zariskiPrecoverage :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers I (fun i => (V i).toScheme) (fun i => P.homOfLE (hle i))
       (by
         rintro ⟨z, hz⟩
         obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hz
-        exact ⟨i, ⟨z, hi⟩, Subtype.ext (Scheme.homOfLE_apply (hle i) ⟨z, hi⟩)⟩)
-  let 𝒰 : (⨆ i, V i).toScheme.Cover Scheme.fpqcPrecoverage :=
+        exact ⟨i, ⟨z, hi⟩, Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply (hle i) ⟨z, hi⟩)⟩)
+  let 𝒰 : (⨆ i, V i).toScheme.Cover AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     { I₀ := 𝒰z.I₀
       X := 𝒰z.X
       f := 𝒰z.f
-      mem₀ := Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ 𝒰z.mem₀ }
+      mem₀ := AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ 𝒰z.mem₀ }
   refine isFinitePresentation_of_pullback_fpqcCover _ 𝒰 fun i => ?_
-  have hcomp : ((Scheme.Modules.pullback
+  have hcomp : ((AlgebraicGeometry.Scheme.Modules.pullback
       (P.homOfLE (hle i) ≫ ((⨆ j, V j).ι ≫ g))).obj F).IsFinitePresentation := by
     rw [← Category.assoc, P.homOfLE_ι (hle i)]
     exact h i
   exact (SheafOfModules.isFinitePresentation (V i).toScheme.ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.pullbackComp (P.homOfLE (hle i)) ((⨆ j, V j).ι ≫ g)).app F).symm hcomp
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (P.homOfLE (hle i)) ((⨆ j, V j).ι ≫ g)).app F).symm hcomp
 
 /-- **Stacks Project, Tag 05KU.** Let `f : X ⟶ S` be of finite presentation, let `F` be a
 quasi-coherent `𝒪_X`-module of finite type, and let `s` be a point of `S` such that `F` is flat
@@ -328,38 +330,38 @@ The fibre `X ×_S s'` is read as the set of points of `X ×_S Spec 𝒪_{S', s'}
 lies over `s`. -/
 @[stacks 05KU]
 theorem exists_elementaryEtaleNeighborhood_isFinitePresentation_isFlatOver_fiber
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] (s : S)
     (hflat : ∀ x : X, f x = s → IsFlatOverAt f.toLRSHom.toShHom F x) :
     ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary)
-      (V : (pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens),
-      (∀ z : ↑(pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
+      (V : (Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)).Opens),
+      (∀ z : ↑(Limits.pullback f (U.scheme.fromSpecStalk U.point ≫ U.toBase)),
           f (pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) z) = s → z ∈ V) ∧
-      ((Scheme.Modules.pullback (V.ι ≫ pullback.fst f
+      ((AlgebraicGeometry.Scheme.Modules.pullback (V.ι ≫ pullback.fst f
           (U.scheme.fromSpecStalk U.point ≫ U.toBase))).obj F).IsFinitePresentation ∧
       IsFlatOver
         (V.ι ≫ pullback.snd f
           (U.scheme.fromSpecStalk U.point ≫ U.toBase)).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (V.ι ≫ pullback.fst f
+        ((AlgebraicGeometry.Scheme.Modules.pullback (V.ι ≫ pullback.fst f
           (U.scheme.fromSpecStalk U.point ≫ U.toBase))).obj F) := by
   classical
-  have hlfp : LocallyOfFinitePresentation f := hf.1
-  have hqcf : QuasiCompact f := hf.2.1
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
+  have hqcf : AlgebraicGeometry.QuasiCompact f := hf.2.1
   -- Tag 05I5 at every point of the fibre, uniformly over a neighbourhood in the fibre
   choose Un hUn Wn hWno hwWn Vn hVnfp hVnmem using fun w : f.fiber s =>
     exists_elementaryEtaleNeighborhood_isFinitePresentation_nhds f F w
-      (hflat _ (f.apply_fiberι s w))
+      (hflat _ ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s w)))
   -- the fibre is quasi-compact, so finitely many of the neighbourhoods `Wn w` cover it
   obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover Wn fun w => (hWno w).mem_nhds (hwWn w)
   -- Tag 057B: one elementary étale neighbourhood dominates those finitely many
   obtain ⟨N, hN⟩ := IsCofiltered.inf_objs_exists
     (t.image fun w => (⟨Un w, hUn w⟩ : ElementaryEtaleNeighborhood S s))
-  set b' : Spec (N.obj.scheme.presheaf.stalk N.obj.point) ⟶ S :=
+  set b' : AlgebraicGeometry.Spec (N.obj.scheme.presheaf.stalk N.obj.point) ⟶ S :=
     N.obj.scheme.fromSpecStalk N.obj.point ≫ N.obj.toBase with hb'
   -- transport each piece to the base change along the dominating neighbourhood
-  have key : ∀ w ∈ t, ∃ V' : (pullback f b').Opens,
-      ((Scheme.Modules.pullback (V'.ι ≫ pullback.fst f b')).obj F).IsFinitePresentation ∧
-      ∀ w' ∈ Wn w, ∀ z : ↑(pullback f b'),
+  have key : ∀ w ∈ t, ∃ V' : (Limits.pullback f b').Opens,
+      ((AlgebraicGeometry.Scheme.Modules.pullback (V'.ι ≫ pullback.fst f b')).obj F).IsFinitePresentation ∧
+      ∀ w' ∈ Wn w, ∀ z : ↑(Limits.pullback f b'),
         pullback.fst f b' z = f.fiberι s w' → z ∈ V' := by
     intro w hwt
     obtain ⟨φ⟩ := hN (Finset.mem_image_of_mem _ hwt)
@@ -372,7 +374,7 @@ theorem exists_elementaryEtaleNeighborhood_isFinitePresentation_isFlatOver_fiber
     exact ⟨V₂, hfp, fun w' hw' z hz => hmem z (hVnmem w w' hw' (m z) ((hmfst z).trans hz))⟩
   choose! V' hV'fp hV'mem using key
   -- the union contains the whole fibre
-  have hfib : ∀ z : ↑(pullback f b'), f (pullback.fst f b' z) = s →
+  have hfib : ∀ z : ↑(Limits.pullback f b'), f (pullback.fst f b' z) = s →
       z ∈ ⨆ k : {w // w ∈ t}, V' k.val := by
     intro z hz
     have hw'eq : f.fiberι s ((f.fiberHomeo s).symm ⟨pullback.fst f b' z, hz⟩) =
@@ -383,16 +385,17 @@ theorem exists_elementaryEtaleNeighborhood_isFinitePresentation_isFlatOver_fiber
     obtain ⟨w, hwt, hw'W⟩ := Set.mem_iUnion₂.mp hmem
     exact le_iSup (fun k : {w // w ∈ t} => V' k.val) ⟨w, hwt⟩ (hV'mem w hwt _ hw'W z hw'eq.symm)
   -- finite presentation on the union, by Tag 05B0
-  have hVtotfp : ((Scheme.Modules.pullback
+  have hVtotfp : ((AlgebraicGeometry.Scheme.Modules.pullback
       ((⨆ k : {w // w ∈ t}, V' k.val).ι ≫ pullback.fst f b')).obj F).IsFinitePresentation :=
     isFinitePresentation_pullback_ι_iSup (pullback.fst f b') F _ fun j => hV'fp j.val j.property
   -- shrink to the flat locus; the whole fibre survives
   obtain ⟨V, hAV, -, hVfp, hVflat⟩ := exists_open_isFinitePresentation_isFlatOver_of_subset
     (IsPullback.of_hasPullback f b') F _ hVtotfp
-    {z : ↑(pullback f b') | f (pullback.fst f b' z) = s} (fun z hz => hfib z hz)
+    {z : ↑(Limits.pullback f b') | f (pullback.fst f b' z) = s} (fun z hz => hfib z hz)
     fun z hz => hflat _ hz
   exact ⟨N.obj, N.property, V, fun z hz => hAV hz, hVfp, hVflat⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

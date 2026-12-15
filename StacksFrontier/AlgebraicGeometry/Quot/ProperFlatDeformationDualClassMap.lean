@@ -28,15 +28,17 @@ of `f`. This is the naturality in `V` of the classes in the proof of Stacks 0D1K
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {k : Type u} [CommRing k] {C : Type*} [Category C] [Preadditive C]
   (G : ModuleCat.{u} k ⥤ C) [G.Additive] {X : C} {V V' : ModuleCat.{u} k}
@@ -47,24 +49,25 @@ attribute [local instance] evalModule
 at `l ∘ f`. -/
 theorem dualClassMap_eq_of_eq_comp (ξ : X ⟶ G.obj V) (ξ' : X ⟶ G.obj V') (f : V ⟶ V')
     (h : ξ' = ξ ≫ G.map f) (l : Module.Dual k V') :
-    G.dualClassMap ξ' l = G.dualClassMap ξ (l ∘ₗ f.hom) := by
+    (dualClassMap G ξ' l) = (dualClassMap G ξ (l ∘ₗ f.hom)) := by
   subst h
-  exact G.dualClassMap_comp ξ f l
+  exact (dualClassMap_comp G ξ f l)
 
 /-- The class at the identity form of `k` is the morphism itself. -/
 theorem dualClassMap_id_apply (ξ : X ⟶ G.obj (ModuleCat.of k k)) :
-    G.dualClassMap ξ (LinearMap.id (R := k) (M := k)) = ξ := by
+    (dualClassMap G ξ (LinearMap.id (R := k) (M := k))) = ξ := by
   rw [dualClassMap_apply, ModuleCat.ofHom_id, G.map_id, Category.comp_id]
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
   {hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   {x x' : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion)
     y₀ hy₀}
   (φ : DeformationMorphism iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion)
@@ -104,7 +107,7 @@ theorem deformationTangentClass_map (f : V ⟶ V')
     (deformationMorphismSpaceMap_comp_tangentRetraction B S hS φ V V' hx hx' f hρ))).trans
     (key _ (deformationTangentKernelMap_eq B S hS φ V hx V' hx' f hρ))
 
-attribute [local instance] Functor.evalModule
+attribute [local instance] CategoryTheory.Functor.evalModule
 
 /-- **Naturality of the classes on linear forms**: for a morphism of deformations over
 `k[f] : k[V] ⟶ k[V']` and a linear form `λ` on `V'`, the class of the target at `λ` is the class
@@ -116,7 +119,7 @@ theorem deformationDualClass_map (f : V ⟶ V')
     deformationDualClass B S hS V' x' hx' l =
       deformationDualClass B S hS V x hx
         (l ∘ₗ ((forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).map f).hom) :=
-  Functor.dualClassMap_eq_of_eq_comp _ _ _ _
+  CategoryTheory.Functor.dualClassMap_eq_of_eq_comp _ _ _ _
     (deformationTangentClass_map B S hS φ V V' hx hx' f hρ) l
 
 /-- **Over `k[ε]`, the classes on linear forms determine the classes**: two deformations over
@@ -131,12 +134,13 @@ theorem deformationTangentClass_eq_of_deformationDualClass_eq
       deformationDualClass B S hS (FGModuleCat.of k k) z' hz') :
     deformationTangentClass B S hS (FGModuleCat.of k k) z hz =
       deformationTangentClass B S hS (FGModuleCat.of k k) z' hz' :=
-  ((Functor.dualClassMap_id_apply (deformationClassFunctor B S hS Λ y₀ hy₀)
+  ((CategoryTheory.Functor.dualClassMap_id_apply (deformationClassFunctor B S hS Λ y₀ hy₀)
       (deformationTangentClass B S hS (FGModuleCat.of k k) z hz)).symm.trans
     (DFunLike.congr_fun h (LinearMap.id (R := k) (M := k)))).trans
-    (Functor.dualClassMap_id_apply (deformationClassFunctor B S hS Λ y₀ hy₀)
+    (CategoryTheory.Functor.dualClassMap_id_apply (deformationClassFunctor B S hS Λ y₀ hy₀)
       (deformationTangentClass B S hS (FGModuleCat.of k k) z' hz'))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

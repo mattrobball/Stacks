@@ -32,13 +32,15 @@ respect isomorphisms of arrows. The lift is then compared with the morphism itse
 * [Stacks Project, Tag 03HL](https://stacks.math.columbia.edu/tag/03HL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Relative properties through the trivial universe lift.** For presheaves of `Type u` on a
 category with morphisms in `Type u`, a morphism has a property `P` relative to
@@ -59,7 +61,7 @@ theorem relative_uliftYoneda_zero_iff {C : Type*} [Category.{u} C] (P : Morphism
   exact ((P.relative uliftYoneda.{0}).arrow_mk_iso_iff e).trans
     (relative_comp_map_iff yoneda H P f)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -80,3 +82,4 @@ theorem isSeparatedULift_zero_iff_isSeparated {F G : (BigFppfOver B S hS)ᵒᵖ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

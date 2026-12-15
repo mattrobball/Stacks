@@ -33,9 +33,12 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.SeparationAxioms
 public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.ProjectiveSpaceContracted
 public import StacksFrontier.AlgebraicGeometry.SegreProdIso.Main
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 namespace AlgebraicGeometry.Space.C1573.ChowDatum
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573.ChowDatum
 
 /-!
@@ -64,21 +67,21 @@ into a projective space over `Y`. From such a datum, Chow's lemma for `f` follow
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-  _root_.CategoryTheory.Limits.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+  _root_.Stacks.CategoryTheory.Limits.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- Projective space `ℙⁿ_Y = ℙⁿ_S ×_S Y` over a presheaf `Y` on the big fppf site of `S`. -/
 abbrev C1573.projectiveSpacePresheaf (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (n : ℕ) :
     (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback ((isTerminal_yoneda_obj_base B S hS).from Y)
+  Limits.pullback ((isTerminal_yoneda_obj_base B S hS).from Y)
     ((isTerminal_yoneda_obj_base B S hS).from (yoneda.obj (projectiveSpaceSiteObject B S hS n)))
 
 /-- A morphism of the site whose underlying morphism of schemes is an immersion is an immersion of
@@ -167,7 +170,7 @@ theorem C1573.exists_isImmersion_projectiveSpacePresheaf {Y : (BigFppfOver B S h
     toS.map_injective ((Functor.map_comp _ _ _).trans hiW)
   obtain ⟨seg, hsegC, hseg⟩ := Stacks.AlgebraicGeometry.SegreProdIso.exists_segreEmbedding
     (n := a) (m := k) S
-  have hcAK : B.Contains (pullback (projectiveSpaceOver a S ↘ S) (projectiveSpaceOver k S ↘ S)) :=
+  have hcAK : B.Contains (Limits.pullback (projectiveSpaceOver a S ↘ S) (projectiveSpaceOver k S ↘ S)) :=
     Scheme.size_pullback_lt _ _ (contains_projectiveSpaceOver B S hS a)
       (contains_projectiveSpaceOver B S hS k)
   set PAK := BigFppfOver.mk B S hS hcAK
@@ -187,7 +190,7 @@ theorem C1573.exists_isImmersion_projectiveSpacePresheaf {Y : (BigFppfOver B S h
       (_root_.AlgebraicGeometry.IsImmersion seg))
   set lam : yoneda.obj PT ⟶ yoneda.obj PAK :=
     hQ'.lift (yoneda.map prA) (yoneda.map prT ≫ jT ≫ pullback.snd _ _) (tS.hom_ext _ _)
-  set L₁ : yoneda.obj PT ⟶ pullback (tS.from Y) (tS.from (yoneda.obj PAK)) :=
+  set L₁ : yoneda.obj PT ⟶ Limits.pullback (tS.from Y) (tS.from (yoneda.obj PAK)) :=
     pullback.lift (yoneda.map prT ≫ jT ≫ pullback.fst _ _) lam (tS.hom_ext _ _)
   set M := pullback.map (tS.from Y) (tS.from (yoneda.obj PAK)) (tS.from Y)
     (tS.from (yoneda.obj PK)) (𝟙 Y) (yoneda.map q2) (𝟙 _) (tS.hom_ext _ _) (tS.hom_ext _ _)
@@ -267,7 +270,7 @@ structure C1573.ChowDatum (X : AlgebraicSpaces B S hS) {Y : (BigFppfOver B S hS)
   hiC : _root_.AlgebraicGeometry.IsClosedImmersion i
   hi : i ≫ pullback.fst _ _ = B.inclusion.map Z₂.hom
   cS : (BigFppfOver.toScheme B S hS).obj TV ⟶
-    pullback (B.inclusion.map V.hom) (B.inclusion.map Z₂.hom)
+    Limits.pullback (B.inclusion.map V.hom) (B.inclusion.map Z₂.hom)
   hcC : _root_.AlgebraicGeometry.IsClosedImmersion cS
   hc1 : cS ≫ pullback.fst _ _ = (BigFppfOver.toScheme B S hS).map tV
   hc2 : cS ≫ pullback.snd _ _ = (BigFppfOver.toScheme B S hS).map (pT ≫ o)
@@ -339,7 +342,7 @@ theorem C1573.ChowDatum.exists_isAdmissibleBlowup {X : AlgebraicSpaces B S hS}
     rw [hrangeU]
     exact hdisj
   have := d.hMi
-  have hJT : JT.IsFiniteType := fun A => by
+  have hJT : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType JT) := fun A => by
     have := IsLocallyNoetherian.component_noetherian A
     exact IsNoetherian.noetherian _
   obtain ⟨a, iW, hiW, hiWo⟩ := isProjectiveMorphism_blowUpToBase JT hJT d.M d.hM
@@ -360,3 +363,4 @@ theorem C1573.ChowDatum.exists_isAdmissibleBlowup {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

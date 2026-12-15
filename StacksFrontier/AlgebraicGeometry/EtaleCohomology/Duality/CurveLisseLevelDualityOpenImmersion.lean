@@ -104,7 +104,7 @@ end Transport
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {m : ℕ} [NeZero m]
   {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 include f in
 /-- **Poincaré duality for lisse `ℤ/ℓᵐ`-sheaves along an open immersion into a smooth proper
@@ -113,21 +113,21 @@ curve.** For an open immersion `V : U ⟶ Y` from a nonempty scheme, every injec
 holds on `Y` at `V_! G` with dualizing object `ℤ/ℓᵐ`, and `Ext^q_Y(V_! G, ℤ/ℓᵐ) = 0` for
 `q > 2`. -/
 theorem isDualityPerfect_extensionByZero_lisse_zmodPow_of_isOpenImmersion (hℓ : IsUnit (ℓ : k))
-    (t : Ext (unitSheaf (X := Y) (ℓ ^ m)) (unitSheaf (ℓ ^ m)) 2 →+ ZMod (ℓ ^ m))
+    (t : Abelian.Ext (unitSheaf (X := Y) (ℓ ^ m)) (unitSheaf (ℓ ^ m)) 2 →+ ZMod (ℓ ^ m))
     (ht : Function.Injective t) {U : Scheme.{u}} (V : U ⟶ Y) [IsOpenImmersion V] [Nonempty U]
     (G : EtaleModules.{u, 0} (ZMod (ℓ ^ m)) U)
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ m)) U.smallEtaleTopology G) :
-    Ext.IsDualityPerfect (unitSheaf (X := Y) (ℓ ^ m)) (unitSheaf (ℓ ^ m)) 2 t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := Y) (ℓ ^ m)) (unitSheaf (ℓ ^ m)) 2 t
         ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ m)) V).obj G) ∧
-      ∀ q, 2 < q → Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ m)) V).obj G)
+      ∀ q, 2 < q → Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ m)) V).obj G)
         (unitSheaf (X := Y) (ℓ ^ m)) q) := by
   let W := V.opensRange
   let φ := V.isoOpensRange
-  have : IsIntegral Y := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
-  have hdim : topologicalKrullDim Y = 1 := IsCurve.topologicalKrullDim_eq_one (f := f)
+  have : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have hdim : topologicalKrullDim Y = 1 := AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian Y := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian Y := ⟨⟩
   obtain ⟨x₀⟩ := ‹Nonempty U›
   have : Nonempty W := ⟨⟨V.base x₀, x₀, rfl⟩⟩
   have hW : W ≠ ⊥ := fun h => by
@@ -161,7 +161,7 @@ theorem isDualityPerfect_extensionByZero_lisse_zmodPow_of_isOpenImmersion (hℓ 
   obtain ⟨e⟩ := nonempty_extensionByZero_iso_opensRange (ZMod (ℓ ^ m)) V G
   obtain ⟨h₁, h₂⟩ := isDualityPerfect_extensionByZero_lisse_zmodPow_of_curve f hℓ t ht S hS W hVS
     GW hGW
-  exact ⟨Ext.isDualityPerfect_of_iso e.symm h₁, fun q hq =>
+  exact ⟨CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso e.symm h₁, fun q hq =>
     have := h₂ q hq
     LevelChange.subsingleton_ext_of_iso e (Iso.refl _) q⟩
 

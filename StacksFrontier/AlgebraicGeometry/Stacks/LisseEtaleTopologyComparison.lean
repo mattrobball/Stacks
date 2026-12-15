@@ -71,15 +71,17 @@ that system is what makes the two descriptions of the covering sieves agree.
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **The topology the lisse-étale site inherits from `𝒳_{étale}` is coarser than the one
@@ -100,10 +102,10 @@ theorem inclusionTopology_le_topology' :
   intro x R hR
   rw [GrothendieckTopology.mem_toPrecoverage_iff]
   have h1 : Sieve.generate (R.map (smoothObject.{u, w} B S hS 𝒳).ι) ∈
-      𝒳.val.val.p.inheritedTopology ((etaleTopology B).over (B.obj hS)) x.obj := by
+      (CategoryTheory.Functor.inheritedTopology 𝒳.val.val.p ((etaleTopology B).over (B.obj hS)) x.obj) := by
     have := hR.2
     rwa [GrothendieckTopology.mem_toPrecoverage_iff] at this
-  rw [Functor.inheritedTopology_eq,
+  rw [CategoryTheory.Functor.inheritedTopology_eq,
     Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition] at h1
   obtain ⟨R₁, hR₁, hR₁le⟩ := h1
   have h2 := hR₁.2
@@ -121,7 +123,7 @@ theorem inclusionTopology_le_topology' :
     obtain ⟨Z, c, d, hd, hcd⟩ := h3
     obtain ⟨hρ⟩ := hd
     rename_i y ρ
-    obtain ⟨wobj, v, hv⟩ := Functor.IsFibered.exists_isStronglyCartesian 𝒳.val.val.p (Y := y) c
+    obtain ⟨wobj, v, hv⟩ := CategoryTheory.Functor.IsFibered.exists_isStronglyCartesian 𝒳.val.val.p (Y := y) c
     have := hv
     have hdom : 𝒳.val.val.p.obj wobj = Over.mk (E₂.f i ≫ (𝒳.val.val.p.obj x.obj).hom) :=
       IsHomLift.domain_eq 𝒳.val.val.p c v
@@ -138,17 +140,17 @@ theorem inclusionTopology_le_topology' :
       rw [hmap, Functor.map_comp, eqToHom_map]
       rfl
     -- the lifted morphism lies over an étale, hence smooth, morphism of schemes
-    have hetale : Etale (B.inclusion.map (E₂.f i)) := by
+    have hetale : AlgebraicGeometry.Etale (B.inclusion.map (E₂.f i)) := by
       have h := hE₂.2
-      change (E₂.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage _ at h
+      change (E₂.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage _ at h
       exact h.2 (Presieve.ofArrows.mk i)
-    have hsm : Smooth (B.inclusion.map (𝒳.val.val.p.map (v ≫ ρ)).left) := by
-      change Smooth (B.inclusion.map
+    have hsm : AlgebraicGeometry.Smooth (B.inclusion.map (𝒳.val.val.p.map (v ≫ ρ)).left) := by
+      change AlgebraicGeometry.Smooth (B.inclusion.map
         ((BigFppfOver.forget B S hS).map (𝒳.val.val.p.map (v ≫ ρ))))
       rw [hleftmap, Functor.map_comp]
       have : IsIso (B.inclusion.map (eqToHom hleft)) := by
         rw [eqToHom_map]; infer_instance
-      have : Smooth (B.inclusion.map (E₂.f i)) := inferInstance
+      have : AlgebraicGeometry.Smooth (B.inclusion.map (E₂.f i)) := inferInstance
       infer_instance
     have hwsm : smoothObject.{u, w} B S hS 𝒳 wobj :=
       closedUnderSmoothMorphisms.{u, w} B S hS 𝒳 (v ≫ ρ) hsm x.property
@@ -165,7 +167,7 @@ theorem inclusionTopology_le_topology' :
   choose W k hk hWX hkf using key
   -- the lifts assemble into a chosen covering family of the lisse-étale site
   set E : PreZeroHypercover.{u + 1} x := ⟨E₂.I₀, W, k⟩ with hE
-  have hcomb₂ : PreZeroHypercover.CombinatoriallyEquivalent
+  have hcomb₂ : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent
       (E.map (toSchemes.{u, w} B S hS 𝒳)) E₂ :=
     ⟨⟨id, hWX, hkf⟩, ⟨id, fun i => (hWX i).symm, fun i => by
       change E₂.f i = eqToHom (hWX i).symm ≫ (toSchemes.{u, w} B S hS 𝒳).map (k i)
@@ -177,14 +179,14 @@ theorem inclusionTopology_le_topology' :
       ⟨(toSchemes.{u, w} B S hS 𝒳).obj x, E₂⟩ :=
     ⟨rfl, hcomb₂⟩
   have hpres : (E.map (toSchemes.{u, w} B S hS 𝒳)).presieve₀ = E₂.presieve₀ :=
-    PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb₂
+    CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb₂
   have hcov : IsCovering.{u, w} B S hS 𝒳 ⟨x, E⟩ := by
     refine ⟨⟨?_, hE₂.1.2⟩,
-      (map_mem_iff_of_combEquiv B.inclusion Scheme.etalePrecoverage hcomb).mpr hE₂.2⟩
+      (map_mem_iff_of_combEquiv B.inclusion AlgebraicGeometry.Scheme.etalePrecoverage hcomb).mpr hE₂.2⟩
     have h := hE₂.1.1
-    change E₂.presieve₀ ∈ Scheme.fppfPrecoverage.comap B.inclusion _ at h
+    change E₂.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion _ at h
     change (E.map (toSchemes.{u, w} B S hS 𝒳)).presieve₀ ∈
-      Scheme.fppfPrecoverage.comap B.inclusion _
+      AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion _
     rw [hpres]
     exact h
   refine (topology.{u, w} B S hS 𝒳).superset_covering ?_
@@ -205,3 +207,4 @@ theorem topology_eq_inclusionTopology :
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

@@ -57,9 +57,10 @@ which is what the category of Stacks 0AL4 uses. The two filtrations of `B` coinc
 * [Stacks Project, Lemma 10.97.2 (Tag 00MB)](https://stacks.math.columbia.edu/tag/00MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w t
 
@@ -647,3 +648,4 @@ end Comparison
 end Rig
 
 end
+end Stacks

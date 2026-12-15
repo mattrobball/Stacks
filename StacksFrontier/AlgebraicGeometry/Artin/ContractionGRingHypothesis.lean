@@ -61,15 +61,17 @@ that is what this file follows.
 * [Stacks Project, Tag 0GIB](https://stacks.math.columbia.edu/tag/0GIB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GH9.** The hypothesis the remark announces for the situation of Stacks 0GH8:
 every local ring of the base scheme `S` is a G-ring in the sense of Stacks 07GH. -/
@@ -91,3 +93,4 @@ end ContractionSituation
 end AlgebraicGeometry.Artin
 
 end
+end Stacks

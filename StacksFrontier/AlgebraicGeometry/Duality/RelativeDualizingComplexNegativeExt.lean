@@ -41,18 +41,20 @@ Stacks 0E2W and 0E2X, which the source draws from Stacks 0E2V.
 * [Stacks Project, Tag 0D66](https://stacks.math.columbia.edu/tag/0D66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
   {D : DiagonalOpen f} {K : DerivedCategory X.Modules}
   {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
 
@@ -104,31 +106,31 @@ theorem subsingleton_shiftedHom_overFunctor_of_mem_chartOpens
   have hM : Subsingleton (ShiftedHom M M n) :=
     Stacks.DerivedGlueing.subsingleton_shiftedHom_of_iso e₂ e₂ n h₀
   -- through the fully faithful derived functor of `~`
-  have h₁ : Subsingleton (ShiftedHom ((tilde.functor Γ(X, U)).mapDerivedCategory.obj M)
-      ((tilde.functor Γ(X, U)).mapDerivedCategory.obj M) n) :=
+  have h₁ : Subsingleton (ShiftedHom ((AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj M)
+      ((AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj M) n) :=
     let := (StandardModel.mapDerivedCategoryFullyFaithful Γ(X, U)).full
     Stacks.Duality.subsingleton_shiftedHom_map_of_full _ hM
   -- through restriction along the isomorphism `U ≅ Spec Γ(X, U)`
   let k := hUa.isoSpec.hom
-  have h₂ := subsingleton_shiftedHom_map_of_comp_iso_id (Scheme.Modules.restrictFunctor k)
-    (Scheme.Modules.restrictFunctor (inv k)) (Scheme.Modules.restrictFunctor (inv (inv k)))
+  have h₂ := subsingleton_shiftedHom_map_of_comp_iso_id (AlgebraicGeometry.Scheme.Modules.restrictFunctor k)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (inv k)) (AlgebraicGeometry.Scheme.Modules.restrictFunctor (inv (inv k)))
     (Scheme.Modules.restrictFunctorCompInvIso k)
     (Scheme.Modules.restrictFunctorCompInvIso (inv k)) h₁
   have h₃ : Subsingleton (ShiftedHom
-      ((tilde.functor Γ(X, U) ⋙ Scheme.Modules.restrictFunctor k).mapDerivedCategory.obj M)
-      ((tilde.functor Γ(X, U) ⋙ Scheme.Modules.restrictFunctor k).mapDerivedCategory.obj M) n) :=
-    let e := (Stacks.DerivedGlueing.mapDerivedCategoryCompIso (tilde.functor Γ(X, U))
-      (Scheme.Modules.restrictFunctor k)).symm.app M
+      ((AlgebraicGeometry.tilde.functor Γ(X, U) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor k).mapDerivedCategory.obj M)
+      ((AlgebraicGeometry.tilde.functor Γ(X, U) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor k).mapDerivedCategory.obj M) n) :=
+    let e := (Stacks.DerivedGlueing.mapDerivedCategoryCompIso (AlgebraicGeometry.tilde.functor Γ(X, U))
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor k)).symm.app M
     Stacks.DerivedGlueing.subsingleton_shiftedHom_of_iso e e n h₂
   -- the presentation of `K|_U`, read in the slice-site model
-  let r : tilde.functor Γ(X, U) ⋙ Scheme.Modules.pushforward hUa.isoSpec.inv ≅
-      tilde.functor Γ(X, U) ⋙ Scheme.Modules.restrictFunctor hUa.isoSpec.hom :=
+  let r : AlgebraicGeometry.tilde.functor Γ(X, U) ⋙ AlgebraicGeometry.Scheme.Modules.pushforward hUa.isoSpec.inv ≅
+      AlgebraicGeometry.tilde.functor Γ(X, U) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor hUa.isoSpec.hom :=
     Functor.isoWhiskerLeft _
       (Stacks.AlgebraicGeometry.OpenBaseChange.restrictFunctorIsoPushforwardInv
         hUa.isoSpec).symm
   let i := (Stacks.SheafOfModules.derivedOverFunctorEquiv U).app K ≪≫ e₁ ≪≫
     (RingTheory.TorIndependence.mapDerivedCategoryCompIso _ _ _ r).app M
-  let E := Scheme.Modules.overEquiv U
+  let E := AlgebraicGeometry.Scheme.Modules.overEquiv U
   have := Stacks.DerivedGlueing.faithful_mapDerivedCategory_of_comp E.functor E.inverse
     E.unitIso.symm
   exact Stacks.DerivedGlueing.subsingleton_shiftedHom_of_faithful E.functor.mapDerivedCategory
@@ -187,3 +189,4 @@ theorem subsingleton_shiftedHom_derivedPullback
 end AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
 
 end
+end Stacks

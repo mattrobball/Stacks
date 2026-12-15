@@ -36,17 +36,19 @@ made a local instance here; `AlgebraicGeometry.Space.IsDominant` is stated for t
 * [Stacks Project, Tag 0ABL](https://stacks.math.columbia.edu/tag/0ABL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0ABL.** A dominant morphism of algebraic spaces over `S` carries a generic point
@@ -73,3 +75,4 @@ theorem pointsMap_eq_of_isGenericPoint (hY : IsAlgebraicSpace B S hS Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

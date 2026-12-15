@@ -58,17 +58,19 @@ points.
 * [Stacks Project, Tag 04KA](https://stacks.math.columbia.edu/tag/04KA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks 08GF.** An object `E` of `D(𝒪_F)` is *supported on* a subset `T` of `|F|` when
@@ -97,3 +99,4 @@ theorem CohomologySupportedOn.mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

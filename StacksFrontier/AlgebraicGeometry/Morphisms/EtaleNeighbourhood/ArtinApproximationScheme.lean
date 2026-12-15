@@ -63,9 +63,10 @@ completions.
 * [Stacks Project, Tag 02LE](https://stacks.math.columbia.edu/tag/02LE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry IsLocalRing AdicCompletion
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -118,9 +119,9 @@ private noncomputable def completionEquiv {A B : Type u} [CommRing A] [CommRing 
     (adicCompletionMap e.toRingHom _ _ (map_maximalIdeal_le_ringEquiv e))
     (adicCompletionMap e.symm.toRingHom _ _ (map_maximalIdeal_le_ringEquiv e.symm))
     (by rw [adicCompletionMap_comp']
-        simpa using _root_.completionMapOfRingHom_id (maximalIdeal B) (by simp))
+        simpa using completionMapOfRingHom_id (maximalIdeal B) (by simp))
     (by rw [adicCompletionMap_comp']
-        simpa using _root_.completionMapOfRingHom_id (maximalIdeal A) (by simp))
+        simpa using completionMapOfRingHom_id (maximalIdeal A) (by simp))
 
 /-- The isomorphism of completions induced by a ring isomorphism of local rings is the map
 induced by that isomorphism. -/
@@ -473,7 +474,7 @@ private theorem isGRing_stalk {S X : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteT
 /-- The map of local rings induced by the structure morphism of an étale neighbourhood, read as a
 map out of the local ring at the base point, carries the maximal ideal into the maximal ideal. -/
 theorem map_maximalIdeal_le_etaleNeighborhood {X : Scheme.{u}} {x : X}
-    (U : EtaleNeighborhood X x) :
+    (U : AlgebraicGeometry.EtaleNeighborhood X x) :
     Ideal.map (((X.presheaf.stalkCongr (.of_eq U.map_point.symm)).hom ≫
         U.toBase.stalkMap U.point).hom) (maximalIdeal (X.presheaf.stalk x)) ≤
       maximalIdeal (U.scheme.presheaf.stalk U.point) :=
@@ -519,7 +520,7 @@ theorem exists_elementaryEtaleNeighborhood_approximation
       (algebraMap (X.presheaf.stalk x)
         (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))).comp
         (f.stalkMap x).hom) :
-    ∃ U : EtaleNeighborhood X x, U.IsElementary ∧
+    ∃ U : AlgebraicGeometry.EtaleNeighborhood X x, U.IsElementary ∧
       ∃ (F : U.scheme ⟶ Y) (hF : F U.point = y), F ≫ g = U.toBase ≫ f ∧
         ∀ a : Y.presheaf.stalk y,
           adicCompletionMap
@@ -640,13 +641,13 @@ theorem exists_elementaryEtaleNeighborhood_approximation
     rw [hvX]; exact hU₀.fromSpec_primeIdealOf ⟨x, hxU₀⟩
   have hFpoint : hV₀.fromSpec (Spec.map (CommRingCat.ofHom Ea.toCarrier) pE) = y := by
     rw [hvY]; exact hV₀.fromSpec_primeIdealOf ⟨y, hyV₀⟩
-  let Ue : EtaleNeighborhood X x :=
+  let Ue : AlgebraicGeometry.EtaleNeighborhood X x :=
     ⟨Spec (CommRingCat.of Ea.carrier), pE,
       Spec.map (CommRingCat.ofHom gE) ≫ hU₀.fromSpec, hUpoint⟩
   let F : Ue.scheme ⟶ Y := Spec.map (CommRingCat.ofHom Ea.toCarrier) ≫ hV₀.fromSpec
   -- It is elementary.
   have hElementary : Ue.IsElementary := by
-    rw [EtaleNeighborhood.isElementary_iff]
+    rw [AlgebraicGeometry.EtaleNeighborhood.isElementary_iff]
     exact isIso_residueFieldMap_chart hU₀ gE pE pS hvX Ea.comap_prime.symm
       Ea.residueField_bijective
   -- The morphism to `Y` is a morphism over `S`.
@@ -675,3 +676,4 @@ theorem exists_elementaryEtaleNeighborhood_approximation
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

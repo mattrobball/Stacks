@@ -21,15 +21,17 @@ Results about the objects of
 those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
 open Stacks.SheafOfModules.Invertible (tensorPowerModule globalSectionsMulNegOne)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An integer tensor power of an invertible `𝒪_X`-module is quasi-coherent.** Every tensor
 power of an invertible module is invertible ([Stacks, Tag 01CU]), and an invertible module on a
@@ -39,7 +41,7 @@ quasi-coherent ([Stacks, Tag 01C7]).
 The invertibility predicate has two byte-identical spellings in this library, and
 `Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry` is the bridge between the one a
 consumer carries and the one the quasi-coherence is stated for. -/
-public theorem isQuasicoherent_tensorPowerModule {X : Scheme.{u}} (L : X.Modules)
+public theorem isQuasicoherent_tensorPowerModule {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
     [IsInvertible X.presheaf X.ringCatSheaf.property L] (n : ℤ) :
     (tensorPowerModule L n).IsQuasicoherent :=
   have : Stacks.SheafOfModules.IsInvertible X.presheaf
@@ -107,3 +109,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

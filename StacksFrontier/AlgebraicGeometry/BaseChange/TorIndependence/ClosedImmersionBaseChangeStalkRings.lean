@@ -49,8 +49,8 @@ square that the stalks of Stacks 0E23 need.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
-open RingTheory.TorIndependence
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingTheory.TorIndependence
 open scoped TensorProduct
 
 noncomputable section
@@ -125,7 +125,7 @@ def pushforwardStalkIso {a : X} (z : Z) (h : a = i z) :
       Stacks.ModuleSkyscraper.modulesStalkFunctor Z z ⋙
         ModuleCat.restrictScalars.{u, u, u}
           ((X.presheaf.stalkCongr (Inseparable.of_eq h)).hom ≫ i.stalkMap z).hom :=
-  have := isIso_pushStalkMap_of_isClosedImmersion i z
+  have := AlgebraicGeometry.isIso_pushStalkMap_of_isClosedImmersion i z
   Functor.isoWhiskerLeft (Scheme.Modules.pushforward i) (modulesStalkFunctorCongr h).symm ≪≫
     Functor.isoWhiskerRight (asIso (Stacks.ModuleSkyscraper.pushStalkMap i z))
       (ModuleCat.restrictScalars.{u, u, u} (X.presheaf.stalkCongr (Inseparable.of_eq h)).hom.hom) ≪≫

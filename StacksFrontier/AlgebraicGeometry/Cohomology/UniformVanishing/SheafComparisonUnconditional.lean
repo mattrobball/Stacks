@@ -23,13 +23,15 @@ are carried there as hypotheses discharged, together with the new results built 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
   [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
 /-- **The comparison `hgroupIsoSheafCohomology` is natural in the module.** A morphism `φ` of
@@ -55,6 +57,7 @@ theorem hgroupIsoSheafCohomology_hom_naturality {F G : X.Modules} (φ : F ⟶ G)
 end AlgebraicGeometry
 
 namespace Stacks.Cohomology.UniformVanishing
+open scoped _root_.Stacks.Cohomology _root_.Stacks.Cohomology.UniformVanishing
 
 variable {T : Type u} [TopologicalSpace T]
   [HasSheafify (Opens.grothendieckTopology T) AddCommGrpCat.{u}]
@@ -70,3 +73,4 @@ end MayerVietoris
 end Bot
 
 end Stacks.Cohomology.UniformVanishing
+end Stacks

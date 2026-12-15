@@ -36,15 +36,17 @@ values in `Type u` it is unchanged by the change of base
 * [Stacks Project, Tag 03ZM](https://stacks.math.columbia.edu/tag/03ZM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-- Properness of a morphism of algebraic spaces with values in `Type (u + 1)` depends only on the
@@ -83,7 +85,7 @@ computed by either description of the attached presheaf. -/
 theorem isProper_smallerBasePresheafEquivalence_map_iff
     {P₀ Q₀ : (BigFppfOver B V hV)ᵒᵖ ⥤ Type u} (k₀ : P₀ ⟶ Q₀) :
     Space.IsProper B S hS ((smallerBasePresheafEquivalence B V S hV hS g).functor.map k₀).left ↔
-      Space.IsProper B S hS ((OverShriek.relocalizePresheafFunctor g).map k₀) :=
+      Space.IsProper B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map k₀) :=
   ⟨Space.isProper_of_arrowIso B S hS _ _ _ _
       ((smallerBasePresheafForgetIso B V S hV hS g).hom.naturality k₀).symm,
     Space.isProper_of_arrowIso B S hS _ _ _ _
@@ -223,3 +225,4 @@ theorem representableProper_smallerBaseULiftMap_iff
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -69,14 +69,16 @@ not proved here. It is `CommAlgCat.cotangentComplexIsoOfResolution` in
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite Simplicial
 open scoped ChangeOfRings TensorProduct
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
   (P : SimplicialObject (CommAlgCat.{max u v} A))
@@ -239,7 +241,7 @@ noncomputable def resolutionCotangentSimplicialModule :
 /-- The complex `Ω[P•⁄A] ⊗[P•] B` of an augmented simplicial algebra, with simplicial degree `n`
 in cohomological degree `-n`. -/
 noncomputable def resolutionCotangentComplex : CochainComplex (ModuleCat.{max u v} B) ℤ :=
-  (alternatingFaceMapCochainComplex (ModuleCat.{max u v} B)).obj
+  (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{max u v} B)).obj
     (resolutionCotangentSimplicialModule A B P ε).object
 
 /-- The augmentation of the standard resolution, read through the general construction, is
@@ -273,3 +275,4 @@ theorem resolutionCotangentComplex_standardResolution :
 end CommAlgCat
 
 end
+end Stacks

@@ -72,15 +72,17 @@ lemmas are the ones used here; no germ-from-scheme-morphism API is re-derived lo
 * [Stacks Project, Tag 04RE](https://stacks.math.columbia.edu/tag/04RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A commutative pair of étale scheme charts at a specified point of the source algebraic
@@ -99,18 +101,18 @@ structure EtaleChartAtPoint (f : F ⟶ G) (x : points B S hS F) where
   h : U ⟶ V
   /-- The source chart is étale. -/
   a_etale :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a
   /-- The target chart is étale. -/
   b_etale :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b
   /-- The square of charts commutes. -/
   comm : yoneda.map h ≫ b = a ≫ f
   /-- A field-valued representative of the chosen point of the source chart. -/
   representative : FieldValuedPoint B S hS (yoneda.obj U)
   /-- A point of the spectrum of the representing field. -/
-  point : Spec (.of representative.carrier)
+  point : AlgebraicGeometry.Spec (.of representative.carrier)
   /-- The representative lies over the specified point of the algebraic space. -/
   maps_to : pointsMap B S hS (yoneda.obj U) a
     (representative.class B S hS (yoneda.obj U)) = x
@@ -145,7 +147,7 @@ abbrev HoldsOnSomeEtaleChartAtPoint
 represented presheaf (Tag 03BU). -/
 noncomputable def schemeFieldValuedPoint (U : BigFppfOver B S hS)
     (p : FieldValuedPoint B S hS (yoneda.obj U)) :
-    _root_.AlgebraicGeometry.FieldValuedPoint ((BigFppfOver.toScheme B S hS).obj U) where
+    AlgebraicGeometry.FieldValuedPoint ((BigFppfOver.toScheme B S hS).obj U) where
   carrier := p.carrier
   map := (BigFppfOver.toScheme B S hS).map p.value
 
@@ -158,7 +160,7 @@ theorem schemePoint_eq_of_class_eq (U : BigFppfOver B S hS)
   obtain ⟨r, hrp, hrq⟩ := (FieldValuedPoint.class_eq_class_iff B S hS (yoneda.obj U) p q).mp h
   have hdom {v : FieldValuedPoint B S hS (yoneda.obj U)}
       (hv : FieldValuedPoint.Dominates B S hS (yoneda.obj U) r v) :
-      _root_.AlgebraicGeometry.FieldValuedPoint.Dominates
+      AlgebraicGeometry.FieldValuedPoint.Dominates
         (schemeFieldValuedPoint B S hS U r) (schemeFieldValuedPoint B S hS U v) := by
     obtain ⟨f, hf⟩ := hv
     refine ⟨(BigFppfOver.toScheme B S hS).map f, ?_⟩
@@ -171,14 +173,14 @@ theorem schemePoint_eq_of_class_eq (U : BigFppfOver B S hS)
       change f ≫ v.value = r.value at hf
       exact hf
     rw [← Functor.map_comp, hf']
-  exact (_root_.AlgebraicGeometry.FieldValuedPoint.hasCommonExtension_iff_point_eq
+  exact (AlgebraicGeometry.FieldValuedPoint.hasCommonExtension_iff_point_eq
     (schemeFieldValuedPoint B S hS U p) (schemeFieldValuedPoint B S hS U q)).mp
       ⟨schemeFieldValuedPoint B S hS U r, hdom hrp, hdom hrq⟩
 
 /-- A morphism of algebraic spaces admits a pointed pair of étale charts at every point of
 its source. -/
 theorem exists_etaleChartAtPoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (f : F ⟶ G) (x : points B S hS F) :
@@ -205,11 +207,11 @@ theorem exists_etaleChartAtPoint
 private theorem iff_ofSchemeHom_of_etale_square
     (Q : ∀ {X Y : GermOfScheme.{u}}, MorphismOfGerms X Y → Prop)
     (hQ : MorphismOfGerms.IsEtaleLocalOnSourceAndTarget Q)
-    {U' V' W Z : Scheme.{u}} (u : W ⟶ U') (t : Z ⟶ V') (k : W ⟶ Z) (h : U' ⟶ V')
-    (hu : Etale u) (ht : Etale t) (hkt : k ≫ t = u ≫ h) (w : W) :
+    {U' V' W Z : AlgebraicGeometry.Scheme.{u}} (u : W ⟶ U') (t : Z ⟶ V') (k : W ⟶ Z) (h : U' ⟶ V')
+    (hu : AlgebraicGeometry.Etale u) (ht : AlgebraicGeometry.Etale t) (hkt : k ≫ t = u ≫ h) (w : W) :
     Q (MorphismOfGerms.ofSchemeHom h (u w)) ↔ Q (MorphismOfGerms.ofSchemeHom k w) := by
   have hpt : t (k w) = h (u w) := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun g => g w) hkt
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun g => g w) hkt
   refine hQ.iff_of_etale_square (MorphismOfGerms.ofSchemeHom u w)
     (MorphismOfGerms.ofSchemeHomOfEq t (k w) (h (u w)) hpt)
     (MorphismOfGerms.ofSchemeHom k w) (MorphismOfGerms.ofSchemeHom h (u w))
@@ -222,7 +224,7 @@ private theorem iff_ofSchemeHom_of_etale_square
 closed point under `u` is the scheme point of `q`. -/
 private theorem map_closedPoint_eq_of_comp_eq (U W : BigFppfOver B S hS) (u : W ⟶ U)
     (pw : FieldValuedPoint B S hS (yoneda.obj W)) (q : FieldValuedPoint B S hS (yoneda.obj U))
-    (t : Spec (.of q.carrier)) (e : pw.siteObject B S hS (yoneda.obj W) ⟶ q.siteObject B S hS _)
+    (t : AlgebraicGeometry.Spec (.of q.carrier)) (e : pw.siteObject B S hS (yoneda.obj W) ⟶ q.siteObject B S hS _)
     (he : e ≫ q.value = pw.value ≫ u) :
     (BigFppfOver.toScheme B S hS).map u
       ((BigFppfOver.toScheme B S hS).map pw.value (IsLocalRing.closedPoint pw.carrier)) =
@@ -237,7 +239,7 @@ private theorem map_closedPoint_eq_of_comp_eq (U W : BigFppfOver B S hS) (u : W 
 /-- An étale-local property of germ morphisms takes the same value on any two pointed pairs
 of étale charts at the same point. No algebraic-space hypothesis is needed. -/
 theorem chart_property_iff_of_pointedCharts
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (Q : ∀ {X Y : GermOfScheme.{u}}, MorphismOfGerms X Y → Prop)
     (hQ : MorphismOfGerms.IsEtaleLocalOnSourceAndTarget Q)
@@ -295,13 +297,13 @@ theorem chart_property_iff_of_pointedCharts
   have hvw : T.map v wpt = d.sourcePoint B S hS :=
     map_closedPoint_eq_of_comp_eq B S hS d.U W v pw d.representative d.point e'
       (hc.lift'_snd i j hij).symm
-  have hu : Etale (T.map u) := hdEtale.2 c.a (yoneda.map v) u (hc.isPullback' d.a).flip
-  have hv : Etale (T.map v) := hcEtale.2 d.a (yoneda.map u) v (hc.isPullback' d.a)
+  have hu : AlgebraicGeometry.Etale (T.map u) := hdEtale.2 c.a (yoneda.map v) u (hc.isPullback' d.a).flip
+  have hv : AlgebraicGeometry.Etale (T.map v) := hcEtale.2 d.a (yoneda.map u) v (hc.isPullback' d.a)
   let Z := hdb.pullback c.b
   let s : Z ⟶ d.V := hdb.fst' c.b
   let t : Z ⟶ c.V := hdb.snd c.b
-  have hvTarget : Etale (T.map s) := hcBEtale.2 d.b (yoneda.map t) s (hdb.isPullback' c.b).flip
-  have htTarget : Etale (T.map t) := hdBEtale.2 c.b (yoneda.map s) t (hdb.isPullback' c.b)
+  have hvTarget : AlgebraicGeometry.Etale (T.map s) := hcBEtale.2 d.b (yoneda.map t) s (hdb.isPullback' c.b).flip
+  have htTarget : AlgebraicGeometry.Etale (T.map t) := hdBEtale.2 c.b (yoneda.map s) t (hdb.isPullback' c.b)
   have hw : yoneda.map u ≫ c.a = yoneda.map v ≫ d.a := by
     have hw' := hc.w d.a
     rw [← hc.map_fst' d.a] at hw'
@@ -350,9 +352,9 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_chartMap
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (f : F ⟶ G) (x : points B S hS F)
     {U V : BigFppfOver B S hS} (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ G) (α : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : a ≫ f = yoneda.map α ≫ b)
     (u : points B S hS (yoneda.obj U)) (p : FieldValuedPoint B S hS (yoneda.obj U))
@@ -385,8 +387,8 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_chartMap
       point := IsLocalRing.closedPoint p.carrier
       maps_to := by rwa [pointsMap_id] }
   exact ⟨fun h => (holdsOnEveryEtaleChartAtPoint_iff_some B S hS Q hQ
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V) (yoneda.map α) u).mpr
+      (isAlgebraicSpace_yoneda B S hS U)
+      (isAlgebraicSpace_yoneda B S hS V) (yoneda.map α) u).mpr
         ⟨cα, h cF⟩,
     fun h => (holdsOnEveryEtaleChartAtPoint_iff_some B S hS Q hQ hF hG f x).mpr ⟨cF, h cα⟩⟩
 
@@ -406,7 +408,7 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_of_chart
 /-- The pointed étale chart on a morphism between represented presheaves whose two charts are
 the identities. Its source point is the one determined by the given field-valued point. -/
 def etaleChartAtPointOfId (U V : BigFppfOver B S hS) (h : U ⟶ V)
-    (p : FieldValuedPoint B S hS (yoneda.obj U)) (t : Spec (.of p.carrier)) :
+    (p : FieldValuedPoint B S hS (yoneda.obj U)) (t : AlgebraicGeometry.Spec (.of p.carrier)) :
     EtaleChartAtPoint B S hS (yoneda.map h) (p.class B S hS (yoneda.obj U)) where
   U := U
   V := V
@@ -432,7 +434,7 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_representable
     (Q : ∀ {X Y : GermOfScheme.{u}}, MorphismOfGerms X Y → Prop)
     (hQ : MorphismOfGerms.IsEtaleLocalOnSourceAndTarget Q)
     [F.IsRepresentable] [G.IsRepresentable] (f : F ⟶ G) (x : points B S hS F)
-    (p : FieldValuedPoint B S hS (yoneda.obj F.reprX)) (t : Spec (.of p.carrier))
+    (p : FieldValuedPoint B S hS (yoneda.obj F.reprX)) (t : AlgebraicGeometry.Spec (.of p.carrier))
     (hx : pointsMap B S hS (yoneda.obj F.reprX) F.reprW.hom
       (p.class B S hS (yoneda.obj F.reprX)) = x) :
     HoldsOnEveryEtaleChartAtPoint B S hS Q f x ↔
@@ -469,3 +471,4 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

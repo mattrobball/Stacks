@@ -76,15 +76,17 @@ arbitrary kernel over a field.
 * [Stacks Project, Tag 0B54](https://stacks.math.columbia.edu/tag/0B54)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -92,7 +94,7 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 /-- **`A ⊗^𝐋 (B ⊗^𝐋 C) ≅ (B ⊗^𝐋 A) ⊗^𝐋 C`** on `D(𝒪_W)`: the inverse of the associator of
 [Stacks, Tag 0FPB] followed by its braiding, whiskered by `C` on the right. -/
-def dtenRearrangeIso (W : Scheme.{u}) (A B C : DerivedCategory W.Modules) :
+def dtenRearrangeIso (W : AlgebraicGeometry.Scheme.{u}) (A B C : DerivedCategory W.Modules) :
     (dtenLeft W A).obj ((dtenLeft W B).obj C) ≅ (dtenLeft W ((dtenR W A).obj B)).obj C :=
   letI : MonoidalCategory (DerivedCategory W.Modules) :=
     Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal W.toRingedSpace.sheaf
@@ -102,8 +104,8 @@ def dtenRearrangeIso (W : Scheme.{u}) (A B C : DerivedCategory W.Modules) :
 
 /-! ### The box step -/
 
-variable (k : Type u) [Field k] {X Y : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The box step of the display of [Stacks, Tag 0G0E]**:
 
@@ -181,3 +183,4 @@ def fourierMukaiDisplayIso (K : DerivedCategory (Limits.pullback f g).Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

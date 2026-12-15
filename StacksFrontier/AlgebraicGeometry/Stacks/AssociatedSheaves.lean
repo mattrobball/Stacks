@@ -80,15 +80,17 @@ source's "presheaf on `𝒳`" is, so sheaves of sets of any size are covered.
 * [Stacks Project, Tag 06TT](https://stacks.math.columbia.edu/tag/06TT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w t
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : Type v}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : Type v}
   [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
 
 /-- **Stacks 06TR.** A presheaf of sets on a category `p : 𝒳 ⥤ (Sch/S)` over the big fppf
@@ -135,7 +137,7 @@ universe v₄ u₄
 
 section Functoriality
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, w, u + 1, v} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, w, u + 1, v} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of the 2-category of categories fibred in groupoids over the big fppf category
 of `S` is a 1-morphism of fibred categories: it is strictly over the base by
@@ -143,15 +145,15 @@ of `S` is a 1-morphism of fibred categories: it is strictly over the base by
 morphisms by `CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map`, which is the
 parenthetical remark of Stacks 02XS. This is what lets the general Stacks 06NW apply. -/
 public lemma isFibredOneMorphism_homFunctor (G : 𝒳 ⟶ 𝒴) :
-    𝒳.val.p.IsFibredOneMorphism 𝒴.val.p (CatFiberedInGroupoids.homFunctor G) where
-  comp_eq := CatFiberedInGroupoids.homFunctor_comp_p G
+    (CategoryTheory.Functor.IsFibredOneMorphism 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor G)) where
+  comp_eq := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p G
   map_isStronglyCartesian := by
     intro R T f a b φ h
     have := h
-    exact CatFiberedInGroupoids.isStronglyCartesian_map G f φ
+    exact CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map G f φ
 
 /-- The functor of a category fibred in groupoids over the big fppf category is fibred. -/
-private instance isFibered_p (𝒵 : CatFiberedInGroupoids.{u, w, u + 1, v} (BigFppfOver B S hS)) :
+private instance isFibered_p (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, w, u + 1, v} (BigFppfOver B S hS)) :
     𝒵.val.p.IsFibered :=
   𝒵.isFiberedInGroupoids.isFibered
 
@@ -167,9 +169,9 @@ This is the instance of **Stacks 06NW**
 at the base site `(Sch/S)_{fppf}` with the localized topology of `τ`. -/
 @[stacks 06TS "preservation of sheaves by both functors"]
 public theorem isContinuous_and_isCocontinuous_associatedTopology (G : 𝒳 ⟶ 𝒴) (τ : SiteKind) :
-    (CatFiberedInGroupoids.homFunctor G).IsContinuous
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor G).IsContinuous
         (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ) ∧
-      (CatFiberedInGroupoids.homFunctor G).IsCocontinuous
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor G).IsCocontinuous
         (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ) :=
   (isFibredOneMorphism_homFunctor B S hS G).isContinuous_and_isCocontinuous_inheritedTopology
     (baseOverTopology B S hS τ)
@@ -186,11 +188,11 @@ associated sites. -/
 @[stacks 06TS "inverse image is restriction"]
 public def inverseImageCompSheafToPresheafIso_associatedTopology :
     letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).1
-    (CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous A
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous A
           (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ) ⋙
         sheafToPresheaf (associatedTopology B S hS 𝒳.val.p τ) A ≅
       sheafToPresheaf (associatedTopology B S hS 𝒴.val.p τ) A ⋙
-        (Functor.whiskeringLeft _ _ _).obj (CatFiberedInGroupoids.homFunctor G).op :=
+        (Functor.whiskeringLeft _ _ _).obj (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op :=
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   (isFibredOneMorphism_homFunctor B S hS G).inverseImageCompSheafToPresheafIso
@@ -206,10 +208,10 @@ sites. -/
 public theorem inverseImage_obj_obj_obj_associatedTopology :
     letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).1
     ∀ (𝒢 : Sheaf (associatedTopology B S hS 𝒴.val.p τ) A) (x : 𝒳.val.obj),
-      (((CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous A
+      (((CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous A
             (associatedTopology B S hS 𝒳.val.p τ)
             (associatedTopology B S hS 𝒴.val.p τ)).obj 𝒢).obj.obj (Opposite.op x) =
-        𝒢.obj.obj (Opposite.op ((CatFiberedInGroupoids.homFunctor G).obj x)) :=
+        𝒢.obj.obj (Opposite.op ((CategoryTheory.CatFiberedInGroupoids.homFunctor G).obj x)) :=
   (isFibredOneMorphism_homFunctor B S hS G).inverseImage_obj_obj_obj
     (baseOverTopology B S hS τ) A
 
@@ -222,7 +224,7 @@ associated sites. -/
 @[stacks 06TS "left exactness of inverse image"]
 public theorem preservesFiniteLimits_inverseImage_associatedTopology [Limits.HasFiniteLimits A] :
     letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).1
-    Limits.PreservesFiniteLimits ((CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous A
+    Limits.PreservesFiniteLimits ((CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous A
       (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ)) :=
   (isFibredOneMorphism_homFunctor B S hS G).preservesFiniteLimits_inverseImage
     (baseOverTopology B S hS τ) A
@@ -237,13 +239,13 @@ associated sites. -/
 @[stacks 06TS "direct image is right Kan extension"]
 public noncomputable def directImageCompSheafToPresheafIso_associatedTopology
     [∀ (F : 𝒳.val.objᵒᵖ ⥤ A),
-      (CatFiberedInGroupoids.homFunctor G).op.HasPointwiseRightKanExtension F] :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.HasPointwiseRightKanExtension F] :
     letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).2
-    (CatFiberedInGroupoids.homFunctor G).sheafPushforwardCocontinuous A
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardCocontinuous A
           (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ) ⋙
         sheafToPresheaf (associatedTopology B S hS 𝒴.val.p τ) A ≅
       sheafToPresheaf (associatedTopology B S hS 𝒳.val.p τ) A ⋙
-        (CatFiberedInGroupoids.homFunctor G).op.ran :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.ran :=
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   (isFibredOneMorphism_homFunctor B S hS G).directImageCompSheafToPresheafIso
@@ -263,12 +265,12 @@ associated sites. -/
 @[stacks 06TS "adjunction defining the morphism of topoi"]
 public noncomputable def sheafAdjunction_associatedTopology
     [∀ (F : 𝒳.val.objᵒᵖ ⥤ A),
-      (CatFiberedInGroupoids.homFunctor G).op.HasPointwiseRightKanExtension F] :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.HasPointwiseRightKanExtension F] :
     letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).1
     letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).2
-    (CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous A
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous A
         (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ) ⊣
-      (CatFiberedInGroupoids.homFunctor G).sheafPushforwardCocontinuous A
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardCocontinuous A
         (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ) :=
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
@@ -303,7 +305,7 @@ is a morphism of topoi in the source's sense.
 
 section AssociatedMorphismOfTopoi
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, w, u + 1, v} (BigFppfOver B S hS)} (G : 𝒳 ⟶ 𝒴)
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, w, u + 1, v} (BigFppfOver B S hS)} (G : 𝒳 ⟶ 𝒴)
   (τ : SiteKind)
 
 /-- The limits that compute the right Kan extension along `G.op`, for a 1-morphism
@@ -317,7 +319,7 @@ This is what the direct image `f_* = {}_pG` of Stacks 06TS is, so it is what mak
 image, and with it the morphism of topoi of Stacks 06TT, exist. -/
 public instance hasPointwiseRightKanExtension_op_homFunctor (A : Type u₄) [Category.{v₄} A]
     [Limits.HasLimitsOfSize.{w, max v w} A] (F : 𝒳.val.objᵒᵖ ⥤ A) :
-    (CatFiberedInGroupoids.homFunctor G).op.HasPointwiseRightKanExtension F :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor G).op.HasPointwiseRightKanExtension F :=
   fun _ ↦ inferInstance
 
 /-- **Stacks 06TT.** The *associated morphism of `τ` topoi*
@@ -341,9 +343,9 @@ same coefficients. -/
 public noncomputable def sheafAdjunction_associatedSheaf :
     letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).1
     letI := (isContinuous_and_isCocontinuous_associatedTopology B S hS G τ).2
-    (CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous (Type max v w)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardContinuous (Type max v w)
         (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ) ⊣
-      (CatFiberedInGroupoids.homFunctor G).sheafPushforwardCocontinuous (Type max v w)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor G).sheafPushforwardCocontinuous (Type max v w)
         (associatedTopology B S hS 𝒳.val.p τ) (associatedTopology B S hS 𝒴.val.p τ) :=
   sheafAdjunction_associatedTopology B S hS G τ (Type max v w)
 
@@ -352,3 +354,4 @@ end AssociatedMorphismOfTopoi
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

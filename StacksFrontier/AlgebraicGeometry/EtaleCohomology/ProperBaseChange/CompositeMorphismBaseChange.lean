@@ -268,7 +268,7 @@ public theorem etaleAbelianDerivedBaseChange_compDirectImage_app
     (c : Z' ⟶ Z) (d : Y' ⟶ Y) (g' : Y' ⟶ Z') (e : X' ⟶ X) (f' : X' ⟶ Y')
     (q : X' ⟶ Z') (hq : q = f' ≫ g')
     (sq₁ : d ≫ g = g' ≫ c) (sq₂ : e ≫ f = f' ≫ d) (hyp : e ≫ gf = q ≫ c)
-    (K : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (K : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})) :
     (etaleAbelianDerivedBaseChange.{u, v} gf c e q hyp).app K =
       (etaleAbelianDerivedInverseImage.{u, v} c).map
@@ -331,12 +331,12 @@ public theorem etaleAbelianDerivedBaseChange_isIso_of_compDirectImage
     (c : Z' ⟶ Z) (d : Y' ⟶ Y) (g' : Y' ⟶ Z') (e : X' ⟶ X) (f' : X' ⟶ Y')
     (q : X' ⟶ Z') (hq : q = f' ≫ g')
     (sq₁ : d ≫ g = g' ≫ c) (sq₂ : e ≫ f = f' ≫ d) (hyp : e ≫ gf = q ≫ c)
-    (K : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (K : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}))
-    (h₁ : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z'
+    (h₁ : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z'
       IsIso ((etaleAbelianDerivedBaseChange.{u, v} g c d g' sq₁).app
         ((etaleAbelianDerivedDirectImage.{u, v} f).obj K)))
-    (h₂ : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+    (h₂ : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
       IsIso ((etaleAbelianDerivedBaseChange.{u, v} f d e f' sq₂).app K)) :
     IsIso ((etaleAbelianDerivedBaseChange.{u, v} gf c e q hyp).app K) :=
   by

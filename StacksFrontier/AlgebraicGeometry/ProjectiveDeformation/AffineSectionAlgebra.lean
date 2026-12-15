@@ -68,7 +68,7 @@ of a finite locally free module are finite free**, read on the sections of the u
 Such a point lies in a member of any trivializing cover, which is therefore everything. -/
 theorem free_finite_sections_of_isFiniteLocallyFree {S : Scheme.{u}} (s₀ : S)
     (hs₀ : ∀ U : S.Opens, s₀ ∈ U → U = ⊤) (M : S.Modules)
-    (hM : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (hM : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := S.ringCatSheaf) M) :
     Module.Free (ToType (S.ringCatSheaf.obj.obj (op ⊤))) (ToType (M.val.obj (op ⊤))) ∧
       Module.Finite (ToType (S.ringCatSheaf.obj.obj (op ⊤))) (ToType (M.val.obj (op ⊤))) := by
@@ -103,7 +103,7 @@ def sectionsTopLinearEquiv {S : Scheme.{u}} {M N : S.Modules} (e : M ≅ N) :
 sections. -/
 theorem free_finite_sections_of_isFiniteLocallyFree' {S : Scheme.{u}} (s₀ : S)
     (hs₀ : ∀ U : S.Opens, s₀ ∈ U → U = ⊤) (M : S.Modules)
-    (hM : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (hM : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := S.ringCatSheaf) M) :
     Module.Free Γ(S, ⊤) Γ(M, ⊤) ∧ Module.Finite Γ(S, ⊤) Γ(M, ⊤) :=
   free_finite_sections_of_isFiniteLocallyFree s₀ hs₀ M hM

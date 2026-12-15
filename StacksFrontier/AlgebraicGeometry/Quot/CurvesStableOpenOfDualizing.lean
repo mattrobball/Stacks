@@ -69,13 +69,15 @@ needed: the stable locus is cut out over each prestable family directly
 * [Stacks Project, Tag 01VT](https://stacks.math.columbia.edu/tag/01VT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -84,44 +86,44 @@ one with `Γ(Spec k, 𝒪) ⟶ Γ(X, 𝒪_X)` bijective. Then `X` has dimension 
 singularities over `k`. The bijectivity makes `X` nonempty, and Stacks 0C59 describes the fibre
 of `f` over the point of `Spec k`, which is `X`. -/
 theorem topologicalKrullDim_eq_one_and_hasAtWorstNodalSingularities_of_isAtWorstNodal
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (hf : IsAtWorstNodalOfRelativeDimensionOne f) (hglob : Function.Bijective f.appTop) :
     topologicalKrullDim X = 1 ∧
       @Stacks.Curves.HasAtWorstNodalSingularities k _ X ⟨f⟩ := by
   have hne : Nonempty X := by
     by_contra hne
     have : IsEmpty X := not_nonempty_iff.mp hne
-    have h01 : (0 : Γ(Spec (.of k), ⊤)) = 1 := hglob.1 (Subsingleton.elim _ _)
-    have h := congrArg (Scheme.ΓSpecIso (CommRingCat.of k)).hom.hom h01
+    have h01 : (0 : Γ(AlgebraicGeometry.Spec (.of k), ⊤)) = 1 := hglob.1 (Subsingleton.elim _ _)
+    have h := congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).hom.hom h01
     rw [map_zero, map_one] at h
     exact zero_ne_one h
   obtain ⟨-, hlfp, h⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff f).mpr hf
-  have : LocallyOfFinitePresentation f := hlfp
-  let j : Spec (.of k) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (RingHom.id k))
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hlfp
+  let j : AlgebraicGeometry.Spec (.of k) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id k))
   have := isIso_descResidueField_of_surjective (RingHom.id k) Function.surjective_id
-  have hj : j = 𝟙 _ := Spec.map_id _
+  have hj : j = 𝟙 _ := AlgebraicGeometry.Spec.map_id _
   have : IsIso j := by
     rw [hj]
     infer_instance
   obtain ⟨E, -, hE⟩ := exists_iso_fiber_pullback_of_isIso_descResidueField f j
   let e : X ⟶ f.fiber (j (IsLocalRing.closedPoint k)) := inv (pullback.fst f j) ≫ E.inv
   obtain ⟨-, hdim, hnodal⟩ := h _ ⟨e (Classical.arbitrary X)⟩
-  let φ : CommRingCat.of k ⟶ CommRingCat.of ((Spec (.of k)).residueField
+  let φ : CommRingCat.of k ⟶ CommRingCat.of ((AlgebraicGeometry.Spec (.of k)).residueField
       (j (IsLocalRing.closedPoint k))) :=
-    inv ((Spec (.of k)).descResidueField (Scheme.stalkClosedPointTo j))
+    inv ((AlgebraicGeometry.Spec (.of k)).descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo j))
   have : IsIso φ := IsIso.inv_isIso
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField (j (IsLocalRing.closedPoint k))) :=
-    inferInstanceAs (LocallyOfFiniteType (pullback.snd _ _))
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (j (IsLocalRing.closedPoint k))) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd _ _))
   have hsnd : pullback.snd f j = pullback.fst f j ≫ f :=
     calc pullback.snd f j = pullback.snd f j ≫ 𝟙 _ := (Category.comp_id _).symm
       _ = pullback.snd f j ≫ j := by rw [hj]
       _ = pullback.fst f j ≫ f := pullback.condition.symm
-  have he : e ≫ f.fiberToSpecResidueField _ ≫ Spec.map φ = f := by
+  have he : e ≫ f.fiberToSpecResidueField _ ≫ AlgebraicGeometry.Spec.map φ = f := by
     rw [← hE]
-    simp only [e, φ, Category.assoc, Iso.inv_hom_id_assoc, ← Spec.map_comp, IsIso.inv_hom_id,
-      Spec.map_id, Category.comp_id, hsnd, IsIso.inv_hom_id_assoc]
+    simp only [e, φ, Category.assoc, Iso.inv_hom_id_assoc, ← AlgebraicGeometry.Spec.map_comp, IsIso.inv_hom_id,
+      AlgebraicGeometry.Spec.map_id, Category.comp_id, hsnd, IsIso.inv_hom_id_assoc]
   refine ⟨?_, Stacks.Curves.hasAtWorstNodalSingularities_of_isIso _ f hdim e φ he hnodal⟩
-  rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso (asIso e)).isHomeomorph, hdim]
+  rw [IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso (asIso e)).isHomeomorph, hdim]
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -140,7 +142,7 @@ theorem isProper_and_dim_and_bijective_and_nodal_fibre {G : CurveFamily B hZ}
     {p : Space.FieldValuedPoint B integerBase hZ (schemeSpace G.base).obj}
     {V : BigFppfOver B integerBase hZ} {v : V ⟶ p.siteObject} {q : yoneda.obj V ⟶ G.total.obj}
     (hsq : IsPullback q (yoneda.map v) G.toBase.hom (yonedaEquiv.symm p.value)) :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) ∧
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) ∧
       topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) = 1 ∧
       Function.Bijective ((BigFppfOver.toScheme B integerBase hZ).map v).appTop ∧
       @Stacks.Curves.HasAtWorstNodalSingularities p.carrier _
@@ -186,10 +188,10 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_fibre_iff {G : CurveFamily B h
           (Space.baseChangeModule B integerBase hZ ω V q) hinv := by
   obtain ⟨hproper, ⟨e⟩⟩ := hω.2 p V v q hsq
   obtain ⟨-, hdim, hglob, hnodal⟩ := isProper_and_dim_and_bijective_and_nodal_fibre hG hsq
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj p.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj p.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   rw [hasGenusTwoNoRationalTailNoRationalBridge_iff_isAmple_dualizingSheafOverField_of
     isAmple_dualizingSheafOverField_of_hasAtWorstNodalSingularities
     (fun _ _ _ _ _ hd _ hn C hC _ _ =>
@@ -355,3 +357,4 @@ theorem isOpenCurvesLocus_isStableCurveFamilyOfGenus_of_dualizing (g : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

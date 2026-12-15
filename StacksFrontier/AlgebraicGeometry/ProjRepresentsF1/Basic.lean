@@ -211,7 +211,7 @@ inverse and the composite; the degreewise components of those are the components
 `gradedAlgebraIsoApp`, which is what lets the three clauses be transported without rewriting
 inside a morphism of sheaves of modules. -/
 public theorem strictlyEquivalent_equivalence {T : Scheme.{u}} {f : T ⟶ S} :
-    Equivalence (StrictlyEquivalent A TA (f := f)) where
+    _root_.Equivalence (StrictlyEquivalent A TA (f := f)) where
   refl P :=
     ⟨Iso.refl _, Iso.refl _, Eq.trans (Category.comp_id _) (Category.id_comp _).symm, rfl,
       fun n => Eq.trans

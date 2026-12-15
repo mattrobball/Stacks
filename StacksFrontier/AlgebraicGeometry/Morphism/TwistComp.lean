@@ -200,7 +200,7 @@ public def chartTwistAt (A : SheafGradedAlgebra S) (n : ℤ) (U : S.affineOpens)
     (g : Z ⟶ AlgebraicGeometry.Proj (A.grading U.val))
     {c : Z ⟶ (relativeProj A).scheme} (hc : g ≫ (relativeProj A).chart U.val U.property = c) :
     (Scheme.Modules.pullback c).obj (relativeTwist A n) ⟶
-      (Scheme.Modules.pullback g).obj (twistingSheaf (A.grading U.val) n) :=
+      (Scheme.Modules.pullback g).obj (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) n) :=
   homAtLeg ((relativeProj A).chart U.val U.property) (chartTwistIso A n U).hom g hc
 
 /-- The chart identification read at a leg, as the composite of its three factors. -/

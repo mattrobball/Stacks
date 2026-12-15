@@ -60,14 +60,16 @@ field of `p`-th roots, where the equation becomes `y² - (x - t')ᵖ`.
 * [Stacks Project, Tag 038Y](https://stacks.math.columbia.edu/tag/038Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 variable (p : ℕ) [Fact p.Prime]
@@ -82,11 +84,11 @@ abbrev curveRing :=
   MvPolynomial (Fin 2) (RatFunc (ZMod p)) ⧸ Ideal.span {curveEquation p}
 
 /-- The affine curve `y² - xᵖ + t = 0`. -/
-noncomputable abbrev curve : Scheme := Spec (.of (curveRing p))
+noncomputable abbrev curve : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of (curveRing p))
 
 /-- The canonical structure morphism of the curve over `𝔽ₚ(t)`. -/
-noncomputable def curveToBase : curve p ⟶ Spec (.of (RatFunc (ZMod p))) :=
-  Spec.map (CommRingCat.ofHom (algebraMap (RatFunc (ZMod p)) (curveRing p)))
+noncomputable def curveToBase : curve p ⟶ AlgebraicGeometry.Spec (.of (RatFunc (ZMod p))) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (RatFunc (ZMod p)) (curveRing p)))
 
 private noncomputable def mvPolynomialFinOneEquiv (K : Type*) [CommRing K] :
     MvPolynomial (Fin 1) K ≃+* Polynomial K :=
@@ -323,12 +325,12 @@ theorem curve_isVariety (hp : 2 < p) :
     IsVariety (RatFunc (ZMod p)) (curveToBase p) := by
   have : IsDomain (curveRing p) := curveRing_isDomain p hp
   have : Algebra.FiniteType (RatFunc (ZMod p)) (curveRing p) := inferInstance
-  have : LocallyOfFiniteType (curveToBase p) := by
-    change LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.LocallyOfFiniteType (curveToBase p) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (RatFunc (ZMod p)) (curveRing p))))
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     simpa [RingHom.finiteType_algebraMap]
-  have : IsAffineHom (curveToBase p) := inferInstance
+  have : AlgebraicGeometry.IsAffineHom (curveToBase p) := inferInstance
   exact {}
 
 /-- **Stacks Project, Tag 038Y.** The curve is regular. -/
@@ -337,32 +339,32 @@ theorem curve_isRegular (_hp : 2 < p) :
     IsRegular (curve p) := by
   have hreg : IsRegularRing (curveRing p) := curveRing_isRegularRing p
   intro x
-  refine ⟨⟨⊤, isAffineOpen_top _⟩, by simp, ?_⟩
+  refine ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, by simp, ?_⟩
   let e : Γ(curve p, ⊤) ≃+* curveRing p :=
-    (Scheme.ΓSpecIso (.of (curveRing p))).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (curveRing p))).commRingCatIsoToRingEquiv
   exact IsRegularRing.of_ringEquiv e.symm
 
 /-- **Stacks Project, Tag 038Y.** The curve is geometrically reduced. -/
 @[stacks 038Y "geometrically_reduced_not_geometrically_normal",
   ega "IV 6.7.5" "(i) X geom. integral"]
 theorem curve_geometricallyReduced (hp : 2 < p) :
-    GeometricallyReduced (curveToBase p) := by
+    AlgebraicGeometry.GeometricallyReduced (curveToBase p) := by
   let k := RatFunc (ZMod p)
   let kperf := PerfectClosure k p
   let : Algebra k kperf := (PerfectClosure.of k p).toAlgebra
   let : IsPerfectClosure (algebraMap k kperf) p := PerfectClosure.isPRadical k p
   let tfae := geometricallyReduced_tfae k p (curveToBase p) kperf (AlgebraicClosure k)
   apply (tfae.out 1 4).mpr
-  change IsReduced (Limits.pullback (curveToBase p)
-    (Spec.map (CommRingCat.ofHom (algebraMap k (AdjoinPthRoots k)))))
+  change AlgebraicGeometry.IsReduced (Limits.pullback (curveToBase p)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AdjoinPthRoots k)))))
   let : Algebra k (AdjoinPthRoots k) := inferInstance
   have hr : _root_.IsReduced (AdjoinPthRoots k ⊗[k] curveRing p) :=
     curveRing_tensor_adjoinPthRoots_isReduced p hp
   have hr' : _root_.IsReduced (curveRing p ⊗[k] AdjoinPthRoots k) := by
     let e := (Algebra.TensorProduct.comm k (curveRing p) (AdjoinPthRoots k)).toRingEquiv
     exact isReduced_of_injective e e.injective
-  exact CategoryTheory.ObjectProperty.prop_of_iso IsReduced
-    (pullbackSpecIso k (curveRing p) (AdjoinPthRoots k)).symm ((affine_isReduced_iff _).2 hr')
+  exact CategoryTheory.ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced
+    (AlgebraicGeometry.pullbackSpecIso k (curveRing p) (AdjoinPthRoots k)).symm ((AlgebraicGeometry.affine_isReduced_iff _).2 hr')
 
 private theorem local_integrallyClosed_of_normal (R : Type*) [CommRing R] [IsLocalRing R]
     (h : IsNormalRing R) : IsIntegrallyClosed R := by
@@ -374,13 +376,13 @@ private theorem local_integrallyClosed_of_normal (R : Type*) [CommRing R] [IsLoc
   exact IsIntegrallyClosed.of_equiv e.symm
 
 private theorem affine_integrallyClosed_of_stalks (A : Type*) [CommRing A] [IsDomain A]
-    (h : ∀ x : Spec (.of A), IsIntegrallyClosed ((Spec (.of A)).presheaf.stalk x)) :
+    (h : ∀ x : AlgebraicGeometry.Spec (.of A), IsIntegrallyClosed ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk x)) :
     IsIntegrallyClosed A := by
   apply IsIntegrallyClosed.of_localization_maximal
   intro P _ hP
   let x : PrimeSpectrum A := ⟨P, inferInstance⟩
-  have : IsIntegrallyClosed ((Spec (.of A)).presheaf.stalk x) := h x
-  exact IsIntegrallyClosed.of_equiv (Spec.stalkIso (.of A) x).commRingCatIsoToRingEquiv
+  have : IsIntegrallyClosed ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk x) := h x
+  exact IsIntegrallyClosed.of_equiv (AlgebraicGeometry.Spec.stalkIso (.of A) x).commRingCatIsoToRingEquiv
 
 private theorem cusp_not_integrallyClosed (p : ℕ) [Fact p.Prime]
     (K : Type*) [Field K] [CharP K p] (c : K) (hp : 2 < p)
@@ -464,10 +466,10 @@ theorem curve_not_isGeometricallyNormal (hp : 2 < p) :
   have : IsIntegrallyClosed A := by
     apply affine_integrallyClosed_of_stalks
     intro x
-    let g := Spec.map (CommRingCat.ofHom (algebraMap k L))
-    let P : Scheme := Limits.pullback (curveToBase p) g
-    let i : Spec (.of A) ⟶ P := (pullbackSpecIso k (curveRing p) L).inv
-    have : IsIso i := inferInstanceAs (IsIso (pullbackSpecIso k (curveRing p) L).inv)
+    let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))
+    let P : AlgebraicGeometry.Scheme := Limits.pullback (curveToBase p) g
+    let i : AlgebraicGeometry.Spec (.of A) ⟶ P := (AlgebraicGeometry.pullbackSpecIso k (curveRing p) L).inv
+    have : IsIso i := inferInstanceAs (IsIso (AlgebraicGeometry.pullbackSpecIso k (curveRing p) L).inv)
     have hnormal : IsNormalRing (P.presheaf.stalk (i x)) :=
       hn ((Limits.pullback.fst (curveToBase p) g) (i x)) L (i x) rfl
     have : IsLocalRing (P.presheaf.stalk (i x)) := P.toLocallyRingedSpace.isLocalRing _
@@ -482,3 +484,4 @@ theorem curve_not_isGeometricallyNormal (hp : 2 < p) :
 end AlgebraicGeometry
 
 end
+end Stacks

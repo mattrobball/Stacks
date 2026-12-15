@@ -37,9 +37,10 @@ difference of the classes of their kernel extensions. The difference is additive
 * [Stacks Project, Tag 08LI](https://stacks.math.columbia.edu/tag/08LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -167,3 +168,4 @@ theorem flatLiftClassDifference_isPrincipalHomogeneous (hi : IsFirstOrderThicken
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

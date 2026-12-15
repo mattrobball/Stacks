@@ -39,7 +39,7 @@ namespace Stacks.WeilCohomology
 namespace IsTotalChernClassOnLocallyFree
 
 variable {C : Type w} [Category.{v₁} C] {S : C ⥤ Scheme.{u}} {𝔄 : ChernSetup.{u, v, v₁, w} C S}
-  {c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+  {c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
 
 /-- **The Chern classes of a module of constant rank `r` vanish above `r`.** By the splitting
 principle, Tag 0FI7, after an injective pullback the class of `ℰ` is a sum of `r` classes of
@@ -48,7 +48,7 @@ of `r` first Chern classes. -/
 theorem apply_classOf_of_lt (hc : IsTotalChernClassOnLocallyFree 𝔄 c) (X : C)
     (E : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) {n : ℕ}
-    (hn : r < n) : c X (VectorBundleKZero.classOf (S.obj X) E) n = 0 := by
+    (hn : r < n) : c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n = 0 := by
   classical
   obtain ⟨P, p, -, hinj, hfil⟩ :=
     𝔄.exists_injective_hasInvertibleFiltration X Unit (fun _ => E) (fun _ => r) fun _ => hE
@@ -72,10 +72,10 @@ theorem apply_classOf_tensorObj_invertible_of_any (hc : IsTotalChernClassOnLocal
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L) (i : ℕ) :
-    c X (VectorBundleKZero.classOf (S.obj X)
-        (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) i =
+    c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X)
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) i =
       ∑ j ∈ Finset.range (i + 1), (r + j - i).choose j •
-        (c X (VectorBundleKZero.classOf (S.obj X) E) (i - j) *
+        (c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) (i - j) *
           𝔄.c₁ X (picardClassOf (S.obj X) L hL) ^ j) := by
   rcases le_or_gt i r with hi | hi
   · rw [hc.apply_classOf_tensorObj_invertible X E L r hE hL i hi]

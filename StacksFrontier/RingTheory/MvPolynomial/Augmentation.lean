@@ -71,13 +71,15 @@ intersection criterion, is insensitive to both.
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **The kernel of the augmentation of a polynomial algebra is the ideal of the variables.** A
 polynomial is congruent to the constant `p(0)` modulo `(x₁, …, x_r)`, so it lies in the kernel of
@@ -123,11 +125,12 @@ theorem isKoszulRegular_mvPolynomial_X (k : Type u) [CommRing k] (r : ℕ) :
       relation := MvPolynomial.X
       span_range_relation_eq_ker := (MvPolynomial.ker_aeval_zero k r).symm }
   RingHom.isKoszulRegular_relation_of_isRelativeGlobalCompleteIntersection P
-    (P.isRelativeGlobalCompleteIntersection_of_card_eq (by simp))
+    ((Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_card_eq P (by simp)))
 
 end Koszul
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable (k R T : Type u) [CommRing k] [CommRing R] [CommRing T] [Algebra k R] [Algebra R T]
   [Algebra k T] [IsScalarTower k R T]
@@ -254,3 +257,4 @@ theorem torIndependent_aeval_augmentation {r : ℕ} (f : Fin r → R)
 end MvPolynomial
 
 end
+end Stacks

@@ -43,15 +43,17 @@ its left-adjointness in the adjunction with `H_Z`.
 * [Stacks Project, Tag 0A4M](https://stacks.math.columbia.edu/tag/0A4M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
 
 /-- **Stacks 0A4M.** Let `S` be a scheme, let `i : Z ⟶ X` be a closed immersion of algebraic
@@ -75,3 +77,4 @@ theorem preservesInjectiveObjects_sectionsWithSupportInClosedSubspace_of_isClose
 end AlgebraicGeometry.Space
 
 end
+end Stacks

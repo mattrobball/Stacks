@@ -66,15 +66,17 @@ because `f` does not vanish anywhere on the orbit.
 * [Stacks Project, Tag 0ABF](https://stacks.math.columbia.edu/tag/0ABF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open scoped _root_.TensorProduct
 open Stacks.Thickenings
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem exists_mem_ideal_avoiding_finite_primes {A : Type u} [CommRing A]
     (I : Ideal A) (s : Finset (PrimeSpectrum A))
@@ -105,28 +107,28 @@ private theorem exists_mem_product_avoiding_finite_primes {A : Type u} [CommRing
   obtain ⟨f, hf, hn⟩ := exists_mem_ideal_avoiding_finite_primes (I * K) s hnot
   exact ⟨f, Ideal.mul_le_left hf, Ideal.mul_le_right hf, hn⟩
 
-private theorem isClosed_range_on_basicOpen {X : Scheme.{u}}
+private theorem isClosed_range_on_basicOpen {X : AlgebraicGeometry.Scheme.{u}}
     {A : Type u} [CommRing A]
-    (j : X ⟶ Spec (CommRingCat.of A)) (I : Ideal A) (f : A)
+    (j : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (I : Ideal A) (f : A)
     (hfI : f ∈ I)
     (hclosed : IsClosed (PrimeSpectrum.zeroLocus (I : Set A) ∪
-      Set.range (j : X → Spec (CommRingCat.of A)))) :
-    IsClosed {p : (Spec (CommRingCat.of A)).basicOpen
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f) |
-      p.val ∈ Set.range (j : X → Spec (CommRingCat.of A))} := by
-  let U : (Spec (CommRingCat.of A)).Opens :=
-    (Spec (CommRingCat.of A)).basicOpen ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)
+      Set.range (j : X → AlgebraicGeometry.Spec (CommRingCat.of A)))) :
+    IsClosed {p : (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv f) |
+      p.val ∈ Set.range (j : X → AlgebraicGeometry.Spec (CommRingCat.of A))} := by
+  let U : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens :=
+    (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv f)
   have hU : U = PrimeSpectrum.basicOpen f :=
-    basicOpen_eq_of_affine (R := CommRingCat.of A) (f := (f : CommRingCat.of A))
+    AlgebraicGeometry.basicOpen_eq_of_affine (R := CommRingCat.of A) (f := (f : CommRingCat.of A))
   have hpre : IsClosed {p : U |
       p.val ∈ PrimeSpectrum.zeroLocus (I : Set A) ∪
-        Set.range (j : X → Spec (CommRingCat.of A))} :=
+        Set.range (j : X → AlgebraicGeometry.Spec (CommRingCat.of A))} :=
     hclosed.preimage continuous_subtypeVal
   have heq : {p : U |
       p.val ∈ PrimeSpectrum.zeroLocus (I : Set A) ∪
-        Set.range (j : X → Spec (CommRingCat.of A))} =
+        Set.range (j : X → AlgebraicGeometry.Spec (CommRingCat.of A))} =
       {p : U |
-        p.val ∈ Set.range (j : X → Spec (CommRingCat.of A))} := by
+        p.val ∈ Set.range (j : X → AlgebraicGeometry.Spec (CommRingCat.of A))} := by
     ext p
     simp only [Set.mem_ofPred_eq]
     constructor
@@ -139,30 +141,30 @@ private theorem isClosed_range_on_basicOpen {X : Scheme.{u}}
     · exact fun hp => Or.inr hp
   exact heq ▸ hpre
 
-private theorem isClosedImmersion_restrict_basicOpen {X : Scheme.{u}}
+private theorem isClosedImmersion_restrict_basicOpen {X : AlgebraicGeometry.Scheme.{u}}
     {A : Type u} [CommRing A]
-    (j : X ⟶ Spec (CommRingCat.of A)) [IsImmersion j]
+    (j : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.IsImmersion j]
     (I : Ideal A) (f : A) (hfI : f ∈ I)
     (hclosed : IsClosed (PrimeSpectrum.zeroLocus (I : Set A) ∪
-      Set.range (j : X → Spec (CommRingCat.of A)))) :
-    let U := (Spec (CommRingCat.of A)).basicOpen
-      ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)
-    IsClosedImmersion (j ∣_ U) := by
+      Set.range (j : X → AlgebraicGeometry.Spec (CommRingCat.of A)))) :
+    let U := (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv f)
+    AlgebraicGeometry.IsClosedImmersion (j ∣_ U) := by
   dsimp
-  apply IsClosedImmersion.of_isPreimmersion
-  let U := (Spec (CommRingCat.of A)).basicOpen
-    ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)
-  have hrange : Set.range (j ∣_ (Spec (CommRingCat.of A)).basicOpen
-      ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f)) =
-      {p : (Spec (CommRingCat.of A)).basicOpen
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).inv f) |
-        p.val ∈ Set.range (j : X → Spec (CommRingCat.of A))} := by
+  apply AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion
+  let U := (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv f)
+  have hrange : Set.range (j ∣_ (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv f)) =
+      {p : (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv f) |
+        p.val ∈ Set.range (j : X → AlgebraicGeometry.Spec (CommRingCat.of A))} := by
     ext p
     constructor
     · rintro ⟨x, hx⟩
       refine ⟨x.val, ?_⟩
       calc
-        j x.val = ((j ∣_ U) x).val := (morphismRestrict_base_coe j U x).symm
+        j x.val = ((j ∣_ U) x).val := (AlgebraicGeometry.morphismRestrict_base_coe j U x).symm
         _ = p.val := congrArg Subtype.val hx
     · rintro ⟨y, hy⟩
       have hyU : y ∈ j ⁻¹ᵁ U := by
@@ -173,23 +175,23 @@ private theorem isClosedImmersion_restrict_basicOpen {X : Scheme.{u}}
       refine ⟨z, ?_⟩
       apply Subtype.ext
       calc
-        ((j ∣_ U) z).val = j y := morphismRestrict_base_coe j U z
+        ((j ∣_ U) z).val = j y := AlgebraicGeometry.morphismRestrict_base_coe j U z
         _ = p.val := hy
   rw [hrange]; exact isClosed_range_on_basicOpen j I f hfI hclosed
 
-private lemma over_eqToHom_symm_apply {S : Scheme} {X Y : Over S} (e : X = Y)
+private lemma over_eqToHom_symm_apply {S : AlgebraicGeometry.Scheme} {X Y : Over S} (e : X = Y)
     (x : X.left) :
     (eqToHom e.symm).left ((eqToHom e).left x) = x := by
   cases e
   rfl
 
-lemma exists_point_over_pullback {S : Scheme.{u}} {X Y Z : Over S}
+lemma exists_point_over_pullback {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over S}
     (f : X ⟶ Z) (g : Y ⟶ Z) (x : X.left) (y : Y.left)
     (h : f.left x = g.left y) :
-    ∃ z : (pullback f g).left,
+    ∃ z : (Limits.pullback f g).left,
       (pullback.fst f g).left z = x ∧ (pullback.snd f g).left z = y := by
   let e := PreservesPullback.iso (Over.forget S) f g
-  obtain ⟨p, hp₁, hp₂⟩ := Scheme.Pullback.exists_preimage_pullback x y h
+  obtain ⟨p, hp₁, hp₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y h
   refine ⟨e.inv p, ?_, ?_⟩
   · change ((PreservesPullback.iso (Over.forget S) f g).inv ≫
       (Over.forget S).map (pullback.fst f g)) p = x
@@ -200,7 +202,7 @@ lemma exists_point_over_pullback {S : Scheme.{u}} {X Y Z : Over S}
     rw [PreservesPullback.iso_inv_snd]
     exact hp₂
 
-private lemma exists_arrow_in_restriction {S : Scheme.{u}}
+private lemma exists_arrow_in_restriction {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
     (R : GroupoidScheme.Restriction G g)
     (x y : R.groupoid.objects.left) (a : G.arrows.left)
@@ -252,12 +254,12 @@ private lemma exists_arrow_in_restriction {S : Scheme.{u}}
     exact over_eqToHom_symm_apply R.objects_eq y
 
 private lemma eval_appTop_ne_zero_iff
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Γ(Y, ⊤)) (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (s : Γ(Y, ⊤)) (x : X) :
     X.Γevaluation x (f.appTop s) ≠ 0 ↔ Y.Γevaluation (f x) s ≠ 0 := by
-  rw [← Scheme.Γevaluation_naturality_apply f x s]; exact map_ne_zero_iff _ (RingHom.injective _)
+  rw [← AlgebraicGeometry.Scheme.Γevaluation_naturality_apply f x s]; exact map_ne_zero_iff _ (RingHom.injective _)
 
-private theorem finite_orbit_of_isFinite_source {S : Scheme.{u}}
-    (G : Stacks.Groupoids.GroupoidScheme S) [IsFinite G.source.left] (x : G.objects.left) :
+private theorem finite_orbit_of_isFinite_source {S : AlgebraicGeometry.Scheme.{u}}
+    (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left] (x : G.objects.left) :
     {y : G.objects.left | ∃ r : G.arrows.left,
       G.source.left r = x ∧ G.target.left r = y}.Finite := by
   have h := G.source.left.finite_preimage_singleton x
@@ -269,9 +271,9 @@ private theorem finite_orbit_of_isFinite_source {S : Scheme.{u}}
       Set.mem_singleton_iff]
   rw [heq]; exact h.image G.target.left.base
 
-private theorem exists_basic_function_vanishing_outside_open {X : Scheme.{u}}
+private theorem exists_basic_function_vanishing_outside_open {X : AlgebraicGeometry.Scheme.{u}}
     {A : Type u} [CommRing A]
-    (j : X ⟶ Spec (CommRingCat.of A)) [IsImmersion j]
+    (j : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.IsImmersion j]
     (V : X.Opens) (x : X) (hx : x ∈ V) :
     ∃ a : A, a ∉ (j x).asIdeal ∧ ∀ y, y ∉ V → a ∈ (j y).asIdeal := by
   classical
@@ -295,13 +297,13 @@ private theorem exists_basic_function_vanishing_outside_open {X : Scheme.{u}}
     by_contra ha
     exact hyD ((PrimeSpectrum.mem_basicOpen a (j.base y)).2 ha)
 
-private theorem exists_ideal_element_avoiding_orbits_in_open {S : Scheme.{u}}
-    (G : Stacks.Groupoids.GroupoidScheme S) [IsFinite G.source.left]
+private theorem exists_ideal_element_avoiding_orbits_in_open {S : AlgebraicGeometry.Scheme.{u}}
+    (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.IsFinite G.source.left]
     {ι : Type v} [Finite ι] (x : ι → G.objects.left)
     {A : Type u} [CommRing A]
-    (j : G.objects.left ⟶ Spec (CommRingCat.of A)) [IsImmersion j]
+    (j : G.objects.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.IsImmersion j]
     (I : Ideal A)
-    (hdisj : Disjoint (Set.range (j : G.objects.left → Spec (CommRingCat.of A)))
+    (hdisj : Disjoint (Set.range (j : G.objects.left → AlgebraicGeometry.Spec (CommRingCat.of A)))
       (PrimeSpectrum.zeroLocus (I : Set A)))
     (V : G.objects.left.Opens)
     (horbit : ∀ (i : ι) (r : G.arrows.left), G.source.left r = x i →
@@ -320,7 +322,7 @@ private theorem exists_ideal_element_avoiding_orbits_in_open {S : Scheme.{u}}
     intro p hp hle
     have hmemP : p ∈ P := hP.mem_toFinset.mp hp
     rcases hmemP with ⟨y, hy, rfl⟩
-    have hrange : j y ∈ Set.range (j : G.objects.left → Spec (CommRingCat.of A)) :=
+    have hrange : j y ∈ Set.range (j : G.objects.left → AlgebraicGeometry.Spec (CommRingCat.of A)) :=
       ⟨y, rfl⟩
     have hzero : j y ∈ PrimeSpectrum.zeroLocus (I : Set A) :=
       (PrimeSpectrum.mem_zeroLocus (j y) (I : Set A)).mpr hle
@@ -365,9 +367,9 @@ is the only thing assumed; it enters only through [Stacks, Tag 0ABC]. It is disc
 `AlgebraicGeometry.exists_mem_ideal_invariant_affine_preimage_basicOpen'`, which is where the
 tag attribute sits. -/
 theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
-    (H06AD : ∀ (Y Y' : Scheme.{u}) (i : Y ⟶ Y'), IsThickening i → IsAffine Y → IsAffine Y')
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
+    (H06AD : ∀ (Y Y' : AlgebraicGeometry.Scheme.{u}) (i : Y ⟶ Y'), IsThickening i → AlgebraicGeometry.IsAffine Y → AlgebraicGeometry.IsAffine Y')
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
     (hs : FinitePresentation G.source.left)
     (ht : FinitePresentation G.target.left)
     {ι : Type v} [Finite ι] (x : ι → G.objects.left)
@@ -375,22 +377,22 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
       G.source.left r = x i ∧ G.target.left r = y) →
         ∃ Z ∈ irreducibleComponents G.objects.left, IsGenericPoint y Z)
     {A : Type u} [CommRing A]
-    (j : G.objects.left ⟶ Spec (CommRingCat.of A)) [IsImmersion j]
+    (j : G.objects.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.IsImmersion j]
     (I : Ideal A)
-    (hdisj : Disjoint (Set.range (j : G.objects.left → Spec (CommRingCat.of A)))
+    (hdisj : Disjoint (Set.range (j : G.objects.left → AlgebraicGeometry.Spec (CommRingCat.of A)))
       (PrimeSpectrum.zeroLocus (I : Set A)))
     (hclosed : IsClosed (PrimeSpectrum.zeroLocus (I : Set A) ∪
-      Set.range (j : G.objects.left → Spec (CommRingCat.of A)))) :
+      Set.range (j : G.objects.left → AlgebraicGeometry.Spec (CommRingCat.of A)))) :
     ∃ h : A, h ∈ I ∧
       (let W := j ⁻¹ᵁ PrimeSpectrum.basicOpen h
-       Stacks.Groupoids.IsInvariantOpen G W ∧ IsAffineOpen W ∧ ∀ i, x i ∈ W) := by
+       Stacks.Groupoids.IsInvariantOpen G W ∧ AlgebraicGeometry.IsAffineOpen W ∧ ∀ i, x i ∈ W) := by
   classical
-  let : IsSeparated j := inferInstance
-  let : IsSeparated (terminal.from (Spec (CommRingCat.of A))) := inferInstance
-  have hsepComp : IsSeparated (j ≫ terminal.from (Spec (CommRingCat.of A))) := inferInstance
-  have hsepU : IsSeparated (terminal.from G.objects.left) := by
+  let : AlgebraicGeometry.IsSeparated j := inferInstance
+  let : AlgebraicGeometry.IsSeparated (terminal.from (AlgebraicGeometry.Spec (CommRingCat.of A))) := inferInstance
+  have hsepComp : AlgebraicGeometry.IsSeparated (j ≫ terminal.from (AlgebraicGeometry.Spec (CommRingCat.of A))) := inferInstance
+  have hsepU : AlgebraicGeometry.IsSeparated (terminal.from G.objects.left) := by
     simpa only [terminal.comp_from] using hsepComp
-  let : Scheme.IsSeparated G.objects.left := ⟨hsepU⟩
+  let : AlgebraicGeometry.Scheme.IsSeparated G.objects.left := ⟨hsepU⟩
   let : QuasiSeparatedSpace G.objects.left := inferInstance
   obtain ⟨V, Z, hxZ, hInvV, hAffV, _, hAffZ, hThick, _, hFLF⟩ :=
     exists_invariant_affine_open_with_finiteLocallyFree_thickening
@@ -413,21 +415,21 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
   let G' := R.groupoid
   let objIsoOver := eqToIso R.objects_eq
   let objIso : G'.objects.left ≅ U'.left := (Over.forget S).mapIso objIsoOver
-  have : IsAffine U'.left := by simpa [U'] using hAffZ
+  have : AlgebraicGeometry.IsAffine U'.left := by simpa [U'] using hAffZ
   let : IsIso objIso.hom := inferInstance
-  have : IsAffine G'.objects.left := IsAffine.of_isIso objIso.hom
+  have : AlgebraicGeometry.IsAffine G'.objects.left := AlgebraicGeometry.IsAffine.of_isIso objIso.hom
   have hflf : Stacks.Morphisms.IsFiniteLocallyFree G'.source.left := by
     simpa [G', R] using hFLF.1
   let : Stacks.Morphisms.IsFiniteLocallyFree G'.source.left := hflf
-  let : IsAffineHom G'.source.left := hflf.toIsAffineHom
-  have : IsAffine G'.arrows.left := isAffine_of_isAffineHom G'.source.left
-  let fSpec : Γ(Spec (CommRingCat.of A), ⊤) :=
-    (Scheme.ΓSpecIso (CommRingCat.of A)).inv f
+  let : AlgebraicGeometry.IsAffineHom G'.source.left := hflf.toIsAffineHom
+  have : AlgebraicGeometry.IsAffine G'.arrows.left := AlgebraicGeometry.isAffine_of_isAffineHom G'.source.left
+  let fSpec : Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv f
   let fZ : Γ(G'.objects.left, ⊤) :=
-    (Scheme.Hom.appTop (R.hom.mapObjects.left ≫ j)) fSpec
+    (AlgebraicGeometry.Scheme.Hom.appTop (R.hom.mapObjects.left ≫ j)) fSpec
   have hfZAmbient (z : G'.objects.left) :
       (G'.objects.left.Γevaluation z).hom fZ ≠ 0 ↔
-        (Spec (CommRingCat.of A)).evaluation ⊤
+        (AlgebraicGeometry.Spec (CommRingCat.of A)).evaluation ⊤
           (j (R.hom.mapObjects.left z)) (by simp) fSpec ≠ 0 :=
     eval_appTop_ne_zero_iff (R.hom.mapObjects.left ≫ j) fSpec z
   obtain ⟨hfinite', hprojective', hnorm⟩ :=
@@ -447,7 +449,7 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
             (G'.objects.left.Γevaluation (G'.source.left r)).hom =
           (G'.arrows.left.Γevaluation r).hom.comp (sourceMap G') := by
       ext a
-      exact Scheme.Γevaluation_naturality_apply G'.source.left r a
+      exact AlgebraicGeometry.Scheme.Γevaluation_naturality_apply G'.source.left r a
     intro hz
     apply hsource
     change (G'.objects.left.Γevaluation (G'.source.left r)).hom
@@ -462,50 +464,50 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
     apply (eval_appTop_ne_zero_iff G'.target.left normZ r).mp
     change (G'.arrows.left.Γevaluation r).hom (targetMap G' normZ) ≠ 0
     rw [← hnormEq]; exact (eval_appTop_ne_zero_iff G'.source.left normZ r).mpr hsource
-  let normSubscheme : Γ(U'.left, ⊤) := (Scheme.Hom.appTop objIso.inv) normZ
-  have : IsAffine V.toScheme := hAffV
+  let normSubscheme : Γ(U'.left, ⊤) := (AlgebraicGeometry.Scheme.Hom.appTop objIso.inv) normZ
+  have : AlgebraicGeometry.IsAffine V.toScheme := hAffV
   obtain ⟨normV, hnormV⟩ :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine Z.subschemeι).2 normSubscheme
-  let specOpen : (Spec (CommRingCat.of A)).Opens :=
-    (Spec (CommRingCat.of A)).basicOpen fSpec
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine Z.subschemeι).2 normSubscheme
+  let specOpen : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens :=
+    (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen fSpec
   have hbasicOpen : specOpen = PrimeSpectrum.basicOpen f :=
     by simpa [specOpen, fSpec] using
-      (basicOpen_eq_of_affine' (R := CommRingCat.of A) (f := fSpec))
+      (AlgebraicGeometry.basicOpen_eq_of_affine' (R := CommRingCat.of A) (f := fSpec))
   have hmemSpec (p : PrimeSpectrum A) : p ∈ specOpen ↔ f ∉ p.asIdeal := by
     rw [hbasicOpen]; exact PrimeSpectrum.mem_basicOpen f p
-  have hevalSpec (p : Spec (CommRingCat.of A)) :
-      (Spec (CommRingCat.of A)).evaluation ⊤ p (by simp) fSpec ≠ 0 ↔ p ∈ specOpen :=
-    (Spec (CommRingCat.of A)).evaluation_ne_zero_iff_mem_basicOpen p (by simp) fSpec
+  have hevalSpec (p : AlgebraicGeometry.Spec (CommRingCat.of A)) :
+      (AlgebraicGeometry.Spec (CommRingCat.of A)).evaluation ⊤ p (by simp) fSpec ≠ 0 ↔ p ∈ specOpen :=
+    (AlgebraicGeometry.Spec (CommRingCat.of A)).evaluation_ne_zero_iff_mem_basicOpen p (by simp) fSpec
   let sourceOpen : G.objects.left.Opens := j ⁻¹ᵁ specOpen
   have hsourceOpenV : sourceOpen ≤ V := fun y hy =>
     by_contra fun hyV => (hmemSpec _).mp hy (hfOutside y hyV)
   let normSource : Γ(sourceOpen.toScheme, ⊤) :=
-    (Scheme.Hom.appTop (G.objects.left.homOfLE hsourceOpenV)) normV
-  let : IsClosedImmersion (j ∣_ specOpen) :=
+    (AlgebraicGeometry.Scheme.Hom.appTop (G.objects.left.homOfLE hsourceOpenV)) normV
+  let : AlgebraicGeometry.IsClosedImmersion (j ∣_ specOpen) :=
     isClosedImmersion_restrict_basicOpen j I f hfI hclosed
-  have : IsAffine specOpen.toScheme :=
-    (isAffineOpen_top (Spec (CommRingCat.of A))).basicOpen fSpec
+  have : AlgebraicGeometry.IsAffine specOpen.toScheme :=
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of A))).basicOpen fSpec
   obtain ⟨normOpen, hnormOpen⟩ :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine (j ∣_ specOpen)).2 normSource
-  let openIso : specOpen.toScheme ≅ Spec (CommRingCat.of (Localization.Away f)) :=
-    (Spec (CommRingCat.of A)).isoOfEq hbasicOpen ≪≫
-      basicOpenIsoSpecAway (R := CommRingCat.of A) (f := (f : CommRingCat.of A))
-  let normAway : Localization.Away f := (Scheme.ΓSpecIso
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (j ∣_ specOpen)).2 normSource
+  let openIso : specOpen.toScheme ≅ AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away f)) :=
+    (AlgebraicGeometry.Spec (CommRingCat.of A)).isoOfEq hbasicOpen ≪≫
+      AlgebraicGeometry.basicOpenIsoSpecAway (R := CommRingCat.of A) (f := (f : CommRingCat.of A))
+  let normAway : Localization.Away f := (AlgebraicGeometry.Scheme.ΓSpecIso
     (CommRingCat.of (Localization.Away f))).hom (openIso.inv.appTop normOpen)
   have hcomp : openIso.hom ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away f))) = specOpen.ι := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away f))) = specOpen.ι := by
     dsimp [openIso]
-    rw [Category.assoc, basicOpenIsoSpecAway_hom_SpecMap]
-    exact Scheme.isoOfEq_hom_ι _ _
+    rw [Category.assoc, AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap]
+    exact AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ _
   have hcontract (pOpen : specOpen.toScheme) :
       (openIso.hom pOpen).asIdeal.comap (algebraMap A (Localization.Away f)) =
         pOpen.val.asIdeal := by
     have hp := congrArg (fun g => g pOpen) hcomp
     exact congrArg PrimeSpectrum.asIdeal hp
   have hbasicNorm :
-      (Spec (CommRingCat.of (Localization.Away f))).basicOpen
+      (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away f))).basicOpen
           (openIso.inv.appTop normOpen) = PrimeSpectrum.basicOpen normAway := by
-    simpa [normAway] using (basicOpen_eq_of_affine'
+    simpa [normAway] using (AlgebraicGeometry.basicOpen_eq_of_affine'
       (R := CommRingCat.of (Localization.Away f))
       (f := openIso.inv.appTop normOpen))
   obtain ⟨power, numerator, hnum⟩ := IsLocalization.Away.surj f normAway
@@ -513,55 +515,55 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
   have hhI : h ∈ I := by
     dsimp [h]
     exact Ideal.mul_mem_right numerator I hfI
-  let hSpec : Γ(Spec (CommRingCat.of A), ⊤) :=
-    (Scheme.ΓSpecIso (CommRingCat.of A)).inv h
+  let hSpec : Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv h
   let W : G.objects.left.Opens := j ⁻¹ᵁ PrimeSpectrum.basicOpen h
   have hWleSource : W ≤ sourceOpen := by
     intro y hy
     change j y ∈ specOpen
     rw [hbasicOpen]
     exact (PrimeSpectrum.basicOpen_mul_le_left f numerator) hy
-  have hbasicOpenH : (Spec (CommRingCat.of A)).basicOpen hSpec =
+  have hbasicOpenH : (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen hSpec =
       PrimeSpectrum.basicOpen h := by
     simpa [hSpec] using
-      (basicOpen_eq_of_affine' (R := CommRingCat.of A) (f := hSpec))
+      (AlgebraicGeometry.basicOpen_eq_of_affine' (R := CommRingCat.of A) (f := hSpec))
   have hWleV : W ≤ V := le_trans hWleSource hsourceOpenV
-  have hAffineW : IsAffineOpen W := by
-    change IsAffine W
-    have : IsClosedImmersion (j ∣_ (Spec (CommRingCat.of A)).basicOpen hSpec) :=
+  have hAffineW : AlgebraicGeometry.IsAffineOpen W := by
+    change AlgebraicGeometry.IsAffine W
+    have : AlgebraicGeometry.IsClosedImmersion (j ∣_ (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen hSpec) :=
       isClosedImmersion_restrict_basicOpen j I h hhI hclosed
-    have : IsAffine ((Spec (CommRingCat.of A)).basicOpen hSpec).toScheme :=
-      (isAffineOpen_top (Spec (CommRingCat.of A))).basicOpen hSpec
+    have : AlgebraicGeometry.IsAffine ((AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen hSpec).toScheme :=
+      (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of A))).basicOpen hSpec
     simpa only [W, ← hbasicOpenH] using
-      (IsClosedImmersion.isAffine_surjective_of_isAffine
-        (j ∣_ (Spec (CommRingCat.of A)).basicOpen hSpec)).1
+      (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
+        (j ∣_ (AlgebraicGeometry.Spec (CommRingCat.of A)).basicOpen hSpec)).1
   have hnormV_iff_normAway (ySource : sourceOpen.toScheme) :
       (V.toScheme.Γevaluation ((G.objects.left.homOfLE hsourceOpenV) ySource)).hom
           normV ≠ 0 ↔
         normAway ∉ (openIso.hom
             (⟨j ySource.val, ySource.property⟩ : specOpen.toScheme)).asIdeal := by
     let pOpen : specOpen.toScheme := ⟨j ySource.val, ySource.property⟩
-    let pAway : Spec (CommRingCat.of (Localization.Away f)) := openIso.hom pOpen
+    let pAway : AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away f)) := openIso.hom pOpen
     have hmap : (j ∣_ specOpen) ySource = pOpen := by
       apply Subtype.ext
-      exact morphismRestrict_base_coe j specOpen ySource
+      exact AlgebraicGeometry.morphismRestrict_base_coe j specOpen ySource
     calc
       _ ↔ (sourceOpen.toScheme.Γevaluation ySource).hom normSource ≠ 0 :=
         (eval_appTop_ne_zero_iff (G.objects.left.homOfLE hsourceOpenV) normV ySource).symm
       _ ↔ (sourceOpen.toScheme.Γevaluation ySource).hom
-          ((Scheme.Hom.appTop (j ∣_ specOpen)) normOpen) ≠ 0 := by rw [hnormOpen]
+          ((AlgebraicGeometry.Scheme.Hom.appTop (j ∣_ specOpen)) normOpen) ≠ 0 := by rw [hnormOpen]
       _ ↔ (specOpen.toScheme.Γevaluation ((j ∣_ specOpen) ySource)).hom normOpen ≠ 0 :=
         eval_appTop_ne_zero_iff (j ∣_ specOpen) normOpen ySource
       _ ↔ (specOpen.toScheme.Γevaluation pOpen).hom normOpen ≠ 0 := by rw [hmap]
-      _ ↔ (Spec (CommRingCat.of (Localization.Away f))).evaluation ⊤ pAway (by simp)
+      _ ↔ (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away f))).evaluation ⊤ pAway (by simp)
           (openIso.inv.appTop normOpen) ≠ 0 := by
             have h' := (eval_appTop_ne_zero_iff openIso.inv normOpen pAway).symm
             have heq : openIso.inv pAway = pOpen := by simp [pAway]
             rw [heq] at h'
             exact h'
-      _ ↔ pAway ∈ (Spec (CommRingCat.of (Localization.Away f))).basicOpen
+      _ ↔ pAway ∈ (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away f))).basicOpen
           (openIso.inv.appTop normOpen) :=
-        (Spec (CommRingCat.of (Localization.Away f))).evaluation_ne_zero_iff_mem_basicOpen
+        (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away f))).evaluation_ne_zero_iff_mem_basicOpen
           pAway (by simp) (openIso.inv.appTop normOpen)
       _ ↔ normAway ∉ pAway.asIdeal := by
         rw [hbasicNorm]; exact PrimeSpectrum.mem_basicOpen normAway pAway
@@ -571,7 +573,7 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
           normV ≠ 0 := by
     let p : PrimeSpectrum A := j ySource.val
     let pOpen : specOpen.toScheme := ⟨p, ySource.property⟩
-    let pAway : Spec (CommRingCat.of (Localization.Away f)) := openIso.hom pOpen
+    let pAway : AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away f)) := openIso.hom pOpen
     have hf : f ∉ p.asIdeal := (hmemSpec p).mp ySource.property
     have hfactor : IsUnit ((algebraMap A (Localization.Away f)) f ^ power) :=
       (IsLocalization.Away.algebraMap_isUnit f).pow power
@@ -601,7 +603,7 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
           (U'.left.Γevaluation z).hom normSubscheme ≠ 0 :=
         (eval_appTop_ne_zero_iff objIso.inv normZ z).symm
       _ ↔ (U'.left.Γevaluation z).hom
-            ((Scheme.Hom.appTop Z.subschemeι) normV) ≠ 0 := by
+            ((AlgebraicGeometry.Scheme.Hom.appTop Z.subschemeι) normV) ≠ 0 := by
         rw [hnormV]
       _ ↔ (V.toScheme.Γevaluation (Z.subschemeι z)).hom normV ≠ 0 :=
         eval_appTop_ne_zero_iff Z.subschemeι normV z
@@ -635,7 +637,7 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
   have hsubToV (q : sourceOpen.toScheme) :
       V.ι ((G.objects.left.homOfLE hsourceOpenV) q) = sourceOpen.ι q :=
     congrArg (fun k : sourceOpen.toScheme ⟶ G.objects.left => k q)
-      (Scheme.homOfLE_ι G.objects.left hsourceOpenV)
+      (AlgebraicGeometry.Scheme.homOfLE_ι G.objects.left hsourceOpenV)
   have hlift (z : Z.subscheme) (q : sourceOpen.toScheme) (h : V.ι (Z.subschemeι z) = q.val) :
       Z.subschemeι z = (G.objects.left.homOfLE hsourceOpenV) q := by
     apply V.ι.isEmbedding.injective
@@ -674,7 +676,7 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
       have h := (eval_appTop_ne_zero_iff G'.target.left fZ b).mp hftArrow
       exact h
     have hftAmbient :
-        (Spec (CommRingCat.of A)).evaluation ⊤ (j (G.target.left a)) (by simp)
+        (AlgebraicGeometry.Spec (CommRingCat.of A)).evaluation ⊤ (j (G.target.left a)) (by simp)
           fSpec ≠ 0 := by
       have hObj := (hfZAmbient yR).mp (by rw [← hbt]; exact hftObj)
       simpa [hmapTarget] using hObj
@@ -706,11 +708,11 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
       obtain ⟨M, hM, hspanM⟩ := Ideal.exists_le_maximal _ hspan
       have htM : t ∈ M := hspanM (Ideal.subset_span (by simp))
       let qPrime : PrimeSpectrum F := ⟨M, hM.isPrime⟩
-      let qSpec : Spec (CommRingCat.of F) := ⟨qPrime, qPrime.isPrime⟩
-      let fB := Spec.map (CommRingCat.ofHom (sourceMap G'))
+      let qSpec : AlgebraicGeometry.Spec (CommRingCat.of F) := ⟨qPrime, qPrime.isPrime⟩
+      let fB := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sourceMap G'))
       let inc : B₀ →+* F :=
         (Algebra.TensorProduct.includeRight : B₀ →ₐ[R₀] k ⊗[R₀] B₀).toRingHom
-      let qArrowSpec := Spec.map (CommRingCat.ofHom inc) qSpec
+      let qArrowSpec := AlgebraicGeometry.Spec.map (CommRingCat.ofHom inc) qSpec
       have hqMem : targetMap G' fZ ∈ qArrowSpec.asIdeal := by
         change inc (targetMap G' fZ) ∈ qPrime.asIdeal
         exact htM
@@ -725,40 +727,40 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
               Algebra.TensorProduct.includeLeftRingHom.comp (algebraMap R₀ k)
           exact (Algebra.TensorProduct.includeLeftRingHom_comp_algebraMap
             (R := R₀) (A := k) (B := B₀)).symm
-        have hspec : Spec.map (CommRingCat.ofHom (algebraMap k F)) qSpec =
-            ((⊥ : PrimeSpectrum k) : Spec (CommRingCat.of k)) :=
+        have hspec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k F)) qSpec =
+            ((⊥ : PrimeSpectrum k) : AlgebraicGeometry.Spec (CommRingCat.of k)) :=
           Subsingleton.elim _ _
-        change (Spec.map (CommRingCat.ofHom (sourceMap G')))
-          (Spec.map (CommRingCat.ofHom inc) qSpec) = _
-        rw [← Scheme.Hom.comp_apply, ← Spec.map_comp]
-        change Spec.map (CommRingCat.ofHom (inc.comp (sourceMap G'))) qSpec = _
+        change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sourceMap G')))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom inc) qSpec) = _
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Spec.map_comp]
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (inc.comp (sourceMap G'))) qSpec = _
         rw [show inc.comp (sourceMap G') =
           (Algebra.TensorProduct.includeLeftRingHom : k →+* F).comp
             (G'.objects.left.Γevaluation objPoint).hom from hcomp]
-        change Spec.map ((CommRingCat.ofHom
+        change AlgebraicGeometry.Spec.map ((CommRingCat.ofHom
           (G'.objects.left.Γevaluation objPoint).hom) ≫
             (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : k →+* F)))
           qSpec = _
-        rw [Spec.map_comp, Scheme.Hom.comp_apply, hspec]
-        change Spec.map (CommRingCat.ofHom
+        rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hspec]
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (G'.objects.left.Γevaluation objPoint).hom)
-            ((⊥ : PrimeSpectrum k) : Spec (CommRingCat.of k)) =
+            ((⊥ : PrimeSpectrum k) : AlgebraicGeometry.Spec (CommRingCat.of k)) =
           G'.objects.left.toSpecΓ objPoint
-        rw [Scheme.toSpecΓ_apply]
-        change Spec.map (G'.objects.left.presheaf.Γgerm objPoint ≫
+        rw [AlgebraicGeometry.Scheme.toSpecΓ_apply]
+        change AlgebraicGeometry.Spec.map (G'.objects.left.presheaf.Γgerm objPoint ≫
             G'.objects.left.residue objPoint)
-            ((⊥ : PrimeSpectrum k) : Spec (CommRingCat.of k)) = _
-        rw [Spec.map_comp]
-        change (Spec.map (G'.objects.left.presheaf.Γgerm objPoint))
-          ((Spec.map (G'.objects.left.residue objPoint))
-            (default : Spec (G'.objects.left.residueField objPoint))) = _
-        rw [Scheme.SpecMap_residue_apply]
-      have hnat := congrArg (fun k : G'.arrows.left ⟶ Spec (CommRingCat.of R₀) =>
+            ((⊥ : PrimeSpectrum k) : AlgebraicGeometry.Spec (CommRingCat.of k)) = _
+        rw [AlgebraicGeometry.Spec.map_comp]
+        change (AlgebraicGeometry.Spec.map (G'.objects.left.presheaf.Γgerm objPoint))
+          ((AlgebraicGeometry.Spec.map (G'.objects.left.residue objPoint))
+            (default : AlgebraicGeometry.Spec (G'.objects.left.residueField objPoint))) = _
+        rw [AlgebraicGeometry.Scheme.SpecMap_residue_apply]
+      have hnat := congrArg (fun k : G'.arrows.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of R₀) =>
           k (G'.arrows.left.isoSpec.inv qArrowSpec))
-        (Scheme.isoSpec_hom_naturality G'.source.left)
+        (AlgebraicGeometry.Scheme.isoSpec_hom_naturality G'.source.left)
       have hsourceQ : G'.source.left (G'.arrows.left.isoSpec.inv qArrowSpec) = objPoint := by
         apply G'.objects.left.isoSpec.hom.isEmbedding.injective
-        simp only [Scheme.Hom.comp_apply] at hnat
+        simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hnat
         rw [show G'.arrows.left.isoSpec.hom
           (G'.arrows.left.isoSpec.inv qArrowSpec) = qArrowSpec by simp] at hnat
         change fB qArrowSpec = _ at hnat
@@ -771,7 +773,7 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
         have hpoint := congrArg (fun k : G'.arrows.left ⟶ G.objects.left =>
             k (G'.arrows.left.isoSpec.inv qArrowSpec)) hcomm
         have hsourceMap : G.source.left a = R.hom.mapObjects.left objPoint := by
-          simpa [a, Scheme.Hom.comp_apply, hsourceQ] using hpoint
+          simpa [a, AlgebraicGeometry.Scheme.Hom.comp_apply, hsourceQ] using hpoint
         calc
           G.source.left a = R.hom.mapObjects.left objPoint := hsourceMap
           _ = g.left z := by
@@ -787,7 +789,7 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
           congrArg Over.Hom.left R.hom.map_target
         have hpoint := congrArg (fun k : G'.arrows.left ⟶ G.objects.left =>
             k (G'.arrows.left.isoSpec.inv qArrowSpec)) hcomm
-        simpa [a, Scheme.Hom.comp_apply] using hpoint
+        simpa [a, AlgebraicGeometry.Scheme.Hom.comp_apply] using hpoint
       have hObjEval : (G'.objects.left.Γevaluation
           (G'.target.left (G'.arrows.left.isoSpec.inv qArrowSpec))).hom fZ ≠ 0 := by
         apply (hfZAmbient _).mpr
@@ -800,7 +802,7 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
         exact hObjEval
       have hb := (G'.arrows.left.evaluation_ne_zero_iff_mem_basicOpen
         (G'.arrows.left.isoSpec.inv qArrowSpec) (by simp) (targetMap G' fZ)).mp hArrowEval
-      rw [← Scheme.toSpecΓ_preimage_basicOpen] at hb
+      rw [← AlgebraicGeometry.Scheme.toSpecΓ_preimage_basicOpen] at hb
       change G'.arrows.left.isoSpec.hom
         (G'.arrows.left.isoSpec.inv qArrowSpec) ∈
           PrimeSpectrum.basicOpen (targetMap G' fZ) at hb
@@ -833,7 +835,7 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen
     have hnorm := hnormAtChosen i z hzi
     exact hpointInW (x i) ySource rfl z (hlift z ySource hzi) hnorm
   refine ⟨h, hhI, ?_⟩
-  change Stacks.Groupoids.IsInvariantOpen G W ∧ IsAffineOpen W ∧ ∀ i, x i ∈ W
+  change Stacks.Groupoids.IsInvariantOpen G W ∧ AlgebraicGeometry.IsAffineOpen W ∧ ∀ i, x i ∈ W
   exact ⟨hInvW, hAffineW, hxW⟩
 
 /-- **[Stacks, Tag 0ABF].** Let `G` be a groupoid scheme whose source and target are finite and
@@ -849,8 +851,8 @@ Nothing is assumed beyond the hypotheses of the tag. This is
 `Stacks.Thickenings.forall_isAffine_of_isThickening`, which is Tag 06AD. -/
 @[stacks 0ABF]
 theorem exists_mem_ideal_invariant_affine_preimage_basicOpen'
-    {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
-    [IsFinite G.source.left] [IsFinite G.target.left]
+    {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+    [AlgebraicGeometry.IsFinite G.source.left] [AlgebraicGeometry.IsFinite G.target.left]
     (hs : FinitePresentation G.source.left)
     (ht : FinitePresentation G.target.left)
     {ι : Type v} [Finite ι] (x : ι → G.objects.left)
@@ -858,18 +860,19 @@ theorem exists_mem_ideal_invariant_affine_preimage_basicOpen'
       G.source.left r = x i ∧ G.target.left r = y) →
         ∃ Z ∈ irreducibleComponents G.objects.left, IsGenericPoint y Z)
     {A : Type u} [CommRing A]
-    (j : G.objects.left ⟶ Spec (CommRingCat.of A)) [IsImmersion j]
+    (j : G.objects.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.IsImmersion j]
     (I : Ideal A)
-    (hdisj : Disjoint (Set.range (j : G.objects.left → Spec (CommRingCat.of A)))
+    (hdisj : Disjoint (Set.range (j : G.objects.left → AlgebraicGeometry.Spec (CommRingCat.of A)))
       (PrimeSpectrum.zeroLocus (I : Set A)))
     (hclosed : IsClosed (PrimeSpectrum.zeroLocus (I : Set A) ∪
-      Set.range (j : G.objects.left → Spec (CommRingCat.of A)))) :
+      Set.range (j : G.objects.left → AlgebraicGeometry.Spec (CommRingCat.of A)))) :
     ∃ h : A, h ∈ I ∧
       (let W := j ⁻¹ᵁ PrimeSpectrum.basicOpen h
-       Stacks.Groupoids.IsInvariantOpen G W ∧ IsAffineOpen W ∧ ∀ i, x i ∈ W) :=
+       Stacks.Groupoids.IsInvariantOpen G W ∧ AlgebraicGeometry.IsAffineOpen W ∧ ∀ i, x i ∈ W) :=
   exists_mem_ideal_invariant_affine_preimage_basicOpen
     Stacks.Thickenings.forall_isAffine_of_isThickening G hs ht x hx j I hdisj hclosed
 
 end AlgebraicGeometry
 
 end
+end Stacks

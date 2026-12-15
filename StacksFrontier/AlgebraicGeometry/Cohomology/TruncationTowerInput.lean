@@ -125,64 +125,64 @@ variable (X : Scheme.{u})
 morphisms with fixed target. The index type is the subtype of affine opens below `U`; taking all
 of them rather than choosing some is what makes `affineZeroHypercover_sieve₀_mem` and the
 cofinality statement choice-free. -/
-def affineZeroHypercover (U : X.Opens) : PreZeroHypercover.{u} U where
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineZeroHypercover (U : X.Opens) : PreZeroHypercover.{u} U where
   I₀ := { V : X.Opens // IsAffineOpen V ∧ V ≤ U }
   X V := V.val
   f V := homOfLE V.property.2
 
 /-- The member of `affineZeroHypercover U` indexed by an affine open `V ≤ U` is `V` itself. -/
 @[simp]
-theorem affineZeroHypercover_X (U : X.Opens) (i : (X.affineZeroHypercover U).I₀) :
-    (X.affineZeroHypercover U).X i = i.val :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.affineZeroHypercover_X (U : X.Opens) (i : ((Stacks.AlgebraicGeometry.Scheme.affineZeroHypercover X U)).I₀) :
+    ((Stacks.AlgebraicGeometry.Scheme.affineZeroHypercover X U)).X i = i.val :=
   rfl
 
 /-- Every member of `affineZeroHypercover U` is an affine open. -/
-theorem isAffineOpen_affineZeroHypercover_X (U : X.Opens)
-    (i : (X.affineZeroHypercover U).I₀) :
-    IsAffineOpen ((X.affineZeroHypercover U).X i) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isAffineOpen_affineZeroHypercover_X (U : X.Opens)
+    (i : ((Stacks.AlgebraicGeometry.Scheme.affineZeroHypercover X U)).I₀) :
+    IsAffineOpen (((Stacks.AlgebraicGeometry.Scheme.affineZeroHypercover X U)).X i) :=
   i.property.1
 
 /-- Every point of an open `U` of a scheme lies in an affine open contained in `U`. -/
-private theorem exists_isAffineOpen_mem_le (U : X.Opens) {x : X} (hx : x ∈ U) :
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_isAffineOpen_mem_le (U : X.Opens) {x : X} (hx : x ∈ U) :
     ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V ∧ V ≤ U :=
   Opens.isBasis_iff_nbhd.1 X.isBasis_affineOpens hx
 
 /-- **The affine opens contained in an open of a scheme cover it.** This is the `basisCover`
 hypothesis of Stacks 0D6M for the collection `B = X.affineOpens`, the affine opens forming a
 basis of the topology. -/
-theorem affineZeroHypercover_sieve₀_mem (U : X.Opens) :
-    (X.affineZeroHypercover U).sieve₀ ∈ Opens.grothendieckTopology (↥X) U := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.affineZeroHypercover_sieve₀_mem (U : X.Opens) :
+    ((Stacks.AlgebraicGeometry.Scheme.affineZeroHypercover X U)).sieve₀ ∈ Opens.grothendieckTopology (↥X) U := by
   intro x hx
-  obtain ⟨V, hV, hxV, hVU⟩ := X.exists_isAffineOpen_mem_le U hx
-  exact ⟨V, homOfLE hVU, (X.affineZeroHypercover U).sieve₀_f ⟨V, hV, hVU⟩, hxV⟩
+  obtain ⟨V, hV, hxV, hVU⟩ := (Stacks.AlgebraicGeometry.Scheme.exists_isAffineOpen_mem_le X U hx)
+  exact ⟨V, homOfLE hVU, ((Stacks.AlgebraicGeometry.Scheme.affineZeroHypercover X U)).sieve₀_f ⟨V, hV, hVU⟩, hxV⟩
 
 /-- **The affine coverings of an open of a scheme**: the covering families all of whose members
 are affine opens. This is the `Cov` datum of Stacks 0D6M. -/
-def affineCoverings (V : X.Opens) : Set (PreZeroHypercover.{u} V) :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineCoverings (V : X.Opens) : Set (PreZeroHypercover.{u} V) :=
   {𝒰 | 𝒰.sieve₀ ∈ Opens.grothendieckTopology (↥X) V ∧ ∀ i, IsAffineOpen (𝒰.X i)}
 
 /-- An affine covering is a covering. This is the `Cov_isCover` hypothesis of Stacks 0D6M. -/
-theorem sieve₀_mem_of_mem_affineCoverings {V : X.Opens} {𝒰 : PreZeroHypercover.{u} V}
-    (h : 𝒰 ∈ X.affineCoverings V) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.sieve₀_mem_of_mem_affineCoverings {V : X.Opens} {𝒰 : PreZeroHypercover.{u} V}
+    (h : 𝒰 ∈ (Stacks.AlgebraicGeometry.Scheme.affineCoverings X V)) :
     𝒰.sieve₀ ∈ Opens.grothendieckTopology (↥X) V :=
   h.1
 
 /-- The members of an affine covering are affine opens. -/
-theorem isAffineOpen_of_mem_affineCoverings {V : X.Opens} {𝒰 : PreZeroHypercover.{u} V}
-    (h : 𝒰 ∈ X.affineCoverings V) (i : 𝒰.I₀) : IsAffineOpen (𝒰.X i) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isAffineOpen_of_mem_affineCoverings {V : X.Opens} {𝒰 : PreZeroHypercover.{u} V}
+    (h : 𝒰 ∈ (Stacks.AlgebraicGeometry.Scheme.affineCoverings X V)) (i : 𝒰.I₀) : IsAffineOpen (𝒰.X i) :=
   h.2 i
 
 /-- **The affine refinement of a covering family**: cover each member of `𝒰` by the affine opens
 contained in it. The index type is the sigma type of pairs `(i, W)` with `W` affine and
 `W ≤ 𝒰.X i`. -/
-def affineRefinement {V : X.Opens} (𝒰 : PreZeroHypercover.{u} V) : PreZeroHypercover.{u} V where
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineRefinement {V : X.Opens} (𝒰 : PreZeroHypercover.{u} V) : PreZeroHypercover.{u} V where
   I₀ := Σ i : 𝒰.I₀, { W : X.Opens // IsAffineOpen W ∧ W ≤ 𝒰.X i }
   X p := p.2.val
   f p := homOfLE (p.2.property.2.trans (leOfHom (𝒰.f p.1)))
 
 /-- The affine refinement refines the family it was built from. -/
-def affineRefinementHom {V : X.Opens} (𝒰 : PreZeroHypercover.{u} V) :
-    (X.affineRefinement 𝒰).Hom 𝒰 where
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineRefinementHom {V : X.Opens} (𝒰 : PreZeroHypercover.{u} V) :
+    ((Stacks.AlgebraicGeometry.Scheme.affineRefinement X 𝒰)).Hom 𝒰 where
   s₀ p := p.1
   h₀ p := homOfLE p.2.property.2
 
@@ -190,16 +190,16 @@ def affineRefinementHom {V : X.Opens} (𝒰 : PreZeroHypercover.{u} V) :
 family of `V` is refined by one whose members are affine opens. Together with
 `sieve₀_mem_of_mem_affineCoverings` this is the `Cov_cofinal` hypothesis of Stacks 0D6M, and it
 makes `fun _ _ ↦ X.affineCoverings _` a `Stacks.Cohomology.CofinalCoveringSystem`. -/
-theorem exists_mem_affineCoverings_nonempty_hom {V : X.Opens} (𝒰 : PreZeroHypercover.{u} V)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_mem_affineCoverings_nonempty_hom {V : X.Opens} (𝒰 : PreZeroHypercover.{u} V)
     (h𝒰 : 𝒰.sieve₀ ∈ Opens.grothendieckTopology (↥X) V) :
-    ∃ 𝒱 ∈ X.affineCoverings V, Nonempty (𝒱.Hom 𝒰) := by
-  refine ⟨X.affineRefinement 𝒰, ⟨?_, fun p => p.2.property.1⟩, ⟨X.affineRefinementHom 𝒰⟩⟩
+    ∃ 𝒱 ∈ (Stacks.AlgebraicGeometry.Scheme.affineCoverings X V), Nonempty (𝒱.Hom 𝒰) := by
+  refine ⟨(Stacks.AlgebraicGeometry.Scheme.affineRefinement X 𝒰), ⟨?_, fun p => p.2.property.1⟩, ⟨(Stacks.AlgebraicGeometry.Scheme.affineRefinementHom X 𝒰)⟩⟩
   intro x hx
   obtain ⟨W, g, hg, hxW⟩ := h𝒰 x hx
   obtain ⟨i, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hg
-  obtain ⟨W', hW', hxW', hW'i⟩ := X.exists_isAffineOpen_mem_le (𝒰.X i) (leOfHom a hxW)
+  obtain ⟨W', hW', hxW', hW'i⟩ := (Stacks.AlgebraicGeometry.Scheme.exists_isAffineOpen_mem_le X (𝒰.X i) (leOfHom a hxW))
   exact ⟨W', homOfLE (hW'i.trans (leOfHom (𝒰.f i))),
-    (X.affineRefinement 𝒰).sieve₀_f ⟨i, W', hW', hW'i⟩, hxW'⟩
+    ((Stacks.AlgebraicGeometry.Scheme.affineRefinement X 𝒰)).sieve₀_f ⟨i, W', hW', hW'i⟩, hxW'⟩
 
 end AlgebraicGeometry.Scheme
 

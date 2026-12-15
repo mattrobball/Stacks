@@ -35,6 +35,7 @@ Stacks 08WA). This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.relBaseTop_hasSheafCompose_forget
 attribute [local instance 10000]
@@ -44,7 +45,7 @@ attribute [local instance 10000]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
@@ -54,8 +55,9 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 universe u
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotientSituation B S hS) {T T' : SchemesOver D.Y} (h : T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
 
@@ -78,6 +80,7 @@ theorem relBaseRight_pullbackIdeal_eq :
 end AlgebraicGeometry.Space.QuotientSituation
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -86,14 +89,14 @@ attribute [local instance 10000] relBaseTop_hasSheafCompose_forget_ringCat
   relBaseTop_hasSheafCompose_forget₂_commRingCat relBaseTop_hasSheafCompose_forget_addCommGrpCat
   relBaseBottom_hasSheafCompose_forget_ringCat relBaseBottom_hasSheafCompose_forget₂_commRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T'₁ T'₂ : SchemesOver D.Y} (h₁ : ξ.T ⟶ T'₁) (h₂ : ξ.T ⟶ T'₂)
   (g : T'₂ ⟶ T'₁) (hg : h₂ ≫ g = h₁)
   (hh₁ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₁.left))
   (hh₂ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₂.left))
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
 
 /-- **`λ : f̃₁^*t̃₁^*𝒥̃₁ ⟶ f̃₂^*t̃₂^*𝒥̃₂`**: the map `λ_g : t₁^*𝒥₁ ⟶ t₂^*𝒥₂` of the ideals of
 `T ⊂ T'ₖ` pulled back along `X_T ⟶ T`, read through
@@ -151,9 +154,9 @@ def relativeSquareIdealTranspose :
       (smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.projection T'₂))
       (D.relativeSquareSituation.testSchemeFirstOrderThickening h₂ hh₂))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₁.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
 /-- The defining equation of
 `AlgebraicGeometry.Space.CoherentSituation.relativeSquareIdealTranspose`. -/
 theorem relativeSquareIdealTranspose_eq :
@@ -181,3 +184,5 @@ theorem relativeSquareIdealTranspose_eq :
   rfl
 
 end AlgebraicGeometry.Space.CoherentSituation
+end
+end Stacks

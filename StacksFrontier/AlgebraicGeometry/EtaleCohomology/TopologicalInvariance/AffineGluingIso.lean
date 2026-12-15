@@ -92,21 +92,21 @@ private theorem comp_eq_snd_comp_of_pullback_snd_comp {X Y W V : Scheme.{u}} (f 
 the base changes along a universal homeomorphism `f : X ⟶ Y` of two schemes étale over `Y` is the
 base change of an isomorphism over `Y`. -/
 theorem exists_iso_of_pullbackIso_of_universalHomeomorphism {X Y V W : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] (v : V ⟶ Y) (w : W ⟶ Y) [Etale v] [Etale w]
+    [AlgebraicGeometry.UniversalHomeomorphism f] (v : V ⟶ Y) (w : W ⟶ Y) [Etale v] [Etale w]
     (α : pullback v f ≅ pullback w f) (hα : α.hom ≫ pullback.snd w f = pullback.snd v f) :
     ∃ b : V ≅ W, b.hom ≫ w = v ∧ pullback.fst v f ≫ b.hom = α.hom ≫ pullback.fst w f := by
   have hf : Surjective f :=
-    ((universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance).2.2
+    ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance).2.2
   have := surjective_fst_of_surjective v f hf
   have := surjective_fst_of_surjective w f hf
   obtain ⟨b, hb₁, hb₂⟩ := exists_hom_of_pullbackHom_of_universalHomeomorphism f v w α.hom hα
   obtain ⟨b', hb₁', hb₂'⟩ := exists_hom_of_pullbackHom_of_universalHomeomorphism f w v α.inv
     (by rw [Iso.inv_comp_eq, hα])
   refine ⟨⟨b, b', ?_, ?_⟩, hb₁, hb₂⟩
-  · refine eq_of_comp_eq_of_surjective_of_etale v (pullback.fst v f) _ _ ?_ ?_
+  · refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale v (pullback.fst v f) _ _ ?_ ?_
     · rw [Category.assoc, hb₁', hb₁, Category.id_comp]
     · rw [reassoc_of% hb₂, hb₂', α.hom_inv_id_assoc, Category.comp_id]
-  · refine eq_of_comp_eq_of_surjective_of_etale w (pullback.fst w f) _ _ ?_ ?_
+  · refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale w (pullback.fst w f) _ _ ?_ ?_
     · rw [Category.assoc, hb₁, hb₁', Category.id_comp]
     · rw [reassoc_of% hb₂', hb₂, α.inv_hom_id_assoc, Category.comp_id]
 
@@ -248,7 +248,7 @@ The two displayed equations say exactly that the isomorphism lies over `W ×_Y W
 clause computes it on a point of `V ×_Y W` which is accompanied by a point of `X` over the same
 point of `Y`. -/
 theorem exists_gluing_iso_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] (w : W ⟶ Y) [Etale w] (p : U ⟶ X) [Etale p] (q : V ⟶ W) [Etale q]
+    [AlgebraicGeometry.UniversalHomeomorphism f] (w : W ⟶ Y) [Etale w] (p : U ⟶ X) [Etale p] (q : V ⟶ W) [Etale q]
     (e : pullback q (pullback.snd f w) ≅ pullback p (pullback.fst f w))
     (he : e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd q (pullback.snd f w)) :
     ∃ i : pullback (q ≫ w) w ≅ pullback w (q ≫ w),
@@ -259,7 +259,7 @@ theorem exists_gluing_iso_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X ⟶ Y
         pullback.lift v w₂ (h₁.trans h₂) ≫ i.hom ≫ pullback.snd w (q ≫ w) =
           gluingAct f w p q e he v x w₂ h₁ h₂ := by
   have hfsurj : Surjective f :=
-    ((universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance).2.2
+    ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance).2.2
   set v₁ : pullback (q ≫ w) w ⟶ Y := pullback.snd (q ≫ w) w ≫ w with hv₁
   have : Etale v₁ := by
     rw [hv₁]
@@ -280,13 +280,13 @@ theorem exists_gluing_iso_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X ⟶ Y
     exists_iso_of_pullbackIso_of_universalHomeomorphism f v₁ v₁ ⟨β, β, hββ, hββ⟩ hβx
   refine ⟨b ≪≫ pullbackSymmetry _ _, ?_, ?_, ?_⟩
   · rw [Iso.trans_hom, Category.assoc, pullbackSymmetry_hom_comp_fst]
-    refine eq_of_comp_eq_of_surjective_of_etale w (pullback.fst v₁ f) _ _ ?_ ?_
+    refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale w (pullback.fst v₁ f) _ _ ?_ ?_
     · simp only [Category.assoc]
       rw [← hv₁, hb₁, hv₁]
       exact pullback.condition.symm
     · rw [reassoc_of% hb₂, hβw, Category.assoc]
   · rw [Iso.trans_hom, Category.assoc, pullbackSymmetry_hom_comp_snd_assoc]
-    refine eq_of_comp_eq_of_surjective_of_etale w (pullback.fst v₁ f) _ _ ?_ ?_
+    refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale w (pullback.fst v₁ f) _ _ ?_ ?_
     · simp only [Category.assoc]
       rw [pullback.condition, ← hv₁, hb₁]
     · rw [reassoc_of% hb₂, reassoc_of% hβv]

@@ -136,7 +136,7 @@ theorem ker_ideal_eq_bot_of_conormalRank_zero (i : Z ⟶ X) [IsClosedImmersion i
   classical
   choose W hWaff hzW hsub hker using
     fun z : Z => exists_affineOpen_subset_range_ker_eq_bot i hE z
-  refine Scheme.IdealSheafData.ideal_eq_bot_of_cover_eq_bot _
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ideal_eq_bot_of_cover_eq_bot _
     (fun z : Z => (⟨W z, hWaff z⟩ : X.affineOpens)) A (fun x => ?_) fun z => ?_
   · obtain ⟨z, hz⟩ := hA x.property
     exact ⟨z, hz ▸ hzW z⟩
@@ -189,10 +189,10 @@ away. -/
 def restrictSourceRangeIso (i : Z ⟶ X) [IsClosedImmersion i] [LocallyOfFinitePresentation i]
     {S : Scheme.{u}} (π : X ⟶ S) (p : ℕ) (hE : ConormalRank i 0) :
     Scheme.Modules.restrict (pushforwardRelativeForms i π (p : ℤ)) (rangeOpens i hE).ι ≅
-      relativeDifferentialForms ((rangeOpens i hE).ι ≫ π) (p : ℤ) :=
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms ((rangeOpens i hE).ι ≫ π) (p : ℤ) :=
   haveI := isIso_morphismRestrict_rangeOpens i hE
   srcIso i π (rangeOpens i hE) p ≪≫
-    Scheme.Modules.pushforwardRelativeFormsIsoOfIso (asIso (i ∣_ rangeOpens i hE))
+    AlgebraicGeometry.Scheme.Modules.pushforwardRelativeFormsIsoOfIso (asIso (i ∣_ rangeOpens i hE))
       ((rangeOpens i hE).ι ≫ π) (p : ℤ)
 
 /-- **Over the image, the source and the ambient relative forms agree**: `(i_*Ω^p_{Z/S})|_U` is
@@ -207,7 +207,7 @@ def restrictSourceAmbientIso (i : Z ⟶ X) [IsClosedImmersion i]
     [LocallyOfFinitePresentation i] {S : Scheme.{u}} (π : X ⟶ S) (p : ℕ)
     (hE : ConormalRank i 0) :
     Scheme.Modules.restrict (pushforwardRelativeForms i π (p : ℤ)) (rangeOpens i hE).ι ≅
-      Scheme.Modules.restrict (relativeDifferentialForms π (p : ℤ)) (rangeOpens i hE).ι :=
+      Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) (rangeOpens i hE).ι :=
   restrictSourceRangeIso i π p hE ≪≫
     (relativeDifferentialFormsRestrictIso π (rangeOpens i hE) (p : ℤ)).symm
 
@@ -225,7 +225,7 @@ def pullbackSourceAmbientIso (i : Z ⟶ X) [IsClosedImmersion i]
     (Scheme.Modules.pullback (rangeOpens i hE).ι).obj
         (pushforwardRelativeForms i π (p : ℤ)) ≅
       (Scheme.Modules.pullback (rangeOpens i hE).ι).obj
-        (relativeDifferentialForms π (p : ℤ)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) :=
   ((Scheme.Modules.restrictFunctorIsoPullback (rangeOpens i hE).ι).app _).symm ≪≫
     restrictSourceAmbientIso i π p hE ≪≫
       (Scheme.Modules.restrictFunctorIsoPullback (rangeOpens i hE).ι).app _
@@ -244,12 +244,12 @@ over the complement is `0` by construction. -/
 theorem exists_extendByZeroHom (i : Z ⟶ X) [IsClosedImmersion i]
     [LocallyOfFinitePresentation i] {S : Scheme.{u}} (π : X ⟶ S) (p : ℕ)
     (hE : ConormalRank i 0) :
-    ∃ ψ : pushforwardRelativeForms i π (p : ℤ) ⟶ relativeDifferentialForms π (p : ℤ),
+    ∃ ψ : pushforwardRelativeForms i π (p : ℤ) ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ),
       (Scheme.Modules.pullback (rangeOpens i hE).ι).map ψ =
         (pullbackSourceAmbientIso i π p hE).hom := by
   obtain ⟨ψ, hψ⟩ := AlgebraicGeometry.exists_hom_of_clopenHoms (rangeOpens i hE)
     (isOpen_compl_rangeOpens i hE) (pushforwardRelativeForms i π (p : ℤ))
-    (relativeDifferentialForms π (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))
     (fun b => match b with
       | true => (pullbackSourceAmbientIso i π p hE).hom
       | false => 0)
@@ -314,7 +314,7 @@ end Stacks.Perfect.LocalCohomologyExcision
 
 namespace Stacks.Gysin
 
-open AlgebraicGeometry.Scheme.Hom Stacks.Perfect.LocalCohomologyExcision
+open _root_.AlgebraicGeometry.Scheme.Hom Stacks.Perfect.LocalCohomologyExcision
 
 /-- **The target of the Gysin map of [Stacks, Tag 0G86] at `c = 0` is the subsheaf of sections
 supported on `Z`.**  That is, `ℋ ⁰_Z(Ω^p_{X/S})` is `H_Z(Ω^p_{X/S}) ⊆ Ω^p_{X/S}`.
@@ -333,7 +333,7 @@ def gysinTargetZeroIso {Z X S : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] 
     (p : ℕ) :
     gysinTarget i π 0 p ≅
       (supportedSectionsOn X (Set.range i.base)).obj
-        (relativeDifferentialForms π ((p : ℤ) + ((0 : ℕ) : ℤ))) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((0 : ℕ) : ℤ))) :=
   (supportCohomologyOnIso X (Set.range i.base) (isClosed_range_base i) 0).app _ ≪≫
     (localCohomologyOnZeroIso X (Set.range i.base) (isClosed_range_base i)).app _
 
@@ -356,7 +356,7 @@ Gysin map of [Stacks, Tag 0G83] uses for its target.  Three steps:
 No cokernel of a top Čech differential appears, and none is available: the extended alternating
 Čech complex of an empty family has only degree `0`. -/
 def pushforwardLocalCohomologyZeroIso {Y : Scheme.{u}} (g : Fin 0 → Γ(Y, ⊤)) (G : Y.Modules) :
-    pushforwardLocalCohomology g G ≅ G :=
+    AlgebraicGeometry.Scheme.Hom.pushforwardLocalCohomology g G ≅ G :=
   (Stacks.Perfect.CechSupportTransport.supportCohomologyToPushforward g G).symm ≪≫
     (supportCohomologyOnIso Y (equationsClosedSet g) (isClosed_equationsClosedSet g) 0).app G ≪≫
       (localCohomologyOnZeroIsoId Y (equationsClosedSet g) (equationsClosedSet_empty g)).app G

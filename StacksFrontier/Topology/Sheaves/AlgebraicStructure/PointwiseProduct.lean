@@ -53,6 +53,7 @@ The latter is a sheaf already in Mathlib, which is the content of tag 006X.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite Limits
 
 universe u v
@@ -139,3 +140,4 @@ theorem pointwiseProductPresheaf_isSheaf
   exact TopCat.Presheaf.isSheaf_of_iso
     (pointwiseProductPresheaf_comp_iso F A).symm
     (TopCat.sheafToTypes X (fun x => F.obj (A x))).property
+end Stacks

@@ -49,11 +49,13 @@ distinguished point is an isomorphism.
 * [Stacks Project, Tag 02LO](https://stacks.math.columbia.edu/tag/02LO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,7 +65,7 @@ a separated morphism locally of finite type split into finite open-and-closed pi
 residue-field extension, and the residual piece contains none of the specified points. -/
 @[stacks 02LO, ega "IV 18.12.1" "separated case", ega "IV 18.12.3" "partial"]
 public theorem exists_etaleNeighborhood_purelyInseparable_decomposition
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [IsSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsSeparated f]
     (n : ℕ) (s : S) (x : Fin n → f.fiber s) (hx : Function.Injective x)
     (hxi : ∀ i, IsIsolatedPoint (x i)) :
     ∃ (U : EtaleNeighborhood S s)
@@ -76,7 +78,7 @@ public theorem exists_etaleNeighborhood_purelyInseparable_decomposition
       (∀ i j,
         let V := D (some ⟨i, j⟩)
         let g := V.ι ≫ pullback.snd f U.toBase
-        IsFinite g ∧
+        AlgebraicGeometry.IsFinite g ∧
           g ⁻¹' {U.point} = {v i j} ∧
           (V.ι ≫ pullback.fst f U.toBase) (v i j) = f.fiberι s (x i) ∧
           ∃ hvu : g (v i j) = U.point,
@@ -89,36 +91,36 @@ public theorem exists_etaleNeighborhood_purelyInseparable_decomposition
       (hφ : Function.Bijective φ) : φ.IsPurelyInseparable := by
     algebraize [φ]
     exact (AlgEquiv.ofBijective (Algebra.ofId E K) hφ).isPurelyInseparable
-  have hcomp_pure {X₁ Y₁ Z₁ : Scheme.{u}} (q : X₁ ⟶ Y₁) (g : Y₁ ⟶ Z₁) {f₁ : X₁ ⟶ Z₁}
+  have hcomp_pure {X₁ Y₁ Z₁ : AlgebraicGeometry.Scheme.{u}} (q : X₁ ⟶ Y₁) (g : Y₁ ⟶ Z₁) {f₁ : X₁ ⟶ Z₁}
       (hf : q ≫ g = f₁) {x₁ : X₁} [IsIso (q.residueFieldMap x₁)] {y₁ : Y₁} {z₁ : Z₁}
       (hy : q x₁ = y₁) (hz : g y₁ = z₁) (hfz : f₁ x₁ = z₁)
       (h : ((Z₁.residueFieldCongr hz).inv ≫ g.residueFieldMap y₁).hom.IsPurelyInseparable) :
       ((Z₁.residueFieldCongr hfz).inv ≫ f₁.residueFieldMap x₁).hom.IsPurelyInseparable := by
     subst hf hy hz
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact h.comp (of_bijective
       ((ConcreteCategory.isIso_iff_bijective (q.residueFieldMap x₁)).mp inferInstance))
-  have hcut {P₁ U₁ : Scheme.{u}} (p : P₁ ⟶ U₁) {A T : P₁.Opens} (hTA : T ≤ A)
-      (hT : IsClosed (T : Set P₁)) {u₁ : U₁} {v₁ : (A : Scheme)} {t : (T : Scheme)}
-      (ht : T.ι t = A.ι v₁) [IsFinite (A.ι ≫ p)] (hfib : (A.ι ≫ p) ⁻¹' {u₁} = {v₁})
+  have hcut {P₁ U₁ : AlgebraicGeometry.Scheme.{u}} (p : P₁ ⟶ U₁) {A T : P₁.Opens} (hTA : T ≤ A)
+      (hT : IsClosed (T : Set P₁)) {u₁ : U₁} {v₁ : (A : AlgebraicGeometry.Scheme)} {t : (T : AlgebraicGeometry.Scheme)}
+      (ht : T.ι t = A.ι v₁) [AlgebraicGeometry.IsFinite (A.ι ≫ p)] (hfib : (A.ι ≫ p) ⁻¹' {u₁} = {v₁})
       (hvu : (A.ι ≫ p) v₁ = u₁)
       (hpure : ((U₁.residueFieldCongr hvu).inv ≫
         (A.ι ≫ p).residueFieldMap v₁).hom.IsPurelyInseparable) :
-      IsFinite (T.ι ≫ p) ∧ (T.ι ≫ p) ⁻¹' {u₁} = {t} ∧
+      AlgebraicGeometry.IsFinite (T.ι ≫ p) ∧ (T.ι ≫ p) ⁻¹' {u₁} = {t} ∧
         ∃ hvu' : (T.ι ≫ p) t = u₁,
           ((U₁.residueFieldCongr hvu').inv ≫
             (T.ι ≫ p).residueFieldMap t).hom.IsPurelyInseparable := by
     let q := P₁.homOfLE hTA
     have hqι : q ≫ A.ι = T.ι := P₁.homOfLE_ι hTA
     have hq : q ≫ A.ι ≫ p = T.ι ≫ p := by rw [← Category.assoc, hqι]
-    have hqpt (w : (T : Scheme)) : A.ι (q w) = T.ι w := by rw [← Scheme.Hom.comp_apply, hqι]
+    have hqpt (w : (T : AlgebraicGeometry.Scheme)) : A.ι (q w) = T.ι w := by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hqι]
     have hqv : q t = v₁ := A.ι.isOpenEmbedding.injective ((hqpt t).trans ht)
     have : IsIso (q.residueFieldMap t) :=
       inferInstanceAs (IsIso ((P₁.homOfLE hTA).residueFieldMap t))
-    have : IsClosedImmersion q := IsClosedImmersion.of_isPreimmersion q (by
-      rw [← Scheme.Hom.coe_opensRange, Scheme.opensRange_homOfLE hTA]
+    have : AlgebraicGeometry.IsClosedImmersion q := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion q (by
+      rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.opensRange_homOfLE hTA]
       exact hT.preimage A.ι.continuous)
-    have hvu' : (T.ι ≫ p) t = u₁ := by rwa [← hq, Scheme.Hom.comp_apply, hqv]
+    have hvu' : (T.ι ≫ p) t = u₁ := by rwa [← hq, AlgebraicGeometry.Scheme.Hom.comp_apply, hqv]
     refine ⟨by rw [← hq]; infer_instance, ?_, hvu',
       hcomp_pure q (A.ι ≫ p) hq hqv hvu hvu' hpure⟩
     ext w
@@ -154,23 +156,23 @@ public theorem exists_etaleNeighborhood_purelyInseparable_decomposition
   let A (a : I) : P.Opens := V a.1 a.2
   let z (a : I) : P := (A a).ι (v a.1 a.2)
   have hAclopen (a : I) : IsClopen (A a : Set P) := by
-    have : IsFinite ((A a).ι ≫ pullback.snd f U.toBase) := (hdata a.1 a.2).1
-    have : IsFinite (A a).ι := IsFinite.of_comp (A a).ι (pullback.snd f U.toBase)
-    exact ⟨by simpa [Scheme.Hom.opensRange, Scheme.Opens.opensRange_ι] using
+    have : AlgebraicGeometry.IsFinite ((A a).ι ≫ pullback.snd f U.toBase) := (hdata a.1 a.2).1
+    have : AlgebraicGeometry.IsFinite (A a).ι := AlgebraicGeometry.IsFinite.of_comp (A a).ι (pullback.snd f U.toBase)
+    exact ⟨by simpa [AlgebraicGeometry.Scheme.Hom.opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι] using
       (A a).ι.isClosedMap.isClosed_range, (A a).isOpen⟩
   let T (a : I) : Set P := (A a : Set P) \ ⋃ b ∈ ({a}ᶜ : Set I), (A b : Set P)
   have hTclopen (a : I) : IsClopen (T a) := (hAclopen a).diff
     ⟨(Set.toFinite _).isClosed_biUnion fun b _ => (hAclopen b).isClosed,
       isOpen_biUnion fun b _ => (A b).isOpen⟩
-  have hTdisj : Pairwise (Function.onFun Disjoint T) := fun a b hab => Set.disjoint_left.mpr
+  have hTdisj : _root_.Pairwise (Function.onFun Disjoint T) := fun a b hab => Set.disjoint_left.mpr
     fun y hya hyb => hya.2 (Set.mem_biUnion (Set.mem_compl_singleton_iff.mpr hab.symm) hyb.1)
   have hzT (a : I) : z a ∈ T a := by
     refine ⟨?_, fun hy => ?_⟩
-    · rw [← Scheme.Opens.opensRange_ι (A a)]
-      exact Scheme.Hom.mem_opensRange.mpr ⟨v a.1 a.2, rfl⟩
+    · rw [← AlgebraicGeometry.Scheme.Opens.opensRange_ι (A a)]
+      exact AlgebraicGeometry.Scheme.Hom.mem_opensRange.mpr ⟨v a.1 a.2, rfl⟩
     obtain ⟨b, hb, hzb⟩ := Set.mem_iUnion₂.mp hy
-    rw [← Scheme.Opens.opensRange_ι (A b)] at hzb
-    obtain ⟨w, hw⟩ := Scheme.Hom.mem_opensRange.mp hzb
+    rw [← AlgebraicGeometry.Scheme.Opens.opensRange_ι (A b)] at hzb
+    obtain ⟨w, hw⟩ := AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp hzb
     have hwv : w = v b.1 b.2 := by
       have hwmem : w ∈ ((A b).ι ≫ pullback.snd f U.toBase) ⁻¹' {U.point} := by
         change pullback.snd f U.toBase ((A b).ι w) = U.point
@@ -199,7 +201,7 @@ public theorem exists_etaleNeighborhood_purelyInseparable_decomposition
   let D (k : Option I) : P.Opens := ⟨k.elim (⋃ a, T a)ᶜ T, (hDclopen k).isOpen⟩
   refine ⟨U, m, D, fun i j => ⟨z ⟨i, j⟩, hzT ⟨i, j⟩⟩, hDdisj, hDcover, hDclopen, ?_, ?_⟩
   · intro i j
-    have : IsFinite ((A ⟨i, j⟩).ι ≫ pullback.snd f U.toBase) := (hdata i j).1
+    have : AlgebraicGeometry.IsFinite ((A ⟨i, j⟩).ι ≫ pullback.snd f U.toBase) := (hdata i j).1
     obtain ⟨-, hfib, hzX, hvu, -, hpure⟩ := hdata i j
     obtain ⟨h₁, h₂, h₃⟩ := hcut
       (pullback.snd f U.toBase) (A := A ⟨i, j⟩) (T := D (some ⟨i, j⟩)) (v₁ := v i j)
@@ -214,3 +216,4 @@ public theorem exists_etaleNeighborhood_purelyInseparable_decomposition
 end AlgebraicGeometry
 
 end
+end Stacks

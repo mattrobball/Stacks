@@ -57,9 +57,10 @@ in `Type u`.
 * [Stacks Project, Tag 075H](https://stacks.math.columbia.edu/tag/075H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t s
 
@@ -93,3 +94,4 @@ theorem smoothLocalHigherDirectImageCriterion_unconditional :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

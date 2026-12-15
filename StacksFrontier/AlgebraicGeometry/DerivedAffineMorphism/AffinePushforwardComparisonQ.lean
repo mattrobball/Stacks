@@ -54,9 +54,10 @@ installs, is at the standard one, and the two do not unify.
 * [Stacks Project, Tag 0G9N](https://stacks.math.columbia.edu/tag/0G9N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex)
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwardComparisonQ)
@@ -64,6 +65,7 @@ open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwar
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -80,8 +82,8 @@ a closed embedding, and it is what the affine case of [Stacks, Tag 08I9] needs i
 @[stacks 0G9N "the comparison Q(f_*C) ⟶ Rf_*(QC) at the Q spelling: it is invertible for an \
 affine morphism of schemes and a complex of quasi-coherent modules, with no boundedness \
 hypothesis"]
-theorem isIso_pushforwardComparisonQ_of_isAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f]
+theorem isIso_pushforwardComparisonQ_of_isAffineHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f]
     (C : CochainComplex
       (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X.toRingedSpace) ℤ)
     (hqc : ∀ n : ℤ, (C.X n : SheafOfModules.{u} X.ringCatSheaf).IsQuasicoherent) :
@@ -107,3 +109,4 @@ theorem isIso_pushforwardComparisonQ_of_isAffineHom {X Y : Scheme.{u}} (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

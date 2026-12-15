@@ -91,7 +91,7 @@ shrunk to a `SheafOfModules.Presentation`, whose free modules and cokernel are a
 presentation at the universe of the sections. -/
 theorem isPresentedByGlobalSections_iff_hasGlobalPresentation_of_isTerminal {T : C}
     (hT : IsTerminal T) (M : _root_.SheafOfModules.{r} R) :
-    M.IsPresentedByGlobalSections ↔ M.HasGlobalPresentation := by
+    (IsPresentedByGlobalSections M) ↔ (HasGlobalPresentation M) := by
   refine ⟨hasGlobalPresentation_of_isPresentedByGlobalSections, fun h ↦ ?_⟩
   have := AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective (J := J)
   obtain ⟨p⟩ := h.nonempty_presentation_of_isTerminal hT
@@ -108,85 +108,85 @@ open Stacks.SheafOfModules (isPresentedByGlobalSections_iff_hasGlobalPresentatio
 
 /-- Transport the iff between global presentations through an iff of the versions at the
 universe of the sections, on a site with a final object. -/
-private theorem hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff {S : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff {S : Scheme.{u}}
     (𝓕 : S.Modules) {C : Type (u + 1)} [Category.{u} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} [HasWeakSheafify J AddCommGrpCat.{u}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] {T : C} (hT : IsTerminal T)
     {M : _root_.SheafOfModules.{u} R}
-    (h : SheafOfModules.IsPresentedByGlobalSections (R := S.ringCatSheaf) 𝓕 ↔
-      M.IsPresentedByGlobalSections) :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔ M.HasGlobalPresentation :=
-  (SheafOfModules.isPresentedByGlobalSections_iff_hasGlobalPresentation.{u, u, u} 𝓕).symm.trans <|
+    (h : Stacks.SheafOfModules.IsPresentedByGlobalSections (R := S.ringCatSheaf) 𝓕 ↔
+      (Stacks.SheafOfModules.IsPresentedByGlobalSections M)) :
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔ (Stacks.SheafOfModules.HasGlobalPresentation M) :=
+  (Stacks.SheafOfModules.isPresentedByGlobalSections_iff_hasGlobalPresentation.{u, u, u} 𝓕).symm.trans <|
     h.trans <| isPresentedByGlobalSections_iff_hasGlobalPresentation_of_isTerminal hT _
 
 section Big
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, having a global presentation, big Zariski site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global presentation on
 `(Sch/S)_Zar`. -/
 @[stacks 05VG "having a global presentation, big site (Sch/S)_Zar"]
-theorem hasGlobalPresentation_iff_baseAssociatedModule_zariski (𝓕 : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_baseAssociatedModule_zariski (𝓕 : S.Modules)
     [h𝓕 : 𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation
-        ((BigFppfOver.baseAssociatedModule B S hS .zariski).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (BigFppfOver.isTerminalOpensObjTop B S hS)
-    (BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .zariski ⟨𝓕, h𝓕⟩)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation
+        ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS .zariski).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.BigFppfOver.isTerminalOpensObjTop B S hS)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .zariski ⟨𝓕, h𝓕⟩)
 
 /-- **Descent, Lemma 05VG, having a global presentation, big étale site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global presentation on
 `(Sch/S)_étale`. -/
 @[stacks 05VG "having a global presentation, big site (Sch/S)_étale"]
-theorem hasGlobalPresentation_iff_baseAssociatedModule_etale (𝓕 : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_baseAssociatedModule_etale (𝓕 : S.Modules)
     [h𝓕 : 𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation
-        ((BigFppfOver.baseAssociatedModule B S hS .etale).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (BigFppfOver.isTerminalOpensObjTop B S hS)
-    (BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .etale ⟨𝓕, h𝓕⟩)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation
+        ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS .etale).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.BigFppfOver.isTerminalOpensObjTop B S hS)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .etale ⟨𝓕, h𝓕⟩)
 
 /-- **Descent, Lemma 05VG, having a global presentation, big smooth site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global presentation on
 `(Sch/S)_smooth`. -/
 @[stacks 05VG "having a global presentation, big site (Sch/S)_smooth"]
-theorem hasGlobalPresentation_iff_baseAssociatedModule_smooth (𝓕 : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_baseAssociatedModule_smooth (𝓕 : S.Modules)
     [h𝓕 : 𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation
-        ((BigFppfOver.baseAssociatedModule B S hS .smooth).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (BigFppfOver.isTerminalOpensObjTop B S hS)
-    (BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .smooth ⟨𝓕, h𝓕⟩)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation
+        ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS .smooth).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.BigFppfOver.isTerminalOpensObjTop B S hS)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .smooth ⟨𝓕, h𝓕⟩)
 
 /-- **Descent, Lemma 05VG, having a global presentation, big syntomic site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global presentation on
 `(Sch/S)_syntomic`. -/
 @[stacks 05VG "having a global presentation, big site (Sch/S)_syntomic"]
-theorem hasGlobalPresentation_iff_baseAssociatedModule_syntomic (𝓕 : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_baseAssociatedModule_syntomic (𝓕 : S.Modules)
     [h𝓕 : 𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation
-        ((BigFppfOver.baseAssociatedModule B S hS .syntomic).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (BigFppfOver.isTerminalOpensObjTop B S hS)
-    (BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .syntomic ⟨𝓕, h𝓕⟩)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation
+        ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS .syntomic).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.BigFppfOver.isTerminalOpensObjTop B S hS)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .syntomic ⟨𝓕, h𝓕⟩)
 
 /-- **Descent, Lemma 05VG, having a global presentation, big fppf site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global presentation on
 `(Sch/S)_fppf`. -/
 @[stacks 05VG "having a global presentation, big site (Sch/S)_fppf"]
-theorem hasGlobalPresentation_iff_baseAssociatedModule_fppf (𝓕 : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_baseAssociatedModule_fppf (𝓕 : S.Modules)
     [h𝓕 : 𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation
-        ((BigFppfOver.baseAssociatedModule B S hS .fppf).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (BigFppfOver.isTerminalOpensObjTop B S hS)
-    (BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .fppf ⟨𝓕, h𝓕⟩)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation
+        ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS .fppf).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.BigFppfOver.isTerminalOpensObjTop B S hS)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isPresentedByGlobalSections_iff_baseAssociatedModule B S hS .fppf ⟨𝓕, h𝓕⟩)
 
 end Big
 
@@ -194,68 +194,68 @@ end Big
 `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global presentation on
 `S_Zar`. -/
 @[stacks 05VG "having a global presentation, small site S_Zar"]
-theorem hasGlobalPresentation_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_smallZariskiAssociatedModule (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation ((SmallZariski.associatedModule B S hS).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (SmallZariski.isTerminalOpensObjTop B S hS)
-    (SmallZariski.isPresentedByGlobalSections_iff_associatedModule B S hS 𝓕)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation ((Stacks.AlgebraicGeometry.SmallZariski.associatedModule B S hS).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.SmallZariski.isTerminalOpensObjTop B S hS)
+    (Stacks.AlgebraicGeometry.SmallZariski.isPresentedByGlobalSections_iff_associatedModule B S hS 𝓕)
 
 /-- **Descent, Lemma 05VG, having a global presentation, small étale site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global presentation on
 `S_étale`. -/
 @[stacks 05VG "having a global presentation, small site S_étale"]
-theorem hasGlobalPresentation_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_smallEtaleAssociatedModule (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [h𝓕 : 𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation ((SmallEtale.associatedModule B S hS).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (SmallEtale.isTerminalOpensObjTop B S hS)
-    (SmallEtale.isPresentedByGlobalSections_iff_associatedModule B S hS ⟨𝓕, h𝓕⟩)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.SmallEtale.isTerminalOpensObjTop B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.isPresentedByGlobalSections_iff_associatedModule B S hS ⟨𝓕, h𝓕⟩)
 
 section SmallFlat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, having a global presentation, small smooth site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global presentation on
 `S_smooth`. -/
 @[stacks 05VG "having a global presentation, small site S_smooth"]
-theorem hasGlobalPresentation_iff_smallFlatSiteAssociatedModule_smooth (𝓕 : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_smallFlatSiteAssociatedModule_smooth (𝓕 : S.Modules)
     [h𝓕 : 𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation
-        ((SmallFlatSite.associatedModule B S hS .smooth).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (SmallFlatSite.isTerminalFinal B S hS .smooth)
-    (SmallFlatSite.isPresentedByGlobalSections_iff_associatedModule B S hS .smooth ⟨𝓕, h𝓕⟩)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation
+        ((Stacks.AlgebraicGeometry.SmallFlatSite.associatedModule B S hS .smooth).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.SmallFlatSite.isTerminalFinal B S hS .smooth)
+    (Stacks.AlgebraicGeometry.SmallFlatSite.isPresentedByGlobalSections_iff_associatedModule B S hS .smooth ⟨𝓕, h𝓕⟩)
 
 /-- **Descent, Lemma 05VG, having a global presentation, small syntomic site.**  A
 quasi-coherent `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global
 presentation on `S_syntomic`. -/
 @[stacks 05VG "having a global presentation, small site S_syntomic"]
-theorem hasGlobalPresentation_iff_smallFlatSiteAssociatedModule_syntomic (𝓕 : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_smallFlatSiteAssociatedModule_syntomic (𝓕 : S.Modules)
     [h𝓕 : 𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation
-        ((SmallFlatSite.associatedModule B S hS .syntomic).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (SmallFlatSite.isTerminalFinal B S hS .syntomic)
-    (SmallFlatSite.isPresentedByGlobalSections_iff_associatedModule B S hS .syntomic ⟨𝓕, h𝓕⟩)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation
+        ((Stacks.AlgebraicGeometry.SmallFlatSite.associatedModule B S hS .syntomic).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.SmallFlatSite.isTerminalFinal B S hS .syntomic)
+    (Stacks.AlgebraicGeometry.SmallFlatSite.isPresentedByGlobalSections_iff_associatedModule B S hS .syntomic ⟨𝓕, h𝓕⟩)
 
 /-- **Descent, Lemma 05VG, having a global presentation, small fppf site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` has a global presentation if and only if `𝓕^a` has a global presentation on
 `S_fppf`. -/
 @[stacks 05VG "having a global presentation, small site S_fppf"]
-theorem hasGlobalPresentation_iff_smallFlatSiteAssociatedModule_fppf (𝓕 : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_smallFlatSiteAssociatedModule_fppf (𝓕 : S.Modules)
     [h𝓕 : 𝓕.IsQuasicoherent] :
-    SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
-      SheafOfModules.HasGlobalPresentation
-        ((SmallFlatSite.associatedModule B S hS .fppf).obj 𝓕) :=
-  hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
-    (SmallFlatSite.isTerminalFinal B S hS .fppf)
-    (SmallFlatSite.isPresentedByGlobalSections_iff_associatedModule B S hS .fppf ⟨𝓕, h𝓕⟩)
+    Stacks.SheafOfModules.HasGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
+      Stacks.SheafOfModules.HasGlobalPresentation
+        ((Stacks.AlgebraicGeometry.SmallFlatSite.associatedModule B S hS .fppf).obj 𝓕) :=
+  Stacks.AlgebraicGeometry.Cells05VG.hasGlobalPresentation_iff_of_isPresentedByGlobalSections_iff 𝓕
+    (Stacks.AlgebraicGeometry.SmallFlatSite.isTerminalFinal B S hS .fppf)
+    (Stacks.AlgebraicGeometry.SmallFlatSite.isPresentedByGlobalSections_iff_associatedModule B S hS .fppf ⟨𝓕, h𝓕⟩)
 
 end SmallFlat
 

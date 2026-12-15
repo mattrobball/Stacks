@@ -59,7 +59,7 @@ namespace AlgebraicGeometry
 /-- **The statement of [Stacks, Tag 0DET]** for a single fppf covering `𝒮` of `S`: there are an
 étale covering `𝒱` of `S` and an fppf covering `𝒲` refining `𝒮`, indexed by the same type, with
 each member of `𝒲` surjective and finite locally free over the corresponding member of `𝒱`. -/
-def EtaleFiniteLocallyFreeDominates {S : Scheme.{u}} (𝒮 : S.Cover.{v} Scheme.fppfPrecoverage) :
+def _root_.Stacks.AlgebraicGeometry.EtaleFiniteLocallyFreeDominates {S : Scheme.{u}} (𝒮 : S.Cover.{v} Scheme.fppfPrecoverage) :
     Prop :=
   ∃ (𝒱 : S.Cover.{u} Scheme.etalePrecoverage) (𝒲 : S.Cover.{u} Scheme.fppfPrecoverage),
     Nonempty (𝒲.toPreZeroHypercover.Hom 𝒮.toPreZeroHypercover) ∧
@@ -93,7 +93,7 @@ surjective finite locally free morphism, another Zariski open cover, and another
 finite locally free morphism. -/
 theorem exists_openCover_finiteLocallyFree_refinement_of_etaleDominates
     (S : Scheme.{u}) (𝒮 : S.Cover.{v} Scheme.fppfPrecoverage)
-    (hdet : EtaleFiniteLocallyFreeDominates 𝒮) :
+    (hdet : AlgebraicGeometry.EtaleFiniteLocallyFreeDominates 𝒮) :
     ∃ (𝒰 : S.OpenCover.{max u v})
       (W : 𝒰.I₀ → Scheme.{u})
       (g : ∀ j, W j ⟶ 𝒰.X j)

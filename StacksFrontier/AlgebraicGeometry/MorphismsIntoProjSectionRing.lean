@@ -78,7 +78,7 @@ The commutative ring structure on `Γ_*(Y, L)` is the direct sum's own, built fr
 
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal (psiSection nonvanishingOpen_psiSection)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios (VeroneseSections mulSections secOf
   globalSection_secOf secOf_globalSection mulSections_globalSection)

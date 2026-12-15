@@ -114,7 +114,7 @@ variable {n : ℕ} {Y : Fin (n + 1) → Scheme.{u}}
 /-- The components of the morphism from the fibre product of the zeroth factor with the product
 of the remaining ones into the whole product. -/
 def overProdPeelComp (g : ∀ i, Y i ⟶ S) (i : Fin (n + 1)) :
-    pullback (g 0) (overProd fun i : Fin n ↦ g i.succ).hom ⟶ Y i :=
+    Limits.pullback (g 0) (overProd fun i : Fin n ↦ g i.succ).hom ⟶ Y i :=
   Fin.cases (pullback.fst (g 0) (overProd fun i : Fin n ↦ g i.succ).hom)
     (fun k ↦ pullback.snd (g 0) (overProd fun i : Fin n ↦ g i.succ).hom ≫
       overProdπ (fun i : Fin n ↦ g i.succ) k) i
@@ -142,7 +142,7 @@ theorem overProdPeelComp_comp (g : ∀ i, Y i ⟶ S) (i : Fin (n + 1)) :
 /-- The morphism from the fibre product of the zeroth factor with the product of the remaining
 ones into the whole product. -/
 def overProdPeelHom (g : ∀ i, Y i ⟶ S) :
-    pullback (g 0) (overProd fun i : Fin n ↦ g i.succ).hom ⟶ (overProd g).left :=
+    Limits.pullback (g 0) (overProd fun i : Fin n ↦ g i.succ).hom ⟶ (overProd g).left :=
   overProdLift g (pullback.fst (g 0) (overProd fun i : Fin n ↦ g i.succ).hom ≫ g 0)
     (overProdPeelComp g) (overProdPeelComp_comp g)
 
@@ -160,7 +160,7 @@ theorem overProdPeelHom_comp_π (g : ∀ i, Y i ⟶ S) (i : Fin (n + 1)) :
 /-- The morphism from the whole product into the fibre product of the zeroth factor with the
 product of the remaining ones. -/
 def overProdPeelInv (g : ∀ i, Y i ⟶ S) :
-    (overProd g).left ⟶ pullback (g 0) (overProd fun i : Fin n ↦ g i.succ).hom :=
+    (overProd g).left ⟶ Limits.pullback (g 0) (overProd fun i : Fin n ↦ g i.succ).hom :=
   pullback.lift (overProdπ g 0)
     (overProdLift (fun i : Fin n ↦ g i.succ) (overProd g).hom
       (fun k ↦ overProdπ g k.succ) fun k ↦ overProdπ_comp g k.succ)
@@ -184,7 +184,7 @@ zeroth factor with the product of the remaining ones.** Both directions come fro
 properties of the two limits, so the isomorphism carries its compatibility with the structure
 morphisms to the base, which is `Stacks.Chow.overProdPeelIso_hom_comp_hom`. -/
 def overProdPeelIso (g : ∀ i, Y i ⟶ S) :
-    pullback (g 0) (overProd fun i : Fin n ↦ g i.succ).hom ≅ (overProd g).left where
+    Limits.pullback (g 0) (overProd fun i : Fin n ↦ g i.succ).hom ≅ (overProd g).left where
   hom := overProdPeelHom g
   inv := overProdPeelInv g
   hom_inv_id := by
@@ -227,18 +227,18 @@ those is H-projective by [Stacks, Tag 01WF] and the second by the inductive hypo
 composite is H-projective by [Stacks, Tag 01WE] — which is where the Segre embedding is used.
 
 The base case is a single factor, not none; see the implementation notes of this file. -/
-theorem isProjectiveMorphism_overProd_hom {S : Scheme.{u}} :
+theorem _root_.Stacks.AlgebraicGeometry.isProjectiveMorphism_overProd_hom {S : Scheme.{u}} :
     ∀ (n : ℕ) {Y : Fin (n + 1) → Scheme.{u}} (g : ∀ i, Y i ⟶ S),
-      (∀ i, IsProjectiveMorphism (g i)) → IsProjectiveMorphism (Stacks.Chow.overProd g).hom
+      (∀ i, Stacks.AlgebraicGeometry.IsProjectiveMorphism (g i)) → Stacks.AlgebraicGeometry.IsProjectiveMorphism (Stacks.Chow.overProd g).hom
   | 0, _, g, hg =>
-      IsProjectiveMorphism.of_iso (Stacks.Chow.overProdOneIso g) (Iso.refl S)
+      Stacks.AlgebraicGeometry.IsProjectiveMorphism.of_iso (Stacks.Chow.overProdOneIso g) (Iso.refl S)
         (by rw [Stacks.Chow.overProdOneIso_hom_comp_hom, Iso.refl_hom, Category.comp_id]) (hg 0)
   | m + 1, _, g, hg => by
-      refine IsProjectiveMorphism.of_iso (Stacks.Chow.overProdPeelIso g) (Iso.refl S)
+      refine Stacks.AlgebraicGeometry.IsProjectiveMorphism.of_iso (Stacks.Chow.overProdPeelIso g) (Iso.refl S)
         (by rw [Stacks.Chow.overProdPeelIso_hom_comp_hom, Iso.refl_hom, Category.comp_id]) ?_
       rw [pullback.condition]
       exact ((hg 0).baseChange _).comp
-        (isProjectiveMorphism_overProd_hom m (fun i : Fin (m + 1) ↦ g i.succ) fun i ↦ hg i.succ)
+        (Stacks.AlgebraicGeometry.isProjectiveMorphism_overProd_hom m (fun i : Fin (m + 1) ↦ g i.succ) fun i ↦ hg i.succ)
 
 variable {X Z S : Scheme.{u}}
 
@@ -247,9 +247,9 @@ immersion into `ℙⁿ_S` over `S` witnessing H-projectivity of the second morph
 with the given one.
 
 In particular a closed subscheme of a scheme H-projective over `S` is H-projective over `S`. -/
-theorem isProjectiveMorphism_isClosedImmersion_comp (i : X ⟶ Z) (q : Z ⟶ S)
-    [AlgebraicGeometry.IsClosedImmersion i] (hq : IsProjectiveMorphism q) :
-    IsProjectiveMorphism (i ≫ q) := by
+theorem _root_.Stacks.AlgebraicGeometry.isProjectiveMorphism_isClosedImmersion_comp (i : X ⟶ Z) (q : Z ⟶ S)
+    [AlgebraicGeometry.IsClosedImmersion i] (hq : Stacks.AlgebraicGeometry.IsProjectiveMorphism q) :
+    Stacks.AlgebraicGeometry.IsProjectiveMorphism (i ≫ q) := by
   obtain ⟨m, k, hk, hkq⟩ := hq
   have := hk
   exact ⟨m, i ≫ k, inferInstance, by rw [Category.assoc, hkq]⟩
@@ -258,9 +258,9 @@ theorem isProjectiveMorphism_isClosedImmersion_comp (i : X ⟶ Z) (q : Z ⟶ S)
 The closed immersion into `ℙⁿ_S` over `S` witnessing H-projectivity of the second morphism is
 precomposed with the given immersion; the composite is an immersion, and is quasi-compact
 because a closed immersion is. -/
-theorem isHQuasiProjective_quasiCompact_comp (i : X ⟶ Z) (q : Z ⟶ S)
-    [AlgebraicGeometry.IsImmersion i] [QuasiCompact i] (hq : IsProjectiveMorphism q) :
-    IsHQuasiProjective (i ≫ q) := by
+theorem _root_.Stacks.AlgebraicGeometry.isHQuasiProjective_quasiCompact_comp (i : X ⟶ Z) (q : Z ⟶ S)
+    [AlgebraicGeometry.IsImmersion i] [QuasiCompact i] (hq : Stacks.AlgebraicGeometry.IsProjectiveMorphism q) :
+    Stacks.AlgebraicGeometry.IsHQuasiProjective (i ≫ q) := by
   obtain ⟨m, k, hk, hkq⟩ := hq
   have := hk
   exact ⟨m, i ≫ k, inferInstance, inferInstance, by rw [Category.assoc, hkq]⟩
@@ -272,12 +272,12 @@ the only reason the base is written as a spectrum rather than as an arbitrary sc
 
 In particular a compact open subscheme of a closed subscheme of a finite product over `Spec R`
 of schemes H-projective over `Spec R` is H-quasi-projective over `Spec R`. -/
-theorem isHQuasiProjective_of_compactSpace_comp_toSpec {R : CommRingCat.{u}} (i : X ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.isHQuasiProjective_of_compactSpace_comp_toSpec {R : CommRingCat.{u}} (i : X ⟶ Z)
     (q : Z ⟶ Spec R) [AlgebraicGeometry.IsImmersion i] [CompactSpace X]
-    (hq : IsProjectiveMorphism q) : IsHQuasiProjective (i ≫ q) := by
+    (hq : Stacks.AlgebraicGeometry.IsProjectiveMorphism q) : Stacks.AlgebraicGeometry.IsHQuasiProjective (i ≫ q) := by
   obtain ⟨m, k, hk, hkq⟩ := hq
   have := hk
-  have hqs : QuasiSeparatedSpace (projectiveSpaceOver m (Spec R)) :=
+  have hqs : QuasiSeparatedSpace (Stacks.AlgebraicGeometry.projectiveSpaceOver m (Spec R)) :=
     Stacks.ProjectiveCohomology.quasiSeparatedSpace_projectiveSpaceOverRing m R
   exact ⟨m, i ≫ k, inferInstance, quasiCompact_of_compactSpace _, by rw [Category.assoc, hkq]⟩
 

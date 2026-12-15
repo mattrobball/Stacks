@@ -14,4 +14,4 @@ abelian sheaves on `Y_étale` with torsion cohomology sheaves, the base change m
 
 add_to_stacks 0DG3 "proper base change for algebraic spaces: g⁻¹ R f_* E ≅ R f'_* (g')⁻¹ E for f \
   proper and E bounded below with torsion cohomology sheaves"
-  AlgebraicGeometry.BigEtaleSpaceSite.isIso_spacesEtaleDerivedBaseChange_app_of_isProper
+  Stacks.AlgebraicGeometry.BigEtaleSpaceSite.isIso_spacesEtaleDerivedBaseChange_app_of_isProper

@@ -83,7 +83,7 @@ immersion `i : Y ⟶ X` of schemes smooth over `k`, with `Y` of pure dimension `
 `CH_{e-q}(Y) = CH^q(Y)`. Both are compared on the pieces `Y_{e,d}` of `Y`
 (`Stacks.Chow.chowGroupRestrict_codimensionGysin_eq_regularImmersionPartGysin`). -/
 theorem codimensionGysin_eq_chowGroupToCodimension_regularImmersionGysin {e : ℕ}
-    (hY : RelativeDimension (i ≫ sX) e) (q : ℤ) (θ : codimensionChowGroup k sX q) :
+    (hY : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) (q : ℤ) (θ : codimensionChowGroup k sX q) :
     codimensionGysin (i ≫ sX) sX rfl q θ =
       chowGroupToCodimension (i ≫ sX) (e - q) q (regularImmersionGysin sX i hreg e q θ) := by
   funext d
@@ -108,7 +108,7 @@ theorem codimensionGysin_eq_chowGroupToCodimension_regularImmersionGysin {e : �
 morphism of `Y` equal to `i ≫ sX`, as a heterogeneous equality. -/
 theorem codimensionGysin_heq_chowGroupToCodimension_regularImmersionGysin
     {sY : Y ⟶ (fieldChowSituation k).S} [Smooth sY] (hi : i ≫ sX = sY) {e : ℕ}
-    (hY : RelativeDimension sY e) (q : ℤ) (θ : codimensionChowGroup k sX q) :
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (q : ℤ) (θ : codimensionChowGroup k sX q) :
     codimensionGysin sY sX hi q θ ≍
       chowGroupToCodimension (i ≫ sX) (e - q) q (regularImmersionGysin sX i hreg e q θ) := by
   subst hi
@@ -121,7 +121,7 @@ end Codimension
 recovered from its restriction to the part `X_e = X`. -/
 theorem chowGroupToCodimension_injective_of_relativeDimension {k : Type u} [Field k]
     {X : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] {e : ℕ}
-    (hX : RelativeDimension sX e) {m c : ℤ} (h : m = e - c) :
+    (hX : AlgebraicGeometry.RelativeDimension sX e) {m c : ℤ} (h : m = e - c) :
     Function.Injective (chowGroupToCodimension sX m c) := by
   intro a b hab
   have h1 := congrFun hab e
@@ -161,8 +161,8 @@ with that pushforward (Stacks 0B76 (1)), and at the test scheme `T_n ⟶ P`, whi
 restriction to the piece commutes with `π_*` (Stacks 02RG) and with `c_c(π^*𝒩) ∩ -`
 (Stacks 02U8). -/
 theorem regularImmersionGysin_closedSubschemeClass_of_factor (e c n m q : ℕ) (hn : e + c = n)
-    (hq : m + q = n) (hP : RelativeDimension sP n) (hT : RelativeDimension (π ≫ i ≫ sP) m)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) c] :
+    (hq : m + q = n) (hP : AlgebraicGeometry.RelativeDimension sP n) (hT : AlgebraicGeometry.RelativeDimension (π ≫ i ≫ sP) m)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) c] :
     haveI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback π
       (dualSheaf (conormalModule i)) c
     regularImmersionGysin sP i hreg e q (closedSubschemeClass sP (π ≫ i) q) =
@@ -173,7 +173,7 @@ theorem regularImmersionGysin_closedSubschemeClass_of_factor (e c n m q : ℕ) (
             (GenuineChern.chernCap (fieldChowSituation k) c (π ≫ i ≫ sP)
               ((Scheme.Modules.pullback π).obj (dualSheaf (conormalModule i))) m (Fin.last c)
               (fundamentalChowClass (fieldChowSituation k) (π ≫ i ≫ sP) m)))) := by
-  have hlci := isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg
+  have hlci := AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg
   have hex := GysinMapExists.of_isImmersion i
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (i ≫ sP)
   have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (π ≫ i ≫ sP)
@@ -190,7 +190,7 @@ theorem regularImmersionGysin_closedSubschemeClass_of_factor (e c n m q : ℕ) (
   swap
   · -- the pieces over the parts `P_d`, `d ≠ n`, are empty
     have : IsEmpty (dimPart sP d).toScheme := isEmpty_dimPart_of_ne sP hP hd
-    have : IsEmpty (pullback i (dimPart sP d).ι : Scheme.{u}) :=
+    have : IsEmpty (Limits.pullback i (dimPart sP d).ι : Scheme.{u}) :=
       ⟨fun x ↦ isEmptyElim (pullback.snd i (dimPart sP d).ι x)⟩
     have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k)
       (pullback.fst i (dimPart sP d).ι ≫ i ≫ sP) ((e : ℤ) - q)
@@ -203,7 +203,7 @@ theorem regularImmersionGysin_closedSubschemeClass_of_factor (e c n m q : ℕ) (
   have hcond : πn ≫ i = jn ≫ ιn := by
     simp only [πn, Category.assoc]
     exact pullback.condition
-  set κ : pullback (π ≫ i) ιn ⟶ pullback i ιn := pullback.lift πn jn hcond
+  set κ : Limits.pullback (π ≫ i) ιn ⟶ Limits.pullback i ιn := pullback.lift πn jn hcond
   have : IsProper κ := by
     have : IsProper (κ ≫ pullback.snd i ιn) := by
       rw [pullback.lift_snd]; infer_instance
@@ -336,7 +336,7 @@ def dualConormalModuleIsoPullbackOfFlat
     (hi' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (conormalModule i')) :
     dualSheaf (conormalModule i) ≅
       (Scheme.Modules.pullback f).obj (dualSheaf (conormalModule i')) :=
-  dualMapIso (@asIso _ _ _ _ (Stacks.Immersion.immersionConormalSheafMap i i' f g
+  AlgebraicGeometry.dualMapIso (@asIso _ _ _ _ (Stacks.Immersion.immersionConormalSheafMap i i' f g
       (Stacks.Immersion.toShHom_square sq.w))
       (Stacks.Immersion.isIso_immersionConormalSheafMap_of_flat i i' f g sq)) ≪≫
     (@asIso _ _ _ _ (pullbackDualMap f (conormalModule i'))
@@ -379,8 +379,8 @@ image of `Δ_Y` under the divisor `1 × i : Y × Y ⟶ Y × X`, so by the excess
 `[Δ_Y] · pr₂^!ν = Δ_*(Δ^!pr₂^!ν) = Δ_*ν` by Stacks 0FFE
 (`Stacks.WeilCohomology.codimensionIntersectionProduct_closedSubschemeClass`) and functoriality
 of the Gysin map. -/
-theorem codimensionGysin_prodHom_diagonalClass_of_divisor {d : ℕ} (hY : RelativeDimension sY d)
-    (hX : RelativeDimension sX (d + 1)) :
+theorem codimensionGysin_prodHom_diagonalClass_of_divisor {d : ℕ} (hY : AlgebraicGeometry.RelativeDimension sY d)
+    (hX : AlgebraicGeometry.RelativeDimension sX (d + 1)) :
     codimensionGysin (prodBase sY sY) (prodBase sX sX)
         (prodHom_comp_prodBase sX sX sY sY i i hi hi) ((d + 1 : ℕ) : ℤ)
         (closedSubschemeClass (prodBase sX sX) (pullback.diagonal sX) ((d + 1 : ℕ) : ℤ)) =
@@ -389,7 +389,7 @@ theorem codimensionGysin_prodHom_diagonalClass_of_divisor {d : ℕ} (hY : Relati
         (codimensionGysin (prodBase sY sY) sY (f := pullback.snd sY sY) pullback.condition.symm 1
           (codimensionGysin sY sX hi 1 (closedSubschemeClass sX i 1))) := by
   have : Smooth (i ≫ sX) := by rw [hi]; infer_instance
-  have hY' : RelativeDimension (i ≫ sX) d := relativeDimension_congr hi.symm hY
+  have hY' : AlgebraicGeometry.RelativeDimension (i ≫ sX) d := relativeDimension_congr hi.symm hY
   have : IsClosedImmersion (pullback.diagonal sY) := IsSeparated.isClosedImmersion_diagonal
   -- the morphisms `1 × i`, `i × 1`, `Δ_Y`
   have hj : prodHom sY sX sY sY (𝟙 Y) i (Category.id_comp _) hi ≫ prodBase sY sX =
@@ -425,25 +425,25 @@ theorem codimensionGysin_prodHom_diagonalClass_of_divisor {d : ℕ} (hY : Relati
     (prodHom sY sX sY sY (𝟙 Y) i (Category.id_comp _) hi) (prodBase sY sX)
   have hregΔ := Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_of_smooth
     (pullback.diagonal sY) (prodBase sY sY)
-  have hYY : RelativeDimension (prodBase sY sY) (d + d) := relativeDimension_prodBase k sY sY hY hY
-  have hYX : RelativeDimension (prodBase sY sX) (d + 1 + d) :=
+  have hYY : AlgebraicGeometry.RelativeDimension (prodBase sY sY) (d + d) := relativeDimension_prodBase k sY sY hY hY
+  have hYX : AlgebraicGeometry.RelativeDimension (prodBase sY sX) (d + 1 + d) :=
     relativeDimension_prodBase k sY sX hY hX
-  have hΔdim : RelativeDimension (pullback.diagonal sY ≫
+  have hΔdim : AlgebraicGeometry.RelativeDimension (pullback.diagonal sY ≫
       prodHom sY sX sY sY (𝟙 Y) i (Category.id_comp _) hi ≫ prodBase sY sX) d :=
     relativeDimension_congr (by rw [hj, hΔ]) hY
-  have hΔdim' : RelativeDimension (pullback.diagonal sY ≫ prodBase sY sY) d :=
+  have hΔdim' : AlgebraicGeometry.RelativeDimension (pullback.diagonal sY ≫ prodBase sY sY) d :=
     relativeDimension_congr hΔ.symm hY
   -- the normal sheaves: `𝒩_{Y/X}` has rank one, and `𝒩_{1×i} = pr₂^*𝒩_{Y/X}`
   have hCi := Stacks.Conormal.isFiniteLocallyFreeOfRank_conormalSheaf_of_relativeDimension i sX
     (d + 1) d hX hY'
   rw [show d + 1 - d = 1 by omega] at hCi
-  have hNi : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have hNi : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (dualSheaf (conormalModule i)) 1 :=
     isFiniteLocallyFreeOfRank_dualSheaf _ 1 hCi
   have eN := dualConormalModuleIsoPullbackOfFlat
     (prodHom sY sX sY sY (𝟙 Y) i (Category.id_comp _) hi) i (pullback.snd sY sY)
     (pullback.snd sY sX) sqj (isFiniteLocallyFree_conormalModule i hregi)
-  have hNj : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have hNj : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (dualSheaf (conormalModule (prodHom sY sX sY sY (𝟙 Y) i (Category.id_comp _) hi))) 1 :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso eN.symm
       (AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback _ _ 1)
@@ -456,7 +456,7 @@ theorem codimensionGysin_prodHom_diagonalClass_of_divisor {d : ℕ} (hY : Relati
         (dualSheaf (conormalModule i))) hΔsnd) ≪≫
       (Scheme.Modules.pullbackId Y).app (dualSheaf (conormalModule i))
   -- `(i × i)^! = (1 × i)^! (i × 1)^!`, and `(i × 1)^![Δ_X] = [Γ_i] = [Δ_Y ≫ (1 × i)]`
-  have hcls : ∀ (g g' : Y ⟶ pullback sY sX) [IsClosedImmersion g] [IsClosedImmersion g'],
+  have hcls : ∀ (g g' : Y ⟶ Limits.pullback sY sX) [IsClosedImmersion g] [IsClosedImmersion g'],
       g = g' → closedSubschemeClass (prodBase sY sX) g ((d + 1 : ℕ) : ℤ) =
         closedSubschemeClass (prodBase sY sX) g' ((d + 1 : ℕ) : ℤ) := by
     rintro g _ _ _ rfl
@@ -479,7 +479,7 @@ theorem codimensionGysin_prodHom_diagonalClass_of_divisor {d : ℕ} (hY : Relati
     rw [← codimensionGysin_comp sY (prodBase sY sY) hΔ sY pullback.condition.symm,
       codimensionGysin_congr sY sY hΔsnd _ (Category.id_comp _), codimensionGysin_id]
   have injHEq : ∀ (s s' : Y ⟶ (fieldChowSituation k).S) [Smooth s] [Smooth s'], s = s' →
-      RelativeDimension s d → ∀ (a : chowGroup (fieldChowSituation k) s ((d : ℤ) - 1))
+      AlgebraicGeometry.RelativeDimension s d → ∀ (a : chowGroup (fieldChowSituation k) s ((d : ℤ) - 1))
       (b : chowGroup (fieldChowSituation k) s' ((d : ℤ) - 1)),
       chowGroupToCodimension s ((d : ℤ) - 1) 1 a ≍ chowGroupToCodimension s' ((d : ℤ) - 1) 1 b →
         a ≍ b := by
@@ -499,7 +499,7 @@ theorem codimensionGysin_prodHom_diagonalClass_of_divisor {d : ℕ} (hY : Relati
     rintro s _ _ _ rfl
     rfl
   have pcongr : ∀ (s s' : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType s]
-      [LocallyOfFiniteType s'] (t t' : pullback sY sY ⟶ (fieldChowSituation k).S)
+      [LocallyOfFiniteType s'] (t t' : Limits.pullback sY sY ⟶ (fieldChowSituation k).S)
       [LocallyOfFiniteType t] [LocallyOfFiniteType t'] (h : pullback.diagonal sY ≫ t = s)
       (h' : pullback.diagonal sY ≫ t' = s'), s = s' → t = t' → ∀ (m m' : ℤ), m = m' →
       ∀ (hf : ProperPushforwardFactorsThroughRationalEquivalence (fieldChowSituation k) s t

@@ -28,7 +28,9 @@ In the proof of Tag 03VM, `G = π₁(X_{k̄})`, `H` is the fundamental group of 
 
 @[expose] public section
 
+namespace Stacks
 namespace Nat
+open scoped _root_.Nat
 
 /-- **`c ∣ e` and `c ∣ n^(e+1)` give `c ∣ n^e`**, for `e ≠ 0` and `n ≠ 0`: the exponent of a
 prime in `c` is at most its exponent in `e`, which is less than `e`. -/
@@ -49,12 +51,13 @@ theorem dvd_pow_of_dvd_of_dvd_pow_succ {c e n : ℕ} (he : e ≠ 0) (hn : n ≠ 
 end Nat
 
 namespace Subgroup
+open scoped _root_.Subgroup
 
 /-- **`n` divides `[H : H ∩ ker χ]`** for `χ : G → ℤ/n^([G : H] + 1)` surjective. -/
 theorem dvd_relIndex_inf_ker_of_surjective {G : Type*} [Group G] (H : Subgroup G) [H.FiniteIndex]
     (n : ℕ) [NeZero n] (χ : G →* Multiplicative (ZMod (n ^ (H.index + 1))))
     (hχ : Function.Surjective χ) : n ∣ (H ⊓ χ.ker).relIndex H := by
-  rw [inf_relIndex_left, relIndex_ker]
+  rw [Subgroup.inf_relIndex_left, Subgroup.relIndex_ker]
   have hN : NeZero (n ^ (H.index + 1)) := ⟨pow_ne_zero _ (NeZero.ne n)⟩
   have : Finite (Multiplicative (ZMod (n ^ (H.index + 1)))) :=
     Finite.of_equiv _ Multiplicative.ofAdd
@@ -65,7 +68,7 @@ theorem dvd_relIndex_inf_ker_of_surjective {G : Type*} [Group G] (H : Subgroup G
   have hi : (H.map χ).index ≠ 0 := (H.map χ).index_ne_zero_of_finite
   have hce : (H.map χ).index ∣ H.index := H.index_map_dvd hχ
   have hcn : (H.map χ).index ∣ n ^ (H.index + 1) := Dvd.intro_left _ h2
-  obtain ⟨j, hj⟩ := Nat.dvd_pow_of_dvd_of_dvd_pow_succ FiniteIndex.index_ne_zero (NeZero.ne n)
+  obtain ⟨j, hj⟩ := Nat.dvd_pow_of_dvd_of_dvd_pow_succ Subgroup.FiniteIndex.index_ne_zero (NeZero.ne n)
     hce hcn
   have hN' : n ^ (H.index + 1) = n * j * (H.map χ).index := by
     generalize (H.map χ).index = c at hj ⊢
@@ -74,3 +77,4 @@ theorem dvd_relIndex_inf_ker_of_surjective {G : Type*} [Group G] (H : Subgroup G
   exact ⟨j, Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hi) (h2.trans hN')⟩
 
 end Subgroup
+end Stacks

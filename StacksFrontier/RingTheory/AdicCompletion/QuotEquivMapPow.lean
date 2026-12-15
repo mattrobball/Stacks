@@ -20,6 +20,7 @@ are `R`-linearly isomorphic.
 
 @[expose] public section
 
+namespace Stacks
 /-- `quotEquivMapPow` sends the residue class of `x` modulo `Iⁿ • ⊤` to its residue class modulo
 `(IU)ⁿ`. -/
 theorem quotEquivMapPow_mk {R : Type*} [CommRing R] (I : Ideal R) (U : Type*)
@@ -54,3 +55,4 @@ def adicCompletionLinearEquivMap {R : Type*} [CommRing R] (I : Ideal R) (U : Typ
 theorem adicCompletionLinearEquivMap_val {R : Type*} [CommRing R] (I : Ideal R) (U : Type*)
     [CommRing U] [Algebra R U] (x : AdicCompletion I U) (n : ℕ) :
     (adicCompletionLinearEquivMap I U x).val n = quotEquivMapPow I U n (x.val n) := rfl
+end Stacks

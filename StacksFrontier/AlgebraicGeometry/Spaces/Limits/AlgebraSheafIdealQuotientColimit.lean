@@ -519,34 +519,34 @@ namespace AlgebraicGeometry.Space
 
 /-! ### The colimit of the system of quotients of an algebra sheaf on an algebraic space -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {Y : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The diagram `p ↦ ℬ(·)/ℐ_p(·)` of objectwise quotients** underlying the diagram
 `AlgebraicGeometry.Space.idealQuotientDiagram` of quotients of `ℬ` by the family. -/
-abbrev idealQuotientPresheafDiagram (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u}
+abbrev _root_.Stacks.AlgebraicGeometry.Space.idealQuotientPresheafDiagram (ℬ : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u}
     [SmallCategory P] (ι : P → ℬ.IdealSheaf) (hι : ∀ p q : P, (p ⟶ q) → ι p ≤ ι q) :
-    P ⥤ (SmallEtale B S hS Y.obj)ᵒᵖ ⥤ CommRingCat.{u} :=
+    P ⥤ (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ ⥤ CommRingCat.{u} :=
   Stacks.Sites.quotientPresheafFunctor (O := ℬ.right) ι hι
 
 /-- **The diagram of quotients is the sheafification of the diagram of objectwise quotients**:
 the quotient of an algebra sheaf by a sheaf of ideals is by construction the sheafification of
 the objectwise quotient, and its comparisons are the sheafifications of the objectwise ones. -/
-theorem idealQuotientDiagram_comp_forget (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealQuotientDiagram_comp_forget (ℬ : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj
     Y.property) {P : Type u}
     [SmallCategory P] (ι : P → ℬ.IdealSheaf) (hι : ∀ p q : P, (p ⟶ q) → ι p ≤ ι q) :
-    idealQuotientDiagram ℬ ι hι ⋙ AlgebraSheaf.forget =
-      idealQuotientPresheafDiagram ℬ ι hι ⋙
-        presheafToSheaf (SmallEtale.topology B S hS Y.obj) CommRingCat.{u} :=
+    Stacks.AlgebraicGeometry.Space.idealQuotientDiagram ℬ ι hι ⋙ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.forget =
+      Stacks.AlgebraicGeometry.Space.idealQuotientPresheafDiagram ℬ ι hι ⋙
+        presheafToSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) CommRingCat.{u} :=
   rfl
 
 /-- The cocone of the objectwise quotients over the underlying presheaf of the target. -/
-def idealQuotientPresheafCocone (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u}
+def _root_.Stacks.AlgebraicGeometry.Space.idealQuotientPresheafCocone (ℬ : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u}
     [SmallCategory P] (ι : P → ℬ.IdealSheaf) (hι : ∀ p q : P, (p ⟶ q) → ι p ≤ ι q)
-    (A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
-    (hkill : ∀ (p : P) (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
+    (hkill : ∀ (p : P) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
       a ∈ (ι p).obj U → (f.right.hom.app U).hom a = 0) :
-    idealQuotientPresheafDiagram ℬ ι hι ⟶ (Functor.const P).obj A.right.obj where
+    Stacks.AlgebraicGeometry.Space.idealQuotientPresheafDiagram ℬ ι hι ⟶ (Functor.const P).obj A.right.obj where
   app p := Stacks.Sites.quotientPresheafLift (O := ℬ.right) (ι p) f.right.hom (hkill p)
   naturality p q g :=
     (Stacks.Sites.quotientPresheafMapOfLE_comp_quotientPresheafLift (O := ℬ.right)
@@ -555,28 +555,28 @@ def idealQuotientPresheafCocone (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.proper
 /-- **The cocone of the system of quotients over the target, at the level of algebra sheaves.**
 Its leg at `p` is the factorization of `f` through `ℬ ⟶ ℬ/ℐ_p`; this is the algebra-sheaf
 version of `AlgebraicGeometry.Space.idealQuotientQcohCocone`. -/
-def idealQuotientAlgCocone (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u}
+def _root_.Stacks.AlgebraicGeometry.Space.idealQuotientAlgCocone (ℬ : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u}
     [SmallCategory P] (ι : P → ℬ.IdealSheaf) (hι : ∀ p q : P, (p ⟶ q) → ι p ≤ ι q)
-    (A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
-    (hkill : ∀ (p : P) (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
+    (hkill : ∀ (p : P) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
       a ∈ (ι p).obj U → (f.right.hom.app U).hom a = 0) :
-    idealQuotientDiagram ℬ ι hι ⟶ (Functor.const P).obj A where
-  app p := AlgebraSheaf.idealQuotientLift f (ι p) (hkill p)
+    Stacks.AlgebraicGeometry.Space.idealQuotientDiagram ℬ ι hι ⟶ (Functor.const P).obj A where
+  app p := Stacks.AlgebraicGeometry.Space.AlgebraSheaf.idealQuotientLift f (ι p) (hkill p)
   naturality p q g :=
-    (AlgebraSheaf.idealQuotientMapOfLE_comp_idealQuotientLift f (hι p q g)
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.idealQuotientMapOfLE_comp_idealQuotientLift f (hι p q g)
       (hkill p) (hkill q)).trans (Category.comp_id _).symm
 
 /-- Forgetting the algebra structure takes the cocone of quotients to the sheafification of the
 cocone of objectwise quotients. -/
-theorem forget_mapCocone_idealQuotientAlgCocone (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.property)
+theorem _root_.Stacks.AlgebraicGeometry.Space.forget_mapCocone_idealQuotientAlgCocone (ℬ : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property)
     {P : Type u} [SmallCategory P] (ι : P → ℬ.IdealSheaf)
     (hι : ∀ p q : P,
-        (p ⟶ q) → ι p ≤ ι q) (A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
-    (hkill : ∀ (p : P) (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+        (p ⟶ q) → ι p ≤ ι q) (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
+    (hkill : ∀ (p : P) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
       a ∈ (ι p).obj U → (f.right.hom.app U).hom a = 0) :
-    AlgebraSheaf.forget.mapCocone (Cocone.mk A (idealQuotientAlgCocone ℬ ι hι A f hkill)) =
+    Stacks.AlgebraicGeometry.Space.AlgebraSheaf.forget.mapCocone (Cocone.mk A (Stacks.AlgebraicGeometry.Space.idealQuotientAlgCocone ℬ ι hι A f hkill)) =
       Cocone.mk A.right
-        (Stacks.SheafifyColimit.sheafifyCocone (idealQuotientPresheafCocone ℬ ι hι A f hkill)) :=
+        (Stacks.SheafifyColimit.sheafifyCocone (Stacks.AlgebraicGeometry.Space.idealQuotientPresheafCocone ℬ ι hι A f hkill)) :=
   rfl
 
 /-- **The constructed cocone of quotients of an algebra sheaf is colimiting exactly when the
@@ -588,25 +588,25 @@ colimits, so nothing is lost in passing to sheaves of rings, and the sheafificat
 objectwise colimit is the colimit of the sheafifications because sheafification is a left
 adjoint.  The objectwise colimit of the quotients is the quotient by the supremum, the family
 being filtered. -/
-theorem nonempty_isColimit_idealQuotientAlgCocone_iff
-    (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u} [SmallCategory P] [IsFiltered P]
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_isColimit_idealQuotientAlgCocone_iff
+    (ℬ : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u} [SmallCategory P] [IsFiltered P]
     (ι : P → ℬ.IdealSheaf) (hι : ∀ p q : P, (p ⟶ q) → ι p ≤ ι q)
-    (A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
-    (hkill : ∀ (p : P) (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
+    (hkill : ∀ (p : P) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
       a ∈ (ι p).obj U → (f.right.hom.app U).hom a = 0) :
-    Nonempty (IsColimit (Cocone.mk A (idealQuotientAlgCocone ℬ ι hι A f hkill))) ↔
-      (SmallEtale.topology B S hS Y.obj).W
+    Nonempty (IsColimit (Cocone.mk A (Stacks.AlgebraicGeometry.Space.idealQuotientAlgCocone ℬ ι hι A f hkill))) ↔
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj).W
         (Stacks.Sites.iSupQuotientLift (O := ℬ.right) ι f.right.hom hkill) := by
-  have : IsConnected P := IsFiltered.isConnected P
-  rw [AlgebraSheaf.nonempty_isColimit_forget_iff,
-    forget_mapCocone_idealQuotientAlgCocone ℬ ι hι A f hkill]
+  have : CategoryTheory.IsConnected P := IsFiltered.isConnected P
+  rw [Stacks.AlgebraicGeometry.Space.AlgebraSheaf.nonempty_isColimit_forget_iff,
+    Stacks.AlgebraicGeometry.Space.forget_mapCocone_idealQuotientAlgCocone ℬ ι hι A f hkill]
   have hfac : ∀ p : P, Stacks.Sites.quotientPresheafToISup (O := ℬ.right) ι p ≫
         Stacks.Sites.iSupQuotientLift (O := ℬ.right) ι f.right.hom hkill =
-      (idealQuotientPresheafCocone ℬ ι hι A f hkill).app p := fun p =>
+      (Stacks.AlgebraicGeometry.Space.idealQuotientPresheafCocone ℬ ι hι A f hkill).app p := fun p =>
     Stacks.Sites.quotientPresheafToISup_comp_iSupQuotientLift (O := ℬ.right) ι f.right.hom
       hkill p
   exact Stacks.SheafifyColimit.nonempty_isColimit_sheafifyCocone_iff
-    (idealQuotientPresheafCocone ℬ ι hι A f hkill) _
+    (Stacks.AlgebraicGeometry.Space.idealQuotientPresheafCocone ℬ ι hι A f hkill) _
     (Stacks.Sites.isColimit_iSupQuotientCocone (O := ℬ.right) ι hι) _ hfac
 
 /-- **The elementary form of the colimit condition.**  The constructed cocone of quotients is
@@ -617,19 +617,19 @@ lies in one member of the family — that is, exactly when `f` is locally surjec
 Neither condition mentions the sections of a sheafification: both are statements about the
 sections of `ℬ` and of `𝒜` over the objects of the small étale site and about membership in the
 members of the family. -/
-theorem nonempty_isColimit_idealQuotientAlgCocone_iff_locally
-    (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u} [SmallCategory P] [IsFiltered P]
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_isColimit_idealQuotientAlgCocone_iff_locally
+    (ℬ : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u} [SmallCategory P] [IsFiltered P]
     (ι : P → ℬ.IdealSheaf) (hι : ∀ p q : P, (p ⟶ q) → ι p ≤ ι q)
-    (A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
-    (hkill : ∀ (p : P) (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A)
+    (hkill : ∀ (p : P) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
       a ∈ (ι p).obj U → (f.right.hom.app U).hom a = 0) :
-    Nonempty (IsColimit (Cocone.mk A (idealQuotientAlgCocone ℬ ι hι A f hkill))) ↔
-      (Presheaf.IsLocallySurjective (SmallEtale.topology B S hS Y.obj) f.right.hom ∧
-        ∀ (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+    Nonempty (IsColimit (Cocone.mk A (Stacks.AlgebraicGeometry.Space.idealQuotientAlgCocone ℬ ι hι A f hkill))) ↔
+      (Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) f.right.hom ∧
+        ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
           (f.right.hom.app U).hom a = 0 →
             Stacks.Sites.memSieve (O := ℬ.right) ι a ∈
-                SmallEtale.topology B S hS Y.obj U.unop) := by
-  rw [nonempty_isColimit_idealQuotientAlgCocone_iff ℬ ι hι A f hkill,
+                Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj U.unop) := by
+  rw [Stacks.AlgebraicGeometry.Space.nonempty_isColimit_idealQuotientAlgCocone_iff ℬ ι hι A f hkill,
     GrothendieckTopology.W_iff_isLocallyBijective,
     Stacks.Sites.isLocallyInjective_iSupQuotientLift_iff (O := ℬ.right) ι hι f.right.hom hkill,
     Stacks.Sites.isLocallySurjective_iSupQuotientLift_iff (O := ℬ.right) ι f.right.hom hkill]
@@ -644,21 +644,21 @@ cocone `AlgebraicGeometry.Space.idealQuotientQcohCocone`.
 Only this direction holds at the quasi-coherent level: a full subcategory inclusion reflects
 colimits but need not preserve them, so a colimit computed among the quasi-coherent algebras
 need not be one among all algebra sheaves. -/
-theorem nonempty_isColimit_idealQuotientQcohCocone_of_locally
-    (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u} [SmallCategory P] [IsFiltered P]
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_isColimit_idealQuotientQcohCocone_of_locally
+    (ℬ : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) {P : Type u} [SmallCategory P] [IsFiltered P]
     (ι : P → ℬ.IdealSheaf) (hι : ∀ p q : P, (p ⟶ q) → ι p ≤ ι q)
-    (A : QuasicoherentAlgebra B S hS Y) (f : ℬ ⟶ A.obj)
-    (hkill : ∀ (p : P) (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+    (A : Stacks.AlgebraicGeometry.Space.QuasicoherentAlgebra B S hS Y) (f : ℬ ⟶ A.obj)
+    (hkill : ∀ (p : P) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
       a ∈ (ι p).obj U → (f.right.hom.app U).hom a = 0)
     (hqcoh : ∀ p, (ℬ.idealQuotient (ι p)).IsQuasicoherent)
-    (hsurj : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS Y.obj) f.right.hom)
-    (hmem : ∀ (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+    (hsurj : Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) f.right.hom)
+    (hmem : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
       (f.right.hom.app U).hom a = 0 →
-        Stacks.Sites.memSieve (O := ℬ.right) ι a ∈ SmallEtale.topology B S hS Y.obj U.unop) :
-    Nonempty (IsColimit (Cocone.mk A (idealQuotientQcohCocone ℬ ι hι A f hkill hqcoh))) := by
-  obtain ⟨hc⟩ := (nonempty_isColimit_idealQuotientAlgCocone_iff_locally ℬ ι hι A.obj f
+        Stacks.Sites.memSieve (O := ℬ.right) ι a ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj U.unop) :
+    Nonempty (IsColimit (Cocone.mk A (Stacks.AlgebraicGeometry.Space.idealQuotientQcohCocone ℬ ι hι A f hkill hqcoh))) := by
+  obtain ⟨hc⟩ := (Stacks.AlgebraicGeometry.Space.nonempty_isColimit_idealQuotientAlgCocone_iff_locally ℬ ι hι A.obj f
     hkill).2 ⟨hsurj, hmem⟩
-  exact ⟨isColimit_of_isColimit_quasicoherentAlgebraInclusion _ hc⟩
+  exact ⟨Stacks.AlgebraicGeometry.Space.isColimit_of_isColimit_quasicoherentAlgebraInclusion _ hc⟩
 
 /-! ### Stacks 086Z over elementary data
 
@@ -732,49 +732,49 @@ integrality at one index, the fourth step of the source. Note also that Stacks 0
 AlgebraicGeometry.Space.exists_directed_isFinitePresentation_epi_of_isFiniteType, is itself \
 proved only over three carried inputs h07V9, hstage and hcoker, so Stacks 086Z is NOT \
 unconditional in this tree by this route or any other presently available"]
-theorem exists_directed_isFinite_isFinitePresentation_locallySurjective_of_elementaryData
-    (A : QuasicoherentAlgebra B S hS Y)
-    (hqc : IsQuasiCompactSpace B S hS Y.obj)
-    (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_directed_isFinite_isFinitePresentation_locallySurjective_of_elementaryData
+    (A : Stacks.AlgebraicGeometry.Space.QuasicoherentAlgebra B S hS Y)
+    (hqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y.obj)
+    (hqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj)
     (hA : A.obj.IsFinite)
     (hdata :
-      IsQuasiCompactSpace B S hS Y.obj →
-      IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj →
+      Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y.obj →
+      Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj →
       A.obj.IsFinite →
-        ∃ (ℬ : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A.obj) (J : Type u)
+        ∃ (ℬ : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (f : ℬ ⟶ A.obj) (J : Type u)
           (inst : SmallCategory J),
           let _ := inst
           ∃ (_ : IsFiltered J) (ι : J → ℬ.IdealSheaf)
             (_ : ∀ j j' : J, (j ⟶ j') → ι j ≤ ι j'),
-            (∀ (j : J) (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+            (∀ (j : J) (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
                 a ∈ (ι j).obj U → (f.right.hom.app U).hom a = 0) ∧
               ℬ.IsQuasicoherent ∧ ℬ.IsFinitePresentation ∧
-              (∀ j, (AlgebraSheaf.idealModule ℬ (ι j)).IsQuasicoherentOnSite) ∧
-              (∀ (j : J) (W : SmallEtale B S hS Y.obj),
-                IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+              (∀ j, (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.idealModule ℬ (ι j)))) ∧
+              (∀ (j : J) (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj),
+                IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W) →
                   (Stacks.Sites.sectionIdeal (ι j) (op W)).FG) ∧
-              Presheaf.IsLocallySurjective (SmallEtale.topology B S hS Y.obj) f.right.hom ∧
-              (∀ (U : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
+              Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) f.right.hom ∧
+              (∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (a : ℬ.right.obj.obj U),
                   (f.right.hom.app U).hom a = 0 →
                     Stacks.Sites.memSieve (O := ℬ.right) ι a ∈
-                      SmallEtale.topology B S hS Y.obj U.unop) ∧
+                      Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj U.unop) ∧
               ∃ j, (ℬ.idealQuotient (ι j)).IsIntegral) :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (D : I ⥤ QuasicoherentAlgebra B S hS Y) (φ : D ⟶ (Functor.const I).obj A),
+      (D : I ⥤ Stacks.AlgebraicGeometry.Space.QuasicoherentAlgebra B S hS Y) (φ : D ⟶ (Functor.const I).obj A),
       Nonempty (IsColimit (Cocone.mk A φ)) ∧
       (∀ i, (D.obj i).obj.IsFinite ∧ (D.obj i).obj.IsFinitePresentation) ∧
       ∀ i j (h : i ≤ j), Presheaf.IsLocallySurjective
-        (SmallEtale.topology B S hS Y.obj) (D.map (homOfLE h)).hom.right.hom := by
-  refine exists_directed_isFinite_isFinitePresentation_locallySurjective B S hS Y A hqc hqs hA
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (D.map (homOfLE h)).hom.right.hom := by
+  refine Stacks.AlgebraicGeometry.Space.exists_directed_isFinite_isFinitePresentation_locallySurjective B S hS Y A hqc hqs hA
     (fun h₁ h₂ h₃ => ?_)
   obtain ⟨ℬ, f, J, instJ, hfilt, ι, hι, hkill, hBqc, hBfp, hIqc, hfg, hsurj, hmem, hint⟩ :=
     hdata h₁ h₂ h₃
   have hqcoh : ∀ j, (ℬ.idealQuotient (ι j)).IsQuasicoherent := fun j =>
-    AlgebraSheaf.isQuasicoherent_idealQuotient ℬ (ι j) hBqc (hIqc j)
+    Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isQuasicoherent_idealQuotient ℬ (ι j) hBqc (hIqc j)
   exact ⟨ℬ, f, J, instJ, hfilt, ι, hι, hkill, hqcoh,
-    fun j => AlgebraSheaf.isFinitePresentation_idealQuotient ℬ (ι j) hBqc (hIqc j) hBfp
+    fun j => Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isFinitePresentation_idealQuotient ℬ (ι j) hBqc (hIqc j) hBfp
       (hfg j), hint,
-    nonempty_isColimit_idealQuotientQcohCocone_of_locally ℬ ι hι A f hkill hqcoh hsurj hmem⟩
+    Stacks.AlgebraicGeometry.Space.nonempty_isColimit_idealQuotientQcohCocone_of_locally ℬ ι hι A f hkill hqcoh hsurj hmem⟩
 
 end AlgebraicGeometry.Space
 

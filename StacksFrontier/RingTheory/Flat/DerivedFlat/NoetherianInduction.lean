@@ -37,9 +37,10 @@ complement by Stacks 0H85, using generic freeness (Stacks 051T) on the open part
 * [Stacks Project, Tag 051T](https://stacks.math.columbia.edu/tag/051T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -261,3 +262,4 @@ theorem isFlatInDegreeZero_of_finitePresentation_family {A : Type u} [CommRing A
 end StacksDraft.DerivedFlat
 
 end
+end Stacks

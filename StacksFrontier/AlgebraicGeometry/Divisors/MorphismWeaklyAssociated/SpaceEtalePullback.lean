@@ -190,307 +190,307 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The stalk of the structure sheaf of an algebraic space at the point of its small étale site
 determined by a geometric point is a local ring. -/
-theorem isLocalRing_presheafFiber_structureSheaf (X : AlgebraicSpaces B S hS)
-    (xbar : GeometricPoint B S hS X.obj) :
-    IsLocalRing (((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber
-      (A := CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS X).O.obj) :=
-  isLocalRing_presheafFiber_structurePresheaf B S hS X.obj xbar X.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocalRing_presheafFiber_structureSheaf (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (xbar : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    IsLocalRing (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber
+      (A := CommRingCat.{u})).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj) :=
+  Stacks.AlgebraicGeometry.Space.isLocalRing_presheafFiber_structurePresheaf B S hS X.obj xbar X.property
 
-attribute [local instance] AlgebraicGeometry.Space.isLocalRing_presheafFiber_structureSheaf
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isLocalRing_presheafFiber_structureSheaf
 
 /-- The sections of an `𝒪_Z`-module as a presheaf of abelian groups, raised to the universe in
 which the stalk `Stacks.moduleStalkLarge` at a point of the small étale site is formed. -/
-noncomputable abbrev liftedModuleSections (Z : AlgebraicSpaces B S hS)
-    (F : Modules.{u, m} B S hS Z.obj Z.property) :
-    (SmallEtale B S hS Z.obj)ᵒᵖ ⥤ AddCommGrpCat.{max u m} :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.liftedModuleSections (Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS Z.obj Z.property) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Z.obj)ᵒᵖ ⥤ AddCommGrpCat.{max u m} :=
   F.val.presheaf ⋙ AddCommGrpCat.uliftFunctor.{u}
 
-variable {X Y : AlgebraicSpaces B S hS}
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### An étale morphism does not change the stalks -/
 
 section Etale
 
-variable (f : X ⟶ Y) (hf : IsEtale B S hS f.hom) (xbar : GeometricPoint B S hS X.obj)
+variable (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) (xbar : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
 
 /-- Postcomposition with an étale morphism `f : X ⟶ Y` of algebraic spaces, read on the lifts of
 a geometric point `x̄` of `X` into the étale charts: a lift of `x̄` into a chart of `X` is a lift
 of the image of `x̄` into the composite chart of `Y`. -/
-noncomputable def geometricFiberPostcomp :
-    (etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements ⥤
-      (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).fiber.Elements where
-  obj e := Functor.elementsMk _ ((smallEtalePostcomp B S hS f hf).obj e.obj)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp :
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements ⥤
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).fiber.Elements where
+  obj e := Functor.elementsMk _ ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).obj e.obj)
     ⟨e.val.val, congrArg _ e.val.property⟩
-  map {e e'} g := Functor.Elements.homMk ((smallEtalePostcomp B S hS f hf).map g.hom)
+  map {e e'} g := Functor.Elements.homMk ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).map g.hom)
     (Subtype.ext (congrArg Subtype.val g.map_val :
-      (((geometricFiber B S hS X.obj xbar).map g.hom) e.val).val = (e'.val).val))
-  map_id e := Functor.Elements.hom_ext ((smallEtalePostcomp B S hS f hf).map_id e.obj)
+      (((Stacks.AlgebraicGeometry.Space.geometricFiber B S hS X.obj xbar).map g.hom) e.val).val = (e'.val).val))
+  map_id e := Functor.Elements.hom_ext ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).map_id e.obj)
   map_comp g h :=
-    Functor.Elements.hom_ext ((smallEtalePostcomp B S hS f hf).map_comp g.hom h.hom)
+    Functor.Elements.hom_ext ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS f hf).map_comp g.hom h.hom)
 
 /-- Reading a small étale neighbourhood of a geometric point as a lift of that point into a
 chart commutes with postcomposition along an étale morphism, on the nose. -/
-theorem neighborhoodToFiberElements_comp_geometricFiberPostcomp :
-    neighborhoodToFiberElements B S hS X.obj xbar ⋙ geometricFiberPostcomp B S hS f hf xbar =
-      SmallEtaleNeighborhood.postcomp B S hS f hf xbar ⋙
-        neighborhoodToFiberElements B S hS Y.obj (geometricPointMap f.hom xbar) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements_comp_geometricFiberPostcomp :
+    Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements B S hS X.obj xbar ⋙ Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar =
+      Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf xbar ⋙
+        Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) :=
   rfl
 
 /-- Postcomposition with an étale morphism is initial on the lifts of a geometric point. -/
-instance initial_geometricFiberPostcomp : (geometricFiberPostcomp B S hS f hf xbar).Initial := by
-  have h₁ : (neighborhoodToFiberElements B S hS X.obj xbar).IsEquivalence :=
-    (neighborhoodFiberElementsEquiv B S hS X.obj xbar).isEquivalence_functor
-  have h₂ : (neighborhoodToFiberElements B S hS Y.obj
-      (geometricPointMap f.hom xbar)).IsEquivalence :=
-    (neighborhoodFiberElementsEquiv B S hS Y.obj
-      (geometricPointMap f.hom xbar)).isEquivalence_functor
-  have h₃ := SmallEtaleNeighborhood.initial_postcomp B S hS f hf xbar
-  have h₄ : (neighborhoodToFiberElements B S hS X.obj xbar ⋙
-      geometricFiberPostcomp B S hS f hf xbar).Initial := by
-    rw [neighborhoodToFiberElements_comp_geometricFiberPostcomp]
+instance _root_.Stacks.AlgebraicGeometry.Space.initial_geometricFiberPostcomp : (Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).Initial := by
+  have h₁ : (Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements B S hS X.obj xbar).IsEquivalence :=
+    (Stacks.AlgebraicGeometry.Space.neighborhoodFiberElementsEquiv B S hS X.obj xbar).isEquivalence_functor
+  have h₂ : (Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements B S hS Y.obj
+      (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar)).IsEquivalence :=
+    (Stacks.AlgebraicGeometry.Space.neighborhoodFiberElementsEquiv B S hS Y.obj
+      (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar)).isEquivalence_functor
+  have h₃ := Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.initial_postcomp B S hS f hf xbar
+  have h₄ : (Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements B S hS X.obj xbar ⋙
+      Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).Initial := by
+    rw [Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements_comp_geometricFiberPostcomp]
     exact Functor.initial_comp_equivalence
-      (SmallEtaleNeighborhood.postcomp B S hS f hf xbar)
-      (neighborhoodToFiberElements B S hS Y.obj (geometricPointMap f.hom xbar))
-  exact Functor.initial_of_equivalence_comp (neighborhoodToFiberElements B S hS X.obj xbar) _
+      (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf xbar)
+      (Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar))
+  exact Functor.initial_of_equivalence_comp (Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements B S hS X.obj xbar) _
 
 /-- The diagram of sections of the structure sheaf over the lifts of `x̄` into the étale charts
 of `X` is the corresponding diagram for `Y`, read through postcomposition. -/
-theorem geometricFiberPostcomp_op_comp_structureSheaf :
-    (geometricFiberPostcomp B S hS f hf xbar).op ⋙
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp_op_comp_structureSheaf :
+    (Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).op ⋙
         ((Functor.Elements.π
-            (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
-          (smallEtaleRingedTopos B S hS Y).O.obj) =
-      (Functor.Elements.π (etaleSitePoint B S hS X.obj xbar X.property).fiber).op ⋙
-        (smallEtaleRingedTopos B S hS X).O.obj :=
+            (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O.obj) =
+      (Functor.Elements.π (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber).op ⋙
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj :=
   rfl
 
 /-- **Stacks 04KF, first equality, at the point of the site.** An étale morphism of algebraic
 spaces does not change the stalk of the structure sheaf at a geometric point. -/
-noncomputable def etaleStalkRingIso :
-    ((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
-        (smallEtaleRingedTopos B S hS X).O.obj ≅
-      ((etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).presheafFiber
-        (A := CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS Y).O.obj :=
-  ((etaleSitePoint B S hS X.obj xbar X.property).isColimitPresheafFiberCocone
-      (smallEtaleRingedTopos B S hS X).O.obj).coconePointUniqueUpToIso
-    ((Functor.Final.isColimitWhiskerEquiv (geometricFiberPostcomp B S hS f hf xbar).op
-        ((etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).presheafFiberCocone
-          (smallEtaleRingedTopos B S hS Y).O.obj)).symm
-      ((etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleStalkRingIso :
+    ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj ≅
+      ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).presheafFiber
+        (A := CommRingCat.{u})).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O.obj :=
+  ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).isColimitPresheafFiberCocone
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj).coconePointUniqueUpToIso
+    ((Functor.Final.isColimitWhiskerEquiv (Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).op
+        ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).presheafFiberCocone
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O.obj)).symm
+      ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar)
           Y.property).isColimitPresheafFiberCocone
-        (smallEtaleRingedTopos B S hS Y).O.obj))
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O.obj))
 
 /-- The comparison of the stalks of the structure sheaf carries the germ of a section over an
 étale chart of `X` to its germ over the composite chart of `Y`. -/
-theorem etaleStalkRingIso_toPresheafFiber
-    (e : (etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements) :
-    (etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
-          (smallEtaleRingedTopos B S hS X).O.obj ≫ (etaleStalkRingIso B S hS f hf xbar).hom =
-      (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).toPresheafFiber
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).obj
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).val
-        (smallEtaleRingedTopos B S hS Y).O.obj :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleStalkRingIso_toPresheafFiber
+    (e : (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements) :
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj ≫ (Stacks.AlgebraicGeometry.Space.etaleStalkRingIso B S hS f hf xbar).hom =
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).toPresheafFiber
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).obj
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).val
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O.obj :=
   IsColimit.comp_coconePointUniqueUpToIso_hom _ _ (op e)
 
-variable (G : Modules.{u, m} B S hS Y.obj Y.property)
+variable (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS Y.obj Y.property)
 
 /-- The diagram of lifted sections of a module over the lifts of `x̄` into the étale charts of
 `X` is the diagram of lifted sections of `G` over the lifts of the image point, read through
 postcomposition: the two agree on the nose, so this is the identity. -/
-noncomputable def liftedSectionDiagramIso :
-    (Functor.Elements.π (etaleSitePoint B S hS X.obj xbar X.property).fiber).op ⋙
-        liftedModuleSections B S hS X ((etaleModulePullback B S hS f hf).obj G) ≅
-      (geometricFiberPostcomp B S hS f hf xbar).op ⋙
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftedSectionDiagramIso :
+    (Functor.Elements.π (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber).op ⋙
+        Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS X ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G) ≅
+      (Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).op ⋙
         ((Functor.Elements.π
-            (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
-          liftedModuleSections B S hS Y G) :=
+            (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
+          Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS Y G) :=
   Iso.refl _
 
 /-- The components of `AlgebraicGeometry.Space.liftedSectionDiagramIso` are identities. -/
-theorem liftedSectionDiagramIso_hom_app
-    (e : ((etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements)ᵒᵖ) :
-    (liftedSectionDiagramIso B S hS f hf xbar G).hom.app e = 𝟙 _ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftedSectionDiagramIso_hom_app
+    (e : ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements)ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.Space.liftedSectionDiagramIso B S hS f hf xbar G).hom.app e = 𝟙 _ :=
   rfl
 
 /-- An étale morphism of algebraic spaces does not change the stalk of the lifted sections of a
 module at a geometric point: the stalk of the étale restriction of `G` at `x̄` is the stalk of
 `G` at the image of `x̄`. -/
-noncomputable def etaleLiftedSectionStalkIso :
-    ((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := AddCommGrpCat.{max u m})).obj
-        (liftedModuleSections B S hS X ((etaleModulePullback B S hS f hf).obj G)) ≅
-      ((etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).presheafFiber
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso :
+    ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := AddCommGrpCat.{max u m})).obj
+        (Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS X ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)) ≅
+      ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).presheafFiber
           (A := AddCommGrpCat.{max u m})).obj
-        (liftedModuleSections B S hS Y G) :=
-  HasColimit.isoOfNatIso (liftedSectionDiagramIso B S hS f hf xbar G) ≪≫
-    Functor.Final.colimitIso (geometricFiberPostcomp B S hS f hf xbar).op
+        (Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS Y G) :=
+  HasColimit.isoOfNatIso (Stacks.AlgebraicGeometry.Space.liftedSectionDiagramIso B S hS f hf xbar G) ≪≫
+    Functor.Final.colimitIso (Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).op
       ((Functor.Elements.π
-          (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
-        liftedModuleSections B S hS Y G)
+          (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
+        Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS Y G)
 
 /-- The comparison of the stalks of the lifted sections carries the image of a section over an
 étale chart of `X` to its image over the composite chart of `Y`. -/
-theorem etaleLiftedSectionStalkIso_toPresheafFiber
-    (e : (etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements) :
-    (etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
-          (liftedModuleSections B S hS X ((etaleModulePullback B S hS f hf).obj G)) ≫
-        (etaleLiftedSectionStalkIso B S hS f hf xbar G).hom =
-      (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).toPresheafFiber
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).obj
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).val
-        (liftedModuleSections B S hS Y G) := by
-  change colimit.ι ((Functor.Elements.π (etaleSitePoint B S hS X.obj xbar X.property).fiber).op ⋙
-        liftedModuleSections B S hS X ((etaleModulePullback B S hS f hf).obj G)) (op e) ≫
-      ((HasColimit.isoOfNatIso (liftedSectionDiagramIso B S hS f hf xbar G)).hom ≫
-        (Functor.Final.colimitIso (geometricFiberPostcomp B S hS f hf xbar).op
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso_toPresheafFiber
+    (e : (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements) :
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
+          (Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS X ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)) ≫
+        (Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso B S hS f hf xbar G).hom =
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).toPresheafFiber
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).obj
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).val
+        (Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS Y G) := by
+  change colimit.ι ((Functor.Elements.π (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber).op ⋙
+        Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS X ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)) (op e) ≫
+      ((HasColimit.isoOfNatIso (Stacks.AlgebraicGeometry.Space.liftedSectionDiagramIso B S hS f hf xbar G)).hom ≫
+        (Functor.Final.colimitIso (Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).op
           ((Functor.Elements.π
-              (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
-            liftedModuleSections B S hS Y G)).hom) =
+              (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
+            Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS Y G)).hom) =
     colimit.ι ((Functor.Elements.π
-        (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
-      liftedModuleSections B S hS Y G)
-      (op ((geometricFiberPostcomp B S hS f hf xbar).obj e))
-  rw [← Category.assoc, HasColimit.ι_isoOfNatIso_hom, liftedSectionDiagramIso_hom_app]
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
+      Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS Y G)
+      (op ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e))
+  rw [← Category.assoc, HasColimit.ι_isoOfNatIso_hom, Stacks.AlgebraicGeometry.Space.liftedSectionDiagramIso_hom_app]
   refine Eq.trans (congrArg (fun g => g ≫ (Functor.Final.colimitIso
-      (geometricFiberPostcomp B S hS f hf xbar).op
+      (Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).op
       ((Functor.Elements.π
-          (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
-        liftedModuleSections B S hS Y G)).hom) (Category.id_comp _)) ?_
-  exact Functor.Final.ι_colimitIso_hom (geometricFiberPostcomp B S hS f hf xbar).op
+          (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
+        Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS Y G)).hom) (Category.id_comp _)) ?_
+  exact Functor.Final.ι_colimitIso_hom (Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).op
     ((Functor.Elements.π
-        (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
-      liftedModuleSections B S hS Y G) (op e)
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).fiber).op ⋙
+      Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS Y G) (op e)
 
 /-- An étale morphism of algebraic spaces does not change the stalk of a module at a geometric
 point: the stalk of the étale restriction of `G` at `x̄` is the stalk of `G` at the image of
 `x̄`, as an additive group. -/
-noncomputable def etaleModuleStalkLargeAddEquiv :
-    Stacks.moduleStalkLarge.{m} (etaleSitePoint B S hS X.obj xbar X.property)
-        (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G) ≃+
-      Stacks.moduleStalkLarge.{m} (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv :
+    Stacks.moduleStalkLarge.{m} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G) ≃+
+      Stacks.moduleStalkLarge.{m} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar)
           Y.property)
-        (smallEtaleRingedTopos B S hS Y).O G :=
-  (Stacks.moduleStalkLargeAddEquivPresheafFiber (etaleSitePoint B S hS X.obj xbar X.property)
-      (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G)).trans
-    (((etaleLiftedSectionStalkIso B S hS f hf xbar G).addCommGroupIsoToAddEquiv).trans
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O G :=
+  (Stacks.moduleStalkLargeAddEquivPresheafFiber (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)).trans
+    (((Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso B S hS f hf xbar G).addCommGroupIsoToAddEquiv).trans
       (Stacks.moduleStalkLargeAddEquivPresheafFiber
-        (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property)
-        (smallEtaleRingedTopos B S hS Y).O G).symm)
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O G).symm)
 
 /-- The comparison of the stalks of a module along an étale morphism, read through the
 identification of each stalk with the stalk of the lifted sections. -/
-theorem etaleModuleStalkLargeAddEquiv_apply
-    (z : Stacks.moduleStalkLarge.{m} (etaleSitePoint B S hS X.obj xbar X.property)
-      (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G)) :
-    etaleModuleStalkLargeAddEquiv B S hS f hf xbar G z =
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv_apply
+    (z : Stacks.moduleStalkLarge.{m} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)) :
+    Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv B S hS f hf xbar G z =
       (Stacks.moduleStalkLargeAddEquivPresheafFiber
-          (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property)
-          (smallEtaleRingedTopos B S hS Y).O G).symm
-        ((etaleLiftedSectionStalkIso B S hS f hf xbar G).addCommGroupIsoToAddEquiv
+          (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O G).symm
+        ((Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso B S hS f hf xbar G).addCommGroupIsoToAddEquiv
           (Stacks.moduleStalkLargeAddEquivPresheafFiber
-              (etaleSitePoint B S hS X.obj xbar X.property)
-            (smallEtaleRingedTopos B S hS X).O
-            ((etaleModulePullback B S hS f hf).obj G) z)) :=
+              (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G) z)) :=
   rfl
 
 /-- The comparison of the stalks of the lifted sections, read on the image of a section. -/
-theorem etaleLiftedSectionStalkIso_toPresheafFiber_apply
-    (e : (etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements)
-    (s : ((etaleModulePullback B S hS f hf).obj G).val.obj (op e.obj)) :
-    (etaleLiftedSectionStalkIso B S hS f hf xbar G).hom
-        ((etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
-          (liftedModuleSections B S hS X ((etaleModulePullback B S hS f hf).obj G))
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso_toPresheafFiber_apply
+    (e : (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements)
+    (s : ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G).val.obj (op e.obj)) :
+    (Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso B S hS f hf xbar G).hom
+        ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
+          (Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS X ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G))
           (ULift.up s)) =
-      (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).toPresheafFiber
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).obj
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).val
-        (liftedModuleSections B S hS Y G) (ULift.up s) :=
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).toPresheafFiber
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).obj
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).val
+        (Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS Y G) (ULift.up s) :=
   (CategoryTheory.comp_apply
-      ((etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
-        (liftedModuleSections B S hS X ((etaleModulePullback B S hS f hf).obj G)))
-      (etaleLiftedSectionStalkIso B S hS f hf xbar G).hom (ULift.up s)).symm.trans
+      ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
+        (Stacks.AlgebraicGeometry.Space.liftedModuleSections B S hS X ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)))
+      (Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso B S hS f hf xbar G).hom (ULift.up s)).symm.trans
     (ConcreteCategory.congr_hom
-      (etaleLiftedSectionStalkIso_toPresheafFiber B S hS f hf xbar G e) (ULift.up s))
+      (Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso_toPresheafFiber B S hS f hf xbar G e) (ULift.up s))
 
 /-- The comparison of the stalks of a module along an étale morphism carries the germ of a
 section over an étale chart of `X` to its germ over the composite chart of `Y`. -/
-theorem etaleModuleStalkLargeAddEquiv_germ
-    (e : (etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements)
-    (s : ((etaleModulePullback B S hS f hf).obj G).val.obj (op e.obj)) :
-    etaleModuleStalkLargeAddEquiv B S hS f hf xbar G
-        (Stacks.moduleStalkLargeGerm (etaleSitePoint B S hS X.obj xbar X.property)
-          (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G)
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv_germ
+    (e : (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements)
+    (s : ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G).val.obj (op e.obj)) :
+    Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv B S hS f hf xbar G
+        (Stacks.moduleStalkLargeGerm (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)
           e.obj e.val s) =
       Stacks.moduleStalkLargeGerm
-        (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property)
-        (smallEtaleRingedTopos B S hS Y).O G
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).obj
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).val s :=
-  (etaleModuleStalkLargeAddEquiv_apply B S hS f hf xbar G _).trans
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O G
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).obj
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).val s :=
+  (Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv_apply B S hS f hf xbar G _).trans
     ((congrArg (Stacks.moduleStalkLargeAddEquivPresheafFiber
-          (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property)
-          (smallEtaleRingedTopos B S hS Y).O G).symm
-        ((congrArg (etaleLiftedSectionStalkIso B S hS f hf xbar G).hom.hom
+          (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O G).symm
+        ((congrArg (Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso B S hS f hf xbar G).hom.hom
             (Stacks.moduleStalkLargeAddEquivPresheafFiber_germ
-              (etaleSitePoint B S hS X.obj xbar X.property) (smallEtaleRingedTopos B S hS X).O
-              ((etaleModulePullback B S hS f hf).obj G) e.obj e.val s)).trans
-          (etaleLiftedSectionStalkIso_toPresheafFiber_apply B S hS f hf xbar G e s))).trans
+              (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G) e.obj e.val s)).trans
+          (Stacks.AlgebraicGeometry.Space.etaleLiftedSectionStalkIso_toPresheafFiber_apply B S hS f hf xbar G e s))).trans
       (Stacks.moduleStalkLargeAddEquivPresheafFiber_symm_toPresheafFiber
-        (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property)
-        (smallEtaleRingedTopos B S hS Y).O G
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).obj
-        ((geometricFiberPostcomp B S hS f hf xbar).obj e).val s))
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O G
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).obj
+        ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).val s))
 
 /-- Semilinearity of the comparison of module stalks, checked on a germ. -/
-private theorem etaleModuleStalkLargeAddEquiv_smul_germ
-    (e : (etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv_smul_germ
+    (e : (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).fiber.Elements)
     (a : (Stacks.commRingSheafToRingSheaf
-      (smallEtaleRingedTopos B S hS X).O).obj.obj (op e.obj))
-    (s : ((etaleModulePullback B S hS f hf).obj G).val.obj (op e.obj)) :
-    etaleModuleStalkLargeAddEquiv B S hS f hf xbar G
-        ((etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
-            (smallEtaleRingedTopos B S hS X).O.obj a •
-          Stacks.moduleStalkLargeGerm (etaleSitePoint B S hS X.obj xbar X.property)
-            (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj.obj (op e.obj))
+    (s : ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G).val.obj (op e.obj)) :
+    Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv B S hS f hf xbar G
+        ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj a •
+          Stacks.moduleStalkLargeGerm (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)
             e.obj e.val s) =
-      (etaleStalkRingIso B S hS f hf xbar).commRingCatIsoToRingEquiv
-          ((etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
-            (smallEtaleRingedTopos B S hS X).O.obj a) •
-        etaleModuleStalkLargeAddEquiv B S hS f hf xbar G
-          (Stacks.moduleStalkLargeGerm (etaleSitePoint B S hS X.obj xbar X.property)
-            (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G)
+      (Stacks.AlgebraicGeometry.Space.etaleStalkRingIso B S hS f hf xbar).commRingCatIsoToRingEquiv
+          ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).toPresheafFiber e.obj e.val
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj a) •
+        Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv B S hS f hf xbar G
+          (Stacks.moduleStalkLargeGerm (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)
             e.obj e.val s) := by
-  have hX := Stacks.moduleStalkLargeGerm_smul (etaleSitePoint B S hS X.obj xbar X.property)
-    (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G) e.obj e.val a s
+  have hX := Stacks.moduleStalkLargeGerm_smul (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G) e.obj e.val a s
   have hY := Stacks.moduleStalkLargeGerm_smul
-    (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property)
-    (smallEtaleRingedTopos B S hS Y).O G
-    ((geometricFiberPostcomp B S hS f hf xbar).obj e).obj
-    ((geometricFiberPostcomp B S hS f hf xbar).obj e).val a s
-  refine (congrArg (etaleModuleStalkLargeAddEquiv B S hS f hf xbar G) hX.symm).trans
-    (((etaleModuleStalkLargeAddEquiv_germ B S hS f hf xbar G e _).trans hY).trans ?_)
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O G
+    ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).obj
+    ((Stacks.AlgebraicGeometry.Space.geometricFiberPostcomp B S hS f hf xbar).obj e).val a s
+  refine (congrArg (Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv B S hS f hf xbar G) hX.symm).trans
+    (((Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv_germ B S hS f hf xbar G e _).trans hY).trans ?_)
   congr 1
-  · exact (ConcreteCategory.congr_hom (etaleStalkRingIso_toPresheafFiber B S hS f hf xbar e) a).symm
-  · exact (etaleModuleStalkLargeAddEquiv_germ B S hS f hf xbar G e s).symm
+  · exact (ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.Space.etaleStalkRingIso_toPresheafFiber B S hS f hf xbar e) a).symm
+  · exact (Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv_germ B S hS f hf xbar G e s).symm
 
 /-- The comparison of the stalks of a module along an étale morphism is semilinear over the
 comparison of the stalks of the structure sheaf. -/
-theorem etaleModuleStalkLargeAddEquiv_smul
-    (r : ((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
-      (smallEtaleRingedTopos B S hS X).O.obj)
-    (z : Stacks.moduleStalkLarge.{m} (etaleSitePoint B S hS X.obj xbar X.property)
-      (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G)) :
-    etaleModuleStalkLargeAddEquiv B S hS f hf xbar G (r • z) =
-      (etaleStalkRingIso B S hS f hf xbar).commRingCatIsoToRingEquiv r •
-        etaleModuleStalkLargeAddEquiv B S hS f hf xbar G z :=
-  Stacks.semilinear_of_semilinear_moduleStalkLargeGerm (etaleSitePoint B S hS X.obj xbar X.property)
-    (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G)
-    (etaleStalkRingIso B S hS f hf xbar).commRingCatIsoToRingEquiv.toRingHom
-    (etaleModuleStalkLargeAddEquiv B S hS f hf xbar G).toAddMonoidHom
-    (fun U x a s => etaleModuleStalkLargeAddEquiv_smul_germ B S hS f hf xbar G
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv_smul
+    (r : ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj)
+    (z : Stacks.moduleStalkLarge.{m} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)) :
+    Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv B S hS f hf xbar G (r • z) =
+      (Stacks.AlgebraicGeometry.Space.etaleStalkRingIso B S hS f hf xbar).commRingCatIsoToRingEquiv r •
+        Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv B S hS f hf xbar G z :=
+  Stacks.semilinear_of_semilinear_moduleStalkLargeGerm (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)
+    (Stacks.AlgebraicGeometry.Space.etaleStalkRingIso B S hS f hf xbar).commRingCatIsoToRingEquiv.toRingHom
+    (Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv B S hS f hf xbar G).toAddMonoidHom
+    (fun U x a s => Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv_smul_germ B S hS f hf xbar G
       (Functor.elementsMk _ U x) a s) r z
 
 end Etale
@@ -498,90 +498,90 @@ end Etale
 /-! ### Stacks 0CUU -/
 
 /-- Weak association to a module is invariant under an isomorphism of modules. -/
-theorem isWeaklyAssociatedPoint_congr {F F' : Modules.{u, m} B S hS X.obj X.property} (α : F ≅ F')
-    (x : points B S hS X.obj) :
-    IsWeaklyAssociatedPoint B S hS X F x ↔ IsWeaklyAssociatedPoint B S hS X F' x := by
-  rw [isWeaklyAssociatedPoint_iff_moduleStalkLarge,
-    isWeaklyAssociatedPoint_iff_moduleStalkLarge]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_congr {F F' : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS X.obj X.property} (α : F ≅ F')
+    (x : Stacks.AlgebraicGeometry.Space.points B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.IsWeaklyAssociatedPoint B S hS X F x ↔ Stacks.AlgebraicGeometry.Space.IsWeaklyAssociatedPoint B S hS X F' x := by
+  rw [Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_iff_moduleStalkLarge,
+    Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_iff_moduleStalkLarge]
   refine exists_congr fun xbar => and_congr_right fun _ => ?_
-  exact isWeaklyAssociatedPrime_maximalIdeal_congr_semilinearEquiv
+  exact Stacks.isWeaklyAssociatedPrime_maximalIdeal_congr_semilinearEquiv
     (RingEquiv.refl _)
-    (Stacks.moduleStalkLargeCongr (etaleSitePoint B S hS X.obj xbar X.property)
-      (smallEtaleRingedTopos B S hS X).O α)
-    (Stacks.moduleStalkLargeCongr_smul (etaleSitePoint B S hS X.obj xbar X.property)
-      (smallEtaleRingedTopos B S hS X).O α)
+    (Stacks.moduleStalkLargeCongr (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O α)
+    (Stacks.moduleStalkLargeCongr_smul (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O α)
 
 /-- **Stacks 0CUU**, for étale restriction of sections. A point of `X` is weakly associated to
 the étale restriction of an `𝒪_Y`-module `G` exactly when its image is weakly associated
 to `G`. -/
-theorem isWeaklyAssociatedPoint_etaleModulePullback_iff (f : X ⟶ Y)
-    (hf : IsEtale B S hS f.hom) (G : Modules.{u, m} B S hS Y.obj Y.property)
-    (x : points B S hS X.obj) :
-    IsWeaklyAssociatedPoint B S hS X ((etaleModulePullback B S hS f hf).obj G) x ↔
-      IsWeaklyAssociatedPoint B S hS Y G (pointsMap B S hS X.obj f.hom x) := by
-  rw [isWeaklyAssociatedPoint_iff_moduleStalkLarge,
-    isWeaklyAssociatedPoint_iff_moduleStalkLarge]
-  have key : ∀ xbar : GeometricPoint B S hS X.obj,
-      IsWeaklyAssociatedPrime
-          (((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
-            (smallEtaleRingedTopos B S hS X).O.obj)
-          (Stacks.moduleStalkLarge.{m} (etaleSitePoint B S hS X.obj xbar X.property)
-            (smallEtaleRingedTopos B S hS X).O ((etaleModulePullback B S hS f hf).obj G))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_etaleModulePullback_iff (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS Y.obj Y.property)
+    (x : Stacks.AlgebraicGeometry.Space.points B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.IsWeaklyAssociatedPoint B S hS X ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G) x ↔
+      Stacks.AlgebraicGeometry.Space.IsWeaklyAssociatedPoint B S hS Y G (Stacks.AlgebraicGeometry.Space.pointsMap B S hS X.obj f.hom x) := by
+  rw [Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_iff_moduleStalkLarge,
+    Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_iff_moduleStalkLarge]
+  have key : ∀ xbar : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj,
+      Stacks.IsWeaklyAssociatedPrime
+          (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj)
+          (Stacks.moduleStalkLarge.{m} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G))
           (IsLocalRing.maximalIdeal _) ↔
-        IsWeaklyAssociatedPrime
-          (((etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property).presheafFiber
-            (A := CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS Y).O.obj)
+        Stacks.IsWeaklyAssociatedPrime
+          (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property).presheafFiber
+            (A := CommRingCat.{u})).obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O.obj)
           (Stacks.moduleStalkLarge.{m}
-            (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom xbar) Y.property)
-            (smallEtaleRingedTopos B S hS Y).O G)
+            (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar) Y.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O G)
           (IsLocalRing.maximalIdeal _) := fun xbar =>
-    isWeaklyAssociatedPrime_maximalIdeal_congr_semilinearEquiv
-      (etaleStalkRingIso B S hS f hf xbar).commRingCatIsoToRingEquiv
-      (etaleModuleStalkLargeAddEquiv B S hS f hf xbar G)
-      (etaleModuleStalkLargeAddEquiv_smul B S hS f hf xbar G)
+    Stacks.isWeaklyAssociatedPrime_maximalIdeal_congr_semilinearEquiv
+      (Stacks.AlgebraicGeometry.Space.etaleStalkRingIso B S hS f hf xbar).commRingCatIsoToRingEquiv
+      (Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv B S hS f hf xbar G)
+      (Stacks.AlgebraicGeometry.Space.etaleModuleStalkLargeAddEquiv_smul B S hS f hf xbar G)
   constructor
   · rintro ⟨xbar, hxbar, h⟩
-    exact ⟨geometricPointMap f.hom xbar, by rw [← hxbar]; rfl, (key xbar).1 h⟩
+    exact ⟨Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar, by rw [← hxbar]; rfl, (key xbar).1 h⟩
   · rintro ⟨ybar, hybar, h⟩
-    obtain ⟨xbar, hxbar, himg⟩ := exists_geometricPoint_lift_of_isEtale B S hS X.property Y.property
+    obtain ⟨xbar, hxbar, himg⟩ := Stacks.AlgebraicGeometry.Space.exists_geometricPoint_lift_of_isEtale B S hS X.property Y.property
       f.hom hf ybar x hybar.symm
     exact ⟨xbar, hxbar, (key xbar).2
-      ((Subtype.ext himg : geometricPointMap f.hom xbar = ybar) ▸ h)⟩
+      ((Subtype.ext himg : Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom xbar = ybar) ▸ h)⟩
 
 /-- **Weak association along an étale pullback.** Let `f : X ⟶ Y` be an étale morphism of
 algebraic spaces over a scheme `S`, let `G` be an `𝒪_Y`-module and let `x` be a point of `X` with
 image `y`. Then `x` is weakly associated to `f^*G` if and only if `y` is weakly associated to
 `G`. -/
 @[stacks 0CUU]
-theorem isWeaklyAssociatedPoint_modulePullback_iff (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (x : points B S hS X.obj) :
-    IsWeaklyAssociatedPoint B S hS X ((modulePullback B S hS f).obj G) x ↔
-      IsWeaklyAssociatedPoint B S hS Y G (pointsMap B S hS X.obj f.hom x) :=
-  (isWeaklyAssociatedPoint_congr B S hS
-      ((modulePullbackIsoEtaleModulePullback B S hS f hf).app G) x).trans
-    (isWeaklyAssociatedPoint_etaleModulePullback_iff B S hS f hf G x)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_modulePullback_iff (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (x : Stacks.AlgebraicGeometry.Space.points B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.IsWeaklyAssociatedPoint B S hS X ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G) x ↔
+      Stacks.AlgebraicGeometry.Space.IsWeaklyAssociatedPoint B S hS Y G (Stacks.AlgebraicGeometry.Space.pointsMap B S hS X.obj f.hom x) :=
+  (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_congr B S hS
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS f hf).app G) x).trans
+    (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_etaleModulePullback_iff B S hS f hf G x)
 
 /-- **The weakly associated points of an algebraic space étale over another are the inverse
 image of those of the target.** A point `x` of `X` is a weakly associated point of `X` if and
 only if its image under the étale morphism `f : X ⟶ Y` is a weakly associated point of `Y`. -/
-theorem mem_weaklyAssociatedPointsOfSpace_iff_of_isEtale (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
-    (x : points B S hS X.obj) :
-    x ∈ weaklyAssociatedPointsOfSpace B S hS X ↔
-      pointsMap B S hS X.obj f.hom x ∈ weaklyAssociatedPointsOfSpace B S hS Y :=
-  (isWeaklyAssociatedPoint_congr B S hS (modulePullbackUnitIso B S hS f).symm x).trans
-    (isWeaklyAssociatedPoint_modulePullback_iff B S hS f hf
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_weaklyAssociatedPointsOfSpace_iff_of_isEtale (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+    (x : Stacks.AlgebraicGeometry.Space.points B S hS X.obj) :
+    x ∈ Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B S hS X ↔
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS X.obj f.hom x ∈ Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B S hS Y :=
+  (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_congr B S hS (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B S hS f).symm x).trans
+    (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_modulePullback_iff B S hS f hf
       (SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y.obj Y.property).O)) x)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)) x)
 
 /-- **The weakly associated points of an algebraic space étale over another, as an equality of
 sets of points.** The set-level form of
 `AlgebraicGeometry.Space.mem_weaklyAssociatedPointsOfSpace_iff_of_isEtale`. -/
-theorem weaklyAssociatedPointsOfSpace_eq_preimage_of_isEtale (f : X ⟶ Y)
-    (hf : IsEtale B S hS f.hom) :
-    weaklyAssociatedPointsOfSpace B S hS X =
-      pointsMap B S hS X.obj f.hom ⁻¹' weaklyAssociatedPointsOfSpace B S hS Y :=
-  Set.ext fun x => mem_weaklyAssociatedPointsOfSpace_iff_of_isEtale B S hS f hf x
+theorem _root_.Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace_eq_preimage_of_isEtale (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom) :
+    Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B S hS X =
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS X.obj f.hom ⁻¹' Stacks.AlgebraicGeometry.Space.weaklyAssociatedPointsOfSpace B S hS Y :=
+  Set.ext fun x => Stacks.AlgebraicGeometry.Space.mem_weaklyAssociatedPointsOfSpace_iff_of_isEtale B S hS f hf x
 
 end AlgebraicGeometry.Space
 

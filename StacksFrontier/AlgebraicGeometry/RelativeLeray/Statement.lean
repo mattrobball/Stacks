@@ -97,7 +97,7 @@ from page two directly. Exactly two things are missing there, and both are Mathl
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u v w
 
@@ -117,11 +117,11 @@ directory's own namespace, and is applied prefix rather than by dot notation. -/
 @[ega "0 11.1.1" "items (e), special case"]
 def AbutsTo {C : Type v} [Category.{w} C] [Abelian C] {r₀ : ℤ}
     (E : CohomologicalSpectralSequence C r₀) (H : ℤ → C) : Prop :=
-  (∀ p q : ℤ, E.HasPageInfinityAt (p, q)) ∧
+  (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))) ∧
     ∃ (F : ∀ n : ℤ, ℤ → Subobject (H n)) (hF : ∀ n : ℤ, Antitone (F n)),
       (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
       ∀ p q : ℤ, Nonempty
-        (E.pageInfinity (p, q) ≅
+        ((CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
           cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
             (hF (p + q) (by omega))))
 
@@ -130,23 +130,23 @@ structure FirstQuadrantAbutsTo
     {A : Type*} [Category A] [Abelian A]
     (E : E₂CohomologicalSpectralSequenceNat A) (H : ℕ → A) where
   /-- The spectral sequence stabilizes at every bidegree. -/
-  hasPageInfinityAt (p q : ℕ) : E.HasPageInfinityAt (p, q)
+  hasPageInfinityAt (p q : ℕ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))
   /-- The filtration of the abutment in each total degree. -/
   filtration (n : ℕ) : FilteredObject A ℤᵒᵖ
   /-- The underlying object of the filtration is the asserted abutment. -/
   abutmentIso (n : ℕ) : (filtration n).X ≅ H n
   /-- The filtration of every abutment object is finite. -/
-  isFinite (n : ℕ) : Filtration.IsFinite (filtration n).filtration
+  isFinite (n : ℕ) : CategoryTheory.Filtration.IsFinite (filtration n).filtration
   /-- In total degree `n`, the zeroth filtration step is the whole abutment. -/
   isTop (n : ℕ) :
-    (filtration n).filtration.subobject (op (0 : ℤ)) = ⊤
+    (CategoryTheory.Filtration.subobject (filtration n).filtration (op (0 : ℤ))) = ⊤
   /-- In total degree `n`, the `(n + 1)`-st filtration step is zero. -/
   isBot (n : ℕ) :
-    (filtration n).filtration.subobject (op ((n : ℤ) + 1)) = ⊥
+    (CategoryTheory.Filtration.subobject (filtration n).filtration (op ((n : ℤ) + 1))) = ⊥
   /-- The infinity term is the corresponding associated graded object. -/
   gradedIso (p q : ℕ) :
-    E.pageInfinity (p, q) ≅
-      (FilteredObject.gr (p : ℤ)).obj (filtration (p + q))
+    (CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr (p : ℤ)).obj (filtration (p + q))
 
 /-- A functorial finite filtered abutment for a first-quadrant cohomological spectral
 sequence. Naturality of `gradedIso` identifies the associated-graded map with the
@@ -160,23 +160,23 @@ structure FunctorialFirstQuadrantAbutsTo
   /-- The underlying object is naturally the asserted abutment. -/
   abutmentIso (n : ℕ) : filtration n ⋙ FilteredObject.forget ≅ H n
   /-- Every abutment filtration is finite. -/
-  isFinite (K : D) (n : ℕ) : Filtration.IsFinite ((filtration n).obj K).filtration
+  isFinite (K : D) (n : ℕ) : CategoryTheory.Filtration.IsFinite ((filtration n).obj K).filtration
   /-- In total degree `n`, the zeroth step is the whole abutment. -/
   isTop (K : D) (n : ℕ) :
-    ((filtration n).obj K).filtration.subobject (op (0 : ℤ)) = ⊤
+    (CategoryTheory.Filtration.subobject ((filtration n).obj K).filtration (op (0 : ℤ))) = ⊤
   /-- In total degree `n`, the `(n + 1)`-st step is zero. -/
   isBot (K : D) (n : ℕ) :
-    ((filtration n).obj K).filtration.subobject (op ((n : ℤ) + 1)) = ⊥
+    (CategoryTheory.Filtration.subobject ((filtration n).obj K).filtration (op ((n : ℤ) + 1))) = ⊥
   /-- The infinity term is the corresponding associated graded object. -/
   gradedIso (K : D) (p q : ℕ) :
-    (E.obj K).pageInfinity (p, q) ≅
-      (FilteredObject.gr (p : ℤ)).obj ((filtration (p + q)).obj K)
+    (CategoryTheory.SpectralSequence.pageInfinity (E.obj K) (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr (p : ℤ)).obj ((filtration (p + q)).obj K)
   /-- Compatibility with the actual maps on the infinity page. -/
   gradedIso_naturality {K L : D} (φ : K ⟶ L) (p q : ℕ) :
-    SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q) ≫
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q) ≫
         (gradedIso L p q).hom =
       (gradedIso K p q).hom ≫
-        (FilteredObject.gr (p : ℤ)).map ((filtration (p + q)).map φ)
+        (CategoryTheory.FilteredObject.gr (p : ℤ)).map ((filtration (p + q)).map φ)
 
 /-- The filtered abutment at an individual object of the parameter category. -/
 noncomputable def FunctorialFirstQuadrantAbutsTo.obj
@@ -204,22 +204,22 @@ structure FunctorialRightHalfPlaneAbutsTo
   /-- The underlying object is naturally the asserted abutment. -/
   abutmentIso (n : ℤ) : filtration n ⋙ FilteredObject.forget ≅ H n
   /-- Every abutment filtration is finite. -/
-  isFinite (K : D) (n : ℤ) : Filtration.IsFinite ((filtration n).obj K).filtration
+  isFinite (K : D) (n : ℤ) : CategoryTheory.Filtration.IsFinite ((filtration n).obj K).filtration
   /-- The zeroth filtration step is the whole abutment. -/
   isTop (K : D) (n : ℤ) :
-    ((filtration n).obj K).filtration.subobject (op (0 : ℤ)) = ⊤
+    (CategoryTheory.Filtration.subobject ((filtration n).obj K).filtration (op (0 : ℤ))) = ⊤
   /-- Objectwise convergence in the standard finite-filtration sense. -/
   abutsTo (K : D) : AbutsTo (E.obj K) (fun n => (H n).obj K)
   /-- The infinity term is the corresponding associated graded object. -/
   gradedIso (K : D) (p q : ℤ) :
-    (E.obj K).pageInfinity (p, q) ≅
-      (FilteredObject.gr p).obj ((filtration (p + q)).obj K)
+    (CategoryTheory.SpectralSequence.pageInfinity (E.obj K) (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr p).obj ((filtration (p + q)).obj K)
   /-- Compatibility with the actual maps on the infinity page. -/
   gradedIso_naturality {K L : D} (φ : K ⟶ L) (p q : ℤ) :
-    SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q) ≫
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q) ≫
         (gradedIso L p q).hom =
       (gradedIso K p q).hom ≫
-        (FilteredObject.gr p).map ((filtration (p + q)).map φ)
+        (CategoryTheory.FilteredObject.gr p).map ((filtration (p + q)).map φ)
 
 section Data
 

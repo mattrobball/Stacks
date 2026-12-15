@@ -169,7 +169,7 @@ open Stacks.AmpleFiniteAvoidance (nvLocus)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 open Stacks.TensorPowerTrivialize (resTop)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection integerGrading)
 open Stacks.NonvanishingLocusRestrict (nonvanishingLocusOn)
 open Stacks.SectionRingProjMorphism.Theta (projTheta)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
@@ -259,7 +259,7 @@ This is the first claim of Stacks Tag 01QI
 `Stacks.AlgebraicGeometry.ProjChartFullGraded.GradedSections.glued`, the two morphisms being
 identified by `Stacks.SectionRingGluedComparison.ι_comp_projHomOfIsAmple_eq_glued`. -/
 theorem glued_preimage_whereInvertible (hL : Stacks.Ample.IsAmple X L) :
-    (canonicalSections L).glued ⁻¹ᵁ whereInvertible (grading L) 1 = ⊤ := by
+    (canonicalSections L).glued ⁻¹ᵁ whereInvertible (AmpleFiniteAvoidance.grading L) 1 = ⊤ := by
   rw [← Stacks.SectionRingGluedComparison.ι_comp_projHomOfIsAmple_eq_glued L hL,
     Scheme.Hom.comp_preimage,
     Stacks.SectionRingProjGoodOpen.projHomOfIsAmple_preimage_whereInvertible L hL]
@@ -267,17 +267,17 @@ theorem glued_preimage_whereInvertible (hL : Stacks.Ample.IsAmple X L) :
 
 /-- **The factorisation of `f` through the good open `W₁`.** -/
 def gluedToGood (hL : Stacks.Ample.IsAmple X L) :
-    (canonicalSections L).coveringOpen.toScheme ⟶ (whereInvertible (grading L) 1).toScheme :=
-  IsOpenImmersion.lift (whereInvertible (grading L) 1).ι (canonicalSections L).glued (by
+    (canonicalSections L).coveringOpen.toScheme ⟶ (whereInvertible (AmpleFiniteAvoidance.grading L) 1).toScheme :=
+  IsOpenImmersion.lift (whereInvertible (AmpleFiniteAvoidance.grading L) 1).ι (canonicalSections L).glued (by
     rw [Scheme.Opens.range_ι]
     rintro y ⟨z, rfl⟩
-    have hz : z ∈ (canonicalSections L).glued ⁻¹ᵁ whereInvertible (grading L) 1 := by
+    have hz : z ∈ (canonicalSections L).glued ⁻¹ᵁ whereInvertible (AmpleFiniteAvoidance.grading L) 1 := by
       rw [glued_preimage_whereInvertible L hL]; trivial
     exact hz)
 
 /-- The factorisation is one: `gluedToGood ≫ W₁.ι = f`. -/
 theorem gluedToGood_fac (hL : Stacks.Ample.IsAmple X L) :
-    gluedToGood L hL ≫ (whereInvertible (grading L) 1).ι = (canonicalSections L).glued :=
+    gluedToGood L hL ≫ (whereInvertible (AmpleFiniteAvoidance.grading L) 1).ι = (canonicalSections L).glued :=
   IsOpenImmersion.lift_fac _ _ _
 
 /-! ### Both sides of `θ_n` are invertible -/
@@ -286,10 +286,10 @@ theorem gluedToGood_fac (hL : Stacks.Ample.IsAmple X L) :
 of Stacks Tag 01MU's goodness of `W₁`
 (`Stacks.AlgebraicGeometry.GoodOpenClose.isGoodOpen_whereInvertible`) at `d = 1`. -/
 instance isInvertibleModule_restrict_whereInvertible (n : ℤ) :
-    Stacks.Ample.IsInvertibleModule (whereInvertible (grading L) 1).toScheme
-      ((Scheme.Modules.pullback (whereInvertible (grading L) 1).ι).obj (twistM (grading L) n)) := by
+    Stacks.Ample.IsInvertibleModule (whereInvertible (AmpleFiniteAvoidance.grading L) 1).toScheme
+      ((Scheme.Modules.pullback (whereInvertible (AmpleFiniteAvoidance.grading L) 1).ι).obj (twistM (AmpleFiniteAvoidance.grading L) n)) := by
   have h := (Stacks.AlgebraicGeometry.GoodOpenClose.isGoodOpen_whereInvertible
-    (grading L) 1).1 n
+    (AmpleFiniteAvoidance.grading L) 1).1 n
   rw [Nat.cast_one, one_mul] at h
   exact h
 
@@ -299,15 +299,15 @@ what lets `f` be read as a morphism into `W₁`; the pullback of an invertible m
 by Stacks Tag 0B8L. -/
 theorem isInvertibleModule_pullback_twistM (hL : Stacks.Ample.IsAmple X L) (n : ℤ) :
     Stacks.Ample.IsInvertibleModule (canonicalSections L).coveringOpen.toScheme
-      ((Scheme.Modules.pullback (canonicalSections L).glued).obj (twistM (grading L) n)) :=
+      ((Scheme.Modules.pullback (canonicalSections L).glued).obj (twistM (AmpleFiniteAvoidance.grading L) n)) :=
   let : Stacks.Ample.IsInvertibleModule (canonicalSections L).coveringOpen.toScheme
-      ((Scheme.Modules.pullback (whereInvertible (grading L) 1).ι ⋙
-        Scheme.Modules.pullback (gluedToGood L hL)).obj (twistM (grading L) n)) :=
+      ((Scheme.Modules.pullback (whereInvertible (AmpleFiniteAvoidance.grading L) 1).ι ⋙
+        Scheme.Modules.pullback (gluedToGood L hL)).obj (twistM (AmpleFiniteAvoidance.grading L) n)) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback (gluedToGood L hL) _
   Stacks.AlgebraicGeometry.ProjAmpleTwist.isInvertibleModule_of_iso
     ((Scheme.Modules.pullbackComp (gluedToGood L hL)
-        (whereInvertible (grading L) 1).ι).app (twistM (grading L) n) ≪≫
-      (Scheme.Modules.pullbackCongr (gluedToGood_fac L hL)).app (twistM (grading L) n))
+        (whereInvertible (AmpleFiniteAvoidance.grading L) 1).ι).app (twistM (AmpleFiniteAvoidance.grading L) n) ≪≫
+      (Scheme.Modules.pullbackCongr (gluedToGood_fac L hL)).app (twistM (AmpleFiniteAvoidance.grading L) n))
 
 /-- **The target of `θ_n` is invertible: `L^{⊗ n}|_{U(ψ)}` is an invertible
 `𝒪_{U(ψ)}`-module**, for every `n : ℤ`. -/
@@ -329,14 +329,14 @@ modules on a scheme is an isomorphism
 trivialisations of the two sides it is multiplication by a section of the structure sheaf, and
 local surjectivity makes that section a unit. -/
 theorem isIso_theta_app_of_epi (hL : Stacks.Ample.IsAmple X L) (n : ℤ)
-    (h : Epi ((theta (grading L) (canonicalSections L)).app n)) :
-    IsIso ((theta (grading L) (canonicalSections L)).app n) :=
+    (h : Epi ((theta (AmpleFiniteAvoidance.grading L) (canonicalSections L)).app n)) :
+    IsIso ((theta (AmpleFiniteAvoidance.grading L) (canonicalSections L)).app n) :=
   have : Stacks.Ample.IsInvertibleModule (canonicalSections L).coveringOpen.toScheme
       ((Stacks.Conormal.gradedPullback (canonicalSections L).glued
-        (Stacks.AlgebraicGeometry.ProjConeTwist.integerTwistAlgebra (grading L))).piece n) :=
+        (Stacks.AlgebraicGeometry.ProjConeTwist.integerTwistAlgebra (AmpleFiniteAvoidance.grading L))).piece n) :=
     isInvertibleModule_pullback_twistM L hL n
   have : Stacks.Ample.IsInvertibleModule (canonicalSections L).coveringOpen.toScheme
-      ((Stacks.AlgebraicGeometry.ProjChartGradedThetaBuild.laurentRestrict (grading L)
+      ((Stacks.AlgebraicGeometry.ProjChartGradedThetaBuild.laurentRestrict (AmpleFiniteAvoidance.grading L)
         (canonicalSections L)).piece n) :=
     isInvertibleModule_laurentPiece L n
   Stacks.AlgebraicGeometry.ProjTwistMono.isIso_of_epi_of_isInvertible _ h
@@ -384,13 +384,13 @@ theorem epi_projTheta_app {n : ℕ}
     (h : ∀ x : X, ∃ a : powSections L n, x ∈ nvLocus L a) :
     Epi ((projTheta L).app (n : ℤ)) := by
   have : Stacks.Ample.IsInvertibleModule (canonicalSections L).coveringOpen.toScheme
-      ((laurentRestrict (grading L) (canonicalSections L)).piece (n : ℤ)) :=
+      ((laurentRestrict (AmpleFiniteAvoidance.grading L) (canonicalSections L)).piece (n : ℤ)) :=
     isInvertibleModule_laurentPiece L (n : ℤ)
   refine Stacks.VeryAmpleGlue.epi_of_forall_mem_nonvanishingLocusOn _ fun z => ?_
   obtain ⟨a, ha⟩ := h ((canonicalSections L).coveringOpen.ι.base z)
-  refine ⟨⊤, Scheme.Modules.pullbackSection (canonicalSections L).glued
-      (twistM (grading L) (n : ℤ)) ⊤ ⊤ (fun _ _ => trivial)
-      (degreeSection (grading L) n
+  refine ⟨⊤, AlgebraicGeometry.Scheme.Modules.pullbackSection (canonicalSections L).glued
+      (twistM (AmpleFiniteAvoidance.grading L) (n : ℤ)) ⊤ ⊤ (fun _ _ => trivial)
+      (degreeSection (AmpleFiniteAvoidance.grading L) n
         ⟨DirectSum.of (powSections L) n a, Stacks.ExternalGrading.of_mem_summand n a⟩), ?_⟩
   have hv := Stacks.SectionRingProjMorphism.Theta.projTheta_app_top_degreeSection L n
     (Stacks.ExternalGrading.of_mem_summand n a)
@@ -441,8 +441,8 @@ ampleness enters: `q = max n₀ 1 + n⁻` and `p = q + n` are then both admissib
 `Stacks.SectionRingChartMap.nvOpen_mul` is `X_{cb} = X_c ∩ X_b`, which gives both the membership of
 the point and the containment `X_{cb} ≤ X_{c²}`. -/
 theorem exists_chartSection_nonvanishing (hL : Stacks.Ample.IsAmple X L) (n : ℤ) (x : X) :
-    ∃ (d : ℕ) (hd : 0 < d) (f : Stacks.GradedSections.sectionRing L) (hf : f ∈ grading L d)
-      (y : gradedPiece (grading L) (integerGrading (grading L)) f n),
+    ∃ (d : ℕ) (hd : 0 < d) (f : Stacks.GradedSections.sectionRing L) (hf : f ∈ AmpleFiniteAvoidance.grading L d)
+      (y : gradedPiece (AmpleFiniteAvoidance.grading L) (integerGrading (AmpleFiniteAvoidance.grading L)) f n),
       x ∈ (canonicalSections L).chartOpen f ∧
         ((canonicalSections L).chartOpen f : Set X) ⊆
           nonvanishingLocusOn (tensorPowerModule X L n) ((canonicalSections L).chartOpen f)
@@ -466,13 +466,13 @@ theorem exists_chartSection_nonvanishing (hL : Stacks.Ample.IsAmple X L) (n : �
       (Stacks.ExternalGrading.of_mem_summand (p + q) _) hd).trans
       (Stacks.SectionRingGluedComparison.nonvanishingOpen_canonicalSections_of L (p + q) _ _)
   have hnum : DirectSum.of (powSections L) (p + p) (Stacks.GradedSections.mul c c)
-      ∈ grading L (p + p) := Stacks.ExternalGrading.of_mem_summand (p + p) _
+      ∈ AmpleFiniteAvoidance.grading L (p + p) := Stacks.ExternalGrading.of_mem_summand (p + p) _
   have he : (((1 * (p + q) : ℕ) : ℤ)) + n = ((p + p : ℕ) : ℤ) := by push_cast; omega
   refine ⟨⟨LocalizedModule.mk
       (DirectSum.of (powSections L) (p + p) (Stacks.GradedSections.mul c c))
       (⟨DirectSum.of (powSections L) (p + q) (Stacks.GradedSections.mul c b) ^ 1, ⟨1, rfl⟩⟩ :
         Submonoid.powers _),
-    Stacks.GradedLocalization.mk_mem_gradedPiece (grading L) _
+    Stacks.GradedLocalization.mk_mem_gradedPiece (AmpleFiniteAvoidance.grading L) _
       (Stacks.ExternalGrading.of_mem_summand (p + q) (Stacks.GradedSections.mul c b)) (by
         rw [show n + (1 : ℕ) • ((p + q : ℕ) : ℤ) = ((p + p : ℕ) : ℤ) from by
           rw [nsmul_eq_mul]; push_cast; omega]

@@ -74,22 +74,22 @@ variable {X : Scheme.{u}} (x : X) {F : X.Modules} (a : F ⟶ unitModule X)
 /-- The stalk map at `x` of a morphism of modules into `𝒪_X`, as a linear map into the local
 ring `𝒪_{X,x}`: the stalk map of `AlgebraicGeometry.stalkLinearMap`, followed by the comparison
 `Stacks.Ample.unitStalkEquiv` of the stalk of `𝒪_X` as a module over itself with `𝒪_{X,x}`. -/
-def unitStalkLinearMap : F.presheaf.stalk x →ₗ[X.presheaf.stalk x] X.presheaf.stalk x :=
-  (unitStalkEquiv X x).toLinearMap.comp (stalkLinearMap F (unitModule X) a x)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap : F.presheaf.stalk x →ₗ[X.presheaf.stalk x] X.presheaf.stalk x :=
+  (unitStalkEquiv X x).toLinearMap.comp (Stacks.Root.AlgebraicGeometry.stalkLinearMap F (unitModule X) a x)
 
 /-- The stalk map into the local ring sends the germ of a section to the germ of its image. -/
-theorem unitStalkLinearMap_germ (U : X.Opens) (hx : x ∈ U) (m : F.presheaf.obj (op U)) :
-    unitStalkLinearMap x a (F.presheaf.germ U x hx m) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap_germ (U : X.Opens) (hx : x ∈ U) (m : F.presheaf.obj (op U)) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x a (F.presheaf.germ U x hx m) =
       X.presheaf.germ U x hx (show Γ(X, U) from a.val.app (op U) m) :=
-  (congrArg (unitStalkEquiv X x) (stalkLinearMap_germ F (unitModule X) a U x hx m)).trans
+  (congrArg (unitStalkEquiv X x) (Stacks.AlgebraicGeometry.stalkLinearMap_germ F (unitModule X) a U x hx m)).trans
     (unitStalkFun_germ X x U hx _)
 
 /-- The image of the stalk map into the local ring is the image of the stalk map of `a` pushed
 forward along the comparison with the local ring. -/
-theorem range_unitStalkLinearMap :
-    LinearMap.range (unitStalkLinearMap x a) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.range_unitStalkLinearMap :
+    LinearMap.range (Stacks.AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x a) =
       Submodule.map (unitStalkEquiv X x).toLinearMap
-        (LinearMap.range (stalkLinearMap F (unitModule X) a x)) :=
+        (LinearMap.range (Stacks.Root.AlgebraicGeometry.stalkLinearMap F (unitModule X) a x)) :=
   LinearMap.range_comp _ _
 
 end AlgebraicGeometry.Scheme.Modules
@@ -105,17 +105,17 @@ theorem sheafMultiplicity_cokernel_unit {X : Scheme.{u}} {F : X.Modules}
     sheafMultiplicity (cokernel a) x =
       (Module.length (X.presheaf.stalk x)
         (X.presheaf.stalk x ⧸
-          LinearMap.range (Scheme.Modules.unitStalkLinearMap x a))).toNat := by
+          LinearMap.range (AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x a))).toNat := by
   rw [sheafMultiplicity_cokernel]
   exact congrArg (fun n : ℕ∞ => (n.toNat : ℤ))
     (LinearEquiv.length_eq (Submodule.Quotient.equiv _ _ (unitStalkEquiv X x)
-      (Scheme.Modules.range_unitStalkLinearMap x a).symm))
+      (AlgebraicGeometry.Scheme.Modules.range_unitStalkLinearMap x a).symm))
 
 end Stacks.Chow
 
 namespace AlgebraicGeometry
 
-variable (X : Scheme.{u}) (L : X.Modules) (s : MeromorphicSection X.sheaf L) (x : X)
+variable (X : Scheme.{u}) (L : X.Modules) (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf L) (x : X)
 
 /-- **The stalk of the ideal of denominators.** An element of the local ring `𝒪_{X,x}` comes
 from the stalk of the ideal of denominators of `s` exactly when it is the germ of a denominator
@@ -125,35 +125,35 @@ section of `L`.
 This is the stalk form of the denominator rule
 `AlgebraicGeometry.exists_denominatorIdeal_inclusion_app_eq_iff` of Stacks 02P0: every element
 of a stalk is a germ, and the stalk map sends germs to germs. -/
-theorem exists_unitStalkLinearMap_denominatorIdealι_eq_iff (r : X.presheaf.stalk x) :
-    (∃ m, Scheme.Modules.unitStalkLinearMap x (denominatorIdealι X L s) m = r) ↔
+theorem _root_.Stacks.AlgebraicGeometry.exists_unitStalkLinearMap_denominatorIdealι_eq_iff (r : X.presheaf.stalk x) :
+    (∃ m, Stacks.AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x (Stacks.AlgebraicGeometry.denominatorIdealι X L s) m = r) ↔
       ∃ (V : X.Opens) (hx : x ∈ V) (f : Γ(X, V)),
         X.presheaf.germ V x hx f = r ∧
           ∃ t : L.val.obj (op V),
-            (meromorphicSectionMul X L s).val.app (op V) (show Γ(unitModule X, V) from f) =
-              (toMeromorphicSectionSheafAsModule X L).val.app (op V) t := by
+            (Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op V) (show Γ(unitModule X, V) from f) =
+              (Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V) t := by
   constructor
   · rintro ⟨m, hm⟩
     obtain ⟨V, hx, d, rfl⟩ :=
-      TopCat.Presheaf.exists_germ_eq (Scheme.Modules.presheaf (denominatorIdeal X L s)) m
-    refine ⟨V, hx, (denominatorIdealι X L s).val.app (op V) d, ?_, ?_⟩
-    · exact (Scheme.Modules.unitStalkLinearMap_germ x _ V hx d).symm.trans hm
-    · exact (exists_denominatorIdeal_inclusion_app_eq_iff X L s V _).mp ⟨d, rfl⟩
+      TopCat.Presheaf.exists_germ_eq (Scheme.Modules.presheaf (Stacks.AlgebraicGeometry.denominatorIdeal X L s)) m
+    refine ⟨V, hx, (Stacks.AlgebraicGeometry.denominatorIdealι X L s).val.app (op V) d, ?_, ?_⟩
+    · exact (Stacks.AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap_germ x _ V hx d).symm.trans hm
+    · exact (Stacks.AlgebraicGeometry.exists_denominatorIdeal_inclusion_app_eq_iff X L s V _).mp ⟨d, rfl⟩
   · rintro ⟨V, hx, f, hf, t, ht⟩
-    obtain ⟨d, hd⟩ := (exists_denominatorIdeal_inclusion_app_eq_iff X L s V f).mpr ⟨t, ht⟩
-    exact ⟨(Scheme.Modules.presheaf (denominatorIdeal X L s)).germ V x hx d,
-      (Scheme.Modules.unitStalkLinearMap_germ x _ V hx d).trans
+    obtain ⟨d, hd⟩ := (Stacks.AlgebraicGeometry.exists_denominatorIdeal_inclusion_app_eq_iff X L s V f).mpr ⟨t, ht⟩
+    exact ⟨(Scheme.Modules.presheaf (Stacks.AlgebraicGeometry.denominatorIdeal X L s)).germ V x hx d,
+      (Stacks.AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap_germ x _ V hx d).trans
         ((congrArg (X.presheaf.germ V x hx) hd).trans hf)⟩
 
 /-- **The stalk of the ideal of denominators, as a subset of the local ring.** It is the set of
 germs at `x` of the denominators of `s` on the open neighbourhoods of `x`. -/
-theorem range_unitStalkLinearMap_denominatorIdealι :
-    Set.range (Scheme.Modules.unitStalkLinearMap x (denominatorIdealι X L s)) =
+theorem _root_.Stacks.AlgebraicGeometry.range_unitStalkLinearMap_denominatorIdealι :
+    Set.range (Stacks.AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x (Stacks.AlgebraicGeometry.denominatorIdealι X L s)) =
       {r | ∃ (V : X.Opens) (hx : x ∈ V) (f : Γ(X, V)),
         X.presheaf.germ V x hx f = r ∧
           ∃ t : L.val.obj (op V),
-            (meromorphicSectionMul X L s).val.app (op V) (show Γ(unitModule X, V) from f) =
-              (toMeromorphicSectionSheafAsModule X L).val.app (op V) t} :=
-  Set.ext fun r => exists_unitStalkLinearMap_denominatorIdealι_eq_iff X L s x r
+            (Stacks.AlgebraicGeometry.meromorphicSectionMul X L s).val.app (op V) (show Γ(unitModule X, V) from f) =
+              (Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L).val.app (op V) t} :=
+  Set.ext fun r => Stacks.AlgebraicGeometry.exists_unitStalkLinearMap_denominatorIdealι_eq_iff X L s x r
 
 end AlgebraicGeometry

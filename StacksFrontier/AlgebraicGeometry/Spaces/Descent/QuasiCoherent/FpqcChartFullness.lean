@@ -131,25 +131,27 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 0419](https://stacks.math.columbia.edu/tag/0419)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ W) (g : Z ⟶ W) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### One step taken in an arbitrary category
 
@@ -782,7 +784,7 @@ abbrev ReprFpqcHomSurjective : Prop :=
     IsFpqcCovering B S hS (fun j => yoneda.map (g j)) →
     ∀ {M N : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS U).obj
         (representedAlgebraicSpace B S hS U).property},
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
       ∀ w : ∀ j, (modulePullback B S hS (reprSpaceMap B S hS (g j))).obj M ⟶
         (modulePullback B S hS (reprSpaceMap B S hS (g j))).obj N,
       IsPairwiseCompatible B S hS (fun j => representedAlgebraicSpace B S hS (T j))
@@ -815,8 +817,8 @@ theorem exists_modulePullback_map_eq_of_isFpqcCovering
     (f : ∀ i, Xi i ⟶ X) (hf : IsFpqcCovering B S hS fun i => (f i).hom)
     {M N : Modules.{u, u} B S hS X.obj X.property}
     (w : ∀ i, (modulePullback B S hS (f i)).obj M ⟶ (modulePullback B S hS (f i)).obj N)
-    (hw : IsPairwiseCompatible B S hS Xi f w) (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) :
+    (hw : IsPairwiseCompatible B S hS Xi f w) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     ∃ φ : M ⟶ N, ∀ i, (modulePullback B S hS (f i)).map φ = w i := by
   classical
   obtain ⟨U, a₀, hsurj, hetale⟩ := X.property.exists_atlas
@@ -873,3 +875,4 @@ end Reduction
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

@@ -61,11 +61,13 @@ separable degrees along compatible ring equivalences of the base and the top fie
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The separable degree of a field extension is unchanged when the base field is replaced by an
 isomorphic one with a compatible structure map. -/
@@ -117,7 +119,7 @@ private lemma finSepDegree_eq_of_compatible_fieldEquiv
 /-- Precomposing with a preimmersion does not change the separable degree of the
 residue-field extension at a point. -/
 private lemma finSepDegree_residueFieldMap_comp_isPreimmersion
-    {X Y Z : Scheme.{u}} (i : Z ⟶ X) (g : X ⟶ Y) [IsPreimmersion i] (z : Z) :
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (g : X ⟶ Y) [AlgebraicGeometry.IsPreimmersion i] (z : Z) :
     letI := ((i ≫ g).residueFieldMap z).hom.toAlgebra
     letI := (g.residueFieldMap (i z)).hom.toAlgebra
     Field.finSepDegree (Y.residueField ((i ≫ g) z)) (Z.residueField z) =
@@ -131,14 +133,14 @@ private lemma finSepDegree_residueFieldMap_comp_isPreimmersion
       (isIso_residueFieldMap_of_isPreimmersion i z))
   refine finSepDegree_eq_of_compatible_fieldEquiv (RingEquiv.refl _) e'.symm fun a => ?_
   change e'.symm (((i ≫ g).residueFieldMap z).hom a) = (g.residueFieldMap (i z)).hom a
-  rw [Scheme.residueFieldMap_comp]
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact e'.symm_apply_apply _
 
 /-- The summand of `AlgebraicGeometry.separableDegreeWeightedFiberSum` at a point `x` of the
 source: the weight at `x` times the separable degree of the residue-field extension at `x`
 when `x` lies in the fibre over `y`, and zero otherwise. -/
 noncomputable def separableDegreeWeightedFiberTerm
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) (x : X) : ℤ := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) (x : X) : ℤ := by
   classical
   exact if f x = y then
       letI := (f.residueFieldMap x).hom.toAlgebra
@@ -148,7 +150,7 @@ noncomputable def separableDegreeWeightedFiberTerm
 /-- At a point of the fibre the term of a weighted fibre sum is the weight times the separable
 degree of the residue-field extension. -/
 lemma separableDegreeWeightedFiberTerm_of_mem_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) {y : Y} {x : X} (hxy : f x = y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) {y : Y} {x : X} (hxy : f x = y) :
     separableDegreeWeightedFiberTerm f w y x =
       letI := (f.residueFieldMap x).hom.toAlgebra
       w x * (Field.finSepDegree (Y.residueField (f x)) (X.residueField x) : ℤ) :=
@@ -156,38 +158,38 @@ lemma separableDegreeWeightedFiberTerm_of_mem_fiber
 
 /-- Off the fibre the term of a weighted fibre sum vanishes. -/
 lemma separableDegreeWeightedFiberTerm_of_notMem_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) {y : Y} {x : X} (hxy : f x ≠ y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) {y : Y} {x : X} (hxy : f x ≠ y) :
     separableDegreeWeightedFiberTerm f w y x = 0 :=
   ite_eq_right hxy
 
 /-- The weighted fibre sum is the unconditional sum of its terms. -/
 lemma separableDegreeWeightedFiberSum_eq_finsum_term
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) :
     separableDegreeWeightedFiberSum f w y = ∑ᶠ x : X, separableDegreeWeightedFiberTerm f w y x :=
   rfl
 
 /-- The term of a weighted fibre sum is unchanged by restricting the source along a
 preimmersion — in particular along an open or a closed immersion. -/
 lemma separableDegreeWeightedFiberTerm_comp_isPreimmersion
-    {X Y Z : Scheme.{u}} (i : Z ⟶ X) (g : X ⟶ Y) [IsPreimmersion i]
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (g : X ⟶ Y) [AlgebraicGeometry.IsPreimmersion i]
     (w : X → ℤ) (y : Y) (z : Z) :
     separableDegreeWeightedFiberTerm (i ≫ g) (w ∘ i) y z =
       separableDegreeWeightedFiberTerm g w y (i z) := by
   by_cases h : g (i z) = y
   · subst y
-    have hp := Scheme.Hom.comp_apply i g z
+    have hp := AlgebraicGeometry.Scheme.Hom.comp_apply i g z
     cases hp
-    simp only [separableDegreeWeightedFiberTerm, Function.comp_apply, Scheme.Hom.comp_apply,
+    simp only [separableDegreeWeightedFiberTerm, Function.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply,
       reduceIte]
     rw [finSepDegree_residueFieldMap_comp_isPreimmersion i g z]
   · rw [separableDegreeWeightedFiberTerm_of_notMem_fiber g w h,
       separableDegreeWeightedFiberTerm_of_notMem_fiber (i ≫ g) (w ∘ i)
-        (by simpa only [Scheme.Hom.comp_apply] using h)]
+        (by simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using h)]
 
 /-- Summing the terms of a weighted fibre sum over an open subscheme gives the weighted fibre
 sum of the restriction to that open subscheme. -/
 lemma finsum_mem_separableDegreeWeightedFiberTerm
-    {P U : Scheme.{u}} (g : P ⟶ U) (D : P.Opens) (w : P → ℤ) (u : U) :
+    {P U : AlgebraicGeometry.Scheme.{u}} (g : P ⟶ U) (D : P.Opens) (w : P → ℤ) (u : U) :
     (∑ᶠ x ∈ (D : Set P), separableDegreeWeightedFiberTerm g w u x) =
       separableDegreeWeightedFiberSum (D.ι ≫ g) (w ∘ D.ι) u := by
   classical
@@ -199,7 +201,7 @@ lemma finsum_mem_separableDegreeWeightedFiberTerm
 /-- The terms of a weighted fibre sum are supported on the fibre, hence have finite support as
 soon as the fibre is finite. -/
 lemma separableDegreeWeightedFiberTerm_hasFiniteSupport
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) (hfinite : (f ⁻¹' {y}).Finite) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) (hfinite : (f ⁻¹' {y}).Finite) :
     Function.HasFiniteSupport (separableDegreeWeightedFiberTerm f w y) := by
   classical
   change (Function.support (separableDegreeWeightedFiberTerm f w y)).Finite
@@ -248,7 +250,7 @@ private lemma finsum_eq_sum_finsum_mem
 restrictions to a finite family of pairwise disjoint opens covering the source, provided the
 terms of the sum have finite support. -/
 lemma separableDegreeWeightedFiberSum_eq_sum_opens_of_hasFiniteSupport
-    {P U : Scheme.{u}} {ι : Type*} [Fintype ι]
+    {P U : AlgebraicGeometry.Scheme.{u}} {ι : Type*} [Fintype ι]
     (π : P ⟶ U) (w : P → ℤ) (D : ι → P.Opens)
     (hdisj : ∀ i j, i ≠ j → Disjoint (D i : Set P) (D j : Set P))
     (hcover : ∀ x : P, ∃ i, x ∈ D i)
@@ -266,7 +268,7 @@ lemma separableDegreeWeightedFiberSum_eq_sum_opens_of_hasFiniteSupport
 /-- The weighted fibre sum of a morphism with finite fibres is the sum of the weighted fibre
 sums of its restrictions to a finite family of pairwise disjoint opens covering the source. -/
 lemma separableDegreeWeightedFiberSum_eq_sum_opens
-    {P U : Scheme.{u}} {ι : Type*} [Fintype ι]
+    {P U : AlgebraicGeometry.Scheme.{u}} {ι : Type*} [Fintype ι]
     (π : P ⟶ U) (w : P → ℤ) (D : ι → P.Opens)
     (hdisj : ∀ i j, i ≠ j → Disjoint (D i : Set P) (D j : Set P))
     (hcover : ∀ x : P, ∃ i, x ∈ D i)
@@ -311,7 +313,7 @@ private lemma finsum_preimage_singleton_eq {α β : Type*}
 
 /-- The weighted fibre sum, written as a sum indexed by the fibre. -/
 lemma separableDegreeWeightedFiberSum_eq_finsum_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) :
     separableDegreeWeightedFiberSum f w y =
       ∑ᶠ x : {x : X // f x = y},
         letI := (f.residueFieldMap x.val).hom.toAlgebra
@@ -335,7 +337,7 @@ lemma separableDegreeWeightedFiberSum_eq_finsum_fiber
 
 /-- The weighted fibre sum, written as a sum indexed by the preimage of a point. -/
 lemma separableDegreeWeightedFiberSum_eq_finsum_preimage
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) :
     separableDegreeWeightedFiberSum f w y =
       ∑ᶠ x : {x : X // x ∈ f ⁻¹' {y}},
         letI := (f.residueFieldMap x.val).hom.toAlgebra
@@ -352,7 +354,7 @@ lemma separableDegreeWeightedFiberSum_eq_finsum_preimage
 /-- On a fibre consisting of a single point with purely inseparable residue-field extension the
 weighted fibre sum is the weight of that point. -/
 lemma separableDegreeWeightedFiberSum_eq_of_fiber_singleton
-    {X Y : Scheme.{u}} (g : X ⟶ Y) (w : X → ℤ) (y : Y) (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (w : X → ℤ) (y : Y) (x : X)
     (hfiber : g ⁻¹' ({y} : Set Y) = {x}) (hxy : g x = y)
     (hpure : ((Y.residueFieldCongr hxy).inv ≫ g.residueFieldMap x).hom.IsPurelyInseparable) :
     separableDegreeWeightedFiberSum g w y = w x := by
@@ -370,7 +372,7 @@ lemma separableDegreeWeightedFiberSum_eq_of_fiber_singleton
 
 /-- The weighted fibre sum over a point with empty fibre vanishes. -/
 lemma separableDegreeWeightedFiberSum_eq_zero_of_fiber_eq_empty
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) (hempty : f ⁻¹' {y} = ∅) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) (hempty : f ⁻¹' {y} = ∅) :
     separableDegreeWeightedFiberSum f w y = 0 := by
   rw [separableDegreeWeightedFiberSum_eq_finsum_term]
   exact finsum_eq_zero_of_forall_eq_zero fun x ↦
@@ -385,7 +387,7 @@ alias module_finite_residueFieldMap := residueField_finite_of_locallyQuasiFinite
 /-- The residue-field extension at a point of a locally quasi-finite morphism has positive
 separable degree. -/
 lemma finSepDegree_residueFieldMap_pos
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f] (x : X) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     0 < Field.finSepDegree (Y.residueField (f x)) (X.residueField x) := by
   let : Algebra (Y.residueField (f x)) (X.residueField x) :=
@@ -396,7 +398,7 @@ lemma finSepDegree_residueFieldMap_pos
 
 /-- Each term of the weighted fibre sum of a nonnegative weight is nonnegative. -/
 lemma separableDegreeWeightedFiberTerm_nonneg
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) (x : X) (hw : ∀ x, 0 ≤ w x) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) (x : X) (hw : ∀ x, 0 ≤ w x) :
     0 ≤ separableDegreeWeightedFiberTerm f w y x := by
   classical
   by_cases h : f x = y
@@ -408,7 +410,7 @@ lemma separableDegreeWeightedFiberTerm_nonneg
 
 /-- The weighted fibre sum of a nonnegative weight is nonnegative. -/
 lemma separableDegreeWeightedFiberSum_nonneg
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (hw : ∀ x, 0 ≤ w x) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (hw : ∀ x, 0 ≤ w x) (y : Y) :
     0 ≤ separableDegreeWeightedFiberSum f w y := by
   rw [separableDegreeWeightedFiberSum_eq_finsum_term]
   exact finsum_nonneg fun x ↦ separableDegreeWeightedFiberTerm_nonneg f w y x hw
@@ -416,7 +418,7 @@ lemma separableDegreeWeightedFiberSum_nonneg
 /-- At a point of the fibre, the term of the weighted fibre sum of a positive weight along a
 locally quasi-finite morphism is positive. -/
 lemma separableDegreeWeightedFiberTerm_pos
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f]
     (w : X → ℤ) (y : Y) (x : X) (hxy : f x = y) (hpos : ∀ x, 0 < w x) :
     0 < separableDegreeWeightedFiberTerm f w y x := by
   classical
@@ -428,7 +430,7 @@ lemma separableDegreeWeightedFiberTerm_pos
 /-- The weighted fibre sum of a positive weight along a locally quasi-finite morphism with
 finite fibres is at least the weight of any point of the fibre. -/
 lemma le_separableDegreeWeightedFiberSum
-    {X Y : Scheme.{u}} (g : X ⟶ Y) [LocallyQuasiFinite g]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite g]
     (w : X → ℤ) (y : Y) (x : X) (hx : g x = y)
     (hfinite : (g ⁻¹' ({y} : Set Y)).Finite) (hpos : ∀ x, 0 < w x) :
     w x ≤ separableDegreeWeightedFiberSum g w y := by
@@ -447,7 +449,7 @@ lemma le_separableDegreeWeightedFiberSum
 /-- The weighted fibre sum of a positive weight along a locally quasi-finite morphism with
 finite fibres is positive over every point of the image. -/
 lemma separableDegreeWeightedFiberSum_pos
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f]
     (hfinite : ∀ y, (f ⁻¹' {y}).Finite) (w : X → ℤ)
     (hpos : ∀ x, 0 < w x) (y : Y) (hne : ∃ x, f x = y) :
     0 < separableDegreeWeightedFiberSum f w y := by
@@ -462,7 +464,7 @@ lemma separableDegreeWeightedFiberSum_pos
 /-- A finite fibre of a locally quasi-finite morphism locally of finite type is enumerated
 bijectively by `Fin n` for some `n`, and all of its points are isolated. -/
 lemma exists_fin_bijective_isolated_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (hfinite : ∀ y, (f ⁻¹' {y}).Finite) (y : Y) :
     ∃ n, ∃ x : Fin n → f.fiber y,
       Function.Bijective x ∧ ∀ i, IsIsolatedPoint (x i) := by
@@ -472,7 +474,7 @@ lemma exists_fin_bijective_isolated_fiber
   let : DiscreteTopology (f.fiber y) :=
     (f.fiberHomeo y).discreteTopology_iff.mpr
       ((_root_.isDiscrete_iff_discreteTopology).mp
-        ((locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mp inferInstance) y))
+        ((AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mp inferInstance) y))
   let e := Fintype.equivFin (f.fiber y)
   refine ⟨Fintype.card (f.fiber y), e.symm, e.symm.bijective, ?_⟩
   intro i
@@ -480,3 +482,4 @@ lemma exists_fin_bijective_isolated_fiber
   exact isOpen_discrete _
 
 end AlgebraicGeometry
+end Stacks

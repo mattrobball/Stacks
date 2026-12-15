@@ -58,7 +58,7 @@ and `pullStd` the statement uses.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry StrictlyPerfect
+open AlgebraicGeometry _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -120,7 +120,7 @@ open Stacks.Cohomology.MixedDerivedTensorOnARingedSpace Stacks.Cohomology.TorAmp
 `f^{-1}𝒪_S`. -/
 theorem exists_isGE_derivedTensor_derivedPullback_of_isRelativelyPerfect
     {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace X]
-    [Flat f] [LocallyOfFinitePresentation f] (E : DStd X) (hE : f.IsRelativelyPerfect E) :
+    [Flat f] [LocallyOfFinitePresentation f] (E : DStd X) (hE : (AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f E)) :
     ∃ a : ℤ, ∀ (N : DStd S) (m : ℤ), N.IsGE m →
       (((derivedTensor X.sheaf).obj E).obj ((pullStd f).obj N)).IsGE (m + a) := by
   have : CompactSpace (RingedSpace.inverseImage S.toRingedSpace f.base).carrier :=

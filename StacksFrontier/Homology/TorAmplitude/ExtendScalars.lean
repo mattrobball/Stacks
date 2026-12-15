@@ -40,7 +40,8 @@ functor placing a module in degree zero
 * [Stacks Project, Tag 066M](https://stacks.math.columbia.edu/tag/066M)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace StacksDraft.TorAmplitude
@@ -139,3 +140,4 @@ public theorem hasTorDimensionLE_extendScalars_of_flat {A B : Type u} [CommRing 
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

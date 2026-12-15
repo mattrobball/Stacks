@@ -61,13 +61,13 @@ variable {S X Z : Scheme.{u}} {f : X ⟶ S} {i : Z ⟶ X}
 theorem isIso_pullback_ι_blowupFormsMap_of_etale {Y : Scheme.{u}} (b : Y ⟶ X) (V : Y.Opens)
     [Etale (V.ι ≫ b)] (a : ℤ) :
     IsIso ((Scheme.Modules.pullback V.ι).map
-      (relativeDifferentialFormsMap b f (b ≫ f) (𝟙 S) (by simp) a)) := by
-  have h := relativeDifferentialFormsMap_comp b V.ι f (b ≫ f) (V.ι ≫ b ≫ f) (𝟙 S) (𝟙 S) (𝟙 S)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap b f (b ≫ f) (𝟙 S) (by simp) a)) := by
+  have h := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp b V.ι f (b ≫ f) (V.ι ≫ b ≫ f) (𝟙 S) (𝟙 S) (𝟙 S)
     (by simp) (by simp) (by simp) a
-  have h1 : IsIso (relativeDifferentialFormsMap (V.ι ≫ b) f (V.ι ≫ b ≫ f) (𝟙 S) (by simp) a) :=
-    isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
-  have h2 : IsIso (relativeDifferentialFormsMap V.ι (b ≫ f) (V.ι ≫ b ≫ f) (𝟙 S) (by simp) a) :=
-    isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
+  have h1 : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (V.ι ≫ b) f (V.ι ≫ b ≫ f) (𝟙 S) (by simp) a) :=
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
+  have h2 : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap V.ι (b ≫ f) (V.ι ≫ b ≫ f) (𝟙 S) (by simp) a) :=
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _ _ _
   rw [h, isIso_comp_left_iff, isIso_comp_right_iff] at h1
   exact h1
 
@@ -77,8 +77,8 @@ variable (c : BlowupEtaleChart f i)
 
 /-- **The first canonical map is a monomorphism over a chart.** -/
 theorem mono_pullback_ι_blowupFormsMap (a : ℕ) :
-    Mono ((Scheme.Modules.pullback (blowUpToBase i.ker ⁻¹ᵁ c.U).ι).map
-      (relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f) (𝟙 S)
+    Mono ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι).map
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f) (𝟙 S)
         (by simp) (a : ℤ))) := by
   let := c.commRing
   have : PreservesFiniteLimits (Scheme.Modules.pullback c.blowupMap) :=
@@ -90,8 +90,8 @@ theorem mono_pullback_ι_blowupFormsMap (a : ℕ) :
   have hM : Mono (c.chartFormsMap (a : ℤ)) := by
     simp only [← Category.assoc] at hC
     exact (mono_comp_iff_of_isIso _ _).1 hC
-  have hR : Mono ((Scheme.Modules.pullback (blowUpToBase i.ker ⁻¹ᵁ c.U).ι).map
-      (relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f) (𝟙 S)
+  have hR : Mono ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι).map
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f) (𝟙 S)
         (by simp) (a : ℤ)) ≫ c.blowupFormsRestrict (a : ℤ)) := by
     rw [c.restrict_blowupFormsMap]
     -- each instance supplied: the search through `NatTrans.app` times out on the functor category
@@ -105,7 +105,7 @@ theorem mono_pullback_ι_blowupFormsMap (a : ℕ) :
       (@IsIso.mono_of_iso _ _ _ _ _
         (Iso.isIso_hom (Iso.app (Scheme.Modules.pullbackComp _ _).symm _))) _ ?_
     exact @mono_comp _ _ _ _ _ _ (@IsIso.mono_of_iso _ _ _ _ _
-      (Iso.isIso_hom ((Scheme.Modules.pullback (blowUpToBase i.ker ∣_ c.U)).mapIso
+      (Iso.isIso_hom ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ∣_ c.U)).mapIso
         (asIso (c.ambientFormsRestrict (a : ℤ)))))) _ hM
   exact mono_of_mono _ (c.blowupFormsRestrict (a : ℤ))
 
@@ -116,12 +116,12 @@ a smooth centre: `b^*Ω^a_{X/S} ⟶ Ω^a_{X'/S}` is injective.  No hypothesis on
 centre is needed. -/
 theorem mono_blowupFormsPullbackMap_blowUpToBase [IsClosedImmersion i] [Smooth f]
     [Smooth (i ≫ f)] (a : ℕ) :
-    Mono (relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f) (𝟙 S)
+    Mono (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f) (𝟙 S)
       (by simp) (a : ℤ)) := by
   classical
   have hloc : ∀ x : X, ∃ V : X.Opens, x ∈ V ∧
-      Mono ((Scheme.Modules.pullback (blowUpToBase i.ker ⁻¹ᵁ V).ι).map
-        (relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f) (𝟙 S)
+      Mono ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V).ι).map
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f) (𝟙 S)
           (by simp) (a : ℤ))) := by
     intro x
     by_cases hx : x ∈ Set.range i.base
@@ -131,14 +131,14 @@ theorem mono_blowupFormsPullbackMap_blowUpToBase [IsClosedImmersion i] [Smooth f
     · let W : X.Opens :=
         ⟨(Set.range i.base)ᶜ, i.isClosedEmbedding.isClosed_range.isOpen_compl⟩
       have := isIso_blowUpToBase_restrict_compl_range (i := i)
-      have : Etale ((blowUpToBase i.ker ⁻¹ᵁ W).ι ≫ blowUpToBase i.ker) := by
+      have : Etale ((AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ W).ι ≫ AlgebraicGeometry.blowUpToBase i.ker) := by
         rw [← morphismRestrict_ι]; infer_instance
-      have := isIso_pullback_ι_blowupFormsMap_of_etale (f := f) (blowUpToBase i.ker)
-        (blowUpToBase i.ker ⁻¹ᵁ W) (a : ℤ)
+      have := isIso_pullback_ι_blowupFormsMap_of_etale (f := f) (AlgebraicGeometry.blowUpToBase i.ker)
+        (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ W) (a : ℤ)
       exact ⟨W, hx, inferInstance⟩
   choose V hxV hV using hloc
-  refine mono_of_mono_pullback_ι _ (fun x => blowUpToBase i.ker ⁻¹ᵁ V x) ?_ hV
-  refine top_le_iff.1 fun y _ => TopologicalSpace.Opens.mem_iSup.2 ⟨blowUpToBase i.ker y, ?_⟩
+  refine mono_of_mono_pullback_ι _ (fun x => AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V x) ?_ hV
+  refine top_le_iff.1 fun y _ => TopologicalSpace.Opens.mem_iSup.2 ⟨AlgebraicGeometry.blowUpToBase i.ker y, ?_⟩
   exact hxV _
 
 end Stacks.DeRham

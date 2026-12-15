@@ -62,19 +62,21 @@ The Noetherian hypothesis is carried as the pair of explicit arguments `hZ`, `hN
 * [Stacks Project, Tag 00IN](https://stacks.math.columbia.edu/tag/00IN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     {E E' : CoherentAdicSystems B S hS F hF 𝓘}
 
@@ -215,3 +217,4 @@ theorem exists_chartStableKernelImagePresentation (α : E ⟶ E')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

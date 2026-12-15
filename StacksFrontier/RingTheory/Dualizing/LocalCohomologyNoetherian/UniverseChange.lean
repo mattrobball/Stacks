@@ -46,7 +46,7 @@ resolution to a K-injective resolution and commutes with the formation of homolo
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open Dualizing (powerTorsionComplex kInjectiveRepresentative kInjectiveRepresentativeIso
+open _root_.Stacks.Dualizing (powerTorsionComplex kInjectiveRepresentative kInjectiveRepresentativeIso
   localCohomology)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -160,10 +160,10 @@ def derivedSectionsWithSupportInHomologyIsoOfKInjective (A : Type u) [CommRing A
   let W := HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (ComplexShape.up ℤ)
   let H := F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh (C := ModuleCat.{max u v} A)
-  let hDerived := H.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  let hDerived := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective H
     (fun L => by
       obtain ⟨L', q, hq, hL'⟩ := CochainComplex.exists_quasiIso_isKInjective L
-      exact ⟨L', q, hL', hq⟩)
+      exact ⟨L', q, hL', hq⟩))
   letI : H.HasPointwiseRightDerivedFunctor W := hDerived.1
   let RF' := H.totalRightDerived (DerivedCategory.Qh (C := ModuleCat.{max u v} A)) W
   let β := H.totalRightDerivedUnit (DerivedCategory.Qh (C := ModuleCat.{max u v} A)) W

@@ -61,41 +61,41 @@ universe u
 
 namespace Stacks.StrictlyHenselian
 
-variable (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
-  (hS : B.Contains (Spec (.of R))) (s : GeometricPoint (Spec (.of R)))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
+  (hS : B.Contains (Spec (.of R))) (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
 
 /-- The germ at `s` of a global section on the small étale site of `Spec R`: the colimit
 inclusion of the final object, viewed as an étale neighbourhood of `s`. -/
 public def sectionsToEtaleStalk {A : Type*} [Category A]
-    (F : (SmallEtale B (Spec (.of R)) hS)ᵒᵖ ⥤ A)
-    [HasColimit ((Functor.Elements.π (geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F)] :
-    F.obj (op (SmallEtale.final B (Spec (.of R)) hS)) ⟶
-      etaleStalk B (Spec (.of R)) hS s F :=
-  colimit.ι ((Functor.Elements.π (geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F)
+    (F : (AlgebraicGeometry.SmallEtale B (Spec (.of R)) hS)ᵒᵖ ⥤ A)
+    [HasColimit ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F)] :
+    F.obj (op (AlgebraicGeometry.SmallEtale.final B (Spec (.of R)) hS)) ⟶
+      AlgebraicGeometry.etaleStalk B (Spec (.of R)) hS s F :=
+  colimit.ι ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F)
     (op (finalNeighborhood B R hS s))
 
 /-- Over a strictly henselian local ring the germ at a geometric point lying over the closed
 point is an isomorphism from global sections onto the stalk, for arbitrary coefficients. -/
 public theorem isIso_sectionsToEtaleStalk [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R)) {A : Type*} [Category A]
-    (F : (SmallEtale B (Spec (.of R)) hS)ᵒᵖ ⥤ A)
-    [HasColimit ((Functor.Elements.π (geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F)] :
+    (F : (AlgebraicGeometry.SmallEtale B (Spec (.of R)) hS)ᵒᵖ ⥤ A)
+    [HasColimit ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F)] :
     IsIso (sectionsToEtaleStalk B R hS s F) := by
   obtain ⟨h⟩ := nonempty_isInitial_finalNeighborhood B R hS s hs
   exact (colimit.isColimit _).isIso_ι_app_of_isTerminal _ (IsInitial.op _ h)
 
 section HigherDirectImage
 
-variable [HasSheafify (SmallEtale.topology B (Spec (.of R)) hS) AddCommGrpCat.{u + 1}]
+variable [HasSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS) AddCommGrpCat.{u + 1}]
   {X : B.Scheme}
-  [HasSheafify (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}]
-  [EnoughInjectives (Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}]
+  [EnoughInjectives (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})]
   (f : X ⟶ B.obj (Spec (.of R)) hS)
 
 /-- The `n`-th higher direct image of abelian étale sheaves along `f : X ⟶ Spec R`. -/
 public abbrev higherDirectImage (n : ℕ) :
-    Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} ⥤
-      Sheaf (SmallEtale.topology B (Spec (.of R)) hS) AddCommGrpCat.{u + 1} :=
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1} ⥤
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS) AddCommGrpCat.{u + 1} :=
   letI := Stacks.HigherDirectImage.pushforward_additive.{u, u + 1} B f
   (Stacks.HigherDirectImage.pushforward.{u, u + 1} B f).rightDerived n
 
@@ -108,26 +108,26 @@ image of `F` along `f : X ⟶ Spec R` is the `n`-th étale cohomology group of `
 coefficients in `F`. -/
 public def higherDirectImageEtaleStalkIso
     (hs : s.LiesOver (IsLocalRing.closedPoint R)) (n : ℕ)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
-    etaleStalk B (Spec (.of R)) hS s ((higherDirectImage B R hS f n).obj F).obj ≅
-      ((smallEtaleGlobalSections B X).rightDerived n).obj F :=
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
+    AlgebraicGeometry.etaleStalk B (Spec (.of R)) hS s ((higherDirectImage B R hS f n).obj F).obj ≅
+      ((AlgebraicGeometry.smallEtaleGlobalSections B X).rightDerived n).obj F :=
   letI := Stacks.HigherDirectImage.pushforward_additive.{u, u + 1} B f
-  letI : PreservesFiniteLimits (smallEtaleGlobalSections B (B.obj (Spec (.of R)) hS)) :=
+  letI : PreservesFiniteLimits (AlgebraicGeometry.smallEtaleGlobalSections B (B.obj (Spec (.of R)) hS)) :=
     preservesFiniteLimits_of_natIso
-      (Sheaf.ΓNatIsoSheafSections (SmallEtale.topology B (Spec (.of R)) hS)
-        AddCommGrpCat.{u + 1} (SmallEtale.finalIsTerminal B (Spec (.of R)) hS))
-  letI : PreservesFiniteColimits (smallEtaleGlobalSections B (B.obj (Spec (.of R)) hS)) :=
+      (Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
+        AddCommGrpCat.{u + 1} (AlgebraicGeometry.SmallEtale.finalIsTerminal B (Spec (.of R)) hS))
+  letI : PreservesFiniteColimits (AlgebraicGeometry.smallEtaleGlobalSections B (B.obj (Spec (.of R)) hS)) :=
     preservesFiniteColimits_of_natIso
-      (Sheaf.ΓNatIsoSheafSections (SmallEtale.topology B (Spec (.of R)) hS)
-        AddCommGrpCat.{u + 1} (SmallEtale.finalIsTerminal B (Spec (.of R)) hS))
+      (Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
+        AddCommGrpCat.{u + 1} (AlgebraicGeometry.SmallEtale.finalIsTerminal B (Spec (.of R)) hS))
   letI := isIso_sectionsToEtaleStalk B R hS s hs
     ((higherDirectImage B R hS f n).obj F).obj
   (asIso (sectionsToEtaleStalk B R hS s ((higherDirectImage B R hS f n).obj F).obj)).symm ≪≫
     Stacks.DerivedFunctor.rightDerivedEvaluationIso
       (Stacks.HigherDirectImage.pushforward.{u, u + 1} B f)
-      (smallEtaleGlobalSections B (B.obj (Spec (.of R)) hS)) F n ≪≫
+      (AlgebraicGeometry.smallEtaleGlobalSections B (B.obj (Spec (.of R)) hS)) F n ≪≫
     (Stacks.DerivedFunctor.rightDerivedIso
-      (smallEtalePushforwardCompGlobalSectionsIso B f) n).app F
+      (AlgebraicGeometry.smallEtalePushforwardCompGlobalSectionsIso B f) n).app F
 
 end HigherDirectImage
 
@@ -138,6 +138,6 @@ quasi-compact and quasi-separated over an arbitrary scheme `S` and an arbitrary 
 `s` of `S`: `(R^n f_* F)_s = H^n_ét(X ×_S Spec(𝒪^{sh}_{S,s}), p^{-1}F)`, with `R^n` Mathlib's \
 right derived functors of direct image and of global sections on the small étale sites; the strict \
 henselization is taken inside a big étale site `B` containing `S`"
-  AlgebraicGeometry.stalkHigherDirectImageIso
+  Stacks.AlgebraicGeometry.stalkHigherDirectImageIso
 
 end

@@ -24,24 +24,26 @@ algebraic space), and the equivalence carries one structure sheaf to the other.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.modelSite_hasPullbacks
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The model of the small étale ringed site of the represented algebraic space `h_U`. -/
 abbrev reprSite : RingedSite.{u, u, u} :=
   smallEtaleModelRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
 
 /-- The scheme of `U`. -/
-abbrev reprScheme : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj U
+abbrev reprScheme : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj U
 
 /-- The model of the small étale ringed site of the scheme of `U`. -/
 abbrev reprBaseSite : RingedSite.{u, u, u} :=
@@ -69,14 +71,14 @@ theorem reprModelEquiv_functor_isDenseSubsite :
       (SmallEtale.smallModelTopology (associatedBigEtaleSite B) (reprScheme B S hS U)
         U.left.property) :=
     SmallEtale.smallModelEquiv_functor_isDenseSubsite _ _ _
-  have h₂₃ := Equivalence.isDenseSubsite_trans_functor
+  have h₂₃ := CategoryTheory.Equivalence.isDenseSubsite_trans_functor
     (representedSmallEtaleEquivalence B S hS U)
     (SmallEtale.smallModelEquiv (associatedBigEtaleSite B) (reprScheme B S hS U) U.left.property)
     (JA := SmallEtale.topology B S hS (yoneda.obj U))
     (JB := representedSchemeSmallEtaleTopology B S hS U)
     (JC := SmallEtale.smallModelTopology (associatedBigEtaleSite B) (reprScheme B S hS U)
       U.left.property)
-  exact @Equivalence.isDenseSubsite_trans_functor _ _ _ _ _ _
+  exact @CategoryTheory.Equivalence.isDenseSubsite_trans_functor _ _ _ _ _ _
     (smallEtaleModelTopology B S hS (yoneda.obj U)) (SmallEtale.topology B S hS (yoneda.obj U))
     (SmallEtale.smallModelTopology (associatedBigEtaleSite B) (reprScheme B S hS U)
       U.left.property) _ _ h₁ h₂₃
@@ -109,7 +111,7 @@ instance reprModelEquiv_inverse_isDenseSubsite :
       (SmallEtale.topology B S hS (yoneda.obj U))
       (smallEtaleModelTopology B S hS (yoneda.obj U)) :=
     smallEtaleModelEquivalence_inverse_isDenseSubsite B S hS _
-  have h₃₂ := Equivalence.isDenseSubsite_trans_functor
+  have h₃₂ := CategoryTheory.Equivalence.isDenseSubsite_trans_functor
     (SmallEtale.smallModelEquiv (associatedBigEtaleSite B) (reprScheme B S hS U)
       U.left.property).symm
     (representedSmallEtaleEquivalence B S hS U).symm
@@ -117,7 +119,7 @@ instance reprModelEquiv_inverse_isDenseSubsite :
       U.left.property)
     (JB := representedSchemeSmallEtaleTopology B S hS U)
     (JC := SmallEtale.topology B S hS (yoneda.obj U))
-  exact @Equivalence.isDenseSubsite_trans_functor _ _ _ _ _ _
+  exact @CategoryTheory.Equivalence.isDenseSubsite_trans_functor _ _ _ _ _ _
     (SmallEtale.smallModelTopology (associatedBigEtaleSite B) (reprScheme B S hS U)
       U.left.property) (SmallEtale.topology B S hS (yoneda.obj U))
     (smallEtaleModelTopology B S hS (yoneda.obj U)) _
@@ -171,7 +173,7 @@ instance isIso_reprModelRingMap : IsIso (reprModelRingMap B S hS U) := by
 
 /-- The projection of the model of `h_U` to the small étale site of the scheme of `U`. -/
 abbrev reprProj : (reprSite B S hS U).C ⥤
-    _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) (reprScheme B S hS U)
+    AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) (reprScheme B S hS U)
       U.left.property :=
   (smallEtaleModelEquivalence B S hS (yoneda.obj U)).functor ⋙
     (representedSmallEtaleEquivalence B S hS U).functor
@@ -179,7 +181,7 @@ abbrev reprProj : (reprSite B S hS U).C ⥤
 /-- `reprModelEquiv` followed by the comparison of the model of the scheme with its small étale
 site. -/
 abbrev reprProjBack : (reprSite B S hS U).C ⥤
-    _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) (reprScheme B S hS U)
+    AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) (reprScheme B S hS U)
       U.left.property :=
   (reprModelEquiv B S hS U).functor ⋙
     (SmallEtale.smallModelEquiv (associatedBigEtaleSite B) (reprScheme B S hS U)
@@ -303,3 +305,5 @@ def reprBoundedChart (ω : RingedSite.SchemeStdDerived (reprScheme B S hS U))
     U.left.property ω hω).transport
 
 end AlgebraicGeometry.Space
+end
+end Stacks

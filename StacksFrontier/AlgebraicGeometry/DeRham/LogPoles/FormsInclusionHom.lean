@@ -73,9 +73,10 @@ general local section of the sheafified tensor product is not a pure tensor.
 * [Stacks Project, Tag 01CN](https://stacks.math.columbia.edu/tag/01CN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.OnSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -84,8 +85,9 @@ attribute [local instance] Stacks.SheafOfModules.OnSpace.monoidal
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
 
 section Action
 
@@ -164,9 +166,9 @@ def idealFormProduct (p : ℕ) :
         (relativeDifferentialForms f (p : ℤ)) ⊗
         Stacks.Divisors.negativeTwist I ⟶
       formRestrictionKernelSheaf f I p :=
-  (formRestrictionKernel f I p).factorThru
+  (Stacks.SheafOfModules.Submodule.factorThru (formRestrictionKernel f I p)
     (negativeTwistAction I (relativeDifferentialForms f (p : ℤ)))
-    (negativeTwistAction_app_mem f I p)
+    (negativeTwistAction_app_mem f I p))
 
 /-- **The canonical inclusion `Ω^p_{X/S} ⟶ Ω^p_{X/S}(log Y)`** of the relative `p`-forms with
 no pole into the relative `p`-forms with a logarithmic pole along the divisor `Y` cut out by
@@ -196,12 +198,13 @@ theorem logPolesFormsInclusion_app_apply (p : ℕ) (U : X.Opens)
     ((congrArg (fun q => PresheafOfModules.Hom.app (_root_.SheafOfModules.Hom.val q) (op U)
           (tensorObjTmul X.toRingedSpace (relativeDifferentialForms f (p : ℤ))
             (Stacks.Divisors.negativeTwist I) (op U) ω a))
-        ((formRestrictionKernel f I p).factorThru_ι
+        ((Stacks.SheafOfModules.Submodule.factorThru_ι (formRestrictionKernel f I p)
           (negativeTwistAction I (relativeDifferentialForms f (p : ℤ)))
-          (negativeTwistAction_app_mem f I p))).trans
+          (negativeTwistAction_app_mem f I p)))).trans
       (negativeTwistAction_tmul I (relativeDifferentialForms f (p : ℤ)) U ω a
         (negativeTwistSection I U a) rfl))
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

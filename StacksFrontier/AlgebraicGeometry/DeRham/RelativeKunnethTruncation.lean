@@ -45,8 +45,8 @@ stupid truncations `σ^{≤N}` of both complexes, which have finitely many nonze
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -59,7 +59,7 @@ universe u
 
 namespace Stacks.Cohomology.BoxKunneth
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -223,7 +223,7 @@ end Amplitude
 
 section Truncation
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 variable {𝒜 ℬ : Type*} [Category* 𝒜] [Category* ℬ] [Preadditive 𝒜] [HasZeroObject 𝒜]
   [Abelian ℬ] (G : 𝒜 ⥤ ℬ) [G.PreservesZeroMorphisms] (K : CochainComplex 𝒜 ℤ) (N : ℤ)
@@ -246,7 +246,7 @@ def mapStupidTruncShortComplex : ShortComplex (CochainComplex ℬ ℤ) :=
 theorem mapStupidTruncShortComplex_shortExact : (mapStupidTruncShortComplex G K N).ShortExact := by
   apply shortExact_of_degreewise_shortExact
   intro n
-  let S := (mapStupidTruncShortComplex G K N).map (eval ℬ (up ℤ) n)
+  let S := (mapStupidTruncShortComplex G K N).map (HomologicalComplex.eval ℬ (up ℤ) n)
   change S.ShortExact
   by_cases hn : n ≤ N
   · apply (ShortComplex.Splitting.ofIsZeroOfIsIso S ?_ ?_).shortExact
@@ -274,7 +274,7 @@ end Truncation
 
 section Core
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 attribute [local implicit_reducible] structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
@@ -290,8 +290,8 @@ theorem isGE_derivedPushforward_obj_of_isGE {Z W : RingedSpace.{u, u}} (g : Z �
     (isIso_derivedPushforwardUnit_app_of_isKInjective g) E n hE
 
 /-- The source `Ra_*F^• ⊗^𝐋_{𝒪_S} Rb_*G^•` of the Künneth map of the box product. -/
-abbrev boxKunnethSource (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+abbrev boxKunnethSource (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     DerivedCategory (Modules S.toRingedSpace) :=
   ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).obj
       ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).obj
@@ -301,8 +301,8 @@ abbrev boxKunnethSource (K : CochainComplex (FiniteOrderDifferentialOperatorCate
 
 /-- The target `Rf_*Tot(F^• ⊠ G^•)` of the Künneth map of the box product, the total complex
 being formed over `f^{-1}𝒪_S` with no boundedness condition. -/
-abbrev boxKunnethTarget (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+abbrev boxKunnethTarget (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     DerivedCategory (Modules S.toRingedSpace) :=
   (derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection (pullback.fst a b ≫ a))).obj
     (DerivedCategory.Q.obj
@@ -312,8 +312,8 @@ abbrev boxKunnethTarget (K : CochainComplex (FiniteOrderDifferentialOperatorCate
 `k` as soon as the morphism of the other factor is invertible in every degree `j` for which the
 fixed factor is nonzero in degree `k - j`. -/
 theorem isIso_mapBifunctorMap_f
-    {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ}
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ}
+    {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ}
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ}
     (φ : K ⟶ K') (χ : L ⟶ L') (k : ℤ)
     (h : ∀ p q, p + q = k → (IsIso (φ.f p) ∧ IsIso (χ.f q)) ∨
       (IsZero (K.X p) ∧ IsZero (K'.X p)) ∨ (IsZero (L.X q) ∧ IsZero (L'.X q))) :
@@ -351,7 +351,7 @@ variable {a} in
 /-- The complex of `a^{-1}𝒪_S`-modules underlying a stupid truncation of a locally bounded
 complex with flat terms is locally bounded with flat terms. -/
 theorem isLocallyBounded_and_isFlat_leftComplex_stupidTrunc
-    {K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ}
+    {K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ}
     (hK : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K))
     (hKflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
       (O := (inverseImageBase a).sheaf) ((leftComplex a K).X i))
@@ -375,14 +375,14 @@ theorem isLocallyBounded_and_isFlat_leftComplex_stupidTrunc
 /-- A family of maps `Ra_*F^• ⊗^𝐋_{𝒪_S} Rb_*G^• ⟶ Rf_*Tot(F^• ⊠ G^•)`, one for each pair of
 complexes. -/
 abbrev KunnethFamily :=
-  ∀ (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ),
+  ∀ (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ),
     boxKunnethSource a b K L ⟶ boxKunnethTarget a b K L
 
 /-- Naturality of a family of Künneth maps in the first complex. -/
 def KunnethFamily.NaturalLeft (ψ : KunnethFamily a b) : Prop :=
-  ∀ {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ}
-    (φ : K ⟶ K') (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ),
+  ∀ {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ}
+    (φ : K ⟶ K') (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ),
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).map
         ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).map
           (DerivedCategory.Q.map
@@ -396,8 +396,8 @@ def KunnethFamily.NaturalLeft (ψ : KunnethFamily a b) : Prop :=
 
 /-- Naturality of a family of Künneth maps in the second complex. -/
 def KunnethFamily.NaturalRight (ψ : KunnethFamily a b) : Prop :=
-  ∀ (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ} (χ : L ⟶ L'),
+  ∀ (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ} (χ : L ⟶ L'),
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).obj
         ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).obj
           (DerivedCategory.Q.obj (leftComplex a K)))).map
@@ -427,7 +427,7 @@ private theorem isIso_map_of_isIso_map_of_comm_sq {𝒞 𝒟 : Type*} [Category*
 /-- The derived direct image of a strictly `≥ n` complex on `Y/S` lies in `D_QCoh` and in degrees
 `≥ n`. -/
 private theorem derivedCategoryB_and_isGE_derivedPushforward_rightComplex
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) (n : ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) (n : ℤ)
     [L.IsStrictlyGE n] :
     DerivedCategoryB.derivedCategoryB (_root_.SheafOfModules.isQuasicoherent S.ringCatSheaf)
       ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection b)).obj
@@ -442,8 +442,8 @@ private theorem derivedCategoryB_and_isGE_derivedPushforward_rightComplex
 /-- **Truncating the second complex does not change cohomology in degrees `< N + n₁ - 1`.** -/
 theorem isIso_homologyMap_of_isIso_homologyMap_stupidTrunc_right (ψ : KunnethFamily a b)
     (hψ : ψ.NaturalRight)
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₁ : ℤ) [K.IsStrictlyGE n₁]
     (hK : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K))
     (hKflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
@@ -493,8 +493,8 @@ theorem isIso_homologyMap_of_isIso_homologyMap_stupidTrunc_right (ψ : KunnethFa
 /-- **Truncating the first complex does not change cohomology in degrees `< N + n₂ - 1`.** -/
 theorem isIso_homologyMap_of_isIso_homologyMap_stupidTrunc_left (ψ : KunnethFamily a b)
     (hψ : ψ.NaturalLeft)
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₂ : ℤ) [L.IsStrictlyGE n₂]
     (hK : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K))
     (hKflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
@@ -551,8 +551,8 @@ quasi-compact and quasi-separated. Let `F^•` be locally bounded with terms fla
 `(σ^{≤N}F^•, σ^{≤N}G^•)` for every `N`, then it is invertible at `(F^•, G^•)`. -/
 theorem isIso_of_isIso_stupidTrunc (ψ : KunnethFamily a b) (hl : ψ.NaturalLeft)
     (hr : ψ.NaturalRight)
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
     (hK : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K))
     (hKflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}

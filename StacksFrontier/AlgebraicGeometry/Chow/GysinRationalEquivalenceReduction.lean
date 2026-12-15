@@ -141,7 +141,7 @@ This is the case "`X` integral and `α = div(f)`" that the proof of Stacks 02TO 
 `X` rather than on `V`. `Stacks.Chow.gysinFactorsThroughRationalEquivalence_of_components` shows
 that it is enough. -/
 def GysinKillsPrincipalDivisorOnComponent : Prop :=
-  ∀ (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+  ∀ (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt))
     (f : (rationalFunctions V.subscheme)ˣ),
     IsRationallyEquivalentToZeroWithin C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k
@@ -254,7 +254,7 @@ asks for beyond an instance of the conclusion, and by
 discarded freely in the other direction. -/
 theorem gysinKillsPrincipalDivisor_of_factorsThroughRationalEquivalence
     (h : GysinFactorsThroughRationalEquivalence C p k L s chern) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt))
     (f : (rationalFunctions V.subscheme)ˣ) :
     IsRationallyEquivalentToZero C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k

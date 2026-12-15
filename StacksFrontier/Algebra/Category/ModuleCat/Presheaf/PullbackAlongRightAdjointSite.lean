@@ -37,11 +37,13 @@ isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe v v₁ v₂ u₁ u₂ u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {G : D ⥤ C} (adj : G ⊣ F)
@@ -51,12 +53,12 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- A morphism `η : M ⟶ φ_* P` read as a morphism of abelian presheaves
 `M ⟶ P ∘ F^op`. -/
 noncomputable def pushforwardPresheafHom {P : PresheafOfModules.{v} R}
-    (η : M ⟶ (pushforward.{v} φ).obj P) : M.presheaf ⟶ F.op ⋙ P.presheaf :=
-  (toPresheaf S).map η
+    (η : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj P) : M.presheaf ⟶ F.op ⋙ P.presheaf :=
+  (_root_.PresheafOfModules.toPresheaf S).map η
 
 /-- `pushforwardPresheafHom` does not change sections. -/
 theorem pushforwardPresheafHom_app_apply {P : PresheafOfModules.{v} R}
-    (η : M ⟶ (pushforward.{v} φ).obj P) (W : Cᵒᵖ) (m : M.obj W) :
+    (η : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj P) (W : Cᵒᵖ) (m : M.obj W) :
     (pushforwardPresheafHom φ η).app W m = η.app W m :=
   rfl
 
@@ -64,7 +66,7 @@ theorem pushforwardPresheafHom_app_apply {P : PresheafOfModules.{v} R}
 adjunction `G ⊣ F`: the component of `η` at `G X` followed by restriction along the unit
 `X ⟶ F G X`, as a morphism of abelian groups. -/
 noncomputable def unitSectionsMap {P : PresheafOfModules.{v} R}
-    (η : M ⟶ (pushforward.{v} φ).obj P) (X : Dᵒᵖ) :
+    (η : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj P) (X : Dᵒᵖ) :
     M.presheaf.obj (op (G.obj X.unop)) ⟶ P.presheaf.obj X :=
   (pushforwardPresheafHom φ η).app (op (G.obj X.unop)) ≫ P.presheaf.map (adj.unit.app X.unop).op
 
@@ -76,14 +78,14 @@ variable {adj φ}
 
 /-- `unitSectionsMap` on sections. -/
 theorem unitSectionsMap_apply {P : PresheafOfModules.{v} R}
-    (η : M ⟶ (pushforward.{v} φ).obj P) (X : Dᵒᵖ) (m : M.obj (op (G.obj X.unop))) :
+    (η : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj P) (X : Dᵒᵖ) (m : M.obj (op (G.obj X.unop))) :
     unitSectionsMap adj φ η X m =
       P.map (adj.unit.app X.unop).op (η.app (op (G.obj X.unop)) m) :=
   rfl
 
 /-- `unitSectionsMap` is semilinear along `unitRingMap`. -/
 theorem unitSectionsMap_smul {P : PresheafOfModules.{v} R}
-    (η : M ⟶ (pushforward.{v} φ).obj P) (X : Dᵒᵖ) (s : S.obj (op (G.obj X.unop)))
+    (η : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj P) (X : Dᵒᵖ) (s : S.obj (op (G.obj X.unop)))
     (m : M.obj (op (G.obj X.unop))) :
     unitSectionsMap adj φ η X (s • m) = unitRingMap adj φ X s • unitSectionsMap adj φ η X m := by
   let n : P.obj (op (F.obj (G.obj X.unop))) := η.app (op (G.obj X.unop)) m
@@ -94,7 +96,7 @@ theorem unitSectionsMap_smul {P : PresheafOfModules.{v} R}
 
 /-- Naturality of `unitSectionsMap`. -/
 theorem unitSectionsMap_naturality {P : PresheafOfModules.{v} R}
-    (η : M ⟶ (pushforward.{v} φ).obj P) {X Y : Dᵒᵖ} (f : X ⟶ Y) :
+    (η : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj P) {X Y : Dᵒᵖ} (f : X ⟶ Y) :
     M.presheaf.map (G.map f.unop).op ≫ unitSectionsMap adj φ η Y =
       unitSectionsMap adj φ η X ≫ P.presheaf.map f := by
   have hnat : M.presheaf.map (G.map f.unop).op ≫
@@ -110,7 +112,7 @@ theorem unitSectionsMap_naturality {P : PresheafOfModules.{v} R}
 
 /-- `unitSectionsMap` recovers `η` through the counit. -/
 theorem unitSectionsMap_counit {P : PresheafOfModules.{v} R}
-    (η : M ⟶ (pushforward.{v} φ).obj P) (W : Cᵒᵖ) :
+    (η : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj P) (W : Cᵒᵖ) :
     M.presheaf.map (adj.counit.app W.unop).op ≫ unitSectionsMap adj φ η (op (F.obj W.unop)) =
       (pushforwardPresheafHom φ η).app W := by
   have hnat : M.presheaf.map (adj.counit.app W.unop).op ≫
@@ -124,31 +126,31 @@ theorem unitSectionsMap_counit {P : PresheafOfModules.{v} R}
 
 /-- `unitSectionsMap` is natural in the target module, on sections. -/
 theorem app_unitSectionsMap {P Q : PresheafOfModules.{v} R}
-    (η : M ⟶ (pushforward.{v} φ).obj P) (g : P ⟶ Q) (X : Dᵒᵖ) (m : M.obj (op (G.obj X.unop))) :
+    (η : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj P) (g : P ⟶ Q) (X : Dᵒᵖ) (m : M.obj (op (G.obj X.unop))) :
     g.app X (unitSectionsMap adj φ η X m) =
-      unitSectionsMap adj φ (η ≫ (pushforward.{v} φ).map g) X m := by
+      unitSectionsMap adj φ (η ≫ (_root_.PresheafOfModules.pushforward.{v} φ).map g) X m := by
   rw [unitSectionsMap_apply, unitSectionsMap_apply]
-  exact naturality_apply g (adj.unit.app X.unop).op (η.app (op (G.obj X.unop)) m)
+  exact _root_.PresheafOfModules.naturality_apply g (adj.unit.app X.unop).op (η.app (op (G.obj X.unop)) m)
 
 variable (adj) in
 /-- **The mate of a direct-image comparison along a functor with a left adjoint is an
 isomorphism** as soon as, at every object `X` of `D`, the ring map `S(G X) ⟶ R(X)` and the map of
 sections `M(G X) ⟶ P(X)` obtained through the unit of `G ⊣ F` are isomorphisms. -/
 theorem isIso_pullbackPushforwardAdjunction_homEquiv_symm_of_isIso
-    [hφ : (pushforward.{v} φ).IsRightAdjoint] {P : PresheafOfModules.{v} R}
-    (η : M ⟶ (pushforward.{v} φ).obj P)
+    [hφ : (_root_.PresheafOfModules.pushforward.{v} φ).IsRightAdjoint] {P : PresheafOfModules.{v} R}
+    (η : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj P)
     (hR : ∀ X : Dᵒᵖ, IsIso (unitRingMap adj φ X))
     (hP : ∀ X : Dᵒᵖ, IsIso (unitSectionsMap adj φ η X)) :
-    IsIso (((pullbackPushforwardAdjunction.{v} φ).homEquiv M P).symm η) := by
-  set A := pullbackPushforwardAdjunction.{v} φ
+    IsIso (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ).homEquiv M P).symm η) := by
+  set A := _root_.PresheafOfModules.pullbackPushforwardAdjunction.{v} φ
   set c := (A.homEquiv M P).symm η
   rw [isIso_iff_coyoneda_map_bijective]
   intro Q
-  have key : ∀ g : P ⟶ Q, A.homEquiv M Q (c ≫ g) = η ≫ (pushforward.{v} φ).map g := by
+  have key : ∀ g : P ⟶ Q, A.homEquiv M Q (c ≫ g) = η ≫ (_root_.PresheafOfModules.pushforward.{v} φ).map g := by
     intro g
     rw [A.homEquiv_naturality_right, Equiv.apply_symm_apply]
   have hfun : (fun g : P ⟶ Q => c ≫ g) =
-      (A.homEquiv M Q).symm ∘ fun g : P ⟶ Q => η ≫ (pushforward.{v} φ).map g := by
+      (A.homEquiv M Q).symm ∘ fun g : P ⟶ Q => η ≫ (_root_.PresheafOfModules.pushforward.{v} φ).map g := by
     funext g
     simp only [Function.comp_apply, ← key, Equiv.symm_apply_apply]
   have hsurj : ∀ X p, ∃ m, unitSectionsMap adj φ η X m = p := fun X p =>
@@ -158,7 +160,7 @@ theorem isIso_pullbackPushforwardAdjunction_homEquiv_symm_of_isIso
   refine (A.homEquiv M Q).symm.bijective.comp ⟨fun g₁ g₂ hg => ?_, fun k => ?_⟩
   · ext X p
     obtain ⟨m, rfl⟩ := hsurj X p
-    have hg' : η ≫ (pushforward.{v} φ).map g₁ = η ≫ (pushforward.{v} φ).map g₂ := hg
+    have hg' : η ≫ (_root_.PresheafOfModules.pushforward.{v} φ).map g₁ = η ≫ (_root_.PresheafOfModules.pushforward.{v} φ).map g₂ := hg
     exact (app_unitSectionsMap η g₁ X m).trans
       ((congrArg (fun ζ => unitSectionsMap adj φ ζ X m) hg').trans
         (app_unitSectionsMap η g₂ X m).symm)
@@ -192,9 +194,9 @@ theorem isIso_pullbackPushforwardAdjunction_homEquiv_symm_of_isIso
             (hgab X (s • m)).trans (unitSectionsMap_smul (adj := adj) k X s m)
         _ = unitRingMap adj φ X s • gab.app X (unitSectionsMap adj φ η X m) :=
           congrArg _ (hgab X m).symm
-    refine ⟨homMk gab hlin, ?_⟩
+    refine ⟨_root_.PresheafOfModules.homMk gab hlin, ?_⟩
     ext W m
-    have hc : ∀ (N : PresheafOfModules.{v} R) (ζ : M ⟶ (pushforward.{v} φ).obj N),
+    have hc : ∀ (N : PresheafOfModules.{v} R) (ζ : M ⟶ (_root_.PresheafOfModules.pushforward.{v} φ).obj N),
         unitSectionsMap adj φ ζ (op (F.obj W.unop)) (M.map (adj.counit.app W.unop).op m) =
           ζ.app W m := fun N ζ => ConcreteCategory.congr_hom (unitSectionsMap_counit ζ W) m
     change gab.app (op (F.obj W.unop)) (η.app W m) = k.app W m
@@ -202,3 +204,4 @@ theorem isIso_pullbackPushforwardAdjunction_homEquiv_symm_of_isIso
     exact (hgab _ _).trans (hc Q k)
 
 end PresheafOfModules
+end Stacks

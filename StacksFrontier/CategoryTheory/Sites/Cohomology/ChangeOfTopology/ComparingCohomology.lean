@@ -126,9 +126,9 @@ private def mapHomotopySingleIso {A B : Type*} [Category A] [Category B] [Abelia
 induced there by the identity functor is invertible: it is the inverse of an isomorphism. -/
 private lemma isIso_mapHomotopyCategoryPlusIdComparison_app
     (A : Type*) [Category A] [Preadditive A] (K : HomotopyCategory.Plus A) :
-    IsIso ((Functor.mapHomotopyCategoryPlusIdComparison A).app K) := by
+    IsIso ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison A).app K) := by
   suffices IsIso ((HomotopyCategory.Plus.ι A).map
-      ((Functor.mapHomotopyCategoryPlusIdComparison A).app K)) from
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison A).app K)) from
     (HomotopyCategory.Plus.fullyFaithfulι A).isIso_of_isIso_map _
   let e : (𝟭 A).mapHomotopyCategory (ComplexShape.up ℤ) ≅
       𝟭 (HomotopyCategory A (ComplexShape.up ℤ)) :=
@@ -203,12 +203,12 @@ theorem isIso_homology_derivedComparisonUnit_single (S : CohomologyComparison C)
         ((HomotopyCategory.Plus.singleFunctor _ 0).obj (pull.obj M)))) := by
     by_cases h0 : i = 0
     · subst h0
-      exact (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+      exact (CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
         push push.rightDerivedFunctorPlus push.rightDerivedFunctorPlusUnith).2.2.2 inferInstance
         (pull.obj M)
     apply IsZero.isIso
     · refine IsZero.of_iso ?_ ((DerivedCategory.Plus.homologyFunctor _ i).mapIso
-        ((Functor.mapSingleFunctorCompQhIso push).app (pull.obj M)))
+        ((CategoryTheory.Functor.mapSingleFunctorCompQhIso push).app (pull.obj M)))
       rcases lt_or_gt_of_ne h0 with hneg | hpos
       · exact DerivedCategory.Plus.isZero_homology_of_isGE
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (push.obj (pull.obj M))) 0 i hneg
@@ -216,10 +216,10 @@ theorem isIso_homology_derivedComparisonUnit_single (S : CohomologyComparison C)
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (push.obj (pull.obj M))) 0 i hpos
     · refine IsZero.of_iso ?_ ((DerivedCategory.Plus.homologyFunctor _ i).mapIso
         (push.rightDerivedFunctorPlus.mapIso
-          ((Functor.singleFunctorPlusIsoCompQh 0).app (pull.obj M)))).symm
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app (pull.obj M)))).symm
       rcases lt_or_gt_of_ne h0 with hneg | hpos
       · exact ((Functor.isZero_iff _).1
-          ((Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+          ((CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
             push push.rightDerivedFunctorPlus push.rightDerivedFunctorPlusUnith).1 i hneg))
           (pull.obj M)
       · obtain ⟨degree, rfl⟩ := Int.eq_ofNat_of_zero_le (le_of_lt hpos)
@@ -239,7 +239,7 @@ theorem isIso_homology_derivedComparisonUnit_single (S : CohomologyComparison C)
   rw [NatTrans.isIso_app_iff_of_iso
     (Functor.whiskerRight (derivedComparisonUnit S X)
       (DerivedCategory.Plus.homologyFunctor _ i))
-    ((Functor.singleFunctorPlusIsoCompQh 0).app M)]
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app M)]
   have eqn := NatTrans.congr_app (derivedComparisonUnit_fac S X) H
   change IsIso ((DerivedCategory.Plus.homologyFunctor _ i).map
     ((derivedComparisonUnit S X).app (DerivedCategory.Plus.Qh.obj H)))
@@ -300,16 +300,16 @@ theorem isIso_homology_derivedComparisonUnit_of_bounded (S : CohomologyCompariso
     (hK : ∀ i : ℤ, S.weakSerre X ((DerivedCategory.Plus.homologyFunctor _ i).obj K)) :
     ∀ i : ℤ, i ≤ (n : ℤ) → IsIso ((DerivedCategory.Plus.homologyFunctor _ i).map
       ((derivedComparisonUnit S X).app K)) := by
-  have hwsc : (S.weakSerre X).IsWeakSerreClass := S.weakSerreClass X
+  have hwsc : (CategoryTheory.ObjectProperty.IsWeakSerreClass (S.weakSerre X)) := S.weakSerreClass X
   have hhomotopy : (abelianComparisonPullback S.fineCoverage S.coarseCoverage
       X).mapHomotopyCategoryPlus.IsTriangulated := inferInstance
   have hcomp : ((abelianComparisonPullback S.fineCoverage S.coarseCoverage
       X).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).IsTriangulated :=
     Functor.IsTriangulated.instComp _ _
-  have hpullTri : (abelianComparisonPullback S.fineCoverage S.coarseCoverage
-      X).mapDerivedCategoryPlus.IsTriangulated :=
-    Functor.isTriangulated_of_precomp_iso (abelianComparisonPullback S.fineCoverage
-      S.coarseCoverage X).mapDerivedCategoryPlusFactorsh
+  have hpullTri : (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage
+      X)).IsTriangulated :=
+    Functor.isTriangulated_of_precomp_iso (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (abelianComparisonPullback S.fineCoverage
+      S.coarseCoverage X))
   have hsingle : ∀ M : AbelianSheaves S.coarseCoverage.toGrothendieck X,
       S.weakSerre X M → ∀ a : ℤ, 0 ≤ a →
       (∀ i ≤ (n : ℤ), IsIso ((DerivedCategory.Plus.homologyFunctor _ i).map
@@ -330,7 +330,7 @@ theorem isIso_homology_derivedComparisonUnit_of_bounded (S : CohomologyCompariso
       infer_instance
   have hLE : K.IsLE (0 + (n : ℤ)) := by simpa using (inferInstance : K.IsLE (n : ℤ))
   exact (DerivedCategory.Plus.isIso_homology_comparison_of_bounded
-    ((abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus ⋙
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X)) ⋙
       (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
         S.coarse_le_fine X).rightDerivedFunctorPlus)
     (derivedComparisonUnit S X) (S.weakSerre X) (n : ℤ) hsingle n 0 le_rfl K hK).1
@@ -403,7 +403,7 @@ theorem isIso_homology_derivedCohomologyComparison (S : CohomologyComparison C) 
     IsIso ((DerivedCategory.Plus.homologyFunctor Ab.{max u v} (n : ℤ)).map
       ((derivedCohomologyComparison S X).app
         (DerivedCategory.Plus.ofNonnegative L hneg))) := by
-  have hwsc : (S.weakSerre X).IsWeakSerreClass := S.weakSerreClass X
+  have hwsc : (CategoryTheory.ObjectProperty.IsWeakSerreClass (S.weakSerre X)) := S.weakSerreClass X
   have hKGE : (DerivedCategory.Plus.ofNonnegative L hneg).IsGE 0 :=
     DerivedCategory.Plus.isGE_ofNonnegative L hneg
   -- every cohomology sheaf of the truncation lies in `𝒜'_X`
@@ -432,16 +432,16 @@ theorem isIso_homology_derivedCohomologyComparison (S : CohomologyComparison C) 
       (globalSectionsOver S.coarseCoverage.toGrothendieck X) _ (n : ℤ) (n : ℤ) le_rfl
   have hinput : ∀ i : ℤ, i ≤ (n : ℤ) →
       IsIso ((DerivedCategory.Plus.homologyFunctor _ i).map
-        ((abelianComparisonPullback S.fineCoverage S.coarseCoverage
-          X).mapDerivedCategoryPlus.map
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage
+          X)).map
           ((DerivedCategory.Plus.TStructure.t.truncLEι (n : ℤ)).app
             (DerivedCategory.Plus.ofNonnegative L hneg)))) := fun i hi ↦
     DerivedCategory.Plus.isIso_homology_mapDerivedCategoryPlus_map _ _ i
       (DerivedCategory.Plus.isIso_homologyMap_truncLEι_app _ i (n : ℤ) hi)
   have htarget : IsIso ((DerivedCategory.Plus.homologyFunctor Ab.{max u v} (n : ℤ)).map
       ((globalSectionsOver S.fineCoverage.toGrothendieck X).rightDerivedFunctorPlus.map
-        ((abelianComparisonPullback S.fineCoverage S.coarseCoverage
-          X).mapDerivedCategoryPlus.map
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage
+          X)).map
           ((DerivedCategory.Plus.TStructure.t.truncLEι (n : ℤ)).app
             (DerivedCategory.Plus.ofNonnegative L hneg))))) :=
     DerivedCategory.Plus.isIso_homology_rightDerivedFunctorPlus_map_of_isIso_homology_le

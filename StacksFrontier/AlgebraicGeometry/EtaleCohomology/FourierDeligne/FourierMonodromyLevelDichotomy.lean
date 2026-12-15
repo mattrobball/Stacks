@@ -60,8 +60,8 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -70,8 +70,8 @@ local notation "𝔸f" => affineLineStructureMap k
 of `H²(R f_! Λ)`, the constructibility of `A` and the dichotomy at the other geometric points
 discharged. -/
 theorem fourier_subsheaf_level_dichotomy_of_basePoint (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     {A Q : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))}
     (α : A ⟶ (DerivedCategory.Plus.homologyFunctor _ 1).obj
@@ -85,9 +85,9 @@ theorem fourier_subsheaf_level_dichotomy_of_basePoint (hψ : ∑ a : k, ψ a = 0
     (hQ : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology
       (fun E => Module.Finite Λ E) ((etaleModuleInverseImage.{u, 0} Λ jV).obj Q))
     (hQm : Mono ((etaleModuleInverseImageAdj.{u, 0} Λ jV).unit.app Q)) (ℓ N c₀ : ℕ)
-    (x₀ : GeometricPoint (Spec (.of (Polynomial k))))
+    (x₀ : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k))))
     (hdich : ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B
         (B.obj _ (schemeSizeBelow_spec_polynomial k B)) x₀ Λ).functor.obj
         ⟨F, isFiniteTypeLocallyConstant_of_isLocallyConstantWith F hF⟩) ℓ N c₀) :
     ℓ ^ N • 𝟙 A = 0 ∨ ℓ ^ c₀ • 𝟙 Q = 0 := by
@@ -102,8 +102,8 @@ theorem fourier_subsheaf_level_dichotomy_of_basePoint (hψ : ∑ a : k, ψ a = 0
       (isConstructibleEtaleModule_homology_fourierTransform k Λ ψ B p₀ j F
         (isConstructibleEtaleModule_of_isFiniteTypeLocallyConstant Λ
           (isFiniteTypeLocallyConstant_of_isLocallyConstantWith F hF)) 1)
-  have hd : ∀ x : GeometricPoint (Spec (.of (Polynomial k))), ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B
+  have hd : ∀ x : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k))), ContinuousModuleLevelDichotomy
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B
         (B.obj _ (schemeSizeBelow_spec_polynomial k B)) x Λ).functor.obj
         ⟨F, isFiniteTypeLocallyConstant_of_isLocallyConstantWith F hF⟩) ℓ N c₀ := fun x =>
     continuousModuleLevelDichotomy_of_basePoint B (B.obj _ (schemeSizeBelow_spec_polynomial k B))
@@ -117,23 +117,23 @@ theorem fourier_subsheaf_level_dichotomy_of_basePoint (hψ : ∑ a : k, ψ a = 0
 then every `π₁(V, v̄)`-stable submodule `W` of the monodromy module `M` of `H¹(Φ(F[0]))|_V` at `v̄`
 is killed by `ℓ^N` or contains `ℓ^{c₀} M`. -/
 theorem fourier_monodromy_level_dichotomy (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     (VB : B.Scheme) [ConnectedSpace VB.obj] (jV : VB.obj ⟶ Spec (.of (Polynomial k)))
-    [IsOpenImmersion jV] (v : GeometricPoint VB.obj)
+    [IsOpenImmersion jV] (v : AlgebraicGeometry.GeometricPoint VB.obj)
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.obj.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} Λ jV).obj
         ((DerivedCategory.Plus.homologyFunctor _ 1).obj
           ((fourierTransform k Λ ψ B p₀ j).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj F)))))
-    (ℓ N c₀ : ℕ) (x₀ : GeometricPoint (Spec (.of (Polynomial k))))
+    (ℓ N c₀ : ℕ) (x₀ : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k))))
     (hdich : ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B
         (B.obj _ (schemeSizeBelow_spec_polynomial k B)) x₀ Λ).functor.obj
         ⟨F, isFiniteTypeLocallyConstant_of_isLocallyConstantWith F hF⟩) ℓ N c₀)
-    (W : Submodule Λ ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v
+    (W : Submodule Λ ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v
       Λ).functor.obj ⟨_, hG⟩).obj.obj.obj.V)
-    (hW : ∀ h, ∀ x ∈ W, (((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v
+    (hW : ∀ h, ∀ x ∈ W, (((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v
       Λ).functor.obj ⟨_, hG⟩).obj.obj.obj.ρ h).asHom.hom x ∈ W) :
     (∀ x ∈ W, ℓ ^ N • x = 0) ∨ (∀ x, ℓ ^ c₀ • x ∈ W) := by
   obtain ⟨A, Q, α, β, w, hS, hA, hQ, hQm, h₁, h₂⟩ :=
@@ -142,10 +142,10 @@ theorem fourier_monodromy_level_dichotomy (hψ : ∑ a : k, ψ a = 0)
   rcases fourier_subsheaf_level_dichotomy_of_basePoint k Λ ψ B p₀ hψ hq j jQ F hF α β w hS jV hA
     hQ hQm ℓ N c₀ x₀ hdich with h | h
   · exact Or.inl (nsmul_eq_zero_of_nsmul_finiteTypeContinuousModuleOfStableι
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
       W hW _ (h₁ _ h))
   · exact Or.inr (nsmul_mem_of_nsmul_finiteTypeContinuousModuleQuotientπ
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
       W hW _ (h₂ _ h))
 
 end Stacks.EtaleCohomology

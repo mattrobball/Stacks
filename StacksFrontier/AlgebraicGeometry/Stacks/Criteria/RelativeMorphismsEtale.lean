@@ -68,15 +68,17 @@ the fibre data `W ⟶ Z_U ⟶ U` of a scheme-valued point.
 * [Stacks Project, Tag 05Y2](https://stacks.math.columbia.edu/tag/05Y2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Morphisms into a relative morphism functor -/
 
@@ -204,7 +206,7 @@ noncomputable abbrev RelativeMorphism.ofFibrePair (g : X' ⟶ X) (hg : g.hom ≫
     RelativeMorphism B S hS Z.obj X'.obj Q.obj z.hom x'.hom T where
   base := q.base ≫ p.base
   morphism :=
-    (pullbackBaseChangeIso p.base z.hom q.base).inv ≫ q.lift ≫ pullback.snd p.morphism g.hom
+    (CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom q.base).inv ≫ q.lift ≫ pullback.snd p.morphism g.hom
   commutes := by
     have h1 : q.lift ≫ pullback.fst p.morphism g.hom =
         pullback.snd q.base (pullback.fst p.base z.hom) := q.over
@@ -213,11 +215,11 @@ noncomputable abbrev RelativeMorphism.ofFibrePair (g : X' ⟶ X) (hg : g.hom ≫
           pullback.snd p.base z.hom ≫ z.hom := by
       rw [← hg, ← Category.assoc (pullback.snd p.morphism g.hom), ← pullback.condition,
         Category.assoc, ← Category.assoc q.lift, h1, p.commutes]
-    have h3 : ((pullbackBaseChangeIso p.base z.hom q.base).inv ≫
+    have h3 : ((CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom q.base).inv ≫
           pullback.snd q.base (pullback.fst p.base z.hom) ≫ pullback.snd p.base z.hom) ≫
             z.hom =
         pullback.snd (q.base ≫ p.base) z.hom ≫ z.hom :=
-      congrArg (fun k => k ≫ z.hom) (pullbackBaseChangeIso_inv_snd p.base z.hom q.base)
+      congrArg (fun k => k ≫ z.hom) (CategoryTheory.Limits.pullbackBaseChangeIso_inv_snd p.base z.hom q.base)
     rw [Category.assoc, Category.assoc, h2,
       ← Category.assoc (pullback.snd q.base (pullback.fst p.base z.hom)), ← Category.assoc, h3]
 
@@ -236,7 +238,7 @@ theorem RelativeMorphism.ofFibrePair_morphism (g : X' ⟶ X) (hg : g.hom ≫ x.h
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (q : RestrictionPair B S hS (p.fibreTotalMap g) p.fibreBaseMap T) :
     (p.ofFibrePair g hg q).morphism =
-      (pullbackBaseChangeIso p.base z.hom q.base).inv ≫
+      (CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom q.base).inv ≫
         q.lift ≫ pullback.snd p.morphism g.hom := rfl
 
 /-- **`AlgebraicGeometry.Space.RelativeMorphism.ofFibrePair` commutes with base change.** -/
@@ -254,16 +256,16 @@ theorem RelativeMorphism.ofFibrePair_eq_restrict (g : X' ⟶ X) (hg : g.hom ≫ 
     rw [Category.comp_id, hbase']
   let m := pullback.map (q'.base ≫ p.base) z.hom (q.base ≫ p.base) z.hom f (𝟙 Z.obj) (𝟙 Q.obj)
     hm₀ (by simp)
-  have hm₁ := pullback.map_fst (q'.base ≫ p.base) z.hom (q.base ≫ p.base) z.hom f (𝟙 Z.obj)
+  have hm₁ := CategoryTheory.Limits.pullback.map_fst (q'.base ≫ p.base) z.hom (q.base ≫ p.base) z.hom f (𝟙 Z.obj)
     (𝟙 Q.obj) hm₀ (by simp)
   have hm₂ : m ≫ pullback.snd (q.base ≫ p.base) z.hom = pullback.snd (q'.base ≫ p.base) z.hom := by
-    rw [pullback.map_snd, Category.comp_id]
+    rw [CategoryTheory.Limits.pullback.map_snd, Category.comp_id]
   refine RelativeMorphism.eq_restrict_of_comparison hbase' ⟨m, hm₁, hm₂, ?_⟩
-  have hnat := pullbackBaseChangeIso_inv_naturality p.base z.hom q.base q'.base f c₀ hc₁ hc₂
+  have hnat := CategoryTheory.Limits.pullbackBaseChangeIso_inv_naturality p.base z.hom q.base q'.base f c₀ hc₁ hc₂
     m hm₁ hm₂
   rw [RelativeMorphism.ofFibrePair_morphism, RelativeMorphism.ofFibrePair_morphism, hlift]
   simp only [Category.assoc]
-  rw [← Category.assoc (pullbackBaseChangeIso p.base z.hom q'.base).inv c₀, hnat]
+  rw [← Category.assoc (CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom q'.base).inv c₀, hnat]
   simp only [Category.assoc]
 
 /-- **The pairs of `AlgebraicGeometry.Space.RelativeMorphism.ofFibrePair` are compatible with the
@@ -309,12 +311,12 @@ theorem RelativeMorphism.postcomp_ofFibrePair (g : X' ⟶ X) (hg : g.hom ≫ x.h
       RelativeMorphism.restrict q.base p := by
   have h1 : q.lift ≫ pullback.fst p.morphism g.hom =
       pullback.snd q.base (pullback.fst p.base z.hom) := q.over
-  have key : ((pullbackBaseChangeIso p.base z.hom q.base).inv ≫
+  have key : ((CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom q.base).inv ≫
         q.lift ≫ pullback.snd p.morphism g.hom) ≫ g.hom =
       pullback.map (q.base ≫ p.base) z.hom p.base z.hom q.base (𝟙 Z.obj) (𝟙 Q.obj)
           (by simp) (by simp) ≫ p.morphism := by
     rw [Category.assoc, Category.assoc, ← pullback.condition, ← Category.assoc q.lift, h1,
-      snd_eq_pullbackBaseChangeIso_hom_map p.base z.hom q.base, Category.assoc,
+      CategoryTheory.Limits.snd_eq_pullbackBaseChangeIso_hom_map p.base z.hom q.base, Category.assoc,
       Iso.inv_hom_id_assoc]
   exact RelativeMorphism.eq_restrict_of_comparison (f := q.base) rfl
     ⟨_, by simp, by simp, key⟩
@@ -340,7 +342,7 @@ theorem relativeHomFibreMap_comp (g : X' ⟶ X) (hg : g.hom ≫ x.hom = x'.hom)
     rw [(p.fibreSections g).projection_pairEquiv T.unop v,
       HX.sections_app (relativeHomPoint HX p)
         (yonedaEquiv (((p.fibreSections g).pairEquiv T.unop v).base)),
-      yoneda_map_yonedaEquiv, sections_relativeHomPoint]
+      CategoryTheory.yoneda_map_yonedaEquiv, sections_relativeHomPoint]
   rw [hl, sections_relativeHomPostcompose, sections_relativeHomFibreMap,
     RelativeMorphism.postcomp_ofFibrePair]
 
@@ -379,11 +381,11 @@ theorem RelativeMorphism.toFibrePair_condition (g : X' ⟶ X) (hg : g.hom ≫ x.
     (r : RelativeMorphism B S hS Z.obj X'.obj Q.obj z.hom x'.hom T)
     (h : RelativeMorphism.postcomp g.hom hg r = RelativeMorphism.restrict c p) :
     pullback.snd c (pullback.fst p.base z.hom) ≫ p.morphism =
-      ((pullbackBaseChangeIso p.base z.hom c).hom ≫
+      ((CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom c).hom ≫
         (pullback.congrHom (p.base_eq_of_postcomp_eq g hg c r h) rfl).inv ≫ r.morphism) ≫
           g.hom := by
   rw [Category.assoc, Category.assoc, p.morphism_comp_eq_of_postcomp_eq g hg c r h,
-    Iso.inv_hom_id_assoc, snd_eq_pullbackBaseChangeIso_hom_map p.base z.hom c, Category.assoc]
+    Iso.inv_hom_id_assoc, CategoryTheory.Limits.snd_eq_pullbackBaseChangeIso_hom_map p.base z.hom c, Category.assoc]
 
 /-- **A pair of `Mor_Q(Z, X')` lifting the base change of the given pair is a section of
 `W_T → (Z_U)_T`.** The section is the pair consisting of the projection to `(Z_U)_T` and the
@@ -397,7 +399,7 @@ noncomputable abbrev RelativeMorphism.toFibrePair (g : X' ⟶ X) (hg : g.hom ≫
   base := c
   lift :=
     pullback.lift (pullback.snd c (pullback.fst p.base z.hom))
-      ((pullbackBaseChangeIso p.base z.hom c).hom ≫
+      ((CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom c).hom ≫
         (pullback.congrHom (p.base_eq_of_postcomp_eq g hg c r h) rfl).inv ≫ r.morphism)
       (p.toFibrePair_condition g hg c r h)
   over := pullback.lift_fst _ _ _
@@ -421,9 +423,9 @@ theorem RelativeMorphism.ofFibrePair_toFibrePair (g : X' ⟶ X) (hg : g.hom ≫ 
     r = p.ofFibrePair g hg (p.toFibrePair g hg c r h) := by
   refine RelativeMorphism.ext_of_base_eq (p.base_eq_of_postcomp_eq g hg c r h) ?_
   change r.morphism = (pullback.congrHom (p.base_eq_of_postcomp_eq g hg c r h) rfl).hom ≫
-      (pullbackBaseChangeIso p.base z.hom c).inv ≫
+      (CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom c).inv ≫
         pullback.lift (pullback.snd c (pullback.fst p.base z.hom))
-            ((pullbackBaseChangeIso p.base z.hom c).hom ≫
+            ((CategoryTheory.Limits.pullbackBaseChangeIso p.base z.hom c).hom ≫
               (pullback.congrHom (p.base_eq_of_postcomp_eq g hg c r h) rfl).inv ≫ r.morphism)
             (p.toFibrePair_condition g hg c r h) ≫
           pullback.snd p.morphism g.hom
@@ -439,10 +441,10 @@ theorem RelativeMorphism.toFibrePair_ofFibrePair (g : X' ⟶ X) (hg : g.hom ≫ 
   have hlift : (p.toFibrePair g hg q.base (p.ofFibrePair g hg q)
       (p.postcomp_ofFibrePair g hg q)).lift = q.lift := by
     refine pullback.hom_ext ((pullback.lift_fst _ _ _).trans q.over.symm) ?_
-    rw [pullback.lift_snd, RelativeMorphism.ofFibrePair_morphism, pullback.congrHom_rfl_inv,
+    rw [pullback.lift_snd, RelativeMorphism.ofFibrePair_morphism, CategoryTheory.Limits.pullback.congrHom_rfl_inv,
       Category.id_comp, Iso.hom_inv_id_assoc]
   exact RestrictionPair.ext_of_base_eq rfl
-    (hlift.trans (by rw [pullback.congrHom_rfl, Category.id_comp]))
+    (hlift.trans (by rw [CategoryTheory.Limits.pullback.congrHom_rfl, Category.id_comp]))
 
 /-- **`AlgebraicGeometry.Space.RelativeMorphism.toFibrePair` depends only on its data.** -/
 theorem RelativeMorphism.toFibrePair_congr (g : X' ⟶ X) (hg : g.hom ≫ x.hom = x'.hom)
@@ -541,7 +543,7 @@ instance isIso_relativeHomFibreComparison (g : X' ⟶ X) (hg : g.hom ≫ x.hom =
         rw [← sections_relativeHomPostcompose HX' HX g.hom hg (op T) _, ← hc,
           HX.sections_app (relativeHomPoint HX p) _, sections_relativeHomPoint]
       refine ⟨((p.fibreSections g).pairEquiv T).symm (p.toFibrePair g hg _ _ hpair), ?_⟩
-      refine pullbackObj_ext (relativeHomPoint HX p)
+      refine CategoryTheory.Limits.pullbackObj_ext (relativeHomPoint HX p)
         (relativeHomPostcompose HX' HX g.hom hg) _ y ?_ ?_
       · rw [hfst, (p.fibreSections g).projection_pairEquiv, Equiv.apply_symm_apply,
           RelativeMorphism.toFibrePair_base, yonedaEquiv_yoneda_map]
@@ -688,3 +690,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,17 +57,19 @@ quasi-coherence.
 * [Stacks, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Cells05VG
+open scoped _root_.AlgebraicGeometry
 
 section Big
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, finite freeness, big Zariski site.**  A quasi-coherent `𝒪_S`-module
 `𝓕` is finite free if and only if `𝓕^a` is finite free on `(Sch/S)_Zar`. -/
@@ -116,7 +118,7 @@ end Big
 /-- **Descent, Lemma 05VG, finite freeness, small Zariski site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is finite free if and only if `𝓕^a` is finite free on `S_Zar`. -/
 @[stacks 05VG "finite free, small site S_Zar"]
-theorem isFiniteFree_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u}) (S : Scheme.{u})
+theorem isFiniteFree_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.IsFiniteFree S.ringCatSheaf 𝓕 ↔
       SheafOfModules.IsFiniteFree _ ((SmallZariski.associatedModule B S hS).obj 𝓕) :=
@@ -125,7 +127,7 @@ theorem isFiniteFree_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u}) (
 /-- **Descent, Lemma 05VG, finite freeness, small étale site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is finite free if and only if `𝓕^a` is finite free on `S_étale`. -/
 @[stacks 05VG "finite free, small site S_étale"]
-theorem isFiniteFree_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem isFiniteFree_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [h𝓕 : 𝓕.IsQuasicoherent] :
     SheafOfModules.IsFiniteFree S.ringCatSheaf 𝓕 ↔
       SheafOfModules.IsFiniteFree _ ((SmallEtale.associatedModule B S hS).obj 𝓕) :=
@@ -133,7 +135,7 @@ theorem isFiniteFree_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u}) (S : 
 
 section SmallFlat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, finite freeness, small smooth site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is finite free if and only if `𝓕^a` is finite free on `S_smooth`. -/
@@ -167,3 +169,4 @@ end SmallFlat
 end AlgebraicGeometry.Cells05VG
 
 end
+end Stacks

@@ -53,15 +53,17 @@ would be read in the `Space` namespace.
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -97,7 +99,7 @@ theorem isSyntomic_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace 
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
         IsSyntomic B S hS (pullback.fst g f),
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) → IsSyntomic B S hS (pullback.fst g f),
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) → IsSyntomic B S hS (pullback.fst g f),
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         IsSurjective B S hS g ∧ IsEtale B S hS g ∧ IsSyntomic B S hS (pullback.fst g f),
       ∃ (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X),
@@ -109,15 +111,16 @@ theorem isSyntomic_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace 
         IsEtale B S hS p ∧ IsEtale B S hS q ∧ IsSurjective B S hS p ∧
           p ≫ f = yoneda.map a ≫ q ∧ IsSyntomic B S hS (yoneda.map a),
       ∃ (I : Type u) (Yopen : I → Subfunctor Y) (J : I → Type u)
-        (Xopen : ∀ i, J i → Subfunctor (pullback f (Yopen i).ι)),
+        (Xopen : ∀ i, J i → Subfunctor (Limits.pullback f (Yopen i).ι)),
         IsZariskiCover B S hS I Yopen ∧ (∀ i, IsZariskiCover B S hS (J i) (Xopen i)) ∧
           ∀ i j, IsSyntomic B S hS ((Xopen i j).ι ≫ pullback.snd f (Yopen i).ι)
     ] :=
   holdsOnEveryEtaleChart_tfae B S hS
-    (@_root_.AlgebraicGeometry.Syntomic.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.syntomic_isEtaleLocalOnSourceAndTarget inferInstance inferInstance
-    (fun g hg => have := hg; _root_.AlgebraicGeometry.syntomic_of_etale g) hX hY f
+    (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    syntomic_isEtaleLocalOnSourceAndTarget inferInstance inferInstance
+    (fun g hg => have := hg; syntomic_of_etale g) hX hY f
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

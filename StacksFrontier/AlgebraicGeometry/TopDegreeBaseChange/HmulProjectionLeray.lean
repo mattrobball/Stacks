@@ -105,7 +105,7 @@ All three factors of that isomorphism are components of natural transformations:
 factorization of the single functor through the bounded below homotopy category, the unit of
 `RF` — inverted, hence `inv_square` — and the commutation of `F` with placing an object in
 degree zero. -/
-theorem rightDerivedFunctorPlusObjSingleIso_naturality (X : A) (hX : F.rightAcyclic X)
+theorem rightDerivedFunctorPlusObjSingleIso_naturality (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X))
     (u : X ⟶ X) :
     F.rightDerivedFunctorPlus.map ((DerivedCategory.Plus.singleFunctor A 0).map u) ≫
         (rightDerivedFunctorPlusObjSingleIso F X hX).hom =
@@ -131,14 +131,14 @@ theorem rightDerivedFunctorPlusObjSingleIso_naturality (X : A) (hX : F.rightAcyc
     infer_instance
   comp_two_squares
     (map_comp_square F.rightDerivedFunctorPlus
-      ((Functor.singleFunctorPlusIsoCompQh 0).hom.naturality u))
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).hom.naturality u))
     (comp_two_squares
       (inv_square
         (asIso (F.rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.singleFunctor A 0).obj X)))
         (F.rightDerivedFunctorPlusUnith.naturality
           ((HomotopyCategory.Plus.singleFunctor A 0).map u)))
-      (F.mapSingleFunctorCompQhIso.hom.naturality u))
+      ((CategoryTheory.Functor.mapSingleFunctorCompQhIso F).hom.naturality u))
 
 /-- **An endomorphism crosses the `ℤ`-indexed collapse of the derived functor of a composite.**
 For `X` right acyclic for `F` and `u : X ⟶ X`,
@@ -151,12 +151,12 @@ applied to `rightDerivedFunctorPlusObjSingleIso`. Reading
 `CategoryTheory.Functor.rightDerivedPlus` as the homology of `RF` at an object placed in degree
 zero needs no unfolding lemma: it is its definition. -/
 theorem rightDerivedPlusCollapseIso_naturality
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I))
-    (X : A) (hX : F.rightAcyclic X) (n : ℤ) (u : X ⟶ X) :
-    ((F ⋙ G).rightDerivedPlus n).map u ≫
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) (n : ℤ) (u : X ⟶ X) :
+    ((CategoryTheory.Functor.rightDerivedPlus (F ⋙ G) n)).map u ≫
         (rightDerivedPlusCollapseIso F G hFG X hX n).hom =
       (rightDerivedPlusCollapseIso F G hFG X hX n).hom ≫
-        (G.rightDerivedPlus n).map (F.map u) :=
+        ((CategoryTheory.Functor.rightDerivedPlus G n)).map (F.map u) :=
   map_comp_square (DerivedCategory.Plus.homologyFunctor C n)
     (comp_two_squares
       ((Stacks.Cohomology.DerivedPushforwardSections.compIso F G hFG).hom.naturality
@@ -174,8 +174,8 @@ The two changes of indexing are crossed by the naturality of
 for the last, the last factor of the definition being an inverted component — and the middle
 factor is `rightDerivedPlusCollapseIso_naturality`. -/
 theorem rightDerivedCollapseIso_naturality
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I))
-    (X : A) (hX : F.rightAcyclic X) (n : ℕ) (u : X ⟶ X) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) (n : ℕ) (u : X ⟶ X) :
     ((F ⋙ G).rightDerived n).map u ≫ (rightDerivedCollapseIso F G hFG X hX n).hom =
       (rightDerivedCollapseIso F G hFG X hX n).hom ≫
         (G.rightDerived n).map (F.map u) :=
@@ -203,17 +203,17 @@ That isomorphism is a component of the natural isomorphism
 exactness inputs for restriction of scalars are the ones the definition itself uses. -/
 theorem restrictScalarsRightDerivedIso_naturality (F : X.Modules) (n : ℕ) (u : F ⟶ F) :
     (ModuleCat.restrictScalars f.appTop.hom).map
-          (((moduleGlobalSections X).rightDerived n).map u) ≫
+          (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).map u) ≫
         (restrictScalarsRightDerivedIso f F n).hom =
       (restrictScalarsRightDerivedIso f F n).hom ≫
-        ((Scheme.Modules.pushforward f ⋙ moduleGlobalSections S).rightDerived n).map u := by
+        ((Scheme.Modules.pushforward f ⋙ Cohomology.AffineBase.moduleGlobalSections S).rightDerived n).map u := by
   let R := ModuleCat.restrictScalars.{u} f.appTop.hom
   have _ : R.Additive := ⟨by intros; rfl⟩
   have _ : PreservesFiniteLimits R := ⟨fun _ _ _ => ⟨fun {_} => inferInstance⟩⟩
   have _ : PreservesFiniteColimits R := ⟨fun _ _ _ => ⟨fun {_} => inferInstance⟩⟩
   have _ : R.PreservesHomology := Functor.preservesHomologyOfExact R
-  exact (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso (moduleGlobalSections X) R
-    (Scheme.Modules.pushforward f ⋙ moduleGlobalSections S)
+  exact (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso (Cohomology.AffineBase.moduleGlobalSections X) R
+    (Scheme.Modules.pushforward f ⋙ Cohomology.AffineBase.moduleGlobalSections S)
     (sectionsRestrictionIsoTop f) n).hom.naturality u
 
 /-- **[Stacks, Tag 089W] is natural in the module.** For an affine morphism `f : X ⟶ S`, a
@@ -226,13 +226,13 @@ two acyclicity inputs of [Stacks, Tag 089W], and the two squares just proved are
 theorem cohomologyIsoPushforward_naturality [IsAffineHom f] (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ) (u : F ⟶ F) :
     (ModuleCat.restrictScalars f.appTop.hom).map
-          (((moduleGlobalSections X).rightDerived n).map u) ≫
+          (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).map u) ≫
         (cohomologyIsoPushforward f F n).hom =
       (cohomologyIsoPushforward f F n).hom ≫
-        ((moduleGlobalSections S).rightDerived n).map ((Scheme.Modules.pushforward f).map u) :=
+        ((Cohomology.AffineBase.moduleGlobalSections S).rightDerived n).map ((Scheme.Modules.pushforward f).map u) :=
   comp_two_squares
     (restrictScalarsRightDerivedIso_naturality f F n u)
-    (rightDerivedCollapseIso_naturality (Scheme.Modules.pushforward f) (moduleGlobalSections S)
+    (rightDerivedCollapseIso_naturality (Scheme.Modules.pushforward f) (Cohomology.AffineBase.moduleGlobalSections S)
       (rightAcyclic_moduleGlobalSections_pushforward_obj f) F
       (rightAcyclic_pushforward_of_isAffineHom f F) n u)
 
@@ -251,10 +251,10 @@ theorem cohomologyPullbackIsoPushforward_naturality
     (hF' : F'.IsQuasicoherent) (n : ℕ)
     (u : (Scheme.Modules.pullback h').obj F' ⟶ (Scheme.Modules.pullback h').obj F') :
     (ModuleCat.restrictScalars h'.appTop.hom).map
-          (((moduleGlobalSections X'').rightDerived n).map u) ≫
+          (((Cohomology.AffineBase.moduleGlobalSections X'').rightDerived n).map u) ≫
         (cohomologyPullbackIsoPushforward h' F' hF' n).hom =
       (cohomologyPullbackIsoPushforward h' F' hF' n).hom ≫
-        ((moduleGlobalSections X').rightDerived n).map ((Scheme.Modules.pushforward h').map u) :=
+        ((Cohomology.AffineBase.moduleGlobalSections X').rightDerived n).map ((Scheme.Modules.pushforward h').map u) :=
   have : F'.IsQuasicoherent := hF'
   have : ((Scheme.Modules.pullback h').obj F').IsQuasicoherent :=
     AffineBaseChange.isQuasicoherent_pullback h' F'

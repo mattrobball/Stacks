@@ -24,13 +24,15 @@ sheafification is reflective, transported along
 underlying presheaf of `h_U` with `h_U` itself which subcanonicity provides.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.Subcanonical] [HasWeakSheafify J (Type max u v)]
@@ -51,3 +53,4 @@ noncomputable def sheafifiedYonedaIsoUliftYoneda' :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -47,11 +47,13 @@ defined for an arbitrary sheaf of modules, with no invertibility hypothesis.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 universe u z
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
 
@@ -88,3 +90,4 @@ noncomputable abbrev IsRegularMeromorphicSection (O : TopCat.Sheaf CommRingCat.{
     (Stacks.Sheaves.Differentials.ringSheaf (totalQuotientSheaf O)).property s
 
 end AlgebraicGeometry
+end Stacks

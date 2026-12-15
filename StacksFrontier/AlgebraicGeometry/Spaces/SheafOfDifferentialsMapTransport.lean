@@ -65,15 +65,17 @@ equality, so no comparison of the two spellings of the direct image of modules o
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y Z Y' Y'' X' : AlgebraicSpaces B S hS}
 
 /-! ### Transporting the characterizing property of Stacks 04CX -/
@@ -120,11 +122,11 @@ theorem modulePushforward_map_pushforwardUniversalDerivationHom (f : X' ⟶ X) (
         ((pushforwardUniversalDerivationHom B S hS f p').hom.app U t) =
       (pushforwardUniversalDerivationHom B S hS f p'').hom.app U t := by
   have hd : universalDerivationHom B S hS p' ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k =
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k =
       universalDerivationHom B S hS p'' :=
     CategoryTheory.Sheaf.hom_ext_sections fun V y => hk V y
   have key : pushforwardUniversalDerivationHom B S hS f p' ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePushforward B S hS f).map k) =
       pushforwardUniversalDerivationHom B S hS f p'' := by
     rw [pushforwardUniversalDerivationHom_eq, pushforwardUniversalDerivationHom_eq,
@@ -133,7 +135,7 @@ theorem modulePushforward_map_pushforwardUniversalDerivationHom (f : X' ⟶ X) (
     refine congrArg (fun m => structureSharpSet B S hS f ≫ m) ?_
     refine Eq.trans ((smallEtaleDirectImage B S hS f).map_comp _ _).symm ?_
     exact congrArg (smallEtaleDirectImage B S hS f).map hd
-  exact Sheaf.sections_congr key U t
+  exact CategoryTheory.Sheaf.sections_congr key U t
 
 /-- **A comparison map of Stacks 04CX composed with a morphism carrying universal differentials
 to universal differentials is again a comparison map of Stacks 04CX**, for the square whose
@@ -193,8 +195,8 @@ theorem universalDerivation_sharpIsoInv (p : X ⟶ Y) (q : X ⟶ Z)
       (universalDerivation B S hS p).d x :=
   PresheafOfModulesOfCommRing.Derivation.congr_d
     ((differentialsHomEquiv B S hS q (sheafOfDifferentials B S hS p)).apply_symm_apply
-      ((universalDerivation B S hS p).precompBase e.hom.hom
-        (sharpFactorHom B S hS p q e he))) x
+      ((PresheafOfModulesOfCommRing.Derivation'.precompBase (D := (universalDerivation B S hS p)) e.hom.hom
+        (sharpFactorHom B S hS p q e he)))) x
 
 section EtaleBase
 
@@ -286,3 +288,4 @@ end EtaleBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

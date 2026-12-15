@@ -149,8 +149,8 @@ private lemma isZero_inverseImage_homology_of_isZero {X' Y Y' : Scheme.{u}} {f :
         ((etaleAbelianDerivedDirectImage.{u, 0} f).obj
           ((DerivedCategory.singleFunctor _ 0).obj N)))) := by
   have := isIso_etaleAbelianSheafDerivedBaseChange_of_isProper f g₀ g' f' sq N hT
-  refine IsZero.of_iso ?_ (((etaleAbelianInverseImage.{u, 0} g₀).mapDerivedCategoryHomologyIso
-    q).app _).symm
+  refine IsZero.of_iso ?_ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, 0} g₀)
+    q)).app _).symm
   refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor _ q).mapIso
     (asIso (etaleAbelianSheafDerivedBaseChange.{u, 0} f g₀ g' f' sq.w N)))
   exact h _ (Iso.refl _)
@@ -300,8 +300,8 @@ theorem isZero_rightDerived_etaleModuleDirectImage_extensionByZero [IsProper g]
   let : HasDerivedCategory (Sheaf B.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     HasDerivedCategory.standard _
   let M := (etaleModuleExtensionByZero.{u, 0} Λ j).obj F
-  have hab : (etaleAbelianDirectImage.{u, 0} g).rightAcyclic
-      ((etaleModuleForgetAb.{u, 0} Λ A).obj M) :=
+  have hab : (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, 0} g)
+      ((etaleModuleForgetAb.{u, 0} Λ A).obj M)) :=
     (rightAcyclic_etaleAbelianDirectImage_iff.{u, 0} g _).2 fun q hq =>
       isZero_homology_etaleAbelianDerivedDirectImage_of_refinement hjk _
         (fun _ t ht => isZero_etaleAbelianInverseImage_forget_extensionByZero Λ F t ht)

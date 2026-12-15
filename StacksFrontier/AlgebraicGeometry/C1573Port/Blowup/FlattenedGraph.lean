@@ -51,24 +51,24 @@ open _root_.AlgebraicGeometry.C1573
 open.** A morphism locally of finite presentation from a quasi-compact scheme to a quasi-compact
 quasi-separated scheme, flat over a quasi-compact open `D`, has a finitely presented centre `K`
 supported exactly on the complement of `D` along whose blowup the strict transform is flat. -/
-theorem C1573.exists_flat_strictTransformToBlowUp_of_flat_restrict {W Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.C1573.exists_flat_strictTransformToBlowUp_of_flat_restrict {W Z : Scheme.{u}}
     [CompactSpace W] [CompactSpace Z] [QuasiSeparatedSpace Z] (f : W ⟶ Z)
     [LocallyOfFinitePresentation f]
     (D : Z.Opens) (hD : IsCompact (D : Set Z)) [Flat (f ∣_ D)] :
-    ∃ K : Z.IdealSheafData, FinitePresentation K.subschemeι ∧
-      K.supportSet = (D : Set Z)ᶜ ∧ Flat (strictTransformToBlowUp f K) := by
-  have : W.unitModule.IsFiniteType :=
-    SheafOfModules.instIsFiniteTypeOfIsFinitePresentation (Scheme.unitModule W)
-  have hfp : ((Scheme.Modules.pullback (f ⁻¹ᵁ D).ι).obj W.unitModule).IsFinitePresentation :=
+    ∃ K : Z.IdealSheafData, Stacks.AlgebraicGeometry.FinitePresentation K.subschemeι ∧
+      K.supportSet = (D : Set Z)ᶜ ∧ Flat (Stacks.AlgebraicGeometry.strictTransformToBlowUp f K) := by
+  have : (Stacks.AlgebraicGeometry.Scheme.unitModule W).IsFiniteType :=
+    SheafOfModules.instIsFiniteTypeOfIsFinitePresentation (Stacks.AlgebraicGeometry.Scheme.unitModule W)
+  have hfp : ((Scheme.Modules.pullback (f ⁻¹ᵁ D).ι).obj (Stacks.AlgebraicGeometry.Scheme.unitModule W)).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation (f ⁻¹ᵁ D).toScheme.ringCatSheaf).prop_of_iso
-      (Scheme.Modules.pullbackUnitIso (f ⁻¹ᵁ D).ι).symm inferInstance
-  have hfl : IsFlatOver (f ∣_ D).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ D).ι).obj W.unitModule) :=
-    (isFlatOver_iff_of_moduleIso _ (Scheme.Modules.pullbackUnitIso (f ⁻¹ᵁ D).ι)).mpr
-      (isFlatOver_unit_of_flat (f ∣_ D))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (f ⁻¹ᵁ D).ι).symm inferInstance
+  have hfl : Stacks.AlgebraicGeometry.IsFlatOver (f ∣_ D).toLRSHom.toShHom
+      ((Scheme.Modules.pullback (f ⁻¹ᵁ D).ι).obj (Stacks.AlgebraicGeometry.Scheme.unitModule W)) :=
+    (Stacks.AlgebraicGeometry.isFlatOver_iff_of_moduleIso _ (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (f ⁻¹ᵁ D).ι)).mpr
+      (Stacks.AlgebraicGeometry.isFlatOver_unit_of_flat (f ∣_ D))
   obtain ⟨K, hKfp, hKsupp, hKflat⟩ :=
-    exists_flatteningCentre_supportSet_eq_compl f W.unitModule D hD hfp hfl
-  exact ⟨K, hKfp, hKsupp, (flat_strictTransformToBlowUp_iff f K).mpr hKflat⟩
+    Stacks.AlgebraicGeometry.exists_flatteningCentre_supportSet_eq_compl f (Stacks.AlgebraicGeometry.Scheme.unitModule W) D hD hfp hfl
+  exact ⟨K, hKfp, hKsupp, (Stacks.AlgebraicGeometry.flat_strictTransformToBlowUp_iff f K).mpr hKflat⟩
 
 end AlgebraicGeometry
 
@@ -79,14 +79,14 @@ variable {S V D Z P : Scheme.{u}} (pV : V ⟶ S) (pD : D ⟶ S) (pZ : Z ⟶ S) (
   [IsOpenImmersion ι] (hι : ι ≫ pZ = pD) (p : P ⟶ V) (q : P ⟶ D) (hpq : p ≫ pV = q ≫ pD)
 
 /-- The morphism `(p, q) : P ⟶ V ×_S D`. -/
-abbrev C1573.graph : P ⟶ pullback pV pD := pullback.lift p q hpq
+abbrev C1573.graph : P ⟶ Limits.pullback pV pD := pullback.lift p q hpq
 
 /-- The open immersion `V ×_S D ⟶ V ×_S Z`. -/
-abbrev C1573.graphOpen : pullback pV pD ⟶ pullback pV pZ :=
+abbrev C1573.graphOpen : Limits.pullback pV pD ⟶ Limits.pullback pV pZ :=
   pullback.map pV pD pV pZ (𝟙 V) ι (𝟙 S) (by simp) (by simp [hι])
 
 /-- The composite `γ : P ⟶ V ×_S Z`. -/
-abbrev C1573.graphZ : P ⟶ pullback pV pZ := graph pV pD p q hpq ≫ graphOpen pV pD pZ ι hι
+abbrev C1573.graphZ : P ⟶ Limits.pullback pV pZ := graph pV pD p q hpq ≫ graphOpen pV pD pZ ι hι
 
 /-- The projection `f : W ⟶ Z` of the scheme-theoretic image of `γ`. -/
 abbrev C1573.imageToZ : (graphZ pV pD pZ ι hι p q hpq).image ⟶ Z :=
@@ -109,7 +109,7 @@ theorem C1573.isPullback_graphOpen : IsPullback (graphOpen pV pD pZ ι hι) (pul
 
 /-- The open `V ×_S D` of `V ×_S Z` is the inverse image of `D`. -/
 theorem C1573.range_graphOpen : Set.range (graphOpen pV pD pZ ι hι).base =
-    (pullback.snd pV pZ ⁻¹ᵁ ι.opensRange : Set ↥(pullback pV pZ)) := by
+    (pullback.snd pV pZ ⁻¹ᵁ ι.opensRange : Set ↥(Limits.pullback pV pZ)) := by
   have h := isPullback_graphOpen pV pD pZ ι hι
   rw [← h.isoPullback_hom_fst, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
     (show Function.Surjective h.isoPullback.hom.base from
@@ -141,7 +141,7 @@ variable [QuasiCompact (graphZ pV pD pZ ι hι p q hpq)]
 namespace C1573
 /-- The morphism from `P` to the scheme-theoretic image of `γ` is an open immersion. -/
 instance : IsOpenImmersion (graphZ pV pD pZ ι hι p q hpq).toImage :=
-  isOpenImmersion_toImage _ (.inl inferInstance)
+  AlgebraicGeometry.isOpenImmersion_toImage _ (.inl inferInstance)
 
 end C1573
 /-- **`P` is the inverse image of `D` in the scheme-theoretic image `W` of `γ`.** -/
@@ -188,7 +188,7 @@ theorem C1573.toImage_imageToZ : (graphZ pV pD pZ ι hι p q hpq).toImage ≫
     ← Category.assoc, pullback.lift_snd]
 
 /-- The morphism `V ×_S Z' ⟶ V ×_S Z` induced by a morphism `b : Z' ⟶ Z`. -/
-abbrev C1573.baseMap {Z' : Scheme.{u}} (b : Z' ⟶ Z) : pullback pV (b ≫ pZ) ⟶ pullback pV pZ :=
+abbrev C1573.baseMap {Z' : Scheme.{u}} (b : Z' ⟶ Z) : Limits.pullback pV (b ≫ pZ) ⟶ Limits.pullback pV pZ :=
   pullback.map pV (b ≫ pZ) pV pZ (𝟙 V) b (𝟙 S) (by simp) (by simp)
 
 /-- The square exhibiting `V ×_S Z'` as the base change of `V ×_S Z` along `b : Z' ⟶ Z`. -/
@@ -199,7 +199,7 @@ theorem C1573.isPullback_baseMap {Z' : Scheme.{u}} (b : Z' ⟶ Z) :
 /-- The comparison `W ×_Z Z' ⟶ V ×_S Z'` for a morphism `b : Z' ⟶ Z`, the base change of the
 closed immersion `W ⟶ V ×_S Z`. -/
 abbrev C1573.imageBaseChange {Z' : Scheme.{u}} (b : Z' ⟶ Z) :
-    pullback (imageToZ pV pD pZ ι hι p q hpq) b ⟶ pullback pV (b ≫ pZ) :=
+    Limits.pullback (imageToZ pV pD pZ ι hι p q hpq) b ⟶ Limits.pullback pV (b ≫ pZ) :=
   pullback.lift (pullback.fst _ b ≫ (graphZ pV pD pZ ι hι p q hpq).imageι ≫ pullback.fst pV pZ)
     (pullback.snd _ b) (by
       have h := pullback.condition (f := imageToZ pV pD pZ ι hι p q hpq) (g := b)
@@ -236,12 +236,12 @@ end C1573
 into the base change along the blowup `Z' ⟶ Z` in `K`, flat over `Z'`, with the same kernel
 ideal sheaf as the graph `P ⟶ V ×_S Z'` of `p` and of `q` followed by the section of the blowup
 over `D`: `T` is the strict transform of `W`, the scheme-theoretic image of `P`. -/
-theorem C1573.exists_flat_closure_graph [CompactSpace ↥(pullback pV pZ)] [CompactSpace Z]
+theorem C1573.exists_flat_closure_graph [CompactSpace ↥(Limits.pullback pV pZ)] [CompactSpace Z]
     [QuasiSeparatedSpace Z] (hDc : IsCompact (ι.opensRange : Set Z)) [Flat q]
     [LocallyOfFinitePresentation (imageToZ pV pD pZ ι hι p q hpq)] :
     ∃ (K : Z.IdealSheafData) (hK : K.supportSet = (ι.opensRange : Set Z)ᶜ),
-      FinitePresentation K.subschemeι ∧
-      ∃ (T : Scheme.{u}) (j : T ⟶ pullback pV (AlgebraicGeometry.blowUpToBase K ≫ pZ)),
+      AlgebraicGeometry.FinitePresentation K.subschemeι ∧
+      ∃ (T : Scheme.{u}) (j : T ⟶ Limits.pullback pV (AlgebraicGeometry.blowUpToBase K ≫ pZ)),
         IsClosedImmersion j ∧ Flat (j ≫ pullback.snd _ _) ∧
         j.ker = (pullback.lift p (q ≫ ι.isoOpensRange.hom ≫
           Stacks.Blowup.C1573.sectionOver ι.opensRange K hK) (by
@@ -265,10 +265,10 @@ theorem C1573.exists_flat_closure_graph [CompactSpace ↥(pullback pV pZ)] [Comp
     rw [show f ∣_ D' = e.inv ≫ q ≫ ι.isoOpensRange.hom by rw [← hfe, Iso.inv_hom_id_assoc]]
     infer_instance
   obtain ⟨K, hKfp, hKsupp, hflat⟩ :=
-    exists_flat_strictTransformToBlowUp_of_flat_restrict f D' hDc
+    AlgebraicGeometry.C1573.exists_flat_strictTransformToBlowUp_of_flat_restrict f D' hDc
   refine ⟨K, hKsupp, hKfp, _,
     (Stacks.StrictTransform.ideal f (AlgebraicGeometry.blowUpToBase K)
-      (exceptionalIdeal K)).subschemeι ≫
+      (AlgebraicGeometry.exceptionalIdeal K)).subschemeι ≫
       imageBaseChange pV pD pZ ι hι p q hpq (AlgebraicGeometry.blowUpToBase K),
     inferInstance, ?_, ?_⟩
   · rw [Category.assoc, pullback.lift_snd]

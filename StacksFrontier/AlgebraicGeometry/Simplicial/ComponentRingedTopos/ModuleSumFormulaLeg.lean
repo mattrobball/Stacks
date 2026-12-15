@@ -62,9 +62,10 @@ Stacks 0D72 (6) compare their own summand against it.
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -127,3 +128,4 @@ theorem homEquiv_moduleSumFormulaLeg_app
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

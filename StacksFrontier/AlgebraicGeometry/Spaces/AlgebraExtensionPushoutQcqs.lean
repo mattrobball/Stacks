@@ -52,6 +52,7 @@ All four functors involved are exact, so cohomology conditions transfer along th
 * [Stacks Project, Tag 0D0Y](https://stacks.math.columbia.edu/tag/0D0Y)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,13 +68,14 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.AlgebraExtension
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.AlgebraExtension
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The ring transport from `𝒪_X` to its restriction to the model: the identity of each ring. -/
 def smallEtaleModelRingTransport (X : AlgebraicSpaces B S hS) :
@@ -150,7 +152,7 @@ instance smallEtaleModelModulesEquivULift_functor_additive (X : AlgebraicSpaces 
 /-- Quasi-coherence is invariant under isomorphism. -/
 theorem isQuasicoherentOnSite_iff_of_iso {C : Type*} [Category* C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} {M N : SheafOfModules.{u + 1} R} (e : M ≅ N) :
-    M.IsQuasicoherentOnSite ↔ N.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite N) :=
   ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso e, SheafOfModules.IsQuasicoherentOnSite.of_iso
       e.symm⟩
 
@@ -173,7 +175,7 @@ instance modelULift_preservesFiniteColimits (X : AlgebraicSpaces B S hS) :
 theorem isQuasicoherentOnSite_spaceULift_iff (X : AlgebraicSpaces B S hS)
     (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj
         X.property))) :
-    ((spaceULift B S hS X).obj G).IsQuasicoherentOnSite ↔ G.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((spaceULift B S hS X).obj G)) ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite G) :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_anyUniverse B S hS X.obj X.property _).trans
     ((isCartesianOnAffineCharts_uliftForPresentation_iff B S hS X.obj X.property G).trans
       (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_anyUniverse B S hS X.obj
@@ -191,7 +193,7 @@ def spaceULiftModelIso (X : AlgebraicSpaces B S hS) (M : RestrictedModelModules 
 -/
 abbrev modelQcohProp (X : AlgebraicSpaces B S hS) : ObjectProperty (SheafOfModules.{u + 1}
     (modelRingSheaf B S hS X)) :=
-  fun N ↦ ((smallEtaleModelModulesEquivULift B S hS X).inverse.obj N).IsQuasicoherentOnSite
+  fun N ↦ (Stacks.SheafOfModules.IsQuasicoherentOnSite ((smallEtaleModelModulesEquivULift B S hS X).inverse.obj N))
 
 /-- The property `modelQcohProp` is closed under isomorphisms. -/
 instance modelQcohProp_isClosedUnderIsomorphisms (X : AlgebraicSpaces B S hS) :
@@ -275,7 +277,7 @@ theorem qcohDerivedProp_modelNaiveCotangentComplex :
   let E' := smallEtaleModelModulesEquivULift B S hS X
   let U := modelULift B S hS X
   let Pu : ObjectProperty (RestrictedModelModules B S hS X) :=
-    fun M ↦ (E.inverse.obj M).IsQuasicoherentOnSite
+    fun M ↦ (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.inverse.obj M))
   let P₂ := modelQcohProp B S hS X
   let P₁ : ObjectProperty (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property))) :=
@@ -320,7 +322,7 @@ The quasi-coherence of `NL_{X/Y}` which the source's proof uses is
 [Stacks Project, Tag 0D0Y]. -/
 @[stacks 0D3P]
 theorem isEquivalence_of_isPushoutFunctor_of_isIso_coherator_map_of_qcqs
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {M N : SheafOfModules.{u} ((sheafCompose (SmallEtale.topology B S hS X.obj)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj (structureSheaf B S hS X.obj X.property))}
@@ -339,3 +341,4 @@ theorem isEquivalence_of_isPushoutFunctor_of_isIso_coherator_map_of_qcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

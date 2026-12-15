@@ -69,9 +69,10 @@ maximal spectrum, so the hypothesis is discharged rather than assumed.
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry TopCat
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.AlgebraicGeometry _root_.TopCat
 
 open scoped TensorProduct
 
@@ -726,7 +727,7 @@ private lemma twoOpenModuleSection_unitHom_isIso {X : Scheme.{u}}
   exact IsIso.of_isIso_comp_right f e.hom
 
 private lemma hom_ext_of_over_eq {X : Scheme.{u}}
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     {M N : SheafOfModules.{u} O} {ι : Type u} (W : ι → X.Opens)
     (hW : (Opens.grothendieckTopology X).CoversTop W)
     (f g : SheafOfModules.Hom M N) (h : ∀ i, f.over (W i) = g.over (W i)) : f = g := by
@@ -747,7 +748,7 @@ private lemma hom_ext_of_over_eq {X : Scheme.{u}}
     ((congrArg (fun k => M.val.presheaf.map b.op ≫ k) hh).trans (G.naturality b.op))
 
 private lemma epi_of_epi_over {X : Scheme.{u}}
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     {M N : SheafOfModules.{u} O} {ι : Type u} (W : ι → X.Opens)
     (hW : (Opens.grothendieckTopology X).CoversTop W)
     (f : M ⟶ N) (hf : ∀ i, Epi (f.over (W i))) : Epi f := by
@@ -759,7 +760,7 @@ private lemma epi_of_epi_over {X : Scheme.{u}}
   exact (cancel_epi (f.over (W i))).mp (congrArg (fun q => q.over (W i)) h)
 
 private lemma nonempty_generatingSections_of_unitHom_epi_over {X : Scheme.{u}}
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     (M : SheafOfModules.{u} O) {ι : Type u} (W : ι → X.Opens)
     (hW : (Opens.grothendieckTopology X).CoversTop W) (s : ι → M.sections)
     (hs : ∀ i, Epi ((M.unitHomEquiv.symm (s i)).over (W i))) :
@@ -1074,7 +1075,7 @@ lemma comap_ne_bot_of_fractionRing {B K : Type u} [CommRing B] [Field K]
 sections over a nonempty affine open `U` and the stalk at a one-dimensional point outside `U`
 is a field. -/
 lemma isField_subring_of_contains_sections_and_stalk
-    (X : Scheme.{u}) [IsIntegral X] [X.IsSeparated]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [X.IsSeparated]
     (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U]
     (x : X) (hx : x ∉ U) (hdim : ringKrullDim (X.presheaf.stalk x) = 1)
     (T : Subring X.functionField)
@@ -1099,7 +1100,7 @@ lemma isField_subring_of_contains_sections_and_stalk
       ext a
       exact hα a
     have hb : CommRingCat.ofHom β ≫ CommRingCat.ofHom T.subtype =
-        X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial) := by
+        X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes _root_.trivial) := by
       ext b
       exact hβ b
     rw [ha, hb, X.SpecMap_stalkSpecializes_fromSpecStalk]
@@ -1142,7 +1143,7 @@ lemma subring_subtype_surjective_of_isField {B K : Type u} [CommRing B] [Field K
 /-- The map to the function field induced by the inclusions of the sections over a nonempty
 affine open `U` and of the stalk at a one-dimensional point outside `U` is surjective on their
 tensor product. -/
-lemma tensorProduct_stalk_surjective (X : Scheme.{u}) [IsIntegral X] [X.IsSeparated]
+lemma tensorProduct_stalk_surjective (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [X.IsSeparated]
     (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U]
     (x : X) (hx : x ∉ U) (hdim : ringKrullDim (X.presheaf.stalk x) = 1)
     (A B : Subring X.functionField)
@@ -1174,7 +1175,7 @@ lemma tensorProduct_stalk_surjective (X : Scheme.{u}) [IsIntegral X] [X.IsSepara
 /-- An integral separated scheme carries a nonzero section over a nonempty affine open `U` whose
 inverse in the function field has, at each of finitely many one-dimensional points outside `U`,
 a germ in the maximal ideal. -/
-lemma exists_ne_zero_inverse_germs (X : Scheme.{u}) [IsIntegral X] [X.IsSeparated]
+lemma exists_ne_zero_inverse_germs (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [X.IsSeparated]
     (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U]
     {ι : Type u} [Finite ι] (x : ι → X) (hx : ∀ i, x i ∉ U)
     (hn : ∀ i, IsNoetherianRing (X.presheaf.stalk (x i)))
@@ -1235,14 +1236,14 @@ lemma exists_ne_zero_inverse_germs (X : Scheme.{u}) [IsIntegral X] [X.IsSeparate
     simpa only [(eB i).apply_symm_apply] using hgm
 
 /-- The generic point of an integral scheme lies in every nonempty open set. -/
-lemma genericPoint_mem_of_nonempty (X : Scheme.{u}) [IsIntegral X]
+lemma genericPoint_mem_of_nonempty (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (W : X.Opens) [Nonempty W] : genericPoint X ∈ W :=
   ((genericPoint_spec X).mem_open_set_iff W.isOpen).mpr (by simpa using ‹Nonempty W›)
 
 /-- If the complement of a nonempty affine open `U` of an integral separated scheme is a finite
 set of one-dimensional points, then `U` has a complementary open `V` carrying sections inverse
 to one another on `U ⊓ V`, the one on `V` vanishing at every point of `V` outside `U`. -/
-lemma exists_inverse_sections (X : Scheme.{u}) [IsIntegral X] [X.IsSeparated]
+lemma exists_inverse_sections (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [X.IsSeparated]
     (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U]
     {ι : Type u} [Finite ι] [Nonempty ι] (x : ι → X) (hx : ∀ i, x i ∉ U)
     (hboundary : ∀ y : X, y ∉ U → ∃ i, x i = y)
@@ -1310,7 +1311,7 @@ finite complement along which the local rings are Noetherian of dimension one is
 nonvanishing open of a global section of a globally generated invertible module. -/
 @[stacks 09NB]
 theorem exists_isInvertible_generatingSections_nonvanishingOpen_eq
-    (X : Scheme.{u}) [IsIntegral X] [X.IsSeparated]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [X.IsSeparated]
     (U : X.Opens) (hU : IsAffineOpen U) (hU_nonempty : U ≠ ⊥)
     (hfinite : ((U : Set X)ᶜ).Finite)
     (hnoetherian : ∀ x : X, x ∉ U → IsNoetherianRing (X.presheaf.stalk x))
@@ -1328,7 +1329,7 @@ theorem exists_isInvertible_generatingSections_nonvanishingOpen_eq
   by_cases htop : U = ⊤
   · subst U
     exact exists_invertible_of_inverse_sections X ⊤ ⊤ (by simp) 1 1
-      (by simp) (fun _ _ h => (h trivial).elim)
+      (by simp) (fun _ _ h => (h _root_.trivial).elim)
   let : Nonempty U := Opens.nonempty_coeSort.mpr ((Opens.ne_bot_iff_nonempty U).mp hU_nonempty)
   let ι := (U : Set X)ᶜ
   let : Finite ι := hfinite.to_subtype
@@ -1344,3 +1345,4 @@ theorem exists_isInvertible_generatingSections_nonvanishingOpen_eq
 end AlgebraicGeometry
 
 end
+end Stacks

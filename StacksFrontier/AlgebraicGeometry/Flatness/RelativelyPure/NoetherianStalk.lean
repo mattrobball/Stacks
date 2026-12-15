@@ -53,11 +53,13 @@ situation that flat descent of universal purity applies to.
 * [Stacks Project, Tag 05J8](https://stacks.math.columbia.edu/tag/05J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -65,11 +67,11 @@ universe u
 bijective. -/
 private theorem bijective_algebraMap_of_henselianLocalRing (R A : Type u) [CommRing R]
     [HenselianLocalRing R] [CommRing A] [IsLocalRing A] [Algebra R A]
-    [IsHenselization R (ResidueField R) A] : Function.Bijective (algebraMap R A) := by
-  have : IsLocalHom (algebraMap R A) := IsHenselization.isLocalHom (L := ResidueField R)
-  have : HenselianLocalRing A := IsHenselization.henselian R (ResidueField R)
-  have hind := IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := A)
-  have hres := (IsHenselization.residueField_map_bijective (R := R) (Rh := A)).surjective
+    [IsLocalRing.IsHenselization R (ResidueField R) A] : Function.Bijective (algebraMap R A) := by
+  have : IsLocalHom (algebraMap R A) := IsLocalRing.IsHenselization.isLocalHom (L := ResidueField R)
+  have : HenselianLocalRing A := IsLocalRing.IsHenselization.henselian R (ResidueField R)
+  have hind := IsLocalRing.IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := A)
+  have hres := (IsLocalRing.IsHenselization.residueField_map_bijective (R := R) (Rh := A)).surjective
   obtain ⟨f, hf, _⟩ := HenselianLocalRing.existsUnique_isLocalHom_of_ind_etale
     (R := R) (Rh := A) (Sh := R) hind hres
   have : IsLocalHom f := hf
@@ -87,16 +89,16 @@ private theorem bijective_algebraMap_of_henselianLocalRing (R A : Type u) [CommR
 spectrum: the canonical morphism to the base is an isomorphism. -/
 @[ega "IV 18.6.6"]
 private theorem isIso_henselizationToBase_of_henselianLocalRing (R : CommRingCat.{u})
-    [HenselianLocalRing R] : IsIso (henselizationToBase (Spec R) (closedPoint R)) := by
-  have : HenselianLocalRing ((Spec R).presheaf.stalk (closedPoint R)) :=
-    HenselianLocalRing.of_ringEquiv (stalkClosedPointIso R).commRingCatIsoToRingEquiv.symm
+    [HenselianLocalRing R] : IsIso (henselizationToBase (AlgebraicGeometry.Spec R) (closedPoint R)) := by
+  have : HenselianLocalRing ((AlgebraicGeometry.Spec R).presheaf.stalk (closedPoint R)) :=
+    HenselianLocalRing.of_ringEquiv (AlgebraicGeometry.stalkClosedPointIso R).commRingCatIsoToRingEquiv.symm
   have : IsIso (CommRingCat.ofHom (algebraMap
-      ((Spec R).presheaf.stalk (closedPoint R))
-      (henselizationRing (Spec R) (closedPoint R)))) :=
+      ((AlgebraicGeometry.Spec R).presheaf.stalk (closedPoint R))
+      (henselizationRing (AlgebraicGeometry.Spec R) (closedPoint R)))) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
       (bijective_algebraMap_of_henselianLocalRing _ _)
-  have : IsIso ((Spec R).fromSpecStalk (closedPoint R)) := by
-    rw [← Spec_stalkClosedPointIso]
+  have : IsIso ((AlgebraicGeometry.Spec R).fromSpecStalk (closedPoint R)) := by
+    rw [← AlgebraicGeometry.Spec_stalkClosedPointIso]
     infer_instance
   unfold henselizationToBase
   infer_instance
@@ -104,15 +106,15 @@ private theorem isIso_henselizationToBase_of_henselianLocalRing (R : CommRingCat
 /-- The structure map from the local ring of `S` at `s` to the henselization of that local ring
 is local. -/
 @[ega "IV 18.6.6" "(i)"]
-private instance isLocalHom_algebraMap_henselizationRing (S : Scheme.{u}) (s : S) :
+private instance isLocalHom_algebraMap_henselizationRing (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     IsLocalHom (algebraMap (S.presheaf.stalk s) (henselizationRing S s)) :=
-  HenselizationTower.instIsLocalHomHenselization (localHenselizationTower S s)
+  IsLocalRing.HenselizationTower.instIsLocalHomHenselization (localHenselizationTower S s)
 
 /-- The henselization of the local ring of `S` at `s` is flat over that local ring. -/
 @[ega "IV 18.6.6" "(iii)"]
-private instance flat_algebraMap_henselizationRing (S : Scheme.{u}) (s : S) :
+private instance flat_algebraMap_henselizationRing (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
     Module.Flat (S.presheaf.stalk s) (henselizationRing S s) :=
-  HenselizationTower.instFlatHenselization (localHenselizationTower S s)
+  IsLocalRing.HenselizationTower.instFlatHenselization (localHenselizationTower S s)
 
 /-- The base change of a pre-pure situation along the canonical morphism from the henselization
 of the base at the distinguished point, which is flat at the closed point. -/
@@ -131,19 +133,19 @@ private def henselianBaseChange (P : PrePureSituation.{u}) :
         (algebraMap (P.S.presheaf.stalk P.s) (henselizationRing P.S P.s))).hom :=
       isLocalHom_algebraMap_henselizationRing P.S P.s
     change (P.S.fromSpecStalk P.s).base
-      ((Spec.map (CommRingCat.ofHom (algebraMap (P.S.presheaf.stalk P.s)
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (P.S.presheaf.stalk P.s)
         (henselizationRing P.S P.s)))).base (closedPoint (henselizationRing P.S P.s))) = P.s
-    rw [Spec_closedPoint]
-    exact Scheme.fromSpecStalk_closedPoint
+    rw [AlgebraicGeometry.Spec_closedPoint]
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   flatAt := by
-    have : Flat (Spec.map (CommRingCat.ofHom (algebraMap (P.S.presheaf.stalk P.s)
+    have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (P.S.presheaf.stalk P.s)
         (henselizationRing P.S P.s)))) :=
-      Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
-    have : Flat (P.S.fromSpecStalk P.s) := flat_fromSpecStalk P.S P.s
-    have : Flat (henselizationToBase P.S P.s) := by
+      AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
+    have : AlgebraicGeometry.Flat (P.S.fromSpecStalk P.s) := flat_fromSpecStalk P.S P.s
+    have : AlgebraicGeometry.Flat (henselizationToBase P.S P.s) := by
       unfold henselizationToBase
       infer_instance
-    exact Flat.stalkMap (henselizationToBase P.S P.s) _
+    exact AlgebraicGeometry.Flat.stalkMap (henselizationToBase P.S P.s) _
 
 /-- The pre-pure situation over the henselization of the base at the distinguished point. -/
 private abbrev henselianSituation (P : PrePureSituation.{u}) : PrePureSituation.{u} :=
@@ -202,7 +204,7 @@ fibre over a point implies universal purity along that fibre: an impurity can be
 test family quasi-finite at the distinguished point, and then with its test family an elementary
 étale neighbourhood. -/
 theorem isUniversallyPureAlong_of_isPureAlong_of_isLocallyNoetherian
-    (P : PrePureSituation.{u}) [IsLocallyNoetherian P.S] (hP : IsPureAlong P) :
+    (P : PrePureSituation.{u}) [AlgebraicGeometry.IsLocallyNoetherian P.S] (hP : IsPureAlong P) :
     IsUniversallyPureAlong P := by
   intro D hD
   obtain ⟨E, hE, hEqf⟩ := exists_isImpurity_quasiFiniteAt P ⟨D, hD⟩
@@ -221,8 +223,8 @@ theorem isPureAlong_iff_isUniversallyPureAlong_of_isNoetherianRing_stalk
   refine ⟨fun hP => ?_, fun hP D _ _ => hP D⟩
   have : IsNoetherianRing (henselizationRing P.S P.s) :=
     isNoetherianRing_of_isHenselization (P.S.presheaf.stalk P.s) (henselizationRing P.S P.s)
-  have : IsLocallyNoetherian (henselianSituation P).S :=
-    inferInstanceAs (IsLocallyNoetherian (Spec (CommRingCat.of (henselizationRing P.S P.s))))
+  have : AlgebraicGeometry.IsLocallyNoetherian (henselianSituation P).S :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of (henselizationRing P.S P.s))))
   exact universallyPureAlong_of_flatPointedBaseChange (henselianBaseChange P)
     (isUniversallyPureAlong_of_isPureAlong_of_isLocallyNoetherian (henselianSituation P)
       (isPureAlong_henselianSituation P hP))
@@ -230,3 +232,4 @@ theorem isPureAlong_iff_isUniversallyPureAlong_of_isNoetherianRing_stalk
 end AlgebraicGeometry
 
 end
+end Stacks

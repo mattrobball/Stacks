@@ -104,12 +104,12 @@ structure PresentingCover (R : Sheaf J RingCat.{w}) (K : Type w) [Category.{w} K
     (J.over (obj i)).WEqualsLocallyBijective AddCommGrpCat.{w}
   /-- Every quasi-coherent module is globally presented on the slice site at each member. -/
   hasGlobalPresentation_over (M : _root_.SheafOfModules.{w} R) :
-    M.IsQuasicoherentOnSite → ∀ i, (M.over (obj i)).HasGlobalPresentation
+    (SheafOfModules.IsQuasicoherentOnSite M) → ∀ i, (HasGlobalPresentation (M.over (obj i)))
   /-- Global presentations on the slice site at each member are closed under colimits of
   shape `K`. -/
   hasGlobalPresentation_of_isColimit (i : I)
     (D : K ⥤ _root_.SheafOfModules.{w} (R.over (obj i))) (c : Cocone D) :
-    IsColimit c → (∀ k, (D.obj k).HasGlobalPresentation) → c.pt.HasGlobalPresentation
+    IsColimit c → (∀ k, (HasGlobalPresentation (D.obj k))) → (HasGlobalPresentation c.pt)
 
 variable {R : Sheaf J RingCat.{w}} {K : Type w} [Category.{w} K]
   [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -129,8 +129,8 @@ member of a presenting cover.  The closure field of the cover is applied to the 
 diagram, which is a colimit diagram again because restriction preserves colimits. -/
 theorem hasGlobalPresentation_of_isColimit_over (P : PresentingCover R K)
     {D : K ⥤ _root_.SheafOfModules.{w} R} {c : Cocone D} (hc : IsColimit c)
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) (i : P.I) :
-    (c.pt.over (P.obj i)).HasGlobalPresentation :=
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) (i : P.I) :
+    (HasGlobalPresentation (c.pt.over (P.obj i))) :=
   have := P.overFunctor_preservesColimits i
   P.hasGlobalPresentation_of_isColimit i _ _
     (isColimitOfPreserves (_root_.SheafOfModules.overFunctor.{w} R (P.obj i)) hc)
@@ -140,8 +140,8 @@ theorem hasGlobalPresentation_of_isColimit_over (P : PresentingCover R K)
 the shape of the colimit. -/
 theorem isQuasicoherentOnSite_of_isColimit (P : PresentingCover R K)
     {D : K ⥤ _root_.SheafOfModules.{w} R} {c : Cocone D} (hc : IsColimit c)
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
-    c.pt.IsQuasicoherentOnSite :=
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
+    (SheafOfModules.IsQuasicoherentOnSite c.pt) :=
   (isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation c.pt).2
     ⟨P.I, P.obj, P.coversTop, fun i =>
       hasGlobalPresentation_of_isColimit_over P hc hD i⟩
@@ -150,14 +150,14 @@ theorem isQuasicoherentOnSite_of_isColimit (P : PresentingCover R K)
 its shape. -/
 theorem isQuasicoherentOnSite_colimit (P : PresentingCover R K)
     (D : K ⥤ _root_.SheafOfModules.{w} R) [HasColimit D]
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
-    (colimit D).IsQuasicoherentOnSite :=
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
+    (SheafOfModules.IsQuasicoherentOnSite (colimit D)) :=
   isQuasicoherentOnSite_of_isColimit P (colimit.isColimit D) hD
 
 /-- Quasi-coherence of sheaves of modules is closed under colimits of a given shape, given a
 presenting cover for that shape.  This is the form Mathlib's full-subcategory API consumes. -/
 theorem isClosedUnderColimitsOfShape_isQuasicoherentOnSite (P : PresentingCover R K) :
-    (_root_.SheafOfModules.isQuasicoherentOnSite.{u, v, w, w} R).IsClosedUnderColimitsOfShape
+    (isQuasicoherentOnSite.{u, v, w, w} R).IsClosedUnderColimitsOfShape
       K := by
   refine ⟨?_⟩
   rintro X ⟨p⟩
@@ -169,7 +169,7 @@ quasi-coherent modules has colimits of that shape. -/
 theorem hasColimitsOfShape_quasicoherentFullSubcategory
     [HasColimitsOfShape K (_root_.SheafOfModules.{w} R)] (P : PresentingCover R K) :
     HasColimitsOfShape K
-      (_root_.SheafOfModules.isQuasicoherentOnSite.{u, v, w, w} R).FullSubcategory :=
+      (isQuasicoherentOnSite.{u, v, w, w} R).FullSubcategory :=
   have := isClosedUnderColimitsOfShape_isQuasicoherentOnSite P
   inferInstance
 
@@ -179,7 +179,7 @@ sheaves preserves colimits of that shape. -/
 theorem preservesColimitsOfShape_quasicoherentι
     [HasColimitsOfShape K (_root_.SheafOfModules.{w} R)] (P : PresentingCover R K) :
     PreservesColimitsOfShape K
-      (_root_.SheafOfModules.isQuasicoherentOnSite.{u, v, w, w} R).ι :=
+      (isQuasicoherentOnSite.{u, v, w, w} R).ι :=
   have := isClosedUnderColimitsOfShape_isQuasicoherentOnSite P
   inferInstance
 

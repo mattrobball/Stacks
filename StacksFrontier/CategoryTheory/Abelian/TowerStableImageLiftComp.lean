@@ -25,9 +25,10 @@ monomorphism `Φ(Hₙ) ⟶ Φ(Tₙ)`. For `Φ` the identity this is
   image under `Φ` of the inclusion `Hₙ ⟶ Tₙ` is `α`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.LAdicTower
 
@@ -84,3 +85,4 @@ theorem LESData.liftStableImageComp_ι :
 end CategoryTheory.LAdicTower
 
 end
+end Stacks

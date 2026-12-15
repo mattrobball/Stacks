@@ -56,10 +56,11 @@ product of the witnesses smooths it.
 * [Stacks Project, Tag 0E7W](https://stacks.math.columbia.edu/tag/0E7W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -78,8 +79,8 @@ private theorem etale_of_finite_of_smooth (K A : Type*) [Field K] [CommRing A] [
     Algebra.TensorProduct.leftAlgebra (R := K) (S := Kbar) (A := Kbar) (B := A)
   let : Module.Finite Kbar (Kbar ⊗[K] A) := inferInstance
   let : Algebra.Smooth Kbar (Kbar ⊗[K] A) := inferInstance
-  have hred : IsReduced (Kbar ⊗[K] A) := Algebra.isReduced_of_smooth Kbar _
-  let : IsReduced (Kbar ⊗[K] A) := hred
+  have hred : _root_.IsReduced (Kbar ⊗[K] A) := Algebra.isReduced_of_smooth Kbar _
+  let : _root_.IsReduced (Kbar ⊗[K] A) := hred
   let : IsArtinianRing (Kbar ⊗[K] A) := IsArtinianRing.of_finite Kbar (Kbar ⊗[K] A)
   let : Finite (MaximalSpectrum (Kbar ⊗[K] A)) := inferInstance
   let ePi := IsArtinianRing.equivPi (Kbar ⊗[K] A)
@@ -448,3 +449,4 @@ public theorem exists_finite_powerSeries_specialFiber_etale_genericFiber
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

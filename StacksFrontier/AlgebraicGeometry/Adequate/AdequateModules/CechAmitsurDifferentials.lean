@@ -125,7 +125,7 @@ Accordingly no `@[stacks 06VL]` attribute is attached in this module.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory AdequateFunctor Opposite
+open AlgebraicGeometry CategoryTheory _root_.Stacks.AdequateFunctor Opposite
 open scoped TensorProduct
 
 universe w v u v₁ u₁ m
@@ -139,7 +139,7 @@ variable {A : Type u} [CommRing A] {D : Type u₁} [Category.{v₁} D]
 algebra `ι(B)` along a chosen map `u : B ⟶ C`. The two sides carry the `ι(B)`-algebra structures
 induced by `u` and by `u ≫ v`, and `ι(v)` is linear for them because `v` is a morphism under
 `B`. -/
-public def transitionLinearMap {B C E : D} (u : B ⟶ C) (v : C ⟶ E) :
+public def _root_.Stacks.AdequateFunctor.transitionLinearMap {B C E : D} (u : B ⟶ C) (v : C ⟶ E) :
     letI : Algebra (ι.obj B) (ι.obj C) := (ι.map u).hom.toRingHom.toAlgebra
     letI : Algebra (ι.obj B) (ι.obj E) := (ι.map (u ≫ v)).hom.toRingHom.toAlgebra
     ι.obj C →ₗ[ι.obj B] ι.obj E := by
@@ -158,12 +158,12 @@ public def transitionLinearMap {B C E : D} (u : B ⟶ C) (v : C ⟶ E) :
 
 /-- The linear map `transitionLinearMap ι u v` sends `c` to `ι(v)(c)`. -/
 @[simp]
-public theorem transitionLinearMap_apply {B C E : D} (u : B ⟶ C) (v : C ⟶ E) (c : ι.obj C) :
+public theorem _root_.Stacks.AdequateFunctor.transitionLinearMap_apply {B C E : D} (u : B ⟶ C) (v : C ⟶ E) (c : ι.obj C) :
     transitionLinearMap ι u v c = (ι.map v).hom c := rfl
 
 /-- The base-change comparison maps are compatible with the transition maps, on a pure tensor.
 Both sides are `ι(v)(c)` times the value of `F` on the composite `u ≫ v`. -/
-public theorem moduleValuedFunctorBaseChangeMap_map_tmul
+public theorem _root_.Stacks.AdequateFunctor.moduleValuedFunctorBaseChangeMap_map_tmul
     (F : ModuleValuedFunctorOn.{w} ι) {B C E : D} (u : B ⟶ C) (v : C ⟶ E)
     (c : ι.obj C) (x : F.obj (op (op B))) :
     letI : Algebra (ι.obj B) (ι.obj C) := (ι.map u).hom.toRingHom.toAlgebra
@@ -184,7 +184,7 @@ the identifications `ι(C) ⊗_{ι(B)} F(B) ≅ F(C)` of the terms of the extend
 the terms of the extended Amitsur complex carry each coface map of one complex to the coface map
 of the other, hence each alternating sum to the other. No flatness and no adequacy is used; they
 are needed only to make the comparison maps bijective, which is [Stacks, Tag 06UW]. -/
-public theorem moduleValuedFunctorBaseChangeMap_naturality
+public theorem _root_.Stacks.AdequateFunctor.moduleValuedFunctorBaseChangeMap_naturality
     (F : ModuleValuedFunctorOn.{w} ι) {B C E : D} (u : B ⟶ C) (v : C ⟶ E) :
     letI : Algebra (ι.obj B) (ι.obj C) := (ι.map u).hom.toRingHom.toAlgebra
     letI : Algebra (ι.obj B) (ι.obj E) := (ι.map (u ≫ v)).hom.toRingHom.toAlgebra
@@ -205,17 +205,17 @@ end AdequateFunctor
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### The differential agreement for the affine sections of a sheaf of modules -/
 
 /-- The structure morphism out of the base algebra is the only morphism out of it: composing it
 with any morphism of the site algebras gives the structure morphism of the target. -/
 public theorem baseAlgebraInSiteHom_comp (B : BigSite τ S) (A : CommRingCat.{u})
-    (hA : schemeSizeBelow B.cutoff (Spec A))
-    {C E : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)} (v : C ⟶ E) :
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
+    {C E : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)} (v : C ⟶ E) :
     baseAlgebraInSiteHom B A hA C ≫ v = baseAlgebraInSiteHom B A hA E :=
-  baseAlgebraHom_comp (schemeSizeBelow B.cutoff) hA v
+  baseAlgebraHom_comp (AlgebraicGeometry.schemeSizeBelow B.cutoff) hA v
 
 /-- **The flat base change identifications of Tag 06VL commute with the transition maps.**
 
@@ -229,9 +229,9 @@ in silence. It holds for every `F` and every `v`: no adequacy, no flatness, no s
 public theorem affineSectionBaseChangeMap_naturality (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (hA : schemeSizeBelow B.cutoff (Spec A))
-    {C E : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)} (v : C ⟶ E) :
-    letI ic := AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
+    {C E : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)} (v : C ⟶ E) :
+    letI ic := AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)
     letI u := baseAlgebraInSiteHom B A hA C
     letI : Algebra (ic.obj (baseAlgebraInSite B A hA)) (ic.obj C) :=
       (ic.map u).hom.toRingHom.toAlgebra

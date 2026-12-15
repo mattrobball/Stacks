@@ -30,15 +30,17 @@ module to the chart and the stalk at the geometric point are compared in Stacks 
   chart.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {x : GeometricPoint B S hS X}
 
 /-- The lift of a geometric point into a Zariski open of the chart of a small étale
@@ -46,7 +48,7 @@ neighbourhood containing the point under the chosen lift. -/
 noncomputable def chartOpenLift (V : SmallEtaleNeighborhood x)
     (W : (chartScheme V.chart).Opens) (hw : chartPoint B S hS X V ∈ W) :
     (chartGeometricPoint V).source ⟶ W.toScheme :=
-  IsOpenImmersion.lift W.ι (chartGeometricPoint V).hom (by
+  AlgebraicGeometry.IsOpenImmersion.lift W.ι (chartGeometricPoint V).hom (by
     rintro _ ⟨z, rfl⟩
     have hz : z = closedPoint (chartGeometricPoint V).residueField := Subsingleton.elim _ _
     subst z
@@ -57,7 +59,7 @@ geometric point of the chart. -/
 theorem chartOpenLift_comp (V : SmallEtaleNeighborhood x)
     (W : (chartScheme V.chart).Opens) (hw : chartPoint B S hS X V ∈ W) :
     chartOpenLift B S hS V W hw ≫ W.ι = (chartGeometricPoint V).hom :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The chosen lift of the geometric point into a Zariski open of the chart, as a morphism over
 the base into `AlgebraicGeometry.Space.chartOpenOver`. -/
@@ -119,3 +121,4 @@ noncomputable def chartOpenNeighborhoodHom (V : SmallEtaleNeighborhood x)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

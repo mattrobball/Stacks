@@ -53,7 +53,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 private instance : ObjectProperty.IsClosedUnderKernels (adequate.{u, u} B) :=
   adequate_isClosedUnderKernels B
@@ -177,9 +177,9 @@ public theorem bijective_mapExtAddHom_ι_adequate_one :
       (adequate.{u, u} B).ι.essImage Z → adequate.{u, u} B Z := by
     rintro Z ⟨W, ⟨e⟩⟩
     exact (adequate.{u, u} B).prop_of_iso e W.property
-  refine (adequate.{u, u} B).ι.bijective_mapExtAddHom_one_of_essImage_shortExact.{u + 1, u + 1}
+  refine (CategoryTheory.Functor.bijective_mapExtAddHom_one_of_essImage_shortExact.{u + 1, u + 1} (adequate.{u, u} B).ι
     (fun S hS h₁ h₃ ↦ ⟨⟨S.X₂, (adequate_isClosedUnderExtensions B).prop_X₂_of_shortExact hS
-      (hmem _ h₁) (hmem _ h₃)⟩, ⟨Iso.refl _⟩⟩) F G
+      (hmem _ h₁) (hmem _ h₃)⟩, ⟨Iso.refl _⟩⟩) F G)
 
 /-- For `U = Spec A` affine, the natural map
 `Ext^n_{Adeq(𝒪)}(𝓕, 𝓖) ⟶ Ext^n_{Mod((Sch/U)_τ, 𝒪)}(𝓕, 𝓖)` is bijective for all adequate `𝓕`,
@@ -204,11 +204,11 @@ public theorem bijective_mapExtAddHom_ι_adequate_of_siteModuleExtension :
     letI : HasExt.{u + 1} (siteModuleFunctors B) := HasExt.standard _
     (∀ X : siteModuleFunctors B,
       AdequateFunctor.IsLinearlyAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) X →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) X →
       ∀ (M : ModuleCat.{u} A) (q : ℕ),
         Subsingleton (Abelian.Ext.{u + 1} (C := siteModuleFunctors B) X
           ((AdequateFunctor.moduleExtensionFunctorOn.{u, u}
-            (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj M)
+            (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj M)
           (q + 1))) →
       ∀ (F G : (adequate.{u, u} B).FullSubcategory) (n : ℕ),
         Function.Bijective ((adequate.{u, u} B).ι.mapExtAddHom.{u + 1, u + 1} F G n) := by
@@ -223,14 +223,14 @@ public theorem bijective_mapExtAddHom_ι_adequate_of_siteModuleExtension :
 the full subcategory `algebraInSite A (schemeSizeBelow B.cutoff)`. -/
 public theorem siteModuleFunctors_eq :
     siteModuleFunctors B = AdequateFunctor.ModuleValuedFunctorOn.{u, u}
-      (AdequateFunctor.algebraInSite (A : Type u) (schemeSizeBelow B.cutoff)).ι :=
+      (AdequateFunctor.algebraInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι :=
   rfl
 
 attribute [local instance] HasDerivedCategory.standard in
 /-- `Ext` vanishing in the derived-category form `Abelian.zExt` gives it in Mathlib's form
 `Abelian.Ext.{u + 1}`, on the module-valued functors on the algebras of the site. -/
 public theorem subsingleton_ext_siteModuleFunctors_of_zExt
-    (X Y : siteModuleFunctors B) (n : ℕ) (h : Subsingleton (Abelian.zExt X Y n)) :
+    (X Y : siteModuleFunctors B) (n : ℕ) (h : Subsingleton (CategoryTheory.Abelian.zExt X Y n)) :
     letI : HasExt.{u + 1} (siteModuleFunctors B) := HasExt.standard _
     Subsingleton (Abelian.Ext.{u + 1} X Y n) :=
   let : HasExt.{u + 1} (siteModuleFunctors B) := HasExt.standard _
@@ -258,11 +258,11 @@ public theorem bijective_mapExtAddHom_ι_adequate_of_siteZExt :
       hasExt_of_hasDerivedCategory _
     (∀ X : siteModuleFunctors B,
       AdequateFunctor.IsLinearlyAdequate
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) X →
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) X →
       ∀ (M : ModuleCat.{u} A) (i : ℤ), 0 < i →
-        Subsingleton (Abelian.zExt X
+        Subsingleton (CategoryTheory.Abelian.zExt X
           ((AdequateFunctor.moduleExtensionFunctorOn.{u, u}
-            (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj M) i)) →
+            (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj M) i)) →
       ∀ (F G : (adequate.{u, u} B).FullSubcategory) (n : ℕ),
         Function.Bijective ((adequate.{u, u} B).ι.mapExtAddHom.{u + 1, u + 1} F G n) :=
   fun hcore ↦ bijective_mapExtAddHom_ι_adequate_of_siteModuleExtension B fun X hX M q ↦

@@ -18,11 +18,13 @@ global functions `A = Γ(U, 𝒪_U)`.  For `a ∈ A`, multiplication by `a` on `
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
@@ -31,7 +33,7 @@ attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
 local notation "𝒪[" Y "]" => AlgebraicStacks.fppfStructureRingSheaf _ _ _ Y
 local notation "𝒪c[" Y "]" => AlgebraicStacks.fppfStructureSheaf _ _ _ Y
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : AlgebraicStacks.IsAffineHom B S hS g)
 
@@ -69,14 +71,14 @@ theorem affinePushforward_map_globalMul_whiskerRight_mul (a : schemeGlobalRing U
     Functor.monObjObj (F := Stacks.SheafOfModules.sheafifyFunctor (𝒪c[𝒳]).obj
       (AlgebraicStacks.isSheaf_structureRingPresheaf B S hS 𝒳))
       (X := PresheafOfModules.algebraPresheaf (pushforwardCommRingHom g hg))
-  have h₁ := Functor.map_whiskerRight_mul (Stacks.SheafOfModules.sheafifyFunctor (𝒪c[𝒳]).obj
+  have h₁ := CategoryTheory.Functor.map_whiskerRight_mul (Stacks.SheafOfModules.sheafifyFunctor (𝒪c[𝒳]).obj
       (AlgebraicStacks.isSheaf_structureRingPresheaf B S hS 𝒳))
     (M := PresheafOfModules.algebraPresheaf (pushforwardCommRingHom g hg))
     (PresheafOfModules.algebraPresheafMulBy (pushforwardCommRingHom g hg)
       (pushforwardGlobalSection g hg a)
       (fun f => globalSection_map.{u, w} U a ((affineRightAdjoint g hg).op.map f)))
     (PresheafOfModules.algebraPresheafMulBy_whiskerRight_mul _ _ _)
-  have h₂ := @MonObj.ofIso_whiskerRight_mul _ _ (AlgebraicStacks.modulesMonoidalCategory B S hS 𝒳)
+  have h₂ := @CategoryTheory.MonObj.ofIso_whiskerRight_mul _ _ (AlgebraicStacks.modulesMonoidalCategory B S hS 𝒳)
     _ _ M (Stacks.SheafOfModules.sheafifyValIso (𝒪c[𝒳]).obj
       (AlgebraicStacks.isSheaf_structureRingPresheaf B S hS 𝒳)
       (affinePushforwardStructureSheaf g hg)) _ h₁
@@ -88,3 +90,4 @@ theorem affinePushforward_map_globalMul_whiskerRight_mul (a : schemeGlobalRing U
   exact h₂
 
 end AlgebraicGeometry.Stack
+end Stacks

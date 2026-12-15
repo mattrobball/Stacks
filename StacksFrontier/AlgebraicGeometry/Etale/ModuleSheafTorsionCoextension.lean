@@ -38,13 +38,15 @@ after restriction of scalars, a resolution by sheaves of `Λ`-modules acyclic fo
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Limits of modules at the universes at hand, so that instance search does not have to solve
 `max (u + 1) ?r = u + 1`. -/
@@ -361,3 +363,4 @@ end Exhaustion
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

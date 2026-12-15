@@ -60,13 +60,15 @@ equalities of objects (`app_retype`, `map_retype`) that are identities definitio
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Whiskering cancels a composite `α ≫ β = 𝟙`. -/
 private theorem whiskerLeft_comp_whiskerLeft_assoc_of_comp_eq_id {C D E : Type*} [Category C]
@@ -95,7 +97,7 @@ theorem map_retype {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
 
 section Pasting
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {U X Z ZU : AlgebraicSpaces B S hS}
 
@@ -466,9 +468,9 @@ end Pasting
 
 section Fibre
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
   (σ : X ⟶ relativeProjSymmetricAlgebra X E hE hb) (hσ : σ ≫ projectiveBundleπ X E hE hb = 𝟙 X)
   {T T' : BigFppfOver B S hS} (h : T' ⟶ T) (x : yoneda.obj T ⟶ X.obj)
 
@@ -621,3 +623,4 @@ end Fibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

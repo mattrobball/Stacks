@@ -31,26 +31,28 @@ pairing, read through the comparison of the two realizations.
 * [Stacks Project, Tag 01F1](https://stacks.math.columbia.edu/tag/01F1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
 attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -122,3 +124,4 @@ theorem hodgeComponentCup_exteriorProductComponent (p q i j : ℕ)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

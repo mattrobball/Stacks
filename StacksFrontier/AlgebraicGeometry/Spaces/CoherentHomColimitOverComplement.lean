@@ -76,9 +76,10 @@ bijectivity of `AlgebraicGeometry.Space.canonicalMapToSections` below.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -383,3 +384,4 @@ def canonicalMapToSections (F : Modules.{u, u} B S hS X.obj X.property) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

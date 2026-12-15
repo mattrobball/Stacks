@@ -37,6 +37,7 @@ likewise only used through its pullbacks.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe t w w' v u
@@ -129,3 +130,4 @@ theorem nonempty_of_cocycle (hE : E.sieve₀ ∈ J U)
   exact ⟨t⟩
 
 end PseudoTorsor
+end Stacks

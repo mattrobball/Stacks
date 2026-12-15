@@ -44,7 +44,9 @@ crosses universes without further hypotheses.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -141,3 +143,4 @@ public noncomputable def squareZeroExtensionDerivationOfLift
       hlift.toIsSquareZeroLift.derivation_apply b _⟩⟩
 
 end DividedPowers.TateResolution
+end Stacks

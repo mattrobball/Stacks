@@ -23,6 +23,7 @@ of thickenings (`isBaseChange_includeLeft`).
   `N ⊗[A'] F` is the base change of the thickening of `N`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -125,3 +126,4 @@ theorem isBaseChange_includeLeft (N : SmallAlg A' κ) (hY : Cardinal.mk (N.obj �
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

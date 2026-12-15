@@ -91,9 +91,10 @@ which is the spelling [Stacks, Tag 081S] and [Stacks, Tag 081T] consume.
 * [Stacks Project, Tag 0FLM](https://stacks.math.columbia.edu/tag/0FLM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -104,13 +105,13 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData)
 /-- The structure sheaf of `X`, read as a module over itself, is flat over the base exactly when
 the morphism is flat. -/
 private theorem isFlatOver_unitModule_iff_flat {X Y : Scheme.{u}} (g : X ⟶ Y) :
-    IsFlatOver g.toLRSHom.toShHom X.unitModule ↔ Flat g :=
+    IsFlatOver g.toLRSHom.toShHom (AlgebraicGeometry.Scheme.unitModule X) ↔ Flat g :=
   (forall_congr' fun z ↦ isFlatOverAt_unit_iff_isFlatAt g z).trans (Flat.iff_flat_stalkMap g).symm
 
 /-- The structure sheaf of `X`, read as a module over itself, is flat over `X` at every point:
 the identity is a flat morphism. -/
 theorem isFlatOverAt_unitModule_id (x : X) :
-    IsFlatOverAt (Scheme.Hom.toLRSHom (𝟙 X : X ⟶ X)).toShHom X.unitModule x :=
+    IsFlatOverAt (Scheme.Hom.toLRSHom (𝟙 X : X ⟶ X)).toShHom (AlgebraicGeometry.Scheme.unitModule X) x :=
   (isFlatOver_unitModule_iff_flat (𝟙 X)).mpr inferInstance x
 
 /-- **The strict transform of `𝒪_X` along the blowup of `X` in `I·𝒪_X` is the structure sheaf of
@@ -119,14 +120,14 @@ defining the strict transform is invertible, and the pullback of `𝒪_X` along 
 the base change `X ×_X X'` is the structure sheaf of `X ×_X X'`. -/
 def strictTransformSheafComapUnitIso :
     Stacks.StrictTransform.sheaf (𝟙 X : X ⟶ X) (blowUpToBase (I.comap f))
-        (exceptionalIdeal (I.comap f)) X.unitModule ≅
-      (Stacks.StrictTransform.baseChange (𝟙 X : X ⟶ X) (blowUpToBase (I.comap f))).unitModule :=
+        (exceptionalIdeal (I.comap f)) (AlgebraicGeometry.Scheme.unitModule X) ≅
+      (AlgebraicGeometry.Scheme.unitModule (Stacks.StrictTransform.baseChange (𝟙 X : X ⟶ X) (blowUpToBase (I.comap f)))) :=
   haveI : IsIso (Stacks.StrictTransform.π (𝟙 X : X ⟶ X) (blowUpToBase (I.comap f))
-      (exceptionalIdeal (I.comap f)) X.unitModule) :=
+      (exceptionalIdeal (I.comap f)) (AlgebraicGeometry.Scheme.unitModule X)) :=
     isIso_strictTransformSheaf_quotient_of_flat_at_exceptional (𝟙 X : X ⟶ X) (I.comap f)
-      X.unitModule fun x _ ↦ isFlatOverAt_unitModule_id x
+      (AlgebraicGeometry.Scheme.unitModule X) fun x _ ↦ isFlatOverAt_unitModule_id x
   (asIso (Stacks.StrictTransform.π (𝟙 X : X ⟶ X) (blowUpToBase (I.comap f))
-      (exceptionalIdeal (I.comap f)) X.unitModule)).symm ≪≫
+      (exceptionalIdeal (I.comap f)) (AlgebraicGeometry.Scheme.unitModule X))).symm ≪≫
     Scheme.Modules.pullbackUnitIso (pullback.fst (𝟙 X : X ⟶ X) (blowUpToBase (I.comap f)))
 
 /-- The closed immersion of [Stacks, Tag 080E] followed by the projection to the blowup is the
@@ -144,20 +145,20 @@ on the other, which is the strict transform of `𝒪_X`. -/
 theorem flat_strictTransformToBlowUp_iff :
     Flat (strictTransformToBlowUp f I) ↔
       IsFlatOver (pullback.snd f (blowUpToBase I)).toLRSHom.toShHom
-        (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) X.unitModule) := by
+        (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) (AlgebraicGeometry.Scheme.unitModule X)) := by
   have _ : (Stacks.StrictTransform.sheaf (𝟙 X : X ⟶ X) (blowUpToBase (I.comap f))
-      (exceptionalIdeal (I.comap f)) X.unitModule).IsQuasicoherent := inferInstance
+      (exceptionalIdeal (I.comap f)) (AlgebraicGeometry.Scheme.unitModule X)).IsQuasicoherent := inferInstance
   have h1 : IsFlatOver (pullback.snd f (blowUpToBase I)).toLRSHom.toShHom
-        (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) X.unitModule) ↔
+        (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) (AlgebraicGeometry.Scheme.unitModule X)) ↔
       IsFlatOver (pullback.snd f (blowUpToBase I)).toLRSHom.toShHom
         ((Scheme.Modules.pushforward (strictTransformBlowUpι f I)).obj
           (Stacks.StrictTransform.sheaf (𝟙 X : X ⟶ X) (blowUpToBase (I.comap f))
-            (exceptionalIdeal (I.comap f)) X.unitModule)) :=
-    isFlatOver_iff_of_moduleIso _ (strictTransformSheafBlowUpIso f I X.unitModule)
+            (exceptionalIdeal (I.comap f)) (AlgebraicGeometry.Scheme.unitModule X))) :=
+    isFlatOver_iff_of_moduleIso _ (strictTransformSheafBlowUpIso f I (AlgebraicGeometry.Scheme.unitModule X))
   have h2 := isFlatOver_pushforward_iff (strictTransformBlowUpι f I)
     (pullback.snd f (blowUpToBase I))
     (Stacks.StrictTransform.sheaf (𝟙 X : X ⟶ X) (blowUpToBase (I.comap f))
-      (exceptionalIdeal (I.comap f)) X.unitModule)
+      (exceptionalIdeal (I.comap f)) (AlgebraicGeometry.Scheme.unitModule X))
   have h3 := isFlatOver_iff_of_moduleIso
     (strictTransformBlowUpι f I ≫ pullback.snd f (blowUpToBase I)).toLRSHom.toShHom
     (strictTransformSheafComapUnitIso f I)
@@ -197,7 +198,7 @@ under exactly the source's hypotheses and with both clauses of its conclusion, i
 -/
 theorem exists_isAdmissibleBlowup_flat_strictTransform [CompactSpace S] [QuasiSeparatedSpace S]
     [LocallyOfFiniteType f] [QuasiCompact f] [QuasiSeparated f] (U : S.Opens)
-    (hU : IsCompact (U : Set S)) (H : AffineChartFlatteningCentre f X.unitModule U) :
+    (hU : IsCompact (U : Set S)) (H : AffineChartFlatteningCentre f (AlgebraicGeometry.Scheme.unitModule X) U) :
     ∃ I : S.IdealSheafData,
       FinitePresentation I.subschemeι ∧
         Disjoint (U : Set S) (I.support : Set S) ∧
@@ -205,7 +206,7 @@ theorem exists_isAdmissibleBlowup_flat_strictTransform [CompactSpace S] [QuasiSe
             Flat (strictTransformToBlowUp f I) := by
   have _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨I, hfp, hdisj, hadm, hflat⟩ :=
-    AffineChartFlatteningCentre.exists_isAdmissibleBlowup_isFlatOver f X.unitModule U hU H
+    AffineChartFlatteningCentre.exists_isAdmissibleBlowup_isFlatOver f (AlgebraicGeometry.Scheme.unitModule X) U hU H
   exact ⟨I, hfp, hdisj, hadm, (flat_strictTransformToBlowUp_iff f I).mpr hflat⟩
 
 /-- A morphism which is already flat needs no blowup: on every affine chart the unit ideal serves
@@ -224,9 +225,10 @@ theorem exists_isAdmissibleBlowup_flat_strictTransform_of_flat [CompactSpace S]
           Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase I) ∧
             Flat (strictTransformToBlowUp f I) :=
   exists_isAdmissibleBlowup_flat_strictTransform f U hU
-    (AffineChartFlatteningCentre.of_isFlatOver f X.unitModule U
+    (AffineChartFlatteningCentre.of_isFlatOver f (AlgebraicGeometry.Scheme.unitModule X) U
       ((isFlatOver_unitModule_iff_flat f).mpr inferInstance))
 
 end AlgebraicGeometry
 
 end
+end Stacks

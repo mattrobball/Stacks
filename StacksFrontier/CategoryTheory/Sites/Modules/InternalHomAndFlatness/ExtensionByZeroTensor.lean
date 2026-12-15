@@ -90,7 +90,7 @@ adjoint.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite AlgebraicGeometry
+open CategoryTheory MonoidalCategory Opposite _root_.Stacks.AlgebraicGeometry
 open Stacks.SheafOfModules.InternalHom (sheafTensorHomEquivPlain sheafTensorHomEquivPlain_apply
   internalHomSecondFunctor internalHomOverIso sheafInternalHomMapLeft)
 open Stacks.PresheafOfModules.InternalHom (presheafTensorHomEquiv_section_apply)
@@ -120,7 +120,7 @@ theorem tensorHomEquiv_apply
       (op (Over.mk (𝟙 U)))).hom y =
       b.val.app (op U)
         (((sheafificationForgetAdjunction O).unit.app
-              ((((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).flip.obj
+              ((((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).flip.obj
                 F.val)).obj G'.val)).app (op U)
           (x ⊗ₜ[O.obj.obj (op U)] y)) :=
   sheafTensorHomEquivPlain_apply J O G' F H b U x y
@@ -131,7 +131,7 @@ noncomputable def sheafTensorHomAdjunction
     (F : _root_.SheafOfModules (Stacks.SheafOfModules.Tensor.ringSheaf (J := J) O)) :
     ((sheafTensor.{u, u, u, u, u} O).obj F) ⊣ internalHomSecondFunctor J O F := by
   let shAdj := sheafificationForgetAdjunction O
-  let tensor := ((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).flip.obj F.val)
+  let tensor := ((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).flip.obj F.val)
   let G := internalHomSecondFunctor J O F
   let adj : Adjunction.CoreHomEquiv (((sheafTensor.{u, u, u, u, u} O).flip.obj F)) G :=
     { homEquiv := fun G' H => sheafTensorHomEquivPlain J O G' F H
@@ -182,7 +182,7 @@ theorem tensorHomEquiv_section_apply
     (((sheafTensorHomEquivPlain J O G' F H b).val.app (op U) x).app V).hom y =
       b.val.app (op V.unop.left)
         ((((sheafificationForgetAdjunction O).unit).app
-          ((((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).flip.obj F.val)).obj
+          ((((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).flip.obj F.val)).obj
             G'.val)).app
             (op V.unop.left)
           (G'.val.map V.unop.hom.op x ⊗ₜ[O.obj.obj (op V.unop.left)] y)) :=
@@ -208,11 +208,11 @@ theorem sheafTensorBraiding_inv_app_sheafifyUnit_tmul
     (x : G.val.obj (op U)) (y : F.val.obj (op U)) :
     (((sheafTensorBraiding.{u, u, u} O).app F).inv.app G).val.app (op U)
         ((((sheafificationForgetAdjunction O).unit).app
-          ((((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).flip.obj F.val)).obj
+          ((((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).flip.obj F.val)).obj
             G.val)).app (op U)
           (x ⊗ₜ[O.obj.obj (op U)] y)) =
       (((sheafificationForgetAdjunction O).unit).app
-        ((((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val)).obj
+        ((((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val)).obj
           G.val)).app (op U)
         (y ⊗ₜ[O.obj.obj (op U)] x) := by
   exact sheafification_map_unit_app_apply J O
@@ -227,11 +227,11 @@ theorem sheafTensor_map_app_sheafifyUnit_tmul
     (y : F.val.obj (op U)) (x : G.val.obj (op U)) :
     (((sheafTensor.{u, u, u, u, u} O).map φ).app G).val.app (op U)
         ((((sheafificationForgetAdjunction O).unit).app
-          ((((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val)).obj
+          ((((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val)).obj
             G.val)).app (op U)
           (y ⊗ₜ[O.obj.obj (op U)] x)) =
       (((sheafificationForgetAdjunction O).unit).app
-        ((((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F'.val)).obj
+        ((((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F'.val)).obj
           G.val)).app (op U)
         (φ.val.app (op U) y ⊗ₜ[O.obj.obj (op U)] x) := by
   exact sheafification_map_unit_app_apply J O (MonoidalCategory.whiskerRight φ.val G.val) (op U)
@@ -248,7 +248,7 @@ theorem tensorHomAdjunction_homEquiv_section_apply
     ((((sheafTensorHomAdjunction J O F).homEquiv G H f).val.app (op U) x).app V).hom y =
       f.val.app (op V.unop.left)
         ((((sheafificationForgetAdjunction O).unit).app
-          ((((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val)).obj
+          ((((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val)).obj
             G.val)).app
             (op V.unop.left)
           (y ⊗ₜ[O.obj.obj (op V.unop.left)]

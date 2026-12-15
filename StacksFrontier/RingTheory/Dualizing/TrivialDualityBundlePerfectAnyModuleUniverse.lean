@@ -73,10 +73,11 @@ of that equivalence and no choice of representative is made.
 * [Stacks Project, Tag 06Y6](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CochainComplex CochainComplex.DerivedTensor
 open Dualizing
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -370,3 +371,4 @@ theorem nonempty_derivedHom_iso_canonicalDerivedTensor_of_perfect_anyModuleUnive
 end Dualizing
 
 end
+end Stacks

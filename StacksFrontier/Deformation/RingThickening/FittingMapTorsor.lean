@@ -41,6 +41,7 @@ values on any lift of `b`.
 * [Stacks Project, Tag 08S5](https://stacks.math.columbia.edu/tag/08S5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Stacks.Deformation
@@ -457,3 +458,4 @@ theorem fittingMap_addTorsor_kaehlerDifferentialHom
 end Deformation.RingThickening
 
 end
+end Stacks

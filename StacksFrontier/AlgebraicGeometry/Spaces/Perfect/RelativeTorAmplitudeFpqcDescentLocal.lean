@@ -64,6 +64,7 @@ Tor amplitude on each slice is measured against the canonical derived tensor pro
 * [Stacks Project, Tag 0DKD](https://stacks.math.columbia.edu/tag/0DKD)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -73,14 +74,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TorAmplitude
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Transfer
 
@@ -443,7 +445,7 @@ theorem locallyHasFiniteTorDimension_derivedScalarRestriction_pullback_of_cartes
           a b hab)⟩
   · refine ⟨(BigFppfOver.toScheme B S hS).map
       (chartFiberProductLift B S hS g'.hom V V₂ x' q y).val z', ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp]
     change (BigFppfOver.toScheme B S
         hS).map ((chartFiberProductLift B S hS g'.hom V V₂ x' q y).val ≫
       (V₂.property.rep).snd (V.obj.hom ≫ g'.hom)) z' = z
@@ -511,7 +513,7 @@ theorem exists_isOpen_forall_hasTorAmplitudeCanonical_derivedModuleFiber
   obtain ⟨x, ξ, hξ, z', hz'⟩ := exists_geometricPoint_hom_of_point B S hS T β t
   obtain ⟨V₂, y, a, b, hab⟩ := exists_lift_hasTorAmplitude_derivedRestriction B S hS f E hE x
   let hr := V₂.property.rep
-  have hEt : Etale ((BigFppfOver.toScheme B S hS).map (hr.snd β)) :=
+  have hEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hr.snd β)) :=
     V₂.property.2 β (hr.fst β) (hr.snd β) (hr.isPullback β)
   have hopen : IsOpenMap ((BigFppfOver.toScheme B S hS).map (hr.snd β)).base := by
     have : AlgebraicGeometry.UniversallyOpen ((BigFppfOver.toScheme B S hS).map (hr.snd β)) :=
@@ -524,13 +526,13 @@ theorem exists_isOpen_forall_hasTorAmplitudeCanonical_derivedModuleFiber
     refine ⟨(BigFppfOver.toScheme B S hS).map (hr.lift (yoneda.map y.val) ξ hcompat) z', ?_⟩
     show ((BigFppfOver.toScheme B S hS).map (hr.snd β))
       ((BigFppfOver.toScheme B S hS).map (hr.lift (yoneda.map y.val) ξ hcompat) z') = t
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hr.lift_snd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hr.lift_snd]
     exact hz'
   · rintro t' ⟨c, rfl⟩
     obtain ⟨x', ξ', hξ', ζ, hζ⟩ := exists_geometricPoint_hom_of_point B S hS (hr.pullback β)
       (yoneda.map (hr.snd β) ≫ β) c
     refine ⟨x', ξ' ≫ hr.snd β, hξ', ⟨ζ, ?_⟩, ?_⟩
-    · rw [Functor.map_comp, Scheme.Hom.comp_apply, hζ]
+    · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hζ]
     · refine hasTorAmplitudeCanonical_derivedModuleFiber_of_derivedRestriction B S hS f E V₂ x'
         ⟨ξ' ≫ hr.fst' β, ?_⟩ a b hab
       have hw := congrFun (congrArg (fun η => η.app (Opposite.op x'.val.siteObject))
@@ -594,7 +596,7 @@ theorem exists_hasTorAmplitude_derivedRestriction_of_isAffine
       ((derivedScalarRestriction B S hS (f' i)).obj
         ((smallEtaleDerivedModulePullback B S hS (g' i)).obj E)))
     (U : (inverseImageRingedSite B S hS f).C)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
     ∃ a b : ℤ, Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude.{u + 1, u, u, u + 1}
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u + 1, u, u + 1}
         ((inverseImageRingedSite B S hS f).over U))
@@ -607,7 +609,7 @@ theorem exists_hasTorAmplitude_derivedRestriction_of_isAffine
   choose i α hα using hfac
   have hcpt : ∀ j, CompactSpace ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj (𝒰.X j))) := fun j => by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((BigAffineFppf.inclusion B S hS).obj (𝒰.X j))) := (𝒰.X j).property
     infer_instance
   choose a b hgood using fun j =>
@@ -640,16 +642,16 @@ theorem exists_hasTorAmplitude_derivedRestriction_of_isAffine
           (fun j => (BigAffineFppf.toScheme B S hS).map (𝒰.f j)) := by
       simp [PreZeroHypercover.presieve₀]
     change Presieve.map (BigAffineFppf.toScheme B S hS) 𝒰.presieve₀ ∈
-        Scheme.qcPrecoverage _ ∧
+        AlgebraicGeometry.Scheme.qcPrecoverage _ ∧
       Presieve.map (BigAffineFppf.toScheme B S hS) 𝒰.presieve₀ ∈
-        Scheme.precoverage @Flat _ at hfpqc
+        AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat _ at hfpqc
     rw [hmap] at hfpqc
-    obtain ⟨j, w, hw⟩ := ((Scheme.ofArrows_mem_precoverage_iff _).1 hfpqc.2).1 v
+    obtain ⟨j, w, hw⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 hfpqc.2).1 v
     obtain ⟨x, ξ, hξ, ⟨ζ, hζ⟩, hP⟩ := hgood j w
     refine ⟨⟨j, x, ξ, hξ, hP⟩, ζ, ?_⟩
     change (BigFppfOver.toScheme B S hS).map
       (ξ ≫ (BigAffineFppf.inclusion B S hS).map (𝒰.f j)) ζ = v
-    rwa [Functor.map_comp, Scheme.Hom.comp_apply, hζ]
+    rwa [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hζ]
   · rintro ⟨j, x, ξ, hξ, hP⟩
     exact hasTorAmplitudeCanonical_mono_sum (Finset.mem_univ j) a b
       (hasTorAmplitudeCanonical_derivedModuleFiber_of_pullback_of_cartesian B S hS (g' (i j))
@@ -702,3 +704,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

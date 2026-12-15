@@ -83,7 +83,7 @@ theorem pullbackTensorComplexIso_braiding
       (β_ ((pullbackComplex f).obj K) ((pullbackComplex f).obj L)).hom ≫
         pullbackTensorComplexMu f L K := by
   simp only [pullbackTensorComplexMu_eq_tensorator]
-  exact Functor.mapHomologicalComplexTensorator_braiding
+  exact CategoryTheory.Functor.mapHomologicalComplexTensorator_braiding
     (StacksDraft.KFlat.modulePullback f) K L
 
 end Stacks.Cohomology.DerivedPullbackTensor

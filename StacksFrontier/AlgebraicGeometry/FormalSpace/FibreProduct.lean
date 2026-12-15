@@ -66,15 +66,17 @@ relative products of representables are representable it is a theorem,
 * [Stacks Project, Tag 0AN3](https://stacks.math.columbia.edu/tag/0AN3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transport along an isomorphism -/
 
@@ -105,11 +107,11 @@ theorem isFormalAlgebraicSpace_of_iso {X Y : FppfSheaf B S hS} (e : X ≅ Y)
   refine ⟨satisfiesSetTheoreticCondition_of_iso B S hS e.symm hset, I, Yi,
     fun i ↦ g i ≫ e.inv, haff, fun i ↦ ?_, ?_⟩
   · exact IsRepresentableEtale.comp B S hS (het i) (isRepresentableEtale_of_isIso B S hS e.inv)
-  · have h : Sigma.desc (fun i ↦ g i ≫ e.inv) = Sigma.desc g ≫ e.inv := by
+  · have h : Limits.Sigma.desc (fun i ↦ g i ≫ e.inv) = Limits.Sigma.desc g ≫ e.inv := by
       apply Sigma.hom_ext
       intro i
       simp
-    have _ : Epi (Sigma.desc g) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
+    have _ : Epi (Limits.Sigma.desc g) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
     rw [h]
     exact (Sheaf.isLocallySurjective_iff_epi _).mpr (epi_comp _ _)
 
@@ -135,32 +137,32 @@ theorem isFormalAlgebraicSpace_pullback_of_affineStages
     (hY : IsFormalAlgebraicSpace B S hS Y)
     (hstage : ∀ (X' Y' : FppfSheaf B S hS) (p' : X' ⟶ Z) (q' : Y' ⟶ Z),
       IsAffineFormalAlgebraicSpace B S hS X' → IsAffineFormalAlgebraicSpace B S hS Y' →
-      IsFormalAlgebraicSpace B S hS (pullback p' q'))
-    (hset : SatisfiesSetTheoreticCondition B S hS (pullback p q))
+      IsFormalAlgebraicSpace B S hS (Limits.pullback p' q'))
+    (hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback p q))
     (hstageset : ∀ (X' : FppfSheaf B S hS) (a : X' ⟶ X),
       IsAffineFormalAlgebraicSpace B S hS X' →
-      SatisfiesSetTheoreticCondition B S hS (pullback a (pullback.fst p q))) :
-    IsFormalAlgebraicSpace B S hS (pullback p q) := by
+      SatisfiesSetTheoreticCondition B S hS (Limits.pullback a (pullback.fst p q))) :
+    IsFormalAlgebraicSpace B S hS (Limits.pullback p q) := by
   classical
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨-, I, Xi, a, hXiaff, hXiet, hXsurj⟩ := hX
   obtain ⟨-, K, Yj, b, hYjaff, hYjet, hYsurj⟩ := hY
-  refine isFormalAlgebraicSpace_of_etaleCover B S hS (pullback p q)
-    (fun i ↦ pullback (a i) (pullback.fst p q))
+  refine isFormalAlgebraicSpace_of_etaleCover B S hS (Limits.pullback p q)
+    (fun i ↦ Limits.pullback (a i) (pullback.fst p q))
     (fun i ↦ pullback.snd (a i) (pullback.fst p q)) (fun i ↦ ?_)
     (fun i ↦ isRepresentableEtale_pullback_snd B S hS (a i) (pullback.fst p q) (hXiet i))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst p q) a hXsurj) hset
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst p q) a hXsurj) hset
   have hPi : IsPullback (pullback.fst (a i) (pullback.fst p q))
       (pullback.snd (a i) (pullback.fst p q) ≫ pullback.snd p q) (a i ≫ p) q :=
     isPullback_pullback_fst_snd_comp (a i) (.of_hasPullback p q)
   refine isFormalAlgebraicSpace_of_etaleCover B S hS _
-    (fun j ↦ pullback (b j)
+    (fun j ↦ Limits.pullback (b j)
       (pullback.snd (a i) (pullback.fst p q) ≫ pullback.snd p q))
     (fun j ↦ pullback.snd (b j)
       (pullback.snd (a i) (pullback.fst p q) ≫ pullback.snd p q)) (fun j ↦ ?_)
     (fun j ↦ isRepresentableEtale_pullback_snd B S hS (b j)
       (pullback.snd (a i) (pullback.fst p q) ≫ pullback.snd p q) (hYjet j))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd
       (pullback.snd (a i) (pullback.fst p q) ≫ pullback.snd p q) b hYsurj)
     (hstageset (Xi i) (a i) (hXiaff i))
   have hQ : IsPullback
@@ -192,7 +194,7 @@ theorem isFormalAlgebraicSpace_pullback_of_isSeparated
     (hZsep : IsSeparated B S hS Z)
     (hX : IsFormalAlgebraicSpace B S hS X)
     (hY : IsFormalAlgebraicSpace B S hS Y) :
-    IsFormalAlgebraicSpace B S hS (pullback p q) := by
+    IsFormalAlgebraicSpace B S hS (Limits.pullback p q) := by
   have hXrep := hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hX
   have hYrep := hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hY
   refine isFormalAlgebraicSpace_pullback_of_affineStages B S hS p q hX hY
@@ -222,7 +224,7 @@ theorem isFormalAlgebraicSpace_pullback_of_isAffineFormal
     (hZsep : IsSeparated B S hS Z)
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y) :
-    IsFormalAlgebraicSpace B S hS (pullback p q) :=
+    IsFormalAlgebraicSpace B S hS (Limits.pullback p q) :=
   isFormalAlgebraicSpace_pullback_of_isSeparated B S hS p q hZrep hZsep
     (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hX)
     (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hY)
@@ -230,3 +232,4 @@ theorem isFormalAlgebraicSpace_pullback_of_isAffineFormal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

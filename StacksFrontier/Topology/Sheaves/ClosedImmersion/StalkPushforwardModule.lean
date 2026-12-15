@@ -67,7 +67,7 @@ the image rather than off it, which is not a clause of 00AE.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 noncomputable section
 

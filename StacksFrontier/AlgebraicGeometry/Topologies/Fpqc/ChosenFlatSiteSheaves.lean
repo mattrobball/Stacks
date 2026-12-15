@@ -57,9 +57,10 @@ affine schemes over an affine base is affine.
 * [Stacks Project, Tag 03O4](https://stacks.math.columbia.edu/tag/03O4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v
 
@@ -93,7 +94,7 @@ is a smooth covering of schemes and smooth coverings are fpqc coverings. -/
 public theorem coverPreserving_cutoffInclusion (B : BigSmoothSite.{u}) :
     CoverPreserving B.grothendieckTopology Scheme.fpqcTopology.{u}
       (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)) := by
-  refine coverPreserving_of_generators _ B.precoverage _ ?_
+  refine CategoryTheory.coverPreserving_of_generators _ B.precoverage _ ?_
   intro X R hR
   obtain ⟨E, hE, rfl⟩ := hR
   rw [← Sieve.generate_map_eq_functorPushforward]
@@ -118,7 +119,7 @@ preserving from the site's topology to the fpqc topology, because each selected 
 is a syntomic covering of schemes and syntomic coverings are fpqc coverings. -/
 public theorem coverPreserving_inclusion (B : BigSyntomicSite.{u}) :
     CoverPreserving B.topology Scheme.fpqcTopology.{u} B.inclusion := by
-  refine coverPreserving_of_generators _ B.precoverage _ ?_
+  refine CategoryTheory.coverPreserving_of_generators _ B.precoverage _ ?_
   intro X R hR
   obtain ⟨E, rfl, hE⟩ := hR
   rw [← Sieve.generate_map_eq_functorPushforward]
@@ -145,7 +146,7 @@ end BigSyntomicSite
 
 namespace BigAffineSmooth
 
-variable (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+variable (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
 
 /-- The inclusion of the affine slice into the big smooth category over `S` creates fibre
 products, because a fibre product of affine schemes over an affine base is affine. -/
@@ -208,3 +209,4 @@ end BigAffineSyntomic
 end AlgebraicGeometry
 
 end
+end Stacks

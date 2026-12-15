@@ -62,15 +62,15 @@ namespace Stacks.Sheaves.DerivedPullback
 
 universe u
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (f' : RingedToposSiteHom Y Z)
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosf' : f'.u.IsMorphismOfSites Z.J Y.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (f' : AlgebraicGeometry.RingedToposSiteHom Y Z)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Z.J Y.J))
 
 /-! ## The abstract conjugation argument -/
 
@@ -207,7 +207,7 @@ variable (phi : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y)
   (chi : Stacks.Sheaves.RingedToposModules.RingedToposHom X Z)
   (t : phi.toToposHom.pushforward ⋙ psi.toToposHom.pushforward ≅ chi.toToposHom.pushforward)
   (ht : fSharpSetComp phi psi ≫
-    t.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet chi)
+    t.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet chi)
   (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
 
 /-- **The composition law for the comparison morphism of Tag 03EL, read on the inverse comparison
@@ -323,7 +323,7 @@ def pullbackToposCompTau :
     (modulesHomOfSiteHom f hmosf).toToposHom.pushforward ⋙
         (modulesHomOfSiteHom f' hmosf').toToposHom.pushforward ≅
       (modulesHomOfSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).toToposHom.pushforward :=
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).toToposHom.pushforward :=
   Iso.refl _
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -335,9 +335,9 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 theorem fSharpSetComp_modulesHomOfSiteHom :
     fSharpSetComp (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf') ≫
         (pullbackToposCompTau f f' hmosf hmosf').hom.app
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
       fSharpSet (modulesHomOfSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')) := by
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')) := by
   refine (Category.comp_id (fSharpSetComp (modulesHomOfSiteHom f hmosf)
     (modulesHomOfSiteHom f' hmosf'))).trans ?_
   have hf : fSharpSet (modulesHomOfSiteHom f hmosf) =
@@ -349,12 +349,12 @@ theorem fSharpSetComp_modulesHomOfSiteHom :
     (AlgebraicGeometry.RingedToposHom.ringFsharp_forget _).trans
       (AlgebraicGeometry.RingedSite.Hom.forgetFSharp_ringedToposHom _)
   have hcomp : fSharpSet (modulesHomOfSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')) =
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')) =
       (sheafCompose Z.J (forget CommRingCat.{u})).map (f'.comp f).fSharp :=
     (AlgebraicGeometry.RingedToposHom.ringFsharp_forget _).trans
       (AlgebraicGeometry.RingedSite.Hom.forgetFSharp_ringedToposHom _)
   rw [fSharpSetComp_eq, hf, hf', hcomp]
-  exact Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  exact CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- **The comparison `(f' ∘ f)^* ≅ f'^* ⋙ f^*` of pullbacks of sheaves of modules in the
 four-field presentation of Stacks 03D6**, for the three morphisms attached to a composable pair of
@@ -365,12 +365,12 @@ comparison of direct images and its compatibility with the structure maps; it is
 counterpart of `AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso`. -/
 def pullbackModulesCompSiteIso :
     (modulesHomOfSiteHom (f'.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).pullbackModules ≅
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).pullbackModules ≅
       (modulesHomOfSiteHom f' hmosf').pullbackModules ⋙
         (modulesHomOfSiteHom f hmosf).pullbackModules :=
   pullbackModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf')
     (modulesHomOfSiteHom (f'.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
     (pullbackToposCompTau f f' hmosf hmosf') (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')
 
 /-! ### The reduction of the bridge to an identity of pushforwards -/
@@ -380,7 +380,7 @@ private theorem pullbackModulesSiteIso_eq :
     pullbackModulesSiteIso f hmosf =
       Adjunction.leftAdjointUniq
         ((pullbackAdjPushforwardModules (modulesHomOfSiteHom f hmosf)).ofNatIsoRight
-          (RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso)
+          (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso)
         f.pullbackPushforwardAdjunctionTopos :=
   rfl
 
@@ -390,10 +390,10 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The composition comparison of the two site-presented pullbacks, spelled out. -/
 private theorem pullbackToposCompIso_eq :
-    RingedToposSiteHom.pullbackToposCompIso f f' =
+    AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f' =
       Adjunction.leftAdjointCompIso f'.pullbackPushforwardAdjunctionTopos
         f.pullbackPushforwardAdjunctionTopos (f'.comp f).pullbackPushforwardAdjunctionTopos
-        (RingedToposSiteHom.pushforwardToposCompIso f f').symm :=
+        (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f f').symm :=
   rfl
 
 omit [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
@@ -402,11 +402,11 @@ private theorem pullbackModulesCompSiteIso_eq_adj :
     pullbackModulesCompSiteIso f f' hmosf hmosf' =
       Adjunction.leftAdjointUniq
         ((pullbackAdjPushforwardModules (modulesHomOfSiteHom (f'.comp f)
-            (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).ofNatIsoRight
+            (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).ofNatIsoRight
           (pushforwardModulesCompIso (modulesHomOfSiteHom f hmosf)
             (modulesHomOfSiteHom f' hmosf')
             (modulesHomOfSiteHom (f'.comp f)
-              (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+              (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
             (pullbackToposCompTau f f' hmosf hmosf')
               (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).symm)
         ((pullbackAdjPushforwardModules (modulesHomOfSiteHom f' hmosf')).comp
@@ -415,7 +415,7 @@ private theorem pullbackModulesCompSiteIso_eq_adj :
 
 section Factors
 
-variable {X' Y' : RingedSite.{u, u, u}}
+variable {X' Y' : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X'.J AddCommGrpCat.{u}] [X'.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -429,16 +429,16 @@ omit [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 sets, into the comparison of the four-field and the two-field presentations and the comparison of
 the two-field presentation with Mathlib's direct image. -/
 private theorem map_pushforwardModulesToposIso_hom_app_comp
-    (g : RingedToposSiteHom X' Y') (hmos : g.u.IsMorphismOfSites Y'.J X'.J)
+    (g : AlgebraicGeometry.RingedToposSiteHom X' Y') (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u Y'.J X'.J))
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
-        ((RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardModulesToposIso.hom.app N) =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
+        ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardModulesToposIso.hom.app N) =
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
           ((AlgebraicGeometry.RingedToposHom.pushforwardModulesIso
-            (RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom).hom.app N) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
-          ((RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardToposIso.hom.app N) :=
-  (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map_comp _ _
+            (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom).hom.app N) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
+          ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardToposIso.hom.app N) :=
+  (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map_comp _ _
 
 omit [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify X'.J AddCommGrpCat.{u}]
@@ -448,13 +448,13 @@ omit [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 sheaves of sets: its component is `Stacks.Sheaves.RingedToposModules.ofSheafHom` of an
 identity. -/
 private theorem map_pushforwardToposIso_hom_app
-    (g : RingedToposSiteHom X' Y') (hmos : g.u.IsMorphismOfSites Y'.J X'.J)
+    (g : AlgebraicGeometry.RingedToposSiteHom X' Y') (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u Y'.J X'.J))
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
-        ((RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardToposIso.hom.app N) =
-      CategoryStruct.id ((Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
+        ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardToposIso.hom.app N) =
+      CategoryStruct.id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).obj
-        ((RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom.pushforwardModules.obj N)) :=
+        ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom.pushforwardModules.obj N)) :=
   moduleSheafFunctor_map_ofSheafHom.{u, u, u} _ _ _
 
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall in
@@ -463,12 +463,12 @@ omit [HasSheafify X'.J AddCommGrpCat.{u}] [X'.J.WEqualsLocallyBijective AddCommG
 /-- The comparison of the four-field and the two-field direct images is the identity on
 underlying sheaves of sets. -/
 private theorem map_pushforwardModulesIso_hom_app
-    (g : RingedToposSiteHom X' Y') (hmos : g.u.IsMorphismOfSites Y'.J X'.J)
+    (g : AlgebraicGeometry.RingedToposSiteHom X' Y') (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u Y'.J X'.J))
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
         ((AlgebraicGeometry.RingedToposHom.pushforwardModulesIso
-          (RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom).hom.app N) =
-      CategoryStruct.id ((Sheaf.moduleSheafFunctor
+          (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom).hom.app N) =
+      CategoryStruct.id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).obj
         ((pushforwardModules (modulesHomOfSiteHom g hmos)).obj N)) :=
   moduleSheafFunctor_map_pushforwardModulesIso_hom_app _ N
@@ -479,39 +479,39 @@ omit [HasSheafify X'.J AddCommGrpCat.{u}] [X'.J.WEqualsLocallyBijective AddCommG
 morphism of ringed topoi presented by a morphism of sites is the identity on underlying sheaves
 of sets.** -/
 private theorem map_pushforwardModulesToposIso_hom_app
-    (g : RingedToposSiteHom X' Y') (hmos : g.u.IsMorphismOfSites Y'.J X'.J)
+    (g : AlgebraicGeometry.RingedToposSiteHom X' Y') (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u Y'.J X'.J))
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
-        ((RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardModulesToposIso.hom.app N) =
-      CategoryStruct.id ((Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
+        ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardModulesToposIso.hom.app N) =
+      CategoryStruct.id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).obj
         ((pushforwardModules (modulesHomOfSiteHom g hmos)).obj N)) :=
   (map_pushforwardModulesToposIso_hom_app_comp g hmos N).trans
-    ((congrArg (fun q ↦ (Sheaf.moduleSheafFunctor
+    ((congrArg (fun q ↦ (CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
           ((AlgebraicGeometry.RingedToposHom.pushforwardModulesIso
-            (RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom).hom.app N) ≫ q)
+            (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom).hom.app N) ≫ q)
       (map_pushforwardToposIso_hom_app g hmos N)).trans
-      ((Category.comp_id ((Sheaf.moduleSheafFunctor
+      ((Category.comp_id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
             ((AlgebraicGeometry.RingedToposHom.pushforwardModulesIso
-              (RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom).hom.app N))).trans
+              (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).ringedToposHom).hom.app N))).trans
         (map_pushforwardModulesIso_hom_app g hmos N)))
 
 omit [HasSheafify X'.J AddCommGrpCat.{u}] [X'.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y'.J AddCommGrpCat.{u}] [Y'.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The same comparison, read on sections. -/
 private theorem val_app_pushforwardModulesToposIso_hom_app
-    (g : RingedToposSiteHom X' Y') (hmos : g.u.IsMorphismOfSites Y'.J X'.J)
+    (g : AlgebraicGeometry.RingedToposSiteHom X' Y') (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u Y'.J X'.J))
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) (U : Y'.Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor Y'.J U).obj ((Sheaf.moduleSheafFunctor
+    (x : (CategoryTheory.Sheaf.sectionsFunctor Y'.J U).obj ((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).obj
         ((pushforwardModules (modulesHomOfSiteHom g hmos)).obj N))) :
-    (Sheaf.sectionsFunctor Y'.J U).map
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
-          ((RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardModulesToposIso.hom.app N))
+    (CategoryTheory.Sheaf.sectionsFunctor Y'.J U).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y'.O)).map
+          ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom g hmos).pushforwardModulesToposIso.hom.app N))
         x = x :=
-  congrArg (fun m ↦ (Sheaf.sectionsFunctor Y'.J U).map m x)
+  congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y'.J U).map m x)
     (map_pushforwardModulesToposIso_hom_app g hmos N)
 
 end Factors
@@ -527,13 +527,13 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 /-- The composition comparison of Mathlib's direct images is the identity on sections. -/
 private theorem map_pushforwardToposCompIso_hom_app
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
-        ((RingedToposSiteHom.pushforwardToposCompIso f f').hom.app M) =
-      CategoryStruct.id ((Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+        ((AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f f').hom.app M) =
+      CategoryStruct.id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         ((f'.comp f).pushforwardTopos.obj M)) :=
-  Sheaf.hom_ext_sections fun U x ↦
-    RingedToposSiteHom.pushforwardToposCompIso_hom_app_val_app f f' M U x
+  CategoryTheory.Sheaf.hom_ext_sections fun U x ↦
+    AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso_hom_app_val_app f f' M U x
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -542,20 +542,20 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 the identity, on underlying sheaves of sets. -/
 private theorem map_pushforwardModulesCompIso_inv_app
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((pushforwardModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf')
             (modulesHomOfSiteHom (f'.comp f)
-              (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+              (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
             (pullbackToposCompTau f f' hmosf hmosf')
               (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).inv.app M) =
-      CategoryStruct.id ((Sheaf.moduleSheafFunctor
+      CategoryStruct.id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         ((pushforwardModules (modulesHomOfSiteHom (f'.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).obj M)) :=
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).obj M)) :=
   moduleSheafFunctor_map_pushforwardModulesCompInv (modulesHomOfSiteHom f hmosf)
     (modulesHomOfSiteHom f' hmosf')
     (modulesHomOfSiteHom (f'.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')) M
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')) M
     (pullbackToposCompTau f f' hmosf hmosf') (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')
 
 omit [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify Z.J AddCommGrpCat.{u}]
@@ -567,14 +567,14 @@ of sets: the direct image is restriction along `f'.u`, so this is the comparison
 sections over `f'.u U`. -/
 private theorem map_pushforwardTopos_map_hom_app
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (f'.pushforwardTopos.map
-          ((RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom.app M)) =
-      CategoryStruct.id ((Sheaf.moduleSheafFunctor
+          ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom.app M)) =
+      CategoryStruct.id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         (f'.pushforwardTopos.obj
           ((pushforwardModules (modulesHomOfSiteHom f hmosf)).obj M))) :=
-  Sheaf.hom_ext_sections fun U x ↦
+  CategoryTheory.Sheaf.hom_ext_sections fun U x ↦
     val_app_pushforwardModulesToposIso_hom_app f hmosf M (f'.u.op.obj U) x
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -584,30 +584,30 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 underlying sheaves of sets. -/
 private theorem star_rhs_tail
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((Functor.whiskerLeft (pushforwardModules (modulesHomOfSiteHom f hmosf))
-            (RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
+            (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
           Functor.whiskerRight
-            (RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
+            (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
             f'.pushforwardTopos).app M) =
-      CategoryStruct.id ((Sheaf.moduleSheafFunctor
+      CategoryStruct.id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         ((pushforwardModules (modulesHomOfSiteHom f' hmosf')).obj
           ((pushforwardModules (modulesHomOfSiteHom f hmosf)).obj M))) := by
-  refine Eq.trans ((Sheaf.moduleSheafFunctor
+  refine Eq.trans ((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map_comp
-    ((RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom.app
+    ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom.app
       ((pushforwardModules (modulesHomOfSiteHom f hmosf)).obj M))
     (f'.pushforwardTopos.map
-      ((RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom.app M))) ?_
-  refine Eq.trans (congrArg (fun q ↦ (Sheaf.moduleSheafFunctor
+      ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom.app M))) ?_
+  refine Eq.trans (congrArg (fun q ↦ (CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
-    ((RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom.app
+    ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom.app
       ((pushforwardModules (modulesHomOfSiteHom f hmosf)).obj M)) ≫ q)
     (map_pushforwardTopos_map_hom_app f f' hmosf M)) ?_
-  refine Eq.trans (Category.comp_id ((Sheaf.moduleSheafFunctor
+  refine Eq.trans (Category.comp_id ((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
-    ((RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom.app
+    ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom.app
       ((pushforwardModules (modulesHomOfSiteHom f hmosf)).obj M)))) ?_
   exact map_pushforwardModulesToposIso_hom_app f' hmosf'
     ((pushforwardModules (modulesHomOfSiteHom f hmosf)).obj M)
@@ -619,34 +619,34 @@ omit [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify 
 /-- The left-hand side of (★) is the identity on underlying sheaves of sets. -/
 private theorem star_lhs
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
-        (((RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
-              (RingedToposSiteHom.isMorphismOfSites_comp_u f f'
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+        (((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
+              (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f'
                 hmosf hmosf')).pushforwardModulesToposIso.hom ≫
-            (RingedToposSiteHom.pushforwardToposCompIso f f').hom).app M) =
-      CategoryStruct.id ((Sheaf.moduleSheafFunctor
+            (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f f').hom).app M) =
+      CategoryStruct.id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         ((pushforwardModules (modulesHomOfSiteHom (f'.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).obj M)) := by
-  refine Eq.trans ((Sheaf.moduleSheafFunctor
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).obj M)) := by
+  refine Eq.trans ((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map_comp
-    ((RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f'
+    ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f'
           hmosf hmosf')).pushforwardModulesToposIso.hom.app M)
-    ((RingedToposSiteHom.pushforwardToposCompIso f f').hom.app M)) ?_
-  refine Eq.trans (congrArg (fun q ↦ (Sheaf.moduleSheafFunctor
+    ((AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f f').hom.app M)) ?_
+  refine Eq.trans (congrArg (fun q ↦ (CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
-    ((RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f'
+    ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f'
           hmosf hmosf')).pushforwardModulesToposIso.hom.app M) ≫ q)
     (map_pushforwardToposCompIso_hom_app f f' M)) ?_
-  refine Eq.trans (Category.comp_id ((Sheaf.moduleSheafFunctor
+  refine Eq.trans (Category.comp_id ((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
-    ((RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f'
+    ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f'
           hmosf hmosf')).pushforwardModulesToposIso.hom.app M))) ?_
   exact map_pushforwardModulesToposIso_hom_app (f'.comp f)
-    (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf') M
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf') M
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -654,47 +654,47 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 /-- The right-hand side of (★) is the identity on underlying sheaves of sets. -/
 private theorem star_rhs
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (((pushforwardModulesCompIso (modulesHomOfSiteHom f hmosf)
                 (modulesHomOfSiteHom f' hmosf')
                 (modulesHomOfSiteHom (f'.comp f)
-                  (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+                  (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
                 (pullbackToposCompTau f f' hmosf hmosf')
                   (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).inv ≫
             Functor.whiskerLeft (pushforwardModules (modulesHomOfSiteHom f hmosf))
-                (RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
+                (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
               Functor.whiskerRight
-                (RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
+                (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
                 f'.pushforwardTopos).app M) =
-      CategoryStruct.id ((Sheaf.moduleSheafFunctor
+      CategoryStruct.id ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj
         ((pushforwardModules (modulesHomOfSiteHom (f'.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).obj M)) := by
-  refine Eq.trans ((Sheaf.moduleSheafFunctor
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).obj M)) := by
+  refine Eq.trans ((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map_comp
     ((pushforwardModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf')
       (modulesHomOfSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
       (pullbackToposCompTau f f' hmosf hmosf')
         (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).inv.app M)
     ((Functor.whiskerLeft (pushforwardModules (modulesHomOfSiteHom f hmosf))
-        (RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
+        (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
       Functor.whiskerRight
-        (RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
+        (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
         f'.pushforwardTopos).app M)) ?_
-  refine Eq.trans (congrArg (fun q ↦ (Sheaf.moduleSheafFunctor
+  refine Eq.trans (congrArg (fun q ↦ (CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
     ((pushforwardModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf')
       (modulesHomOfSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
       (pullbackToposCompTau f f' hmosf hmosf')
         (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).inv.app M) ≫ q)
     (star_rhs_tail f f' hmosf hmosf' M)) ?_
-  refine Eq.trans (Category.comp_id ((Sheaf.moduleSheafFunctor
+  refine Eq.trans (Category.comp_id ((CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
     ((pushforwardModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf')
       (modulesHomOfSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
       (pullbackToposCompTau f f' hmosf hmosf')
         (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).inv.app M))) ?_
   exact map_pushforwardModulesCompIso_inv_app f f' hmosf hmosf' M
@@ -705,24 +705,24 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 /-- (★) at a single sheaf of modules. -/
 private theorem star_app
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    ((RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
-            (RingedToposSiteHom.isMorphismOfSites_comp_u f f'
+    ((AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
+            (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f'
               hmosf hmosf')).pushforwardModulesToposIso.hom ≫
-        (RingedToposSiteHom.pushforwardToposCompIso f f').hom).app M =
+        (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f f').hom).app M =
       ((pushforwardModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf')
             (modulesHomOfSiteHom (f'.comp f)
-              (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+              (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
             (pullbackToposCompTau f f' hmosf hmosf')
               (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).inv ≫
         Functor.whiskerLeft (pushforwardModules (modulesHomOfSiteHom f hmosf))
-            (RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
+            (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
           Functor.whiskerRight
-            (RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
+            (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
             f'.pushforwardTopos).app M :=
   hom_ext_moduleSheafFunctor.{u, u, u}
     (R := Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
     (M := (pushforwardModules (modulesHomOfSiteHom (f'.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).obj M)
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))).obj M)
     (N := f'.pushforwardTopos.obj (f.pushforwardTopos.obj M))
     ((star_lhs f f' hmosf hmosf' M).trans (star_rhs f f' hmosf hmosf' M).symm)
 
@@ -732,19 +732,19 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 /-- **(★)** The two comparisons of the direct image of sheaves of modules along a composite are
 compatible with the comparisons of the two presentations of each direct image. -/
 private theorem star :
-    (RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
-            (RingedToposSiteHom.isMorphismOfSites_comp_u f f'
+    (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
+            (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f'
               hmosf hmosf')).pushforwardModulesToposIso.hom ≫
-        (RingedToposSiteHom.pushforwardToposCompIso f f').hom =
+        (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f f').hom =
       (pushforwardModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf')
             (modulesHomOfSiteHom (f'.comp f)
-              (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+              (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
             (pullbackToposCompTau f f' hmosf hmosf')
               (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).inv ≫
         Functor.whiskerLeft (pushforwardModules (modulesHomOfSiteHom f hmosf))
-            (RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
+            (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso.hom ≫
           Functor.whiskerRight
-            (RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
+            (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso.hom
             f'.pushforwardTopos :=
   NatTrans.ext (funext fun M ↦ star_app f f' hmosf hmosf' M)
 
@@ -756,9 +756,9 @@ identification for `f` whiskered by `f'^*`, then the identification for `f'` pus
 then the four-field composition isomorphism `pullbackModulesCompSiteIso`. -/
 theorem pullbackToposCompIso_hom_app_comp_pullbackModulesSiteIso_inv_app (M
     : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :
-    (RingedToposSiteHom.pullbackToposCompIso f f').hom.app M ≫
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app M ≫
         (pullbackModulesSiteIso (f'.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).inv.app M =
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).inv.app M =
       (pullbackModulesSiteIso f hmosf).inv.app (f'.pullbackTopos.obj M) ≫
         (modulesHomOfSiteHom f hmosf).pullbackModules.map
             ((pullbackModulesSiteIso f' hmosf').inv.app M) ≫
@@ -766,25 +766,25 @@ theorem pullbackToposCompIso_hom_app_comp_pullbackModulesSiteIso_inv_app (M
   rw [pullbackToposCompIso_eq f f', pullbackModulesCompSiteIso_eq_adj f f' hmosf hmosf',
     pullbackModulesSiteIso_eq f hmosf, pullbackModulesSiteIso_eq f' hmosf',
     pullbackModulesSiteIso_eq (f'.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')]
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')]
   have key := abstract_bridge
     (pullbackAdjPushforwardModules (modulesHomOfSiteHom f hmosf))
     (pullbackAdjPushforwardModules (modulesHomOfSiteHom f' hmosf'))
     (pullbackAdjPushforwardModules (modulesHomOfSiteHom (f'.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')))
     f.pullbackPushforwardAdjunctionTopos f'.pullbackPushforwardAdjunctionTopos
     (f'.comp f).pullbackPushforwardAdjunctionTopos
-    (RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso
-    (RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso
-    (RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f f'
+    (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f hmosf).pushforwardModulesToposIso
+    (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom f' hmosf').pushforwardModulesToposIso
+    (AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom (f'.comp f)
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f'
         hmosf hmosf')).pushforwardModulesToposIso
     (pushforwardModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf')
       (modulesHomOfSiteHom (f'.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
       (pullbackToposCompTau f f' hmosf hmosf')
         (fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).symm
-    (RingedToposSiteHom.pushforwardToposCompIso f f')
+    (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f f')
     (star f f' hmosf hmosf')
   exact congrArg (fun t ↦ NatTrans.app t M) key
 
@@ -796,7 +796,7 @@ comparisons read as the action of the uncurried tensor bifunctor on a pair.**
 This is `Stacks.Sheaves.DerivedPullback.pullbackToposTensorMap` at a second spelling of its last
 two factors, definitionally equal to the first; the source of the comparison keeps the one-variable
 spelling `((𝒪_D-tensor).obj A).obj B`. -/
-theorem pullbackToposTensorMap_eq_uncurry (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem pullbackToposTensorMap_eq_uncurry (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     pullbackToposTensorMap f hmos A B =
       (pullbackModulesSiteIso f hmos).inv.app
@@ -822,14 +822,14 @@ theorem pullbackModulesCompSiteIso_inv_app_comp_pullbackModulesSiteIso_hom_app (
     : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :
     (pullbackModulesCompSiteIso f f' hmosf hmosf').inv.app M ≫
         (pullbackModulesSiteIso (f'.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).hom.app M =
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).hom.app M =
       (modulesHomOfSiteHom f hmosf).pullbackModules.map
           ((pullbackModulesSiteIso f' hmosf').hom.app M) ≫
         (pullbackModulesSiteIso f hmosf).hom.app (f'.pullbackTopos.obj M) ≫
-          (RingedToposSiteHom.pullbackToposCompIso f f').hom.app M :=
+          (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app M :=
   invert_three_factor_identity
     ((pullbackModulesSiteIso (f'.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).inv_hom_id_app M)
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).inv_hom_id_app M)
     ((pullbackModulesSiteIso f hmosf).hom_inv_id_app (f'.pullbackTopos.obj M))
     (((Functor.map_comp ((modulesHomOfSiteHom f hmosf).pullbackModules) _ _).symm.trans
         (congrArg ((modulesHomOfSiteHom f hmosf).pullbackModules).map
@@ -855,11 +855,11 @@ private lemma pullbackToposCompIso_hom_app_comp_inv_app_assoc (M
     : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
     {T : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (k
         : (modulesHomOfSiteHom (f'.comp f)
-            (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).pullbackModules.obj M ⟶
+            (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).pullbackModules.obj M ⟶
                 T) :
-    (RingedToposSiteHom.pullbackToposCompIso f f').hom.app M ≫
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app M ≫
         (pullbackModulesSiteIso (f'.comp f) (
-            RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).inv.app M ≫ k =
+            AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).inv.app M ≫ k =
       (pullbackModulesSiteIso f hmosf).inv.app (f'.pullbackTopos.obj M) ≫
         (modulesHomOfSiteHom f hmosf).pullbackModules.map ((
             pullbackModulesSiteIso f' hmosf').inv.app M) ≫
@@ -873,7 +873,7 @@ omit [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrp
 private lemma pullbackModulesCompSiteIso_eq :
     (pullbackModulesCompSiteIso f f' hmosf hmosf') = (pullbackModulesCompIso (
         modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf') (modulesHomOfSiteHom (
-            f'.comp f) (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+            f'.comp f) (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
     (pullbackToposCompTau f f' hmosf hmosf') (
         fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')) :=
   rfl
@@ -888,12 +888,12 @@ private lemma tensorFactor_comparisons_comp (A B
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)).map
           (((pullbackModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf') (
               modulesHomOfSiteHom (f'.comp f) (
-                  RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+                  AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
     (pullbackToposCompTau f f' hmosf hmosf') (
         fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).inv.app A,
             (pullbackModulesCompIso (modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf') (
                 modulesHomOfSiteHom (f'.comp f) (
-                    RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+                    AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
     (pullbackToposCompTau f f' hmosf hmosf') (
         fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf')).inv.app B) :
           (((modulesHomOfSiteHom f hmosf).pullbackModules.obj ((
@@ -903,19 +903,19 @@ private lemma tensorFactor_comparisons_comp (A B
                     : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ×
                         SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶
           ((modulesHomOfSiteHom (f'.comp f) (
-              RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).pullbackModules.obj A,
+              AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).pullbackModules.obj A,
                   (modulesHomOfSiteHom (f'.comp f) (
-                      RingedToposSiteHom.isMorphismOfSites_comp_u f f'
+                      AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f'
                         hmosf hmosf')).pullbackModules.obj B)) ≫
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)).map (((
             pullbackModulesSiteIso (f'.comp f) (
-                RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).hom.app A,
+                AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).hom.app A,
                     (pullbackModulesSiteIso (f'.comp f) (
-                        RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).hom.app B) :
+                        AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).hom.app B) :
           (((modulesHomOfSiteHom (f'.comp f) (
-              RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).pullbackModules.obj A,
+              AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).pullbackModules.obj A,
                   (modulesHomOfSiteHom (f'.comp f) (
-                      RingedToposSiteHom.isMorphismOfSites_comp_u f f'
+                      AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f'
                         hmosf hmosf')).pullbackModules.obj B) :
                   SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ×
                     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶
@@ -943,8 +943,8 @@ private lemma tensorFactor_comparisons_comp (A B
             (f.pullbackTopos.obj (f'.pullbackTopos.obj A),
               f.pullbackTopos.obj (f'.pullbackTopos.obj B))) ≫
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)).map (
-              ((RingedToposSiteHom.pullbackToposCompIso f f').hom.app A,
-                  (RingedToposSiteHom.pullbackToposCompIso f f').hom.app B) :
+              ((AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app A,
+                  (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app B) :
             ((f.pullbackTopos.obj (f'.pullbackTopos.obj A),
               f.pullbackTopos.obj (f'.pullbackTopos.obj B))
                   : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ×
@@ -964,27 +964,27 @@ the composition isomorphism in each tensor factor.  The morphism-of-sites witnes
 is `AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u` (Stacks 03CC). -/
 theorem pullbackToposTensorMap_comp
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :
-    (RingedToposSiteHom.pullbackToposCompIso f f').hom.app (((
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app (((
         Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).obj A).obj B) ≫
         pullbackToposTensorMap (f'.comp f) (
-            RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf') A B =
+            AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf') A B =
       f.pullbackTopos.map (pullbackToposTensorMap f' hmosf' A B) ≫
         pullbackToposTensorMap f hmosf (f'.pullbackTopos.obj A) (f'.pullbackTopos.obj B) ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).map ((
-              RingedToposSiteHom.pullbackToposCompIso f f').hom.app A)).app
+              AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app A)).app
               (f.pullbackTopos.obj (f'.pullbackTopos.obj B)) ≫
             ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj ((
                 f'.comp f).pullbackTopos.obj A)).map ((
-                    RingedToposSiteHom.pullbackToposCompIso f f').hom.app B) := by
+                    AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app B) := by
   rw [← uncurry_obj_map_prod (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)
       (K := f.pullbackTopos.obj (f'.pullbackTopos.obj A))
       (L := f.pullbackTopos.obj (f'.pullbackTopos.obj B))
       (K' := (f'.comp f).pullbackTopos.obj A) (L' := (f'.comp f).pullbackTopos.obj B)
-      ((RingedToposSiteHom.pullbackToposCompIso f f').hom.app A) ((
-          RingedToposSiteHom.pullbackToposCompIso f f').hom.app B),
+      ((AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app A) ((
+          AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f f').hom.app B),
     pullbackToposTensorMap_eq_uncurry f hmosf,
         pullbackToposTensorMap_eq_uncurry (f'.comp f) (
-            RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')]
+            AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')]
   simp only [Category.assoc]
   rw [pullbackModulesSiteIso_inv_naturality_assoc f hmosf (pullbackToposTensorMap f' hmosf' A B),
     pullbackToposTensorMap_eq_uncurry (X := Y) (Y := Z) f' hmosf', Functor.map_comp,
@@ -996,7 +996,7 @@ theorem pullbackToposTensorMap_comp
     pullbackToposCompIso_hom_app_comp_inv_app_assoc, pullbackModulesCompSiteIso_eq,
         pullbackModulesCompIso_inv_app_comp_pullbackTensorIso_hom_app_assoc (
             modulesHomOfSiteHom f hmosf) (modulesHomOfSiteHom f' hmosf') (modulesHomOfSiteHom (
-                f'.comp f) (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+                f'.comp f) (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
       (pullbackToposCompTau f f' hmosf hmosf') (
           fSharpSetComp_modulesHomOfSiteHom f f' hmosf hmosf') A B, tensorFactor_comparisons_comp]
 

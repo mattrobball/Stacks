@@ -47,7 +47,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -65,7 +65,7 @@ local instance zeroHomOfSheafOfModules
 /-- A morphism of sheaves of modules kills a subsheaf exactly when that subsheaf is contained in
 its kernel. -/
 public theorem submodule_ι_comp_eq_zero_iff {M N : X.Modules} (P : M.Submodule) (h : M ⟶ N) :
-    P.ι ≫ h = 0 ↔ P ≤ Scheme.Modules.kernelSubmodule h := by
+    P.ι ≫ h = 0 ↔ P ≤ AlgebraicGeometry.Scheme.Modules.kernelSubmodule h := by
   constructor
   · intro hh U x hx
     exact congrArg (fun k => k.val.app U ⟨x, hx⟩) hh
@@ -87,7 +87,7 @@ public theorem submodule_ι_eq_zero_iff {M : X.Modules} (P : M.Submodule) :
     exact (⊥ : M.Submodule).obj U |>.zero_mem
   · rintro rfl
     ext U z
-    exact (bot_le : (⊥ : M.Submodule) ≤ Scheme.Modules.kernelSubmodule (𝟙 M)) U z.property
+    exact (bot_le : (⊥ : M.Submodule) ≤ AlgebraicGeometry.Scheme.Modules.kernelSubmodule (𝟙 M)) U z.property
 
 /-! ### Sections and germs -/
 
@@ -170,7 +170,7 @@ public theorem germ_appLE_smul_unitGerm_eq_zero (f : X ⟶ Y) (J : Y.IdealSheafD
     (M : Y.Modules) {N : X.Modules} (g : (Scheme.Modules.pullback f).obj M ⟶ N)
     (hP : ∀ U : Y.affineOpens,
       J.ideal U ^ n • (⊤ : Submodule Γ(Y, (U : Y.Opens)) Γ(M, (U : Y.Opens))) ≤
-        (Scheme.Modules.kernelSubmodule
+        (AlgebraicGeometry.Scheme.Modules.kernelSubmodule
           ((schemeModuleAdjunction f).homEquiv M N g)).toSubmodule.obj (op (U : Y.Opens)))
     (x : X) (U1 : Y.affineOpens) (V1 : X.Opens) (hV1 : V1 ≤ f ⁻¹ᵁ (U1 : Y.Opens))
     (hxV1 : x ∈ V1) {b : Γ(Y, (U1 : Y.Opens))} (hb : b ∈ J.ideal U1 ^ n)

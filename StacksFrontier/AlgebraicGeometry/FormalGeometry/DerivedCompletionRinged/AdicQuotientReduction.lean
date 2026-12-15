@@ -47,9 +47,10 @@ is the standard model `HasDerivedCategory.standard`.
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -137,3 +138,4 @@ end Tensor
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

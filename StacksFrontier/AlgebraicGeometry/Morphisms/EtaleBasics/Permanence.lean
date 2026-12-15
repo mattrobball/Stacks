@@ -46,9 +46,11 @@ homomorphisms.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **Stacks Project, Tag 025N.** An étale local homomorphism between Noetherian local rings
 preserves and reflects regularity. -/
@@ -67,7 +69,7 @@ theorem isRegularLocalRing_iff_of_isEtaleLocalHom
   have : Algebra.EssFiniteType A B := hf.2.2
   let : Field (ClosedFibre A B) :=
     Algebra.FormallyUnramified.isField_quotient_map_maximalIdeal.toField
-  exact ⟨fun hA => _root_.isRegularLocalRing_of_flat_of_closedFibre A B hA inferInstance hf.1,
+  exact ⟨fun hA => isRegularLocalRing_of_flat_of_closedFibre A B hA inferInstance hf.1,
     fun _ => IsRegularLocalRing.of_flat_of_isLocalHom B⟩
 
 attribute [stacks 025L "Proposition 025N of the section: for an étale homomorphism `A → B` of
@@ -102,9 +104,9 @@ theorem isNormalDomain_iff_of_isEtaleLocalHom
     (hf : IsEtaleLocalHom f) :
     IsNormalDomain A ↔ IsNormalDomain B := by
   let : Algebra A B := f.toAlgebra
-  have : Module.Flat A B := flat_algebraMap_iff.mp hf.1
-  have : Algebra.FormallyUnramified A B := formallyUnramified_algebraMap.mp hf.2.1
-  have : Algebra.EssFiniteType A B := essFiniteType_algebraMap.mp hf.2.2
+  have : Module.Flat A B := RingHom.flat_algebraMap_iff.mp hf.1
+  have : Algebra.FormallyUnramified A B := RingHom.formallyUnramified_algebraMap.mp hf.2.1
+  have : Algebra.EssFiniteType A B := RingHom.essFiniteType_algebraMap.mp hf.2.2
   refine ⟨fun hA => ?_, fun hB => ?_⟩
   · have : IsDomain A := hA.isDomain
     have : IsIntegrallyClosed A := hA.isIntegrallyClosed
@@ -125,3 +127,4 @@ Noetherian local rings, `A` is a normal domain if and only if `B` is a normal do
   RingHom.isNormalDomain_iff_of_isEtaleLocalHom
 
 end RingHom
+end Stacks

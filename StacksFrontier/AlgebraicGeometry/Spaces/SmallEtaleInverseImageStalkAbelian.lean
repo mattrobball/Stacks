@@ -64,9 +64,10 @@ gives the corresponding identification of inverse images.
 * [Stacks Project, Tag 05V1](https://stacks.math.columbia.edu/tag/05V1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
@@ -86,8 +87,9 @@ def colimIsoOfFinalPrecomp {I : Type*} [Category* I] {J : Type*} [Category* J]
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The stalk at the point of the small étale site -/
 
@@ -109,7 +111,7 @@ def etaleSitePointStalkFunctorIso (x : GeometricPoint B S hS F)
   haveI : HasColimitsOfShape (geometricFiber B S hS F x).Elementsᵒᵖ A :=
     inferInstanceAs (HasColimitsOfShape (etaleSitePoint B S hS F x hF).fiber.Elementsᵒᵖ A)
   haveI : (neighborhoodFiberElementsEquiv B S hS F x).functor.Initial := inferInstance
-  (colimIsoOfFinalPrecomp (Functor.Elements.π (geometricFiber B S hS F x)).op
+  (CategoryTheory.Limits.colimIsoOfFinalPrecomp (Functor.Elements.π (geometricFiber B S hS F x)).op
     (neighborhoodFiberElementsEquiv B S hS F x).functor.op).symm
 
 end SmallSite
@@ -159,7 +161,7 @@ def spacesComparisonPresheafFiberIso (hX : IsAlgebraicSpace B S hS X.obj) :
     inferInstanceAs (HasColimitsOfShape (spacesEtaleSitePoint x).fiber.Elementsᵒᵖ A)
   haveI : HasColimitsOfShape (geometricFiber B S hS X.obj x).Elementsᵒᵖ A :=
     inferInstanceAs (HasColimitsOfShape (etaleSitePoint B S hS X.obj x hX).fiber.Elementsᵒᵖ A)
-  (colimIsoOfFinalPrecomp (Functor.Elements.π (spacesGeometricFiber x)).op
+  (CategoryTheory.Limits.colimIsoOfFinalPrecomp (Functor.Elements.π (spacesGeometricFiber x)).op
     (smallToSpacesFiberElements B S hS x).op).symm
 
 /-- **Stacks 04JZ.** The fibre at a geometric point of a sheaf on the spaces-étale site of `X`
@@ -287,7 +289,7 @@ def smallEtaleAbelianInverseImageStalkIso (x : GeometricPoint B S hS X.obj) :
   let efib : g ⋙ Px.fiber ≅ Py.fiber := spacesBaseChangeFiberIso B S hS f x
   haveI : InitiallySmall.{u} (g ⋙ Px.fiber).Elements :=
     initiallySmall_of_initial_of_initiallySmall
-      (CategoryOfElements.equivalenceOfNatIso efib).inverse
+      (CategoryTheory.CategoryOfElements.equivalenceOfNatIso efib).inverse
   let Pxg := Px.comap g hcover
   haveI : HasColimitsOfShape (g ⋙ Px.fiber).Elementsᵒᵖ A :=
     inferInstanceAs (HasColimitsOfShape Pxg.fiber.Elementsᵒᵖ A)
@@ -303,7 +305,7 @@ def smallEtaleAbelianInverseImageStalkIso (x : GeometricPoint B S hS X.obj) :
     Px.sheafFiberComapIso g hcover A
   let eBase : Pxg.sheafFiber (A := A) ≅ Py.sheafFiber :=
     Functor.isoWhiskerLeft (sheafToPresheaf KY A)
-      (CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients efib)
+      (CategoryTheory.CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients efib)
   -- The small-site fibres are the spaces-site fibres, read through Stacks 03G1.
   let eQ : q.sheafFiber (A := A) ≅ eX.inverse ⋙ Px.sheafFiber :=
     (Functor.leftUnitor _).symm ≪≫
@@ -398,3 +400,4 @@ end InverseImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -147,7 +147,7 @@ open CategoryTheory CategoryTheory.Limits
 open CategoryTheory.Sheaf
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
-open StacksPullbackFactorization
+open _root_.Stacks.StacksPullbackFactorization
 
 universe u
 
@@ -160,7 +160,7 @@ attribute [local instance]
 
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- The morphism of topoi underlying `f`, written out as a structure instance so that its
 projections reduce at reducible transparency; see the implementation notes. -/
@@ -264,7 +264,7 @@ theorem fSharpRing_eq :
         ((inverseImageCommRingFunctor.{u, u, u, u, u, u} (toposHom f hmos)).obj Y.O)
       = 𝟙 _ :=
     (sheafCompose Y.J (forget RingCat.{u})).map_injective
-      (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+      (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
   have h2 : (Stacks.forgetCommRingSheaf Y.J).map
       ((commRingImageAdjunction.{u, u, u, u, u, u} (toposHom f hmos)).unit.app Y.O) =
       ringUnit.{u, u, u, u, u, u} (toposHom f hmos)
@@ -507,7 +507,7 @@ variable
   second is discharged
 by `inverseImagePreservesShortExact`, so only Stacks 05VD remains. -/
 theorem kFlat_pullbackComplex (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : PullbackPreservesIsFlatUniv.{u})
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.KFlat Y.O K)

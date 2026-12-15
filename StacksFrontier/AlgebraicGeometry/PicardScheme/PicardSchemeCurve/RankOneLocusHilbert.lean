@@ -35,26 +35,29 @@ adjustment is `c ↦ c - f_H^* σ_H^* c`, which lands in the kernel of `σ_H^*` 
 * [Stacks Project, Tag 001P](https://stacks.math.columbia.edu/tag/001P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace Stacks.Divisors
+open scoped _root_.Stacks.Divisors
 
 open _root_.AlgebraicGeometry
 
 end Stacks.Divisors
 
 namespace AlgebraicGeometry.RigidifiedPicard
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (σ : AlgebraicGeometry.Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
 
 /-- The normalisation `c ↦ c - f_T^* σ_T^* c` of a Picard class on `X_T`, which lands in
 `Pic_{X/k, σ}(T)`. -/
-def normalize (T : Over (Spec (.of k))) (c : Stacks.Picard.ofScheme (pullback f T.hom)) :
+def normalize (T : Over (AlgebraicGeometry.Spec (.of k))) (c : Stacks.Picard.ofScheme (Limits.pullback f T.hom)) :
     kernelAt f σ hσ T :=
   ⟨c - Stacks.Picard.schemePullbackClass (pullback.snd f T.hom)
       (Stacks.Picard.schemePullbackClass (sectionAt f σ hσ T) c), by
@@ -69,7 +72,7 @@ def normalize (T : Over (Spec (.of k))) (c : Stacks.Picard.ofScheme (pullback f 
 
 /-- **The universal element `ℒ_H ∈ Pic_{X/k, σ}(H)`** attached to a scheme `H` representing
 `Hilb^d_{X/k}`: the normalisation of the class of `𝒪(D_univ)`. -/
-def universalClass [IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Spec (.of k))}
+def universalClass [IsCurve k f] [AlgebraicGeometry.Smooth f] {d : ℕ} {H : Over (AlgebraicGeometry.Spec (.of k))}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
     (picardFunctor f σ hσ).obj (op H) :=
   normalize f σ hσ H (@Stacks.Divisors.picardClass _ (hH.family (𝟙 H)).ideal
@@ -77,8 +80,8 @@ def universalClass [IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Spec (.of k))}
 
 /-- **The normalisation is natural**: restricting the normalisation of `c` along `T' ⟶ T` is the
 normalisation of the pullback of `c` to `X_{T'}`. -/
-theorem kernelMap_normalize {T T' : Over (Spec (.of k))} (g : T' ⟶ T)
-    (c : Stacks.Picard.ofScheme (pullback f T.hom)) :
+theorem kernelMap_normalize {T T' : Over (AlgebraicGeometry.Spec (.of k))} (g : T' ⟶ T)
+    (c : Stacks.Picard.ofScheme (Limits.pullback f T.hom)) :
     kernelMap f σ hσ g (normalize f σ hσ T c) =
       normalize f σ hσ T' (Stacks.Picard.schemePullbackClass (baseChangeMap f g) c) := by
   apply Subtype.ext
@@ -98,7 +101,7 @@ theorem kernelMap_normalize {T T' : Over (Spec (.of k))} (g : T' ⟶ T)
     ← Stacks.Picard.schemePullbackClass_comp (sectionAt f σ hσ T')]
 
 /-- The normalisation of a class in `Pic_{X/k, σ}(T)` is the class itself. -/
-theorem normalize_coe (T : Over (Spec (.of k))) (c : kernelAt f σ hσ T) :
+theorem normalize_coe (T : Over (AlgebraicGeometry.Spec (.of k))) (c : kernelAt f σ hσ T) :
     normalize f σ hσ T c.val = c := by
   apply Subtype.ext
   change c.val - Stacks.Picard.schemePullbackClass (pullback.snd f T.hom)
@@ -110,8 +113,8 @@ theorem normalize_coe (T : Over (Spec (.of k))) (c : kernelAt f σ hσ T) :
 
 /-- **The pullback of `ℒ_H` along `m : T ⟶ H` is the normalised class of `𝒪(Z_m)`**, `Z_m` the
 family classified by `m`. -/
-theorem map_universalClass [IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Spec (.of k))}
-    (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) {T : Over (Spec (.of k))}
+theorem map_universalClass [IsCurve k f] [AlgebraicGeometry.Smooth f] {d : ℕ} {H : Over (AlgebraicGeometry.Spec (.of k))}
+    (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) {T : Over (AlgebraicGeometry.Spec (.of k))}
     (m : T ⟶ H) :
     (picardFunctor f σ hσ).map m.op (universalClass f σ hσ hH) =
       normalize f σ hσ T (familyClass f (hH.family m)) := by
@@ -128,3 +131,4 @@ theorem map_universalClass [IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Spec (.
 end AlgebraicGeometry.RigidifiedPicard
 
 end
+end Stacks

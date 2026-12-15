@@ -61,9 +61,10 @@ instances of; it is added here rather than by rewriting them.
 * [Stacks Project, Tag 00X1](https://stacks.math.columbia.edu/tag/00X1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -92,7 +93,7 @@ end Conjugate
 
 section SmallModel
 
-open CategoryTheory.GrothendieckTopology (smallModelTopology)
+open _root_.Stacks.CategoryTheory.GrothendieckTopology (smallModelTopology)
 
 variable {C : Type (u + 1)} [Category.{u} C] [EssentiallySmall.{u} C]
   {D : Type (u + 1)} [Category.{u} D] [EssentiallySmall.{u} D]
@@ -151,7 +152,7 @@ public theorem isMorphismOfSites_of_essentiallySmall (F : C ⥤ D) (J : Grothend
     IsMorphismOfSites.{u} F J K := by
   have hP₀ : PreservesFiniteLimits ((smallModelFunctor.{u} F).sheafPullback (Type u)
       (smallModelTopology.{u} J) (smallModelTopology.{u} K)) :=
-    Functor.preservesFiniteLimits_sheafPullback _ _ _
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPullback _ _ _
   have hL : PreservesFiniteLimits
       ((smallModelRestrictSource.{u} J ⋙
           (smallModelFunctor.{u} F).sheafPullback (Type u) (smallModelTopology.{u} J)
@@ -178,3 +179,4 @@ public theorem isMorphismOfSites_of_essentiallySmall (F : C ⥤ D) (J : Grothend
 end SmallModel
 
 end
+end Stacks

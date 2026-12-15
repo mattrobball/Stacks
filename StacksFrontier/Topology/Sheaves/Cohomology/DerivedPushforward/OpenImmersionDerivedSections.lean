@@ -36,7 +36,7 @@ Combined with Tag 0D5W this is the identification `H^k(U, M) = H^k(h⁻¹U, h^*M
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces
   (pushforwardComparisonQ pushforwardComparisonQ_naturality)
@@ -54,7 +54,7 @@ variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (V : Opens Y.carrier)
 
 /-- Restriction of scalars along `f^♯ : Γ(V, 𝒪_Y) ⟶ Γ(f⁻¹V, 𝒪_X)`. -/
 abbrev restrictPreimage :
-    ModuleCat.{u} ((structureSheafRing X).obj.obj (op ((opensMap f).obj V))) ⥤
+    ModuleCat.{u} ((structureSheafRing X).obj.obj (op ((RingedSpaceModuleAdjunction.opensMap f).obj V))) ⥤
       ModuleCat.{u} ((structureSheafRing Y).obj.obj (op V)) :=
   ModuleCat.restrictScalars ((structureSheafHom f).hom.app (op V)).hom
 
@@ -76,10 +76,10 @@ instance restrictPreimage_preservesFiniteColimits :
 /-- Derived sections over `f⁻¹V` with scalars restricted along `f^♯` are the derived functor of
 sections over `f⁻¹V` with scalars restricted: restriction of scalars is exact. -/
 def preimageSectionsOverOpenIso :
-    derivedSectionsOverOpen X ((opensMap f).obj V) ⋙ (restrictPreimage f V).mapDerivedCategory ≅
+    derivedSectionsOverOpen X ((RingedSpaceModuleAdjunction.opensMap f).obj V) ⋙ (restrictPreimage f V).mapDerivedCategory ≅
       derivedPreimageSections f V :=
   Stacks.Cohomology.SiteCohomologyPresheaf.totalRightDerivedMapDerivedCategoryIso
-    (sectionsOverOpen X ((opensMap f).obj V)) (restrictPreimage f V)
+    (sectionsOverOpen X ((RingedSpaceModuleAdjunction.opensMap f).obj V)) (restrictPreimage f V)
 
 /-- **A morphism of `D(𝒪_X)` induces a bijection on `H^k(V, Rf_* -)` exactly when it induces a
 bijection on `H^k(f⁻¹V, -)`**, by the Leray identification of [Stacks, Tag 0D5W]. -/
@@ -88,14 +88,14 @@ theorem bijective_homology_map_derivedPushforward_iff
     Function.Bijective ((DerivedCategory.homologyFunctor _ k).map
         ((derivedSectionsOverOpen Y V).map ((derivedPushforward f).map φ))) ↔
       Function.Bijective ((DerivedCategory.homologyFunctor _ k).map
-        ((derivedSectionsOverOpen X ((opensMap f).obj V)).map φ)) := by
+        ((derivedSectionsOverOpen X ((RingedSpaceModuleAdjunction.opensMap f).obj V)).map φ)) := by
   rw [← ConcreteCategory.isIso_iff_bijective, ← ConcreteCategory.isIso_iff_bijective]
   let H := DerivedCategory.homologyFunctor (ModuleCat.{u} ((structureSheafRing Y).obj.obj (op V))) k
   let res := restrictPreimage f V
   have e₄ : IsIso (res.map ((DerivedCategory.homologyFunctor _ k).map
-        ((derivedSectionsOverOpen X ((opensMap f).obj V)).map φ))) ↔
+        ((derivedSectionsOverOpen X ((RingedSpaceModuleAdjunction.opensMap f).obj V)).map φ))) ↔
       IsIso ((DerivedCategory.homologyFunctor _ k).map
-        ((derivedSectionsOverOpen X ((opensMap f).obj V)).map φ)) := by
+        ((derivedSectionsOverOpen X ((RingedSpaceModuleAdjunction.opensMap f).obj V)).map φ)) := by
     rw [ConcreteCategory.isIso_iff_bijective, ConcreteCategory.isIso_iff_bijective]
     exact Iff.rfl
   exact (NatIso.isIso_map_iff
@@ -103,8 +103,8 @@ theorem bijective_homology_map_derivedPushforward_iff
     ((NatIso.isIso_map_iff
         (Functor.isoWhiskerRight (preimageSectionsOverOpenIso f V) H) φ).symm.trans
       ((NatIso.isIso_map_iff
-        (Functor.isoWhiskerLeft (derivedSectionsOverOpen X ((opensMap f).obj V))
-          (res.mapDerivedCategoryHomologyFunctorIso k)) φ).trans e₄))
+        (Functor.isoWhiskerLeft (derivedSectionsOverOpen X ((RingedSpaceModuleAdjunction.opensMap f).obj V))
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso res k))) φ).trans e₄))
 
 end Leray
 
@@ -116,7 +116,7 @@ variable {X' X : RingedSpace.{u, u}} (h : X' ⟶ X) [SheafedSpace.IsOpenImmersio
 abbrev pullbackUnitComplex (M : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ) :
     M ⟶ (pushforwardComplex h).obj
       (((modulePullback h).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) :=
-  (Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction h)
+  (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction h)
     (ComplexShape.up ℤ)).unit.app M
 
 /-- The unit `M ⟶ h_*h^*M` followed by the comparison `h_* ⟶ Rh_*`. -/
@@ -132,7 +132,7 @@ theorem pullbackUnitQ_naturality
     pullbackUnitQ h M ≫ (derivedPushforward h).map (DerivedCategory.Q.map
         (((modulePullback h).mapHomologicalComplex (ComplexShape.up ℤ)).map q)) =
       DerivedCategory.Q.map q ≫ pullbackUnitQ h N := by
-  have h₁ := (Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction h)
+  have h₁ := (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction h)
     (ComplexShape.up ℤ)).unit.naturality q
   have h₂ := pushforwardComparisonQ_naturality h
     (((modulePullback h).mapHomologicalComplex (ComplexShape.up ℤ)).map q)
@@ -196,7 +196,7 @@ private theorem isIso_derivedSectionsOverOpen_map_Qh_pullbackUnitComplex_of_isKI
     infer_instance
   have hu₁ : IsIso ((derivedSectionsOverOpenUnit X U).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
         u, u + 1, u + 1, u + 1, u + 1, u + 1}
         (homotopySectionsOverOpen X U) (exists_quasiIso_isKInjective X)).2
       DerivedCategory.Qh (derivedSectionsOverOpen X U) (derivedSectionsOverOpenUnit X U) I

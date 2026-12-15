@@ -21,9 +21,10 @@ of total tensor complexes `(Tot(𝓟^• ⊗ 𝓘^n[0]))_n`, compatibly with the
   maps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.IdealPower
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -32,8 +33,9 @@ attribute [local instance 20000] _root_.Stacks.Cohomology.TorAmplitude.hasDerive
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData) {F : CochainComplex X.Modules ℤ}
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) {F : CochainComplex X.Modules ℤ}
   {P : Stacks.Duality.TensorComplex X} (hP : Stacks.Duality.KFlatComplex P)
   (π : P ⟶ (show Stacks.Duality.TensorComplex X from F))
 
@@ -160,3 +162,4 @@ public lemma derivedTensorResolutionIso_hom_comp [IsIso (DerivedCategory.Q.map �
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -119,7 +119,7 @@ is a covering of `LC_qc`. -/
 @[stacks 09WY "the identity functor LC_Zar → LC_qc is continuous"]
 theorem isContinuous_id_zariskiTopology_qc :
     (𝟭 S.category).IsContinuous S.zariskiTopology S.qcSite.grothendieckTopology :=
-  Functor.isContinuous_id_of_le _ _ S.zariskiTopology_le_qc
+  CategoryTheory.Functor.isContinuous_id_of_le _ _ S.zariskiTopology_le_qc
 
 /-- The underlying category of `LC_qc` is essentially small in any universe containing the
 universe of the spaces. -/

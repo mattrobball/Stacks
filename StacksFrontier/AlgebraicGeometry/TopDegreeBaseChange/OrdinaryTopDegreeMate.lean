@@ -96,7 +96,7 @@ defining equations, each discharged by `rfl`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
@@ -220,14 +220,14 @@ of the original adjunction.** Conjugating the unit of
 `CategoryTheory.Functor.mapHomotopyCategorySingleFunctor` of the single functor with `Q` and with
 `P` returns the single functor applied to the unit at the object. -/
 theorem mapHomotopyCategoryAdjunction_unit_app_singleFunctor (adj : Q ⊣ P) (n : ℤ) (M : C₂) :
-    (Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app
+    (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app
           ((HomotopyCategory.singleFunctor C₂ n).obj M) ≫
         (P.mapHomotopyCategory (ComplexShape.up ℤ)).map
-          ((Q.mapHomotopyCategorySingleFunctor n).hom.app M) ≫
-        (P.mapHomotopyCategorySingleFunctor n).hom.app (Q.obj M) =
+          (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor Q n)).hom.app M) ≫
+        ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P n)).hom.app (Q.obj M) =
       (HomotopyCategory.singleFunctor C₂ n).map (adj.unit.app M) := by
   have h := congrArg (HomotopyCategory.quotient C₂ (ComplexShape.up ℤ)).map
-    (Adjunction.mapHomologicalComplexAdjunction_unit_app_single adj (ComplexShape.up ℤ) n M)
+    (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction_unit_app_single adj (ComplexShape.up ℤ) n M)
   rw [Functor.map_comp, Functor.map_comp] at h
   rw [mapHomotopyCategorySingleFunctor_hom_app_eq (T := Q) n M,
     mapHomotopyCategorySingleFunctor_hom_app_eq (T := P) n (Q.obj M)]
@@ -240,7 +240,7 @@ end SingleUnit
 section RingedSpaces
 
 open Stacks.Cohomology.DerivedBaseChange Stacks.DerivedPullback.Composition
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 variable {X' X S' S : RingedSpace.{u, u}}
   (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S) (sq : g' ≫ f = f' ≫ g)
@@ -301,7 +301,7 @@ theorem derivedAdjunction_unit_comp_map_derivedToOrdinaryPullbackSingle {A B : R
               ((HomotopyCategory.singleFunctor
                 (SheafOfModules.{u} (structureSheafRing B)) d).obj M)) ≫
           (derivedPushforward k).map
-            (Qh.map ((Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M) ≫
+            (Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M) ≫
               (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing A)) d).inv.app
                 ((modulePullback k).obj M)) := by
   rw [derivedToOrdinaryPullbackSingle_eq_comp]
@@ -337,7 +337,7 @@ end RingedSpaces
 
 section SingleUnitRingedSpace
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 variable {A B : RingedSpace.{u, u}} (k : A ⟶ B)
   (M : SheafOfModules.{u} (structureSheafRing B)) (d : ℤ)
@@ -353,12 +353,12 @@ theorem derivedPushforwardUnit_app_comp_map_single :
             ((HomotopyCategory.singleFunctor
                   (SheafOfModules.{u} (structureSheafRing B)) d).obj M)) ≫
         (derivedPushforward k).map
-          (Qh.map ((Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M) ≫
+          (Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M) ≫
             (singleFunctorIsoCompQh
                   (SheafOfModules.{u} (structureSheafRing A)) d).inv.app
               ((modulePullback k).obj M)) =
       Qh.map (((modulePushforward k).mapHomotopyCategory (ComplexShape.up ℤ)).map
-          ((Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M)) ≫
+          ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M)) ≫
         (derivedPushforwardUnit k).app
             ((HomotopyCategory.singleFunctor
                   (SheafOfModules.{u} (structureSheafRing A)) d).obj ((modulePullback k).obj M)) ≫
@@ -377,13 +377,13 @@ theorem homotopyUnit_app_single_comp_map :
     (homotopyPullbackPushforwardAdjunction k).unit.app
           ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing B)) d).obj M) ≫
         ((modulePushforward k).mapHomotopyCategory (ComplexShape.up ℤ)).map
-          ((Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M) =
+          ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M) =
       (HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing B)) d).map
           ((modulePullbackPushforwardAdjunction k).unit.app M) ≫
-        (Functor.mapHomotopyCategorySingleFunctor (modulePushforward k) d).inv.app
+        (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward k) d).inv.app
           ((modulePullback k).obj M) :=
   comp_eq_comp_of_comp_comp_eq _ _
-    ((Functor.mapHomotopyCategorySingleFunctor (modulePushforward k) d).hom_inv_id_app _)
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward k) d).hom_inv_id_app _)
     (mapHomotopyCategoryAdjunction_unit_app_singleFunctor
       (modulePullbackPushforwardAdjunction k) d M)
 
@@ -406,7 +406,7 @@ theorem derivedAdjunction_unit_comp_map_derivedToOrdinary_eq_single_unit :
           ((modulePullbackPushforwardAdjunction k).unit.app M) ≫
         (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing B)) d).hom.app
             ((modulePushforward k).obj ((modulePullback k).obj M)) ≫
-          Qh.map ((Functor.mapHomotopyCategorySingleFunctor (modulePushforward k) d).inv.app
+          Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward k) d).inv.app
               ((modulePullback k).obj M)) ≫
             (derivedPushforwardUnit k).app
                 ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing A)) d).obj
@@ -435,7 +435,7 @@ end SingleUnitRingedSpace
 section Card
 
 open Stacks.Cohomology.DerivedBaseChange Stacks.DerivedPullback.Composition
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 variable {X'' Y'' : Scheme.{u}}
   (S : Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.{u})
@@ -659,7 +659,7 @@ theorem derivedUnit_comp_map_derivedToOrdinary_single_unit :
             (SheafOfModules.{u} (structureSheafRing S.X'.toSheafedSpace)) 0).hom.app
           ((modulePushforward h'.toLRSHom.toShHom).obj
             ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
-        Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+        Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
               (modulePushforward h'.toLRSHom.toShHom) 0).inv.app
             ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
           (derivedPushforwardUnit h'.toLRSHom.toShHom).app
@@ -687,7 +687,7 @@ theorem homologyFunctorDerivedPushforwardIso_hom_comp_homEquiv_eq_split
     {Θ : (homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
           ((derivedPushforward S.f'.toLRSHom.toShHom).obj B₀) ⟶
         (Scheme.Modules.pushforward h).obj
-          (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F'))}
     (hΘ : (homologyFunctor S.Y'.Modules (S.d : ℤ)).map
             ((derivedPushforward S.f'.toLRSHom.toShHom).map y ≫
@@ -732,7 +732,7 @@ theorem homologyFunctorDerivedPushforwardIso_hom_comp_homEquiv_eq_split_unit
               ((modulePullback h'.toLRSHom.toShHom ⋙
                 modulePushforward h'.toLRSHom.toShHom).obj F'))) ⟶
         (Scheme.Modules.pushforward h).obj
-          (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F'))}
     (hΘ : (homologyFunctor S.Y'.Modules (S.d : ℤ)).map
             ((derivedPushforward S.f'.toLRSHom.toShHom).map
@@ -740,7 +740,7 @@ theorem homologyFunctorDerivedPushforwardIso_hom_comp_homEquiv_eq_split_unit
                   (SheafOfModules.{u} (structureSheafRing S.X'.toSheafedSpace)) 0).hom.app
                 ((modulePushforward h'.toLRSHom.toShHom).obj
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
-              Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+              Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
                     (modulePushforward h'.toLRSHom.toShHom) 0).inv.app
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
                 (derivedPushforwardUnit h'.toLRSHom.toShHom).app
@@ -797,7 +797,7 @@ crossing at `f''`. -/
 theorem homEquiv_topDirectImageBaseChangeMapPlus_eq_rightDerivedPlus_unit :
     (Scheme.Modules.pullbackPushforwardAdjunction h).homEquiv _ _
         (topDirectImageBaseChangeMapPlus S F' h' f'' h sq) =
-      ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
           ((modulePullbackPushforwardAdjunction h'.toLRSHom.toShHom).unit.app F') ≫
         (homologyFunctorDerivedPushforwardIso S.f'
             ((modulePullback h'.toLRSHom.toShHom ⋙
@@ -808,7 +808,7 @@ theorem homEquiv_topDirectImageBaseChangeMapPlus_eq_rightDerivedPlus_unit :
                   (SheafOfModules.{u} (structureSheafRing S.X'.toSheafedSpace)) 0).hom.app
                 ((modulePushforward h'.toLRSHom.toShHom).obj
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
-              Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+              Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
                     (modulePushforward h'.toLRSHom.toShHom) 0).inv.app
                   ((modulePullback h'.toLRSHom.toShHom).obj F')) ≫
                 (derivedPushforwardUnit h'.toLRSHom.toShHom).app

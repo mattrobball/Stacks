@@ -41,6 +41,7 @@ objects goes through `Exists.choose` and therefore computes on nothing.
 * [Stacks Project, Tag 09LC](https://stacks.math.columbia.edu/tag/09LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -120,3 +121,4 @@ def complexesQuotientSquareIso (A : DifferentialGradedAlgebra.{u, u} R) :
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -100,7 +100,7 @@ private lemma exists_restrictIndex_ulift {C : Type u} [Category.{v} C] {U : C}
 private lemma isQuasiCompactObject_of_finite_refinements {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) {U : C}
     (h : ∀ S ∈ J U, ∃ E : PreZeroHypercover.{w} U,
-      Finite E.I₀ ∧ E.sieve₀ ∈ J U ∧ E.sieve₀ ≤ S) : J.IsQuasiCompactObject U := by
+      Finite E.I₀ ∧ E.sieve₀ ∈ J U ∧ E.sieve₀ ≤ S) : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U) := by
   classical
   intro E hE
   obtain ⟨E', hfin, hE', hle⟩ := h E.sieve₀ hE
@@ -162,11 +162,11 @@ private lemma bijective_colimit_post_sections {C : Type u} [SmallCategory C]
     {I : Type u} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf J (Type u)) (U : C) (hU : U ∈ B) :
     Function.Bijective (colimit.post F ((sheafSections J (Type u)).obj (op U))) := by
-  have hqc : ∀ V, V ∈ B → J.IsQuasiCompactObject V := fun V hV =>
+  have hqc : ∀ V, V ∈ B → (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J V) := fun V hV =>
     isQuasiCompactObject_of_finite_refinements J (fun S hS => by
       obtain ⟨E, hE, hc, hr⟩ := h V hV S hS
       exact ⟨E, hE.1, hc, hr⟩)
-  apply (Sheaf.injective_and_bijective_colimit_post_sheafSections J F U).2.2.2
+  apply (CategoryTheory.Sheaf.injective_and_bijective_colimit_post_sheafSections J F U).2.2.2
   intro S hS
   obtain ⟨E, hE, hc, hr⟩ := h U hU S hS
   obtain ⟨E', hE', he⟩ := exists_small_cover_intersections E hE
@@ -242,7 +242,7 @@ private lemma isIso_third_of_isColimit
 @[sga "4 XII 6.2" "partial", sga "4½ Arcata 4.3.6" "(iii) ⇒ (i)"]
 private lemma isIso_deltaFunctor_app_of_common_effacements
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
-    {D E : DeltaFunctor A B} (η : D ⟶ E) [IsIso (η.app 0)]
+    {D E : CategoryTheory.DeltaFunctor A B} (η : D ⟶ E) [IsIso (η.app 0)]
     (heff : ∀ (X : A) (n : ℕ), ∃ (Y : A) (f : X ⟶ Y),
       Mono f ∧ (D.functor (n + 1)).map f = 0 ∧ (E.functor (n + 1)).map f = 0)
     (n : ℕ) (X : A) : IsIso ((η.app n).app X) := by
@@ -615,7 +615,7 @@ private lemma injective_cechCohomology_isZero_of_grothendieckTopology
     (sheafificationAdjunction J Ab.{u}).map_injective I inferInstance
   exact Stacks.CechSite.injective_presheaf_cechCohomology_isZero.{u, u, u, u} E I.obj p hp
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 
 private lemma exact_of_pointwise
@@ -681,7 +681,7 @@ private lemma isZero_cechCohomology_colimit_of_injective
 
 private noncomputable def deltaPointwiseNatTrans
     {A B I : Type*} [Category A] [Category B] [SmallCategory I]
-    [Abelian A] [Abelian B] (D : DeltaFunctor A B) {S : ShortComplex (I ⥤ A)}
+    [Abelian A] [Abelian B] (D : CategoryTheory.DeltaFunctor A B) {S : ShortComplex (I ⥤ A)}
     (hS : S.ShortExact) (n : ℕ) :
     ((Functor.whiskeringRight I A B).obj (D.functor n)).obj S.X₃ ⟶
       ((Functor.whiskeringRight I A B).obj (D.functor (n + 1))).obj S.X₁ := by
@@ -700,8 +700,8 @@ private noncomputable def deltaPointwiseNatTrans
 
 private noncomputable def deltaFunctorPointwise
     {A B I : Type*} [Category A] [Category B] [SmallCategory I]
-    [Abelian A] [Abelian B] (D : DeltaFunctor A B) :
-    DeltaFunctor (I ⥤ A) (I ⥤ B) := by
+    [Abelian A] [Abelian B] (D : CategoryTheory.DeltaFunctor A B) :
+    CategoryTheory.DeltaFunctor (I ⥤ A) (I ⥤ B) := by
   let ev (i : I) := (evaluation I A).obj i
   let W (n : ℕ) := (Functor.whiskeringRight I A B).obj (D.functor n)
   refine
@@ -745,9 +745,9 @@ private noncomputable def deltaFunctorPointwise
 
 private noncomputable def deltaFunctorMapExact
     {A B C : Type*} [Category A] [Category B] [Category C]
-    [Abelian A] [Abelian B] [Abelian C] (D : DeltaFunctor A B) (F : B ⥤ C)
+    [Abelian A] [Abelian B] [Abelian C] (D : CategoryTheory.DeltaFunctor A B) (F : B ⥤ C)
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    DeltaFunctor A C := by
+    CategoryTheory.DeltaFunctor A C := by
   refine
     { functor := fun n => D.functor n ⋙ F
       additive := fun n => inferInstance
@@ -782,9 +782,9 @@ private noncomputable def deltaFunctorMapExact
 
 private noncomputable def deltaFunctorPrecomp
     {A B C : Type*} [Category A] [Category B] [Category C]
-    [Abelian A] [Abelian B] [Abelian C] (D : DeltaFunctor B C) (F : A ⥤ B)
+    [Abelian A] [Abelian B] [Abelian C] (D : CategoryTheory.DeltaFunctor B C) (F : A ⥤ B)
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    DeltaFunctor A C := by
+    CategoryTheory.DeltaFunctor A C := by
   refine
     { functor := fun n => F ⋙ D.functor n
       additive := fun n => inferInstance
@@ -825,7 +825,7 @@ private noncomputable def deltaFunctorColimitPost
     [PreservesFiniteColimits (colim : (I ⥤ A) ⥤ A)]
     [PreservesFiniteLimits (colim : (I ⥤ Ab.{u}) ⥤ Ab.{u})]
     [PreservesFiniteColimits (colim : (I ⥤ Ab.{u}) ⥤ Ab.{u})]
-    (D : DeltaFunctor A Ab.{u}) :
+    (D : CategoryTheory.DeltaFunctor A Ab.{u}) :
     deltaFunctorMapExact (deltaFunctorPointwise D)
       (colim : (I ⥤ Ab.{u}) ⥤ Ab.{u}) ⟶
     deltaFunctorPrecomp D (colim : (I ⥤ A) ⥤ A) where
@@ -876,7 +876,7 @@ private noncomputable def deltaFunctorColimitPost
 
 private noncomputable def sectionsExtDeltaFunctor
     {C : Type u} [SmallCategory C] (J : GrothendieckTopology C) (U : C) :
-    DeltaFunctor (Sheaf J Ab.{u}) Ab.{u} :=
+    CategoryTheory.DeltaFunctor (Sheaf J Ab.{u}) Ab.{u} :=
   ModuleSheafCohomology.extDeltaFunctor (𝟭 (Sheaf J Ab.{u}))
     ((presheafToSheaf J Ab.{u}).obj
       (yoneda.obj U ⋙ AddCommGrpCat.free))
@@ -1018,7 +1018,7 @@ public theorem isIso_colimit_post_rightDerived_sheafSections
       ((sheafSections J Ab.{u}).obj (op U)).rightDerivedZeroIsoSelf.symm
     infer_instance
   | succ p =>
-    let D : DeltaFunctor (Sheaf J (Ab.{u})) Ab.{u} := sectionsExtDeltaFunctor J U
+    let D : CategoryTheory.DeltaFunctor (Sheaf J (Ab.{u})) Ab.{u} := sectionsExtDeltaFunctor J U
     let η := deltaFunctorColimitPost (I := I) (A := Sheaf J (Ab.{u})) D
     let Dsource := deltaFunctorMapExact (deltaFunctorPointwise D)
       (colim : (I ⥤ Ab.{u}) ⥤ Ab.{u})

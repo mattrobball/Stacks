@@ -46,19 +46,21 @@ hypothesis `hPiso`, in the shape of Situation 0CBA, beside the three axioms reco
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A representable étale map into `V ×_Y X`, composed with `pr₂`, is representable étale. -/
 private theorem isRepresentableEtale_comp_pullback_snd {X Y V T : FppfSheaf B S hS}
-    {v : V ⟶ Y} {f : X ⟶ Y} {u : T ⟶ pullback v f} (hu : IsRepresentableEtale B S hS u)
+    {v : V ⟶ Y} {f : X ⟶ Y} {u : T ⟶ Limits.pullback v f} (hu : IsRepresentableEtale B S hS u)
     (hv : IsRepresentableEtale B S hS v) :
     IsRepresentableEtale B S hS (u ≫ pullback.snd v f) :=
   IsRepresentableEtale.comp B S hS hu (isRepresentableEtale_pullback_snd B S hS v f hv)
@@ -71,13 +73,13 @@ theorem exists_isAffineEtaleCover_pullback_isNoetherian {X Y V : FppfSheaf B S h
     (v : V ⟶ Y) (f : X ⟶ Y) (hv : IsRepresentableEtale B S hS v)
     (hV : IsAffineFormalAlgebraicSpace B S hS V) (hY : IsFormalAlgebraicSpace B S hS Y)
     (hX : IsLocallyNoetherian B S hS X) :
-    ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS) (a : ∀ i, U i ⟶ pullback v f),
+    ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS) (a : ∀ i, U i ⟶ Limits.pullback v f),
       IsAffineEtaleCover B S hS U a ∧ ∀ i, IsNoetherian B S hS (U i) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨hXf, L, Xl, xl, hXlaff, hXlet, hXlsurj, hXlnoeth⟩ := hX
   have hφ : IsRepresentableEtale B S hS (pullback.snd v f) :=
     isRepresentableEtale_pullback_snd B S hS v f hv
-  have hQ : ∀ l, IsFormalAlgebraicSpace B S hS (pullback (xl l) (pullback.snd v f)) := fun l ↦
+  have hQ : ∀ l, IsFormalAlgebraicSpace B S hS (Limits.pullback (xl l) (pullback.snd v f)) := fun l ↦
     isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS (xl l) (pullback.snd v f) hXf
       (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS (hXlaff l))
       (isFormalAlgebraicSpace_pullback_chart_of_isFormalAlgebraicSpace B S hS v f hY hV hXf)
@@ -89,7 +91,7 @@ theorem exists_isAffineEtaleCover_pullback_isNoetherian {X Y V : FppfSheaf B S h
     fun n ↦ ?_⟩
   · exact isLocallySurjective_sigmaDesc_comp' B S hS
       (fun l ↦ pullback.snd (xl l) (pullback.snd v f)) c
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.snd v f) xl hXlsurj) hTsurj
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.snd v f) xl hXlsurj) hTsurj
   · have he : IsRepresentableEtale B S hS (c n.1 n.2 ≫ pullback.fst (xl n.1) (pullback.snd v f)) :=
       IsRepresentableEtale.comp B S hS (hTet n.1 n.2)
         (isRepresentableEtale_of_isPullback B S hS
@@ -115,7 +117,7 @@ theorem exists_spfPresentation_pullback_of_isStableUnderBaseChangeBy
     (PW : SpfPresentation B S hS W) (hPW : TopologicalRing.IsNoetherianAdic PW.ring)
     (ht : HasPropertyOnAffineChartMap B S hS TopologicalRing.IsNoetherianAdic P t)
     (hs : HasPropertyOnAffineChartMap B S hS TopologicalRing.IsNoetherianAdic Q s) :
-    ∃ PT : SpfPresentation B S hS (pullback t s), TopologicalRing.IsNoetherianAdic PT.ring := by
+    ∃ PT : SpfPresentation B S hS (Limits.pullback t s), TopologicalRing.IsNoetherianAdic PT.ring := by
   obtain ⟨eU⟩ := PU.iso
   obtain ⟨eV⟩ := PV.iso
   obtain ⟨eW⟩ := PW.iso
@@ -189,8 +191,8 @@ theorem conditions_pullback_snd_of_isStableUnderBaseChangeBy
   choose K W b hbW hWnoeth using fun j ↦
     exists_isAffineEtaleCover_pullback_isNoetherian B S hS (v j) g (hVet j) (hVaff j) hYf hZ
   let M : (Σ j, I j × K j) → FppfSheaf B S hS := fun p ↦
-    pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f) (b p.1 p.2.2 ≫ pullback.fst (v p.1) g)
-  let m : ∀ p, M p ⟶ pullback f g := fun p ↦
+    Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f) (b p.1 p.2.2 ≫ pullback.fst (v p.1) g)
+  let m : ∀ p, M p ⟶ Limits.pullback f g := fun p ↦
     chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2)
   have hcover : IsAffineEtaleCover B S hS M m :=
     ⟨fun p ↦ isAffineFormalAlgebraicSpace_pullback B S hS _ _
@@ -299,3 +301,4 @@ theorem conditions_pullback_snd_of_isStableUnderBaseChangeNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

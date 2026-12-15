@@ -90,17 +90,19 @@ isomorphism because `TopologicalSpace.Opens.map (X φ).base` is a final functor,
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 open Stacks.Sheaves.RingedToposModules
 
 universe u v₁ u₁ v₂ u₂ r
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (X : SimplicialObject Scheme.{u}) {n m : SimplexCategoryᵒᵖ}
+variable (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) {n m : SimplexCategoryᵒᵖ}
 
 /-- **The degree-`k` component of `𝒪_X` is the structure sheaf of `X_k`.** The identification
 `componentStructureHom`, read as a morphism of sheaves of modules out of the unit object. -/
@@ -149,16 +151,16 @@ public instance isIso_componentUnitHom (k : SimplexCategoryᵒᵖ) :
 unit object, at the type the transitions of the total Zariski site are stated at. -/
 public noncomputable def transitionUnitHom (φ : n ⟶ m) :
     (SheafOfModules.unit (X.obj m).ringCatSheaf : (X.obj m).Modules) ⟶
-      (Scheme.Modules.pushforward (X.map φ)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ)).obj
         (SheafOfModules.unit (X.obj n).ringCatSheaf) :=
   SheafOfModules.unitToPushforwardObjUnit ((X.map φ).toRingCatSheafHom)
 
 /-- **The comparison `(X φ)^* 𝒪_{X_m} ⟶ 𝒪_{X_n}`**: the mate of the structure morphism of
 `X φ` under the adjunction `(X φ)^* ⊣ (X φ)_*` of sheaves of modules on schemes. -/
 public noncomputable def transitionPullbackUnitHom (φ : n ⟶ m) :
-    (Scheme.Modules.pullback (X.map φ)).obj (SheafOfModules.unit (X.obj m).ringCatSheaf) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback (X.map φ)).obj (SheafOfModules.unit (X.obj m).ringCatSheaf) ⟶
       (SheafOfModules.unit (X.obj n).ringCatSheaf : (X.obj n).Modules) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv _ _).symm
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv _ _).symm
     (transitionUnitHom X φ)
 
 /-- **The pullback of the structure sheaf is the structure sheaf.** The comparison
@@ -169,7 +171,7 @@ public instance isIso_transitionPullbackUnitHom (φ : n ⟶ m) :
   have : (TopologicalSpace.Opens.map (X.map φ).base).Final :=
     Stacks.Topology.final_opensMap (X.map φ).base
   have : (SheafOfModules.pushforward.{u} ((X.map φ).toRingCatSheafHom)).IsRightAdjoint :=
-    inferInstanceAs ((Scheme.Modules.pushforward (X.map φ)).IsRightAdjoint)
+    inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ)).IsRightAdjoint)
   change IsIso (SheafOfModules.pullbackObjUnitToUnit ((X.map φ).toRingCatSheafHom))
   exact SheafOfModules.instIsIsoPullbackObjUnitToUnitOfFinal ((X.map φ).toRingCatSheafHom)
 
@@ -181,7 +183,7 @@ public theorem componentModuleDirectTransition_app_unit (φ : n ⟶ m) :
     componentUnitHom X m ≫ (componentModuleDirectTransition X φ).app
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)) =
       transitionUnitHom X φ ≫
-        (Scheme.Modules.pushforward (X.map φ)).map (componentUnitHom X n) := by
+        (AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ)).map (componentUnitHom X n) := by
   ext V
   exact ConcreteCategory.congr_hom
     (NatTrans.congr_app (Sheaf.hom_ext_iff.mp (transitionStructureHom_eq X φ)) V) 1
@@ -202,13 +204,13 @@ public theorem isIso_componentModuleTransition_unit (φ : n ⟶ m) :
   have hdir : (componentModuleDirectTransition X φ).app
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)) =
       em.inv ≫ (transitionUnitHom X φ ≫
-          (Scheme.Modules.pushforward (X.map φ)).map (componentUnitHom X n)) :=
+          (AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ)).map (componentUnitHom X n)) :=
     (em.inv_hom_id_assoc _).symm.trans
       (congrArg (fun t => em.inv ≫ t) (componentModuleDirectTransition_app_unit X φ))
   have key : componentModuleTransition X φ
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)) =
-      ((Scheme.Modules.pullback (X.map φ)).mapIso em).inv ≫ (ep ≪≫ en).hom :=
-    (congrArg (fun t => ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv
+      ((AlgebraicGeometry.Scheme.Modules.pullback (X.map φ)).mapIso em).inv ≫ (ep ≪≫ en).hom :=
+    (congrArg (fun t => ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv
           ((componentModule X m).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)))
           ((componentModule X n).obj
@@ -216,7 +218,7 @@ public theorem isIso_componentModuleTransition_unit (φ : n ⟶ m) :
               (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)))).symm t)
         hdir).trans
       ((Adjunction.homEquiv_naturality_left_symm _ em.inv _).trans
-        (congrArg (fun t => (Scheme.Modules.pullback (X.map φ)).map em.inv ≫ t)
+        (congrArg (fun t => (AlgebraicGeometry.Scheme.Modules.pullback (X.map φ)).map em.inv ≫ t)
           (Adjunction.homEquiv_naturality_right_symm _ (transitionUnitHom X φ)
             (componentUnitHom X n))))
   rw [key]
@@ -225,19 +227,19 @@ public theorem isIso_componentModuleTransition_unit (φ : n ⟶ m) :
 /-- **The transition of Stacks 09WF, as a natural transformation.** The mate of
 `componentModuleDirectTransition` is natural in the module, because the direct transition is. -/
 public noncomputable def componentModuleTransitionNatTrans (φ : n ⟶ m) :
-    componentModule X m ⋙ Scheme.Modules.pullback (X.map φ) ⟶ componentModule X n where
+    componentModule X m ⋙ AlgebraicGeometry.Scheme.Modules.pullback (X.map φ) ⟶ componentModule X n where
   app F := componentModuleTransition X φ F
   naturality F G f :=
     ((Adjunction.homEquiv_naturality_left_symm
-        (Scheme.Modules.pullbackPushforwardAdjunction (X.map φ))
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ))
         ((componentModule X m).map f)
         (componentModuleDirectTransition X φ |>.app G)).symm.trans
-      (congrArg (fun t => ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv
+      (congrArg (fun t => ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv
             ((componentModule X m).obj F)
             ((componentModule X n).obj G)).symm t)
         ((componentModuleDirectTransition X φ).naturality f))).trans
       (Adjunction.homEquiv_naturality_right_symm
-        (Scheme.Modules.pullbackPushforwardAdjunction (X.map φ))
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ))
         ((componentModuleDirectTransition X φ).app F) ((componentModule X n).map f))
 
 /-- The component of `componentModuleTransitionNatTrans X φ` at `F` is
@@ -269,10 +271,10 @@ public theorem isCartesianModule_of_presentation (F : Modules X) (P : F.Presenta
     IsCartesianModule X F := by
   intro n m φ
   have h1 : Limits.PreservesColimitsOfSize.{u, u}
-      (componentModule X m ⋙ Scheme.Modules.pullback (X.map φ)) :=
+      (componentModule X m ⋙ AlgebraicGeometry.Scheme.Modules.pullback (X.map φ)) :=
     Limits.comp_preservesColimits _ _
   have h2 : Limits.PreservesFiniteColimits
-      (componentModule X m ⋙ Scheme.Modules.pullback (X.map φ)) :=
+      (componentModule X m ⋙ AlgebraicGeometry.Scheme.Modules.pullback (X.map φ)) :=
     Limits.PreservesColimitsOfSize.preservesFiniteColimits.{u, u} _
   have h3 : Limits.PreservesFiniteColimits (componentModule X n) :=
     Limits.PreservesColimitsOfSize.preservesFiniteColimits.{u, u} _
@@ -282,3 +284,4 @@ public theorem isCartesianModule_of_presentation (F : Modules X) (P : F.Presenta
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

@@ -45,9 +45,10 @@ formal manipulation is `CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app`,
 the canonical isomorphism of two left adjoints of `T` carries one unit to the other.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category
+open _root_.CategoryTheory Category
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -179,3 +180,4 @@ theorem Adjunction.factorLeftAdjointComparison_app (adj : L ⊣ T) (adj' : L' �
 end CategoryTheory
 
 end
+end Stacks

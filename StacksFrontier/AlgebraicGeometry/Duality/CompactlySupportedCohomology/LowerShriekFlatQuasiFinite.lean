@@ -51,7 +51,7 @@ using [Stacks, Tag 0G51] twice and `h^! ∘ f^! = g^!` ([Stacks, Tag 0ATX]).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -69,7 +69,7 @@ variable {𝒜 : Type u₁} [Category.{v} 𝒜] {𝒜' : Type u₂} [Category.{v
 /-- The transformation `Hom(ι₁ A, F₁ B) ⟶ Hom(ι₂ (H A), F₂ B)`, `φ ↦ β⁻¹ ≫ Hs φ ≫ θ`, induced by a
 functor `Hs`, an identification `β : ι₁ ⋙ Hs ≅ H ⋙ ι₂` and a transformation
 `θ : F₁ ⋙ Hs ⟶ F₂`. For `θ` an isomorphism this is `CategoryTheory.homMapNatTrans`. -/
-def homMapNatTransOfHom (ι₁ : 𝒜 ⥤ 𝒳) (ι₂ : 𝒜' ⥤ 𝒳') (H : 𝒜 ⥤ 𝒜') (Hs : 𝒳 ⥤ 𝒳')
+def _root_.Stacks.CategoryTheory.homMapNatTransOfHom (ι₁ : 𝒜 ⥤ 𝒳) (ι₂ : 𝒜' ⥤ 𝒳') (H : 𝒜 ⥤ 𝒜') (Hs : 𝒳 ⥤ 𝒳')
     (β : ι₁ ⋙ Hs ≅ H ⋙ ι₂) (F₁ : ℬ ⥤ 𝒳) (F₂ : ℬ ⥤ 𝒳') (θ : F₁ ⋙ Hs ⟶ F₂) :
     ι₁.op ⋙ coyoneda ⋙ (Functor.whiskeringLeft _ _ _).obj F₁ ⟶
       H.op ⋙ ι₂.op ⋙ coyoneda ⋙ (Functor.whiskeringLeft _ _ _).obj F₂ where
@@ -92,9 +92,9 @@ def homMapNatTransOfHom (ι₁ : 𝒜 ⥤ 𝒳) (ι₂ : 𝒜' ⥤ 𝒳') (H : �
 
 /-- For an isomorphism `θ`, `CategoryTheory.homMapNatTransOfHom` is
 `CategoryTheory.homMapNatTrans`. -/
-theorem homMapNatTransOfHom_hom (ι₁ : 𝒜 ⥤ 𝒳) (ι₂ : 𝒜' ⥤ 𝒳') (H : 𝒜 ⥤ 𝒜') (Hs : 𝒳 ⥤ 𝒳')
+theorem _root_.Stacks.CategoryTheory.homMapNatTransOfHom_hom (ι₁ : 𝒜 ⥤ 𝒳) (ι₂ : 𝒜' ⥤ 𝒳') (H : 𝒜 ⥤ 𝒜') (Hs : 𝒳 ⥤ 𝒳')
     (β : ι₁ ⋙ Hs ≅ H ⋙ ι₂) (F₁ : ℬ ⥤ 𝒳) (F₂ : ℬ ⥤ 𝒳') (θ : F₁ ⋙ Hs ≅ F₂) :
-    homMapNatTransOfHom ι₁ ι₂ H Hs β F₁ F₂ θ.hom = homMapNatTrans ι₁ ι₂ H Hs β F₁ F₂ θ :=
+    Stacks.CategoryTheory.homMapNatTransOfHom ι₁ ι₂ H Hs β F₁ F₂ θ.hom = Stacks.CategoryTheory.homMapNatTrans ι₁ ι₂ H Hs β F₁ F₂ θ :=
   rfl
 
 end CategoryTheory
@@ -103,8 +103,8 @@ namespace Stacks.Duality
 
 open DerivedPushforward Stacks.Discriminant
 
-variable {S : Scheme.{u}} [IsNoetherian S] {U X : FTS S} (h : U ⟶ X) [Flat h.left]
-  [LocallyQuasiFinite h.left] (ch : CompactificationOf (Over.mk h.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {U X : AlgebraicGeometry.FTS S} (h : U ⟶ X) [Flat h.left]
+  [LocallyQuasiFinite h.left] (ch : AlgebraicGeometry.CompactificationOf (Over.mk h.left))
 
 /-- For `h` flat and quasi-finite, `h^! 𝒪_X` is concentrated in degree `0` ([Stacks, Tag 0BV7]),
 so in particular in degrees `≥ 0`. -/
@@ -172,16 +172,16 @@ namespace Stacks.Duality.UpperShriekDuality
 
 open TwistedInverseImageDuality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {U X Y : FTS S}
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {U X Y : AlgebraicGeometry.FTS S}
 
 /-- **`h^* ∘ f^! ⟶ g^!` for `g = f ∘ h` and `h` flat and quasi-finite**: the transformation
 `h^* ⟶ h^!` of `Stacks.Duality.pullbackToUpperShriekOfFlatQuasiFinite` applied to `f^!`, followed
 by `h^! f^! = g^!` ([Stacks, Tag 0ATX]), for arbitrary compactifications, at the standard model
 on `D^+_{Coh}`. -/
 def upperShriekStdPullFlatQuasiFiniteHom (h : U ⟶ X) [Flat h.left] [LocallyQuasiFinite h.left]
-    (f : X ⟶ Y) (c : CompactificationOf (Over.mk f.left))
-    (ch : CompactificationOf (Over.mk h.left))
-    (cU : CompactificationOf (Over.mk (h ≫ f).left)) :
+    (f : X ⟶ Y) (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (ch : AlgebraicGeometry.CompactificationOf (Over.mk h.left))
+    (cU : AlgebraicGeometry.CompactificationOf (Over.mk (h ≫ f).left)) :
     upperShriekStd f c ⋙ pull h.left ⟶ upperShriekStd (h ≫ f) cU :=
   (upperShriekStdPullIso h f c).hom ≫
     (Functor.whiskerLeft (plusCohToQCohPlus Y.left ⋙ upperShriekPlus f c)
@@ -207,13 +207,13 @@ namespace AlgebraicGeometry
 open Stacks.Duality Stacks.Duality.TwistedInverseImageDuality Stacks.Duality.UpperShriekDuality
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance 10000] CategoryTheory.Functor.hasLeftKanExtension_of_type
-  CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_type
+attribute [local instance 10000] Stacks.CategoryTheory.Functor.hasLeftKanExtension_of_type
+  Stacks.CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_type
 attribute [local instance] Stacks.Cohomology.ProjectionFormulaPerfect.hasSheafifyOpens
   Stacks.Cohomology.ProjectionFormulaPerfect.wEqualsLocallyBijectiveOpens
 attribute [local instance] Stacks.AssociatedSheaf.abelianModulesRingSheaf
 
-variable {S : Scheme.{u}} [IsNoetherian S] {U X Y : FTS S}
+variable {S : Scheme.{u}} [IsNoetherian S] {U X Y : Stacks.AlgebraicGeometry.FTS S}
 
 /-- **Stacks Project, Tag 0G58.** In Situation [Stacks, Tag 0F42] let
 
@@ -240,14 +240,14 @@ Quasi-finiteness is `LocallyQuasiFinite`, morphisms of `FTS_S` being quasi-compa
 compactification of `h` obtained from them
 (`Stacks.Duality.CompCompactification.restrictCompactification`). -/
 @[stacks 0G58]
-def lowerShriekFlatQuasiFiniteMap (f : X ⟶ Y) (c : CompactificationOf (Over.mk f.left))
+def _root_.Stacks.AlgebraicGeometry.lowerShriekFlatQuasiFiniteMap (f : X ⟶ Y) (c : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (h : U ⟶ X) [Flat h.left] [LocallyQuasiFinite h.left] (g : U ⟶ Y) (w : h ≫ f = g)
-    (cU : CompactificationOf (Over.mk g.left)) :
-    boundedCoherentPullback h.left ⋙ lowerShriek g cU ⟶ lowerShriek f c := by
+    (cU : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk g.left)) :
+    Stacks.AlgebraicGeometry.boundedCoherentPullback h.left ⋙ Stacks.AlgebraicGeometry.lowerShriek g cU ⟶ Stacks.AlgebraicGeometry.lowerShriek f c := by
   subst w
-  exact lowerShriekMapOfHom f c (h ≫ f) cU (boundedCoherentPullback h.left)
-    (homMapNatTransOfHom (boundedCoherentDerived X.left).ι (boundedCoherentDerived U.left).ι
-      (boundedCoherentPullback h.left) (pull h.left) (boundedCoherentPullbackPullIso h.left)
+  exact Stacks.AlgebraicGeometry.lowerShriekMapOfHom f c (h ≫ f) cU (Stacks.AlgebraicGeometry.boundedCoherentPullback h.left)
+    (Stacks.CategoryTheory.homMapNatTransOfHom (Stacks.AlgebraicGeometry.boundedCoherentDerived X.left).ι (Stacks.AlgebraicGeometry.boundedCoherentDerived U.left).ι
+      (Stacks.AlgebraicGeometry.boundedCoherentPullback h.left) (pull h.left) (Stacks.AlgebraicGeometry.boundedCoherentPullbackPullIso h.left)
       (upperShriekStd f c) (upperShriekStd (h ≫ f) cU)
       (upperShriekStdPullFlatQuasiFiniteHom h f c
         (CompCompactification.restrictCompactification h f c cU) cU))

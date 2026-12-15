@@ -32,47 +32,49 @@ agreeing over the limit agree at a later stage ([Stacks, Tag 01ZC]).
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-  (hc : IsLimit c) [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+  (hc : IsLimit c) [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
 
 include hc in
 /-- **An étale morphism of finite presentation to the limit of a cofiltered system of
 quasi-compact and quasi-separated schemes with affine transition morphisms is the base change of
 an étale morphism of finite presentation to a stage.** -/
-theorem exists_etale_isPullback_of_isLimit {M : Scheme.{u}} (p : M ⟶ c.pt) [Etale p]
-    [QuasiCompact p] [QuasiSeparated p] :
-    ∃ (i : I) (M₀ : Scheme.{u}) (p₀ : M₀ ⟶ D.obj i) (m : M ⟶ M₀),
-      Etale p₀ ∧ QuasiCompact p₀ ∧ QuasiSeparated p₀ ∧ IsPullback m p p₀ (c.π.app i) := by
+theorem exists_etale_isPullback_of_isLimit {M : AlgebraicGeometry.Scheme.{u}} (p : M ⟶ c.pt) [AlgebraicGeometry.Etale p]
+    [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p] :
+    ∃ (i : I) (M₀ : AlgebraicGeometry.Scheme.{u}) (p₀ : M₀ ⟶ D.obj i) (m : M ⟶ M₀),
+      AlgebraicGeometry.Etale p₀ ∧ AlgebraicGeometry.QuasiCompact p₀ ∧ AlgebraicGeometry.QuasiSeparated p₀ ∧ IsPullback m p p₀ (c.π.app i) := by
   obtain ⟨i, X, hX, ⟨e⟩⟩ := LimitFPObjectDescent.exists_model_of_finitePresentation D c hc
-    (Over.mk p) ⟨(inferInstance : LocallyOfFinitePresentation p),
-      (inferInstance : QuasiCompact p), (inferInstance : QuasiSeparated p)⟩
-  have : LocallyOfFinitePresentation X.hom := hX.1
-  have : QuasiCompact X.hom := hX.2.1
-  have : QuasiSeparated X.hom := hX.2.2
-  have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  have : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
-  have : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+    (Over.mk p) ⟨(inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation p),
+      (inferInstance : AlgebraicGeometry.QuasiCompact p), (inferInstance : AlgebraicGeometry.QuasiSeparated p)⟩
+  have : AlgebraicGeometry.LocallyOfFinitePresentation X.hom := hX.1
+  have : AlgebraicGeometry.QuasiCompact X.hom := hX.2.1
+  have : AlgebraicGeometry.QuasiSeparated X.hom := hX.2.2
+  have : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+  have : QuasiSeparatedSpace X.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X.hom
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : CompactSpace (Over.mk (𝟙 (D.obj i))).left := inferInstanceAs (CompactSpace (D.obj i))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj i))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj i))
   let f₀ : X ⟶ Over.mk (𝟙 (D.obj i)) := Over.homMk X.hom (Category.comp_id _)
   have he : e.hom.left ≫ pullback.snd X.hom (c.π.app i) = p := Over.w e.hom
-  have hiff : ∀ {T : Scheme.{u}} (g : T ⟶ D.obj i),
-      Etale ((Over.pullback g).map f₀).left ↔ Etale (pullback.snd X.hom g) := fun g => by
+  have hiff : ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ D.obj i),
+      AlgebraicGeometry.Etale ((Over.pullback g).map f₀).left ↔ AlgebraicGeometry.Etale (pullback.snd X.hom g) := fun g => by
     have hw : ((Over.pullback g).map f₀).left ≫ pullback.snd (𝟙 (D.obj i)) g =
         pullback.snd X.hom g := Over.w ((Over.pullback g).map f₀)
     rw [← hw]
-    exact (MorphismProperty.cancel_right_of_respectsIso (P := @Etale) _ _).symm
+    exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.Etale) _ _).symm
   have hinv : e.inv.left ≫ e.hom.left = 𝟙 _ := by rw [← Over.comp_left, e.inv_hom_id]; rfl
   have hsnd : pullback.snd X.hom (c.π.app i) = e.inv.left ≫ p := by
     calc pullback.snd X.hom (c.π.app i)
@@ -80,10 +82,10 @@ theorem exists_etale_isPullback_of_isLimit {M : Scheme.{u}} (p : M ⟶ c.pt) [Et
           rw [hinv, Category.id_comp]
       _ = e.inv.left ≫ p := by rw [Category.assoc, he]
   have : IsIso e.inv.left := inferInstanceAs (IsIso ((Over.forget _).map e.inv))
-  have : Etale ((Over.pullback (c.π.app i)).map f₀).left := by
+  have : AlgebraicGeometry.Etale ((Over.pullback (c.π.app i)).map f₀).left := by
     rw [hiff, hsnd]
     infer_instance
-  have : LocallyOfFinitePresentation f₀.left := inferInstanceAs (LocallyOfFinitePresentation X.hom)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₀.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation X.hom)
   obtain ⟨j, hj⟩ := exists_etale_pullback_of_isLimit D c hc i X (Over.mk (𝟙 _)) f₀
   rw [hiff] at hj
   have hcw : c.π.app j.left ≫ D.map j.hom = c.π.app i := c.w j.hom
@@ -103,19 +105,19 @@ include hc in
 of finite presentation over that stage, comes from a later stage** ([Stacks, Tag 01ZC]). -/
 @[sga "3 VIB 3.8" "partial"]
 theorem exists_stage_hom_of_baseChange (i : I) (X : Over (D.obj i)) [CompactSpace X.left]
-    [QuasiSeparatedSpace X.left] {Y : Scheme.{u}} (y : Y ⟶ D.obj i)
-    [LocallyOfFinitePresentation y] (a : pullback (c.π.app i) X.hom ⟶ Y)
+    [QuasiSeparatedSpace X.left] {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ D.obj i)
+    [AlgebraicGeometry.LocallyOfFinitePresentation y] (a : pullback (c.π.app i) X.hom ⟶ Y)
     (ha : a ≫ y = pullback.snd _ _ ≫ X.hom) :
     ∃ (j : Over i) (g : pullback (D.map j.hom) X.hom ⟶ Y),
       g ≫ y = pullback.snd _ _ ≫ X.hom ∧
         baseChangeTransition (D.map j.hom) (c.π.app i) (c.π.app j.left) (by simp) X ≫ g = a := by
-  have : ∀ {a b : Over i} (g : a ⟶ b), IsAffineHom ((baseChangeDiagram D i X).map g) :=
+  have : ∀ {a b : Over i} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i X).map g) :=
     fun g => isAffineHom_baseChangeDiagram_map D i X g
   have : ∀ a : Over i, CompactSpace ((baseChangeDiagram D i X).obj a) :=
     compactSpace_baseChangeDiagram_obj D i X
   have : ∀ a : Over i, QuasiSeparatedSpace ((baseChangeDiagram D i X).obj a) :=
     quasiSeparatedSpace_baseChangeDiagram_obj D i X
-  obtain ⟨j, g, hg₁, hg₂⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
+  obtain ⟨j, g, hg₁, hg₂⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     (baseChangeDiagram D i X) (baseChangeStructureMap D i X) y (baseChangeCone D c i X)
     (baseChangeConeIsLimit D hc i X) a (by
       ext j
@@ -130,15 +132,15 @@ include hc in
 stage, which agree after base change to the limit agree after base change to a later stage**
 ([Stacks, Tag 01ZC]). -/
 theorem exists_stage_eq_of_baseChange (i : I) (X : Over (D.obj i)) [CompactSpace X.left]
-    {Y : Scheme.{u}} (y : Y ⟶ D.obj i) [LocallyOfFiniteType y] (u v : X.left ⟶ Y)
+    {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ D.obj i) [AlgebraicGeometry.LocallyOfFiniteType y] (u v : X.left ⟶ Y)
     (hu : u ≫ y = X.hom) (hv : v ≫ y = X.hom)
     (h : pullback.snd (c.π.app i) X.hom ≫ u = pullback.snd (c.π.app i) X.hom ≫ v) :
     ∃ (j : I) (e : j ⟶ i), pullback.snd (D.map e) X.hom ≫ u = pullback.snd (D.map e) X.hom ≫ v := by
-  have : ∀ {a b : Over i} (g : a ⟶ b), IsAffineHom ((baseChangeDiagram D i X).map g) :=
+  have : ∀ {a b : Over i} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i X).map g) :=
     fun g => isAffineHom_baseChangeDiagram_map D i X g
   have : ∀ a : Over i, CompactSpace ((baseChangeDiagram D i X).obj a) :=
     compactSpace_baseChangeDiagram_obj D i X
-  obtain ⟨k, hik, hk⟩ := Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType
+  obtain ⟨k, hik, hk⟩ := AlgebraicGeometry.Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType
     (baseChangeDiagram D i X) (baseChangeStructureMap D i X) y (baseChangeCone D c i X)
     (baseChangeConeIsLimit D hc i X) (i := Over.mk (𝟙 i))
     (pullback.snd (D.map (𝟙 i)) X.hom ≫ u) (pullback.snd (D.map (𝟙 i)) X.hom ≫ v)
@@ -161,3 +163,4 @@ theorem exists_stage_eq_of_baseChange (i : I) (X : Over (D.obj i)) [CompactSpace
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

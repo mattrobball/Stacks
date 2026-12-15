@@ -62,11 +62,12 @@ morphisms of schemes.
 * [Stacks Project, Tag 02HT](https://stacks.math.columbia.edu/tag/02HT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin.GRingNecessity
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -137,8 +138,8 @@ def specClosedPoint (R : Type u) [CommRing R] [IsLocalRing R] : Spec (.of R) := 
 
 /-- Every point of an infinitesimal thickening of the closed point maps to the closed point. -/
 theorem adicThickeningι_apply {R : Type u} [CommRing R] [IsLocalRing R] (n : ℕ)
-    (y : adicThickening R (maximalIdeal R) n) :
-    adicThickeningι R (maximalIdeal R) n y = closedPoint R := by
+    (y : AlgebraicGeometry.adicThickening R (maximalIdeal R) n) :
+    AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n y = closedPoint R := by
   apply PrimeSpectrum.ext
   change Ideal.comap (Ideal.Quotient.mk (maximalIdeal R ^ (n + 1))) (PrimeSpectrum.asIdeal y) =
     maximalIdeal R
@@ -148,8 +149,8 @@ theorem adicThickeningι_apply {R : Type u} [CommRing R] [IsLocalRing R] (n : �
   exact ((maximalIdeal.isMaximal R).eq_of_le hprime.ne_top ((hprime.pow_le_iff n.succ_ne_zero).mp
     (Ideal.mk_ker.symm.trans_le (Ideal.comap_mono bot_le)))).symm
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {F : Type*} [Category F]
-  {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {F : Type*} [Category F]
+  {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- The induced map of complete local bases of a morphism of formal objects preserves the
 closed points. -/
@@ -158,12 +159,12 @@ theorem baseMap_closedPoint {X Y : FormalObject B S hS p} (h : X ⟶ Y) :
   have hb := (FormalObject.Hom.baseMap_spec h).2 0
   have : Nontrivial (X.base.R ⧸ maximalIdeal X.base.R ^ (0 + 1)) :=
     Ideal.Quotient.nontrivial_iff.mpr (by simpa using (maximalIdeal.isMaximal X.base.R).ne_top)
-  obtain ⟨pt⟩ : Nonempty (adicThickening X.base.R (maximalIdeal X.base.R) 0) :=
+  obtain ⟨pt⟩ : Nonempty (AlgebraicGeometry.adicThickening X.base.R (maximalIdeal X.base.R) 0) :=
     inferInstanceAs (Nonempty (PrimeSpectrum (X.base.R ⧸ maximalIdeal X.base.R ^ (0 + 1))))
   have e1 := (Scheme.Hom.comp_apply (eqToHom (X.level_eq 0).symm ≫ p.map (h.app 0) ≫
-      eqToHom (Y.level_eq 0)).left.hom (adicThickeningι Y.base.R (maximalIdeal Y.base.R) 0)
+      eqToHom (Y.level_eq 0)).left.hom (AlgebraicGeometry.adicThickeningι Y.base.R (maximalIdeal Y.base.R) 0)
     pt).trans (adicThickeningι_apply 0 _)
-  have e2 := (Scheme.Hom.comp_apply (adicThickeningι X.base.R (maximalIdeal X.base.R) 0)
+  have e2 := (Scheme.Hom.comp_apply (AlgebraicGeometry.adicThickeningι X.base.R (maximalIdeal X.base.R) 0)
     (FormalObject.Hom.baseMap h) pt).trans
     (congrArg (FormalObject.Hom.baseMap h) (adicThickeningι_apply 0 pt))
   exact e2.symm.trans ((congrArg (fun φ => φ pt) hb).symm.trans e1)
@@ -489,3 +490,4 @@ theorem isLocalHom_algebraMap_adicCompletion (R : Type u) [CommRing R] [IsLocalR
 end Deformation.Artin.GRingNecessity
 
 end
+end Stacks

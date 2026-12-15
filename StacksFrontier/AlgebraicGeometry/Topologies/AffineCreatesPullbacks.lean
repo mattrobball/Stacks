@@ -21,6 +21,7 @@ declared in five modules before it was put here.
 * `AlgebraicGeometry.affineCreatesPullbacks`
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -28,27 +29,29 @@ open CategoryTheory CategoryTheory.Limits
 universe v u' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The affine objects of a category over `Scheme` create fibre products**, as soon as the
 functor to schemes preserves them. -/
 @[instance_reducible]
 public noncomputable def affineCreatesPullbacks
     {C : Type u'} [Category.{v, u'} C] [HasPullbacks C]
-    (G : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan G] :
+    (G : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan G] :
     CreatesLimitsOfShape WalkingCospan
-      (ObjectProperty.ι (fun X : C => IsAffine (G.obj X))) where
+      (ObjectProperty.ι (fun X : C => AlgebraicGeometry.IsAffine (G.obj X))) where
   CreatesLimit := fun {F} => by
-    let D := F ⋙ ObjectProperty.ι (fun X : C => IsAffine (G.obj X))
-    have : IsAffine (G.obj (D.obj .left)) := (F.obj .left).property
-    have : IsAffine (G.obj (D.obj .right)) := (F.obj .right).property
-    have : IsAffine (G.obj (D.obj .one)) := (F.obj .one).property
+    let D := F ⋙ ObjectProperty.ι (fun X : C => AlgebraicGeometry.IsAffine (G.obj X))
+    have : AlgebraicGeometry.IsAffine (G.obj (D.obj .left)) := (F.obj .left).property
+    have : AlgebraicGeometry.IsAffine (G.obj (D.obj .right)) := (F.obj .right).property
+    have : AlgebraicGeometry.IsAffine (G.obj (D.obj .one)) := (F.obj .one).property
     let t := pullback.cone (D.map WalkingCospan.Hom.inl) (D.map WalkingCospan.Hom.inr)
     exact createsLimitFullSubcategoryInclusion' F
       ((IsLimit.postcomposeInvEquiv (diagramIsoCospan D) t).symm (limit.isLimit _)) (by
         let e := PreservesPullback.iso G (D.map WalkingCospan.Hom.inl)
           (D.map WalkingCospan.Hom.inr)
-        exact @IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance)
+        exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance)
 
 end AlgebraicGeometry
 
 end
+end Stacks

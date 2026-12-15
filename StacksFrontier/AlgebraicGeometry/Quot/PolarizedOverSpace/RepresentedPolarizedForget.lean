@@ -19,20 +19,22 @@ those of Stacks 0E93.
   `RepresentedPolarized ⥤ Spaces'_{fp, flat, proper}`, over the site.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
 /-- The family of algebraic spaces represented by a finitely presented, flat and proper morphism
 of schemes of the site is finitely presented, flat and proper. -/
-theorem properFlatProperty_schemeSpaceMap {Z V : Site B} (s : Z ⟶ V) (hp : IsProper (sch B s))
-    (hf : Flat (sch B s)) (hfp : FinitePresentation (sch B s)) :
+theorem properFlatProperty_schemeSpaceMap {Z V : Site B} (s : Z ⟶ V) (hp : AlgebraicGeometry.IsProper (sch B s))
+    (hf : AlgebraicGeometry.Flat (sch B s)) (hfp : FinitePresentation (sch B s)) :
     SpacesOverSpace.properFlatProperty B integerBase (hZ B) (schemeSpaceMap s) := by
   change Space.IsFinitePresentation B integerBase (hZ B) (yoneda.map s) ∧
     Space.IsFlat B integerBase (hZ B) (yoneda.map s) ∧
@@ -51,10 +53,10 @@ theorem properFlatProperty_schemeSpaceMap {Z V : Site B} (s : Z ⟶ V) (hp : IsP
   · exact Space.holdsOnEveryEtaleChart_yoneda_map B integerBase (hZ B)
       Flat.isEtaleLocalOnSourceAndTarget _ hf
   · rw [Space.isSeparated_yoneda_map_iff]
-    exact (inferInstance : IsSeparated (sch B s))
+    exact (inferInstance : AlgebraicGeometry.IsSeparated (sch B s))
   · exact Space.holdsOnEveryEtaleChart_yoneda_map B integerBase (hZ B)
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget _
-      (inferInstance : LocallyOfFiniteType (sch B s))
+      (inferInstance : AlgebraicGeometry.LocallyOfFiniteType (sch B s))
   · exact Space.universallyClosed_yoneda_map B integerBase (hZ B) _
       (inferInstance : _root_.AlgebraicGeometry.UniversallyClosed (sch B s))
 
@@ -114,3 +116,4 @@ def forgetModulesBased : BasedCategory.ofFunctor (representedPolarizedProjection
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

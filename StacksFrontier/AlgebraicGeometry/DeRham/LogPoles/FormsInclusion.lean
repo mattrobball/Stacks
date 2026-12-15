@@ -47,15 +47,17 @@ ideal sheaf is carried to zero by that map; both steps are definitional.
 * [Stacks Project, Tag 0FMW](https://stacks.math.columbia.edu/tag/0FMW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
 
 /-- The section of `𝒪_X` underlying a local section of the ideal sheaf of `I`, through the
 kernel inclusion `ℐ ⟶ 𝒪_X`. -/
@@ -79,7 +81,7 @@ closed subscheme.** The scalar action on the sections of `i_*F` over `V` is the 
 `𝒪_Y(i⁻¹V)` through `𝒪_X(V) ⟶ 𝒪_Y(i⁻¹V)`, and a section of the ideal sheaf goes to zero. -/
 theorem negativeTwistSection_smul_pushforward_eq_zero (F : I.subscheme.Modules) (V : X.Opens)
     (a : (Stacks.Divisors.negativeTwist I).val.obj (op V))
-    (z : ((Scheme.Modules.pushforward I.subschemeι).obj F).val.obj (op V)) :
+    (z : ((AlgebraicGeometry.Scheme.Modules.pushforward I.subschemeι).obj F).val.obj (op V)) :
     negativeTwistSection I V a • z = 0 := by
   refine Eq.trans ?_ (zero_smul (I.subscheme.ringCatSheaf.obj.obj (op (I.subschemeι ⁻¹ᵁ V)))
     (show F.val.obj (op (I.subschemeι ⁻¹ᵁ V)) from z))
@@ -104,3 +106,4 @@ theorem negativeTwistSection_smul_mem_formRestrictionKernel (p : ℕ) (V : X.Ope
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

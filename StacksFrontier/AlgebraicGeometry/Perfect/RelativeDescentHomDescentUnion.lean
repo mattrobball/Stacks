@@ -83,21 +83,21 @@ open Stacks.ExtensionByZero Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{u, u} I)
+variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I)
 
 /-- The conclusion of Stacks 0DI7 on a quasi-compact open depends only on the isomorphism class
 of the first argument. -/
-theorem restrictHomDescent_of_iso_fst
-    {M M' : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace))}
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomDescent_of_iso_fst
+    {M M' : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace))}
     (e : M ≅ M') (L : DerivedCategory (SheafOfModules.{u}
-      (structureSheafRing D.X₀.left.toRingedSpace)))
+      (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
     (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
     (h : D.RestrictHomDescent M L U₀ hU₀) : D.RestrictHomDescent M' L U₀ hU₀ :=
   (D.restrict U₀ hU₀).homDescent_of_iso_fst _
     ((derivedPullback U₀.ι.toLRSHom.toShHom).mapIso e) h
 
 /-- The preimage of a quasi-compact open `U₀ ⊆ W₀` in `W₀` is quasi-compact. -/
-theorem isCompact_preimage_ι {X : Scheme.{u}} {U₀ W₀ : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.isCompact_preimage_ι {X : Scheme.{u}} {U₀ W₀ : X.Opens}
     (hU₀ : IsCompact (U₀ : Set X)) (hUW : U₀ ≤ W₀) :
     IsCompact ((W₀.ι ⁻¹ᵁ U₀ : (W₀ : Scheme.{u}).Opens) : Set W₀.toScheme) := by
   refine (W₀.ι.isOpenEmbedding.isInducing.isCompact_preimage_iff ?_).2 hU₀
@@ -105,30 +105,30 @@ theorem isCompact_preimage_ι {X : Scheme.{u}} {U₀ W₀ : X.Opens}
   exact hUW
 
 /-- The conclusion of Stacks 0DI7 for all shifts of a first argument passes to biproducts. -/
-theorem homDescent_shift_biprod (X Y L : DerivedCategory (SheafOfModules.{u}
-      (structureSheafRing D.X₀.left.toRingedSpace)))
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_shift_biprod (X Y L : DerivedCategory (SheafOfModules.{u}
+      (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
     (hX : ∀ n : ℤ, D.HomDescent (X⟦n⟧) L) (hY : ∀ n : ℤ, D.HomDescent (Y⟦n⟧) L) (n : ℤ) :
     D.HomDescent ((X ⊞ Y)⟦n⟧) L := by
   have : PreservesBinaryBiproducts (shiftFunctor (DerivedCategory (SheafOfModules.{u}
-      (structureSheafRing D.X₀.left.toRingedSpace))) n) :=
+      (Stacks.structureSheafRing D.X₀.left.toRingedSpace))) n) :=
     preservesBinaryBiproducts_of_preservesBinaryProducts _
   exact D.homDescent_of_iso_fst L ((shiftFunctor _ n).mapBiprod X Y).symm
     (D.homDescent_biprod L _ _ (hX n) (hY n))
 
 variable (K₀ L₀ : DerivedCategory (SheafOfModules.{u}
-  (structureSheafRing D.X₀.left.toRingedSpace)))
+  (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
 /-- The conclusion of Stacks 0DI7, on `U₀ ∪ V₀`, at the extension by zero from the open cut out
 by a quasi-compact `U₀ ≤ U₀ ∪ V₀` of the shifted restriction of the first argument. -/
-theorem homDescent_restrict_derivedExtensionRestriction_shift {U₀ W₀ : D.X₀.left.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_restrict_derivedExtensionRestriction_shift {U₀ W₀ : D.X₀.left.Opens}
     (hU₀ : IsCompact (U₀ : Set D.X₀.left)) (hW₀ : IsCompact (W₀ : Set D.X₀.left))
     (hUW : U₀ ≤ W₀) (n : ℤ) (h : D.RestrictHomDescent (K₀⟦n⟧) L₀ U₀ hU₀) :
     (D.restrict W₀ hW₀).HomDescent
       (((derivedExtensionRestriction
-        (structureSheafRing (D.restrict W₀ hW₀).X₀.left.toRingedSpace) (W₀.ι ⁻¹ᵁ U₀)).obj
+        (Stacks.structureSheafRing (D.restrict W₀ hW₀).X₀.left.toRingedSpace) (W₀.ι ⁻¹ᵁ U₀)).obj
           ((derivedPullback W₀.ι.toLRSHom.toShHom).obj K₀))⟦n⟧)
       ((derivedPullback W₀.ι.toLRSHom.toShHom).obj L₀) := by
-  have hA := isCompact_preimage_ι hU₀ hUW
+  have hA := Stacks.AlgebraicGeometry.RelativeDescentSituation.isCompact_preimage_ι hU₀ hUW
   have h₁ := (D.restrictHomDescent_restrict_iff (K₀⟦n⟧) L₀ hU₀ hW₀ hA hUW).2 h
   have h₂ := (D.restrict W₀ hW₀).restrictHomDescent_of_iso_fst
     (((derivedPullback W₀.ι.toLRSHom.toShHom).commShiftIso n).app K₀) _ _ hA h₁
@@ -143,7 +143,7 @@ the tag holds for every shift of the first argument on the restrictions to quasi
 to `U₀ ∪ V₀`. The Mayer--Vietoris triangle of Stacks 08BU on `U₀ ∪ V₀` exhibits the restriction
 of the first argument as the third vertex of a triangle whose other vertices are extensions by
 zero from the three opens. -/
-theorem restrictHomDescent_shift_sup (U₀ V₀ : D.X₀.left.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomDescent_shift_sup (U₀ V₀ : D.X₀.left.Opens)
     (hU₀ : IsCompact (U₀ : Set D.X₀.left)) (hV₀ : IsCompact (V₀ : Set D.X₀.left))
     (hinf : IsCompact ((U₀ ⊓ V₀ : D.X₀.left.Opens) : Set D.X₀.left))
     (hsup : IsCompact ((U₀ ⊔ V₀ : D.X₀.left.Opens) : Set D.X₀.left))
@@ -152,7 +152,7 @@ theorem restrictHomDescent_shift_sup (U₀ V₀ : D.X₀.left.Opens)
     (hC : ∀ n : ℤ, D.RestrictHomDescent (K₀⟦n⟧) L₀ (U₀ ⊓ V₀) hinf) (n : ℤ) :
     D.RestrictHomDescent (K₀⟦n⟧) L₀ (U₀ ⊔ V₀) hsup := by
   obtain ⟨f, g, h, hT⟩ := exists_distTriang_derivedExtensionRestriction
-    (structureSheafRing (D.restrict (U₀ ⊔ V₀) hsup).X₀.left.toRingedSpace)
+    (Stacks.structureSheafRing (D.restrict (U₀ ⊔ V₀) hsup).X₀.left.toRingedSpace)
     (D.restrictSupOpenLeft U₀ V₀) (D.restrictSupOpenRight U₀ V₀)
     (D.restrictSupOpenLeft_sup_restrictSupOpenRight U₀ V₀)
     ((derivedPullback (U₀ ⊔ V₀).ι.toLRSHom.toShHom).obj K₀)
@@ -174,7 +174,7 @@ theorem restrictHomDescent_shift_sup (U₀ V₀ : D.X₀.left.Opens)
 /-- **The induction of Stacks 08DR for Stacks 0DI7, run on the shifts of the first argument.**
 If the conclusion of the tag holds for every shift of `K₀` on the restriction to every affine open
 of `X₀` lying over an affine open of `S₀`, then it holds for `K₀` and `L₀` themselves. -/
-theorem homDescent_of_restrictHomDescent_shift_isAffineOpenOverAffine
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_restrictHomDescent_shift_isAffineOpenOverAffine
     (haffine : ∀ (V₀ : D.X₀.left.Opens) (hV₀ : IsAffineOpen V₀),
       D.IsAffineOpenOverAffine V₀ → ∀ n : ℤ, D.RestrictHomDescent (K₀⟦n⟧) L₀ V₀ hV₀.isCompact) :
     D.HomDescent K₀ L₀ := by

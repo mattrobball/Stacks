@@ -41,7 +41,7 @@ variable {X : Scheme.{u}}
 adjoint, so it carries the cokernel to the cokernel of the stalk map; a module whose stalk is zero
 has surjective stalk map. -/
 theorem surjective_mapFun_of_notMem_supp_cokernel {M N : X.Modules} (φ : M ⟶ N) (x : X)
-    (hx : x ∉ _root_.SheafOfModules.supp (cokernel φ)) :
+    (hx : x ∉ SheafOfModules.supp (cokernel φ)) :
     Function.Surjective (Stacks.ModuleStalk.mapFun φ x) := by
   have hsub : Subsingleton ((modulesStalkFunctor X x).obj (cokernel φ)) :=
     ⟨fun a b => by
@@ -79,7 +79,7 @@ exactly where the image of the generator vanishes.** For `c : 𝒪_X ≅ M` and 
 invertible, the complement of the support of `Coker φ` is the nonvanishing locus of `φ(c(1))`. -/
 theorem compl_supp_cokernel_eq_nonvanishingLocus {M N : X.Modules} [IsInvertibleModule X N]
     (c : unitModule X ≅ M) (φ : M ⟶ N) :
-    (_root_.SheafOfModules.supp (cokernel φ))ᶜ =
+    (SheafOfModules.supp (cokernel φ))ᶜ =
       nonvanishingLocus N
         (φ.app ⊤ (c.hom.app ⊤ (show Γ(unitModule X, ⊤) from (1 : Γ(X, ⊤))))) := by
   ext x
@@ -105,15 +105,15 @@ theorem nonvanishingLocus_app_subset {M N : X.Modules} (φ : M ⟶ N) (s : Γ(M,
 /-- **A point lies off the support of the cokernel exactly when the stalk map is surjective
 there.** -/
 theorem notMem_supp_cokernel_iff_surjective {M N : X.Modules} (φ : M ⟶ N) (x : X) :
-    x ∉ _root_.SheafOfModules.supp (cokernel φ) ↔
+    x ∉ SheafOfModules.supp (cokernel φ) ↔
       Function.Surjective (Stacks.ModuleStalk.mapFun φ x) :=
   ⟨surjective_mapFun_of_notMem_supp_cokernel φ x,
     AlgebraicGeometry.notMem_supp_cokernel_of_surjective_mapFun φ x⟩
 
 /-- If a composite `e ≫ φ` is surjective at a point, so is `φ`. -/
 theorem notMem_supp_cokernel_of_comp {M' M N : X.Modules} (e : M' ⟶ M) (φ : M ⟶ N) (x : X)
-    (h : x ∉ _root_.SheafOfModules.supp (cokernel (e ≫ φ))) :
-    x ∉ _root_.SheafOfModules.supp (cokernel φ) := by
+    (h : x ∉ SheafOfModules.supp (cokernel (e ≫ φ))) :
+    x ∉ SheafOfModules.supp (cokernel φ) := by
   refine AlgebraicGeometry.notMem_supp_cokernel_of_surjective_mapFun φ x fun n => ?_
   obtain ⟨m, hm⟩ := surjective_mapFun_of_notMem_supp_cokernel (e ≫ φ) x h n
   exact ⟨Stacks.ModuleStalk.mapFun e x m, (Stacks.ModuleStalk.mapFun_comp e φ x m).symm.trans hm⟩
@@ -121,18 +121,18 @@ theorem notMem_supp_cokernel_of_comp {M' M N : X.Modules} (e : M' ⟶ M) (φ : M
 /-- Precomposing with an isomorphism does not move the support of the cokernel. -/
 theorem notMem_supp_cokernel_iso_comp_iff {M' M N : X.Modules} (e : M' ≅ M) (φ : M ⟶ N)
     (x : X) :
-    x ∉ _root_.SheafOfModules.supp (cokernel (e.hom ≫ φ)) ↔
-      x ∉ _root_.SheafOfModules.supp (cokernel φ) := by
+    x ∉ SheafOfModules.supp (cokernel (e.hom ≫ φ)) ↔
+      x ∉ SheafOfModules.supp (cokernel φ) := by
   refine ⟨notMem_supp_cokernel_of_comp e.hom φ x, fun h => ?_⟩
   refine notMem_supp_cokernel_of_comp e.inv (e.hom ≫ φ) x ?_
-  exact (congrArg (fun k : M ⟶ N => x ∉ _root_.SheafOfModules.supp (cokernel k))
+  exact (congrArg (fun k : M ⟶ N => x ∉ SheafOfModules.supp (cokernel k))
     (Iso.inv_hom_id_assoc e φ)).mpr h
 
 /-- Postcomposing with an isomorphism does not move the support of the cokernel. -/
 theorem notMem_supp_cokernel_comp_iso_iff {M N N' : X.Modules} (φ : M ⟶ N) (e : N ≅ N')
     (x : X) :
-    x ∉ _root_.SheafOfModules.supp (cokernel (φ ≫ e.hom)) ↔
-      x ∉ _root_.SheafOfModules.supp (cokernel φ) := by
+    x ∉ SheafOfModules.supp (cokernel (φ ≫ e.hom)) ↔
+      x ∉ SheafOfModules.supp (cokernel φ) := by
   have hleft := mapFun_mapFun_of_comp_eq_id e.hom_inv_id x
   have hright := mapFun_mapFun_of_comp_eq_id e.inv_hom_id x
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -152,9 +152,9 @@ out of a trivialised module into an invertible module this is the nonvanishing l
 lying in the union of the nonvanishing loci. -/
 theorem notMem_supp_cokernel_of_add {M N : X.Modules} [IsInvertibleModule X N]
     (c : unitModule X ≅ M) (φ ψ : M ⟶ N) (x : X)
-    (h : x ∉ _root_.SheafOfModules.supp (cokernel (φ + ψ))) :
-    x ∉ _root_.SheafOfModules.supp (cokernel φ) ∨
-      x ∉ _root_.SheafOfModules.supp (cokernel ψ) := by
+    (h : x ∉ SheafOfModules.supp (cokernel (φ + ψ))) :
+    x ∉ SheafOfModules.supp (cokernel φ) ∨
+      x ∉ SheafOfModules.supp (cokernel ψ) := by
   rw [← Set.mem_compl_iff, compl_supp_cokernel_eq_nonvanishingLocus c] at h
   rw [← Set.mem_compl_iff, ← Set.mem_compl_iff, compl_supp_cokernel_eq_nonvanishingLocus c,
     compl_supp_cokernel_eq_nonvanishingLocus c]
@@ -163,7 +163,7 @@ theorem notMem_supp_cokernel_of_add {M N : X.Modules} [IsInvertibleModule X N]
 /-- The zero map out of a trivialised module into an invertible module is surjective nowhere. -/
 theorem mem_supp_cokernel_zero {M N : X.Modules} [IsInvertibleModule X N]
     (c : unitModule X ≅ M) (x : X) :
-    x ∈ _root_.SheafOfModules.supp (cokernel (0 : M ⟶ N)) := by
+    x ∈ SheafOfModules.supp (cokernel (0 : M ⟶ N)) := by
   by_contra h
   rw [← Set.mem_compl_iff, compl_supp_cokernel_eq_nonvanishingLocus c] at h
   have h0 : (0 : M ⟶ N).app ⊤ (c.hom.app ⊤ (show Γ(unitModule X, ⊤) from (1 : Γ(X, ⊤)))) = 0 :=
@@ -178,7 +178,7 @@ alias nonvanishingLocus_iso_app := Stacks.Ample.nonvanishingLocus_congr
 section.** -/
 theorem notMem_supp_cokernel_unitHom {N : X.Modules} [IsInvertibleModule X N] (s : Γ(N, ⊤))
     (x : X) (hx : x ∈ nonvanishingLocus N s) :
-    x ∉ _root_.SheafOfModules.supp (cokernel (Stacks.SheafOfModules.unitHom N s)) := by
+    x ∉ SheafOfModules.supp (cokernel (Stacks.SheafOfModules.unitHom N s)) := by
   rw [← Set.mem_compl_iff, compl_supp_cokernel_eq_nonvanishingLocus (Iso.refl _)]
   have h : (Stacks.SheafOfModules.unitHom N s).app ⊤
       ((Iso.refl (unitModule X)).hom.app ⊤ (show Γ(unitModule X, ⊤) from (1 : Γ(X, ⊤)))) = s := by

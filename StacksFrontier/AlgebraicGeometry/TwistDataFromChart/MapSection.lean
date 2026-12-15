@@ -76,9 +76,9 @@ the restriction of `a` to a smaller open `V'` of the chart is the restriction of
 of `a` to the image of `V'`. -/
 public theorem mapSection_res (D : ChartData A algebra) (U : S.Opens) (hU : IsAffineOpen U)
     (n : ℤ) {V V' : (AlgebraicGeometry.Proj (A.grading U)).Opens} (h : V' ≤ V)
-    (a : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     letI := D.chart_isOpenImmersion U hU
-    D.mapSection U hU n V' ((twistingSheaf (A.grading U) n).val.map (homOfLE h).op a) =
+    D.mapSection U hU n V' ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.map (homOfLE h).op a) =
       (algebra.piece n).val.map
         (homOfLE (Scheme.Hom.image_mono ((relativeProj A).chart U hU) h)).op
         (D.mapSection U hU n V a) := by
@@ -109,7 +109,7 @@ crosses that by `Stacks.AlgebraicGeometry.TwistDataFromChart.chartScalar`. -/
 public theorem mapSection_smul (D : ChartData A algebra) (U : S.Opens) (hU : IsAffineOpen U)
     (n : ℤ) (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
     (r : (ProjectiveSpectrum.Proj.structureSheaf (A.grading U)).obj.obj (op V))
-    (a : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     letI := D.chart_isOpenImmersion U hU
     D.mapSection U hU n V (r • a) =
       chartScalar D U hU V r • D.mapSection U hU n V a := by

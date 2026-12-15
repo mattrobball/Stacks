@@ -52,15 +52,17 @@ categories, and part (2) for every `τ` coarser than the fppf topology, which is
 * [Stacks Project, Tag 015Z](https://stacks.math.columbia.edu/tag/015Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ w₁ w₂ t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒴 : Type v₂} [Category.{w₂} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
   (τ : GrothendieckTopology B.Schemes)
@@ -72,7 +74,7 @@ right Kan extension along `F.op`, which exists for abelian groups in any univers
 the objects of the source and the morphisms of the target. -/
 @[stacks 06WX "part (1)"]
 theorem preservesInjectiveObjects_abelianDirectImage
-    [p.IsFibered] [q.IsFibered] (hF : p.IsFibredOneMorphism q F) :
+    [p.IsFibered] [q.IsFibered] (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F)) :
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).2
     (F.sheafPushforwardCocontinuous AddCommGrpCat.{max v₁ w₂ t}
       (associatedTopology B S hS p τ)
@@ -84,7 +86,7 @@ theorem preservesInjectiveObjects_abelianDirectImage
 equal to the inverse image of the structure sheaf of the target: both are the structure
 presheaf of the base restricted along the structure functor of the source. -/
 theorem ringStructureSheafCore_eq_sheafPushforwardContinuous_obj
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -104,7 +106,7 @@ topology. The direct image is `SheafOfModules.directImageOfEq`, the right Kan ex
 `F.op` with its module structure, which is right adjoint to the inverse image of modules. -/
 @[stacks 06WX "part (2)"]
 theorem preservesInjectiveObjects_sheafOfModulesDirectImage
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -130,3 +132,4 @@ theorem preservesInjectiveObjects_sheafOfModulesDirectImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

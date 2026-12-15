@@ -31,9 +31,10 @@ comparison identity `h` is untouched, and its frontier remains
 * [Stacks Project, Tag 068I](https://stacks.math.columbia.edu/tag/068I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 
@@ -76,3 +77,4 @@ theorem extensionModelIso_inv_app_comp_comparison
 end Dualizing
 
 end
+end Stacks

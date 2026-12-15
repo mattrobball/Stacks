@@ -45,8 +45,9 @@ is identified with ind-étaleness in the `CommAlgCat A` formulation of the filte
 * [Stacks Project, Tag 00U2](https://stacks.math.columbia.edu/tag/00U2)
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 @[expose] public section
 
@@ -124,3 +125,4 @@ lemma ind_etale_iff_algebra_ind {A C : Type u} [CommRing A] [CommRing C] [Algebr
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -30,15 +30,17 @@ of the étale pullbacks along the chart of `τ⁻¹(O)` lying over the chart of 
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush)
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom baseAlgebra)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- The morphism of represented algebraic spaces of a morphism of test objects, as a morphism
 over `X` between two scheme points. -/
@@ -81,16 +83,16 @@ theorem pushforwardModulesCompAt_hom_app_val_app {X Y Z : AlgebraicSpaces B S hS
     (g : Y ⟶ Z) (M : Modules.{u, u} B S hS X.obj X.property) (U) (x) :
     ((pushforwardModulesCompAt B S hS f g).hom.app M).val.app U x =
       ((smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf
               (smallEtaleRingedSite B S hS X.obj X.property).O))).obj
             M)).hom.app U x := by
-  have h : (Sheaf.moduleSheafFunctor
+  have h : (CategoryTheory.Sheaf.moduleSheafFunctor
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Z.obj Z.property).O))).map
         ((pushforwardModulesCompAt B S hS f g).hom.app M) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf
               (smallEtaleRingedSite B S hS X.obj X.property).O))).obj
             M) := by
@@ -159,7 +161,7 @@ theorem pointRestriction_app_val_app
     (O : (chartScheme (idEtaleChart B S hS T)).Opens)
     (x : ((zariskiReading T (etalePointAlgebra A T f)).piece n).val.obj (op O)) :
     ((pointRestriction A τ f f' hf).app n).val.app (op O) x =
-      directImageSelfOpensSection τ O ((Sheaf.moduleSheafFunctor (testRing T')).obj
+      directImageSelfOpensSection τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj
         ((etalePointAlgebra A T' f').piece n))
         (((gradedPullRestriction (representedSpaceMap B S hS τ) (pointHom f) (pointHom f')
           (pointHom_comp τ hf) A).app n).val.app (op ((selfOpensFunctor B S hS T).obj O)) x) :=
@@ -199,26 +201,26 @@ theorem pointRestriction_comp
   have hb : b = (((testToposHom τ).pushforwardModules.map (r'.app n)).val.app U
       ((r.app n).val.app U x)) := hc
   have e1 : ((pointRestriction A (τ' ≫ τ) f f'' hf'').app n).val.app (op O) x =
-      directImageSelfOpensSection (τ' ≫ τ) O ((Sheaf.moduleSheafFunctor (testRing T'')).obj
+      directImageSelfOpensSection (τ' ≫ τ) O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T'')).obj
         (E''.piece n)) a := pointRestriction_app_val_app A (τ' ≫ τ) f f'' hf'' n O x
-  have e2 : directImageSelfOpensSection (τ' ≫ τ) O ((Sheaf.moduleSheafFunctor (testRing T'')).obj
+  have e2 : directImageSelfOpensSection (τ' ≫ τ) O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T'')).obj
         (E''.piece n)) a =
-      directImageSelfOpensSection (τ' ≫ τ) O ((Sheaf.moduleSheafFunctor (testRing T'')).obj
+      directImageSelfOpensSection (τ' ≫ τ) O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T'')).obj
         (E''.piece n))
         (((smallToposMorphismTypeU_comp B S hS (representedSpaceMap B S hS τ')
           (representedSpaceMap B S hS τ)).hom.app
-            ((Sheaf.moduleSheafFunctor (testRing T'')).obj (E''.piece n))).hom.app U b) :=
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T'')).obj (E''.piece n))).hom.app U b) :=
     congrArg _ (hab.symm.trans (pushforwardModulesCompAt_hom_app_val_app _ _ _ _ _))
   have e3 := directImageSelfOpensSection_comp τ τ' O
-    ((Sheaf.moduleSheafFunctor (testRing T'')).obj (E''.piece n)) b
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T'')).obj (E''.piece n)) b
   have e4 : directImageSelfOpensSection τ O ((testToposHom τ').toToposHom.pushforward.obj
-        ((Sheaf.moduleSheafFunctor (testRing T'')).obj (E''.piece n))) b =
-      ((Sheaf.moduleSheafFunctor (testRing T')).map (r'.app n)).hom.app _
-        (directImageSelfOpensSection τ O ((Sheaf.moduleSheafFunctor (testRing T')).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T'')).obj (E''.piece n))) b =
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).map (r'.app n)).hom.app _
+        (directImageSelfOpensSection τ O ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj
           ((etalePointAlgebra A T' f').piece n)) ((r.app n).val.app U x)) := by
     rw [hb]
     exact directImageSelfOpensSection_map τ O
-      ((Sheaf.moduleSheafFunctor (testRing T')).map (r'.app n)) _
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).map (r'.app n)) _
   refine e1.trans (e2.trans (e3.trans ?_))
   rw [e4]
   rfl
@@ -228,7 +230,7 @@ theorem homEquiv_pointComparison_app
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
     {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X.obj)
     (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
-    (Scheme.Modules.pullbackPushforwardAdjunction
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         ((BigFppfOver.toScheme B S hS).map τ)).homEquiv _ _
       ((pointComparison A τ f f' hf).app n) = (pointRestriction A τ f f' hf).app n :=
   Equiv.apply_symm_apply _ _
@@ -241,9 +243,9 @@ theorem pointComparison_comp_app
     (f' : yoneda.obj T' ⟶ X.obj) (f'' : yoneda.obj T'' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f')
     (hf' : yoneda.map τ' ≫ f' = f'') (hf'' : yoneda.map (τ' ≫ τ) ≫ f = f'') (n : ℤ) :
     (pointComparison A (τ' ≫ τ) f f'' hf'').app n =
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ')
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ')
           ((BigFppfOver.toScheme B S hS).map τ)).inv.app _ ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ')).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ')).map
           ((pointComparison A τ f f' hf).app n) ≫ (pointComparison A τ' f' f'' hf').app n := by
   refine Scheme.Modules.eq_pullbackComp_inv_comp_of_sections ((BigFppfOver.toScheme B S hS).map τ')
     ((BigFppfOver.toScheme B S hS).map τ) ((pointComparison A τ f f' hf).app n)
@@ -255,3 +257,4 @@ theorem pointComparison_comp_app
   exact pointRestriction_comp A τ τ' f f' f'' hf hf' hf'' n O x
 
 end AlgebraicGeometry.Space
+end Stacks

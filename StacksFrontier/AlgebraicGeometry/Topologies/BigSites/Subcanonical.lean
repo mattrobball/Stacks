@@ -54,13 +54,15 @@ its own precoverage, and the identifications
 * [Stacks Project, Tag 021U](https://stacks.math.columbia.edu/tag/021U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The base change of the presieve of a zero-hypercover along `f`, given by pullback squares,
 is refined by the presieve of the zero-hypercover. -/
@@ -96,13 +98,13 @@ topology on all schemes transported along the inclusion `Sch_κ ⥤ Sch`. -/
 @[sga "3 IV 6.1.1" "special case"]
 instance subcanonical_grothendieckTopology (B : BigZariskiSite.{u}) :
     B.grothendieckTopology.Subcanonical :=
-  B.precoverage.subcanonical_toGrothendieck_of_fullyFaithful Scheme.fppfPrecoverage
+  (CategoryTheory.Precoverage.subcanonical_toGrothendieck_of_fullyFaithful B.precoverage AlgebraicGeometry.Scheme.fppfPrecoverage
     B.inclusion
     (fun _ _ hR => by
       obtain ⟨E, hE, rfl⟩ := hR
-      have h := Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hE.1
+      have h := AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hE.1
       rwa [PreZeroHypercover.presieve₀_map] at h)
-    B.exists_mem_precoverage_factorsThruAlong
+    B.exists_mem_precoverage_factorsThruAlong)
 
 /-- A representable presheaf on the underlying category of a big Zariski site is a sheaf. -/
 @[sga "3 IV 6.1.1" "special case"]
@@ -137,13 +139,13 @@ subcanonicality of the fppf topology on all schemes transported along the inclus
 `Sch_κ ⥤ Sch`. -/
 instance subcanonical_grothendieckTopology (B : BigSmoothSite.{u}) :
     B.grothendieckTopology.Subcanonical :=
-  B.precoverage.subcanonical_toGrothendieck_of_fullyFaithful Scheme.fppfPrecoverage
+  (CategoryTheory.Precoverage.subcanonical_toGrothendieck_of_fullyFaithful B.precoverage AlgebraicGeometry.Scheme.fppfPrecoverage
     (schemeBelowInclusion B.cutoff)
     (fun _ _ hR => by
       obtain ⟨E, hE, rfl⟩ := hR
       rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
       exact Scheme.smoothPrecoverage_le_fppfPrecoverage _ hE.1)
-    B.exists_mem_precoverage_factorsThruAlong
+    B.exists_mem_precoverage_factorsThruAlong)
 
 /-- A representable presheaf on the underlying category of a big smooth site is a sheaf. -/
 theorem isSheaf_yoneda_obj (B : BigSmoothSite.{u}) (X : B.category) :
@@ -176,13 +178,13 @@ A chosen syntomic covering family becomes an fppf covering family of schemes by
 subcanonicality of the fppf topology on all schemes transported along the inclusion
 `Sch_κ ⥤ Sch`. -/
 instance subcanonical_topology (B : BigSyntomicSite.{u}) : B.topology.Subcanonical :=
-  B.precoverage.subcanonical_toGrothendieck_of_fullyFaithful Scheme.fppfPrecoverage
+  (CategoryTheory.Precoverage.subcanonical_toGrothendieck_of_fullyFaithful B.precoverage AlgebraicGeometry.Scheme.fppfPrecoverage
     B.inclusion
     (fun _ _ hR => by
       obtain ⟨E, rfl, hE⟩ := hR
       rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
       exact isSyntomicCovering_mem_fppfPrecoverage _ _ hE.1)
-    B.exists_mem_precoverage_factorsThruAlong
+    B.exists_mem_precoverage_factorsThruAlong)
 
 /-- A representable presheaf on the underlying category of a big syntomic site is a sheaf. -/
 theorem isSheaf_yoneda_obj (B : BigSyntomicSite.{u}) (X : B.category) :
@@ -198,20 +200,20 @@ subcanonical.
 The topology is the localization of the site's topology at the scheme by
 `AlgebraicGeometry.BigZariskiOver.topology_eq_over`, and a localization of a subcanonical
 topology is subcanonical. -/
-instance BigZariskiOver.subcanonical_topology (B : BigZariskiSite.{u}) (S : Scheme.{u})
+instance BigZariskiOver.subcanonical_topology (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : (BigZariskiOver.topology B S hS).Subcanonical := by
   rw [BigZariskiOver.topology_eq_over B (⟨S, hS⟩ : B.Schemes)]
   infer_instance
 
 /-- The topology of the big smooth site of a scheme contained in a big smooth site is
 subcanonical. -/
-instance BigSmoothOver.subcanonical_topology (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) : (BigSmoothOver.topology B S hS).Subcanonical :=
+instance BigSmoothOver.subcanonical_topology (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) : (BigSmoothOver.topology B S hS).Subcanonical :=
   inferInstanceAs (B.grothendieckTopology.over (B.base S hS)).Subcanonical
 
 /-- The topology of the big syntomic site of a scheme contained in a big syntomic site is
 subcanonical. -/
-instance BigSyntomicOver.subcanonical_topology (B : BigSyntomicSite.{u}) (S : Scheme.{u})
+instance BigSyntomicOver.subcanonical_topology (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : (BigSyntomicOver.topology B S hS).Subcanonical :=
   inferInstanceAs (B.topology.over (B.obj S hS)).Subcanonical
 
@@ -233,8 +235,8 @@ theorem subcanonical_siteTopology (τ : CoveringTopology) (B : BigSite.{u} τ) :
 
 /-- The topology of a big site localized at a contained scheme is subcanonical, for each of
 the five topologies that have big sites. -/
-instance subcanonical_overTopology (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-    (hS : S.size < cutoff τ B) : (overTopology τ B S hS).Subcanonical := by
+instance subcanonical_overTopology (τ : CoveringTopology) (B : BigSite.{u} τ) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) : (overTopology τ B S hS).Subcanonical := by
   cases τ with
   | zariski => exact BigZariskiOver.subcanonical_topology B S hS
   | etale =>
@@ -252,7 +254,7 @@ instance subcanonical_overTopology (τ : CoveringTopology) (B : BigSite.{u} τ) 
 /-- A representable presheaf on a big site localized at a contained scheme is a sheaf, in the
 `Presheaf.IsSheaf` form in which the sheaf condition is usually stated. -/
 theorem isSheaf_yoneda_obj_overTopology (τ : CoveringTopology) (B : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) (X : CategoryTheory.Over (base B S hS)) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) (X : CategoryTheory.Over (base B S hS)) :
     Presheaf.IsSheaf (overTopology τ B S hS) (yoneda.obj X) :=
   (isSheaf_iff_isSheaf_of_type _ _).2
     (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _)
@@ -262,3 +264,4 @@ end BigSite
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,13 +40,13 @@ abbrev restrictHomologyIso {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
     (Scheme.Modules.restrictFunctor f).mapDerivedCategory ⋙
         DerivedCategory.homologyFunctor Y.Modules n ≅
       DerivedCategory.homologyFunctor X.Modules n ⋙ Scheme.Modules.restrictFunctor f :=
-  (Scheme.Modules.restrictFunctor f).mapDerivedCategoryHomologyIso n
+  (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor f) n)
 
 /-- **The restriction of an object of `D^b_Coh` to an open is in `D^b_Coh`.** -/
 theorem derivedCategoryBBounded_restrict (U : X.Opens) [HasDerivedCategory.{w'} U.toScheme.Modules]
     (K : DerivedCategory X.Modules)
-    (hK : DerivedCategoryB.derivedCategoryBBounded (fun M : X.Modules => M.IsCoherent) K) :
-    DerivedCategoryB.derivedCategoryBBounded (fun M : U.toScheme.Modules => M.IsCoherent)
+    (hK : DerivedCategoryB.derivedCategoryBBounded (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) K) :
+    DerivedCategoryB.derivedCategoryBBounded (fun M : U.toScheme.Modules => (Root.SheafOfModules.IsCoherent M))
       ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K) := by
   obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, hc⟩ := hK
   refine ⟨⟨⟨a, fun i hi => ?_⟩, ⟨b, fun i hi => ?_⟩⟩, fun i => ?_⟩
@@ -54,7 +54,7 @@ theorem derivedCategoryBBounded_restrict (U : X.Opens) [HasDerivedCategory.{w'} 
       ((restrictHomologyIso U.ι i).app K)
   · exact ((Scheme.Modules.restrictFunctor U.ι).map_isZero (hb i hi)).of_iso
       ((restrictHomologyIso U.ι i).app K)
-  · have : ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent := hc i
+  · have : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K)) := hc i
     exact (Stacks.AlgebraicGeometry.ProperSupportCoherent.isCoherent_isWeakSerre
       U.toScheme).isClosedUnderIsomorphisms.of_iso ((restrictHomologyIso U.ι i).app K).symm
       (AlgebraicGeometry.Modules.isCoherent_restrict _ U)
@@ -64,9 +64,9 @@ of an open cover lie in `D^b_Coh` lies in `D^b_Coh`. -/
 theorem derivedCategoryBBounded_of_forall_restrict [CompactSpace X]
     [∀ U : X.Opens, HasDerivedCategory.{w'} U.toScheme.Modules] (K : DerivedCategory X.Modules)
     (h : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧
-      DerivedCategoryB.derivedCategoryBBounded (fun M : U.toScheme.Modules => M.IsCoherent)
+      DerivedCategoryB.derivedCategoryBBounded (fun M : U.toScheme.Modules => (Root.SheafOfModules.IsCoherent M))
         ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K)) :
-    DerivedCategoryB.derivedCategoryBBounded (fun M : X.Modules => M.IsCoherent) K := by
+    DerivedCategoryB.derivedCategoryBBounded (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) K := by
   choose U hxU hU using h
   have hcov : iSup U = ⊤ := eq_top_iff.2 fun x _ => Opens.mem_iSup.2 ⟨x, hxU x⟩
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun x => (U x : Set X))
@@ -82,7 +82,7 @@ theorem derivedCategoryBBounded_of_forall_restrict [CompactSpace X]
       IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K) := fun i hi =>
     Stacks.AlgebraicGeometry.Modules.isZero_of_isZero_restrictFunctor _ hcovs fun x =>
       (hi x).of_iso ((restrictHomologyIso (U x.val).ι i).app K).symm
-  have hcoh : ∀ i, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent := fun i =>
+  have hcoh : ∀ i, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K)) := fun i =>
     AlgebraicGeometry.Modules.isCoherent_of_restrict _ U hcov fun x =>
       (Stacks.AlgebraicGeometry.ProperSupportCoherent.isCoherent_isWeakSerre
         (U x).toScheme).isClosedUnderIsomorphisms.of_iso ((restrictHomologyIso (U x).ι i).app K)

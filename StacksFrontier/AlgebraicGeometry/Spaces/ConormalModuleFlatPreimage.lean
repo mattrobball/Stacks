@@ -39,15 +39,17 @@ ring `R₁` acting through the projection `g⁻¹(Z) ⟶ T`. In the body of
 * [Stacks Project, Tag 04CN](https://stacks.math.columbia.edu/tag/04CN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Pullback
 
@@ -77,7 +79,7 @@ variable {W : AlgebraicSpaces B S hS} {T' : BigFppfOver B S hS} (g : W ⟶ schem
 of the closed subspace `Z` (`AlgebraicGeometry.Space.closedSubspaceBaseIdeal`); the base ring
 acts on `g⁻¹(Z)` through its inclusion into `W` followed by `g`. -/
 def conormalModulePreimageIso (hg : IsFlat B S hS g.hom)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
     conormalModule B S hS W (preimageSubspace B S hS g Z) ≅
       (baseRingTensorModule B S hS _
           (baseRingHomOfMap (subspaceInclusion B S hS W (preimageSubspace B S hS g Z) ≫ g))).obj
@@ -110,7 +112,7 @@ theorem preimageRangeProjection_comp :
   refine (Category.assoc _ _ _).trans ((congrArg (preimageProjection B S hS g
     (rangeSubspace B S hS j hj) ≫ ·) h).trans ?_)
   exact ObjectProperty.hom_ext _
-    (Subfunctor.isPullback_preimage g.hom (rangeSubspace B S hS j hj).val).w.symm
+    (CategoryTheory.Subfunctor.isPullback_preimage g.hom (rangeSubspace B S hS j hj).val).w.symm
 
 /-- **The conormal module of `g⁻¹(T) ⊆ W` is `𝒪_{g⁻¹(T)} ⊗_{R₁} N`.** Let `g : W ⟶ T'` be flat
 with `T'` affine, `j : T ⟶ T'` a closed immersion, `R' = Γ(T', 𝒪_{T'})`, `R₁ = Γ(T, 𝒪_T)`,
@@ -120,29 +122,29 @@ with `T'` affine, `j : T ⟶ T'` a closed immersion, `R' = Γ(T', 𝒪_{T'})`, `
 conormal module of `g⁻¹(T) ⊆ W` is `𝒪_{g⁻¹(T)} ⊗_{R₁} N`, the base ring `R₁` acting through the
 projection `g⁻¹(T) ⟶ T`. -/
 def conormalModulePreimageRangeIso (hg : IsFlat B S hS g.hom)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (N : ModuleCat.{u} (baseRing B S hS T))
     (e : (ModuleCat.restrictScalars.{u}
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj N ≅
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj N ≅
       ModuleCat.of (baseRing B S hS T')
         (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))) :
     conormalModule B S hS W (preimageSubspace B S hS g (rangeSubspace B S hS j hj)) ≅
       (baseRingTensorModule B S hS _ (baseRingHomOfMap (preimageRangeProjection B S hS g j hj))).obj
         N := by
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
-  have hψ : Function.Surjective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine ((BigFppfOver.toScheme B S hS).map j)).2
+  haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
+  have hψ : Function.Surjective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom :=
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine ((BigFppfOver.toScheme B S hS).map j)).2
   have hdat : baseRingHomOfMap (subspaceInclusion B S hS W
         (preimageSubspace B S hS g (rangeSubspace B S hS j hj)) ≫ g) =
       (baseRingHomOfMap (preimageRangeProjection B S hS g j hj)).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom := by
     rw [← preimageRangeProjection_comp]
     exact baseRingHomOfMap_comp B S hS _ j
   exact conormalModulePreimageIso B S hS g _ hg hT' ≪≫
     (baseRingTensorModule B S hS _ _).mapIso e.symm ≪≫
     eqToIso (congrArg (fun φ => (baseRingTensorModule B S hS _ φ).obj
       ((ModuleCat.restrictScalars.{u}
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj N)) hdat) ≪≫
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj N)) hdat) ≪≫
     (baseRingTensorModuleRestrictScalarsIso B S hS _ _ _ hψ).app N
 
 /-- **The conormal module of `g⁻¹(T) ⊆ W` is `𝒪_{g⁻¹(T)} ⊗_{R₁} I` when `I² = 0`.** Let
@@ -152,13 +154,13 @@ def conormalModulePreimageRangeIso (hg : IsFlat B S hS g.hom)
 base ring acting through the projection `g⁻¹(T) ⟶ T`. In the body of
 [Stacks Project, Tag 0D3X] this is the kernel `𝒪_{X₁} ⊗_{R₁} Iₙ` of `𝒪_{Xₙ} ⟶ 𝒪_{X₁}`. -/
 def conormalModulePreimageSquareZeroIso (hg : IsFlat B S hS g.hom)
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    (hsq : RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom ^ 2 = ⊥) :
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hsq : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom ^ 2 = ⊥) :
     conormalModule B S hS W (preimageSubspace B S hS g (rangeSubspace B S hS j hj)) ≅
       (baseRingTensorModule B S hS _ (baseRingHomOfMap (preimageRangeProjection B S hS g j hj))).obj
         (RingHom.squareZeroKer _
           (haveI := hT'
-          (IsClosedImmersion.isAffine_surjective_of_isAffine
+          (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
             ((BigFppfOver.toScheme B S hS).map j)).2) hsq) :=
   conormalModulePreimageRangeIso B S hS g j hj hg hT' _
     (RingHom.restrictScalarsSquareZeroKerIso _ _ hsq ≪≫
@@ -170,3 +172,4 @@ end Conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

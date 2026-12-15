@@ -88,7 +88,7 @@ theorem exists_isEssentiallyConstantWith_of_injective_of_range_le
     (hrange : ∀ j : ℕ, ∃ b : ℕ, ∃ hjb : j ≤ b,
       LinearMap.range (F.map (homOfLE hjb).op).hom ≤ LinearMap.range (c.π.app (op j)).hom) :
     ∃ (j : ℕᵒᵖ) (σ : F.obj j ⟶ c.pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith F c j σ := by
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith F c j σ := by
   let p (m : ℕ) : c.pt →ₗ[R] F.obj (op m) := (c.π.app (op m)).hom
   let t {a b : ℕ} (h : a ≤ b) : F.obj (op b) →ₗ[R] F.obj (op a) := (F.map (homOfLE h).op).hom
   have tcomp {a b d : ℕ} (hab : a ≤ b) (hbd : b ≤ d) (x : F.obj (op d)) :
@@ -721,7 +721,7 @@ theorem exists_isEssentiallyConstantWith_localCohomologyAdicCone_of_proZero (s :
     (i : ℤ) (hi : i ≤ s) :
     ∃ (j : ℕᵒᵖ) (σ : (localCohomologyAdicTower.{u, u} A T I i (ModuleCat.of A M)).obj j ⟶
         (localCohomologyAdicCone.{u, u} A T I i (ModuleCat.of A M)).pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
         (localCohomologyAdicTower.{u, u} A T I i (ModuleCat.of A M))
         (localCohomologyAdicCone.{u, u} A T I i (ModuleCat.of A M)) j σ := by
   obtain ⟨m₀, hm₀⟩ := exists_forall_injective_localCohomologyAdicProjection_of_proZero.{u, u}
@@ -778,7 +778,7 @@ theorem exists_isEssentiallyConstantWith_of_proZero
             (homOfLE (hmc.trans hck)).op).hom x = 0)
     (S : BootstrapSituation.{u, u, w}) (i : ℤ) (hi : i ≤ S.s) :
     ∃ (j : ℕᵒᵖ) (σ : (Bootstrap.tower.{u, u} S i).obj j ⟶ (Bootstrap.cone.{u, u} S i).pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
         (Bootstrap.tower.{u, u} S i) (Bootstrap.cone.{u, u} S i) j σ := by
   obtain ⟨m₀, hb⟩ := hXb S
   obtain ⟨r, f, hf⟩ := Submodule.fg_iff_exists_fin_generating_family.mp

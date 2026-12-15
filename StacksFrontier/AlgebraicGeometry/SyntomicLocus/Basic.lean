@@ -49,15 +49,17 @@ scheme-theoretic fibre altogether.
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 01UC.** A morphism of schemes `f : X ⟶ S` is *syntomic at* `x : X` if
 there are affine open neighbourhoods `U` of `x` and `V` of `f x`, with `f(U) ⊆ V`, for which the
@@ -76,8 +78,8 @@ def IsCompleteIntersectionFibreAt (f : X ⟶ S) (x : X) : Prop :=
 
 section Chart
 
-variable (f : X ⟶ S) {x : X} {V : S.Opens} (hV : IsAffineOpen V) {U : X.Opens}
-    (hU : IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U)
+variable (f : X ⟶ S) {x : X} {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U)
 
 include hV hU hx in
 /-- The prime of `Γ(X, U)` at `x` lies over the prime of `Γ(S, V)` at `f x`. -/
@@ -85,7 +87,7 @@ theorem liesOver_primeIdealOf_appLE :
     letI := (f.appLE V U hUV).hom.toAlgebra
     (hU.primeIdealOf ⟨x, hx⟩).asIdeal.LiesOver (hV.primeIdealOf ⟨f x, hUV hx⟩).asIdeal := by
   let := (f.appLE V U hUV).hom.toAlgebra
-  exact ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hx).asIdeal).symm⟩
+  exact ⟨congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hx).asIdeal).symm⟩
 
 include hV hU hx in
 /-- **The closed fibre, computed in an affine chart.**  For `x ∈ U ⊆ f⁻¹(V)` with `U`, `V` affine
@@ -120,8 +122,8 @@ theorem isCompleteIntersectionFibreAt_iff_chart :
     refine .of_algebraMap_eq fun s ↦ ?_
     change X.presheaf.germ U x hx (f.appLE V U hUV s) =
       f.stalkMap x (S.presheaf.germ V (f x) (hUV hx) s)
-    rw [Scheme.Hom.germ_stalkMap_apply f V x (hUV hx) s]
-    simp [Scheme.Hom.appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f V x (hUV hx) s]
+    simp [AlgebraicGeometry.Scheme.Hom.appLE]
   exact Stacks.SyntomicLocus.isCompleteIntersection_closedFibre_iff
     (hV.primeIdealOf ⟨f x, hUV hx⟩).asIdeal (hU.primeIdealOf ⟨x, hx⟩).asIdeal
     (S.presheaf.stalk (f x)) (X.presheaf.stalk x)
@@ -140,7 +142,7 @@ theorem isSyntomicAt_of_syntomic_localization_away
     let := X.presheaf.algebra_section_stalk (⟨x, hx⟩ : U)
     have hqs : IsLocalization.AtPrime (X.presheaf.stalk x)
         (hU.primeIdealOf ⟨x, hx⟩).asIdeal := hU.isLocalization_stalk ⟨x, hx⟩
-    rw [Scheme.mem_basicOpen _ g x hx]
+    rw [AlgebraicGeometry.Scheme.mem_basicOpen _ g x hx]
     exact (IsLocalization.AtPrime.isUnit_to_map_iff (X.presheaf.stalk x)
       (hU.primeIdealOf ⟨x, hx⟩).asIdeal g).mpr hg
   have hle : X.basicOpen g ≤ f ⁻¹ᵁ V := (X.basicOpen_le g).trans hUV
@@ -150,7 +152,7 @@ theorem isSyntomicAt_of_syntomic_localization_away
     refine .of_algebraMap_eq fun s ↦ ?_
     change f.appLE V (X.basicOpen g) hle s =
       X.presheaf.map (homOfLE (X.basicOpen_le g)).op (f.appLE V U hUV s)
-    rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
+    rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map]
   exact ⟨⟨X.basicOpen g, hU.basicOpen g⟩, hxg, ⟨V, hV⟩, hle,
     Stacks.SyntomicLocus.Algebra.Syntomic.of_algEquiv
       ((IsLocalization.algEquiv (Submonoid.powers g) (Localization.Away g)
@@ -163,7 +165,7 @@ a point exactly when the closed fibre there is a complete intersection over the 
 the image point. -/
 @[ega "IV 19.3.6"]
 theorem isSyntomicAt_iff_isCompleteIntersectionFibreAt (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] [Flat f] (x : X) :
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f] (x : X) :
     IsSyntomicAt f x ↔ IsCompleteIntersectionFibreAt f x := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · obtain ⟨⟨U, hU⟩, hx, ⟨V, hV⟩, hUV, hsyn⟩ := h
@@ -191,3 +193,4 @@ theorem isSyntomicAt_iff_isCompleteIntersectionFibreAt (f : X ⟶ S)
     exact isSyntomicAt_of_syntomic_localization_away f hV hU hUV hxU g hg hsyn
 
 end AlgebraicGeometry
+end Stacks

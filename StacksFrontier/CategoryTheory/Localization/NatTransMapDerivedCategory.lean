@@ -56,9 +56,10 @@ statements on the image of `Qh` are therefore phrased through the isomorphism
 are terms rather than rewrites.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Category
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Category
 
 namespace CategoryTheory
 
@@ -236,3 +237,4 @@ end CompToId
 end CategoryTheory
 
 end
+end Stacks

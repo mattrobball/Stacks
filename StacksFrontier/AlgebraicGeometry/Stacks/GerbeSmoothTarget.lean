@@ -40,15 +40,17 @@ Stacks 0DPK, whose statement is about the Picard functor.
 * [Stacks Project, Tag 06FM](https://stacks.math.columbia.edu/tag/06FM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Smoothness descends from a gerbe to the algebraic space it lies over.** Let `𝒳` be an
 algebraic stack over `S`, let `π : 𝒳 ⟶ F` make `𝒳` a gerbe over an algebraic space `F`
@@ -111,3 +113,4 @@ theorem isSmooth_of_isGerbeOver_of_twoIso {𝒳 : Stack.AlgebraicStacks.{u, w} B
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

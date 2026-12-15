@@ -42,11 +42,13 @@ map whose source it is was built as a localization of `R'`.
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 public section
 
 universe t u v w
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **Adic formal smoothness of a localization map survives passage to a localization of the
 base.**  Let `R'` be a localization of `R` at a submonoid `M`, let `S` be an `R'`-algebra and let
@@ -96,3 +98,4 @@ theorem formallySmoothNAdic_localRingHom_of_isLocalization {R : Type u} {R' : Ty
 end RingHom
 
 end
+end Stacks

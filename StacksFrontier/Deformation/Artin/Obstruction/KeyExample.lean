@@ -105,6 +105,7 @@ differential of the naive cotangent complex, and on the basis `dx_i` the correct
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace Deformation.Artin.KeyExample
@@ -644,3 +645,4 @@ theorem coe_cotangentEquivKernel_symm_obsHom_pushforward {t₂ : Situation P}
 end Situation
 
 end Deformation.Artin.KeyExample
+end Stacks

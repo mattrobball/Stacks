@@ -71,13 +71,15 @@ converse of Stacks 0ARU makes; the reduction to that converse avoids repeating i
 * [Stacks Project, Tag 03HL](https://stacks.math.columbia.edu/tag/03HL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The diagonal of a morphism which is an isomorphism over a subobject -/
 
@@ -90,7 +92,7 @@ factors through `k`: the two projections of `j` then lift to the same morphism i
 `X' ×_X U`, so `j` factors through the monomorphism `Δ_f`. -/
 theorem isIso_pullback_snd_diagonal_of_factors {C : Type u} [Category.{v} C] [HasPullbacks C]
     {X' X U V : C} (f : X' ⟶ X) (k : U ⟶ X) [IsIso (pullback.snd f k)]
-    (j : V ⟶ pullback f f) (m : V ⟶ U) (hm : j ≫ pullback.fst f f ≫ f = m ≫ k) :
+    (j : V ⟶ Limits.pullback f f) (m : V ⟶ U) (hm : j ≫ pullback.fst f f ≫ f = m ≫ k) :
     IsIso (pullback.snd (pullback.diagonal f) j) := by
   have ha : (j ≫ pullback.fst f f) ≫ f = m ≫ k := by rw [Category.assoc, hm]
   have hb : (j ≫ pullback.snd f f) ≫ f = m ≫ k := by
@@ -114,7 +116,7 @@ end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -178,9 +180,9 @@ theorem isIso_pullback_snd_diagonal_openSubspaceOfPoints
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (T : Set (Space.points B S hS X)) (f : X' ⟶ X)
     (hU : IsIso (pullback.snd f (Space.openSubspaceOfPoints B S hS X Tᶜ).ι)) :
     IsIso (pullback.snd (pullback.diagonal f)
-      (Space.openSubspaceOfPoints B S hS (pullback f f)
+      (Space.openSubspaceOfPoints B S hS (Limits.pullback f f)
         (Space.pullbackPoints B S hS f f T)ᶜ).ι) := by
-  let UY := Space.openSubspaceOfPoints B S hS (pullback f f) (Space.pullbackPoints B S hS f f T)ᶜ
+  let UY := Space.openSubspaceOfPoints B S hS (Limits.pullback f f) (Space.pullbackPoints B S hS f f T)ᶜ
   let UX := Space.openSubspaceOfPoints B S hS X Tᶜ
   have hrange : Set.range (Space.pointsMap B S hS UY.toFunctor
       (UY.ι ≫ pullback.fst f f ≫ f)) ⊆ Tᶜ := by
@@ -217,11 +219,11 @@ theorem isQuasiSeparated_of_hasQuasiCompactDiagonal_completionSheafMap
     (hU : IsIso (pullback.snd f (Space.openSubspaceOfPoints B S hS X Tᶜ).ι))
     (hg : HasQuasiCompactDiagonal B S hS (Space.completionSheafMap B S hS f T)) :
     Space.IsQuasiSeparated B S hS f := by
-  have hP : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback B S hS f f hX' hX' hX
   have hX'N : Space.IsLocallyNoetherian B S hS X' :=
     isLocallyNoetherian_of_isLocallyOfFiniteType hX' hX f hfl hXN
-  have hPN : Space.IsLocallyNoetherian B S hS (pullback f f) :=
+  have hPN : Space.IsLocallyNoetherian B S hS (Limits.pullback f f) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType hP hX' (pullback.fst f f)
       (Space.IsLocallyOfFiniteType.of_isPullback B S hS (IsPullback.of_hasPullback f f) hX' hX
         hfl) hX'N
@@ -270,3 +272,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

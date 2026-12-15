@@ -55,7 +55,7 @@ two instances the associated-sheaf construction needs.
 
 namespace Stacks.Veronese
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj CategoryTheory
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
 
 universe u w
@@ -66,18 +66,18 @@ variable {S : Type u} {σ : Type w} [CommRing S]
 /-- The grading of the twist `S(n)`, valued in additive subgroups of `S`: the degree-`i` piece
 is `S_{i+n}`, and zero for `i + n < 0`. -/
 public noncomputable def twistGradingAddSubgroup (n : ℤ) : ℤ → AddSubgroup S :=
-  fun i => (twistGrading (S := S) 𝒮 n i).toAddSubgroup
+  fun i => (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n i).toAddSubgroup
 
 public noncomputable instance twistGradingAddSubgroupDecomposition (n : ℤ) :
     DirectSum.Decomposition (twistGradingAddSubgroup 𝒮 n) := by
-  let e : DirectSum.Decomposition (twistGrading (S := S) 𝒮 n) := twistGradingDecomposition 𝒮 n
+  let e : DirectSum.Decomposition (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) := AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGradingDecomposition 𝒮 n
   exact { decompose' := e.decompose', left_inv := e.left_inv, right_inv := e.right_inv }
 
 public instance twistGradingAddSubgroupGradedSMul (n : ℤ) :
     SetLike.GradedSMul 𝒮 (twistGradingAddSubgroup 𝒮 n) := by
   constructor
   intro i j a b ha hb
-  have hb' : b ∈ twistGrading (S := S) 𝒮 n j := by simpa [twistGradingAddSubgroup] using hb
+  have hb' : b ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n j := by simpa [twistGradingAddSubgroup] using hb
   have h := SetLike.GradedSMul.smul_mem ha hb'
   simpa [twistGradingAddSubgroup] using h
 
@@ -85,17 +85,17 @@ public instance twistGradingAddSubgroupGradedSMul (n : ℤ) :
 number `k`. -/
 private theorem mem_twistGrading_mul_iff_of_eq {R : Type u} {τ : Type w} [CommRing R]
     [SetLike τ R] [AddSubgroupClass τ R] (𝒯 : ℕ → τ) (d : ℕ) (n i : ℤ) (k : ℕ) (hk : i + n = k)
-    (x : R) : x ∈ twistGrading (S := R) 𝒯 (n * d) (i * d) ↔ x ∈ 𝒯 (k * d) := by
+    (x : R) : x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := R) 𝒯 (n * d) (i * d) ↔ x ∈ 𝒯 (k * d) := by
   have hdegree : i * (d : ℤ) + n * d = ((k * d : ℕ) : ℤ) := by
     rw [Nat.cast_mul, ← hk]
     ring
-  rw [twistGrading_apply, hdegree, integerGrading_natCast, mem_homogeneousSubmodule]
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading_apply, hdegree, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
 
 omit [GradedRing 𝒮] in
 /-- The degree-`id` piece of the twist `S(nd)` is `S_{(i+n)d}` when `i + n ≥ 0` and zero
 otherwise. -/
 public theorem mem_twistGrading_mul_iff (d : ℕ) (hd : 0 < d) (n i : ℤ) (x : S) :
-    x ∈ twistGrading (S := S) 𝒮 (n * d) (i * d) ↔
+    x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n * d) (i * d) ↔
       (if 0 ≤ i + n then x ∈ 𝒮 ((i + n).toNat * d) else x = 0) := by
   have hdegreeNeg (hi : ¬ 0 ≤ i + n) : i * (d : ℤ) + n * d < 0 := by
     calc
@@ -104,21 +104,21 @@ public theorem mem_twistGrading_mul_iff (d : ℕ) (hd : 0 < d) (n i : ℤ) (x : 
   by_cases hi : 0 ≤ i + n
   · rw [ite_eq_left hi]
     exact mem_twistGrading_mul_iff_of_eq 𝒮 d n i _ (Int.toNat_of_nonneg hi).symm x
-  · rw [ite_eq_right hi, twistGrading_apply,
-      integerGrading_neg (S := S) 𝒮 _ (hdegreeNeg hi)]
+  · rw [ite_eq_right hi, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading_apply,
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg (S := S) 𝒮 _ (hdegreeNeg hi)]
     simp
 
 omit [GradedRing 𝒮] in
 /-- The degree-`i` piece of the twist `S⁽ᵈ⁾(n)` is `S_{(i+n)d}` when `i + n ≥ 0` and zero
 otherwise. -/
 public theorem mem_veroneseTwistGrading_iff (d : ℕ) (n i : ℤ) (x : veroneseSubring 𝒮 d) :
-    x ∈ twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n i ↔
+    x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n i ↔
       (if 0 ≤ i + n then (x : S) ∈ 𝒮 ((i + n).toNat * d) else x = 0) := by
   by_cases hi : 0 ≤ i + n
-  · simp only [twistGrading_apply, integerGrading, ite_eq_left hi,
-      homogeneousSubmodule, veroneseGrading]
+  · simp only [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading_apply, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, ite_eq_left hi,
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.homogeneousSubmodule, veroneseGrading]
     rfl
-  · simp [twistGrading_apply, integerGrading, hi]
+  · simp [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading_apply, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi]
 
 omit [GradedRing 𝒮] in
 /-- Every element of the Veronese part of `S(nd)` lies in the Veronese subring. -/
@@ -188,8 +188,8 @@ public theorem veroneseShiftLinearEquiv_mem (d : ℕ) (hd : 0 < d) (n : ℤ) (i 
     (x : veroneseSubmodule 𝒮 (twistGradingAddSubgroup 𝒮 (n * d)) d)
     (hx : x ∈ veroneseModuleGrading 𝒮 (twistGradingAddSubgroup 𝒮 (n * d)) d i) :
     veroneseShiftLinearEquiv 𝒮 d hd n x ∈
-      twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n i := by
-  change (x : S) ∈ twistGrading (S := S) 𝒮 (n * d) (i * d) at hx
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n i := by
+  change (x : S) ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n * d) (i * d) at hx
   have hm := (mem_twistGrading_mul_iff 𝒮 d hd n i (x : S)).mp hx
   refine (mem_veroneseTwistGrading_iff 𝒮 d n i _).2 ?_
   by_cases hi : 0 ≤ i + n
@@ -202,12 +202,12 @@ public theorem veroneseShiftLinearEquiv_mem (d : ℕ) (hd : 0 < d) (n : ℤ) (i 
 /-- The inverse of `veroneseShiftLinearEquiv` preserves the gradings. -/
 public theorem veroneseShiftLinearEquiv_symm_mem (d : ℕ) (hd : 0 < d) (n : ℤ) (i : ℤ)
     (x : veroneseSubring 𝒮 d)
-    (hx : x ∈ twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n i) :
+    (hx : x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n i) :
     (veroneseShiftLinearEquiv 𝒮 d hd n).symm x ∈
       veroneseModuleGrading 𝒮 (twistGradingAddSubgroup 𝒮 (n * d)) d i := by
   have hm := (mem_veroneseTwistGrading_iff 𝒮 d n i x).mp hx
   change ((veroneseShiftLinearEquiv 𝒮 d hd n).symm x : S) ∈
-    twistGrading (S := S) 𝒮 (n * d) (i * d)
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n * d) (i * d)
   have hval : ((veroneseShiftLinearEquiv 𝒮 d hd n).symm x : S) = (x : S) :=
     congrArg Subtype.val ((veroneseShiftLinearEquiv 𝒮 d hd n).apply_symm_apply x)
   apply (mem_twistGrading_mul_iff 𝒮 d hd n i _).2
@@ -219,14 +219,14 @@ public theorem veroneseShiftLinearEquiv_symm_mem (d : ℕ) (hd : 0 < d) (n : ℤ
 associated to the twist `S⁽ᵈ⁾(n)`: the associated-sheaf map of `veroneseShiftLinearEquiv`. -/
 public noncomputable def veroneseShiftSheafIso (d : ℕ) (hd : 0 < d) (n : ℤ) :
     letI := veroneseGradingGradedRing 𝒮 d hd
-    associatedModuleSheaf (veroneseGrading 𝒮 d)
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
         (veroneseModuleGrading 𝒮 (twistGradingAddSubgroup 𝒮 (n * d)) d) ≅
-      associatedModuleSheaf (veroneseGrading 𝒮 d)
-        (twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n) := by
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n) := by
   letI := veroneseGradingGradedRing 𝒮 d hd
   let moduleGrade := twistGradingAddSubgroup 𝒮 (n * d)
   let sourceGrade := veroneseModuleGrading 𝒮 moduleGrade d
-  let targetGrade := twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n
+  let targetGrade := AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n
   letI : DirectSum.Decomposition sourceGrade :=
     veroneseModuleGradingDecomposition 𝒮 moduleGrade d hd
   letI : SetLike.GradedSMul (veroneseGrading 𝒮 d) sourceGrade :=
@@ -275,7 +275,7 @@ public theorem veroneseShiftSheafIso_hom (d : ℕ) (hd : 0 < d) (n : ℤ) :
     (veroneseShiftSheafIso 𝒮 d hd n).hom =
       associatedModuleSheafMap (veroneseGrading 𝒮 d)
         (veroneseModuleGrading 𝒮 (twistGradingAddSubgroup 𝒮 (n * d)) d)
-        (twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := veroneseSubring 𝒮 d) (veroneseGrading 𝒮 d) n)
         (veroneseShiftLinearEquiv 𝒮 d hd n).toLinearMap
         (veroneseShiftLinearEquiv_mem 𝒮 d hd n) :=
   rfl
@@ -284,9 +284,9 @@ public theorem veroneseShiftSheafIso_hom (d : ℕ) (hd : 0 < d) (n : ℤ) :
 spectra. -/
 public noncomputable def veroneseTwistingSheafIso (d : ℕ) (hd : 0 < d) (n : ℤ) :
     letI := veroneseGradingGradedRing 𝒮 d hd
-    twistingSheaf 𝒮 (n * d) ≅
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d) ≅
       (Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).obj
-        (twistingSheaf (veroneseGrading 𝒮 d) n) := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (veroneseGrading 𝒮 d) n) := by
   letI := veroneseGradingGradedRing 𝒮 d hd
   exact (associatedModuleSheafVeroneseIso (𝒮 := 𝒮)
       (𝒨 := twistGradingAddSubgroup 𝒮 (n * d)) d hd).trans

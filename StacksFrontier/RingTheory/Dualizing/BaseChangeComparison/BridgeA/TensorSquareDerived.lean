@@ -112,7 +112,7 @@ covers a tag.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Functor
-open StacksDraft.DerivedHom
+open _root_.Stacks.StacksDraft.DerivedHom
 
 universe u
 
@@ -192,7 +192,7 @@ end Stacks.CategoryTheory
 namespace Dualizing
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 variable {S T S' T' : Type u} [CommRing S] [CommRing T] [CommRing S'] [CommRing T']
 
@@ -210,9 +210,9 @@ This is what makes the chain-level pushout comparison of
 `Dualizing.restrictionBaseChangeIsoGeneral_inv_app_q_obj` in terms of exactly this underived
 transformation.  The two models of derived extension of scalars along the left and right edges
 occur only as arguments of the comparison; no property of them is used. -/
-theorem pushoutBaseChange_inv_eq_derivedBaseChangeComparison
+theorem _root_.Stacks.Dualizing.pushoutBaseChange_inv_eq_derivedBaseChangeComparison
     (g : S →+* T) (p : S →+* S') (w : T →+* T') (h : S' →+* T')
-    (comm : w.comp g = h.comp p) (hp : MilnorPatching.IsPushoutSquare g p w h comm)
+    (comm : w.comp g = h.comp p) (hp : Stacks.MilnorPatching.IsPushoutSquare g p w h comm)
     (Bp : DerivedCategory (ModuleCat.{u} S) ⥤ DerivedCategory (ModuleCat.{u} S'))
     (Bw : DerivedCategory (ModuleCat.{u} T) ⥤ DerivedCategory (ModuleCat.{u} T'))
     (βp : DerivedCategory.Q ⋙ Bp ⟶
@@ -225,16 +225,16 @@ theorem pushoutBaseChange_inv_eq_derivedBaseChangeComparison
       (HomologicalComplex.quasiIso (ModuleCat.{u} S) (ComplexShape.up ℤ))]
     [Bw.IsLeftDerivedFunctor βw
       (HomologicalComplex.quasiIso (ModuleCat.{u} T) (ComplexShape.up ℤ))] :
-    (MilnorPatching.pushoutBaseChange g p w h comm hp).inv =
-      (RingTheory.TorIndependence.derivedBaseChangeComparison
+    (Stacks.MilnorPatching.pushoutBaseChange g p w h comm hp).inv =
+      (Stacks.RingTheory.TorIndependence.derivedBaseChangeComparison
         g p w h comm Bp Bw βp βw).1 := by
   have hap : (ModuleCat.extendScalars.{u, u, u} p).IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} p).isLeftAdjoint
   have haw : (ModuleCat.extendScalars.{u, u, u} w).IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} w).isLeftAdjoint
   refine NatTrans.ext (funext fun M => ModuleCat.ExtendScalars.hom_ext (fun m => ?_))
-  exact Eq.trans (MilnorPatching.pushoutBaseChangeIso_inv_tmul g p w h comm hp M 1 m)
-    (RingTheory.TorIndependence.derivedBaseChangeComparison_fst_app_tmul
+  exact Eq.trans (Stacks.MilnorPatching.pushoutBaseChangeIso_inv_tmul g p w h comm hp M 1 m)
+    (Stacks.RingTheory.TorIndependence.derivedBaseChangeComparison_fst_app_tmul
       g p w h comm Bp Bw βp βw M 1 m).symm
 
 /-- **The projection formula at the two ring maps of a pushout square, derived at equal
@@ -255,33 +255,33 @@ implementation notes.
 
 Only the naturality of `βp` is used, so `Bp` carries no universal property; the two models `G` and
 `H` are total left derived functors, which is what makes their component equations available. -/
-theorem derivedExtendRestrictScalarsTensorIsoEqualUniverse_square
+theorem _root_.Stacks.Dualizing.derivedExtendRestrictScalarsTensorIsoEqualUniverse_square
     (g : S →+* T) (p : S →+* S') (w : T →+* T') (h : S' →+* T')
-    (comm : w.comp g = h.comp p) (hp : MilnorPatching.IsPushoutSquare g p w h comm)
+    (comm : w.comp g = h.comp p) (hp : Stacks.MilnorPatching.IsPushoutSquare g p w h comm)
     (G : DerivedCategory (ModuleCat.{u} S) ⥤ DerivedCategory (ModuleCat.{u} T))
-    (βG : DerivedCategory.Q ⋙ G ⟶ CochainComplex.extendScalarsLarge g ⋙ DerivedCategory.Q)
+    (βG : DerivedCategory.Q ⋙ G ⟶ Stacks.CochainComplex.extendScalarsLarge g ⋙ DerivedCategory.Q)
     [G.IsLeftDerivedFunctor βG
       (HomologicalComplex.quasiIso (ModuleCat.{u} S) (ComplexShape.up ℤ))]
     (H : DerivedCategory (ModuleCat.{u} S') ⥤ DerivedCategory (ModuleCat.{u} T'))
-    (βH : DerivedCategory.Q ⋙ H ⟶ CochainComplex.extendScalarsLarge h ⋙ DerivedCategory.Q)
+    (βH : DerivedCategory.Q ⋙ H ⟶ Stacks.CochainComplex.extendScalarsLarge h ⋙ DerivedCategory.Q)
     [H.IsLeftDerivedFunctor βH
       (HomologicalComplex.quasiIso (ModuleCat.{u} S') (ComplexShape.up ℤ))]
     (Bp : DerivedCategory (ModuleCat.{u} S) ⥤ DerivedCategory (ModuleCat.{u} S'))
     (βp : DerivedCategory.Q ⋙ Bp ⟶
       (ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q)
-    (K : CochainComplex (ModuleCat.{u} S) ℤ) (hK : K.KFlat)
-    (hKp : CochainComplex.KFlat
+    (K : CochainComplex (ModuleCat.{u} S) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
+    (hKp : Stacks.CochainComplex.KFlat
       (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
     (eH : H.obj (DerivedCategory.Q.obj
           (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K)) ≅
-        DerivedCategory.Q.obj ((CochainComplex.extendScalarsLarge h).obj
+        DerivedCategory.Q.obj ((Stacks.CochainComplex.extendScalarsLarge h).obj
           (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K)))
     (heH : eH.hom = βH.app
       (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) :
-    Bp.map ((derivedExtendRestrictScalarsTensorIsoEqualUniverse g G βG).hom.app
+    Bp.map ((Stacks.Dualizing.derivedExtendRestrictScalarsTensorIsoEqualUniverse g G βG).hom.app
             (DerivedCategory.Q.obj K)) ≫
         Bp.map (((DerivedInternalHom.Model.adjunction S).tensorIso
             ((CochainComplex.singleFunctor (ModuleCat.{u} S) 0).obj
@@ -291,22 +291,22 @@ theorem derivedExtendRestrictScalarsTensorIsoEqualUniverse_square
               ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T)))).obj K) =
       Bp.map ((ModuleCat.restrictScalars.{u} g).mapDerivedCategory.map (βG.app K)) ≫
         Bp.map (((ModuleCat.restrictScalars.{u} g).mapDerivedCategoryFactors.app
-            ((CochainComplex.extendScalarsLarge g).obj K)).hom) ≫
-          βp.app ((CochainComplex.extendScalarsLarge g ⋙
-            CochainComplex.restrictScalarsLarge g).obj K) ≫
-            DerivedCategory.Q.map ((pushoutBaseChangeComplex g p w h comm hp).inv.app
+            ((Stacks.CochainComplex.extendScalarsLarge g).obj K)).hom) ≫
+          βp.app ((Stacks.CochainComplex.extendScalarsLarge g ⋙
+            Stacks.CochainComplex.restrictScalarsLarge g).obj K) ≫
+            DerivedCategory.Q.map ((Stacks.Dualizing.pushoutBaseChangeComplex g p w h comm hp).inv.app
               (((ModuleCat.extendScalars.{u, u, u} g).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj K)) ≫
             DerivedCategory.Q.map
               (((ModuleCat.restrictScalars.{u} h).mapHomologicalComplex
                   (ComplexShape.up ℤ)).map
-                ((extendScalarsSquareIsoComplex g p w h comm).inv.app K)) ≫
+                ((Stacks.Dualizing.extendScalarsSquareIsoComplex g p w h comm).inv.app K)) ≫
             (((ModuleCat.restrictScalars.{u} h).mapDerivedCategoryFactors.app
-                ((CochainComplex.extendScalarsLarge h).obj
+                ((Stacks.CochainComplex.extendScalarsLarge h).obj
                   (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
                     (ComplexShape.up ℤ)).obj K))).inv ≫
               (ModuleCat.restrictScalars.{u} h).mapDerivedCategory.map eH.inv) ≫
-            (derivedExtendRestrictScalarsTensorIsoEqualUniverse h H βH).hom.app
+            (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIsoEqualUniverse h H βH).hom.app
               (DerivedCategory.Q.obj
                 (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
                   (ComplexShape.up ℤ)).obj K)) ≫
@@ -315,22 +315,22 @@ theorem derivedExtendRestrictScalarsTensorIsoEqualUniverse_square
                 ((ModuleCat.restrictScalars.{u} h).obj (ModuleCat.of T' T')))
               (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj K) hKp).hom ≫
-            DerivedCategory.Q.map ((pushoutAlgebraIsoComplex g p w h comm hp).inv ▷
+            DerivedCategory.Q.map ((Stacks.Dualizing.pushoutAlgebraIsoComplex g p w h comm hp).inv ▷
               (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj K)) ≫
             DerivedCategory.Q.map
-              (CochainComplex.ExtendScalars.extendScalarsMonoidalIso p
+              (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso p
                 ((CochainComplex.singleFunctor (ModuleCat.{u} S) 0).obj
                   ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of T T))) K).hom := by
   have hh : ((ModuleCat.restrictScalars.{u} h).mapDerivedCategory.map eH.hom ≫
           ((ModuleCat.restrictScalars.{u} h).mapDerivedCategoryFactors.app
-            ((CochainComplex.extendScalarsLarge h).obj
+            ((Stacks.CochainComplex.extendScalarsLarge h).obj
               (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj K))).hom) ≫
-        DerivedCategory.Q.map ((extendRestrictScalarsComplexIso h).hom.app
+        DerivedCategory.Q.map ((Stacks.Dualizing.extendRestrictScalarsComplexIso h).hom.app
           (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K)) =
-      (derivedExtendRestrictScalarsTensorIsoEqualUniverse h H βH).hom.app
+      (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIsoEqualUniverse h H βH).hom.app
             (DerivedCategory.Q.obj
               (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj K)) ≫
@@ -341,22 +341,22 @@ theorem derivedExtendRestrictScalarsTensorIsoEqualUniverse_square
             (ComplexShape.up ℤ)).obj K) hKp).hom := by
     rw [heH, Category.assoc]
     exact (Stacks.CategoryTheory.comp_cancel_last _ _ _ _ _ _
-      (derivedExtendRestrictScalarsTensorIsoEqualUniverse_hom_app h H βH _ hKp)
+      (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIsoEqualUniverse_hom_app h H βH _ hKp)
       (Iso.inv_hom_id _)).symm
   exact Stacks.CategoryTheory.comp_eq_of_chain_pairing DerivedCategory.Q DerivedCategory.Q
     ((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)) Bp βp
-    ((extendRestrictScalarsComplexIso g).hom.app K)
-    ((extendRestrictScalarsComplexIso h).hom.app
+    ((Stacks.Dualizing.extendRestrictScalarsComplexIso g).hom.app K)
+    ((Stacks.Dualizing.extendRestrictScalarsComplexIso h).hom.app
       (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K))
-    _ _ _ _ (extendRestrictScalarsComplexIso_square g p w h comm hp K)
+    _ _ _ _ (Stacks.Dualizing.extendRestrictScalarsComplexIso_square g p w h comm hp K)
     _ _ _ _
     (Stacks.CategoryTheory.comp_cancel_last _ _ _ _ _ _
-      (derivedExtendRestrictScalarsTensorIsoEqualUniverse_hom_app g G βG K hK)
+      (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIsoEqualUniverse_hom_app g G βG K hK)
       (Iso.inv_hom_id _))
     _ _ _
     (((ModuleCat.restrictScalars.{u} h).mapDerivedCategoryFactors.app
-        ((CochainComplex.extendScalarsLarge h).obj
+        ((Stacks.CochainComplex.extendScalarsLarge h).obj
           (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K))).inv ≫
       (ModuleCat.restrictScalars.{u} h).mapDerivedCategory.map eH.inv)

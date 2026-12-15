@@ -32,15 +32,17 @@ fibre. Stacks calls this immediate from the definition of an impurity.
 * [Stacks Project, Tag 0CVB](https://stacks.math.columbia.edu/tag/0CVB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -84,7 +86,7 @@ theorem pointsMap_strictHenselizationToChart_closedPoint :
         (strictHenselizationChart hY ybar) (contains_strictHenselizationSite hY ybar)
         (strictHenselizationChartPoint hY ybar))) =
       (strictHenselizationChartPoint hY ybar).hom default := by
-    rw [← geometricPointToStrictHenselization_base_default, ← Scheme.Hom.comp_apply,
+    rw [← geometricPointToStrictHenselization_base_default, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
       geometricPointToStrictHenselization_comp]
   rw [pointsToScheme_pointsMap_yoneda, pointsToScheme_strictHenselizationClosedPoint]
   exact key.trans (pointsToScheme_class_eq B S hS (strictHenselizationNbhd hY ybar).chart.obj.left
@@ -123,13 +125,13 @@ theorem ImpurityDiagram.exists_isRelativeWeaklyAssociatedPoint_of_iso
     {P : PrePureSituation.{u, u} B S hS} (D : ImpurityDiagram P) (hD : D.IsImpurity)
     {T' : BigFppfOver B S hS} (e : D.T ≅ T') (g' : yoneda.obj T' ⟶ P.Y)
     (hg : D.g = yoneda.map e.hom ≫ g') :
-    ∃ ξ : points B S hS (pullback g' P.f),
+    ∃ ξ : points B S hS (Limits.pullback g' P.f),
       IsRelativeWeaklyAssociatedPoint B S hS (P.baseChangeToBase T' g')
           (P.baseChangeModule T' g') ξ ∧
         pointsMap B S hS (yoneda.obj D.T) (yoneda.map e.hom) D.t ∉
-          pointsMap B S hS (pullback g' P.f) (pullback.fst g' P.f) '' closure {ξ} := by
+          pointsMap B S hS (Limits.pullback g' P.f) (pullback.fst g' P.f) '' closure {ξ} := by
   rw [ImpurityDiagram.isImpurity_iff] at hD
-  let φ : pullback D.g P.f ⟶ pullback g' P.f :=
+  let φ : Limits.pullback D.g P.f ⟶ Limits.pullback g' P.f :=
     pullback.map D.g P.f g' P.f (yoneda.map e.hom) (𝟙 P.X) (𝟙 P.Y)
       (by rw [Category.comp_id, hg]) (by rw [Category.comp_id, Category.id_comp])
   have hφfst : φ ≫ pullback.fst g' P.f = pullback.fst D.g P.f ≫ yoneda.map e.hom :=
@@ -215,3 +217,4 @@ theorem hasImpurityOverStrictHenselization_iff_hasRelativeAssociatedPointAvoidin
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -85,11 +85,12 @@ itself is smooth over `Z`, is `AlgebraicGeometry.universalSyntomicOpen_smooth`.
 * [Stacks Project, Tag 00DV](https://stacks.math.columbia.edu/tag/00DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A finite syntomic algebra whose spectrum is semilocal is a relative global complete
 intersection: the conormal module of a presentation is finite flat of rank the number of
@@ -108,7 +109,7 @@ theorem Algebra.IsRelativeGlobalCompleteIntersection.of_finite_syntomic
     (NaiveCotangent.hasTorAmplitude_tfae_syntomic C B (Algebra.Syntomic C B) (by simp)
       (RingHom.IsLocalCompleteIntersection (algebraMap C B)) (by simp)).mp
       ‹Algebra.Syntomic C B›
-  obtain ⟨hfin, hproj⟩ := P.cotangent_finite_projective_of_isLocalCompleteIntersection hlci
+  obtain ⟨hfin, hproj⟩ := (Generators.cotangent_finite_projective_of_isLocalCompleteIntersection P hlci)
   have : Module.Finite B P.toExtension.Cotangent := hfin
   have : Module.Projective B P.toExtension.Cotangent := hproj
   have : Module.Flat B P.toExtension.Cotangent := Module.Flat.of_projective
@@ -376,7 +377,7 @@ private theorem Algebra.exists_finite_syntomic_lift_of_square_presentation
     have := hfin
     let Pr : Algebra.Presentation C' (MvPolynomial (Fin n) C' ⧸ Ideal.span (Set.range g'))
       (Fin n) (Fin n) := Algebra.Presentation.naive
-    have hPr : Pr.IsRelativeGlobalCompleteIntersection := by
+    have hPr : (Presentation.IsRelativeGlobalCompleteIntersection Pr) := by
       refine ⟨fun p _ hnt => ?_⟩
       have := hnt
       rw [Algebra.QuasiFinite.ringKrullDim_fiber_eq_zero p]
@@ -417,3 +418,4 @@ theorem Algebra.exists_finite_syntomic_section_lift
     hker hsecev
 
 end
+end Stacks

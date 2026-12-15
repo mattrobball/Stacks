@@ -63,6 +63,7 @@ a pullback of affine schemes, and that is how `isOpenImmersion_incU'` is proved.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -71,13 +72,14 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A Cartesian affine-open chart for a base-change square of schemes.** This is the
 quadruple `U, V, V', U'` of Stacks 0DJ8 (2): affine opens `U ⊆ X` and `V' ⊆ S'` both mapping
 into an affine open `V ⊆ S`, together with `U' = V' ×_V U`, the last expressed by the pushout
 square of coordinate rings. -/
 @[stacks 0DJ8 "the Cartesian affine-open chart quantified over in (2) and (3)"]
-public structure BaseChangeChart {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+public structure BaseChangeChart {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X) where
   /-- The coordinate ring `𝒪_S(V)` of the affine open `V ⊆ S`. -/
   R : CommRingCat.{u}
@@ -88,19 +90,19 @@ public structure BaseChangeChart {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' 
   /-- The coordinate ring `𝒪_{X'}(U')` of `U' = V' ×_V U`. -/
   A' : CommRingCat.{u}
   /-- The affine open `V ⊆ S`. -/
-  incV : Spec R ⟶ S
+  incV : AlgebraicGeometry.Spec R ⟶ S
   /-- The affine open `U ⊆ X`. -/
-  incU : Spec A ⟶ X
+  incU : AlgebraicGeometry.Spec A ⟶ X
   /-- The affine open `V' ⊆ S'`. -/
-  incV' : Spec R' ⟶ S'
+  incV' : AlgebraicGeometry.Spec R' ⟶ S'
   /-- The open `U' = V' ×_V U` of `X'`. -/
-  incU' : Spec A' ⟶ X'
+  incU' : AlgebraicGeometry.Spec A' ⟶ X'
   /-- `V` is an open of `S`. -/
-  isOpenImmersion_incV : IsOpenImmersion incV
+  isOpenImmersion_incV : AlgebraicGeometry.IsOpenImmersion incV
   /-- `U` is an open of `X`. -/
-  isOpenImmersion_incU : IsOpenImmersion incU
+  isOpenImmersion_incU : AlgebraicGeometry.IsOpenImmersion incU
   /-- `V'` is an open of `S'`. -/
-  isOpenImmersion_incV' : IsOpenImmersion incV'
+  isOpenImmersion_incV' : AlgebraicGeometry.IsOpenImmersion incV'
   /-- The map `𝒪_S(V) → 𝒪_X(U)` induced by `f(U) ⊆ V`. -/
   a : R ⟶ A
   /-- The map `𝒪_S(V) → 𝒪_{S'}(V')` induced by `g(V') ⊆ V`. -/
@@ -110,28 +112,28 @@ public structure BaseChangeChart {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' 
   /-- The map `𝒪_{S'}(V') → 𝒪_{X'}(U')`. -/
   d : R' ⟶ A'
   /-- `U` maps into `V`. -/
-  wU : incU ≫ f = Spec.map a ≫ incV
+  wU : incU ≫ f = AlgebraicGeometry.Spec.map a ≫ incV
   /-- `V'` maps into `V`. -/
-  wV' : incV' ≫ g = Spec.map b ≫ incV
+  wV' : incV' ≫ g = AlgebraicGeometry.Spec.map b ≫ incV
   /-- `U'` maps into `U`. -/
-  wU'U : incU' ≫ g' = Spec.map c ≫ incU
+  wU'U : incU' ≫ g' = AlgebraicGeometry.Spec.map c ≫ incU
   /-- `U'` maps into `V'`. -/
-  wU'V' : incU' ≫ f' = Spec.map d ≫ incV'
+  wU'V' : incU' ≫ f' = AlgebraicGeometry.Spec.map d ≫ incV'
   /-- `U' = V' ×_V U`, i.e. `𝒪_{X'}(U') = 𝒪_X(U) ⊗_{𝒪_S(V)} 𝒪_{S'}(V')`. -/
   isPushout : IsPushout a b c d
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'}
   {g' : X' ⟶ X}
 
 /-- Restricting from `X` to `U'` through `U` agrees with restricting through `X'`, at the level
 of morphisms of ringed spaces. This is `wU'U` in the form the derived pullback consumes. -/
 public theorem wU'U_toShHom (ch : BaseChangeChart f g f' g') :
-    (Spec.map ch.c).toLRSHom.toShHom ≫ ch.incU.toLRSHom.toShHom =
+    (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom ≫ ch.incU.toLRSHom.toShHom =
       ch.incU'.toLRSHom.toShHom ≫ g'.toLRSHom.toShHom := by
-  simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
-    congrArg (fun k : Spec ch.A' ⟶ X => k.toLRSHom.toShHom) ch.wU'U.symm
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
+    congrArg (fun k : AlgebraicGeometry.Spec ch.A' ⟶ X => k.toLRSHom.toShHom) ch.wU'U.symm
 
 /-- The ring square of a chart, as a square of ring homomorphisms. -/
 public theorem isPushout_hom (ch : BaseChangeChart f g f' g') :
@@ -144,13 +146,13 @@ morphism uniquely, and it is then automatically an open immersion, being the bas
 `U ⊆ X` and `V' ⊆ S'` over `V ⊆ S`. -/
 @[stacks 0DJ8 "the U' of a chart is an open of X'"]
 public theorem isOpenImmersion_incU' (sq : IsPullback g' f' f g)
-    (ch : BaseChangeChart f g f' g') : IsOpenImmersion ch.incU' := by
-  let inner := isPullback_SpecMap_of_isPushout ch.a ch.b ch.c ch.d ch.isPushout
-  let q := pullback.map (Spec.map ch.a) (Spec.map ch.b) f g
+    (ch : BaseChangeChart f g f' g') : AlgebraicGeometry.IsOpenImmersion ch.incU' := by
+  let inner := AlgebraicGeometry.isPullback_SpecMap_of_isPushout ch.a ch.b ch.c ch.d ch.isPushout
+  let q := pullback.map (AlgebraicGeometry.Spec.map ch.a) (AlgebraicGeometry.Spec.map ch.b) f g
     ch.incU ch.incV' ch.incV ch.wU.symm ch.wV'.symm
-  have : IsOpenImmersion ch.incU := ch.isOpenImmersion_incU
-  have : IsOpenImmersion ch.incV := ch.isOpenImmersion_incV
-  have : IsOpenImmersion ch.incV' := ch.isOpenImmersion_incV'
+  have : AlgebraicGeometry.IsOpenImmersion ch.incU := ch.isOpenImmersion_incU
+  have : AlgebraicGeometry.IsOpenImmersion ch.incV := ch.isOpenImmersion_incV
+  have : AlgebraicGeometry.IsOpenImmersion ch.incV' := ch.isOpenImmersion_incV'
   have he : ch.incU' = inner.isoPullback.hom ≫ q ≫ sq.isoPullback.inv := by
     apply sq.hom_ext
     · simp only [Category.assoc, sq.isoPullback_inv_fst]
@@ -176,7 +178,7 @@ public theorem isOpenImmersion_incU' (sq : IsPullback g' f' f g)
 @[stacks 0DJ8 "the chart on a triple of affine opens"]
 public def ofAffineOpens (sq : IsPullback g' f' f g)
     (U : X.Opens) (V : S.Opens) (V' : S'.Opens)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hV' : IsAffineOpen V')
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hV' : AlgebraicGeometry.IsAffineOpen V')
     (hUV : U ≤ f ⁻¹ᵁ V) (hV'V : V' ≤ g ⁻¹ᵁ V) : BaseChangeChart f g f' g' := by
   let R : CommRingCat := CommRingCat.of Γ(S, V)
   let A : CommRingCat := CommRingCat.of Γ(X, U)
@@ -188,18 +190,18 @@ public def ofAffineOpens (sq : IsPullback g' f' f g)
   let A' : CommRingCat := CommRingCat.of (Γ(X, U) ⊗[Γ(S, V)] Γ(S', V'))
   let c : A ⟶ A' := CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom
   let d : R' ⟶ A' := CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom
-  let incU : Spec A ⟶ X := hU.fromSpec
-  let incV : Spec R ⟶ S := hV.fromSpec
-  let incV' : Spec R' ⟶ S' := hV'.fromSpec
-  let α := Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U)))
-  let β := Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V')))
-  let e := pullbackSpecIso Γ(S, V) Γ(X, U) Γ(S', V')
-  have hefst : e.inv ≫ pullback.fst α β = Spec.map c :=
-    pullbackSpecIso_inv_fst Γ(S, V) Γ(X, U) Γ(S', V')
-  have hesnd : e.inv ≫ pullback.snd α β = Spec.map d :=
-    pullbackSpecIso_inv_snd Γ(S, V) Γ(X, U) Γ(S', V')
-  have hwU : α ≫ incV = incU ≫ f := IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
-  have hwV' : β ≫ incV = incV' ≫ g := IsAffineOpen.SpecMap_appLE_fromSpec g hV hV' hV'V
+  let incU : AlgebraicGeometry.Spec A ⟶ X := hU.fromSpec
+  let incV : AlgebraicGeometry.Spec R ⟶ S := hV.fromSpec
+  let incV' : AlgebraicGeometry.Spec R' ⟶ S' := hV'.fromSpec
+  let α := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U)))
+  let β := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V')))
+  let e := AlgebraicGeometry.pullbackSpecIso Γ(S, V) Γ(X, U) Γ(S', V')
+  have hefst : e.inv ≫ pullback.fst α β = AlgebraicGeometry.Spec.map c :=
+    AlgebraicGeometry.pullbackSpecIso_inv_fst Γ(S, V) Γ(X, U) Γ(S', V')
+  have hesnd : e.inv ≫ pullback.snd α β = AlgebraicGeometry.Spec.map d :=
+    AlgebraicGeometry.pullbackSpecIso_inv_snd Γ(S, V) Γ(X, U) Γ(S', V')
+  have hwU : α ≫ incV = incU ≫ f := AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
+  have hwV' : β ≫ incV = incV' ≫ g := AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec g hV hV' hV'V
   let q : pullback α β ⟶ pullback f g := pullback.map α β f g incU incV' incV hwU hwV'
   have hqf : q ≫ pullback.fst f g = pullback.fst α β ≫ incU := by
     dsimp only [q, pullback.map]
@@ -207,24 +209,24 @@ public def ofAffineOpens (sq : IsPullback g' f' f g)
   have hqg : q ≫ pullback.snd f g = pullback.snd α β ≫ incV' := by
     dsimp only [q, pullback.map]
     rw [pullback.lift_snd]
-  let incU' : Spec A' ⟶ X' := e.inv ≫ q ≫ sq.isoPullback.inv
+  let incU' : AlgebraicGeometry.Spec A' ⟶ X' := e.inv ≫ q ≫ sq.isoPullback.inv
   refine ⟨R, A, R', A', incV, incU, incV', incU', hV.isOpenImmersion_fromSpec,
     hU.isOpenImmersion_fromSpec, hV'.isOpenImmersion_fromSpec, a, b, c, d,
     ?_, ?_, ?_, ?_, ?_⟩
-  · exact (IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV).symm
-  · exact (IsAffineOpen.SpecMap_appLE_fromSpec g hV hV' hV'V).symm
+  · exact (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV).symm
+  · exact (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec g hV hV' hV'V).symm
   · dsimp only [incU']
     calc
       e.inv ≫ q ≫ sq.isoPullback.inv ≫ g' = e.inv ≫ q ≫ pullback.fst f g := by
         simp [sq.isoPullback_inv_fst]
       _ = e.inv ≫ pullback.fst α β ≫ incU := by rw [hqf]
-      _ = Spec.map c ≫ incU := by rw [← Category.assoc, hefst]
+      _ = AlgebraicGeometry.Spec.map c ≫ incU := by rw [← Category.assoc, hefst]
   · dsimp only [incU']
     calc
       e.inv ≫ q ≫ sq.isoPullback.inv ≫ f' = e.inv ≫ q ≫ pullback.snd f g := by
         simp [sq.isoPullback_inv_snd]
       _ = e.inv ≫ pullback.snd α β ≫ incV' := by rw [hqg]
-      _ = Spec.map d ≫ incV' := by rw [← Category.assoc, hesnd]
+      _ = AlgebraicGeometry.Spec.map d ≫ incV' := by rw [← Category.assoc, hesnd]
   · exact CommRingCat.isPushout_tensorProduct Γ(S, V) Γ(X, U) Γ(S', V')
 
 end BaseChangeChart
@@ -236,71 +238,71 @@ because `x'` corresponds to a point of `U ×_V V'` under the cartesian square.
 
 This is the covering input to the step (2) ⟹ (3) of Stacks 0DJ8. -/
 @[stacks 0DJ8 "every point of X' lies in the U' of a chart, the covering input to (2) ⟹ (3)"]
-public theorem exists_baseChangeChart_covering {X X' S S' : Scheme.{u}} {f : X ⟶ S}
+public theorem exists_baseChangeChart_covering {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g) (x' : X') :
-    ∃ ch : BaseChangeChart f g f' g', ∃ y : Spec ch.A', ch.incU' y = x' := by
-  obtain ⟨V, hV, hsV, -⟩ := exists_isAffineOpen_mem_and_subset
+    ∃ ch : BaseChangeChart f g f' g', ∃ y : AlgebraicGeometry.Spec ch.A', ch.incU' y = x' := by
+  obtain ⟨V, hV, hsV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := S) (x := f (g' x')) (U := ⊤) (by simp)
-  obtain ⟨U, hU, hxU, hUV⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hxU, hUV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := X) (x := g' x') (U := f ⁻¹ᵁ V) (by simpa using hsV)
   have hsq : f (g' x') = g (f' x') := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : X' ⟶ S => k x') sq.w
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : X' ⟶ S => k x') sq.w
   have hs'V : f' x' ∈ g ⁻¹ᵁ V := by
     change g (f' x') ∈ V
     rw [← hsq]
     exact hsV
-  obtain ⟨V', hV', hs'V', hV'V⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V', hV', hs'V', hV'V⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := S') (x := f' x') (U := g ⁻¹ᵁ V) hs'V
   let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   let _ : Algebra Γ(S, V) Γ(S', V') := (g.appLE V V' hV'V).hom.toAlgebra
-  let incU : Spec (CommRingCat.of Γ(X, U)) ⟶ X := hU.fromSpec
-  let incV : Spec (CommRingCat.of Γ(S, V)) ⟶ S := hV.fromSpec
-  let incV' : Spec (CommRingCat.of Γ(S', V')) ⟶ S' := hV'.fromSpec
-  have hα : Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U))) =
-      Spec.map (f.appLE V U hUV) := by
-    apply congrArg Spec.map
+  let incU : AlgebraicGeometry.Spec (CommRingCat.of Γ(X, U)) ⟶ X := hU.fromSpec
+  let incV : AlgebraicGeometry.Spec (CommRingCat.of Γ(S, V)) ⟶ S := hV.fromSpec
+  let incV' : AlgebraicGeometry.Spec (CommRingCat.of Γ(S', V')) ⟶ S' := hV'.fromSpec
+  have hα : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U))) =
+      AlgebraicGeometry.Spec.map (f.appLE V U hUV) := by
+    apply congrArg AlgebraicGeometry.Spec.map
     exact CommRingCat.hom_ext rfl
-  have hβ : Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V'))) =
-      Spec.map (g.appLE V V' hV'V) := by
-    apply congrArg Spec.map
+  have hβ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V'))) =
+      AlgebraicGeometry.Spec.map (g.appLE V V' hV'V) := by
+    apply congrArg AlgebraicGeometry.Spec.map
     exact CommRingCat.hom_ext rfl
   let e := AlgebraicGeometry.pullbackSpecIso (Γ(S, V) : Type u)
     (Γ(X, U) : Type u) (Γ(S', V') : Type u)
-  have hwU : Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U))) ≫ incV =
+  have hwU : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U))) ≫ incV =
       incU ≫ f := by
     rw [hα]
-    exact IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
-  have hwV' : Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V'))) ≫ incV =
+    exact AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
+  have hwV' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V'))) ≫ incV =
       incV' ≫ g := by
     rw [hβ]
-    exact IsAffineOpen.SpecMap_appLE_fromSpec g hV hV' hV'V
+    exact AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec g hV hV' hV'V
   let q := pullback.map
-    (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U))))
-    (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V')))) f g
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V')))) f g
     incU incV' incV hwU hwV'
   let ch := BaseChangeChart.ofAffineOpens sq U V V' hU hV hV' hUV hV'V
-  have : IsOpenImmersion ch.incU := ch.isOpenImmersion_incU
-  have : IsOpenImmersion ch.incV := ch.isOpenImmersion_incV
-  have : IsOpenImmersion ch.incV' := ch.isOpenImmersion_incV'
+  have : AlgebraicGeometry.IsOpenImmersion ch.incU := ch.isOpenImmersion_incU
+  have : AlgebraicGeometry.IsOpenImmersion ch.incV := ch.isOpenImmersion_incV
+  have : AlgebraicGeometry.IsOpenImmersion ch.incV' := ch.isOpenImmersion_incV'
   let z := sq.isoPullback.hom x'
   have hz1 : pullback.fst f g z ∈ Set.range ch.incU := by
     change pullback.fst f g (sq.isoPullback.hom x') ∈ Set.range ch.incU
-    rw [← Scheme.Hom.comp_apply, sq.isoPullback_hom_fst]
-    rw [← Scheme.Hom.coe_opensRange]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sq.isoPullback_hom_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange]
     change g' x' ∈ ↑(hU.fromSpec.opensRange)
     rw [hU.opensRange_fromSpec]
     exact hxU
   have hz2 : pullback.snd f g z ∈ Set.range ch.incV' := by
     change pullback.snd f g (sq.isoPullback.hom x') ∈ Set.range ch.incV'
-    rw [← Scheme.Hom.comp_apply, sq.isoPullback_hom_snd]
-    rw [← Scheme.Hom.coe_opensRange]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sq.isoPullback_hom_snd]
+    rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange]
     change f' x' ∈ ↑(hV'.fromSpec.opensRange)
     rw [hV'.opensRange_fromSpec]
     exact hs'V'
   have hz : z ∈ Set.range q := by
-    rw [Scheme.Pullback.range_map
-      (f := Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U))))
-      (g := Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V'))))
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map
+      (f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(X, U))))
+      (g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) Γ(S', V'))))
       f g incU incV' incV hwU hwV']
     exact ⟨hz1, hz2⟩
   obtain ⟨w, hw⟩ := hz
@@ -308,11 +310,11 @@ public theorem exists_baseChangeChart_covering {X X' S S' : Scheme.{u}} {f : X �
   change sq.isoPullback.inv (q (e.inv (e.hom w))) = x'
   have he : e.inv (e.hom w) = w := by
     have h := congrArg (fun k => k w) e.hom_inv_id
-    rw [Scheme.Hom.comp_apply] at h
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     exact h.trans (by rfl)
   have hs : sq.isoPullback.inv (sq.isoPullback.hom x') = x' := by
     have h := congrArg (fun k => k x') sq.isoPullback.hom_inv_id
-    rw [Scheme.Hom.comp_apply] at h
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     exact h.trans (by rfl)
   rw [he, hw]
   exact hs
@@ -325,11 +327,11 @@ The property is left abstract because this step uses nothing about it. Reading `
 "the comparison map of `ch` is an isomorphism" turns this into the implication (2) ⟹ (3) of
 the source, which is the only use intended. -/
 @[stacks 0DJ8 "(2) ⟹ (3), for an arbitrary property of charts"]
-public theorem exists_coveringFamily_of_forall_baseChangeChart {X X' S S' : Scheme.{u}}
+public theorem exists_coveringFamily_of_forall_baseChangeChart {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g)
     (P : BaseChangeChart f g f' g' → Prop) (h : ∀ ch : BaseChangeChart f g f' g', P ch) :
     ∃ 𝒞 : Set (BaseChangeChart f g f' g'), (∀ ch ∈ 𝒞, P ch) ∧
-      ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : Spec ch.A', ch.incU' y = x' := by
+      ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : AlgebraicGeometry.Spec ch.A', ch.incU' y = x' := by
   refine ⟨Set.univ, fun ch _ => h ch, fun x' => ?_⟩
   obtain ⟨ch, y, hy⟩ := exists_baseChangeChart_covering sq x'
   exact ⟨ch, Set.mem_univ _, y, hy⟩
@@ -337,3 +339,4 @@ public theorem exists_coveringFamily_of_forall_baseChangeChart {X X' S S' : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

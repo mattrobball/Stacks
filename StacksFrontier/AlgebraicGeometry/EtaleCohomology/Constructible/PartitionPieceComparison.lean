@@ -48,13 +48,15 @@ fields of `AlgebraicGeometry.ConstructibleStratification`.
 * [Stacks Project, Tag 0F2L](https://stacks.math.columbia.edu/tag/0F2L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology TopologicalSpace
+open _root_.CategoryTheory Topology TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
@@ -93,7 +95,7 @@ theorem map_partitionInclusion_partitionComparison
     B.inclusion.map (partitionInclusion B X T₀ hT₀)
         (B.inclusion.map (partitionComparison B X T₁ T₀ hT₁ hT₀ hsub) x) =
       B.inclusion.map (partitionInclusion B X T₁ hT₁) x := by
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, partitionComparison_inclusion]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, partitionComparison_inclusion]
 
 /-- The comparison morphism along the identity inclusion is the identity. -/
 @[simp]
@@ -115,7 +117,7 @@ theorem partitionComparison_comp (T₂ : Set X.obj) (hT₂ : IsLocallyClosed T�
 
 /-- **The comparison morphism of pieces is an immersion.** -/
 instance isImmersion_partitionComparison :
-    IsImmersion (B.inclusion.map (partitionComparison B X T₁ T₀ hT₁ hT₀ hsub)) := by
+    AlgebraicGeometry.IsImmersion (B.inclusion.map (partitionComparison B X T₁ T₀ hT₁ hT₀ hsub)) := by
   rw [map_partitionComparison]
   exact isImmersion_reducedInducedComparison T₁ T₀ hT₁ hT₀ hsub
 
@@ -132,3 +134,4 @@ end ConstructibleStratification
 end AlgebraicGeometry
 
 end
+end Stacks

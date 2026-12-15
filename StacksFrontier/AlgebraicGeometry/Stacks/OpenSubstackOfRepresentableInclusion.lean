@@ -30,15 +30,17 @@ In the namespace `AlgebraicGeometry.Stack`:
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A strictly full subcategory of an algebraic stack whose inclusion is representable by
 algebraic spaces is an algebraic stack.** -/
@@ -66,3 +68,4 @@ theorem exists_openSubstack_of_isOpenImmersion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

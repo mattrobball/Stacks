@@ -41,31 +41,31 @@ the induced proper morphism, and `ξ ∈ A^p(W ⟶ S)` a central class capping `
 `[W]_{1-p}`. Then the cycle `∑_j [y_j]` is the image under the canonical map of Stacks 0FC5 of a
 central class, namely `g_* ∘ ξ` (Stacks 0EPK). -/
 theorem exists_cycle_mem_central_of_sigma {J : Type u} (y : J → X)
-    [IsProper (Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι)]
+    [IsProper (Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι)]
     (hδ : ∀ j, relativeDimension C.dimensionFunction sX (y j) = 1 - p)
     (ξ : BivariantClass C (gysinSystemOfInvertible C)
-      ((Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (𝟙 C.S)
-      ((Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (Category.comp_id _) p)
+      ((Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (𝟙 C.S)
+      ((Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (Category.comp_id _) p)
     (hξc : IsCentralOverBase C (gysinSystemOfInvertible C)
-      ((Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) p ξ)
+      ((Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) p ξ)
     (hξ : bivariantCapBaseFundamentalClass C (gysinSystemOfInvertible C)
-        ((Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) p ξ =
+        ((Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) p ξ =
       fundamentalChowClass C
-        ((Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (1 - p)) :
+        ((Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) ≫ sX) (1 - p)) :
     ∃ P : CycleGroup C sX (1 - p),
       QuotientAddGroup.mk' (rationalEquivalences C sX (1 - p)) P ∈
           (centralOverBaseSubgroup C (gysinSystemOfInvertible C) sX p).map
             (bivariantCapBaseFundamentalClass C (gysinSystemOfInvertible C) sX p) ∧
         ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
-  have _ : ∀ j, IsIntegral (integralComponentAt (y j)).subscheme := fun j ↦
+  have _ : ∀ j, AlgebraicGeometry.IsIntegral (integralComponentAt (y j)).subscheme := fun j ↦
     isIntegral_integralComponentAt _
   have hπ : ∀ j, (integralComponentAt (y j)).subschemeι.base
       (genericPoint (integralComponentAt (y j)).subscheme) = y j := fun j ↦
     genericPointOf_integralComponentAt _
-  refine ⟨properPushforward C _ sX (Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι)
+  refine ⟨properPushforward C _ sX (Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι)
     rfl (1 - p) (fundamentalCycle C _ (1 - p)),
     ⟨bivariantProperPushforwardOfInvertible C _ sX (𝟙 C.S)
-      (Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) sX rfl (Category.comp_id sX)
+      (Limits.Sigma.desc fun j ↦ (integralComponentAt (y j)).subschemeι) sX rfl (Category.comp_id sX)
       p ξ, fun _ _ sZ _ w _ q c' ↦ ?_, ?_⟩,
     fun x ↦ properPushforward_fundamentalCycle_sigma_apply C sX _ _ y hπ (1 - p) hδ x⟩
   · exact bivariantCommuteOverBase_of_isBivariantProperPushforward C _ sX sZ w _
@@ -108,20 +108,20 @@ theorem exists_cycle_mem_central_of_mem_genericPoints_of_dimensionFunction_eq_on
   obtain ⟨r, rfl⟩ : ∃ r : ℕ, p = -(r : ℤ) := ⟨(-p).toNat, by omega⟩
   set Zs := fun j ↦ (integralComponentAt (y j)).subscheme with hZs
   set v : ∀ j, Zs j ⟶ X := fun j ↦ (integralComponentAt (y j)).subschemeι with hv
-  have _ : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+  have _ : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
   have hflat : ∀ j, Flat (v j ≫ sX) := fun j ↦ by
     have _ := isIntegral_integralComponentAt (y j)
     refine hS.flat_of_mem_genericPoints _ ?_
     rw [Scheme.Hom.comp_apply, subschemeι_genericPoint_integralComponentAt]
     exact hgen j
-  have hdesc : Sigma.desc v ≫ sX = Sigma.desc fun j ↦ v j ≫ sX := by
+  have hdesc : Limits.Sigma.desc v ≫ sX = Limits.Sigma.desc fun j ↦ v j ≫ sX := by
     refine Sigma.hom_ext _ _ fun j ↦ ?_
     simp
-  have _ : Flat (Sigma.desc v ≫ sX) := by
+  have _ : Flat (Limits.Sigma.desc v ≫ sX) := by
     have := hflat
     rw [hdesc]
     infer_instance
-  have hr : AlgebraicGeometry.RelativeDimension (Sigma.desc v ≫ sX) r := by
+  have hr : AlgebraicGeometry.RelativeDimension (Limits.Sigma.desc v ≫ sX) r := by
     refine AlgebraicGeometry.RelativeDimension.of_sigmaι_comp Zs _ fun j ↦ ?_
     have _ := hflat j
     have h := hS.relativeDimension_integralComponentAt_comp sX (y j) (hgen j)
@@ -131,14 +131,14 @@ theorem exists_cycle_mem_central_of_mem_genericPoints_of_dimensionFunction_eq_on
       omega
     rw [e] at h
     exact AlgebraicGeometry.RelativeDimension.of_eq (Sigma.ι_comp_desc_assoc _ _ _).symm h
-  have hφ : IsBivariantFlatPullback C (gysinSystemOfInvertible C) (Sigma.desc v ≫ sX) (𝟙 C.S)
-      (Sigma.desc v ≫ sX) (Category.comp_id _) r hr (flatPullbackDescends C)
-      (flatPullbackBivariantClassOfInvertible C (Sigma.desc v ≫ sX) (𝟙 C.S) (Sigma.desc v ≫ sX)
+  have hφ : IsBivariantFlatPullback C (gysinSystemOfInvertible C) (Limits.Sigma.desc v ≫ sX) (𝟙 C.S)
+      (Limits.Sigma.desc v ≫ sX) (Category.comp_id _) r hr (flatPullbackDescends C)
+      (flatPullbackBivariantClassOfInvertible C (Limits.Sigma.desc v ≫ sX) (𝟙 C.S) (Limits.Sigma.desc v ≫ sX)
         (Category.comp_id _) r hr) :=
-    isBivariantFlatPullback_flatPullbackBivariantClassOfInvertible C (Sigma.desc v ≫ sX)
-      (𝟙 C.S) (Sigma.desc v ≫ sX) (Category.comp_id _) r hr
+    isBivariantFlatPullback_flatPullbackBivariantClassOfInvertible C (Limits.Sigma.desc v ≫ sX)
+      (𝟙 C.S) (Limits.Sigma.desc v ≫ sX) (Category.comp_id _) r hr
   exact exists_cycle_mem_central_of_sigma C sX (-(r : ℤ)) y hδ
-    (flatPullbackBivariantClassOfInvertible C (Sigma.desc v ≫ sX) (𝟙 C.S) (Sigma.desc v ≫ sX)
+    (flatPullbackBivariantClassOfInvertible C (Limits.Sigma.desc v ≫ sX) (𝟙 C.S) (Limits.Sigma.desc v ≫ sX)
         (Category.comp_id _) r hr)
     (IsChowOperationClassOverBase.flat _ r hr _
       (isFlatPullbackOverBase_flatPullbackBivariantClass C _ _ r hr _ hφ)).isCentralOverBase
@@ -187,11 +187,11 @@ theorem exists_cycle_mem_central_of_notMem_genericPoints (hS : IsDedekindChowBas
         ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
   set Zs := fun j ↦ (integralComponentAt (y j)).subscheme with hZs
   set v : ∀ j, Zs j ⟶ X := fun j ↦ (integralComponentAt (y j)).subschemeι with hv
-  have _ : ∀ j, IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
-  have _ : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+  have _ : ∀ j, AlgebraicGeometry.IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
+  have _ : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
   have hπ : ∀ j, (v j).base (genericPoint (Zs j)) = y j := fun j ↦
     genericPointOf_integralComponentAt _
-  set sW := Sigma.desc v ≫ sX with hsW
+  set sW := Limits.Sigma.desc v ≫ sX with hsW
   -- the closed points and their neighbourhoods
   have hcl := fun j ↦ hS.exists_specializes_of_notMem_genericPoints (hgen j)
   choose hclosed t₀ hts hne using hcl
@@ -232,8 +232,8 @@ theorem exists_cycle_mem_central_of_notMem_genericPoints (hS : IsDedekindChowBas
       rw [schemeDeltaDimension_eq_genericPoint, relativeDimension_comp_closedImmersion]
       simpa using (hδj j).le
   have _ : ∀ j, IsProper (Sigma.ι Zs j) := fun j ↦ by
-    have : IsProper (Sigma.ι Zs j ≫ Sigma.desc v) := by rw [Sigma.ι_comp_desc]; infer_instance
-    exact IsProper.of_comp (Sigma.ι Zs j) (Sigma.desc v)
+    have : IsProper (Sigma.ι Zs j ≫ Limits.Sigma.desc v) := by rw [Sigma.ι_comp_desc]; infer_instance
+    exact IsProper.of_comp (Sigma.ι Zs j) (Limits.Sigma.desc v)
   choose e heop hecap using fun j ↦ exists_isChowOperationClassOverBase_cap_eq_of_closedPoint hS
     (hclosed j) (hts j) (hne j) (Sigma.ι Zs j ≫ sW) (hpt j) p (hδj j)
   set d : J → BivariantClass C (gysinSystemOfInvertible C) sW (𝟙 C.S) sW (Category.comp_id sW) p :=
@@ -284,7 +284,7 @@ theorem exists_cycle_mem_central_of_notMem_genericPoints (hS : IsDedekindChowBas
     rw [Scheme.Opens.opensRange_ι, opensRange_pieceImmersion]
   -- the classes on the pieces, on fundamental classes of integral opens
   have hc : ∀ j {V' : Scheme.{u}} (t : V' ⟶ (V j : Scheme.{u})) [IsOpenImmersion t]
-      [LocallyOfFiniteType t] [IsIntegral V'] (x x' : V')
+      [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral V'] (x x' : V')
       (_hx : (V j).ι.base (t.base x) = sX.base (y j)) (_hx' : (V j).ι.base (t.base x') = t₀ j),
       (c j).cap t 1 (fundamentalChowClass C (t ≫ ((V j).ι ≫ 𝟙 C.S)) 1) =
         fundamentalChowClass C (pullback.fst (pieceMap sW UX V (fun j ↦ j) ha j) t ≫
@@ -348,7 +348,7 @@ theorem exists_cycle_mem_central_of_notMem_genericPoints (hS : IsDedekindChowBas
       delta Scheme.Hom.resLE; infer_instance
     have _ := hVint j
     have _ : Nonempty ((𝟙 C.S) ⁻¹ᵁ V j : Scheme.{u}) := ⟨⟨_, hsV j⟩⟩
-    have _ : IsIntegral ((𝟙 C.S) ⁻¹ᵁ V j : Scheme.{u}) :=
+    have _ : AlgebraicGeometry.IsIntegral ((𝟙 C.S) ⁻¹ᵁ V j : Scheme.{u}) :=
       isIntegral_of_isOpenImmersion (Scheme.Hom.resLE (𝟙 C.S) (V j) ((𝟙 C.S) ⁻¹ᵁ V j) le_rfl)
     have hx : sX.base (y j) ∈ (𝟙 C.S) ⁻¹ᵁ V j := hsV j
     have hx' : t₀ j ∈ (𝟙 C.S) ⁻¹ᵁ V j := (hts j).mem_open (V j).isOpen (hsV j)

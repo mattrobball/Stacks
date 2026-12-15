@@ -47,13 +47,15 @@ the vanishing on `X₀`, hence on `X`.
 * [Stacks Project, Tag 03SI](https://stacks.math.columbia.edu/tag/03SI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -69,7 +71,7 @@ theorem subsingleton_primeSpectrum_of_ringKrullDim_eq_zero (A : Type*) [CommRing
 /-- Over a base of dimension zero, `1 + 2 dim 𝒪_{X,x} ≤ d_X` for every point `x`. -/
 theorem one_add_two_mul_ringKrullDim_stalk_le_etaleCohomologyBound {X S : Scheme.{u}}
     (f : X ⟶ S) (hS : topologicalKrullDim S = 0) (x : X) :
-    (1 : WithBot ℕ∞) + 2 * ringKrullDim (X.presheaf.stalk x) ≤ f.etaleCohomologyBound := by
+    (1 : WithBot ℕ∞) + 2 * ringKrullDim (X.presheaf.stalk x) ≤ (Hom.etaleCohomologyBound f) := by
   let tr : WithBot ℕ∞ := letI := (f.residueFieldMap x).hom.toAlgebra
     (Cardinal.toENat (Algebra.trdeg (S.residueField (f.base x))
       (X.residueField x)) : WithBot ℕ∞)
@@ -85,7 +87,7 @@ theorem one_add_two_mul_ringKrullDim_stalk_le_etaleCohomologyBound {X S : Scheme
 
 /-- Over a base of dimension zero, `1 ≤ d_X`. -/
 theorem one_le_etaleCohomologyBound {X S : Scheme.{u}} (f : X ⟶ S)
-    (hS : topologicalKrullDim S = 0) : (1 : WithBot ℕ∞) ≤ f.etaleCohomologyBound := by
+    (hS : topologicalKrullDim S = 0) : (1 : WithBot ℕ∞) ≤ (Hom.etaleCohomologyBound f) := by
   change _ ≤ 1 + 2 * topologicalKrullDim S + _
   rw [hS, mul_zero, add_zero]
   exact le_add_of_nonneg_right le_sup_left
@@ -93,7 +95,7 @@ theorem one_le_etaleCohomologyBound {X S : Scheme.{u}} (f : X ⟶ S)
 /-- Over a base of dimension zero, if `d_X < p` then every local ring of `X` has dimension at
 most `(p - 2) / 2`. -/
 theorem ringKrullDim_stalk_le_of_etaleCohomologyBound_lt {X S : Scheme.{u}} (f : X ⟶ S)
-    (hS : topologicalKrullDim S = 0) {p : ℕ} (hp : f.etaleCohomologyBound < p) (x : X) :
+    (hS : topologicalKrullDim S = 0) {p : ℕ} (hp : (Hom.etaleCohomologyBound f) < p) (x : X) :
     ringKrullDim (X.presheaf.stalk x) ≤ ((p - 2) / 2 : ℕ) := by
   have hlt := lt_of_le_of_lt
     (one_add_two_mul_ringKrullDim_stalk_le_etaleCohomologyBound f hS x) hp
@@ -140,7 +142,7 @@ theorem subsingleton_H_of_ringKrullDim_eq_zero {S : Scheme.{u}} (A : Type u) [Co
     (e : S ≅ Spec (.of A)) (X : Scheme.{u}) (f : X ⟶ S) [LocallyOfFiniteType f]
     [CompactSpace X] (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology G) (p : ℕ)
-    (hp : f.etaleCohomologyBound < p) :
+    (hp : (Hom.etaleCohomologyBound f) < p) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} G p) := by
   set κ := IsLocalRing.ResidueField A
   have hpt : Subsingleton (Spec (.of A)) :=
@@ -153,7 +155,7 @@ theorem subsingleton_H_of_ringKrullDim_eq_zero {S : Scheme.{u}} (A : Type u) [Co
     have : Surjective ρ :=
       ⟨fun x => ⟨IsLocalRing.closedPoint κ, Subsingleton.elim _ _⟩⟩
     infer_instance
-  let X₀ := pullback f g
+  let X₀ := Limits.pullback f g
   let i : X₀ ⟶ X := pullback.fst f g
   have : UniversalHomeomorphism i :=
     Stacks.Etale.universalHomeomorphism_of_isClosedImmersion_of_surjective i
@@ -189,3 +191,4 @@ theorem subsingleton_H_of_ringKrullDim_eq_zero {S : Scheme.{u}} (A : Type u) [Co
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

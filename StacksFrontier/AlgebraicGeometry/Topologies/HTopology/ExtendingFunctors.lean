@@ -102,11 +102,13 @@ only on that sieve.
 * [Stacks Project, Tag 05LX](https://stacks.math.columbia.edu/tag/05LX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w u v
 
@@ -114,11 +116,11 @@ universe w u v
 
 /-- An h covering remains an h covering when each of its sources is replaced by an isomorphic
 scheme and each of its members is precomposed with that isomorphism. -/
-theorem IsHCovering.of_iso {T : Scheme.{u}} {I : Type v} {X X' : I → Scheme.{u}}
+theorem IsHCovering.of_iso {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X X' : I → AlgebraicGeometry.Scheme.{u}}
     {f : ∀ i, X i ⟶ T} {f' : ∀ i, X' i ⟶ T} (hf : IsHCovering X f)
     (e : ∀ i, X' i ≅ X i) (he : ∀ i, (e i).hom ≫ f i = f' i) :
     IsHCovering X' f' := by
-  have hlfp : ∀ i, LocallyOfFinitePresentation (f' i) := by
+  have hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f' i) := by
     intro i
     have := hf.1 i
     rw [← he i]
@@ -133,11 +135,11 @@ theorem IsHCovering.of_iso {T : Scheme.{u}} {I : Type v} {X X' : I → Scheme.{u
       h₀ := fun i ↦ (e i).inv
       w₀ := fun i ↦ (congrArg (fun k ↦ (e i).inv ≫ k) (he i).symm).trans
         (Iso.inv_hom_id_assoc (e i) (f i)) }
-  exact ⟨𝒰, h𝒰, ⟨s.comp (r.pullback₂ U.ι)⟩⟩
+  exact ⟨𝒰, h𝒰, ⟨s.comp ((CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := r) U.ι))⟩⟩
 
 namespace ExtendingFunctors
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### h coverings of `Sch/S` -/
 
@@ -156,7 +158,7 @@ theorem isPullback_left_pullback {X Y Z : Over S} (g : Z ⟶ X) (f : Y ⟶ X) :
 change of the underlying family of morphisms of schemes is. -/
 theorem isHCoveringOver_pullback_of_isHCovering {X : Over S} {ι : Type v} {Y : ι → Over S}
     (f : ∀ i, Y i ⟶ X) {Z : Over S} (g : Z ⟶ X)
-    (H : IsHCovering (fun i ↦ pullback (f i).left g.left)
+    (H : IsHCovering (fun i ↦ Limits.pullback (f i).left g.left)
       (fun i ↦ pullback.snd (f i).left g.left)) :
     IsHCoveringOver (fun i ↦ pullback.fst g (f i)) :=
   H.of_iso (fun i ↦ (isPullback_left_pullback g (f i)).flip.isoPullback)
@@ -167,7 +169,7 @@ covering of `Sch/S` along a morphism whose underlying morphism of schemes is an 
 an h covering: every affine open of the source maps onto an affine open of the target. -/
 theorem IsHCoveringOver.pullback_of_isOpenImmersion {X : Over S} {ι : Type v} {Y : ι → Over S}
     {f : ∀ i, Y i ⟶ X} (hf : IsHCoveringOver f) {Z : Over S} (g : Z ⟶ X)
-    [IsOpenImmersion g.left] :
+    [AlgebraicGeometry.IsOpenImmersion g.left] :
     IsHCoveringOver (fun i ↦ pullback.fst g (f i)) :=
   isHCoveringOver_pullback_of_isHCovering f g
     (isHCovering_pullback_of_forall_exists_isAffineOpen hf g.left fun U' hU' ↦
@@ -177,7 +179,7 @@ theorem IsHCoveringOver.pullback_of_isOpenImmersion {X : Over S} {ι : Type v} {
 
 /-- **Stacks 0ETY part (3) over an affine object of `Sch/S`.** The base change of an h covering of
 an affine object of `Sch/S` along an arbitrary morphism is an h covering. -/
-theorem IsHCoveringOver.pullback_of_isAffine {X : Over S} [IsAffine X.left] {ι : Type v}
+theorem IsHCoveringOver.pullback_of_isAffine {X : Over S} [AlgebraicGeometry.IsAffine X.left] {ι : Type v}
     {Y : ι → Over S} {f : ∀ i, Y i ⟶ X} (hf : IsHCoveringOver f) {Z : Over S} (g : Z ⟶ X) :
     IsHCoveringOver (fun i ↦ pullback.fst g (f i)) :=
   isHCoveringOver_pullback_of_isHCovering f g (isHCovering_pullback_of_isAffine hf g.left)
@@ -204,8 +206,8 @@ theorem isHCoveringOver_of_mem_coveringPrecoverage_fppf {X : Over S} {ι : Type 
     IsHCoveringOver f := by
   rw [ofArrows_mem_coveringPrecoverage_iff] at hf
   exact ⟨fun i ↦ (hf.2 i).2, IsPHCovering.of_mem_fppfPrecoverage _ _
-    ((Scheme.ofArrows_mem_precoverage_iff
-      (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr ⟨hf.1, hf.2⟩)⟩
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr ⟨hf.1, hf.2⟩)⟩
 
 /-- An h sheaf on a full subcategory of `Sch/S` is an fppf sheaf on it. -/
 theorem isCoveringSheafOnSubcategory_fppf_of_isHCoveringSheafOnSubcategory
@@ -248,7 +250,7 @@ def IsStandardAffineHSheaf (G : (Over S)ᵒᵖ ⥤ Type w) : Prop :=
       (Presieve.ofArrows W f).IsSheafFor G
 
 /-- A standard h covering of an affine object of `Sch/S` is an h covering. -/
-theorem isHCoveringOver_of_isStandardHCovering {V : Over S} (hV : IsAffine V.left) {ι : Type v}
+theorem isHCoveringOver_of_isStandardHCovering {V : Over S} (hV : AlgebraicGeometry.IsAffine V.left) {ι : Type v}
     (W : ι → Over S) (f : ∀ i, W i ⟶ V)
     (h : @IsStandardHCovering V.left hV ι (fun i ↦ (W i).left) (fun i ↦ (f i).left)) :
     IsHCoveringOver f :=
@@ -266,7 +268,7 @@ theorem isStandardAffineHSheaf_of_isHSheaf {G : (Over S)ᵒᵖ ⥤ Type w}
 /-- **Stacks 0ETU for `Sch/S`.** An h covering of an affine object of `Sch/S` is refined by a
 standard h covering, the refinement being recorded as a choice of index and of a morphism over the
 target for each member. -/
-theorem exists_isStandardHCovering_refinement_over {V : Over S} (hV : IsAffine V.left)
+theorem exists_isStandardHCovering_refinement_over {V : Over S} (hV : AlgebraicGeometry.IsAffine V.left)
     {ι : Type v} {Y : ι → Over S} (f : ∀ i, Y i ⟶ V) (hf : IsHCoveringOver f) :
     ∃ (κ : Type (max u v)) (W : κ → Over S) (g : ∀ j, W j ⟶ V) (a : κ → ι)
       (c : ∀ j, W j ⟶ Y (a j)),
@@ -289,7 +291,7 @@ theorem exists_isStandardHCovering_refinement_over {V : Over S} (hV : IsAffine V
 /-- A morphism factoring through the first projection of a pullback becomes, after composing with
 the base morphism, a morphism factoring through the second projection followed by the other leg. -/
 private theorem comp_eq_comp_snd_comp_of_eq_comp_fst {X Y Z A : Over S} (p : Z ⟶ X) (f : Y ⟶ X)
-    {g : A ⟶ Z} {c : A ⟶ pullback p f} (h : g = c ≫ pullback.fst p f) :
+    {g : A ⟶ Z} {c : A ⟶ Limits.pullback p f} (h : g = c ≫ pullback.fst p f) :
     g ≫ p = (c ≫ pullback.snd p f) ≫ f := by
   rw [h, Category.assoc, Category.assoc, pullback.condition]
 
@@ -336,7 +338,7 @@ theorem exists_section_of_isStandardAffineHSheaf {G : (Over S)ᵒᵖ ⥤ Type w}
     (hp : IsHCoveringOver (fun i ↦ pullback.fst p (f i))) :
     ∃ t : G.obj (op U), ∀ (Z : Over S) (q : Z ⟶ U) (i : ι) (r : Z ⟶ Y i),
       q ≫ p = r ≫ f i → G.map q.op t = G.map r.op (s i) := by
-  have hUaff : IsAffine U.left := hU.1
+  have hUaff : AlgebraicGeometry.IsAffine U.left := hU.1
   obtain ⟨κ, W, g, a, c, hstd, hgc⟩ :=
     exists_isStandardHCovering_refinement_over hU.1 (fun i ↦ pullback.fst p (f i)) hp
   -- the refinement maps to the members of the covering over `X`
@@ -414,7 +416,7 @@ theorem isHSheaf_of_isStandardAffineHSheaf {G : (Over S)ᵒᵖ ⥤ Type w}
   obtain ⟨i⟩ := hh
   -- the glued section restricts to the given family over each member of the covering
   refine zariskiSheaf_ext haG (fun k : κ₀ ↦ (f i).left ⁻¹ᵁ V k) ?_ _ _ fun k ↦ ?_
-  · rw [← Scheme.Hom.preimage_iSup, hVcov, Scheme.Hom.preimage_top]
+  · rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hVcov, AlgebraicGeometry.Scheme.Hom.preimage_top]
   have hr : Set.range (⇑(overOpenι (Yc i) ((f i).left ⁻¹ᵁ V k) ≫ f i).left)
       ⊆ ((V k : X.left.Opens) : Set X.left) := by
     rintro _ ⟨y, rfl⟩
@@ -521,7 +523,7 @@ theorem isStandardAffineHSheaf_extension
     IsStandardAffineHSheaf.{max w (u + 1), u, v} (extension P F) := by
   classical
   intro ι V hV W₀ f₀ hstd₀
-  have hVaff : IsAffine V.left := hV.1
+  have hVaff : AlgebraicGeometry.IsAffine V.left := hV.1
   have hfin₀ : Finite ι := hstd₀.1
   -- reindex the covering by a type in the universe of the schemes
   obtain ⟨n, ⟨eqv⟩⟩ := Finite.exists_equiv_fin ι
@@ -537,7 +539,7 @@ theorem isStandardAffineHSheaf_extension
   -- the presentation of `V` by affines of finite presentation over an affine open of `S`
   obtain ⟨Λ, _, _, _, D, π₀, hπ₀, U, g₀, haffD, hgUD, hgfpD⟩ :=
     exists_lfpPresentation_finitePresentation hP2 V hV
-  have hDaff : ∀ l, IsAffine (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).obj l) := haffD
+  have hDaff : ∀ l, AlgebraicGeometry.IsAffine (((D ⋙ (lfpPart P).ι) ⋙ Over.forget S).obj l) := haffD
   -- the descent of the covering to a stage, Stacks 0EV2 part (1)
   obtain ⟨l, F₀, hF₀, ⟨α⟩⟩ := exists_isStandardHCovering_model_of_isLimit
     ((D ⋙ (lfpPart P).ι) ⋙ Over.forget S) ((Over.forget S).mapCone (Cone.mk V π₀))
@@ -553,14 +555,14 @@ theorem isStandardAffineHSheaf_extension
   set cE : Cone E := Cone.whisker (iciIncl l.unop).op (Cone.mk V π₀)
   have hcE : IsLimit cE := isLimitWhiskerIciIncl l.unop (Cone.mk V π₀) hπ₀
   have hPE : ∀ m, lfpPart P (E.obj m) := fun m ↦ (D.obj _).property
-  have haffE : ∀ m, IsAffine (E.obj m).left := fun m ↦ haffD _
+  have haffE : ∀ m, AlgebraicGeometry.IsAffine (E.obj m).left := fun m ↦ haffD _
   have hgUE : ∀ m, g₀ ((iciIncl l.unop).op.obj m) ≫ U.val.ι = (E.obj m).hom := fun m ↦ hgUD _
   have hgfpE : ∀ m, FinitePresentation (g₀ ((iciIncl l.unop).op.obj m)) := fun m ↦ hgfpD _
-  have hbotaff : IsAffine (E.obj (op (⊥ : M))).left := haffE _
+  have hbotaff : AlgebraicGeometry.IsAffine (E.obj (op (⊥ : M))).left := haffE _
   -- the descended covering, read in `Sch/S` over the least stage
   set T : F₀.I₀ → Over S := fun k ↦ Over.mk (F₀.f k ≫ (D.obj l).obj.hom)
   set s : ∀ k, T k ⟶ E.obj (op (⊥ : M)) := fun k ↦ Over.homMk (F₀.f k) rfl
-  have hTaff : ∀ k, IsAffine (T k).left := fun k ↦ hF₀.2.1 k
+  have hTaff : ∀ k, AlgebraicGeometry.IsAffine (T k).left := fun k ↦ hF₀.2.1 k
   have hTfp : ∀ k, FinitePresentation (s k).left := fun k ↦ hF₀.2.2.1 k
   have hscov : IsHCoveringOver s := hF₀.isHCovering
   -- the sheaf condition at every stage
@@ -623,3 +625,4 @@ end ExtendingFunctors
 end AlgebraicGeometry
 
 end
+end Stacks

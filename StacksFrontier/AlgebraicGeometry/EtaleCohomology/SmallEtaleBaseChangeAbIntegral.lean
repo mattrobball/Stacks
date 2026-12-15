@@ -56,7 +56,7 @@ public theorem isIso_smallEtaleBaseChangeAb_of_isIntegralHom {Y Y' T T' : Scheme
       have : IsIntegralHom (B.inclusion.map
           (ObjectProperty.homMk (X := B.obj T' hT') (Y := B.obj T hT) π)) :=
         inferInstanceAs (IsIntegralHom π)
-      isIso_smallEtaleBaseChangeNatTrans_app_of_isIntegralHom B
+      AlgebraicGeometry.isIso_smallEtaleBaseChangeNatTrans_app_of_isIntegralHom B
         (ObjectProperty.homMk (X := B.obj Y' hY') (Y := B.obj T' hT') e')
         (ObjectProperty.homMk (X := B.obj Y' hY') (Y := B.obj Y hY) π')
         (ObjectProperty.homMk (X := B.obj T' hT') (Y := B.obj T hT) π)

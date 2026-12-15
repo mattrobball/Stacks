@@ -48,9 +48,10 @@ spaces, `AlgebraicGeometry.Space.smallEtaleDerivedPullbackData`.
 * `CategoryTheory.PullbackData.LimitSystem.isColim_comp_iff`: change of base.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v₁ u₁ v₂ u₂
 
@@ -266,14 +267,14 @@ theorem IsColim.of_iso_fst [IsDirected J (· ≤ ·)] {X X' : D b} {Y : D b} (e 
   exists_stage ψ := by
     obtain ⟨i, φ, hφ⟩ := hX.exists_stage ((P.pull S.limitToBase).map e.hom ≫ ψ)
     refine ⟨i, (P.pull (S.toBase i)).map e.inv ≫ φ, ?_⟩
-    rw [projHom_map_comp, hφ, ← Functor.map_comp_assoc, e.inv_hom_id, Functor.map_id,
+    rw [projHom_map_comp, hφ, ← Functor.map_comp_assoc, e.inv_hom_id, CategoryTheory.Functor.map_id,
       Category.id_comp]
   exists_trans_eq i φ φ' hφ := by
     obtain ⟨j, hij, hj⟩ := hX.exists_trans_eq i ((P.pull (S.toBase i)).map e.hom ≫ φ)
       ((P.pull (S.toBase i)).map e.hom ≫ φ') (by rw [projHom_map_comp, projHom_map_comp, hφ])
     refine ⟨j, hij, ?_⟩
     rw [trans_map_comp, trans_map_comp] at hj
-    simpa only [← Functor.map_comp_assoc, e.inv_hom_id, Functor.map_id, Category.id_comp]
+    simpa only [← Functor.map_comp_assoc, e.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
       using congrArg (fun t => (P.pull (S.toBase j)).map e.inv ≫ t) hj
 
 /-- The statement depends on its second argument only up to isomorphism. -/
@@ -284,13 +285,13 @@ theorem IsColim.of_iso_snd [IsDirected J (· ≤ ·)] (X : D b) {Y Y' : D b} (e 
     obtain ⟨i, φ, hφ⟩ := hY.exists_stage (ψ ≫ (P.pull S.limitToBase).map e.inv)
     refine ⟨i, φ ≫ (P.pull (S.toBase i)).map e.hom, ?_⟩
     rw [projHom_comp_map, hφ, Category.assoc, ← Functor.map_comp, e.inv_hom_id,
-      Functor.map_id, Category.comp_id]
+      CategoryTheory.Functor.map_id, Category.comp_id]
   exists_trans_eq i φ φ' hφ := by
     obtain ⟨j, hij, hj⟩ := hY.exists_trans_eq i (φ ≫ (P.pull (S.toBase i)).map e.inv)
       (φ' ≫ (P.pull (S.toBase i)).map e.inv) (by rw [projHom_comp_map, projHom_comp_map, hφ])
     refine ⟨j, hij, ?_⟩
     rw [trans_comp_map, trans_comp_map] at hj
-    simpa only [Category.assoc, ← Functor.map_comp, e.inv_hom_id, Functor.map_id,
+    simpa only [Category.assoc, ← Functor.map_comp, e.inv_hom_id, CategoryTheory.Functor.map_id,
       Category.comp_id] using congrArg (fun t => t ≫ (P.pull (S.toBase j)).map e.hom) hj
 
 /-- The statement for isomorphic pairs of objects agrees. -/
@@ -340,7 +341,7 @@ theorem eq_map_fst_comp_add {C E : Type*} [Category* C] [Category* E] [Preadditi
     (x : F.obj (A₁ ⊞ A₂) ⟶ W) :
     x = F.map biprod.fst ≫ F.map biprod.inl ≫ x + F.map biprod.snd ≫ F.map biprod.inr ≫ x := by
   rw [← F.map_comp_assoc, ← F.map_comp_assoc, ← Preadditive.add_comp, ← F.map_add,
-    biprod.total, Functor.map_id, Category.id_comp]
+    biprod.total, CategoryTheory.Functor.map_id, Category.id_comp]
 
 variable (hP : P.IsCoherent)
 include hP
@@ -590,3 +591,4 @@ end LimitSystem
 end CategoryTheory.PullbackData
 
 end
+end Stacks

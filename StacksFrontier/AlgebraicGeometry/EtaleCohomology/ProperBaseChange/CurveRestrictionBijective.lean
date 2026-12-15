@@ -60,7 +60,7 @@ theorem bijective_etaleCohomologyRestrictionMap_of_nsmul_prime_of_curve
         (p : ℕ), Function.Injective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
           (scalarExtensionFst k k' πY) G p))
     (hbase : ∀ ℓ : ℕ, ℓ.Prime → ∀ (q : ℕ) (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)),
-      IsProper πC → IsNormal C → IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
+      IsProper πC → AlgebraicGeometry.IsNormal C → IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology
           AddCommGrpCat.{u + 1}).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ)))) q))
@@ -117,7 +117,7 @@ theorem bijective_etaleCohomologyRestrictionMap_of_torsion_of_curve
         (p : ℕ), Function.Injective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
           (scalarExtensionFst k k' πY) G p))
     (hbase : ∀ ℓ : ℕ, ℓ.Prime → ∀ (q : ℕ) (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)),
-      IsProper πC → IsNormal C → IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
+      IsProper πC → AlgebraicGeometry.IsNormal C → IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology
           AddCommGrpCat.{u + 1}).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ)))) q))
@@ -149,7 +149,7 @@ theorem bijective_etaleCohomologyRestrictionMap_of_torsion_of_curve_of_isAlgClos
         (p : ℕ), Function.Injective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
           (scalarExtensionFst k k' πY) G p))
     (hbase : ∀ ℓ : ℕ, ℓ.Prime → (ℓ : k) ≠ 0 → ∀ (q : ℕ) (C : Scheme.{u})
-      (πC : C ⟶ Spec (.of k)), IsProper πC → IsNormal C → IrreducibleSpace C →
+      (πC : C ⟶ Spec (.of k)), IsProper πC → AlgebraicGeometry.IsNormal C → IrreducibleSpace C →
       topologicalKrullDim C = 1 →
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology
@@ -167,7 +167,7 @@ theorem bijective_etaleCohomologyRestrictionMap_of_torsion_of_curve_of_isAlgClos
     exact (Stacks.ArtinSchreier.bijective_etaleCohomologyRestrictionMap_constantZMod.{u + 1, u} k k'
       πC hℓ.pos r).2
   by_cases h0 : topologicalKrullDim C ≤ 0
-  · have : IsFinite πC := isFinite_of_isProper_of_topologicalKrullDim_le_zero πC h0
+  · have : IsFinite πC := AlgebraicGeometry.isFinite_of_isProper_of_topologicalKrullDim_le_zero πC h0
     exact (etaleCohomologyRestrictionMap_bijective_of_isFinite_of_isSepClosed k k' πC _ r).2
   · refine hbase ℓ hℓ hchar r C πC hC hn hirr ?_
     clear hbase hinj

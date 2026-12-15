@@ -117,13 +117,13 @@ component of the square of [Stacks, Tag 0G87] and states no numbered result of t
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes (abelianRestrictOpen forgetRestrictCompIso)
 
 universe u
@@ -226,10 +226,10 @@ def derivedRestrictCompToSheafIso :
           (structureSheafRing U.toScheme.toRingedSpace)).mapDerivedCategory ≅
       (_root_.SheafOfModules.toSheaf (structureSheafRing X.toRingedSpace)).mapDerivedCategory ⋙
         (restrictAbelian U).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Iso.refl (restrictModules U ⋙
         _root_.SheafOfModules.toSheaf (structureSheafRing U.toScheme.toRingedSpace))) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (restrictForgetIso U).symm).symm
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (restrictForgetIso U).symm).symm
 
 /-! ### The crossing of the two spellings, degreewise -/
 
@@ -308,7 +308,7 @@ theorem derivedRestrictCompToSheafIso_hom_app_Q
                   (structureSheafRing X.toRingedSpace)).mapDerivedCategoryFactors.inv.app P)) := by
   simp only [derivedRestrictCompToSheafIso, restrictForgetComplexIso, Iso.trans_hom, Iso.symm_hom,
     NatTrans.comp_app, Functor.map_comp, Category.assoc,
-    Functor.mapDerivedCategoryCompIso_hom_app_Q, Functor.mapDerivedCategoryCompIso_inv_app_Q]
+    CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Q, CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Q]
   exact chain_cancel _ _ _ _ _
     (Iso.inv_hom_id_app
       (restrictModules U ⋙ _root_.SheafOfModules.toSheaf
@@ -350,7 +350,7 @@ theorem derivedRestrictCompToSheafIso_hom_app_Qh
                   J)) := by
   simp only [derivedRestrictCompToSheafIso, restrictForgetHomotopyIso, Iso.trans_hom, Iso.symm_hom,
     NatTrans.comp_app, Functor.map_comp, Category.assoc,
-    Functor.mapDerivedCategoryCompIso_hom_app_Qh, Functor.mapDerivedCategoryCompIso_inv_app_Qh]
+    CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh, CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Qh]
   exact chain_cancel _ _ _ _ _
     (Iso.inv_hom_id_app
       (restrictModules U ⋙ _root_.SheafOfModules.toSheaf

@@ -100,14 +100,15 @@ conditional statements of Tag 0CTD in
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-open CategoryTheory.Pretriangulated Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
+open _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.Duality Stacks.Duality.Coherator
 
 universe w u
@@ -195,7 +196,7 @@ theorem isGE_zero_isLE_coherator_obj_of_isDerivedLimit (X : Scheme.{u}) [Compact
     (adj : quasiCoherentι X ⊣ DQ) [DQ.CommShift ℤ] [adj.IsTriangulated]
     (L : ℕᵒᵖ ⥤ DerivedCategory X.Modules) [HasProduct fun n : ℕ => L.obj ⟨n⟩]
     (hL : ∀ n : ℕ, AffineAmplitudeIn X 0 0 (L.obj ⟨n⟩))
-    (K : DerivedCategory X.Modules) (hK : IsDerivedLimit L K) :
+    (K : DerivedCategory X.Modules) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit L K) :
     ∃ c : ℤ, ((quasiCoherentι X).obj (DQ.obj K)).IsGE 0 ∧
       ((quasiCoherentι X).obj (DQ.obj K)).IsLE c := by
   obtain ⟨N, hN⟩ := exists_isGE_isLE_coherator_obj_of_qcqs X DQ adj
@@ -275,7 +276,7 @@ structure DerivedLimitQCoh where
   /-- The derived limit `R lim_{D(𝒪_X)} Fₙ`. -/
   L : DerivedCategory S.X.left.Modules
   /-- `L` is a derived limit of the system `(iₙ,* Fₙ)`. -/
-  isDerivedLimit : IsDerivedLimit S.derivedPushforwardSystemOfModel L
+  isDerivedLimit : CategoryTheory.Pretriangulated.IsDerivedLimit S.derivedPushforwardSystemOfModel L
   /-- The object `K = DQ_X(L)`. -/
   K : DerivedCategory S.X.left.Modules
   /-- The cohomology sheaves of `K` are quasi-coherent. -/
@@ -301,7 +302,7 @@ degrees and above some degree. -/
 theorem isGE_zero_and_exists_isLE_of_bijective_comp
     (Lsys : ℕᵒᵖ ⥤ DerivedCategory S.X.left.Modules) [HasProduct fun n : ℕ => Lsys.obj ⟨n⟩]
     (hamp : ∀ n : ℕ, AffineAmplitudeIn S.X.left 0 0 (Lsys.obj ⟨n⟩))
-    (L : DerivedCategory S.X.left.Modules) (hL : IsDerivedLimit Lsys L)
+    (L : DerivedCategory S.X.left.Modules) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit Lsys L)
     (K : DerivedCategory S.X.left.Modules) (hK : quasiCoherentProp S.X.left K) (ε : K ⟶ L)
     (hε : ∀ M, quasiCoherentProp S.X.left M → Function.Bijective fun g : M ⟶ K => g ≫ ε) :
     K.IsGE 0 ∧ ∃ c : ℤ, K.IsLE c := by
@@ -324,7 +325,7 @@ theorem isGE_zero_and_exists_isLE_of_bijective_comp
 
 section Transport
 
-open AlgebraicGeometry.Scheme.Modules (hasDerivedCategory)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (hasDerivedCategory)
 
 variable [h : HasDerivedCategory.{w} S.X.left.Modules]
 
@@ -409,7 +410,7 @@ theorem nonempty_derivedLimitQCoh : Nonempty S.DerivedLimitQCoh := by
   let P := DerivedCategoryB.derivedCategoryB (A := S.X.left.Modules)
     (SheafOfModules.isQuasicoherent S.X.left.ringCatSheaf)
   let adj := Adjunction.ofIsLeftAdjoint P.ι
-  obtain ⟨L, hL⟩ := exists_isDerivedLimit S.derivedPushforwardSystemOfModel
+  obtain ⟨L, hL⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit S.derivedPushforwardSystemOfModel
   exact ⟨⟨L, hL, P.ι.obj (P.ι.rightAdjoint.obj L), (P.ι.rightAdjoint.obj L).property,
     adj.counit.app L, fun M hM => bijective_comp_counit P adj L M hM⟩⟩
 
@@ -423,7 +424,7 @@ limit of the system `(DQ_X(iₙ,* Fₙ))`, which is the system `(iₙ,* Fₙ)` i
 identity on `D_QCoh(𝒪_X)`; and `DQ_X(L)` is `K` by the universal property of `d`. -/
 theorem DerivedLimitQCoh.isDerivedLimit_K (d : S.DerivedLimitQCoh) :
     ∃ _hp : HasProduct fun n : ℕ => S.quasiCoherentPushforwardSystem.obj ⟨n⟩,
-      IsDerivedLimit S.quasiCoherentPushforwardSystem ⟨d.K, d.quasicoherent⟩ := by
+      CategoryTheory.Pretriangulated.IsDerivedLimit S.quasiCoherentPushforwardSystem ⟨d.K, d.quasicoherent⟩ := by
   have := isLeftAdjoint_quasiCoherentι_ofModel S.X.left
   let P := DerivedCategoryB.derivedCategoryB (A := S.X.left.Modules)
     (SheafOfModules.isQuasicoherent S.X.left.ringCatSheaf)
@@ -445,7 +446,7 @@ theorem DerivedLimitQCoh.isDerivedLimit_K (d : S.DerivedLimitQCoh) :
     (S.derivedPushforwardSystemOfModel ⋙ P.ι.rightAdjoint).obj ⟨n⟩ := hp
   let i := isoOfBijectiveComp P (adj.counit.app d.L) d.ε (P.ι.rightAdjoint.obj d.L).property
     d.quasicoherent (fun M hM => bijective_comp_counit P adj d.L M hM) d.universal
-  exact ⟨hq, IsDerivedLimit.of_objIso (P.fullyFaithfulι.preimageIso
+  exact ⟨hq, CategoryTheory.Pretriangulated.IsDerivedLimit.of_objIso (P.fullyFaithfulι.preimageIso
     (X := P.ι.rightAdjoint.obj d.L) (Y := ⟨d.K, d.quasicoherent⟩) i).symm (hDQ.of_iso c)⟩
 
 /-- **Stacks Project, Tag 0CTD.** In Situation [Stacks, Tag 0CTC] consider
@@ -462,7 +463,7 @@ and its cohomology sheaves vanish outside `[0, c]` for some `c`. -/
 theorem nonempty_derivedLimitQCoh_and_isDerivedLimit_isGE_isLE :
     Nonempty S.DerivedLimitQCoh ∧ ∀ d : S.DerivedLimitQCoh,
       (∃ _hp : HasProduct fun n : ℕ => S.quasiCoherentPushforwardSystem.obj ⟨n⟩,
-        IsDerivedLimit S.quasiCoherentPushforwardSystem ⟨d.K, d.quasicoherent⟩) ∧
+        CategoryTheory.Pretriangulated.IsDerivedLimit S.quasiCoherentPushforwardSystem ⟨d.K, d.quasicoherent⟩) ∧
       d.K.IsGE 0 ∧ ∃ c : ℤ, d.K.IsLE c :=
   ⟨S.nonempty_derivedLimitQCoh, fun d => ⟨d.isDerivedLimit_K, d.isGE_zero_and_exists_isLE⟩⟩
 
@@ -473,3 +474,4 @@ end ExistenceSituation
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

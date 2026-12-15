@@ -119,7 +119,7 @@ consumes takes the corresponding instance as a parameter.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.TorAmplitude
 

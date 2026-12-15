@@ -42,9 +42,10 @@ identification of first-order deformations with extensions of Stacks 0D17).
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Sheaf
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Sheaf
 open AlgebraicGeometry.Space Deformation.Artin Deformation.AlgebraExtension
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
@@ -54,24 +55,24 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 
 /- Lean v4.35.0: instance search for products of presheaves on small étale sites times out;
 supply them directly. -/
 local instance hasLimitsOfShape_discrete_smallEtale_InjectiveTotalSpace (S : Scheme.{u})
-    (hS : B.Contains S) (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (J : Type*)
+    (hS : B.Contains S) (Y : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (J : Type*)
     [HasLimitsOfShape (Discrete J) (Type u)] :
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS Y)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
 local instance hasLimitsOfShape_discrete_smallEtaleSheaf_InjectiveTotalSpace (S : Scheme.{u})
-    (hS : B.Contains S) (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (J : Type*)
+    (hS : B.Contains S) (Y : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (J : Type*)
     [HasLimitsOfShape (Discrete J) (Type u)] :
     HasLimitsOfShape (Discrete J) (Sheaf (SmallEtale.topology B S hS Y) (Type u)) :=
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape (sheafToPresheaf _ (Type u))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-! ### The closed fibre is a thickening -/
@@ -89,7 +90,7 @@ theorem isEquivalence_pushforward_spaceDefoThickeningIso_hom_comp
   obtain ⟨hG, -⟩ := isFirstOrderThickening_spaceDefoThickening B hΛ hSpec X hX toK y hA
   have : IsIso (spaceDefoThickeningIso B hΛ hSpec X hX toK y hA).hom.hom :=
     (ObjectProperty.ι _).map_isIso (spaceDefoThickeningIso B hΛ hSpec X hX toK y hA).hom
-  have hci : IsClosedImmersion B (Spec (.of Λ)) hΛ
+  have hci : AlgebraicGeometry.Space.IsClosedImmersion B (Spec (.of Λ)) hΛ
       ((spaceDefoThickeningIso B hΛ hSpec X hX toK y hA).hom ≫
         subspaceInclusion B (Spec (.of Λ)) hΛ _
           (spaceDefoThickening B hΛ hSpec X hX toK y hA)).hom :=
@@ -164,11 +165,11 @@ algebra structure `f⁻¹𝒪_{Spec k} ⟶ (i⁻¹𝒪_{X'})|_X`, on underlying 
 theorem spaceDefoFunctionSectionE_map_retraction
     (c : baseRing B (Spec (.of Λ)) hΛ (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k))) :
     spaceDefoFunctionSectionE B hΛ hSpec X hX toK y hsq
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map r).op).hom c) =
-      (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
-          (spaceStructureMap B hΛ hSpec X hX toK)).toToposHom.inverseImage.globalSectionMap
+        ((Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map r).op).hom c) =
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
+          (spaceStructureMap B hΛ hSpec X hX toK)).toToposHom.inverseImage)
           (functionGlobalSection
-            (𝟙 (schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))) c) ≫
+            (𝟙 (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))) c) ≫
         (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X) (forget CommRingCat.{u})).map
           (spaceDefoTensorBaseExtension B hΛ hSpec X hX toK hsq r hr).algebraMap := by
   have h1 := (globalFunctionsOfMap_comp B (Spec (.of Λ)) hΛ
@@ -179,30 +180,30 @@ theorem spaceDefoFunctionSectionE_map_retraction
     ((spaceDefoThickeningIso B hΛ hSpec X hX toK y hsq).hom ≫
       subspaceInclusion B (Spec (.of Λ)) hΛ _ (spaceDefoThickening B hΛ hSpec X hX toK y hsq))
     (spaceDefoRetractedStructureMap B hΛ hSpec X hX toK r)
-    (functionGlobalSection (𝟙 (schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))) c)
+    (functionGlobalSection (𝟙 (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))) c)
   have h4 := globalSectionMap_comp_forget_map_eqToHom_inverseImageStructureSheaf B (Spec (.of Λ)) hΛ
     ((Category.assoc _ _ _).trans
       (spaceDefoThickeningIso_hom_comp_retractedStructureMap B hΛ hSpec X hX toK hsq r hr)).symm
-    (functionGlobalSection (𝟙 (schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))) c)
+    (functionGlobalSection (𝟙 (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))) c)
   have h5 := (Iso.comp_inv_eq _).mp ((Category.assoc _ _ _).trans
     (etaleRestrictionRingComparison_α_map_inverseImageStructureSheafMap B (Spec (.of Λ)) hΛ
       (spaceDefoThickeningIso B hΛ hSpec X hX toK y hsq).hom
       (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ (spaceDefoThickeningIso B hΛ hSpec X hX toK y hsq))
       (subspaceInclusion B (Spec (.of Λ)) hΛ _ (spaceDefoThickening B hΛ hSpec X hX toK y hsq))
       (spaceDefoRetractedStructureMap B hΛ hSpec X hX toK r)))
-  have hU := (congrArg (fun t => (ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ
+  have hU := (congrArg (fun t => (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B (Spec (.of Λ)) hΛ
       (spaceTotalSpace B hΛ hSpec y.left)) ≫
-      (moduleSheafFunctor (structureRingSheaf B (Spec (.of Λ)) hΛ
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B (Spec (.of Λ)) hΛ
         (spaceTotalSpace B hΛ hSpec y.left))).map
         (unitModuleMul B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec y.left) t) :
       ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ
         (spaceTotalSpace B hΛ hSpec y.left).obj) (forget CommRingCat.{u})).obj
           (smallEtaleRingedTopos B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec y.left)).O))
     h1).trans h2
-  refine (congrArg (fun t => (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
+  refine (congrArg (fun t => (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B (Spec (.of Λ)) hΛ
       ((spaceDefoThickeningIso B hΛ hSpec X hX toK y hsq).hom ≫
         subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec y.left)
-          (spaceDefoThickening B hΛ hSpec X hX toK y hsq))).toToposHom.inverseImage.globalSectionMap
+          (spaceDefoThickening B hΛ hSpec X hX toK y hsq))).toToposHom.inverseImage)
         t ≫
     (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X) (forget CommRingCat.{u})).map
       (etaleRestrictionRingComparison B (Spec (.of Λ)) hΛ
@@ -249,3 +250,4 @@ end Retraction
 end Deformation.Examples
 
 end
+end Stacks

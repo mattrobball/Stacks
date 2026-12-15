@@ -53,11 +53,13 @@ imposed on the covering families rather than on the generated topology.
 * [Stacks Project, Tag 00WV](https://stacks.math.columbia.edu/tag/00WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,10 +72,10 @@ variable {B : BigProetaleSite.{u}}
 
 /-- An object whose underlying scheme is isomorphic to a quasi-compact quasi-separated scheme is
 quasi-compact and quasi-separated. -/
-private theorem isQcqs_of_iso_inclusion {X : B.Scheme} {S : Scheme.{u}} (e : B.inclusion.obj X ≅ S)
+private theorem isQcqs_of_iso_inclusion {X : B.Scheme} {S : AlgebraicGeometry.Scheme.{u}} (e : B.inclusion.obj X ≅ S)
     (hc : CompactSpace S) (hq : QuasiSeparatedSpace S) : IsQcqs B X :=
-  ⟨(Scheme.homeoOfIso e).symm.compactSpace,
-    (quasiSeparatedSpace_congr (Scheme.homeoOfIso e)).mpr hq⟩
+  ⟨(AlgebraicGeometry.Scheme.homeoOfIso e).symm.compactSpace,
+    (quasiSeparatedSpace_congr (AlgebraicGeometry.Scheme.homeoOfIso e)).mpr hq⟩
 
 /-- Quasi-compactness and quasi-separatedness of an object of a chosen big pro-étale site are
 transported along an isomorphism. -/
@@ -96,7 +98,7 @@ theorem IsQcqs.pullback {X Y Z : B.Scheme} (f : X ⟶ Z) (g : Y ⟶ Z)
   have _ : CompactSpace (B.inclusion.obj Z) := hZ.1
   have _ : QuasiSeparatedSpace (B.inclusion.obj Z) := hZ.2
   exact isQcqs_of_iso_inclusion (PreservesPullback.iso B.inclusion f g) inferInstance
-    (quasiSeparatedSpace_of_quasiSeparated
+    (AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
       (Limits.pullback.snd (B.inclusion.map f) (B.inclusion.map g)))
 
 /-- Quasi-compact quasi-separated objects are closed under fibre products. -/
@@ -134,7 +136,7 @@ variable (B)
 abbrev inclusion : QcqsProetale B ⥤ B.Scheme := (IsQcqs B).ι
 
 /-- The underlying scheme of a quasi-compact quasi-separated object. -/
-abbrev toScheme : QcqsProetale B ⥤ Scheme.{u} := inclusion B ⋙ B.inclusion
+abbrev toScheme : QcqsProetale B ⥤ AlgebraicGeometry.Scheme.{u} := inclusion B ⋙ B.inclusion
 
 /-- The quasi-compact quasi-separated pro-étale site has fibre products. -/
 instance hasPullbacks : HasPullbacks (QcqsProetale B) := inferInstance
@@ -166,7 +168,7 @@ variable (B)
 families whose image in schemes is a pro-étale covering. -/
 abbrev IsCovering (E : Covering.{u + 1, u, u + 1} (QcqsProetale B)) : Prop :=
   (E.2.map (toScheme B)).presieve₀ ∈
-      Scheme.proetalePrecoverage.coverings ((toScheme B).obj E.1) ∧
+      AlgebraicGeometry.Scheme.proetalePrecoverage.coverings ((toScheme B).obj E.1) ∧
     Finite E.2.I₀
 
 /-- The precoverage presented by the finite pro-étale covering families. -/
@@ -192,7 +194,7 @@ theorem isSite_isCovering : IsSite (IsCovering B) := by
     refine ⟨?_, inferInstance⟩
     have _ : IsIso ((toScheme B).map f) := inferInstance
     have h : Presieve.singleton ((toScheme B).map f) ∈
-        Scheme.proetalePrecoverage.coverings ((toScheme B).obj U) :=
+        AlgebraicGeometry.Scheme.proetalePrecoverage.coverings ((toScheme B).obj U) :=
       Precoverage.mem_coverings_of_isIso _
     rwa [← Presieve.ofArrows_pUnit] at h
   · intro 𝒰 h𝒰 𝒱 h𝒱 h
@@ -200,21 +202,21 @@ theorem isSite_isCovering : IsSite (IsCovering B) := by
         (hW : W = 𝒰.2.X i), IsCovering B ⟨W, F⟩ →
         Presieve.ofArrows (fun j ↦ (toScheme B).obj (F.X j))
             (fun j ↦ (toScheme B).map (F.f j ≫ eqToHom hW)) ∈
-          Scheme.proetalePrecoverage.coverings ((toScheme B).obj (𝒰.2.X i)) := by
+          AlgebraicGeometry.Scheme.proetalePrecoverage.coverings ((toScheme B).obj (𝒰.2.X i)) := by
       intro i W F hW hF
       subst hW
       simp only [eqToHom_refl, Category.comp_id]
       exact hF.1
     refine ⟨?_, ?_⟩
     · have hcomp := Precoverage.comp_mem_coverings
-        (J := Scheme.proetalePrecoverage.{u})
+        (J := AlgebraicGeometry.Scheme.proetalePrecoverage.{u})
         (f := fun i ↦ (toScheme B).map (𝒰.2.f i)) h𝒰.1
         (g := fun i j ↦ (toScheme B).map ((𝒱 i).2.f j ≫ eqToHom (h i)))
         (fun i ↦ key i (𝒱 i).1 (𝒱 i).2 (h i) (h𝒱 i))
       have hcomp' : Presieve.ofArrows
             (fun p : Σ i : 𝒰.2.I₀, (𝒱 i).2.I₀ ↦ (toScheme B).obj ((𝒱 p.1).2.X p.2))
             (fun p ↦ (toScheme B).map (((𝒱 p.1).2.f p.2 ≫ eqToHom (h p.1)) ≫ 𝒰.2.f p.1)) ∈
-          Scheme.proetalePrecoverage.coverings ((toScheme B).obj 𝒰.1) := by
+          AlgebraicGeometry.Scheme.proetalePrecoverage.coverings ((toScheme B).obj 𝒰.1) := by
         simpa only [← Functor.map_comp] using hcomp
       exact hcomp'
     · have _ : Finite 𝒰.2.I₀ := h𝒰.2
@@ -226,7 +228,7 @@ theorem isSite_isCovering : IsSite (IsCovering B) := by
     refine ⟨fun i ↦ Limits.pullback (𝒰.2.f i) g, fun i ↦ Limits.pullback.fst _ _,
       fun i ↦ Limits.pullback.snd _ _, fun i ↦ IsPullback.of_hasPullback _ _, ?_, inferInstance⟩
     exact Precoverage.mem_coverings_of_isPullback
-      (J := Scheme.proetalePrecoverage.{u})
+      (J := AlgebraicGeometry.Scheme.proetalePrecoverage.{u})
       (fun i ↦ (toScheme B).map (𝒰.2.f i)) h𝒰.1 ((toScheme B).map g) _ _
       (fun i ↦ ((IsPullback.of_hasPullback (𝒰.2.f i) g).flip).map (toScheme B))
 
@@ -237,7 +239,7 @@ theorem mapsCoveringsToCoverings :
       (topology B).toPretopology B.topology.toPretopology := by
   intro V ι A g hg
   rw [GrothendieckTopology.mem_toPretopology] at hg ⊢
-  obtain ⟨E, hE, hle⟩ := exists_covering_le_of_isSite (IsCovering B) (isSite_isCovering B)
+  obtain ⟨E, hE, hle⟩ := CategoryTheory.exists_covering_le_of_isSite (IsCovering B) (isSite_isCovering B)
     (precoverage B) (fun _ _ ↦ Iff.rfl) _ hg
   have hcov : Sieve.generate ((E.map (inclusion B)).presieve₀) ∈
       B.topology ((inclusion B).obj V) := by
@@ -258,3 +260,4 @@ end QcqsProetale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

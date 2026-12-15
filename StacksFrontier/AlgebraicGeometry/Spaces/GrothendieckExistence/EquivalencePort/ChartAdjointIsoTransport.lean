@@ -5,10 +5,12 @@ public import StacksFrontier.AlgebraicGeometry.C1573Port.PullbackSections.Affine
 public import StacksFrontier.AlgebraicGeometry.Spaces.ChartIdealSheafDataComparison
 public import StacksFrontier.RingTheory.C1573Port.IsBaseChangeRingEquiv
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -25,17 +27,17 @@ criterion `AlgebraicGeometry.C1573.isIso_homEquiv_symm_of_isBaseChange` applies.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
-open _root_.CategoryTheory.C1573
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
   (J : (SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -44,11 +46,11 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (G : CoherentAdicSystems B S hS Y.obj Y.property J)
   (β : G.obj ⋙ modulePullback B S hS f ≅
     adicQuotientSystem B S hS X.obj X.property (inverseImageIdeal B S hS f hf J) F)
-  (V : SmallEtale B S hS Y.obj) [IsAffine (chartScheme V)]
-  [IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
+  (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartScheme V)]
+  [AlgebraicGeometry.IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
   (hF : IsCoherent B S hS X.obj X.property F)
   (hJ : IsCartesianOnAffineCharts J.toSheafOfModules)
-  (hJfg : ∀ Q : SmallEtale B S hS Y.obj, IsAffine (chartScheme Q) →
+  (hJfg : ∀ Q : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme Q) →
     (chartSectionsIdeal B S hS Y J Q).FG)
 
 /-- The functions on a Zariski open `W` of a chart scheme are the functions on the étale chart
@@ -66,11 +68,11 @@ theorem C1573.chartSectionsRingEquiv_apply (A : SmallEtale B S hS X.obj) (W : (c
     chartSectionsRingEquiv B S hS A W r = chartSectionsRingHom B S hS X A W r :=
   rfl
 
-omit [IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))] in
+omit [AlgebraicGeometry.IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))] in
 /-- **Stacks 083K on the chart cut out by an affine open of the chart scheme of `U`**: the chart
 component of the unit is a base change. -/
 theorem C1573.isBaseChange_modulePullbackChartSectionLinear_openChartDiagram
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (W : (chartScheme ((smallBaseChange B S hS f hf).obj V)).affineOpens) :
     letI := chartDiagramAlgebra B S hS f (baseChangeOpenChartDiagram B S hS f hf V W.val)
     letI := modulePullbackChartSectionModule B S hS f M
@@ -86,17 +88,17 @@ theorem C1573.isBaseChange_modulePullbackChartSectionLinear_openChartDiagram
     (baseChangeOpenChartDiagram B S hS f hf V W.val)
   have := modulePullbackChart_isScalarTower B S hS f M
     (baseChangeOpenChartDiagram B S hS f hf V W.val)
-  have hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
       (baseChangeOpenChartDiagram B S hS f hf V W.val).U) := W.property
-  have hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj
       (baseChangeOpenChartDiagram B S hS f hf V W.val).V) :=
-    inferInstanceAs (IsAffine (chartScheme V))
+    inferInstanceAs (AlgebraicGeometry.IsAffine (chartScheme V))
   exact IsBaseChange.of_equiv (LinearEquiv.ofBijective _
     (bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS f M hM
       (baseChangeOpenChartDiagram B S hS f hf V W.val) hU hV)) fun s =>
       (modulePullbackChartBaseChange_tmul B S hS f M _ 1 s).trans (one_smul _ _)
 
-variable [IsNoetherianRing Γ(chartScheme V, ⊤)] (hJqc : J.toSheafOfModules.IsQuasicoherentOnSite)
+variable [IsNoetherianRing Γ(chartScheme V, ⊤)] (hJqc : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
 
 /-- **The restriction of `γ'_n` to a Zariski open `W`, read on the chart cut out by `W`, is `β_n`
 on the chart component of the unit.** -/
@@ -107,7 +109,7 @@ theorem C1573.chartAdicQuotientHom_app_restrict_chartGamma (n : ℕ)
         ((((Stacks.Algebraization.completionFunctor _ (chartBaseChangeIdeal B S hS f hf V J)).obj
           (chartCoherentModule B S hS f hf V F hF)).obj.obj (op n)).presheaf.map
             (homOfLE (le_top : W ≤ (chartBaseChangeSchemeHom B S hS f hf V) ⁻¹ᵁ ⊤)).op
-          (Scheme.Modules.Hom.app ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) ⊤
+          (AlgebraicGeometry.Scheme.Modules.Hom.app ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) ⊤
             ((Stacks.Coherent.affineTildeSectionsIso (chartScheme V)
               ((chartSectionsTop B S hS V).obj (G.obj.obj (op n)))).hom.hom m))) =
       (β.hom.app (op n)).val.app (op (baseChangeOpenChartDiagram B S hS f hf V W).U)
@@ -129,7 +131,7 @@ abbrev C1573.openChartDiagramRingEquiv
 /-- `β_n` on the sections over the chart cut out by `W`. -/
 def C1573.chartPullbackSectionsEquiv (n : ℕ)
     (W : (chartScheme ((smallBaseChange B S hS f hf).obj V)).Opens) :=
-  ((SheafOfModules.evaluation.{u}
+  ((_root_.SheafOfModules.evaluation.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
       (op (baseChangeOpenChartDiagram B S hS f hf V W).U)).mapIso (β.app (op n))).toLinearEquiv
 
@@ -141,7 +143,7 @@ def C1573.chartAdicQuotientPullbackEquiv (n : ℕ)
           (chartCoherentModule B S hS f hf V F hF)).obj.obj (op n)), W) ≃+
       ((modulePullback B S hS f).obj (G.obj.obj (op n))).val.obj
         (op (baseChangeOpenChartDiagram B S hS f hf V W).U) :=
-  (((Scheme.Modules.toPresheaf _).mapIso
+  (((AlgebraicGeometry.Scheme.Modules.toPresheaf _).mapIso
     (chartAdicQuotientIso B S hS f hf V J F hF hJ hJfg n)).app
       (op W)).addCommGroupIsoToAddEquiv.trans
       (chartPullbackSectionsEquiv B S hS f hf J F G β V n W).symm.toAddEquiv
@@ -171,7 +173,7 @@ theorem C1573.chartAdicQuotientPullbackEquiv_smul (n : ℕ)
       openChartDiagramRingEquiv B S hS f hf V W s •
         chartAdicQuotientPullbackEquiv B S hS f hf J F G β V hF hJ hJfg n W x := by
   rw [chartAdicQuotientPullbackEquiv_apply, chartAdicQuotientPullbackEquiv_apply,
-    Scheme.Modules.Hom.app_smul]
+    AlgebraicGeometry.Scheme.Modules.Hom.app_smul]
   exact (chartPullbackSectionsEquiv B S hS f hf J F G β V n W).symm.map_smul _ _
 
 /-- **The restriction of `γ'_n` to `W` is the chart component of the unit of `f^*`**, through
@@ -183,7 +185,7 @@ theorem C1573.chartAdicQuotientPullbackEquiv_restrict_chartGamma (n : ℕ)
         ((((Stacks.Algebraization.completionFunctor _ (chartBaseChangeIdeal B S hS f hf V J)).obj
           (chartCoherentModule B S hS f hf V F hF)).obj.obj (op n)).presheaf.map
           (homOfLE (le_top : W ≤ (chartBaseChangeSchemeHom B S hS f hf V) ⁻¹ᵁ ⊤)).op
-          (Scheme.Modules.Hom.app ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) ⊤
+          (AlgebraicGeometry.Scheme.Modules.Hom.app ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) ⊤
             ((Stacks.Coherent.affineTildeSectionsIso (chartScheme V)
               ((chartSectionsTop B S hS V).obj (G.obj.obj (op n)))).hom.hom m))) =
       modulePullbackChartSection B S hS f (G.obj.obj (op n))
@@ -221,7 +223,7 @@ theorem C1573.exists_isBaseChange_restrict_chartGamma (n : ℕ)
           (chartBaseChangeIdeal B S hS f hf V J)).obj
           (chartCoherentModule B S hS f hf V F hF)).obj.obj (op n)).presheaf.map
             (homOfLE (le_top : W.val ≤ (chartBaseChangeSchemeHom B S hS f hf V) ⁻¹ᵁ ⊤)).op
-        (Scheme.Modules.Hom.app ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) ⊤
+        (AlgebraicGeometry.Scheme.Modules.Hom.app ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n)) ⊤
           s)) ∧
       IsBaseChange Γ(chartScheme ((smallBaseChange B S hS f hf).obj V), W.val) ξ := by
   let := ((chartBaseChangeSchemeHom B S hS f hf V).appLE ⊤ W.val le_top).hom.toAlgebra
@@ -318,7 +320,7 @@ identification of `(𝓕|_U/ℐⁿ⁺¹)(W)` with the sections of `𝓕/𝓘ⁿ�
 and the isomorphism `β_n`, the chart component of the unit of `f^*`, a base change by Stacks
 083K. -/
 theorem C1573.isIso_adjoint_chartGamma (n : ℕ) :
-    IsIso (((Scheme.Modules.pullbackPushforwardAdjunction
+    IsIso (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (chartBaseChangeSchemeHom B S hS f hf V)).homEquiv _ _).symm
         ((chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc).app (op n))) :=
   isIso_homEquiv_symm_of_isBaseChange (chartBaseChangeSchemeHom B S hS f hf V)
@@ -329,3 +331,4 @@ theorem C1573.isIso_adjoint_chartGamma (n : ℕ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

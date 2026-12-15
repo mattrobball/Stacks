@@ -38,6 +38,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,8 +51,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,7 +95,7 @@ theorem linearAmbientRestriction_comp_forget :
 instance additive_linearAmbientRestriction : (linearAmbientRestriction A).Additive where
   map_add := by intros; rfl
 
-variable {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+variable {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **The restriction `K_T` of the `A`-linear de Rham complex** of a crystal in quasi-coherent
 modules to the small Zariski site of the ambient scheme `T` of `A`, as a complex of sheaves of
@@ -119,3 +120,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
 end
 
 end
+end Stacks

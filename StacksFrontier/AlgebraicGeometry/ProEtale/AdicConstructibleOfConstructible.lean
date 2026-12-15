@@ -30,21 +30,23 @@ are locally constant, so `K|_{U_j}` is adic lisse by Stacks 09C6.
 * [Stacks Project, Tag 09C6](https://stacks.math.columbia.edu/tag/09C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- **Stacks 09C7.** Let `X` be a Noetherian scheme, `Λ` a Noetherian ring and `I ⊆ Λ` an
 ideal. Every object `K` of `D_cons(X, Λ)` is adic constructible. -/
 @[stacks 09C7]
-theorem isAdicConstructibleDerivedSheaf_of_isConstructibleDerivedSheaf {X : Scheme.{u}}
-    [IsNoetherian X] {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ] {I : Ideal Λ}
+theorem isAdicConstructibleDerivedSheaf_of_isConstructibleDerivedSheaf {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ] {I : Ideal Λ}
     {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K) :
     IsAdicConstructibleViaDerivedInverseImage.{u, max (u + 1) w, w} X Λ I K := fun U => by
@@ -63,3 +65,4 @@ theorem isAdicConstructibleDerivedSheaf_of_isConstructibleDerivedSheaf {X : Sche
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

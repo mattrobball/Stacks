@@ -33,9 +33,10 @@ first, after restriction of scalars, with the second.
 * [Stacks Project, Tag 0AX0](https://stacks.math.columbia.edu/tag/0AX0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -223,3 +224,4 @@ theorem isDualizingComplex_derivedHom_of_finite_of_endLinearEquiv [IsNoetherianR
 end Dualizing
 
 end
+end Stacks

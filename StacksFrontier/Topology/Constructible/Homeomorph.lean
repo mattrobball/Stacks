@@ -14,6 +14,7 @@ and preserves both constructibility and local constructibility.
 * `Homeomorph.isLocallyConstructible_preimage_iff`
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Topology
@@ -35,3 +36,4 @@ theorem Homeomorph.isLocallyConstructible_preimage_iff (e : X ≃ₜ Y) (s : Set
   simpa [Set.preimage_preimage] using h.preimage_of_isOpenEmbedding e.symm.isOpenEmbedding
 
 end
+end Stacks

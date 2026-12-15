@@ -36,7 +36,9 @@ The construction has three stages.
 
 @[expose] public section
 
+namespace Stacks
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- Pointwise shrinking. If `x ∈ Z ∩ U` and distinct points of the quasi-compact set `Z` can
 be separated by disjoint opens of `X`, then `x` has an open neighbourhood `V ⊆ U` whose closure
@@ -357,3 +359,4 @@ theorem exists_isOpen_refinement_of_isCompact_of_pairwiseSeparated
       simpa [V, hk] using Set.mem_iInter.mp hx k
 
 end TopologicalSpace
+end Stacks

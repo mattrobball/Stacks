@@ -24,9 +24,10 @@ Nothing here is registered.
 * [Stacks Project, Tag 0D0T](https://stacks.math.columbia.edu/tag/0D0T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d₀ u
 
@@ -70,3 +71,4 @@ theorem finiteDimensional_coefficientHom_unit_shift (m : ℤ)
 end Deformation.ComplexLift
 
 end
+end Stacks

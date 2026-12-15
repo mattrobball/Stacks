@@ -24,6 +24,7 @@ restrictions `a.over (V k)` are monomorphisms, then `a` is a monomorphism.
   localised sites.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -31,6 +32,7 @@ open CategoryTheory Opposite
 universe w v v₁ u₁ u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}} {M N : SheafOfModules.{v} R}
@@ -57,7 +59,7 @@ theorem mono_of_injective_app_of_cover (a : M ⟶ N)
     (ha : ∀ U : C, ∃ (I : Type w) (V : I → C) (f : ∀ k, V k ⟶ U),
       Sieve.ofArrows V f ∈ J U ∧ ∀ k, Function.Injective (a.val.app (op (V k)))) :
     Mono a :=
-  (forget R).mono_of_mono_map
+  (SheafOfModules.forget R).mono_of_mono_map
     (PresheafOfModules.mono_of_injective (f := a.val) fun {X} => injective_app_of_cover a ha X)
 
 /-- A morphism of sheaves of modules whose restriction to the site localised at `X` is a
@@ -65,7 +67,7 @@ monomorphism is injective on the sections over `X`. -/
 theorem injective_app_of_mono_over (a : M ⟶ N) (X : C) [Mono (a.over X)] :
     Function.Injective (a.val.app (op X)) :=
   (ModuleCat.mono_iff_injective _).1
-    (inferInstanceAs (Mono ((evaluation (R.over X) (op (Over.mk (𝟙 X)))).map (a.over X))))
+    (inferInstanceAs (Mono ((SheafOfModules.evaluation (R.over X) (op (Over.mk (𝟙 X)))).map (a.over X))))
 
 /-- If every object `U` of `C` carries a covering family `V k ⟶ U` such that the restriction of `a`
 to the site localised at each `V k` is a monomorphism, then `a` is a monomorphism. -/
@@ -90,3 +92,4 @@ theorem mono_of_locally_isSplitMono (a : M ⟶ N)
 end SheafOfModules
 
 end
+end Stacks

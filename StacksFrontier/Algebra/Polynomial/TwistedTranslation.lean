@@ -35,79 +35,81 @@ nontrivial automorphism of the field.
   evaluation homomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Polynomial
+open scoped _root_.Polynomial
 
 variable {R : Type*} [CommRing R]
 
 /-- Translation by one on `R[X]`: the automorphism fixing the constants and sending `X` to
 `X + 1`. -/
 noncomputable def translationEquiv (R : Type*) [CommRing R] : R[X] ≃+* R[X] :=
-  RingEquiv.ofRingHom (eval₂RingHom C (X + C (1 : R))) (eval₂RingHom C (X - C (1 : R)))
+  RingEquiv.ofRingHom (Polynomial.eval₂RingHom Polynomial.C (Polynomial.X + Polynomial.C (1 : R))) (Polynomial.eval₂RingHom Polynomial.C (Polynomial.X - Polynomial.C (1 : R)))
     (by
-      apply ringHom_ext
+      apply Polynomial.ringHom_ext
       · intro a; simp
-      · simp [eval₂_sub])
+      · simp [Polynomial.eval₂_sub])
     (by
-      apply ringHom_ext
+      apply Polynomial.ringHom_ext
       · intro a; simp
-      · simp [eval₂_add])
+      · simp [Polynomial.eval₂_add])
 
 /-- Translation by one fixes the constants. -/
 @[simp]
-theorem translationEquiv_C (a : R) : translationEquiv R (C a) = C a := by
+theorem translationEquiv_C (a : R) : translationEquiv R (Polynomial.C a) = Polynomial.C a := by
   simp [translationEquiv]
 
 /-- Translation by one sends `X` to `X + 1`. -/
 @[simp]
-theorem translationEquiv_X : translationEquiv R (X : R[X]) = X + 1 := by
+theorem translationEquiv_X : translationEquiv R (Polynomial.X : R[X]) = Polynomial.X + 1 := by
   simp [translationEquiv]
 
 /-- The inverse of translation by one fixes the constants. -/
 @[simp]
-theorem translationEquiv_symm_C (a : R) : (translationEquiv R).symm (C a) = C a := by
+theorem translationEquiv_symm_C (a : R) : (translationEquiv R).symm (Polynomial.C a) = Polynomial.C a := by
   simp [translationEquiv, RingEquiv.ofRingHom]
 
 /-- The inverse of translation by one sends `X` to `X - 1`. -/
 @[simp]
-theorem translationEquiv_symm_X : (translationEquiv R).symm (X : R[X]) = X - 1 := by
+theorem translationEquiv_symm_X : (translationEquiv R).symm (Polynomial.X : R[X]) = Polynomial.X - 1 := by
   simp [translationEquiv, RingEquiv.ofRingHom]
 
 /-- The twisted translation of `R[X]` by a ring automorphism `σ` of `R`: it acts on the
 coefficients by `σ` and sends `X` to `X + 1`. -/
 noncomputable def twistedTranslationEquiv (σ : R ≃+* R) : R[X] ≃+* R[X] :=
-  (mapEquiv σ).trans (translationEquiv R)
+  (Polynomial.mapEquiv σ).trans (translationEquiv R)
 
 /-- The twisted translation by `σ` sends the constant `C a` to `C (σ a)`. -/
 @[simp]
 theorem twistedTranslationEquiv_C (σ : R ≃+* R) (a : R) :
-    twistedTranslationEquiv σ (C a) = C (σ a) := by
+    twistedTranslationEquiv σ (Polynomial.C a) = Polynomial.C (σ a) := by
   simp [twistedTranslationEquiv]
 
 /-- The twisted translation sends `X` to `X + 1`. -/
 @[simp]
 theorem twistedTranslationEquiv_X (σ : R ≃+* R) :
-    twistedTranslationEquiv σ (X : R[X]) = X + 1 := by
+    twistedTranslationEquiv σ (Polynomial.X : R[X]) = Polynomial.X + 1 := by
   simp [twistedTranslationEquiv]
 
 /-- The inverse of the twisted translation by `σ` sends the constant `C a` to `C (σ.symm a)`. -/
 @[simp]
 theorem twistedTranslationEquiv_symm_C (σ : R ≃+* R) (a : R) :
-    (twistedTranslationEquiv σ).symm (C a) = C (σ.symm a) := by
+    (twistedTranslationEquiv σ).symm (Polynomial.C a) = Polynomial.C (σ.symm a) := by
   apply (twistedTranslationEquiv σ).injective
   rw [RingEquiv.apply_symm_apply, twistedTranslationEquiv_C, RingEquiv.apply_symm_apply]
 
 /-- The inverse of the twisted translation sends `X` to `X - 1`. -/
 @[simp]
 theorem twistedTranslationEquiv_symm_X (σ : R ≃+* R) :
-    (twistedTranslationEquiv σ).symm (X : R[X]) = X - 1 := by
+    (twistedTranslationEquiv σ).symm (Polynomial.X : R[X]) = Polynomial.X - 1 := by
   simp [twistedTranslationEquiv]
 
 /-- The twisted translation lifts `σ` along `Polynomial.C`. -/
 theorem twistedTranslationEquiv_comp_C (σ : R ≃+* R) :
-    (twistedTranslationEquiv σ).toRingHom.comp (C : R →+* R[X]) =
-      (C : R →+* R[X]).comp σ.toRingHom := by
+    (twistedTranslationEquiv σ).toRingHom.comp (Polynomial.C : R →+* R[X]) =
+      (Polynomial.C : R →+* R[X]).comp σ.toRingHom := by
   ext a
   simp
 
@@ -115,12 +117,12 @@ theorem twistedTranslationEquiv_comp_C (σ : R ≃+* R) :
 `σ`-twisted coefficients at `X + 1`. -/
 theorem twistedTranslationEquiv_eq_eval₂RingHom (σ : R ≃+* R) :
     (twistedTranslationEquiv σ).toRingHom =
-      eval₂RingHom ((C : R →+* R[X]).comp σ.toRingHom) (X + C (1 : R)) := by
-  apply ringHom_ext
+      Polynomial.eval₂RingHom ((Polynomial.C : R →+* R[X]).comp σ.toRingHom) (Polynomial.X + Polynomial.C (1 : R)) := by
+  apply Polynomial.ringHom_ext
   · intro a
-    change (twistedTranslationEquiv σ) (C a) = _
+    change (twistedTranslationEquiv σ) (Polynomial.C a) = _
     simp
-  · change (twistedTranslationEquiv σ) X = _
+  · change (twistedTranslationEquiv σ) Polynomial.X = _
     simp
 
 private theorem ringEquiv_zpow_apply_comm {A : Type*} [CommRing A] (e : A ≃+* A) (n : ℤ)
@@ -144,23 +146,24 @@ private theorem ringEquiv_zpow_apply_of_step {A : Type*} [CommRing A] (e : A ≃
 /-- The `n`-th power of the twisted translation by `σ` sends the constant `C a` to
 `C ((σ ^ n) a)`. -/
 theorem twistedTranslationEquiv_zpow_C (σ : R ≃+* R) (n : ℤ) (a : R) :
-    (twistedTranslationEquiv σ ^ n) (C a) = C ((σ ^ n) a) :=
-  ringEquiv_zpow_apply_of_step _ (fun n => C ((σ ^ n) a)) _ (by simp) (fun n => by
+    (twistedTranslationEquiv σ ^ n) (Polynomial.C a) = Polynomial.C ((σ ^ n) a) :=
+  ringEquiv_zpow_apply_of_step _ (fun n => Polynomial.C ((σ ^ n) a)) _ (by simp) (fun n => by
     simp [zpow_add_one, ringEquiv_zpow_apply_comm]) n
 
 /-- Each integer power of the twisted translation lifts the corresponding power of `σ` along
 `Polynomial.C`. -/
 theorem twistedTranslationEquiv_zpow_comp_C (σ : R ≃+* R) (n : ℤ) :
-    (twistedTranslationEquiv σ ^ n).toRingHom.comp (C : R →+* R[X]) =
-      (C : R →+* R[X]).comp (σ ^ n).toRingHom :=
+    (twistedTranslationEquiv σ ^ n).toRingHom.comp (Polynomial.C : R →+* R[X]) =
+      (Polynomial.C : R →+* R[X]).comp (σ ^ n).toRingHom :=
   RingHom.ext fun a => twistedTranslationEquiv_zpow_C σ n a
 
 /-- The `n`-th power of the twisted translation sends `X` to `X + n`. -/
 theorem twistedTranslationEquiv_zpow_X (σ : R ≃+* R) (n : ℤ) :
-    (twistedTranslationEquiv σ ^ n) (X : R[X]) = X + (n : R[X]) :=
-  ringEquiv_zpow_apply_of_step _ (fun n => X + (n : R[X])) _ (by simp) (fun n => by
+    (twistedTranslationEquiv σ ^ n) (Polynomial.X : R[X]) = Polynomial.X + (n : R[X]) :=
+  ringEquiv_zpow_apply_of_step _ (fun n => Polynomial.X + (n : R[X])) _ (by simp) (fun n => by
     simp [add_assoc, add_comm]) n
 
 end Polynomial
 
 end
+end Stacks

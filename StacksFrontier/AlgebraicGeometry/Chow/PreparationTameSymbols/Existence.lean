@@ -23,6 +23,7 @@ maximal ideal.
 * [Stacks Project, Tag 0EAG](https://stacks.math.columbia.edu/tag/0EAG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -45,3 +46,4 @@ theorem exists_tameSymbolPreparation_of_ringKrullDim_eq_one {A : Type u} [CommRi
 end AlgebraicGeometry
 
 end
+end Stacks

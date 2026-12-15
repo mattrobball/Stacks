@@ -48,9 +48,10 @@ independent universes used for module-valued functors.
 * [Stacks Project, Tag 06V4](https://stacks.math.columbia.edu/tag/06V4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -98,7 +99,7 @@ public lemma isAdequate_biprod {F G : PresheafOfModules.{max u v w} (algebraRing
   exact IsAdequate.of_iso (isAdequate_kernel (biprod.map α β)
     (isAdequate_biprod_moduleExtension.{u, v, w} A M₁ M₂)
     (isAdequate_biprod_moduleExtension.{u, v, w} A N₁ N₂))
-    (biprod.mapIso eF eG ≪≫ kernelBiprodMapIso α β)
+    (biprod.mapIso eF eG ≪≫ CategoryTheory.Limits.kernelBiprodMapIso α β)
 
 /-- Adequacy is stable under binary products, which in a preadditive category are the binary
 biproducts. -/
@@ -122,3 +123,4 @@ public instance adequate_isClosedUnderFiniteProducts :
 end AdequateFunctor
 
 end
+end Stacks

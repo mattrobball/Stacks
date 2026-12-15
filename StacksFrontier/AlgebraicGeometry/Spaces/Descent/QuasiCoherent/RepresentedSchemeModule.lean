@@ -45,15 +45,17 @@ datum, in the sense of `AlgebraicGeometry.QuasicoherentDescentData.IsEffective`.
 * [Stacks Project, Tag 021U](https://stacks.math.columbia.edu/tag/021U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace QuasiCoherentDescent
 
@@ -66,9 +68,9 @@ variable {I : Type v} {U : BigFppfOver B S hS} (T : I → BigFppfOver B S hS)
 `AlgebraicGeometry.BigFppfOver.toScheme` is an equivalence at a family of the big fppf category
 over `S`. -/
 public theorem isEquivalence_restrictDescentData_representedFamily :
-    (Pseudofunctor.restrictDescentData modulePullbackPseudofunctor
+    (CategoryTheory.Pseudofunctor.restrictDescentData modulePullbackPseudofunctor
       (BigFppfOver.toScheme B S hS) f).IsEquivalence :=
-  Pseudofunctor.isEquivalence_restrictDescentData modulePullbackPseudofunctor
+  CategoryTheory.Pseudofunctor.isEquivalence_restrictDescentData modulePullbackPseudofunctor
     (BigFppfOver.toScheme B S hS)
     (fun i j => BigFppfOver.siteFibreProduct B S hS (f i) (f j))
     (fun i j => BigFppfOver.isPullback_map_siteFibreProduct B S hS (f i) (f j))
@@ -86,19 +88,19 @@ quasi-coherent module on the scheme underlying `U`. -/
 public theorem exists_isEffective_iso_reprSchemeDatum
     (hcov : (PreZeroHypercover.mk I (fun i => (BigFppfOver.toScheme B S hS).obj (T i))
       (fun i => (BigFppfOver.toScheme B S hS).map (f i))).presieve₀ ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U)) :
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U)) :
     ∃ D₀ : QuasicoherentDescentData (fun i => (BigFppfOver.toScheme B S hS).map (f i)),
-      D₀.IsEffective ∧ Nonempty ((Pseudofunctor.restrictDescentData
+      D₀.IsEffective ∧ Nonempty ((CategoryTheory.Pseudofunctor.restrictDescentData
         modulePullbackPseudofunctor (BigFppfOver.toScheme B S hS) f).obj D₀.obj ≅
           reprSchemeDatum B S hS T f D) := by
   have := isEquivalence_restrictDescentData_representedFamily B S hS T f
-  obtain ⟨D₁, ⟨e⟩⟩ : ∃ D₁, Nonempty ((Pseudofunctor.restrictDescentData
+  obtain ⟨D₁, ⟨e⟩⟩ : ∃ D₁, Nonempty ((CategoryTheory.Pseudofunctor.restrictDescentData
       modulePullbackPseudofunctor (BigFppfOver.toScheme B S hS) f).obj D₁ ≅
         reprSchemeDatum B S hS T f D) :=
     ⟨_, ⟨Functor.objObjPreimageIso _ _⟩⟩
   have hqc : ∀ i, (D₁.obj i).IsQuasicoherent := fun i =>
     ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent _)
-      (Pseudofunctor.DescentData.objIso e i).symm
+      (CategoryTheory.Pseudofunctor.DescentData.objIso e i).symm
       (isQuasicoherent_representedZariskiModule B S hS (U := T i) (D.F i) (D.quasicoherent i))
   exact ⟨⟨D₁, hqc⟩, QuasicoherentDescentData.isEffective_fpqcPrecoverage _ hcov _, ⟨e⟩⟩
 
@@ -108,7 +110,7 @@ public theorem exists_isEffective_iso_reprSchemeDatum_of_isCovering
     (hf : Topology.IsCovering .fpqc B S hS (fun i => yoneda.obj (T i))
       (fun i => yoneda.map (f i))) :
     ∃ D₀ : QuasicoherentDescentData (fun i => (BigFppfOver.toScheme B S hS).map (f i)),
-      D₀.IsEffective ∧ Nonempty ((Pseudofunctor.restrictDescentData
+      D₀.IsEffective ∧ Nonempty ((CategoryTheory.Pseudofunctor.restrictDescentData
         modulePullbackPseudofunctor (BigFppfOver.toScheme B S hS) f).obj D₀.obj ≅
           reprSchemeDatum B S hS T f D) :=
   exists_isEffective_iso_reprSchemeDatum B S hS T f D
@@ -121,3 +123,4 @@ end QuasiCoherentDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

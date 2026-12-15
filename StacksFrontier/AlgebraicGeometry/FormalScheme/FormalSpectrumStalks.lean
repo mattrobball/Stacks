@@ -62,12 +62,14 @@ source's remaining deferred verification, that `Γ(D(f) ∩ Spf A, 𝒪_{Spf A})
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
 universe u
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 variable {J : Type u} [SmallCategory J]
 
@@ -102,6 +104,7 @@ theorem isUnit_of_isLimit {F : J ⥤ TopCommRingCat.{u}} {c : Cone F} (hc : IsLi
 end TopCommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -153,8 +156,8 @@ theorem isInducing_spfOfQuotient (I : IdealsOfDefinition A) :
 isomorphism, the identification of `Spec (A/I_λ)` with the space of open primes being
 inducing. -/
 instance isIso_stalkPushforward_spfOfQuotientOn (I : SpfIndex A P)
-    (q : Spec (spfQuotientOn A I)) :
-    IsIso ((Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
+    (q : AlgebraicGeometry.Spec (spfQuotientOn A I)) :
+    IsIso ((AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
       (spfOfQuotientOn A I) q) :=
   TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing _
     (isInducing_spfOfQuotientOn A I) _ q
@@ -165,8 +168,8 @@ inducing.
 
 The ideals-of-definition case of `isIso_stalkPushforward_spfOfQuotientOn`. -/
 instance isIso_stalkPushforward_spfOfQuotient (I : IdealsOfDefinition A)
-    (q : Spec (spfQuotient A I)) :
-    IsIso ((Spec (spfQuotient A I)).presheaf.stalkPushforward CommRingCat.{u}
+    (q : AlgebraicGeometry.Spec (spfQuotient A I)) :
+    IsIso ((AlgebraicGeometry.Spec (spfQuotient A I)).presheaf.stalkPushforward CommRingCat.{u}
       (spfOfQuotient A I) q) :=
   isIso_stalkPushforward_spfOfQuotientOn (A := A) (P := IsIdealOfDefinition) (I := I) (q := q)
 
@@ -175,7 +178,7 @@ are the local rings of `Spec (A/I)`. -/
 theorem isLocalRing_stalk_spfComponentOn (I : SpfIndex A P) (x : spfSpace A) :
     IsLocalRing ((spfComponentOn A I).stalk x) := by
   obtain ⟨q, rfl⟩ := surjective_spfOfQuotientOn A I x
-  exact (asIso ((Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
+  exact (asIso ((AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
     (spfOfQuotientOn A I) q)).commRingCatIsoToRingEquiv.symm.isLocalRing
 
 /-- The stalks of the structure sheaf of `Spec (A/I)`, viewed on `Spf A`, are local rings: they
@@ -191,7 +194,7 @@ theorem isLocalRing_stalk_spfComponent (I : IdealsOfDefinition A) (x : spfSpace 
 /-- The term `𝒪_λ` of the inverse system defining `𝒪_{Spf A}`, as a presheafed space of rings on
 the space of open primes. -/
 noncomputable def spfComponentSpaceOn (I : SpfIndex A P) :
-    PresheafedSpace CommRingCat.{u} where
+    AlgebraicGeometry.PresheafedSpace CommRingCat.{u} where
   carrier := spfSpace A
   presheaf := spfComponentOn A I
 
@@ -200,14 +203,14 @@ the space of open primes.
 
 The ideals-of-definition case of `spfComponentSpaceOn`. -/
 @[reducible] noncomputable def spfComponentSpace (I : IdealsOfDefinition A) :
-    PresheafedSpace CommRingCat.{u} :=
+    AlgebraicGeometry.PresheafedSpace CommRingCat.{u} :=
   spfComponentSpaceOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
 /-- The identification of `Spec (A/I)` with `(Spf A, 𝒪_λ)` as presheafed spaces of rings: the
 sections agree on the nose, `𝒪_λ` being the pushforward of the structure sheaf of
 `Spec (A/I)`. -/
 noncomputable def spfComponentHomOn (I : SpfIndex A P) :
-    (Spec (spfQuotientOn A I)).toPresheafedSpace ⟶ spfComponentSpaceOn A I where
+    (AlgebraicGeometry.Spec (spfQuotientOn A I)).toPresheafedSpace ⟶ spfComponentSpaceOn A I where
   base := spfOfQuotientOn A I
   c := 𝟙 _
 
@@ -217,32 +220,32 @@ sections agree on the nose, `𝒪_λ` being the pushforward of the structure she
 
 The ideals-of-definition case of `spfComponentHomOn`. -/
 @[reducible] noncomputable def spfComponentHom (I : IdealsOfDefinition A) :
-    (Spec (spfQuotient A I)).toPresheafedSpace ⟶ spfComponentSpace A I :=
+    (AlgebraicGeometry.Spec (spfQuotient A I)).toPresheafedSpace ⟶ spfComponentSpace A I :=
   spfComponentHomOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
 /-- For ideals of definition `I ⊆ J` the morphism `Spec (A/J) → (Spf A, 𝒪_I)` of presheafed
 spaces of rings whose comparison map is the transition map of the inverse system. -/
 noncomputable def spfTransitionHomOn {I J : SpfIndex A P} (h : I.val ≤ J.val) :
-    (Spec (spfQuotientOn A J)).toPresheafedSpace ⟶ spfComponentSpaceOn A I :=
-  (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))).toLRSHom.toHom ≫ spfComponentHomOn A I
+    (AlgebraicGeometry.Spec (spfQuotientOn A J)).toPresheafedSpace ⟶ spfComponentSpaceOn A I :=
+  (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))).toLRSHom.toHom ≫ spfComponentHomOn A I
 
 /-- For ideals of definition `I ⊆ J` the morphism `Spec (A/J) → (Spf A, 𝒪_I)` of presheafed
 spaces of rings whose comparison map is the transition map of the inverse system.
 
 The ideals-of-definition case of `spfTransitionHomOn`. -/
 @[reducible] noncomputable def spfTransitionHom {I J : IdealsOfDefinition A} (h : I.val ≤ J.val) :
-    (Spec (spfQuotient A J)).toPresheafedSpace ⟶ spfComponentSpace A I :=
+    (AlgebraicGeometry.Spec (spfQuotient A J)).toPresheafedSpace ⟶ spfComponentSpace A I :=
   spfTransitionHomOn (A := A) (P := IsIdealOfDefinition) (I := I) (J := J) (h := h)
 
 /-- The stalk map of `AlgebraicGeometry.spfTransitionHomOn` is the stalk map of the transition map
 of the inverse system, followed by the comparison of the stalks of `𝒪_J` with those of
 `Spec (A/J)`. -/
 theorem stalkMap_spfTransitionHomOn {I J : SpfIndex A P} (h : I.val ≤ J.val)
-    (q : Spec (spfQuotientOn A J)) :
+    (q : AlgebraicGeometry.Spec (spfQuotientOn A J)) :
     (spfTransitionHomOn A h).stalkMap q =
       (TopCat.Presheaf.stalkFunctor CommRingCat.{u} (spfOfQuotientOn A J q)).map
           (spfTransitionOn A h) ≫
-        (Spec (spfQuotientOn A J)).presheaf.stalkPushforward CommRingCat.{u}
+        (AlgebraicGeometry.Spec (spfQuotientOn A J)).presheaf.stalkPushforward CommRingCat.{u}
           (spfOfQuotientOn A J) q := rfl
 
 /-- The stalk map of `AlgebraicGeometry.spfTransitionHom` is the stalk map of the transition map
@@ -251,11 +254,11 @@ of the inverse system, followed by the comparison of the stalks of `𝒪_J` with
 
 The ideals-of-definition case of `stalkMap_spfTransitionHomOn`. -/
 theorem stalkMap_spfTransitionHom {I J : IdealsOfDefinition A} (h : I.val ≤ J.val)
-    (q : Spec (spfQuotient A J)) :
+    (q : AlgebraicGeometry.Spec (spfQuotient A J)) :
     (spfTransitionHom A h).stalkMap q =
       (TopCat.Presheaf.stalkFunctor CommRingCat.{u} (spfOfQuotient A J q)).map
           (spfTransition A h) ≫
-        (Spec (spfQuotient A J)).presheaf.stalkPushforward CommRingCat.{u}
+        (AlgebraicGeometry.Spec (spfQuotient A J)).presheaf.stalkPushforward CommRingCat.{u}
           (spfOfQuotient A J) q :=
   stalkMap_spfTransitionHomOn (A := A) (P := IsIdealOfDefinition) (I := I) (J := J) (h := h)
     (q := q)
@@ -263,18 +266,18 @@ theorem stalkMap_spfTransitionHom {I J : IdealsOfDefinition A} (h : I.val ≤ J.
 /-- The stalk map of the identification of `Spec (A/I)` with `(Spf A, 𝒪_I)` is a local
 homomorphism, being an isomorphism. -/
 instance isLocalHom_stalkMap_spfComponentHomOn (I : SpfIndex A P)
-    (q : Spec (spfQuotientOn A I)) :
+    (q : AlgebraicGeometry.Spec (spfQuotientOn A I)) :
     IsLocalHom ((spfComponentHomOn A I).stalkMap q).hom := by
   have h1 : IsLocalHom ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} (spfOfQuotientOn A I q)).map
       (𝟙 (spfComponentOn A I))).hom := by
     rw [CategoryTheory.Functor.map_id]
     infer_instance
-  have h2 : IsLocalHom ((Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
+  have h2 : IsLocalHom ((AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
       (spfOfQuotientOn A I) q).hom := inferInstance
   have h3 : IsLocalHom
       (((TopCat.Presheaf.stalkFunctor CommRingCat.{u} (spfOfQuotientOn A I q)).map
           (𝟙 (spfComponentOn A I)) ≫
-        (Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
+        (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.stalkPushforward CommRingCat.{u}
           (spfOfQuotientOn A I) q).hom) :=
     @RingHom.isLocalHom_comp _ _ _ _ _ _ _ _ h2 h1
   exact h3
@@ -284,7 +287,7 @@ homomorphism, being an isomorphism.
 
 The ideals-of-definition case of `isLocalHom_stalkMap_spfComponentHomOn`. -/
 instance isLocalHom_stalkMap_spfComponentHom (I : IdealsOfDefinition A)
-    (q : Spec (spfQuotient A I)) :
+    (q : AlgebraicGeometry.Spec (spfQuotient A I)) :
     IsLocalHom ((spfComponentHom A I).stalkMap q).hom :=
   isLocalHom_stalkMap_spfComponentHomOn (A := A) (P := IsIdealOfDefinition) (I := I) (q := q)
 
@@ -297,16 +300,16 @@ theorem isLocalHom_stalkFunctor_map_spfTransitionOn {I J : SpfIndex A P} (h : I.
       ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map (spfTransitionOn A h)).hom := by
   obtain ⟨q, rfl⟩ := surjective_spfOfQuotientOn A J x
   have hcomp : IsLocalHom ((spfTransitionHomOn A h).stalkMap q).hom := by
-    rw [spfTransitionHomOn, PresheafedSpace.stalkMap.comp]
+    rw [spfTransitionHomOn, AlgebraicGeometry.PresheafedSpace.stalkMap.comp]
     exact @RingHom.isLocalHom_comp _ _ _ _ _ _ _ _
-      (LocallyRingedSpace.isLocalHomStalkMap
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))).toLRSHom q)
+      (AlgebraicGeometry.LocallyRingedSpace.isLocalHomStalkMap
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))).toLRSHom q)
       (isLocalHom_stalkMap_spfComponentHomOn A I _)
   rw [stalkMap_spfTransitionHomOn] at hcomp
   exact @isLocalHom_of_comp _ _ _ _ _ _
     ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} (spfOfQuotientOn A J q)).map
       (spfTransitionOn A h)).hom
-    ((Spec (spfQuotientOn A J)).presheaf.stalkPushforward CommRingCat.{u}
+    ((AlgebraicGeometry.Spec (spfQuotientOn A J)).presheaf.stalkPushforward CommRingCat.{u}
       (spfOfQuotientOn A J) q).hom hcomp
 
 /-- The transition map `𝒪_I → 𝒪_J` of the inverse system defining `𝒪_{Spf A}` is a local
@@ -324,7 +327,7 @@ theorem isLocalHom_stalkFunctor_map_spfTransition {I J : IdealsOfDefinition A} (
 
 /-- The term `𝒪_λ` of the inverse system defining `𝒪_{Spf A}`, as a ringed space on the space of
 open primes. -/
-noncomputable def spfComponentRingedSpaceOn (I : SpfIndex A P) : RingedSpace.{u} where
+noncomputable def spfComponentRingedSpaceOn (I : SpfIndex A P) : AlgebraicGeometry.RingedSpace.{u} where
   carrier := spfSpace A
   presheaf := spfComponentOn A I
   IsSheaf := isSheaf_spfComponentOn A I
@@ -334,7 +337,7 @@ open primes.
 
 The ideals-of-definition case of `spfComponentRingedSpaceOn`. -/
 @[reducible] noncomputable def spfComponentRingedSpace (I : IdealsOfDefinition A) :
-    RingedSpace.{u} :=
+    AlgebraicGeometry.RingedSpace.{u} :=
   spfComponentRingedSpaceOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
 /-- The projection of `𝒪_{Spf A} = lim 𝒪_λ` onto the term `𝒪_λ` of the inverse system defining
@@ -425,9 +428,9 @@ theorem isLocalHom_spfProjectionOn_stalk (μ : SpfIndex A P) (x : spfSpace A) :
       ∀ (y : spfSpace A) (hy : y ∈ V),
         IsUnit ((spfComponentOn A μ).germ U y (hVU hy) sμ) :=
     ⟨(spfComponentRingedSpaceOn A μ).basicOpen sμ,
-      RingedSpace.basicOpen_le (spfComponentRingedSpaceOn A μ) sμ,
-      (RingedSpace.mem_basicOpen (spfComponentRingedSpaceOn A μ) sμ x hxU).2 haC,
-      fun y hy => (RingedSpace.mem_basicOpen (spfComponentRingedSpaceOn A μ) sμ y _).1 hy⟩
+      AlgebraicGeometry.RingedSpace.basicOpen_le (spfComponentRingedSpaceOn A μ) sμ,
+      (AlgebraicGeometry.RingedSpace.mem_basicOpen (spfComponentRingedSpaceOn A μ) sμ x hxU).2 haC,
+      fun y hy => (AlgebraicGeometry.RingedSpace.mem_basicOpen (spfComponentRingedSpaceOn A μ) sμ y _).1 hy⟩
   set res : ((spfPresheafOn A P).obj (op V)).α :=
     ((spfPresheafOn A P).map (homOfLE hVU).op).val s
   have hcomponent : ∀ lam : SpfIndex A P,
@@ -439,7 +442,7 @@ theorem isLocalHom_spfProjectionOn_stalk (μ : SpfIndex A P) (x : spfSpace A) :
           (pseudoDiscrete (spfComponentOn A lam)).obj (op V) => k.val s)
         ((spfProjectionOn A lam).naturality (homOfLE hVU).op)
     rw [hslres]
-    refine RingedSpace.isUnit_of_isUnit_germ (spfComponentRingedSpaceOn A lam) V _ fun y hy => ?_
+    refine AlgebraicGeometry.RingedSpace.isUnit_of_isUnit_germ (spfComponentRingedSpaceOn A lam) V _ fun y hy => ?_
     exact cast (congrArg IsUnit ((spfComponentOn A lam).germ_res_apply (homOfLE hVU) y hy
       (((spfProjectionOn A lam).app (op U)).val s))).symm
       (isUnit_germ_spfProjectionOn_of_isUnit A lam s (hVU hy) (hVmem y hy))
@@ -523,3 +526,4 @@ theorem spfwLTRS_toPresheafedSpace (hA : IsWeaklyPreAdmissible A) :
     (spfwLTRS A hA).toPresheafedSpace = SpfOn A IsWeakIdealOfDefinition := rfl
 
 end AlgebraicGeometry
+end Stacks

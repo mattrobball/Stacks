@@ -96,24 +96,24 @@ namespace Stacks.EtaleCohomology
 
 open Stacks.GroupCohomology
 
-variable (K : Type u) [Field K] (s : GeometricPoint (Spec (.of K)))
+variable (K : Type u) [Field K] (s : AlgebraicGeometry.GeometricPoint (Spec (.of K)))
 
 /-- The canonical degree-zero comparison from the invariants of a continuous module for the
 absolute Galois group at a geometric point of `Spec K` to its zeroth Galois cohomology group,
 `Mᴳ ≅ H ⁰(K, M)`. -/
 public noncomputable def invariantsIsoZerothGroupCohomology
-    (M : ContinuousGModule.{u, u} (GeometricPoint.absoluteGaloisGroup s)) :
-    (continuousGModuleInvariants (GeometricPoint.absoluteGaloisGroup s)).obj M ≅
-      continuousGroupCohomology (GeometricPoint.absoluteGaloisGroup s) 0 M :=
+    (M : ContinuousGModule.{u, u} (AlgebraicGeometry.GeometricPoint.absoluteGaloisGroup s)) :
+    (continuousGModuleInvariants (AlgebraicGeometry.GeometricPoint.absoluteGaloisGroup s)).obj M ≅
+      continuousGroupCohomology (AlgebraicGeometry.GeometricPoint.absoluteGaloisGroup s) 0 M :=
   invariantsIsoZerothCohomology.{u, u} _ M
 
 /-- The degree-zero identification with Galois cohomology is the canonical unit of the right
 derived invariants functor. -/
 public theorem invariantsIsoZerothGroupCohomology_unit
-    (M : ContinuousGModule.{u, u} (GeometricPoint.absoluteGaloisGroup s)) :
+    (M : ContinuousGModule.{u, u} (AlgebraicGeometry.GeometricPoint.absoluteGaloisGroup s)) :
     (invariantsIsoZerothGroupCohomology K s M).hom =
       Stacks.RightDerivedPlus.rightDerivedZeroUnit
-        (continuousGModuleInvariants (GeometricPoint.absoluteGaloisGroup s)) M :=
+        (continuousGModuleInvariants (AlgebraicGeometry.GeometricPoint.absoluteGaloisGroup s)) M :=
   invariantsIsoZerothCohomology_hom _ M
 
 end Stacks.EtaleCohomology

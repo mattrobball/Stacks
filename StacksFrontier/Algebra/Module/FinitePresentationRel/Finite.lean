@@ -29,6 +29,7 @@ relative notion coincides with ordinary finite presentation, so the content is o
 for non-Noetherian `R`.
 -/
 
+namespace Stacks
 open MvPolynomial
 
 universe u
@@ -308,8 +309,8 @@ theorem Module.finitePresentationRel_iff_of_finite
   obtain ⟨m, b, hbspan⟩ := Module.Finite.exists_fin (R := A) (M := B)
   have : Algebra.IsIntegral A B := Algebra.IsIntegral.of_finite A B
   choose P hPmonic hPeval using fun j =>
-    (Algebra.IsIntegral.isIntegral (R := A) (b j)).exists_monic_aeval_map_eq_zero
-      α.toRingHom hαsurj
+    (Stacks.IsIntegral.exists_monic_aeval_map_eq_zero (Algebra.IsIntegral.isIntegral (R := A) (b j))
+      α.toRingHom hαsurj)
   set W : Type _ := MvPolynomial (Fin n ⊕ Fin m) R
   set iAW : A' →ₐ[R] W := MvPolynomial.rename Sum.inl with hiAWdef
   set δ : W →ₐ[R] B :=
@@ -322,16 +323,16 @@ theorem Module.finitePresentationRel_iff_of_finite
     simpa [IsScalarTower.toAlgHom_apply] using congrArg (fun f => f w) hcompat
   have hδXr : ∀ j, δ (MvPolynomial.X (Sum.inr j) : W) = b j := fun j => by
     rw [hδdef, MvPolynomial.aeval_X, Sum.elim_inr]
-  have hδsurj : Function.Surjective δ := δ.surjective_of_span_eq_top hbspan
+  have hδsurj : Function.Surjective δ := (AlgHom.surjective_of_span_eq_top δ hbspan
     (fun a => by
       obtain ⟨w, rfl⟩ := hαsurj a
-      exact ⟨iAW w, hδiAW w⟩)
+      exact ⟨iAW w, hδiAW w⟩))
     fun j => ⟨MvPolynomial.X (Sum.inr j), hδXr j⟩
   set rel : Fin m → W := fun j =>
     Polynomial.aeval (MvPolynomial.X (Sum.inr j)) ((P j).map iAW.toRingHom)
   set I : Ideal W := Ideal.span (Set.range rel) with hIdef
   have hδrel : ∀ j, δ (rel j) = 0 := fun j =>
-    δ.map_aeval_map_eq_zero α iAW hδiAW _ (P j) ((hδXr j).symm ▸ hPeval j)
+    (AlgHom.map_aeval_map_eq_zero δ α iAW hδiAW _ (P j) ((hδXr j).symm ▸ hPeval j))
   have hWgen := MvPolynomial.adjoin_range_rename_inl_union_range_X_inr R (Fin n) (Fin m)
   refine ⟨fun hA3 => (Module.finitePresentationRel_iff_allFPCovers (R := R) (A := B) (M := M)).mp
     ⟨n + m, Module.exists_fin_presentation_of_sum δ hδsurj <|
@@ -342,3 +343,4 @@ theorem Module.finitePresentationRel_iff_of_finite
     ⟨n, α, hαsurj, Module.finitePresentation_of_allFPCovers_descend R A B M hB3 A' W α iAW
       (fun j => MvPolynomial.X (Sum.inr j)) hWgen δ hδsurj P hPmonic hδiAW rel (fun _ => rfl) I
       hIdef hδrel⟩
+end Stacks

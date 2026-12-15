@@ -52,27 +52,29 @@ for perfect complexes.
 * [Stacks Project, Tag 0BDP](https://stacks.math.columbia.edu/tag/0BDP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SheafOfModules
 
 /-- **The descent condition implies triviality, for a module trivial along a section.** Let
 `e` be a section of `p : P ⟶ S` and let the pullback of `L` along `e` be trivial. If `L`
 descends along a base change `g : T ⟶ S`, then the pullback of `L` to `P ×_S T` is trivial. -/
-theorem isTrivial_modulePullback_fst_of_descendsFromBase {S P : Scheme.{u}} (p : P ⟶ S)
+theorem isTrivial_modulePullback_fst_of_descendsFromBase {S P : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S)
     (e : S ⟶ P) (he : e ≫ p = 𝟙 S)
     (L : _root_.SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
     (hL : IsTrivial S.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) S.IsSheaf)
       ((modulePullback e.toLRSHom.toShHom).obj L))
-    {T : Scheme.{u}} (g : T ⟶ S) (hd : DescendsFromBase p L g) :
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (hd : DescendsFromBase p L g) :
     IsTrivial (pullback p g).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) (pullback p g).IsSheaf)
       ((modulePullback (pullback.fst p g).toLRSHom.toShHom).obj L) := by
@@ -87,7 +89,7 @@ theorem isTrivial_modulePullback_fst_of_descendsFromBase {S P : Scheme.{u}} (p :
     exact isTrivial_modulePullback_scheme_of_comp g e (g ≫ e) rfl hL
   have h4 : IsTrivial T.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) T.IsSheaf)
-      ((modulePullback (Scheme.Hom.toLRSHom (𝟙 T)).toShHom).obj N) := by
+      ((modulePullback (AlgebraicGeometry.Scheme.Hom.toLRSHom (𝟙 T)).toShHom).obj N) := by
     rw [← hsnd]
     exact ⟨(RingedSpaceModuleAdjunction.modulePullbackComp
       et.toLRSHom.toShHom (pullback.snd p g).toLRSHom.toShHom).app N ≪≫
@@ -100,13 +102,13 @@ theorem isTrivial_modulePullback_fst_of_descendsFromBase {S P : Scheme.{u}} (p :
 /-- **For a module trivial along a section, the descent locus is the triviality locus.** The
 descent condition of Stacks Tag 0BDP along a base change `g : T ⟶ S` holds exactly when the
 pullback of `L` to `P ×_S T` is trivial. -/
-theorem descendsFromBase_iff_isTrivial_modulePullback_fst {S P : Scheme.{u}} (p : P ⟶ S)
+theorem descendsFromBase_iff_isTrivial_modulePullback_fst {S P : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S)
     (e : S ⟶ P) (he : e ≫ p = 𝟙 S)
     (L : _root_.SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
     (hL : IsTrivial S.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) S.IsSheaf)
       ((modulePullback e.toLRSHom.toShHom).obj L))
-    {T : Scheme.{u}} (g : T ⟶ S) :
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     DescendsFromBase p L g ↔
       IsTrivial (pullback p g).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
@@ -120,7 +122,7 @@ end SheafOfModules
 /-- **The base is a descent locus for a trivial module.** If `E` on `X` is trivial then every
 base change `g : T ⟶ S` satisfies the descent condition for `E`, so the identity of `S` has the
 universal property of the descent locus of Stacks Tag 0BDP. -/
-theorem isDescentLocus_id_of_isTrivial {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isDescentLocus_id_of_isTrivial {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (E : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     (hE : SheafOfModules.IsTrivial X.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) X.IsSheaf) E) :
@@ -137,7 +139,7 @@ theorem isDescentLocus_id_of_isTrivial {X S : Scheme.{u}} (f : X ⟶ S)
 
 namespace SheafOfModules
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The conclusion of Stacks Tag 0BF3 is the germ of the descent condition at the point.**
 In the situation of that tag, there is an open neighbourhood `U` of `s` over which `L` is
@@ -176,11 +178,11 @@ theorem exists_descendsFromBase_iff_exists_isTrivial_on_open
 -- to the conclusion, under the first face hypothesis alone. The remaining hypotheses are carried
 -- unchanged from the tag and are not used.
 example
-    [Flat f] [IsProper f] (_hfp : FinitePresentation f)
-    (_hfO : ∀ {T : Scheme.{u}} (a : T ⟶ S),
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (_hfp : FinitePresentation f)
+    (_hfO : ∀ {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd f a).toLRSHom.toShHom))
-    [Flat g] [IsProper g] (_hgp : FinitePresentation g)
-    (_hgO : ∀ {T : Scheme.{u}} (a : T ⟶ S),
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsProper g] (_hgp : FinitePresentation g)
+    (_hgO : ∀ {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd g a).toLRSHom.toShHom))
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
     (τ : S ⟶ Y) (hτ : τ ≫ g = 𝟙 S)
@@ -224,3 +226,4 @@ end SheafOfModules
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -24,11 +24,13 @@ parts (1) and (3) are `AlgebraicGeometry.Space.isPHCovering_of_isIso` and
 * [Stacks Project, Tag 0DBF](https://stacks.math.columbia.edu/tag/0DBF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -37,7 +39,7 @@ and `{Xᵢⱼ i j ⟶ Xᵢ i}` is a ph covering for every `i`, then the family o
 `Xᵢⱼ i j ⟶ Xᵢ i ⟶ X`, indexed by `Σ i, J i`, is a ph covering of `X`. -/
 @[stacks 0DFJ "composition"]
 theorem isPHCovering_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {J : I → Type w}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (Xᵢ : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : ∀ i, Xᵢ i ⟶ X)
@@ -54,3 +56,4 @@ theorem isPHCovering_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

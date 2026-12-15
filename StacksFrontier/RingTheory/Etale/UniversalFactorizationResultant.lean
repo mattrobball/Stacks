@@ -71,7 +71,7 @@ variable {R S ι σ : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The Jacobian of a pre-submersive presentation, with finitely many relations, of a formally
 unramified algebra is a unit. -/
-theorem isUnit_jacobian_of_formallyUnramified [Finite σ] [FormallyUnramified R S]
+theorem _root_.Stacks.Algebra.PreSubmersivePresentation.isUnit_jacobian_of_formallyUnramified [Finite σ] [FormallyUnramified R S]
     (P : PreSubmersivePresentation R S ι σ) : IsUnit P.jacobian := by
   classical
   cases nonempty_fintype σ
@@ -116,7 +116,7 @@ namespace Polynomial
 
 /-- The image of the free monic polynomial of degree `n` under any ring map has degree at most
 `n`. -/
-theorem natDegree_map_freeMonic_le {R S : Type*} [CommRing R] [Semiring S] (n : ℕ)
+theorem _root_.Stacks.Polynomial.natDegree_map_freeMonic_le {R S : Type*} [CommRing R] [Semiring S] (n : ℕ)
     (f : MvPolynomial (Fin n) R →+* S) : ((freeMonic R n).map f).natDegree ≤ n := by
   refine natDegree_map_le.trans ?_
   cases subsingleton_or_nontrivial R
@@ -142,7 +142,7 @@ local notation "𝐡" => Polynomial.map (AlgHom.toRingHom (Algebra.TensorProduct
 /-- The `R[a]`-algebra map `R[a][b, c] → S` sending `bᵢ ↦ bᵢ` and `cⱼ ↦ cⱼ` is surjective. -/
 @[stacks 00UA "The symbolic presentation `S = R[b, c]/(a_k(b, c) - a_k)`: the map from
 `R[b, c]` is surjective."]
-theorem surjective_aeval_universalFactorizationMap :
+theorem _root_.Stacks.MvPolynomial.surjective_aeval_universalFactorizationMap :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     Function.Surjective (aeval (R := MvPolynomial (Fin n) R) (S₁ := 𝓢)
       (Sum.elim (fun i ↦ X i ⊗ₜ[R] 1) fun j ↦ 1 ⊗ₜ[R] X j)) :=
@@ -153,7 +153,7 @@ theorem surjective_aeval_universalFactorizationMap :
 `aⱼ(b, c)` is the image of `aⱼ` written as a polynomial in the `b`'s and `c`'s. -/
 @[stacks 00UA "The symbolic presentation `S = R[b, c]/(a_k(b, c) - a_k)`: the kernel. The
 polynomial `a_k(b, c)` is the image of `a_k` under `R[a] → S ≃ R[b, c]`."]
-theorem ker_aeval_universalFactorizationMap :
+theorem _root_.Stacks.MvPolynomial.ker_aeval_universalFactorizationMap :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     RingHom.ker (aeval (R := MvPolynomial (Fin n) R) (S₁ := 𝓢)
       (Sum.elim (fun i ↦ X i ⊗ₜ[R] 1) fun j ↦ 1 ⊗ₜ[R] X j)) =
@@ -172,7 +172,7 @@ relations. -/
 @[stacks 00UA "The matrix of partial derivatives is the Sylvester matrix of `g` and `h`.
 Mathlib's `Polynomial.sylvester` is the transpose of the source's matrix, and the variables are
 ordered by increasing degree; see the module docstring."]
-theorem pderiv_universalFactorizationMap_eq_sylvester :
+theorem _root_.Stacks.MvPolynomial.pderiv_universalFactorizationMap_eq_sylvester :
     (Matrix.of fun (i : Fin m ⊕ Fin k) (j : Fin n) ↦ pderiv i
       ((tensorEquivSum R (Fin m) (Fin k) R (universalFactorizationMap R n m k hn (X j))).map C -
         C (X j))) =
@@ -197,7 +197,7 @@ theorem pderiv_universalFactorizationMap_eq_sylvester :
 
 /-- The image in `S[x]` of the generic polynomial with coefficients the `bᵢ` in `R[a][b, c]` is
 `g`. -/
-private theorem map_aeval_freeMonic_inl :
+private theorem _root_.Stacks.MvPolynomial.map_aeval_freeMonic_inl :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     ((Polynomial.freeMonic R m).map ((mapAlgHom (Algebra.ofId R (MvPolynomial (Fin n) R))).comp
         (rename Sum.inl)).toRingHom).map (aeval (R := MvPolynomial (Fin n) R) (S₁ := 𝓢)
@@ -209,7 +209,7 @@ private theorem map_aeval_freeMonic_inl :
 
 /-- The image in `S[x]` of the generic polynomial with coefficients the `cⱼ` in `R[a][b, c]` is
 `h`. -/
-private theorem map_aeval_freeMonic_inr :
+private theorem _root_.Stacks.MvPolynomial.map_aeval_freeMonic_inr :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     ((Polynomial.freeMonic R k).map ((mapAlgHom (Algebra.ofId R (MvPolynomial (Fin n) R))).comp
         (rename Sum.inr)).toRingHom).map (aeval (R := MvPolynomial (Fin n) R) (S₁ := 𝓢)
@@ -226,7 +226,7 @@ of the matrix of the `S`-linear map `S[x]_{<m} × S[x]_{<k} → S[x]_{<m+k}`,
 `S[x]_{<m} ⊕ S[x]_{<n} → S[x]_{<n+m}`, `a ⊕ b ↦ ag + bh`, stated for the matrix of partial
 derivatives with entries in `S`. Mathlib's `Polynomial.sylvesterMap` lists the two summands in
 the other order; see the module docstring."]
-theorem aeval_pderiv_universalFactorizationMap_eq_transpose_toMatrix_sylvesterMap :
+theorem _root_.Stacks.MvPolynomial.aeval_pderiv_universalFactorizationMap_eq_transpose_toMatrix_sylvesterMap :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     (Matrix.of fun (i : Fin m ⊕ Fin k) (j : Fin n) ↦
       aeval (R := MvPolynomial (Fin n) R) (S₁ := 𝓢)
@@ -237,14 +237,14 @@ theorem aeval_pderiv_universalFactorizationMap_eq_transpose_toMatrix_sylvesterMa
       (((Polynomial.degreeLT.basis 𝓢 m).prod (Polynomial.degreeLT.basis 𝓢 k)).reindex
         finSumFinEquiv)
       (Polynomial.degreeLT.basis 𝓢 (m + k))
-      (Polynomial.sylvesterMap 𝐠 𝐡 (Polynomial.natDegree_map_freeMonic_le m _)
-        (Polynomial.natDegree_map_freeMonic_le k _))).submatrix (finCongr hn) finSumFinEquiv)ᵀ := by
+      (Polynomial.sylvesterMap 𝐠 𝐡 (Stacks.Polynomial.natDegree_map_freeMonic_le m _)
+        (Stacks.Polynomial.natDegree_map_freeMonic_le k _))).submatrix (finCongr hn) finSumFinEquiv)ᵀ := by
   let := (universalFactorizationMap R n m k hn).toAlgebra
   ext i j : 1
-  have h := congr($(pderiv_universalFactorizationMap_eq_sylvester R n m k hn) i j)
+  have h := congr($(Stacks.MvPolynomial.pderiv_universalFactorizationMap_eq_sylvester R n m k hn) i j)
   rw [Polynomial.toMatrix_sylvesterMap']
   simp only [Matrix.of_apply, Matrix.transpose_apply, Matrix.submatrix_apply] at h ⊢
-  rw [h, ← map_aeval_freeMonic_inl R n m k hn, ← map_aeval_freeMonic_inr R n m k hn,
+  rw [h, ← Stacks.MvPolynomial.map_aeval_freeMonic_inl R n m k hn, ← Stacks.MvPolynomial.map_aeval_freeMonic_inr R n m k hn,
     Polynomial.sylvester_map_map]
   rfl
 
@@ -253,7 +253,7 @@ with the variables `b₀, …, bₘ₋₁, c₀, …, cₖ₋₁` in this order,
 `Res(g, h)`. -/
 @[stacks 00UA "The determinant `Δ` of the matrix of partial derivatives is the resultant
 `Res_x(g, h)`."]
-theorem aeval_det_pderiv_universalFactorizationMap :
+theorem _root_.Stacks.MvPolynomial.aeval_det_pderiv_universalFactorizationMap :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     aeval (R := MvPolynomial (Fin n) R) (S₁ := 𝓢)
       (Sum.elim (fun i ↦ X i ⊗ₜ[R] 1) fun j ↦ 1 ⊗ₜ[R] X j)
@@ -280,7 +280,7 @@ theorem aeval_det_pderiv_universalFactorizationMap :
 
 /-- `R[a] → S[1/Δ]` is étale, where `Δ = Res(g, h)`. -/
 @[stacks 00UA "The conclusion: `R → S[1/Δ] = S[1/Res_x(g, h)]` is étale."]
-theorem etale_localizationAway_resultant_universalFactorizationMap :
+theorem _root_.Stacks.MvPolynomial.etale_localizationAway_resultant_universalFactorizationMap :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     Algebra.Etale (MvPolynomial (Fin n) R) (Localization.Away (Polynomial.resultant 𝐠 𝐡)) := by
   let := (universalFactorizationMap R n m k hn).toAlgebra
@@ -305,14 +305,14 @@ theorem etale_localizationAway_resultant_universalFactorizationMap :
   infer_instance
 
 /-- If `R[a] → S_f` is étale for some `f ∉ q`, then `Δ = Res(g, h) ∉ q`. -/
-private theorem resultant_notMem_of_etale (q : Ideal 𝓢) [q.IsPrime] (f : 𝓢) (hf : f ∉ q) :
+private theorem _root_.Stacks.MvPolynomial.resultant_notMem_of_etale (q : Ideal 𝓢) [q.IsPrime] (f : 𝓢) (hf : f ∉ q) :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     Algebra.Etale (MvPolynomial (Fin n) R) (Localization.Away f) →
       Polynomial.resultant 𝐠 𝐡 ∉ q := by
   let := (universalFactorizationMap R n m k hn).toAlgebra
   intro _
-  have hu := ((Algebra.PreSubmersivePresentation.localizationAway (Localization.Away f) f).comp
-    (universalFactorizationMapPresentation R n m k hn)).isUnit_jacobian_of_formallyUnramified
+  have hu := (Stacks.Algebra.PreSubmersivePresentation.isUnit_jacobian_of_formallyUnramified ((Algebra.PreSubmersivePresentation.localizationAway (Localization.Away f) f).comp
+    (universalFactorizationMapPresentation R n m k hn)))
   rw [Algebra.PreSubmersivePresentation.comp_jacobian_eq_jacobian_smul_jacobian,
     universalFactorizationMapPresentation_jacobian, Algebra.smul_def, map_mul] at hu
   have hΔ := (IsUnit.mul_iff.mp (IsUnit.mul_iff.mp hu).1).2
@@ -327,15 +327,15 @@ private theorem resultant_notMem_of_etale (q : Ideal 𝓢) [q.IsPrime] (f : 𝓢
 @[stacks 00UA "For a prime `q ⊂ S`: (1) `R → S` is étale at `q`, (2) `Δ = Res_x(g, h) ∉ q`,
 (3) the images of `g, h` in `κ(q)[x]` are relatively prime, are equivalent. Étale at `q` is the
 source's definition, `∃ f ∉ q, Algebra.Etale R (Localization.Away f)`."]
-theorem tfae_universalFactorizationMap_etale (q : Ideal 𝓢) [q.IsPrime] :
+theorem _root_.Stacks.MvPolynomial.tfae_universalFactorizationMap_etale (q : Ideal 𝓢) [q.IsPrime] :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     List.TFAE [∃ f ∉ q, Algebra.Etale (MvPolynomial (Fin n) R) (Localization.Away f),
       Polynomial.resultant 𝐠 𝐡 ∉ q,
       IsCoprime (𝐠.map (algebraMap 𝓢 q.ResidueField)) (𝐡.map (algebraMap 𝓢 q.ResidueField))] := by
   let := (universalFactorizationMap R n m k hn).toAlgebra
-  tfae_have 1 → 2 := fun ⟨f, hf, h⟩ ↦ resultant_notMem_of_etale R n m k hn q f hf h
+  tfae_have 1 → 2 := fun ⟨f, hf, h⟩ ↦ Stacks.MvPolynomial.resultant_notMem_of_etale R n m k hn q f hf h
   tfae_have 2 → 1 := fun h ↦
-    ⟨_, h, etale_localizationAway_resultant_universalFactorizationMap R n m k hn⟩
+    ⟨_, h, Stacks.MvPolynomial.etale_localizationAway_resultant_universalFactorizationMap R n m k hn⟩
   tfae_have 2 ↔ 3 := by
     have hg : (𝐠).Monic := (Polynomial.monic_freeMonic R m).map _
     have hh : (𝐡).Monic := (Polynomial.monic_freeMonic R k).map _
@@ -350,7 +350,7 @@ nonzero kernel if and only if these images have a common factor which is not a u
 `Mat(n + m, κ(q))` has a kernel if and only if `ḡ, h̄` have a factor in common. Mathlib's
 `Polynomial.sylvester` is the transpose of the source's matrix; a square matrix over a field and
 its transpose have a nonzero kernel simultaneously."]
-theorem exists_mulVec_sylvester_map_eq_zero_iff (q : Ideal 𝓢) [q.IsPrime] :
+theorem _root_.Stacks.MvPolynomial.exists_mulVec_sylvester_map_eq_zero_iff (q : Ideal 𝓢) [q.IsPrime] :
     (∃ v ≠ 0, Polynomial.sylvester (𝐠.map (algebraMap 𝓢 q.ResidueField))
       (𝐡.map (algebraMap 𝓢 q.ResidueField)) m k *ᵥ v = 0) ↔
     ∃ d, d ∣ 𝐠.map (algebraMap 𝓢 q.ResidueField) ∧ d ∣ 𝐡.map (algebraMap 𝓢 q.ResidueField) ∧
@@ -374,16 +374,16 @@ theorem exists_mulVec_sylvester_map_eq_zero_iff (q : Ideal 𝓢) [q.IsPrime] :
 `Δ = Res(g, h) ∉ q`. -/
 @[stacks 00UA "(1) ⇔ (2), with étale at `q` read as Mathlib's `Algebra.IsEtaleAt`, which agrees
 with the source's definition since `S` is of finite presentation over `R`."]
-theorem isEtaleAt_universalFactorizationMap_iff (q : Ideal 𝓢) [q.IsPrime] :
+theorem _root_.Stacks.MvPolynomial.isEtaleAt_universalFactorizationMap_iff (q : Ideal 𝓢) [q.IsPrime] :
     letI := (universalFactorizationMap R n m k hn).toAlgebra
     Algebra.IsEtaleAt (MvPolynomial (Fin n) R) q ↔ Polynomial.resultant 𝐠 𝐡 ∉ q := by
   let := (universalFactorizationMap R n m k hn).toAlgebra
   have : Algebra.FinitePresentation (MvPolynomial (Fin n) R) 𝓢 :=
     finitePresentation_universalFactorizationMap R n m k hn
-  have := etale_localizationAway_resultant_universalFactorizationMap R n m k hn
+  have := Stacks.MvPolynomial.etale_localizationAway_resultant_universalFactorizationMap R n m k hn
   refine ⟨fun _ ↦ ?_, fun h ↦ ?_⟩
   · obtain ⟨f, hf, h⟩ := Algebra.exists_etale_of_isEtaleAt (R := MvPolynomial (Fin n) R) q
-    exact resultant_notMem_of_etale R n m k hn q f hf h
+    exact Stacks.MvPolynomial.resultant_notMem_of_etale R n m k hn q f hf h
   · exact Algebra.basicOpen_subset_etaleLocus_iff.mpr inferInstance
       (show (⟨q, ‹_›⟩ : PrimeSpectrum 𝓢) ∈ PrimeSpectrum.basicOpen _ from h)
 

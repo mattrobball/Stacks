@@ -91,9 +91,10 @@ the essential smallness of the site is used instead.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 * [Stacks Project, Tag 0D6K](https://stacks.math.columbia.edu/tag/0D6K)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open Stacks.TruncationTower
 
 universe u
@@ -119,7 +120,7 @@ public def isTerminal_baseObject : IsTerminal (baseObject B A hS) := by
 /-- Global sections on `(Aff/Spec A)_fppf`, with scalars in `A`: sections over the final object
 `Spec A` of the site, with scalars restricted along `A ≅ Γ(Spec A, 𝒪)`. -/
 public def globalSections : SheafOfModules.{u} (structureSheaf B A hS) ⥤ ModuleCat.{u} A :=
-  SheafOfModules.evaluation (structureSheaf B A hS) (op (baseObject B A hS)) ⋙
+  _root_.SheafOfModules.evaluation (structureSheaf B A hS) (op (baseObject B A hS)) ⋙
     ModuleCat.restrictScalars (structureAlgebraMap B A hS (op (baseObject B A hS))).hom
 
 /-- Global sections are additive, so they extend termwise to complexes. -/
@@ -639,7 +640,7 @@ private lemma rightAcyclic_forget_of_isZero_cohomology
     (F : SheafOfModules.{u} R)
     (hF : ∀ (U : C) (n : ℕ),
       IsZero (Sheaf.H'.{max uC u} ((SheafOfModules.toSheaf R).obj F) (n + 1) U)) :
-    (SheafOfModules.forget R).rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.forget R) F) := by
   rw [Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = n + 1 := ⟨p - 1, by omega⟩
@@ -682,8 +683,8 @@ public lemma isIso_derivedComparison_of_rightAcyclic
     (hRGamma : RGamma.IsRightDerivedFunctor unit
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheaf B A hS)) (.up ℤ)))
     (hacyclic : ∀ N : ModuleCat.{u} A,
-      (SheafOfModules.forget (structureSheaf B A hS)).rightAcyclic
-        ((baseChangeSheafFunctor B A hS).obj N))
+      (CategoryTheory.Functor.rightAcyclic (SheafOfModules.forget (structureSheaf B A hS))
+        ((baseChangeSheafFunctor B A hS).obj N)))
     (M : CochainComplex (ModuleCat.{u} A) ℤ) :
     IsIso (derivedComparison B A hS RGamma unit M) := by
   have : HasExactLimitsOfShape (Discrete ℕ)
@@ -695,7 +696,7 @@ public lemma isIso_derivedComparison_of_rightAcyclic
     ⟨fun {J} _ ↦ baseChangeSheafFunctor_preservesColimitsOfShape B A hS J⟩
   have : PreservesColimitsOfSize.{0, 0} L := preservesColimitsOfSize_shrink L
   have : PreservesLimitsOfSize.{0, 0} G := ⟨fun {_} _ ↦ inferInstance⟩
-  have : G.rightAcyclic.IsClosedUnderIsomorphisms :=
+  have : (CategoryTheory.Functor.rightAcyclic G).IsClosedUnderIsomorphisms :=
     ⟨fun e h ↦ (NatTrans.isIso_app_iff_of_iso
       ((G.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
         DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso _))
@@ -703,7 +704,7 @@ public lemma isIso_derivedComparison_of_rightAcyclic
   obtain ⟨I, f, hI, hf, hGf⟩ := exists_quasiIso_isKInjective_map_quasiIso G
     (fun f hf ↦ quasiIso_of_forget_map_quasiIso (structureSheaf B A hS) f hf)
     ((baseChangeComplex B A hS).obj M)
-    (property_truncGE_map L G.rightAcyclic hacyclic M)
+    (property_truncGE_map L (CategoryTheory.Functor.rightAcyclic G) hacyclic M)
   have : QuasiIso (((globalSections B A hS).mapHomologicalComplex (.up ℤ)).map f) := by
     change QuasiIso (((baseSections B A hS).mapHomologicalComplex (.up ℤ)).map
       ((G.mapHomologicalComplex (.up ℤ)).map f))
@@ -753,3 +754,4 @@ end Main
 end AlgebraicGeometry.BigAffineFppf
 
 end
+end Stacks

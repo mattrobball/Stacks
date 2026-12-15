@@ -96,24 +96,24 @@ of the cover trivialise it there
 that member on the slice site, and
 `AlgebraicGeometry.frobeniusColimitPullbackObjFreeOfIso` carries that to the transition-functor
 spelling. -/
-theorem exists_frobeniusColimitVectorBundle_of_matrixCocycle {K : Type u} (V : K → X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.exists_frobeniusColimitVectorBundle_of_matrixCocycle {K : Type u} (V : K → X.Opens)
     (hV : ⨆ k, V k = ⊤) (m : K → ℕ)
-    (D : MatrixCocycle (frobeniusColimitRingSheaf X p hX) V m) :
-    ∃ N : frobeniusColimitVectorBundles X p hX, ∀ k : K,
-      Nonempty ((frobeniusColimitVectorBundlesPullback p (V k).ι
-            (isInCharacteristic_toScheme hX (V k)) hX).obj N ≅
+    (D : MatrixCocycle (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) V m) :
+    ∃ N : Stacks.AlgebraicGeometry.frobeniusColimitVectorBundles X p hX, ∀ k : K,
+      Nonempty ((Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p (V k).ι
+            (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V k)) hX).obj N ≅
           ⟨_root_.SheafOfModules.free (ULift.{u} (Fin (m k))),
-            isFiniteLocallyFreeFrobeniusColimitFree p (isInCharacteristic_toScheme hX (V k))
+            Stacks.AlgebraicGeometry.isFiniteLocallyFreeFrobeniusColimitFree p (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V k))
               (ULift.{u} (Fin (m k)))⟩) := by
   refine ⟨⟨D.glued, D.isFiniteLocallyFree_glued hV⟩, fun k => ?_⟩
   have hfree : Nonempty (D.glued.over (V k) ≅
-      _root_.SheafOfModules.free (R := (frobeniusColimitRingSheaf X p hX).over (V k))
+      _root_.SheafOfModules.free (R := (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX).over (V k))
         (ULift.{u} (Fin (m k)))) :=
     nonempty_over_iso_free_of_combSections_bijective D.glued (D.basis k) fun W f => by
       rw [combSections_hom_eq D.glued (D.basis k) f (homOfLE (leOfHom f))]
       exact D.bijective_combSections_basis k (leOfHom f)
-  exact ⟨ObjectProperty.isoMk _ (frobeniusColimitPullbackObjFreeOfIso X p hX (V k)
-    (isInCharacteristic_toScheme hX (V k)) D.glued (ULift.{u} (Fin (m k))) hfree.some)⟩
+  exact ⟨ObjectProperty.isoMk _ (Stacks.AlgebraicGeometry.frobeniusColimitPullbackObjFreeOfIso X p hX (V k)
+    (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V k)) D.glued (ULift.{u} (Fin (m k))) hfree.some)⟩
 
 /-- **A family of comparisons of the free charts over the overlaps glues to a finite locally free
 `colim_F 𝒪_X`-module whose transition to each member of the cover is free** of the prescribed
@@ -124,26 +124,26 @@ cocycle `Stacks.SheafOfModules.matrixCocycleOfOverlap` of the family, and it is 
 Zariski glueing of [Stacks, Tag 0EXD] produces its data in: fullness of the comparison functor
 over the overlap of two members of the cover gives an isomorphism of the two local free
 solutions, not a matrix. -/
-theorem exists_frobeniusColimitVectorBundle_of_overlap {K : Type u} (V : K → X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.exists_frobeniusColimitVectorBundle_of_overlap {K : Type u} (V : K → X.Opens)
     (hV : ⨆ k, V k = ⊤) (m : K → ℕ)
     (φ : ∀ k l : K,
-      (MatrixCocycle.chart (O := frobeniusColimitRingSheaf X p hX) (m := m) k).over
+      (MatrixCocycle.chart (O := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) (m := m) k).over
           (V k ⊓ V l) ⟶
-        (MatrixCocycle.chart (O := frobeniusColimitRingSheaf X p hX) (m := m) l).over
+        (MatrixCocycle.chart (O := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) (m := m) l).over
           (V k ⊓ V l))
     (hid : ∀ k : K, φ k k = 𝟙 _)
     (hcomp : ∀ (k l j : K) ⦃W : X.Opens⦄ (hk : W ≤ V k) (hl : W ≤ V l) (hj : W ≤ V j)
-      (x : ToType ((MatrixCocycle.chart (O := frobeniusColimitRingSheaf X p hX)
+      (x : ToType ((MatrixCocycle.chart (O := Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX)
         (m := m) k).val.obj (op W))),
       overlapApp V m φ l j hl hj (overlapApp V m φ k l hk hl x)
         = overlapApp V m φ k j hk hj x) :
-    ∃ N : frobeniusColimitVectorBundles X p hX, ∀ k : K,
-      Nonempty ((frobeniusColimitVectorBundlesPullback p (V k).ι
-            (isInCharacteristic_toScheme hX (V k)) hX).obj N ≅
+    ∃ N : Stacks.AlgebraicGeometry.frobeniusColimitVectorBundles X p hX, ∀ k : K,
+      Nonempty ((Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p (V k).ι
+            (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V k)) hX).obj N ≅
           ⟨_root_.SheafOfModules.free (ULift.{u} (Fin (m k))),
-            isFiniteLocallyFreeFrobeniusColimitFree p (isInCharacteristic_toScheme hX (V k))
+            Stacks.AlgebraicGeometry.isFiniteLocallyFreeFrobeniusColimitFree p (Stacks.AlgebraicGeometry.isInCharacteristic_toScheme hX (V k))
               (ULift.{u} (Fin (m k)))⟩) :=
-  exists_frobeniusColimitVectorBundle_of_matrixCocycle X p hX V hV m
+  Stacks.AlgebraicGeometry.exists_frobeniusColimitVectorBundle_of_matrixCocycle X p hX V hV m
     (matrixCocycleOfOverlap V m φ hid hcomp)
 
 end AlgebraicGeometry

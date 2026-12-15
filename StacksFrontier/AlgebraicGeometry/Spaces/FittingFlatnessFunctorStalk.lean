@@ -53,15 +53,17 @@ the combination of those, which asserts no further clause of any of them.
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The geometric stalk is flat as soon as one chart stalk is.**  Let `F` be a quasi-coherent
 `𝒪_X`-module and let `V` be a small étale neighbourhood of a geometric point `x̄`.  If the
@@ -74,7 +76,7 @@ By Stacks 05VP the geometric stalk is the base change of the Zariski stalk along
 theorem flat_geometricModuleStalk_of_flat_chartZariskiModuleStalk
     {X : AlgebraicSpaces B S hS} {xbar : GeometricPoint B S hS X.obj}
     (V : SmallEtaleNeighborhood xbar) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hflat : Module.Flat ↥(chartLocalRing B S hS X.obj V)
       ↥(chartZariskiModuleStalk B S hS X.obj X.property V F)) :
     Module.Flat ↥(etaleLocalRing B S hS X.obj xbar)
@@ -96,7 +98,7 @@ chart the Zariski stalk of the restriction of `F` is flat over the local ring of
 `F` is flat over `X` in the sense of Stacks 05VV read along the identity. -/
 theorem isFlatOver_id_of_forall_exists_flat_chartZariskiModuleStalk
     {X : AlgebraicSpaces B S hS} (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (h : ∀ xbar : GeometricPoint B S hS X.obj, ∃ V : SmallEtaleNeighborhood xbar,
       Module.Flat ↥(chartLocalRing B S hS X.obj V)
         ↥(chartZariskiModuleStalk B S hS X.obj X.property V F)) :
@@ -108,3 +110,4 @@ theorem isFlatOver_id_of_forall_exists_flat_chartZariskiModuleStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

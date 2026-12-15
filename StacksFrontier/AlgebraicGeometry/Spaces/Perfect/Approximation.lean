@@ -30,20 +30,22 @@ every triple `(T, E, m)` with `E` being `(m - r)`-pseudo-coherent and with `Hⁱ
 * [Stacks Project, Tag 08HJ](https://stacks.math.columbia.edu/tag/08HJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     [HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -92,3 +94,4 @@ noncomputable abbrev ApproximationByPerfectComplexes : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -94,13 +94,15 @@ the terminal scheme in the site is a parameter.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 084W.** The standing situation for descending a property of a
 morphism of algebraic spaces along a directed limit: a directed inverse system of algebraic
@@ -108,8 +110,8 @@ spaces over `S` with affine transition morphisms and algebraic limit, a distingu
 the system, and a morphism of quasi-compact quasi-separated algebraic spaces over that
 stage. -/
 @[stacks 084W]
-structure MorphismDescentSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)] where
+structure MorphismDescentSystem (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)] where
   /-- The inverse system `(B_i)` of presheaves on the big fppf site over `S`. -/
   base : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   /-- The index type is small compared to the cofinality of the site's size cutoff, so that the
@@ -154,8 +156,8 @@ structure MorphismDescentSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
 
 namespace MorphismDescentSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 /-- The transition morphism `B_i ⟶ B₀` from a stage `i` at or beyond the distinguished stage
@@ -280,8 +282,8 @@ end MorphismDescentSystem
 with affine transition morphisms and algebraic limit, a distinguished stage of the system, and a
 morphism of quasi-compact quasi-separated algebraic spaces over that stage. No condition is
 imposed on the size of the index. -/
-structure MorphismDescentSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)] where
+structure MorphismDescentSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)] where
   /-- The inverse system `(B_i)` of presheaves on the big fppf site over `S`. -/
   base : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   /-- Every member of the system is an algebraic space over `S`. -/
@@ -323,8 +325,8 @@ structure MorphismDescentSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
 
 namespace MorphismDescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
 
 /-- The transition morphism `B_i ⟶ B₀` from a stage `i` at or beyond the distinguished stage
@@ -447,8 +449,8 @@ end MorphismDescentSituation
 
 namespace MorphismDescentSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSystem B S hS hZ I)
 
 /-- The situation of Stacks 084W underlying a morphism descent system: the same data, with the
@@ -505,7 +507,7 @@ def toSituation : MorphismDescentSituation B S hS hZ I where
 end MorphismDescentSystem
 
 /-- An isomorphism of presheaves is surjective on points. -/
-theorem pointsMap_surjective_of_iso (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem pointsMap_surjective_of_iso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) :
     Function.Surjective (pointsMap B S hS F e.hom) := by
   intro y
@@ -518,7 +520,7 @@ theorem pointsMap_surjective_of_iso (B : BigFppfSite.{u}) (S : Scheme.{u})
 is the base change of `f : X₀ ⟶ Y₀` along `t : Z₁ ⟶ Z₀`, then the diagonal of `F` followed by an
 isomorphism is the base change along `t` of the diagonal of `f`. -/
 theorem exists_isIso_diagonal_comp_eq_baseChange_diagonal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X₀ Y₀ Z₀ Z₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : X₀ ⟶ Z₀) (b : Y₀ ⟶ Z₀) (t : Z₁ ⟶ Z₀)
     (f : X₀ ⟶ Y₀) (hfb : f ≫ b = a)
@@ -580,7 +582,7 @@ theorem exists_isIso_diagonal_comp_eq_baseChange_diagonal
 is the base change of `f : X₀ ⟶ Y₀` along `t : Z₁ ⟶ Z₀`, then the base change along `t` of the
 diagonal of `f` is surjective exactly when the diagonal of `F` is surjective. -/
 theorem isSurjective_baseChange_diagonal_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X₀ Y₀ Z₀ Z₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : X₀ ⟶ Z₀) (b : Y₀ ⟶ Z₀) (t : Z₁ ⟶ Z₀)
     (f : X₀ ⟶ Y₀) (hfb : f ≫ b = a)
@@ -606,7 +608,7 @@ theorem isSurjective_baseChange_diagonal_iff
 is the base change of `f : X₀ ⟶ Y₀` along `t : Z₁ ⟶ Z₀`, then the base change along `t` of the
 diagonal of `f` is an isomorphism exactly when the diagonal of `F` is an isomorphism. -/
 theorem isIso_baseChange_diagonal_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X₀ Y₀ Z₀ Z₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : X₀ ⟶ Z₀) (b : Y₀ ⟶ Z₀) (t : Z₁ ⟶ Z₀)
     (f : X₀ ⟶ Y₀) (hfb : f ≫ b = a)
@@ -630,3 +632,4 @@ theorem isIso_baseChange_diagonal_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

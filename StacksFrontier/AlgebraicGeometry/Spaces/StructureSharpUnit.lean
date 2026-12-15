@@ -99,15 +99,17 @@ universe at which `AlgebraicGeometry.Space.smallEtaleDirectImage`, and hence
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : AlgebraicSpaces B S hS}
 
 /-! ### The triangle identity of the comparison equivalence -/
@@ -284,7 +286,7 @@ theorem structureSharpSet_eq_unit (h : U ⟶ V) (hh : IsEtale B S hS h.hom) :
       (smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
         (structureSetSheaf B S hS V) := by
   have := comparisonFunctor_full B S hS V
-  refine Sheaf.hom_ext_sections (fun W x ↦ ?_)
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun W x ↦ ?_)
   refine spacesEtale_section_ext B S hS U (chartBaseChange B S hS h W.unop)
     ((smallEtaleComparisonRestriction B S hS U).asEquivalence.inverse.obj
       (structureSetSheaf B S hS U)) (fun j ↦ ?_)
@@ -299,9 +301,10 @@ theorem structureSharpSet_eq_unit (h : U ⟶ V) (hh : IsEtale B S hS h.hom) :
   refine Eq.trans ?_ (counitIso_hom_app_restrictionAdjunction_unit B S hS h hh
     (structureSetSheaf B S hS V) W.unop j x nu hnu).symm
   exact congrArg (fun m ↦ (forget CommRingCat.{u}).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op) x)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op) x)
     (toOver_map_eq_chartBaseChangeMap B S hS h hh W.unop j nu hnu).symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

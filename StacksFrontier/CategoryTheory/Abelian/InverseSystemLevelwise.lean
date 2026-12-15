@@ -23,6 +23,7 @@ compatible identifications at all levels `j ≤ n`, but no identification of the
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 /-- **The Mittag-Leffler condition through levelwise identifications.** If `G` is
@@ -69,3 +70,4 @@ theorem exists_le_iso_comp_of_iso {D D₁ D₂ C : Type*} [Category D] [Category
     Functor.mapIso_inv, Iso.app_hom, Category.assoc] at hτ ⊢
   rw [← Φ.map_comp_assoc, hα, Φ.map_comp_assoc, reassoc_of% hτ, ← Ψ.map_comp, ← Ψ.map_comp,
     hβ']
+end Stacks

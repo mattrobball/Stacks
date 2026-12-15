@@ -94,24 +94,26 @@ point, the two inequalities come from different places.
 * [Stacks Project, Tag 05H6](https://stacks.math.columbia.edu/tag/05H6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The local dimension of a fibre along an étale comparison -/
 
 /-- An étale morphism of schemes does not change the local Krull dimension of the preimage of a
 closed subset of its target. -/
-private theorem topologicalKrullDimAt_preimage_eq_of_etale {P Q : Scheme.{u}} (φ : P ⟶ Q)
-    [Etale φ] (A : Set Q) (hA : IsClosed A) (p : P) (hp : φ p ∈ A) :
+private theorem topologicalKrullDimAt_preimage_eq_of_etale {P Q : AlgebraicGeometry.Scheme.{u}} (φ : P ⟶ Q)
+    [AlgebraicGeometry.Etale φ] (A : Set Q) (hA : IsClosed A) (p : P) (hp : φ p ∈ A) :
     topologicalKrullDimAt (φ ⁻¹' A) ⟨p, hp⟩ = topologicalKrullDimAt A ⟨φ p, hp⟩ := by
   have hqf := locallyQuasiFinite_of_etale φ
-  have : LocallyOfFiniteType φ := hqf.1
-  have : LocallyQuasiFinite φ := hqf.2
+  have : AlgebraicGeometry.LocallyOfFiniteType φ := hqf.1
+  have : AlgebraicGeometry.LocallyQuasiFinite φ := hqf.2
   let r := A.restrictPreimage (φ : P → Q)
   have hrInj : ∀ ⦃u v : (φ : P → Q) ⁻¹' A⦄, u ⤳ v → r u = r v → u = v := by
     intro u v huv hEq
@@ -125,30 +127,30 @@ private theorem topologicalKrullDimAt_preimage_eq_of_etale {P Q : Scheme.{u}} (�
   exact Topology.topologicalKrullDimAt_eq_of_isOpenMap_of_specializes_injective r
     (continuous_induced_rng.mpr (φ.continuous.comp continuous_subtypeVal))
     (φ.isOpenMap.restrictPreimage A) hrInj
-    ((Flat.generalizingMap φ).restrictPreimage A) ⟨p, hp⟩
+    ((AlgebraicGeometry.Flat.generalizingMap φ).restrictPreimage A) ⟨p, hp⟩
 
 /-! ### Fibres of a smooth morphism of given relative dimension -/
 
 /-- The fibre of a morphism over a point may be transported along an equality of points. -/
-public def fiberCongr {X S : Scheme.{u}} (f : X ⟶ S) {a b : S} (h : a = b) :
+public def fiberCongr {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {a b : S} (h : a = b) :
     f.fiber a ≅ f.fiber b := by
   cases h
   exact Iso.refl _
 
 /-- Transporting a fibre along an equality of points is compatible with the inclusions of the
 two fibres into the source. -/
-public theorem fiberCongr_hom_fiberι {X S : Scheme.{u}} (f : X ⟶ S) {a b : S} (h : a = b) :
+public theorem fiberCongr_hom_fiberι {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {a b : S} (h : a = b) :
     (fiberCongr f h).hom ≫ f.fiberι b = f.fiberι a := by
   cases h
   rfl
 
 /-- The fibre of a morphism may be transported along an equality of morphisms. -/
-private def fiberCongrHom {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (s : Y) :
+private def fiberCongrHom {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (s : Y) :
     f.fiber s ≅ g.fiber s := by
   cases h
   exact Iso.refl _
 
-private theorem fiberCongrHom_inv_fiberι {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (s : Y) :
+private theorem fiberCongrHom_inv_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (s : Y) :
     (fiberCongrHom h s).inv ≫ f.fiberι s = g.fiberι s := by
   cases h
   rfl
@@ -163,17 +165,17 @@ private theorem topologicalKrullDimAt_of_eq_set {Y : Type*} [TopologicalSpace Y]
 
 /-- A morphism smooth of relative dimension `n` whose fibres are geometrically integral has all
 its fibres of dimension `n`. -/
-theorem topologicalKrullDim_fiber_eq_of_smoothOfRelativeDimension {X S : Scheme.{u}} (n : ℕ)
-    (f : X ⟶ S) [SmoothOfRelativeDimension n f]
-    (hGI : ∀ t : S, GeometricallyIntegral (f.fiberToSpecResidueField t)) (t : S) :
+theorem topologicalKrullDim_fiber_eq_of_smoothOfRelativeDimension {X S : AlgebraicGeometry.Scheme.{u}} (n : ℕ)
+    (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension n f]
+    (hGI : ∀ t : S, AlgebraicGeometry.GeometricallyIntegral (f.fiberToSpecResidueField t)) (t : S) :
     topologicalKrullDim (f.fiber t) = (n : WithBot ℕ∞) := by
-  have hloc (z : f.fiber t) : localKrullDim (f.fiber t) z = (n : WithBot ℕ∞) := by
-    rw [← topologicalKrullDimAt_eq_localKrullDim]
+  have hloc (z : f.fiber t) : Stacks.TopologicalSpace.localKrullDim (f.fiber t) z = (n : WithBot ℕ∞) := by
+    rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
     let y := f.fiberι t z
     have hdim := fiberDimensionAt_eq_of_smoothOfRelativeDimension f n y
     have hpoint1 : f.fiberHomeo (f y) (f.asFiber y) = ⟨y, rfl⟩ := by
       apply Subtype.ext
-      simp [Scheme.Hom.asFiber]
+      simp [AlgebraicGeometry.Scheme.Hom.asFiber]
     have hdimSet : topologicalKrullDimAt ((f : X → S) ⁻¹' {f y}) ⟨y, rfl⟩ =
         (n : WithBot ℕ∞) := by
       have hh := topologicalKrullDimAt_eq_of_homeomorph (f.fiberHomeo (f y)) (f.asFiber y)
@@ -189,39 +191,39 @@ theorem topologicalKrullDim_fiber_eq_of_smoothOfRelativeDimension {X S : Scheme.
         (topologicalKrullDimAt_of_eq_set hsets.symm y (f.fiberHomeo t z).property rfl)
       _ = (n : WithBot ℕ∞) := hdimSet
   have := hGI t
-  have : IsIntegral (f.fiber t) :=
-    GeometricallyIntegral.isIntegral_of_subsingleton (f.fiberToSpecResidueField t)
-  rw [topologicalKrullDim_eq_iSup_localKrullDim, iSup_congr hloc, iSup_const]
+  have : AlgebraicGeometry.IsIntegral (f.fiber t) :=
+    AlgebraicGeometry.GeometricallyIntegral.isIntegral_of_subsingleton (f.fiberToSpecResidueField t)
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim, iSup_congr hloc, iSup_const]
 
 /-! ### Points of the support, on the scheme and on a fibre -/
 
 /-- A point lies in the support of `F` exactly when the corresponding point of the fibre lies in
 the support of the module on the fibre. -/
-theorem mem_supp_fiber_iff_mem_supp {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+theorem mem_supp_fiber_iff_mem_supp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     [F.IsFiniteType] (x : X) :
-    f.asFiber x ∈ SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) ↔
+    f.asFiber x ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) ↔
       x ∈ SheafOfModules.supp F := by
   rw [Stacks.Modules.supp_pullback]
-  simp only [Set.mem_preimage, Scheme.Hom.fiberι_asFiber]
+  simp only [Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
 
 /-! ### The support of a direct image along a closed immersion -/
 
 /-- The support of the direct image of a module along a closed immersion is contained in the
 image of the closed immersion: outside that image the stalk of the direct image is zero. -/
-private lemma supp_pushforward_subset_range {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] (F : Y.Modules) :
-    SheafOfModules.supp ((Scheme.Modules.pushforward i).obj F) ⊆ Set.range (i : Y → X) := by
+private lemma supp_pushforward_subset_range {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (F : Y.Modules) :
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F) ⊆ Set.range (i : Y → X) := by
   intro x hx
-  change ∃ a : ((Scheme.Modules.pushforward i).obj F).presheaf.stalk x, a ≠ 0 at hx
+  change ∃ a : ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F).presheaf.stalk x, a ≠ 0 at hx
   by_contra hnot
   let Gsh : TopCat.Sheaf AddCommGrpCat.{u} Y.toTopCat := ⟨F.presheaf, F.isSheaf⟩
-  have hz : IsTerminal (((Scheme.Modules.pushforward i).obj F).presheaf.stalk x) := by
+  have hz : IsTerminal (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F).presheaf.stalk x) := by
     change IsTerminal (TopCat.Presheaf.stalk
       ((TopCat.Sheaf.pushforward AddCommGrpCat i.base).obj Gsh).obj x)
     exact ClosedImmersionSheaves.isTerminalStalkPushforwardOfNotMemRange
       i.base Gsh.property i.isClosedEmbedding x hnot
   obtain ⟨a, ha⟩ := hx
-  have hab : 𝟙 (((Scheme.Modules.pushforward i).obj F).presheaf.stalk x) = 0 := hz.hom_ext _ _
+  have hab : 𝟙 (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F).presheaf.stalk x) = 0 := hz.hom_ext _ _
   exact ha (by simpa using congrArg (fun k => k a) hab)
 
 /-! ### Comparison of fibres across a composite -/
@@ -246,15 +248,15 @@ Only the integrality lemma below has no public twin:
 `StacksFrontier/AlgebraicGeometry/MoreMorphisms/NowhereDenseFibres/FibrePoints.lean` carries the
 closed- and
 open-immersion cases and no `IsIntegralHom` one. It is kept, restated for the canonical map. -/
-private lemma fiberMapComp_isIntegralHom {T X S : Scheme.{u}} (i : T ⟶ X) [IsFinite i]
-    (f : X ⟶ S) (s : S) : IsIntegralHom (Scheme.Hom.fiberMapComp i f s) := by
-  have hsnd : IsFinite (pullback.snd i (f.fiberι s)) :=
+private lemma fiberMapComp_isIntegralHom {T X S : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ X) [AlgebraicGeometry.IsFinite i]
+    (f : X ⟶ S) (s : S) : AlgebraicGeometry.IsIntegralHom (Scheme.Hom.fiberMapComp i f s) := by
+  have hsnd : AlgebraicGeometry.IsFinite (pullback.snd i (f.fiberι s)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback i (f.fiberι s)) ‹IsFinite i›
-  have hfin : IsFinite ((pullbackRightPullbackFstIso f (S.fromSpecResidueField s) i).inv ≫
+      (IsPullback.of_hasPullback i (f.fiberι s)) ‹AlgebraicGeometry.IsFinite i›
+  have hfin : AlgebraicGeometry.IsFinite ((pullbackRightPullbackFstIso f (S.fromSpecResidueField s) i).inv ≫
       pullback.snd i (f.fiberι s)) :=
     MorphismProperty.IsStableUnderComposition.comp_mem _ _ inferInstance hsnd
-  exact ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mp hfin).1
+  exact ((AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mp hfin).1
 
 attribute [local instance] fiberMapComp_isIntegralHom
 
@@ -264,21 +266,21 @@ attribute [local instance] fiberMapComp_isIntegralHom
 fibre admits a one-step dévissage there after elementary étale neighbourhoods of the point and
 of its image. -/
 @[stacks 05H6]
-theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
+theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) :
     ∃ (U : EtaleNeighborhood X x) (V : EtaleNeighborhood S (f x)) (h : U.scheme ⟶ V.scheme),
       U.IsElementary ∧ V.IsElementary ∧ (U.toBase ≫ f = h ≫ V.toBase) ∧
         (h U.point = V.point) ∧
-        ∃ (hft : LocallyOfFiniteType h)
-          (hq : ((Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent)
-          (hf : ((Scheme.Modules.pullback U.toBase).obj F).IsFiniteType),
-          letI : LocallyOfFiniteType h := hft
-          letI : ((Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent := hq
-          letI : ((Scheme.Modules.pullback U.toBase).obj F).IsFiniteType := hf
+        ∃ (hft : AlgebraicGeometry.LocallyOfFiniteType h)
+          (hq : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent)
+          (hf : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsFiniteType),
+          letI : AlgebraicGeometry.LocallyOfFiniteType h := hft
+          letI : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent := hq
+          letI : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsFiniteType := hf
           Nonempty (OneStepDevissageAt h
-            ((Scheme.Modules.pullback U.toBase).obj F) U.point) := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F) U.point) := by
   classical
   obtain ⟨D⟩ := exists_elementaryDevissage f F x hx
   have hpoint : D.toBase D.U.point = D.V.point := by
@@ -288,47 +290,47 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
         simpa using congrArg (fun k : D.Z ⟶ D.V.scheme => k D.z) D.commutes_closed
       _ = D.V.point := D.point_base
   refine ⟨D.U, D.V, D.toBase, D.elementary_U, D.elementary_V, D.commutes_base, hpoint, ?_⟩
-  have : LocallyOfFiniteType (D.toBase ≫ D.V.toBase) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (D.toBase ≫ D.V.toBase) := by
     rw [← D.commutes_base]
     infer_instance
-  have hft : LocallyOfFiniteType D.toBase := locallyOfFiniteType_of_comp D.toBase D.V.toBase
-  have hq : ((Scheme.Modules.pullback D.U.toBase).obj F).IsQuasicoherent :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType D.toBase := AlgebraicGeometry.locallyOfFiniteType_of_comp D.toBase D.V.toBase
+  have hq : ((AlgebraicGeometry.Scheme.Modules.pullback D.U.toBase).obj F).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ D.U.toBase.toLRSHom.toShHom F ‹_›
-  have hf : ((Scheme.Modules.pullback D.U.toBase).obj F).IsFiniteType :=
+  have hf : ((AlgebraicGeometry.Scheme.Modules.pullback D.U.toBase).obj F).IsFiniteType :=
     @SheafOfModules.pullback_isFiniteType _ _ D.U.toBase.toLRSHom.toShHom F ‹_›
   refine ⟨hft, hq, hf, ?_⟩
-  have hGI : GeometricallyIntegral D.h :=
-    (GeometricallyIntegral.iff_geometricallyIntegral_fiber D.h).2 D.integral_fibers
-  have : GeometricallyIrreducible D.h := inferInstance
+  have hGI : AlgebraicGeometry.GeometricallyIntegral D.h :=
+    (AlgebraicGeometry.GeometricallyIntegral.iff_geometricallyIntegral_fiber D.h).2 D.integral_fibers
+  have : AlgebraicGeometry.GeometricallyIrreducible D.h := inferInstance
   let q := D.toBase D.U.point
   have hbase : D.V.toBase q = f x := by
     have hsq : f (D.U.toBase D.U.point) = D.V.toBase (D.toBase D.U.point) := by
-      simpa only [← Scheme.Hom.comp_apply] using
+      simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using
         congrArg (fun k : D.U.scheme ⟶ S => k D.U.point) D.commutes_base
     exact hsq.symm.trans (congrArg f D.U.map_point)
   -- the comparison morphism of fibres across the étale square
   let φ₀ := fiberMap D.toBase D.U.toBase D.V.toBase f D.commutes_base q
   let φ := φ₀ ≫ (fiberCongr f hbase).hom
-  have : Etale φ₀ := etale_fiberMap D.toBase D.U.toBase D.V.toBase f D.commutes_base q
-  have : Etale φ := by
+  have : AlgebraicGeometry.Etale φ₀ := etale_fiberMap D.toBase D.U.toBase D.V.toBase f D.commutes_base q
+  have : AlgebraicGeometry.Etale φ := by
     dsimp [φ]
     infer_instance
   have hφcomp : φ ≫ f.fiberι (f x) = D.toBase.fiberι q ≫ D.U.toBase := by
     dsimp [φ, φ₀]
     rw [Category.assoc, fiberCongr_hom_fiberι]
-    simp only [fiberMap, Scheme.Hom.fiberι, Scheme.Hom.fiber, Limits.pullback.map,
+    simp only [fiberMap, AlgebraicGeometry.Scheme.Hom.fiberι, AlgebraicGeometry.Scheme.Hom.fiber, Limits.pullback.map,
       Limits.pullback.lift_fst]
-  have oldFT : ((Scheme.Modules.pullback (f.fiberι (f x))).obj F).IsFiniteType :=
+  have oldFT : ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F).IsFiniteType :=
     @SheafOfModules.pullback_isFiniteType _ _ (f.fiberι (f x)).toLRSHom.toShHom F ‹_›
-  have newFT : ((Scheme.Modules.pullback (D.toBase.fiberι q)).obj
-      ((Scheme.Modules.pullback D.U.toBase).obj F)).IsFiniteType :=
+  have newFT : ((AlgebraicGeometry.Scheme.Modules.pullback (D.toBase.fiberι q)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.U.toBase).obj F)).IsFiniteType :=
     @SheafOfModules.pullback_isFiniteType _ _ (D.toBase.fiberι q).toLRSHom.toShHom
-      ((Scheme.Modules.pullback D.U.toBase).obj F) hf
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.U.toBase).obj F) hf
   let A : Set (f.fiber (f x)) :=
-    SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)
   let B : Set (D.toBase.fiber q) :=
-    SheafOfModules.supp ((Scheme.Modules.pullback (D.toBase.fiberι q)).obj
-      ((Scheme.Modules.pullback D.U.toBase).obj F))
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (D.toBase.fiberι q)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback D.U.toBase).obj F))
   have hAclosed : IsClosed A := SheafOfModules.isClosed_supp _
   have hAset : A = (f.fiberι (f x) : f.fiber (f x) → X) ⁻¹' SheafOfModules.supp F :=
     Stacks.Modules.supp_pullback (f.fiberι (f x)) F
@@ -341,7 +343,7 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
     ext z
     simp only [Set.mem_preimage]
     have hmap : f.fiberι (f x) (φ z) = D.U.toBase (D.toBase.fiberι q z) := by
-      simpa only [Scheme.Hom.comp_apply] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
         congrArg (fun k : D.toBase.fiber q ⟶ X => k z) hφcomp
     rw [hmap]
   let p := D.toBase.asFiber D.U.point
@@ -358,7 +360,7 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
       f.fiberι (f x) (φ p) = (φ ≫ f.fiberι (f x)) p := by simp
       _ = (D.toBase.fiberι q ≫ D.U.toBase) p := by rw [hφcomp]
       _ = D.U.toBase (D.toBase.fiberι q p) := by simp
-      _ = D.U.toBase D.U.point := by rw [Scheme.Hom.fiberι_asFiber]
+      _ = D.U.toBase D.U.point := by rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
       _ = x := D.U.map_point
       _ = f.fiberι (f x) (f.asFiber x) := by simp
   have hpPre : p ∈ (φ : D.toBase.fiber q → f.fiber (f x)) ⁻¹' A := by rwa [← hAB]
@@ -375,14 +377,14 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
       _ = (D.n : WithBot ℕ∞) := D.dimension
   have hFiberDim : ∀ t : D.V.scheme,
       topologicalKrullDim (D.h.fiber t) = (D.n : WithBot ℕ∞) := by
-    let : SmoothOfRelativeDimension D.n D.h := D.smooth
+    let : AlgebraicGeometry.SmoothOfRelativeDimension D.n D.h := D.smooth
     exact fun t => topologicalKrullDim_fiber_eq_of_smoothOfRelativeDimension D.n D.h
       D.integral_fibers t
   -- the dimension of the support of the pulled-back module on the distinguished fibre
   have hB_le : topologicalKrullDim B ≤ (D.n : WithBot ℕ∞) := by
     let k : D.Z ⟶ D.V.scheme := D.π ≫ D.h
     have hcommi : D.i ≫ D.toBase = k := D.commutes_closed
-    let : IsClosedImmersion D.i := D.closedImmersion
+    let : AlgebraicGeometry.IsClosedImmersion D.i := D.closedImmersion
     let e : (D.i ≫ D.toBase).fiber q ≅ k.fiber q := fiberCongrHom hcommi q
     let j : k.fiber q ⟶ D.toBase.fiber q := e.inv ≫ Scheme.Hom.fiberMapComp D.i D.toBase q
     have hjcomp : j ≫ D.toBase.fiberι q = k.fiberι q ≫ D.i := by
@@ -398,11 +400,11 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
         rw [hBset] at hu
         exact hu
       have huF : D.toBase.fiberι q u ∈
-          SheafOfModules.supp ((Scheme.Modules.pullback D.U.toBase).obj F) := by
+          SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback D.U.toBase).obj F) := by
         rw [Stacks.Modules.supp_pullback]
         exact huBase
       have huPush : D.toBase.fiberι q u ∈
-          SheafOfModules.supp ((Scheme.Modules.pushforward D.i).obj D.G) := by
+          SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward D.i).obj D.G) := by
         rw [SheafOfModules.supp_eq_of_iso D.sheafIso]
         exact huF
       obtain ⟨z, hz⟩ := supp_pushforward_subset_range D.i D.G huPush
@@ -410,7 +412,7 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
         calc
           k z = D.toBase (D.i z) := by
             change D.h (D.π z) = D.toBase (D.i z)
-            simpa only [Scheme.Hom.comp_apply] using
+            simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
               (congrArg (fun m : D.Z ⟶ D.V.scheme => m z) D.commutes_closed).symm
           _ = D.toBase (D.toBase.fiberι q u) := by rw [hz]
           _ = q := (D.toBase.fiberHomeo q u).property
@@ -418,7 +420,7 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
       refine ⟨v, (D.toBase.fiberι q).isEmbedding.injective ?_⟩
       calc
         D.toBase.fiberι q (j v) = D.i (k.fiberι q v) := by
-          simpa only [Scheme.Hom.comp_apply] using
+          simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
             congrArg (fun m : k.fiber q ⟶ D.U.scheme => m v) hjcomp
         _ = D.i z := congrArg D.i (k.fiberι_fiberHomeo_symm q ⟨z, by simp [hzq]⟩)
         _ = D.toBase.fiberι q u := hz
@@ -437,16 +439,16 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
       exact hind.topologicalKrullDim_le
     have hdimFinite : topologicalKrullDim (k.fiber q) ≤
         topologicalKrullDim (D.h.fiber q) := by
-      let : IsFinite D.π := D.finite_π
+      let : AlgebraicGeometry.IsFinite D.π := D.finite_π
       exact topologicalKrullDim_le_of_isIntegralHom (Scheme.Hom.fiberMapComp D.π D.h q)
     exact hdimB.trans (hdimRange.trans (hdimFinite.trans (le_of_eq (hFiberDim q))))
   have hB_ge : (D.n : WithBot ℕ∞) ≤ topologicalKrullDim B := by
-    rw [topologicalKrullDim_eq_iSup_localKrullDim]
+    rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
     calc
-      (D.n : WithBot ℕ∞) = localKrullDim B ⟨p, hpB⟩ := by
-        rw [← topologicalKrullDimAt_eq_localKrullDim]
+      (D.n : WithBot ℕ∞) = Stacks.TopologicalSpace.localKrullDim B ⟨p, hpB⟩ := by
+        rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
         exact hlocalDim.symm
-      _ ≤ ⨆ z : B, localKrullDim B z := le_iSup _ _
+      _ ≤ ⨆ z : B, Stacks.TopologicalSpace.localKrullDim B z := le_iSup _ _
   have hBdim : topologicalKrullDim B = (D.n : WithBot ℕ∞) := le_antisymm hB_le hB_ge
   refine ⟨{
     toOneStepDevissage :=
@@ -492,8 +494,8 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
       have hcong : (D.V.scheme.residueFieldCongr hpoint).hom ≫
           (D.V.scheme.residueFieldCongr D.point_base).inv =
           (D.V.scheme.residueFieldCongr (D.point_base.trans hpoint.symm)).inv := by
-        rw [Scheme.residueFieldCongr_inv, Scheme.residueFieldCongr_inv,
-          Scheme.residueFieldCongr_trans_hom]
+        rw [AlgebraicGeometry.Scheme.residueFieldCongr_inv, AlgebraicGeometry.Scheme.residueFieldCongr_inv,
+          AlgebraicGeometry.Scheme.residueFieldCongr_trans_hom]
       have hcongRing :
           (D.V.scheme.residueFieldCongr D.point_base).inv.hom.comp
             (D.V.scheme.residueFieldCongr hpoint).hom.hom =
@@ -522,7 +524,7 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
 /-- A one-step dévissage of `F/X/S` at `x` exists only at a point of the support of `F`: the
 point of the fibre determined by `x` lies in the support of the module on the fibre, which is
 condition (1) of Tag 05H5 being well posed. -/
-theorem OneStepDevissageAt.mem_supp {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f]
+theorem OneStepDevissageAt.mem_supp {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f]
     {F : X.Modules} [F.IsQuasicoherent] [F.IsFiniteType] {x : X}
     (D : OneStepDevissageAt f F x) : x ∈ SheafOfModules.supp F :=
   (mem_supp_fiber_iff_mem_supp f F x).1 D.mem_fiber_support
@@ -534,9 +536,9 @@ for an empty support, whereas an irreducible space is nonempty and so has dimens
 
 Together with `AlgebraicGeometry.OneStepDevissageAt.mem_supp` this is why Tag 05H6 has nothing
 to say at a point outside the support of the module on the fibre. -/
-theorem isEmpty_oneStepDevissage_of_supp_eq_empty {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (s : S)
-    (hF : SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F) = ∅) :
+theorem isEmpty_oneStepDevissage_of_supp_eq_empty {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (s : S)
+    (hF : SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F) = ∅) :
     IsEmpty (OneStepDevissage f F s) := by
   refine ⟨fun D ↦ ?_⟩
   have := D.geometrically_irreducible
@@ -555,22 +557,22 @@ dévissage at a point records that the point lies in the support of the module o
 (`AlgebraicGeometry.OneStepDevissageAt.mem_supp`), and the support of the pullback of `F` to an
 étale neighbourhood is the inverse image of the support of `F`. -/
 @[stacks 05H6]
-theorem exists_etaleNeighborhood_oneStepDevissageAt_iff_mem_fiber_supp {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
+theorem exists_etaleNeighborhood_oneStepDevissageAt_iff_mem_fiber_supp {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
     (x : X) :
     (∃ (U : EtaleNeighborhood X x) (V : EtaleNeighborhood S (f x)) (h : U.scheme ⟶ V.scheme),
       U.IsElementary ∧ V.IsElementary ∧ (U.toBase ≫ f = h ≫ V.toBase) ∧
         (h U.point = V.point) ∧
-        ∃ (hft : LocallyOfFiniteType h)
-          (hq : ((Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent)
-          (hf : ((Scheme.Modules.pullback U.toBase).obj F).IsFiniteType),
-          letI : LocallyOfFiniteType h := hft
-          letI : ((Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent := hq
-          letI : ((Scheme.Modules.pullback U.toBase).obj F).IsFiniteType := hf
+        ∃ (hft : AlgebraicGeometry.LocallyOfFiniteType h)
+          (hq : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent)
+          (hf : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsFiniteType),
+          letI : AlgebraicGeometry.LocallyOfFiniteType h := hft
+          letI : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent := hq
+          letI : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsFiniteType := hf
           Nonempty (OneStepDevissageAt h
-            ((Scheme.Modules.pullback U.toBase).obj F) U.point)) ↔
+            ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F) U.point)) ↔
       f.asFiber x ∈
-        SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) := by
+        SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) := by
   refine ⟨?_, exists_etaleNeighborhood_oneStepDevissageAt f F x⟩
   rintro ⟨U, _V, _h, _hU, _hV, _hsq, _hpt, _, _, _, ⟨D⟩⟩
   have hU : x ∈ SheafOfModules.supp F := by
@@ -581,3 +583,4 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt_iff_mem_fiber_supp {X S : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

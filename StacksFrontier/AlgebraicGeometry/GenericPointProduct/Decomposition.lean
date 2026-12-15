@@ -60,7 +60,7 @@ irreducible components, the `𝒪_X`-module of meromorphic functions is the prod
 points of the irreducible components, of the structure sheaves of the local schemes there, pushed
 forward to `X`. -/
 @[stacks 02OW "generic-point product"]
-theorem meromorphicFunctions_iso_product_genericPointStalks (X : Scheme.{u}) [IsReduced X]
+theorem meromorphicFunctions_iso_product_genericPointStalks (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : FiniteComponentsOnCompactOpens X) :
     Nonempty (meromorphicFunctions X ≅
       ∏ᶜ fun η : genericPoints X ↦ genericPointStalkModule X η) :=
@@ -74,7 +74,7 @@ theorem finiteComponentsOnCompactOpens_of_isLocallyNoetherian (X : Scheme.{u})
     [IsLocallyNoetherian X] : FiniteComponentsOnCompactOpens X := by
   intro U hU
   have : CompactSpace (U : Type u) := isCompact_iff_compactSpace.mp hU
-  have : IsNoetherian U.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian U.toScheme := ⟨⟩
   exact finite_irreducibleComponents_of_isNoetherian
 
 /-- On a locally Noetherian scheme without embedded points the weakly associated points are

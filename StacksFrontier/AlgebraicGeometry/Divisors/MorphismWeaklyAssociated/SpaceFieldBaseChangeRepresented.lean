@@ -70,23 +70,25 @@ Stacks 0CUU applies to it.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Stacks 0CTW on a represented algebraic space, read on the Zariski restriction of the module to
 the representing scheme. -/
 private theorem isWeaklyAssociatedPoint_restrictToChartScheme_iff (T : BigFppfOver B S hS)
     (G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    [G.IsQuasicoherentOnSite] (t : (BigFppfOver.toScheme B S hS).obj T) :
+    [(SheafOfModules.IsQuasicoherentOnSite G)] (t : (BigFppfOver.toScheme B S hS).obj T) :
     Stacks.Divisors.IsWeaklyAssociatedPoint
         (restrictToChartScheme B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) G
           (idEtaleChart B S hS T)) t ↔
@@ -106,20 +108,20 @@ image. -/
 theorem isWeaklyAssociatedPoint_of_siteBaseChange (k K : Type u) [Field k] [Field K]
     [Algebra k K] {T Tk Tk' T' : BigFppfOver B S hS} (tk : T ⟶ Tk) (gk : Tk' ⟶ Tk)
     (r : T' ⟶ T) (s : T' ⟶ Tk') (sq : IsPullback r s tk gk)
-    (ek : (BigFppfOver.toScheme B S hS).obj Tk ≅ Spec (CommRingCat.of k))
-    (eK : (BigFppfOver.toScheme B S hS).obj Tk' ≅ Spec (CommRingCat.of K))
+    (ek : (BigFppfOver.toScheme B S hS).obj Tk ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
+    (eK : (BigFppfOver.toScheme B S hS).obj Tk' ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
     (hgk : (BigFppfOver.toScheme B S hS).map gk =
-      eK.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ ek.inv)
+      eK.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ ek.inv)
     (G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hG : G.IsQuasicoherentOnSite) (w : points B S hS (yoneda.obj T'))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (w : points B S hS (yoneda.obj T'))
     (hw : IsWeaklyAssociatedPoint B S hS
       ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩
       ((modulePullback B S hS (representedSpaceMap B S hS r)).obj G) w) :
     IsWeaklyAssociatedPoint B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ G
       (pointsMap B S hS (yoneda.obj T') (yoneda.map r) w) := by
-  have : G.IsQuasicoherentOnSite := hG
-  have hGr : ((modulePullback B S hS (representedSpaceMap B S hS r)).obj
-      G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite G) := hG
+  have hGr : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (representedSpaceMap B S hS r)).obj
+      G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (representedSpaceMap B S hS r) G hG
   -- The Zariski restriction of `G` to the representing scheme, a quasi-coherent module.
@@ -137,7 +139,7 @@ theorem isWeaklyAssociatedPoint_of_siteBaseChange (k K : Type u) [Field k] [Fiel
     ((modulePullback B S hS (representedSpaceMap B S hS r)).obj G) t').2 (hwt' ▸ hw)
   obtain ⟨ebc⟩ := nonempty_restrictToChartScheme_baseChange_of_isQuasicoherent r G hG
   have h3 : Stacks.Divisors.IsWeaklyAssociatedPoint
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj F₀) t' :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj F₀) t' :=
     (isWeaklyAssociatedPoint_iff_of_iso ebc t').1 h2
   -- The square of schemes over `Spec k`.
   have hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
@@ -146,23 +148,23 @@ theorem isWeaklyAssociatedPoint_of_siteBaseChange (k K : Type u) [Field k] [Fiel
   have sqS : IsPullback ((BigFppfOver.toScheme B S hS).map r)
       ((BigFppfOver.toScheme B S hS).map s ≫ eK.hom)
       ((BigFppfOver.toScheme B S hS).map tk ≫ ek.hom)
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
     refine (sq.map (BigFppfOver.toScheme B S hS)).of_iso (Iso.refl _) (Iso.refl _) eK ek
       (by simp) (by simp) (by simp) ?_
     rw [hgk]
     simp
   set fk := (BigFppfOver.toScheme B S hS).map tk ≫ ek.hom with hfkdef
-  set gKk := Spec.map (CommRingCat.ofHom (algebraMap k K)) with hgKkdef
+  set gKk := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) with hgKkdef
   have hefst : sqS.isoPullback.hom ≫ pullback.fst fk gKk =
       (BigFppfOver.toScheme B S hS).map r := sqS.isoPullback_hom_fst
   -- Crossing the comparison with the chosen fibre product of schemes.
-  have hcomp : (Scheme.Modules.pullback sqS.isoPullback.hom).obj
-        ((Scheme.Modules.pullback (pullback.fst fk gKk)).obj F₀) ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj F₀ :=
-    (Scheme.Modules.pullbackComp sqS.isoPullback.hom (pullback.fst fk gKk)).app F₀ ≪≫
-      eqToIso (congrArg (fun m ↦ (Scheme.Modules.pullback m).obj F₀) hefst)
+  have hcomp : (AlgebraicGeometry.Scheme.Modules.pullback sqS.isoPullback.hom).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst fk gKk)).obj F₀) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj F₀ :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp sqS.isoPullback.hom (pullback.fst fk gKk)).app F₀ ≪≫
+      eqToIso (congrArg (fun m ↦ (AlgebraicGeometry.Scheme.Modules.pullback m).obj F₀) hefst)
   have h5 : Stacks.Divisors.IsWeaklyAssociatedPoint
-      ((Scheme.Modules.pullback (pullback.fst fk gKk)).obj F₀)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst fk gKk)).obj F₀)
       (sqS.isoPullback.hom.base t') :=
     (isWeaklyAssociatedPoint_pullback_iff_of_isOpenImmersion sqS.isoPullback.hom _ t').1
       ((isWeaklyAssociatedPoint_iff_of_iso hcomp t').2 h3)
@@ -188,10 +190,10 @@ weakly associated image. -/
 theorem isWeaklyAssociatedPoint_of_fieldBaseChange_represented (k K : Type u) [Field k] [Field K]
     [Algebra k K] {Y Y' V' : AlgebraicSpaces B S hS} (T Tk Tk' : BigFppfOver B S hS)
     (gk : Tk' ⟶ Tk) (g : Y' ⟶ Y)
-    (ek : (BigFppfOver.toScheme B S hS).obj Tk ≅ Spec (CommRingCat.of k))
-    (eK : (BigFppfOver.toScheme B S hS).obj Tk' ≅ Spec (CommRingCat.of K))
+    (ek : (BigFppfOver.toScheme B S hS).obj Tk ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
+    (eK : (BigFppfOver.toScheme B S hS).obj Tk' ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
     (hgk : (BigFppfOver.toScheme B S hS).map gk =
-      eK.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ ek.inv)
+      eK.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ ek.inv)
     (eY : Y.obj ≅ yoneda.obj Tk) (eY' : Y'.obj ≅ yoneda.obj Tk')
     (hg : g.hom ≫ eY.hom = eY'.hom ≫ yoneda.map gk)
     (fV : (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ Y)
@@ -199,7 +201,7 @@ theorem isWeaklyAssociatedPoint_of_fieldBaseChange_represented (k K : Type u) [F
     (p : V' ⟶ (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS))
     (sqV : IsPullback p fV' fV g)
     (G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hG : G.IsQuasicoherentOnSite) (w : points B S hS V'.obj)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (w : points B S hS V'.obj)
     (hw : IsWeaklyAssociatedPoint B S hS V' ((modulePullback B S hS p).obj G) w) :
     IsWeaklyAssociatedPoint B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ G
       (pointsMap B S hS V'.obj p.hom w) := by
@@ -219,8 +221,8 @@ theorem isWeaklyAssociatedPoint_of_fieldBaseChange_represented (k K : Type u) [F
         Iso.inv_hom_id_assoc]
   have sqBigSp : IsPullback (representedSpaceMap B S hS (pullback.fst tk gk))
       (ObjectProperty.homMk (yoneda.map (pullback.snd tk gk) ≫ eY'.inv) :
-        (⟨yoneda.obj (pullback tk gk),
-          isAlgebraicSpace_yoneda B S hS (pullback tk gk)⟩ : AlgebraicSpaces B S hS) ⟶ Y')
+        (⟨yoneda.obj (Limits.pullback tk gk),
+          isAlgebraicSpace_yoneda B S hS (Limits.pullback tk gk)⟩ : AlgebraicSpaces B S hS) ⟶ Y')
       fV g :=
     IsPullback.of_map_of_faithful (ObjectProperty.ι fun F ↦ IsAlgebraicSpace B S hS F) sqBig
   set ι := sqBigSp.isoIsPullback _ _ sqV with hιdef
@@ -231,14 +233,14 @@ theorem isWeaklyAssociatedPoint_of_fieldBaseChange_represented (k K : Type u) [F
   have hιet : IsEtale B S hS ι.hom.hom := isEtale_of_isIso B S hS ι.hom.hom
   -- The point of the represented base change named by `w`.
   set w' := pointsMap B S hS V'.obj ι.inv.hom w with hw'def
-  have hww' : pointsMap B S hS (yoneda.obj (pullback tk gk)) ι.hom.hom w' = w := by
+  have hww' : pointsMap B S hS (yoneda.obj (Limits.pullback tk gk)) ι.hom.hom w' = w := by
     rw [hw'def, ← pointsMap_comp_apply]
     have : ι.inv.hom ≫ ι.hom.hom = 𝟙 V'.obj :=
       congrArg InducedCategory.Hom.hom ι.inv_hom_id
     rw [this]
     exact congrFun (pointsMap_id B S hS V'.obj) w
   have hwpull : IsWeaklyAssociatedPoint B S hS
-      ⟨yoneda.obj (pullback tk gk), isAlgebraicSpace_yoneda B S hS (pullback tk gk)⟩
+      ⟨yoneda.obj (Limits.pullback tk gk), isAlgebraicSpace_yoneda B S hS (Limits.pullback tk gk)⟩
       ((modulePullback B S hS (representedSpaceMap B S hS (pullback.fst tk gk))).obj G) w' := by
     have h := (isWeaklyAssociatedPoint_congr B S hS
         ((modulePullbackCompIso B S hS ι.hom p).app G) w').1
@@ -247,7 +249,7 @@ theorem isWeaklyAssociatedPoint_of_fieldBaseChange_represented (k K : Type u) [F
     rwa [hιp] at h
   have hmain := isWeaklyAssociatedPoint_of_siteBaseChange B S hS k K tk gk
     (pullback.fst tk gk) (pullback.snd tk gk) sq0 ek eK hgk G hG w' hwpull
-  have hpt : pointsMap B S hS (yoneda.obj (pullback tk gk))
+  have hpt : pointsMap B S hS (yoneda.obj (Limits.pullback tk gk))
       (yoneda.map (pullback.fst tk gk)) w' = pointsMap B S hS V'.obj p.hom w := by
     have hcomp : ι.hom.hom ≫ p.hom = yoneda.map (pullback.fst tk gk) :=
       congrArg InducedCategory.Hom.hom hιp
@@ -257,3 +259,4 @@ theorem isWeaklyAssociatedPoint_of_fieldBaseChange_represented (k K : Type u) [F
 end AlgebraicGeometry.Space
 
 end
+end Stacks

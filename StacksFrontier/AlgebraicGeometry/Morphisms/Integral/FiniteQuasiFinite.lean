@@ -26,15 +26,18 @@ morphisms.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite morphism of schemes is quasi-finite: it is locally of finite type, quasi-compact
 and locally quasi-finite. -/
 @[stacks 02NU]
-theorem quasiFinite_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f] :
-    (LocallyOfFiniteType f ∧ QuasiCompact f) ∧ LocallyQuasiFinite f :=
+theorem quasiFinite_of_isFinite {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f] :
+    (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧ AlgebraicGeometry.LocallyQuasiFinite f :=
   ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
 
 end AlgebraicGeometry
+end Stacks

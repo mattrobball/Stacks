@@ -149,10 +149,10 @@ two entries of a pair, after applying a finite-product-preserving functor to typ
 private theorem map_swap_comp_apply {D : Type u'} [Category.{v'} D] {K : GrothendieckTopology D}
     {P : Sheaf K (Type w') ⥤ Type t} [PreservesFiniteProducts P] {A B Z : Sheaf K (Type w')}
     (g : B ⨯ A ⟶ Z) (x : P.obj A) (y : P.obj B) :
-    P.map (prod.lift prod.snd prod.fst ≫ g) (Functor.prodObjMk x y) =
-      P.map g (Functor.prodObjMk y x) := by
-  rw [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk]
+    P.map (prod.lift prod.snd prod.fst ≫ g) (CategoryTheory.Functor.prodObjMk x y) =
+      P.map g (CategoryTheory.Functor.prodObjMk y x) := by
+  rw [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk]
 
 section Operations
 
@@ -175,8 +175,8 @@ public lemma heq_mulSheafHom_comm (i j : ℤ)
             pieceSheaf A i ⨯ pieceSheaf A j ⟶ pieceSheaf A j ⨯ pieceSheaf A i) ≫
         mulSheafHom A j i) := by
   refine heq_sheafHom_of_sections (congrArg (pieceSheaf A) (add_comm i j)) _ _ fun V s => ?_
-  obtain ⟨x, y, rfl⟩ : ∃ x y, s = Functor.prodObjMk x y :=
-    ⟨_, _, (Functor.prodObjMk_map_fst_map_snd s).symm⟩
+  obtain ⟨x, y, rfl⟩ : ∃ x y, s = CategoryTheory.Functor.prodObjMk x y :=
+    ⟨_, _, (CategoryTheory.Functor.prodObjMk_map_fst_map_snd s).symm⟩
   rw [sections_mulSheafHom, map_swap_comp_apply, sections_mulSheafHom]
   exact hc V x y
 
@@ -206,7 +206,7 @@ public theorem heq_transportMulApp_comm (i j : ℤ)
     (y : (transportSections J Φ X).obj (pieceSheaf A j)) :
     HEq (transportMulApp J Φ A i j X x y) (transportMulApp J Φ A j i X y x) := by
   have key := heq_map_of_heq_hom (congrArg (pieceSheaf A) (add_comm i j))
-    (heq_mulSheafHom_comm A i j hc) (transportSections J Φ X) (Functor.prodObjMk x y)
+    (heq_mulSheafHom_comm A i j hc) (transportSections J Φ X) (CategoryTheory.Functor.prodObjMk x y)
   exact key.trans (heq_of_eq ((map_swap_comp_apply _ _ _).trans rfl))
 
 /-- **A transported sheaf of graded algebras inherits commutativity in every pair of
@@ -282,7 +282,7 @@ namespace Stacks.Sheaves.GradedAlgebraPullback
 
 universe w v u
 
-variable {X Y : RingedSite.{u, v, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]

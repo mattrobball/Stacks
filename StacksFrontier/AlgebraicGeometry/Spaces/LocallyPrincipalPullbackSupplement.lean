@@ -23,15 +23,17 @@ For a closed immersion `i : Y ⟶ X` of algebraic spaces, the ideal sheaf of the
 along a composite `yoneda.map r ≫ p` is the inverse image along `r` of that along `p`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -47,10 +49,10 @@ theorem schemeKer_snd_comp_of_isClosedImmersion (i : Y ⟶ X)
   obtain ⟨l, hsq⟩ := exists_isPullback_snd_comp B S hS hi.rep p r _ rfl
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd p)) := hi.property_snd p
-  rw [← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd p))
       ((BigFppfOver.toScheme B S hS).map r),
-    ← Scheme.Hom.ker_comp_of_isIso hsq.flip.isoPullback.hom,
+    ← AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso hsq.flip.isoPullback.hom,
     hsq.flip.isoPullback_hom_fst]
 
 section Charts
@@ -69,3 +71,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

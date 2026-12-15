@@ -77,13 +77,15 @@ statement of Stacks 03DE(6) in bijection, not a result of the source.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r m t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -97,16 +99,16 @@ already lies in `Type (max u v r m)`.
 
 The converse is `SheafOfModules.hasGlobalPresentation_uliftForPresentation'`. -/
 theorem HasGlobalPresentation.of_uliftForPresentation' {M : SheafOfModules.{m} R}
-    (h : (uliftForPresentation.{u, v, r, m, t} M).HasGlobalPresentation) :
-    M.HasGlobalPresentation := by
+    (h : (SheafOfModules.HasGlobalPresentation (uliftForPresentation.{u, v, r, m, t} M))) :
+    (SheafOfModules.HasGlobalPresentation M) := by
   classical
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := h
   have hs₁ : HasSheafify J AddCommGrpCat.{max u v r m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
   have hw₁ : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m, u, v} J
   have hs₂ : HasSheafify J AddCommGrpCat.{max u v r t m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r t m, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r t m, v, u} J
   have hw₂ : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r t m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r t m, u, v} J
   have hpc : PreservesColimitsOfSize.{max u v r m, max u v r m}
@@ -136,7 +138,7 @@ theorem HasGlobalPresentation.of_uliftForPresentation' {M : SheafOfModules.{m} R
   have hPA : IsColimit (Cofan.mk (∐ fA) (Sigma.ι fA)) := coproductIsCoproduct fA
   have hLPA : IsColimit (Cofan.mk (L.obj (∐ fA))
       (fun s ↦ γ.inv ≫ L.map (Sigma.ι fA s))) :=
-    isColimit_cofan_comp_iso γ.symm _ (isColimitCofanMkObjOfIsColimit L fA _ hPA)
+    CategoryTheory.Limits.isColimit_cofan_comp_iso γ.symm _ (isColimitCofanMkObjOfIsColimit L fA _ hPA)
   -- The comparison map out of the given coproduct, and the splitting its index set affords.
   set d : P ⟶ L.obj (∐ fA) :=
     Cofan.IsColimit.desc hP (fun i ↦ γ.inv ≫ L.map (Sigma.ι fA ⟨g i, hmemA i⟩)) with hddef
@@ -234,8 +236,8 @@ restriction to a slice site, so a covering on whose members the lift is globally
 for the module as well.  The converse is
 `SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'`. -/
 theorem IsQuasicoherentOnSite.of_uliftForPresentation' {M : SheafOfModules.{m} R}
-    (h : (uliftForPresentation.{u, v, r, m, t} M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite where
+    (h : (SheafOfModules.IsQuasicoherentOnSite (uliftForPresentation.{u, v, r, m, t} M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcover, hpres⟩ := h.locally_hasGlobalPresentation U
     exact ⟨I, V, f, hcover, fun i ↦
@@ -244,3 +246,4 @@ theorem IsQuasicoherentOnSite.of_uliftForPresentation' {M : SheafOfModules.{m} R
 end SheafOfModules
 
 end
+end Stacks

@@ -33,7 +33,7 @@ universe u v w
 
 namespace Stacks.Discriminant
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- The degreewise scalar extension equivalence for the free Koszul modules. -/
 noncomputable def exteriorBaseChangeEquiv
@@ -191,7 +191,7 @@ private noncomputable def coefficientBaseChangeKoszulChainMap
 
 section UniverseLiftComparison
 
-open scoped ModuleCat
+open scoped _root_.ModuleCat
 
 /-- The coefficient comparison after lifting both complexes into one module
 universe. -/

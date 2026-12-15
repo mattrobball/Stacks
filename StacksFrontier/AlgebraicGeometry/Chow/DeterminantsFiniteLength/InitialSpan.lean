@@ -48,9 +48,11 @@ the determinant construction.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -364,3 +366,4 @@ public lemma span_eq_top_of_symbol_ne_zero (hM : IsFiniteLength R M)
 end Module.FiniteLength
 
 end
+end Stacks

@@ -34,9 +34,10 @@ proves that instance from condition (1) of Stacks 04S6,
 * [Stacks Project, Tag 06PH](https://stacks.math.columbia.edu/tag/06PH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj MonoidalCategory
 open scoped CategoryTheory.Obj
@@ -44,8 +45,9 @@ open scoped CategoryTheory.Obj
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u}
 
 variable [HasSheafify (BigFppfOver.topology site S hS) (Type u)]
@@ -132,3 +134,4 @@ theorem isFppfTorsor_actionQuotientSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

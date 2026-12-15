@@ -127,7 +127,7 @@ with `AlgebraicGeometry.Scheme.Modules.pullback` while relative ampleness is wri
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleProjectiveImmersion
 
 universe u
@@ -144,7 +144,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 `Proj` of the polynomial ring in `n + 1` variables graded by total degree, and the coordinates
 cover it by affine standard opens in degree one. -/
 theorem isAmple_twistingSheafAtUniverse (n : ℕ) :
-    IsAmple (projectiveSpaceAtUniverse.{u} n) (twistingSheafAtUniverse.{u} n) :=
+    IsAmple (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (twistingSheafAtUniverse.{u} n) :=
   Stacks.ProjectiveSpace.isAmple_twistingSheaf_one (ULift.{u} ℤ) n
 
 end Integral
@@ -157,17 +157,17 @@ exhibits `p⁻¹(V) ⟶ ℙⁿ_ℤ` as the base change of `V ⟶ Spec ℤ` along
 between affine schemes is affine. -/
 theorem isAffineHom_preimage_ι_comp_toIntegralAtUniverse (n : ℕ) {S : Scheme.{u}}
     (V : S.Opens) (hV : IsAffineOpen V) :
-    IsAffineHom (((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι ≫
-      projectiveSpaceOver.toIntegralAtUniverse n S) := by
+    IsAffineHom (((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι ≫
+      AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) := by
   have : IsAffine V.toScheme := hV
-  have hbase : IsPullback (projectiveSpaceOver n S ↘ S)
-      (projectiveSpaceOver.toIntegralAtUniverse n S) (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) := IsPullback.of_hasPullback _ _
+  have hbase : IsPullback (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
+      (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) (terminal.from S)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) := IsPullback.of_hasPullback _ _
   have hterm : IsAffineHom (V.ι ≫ terminal.from S) := by
     rw [show V.ι ≫ terminal.from S = terminal.from V.toScheme from terminal.hom_ext _ _]
     infer_instance
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom)
-    ((isPullback_morphismRestrict (projectiveSpaceOver n S ↘ S) V).paste_vert hbase) hterm
+    ((isPullback_morphismRestrict (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) V).paste_vert hbase) hterm
 
 /-- **`𝒪(1)` restricted to the preimage of an affine open of the base is ample.** It is the
 pullback of `𝒪(1)` on `ℙⁿ_ℤ` along the affine morphism of
@@ -175,19 +175,19 @@ pullback of `𝒪(1)` on `ℙⁿ_ℤ` along the affine morphism of
 along an affine morphism. -/
 theorem isAmple_preimage_projectiveSpaceTwistingSheaf (n : ℕ) {S : Scheme.{u}}
     (V : S.Opens) (hV : IsAffineOpen V) :
-    IsAmple ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).toScheme
-      ((modulePullback ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι.toLRSHom.toShHom).obj
+    IsAmple ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).toScheme
+      ((modulePullback ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι.toLRSHom.toShHom).obj
         (projectiveSpaceTwistingSheaf n S)) := by
   have := isAffineHom_preimage_ι_comp_toIntegralAtUniverse n V hV
   refine (Stacks.RelativeVeryAmple.isAmple_congr _ _
     (hN := Stacks.InvertiblePullback.isInvertibleModule_pullback
-      ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι (projectiveSpaceTwistingSheaf n S))
+      ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι (projectiveSpaceTwistingSheaf n S))
     (hN' := Stacks.InvertiblePullback.isInvertibleModule_pullback
-      (((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι ≫
-        projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n))
+      (((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι ≫
+        AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n))
     (Stacks.RelativeVeryAmple.modulePullbackPairIso
-      ((projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι
-      (projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n))).mpr
+      ((AlgebraicGeometry.projectiveSpaceOver n S ↘ S) ⁻¹ᵁ V).ι
+      (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) (twistingSheafAtUniverse.{u} n))).mpr
     (Stacks.AmplePullback.isAmple_modulePullback_of_isAffineHom _ _
       (isAmple_twistingSheafAtUniverse n))
 
@@ -197,9 +197,9 @@ The structure morphism is proper, hence quasi-compact, and
 [Stacks, Tag 01VH] at each affine open of the base. -/
 @[sga "6 VIII 3.1" "special case"]
 theorem isRelativelyAmple_projectiveSpaceTwistingSheaf (n : ℕ) (S : Scheme.{u}) :
-    Stacks.RelativeAmple.IsRelativelyAmple (projectiveSpaceOver n S ↘ S)
+    Stacks.RelativeAmple.IsRelativelyAmple (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)
       (projectiveSpaceTwistingSheaf n S) := by
-  have := isProper_projectiveSpaceOver n S
+  have := AlgebraicGeometry.isProper_projectiveSpaceOver n S
   exact ⟨inferInstance, isAmple_preimage_projectiveSpaceTwistingSheaf n⟩
 
 /-! ### Stacks Tag 01VY -/
@@ -213,13 +213,13 @@ module ample relative to `f` by [Stacks, Tag 01VN], `𝒪(1)` being ample relati
 theorem isQuasiProjective_of_isHQuasiProjective {X S : Scheme.{u}} (f : X ⟶ S)
     (hf : IsHQuasiProjective f) : IsQuasiProjective f := by
   obtain ⟨n, i, hi, hqc, hif⟩ := hf
-  have := isProper_projectiveSpaceOver n S
+  have := AlgebraicGeometry.isProper_projectiveSpaceOver n S
   have hft : LocallyOfFiniteType f := by rw [← hif]; infer_instance
   have hqcf : QuasiCompact f := by rw [← hif]; infer_instance
   exact ⟨⟨hft, hqcf⟩, (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S),
     inferInstance, Stacks.RelativeVeryAmple.isRelativelyAmple_of_hasRelativeTwistImmersion
       Stacks.SectionExtension.amplePullbackGap f _ hqcf
-      ⟨projectiveSpaceOver n S, projectiveSpaceOver n S ↘ S, projectiveSpaceTwistingSheaf n S,
+      ⟨AlgebraicGeometry.projectiveSpaceOver n S, AlgebraicGeometry.projectiveSpaceOver n S ↘ S, projectiveSpaceTwistingSheaf n S,
         inferInstance, i, hi, hif, isRelativelyAmple_projectiveSpaceTwistingSheaf n S,
         ⟨Iso.refl _⟩⟩⟩
 
@@ -249,8 +249,8 @@ theorem isHQuasiProjective_of_iso {Y Z Y' Z' : Scheme.{u}} {g : Y ⟶ Z} {g' : Y
     (e : Y ≅ Y') (b : Z ≅ Z') (w : e.hom ≫ g' = g ≫ b.hom) (hg : IsHQuasiProjective g) :
     IsHQuasiProjective g' := by
   obtain ⟨n, i, hi, hqc, hig⟩ := hg
-  refine ⟨n, e.inv ≫ i ≫ (projectiveSpaceOverCongr n b).hom, inferInstance, inferInstance, ?_⟩
-  rw [Category.assoc, Category.assoc, projectiveSpaceOverCongr_hom_over, ← Category.assoc i,
+  refine ⟨n, e.inv ≫ i ≫ (AlgebraicGeometry.projectiveSpaceOverCongr n b).hom, inferInstance, inferInstance, ?_⟩
+  rw [Category.assoc, Category.assoc, AlgebraicGeometry.projectiveSpaceOverCongr_hom_over, ← Category.assoc i,
     hig, ← w, Iso.inv_hom_id_assoc]
 
 /-! ### Stacks Tag 01VZ -/

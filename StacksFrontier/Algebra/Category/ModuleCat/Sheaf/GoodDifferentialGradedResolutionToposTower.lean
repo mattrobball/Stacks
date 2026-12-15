@@ -70,14 +70,16 @@ sequential one closing the tower, which is filtered.
 * [Stacks Project, Tag 0FSG](https://stacks.math.columbia.edu/tag/0FSG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks Stacks.SheafOfGradedSets Stacks.Sheaves.RingedToposModules
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -85,7 +87,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [HasSheafify Y.J (Type w)]
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -107,7 +109,7 @@ theorem exists_towerStep_isGoodToposBaseChange [HasWeakSheafify Y.J (Type w)]
     ∃ (Q : DifferentialGradedModule.{w, w, w} A) (σ : Q ⟶ M) (i : P ⟶ Q),
       IsGoodToposBaseChange.{w, v₁, u₁} Q ∧
         i ≫ σ = τ ∧
-          ∀ (n : ℤ) (Z : SheafOfModules.{w} (toRingCat Y.J Y.O))
+          ∀ (n : ℤ) (Z : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
             (g : Z ⟶ P.complex.homology n),
             g ≫ HomologicalComplex.homologyMap τ.toHomologicalComplex n = 0 →
               g ≫ HomologicalComplex.homologyMap i.toHomologicalComplex n = 0 :=
@@ -144,7 +146,7 @@ theorem exists_good_quasiIso [HasWeakSheafify Y.J (Type w)]
     IsGoodToposBaseChange.{w, v₁, u₁} p.1}
   have step : ∀ r : Stage, ∃ (r' : Stage) (i : r.val.1 ⟶ r'.val.1),
       i ≫ r'.val.2 = r.val.2 ∧
-        ∀ (n : ℤ) (Z : SheafOfModules.{w} (toRingCat Y.J Y.O))
+        ∀ (n : ℤ) (Z : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
           (g : Z ⟶ (r.val.1).complex.homology n),
           g ≫ HomologicalComplex.homologyMap r.val.2.toHomologicalComplex n = 0 →
             g ≫ HomologicalComplex.homologyMap i.toHomologicalComplex n = 0 := by
@@ -174,3 +176,4 @@ theorem exists_good_quasiIso [HasWeakSheafify Y.J (Type w)]
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

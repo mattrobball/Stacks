@@ -22,9 +22,11 @@ injective one by a universally exact injection.
 * [Stacks Project, Tag 0701](https://stacks.math.columbia.edu/tag/0701)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CharacterModule
+open scoped _root_.CharacterModule
 
 section
 
@@ -65,6 +67,7 @@ end
 end CharacterModule
 
 namespace Module
+open scoped _root_.Module
 
 section
 
@@ -234,3 +237,4 @@ end
 end Module
 
 end
+end Stacks

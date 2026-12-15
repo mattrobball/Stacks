@@ -31,13 +31,15 @@ in degree `-i` to `I`, naturally in `X` and compatibly with endomorphisms of `I`
 
 @[expose] public section
 
-open CategoryTheory
-open CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CochainComplex.DerivedExtensionScalars
 
 universe uA uk v uB w
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -47,7 +49,7 @@ noncomputable def homologyMapToInjectiveEquivAtModel
     {k : Type uk} [Field k] [HasDerivedCategory.{w} (ModuleCat.{v} k)]
     (X : DerivedCategory (ModuleCat.{v} k))
     (I : ModuleCat.{v} k) [Injective I] (i : ℤ) :
-    DerivedCategory.Ext X ((DerivedCategory.singleFunctor (ModuleCat.{v} k) 0).obj I) i ≃+
+    CategoryTheory.DerivedCategory.Ext X ((DerivedCategory.singleFunctor (ModuleCat.{v} k) 0).obj I) i ≃+
       ((DerivedCategory.homologyFunctor (ModuleCat.{v} k) (-i)).obj X ⟶ I) := by
   let C := ModuleCat.{v} k
   let a := -i
@@ -68,7 +70,7 @@ noncomputable def homologyMapToInjectiveEquivAtModel
     exact t.isGE_truncGE_obj X (a + 1) (a + 1)
   let eK := (eqToIso (DerivedCategory.shift_homologyFunctor C 0)).app Y ≪≫
     (DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).app I
-  let mapH : DerivedCategory.Ext X Y i →+ ((H.shift a).obj X ⟶ I) := {
+  let mapH : CategoryTheory.DerivedCategory.Ext X Y i →+ ((H.shift a).obj X ⟶ I) := {
     toFun := fun f => (H.shiftMap f a 0 (by omega)) ≫ eK.hom
     map_zero' := by simp [Functor.shiftMap, zero_comp]
     map_add' := by
@@ -134,7 +136,7 @@ theorem homologyMapToInjectiveEquivAtModel_naturality
     {k : Type uk} [Field k] [HasDerivedCategory.{w} (ModuleCat.{v} k)]
     (X X' : DerivedCategory (ModuleCat.{v} k))
     (I : ModuleCat.{v} k) [Injective I] (i : ℤ) (g : X' ⟶ X)
-    (α : DerivedCategory.Ext X ((DerivedCategory.singleFunctor (ModuleCat.{v} k) 0).obj I) i) :
+    (α : CategoryTheory.DerivedCategory.Ext X ((DerivedCategory.singleFunctor (ModuleCat.{v} k) 0).obj I) i) :
     homologyMapToInjectiveEquivAtModel X' I i (g ≫ α) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{v} k) (-i)).map g) ≫
         homologyMapToInjectiveEquivAtModel X I i α := by
@@ -152,7 +154,7 @@ theorem homologyMapToInjectiveEquivAtModel_postcomp
     {k : Type uk} [Field k] [HasDerivedCategory.{w} (ModuleCat.{v} k)]
     (X : DerivedCategory (ModuleCat.{v} k))
     (I : ModuleCat.{v} k) [Injective I] (i : ℤ) (m : I ⟶ I)
-    (α : DerivedCategory.Ext X ((DerivedCategory.singleFunctor (ModuleCat.{v} k) 0).obj I) i) :
+    (α : CategoryTheory.DerivedCategory.Ext X ((DerivedCategory.singleFunctor (ModuleCat.{v} k) 0).obj I) i) :
     homologyMapToInjectiveEquivAtModel X I i
         (α ≫ ((DerivedCategory.singleFunctor (ModuleCat.{v} k) 0).map m)⟦i⟧') =
       homologyMapToInjectiveEquivAtModel X I i α ≫ m := by
@@ -183,3 +185,4 @@ theorem homologyMapToInjectiveEquivAtModel_postcomp
   rw [reassoc_of% hshift, hnat]
 
 end DerivedCategory
+end Stacks

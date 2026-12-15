@@ -55,41 +55,41 @@ universe u v
 
 namespace AddCommGrpCat
 
-attribute [local instance] monoidalCategory uliftIntEquivalenceInverseMonoidal
-  uliftIntEquivalenceFunctorMonoidal
+attribute [local instance] Stacks.AddCommGrpCat.monoidalCategory Stacks.AddCommGrpCat.uliftIntEquivalenceInverseMonoidal
+  Stacks.AddCommGrpCat.uliftIntEquivalenceFunctorMonoidal
 
 /-- A universe-lifted copy of `ℤ` is a principal ideal ring. -/
-local instance isPrincipalIdealRing_uliftInt : IsPrincipalIdealRing (ULiftInt.{v}) :=
-  IsPrincipalIdealRing.of_surjective (ULift.ringEquiv : ULiftInt.{v} ≃+* ℤ).symm.toRingHom
-    (ULift.ringEquiv : ULiftInt.{v} ≃+* ℤ).symm.surjective
+local instance _root_.Stacks.AddCommGrpCat.isPrincipalIdealRing_uliftInt : IsPrincipalIdealRing (Stacks.AddCommGrpCat.ULiftInt.{v}) :=
+  IsPrincipalIdealRing.of_surjective (ULift.ringEquiv : Stacks.AddCommGrpCat.ULiftInt.{v} ≃+* ℤ).symm.toRingHom
+    (ULift.ringEquiv : Stacks.AddCommGrpCat.ULiftInt.{v} ≃+* ℤ).symm.surjective
 
 /-- A module over a universe-lifted copy of `ℤ` which is torsion-free as an abelian group is
 flat. -/
 @[ega "0 6.3.4" "converse for A = ℤ", sga "1 IV 1.3" "(ii), special case"]
-lemma flat_of_isTorsionFree_uliftInt (X : ModuleCat.{v} (ULiftInt.{v}))
-    (hX : Module.IsTorsionFree ℤ X) : Module.Flat (ULiftInt.{v}) X := by
+lemma _root_.Stacks.AddCommGrpCat.flat_of_isTorsionFree_uliftInt (X : ModuleCat.{v} (Stacks.AddCommGrpCat.ULiftInt.{v}))
+    (hX : Module.IsTorsionFree ℤ X) : Module.Flat (Stacks.AddCommGrpCat.ULiftInt.{v}) X := by
   rw [IsDedekindDomain.flat_iff_torsion_eq_bot, ← Submodule.isTorsionFree_iff_torsion_eq_bot]
   refine Module.IsTorsionFree.comap ULift.down (fun r hr => ?_) (fun r m => ?_)
   · rw [isRegular_iff_ne_zero] at hr ⊢
     simpa [ULift.ext_iff] using hr
-  · exact (Int.cast_smul_eq_zsmul (ULiftInt.{v}) r.down m).symm
+  · exact (Int.cast_smul_eq_zsmul (Stacks.AddCommGrpCat.ULiftInt.{v}) r.down m).symm
 
 /-- **Tensoring a monomorphism of abelian groups with a torsion-free abelian group gives a
 monomorphism.** -/
 @[ega "0 6.3.4" "converse for A = ℤ", sga "1 IV 1.3" "(ii), special case"]
-lemma mono_whiskerRight_of_isTorsionFree (A : AddCommGrpCat.{v})
+lemma _root_.Stacks.AddCommGrpCat.mono_whiskerRight_of_isTorsionFree (A : AddCommGrpCat.{v})
     (hA : Module.IsTorsionFree ℤ A) {B B' : AddCommGrpCat.{v}} (f : B ⟶ B') (hf : Mono f) :
     Mono (f ▷ A) := by
-  have : Module.IsTorsionFree ℤ (uliftIntEquivalence.{v}.inverse.obj A) :=
+  have : Module.IsTorsionFree ℤ (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}.inverse.obj A) :=
     have : Module.IsTorsionFree ℤ ((𝟭 AddCommGrpCat.{v}).obj A) := hA
-    Function.Injective.moduleIsTorsionFree (uliftIntEquivalence.{v}.counitIso.app A).hom
+    Function.Injective.moduleIsTorsionFree (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}.counitIso.app A).hom
       ((mono_iff_injective _).mp inferInstance) (map_zsmul _)
-  have : Module.Flat (ULiftInt.{v}) (uliftIntEquivalence.{v}.inverse.obj A) :=
-    flat_of_isTorsionFree_uliftInt _ this
-  have : Mono (uliftIntEquivalence.{v}.inverse.map f ▷ uliftIntEquivalence.{v}.inverse.obj A) :=
-    (MonoidalCategory.tensorRight (uliftIntEquivalence.{v}.inverse.obj A)).map_mono _
-  change Mono (uliftIntEquivalence.{v}.functor.map
-    (uliftIntEquivalence.{v}.inverse.map f ▷ uliftIntEquivalence.{v}.inverse.obj A))
+  have : Module.Flat (Stacks.AddCommGrpCat.ULiftInt.{v}) (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}.inverse.obj A) :=
+    Stacks.AddCommGrpCat.flat_of_isTorsionFree_uliftInt _ this
+  have : Mono (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}.inverse.map f ▷ Stacks.AddCommGrpCat.uliftIntEquivalence.{v}.inverse.obj A) :=
+    (MonoidalCategory.tensorRight (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}.inverse.obj A)).map_mono _
+  change Mono (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}.functor.map
+    (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}.inverse.map f ▷ Stacks.AddCommGrpCat.uliftIntEquivalence.{v}.inverse.obj A))
   infer_instance
 
 end AddCommGrpCat

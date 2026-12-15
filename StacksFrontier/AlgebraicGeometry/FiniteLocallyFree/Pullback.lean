@@ -32,13 +32,15 @@ the data is opaque, the two index types are related by a propositional equation,
 unfolding happens at all.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
+open scoped _root_.AlgebraicGeometry
 
 /-- **The pullback of a finite locally free sheaf of modules is finite locally free.** -/
 theorem pullback {X Y : TopCat.{u}} (f : X ⟶ Y)
@@ -56,11 +58,12 @@ theorem pullback {X Y : TopCat.{u}} (f : X ⟶ Y)
 
 /-- **The pullback of a finite locally free module along a morphism of schemes is finite locally
 free.** -/
-theorem pullback_scheme {X Y : Scheme.{u}} (g : X ⟶ Y) (M : Y.Modules)
+theorem pullback_scheme {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (M : Y.Modules)
     (h : IsFiniteLocallyFree.{u, u, u} M) :
-    IsFiniteLocallyFree.{u, u, u} ((Scheme.Modules.pullback g).obj M) :=
+    IsFiniteLocallyFree.{u, u, u} ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) :=
   pullback g.base g.toRingCatSheafHom M h
 
 end AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
 
 end
+end Stacks

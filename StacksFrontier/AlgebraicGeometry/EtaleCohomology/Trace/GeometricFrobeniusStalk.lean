@@ -68,7 +68,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (K : Type u) [Field K] [IsAlgCl
 
 /-- The geometric point lying over a rational point `x` of a scheme over `k`, determined by an
 algebraically closed extension `K` of `k`. -/
-abbrev rationalGeometricPoint (x : Spec (.of k) ⟶ X) : GeometricPoint X where
+abbrev rationalGeometricPoint (x : Spec (.of k) ⟶ X) : AlgebraicGeometry.GeometricPoint X where
   residueField := K
   hom := Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ x
 
@@ -82,7 +82,7 @@ lemma rationalGeometricPoint_liesOver (x : Spec (.of k) ⟶ X) :
 rational point: `Spec σ` is a morphism over `Spec k`, hence over `X` after composing with the
 rational point. -/
 def galoisPointHom (σ : K ≃ₐ[k] K) (x : Spec (.of k) ⟶ X) :
-    GeometricPoint.Hom (rationalGeometricPoint K x) (rationalGeometricPoint K x) where
+    AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint K x) (rationalGeometricPoint K x) where
   hom := Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)
   comm := by
     have h : CommRingCat.ofHom (algebraMap k K) ≫
@@ -107,9 +107,9 @@ variable {X : Scheme.{u}}
 
 /-- The morphism of points of the small étale site attached to an identity morphism of
 geometric points is the identity. -/
-lemma smallEtalePointHom_id {s : GeometricPoint X}
-    (a : GeometricPoint.Hom s s) (ha : a.hom = 𝟙 s.source) :
-    smallEtalePointHom X a = 𝟙 (Scheme.pointSmallEtale s.hom) := by
+lemma smallEtalePointHom_id {s : AlgebraicGeometry.GeometricPoint X}
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (ha : a.hom = 𝟙 s.source) :
+    AlgebraicGeometry.smallEtalePointHom X a = 𝟙 (Scheme.pointSmallEtale s.hom) := by
   apply GrothendieckTopology.Point.hom_ext
   ext U p
   apply Over.OverMorphism.ext
@@ -119,9 +119,9 @@ lemma smallEtalePointHom_id {s : GeometricPoint X}
 
 /-- The morphism of points of the small étale site attached to a composite of morphisms of
 geometric points is the composite of the morphisms it attaches to the factors. -/
-lemma smallEtalePointHom_comp {s t r : GeometricPoint X} (a : GeometricPoint.Hom s t)
-    (b : GeometricPoint.Hom t r) (c : GeometricPoint.Hom s r) (hc : c.hom = a.hom ≫ b.hom) :
-    smallEtalePointHom X c = smallEtalePointHom X a ≫ smallEtalePointHom X b := by
+lemma smallEtalePointHom_comp {s t r : AlgebraicGeometry.GeometricPoint X} (a : AlgebraicGeometry.GeometricPoint.Hom s t)
+    (b : AlgebraicGeometry.GeometricPoint.Hom t r) (c : AlgebraicGeometry.GeometricPoint.Hom s r) (hc : c.hom = a.hom ≫ b.hom) :
+    AlgebraicGeometry.smallEtalePointHom X c = AlgebraicGeometry.smallEtalePointHom X a ≫ AlgebraicGeometry.smallEtalePointHom X b := by
   apply GrothendieckTopology.Point.hom_ext
   ext U p
   apply Over.OverMorphism.ext
@@ -141,7 +141,7 @@ geometric point. -/
 def galoisStalkAction (σ : K ≃ₐ[k] K) (x : Spec (.of k) ⟶ X) :
     (Scheme.pointSmallEtale (rationalGeometricPoint K x).hom).sheafFiber (A := A) ⟶
       (Scheme.pointSmallEtale (rationalGeometricPoint K x).hom).sheafFiber :=
-  GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom X (galoisPointHom K σ x))
+  GrothendieckTopology.Point.Hom.sheafFiber (AlgebraicGeometry.smallEtalePointHom X (galoisPointHom K σ x))
 
 /-- The identity acts as the identity on the stalk functor. -/
 @[simp]

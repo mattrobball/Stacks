@@ -25,6 +25,7 @@ invertible at a dualizable object
 * [Stacks Project, Tag 0E5Q](https://stacks.math.columbia.edu/tag/0E5Q)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -38,16 +39,17 @@ attribute [-instance] SheafOfModules.hasBinBiprod
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
-  (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
   (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
   (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
 
@@ -79,3 +81,4 @@ theorem isIso_quasicoherentDerivedCompareWithPullback_app_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

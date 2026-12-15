@@ -54,15 +54,17 @@ first projection of the inner one and so does not have the mixed indices of a fa
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 include hS in
@@ -84,7 +86,7 @@ The two projections onto the double overlaps and their four equations are
 nor any covering property of the family is used: these are statements about the fibre products of
 the members and about affineness of a fibre product, both of which hold for an arbitrary family of
 affine objects over an affine object. -/
-theorem exists_affine_family_overlaps (hp : p.IsFiberedInGroupoids) {x : 𝒳} {T : Over x}
+theorem exists_affine_family_overlaps (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳} {T : Over x}
     {ι : Type*} (Y : ι → Over x) (g : ∀ i, Y i ⟶ T)
     (hT : IsAffineOver B S hS (p.obj T.left))
     (hY : ∀ i, IsAffineOver B S hS (p.obj (Y i).left)) :
@@ -109,8 +111,8 @@ theorem exists_affine_family_overlaps (hp : p.IsFiberedInGroupoids) {x : 𝒳} {
       (pullback.snd (g i) (pullback.fst (g j) (g k) ≫ g j))
       (g i) (pullback.fst (g j) (g k) ≫ g j) := fun i j k =>
     IsPullback.of_hasPullback _ _
-  obtain ⟨t₁₂, t₁₃, hq₁₂, hq₁₃, hc₂, hc₃⟩ := IsPullback.exists_familyCechProjections hpb hpb₃
-  choose δ hδ₁ hδ₂ using fun i => (hpb i i).exists_diagonal
+  obtain ⟨t₁₂, t₁₃, hq₁₂, hq₁₃, hc₂, hc₃⟩ := CategoryTheory.IsPullback.exists_familyCechProjections hpb hpb₃
+  choose δ hδ₁ hδ₂ using fun i => (CategoryTheory.IsPullback.exists_diagonal (hpb i i))
   have hPaff : ∀ i j, IsAffineOver B S hS (p.obj (pullback (g i) (g j)).left) := fun i j =>
     isAffineOver_of_isPullback B S hS p hp (hpb i j) hT (hY i) (hY j)
   exact ⟨fun i j => pullback (g i) (g j),
@@ -124,3 +126,4 @@ theorem exists_affine_family_overlaps (hp : p.IsFiberedInGroupoids) {x : 𝒳} {
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

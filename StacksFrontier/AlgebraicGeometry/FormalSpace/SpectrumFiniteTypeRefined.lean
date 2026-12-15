@@ -15,9 +15,10 @@ public import StacksFrontier.Topology.Algebra.AdicTopology.FiniteTypeRefined
   finite type, the induced map `A ⧸ I → C ⧸ J(I)` is of finite type for every weak ideal of
   definition `I`.
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TopologicalRing
 
@@ -33,12 +34,13 @@ end Algebra
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 section Geometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS}
 variable {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
@@ -65,7 +67,7 @@ theorem finiteType_quotientMap_of_isLocallyOfFiniteType_formalSpectrumMap
     (f.stageMap ⟨I, hI⟩ ⟨Ideal.closure (I.map f.toRingHom), hKw⟩ hIK) with hk
   have hright := hsq.map G
   have hleft : IsPullback (sheafifiedYonedaObjIso B S hS _).hom ((uliftYoneda.{u + 1}).map k)
-      (G.map ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k))
+      (G.map ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k))
       (sheafifiedYonedaObjIso B S hS _).hom :=
     IsPullback.of_horiz_isIso ⟨(sheafifiedYonedaObjIso_naturality B S hS k).symm⟩
   have hpaste := hleft.paste_horiz hright
@@ -83,7 +85,7 @@ theorem finiteType_quotientMap_of_isLocallyOfFiniteType_formalSpectrumMap
   have hk' := prop_of_holdsOnEveryEtaleChartULift B S hS k hchart'
   rw [hk] at hk'
   exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp
-    (show AlgebraicGeometry.LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+    (show AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.closure (I.map f.toRingHom)) f.toRingHom hIK))) from hk')
 
 end Geometry
@@ -91,3 +93,4 @@ end Geometry
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

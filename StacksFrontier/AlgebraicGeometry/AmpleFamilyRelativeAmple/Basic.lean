@@ -100,7 +100,7 @@ powers by `Stacks.RelativeVeryAmple.pullbackTensorPowModuleIso` (Tag 01CD iterat
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 open Stacks.TensorSectionPower (powObj)
 open Stacks.SectionExtension (resTop)
@@ -118,7 +118,7 @@ namespace Stacks.AmpleFamilyRelativeAmple
 locus of its value over `⊤`.** The left-hand side is the spelling Stacks Tag 0FXR is stated over,
 the right-hand side the one Stacks Tag 01PS and the rest of the ampleness theory use. -/
 theorem nonvanishingSet_eq_nonvanishingLocus {X : Scheme.{u}} (M : X.Modules) (s : M.sections) :
-    X.nonvanishingSet M s = nonvanishingLocus M (s.eval (op ⊤)) :=
+    (AlgebraicGeometry.Scheme.nonvanishingSet X M s) = nonvanishingLocus M (s.eval (op ⊤)) :=
   Eq.trans (AlgebraicGeometry.Scheme.nonvanishingSet_eq X M s)
     (Eq.trans
       (congrArg
@@ -133,7 +133,7 @@ theorem nonvanishingSet_eq_nonvanishingLocus {X : Scheme.{u}} (M : X.Modules) (s
 `Stacks.AmpleFamilyRelativeAmple.nonvanishingSet_eq_nonvanishingLocus` in the direction a
 consumer producing an ample family needs it. -/
 theorem nonvanishingSet_sectionsOfTop {X : Scheme.{u}} (M : X.Modules) (g : Γ(M, ⊤)) :
-    X.nonvanishingSet M (Stacks.SheafOfModules.sectionsOfTop M g) = nonvanishingLocus M g :=
+    (AlgebraicGeometry.Scheme.nonvanishingSet X M (Stacks.SheafOfModules.sectionsOfTop M g)) = nonvanishingLocus M g :=
   Eq.trans (AlgebraicGeometry.Scheme.nonvanishingSet_eq X M _)
     (Set.ext fun y =>
       (Stacks.AlgebraicGeometry.CommonDegreeTwist.mem_nonvanishingLocus_sectionsOfTop_iff' M
@@ -146,7 +146,7 @@ zeroth power is the structure sheaf, the first is the module itself, and each fu
 tensor product of the module with the preceding power. -/
 theorem isInvertible_tensorPow (X : Scheme.{u}) (P : X.Modules)
     (h : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property P) (n : ℕ) :
-    Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (X.tensorPow P n) := by
+    Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property ((AlgebraicGeometry.Scheme.tensorPow X P n)) := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     match n with
@@ -155,15 +155,15 @@ theorem isInvertible_tensorPow (X : Scheme.{u}) (P : X.Modules)
     | (k + 2) =>
       have := ih (k + 1) (by omega)
       exact Stacks.SheafOfModules.isInvertible_tensorSheaf X.presheaf X.ringCatSheaf.property P
-        (X.tensorPow P (k + 1))
+        ((AlgebraicGeometry.Scheme.tensorPow X P (k + 1)))
 
 /-- A natural-number tensor power of an invertible module on a scheme is invertible, in the
 spelling the ampleness theory is written over. -/
 theorem isInvertibleModule_tensorPow (X : Scheme.{u}) (P : X.Modules)
     (h : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property P) (n : ℕ) :
-    IsInvertibleModule X (X.tensorPow P n) :=
+    IsInvertibleModule X ((AlgebraicGeometry.Scheme.tensorPow X P n)) :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _
-    (X.tensorPow P n)).mp (isInvertible_tensorPow X P h n)
+    ((AlgebraicGeometry.Scheme.tensorPow X P n))).mp (isInvertible_tensorPow X P h n)
 
 /-! ### A scheme with an ample family is quasi-compact and quasi-separated -/
 
@@ -172,21 +172,21 @@ affine nonvanishing loci supplied pointwise by the family cover the scheme, and 
 nonvanishing opens of global sections of invertible modules gives quasi-separatedness, the
 pairwise intersections being affine by Stacks Tag 01PV. -/
 theorem quasiSeparatedSpace_of_isAmpleFamily {I : Type v} {Y : Scheme.{u}} {N : I → Y.Modules}
-    (hN : Y.IsAmpleFamily N) : QuasiSeparatedSpace Y := by
+    (hN : (AlgebraicGeometry.Scheme.IsAmpleFamily Y N)) : QuasiSeparatedSpace Y := by
   classical
   choose i n hn s U hU hmem haff using hN.exists_affine_nonvanishing
   have hinv : ∀ y : Y, Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
-      (Y.tensorPow (N (i y)) (n y)) :=
+      ((AlgebraicGeometry.Scheme.tensorPow Y (N (i y)) (n y))) :=
     fun y => isInvertible_tensorPow Y (N (i y)) (hN.isInvertible _) (n y)
   have hopen : ∀ y : Y, Stacks.SheafOfModules.nonvanishingOpen (X := Y.toRingedSpace)
-      (Y.tensorPow (N (i y)) (n y)) (s y) = U y := fun y => (Opens.ext (hU y)).symm
+      ((AlgebraicGeometry.Scheme.tensorPow Y (N (i y)) (n y))) (s y) = U y := fun y => (Opens.ext (hU y)).symm
   refine AlgebraicGeometry.Scheme.Modules.quasiSeparatedSpace_of_affine_nonvanishingOpen_cover
-    (fun y : Y => Y.tensorPow (N (i y)) (n y)) s (fun y => hopen y ▸ haff y)
+    (fun y : Y => (AlgebraicGeometry.Scheme.tensorPow Y (N (i y)) (n y))) s (fun y => hopen y ▸ haff y)
     (le_antisymm le_top fun y _ => Opens.mem_iSup.mpr ⟨y, hopen y ▸ hmem y⟩)
 
 /-- A scheme carrying an ample family of invertible modules is quasi-compact. -/
 theorem compactSpace_of_isAmpleFamily {I : Type v} {Y : Scheme.{u}} {N : I → Y.Modules}
-    (hN : Y.IsAmpleFamily N) : CompactSpace Y := hN.compactSpace
+    (hN : (AlgebraicGeometry.Scheme.IsAmpleFamily Y N)) : CompactSpace Y := hN.compactSpace
 
 /-! ### A section over an open from ampleness of the restriction -/
 
@@ -251,9 +251,9 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
 def twistFamily {X Y : Scheme.{u}} (f : X ⟶ Y) (L : X.Modules) [IsInvertibleModule X L]
     {I : Type v} (N : I → Y.Modules) (p : TwistIndex I) : X.Modules :=
   (tensorPowModule X L (p.2.2.1.down : ℤ) ⊗
-      powObj (Stacks.AmpleLocallyClosed.pullbackModule f (Y.tensorPow (N p.1) p.2.1.down))
+      powObj (Stacks.AmpleLocallyClosed.pullbackModule f ((AlgebraicGeometry.Scheme.tensorPow Y (N p.1) p.2.1.down)))
         p.2.2.2.down) ⊗
-    powObj (Stacks.AmpleLocallyClosed.pullbackModule f (Y.tensorPow (N p.1) p.2.1.down))
+    powObj (Stacks.AmpleLocallyClosed.pullbackModule f ((AlgebraicGeometry.Scheme.tensorPow Y (N p.1) p.2.1.down)))
       p.2.2.2.down
 
 /-- Every member of `Stacks.AmpleFamilyRelativeAmple.twistFamily` is invertible: a tensor power
@@ -265,7 +265,7 @@ theorem isInvertible_twistFamily {X Y : Scheme.{u}} (f : X ⟶ Y) (L : X.Modules
     (p : TwistIndex I) :
     Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
         (twistFamily f L N p) := by
-  have : IsInvertibleModule Y (Y.tensorPow (N p.1) p.2.1.down) :=
+  have : IsInvertibleModule Y ((AlgebraicGeometry.Scheme.tensorPow Y (N p.1) p.2.1.down)) :=
     isInvertibleModule_tensorPow Y (N p.1) (hN p.1) p.2.1.down
   exact (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _
     (twistFamily f L N p)).mpr
@@ -283,28 +283,28 @@ containing the point; Tag 01PW extends it, after twisting, to a global section; 
 with the denominator cuts the nonvanishing locus back down to `f^{-1}(Y_t)`. -/
 theorem exists_affine_nonvanishing_tensor {X Y : Scheme.{u}} (f : X ⟶ Y) (L : X.Modules)
     [IsInvertibleModule X L] (hL : Stacks.RelativeAmple.IsRelativelyAmple f L)
-    {I : Type v} (N : I → Y.Modules) (hN : Y.IsAmpleFamily N)
+    {I : Type v} (N : I → Y.Modules) (hN : (AlgebraicGeometry.Scheme.IsAmpleFamily Y N))
     [CompactSpace X] [QuasiSeparatedSpace X] (x : X) :
     ∃ (i : I) (n m k : ℕ)
       (g : Γ((tensorPowModule X L (m : ℤ) ⊗
-          powObj (Stacks.AmpleLocallyClosed.pullbackModule f (Y.tensorPow (N i) n)) k) ⊗
-        powObj (Stacks.AmpleLocallyClosed.pullbackModule f (Y.tensorPow (N i) n)) k, ⊤))
+          powObj (Stacks.AmpleLocallyClosed.pullbackModule f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n))) k) ⊗
+        powObj (Stacks.AmpleLocallyClosed.pullbackModule f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n))) k, ⊤))
       (U : X.Opens),
       (U : Set X) = nonvanishingLocus ((tensorPowModule X L (m : ℤ) ⊗
-          powObj (Stacks.AmpleLocallyClosed.pullbackModule f (Y.tensorPow (N i) n)) k) ⊗
-        powObj (Stacks.AmpleLocallyClosed.pullbackModule f (Y.tensorPow (N i) n)) k) g ∧
+          powObj (Stacks.AmpleLocallyClosed.pullbackModule f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n))) k) ⊗
+        powObj (Stacks.AmpleLocallyClosed.pullbackModule f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n))) k) g ∧
         x ∈ U ∧ IsAffineOpen U := by
   classical
   obtain ⟨i, n, -, s, V, hV, hyV, hVaff⟩ := hN.exists_affine_nonvanishing (f.base x)
-  have hPa : IsInvertibleModule Y (Y.tensorPow (N i) n) :=
+  have hPa : IsInvertibleModule Y ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n)) :=
     isInvertibleModule_tensorPow Y (N i) (hN.isInvertible i) n
   -- the pullback of the section has `f⁻¹(V)` as nonvanishing locus, by Tag 0H78
   have hWQ : Stacks.NonvanishingOpen.nonvanishingOpen X
-      (Stacks.AmpleLocallyClosed.pullbackModule f (Y.tensorPow (N i) n))
-      (Stacks.NonvanishingPullback.pullbackGlobalSection f (Y.tensorPow (N i) n)
+      (Stacks.AmpleLocallyClosed.pullbackModule f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n)))
+      (Stacks.NonvanishingPullback.pullbackGlobalSection f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n))
         (s.eval (op ⊤))) = f ⁻¹ᵁ V := Opens.ext <| by
     rw [Stacks.NonvanishingOpen.coe_nonvanishingOpen,
-      ← Stacks.NonvanishingPullback.preimage_nonvanishingLocus f (Y.tensorPow (N i) n)
+      ← Stacks.NonvanishingPullback.preimage_nonvanishingLocus f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n))
         (s.eval (op ⊤)), ← nonvanishingSet_eq_nonvanishingLocus, ← hV]
     rfl
   -- ampleness of `L` over `f⁻¹(V)` gives a section of a power of `L` over it
@@ -314,8 +314,8 @@ theorem exists_affine_nonvanishing_tensor {X Y : Scheme.{u}} (f : X ⟶ Y) (L : 
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule _
   -- Tag 01PW
   obtain ⟨k, σ₂, ρ, hW2, heq⟩ := Stacks.TensorSectionPower.exists_tensorSection_of_compactSpace
-    (Stacks.AmpleLocallyClosed.pullbackModule f (Y.tensorPow (N i) n))
-    (Stacks.NonvanishingPullback.pullbackGlobalSection f (Y.tensorPow (N i) n) (s.eval (op ⊤)))
+    (Stacks.AmpleLocallyClosed.pullbackModule f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n)))
+    (Stacks.NonvanishingPullback.pullbackGlobalSection f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n)) (s.eval (op ⊤)))
     (tensorPowModule X L (m : ℤ)) (f ⁻¹ᵁ V) hWQ t
   have hW3 : ∀ y : X, y ∈ Stacks.NonvanishingOpen.nonvanishingOpen X _ σ₂ ↔ y ∈ f ⁻¹ᵁ V :=
     fun y => (SetLike.ext_iff.mp hW2 y).symm
@@ -333,7 +333,7 @@ theorem exists_affine_nonvanishing_tensor {X Y : Scheme.{u}} (f : X ⟶ Y) (L : 
     ⟨(hW3 y).mp hyσ, ((key y ((hW3 y).mp hyσ)).mp hyρ).1⟩⟩
   rw [resTop, TopCat.Presheaf.Γgerm_res_apply (C := Ab.{u})
     (i := homOfLE (le_top : (f ⁻¹ᵁ V : X.Opens) ≤ ⊤))
-    (powObj (Stacks.AmpleLocallyClosed.pullbackModule f (Y.tensorPow (N i) n)) k).presheaf
+    (powObj (Stacks.AmpleLocallyClosed.pullbackModule f ((AlgebraicGeometry.Scheme.tensorPow Y (N i) n))) k).presheaf
     y hyW σ₂]
   exact (hW3 y).mpr hyW
 
@@ -342,8 +342,8 @@ relative to `f`, then `Stacks.AmpleFamilyRelativeAmple.twistFamily f L N` is an 
 invertible modules on `X`. -/
 theorem isAmpleFamily_twistFamily {X Y : Scheme.{u}} (f : X ⟶ Y) (L : X.Modules)
     [IsInvertibleModule X L] (hL : Stacks.RelativeAmple.IsRelativelyAmple f L)
-    {I : Type v} (N : I → Y.Modules) (hN : Y.IsAmpleFamily N) :
-    X.IsAmpleFamily (twistFamily f L N) := by
+    {I : Type v} (N : I → Y.Modules) (hN : (AlgebraicGeometry.Scheme.IsAmpleFamily Y N)) :
+    (AlgebraicGeometry.Scheme.IsAmpleFamily X (twistFamily f L N)) := by
   have : CompactSpace Y := hN.compactSpace
   have : QuasiCompact f := hL.1
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
@@ -355,19 +355,19 @@ theorem isAmpleFamily_twistFamily {X Y : Scheme.{u}} (f : X ⟶ Y) (L : X.Module
   obtain ⟨i, n, m, k, g, U, hU, hxU, hUaff⟩ := exists_affine_nonvanishing_tensor f L hL N hN x
   exact ⟨(i, ⟨n⟩, ⟨m⟩, ⟨k⟩), 1, le_rfl,
     Stacks.SheafOfModules.sectionsOfTop
-      (X.tensorPow (twistFamily f L N (i, ⟨n⟩, ⟨m⟩, ⟨k⟩)) 1) g, U,
+      ((AlgebraicGeometry.Scheme.tensorPow X (twistFamily f L N (i, ⟨n⟩, ⟨m⟩, ⟨k⟩)) 1)) g, U,
     hU.trans (nonvanishingSet_sectionsOfTop
-      (X.tensorPow (twistFamily f L N (i, ⟨n⟩, ⟨m⟩, ⟨k⟩)) 1) g).symm, hxU, hUaff⟩
+      ((AlgebraicGeometry.Scheme.tensorPow X (twistFamily f L N (i, ⟨n⟩, ⟨m⟩, ⟨k⟩)) 1)) g).symm, hxU, hUaff⟩
 
 /-- **Stacks Tag 0GTP.** Let `f : X ⟶ Y` be a morphism of schemes. If `Y` has an ample family of
 invertible modules and there is an invertible `𝒪_X`-module ample relative to `f`, then `X` has an
 ample family of invertible modules. -/
 @[stacks 0GTP]
 theorem exists_isAmpleFamily {X Y : Scheme.{u}} (f : X ⟶ Y) {I : Type v} (N : I → Y.Modules)
-    (hN : Y.IsAmpleFamily N)
+    (hN : (AlgebraicGeometry.Scheme.IsAmpleFamily Y N))
     (hL : ∃ (L : X.Modules) (_ : IsInvertibleModule X L),
       Stacks.RelativeAmple.IsRelativelyAmple f L) :
-    ∃ (J : Type v) (M : J → X.Modules), X.IsAmpleFamily M := by
+    ∃ (J : Type v) (M : J → X.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily X M) := by
   obtain ⟨L, hLinv, hL⟩ := hL
   exact ⟨TwistIndex I, twistFamily f L N, isAmpleFamily_twistFamily f L hL N hN⟩
 

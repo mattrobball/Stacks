@@ -83,24 +83,24 @@ open Stacks.AlgebraicGeometry.ProjPolyChart (projToSpecCoeff)
 attribute [local instance] Stacks.ProjCoherentCohomologyFinite.isProper_projToSpecCoeff
 
 /-- The canonical morphism `X ⟶ Spec Γ(X, 𝒪_X)` induces the identity on global sections. -/
-private theorem ΓSpecIso_inv_comp_toSpecΓ_appTop (X : Scheme.{u}) :
+private theorem _root_.Stacks.AlgebraicGeometry.ΓSpecIso_inv_comp_toSpecΓ_appTop (X : Scheme.{u}) :
     (Scheme.ΓSpecIso (.of Γ(X, ⊤))).inv ≫ X.toSpecΓ.appTop = 𝟙 Γ(X, ⊤) := by
   rw [Scheme.toSpecΓ_appTop]
   exact (Scheme.ΓSpecIso Γ(X, ⊤)).inv_hom_id
 
 /-- For an isomorphism `e : Y ≅ X`, the composite `Y ⟶ X ⟶ Spec Γ(X, 𝒪_X)` induces an isomorphism
 on global sections. -/
-private theorem isIso_ΓSpecIso_inv_comp_appTop_hom_comp_toSpecΓ {X Y : Scheme.{u}} (e : Y ≅ X) :
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_hom_comp_toSpecΓ {X Y : Scheme.{u}} (e : Y ≅ X) :
     IsIso ((Scheme.ΓSpecIso (.of Γ(X, ⊤))).inv ≫ (e.hom ≫ X.toSpecΓ).appTop) := by
   have : IsIso e.hom.appTop :=
     ⟨e.inv.appTop, by rw [← Scheme.Hom.comp_appTop, e.inv_hom_id]; simp,
       by rw [← Scheme.Hom.comp_appTop, e.hom_inv_id]; simp⟩
-  rw [Scheme.Hom.comp_appTop, ← Category.assoc, ΓSpecIso_inv_comp_toSpecΓ_appTop]
+  rw [Scheme.Hom.comp_appTop, ← Category.assoc, Stacks.AlgebraicGeometry.ΓSpecIso_inv_comp_toSpecΓ_appTop]
   infer_instance
 
 /-- The structure morphism of the projective line over a field `κ` induces an isomorphism from `κ`
 onto the global sections. -/
-private theorem isIso_ΓSpecIso_inv_comp_appTop_projToSpecCoeff (κ : Type u) [Field κ] :
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_projToSpecCoeff (κ : Type u) [Field κ] :
     IsIso ((Scheme.ΓSpecIso (.of κ)).inv ≫ (projToSpecCoeff κ 1).appTop) :=
   (ConcreteCategory.isIso_iff_bijective _).2
     (Stacks.ProjectiveSpace.Cohomology.bijective_coeffToGlobalSections κ 1)
@@ -110,29 +110,29 @@ most one over a field `k`, and suppose the global functions `κ = Γ(X, 𝒪_X)`
 the degree over `k` of an invertible module is `[κ : k]` times its degree over `κ`, the latter
 taken along the canonical morphism `X ⟶ Spec(κ)`. Both degrees are formed from the same
 cohomology groups, on which `k` acts through `κ`. -/
-theorem invertibleCurveDegree_eq_finrank_globalSections_mul_toSpecΓ (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_finrank_globalSections_mul_toSpecΓ (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsProper X.toSpecΓ]
     (hdim : topologicalKrullDim X ≤ 1) (hκ : IsField Γ(X, ⊤)) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     letI : Field Γ(X, ⊤) := hκ.toField
     letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-    invertibleCurveDegree k f hdim L =
-      (Module.finrank k Γ(X, ⊤) : ℤ) * invertibleCurveDegree Γ(X, ⊤) X.toSpecΓ hdim L := by
+    Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L =
+      (Module.finrank k Γ(X, ⊤) : ℤ) * Stacks.AlgebraicGeometry.invertibleCurveDegree Γ(X, ⊤) X.toSpecΓ hdim L := by
   let : Field Γ(X, ⊤) := hκ.toField
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have hcompat : ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
       ((Scheme.ΓSpecIso (.of Γ(X, ⊤))).inv ≫ X.toSpecΓ.appTop).hom.comp
         (algebraMap k Γ(X, ⊤)) := by
-    rw [ΓSpecIso_inv_comp_toSpecΓ_appTop, RingHom.algebraMap_toAlgebra]
+    rw [Stacks.AlgebraicGeometry.ΓSpecIso_inv_comp_toSpecΓ_appTop, RingHom.algebraMap_toAlgebra]
     ext x
     rfl
   have hv : ∀ (K : Type u) [Field K] (g : X ⟶ Spec (.of K)) [IsProper g] (F : X.Modules) (m : ℕ),
-      2 ≤ m → IsZero (cohomologyOverField K g F m) :=
-    fun K _ g _ F m hm => isZero_cohomologyOverField_of_topologicalKrullDim_le K g F (d := 1)
+      2 ≤ m → IsZero (Stacks.AlgebraicGeometry.cohomologyOverField K g F m) :=
+    fun K _ g _ F m hm => Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le K g F (d := 1)
       (by exact_mod_cast hdim) (by omega)
-  rw [invertibleCurveDegree_eq_sub_of_isZero k f hdim L (hv k f L) (hv k f _),
-    invertibleCurveDegree_eq_sub_of_isZero Γ(X, ⊤) X.toSpecΓ hdim L (hv _ _ L) (hv _ _ _)]
-  have hfr := finrank_cohomologyOverField_eq_finrank_mul k Γ(X, ⊤) f X.toSpecΓ hcompat
+  rw [Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_sub_of_isZero k f hdim L (hv k f L) (hv k f _),
+    Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_sub_of_isZero Γ(X, ⊤) X.toSpecΓ hdim L (hv _ _ L) (hv _ _ _)]
+  have hfr := Stacks.AlgebraicGeometry.finrank_cohomologyOverField_eq_finrank_mul k Γ(X, ⊤) f X.toSpecΓ hcompat
   rw [hfr L 0, hfr L 1, hfr (SheafOfModules.unit X.ringCatSheaf) 0,
     hfr (SheafOfModules.unit X.ringCatSheaf) 1]
   push_cast
@@ -140,64 +140,64 @@ theorem invertibleCurveDegree_eq_finrank_globalSections_mul_toSpecΓ (k : Type u
 
 /-- If `X ⟶ Spec(k)` induces an isomorphism `k ≅ Γ(X, 𝒪_X)` onto a field of global functions, the
 degree over `k` of an invertible module equals its degree over `Γ(X, 𝒪_X)`. -/
-private theorem invertibleCurveDegree_eq_toSpecΓ_of_isIso (k : Type u) [Field k] {X : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_toSpecΓ_of_isIso (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] [IsProper X.toSpecΓ] (hdim : topologicalKrullDim X ≤ 1)
     (hκ : IsField Γ(X, ⊤)) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
     letI : Field Γ(X, ⊤) := hκ.toField
-    invertibleCurveDegree k f hdim L = invertibleCurveDegree Γ(X, ⊤) X.toSpecΓ hdim L := by
+    Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L = Stacks.AlgebraicGeometry.invertibleCurveDegree Γ(X, ⊤) X.toSpecΓ hdim L := by
   let : Field Γ(X, ⊤) := hκ.toField
-  rw [invertibleCurveDegree_eq_finrank_globalSections_mul_toSpecΓ k f hdim hκ L,
-    finrank_globalSections_eq_one_of_isIso k f]
+  rw [Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_finrank_globalSections_mul_toSpecΓ k f hdim hκ L,
+    Stacks.AlgebraicGeometry.finrank_globalSections_eq_one_of_isIso k f]
   simp
 
 /-- The degree of an invertible module is unchanged by pullback along an isomorphism. -/
-private theorem invertibleCurveDegree_pullback_of_isIso (k : Type u) [Field k] {X Y : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_pullback_of_isIso (k : Type u) [Field k] {X Y : Scheme.{u}}
     (e : Y ⟶ X) [IsIso e] (f : X ⟶ Spec (.of k)) [IsProper f] [IsProper (e ≫ f)]
     (hX : topologicalKrullDim X ≤ 1) (hY : topologicalKrullDim Y ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
       ((Scheme.Modules.pullback e).obj L)] :
-    invertibleCurveDegree k (e ≫ f) hY ((Scheme.Modules.pullback e).obj L) =
-      invertibleCurveDegree k f hX L := by
-  unfold invertibleCurveDegree
+    Stacks.AlgebraicGeometry.invertibleCurveDegree k (e ≫ f) hY ((Scheme.Modules.pullback e).obj L) =
+      Stacks.AlgebraicGeometry.invertibleCurveDegree k f hX L := by
+  unfold Stacks.AlgebraicGeometry.invertibleCurveDegree
   congr 1
-  · exact finsum_congr fun n => by rw [finrank_cohomologyOverField_pullback k e f L n]
-  · exact finsum_congr fun n => by rw [finrank_cohomologyOverField_unit_pushforward k e f n]
+  · exact finsum_congr fun n => by rw [Stacks.AlgebraicGeometry.finrank_cohomologyOverField_pullback k e f L n]
+  · exact finsum_congr fun n => by rw [Stacks.AlgebraicGeometry.finrank_cohomologyOverField_unit_pushforward k e f n]
 
 /-- The projective line over a field is one-dimensional. -/
-theorem topologicalKrullDim_projectiveLineProj (κ : Type u) [Field κ] :
-    topologicalKrullDim (projectiveLineProj κ) = 1 := by
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_projectiveLineProj (κ : Type u) [Field κ] :
+    topologicalKrullDim (Stacks.AlgebraicGeometry.projectiveLineProj κ) = 1 := by
   simpa using Stacks.ProjectiveSpace.topologicalKrullDim_proj_fin κ (r := 2) two_pos
 
 /-- **The twist `𝒪(d)` on the projective line over a field has degree `d`.** The degree is a
 homomorphism on the Picard group, and so is `d ↦ [𝒪(d)]`; their composite `ℤ ⟶ ℤ` takes `-1` to
 `deg 𝒪(-1) = χ(𝒪(-1)) - χ(𝒪) = 0 - 1 = -1`, the twist `𝒪(-1)` having no cohomology. -/
-theorem invertibleCurveDegree_twistingSheaf_projectiveLineProj (κ : Type u) [Field κ] (d : ℤ) :
-    @invertibleCurveDegree κ _ _ (projToSpecCoeff κ 1) _
-      (topologicalKrullDim_projectiveLineProj κ).le
-      (ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) κ) d)
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_twistingSheaf_projectiveLineProj (κ : Type u) [Field κ] (d : ℤ) :
+    @Stacks.AlgebraicGeometry.invertibleCurveDegree κ _ _ (projToSpecCoeff κ 1) _
+      (Stacks.AlgebraicGeometry.topologicalKrullDim_projectiveLineProj κ).le
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) κ) d)
       (Stacks.PicardUFD.isInvertible_twistingSheaf κ 1 d) = d := by
-  set hdim := (topologicalKrullDim_projectiveLineProj κ).le
-  let φ : ℤ →+ ℤ := (invertibleCurveDegreeHom κ (projToSpecCoeff κ 1) hdim).comp
+  set hdim := (Stacks.AlgebraicGeometry.topologicalKrullDim_projectiveLineProj κ).le
+  let φ : ℤ →+ ℤ := (Stacks.AlgebraicGeometry.invertibleCurveDegreeHom κ (projToSpecCoeff κ 1) hdim).comp
     (Stacks.PicardUFD.twistPicardHom κ 1)
-  have hφ : ∀ m : ℤ, φ m = @invertibleCurveDegree κ _ _ (projToSpecCoeff κ 1) _ hdim
-      (ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) κ) m)
+  have hφ : ∀ m : ℤ, φ m = @Stacks.AlgebraicGeometry.invertibleCurveDegree κ _ _ (projToSpecCoeff κ 1) _ hdim
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) κ) m)
       (Stacks.PicardUFD.isInvertible_twistingSheaf κ 1 m) := fun m =>
-    invertibleCurveDegreeHom_picardClass κ (projToSpecCoeff κ 1) hdim _ _
+    Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_picardClass κ (projToSpecCoeff κ 1) hdim _ _
   have hneg : φ (-1) = -1 := by
     rw [hφ]
-    have hvan : ∀ q, Module.finrank κ (cohomologyOverField κ (projToSpecCoeff κ 1)
-        (ProjectiveSpectrum.Proj.twistingSheaf
+    have hvan : ∀ q, Module.finrank κ (Stacks.AlgebraicGeometry.cohomologyOverField κ (projToSpecCoeff κ 1)
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
           (MvPolynomial.homogeneousSubmodule (Fin 2) κ) (-1)) q) = 0 := fun q => by
       have := ModuleCat.subsingleton_of_isZero
         (Stacks.Models.isZero_cohomologyOverField_twistingSheaf_neg_one κ q)
       exact Module.finrank_zero_of_subsingleton
-    have := isIso_ΓSpecIso_inv_comp_appTop_projToSpecCoeff κ
+    have := Stacks.AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_projToSpecCoeff κ
     rw [Stacks.Models.invertibleCurveDegree_eq_neg_finrank_globalSections_add_genus κ
       (projToSpecCoeff κ 1) hdim _ hvan,
-      finrank_globalSections_eq_one_of_isIso κ (projToSpecCoeff κ 1),
+      Stacks.AlgebraicGeometry.finrank_globalSections_eq_one_of_isIso κ (projToSpecCoeff κ 1),
       Stacks.Curves.genus_projToSpecCoeff_one]
     simp
   have h1 : φ 1 = 1 := by
@@ -235,10 +235,10 @@ The composite `E ⟶ X ⟶ Spec(R)` factors through `Spec(κ)`, the global funct
 `κ`, so its image is one point; that point is closed, the composite being proper, hence it is
 the closed point of `Spec(R)`. -/
 theorem range_subschemeι_subset_range_specialFiberι_of_iso_projectiveLineProj
-    (D : S.X.IdealSheafData) (κ : Type u) [Field κ] (e : projectiveLineProj κ ≅ D.subscheme) :
+    (D : S.X.IdealSheafData) (κ : Type u) [Field κ] (e : AlgebraicGeometry.projectiveLineProj κ ≅ D.subscheme) :
     Set.range D.subschemeι.base ⊆ Set.range S.specialFiberι.base := by
-  obtain ⟨ψ, hψ⟩ := exists_comp_eq_of_isIso_ΓSpecIso_inv_comp_appTop (projToSpecCoeff κ 1)
-    (isIso_ΓSpecIso_inv_comp_appTop_projToSpecCoeff κ) (e.hom ≫ D.subschemeι ≫ S.X_to_R)
+  obtain ⟨ψ, hψ⟩ := AlgebraicGeometry.exists_comp_eq_of_isIso_ΓSpecIso_inv_comp_appTop (projToSpecCoeff κ 1)
+    (AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_projToSpecCoeff κ) (e.hom ≫ D.subschemeι ≫ S.X_to_R)
   set q := D.subschemeι ≫ S.X_to_R
   have hq : q = e.inv ≫ projToSpecCoeff κ 1 ≫ Spec.map ψ := by
     rw [← hψ, Iso.inv_hom_id_assoc]
@@ -247,9 +247,9 @@ theorem range_subschemeι_subset_range_specialFiberι_of_iso_projectiveLineProj
     rw [hq]
     simp only [Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply]
     exact congrArg _ (Subsingleton.elim _ _)
-  have : IsIntegral (projectiveLineProj κ) :=
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.projectiveLineProj κ) :=
     Stacks.AlgebraicGeometry.ProjPolyChart.isIntegral_proj κ 1
-  obtain ⟨x₀⟩ : Nonempty (projectiveLineProj κ) := inferInstance
+  obtain ⟨x₀⟩ : Nonempty (AlgebraicGeometry.projectiveLineProj κ) := inferInstance
   have hpcl := (range_eq_singleton_and_isClosed_singleton_of_isClosedMap q.isClosedMap
     (e.hom.base x₀) fun b => hconst b _).2
   have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) :=
@@ -270,7 +270,7 @@ component `C_Z`, and is contained in the support of `C_Z`. The preimage of the s
 the irreducible curve `C_Z` is closed and irreducible; were it proper, it would be at most a point,
 whereas the projective line has more than one point. -/
 private theorem coe_support_specialFiberComponentIdeal_subset_of_iso_projectiveLineProj
-    (D : S.X.IdealSheafData) (κ : Type u) [Field κ] (e : projectiveLineProj κ ≅ D.subscheme)
+    (D : S.X.IdealSheafData) (κ : Type u) [Field κ] (e : AlgebraicGeometry.projectiveLineProj κ ≅ D.subscheme)
     (Z : irreducibleComponents S.specialFiber) {η : S.X}
     (hDsupp : ((D.support : Closeds S.X) : Set S.X) = closure {η})
     (hηZ : η ∈ S.specialFiberι.base '' (Z.val : Set _))
@@ -285,7 +285,7 @@ private theorem coe_support_specialFiberComponentIdeal_subset_of_iso_projectiveL
     rw [CZ.subschemeι.isClosedEmbedding.isEmbedding.closure_eq_preimage_closure_image,
       Set.image_singleton, hz₀, ← hDsupp]
   have hTirr : IsIrreducible T := hT ▸ isIrreducible_singleton.closure
-  have : IsIntegral CZ.subscheme :=
+  have : AlgebraicGeometry.IsIntegral CZ.subscheme :=
     S.toRegularModelSituation.isIntegral_specialFiberComponentIdeal Z
   have : IrreducibleSpace CZ.subscheme := irreducibleSpace_of_isIntegral _
   by_cases hTu : T = Set.univ
@@ -298,7 +298,7 @@ private theorem coe_support_specialFiberComponentIdeal_subset_of_iso_projectiveL
     refine AlgebraicGeometry.ExceptionalCurveContraction.not_subsingleton_projectiveLineProj
       (e := e) ⟨fun a b => e.hom.homeomorph.injective ?_⟩
     apply D.subschemeι.isClosedEmbedding.injective
-    have hmem : ∀ c : projectiveLineProj κ,
+    have hmem : ∀ c : AlgebraicGeometry.projectiveLineProj κ,
         ∃ z ∈ T, CZ.subschemeι.base z = D.subschemeι.base (e.hom.base c) := fun c => by
       have hc : D.subschemeι.base (e.hom.base c) ∈ (D.support : Set S.X) :=
         D.range_subschemeι ▸ ⟨_, rfl⟩
@@ -321,9 +321,9 @@ lies on a component `C_Z` and the subscheme is contained in `C_Z`. In the irredu
 than one point; so the two supports agree, and a reduced closed subscheme is determined by its
 support. -/
 theorem exists_eq_specialFiberComponentIdeal_of_iso_projectiveLineProj
-    (D : S.X.IdealSheafData) (κ : Type u) [Field κ] (e : projectiveLineProj κ ≅ D.subscheme) :
+    (D : S.X.IdealSheafData) (κ : Type u) [Field κ] (e : AlgebraicGeometry.projectiveLineProj κ ≅ D.subscheme) :
     ∃ Z : irreducibleComponents S.specialFiber, D = S.specialFiberComponentIdeal Z := by
-  have := isIntegral_subscheme_of_iso_projectiveLineProj D κ e
+  have := AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj D κ e
   set η := D.subschemeι.base (genericPoint D.subscheme) with hη
   obtain ⟨y, hy⟩ :=
     S.range_subschemeι_subset_range_specialFiberι_of_iso_projectiveLineProj D κ e ⟨_, rfl⟩
@@ -347,7 +347,7 @@ theorem exists_eq_specialFiberComponentIdeal_of_iso_projectiveLineProj
     exact hle.antisymm
       (S.coe_support_specialFiberComponentIdeal_subset_of_iso_projectiveLineProj D κ e Z
         hDsupp hηZ hle)
-  exact Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme D _ hsupp
+  exact AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme D _ hsupp
 
 section DecidableComponents
 
@@ -361,8 +361,8 @@ component is `-[κ_Z : k] + g_{C_Z/k}`. -/
 theorem isMinusOneIndex_associatedNumericalType_of_isExceptionalCurveOfFirstKind
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
     (Z : irreducibleComponents S.specialFiber) (κ : Type u) [Field κ]
-    {ε : projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme}
-    (hE : (S.specialFiberComponentIdeal Z).IsExceptionalCurveOfFirstKind κ ε) :
+    {ε : AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal Z) κ ε)) :
     (S.associatedNumericalType n e).IsMinusOneIndex (e.symm Z) := by
   refine ⟨?_, ?_⟩
   · rw [associatedNumericalType_componentGenus, e.apply_symm_apply]
@@ -409,19 +409,19 @@ the degree over `κ_Z`, and the global functions of `𝐏¹_κ` are `κ`, so the
 over `κ` of the pullback agree. -/
 private theorem specialFiberIntersectionMatrix_self_eq_weight_mul_invertibleCurveDegree
     (Z : irreducibleComponents S.specialFiber) (κ : Type u) [Field κ]
-    (e : projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (projectiveLineProj κ).presheaf
-      (projectiveLineProj κ).ringCatSheaf.property ((Scheme.Modules.pullback e.hom).obj
+    (e : AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme)
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.projectiveLineProj κ).presheaf
+      (AlgebraicGeometry.projectiveLineProj κ).ringCatSheaf.property ((Scheme.Modules.pullback e.hom).obj
         ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
           (Stacks.Divisors.invertibleSheaf' (S.specialFiberComponentIdeal Z))))] :
     S.specialFiberIntersectionMatrix Z Z = (S.specialFiberComponentWeight Z : ℤ) *
-      invertibleCurveDegree κ (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff κ 1)
-        (topologicalKrullDim_projectiveLineProj κ).le ((Scheme.Modules.pullback e.hom).obj
+      AlgebraicGeometry.invertibleCurveDegree κ (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff κ 1)
+        (AlgebraicGeometry.topologicalKrullDim_projectiveLineProj κ).le ((Scheme.Modules.pullback e.hom).obj
           ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
             (Stacks.Divisors.invertibleSheaf' (S.specialFiberComponentIdeal Z)))) := by
   set g := S.specialFiberComponentToSpec Z
   have hdimC := S.toRegularModelSituation.topologicalKrullDim_specialFiberComponent Z
-  have hdimP := (topologicalKrullDim_projectiveLineProj κ).le
+  have hdimP := (AlgebraicGeometry.topologicalKrullDim_projectiveLineProj κ).le
   set M := (Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
     (Stacks.Divisors.invertibleSheaf' (S.specialFiberComponentIdeal Z))
   have hM : AlgebraicGeometry.SheafOfModules.IsInvertible
@@ -432,29 +432,29 @@ private theorem specialFiberIntersectionMatrix_self_eq_weight_mul_invertibleCurv
   set P := (Scheme.Modules.pullback e.hom).obj M
   obtain ⟨hκC, -⟩ := S.isField_and_finite_globalSections_specialFiberComponent Z
   let : Field Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) := hκC.toField
-  have hκP : IsField Γ(projectiveLineProj κ, ⊤) :=
+  have hκP : IsField Γ(AlgebraicGeometry.projectiveLineProj κ, ⊤) :=
     AlgebraicGeometry.ExceptionalCurveContraction.isField_sections_projectiveLineProj (e := e)
-  let : Field Γ(projectiveLineProj κ, ⊤) := hκP.toField
+  let : Field Γ(AlgebraicGeometry.projectiveLineProj κ, ⊤) := hκP.toField
   have : IsProper (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ :=
     Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ g
-  have : IsProper (projectiveLineProj κ).toSpecΓ :=
+  have : IsProper (AlgebraicGeometry.projectiveLineProj κ).toSpecΓ :=
     Stacks.AlgebraicGeometry.ProperGeomConnected.isProper_toSpecΓ
       (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff κ 1)
-  have h1 : S.specialFiberIntersectionMatrix Z Z = invertibleCurveDegree S.k g hdimC M :=
+  have h1 : S.specialFiberIntersectionMatrix Z Z = AlgebraicGeometry.invertibleCurveDegree S.k g hdimC M :=
     S.specialFiberIntersectionMatrix_eq_componentDegree Z Z
-  have h2 : invertibleCurveDegree S.k g hdimC M = (S.specialFiberComponentWeight Z : ℤ) *
-      invertibleCurveDegree Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)
+  have h2 : AlgebraicGeometry.invertibleCurveDegree S.k g hdimC M = (S.specialFiberComponentWeight Z : ℤ) *
+      AlgebraicGeometry.invertibleCurveDegree Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)
         (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ hdimC M :=
-    invertibleCurveDegree_eq_finrank_globalSections_mul_toSpecΓ S.k g hdimC hκC M
-  have h3 := invertibleCurveDegree_pullback_of_isIso
+    AlgebraicGeometry.invertibleCurveDegree_eq_finrank_globalSections_mul_toSpecΓ S.k g hdimC hκC M
+  have h3 := AlgebraicGeometry.invertibleCurveDegree_pullback_of_isIso
     Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) e.hom
     (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ hdimC hdimP M
-  have := isIso_ΓSpecIso_inv_comp_appTop_hom_comp_toSpecΓ e
-  have h4 := invertibleCurveDegree_eq_toSpecΓ_of_isIso
+  have := AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_hom_comp_toSpecΓ e
+  have h4 := AlgebraicGeometry.invertibleCurveDegree_eq_toSpecΓ_of_isIso
     Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤)
     (e.hom ≫ (S.specialFiberComponentIdeal Z).subscheme.toSpecΓ) hdimP hκP P
-  have := isIso_ΓSpecIso_inv_comp_appTop_projToSpecCoeff κ
-  have h5 := invertibleCurveDegree_eq_toSpecΓ_of_isIso κ
+  have := AlgebraicGeometry.isIso_ΓSpecIso_inv_comp_appTop_projToSpecCoeff κ
+  have h5 := AlgebraicGeometry.invertibleCurveDegree_eq_toSpecΓ_of_isIso κ
     (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff κ 1) hdimP hκP P
   rw [h1, h2, ← h3, h4, ← h5]
 
@@ -470,8 +470,8 @@ theorem isExceptionalCurveOfFirstKind_specialFiberComponentIdeal_of_iso
     (Z : irreducibleComponents S.specialFiber)
     (hN : S.specialFiberIntersectionMatrix Z Z = -(S.specialFiberComponentWeight Z : ℤ))
     (κ : Type u) [Field κ]
-    (e : projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme) :
-    (S.specialFiberComponentIdeal Z).IsExceptionalCurveOfFirstKind κ e := by
+    (e : AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal Z).subscheme) :
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal Z) κ e) := by
   refine ⟨S.isEffectiveCartierDivisor_specialFiberComponent Z, ?_⟩
   obtain ⟨d, ⟨φ⟩⟩ :=
     AlgebraicGeometry.ExceptionalCurveContraction.exists_iso_twistingSheaf_pullback (e := e)
@@ -480,17 +480,17 @@ theorem isExceptionalCurveOfFirstKind_specialFiberComponentIdeal_of_iso
     subst hd
     exact ⟨(RingedSpaceModuleAdjunction.modulePullback e.hom.toLRSHom.toShHom).mapIso
       (Stacks.Divisors.normalSheafIsoInvertibleSheaf (S.specialFiberComponentIdeal Z)) ≪≫ φ⟩
-  have hdimP := (topologicalKrullDim_projectiveLineProj κ).le
+  have hdimP := (AlgebraicGeometry.topologicalKrullDim_projectiveLineProj κ).le
   have := S.isInvertible_pullback_invertibleSheaf'_specialFiberComponentIdeal Z
-  have hP : AlgebraicGeometry.SheafOfModules.IsInvertible (projectiveLineProj κ).presheaf
-      (projectiveLineProj κ).ringCatSheaf.property ((Scheme.Modules.pullback e.hom).obj
+  have hP : AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.projectiveLineProj κ).presheaf
+      (AlgebraicGeometry.projectiveLineProj κ).ringCatSheaf.property ((Scheme.Modules.pullback e.hom).obj
         ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
           (Stacks.Divisors.invertibleSheaf' (S.specialFiberComponentIdeal Z)))) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).1
       (Stacks.Modules.isInvertible_pullback e.hom _)
-  have h6 := (@invertibleCurveDegree_eq_of_iso κ _ _ (projToSpecCoeff κ 1) _ hdimP _ _ hP
+  have h6 := (@AlgebraicGeometry.invertibleCurveDegree_eq_of_iso κ _ _ (projToSpecCoeff κ 1) _ hdimP _ _ hP
     (Stacks.PicardUFD.isInvertible_twistingSheaf κ 1 d) φ).trans
-    (invertibleCurveDegree_twistingSheaf_projectiveLineProj κ d)
+    (AlgebraicGeometry.invertibleCurveDegree_twistingSheaf_projectiveLineProj κ d)
   have hw := S.specialFiberComponentWeight_pos Z
   rw [S.specialFiberIntersectionMatrix_self_eq_weight_mul_invertibleCurveDegree Z κ e, h6] at hN
   have hmul : (S.specialFiberComponentWeight Z : ℤ) * (d + 1) = 0 := by

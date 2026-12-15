@@ -156,14 +156,14 @@ variable (n : ℕ) (R : CommRingCat.{u})
 /-- The projection from projective `n`-space over a ring to the integral model is an affine
 morphism: it is the base change of `Spec R ⟶ Spec ℤ` along the integral model. -/
 theorem isAffineHom_toIntegralAtUniverse :
-    IsAffineHom (projectiveSpaceOver.toIntegralAtUniverse n (Spec R)) :=
+    IsAffineHom (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec R)) :=
   AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback _ _) (isAffineHom_of_isAffine (terminal.from (Spec R)))
 
 /-- The `i`-th standard chart of projective `n`-space over `R`: the preimage of the integral
 standard open `D₊(Tᵢ)` under the projection to the integral model. -/
-def chart (i : Fin (n + 1)) : (projectiveSpaceOverRing n R).Opens :=
-  projectiveSpaceOver.toIntegralAtUniverse n (Spec R) ⁻¹ᵁ
+def chart (i : Fin (n + 1)) : (AlgebraicGeometry.projectiveSpaceOverRing n R).Opens :=
+  AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec R) ⁻¹ᵁ
     Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))
       (MvPolynomial.X i)
 
@@ -195,13 +195,13 @@ affine open** — the hypothesis of [Stacks, Tag 01XD] for the standard cover. -
 theorem isAffineOpen_iInf_chart {r : ℕ} (s : Fin (r + 1) → Fin (n + 1)) :
     IsAffineOpen (⨅ k, chart n R (s k)) := by
   have := isAffineHom_toIntegralAtUniverse n R
-  have := IsAffineHom.isAffine_preimage (f := projectiveSpaceOver.toIntegralAtUniverse n (Spec R))
+  have := IsAffineHom.isAffine_preimage (f := AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec R))
     _ (isAffineOpen_iInf_basicOpen_X (ULift.{u} ℤ) s)
   exact (congrArg IsAffineOpen (preimage_iInf _ _)).mp this
 
 /-- The standard cover indexed in the universe of the base ring, as [Stacks, Tag 01XD]
 requires. -/
-def chartAtUniverse (i : ULift.{u} (Fin (n + 1))) : (projectiveSpaceOverRing n R).Opens :=
+def chartAtUniverse (i : ULift.{u} (Fin (n + 1))) : (AlgebraicGeometry.projectiveSpaceOverRing n R).Opens :=
   chart n R i.down
 
 /-- The standard charts `chartAtUniverse n R i` cover projective `n`-space over a ring. -/
@@ -222,24 +222,24 @@ is an isomorphism in every degree. This is [Stacks, Tag 01XD] applied to the sta
 it is the step that turns the computation of [Stacks, Tag 01XT] into a computation with an
 explicit complex. -/
 theorem isIso_cechCohomologyToCohomology_chart
-    (F : (projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent] (p : ℕ) :
-    IsIso ((cechCohomologyToCohomology (projectiveSpaceOverRing n R).ringCatSheaf ⊤
+    (F : (AlgebraicGeometry.projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent] (p : ℕ) :
+    IsIso ((cechCohomologyToCohomology (AlgebraicGeometry.projectiveSpaceOverRing n R).ringCatSheaf ⊤
       (chartAtUniverse n R) (iSup_chartAtUniverse_eq_top n R).symm (p : ℤ)).app F) :=
   Stacks.Cohomology.Affine.isIso_cechCohomologyToCohomology_of_isAffineOpen
-    (projectiveSpaceOverRing n R) ⊤ (chartAtUniverse n R)
+    (AlgebraicGeometry.projectiveSpaceOverRing n R) ⊤ (chartAtUniverse n R)
     (iSup_chartAtUniverse_eq_top n R).symm
     (fun _ s => isAffineOpen_iInf_chartAtUniverse n R s) F p
 
 /-- Projective space over a separated base is separated: its structure morphism factors through
 the base, and `Proj` of a graded ring is separated in Mathlib. -/
 theorem isSeparated_projectiveSpaceOver (S : Scheme.{u}) [Scheme.IsSeparated S] :
-    Scheme.IsSeparated (projectiveSpaceOver n S) := by
-  have hP : IsSeparated (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
-    dsimp [projectiveSpaceAtUniverse]
+    Scheme.IsSeparated (AlgebraicGeometry.projectiveSpaceOver n S) := by
+  have hP : IsSeparated (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) := by
+    dsimp [AlgebraicGeometry.projectiveSpaceAtUniverse]
     infer_instance
   refine ⟨?_⟩
-  have heq : terminal.from (projectiveSpaceOver n S) =
-      pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)) ≫
+  have heq : terminal.from (AlgebraicGeometry.projectiveSpaceOver n S) =
+      pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ≫
         terminal.from S := terminal.hom_ext _ _
   rw [heq]
   infer_instance
@@ -253,14 +253,14 @@ As the source observes, no Noetherian hypothesis is needed, and the conclusion h
 quasi-coherent module, not only coherent ones. The source's remaining range `i < 0` is vacuous
 in this spelling, where cohomology is indexed by `ℕ`. -/
 @[stacks 01YS "clause (2), vanishing above the dimension", ega "III 2.2.2" "(ii), P^n case"]
-theorem isZero_Hgroup_of_lt (F : (projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent]
+theorem isZero_Hgroup_of_lt (F : (AlgebraicGeometry.projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent]
     (q : ℕ) (hq : n < q) :
-    IsZero (Hgroup (projectiveSpaceOverRing n R).ringCatSheaf ⊤ q F) := by
+    IsZero (Hgroup (AlgebraicGeometry.projectiveSpaceOverRing n R).ringCatSheaf ⊤ q F) := by
   have := isSeparated_projectiveSpaceOver n (Spec R)
   have : IsAffineHom
-      (pullback.diagonal (terminal.from (projectiveSpaceOverRing n R))) := inferInstance
+      (pullback.diagonal (terminal.from (AlgebraicGeometry.projectiveSpaceOverRing n R))) := inferInstance
   exact Stacks.Cohomology.FiniteCover.isZero_Hgroup_of_finite_affine_cover
-    (projectiveSpaceOverRing n R) F (chart n R) (isAffineOpen_chart n R) ⊤
+    (AlgebraicGeometry.projectiveSpaceOverRing n R) F (chart n R) (isAffineOpen_chart n R) ⊤
     (iSup_chart_eq_top n R) q (by omega)
 
 end Relative

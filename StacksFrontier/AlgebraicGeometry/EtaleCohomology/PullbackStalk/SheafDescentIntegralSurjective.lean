@@ -37,9 +37,10 @@ in `SheafDescentIntegralSurjectiveGeneral`, stated for the canonical descent fun
 * [Stacks Project, Tag 0GEZ](https://stacks.math.columbia.edu/tag/0GEZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits
 
 universe u
 
@@ -90,3 +91,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_surjective_integra
 end AlgebraicGeometry
 
 end
+end Stacks

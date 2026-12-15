@@ -57,9 +57,10 @@ of the derived limit `T(K, f)` that defines
 * [Stacks Project, Tag 0997](https://stacks.math.columbia.edu/tag/0997)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -70,9 +71,9 @@ variable {X : RingedSite.{u, v, w}}
 /-- The product `f_S = ∏_{i ∈ S} f_i` of a finite subfamily of global sections of the structure
 sheaf, as a global section. -/
 def prodGlobalSection {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
-    (S : Finset (Fin r)) : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}) :=
-  (Presheaf.globalSectionsEquivSections _).symm
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+    (S : Finset (Fin r)) : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm
     ⟨fun U ↦ ∏ i ∈ S, globalSectionVal (f i) U, fun {U V} g ↦ by
       change (X.O.obj.map g).hom (∏ i ∈ S, globalSectionVal (f i) U) = _
       rw [map_prod]
@@ -81,7 +82,7 @@ def prodGlobalSection {r : ℕ}
 /-- The value of `f_S` over an object is the product of the values of the `f_i` there. -/
 @[simp]
 theorem globalSectionVal_prodGlobalSection {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     (S : Finset (Fin r)) (U : X.Cᵒᵖ) :
     globalSectionVal (prodGlobalSection f S) U = ∏ i ∈ S, globalSectionVal (f i) U := by
   simp [prodGlobalSection, globalSectionVal]
@@ -91,7 +92,7 @@ variable [HasWeakSheafify X.J CommRingCat.{w}]
 /-- For `S ⊆ T` every power of `f_S` becomes invertible in `𝒪_{f_T}`: its image times the image
 of the corresponding power of `f_{T \ S}` is the image of a power of `f_T`, which is a unit. -/
 theorem isUnit_toAwaySheaf_prodGlobalSection_of_subset {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     {S T : Finset (Fin r)} (hST : S ⊆ T) (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((toAwaySheaf (prodGlobalSection f T)).hom.app U).hom
       (globalSectionVal (prodGlobalSection f S) U ^ n)) := by
@@ -114,7 +115,7 @@ theorem isUnit_toAwaySheaf_prodGlobalSection_of_subset {r : ℕ}
 `𝒪_{f_S} ⟶ 𝒪_{f_T}` of sheaves of rings through which the canonical map `𝒪 ⟶ 𝒪_{f_T}`
 factors. -/
 theorem existsUnique_awayTransition {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     {S T : Finset (Fin r)} (hST : S ⊆ T) :
     ∃! φ : awaySheaf (prodGlobalSection f S) ⟶ awaySheaf (prodGlobalSection f T),
       toAwaySheaf (prodGlobalSection f S) ≫ φ = toAwaySheaf (prodGlobalSection f T) :=
@@ -125,7 +126,7 @@ theorem existsUnique_awayTransition {r : ℕ}
 the transition maps along `S ⊆ T` and `T ⊆ V` is the transition map along `S ⊆ V`, because both
 lift the same map out of the structure sheaf. -/
 theorem awayTransition_comp_eq {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     {S T V : Finset (Fin r)} (hSV : S ⊆ V)
     {φST : awaySheaf (prodGlobalSection f S) ⟶ awaySheaf (prodGlobalSection f T)}
     (hφST : toAwaySheaf (prodGlobalSection f S) ≫ φST = toAwaySheaf (prodGlobalSection f T))
@@ -142,3 +143,4 @@ theorem awayTransition_comp_eq {r : ℕ}
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

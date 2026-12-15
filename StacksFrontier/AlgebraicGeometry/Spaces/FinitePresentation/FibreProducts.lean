@@ -39,13 +39,15 @@ comparison cocone of the fibre product's section fibre as a colimit.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w w'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- At each object, the fibre of the first projection of a fibre product of presheaves over
 a section of the third presheaf is in bijection with the fibre of the base transformation
@@ -167,7 +169,7 @@ private noncomputable def sectionFiberPullbackIso
 after pullback along any transformation. -/
 @[stacks 049M]
 public theorem relativelyLimitPreserving_pullback_fst
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (b : H ⟶ G)
     (ha : RelativelyLimitPreserving.{u, v, w, w'} B S hS a) :
@@ -284,14 +286,14 @@ private theorem filteredColimitOfPullbackSquares
 /-- Composing with a transformation on the left maps the section fibre of the composite into
 the section fibre of the second factor, over the same target section. -/
 private def sectionFiberPrecomp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G E : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (f : F ⟶ G) (g : G ⟶ E) (X : BigFppfOver B S hS)
     (y : E.obj (Opposite.op X)) :
     sectionFiber B S hS (f ≫ g) X y ⟶
       sectionFiber B S hS g X y where
   app Y := TypeCat.ofHom fun x => ⟨f.app (Opposite.op Y.unop.left) x.val, by
-    simpa [Functor.comp_apply] using x.property⟩
+    simpa [_root_.Functor.comp_apply] using x.property⟩
   naturality := by
     intro Y Z φ
     ext x
@@ -300,7 +302,7 @@ private def sectionFiberPrecomp
 /-- The second pullback projection maps the section fibre of the composite through the first
 projection into the section fibre of the composite through the second one. -/
 private noncomputable def sectionFiberPullbackRight
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {E F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (b : H ⟶ G) (c : G ⟶ E)
     (X : BigFppfOver B S hS) (y : E.obj (Opposite.op X)) :
@@ -311,11 +313,11 @@ private noncomputable def sectionFiberPullbackRight
     change c.app T (b.app T ((pullback.snd a b).app T x.val)) = _
     have hbase : a.app T ((pullback.fst a b).app T x.val) =
         b.app T ((pullback.snd a b).app T x.val) := by
-      simpa [Functor.comp_apply] using
+      simpa [_root_.Functor.comp_apply] using
         congrArg (fun q => q.app T x.val) (pullback.condition (f := a) (g := b))
     have hfst : c.app T (a.app T ((pullback.fst a b).app T x.val)) =
         E.map Y.unop.hom.op y := by
-      simpa [Functor.comp_apply] using x.property
+      simpa [_root_.Functor.comp_apply] using x.property
     exact (congrArg (c.app T) hbase.symm).trans hfst⟩
   naturality := by
     intro Y Z φ
@@ -325,7 +327,7 @@ private noncomputable def sectionFiberPullbackRight
 /-- At each object, the section fibres of the two projections and of the two base
 transformations form a cartesian square. -/
 private theorem sectionFiberPullbackSquare
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {E F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (b : H ⟶ G) (c : G ⟶ E)
     (X : BigFppfOver B S hS) (y : E.obj (Opposite.op X))
@@ -362,7 +364,7 @@ private theorem sectionFiberPullbackSquare
 over a common intermediate presheaf. -/
 @[stacks 0GDZ]
 public theorem relativelyLimitPreserving_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {E F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (b : H ⟶ G) (c : G ⟶ E)
     (hc : RelativelyLimitPreserving.{u, v, w, w'} B S hS c)
@@ -400,3 +402,4 @@ public theorem relativelyLimitPreserving_pullback
     (fun i => (β.naturality (cc.π.app i.unop).op).symm)
 
 end AlgebraicGeometry
+end Stacks

@@ -41,19 +41,21 @@ Stacks 09DS to replace the base scheme by `Spec ℤ`.
 * [Stacks Project, Tag 04X4](https://stacks.math.columbia.edu/tag/04X4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) (D : CoherentSituation B W hW)
 
 /-! ### The standing datum over the larger base -/
@@ -63,7 +65,7 @@ omit D in
 theorem relocalizeHom_comp {X Y Z : AlgebraicSpaces B W hW} (a : X ⟶ Y) (b : Y ⟶ Z) :
     relocalizeHomSE B W S hW hS h (a ≫ b) =
       relocalizeHomSE B W S hW hS h a ≫ relocalizeHomSE B W S hW hS h b :=
-  ObjectProperty.hom_ext _ ((OverShriek.relocalizePresheafFunctor h).map_comp a.hom b.hom)
+  ObjectProperty.hom_ext _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map_comp a.hom b.hom)
 
 omit D in
 /-- The lower-shriek extension of morphisms of algebraic spaces sends identities to
@@ -71,7 +73,7 @@ identities. -/
 @[simp]
 theorem relocalizeHom_id (X : AlgebraicSpaces B W hW) :
     relocalizeHomSE B W S hW hS h (𝟙 X) = 𝟙 _ :=
-  ObjectProperty.hom_ext _ ((OverShriek.relocalizePresheafFunctor h).map_id X.obj)
+  ObjectProperty.hom_ext _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map_id X.obj)
 
 /-- **The standing datum `Λ_h f : Λ_h X ⟶ Λ_h Y` over `S`.** Local finite presentation,
 quasi-compactness and quasi-separatedness are unchanged by the lower-shriek extension. -/
@@ -168,7 +170,7 @@ theorem isPullback_relocalize_space (T : SchemesOver D.Y) :
       (relocalizeHomSE B W S hW hS h (baseChangeInclusion D.f T) ≫
         (relocalizeSchemeSpaceIso h T.left).hom)
       (D.relocalize h).f (D.relocalizeTest h T).hom := by
-  let Λ := OverShriek.relocalizePresheafFunctor h
+  let Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor h
   let yI := relocalizedYonedaIso B (B.obj hW) (B.obj hS) h T.left
   have sq : IsPullback (Λ.map (baseChangeProjection D.f T).hom)
       (Λ.map (baseChangeInclusion D.f T).hom ≫ yI.hom) (Λ.map D.f.hom)
@@ -230,10 +232,11 @@ end AlgebraicGeometry.Space.CoherentSituation
 /-! ### Finite presentation across the relocalization of modules -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) {X : AlgebraicSpaces B W hW}
 
 /-- **Finite presentation is carried from `Λ_h X` to `X`.** The module attached to an
@@ -241,9 +244,9 @@ variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Co
 finite presentations. -/
 theorem isFinitePresentationOnSite_relocalizeModulesEquivalence_inverse
     (M : Modules.{u, u} B S hS (relocalizeSpaceSE B W S hW hS h X).obj
-      (relocalizeSpaceSE B W S hW hS h X).property) (hM : M.IsFinitePresentationOnSite) :
-    ((relocalizeModulesEquivalenceSE B W S hW hS h X.property
-      (relocalizeSpaceSE B W S hW hS h X).property).inverse.obj M).IsFinitePresentationOnSite := by
+      (relocalizeSpaceSE B W S hW hS h X).property) (hM : (SheafOfModules.IsFinitePresentationOnSite M)) :
+    (SheafOfModules.IsFinitePresentationOnSite ((relocalizeModulesEquivalenceSE B W S hW hS h X.property
+      (relocalizeSpaceSE B W S hW hS h X).property).inverse.obj M)) := by
   have : M.IsFinitePresentation :=
     (isFinitePresentation_iff_isFinitePresentationOnSite B S hS M).2 hM
   refine (isFinitePresentation_iff_isFinitePresentationOnSite B W hW _).1 ?_
@@ -262,9 +265,9 @@ theorem isFinitePresentationOnSite_relocalizeModulesEquivalence_inverse
 `𝒪_X`-module is its direct image along the inverse of the equivalence of small étale sites, read
 through the counit, which keeps finite presentations. -/
 theorem isFinitePresentationOnSite_relocalizeModulesEquivalence_functor
-    (F : Modules.{u, u} B W hW X.obj X.property) (hF : F.IsFinitePresentationOnSite) :
-    ((relocalizeModulesEquivalenceSE B W S hW hS h X.property
-      (relocalizeSpaceSE B W S hW hS h X).property).functor.obj F).IsFinitePresentationOnSite := by
+    (F : Modules.{u, u} B W hW X.obj X.property) (hF : (SheafOfModules.IsFinitePresentationOnSite F)) :
+    (SheafOfModules.IsFinitePresentationOnSite ((relocalizeModulesEquivalenceSE B W S hW hS h X.property
+      (relocalizeSpaceSE B W S hW hS h X).property).functor.obj F)) := by
   have hFfp : F.IsFinitePresentation :=
     (isFinitePresentation_iff_isFinitePresentationOnSite B W hW F).2 hF
   refine (isFinitePresentation_iff_isFinitePresentationOnSite B S hS
@@ -296,10 +299,11 @@ end AlgebraicGeometry.Space
 /-! ### Transport of objects -/
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) (D : CoherentSituation B W hW)
 
 /-- The equivalence `Mod(𝒪_{X_T}) ≌ Mod(𝒪_{Λ_h X_T})` of the relocalization of modules. -/
@@ -332,7 +336,7 @@ variable (A : CoherentObject D)
 
 /-- The transport of the module of an object of `Coh_{X/Y}` is of finite presentation. -/
 theorem isFinitePresentationOnSite_relocalizeModuleFunctor :
-    ((D.relocalizeModuleFunctor h A.T).obj A.F).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite ((D.relocalizeModuleFunctor h A.T).obj A.F)) :=
   (modulePullbackStabilityOfFinitePresentation B S hS).finitePresentation _ _
     (isFinitePresentationOnSite_relocalizeModulesEquivalence_functor h A.F A.finitePresentation)
 
@@ -372,3 +376,4 @@ def relocalizeObject : CoherentObject (D.relocalize h) where
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

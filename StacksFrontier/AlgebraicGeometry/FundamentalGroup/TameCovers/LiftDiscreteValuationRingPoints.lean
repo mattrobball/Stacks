@@ -36,13 +36,15 @@ supplied by a proved theorem: the tame half of [Stacks, Tag 0EYD]
 * [Stacks Project, Tag 0EYI](https://stacks.math.columbia.edu/tag/0EYI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TameCovers
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EYI (1).** Let `X` be a locally Noetherian scheme, `D ⊆ X` an
 effective Cartier divisor such that `D` is a regular scheme, and `f : Y ⟶ X ∖ D` a finite étale
@@ -58,26 +60,26 @@ open subscheme `D.support.compl`, and `Y'` is the relative normalization of `Y �
 @[stacks 0EYI "(1): a lift of `t|_{Spec K}` to `Y` gives a lift `t'` of `t` to the \
 normalization `Y'`, and `Y' ⟶ X` is étale along `t'(Spec R)`"]
 theorem exists_lift_etaleAt_fromNormalization_of_isTamelyRamified
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (D : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (D : X.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hDreg : IsRegular D.subscheme)
-    {Y : Scheme.{u}} (f : Y ⟶ (D.support.compl : X.Opens)) [IsFinite f] [Etale f]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ (D.support.compl : X.Opens)) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hf : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne
-      (Scheme.Opens.ι (D.support.compl : X.Opens)) f)
+      (AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)) f)
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (t : Spec (.of R) ⟶ X)
-    (ht : D.comap t = Scheme.IdealSheafData.vanishingIdeal
-      ⟨({IsLocalRing.closedPoint R} : Set (Spec (.of R))),
+    (t : AlgebraicGeometry.Spec (.of R) ⟶ X)
+    (ht : D.comap t = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      ⟨({IsLocalRing.closedPoint R} : Set (AlgebraicGeometry.Spec (.of R))),
         (PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mpr
           (IsLocalRing.maximalIdeal.isMaximal R)⟩)
-    (y : Spec (.of K) ⟶ Y)
-    (hy : y ≫ f ≫ Scheme.Opens.ι (D.support.compl : X.Opens) =
-      Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ t) :
-    ∃ t' : Spec (.of R) ⟶ (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).normalization,
-      t' ≫ (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization = t ∧
-      Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ t' =
-        y ≫ (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).toNormalization ∧
-      ∀ r, EtaleAt (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization (t' r) := by
+    (y : AlgebraicGeometry.Spec (.of K) ⟶ Y)
+    (hy : y ≫ f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ t) :
+    ∃ t' : AlgebraicGeometry.Spec (.of R) ⟶ (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).normalization,
+      t' ≫ (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization = t ∧
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ t' =
+        y ≫ (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).toNormalization ∧
+      ∀ r, EtaleAt (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization (t' r) := by
   have hreg := (isRegular_tfae D.subscheme).out 1 2
   exact exists_lift_etaleAt_fromNormalization
     (fun S h ↦ Stacks.FundamentalGroup.pulledBackCover_isTamelyRamifiedInCodimensionOne S h)
@@ -92,25 +94,25 @@ of `Spec K`, then `π` is finite étale over an open neighbourhood `V` of `t(Spe
 @[stacks 0EYI "(2): if `Spec K ×_X Y` is a disjoint union of copies of `Spec K`, the \
 normalization `Y' ⟶ X` is finite étale over an open neighbourhood of `t(Spec R)`"]
 theorem exists_opens_etale_fromNormalization_of_isTamelyRamified
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (D : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (D : X.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hDreg : IsRegular D.subscheme)
-    {Y : Scheme.{u}} (f : Y ⟶ (D.support.compl : X.Opens)) [IsFinite f] [Etale f]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ (D.support.compl : X.Opens)) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hf : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne
-      (Scheme.Opens.ι (D.support.compl : X.Opens)) f)
+      (AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)) f)
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (t : Spec (.of R) ⟶ X)
-    (ht : D.comap t = Scheme.IdealSheafData.vanishingIdeal
-      ⟨({IsLocalRing.closedPoint R} : Set (Spec (.of R))),
+    (t : AlgebraicGeometry.Spec (.of R) ⟶ X)
+    (ht : D.comap t = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      ⟨({IsLocalRing.closedPoint R} : Set (AlgebraicGeometry.Spec (.of R))),
         (PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mpr
           (IsLocalRing.maximalIdeal.isMaximal R)⟩)
     (J : Type u)
-    (eJ : pullback (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ t)
-        (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)) ≅ ∐ fun _ : J ↦ Spec (.of K))
-    (heJ : eJ.hom ≫ Sigma.desc (fun _ ↦ 𝟙 _) = pullback.fst _ _) :
+    (eJ : Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ t)
+        (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)) ≅ ∐ fun _ : J ↦ AlgebraicGeometry.Spec (.of K))
+    (heJ : eJ.hom ≫ Limits.Sigma.desc (fun _ ↦ 𝟙 _) = pullback.fst _ _) :
     ∃ V : X.Opens, (∀ r, t r ∈ V) ∧
-      IsFinite ((f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization ∣_ V) ∧
-      Etale ((f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization ∣_ V) := by
+      AlgebraicGeometry.IsFinite ((f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization ∣_ V) ∧
+      AlgebraicGeometry.Etale ((f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization ∣_ V) := by
   have hreg := (isRegular_tfae D.subscheme).out 1 2
   exact exists_opens_etale_fromNormalization
     (fun S h ↦ Stacks.FundamentalGroup.pulledBackCover_isTamelyRamifiedInCodimensionOne S h)
@@ -119,3 +121,4 @@ theorem exists_opens_etale_fromNormalization_of_isTamelyRamified
 end AlgebraicGeometry.TameCovers
 
 end
+end Stacks

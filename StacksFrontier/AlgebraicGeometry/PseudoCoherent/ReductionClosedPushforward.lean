@@ -85,11 +85,13 @@ instance.
 * [The Stacks Project, Lemma 29.11.3 (04DE)](https://stacks.math.columbia.edu/tag/04DE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -101,19 +103,19 @@ attribute [local instance] HasDerivedCategory.standard
 immersion `j` of the reduction of `X` into the reduction of `Y` commuting with `i` and the
 canonical immersions of the reductions, the reductions being the closed subschemes cut out by the
 nilradicals, `AlgebraicGeometry.Scheme.nilradical`. -/
-public abbrev Scheme.Hom.IsClosedImmersionOnReductions {X Y : Scheme.{u}} (i : X ⟶ Y) : Prop :=
+public abbrev Scheme.Hom.IsClosedImmersionOnReductions {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) : Prop :=
   ∃ j : X.nilradical.subscheme ⟶ Y.nilradical.subscheme,
-    IsClosedImmersion j ∧
+    AlgebraicGeometry.IsClosedImmersion j ∧
       j ≫ Y.nilradical.subschemeι = X.nilradical.subschemeι ≫ i
 
 /-- A morphism which is a closed immersion on reductions is a closed embedding of topological
 spaces. -/
-public theorem Scheme.Hom.IsClosedImmersionOnReductions.isClosedEmbedding {X Y : Scheme.{u}}
-    {i : X ⟶ Y} (hred : i.IsClosedImmersionOnReductions) :
+public theorem Scheme.Hom.IsClosedImmersionOnReductions.isClosedEmbedding {X Y : AlgebraicGeometry.Scheme.{u}}
+    {i : X ⟶ Y} (hred : (IsClosedImmersionOnReductions i)) :
     Topology.IsClosedEmbedding i.base := by
   obtain ⟨j, _, hji⟩ := hred
-  set eX := X.homeomorphNilradicalSubscheme with hex
-  set eY := Y.homeomorphNilradicalSubscheme with hey
+  set eX := (homeomorphNilradicalSubscheme X) with hex
+  set eY := (homeomorphNilradicalSubscheme Y) with hey
   have hmap : i.base = eY ∘ j.base ∘ eX.symm := by
     ext x
     have h := congrArg (fun k : X.nilradical.subscheme ⟶ Y => k (eX.symm x)) hji
@@ -124,49 +126,49 @@ public theorem Scheme.Hom.IsClosedImmersionOnReductions.isClosedEmbedding {X Y :
 
 /-- A morphism which is a closed immersion on reductions is an affine morphism. -/
 @[ega "II 1.2.2" "more general", ega "II 1.6.2" "more general"]
-public theorem Scheme.Hom.IsClosedImmersionOnReductions.isAffineHom {X Y : Scheme.{u}}
-    {i : X ⟶ Y} (hred : i.IsClosedImmersionOnReductions) : IsAffineHom i :=
-  isAffineHom_of_isInducing i hred.isClosedEmbedding.isInducing
+public theorem Scheme.Hom.IsClosedImmersionOnReductions.isAffineHom {X Y : AlgebraicGeometry.Scheme.{u}}
+    {i : X ⟶ Y} (hred : (IsClosedImmersionOnReductions i)) : AlgebraicGeometry.IsAffineHom i :=
+  AlgebraicGeometry.isAffineHom_of_isInducing i hred.isClosedEmbedding.isInducing
     hred.isClosedEmbedding.isClosed_range
 
 /-- The immersion of the closed subscheme cut out by the nilradical is surjective. -/
-public instance Scheme.surjective_subschemeι_nilradical (Z : Scheme.{u}) :
-    Surjective Z.nilradical.subschemeι := by
-  rw [surjective_iff]
+public instance Scheme.surjective_subschemeι_nilradical (Z : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Surjective Z.nilradical.subschemeι := by
+  rw [AlgebraicGeometry.surjective_iff]
   intro z
-  rw [← Set.mem_range, Z.nilradical.range_subschemeι, Scheme.support_nilradical]
+  rw [← Set.mem_range, Z.nilradical.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]
   trivial
 
 /-- A morphism which is a closed immersion on reductions is universally closed. -/
 @[ega "II 5.4.9" "special case", ega "IV 2.4.3" "(vi), special case"]
-public theorem Scheme.Hom.IsClosedImmersionOnReductions.universallyClosed {X Y : Scheme.{u}}
-    {i : X ⟶ Y} (hred : i.IsClosedImmersionOnReductions) : UniversallyClosed i := by
+public theorem Scheme.Hom.IsClosedImmersionOnReductions.universallyClosed {X Y : AlgebraicGeometry.Scheme.{u}}
+    {i : X ⟶ Y} (hred : (IsClosedImmersionOnReductions i)) : AlgebraicGeometry.UniversallyClosed i := by
   obtain ⟨j, _, hji⟩ := hred
-  have : UniversallyClosed (X.nilradical.subschemeι ≫ i) := by
+  have : AlgebraicGeometry.UniversallyClosed (X.nilradical.subschemeι ≫ i) := by
     rw [← hji]; infer_instance
-  exact UniversallyClosed.of_comp_surjective X.nilradical.subschemeι i
+  exact AlgebraicGeometry.UniversallyClosed.of_comp_surjective X.nilradical.subschemeι i
 
 /-- A morphism locally of finite type which is a closed immersion on reductions is finite. -/
 @[ega "II 1.2.2" "more general", ega "II 1.6.2" "more general"]
-public theorem Scheme.Hom.IsClosedImmersionOnReductions.isFinite {X Y : Scheme.{u}}
-    {i : X ⟶ Y} [LocallyOfFiniteType i] (hred : i.IsClosedImmersionOnReductions) :
-    IsFinite i := by
+public theorem Scheme.Hom.IsClosedImmersionOnReductions.isFinite {X Y : AlgebraicGeometry.Scheme.{u}}
+    {i : X ⟶ Y} [AlgebraicGeometry.LocallyOfFiniteType i] (hred : (IsClosedImmersionOnReductions i)) :
+    AlgebraicGeometry.IsFinite i := by
   have := hred.isAffineHom
-  have := IsSeparated.of_isAffineHom i
+  have := AlgebraicGeometry.IsSeparated.of_isAffineHom i
   have := hred.universallyClosed
-  have : LocallyQuasiFinite i :=
-    LocallyQuasiFinite.of_injective hred.isClosedEmbedding.injective
-  have : IsProper i := ⟨⟩
-  exact IsFinite.of_isProper_of_locallyQuasiFinite i
+  have : AlgebraicGeometry.LocallyQuasiFinite i :=
+    AlgebraicGeometry.LocallyQuasiFinite.of_injective hred.isClosedEmbedding.injective
+  have : AlgebraicGeometry.IsProper i := ⟨⟩
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite i
 
 /-- If `i : X ⟶ Y` is a closed immersion on reductions and `U` is an affine open of `Y`, every
 section of `𝒪_X` over `i⁻¹U` differs from the image of a section of `𝒪_Y` over `U` by a nilpotent.
 -/
 public theorem Scheme.Hom.IsClosedImmersionOnReductions.exists_isNilpotent_sub_app
-    {X Y : Scheme.{u}} {i : X ⟶ Y} (hred : i.IsClosedImmersionOnReductions)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {i : X ⟶ Y} (hred : (IsClosedImmersionOnReductions i))
     (U : Y.affineOpens) (b : Γ(X, i ⁻¹ᵁ U.val)) :
     ∃ a : Γ(Y, U.val), IsNilpotent (b - (i.app U.val).hom a) := by
-  have : IsAffineHom i := hred.isAffineHom
+  have : AlgebraicGeometry.IsAffineHom i := hred.isAffineHom
   obtain ⟨j, _, hji⟩ := hred
   have hpre : (j ≫ Y.nilradical.subschemeι) ⁻¹ᵁ U.val =
       (X.nilradical.subschemeι ≫ i) ⁻¹ᵁ U.val := by rw [hji]
@@ -174,7 +176,7 @@ public theorem Scheme.Hom.IsClosedImmersionOnReductions.exists_isNilpotent_sub_a
     (X.nilradical.subscheme.presheaf.map (eqToHom hpre).op)
   have hcs : Function.Surjective ((j ≫ Y.nilradical.subschemeι).app U.val) :=
     (j ≫ Y.nilradical.subschemeι).app_surjective U.val U.property
-  rw [Scheme.Hom.congr_app hji U.val] at hcs
+  rw [AlgebraicGeometry.Scheme.Hom.congr_app hji U.val] at hcs
   have hsurj : Function.Surjective ((X.nilradical.subschemeι ≫ i).app U.val) := by
     intro y
     obtain ⟨x, hx⟩ := hcs (X.nilradical.subscheme.presheaf.map (eqToHom hpre).op y)
@@ -191,26 +193,26 @@ public theorem Scheme.Hom.IsClosedImmersionOnReductions.exists_isNilpotent_sub_a
     rw [map_sub, hb, sub_self]
   rw [← mem_nilradical]
   change b - (i.app U.val).hom a ∈ (⊥ : Ideal Γ(X, i ⁻¹ᵁ U.val)).radical
-  simpa [Scheme.nilradical] using hker
+  simpa [AlgebraicGeometry.Scheme.nilradical] using hker
 
 /-! ### Being a closed immersion on reductions is strictly stronger -/
 
 /-- The morphism `Spec ℂ ⟶ Spec ℝ` is not a closed immersion on reductions. -/
 public theorem Scheme.Hom.not_isClosedImmersionOnReductions_specMap_complex :
-    ¬ (Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))).IsClosedImmersionOnReductions := by
+    ¬ (IsClosedImmersionOnReductions (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ)))) := by
   intro hred
   obtain ⟨a, ha⟩ := hred.exists_isNilpotent_sub_app
-    ⟨⊤, isAffineOpen_top (Spec (CommRingCat.of ℝ))⟩
-    ((Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv.hom Complex.I)
-  have hsub : (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom.hom
-        ((Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv.hom Complex.I)
-      - (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom.hom
-        (((Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))).appTop).hom a) = 0 := by
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of ℝ))⟩
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv.hom Complex.I)
+  have hsub : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv.hom Complex.I)
+      - (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom.hom
+        (((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))).appTop).hom a) = 0 := by
     rw [← map_sub]
     exact (ha.map _).eq_zero
   rw [CommRingCat.hom_inv_apply, sub_eq_zero] at hsub
-  have hnat := congrArg (fun k : Γ(Spec (CommRingCat.of ℝ), ⊤) ⟶ CommRingCat.of ℂ => k.hom a)
-    (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap ℝ ℂ)))
+  have hnat := congrArg (fun k : Γ(AlgebraicGeometry.Spec (CommRingCat.of ℝ), ⊤) ⟶ CommRingCat.of ℂ => k.hom a)
+    (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap ℝ ℂ)))
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hnat
   rw [hnat] at hsub
   have him := congrArg Complex.im hsub
@@ -219,16 +221,16 @@ public theorem Scheme.Hom.not_isClosedImmersionOnReductions_specMap_complex :
 /-- Not every morphism of schemes locally of finite type which is a closed embedding of topological
 spaces is a closed immersion on reductions. -/
 public theorem Scheme.Hom.not_forall_isClosedImmersionOnReductions :
-    ¬ ∀ {X Y : Scheme.{0}} (i : X ⟶ Y), LocallyOfFiniteType i →
-        Topology.IsClosedEmbedding i.base → i.IsClosedImmersionOnReductions := by
+    ¬ ∀ {X Y : AlgebraicGeometry.Scheme.{0}} (i : X ⟶ Y), AlgebraicGeometry.LocallyOfFiniteType i →
+        Topology.IsClosedEmbedding i.base → (IsClosedImmersionOnReductions i) := by
   intro h
   refine Scheme.Hom.not_isClosedImmersionOnReductions_specMap_complex
     (h _ ?_ ?_)
-  · rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  · rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.mpr (Module.Finite.finiteType ℂ)
-  · have hb : ⇑(Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))).base =
-        ⇑(Homeomorph.homeomorphOfUnique ↥(Spec (CommRingCat.of ℂ))
-          ↥(Spec (CommRingCat.of ℝ))) :=
+  · have hb : ⇑(AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))).base =
+        ⇑(Homeomorph.homeomorphOfUnique ↥(AlgebraicGeometry.Spec (CommRingCat.of ℂ))
+          ↥(AlgebraicGeometry.Spec (CommRingCat.of ℝ))) :=
       funext fun x => Subsingleton.elim _ _
     rw [hb]
     exact (Homeomorph.homeomorphOfUnique _ _).isClosedEmbedding
@@ -316,6 +318,7 @@ public theorem isPseudoCoherentFrom_single_restrictScalars_self_of_finiteFree {R
 end PseudoCoherence
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
@@ -326,14 +329,14 @@ attribute [local instance] HasDerivedCategory.standard
 /-- For a morphism `i` along which the pushforward of modules is exact, the local condition
 `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` holds at `i` for `E`
 exactly when the pushforward of `E` along `i` on derived categories is `m`-pseudo-coherent. -/
-public theorem isPseudoCoherentFromAfterPushforward_iff_of_exact {X Y : Scheme.{u}}
-    (i : X ⟶ Y) [PreservesFiniteColimits (pushforward i)] (E : DerivedCategory X.Modules)
+public theorem isPseudoCoherentFromAfterPushforward_iff_of_exact {X Y : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ Y) [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i)] (E : DerivedCategory X.Modules)
     (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward i E m ↔
       RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace)
-        ((pushforward i).mapDerivedCategory.obj E) m := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m := by
   have hW : (HomologicalComplex.quasiIso X.Modules (ComplexShape.up ℤ)).IsInvertedBy
-      ((pushforward i).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q) := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q) := by
     intro K L φ hφ
     have : QuasiIso φ := hφ
     dsimp
@@ -341,66 +344,66 @@ public theorem isPseudoCoherentFromAfterPushforward_iff_of_exact {X Y : Scheme.{
     infer_instance
   constructor
   · rintro ⟨K, ⟨e⟩, c, hc, hpc⟩
-    have iso : c.pt ≅ (pushforward i).mapDerivedCategory.obj E :=
-      hc.isoObjOfInverts hW ≪≫ ((pushforward i).mapDerivedCategoryFactors.app K).symm ≪≫
-        (pushforward i).mapDerivedCategory.mapIso e
+    have iso : c.pt ≅ (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E :=
+      hc.isoObjOfInverts hW ≪≫ ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategoryFactors.app K).symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.mapIso e
     exact hpc.of_iso iso
   · intro h
-    have iso : (pushforward i).mapDerivedCategory.obj E ≅
-        ((pushforward i).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q).obj
+    have iso : (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E ≅
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q).obj
           (DerivedCategory.Q.objPreimage E) :=
-      (pushforward i).mapDerivedCategory.mapIso
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.mapIso
           (DerivedCategory.Q.objObjPreimageIso E).symm ≪≫
-        (pushforward i).mapDerivedCategoryFactors.app _
+        (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategoryFactors.app _
     exact ⟨DerivedCategory.Q.objPreimage E, ⟨DerivedCategory.Q.objObjPreimageIso E⟩,
-      Functor.valueCoconeOfInverts _ _ hW _,
-      Functor.isRightDerivedValueAt_valueCoconeOfInverts _ _ hW _, h.of_iso iso⟩
+      CategoryTheory.Functor.valueCoconeOfInverts _ _ hW _,
+      CategoryTheory.Functor.isRightDerivedValueAt_valueCoconeOfInverts _ _ hW _, h.of_iso iso⟩
 
 /-- Let `k : Y ⟶ Z` be a closed embedding on spaces along which the pushforward of modules is
 exact. If `k_*𝒪_Y` is a pseudo-coherent `𝒪_Z`-module, then `k_*A` is `m`-pseudo-coherent exactly
 when `A` is. -/
-public theorem isPseudoCoherentFrom_pushforward_iff_of_isClosedEmbedding {Y Z : Scheme.{u}}
+public theorem isPseudoCoherentFrom_pushforward_iff_of_isClosedEmbedding {Y Z : AlgebraicGeometry.Scheme.{u}}
     (k : Y ⟶ Z) (hk : Topology.IsClosedEmbedding k.base)
-    [PreservesFiniteColimits (pushforward k)]
+    [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward k)]
     (hO : RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace)
       ((DerivedCategory.singleFunctor Z.Modules 0).obj
-        ((pushforward k).obj (SheafOfModules.unit Y.ringCatSheaf))))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward k).obj (SheafOfModules.unit Y.ringCatSheaf))))
     (m : ℤ) (A : DerivedCategory Y.Modules) :
     RingedSpace.IsPseudoCoherentFrom (X := Z.toRingedSpace)
-        ((pushforward k).mapDerivedCategory.obj A) m ↔
+        ((AlgebraicGeometry.Scheme.Modules.pushforward k).mapDerivedCategory.obj A) m ↔
       RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace) A m :=
   ⟨RingedSpace.isPseudoCoherentFrom_of_derivedPushforwardOXMod k.toLRSHom.toShHom hk hO m A,
     RingedSpace.isPseudoCoherentFrom_derivedPushforwardOXMod k.toLRSHom.toShHom hk hO m A⟩
 
 /-- The pushforward of modules along a closed embedding on spaces preserves finite colimits. -/
-private theorem preservesFiniteColimits_pushforward_of_isClosedEmbedding {X Y : Scheme.{u}}
+private theorem preservesFiniteColimits_pushforward_of_isClosedEmbedding {X Y : AlgebraicGeometry.Scheme.{u}}
     (k : X ⟶ Y) (hk : Topology.IsClosedEmbedding k.base) :
-    PreservesFiniteColimits (pushforward k) :=
+    PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward k) :=
   Stacks.ClosedImmersion.preservesFiniteColimits_modulePushforward k.toLRSHom.toShHom hk
 
 /-- For `a : X ⟶ T` and `b : T ⟶ P` closed embeddings on spaces, the local condition at `a ≫ b` for
 `E` is the pseudo-coherence of `b_*a_*E`. -/
-private theorem isPseudoCoherentFromAfterPushforward_comp_iff_pushforward {X T P : Scheme.{u}}
+private theorem isPseudoCoherentFromAfterPushforward_comp_iff_pushforward {X T P : AlgebraicGeometry.Scheme.{u}}
     (a : X ⟶ T) (b : T ⟶ P) (ha : Topology.IsClosedEmbedding a.base)
-    (hb : Topology.IsClosedEmbedding b.base) [PreservesFiniteColimits (pushforward a)]
-    [PreservesFiniteColimits (pushforward b)] (E : DerivedCategory X.Modules) (m : ℤ) :
+    (hb : Topology.IsClosedEmbedding b.base) [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward a)]
+    [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward b)] (E : DerivedCategory X.Modules) (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward (a ≫ b) E m ↔
       RingedSpace.IsPseudoCoherentFrom (X := P.toRingedSpace)
-        ((pushforward b).mapDerivedCategory.obj ((pushforward a).mapDerivedCategory.obj E)) m := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward b).mapDerivedCategory.obj ((AlgebraicGeometry.Scheme.Modules.pushforward a).mapDerivedCategory.obj E)) m := by
   have := preservesFiniteColimits_pushforward_of_isClosedEmbedding (a ≫ b) (hb.comp ha)
   rw [isPseudoCoherentFromAfterPushforward_iff_of_exact (a ≫ b) E m]
-  have e := (Functor.mapDerivedCategoryCompIsoOfCompIso (pushforwardComp a b)).app E
+  have e := (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (AlgebraicGeometry.Scheme.Modules.pushforwardComp a b)).app E
   exact ⟨fun h => h.of_iso e.symm, fun h => h.of_iso e⟩
 
 /-- If `a : X ⟶ T` and `b : T ⟶ P` are closed embeddings on spaces and `b_*𝒪_T` is pseudo-coherent,
 the local condition `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` holds
 at `a ≫ b` exactly when it holds at `a`. -/
 public theorem isPseudoCoherentFromAfterPushforward_comp_iff_of_isClosedEmbedding
-    {X T P : Scheme.{u}} (a : X ⟶ T) (b : T ⟶ P) (ha : Topology.IsClosedEmbedding a.base)
+    {X T P : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ T) (b : T ⟶ P) (ha : Topology.IsClosedEmbedding a.base)
     (hb : Topology.IsClosedEmbedding b.base)
     (hO : RingedSpace.IsPseudoCoherent (X := P.toRingedSpace)
       ((DerivedCategory.singleFunctor P.Modules 0).obj
-        ((pushforward b).obj (SheafOfModules.unit T.ringCatSheaf))))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj (SheafOfModules.unit T.ringCatSheaf))))
     (E : DerivedCategory X.Modules) (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward (a ≫ b) E m ↔
       IsPseudoCoherentFromAfterPushforward a E m := by
@@ -416,10 +419,10 @@ public theorem isPseudoCoherentFromAfterPushforward_comp_iff_of_isClosedEmbeddin
 in degree zero, is a pseudo-coherent object of `D(𝒪_{Spec R})`. -/
 public theorem isPseudoCoherent_pushforward_unit_specMap_algebraMap_of_finiteFree {R A : Type u}
     [CommRing R] [CommRing A] [Algebra R A] [Module.Finite R A] [Module.Free R A] :
-    RingedSpace.IsPseudoCoherent (X := (Spec (CommRingCat.of R)).toRingedSpace)
-      ((DerivedCategory.singleFunctor (Spec (CommRingCat.of R)).Modules 0).obj
-        ((pushforward (Spec.map (CommRingCat.ofHom (algebraMap R A)))).obj
-          (SheafOfModules.unit (Spec (CommRingCat.of A)).ringCatSheaf))) := by
+    RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace)
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec (CommRingCat.of R)).Modules 0).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))).obj
+          (SheafOfModules.unit (AlgebraicGeometry.Spec (CommRingCat.of A)).ringCatSheaf))) := by
   refine isPseudoCoherent_singleFunctor_pushforward_unit_specMap
     (CommRingCat.ofHom (algebraMap R A)) fun m => ?_
   set F := ModuleCat.restrictScalars.{u} (CommRingCat.ofHom (algebraMap R A)).hom with hF
@@ -433,11 +436,11 @@ public theorem isPseudoCoherent_pushforward_unit_specMap_of_finiteFree {R A : Ty
     [CommRing R] [CommRing A] [Algebra R A] [Module.Finite R A] [Module.Free R A] (n : ℕ)
     (p : MvPolynomial (Fin n) R →ₐ[R] A) (hp : Function.Surjective p) :
     RingedSpace.IsPseudoCoherent
-      (X := (Spec (CommRingCat.of (MvPolynomial (Fin n) R))).toRingedSpace)
+      (X := (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin n) R))).toRingedSpace)
       ((DerivedCategory.singleFunctor
-          (Spec (CommRingCat.of (MvPolynomial (Fin n) R))).Modules 0).obj
-        ((pushforward (Spec.map (CommRingCat.ofHom p.toRingHom))).obj
-          (SheafOfModules.unit (Spec (CommRingCat.of A)).ringCatSheaf))) :=
+          (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin n) R))).Modules 0).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom))).obj
+          (SheafOfModules.unit (AlgebraicGeometry.Spec (CommRingCat.of A)).ringCatSheaf))) :=
   isPseudoCoherent_singleFunctor_pushforward_unit_specMap (CommRingCat.ofHom p.toRingHom)
     fun m => PseudoCoherence.isPseudoCoherentFrom_single_restrictScalars_self_of_finiteFree
       n p hp m
@@ -446,11 +449,11 @@ public theorem isPseudoCoherent_pushforward_unit_specMap_of_finiteFree {R A : Ty
 `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` at `a ≫ b` for `E` is the
 local condition at `b` for `a_*E`. -/
 public theorem isPseudoCoherentFromAfterPushforward_precomp_iff_of_isClosedEmbedding
-    {X T P : Scheme.{u}} (a : X ⟶ T) (b : T ⟶ P) (ha : Topology.IsClosedEmbedding a.base)
-    (hb : Topology.IsClosedEmbedding b.base) [PreservesFiniteColimits (pushforward a)]
+    {X T P : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ T) (b : T ⟶ P) (ha : Topology.IsClosedEmbedding a.base)
+    (hb : Topology.IsClosedEmbedding b.base) [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward a)]
     (E : DerivedCategory X.Modules) (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward (a ≫ b) E m ↔
-      IsPseudoCoherentFromAfterPushforward b ((pushforward a).mapDerivedCategory.obj E) m := by
+      IsPseudoCoherentFromAfterPushforward b ((AlgebraicGeometry.Scheme.Modules.pushforward a).mapDerivedCategory.obj E) m := by
   have := preservesFiniteColimits_pushforward_of_isClosedEmbedding b hb
   rw [isPseudoCoherentFromAfterPushforward_comp_iff_pushforward a b ha hb E m,
     isPseudoCoherentFromAfterPushforward_iff_of_exact b _ m]
@@ -461,15 +464,15 @@ public theorem isPseudoCoherentFromAfterPushforward_precomp_iff_of_isClosedEmbed
 the local condition `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` at `b`
 for `E` holds exactly when it holds at the identity of `X`. -/
 public theorem isPseudoCoherentFromAfterPushforward_iff_id_of_isPseudoCoherent_unit
-    {X P : Scheme.{u}} (b : X ⟶ P) (hb : Topology.IsClosedEmbedding b.base)
+    {X P : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ P) (hb : Topology.IsClosedEmbedding b.base)
     (hO : RingedSpace.IsPseudoCoherent (X := P.toRingedSpace)
       ((DerivedCategory.singleFunctor P.Modules 0).obj
-        ((pushforward b).obj (SheafOfModules.unit X.ringCatSheaf))))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj (SheafOfModules.unit X.ringCatSheaf))))
     (E : DerivedCategory X.Modules) (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward b E m ↔
       IsPseudoCoherentFromAfterPushforward (𝟙 X) E m := by
   have h := isPseudoCoherentFromAfterPushforward_comp_iff_of_isClosedEmbedding (𝟙 X) b
-    (Scheme.Hom.isClosedEmbedding (𝟙 X)) hb hO E m
+    (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding (𝟙 X)) hb hO E m
   rwa [Category.id_comp] at h
 
 /-- Let `b : X ⟶ P` and `b' : X ⟶ P'` be closed embeddings on spaces along which the pushforward of
@@ -477,14 +480,14 @@ public theorem isPseudoCoherentFromAfterPushforward_iff_id_of_isPseudoCoherent_u
 `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` at `b` and at `b'` agree,
 for every object `E` of `D(𝒪_X)` and every integer `m`. -/
 public theorem isPseudoCoherentFromAfterPushforward_iff_of_isPseudoCoherent_unit
-    {X P P' : Scheme.{u}} (b : X ⟶ P) (b' : X ⟶ P')
+    {X P P' : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ P) (b' : X ⟶ P')
     (hb : Topology.IsClosedEmbedding b.base) (hb' : Topology.IsClosedEmbedding b'.base)
     (hO : RingedSpace.IsPseudoCoherent (X := P.toRingedSpace)
       ((DerivedCategory.singleFunctor P.Modules 0).obj
-        ((pushforward b).obj (SheafOfModules.unit X.ringCatSheaf))))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj (SheafOfModules.unit X.ringCatSheaf))))
     (hO' : RingedSpace.IsPseudoCoherent (X := P'.toRingedSpace)
       ((DerivedCategory.singleFunctor P'.Modules 0).obj
-        ((pushforward b').obj (SheafOfModules.unit X.ringCatSheaf))))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward b').obj (SheafOfModules.unit X.ringCatSheaf))))
     (E : DerivedCategory X.Modules) (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward b E m ↔
       IsPseudoCoherentFromAfterPushforward b' E m :=
@@ -499,23 +502,23 @@ public theorem isPseudoCoherentFromAfterPushforward_iff_of_isPseudoCoherent_unit
 with the closed immersion into `Spec R[x_1, …, x_r]` agrees with the local condition at the
 composite of `a` with the structure map to `Spec R`. -/
 public theorem isPseudoCoherentFromAfterPushforward_truncatedPolynomial_iff (R : Type u)
-    [CommRing R] (r : ℕ) (N : Fin r → ℕ) (hN : ∀ j, N j ≠ 0) {X : Scheme.{u}}
-    (a : X ⟶ Spec (CommRingCat.of (MvPolynomial (Fin r) R ⧸
+    [CommRing R] (r : ℕ) (N : Fin r → ℕ) (hN : ∀ j, N j ≠ 0) {X : AlgebraicGeometry.Scheme.{u}}
+    (a : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin r) R ⧸
       MvPolynomial.variablePowerIdeal R N)))
     (ha : Topology.IsClosedEmbedding a.base) (E : DerivedCategory X.Modules) (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward
-        (a ≫ Spec.map (CommRingCat.ofHom
+        (a ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (MvPolynomial.variablePowerIdeal R N)))) E m ↔
       IsPseudoCoherentFromAfterPushforward
-        (a ≫ Spec.map (CommRingCat.ofHom (algebraMap R
+        (a ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R
           (MvPolynomial (Fin r) R ⧸ MvPolynomial.variablePowerIdeal R N)))) E m := by
   have hfin := MvPolynomial.finite_quotient_variablePowerIdeal R N
   have hfree := MvPolynomial.free_quotient_variablePowerIdeal R N
-  have hb : IsClosedImmersion (Spec.map (CommRingCat.ofHom
+  have hb : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk (MvPolynomial.variablePowerIdeal R N)))) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have hc : Topology.IsClosedEmbedding
-      (Spec.map (CommRingCat.ofHom (algebraMap R
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R
         (MvPolynomial (Fin r) R ⧸ MvPolynomial.variablePowerIdeal R N)))).base :=
     (PrimeSpectrum.isHomeomorph_comap_truncatedPolynomial R N hN).isClosedEmbedding
   refine (isPseudoCoherentFromAfterPushforward_comp_iff_of_isClosedEmbedding a _ ha
@@ -529,6 +532,7 @@ public theorem isPseudoCoherentFromAfterPushforward_truncatedPolynomial_iff (R :
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -540,24 +544,24 @@ attribute [local instance] HasDerivedCategory.standard
 `j : Spec B ⟶ 𝔸ʳ_S` over `S` such that the local conditions
 `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` at `Spec p` and at `j`
 agree. -/
-public theorem exists_isClosedImmersion_affineSpace_of_surjective (S : Scheme.{u}) [IsAffine S]
+public theorem exists_isClosedImmersion_affineSpace_of_surjective (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
     (B : Type u) [CommRing B] [Algebra Γ(S, ⊤) B] (r : ℕ)
     (p : MvPolynomial (Fin r) Γ(S, ⊤) →ₐ[Γ(S, ⊤)] B) (hp : Function.Surjective p) :
-    ∃ j : Spec (CommRingCat.of B) ⟶ AffineSpace (ULift.{u} (Fin r)) S,
-      IsClosedImmersion j ∧
-      j ≫ (AffineSpace.over (ULift.{u} (Fin r)) S).hom =
-        Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) B)) ≫ S.isoSpec.inv ∧
-      ∀ (E : DerivedCategory (Spec (CommRingCat.of B)).Modules) (m : ℤ),
+    ∃ j : AlgebraicGeometry.Spec (CommRingCat.of B) ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin r)) S,
+      AlgebraicGeometry.IsClosedImmersion j ∧
+      j ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin r)) S).hom =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) B)) ≫ S.isoSpec.inv ∧
+      ∀ (E : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of B)).Modules) (m : ℤ),
         Scheme.Modules.IsPseudoCoherentFromAfterPushforward
-          (Spec.map (CommRingCat.ofHom p.toRingHom)) E m ↔
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom)) E m ↔
         Scheme.Modules.IsPseudoCoherentFromAfterPushforward j E m := by
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom p.toRingHom)) :=
-    IsClosedImmersion.spec_of_surjective _ hp
-  refine ⟨Spec.map (CommRingCat.ofHom p.toRingHom) ≫ (AffineSpace.isoSpecFin r S).inv,
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hp
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom) ≫ (AffineSpace.isoSpecFin r S).inv,
     inferInstance, ?_, fun E m =>
       (Scheme.Modules.isPseudoCoherentFromAfterPushforward_postcomp_isIso_iff _
         (AffineSpace.isoSpecFin r S).inv E m).symm⟩
-  rw [Category.assoc, AffineSpace.isoSpecFin_inv_over, ← Category.assoc, ← Spec.map_comp]
+  rw [Category.assoc, AffineSpace.isoSpecFin_inv_over, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
   ext x
   exact p.commutes x
@@ -566,37 +570,37 @@ public theorem exists_isClosedImmersion_affineSpace_of_surjective (S : Scheme.{u
 closed immersion `j : Spec B ⟶ 𝔸^{r+n}_S` over `S` such that the local conditions
 `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` at `Spec p` and at `j`
 agree. -/
-public theorem exists_isClosedImmersion_affineSpace_of_surjective_iterated (S : Scheme.{u})
-    [IsAffine S] (B : Type u) [CommRing B] [Algebra Γ(S, ⊤) B] (n r : ℕ)
+public theorem exists_isClosedImmersion_affineSpace_of_surjective_iterated (S : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine S] (B : Type u) [CommRing B] [Algebra Γ(S, ⊤) B] (n r : ℕ)
     [Algebra (MvPolynomial (Fin n) Γ(S, ⊤)) B]
     [IsScalarTower Γ(S, ⊤) (MvPolynomial (Fin n) Γ(S, ⊤)) B]
     (p : MvPolynomial (Fin r) (MvPolynomial (Fin n) Γ(S, ⊤)) →ₐ[MvPolynomial (Fin n) Γ(S, ⊤)] B)
     (hp : Function.Surjective p) :
-    ∃ j : Spec (CommRingCat.of B) ⟶ AffineSpace (ULift.{u} (Fin (r + n))) S,
-      IsClosedImmersion j ∧
-      j ≫ (AffineSpace.over (ULift.{u} (Fin (r + n))) S).hom =
-        Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) B)) ≫ S.isoSpec.inv ∧
-      ∀ (E : DerivedCategory (Spec (CommRingCat.of B)).Modules) (m : ℤ),
+    ∃ j : AlgebraicGeometry.Spec (CommRingCat.of B) ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin (r + n))) S,
+      AlgebraicGeometry.IsClosedImmersion j ∧
+      j ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin (r + n))) S).hom =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) B)) ≫ S.isoSpec.inv ∧
+      ∀ (E : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of B)).Modules) (m : ℤ),
         Scheme.Modules.IsPseudoCoherentFromAfterPushforward
-          (Spec.map (CommRingCat.ofHom p.toRingHom)) E m ↔
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom)) E m ↔
         Scheme.Modules.IsPseudoCoherentFromAfterPushforward j E m := by
   set e := (MvPolynomial.renameEquiv Γ(S, ⊤) finSumFinEquiv.symm).trans
     (MvPolynomial.sumAlgEquiv Γ(S, ⊤) (Fin r) (Fin n)) with hedef
   obtain ⟨j, hj, hcomp, hpc⟩ := exists_isClosedImmersion_affineSpace_of_surjective S B (r + n)
     ((p.restrictScalars Γ(S, ⊤)).comp e.toAlgHom) (hp.comp e.surjective)
   refine ⟨j, hj, hcomp, fun E m => ?_⟩
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom p.toRingHom)) :=
-    IsClosedImmersion.spec_of_surjective _ hp
-  set eS := Scheme.Spec.mapIso e.toRingEquiv.toCommRingCatIso.op with heS
-  have he : Spec.map (CommRingCat.ofHom p.toRingHom) ≫ eS.hom =
-      Spec.map (CommRingCat.ofHom ((p.restrictScalars Γ(S, ⊤)).comp e.toAlgHom).toRingHom) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hp
+  set eS := AlgebraicGeometry.Scheme.Spec.mapIso e.toRingEquiv.toCommRingCatIso.op with heS
+  have he : AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom) ≫ eS.hom =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((p.restrictScalars Γ(S, ⊤)).comp e.toAlgHom).toRingHom) := by
     rw [heS]
-    change Spec.map (CommRingCat.ofHom p.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom e.toRingEquiv.toRingHom) = _
-    rw [← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingEquiv.toRingHom) = _
+    rw [← AlgebraicGeometry.Spec.map_comp]
     rfl
   have hc := (Scheme.Modules.isPseudoCoherentFromAfterPushforward_postcomp_isIso_iff
-    (Spec.map (CommRingCat.ofHom p.toRingHom)) eS.hom E m).symm
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom)) eS.hom E m).symm
   rw [he] at hc
   exact hc.trans (hpc E m)
 
@@ -613,31 +617,31 @@ public theorem exists_isPseudoCoherentFromAfterPushforward_polynomial_comparison
     (Q : Algebra.Generators A B (Fin r)) (a : Fin r → A) (N : Fin r → ℕ) (hN : ∀ j, N j ≠ 0)
     (hpow : ∀ j, (Q.val j - algebraMap A B (a j)) ^ N j = 0) :
     ∃ p : MvPolynomial (Fin r) R →ₐ[R] B, Function.Surjective p ∧
-      ∀ (E : DerivedCategory (Spec (CommRingCat.of B)).Modules) (m : ℤ),
+      ∀ (E : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of B)).Modules) (m : ℤ),
         Scheme.Modules.IsPseudoCoherentFromAfterPushforward
-            (Spec.map (CommRingCat.ofHom p.toRingHom)) E m ↔
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom)) E m ↔
           Scheme.Modules.IsPseudoCoherentFromAfterPushforward
-            (Spec.map (CommRingCat.ofHom (algebraMap R B))) E m := by
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) E m := by
   obtain ⟨ψ, hψ⟩ := MvPolynomial.exists_surjective_truncatedPolynomialMap R hA Q a N hpow
   refine ⟨ψ.comp (Ideal.Quotient.mkₐ R (MvPolynomial.variablePowerIdeal R N)),
     hψ.comp Ideal.Quotient.mk_surjective, fun E m => ?_⟩
-  have hkc : IsClosedImmersion (Spec.map (CommRingCat.ofHom ψ.toRingHom)) :=
-    IsClosedImmersion.spec_of_surjective _ hψ
-  have h₁ : Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ Spec.map (CommRingCat.ofHom
+  have hkc : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hψ
+  have h₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk (MvPolynomial.variablePowerIdeal R N))) =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (ψ.comp (Ideal.Quotient.mkₐ R (MvPolynomial.variablePowerIdeal R N))).toRingHom) := by
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     rfl
-  have h₂ : Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ Spec.map (CommRingCat.ofHom
+  have h₂ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R (MvPolynomial (Fin r) R ⧸ MvPolynomial.variablePowerIdeal R N))) =
-      Spec.map (CommRingCat.ofHom (algebraMap R B)) := by
-    rw [← Spec.map_comp]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     exact ψ.commutes x
   have h := Scheme.Modules.isPseudoCoherentFromAfterPushforward_truncatedPolynomial_iff R r N hN
-    (Spec.map (CommRingCat.ofHom ψ.toRingHom)) hkc.isClosedEmbedding E m
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom)) hkc.isClosedEmbedding E m
   rwa [h₁, h₂] at h
 
 /-- If `R ↠ A` is surjective, `B` is a finite-type `A`-algebra and every element of `B` differs
@@ -650,11 +654,11 @@ public theorem exists_isPseudoCoherentFromAfterPushforward_polynomial_comparison
     (hA : Function.Surjective (algebraMap R A))
     (hred : ∀ b : B, ∃ a : A, IsNilpotent (b - algebraMap A B a)) :
     ∃ (r : ℕ) (p : MvPolynomial (Fin r) R →ₐ[R] B), Function.Surjective p ∧
-      ∀ (E : DerivedCategory (Spec (CommRingCat.of B)).Modules) (m : ℤ),
+      ∀ (E : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of B)).Modules) (m : ℤ),
         Scheme.Modules.IsPseudoCoherentFromAfterPushforward
-            (Spec.map (CommRingCat.ofHom p.toRingHom)) E m ↔
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom p.toRingHom)) E m ↔
           Scheme.Modules.IsPseudoCoherentFromAfterPushforward
-            (Spec.map (CommRingCat.ofHom (algebraMap R B))) E m := by
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) E m := by
   obtain ⟨r, N, Q, a, hpow⟩ := Algebra.exists_generators_nilpotent_sub_algebraMap hred
   have hpow' (j : Fin r) : (Q.val j - algebraMap A B (a j)) ^ (N + 1) = 0 := by
     rw [pow_succ, hpow, zero_mul]
@@ -663,12 +667,12 @@ public theorem exists_isPseudoCoherentFromAfterPushforward_polynomial_comparison
 
 /-- A morphism of affine schemes which is locally of finite type is of finite type on global
 sections. -/
-private theorem finiteType_appTop_hom {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] : f.appTop.hom.FiniteType := by
+private theorem finiteType_appTop_hom {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] : f.appTop.hom.FiniteType := by
   have heq : f.appLE ⊤ ⊤ le_top = f.appTop := by
-    simpa [Scheme.Hom.appTop] using (Scheme.Hom.appLE_eq_app (f := f) (U := (⊤ : Y.Opens)))
+    simpa [AlgebraicGeometry.Scheme.Hom.appTop] using (AlgebraicGeometry.Scheme.Hom.appLE_eq_app (f := f) (U := (⊤ : Y.Opens)))
   rw [← heq]
-  exact f.finiteType_appLE (isAffineOpen_top Y) (isAffineOpen_top X) le_top
+  exact f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top Y) (AlgebraicGeometry.isAffineOpen_top X) le_top
 
 /-- Let `i : X ⟶ Y` and `g : Y ⟶ S` be morphisms of affine schemes locally of finite type with `i`
 a closed embedding on spaces along which every section of `𝒪_X` differs from a section of `𝒪_Y` by
@@ -676,20 +680,20 @@ a nilpotent. Then there are closed immersions `a : X ⟶ 𝔸ᵏ_S` and `b : Y �
 the local condition `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` holds
 at `a` for `E` exactly when it holds at `b` for `i_*E`. -/
 @[sga "6 VIII 1.4" "more general"]
-public theorem exists_isClosedImmersion_affineSpace_comparison {X Y S : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] [IsAffine S] (i : X ⟶ Y) (g : Y ⟶ S) [LocallyOfFiniteType i]
-    [LocallyOfFiniteType g] (hi : Topology.IsClosedEmbedding i.base)
-    [PreservesFiniteColimits (Scheme.Modules.pushforward i)]
+public theorem exists_isClosedImmersion_affineSpace_comparison {X Y S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] (i : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType i]
+    [AlgebraicGeometry.LocallyOfFiniteType g] (hi : Topology.IsClosedEmbedding i.base)
+    [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i)]
     (hnil : ∀ b : Γ(X, ⊤), ∃ a : Γ(Y, ⊤), IsNilpotent (b - i.appTop.hom a)) :
-    ∃ (n k : ℕ) (a : X ⟶ AffineSpace (ULift.{u} (Fin k)) S)
-      (b : Y ⟶ AffineSpace (ULift.{u} (Fin n)) S),
-      IsClosedImmersion a ∧ IsClosedImmersion b ∧
-      a ≫ (AffineSpace.over (ULift.{u} (Fin k)) S).hom = i ≫ g ∧
-      b ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = g ∧
+    ∃ (n k : ℕ) (a : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) S)
+      (b : Y ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S),
+      AlgebraicGeometry.IsClosedImmersion a ∧ AlgebraicGeometry.IsClosedImmersion b ∧
+      a ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin k)) S).hom = i ≫ g ∧
+      b ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = g ∧
       ∀ (E : DerivedCategory X.Modules) (m : ℤ),
         Scheme.Modules.IsPseudoCoherentFromAfterPushforward a E m ↔
         Scheme.Modules.IsPseudoCoherentFromAfterPushforward b
-          ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m := by
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m := by
   let _ : Algebra Γ(S, ⊤) Γ(Y, ⊤) := g.appTop.hom.toAlgebra
   let _ : Algebra Γ(Y, ⊤) Γ(X, ⊤) := i.appTop.hom.toAlgebra
   let _ : Algebra Γ(S, ⊤) Γ(X, ⊤) := (i.appTop.hom.comp g.appTop.hom).toAlgebra
@@ -718,16 +722,16 @@ public theorem exists_isClosedImmersion_affineSpace_comparison {X Y S : Scheme.{
     Γ(X, ⊤) n r p hp
   obtain ⟨b, hb, hbc, hbp⟩ := exists_isClosedImmersion_affineSpace_of_surjective S Γ(Y, ⊤) n
     (IsScalarTower.toAlgHom Γ(S, ⊤) P.Ring Γ(Y, ⊤)) P.algebraMap_surjective
-  have ht : IsClosedImmersion (Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(Y, ⊤)))) :=
-    IsClosedImmersion.spec_of_surjective _ P.algebraMap_surjective
-  have hsquare : X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(X, ⊤))) =
-      i ≫ Y.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(Y, ⊤))) := by
-    rw [← Scheme.isoSpec_hom_naturality_assoc, ← Spec.map_comp]
+  have ht : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(Y, ⊤)))) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ P.algebraMap_surjective
+  have hsquare : X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(X, ⊤))) =
+      i ≫ Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(Y, ⊤))) := by
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc, ← AlgebraicGeometry.Spec.map_comp]
     rfl
   have hs : Topology.IsClosedEmbedding
-      (Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(X, ⊤)))).base := by
-    have he : Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(X, ⊤))) = X.isoSpec.inv ≫ i ≫
-        Y.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(Y, ⊤))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(X, ⊤)))).base := by
+    have he : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(X, ⊤))) = X.isoSpec.inv ≫ i ≫
+        Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.Ring Γ(Y, ⊤))) := by
       rw [← hsquare, Iso.inv_hom_id_assoc]
     rw [he]
     exact ht.isClosedEmbedding.comp (Y.isoSpec.hom.isClosedEmbedding.comp
@@ -735,17 +739,17 @@ public theorem exists_isClosedImmersion_affineSpace_comparison {X Y S : Scheme.{
   refine ⟨n, r + n, X.isoSpec.hom ≫ a, Y.isoSpec.hom ≫ b, inferInstance, inferInstance, ?_, ?_,
     fun E m => ?_⟩
   · rw [Category.assoc, hac]
-    change X.isoSpec.hom ≫ Spec.map (g.appTop ≫ i.appTop) ≫ S.isoSpec.inv = _
-    rw [← Scheme.Hom.comp_appTop, Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id,
+    change X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (g.appTop ≫ i.appTop) ≫ S.isoSpec.inv = _
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id,
       Category.comp_id]
   · rw [Category.assoc, hbc]
-    change Y.isoSpec.hom ≫ Spec.map g.appTop ≫ S.isoSpec.inv = g
-    rw [Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
+    change Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map g.appTop ≫ S.isoSpec.inv = g
+    rw [AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
   · have hx := Scheme.Modules.isPseudoCoherentFromAfterPushforward_precomp_iff_of_isClosedEmbedding
       X.isoSpec.hom a X.isoSpec.hom.isClosedEmbedding ha.isClosedEmbedding E m
     have hy := Scheme.Modules.isPseudoCoherentFromAfterPushforward_precomp_iff_of_isClosedEmbedding
       Y.isoSpec.hom b Y.isoSpec.hom.isClosedEmbedding hb.isClosedEmbedding
-      ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m
     refine hx.trans ((hap _ m).symm.trans ((hpc _ m).trans ?_))
     refine (Scheme.Modules.isPseudoCoherentFromAfterPushforward_precomp_iff_of_isClosedEmbedding
       X.isoSpec.hom _ X.isoSpec.hom.isClosedEmbedding hs E m).symm.trans ?_
@@ -759,7 +763,7 @@ public theorem exists_isClosedImmersion_affineSpace_comparison {X Y S : Scheme.{
 /-! ### Restricting the comparison to an affine open -/
 
 /-- The restriction `i ∣_ U` of a closed embedding on spaces `i` is a closed embedding on spaces. -/
-private theorem isClosedEmbedding_morphismRestrict_base {X Y : Scheme.{u}} (i : X ⟶ Y)
+private theorem isClosedEmbedding_morphismRestrict_base {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
     (hi : Topology.IsClosedEmbedding i.base) (U : Y.Opens) :
     Topology.IsClosedEmbedding (i ∣_ U).base := by
   rw [AlgebraicGeometry.morphismRestrict_base]
@@ -768,32 +772,32 @@ private theorem isClosedEmbedding_morphismRestrict_base {X Y : Scheme.{u}} (i : 
 /-- For a morphism `i` along which pushforward of modules is exact, the restriction to `V` of the
 pushforward of `E` on derived categories is the pushforward along `i ∣_ V` of the restriction of
 `E` to `i⁻¹V`. -/
-public def Scheme.Modules.restrictPushforwardMapDerivedCategoryIso {X Y : Scheme.{u}} (i : X ⟶ Y)
-    (V : Y.Opens) [PreservesFiniteColimits (Scheme.Modules.pushforward i)]
-    [PreservesFiniteColimits (Scheme.Modules.pushforward (i ∣_ V))] :
-    (Scheme.Modules.pushforward i).mapDerivedCategory ⋙
-        (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory ≅
-      (Scheme.Modules.restrictFunctor (i ⁻¹ᵁ V).ι).mapDerivedCategory ⋙
-        (Scheme.Modules.pushforward (i ∣_ V)).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
-    Functor.mapDerivedCategoryCongr
+public def Scheme.Modules.restrictPushforwardMapDerivedCategoryIso {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
+    (V : Y.Opens) [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i)]
+    [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward (i ∣_ V))] :
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory ⋙
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ V).ι).mapDerivedCategory ⋙
+        (AlgebraicGeometry.Scheme.Modules.pushforward (i ∣_ V)).mapDerivedCategory :=
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryCongr
       (Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso i V) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm
 
 /-- Let `i : X ⟶ Y` be a closed embedding on spaces, let `U` be an open of `Y` and let `b : U ⟶ Z`
 be a closed embedding on spaces. Then the local condition
 `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` at `b` for the restriction
 of `i_*E` to `U` is the local condition at `(i ∣_ U) ≫ b` for the restriction of `E` to `i⁻¹U`. -/
 public theorem Scheme.Modules.isPseudoCoherentFromAfterPushforward_restrict_pushforward_iff
-    {X Y Z : Scheme.{u}} (i : X ⟶ Y) (hi : Topology.IsClosedEmbedding i.base)
-    [PreservesFiniteColimits (Scheme.Modules.pushforward i)] (U : Y.Opens)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) (hi : Topology.IsClosedEmbedding i.base)
+    [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i)] (U : Y.Opens)
     (b : U.toScheme ⟶ Z) (hb : Topology.IsClosedEmbedding b.base)
     (E : DerivedCategory X.Modules) (m : ℤ) :
     Scheme.Modules.IsPseudoCoherentFromAfterPushforward b
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
-          ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E)) m ↔
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E)) m ↔
       Scheme.Modules.IsPseudoCoherentFromAfterPushforward ((i ∣_ U) ≫ b)
-        ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ U).ι).mapDerivedCategory.obj E) m := by
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ U).ι).mapDerivedCategory.obj E) m := by
   have hjemb := isClosedEmbedding_morphismRestrict_base i hi U
   have := Scheme.Modules.preservesFiniteColimits_pushforward_of_isClosedEmbedding _ hjemb
   refine (Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff_of_iso b
@@ -806,27 +810,27 @@ for a pair of affine opens `U ⊆ g⁻¹V`, there are closed immersions `a : i�
 `b : U ⟶ 𝔸ⁿ_V` over `V` at which the local conditions
 `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherentFromAfterPushforward` for `E|_{i⁻¹U}` and for
 `(i_*E)|_U` agree. -/
-public theorem exists_isClosedImmersion_affineSpace_comparison_on_affineOpens {X Y S : Scheme.{u}}
-    (i : X ⟶ Y) (g : Y ⟶ S) [LocallyOfFiniteType i] [LocallyOfFiniteType g]
-    (hred : i.IsClosedImmersionOnReductions)
-    [PreservesFiniteColimits (Scheme.Modules.pushforward i)] (U : Y.affineOpens)
+public theorem exists_isClosedImmersion_affineSpace_comparison_on_affineOpens {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType i] [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hred : (AlgebraicGeometry.Scheme.Hom.IsClosedImmersionOnReductions i))
+    [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i)] (U : Y.affineOpens)
     (V : S.affineOpens) (hUV : U.val ≤ g ⁻¹ᵁ V.val) (E : DerivedCategory X.Modules) (m : ℤ) :
-    ∃ (n k : ℕ) (a : (i ⁻¹ᵁ U.val).toScheme ⟶ AffineSpace (ULift.{u} (Fin k)) V.val.toScheme)
-      (b : U.val.toScheme ⟶ AffineSpace (ULift.{u} (Fin n)) V.val.toScheme),
-      IsClosedImmersion a ∧ IsClosedImmersion b ∧
-      a ≫ (AffineSpace.over (ULift.{u} (Fin k)) V.val.toScheme).hom =
+    ∃ (n k : ℕ) (a : (i ⁻¹ᵁ U.val).toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) V.val.toScheme)
+      (b : U.val.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme),
+      AlgebraicGeometry.IsClosedImmersion a ∧ AlgebraicGeometry.IsClosedImmersion b ∧
+      a ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin k)) V.val.toScheme).hom =
         (i ≫ g).resLE V.val (i ⁻¹ᵁ U.val) ((Opens.map i.base).monotone hUV) ∧
-      b ≫ (AffineSpace.over (ULift.{u} (Fin n)) V.val.toScheme).hom = g.resLE V.val U.val hUV ∧
+      b ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) V.val.toScheme).hom = g.resLE V.val U.val hUV ∧
       (Scheme.Modules.IsPseudoCoherentFromAfterPushforward a
-          ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ U.val).ι).mapDerivedCategory.obj E) m ↔
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ U.val).ι).mapDerivedCategory.obj E) m ↔
         Scheme.Modules.IsPseudoCoherentFromAfterPushforward b
-          ((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj
-            ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E)) m) := by
-  have : IsAffineHom i := hred.isAffineHom
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E)) m) := by
+  have : AlgebraicGeometry.IsAffineHom i := hred.isAffineHom
   have hi : Topology.IsClosedEmbedding i.base := hred.isClosedEmbedding
-  have hWaff : IsAffine (i ⁻¹ᵁ U.val).toScheme := U.property.preimage i
-  have hUaff : IsAffine U.val.toScheme := U.property
-  have hVaff : IsAffine V.val.toScheme := V.property
+  have hWaff : AlgebraicGeometry.IsAffine (i ⁻¹ᵁ U.val).toScheme := U.property.preimage i
+  have hUaff : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have hVaff : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
   have hjemb := isClosedEmbedding_morphismRestrict_base i hi U.val
   have := Scheme.Modules.preservesFiniteColimits_pushforward_of_isClosedEmbedding _ hjemb
   have hnil : ∀ b : Γ((i ⁻¹ᵁ U.val).toScheme, ⊤), ∃ a : Γ(U.val.toScheme, ⊤),
@@ -837,9 +841,9 @@ public theorem exists_isClosedImmersion_affineSpace_comparison_on_affineOpens {X
     have hh := ha.map (i ⁻¹ᵁ U.val).topIso.inv.hom
     have htop : (i ∣_ U.val).appTop =
         U.val.topIso.hom ≫ i.app U.val ≫ (i ⁻¹ᵁ U.val).topIso.inv := by
-      rw [← Scheme.Hom.resLE_eq_morphismRestrict]
+      rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
       change (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl).app ⊤ = _
-      rw [Scheme.Hom.resLE_app_top, Scheme.Hom.appLE_eq_app]
+      rw [AlgebraicGeometry.Scheme.Hom.resLE_app_top, AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
     rw [htop]
     change IsNilpotent (b - (i ⁻¹ᵁ U.val).topIso.inv
       ((i.app U.val) (U.val.topIso.hom (U.val.topIso.inv a))))
@@ -850,7 +854,7 @@ public theorem exists_isClosedImmersion_affineSpace_comparison_on_affineOpens {X
     exists_isClosedImmersion_affineSpace_comparison (i ∣_ U.val) (g.resLE V.val U.val
         hUV) hjemb hnil
   refine ⟨n, k, a, b, ha, hb, ?_, hbc, ?_⟩
-  · rw [← Scheme.Hom.resLE_eq_morphismRestrict] at hac
+  · rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at hac
     exact hac.trans (i.resLE_comp_resLE le_rfl g hUV)
   · exact (hpc _ m).trans
       (Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff_of_iso b
@@ -859,7 +863,7 @@ public theorem exists_isClosedImmersion_affineSpace_comparison_on_affineOpens {X
 /-! ### Relative pseudo-coherence of the pushforward, granted a comparison of charts -/
 
 /-- The affine opens contained in an open `W` of a scheme cover `W`. -/
-public theorem iSup_affineOpens_le_eq (X : Scheme.{u}) (W : X.Opens) :
+public theorem iSup_affineOpens_le_eq (X : AlgebraicGeometry.Scheme.{u}) (W : X.Opens) :
     (⨆ U : {U : X.affineOpens // U.val ≤ W}, U.val.val) = W := by
   refine le_antisymm (iSup_le fun U => U.property) fun x hx => ?_
   obtain ⟨O, hOa, hxO, hOW⟩ := (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hx
@@ -873,37 +877,37 @@ public theorem iSup_affineOpens_le_eq (X : Scheme.{u}) (W : X.Opens) :
 `(i_*E)|_U` agree. Then, for every integer `m`, `E` is `m`-pseudo-coherent relative to `S` if and
 only if `Ri_*E` is. -/
 public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_chartComparison
-    {X Y S : Scheme.{u}}
-    (f : X ⟶ S) (g : Y ⟶ S) [LocallyOfFiniteType f] [LocallyOfFiniteType g] (i : X ⟶ Y)
+    {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (i : X ⟶ Y)
     (hi : i ≫ g = f) (hemb : Topology.IsClosedEmbedding i.base)
-    [PreservesFiniteColimits (Scheme.Modules.pushforward i)]
+    [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i)]
     (E : DerivedCategory X.Modules) (m : ℤ)
     (hcomp : ∀ (U : Y.affineOpens) (V : S.affineOpens) (hUV : U.val ≤ g ⁻¹ᵁ V.val),
-      ∃ (n k : ℕ) (a : (i ⁻¹ᵁ U.val).toScheme ⟶ AffineSpace (ULift.{u} (Fin k)) V.val.toScheme)
-        (b : U.val.toScheme ⟶ AffineSpace (ULift.{u} (Fin n)) V.val.toScheme),
-        IsClosedImmersion a ∧ IsClosedImmersion b ∧
-        a ≫ (AffineSpace.over (ULift.{u} (Fin k)) V.val.toScheme).hom =
+      ∃ (n k : ℕ) (a : (i ⁻¹ᵁ U.val).toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) V.val.toScheme)
+        (b : U.val.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme),
+        AlgebraicGeometry.IsClosedImmersion a ∧ AlgebraicGeometry.IsClosedImmersion b ∧
+        a ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin k)) V.val.toScheme).hom =
           (i ≫ g).resLE V.val (i ⁻¹ᵁ U.val) ((Opens.map i.base).monotone hUV) ∧
-        b ≫ (AffineSpace.over (ULift.{u} (Fin n)) V.val.toScheme).hom = g.resLE V.val U.val hUV ∧
+        b ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) V.val.toScheme).hom = g.resLE V.val U.val hUV ∧
         (Scheme.Modules.IsPseudoCoherentFromAfterPushforward a
-            ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ U.val).ι).mapDerivedCategory.obj E) m ↔
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ U.val).ι).mapDerivedCategory.obj E) m ↔
           Scheme.Modules.IsPseudoCoherentFromAfterPushforward b
-            ((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj
-              ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E)) m)) :
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj
+              ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E)) m)) :
     Scheme.Hom.IsPseudoCoherentFrom f E m ↔
       Scheme.Hom.IsPseudoCoherentFrom g
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
           i.toLRSHom.toShHom).obj E) m := by
-  have hift : LocallyOfFiniteType (i ≫ g) := hi ▸ (inferInstance : LocallyOfFiniteType f)
-  have : LocallyOfFiniteType i := locallyOfFiniteType_of_comp i g
-  have : IsAffineHom i := isAffineHom_of_isInducing i hemb.isInducing hemb.isClosed_range
+  have hift : AlgebraicGeometry.LocallyOfFiniteType (i ≫ g) := hi ▸ (inferInstance : AlgebraicGeometry.LocallyOfFiniteType f)
+  have : AlgebraicGeometry.LocallyOfFiniteType i := AlgebraicGeometry.locallyOfFiniteType_of_comp i g
+  have : AlgebraicGeometry.IsAffineHom i := AlgebraicGeometry.isAffineHom_of_isInducing i hemb.isInducing hemb.isClosed_range
   have hcol' : PreservesFiniteColimits
       (RingedSpaceModuleAdjunction.modulePushforward i.toLRSHom.toShHom) := ‹_›
   have ebridge := (Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategory
     i.toLRSHom.toShHom).app E
   suffices h : Scheme.Hom.IsPseudoCoherentFrom f E m ↔
       Scheme.Hom.IsPseudoCoherentFrom g
-        ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m by
     exact h.trans ⟨fun hh => Scheme.Hom.IsPseudoCoherentFrom.of_iso g hh ebridge.symm,
       fun hh => Scheme.Hom.IsPseudoCoherentFrom.of_iso g hh ebridge⟩
   constructor
@@ -913,18 +917,18 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_chartCo
     have hUX : i ⁻¹ᵁ U.val ≤ f ⁻¹ᵁ V.val := by
       rw [← hi]
       exact (Opens.map i.base).monotone hUV
-    have hac' : a ≫ (AffineSpace.over (ULift.{u} (Fin k)) V.val.toScheme).hom =
+    have hac' : a ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin k)) V.val.toScheme).hom =
         f.resLE V.val (i ⁻¹ᵁ U.val) hUX := by simpa [hi] using hac
     refine ⟨n, b, hb, hbc, hpc.1 ?_⟩
     exact Scheme.Hom.IsPseudoCoherentFromOnAffinePair.forall_isClosedImmersion f
       ((Scheme.Hom.isPseudoCoherentFrom_iff_forall_affinePair f E m).1 hE
         ⟨i ⁻¹ᵁ U.val, U.property.preimage i⟩ V hUX) k a ha hac'
   · intro hE
-    refine ⟨S.affineOpens, id, iSup_affineOpens_eq_top S, fun V => ?_⟩
+    refine ⟨S.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun V => ?_⟩
     refine ⟨{U : Y.affineOpens // U.val ≤ g ⁻¹ᵁ V.val},
       fun U => ⟨i ⁻¹ᵁ U.val.val, U.val.property.preimage i⟩, ?_, fun U => ?_⟩
     · change (⨆ U : {U : Y.affineOpens // U.val ≤ g ⁻¹ᵁ V.val}, i ⁻¹ᵁ U.val.val) = f ⁻¹ᵁ V.val
-      rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_le_eq, ← Scheme.Hom.comp_preimage, hi]
+      rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, iSup_affineOpens_le_eq, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hi]
     · obtain ⟨n, k, a, b, ha, hb, hac, hbc, hpc⟩ := hcomp U.val V U.property
       have hUX : i ⁻¹ᵁ U.val.val ≤ f ⁻¹ᵁ V.val := by
         rw [← hi]
@@ -952,11 +956,11 @@ over the nodal curve A = {h ∈ k[s] | h(0) = h(1)} with B = k[s, 1/s]); it is r
 hypothesis the source's proof actually uses, that i be a closed immersion on reductions, i.e. \
 that A/rad(A) → B/rad(B) be surjective. Both directions, E and m arbitrary"]
 public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_reductionImmersion
-    {X Y S : Scheme.{u}}
-    (f : X ⟶ S) (g : Y ⟶ S) [LocallyOfFiniteType f] [LocallyOfFiniteType g] (i : X ⟶ Y)
+    {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (i : X ⟶ Y)
     (hi : i ≫ g = f)
     (hred : ∃ j : X.nilradical.subscheme ⟶ Y.nilradical.subscheme,
-      IsClosedImmersion j ∧
+      AlgebraicGeometry.IsClosedImmersion j ∧
         j ≫ Y.nilradical.subschemeι = X.nilradical.subschemeι ≫ i)
     (E : DerivedCategory X.Modules) (m : ℤ) :
     Scheme.Hom.IsPseudoCoherentFrom f E m ↔
@@ -965,9 +969,9 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_reducti
           i.toLRSHom.toShHom).obj E) m := by
   have hemb : Topology.IsClosedEmbedding i.base :=
     Scheme.Hom.IsClosedImmersionOnReductions.isClosedEmbedding hred
-  have hift : LocallyOfFiniteType (i ≫ g) := hi ▸ (inferInstance : LocallyOfFiniteType f)
-  have : LocallyOfFiniteType i := locallyOfFiniteType_of_comp i g
-  have : IsAffineHom i := Scheme.Hom.IsClosedImmersionOnReductions.isAffineHom hred
+  have hift : AlgebraicGeometry.LocallyOfFiniteType (i ≫ g) := hi ▸ (inferInstance : AlgebraicGeometry.LocallyOfFiniteType f)
+  have : AlgebraicGeometry.LocallyOfFiniteType i := AlgebraicGeometry.locallyOfFiniteType_of_comp i g
+  have : AlgebraicGeometry.IsAffineHom i := Scheme.Hom.IsClosedImmersionOnReductions.isAffineHom hred
   have hcol := Scheme.Modules.preservesFiniteColimits_pushforward_of_isClosedEmbedding i hemb
   exact Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_chartComparison f g i hi hemb
     E m fun U V hUV =>
@@ -983,30 +987,30 @@ pseudo-coherent module, for `a` directly and for `b` after composing with the re
 Then, for every integer `m`, `E` is `m`-pseudo-coherent relative to `S` if and only if `Ri_*E` is.
 -/
 public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_structureSheafCharts
-    {X Y S : Scheme.{u}}
-    (f : X ⟶ S) (g : Y ⟶ S) [LocallyOfFiniteType f] [LocallyOfFiniteType g] (i : X ⟶ Y)
+    {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (i : X ⟶ Y)
     (hi : i ≫ g = f) (hemb : Topology.IsClosedEmbedding i.base)
-    [PreservesFiniteColimits (Scheme.Modules.pushforward i)]
+    [PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pushforward i)]
     (hOX : ∀ (U : Y.affineOpens) (V : S.affineOpens) (hUV : U.val ≤ g ⁻¹ᵁ V.val),
-      ∃ (k : ℕ) (a : (i ⁻¹ᵁ U.val).toScheme ⟶ AffineSpace (ULift.{u} (Fin k)) V.val.toScheme),
-        IsClosedImmersion a ∧
-        a ≫ (AffineSpace.over (ULift.{u} (Fin k)) V.val.toScheme).hom =
+      ∃ (k : ℕ) (a : (i ⁻¹ᵁ U.val).toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) V.val.toScheme),
+        AlgebraicGeometry.IsClosedImmersion a ∧
+        a ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin k)) V.val.toScheme).hom =
           (i ≫ g).resLE V.val (i ⁻¹ᵁ U.val) ((Opens.map i.base).monotone hUV) ∧
         RingedSpace.IsPseudoCoherent
-          (X := (AffineSpace (ULift.{u} (Fin k)) V.val.toScheme).toRingedSpace)
+          (X := (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) V.val.toScheme).toRingedSpace)
           ((DerivedCategory.singleFunctor
-              (AffineSpace (ULift.{u} (Fin k)) V.val.toScheme).Modules 0).obj
-            ((Scheme.Modules.pushforward a).obj
+              (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) V.val.toScheme).Modules 0).obj
+            ((AlgebraicGeometry.Scheme.Modules.pushforward a).obj
               (SheafOfModules.unit (i ⁻¹ᵁ U.val).toScheme.ringCatSheaf))))
     (hOY : ∀ (U : Y.affineOpens) (V : S.affineOpens) (hUV : U.val ≤ g ⁻¹ᵁ V.val),
-      ∃ (n : ℕ) (b : U.val.toScheme ⟶ AffineSpace (ULift.{u} (Fin n)) V.val.toScheme),
-        IsClosedImmersion b ∧
-        b ≫ (AffineSpace.over (ULift.{u} (Fin n)) V.val.toScheme).hom = g.resLE V.val U.val hUV ∧
+      ∃ (n : ℕ) (b : U.val.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme),
+        AlgebraicGeometry.IsClosedImmersion b ∧
+        b ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) V.val.toScheme).hom = g.resLE V.val U.val hUV ∧
         RingedSpace.IsPseudoCoherent
-          (X := (AffineSpace (ULift.{u} (Fin n)) V.val.toScheme).toRingedSpace)
+          (X := (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme).toRingedSpace)
           ((DerivedCategory.singleFunctor
-              (AffineSpace (ULift.{u} (Fin n)) V.val.toScheme).Modules 0).obj
-            ((Scheme.Modules.pushforward ((i ∣_ U.val) ≫ b)).obj
+              (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme).Modules 0).obj
+            ((AlgebraicGeometry.Scheme.Modules.pushforward ((i ∣_ U.val) ≫ b)).obj
               (SheafOfModules.unit (i ⁻¹ᵁ U.val).toScheme.ringCatSheaf))))
     (E : DerivedCategory X.Modules) (m : ℤ) :
     Scheme.Hom.IsPseudoCoherentFrom f E m ↔
@@ -1021,7 +1025,7 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward_of_structu
   exact ⟨n, k, a, b, ha, hb, hac, hbc,
     (Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff_of_isPseudoCoherent_unit a
         ((i ∣_ U.val) ≫ b) ha.isClosedEmbedding (hb.isClosedEmbedding.comp hjemb) hOa hOb
-        ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ U.val).ι).mapDerivedCategory.obj E) m).trans
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ U.val).ι).mapDerivedCategory.obj E) m).trans
       (Scheme.Modules.isPseudoCoherentFromAfterPushforward_restrict_pushforward_iff i hemb
         U.val b hb.isClosedEmbedding E m).symm⟩
 
@@ -1029,3 +1033,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

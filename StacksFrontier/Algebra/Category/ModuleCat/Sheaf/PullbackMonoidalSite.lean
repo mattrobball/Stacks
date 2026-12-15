@@ -132,7 +132,7 @@ the pullback. -/
 lemma pullbackIso_hom_pullbackAdjUnit
     (M : PresheafOfModules.{w} (S ⋙ forget₂ CommRingCat RingCat)) (U : Cᵒᵖ) (m : M.obj U) :
     Hom.app ((Stacks.PullbackColimit.pullbackIso α).hom.app M) (F.op.obj U)
-        (pullbackAdjUnit (toRingCatPullback α) M U m) =
+        (Stacks.PresheafOfModules.pullbackAdjUnit (toRingCatPullback α) M U m) =
       germ F R ((extendScalars α).obj M) (unitArrow U) 1 (tmul (α.app U).hom 1 m) := by
   have h := Adjunction.unit_leftAdjointUniq_hom_app
     (PresheafOfModules.pullbackPushforwardAdjunction.{w} (toRingCatPullback α))
@@ -145,7 +145,7 @@ lemma pullbackIso_inv_germ
     (M : PresheafOfModules.{w} (S ⋙ forget₂ CommRingCat RingCat)) (U : Cᵒᵖ) (m : M.obj U) :
     Hom.app ((Stacks.PullbackColimit.pullbackIso α).inv.app M) (F.op.obj U)
         (germ F R ((extendScalars α).obj M) (unitArrow U) 1 (tmul (α.app U).hom 1 m)) =
-      pullbackAdjUnit (toRingCatPullback α) M U m := by
+      Stacks.PresheafOfModules.pullbackAdjUnit (toRingCatPullback α) M U m := by
   rw [← pullbackIso_hom_pullbackAdjUnit α M U m]
   exact PresheafOfModules.hom_congr_apply'
     ((Stacks.PullbackColimit.pullbackIso α).hom_inv_id_app M) (F.op.obj U) _
@@ -159,13 +159,13 @@ lemma pullbackTensorIso_hom_pullbackAdjUnit_tmul
     (M N : PresheafOfModules.{w} (S ⋙ forget₂ CommRingCat RingCat)) (U : Cᵒᵖ)
     (x : M.obj U) (y : N.obj U) :
     Hom.app ((Stacks.PullbackTensor.pullbackTensorIso α).hom.app (M, N)) (F.op.obj U)
-        (pullbackAdjUnit (toRingCatPullback α) (PresheafOfModules.tensorObj M N) U (x ⊗ₜ y)) =
-      (pullbackAdjUnit (toRingCatPullback α) M U x ⊗ₜ
-          pullbackAdjUnit (toRingCatPullback α) N U y :
+        (Stacks.PresheafOfModules.pullbackAdjUnit (toRingCatPullback α) (PresheafOfModules.tensorObj M N) U (x ⊗ₜ y)) =
+      (Stacks.PresheafOfModules.pullbackAdjUnit (toRingCatPullback α) M U x ⊗ₜ
+          Stacks.PresheafOfModules.pullbackAdjUnit (toRingCatPullback α) N U y :
         (tensorObj ((PresheafOfModules.pullback.{w} (toRingCatPullback α)).obj M)
           ((PresheafOfModules.pullback.{w} (toRingCatPullback α)).obj N)).obj (F.op.obj U)) := by
   change Hom.app
-    ((Functor.uncurry.obj (_root_.PresheafOfModules.tensorBifunctor.{u, u, w, w, w} R)).map
+    ((Functor.uncurry.obj (Stacks.PresheafOfModules.tensorBifunctor.{u, u, w, w, w} R)).map
       (X := ((colimitPullback F R).obj ((extendScalars α).obj M),
         (colimitPullback F R).obj ((extendScalars α).obj N)))
       (Y := ((PresheafOfModules.pullback.{w} (toRingCatPullback α)).obj M,
@@ -178,17 +178,17 @@ lemma pullbackTensorIso_hom_pullbackAdjUnit_tmul
             (extendScalarsTensorObjIso α M N).hom) (F.op.obj U)
           (Hom.app ((Stacks.PullbackColimit.pullbackIso α).hom.app
               (PresheafOfModules.tensorObj M N)) (F.op.obj U)
-            (pullbackAdjUnit (toRingCatPullback α)
+            (Stacks.PresheafOfModules.pullbackAdjUnit (toRingCatPullback α)
               (PresheafOfModules.tensorObj M N) U (x ⊗ₜ y))))) = _
-  refine (_root_.PresheafOfModules.hom_congr_apply'
-    (_root_.PresheafOfModules.tensorBifunctor_uncurry_map (O := R)
+  refine (Stacks.PresheafOfModules.hom_congr_apply'
+    (Stacks.PresheafOfModules.tensorBifunctor_uncurry_map (O := R)
       ((Stacks.PullbackColimit.pullbackIso α).inv.app M)
       ((Stacks.PullbackColimit.pullbackIso α).inv.app N)) (F.op.obj U) _).trans ?_
   rw [pullbackIso_hom_pullbackAdjUnit α (PresheafOfModules.tensorObj M N) U (x ⊗ₜ y)]
   rw [colimitPullback_map_germ_one F R (extendScalarsTensorObjIso α M N).hom (unitArrow U)
       (tmul (α.app U).hom 1 (x ⊗ₜ y) :
         ((extendScalars α).obj (PresheafOfModules.tensorObj M N)).obj U)]
-  change Hom.app (tensorHom ((Stacks.PullbackColimit.pullbackIso α).inv.app M)
+  change Hom.app (Stacks.PresheafOfModules.tensorHom ((Stacks.PullbackColimit.pullbackIso α).inv.app M)
         ((Stacks.PullbackColimit.pullbackIso α).inv.app N)) (F.op.obj U)
       (Hom.app (objTensorIso F R ((extendScalars α).obj M)
           ((extendScalars α).obj N)).hom (F.op.obj U)
@@ -196,11 +196,11 @@ lemma pullbackTensorIso_hom_pullbackAdjUnit_tmul
           (unitArrow U) 1 (tmul (α.app U).hom 1 x) (tmul (α.app U).hom 1 y))) = _
   rw [objTensorIso_hom_germTmul F R ((extendScalars α).obj M) ((extendScalars α).obj N)
       (F.op.obj U) (unitArrow U) 1 (tmul (α.app U).hom 1 x) (tmul (α.app U).hom 1 y)]
-  change Hom.app (tensorHom ((Stacks.PullbackColimit.pullbackIso α).inv.app M)
+  change Hom.app (Stacks.PresheafOfModules.tensorHom ((Stacks.PullbackColimit.pullbackIso α).inv.app M)
         ((Stacks.PullbackColimit.pullbackIso α).inv.app N)) (F.op.obj U)
       (germ F R ((extendScalars α).obj M) (unitArrow U) 1 (tmul (α.app U).hom 1 x) ⊗ₜ
         germ F R ((extendScalars α).obj N) (unitArrow U) 1 (tmul (α.app U).hom 1 y)) = _
-  erw [tensorHom_tmul ((Stacks.PullbackColimit.pullbackIso α).inv.app M)
+  erw [Stacks.PresheafOfModules.tensorHom_tmul ((Stacks.PullbackColimit.pullbackIso α).inv.app M)
       ((Stacks.PullbackColimit.pullbackIso α).inv.app N) (F.op.obj U) _ _,
     pullbackIso_inv_germ, pullbackIso_inv_germ]
 

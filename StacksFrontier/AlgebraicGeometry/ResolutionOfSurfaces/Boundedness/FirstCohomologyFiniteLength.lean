@@ -59,13 +59,15 @@ contains a power of any ideal it contains (`Ideal.exists_pow_le_of_le_radical_of
 * [Stacks Project, Tag 0AXK](https://stacks.math.columbia.edu/tag/0AXK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A]
 
@@ -73,12 +75,12 @@ variable {A : Type u} [CommRing A]
 `AlgebraicGeometry.moduleFinite_firstCohomologySheafAsBaseModule` at the structure sheaf, whose
 coherence over a Noetherian base holds because `f` is of finite type. -/
 @[ega "III 2.5.1" "Finite type of H^1(X"]
-theorem moduleFinite_firstCohomologyAsBaseModule [IsNoetherianRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [IsProper f] :
+theorem moduleFinite_firstCohomologyAsBaseModule [IsNoetherianRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] :
     Module.Finite A (firstCohomologyAsBaseModule X f) := by
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   exact moduleFinite_firstCohomologySheafAsBaseModule f (SheafOfModules.unit X.ringCatSheaf)
 
@@ -89,12 +91,12 @@ variable [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A]
 (`AlgebraicGeometry.DualizingDivisor.exists_smul_eq_zero_rightDerived_one`), and the module is
 finite, so a finite product of such elements kills it. -/
 theorem exists_notMem_forall_smul_firstCohomologyAsBaseModule_eq_zero
-    (hdim : ringKrullDim A = 2) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsModification f)
+    (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f)
     (p : Ideal A) [p.IsPrime] (hp : p ≠ IsLocalRing.maximalIdeal A) :
     ∃ c : A, c ∉ p ∧ ∀ x : firstCohomologyAsBaseModule X f, c • x = 0 := by
-  have : IsProper f := hf.isProper
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have : Module.Finite A (firstCohomologyAsBaseModule X f) :=
     moduleFinite_firstCohomologyAsBaseModule f
   have e : ↥(((globalSectionsOver f).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf))
@@ -110,7 +112,7 @@ maximal ideal lies in the radical of `Ann_A H¹(X, 𝒪_X)`. A prime containing 
 cannot be different from `𝔪`, since outside such a prime there is an element of the
 annihilator. -/
 theorem le_radical_annihilator_firstCohomologyAsBaseModule (hdim : ringKrullDim A = 2)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsModification f) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f) :
     IsLocalRing.maximalIdeal A ≤
       (Module.annihilator A (firstCohomologyAsBaseModule X f)).radical := by
   rw [Ideal.radical_eq_sInf]
@@ -127,10 +129,10 @@ theorem le_radical_annihilator_firstCohomologyAsBaseModule (hdim : ringKrullDim 
 local domain.** The module is finite and supported at the closed point, so a power of the maximal
 ideal annihilates it, and a finite module annihilated by a power of the maximal ideal of a
 Noetherian local ring has finite length ([Stacks, Tag 00J0]). -/
-theorem isFiniteLength_firstCohomologyAsBaseModule (hdim : ringKrullDim A = 2) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (hf : IsModification f) :
+theorem isFiniteLength_firstCohomologyAsBaseModule (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f) :
     IsFiniteLength A (firstCohomologyAsBaseModule X f) := by
-  have : IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsProper f := hf.isProper
   have : Module.Finite A (firstCohomologyAsBaseModule X f) :=
     moduleFinite_firstCohomologyAsBaseModule f
   obtain ⟨k, hk⟩ := Ideal.exists_pow_le_of_le_radical_of_fg_radical
@@ -146,3 +148,4 @@ theorem isFiniteLength_firstCohomologyAsBaseModule (hdim : ringKrullDim A = 2) {
 end AlgebraicGeometry
 
 end
+end Stacks

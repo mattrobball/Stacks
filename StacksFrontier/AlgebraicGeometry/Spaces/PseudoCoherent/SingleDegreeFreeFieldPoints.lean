@@ -42,6 +42,7 @@ Let `Y` be a quasi-compact algebraic space and `E ∈ D(𝒪_Y)` pseudo-coherent
 * [Stacks Project, Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -52,22 +53,23 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open scoped Stacks.StandardDerivedModel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
 
 /-- **The derived fibres of the chart model are derived fibres of `E`.** Let `φ : h_{Spec A} ⟶ Y`
 be étale with `φ^*E ≅ ε^*(P~)` for a bounded above complex `P` of finite free `A`-modules. If
 `H^i(Ly^*E) = 0` at every field-valued point `y` of `Y`, then `H^i(κ(𝔭) ⊗_A P) = 0` at every
 prime `𝔭` of `A`. -/
 theorem isZero_homology_extendScalars_residueField_of_forall_fieldValuedPoint {A : Type u}
-    [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A))) (g : B.obj hA ⟶ B.obj hS)
+    [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (g : B.obj hA ⟶ B.obj hS)
     (φ : (schemeSpace (specFppfOver B S hS hA g) :
       AlgebraicSpaces B S hS) ⟶ Y) (hφ : IsEtale B S hS φ.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
@@ -78,7 +80,7 @@ theorem isZero_homology_extendScalars_residueField_of_forall_fieldValuedPoint {A
       letI := preservesFiniteColimits_etaleModulePullback B S hS φ hφ
       (etaleModulePullback.{u, u} B S hS φ hφ).mapDerivedCategory.obj E ≅
         (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA g)).obj
-          ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj
               (specFppfOver B S hS hA g))).hom).mapDerivedCategory.obj
             (DerivedCategory.Q.obj P)))
@@ -93,10 +95,10 @@ theorem isZero_homology_extendScalars_residueField_of_forall_fieldValuedPoint {A
   let := preservesFiniteLimits_etaleModulePullback B S hS φ hφ
   let := preservesFiniteColimits_etaleModulePullback B S hS φ hφ
   let κ := p.asIdeal.ResidueField
-  have hκ : B.Contains (Spec (CommRingCat.of κ)) :=
+  have hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ)) :=
     BigFppfSite.contains_spec_residueField_atPrime B hA p.asIdeal
   let gκ : B.obj hκ ⟶ B.obj hS :=
-    (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A κ))) :
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A κ))) :
       B.obj hκ ⟶ B.obj hA) ≫ g
   let j := specFppfOverMap B S hS hA g hκ gκ rfl
   have := hasLeftDerivedFunctor_smallEtaleModulePullbackOnHomotopy B S hS
@@ -160,9 +162,9 @@ theorem isPerfect_of_isPseudoCoherent_of_forall_fieldValuedPoint_isZero_homology
   obtain ⟨K, hK', ⟨e'⟩⟩ :=
     isPerfect_representedDerivedAssociatedModule_Q_tilde B S hS hA g.hom C hCb hfin hproj
   have := AlgebraicGeometry.tilde.preservesFiniteLimits (CommRingCat.of A)
-  have : PreservesFiniteColimits (tilde.functor (CommRingCat.of A)) :=
+  have : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
     Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor (CommRingCat.of A)
-  let T := tilde.functor (CommRingCat.of A)
+  let T := AlgebraicGeometry.tilde.functor (CommRingCat.of A)
   let eQ : DerivedCategory.Q.obj ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj C) ≅
       DerivedCategory.Q.obj ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
     (T.mapDerivedCategoryFactors.app C).symm ≪≫ T.mapDerivedCategory.mapIso eC.symm ≪≫
@@ -206,3 +208,4 @@ theorem isFiniteLocallyFreeOfIntRankInDegree_of_forall_fieldValuedPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

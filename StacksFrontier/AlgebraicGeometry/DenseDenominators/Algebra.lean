@@ -380,7 +380,7 @@ lemma isIntegralElem_toSub {W : Y.Opens} (γ : sub P W)
 /-- **The algebra of denominators is integral over the sections of the base.** It is generated
 by the sections over `W`, which are in the image, and the multiples of the generators of the
 presentation by denominators, which are integral. -/
-lemma isIntegral_sub {W : Y.Opens} (γ : sub P W) : IsIntegral Γ(Y, W) γ := by
+lemma isIntegral_sub {W : Y.Opens} (γ : sub P W) : _root_.IsIntegral Γ(Y, W) γ := by
   classical
   obtain ⟨u, ρ, hρ, hγ⟩ := γ.property
   rw [← mem_integralClosure_iff]
@@ -398,7 +398,7 @@ lemma isIntegral_sub {W : Y.Opens} (γ : sub P W) : IsIntegral Γ(Y, W) γ := by
 density of `Ω` in a reduced `Y` is used: a section over `W` is determined by its restriction to
 `W ⊓ Ω`, and that restriction is recovered from its image in the base change by any linear
 functional on `S` sending `1` to `1`. -/
-lemma injective_toAmb [IsReduced Y] (hΩ : Dense (Ω : Set Y)) (W : Y.Opens)
+lemma injective_toAmb [AlgebraicGeometry.IsReduced Y] (hΩ : Dense (Ω : Set Y)) (W : Y.Opens)
     (φ : S →ₗ[Γ(Y, Ω)] Γ(Y, Ω)) (hφ : φ 1 = 1) : Function.Injective (toAmb Ω S W) := by
   have hdense : (W : Set Y) ⊆ closure ((W ⊓ Ω : Y.Opens) : Set Y) := by
     intro x hx
@@ -419,7 +419,7 @@ lemma injective_toAmb [IsReduced Y] (hΩ : Dense (Ω : Set Y)) (W : Y.Opens)
 
 /-- The structure morphism into the algebra of denominators is injective, for `Ω` dense in a
 reduced `Y`. -/
-lemma injective_toSub [IsReduced Y] (hΩ : Dense (Ω : Set Y)) (W : Y.Opens)
+lemma injective_toSub [AlgebraicGeometry.IsReduced Y] (hΩ : Dense (Ω : Set Y)) (W : Y.Opens)
     (φ : S →ₗ[Γ(Y, Ω)] Γ(Y, Ω)) (hφ : φ 1 = 1) : Function.Injective (toSub P W) :=
   fun _ _ huv => injective_toAmb hΩ W φ hφ (congrArg Subtype.val huv)
 

@@ -61,9 +61,10 @@ constructed here varies the morphism of ring sheaves as well, hence the suffix `
 * [Stacks Project, Tag 09CX](https://stacks.math.columbia.edu/tag/09CX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u w m
 
@@ -392,7 +393,7 @@ remaining clause of the tag, compatibility with the short exact sequences of Tag
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w m
 
@@ -465,3 +466,5 @@ theorem principalPartsMapOfSquare_comp
         ((uF.val.app X).hom s)).symm
 
 end AlgebraicGeometry.SheafOfModules
+end
+end Stacks

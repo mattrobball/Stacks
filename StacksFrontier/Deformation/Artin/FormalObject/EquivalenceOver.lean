@@ -31,17 +31,18 @@ universes, which is the situation of the small model of an algebraic stack.
 * [Stacks Project, Tag 07X7](https://stacks.math.columbia.edu/tag/07X7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w'
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
-  {F' : Type v'} [Category.{w'} F'] {q : F' ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+  {F' : Type v'} [Category.{w'} F'] {q : F' ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 namespace FormalObject
 
@@ -100,8 +101,8 @@ def unitIsoMapOver (E : StacksRepresentableCFG.EquivalenceOver p q) (ξ : Formal
 /-- **Effectiveness descends along an equivalence over the site.** If the image of a formal
 object `ξ` of `p` along an equivalence over the big fppf site is effective (Stacks 07X7), then
 `ξ` is effective. The two total categories may have hom types in different universes. -/
-theorem isEffective_of_isEffective_mapOver (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids) (E : StacksRepresentableCFG.EquivalenceOver p q)
+theorem isEffective_of_isEffective_mapOver (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (E : StacksRepresentableCFG.EquivalenceOver p q)
     (ξ : FormalObject B S hS p)
     (heff : IsEffective B S hS q hq (ξ.mapOver E.hom)) :
     IsEffective B S hS p hp ξ := by
@@ -115,3 +116,4 @@ end FormalObject
 end Deformation.Artin
 
 end
+end Stacks

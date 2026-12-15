@@ -12,7 +12,8 @@ equivalence `Deformation.tangentSpaceEquivSelfExt` (Stacks 0DVT).
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Deformation
 
 attribute [local instance] HasDerivedCategory.standard
@@ -712,3 +713,4 @@ public noncomputable def tangentSpaceEquivSelfExt
     exact tangentSelfExt_classOf V ρ₀ hpre.cofibered x M f g hfg hexact hx
 
 end Deformation
+end Stacks

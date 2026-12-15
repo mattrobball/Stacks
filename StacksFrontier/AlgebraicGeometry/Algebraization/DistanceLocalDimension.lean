@@ -52,7 +52,7 @@ private theorem topCodim_le_coheight_Iic {X : Type u} [TopologicalSpace X]
 closures, to the irreducible closed subsets contained in the closure of `y`. -/
 private def closurePointOrderIso (Y : Scheme.{u}) (y : Y) :
     {x : Y // x ∈ closure ({y} : Set Y)} ≃o
-      {C : IrreducibleCloseds Y // C ≤ IrreducibleCloseds.closureSingleton y} := by
+      {C : IrreducibleCloseds Y // C ≤ TopologicalSpace.IrreducibleCloseds.closureSingleton y} := by
   classical
   let e := irreducibleSetEquivPoints (α := Y)
   refine
@@ -73,13 +73,13 @@ private def closurePointOrderIso (Y : Scheme.{u}) (y : Y) :
 closure of `y` at any specialization `z` lying in `Z`. -/
 @[stacks 0EIY "le_local_dimension"]
 public theorem distanceFunction_le_closureLocalDimension
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y)
     (y z : Y) (hzy : z ∈ closure {y}) (hzZ : z ∈ (Z : Set Y)) :
     (distanceFunction Y Z y : WithBot ℕ∞) ≤
       Order.coheight (⟨z, hzy⟩ : (closure {y} : Set Y)) := by
   classical
-  let V := IrreducibleCloseds.closureSingleton z
-  let W := IrreducibleCloseds.closureSingleton y
+  let V := TopologicalSpace.IrreducibleCloseds.closureSingleton z
+  let W := TopologicalSpace.IrreducibleCloseds.closureSingleton y
   have hVW : V ≤ W := by
     exact isClosed_closure.mem_iff_closure_subset.1 hzy
   let s : DistanceSystem Y Z y :=

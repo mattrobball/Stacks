@@ -298,7 +298,7 @@ theorem isTrivial_infinityModule :
   exact isTrivial_pullback_divisorSheaf_lineInfinityDivisor S
 
 /-- The open `b⁻¹(𝐀¹_X) ⊆ W`. -/
-abbrev chartOpen : Scheme.{u} := pullback b (projectiveLineAffineChart f)
+abbrev chartOpen : Scheme.{u} := Limits.pullback b (projectiveLineAffineChart f)
 
 /-- The inclusion `b⁻¹(𝐀¹_X) ⟶ W`. -/
 abbrev chartInclusion : chartOpen f b ⟶ W := pullback.fst b (projectiveLineAffineChart f)

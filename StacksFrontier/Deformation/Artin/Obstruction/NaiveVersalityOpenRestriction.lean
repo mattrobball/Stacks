@@ -43,9 +43,10 @@ and instance search does not unfold.
 * [Stacks Project, Tag 07XF](https://stacks.math.columbia.edu/tag/07XF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -77,8 +78,8 @@ public theorem range_subset_range_of_comp {W W' Z Y : Scheme.{u}} (h : W' ⟶ W)
 
 section Restriction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (CommRingCat.of Λ) ⟶ S)
   {U U' : Over S} {x x' : X}
   (hx : (p ⋙ Over.post B.inclusion).obj x = U)
@@ -94,7 +95,7 @@ public theorem comp_hom_eq_of_schemeMap_eq : j ≫ U.hom = U'.hom := by
   exact schemeMap_over (p ⋙ Over.post B.inclusion) hx' hx ρ
 
 /-- An arrow into `x` whose underlying morphism lands in the image of `j` lifts along `ρ`. -/
-private theorem exists_comp_eq_of_range_subset (hp : p.IsFiberedInGroupoids)
+private theorem exists_comp_eq_of_range_subset (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hj : IsOpenImmersion j) (hρ : schemeMap (p ⋙ Over.post B.inclusion) hx' hx ρ = j)
     {y : X} {Y : Over S} (hy : (p ⋙ Over.post B.inclusion).obj y = Y) (a : y ⟶ x)
     (hrange : Set.range (schemeMap _ hy hx a).base ⊆ Set.range j.base) :
@@ -238,8 +239,8 @@ end ChartAlgebra
 
 section VersalRestriction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {Λ : Type u} [CommRing Λ] (iΛ : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion iΛ]
   {U U' : Over S} {x x' : X}
   (hx : (p ⋙ Over.post B.inclusion).obj x = U)
@@ -303,3 +304,4 @@ end VersalRestriction
 end Deformation.Artin
 
 end
+end Stacks

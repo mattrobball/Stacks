@@ -83,7 +83,7 @@ structure WeakCapRule (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Scheme.
     chowGroup C (g ≫ sY) k → chowGroup C (pullback.fst f g ≫ sX) (k - p)
   /-- Cap product commutes with proper pushforward: Stacks 0B76 (1). -/
   proper_naturality : ∀ {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T)
-      [IsProper h] (h' : pullback f (h ≫ g) ⟶ pullback f g)
+      [IsProper h] (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
       (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
       (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ),
       letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -100,7 +100,7 @@ structure WeakCapRule (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Scheme.
   /-- Cap product commutes with flat pullback of fixed relative dimension: Stacks 0B76 (2). -/
   flat_naturality : ∀ {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (h : T' ⟶ T)
       [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
-      (h' : pullback f (h ≫ g) ⟶ pullback f g)
+      (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
       (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
       (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ),
       letI : LocallyOfFiniteType h' :=
@@ -124,18 +124,18 @@ structure WeakCapRule (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Scheme.
   gysin_naturality_of_isTrivial : ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g]
       (L : T.Modules)
       [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-      [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f g).sheaf.obj
-        (pullback f g).ringCatSheaf.property
+      [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f g).sheaf.obj
+        (Limits.pullback f g).ringCatSheaf.property
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)]
       (s : Γ(L, ⊤)) (k : ℤ),
       let D := Stacks.Divisors.zeroScheme T L s
       let L' := (Scheme.Modules.pullback (pullback.snd f g)).obj L
       let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s
-      let E := Stacks.Divisors.zeroScheme (pullback f g) L' s'
+      let E := Stacks.Divisors.zeroScheme (Limits.pullback f g) L' s'
       ∀ (_htriv : AlgebraicGeometry.SheafOfModules.IsTrivial D.subscheme.sheaf.obj
           D.subscheme.ringCatSheaf.property
           ((Scheme.Modules.pullback D.subschemeι).obj L))
-        (e : pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
+        (e : Limits.pullback f (D.subschemeι ≫ g) ≅ E.subscheme)
         (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap f g D.subschemeι)
         (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst f g ≫ sX) =
           pullback.fst f (D.subschemeι ≫ g) ≫ sX)

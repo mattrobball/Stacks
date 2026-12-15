@@ -55,13 +55,15 @@ This is axiom (3) of Stacks 0ERJ for the triple `(ℳ, 0, D' → Y')` whose sect
 * [Stacks Project, Tag 0EPT](https://stacks.math.columbia.edu/tag/0EPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -177,7 +179,7 @@ theorem BivariantClassCanonical.cap_chowGroupCanonicalProperPushforward
     (hY' : D.IsGood (g ≫ sY)) (hX' : D.IsGood (pullback.fst f g ≫ sX)) (h : Y'' ⟶ Y')
     {g₂ : Y'' ⟶ Y} (hg₂ : h ≫ g = g₂) (hY'' : D.IsGood (g₂ ≫ sY))
     (hX'' : D.IsGood (pullback.fst f g₂ ≫ sX)) (hh : IsProper D.site D.base D.base_mem h)
-    (h' : pullback f g₂ ⟶ pullback f g)
+    (h' : Limits.pullback f g₂ ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f g₂) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f g₂)
     (hh' : IsProper D.site D.base D.base_mem h') (k : ℤ)
@@ -403,3 +405,4 @@ end Bivariant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -546,15 +546,15 @@ theorem exists_isRegular_ideal_exceptionalIdeal_eq_span {X : Scheme.{u}}
     ∃ (V : (AlgebraicGeometry.blowUp I).Opens) (hV : IsAffineOpen V),
       (V : Set (AlgebraicGeometry.blowUp I)) = Set.range ((Proj.basicOpen
           ((AlgebraicGeometry.reesSituation I).sectionRingGrading (U : X.Opens))
-            (reesDegreeOne I U a).val).ι ≫
+            (AlgebraicGeometry.reesDegreeOne I U a).val).ι ≫
                 (AlgebraicGeometry.reesSituation I).relativeProjChart U) ∧
         ∃ g : Γ(AlgebraicGeometry.blowUp I, V), IsRegular g ∧
-          (exceptionalIdeal I).ideal ⟨V, hV⟩ = Ideal.span {g} := by
+          (AlgebraicGeometry.exceptionalIdeal I).ideal ⟨V, hV⟩ = Ideal.span {g} := by
   refine ⟨Stacks.BlowUpChartCover.chart I U a ''ᵁ ⊤,
     (isAffineOpen_top _).image_of_isOpenImmersion _, ?_, ?_⟩
   · rw [Scheme.Hom.image_top_eq_opensRange]
     exact Stacks.BlowUpChartCover.range_chart I U a
-  exact exists_isRegular_of_chart I (blowUpToBase I) (Stacks.BlowUpChartCover.chart I U a) U
+  exact exists_isRegular_of_chart I (AlgebraicGeometry.blowUpToBase I) (Stacks.BlowUpChartCover.chart I U a) U
       U.property
     (CommRingCat.ofHom (algebraMap Γ(X, (U : X.Opens)) _))
     (Stacks.BlowUpChartCover.chart_blowUpToBase I U a) (a : Γ(X, (U : X.Opens)))
@@ -573,16 +573,16 @@ Declared as an `instance`, as the tagged statement has it: the head is the ideal
 exceptional divisor, so instance search is not widened. -/
 @[stacks 02OS "exceptional_effective_cartier", ega "IV 19.4.1"]
 instance isEffectiveCartierDivisor_exceptionalIdeal {X : Scheme.{u}} (I : X.IdealSheafData) :
-    Stacks.Divisors.IsEffectiveCartierDivisor (exceptionalIdeal I) := by
+    Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.exceptionalIdeal I) := by
   refine Stacks.Divisors.isEffectiveCartierDivisor_of_forall_exists_affineOpen _ fun y ↦ ?_
   -- an affine open of the base containing the image of `y`
-  have hmem : blowUpToBase I y ∈ (⨆ U : X.affineOpens, (U : X.Opens)) := by
+  have hmem : AlgebraicGeometry.blowUpToBase I y ∈ (⨆ U : X.affineOpens, (U : X.Opens)) := by
     rw [iSup_affineOpens_eq_top]
     trivial
   obtain ⟨U, hyU⟩ := TopologicalSpace.Opens.mem_iSup.mp hmem
   -- `y` lies on the standard chart of some section of the ideal
-  have hy : y ∈ (blowUpToBase I ⁻¹ᵁ (U : X.Opens)).carrier := hyU
-  rw [← blownUpAffine_chart_cover I U] at hy
+  have hy : y ∈ (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ (U : X.Opens)).carrier := hyU
+  rw [← AlgebraicGeometry.blownUpAffine_chart_cover I U] at hy
   obtain ⟨a, hya⟩ := Set.mem_iUnion.mp hy
   obtain ⟨V, hV, hVrange, g, hgreg, hgspan⟩ :=
     exists_isRegular_ideal_exceptionalIdeal_eq_span I U a

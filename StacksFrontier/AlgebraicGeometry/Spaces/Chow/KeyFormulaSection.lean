@@ -43,13 +43,15 @@ generator `s_ξ` of Stacks 0EPR against which the ratio `s / s_ξ` is
 * [Stacks Project, Section 0EQU](https://stacks.math.columbia.edu/tag/0EQU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -208,7 +210,7 @@ end ClaimOne
 
 /-- The order of vanishing of an integer power of an invertible rational function is that
 multiple of its order of vanishing. -/
-theorem GenericFractionEmbedding.ord_zpow {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem GenericFractionEmbedding.ord_zpow {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hY : IsAlgebraicSpace B S hS Y}
     {hdec : IsDecentSpace B S hS Y} (E : GenericFractionEmbedding B S hS hY hdec)
     (g : (rationalFunctions B S hS hY)ˣ) (a : ℤ) : E.ord (g ^ a) = a • E.ord g := by
@@ -463,3 +465,4 @@ end Existence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

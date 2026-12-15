@@ -41,7 +41,8 @@ the two adjunctions.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
@@ -211,3 +212,4 @@ public noncomputable def smallZariskiPushforwardIso :
       Functor.leftUnitor (p ⋙ eS.functor)
 
 end AlgebraicGeometry
+end Stacks

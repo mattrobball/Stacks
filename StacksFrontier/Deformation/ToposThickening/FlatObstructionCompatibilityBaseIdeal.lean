@@ -72,10 +72,11 @@ map `f^*𝒥₂ ⟶ f^*𝒥₁` is the map `I₂ ⟶ I₁` of the upper row, whi
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe v u w v₂ u₂ vB uB wB vB' uB' wB' e
 
@@ -163,3 +164,4 @@ theorem MorphismOfFirstOrderThickenings.existenceObstructionClass_first_basePull
 end Deformation.ToposThickening
 
 end
+end Stacks

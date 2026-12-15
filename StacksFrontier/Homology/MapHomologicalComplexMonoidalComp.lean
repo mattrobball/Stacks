@@ -18,10 +18,12 @@ H.mapHomologicalComplex c` is monoidal, for the monoidal structures
 
 @[expose] public section
 
-open CategoryTheory Category Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory Category Limits MonoidalCategory
 open Functor.LaxMonoidal
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ C₂ C₃ : Type*} [Category* C₁] [Category* C₂] [Category* C₃]
   [MonoidalCategory C₁] [MonoidalCategory C₂] [MonoidalCategory C₃]
@@ -78,7 +80,7 @@ instance isMonoidal_mapHomologicalComplexCompIso_hom (e : F ⋙ G ≅ H)
     · subst hn
       rw [← cancel_mono (H.map (HomologicalComplex.singleObjXSelf c 0 (𝟙_ C₁)).hom)]
       simp only [comp_ε, HomologicalComplex.comp_f, mapHomologicalComplex_ε,
-        Functor.mapHomologicalComplex_map_f, mapHomologicalComplexCompIso_hom_app_f,
+        Functor.mapHomologicalComplex_map_f, Functor.mapHomologicalComplexCompIso_hom_app_f,
         Category.assoc]
       rw [← e.hom.naturality, mapHomologicalComplexUnitIso_hom_f_zero]
       simp only [Functor.comp_map, ← Functor.map_comp_assoc,
@@ -108,12 +110,13 @@ instance isMonoidal_mapHomologicalComplexCompIso_hom (e : F ⋙ G ≅ H)
     simp only [Functor.comp_obj, comp_μ, Category.assoc] at h₄
     simp only [Functor.mapHomologicalComplex_obj_X] at h₁
     simp only [comp_μ, HomologicalComplex.comp_f, mapHomologicalComplex_μ,
-      Functor.mapHomologicalComplex_map_f, mapHomologicalComplexCompIso_hom_app_f,
+      Functor.mapHomologicalComplex_map_f, Functor.mapHomologicalComplexCompIso_hom_app_f,
       Category.assoc, Functor.comp_obj, tensorHom_def, Functor.mapHomologicalComplex_obj_X]
     rw [reassoc_of% h₁, reassoc_of% h₂, h₃, reassoc_of% h₄,
       HomologicalComplex.Monoidal.ι_whiskerRight_assoc,
       HomologicalComplex.Monoidal.ι_whiskerLeft_assoc, h₅]
-    simp only [mapHomologicalComplexCompIso_hom_app_f, tensorHom_def, Category.assoc]
+    simp only [Functor.mapHomologicalComplexCompIso_hom_app_f, tensorHom_def, Category.assoc]
     rfl
 
 end CategoryTheory.Functor
+end Stacks

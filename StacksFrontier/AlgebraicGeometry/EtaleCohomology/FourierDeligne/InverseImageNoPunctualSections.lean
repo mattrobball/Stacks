@@ -91,7 +91,7 @@ theorem injective_etaleModuleRestrictionDirectImageAdj_unit_app {Y V : Scheme.{u
 restriction along `U ×_Y V ⟶ U`. -/
 theorem etaleModuleRestrictionDirectImageAdj_unit_app_hom_app_eq {Y V : Scheme.{u}} (jV : V ⟶ Y)
     [Etale jV] (H : EtaleModules.{u, 0} Λ Y) (U : Y.Etale) :
-    H.obj.map ((Scheme.Etale.smallEtaleComposeBaseChangeAdj jV).counit.app U).op =
+    H.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj jV).counit.app U).op =
       ((etaleModuleRestrictionDirectImageAdj.{u, 0} Λ jV).unit.app H).hom.app (op U) :=
   rfl
 
@@ -119,7 +119,7 @@ theorem nonempty_smallEtaleBaseChange_obj_left {Y V : Scheme.{u}} (jV : V ⟶ Y)
 normal scheme `Y` with `j⁻¹ H` locally constant and no sections supported off the nonempty open
 `j : V ⟶ Y`: the set of points of an étale `W ⟶ Y` near which a section `h` over `W` vanishes is
 closed (it is open by definition). -/
-theorem isClosed_etaleModule_zeroLocus {Y V : Scheme.{u}} [IsIntegral Y] [IsNormal Y]
+theorem isClosed_etaleModule_zeroLocus {Y V : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (jV : V ⟶ Y) [IsOpenImmersion jV] [Nonempty V] (Q : ModuleCat.{u + 1} Λ → Prop)
     (H : EtaleModules.{u, 0} Λ Y)
     (hloc : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology Q
@@ -152,7 +152,7 @@ theorem isClosed_etaleModule_zeroLocus {Y V : Scheme.{u}} [IsIntegral Y] [IsNorm
   have : Nonempty W''.left :=
     ⟨(Scheme.Pullback.exists_preimage_pullback (f := i) (g := q.left) z₀ w' hw'.symm).choose⟩
   let B := smallEtaleBaseChange jV
-  let ε := (Scheme.Etale.smallEtaleComposeBaseChangeAdj jV).counit
+  let ε := (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj jV).counit
   let M' := (etaleModuleRestriction.{u, 0} Λ jV).obj H
   have hM' : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology Q M' :=
     isLocallyConstantWith_of_iso Λ Q ((etaleModuleInverseImageRestrictionIso.{u, 0} Λ jV).app H)
@@ -167,7 +167,7 @@ theorem isClosed_etaleModule_zeroLocus {Y V : Scheme.{u}} [IsIntegral Y] [IsNorm
       exact (pullback.fst (i ≫ W.hom) jV).isOpenEmbedding.irreducibleSpace
     infer_instance
   have hs₀ : M'.obj.map (B.map q₀).op (H.obj.map (ε.app W₀).op h₀) = 0 := by
-    change H.obj.map ((Scheme.Etale.smallEtaleCompose jV).map (B.map q₀)).op
+    change H.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose jV).map (B.map q₀)).op
       (H.obj.map (ε.app W₀).op h₀) = 0
     exact map_map_eq_zero_of_comp_eq H.obj (ε.naturality q₀) h₀W''
   exact ⟨W₀, r, hwZ, injective_etaleModuleRestrictionDirectImageAdj_unit_app Λ jV H hη W₀
@@ -191,7 +191,7 @@ theorem mono_etaleModuleInverseImageAdj_unit_app_of_injective {X V : Scheme.{u}}
 /-- Under the hypotheses of `mono_etaleModuleInverseImageAdj_unit_app_inverseImage`, restriction of
 sections of `f⁻¹ H` along `U ×_X V_X ⟶ U` is injective. -/
 theorem injective_etaleModuleRestrictionDirectImageAdj_unit_app_inverseImage {X Y V : Scheme.{u}}
-    [IsIntegral Y] [IsNormal Y] (jV : V ⟶ Y) [IsOpenImmersion jV] [Nonempty V]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] (jV : V ⟶ Y) [IsOpenImmersion jV] [Nonempty V]
     (Q : ModuleCat.{u + 1} Λ → Prop) (H : EtaleModules.{u, 0} Λ Y)
     (hloc : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology Q
       ((etaleModuleInverseImage.{u, 0} Λ jV).obj H))
@@ -205,7 +205,7 @@ theorem injective_etaleModuleRestrictionDirectImageAdj_unit_app_inverseImage {X 
   let F := (etaleModuleForgetAb.{u, 0} Λ Y).obj H
   let Ψ : (smallEtalePullbackAb f).obj F ≅ (etaleModuleForgetAb.{u, 0} Λ X).obj G :=
     (smallEtalePullbackAbConstructionIso f).app F ≪≫ (etaleModuleForgetInverseImageIso Λ f).app H
-  let ε := (Scheme.Etale.smallEtaleComposeBaseChangeAdj i).counit
+  let ε := (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj i).counit
   let G' := (etaleModuleForgetAb.{u, 0} Λ X).obj G
   have hres' : ∀ t : ToType (G'.obj.obj (op U)), G'.obj.map (ε.app U).op t = 0 → t = 0 := by
     intro t ht
@@ -219,10 +219,10 @@ theorem injective_etaleModuleRestrictionDirectImageAdj_unit_app_inverseImage {X 
         (fun W h => isClosed_etaleModule_zeroLocus Λ jV Q H hloc hη W h)
         ⟨Set.range i, i.isOpenEmbedding.isOpen_range⟩ hd U t' fun U' c hc => ?_
       have : Etale U'.hom := U'.prop
-      let ℓ : U'.left ⟶ pullback jV f := IsOpenImmersion.lift i U'.hom hc
+      let ℓ : U'.left ⟶ Limits.pullback jV f := IsOpenImmersion.lift i U'.hom hc
       have hℓ : ℓ ≫ i = U'.hom := IsOpenImmersion.lift_fac i U'.hom hc
       have hcU : c.left ≫ U.hom = ℓ ≫ i := (MorphismProperty.Over.w c).trans hℓ.symm
-      let c' : U' ⟶ (Scheme.Etale.smallEtaleCompose i).obj ((smallEtaleBaseChange i).obj U) :=
+      let c' : U' ⟶ (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose i).obj ((smallEtaleBaseChange i).obj U) :=
         MorphismProperty.Over.homMk (pullback.lift c.left ℓ hcU) (by
           change pullback.lift c.left ℓ hcU ≫ pullback.snd U.hom i ≫ i = U'.hom
           rw [← Category.assoc, pullback.lift_snd, hℓ]) trivial
@@ -245,7 +245,7 @@ preimage.** Let `Y` be integral and normal, `j : V ⟶ Y` a nonempty open, `H` a
 `f : X ⟶ Y` any morphism such that `V_X = V ×_Y X` is dense in `X`. Then the unit
 `f⁻¹ H ⟶ j'_* j'⁻¹ f⁻¹ H` along `j' : V_X ⟶ X` is a monomorphism. -/
 theorem mono_etaleModuleInverseImageAdj_unit_app_inverseImage {X Y V : Scheme.{u}}
-    [IsIntegral Y] [IsNormal Y] (jV : V ⟶ Y) [IsOpenImmersion jV] [Nonempty V]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] (jV : V ⟶ Y) [IsOpenImmersion jV] [Nonempty V]
     (Q : ModuleCat.{u + 1} Λ → Prop) (H : EtaleModules.{u, 0} Λ Y)
     (hloc : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology Q
       ((etaleModuleInverseImage.{u, 0} Λ jV).obj H))

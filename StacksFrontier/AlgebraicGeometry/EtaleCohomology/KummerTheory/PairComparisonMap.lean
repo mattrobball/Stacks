@@ -49,16 +49,18 @@ the tag's constituents, not the tag.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Cohomology.Torsors (torsorSetoid torsorIsoClassesEquivH1)
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
 
 -- The two sheafification retypings that `AlgebraicGeometry.trivializationTorsor` needs at the
 -- `(schemeFunctionsRingedSite _ _ _).J` spelling are declared `local` in
@@ -119,3 +121,4 @@ public theorem basePairCohomologyClass_pairClass
 end AlgebraicGeometry
 
 end
+end Stacks

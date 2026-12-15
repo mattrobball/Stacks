@@ -114,19 +114,19 @@ variable {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
 /-- **Exterior powers commute with extension of scalars**, as a linear equivalence
 `B ⊗_A ⋀ⁿ_A N ≃ ⋀ⁿ_B (B ⊗_A N)` of the objects of `ModuleCat B`. This is
 `exteriorPower.baseChangeEquiv` for the algebra structure `f.toAlgebra`. -/
-def extendScalarsEquiv (N : ModuleCat.{u} A) (n : ℕ) :
+def _root_.Stacks.ModuleCat.exteriorPower.extendScalarsEquiv (N : ModuleCat.{u} A) (n : ℕ) :
     (extendScalars f).obj ((functor A n).obj N) ≃ₗ[B]
       (functor B n).obj ((extendScalars f).obj N) :=
   letI := f.toAlgebra
   let e : ∀ X : ModuleCat.{u} A, (extendScalars f).obj X ≃ₗ[B] B ⊗[A] X := fun _ =>
     LinearEquiv.refl B _
   ((e (ModuleCat.of A (⋀[A]^n N))).trans (_root_.exteriorPower.baseChangeEquiv A N B n)).trans
-    (_root_.exteriorPower.mapEquiv (e N).symm n)
+    (Stacks.exteriorPower.mapEquiv (e N).symm n)
 
 /-- The equivalence `extendScalarsEquiv` carries `b ⊗ (m₁ ∧ ⋯ ∧ mₙ)` to
 `b • ((1 ⊗ m₁) ∧ ⋯ ∧ (1 ⊗ mₙ))`. -/
-lemma extendScalarsEquiv_tmul_ιMulti (N : ModuleCat.{u} A) (n : ℕ) (b : B) (v : Fin n → N) :
-    extendScalarsEquiv f N n (b ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v) =
+lemma _root_.Stacks.ModuleCat.exteriorPower.extendScalarsEquiv_tmul_ιMulti (N : ModuleCat.{u} A) (n : ℕ) (b : B) (v : Fin n → N) :
+    Stacks.ModuleCat.exteriorPower.extendScalarsEquiv f N n (b ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v) =
       b • _root_.exteriorPower.ιMulti B n (M := (extendScalars f).obj N)
         fun i => (1 : B) ⊗ₜ[A, f] v i := by
   let _ : Algebra A B := f.toAlgebra
@@ -134,16 +134,16 @@ lemma extendScalarsEquiv_tmul_ιMulti (N : ModuleCat.{u} A) (n : ℕ) (b : B) (v
     LinearEquiv.refl B _
   have h : e (ModuleCat.of A (⋀[A]^n N)) (b ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v) =
       b ⊗ₜ[A] _root_.exteriorPower.ιMulti A n v := rfl
-  change _root_.exteriorPower.mapEquiv (e N).symm n
+  change Stacks.exteriorPower.mapEquiv (e N).symm n
     (_root_.exteriorPower.baseChangeEquiv A N B n (e (ModuleCat.of A (⋀[A]^n N))
       (b ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v))) = _
   rw [h, _root_.exteriorPower.baseChangeEquiv_tmul_ιMulti, map_smul,
-    _root_.exteriorPower.mapEquiv_apply, _root_.exteriorPower.map_apply_ιMulti]
+    Stacks.exteriorPower.mapEquiv_apply, _root_.exteriorPower.map_apply_ιMulti]
   rfl
 
 /-- Two morphisms out of `B ⊗_A ⋀ⁿ_A N` agree as soon as they agree on the elements
 `1 ⊗ (m₁ ∧ ⋯ ∧ mₙ)`. -/
-lemma extendScalars_hom_ext {N : ModuleCat.{u} A} {n : ℕ} {Z : ModuleCat.{u} B}
+lemma _root_.Stacks.ModuleCat.exteriorPower.extendScalars_hom_ext {N : ModuleCat.{u} A} {n : ℕ} {Z : ModuleCat.{u} B}
     {φ ψ : (extendScalars f).obj ((functor A n).obj N) ⟶ Z}
     (h : ∀ v : Fin n → N, φ.hom ((1 : B) ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v) =
       ψ.hom ((1 : B) ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v)) : φ = ψ := by
@@ -154,10 +154,10 @@ lemma extendScalars_hom_ext {N : ModuleCat.{u} A} {n : ℕ} {Z : ModuleCat.{u} B
 
 /-- **Exterior powers commute with extension of scalars**, naturally:
 `B ⊗_A ⋀ⁿ_A N ≅ ⋀ⁿ_B (B ⊗_A N)`. -/
-def extendScalarsIso (n : ℕ) :
+def _root_.Stacks.ModuleCat.exteriorPower.extendScalarsIso (n : ℕ) :
     functor A n ⋙ extendScalars f ≅ extendScalars f ⋙ functor B n :=
-  NatIso.ofComponents (fun N => (extendScalarsEquiv f N n).toModuleIso) fun {N N'} g => by
-    refine extendScalars_hom_ext f fun v => ?_
+  NatIso.ofComponents (fun N => (Stacks.ModuleCat.exteriorPower.extendScalarsEquiv f N n).toModuleIso) fun {N N'} g => by
+    refine Stacks.ModuleCat.exteriorPower.extendScalars_hom_ext f fun v => ?_
     have h1 : ((extendScalars f).map ((functor A n).map g)).hom
         ((1 : B) ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v) =
           (1 : B) ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n (g.hom ∘ v) :=
@@ -165,12 +165,12 @@ def extendScalarsIso (n : ℕ) :
         (congrArg _ (ModuleCat.exteriorPower.map_mk g v))
     have h2 : ∀ i, ((extendScalars f).map g).hom ((1 : B) ⊗ₜ[A, f] v i) =
         (1 : B) ⊗ₜ[A, f] g.hom (v i) := fun i => ExtendScalars.map_tmul f g 1 (v i)
-    have h3 := extendScalarsEquiv_tmul_ιMulti f N' n 1 (g.hom ∘ v)
-    have h4 := extendScalarsEquiv_tmul_ιMulti f N n 1 v
-    change extendScalarsEquiv f N' n (((extendScalars f).map ((functor A n).map g)).hom
+    have h3 := Stacks.ModuleCat.exteriorPower.extendScalarsEquiv_tmul_ιMulti f N' n 1 (g.hom ∘ v)
+    have h4 := Stacks.ModuleCat.exteriorPower.extendScalarsEquiv_tmul_ιMulti f N n 1 v
+    change Stacks.ModuleCat.exteriorPower.extendScalarsEquiv f N' n (((extendScalars f).map ((functor A n).map g)).hom
         ((1 : B) ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v)) =
       ((functor B n).map ((extendScalars f).map g)).hom
-        (extendScalarsEquiv f N n ((1 : B) ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v))
+        (Stacks.ModuleCat.exteriorPower.extendScalarsEquiv f N n ((1 : B) ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v))
     refine (congrArg _ h1).trans (h3.trans (Eq.trans ?_ (congrArg _ h4.symm)))
     exact (congrArg (fun x => (1 : B) • x) ((congrArg _ (funext h2)).symm.trans
       (ModuleCat.exteriorPower.map_mk ((extendScalars f).map g) _).symm)).trans
@@ -178,23 +178,23 @@ def extendScalarsIso (n : ℕ) :
 
 /-- The comparison `extendScalarsIso` carries `b ⊗ (m₁ ∧ ⋯ ∧ mₙ)` to
 `b • ((1 ⊗ m₁) ∧ ⋯ ∧ (1 ⊗ mₙ))`. -/
-lemma extendScalarsIso_hom_app_tmul_ιMulti (n : ℕ) (N : ModuleCat.{u} A) (b : B)
+lemma _root_.Stacks.ModuleCat.exteriorPower.extendScalarsIso_hom_app_tmul_ιMulti (n : ℕ) (N : ModuleCat.{u} A) (b : B)
     (v : Fin n → N) :
-    ((extendScalarsIso f n).hom.app N).hom (b ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v) =
+    ((Stacks.ModuleCat.exteriorPower.extendScalarsIso f n).hom.app N).hom (b ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v) =
       b • _root_.exteriorPower.ιMulti B n (M := (extendScalars f).obj N)
         fun i => (1 : B) ⊗ₜ[A, f] v i :=
-  extendScalarsEquiv_tmul_ιMulti f N n b v
+  Stacks.ModuleCat.exteriorPower.extendScalarsEquiv_tmul_ιMulti f N n b v
 
 /-- The comparison `extendScalarsIso` for the identity ring map is the identity, under the
 identifications `ModuleCat.extendScalarsId`. -/
-lemma extendScalarsId_hom_app_eq (n : ℕ) (N : ModuleCat.{u} A) :
+lemma _root_.Stacks.ModuleCat.exteriorPower.extendScalarsId_hom_app_eq (n : ℕ) (N : ModuleCat.{u} A) :
     (extendScalarsId A).hom.app ((functor A n).obj N) =
-      (extendScalarsIso (RingHom.id A) n).hom.app N ≫
+      (Stacks.ModuleCat.exteriorPower.extendScalarsIso (RingHom.id A) n).hom.app N ≫
         (functor A n).map ((extendScalarsId A).hom.app N) := by
-  refine extendScalars_hom_ext (RingHom.id A) fun v => ?_
+  refine Stacks.ModuleCat.exteriorPower.extendScalars_hom_ext (RingHom.id A) fun v => ?_
   have a := extendScalarsId_hom_app_one_tmul ((functor A n).obj N)
     (_root_.exteriorPower.ιMulti A n v)
-  have b := extendScalarsEquiv_tmul_ιMulti (RingHom.id A) N n 1 v
+  have b := Stacks.ModuleCat.exteriorPower.extendScalarsEquiv_tmul_ιMulti (RingHom.id A) N n 1 v
   have c := fun i => extendScalarsId_hom_app_one_tmul N (v i)
   have d := ModuleCat.exteriorPower.map_mk ((extendScalarsId A).hom.app N)
     (fun i => ((1 : A) ⊗ₜ[A, RingHom.id A] v i : (extendScalars (RingHom.id A)).obj N))
@@ -208,29 +208,29 @@ lemma extendScalarsId_hom_app_eq (n : ℕ) (N : ModuleCat.{u} A) :
 /-- **Transitivity of `extendScalarsIso`.** For ring maps `f : A → B` and `g : B → C`, the
 comparison for `g ∘ f` is the composite of the comparisons for `f` and `g`, under the
 identifications `ModuleCat.extendScalarsComp`. -/
-lemma extendScalarsComp_hom_app_comp {C : Type u} [CommRing C] (g : B →+* C) (n : ℕ)
+lemma _root_.Stacks.ModuleCat.exteriorPower.extendScalarsComp_hom_app_comp {C : Type u} [CommRing C] (g : B →+* C) (n : ℕ)
     (N : ModuleCat.{u} A) :
     (extendScalarsComp f g).hom.app ((functor A n).obj N) ≫
-        (extendScalars g).map ((extendScalarsIso f n).hom.app N) ≫
-          (extendScalarsIso g n).hom.app ((extendScalars f).obj N) =
-      (extendScalarsIso (g.comp f) n).hom.app N ≫
+        (extendScalars g).map ((Stacks.ModuleCat.exteriorPower.extendScalarsIso f n).hom.app N) ≫
+          (Stacks.ModuleCat.exteriorPower.extendScalarsIso g n).hom.app ((extendScalars f).obj N) =
+      (Stacks.ModuleCat.exteriorPower.extendScalarsIso (g.comp f) n).hom.app N ≫
         (functor C n).map ((extendScalarsComp f g).hom.app N) := by
-  refine extendScalars_hom_ext (g.comp f) fun v => ?_
+  refine Stacks.ModuleCat.exteriorPower.extendScalars_hom_ext (g.comp f) fun v => ?_
   let w : Fin n → (extendScalars f).obj N := fun i => (1 : B) ⊗ₜ[A, f] v i
   have a1 := extendScalarsComp_hom_app_one_tmul f g ((functor A n).obj N)
     (_root_.exteriorPower.ιMulti A n v)
-  have a2 := ExtendScalars.map_tmul g ((extendScalarsIso f n).hom.app N) 1
+  have a2 := ExtendScalars.map_tmul g ((Stacks.ModuleCat.exteriorPower.extendScalarsIso f n).hom.app N) 1
     ((1 : B) ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v)
-  have a2' := (extendScalarsIso_hom_app_tmul_ιMulti f n N 1 v).trans (one_smul _ _)
-  have a3 := extendScalarsIso_hom_app_tmul_ιMulti g n ((extendScalars f).obj N) 1 w
-  have b1 := extendScalarsIso_hom_app_tmul_ιMulti (g.comp f) n N 1 v
-  have s1 := ((congrArg ((extendScalars g).map ((extendScalarsIso f n).hom.app N)).hom a1).trans
+  have a2' := (Stacks.ModuleCat.exteriorPower.extendScalarsIso_hom_app_tmul_ιMulti f n N 1 v).trans (one_smul _ _)
+  have a3 := Stacks.ModuleCat.exteriorPower.extendScalarsIso_hom_app_tmul_ιMulti g n ((extendScalars f).obj N) 1 w
+  have b1 := Stacks.ModuleCat.exteriorPower.extendScalarsIso_hom_app_tmul_ιMulti (g.comp f) n N 1 v
+  have s1 := ((congrArg ((extendScalars g).map ((Stacks.ModuleCat.exteriorPower.extendScalarsIso f n).hom.app N)).hom a1).trans
     a2).trans (congrArg (fun z : (functor B n).obj ((extendScalars f).obj N) =>
       (1 : C) ⊗ₜ[B, g] z) a2')
   have b2 := fun i => extendScalarsComp_hom_app_one_tmul f g N (v i)
   have b3 := ModuleCat.exteriorPower.map_mk ((extendScalarsComp f g).hom.app N)
     (fun i => ((1 : C) ⊗ₜ[A, g.comp f] v i : (extendScalars (g.comp f)).obj N))
-  have s2 := (congrArg ((extendScalarsIso g n).hom.app ((extendScalars f).obj N)).hom s1).trans a3
+  have s2 := (congrArg ((Stacks.ModuleCat.exteriorPower.extendScalarsIso g n).hom.app ((extendScalars f).obj N)).hom s1).trans a3
   have s3 := congrArg ((functor C n).map ((extendScalarsComp f g).hom.app N)).hom b1
   refine s2.trans (Eq.trans ?_ s3.symm)
   refine Eq.trans ?_
@@ -244,7 +244,7 @@ end ModuleCat.exteriorPower
 /-- Extension of scalars preserves projective objects: it is left adjoint to restriction of
 scalars, which preserves epimorphisms. -/
 @[ega "III 6.3.8" "Projectivity clause"]
-instance ModuleCat.preservesProjectiveObjects_extendScalars {A B : Type u} [CommRing A]
+instance _root_.Stacks.ModuleCat.preservesProjectiveObjects_extendScalars {A B : Type u} [CommRing A]
     [CommRing B] (f : A →+* B) :
     (ModuleCat.extendScalars.{u, u, u} f).PreservesProjectiveObjects :=
   ⟨fun {P} hP => (ModuleCat.extendRestrictScalarsAdj f).map_projective P hP⟩
@@ -580,7 +580,7 @@ theorem quasiIso_mapπ_reduction (P : SimplicialProjectiveResolution M)
   let R := ModuleCat.restrictScalars.{u, u, u} (Ideal.Quotient.mk (Ideal.span {r}))
   let adj := ModuleCat.extendRestrictScalarsAdj.{u, u, u} (Ideal.Quotient.mk (Ideal.span {r}))
   let S := (reductionShortComplex₀ r P).map (alternatingFaceMapComplex _)
-  have hS : S.ShortExact := ShortComplex.ShortExact.map_alternatingFaceMapComplex_of_app fun n =>
+  have hS : S.ShortExact := CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex_of_app fun n =>
     shortExact_smul_unit_app r (P.obj _⦋n⦌) (isSMulRegular_of_projective hr (P.obj _⦋n⦌))
   have hK : ∀ j : ℕ, IsZero (S.X₁.homology (j + 1)) := isZero_homology_succ P
   have hmono : ∀ j : ℕ, Mono (HomologicalComplex.homologyMap S.f j) :=
@@ -604,7 +604,7 @@ theorem quasiIso_mapπ_reduction (P : SimplicialProjectiveResolution M)
       · rw [ShortComplex.moduleCat_exact_iff_range_eq_ker] at h ⊢
         have hd : (P.derivedComplex G).d 1 0 =
             G.map (((alternatingFaceMapComplex _).obj P.obj).d 1 0) := by
-          rw [derivedComplex_d_one_zero, alternatingFaceMapComplex_obj_d_one_zero, G.map_sub]
+          rw [derivedComplex_d_one_zero, AlgebraicTopology.alternatingFaceMapComplex_obj_d_one_zero, G.map_sub]
         change LinearMap.range ((P.derivedComplex G).d 1 0).hom = LinearMap.ker (G.map P.ε).hom
         rwa [hd]
       · have := adj.isLeftAdjoint
@@ -617,7 +617,7 @@ theorem quasiIso_mapπ_reduction (P : SimplicialProjectiveResolution M)
     rw [quasiIsoAt_iff_exactAt' _ _ (ChainComplex.exactAt_succ_single_obj _ j),
       HomologicalComplex.exactAt_iff_isZero_homology]
     have h₂ := (hX₃ j).of_iso (HomologicalComplex.homologyMapIso
-      (alternatingFaceMapComplexCompIso (P.obj ⋙ G) R) (j + 1)).symm
+      (AlgebraicTopology.alternatingFaceMapComplexCompIso (P.obj ⋙ G) R) (j + 1)).symm
     have h₃ := h₂.of_iso
       (HomologicalComplex.mapHomologyIso ((alternatingFaceMapComplex _).obj (P.obj ⋙ G)) R
         (j + 1)).symm
@@ -661,7 +661,7 @@ exact: degreewise, `⋀²Pₙ` is projective, hence `r`-regular, and
 theorem reductionShortComplex_shortExact (P : SimplicialProjectiveResolution M)
     (hr : r ∈ nonZeroDivisors A) (hM : IsSMulRegular M r) :
     ((reductionShortComplex P hr hM).map (alternatingFaceMapComplex _)).ShortExact :=
-  ShortComplex.ShortExact.map_alternatingFaceMapComplex_of_app fun n =>
+  CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex_of_app fun n =>
     shortExact_smul_exteriorPowerReduction_app r 2 (P.obj _⦋n⦌)
       (isSMulRegular_exteriorPower hr (P.obj _⦋n⦌) 2)
 
@@ -672,7 +672,7 @@ def reductionHomologyIso (P : SimplicialProjectiveResolution M) (hr : r ∈ nonZ
     ((alternatingFaceMapComplex _).obj (reductionShortComplex P hr hM).X₃).homology i ≅
       (ModuleCat.restrictScalars (Ideal.Quotient.mk (Ideal.span {r}))).obj
         (homology (P.reduce r hr hM) i) :=
-  HomologicalComplex.homologyMapIso (alternatingFaceMapComplexCompIso
+  HomologicalComplex.homologyMapIso (AlgebraicTopology.alternatingFaceMapComplexCompIso
     ((P.reduce r hr hM).obj ⋙ exteriorSquare (A ⧸ Ideal.span {r})) _) i ≪≫
       HomologicalComplex.mapHomologyIso (complex (P.reduce r hr hM)) _ i
 

@@ -27,13 +27,15 @@ induces a closed immersion on limits when it is a closed immersion at every stag
 * [Stacks Project, Tag 0CUH](https://stacks.math.columbia.edu/tag/0CUH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-theoretic intersections of families of closed subschemes -/
 
@@ -41,34 +43,34 @@ namespace AlgebraicGeometry
 immersion `w : W ⟶ A` that factors through every `v i` and through which every morphism to `A`
 factoring through all the `v i` factors. -/
 @[sga "3 VIII 6.4" "Final reduction step"]
-public theorem exists_closedSubschemeInter {A : Scheme.{u}} {ι : Type*} {V : ι → Scheme.{u}}
-    (v : ∀ i, V i ⟶ A) (hv : ∀ i, IsClosedImmersion (v i)) :
-    ∃ (W : Scheme.{u}) (w : W ⟶ A), IsClosedImmersion w ∧
+public theorem exists_closedSubschemeInter {A : AlgebraicGeometry.Scheme.{u}} {ι : Type*} {V : ι → AlgebraicGeometry.Scheme.{u}}
+    (v : ∀ i, V i ⟶ A) (hv : ∀ i, AlgebraicGeometry.IsClosedImmersion (v i)) :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (w : W ⟶ A), AlgebraicGeometry.IsClosedImmersion w ∧
       (∀ i, ∃ q : W ⟶ V i, q ≫ v i = w) ∧
-      (∀ (T : Scheme.{u}) (φ : T ⟶ A), (∀ i, ∃ ψ : T ⟶ V i, ψ ≫ v i = φ) →
+      (∀ (T : AlgebraicGeometry.Scheme.{u}) (φ : T ⟶ A), (∀ i, ∃ ψ : T ⟶ V i, ψ ≫ v i = φ) →
         ∃ χ : T ⟶ W, χ ≫ w = φ) := by
   refine ⟨(⨆ i, (v i).ker).subscheme, (⨆ i, (v i).ker).subschemeι, inferInstance, ?_, ?_⟩
   · intro i
-    refine ⟨IsClosedImmersion.lift (v i) (⨆ i, (v i).ker).subschemeι ?_,
-      IsClosedImmersion.lift_fac _ _ _⟩
-    rw [Scheme.IdealSheafData.ker_subschemeι]
+    refine ⟨AlgebraicGeometry.IsClosedImmersion.lift (v i) (⨆ i, (v i).ker).subschemeι ?_,
+      AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _⟩
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     exact le_iSup (fun i => (v i).ker) i
   · intro T φ h
-    refine ⟨IsClosedImmersion.lift (⨆ i, (v i).ker).subschemeι φ ?_,
-      IsClosedImmersion.lift_fac _ _ _⟩
-    rw [Scheme.IdealSheafData.ker_subschemeι]
+    refine ⟨AlgebraicGeometry.IsClosedImmersion.lift (⨆ i, (v i).ker).subschemeι φ ?_,
+      AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _⟩
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     refine iSup_le fun i => ?_
     obtain ⟨ψ, hψ⟩ := h i
-    exact hψ ▸ Scheme.Hom.le_ker_comp ψ (v i)
+    exact hψ ▸ AlgebraicGeometry.Scheme.Hom.le_ker_comp ψ (v i)
 
 /-- The scheme-theoretic intersection of a family of closed immersions into an object `a` of
 the big fppf site of `S` is again an object of that site. -/
-public theorem exists_siteClosedInter (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem exists_siteClosedInter (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (a : BigFppfOver B S hS) {ι : Type*} (Z : ι → BigFppfOver B S hS)
     (sn : ∀ i, Z i ⟶ a)
-    (hsn : ∀ i, IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (sn i))) :
+    (hsn : ∀ i, AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (sn i))) :
     ∃ (b : BigFppfOver B S hS) (sb : b ⟶ a),
-      IsClosedImmersion ((BigFppfOver.toScheme B S hS).map sb) ∧
+      AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map sb) ∧
       (∀ i, ∃ q : b ⟶ Z i, q ≫ sn i = sb) ∧
       (∀ (T : BigFppfOver B S hS) (φ : T ⟶ a), (∀ i, ∃ ψ : T ⟶ Z i, ψ ≫ sn i = φ) →
         ∃ χ : T ⟶ b, χ ≫ sb = φ) := by
@@ -109,7 +111,7 @@ namespace Space
 transition morphisms induces a closed immersion of their inverse limits. -/
 @[stacks 0CUH]
 theorem isClosedImmersion_limitMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     {X Y : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (η : X ⟶ Y)
@@ -124,7 +126,7 @@ theorem isClosedImmersion_limitMap
   have _ := @hXAffine
   have _ := @hYAffine
   have : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   apply MorphismProperty.relative.of_exists
@@ -217,3 +219,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

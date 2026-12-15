@@ -58,7 +58,8 @@ development of `NL` and is not needed here.
 * [The Stacks Project, Lemma 15.87.2 (0FUZ)](https://stacks.math.columbia.edu/tag/0FUZ)
 -/
 
-open CategoryTheory Limits TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Limits TensorProduct
 
 namespace NaiveCotangent
 
@@ -618,3 +619,4 @@ public theorem naiveCotangent_baseChange_truncGE_comparison_isIso
   · exact inferInstanceAs (Module.Flat S (ULift P.toExtension.CotangentSpace))
 
 end NaiveCotangent
+end Stacks

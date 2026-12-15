@@ -128,6 +128,7 @@ shape `max (u + 1) t`.
 * [Stacks Project, Tag 077V](https://stacks.math.columbia.edu/tag/077V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -135,15 +136,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.SmallEtale
+open _root_.Stacks.AlgebraicGeometry.Space.SmallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Quasi-coherence of `𝒪_F`-modules is closed under cokernels, on essential surjectivity of
@@ -167,8 +169,8 @@ It is the cokernel counterpart of
 canonical cokernel to the vertex of an arbitrary colimiting cokernel cofork, which is what the
 class asks about, along `CategoryTheory.Limits.IsColimit.coconePointUniqueUpToIso`. -/
 theorem isClosedUnderCokernels_quasicoherentSheaves_of_essSurj_of_h03DW
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
@@ -176,7 +178,7 @@ theorem isClosedUnderCokernels_quasicoherentSheaves_of_essSurj_of_h03DW
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W))) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -207,8 +209,8 @@ It discharges the hypothesis `hfc` of
 shape rather than only a filtered one. -/
 theorem isClosedUnderColimitsOfShape_quasicoherentSheaves_of_essSurj_of_h03DW (K : Type w)
     [Category.{w'} K] [HasCoproducts.{max w w'} (Modules.{u, u} B S hS F hF)]
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
@@ -216,7 +218,7 @@ theorem isClosedUnderColimitsOfShape_quasicoherentSheaves_of_essSurj_of_h03DW (K
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W))) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -241,8 +243,8 @@ source.  `HasCoproducts.{max w w'}` is an added hypothesis which the source does
 the implementation notes. -/
 theorem isQuasicoherent_colimit_of_essSurj_of_h03DW {K : Type w} [Category.{w'} K]
     [HasCoproducts.{max w w'} (Modules.{u, u} B S hS F hF)]
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
@@ -250,11 +252,11 @@ theorem isQuasicoherent_colimit_of_essSurj_of_h03DW {K : Type w} [Category.{w'} 
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)))
     (D : K ⥤ Modules.{u, u} B S hS F hF) [HasColimit D]
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
-    (Limits.colimit D).IsQuasicoherentOnSite :=
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
+    (SheafOfModules.IsQuasicoherentOnSite (Limits.colimit D)) :=
   haveI := isClosedUnderColimitsOfShape_quasicoherentSheaves_of_essSurj_of_h03DW B S hS F hF K
     hEss h03DW
   ObjectProperty.prop_colimit _ D hD
@@ -262,3 +264,4 @@ theorem isQuasicoherent_colimit_of_essSurj_of_h03DW {K : Type w} [Category.{w'} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

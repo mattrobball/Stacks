@@ -38,6 +38,7 @@ homogeneous morphisms.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe v u r
@@ -122,3 +123,4 @@ def endDGInclusion (C : DGCategory.{v, u} R) (K : C.Obj) :
     (endDGInclusion C K).map f = f := rfl
 
 end DGCategory
+end Stacks

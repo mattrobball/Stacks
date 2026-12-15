@@ -7,6 +7,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0518 "part 2"  Module.FinitePresentation
 add_to_stacks 0583 "part 1"
   instIsLocalizedModuleLinearMapIdLocalizationLocalizedModuleMapOfFinitePresentation
@@ -45,3 +46,4 @@ lemma Module.Finite.of_exact_left [Module.Finite R M2]
     Module.Finite R M1 := by
   have : Module.Finite R (LinearMap.ker g) := .of_fg (Module.FinitePresentation.fg_ker g hg)
   exact Module.Finite.equiv (kerEquivOfExact f g hfg hf).symm
+end Stacks

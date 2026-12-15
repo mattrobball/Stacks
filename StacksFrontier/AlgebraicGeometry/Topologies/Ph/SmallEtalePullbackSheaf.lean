@@ -64,13 +64,15 @@ Stacks 0GF1.
 * [Stacks Project, Tag 0DDW](https://stacks.math.columbia.edu/tag/0DDW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0DDW "the rule is the inverse image π_S⁻¹F on the big étale site"
   AlgebraicGeometry.etaleInverseImageSectionsIso
@@ -88,7 +90,7 @@ public theorem isIso_phToBigEtale_unit_app_iff (B : BigPHSite.{u}) (X : B.Scheme
       Presheaf.IsSheaf (B.topology.over X) G.obj :=
   Stacks.Sites.isIso_sheafAdjunctionContinuousId_unit_app_iff _ _ G
 
-variable (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) S hS) (Type (u + 1)))
 
 /-- **Stacks 0DDW, the Zariski half of the ph sheaf condition.** For a sheaf of sets `F` on the
@@ -110,7 +112,7 @@ public theorem smallEtaleInverseImage_isZariskiSheaf_ph :
     (bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc (phAssociatedBigEtaleSite B) S hS F)
   refine hfpqc.isSheafFor E.presieve₀ (Precoverage.generate_mem_toGrothendieck ?_)
   rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
-  exact Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hE
+  exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hE
 
 /-- The ph sheaf condition for `π_S⁻¹F` reduces to descent along the proper surjective
 morphisms of the big ph category over `S`: the Zariski half is
@@ -162,3 +164,4 @@ public theorem smallEtaleInverseImage_isIso_phToBigEtale_unit_app_of_properSurje
 end AlgebraicGeometry
 
 end
+end Stacks

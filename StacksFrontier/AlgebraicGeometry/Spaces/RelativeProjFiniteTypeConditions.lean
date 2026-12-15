@@ -84,13 +84,15 @@ closedness is Stacks 084H, fed the integrality of `𝒪_X ⟶ 𝒜₀` that fini
 * [Stacks Project, Tag 03ZM](https://stacks.math.columbia.edu/tag/03ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjSituation
 
@@ -247,3 +249,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

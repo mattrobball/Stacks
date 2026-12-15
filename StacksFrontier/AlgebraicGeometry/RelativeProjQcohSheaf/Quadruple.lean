@@ -212,7 +212,7 @@ private theorem inv_app_eq
 /-- **Strict equivalence of quadruples is an equivalence relation.** -/
 @[stacks 01NS "strict equivalence of quadruples"]
 theorem strictlyEquivalent_equivalence :
-    Equivalence (StrictlyEquivalent (f := f) (A := A) (d := d)) where
+    _root_.Equivalence (StrictlyEquivalent (f := f) (A := A) (d := d)) where
   refl P := ⟨Iso.refl P.L, Iso.refl (laurent P.L), by simp, by simp⟩
   symm := by
     rintro P Q ⟨β, γ, h1, hψ⟩
@@ -266,7 +266,7 @@ classes is fibred over the morphisms `T ⟶ S`, which is the morphism recorded b
 @[stacks 01NS "the set of strict equivalence classes of quadruples over a test scheme"]
 def Fd (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf S.toRingedSpace)) (d : ℤ)
     (T : Scheme.{u}) : Type (u + 1) :=
-  Σ f : T ⟶ S, Quotient (Quadruple.setoid f A d)
+  Σ f : T ⟶ S, _root_.Quotient (Quadruple.setoid f A d)
 
 /-- The class in `F_d(T)` of a quadruple over `f : T ⟶ S`. -/
 def Fd.mk {A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf S.toRingedSpace)} {d : ℤ}

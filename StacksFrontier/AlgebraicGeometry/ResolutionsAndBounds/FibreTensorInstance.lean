@@ -88,11 +88,13 @@ the stalk over that ring, which is the ring `stalkTensorComplexIso` is stated ov
 * [Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -101,7 +103,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-! ### The derived tensor product on the stalk rings -/
 
 /-- The canonical derived tensor product of [Stacks, Tag 0BYI] on `D(𝒪_{X ×_S Y, z})`. -/
-def fibreRingTensor {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+def fibreRingTensor {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (z : ↥(Limits.pullback f g)) :
     CochainComplex.DerivedTensor.DerivedTensorProduct
       ((Limits.pullback f g).presheaf.stalk z) :=
@@ -111,7 +113,7 @@ def fibreRingTensor {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **A quasi-coherent module placed in degree `0` has quasi-coherent cohomology sheaves**: the
 sheaf in degree `0` is the module itself, and the ones in the other degrees vanish. -/
-theorem isQuasicoherent_homology_singleFunctor_obj (W : Scheme.{u}) (M : W.Modules)
+theorem isQuasicoherent_homology_singleFunctor_obj (W : AlgebraicGeometry.Scheme.{u}) (M : W.Modules)
     (hM : M.IsQuasicoherent) (i : ℤ) :
     ((DerivedCategory.homologyFunctor W.Modules i).obj
       ((DerivedCategory.singleFunctor W.Modules 0).obj M)).IsQuasicoherent := by
@@ -129,7 +131,7 @@ theorem isQuasicoherent_homology_singleFunctor_obj (W : Scheme.{u}) (M : W.Modul
 representatives.** If `P` and `Q` are K-flat complexes whose classes in `D(𝒪_W)` are `A` and `B`,
 then the stalk at `w` of `H^i(A ⊗ᴸ_{𝒪_W} B)` is the `i`-th cohomology module of the complex of
 stalks of `Tot(P ⊗_{𝒪_W} Q)`. -/
-def stalkHomologyDerivedTensorIso (W : Scheme.{u}) (A B : DerivedCategory W.Modules) (i : ℤ)
+def stalkHomologyDerivedTensorIso (W : AlgebraicGeometry.Scheme.{u}) (A B : DerivedCategory W.Modules) (i : ℤ)
     (w : W) (P Q : Stacks.Duality.TensorComplex W)
     (hP : Stacks.Duality.KFlatComplex P) (hQ : Stacks.Duality.KFlatComplex Q)
     (eP : (DerivedCategory.Q.obj P : DerivedCategory W.Modules) ≅ A)
@@ -163,13 +165,13 @@ section Supported
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.PushforwardRestriction (CohomologySupportedOn)
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The stalk of the pullback of a module vanishes wherever the stalk of the module does**, the
 stalk of `f^*𝓕` at `x` being the base change of the stalk of `𝓕` at `f x` ([Stacks, Tag 0098]). -/
-theorem isZero_stalk_pullback_of_isZero_stalk {W : Scheme.{u}} (h : W ⟶ X) (F : X.Modules)
+theorem isZero_stalk_pullback_of_isZero_stalk {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ X) (F : X.Modules)
     (w : W) (hF : IsZero ((Scheme.Modules.stalkFunctor X (h.base w)).obj F)) :
-    IsZero ((Scheme.Modules.stalkFunctor W w).obj ((Scheme.Modules.pullback h).obj F)) :=
+    IsZero ((Scheme.Modules.stalkFunctor W w).obj ((AlgebraicGeometry.Scheme.Modules.pullback h).obj F)) :=
   (AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff _ w _).2
     (Stacks.Cohomology.ExtensionByZeroBaseChange.isZero_stalk_modulePullback_obj
       h.toLRSHom.toShHom F w
@@ -187,11 +189,11 @@ theorem cohomologySupportedOn_fourierMukaiTensor_singleFunctor_pullback
       ((Limits.pullback.fst f g).base ⁻¹' Z)
       ((fourierMukaiTensor f g E).obj
         ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
-          ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F))) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F))) := by
   intro i w hw
   let _stalkCommRing :=
     StacksDraft.StalkTensor.commRing_stalk_ringSheaf (Limits.pullback f g).sheaf w
-  set M := (Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F with hM
+  set M := (AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F with hM
   have hMw : IsZero ((Scheme.Modules.stalkFunctor (Limits.pullback f g) w).obj M) :=
     isZero_stalk_pullback_of_isZero_stalk (Limits.pullback.fst f g) F w
       ((Scheme.Modules.notMem_supp_iff_isZero_stalk F _).1 fun hmem => hw (hF hmem))
@@ -219,7 +221,7 @@ end Supported
 
 section Bundle
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The comparisons of [Stacks, Tag 0FZ9] for `X ×_S Y`, carried by the derived form of
 [Stacks, Tag 01CB] alone.** Given a derived tensor product on each stalk ring and the
@@ -267,12 +269,13 @@ def fibreTensorComparisonsOfIsEmpty [IsEmpty ↥X] : FibreTensorComparisons f g 
 
 /-- `AlgebraicGeometry.FibreTensorComparisons` is an inhabited type: the empty scheme over any
 base, with any second factor, carries the bundle. -/
-def fibreTensorComparisonsEmpty (S Y : Scheme.{u}) (g : Y ⟶ S) :
-    FibreTensorComparisons (Scheme.emptyTo S) g :=
-  fibreTensorComparisonsOfIsEmpty (Scheme.emptyTo S) g
+def fibreTensorComparisonsEmpty (S Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ S) :
+    FibreTensorComparisons (AlgebraicGeometry.Scheme.emptyTo S) g :=
+  fibreTensorComparisonsOfIsEmpty (AlgebraicGeometry.Scheme.emptyTo S) g
 
 end Bundle
 
 end AlgebraicGeometry
 
 end
+end Stacks

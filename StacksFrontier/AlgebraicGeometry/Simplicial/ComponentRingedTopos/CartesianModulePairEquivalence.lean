@@ -45,12 +45,13 @@ site, whose pair is `(ℱ, α)` by `CategoryTheory.SimplicialPseudoFamily.comm_o
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.cartesianModulePairFunctor_faithful
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open scoped Simplicial
 
 universe u
@@ -187,3 +188,4 @@ def cartesianModuleSheafEquivCartesianModulePair :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

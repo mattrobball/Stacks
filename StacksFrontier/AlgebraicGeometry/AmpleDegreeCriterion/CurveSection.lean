@@ -91,40 +91,42 @@ isomorphic, and the affineness transports by rewriting.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules (nonvanishingLocus nonvanishingOpen sectionsOfTop)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### The direct image of the structure sheaf of a closed subscheme -/
 
 /-- **The direct image of `𝒪_Z` along a closed immersion into a locally Noetherian scheme is
 coherent.** The source of a closed immersion is locally Noetherian, so its structure sheaf is
 coherent, and a closed immersion is finite. -/
-public theorem isCoherent_pushforward_unit [IsLocallyNoetherian X] {Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] :
-    _root_.SheafOfModules.IsCoherent
-      ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) :=
-  have _ : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
-  have _ : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf) :=
+public theorem isCoherent_pushforward_unit [AlgebraicGeometry.IsLocallyNoetherian X] {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] :
+    Root.SheafOfModules.IsCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) :=
+  have _ : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
+  have _ : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Z
   Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite i _
 
 /-- **A direct image along a closed immersion is supported inside the image of the immersion**,
 so the dimension of its support is at most that of the image. -/
-public theorem topologicalKrullDim_supp_pushforward_le {Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (G : Z.Modules) :
+public theorem topologicalKrullDim_supp_pushforward_le {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (G : Z.Modules) :
     topologicalKrullDim
-        (_root_.SheafOfModules.supp ((Scheme.Modules.pushforward i).obj G)) ≤
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)) ≤
       topologicalKrullDim (Set.range i.base) := by
-  refine _root_.topologicalKrullDim_le_of_subset ?_
+  refine topologicalKrullDim_le_of_subset ?_
   rw [supp_pushforward_of_isClosedImmersion]
   exact Set.image_subset_range _ _
 
@@ -136,25 +138,25 @@ public theorem topologicalKrullDim_supp_pushforward_le {Z : Scheme.{u}} (i : Z �
 This is `Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso` with its first
 argument the structure sheaf, followed by the left unit constraint of the tensor product on the
 source. -/
-public def pushforwardPullbackIsoTensorPushforwardUnit {Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (P : X.Modules) :
+public def pushforwardPullbackIsoTensorPushforwardUnit {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (P : X.Modules) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
-      (((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)))).obj (P)) ≅
-      (Scheme.Modules.pullback i ⋙ Scheme.Modules.pushforward i).obj P :=
+      (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)))).obj (P)) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback i ⋙ AlgebraicGeometry.Scheme.Modules.pushforward i).obj P :=
   Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso i
       (SheafOfModules.unit Z.ringCatSheaf) P ≪≫
-    (Scheme.Modules.pushforward i).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).mapIso
       (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor Z.presheaf Z.ringCatSheaf.property
-        ((Scheme.Modules.pullback i).obj P))
+        ((AlgebraicGeometry.Scheme.Modules.pullback i).obj P))
 
 /-- **`i_*i^*𝒫` is coherent for an invertible `𝒫`.** It is isomorphic to `(i_*𝒪_Z) ⊗ 𝒫`, and the
 tensor product of a coherent module with an invertible one is coherent. -/
-public theorem isCoherent_pushforward_pullback [IsLocallyNoetherian X] {Z : Scheme.{u}}
-    (i : Z ⟶ X) [IsClosedImmersion i] (P : X.Modules)
+public theorem isCoherent_pushforward_pullback [AlgebraicGeometry.IsLocallyNoetherian X] {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (P : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property P] :
-    _root_.SheafOfModules.IsCoherent
-      ((Scheme.Modules.pullback i ⋙ Scheme.Modules.pushforward i).obj P) :=
+    Root.SheafOfModules.IsCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pullback i ⋙ AlgebraicGeometry.Scheme.Modules.pushforward i).obj P) :=
   have _ := isCoherent_pushforward_unit i
   GroupoidScheme.isCoherent_of_iso (pushforwardPullbackIsoTensorPushforwardUnit i P)
     (SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X _ P)
@@ -168,25 +170,25 @@ The projection formula turns `i_*i^*𝒫` into `(i_*𝒪_Z) ⊗ 𝒫`; on a cohe
 zero-dimensional support the Euler characteristic is the dimension of the global sections
 ([Stacks, Tag 0AYT] (4)), and tensoring such a module by a finite locally free module of rank one
 multiplies its Euler characteristic by one ([Stacks, Tag 0AYT], "tensor_rank"). -/
-public theorem finrank_cohomologyOverField_zero_pushforward_pullback_eq [IsProper f]
-    [IsLocallyNoetherian X] {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
+public theorem finrank_cohomologyOverField_zero_pushforward_pullback_eq [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsLocallyNoetherian X] {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (hdim0 : topologicalKrullDim (Set.range i.base) ≤ 0) (P : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property P] :
     Module.finrank k (cohomologyOverField k f
-        ((Scheme.Modules.pullback i ⋙ Scheme.Modules.pushforward i).obj P) 0) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback i ⋙ AlgebraicGeometry.Scheme.Modules.pushforward i).obj P) 0) =
       Module.finrank k (cohomologyOverField k f
-        ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) 0) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) 0) := by
   have _ := isCoherent_pushforward_unit i
   have hsuppW := le_trans (topologicalKrullDim_supp_pushforward_le i
     (SheafOfModules.unit Z.ringCatSheaf)) hdim0
   have _ := Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X P
   obtain ⟨hWP, hchi⟩ := exists_eulerCharacteristic_tensorSheaf_eq_rank_mul k f
-    ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) hsuppW P 1
+    ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)) hsuppW P 1
   have hsuppWP := le_of_eq_of_le
     (congrArg (fun S : Set X => topologicalKrullDim S)
-      (_root_.SheafOfModules.supp_eq_of_iso (pushforwardPullbackIsoTensorPushforwardUnit i P)))
+      (SheafOfModules.supp_eq_of_iso (pushforwardPullbackIsoTensorPushforwardUnit i P)))
     (le_trans (topologicalKrullDim_supp_pushforward_le i
-      ((Scheme.Modules.pullback i).obj P)) hdim0)
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj P)) hdim0)
   refine (finrank_cohomologyOverField_eq_of_iso k f
     (pushforwardPullbackIsoTensorPushforwardUnit i P) 0).symm.trans
     (Nat.cast_injective (R := ℤ) ?_)
@@ -200,37 +202,37 @@ public theorem finrank_cohomologyOverField_zero_pushforward_pullback_eq [IsPrope
 
 /-- **The reduced closed subscheme on the complement of an open has that complement as image.** -/
 public theorem range_subschemeι_vanishingIdeal_compl (U : X.Opens) :
-    Set.range (Scheme.IdealSheafData.vanishingIdeal
+    Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨(↑U : Set X)ᶜ, U.isOpen.isClosed_compl⟩ : Closeds X)).subschemeι.base =
       (↑U : Set X)ᶜ := by
-  rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   rfl
 
 /-- **If `Γ(X, i_*i^*𝒫)` is smaller than `Γ(X, 𝒫)`, the unit `𝒫 ⟶ i_*i^*𝒫` kills a nonzero
 global section.** -/
-public theorem exists_ne_zero_unit_app_top_eq_zero [IsProper f] [IsLocallyNoetherian X]
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (P : X.Modules)
+public theorem exists_ne_zero_unit_app_top_eq_zero [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian X]
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (P : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property P]
     (hlt : Module.finrank k (cohomologyOverField k f
-        ((Scheme.Modules.pullback i ⋙ Scheme.Modules.pushforward i).obj P) 0) <
+        ((AlgebraicGeometry.Scheme.Modules.pullback i ⋙ AlgebraicGeometry.Scheme.Modules.pushforward i).obj P) 0) <
       Module.finrank k (cohomologyOverField k f P 0)) :
-    ∃ c : Γ(P, ⊤), c ≠ 0 ∧ (ConcreteCategory.hom (Scheme.Modules.Hom.app
-      ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app P) ⊤)) c = 0 := by
+    ∃ c : Γ(P, ⊤), c ≠ 0 ∧ (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app P) ⊤)) c = 0 := by
   have _ : FiniteDimensional k (cohomologyOverField k f
-      ((Scheme.Modules.pullback i ⋙ Scheme.Modules.pushforward i).obj P) 0) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback i ⋙ AlgebraicGeometry.Scheme.Modules.pushforward i).obj P) 0) :=
     forall_finiteDimensional_cohomologyOverField_of_isProper k f _
       (isCoherent_pushforward_pullback i P) 0
-  set u := (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app P
+  set u := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app P
   have hninj : ¬ Function.Injective (ModuleCat.Hom.hom (cohomologyOverFieldMap k f u 0)) :=
     fun hinj => absurd hlt (not_lt.mpr (LinearMap.finrank_le_finrank_of_injective hinj))
   obtain ⟨a₁, a₂, hA, hane⟩ := Function.not_injective_iff.mp hninj
   set c₁ := cohomologyOverFieldZeroEquivSections k f ((𝟭 X.Modules).obj P) a₁
   set c₂ := cohomologyOverFieldZeroEquivSections k f ((𝟭 X.Modules).obj P) a₂
-  have happ : (ConcreteCategory.hom (Scheme.Modules.Hom.app u ⊤)) c₁ =
-      (ConcreteCategory.hom (Scheme.Modules.Hom.app u ⊤)) c₂ :=
+  have happ : (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app u ⊤)) c₁ =
+      (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Modules.Hom.app u ⊤)) c₂ :=
     (cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap k f u a₁).symm.trans
       ((congrArg (cohomologyOverFieldZeroEquivSections k f
-        ((Scheme.Modules.pullback i ⋙ Scheme.Modules.pushforward i).obj P)) hA).trans
+        ((AlgebraicGeometry.Scheme.Modules.pullback i ⋙ AlgebraicGeometry.Scheme.Modules.pushforward i).obj P)) hA).trans
         (cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap k f u a₂))
   refine ⟨c₁ - c₂, sub_ne_zero.mpr fun h =>
     hane ((cohomologyOverFieldZeroEquivSections k f ((𝟭 X.Modules).obj P)).injective h), ?_⟩
@@ -238,12 +240,12 @@ public theorem exists_ne_zero_unit_app_top_eq_zero [IsProper f] [IsLocallyNoethe
 
 /-- **A nonzero global section of an invertible module on an integral scheme whose nonvanishing
 open lies in an affine open has nonempty nonvanishing locus and affine nonvanishing open.** -/
-public theorem nonempty_and_isAffineOpen_nonvanishingOpen_of_le [IsIntegral X] (P : X.Modules)
+public theorem nonempty_and_isAffineOpen_nonvanishingOpen_of_le [AlgebraicGeometry.IsIntegral X] (P : X.Modules)
     [hP : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property P] {U : X.Opens}
-    (hU : IsAffineOpen U) (c : Γ(P, ⊤)) (hc : c ≠ 0)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (c : Γ(P, ⊤)) (hc : c ≠ 0)
     (hsub : nonvanishingOpen (X := X.toRingedSpace) P (sectionsOfTop P c) ≤ U) :
     (∃ x : X, x ∈ nonvanishingLocus (X := X.toRingedSpace) P (sectionsOfTop P c)) ∧
-      IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace) P (sectionsOfTop P c)) := by
+      AlgebraicGeometry.IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace) P (sectionsOfTop P c)) := by
   refine ⟨@nonempty_nonvanishingLocus_of_eval_top_ne_zero X _ P hP _ fun hz =>
     hc ((Stacks.SheafOfModules.sectionsOfTop_eval_top (X := X.toRingedSpace) P c).symm.trans hz),
     ?_⟩
@@ -259,23 +261,23 @@ an invertible module of positive degree has a positive tensor power with a globa
 nonvanishing locus is nonempty and whose nonvanishing open is affine.
 
 Nothing is assumed: this inhabits `AlgebraicGeometry.HasAffinePowerOfDegreePos` outright. -/
-public theorem hasAffinePowerOfDegreePos_of_isCurve [IsCurve k f] [IsProper f]
+public theorem hasAffinePowerOfDegreePos_of_isCurve [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     HasAffinePowerOfDegreePos k f hdim L := by
   intro hdeg
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨x⟩ : Nonempty X := inferInstance
   obtain ⟨U, hUaff, hxU, -⟩ :=
     Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens (Opens.mem_top x)
   have hrange := range_subschemeι_vanishingIdeal_compl U
-  set I := Scheme.IdealSheafData.vanishingIdeal
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨(↑U : Set X)ᶜ, U.isOpen.isClosed_compl⟩ : TopologicalSpace.Closeds X)
   have hdim0 : topologicalKrullDim (Set.range I.subschemeι.base) ≤ 0 := by
     rw [hrange]
     exact topologicalKrullDim_le_zero_of_isClosed_of_ne_univ hdim _ U.isOpen.isClosed_compl
       (Set.compl_ne_univ.mpr ⟨x, hxU⟩)
-  set c₀ := Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward I.subschemeι).obj
+  set c₀ := Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward I.subschemeι).obj
     (SheafOfModules.unit (I.subscheme).ringCatSheaf)) 0)
   set a := Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0)
   set b := Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1)
@@ -310,3 +312,4 @@ public theorem hasAffinePowerOfDegreePos_of_isCurve [IsCurve k f] [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -82,14 +82,14 @@ variable {C : Type*} [Category C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   {Osharp : Sheaf J CommRingCat.{u}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
-  {F : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)}
+  {F : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The degree-zero identification of the exterior algebra inverts `r ↦ r • 1`: it carries the
 multiple `r • 1` of the algebra unit back to the scalar `r`. This is the companion of
 `exteriorPieceZeroIsoUnit_smul_one`, which goes the other way. -/
-theorem exteriorPieceZeroIsoUnit_hom_smul_one
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (U : Cᵒᵖ)
-    (r : (Sheaf.toRingCat J Osharp).obj.obj U) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorPieceZeroIsoUnit_hom_smul_one
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (U : Cᵒᵖ)
+    (r : (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :
     A.exteriorPieceZeroIsoUnit.hom.val.app U (r • A.exterior.one.eval U) = r := by
   rw [map_smul, A.exteriorPieceZeroIsoUnit_one U]
   exact mul_one r
@@ -108,29 +108,29 @@ algebra is free of rank one on the algebra unit, so a section is `r • 1` with 
 the degree-zero identification; pulling back a form is unital and semilinear over `f^♯`
 ([Stacks, Tag 01UV]), so `r • 1` goes to `f^♯ r • 1`; and the degree-zero identification
 downstairs carries that back to `f^♯ r`. -/
-theorem formsDirectImageComparison_zero {X Y S : Scheme.{u}} (f : Y ⟶ X) (π : X ⟶ S) :
-    formsDirectImageComparison f π 0 ≫
-        (Scheme.Modules.pushforward f).map (relativeDifferentialFormsZeroIso (f ≫ π)).hom =
-      (relativeDifferentialFormsZeroIso π).hom ≫
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison_zero {X Y S : Scheme.{u}} (f : Y ⟶ X) (π : X ⟶ S) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison f π 0 ≫
+        (Scheme.Modules.pushforward f).map (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (f ≫ π)).hom =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso π).hom ≫
         _root_.SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom := by
   have hcomm : f ≫ π = (f ≫ π) ≫ 𝟙 S := by simp
   refine Scheme.Modules.hom_ext _ _ fun U => ?_
   ext x
-  change (relativeDifferentialFormsZeroIso (f ≫ π)).hom.val.app (op (f ⁻¹ᵁ U))
-        (relativeDifferentialFormsPullback f π (f ≫ π) (𝟙 S) hcomm 0 U x) =
-      (f.app U).hom ((relativeDifferentialFormsZeroIso π).hom.val.app (op U) x)
+  change (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (f ≫ π)).hom.val.app (op (f ⁻¹ᵁ U))
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback f π (f ≫ π) (𝟙 S) hcomm 0 U x) =
+      (f.app U).hom ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso π).hom.val.app (op U) x)
   obtain ⟨r, hr⟩ : ∃ r : Γ(X, U),
-      (relativeDifferentialFormsZeroIso π).hom.val.app (op U) x = r := ⟨_, rfl⟩
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso π).hom.val.app (op U) x = r := ⟨_, rfl⟩
   have hpull := Eq.trans
-    (congrArg (relativeDifferentialFormsPullback f π (f ≫ π) (𝟙 S) hcomm 0 U)
-      ((deRhamAlgebras π).exteriorPieceZeroIsoUnit_smul_one (op U) x r hr).symm)
+    (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback f π (f ≫ π) (𝟙 S) hcomm 0 U)
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π).exteriorPieceZeroIsoUnit_smul_one (op U) x r hr).symm)
     (Eq.trans
-      (relativeDifferentialFormsPullback_smul f π (f ≫ π) (𝟙 S) hcomm 0 U r
-        ((relativeDifferentialFormsAlgebra π).one.eval (op U)))
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_smul f π (f ≫ π) (𝟙 S) hcomm 0 U r
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).one.eval (op U)))
       (congrArg (fun ω => (f.app U).hom r • ω)
-        (relativeDifferentialFormsPullback_one f π (f ≫ π) (𝟙 S) hcomm U)))
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one f π (f ≫ π) (𝟙 S) hcomm U)))
   rw [hr, hpull]
-  exact (deRhamAlgebras (f ≫ π)).exteriorPieceZeroIsoUnit_hom_smul_one (op (f ⁻¹ᵁ U)) _
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ π)).exteriorPieceZeroIsoUnit_hom_smul_one (op (f ⁻¹ᵁ U)) _
 
 /-- **In degree zero the comparison map on direct images of forms is an isomorphism as soon as
 `f^♯` is bijective on the sections over every affine open.** By
@@ -138,9 +138,9 @@ theorem formsDirectImageComparison_zero {X Y S : Scheme.{u}} (f : Y ⟶ X) (π :
 identifications, the canonical map `𝒪_X ⟶ f_*𝒪_Y`; a morphism of sheaves of modules bijective
 on the sections over every affine open is an isomorphism, the affine opens being a basis; and
 the two conjugating maps are isomorphisms. -/
-theorem isIso_formsDirectImageComparison_zero_of_bijective_app {X Y S : Scheme.{u}} (f : Y ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_zero_of_bijective_app {X Y S : Scheme.{u}} (f : Y ⟶ X)
     (π : X ⟶ S) (hf : ∀ V : X.affineOpens, Function.Bijective (f.app V.val)) :
-    IsIso (formsDirectImageComparison f π 0) := by
+    IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison f π 0) := by
   -- `isIso_of_affine_sections_bijective` concludes in the category `X.Modules`, while the
   -- right-hand side of `formsDirectImageComparison_zero` composes in
   -- `SheafOfModules X.ringCatSheaf`; the two category instances are equal only after unfolding
@@ -150,20 +150,20 @@ theorem isIso_formsDirectImageComparison_zero_of_bijective_app {X Y S : Scheme.{
       (_root_.SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) :=
     Stacks.Algebraization.isIso_of_affine_sections_bijective
       (_root_.SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) hf
-  have hzY : IsIso (relativeDifferentialFormsZeroIso (f ≫ π)).hom :=
-    Iso.isIso_hom (relativeDifferentialFormsZeroIso (f ≫ π))
-  have hzX : IsIso (relativeDifferentialFormsZeroIso π).hom :=
-    Iso.isIso_hom (relativeDifferentialFormsZeroIso π)
+  have hzY : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (f ≫ π)).hom :=
+    Iso.isIso_hom (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (f ≫ π))
+  have hzX : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso π).hom :=
+    Iso.isIso_hom (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso π)
   have hpush : IsIso ((Scheme.Modules.pushforward f).map
-      (relativeDifferentialFormsZeroIso (f ≫ π)).hom) :=
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (f ≫ π)).hom) :=
     Functor.map_isIso (Scheme.Modules.pushforward f)
-      (relativeDifferentialFormsZeroIso (f ≫ π)).hom
-  have hcomp : IsIso (formsDirectImageComparison f π 0 ≫
-      (Scheme.Modules.pushforward f).map (relativeDifferentialFormsZeroIso (f ≫ π)).hom) := by
-    rw [formsDirectImageComparison_zero f π]
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (f ≫ π)).hom
+  have hcomp : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison f π 0 ≫
+      (Scheme.Modules.pushforward f).map (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (f ≫ π)).hom) := by
+    rw [Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison_zero f π]
     exact IsIso.comp_isIso' hzX hunit
-  exact IsIso.of_isIso_comp_right (formsDirectImageComparison f π 0)
-    ((Scheme.Modules.pushforward f).map (relativeDifferentialFormsZeroIso (f ≫ π)).hom)
+  exact IsIso.of_isIso_comp_right (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison f π 0)
+    ((Scheme.Modules.pushforward f).map (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (f ≫ π)).hom)
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -209,7 +209,7 @@ a > 0 of clause (2) at n > 1, clause (1) at n > 1, and clause (3) in any case, a
 here"]
 theorem isIso_coordinateBundleFormsDirectImage_zero :
     IsIso (coordinateBundleFormsDirectImage R m n 0) :=
-  Scheme.Hom.isIso_formsDirectImageComparison_zero_of_bijective_app _ _ fun V =>
+  AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_zero_of_bijective_app _ _ fun V =>
     bijective_app_structureMorphism_projectiveSpaceOver (n - 1)
       (coordinateBlowupCentre R m) V.property
 

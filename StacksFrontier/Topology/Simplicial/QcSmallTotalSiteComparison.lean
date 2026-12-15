@@ -305,7 +305,7 @@ theorem qcSmallComparisonFunctor_representablyFlat :
 /-- The site in simplicial degree `n` of `(LC_qc/U)_total`, presented as in Section 09X8: the
 disjoint union of the slices over the components of `{U_n → X}`, of which there is one. -/
 abbrev qcSmallDegree (n : SimplexCategoryᵒᵖ) :=
-  SemiRepresentable.ComponentOver ((qcSmallSemiRep S X U a).obj n)
+  CategoryTheory.SemiRepresentable.ComponentOver ((qcSmallSemiRep S X U a).obj n)
 
 /-- The localized site `LC_qc/U_n` carried into simplicial degree `n` of the total site: an
 object `V → U_n` goes to its image in the small model, over `U_n` and `X`. -/
@@ -349,7 +349,7 @@ of the total site is cover-preserving. -/
 theorem qcSmallSigmaIncl_coverPreserving (n : SimplexCategoryᵒᵖ) :
     CoverPreserving ((S.qcSite.smallOverTopology X).over
         (((qcSmallSemiRep S X U a).obj n).obj PUnit.unit))
-      (SemiRepresentable.componentwiseTopology (S.qcSite.smallOverTopology X)
+      (CategoryTheory.SemiRepresentable.componentwiseTopology (S.qcSite.smallOverTopology X)
         ((qcSmallSemiRep S X U a).obj n))
       (CategoryTheory.Sigma.incl
         (C := fun i : ((qcSmallSemiRep S X U a).obj n).I =>
@@ -366,7 +366,7 @@ theorem qcSmallSigmaIncl_coverPreserving (n : SimplexCategoryᵒᵖ) :
 cover-preserving functor. -/
 theorem qcSmallDegreeFunctor_coverPreserving (n : SimplexCategoryᵒᵖ) :
     CoverPreserving (S.qcSite.grothendieckTopology.over (U.obj n))
-      (SemiRepresentable.componentwiseTopology (S.qcSite.smallOverTopology X)
+      (CategoryTheory.SemiRepresentable.componentwiseTopology (S.qcSite.smallOverTopology X)
         ((qcSmallSemiRep S X U a).obj n)) (qcSmallDegreeFunctor S X U a n) :=
   CoverPreserving.comp (hF := overPost_smallEquivalence_coverPreserving S (U.obj n))
     (hG := CoverPreserving.comp
@@ -379,7 +379,7 @@ theorem qcSmallDegreeFunctor_coverPreserving (n : SimplexCategoryᵒᵖ) :
 /-- A covering family of one simplicial degree, included into the total category, is a covering
 family of `(LC_qc/U)_total`. -/
 theorem qcSmallTotalIota_coverPreserving (n : SimplexCategoryᵒᵖ) :
-    CoverPreserving (SemiRepresentable.componentwiseTopology (S.qcSite.smallOverTopology X)
+    CoverPreserving (CategoryTheory.SemiRepresentable.componentwiseTopology (S.qcSite.smallOverTopology X)
         ((qcSmallSemiRep S X U a).obj n))
       (qcSmallTotalTopology S X U a) (Grothendieck.ι (slices (qcSmallSemiRep S X U a)) n) := by
   refine ⟨fun {P T} hT => ?_⟩

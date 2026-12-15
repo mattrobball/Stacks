@@ -62,9 +62,10 @@ morphism to injectivity of its base changes along the family.
 * [Stacks Project, Tag 02WH](https://stacks.math.columbia.edu/tag/02WH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -258,3 +259,4 @@ public instance universallyInjective_isLocalAtTarget_fppf :
 end AlgebraicGeometry
 
 end
+end Stacks

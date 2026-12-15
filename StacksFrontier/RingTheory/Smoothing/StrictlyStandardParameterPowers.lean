@@ -429,7 +429,7 @@ theorem smooth_parameterPowerAlgebra_localizationAway_coeff (k : Type u) (A : Ty
       = parameterPowerIdeal d N (fun j => algebraMap A (Localization.Away (a j₀)) (a j)) := by
     rw [parameterPowerIdeal_eq_span, Ideal.map_span, ← Set.range_comp,
       parameterPowerIdeal_eq_span]
-    exact congrArg Ideal.span (congrArg Set.range (funext hgen))
+    exact congrArg Ideal.span (congrArg Set.range (_root_.funext hgen))
   let e1 := IsLocalization.algEquiv
     (Submonoid.powers (algebraMap A (parameterPowerAlgebra A d N a) (a j₀)))
     (Localization.Away (algebraMap A (parameterPowerAlgebra A d N a) (a j₀)))

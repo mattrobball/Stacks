@@ -56,7 +56,8 @@ Tor-amplitude layer's own K-flat helpers, so the whole argument lives at a singl
 * [Stacks Project, Tag 0BYL](https://stacks.math.columbia.edu/tag/0BYL)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 namespace StacksDraft.TorAmplitude
 
@@ -88,14 +89,14 @@ quasi-isomorphisms. -/
 private theorem isZero_derivedTensor_iff_termwise_of_kFlat
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct R)
     (K : DerivedCategory (ModuleCat.{u} R)) (E : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hE : E.KFlat) (e : K ≅ DerivedCategory.Q.obj E) (M : ModuleCat.{u} R) (i : ℤ) :
+    (hE : (Stacks.CochainComplex.KFlat E)) (e : K ≅ DerivedCategory.Q.obj E) (M : ModuleCat.{u} R) (i : ℤ) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
         ((T.tensor.obj K).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M))) ↔
       IsZero ((StacksDraft.TorAmplitude.Termwise.tensorComplex E M).homology i) := by
   obtain ⟨P, m, π, hPLE, hPproj, hπ⟩ :=
     exists_projective_resolution ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M) 0
-  have hPKF : P.KFlat := kFlat_of_isStrictlyLE_projective P m hPproj
+  have hPKF : (Stacks.CochainComplex.KFlat P) := kFlat_of_isStrictlyLE_projective P m hPproj
   have : QuasiIso ((tensorLeft E).map π) := quasiIso_tensorLeft_map E hE π
   let eM : (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M ≅
       DerivedCategory.Q.obj ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M) :=
@@ -178,8 +179,8 @@ private theorem flat_opcycles_of_termwise_vanishing (E : CochainComplex (ModuleC
 K-flat: the kernel of the truncation map is bounded above with flat terms, hence K-flat by
 Stacks 064K, and K-flatness passes across the short exact sequence. -/
 private theorem kFlat_truncGE (E : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hE : E.KFlat) (a : ℤ) [∀ i, Module.Flat R (E.X i)]
-    [Module.Flat R (E.opcycles a)] : (E.truncGE a).KFlat := by
+    (hE : (Stacks.CochainComplex.KFlat E)) (a : ℤ) [∀ i, Module.Flat R (E.X i)]
+    [Module.Flat R (E.opcycles a)] : (Stacks.CochainComplex.KFlat (E.truncGE a)) := by
   have : Epi (E.πTruncGE a) := by
     dsimp [CochainComplex.πTruncGE]
     infer_instance
@@ -222,7 +223,7 @@ public theorem hasTorAmplitudeAbove_iff_exists_kFlat_flat_representative
           ((T.tensor.obj K).obj
             ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)))) ↔
       ∃ E : CochainComplex (ModuleCat.{u} R) ℤ,
-        E.KFlat ∧
+        (Stacks.CochainComplex.KFlat E) ∧
           (∀ n : ℤ, Module.Flat R (E.X n)) ∧
           E.IsStrictlyGE a ∧
           Nonempty (K ≅ DerivedCategory.Q.obj E) := by
@@ -231,7 +232,7 @@ public theorem hasTorAmplitudeAbove_iff_exists_kFlat_flat_representative
     obtain ⟨P, f, hPlarge, hflat, hf, -⟩ :=
       CochainComplex.KFlat.exists_kFlat_resolution.{u, u}
         (DerivedCategory.Q.objPreimage K)
-    have hP : P.KFlat := hPlarge
+    have hP : (Stacks.CochainComplex.KFlat P) := hPlarge
     have : ∀ i, Module.Flat R (P.X i) := hflat
     let e : K ≅ DerivedCategory.Q.obj P :=
       (DerivedCategory.Q.objObjPreimageIso K).symm ≪≫ (asIso (DerivedCategory.Q.map f)).symm
@@ -268,7 +269,7 @@ public theorem hasTorAmplitudeAbove_iff_exists_kFlat_flat_representative_canonic
           (((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R).tensor.obj K).obj
             ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)))) ↔
       ∃ E : CochainComplex (ModuleCat.{u} R) ℤ,
-        E.KFlat ∧
+        (Stacks.CochainComplex.KFlat E) ∧
           (∀ n : ℤ, Module.Flat R (E.X n)) ∧
           E.IsStrictlyGE a ∧
           Nonempty (K ≅ DerivedCategory.Q.obj E) :=
@@ -276,3 +277,4 @@ public theorem hasTorAmplitudeAbove_iff_exists_kFlat_flat_representative_canonic
     (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R) K a
 
 end StacksDraft.TorAmplitude
+end Stacks

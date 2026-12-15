@@ -52,11 +52,13 @@ of the punctured spectrum, which flat base change preserves.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.LerayLowDegree (abelianCohomology abelianPushforward abelianEdgeMap
   abelianEdgeMap_injective abelianSheafHasSheafify)
@@ -65,7 +67,7 @@ open Stacks.Cohomology.AbelianColimit (abSections H'functor nonempty_H'functor_i
 attribute [local instance] abelianSheafHasSheafify
 
 /-- The abelian sheaf underlying the structure sheaf of a scheme. -/
-abbrev structureAbelianSheaf (X : Scheme.{u}) :
+abbrev structureAbelianSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
   (sheafCompose (Opens.grothendieckTopology X)
     (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat)).obj X.sheaf
@@ -73,7 +75,7 @@ abbrev structureAbelianSheaf (X : Scheme.{u}) :
 /-- `H¹(X, 𝒪_X) = 0` in the `Sheaf.H` spelling is the vanishing of first right-derived global
 sections of the abelian structure sheaf, in which the Leray edge maps are stated. -/
 theorem isZeroFirstStructureSheafCohomology_iff_subsingleton_abelianCohomology
-    (X : Scheme.{u}) :
+    (X : AlgebraicGeometry.Scheme.{u}) :
     IsZeroFirstStructureSheafCohomology X ↔
       Subsingleton ((abelianCohomology.{u, u} X ⊤ 1).obj (structureAbelianSheaf X)) := by
   let : EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
@@ -89,13 +91,13 @@ theorem isZeroFirstStructureSheafCohomology_iff_subsingleton_abelianCohomology
 
 /-- The comparison map `𝒪_Y ⟶ g_*𝒪_Z` of a morphism of schemes, as a morphism of abelian
 sheaves. -/
-def structureAbelianSheafPushforwardMap {Z Y : Scheme.{u}} (g : Z ⟶ Y) :
+def structureAbelianSheafPushforwardMap {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y) :
     structureAbelianSheaf Y ⟶ (abelianPushforward.{u, u} g.base).obj (structureAbelianSheaf Z) :=
   ⟨Functor.whiskerRight g.c (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat)⟩
 
 /-- If the comparison map `𝒪_Y ⟶ g_*𝒪_Z` of `g : Z ⟶ Y` is an isomorphism of sheaves of rings,
 then it is an isomorphism of abelian sheaves. -/
-instance isIso_structureAbelianSheafPushforwardMap {Z Y : Scheme.{u}} (g : Z ⟶ Y)
+instance isIso_structureAbelianSheafPushforwardMap {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y)
     [IsIso g.c] : IsIso (structureAbelianSheafPushforwardMap g) := by
   have : IsIso ((sheafToPresheaf _ _).map (structureAbelianSheafPushforwardMap g)) := by
     change IsIso (Functor.whiskerRight g.c _)
@@ -105,7 +107,7 @@ instance isIso_structureAbelianSheafPushforwardMap {Z Y : Scheme.{u}} (g : Z ⟶
 /-- **The first conclusion of [Stacks, Tag 0AXF], its injective half, under `g_*𝒪_Z = 𝒪_Y`.**
 If the comparison map `𝒪_Y ⟶ g_*𝒪_Z` is an isomorphism then the Leray edge map embeds
 `H¹(Y, 𝒪_Y)` into `H¹(Z, 𝒪_Z)`, so the vanishing of the latter forces that of the former. -/
-theorem isZeroFirstStructureSheafCohomology_of_isIso_c {Z Y : Scheme.{u}} (g : Z ⟶ Y)
+theorem isZeroFirstStructureSheafCohomology_of_isIso_c {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y)
     [IsIso g.c] (hZ : IsZeroFirstStructureSheafCohomology Z) :
     IsZeroFirstStructureSheafCohomology Y := by
   rw [isZeroFirstStructureSheafCohomology_iff_subsingleton_abelianCohomology] at hZ ⊢
@@ -118,9 +120,9 @@ theorem isZeroFirstStructureSheafCohomology_of_isIso_c {Z Y : Scheme.{u}} (g : Z
 part (2) at the structure sheaf in degree one: if `S' ⟶ S` is a flat morphism of affine schemes
 and `X ⟶ S` is quasi-compact and separated, then `H¹(X, 𝒪_X) = 0` forces
 `H¹(X ×_S S', 𝒪) = 0`, the latter being `H¹(X, 𝒪_X) ⊗_{Γ(S)} Γ(S')`. -/
-theorem isZeroFirstStructureSheafCohomology_of_isPullback {X Z S S' : Scheme.{u}}
+theorem isZeroFirstStructureSheafCohomology_of_isPullback {X Z S S' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ S} {b : Z ⟶ S'} {g : S' ⟶ S} {c : Z ⟶ X} (H : IsPullback c b f g)
-    [IsAffine S] [IsAffine S'] [Flat g] [QuasiCompact f] [IsSeparated f]
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S'] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f]
     (hX : IsZeroFirstStructureSheafCohomology X) :
     IsZeroFirstStructureSheafCohomology Z := by
   rw [isZeroFirstStructureSheafCohomology_iff_isZero_rightDerived] at hX ⊢
@@ -130,11 +132,11 @@ theorem isZeroFirstStructureSheafCohomology_of_isPullback {X Z S S' : Scheme.{u}
   have h₂ := ((Stacks.AlgebraicGeometry.SectionsBaseChange.baseExtendScalars g).map_isZero
     ((Stacks.AlgebraicGeometry.SectionsBaseChange.baseRestrictScalars f).map_isZero hX)).of_iso
     e.symm
-  have h₃ : IsZero (((SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).rightDerived
-      1).obj ((Scheme.Modules.pullback c).obj (SheafOfModules.unit X.ringCatSheaf))) := by
+  have h₃ : IsZero (((_root_.SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).rightDerived
+      1).obj ((AlgebraicGeometry.Scheme.Modules.pullback c).obj (SheafOfModules.unit X.ringCatSheaf))) := by
     rw [ModuleCat.isZero_iff_subsingleton] at h₂ ⊢
     exact h₂
-  exact h₃.of_iso (((SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).rightDerived
+  exact h₃.of_iso (((_root_.SheafOfModules.evaluation Z.ringCatSheaf (op (⊤ : Z.Opens))).rightDerived
     1).mapIso (Scheme.Modules.pullbackUnitIso c)).symm
 
 
@@ -142,15 +144,15 @@ theorem isZeroFirstStructureSheafCohomology_of_isPullback {X Z S S' : Scheme.{u}
 
 /-- **[Stacks, Tag 0AY8] for a proper birational morphism of integral schemes with normal
 target**: the comparison map `𝒪_Y ⟶ g_*𝒪_Z` is an isomorphism. -/
-theorem isIso_c_of_isBirational_of_isNormal {Z Y : Scheme.{u}} [IsIntegral Z] [IsIntegral Y]
-    [IsNormal Y] (g : Z ⟶ Y) [IsProper g] (hg : IsBirational g) : IsIso g.c := by
+theorem isIso_c_of_isBirational_of_isNormal {Z Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsIntegral Y]
+    [IsNormal Y] (g : Z ⟶ Y) [AlgebraicGeometry.IsProper g] (hg : IsBirational g) : IsIso g.c := by
   have hfib : IsIso (g.fiberToSpecResidueField (genericPoint Y)) :=
     isIso_fiberToSpecResidueField_genericPoint_of_isBirational g hg
   have hfibΓ : IsIso (g.fiberToSpecResidueField (genericPoint Y)).appTop := by
     have hc0 : IsIso (g.fiberToSpecResidueField (genericPoint Y)).c :=
-      PresheafedSpace.c_isIso_of_iso (g.fiberToSpecResidueField (genericPoint Y)).toPshHom
+      AlgebraicGeometry.PresheafedSpace.c_isIso_of_iso (g.fiberToSpecResidueField (genericPoint Y)).toPshHom
     exact NatIso.isIso_app_of_isIso _ (Opposite.op ⊤)
-  have hΓ : IsIso ((Scheme.ΓSpecIso (Y.residueField (genericPoint Y))).inv ≫
+  have hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField (genericPoint Y))).inv ≫
       (g.fiberToSpecResidueField (genericPoint Y)).appTop) := inferInstance
   have hgen : ∀ x : Z, x ∈ genericPoints Z → g x = genericPoint Y := by
     intro x hx
@@ -164,9 +166,9 @@ theorem isIso_c_of_isBirational_of_isNormal {Z Y : Scheme.{u}} [IsIntegral Z] [I
 isomorphism over the punctured spectrum.** -/
 theorem isIso_morphismRestrict_puncturedSpectrum_of_isModification (B : Type u) [CommRing B]
     [IsLocalRing B] [IsNoetherianRing B] [IsNormalDomain B] (hdim : ringKrullDim B = 2)
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of B)) (hq : IsModification q) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of B)) (hq : IsModification q) :
     IsIso (q ∣_ Stacks.puncturedSpectrum B) := by
-  have : IsProper q := hq.isProper
+  have : AlgebraicGeometry.IsProper q := hq.isProper
   have := finite_irreducibleComponents_fiber_closedPoint B q
   exact VanishingSituation.isIso_morphismRestrict_puncturedSpectrumOpen
     { A := B
@@ -183,11 +185,11 @@ local domain**: the strict transform of the modification along some admissible b
 punctured spectrum is an open subscheme of that blowup. -/
 theorem strictTransformOpenImmersion_of_isModification (B : Type u) [CommRing B]
     [IsLocalRing B] [IsNoetherianRing B] [IsNormalDomain B] (hdim : ringKrullDim B = 2)
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of B)) (hq : IsModification q) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of B)) (hq : IsModification q) :
     StrictTransformOpenImmersion q (Stacks.puncturedSpectrum B) := by
   have := isIso_morphismRestrict_puncturedSpectrum_of_isModification B hdim q hq
-  have : IsProper q := hq.isProper
-  have : NoetherianSpace (Spec (.of B)) := inferInstanceAs (NoetherianSpace (PrimeSpectrum B))
+  have : AlgebraicGeometry.IsProper q := hq.isProper
+  have : NoetherianSpace (AlgebraicGeometry.Spec (.of B)) := inferInstanceAs (NoetherianSpace (PrimeSpectrum B))
   exact strictTransformOpenImmersion_of_isIso_morphismRestrict q (Stacks.puncturedSpectrum B)
     (NoetherianSpace.isCompact _)
 
@@ -227,20 +229,20 @@ theorem completionVanishingDescends (A : Type u) [CommRing A] [IsLocalRing A]
   intro X Y Z f q c b g hXn hf hYn hq H hgq hX
   have hdim' : ringKrullDim (AdicCompletion (maximalIdeal A) A) = 2 :=
     IsLocalRing.ringKrullDim_adicCompletion_maximalIdeal.trans hdim
-  have : IsProper f := hf.isProper
-  have : IsProper q := hq.isProper
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsIntegral Y := hq.source_isIntegral
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsProper q := hq.isProper
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hq.source_isIntegral
   have : IsNormal Y := hYn
   have : Module.FaithfullyFlat A (AdicCompletion (maximalIdeal A) A) :=
     AdicCompletion.faithfullyFlat_of_le_ringJacobson _
       (by rw [← Ideal.jacobson_bot]; exact IsLocalRing.maximalIdeal_le_jacobson ⊥)
-  have : Flat (specMapAdicCompletion A) :=
-    Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
+  have : AlgebraicGeometry.Flat (specMapAdicCompletion A) :=
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
   have hZ : IsZeroFirstStructureSheafCohomology Z :=
     isZeroFirstStructureSheafCohomology_of_isPullback H hX
-  have : IsProper b := MorphismProperty.of_isPullback H inferInstance
-  have : Flat c := MorphismProperty.of_isPullback H.flip inferInstance
+  have : AlgebraicGeometry.IsProper b := MorphismProperty.of_isPullback H inferInstance
+  have : AlgebraicGeometry.Flat c := MorphismProperty.of_isPullback H.flip inferInstance
   have hfU := isIso_morphismRestrict_puncturedSpectrum_of_isModification A hdim f hf
   have hqU := isIso_morphismRestrict_puncturedSpectrum_of_isModification _ hdim' q hq
   have hpre := specMapAdicCompletion_preimage_puncturedSpectrum A
@@ -248,44 +250,44 @@ theorem completionVanishingDescends (A : Type u) [CommRing A] [IsLocalRing A]
   set U' := Stacks.puncturedSpectrum (AdicCompletion (maximalIdeal A) A) with hU'def
   set W := f ⁻¹ᵁ U with hWdef
   have hVeq : b ⁻¹ᵁ U' = c ⁻¹ᵁ W := by
-    rw [← hpre, ← Scheme.Hom.comp_preimage, ← H.w, Scheme.Hom.comp_preimage]
+    rw [← hpre, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← H.w, AlgebraicGeometry.Scheme.Hom.comp_preimage]
   have hbU : IsIso (b ∣_ U') := by
-    have h := Scheme.Hom.isPullback_resLE H (US := U) (UT := U') (UX := W) hpre.ge le_rfl
+    have h := AlgebraicGeometry.Scheme.Hom.isPullback_resLE H (US := U) (UT := U') (UX := W) hpre.ge le_rfl
       (UY := b ⁻¹ᵁ U') (by rw [hVeq, inf_idem])
     have hfU' : IsIso (f.resLE U W le_rfl) := by
-      rw [Scheme.Hom.resLE_eq_morphismRestrict]
+      rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
       exact hfU
-    simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using
-      (MorphismProperty.isomorphisms Scheme).of_isPullback h hfU'
-  have hUne : (U : Set (Spec (.of A))).Nonempty :=
+    simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using
+      (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).of_isPullback h hfU'
+  have hUne : (U : Set (AlgebraicGeometry.Spec (.of A))).Nonempty :=
     nonempty_coe_puncturedSpectrum A (by rw [hdim]; exact one_le_two)
-  have hU'ne : (U' : Set (Spec (.of (AdicCompletion (maximalIdeal A) A)))).Nonempty :=
+  have hU'ne : (U' : Set (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)))).Nonempty :=
     nonempty_coe_puncturedSpectrum _ (by rw [hdim']; exact one_le_two)
   have : Nonempty U'.toScheme := hU'ne.to_subtype
-  have : IsIntegral U'.toScheme := isIntegral_of_isOpenImmersion U'.ι
+  have : AlgebraicGeometry.IsIntegral U'.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion U'.ι
   have : Nonempty (b ⁻¹ᵁ U').toScheme := ⟨(inv (b ∣_ U')) (Classical.arbitrary _)⟩
-  have hVint : IsIntegral (b ⁻¹ᵁ U').toScheme := isIntegral_of_isOpenImmersion (b ∣_ U')
-  have hVint' : IsIntegral (c ⁻¹ᵁ W).toScheme := hVeq ▸ hVint
+  have hVint : AlgebraicGeometry.IsIntegral (b ⁻¹ᵁ U').toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion (b ∣_ U')
+  have hVint' : AlgebraicGeometry.IsIntegral (c ⁻¹ᵁ W).toScheme := hVeq ▸ hVint
   have : Nonempty U.toScheme := hUne.to_subtype
   have hWne : (W : Set X).Nonempty := ⟨((inv (f ∣_ U)) (Classical.arbitrary _)).val,
     ((inv (f ∣_ U)) (Classical.arbitrary _)).property⟩
-  have : IsDominant W.ι := AlgebraicGeometry.Opens.isDominant_ι (W.isOpen.dense hWne)
-  have : IsSchemeTheoreticallyDominant W.ι := .of_isDominant W.ι
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hsq := isPullback_morphismRestrict c W
-  have : QuasiCompact (c ⁻¹ᵁ W).ι := MorphismProperty.of_isPullback hsq inferInstance
-  have : IsSchemeTheoreticallyDominant (c ⁻¹ᵁ W).ι := .of_isPullback hsq
-  have : IsReduced Z := IsSchemeTheoreticallyDominant.isReduced (c ⁻¹ᵁ W).ι
+  have : AlgebraicGeometry.IsDominant W.ι := AlgebraicGeometry.Opens.isDominant_ι (W.isOpen.dense hWne)
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant W.ι := .of_isDominant W.ι
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hsq := AlgebraicGeometry.isPullback_morphismRestrict c W
+  have : AlgebraicGeometry.QuasiCompact (c ⁻¹ᵁ W).ι := MorphismProperty.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant (c ⁻¹ᵁ W).ι := .of_isPullback hsq
+  have : AlgebraicGeometry.IsReduced Z := AlgebraicGeometry.IsSchemeTheoreticallyDominant.isReduced (c ⁻¹ᵁ W).ι
   have hirr : IsIrreducible (Set.range (c ⁻¹ᵁ W).ι.base) := by
     rw [← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ _).image _ (c ⁻¹ᵁ W).ι.continuous.continuousOn
   have : IrreducibleSpace Z := (irreducibleSpace_def Z).mpr (by
     change IsIrreducible (Set.univ : Set Z)
-    rw [← (inferInstance : IsDominant (c ⁻¹ᵁ W).ι).denseRange.closure_range]
+    rw [← (inferInstance : AlgebraicGeometry.IsDominant (c ⁻¹ᵁ W).ι).denseRange.closure_range]
     exact hirr.closure)
-  have : IsIntegral Z := isIntegral_of_irreducibleSpace_of_isReduced Z
-  have hgenU' : genericPoint (Spec (.of (AdicCompletion (maximalIdeal A) A))) ∈ U' := by
-    change _ ∈ (U' : Set (Spec (.of (AdicCompletion (maximalIdeal A) A))))
+  have : AlgebraicGeometry.IsIntegral Z := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Z
+  have hgenU' : genericPoint (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) ∈ U' := by
+    change _ ∈ (U' : Set (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))))
     rw [(genericPoint_spec _).mem_open_set_iff U'.isOpen, Set.univ_inter]
     exact hU'ne
   have hbbir : IsBirational b := by
@@ -313,13 +315,14 @@ theorem completionVanishingDescends (A : Type u) [CommRing A] [IsLocalRing A]
     have hη := hmem _ hqgen
     have hz : (q ∣_ U') (⟨y, hy'⟩ : (q ⁻¹ᵁ U').toScheme) =
         (q ∣_ U') (⟨genericPoint Y, hη⟩ : (q ⁻¹ᵁ U').toScheme) :=
-      Subtype.ext ((morphismRestrict_base_coe q U' ⟨y, hy'⟩).trans
+      Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe q U' ⟨y, hy'⟩).trans
         (hy.trans (hqgen.symm.trans
-          (morphismRestrict_base_coe q U' ⟨genericPoint Y, hη⟩).symm)))
+          (AlgebraicGeometry.morphismRestrict_base_coe q U' ⟨genericPoint Y, hη⟩).symm)))
     exact congrArg Subtype.val ((q ∣_ U').homeomorph.injective hz)
-  have : IsProper (g ≫ q) := hgq ▸ inferInstance
-  have : IsProper g := IsProper.of_comp g q
+  have : AlgebraicGeometry.IsProper (g ≫ q) := hgq ▸ inferInstance
+  have : AlgebraicGeometry.IsProper g := AlgebraicGeometry.IsProper.of_comp g q
   have : IsIso g.c := isIso_c_of_isBirational_of_isNormal g hgbir
   exact isZeroFirstStructureSheafCohomology_of_isIso_c g hZ
 
 end AlgebraicGeometry
+end Stacks

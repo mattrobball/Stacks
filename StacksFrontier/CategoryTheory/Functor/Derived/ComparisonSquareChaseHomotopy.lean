@@ -53,9 +53,10 @@ image of sheaves of modules and costs more than the whole heartbeat budget; with
 spelling it never arises.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksDraft.ComparisonSquare
 
@@ -95,7 +96,7 @@ theorem factorIso_three_eq (P : ι → (V ⥤ W')) [∀ i, (P i).Additive] (c : 
         eqToIso (congrArg (fun k => (P k).mapHomotopyCategory c) hij) =
       Functor.mapHomotopyCategoryCompIso (κ ≪≫ eqToIso (congrArg P hij)) c := by
   subst hκ
-  rw [← Iso.trans_assoc, Functor.mapHomotopyCategoryCompIso_trans_mapHomotopyCategoryIso]
+  rw [← Iso.trans_assoc, CategoryTheory.Functor.mapHomotopyCategoryCompIso_trans_mapHomotopyCategoryIso]
   exact mapHomotopyCategoryCompIso_trans_eqToIso P c (e ≪≫ τ) hij
 
 /-- **The comparison of the induced functors on homotopy categories is, at the image of a complex,
@@ -191,3 +192,4 @@ theorem mapHomologicalComplexCompIso_cocycle (c : ComplexShape ℤ) (cU : pf ⋙
 end StacksDraft.ComparisonSquare
 
 end
+end Stacks

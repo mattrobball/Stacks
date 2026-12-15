@@ -43,30 +43,32 @@ the factoring morphism of the site is the datum the hypothesis receives.
 * [Stacks Project, Tag 0458](https://stacks.math.columbia.edu/tag/0458)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Two 1-morphisms to the category attached to a sheaf agreeing on the charts of a surjective
 étale atlas of the target of a third one are equal.** -/
 theorem hom_ext_of_atlas_charts
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {F W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : Presheaf.IsSheaf (BigFppfOver.topology B S hS) W)
     (q : 𝒳 ⟶ fibredCategory B S hS F)
     (f g : 𝒳 ⟶ fibredCategory B S hS W)
     (U : BigFppfOver B S hS) (b : yoneda.obj U ⟶ F)
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     {I : Type u} (V : I → BigFppfOver B S hS) (π : ∀ i, V i ⟶ U)
     (hcover : Sieve.generate (Presieve.ofArrows V π) ∈ BigFppfOver.topology B S hS U)
@@ -138,3 +140,4 @@ theorem hom_ext_of_atlas_charts
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

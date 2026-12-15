@@ -22,13 +22,15 @@ boundary reduction of [Stacks, Tag 080Y], is discharged here.
 * [Stacks Project, Tag 081T](https://stacks.math.columbia.edu/tag/081T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace VanishingSituation
 
@@ -42,7 +44,7 @@ because `Spec(A)` is Noetherian, so its punctured spectrum is quasi-compact. Wit
 hypothesis `hstrict` this is [Stacks, Tag 0B4M]. -/
 theorem exists_isAdmissibleBlowup_dominating_of_strictTransform (V : VanishingSituation.{u})
     (hstrict : StrictTransformOpenImmersion V.f V.puncturedSpectrumOpen) :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ V.base),
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ V.base),
       Stacks.Blowup.IsAdmissibleBlowup V.puncturedSpectrumOpen b ∧
         ∃ g : S' ⟶ V.X, g ≫ V.f = b :=
   have : IsIso (V.f ∣_ V.puncturedSpectrumOpen) :=
@@ -55,3 +57,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

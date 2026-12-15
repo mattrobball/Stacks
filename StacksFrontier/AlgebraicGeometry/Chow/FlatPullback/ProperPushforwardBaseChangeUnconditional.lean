@@ -114,7 +114,7 @@ quasi-coherence. -/
 theorem isIso_baseChange_app_of_isProper {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
     (g : Y' ⟶ Y) [AlgebraicGeometry.Flat g] (g' : X' ⟶ X) (f' : X' ⟶ Y')
     (hsq : CategoryTheory.IsPullback g' f' f g) [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent F)] :
     IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hsq.w).app F) := by
   have : F.IsQuasicoherent :=
     AlgebraicGeometry.GroupoidScheme.isQuasicoherent_of_isCoherent F inferInstance
@@ -128,11 +128,11 @@ private theorem isCoherent_and_isIso_of_isProper {X Y X' Y' : Scheme.{u}} (f : X
     [IsProper f] (g : Y' ⟶ Y) [AlgebraicGeometry.Flat g] (g' : X' ⟶ X) (f' : X' ⟶ Y')
     (hsq : CategoryTheory.IsPullback g' f' f g) [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
     [IsLocallyNoetherian X'] [IsLocallyNoetherian Y'] [IsProper f'] [AlgebraicGeometry.Flat g']
-    (F : X.Modules) [F.IsCoherent] :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent ∧
-    ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent ∧
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) ∧
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F))) ∧
     IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hsq.w).app F) := by
-  have : ((Scheme.Modules.pullback g').obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback g').obj F)) :=
     AlgebraicGeometry.isCoherent_pullback g' _
   exact ⟨AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f _,
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f' _,

@@ -62,7 +62,9 @@ homogeneous case is the only place a parity case distinction appears.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 attribute [local implicit_reducible] TwistedModule
 
@@ -504,3 +506,4 @@ theorem differential_pow_even
         rw [smul_mul_assoc, hterm, succ_nsmul, show n + 1 - 1 = n by omega]
 
 end DividedPowers.TateResolution
+end Stacks

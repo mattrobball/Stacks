@@ -41,15 +41,18 @@ commutative rings.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The structural morphism `a⁻¹𝒪_S ⟶ 𝒪_X` out of the structure sheaf of the inverse-image
 ringed space `(X, a⁻¹𝒪_S)`, as a morphism of sheaves of rings. -/
@@ -58,14 +61,14 @@ noncomputable def relativeStructureSheafMapInverseImage (a : X ⟶ S) :
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
       ((TopCat.Sheaf.pullback CommRingCat.{u} a.base).obj S.sheaf) ⟶ X.ringCatSheaf :=
   (sheafCompose (Opens.grothendieckTopology (X.carrier : TopCat.{u}))
-    (forget₂ CommRingCat.{u} RingCat.{u})).map a.relativeStructureSheafMapCommRingCat
+    (forget₂ CommRingCat.{u} RingCat.{u})).map (relativeStructureSheafMapCommRingCat a)
 
 /-- Read through the comparison of the two inverse images of `𝒪_S`, the structural morphism out
 of the inverse-image ringed space is the relative structure sheaf map; so restriction of scalars
 along it is restriction of scalars along the relative structure sheaf map. -/
 theorem relativeStructureSheafMapInverseImage_eq (a : X ⟶ S) :
     relativeStructureSheafMapInverseImage a =
-      (inverseImageRingSheafComparison a).inv ≫ a.relativeStructureSheafMap :=
+      (inverseImageRingSheafComparison a).inv ≫ (relativeStructureSheafMap a) :=
   (Iso.eq_inv_comp _).2 (inverseImageRingSheafComparison_hom_comp a)
 
 end Scheme.Hom
@@ -77,13 +80,13 @@ variable {a : X ⟶ S}
 /-- A differential operator on `X/S` of finite order has finite order relative to the structure
 sheaf of the inverse-image ringed space `(X, a⁻¹𝒪_S)`. -/
 lemma exists_isGlobalDiffOpOfOrder_inverseImage {F G : X.Modules} {D : DiffOp.GlobalOp F G}
-    (hD : ∃ k, DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D) :
+    (hD : ∃ k, DiffOp.IsGlobalDiffOpOfOrder (Scheme.Hom.relativeStructureSheafMap a) k D) :
     ∃ k, DiffOp.IsGlobalDiffOpOfOrder
       (Scheme.Hom.relativeStructureSheafMapInverseImage a) k D :=
   hD.imp fun k hk => by
     rw [Scheme.Hom.relativeStructureSheafMapInverseImage_eq]
     exact DiffOp.isGlobalDiffOpOfOrder_comp_structureMap
-      a.inverseImageRingSheafComparison.inv a.relativeStructureSheafMap k D hk
+      (Scheme.Hom.inverseImageRingSheafComparison a).inv (Scheme.Hom.relativeStructureSheafMap a) k D hk
 
 /-- The category of finite-order differential operators on `X/S` maps to the category of modules
 over the inverse image `a⁻¹𝒪_S` of the structure sheaf of `S`: a finite-order differential
@@ -121,3 +124,4 @@ instance : (toInverseImageModules a).Additive where
 end FiniteOrderDifferentialOperatorCategory
 
 end AlgebraicGeometry
+end Stacks

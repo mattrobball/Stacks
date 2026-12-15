@@ -127,8 +127,8 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f]
 sections of `Rⁿ f_* F`: this is [Stacks, Tag 01XK] evaluated at `F`. -/
 noncomputable def cohomologyIsoSectionsRightDerived (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
     (ModuleCat.restrictScalars f.appTop.hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F) ≅
-      (moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F) :=
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F) ≅
+      (Cohomology.AffineBase.moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F) :=
   (affineBaseHigherDirectImageIso f n).app
     (⟨F, inferInstance⟩ : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
 
@@ -141,15 +141,15 @@ form a finite module ([Stacks, Tag 01XZ] (4), as
 sections with `Hⁿ(X, F)`. Properness of `f` is not used: only that it is quasi-compact and
 quasi-separated, which [Stacks, Tag 01XK] needs. -/
 theorem moduleFinite_cohomology_of_isCoherent (F : X.Modules) [F.IsQuasicoherent] (n : ℕ)
-    (h : (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent) :
+    (h : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F))) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F)) := by
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) := by
   obtain ⟨hqc, hft⟩ := isQuasicoherent_isFiniteType_of_isCoherent
     (((Scheme.Modules.pushforward f).rightDerived n).obj F)
   have := hqc
   have := hft
   have hfin : Module.Finite Γ(S, ⊤)
-      ((moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
+      ((Cohomology.AffineBase.moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
     AlgebraicGeometry.moduleFinite_sections_on_affine
       (((Scheme.Modules.pushforward f).rightDerived n).obj F) ⊤ (isAffineOpen_top S)
   exact Module.Finite.equiv (cohomologyIsoSectionsRightDerived f F n).toLinearEquiv.symm
@@ -164,10 +164,10 @@ Noetherian scheme is coherent. -/
 theorem isCoherent_of_moduleFinite_cohomology [IsLocallyNoetherian S] (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ)
     (h : Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F))) :
-    (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent := by
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F))) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F)) := by
   have hsec : Module.Finite Γ(S, ⊤)
-      ((moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
+      ((Cohomology.AffineBase.moduleGlobalSections S).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
     Module.Finite.equiv (cohomologyIsoSectionsRightDerived f F n).toLinearEquiv
   have hft : (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFiniteType :=
     isFiniteType_of_cover_isFiniteTildeOn
@@ -183,8 +183,8 @@ Noetherian base, `Hⁿ(X, F)` is a finite `Γ(S, ⊤)`-module exactly when `Rⁿ
 theorem moduleFinite_cohomology_iff_isCoherent [IsLocallyNoetherian S] (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F)) ↔
-      (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent :=
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) ↔
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
   ⟨isCoherent_of_moduleFinite_cohomology f F n, moduleFinite_cohomology_of_isCoherent f F n⟩
 
 /-- **[Stacks, Tag 02O6] for a finite morphism**, unconditionally. A finite morphism is proper,
@@ -193,9 +193,9 @@ coherence input is [Stacks, Tag 01Y6], as
 `Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_rightDerived_of_isFinite`. -/
 theorem moduleFinite_cohomology_of_isFinite {X S : Scheme.{u}} (g : X ⟶ S)
     [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsAffine S] [IsLocallyNoetherian S]
-    (F : X.Modules) [F.IsCoherent] (n : ℕ) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F)) := by
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) := by
   have := isQuasicoherent_of_isCoherent F
   exact moduleFinite_cohomology_of_isCoherent g F n
     (isCoherent_rightDerived_of_isFinite g F n)
@@ -207,7 +207,7 @@ type over a locally Noetherian scheme is coherent ([Stacks, Tag 01XZ]). So the w
 theorem isCoherent_rightDerived_of_isFiniteType {X S : Scheme.{u}} (g : X ⟶ S)
     [AlgebraicGeometry.IsProper g] [IsLocallyNoetherian S] (F : X.Modules) [F.IsQuasicoherent]
     (n : ℕ) (h : (((Scheme.Modules.pushforward g).rightDerived n).obj F).IsFiniteType) :
-    (((Scheme.Modules.pushforward g).rightDerived n).obj F).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived n).obj F)) := by
   have := h
   exact isCoherent_of_isQuasicoherent_of_isFiniteType _
 
@@ -223,12 +223,12 @@ open Stacks.AlgebraicGeometry.ProperCohomologyFinite
 `Γ(Spec k, ⊤)`. The two differ only in that the definition uses `f.appLE ⊤ ⊤` where
 [Stacks, Tag 01XK] uses `f.appTop`, and those are equal by
 `AlgebraicGeometry.Scheme.Hom.app_eq_appLE`. -/
-theorem cohomologyOverField_eq_restrictScalars_appTop (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.cohomologyOverField_eq_restrictScalars_appTop (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (F : X.Modules) (n : ℕ) :
-    cohomologyOverField k f F n =
+    Stacks.AlgebraicGeometry.cohomologyOverField k f F n =
       (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F) := by
-  unfold cohomologyOverField
+        (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F) := by
+  unfold Stacks.AlgebraicGeometry.cohomologyOverField
   rw [show f.appLE ⊤ ⊤ (by simp) = f.appTop from (Scheme.Hom.app_eq_appLE f).symm]
   rfl
 
@@ -239,35 +239,35 @@ over `k`.
 
 Finiteness over `Γ(Spec k, ⊤)` is `moduleFinite_cohomology_of_isCoherent`; it is moved to `k`
 across the ring isomorphism `Γ(Spec k, ⊤) ≅ k` by `moduleFinite_compHom_of_surjective`. -/
-theorem finiteDimensional_cohomologyOverField_of_isCoherent_rightDerived (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isCoherent_rightDerived (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] [QuasiSeparated f] (F : X.Modules)
     [F.IsQuasicoherent] (n : ℕ)
-    (h : (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent) :
-    FiniteDimensional k (cohomologyOverField k f F n) := by
-  rw [cohomologyOverField_eq_restrictScalars_appTop k f F n]
+    (h : (Stacks.Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F))) :
+    FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f F n) := by
+  rw [Stacks.AlgebraicGeometry.cohomologyOverField_eq_restrictScalars_appTop k f F n]
   have hA := moduleFinite_cohomology_of_isCoherent f F n h
   have hsurj : Function.Surjective (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom :=
     (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv).2
   exact moduleFinite_compHom_of_surjective
     (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom hsurj
     ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F))
+      (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F))
 
 /-- **[Stacks, Tag 02O6] over a field, for the whole family of coherent modules at once**, in
 exactly the shape carried as the hypothesis `h02O6` by dévissage statements elsewhere
 and as `hfin₁`/`hfin₃` by
 `AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_finiteDimensional`. Its input is
 [Stacks, Tag 02O5] at the base `Spec k`. -/
-theorem forall_finiteDimensional_cohomologyOverField_of_forall_isCoherent (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_forall_isCoherent (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] [QuasiSeparated f]
-    (h : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ n : ℕ, (((Scheme.Modules.pushforward f).rightDerived n).obj G).IsCoherent) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f G n) := by
+    (h : ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G →
+      ∀ n : ℕ, (Stacks.Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj G))) :
+    ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G →
+      ∀ n : ℕ, FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f G n) := by
   intro G hG n
   have := hG
-  have := isQuasicoherent_of_isCoherent G
-  exact finiteDimensional_cohomologyOverField_of_isCoherent_rightDerived k f G n (h G hG n)
+  have := Stacks.isQuasicoherent_of_isCoherent G
+  exact Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isCoherent_rightDerived k f G n (h G hG n)
 
 /-- **The hypothesis [Stacks, Tag 02O6] from ONE property.** For `X` proper over a field `k`, if
 each `Rⁿ f_* G` is of finite type then each `Hⁿ(X, G)` is finite-dimensional over `k`, for every
@@ -276,26 +276,26 @@ morphism — quasi-coherence of `Rⁿ f_* G` is free by instance search from [St
 quasi-coherent of finite type over a locally Noetherian base is coherent — so the `h02O6`
 hypothesis carried across the Euler-characteristic development reduces to that single property
 and to nothing else. -/
-theorem forall_finiteDimensional_cohomologyOverField_of_forall_isFiniteType (k : Type u)
+theorem _root_.Stacks.AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_forall_isFiniteType (k : Type u)
     [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    (h : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h : ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, (((Scheme.Modules.pushforward f).rightDerived n).obj G).IsFiniteType) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f G n) := by
-  refine forall_finiteDimensional_cohomologyOverField_of_forall_isCoherent k f ?_
+    ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G →
+      ∀ n : ℕ, FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f G n) := by
+  refine Stacks.AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_forall_isCoherent k f ?_
   intro G hG n
   have := hG
-  have := isQuasicoherent_of_isCoherent G
+  have := Stacks.isQuasicoherent_of_isCoherent G
   exact isCoherent_rightDerived_of_isFiniteType f G n (h G hG n)
 
 /-- **[Stacks, Tag 02O6] over a field for a finite morphism**, unconditionally: for `X` finite
 over `Spec k`, the cohomology of a coherent module is finite-dimensional over `k`. The coherence
 input is [Stacks, Tag 01Y6]. -/
-theorem finiteDimensional_cohomologyOverField_of_isFinite (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsFinite f] (F : X.Modules) [F.IsCoherent]
-    (n : ℕ) : FiniteDimensional k (cohomologyOverField k f F n) := by
-  have := isQuasicoherent_of_isCoherent F
-  exact finiteDimensional_cohomologyOverField_of_isCoherent_rightDerived k f F n
+theorem _root_.Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isFinite (k : Type u) [Field k]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsFinite f] (F : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)]
+    (n : ℕ) : FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f F n) := by
+  have := Stacks.isQuasicoherent_of_isCoherent F
+  exact Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isCoherent_rightDerived k f F n
     (Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_rightDerived_of_isFinite
       f F n)
 

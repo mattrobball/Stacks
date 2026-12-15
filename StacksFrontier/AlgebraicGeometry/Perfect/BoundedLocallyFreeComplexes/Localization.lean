@@ -78,7 +78,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 diagonal.**  The three inputs are the affine-diagonal forms of [Stacks, Tag 0F8F],
 [Stacks, Tag 0F8G] and [Stacks, Tag 0F8H]. -/
 theorem perfectComplexFunctor_isLocalization_of_affineDiagonal (X : Scheme.{u})
-    [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X]
     [IsAffineHom (pullback.diagonal (terminal.from X))] :
     (perfectComplexFunctor X).IsLocalization (quasiIsomorphisms X) :=
   perfectComplexFunctor_isLocalization_of_complexes X
@@ -89,7 +89,7 @@ theorem perfectComplexFunctor_isLocalization_of_affineDiagonal (X : Scheme.{u})
 /-- **`S⁻¹K^b(A) = D_perf(𝒪_X)` on a quasi-compact separated scheme with the resolution
 property.**  A separated scheme has a closed, hence affine, diagonal. -/
 theorem perfectComplexFunctor_isLocalization_of_isSeparated (X : Scheme.{u})
-    [CompactSpace X] [X.IsSeparated] [HasResolutionProperty X] :
+    [CompactSpace X] [X.IsSeparated] [AlgebraicGeometry.HasResolutionProperty X] :
     (perfectComplexFunctor X).IsLocalization (quasiIsomorphisms X) :=
   perfectComplexFunctor_isLocalization_of_affineDiagonal X
 
@@ -97,10 +97,10 @@ theorem perfectComplexFunctor_isLocalization_of_isSeparated (X : Scheme.{u})
 affine diagonal comes from the Noetherian case of [Stacks, Tag 0F8C], which assumes nothing
 beyond the resolution property. -/
 theorem perfectComplexFunctor_isLocalization_of_isNoetherian (X : Scheme.{u})
-    [IsNoetherian X] [HasResolutionProperty X] :
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.HasResolutionProperty X] :
     (perfectComplexFunctor X).IsLocalization (quasiIsomorphisms X) :=
   have _ : QuasiSeparatedSpace X := IsLocallyNoetherian.quasiSeparatedSpace
-  have _ := isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian X
+  have _ := AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian X
   perfectComplexFunctor_isLocalization_of_affineDiagonal X
 
 /-- **`S⁻¹K^b(A) = D_perf(𝒪_X)` on a scheme carrying an ample invertible module.**  Ampleness
@@ -111,7 +111,7 @@ theorem perfectComplexFunctor_isLocalization_of_isAmple (X : Scheme.{u}) (L : X.
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L) :
     (perfectComplexFunctor X).IsLocalization (quasiIsomorphisms X) :=
   have _ : CompactSpace X := hL.1
-  have _ : HasResolutionProperty X := hasResolutionProperty_of_isAmple L hL
+  have _ : AlgebraicGeometry.HasResolutionProperty X := AlgebraicGeometry.hasResolutionProperty_of_isAmple L hL
   have _ : X.IsSeparated :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple X L hL).isSeparated
   perfectComplexFunctor_isLocalization_of_isSeparated X
@@ -134,9 +134,9 @@ theorem perfectComplexFunctor_isLocalization_spec (R : CommRingCat.{u}) :
 scheme that is not affine: the hyperplane sheaf `𝒪(1)` is ample on `ℙⁿ_S`. -/
 theorem perfectComplexFunctor_isLocalization_projectiveSpace (n : ℕ) (S : Scheme.{u})
     [IsAffine S] :
-    (perfectComplexFunctor (projectiveSpaceOver n S)).IsLocalization
-      (quasiIsomorphisms (projectiveSpaceOver n S)) :=
-  perfectComplexFunctor_isLocalization_of_isAmple (projectiveSpaceOver n S)
+    (perfectComplexFunctor (AlgebraicGeometry.projectiveSpaceOver n S)).IsLocalization
+      (quasiIsomorphisms (AlgebraicGeometry.projectiveSpaceOver n S)) :=
+  perfectComplexFunctor_isLocalization_of_isAmple (AlgebraicGeometry.projectiveSpaceOver n S)
     (projectiveSpaceTwistingSheaf n S) (isAmple_projectiveSpaceTwistingSheaf n S)
 
 /-- **The equivalence clause of [Stacks, Tag 0F8I].**  On a quasi-compact and quasi-separated
@@ -150,9 +150,9 @@ rests on the converse of [Stacks, Tag 0F8B] at Noetherian stages
 @[stacks 0F8I "the canonical functor presents the perfect derived category as the localization \
 of the bounded homotopy category at the quasi-isomorphisms"]
 theorem perfectComplexFunctor_isLocalization_of_hasResolutionProperty (X : Scheme.{u})
-    [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X] :
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X] :
     (perfectComplexFunctor X).IsLocalization (quasiIsomorphisms X) :=
-  have := HasResolutionProperty.isAffineHom_diagonal X
+  have := AlgebraicGeometry.HasResolutionProperty.isAffineHom_diagonal X
   perfectComplexFunctor_isLocalization_of_affineDiagonal X
 
 end Stacks.Perfect.BoundedLocallyFreeComplexes

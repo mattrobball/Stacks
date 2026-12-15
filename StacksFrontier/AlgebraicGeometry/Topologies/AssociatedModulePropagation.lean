@@ -63,7 +63,7 @@ namespace CategoryTheory.Presheaf
 /-- Let `G : D ⥤ C` be a functor such that for every object `X` of `C` the arrows of `C`
 factoring through an object in the image of `G` form a covering sieve, and let `P` be a sheaf.
 Then two maps `Q ⟶ P` out of an arbitrary presheaf which agree at every `G.obj Y` are equal. -/
-public theorem hom_ext_of_coverByImage {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
+public theorem _root_.Stacks.CategoryTheory.Presheaf.hom_ext_of_coverByImage {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] {A : Type u₃} [Category.{v₃} A] (G : D ⥤ C)
     {J : GrothendieckTopology C} {Q P : Cᵒᵖ ⥤ A}
     (hP : Presheaf.IsSheaf J P) (hcover : ∀ X : C, Sieve.coverByImage G X ∈ J X)
@@ -104,7 +104,7 @@ public theorem hom_ext_associatedModulePresheaf_of_property (P : ObjectProperty 
       ((PresheafOfModules.toPresheaf (structurePresheaf S toOver)).obj
         (associatedModulePresheaf S N toOver)) := hN
   refine (PresheafOfModules.toPresheaf (structurePresheaf S toOver)).map_injective
-    (Presheaf.hom_ext_of_coverByImage _ hN' hcover fun Y => ?_)
+    (CategoryTheory.Presheaf.hom_ext_of_coverByImage _ hN' hcover fun Y => ?_)
   ext x
   exact congrArg (fun φ => φ x) (congrArg ModuleCat.Hom.hom (h Y.obj Y.property))
 

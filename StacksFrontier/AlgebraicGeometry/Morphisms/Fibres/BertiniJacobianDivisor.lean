@@ -105,11 +105,11 @@ namespace AlgebraicGeometry
 /-- **The stalk of a closed subscheme which is the inverse image along an isomorphism of the
 zero scheme of a section of an invertible module is a regular local ring**, at a point over
 which the section does not vanish to second order. -/
-theorem isRegularLocalRing_stalk_subscheme_of_eq_comap_zeroScheme
+theorem _root_.Stacks.AlgebraicGeometry.isRegularLocalRing_stalk_subscheme_of_eq_comap_zeroScheme
     {X X' : Scheme.{u}} (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (t : Γ(L, ⊤)) (f : X' ⟶ X) [IsIso f] {I : X'.IdealSheafData}
-    (hI : I = (zeroScheme X L t).comap f) (z : I.subscheme)
+    (hI : I = (Stacks.AlgebraicGeometry.zeroScheme X L t).comap f) (z : I.subscheme)
     (hreg : ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y))
     (ht : (L.presheaf.Γgerm (f.base (I.subschemeι.base z))).hom t ∉
       Stacks.ImmersionEvaluationSurjective.maximalSqSmul L
@@ -119,7 +119,7 @@ theorem isRegularLocalRing_stalk_subscheme_of_eq_comap_zeroScheme
     ⟨Stacks.SheafOfModules.sectionsOfTopOfRingSheaf L t,
       Stacks.SheafOfModules.sectionsOfTopOfRingSheaf_eval_top L t⟩
   subst hs
-  set Z := zeroScheme X L (s.eval (op ⊤))
+  set Z := Stacks.AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))
   subst hI
   have : IsIso (CategoryTheory.Limits.pullback.snd f Z.subschemeι) :=
     (CategoryTheory.IsPullback.of_hasPullback f Z.subschemeι).isIso_snd_of_isIso
@@ -133,9 +133,9 @@ theorem isRegularLocalRing_stalk_subscheme_of_eq_comap_zeroScheme
     rw [← Scheme.Hom.comp_apply, hcomp, Scheme.Hom.comp_apply]
   have := hreg (Z.subschemeι.base (e.hom.base z))
   have : IsRegularLocalRing (Z.subscheme.presheaf.stalk (e.hom.base z)) :=
-    isRegularLocalRing_stalk_zeroScheme_of_notMem_maximalSqSmul L s (e.hom.base z)
+    Stacks.AlgebraicGeometry.isRegularLocalRing_stalk_zeroScheme_of_notMem_maximalSqSmul L s (e.hom.base z)
       (by rw [hpt]; exact ht)
-  have hfin := isRegularLocalRing_stalk_of_iso e.symm (e.hom.base z)
+  have hfin := Stacks.AlgebraicGeometry.isRegularLocalRing_stalk_of_iso e.symm (e.hom.base z)
   have hz : e.symm.hom.base (e.hom.base z) = z := by
     rw [Iso.symm_hom, ← Scheme.Hom.comp_apply, e.hom_inv_id]
     rfl
@@ -242,7 +242,7 @@ theorem Γevaluation_evalCoordForm (M : D.basisIndex → Fin (n + 1) → D.k) (j
         (D.parameterBase.Γevaluation ((AffineSpace.map D.basisIndex D.toBase).base p)
           (AffineSpace.coord (Spec (.of D.k)) (ULift.up i.down))) = _
     rw [Scheme.Γevaluation_naturality_apply, AffineSpace.map_appTop_coord]
-  rw [evalCoordForm, AffineSpace.coordForm, map_sum, coeffMap_apply, map_sum, map_sum]
+  rw [evalCoordForm, AlgebraicGeometry.AffineSpace.coordForm, map_sum, coeffMap_apply, map_sum, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_mul, map_mul, map_mul, hconst, hc i, hcoord i]
 
@@ -354,7 +354,7 @@ corresponding section of `L` on `X`.** -/
 theorem specializedSection_eq_pullbackGlobalSections
     (c : Fin (Module.finrank D.k D.V) → D.k) :
     D.specializedSection K (fun i => algebraMap D.k K (c i)) =
-      pullbackGlobalSections (D.baseChangeToX K) D.L (D.constCoeffSection c) := by
+      AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L (D.constCoeffSection c) := by
   rw [specializedSection, constCoeffSection, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_smul,
@@ -376,7 +376,7 @@ theorem isRegularLocalRing_stalk_of_smooth [IsAlgClosed D.k] [Smooth D.toBase] (
   have : LocallyOfFiniteType D.toBase := inferInstance
   let : Algebra D.k ↑(D.X.residueField y) :=
     ((Scheme.ΓSpecIso (.of D.k)).inv ≫ D.toBase.appTop ≫ D.X.Γevaluation y).hom.toAlgebra
-  refine (smoothAt_iff_isRegularLocalRing_stalk D.toBase y
+  refine (AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk D.toBase y
     (Algebra.isTranscendentalSeparable_of_perfectField D.k _)).mp ?_
   refine (Stacks.SmoothAtJacobian.condition1_iff_mem_smoothLocus D.toBase y).mpr ?_
   rw [Scheme.Hom.smoothLocus_eq_top]
@@ -411,7 +411,7 @@ theorem isRegularLocalRing_stalk_residueCoordDivisor [IsAlgClosed D.k] [Smooth D
     funext fun i => hc (ULift.up i)
   have hI : D.universalDivisor.comap
         (D.fibreParameterMap ↥(D.parameterBase.residueField s) (D.residueCoord s)) =
-      (zeroScheme D.X D.L (D.constCoeffSection fun i => c (ULift.up i))).comap
+      (AlgebraicGeometry.zeroScheme D.X D.L (D.constCoeffSection fun i => c (ULift.up i))).comap
         (D.baseChangeToX ↥(D.parameterBase.residueField s)) := by
     rw [← D.specializedDivisor_eq_comap _ (D.residueCoord s),
       ← Stacks.Divisors.zeroScheme_pullback,
@@ -467,7 +467,7 @@ theorem jacobianAtDivisor [IsAlgClosed D.k] [Smooth D.toBase] {n m : ℕ}
       (D.residueCoordDivisorToBase ((D.universalFamilyMapOver W).base w)).appTop ≫
         (D.residueCoordDivisor
           ((D.universalFamilyMapOver W).base w)).Γevaluation z).hom.toAlgebra
-  refine (smoothAt_iff_isRegularLocalRing_stalk
+  refine (AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk
     (D.residueCoordDivisorToBase ((D.universalFamilyMapOver W).base w)) z
     (Algebra.isTranscendentalSeparable_of_perfectField _ _)).mpr ?_
   refine D.isRegularLocalRing_stalk_residueCoordDivisor _ hsurj c hc z ?_ hgerm
@@ -480,8 +480,8 @@ theorem jacobianAtDivisor [IsAlgClosed D.k] [Smooth D.toBase] {n m : ℕ}
         D.universalDivisor.subschemeι ≫ D.parameterProjection := by
     rw [← D.fibreParameterMap_comp_parameterProjection _
         (D.residueCoord ((D.universalFamilyMapOver W).base w)), ← Category.assoc,
-      (D.universalDivisor.isPullback_comap (D.fibreParameterMap _
-        (D.residueCoord ((D.universalFamilyMapOver W).base w)))).w, Category.assoc]
+      ((AlgebraicGeometry.Scheme.IdealSheafData.isPullback_comap D.universalDivisor (D.fibreParameterMap _
+        (D.residueCoord ((D.universalFamilyMapOver W).base w))))).w, Category.assoc]
     rfl
   refine (congrArg (fun φ : _ ⟶ D.X => φ.base z) h1).trans ?_
   change D.parameterProjection.base (D.universalDivisor.subschemeι.base

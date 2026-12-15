@@ -64,7 +64,7 @@ namespace CategoryTheory
 /-- Functors `F` and `G` in opposite directions, a morphism `φ : X ⟶ F.obj Y` and a morphism
 `ψ : Y ⟶ G.obj X` whose composites `φ ≫ F.map ψ` and `ψ ≫ G.map φ` are isomorphisms: then `φ`
 is an isomorphism. -/
-private lemma isIso_of_comp_map_eq {D : Type*} [Category D] {E : Type*} [Category E]
+private lemma _root_.Stacks.CategoryTheory.isIso_of_comp_map_eq {D : Type*} [Category D] {E : Type*} [Category E]
     {F : E ⥤ D} {G : D ⥤ E} {X : D} {Y : E} (φ : X ⟶ F.obj Y) (ψ : Y ⟶ G.obj X)
     {i₁ : X ⟶ F.obj (G.obj X)} {i₂ : Y ⟶ G.obj (F.obj Y)} [IsIso i₁] [IsIso i₂]
     (h1 : φ ≫ F.map ψ = i₁) (h2 : ψ ≫ G.map φ = i₂) : IsIso φ := by
@@ -84,7 +84,7 @@ end CategoryTheory
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}]
@@ -193,7 +193,7 @@ theorem naiveCotangentComplexMapOfSquare_comp_inv
   rw [naiveCotangentComplexMapOfSquare_comp.{v, u, w, z} J A B a A' B' a' f β hsq
       A B a f' β' hsq',
     naiveCotangentComplexMapOfSquare_congr.{v, u, w, z} J A B a A B a hf hβ
-      (square_comp hsq hsq') hid,
+      (CategoryTheory.square_comp hsq hsq') hid,
     naiveCotangentComplexMapOfSquare_id.{v, u, w, z} J A B a hid]
   exact Category.id_comp _
 

@@ -83,7 +83,7 @@ instance, as in part (1). `f` is a morphism of `AlgebraicGeometry.RingedSpace.{u
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.ModulePushforwardComparison (abelianPushforward
   modulePushforwardCompToSheafIso)
 open Stacks.Cohomology.SupportedComplexes (sheafQuasiIso_of_presheafQuasiIso

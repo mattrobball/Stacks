@@ -19,12 +19,14 @@ braidings on both sides.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory Category Limits MonoidalCategory
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [MonoidalCategory C] [MonoidalCategory D] [Preadditive C] [Preadditive D]
@@ -78,3 +80,4 @@ def mapHomologicalComplexBraided :
       exact Functor.LaxBraided.braided_assoc (F := F) (K.X p) (L.X q) _ }
 
 end CategoryTheory.Functor
+end Stacks

@@ -63,6 +63,7 @@ morphisms are at the two spellings of one object — `(mappingCone.triangleh f).
 `Q (mappingCone f)` — which are definitionally but not syntactically equal; `rfl` closes it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -70,6 +71,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- A morphism into an object isomorphic to one receiving only the zero morphism is zero. -/
 theorem hom_eq_zero_of_iso {D : Type*} [Category D] [Preadditive D] {X Y Y' : D}
@@ -82,14 +84,14 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 /-- **Acyclicity of a Hom complex is the vanishing of the homotopy-category morphisms into the
 shifts of its target.** -/
 theorem acyclic_homComplex_iff (K L : CochainComplex C ℤ) :
-    (HomComplex K L).Acyclic ↔ ∀ (n : ℤ)
+    (_root_.CochainComplex.HomComplex K L).Acyclic ↔ ∀ (n : ℤ)
       (φ : (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K ⟶
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L)⟦n⟧), φ = 0 := by
   refine forall_congr' fun n => ?_
-  let e : (HomComplex K L).homology n ≃+
+  let e : (_root_.CochainComplex.HomComplex K L).homology n ≃+
       ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K ⟶
         (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj (L⟦n⟧)) :=
-    (HomComplex.homologyAddEquiv K L n).trans HomComplex.CohomologyClass.homAddEquiv
+    (_root_.CochainComplex.HomComplex.homologyAddEquiv K L n).trans _root_.CochainComplex.HomComplex.CohomologyClass.homAddEquiv
   let i := ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).commShiftIso n).app L
   rw [HomologicalComplex.exactAt_iff_isZero_homology, AddCommGrpCat.isZero_iff_subsingleton]
   refine ⟨fun h => hom_eq_zero_of_iso i.symm fun φ => ?_, fun h => ⟨fun x y => e.injective ?_⟩⟩
@@ -98,25 +100,25 @@ theorem acyclic_homComplex_iff (K L : CochainComplex C ℤ) :
 
 /-- **The Hom complex out of an acyclic complex into a K-injective complex is acyclic.** -/
 theorem acyclic_homComplex_of_isKInjective (K L : CochainComplex C ℤ) (hK : K.Acyclic)
-    [L.IsKInjective] : (HomComplex K L).Acyclic := by
+    [L.IsKInjective] : (_root_.CochainComplex.HomComplex K L).Acyclic := by
   rw [acyclic_homComplex_iff]
   intro n
   refine hom_eq_zero_of_iso
     (((HomotopyCategory.quotient C (ComplexShape.up ℤ)).commShiftIso n).app L).symm ?_
   intro φ
   obtain ⟨φ, rfl⟩ := (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map_surjective φ
-  rw [HomotopyCategory.eq_of_homotopy φ 0 (IsKInjective.homotopyZero φ hK), Functor.map_zero]
+  rw [HomotopyCategory.eq_of_homotopy φ 0 (_root_.CochainComplex.IsKInjective.homotopyZero φ hK), Functor.map_zero]
 
 /-- **The move in the source variable**: the Hom complex out of the target of a morphism of
 cochain complexes is acyclic as soon as the Hom complexes out of its source and out of its
 mapping cone are. -/
 theorem acyclic_homComplex_of_mappingCone {A B : CochainComplex C ℤ} (f : A ⟶ B)
-    (X : CochainComplex C ℤ) (hA : (HomComplex A X).Acyclic)
-    (hcone : (HomComplex (mappingCone f) X).Acyclic) :
-    (HomComplex B X).Acyclic := by
+    (X : CochainComplex C ℤ) (hA : (_root_.CochainComplex.HomComplex A X).Acyclic)
+    (hcone : (_root_.CochainComplex.HomComplex (_root_.CochainComplex.mappingCone f) X).Acyclic) :
+    (_root_.CochainComplex.HomComplex B X).Acyclic := by
   rw [acyclic_homComplex_iff] at hA hcone ⊢
   intro n φ
-  obtain ⟨g, hg⟩ := Triangle.yoneda_exact₂ (mappingCone.triangleh f)
+  obtain ⟨g, hg⟩ := Triangle.yoneda_exact₂ (_root_.CochainComplex.mappingCone.triangleh f)
     (HomotopyCategory.mappingCone_triangleh_distinguished f) φ (hA n _)
   have hg0 : g = 0 := hcone n g
   rw [hg, hg0, comp_zero]
@@ -125,12 +127,12 @@ theorem acyclic_homComplex_of_mappingCone {A B : CochainComplex C ℤ} (f : A �
 cochain complexes is acyclic as soon as the Hom complexes into its source and into its target
 are. -/
 theorem acyclic_homComplex_mappingCone (Z : CochainComplex C ℤ) {A B : CochainComplex C ℤ}
-    (q : A ⟶ B) (hA : (HomComplex Z A).Acyclic) (hB : (HomComplex Z B).Acyclic) :
-    (HomComplex Z (mappingCone q)).Acyclic := by
+    (q : A ⟶ B) (hA : (_root_.CochainComplex.HomComplex Z A).Acyclic) (hB : (_root_.CochainComplex.HomComplex Z B).Acyclic) :
+    (_root_.CochainComplex.HomComplex Z (_root_.CochainComplex.mappingCone q)).Acyclic := by
   rw [acyclic_homComplex_iff] at hA hB ⊢
   intro n φ
   set T := (Triangle.shiftFunctor (HomotopyCategory C (ComplexShape.up ℤ)) n).obj
-    (mappingCone.triangleh q)
+    (_root_.CochainComplex.mappingCone.triangleh q)
   have hzero : φ ≫ T.mor₃ = 0 :=
     hom_eq_zero_of_iso
       ((CategoryTheory.shiftFunctorAdd' (HomotopyCategory C (ComplexShape.up ℤ)) n 1 (n + 1)
@@ -145,3 +147,4 @@ theorem acyclic_homComplex_mappingCone (Z : CochainComplex C ℤ) {A B : Cochain
 end CochainComplex
 
 end
+end Stacks

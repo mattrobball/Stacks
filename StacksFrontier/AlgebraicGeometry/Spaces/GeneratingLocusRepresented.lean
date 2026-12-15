@@ -49,6 +49,7 @@ the support of `𝓒_T` by Stacks 07TY, and that is the complement of `T_{s_T}`
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -56,13 +57,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (U : BigFppfOver B S hS)
 
@@ -81,7 +83,7 @@ noncomputable def idChartRestrictionFunctor :
     Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⥤
       ((BigFppfOver.toScheme B S hS).obj U).Modules :=
   (representedSmallEtaleModuleEquivalence B S hS U).inverse ⋙
-    _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property
 
 /-- The value of `AlgebraicGeometry.Space.idChartRestrictionFunctor` at `𝓜` is
@@ -103,7 +105,7 @@ noncomputable def idChartSection
 of the cokernel of the restricted section**, under the identification of points of Stacks 03BX. -/
 theorem mem_supportOfSheaf_cokernel_iff
     (M : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hM : M.IsQuasicoherentOnSite) (s : M.sections) (t : (BigFppfOver.toScheme B S hS).obj U) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (s : M.sections) (t : (BigFppfOver.toScheme B S hS).obj U) :
     (pointsEquivScheme B S hS U).symm t ∈ supportOfSheaf B S hS (yoneda.obj U)
         ((SheafOfModules.toSheaf _).obj (cokernel (C := Modules.{u, u} B S hS (yoneda.obj U)
           (isAlgebraicSpace_yoneda B S hS U)) (M.unitHomEquiv.symm s))) ↔
@@ -111,32 +113,32 @@ theorem mem_supportOfSheaf_cokernel_iff
         ((idChartRestriction B S hS U M).unitHomEquiv.symm (idChartSection B S hS U M s))) := by
   let T := (BigFppfOver.toScheme B S hS).obj U
   let E := representedSmallEtaleModuleEquivalence B S hS U
-  let A := _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B) T
+  let A := SmallEtale.associatedModule (associatedBigEtaleSite B) T
     U.left.property
-  let Rm := _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B) T
+  let Rm := SmallEtale.restrictModule (associatedBigEtaleSite B) T
     U.left.property
-  let adj := _root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+  let adj := SmallEtale.associatedModuleAdjunction
     (associatedBigEtaleSite B) T U.left.property
   let G : T.Modules ⥤ Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) :=
     A ⋙ E.functor
   let R := idChartRestrictionFunctor B S hS U
   have hqcE : ∀ X : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U),
-      X.IsQuasicoherentOnSite → (E.inverse.obj X).IsQuasicoherentOnSite := fun X hX =>
+      (SheafOfModules.IsQuasicoherentOnSite X) → (SheafOfModules.IsQuasicoherentOnSite (E.inverse.obj X)) := fun X hX =>
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U (E.inverse.obj X)).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso (E.counitIso.app X).symm hX)
   have hqcR : ∀ X : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U),
-      X.IsQuasicoherentOnSite → SheafOfModules.IsQuasicoherent (R.obj X) := fun X hX =>
-    _root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule (associatedBigEtaleSite B)
+      (SheafOfModules.IsQuasicoherentOnSite X) → SheafOfModules.IsQuasicoherent (R.obj X) := fun X hX =>
+    SmallEtale.isQuasicoherent_restrictModule (associatedBigEtaleSite B)
       T U.left.property _ (hqcE X hX)
   have hc : ∀ X : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U),
-      X.IsQuasicoherentOnSite → IsIso (adj.counit.app (E.inverse.obj X)) := fun X hX =>
-    _root_.AlgebraicGeometry.SmallEtale.isIso_counit (associatedBigEtaleSite B) T U.left.property
+      (SheafOfModules.IsQuasicoherentOnSite X) → IsIso (adj.counit.app (E.inverse.obj X)) := fun X hX =>
+    SmallEtale.isIso_counit (associatedBigEtaleSite B) T U.left.property
       _ (hqcE X hX) (hqcR X hX)
   let c : ∀ X : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U),
-      X.IsQuasicoherentOnSite → (G.obj (R.obj X) ≅ X) := fun X hX =>
+      (SheafOfModules.IsQuasicoherentOnSite X) → (G.obj (R.obj X) ≅ X) := fun X hX =>
     E.functor.mapIso (@asIso _ _ _ _ _ (hc X hX)) ≪≫ E.counitIso.app X
   have hcnat : ∀ {X Y : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)}
-      (hX : X.IsQuasicoherentOnSite) (hY : Y.IsQuasicoherentOnSite) (f : X ⟶ Y),
+      (hX : (SheafOfModules.IsQuasicoherentOnSite X)) (hY : (SheafOfModules.IsQuasicoherentOnSite Y)) (f : X ⟶ Y),
       G.map (R.map f) ≫ (c Y hY).hom = (c X hX).hom ≫ f := by
     intro X Y hX hY f
     have h1 : A.map (Rm.map (E.inverse.map f)) ≫ adj.counit.app (E.inverse.obj Y) =
@@ -150,10 +152,10 @@ theorem mem_supportOfSheaf_cokernel_iff
       (E.functor.map (adj.counit.app (E.inverse.obj X)) ≫ E.counitIso.hom.app X) ≫ f
     rw [← Category.assoc, ← E.functor.map_comp, h1, E.functor.map_comp, Category.assoc, h2]
     exact (Category.assoc _ _ _).symm
-  have hO : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
+  have hO : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS (yoneda.obj U)
-        (isAlgebraicSpace_yoneda B S hS U)).O)).IsQuasicoherentOnSite :=
-    SheafOfModules.isQuasicoherentOnSite_unit _
+        (isAlgebraicSpace_yoneda B S hS U)).O))) :=
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _
   set φ := M.unitHomEquiv.symm s with hφ
   let ε := idChartRestrictionUnitIso B S hS U (isAlgebraicSpace_yoneda B S hS U)
   let φσ := (idChartRestriction B S hS U M).unitHomEquiv.symm (idChartSection B S hS U M s)
@@ -197,7 +199,7 @@ theorem mem_supportOfSheaf_cokernel_iff
         (G.obj (cokernel φσ))) :=
     supportOfSheaf_eq_of_iso B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ I
   rw [hsupp]
-  have hGq : (G.obj (cokernel φσ)).IsQuasicoherentOnSite :=
+  have hGq : (SheafOfModules.IsQuasicoherentOnSite (G.obj (cokernel φσ))) :=
     ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj ⟨cokernel φσ, h𝓒⟩).property
   have h07 := supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent B S hS
     ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ (idEtaleChart B S hS U)
@@ -206,7 +208,7 @@ theorem mem_supportOfSheaf_cokernel_iff
       (idEtaleChart B S hS U) ≅ cokernel φσ :=
     restrictToChartIsoIdChartRestriction B S hS U (G.obj (cokernel φσ)) ≪≫
       Rm.mapIso (E.unitIso.app (A.obj (cokernel φσ))).symm ≪≫
-      (@asIso _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent
+      (@asIso _ _ _ _ _ (SmallEtale.unitIsoOnQuasicoherent
         (associatedBigEtaleSite B) T U.left.property ⟨cokernel φσ, h𝓒⟩)).symm
   have h4 := SheafOfModules.supp_eq_of_iso I4
   have key : t ∈ SheafOfModules.supp (cokernel φσ) ↔
@@ -240,11 +242,11 @@ theorem isInvertible_idChartRestriction
   have hNq := isQuasicoherentOnSite_of_isInvertibleModule
     ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ N hN
   let e1 : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O)).obj
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O)).obj
         (idChartRestriction B S hS U M, idChartRestriction B S hS U N) ≅
       SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf :=
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O)).mapIso
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O)).mapIso
         (Iso.prod (restrictToChartSchemeIdEtaleChartIso B S hS U M).symm
           (restrictToChartSchemeIdEtaleChartIso B S hS U N).symm)) ≪≫
     (restrictToChartSchemeIdEtaleChartTensorIso B S hS U M N hMq hNq).symm ≪≫
@@ -280,3 +282,4 @@ theorem mem_sectionGeneratingLocus_iff_mem_nonvanishingLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

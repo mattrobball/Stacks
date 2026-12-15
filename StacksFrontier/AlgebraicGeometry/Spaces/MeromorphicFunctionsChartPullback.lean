@@ -67,19 +67,21 @@ projections and whose naturality is therefore the one wanted.
 * [Stacks Project, Tag 03G3](https://stacks.math.columbia.edu/tag/03G3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheaf commRingSheaf_mul_comm)
 open Stacks.Sheaves.RingedToposModules (inverseImageSectionsCommRing)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- `f_*𝒦_X`, with the direct image taken in its right Kan extension form. -/
@@ -103,18 +105,18 @@ noncomputable def meromorphicChartProjection (V : SmallEtale B S hS Y.obj)
     (meromorphicDirectImageRan B S hS f).obj.obj (op V) →+*
       (meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj j.right where
   toFun := (chartProjection B S hS f V j).app (meromorphicSetSheaf B S hS X)
-  map_add' x y := (ringAddObj_naturality (meromorphicRingSheaf B S hS X)
+  map_add' x y := (CategoryTheory.Sheaf.ringAddObj_naturality (meromorphicRingSheaf B S hS X)
       (chartProjection B S hS f V j) x y).trans
-    (sectionsFunctor_map_ringAddHom (meromorphicRingSheaf B S hS X) j.right _ _)
-  map_mul' x y := (ringMulObj_naturality (meromorphicRingSheaf B S hS X)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (meromorphicRingSheaf B S hS X) j.right _ _)
+  map_mul' x y := (CategoryTheory.Sheaf.ringMulObj_naturality (meromorphicRingSheaf B S hS X)
       (chartProjection B S hS f V j) x y).trans
-    (sectionsFunctor_map_ringMulHom (meromorphicRingSheaf B S hS X) j.right _ _)
-  map_zero' := (ringZeroObj_naturality (meromorphicRingSheaf B S hS X)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (meromorphicRingSheaf B S hS X) j.right _ _)
+  map_zero' := (CategoryTheory.Sheaf.ringZeroObj_naturality (meromorphicRingSheaf B S hS X)
       (chartProjection B S hS f V j)).trans
-    (sectionsFunctor_map_ringZeroHom (meromorphicRingSheaf B S hS X) j.right _)
-  map_one' := (ringOneObj_naturality (meromorphicRingSheaf B S hS X)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (meromorphicRingSheaf B S hS X) j.right _)
+  map_one' := (CategoryTheory.Sheaf.ringOneObj_naturality (meromorphicRingSheaf B S hS X)
       (chartProjection B S hS f V j)).trans
-    (sectionsFunctor_map_ringOneHom (meromorphicRingSheaf B S hS X) j.right _)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (meromorphicRingSheaf B S hS X) j.right _)
 
 /-- The comparison `𝒦_Y ⟶ f_*𝒦_X` on underlying sheaves of sets. -/
 noncomputable def meromorphicSetComparisonRan :
@@ -271,3 +273,4 @@ theorem chartMeromorphicFunctionPullback_toMeromorphicFunctionSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

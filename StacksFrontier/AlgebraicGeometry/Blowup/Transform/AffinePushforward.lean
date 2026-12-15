@@ -86,16 +86,18 @@ compatible with the forgetful functor to sheaves of abelian groups.
 * [Stacks Project, Tag 080G](https://stacks.math.columbia.edu/tag/080G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules Stacks.StrictTransform
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Modules Stacks.StrictTransform
 open Stacks.AlgebraicGeometry.AffineQcohEquivalence Stacks.AlgebraicGeometry.AffineQcohPushforward
 open Stacks.AlgebraicGeometry.QcohLimits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Right exactness of the direct image along an affine morphism -/
 
@@ -127,12 +129,12 @@ private lemma restrictScalars_preservesFiniteColimits {C : Type u} [SmallCategor
     (SheafOfModules.restrictScalars.{u} α) (SheafOfModules.toSheaf R)
 
 /-- Restriction of scalars along `h.toRingCatSheafHom` is additive. -/
-private instance restrictScalars_additive_toRingCatSheafHom {X Y : Scheme.{u}} (h : X ⟶ Y) :
+private instance restrictScalars_additive_toRingCatSheafHom {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y) :
     (SheafOfModules.restrictScalars.{u} h.toRingCatSheafHom).Additive :=
   SheafOfModules.instAdditiveRestrictScalars.{u, u, u, u} h.toRingCatSheafHom
 
 /-- Restriction of scalars along `h.toRingCatSheafHom` preserves finite colimits. -/
-private instance restrictScalars_preservesFiniteColimits_toRingCatSheafHom {X Y : Scheme.{u}}
+private instance restrictScalars_preservesFiniteColimits_toRingCatSheafHom {X Y : AlgebraicGeometry.Scheme.{u}}
     (h : X ⟶ Y) :
     PreservesFiniteColimits (SheafOfModules.restrictScalars.{u} h.toRingCatSheafHom) :=
   restrictScalars_preservesFiniteColimits _
@@ -140,8 +142,8 @@ private instance restrictScalars_preservesFiniteColimits_toRingCatSheafHom {X Y 
 /-- For an affine morphism `h : X ⟶ Y`, the quasi-coherent `h_* 𝒪_X`-modules are closed under
 cokernels: by **Stacks Project, Tag 01SB** quasi-coherence over `h_* 𝒪_X` is quasi-coherence of
 the restriction of scalars to `𝒪_Y`, which commutes with cokernels. -/
-private lemma pushforwardQuasicoherent_isClosedUnderCokernels {X Y : Scheme.{u}} (h : X ⟶ Y)
-    [IsAffineHom h] :
+private lemma pushforwardQuasicoherent_isClosedUnderCokernels {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom h] :
     (SheafOfModules.isQuasicoherent
       (pushforwardRing h.base X.ringCatSheaf)).IsClosedUnderCokernels where
   cokernels_le := by
@@ -161,9 +163,9 @@ form needed here: it carries an epimorphism of quasi-coherent modules to an epim
 image factors as the equivalence of **Stacks Project, Tag 01SB** onto quasi-coherent
 `h_* 𝒪_X`-modules, their inclusion into all `h_* 𝒪_X`-modules, and restriction of scalars; all
 three preserve epimorphisms. -/
-lemma epi_pushforward_map_of_isAffineHom {X Y : Scheme.{u}} (h : X ⟶ Y) [IsAffineHom h]
+lemma epi_pushforward_map_of_isAffineHom {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y) [AlgebraicGeometry.IsAffineHom h]
     {M N : X.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) [Epi φ] :
-    Epi ((Scheme.Modules.pushforward h).map φ) := by
+    Epi ((pushforward h).map φ) := by
   have := pushforwardQuasicoherent_isClosedUnderCokernels h
   have := preservesEpimorphisms_ι
     (SheafOfModules.isQuasicoherent (pushforwardRing h.base X.ringCatSheaf))
@@ -186,14 +188,14 @@ lemma epi_pushforward_map_of_isAffineHom {X Y : Scheme.{u}} (h : X ⟶ Y) [IsAff
 /-- Restriction to an open `V` of the target commutes with direct image, so a morphism whose
 restriction to the preimage of `V` is an isomorphism has direct image whose restriction to `V`
 is an isomorphism. -/
-lemma isIso_restrictFunctor_map_pushforward_map {X Y : Scheme.{u}} (h : X ⟶ Y)
+lemma isIso_restrictFunctor_map_pushforward_map {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y)
     (V : Y.Opens) {W : X.Opens} (hW : h ⁻¹ᵁ V = W) {M N : X.Modules} (q : M ⟶ N)
     (hq : IsIso ((restrictFunctor W.ι).map q)) :
-    IsIso ((restrictFunctor V.ι).map ((Scheme.Modules.pushforward h).map q)) := by
+    IsIso ((restrictFunctor V.ι).map ((pushforward h).map q)) := by
   subst hW
   have hqV : IsIso ((restrictFunctor (h ⁻¹ᵁ V).ι ⋙
-      Scheme.Modules.pushforward (h ∣_ V)).map q) := by
-    change IsIso ((Scheme.Modules.pushforward (h ∣_ V)).map
+      pushforward (h ∣_ V)).map q) := by
+    change IsIso ((pushforward (h ∣_ V)).map
       ((restrictFunctor (h ⁻¹ᵁ V).ι).map q))
     infer_instance
   exact (NatIso.isIso_map_iff
@@ -206,45 +208,45 @@ If `g : X ⟶ Y` has fully faithful direct image and an open `V` of `Y` factors 
 Fully faithfulness of `g_*` makes `g^*` of the unit an isomorphism; pulling that back along the
 section `h : V ⟶ X` and using `h ≫ g = ι_V` identifies the result with `ι_V^*` of the unit,
 which is its restriction to `V`. -/
-lemma isIso_restrictFunctor_map_unit_of_section {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [(Scheme.Modules.pushforward g).Full] [(Scheme.Modules.pushforward g).Faithful]
+lemma isIso_restrictFunctor_map_unit_of_section {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [(pushforward g).Full] [(pushforward g).Faithful]
     (V : Y.Opens) (h : V.toScheme ⟶ X) (hh : h ≫ g = V.ι) (M : Y.Modules) :
     IsIso ((restrictFunctor V.ι).map
-      ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)) := by
-  have h1 : IsIso (((Scheme.Modules.pullback g) ⋙ Scheme.Modules.pullback h).map
-      ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)) := by
-    change IsIso ((Scheme.Modules.pullback h).map ((Scheme.Modules.pullback g).map _))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)) := by
+  have h1 : IsIso (((AlgebraicGeometry.Scheme.Modules.pullback g) ⋙ AlgebraicGeometry.Scheme.Modules.pullback h).map
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)) := by
+    change IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map ((AlgebraicGeometry.Scheme.Modules.pullback g).map _))
     infer_instance
-  have h2 : IsIso ((Scheme.Modules.pullback V.ι).map
-      ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)) :=
-    (NatIso.isIso_map_iff (Scheme.Modules.pullbackComp h g ≪≫ Scheme.Modules.pullbackCongr hh)
-      ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)).mp h1
+  have h2 : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).map
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)) :=
+    (NatIso.isIso_map_iff (pullbackComp h g ≪≫ pullbackCongr hh)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)).mp h1
   exact (NatIso.isIso_map_iff (restrictFunctorIsoPullback V.ι)
-    ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)).mpr h2
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M)).mpr h2
 
 /-- A section of a direct image `h_* T` over `U` supported in a subset `Z` of the target is, as
 a section of `T` over `h^{-1}(U)`, supported in `h^{-1}(Z)`; so if `T` has no nonzero sections
 supported in `h^{-1}(Z)` then `h_* T` has none supported in `Z`. -/
-lemma supportedSections_pushforward_eq_zero {X Y : Scheme.{u}} (h : X ⟶ Y) (Z : Set Y)
+lemma supportedSections_pushforward_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y) (Z : Set Y)
     {Z' : Set X} (hZ' : h.base ⁻¹' Z = Z') (T : X.Modules)
     (hT : ∀ (W : X.Opens) (t : Γ(T, W)),
-      t ∈ (supportedSectionsSubmodule Z' T).toSubmodule.obj (op W) → t = 0)
-    (U : Y.Opens) (s : Γ((Scheme.Modules.pushforward h).obj T, U))
-    (hs : s ∈ (supportedSectionsSubmodule Z
-      ((Scheme.Modules.pushforward h).obj T)).toSubmodule.obj (op U)) :
+      t ∈ (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z' T).toSubmodule.obj (op W) → t = 0)
+    (U : Y.Opens) (s : Γ((pushforward h).obj T, U))
+    (hs : s ∈ (AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z
+      ((pushforward h).obj T)).toSubmodule.obj (op U)) :
     s = 0 := by
   subst hZ'
-  rw [mem_supportedSectionsSubmodule_iff Z ((Scheme.Modules.pushforward h).obj T) U s] at hs
-  refine hT (h ⁻¹ᵁ U) s ((mem_supportedSectionsSubmodule_iff
+  rw [AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff Z ((pushforward h).obj T) U s] at hs
+  refine hT (h ⁻¹ᵁ U) s ((AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff
     (h.base ⁻¹' Z) T (h ⁻¹ᵁ U) s).mpr fun x hx hxZ ↦ ?_)
   obtain ⟨W, hxW, i, j, heq⟩ :=
-    ((Scheme.Modules.pushforward h).obj T).presheaf.germ_eq (h.base x) hx hx s 0
+    ((pushforward h).obj T).presheaf.germ_eq (h.base x) hx hx s 0
       ((hs (h.base x) hx hxZ).trans (map_zero _).symm)
-  have hpre : h ⁻¹ᵁ W ≤ h ⁻¹ᵁ U := Scheme.Hom.preimage_mono h i.le
+  have hpre : h ⁻¹ᵁ W ≤ h ⁻¹ᵁ U := AlgebraicGeometry.Scheme.Hom.preimage_mono h i.le
   have hres : T.val.presheaf.map (homOfLE hpre).op s = 0 := by
     have h1 : (Opens.map h.base).map i = homOfLE hpre := Subsingleton.elim _ _
     have h2 : (Opens.map h.base).map j = homOfLE hpre := Subsingleton.elim _ _
-    rw [Scheme.Modules.pushforward_obj_presheaf_map, Scheme.Modules.pushforward_obj_presheaf_map,
+    rw [pushforward_obj_presheaf_map, pushforward_obj_presheaf_map,
       h1, h2] at heq
     exact heq.trans (map_zero _)
   refine (TopCat.Presheaf.germ_res_apply T.val.presheaf (homOfLE hpre) x hxW s).symm.trans ?_
@@ -252,7 +254,7 @@ lemma supportedSections_pushforward_eq_zero {X Y : Scheme.{u}} (h : X ⟶ Y) (Z 
 
 /-! ### The base change of an affine morphism over the base -/
 
-variable {X Y S S' : Scheme.{u}} (g : X ⟶ Y) (f : Y ⟶ S) (b : S' ⟶ S) (E : S'.IdealSheafData)
+variable {X Y S S' : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (f : Y ⟶ S) (b : S' ⟶ S) (E : S'.IdealSheafData)
 
 /-- The morphism `X ×_S S' ⟶ Y ×_S S'` induced by a morphism `g : X ⟶ Y` over `S`. -/
 def baseChangeInducedMap : baseChange (g ≫ f) b ⟶ baseChange f b :=
@@ -281,8 +283,8 @@ lemma isPullback_baseChangeInducedMap :
   exact (IsPullback.of_hasPullback (g ≫ f) b).flip
 
 /-- The base change of an affine morphism over the base is affine. -/
-instance isAffineHom_baseChangeInducedMap [IsAffineHom g] :
-    IsAffineHom (baseChangeInducedMap g f b) :=
+instance isAffineHom_baseChangeInducedMap [AlgebraicGeometry.IsAffineHom g] :
+    AlgebraicGeometry.IsAffineHom (baseChangeInducedMap g f b) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_baseChangeInducedMap g f b)
     inferInstance
 
@@ -293,7 +295,7 @@ lemma preimage_exceptionalComplement_baseChangeInducedMap :
     baseChangeInducedMap g f b ⁻¹ᵁ exceptionalComplement f b E =
       exceptionalComplement (g ≫ f) b E := by
   rw [show exceptionalComplement f b E = pullback.snd f b ⁻¹ᵁ E.support.compl from rfl,
-    ← Scheme.Hom.comp_preimage, baseChangeInducedMap_snd]
+    ← AlgebraicGeometry.Scheme.Hom.comp_preimage, baseChangeInducedMap_snd]
 
 /-- The inverse image under `AlgebraicGeometry.baseChangeInducedMap` of `pr_{S'}^{-1}(Supp E)` in
 `Y ×_S S'`, written as the complement of the open complement, is its counterpart in
@@ -312,10 +314,10 @@ private lemma preimage_compl_exceptionalComplement_baseChangeInducedMap :
 /-- **Stacks Project, Tag 02KG** for the cartesian square of
 `AlgebraicGeometry.isPullback_baseChangeInducedMap`: the base-change morphism
 `pr_Y^* g_* F ⟶ g'_* pr_X^* F` is an isomorphism, `g` being affine and `F` quasi-coherent. -/
-def baseChangePushforwardIso [IsAffineHom g] (F : X.Modules) [F.IsQuasicoherent] :
-    (Scheme.Modules.pullback (pullback.fst f b)).obj ((Scheme.Modules.pushforward g).obj F) ≅
-      (Scheme.Modules.pushforward (baseChangeInducedMap g f b)).obj
-        ((Scheme.Modules.pullback (pullback.fst (g ≫ f) b)).obj F) :=
+def baseChangePushforwardIso [AlgebraicGeometry.IsAffineHom g] (F : X.Modules) [F.IsQuasicoherent] :
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj ((pushforward g).obj F) ≅
+      (pushforward (baseChangeInducedMap g f b)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (g ≫ f) b)).obj F) :=
   have := Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom
     (isPullback_baseChangeInducedMap g f b) F
   asIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
@@ -332,42 +334,42 @@ it is an epimorphism by `AlgebraicGeometry.epi_pushforward_map_of_isAffineHom`, 
 isomorphism away from `pr_{S'}^{-1}(Supp E)` by
 `AlgebraicGeometry.isIso_restrictFunctor_map_pushforward_map`, and its target has no sections
 supported there by `AlgebraicGeometry.supportedSections_pushforward_eq_zero`. -/
-lemma exists_sheafPushforwardIso [IsAffineHom g]
-    [QuasiCompact (Scheme.Opens.ι E.support.compl)] (F : X.Modules) [F.IsQuasicoherent] :
-    ∃ e : sheaf f b E ((Scheme.Modules.pushforward g).obj F) ≅
-        (Scheme.Modules.pushforward (baseChangeInducedMap g f b)).obj (sheaf (g ≫ f) b E F),
-      π f b E ((Scheme.Modules.pushforward g).obj F) ≫ e.hom =
+lemma exists_sheafPushforwardIso [AlgebraicGeometry.IsAffineHom g]
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι E.support.compl)] (F : X.Modules) [F.IsQuasicoherent] :
+    ∃ e : sheaf f b E ((pushforward g).obj F) ≅
+        (pushforward (baseChangeInducedMap g f b)).obj (sheaf (g ≫ f) b E F),
+      π f b E ((pushforward g).obj F) ≫ e.hom =
         (baseChangePushforwardIso g f b F).hom ≫
-          (Scheme.Modules.pushforward (baseChangeInducedMap g f b)).map (π (g ≫ f) b E F) := by
-  have hepi : Epi ((Scheme.Modules.pushforward (baseChangeInducedMap g f b)).map
+          (pushforward (baseChangeInducedMap g f b)).map (π (g ≫ f) b E F) := by
+  have hepi : Epi ((pushforward (baseChangeInducedMap g f b)).map
       (π (g ≫ f) b E F)) :=
     epi_pushforward_map_of_isAffineHom _ _
   have hres : IsIso ((restrictFunctor (exceptionalComplement f b E).ι).map
-      ((Scheme.Modules.pushforward (baseChangeInducedMap g f b)).map (π (g ≫ f) b E F))) :=
+      ((pushforward (baseChangeInducedMap g f b)).map (π (g ≫ f) b E F))) :=
     isIso_restrictFunctor_map_pushforward_map _ _
       (preimage_exceptionalComplement_baseChangeInducedMap g f b E) _
       (isIso_restrictFunctor_map_π (g ≫ f) b E F)
   have hiso : IsIso ((restrictFunctor (exceptionalComplement f b E).ι).map
       ((baseChangePushforwardIso g f b F).hom ≫
-        (Scheme.Modules.pushforward (baseChangeInducedMap g f b)).map (π (g ≫ f) b E F))) := by
+        (pushforward (baseChangeInducedMap g f b)).map (π (g ≫ f) b E F))) := by
     rw [Functor.map_comp]
     infer_instance
   have hmono : Mono ((restrictAdjunction (exceptionalComplement f b E).ι).unit.app
-      ((Scheme.Modules.pushforward (baseChangeInducedMap g f b)).obj (sheaf (g ≫ f) b E F))) :=
-    mono_unit_app_of_supportedSections_eq_zero _ _ fun U s hs ↦
+      ((pushforward (baseChangeInducedMap g f b)).obj (sheaf (g ≫ f) b E F))) :=
+    AlgebraicGeometry.Scheme.Modules.mono_unit_app_of_supportedSections_eq_zero _ _ fun U s hs ↦
       supportedSections_pushforward_eq_zero _ _
         (preimage_compl_exceptionalComplement_baseChangeInducedMap g f b E) _
         (supportedSections_sheaf_eq_zero (g ≫ f) b E F) U s hs
-  exact exists_iso f b E ((Scheme.Modules.pushforward g).obj F) _
+  exact exists_iso f b E ((pushforward g).obj F) _
 
 /-- **Direct image along an affine morphism commutes with strict transform.** For `g : X ⟶ Y`
 an affine morphism over `S` and `F` a quasi-coherent `𝒪_X`-module, the direct image along the
 base change `g' : X ×_S S' ⟶ Y ×_S S'` of the strict transform of `F` is the strict transform of
 `g_* F`. -/
-def sheafPushforwardIso [IsAffineHom g] [QuasiCompact (Scheme.Opens.ι E.support.compl)]
+def sheafPushforwardIso [AlgebraicGeometry.IsAffineHom g] [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι E.support.compl)]
     (F : X.Modules) [F.IsQuasicoherent] :
-    (Scheme.Modules.pushforward (baseChangeInducedMap g f b)).obj (sheaf (g ≫ f) b E F) ≅
-      sheaf f b E ((Scheme.Modules.pushforward g).obj F) :=
+    (pushforward (baseChangeInducedMap g f b)).obj (sheaf (g ≫ f) b E F) ≅
+      sheaf f b E ((pushforward g).obj F) :=
   (exists_sheafPushforwardIso g f b E F).choose.symm
 
 /-- **Stacks Project, Tag 080G.** Let `b : S' ⟶ S` be the blowup of `S` in a closed subscheme
@@ -376,21 +378,22 @@ over `S`, let `F` be a quasi-coherent `𝒪_X`-module and let `g' : X ×_S S' �
 base change of `g`. Then `g'_*` of the strict transform of `F` relative to `b` is the strict
 transform of `g_* F`. -/
 @[stacks 080G]
-def strictTransformSheafPushforwardIso {X Y S : Scheme.{u}}
+def strictTransformSheafPushforwardIso {X Y S : AlgebraicGeometry.Scheme.{u}}
     (g : X ⟶ Y) (f : Y ⟶ S) (I : S.IdealSheafData)
-    (F : X.Modules) [IsAffineHom g] [F.IsQuasicoherent] :
+    (F : X.Modules) [AlgebraicGeometry.IsAffineHom g] [F.IsQuasicoherent] :
     let g' : Stacks.StrictTransform.baseChange (g ≫ f) (blowUpToBase I) ⟶
         Stacks.StrictTransform.baseChange f (blowUpToBase I) :=
       pullback.lift
         (pullback.fst (g ≫ f) (blowUpToBase I) ≫ g)
         (pullback.snd (g ≫ f) (blowUpToBase I))
         (by rw [Category.assoc]; exact pullback.condition)
-    (Scheme.Modules.pushforward g').obj
+    (pushforward g').obj
         (Stacks.StrictTransform.sheaf (g ≫ f) (blowUpToBase I) (exceptionalIdeal I) F) ≅
       Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I)
-        ((Scheme.Modules.pushforward g).obj F) :=
+        ((pushforward g).obj F) :=
   sheafPushforwardIso g f (blowUpToBase I) (exceptionalIdeal I) F
 
 end AlgebraicGeometry
 
 end
+end Stacks

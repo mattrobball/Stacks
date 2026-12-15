@@ -26,9 +26,11 @@ the dual of `H^0` in the base case of the derived Poincaré duality of Tag 03VM.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
@@ -36,10 +38,10 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 coboundary as soon as it induces zero on `H^0`.** -/
 theorem mem_coboundaries_of_homologyMap_eq_zero {K L : CochainComplex C ℤ} (W : C) [Injective W]
     (d : ℤ) (ι : (CochainComplex.singleFunctor C d).obj W ⟶ L) [QuasiIso ι] [(L⟦d⟧).IsKInjective]
-    (z : Cocycle K L d)
-    (hz : HomologicalComplex.homologyMap (Cocycle.equivHomShift.symm z) 0 = 0) :
-    z ∈ coboundaries K L d := by
-  let z' : K ⟶ L⟦d⟧ := Cocycle.equivHomShift.symm z
+    (z : _root_.CochainComplex.HomComplex.Cocycle K L d)
+    (hz : HomologicalComplex.homologyMap (_root_.CochainComplex.HomComplex.Cocycle.equivHomShift.symm z) 0 = 0) :
+    z ∈ _root_.CochainComplex.HomComplex.coboundaries K L d := by
+  let z' : K ⟶ L⟦d⟧ := _root_.CochainComplex.HomComplex.Cocycle.equivHomShift.symm z
   let ι' : (CochainComplex.singleFunctor C 0).obj W ⟶ L⟦d⟧ :=
     ((CochainComplex.singleFunctors C).shiftIso d 0 d (by omega)).inv.app W ≫ ι⟦d⟧'
   have : QuasiIso (ι⟦d⟧') := (CochainComplex.quasiIso_shift_iff ι d).2 inferInstance
@@ -68,6 +70,7 @@ theorem mem_coboundaries_of_homologyMap_eq_zero {K L : CochainComplex C ℤ} (W 
     rw [hQ, comp_zero] at h
     change (HomotopyCategory.quotient C _ ⋙ DerivedCategory.Qh).map z' = 0
     exact (cancel_mono _).1 (h.trans zero_comp.symm)
-  rwa [← CohomologyClass.toHom_mk_eq_zero_iff, CohomologyClass.toHom_mk]
+  rwa [← _root_.CochainComplex.HomComplex.CohomologyClass.toHom_mk_eq_zero_iff, _root_.CochainComplex.HomComplex.CohomologyClass.toHom_mk]
 
 end CochainComplex.HomComplex
+end Stacks

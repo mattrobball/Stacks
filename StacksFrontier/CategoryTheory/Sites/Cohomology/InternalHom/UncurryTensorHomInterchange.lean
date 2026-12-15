@@ -24,13 +24,15 @@ uncurrying (Stacks 0A90) is the associator followed by `Tot(A ⊗ ev_s)`, where
 * `AlgebraicGeometry.RingedSite.uncurryMap_tensorHomInterchange`: the identity above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -143,3 +145,4 @@ theorem uncurryMap_tensorHomInterchange
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -137,7 +137,7 @@ theorem pullbackUnitAut_eq_iff
       a.hom ≫ _root_.SheafOfModules.unitToPushforwardObjUnit φ =
         _root_.SheafOfModules.unitToPushforwardObjUnit φ ≫
           (_root_.SheafOfModules.pushforward.{u} φ).map b.hom := by
-  refine Iff.trans ?_ (_root_.SheafOfModules.pullback_map_unit_comm_iff φ a.hom b.hom)
+  refine Iff.trans ?_ (pullback_map_unit_comm_iff φ a.hom b.hom)
   refine ⟨fun h => ?_, fun h => ?_⟩
   · have h' : (pullbackUnitIso φ).inv ≫
         ((_root_.SheafOfModules.pullback.{u} φ).map a.hom ≫ (pullbackUnitIso φ).hom) = b.hom :=
@@ -198,7 +198,7 @@ sections as well. -/
 theorem pullbackUnitAut_eq_autPow
     (hφ : ∀ (X : Cᵒᵖ) (r : S.obj.obj X), φ.hom.app X r = r ^ p)
     (a : _root_.SheafOfModules.unit S ≅ _root_.SheafOfModules.unit S) :
-    pullbackUnitAut φ a = a.autPow p :=
+    pullbackUnitAut φ a = (CategoryTheory.Iso.autPow a p) :=
   (pullbackUnitAut_eq_iff_val_app_one φ a _).2 fun X =>
     (hφ X _).trans (unitAut_autPow_val_app_one a X _ rfl p).symm
 

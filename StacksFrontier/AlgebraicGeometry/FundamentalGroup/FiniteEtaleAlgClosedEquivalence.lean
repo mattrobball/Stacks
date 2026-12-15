@@ -37,13 +37,15 @@ them, taking Tag 0A48 as an argument; here that argument is supplied by the theo
 * [Stacks Project, Tag 0A48](https://stacks.math.columbia.edu/tag/0A48)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0A49.** Let `k ⊆ k'` be an extension of algebraically closed fields and
 let `f : X ⟶ Spec k` be proper. Then base change along the projection `X_{k'} ⟶ X`, that is
@@ -61,12 +63,13 @@ module proving it imports that one; this module is where both inputs are supplie
   sga "1 X 1.8" "more general"]
 theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_isAlgClosed
     {k k' : Type u} [Field k] [Field k'] [Algebra k k'] [IsAlgClosed k] [IsAlgClosed k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k k'))))).IsEquivalence :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_properHenselian_of_isAlgClosed f
     properHenselianFiniteEtaleEquivalence
 
 end AlgebraicGeometry
 
 end
+end Stacks

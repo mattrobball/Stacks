@@ -75,13 +75,15 @@ Sheaves of modules on the slice over `V` are indexed by
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible]
   CategoryTheory.Functor.sheafPushforwardContinuous
@@ -180,3 +182,4 @@ theorem homMap_single_quasiIso_of_isLocallyFiniteFreeSummand
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

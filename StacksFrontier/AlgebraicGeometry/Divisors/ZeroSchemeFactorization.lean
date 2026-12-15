@@ -38,34 +38,36 @@ steps are both ordinary applications of the sheaf condition on `Y`.
 * [Stacks Project, Tag 02OQ](https://stacks.math.columbia.edu/tag/02OQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite TensorProduct
+open _root_.CategoryTheory TopologicalSpace Opposite TensorProduct
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Factoring a morphism through the closed subscheme cut out by an ideal sheaf is the same as
 that ideal sheaf being below the kernel of the morphism. -/
-theorem factorsThrough_ideal_iff_ideal_le_ker {X Y : Scheme.{u}} (I : X.IdealSheafData)
+theorem factorsThrough_ideal_iff_ideal_le_ker {X Y : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (f : Y ⟶ X) :
     (∃ g : Y ⟶ I.subscheme, g ≫ I.subschemeι = f) ↔ I ≤ f.ker := by
   constructor
   · rintro ⟨g, hg⟩
-    rw [← Scheme.IdealSheafData.ker_subschemeι I, ← hg]
-    exact Scheme.Hom.le_ker_comp g I.subschemeι
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι I, ← hg]
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp g I.subschemeι
   · intro h
-    exact ⟨f.toImage ≫ Scheme.IdealSheafData.inclusion h, by simp⟩
+    exact ⟨f.toImage ≫ AlgebraicGeometry.Scheme.IdealSheafData.inclusion h, by simp⟩
 
 /-- The canonical map on global sections is the pullback of the global section. -/
-theorem pullbackGlobalSections_eq_pullbackSection {X Y : Scheme.{u}} (f : Y ⟶ X)
+theorem pullbackGlobalSections_eq_pullbackSection {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (L : X.Modules) (h : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ (⊤ : X.Opens)) (s : Γ(L, ⊤)) :
     pullbackGlobalSections f L s = Scheme.Modules.pullbackSection f L ⊤ ⊤ h s := rfl
 
 /-- Two successive restrictions of a section of a module are the composite restriction. -/
-private theorem presheaf_map_homOfLE_apply {Y : Scheme.{u}} (M : Y.Modules)
+private theorem presheaf_map_homOfLE_apply {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules)
     {V₁ V₂ V₃ : Y.Opens} (h₁ : V₁ ≤ V₂) (h₂ : V₂ ≤ V₃) (h₃ : V₁ ≤ V₃) (t : M.presheaf.obj (op V₃)) :
     M.presheaf.map (homOfLE h₁).op (M.presheaf.map (homOfLE h₂).op t) =
       M.presheaf.map (homOfLE h₃).op t := by
@@ -74,16 +76,16 @@ private theorem presheaf_map_homOfLE_apply {Y : Scheme.{u}} (M : Y.Modules)
 
 /-- Pulling back a section and then restricting is the same as restricting the section to a
 smaller open of the target first. -/
-theorem pullbackSection_res_source {X Y : Scheme.{u}} (f : Y ⟶ X) (L : X.Modules)
+theorem pullbackSection_res_source {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (L : X.Modules)
     {U U' : X.Opens} (hUU' : U' ≤ U) {V : Y.Opens} (h : V ≤ f ⁻¹ᵁ U) (h' : V ≤ f ⁻¹ᵁ U')
     (a : Γ(L, U)) :
     Scheme.Modules.pullbackSection f L U' V h' (L.presheaf.map (homOfLE hUU').op a) =
       Scheme.Modules.pullbackSection f L U V h a := by
   have hpre : f ⁻¹ᵁ U' ≤ f ⁻¹ᵁ U := fun z hz => hUU' hz
-  set t := ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app L).val.app (op U) a
-  have hnat : ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app L).val.app (op U')
+  set t := ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app L).val.app (op U) a
+  have hnat : ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app L).val.app (op U')
         (L.presheaf.map (homOfLE hUU').op a) =
-      ((Scheme.Modules.pullback f).obj L).presheaf.map (homOfLE hpre).op t :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L).presheaf.map (homOfLE hpre).op t :=
     PresheafOfModules.naturality_apply _ _ _
   unfold Scheme.Modules.pullbackSection
   rw [hnat]
@@ -104,11 +106,11 @@ private theorem tmul_one_eq_zero_iff {R S M : Type u} [CommRing R] [CommRing S] 
 
 /-- **The affine-local vanishing criterion**, with the base-change comparison as a parameter so
 that the two spellings of `1 ⊗ b` never have to be reconciled under a named definition. -/
-private theorem pullbackSection_eq_zero_iff_of_iso {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem pullbackSection_eq_zero_iff_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (L : X.Modules) {U : X.Opens} {V : Y.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
     (Φ : ((ModuleCat.extendScalars (f.appLE U V hVU).hom).obj
         (ModuleCat.of Γ(X, U) Γ(L, U))) ≅
-      ModuleCat.of Γ(Y, V) Γ((Scheme.Modules.pullback f).obj L, V))
+      ModuleCat.of Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L, V))
     (hΦ : ∀ b : Γ(L, U), Φ.hom ((1 : Γ(Y, V)) ⊗ₜ[Γ(X, U), (f.appLE U V hVU).hom] b) =
       Scheme.Modules.pullbackSection f L U V hVU b)
     (e : Γ(L, U) ≃ₗ[Γ(X, U)] Γ(X, U)) (b : Γ(L, U)) :
@@ -125,9 +127,9 @@ private theorem pullbackSection_eq_zero_iff_of_iso {X Y : Scheme.{u}} (f : Y ⟶
 /-- **The affine-local vanishing criterion.** On a pair of affine opens `V ⊆ f⁻¹U` with the
 invertible module trivialized on `U` by `e`, the pullback of a section of `L` over `U` vanishes
 on `V` exactly when the function representing it does. -/
-theorem pullbackSection_eq_zero_iff_appLE_eq_zero {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (L : X.Modules) [L.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens}
-    (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (e : Γ(L, U) ≃ₗ[Γ(X, U)] Γ(X, U))
+theorem pullbackSection_eq_zero_iff_appLE_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (L : X.Modules) [L.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (e : Γ(L, U) ≃ₗ[Γ(X, U)] Γ(X, U))
     (b : Γ(L, U)) :
     Scheme.Modules.pullbackSection f L U V hVU b = 0 ↔ f.appLE U V hVU (e b) = 0 :=
   pullbackSection_eq_zero_iff_of_iso f L hVU
@@ -135,19 +137,19 @@ theorem pullbackSection_eq_zero_iff_appLE_eq_zero {X Y : Scheme.{u}} (f : Y ⟶ 
     (affinePullbackSectionsBaseChangeIso_one_tmul f L hU hV hVU) e b
 
 /-- Restricting the pullback of a section to a smaller open of the source. -/
-theorem pullbackSection_res_target {X Y : Scheme.{u}} (f : Y ⟶ X) (L : X.Modules)
+theorem pullbackSection_res_target {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (L : X.Modules)
     {U : X.Opens} {V V' : Y.Opens} (hV'V : V' ≤ V) (h : V ≤ f ⁻¹ᵁ U) (h' : V' ≤ f ⁻¹ᵁ U)
     (a : Γ(L, U)) :
-    ((Scheme.Modules.pullback f).obj L).presheaf.map (homOfLE hV'V).op
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L).presheaf.map (homOfLE hV'V).op
         (Scheme.Modules.pullbackSection f L U V h a) =
       Scheme.Modules.pullbackSection f L U V' h' a := by
-  set t := ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app L).val.app (op U) a
+  set t := ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app L).val.app (op U) a
   unfold Scheme.Modules.pullbackSection
   exact presheaf_map_homOfLE_apply _ hV'V h h' t
 
 /-- If the pullback of a global section vanishes, so does its pullback read over any open of
 the target restricted to any open of the source. -/
-theorem pullbackSection_eq_zero_of_pullbackGlobalSections_eq_zero {X Y : Scheme.{u}} (f : Y ⟶ X)
+theorem pullbackSection_eq_zero_of_pullbackGlobalSections_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (L : X.Modules) (s : Γ(L, ⊤)) (h0 : pullbackGlobalSections f L s = 0) {U : X.Opens}
     {V : Y.Opens} (hV : V ≤ f ⁻¹ᵁ U) :
     Scheme.Modules.pullbackSection f L U V hV
@@ -161,9 +163,9 @@ theorem pullbackSection_eq_zero_of_pullbackGlobalSections_eq_zero {X Y : Scheme.
 
 /-- The pullback of a global section vanishes on `V` exactly when it does so for the function
 representing the section on a trivializing affine open above `V`. -/
-theorem pullbackSection_eq_zero_iff_appLE_eq_zero_of_trivialization {X Y : Scheme.{u}}
+theorem pullbackSection_eq_zero_iff_appLE_eq_zero_of_trivialization {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : Y ⟶ X) (L : X.Modules) [L.IsQuasicoherent] (s : Γ(L, ⊤)) {U : X.Opens}
-    (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     (e : Γ(L, U) ≃ₗ[Γ(X, U)] Γ(X, U)) :
     Scheme.Modules.pullbackSection f L U V hVU
         (L.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op s) = 0 ↔
@@ -171,16 +173,16 @@ theorem pullbackSection_eq_zero_iff_appLE_eq_zero_of_trivialization {X Y : Schem
   pullbackSection_eq_zero_iff_appLE_eq_zero f L hU hV hVU e _
 
 /-- Being below the kernel ideal sheaf is checked on affine opens. -/
-private theorem le_ker_iff {X Y : Scheme.{u}} (I : X.IdealSheafData) (f : Y ⟶ X) :
+private theorem le_ker_iff {X Y : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (f : Y ⟶ X) :
     I ≤ f.ker ↔ ∀ U : X.affineOpens, I.ideal U ≤ RingHom.ker (f.app U.val).hom :=
-  Scheme.IdealSheafData.le_ofIdeals_iff
+  AlgebraicGeometry.Scheme.IdealSheafData.le_ofIdeals_iff
 
 /-- The data the local argument needs above a point of an affine open: a trivializing basic
 open of that affine open, and an affine open of the source mapping into it. -/
-private theorem exists_trivializing_pair {X Y : Scheme.{u}} (f : Y ⟶ X) (L : X.Modules)
+private theorem exists_trivializing_pair {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (U : X.affineOpens) (y : Y) (hy : f y ∈ U.val) :
-    ∃ (g : Γ(X, U.val)) (V : Y.Opens), IsAffineOpen V ∧ y ∈ V ∧ V ≤ f ⁻¹ᵁ X.basicOpen g ∧
+    ∃ (g : Γ(X, U.val)) (V : Y.Opens), AlgebraicGeometry.IsAffineOpen V ∧ y ∈ V ∧ V ≤ f ⁻¹ᵁ X.basicOpen g ∧
       X.basicOpen g ≤ U.val ∧
       Nonempty (Γ(L, X.basicOpen g) ≃ₗ[Γ(X, X.basicOpen g)] Γ(X, X.basicOpen g)) := by
   obtain ⟨g, hfy, hgU, he⟩ := exists_basicOpen_linearEquiv L U (f y) hy
@@ -190,16 +192,16 @@ private theorem exists_trivializing_pair {X Y : Scheme.{u}} (f : Y ⟶ X) (L : X
   exact ⟨g, V, hVaff, hyV, hVsub, hgU, he⟩
 
 /-- The same data above an arbitrary point of the source. -/
-private theorem exists_trivializing_pair_top {X Y : Scheme.{u}} (f : Y ⟶ X) (L : X.Modules)
+private theorem exists_trivializing_pair_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (y : Y) :
-    ∃ (W : X.Opens) (V : Y.Opens), IsAffineOpen W ∧ IsAffineOpen V ∧ y ∈ V ∧ V ≤ f ⁻¹ᵁ W ∧
+    ∃ (W : X.Opens) (V : Y.Opens), AlgebraicGeometry.IsAffineOpen W ∧ AlgebraicGeometry.IsAffineOpen V ∧ y ∈ V ∧ V ≤ f ⁻¹ᵁ W ∧
       Nonempty (Γ(L, W) ≃ₗ[Γ(X, W)] Γ(X, W)) := by
   obtain ⟨U, hU⟩ := Stacks.Divisors.exists_affineOpens_mem (f y)
   obtain ⟨g, V, hVaff, hyV, hVsub, -, he⟩ := exists_trivializing_pair f L U y hU
   exact ⟨X.basicOpen g, V, U.property.basicOpen g, hVaff, hyV, hVsub, he⟩
 
 /-- Restriction of a section of the structure sheaf along `f`, as an `appLE`. -/
-private theorem map_app_eq_appLE {X Y : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} {V : Y.Opens}
+private theorem map_app_eq_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} {V : Y.Opens}
     (hV : V ≤ f ⁻¹ᵁ U) (x : Γ(X, U)) :
     Y.presheaf.map (homOfLE hV).op (f.app U x) = f.appLE U V hV x :=
   (ConcreteCategory.comp_apply (f.app U) (Y.presheaf.map (homOfLE hV).op) x).symm
@@ -207,9 +209,9 @@ private theorem map_app_eq_appLE {X Y : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} 
 /-- **Stacks Tag 02OR (2).** A global section of an invertible module vanishes after pullback
 along `f` if and only if `f` factors through its zero scheme. -/
 @[stacks 02OR "factorization"]
-theorem pullbackSection_eq_zero_iff_factorsThrough_zeroScheme (X : Scheme.{u}) (L : X.Modules)
+theorem pullbackSection_eq_zero_iff_factorsThrough_zeroScheme (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : Γ(L, ⊤))
-    {Y : Scheme.{u}} (f : Y ⟶ X) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) :
     pullbackGlobalSections f L s = 0 ↔
       ∃ g : Y ⟶ (zeroScheme X L s).subscheme,
         g ≫ (zeroScheme X L s).subschemeι = f := by
@@ -228,7 +230,7 @@ theorem pullbackSection_eq_zero_iff_factorsThrough_zeroScheme (X : Scheme.{u}) (
       (fun y => homOfLE (hVU y)) hcover _ 0 fun y => ?_
     refine Eq.trans ?_ (map_zero _).symm
     refine (map_app_eq_appLE f (hVU y) x).trans ?_
-    rw [← Scheme.Hom.map_appLE f (hVsub y) (homOfLE (hgU y)).op,
+    rw [← AlgebraicGeometry.Scheme.Hom.map_appLE f (hVsub y) (homOfLE (hgU y)).op,
       ConcreteCategory.comp_apply]
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp
       (((zeroScheme_ideal_of_trivialization X L s ⟨X.basicOpen (gg y), U.property.basicOpen (gg y)⟩
@@ -247,12 +249,12 @@ theorem pullbackSection_eq_zero_iff_factorsThrough_zeroScheme (X : Scheme.{u}) (
     have hcover : (⊤ : Y.Opens) ≤ ⨆ y, VV y := fun z _ =>
       TopologicalSpace.Opens.mem_iSup.mpr ⟨z, hyV z⟩
     let F : TopCat.Sheaf AddCommGrpCat Y :=
-      ⟨((Scheme.Modules.pullback f).obj L).presheaf,
-        ((Scheme.Modules.pullback f).obj L).isSheaf⟩
+      ⟨((AlgebraicGeometry.Scheme.Modules.pullback f).obj L).presheaf,
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L).isSheaf⟩
     refine F.eq_of_locally_eq' (U := VV) ⊤ (fun y => homOfLE le_top) hcover _ 0 fun y => ?_
     have hVtop : VV y ≤ f ⁻¹ᵁ (⊤ : X.Opens) := by simp
     simp only [map_zero]
-    change ((Scheme.Modules.pullback f).obj L).presheaf.map (homOfLE (le_top : VV y ≤ ⊤)).op
+    change ((AlgebraicGeometry.Scheme.Modules.pullback f).obj L).presheaf.map (homOfLE (le_top : VV y ≤ ⊤)).op
       (pullbackGlobalSections f L s) = 0
     rw [pullbackGlobalSections_eq_pullbackSection f L htop s,
       pullbackSection_res_target f L (le_top : VV y ≤ ⊤) htop hVtop s,
@@ -271,7 +273,7 @@ zero, the zero scheme is the largest. Closed subschemes are ordered by their ide
 geometric inclusion is the reverse of that order, which is why the statement is about the order
 dual. -/
 @[stacks 02OR "maximal"]
-theorem zeroScheme_isGreatest_vanishingClosedSubscheme (X : Scheme.{u}) (L : X.Modules)
+theorem zeroScheme_isGreatest_vanishingClosedSubscheme (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : Γ(L, ⊤)) :
     IsGreatest
       {I : (X.IdealSheafData)ᵒᵈ |
@@ -281,7 +283,7 @@ theorem zeroScheme_isGreatest_vanishingClosedSubscheme (X : Scheme.{u}) (L : X.M
     (zeroScheme X L s).subschemeι).2 ⟨𝟙 _, Category.id_comp _⟩, ?_⟩
   intro I hI
   change zeroScheme X L s ≤ OrderDual.ofDual I
-  simpa only [Scheme.IdealSheafData.ker_subschemeι] using
+  simpa only [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι] using
     (factorsThrough_ideal_iff_ideal_le_ker _ _).1
       ((pullbackSection_eq_zero_iff_factorsThrough_zeroScheme X L s
         (OrderDual.ofDual I).subschemeι).1 hI)
@@ -289,3 +291,4 @@ theorem zeroScheme_isGreatest_vanishingClosedSubscheme (X : Scheme.{u}) (L : X.M
 end AlgebraicGeometry
 
 end
+end Stacks

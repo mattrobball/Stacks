@@ -192,7 +192,7 @@ fibre; condition (2), `Algebra.QuasiFiniteAt R q`, is instead Mathlib's instance
 weaker hypotheses than the source's. The second sentence needs no declaration:
 `Algebra.QuasiFinite R S` for `[Algebra.Unramified R S]` is `inferInstance`. See the module
 docstring.", ega "IV 17.4.3" "affine case", ega "IV 17.4.1.2" "quasi-finite (ring case)"]
-public theorem Algebra.isOpen_singleton_fiber_of_isUnramifiedAt {R S : Type*} [CommRing R]
+public theorem _root_.Stacks.Algebra.isOpen_singleton_fiber_of_isUnramifiedAt {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.FiniteType R S] (q : PrimeSpectrum S)
     [Algebra.IsUnramifiedAt R q.asIdeal] :
     IsOpen (X := PrimeSpectrum.comap (algebraMap R S) ⁻¹' {q.comap (algebraMap R S)}) {⟨q, rfl⟩} :=

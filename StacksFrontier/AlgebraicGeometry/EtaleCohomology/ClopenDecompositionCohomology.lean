@@ -35,8 +35,8 @@ Ext^q(ℤ, j_k^{-1} F)` by the adjunction `j_{k!} ⊣ j_k^{-1}` of exact functor
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -61,7 +61,7 @@ induce an isomorphism `⊕_k P_k ≅ Z`, then `x ↦ (x ∘ g_k)_k` is a bijecti
 theorem bijective_mk₀_comp_pi_of_isIso_biproduct_desc {ι : Type*} [Finite ι]
     {P : ι → C} {Z M : C} (g : ∀ k, P k ⟶ Z) [IsIso (biproduct.desc g)] (n : ℕ) :
     Function.Bijective
-      (fun (x : Ext.{w} Z M n) (k : ι) => (Ext.mk₀ (g k)).comp x (zero_add n)) := by
+      (fun (x : CategoryTheory.Abelian.Ext.{w} Z M n) (k : ι) => (Ext.mk₀ (g k)).comp x (zero_add n)) := by
   classical
   cases nonempty_fintype ι
   let s : ∀ k, Z ⟶ P k := fun k => inv (biproduct.desc g) ≫ biproduct.π P k
@@ -108,7 +108,7 @@ theorem extMap_mk₀_comp_mapExactFunctor
     {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) [L.Additive] [PreservesFiniteLimits L]
     [PreservesFiniteColimits L] [R.Additive] [PreservesFiniteLimits R] [PreservesFiniteColimits R]
     (G : D ⥤ C) [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
-    (ρ : G ≅ R) {ZD : D} {ZC : C} (κ : G.obj ZD ≅ ZC) {F : D} {q : ℕ} (x : Ext.{w} ZD F q) :
+    (ρ : G ≅ R) {ZD : D} {ZC : C} (κ : G.obj ZD ≅ ZC) {F : D} {q : ℕ} (x : CategoryTheory.Abelian.Ext.{w} ZD F q) :
     Stacks.ExtAdjunction.extMap adj ZC F q
         (((Ext.mk₀ κ.inv).comp (x.mapExactFunctor G) (zero_add q)).comp
           (Ext.mk₀ (ρ.hom.app F)) (add_zero q)) =
@@ -126,7 +126,7 @@ namespace CategoryTheory.Limits
 
 /-- A morphism out of a finite biproduct all of whose summands but one are zero is an
 isomorphism as soon as its component at the remaining summand is. -/
-theorem isIso_biproduct_desc_of_isZero {C : Type*} [Category* C] [Preadditive C]
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_biproduct_desc_of_isZero {C : Type*} [Category* C] [Preadditive C]
     {ι : Type*} {P : ι → C} [HasBiproduct P] {Z : C}
     (f : ∀ k, P k ⟶ Z) (m : ι) (hz : ∀ k, k ≠ m → IsZero (P k)) [IsIso (f m)] :
     IsIso (biproduct.desc f) := by
@@ -147,7 +147,7 @@ attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 variable {Y : Scheme.{u}} {ι : Type} [Fintype ι] [DecidableEq ι] {U : ι → Scheme.{u}}
   (j : ∀ k, U k ⟶ Y) [∀ k, IsOpenImmersion (j k)]
-  (hdisj : Pairwise fun k m => Disjoint (Set.range (j k).base) (Set.range (j m).base))
+  (hdisj : _root_.Pairwise fun k m => Disjoint (Set.range (j k).base) (Set.range (j m).base))
   (hcov : ⋃ k, Set.range (j k).base = Set.univ)
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -172,7 +172,7 @@ theorem isIso_biproduct_desc_extensionByZero_counit [Finite ι]
     (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
     IsIso (biproduct.desc fun k => (extensionByZeroAdj.{u, v} (j k)).counit.app F) :=
   haveI (k : ι) : HasSheafify (U k).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-    Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
+    AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
   by
   refine isIso_of_isIso_etaleAbelianInverseImage_family.{u, v} (fun a : ULift.{u} ι => j a.down)
     (by
@@ -189,28 +189,28 @@ theorem isIso_biproduct_desc_extensionByZero_counit [Finite ι]
     isIso_etaleAbelianInverseImage_map_counit_of_factors (j m) (j m) (𝟙 _) (Category.id_comp _) F
   have h2 : IsIso (biproduct.desc fun k => (etaleAbelianInverseImage.{u, v} (j m)).map
       ((extensionByZeroAdj.{u, v} (j k)).counit.app F)) :=
-    isIso_biproduct_desc_of_isZero _ m fun k hk =>
+    CategoryTheory.Limits.isIso_biproduct_desc_of_isZero _ m fun k hk =>
       isZero_etaleAbelianInverseImage_extensionByZero_of_disjoint (j m) (j k)
         (hdisj (Ne.symm hk)) _
   exact IsIso.comp_isIso' inferInstance h2
 
-variable [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+variable [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [∀ k, haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (U k);
+  [∀ k, haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (U k);
     HasExt.{w} (Sheaf (U k).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 section OneOpen
 
 variable {V : Scheme.{u}} (i : V ⟶ Y) [IsOpenImmersion i]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} V;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} V;
     HasExt.{w} (Sheaf V.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 /-- The adjunction map of `i_! ⊣ i^{-1}` on `Ext` out of the constant sheaf of `V`, read on
 `H^q(V, i^{-1} F)` through `i^{-1} ≅ (restriction to V)`. -/
 abbrev restrictionExtMap (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (q : ℕ)
-    (y : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} V
+    (y : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} V
       Sheaf.H.{w} ((etaleAbelianInverseImage.{u, v} i).obj F) q) :
-    Ext.{w} ((extensionByZero.{u, v} i).obj ((constantSheaf V.smallEtaleTopology
+    CategoryTheory.Abelian.Ext.{w} ((extensionByZero.{u, v} i).obj ((constantSheaf V.smallEtaleTopology
       AddCommGrpCat.{max (u + 1) v}).obj (AddCommGrpCat.of (ULift ℤ)))) F q :=
   Stacks.ExtAdjunction.extMap (extensionByZeroAdj.{u, v} i) _ F q
     (y.comp (Ext.mk₀ ((etaleAbelianInverseImageRestrictionIso.{u, v} i).hom.app F)) (add_zero q))
@@ -226,7 +226,7 @@ theorem bijective_restrictionExtMap
 `i_! ℤ_V ≅ i_! i^{-1} ℤ_Y ⟶ ℤ_Y`. -/
 theorem restrictionExtMap_etaleCohomologyRestrictionMap
     (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       Sheaf.H.{w} F q) :
     restrictionExtMap.{w} i F q (etaleCohomologyRestrictionMap.{u, v, w} i F q x) =
       (Ext.mk₀ ((extensionByZero.{u, v} i).mapIso
@@ -252,11 +252,11 @@ include hdisj hcov in
 theorem bijective_etaleCohomologyRestrictionMap_pi [Finite ι]
     (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (q : ℕ) :
     haveI (k : ι) : HasSheafify (U k).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-      Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
+      AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
     Function.Bijective (fun (x : Sheaf.H.{w} F q) (k : ι) =>
       etaleCohomologyRestrictionMap.{u, v, w} (j k) F q x) :=
   haveI (k : ι) : HasSheafify (U k).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-    Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
+    AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
   by
   have hε := isIso_biproduct_desc_extensionByZero_counit j hdisj hcov
     ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
@@ -287,11 +287,11 @@ invertible on `Y`, through the pullbacks `Stacks.EtaleCohomology.rootsOfUnityPul
 theorem bijective_rootsOfUnityPullbackMap_pi [Finite ι] {n : ℕ} (hn : IsUnit ((n : ℕ) : Γ(Y, ⊤)))
     (q : ℕ) :
     haveI (k : ι) : HasSheafify (U k).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-      Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
+      AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
     Function.Bijective (fun (x : Sheaf.H.{w} (Stacks.Kummer.rootsOfUnitySheaf.{u, v} Y n) q)
       (k : ι) => rootsOfUnityPullbackMap.{u, v, w} (j k) n q x) :=
   haveI (k : ι) : HasSheafify (U k).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-    Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
+    AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
   by
   have hb : ∀ k, Function.Bijective
       (Sheaf.H.map (Stacks.Kummer.rootsOfUnityInverseImageComparison.{u, v} (j k) n) q) :=

@@ -42,9 +42,10 @@ unchanged — together with successive approximation in the complete ring.
 * [Stacks Project, Tag 0BG3](https://stacks.math.columbia.edu/tag/0BG3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -68,37 +69,38 @@ public theorem surjective_of_maximalIdeal_eq_span_image {A R : Type*} [CommRing 
   exact surjective_of_mk_map_comp_surjective (I := maximalIdeal A) f (by rw [hmap]; exact hres)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism from the spectrum of a local ring, whose closed point goes to `p`, is the
 morphism from the spectrum of the stalk at `p` attached to a local homomorphism out of that
 stalk. This is `AlgebraicGeometry.Scheme.stalkClosedPointTo` with its base point transported to
 `p`, so that the homomorphism is stated on the stalk at `p` itself. -/
 @[ega "I 2.4.4" "partial", ega "I 3.4.5" "partial"]
-public theorem exists_stalkHom_of_closedPoint_eq {X : Scheme.{u}} {R : CommRingCat.{u}}
-    [IsLocalRing R] (a : Spec R ⟶ X) {p : X} (hp : a (closedPoint R) = p) :
+public theorem exists_stalkHom_of_closedPoint_eq {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    [IsLocalRing R] (a : AlgebraicGeometry.Spec R ⟶ X) {p : X} (hp : a (closedPoint R) = p) :
     ∃ g : X.presheaf.stalk p ⟶ R, IsLocalHom g.hom ∧
-      Spec.map g ≫ X.fromSpecStalk p = a ∧
-      Set.range g.hom = Set.range (Scheme.stalkClosedPointTo a).hom ∧
-      ∀ y : X.presheaf.stalk p, g.hom y = (Scheme.stalkClosedPointTo a).hom (hp.symm ▸ y) := by
+      AlgebraicGeometry.Spec.map g ≫ X.fromSpecStalk p = a ∧
+      Set.range g.hom = Set.range (AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom ∧
+      ∀ y : X.presheaf.stalk p, g.hom y = (AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom (hp.symm ▸ y) := by
   subst hp
-  exact ⟨Scheme.stalkClosedPointTo a, inferInstance,
-    Scheme.Spec_stalkClosedPointTo_fromSpecStalk a, rfl, fun _ => rfl⟩
+  exact ⟨AlgebraicGeometry.Scheme.stalkClosedPointTo a, inferInstance,
+    AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk a, rfl, fun _ => rfl⟩
 
 /-- An isomorphism of the residue fields at the closed point translates into surjectivity of the
 residue map of the homomorphism out of the stalk: the latter is the former followed by the
 residue field of the isomorphism between the stalk of `Spec R` at its closed point and `R`. -/
-public theorem surjective_residue_comp_of_isIso_residueFieldMap {X : Scheme.{u}}
-    {R : CommRingCat.{u}} [IsLocalRing R] (a : Spec R ⟶ X)
+public theorem surjective_residue_comp_of_isIso_residueFieldMap {X : AlgebraicGeometry.Scheme.{u}}
+    {R : CommRingCat.{u}} [IsLocalRing R] (a : AlgebraicGeometry.Spec R ⟶ X)
     (hiso : IsIso (a.residueFieldMap (closedPoint R))) :
     Function.Surjective ((Ideal.Quotient.mk (maximalIdeal R)).comp
-      (Scheme.stalkClosedPointTo a).hom) := by
-  let p : Spec R := IsLocalRing.closedPoint R
-  let e : (Spec R).presheaf.stalk p ≅ R := stalkClosedPointIso R
-  have hcomp : IsLocalRing.ResidueField.map (Scheme.stalkClosedPointTo a).hom =
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom) := by
+  let p : AlgebraicGeometry.Spec R := IsLocalRing.closedPoint R
+  let e : (AlgebraicGeometry.Spec R).presheaf.stalk p ≅ R := AlgebraicGeometry.stalkClosedPointIso R
+  have hcomp : IsLocalRing.ResidueField.map (AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom =
       (IsLocalRing.ResidueField.map e.hom.hom).comp (a.residueFieldMap p).hom :=
     IsLocalRing.ResidueField.map_comp (a.stalkMap p).hom e.hom.hom
   have hsurj : Function.Surjective
-      (IsLocalRing.ResidueField.map (Scheme.stalkClosedPointTo a).hom) := by
+      (IsLocalRing.ResidueField.map (AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom) := by
     rw [hcomp]
     exact (IsLocalRing.ResidueField.mapEquiv e.commRingCatIsoToRingEquiv).surjective.comp
       ((ConcreteCategory.isIso_iff_bijective _).mp hiso).2
@@ -117,7 +119,7 @@ a formalization of the tag; the tag stays on
 thing. In the source the surjection is onto a quotient of the completion of the local ring, and
 over a complete base that quotient is a quotient of the local ring itself. -/
 public theorem exists_surjective_nonsingularFormalArc_of_pointBlowupSequence
-    (s : PointBlowupSequence.{u}) [IsLocallyNoetherian (s.scheme 0)]
+    (s : PointBlowupSequence.{u}) [AlgebraicGeometry.IsLocallyNoetherian (s.scheme 0)]
     [IsPrecomplete (maximalIdeal ((s.scheme 0).presheaf.stalk (s.point 0)))
       ((s.scheme 0).presheaf.stalk (s.point 0))]
     (x : (s.scheme 0).presheaf.stalk (s.point 0))
@@ -132,8 +134,8 @@ public theorem exists_surjective_nonsingularFormalArc_of_pointBlowupSequence
           (g : (s.scheme 0).presheaf.stalk (s.point 0) ⟶ R),
           Function.Surjective g.hom ∧
           maximalIdeal R = Ideal.span {g.hom x} ∧
-          ∃ lifts : (n : ℕ) → Spec R ⟶ s.scheme n,
-            lifts 0 = Spec.map g ≫ (s.scheme 0).fromSpecStalk (s.point 0) ∧
+          ∃ lifts : (n : ℕ) → AlgebraicGeometry.Spec R ⟶ s.scheme n,
+            lifts 0 = AlgebraicGeometry.Spec.map g ≫ (s.scheme 0).fromSpecStalk (s.point 0) ∧
             (∀ n, lifts (n + 1) ≫ s.stepMap n = lifts n) ∧
             (∀ n, lifts n (closedPoint R) = s.point n) := by
   obtain ⟨R, hDomain, hDVR, hComplete, a, hCenter, hiso, hmax, lifts, hlift0, hstep, hpt⟩ :=
@@ -146,7 +148,7 @@ public theorem exists_surjective_nonsingularFormalArc_of_pointBlowupSequence
   have hgres : Function.Surjective ((Ideal.Quotient.mk (maximalIdeal R)).comp g.hom) := by
     intro z
     obtain ⟨y, hy⟩ := surjective_residue_comp_of_isIso_residueFieldMap a hiso z
-    obtain ⟨y', hy'⟩ : (Scheme.stalkClosedPointTo a).hom y ∈ Set.range g.hom := by
+    obtain ⟨y', hy'⟩ : (AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom y ∈ Set.range g.hom := by
       rw [hgrange]; exact ⟨y, rfl⟩
     exact ⟨y', by rw [RingHom.comp_apply, hy']; exact hy⟩
   refine ⟨R, hDomain, hDVR, hComplete, g, ?_, hgmax, lifts, ?_, hstep, hpt⟩
@@ -155,30 +157,30 @@ public theorem exists_surjective_nonsingularFormalArc_of_pointBlowupSequence
 
 /-- The stalk map of an isomorphism of schemes is an isomorphism. This states the instance at a
 variable point, so that it applies at a point written as a prime ideal of a ring. -/
-public theorem isIso_stalkMap_hom_of_iso {X Y : Scheme.{u}} (e : X ≅ Y) (z : X) :
+public theorem isIso_stalkMap_hom_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) (z : X) :
     IsIso (e.hom.stalkMap z) := inferInstance
 
 /-- An isomorphism of the spectrum of a local ring with a scheme, matching the closed point with
 a point `p`, rewrites the canonical morphism from the spectrum of the stalk at `p` as the
 spectrum of a homomorphism out of the ring itself: the two sources differ by the isomorphism
 `ι` of the ring with the stalk. -/
-public theorem exists_isIso_specMap_comp_of_iso_spec {X : Scheme.{u}} (A : Type u) [CommRing A]
-    [IsLocalRing A] {R : CommRingCat.{u}} (eA : Spec (.of A) ≅ X) {p : X}
+public theorem exists_isIso_specMap_comp_of_iso_spec {X : AlgebraicGeometry.Scheme.{u}} (A : Type u) [CommRing A]
+    [IsLocalRing A] {R : CommRingCat.{u}} (eA : AlgebraicGeometry.Spec (.of A) ≅ X) {p : X}
     (hp : eA.hom (closedPoint A) = p) (g : X.presheaf.stalk p ⟶ R) :
     ∃ ι : CommRingCat.of A ⟶ X.presheaf.stalk p, IsIso ι ∧
-      Spec.map (ι ≫ g) = (Spec.map g ≫ X.fromSpecStalk p) ≫ eA.inv := by
+      AlgebraicGeometry.Spec.map (ι ≫ g) = (AlgebraicGeometry.Spec.map g ≫ X.fromSpecStalk p) ≫ eA.inv := by
   subst hp
   have hst : IsIso (eA.hom.stalkMap (closedPoint A)) :=
     isIso_stalkMap_hom_of_iso eA (closedPoint A)
-  have hfrom := Scheme.SpecMap_stalkMap_fromSpecStalk (f := eA.hom) (x := closedPoint A)
+  have hfrom := AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk (f := eA.hom) (x := closedPoint A)
   have key : X.fromSpecStalk (eA.hom (closedPoint A)) ≫ eA.inv =
-      Spec.map (inv (eA.hom.stalkMap (closedPoint A))) ≫
-        Spec.map (stalkClosedPointIso (.of A)).inv := by
-    rw [Spec_stalkClosedPointIso, Spec.map_inv, IsIso.eq_inv_comp, ← Category.assoc, hfrom,
+      AlgebraicGeometry.Spec.map (inv (eA.hom.stalkMap (closedPoint A))) ≫
+        AlgebraicGeometry.Spec.map (AlgebraicGeometry.stalkClosedPointIso (.of A)).inv := by
+    rw [AlgebraicGeometry.Spec_stalkClosedPointIso, AlgebraicGeometry.Spec.map_inv, IsIso.eq_inv_comp, ← Category.assoc, hfrom,
       Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  refine ⟨(stalkClosedPointIso (.of A)).inv ≫ inv (eA.hom.stalkMap (closedPoint A)),
+  refine ⟨(AlgebraicGeometry.stalkClosedPointIso (.of A)).inv ≫ inv (eA.hom.stalkMap (closedPoint A)),
     inferInstance, ?_⟩
-  rw [Spec.map_comp, Spec.map_comp, Category.assoc, key]
+  rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc, key]
 
 /-- A stage of a sequence of point blowups is the blowup of the preceding one at any point equal
 to its centre. This is `AlgebraicGeometry.PointBlowupSequence.stepIso` with the centre named by
@@ -186,9 +188,9 @@ an equation, as `AlgebraicGeometry.ArcBlowupSequence` wants it. -/
 public theorem PointBlowupSequence.exists_stepIso_of_eq (s : PointBlowupSequence.{u}) (i : ℕ)
     {y : s.scheme i} (hy : y = s.point i)
     (hyc : IsClosed ({y} : Set (s.scheme i))) :
-    ∃ e' : s.scheme (i + 1) ≅ blowUp (Scheme.IdealSheafData.vanishingIdeal
+    ∃ e' : s.scheme (i + 1) ≅ blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{y}, hyc⟩ : TopologicalSpace.Closeds (s.scheme i))),
-      e'.hom ≫ blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+      e'.hom ≫ blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{y}, hyc⟩ : TopologicalSpace.Closeds (s.scheme i))) = s.stepMap i := by
   subst hy
   exact ⟨s.stepIso i, (s.stepMap_eq i).symm⟩
@@ -219,14 +221,14 @@ makes the local ring regular. -/
 public theorem exists_isRegularLocalRing_stalk_point_of_pointBlowupSequence (A : Type u)
     [CommRing A] [IsLocalRing A] [IsNormalDomain A] [IsNoetherianRing A]
     [IsAdicComplete (maximalIdeal A) A] (hdim : ringKrullDim A = 2)
-    (s : PointBlowupSequence.{u}) (eX : s.scheme 0 ≅ Spec (.of A))
+    (s : PointBlowupSequence.{u}) (eX : s.scheme 0 ≅ AlgebraicGeometry.Spec (.of A))
     (hp : eX.inv (closedPoint A) = s.point 0)
     (x : (s.scheme 0).presheaf.stalk (s.point 0))
     (hx : x ∈ maximalIdeal ((s.scheme 0).presheaf.stalk (s.point 0)))
     (hExceptional : ∀ n, s.exceptionalIdealAt n =
       Ideal.span {s.stalkImage (n + 1) x}) :
     ∃ n, IsRegularLocalRing ((s.scheme n).presheaf.stalk (s.point n)) := by
-  let : IsLocallyNoetherian (s.scheme 0) := isLocallyNoetherian_of_isOpenImmersion eX.hom
+  let : AlgebraicGeometry.IsLocallyNoetherian (s.scheme 0) := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion eX.hom
   -- the local ring at the initial centre is the complete ring `A`
   obtain ⟨ι, hιiso, hιspec⟩ :=
     exists_isIso_specMap_comp_of_iso_spec A eX.symm hp (𝟙 ((s.scheme 0).presheaf.stalk (s.point 0)))
@@ -243,9 +245,9 @@ public theorem exists_isRegularLocalRing_stalk_point_of_pointBlowupSequence (A :
   have hfsurj : Function.Surjective (κ ≫ g).hom :=
     hgsurj.comp ((ConcreteCategory.isIso_iff_bijective κ).mp hκiso).2
   -- the arc blowup sequence attached to the sequence of point blowups
-  have hκspec' : Spec.map (κ ≫ g) =
-      (Spec.map g ≫ (s.scheme 0).fromSpecStalk (s.point 0)) ≫ eX.hom := hκspec
-  have hbase : lifts 0 ≫ eX.hom = Spec.map (CommRingCat.ofHom (κ ≫ g).hom) := by
+  have hκspec' : AlgebraicGeometry.Spec.map (κ ≫ g) =
+      (AlgebraicGeometry.Spec.map g ≫ (s.scheme 0).fromSpecStalk (s.point 0)) ≫ eX.hom := hκspec
+  have hbase : lifts 0 ≫ eX.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (κ ≫ g).hom) := by
     rw [hlift0, ← hκspec']
     rfl
   let f : A →+* R := (κ ≫ g).hom
@@ -261,15 +263,15 @@ public theorem exists_isRegularLocalRing_stalk_point_of_pointBlowupSequence (A :
         s.exists_stepIso_of_eq i (hpt i) ((hpt i) ▸ s.point_closed i) }
   -- Serre's criterion at the kernel prime
   let : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
-  have hker : Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R))) =
+  have hker : AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R))) =
       (⟨RingHom.ker f, inferInstance⟩ : PrimeSpectrum A) := by
     apply PrimeSpectrum.ext
-    change (PrimeSpectrum.comap f (genericPoint (Spec (.of R)))).asIdeal = RingHom.ker f
-    rw [genericPoint_eq_bot_of_affine]
+    change (PrimeSpectrum.comap f (genericPoint (AlgebraicGeometry.Spec (.of R)))).asIdeal = RingHom.ker f
+    rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
     ext z
     rfl
-  have hgeneric : IsRegularLocalRing ((Spec (.of A)).presheaf.stalk
-      (Spec.map (CommRingCat.ofHom f) (genericPoint (Spec (.of R))))) := by
+  have hgeneric : IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (genericPoint (AlgebraicGeometry.Spec (.of R))))) := by
     rw [hker]
     refine (isRegularLocalRing_stalk_spec_iff A _).mpr ?_
     exact isRegularLocalRing_localization_of_isNormalRing
@@ -282,3 +284,4 @@ public theorem exists_isRegularLocalRing_stalk_point_of_pointBlowupSequence (A :
 end AlgebraicGeometry
 
 end
+end Stacks

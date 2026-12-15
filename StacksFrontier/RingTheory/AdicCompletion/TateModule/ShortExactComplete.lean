@@ -25,9 +25,11 @@ middle term is `I`-adically complete as soon as the submodule is.
 * [Stacks Project, Tag 0EII](https://stacks.math.columbia.edu/tag/0EII)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- **Completeness of the middle term.** Let `0 → M → N → Q → 0` be a short exact sequence of
 `R`-modules with `I ^ c • (⊤ : Submodule R Q) = ⊥`. If `M` is `I`-adically complete, then so is
@@ -41,24 +43,25 @@ public theorem isAdicComplete_of_shortExact_of_pow_smul_top_eq_bot
     IsAdicComplete I N := by
   obtain ⟨hmf, hmfg, -, hQc⟩ :=
     map_shortExact_and_isAdicComplete_of_pow_smul_top_eq_bot I hf hfg hg hQ
-  have hMb : Function.Bijective (of I M) := of_bijective_iff.mpr ‹_›
-  have hQb : Function.Bijective (of I Q) := of_bijective_iff.mpr hQc
-  refine of_bijective_iff.mp ⟨fun x y hxy ↦ ?_, fun z ↦ ?_⟩
-  · have h0 : of I N (x - y) = 0 := by rw [map_sub, hxy, sub_self]
-    have hgQ : of I Q (g (x - y)) = 0 := by
-      rw [← map_of I g, h0, _root_.map_zero]
+  have hMb : Function.Bijective (AdicCompletion.of I M) := AdicCompletion.of_bijective_iff.mpr ‹_›
+  have hQb : Function.Bijective (AdicCompletion.of I Q) := AdicCompletion.of_bijective_iff.mpr hQc
+  refine AdicCompletion.of_bijective_iff.mp ⟨fun x y hxy ↦ ?_, fun z ↦ ?_⟩
+  · have h0 : AdicCompletion.of I N (x - y) = 0 := by rw [map_sub, hxy, sub_self]
+    have hgQ : AdicCompletion.of I Q (g (x - y)) = 0 := by
+      rw [← AdicCompletion.map_of I g, h0, _root_.map_zero]
     obtain ⟨m, hm⟩ := (hfg (x - y)).mp (hQb.injective (by simpa using hgQ))
-    have hm1 : of I M m = 0 := hmf (by rw [map_of, hm, h0, _root_.map_zero])
+    have hm1 : AdicCompletion.of I M m = 0 := hmf (by rw [AdicCompletion.map_of, hm, h0, _root_.map_zero])
     obtain rfl : m = 0 := hMb.injective (by simpa using hm1)
     exact sub_eq_zero.mp (by simpa using hm.symm)
-  · obtain ⟨q, hq⟩ := hQb.surjective (map I g z)
+  · obtain ⟨q, hq⟩ := hQb.surjective (AdicCompletion.map I g z)
     obtain ⟨n, hn⟩ := hg q
-    have hz0 : map I g (z - of I N n) = 0 := by
-      rw [map_sub, ← hq, map_of, hn, sub_self]
-    obtain ⟨w, hw⟩ := (hmfg (z - of I N n)).mp hz0
+    have hz0 : AdicCompletion.map I g (z - AdicCompletion.of I N n) = 0 := by
+      rw [map_sub, ← hq, AdicCompletion.map_of, hn, sub_self]
+    obtain ⟨w, hw⟩ := (hmfg (z - AdicCompletion.of I N n)).mp hz0
     obtain ⟨m, hm⟩ := hMb.surjective w
-    exact ⟨n + f m, by rw [map_add, ← map_of I f, hm, hw, add_sub_cancel]⟩
+    exact ⟨n + f m, by rw [map_add, ← AdicCompletion.map_of I f, hm, hw, add_sub_cancel]⟩
 
 end AdicCompletion
 
 end
+end Stacks

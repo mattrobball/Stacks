@@ -84,13 +84,15 @@ charts, which is what the openness of Stacks 05WV consumes.
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Algebra
 
@@ -203,56 +205,56 @@ end Algebra
 
 section Scheme
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
-variable {A : Type u} [CommRing A] (J : Ideal A) {X : Scheme.{u}} (g : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] (J : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- The closed immersion `Spec (A / J) ⟶ Spec A`, written `ι[J]`. -/
-local notation3 "ι[" J' "]" => Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J'))
+local notation3 "ι[" J' "]" => AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J'))
 
 /-- The `R`-algebra structure on the stalk of `Spec R` at a point. -/
-private instance stalkAlgebraSpec (R : Type u) [CommRing R] (p : ↥(Spec (.of R))) :
-    Algebra R ((Spec (.of R)).presheaf.stalk p) :=
-  StructureSheaf.stalkAlgebra R p
+private instance stalkAlgebraSpec (R : Type u) [CommRing R] (p : ↥(AlgebraicGeometry.Spec (.of R))) :
+    Algebra R ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk p) :=
+  AlgebraicGeometry.StructureSheaf.stalkAlgebra R p
 
 /-- The ideal of a point of `Spec R` is prime. -/
-private instance isPrime_asIdeal_spec (R : Type u) [CommRing R] (p : ↥(Spec (.of R))) :
+private instance isPrime_asIdeal_spec (R : Type u) [CommRing R] (p : ↥(AlgebraicGeometry.Spec (.of R))) :
     p.asIdeal.IsPrime :=
   p.isPrime
 
 /-- The stalk of `Spec R` at a point is the localization of `R` at that prime. -/
-private instance isLocalization_stalkAlgebraSpec (R : Type u) [CommRing R] (p : ↥(Spec (.of R))) :
-    IsLocalization.AtPrime ((Spec (.of R)).presheaf.stalk p) p.asIdeal :=
-  StructureSheaf.IsLocalization.to_stalk R p
+private instance isLocalization_stalkAlgebraSpec (R : Type u) [CommRing R] (p : ↥(AlgebraicGeometry.Spec (.of R))) :
+    IsLocalization.AtPrime ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk p) p.asIdeal :=
+  AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R p
 
 /-- Moving a germ of the structure sheaf of `Spec A` along an equality of points. -/
-lemma toStalk_eqToHom_apply {p q : ↥(Spec (.of A))} (h : p = q) (a : A) :
-    (eqToHom (congrArg (Spec (.of A)).presheaf.stalk h)).hom
-        ((StructureSheaf.toStalk A p).hom a) = (StructureSheaf.toStalk A q).hom a := by
+lemma toStalk_eqToHom_apply {p q : ↥(AlgebraicGeometry.Spec (.of A))} (h : p = q) (a : A) :
+    (eqToHom (congrArg (AlgebraicGeometry.Spec (.of A)).presheaf.stalk h)).hom
+        ((AlgebraicGeometry.StructureSheaf.toStalk A p).hom a) = (AlgebraicGeometry.StructureSheaf.toStalk A q).hom a := by
   subst h
   rfl
 
 /-- **The square of local rings of the base change to `Spec (A / J)`.**  At a point `w` of
 `X ×_{Spec A} Spec (A / J)`, the two composites `A → A / J → 𝒪_{Spec (A/J), y} → 𝒪_w` and
 `A → 𝒪_{X, x} → 𝒪_w` agree, where `x` and `y` are the images of `w`. -/
-lemma stalkMap_pullback_snd_toStalk_mk (w : ↑(pullback g ι[J])) (a : A) :
+lemma stalkMap_pullback_snd_toStalk_mk (w : ↑(Limits.pullback g ι[J])) (a : A) :
     ((pullback.snd g ι[J]).stalkMap w).hom
-        ((StructureSheaf.toStalk (A ⧸ J) ((pullback.snd g ι[J]).base w)).hom
+        ((AlgebraicGeometry.StructureSheaf.toStalk (A ⧸ J) ((pullback.snd g ι[J]).base w)).hom
           (Ideal.Quotient.mk J a)) =
       ((pullback.fst g ι[J]).stalkMap w).hom
         ((baseRingStalkHom g ((pullback.fst g ι[J]).base w)).hom a) := by
-  have e1 : (StructureSheaf.toStalk (A ⧸ J) ((pullback.snd g ι[J]).base w)).hom
+  have e1 : (AlgebraicGeometry.StructureSheaf.toStalk (A ⧸ J) ((pullback.snd g ι[J]).base w)).hom
       (Ideal.Quotient.mk J a) = ((ι[J]).stalkMap ((pullback.snd g ι[J]).base w)).hom
-        ((StructureSheaf.toStalk A ((ι[J]).base ((pullback.snd g ι[J]).base w))).hom a) :=
-    (stalkMap_toStalk_apply (CommRingCat.ofHom (Ideal.Quotient.mk J)) _ a).symm
-  have e := Scheme.Hom.stalkMap_congr_hom (pullback.snd g ι[J] ≫ ι[J]) (pullback.fst g ι[J] ≫ g)
+        ((AlgebraicGeometry.StructureSheaf.toStalk A ((ι[J]).base ((pullback.snd g ι[J]).base w))).hom a) :=
+    (AlgebraicGeometry.stalkMap_toStalk_apply (CommRingCat.ofHom (Ideal.Quotient.mk J)) _ a).symm
+  have e := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (pullback.snd g ι[J] ≫ ι[J]) (pullback.fst g ι[J] ≫ g)
     pullback.condition.symm w
   have h0 : (pullback.snd g ι[J] ≫ ι[J]).base w = (pullback.fst g ι[J] ≫ g).base w :=
-    congrArg (fun k : pullback g ι[J] ⟶ Spec (.of A) => k.base w)
+    congrArg (fun k : Limits.pullback g ι[J] ⟶ AlgebraicGeometry.Spec (.of A) => k.base w)
       (pullback.condition (f := g) (g := ι[J])).symm
-  rw [stalkCongr_of_eq _ h0, Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at e
+  rw [stalkCongr_of_eq _ h0, AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at e
   have e' := congrArg (fun k => k.hom
-    ((StructureSheaf.toStalk A ((ι[J]).base ((pullback.snd g ι[J]).base w))).hom a)) e
+    ((AlgebraicGeometry.StructureSheaf.toStalk A ((ι[J]).base ((pullback.snd g ι[J]).base w))).hom a)) e
   rw [e1]
   refine e'.trans ?_
   exact congrArg (fun z => ((pullback.fst g ι[J]).stalkMap w).hom
@@ -261,7 +263,7 @@ lemma stalkMap_pullback_snd_toStalk_mk (w : ↑(pullback g ι[J])) (a : A) :
 /-- **The local ring of the base change to `Spec (A / J)` is `𝒪_{X, x} / J 𝒪_{X, x}`**, on the
 side of the kernel: the stalk map of the projection to `X` at a point `w` over `x` has kernel
 `J 𝒪_{X, x}`. -/
-lemma ker_stalkMap_pullback_fst_specQuotient (w : ↑(pullback g ι[J])) :
+lemma ker_stalkMap_pullback_fst_specQuotient (w : ↑(Limits.pullback g ι[J])) :
     RingHom.ker ((pullback.fst g ι[J]).stalkMap w).hom =
       J.map (baseRingStalkHom g ((pullback.fst g ι[J]).base w)).hom := by
   refine le_antisymm ?_ ?_
@@ -271,46 +273,46 @@ lemma ker_stalkMap_pullback_fst_specQuotient (w : ↑(pullback g ι[J])) :
     let y := (pullback.snd g ι[J]).base w
     let K : Ideal (X.presheaf.stalk x) := J.map (baseRingStalkHom g x).hom
     have h0 : (pullback.fst g ι[J] ≫ g).base w = (pullback.snd g ι[J] ≫ ι[J]).base w :=
-      congrArg (fun k : pullback g ι[J] ⟶ Spec (.of A) => k.base w)
+      congrArg (fun k : Limits.pullback g ι[J] ⟶ AlgebraicGeometry.Spec (.of A) => k.base w)
         (pullback.condition (f := g) (g := ι[J]))
-    let : Algebra ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+    let : Algebra ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
         (X.presheaf.stalk x) := (g.stalkMap x).hom.toAlgebra
-    let : Algebra ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
-        ((Spec (.of (A ⧸ J))).presheaf.stalk y) :=
-      ((eqToHom (congrArg (Spec (.of A)).presheaf.stalk h0)) ≫ (ι[J]).stalkMap y).hom.toAlgebra
+    let : Algebra ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+        ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y) :=
+      ((eqToHom (congrArg (AlgebraicGeometry.Spec (.of A)).presheaf.stalk h0)) ≫ (ι[J]).stalkMap y).hom.toAlgebra
     obtain ⟨φ, hφl, -, Msub, hloc⟩ := BaseChangeStalk.pullback_stalk_isLocalization g ι[J] w
-    let : Algebra (TensorProduct ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
-        (X.presheaf.stalk x) ((Spec (.of (A ⧸ J))).presheaf.stalk y))
-        ((pullback g ι[J]).presheaf.stalk w) := φ.toAlgebra
+    let : Algebra (TensorProduct ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+        (X.presheaf.stalk x) ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y))
+        ((Limits.pullback g ι[J]).presheaf.stalk w) := φ.toAlgebra
     have h1 : algebraMap (TensorProduct
-        ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
-        (X.presheaf.stalk x) ((Spec (.of (A ⧸ J))).presheaf.stalk y))
-        ((pullback g ι[J]).presheaf.stalk w) (Algebra.TensorProduct.includeLeftRingHom o) = 0 := by
+        ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+        (X.presheaf.stalk x) ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y))
+        ((Limits.pullback g ι[J]).presheaf.stalk w) (Algebra.TensorProduct.includeLeftRingHom o) = 0 := by
       change φ (Algebra.TensorProduct.includeLeftRingHom o) = 0
       rw [← RingHom.comp_apply, hφl]
       exact ho
     obtain ⟨m, hm0⟩ := (IsLocalization.map_eq_zero_iff Msub _ _).mp h1
-    have : IsClosedImmersion (ι[J]) :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    have : AlgebraicGeometry.IsClosedImmersion (ι[J]) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     have hsurjRB : Function.Surjective
-        (algebraMap ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
-          ((Spec (.of (A ⧸ J))).presheaf.stalk y)) :=
+        (algebraMap ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+          ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y)) :=
       ((ι[J]).stalkMap_surjective y).comp
-        (eqToIso (congrArg (Spec (.of A)).presheaf.stalk h0)).commRingCatIsoToRingEquiv.surjective
+        (eqToIso (congrArg (AlgebraicGeometry.Spec (.of A)).presheaf.stalk h0)).commRingCatIsoToRingEquiv.surjective
     obtain ⟨o', hmo⟩ := Algebra.TensorProduct.includeLeft_surjective
-      ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w)) (X.presheaf.stalk x)
+      ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w)) (X.presheaf.stalk x)
       hsurjRB m.val
-    have hmu := IsLocalization.map_units ((pullback g ι[J]).presheaf.stalk w) m
+    have hmu := IsLocalization.map_units ((Limits.pullback g ι[J]).presheaf.stalk w) m
     rw [← hmo] at hmu hm0
     have hu : IsUnit (((pullback.fst g ι[J]).stalkMap w).hom o') := by
       rw [← hφl]
       exact hmu
     have hu' : IsUnit o' := (isUnit_map_iff ((pullback.fst g ι[J]).stalkMap w).hom o').mp hu
     have h2 : (Algebra.TensorProduct.includeLeftRingHom o :
-        TensorProduct ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
-          (X.presheaf.stalk x) ((Spec (.of (A ⧸ J))).presheaf.stalk y)) = 0 :=
+        TensorProduct ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+          (X.presheaf.stalk x) ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y)) = 0 :=
       (IsUnit.mul_right_eq_zero (hu'.map Algebra.TensorProduct.includeLeftRingHom)).mp hm0
-    let f₁ : X.presheaf.stalk x →ₐ[(Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w)]
+    let f₁ : X.presheaf.stalk x →ₐ[(AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w)]
         X.presheaf.stalk x ⧸ K := Ideal.Quotient.mkₐ _ K
     let β₀ : A ⧸ J →+* X.presheaf.stalk x ⧸ K :=
       Ideal.Quotient.lift J ((Ideal.Quotient.mk K).comp (baseRingStalkHom g x).hom)
@@ -324,34 +326,34 @@ lemma ker_stalkMap_pullback_fst_specQuotient (w : ↑(pullback g ι[J])) :
         have hgx : g.base x = (ι[J]).base y := h0
         rw [hgx] at ha'
         exact ha'
-      have hu1 : IsUnit ((StructureSheaf.toStalk A (g.base x)).hom a) :=
-        IsLocalization.map_units ((Spec (.of A)).presheaf.stalk (g.base x))
+      have hu1 : IsUnit ((AlgebraicGeometry.StructureSheaf.toStalk A (g.base x)).hom a) :=
+        IsLocalization.map_units ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g.base x))
           (⟨a, ha⟩ : (g.base x).asIdeal.primeCompl)
       exact (hu1.map (g.stalkMap x).hom).map (Ideal.Quotient.mk K)
-    let f₂₀ : (Spec (.of (A ⧸ J))).presheaf.stalk y →+* X.presheaf.stalk x ⧸ K :=
+    let f₂₀ : (AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y →+* X.presheaf.stalk x ⧸ K :=
       IsLocalization.lift hunit
     have hf₂ : f₂₀.comp (algebraMap
-        ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
-          ((Spec (.of (A ⧸ J))).presheaf.stalk y)) =
-        algebraMap ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+        ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+          ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y)) =
+        algebraMap ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
           (X.presheaf.stalk x ⧸ K) := by
       refine IsLocalization.ringHom_ext ((pullback.fst g ι[J] ≫ g).base w).asIdeal.primeCompl
         (RingHom.ext fun a => ?_)
-      have e1 : ((ι[J]).stalkMap y).hom ((StructureSheaf.toStalk A ((ι[J]).base y)).hom a) =
-          (StructureSheaf.toStalk (A ⧸ J) y).hom (Ideal.Quotient.mk J a) :=
-        stalkMap_toStalk_apply (CommRingCat.ofHom (Ideal.Quotient.mk J)) y a
-      have e2 : algebraMap ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
-          ((Spec (.of (A ⧸ J))).presheaf.stalk y)
-            ((StructureSheaf.toStalk A ((pullback.fst g ι[J] ≫ g).base w)).hom a) =
-          algebraMap (A ⧸ J) ((Spec (.of (A ⧸ J))).presheaf.stalk y) (Ideal.Quotient.mk J a) :=
+      have e1 : ((ι[J]).stalkMap y).hom ((AlgebraicGeometry.StructureSheaf.toStalk A ((ι[J]).base y)).hom a) =
+          (AlgebraicGeometry.StructureSheaf.toStalk (A ⧸ J) y).hom (Ideal.Quotient.mk J a) :=
+        AlgebraicGeometry.stalkMap_toStalk_apply (CommRingCat.ofHom (Ideal.Quotient.mk J)) y a
+      have e2 : algebraMap ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+          ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y)
+            ((AlgebraicGeometry.StructureSheaf.toStalk A ((pullback.fst g ι[J] ≫ g).base w)).hom a) =
+          algebraMap (A ⧸ J) ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y) (Ideal.Quotient.mk J a) :=
         (congrArg ((ι[J]).stalkMap y).hom (toStalk_eqToHom_apply h0 a)).trans e1
-      change f₂₀ (algebraMap ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
-        ((Spec (.of (A ⧸ J))).presheaf.stalk y)
-          ((StructureSheaf.toStalk A ((pullback.fst g ι[J] ≫ g).base w)).hom a)) = _
+      change f₂₀ (algebraMap ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w))
+        ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y)
+          ((AlgebraicGeometry.StructureSheaf.toStalk A ((pullback.fst g ι[J] ≫ g).base w)).hom a)) = _
       rw [e2, IsLocalization.lift_eq]
       rfl
-    let f₂ : (Spec (.of (A ⧸ J))).presheaf.stalk y →ₐ[
-        (Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w)] X.presheaf.stalk x ⧸ K :=
+    let f₂ : (AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk y →ₐ[
+        (AlgebraicGeometry.Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w)] X.presheaf.stalk x ⧸ K :=
       { f₂₀ with commutes' := fun r => RingHom.congr_fun hf₂ r }
     have h3 : Algebra.TensorProduct.lift f₁ f₂ (fun _ _ => Commute.all _ _)
         (Algebra.TensorProduct.includeLeftRingHom o) = Ideal.Quotient.mk K o := by
@@ -376,43 +378,43 @@ The stalk of the pullback at `w` is `𝒪_w ⊗_{𝒪_{X, x}} M` by Stacks 0098,
 `AlgebraicGeometry.ker_stalkMap_pullback_fst_specQuotient`, so that stalk is
 `M / J M`; flatness over the local ring of `Spec (A / J)` gives flatness over `A / J` because
 that local ring is a localization of `A / J`. -/
-theorem flat_quotient_of_isFlatOverAt_pullback (F : X.Modules) (w : ↑(pullback g ι[J]))
+theorem flat_quotient_of_isFlatOverAt_pullback (F : X.Modules) (w : ↑(Limits.pullback g ι[J]))
     (hw : IsFlatOverAt (pullback.snd g ι[J]).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst g ι[J])).obj F) w) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g ι[J])).obj F) w) :
     letI : Module A (F.presheaf.stalk ((pullback.fst g ι[J]).base w)) :=
       Module.compHom _ (baseRingStalkHom g ((pullback.fst g ι[J]).base w)).hom
     Module.Flat (A ⧸ J) (F.presheaf.stalk ((pullback.fst g ι[J]).base w) ⧸
       (J • ⊤ : Submodule A (F.presheaf.stalk ((pullback.fst g ι[J]).base w)))) := by
   let σ := ((pullback.snd g ι[J]).stalkMap w).hom
-  let ρ : A ⧸ J →+* (pullback g ι[J]).presheaf.stalk w := σ.comp
-    (algebraMap (A ⧸ J) ((Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)))
+  let ρ : A ⧸ J →+* (Limits.pullback g ι[J]).presheaf.stalk w := σ.comp
+    (algebraMap (A ⧸ J) ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)))
   have hρ : ρ.comp (Ideal.Quotient.mk J) =
       ((pullback.fst g ι[J]).stalkMap w).hom.comp
         (baseRingStalkHom g ((pullback.fst g ι[J]).base w)).hom :=
     RingHom.ext (stalkMap_pullback_snd_toStalk_mk J g w)
-  have : IsClosedImmersion (ι[J]) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have : AlgebraicGeometry.IsClosedImmersion (ι[J]) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   let N := TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-    ((Scheme.Modules.pullback (pullback.fst g ι[J])).obj F).val.presheaf w
-  let : Module ((Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) N :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g ι[J])).obj F).val.presheaf w
+  let : Module ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) N :=
     Module.compHom N σ
-  have : Module.Flat ((Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) N :=
+  have : Module.Flat ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) N :=
     hw
   let : Module (A ⧸ J) N := Module.compHom N ρ
   have : IsScalarTower (A ⧸ J)
-      ((Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) N :=
+      ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) N :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have : Module.Flat (A ⧸ J)
-      ((Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) :=
+      ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) :=
     IsLocalization.flat _ ((pullback.snd g ι[J]).base w).asIdeal.primeCompl
   have : Module.Flat (A ⧸ J) N :=
     Module.Flat.trans (A ⧸ J)
-      ((Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) N
+      ((AlgebraicGeometry.Spec (.of (A ⧸ J))).presheaf.stalk ((pullback.snd g ι[J]).base w)) N
   let e := Stacks.ModuleSkyscraper.pullbackStalkLinearEquiv (pullback.fst g ι[J]) w F
-  let : Module ((pullback g ι[J]).presheaf.stalk w) (Stacks.ModuleSkyscraper.stalkObj
-      ((Scheme.Modules.pullback (pullback.fst g ι[J])).obj F).val w) :=
+  let : Module ((Limits.pullback g ι[J]).presheaf.stalk w) (Stacks.ModuleSkyscraper.stalkObj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g ι[J])).obj F).val w) :=
     (Stacks.ModuleSkyscraper.stalkObj
-      ((Scheme.Modules.pullback (pullback.fst g ι[J])).obj F).val w).isModule
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g ι[J])).obj F).val w).isModule
   refine flat_quotient_smul_top_of_flat_extendScalars _ _ J
     ((pullback.fst g ι[J]).stalkMap_surjective w)
     (ker_stalkMap_pullback_fst_specQuotient J g w) ρ hρ
@@ -429,9 +431,9 @@ theorem flat_quotient_of_isFlatOverAt_pullback (F : X.Modules) (w : ↑(pullback
 `AlgebraicGeometry.flat_quotient_of_isFlatOverAt_pullback`, for a square
 `P = X ×_{Spec A} Spec (A / J)` which is cartesian but not necessarily the chosen fibre
 product. -/
-theorem flat_quotient_of_isFlatOverAt_of_isPullback {P : Scheme.{u}} {fst : P ⟶ X}
-    {snd : P ⟶ Spec (.of (A ⧸ J))} (h : IsPullback fst snd g (ι[J])) (F : X.Modules) (w : P)
-    (hw : IsFlatOverAt snd.toLRSHom.toShHom ((Scheme.Modules.pullback fst).obj F) w) :
+theorem flat_quotient_of_isFlatOverAt_of_isPullback {P : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X}
+    {snd : P ⟶ AlgebraicGeometry.Spec (.of (A ⧸ J))} (h : IsPullback fst snd g (ι[J])) (F : X.Modules) (w : P)
+    (hw : IsFlatOverAt snd.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback fst).obj F) w) :
     letI : Module A (F.presheaf.stalk (fst.base w)) :=
       Module.compHom _ (baseRingStalkHom g (fst.base w)).hom
     Module.Flat (A ⧸ J) (F.presheaf.stalk (fst.base w) ⧸
@@ -439,16 +441,16 @@ theorem flat_quotient_of_isFlatOverAt_of_isPullback {P : Scheme.{u}} {fst : P �
   have hfst : h.isoPullback.hom ≫ pullback.fst g ι[J] = fst := h.isoPullback_hom_fst
   have hsnd : h.isoPullback.hom ≫ pullback.snd g ι[J] = snd := h.isoPullback_hom_snd
   have hw2 : IsFlatOverAt (h.isoPullback.hom ≫ pullback.snd g ι[J]).toLRSHom.toShHom
-      ((Scheme.Modules.pullback fst).obj F) w := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback fst).obj F) w := by
     rwa [hsnd]
   have hw3 := (isFlatOverAt_iff_of_moduleIso _
-    (((Scheme.Modules.pullbackCongr hfst).app F).symm ≪≫
-      ((Scheme.Modules.pullbackComp h.isoPullback.hom (pullback.fst g ι[J])).app F).symm) w).mp hw2
+    (((AlgebraicGeometry.Scheme.Modules.pullbackCongr hfst).app F).symm ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp h.isoPullback.hom (pullback.fst g ι[J])).app F).symm) w).mp hw2
   have hw' : IsFlatOverAt (pullback.snd g ι[J]).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst g ι[J])).obj F) (h.isoPullback.hom.base w) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g ι[J])).obj F) (h.isoPullback.hom.base w) :=
     (isFlatOverAt_iff_modulePullback_isFlatOverAt h.isoPullback.hom (pullback.snd g ι[J])
-      ((Scheme.Modules.pullback (pullback.fst g ι[J])).obj F) w
-      (Flat.stalkMap h.isoPullback.hom w)).mpr hw3
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g ι[J])).obj F) w
+      (AlgebraicGeometry.Flat.stalkMap h.isoPullback.hom w)).mpr hw3
   have hx : (pullback.fst g ι[J]).base (h.isoPullback.hom.base w) = fst.base w :=
     congrArg (fun k : P ⟶ X => k.base w) hfst
   exact hx ▸ flat_quotient_of_isFlatOverAt_pullback J g F (h.isoPullback.hom.base w) hw'
@@ -457,33 +459,33 @@ end Scheme
 
 namespace Space
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site over `Spec A` (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_FlatModuleAdicThickeningsFibre
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hA : B.Contains (Spec (.of A)))
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
-variable {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
-  (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (baseObject A B hA))
+variable {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (baseObject A B hA))
 
 /-- The `n`-th adic fibre `X_n = X ×_{Spec A} Spec (A / I^{n+1})` of an algebraic space over
 `Spec A`, as an object of the category of algebraic spaces. -/
-abbrev adicFibreSpace (n : ℕ) : AlgebraicSpaces B (Spec (.of A)) hA :=
+abbrev adicFibreSpace (n : ℕ) : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA :=
   ⟨adicFibre A I B hA (contains_adicThickening A I B hA) f n,
     isAlgebraicSpace_adicFibre A I B hA (contains_adicThickening A I B hA) hX f n⟩
 
 /-- The projection `X_n ⟶ X` from the `n`-th adic fibre, as a morphism of algebraic spaces. -/
 abbrev adicFibreFst (n : ℕ) :
-    adicFibreSpace A I B hA hX f n ⟶ (⟨X, hX⟩ : AlgebraicSpaces B (Spec (.of A)) hA) :=
+    adicFibreSpace A I B hA hX f n ⟶ (⟨X, hX⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) :=
   ObjectProperty.homMk (pullback.fst f
     (yoneda.map (adicThickeningMap A I B hA (contains_adicThickening A I B hA) n)))
 
@@ -503,19 +505,19 @@ it lies over `u`, the restriction of `F_n` to `U_n` is the pullback of `F|_U` by
 `AlgebraicGeometry.Space.chartRestrictionBaseChangeIso`, and
 `AlgebraicGeometry.flat_quotient_of_isFlatOverAt_of_isPullback` reads flatness of that pullback
 as flatness of `M / I^{n+1} M`. -/
-theorem flat_quotient_pow_of_isFlatOver_adicFibre (F : Modules.{u, u} B (Spec (.of A)) hA X hX)
-    (hF : F.IsQuasicoherentOnSite) (n : ℕ)
-    (hflat : IsFlatOver B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).property
+theorem flat_quotient_pow_of_isFlatOver_adicFibre (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (n : ℕ)
+    (hflat : IsFlatOver B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).property
       (adicFibreSnd A I B hA f n)
-      ((modulePullback B (Spec (.of A)) hA (adicFibreFst A I B hA hX f n)).obj F))
-    (U : SmallEtale B (Spec (.of A)) hA X) (u : etaleChartScheme B (Spec (.of A)) hA U)
+      ((modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreFst A I B hA hX f n)).obj F))
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) (u : etaleChartScheme B (AlgebraicGeometry.Spec (.of A)) hA U)
     (hu : I ≤ ((chartToAffineBase A B hA U).base u).asIdeal) :
-    letI : Module A ((chartModule B (Spec (.of A)) hA hX F U).presheaf.stalk u) :=
+    letI : Module A ((chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U).presheaf.stalk u) :=
       Module.compHom _ (baseRingStalkHom (chartToAffineBase A B hA U) u).hom
     Module.Flat (A ⧸ I ^ (n + 1))
-      ((chartModule B (Spec (.of A)) hA hX F U).presheaf.stalk u ⧸
+      ((chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U).presheaf.stalk u ⧸
         (I ^ (n + 1) • (⊤ : Submodule A
-          ((chartModule B (Spec (.of A)) hA hX F U).presheaf.stalk u)))) := by
+          ((chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U).presheaf.stalk u)))) := by
   let a : U.obj.left ⟶ baseObject A B hA := Over.homMk U.obj.left.hom
   let t := adicThickeningMap A I B hA (contains_adicThickening A I B hA) n
   have hUa : U.obj.hom ≫ f = yoneda.map a :=
@@ -523,7 +525,7 @@ theorem flat_quotient_pow_of_isFlatOver_adicFibre (F : Modules.{u, u} B (Spec (.
   have hcond : (yoneda.map (pullback.fst a t) ≫ U.obj.hom) ≫ f =
       yoneda.map (pullback.snd a t) ≫ yoneda.map t := by
     rw [Category.assoc, hUa, ← yoneda.map_comp, ← yoneda.map_comp, pullback.condition]
-  let Wh : yoneda.obj (pullback a t) ⟶ adicFibre A I B hA (contains_adicThickening A I B hA) f n :=
+  let Wh : yoneda.obj (Limits.pullback a t) ⟶ adicFibre A I B hA (contains_adicThickening A I B hA) f n :=
     pullback.lift _ _ hcond
   have hWfst : Wh ≫ pullback.fst f (yoneda.map t) = yoneda.map (pullback.fst a t) ≫ U.obj.hom :=
     pullback.lift_fst _ _ _
@@ -535,18 +537,18 @@ theorem flat_quotient_pow_of_isFlatOver_adicFibre (F : Modules.{u, u} B (Spec (.
     rw [hWsnd, hUa]
     exact ((IsPullback.of_hasPullback a t).map yoneda).flip
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hA))).IsStableUnderBaseChange :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  let W : SmallEtale B (Spec (.of A)) hA
+  let W : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA
       (adicFibre A I B hA (contains_adicThickening A I B hA) f n) :=
     ⟨CostructuredArrow.mk Wh, MorphismProperty.of_isPullback hpb.flip U.property⟩
   -- the scheme of `W` is `U ×_{Spec A} Spec (A / I^{n+1})`
-  have hsq : IsPullback ((BigFppfOver.toScheme B (Spec (.of A)) hA).map (pullback.fst a t))
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).map (pullback.snd a t))
+  have hsq : IsPullback ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map (pullback.fst a t))
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map (pullback.snd a t))
       (chartToAffineBase A B hA U)
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))) :=
-    (IsPullback.of_hasPullback a t).map (BigFppfOver.toScheme B (Spec (.of A)) hA)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))) :=
+    (IsPullback.of_hasPullback a t).map (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)
   obtain ⟨y, hy⟩ : ∃ y : PrimeSpectrum (A ⧸ I ^ (n + 1)),
       PrimeSpectrum.comap (Ideal.Quotient.mk (I ^ (n + 1))) y =
         (chartToAffineBase A B hA U).base u := by
@@ -556,27 +558,27 @@ theorem flat_quotient_pow_of_isFlatOver_adicFibre (F : Modules.{u, u} B (Spec (.
       exact (PrimeSpectrum.mem_zeroLocus _ _).mpr
         fun x hx => hu (Ideal.pow_le_self (Nat.succ_ne_zero n) hx)
     exact this
-  obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := chartToAffineBase A B hA U)
-    (g := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))) u y hy.symm
-  let w : etaleChartScheme B (Spec (.of A)) hA W := hsq.isoPullback.inv.base z
-  have hw : ((BigFppfOver.toScheme B (Spec (.of A)) hA).map (pullback.fst a t)).base w = u :=
+  obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := chartToAffineBase A B hA U)
+    (g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))) u y hy.symm
+  let w : etaleChartScheme B (AlgebraicGeometry.Spec (.of A)) hA W := hsq.isoPullback.inv.base z
+  have hw : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map (pullback.fst a t)).base w = u :=
     (congrArg (fun k => k.base z) hsq.isoPullback_inv_fst).trans hz
   -- flatness of `F_n` on the chart `W`, read over the base `Spec (A / I^{n+1})` itself
-  let dn : ChartDiagram B (Spec (.of A)) hA
+  let dn : ChartDiagram B (AlgebraicGeometry.Spec (.of A)) hA
       (adicFibre A I B hA (contains_adicThickening A I B hA) f n)
       (yoneda.obj (adicThickeningObject A I B hA (contains_adicThickening A I B hA) n))
       (adicFibreSnd A I B hA f n) :=
     { U := W
-      V := selfChart B (Spec (.of A)) hA _
+      V := selfChart B (AlgebraicGeometry.Spec (.of A)) hA _
       g := pullback.snd a t
       comm := hWsnd.trans (Category.comp_id _).symm }
   have hg : yoneda.map (pullback.fst a t) ≫ U.obj.hom =
       W.obj.hom ≫ (adicFibreFst A I B hA hX f n).hom := hWfst.symm
   have h2 := (isFlatOverAt_iff_of_moduleIso _
-    (chartRestrictionBaseChangeIso B (Spec (.of A)) hA (adicFibreFst A I B hA hX f n) F hF U W
+    (chartRestrictionBaseChangeIso B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreFst A I B hA hX f n) F hF U W
       (pullback.fst a t) hg) w).mpr (hflat dn w)
   exact hw ▸ flat_quotient_of_isFlatOverAt_of_isPullback (I ^ (n + 1))
-    (chartToAffineBase A B hA U) hsq (chartModule B (Spec (.of A)) hA hX F U) w h2
+    (chartToAffineBase A B hA U) hsq (chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U) w h2
 
 /-- **Stacks 08VP.**  Let `A` be a Noetherian ring, let `I ⊆ A` be an ideal and let `X` be an
 algebraic space locally of finite presentation over `S = Spec A`.  For `n ≥ 1` set
@@ -596,25 +598,25 @@ of Stacks 05VV along `AlgebraicGeometry.Space.adicFibreSnd`; coherence is
 `AlgebraicGeometry.Space.flatLocus`. -/
 @[stacks 08VP]
 theorem preimage_zeroLocus_subset_flatLocus_of_isFlatOver_adicFibre [IsNoetherianRing A]
-    (hf : IsLocallyOfFinitePresentation B (Spec (.of A)) hA f)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X hX) [IsCoherent B (Spec (.of A)) hA X hX F]
-    (hflat : ∀ n : ℕ, IsFlatOver B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).property
+    (hf : IsLocallyOfFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX F]
+    (hflat : ∀ n : ℕ, IsFlatOver B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).property
       (adicFibreSnd A I B hA f n)
-      ((modulePullback B (Spec (.of A)) hA (adicFibreFst A I B hA hX f n)).obj F)) :
-    IsOpen (flatLocus B (Spec (.of A)) hA hX f F) ∧
-      (fun x => pointsToScheme B (Spec (.of A)) hA (baseObject A B hA)
-          (pointsMap B (Spec (.of A)) hA X f x)) ⁻¹'
+      ((modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreFst A I B hA hX f n)).obj F)) :
+    IsOpen (flatLocus B (AlgebraicGeometry.Spec (.of A)) hA hX f F) ∧
+      (fun x => pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)
+          (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA X f x)) ⁻¹'
         PrimeSpectrum.zeroLocus (I : Set A) ⊆
-        flatLocus B (Spec (.of A)) hA hX f F := by
-  have hqc : F.IsQuasicoherentOnSite := inferInstance
-  refine ⟨isOpen_flatLocus_of_isFinitePresentationOnCharts B (Spec (.of A)) hA hX f F hf
-    (isQuasicoherentOnCharts_of_isQuasicoherentOnSite B (Spec (.of A)) hA ⟨X, hX⟩ F hqc)
-    (isFinitePresentationOnCharts_of_isFinitePresentationOnSite B (Spec (.of A)) hA ⟨X, hX⟩ F
+        flatLocus B (AlgebraicGeometry.Spec (.of A)) hA hX f F := by
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite F) := inferInstance
+  refine ⟨isOpen_flatLocus_of_isFinitePresentationOnCharts B (AlgebraicGeometry.Spec (.of A)) hA hX f F hf
+    (isQuasicoherentOnCharts_of_isQuasicoherentOnSite B (AlgebraicGeometry.Spec (.of A)) hA ⟨X, hX⟩ F hqc)
+    (isFinitePresentationOnCharts_of_isFinitePresentationOnSite B (AlgebraicGeometry.Spec (.of A)) hA ⟨X, hX⟩ F
       hqc (SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite F inferInstance)), ?_⟩
   exact preimage_zeroLocus_subset_flatLocus A I B hA hX f hf F
-    (isQuasicoherentOnCharts_of_isQuasicoherentOnSite B (Spec (.of A)) hA ⟨X, hX⟩ F hqc)
-    (isFiniteTypeOnCharts_of_isFiniteTypeOnSite B (Spec (.of A)) hA ⟨X, hX⟩ F hqc
-      (isFiniteTypeOnSite_of_isCoherentOnSite B (Spec (.of A)) hA ⟨X, hX⟩ F))
+    (isQuasicoherentOnCharts_of_isQuasicoherentOnSite B (AlgebraicGeometry.Spec (.of A)) hA ⟨X, hX⟩ F hqc)
+    (isFiniteTypeOnCharts_of_isFiniteTypeOnSite B (AlgebraicGeometry.Spec (.of A)) hA ⟨X, hX⟩ F hqc
+      (isFiniteTypeOnSite_of_isCoherentOnSite B (AlgebraicGeometry.Spec (.of A)) hA ⟨X, hX⟩ F))
     (fun U u hu n =>
       flat_quotient_pow_of_isFlatOver_adicFibre A I B hA hX f F hqc n (hflat n) U u hu)
 
@@ -623,3 +625,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

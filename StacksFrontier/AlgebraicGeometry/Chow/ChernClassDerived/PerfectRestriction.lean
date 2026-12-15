@@ -94,7 +94,7 @@ theorem apply_eq_zero_of_res_apply_eq_zero {I : Type u} {U : I → Y.Opens}
 
 /-- **A component vanishing after restriction along an envelope vanishes.** -/
 theorem apply_eq_zero_of_res_apply_eq_zero_of_isEnvelope (f : Y' ⟶ Y) [LocallyOfFiniteType f]
-    (hf : IsEnvelope f) (c : TotalChowClass C sY) (p : ℕ) (h : res f rfl c p = 0) : c p = 0 := by
+    (hf : AlgebraicGeometry.IsEnvelope f) (c : TotalChowClass C sY) (p : ℕ) (h : res f rfl c p = 0) : c p = 0 := by
   exact apply_eq_zero_of_eraseComponent_eq c
     (res_injective_of_isEnvelope f hf rfl (res_eraseComponent f c p h))
 
@@ -137,9 +137,9 @@ presents `Lh^*E`. -/
 def EnvelopePresentation.basePullback (H : EnvelopePresentation E) (h : Z ⟶ X) :
     EnvelopePresentation
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback h.toLRSHom.toShHom).obj E) where
-  Y := pullback H.f h
+  Y := Limits.pullback H.f h
   f := pullback.snd H.f h
-  envelope := isEnvelope_isStableUnderBaseChange.of_isPullback
+  envelope := AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback H.f h) H.envelope
   P := pullbackComplex (pullback.fst H.f h) H.P
   locallyBounded :=
@@ -180,32 +180,32 @@ variable (C : ChowSituation.{u}) {Z : Scheme.{u}}
 /-- On an open on which it is finite locally free of rank `r`, a module has fibre rank `r`. -/
 theorem fiberRank_eq_of_isFiniteLocallyFreeOfRank_restrictModules (M : Z.Modules) (U : Z.Opens)
     (r : ℕ) (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((RingedSpace.restrictModules Z.toRingedSpace U).obj M) r) {x : Z} (hx : x ∈ U) :
-    Scheme.Modules.fiberRank M x = r := by
+      ((AlgebraicGeometry.RingedSpace.restrictModules Z.toRingedSpace U).obj M) r) {x : Z} (hx : x ∈ U) :
+    AlgebraicGeometry.Scheme.Modules.fiberRank M x = r := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.restrictFunctor U.ι).obj M) r :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       ((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict Z U).app M) h
   exact (Stacks.FiniteLocallyFree.Reduced.fiberRank_restrict U.ι M ⟨x, hx⟩).symm.trans
-    (Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank _ r _)
+    (AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank _ r _)
 
 /-- A finite locally free module of rank `< p` has fibre rank `< p` at every point. -/
 theorem fiberRank_lt_of_isFiniteLocallyFreeOfRankLT (M : Z.Modules) {p : ℕ}
-    (hM : IsFiniteLocallyFreeOfRankLT M p) (x : Z) : Scheme.Modules.fiberRank M x < p := by
+    (hM : IsFiniteLocallyFreeOfRankLT M p) (x : Z) : AlgebraicGeometry.Scheme.Modules.fiberRank M x < p := by
   obtain ⟨U, hxU, r, hr, h⟩ := hM.2 x
   exact (fiberRank_eq_of_isFiniteLocallyFreeOfRank_restrictModules M U r h hxU).trans_lt hr
 
 /-- A zero module is finite locally free. -/
 private theorem isFiniteLocallyFree_of_isZero {M : Z.Modules} (h : IsZero M) :
-    SheafOfModules.IsFiniteLocallyFree (R := StrictlyPerfect.structureSheafOfRings
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := StrictlyPerfect.structureSheafOfRings
         Z.toRingedSpace) M :=
-  SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} (r := 0)
-    (hM := isFiniteLocallyFreeOfRank_zero_of_isZero h) _
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} (r := 0)
+    (hM := AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero h) _
 
 /-- The complex `M[0]` of a finite locally free module is a locally bounded complex of finite
 locally free modules. -/
 theorem isLocallyBoundedFiniteLocallyFree_singleZero (M : Z.Modules)
-    (hfl : SheafOfModules.IsFiniteLocallyFree (R := StrictlyPerfect.structureSheafOfRings
+    (hfl : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := StrictlyPerfect.structureSheafOfRings
         Z.toRingedSpace) M) :
     IsLocallyBoundedFiniteLocallyFree (singleZero M) := by
   refine ⟨fun n ↦ ?_, fun x ↦ ⟨⊤, trivial, 0, 0, fun n hn ↦ Functor.map_isZero _
@@ -221,7 +221,7 @@ theorem isLocallyBoundedFiniteLocallyFree_singleZero (M : Z.Modules)
 rank locus the complex is `M` of some constant rank `r < p` in degree `0`, whose total Chern class
 `c(M)` has no component above `r`. -/
 theorem complexChern_singleZero_apply_eq_zero (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
-    (M : Z.Modules) {p : ℕ} (hrank : ∀ x, Scheme.Modules.fiberRank M x < p)
+    (M : Z.Modules) {p : ℕ} (hrank : ∀ x, AlgebraicGeometry.Scheme.Modules.fiberRank M x < p)
     (hP : IsLocallyBoundedFiniteLocallyFree (singleZero M)) :
     complexChern C sZ hP p = 0 := by
   refine TotalChowClass.apply_eq_zero_of_res_apply_eq_zero
@@ -231,7 +231,7 @@ theorem complexChern_singleZero_apply_eq_zero (sZ : Z ⟶ C.S) [LocallyOfFiniteT
   · have := TotalChowClass.subsingleton_of_isEmpty ((complexRankLocus hP ρ.down).ι ≫ sZ)
     rw [Subsingleton.elim (complexChernBounded C _ _ _ _) 0, TotalChowClass.zero_apply]
   · have hxρ : complexRank hP x = ρ.down := (mem_complexRankLocus hP).mp hx
-    have hrank' : ∀ n, ρ.down n = Scheme.Modules.fiberRank ((singleZero M).X n) x := fun n ↦ by
+    have hrank' : ∀ n, ρ.down n = AlgebraicGeometry.Scheme.Modules.fiberRank ((singleZero M).X n) x := fun n ↦ by
       rw [← hxρ, complexRank_apply]
     have hzero : ∀ n ∉ ({0} : Finset ℤ), ρ.down n = 0 := fun n hn ↦ by
       rw [hrank' n]
@@ -249,14 +249,14 @@ theorem complexChern_singleZero_apply_eq_zero (sZ : Z ⟶ C.S) [LocallyOfFiniteT
 ranks are `< p`, sitting in degree `0`, and its Chern classes are defined, then `c_p(E) = 0`. -/
 theorem perfectChernClass_apply_eq_zero_of_iso_single_of_fiberRank_lt (sZ : Z ⟶ C.S)
     [LocallyOfFiniteType sZ] {E : DerivedCategory Z.Modules} (hE : HasDefinedChernClasses E)
-    (M : Z.Modules) (hfl : SheafOfModules.IsFiniteLocallyFree (R :=
+    (M : Z.Modules) (hfl : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R :=
         StrictlyPerfect.structureSheafOfRings Z.toRingedSpace) M) {p : ℕ} (hrank : ∀ x,
-        Scheme.Modules.fiberRank M x < p)
+        AlgebraicGeometry.Scheme.Modules.fiberRank M x < p)
     (e : E ≅ (DerivedCategory.singleFunctor Z.Modules 0).obj M) :
     perfectChernClass C sZ hE p = 0 := by
   have hP := isLocallyBoundedFiniteLocallyFree_singleZero M hfl
   let H₀ : EnvelopePresentation E :=
-    ⟨Z, 𝟙 Z, ⟨inferInstance, isCompletelyDecomposed_id Z⟩, singleZero M, hP,
+    ⟨Z, 𝟙 Z, ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id Z⟩, singleZero M, hP,
       ⟨(Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso Z.toRingedSpace).app E ≪≫ e ≪≫
         (DerivedCategory.singleFunctorIsoCompQ Z.Modules 0).app M⟩⟩
   refine TotalChowClass.apply_eq_zero_of_res_apply_eq_zero_of_isEnvelope (𝟙 Z) H₀.envelope _ p ?_
@@ -278,10 +278,10 @@ vanish. -/
 theorem perfectChernClass_apply_eq_zero_of_isZero (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
     {E : DerivedCategory Z.Modules} (hE : HasDefinedChernClasses E) (hzero : IsZero E) {p : ℕ}
     (hp : 0 < p) : perfectChernClass C sZ hE p = 0 := by
-  have := isFiniteLocallyFreeOfRank_zero_of_isZero (isZero_zero Z.Modules)
+  have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero (isZero_zero Z.Modules)
   exact perfectChernClass_apply_eq_zero_of_iso_single_of_fiberRank_lt C sZ hE 0
     (isFiniteLocallyFree_of_isZero (isZero_zero _))
-    (fun x ↦ (Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank (0 : Z.Modules) 0 x).trans_lt
+    (fun x ↦ (AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank (0 : Z.Modules) 0 x).trans_lt
       hp) (hzero.iso (Functor.map_isZero _ (isZero_zero _)))
 
 end SmallRank

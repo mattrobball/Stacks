@@ -46,8 +46,8 @@ theorem rank_restrict_kernel_add_eq {P : Scheme.{u}} {M L : P.Modules} (q : M �
   have restrict_rank : ∀ (N : P.Modules) (n : ℕ),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N n →
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (N.restrict U.ι) n :=
-    fun N n h ↦ (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
-      (((Scheme.Modules.isFiniteLocallyFreeOfRank_iff N n).mpr h).restrict U.ι)
+    fun N n h ↦ (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
+      (((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff N n).mpr h).restrict U.ι)
   set q' : (M.restrict U.ι) ⟶ (L.restrict U.ι) := (Scheme.Modules.restrictFunctor U.ι).map q
     with hq'
   have : Epi q' := by rw [hq']; infer_instance
@@ -73,15 +73,15 @@ theorem isFiniteLocallyFreeOfRank_kernel_of_epi {P : Scheme.{u}} {M L : P.Module
   have hfl : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (kernel q) :=
     isFiniteLocallyFree_kernel_of_epi q hq hM.isFiniteLocallyFree hL.isFiniteLocallyFree
   choose U hx e he using fun x : P ↦ exists_isFiniteLocallyFreeOfRank_restrict (kernel q) hfl x
-  refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff (kernel q) (m - r)).mp ?_
-  refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U ?_ fun x ↦ ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff (kernel q) (m - r)).mp ?_
+  refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U ?_ fun x ↦ ?_
   · refine eq_top_iff.mpr fun y _ ↦ ?_
     rw [TopologicalSpace.Opens.mem_iSup]
     exact ⟨y, hx y⟩
   · have hex : e x = m - r := by
       have := rank_restrict_kernel_add_eq q hq m r (e x) hM hL (U x) x (hx x) (he x)
       omega
-    exact (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr (hex ▸ he x)
+    exact (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr (hex ▸ he x)
 
 end Stacks.ProjectiveBundleSplitting
 

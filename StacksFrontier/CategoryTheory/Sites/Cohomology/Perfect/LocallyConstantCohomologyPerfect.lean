@@ -45,13 +45,15 @@ cohomology sheaves of finite type and `Λ = ℤ/ℓ`.
   the statement for an object of `D(O)`, in any model of the derived category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ConstantRingModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ConstantRingModules
 
 universe w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.ConstantSheaf.overPullback_preservesFiniteLimits
   Stacks.ConstantSheaf.overPullback_preservesFiniteColimits
@@ -81,9 +83,9 @@ theorem isPerfectComplex_of_isKInjective_of_isFiniteTypeLocallyConstant
   let K₀ : DerivedCategory (Sheaf X.J (ModuleCat.{w} Λ)) :=
     F.mapDerivedCategory.obj (DerivedCategory.Q.obj E)
   have hK₀a : K₀.IsGE a :=
-    F.isGE_obj_mapDerivedCategory (DerivedCategory.Q.obj E) a inferInstance
+    (CategoryTheory.Functor.isGE_obj_mapDerivedCategory F (DerivedCategory.Q.obj E) a inferInstance)
   have hK₀b : K₀.IsLE b :=
-    F.isLE_obj_mapDerivedCategory (DerivedCategory.Q.obj E) b inferInstance
+    (CategoryTheory.Functor.isLE_obj_mapDerivedCategory F (DerivedCategory.Q.obj E) b inferInstance)
   let K : DerivedCategory.Bounded (Sheaf X.J (ModuleCat.{w} Λ)) :=
     ⟨K₀, ⟨⟨a, hK₀a⟩, ⟨b, hK₀b⟩⟩⟩
   have hK : ∀ n : ℤ, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf X.J Λ
@@ -145,7 +147,7 @@ theorem isPerfectComplex_of_isKInjective_of_isFiniteTypeLocallyConstant
   obtain ⟨q, hq, -⟩ := CochainComplex.exists_quasiIso_of_isKInjective_of_iso L Ei e₄
   refine ⟨L, ?_, q, hq⟩
   exact Stacks.SheafOfModules.isStrictlyPerfect_mapHomologicalComplex_of_finite_projective Φ
-    (_root_.PresheafOfModules.sheafificationObjUnitIso αV)
+    (sheafificationObjUnitIso αV)
     ((Set.finite_Icc a' b').subset fun n hn => by
       by_contra h
       exact hn (hP n h))
@@ -182,3 +184,4 @@ theorem isPerfect_of_isFiniteTypeLocallyConstantModuleSheaf_homology
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -151,7 +151,7 @@ instead of asking that `a'` and `b'` be morphisms over `S` for a common structur
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -173,7 +173,7 @@ theorem idealSheafComparison_eq_idealSectionOf (U : X.Opens) (r : Γ(X, U))
     i.liftCoborder.toLRSHom.toShHom (i.coborderRange.ι ⁻¹ᵁ U) ?_
   have h1 := congr($(Stacks.Immersion.idealSheafComparison_comp_ι i i.coborderRange
     i.liftCoborder i.liftCoborder_ι).val.app (op U) y)
-  simp only [comp_val_app_apply, Stacks.Immersion.modulePushforward_map_val_app_preimage] at h1
+  simp only [AlgebraicGeometry.RingedSpace.comp_val_app_apply, Stacks.Immersion.modulePushforward_map_val_app_preimage] at h1
   rw [h1, hy]
   exact (kernelι_idealSectionOf i U r hr).symm
 
@@ -384,7 +384,7 @@ private theorem hom_app_hom_appLE_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : 
     (f.app V).hom ((g.appLE U V e).hom s) = (g'.appLE U (f ⁻¹ᵁ V) e').hom s := by
   subst hg
   have h := Scheme.Hom.appLE_comp_appLE f g U V (f ⁻¹ᵁ V) e le_rfl
-  rw [Scheme.Hom.appLE_preimage_self] at h
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_preimage_self] at h
   exact congrArg (fun z => z.hom s) h
 
 open Stacks.Conormal Stacks.LeibnizDerivation
@@ -402,7 +402,7 @@ through that inclusion. -/
 theorem deltaAt_eq_app_diffSection (U : Y.Opens) (b : Γ(Y, U)) :
     deltaAt q U b =
       ((pullback.diagonal q).coborderRange.ι.app (prodOpen q U)).hom (diffSection q U b) := by
-  have key : ∀ (p : pullback q q ⟶ Y) (e : prodOpen q U ≤ p ⁻¹ᵁ U)
+  have key : ∀ (p : Limits.pullback q q ⟶ Y) (e : prodOpen q U ≤ p ⁻¹ᵁ U)
       (e' : chart q U ≤ ((pullback.diagonal q).coborderRange.ι ≫ p) ⁻¹ᵁ U),
       (((pullback.diagonal q).coborderRange.ι ≫ p).appLE U (chart q U) e').hom b =
         ((pullback.diagonal q).coborderRange.ι.app (prodOpen q U)).hom
@@ -447,7 +447,7 @@ end Stacks.Diagonal
 
 namespace Stacks.Thickenings
 
-open Stacks.Conormal Stacks.Diagonal CategoryTheory.Limits
+open Stacks.Conormal Stacks.Diagonal _root_.CategoryTheory.Limits
 
 variable {S X X' Y : Scheme.{u}}
 
@@ -463,7 +463,7 @@ def liftDiffSection (a' b' : X' ⟶ Y) (V : Y.Opens) (s : Γ(Y, V)) :
 variable {i : X ⟶ X'} {a : X ⟶ Y} {a' b' : X' ⟶ Y} {q : Y ⟶ S}
 
 /-- The morphism `(b', a') : X' ⟶ Y ×_S Y`. -/
-def liftPair (hq : b' ≫ q = a' ≫ q) : X' ⟶ pullback q q := pullback.lift b' a' hq
+def liftPair (hq : b' ≫ q = a' ≫ q) : X' ⟶ Limits.pullback q q := pullback.lift b' a' hq
 
 /-- The first projection of the pair `(b', a')` is `b'`. -/
 theorem liftPair_fst (hq : b' ≫ q = a' ≫ q) : liftPair hq ≫ pullback.fst q q = b' :=
@@ -519,7 +519,7 @@ class of `p₂^♯ s - p₁^♯ s`**, written as a `Stacks.Conormal.conormalClas
 through `Stacks.Diagonal.cls_eq_conormalClass`. -/
 theorem relativeDifferentialsIsoDiagonalConormal_hom_d (V : Y.Opens) (s : Γ(Y, V)) :
     ((Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal q).hom.val.app
-        (op V)).hom (q.universalRelativeDerivation.d s) =
+        (op V)).hom ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s) =
       conormalClass (pullback.diagonal q) (prodOpen q V) (le_diagonal_preimage_prodOpen q V)
         (diffSection q V s) (app_diffSection q V s) := by
   have hiso : (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal q).hom =
@@ -529,7 +529,7 @@ theorem relativeDifferentialsIsoDiagonalConormal_hom_d (V : Y.Opens) (s : Γ(Y, 
 /-- **The map `θ : a^*Ω_{Y/S} ⟶ 𝒞_{X/X'}` of [Stacks, Tag 01R4] for the diagonal square.** -/
 def diagonalConormalSheafMap [IsImmersion i] (hq : b' ≫ q = a' ≫ q) (comm_a : i ≫ a' = a)
     (comm_b : i ≫ b' = a) :
-    (modulePullback a.toLRSHom.toShHom).obj (Scheme.Hom.relativeDifferentials q) ⟶
+    (modulePullback a.toLRSHom.toShHom).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) ⟶
       Stacks.Conormal.conormalSheaf i :=
   (modulePullback a.toLRSHom.toShHom).map
       (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal q).hom ≫
@@ -545,7 +545,7 @@ theorem map_app_liftPair_diffSection (hq : b' ≫ q = a' ≫ q) (V : Y.Opens) (s
       liftDiffSection a' b' V s := by
   have hc : liftPairOpen a' b' V ≤ liftPair hq ⁻¹ᵁ prodOpen q V :=
     (liftPair_preimage_prodOpen hq V).ge
-  have key : ∀ (c : X' ⟶ Y) (pr : pullback q q ⟶ Y), liftPair hq ≫ pr = c →
+  have key : ∀ (c : X' ⟶ Y) (pr : Limits.pullback q q ⟶ Y), liftPair hq ≫ pr = c →
       ∀ (e : prodOpen q V ≤ pr ⁻¹ᵁ V) (e2 : liftPairOpen a' b' V ≤ c ⁻¹ᵁ V),
       (X'.presheaf.map (homOfLE hc).op).hom
           (((liftPair hq).app (prodOpen q V)).hom ((pr.appLE V (prodOpen q V) e).hom s)) =
@@ -569,7 +569,7 @@ isomorphism of [Stacks Project, Tag 08S2] followed by the transpose of the canon
 stated once so that no later step has to rewrite inside the composite. -/
 theorem diagonalConormalSheafMap_homEquiv_app [IsImmersion i] (hq : b' ≫ q = a' ≫ q)
     (comm_a : i ≫ a' = a) (comm_b : i ≫ b' = a) (V : Y.Opens)
-    (x : (Scheme.Hom.relativeDifferentials q).val.obj (op V)) :
+    (x : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q).val.obj (op V)) :
     (((modulePullbackPushforwardAdjunction a.toLRSHom.toShHom).homEquiv _ _
           (diagonalConormalSheafMap hq comm_a comm_b)).val.app (op V)) x =
       (((modulePullbackPushforwardAdjunction a.toLRSHom.toShHom).homEquiv _ _
@@ -593,7 +593,7 @@ theorem homEquiv_diagonalConormalSheafMap_d [IsImmersion i] (hq : b' ≫ q = a' 
     (comm_a : i ≫ a' = a) (comm_b : i ≫ b' = a) (V : Y.Opens) (s : Γ(Y, V)) :
     (((modulePullbackPushforwardAdjunction a.toLRSHom.toShHom).homEquiv _ _
           (diagonalConormalSheafMap hq comm_a comm_b)).val.app (op V))
-        (q.universalRelativeDerivation.d s) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s) =
       conormalClass i (liftPairOpen a' b' V) (le_preimage_liftPairOpen comm_a comm_b V)
         (liftDiffSection a' b' V s) (app_liftDiffSection comm_a comm_b V s) := by
   have hC : a ⁻¹ᵁ V ≤ i ⁻¹ᵁ (liftPair hq ⁻¹ᵁ prodOpen q V) := by
@@ -612,9 +612,9 @@ theorem homEquiv_diagonalConormalSheafMap_d [IsImmersion i] (hq : b' ≫ q = a' 
 construction. -/
 def liftDifferenceDerivation [IsImmersion i] (hq : b' ≫ q = a' ≫ q) (comm_a : i ≫ a' = a)
     (comm_b : i ≫ b' = a) :
-    SheafOfModules.SheafDerivation (inverseImageStructureMap q)
+    AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap q)
       ((modulePushforward a.toLRSHom.toShHom).obj (Stacks.Conormal.conormalSheaf i)) :=
-  (Scheme.Hom.universalRelativeDerivation q).postcomp
+  (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).postcomp
     ((modulePullbackPushforwardAdjunction a.toLRSHom.toShHom).homEquiv _ _
       (diagonalConormalSheafMap hq comm_a comm_b)).val
 

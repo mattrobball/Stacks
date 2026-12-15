@@ -34,9 +34,10 @@ morphism `ν` itself is integral.
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -145,3 +146,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

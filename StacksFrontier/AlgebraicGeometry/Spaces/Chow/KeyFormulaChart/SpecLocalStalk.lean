@@ -28,14 +28,16 @@ generic point of a prime divisor, which lives on `Spec(𝒪_{U, u})`, is read on
   `AlgebraicGeometry.Scheme.Hom.ringToStalk_mem_nonZeroDivisors_of_etale`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- A bijective ring homomorphism between local rings leaves the order of vanishing unchanged. -/
 theorem ord_map_of_bijective {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A]
@@ -51,50 +53,51 @@ theorem ord_map_of_bijective {A B : Type*} [CommRing A] [CommRing B] [IsLocalRin
 end Ring
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The germ at the closed point of the spectrum of a local ring is an isomorphism**, read as
 the ring map `R → 𝒪_{Spec R, x}` for any `x` equal to the closed point. -/
-theorem bijective_germ_comp_ΓSpecIso_inv (R : CommRingCat.{u}) [IsLocalRing R] {x : Spec R}
+theorem bijective_germ_comp_ΓSpecIso_inv (R : CommRingCat.{u}) [IsLocalRing R] {x : AlgebraicGeometry.Spec R}
     (hx : x = closedPoint R) :
-    Function.Bijective (((Spec R).presheaf.germ ⊤ x trivial).hom.comp
-      (Scheme.ΓSpecIso R).inv.hom) := by
+    Function.Bijective (((AlgebraicGeometry.Spec R).presheaf.germ ⊤ x trivial).hom.comp
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom) := by
   subst hx
-  have e : ((Spec R).presheaf.germ ⊤ (closedPoint R) trivial).hom.comp
-      (Scheme.ΓSpecIso R).inv.hom = (stalkClosedPointIso R).inv.hom := by
-    rw [← ΓSpecIso_hom_stalkClosedPointIso_inv]
+  have e : ((AlgebraicGeometry.Spec R).presheaf.germ ⊤ (closedPoint R) trivial).hom.comp
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom = (AlgebraicGeometry.stalkClosedPointIso R).inv.hom := by
+    rw [← AlgebraicGeometry.ΓSpecIso_hom_stalkClosedPointIso_inv]
     ext r
     simp
   rw [e]
-  exact (stalkClosedPointIso R).symm.commRingCatIsoToRingEquiv.bijective
+  exact (AlgebraicGeometry.stalkClosedPointIso R).symm.commRingCatIsoToRingEquiv.bijective
 
-variable {T : Scheme.{u}} {R : CommRingCat.{u}} (σ : T ⟶ Spec R) (t : T)
+variable {T : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} (σ : T ⟶ AlgebraicGeometry.Spec R) (t : T)
 
 /-- The ring map `R → 𝒪_{T, t}` along a morphism `σ : T ⟶ Spec R`: pull back along `σ` and take
 the germ at `t`. -/
 def Scheme.Hom.ringToStalk : R →+* T.presheaf.stalk t :=
-  (T.presheaf.germ ⊤ t trivial).hom.comp (σ.appTop.hom.comp (Scheme.ΓSpecIso R).inv.hom)
+  (T.presheaf.germ ⊤ t trivial).hom.comp (σ.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom)
 
 /-- The ring map `R → 𝒪_{T, t}` is the stalk map of `σ` at `t` after the germ at `σ(t)`. -/
 theorem Scheme.Hom.ringToStalk_eq (r : R) :
-    σ.ringToStalk t r = (σ.stalkMap t).hom
-      (((Spec R).presheaf.germ ⊤ (σ.base t) trivial).hom ((Scheme.ΓSpecIso R).inv.hom r)) :=
-  (Scheme.Hom.germ_stalkMap_apply σ ⊤ t trivial _).symm
+    (ringToStalk σ t r) = (σ.stalkMap t).hom
+      (((AlgebraicGeometry.Spec R).presheaf.germ ⊤ (σ.base t) trivial).hom ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom r)) :=
+  (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply σ ⊤ t trivial _).symm
 
 variable [IsLocalRing R]
 
 /-- **Along an étale morphism to the spectrum of a local ring, the ring map to the stalk at a
 point over the closed point leaves the order of vanishing unchanged.** -/
-theorem Scheme.Hom.ord_ringToStalk_of_etale [Etale σ] (ht : σ.base t = closedPoint R) (r : R) :
-    Ring.ord (T.presheaf.stalk t) (σ.ringToStalk t r) = Ring.ord R r := by
-  rw [σ.ringToStalk_eq t r, ord_stalkMap_of_etale]
+theorem Scheme.Hom.ord_ringToStalk_of_etale [AlgebraicGeometry.Etale σ] (ht : σ.base t = closedPoint R) (r : R) :
+    Ring.ord (T.presheaf.stalk t) ((ringToStalk σ t r)) = Ring.ord R r := by
+  rw [(ringToStalk_eq σ t r), ord_stalkMap_of_etale]
   exact Ring.ord_map_of_bijective (bijective_germ_comp_ΓSpecIso_inv R ht) r
 
 /-- **Along an étale morphism to the spectrum of a local ring, the ring map to the stalk at a
 point over the closed point carries nonzerodivisors to nonzerodivisors.** -/
-theorem Scheme.Hom.ringToStalk_mem_nonZeroDivisors_of_etale [Etale σ]
+theorem Scheme.Hom.ringToStalk_mem_nonZeroDivisors_of_etale [AlgebraicGeometry.Etale σ]
     (ht : σ.base t = closedPoint R) {r : R} (hr : r ∈ R⁰) :
-    σ.ringToStalk t r ∈ (T.presheaf.stalk t)⁰ := by
-  rw [σ.ringToStalk_eq t r]
+    (ringToStalk σ t r) ∈ (T.presheaf.stalk t)⁰ := by
+  rw [(ringToStalk_eq σ t r)]
   exact stalkMap_mem_nonZeroDivisors_of_flat σ t
     (Ring.map_mem_nonZeroDivisors_of_flatHom
       (RingHom.Flat.of_bijective (bijective_germ_comp_ΓSpecIso_inv R ht)) hr)
@@ -102,3 +105,4 @@ theorem Scheme.Hom.ringToStalk_mem_nonZeroDivisors_of_etale [Etale σ]
 end AlgebraicGeometry
 
 end
+end Stacks

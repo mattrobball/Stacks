@@ -29,6 +29,7 @@ Note that no Noetherian hypothesis appears, and none is needed — freeness over
 * [Stacks Project, Tag 05I5](https://stacks.math.columbia.edu/tag/05I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -42,3 +43,4 @@ theorem Module.finitePresentation_of_flat_of_isLocalRing (R : Type u) [CommRing 
   Module.finitePresentation_of_projective R M
 
 end
+end Stacks

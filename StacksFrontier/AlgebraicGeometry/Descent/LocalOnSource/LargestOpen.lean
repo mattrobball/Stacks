@@ -62,13 +62,15 @@ Locality on the source is Mathlib's
 * [Stacks Project, Tag 0CEY](https://stacks.math.columbia.edu/tag/0CEY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0CEY.** The largest open of the source of `f : X ⟶ Y` on which the
 restriction of `f` has the property `P`, defined as the supremum of all opens `U` of `X` with
@@ -77,17 +79,17 @@ restriction of `f` has the property `P`, defined as the supremum of all opens `U
 That this open is itself such a locus requires `P` to be local on the source for one of the
 four topologies of the source lemma; see `largestOpen_isGreatest_fppf` and its variants. -/
 @[stacks 0CEY "open locus"]
-def largestOpen (P : MorphismProperty Scheme.{u}) {X Y : Scheme.{u}}
+def largestOpen (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) : X.Opens :=
   sSup {U : X.Opens | P (U.ι ≫ f)}
 
 /-- The greatest-element statement of Tag 0CEY, for the precoverage attached to a class `Q`
 containing the open immersions. -/
-private theorem largestOpen_isGreatest_aux (P Q : MorphismProperty Scheme.{u})
-    (K : Precoverage Scheme.{u}) [P.IsLocalAtSource K]
-    (hK : K = Scheme.precoverage Q)
-    (hOpen : ∀ {A B : Scheme.{u}} (i : A ⟶ B), IsOpenImmersion i → Q i)
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
+private theorem largestOpen_isGreatest_aux (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (K : Precoverage AlgebraicGeometry.Scheme.{u}) [P.IsLocalAtSource K]
+    (hK : K = AlgebraicGeometry.Scheme.precoverage Q)
+    (hOpen : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ B), AlgebraicGeometry.IsOpenImmersion i → Q i)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsGreatest {U : X.Opens | P (U.ι ≫ f)} (largestOpen P f) := by
   let S : Set X.Opens := {U | P (U.ι ≫ f)}
   let W : X.Opens := sSup S
@@ -95,7 +97,7 @@ private theorem largestOpen_isGreatest_aux (P Q : MorphismProperty Scheme.{u})
   refine ⟨?_, fun _ => le_sSup⟩
   let a : (i : S) → i.val.toScheme ⟶ W.toScheme := fun i => X.homOfLE (le_sSup i.property)
   have hcover : Presieve.ofArrows (fun i : S => i.val.toScheme) a ∈ K W.toScheme := by
-    rw [hK, Scheme.ofArrows_mem_precoverage_iff]
+    rw [hK, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x => ?_, fun i => hOpen (a i) inferInstance⟩
     obtain ⟨U, hU, hxU⟩ := TopologicalSpace.Opens.mem_sSup.mp x.property
     exact ⟨⟨U, hU⟩, ⟨x.val, hxU⟩, Subtype.ext (by simp [a])⟩
@@ -108,17 +110,17 @@ private theorem largestOpen_isGreatest_aux (P Q : MorphismProperty Scheme.{u})
 /-- The inverse-image statement of Tag 0CEY, for the precoverage attached to a class `Q` which
 contains the open immersions, consists of open maps, and is stable under composition and base
 change. -/
-private theorem preimage_largestOpen_aux (P Q : MorphismProperty Scheme.{u})
-    (K : Precoverage Scheme.{u}) [P.IsLocalAtSource K]
+private theorem preimage_largestOpen_aux (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (K : Precoverage AlgebraicGeometry.Scheme.{u}) [P.IsLocalAtSource K]
     [Q.IsStableUnderComposition] [Q.IsStableUnderBaseChange]
-    (hK : K = Scheme.precoverage Q)
-    (hOpen : ∀ {A B : Scheme.{u}} (i : A ⟶ B), IsOpenImmersion i → Q i)
-    (hOpenMap : ∀ {A B : Scheme.{u}} (g : A ⟶ B), Q g → IsOpenMap g)
-    {X' X Y : Scheme.{u}} (g : X' ⟶ X) (hg : Q g) (f : X ⟶ Y) :
+    (hK : K = AlgebraicGeometry.Scheme.precoverage Q)
+    (hOpen : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ B), AlgebraicGeometry.IsOpenImmersion i → Q i)
+    (hOpenMap : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B), Q g → IsOpenMap g)
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) (hg : Q g) (f : X ⟶ Y) :
     g ⁻¹ᵁ largestOpen P f = largestOpen P (g ≫ f) := by
-  have hPre : ∀ {A B C : Scheme.{u}} (a : A ⟶ B) (f : B ⟶ C), Q a → P f → P (a ≫ f) := by
+  have hPre : ∀ {A B C : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ B) (f : B ⟶ C), Q a → P f → P (a ≫ f) := by
     intro A B C a f' ha hf
-    have hQ : P.IsLocalAtSource (Scheme.precoverage Q) := hK ▸ ‹P.IsLocalAtSource K›
+    have hQ : P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage Q) := hK ▸ ‹P.IsLocalAtSource K›
     exact precomp_of_precoverage Q P hQ a f' ha (hOpen (𝟙 B) inferInstance) hf
   let W : X.Opens := largestOpen P f
   let W' : X'.Opens := largestOpen P (g ≫ f)
@@ -128,18 +130,18 @@ private theorem preimage_largestOpen_aux (P Q : MorphismProperty Scheme.{u})
   · let A : X'.Opens := g ⁻¹ᵁ W
     let a : A.toScheme ⟶ W.toScheme := g ∣_ W
     have ha : Q a := MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict g W).flip hg
+      (AlgebraicGeometry.isPullback_morphismRestrict g W).flip hg
     exact hW'.2 (by
-      simpa [a, A, Category.assoc, morphismRestrict_ι] using hPre a (W.ι ≫ f) ha hW.1)
+      simpa [a, A, Category.assoc, AlgebraicGeometry.morphismRestrict_ι] using hPre a (W.ι ≫ f) ha hW.1)
   · intro x hx
     let h : W'.toScheme ⟶ X := W'.ι ≫ g
     have hQh : Q h := MorphismProperty.comp_mem Q W'.ι g (hOpen W'.ι inferInstance) hg
     let U : X.Opens := ⟨Set.range h.base, (hOpenMap h hQh).isOpen_range⟩
     have hsub : Set.range h ⊆ Set.range U.ι := by simp [U]
-    let q : W'.toScheme ⟶ U.toScheme := IsOpenImmersion.lift U.ι h hsub
-    have hfac : q ≫ U.ι = h := IsOpenImmersion.lift_fac U.ι h hsub
+    let q : W'.toScheme ⟶ U.toScheme := AlgebraicGeometry.IsOpenImmersion.lift U.ι h hsub
+    have hfac : q ≫ U.ι = h := AlgebraicGeometry.IsOpenImmersion.lift_fac U.ι h hsub
     have hQq : Q q := MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsOpenImmersion.isPullback_lift_id h U.ι hsub).flip hQh
+      (AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id h U.ι hsub).flip hQh
     have hqSurj : Function.Surjective q.base := by
       intro y
       obtain ⟨z, hz⟩ := y.property
@@ -149,7 +151,7 @@ private theorem preimage_largestOpen_aux (P Q : MorphismProperty Scheme.{u})
         U.ι (q z) = h z := by simpa using congrArg (fun k : W'.toScheme ⟶ X => k z) hfac
         _ = U.ι y := hz
     have hcov : Presieve.ofArrows (fun _ : Unit => W'.toScheme) (fun _ => q) ∈ K U.toScheme := by
-      rw [hK, Scheme.ofArrows_mem_precoverage_iff]
+      rw [hK, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
       exact ⟨fun y => ⟨(), hqSurj y⟩, fun _ => hQq⟩
     have hPU : P (U.ι ≫ f) := by
       apply MorphismProperty.IsLocalAtSource.of_forall_comp (P := P) (K := K) hcov
@@ -161,63 +163,63 @@ private theorem preimage_largestOpen_aux (P Q : MorphismProperty Scheme.{u})
 /-- **Stacks Project, Tag 0CEY** for the fppf topology. For `P` local on the source in the fppf
 topology, `largestOpen P f` is a locus for `P` and is the greatest open that is one. -/
 @[stacks 0CEY "fppf largest locus"]
-theorem largestOpen_isGreatest_fppf (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource Scheme.fppfPrecoverage] {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem largestOpen_isGreatest_fppf (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource AlgebraicGeometry.Scheme.fppfPrecoverage] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsGreatest {U : X.Opens | P (U.ι ≫ f)} (largestOpen P f) :=
-  largestOpen_isGreatest_aux P (@Flat ⊓ @LocallyOfFinitePresentation)
-    Scheme.fppfPrecoverage rfl (fun _ _ => ⟨inferInstance, inferInstance⟩) f
+  largestOpen_isGreatest_aux P (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)
+    AlgebraicGeometry.Scheme.fppfPrecoverage rfl (fun _ _ => ⟨inferInstance, inferInstance⟩) f
 
 /-- **Stacks Project, Tag 0CEY** for the syntomic topology. For `P` local on the source in the
 syntomic topology, `largestOpen P f` is a locus for `P` and is the greatest open that is one. -/
 @[stacks 0CEY "syntomic largest locus"]
-theorem largestOpen_isGreatest_syntomic (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource (Scheme.precoverage (@Syntomic.{u}))]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem largestOpen_isGreatest_syntomic (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u}))]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsGreatest {U : X.Opens | P (U.ι ≫ f)} (largestOpen P f) :=
   largestOpen_isGreatest_aux P (@Syntomic.{u})
-    (Scheme.precoverage (@Syntomic.{u})) rfl (fun i _ => syntomic_of_isOpenImmersion i) f
+    (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u})) rfl (fun i _ => syntomic_of_isOpenImmersion i) f
 
 /-- **Stacks Project, Tag 0CEY** for the smooth topology. For `P` local on the source in the
 smooth topology, `largestOpen P f` is a locus for `P` and is the greatest open that is one. -/
 @[stacks 0CEY "smooth largest locus"]
-theorem largestOpen_isGreatest_smooth (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}))]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem largestOpen_isGreatest_smooth (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsGreatest {U : X.Opens | P (U.ι ≫ f)} (largestOpen P f) :=
-  largestOpen_isGreatest_aux P (@Smooth : MorphismProperty Scheme.{u})
-    (Scheme.precoverage @Smooth) rfl (fun _ _ => inferInstance) f
+  largestOpen_isGreatest_aux P (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth) rfl (fun _ _ => inferInstance) f
 
 /-- **Stacks Project, Tag 0CEY** for the étale topology. For `P` local on the source in the
 étale topology, `largestOpen P f` is a locus for `P` and is the greatest open that is one. -/
 @[stacks 0CEY "étale largest locus"]
-theorem largestOpen_isGreatest_etale (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource Scheme.etalePrecoverage] {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem largestOpen_isGreatest_etale (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsGreatest {U : X.Opens | P (U.ι ≫ f)} (largestOpen P f) :=
-  largestOpen_isGreatest_aux P (@Etale : MorphismProperty Scheme.{u})
-    Scheme.etalePrecoverage rfl (fun _ _ => inferInstance) f
+  largestOpen_isGreatest_aux P (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    AlgebraicGeometry.Scheme.etalePrecoverage rfl (fun _ _ => inferInstance) f
 
 /-- **Stacks Project, Tag 0CEY** for the fppf topology: the largest locus of an fppf-local
 property pulls back to the largest locus of the composite along a flat morphism locally of
 finite presentation. -/
 @[stacks 0CEY "fppf inverse image"]
-theorem preimage_largestOpen_fppf (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource Scheme.fppfPrecoverage]
-    {X' X Y : Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y)
-    [Flat g] [LocallyOfFinitePresentation g] :
+theorem preimage_largestOpen_fppf (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource AlgebraicGeometry.Scheme.fppfPrecoverage]
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] :
     g ⁻¹ᵁ largestOpen P f = largestOpen P (g ≫ f) := by
   have : MorphismProperty.IsStableUnderComposition
-    (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
+    (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderComposition.inf
-      (P := @Flat) (Q := @LocallyOfFinitePresentation)
+      (P := @AlgebraicGeometry.Flat) (Q := @AlgebraicGeometry.LocallyOfFinitePresentation)
   have : MorphismProperty.IsStableUnderBaseChange
-    (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
+    (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.inf
-      (P := @Flat) (Q := @LocallyOfFinitePresentation)
-  exact preimage_largestOpen_aux P (@Flat ⊓ @LocallyOfFinitePresentation)
-    Scheme.fppfPrecoverage rfl (fun _ _ => ⟨inferInstance, inferInstance⟩)
+      (P := @AlgebraicGeometry.Flat) (Q := @AlgebraicGeometry.LocallyOfFinitePresentation)
+  exact preimage_largestOpen_aux P (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)
+    AlgebraicGeometry.Scheme.fppfPrecoverage rfl (fun _ _ => ⟨inferInstance, inferInstance⟩)
     (fun i hi => by
-      have : Flat i := hi.1
-      have : LocallyOfFinitePresentation i := hi.2
+      have : AlgebraicGeometry.Flat i := hi.1
+      have : AlgebraicGeometry.LocallyOfFinitePresentation i := hi.2
       exact i.isOpenMap)
     g ⟨inferInstance, inferInstance⟩ f
 
@@ -225,44 +227,45 @@ theorem preimage_largestOpen_fppf (P : MorphismProperty Scheme.{u})
 syntomic-local property pulls back to the largest locus of the composite along a syntomic
 morphism. -/
 @[stacks 0CEY "syntomic inverse image"]
-theorem preimage_largestOpen_syntomic (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource (Scheme.precoverage (@Syntomic.{u}))]
-    {X' X Y : Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y) (hg : Syntomic g) :
+theorem preimage_largestOpen_syntomic (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u}))]
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y) (hg : Syntomic g) :
     g ⁻¹ᵁ largestOpen P f = largestOpen P (g ≫ f) :=
   preimage_largestOpen_aux P (@Syntomic.{u})
-    (Scheme.precoverage (@Syntomic.{u})) rfl (fun i _ => syntomic_of_isOpenImmersion i)
+    (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u})) rfl (fun i _ => syntomic_of_isOpenImmersion i)
     (fun i hi => by
-      have : Flat i := flat hi
-      have : LocallyOfFinitePresentation i := locallyOfFinitePresentation hi
+      have : AlgebraicGeometry.Flat i := flat hi
+      have : AlgebraicGeometry.LocallyOfFinitePresentation i := locallyOfFinitePresentation hi
       exact i.isOpenMap)
     g hg f
 
 /-- **Stacks Project, Tag 0CEY** for the smooth topology: the largest locus of a smooth-local
 property pulls back to the largest locus of the composite along a smooth morphism. -/
 @[stacks 0CEY "smooth inverse image"]
-theorem preimage_largestOpen_smooth (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}))]
-    {X' X Y : Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y) [Smooth g] :
+theorem preimage_largestOpen_smooth (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y) [AlgebraicGeometry.Smooth g] :
     g ⁻¹ᵁ largestOpen P f = largestOpen P (g ≫ f) :=
-  preimage_largestOpen_aux P (@Smooth : MorphismProperty Scheme.{u})
-    (Scheme.precoverage @Smooth) rfl (fun _ _ => inferInstance)
+  preimage_largestOpen_aux P (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth) rfl (fun _ _ => inferInstance)
     (fun i _ => i.isOpenMap)
     g inferInstance f
 
 /-- **Stacks Project, Tag 0CEY** for the étale topology: the largest locus of an étale-local
 property pulls back to the largest locus of the composite along an étale morphism. -/
 @[stacks 0CEY "étale inverse image"]
-theorem preimage_largestOpen_etale (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource Scheme.etalePrecoverage]
-    {X' X Y : Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y) [Etale g] :
+theorem preimage_largestOpen_etale (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage]
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y) [AlgebraicGeometry.Etale g] :
     g ⁻¹ᵁ largestOpen P f = largestOpen P (g ≫ f) := by
-  have : MorphismProperty.IsStableUnderComposition @Etale :=
-    ⟨fun f' g' hf hg => Etale.etale_comp g' (f := f')⟩
-  exact preimage_largestOpen_aux P (@Etale : MorphismProperty Scheme.{u})
-    Scheme.etalePrecoverage rfl (fun _ _ => inferInstance)
+  have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.Etale :=
+    ⟨fun f' g' hf hg => AlgebraicGeometry.Etale.etale_comp g' (f := f')⟩
+  exact preimage_largestOpen_aux P (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    AlgebraicGeometry.Scheme.etalePrecoverage rfl (fun _ _ => inferInstance)
     (fun i _ => i.isOpenMap)
     g inferInstance f
 
 end AlgebraicGeometry
 
 end
+end Stacks

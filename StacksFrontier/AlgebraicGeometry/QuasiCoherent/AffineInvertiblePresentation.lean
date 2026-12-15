@@ -103,13 +103,15 @@ and the statements below are the ones those files consume.
 * [Stacks Project, Proposition 56.6.6 (Tag 0GPJ)](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- One object is named through two chains of definitions — the structure sheaf of a scheme as
 `AlgebraicGeometry.Scheme.ringCatSheaf` and as
@@ -129,23 +131,23 @@ F`: an invertible sheaf is quasi-coherent, so the counit `Γ(F)^~ ⟶ F` is an i
 invertibility is the chain Tag 0B8M (invertible is finite locally free of rank one), Tag 05JM
 (finite local freeness of rank one passes through the tilde dictionary) and Tag 0B8I (a module
 finite locally free of rank one is invertible). -/
-theorem exists_module_invertible_iso_tilde (R : CommRingCat.{u}) (F : (Spec R).Modules)
-    (hF : Stacks.SheafOfModules.IsInvertible (Spec R).presheaf (Spec R).ringCatSheaf.property F) :
-    ∃ M : ModuleCat.{u} R, Module.Invertible R M ∧ Nonempty (tilde M ≅ F) := by
+theorem exists_module_invertible_iso_tilde (R : CommRingCat.{u}) (F : (AlgebraicGeometry.Spec R).Modules)
+    (hF : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Spec R).presheaf (AlgebraicGeometry.Spec R).ringCatSheaf.property F) :
+    ∃ M : ModuleCat.{u} R, Module.Invertible R M ∧ Nonempty (AlgebraicGeometry.tilde M ≅ F) := by
   have hF' := hF
   have hqc : F.IsQuasicoherent :=
     Stacks.SheafOfModules.Scheme.isQuasicoherent_of_isInvertible _ F
-  have hiso : IsIso (Scheme.Modules.fromTildeΓ F) :=
-    @Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent _ F hqc
-  set M : ModuleCat.{u} R := moduleSpecΓFunctor.obj F with hM
-  have e : tilde M ≅ F := @asIso _ _ _ _ (Scheme.Modules.fromTildeΓ F) hiso
+  have hiso : IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ F) :=
+    @AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent _ F hqc
+  set M : ModuleCat.{u} R := AlgebraicGeometry.moduleSpecΓFunctor.obj F with hM
+  have e : AlgebraicGeometry.tilde M ≅ F := @asIso _ _ _ _ (AlgebraicGeometry.Scheme.Modules.fromTildeΓ F) hiso
   have hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F 1 :=
     (Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one _ F).1 hF'
-  have hpt : Scheme.Modules.IsFiniteLocallyFreeOfRank (tilde M) 1 := by
+  have hpt : Scheme.Modules.IsFiniteLocallyFreeOfRank (AlgebraicGeometry.tilde M) 1 := by
     intro x
     obtain ⟨U, hxU, ⟨φ⟩⟩ :=
       Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheafOfModules F 1 hL x
-    exact ⟨U, hxU, ⟨(Scheme.Modules.restrictFunctor (Scheme.Opens.ι U)).mapIso e ≪≫ φ⟩⟩
+    exact ⟨U, hxU, ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctor (AlgebraicGeometry.Scheme.Opens.ι U)).mapIso e ≪≫ φ⟩⟩
   have hmod : Module.IsFiniteLocallyFreeOfRank R M 1 :=
     (tilde_isFiniteLocallyFreeOfRank_iff (R : Type u) (M : Type u) 1).mp hpt
   exact ⟨M, Module.invertible_of_isFiniteLocallyFreeOfRank_one hmod, ⟨e⟩⟩
@@ -158,21 +160,21 @@ This is the presentation in which `AlgebraicGeometry.eq_of_iso_pullbackTensorFun
 sheaves.  Transporting `N` to `Spec Γ(W, ⊤)` along `W.isoSpec.inv` keeps it invertible by Tag
 0B8L, `AlgebraicGeometry.exists_module_invertible_iso_tilde` applies there, and the two inverse
 images cancel. -/
-theorem exists_module_invertible_iso_pullback_tilde (W : Scheme.{u}) [IsAffine W]
+theorem exists_module_invertible_iso_pullback_tilde (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine W]
     (N : SheafOfModules.{u} W.ringCatSheaf)
     (hN : Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N) :
     ∃ M : ModuleCat.{u} Γ(W, ⊤), Module.Invertible Γ(W, ⊤) M ∧
       Nonempty (N ≅ (Stacks.RingedSpace.pullbackFunctor
-        W.isoSpec.hom.toLRSHom.toShHom).obj (tilde M)) := by
-  have hF : Stacks.SheafOfModules.IsInvertible (Spec Γ(W, ⊤)).presheaf
-      (Spec Γ(W, ⊤)).ringCatSheaf.property ((Scheme.Modules.pullback W.isoSpec.inv).obj N) :=
+        W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde M)) := by
+  have hF : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Spec Γ(W, ⊤)).presheaf
+      (AlgebraicGeometry.Spec Γ(W, ⊤)).ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback W.isoSpec.inv).obj N) :=
     @Stacks.RingedSpace.modulePullback_isInvertible _ _ W.isoSpec.inv.toLRSHom.toShHom N hN
   obtain ⟨M, hM, ⟨e⟩⟩ := exists_module_invertible_iso_tilde Γ(W, ⊤) _ hF
   refine ⟨M, hM, ⟨?_⟩⟩
-  refine (((Scheme.Modules.pullbackComp W.isoSpec.hom W.isoSpec.inv).app N ≪≫
-      (Scheme.Modules.pullbackCongr W.isoSpec.hom_inv_id).app N ≪≫
-      (Scheme.Modules.pullbackId W).app N).symm ≪≫ ?_)
-  exact (Scheme.Modules.pullback W.isoSpec.hom).mapIso e.symm
+  refine (((AlgebraicGeometry.Scheme.Modules.pullbackComp W.isoSpec.hom W.isoSpec.inv).app N ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr W.isoSpec.hom_inv_id).app N ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId W).app N).symm ≪≫ ?_)
+  exact (AlgebraicGeometry.Scheme.Modules.pullback W.isoSpec.hom).mapIso e.symm
 
 /-- **The inverse image of an invertible sheaf along a morphism with affine source is again of
 that form.**  For `k : W' ⟶ W` with `W'` affine and `N` invertible on `W` — which need not be
@@ -183,15 +185,16 @@ This is what puts a restricted invertible sheaf back into the presentation that 
 statements of `StacksFrontier/AlgebraicGeometry/QuasiCoherent/ReconstructionGlobalIso.lean` ask for.
 The module is not identified with a base change of the module belonging to `N`; see the
 implementation notes of this file. -/
-theorem exists_module_invertible_iso_pullback_tilde_of_hom {W W' : Scheme.{u}} [IsAffine W']
+theorem exists_module_invertible_iso_pullback_tilde_of_hom {W W' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W']
     (k : W' ⟶ W) (N : SheafOfModules.{u} W.ringCatSheaf)
     (hN : Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N) :
     ∃ M : ModuleCat.{u} Γ(W', ⊤), Module.Invertible Γ(W', ⊤) M ∧
-      Nonempty ((Scheme.Modules.pullback k).obj N ≅ (Stacks.RingedSpace.pullbackFunctor
-        W'.isoSpec.hom.toLRSHom.toShHom).obj (tilde M)) :=
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback k).obj N ≅ (Stacks.RingedSpace.pullbackFunctor
+        W'.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde M)) :=
   exists_module_invertible_iso_pullback_tilde W' _
     (@Stacks.RingedSpace.modulePullback_isInvertible _ _ k.toLRSHom.toShHom N hN)
 
 end AlgebraicGeometry
 
 end
+end Stacks

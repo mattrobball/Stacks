@@ -154,7 +154,7 @@ being the range of the inclusion of an integral scheme.
 This is what partitions the generators of the group of cycles, and the families of integral closed
 subschemes witnessing rational equivalence, among the pieces. -/
 theorem existsUnique_support_subset (h : IsClopenDecomposition U) (W : X.IdealSheafData)
-    [IsIntegral W.subscheme] : ∃! i : I, (W.support : Set X) ⊆ (U i : Set X) := by
+    [AlgebraicGeometry.IsIntegral W.subscheme] : ∃! i : I, (W.support : Set X) ⊆ (U i : Set X) := by
   have hirr : IsIrreducible (W.support : Set X) := by
     rw [← Scheme.IdealSheafData.range_subschemeι, ← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ _).image _ W.subschemeι.continuous.continuousOn

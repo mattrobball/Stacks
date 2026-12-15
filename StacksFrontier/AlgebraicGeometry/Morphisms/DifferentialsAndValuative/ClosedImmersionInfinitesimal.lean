@@ -41,6 +41,7 @@ projection of the scheme pullback.
 * [Stacks Project, Tag 0896](https://stacks.math.columbia.edu/tag/0896)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -48,10 +49,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point-bijective closed immersion is a universal homeomorphism. -/
 private lemma universalHomeomorphism_of_closedImmersion_of_bijective
-    {X Y : Scheme.{u}} (g : X ⟶ Y) [IsClosedImmersion g]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion g]
     (hg : Function.Bijective g.base) : UniversalHomeomorphism g := by
   rw [universalHomeomorphism_iff_integral_universallyInjective_surjective]
   exact ⟨inferInstance, inferInstance, ⟨hg.2⟩⟩
@@ -60,14 +62,14 @@ private lemma universalHomeomorphism_of_closedImmersion_of_bijective
 then `f` is affine. -/
 @[ega "II 1.6.2" "more general"]
 private lemma isAffineHom_of_baseChange_closedImmersion
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    [IsClosedImmersion g] (hg : Function.Bijective g.base)
-    [IsClosedImmersion (pullback.snd f g)] : IsAffineHom f := by
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+    [AlgebraicGeometry.IsClosedImmersion g] (hg : Function.Bijective g.base)
+    [AlgebraicGeometry.IsClosedImmersion (pullback.snd f g)] : AlgebraicGeometry.IsAffineHom f := by
   let p := pullback.fst f g
   have hp : IsHomeomorph p.base :=
     (universalHomeomorphism_of_closedImmersion_of_bijective g hg).universally_isHomeomorph
       _ _ _ (IsPullback.of_hasPullback f g)
-  let ep : pullback (C := Scheme.{u}) f g ≃ₜ X := hp.homeomorph
+  let ep : pullback (C := AlgebraicGeometry.Scheme.{u}) f g ≃ₜ X := hp.homeomorph
   have hcomp : Topology.IsClosedEmbedding (p.base ≫ f.base) := by
     change Topology.IsClosedEmbedding (p ≫ f).base
     rw [show p ≫ f = pullback.snd f g ≫ g from pullback.condition]
@@ -76,7 +78,7 @@ private lemma isAffineHom_of_baseChange_closedImmersion
     convert hcomp.comp ep.symm.isClosedEmbedding using 1
     funext x
     exact congrArg f.base (ep.apply_symm_apply x).symm
-  exact isAffineHom_of_isInducing f hfemb.isInducing hfemb.isClosed_range
+  exact AlgebraicGeometry.isAffineHom_of_isInducing f hfemb.isInducing hfemb.isClosed_range
 
 /-- A ring map which is surjective modulo the image of an ideal with nilpotent image is
 surjective. -/
@@ -184,14 +186,14 @@ private theorem surjective_quotient_of_ringPushout
 /-- The kernel of the map on sections over an affine open induced by a point-bijective closed
 immersion consists of nilpotents. -/
 private lemma ker_appLE_le_nilradical
-    {S S' : Scheme.{u}} (g : S' ⟶ S) [IsClosedImmersion g]
-    (hg : Function.Bijective g.base) (U : S.Opens) (hU : IsAffineOpen U) :
+    {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) [AlgebraicGeometry.IsClosedImmersion g]
+    (hg : Function.Bijective g.base) (U : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     RingHom.ker (g.appLE U (g ⁻¹ᵁ U) le_rfl).hom ≤ nilradical Γ(S, U) := by
   classical
   let W := g ⁻¹ᵁ U
-  let hW : IsAffineOpen W := hU.preimage g
+  let hW : AlgebraicGeometry.IsAffineOpen W := hU.preimage g
   let β := g.appLE U W le_rfl
-  have hcomm := IsAffineOpen.SpecMap_appLE_fromSpec g hU hW le_rfl
+  have hcomm := AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec g hU hW le_rfl
   have hsurjSpec : Function.Surjective (PrimeSpectrum.comap β.hom) := by
     intro x
     let sx := hU.fromSpec.base x
@@ -202,9 +204,9 @@ private lemma ker_appLE_le_nilradical
     obtain ⟨z, hz⟩ : y ∈ Set.range hW.fromSpec := by
       rw [hW.range_fromSpec]
       exact show g.base y ∈ (U : Set S) from hy ▸ hsxU
-    have hxEq : hU.fromSpec.base ((Spec.map β).base z) = sx := by
-      simpa only [Scheme.Hom.comp_base, TopCat.comp_app, hz, hy] using
-        congrArg (fun k : Scheme.Hom _ _ => k.base z) hcomm
+    have hxEq : hU.fromSpec.base ((AlgebraicGeometry.Spec.map β).base z) = sx := by
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, hz, hy] using
+        congrArg (fun k : AlgebraicGeometry.Scheme.Hom _ _ => k.base z) hcomm
     exact ⟨z, hU.fromSpec.isOpenEmbedding.injective hxEq⟩
   exact (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical β.hom).mp hsurjSpec.denseRange
 
@@ -212,13 +214,13 @@ private lemma ker_appLE_le_nilradical
 under a finite-type or finite-presentation hypothesis. -/
 @[stacks 0896]
 public theorem isClosedImmersion_of_infinitesimal_baseChange
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    [IsClosedImmersion g] (hg : Function.Bijective g.base)
-    [IsClosedImmersion (pullback.snd f g)]
-    (hfinite : (LocallyOfFiniteType f ∧ QuasiCompact f) ∨ FinitePresentation g) :
-    IsClosedImmersion f := by
-  have hfaff : IsAffineHom f := isAffineHom_of_baseChange_closedImmersion f g hg
-  rw [isClosedImmersion_iff_isAffineHom]
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+    [AlgebraicGeometry.IsClosedImmersion g] (hg : Function.Bijective g.base)
+    [AlgebraicGeometry.IsClosedImmersion (pullback.snd f g)]
+    (hfinite : (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∨ FinitePresentation g) :
+    AlgebraicGeometry.IsClosedImmersion f := by
+  have hfaff : AlgebraicGeometry.IsAffineHom f := isAffineHom_of_baseChange_closedImmersion f g hg
+  rw [AlgebraicGeometry.isClosedImmersion_iff_isAffineHom]
   refine ⟨hfaff, fun U hU ↦ ?_⟩
   classical
   let V := f ⁻¹ᵁ U
@@ -227,15 +229,15 @@ public theorem isClosedImmersion_of_infinitesimal_baseChange
   let q := pullback.snd f g
   let H : IsPullback p q f g := IsPullback.of_hasPullback f g
   let Z := q ⁻¹ᵁ W
-  have hV : IsAffineOpen V := hU.preimage f
-  have hW : IsAffineOpen W := hU.preimage g
+  have hV : AlgebraicGeometry.IsAffineOpen V := hU.preimage f
+  have hW : AlgebraicGeometry.IsAffineOpen W := hU.preimage g
   have hpq : p ⁻¹ᵁ V = q ⁻¹ᵁ W := by
     ext z
     change f.base (p.base z) ∈ (U : Set S) ↔ g.base (q.base z) ∈ (U : Set S)
-    have hz := congrArg (fun k : Scheme.Hom _ _ => k.base z)
+    have hz := congrArg (fun k : AlgebraicGeometry.Scheme.Hom _ _ => k.base z)
       (show p ≫ f = q ≫ g from pullback.condition)
     rw [show f.base (p.base z) = g.base (q.base z) by
-      simpa only [Scheme.Hom.comp_base, ConcreteCategory.comp_apply,
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, ConcreteCategory.comp_apply,
         ContinuousMap.comp_apply] using hz]
   have hUY : Z = p ⁻¹ᵁ V ⊓ q ⁻¹ᵁ W := by
     ext z
@@ -247,13 +249,13 @@ public theorem isClosedImmersion_of_infinitesimal_baseChange
   let γ := p.appLE V Z (by change q ⁻¹ᵁ W ≤ p ⁻¹ᵁ V; rw [hpq])
   let δ := q.appLE W Z le_rfl
   have hβ : Function.Surjective β.hom := by
-    simpa only [β, W, ← Scheme.Hom.app_eq_appLE] using g.app_surjective U hU
+    simpa only [β, W, ← AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using g.app_surjective U hU
   have hδ : Function.Surjective δ.hom := by
-    simpa only [δ, Z, W, ← Scheme.Hom.app_eq_appLE] using q.app_surjective W hW
-  have hpushIso : IsIso (pushoutSection H le_rfl le_rfl hUY) :=
-    isIso_pushoutSection_of_isAffineOpen H le_rfl le_rfl hUY hU hW hV
+    simpa only [δ, Z, W, ← AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using q.app_surjective W hW
+  have hpushIso : IsIso (AlgebraicGeometry.pushoutSection H le_rfl le_rfl hUY) :=
+    AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen H le_rfl le_rfl hUY hU hW hV
   have hpush : IsPushout α β γ δ :=
-    (isIso_pushoutSection_iff H le_rfl le_rfl hUY).mp hpushIso
+    (AlgebraicGeometry.isIso_pushoutSection_iff H le_rfl le_rfl hUY).mp hpushIso
   have hmod : Function.Surjective
       ((Ideal.Quotient.mk ((RingHom.ker β.hom).map α.hom)).comp α.hom) :=
     surjective_quotient_of_ringPushout α.hom β.hom γ.hom δ.hom hpush hβ hδ
@@ -262,13 +264,13 @@ public theorem isClosedImmersion_of_infinitesimal_baseChange
     simpa [I, β, nilradical] using ker_appLE_le_nilradical g hg U hU
   have hα : Function.Surjective α.hom := by
     rcases hfinite with hfiniteType | hfinitePresentation
-    · let : LocallyOfFiniteType f := hfiniteType.1
+    · let : AlgebraicGeometry.LocallyOfFiniteType f := hfiniteType.1
       have hαft : α.hom.FiniteType := f.finiteType_appLE hU hV le_rfl
       let : Algebra Γ(S, U) Γ(X, V) := α.hom.toAlgebra
       have hILN : Ideal.IsLocallyNilpotent I := fun x hx => mem_nilradical.mp (hrad hx)
       exact surjective_of_surjective_mod_locallyNilpotent I hILN
         (Algebra.ofId _ _) hmod hαft
-    · let : LocallyOfFinitePresentation g :=
+    · let : AlgebraicGeometry.LocallyOfFinitePresentation g :=
         FinitePresentation.locallyOfFinitePresentation hfinitePresentation
       have hβfp : β.hom.FinitePresentation := g.finitePresentation_appLE hU hW le_rfl
       let : Algebra Γ(S, U) Γ(S', W) := β.hom.toAlgebra
@@ -280,8 +282,9 @@ public theorem isClosedImmersion_of_infinitesimal_baseChange
         ⟨n, by rw [← Ideal.map_pow, le_bot_iff.mp hn, Ideal.map_bot]⟩
       exact surjective_of_surjective_mod_nilpotent α.hom I hnilpotent hmod
   change Function.Surjective (f.app U).hom
-  rwa [Scheme.Hom.app_eq_appLE]
+  rwa [AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
 
 end AlgebraicGeometry
 
 end
+end Stacks

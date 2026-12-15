@@ -81,7 +81,7 @@ the composite (Stacks 0FE0) of the class `i^! = c(X ⟶ P, 𝒩_{X/P})` of the r
 @[stacks 0FF3 "the Gysin map f^! = i^! ∘ g^* ∈ A^*(X → Y)^∧ of a factorization f = g ∘ i, i an \
 immersion and g smooth, of a local complete intersection morphism"]
 def SmoothFactorization.gysinMap (F : SmoothFactorization f)
-    (hlci : IsLocalCompleteIntersectionMorphism f) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf :=
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   haveI : IsLocallyNoetherian F.ambient := LocallyOfFiniteType.isLocallyNoetherian (F.proj ≫ sY)
@@ -101,7 +101,7 @@ schemes locally of finite type over the base for which the Gysin map exists: the
 (`Stacks.Chow.SmoothFactorization.gysinMap_eq_lciGysinMap`). -/
 @[stacks 0FF3 "the Gysin map f^! ∈ A^*(X → Y)^∧ of a local complete intersection morphism for \
 which the Gysin map exists"]
-def lciGysinMap (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) :
+def lciGysinMap (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f) :
     completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf :=
   (Classical.choice ((gysinMapExists_iff_nonempty f).1 h)).gysinMap C sX sY hf hlci
 

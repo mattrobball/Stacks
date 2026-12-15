@@ -73,7 +73,7 @@ place of `m ^ k` since neither the primality of `𝔭` nor Noetherianness is use
 
 namespace Stacks.HilbertSamuel.SupportDimension
 
-open Filter Finset IsLocalRing Polynomial
+open Filter Finset _root_.IsLocalRing _root_.Polynomial
 open _root_.Stacks.HilbertFunction.NumericalPoly
 
 /-! ### The Hilbert–Samuel degree as the degree of any computing polynomial -/
@@ -114,7 +114,7 @@ private lemma hilbertSamuelDegree_eq_degree (M : Type*) [AddCommGroup M] [Module
   rw [Module.hilbertSamuelDegree, Ideal.hilbertSamuelDegree,
     dite_eq_left_of_eq_true (eq_true hex)]
   exact congrArg Polynomial.degree
-    (eq_of_eventually_eval_natCast_eq (eventually_eval_eq_of_computing hex.choose_spec hP))
+    (Polynomial.eq_of_eventually_eval_natCast_eq (eventually_eval_eq_of_computing hex.choose_spec hP))
 
 /-- Proposition 00K8: the Hilbert–Samuel function of a finite module over a Noetherian local ring
 is computed by a rational polynomial.
@@ -308,9 +308,9 @@ The equation is stated in `WithBot ℕ∞`, where `dim Supp(M)` lives, with `d(M
 transported along the order embedding `WithBot.map (Nat.cast : ℕ → ℕ∞)`; it therefore also
 asserts that `dim Supp(M)` is finite. Both sides are `⊥ = -∞` exactly when `M = 0`. -/
 @[stacks 00L8, ega "0 16.2.3" "special case"]
-public theorem hilbertSamuelDegree_eq_supportDim (R : Type*) [CommRing R] [IsNoetherianRing R]
+public theorem _root_.Stacks.Module.hilbertSamuelDegree_eq_supportDim (R : Type*) [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    (hilbertSamuelDegree R M).map (Nat.cast : ℕ → ℕ∞) = supportDim R M :=
+    (Stacks.Module.hilbertSamuelDegree R M).map (Nat.cast : ℕ → ℕ∞) = supportDim R M :=
     by apply Stacks.HilbertSamuel.SupportDimension.solution
 
 end Module

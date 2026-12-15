@@ -101,21 +101,23 @@ at a presented module is a step in the proof of the first assertion of Stacks 08
 * [Stacks Project, Tag 08AI](https://stacks.math.columbia.edu/tag/08AI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.PushforwardColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- **The left adjoint of Stacks 03D4 carries `𝒜` to a quasi-coherent `𝒪_Y`-module**, for
@@ -123,11 +125,11 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 `𝒪_Y` by `AlgebraicGeometry.Space.directImageAlgebraPullbackObjUnitIso`, and the structure sheaf
 is quasi-coherent over any sheaf of rings on any site. -/
 theorem isQuasicoherentOnSite_directImageAlgebraPullback_unit (f : Y ⟶ X) :
-    ((directImageAlgebraPullback B S hS f).obj
-      (SheafOfModules.unit (structureRingSheafDirectImage B S hS f))).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((directImageAlgebraPullback B S hS f).obj
+      (SheafOfModules.unit (structureRingSheafDirectImage B S hS f)))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (directImageAlgebraPullbackObjUnitIso B S hS f).symm
-    (SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS Y))
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS Y))
 
 /-- **The unit of Stacks 03D4 is invertible at a free module.**  For an affine morphism
 `f : Y ⟶ schemeSpace V` of algebraic spaces with representable target, `𝒜 = f_*𝒪_Y` and an
@@ -148,9 +150,9 @@ theorem isIso_directImageAlgebraPullbackAdjunction_unit_app_free (V : BigFppfOve
       (PresheafOfModules.{u} (structureRingSheafDirectImage B S hS f).obj) :=
     fun J ↦ PresheafOfModules.hasColimitsOfShape _ _
   have hE : ∀ k : Discrete I,
-      (((Discrete.functor fun _ : I ↦
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (((Discrete.functor fun _ : I ↦
             SheafOfModules.unit (structureRingSheafDirectImage B S hS f)) ⋙
-          directImageAlgebraPullback B S hS f).obj k).IsQuasicoherentOnSite :=
+          directImageAlgebraPullback B S hS f).obj k)) :=
     fun _ ↦ isQuasicoherentOnSite_directImageAlgebraPullback_unit B S hS f
   have _hp2 : PreservesColimit
       ((Discrete.functor fun _ : I ↦
@@ -213,38 +215,38 @@ theorem isIso_directImageAlgebraPullbackAdjunction_unit_app_of_presentation
     (V : BigFppfOver B S hS) (f : Y ⟶ schemeSpace V) (hf : IsAffineHom B S hS f.hom)
     (G : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f)) (P : G.Presentation) :
     IsIso ((directImageAlgebraPullbackAdjunction B S hS f).unit.app G) := by
-  have hE : ∀ k, ((parallelPair P.relationsHom 0 ⋙
-      directImageAlgebraPullback B S hS f).obj k).IsQuasicoherentOnSite := by
+  have hE : ∀ k, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0 ⋙
+      directImageAlgebraPullback B S hS f).obj k)) := by
     intro k
     obtain _ | _ := k
     · exact isQuasicoherentOnSite_directImageAlgebraPullback_free B S hS f P.relations.I
     · exact isQuasicoherentOnSite_directImageAlgebraPullback_free B S hS f P.generators.I
   have _hp2 : PreservesColimit
-      (parallelPair P.relationsHom 0 ⋙ directImageAlgebraPullback B S hS f)
+      (parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0 ⋙ directImageAlgebraPullback B S hS f)
       (moduleDirectImage B S hS f) :=
     preservesColimit_moduleDirectImage_of_schemeTarget B S hS V f hf hE
   have _hpL : PreservesColimitsOfSize.{0, 0} (directImageAlgebraPullback B S hS f) :=
     (directImageAlgebraPullbackAdjunction B S hS f).leftAdjoint_preservesColimits
-  have hp : PreservesColimit (parallelPair P.relationsHom 0)
+  have hp : PreservesColimit (parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0)
       (directImageAlgebraPullback B S hS f ⋙ moduleDirectImage B S hS f) :=
     inferInstance
   have hfree : ∀ k, IsIso ((directImageAlgebraPullbackAdjunction B S hS f).unit.app
-      ((parallelPair P.relationsHom 0).obj k)) := by
+      ((parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0).obj k)) := by
     intro k
     obtain _ | _ := k
     · exact isIso_directImageAlgebraPullbackAdjunction_unit_app_free B S hS V f hf P.relations.I
     · exact isIso_directImageAlgebraPullbackAdjunction_unit_app_free B S hS V f hf P.generators.I
   have h1 : IsColimit
       ((𝟭 (SheafOfModules.{u} (structureRingSheafDirectImage B S hS f))).mapCocone
-        (CokernelCofork.ofπ (f := P.relationsHom) P.generators.π P.relationsHom_comp_π)) :=
-    isColimitOfPreserves _ P.isColimitRelationsHom
+        (CokernelCofork.ofπ (f := (Stacks.SheafOfModules.Presentation.relationsHom P)) P.generators.π (Stacks.SheafOfModules.Presentation.relationsHom_comp_π P))) :=
+    isColimitOfPreserves _ (Stacks.SheafOfModules.Presentation.isColimitRelationsHom P)
   have h2 : IsColimit
       ((directImageAlgebraPullback B S hS f ⋙ moduleDirectImage B S hS f).mapCocone
-        (CokernelCofork.ofπ (f := P.relationsHom) P.generators.π P.relationsHom_comp_π)) :=
-    (hp.preserves P.isColimitRelationsHom).some
+        (CokernelCofork.ofπ (f := (Stacks.SheafOfModules.Presentation.relationsHom P)) P.generators.π (Stacks.SheafOfModules.Presentation.relationsHom_comp_π P))) :=
+    (hp.preserves (Stacks.SheafOfModules.Presentation.isColimitRelationsHom P)).some
   exact @isIso_app_of_isColimit WalkingParallelPair _ _ _ _ _ _ _
-    ((directImageAlgebraPullbackAdjunction B S hS f).unit) (parallelPair P.relationsHom 0)
-    (CokernelCofork.ofπ (f := P.relationsHom) P.generators.π P.relationsHom_comp_π) h1 h2 hfree
+    ((directImageAlgebraPullbackAdjunction B S hS f).unit) (parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0)
+    (CokernelCofork.ofπ (f := (Stacks.SheafOfModules.Presentation.relationsHom P)) P.generators.π (Stacks.SheafOfModules.Presentation.relationsHom_comp_π P)) h1 h2 hfree
 
 /-- **The counit of Stacks 03D4 is invertible at an `𝒪_Y`-module admitting a presentation.**  This
 is the argument of
@@ -258,22 +260,22 @@ theorem isIso_directImageAlgebraPullbackAdjunction_counit_app_of_presentation
     (V : BigFppfOver B S hS) (f : Y ⟶ schemeSpace V) (hf : IsAffineHom B S hS f.hom)
     (M : Modules.{u, u} B S hS Y.obj Y.property) (P : M.Presentation) :
     IsIso ((directImageAlgebraPullbackAdjunction B S hS f).counit.app M) := by
-  have hE : ∀ k, ((parallelPair P.relationsHom 0).obj k).IsQuasicoherentOnSite := by
+  have hE : ∀ k, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0).obj k)) := by
     intro k
     obtain _ | _ := k
     · exact isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
         (isCartesianOnAffineCharts_free P.relations.I)
     · exact isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
         (isCartesianOnAffineCharts_free P.generators.I)
-  have _hp2 : PreservesColimit (parallelPair P.relationsHom 0) (moduleDirectImage B S hS f) :=
+  have _hp2 : PreservesColimit (parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0) (moduleDirectImage B S hS f) :=
     preservesColimit_moduleDirectImage_of_schemeTarget B S hS V f hf hE
   have _hpL : PreservesColimitsOfSize.{0, 0} (directImageAlgebraPullback B S hS f) :=
     (directImageAlgebraPullbackAdjunction B S hS f).leftAdjoint_preservesColimits
-  have hp : PreservesColimit (parallelPair P.relationsHom 0)
+  have hp : PreservesColimit (parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0)
       (moduleDirectImage B S hS f ⋙ directImageAlgebraPullback B S hS f) :=
     inferInstance
   have hfree : ∀ k, IsIso ((directImageAlgebraPullbackAdjunction B S hS f).counit.app
-      ((parallelPair P.relationsHom 0).obj k)) := by
+      ((parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0).obj k)) := by
     intro k
     obtain _ | _ := k
     · exact isIso_directImageAlgebraPullbackAdjunction_counit_app_free B S hS V f hf P.relations.I
@@ -281,15 +283,15 @@ theorem isIso_directImageAlgebraPullbackAdjunction_counit_app_of_presentation
         P.generators.I
   have h1 : IsColimit
       ((moduleDirectImage B S hS f ⋙ directImageAlgebraPullback B S hS f).mapCocone
-        (CokernelCofork.ofπ (f := P.relationsHom) P.generators.π P.relationsHom_comp_π)) :=
-    (hp.preserves P.isColimitRelationsHom).some
+        (CokernelCofork.ofπ (f := (Stacks.SheafOfModules.Presentation.relationsHom P)) P.generators.π (Stacks.SheafOfModules.Presentation.relationsHom_comp_π P))) :=
+    (hp.preserves (Stacks.SheafOfModules.Presentation.isColimitRelationsHom P)).some
   have h2 : IsColimit
       ((𝟭 (Modules.{u, u} B S hS Y.obj Y.property)).mapCocone
-        (CokernelCofork.ofπ (f := P.relationsHom) P.generators.π P.relationsHom_comp_π)) :=
-    isColimitOfPreserves _ P.isColimitRelationsHom
+        (CokernelCofork.ofπ (f := (Stacks.SheafOfModules.Presentation.relationsHom P)) P.generators.π (Stacks.SheafOfModules.Presentation.relationsHom_comp_π P))) :=
+    isColimitOfPreserves _ (Stacks.SheafOfModules.Presentation.isColimitRelationsHom P)
   exact @isIso_app_of_isColimit WalkingParallelPair _ _ _ _ _ _ _
-    ((directImageAlgebraPullbackAdjunction B S hS f).counit) (parallelPair P.relationsHom 0)
-    (CokernelCofork.ofπ (f := P.relationsHom) P.generators.π P.relationsHom_comp_π) h1 h2 hfree
+    ((directImageAlgebraPullbackAdjunction B S hS f).counit) (parallelPair (Stacks.SheafOfModules.Presentation.relationsHom P) 0)
+    (CokernelCofork.ofπ (f := (Stacks.SheafOfModules.Presentation.relationsHom P)) P.generators.π (Stacks.SheafOfModules.Presentation.relationsHom_comp_π P)) h1 h2 hfree
 
 /-- **The first assertion of Stacks 08AI for an affine morphism with representable target,
 granted presentations.**  For `f : Y ⟶ schemeSpace V` affine,
@@ -317,9 +319,9 @@ module need not be a quotient of a free module at all. -/
 theorem affineDirectImageEquivalence_of_schemeTarget_of_presentations (V : BigFppfOver B S hS)
     (f : Y ⟶ schemeSpace V) (hf : IsAffineHom B S hS f.hom)
     (hG : ∀ G : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f),
-      G.IsQuasicoherentOnSite → Nonempty G.Presentation)
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) → Nonempty G.Presentation)
     (hM : ∀ M : Modules.{u, u} B S hS Y.obj Y.property,
-      M.IsQuasicoherentOnSite → Nonempty M.Presentation) :
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M) → Nonempty M.Presentation) :
     AffineDirectImageEquivalence B S hS f :=
   affineDirectImageEquivalence_of_isIso_unit_counit B S hS f
     (fun G hGq ↦ isQuasicoherentOnSite_directImageAlgebraPullback B S hS f hf G hGq) hf
@@ -331,3 +333,4 @@ theorem affineDirectImageEquivalence_of_schemeTarget_of_presentations (V : BigFp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

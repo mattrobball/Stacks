@@ -48,15 +48,17 @@ composable pair has the target of its first arrow, which is
 * [Stacks Project, Tag 048G](https://stacks.math.columbia.edu/tag/048G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The composite of a composable pair of arrows of a groupoid in algebraic spaces has the
@@ -337,3 +339,4 @@ theorem baseChangedPreRelation_isBaseChange (G : GroupoidInAlgebraicSpaces C S h
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

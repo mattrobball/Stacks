@@ -140,7 +140,7 @@ stalk `G_y^∧` is flat over `R`. -/
 theorem flat_completedStalk {Y : Scheme.{u}} [IsLocallyNoetherian Y] (K : Y.IdealSheafData)
     (G : Stacks.Coherent.CoherentAdicSystems K) (y : Y) (R : Type u) [CommRing R]
     [IsNoetherianRing R] (J : Ideal R) (θ : R →+* Y.presheaf.stalk y)
-    (hK : IdealSheafData.stalk K y = J.map θ)
+    (hK : AlgebraicGeometry.IdealSheafData.stalk K y = J.map θ)
     (hflat : ∀ n : ℕ, letI := Module.compHom ((stalkModuleFunctor y).obj (G.obj.obj (op n))) θ
       Module.Flat (R ⧸ J ^ (n + 1)) ((R ⧸ J ^ (n + 1)) ⊗[R]
         ((stalkModuleFunctor y).obj (G.obj.obj (op n))))) :
@@ -151,7 +151,7 @@ theorem flat_completedStalk {Y : Scheme.{u}} [IsLocallyNoetherian Y] (K : Y.Idea
   let M := formalStalk G y
   let : Module R M := Module.compHom M θ
   have : IsScalarTower R (Y.presheaf.stalk y) M := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have hK' : IdealSheafData.stalk K y = J.map (algebraMap R (Y.presheaf.stalk y)) := hK
+  have hK' : AlgebraicGeometry.IdealSheafData.stalk K y = J.map (algebraMap R (Y.presheaf.stalk y)) := hK
   have : IsAdicComplete (J.map (algebraMap R (Y.presheaf.stalk y))) M := by
     rw [← hK']
     exact isAdicComplete_formalStalk G y
@@ -163,7 +163,7 @@ theorem flat_completedStalk {Y : Scheme.{u}} [IsLocallyNoetherian Y] (K : Y.Idea
     let : Module R N := Module.compHom N θ
     have : IsScalarTower R (Y.presheaf.stalk y) N :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-    have hsub : (IdealSheafData.stalk K y ^ (n + 1) •
+    have hsub : (AlgebraicGeometry.IdealSheafData.stalk K y ^ (n + 1) •
         (⊤ : Submodule (Y.presheaf.stalk y) M)).restrictScalars R =
           J ^ (n + 1) • (⊤ : Submodule R M) := by
       rw [hK', ← Ideal.map_pow, Ideal.smul_restrictScalars, Submodule.restrictScalars_top]

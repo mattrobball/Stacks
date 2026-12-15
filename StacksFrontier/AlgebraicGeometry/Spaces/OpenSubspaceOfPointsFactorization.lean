@@ -14,15 +14,17 @@ maps every point of `Y` into `W`.
 * `AlgebraicGeometry.Space.exists_lift_openSubspaceOfPoints_iff`: the factorization criterion.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of presheaves factors through the subfunctor cut out by a set of points `W`
 exactly when it maps every point into `W`.** -/
@@ -48,3 +50,4 @@ theorem exists_lift_openSubspaceOfPoints_iff {F G : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

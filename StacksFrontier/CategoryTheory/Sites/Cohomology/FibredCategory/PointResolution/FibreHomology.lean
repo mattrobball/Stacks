@@ -74,7 +74,7 @@ variable (hA : A ⋙ (Functor.whiskeringRight SimplexCategory s.C s.base.C).obj 
   (hres : ∀ (V : s.base.C) (W : s.p.Fiber V),
     ∃ f : (Functor.Fiber.inducedFunctor (Functor.congr_obj hA V)).op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{vC + 1},
-      SimplicialObject.homotopyEquivalences (Type vC) f)
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type vC) f)
 
 /-- The cosimplicial object `A_{•,V}` of the small model of the fibre over `V`. -/
 abbrev smallFibreResolution (V : s.base.C) :

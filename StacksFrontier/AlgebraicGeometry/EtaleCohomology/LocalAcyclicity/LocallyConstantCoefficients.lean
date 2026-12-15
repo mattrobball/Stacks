@@ -323,7 +323,7 @@ end Stacks.TorsionDevissage
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -381,48 +381,48 @@ inputs are hypotheses — `hdep`, that the canonical map depends only on the inv
 Spec O^sh_{X,x}, and `hconst`, that a locally constant sheaf is constant there with value its \
 stalk — as are `hcolim`, which is Tag 03Q5 for the affine variety of vanishing cycles, and \
 `hadd`, additivity of RGamma"]
-theorem isLocallyAcyclicRelative_of_isLocallyConstant
-    (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyAcyclicRelative_of_isLocallyConstant
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
     (f : X ⟶ S)
-    (hadd : ∀ (x : GeometricPoint X)
-        (t : GeometricPoint (strictHenselization B S hS (x.map f))),
-      (smallEtaleDerivedGlobalSections (vanishingCyclesFibre B hX hS f x t)).Additive)
-    (hcolim : ∀ (x : GeometricPoint X)
-        (t : GeometricPoint (strictHenselization B S hS (x.map f))),
+    (hadd : ∀ (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+        (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (x.map f))),
+      (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.vanishingCyclesFibre B hX hS f x t)).Additive)
+    (hcolim : ∀ (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+        (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (x.map f))),
       ∀ {I : Type (u + 1)} [SmallCategory I] [IsFiltered I] (N : I ⥤ Ab.{u + 1})
         (c : Cocone N), IsColimit c →
-        (∀ i, IsIso ((vanishingCyclesFibreMap B hX hS f x t).app
+        (∀ i, IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app
             (smallEtaleConstantComplexAb X (N.obj i)))) →
-          IsIso ((vanishingCyclesFibreMap B hX hS f x t).app
+          IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app
             (smallEtaleConstantComplexAb X c.pt)))
-    (hdep : ∀ (x : GeometricPoint X)
-        (t : GeometricPoint (strictHenselization B S hS (x.map f)))
+    (hdep : ∀ (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+        (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (x.map f)))
         (K K' : smallEtaleDerivedCategory X),
-      ((smallEtaleDerivedPullbackAb (strictHenselizationToBase B X hX x)).obj K ≅
-          (smallEtaleDerivedPullbackAb (strictHenselizationToBase B X hX x)).obj K') →
-      (IsIso ((vanishingCyclesFibreMap B hX hS f x t).app K) ↔
-        IsIso ((vanishingCyclesFibreMap B hX hS f x t).app K')))
+      ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj K ≅
+          (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj K') →
+      (IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app K) ↔
+        IsIso ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t).app K')))
     (hconst : ∀ (G : Sheaf X.smallEtaleTopology Ab.{u + 1}),
         Stacks.ConstantSheaf.IsLocallyConstant X.smallEtaleTopology G →
-        ∀ x : GeometricPoint X,
-      (smallEtaleDerivedPullbackAb (strictHenselizationToBase B X hX x)).obj
+        ∀ x : Stacks.AlgebraicGeometry.GeometricPoint X,
+      (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj
           ((DerivedCategory.singleFunctor (Sheaf X.smallEtaleTopology Ab.{u + 1}) 0).obj G) ≅
-        (smallEtaleDerivedPullbackAb (strictHenselizationToBase B X hX x)).obj
+        (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX x)).obj
           (smallEtaleConstantComplexAb X ((smallEtaleStalkAb x.hom).obj G)))
     (F : Sheaf X.smallEtaleTopology Ab.{u + 1})
     (hFlc : Stacks.ConstantSheaf.IsLocallyConstant X.smallEtaleTopology F)
-    (hFtors : ∀ (x : GeometricPoint X) (a : (smallEtaleStalkAb x.hom).obj F),
+    (hFtors : ∀ (x : Stacks.AlgebraicGeometry.GeometricPoint X) (a : (smallEtaleStalkAb x.hom).obj F),
       ∃ n : ℕ, 0 < n ∧
         (ringChar x.residueField = 0 ∨ Nat.Coprime n (ringChar x.residueField)) ∧ n • a = 0)
-    (hf : IsLocallyAcyclic B hX hS f) :
-    IsLocallyAcyclicRelative B hX hS f
+    (hf : Stacks.AlgebraicGeometry.IsLocallyAcyclic B hX hS f) :
+    Stacks.AlgebraicGeometry.IsLocallyAcyclicRelative B hX hS f
       ((DerivedCategory.singleFunctor (Sheaf X.smallEtaleTopology Ab.{u + 1}) 0).obj F) := by
   intro x t
   rw [hdep x t _ _ (hconst F hFlc x)]
   have := hadd x t
   exact isIso_app_of_torsion
     (Functor.whiskerLeft (smallEtaleConstantComplexFunctor X)
-      (vanishingCyclesFibreMap B hX hS f x t))
+      (Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f x t))
     (fun N c hc hi => hcolim x t N c hc hi)
     (fun n hn hcop => hf x n hn hcop t)
     ((smallEtaleStalkAb x.hom).obj F) (hFtors x)

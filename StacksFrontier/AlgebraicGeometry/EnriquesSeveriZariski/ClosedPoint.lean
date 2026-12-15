@@ -52,18 +52,18 @@ abbrev closureSubschemeι (y : X) : closureSubscheme y ⟶ X :=
   (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y} : Set X))).subschemeι
 
 /-- The reduced closure of a point is integral. -/
-instance isIntegral_closureSubscheme (y : X) : IsIntegral (closureSubscheme y) :=
-  Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure y
+instance isIntegral_closureSubscheme (y : X) : AlgebraicGeometry.IsIntegral (closureSubscheme y) :=
+  AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure y
 
 /-- The closed immersion of the reduced closure of `y` has range `closure {y}`. -/
 theorem range_closureSubschemeι (y : X) :
     Set.range (closureSubschemeι y) = closure ({y} : Set X) :=
-  (Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _).trans (Closeds.coe_closure _)
+  (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _).trans (Closeds.coe_closure _)
 
 /-- The generic point of the reduced closure of `y` is carried to `y`. -/
 theorem closureSubschemeι_genericPoint (y : X) :
     closureSubschemeι y (genericPoint (closureSubscheme y)) = y :=
-  Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure y
+  AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure y
 
 /-- The reduced closure of a point whose closure is contained in an affine open is affine. -/
 theorem isAffine_closureSubscheme {U : X.Opens} (hU : IsAffineOpen U) {y : X}

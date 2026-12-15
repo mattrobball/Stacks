@@ -41,27 +41,27 @@ whose objects are all presented by generalized points of `U` lying over `u`, the
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits AlgebraicGeometry.Space Opposite
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry.Space Opposite
 
 universe u vT uT
 
 namespace Stacks.Groupoids.GroupoidScheme.Hom
 
-variable {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   {G H : GroupoidScheme S} (φ : Hom G H)
   (hGU : C.Contains G.objects.left) (hGR : C.Contains G.arrows.left)
-  (hGP : C.Contains (pullback G.source G.target).left)
+  (hGP : C.Contains (Limits.pullback G.source G.target).left)
   (hHU : C.Contains H.objects.left) (hHR : C.Contains H.arrows.left)
-  (hHP : C.Contains (pullback H.source H.target).left)
+  (hHP : C.Contains (Limits.pullback H.source H.target).left)
 
 /-- A generalized point of the object scheme of `G` over a test object lies *over* a point `u`
 of the object scheme when every point of the test object is sent to `u`. -/
-def IsOverPoint (u : G.objects.left) (T : BigFppfOver C S hS)
+def IsOverPoint (u : G.objects.left) (T : AlgebraicGeometry.BigFppfOver C S hS)
     (x : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T)) : Prop :=
   ∀ τ : ((siteToOver C hS).obj T).left, (yonedaSchemePointEquiv C hS hGU (op T) x).left τ = u
 
 /-- Lying over a point is stable under pullback of generalized points. -/
-theorem isOverPoint_map (u : G.objects.left) {T T' : BigFppfOver C S hS} (g : T ⟶ T')
+theorem isOverPoint_map (u : G.objects.left) {T T' : AlgebraicGeometry.BigFppfOver C S hS} (g : T ⟶ T')
     (y : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T'))
     (hy : IsOverPoint C hS hGU hGR hGP u T' y) :
     IsOverPoint C hS hGU hGR hGP u T ((G.realization C hS hGU hGR hGP).objects.obj.map g.op y) := by
@@ -79,11 +79,11 @@ equality on objects, and let `u` be a point of the object scheme of `H` such tha
 `H` with source and target `u` lies in the image of `φ`. Then an arrow of the realization of `H`
 over a test object between the images of two generalized points of `G` lying over the
 corresponding point of `G` is the image of an arrow of the realization of `G` between them. -/
-theorem realization_arrow_lift [IsOpenImmersion φ.mapArrows.left]
+theorem realization_arrow_lift [AlgebraicGeometry.IsOpenImmersion φ.mapArrows.left]
     (e : G.objects = H.objects) (hφ : φ.mapObjects = eqToHom e) (u : H.objects.left)
     (hstab : ∀ r : H.arrows.left, H.source.left.base r = u → H.target.left.base r = u →
       ∃ p : G.arrows.left, φ.mapArrows.left.base p = r)
-    (T : BigFppfOver C S hS) (x y : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T))
+    (T : AlgebraicGeometry.BigFppfOver C S hS) (x y : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T))
     (hx : IsOverPoint C hS hGU hGR hGP ((eqToHom e.symm).left.base u) T x)
     (hy : IsOverPoint C hS hGU hGR hGP ((eqToHom e.symm).left.base u) T y)
     (b : (H.realization C hS hHU hHR hHP).arrows.obj.obj (op T))
@@ -166,22 +166,22 @@ generalized point of `U` lying over `u`. Then postcomposing both legs of `𝒯 �
 
 This is the step "`u ×_𝒰 u ⟶ u ×_𝒳 u` is an isomorphism" of the proof of Stacks 0DU5, before
 composing with the étale 1-morphism `[U/H] ⟶ 𝒳`. -/
-theorem isEquivalence_mapBase_quotientStackMap_realization [IsOpenImmersion φ.mapArrows.left]
+theorem isEquivalence_mapBase_quotientStackMap_realization [AlgebraicGeometry.IsOpenImmersion φ.mapArrows.left]
     (e : G.objects = H.objects) (hφ : φ.mapObjects = eqToHom e) (u : H.objects.left)
     (hstab : ∀ r : H.arrows.left, H.source.left.base r = u → H.target.left.base r = u →
       ∃ p : G.arrows.left, φ.mapArrows.left.base p = r)
-    {𝒯 : Type uT} [Category.{vT} 𝒯] {pT : 𝒯 ⥤ BigFppfOver C S hS}
-    (q : 𝒯 ⥤ (Stack.quotientStack (G.realization C hS hGU hGR hGP)).obj)
-    (hq : ∀ a : 𝒯, ∃ X : (presheafOfGroupoids (Stack.evaluationGroupoidFunctor
+    {𝒯 : Type uT} [Category.{vT} 𝒯] {pT : 𝒯 ⥤ AlgebraicGeometry.BigFppfOver C S hS}
+    (q : 𝒯 ⥤ (AlgebraicGeometry.Stack.quotientStack (G.realization C hS hGU hGR hGP)).obj)
+    (hq : ∀ a : 𝒯, ∃ X : (CategoryTheory.presheafOfGroupoids (AlgebraicGeometry.Stack.evaluationGroupoidFunctor
         (G.realization C hS hGU hGR hGP).toGroupoidInFunctors)).obj,
       IsOverPoint C hS hGU hGR hGP ((eqToHom e.symm).left.base u) X.base X.fiber ∧
-        Nonempty (q.obj a ≅ (Stack.pointwiseToQuotientStack _).obj X)) :
-    (TwoFibreProductOver.mapBase (pT := pT) (p𝒜 := pT) q q
-      (Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).toFunctor
-      (Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).w).IsEquivalence := by
+        Nonempty (q.obj a ≅ (AlgebraicGeometry.Stack.pointwiseToQuotientStack _).obj X)) :
+    (CategoryTheory.TwoFibreProductOver.mapBase (pT := pT) (p𝒜 := pT) q q
+      (AlgebraicGeometry.Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).toFunctor
+      (AlgebraicGeometry.Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).w).IsEquivalence := by
   have : Mono φ.mapArrows.left := inferInstance
   have : Mono φ.mapArrows := (Over.forget S).mono_of_mono_map ‹_›
-  exact Stack.isEquivalence_mapBase_quotientStackMap _
+  exact AlgebraicGeometry.Stack.isEquivalence_mapBase_quotientStackMap _
     (mono_realization_mapArrows C hS φ hGU hGR hGP hHU hHR hHP)
     (IsOverPoint C hS hGU hGR hGP ((eqToHom e.symm).left.base u))
     (fun g y hy => isOverPoint_map C hS hGU hGR hGP _ g y hy)

@@ -59,6 +59,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07IK](https://stacks.math.columbia.edu/tag/07IK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -71,7 +72,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -245,7 +246,7 @@ def openSubspaceRestrictAlongIso :
         simp [openSubspaceChangeBaseInv]
         rfl
       ext C x
-      change ((forget₂ CommRingCat RingCat).map (SheafOfModules.commRingCatULift.map
+      change ((forget₂ CommRingCat RingCat).map (AlgebraicGeometry.SheafOfModules.commRingCatULift.map
         ((GlobalCrystallineSituation.structureSheaf S').map
           (openSubspaceChangeBaseInv hf V C.unop).op))) x = x
       rw [key]
@@ -322,3 +323,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

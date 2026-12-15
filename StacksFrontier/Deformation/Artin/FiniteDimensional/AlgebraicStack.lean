@@ -35,13 +35,14 @@ smooth structure morphism.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `S` be a locally Noetherian scheme, `𝒳` an algebraic stack over `S`, `U` a scheme locally
 of finite type over `S` and `f : (Sch/U)_{fppf} ⟶ 𝒳` a smooth surjective 1-morphism. Then for every
@@ -51,22 +52,22 @@ open through which `Spec k ⟶ S` factors with `Λ → k` finite, `x₀` an obje
 `k`, for the vector-space structures of the deformation category `𝓕`. -/
 @[stacks 07X1]
 theorem isFiniteDimensionalDeformationCategory_of_algebraicStack [IsLocallyNoetherian S]
-    (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
-    (U : BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map U.hom)]
-    (f : Stack.schemeFibredCategory B S hS U ⟶ 𝒳.val)
-    (hf : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
-    (hsmoothsurj : ∀ (W : BigFppfOver B S hS)
-      (yv : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.val.obj)
+    (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
+    (U : AlgebraicGeometry.BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map U.hom)]
+    (f : AlgebraicGeometry.Stack.schemeFibredCategory B S hS U ⟶ 𝒳.val)
+    (hf : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
+    (hsmoothsurj : ∀ (W : AlgebraicGeometry.BigFppfOver B S hS)
+      (yv : AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.val.obj)
       (_hyv : yv ⋙ 𝒳.val.val.p = Over.map W.hom)
-      (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
-      (hF : IsAlgebraicSpace B W.left.obj W.left.property F),
+      (F : (AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
+      (hF : AlgebraicGeometry.IsAlgebraicSpace B W.left.obj W.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map W.hom) (Stack.schemeFibredCategory B S hS U).val.p
-          𝒳.val.val.p yv (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
-      (let h := (algebraicSpaceMap B S hS W
-        ((spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
-       Space.IsSurjective B S hS h ∧ Space.IsSmooth B S hS h))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom) (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U).val.p
+          𝒳.val.val.p yv (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
+      (let h := (AlgebraicGeometry.algebraicSpaceMap B S hS W
+        ((AlgebraicGeometry.spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
+       AlgebraicGeometry.Space.IsSurjective B S hS h ∧ AlgebraicGeometry.Space.IsSmooth B S hS h))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : IsOpenImmersion iΛ) (x₀ : 𝒳.val.val.obj)
     (hx₀ : (𝒳.val.val.p ⋙ Over.post B.inclusion).obj x₀ =
@@ -80,3 +81,4 @@ theorem isFiniteDimensionalDeformationCategory_of_algebraicStack [IsLocallyNoeth
     (satisfiesRS_of_isAlgebraicStack B S hS 𝒳) U f hf hsmoothsurj iΛ hiΛ x₀ hx₀ hfinite
 
 end Deformation.Artin
+end Stacks

@@ -25,33 +25,35 @@ property is stated for all sections so that it no longer depends on the presenta
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Evaluation of generalized elements on sections -/
 
 section Eval
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Evaluation of generalized elements of shape `Z` on a section of `Z` over `U`, as a ring
 homomorphism to `Γ(U, ⊤)`. -/
 def evalRingHom {Z : Sheaf (SmallEtale.topology B S hS) (Type u)} (U : SmallEtale B S hS)
     (t : Z.obj.obj (op U)) :
-    (Z ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) →+*
+    (Z ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) →+*
       ↥Γ((SmallEtale.toScheme B S hS).obj U, ⊤) :=
   (smallEtaleSectionRingEquiv B S hS U).toRingHom.comp
-    (Sheaf.compRingHom ((SmallEtale.topology B S hS).yonedaEquiv.symm t))
+    (CategoryTheory.Sheaf.compRingHom ((SmallEtale.topology B S hS).yonedaEquiv.symm t))
 
 /-- The evaluation ring homomorphism sends `a` to the component of `a` at `U` applied to `t`. -/
 theorem evalRingHom_apply {Z : Sheaf (SmallEtale.topology B S hS) (Type u)}
     (U : SmallEtale B S hS) (t : Z.obj.obj (op U))
-    (a : Z ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) :
+    (a : Z ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) :
     evalRingHom B S hS U t a = a.hom.app (op U) t :=
   (hom_app_eq_smallEtaleSectionRingEquiv B S hS a U t).symm
 
@@ -95,7 +97,7 @@ def IsComparison (V' : SmallEtale B Y.obj Y.property)
         g.fSharpSet
 
 variable (hg : g.IsLocallyRinged) (V : Y.obj.affineOpens)
-  {V' : SmallEtale B Y.obj Y.property} [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')]
+  {V' : SmallEtale B Y.obj Y.property} [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')]
   (k : V' ⟶ openObj B Y.obj Y.property V) {n : ℕ}
   (P : Fin n → MvPolynomial (Fin n)
     Γ((SmallEtale.toScheme B Y.obj Y.property).obj (openObj B Y.obj Y.property V), ⊤))
@@ -124,7 +126,7 @@ theorem sourceRelPresentation_coord (i : Fin n) :
   refine Eq.trans ?_ (smallEtaleSectionRingEquiv_symm_hom_app B X.obj X.property _ _ U z).symm
   change (pres.iso.inv ≫ (baseChangeSchemeHom (glueHom g) U.unop V' z).appTop).hom
     (Ideal.Quotient.mk (Ideal.span (Set.range P)) (MvPolynomial.X i)) = _
-  rw [baseChangeSchemeHom_eq, Scheme.Hom.comp_appTop]
+  rw [baseChangeSchemeHom_eq, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- On `X ×_Y V'`, the pullback of a section of `𝒪_Y` over `V` along `X ×_Y V' ⟶ V' ⟶ V` is the
@@ -145,12 +147,12 @@ theorem baseChangeRingHom_appTop
     exact (congrArg (_ ≫ ·) (smallEtaleMap_eq_comp k)).trans (Category.assoc _ _ _).symm
   have h1 := congrArg (fun φ => φ b) (appTop_comp_openSchemeHom g V
     ((SmallEtale.toScheme B X.obj X.property).map over))
-  have h2 := congrArg (fun m => m.hom b) (Scheme.Hom.comp_appTop
+  have h2 := congrArg (fun m => m.hom b) (AlgebraicGeometry.Scheme.Hom.comp_appTop
     (B.inclusion.map (pullback.fst V'.obj.hom (glueHom g)))
       ((SmallEtale.toScheme B Y.obj Y.property).map k))
   exact h2.symm.trans ((congrArg (fun m => m.appTop.hom b) hsq).symm.trans h1)
 
-omit [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] in
 /-- The presentation carries the constants to the pullbacks of global functions of `V`. -/
 theorem pres_inv_C (b) :
     pres.iso.inv.hom (Ideal.Quotient.mk (Ideal.span (Set.range P)) (MvPolynomial.C b)) =
@@ -164,16 +166,16 @@ theorem pres_inv_C (b) :
 def targetCoeff :
     ↥Γ((SmallEtale.toScheme B Y.obj Y.property).obj (openObj B Y.obj Y.property V), ⊤) →+*
       ((smallEtaleYoneda B Y.obj Y.property).obj V' ⟶
-        Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property)) :=
-  (Sheaf.compRingHom ((smallEtaleYoneda B Y.obj Y.property).map k)).comp
+        CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property)) :=
+  (CategoryTheory.Sheaf.compRingHom ((smallEtaleYoneda B Y.obj Y.property).map k)).comp
     (smallEtaleSectionRingEquiv B Y.obj Y.property (openObj B Y.obj Y.property V)).symm.toRingHom
 
 /-- The coefficients of the source row, as generalized elements of shape `h_{X ×_Y V'}`. -/
 def sourceCoeff :
     ↥Γ((SmallEtale.toScheme B Y.obj Y.property).obj (openObj B Y.obj Y.property V), ⊤) →+*
       ((smallEtaleYoneda B X.obj X.property).obj ((smallEtaleBaseChange B (glueHom g)).obj V') ⟶
-        Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B X.obj X.property)) :=
-  (Sheaf.compRingHom ((smallEtaleYoneda B X.obj X.property).map
+        CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B X.obj X.property)) :=
+  (CategoryTheory.Sheaf.compRingHom ((smallEtaleYoneda B X.obj X.property).map
       (sourceRelPresentation g V k P pres hg).over)).comp
     ((smallEtaleSectionRingEquiv B X.obj X.property
       (openObj B X.obj X.property (inverseImageOpen B X Y g V))).symm.toRingHom.comp
@@ -182,13 +184,13 @@ def sourceCoeff :
 /-- The coordinates of the target row, as generalized elements. -/
 def targetCoord (i : Fin n) :
     (smallEtaleYoneda B Y.obj Y.property).obj V' ⟶
-      Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property) :=
+      CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property) :=
   (targetRelPresentation V k P pres).coord i
 
 /-- The coordinates of the source row, as generalized elements. -/
 def sourceCoord (i : Fin n) :
     (smallEtaleYoneda B X.obj X.property).obj ((smallEtaleBaseChange B (glueHom g)).obj V') ⟶
-      Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B X.obj X.property) :=
+      CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B X.obj X.property) :=
   (sourceRelPresentation g V k P pres hg).coord i
 
 /-- A ring homomorphism out of a polynomial ring is the evaluation at its values on the
@@ -254,7 +256,7 @@ def comparisonOver :
   g.toToposHom.inverseImage.map ((smallEtaleYoneda B Y.obj Y.property).map k) ≫
     (inverseImageOpenIso g V).hom
 
-omit [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')] in
 /-- **The coefficients move along `g` as they should**: transporting the coefficient `b` of the
 target row gives the coefficient `φ_V b` of the source row, read on `g⁻¹h_{V'}`. -/
 theorem comparisonOver_comp_openRingHomObj (b) :
@@ -274,7 +276,7 @@ theorem comparisonOver_comp_openRingHomObj (b) :
 followed by the structure map. -/
 abbrev comparisonCoordinate (i : Fin n) :
     g.toToposHom.inverseImage.obj ((smallEtaleYoneda B Y.obj Y.property).obj V') ⟶
-      Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B X.obj X.property) :=
+      CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B X.obj X.property) :=
   transportRingHom g (𝟙 _) (targetCoord V k P pres i)
 
 /-- The comparison coordinates evaluated at a section `t` solve the relations `P`, with
@@ -325,20 +327,20 @@ theorem isComparison_comparison : IsComparison g V' (comparison g hg V k P pres)
   obtain rfl : pres.iso.inv.hom (Ideal.Quotient.mk (Ideal.span (Set.range P)) Q) = b' := by
     rw [hQ, ← CommRingCat.comp_apply, Iso.hom_inv_id, CommRingCat.id_apply]
   rw [sourceSection_eq_eval₂ g hg V k P pres Q, targetSection_eq_eval₂ V k P pres Q]
-  have hco : (Sheaf.compRingHom (comparison g hg V k P pres)).comp (sourceCoeff g hg V k P pres) =
+  have hco : (CategoryTheory.Sheaf.compRingHom (comparison g hg V k P pres)).comp (sourceCoeff g hg V k P pres) =
       (transportRingHom g (𝟙 _)).comp (targetCoeff V k) := by
     refine RingHom.ext fun b => ?_
-    simp only [RingHom.comp_apply, Sheaf.compRingHom_apply]
+    simp only [RingHom.comp_apply, CategoryTheory.Sheaf.compRingHom_apply]
     rw [← comparisonOver_comp_openRingHomObj g V k b]
     change comparison g hg V k P pres ≫ ((smallEtaleYoneda B X.obj X.property).map
       (sourceRelPresentation g V k P pres hg).over ≫ _) = _
     rw [← Category.assoc]
     exact congrArg (· ≫ _) (isSubterminal_openSheaf B X.obj X.property _ _ _)
-  have h1 := MvPolynomial.eval₂_comp_left (Sheaf.compRingHom (comparison g hg V k P pres))
+  have h1 := MvPolynomial.eval₂_comp_left (CategoryTheory.Sheaf.compRingHom (comparison g hg V k P pres))
     (sourceCoeff g hg V k P pres) (sourceCoord g hg V k P pres) Q
   have h2 := MvPolynomial.eval₂_comp_left (transportRingHom g (𝟙 _))
     (targetCoeff V k) (targetCoord V k P pres) Q
-  have hv : (Sheaf.compRingHom (comparison g hg V k P pres)) ∘ sourceCoord g hg V k P pres =
+  have hv : (CategoryTheory.Sheaf.compRingHom (comparison g hg V k P pres)) ∘ sourceCoord g hg V k P pres =
       (transportRingHom g (𝟙 _)) ∘ targetCoord V k P pres :=
     funext fun i => comparison_comp_sourceCoord g hg V k P pres i
   rw [hco, hv, ← h2] at h1
@@ -361,3 +363,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

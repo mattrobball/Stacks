@@ -75,11 +75,11 @@ theorem isFinitePresentationOnSite_cokernel
     [∀ V : C, HasSheafify (J.over V) AddCommGrpCat.{w}]
     [∀ V : C, (J.over V).WEqualsLocallyBijective AddCommGrpCat.{w}]
     {F G : _root_.SheafOfModules.{w} R} (φ : F ⟶ G)
-    (hF : F.IsFiniteTypeOnSite) (hG : G.IsFinitePresentationOnSite) :
-    (cokernel φ).IsFinitePresentationOnSite := by
+    (hF : (IsFiniteTypeOnSite F)) (hG : (IsFinitePresentationOnSite G)) :
+    (IsFinitePresentationOnSite (cokernel φ)) := by
   classical
   have hGfp : G.IsFinitePresentation :=
-    _root_.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' G hG
+    isFinitePresentation_of_isFinitePresentationOnSite' G hG
   have hFft : F.IsFiniteType := isFiniteType_of_isFiniteTypeOnSite F hF
   obtain ⟨qG, hqG⟩ := _root_.SheafOfModules.IsFinitePresentation.exists_quasicoherentData G
   let _ : qG.IsFinitePresentation := hqG
@@ -131,7 +131,7 @@ theorem isFinitePresentationOnSite_cokernel
     let _ : b.property.choose.IsFinite := b.property.choose_spec
     obtain ⟨Q, hQ⟩ :=
       LocalCokernel.exists_finitePresentation_overMap (cokernel φ) c b.property.choose
-    exact _root_.SheafOfModules.HasFiniteGlobalPresentation.of_presentation' Q hQ
+    exact HasFiniteGlobalPresentation.of_presentation' Q hQ
 
 end Stacks.SheafOfModules
 

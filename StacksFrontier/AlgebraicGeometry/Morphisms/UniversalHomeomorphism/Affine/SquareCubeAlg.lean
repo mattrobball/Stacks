@@ -40,6 +40,7 @@ fibre criterion by exhibiting, over any field-valued point, a unique square-and-
 * [Stacks Project, Tag 0EUI](https://stacks.math.columbia.edu/tag/0EUI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -50,6 +51,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The algebra `A[t] / (t ^ 2 - x, t ^ 3 - y)`. -/
 public abbrev SquareCubeAlgebra (A : Type u) [CommRing A] (x y : A) :=
@@ -58,8 +60,8 @@ public abbrev SquareCubeAlgebra (A : Type u) [CommRing A] (x y : A) :=
 
 /-- The canonical morphism from the spectrum of the square-cube algebra to `Spec(A)`. -/
 public abbrev squareCubeSpecMap (A : Type u) [CommRing A] (x y : A) :
-    Spec (.of (SquareCubeAlgebra A x y)) ⟶ Spec (.of A) :=
-  Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (SquareCubeAlgebra A x y))).op
+    AlgebraicGeometry.Spec (.of (SquareCubeAlgebra A x y)) ⟶ AlgebraicGeometry.Spec (.of A) :=
+  AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (SquareCubeAlgebra A x y))).op
 
 private lemma squareCubeAlgebra_aeval_root (A : Type u) [CommRing A] (x y : A) :
     Polynomial.aeval (Ideal.Quotient.mk _ Polynomial.X : SquareCubeAlgebra A x y) =
@@ -481,7 +483,7 @@ public lemma squareCubeSpecMap_universalHomeomorphism
 @[stacks 0EUI "square_cube"]
 public lemma isIso_residueFieldMap_squareCubeSpecMap
     (A : Type u) [CommRing A] (x y : A) (hxy : x ^ 3 = y ^ 2)
-    (z : Spec (.of (SquareCubeAlgebra A x y))) :
+    (z : AlgebraicGeometry.Spec (.of (SquareCubeAlgebra A x y))) :
     IsIso ((squareCubeSpecMap A x y).residueFieldMap z) :=
   isIso_residueFieldMap_specMap_of_fiber_residueField_bijective
     (A := A) (C := SquareCubeAlgebra A x y) (fun k _ g => by
@@ -494,3 +496,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

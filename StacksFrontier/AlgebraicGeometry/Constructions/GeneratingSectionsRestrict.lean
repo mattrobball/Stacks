@@ -70,7 +70,7 @@ the hypothesis `rfl`.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample (IsInvertibleModule)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.AlgebraicGeometry.ProjChartRatioPullback (isInvertibleModule_schemeModulesPullback)

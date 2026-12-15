@@ -38,12 +38,13 @@ restriction of scalars along `R ⟶ R'`, the base change map
 * `AlgebraicGeometry.Space.homEquiv_symm_affineBaseDerivedSectionsPushforwardComp`: its transpose.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -90,9 +91,10 @@ theorem homEquiv_symm_map_comp_conjugateIsoEquiv_hom_app {H : ℬ} {Y : ℬ'} {W
 end Abstract
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   {X X' : AlgebraicSpaces B S hS} (g : U' ⟶ U)
   (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
   (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (g' : X' ⟶ X)
@@ -146,3 +148,5 @@ theorem homEquiv_symm_affineBaseDerivedSectionsPushforwardComp
     (affineBaseDerivedSectionsSquareIso B S hS g f f' g' w) a z
 
 end AlgebraicGeometry.Space
+end
+end Stacks

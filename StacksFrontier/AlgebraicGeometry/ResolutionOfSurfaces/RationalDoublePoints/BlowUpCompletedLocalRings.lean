@@ -64,19 +64,21 @@ hypotheses is
 * [Stacks Project, Tag 0805](https://stacks.math.columbia.edu/tag/0805)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ideal sheaf on `Spec A` cut out by the maximal ideal of a local ring `A`. -/
 public abbrev maximalIdealSheaf (A : Type u) [CommRing A] [IsLocalRing A] :
-    (Spec (.of A)).IdealSheafData :=
-  Scheme.IdealSheafData.ofIdealTop
-    (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (maximalIdeal A))
+    (AlgebraicGeometry.Spec (.of A)).IdealSheafData :=
+  AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+    (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (maximalIdeal A))
 
 /-- The inverse image of the maximal ideal sheaf of `Spec A` along the completion morphism is the
 maximal ideal sheaf of the spectrum of the completion. -/
@@ -84,15 +86,15 @@ public theorem comap_maximalIdealSheaf_specMapAdicCompletion
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] :
     (maximalIdealSheaf A).comap (specMapAdicCompletion A) =
       maximalIdealSheaf (AdicCompletion (maximalIdeal A) A) := by
-  apply Scheme.IdealSheafData.ext_of_isAffine
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine
   rw [Stacks.IdealSheaf.ideal_comap_top_of_isAffine]
   have hnat : ((specMapAdicCompletion A).appTop).hom.comp
-      (Scheme.ΓSpecIso (.of A)).inv.hom =
-      (Scheme.ΓSpecIso (.of (AdicCompletion (maximalIdeal A) A))).inv.hom.comp
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (AdicCompletion (maximalIdeal A) A))).inv.hom.comp
         (algebraMap A (AdicCompletion (maximalIdeal A) A)) :=
-    congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_inv_naturality
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality
       (CommRingCat.ofHom (algebraMap A (AdicCompletion (maximalIdeal A) A)))).symm
-  simp only [maximalIdealSheaf, Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl,
+  simp only [maximalIdealSheaf, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl,
     CategoryTheory.op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id, Ideal.map_id]
   rw [Ideal.map_map, hnat, ← Ideal.map_map, AdicCompletion.maximalIdeal_eq_map]
 
@@ -116,27 +118,27 @@ private theorem isExcellent_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S
 localization and hence essentially of finite type. -/
 @[ega "IV 7.8.3" "(ii), special case"]
 private theorem isExcellent_stalk_spec {R : Type u} [CommRing R] (hR : IsExcellent R)
-    (q : PrimeSpectrum R) : IsExcellent ((Spec (.of R)).presheaf.stalk q) := by
+    (q : PrimeSpectrum R) : IsExcellent ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk q) := by
   let : q.asIdeal.IsPrime := q.isPrime
   have hloc : IsExcellent (Localization.AtPrime q.asIdeal) := by
     let : Algebra.EssFiniteType R (Localization.AtPrime q.asIdeal) :=
       Algebra.EssFiniteType.of_isLocalization _ q.asIdeal.primeCompl
     exact isExcellent_of_essFiniteType hR
   exact isExcellent_of_ringEquiv
-    (Spec.stalkIso (.of R) q).commRingCatIsoToRingEquiv.symm hloc
+    (AlgebraicGeometry.Spec.stalkIso (.of R) q).commRingCatIsoToRingEquiv.symm hloc
 
 /-- The local rings of a scheme locally of finite type over an affine base are essentially of
 finite type over the local rings of the base, so they are excellent as soon as the latter are. -/
 @[ega "IV 7.8.3" "(ii)"]
 private theorem isExcellent_stalk_of_locallyOfFiniteType {R : Type u} [CommRing R]
-    {Z : Scheme.{u}} (f : Z ⟶ Spec (.of R)) [LocallyOfFiniteType f] (z : Z)
-    (hS : IsExcellent ((Spec (.of R)).presheaf.stalk (f.base z))) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] (z : Z)
+    (hS : IsExcellent ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk (f.base z))) :
     IsExcellent (Z.presheaf.stalk z) := by
   algebraize [(f.stalkMap z).hom]
-  have hess : Algebra.EssFiniteType ((Spec (.of R)).presheaf.stalk (f.base z))
+  have hess : Algebra.EssFiniteType ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk (f.base z))
       (Z.presheaf.stalk z) := by
     rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
-    exact LocallyOfFiniteType.stalkMap f z
+    exact AlgebraicGeometry.LocallyOfFiniteType.stalkMap f z
   exact isExcellent_of_essFiniteType hS
 
 /-- The completion of an excellent normal Noetherian local ring is normal: an excellent ring is a
@@ -171,14 +173,14 @@ public theorem isNormalDomain_adicCompletion_stalk_blowUp_maximalIdeal
       (maximalIdeal ((blowUp (maximalIdealSheaf A)).presheaf.stalk x))
       ((blowUp (maximalIdealSheaf A)).presheaf.stalk x)) := by
   classical
-  let : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  let : IsLocallyNoetherian (Spec (.of (AdicCompletion (maximalIdeal A) A))) :=
-    isLocallyNoetherian_Spec.mpr inferInstance
+  let : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  let : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) :=
+    AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   let : Module.FaithfullyFlat A (AdicCompletion (maximalIdeal A) A) :=
     AdicCompletion.faithfullyFlat_of_le_ringJacobson _
       (by rw [← Ideal.jacobson_bot]; exact IsLocalRing.maximalIdeal_le_jacobson ⊥)
-  let : Flat (specMapAdicCompletion A) :=
-    Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
+  let : AlgebraicGeometry.Flat (specMapAdicCompletion A) :=
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
   -- the blowup upstairs is the base change of the blowup downstairs
   obtain ⟨p, hsq⟩ := AlgebraicGeometry.exists_isPullback_blowUpToBase_comap
     (specMapAdicCompletion A) (maximalIdealSheaf A)
@@ -191,9 +193,9 @@ public theorem isNormalDomain_adicCompletion_stalk_blowUp_maximalIdeal
       (⟨maximalIdeal A, inferInstance⟩ : PrimeSpectrum A) := by
     have himage : IsClosed ((blowUpToBase (maximalIdealSheaf A)).base ''
         ({x} : Set (blowUp (maximalIdealSheaf A)))) :=
-      Scheme.Hom.isClosedMap (blowUpToBase (maximalIdealSheaf A)) _ hx
+      AlgebraicGeometry.Scheme.Hom.isClosedMap (blowUpToBase (maximalIdealSheaf A)) _ hx
     have hsingleton : IsClosed
-        ({(blowUpToBase (maximalIdealSheaf A)).base x} : Set (Spec (.of A))) := by
+        ({(blowUpToBase (maximalIdealSheaf A)).base x} : Set (AlgebraicGeometry.Spec (.of A))) := by
       simpa using himage
     exact PrimeSpectrum.ext (eq_maximalIdeal
       ((PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mp hsingleton))
@@ -201,7 +203,7 @@ public theorem isNormalDomain_adicCompletion_stalk_blowUp_maximalIdeal
   obtain ⟨z, hz⟩ := (PrimeSpectrum.comap_surjective_of_faithfullyFlat
     (A := A) (B := AdicCompletion (maximalIdeal A) A))
     ((blowUpToBase (maximalIdealSheaf A)).base x)
-  obtain ⟨y, -, hyx⟩ := Scheme.exists_preimage_of_isPullback hsq z x hz
+  obtain ⟨y, -, hyx⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq z x hz
   -- the completed local ring upstairs is normal
   have hexc : IsExcellent (AdicCompletion (maximalIdeal A) A) :=
     let : IsPrecomplete (maximalIdeal (AdicCompletion (maximalIdeal A) A))
@@ -222,11 +224,12 @@ public theorem isNormalDomain_adicCompletion_stalk_blowUp_maximalIdeal
     (maximalIdeal A).fg_of_isNoetherianRing (blowUpToBase (maximalIdealSheaf A)) p
     (blowUpToBase ((maximalIdealSheaf A).comap (specMapAdicCompletion A)))
     hsq.flip y x hyx hxclosed
-  let : IsLocallyNoetherian (blowUp (maximalIdealSheaf A)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf A))
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUp (maximalIdealSheaf A)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf A))
   obtain ⟨hdomain, hclosed⟩ := (IsNormalRing.congr e.symm hupstairs).of_isLocalRing
   exact ⟨hdomain, hclosed⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -89,22 +89,24 @@ Krull dimension takes values in `WithBot ℕ∞`; the comparison is through
 * [Stacks Project, Tag 0GW8](https://stacks.math.columbia.edu/tag/0GW8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology pointTopology
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Mapping the stack point of a space point along `g` is the canonical map of space points. -/
 private theorem pointsMap_stackPoint_eq_spacePointMap
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (g : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val) (y : Space.points B S hS F) :
     pointsMap B S hS (fibredCategory B S hS F).val (fibredCategory B S hS F).property
         𝒳.property g (stackPointOfSpacePoint B S hS F y) = spacePointMap B S hS F 𝒳 g y := by
@@ -137,25 +139,25 @@ theorem relativeDimensionAt_eq_zero_of_isRelativelyEtale
   have hgft : Space.IsLocallyOfFiniteType B S hS
       (representingMap B S hS (fieldFibreSquare B S hS f.hom p).pt
         (schemeFibredCategory B S hS p.base) W (yoneda.obj p.base) eW
-        (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
         (fieldFibreSquare B S hS f.hom p).snd) :=
     isLocallyOfFiniteType_representingMap_fieldFibreSquare_snd.{u, w} B S hS f hf p
       W (yoneda.obj p.base) hW (isAlgebraicSpace_yoneda B S hS p.base) eW
-      (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
   obtain ⟨hrep, hrel⟩ := het
   have hget : Space.IsEtale B S hS
       (representingMap B S hS (fieldFibreSquare B S hS f.hom p).pt
         (schemeFibredCategory B S hS p.base) W (yoneda.obj p.base) eW
-        (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
         (fieldFibreSquare B S hS f.hom p).snd) :=
     prop_representingMap_of_hasRelativeProperty.{u, u} B S hS (Space.etaleMorphisms B S hS)
       f.hom hrep hrel (schemeFibredCategory B S hS p.base)
       (fieldValuedPointMorphism B S hS 𝒳.val p) (fieldFibreSquare B S hS f.hom p).swap
-      (Bicategory.isTwoFibreProduct_swap
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom (fieldValuedPointMorphism B S hS 𝒳.val p)))
       W (yoneda.obj p.base) hW (isAlgebraicSpace_yoneda B S hS p.base) eW
-      (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
   have hd0 := (Space.isLocallyQuasiFinite_iff_forall_hasRelativeDimensionAt_zero B S hS _
     hgft).mp (Space.isLocallyQuasiFinite_of_isEtale' B S hS hget) x
   rw [hval, hdim]
@@ -185,7 +187,7 @@ theorem exists_etale_chart_of_isDeligneMumfordStack (𝒳 : AlgebraicStacks.{u, 
     (𝒳 := algebraicSpaceStack.{u, w} B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W))
     (𝒴 := schemeStack.{u, w} B S hS W)
     (yoneda.obj W) (yoneda.obj W) (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver W) (𝟙 (yoneda.obj W))
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) (𝟙 (yoneda.obj W))
   have hrepe : IsRepresentableByAlgebraicSpaces B S hS e.hom.hom :=
     isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS e.hom
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS _ (isAlgebraicSpace_yoneda B S hS W))
@@ -194,14 +196,14 @@ theorem exists_etale_chart_of_isDeligneMumfordStack (𝒳 : AlgebraicStacks.{u, 
     refine isRelativelyEtale_of_isEtale_representingMap B S hS e.hom hrepe (yoneda.obj W)
       (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W) (isAlgebraicSpace_yoneda B S hS W)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) ?_
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) ?_
     rw [he]
     exact Space.isEtale_id B S hS (yoneda.obj W)
   have hesurj : IsSurjective B S hS e := by
     refine isSurjective_of_isSurjective_representingMap B S hS (yoneda.obj W) (yoneda.obj W)
       (isAlgebraicSpace_yoneda B S hS W) (isAlgebraicSpace_yoneda B S hS W)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) e ?_
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) e ?_
     rw [he]
     exact Space.isSurjective_id B S hS (yoneda.obj W)
   have hcet : IsRelativelyEtale B S hS (e ≫ c₀).hom :=
@@ -244,9 +246,9 @@ theorem eq_of_specializes_of_spacePointMap_eq_of_isRelativelyEtale
   -- the self-intersection `R = W ×_𝒳 W` and a point of it above `(a, b)`
   set Q := twoFibreProductSquareAlgebraicStacks B S hS c c with hQdef
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS c c
-  set Qc := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} c.hom c.hom
+  set Qc := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} c.hom c.hom
     with hQcdef
-  have hQc := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQc := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     c.hom c.hom
   have hmem : (stackPointOfSpacePoint B S hS (yoneda.obj W) a,
       stackPointOfSpacePoint B S hS (yoneda.obj W) b) ∈ Set.range
@@ -285,7 +287,7 @@ theorem eq_of_specializes_of_spacePointMap_eq_of_isRelativelyEtale
       (StacksRepresentableCFG.EquivalenceOver.refl _) Qc.snd) :=
     prop_representingMap_of_hasRelativeProperty.{u, u} B S hS (Space.etaleMorphisms B S hS)
       c.hom hrep hrel (fibredCategory B S hS (yoneda.obj W)) c.hom Qc.swap
-      (Bicategory.isTwoFibreProduct_swap hQc) P (yoneda.obj W) hP hW
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQc) P (yoneda.obj W) hP hW
       eP (StacksRepresentableCFG.EquivalenceOver.refl _)
   -- the images of `z` are `a` and `b`
   have himage : ∀ (k : Qc.pt ⟶ fibredCategory B S hS (yoneda.obj W))
@@ -311,12 +313,12 @@ theorem eq_of_specializes_of_spacePointMap_eq_of_isRelativelyEtale
       Space.localRingDimension_pointsMap_of_etale B S hS hP hW _ ht]
   -- `W` is locally Noetherian
   have hNW : Space.HasEtaleLocalProperty B S hS (yoneda.obj W)
-      (fun Z : Scheme.{u} => IsLocallyNoetherian Z) :=
+      (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z) :=
     hasEtaleLocalProperty_isLocallyNoetherian_of_chart.{u, w} B S hS 𝒳 h𝒳 hW c
       (AlgebraicStacks.isLocallyOfFiniteType_of_isSmooth B S hS c hsm)
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
     (Space.exists_atlas_iff_forall_etale B S hS (yoneda.obj W)
-      (fun Z : Scheme.{u} => IsLocallyNoetherian Z) hW).mp hNW W (𝟙 _)
+      (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z) hW).mp hNW W (𝟙 _)
       (Space.presheaf_etale_id B S hS W)
   -- the local ring dimensions on the scheme `W`
   have hstalk : ∀ y : Space.points B S hS (yoneda.obj W),
@@ -395,7 +397,7 @@ Noetherian, quasi-separated Deligne-Mumford algebraic stack `𝒳` the dimension
 the local Krull dimension of `|𝒳|`. A quasi-separated algebraic stack is decent (Stacks 0GW2). -/
 @[stacks 0DRK "quasi-separated Deligne-Mumford stacks: `dim_x(𝒳) = dim_x |𝒳|`"]
 theorem dimensionAtPoint_eq_topologicalKrullDimAt_of_isDeligneMumfordStack_of_quasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳)
     (hDM : IsDeligneMumfordStack.{u, w} B S hS 𝒳.val.val)
     (hqs : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
@@ -408,3 +410,4 @@ theorem dimensionAtPoint_eq_topologicalKrullDimAt_of_isDeligneMumfordStack_of_qu
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -73,21 +73,23 @@ small étale site, the universe in which `AlgebraicGeometry.Space.cohomologyOver
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isInvertible_invertibleTensorPower
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section GlobalSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The morphism to a scheme `V` over `S` from the scheme underlying an étale chart of `F`,
@@ -112,18 +114,18 @@ theorem chartToScheme_naturality {V : BigFppfOver B S hS} (φ : F ⟶ yoneda.obj
 space to a scheme over `S`: a function on `V` is sent to the family of its pullbacks to the étale
 charts of `F`. -/
 def globalSectionsRingHom {V : BigFppfOver B S hS} (φ : F ⟶ yoneda.obj V) :
-    Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)) →+*
+    AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)) →+*
       Stacks.Cohomology.SiteModules.GlobalSectionRing
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) :=
-  (RingHom.pi fun U : (SmallEtale B S hS F)ᵒᵖ => (Scheme.Γ.map
+  (RingHom.pi fun U : (SmallEtale B S hS F)ᵒᵖ => (AlgebraicGeometry.Scheme.Γ.map
       ((BigFppfOver.toScheme B S hS).map (chartToScheme B S hS F φ U.unop)).op).hom).codRestrict _
     fun a U U' g => by
-      change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (chartToScheme B S hS F φ U.unop)).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS F).map g.unop)).op).hom a = _
       rw [← Functor.map_comp, ← op_comp, ← Functor.map_comp]
-      exact congrArg (fun k => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom a)
+      exact congrArg (fun k => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom a)
         (chartToScheme_naturality B S hS F φ (U := U'.unop) (U' := U.unop) g.unop)
 
 /-- The alternating sum `∑ᵢ (-1)ⁱ dim_k Hⁱ(F, M)` of the dimensions of the cohomology modules
@@ -159,7 +161,7 @@ end GlobalSections
 
 namespace CoherentObject
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- `Spec κ(t)`, for a point `t` of the test scheme of an object of `Coh_{X/B}`, as an object of
 the big fppf site over `S`. -/
@@ -198,7 +200,7 @@ def fibreFieldHom (A : CoherentObject D) (t : A.testScheme) :
         (smallEtaleRingedSite B S hS (A.fibreSpace t).obj (A.fibreSpace t).property).O)) :=
   (globalSectionsRingHom B S hS (A.fibreSpace t).obj (A.fibreSpace t).property
     (D.projection (A.pointTest t)).hom).comp
-    (Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom
 
 /-- **The twisted Euler characteristics of Stacks 0DNF.**  For an object `(T, 𝓕)` of
 `Coh_{X/B}`, an invertible `𝒪_X`-module `L` and a point `t ∈ T`, the function
@@ -298,3 +300,4 @@ end CoherentObject
 end AlgebraicGeometry.Space
 
 end
+end Stacks

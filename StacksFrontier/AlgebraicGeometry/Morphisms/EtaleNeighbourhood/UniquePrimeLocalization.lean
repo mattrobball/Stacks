@@ -19,6 +19,7 @@ Let `A → B` be a finite ring map and let `p` be a prime of `A`. If `q` is the 
 -/
 public section
 
+namespace Stacks
 universe u v w
 
 /-- For a finite ring map `A → B`, if `q` is the unique prime of `B` over the prime `p` of `A`,
@@ -42,3 +43,4 @@ theorem isLocalization_atPrime_of_primesOver_eq_singleton
   exact IsLocalization.isLocalization_of_algEquiv q.primeCompl
     (IsLocalization.algEquiv (Algebra.algebraMapSubmonoid B p.primeCompl)
       (Localization (Algebra.algebraMapSubmonoid B p.primeCompl)) Bp)
+end Stacks

@@ -38,7 +38,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] (m : ℕ) [NeZero m]
 
 omit [Fintype k] in

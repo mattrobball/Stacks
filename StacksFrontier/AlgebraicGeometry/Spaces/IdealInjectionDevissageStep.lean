@@ -43,17 +43,19 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.SchemeTheoreticSupport
 * [Stacks Project, Tag 08AN](https://stacks.math.columbia.edu/tag/08AN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A generic trivialization of positive rank -/
 
@@ -68,14 +70,14 @@ generic trivialization of positive rank.** There are a quasi-coherent sheaf of i
 nonempty unit locus, an `r > 0` and a map from the `r`-fold product of `J` to `G` which is
 bijective on sections over every object of the small étale site on which `J` is the unit
 ideal. -/
-theorem exists_generic_trivialization_pos (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem exists_generic_trivialization_pos (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Y : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZtop Y.obj)
-    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsReduced V))
+    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V))
     (hne : Nonempty (points B S hS Y.obj))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCoherent B S hS Y.obj Y.property G)
     (hsupp : moduleSupportSet B S hS Y G = Set.univ) :
     ∃ J : (SheafOfModules.unit (structureRingSheaf B S hS Y)).Submodule,
-      J.toSheafOfModules.IsQuasicoherentOnSite ∧ (idealUnitLocus B S hS Y J).Nonempty ∧
+      (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) ∧ (idealUnitLocus B S hS Y J).Nonempty ∧
       ∃ (r : ℕ) (ψ : (∏ᶜ fun _ : Fin r =>
           (J.toSheafOfModules : Modules.{u, u} B S hS Y.obj Y.property)) ⟶ G),
         0 < r ∧ ∀ W : SmallEtale B S hS Y.obj, J.obj (op W) = ⊤ →
@@ -100,7 +102,7 @@ extensions of coherent modules.  Suppose that `P` holds for the direct image `i_
 quasi-coherent sheaf of ideals on a reduced closed subspace with irreducible space of points as
 soon as it holds for every coherent module whose support is strictly smaller than that of
 `i_*I`.  Then `P` holds for every such direct image. -/
-theorem forall_property_idealPushforward_of_step (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem forall_property_idealPushforward_of_step (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
     (hzero : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
@@ -143,3 +145,4 @@ theorem forall_property_idealPushforward_of_step (hZtop : B.Contains (⊤_ Schem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

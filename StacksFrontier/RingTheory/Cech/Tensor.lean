@@ -59,11 +59,13 @@ of cochain complexes of `R`-modules.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 /-! ### Complements to Mathlib -/
 
 namespace DirectSum
+open scoped _root_.DirectSum
 
 /-- `DirectSum.congrLinearEquiv` acts on `DirectSum.lof` summandwise. -/
 @[simp]
@@ -71,8 +73,8 @@ theorem congrLinearEquiv_lof {R : Type*} [Semiring R] {ι : Type*} [DecidableEq 
     {N P : ι → Type*} [(i : ι) → AddCommMonoid (N i)] [(i : ι) → Module R (N i)]
     [(i : ι) → AddCommMonoid (P i)] [(i : ι) → Module R (P i)]
     (e : (i : ι) → N i ≃ₗ[R] P i) (i : ι) (x : N i) :
-    congrLinearEquiv e (lof R ι N i x) = lof R ι P i (e i x) := by
-  simp only [coe_congrLinearEquiv, lmap_lof, LinearEquiv.coe_toLinearMap]
+    DirectSum.congrLinearEquiv e (DirectSum.lof R ι N i x) = DirectSum.lof R ι P i (e i x) := by
+  simp only [DirectSum.coe_congrLinearEquiv, DirectSum.lmap_lof, LinearEquiv.coe_toLinearMap]
 
 end DirectSum
 
@@ -85,23 +87,24 @@ namespace TensorProduct
 theorem directSumRight_symm_lof {R : Type*} [CommSemiring R] {M : Type*} [AddCommMonoid M]
     [Module R M] {ι : Type*} [DecidableEq ι] {N : ι → Type*} [(i : ι) → AddCommMonoid (N i)]
     [(i : ι) → Module R (N i)] (i : ι) (w : M ⊗[R] N i) :
-    (directSumRight R R M N).symm (DirectSum.lof R ι (fun j => M ⊗[R] N j) i w)
+    (TensorProduct.directSumRight R R M N).symm (DirectSum.lof R ι (fun j => M ⊗[R] N j) i w)
       = LinearMap.lTensor M (DirectSum.lof R ι N i) w := by
   induction w using TensorProduct.inductionOn with
-  | tmul a b => rw [directSumRight_symm_lof_tmul, LinearMap.lTensor_tmul]
+  | tmul a b => rw [TensorProduct.directSumRight_symm_lof_tmul, LinearMap.lTensor_tmul]
   | add a b ha hb => simp only [map_add, ha, hb]
 
 end TensorProduct
 
 namespace LocalizedModule
+open scoped _root_.LocalizedModule
 
 /-- Acting by the image of `a : R` on the canonical generator `mk m 1` produces the
 generator `mk (a • m) 1`. -/
 theorem mkLinearMap_smul_mk_one {R : Type*} [CommSemiring R] {M : Type*} [AddCommMonoid M]
     [Module R M] (S : Submonoid R) (a : R) (m : M) :
-    (mkLinearMap S R a) • (mk m 1 : LocalizedModule S M) = mk (a • m) 1 := by
-  rw [mkLinearMap_apply, show (mk a (1 : S) : LocalizedModule S R) = Localization.mk a 1 from rfl,
-    mk_smul_mk, one_mul]
+    (_root_.LocalizedModule.mkLinearMap S R a) • (_root_.LocalizedModule.mk m 1 : LocalizedModule S M) = _root_.LocalizedModule.mk (a • m) 1 := by
+  rw [_root_.LocalizedModule.mkLinearMap_apply, show (_root_.LocalizedModule.mk a (1 : S) : LocalizedModule S R) = Localization.mk a 1 from rfl,
+    _root_.LocalizedModule.mk_smul_mk, one_mul]
 
 variable {R : Type*} [CommSemiring R] (M : Type*) [AddCommMonoid M] [Module R M]
 
@@ -113,21 +116,21 @@ factors in the other order. -/
 noncomputable def tensorEquiv (S : Submonoid R) :
     M ⊗[R] LocalizedModule S R ≃ₗ[R] LocalizedModule S M :=
   (TensorProduct.comm R M (LocalizedModule S R)) ≪≫ₗ
-    ((isBaseChange S M).equiv).restrictScalars R
+    ((_root_.LocalizedModule.isBaseChange S M).equiv).restrictScalars R
 
 /-- The canonical isomorphism on a `tmul`: `m ⊗ x ↦ x • mk m 1`. -/
 @[simp]
 theorem tensorEquiv_tmul (S : Submonoid R) (m : M) (x : LocalizedModule S R) :
-    tensorEquiv M S (m ⊗ₜ[R] x) = x • mk m 1 := by
+    tensorEquiv M S (m ⊗ₜ[R] x) = x • _root_.LocalizedModule.mk m 1 := by
   unfold tensorEquiv
   simp only [LinearEquiv.trans_apply, TensorProduct.comm_tmul,
-    LinearEquiv.restrictScalars_apply, IsBaseChange.equiv_tmul, mkLinearMap_apply]
+    LinearEquiv.restrictScalars_apply, IsBaseChange.equiv_tmul, _root_.LocalizedModule.mkLinearMap_apply]
 
 end LocalizedModule
 
 namespace ExtendedCech
 
-open Cech
+open Cech _root_.Stacks.Root.Cech
 
 variable {R : Type*} [CommRing R] {r : ℕ} (f : Fin r → R)
 variable (M : Type*) [AddCommGroup M] [Module R M]
@@ -214,3 +217,4 @@ theorem termTensorEquiv_comm_d (p : ℕ) :
     exact Finset.sum_congr rfl fun i _ => by rw [TensorProduct.tmul_smul]
 
 end ExtendedCech
+end Stacks

@@ -53,15 +53,17 @@ claimed.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Étale descent of membership in the evaluation ideal of a section of an invertible
 module.** -/
@@ -70,7 +72,7 @@ theorem mem_sectionEvaluationIdealAt_of_mem_topology (X : AlgebraicSpaces B S hS
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L)
     {U : SmallEtale B S hS X.obj}
-    (hU : IsAffine
+    (hU : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     {Tv : Sieve U} (hTv : Tv ∈ SmallEtale.topology B S hS X.obj U)
     {x : ToType ((structureRingSheaf B S hS X).obj.obj (op U))}
@@ -142,7 +144,7 @@ theorem sectionEvaluationIdealSheaf_obj_of_isAffine (X : AlgebraicSpaces B S hS)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine
+    (hU : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (sectionEvaluationIdeal B S hS X L s).obj (op U) =
       sectionEvaluationIdealAt B S hS X L s U := by
@@ -167,9 +169,9 @@ theorem surjective_sectionsBaseChange_sectionEvaluationIdealSheaf (X : Algebraic
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L)
     {U V : SmallEtale B S hS X.obj}
-    (hU : IsAffine
+    (hU : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine
+    (hV : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (φ : V ⟶ U) :
     Function.Surjective
@@ -230,7 +232,7 @@ theorem isQuasicoherentOnSite_sectionEvaluationIdealSheaf (X : AlgebraicSpaces B
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L) :
-    (sectionEvaluationIdeal B S hS X L s).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (sectionEvaluationIdeal B S hS X L s).toSheafOfModules) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_sectionEvaluationIdealSheaf B S hS X L s hL)
 
@@ -249,7 +251,7 @@ theorem definingIdealAt_zeroScheme_eq_of_isInvertible (X : AlgebraicSpaces B S h
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
     definingIdealAt B S hS X (zeroScheme B S hS X L s) (op U) =
       sectionEvaluationIdealAt B S hS X L s U := by
   obtain ⟨Z, hZ⟩ :=
@@ -265,7 +267,7 @@ theorem exists_zeroSchemeSubfunctor_eq_of_isInvertible (X : AlgebraicSpaces B S 
       (structureRingSheaf B S hS X).property L) :
     ∃ Z : ClosedSubspaces B S hS X.obj, zeroSchemeSubfunctor B S hS X L s = Z.val ∧
       ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
         definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U := by
   obtain ⟨Z, hZ⟩ :=
     exists_definingIdealAt_eq_sectionEvaluationIdealAt_of_isInvertible B S hS X L s hL
@@ -274,3 +276,4 @@ theorem exists_zeroSchemeSubfunctor_eq_of_isInvertible (X : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

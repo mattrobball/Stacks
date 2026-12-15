@@ -32,7 +32,7 @@ it keeps the sections, which is what the proof consumes.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
-open Stacks.Ample Stacks.ProductFamilyTwist RingedSpaceModuleAdjunction
+open Stacks.Ample Stacks.ProductFamilyTwist _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

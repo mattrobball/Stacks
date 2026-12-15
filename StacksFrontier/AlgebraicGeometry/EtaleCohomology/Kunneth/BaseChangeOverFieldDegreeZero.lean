@@ -81,13 +81,13 @@ fibres.** Every base change `f'` of `f` has the same three properties, so its un
 change maps are invertible by [Stacks, Tag 0EYS]
 (`Stacks.EtaleCohomology.isIso_smallEtaleBaseChangeAb_of_flat_geometricallyReduced`). -/
 theorem baseChangeHolds_zero_of_flat_geometricallyReduced {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] [GeometricallyReduced f] (n : ℤ) :
+    [Flat f] [LocallyOfFinitePresentation f] [AlgebraicGeometry.GeometricallyReduced f] (n : ℤ) :
     BaseChangeHolds f n 0 := by
   refine baseChangeHolds_zero_of_isIso_smallEtaleBaseChangeAb f
     (fun S' X' T Y s p f' hp g h e sq ↦ ?_) n
   have : Flat f' := MorphismProperty.of_isPullback hp inferInstance
   have : LocallyOfFinitePresentation f' := MorphismProperty.of_isPullback hp inferInstance
-  have : GeometricallyReduced f' := MorphismProperty.of_isPullback hp inferInstance
+  have : AlgebraicGeometry.GeometricallyReduced f' := MorphismProperty.of_isPullback hp inferInstance
   exact isIso_smallEtaleBaseChangeAb_of_flat_geometricallyReduced f' h e g sq
 
 /-- **`BC(f, n, 0)` for a reduced scheme locally of finite presentation over an algebraically
@@ -96,7 +96,7 @@ algebraically closed one, is geometrically reduced over it ([Stacks, Tag 020I],
 `AlgebraicGeometry.geometricallyReduced_of_isReduced`); so this is
 `baseChangeHolds_zero_of_flat_geometricallyReduced`. -/
 theorem baseChangeHolds_zero_of_isReduced (K : Type u) [Field K] [IsAlgClosed K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFinitePresentation f] [IsReduced X]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFinitePresentation f] [AlgebraicGeometry.IsReduced X]
     (n : ℤ) : BaseChangeHolds f n 0 :=
   baseChangeHolds_zero_of_flat_geometricallyReduced f n
 
@@ -112,20 +112,20 @@ this is `Stacks.EtaleCohomology.baseChangeHolds_zero_of_isReduced`. This is the 
 `hDegreeZero` of `derivedBaseChangeHolds_of_reduction`. -/
 theorem baseChangeHolds_zero_reduction [LocallyOfFiniteType sX] (n : ℤ) :
     BaseChangeHolds
-      ((pullback (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))
+      ((Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))
         sX).nilradical.subschemeι ≫
           pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) sX)
       n 0 := by
   let φ := Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))
-  have : IsReduced (pullback φ sX).nilradical.subscheme :=
-    isReduced_nilradical_subscheme (pullback φ sX)
-  have : LocallyOfFiniteType ((pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) :=
+  have : AlgebraicGeometry.IsReduced (Limits.pullback φ sX).nilradical.subscheme :=
+    AlgebraicGeometry.isReduced_nilradical_subscheme (Limits.pullback φ sX)
+  have : LocallyOfFiniteType ((Limits.pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) :=
     inferInstance
   have : LocallyOfFinitePresentation
-      ((pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) :=
+      ((Limits.pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
   exact @baseChangeHolds_zero_of_isReduced (AlgebraicClosure K) _ _ _
-    ((pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) _ _ n
+    ((Limits.pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) _ _ n
 
 /-- **[Stacks, Tag 0F1I] for a sheaf annihilated by `n`, for `X` locally of finite type, from the
 steps not proved here.** This is `derivedBaseChangeHolds_of_reduction` with its hypothesis
@@ -142,7 +142,7 @@ theorem derivedBaseChangeHolds_of_reduction_of_locallyOfFiniteType
         FirstFailureDiagram.NormalFailureDiagram f n (q + 1))
     [LocallyOfFiniteType sX] (n : ℤ) (hn : IsUnit (n : K))
     (hFunctionField : FunctionFieldBaseChange
-      ((pullback (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))
+      ((Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))
         sX).nilradical.subschemeι ≫
           pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) sX)
       n) :

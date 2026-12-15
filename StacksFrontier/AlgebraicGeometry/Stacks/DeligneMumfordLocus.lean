@@ -92,9 +92,10 @@ stack already has.
 * [Stacks Project, Tag 0DSM](https://stacks.math.columbia.edu/tag/0DSM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
 
@@ -329,3 +330,4 @@ theorem exists_nested_largest_isAbsolutelyDM_isAbsolutelyQuasiDM_openSubstack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -83,7 +83,7 @@ in the order and with the coefficients of the source. -/
 theorem chernClassSub_tensorObj_two_source (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
-    chernClassSub C sX (Scheme.Modules.tensorObj E F) (r * s) 2
+    chernClassSub C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) 2
       = r • chernClassSub C sX F s 2 + s • chernClassSub C sX E r 2
         + r.choose 2 • (chernClassSub C sX F s 1 * chernClassSub C sX F s 1)
         + ((r * s : ℤ) - 1) • (chernClassSub C sX F s 1 * chernClassSub C sX E r 1)
@@ -101,7 +101,7 @@ Stacks 02U6 in the ring of graded cap families. -/
 theorem homComponent_chernFamily_tensorObj_one (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
-    homComponent 1 (GenuineChern.chernFamily C sX (Scheme.Modules.tensorObj E F) (r * s))
+    homComponent 1 (GenuineChern.chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s))
       = r • homComponent 1 (GenuineChern.chernFamily C sX F s)
         + s • homComponent 1 (GenuineChern.chernFamily C sX E r) := by
   rw [add_comm]
@@ -118,7 +118,7 @@ total Chern classes of Stacks 02U6 in the ring of graded cap families. -/
 theorem homComponent_chernFamily_tensorObj_two (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
-    homComponent 2 (GenuineChern.chernFamily C sX (Scheme.Modules.tensorObj E F) (r * s))
+    homComponent 2 (GenuineChern.chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s))
       = r • homComponent 2 (GenuineChern.chernFamily C sX F s)
         + s • homComponent 2 (GenuineChern.chernFamily C sX E r)
         + r.choose 2 • (homComponent 1 (GenuineChern.chernFamily C sX F s) *
@@ -151,15 +151,15 @@ theorem op_homComponent_totalChern_tensorObj (E F : X.Modules) (r s : ℕ)
     haveI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g E r
     haveI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g F s
     haveI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g
-      (Scheme.Modules.tensorObj E F) (r * s)
-    (TotalChowClass.homComponent i (totalChern C sX (Scheme.Modules.tensorObj E F) (r * s))).op g
+      (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s)
+    (TotalChowClass.homComponent i (totalChern C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s))).op g
       = homComponent i (GenuineChern.chernFamily C (g ≫ sX)
-          (Scheme.Modules.tensorObj ((Scheme.Modules.pullback g).obj E)
+          (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback g).obj E)
             ((Scheme.Modules.pullback g).obj F)) (r * s)) := by
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g E r
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g F s
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g
-    (Scheme.Modules.tensorObj E F) (r * s)
+    (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s)
   rw [TotalChowClass.op_homComponent, op_totalChern,
     GenuineChern.chernFamily_congr C (g ≫ sX) _ _ (pullbackTensorObjIso g E F) rfl]
 
@@ -181,7 +181,7 @@ Chern classes. -/
 theorem totalChern_tensorObj_homComponent_one (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
-    TotalChowClass.homComponent 1 (totalChern C sX (Scheme.Modules.tensorObj E F) (r * s))
+    TotalChowClass.homComponent 1 (totalChern C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s))
       = r • TotalChowClass.homComponent 1 (totalChern C sX F s)
         + s • TotalChowClass.homComponent 1 (totalChern C sX E r) := by
   refine TotalChowClass.ext_op fun g _ ↦ ?_
@@ -200,7 +200,7 @@ classes. -/
 theorem totalChern_tensorObj_homComponent_two (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
-    TotalChowClass.homComponent 2 (totalChern C sX (Scheme.Modules.tensorObj E F) (r * s))
+    TotalChowClass.homComponent 2 (totalChern C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s))
       = r • TotalChowClass.homComponent 2 (totalChern C sX F s)
         + s • TotalChowClass.homComponent 2 (totalChern C sX E r)
         + r.choose 2 • (TotalChowClass.homComponent 1 (totalChern C sX F s) *
@@ -308,7 +308,7 @@ the module Scheme.Modules.tensorObj E F of rank r*s (Stacks 02U9)"]
 theorem chernClass_tensorObj_one_chowCohomology (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
-    chernClassChowCohomology C sX (Scheme.Modules.tensorObj E F) (r * s) 1
+    chernClassChowCohomology C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) 1
       = r • chernClassChowCohomology C sX F s 1 + s • chernClassChowCohomology C sX E r 1 := by
   simpa only [chernClassChowCohomology, map_add, map_nsmul,
     TotalChowClass.toChowCohomologyHom_apply,
@@ -332,7 +332,7 @@ theorem chernClass_tensorObj_two_chowCohomology (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
     letI := chowCohomologyRingOfInvertible C sX
-    chernClassChowCohomology C sX (Scheme.Modules.tensorObj E F) (r * s) 2
+    chernClassChowCohomology C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) 2
       = r • chernClassChowCohomology C sX F s 2 + s • chernClassChowCohomology C sX E r 2
         + r.choose 2 • chernClassChowCohomology C sX F s 1 ^ 2
         + ((r * s : ℤ) - 1) •

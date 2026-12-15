@@ -53,13 +53,15 @@ property that open immersions have.
 * [Stacks Project, Tag 09WP](https://stacks.math.columbia.edu/tag/09WP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
 namespace CategoryTheory.PreZeroHypercover
+open scoped _root_.CategoryTheory.PreZeroHypercover
 
 /-- A family of morphisms with fixed target whose members have a coproduct is a **refinement of
 the one-member family** given by the morphism from that coproduct. -/
@@ -67,26 +69,27 @@ the one-member family** given by the morphism from that coproduct. -/
   Stacks 03FI (2) that does hold"]
 theorem nonempty_hom_singleton_sigmaDesc {C : Type u} [Category.{v} C] {T : C}
     (E : PreZeroHypercover.{w} T) [HasCoproduct E.X] :
-    Nonempty (E.Hom (singleton.{w} (Sigma.desc E.f))) :=
+    Nonempty (E.Hom (CategoryTheory.PreZeroHypercover.singleton.{w} (Sigma.desc E.f))) :=
   ⟨homOverIdEquivHom _ _ (Stacks.CechSite.coproductRefinement E)⟩
 
 end CategoryTheory.PreZeroHypercover
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A family of morphisms of schemes with fixed target **none of whose members is surjective has
 no refinement by a family one of whose members is surjective**. -/
-theorem isEmpty_hom_of_forall_not_surjective {T : Scheme.{u}} {E : PreZeroHypercover.{w} T}
+theorem isEmpty_hom_of_forall_not_surjective {T : AlgebraicGeometry.Scheme.{u}} {E : PreZeroHypercover.{w} T}
     (hE : ∀ i, ¬ Function.Surjective (E.f i).base) {F : PreZeroHypercover.{v} T} (j : F.I₀)
     (hj : Function.Surjective (F.f j).base) :
     IsEmpty (F.Hom E) := by
   refine ⟨fun φ ↦ hE (φ.s₀ j) fun x ↦ ?_⟩
   obtain ⟨y, hy⟩ := hj x
-  exact ⟨(φ.h₀ j).base y, by rwa [← Scheme.Hom.comp_apply, φ.w₀ j]⟩
+  exact ⟨(φ.h₀ j).base y, by rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, φ.w₀ j]⟩
 
 /-- The property of a covering of `T`, for a precoverage of the category of schemes, of being a
 **one-member family** `{V ⟶ T}`. -/
-def isSingletonCovering (J : Precoverage Scheme.{u}) (T : Scheme.{u}) :
+def isSingletonCovering (J : Precoverage AlgebraicGeometry.Scheme.{u}) (T : AlgebraicGeometry.Scheme.{u}) :
     ObjectProperty (Precoverage.ZeroHypercover.{w} J T) :=
   fun E ↦ Nonempty (Unique E.I₀)
 
@@ -96,13 +99,13 @@ namespace SpecIntCovering
 abbrev ring : CommRingCat.{u} := CommRingCat.of (ULift.{u} ℤ)
 
 /-- The affine scheme `Spec ℤ`. -/
-abbrev target : Scheme.{u} := Spec ring.{u}
+abbrev target : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec ring.{u}
 
 /-- The integers `2` and `3`, indexed by `Bool`. -/
 abbrev gen (b : Bool) : ULift.{u} ℤ := if b then 3 else 2
 
 /-- The integers `2` and `3` as global sections of `Spec ℤ`, indexed by `Bool`. -/
-abbrev genSection (b : Bool) : Γ(target.{u}, ⊤) := (Scheme.ΓSpecIso ring.{u}).inv (gen b)
+abbrev genSection (b : Bool) : Γ(target.{u}, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso ring.{u}).inv (gen b)
 
 /-- The **covering of `Spec ℤ` by the basic opens of `2` and of `3`**, as a family of morphisms
 with fixed target indexed by `Bool`. -/
@@ -115,9 +118,9 @@ abbrev covering : PreZeroHypercover.{w} target.{u} :=
 its prime ideal avoids that integer. -/
 private theorem mem_range_f_iff (b : Bool) (x : target.{u}) :
     x ∈ Set.range (target.{u}.basicOpen (genSection b)).ι.base ↔ gen b ∉ x.asIdeal := by
-  rw [Scheme.Opens.range_ι, SetLike.mem_coe,
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι, SetLike.mem_coe,
     show target.{u}.basicOpen (genSection b) = PrimeSpectrum.basicOpen (gen b) from
-      basicOpen_eq_of_affine _]
+      AlgebraicGeometry.basicOpen_eq_of_affine _]
   exact PrimeSpectrum.mem_basicOpen _ _
 
 /-- Every point of `Spec ℤ` lies in the image of the basic open of `2` or of `3`. -/
@@ -138,15 +141,15 @@ theorem iUnion_range_f : (⋃ i, Set.range (covering.{u, w}.f i).base) = Set.uni
 covering** of `Spec ℤ`. -/
 theorem isStandardCovering_zariski :
     IsStandardCovering .zariski covering.{u, w}.X covering.{u, w}.f :=
-  ⟨inferInstance, fun b ↦ (isAffineOpen_top target.{u}).basicOpen (genSection b.down),
+  ⟨inferInstance, fun b ↦ (AlgebraicGeometry.isAffineOpen_top target.{u}).basicOpen (genSection b.down),
     iUnion_range_f, fun b ↦ ⟨genSection b.down, Iso.refl _, (Category.id_comp _).symm⟩⟩
 
 /-- The covering of `Spec ℤ` by the basic opens of `2` and of `3` is also a **standard étale
 covering** of `Spec ℤ`. -/
 theorem isStandardCovering_etale :
     IsStandardCovering .etale covering.{u, w}.X covering.{u, w}.f :=
-  ⟨inferInstance, fun b ↦ (isAffineOpen_top target.{u}).basicOpen (genSection b.down),
-    iUnion_range_f, fun b ↦ (inferInstance : Etale (target.{u}.basicOpen (genSection b.down)).ι)⟩
+  ⟨inferInstance, fun b ↦ (AlgebraicGeometry.isAffineOpen_top target.{u}).basicOpen (genSection b.down),
+    iUnion_range_f, fun b ↦ (inferInstance : AlgebraicGeometry.Etale (target.{u}.basicOpen (genSection b.down)).ι)⟩
 
 /-- No member of the covering of `Spec ℤ` by the basic opens of `2` and of `3` is surjective. -/
 theorem not_surjective_f (i : covering.{u, w}.I₀) :
@@ -174,7 +177,7 @@ theorem surjective_sigmaDesc :
     Function.Surjective (Sigma.desc covering.{u, w}.f).base := by
   intro x
   obtain ⟨i, y, hy⟩ := exists_mem_range_f.{u, w} x
-  exact ⟨(Sigma.ι covering.{u, w}.X i).base y, by rwa [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]⟩
+  exact ⟨(Sigma.ι covering.{u, w}.X i).base y, by rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]⟩
 
 /-- **The one-member family given by the disjoint union of a covering need not refine it**: for
 the covering of `Spec ℤ` by the basic opens of `2` and of `3`, the one-member family given by
@@ -191,34 +194,34 @@ theorem isEmpty_hom_singleton_sigmaDesc :
 given property. -/
 @[stacks 03P0 "no covering of the form `{V ⟶ U}` is a refinement of `𝒰`, witnessed by the
   standard Zariski covering of `Spec ℤ` by the basic opens of `2` and of `3`"]
-theorem isEmpty_hom_singleton_of_mem_precoverage {P : MorphismProperty Scheme.{u}}
-    {V : Scheme.{u}} (g : V ⟶ target.{u})
-    (hg : Presieve.singleton g ∈ Scheme.precoverage P target.{u}) :
+theorem isEmpty_hom_singleton_of_mem_precoverage {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    {V : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ target.{u})
+    (hg : Presieve.singleton g ∈ AlgebraicGeometry.Scheme.precoverage P target.{u}) :
     IsEmpty ((PreZeroHypercover.singleton.{w} g).Hom covering.{u, w}) :=
   isEmpty_hom_of_forall_not_surjective not_surjective_f default
-    ((Scheme.singleton_mem_precoverage_iff P g).mp hg).1
+    ((AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff P g).mp hg).1
 
 /-- The covering of `Spec ℤ` by the basic opens of `2` and of `3`, as an object of the category
 of coverings of `Spec ℤ` for a topology whose coverings are jointly surjective families of
 morphisms with a property that open immersions have. -/
-def coveringZeroHypercover (P : MorphismProperty Scheme.{u})
-    (hP : (@IsOpenImmersion : MorphismProperty Scheme.{u}) ≤ P) :
-    Precoverage.ZeroHypercover.{w} (Scheme.precoverage P) target.{u} where
+def coveringZeroHypercover (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ P) :
+    Precoverage.ZeroHypercover.{w} (AlgebraicGeometry.Scheme.precoverage P) target.{u} where
   toPreZeroHypercover := covering.{u, w}
   mem₀ := by
     rw [show covering.{u, w}.presieve₀ = .ofArrows covering.X covering.f from rfl,
-      Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨fun x ↦ Set.mem_iUnion.mp (iUnion_range_f.ge (Set.mem_univ x)),
       fun i ↦ hP _ inferInstance⟩
 
 /-- The identity of `Spec ℤ` is a **one-member covering** of it, so the subcategory of one-member
 coverings is not empty. -/
-theorem exists_isSingletonCovering (P : MorphismProperty Scheme.{u})
-    (hP : (@IsOpenImmersion : MorphismProperty Scheme.{u}) ≤ P) :
-    ∃ E : Precoverage.ZeroHypercover.{w} (Scheme.precoverage P) target.{u},
-      isSingletonCovering.{u, w} (Scheme.precoverage P) target.{u} E := by
+theorem exists_isSingletonCovering (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ P) :
+    ∃ E : Precoverage.ZeroHypercover.{w} (AlgebraicGeometry.Scheme.precoverage P) target.{u},
+      isSingletonCovering.{u, w} (AlgebraicGeometry.Scheme.precoverage P) target.{u} E := by
   refine ⟨Precoverage.ZeroHypercover.singleton (𝟙 target.{u})
-      ((Scheme.singleton_mem_precoverage_iff P _).mpr
+      ((AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff P _).mpr
         ⟨fun x ↦ ⟨x, by simp⟩, hP _ inferInstance⟩), ⟨?_⟩⟩
   change Unique (PreZeroHypercover.singleton.{w} (𝟙 target.{u})).I₀
   infer_instance
@@ -230,9 +233,9 @@ one-member covering mapping to it. -/
   of all coverings of `U`, witnessed by the standard Zariski covering of `Spec ℤ` by the basic
   opens of `2` and of `3`; the remark's further assertion that Čech cohomology can nonetheless
   be computed from the coverings `{V ⟶ U}` is not proved, the source leaving it unformulated"]
-theorem not_initial_isSingletonCovering_inclusion (P : MorphismProperty Scheme.{u})
-    (hP : (@IsOpenImmersion : MorphismProperty Scheme.{u}) ≤ P) :
-    ¬ (isSingletonCovering.{u, w} (Scheme.precoverage P) target.{u}).ι.Initial := by
+theorem not_initial_isSingletonCovering_inclusion (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ P) :
+    ¬ (isSingletonCovering.{u, w} (AlgebraicGeometry.Scheme.precoverage P) target.{u}).ι.Initial := by
   intro h
   have hc := h.out (coveringZeroHypercover.{u, w} P hP)
   obtain ⟨A⟩ := hc.is_nonempty
@@ -241,7 +244,7 @@ theorem not_initial_isSingletonCovering_inclusion (P : MorphismProperty Scheme.{
   have hs : Function.Surjective (A.left.obj.f default).base := by
     have hm := A.left.obj.mem₀
     rw [show A.left.obj.presieve₀ = .ofArrows A.left.obj.X A.left.obj.f from rfl,
-      Scheme.ofArrows_mem_precoverage_iff] at hm
+      AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hm
     intro x
     obtain ⟨i, hi⟩ := hm.1 x
     rwa [Unique.eq_default i] at hi
@@ -256,3 +259,4 @@ end
 add_to_stacks 09WP "the definition of an initial functor, and so of an initial subcategory"
   CategoryTheory.Functor.Initial
 add_to_sga "4 V 8.1.4" "special case" CategoryTheory.Functor.Initial
+end Stacks

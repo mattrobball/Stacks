@@ -47,13 +47,15 @@ second an open immersion, and both are flat.
 * [Stacks Project, Tag 0GTY](https://stacks.math.columbia.edu/tag/0GTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ComplexAndDivisorSituation.{u, d})
 
@@ -69,8 +71,8 @@ theorem exists_iso_pullback_blowUp_goodBlowupToBase (C : AffineChart S) :
       e.hom ≫ AlgebraicGeometry.blowUpToBase C.blowupCentreIdealSheaf
         = Limits.pullback.snd S.goodBlowupToBase (C.U : S.X.Opens).ι := by
   obtain ⟨e, he, -⟩ := C.existsUnique_iso_preimage_blowUp
-  refine ⟨pullbackRestrictIsoRestrict S.goodBlowupToBase (C.U : S.X.Opens) ≪≫ e, ?_⟩
-  rw [Iso.trans_hom, Category.assoc, he, pullbackRestrictIsoRestrict_hom_morphismRestrict]
+  refine ⟨AlgebraicGeometry.pullbackRestrictIsoRestrict S.goodBlowupToBase (C.U : S.X.Opens) ≪≫ e, ?_⟩
+  rw [Iso.trans_hom, Category.assoc, he, AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
 
 /-- **Stacks tag 0F8W.**  In Situation 0F8S let `W ⊂ X` be the maximal open subscheme over which
 the cohomology sheaves of `M` are locally free.  The morphism `b : X' ⟶ X` of Stacks tag 0GTY is
@@ -99,11 +101,11 @@ maximal open `W ⊆ X` on which the cohomology sheaves of `M` are locally free i
 theorem isIso_morphismRestrict_goodBlowupToBase_locallyFreeLocus :
     IsIso (S.goodBlowupToBase ∣_ S.locallyFreeLocus) := by
   have h := S.isIso_pullback_snd_goodBlowupToBase_locallyFreeLocus
-  rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict S.goodBlowupToBase
+  rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict S.goodBlowupToBase
     S.locallyFreeLocus] at h
   have := h
   exact IsIso.of_isIso_comp_left
-    (pullbackRestrictIsoRestrict S.goodBlowupToBase S.locallyFreeLocus).hom _
+    (AlgebraicGeometry.pullbackRestrictIsoRestrict S.goodBlowupToBase S.locallyFreeLocus).hom _
 
 /-- **The composite `b⁻¹W ↪ X' ⟶ X` is flat.**  By Stacks tag 0F8W the restriction `b ∣_ W` is an
 isomorphism, and `b⁻¹W ↪ X' ⟶ X` factors as `b ∣_ W` followed by the open immersion of `W`. -/
@@ -111,9 +113,10 @@ theorem flat_ι_comp_goodBlowupToBase_locallyFreeLocus :
     AlgebraicGeometry.Flat
       ((S.goodBlowupToBase ⁻¹ᵁ S.locallyFreeLocus).ι ≫ S.goodBlowupToBase) := by
   have := S.isIso_morphismRestrict_goodBlowupToBase_locallyFreeLocus
-  rw [← morphismRestrict_ι S.goodBlowupToBase S.locallyFreeLocus]
+  rw [← AlgebraicGeometry.morphismRestrict_ι S.goodBlowupToBase S.locallyFreeLocus]
   infer_instance
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

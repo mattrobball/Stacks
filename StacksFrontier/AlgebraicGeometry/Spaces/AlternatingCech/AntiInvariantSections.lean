@@ -89,15 +89,17 @@ Koszul complex a resolution.
 * [Stacks Project, Tag 0726](https://stacks.math.columbia.edu/tag/0726)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 /-! ### Generation and functionals on exterior powers -/
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
@@ -105,9 +107,9 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 of the elements of a generating set of the module is everything. -/
 theorem eq_top_of_ιMulti_mem (n : ℕ) {M : Type*} [AddCommGroup M]
     (N : AddSubgroup (⋀[ℤ]^n M)) (s : Set M) (hs : Submodule.span ℤ s = ⊤)
-    (h : ∀ m : Fin n → M, (∀ i, m i ∈ s) → ιMulti ℤ n m ∈ N) : N = ⊤ := by
+    (h : ∀ m : Fin n → M, (∀ i, m i ∈ s) → exteriorPower.ιMulti ℤ n m ∈ N) : N = ⊤ := by
   have key : ∀ (t : Finset (Fin n)) (m : Fin n → M), (∀ i, i ∉ t → m i ∈ s) →
-      ιMulti ℤ n m ∈ N := by
+      exteriorPower.ιMulti ℤ n m ∈ N := by
     intro t
     induction t using Finset.induction with
     | empty => exact fun m hm => h m fun i => hm i (Finset.notMem_empty i)
@@ -115,7 +117,7 @@ theorem eq_top_of_ιMulti_mem (n : ℕ) {M : Type*} [AddCommGroup M]
         intro m hm
         have hmem : m i ∈ Submodule.span ℤ s := by rw [hs]; exact Submodule.mem_top
         have hupd : ∀ x : M, x ∈ Submodule.span ℤ s →
-            ιMulti ℤ n (Function.update m i x) ∈ N := by
+            exteriorPower.ιMulti ℤ n (Function.update m i x) ∈ N := by
           intro x hx
           induction hx using Submodule.span_induction with
           | mem y hy =>
@@ -130,20 +132,20 @@ theorem eq_top_of_ιMulti_mem (n : ℕ) {M : Type*} [AddCommGroup M]
                   · exact absurd h' hji
                   · exact h')
           | zero =>
-              have hz : ιMulti ℤ n (Function.update m i (0 : M)) = 0 := by
+              have hz : exteriorPower.ιMulti ℤ n (Function.update m i (0 : M)) = 0 := by
                 simp
               rw [hz]
               exact N.zero_mem
           | add y z _ _ hy hz =>
-              have hadd : ιMulti ℤ n (Function.update m i (y + z)) =
-                  ιMulti ℤ n (Function.update m i y) +
-                    ιMulti ℤ n (Function.update m i z) := by
+              have hadd : exteriorPower.ιMulti ℤ n (Function.update m i (y + z)) =
+                  exteriorPower.ιMulti ℤ n (Function.update m i y) +
+                    exteriorPower.ιMulti ℤ n (Function.update m i z) := by
                 simp
               rw [hadd]
               exact N.add_mem hy hz
           | smul r y _ hy =>
-              have hsm : ιMulti ℤ n (Function.update m i (r • y)) =
-                  r • ιMulti ℤ n (Function.update m i y) := by
+              have hsm : exteriorPower.ιMulti ℤ n (Function.update m i (r • y)) =
+                  r • exteriorPower.ιMulti ℤ n (Function.update m i y) := by
                 simp
               rw [hsm]
               exact N.zsmul_mem hy r
@@ -152,8 +154,8 @@ theorem eq_top_of_ιMulti_mem (n : ℕ) {M : Type*} [AddCommGroup M]
   refine le_antisymm le_top ?_
   intro x hxtop
   clear hxtop
-  have hx : x ∈ Submodule.span ℤ (Set.range (ιMulti ℤ n (M := M))) := by
-    rw [ιMulti_span]
+  have hx : x ∈ Submodule.span ℤ (Set.range (exteriorPower.ιMulti ℤ n (M := M))) := by
+    rw [exteriorPower.ιMulti_span]
     exact Submodule.mem_top
   induction hx using Submodule.span_induction with
   | mem y hy =>
@@ -166,19 +168,20 @@ theorem eq_top_of_ιMulti_mem (n : ℕ) {M : Type*} [AddCommGroup M]
 /-- The linear functional on the `n`-th exterior power attached to an `n`-tuple of linear
 forms: the determinant of the matrix of their values. -/
 def detFunctional (n : ℕ) (c : Fin n → Module.Dual R M) : ⋀[R]^n M →ₗ[R] R :=
-  alternatingMapLinearEquiv (Matrix.detRowAlternating.compLinearMap (LinearMap.pi c))
+  exteriorPower.alternatingMapLinearEquiv (Matrix.detRowAlternating.compLinearMap (LinearMap.pi c))
 
 /-- The functional attached to an `n`-tuple of linear forms sends a wedge of `n` vectors to
 the determinant of the matrix of the values of the forms at the vectors. -/
 theorem detFunctional_ιMulti (n : ℕ) (c : Fin n → Module.Dual R M) (m : Fin n → M) :
-    detFunctional n c (ιMulti R n m) = Matrix.det (Matrix.of fun i j => c j (m i)) :=
-  alternatingMapLinearEquiv_apply_ιMulti _ m
+    detFunctional n c (exteriorPower.ιMulti R n m) = Matrix.det (Matrix.of fun i j => c j (m i)) :=
+  exteriorPower.alternatingMapLinearEquiv_apply_ιMulti _ m
 
 end exteriorPower
 
 /-! ### Free abelian groups and determinants of incidence matrices -/
 
 namespace FreeAddCommGroup
+open scoped _root_.FreeAddCommGroup
 
 /-- The free abelian group on a type is spanned over `ℤ` by its generators. -/
 theorem span_range_of (α : Type*) :
@@ -195,14 +198,15 @@ theorem span_range_of (α : Type*) :
 /-- An additive map out of a free abelian group is the sum, over the support, of the
 coefficients acting on the values at the generators. -/
 theorem map_eq_sum_support {α M : Type*} [AddCommGroup M] (f : FreeAddCommGroup α →+ M)
-    (z : FreeAddCommGroup α) : f z = ∑ a ∈ z.support, coeff a z • f (of a) := by
-  conv_lhs => rw [eq_sum_support_coeff_smul_of z]
+    (z : FreeAddCommGroup α) : f z = ∑ a ∈ z.support, _root_.FreeAddCommGroup.coeff a z • f (_root_.FreeAddCommGroup.of a) := by
+  conv_lhs => rw [_root_.FreeAddCommGroup.eq_sum_support_coeff_smul_of z]
   rw [map_sum]
   exact Finset.sum_congr rfl fun a _ => map_zsmul _ _ _
 
 end FreeAddCommGroup
 
 namespace Function
+open scoped _root_.Function
 
 /-- Two injective tuples of the same finite length, the range of the second contained in the
 range of the first, differ by a permutation of the index set. -/
@@ -218,6 +222,7 @@ theorem exists_perm_comp_of_range_subset {A : Type*} {n : ℕ} {f g : Fin n → 
 end Function
 
 namespace Matrix
+open scoped _root_.Matrix
 
 /-- A square matrix over the integers whose rows are the rows of the identity matrix permuted
 by `σ` has determinant the sign of `σ`. -/
@@ -234,6 +239,7 @@ end Matrix
 /-! ### A relation among sign-twisted generators whose wedges vanish -/
 
 namespace FreeAddCommGroup
+open scoped _root_.FreeAddCommGroup
 
 /-- **The sign relations are all the relations among wedges of injective tuples.** Let a family
 of injective `n`-tuples in a type `A` be indexed by `α`, let `q` be an additive map out of the
@@ -250,9 +256,9 @@ theorem eq_zero_of_wedge_eq_zero {α A : Type*} {n : ℕ} (cmp : α → Fin n �
     (hinj : ∀ a, Function.Injective (cmp a)) {Q : Type*} [AddCommGroup Q]
     (q : FreeAddCommGroup α →+ Q)
     (hq : ∀ (a b : α) (σ : Equiv.Perm (Fin n)), cmp a = cmp b ∘ σ →
-      q (of a) = (Equiv.Perm.sign σ : ℤ) • q (of b))
+      q (_root_.FreeAddCommGroup.of a) = (Equiv.Perm.sign σ : ℤ) • q (_root_.FreeAddCommGroup.of b))
     (w : FreeAddCommGroup α →+ ⋀[ℤ]^n (FreeAddCommGroup A))
-    (hw : ∀ a, w (of a) = exteriorPower.ιMulti ℤ n fun i => of (cmp a i))
+    (hw : ∀ a, w (_root_.FreeAddCommGroup.of a) = exteriorPower.ιMulti ℤ n fun i => _root_.FreeAddCommGroup.of (cmp a i))
     (z : FreeAddCommGroup α) (hz : w z = 0) : q z = 0 := by
   classical
   rw [map_eq_sum_support q z, ← Finset.sum_fiberwise_of_maps_to
@@ -270,19 +276,19 @@ theorem eq_zero_of_wedge_eq_zero {α A : Type*} {n : ℕ} (cmp : α → Fin n �
   choose sg hsg using hperm
   have hdet : ∀ a : α, Set.range (cmp a) = Set.range (cmp a₀) →
       exteriorPower.detFunctional n
-          (fun j => (coeff (cmp a₀ j)).toIntLinearMap) (w (of a)) =
+          (fun j => (_root_.FreeAddCommGroup.coeff (cmp a₀ j)).toIntLinearMap) (w (_root_.FreeAddCommGroup.of a)) =
         (Equiv.Perm.sign (sg a) : ℤ) := by
     intro a ha
     rw [hw, exteriorPower.detFunctional_ιMulti]
     refine Matrix.det_eq_sign_of_entries (sg a) fun i j => ?_
-    change coeff (cmp a₀ j) (of (cmp a i)) = (1 : Matrix (Fin n) (Fin n) ℤ) (sg a i) j
+    change _root_.FreeAddCommGroup.coeff (cmp a₀ j) (_root_.FreeAddCommGroup.of (cmp a i)) = (1 : Matrix (Fin n) (Fin n) ℤ) (sg a i) j
     rw [congrFun (hsg a ha) i, Function.comp_apply]
     by_cases hij : sg a i = j
-    · rw [hij, coeff_of_self, Matrix.one_apply_eq]
-    · rw [coeff_of_of_ne fun hc => hij (hinj a₀ hc).symm, Matrix.one_apply_ne hij]
+    · rw [hij, _root_.FreeAddCommGroup.coeff_of_self, Matrix.one_apply_eq]
+    · rw [_root_.FreeAddCommGroup.coeff_of_of_ne fun hc => hij (hinj a₀ hc).symm, Matrix.one_apply_ne hij]
   have hdet0 : ∀ a : α, Set.range (cmp a) ≠ Set.range (cmp a₀) →
       exteriorPower.detFunctional n
-        (fun j => (coeff (cmp a₀ j)).toIntLinearMap) (w (of a)) = 0 := by
+        (fun j => (_root_.FreeAddCommGroup.coeff (cmp a₀ j)).toIntLinearMap) (w (_root_.FreeAddCommGroup.of a)) = 0 := by
     intro a ha
     obtain ⟨j₀, hj₀⟩ : ∃ j₀ : Fin n, cmp a₀ j₀ ∉ Set.range (cmp a) := by
       by_contra hall
@@ -294,17 +300,17 @@ theorem eq_zero_of_wedge_eq_zero {α A : Type*} {n : ℕ} (cmp : α → Fin n �
       rw [hτ, Set.range_comp, Equiv.range_eq_univ, Set.image_univ]
     rw [hw, exteriorPower.detFunctional_ιMulti]
     refine Matrix.det_eq_zero_of_column_eq_zero j₀ fun i => ?_
-    change coeff (cmp a₀ j₀) (of (cmp a i)) = 0
-    exact coeff_of_of_ne fun hc => hj₀ ⟨i, hc.symm⟩
+    change _root_.FreeAddCommGroup.coeff (cmp a₀ j₀) (_root_.FreeAddCommGroup.of (cmp a i)) = 0
+    exact _root_.FreeAddCommGroup.coeff_of_of_ne fun hc => hj₀ ⟨i, hc.symm⟩
   have hzerosum : ∑ a ∈ z.support.filter (fun a => Set.range (cmp a) = Set.range (cmp a₀)),
-      coeff a z * (Equiv.Perm.sign (sg a) : ℤ) = 0 := by
-    have h1 : ∑ a ∈ z.support, coeff a z * exteriorPower.detFunctional n
-        (fun j => (coeff (cmp a₀ j)).toIntLinearMap) (w (of a)) = 0 := by
+      _root_.FreeAddCommGroup.coeff a z * (Equiv.Perm.sign (sg a) : ℤ) = 0 := by
+    have h1 : ∑ a ∈ z.support, _root_.FreeAddCommGroup.coeff a z * exteriorPower.detFunctional n
+        (fun j => (_root_.FreeAddCommGroup.coeff (cmp a₀ j)).toIntLinearMap) (w (_root_.FreeAddCommGroup.of a)) = 0 := by
       have h2 := map_eq_sum_support
         ((exteriorPower.detFunctional n
-          (fun j => (coeff (cmp a₀ j)).toIntLinearMap)).toAddMonoidHom.comp w) z
+          (fun j => (_root_.FreeAddCommGroup.coeff (cmp a₀ j)).toIntLinearMap)).toAddMonoidHom.comp w) z
       rw [show ((exteriorPower.detFunctional n
-            (fun j => (coeff (cmp a₀ j)).toIntLinearMap)).toAddMonoidHom.comp w) z = 0 from by
+            (fun j => (_root_.FreeAddCommGroup.coeff (cmp a₀ j)).toIntLinearMap)).toAddMonoidHom.comp w) z = 0 from by
           rw [AddMonoidHom.comp_apply, hz]
           exact map_zero _] at h2
       refine Eq.trans (Finset.sum_congr rfl fun a _ => ?_) h2.symm
@@ -317,13 +323,13 @@ theorem eq_zero_of_wedge_eq_zero {α A : Type*} {n : ℕ} (cmp : α → Fin n �
     refine Eq.trans (Finset.sum_congr rfl fun a ha => ?_) h1
     rw [hdet a (Finset.mem_filter.1 ha).2]
   calc ∑ a ∈ z.support.filter (fun a => Set.range (cmp a) = Set.range (cmp a₀)),
-        coeff a z • q (of a)
+        _root_.FreeAddCommGroup.coeff a z • q (_root_.FreeAddCommGroup.of a)
       = ∑ a ∈ z.support.filter (fun a => Set.range (cmp a) = Set.range (cmp a₀)),
-          (coeff a z * (Equiv.Perm.sign (sg a) : ℤ)) • q (of a₀) :=
+          (_root_.FreeAddCommGroup.coeff a z * (Equiv.Perm.sign (sg a) : ℤ)) • q (_root_.FreeAddCommGroup.of a₀) :=
         Finset.sum_congr rfl fun a ha => by
           rw [hq a a₀ (sg a) (hsg a (Finset.mem_filter.1 ha).2), smul_smul]
     _ = (∑ a ∈ z.support.filter (fun a => Set.range (cmp a) = Set.range (cmp a₀)),
-            coeff a z * (Equiv.Perm.sign (sg a) : ℤ)) • q (of a₀) :=
+            _root_.FreeAddCommGroup.coeff a z * (Equiv.Perm.sign (sg a) : ℤ)) • q (_root_.FreeAddCommGroup.of a₀) :=
         Finset.sum_smul.symm
     _ = 0 := by rw [hzerosum, zero_smul]
 
@@ -332,10 +338,11 @@ end FreeAddCommGroup
 /-! ### The locus where two morphisms into `U` agree -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 namespace SpacesEtale
@@ -443,7 +450,7 @@ theorem isOpenImmersion_hom_toSpaces_map_diagTwo (U : SpacesEtale B S hS X) :
   rw [hcomp]
   exact MorphismProperty.RespectsIso.postcomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
     (fibreSquareIso B S hS X U).hom.hom _ hdiag
 
@@ -588,7 +595,7 @@ theorem signTwistToExteriorPower_app_twistedGenerator (U : SpacesEtale B S hS X)
     (hsep : IsSeparated B S hS U.obj.hom.hom) {V : SpacesEtale B S hS X}
     (ψ : V ⟶ diagonalComplement B S hS X U n hsep) :
     (signTwistToExteriorPower B S hS X U n hsep).app (op V)
-        (twistedGenerator (diagonalComplement B S hS X U n hsep)
+        (CategoryTheory.twistedGenerator (diagonalComplement B S hS X U n hsep)
           (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign ψ) =
       exteriorPower.ιMulti ℤ n fun i => FreeAddCommGroup.of
         (ψ ≫ diagonalComplementι B S hS X U n hsep ≫ Pi.π (fun _ : Fin n => U) i) :=
@@ -654,7 +661,7 @@ theorem isLocallySurjective_signTwistToExteriorPower (U : SpacesEtale B S hS X) 
         rcases hdich g hg i j with heq | hemp
         · exact absurd ⟨i, j, hij, heq⟩ hex
         · exact hemp
-      refine ⟨twistedGenerator (diagonalComplement B S hS X U n hsep)
+      refine ⟨CategoryTheory.twistedGenerator (diagonalComplement B S hS X U n hsep)
         (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign
         (diagonalComplementLift B S hS X U n hsep (Pi.lift fun i => g ≫ a i)
           (mem_diagonalComplementPoints_pointsMap_lift B S hS X U n _ hempty)), ?_⟩
@@ -769,17 +776,17 @@ theorem quotient_mk_eq_zero_of_signTwistToExteriorPower_app_eq_zero (U : SpacesE
   refine FreeAddCommGroup.eq_zero_of_wedge_eq_zero
     (diagonalComplementComponents B S hS X U n hsep)
     (injective_diagonalComplementComponents B S hS X U n hsep y)
-    (QuotientAddGroup.mk' (characterRelations (diagonalComplement B S hS X U n hsep)
+    (QuotientAddGroup.mk' (CategoryTheory.characterRelations (diagonalComplement B S hS X U n hsep)
       (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign V.unop)) ?_
     ((ConcreteCategory.hom ((signTwistToExteriorPower B S hS X U n hsep).app V)).comp
-      (QuotientAddGroup.mk' (characterRelations (diagonalComplement B S hS X U n hsep)
+      (QuotientAddGroup.mk' (CategoryTheory.characterRelations (diagonalComplement B S hS X U n hsep)
         (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign V.unop))) ?_ z hz
   · intro a b σ hab
     have hcomp : a = b ≫ (diagonalComplementAut B S hS X U n hsep σ⁻¹).asIso.hom := by
       refine eq_of_diagonalComplementComponents_eq B S hS X U n hsep (funext fun i => ?_)
       rw [diagonalComplementComponents_comp_aut, inv_inv]
       exact congrFun hab i
-    have hgen := twistedGenerator_act (diagonalComplement B S hS X U n hsep)
+    have hgen := CategoryTheory.twistedGenerator_act (diagonalComplement B S hS X U n hsep)
       (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign b σ⁻¹
     rw [Equiv.Perm.sign_inv] at hgen
     rwa [hcomp]
@@ -803,7 +810,7 @@ theorem isLocallyInjective_signTwistToExteriorPower (U : SpacesEtale B S hS X) (
     have e0 : (QuotientAddGroup.mk (z₁ - z₂) :
         ToType ((signTwistPresheaf B S hS X U n hsep).obj V)) =
         QuotientAddGroup.mk z₁ - QuotientAddGroup.mk z₂ :=
-      map_sub (QuotientAddGroup.mk' (characterRelations
+      map_sub (QuotientAddGroup.mk' (CategoryTheory.characterRelations
         (diagonalComplement B S hS X U n hsep)
         (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign V.unop)) z₁ z₂
     have e1 : (signTwistToExteriorPower B S hS X U n hsep).app V
@@ -812,7 +819,7 @@ theorem isLocallyInjective_signTwistToExteriorPower (U : SpacesEtale B S hS X) (
           (signTwistToExteriorPower B S hS X U n hsep).app V (QuotientAddGroup.mk z₂) :=
       map_sub ((ConcreteCategory.hom
         ((signTwistToExteriorPower B S hS X U n hsep).app V)).comp
-          (QuotientAddGroup.mk' (characterRelations
+          (QuotientAddGroup.mk' (CategoryTheory.characterRelations
             (diagonalComplement B S hS X U n hsep)
             (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign V.unop))) z₁ z₂
     have hzero : (signTwistToExteriorPower B S hS X U n hsep).app V
@@ -862,7 +869,7 @@ theorem bijective_koszulHomToSignSections (U : SpacesEtale B S hS X) (p : ℕ)
     refine ⟨fun g₁ g₂ h => (cancel_epi (signTwistToKoszul B S hS X U p hsep)).1 h, fun h => ?_⟩
     exact ⟨inv (signTwistToKoszul B S hS X U p hsep) ≫ h,
       IsIso.hom_inv_id_assoc (signTwistToKoszul B S hS X U p hsep) h⟩
-  exact (characterTwistHomEquiv (diagonalComplement B S hS X U (p + 1) hsep)
+  exact (CategoryTheory.characterTwistHomEquiv (diagonalComplement B S hS X U (p + 1) hsep)
     (diagonalComplementAut B S hS X U (p + 1) hsep) Equiv.Perm.sign
     (topology B S hS X) F).bijective.comp hpre
 
@@ -873,7 +880,7 @@ def koszulHomSignSectionsEquiv (U : SpacesEtale B S hS X) (p : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
     ((koszulComplex B S hS X U).X p ⟶ F) ≃+
-      characterSections (diagonalComplement B S hS X U (p + 1) hsep)
+      CategoryTheory.characterSections (diagonalComplement B S hS X U (p + 1) hsep)
         (diagonalComplementAut B S hS X U (p + 1) hsep) Equiv.Perm.sign F.obj :=
   AddEquiv.ofBijective (koszulHomToSignSections B S hS X U p hsep F).hom
     (bijective_koszulHomToSignSections B S hS X U p hsep F)
@@ -911,3 +918,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

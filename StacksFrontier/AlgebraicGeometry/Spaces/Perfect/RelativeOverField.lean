@@ -51,6 +51,7 @@ sheaf of modules on the inverse-image ringed site and on each of its slices is f
 * [Stacks Project, Tag 08G1](https://stacks.math.columbia.edu/tag/08G1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -58,7 +59,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u d e
 
@@ -86,8 +87,9 @@ theorem isFlat_of_isField_fibers (O : Sheaf J CommRingCat.{w}) {t : Type*}
 end StacksDraft.FieldFibre
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The localizations of the geometric points are a conservative family of points of a slice
 of the small étale site.** -/
@@ -116,11 +118,11 @@ theorem isConservativeFamilyOfPoints_etaleSitePointOver
     (BigFppfOver.toScheme B S hS).map w.val.val z', ?_⟩
   have hm : w.val.val ≫ (SmallEtale.toOver B S hS F).map h.left = p.val :=
     congrArg Subtype.val (congrArg Subtype.val hw)
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hm]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hm]
   exact hz
 
 variable {X : AlgebraicSpaces B S hS} (k : Type u) [Field k]
-  (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- **Every fibre of `f⁻¹𝒪_{Spec k}` is a field.** For a morphism `f : X ⟶ Spec k` of algebraic
 spaces, the fibre at a geometric point `x` of `X` of the inverse image of the structure sheaf of
@@ -186,18 +188,18 @@ theorem isFlat_toFieldSpace : IsFlat B S hS f.hom := by
   let V : BigFppfOver B S hS := Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)
   let h : U ⟶ V := yoneda.preimage (a ≫ f.hom)
   let T := BigFppfOver.toScheme B S hS
-  let _ : Subsingleton (T.obj V) := by change Subsingleton (Spec (.of k)); infer_instance
-  let _ : IsIntegral (T.obj V) := by change IsIntegral (Spec (.of k)); infer_instance
+  let _ : Subsingleton (T.obj V) := by change Subsingleton (AlgebraicGeometry.Spec (.of k)); infer_instance
+  let _ : AlgebraicGeometry.IsIntegral (T.obj V) := by change AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of k)); infer_instance
   apply (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@Flat.{u}) Flat.isEtaleLocalOnSourceAndTarget X.property
+    (@AlgebraicGeometry.Flat.{u}) Flat.isEtaleLocalOnSourceAndTarget X.property
     (isAlgebraicSpace_yoneda B S hS V) f.hom).2
   refine ⟨U, V, a, 𝟙 _, h, haEtale, ?_, haSurj, by simp [h], by infer_instance⟩
-  change (MorphismProperty.inverseImage (@Etale.{u}) T).relative yoneda (𝟙 (yoneda.obj V))
+  change (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).relative yoneda (𝟙 (yoneda.obj V))
   refine ⟨Functor.relativelyRepresentable.of_isIso yoneda (𝟙 (yoneda.obj V)), ?_⟩
   intro A C g fst snd hsquare
   let _ : IsIso (yoneda.map snd) := hsquare.isIso_snd_of_isIso
   let _ : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map snd
-  exact (inferInstance : Etale (T.map snd))
+  exact (inferInstance : AlgebraicGeometry.Etale (T.map snd))
 
 variable [HasDerivedCategory.{d} (Modules.{u, u} B S hS X.obj X.property)]
     [HasDerivedCategory.{e} (RingedSite.Modules.{u + 1, u, u} (inverseImageRingedSite B S hS f))]
@@ -280,3 +282,4 @@ theorem isPerfectRelativeTo_of_isBounded_of_isPseudoCoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

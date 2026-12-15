@@ -26,6 +26,7 @@ transformations in one direction only, while this descent produces them in both.
   agree are inverse to one another.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -84,3 +85,4 @@ theorem CategoryTheory.Localization.liftNatTrans_compLeft_commShift
   exact hL.trans hR.symm
 
 end
+end Stacks

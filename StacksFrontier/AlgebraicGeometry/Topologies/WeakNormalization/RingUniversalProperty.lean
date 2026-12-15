@@ -56,13 +56,15 @@ available only for `Scheme.{u}`.
 * [Stacks Project, Tag 0EUJ](https://stacks.math.columbia.edu/tag/0EUJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable (A : Type u) [CommRing A]
 
@@ -150,7 +152,7 @@ lemma stageToAbsoluteWeakNormalization_unique (C : CommAlgCat.{u} A)
 /-- The property of an `A`-algebra whose spectrum morphism to `Spec A` is a universal
 homeomorphism. -/
 def IsAbsoluteWeakNormalizationCandidate : ObjectProperty (CommAlgCat.{u} A) :=
-  fun B => UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B)))
+  fun B => AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B)))
 
 /-- The category of `A`-algebras whose spectrum morphism to `Spec A` is a universal
 homeomorphism. -/
@@ -161,7 +163,7 @@ abbrev AbsoluteWeakNormalizationCategory :=
 spectrum morphism to `Spec A` is a universal homeomorphism. -/
 def absoluteWeakNormalizationCandidate : AbsoluteWeakNormalizationCategory A :=
   ⟨CommAlgCat.of A (AbsoluteWeakNormalization A),
-    absoluteWeakNormalization_universalHomeomorphism A⟩
+    AlgebraicGeometry.absoluteWeakNormalization_universalHomeomorphism A⟩
 
 /-- **Stacks 0EUJ.** Every `A`-algebra which is a universal homeomorphism over `A` is a
 filtered colimit of finitely presented such algebras. -/
@@ -170,7 +172,7 @@ lemma ind_absoluteWeakNormalizationObject (C : CommAlgCat.{u} A)
     ObjectProperty.ind.{u} (absoluteWeakNormalizationObject A) C := by
   let e := commAlgCatEquivUnder (CommRingCat.of A)
   obtain ⟨J, hSmall, hFilt, pres, hStages⟩ :=
-    isFilteredColimit_finitePresentation_universalHomeomorphism (algebraMap A C) hC
+    AlgebraicGeometry.isFilteredColimit_finitePresentation_universalHomeomorphism (algebraMap A C) hC
   let _ : SmallCategory J := hSmall
   let _ : IsFiltered J := hFilt
   let U := Under.mk (CommRingCat.ofHom (algebraMap A C))
@@ -180,7 +182,7 @@ lemma ind_absoluteWeakNormalizationObject (C : CommAlgCat.{u} A)
     let Xj := pres.diag.obj j
     let _ : Algebra A Xj.right := Xj.hom.hom.toAlgebra
     change Algebra.FinitePresentation A Xj.right ∧
-      UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Xj.right)).op)
+      AlgebraicGeometry.UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Xj.right)).op)
     exact ⟨RingHom.finitePresentation_algebraMap.mp
       (show (algebraMap A Xj.right).FinitePresentation from (hStages j).1), (hStages j).2⟩
   exact ⟨J, hSmall, hFilt, pres'.ofIso (e.unitIso.app C).symm, hStage'⟩
@@ -251,3 +253,4 @@ def absoluteWeakNormalizationCandidate_isTerminal :
 end Algebra
 
 end
+end Stacks

@@ -55,11 +55,12 @@ of Stacks 08W8 are embedded into `Hom(G, G)`.
   finite-dimensional when `Ext¹(X, G)` is.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.ModuleDeformation
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Abelian
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
@@ -401,7 +402,7 @@ each `μ v` of the first to `μ v` of the second. This is Stacks 06XV. -/
 theorem exists_iso_of_extensionClass_eq {V : FGModuleCat.{v} k} (A A' : CopowerExtension G V)
     (h : A.extensionClass = A'.extensionClass) :
     ∃ φ : A.E ≅ A'.E, φ.hom ≫ A'.p = A.p ∧ ∀ v, A.μ v ≫ φ.hom = A'.μ v := by
-  obtain ⟨φ, h₁, h₂⟩ := ((Ext.extClass_surjective_and_eq_iff_iso_and_baerSum 𝒜 G
+  obtain ⟨φ, h₁, h₂⟩ := ((CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum 𝒜 G
     (copowerObj G V)).2.1 A.E A'.E (copowerDesc G A.μ) A.p _ (copowerDesc G A'.μ) A'.p _
     A.shortExact A'.shortExact).1 h
   refine ⟨φ, h₂, fun v => ?_⟩
@@ -539,3 +540,4 @@ end Coordinates
 end Deformation.ModuleDeformation
 
 end
+end Stacks

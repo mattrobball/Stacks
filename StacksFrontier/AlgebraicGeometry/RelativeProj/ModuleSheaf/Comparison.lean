@@ -103,8 +103,8 @@ def denomMap (y : ProjectiveSpectrum ℬ) :
 /-- The comparison of module fibres: the fraction `m / s` in the localization of `M` at the
 homogeneous prime below `y` goes to the fraction `f m / φ s` in the localization of `N` at `y`. -/
 def fibreMap (y : ProjectiveSpectrum ℬ)
-    (z : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
-    ModuleFiber (M := N) ℬ y :=
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := N) ℬ y :=
   LocalizedModule.liftOn z (fun p ↦ LocalizedModule.mk (f p.1) (denomMap φ hφ y p.2)) (by
     rintro ⟨m, s⟩ ⟨m', s'⟩ ⟨u, hu⟩
     refine LocalizedModule.mk_eq.mpr ⟨denomMap φ hφ y u, ?_⟩
@@ -121,13 +121,13 @@ def fibreMap (y : ProjectiveSpectrum ℬ)
 /-- The fibre comparison preserves zero. -/
 theorem fibreMap_zero (y : ProjectiveSpectrum ℬ) :
     fibreMap φ hφ f y 0 = 0 := by
-  rw [show (0 : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) =
+  rw [show (0 : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) =
       LocalizedModule.mk 0 1 from (LocalizedModule.zero_mk _).symm,
     fibreMap_mk, map_zero, LocalizedModule.zero_mk]
 
 /-- The fibre comparison is additive. -/
 theorem fibreMap_add (y : ProjectiveSpectrum ℬ)
-    (z z' : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    (z z' : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
     fibreMap φ hφ f y (z + z') = fibreMap φ hφ f y z + fibreMap φ hφ f y z' := by
   induction z, z' using LocalizedModule.induction_on₂ with
   | h m m' s s' =>
@@ -141,7 +141,7 @@ theorem fibreMap_add (y : ProjectiveSpectrum ℬ)
 theorem fibreMap_smul (y : ProjectiveSpectrum ℬ)
     (u : Localization
       (ProjectiveSpectrum.comapFun φ hφ y).asHomogeneousIdeal.toIdeal.primeCompl)
-    (z : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
     fibreMap φ hφ f y (u • z) =
       Localization.localRingHom
         (ProjectiveSpectrum.comapFun φ hφ y).asHomogeneousIdeal.toIdeal
@@ -164,7 +164,7 @@ scalar `c` acting over `U` acts, after comparison, as its image under the struct
 theorem fibreMap_val_smul (U : Opens (ProjectiveSpectrum.top 𝒜))
     (c : (ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj.obj (op U))
     (y : U.comap (ProjectiveSpectrum.comap φ hφ))
-    (z : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y.val)) :
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y.val)) :
     fibreMap φ hφ f y.val (HomogeneousLocalization.val
         (c.val (⟨ProjectiveSpectrum.comapFun φ hφ y.val, y.property⟩ : U)) • z) =
       HomogeneousLocalization.val
@@ -182,7 +182,7 @@ fraction family on an open of `Proj 𝒜` is carried to one on any open of `Proj
 it. -/
 def sectionFun (U : Opens (ProjectiveSpectrum.top 𝒜)) (V : Opens (ProjectiveSpectrum.top ℬ))
     (hUV : V.carrier ⊆ ProjectiveSpectrum.comap φ hφ ⁻¹' U.carrier)
-    (a : ∀ x : U, ModuleFiber (M := M) 𝒜 x.val) (y : V) : ModuleFiber (M := N) ℬ y.val :=
+    (a : ∀ x : U, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 x.val) (y : V) : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := N) ℬ y.val :=
   fibreMap φ hφ f y.val (a ⟨ProjectiveSpectrum.comapFun φ hφ y.val, hUV y.property⟩)
 
 omit [SetLike.GradedSMul 𝒜 𝒨] [SetLike.GradedSMul ℬ 𝒩] [AddSubgroupClass μ M] [AddSubgroupClass ν N]
@@ -194,9 +194,9 @@ representative `m / s` with `m ∈ 𝒨 k` and `s ∈ 𝒜 k` goes to `f m / φ 
 theorem locallyModuleFraction_sectionFun (U : Opens (ProjectiveSpectrum.top 𝒜))
     (V : Opens (ProjectiveSpectrum.top ℬ))
     (hUV : V.carrier ⊆ ProjectiveSpectrum.comap φ hφ ⁻¹' U.carrier)
-    (a : ∀ x : U, ModuleFiber (M := M) 𝒜 x.val)
-    (ha : (locallyModuleFraction 𝒜 𝒨).pred a) :
-    (locallyModuleFraction ℬ 𝒩).pred (sectionFun φ hφ f U V hUV a) := by
+    (a : ∀ x : U, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 x.val)
+    (ha : (AlgebraicGeometry.ProjectiveSpectrum.Proj.locallyModuleFraction 𝒜 𝒨).pred a) :
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.locallyModuleFraction ℬ 𝒩).pred (sectionFun φ hφ f U V hUV a) := by
   rintro ⟨p, hpV⟩
   obtain ⟨W, hmemW, iWU, k, m, s, hm, hs, hns, hfrac⟩ :=
     ha ⟨ProjectiveSpectrum.comapFun φ hφ p, hUV hpV⟩
@@ -210,33 +210,33 @@ include hf in
 /-- The comparison on the sections of the associated module sheaves over an open and its
 preimage. -/
 def sectionsMap (U : Opens (ProjectiveSpectrum.top 𝒜)) :
-    moduleSections 𝒜 𝒨 U →
-      moduleSections ℬ 𝒩 (U.comap (ProjectiveSpectrum.comap φ hφ)) :=
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 𝒨 U →
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℬ 𝒩 (U.comap (ProjectiveSpectrum.comap φ hφ)) :=
   fun a ↦ ⟨sectionFun φ hφ f U _ Set.Subset.rfl a.val,
     locallyModuleFraction_sectionFun φ hφ f hf U _ Set.Subset.rfl a.val a.property⟩
 
 omit [DirectSum.Decomposition 𝒨] [DirectSum.Decomposition 𝒩] in
 /-- The value of the comparison of sections at a point. -/
 @[simp] theorem sectionsMap_apply (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a : moduleSections 𝒜 𝒨 U) (y : U.comap (ProjectiveSpectrum.comap φ hφ)) :
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 𝒨 U) (y : U.comap (ProjectiveSpectrum.comap φ hφ)) :
     (sectionsMap φ hφ f hf U a).val y = fibreMap φ hφ f y.val (a.val ⟨_, y.property⟩) := rfl
 
 include hf in
 /-- The comparison morphism `M̃ ⟶ r_* Ñ`, where `r = AlgebraicGeometry.Proj.map φ`. -/
 def pushforwardModuleMap :
-    associatedModuleSheaf 𝒜 𝒨 ⟶
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨 ⟶
       (AlgebraicGeometry.Scheme.Modules.pushforward
-        (AlgebraicGeometry.Proj.map φ hφ)).obj (associatedModuleSheaf ℬ 𝒩) := by
+        (AlgebraicGeometry.Proj.map φ hφ)).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf ℬ 𝒩) := by
   letI : ∀ U, Module
       (((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj U)
-      ((modulePresheaf 𝒜 𝒨).obj U) :=
-    fun U ↦ modulePresheafModule 𝒜 𝒨 U
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.modulePresheaf 𝒜 𝒨).obj U) :=
+    fun U ↦ AlgebraicGeometry.ProjectiveSpectrum.Proj.modulePresheafModule 𝒜 𝒨 U
   letI : ∀ U, Module
       (((ProjectiveSpectrum.Proj.structureSheaf ℬ).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj U)
-      ((modulePresheaf ℬ 𝒩).obj U) :=
-    fun U ↦ modulePresheafModule ℬ 𝒩 U
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.modulePresheaf ℬ 𝒩).obj U) :=
+    fun U ↦ AlgebraicGeometry.ProjectiveSpectrum.Proj.modulePresheafModule ℬ 𝒩 U
   exact
     { val :=
         { app := fun U ↦ ConcreteCategory.ofHom
@@ -256,8 +256,8 @@ morphism adjoint to `Stacks.ProjModuleComparison.pushforwardModuleMap`. -/
 @[ega "II 8.12.4" "special case"]
 def moduleMap :
     (AlgebraicGeometry.Scheme.Modules.pullback
-        (AlgebraicGeometry.Proj.map φ hφ)).obj (associatedModuleSheaf 𝒜 𝒨) ⟶
-      associatedModuleSheaf ℬ 𝒩 :=
+        (AlgebraicGeometry.Proj.map φ hφ)).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨) ⟶
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf ℬ 𝒩 :=
   ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
     (AlgebraicGeometry.Proj.map φ hφ)).homEquiv _ _).symm (pushforwardModuleMap φ hφ f hf)
 

@@ -49,7 +49,8 @@ covering with Stacks 0DBF part (2), `AlgebraicGeometry.exists_standardPHCovering
 -/
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v
 
@@ -168,3 +169,4 @@ public theorem isPHCovering_pullback_of_isAffine {T T' : Scheme.{u}} [IsAffine T
     ⟨⊤, isAffineOpen_top T, by simp⟩
 
 end AlgebraicGeometry
+end Stacks

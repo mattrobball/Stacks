@@ -28,15 +28,17 @@ projection respectively. They are therefore isomorphic under `𝒪_X`.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- On sections, the structure map of the direct-image algebra is the structure map of `f`. -/
 theorem pushforwardAlgebra_algebraMap_eq_structureSharp_app (f : Y ⟶ X)
@@ -92,3 +94,4 @@ theorem unitToUnderlyingModule_comp_pushforwardAlgebraUnderlyingIso (f : Y ⟶ X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

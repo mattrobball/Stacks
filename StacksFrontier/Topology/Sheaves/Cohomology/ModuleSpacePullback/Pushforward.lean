@@ -77,7 +77,7 @@ therefore never flat — it is this route that applies and the flat one that doe
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedPushforwardSections
 
 namespace Stacks.Cohomology.ModulePushforwardDelta
@@ -99,7 +99,7 @@ abbrev sections (Z : RingedSpace.{u, u}) (W : Opens Z.carrier) :
 /-- **Module cohomology over an open of a ringed space, as a cohomological δ-functor.**  Its
 degree-`n` component is the `n`-th right derived functor of sections over that open. -/
 abbrev cohomologyDeltaFunctor (Z : RingedSpace.{u, u}) (W : Opens Z.carrier) :
-    DeltaFunctor (SheafOfModules.{u} (structureSheafRing Z))
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} (structureSheafRing Z))
       (ModuleCat.{u} ((structureSheafRing Z).obj.obj (op W))) :=
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives (sections Z W)
 
@@ -157,9 +157,9 @@ def comparisonIso (n : ℕ) :
   hom := comparison f V n
   inv := (pushforwardDeltaIso f V).hom.app n
   hom_inv_id :=
-    congrArg (fun η => DeltaFunctor.Hom.app η n) (pushforwardDeltaIso f V).inv_hom_id
+    congrArg (fun η => CategoryTheory.DeltaFunctor.Hom.app η n) (pushforwardDeltaIso f V).inv_hom_id
   inv_hom_id :=
-    congrArg (fun η => DeltaFunctor.Hom.app η n) (pushforwardDeltaIso f V).hom_inv_id
+    congrArg (fun η => CategoryTheory.DeltaFunctor.Hom.app η n) (pushforwardDeltaIso f V).hom_inv_id
 
 /-- The comparison map `comparison f V n` is an isomorphism. -/
 instance isIso_comparison (n : ℕ) : IsIso (comparison f V n) :=

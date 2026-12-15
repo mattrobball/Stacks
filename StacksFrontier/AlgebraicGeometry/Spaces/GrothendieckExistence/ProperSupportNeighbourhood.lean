@@ -95,14 +95,16 @@ reduced induced subspace lies over the open and closed subspace produced.
 * [Stacks Project, Tag 0CZF](https://stacks.math.columbia.edu/tag/0CZF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection surjective_limit_π)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection surjective_limit_π)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -110,10 +112,10 @@ attribute [local instance] pointTopology
 
 section Henselian
 
-variable (B : BigFppfSite.{u}) (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
-  (I : Ideal A) (hI : HenselianPair A I) (hT : B.Contains (Spec (.of (A ⧸ I))))
+variable (B : BigFppfSite.{u}) (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+  (I : Ideal A) (hI : HenselianPair A I) (hT : B.Contains (AlgebraicGeometry.Spec (.of (A ⧸ I))))
   (qSite : B.obj hT ⟶ B.obj hA)
-  (hqSite : B.inclusion.map qSite = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+  (hqSite : B.inclusion.map qSite = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
 
 include hI hqSite in
 /-- **The part of a closed set of points proper over a henselian pair.** Let `(A, I)` be a
@@ -128,139 +130,139 @@ subspace `Z` on `T`, with the whole closed fibre of `Z` as the open and closed s
 closed fibre is the inverse image of `Z` in `X₀`, a closed subspace with points `T₀`, hence
 proper over `Spec (A ⧸ I)` by Stacks 0CZC. -/
 theorem exists_isProperOver_split_of_henselianPair
-    {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hsep : IsSeparated B (Spec (.of A)) hA f) (hft : IsFiniteType B (Spec (.of A)) hA f)
-    (T : Set (points B (Spec (.of A)) hA X)) (hTc : IsClosed T)
-    (hf₀ : IsLocallyOfFiniteType B (Spec (.of A)) hA (pullback.snd f
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f) (hft : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (T : Set (points B (AlgebraicGeometry.Spec (.of A)) hA X)) (hTc : IsClosed T)
+    (hf₀ : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA (pullback.snd f
       (yoneda.map (Over.homMk qSite : Over.mk qSite ⟶ Over.mk (𝟙 (B.obj hA))))))
-    (hT₀ : IsProperOver B (Spec (.of A)) hA
-      (isAlgebraicSpace_pullback B (Spec (.of A)) hA f _ hX
-        (isAlgebraicSpace_yoneda B (Spec (.of A)) hA _)
-        (isAlgebraicSpace_yoneda B (Spec (.of A)) hA _))
-      (isAlgebraicSpace_yoneda B (Spec (.of A)) hA _) _ hf₀
-      (pointsMap B (Spec (.of A)) hA _ (pullback.fst _ _) ⁻¹' T)
-      (hTc.preimage (continuous_pointsMap B (Spec (.of A)) hA _))) :
-    ∃ (T₁ : Set (points B (Spec (.of A)) hA X)) (hT₁ : IsClosed T₁), T₁ ⊆ T ∧
+    (hT₀ : IsProperOver B (AlgebraicGeometry.Spec (.of A)) hA
+      (isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hA f _ hX
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA _)
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA _))
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA _) _ hf₀
+      (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ (pullback.fst _ _) ⁻¹' T)
+      (hTc.preimage (continuous_pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _))) :
+    ∃ (T₁ : Set (points B (AlgebraicGeometry.Spec (.of A)) hA X)) (hT₁ : IsClosed T₁), T₁ ⊆ T ∧
       IsClosed (T \ T₁) ∧
-      IsProperOver B (Spec (.of A)) hA hX (isAlgebraicSpace_yoneda B (Spec (.of A)) hA _) f
+      IsProperOver B (AlgebraicGeometry.Spec (.of A)) hA hX (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA _) f
         hft.1 T₁ hT₁ ∧
-      pointsMap B (Spec (.of A)) hA _ (pullback.fst f
+      pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ (pullback.fst f
         (yoneda.map (Over.homMk qSite : Over.mk qSite ⟶ Over.mk (𝟙 (B.obj hA))))) ⁻¹' T₁ =
-        pointsMap B (Spec (.of A)) hA _ (pullback.fst _ _) ⁻¹' T := by
+        pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ (pullback.fst _ _) ⁻¹' T := by
   classical
-  let base : BigFppfOver B (Spec (.of A)) hA := Over.mk (𝟙 (B.obj hA))
-  let qT : (Over.mk qSite : BigFppfOver B (Spec (.of A)) hA) ⟶ base := Over.homMk qSite
+  let base : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA := Over.mk (𝟙 (B.obj hA))
+  let qT : (Over.mk qSite : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) ⟶ base := Over.homMk qSite
   let q := yoneda.map qT
-  have hbase := isAlgebraicSpace_yoneda B (Spec (.of A)) hA base
-  have hTT := isAlgebraicSpace_yoneda B (Spec (.of A)) hA (Over.mk qSite)
-  have hX₀ : IsAlgebraicSpace B (Spec (.of A)) hA (pullback f q) :=
-    isAlgebraicSpace_pullback B (Spec (.of A)) hA f q hX hTT hbase
-  let Z := reducedClosedSubspace B (Spec (.of A)) hA X hX T hTc
-  have hZc : IsClosedSubspace B (Spec (.of A)) hA Z :=
-    isClosedSubspace_reducedClosedSubspace B (Spec (.of A)) hA X hX T hTc
-  have hZr : Set.range (pointsMap B (Spec (.of A)) hA _ Z.ι) = T :=
-    range_pointsMap_ι_reducedClosedSubspace B (Spec (.of A)) hA X hX T hTc
-  have hZinj : Function.Injective (pointsMap B (Spec (.of A)) hA _ Z.ι) :=
-    injective_pointsMap_of_isImmersion B (Spec (.of A)) hA hX Z.ι
-      (isImmersion_of_isClosedImmersion B (Spec (.of A)) hA hZc.2)
-  have hZcm : IsClosedMap (pointsMap B (Spec (.of A)) hA _ Z.ι) :=
-    isClosed_of_universallyClosed B (Spec (.of A)) hA hX Z.ι
-      (universallyClosed_of_isClosedImmersion B (Spec (.of A)) hA hZc.1 hX _ hZc.2)
+  have hbase := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA base
+  have hTT := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (Over.mk qSite)
+  have hX₀ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA (Limits.pullback f q) :=
+    isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hA f q hX hTT hbase
+  let Z := reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T hTc
+  have hZc : IsClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA Z :=
+    isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T hTc
+  have hZr : Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ Z.ι) = T :=
+    range_pointsMap_ι_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T hTc
+  have hZinj : Function.Injective (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ Z.ι) :=
+    injective_pointsMap_of_isImmersion B (AlgebraicGeometry.Spec (.of A)) hA hX Z.ι
+      (isImmersion_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA hZc.2)
+  have hZcm : IsClosedMap (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ Z.ι) :=
+    isClosed_of_universallyClosed B (AlgebraicGeometry.Spec (.of A)) hA hX Z.ι
+      (universallyClosed_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA hZc.1 hX _ hZc.2)
   let g := Z.ι ≫ f
-  have hgsep : IsSeparated B (Spec (.of A)) hA g :=
-    isSeparated_comp B (Spec (.of A)) hA Z.ι f
-      (isSeparated_of_isClosedImmersion B (Spec (.of A)) hA Z.ι hZc.2) hsep
-  have hgft : IsFiniteType B (Spec (.of A)) hA g :=
-    isFiniteType_comp B (Spec (.of A)) hA hZc.1 hX hbase Z.ι f
-      (isFiniteType_of_isClosedImmersion B (Spec (.of A)) hA Z.ι hZc.2) hft
-  have hZ₀ : IsAlgebraicSpace B (Spec (.of A)) hA (pullback g q) :=
-    isAlgebraicSpace_pullback B (Spec (.of A)) hA g q hZc.1 hTT hbase
+  have hgsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA g :=
+    isSeparated_comp B (AlgebraicGeometry.Spec (.of A)) hA Z.ι f
+      (isSeparated_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA Z.ι hZc.2) hsep
+  have hgft : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hA g :=
+    isFiniteType_comp B (AlgebraicGeometry.Spec (.of A)) hA hZc.1 hX hbase Z.ι f
+      (isFiniteType_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA Z.ι hZc.2) hft
+  have hZ₀ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA (Limits.pullback g q) :=
+    isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hA g q hZc.1 hTT hbase
   let P := Z.preimage (pullback.fst f q)
-  have hPc : IsClosedSubspace B (Spec (.of A)) hA P :=
-    isClosedSubspace_preimage B (Spec (.of A)) hA (pullback.fst f q) Z hX hX₀ hZc
-  have hPr : Set.range (pointsMap B (Spec (.of A)) hA _ P.ι) =
-      pointsMap B (Spec (.of A)) hA _ (pullback.fst f q) ⁻¹' T := by
-    rw [range_pointsMap_ι_preimage B (Spec (.of A)) hA hX₀ hX _ Z hZc.1, hZr]
-  have hPp : IsProper B (Spec (.of A)) hA (P.ι ≫ pullback.snd f q) :=
-    isProper_ι_comp_of_isProper_ι_comp B (Spec (.of A)) hA hX₀ hTT _ hf₀ _
-      (hTc.preimage (continuous_pointsMap B (Spec (.of A)) hA _)) _
-      (isClosedSubspace_reducedClosedSubspace B (Spec (.of A)) hA _ hX₀ _ _)
-      (range_pointsMap_ι_reducedClosedSubspace B (Spec (.of A)) hA _ hX₀ _ _) hT₀ P hPc hPr
+  have hPc : IsClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA P :=
+    isClosedSubspace_preimage B (AlgebraicGeometry.Spec (.of A)) hA (pullback.fst f q) Z hX hX₀ hZc
+  have hPr : Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ P.ι) =
+      pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ (pullback.fst f q) ⁻¹' T := by
+    rw [range_pointsMap_ι_preimage B (AlgebraicGeometry.Spec (.of A)) hA hX₀ hX _ Z hZc.1, hZr]
+  have hPp : IsProper B (AlgebraicGeometry.Spec (.of A)) hA (P.ι ≫ pullback.snd f q) :=
+    isProper_ι_comp_of_isProper_ι_comp B (AlgebraicGeometry.Spec (.of A)) hA hX₀ hTT _ hf₀ _
+      (hTc.preimage (continuous_pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _)) _
+      (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA _ hX₀ _ _)
+      (range_pointsMap_ι_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA _ hX₀ _ _) hT₀ P hPc hPr
   have hpaste : IsPullback (P.ι ≫ pullback.snd f q) (Z.fromPreimage (pullback.fst f q)) q g :=
-    IsPullback.paste_horiz (Subfunctor.isPullback_preimage (pullback.fst f q) Z).flip
+    IsPullback.paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage (pullback.fst f q) Z).flip
       (IsPullback.of_hasPullback f q).flip
   let e := hpaste.flip.isoPullback
-  have hYp : IsProper B (Spec (.of A)) hA
-      ((⊤ : Subfunctor (pullback g q)).ι ≫ pullback.snd g q) := by
-    have h : (⊤ : Subfunctor (pullback g q)).ι ≫ pullback.snd g q =
-        (⊤ : Subfunctor (pullback g q)).ι ≫ e.inv ≫ (P.ι ≫ pullback.snd f q) := by
+  have hYp : IsProper B (AlgebraicGeometry.Spec (.of A)) hA
+      ((⊤ : Subfunctor (Limits.pullback g q)).ι ≫ pullback.snd g q) := by
+    have h : (⊤ : Subfunctor (Limits.pullback g q)).ι ≫ pullback.snd g q =
+        (⊤ : Subfunctor (Limits.pullback g q)).ι ≫ e.inv ≫ (P.ι ≫ pullback.snd f q) := by
       rw [← hpaste.flip.isoPullback_hom_snd, Iso.inv_hom_id_assoc]
     rw [h]
-    exact isProper_comp B (Spec (.of A)) hA (isOpenSubspace_top hZ₀).1 hZ₀ hTT _ _
-      (isProper_of_isIso B (Spec (.of A)) hA _)
-      (isProper_comp B (Spec (.of A)) hA hZ₀ hPc.1 hTT _ _
-        (isProper_of_isIso B (Spec (.of A)) hA _) hPp)
+    exact isProper_comp B (AlgebraicGeometry.Spec (.of A)) hA (isOpenSubspace_top hZ₀).1 hZ₀ hTT _ _
+      (isProper_of_isIso B (AlgebraicGeometry.Spec (.of A)) hA _)
+      (isProper_comp B (AlgebraicGeometry.Spec (.of A)) hA hZ₀ hPc.1 hTT _ _
+        (isProper_of_isIso B (AlgebraicGeometry.Spec (.of A)) hA _) hPp)
   obtain ⟨WZ, hWo, hWc, hWp, eW, heW⟩ :=
     exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair A I hI B hA hT qSite hqSite
       Z.toFunctor hZc.1 g hgsep hgft ⊤
-      (isOpenSubspace_top hZ₀) (isClosedSubspace_top_subfunctor B (Spec (.of A)) hA hZ₀) hYp
-  have hWY : ∀ z₀ : points B (Spec (.of A)) hA (pullback g q),
-      pointsMap B (Spec (.of A)) hA _ (pullback.fst g q) z₀ ∈
-        Set.range (pointsMap B (Spec (.of A)) hA _ WZ.ι) := by
+      (isOpenSubspace_top hZ₀) (isClosedSubspace_top_subfunctor B (AlgebraicGeometry.Spec (.of A)) hA hZ₀) hYp
+  have hWY : ∀ z₀ : points B (AlgebraicGeometry.Spec (.of A)) hA (Limits.pullback g q),
+      pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ (pullback.fst g q) z₀ ∈
+        Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ WZ.ι) := by
     intro z₀
-    let t := (pointsHomeomorphOfIso B (Spec (.of A)) hA
-      (asIso (⊤ : Subfunctor (pullback g q)).ι)).symm z₀
-    have ht : pointsMap B (Spec (.of A)) hA _ (⊤ : Subfunctor (pullback g q)).ι t = z₀ :=
-      (pointsHomeomorphOfIso B (Spec (.of A)) hA
-        (asIso (⊤ : Subfunctor (pullback g q)).ι)).apply_symm_apply z₀
-    refine ⟨pointsMap B (Spec (.of A)) hA _
+    let t := (pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (.of A)) hA
+      (asIso (⊤ : Subfunctor (Limits.pullback g q)).ι)).symm z₀
+    have ht : pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ (⊤ : Subfunctor (Limits.pullback g q)).ι t = z₀ :=
+      (pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (.of A)) hA
+        (asIso (⊤ : Subfunctor (Limits.pullback g q)).ι)).apply_symm_apply z₀
+    refine ⟨pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _
       (eW.hom ≫ pullback.fst (WZ.ι ≫ g) q) t, ?_⟩
     rw [← ht, ← pointsMap_comp_apply, ← pointsMap_comp_apply, ← heW, Category.assoc,
       Category.assoc, pullback.lift_fst]
-  let RW := Set.range (pointsMap B (Spec (.of A)) hA _ WZ.ι)
-  have hRWo : IsOpen RW := (openSubspacesOrderIso B (Spec (.of A)) hA _ hZc.1 ⟨WZ, hWo⟩).is_open'
+  let RW := Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ WZ.ι)
+  have hRWo : IsOpen RW := (openSubspacesOrderIso B (AlgebraicGeometry.Spec (.of A)) hA _ hZc.1 ⟨WZ, hWo⟩).is_open'
   have hRWc : IsClosed RW :=
-    isClosed_range_pointsMap_of_isClosedImmersion B (Spec (.of A)) hA hZc.1 WZ.ι hWc.2
-  let T₁ := pointsMap B (Spec (.of A)) hA _ Z.ι '' RW
+    isClosed_range_pointsMap_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA hZc.1 WZ.ι hWc.2
+  let T₁ := pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ Z.ι '' RW
   have hT₁c : IsClosed T₁ := hZcm _ hRWc
   have hT₁T : T₁ ⊆ T := hZr ▸ Set.image_subset_range _ _
   refine ⟨T₁, hT₁c, hT₁T, ?_, ?_, ?_⟩
   · have h := hZcm _ hRWo.isClosed_compl
     rwa [Set.image_compl_eq_range_sdiff_image hZinj, hZr] at h
-  · let R₁ := reducedClosedSubspace B (Spec (.of A)) hA X hX T₁ hT₁c
-    have hR₁ := isAlgebraicSpace_reducedClosedSubspace B (Spec (.of A)) hA X hX T₁ hT₁c
+  · let R₁ := reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T₁ hT₁c
+    have hR₁ := isAlgebraicSpace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T₁ hT₁c
     have hR₁red :=
-      hasEtaleLocalProperty_isReduced_reducedClosedSubspace B (Spec (.of A)) hA X hX T₁ hT₁c
+      hasEtaleLocalProperty_isReduced_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T₁ hT₁c
     obtain ⟨g₁, hg₁⟩ := (exists_lift_reducedClosedSubspace_iff_pointsMap_range_subset B
-      (Spec (.of A)) hA X hX T hTc hR₁ hR₁red R₁.ι).2
+      (AlgebraicGeometry.Spec (.of A)) hA X hX T hTc hR₁ hR₁red R₁.ι).2
         (by rwa [range_pointsMap_ι_reducedClosedSubspace])
-    obtain ⟨v, hv⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset B (Spec (.of A)) hA
+    obtain ⟨v, hv⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset B (AlgebraicGeometry.Spec (.of A)) hA
       hZc.1 hR₁ WZ hWc hR₁red g₁).2 (by
         rintro _ ⟨r, rfl⟩
-        have hr : pointsMap B (Spec (.of A)) hA _ R₁.ι r ∈ T₁ := by
-          rw [← range_pointsMap_ι_reducedClosedSubspace B (Spec (.of A)) hA X hX T₁ hT₁c]
+        have hr : pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ R₁.ι r ∈ T₁ := by
+          rw [← range_pointsMap_ι_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T₁ hT₁c]
           exact ⟨r, rfl⟩
         obtain ⟨z, hz, hze⟩ := hr
         rw [← hg₁, pointsMap_comp_apply] at hze
         exact hZinj hze ▸ hz)
     have hv' : v ≫ (WZ.ι ≫ Z.ι) = R₁.ι := by rw [← Category.assoc, hv, hg₁]
-    have hvp : IsProper B (Spec (.of A)) hA v :=
-      isProper_of_comp_eq_ι_reducedClosedSubspace B (Spec (.of A)) hA X hX hWo.1 T₁ hT₁c
+    have hvp : IsProper B (AlgebraicGeometry.Spec (.of A)) hA v :=
+      isProper_of_comp_eq_ι_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX hWo.1 T₁ hT₁c
         (WZ.ι ≫ Z.ι) inferInstance v hv'
-    change IsProper B (Spec (.of A)) hA (R₁.ι ≫ f)
+    change IsProper B (AlgebraicGeometry.Spec (.of A)) hA (R₁.ι ≫ f)
     rw [← hv', Category.assoc, Category.assoc]
-    exact isProper_comp B (Spec (.of A)) hA hR₁ hWo.1 hbase v (WZ.ι ≫ g) hvp hWp
+    exact isProper_comp B (AlgebraicGeometry.Spec (.of A)) hA hR₁ hWo.1 hbase v (WZ.ι ≫ g) hvp hWp
   · refine Set.Subset.antisymm (Set.preimage_mono hT₁T) fun y hy => ?_
     rw [Set.mem_preimage, ← hZr] at hy
     obtain ⟨z, hz⟩ := hy
-    have hcomp : pointsMap B (Spec (.of A)) hA _ g z =
-        pointsMap B (Spec (.of A)) hA _ q
-          (pointsMap B (Spec (.of A)) hA _ (pullback.snd f q) y) := by
+    have hcomp : pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ g z =
+        pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ q
+          (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ (pullback.snd f q) y) := by
       rw [pointsMap_comp_apply, hz, ← pointsMap_comp_apply, ← pointsMap_comp_apply,
         pullback.condition]
-    obtain ⟨z₀, hz₀, -⟩ := exists_points_of_isPullback B (Spec (.of A)) hA
+    obtain ⟨z₀, hz₀, -⟩ := exists_points_of_isPullback B (AlgebraicGeometry.Spec (.of A)) hA
       (IsPullback.of_hasPullback g q) z _ hcomp
     obtain ⟨w, hw⟩ := hWY z₀
     rw [hz₀] at hw
@@ -278,77 +280,77 @@ set `C̄` splits as `T₁ ⊔ T₂` with `T₁` proper over `Spec A` and `T₂` 
 (`AlgebraicGeometry.Space.exists_isProperOver_split_of_henselianPair`, i.e. Stacks 0CWI);
 the henselian property puts `T₁` inside `W`, and `W' = W ∖ T₂`. -/
 theorem exists_isOpenSubspace_isProperOver_trace_of_henselianPair
-    (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) (I : Ideal A) (hI : HenselianPair A I)
-    (hT : B.Contains (Spec (.of (A ⧸ I)))) (qSite : B.obj hT ⟶ B.obj hA)
-    (hqSite : B.inclusion.map qSite = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
-    {X : (BigFppfOver B (Spec A) hA)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (Spec A) hA X)
+    (A : CommRingCat.{u}) (hA : B.Contains (AlgebraicGeometry.Spec A)) (I : Ideal A) (hI : HenselianPair A I)
+    (hT : B.Contains (AlgebraicGeometry.Spec (.of (A ⧸ I)))) (qSite : B.obj hT ⟶ B.obj hA)
+    (hqSite : B.inclusion.map qSite = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec A) hA)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec A) hA X)
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hsep : IsSeparated B (Spec A) hA f) (hft : IsFiniteType B (Spec A) hA f)
-    (W : Subfunctor X) (hW : IsOpenSubspace B (Spec A) hA W)
-    (hW₀ : Set.range (pointsMap B (Spec A) hA _ (pullback.fst f
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec A) hA f) (hft : IsFiniteType B (AlgebraicGeometry.Spec A) hA f)
+    (W : Subfunctor X) (hW : IsOpenSubspace B (AlgebraicGeometry.Spec A) hA W)
+    (hW₀ : Set.range (pointsMap B (AlgebraicGeometry.Spec A) hA _ (pullback.fst f
       (yoneda.map (Over.homMk qSite : Over.mk qSite ⟶ Over.mk (𝟙 (B.obj hA)))))) ⊆
-        Set.range (pointsMap B (Spec A) hA _ W.ι))
-    (C : Set (points B (Spec A) hA W.toFunctor)) (hC : IsClosed C)
-    (hf₀ : IsLocallyOfFiniteType B (Spec A) hA (pullback.snd f
+        Set.range (pointsMap B (AlgebraicGeometry.Spec A) hA _ W.ι))
+    (C : Set (points B (AlgebraicGeometry.Spec A) hA W.toFunctor)) (hC : IsClosed C)
+    (hf₀ : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec A) hA (pullback.snd f
       (yoneda.map (Over.homMk qSite : Over.mk qSite ⟶ Over.mk (𝟙 (B.obj hA))))))
-    (hC₀ : IsProperOver B (Spec A) hA
-      (isAlgebraicSpace_pullback B (Spec A) hA f _ hX (isAlgebraicSpace_yoneda B (Spec A) hA _)
-        (isAlgebraicSpace_yoneda B (Spec A) hA _))
-      (isAlgebraicSpace_yoneda B (Spec A) hA _) _ hf₀
-      (pointsMap B (Spec A) hA _ (pullback.fst _ _) ⁻¹'
-        closure (pointsMap B (Spec A) hA _ W.ι '' C))
-      (isClosed_closure.preimage (continuous_pointsMap B (Spec A) hA _))) :
-    ∃ (W' : Subfunctor X) (hW' : IsOpenSubspace B (Spec A) hA W') (hle : W' ≤ W),
-      Set.range (pointsMap B (Spec A) hA _ (pullback.fst f
+    (hC₀ : IsProperOver B (AlgebraicGeometry.Spec A) hA
+      (isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec A) hA f _ hX (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec A) hA _)
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec A) hA _))
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec A) hA _) _ hf₀
+      (pointsMap B (AlgebraicGeometry.Spec A) hA _ (pullback.fst _ _) ⁻¹'
+        closure (pointsMap B (AlgebraicGeometry.Spec A) hA _ W.ι '' C))
+      (isClosed_closure.preimage (continuous_pointsMap B (AlgebraicGeometry.Spec A) hA _))) :
+    ∃ (W' : Subfunctor X) (hW' : IsOpenSubspace B (AlgebraicGeometry.Spec A) hA W') (hle : W' ≤ W),
+      Set.range (pointsMap B (AlgebraicGeometry.Spec A) hA _ (pullback.fst f
         (yoneda.map (Over.homMk qSite : Over.mk qSite ⟶ Over.mk (𝟙 (B.obj hA)))))) ⊆
-        Set.range (pointsMap B (Spec A) hA _ W'.ι) ∧
-      ∃ (hlft : IsLocallyOfFiniteType B (Spec A) hA (W'.ι ≫ f))
-        (hC' : IsClosed (pointsMap B (Spec A) hA _ (Subfunctor.homOfLe hle) ⁻¹' C)),
-        IsProperOver B (Spec A) hA hW'.1 (isAlgebraicSpace_yoneda B (Spec A) hA _) (W'.ι ≫ f)
+        Set.range (pointsMap B (AlgebraicGeometry.Spec A) hA _ W'.ι) ∧
+      ∃ (hlft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec A) hA (W'.ι ≫ f))
+        (hC' : IsClosed (pointsMap B (AlgebraicGeometry.Spec A) hA _ (Subfunctor.homOfLe hle) ⁻¹' C)),
+        IsProperOver B (AlgebraicGeometry.Spec A) hA hW'.1 (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec A) hA _) (W'.ι ≫ f)
           hlft _ hC' := by
   obtain ⟨A, _⟩ := A
   classical
-  let base : BigFppfOver B (Spec (.of A)) hA := Over.mk (𝟙 (B.obj hA))
-  let qT : (Over.mk qSite : BigFppfOver B (Spec (.of A)) hA) ⟶ base := Over.homMk qSite
+  let base : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA := Over.mk (𝟙 (B.obj hA))
+  let qT : (Over.mk qSite : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) ⟶ base := Over.homMk qSite
   let q := yoneda.map qT
-  have hbase := isAlgebraicSpace_yoneda B (Spec (.of A)) hA base
-  let e := pointsMap B (Spec (.of A)) hA _ W.ι
-  have he : Topology.IsOpenEmbedding e := isOpenEmbedding_pointsMap_ι B (Spec (.of A)) hA hW
+  have hbase := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA base
+  let e := pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ W.ι
+  have he : Topology.IsOpenEmbedding e := isOpenEmbedding_pointsMap_ι B (AlgebraicGeometry.Spec (.of A)) hA hW
   obtain ⟨T₁, hT₁c, hT₁C, hT₂c, hT₁p, hpre⟩ :=
     exists_isProperOver_split_of_henselianPair B A hA I hI hT qSite hqSite hX f hsep hft
       (closure (e '' C)) isClosed_closure hf₀ hC₀
-  have hfib : ∀ x : points B (Spec (.of A)) hA X,
-      (pointsToScheme B (Spec (.of A)) hA base (pointsMap B (Spec (.of A)) hA _ f x) :
+  have hfib : ∀ x : points B (AlgebraicGeometry.Spec (.of A)) hA X,
+      (pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA base (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ f x) :
         PrimeSpectrum A) ∈
         PrimeSpectrum.zeroLocus (I : Set A) →
-      x ∈ Set.range (pointsMap B (Spec (.of A)) hA _ (pullback.fst f q)) := by
+      x ∈ Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ (pullback.fst f q)) := by
     intro x hz
-    have hrq : Set.range ((BigFppfOver.toScheme B (Spec (.of A)) hA).map qT) =
+    have hrq : Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map qT) =
         PrimeSpectrum.zeroLocus (I : Set A) := by
       change Set.range (B.inclusion.map qSite) = _
       rw [hqSite]
       exact range_spec_map_quotient_mk I
-    obtain ⟨s, hs⟩ : pointsToScheme B (Spec (.of A)) hA base (pointsMap B (Spec (.of A)) hA _ f x) ∈
-        Set.range ((BigFppfOver.toScheme B (Spec (.of A)) hA).map qT) := hrq ▸ hz
-    obtain ⟨t, rfl⟩ := (bijective_pointsToScheme B (Spec (.of A)) hA _).2 s
-    have ht : pointsMap B (Spec (.of A)) hA _ f x = pointsMap B (Spec (.of A)) hA _ q t := by
-      apply (bijective_pointsToScheme B (Spec (.of A)) hA base).1
-      rw [pointsToScheme_pointsMap_yoneda B (Spec (.of A)) hA qT t, hs]
-    obtain ⟨y, hy, -⟩ := exists_points_of_isPullback B (Spec (.of A)) hA
+    obtain ⟨s, hs⟩ : pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA base (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ f x) ∈
+        Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map qT) := hrq ▸ hz
+    obtain ⟨t, rfl⟩ := (bijective_pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA _).2 s
+    have ht : pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ f x = pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ q t := by
+      apply (bijective_pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA base).1
+      rw [pointsToScheme_pointsMap_yoneda B (AlgebraicGeometry.Spec (.of A)) hA qT t, hs]
+    obtain ⟨y, hy, -⟩ := exists_points_of_isPullback B (AlgebraicGeometry.Spec (.of A)) hA
       (IsPullback.of_hasPullback f q) x t ht
     exact ⟨y, hy⟩
   have hT₁W : T₁ ⊆ Set.range e := by
-    let R := reducedClosedSubspace B (Spec (.of A)) hA X hX T₁ hT₁c
-    have hR := isAlgebraicSpace_reducedClosedSubspace B (Spec (.of A)) hA X hX T₁ hT₁c
-    have hRr : Set.range (pointsMap B (Spec (.of A)) hA _ R.ι) = T₁ :=
-      range_pointsMap_ι_reducedClosedSubspace B (Spec (.of A)) hA X hX T₁ hT₁c
-    let fR : points B (Spec (.of A)) hA R.toFunctor → PrimeSpectrum A := fun x =>
-      pointsToScheme B (Spec (.of A)) hA base (pointsMap B (Spec (.of A)) hA _ (R.ι ≫ f) x)
+    let R := reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T₁ hT₁c
+    have hR := isAlgebraicSpace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T₁ hT₁c
+    have hRr : Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ R.ι) = T₁ :=
+      range_pointsMap_ι_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T₁ hT₁c
+    let fR : points B (AlgebraicGeometry.Spec (.of A)) hA R.toFunctor → PrimeSpectrum A := fun x =>
+      pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA base (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ (R.ι ≫ f) x)
     have hfR : IsClosedMap fR :=
-      (schemePointsHomeomorph B (Spec (.of A)) hA base).isClosedMap.comp
-        (isClosed_of_universallyClosed B (Spec (.of A)) hA hbase _ hT₁p.2.2)
+      (schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of A)) hA base).isClosedMap.comp
+        (isClosed_of_universallyClosed B (AlgebraicGeometry.Spec (.of A)) hA hbase _ hT₁p.2.2)
     have hsub := subset_of_isClosed_of_forall_mem_zeroLocus I hI fR hfR isClosed_univ
-      ((he.isOpenMap.isOpen_range).preimage (continuous_pointsMap B (Spec (.of A)) hA R.ι)) (by
+      ((he.isOpenMap.isOpen_range).preimage (continuous_pointsMap B (AlgebraicGeometry.Spec (.of A)) hA R.ι)) (by
         intro x hz _
         simp only [fR, pointsMap_comp_apply] at hz
         obtain ⟨y, hy⟩ := hfib _ hz
@@ -357,69 +359,69 @@ theorem exists_isOpenSubspace_isProperOver_trace_of_henselianPair
     rintro _ ⟨x, rfl⟩
     exact hsub (Set.mem_univ x)
   let T₂ := closure (e '' C) \ T₁
-  let W' := openSubspaceOfPoints B (Spec (.of A)) hA X (Set.range e \ T₂)
-  have hW'o : IsOpenSubspace B (Spec (.of A)) hA W' :=
-    isOpenSubspace_openSubspaceOfPoints B (Spec (.of A)) hA hX _ (he.isOpen_range.sdiff hT₂c)
-  have hW'r : Set.range (pointsMap B (Spec (.of A)) hA _ W'.ι) = Set.range e \ T₂ :=
-    range_pointsMap_ι_openSubspaceOfPoints B (Spec (.of A)) hA _
+  let W' := openSubspaceOfPoints B (AlgebraicGeometry.Spec (.of A)) hA X (Set.range e \ T₂)
+  have hW'o : IsOpenSubspace B (AlgebraicGeometry.Spec (.of A)) hA W' :=
+    isOpenSubspace_openSubspaceOfPoints B (AlgebraicGeometry.Spec (.of A)) hA hX _ (he.isOpen_range.sdiff hT₂c)
+  have hW'r : Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ W'.ι) = Set.range e \ T₂ :=
+    range_pointsMap_ι_openSubspaceOfPoints B (AlgebraicGeometry.Spec (.of A)) hA _
   have hle : W' ≤ W :=
-    le_of_range_pointsMap_ι_subset B (Spec (.of A)) hA hW (hW'r ▸ Set.sdiff_subset)
+    le_of_range_pointsMap_ι_subset B (AlgebraicGeometry.Spec (.of A)) hA hW (hW'r ▸ Set.sdiff_subset)
   let k := Subfunctor.homOfLe hle
   have hk : k ≫ W.ι = W'.ι := Subfunctor.homOfLe_ι hle
-  let C' := pointsMap B (Spec (.of A)) hA _ k ⁻¹' C
-  have hC'c : IsClosed C' := hC.preimage (continuous_pointsMap B (Spec (.of A)) hA k)
-  have hW'ι : ∀ x, pointsMap B (Spec (.of A)) hA _ W'.ι x =
-      e (pointsMap B (Spec (.of A)) hA _ k x) := fun x => by rw [← hk, pointsMap_comp_apply]
-  have himage : pointsMap B (Spec (.of A)) hA _ W'.ι '' C' = T₁ := by
+  let C' := pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ k ⁻¹' C
+  have hC'c : IsClosed C' := hC.preimage (continuous_pointsMap B (AlgebraicGeometry.Spec (.of A)) hA k)
+  have hW'ι : ∀ x, pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ W'.ι x =
+      e (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ k x) := fun x => by rw [← hk, pointsMap_comp_apply]
+  have himage : pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ W'.ι '' C' = T₁ := by
     ext t
     constructor
     · rintro ⟨x, hx, rfl⟩
-      have h1 : pointsMap B (Spec (.of A)) hA _ W'.ι x ∈ Set.range e \ T₂ := hW'r ▸ ⟨x, rfl⟩
+      have h1 : pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ W'.ι x ∈ Set.range e \ T₂ := hW'r ▸ ⟨x, rfl⟩
       by_contra hn
       refine h1.2 ⟨?_, hn⟩
       rw [hW'ι]
       exact subset_closure ⟨_, hx, rfl⟩
     · intro ht
-      obtain ⟨x, rfl⟩ : t ∈ Set.range (pointsMap B (Spec (.of A)) hA _ W'.ι) := by
+      obtain ⟨x, rfl⟩ : t ∈ Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ W'.ι) := by
         rw [hW'r]
         exact ⟨hT₁W ht, fun h => h.2 ht⟩
       refine ⟨x, ?_, rfl⟩
       have hcl := hT₁C ht
       rw [hW'ι] at hcl
-      change pointsMap B (Spec (.of A)) hA _ k x ∈ C
+      change pointsMap B (AlgebraicGeometry.Spec (.of A)) hA _ k x ∈ C
       rwa [← hC.closure_eq, he.isEmbedding.closure_eq_preimage_closure_image]
-  refine ⟨W', hW'o, hle, ?_, isLocallyOfFiniteType_comp B (Spec (.of A)) hA hW'o.1 hX hbase W'.ι f
-    (isLocallyOfFiniteType_of_isEtale' B (Spec (.of A)) hA _
-      (isEtale_of_isOpenImmersion B (Spec (.of A)) hA hW'o.2)) hft.1, hC'c, ?_⟩
+  refine ⟨W', hW'o, hle, ?_, isLocallyOfFiniteType_comp B (AlgebraicGeometry.Spec (.of A)) hA hW'o.1 hX hbase W'.ι f
+    (isLocallyOfFiniteType_of_isEtale' B (AlgebraicGeometry.Spec (.of A)) hA _
+      (isEtale_of_isOpenImmersion B (AlgebraicGeometry.Spec (.of A)) hA hW'o.2)) hft.1, hC'c, ?_⟩
   · rintro _ ⟨y, rfl⟩
     rw [hW'r]
     exact ⟨hW₀ ⟨y, rfl⟩, fun h => h.2 ((Set.ext_iff.mp hpre y).2 h.1)⟩
-  · let R := reducedClosedSubspace B (Spec (.of A)) hA X hX T₁ hT₁c
-    have hR := isAlgebraicSpace_reducedClosedSubspace B (Spec (.of A)) hA X hX T₁ hT₁c
-    let R' := reducedClosedSubspace B (Spec (.of A)) hA W'.toFunctor hW'o.1 C' hC'c
+  · let R := reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T₁ hT₁c
+    have hR := isAlgebraicSpace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA X hX T₁ hT₁c
+    let R' := reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA W'.toFunctor hW'o.1 C' hC'c
     have hR' :=
-      isAlgebraicSpace_reducedClosedSubspace B (Spec (.of A)) hA W'.toFunctor hW'o.1 C' hC'c
+      isAlgebraicSpace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA W'.toFunctor hW'o.1 C' hC'c
     obtain ⟨v, hv⟩ := (exists_lift_reducedClosedSubspace_iff_pointsMap_range_subset B
-      (Spec (.of A)) hA
-      X hX T₁ hT₁c hR' (hasEtaleLocalProperty_isReduced_reducedClosedSubspace B (Spec (.of A)) hA
+      (AlgebraicGeometry.Spec (.of A)) hA
+      X hX T₁ hT₁c hR' (hasEtaleLocalProperty_isReduced_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA
         W'.toFunctor hW'o.1 C' hC'c) (R'.ι ≫ W'.ι)).2 (by
         rw [pointsMap_comp, Set.range_comp, range_pointsMap_ι_reducedClosedSubspace, himage])
     have hRle : Subfunctor.range R.ι ≤ W' := by
       have h := range_le_openSubspaceOfPoints_range_pointsMap R.ι
       rw [range_pointsMap_ι_reducedClosedSubspace] at h
-      refine h.trans (openSubspaceOfPoints_mono B (Spec (.of A)) hA fun t ht => ?_)
+      refine h.trans (openSubspaceOfPoints_mono B (AlgebraicGeometry.Spec (.of A)) hA fun t ht => ?_)
       exact ⟨hT₁W ht, fun h => h.2 ht⟩
     let u := Subfunctor.lift R.ι hRle
     have hu : u ≫ W'.ι = R.ι := Subfunctor.lift_ι _ _
     have : Mono u := mono_of_mono_fac hu
     have hvu : v ≫ u = R'.ι := by
       rw [← cancel_mono W'.ι, Category.assoc, hu, hv]
-    have hvp : IsProper B (Spec (.of A)) hA v :=
-      isProper_of_comp_eq_ι_reducedClosedSubspace B (Spec (.of A)) hA W'.toFunctor hW'o.1 hR C' hC'c
+    have hvp : IsProper B (AlgebraicGeometry.Spec (.of A)) hA v :=
+      isProper_of_comp_eq_ι_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of A)) hA W'.toFunctor hW'o.1 hR C' hC'c
         u inferInstance v hvu
-    change IsProper B (Spec (.of A)) hA (R'.ι ≫ W'.ι ≫ f)
+    change IsProper B (AlgebraicGeometry.Spec (.of A)) hA (R'.ι ≫ W'.ι ≫ f)
     rw [← Category.assoc, ← hv, Category.assoc]
-    exact isProper_comp B (Spec (.of A)) hA hR' hR hbase v (R.ι ≫ f) hvp hT₁p
+    exact isProper_comp B (AlgebraicGeometry.Spec (.of A)) hA hR' hR hbase v (R.ι ≫ f) hvp hT₁p
 
 
 end Henselian
@@ -427,7 +429,7 @@ end Henselian
 /-! ### Situation 0CX4 -/
 
 /-- Properness over the base of a closed set of points only depends on the set. -/
-private theorem isProperOver_of_eq {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+private theorem isProperOver_of_eq {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     {hY : IsAlgebraicSpace B S hS Y} {f : X ⟶ Y} {hf : IsLocallyOfFiniteType B S hS f}
     {T T' : Set (points B S hS X)} (h : T = T') {hT : IsClosed T} {hT' : IsClosed T'}
@@ -461,17 +463,17 @@ def stageQuotientEquiv (n : ℕ) :
 
 /-- `Spec (A ⧸ Iₙ) ≅ Spec Aₙ`. -/
 def stageQuotientSpecIso (n : ℕ) :
-    Spec (CommRingCat.of ((limit D.system : CommRingCat.{u}) ⧸ D.stageIdeal n)) ≅
+    AlgebraicGeometry.Spec (CommRingCat.of ((limit D.system : CommRingCat.{u}) ⧸ D.stageIdeal n)) ≅
       baseAt D.system n :=
-  Scheme.Spec.mapIso (D.stageQuotientEquiv n).toCommRingCatIso.symm.op
+  AlgebraicGeometry.Scheme.Spec.mapIso (D.stageQuotientEquiv n).toCommRingCatIso.symm.op
 
 /-- The isomorphism `Spec (A ⧸ Iₙ) ≅ Spec Aₙ` followed by the projection `Spec Aₙ ⟶ Spec A` is
 the closed immersion `Spec (A ⧸ Iₙ) ⟶ Spec A`. -/
 lemma stageQuotientSpecIso_hom_comp (n : ℕ) :
     (D.stageQuotientSpecIso n).hom ≫ baseProjection D.system n =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (D.stageIdeal n))) := by
-  change Spec.map _ ≫ Spec.map _ = _
-  rw [← Spec.map_comp]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (D.stageIdeal n))) := by
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = _
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext a
   change (D.stageQuotientEquiv n).symm ((limit.π D.system (op n)).hom a) = _
@@ -480,13 +482,13 @@ lemma stageQuotientSpecIso_hom_comp (n : ℕ) :
 
 /-- `Spec (A ⧸ Iₙ)` lies in the site, being isomorphic to `Spec Aₙ`. -/
 theorem contains_stageQuotient (n : ℕ) :
-    D.B.Contains (Spec (CommRingCat.of ((limit D.system : CommRingCat.{u}) ⧸ D.stageIdeal n))) :=
+    D.B.Contains (AlgebraicGeometry.Spec (CommRingCat.of ((limit D.system : CommRingCat.{u}) ⧸ D.stageIdeal n))) :=
   lt_of_eq_of_lt (Scheme.size_congr (D.stageQuotientSpecIso n)) (D.containsBaseAt n)
 
 /-- The closed immersion `Spec (A ⧸ Iₙ) ⟶ Spec A` as a morphism of the site. -/
 def stageQuotientSite (n : ℕ) :
     D.B.obj (D.contains_stageQuotient n) ⟶ D.B.obj D.containsLimitBase :=
-  ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (D.stageIdeal n))))
+  ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (D.stageIdeal n))))
 
 /-- `Spec (A ⧸ Iₙ)` and `Spec Aₙ` are isomorphic objects over `Spec A`. -/
 def stageQuotientOverIso (n : ℕ) :
@@ -540,7 +542,7 @@ lemma stageQuotientBaseMap_comp (n : ℕ) :
 /-- The closed fibre `X ×_{Spec A} Spec (A ⧸ Iₙ)` of the henselian statement is the stage `Xₙ`:
 the comparison morphism to `Xₙ = Spec Aₙ ×_{Spec A} X`, over `Spec (A ⧸ Iₙ) ≅ Spec Aₙ`. -/
 def stageQuotientFibreComparison (n : ℕ) :
-    pullback D.X.hom.hom (D.stageQuotientFibreMap n) ⟶ (D.stage n).obj :=
+    Limits.pullback D.X.hom.hom (D.stageQuotientFibreMap n) ⟶ (D.stage n).obj :=
   pullback.lift (pullback.snd D.X.hom.hom (D.stageQuotientFibreMap n) ≫
       D.stageQuotientBaseMap n) (pullback.fst D.X.hom.hom (D.stageQuotientFibreMap n))
     (by rw [Category.assoc, D.stageQuotientBaseMap_comp n, ← pullback.condition])
@@ -607,9 +609,9 @@ theorem exists_isOpenSubspace_isProperOver_of_preimage_eq_support (n : ℕ)
   have he : Topology.IsOpenEmbedding e := isOpenEmbedding_pointsMap_ι _ _ _ hW
   have hsq := D.isPullback_stageQuotientFibreComparison n
   have hY' : IsAlgebraicSpace B D.S hA (yoneda.obj Q) := isAlgebraicSpace_yoneda _ _ _ Q
-  have hX₀ : IsAlgebraicSpace B D.S hA (pullback f q) :=
+  have hX₀ : IsAlgebraicSpace B D.S hA (Limits.pullback f q) :=
     isAlgebraicSpace_pullback _ _ _ f q D.X.left.property hY' (isAlgebraicSpace_yoneda _ _ _ _)
-  let X₀ : AlgebraicSpaces B D.S hA := ⟨pullback f q, hX₀⟩
+  let X₀ : AlgebraicSpaces B D.S hA := ⟨Limits.pullback f q, hX₀⟩
   let Y' : AlgebraicSpaces B D.S hA := ⟨yoneda.obj Q, hY'⟩
   have hsqA : IsPullback (ObjectProperty.homMk g' : X₀ ⟶ _)
       (ObjectProperty.homMk (pullback.snd f q) : X₀ ⟶ Y') (D.stageToBase n)
@@ -672,7 +674,7 @@ theorem preimage_image_supportOfSheaf_eq_support (n : ℕ) (W : Subfunctor D.X.l
     (k : D.stage n ⟶ (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces D.B D.S D.containsLimitBase))
     (hk : k.hom ≫ W.ι = (D.closedImmersion n).hom)
     (F : Modules.{u, u} D.B D.S D.containsLimitBase W.toFunctor hW.1)
-    (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (eF : (modulePullback D.B D.S D.containsLimitBase k).obj F ≅ D.F n) :
     pointsMap D.B D.S D.containsLimitBase _ (D.closedImmersion n).hom ⁻¹'
         (pointsMap D.B D.S D.containsLimitBase _ W.ι ''
@@ -700,7 +702,7 @@ theorem exists_isOpenSubspace_hasProperSupport (n : ℕ) (W : Subfunctor D.X.lef
     (k : D.stage n ⟶ (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces D.B D.S D.containsLimitBase))
     (hk : k.hom ≫ W.ι = (D.closedImmersion n).hom)
     (F : Modules.{u, u} D.B D.S D.containsLimitBase W.toFunctor hW.1)
-    (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (eF : (modulePullback D.B D.S D.containsLimitBase k).obj F ≅ D.F n) :
     ∃ (W' : Subfunctor D.X.left.obj) (hW' : IsOpenSubspace D.B D.S D.containsLimitBase W')
       (hle : W' ≤ W),
@@ -741,3 +743,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

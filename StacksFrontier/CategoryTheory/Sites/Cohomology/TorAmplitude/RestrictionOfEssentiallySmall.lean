@@ -118,7 +118,7 @@ open Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall (extension restrict
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -146,14 +146,14 @@ local instance preservesFiniteColimits_restriction (U : X.C) :
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O) (ComplexShape.up ℤ)]
   [∀ U : X.C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
 
@@ -195,18 +195,18 @@ variable (V W : X.C)
 It is an exact functor `Mod(O|_W) ⥤ Mod(O|_V)`, and it is the functor the reflection of zero
 objects by extension by zero is read through. -/
 abbrev extensionThenRestriction :
-    RingedSite.Modules.{max c u, u, u} (X.over W) ⥤
-      RingedSite.Modules.{max c u, u, u} (X.over V) :=
+    AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over W) ⥤
+      AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over V) :=
   extension X W ⋙ restriction X V
 
 
 /-! ### The restriction to the slice over `V` of `j_{W!}Tot(P|_W ⊗ G[0])` -/
 
 open Stacks.SheafOfModules.Tensor (tensorComplex tensorComplexFlipIso)
-open AlgebraicGeometry.RingedSite (tensorComplexOverIso)
+open _root_.Stacks.AlgebraicGeometry.RingedSite (tensorComplexOverIso)
 open Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall (tensorComplexExtensionIso)
 
-variable (P : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ)
+variable (P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ)
 
 /-- `Tot(P|_W ⊗_{O|_W} G[0])`, the total complex whose homology sheaves measure the Tor
 amplitude of the restriction of `Q(P)` to the slice over `W` against the module `G`. -/
@@ -247,13 +247,13 @@ def sliceTotalExtensionRestrictionIso (G : SliceModules X W) :
 
 /-! ### The derived tensor product on a slice, computed by a K-flat representative -/
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X)]
   [hSliceDerived : ∀ U : X.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{max c u, u, u} (X.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 /-- The derived category of the modules on a slice, at the spelling `X.O.over U`. -/
 local instance sliceHasDerivedCategory (U : X.C) :
@@ -269,11 +269,11 @@ def derivedTensorSliceTotalIso (U : X.C)
     (hP : Stacks.SheafOfModules.IsKFlat X.O P) (G : SliceModules X U) :
     (TU.tensor.obj (DerivedCategory.Q.obj ((restrictionComplex X U).obj P))).obj
         ((DerivedCategory.singleFunctor
-          (RingedSite.Modules.{max c u, u, u} (X.over U)) 0).obj G) ≅
+          (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) 0).obj G) ≅
       DerivedCategory.Q.obj (sliceTotal X U P G) :=
   (TU.tensor.obj (DerivedCategory.Q.obj ((restrictionComplex X U).obj P))).mapIso
       ((DerivedCategory.singleFunctorIsoCompQ
-        (RingedSite.Modules.{max c u, u, u} (X.over U)) 0).app G) ≪≫
+        (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) 0).app G) ≪≫
     TU.comparisonLeft ((restrictionComplex X U).obj P)
       ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)
       (Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall.kFlat_restrictionComplex X U P hP)
@@ -281,17 +281,17 @@ def derivedTensorSliceTotalIso (U : X.C)
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O) (ComplexShape.up ℤ)]
   [∀ U : X.C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{max c u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (X.over U).O) (ComplexShape.up ℤ)]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} X)] hSliceDerived in
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X)] hSliceDerived in
 /-- **The vanishing of a homology sheaf descends from the slice over `V` to the slice over
 `W`.** If the `i`-th homology of `j_{W!}Z|_V` vanishes, so does the `i`-th homology of `Z`.
 
@@ -300,16 +300,16 @@ the homology of a complex; the vanishing of `j_{W!}(H^i Z)|_V` then reflects dow
 `Stacks.Sites.ExtensionByZero.OfEssentiallySmall.isZero_of_isZero_over_extensionByZero`, the
 unit of the extension-by-zero adjunction being a monomorphism. -/
 theorem isZero_homology_of_isZero_homology_extensionRestriction
-    (p : W ⟶ V) (Z : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over W)) ℤ) (i : ℤ)
+    (p : W ⟶ V) (Z : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over W)) ℤ) (i : ℤ)
     (h : IsZero ((HomologicalComplex.homologyFunctor
-      (RingedSite.Modules.{max c u, u, u} (X.over V)) (ComplexShape.up ℤ) i).obj
+      (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over V)) (ComplexShape.up ℤ) i).obj
         (((extensionThenRestriction X V W).mapHomologicalComplex (ComplexShape.up ℤ)).obj Z))) :
     IsZero ((HomologicalComplex.homologyFunctor
-      (RingedSite.Modules.{max c u, u, u} (X.over W)) (ComplexShape.up ℤ) i).obj Z) := by
+      (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over W)) (ComplexShape.up ℤ) i).obj Z) := by
   refine Stacks.Sites.ExtensionByZero.OfEssentiallySmall.isZero_of_isZero_over_extensionByZero
     (J := X.J) (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (p := p)
     ((HomologicalComplex.homologyFunctor
-      (RingedSite.Modules.{max c u, u, u} (X.over W)) (ComplexShape.up ℤ) i).obj Z) ?_
+      (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over W)) (ComplexShape.up ℤ) i).obj Z) ?_
   exact h.of_iso ((StacksDraft.PseudoCoherence.mapHomologicalComplexCompHomologyFunctorIso
     (extensionThenRestriction X V W) i).app Z).symm
 
@@ -318,23 +318,23 @@ theorem isZero_homology_of_isZero_homology_extensionRestriction
 
 /-- Every derived object `E` is represented by a K-flat complex `P` on `C`, whose restriction to
 each slice represents the restriction of `E`. -/
-private theorem exists_kFlat_iso_restriction (X : RingedSite.{c, u, u})
+private theorem exists_kFlat_iso_restriction (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} X)]
-    [∀ U : X.C, HasDerivedCategory.{d} (RingedSite.Modules.{max c u, u, u} (X.over U))]
-    (E : RingedSite.DerivedModules.{c, u, u, d} X) :
-    ∃ (P : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ)
+    [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X)]
+    [∀ U : X.C, HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U))]
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) :
+    ∃ (P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ)
       (_ : Stacks.SheafOfModules.IsKFlat X.O P) (_ : DerivedCategory.Q.obj P ≅ E),
-      ∀ U : X.C, Nonempty ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj E ≅
+      ∀ U : X.C, Nonempty ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj E ≅
         DerivedCategory.Q.obj ((restrictionComplex X U).obj P)) := by
   obtain ⟨P, pr, hP, hqi⟩ := Stacks.SheafOfModules.KFlatResolution.exists_kFlat_quasiIso_ofSize
     X.O (DerivedCategory.Q.objPreimage E)
   have _ := hqi
   have eP : DerivedCategory.Q.obj P ≅ E :=
     asIso (DerivedCategory.Q.map pr) ≪≫ DerivedCategory.Q.objObjPreimageIso E
-  exact ⟨P, hP, eP, fun U => ⟨(RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso eP.symm ≪≫
+  exact ⟨P, hP, eP, fun U => ⟨(AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso eP.symm ≪≫
     (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O) U).mapDerivedCategoryFactors.app P⟩⟩
 
@@ -343,13 +343,13 @@ is the `i`-th homology sheaf of the ordinary total complex `Tot(P|_U ⊗ G[0])`.
 def torTestIso (U : X.C) (TU : DerivedTensorProduct.{max c u, u, u, d} (X.over U))
     (hP : Stacks.SheafOfModules.IsKFlat X.O P) (G : SliceModules X U) (i : ℤ) :
     (DerivedCategory.homologyFunctor
-          (RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
+          (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
         ((TU.tensor.obj (DerivedCategory.Q.obj ((restrictionComplex X U).obj P))).obj
           ((DerivedCategory.singleFunctor
-            (RingedSite.Modules.{max c u, u, u} (X.over U)) 0).obj G)) ≅
+            (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) 0).obj G)) ≅
       (HomologicalComplex.homologyFunctor (SliceModules X U) (ComplexShape.up ℤ) i).obj
         (sliceTotal X U P G) :=
-  (DerivedCategory.homologyFunctor (RingedSite.Modules.{max c u, u, u} (X.over U)) i).mapIso
+  (DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) i).mapIso
       (derivedTensorSliceTotalIso X P U TU hP G) ≪≫
     (DerivedCategory.homologyFunctorFactors (SliceModules X U) i).app (sliceTotal X U P G)
 
@@ -419,14 +419,14 @@ and `HomologicalComplex.singleMapHomologicalComplex`, the restriction of a modul
 degree zero being the restricted module placed in degree zero. -/
 def restrictDerivedTensorSliceTotalIso (U : X.C)
     (T : DerivedTensorProduct.{c, u, u, d} X)
-    (hP : Stacks.SheafOfModules.IsKFlat X.O P) (G : RingedSite.Modules.{c, u, u} X) :
-    (RingedSite.derivedRestriction.{c, u, u, d} X U).obj
+    (hP : Stacks.SheafOfModules.IsKFlat X.O P) (G : AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) :
+    (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj
         ((T.tensor.obj (DerivedCategory.Q.obj P)).obj
-          ((DerivedCategory.singleFunctor (RingedSite.Modules.{c, u, u} X) 0).obj G)) ≅
+          ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) 0).obj G)) ≅
       DerivedCategory.Q.obj (sliceTotal X U P ((restriction X U).obj G)) :=
-  (RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso
+  (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso
       ((T.tensor.obj (DerivedCategory.Q.obj P)).mapIso
-          ((DerivedCategory.singleFunctorIsoCompQ (RingedSite.Modules.{c, u, u} X) 0).app G) ≪≫
+          ((DerivedCategory.singleFunctorIsoCompQ (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) 0).app G) ≪≫
         T.comparisonLeft P ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G) hP) ≪≫
     (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O) U).mapDerivedCategoryFactors.app
@@ -444,15 +444,15 @@ K-flat complex of `O`-modules, is the `i`-th homology sheaf of the ordinary tota
 `Tot(P|_U ⊗ (G|_U)[0])` — the same complex `torTestIso` computes the slice-formed derived tensor
 product by. -/
 def restrictTorTestIso (U : X.C) (T : DerivedTensorProduct.{c, u, u, d} X)
-    (hP : Stacks.SheafOfModules.IsKFlat X.O P) (G : RingedSite.Modules.{c, u, u} X) (i : ℤ) :
+    (hP : Stacks.SheafOfModules.IsKFlat X.O P) (G : AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) (i : ℤ) :
     (DerivedCategory.homologyFunctor
-          (RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
-        ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj
+          (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
+        ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj
           ((T.tensor.obj (DerivedCategory.Q.obj P)).obj
-            ((DerivedCategory.singleFunctor (RingedSite.Modules.{c, u, u} X) 0).obj G))) ≅
+            ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) 0).obj G))) ≅
       (HomologicalComplex.homologyFunctor (SliceModules X U) (ComplexShape.up ℤ) i).obj
         (sliceTotal X U P ((restriction X U).obj G)) :=
-  (DerivedCategory.homologyFunctor (RingedSite.Modules.{max c u, u, u} (X.over U)) i).mapIso
+  (DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) i).mapIso
       (restrictDerivedTensorSliceTotalIso X P U T hP G) ≪≫
     (DerivedCategory.homologyFunctorFactors (SliceModules X U) i).app
       (sliceTotal X U P ((restriction X U).obj G))
@@ -476,19 +476,19 @@ available for them. -/
 theorem isZero_homology_derivedRestriction_tensorModule (U : X.C)
     (T : DerivedTensorProduct.{c, u, u, d} X)
     (TU : DerivedTensorProduct.{max c u, u, u, d} (X.over U))
-    (E : RingedSite.DerivedModules.{c, u, u, d} X) (a b : ℤ)
-    (hamp : HasTorAmplitude TU ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj E) a b)
-    (G : RingedSite.Modules.{c, u, u} X) (i : ℤ) (hi : i ∉ Set.Icc a b) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) (a b : ℤ)
+    (hamp : HasTorAmplitude TU ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj E) a b)
+    (G : AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) (i : ℤ) (hi : i ∉ Set.Icc a b) :
     IsZero ((DerivedCategory.homologyFunctor
-        (RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
-      ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj
+        (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) i).obj
+      ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj
         ((T.tensor.obj E).obj
-          ((DerivedCategory.singleFunctor (RingedSite.Modules.{c, u, u} X) 0).obj G)))) := by
+          ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) 0).obj G)))) := by
   obtain ⟨A, hA, eA, eR⟩ := exists_kFlat_iso_restriction X E
   obtain ⟨eR⟩ := eR U
   refine IsZero.of_iso ?_
     ((DerivedCategory.homologyFunctor _ i).mapIso
-        ((RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso
+        ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso
           ((T.tensor.mapIso eA.symm).app _)) ≪≫
       restrictTorTestIso X A U T hA G i)
   exact (hamp ((restriction X U).obj G) i hi).of_iso

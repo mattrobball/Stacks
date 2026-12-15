@@ -38,6 +38,7 @@ may live in `ModuleCat.{v} k` for any `v`, as it does for the cohomology of a sh
 whose objects lie in a larger universe than its sections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,6 +46,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {k : Type u} [Field k]
 
@@ -142,3 +144,4 @@ theorem homologyEulerChar_eq_eulerChar_of_rel (σ : ι ≃ ι) (hσ : ∀ i, c.R
 end HomologicalComplex
 
 end
+end Stacks

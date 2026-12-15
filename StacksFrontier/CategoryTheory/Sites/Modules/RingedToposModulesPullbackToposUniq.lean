@@ -35,7 +35,7 @@ universe w w' v u v' u'
 
 namespace Stacks.Sheaves.RingedToposModules
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -74,7 +74,7 @@ end Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.RingedSite
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} (f : Stacks.AlgebraicGeometry.RingedSite.Hom X Y)
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The comparison of the two pullbacks of modules is the comparison of left adjoints.** The
@@ -83,18 +83,18 @@ equation of the pullbacks along `f.ringedToposHom.toModulesHom` and
 `AlgebraicGeometry.RingedSite.Hom.pullbackModulesToposIso`, is the comparison of the left
 adjoints of the adjunction of Stacks 03D7 for `f.ringedToposHom`, transported along
 `AlgebraicGeometry.RingedSite.Hom.pushforwardToposIso`, and of the site-presented morphism. -/
-theorem Hom.eqToIso_trans_pullbackModulesToposIso :
-    eqToIso (RingedToposHom.pullbackModules_eq_pullbackModules_toRingedToposModulesHom
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.eqToIso_trans_pullbackModulesToposIso :
+    eqToIso (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_eq_pullbackModules_toRingedToposModulesHom
         f.ringedToposHom) ≪≫ f.pullbackModulesToposIso =
       Adjunction.leftAdjointUniq
-        ((RingedToposHom.pullbackAdjPushforwardModules f.ringedToposHom).ofNatIsoRight
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f.ringedToposHom).ofNatIsoRight
           f.pushforwardToposIso)
         f.toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos :=
   Stacks.Sheaves.RingedToposModules.eqToIso_trans_leftAdjointUniq_ofNatIsoRight
-    (RingedToposHom.toModulesHom_eq_toRingedToposModulesHom f.ringedToposHom)
+    (Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom_eq_toRingedToposModulesHom f.ringedToposHom)
     f.ringedToposHom.toModulesPushforwardIso f.ringedToposHom.pushforwardModulesIso
     f.pushforwardToposIso f.toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
-    (RingedToposHom.pushforwardModulesIso_hom_app_comp_eqToHom f.ringedToposHom)
+    (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesIso_hom_app_comp_eqToHom f.ringedToposHom)
 
 end AlgebraicGeometry.RingedSite
 

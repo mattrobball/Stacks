@@ -168,13 +168,13 @@ private theorem etale_and_finite_globalSections_of_isPullback {A K : Type u} [Co
     Algebra.Etale K Γ(Y, ⊤) ∧ Module.Finite K Γ(Y, ⊤) := by
   have : IsProper fK := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
   have : Smooth fK := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
-  have : GeometricallyReduced fK := geometricallyReduced_of_smooth fK
+  have : AlgebraicGeometry.GeometricallyReduced fK := geometricallyReduced_of_smooth fK
   exact Stacks.AlgebraicGeometry.ProperSectionsGeom.etale_globalSections_of_geometricallyReduced
     K fK
 
 section KillMatrix
 
-open scoped Matrix
+open scoped _root_.Matrix
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}}
   {f : X ⟶ Spec (.of A)} [IsProper f] [Smooth f] (p : Ideal A) [p.IsPrime] {g : A}
@@ -275,7 +275,7 @@ theorem exists_notMem_matrix_map_eq_zero (hg : g ∉ p)
   let χ : Localization.Away g →+* p.ResidueField := IsLocalization.Away.lift g hgκ
   have hχ : χ.comp α = algebraMap A p.ResidueField := IsLocalization.Away.lift_comp g hgκ
   -- the fibre over `p` and its global functions, a finite étale algebra
-  let Xκ := pullback f (Spec.map (CommRingCat.ofHom (χ.comp α)))
+  let Xκ := Limits.pullback f (Spec.map (CommRingCat.ofHom (χ.comp α)))
   let fκ : Xκ ⟶ Spec (.of p.ResidueField) := pullback.snd _ _
   let gκ : Xκ ⟶ X := pullback.fst _ _
   have hsqκ : IsPullback gκ fκ f (Spec.map (CommRingCat.ofHom (χ.comp α))) :=
@@ -302,7 +302,7 @@ theorem exists_notMem_matrix_map_eq_zero (hg : g ∉ p)
   let ψB : Localization.Away g →+* Bq := IsLocalization.Away.lift g hgB
   have hψB : ψB.comp α = φB := IsLocalization.Away.lift_comp g hgB
   -- the base change to `Bq`
-  let XB := pullback f (Spec.map (CommRingCat.ofHom (ψB.comp α)))
+  let XB := Limits.pullback f (Spec.map (CommRingCat.ofHom (ψB.comp α)))
   let fB : XB ⟶ Spec (.of Bq) := pullback.snd _ _
   let gB : XB ⟶ X := pullback.fst _ _
   have hsqB : IsPullback gB fB f (Spec.map (CommRingCat.ofHom (ψB.comp α))) :=
@@ -439,7 +439,7 @@ theorem etale_globalFunctions_of_matrix_map_eq_zero {B : Type u} [CommRing B]
   refine ⟨?_, hfin⟩
   refine Algebra.Etale.of_free_of_forall_residueField fun q _ => ?_
   -- the fibre of `X'` over `q`
-  let Xq := pullback f' (Spec.map (CommRingCat.ofHom (algebraMap B q.ResidueField)))
+  let Xq := Limits.pullback f' (Spec.map (CommRingCat.ofHom (algebraMap B q.ResidueField)))
   let fq : Xq ⟶ Spec (.of q.ResidueField) := pullback.snd _ _
   let gq : Xq ⟶ X' := pullback.fst _ _
   have hsqq : IsPullback gq fq f' (Spec.map (CommRingCat.ofHom (algebraMap B q.ResidueField))) :=
@@ -569,7 +569,7 @@ theorem exists_away_globalFunctions_finiteEtale_and_split {A : Type u} [CommRing
               DerivedCategory.Q.obj K) := by
   classical
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (Scheme.unitModule X).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Scheme.unitModule X)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have hflat : IsFlatOver f.toLRSHom.toShHom (Scheme.unitModule X) := isFlatOver_unit_of_flat f
   obtain ⟨I, hIfin, hIlin, U, hU, hUaff, haff⟩ := exists_finiteAffineCover_of_isProper f

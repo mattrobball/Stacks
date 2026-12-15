@@ -53,17 +53,19 @@ soon as the infinitesimal automorphisms of `ℱ` form a finite-dimensional `k`-v
 * [Stacks Project, Tag 06L7](https://stacks.math.columbia.edu/tag/06L7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ### Transport of a 2-fibre product along equalities of the two projections -/
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 section
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
   {p𝒳 p𝒳' : 𝒳 ⥤ 𝒞} {p𝒴 p𝒴' : 𝒴 ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {Φ : 𝒳 ⥤ 𝒮} {Ψ : 𝒴 ⥤ 𝒮}
 
 /-- `2`-fibre products taken over equal projections are equivalent. -/
@@ -90,7 +92,7 @@ namespace Deformation
 /-! ### Raising the values of a prorepresentable functor -/
 
 section
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 universe u w a b
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -113,7 +115,7 @@ end
 /-! ### Choices of pushforwards at a single object -/
 
 section
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 universe u₁ v₁ u₂ v₂
 
 /-- A category cofibered in groupoids admits a choice of pushforwards of a given object along
@@ -135,7 +137,7 @@ end
 /-! ### Fullness and faithfulness on fibres -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe uB vB uA vA uA' vA'
 
 variable {B : Type uB} [Category.{vB} B] {𝓐 : BasedCategory.{vA, uA} B}
@@ -146,7 +148,7 @@ end
 /-! ### The comparisons attached to a presentation -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe uC vC uF vF uU
 
 variable {C : Type uC} [Category.{vC} C] {F : Type uF} [Category.{vF} F]
@@ -189,7 +191,7 @@ end
 /-! ### Transport of a tangent module along an equality of the projections -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w uX vX
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -211,7 +213,7 @@ end
 /-! ### Stacks 06L7 -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
@@ -416,3 +418,4 @@ end
 end Deformation
 
 end
+end Stacks

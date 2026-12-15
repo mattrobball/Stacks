@@ -35,9 +35,10 @@ for the translation action of `Der_Λ(k, k)`, and induces a bijection on `Der_Λ
 * [Stacks Project, Tag 06IS](https://stacks.math.columbia.edu/tag/06IS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.IsLocalRing
 
 namespace Deformation
 
@@ -720,3 +721,4 @@ end Orbits
 end Deformation
 
 end
+end Stacks

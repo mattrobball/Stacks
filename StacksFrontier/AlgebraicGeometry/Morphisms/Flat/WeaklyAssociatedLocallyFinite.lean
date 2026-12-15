@@ -57,24 +57,26 @@ association of points is
 
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+namespace Stacks
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The weakly associated points of an affine scheme.** If the ring `R` has only finitely many
 weakly associated primes, then `Spec R` has only finitely many weakly associated points. -/
 theorem schemeWeaklyAssociatedPoints_spec_finite (R : Type u) [CommRing R]
     (hR : (weaklyAssociatedPrimes R R).Finite) :
-    (schemeWeaklyAssociatedPoints (Spec (CommRingCat.of R))).Finite := by
+    (schemeWeaklyAssociatedPoints (AlgebraicGeometry.Spec (CommRingCat.of R))).Finite := by
   refine ((weaklyAssociatedPrimes_sections_finite_iff
-    (SheafOfModules.unit (Spec (CommRingCat.of R)).ringCatSheaf) (isAffineOpen_top _)).mp ?_).subset
+    (SheafOfModules.unit (AlgebraicGeometry.Spec (CommRingCat.of R)).ringCatSheaf) (AlgebraicGeometry.isAffineOpen_top _)).mp ?_).subset
     fun x hx => ⟨hx, trivial⟩
-  let e : (Γ(Spec (CommRingCat.of R), ⊤) : Type u) ≃+* R :=
-    (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
+  let e : (Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤) : Type u) ≃+* R :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
   have hinj : Function.Injective
-      (fun p : Ideal (Γ(Spec (CommRingCat.of R), ⊤) : Type u) => p.map e.toRingHom) :=
+      (fun p : Ideal (Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤) : Type u) => p.map e.toRingHom) :=
     fun a b hab => by
       simpa only [Ideal.comap_map_of_bijective e.toRingHom e.bijective] using
         congrArg (Ideal.comap e.toRingHom) hab
@@ -83,21 +85,21 @@ theorem schemeWeaklyAssociatedPoints_spec_finite (R : Type u) [CommRing R]
 
 /-- **Weakly associated points of an open subscheme.** A point weakly associated to an open
 subscheme has weakly associated image in the ambient scheme. -/
-theorem schemeWeaklyAssociatedPoints_map_of_isOpenImmersion {X S : Scheme.{u}} (j : X ⟶ S)
-    [IsOpenImmersion j] {x : X} (hx : x ∈ schemeWeaklyAssociatedPoints X) :
+theorem schemeWeaklyAssociatedPoints_map_of_isOpenImmersion {X S : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion j] {x : X} (hx : x ∈ schemeWeaklyAssociatedPoints X) :
     j.base x ∈ schemeWeaklyAssociatedPoints S := by
-  let e : (Scheme.Modules.pullback j).obj (SheafOfModules.unit S.ringCatSheaf) ≅
+  let e : (AlgebraicGeometry.Scheme.Modules.pullback j).obj (SheafOfModules.unit S.ringCatSheaf) ≅
       SheafOfModules.unit X.ringCatSheaf :=
-    ((Scheme.Modules.restrictFunctorIsoPullback j).symm.app
-      (SheafOfModules.unit S.ringCatSheaf)) ≪≫ Scheme.Modules.restrictUnitIso j
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).symm.app
+      (SheafOfModules.unit S.ringCatSheaf)) ≪≫ AlgebraicGeometry.Scheme.Modules.restrictUnitIso j
   exact (isWeaklyAssociatedPoint_pullback_iff_of_isOpenImmersion j
     (SheafOfModules.unit S.ringCatSheaf) x).mp ((isWeaklyAssociatedPoint_iff_of_iso e x).mpr hx)
 
 /-- **Local finiteness of the weakly associated points passes to an open subscheme.** If every
 point of `S` has an open neighbourhood meeting the weakly associated points of `S` in a finite
 set, the same holds for an open subscheme of `S`. -/
-theorem exists_finite_schemeWeaklyAssociatedPoints_inter_of_isOpenImmersion {X S : Scheme.{u}}
-    (j : X ⟶ S) [IsOpenImmersion j]
+theorem exists_finite_schemeWeaklyAssociatedPoints_inter_of_isOpenImmersion {X S : AlgebraicGeometry.Scheme.{u}}
+    (j : X ⟶ S) [AlgebraicGeometry.IsOpenImmersion j]
     (hS : ∀ s : S, ∃ V : S.Opens, s ∈ V ∧
       (schemeWeaklyAssociatedPoints S ∩ (V : Set S)).Finite) (x : X) :
     ∃ U : X.Opens, x ∈ U ∧ (schemeWeaklyAssociatedPoints X ∩ (U : Set X)).Finite := by
@@ -109,11 +111,12 @@ theorem exists_finite_schemeWeaklyAssociatedPoints_inter_of_isOpenImmersion {X S
 /-- **An integral scheme has finitely many weakly associated points.** On a reduced scheme the
 weakly associated points are the generic points of the irreducible components, and an integral
 scheme is irreducible, so there is exactly one. -/
-theorem schemeWeaklyAssociatedPoints_finite_of_isIntegral (S : Scheme.{u}) [IsIntegral S] :
+theorem schemeWeaklyAssociatedPoints_finite_of_isIntegral (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral S] :
     (schemeWeaklyAssociatedPoints S).Finite := by
   have : IrreducibleSpace S :=
-    ((isIntegral_iff_irreducibleSpace_and_isReduced S).mp inferInstance).1
+    ((AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced S).mp inferInstance).1
   rw [weaklyAssociatedPointsOfScheme_eq_genericPoints, genericPoints_eq_singleton]
   exact Set.finite_singleton _
 
 end AlgebraicGeometry
+end Stacks

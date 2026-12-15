@@ -60,11 +60,13 @@ With this, Stacks 0GAG and Stacks 0AK2 are complete for the canonical completed 
 * [Stacks Project, Tag 0AL5](https://stacks.math.columbia.edu/tag/0AL5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u u₁ u₂ v w
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- **Powers of the adic ideal are detected in the completion.**  If `I` is a finitely generated
 ideal of `R` and the image of `x : R` in the `I`-adic completion lies in the `n`-th power of the
@@ -370,3 +372,4 @@ end CompletedBaseChange
 end Rig
 
 end
+end Stacks

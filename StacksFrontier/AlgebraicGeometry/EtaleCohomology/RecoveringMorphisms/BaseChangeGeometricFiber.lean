@@ -65,14 +65,16 @@ base-changed chart, which is `AlgebraicGeometry.SmallEtale.baseChangeHomEquivSol
 * [Stacks Project, Tag 04GX](https://stacks.math.columbia.edu/tag/04GX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **Pushing the coefficients of a system of polynomial equations along a ring map does not
 change its solutions.**  A tuple in an `R'`-algebra `A` solves the system `P^ψ` obtained from
@@ -93,7 +95,7 @@ namespace AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
   (V : SmallEtale B Y.obj Y.property)
-  [IsAffine Y.obj] [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+  [AlgebraicGeometry.IsAffine Y.obj] [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
   {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y.obj, ⊤)}
 
 /-- The system presenting `V` over `Y`, with its coefficients pushed into the global functions on
@@ -200,3 +202,4 @@ def baseChangeGeometricPointFiberEquivSolutions (x : GeometricPoint X.obj) :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -29,18 +29,20 @@ free `𝒪_{Y'}`-module `N`. This file names that condition.
 * [Stacks Project, Tag 0D23](https://stacks.math.columbia.edu/tag/0D23)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The descent condition of Stacks 0D23 at a morphism `g : Y' ⟶ Y`.** The pullback of `E`
 along the projection `g' : X ×_Y Y' ⟶ X` is isomorphic to the pullback, along the projection
@@ -55,3 +57,4 @@ def HasDescentAt {X Y : AlgebraicSpaces B S hS} (f : X ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -71,34 +71,36 @@ by `Stacks.Topology.Irreducible.genericPoint_mem_disjointLocus` — and in a Noe
 * [Stacks Project, Tag 0BA8](https://stacks.math.columbia.edu/tag/0BA8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed immersion that a morphism injective on stalks factors through is bijective on
 stalks at the image point.** -/
-theorem bijective_stalkMap_of_injective_stalkMap_comp {W X Y : Scheme.{u}} (i : W ⟶ X)
-    [IsClosedImmersion i] (g : Y ⟶ W) (y : Y)
+theorem bijective_stalkMap_of_injective_stalkMap_comp {W X Y : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (g : Y ⟶ W) (y : Y)
     (h : Function.Injective ((g ≫ i).stalkMap y)) :
     Function.Bijective (i.stalkMap (g.base y)) := by
-  refine ⟨fun a b hab => ?_, Scheme.Hom.stalkMap_surjective i _⟩
+  refine ⟨fun a b hab => ?_, AlgebraicGeometry.Scheme.Hom.stalkMap_surjective i _⟩
   have h2 : Function.Injective (i.stalkMap (g.base y) ≫ g.stalkMap y) := by
-    rwa [← Scheme.Hom.stalkMap_comp]
+    rwa [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   exact h2 (by rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply, hab])
 
 /-- The image of the inclusion of an irreducible component is that component. -/
-theorem range_irreducibleComponentι (X : Scheme.{u}) [IsNoetherian X] (Z : Set X)
+theorem range_irreducibleComponentι (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (Z : Set X)
     (hZ : Z ∈ irreducibleComponents X) :
     Set.range (X.irreducibleComponentι Z hZ).base = Z :=
   (X.irreducibleComponentIdeal Z hZ).range_subschemeι
 
 /-- **The local ring of `X` at a point lying on only one irreducible component is the local ring
 of that component.** -/
-theorem exists_bijective_stalkMap_irreducibleComponentι (X : Scheme.{u}) [IsNoetherian X]
+theorem exists_bijective_stalkMap_irreducibleComponentι (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (Z : Set X) (hZ : Z ∈ irreducibleComponents X) (x : X)
     (hx : x ∈ X.irreducibleComponentOpen Z) :
     ∃ z : X.irreducibleComponent Z hZ, X.irreducibleComponentι Z hZ z = x ∧
@@ -106,15 +108,15 @@ theorem exists_bijective_stalkMap_irreducibleComponentι (X : Scheme.{u}) [IsNoe
   have hle : X.irreducibleComponentIdeal Z hZ ≤ (X.irreducibleComponentOpen Z).ι.ker :=
     (X.irreducibleComponentIdeal_def Z hZ).le
   let g : (X.irreducibleComponentOpen Z).toScheme ⟶ X.irreducibleComponent Z hZ :=
-    (X.irreducibleComponentOpen Z).ι.toImage ≫ Scheme.IdealSheafData.inclusion hle
+    (X.irreducibleComponentOpen Z).ι.toImage ≫ AlgebraicGeometry.Scheme.IdealSheafData.inclusion hle
   have hg : g ≫ X.irreducibleComponentι Z hZ = (X.irreducibleComponentOpen Z).ι := by
-    change ((X.irreducibleComponentOpen Z).ι.toImage ≫ Scheme.IdealSheafData.inclusion hle) ≫
+    change ((X.irreducibleComponentOpen Z).ι.toImage ≫ AlgebraicGeometry.Scheme.IdealSheafData.inclusion hle) ≫
       (X.irreducibleComponentIdeal Z hZ).subschemeι = _
-    rw [Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
-    exact Scheme.Hom.toImage_imageι _
+    rw [Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
+    exact AlgebraicGeometry.Scheme.Hom.toImage_imageι _
   let y : (X.irreducibleComponentOpen Z).toScheme := ⟨x, hx⟩
   refine ⟨g.base y, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, hg]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hg]
     rfl
   · refine bijective_stalkMap_of_injective_stalkMap_comp _ g y ?_
     rw [hg]
@@ -127,7 +129,7 @@ identifications: `Stacks.Chow.stalkPushforwardComparison` for the direct image a
 `Stacks.Ample.unitStalkFun` for the structure sheaf as a module over itself. Both sides are
 checked on the germ of a section, where both are the comorphism `i^♯` of `i`. -/
 theorem unitStalkFun_stalkPushforwardComparison_stalk_unitToPushforwardObjUnit
-    {X Z : Scheme.{u}} (i : Z ⟶ X) (z : Z)
+    {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (z : Z)
     (s : (Stacks.Ample.unitModule X).presheaf.stalk (i z)) :
     Stacks.Ample.unitStalkFun Z z (Stacks.Chow.stalkPushforwardComparison i
         (Stacks.Ample.unitModule Z) z (ConcreteCategory.hom
@@ -140,8 +142,8 @@ theorem unitStalkFun_stalkPushforwardComparison_stalk_unitToPushforwardObjUnit
       ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf (i z)).map
         (_root_.SheafOfModules.unitToPushforwardObjUnit i.toRingCatSheafHom))
       (((Stacks.Ample.unitModule X).presheaf.germ V (i z) hV) a) =
-      (((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).presheaf.germ V (i z) hV)
-        (show Γ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z), V) from
+      (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).presheaf.germ V (i z) hV)
+        (show Γ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z), V) from
           i.app V (show Γ(X, V) from a)) :=
     TopCat.Presheaf.stalkFunctor_map_germ_apply V (i z) hV _ a
   rw [h1, Stacks.Chow.stalkPushforwardComparison_germ i (Stacks.Ample.unitModule Z) z V hV _,
@@ -151,7 +153,7 @@ theorem unitStalkFun_stalkPushforwardComparison_stalk_unitToPushforwardObjUnit
 
 /-- **At a point of the image where `i` is bijective on local rings the unit `𝒪_X ⟶ i_*𝒪_Z` is
 bijective on stalks.** -/
-theorem bijective_stalk_unitToPushforwardObjUnit {X Z : Scheme.{u}} (i : Z ⟶ X) (z : Z)
+theorem bijective_stalk_unitToPushforwardObjUnit {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (z : Z)
     (hi : Topology.IsInducing (ConcreteCategory.hom i.base))
     (hb : Function.Bijective (i.stalkMap z)) :
     Function.Bijective (ConcreteCategory.hom
@@ -197,12 +199,12 @@ theorem additive_stalkAddCommGroupFunctor {T : TopCat.{u}}
 exposes the binary biproducts of `X.Modules` to instance search:
 `AlgebraicGeometry.Scheme.Modules` is a definition and `HasZeroMorphisms` is not found at the
 second spelling at all. -/
-theorem additive_stalkAddCommGroupFunctor_modules (X : Scheme.{u}) (x : X) :
+theorem additive_stalkAddCommGroupFunctor_modules (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (show X.Modules ⥤ AddCommGrpCat.{u} from
       SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).Additive :=
   ⟨fun {_ _ _ _} => (additive_stalkAddCommGroupFunctor X.ringCatSheaf x).map_add⟩
 
-variable {X : Scheme.{u}} {D : Type*} [Category D] [Preadditive D] (F : X.Modules ⥤ D)
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : Type*} [Category D] [Preadditive D] (F : X.Modules ⥤ D)
   [F.Additive]
 
 /-- **An additive functor kills a partial biproduct as soon as it kills its summands.** -/
@@ -263,7 +265,7 @@ end Series
 
 section Family
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The comparison map `𝒪_X ⟶ ⊕_{j<N}(iⱼ)_*𝒪_{Zⱼ}` is bijective on the stalk at a point of the
 image of exactly one member of the family, provided that member is bijective on local rings.**
@@ -272,7 +274,7 @@ At such a point every other summand has vanishing stalk, by [Stacks, Tag 00AE], 
 surviving summand's component of the comparison map is the adjunction unit
 `𝒪_X ⟶ (i_{j₀})_*𝒪_{Z_{j₀}}`, whose stalk is the stalk map of `i_{j₀}`. -/
 theorem bijective_stalk_pushforwardUnitSeriesMap_of_forall_notMemRange
-    {Zs : ℕ → Scheme.{u}} (ι : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (ι j)] (N : ℕ)
+    {Zs : ℕ → AlgebraicGeometry.Scheme.{u}} (ι : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (ι j)] (N : ℕ)
     (j₀ : ℕ) (hj₀ : j₀ < N) (z : Zs j₀)
     (hb : Function.Bijective ((ι j₀).stalkMap z))
     (hout : ∀ j < N, j ≠ j₀ → (ι j₀) z ∉ Set.range (ι j).base) :
@@ -284,18 +286,18 @@ theorem bijective_stalk_pushforwardUnitSeriesMap_of_forall_notMemRange
       (_root_.SheafOfModules.unitToPushforwardObjUnit (ι j₀).toRingCatSheafHom)) :=
     (ConcreteCategory.isIso_iff_bijective _).2
       (bijective_stalk_unitToPushforwardObjUnit (ι j₀) z
-        (IsClosedImmersion.isClosedEmbedding (ι j₀)).isInducing hb)
+        (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding (ι j₀)).isInducing hb)
   have hzj : ∀ j < N, j ≠ j₀ →
       IsZero ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf ((ι j₀) z)).obj
-        ((Scheme.Modules.pushforward (ι j)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (ι j)).obj
           (_root_.SheafOfModules.unit (Zs j).ringCatSheaf))) :=
     fun j hj hjj =>
       (AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff X.ringCatSheaf _ _).1
         (isZero_stalkFunctor_pushforward_of_notMemRange (ι j)
-          (IsClosedImmersion.isClosedEmbedding (ι j)) _ _ (hout j hj hjj))
+          (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding (ι j)) _ _ (hout j hj hjj))
   exact (ConcreteCategory.isIso_iff_bijective _).1 (isIso_map_biprodSeriesLift
     (SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf ((ι j₀) z))
-    (fun j => (Scheme.Modules.pushforward (ι j)).obj
+    (fun j => (AlgebraicGeometry.Scheme.Modules.pushforward (ι j)).obj
       (_root_.SheafOfModules.unit (Zs j).ringCatSheaf))
     (show X.Modules from _root_.SheafOfModules.unit X.ringCatSheaf)
     (fun j => _root_.SheafOfModules.unitToPushforwardObjUnit (ι j).toRingCatSheafHom) j₀ hu
@@ -309,7 +311,7 @@ section Components
 
 open Stacks.Topology.Irreducible
 
-variable (X : Scheme.{u}) [IsNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The irreducible components of a nonempty Noetherian scheme, enumerated by `ℕ`.** There
 are finitely many of them ([Stacks, Tag 0BA8]); the first `N` values of the enumeration list
@@ -321,7 +323,7 @@ theorem exists_enumeration_irreducibleComponents [Nonempty X] :
       ∀ W ∈ irreducibleComponents X, ∃ j < N, C j = W := by
   classical
   have hfin : Finite {W : Set X // W ∈ irreducibleComponents X} :=
-    (finite_irreducibleComponents_of_isNoetherian (X := X)).to_subtype
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := X)).to_subtype
   obtain ⟨N, ⟨e⟩⟩ := Finite.exists_equiv_fin {W : Set X // W ∈ irreducibleComponents X}
   have hNpos : 0 < N := (e ⟨irreducibleComponent (Classical.arbitrary X),
     irreducibleComponent_mem_irreducibleComponents _⟩).pos
@@ -406,3 +408,4 @@ end Components
 end AlgebraicGeometry
 
 end
+end Stacks

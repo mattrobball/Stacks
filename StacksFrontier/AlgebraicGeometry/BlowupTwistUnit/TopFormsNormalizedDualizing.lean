@@ -106,7 +106,7 @@ inductive `Prop` indexed by the sequence, with one clause per constructor.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -126,11 +126,11 @@ abbrev pointIdeal {W : Scheme.{u}} (w : W) (hw : IsClosed ({w} : Set W)) : W.Ide
 /-- `(Ω^n_{W/S₀})^{**}`, the reflexive hull of the degree-`n` relative differential forms of a
 scheme over `S₀` presented through a factorization `W ⟶ S ⟶ S₀`. -/
 abbrev hullForms {S₀ S W : Scheme.{u}} (p : S ⟶ S₀) (n : ℤ) (h : W ⟶ S) : W.Modules :=
-  reflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) n)
+  reflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) n)
 
 section Chain
 
-variable {S : Scheme.{u}} [IsNoetherian S] {T : Set S}
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {T : Set S}
 
 /-- Every stage of a sequence of blowups in closed points of a Noetherian scheme is
 quasi-compact: it is Noetherian by `Stacks.ResolutionOfSurfaces.isNoetherian_of_pointBlowupChain`,
@@ -159,28 +159,28 @@ points is quasi-coherent.** The hull is the dual of the dual, the dual of a cohe
 locally Noetherian scheme is coherent, and a coherent module is quasi-coherent. -/
 theorem isQuasicoherent_reflexiveHull_of_pointBlowupChain {S₀ : Scheme.{u}} {W : Scheme.{u}}
     {h : W ⟶ S} (hc : PointBlowupChain S T W h) (p : S ⟶ S₀) (n : ℤ)
-    (hcoh : (Scheme.Hom.relativeDifferentialForms (h ≫ p) n).IsCoherent) :
+    (hcoh : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (h ≫ p) n))) :
     (hullForms p n h).IsQuasicoherent :=
   have := isLocallyNoetherian_of_pointBlowupChain hc
   have := hcoh
-  _root_.isQuasicoherent_of_isCoherent _
+  isQuasicoherent_of_isCoherent _
 
 end Chain
 
 
 /-! ### The data the induction consumes -/
 
-variable {S₀ S : Scheme.{u}} [IsNoetherian S] {p : S ⟶ S₀} {n : ℤ} {T : Set S}
+variable {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {p : S ⟶ S₀} {n : ℤ} {T : Set S}
   {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules}
 
 /-- The inputs of the construction of the map `(Ω^n_{X/S₀})^{**} ⟶ ω_X` along a sequence of
 blowups in closed points of `T ⊆ S`. -/
-structure NormalizedTopFormData {S₀ S : Scheme.{u}} [IsNoetherian S] (p : S ⟶ S₀) (n : ℤ)
+structure NormalizedTopFormData {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (p : S ⟶ S₀) (n : ℤ)
     (T : Set S) (ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules) where
   /-- `ω_S = Ω^n_{S/S₀}`. -/
-  baseIso : ω S (𝟙 S) ≅ Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n
+  baseIso : ω S (𝟙 S) ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n
   /-- `Ω^n_{S/S₀}` is reflexive. -/
-  isReflexive_base : IsReflexive (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)
+  isReflexive_base : IsReflexive (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)
   /-- Each dualizing module of the family is quasi-coherent. -/
   isQuasicoherent_dualizing : ∀ {W : Scheme.{u}} {h : W ⟶ S},
       PointBlowupChain S T W h → (ω W h).IsQuasicoherent
@@ -220,16 +220,16 @@ variable (D : NormalizedTopFormData p n T ω)
 /-- **The identification of `(Ω^n_{S/S₀})^{**}` with `ω_S`**, the base case of the construction:
 the canonical map to the reflexive hull is invertible and `ω_S` is `Ω^n_{S/S₀}`. -/
 def baseHom : hullForms p n (𝟙 S) ⟶ ω S (𝟙 S) :=
-  haveI : IsIso (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val :=
+  haveI : IsIso (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val :=
     (isReflexive_iff_isIso_toReflexiveHull
-      (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).mp D.isReflexive_base
-  inv (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ D.baseIso.inv
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).mp D.isReflexive_base
+  inv (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ D.baseIso.inv
 
 /-- The canonical map to the reflexive hull of the base forms is invertible. -/
 private theorem isIso_toReflexiveHull_base (D : NormalizedTopFormData p n T ω) :
-    IsIso (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val :=
+    IsIso (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val :=
   (isReflexive_iff_isIso_toReflexiveHull
-    (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).mp D.isReflexive_base
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).mp D.isReflexive_base
 
 /-- **The base map is the given identification**: restricting it along the canonical map to the
 reflexive hull recovers `ω_S = Ω^n_{S/S₀}`.
@@ -238,7 +238,7 @@ The normalized family `D` is named explicitly in the statement rather than taken
 section, since the identity holds for the normalized data of a chain of blowups in closed points
 and the same equation reads differently for a different family of dualizing modules. -/
 theorem toReflexiveHull_comp_baseHom (D : NormalizedTopFormData p n T ω) :
-    (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ D.baseHom =
+    (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ D.baseHom =
       D.baseIso.inv := by
   have := isIso_toReflexiveHull_base D
   exact IsIso.hom_inv_id_assoc _ _
@@ -328,7 +328,7 @@ inductive NormalizedTopFormData.ExtendsIdentification (D : NormalizedTopFormData
   /-- At the bottom stage the map restricts to the given identification of `ω_S` with
   `Ω^n_{S/S₀}` along the canonical map to the reflexive hull. -/
   | base {φ : hullForms p n (𝟙 S) ⟶ ω S (𝟙 S)}
-      (hφ : (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ φ =
+      (hφ : (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ φ =
         D.baseIso.inv) :
       D.ExtendsIdentification PointBlowupChain.refl φ
   /-- At a blowup in a closed point the map corresponds, under the duality bijection of that
@@ -354,7 +354,7 @@ restricting to the given identification along the canonical map to the reflexive
 being invertible by `isReflexive_base`. -/
 theorem eq_baseHom_of_toReflexiveHull_comp
     {φ : hullForms p n (𝟙 S) ⟶ ω S (𝟙 S)}
-    (hφ : (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ φ =
+    (hφ : (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val ≫ φ =
       D.baseIso.inv) :
     φ = D.baseHom := by
   have := isIso_toReflexiveHull_base D

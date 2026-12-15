@@ -59,7 +59,7 @@ compatibility equation, which is why that equation is a hypothesis of
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open AlgebraicGeometry
 open Stacks.SheafOfModules
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom stalkFunctor)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf)
 
 universe u

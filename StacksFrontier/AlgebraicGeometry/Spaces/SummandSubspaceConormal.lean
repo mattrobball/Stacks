@@ -157,15 +157,17 @@ its import is not `public` and importers of this file do not inherit the search 
 * [Stacks Project, Tag 02YX](https://stacks.math.columbia.edu/tag/02YX)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 /-! ### The formal content: a complementary summand of an exact pair -/
 
@@ -280,8 +282,9 @@ end Transport
 end CategoryTheory.ShortComplex
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} (Y Z : ClosedSubspaces B S hS X.obj) (hZY : Z.val ≤ Y.val)
 
 /-! ### Exactness in the middle, at the spelling of the projection -/
@@ -490,3 +493,4 @@ end IdealSheafSummand
 end AlgebraicGeometry.Space
 
 end
+end Stacks

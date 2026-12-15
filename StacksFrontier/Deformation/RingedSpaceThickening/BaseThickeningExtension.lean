@@ -41,9 +41,10 @@ surjectivity and the square-zero condition of `t^♯` are transported
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -166,7 +167,7 @@ variable (t) in
 theorem mem_baseKernel (U : (Opens S.carrier)ᵒᵖ)
     (a : Stacks.Sites.Conormal.kernelIdeal (structureRingMap t).hom U) :
     (show (inverseImageBaseRing t).obj.obj U from a.val) ∈
-      (SheafOfModules.kerSubmodule
+      (Root.SheafOfModules.kerSubmodule
         (Deformation.ComplexLift.structureModuleMap (structureRingMap t))).obj U :=
   (SheafOfModules.mem_kerSubmodule _ U _).2
     ((Deformation.ComplexLift.structureModuleMap_val_app (structureRingMap t) U _).trans a.property)
@@ -316,3 +317,4 @@ instance subsingleton_compatibleMorphism {X : RingedSpace.{u, u}} {f : X ⟶ S}
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

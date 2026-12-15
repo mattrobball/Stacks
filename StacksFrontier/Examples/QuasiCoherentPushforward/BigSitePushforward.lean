@@ -80,20 +80,20 @@ def unitIsoPuncturedPushforward (hI : I.FG) (hb : Function.Bijective (complement
     @asIso _ _ _ _ (Scheme.Modules.fromTildeΓ (R := CommRingCat.of A) (puncturedPushforward A I))
       ((isQuasicoherent_iff_isIso_fromTildeΓ _).mp (isQuasicoherent_puncturedPushforward A I hI))
 
-variable (B : BigFppfSite.{u})
+variable (B : AlgebraicGeometry.BigFppfSite.{u})
 
 /-- `Spec (A/I)` lies in every big site containing `Spec A`, being a closed subscheme of it. -/
 theorem contains_quotientSpec (hY : B.Contains (Spec (CommRingCat.of A))) :
     B.Contains (Spec (CommRingCat.of (A ⧸ I))) :=
   have : IsClosedImmersion (quotientSpecMap A I) :=
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  Scheme.size_lt_of_isClosedImmersion (quotientSpecMap A I) hY
+  AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion (quotientSpecMap A I) hY
 
 variable (hY : B.Contains (Spec (CommRingCat.of A)))
 
 /-- `g : Spec (A/I) ⟶ Spec A` as an object of the big site over `Spec A`: the object over which
 the two sides of the comparison are evaluated. -/
-abbrev quotientObject : BigFppfOver B (Spec (CommRingCat.of A)) hY :=
+abbrev quotientObject : AlgebraicGeometry.BigFppfOver B (Spec (CommRingCat.of A)) hY :=
   Over.mk (ObjectProperty.homMk (X := B.obj (contains_quotientSpec A I B hY))
     (quotientSpecMap A I))
 
@@ -102,18 +102,18 @@ assigns to `g`, is empty.**  A point of `U ×_{Spec A} Spec (A/I)` would map to 
 `Spec (A/I)` whose image lies in `U`, and there is none
 (`Stacks.Examples.QcohPushforward.preimage_complementZeroLocus_eq_bot`). -/
 theorem isEmpty_baseChange_quotientObject (hX : B.Contains (puncturedScheme A I)) :
-    IsEmpty (B.inclusion.obj ((BigFppfOver.baseChange B hX hY
+    IsEmpty (B.inclusion.obj ((AlgebraicGeometry.BigFppfOver.baseChange B hX hY
       (complementZeroLocus A I).ι).obj (quotientObject A I B hY)).left) := by
-  change IsEmpty (B.inclusion.obj (pullback (quotientObject A I B hY).hom
-    (BigFppfOver.siteHom B hX hY (complementZeroLocus A I).ι)))
+  change IsEmpty (B.inclusion.obj (Limits.pullback (quotientObject A I B hY).hom
+    (AlgebraicGeometry.BigFppfOver.siteHom B hX hY (complementZeroLocus A I).ι)))
   refine ⟨fun p => ?_⟩
   have hc := congrArg B.inclusion.map (pullback.condition (f := (quotientObject A I B hY).hom)
-      (g := BigFppfOver.siteHom B hX hY (complementZeroLocus A I).ι))
+      (g := AlgebraicGeometry.BigFppfOver.siteHom B hX hY (complementZeroLocus A I).ι))
   rw [Functor.map_comp, Functor.map_comp] at hc
   have h := congrArg (fun k => k p) hc
   simp only [Scheme.Hom.comp_apply] at h
   have hmem : (B.inclusion.map (pullback.fst (quotientObject A I B hY).hom
-      (BigFppfOver.siteHom B hX hY (complementZeroLocus A I).ι))) p ∈
+      (AlgebraicGeometry.BigFppfOver.siteHom B hX hY (complementZeroLocus A I).ι))) p ∈
       (quotientSpecMap A I ⁻¹ᵁ complementZeroLocus A I) := by
     change (B.inclusion.map (quotientObject A I B hY).hom) _ ∈
       ((complementZeroLocus A I : (Spec (CommRingCat.of A)).Opens) : Set (Spec (CommRingCat.of A)))
@@ -121,22 +121,22 @@ theorem isEmpty_baseChange_quotientObject (hX : B.Contains (puncturedScheme A I)
     exact Scheme.Opens.range_ι (complementZeroLocus A I) ▸ Set.mem_range_self _
   rwa [preimage_complementZeroLocus_eq_bot A I] at hmem
 
-variable (hX : B.Contains (puncturedScheme A I)) (τ : SiteKind)
+variable (hX : B.Contains (puncturedScheme A I)) (τ : AlgebraicGeometry.SiteKind)
 
 /-- **`f_{big, *}𝒪` has zero sections over `g`**: they are the global functions of the empty
 scheme `U ×_{Spec A} Spec (A/I)`. -/
 theorem subsingleton_bigPushforward_unit_sections :
     Subsingleton ((_root_.SheafOfModules.evaluation
-      (FibredSite.baseRingStructureSheaf B (Spec (CommRingCat.of A)) hY τ)
+      (AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (Spec (CommRingCat.of A)) hY τ)
         (op (quotientObject A I B hY))).obj
       ((SheafOfModules.pushforward.{u}
-        (BigFppfOver.baseStructureComparison B hX hY (complementZeroLocus A I).ι τ)).obj
+        (AlgebraicGeometry.BigFppfOver.baseStructureComparison B hX hY (complementZeroLocus A I).ι τ)).obj
         (SheafOfModules.unit
-          (FibredSite.baseRingStructureSheaf B (puncturedScheme A I) hX τ)))) := by
+          (AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (puncturedScheme A I) hX τ)))) := by
   have := isEmpty_baseChange_quotientObject A I B hY hX
-  change Subsingleton Γ(B.inclusion.obj ((BigFppfOver.baseChange B hX hY
+  change Subsingleton Γ(B.inclusion.obj ((AlgebraicGeometry.BigFppfOver.baseChange B hX hY
     (complementZeroLocus A I).ι).obj (quotientObject A I B hY)).left, ⊤)
-  have htop : (⊤ : (B.inclusion.obj ((BigFppfOver.baseChange B hX hY
+  have htop : (⊤ : (B.inclusion.obj ((AlgebraicGeometry.BigFppfOver.baseChange B hX hY
       (complementZeroLocus A I).ι).obj (quotientObject A I B hY)).left).Opens) = ⊥ := by
     ext x
     exact isEmptyElim x
@@ -147,10 +147,10 @@ theorem subsingleton_bigPushforward_unit_sections :
 `I` is proper. -/
 theorem nontrivial_bigUnit_sections (hIne : I ≠ ⊤) :
     Nontrivial ((_root_.SheafOfModules.evaluation
-      (FibredSite.baseRingStructureSheaf B (Spec (CommRingCat.of A)) hY τ)
+      (AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (Spec (CommRingCat.of A)) hY τ)
         (op (quotientObject A I B hY))).obj
       (SheafOfModules.unit
-        (FibredSite.baseRingStructureSheaf B (Spec (CommRingCat.of A)) hY τ))) := by
+        (AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (Spec (CommRingCat.of A)) hY τ))) := by
   have : Nontrivial (A ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hIne
   change Nontrivial Γ(Spec (CommRingCat.of (A ⧸ I)), ⊤)
   exact (Scheme.ΓSpecIso (CommRingCat.of (A ⧸ I))).commRingCatIsoToRingEquiv.toEquiv.nontrivial
@@ -165,23 +165,23 @@ over `g : Spec (A/I) ⟶ Spec A`; the first are zero and the second are `A/I ≠
 theorem isEmpty_iso_bigPushforward_associatedModule (hI : I.FG) (hIne : I ≠ ⊤)
     (hb : Function.Bijective (complementTopScalars I)) :
     IsEmpty ((SheafOfModules.pushforward.{u}
-        (BigFppfOver.baseStructureComparison B hX hY (complementZeroLocus A I).ι τ)).obj
-        ((BigFppfOver.baseAssociatedModule B (puncturedScheme A I) hX τ).obj (puncturedUnit A I)) ≅
-      (BigFppfOver.baseAssociatedModule B (Spec (CommRingCat.of A)) hY τ).obj
+        (AlgebraicGeometry.BigFppfOver.baseStructureComparison B hX hY (complementZeroLocus A I).ι τ)).obj
+        ((AlgebraicGeometry.BigFppfOver.baseAssociatedModule B (puncturedScheme A I) hX τ).obj (puncturedUnit A I)) ≅
+      (AlgebraicGeometry.BigFppfOver.baseAssociatedModule B (Spec (CommRingCat.of A)) hY τ).obj
         (puncturedPushforward A I)) := by
   refine ⟨fun e => ?_⟩
   let E := (SheafOfModules.pushforward.{u}
-      (BigFppfOver.baseStructureComparison B hX hY (complementZeroLocus A I).ι τ)).mapIso
+      (AlgebraicGeometry.BigFppfOver.baseStructureComparison B hX hY (complementZeroLocus A I).ι τ)).mapIso
       (@asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit.{u}
-        (BigFppfOver.baseStructureMap B (puncturedScheme A I) hX τ))
-        (BigFppfOver.isIso_basePullbackObjUnitToUnit B (puncturedScheme A I) hX τ)).symm ≪≫ e ≪≫
-    (BigFppfOver.baseAssociatedModule B (Spec (CommRingCat.of A)) hY τ).mapIso
+        (AlgebraicGeometry.BigFppfOver.baseStructureMap B (puncturedScheme A I) hX τ))
+        (AlgebraicGeometry.BigFppfOver.isIso_basePullbackObjUnitToUnit B (puncturedScheme A I) hX τ)).symm ≪≫ e ≪≫
+    (AlgebraicGeometry.BigFppfOver.baseAssociatedModule B (Spec (CommRingCat.of A)) hY τ).mapIso
       (unitIsoPuncturedPushforward A I hI hb).symm ≪≫
     @asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit.{u}
-        (BigFppfOver.baseStructureMap B (Spec (CommRingCat.of A)) hY τ))
-      (BigFppfOver.isIso_basePullbackObjUnitToUnit B (Spec (CommRingCat.of A)) hY τ)
+        (AlgebraicGeometry.BigFppfOver.baseStructureMap B (Spec (CommRingCat.of A)) hY τ))
+      (AlgebraicGeometry.BigFppfOver.isIso_basePullbackObjUnitToUnit B (Spec (CommRingCat.of A)) hY τ)
   let E' := (_root_.SheafOfModules.evaluation
-    (FibredSite.baseRingStructureSheaf B (Spec (CommRingCat.of A)) hY τ)
+    (AlgebraicGeometry.FibredSite.baseRingStructureSheaf B (Spec (CommRingCat.of A)) hY τ)
       (op (quotientObject A I B hY))).mapIso E
   have := subsingleton_bigPushforward_unit_sections A I B hY hX τ
   have := nontrivial_bigUnit_sections A I B hY τ hIne
@@ -199,9 +199,9 @@ theorem mk_counterexampleRing_le : Cardinal.mk counterexampleRing.{u} ≤ Cardin
   exact Polynomial.cardinalMk_le_max.trans (max_le hk le_rfl)
 
 /-- `Spec k[t][X]` lies in every big fppf site: its size is `ℵ₀`, below every cutoff. -/
-theorem contains_spec_counterexampleRing (B : BigFppfSite.{u}) :
+theorem contains_spec_counterexampleRing (B : AlgebraicGeometry.BigFppfSite.{u}) :
     B.Contains (Spec (CommRingCat.of counterexampleRing.{u})) := by
-  rw [BigFppfSite.Contains, Scheme.size_Spec]
+  rw [AlgebraicGeometry.BigFppfSite.Contains, AlgebraicGeometry.Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (mk_counterexampleRing_le.trans_lt B.aleph0_lt_cutoff)
 
 /-! ### Stacks 03LC part (2) -/
@@ -226,12 +226,12 @@ theorem exists_isEmpty_iso_bigPushforward_associatedModule :
     ∃ (X Y : Scheme.{u}) (f : X ⟶ Y) (F : X.Modules),
       QuasiCompact f ∧ QuasiSeparated f ∧ F.IsQuasicoherent ∧
         ((Scheme.Modules.pushforward f).obj F).IsQuasicoherent ∧
-        (∀ B : BigFppfSite.{u}, B.Contains X ∧ B.Contains Y) ∧
-        ∀ (B : BigFppfSite.{u}) (hX : B.Contains X) (hY : B.Contains Y) (τ : SiteKind),
+        (∀ B : AlgebraicGeometry.BigFppfSite.{u}, B.Contains X ∧ B.Contains Y) ∧
+        ∀ (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains X) (hY : B.Contains Y) (τ : AlgebraicGeometry.SiteKind),
           IsEmpty ((SheafOfModules.pushforward.{u}
-              (BigFppfOver.baseStructureComparison B hX hY f τ)).obj
-              ((BigFppfOver.baseAssociatedModule B X hX τ).obj F) ≅
-            (BigFppfOver.baseAssociatedModule B Y hY τ).obj
+              (AlgebraicGeometry.BigFppfOver.baseStructureComparison B hX hY f τ)).obj
+              ((AlgebraicGeometry.BigFppfOver.baseAssociatedModule B X hX τ).obj F) ≅
+            (AlgebraicGeometry.BigFppfOver.baseAssociatedModule B Y hY τ).obj
               ((Scheme.Modules.pushforward f).obj F)) :=
   ⟨puncturedScheme counterexampleRing.{u} counterexampleIdeal.{u},
     Spec (CommRingCat.of counterexampleRing.{u}),
@@ -239,7 +239,7 @@ theorem exists_isEmpty_iso_bigPushforward_associatedModule :
     puncturedUnit counterexampleRing.{u} counterexampleIdeal.{u},
     quasiCompact_punctured_ι _ _ counterexampleIdeal_fg, inferInstance, inferInstance,
     isQuasicoherent_puncturedPushforward _ _ counterexampleIdeal_fg,
-    fun B => ⟨BigFppfOver.contains_opens B (contains_spec_counterexampleRing B) _,
+    fun B => ⟨AlgebraicGeometry.BigFppfOver.contains_opens B (contains_spec_counterexampleRing B) _,
       contains_spec_counterexampleRing B⟩,
     fun B hX hY τ => isEmpty_iso_bigPushforward_associatedModule _ _ B hY hX τ
       counterexampleIdeal_fg counterexampleIdeal_ne_top

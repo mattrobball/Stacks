@@ -33,18 +33,20 @@ that is read off the base change isomorphism of Stacks 0CTM, part (1), at the fi
 No declaration here carries a `stacks` attribute: it is a step of the proof of Stacks 0E1J.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -52,8 +54,8 @@ namespace CurveFamily
 
 variable (Y : CurveFamily B hZ)
   [hY : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj Y.base)]
-  [hAff : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base)]
-  [hNoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base)]
+  [hAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base)]
+  [hNoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj Y.base)]
 
 include hY hAff hNoeth in
 /-- The structure morphism of a family of curves over an affine locally Noetherian one-point base
@@ -95,7 +97,7 @@ theorem noetherianSpace_and_dim_le_chartScheme_smallBaseChange_idEtaleChart
         simp))))
   let i : W ≅ A := hWt.uniqueUpToIso hA
   let φ : Space.chartScheme W ≃ₜ Space.chartScheme A :=
-    TopCat.homeoOfIso (Scheme.forgetToTop.mapIso ((BigFppfOver.toScheme B integerBase hZ).mapIso
+    TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso ((BigFppfOver.toScheme B integerBase hZ).mapIso
       ((ObjectProperty.ι _ ⋙ CostructuredArrow.proj _ _).mapIso i)))
   refine ⟨φ.isClosedEmbedding.noetherianSpace, ?_⟩
   rwa [← IsHomeomorph.topologicalKrullDim_eq _ φ.isHomeomorph] at hdim
@@ -127,8 +129,8 @@ theorem hasDerivedStructureSheafPushforwardIsLEOne_of_subsingleton :
     (Space.SmallEtale.topology B integerBase hZ (yoneda.obj Y.base)).superset_covering
       (fun _ _ _ => ⟨(), ⟨hUt.from _⟩⟩)
       ((Space.SmallEtale.topology B integerBase hZ (yoneda.obj Y.base)).top_mem V)
-  have : (Space.structureSheafModule B integerBase hZ Y.total).IsQuasicoherentOnSite :=
-    SheafOfModules.isQuasicoherentOnSite_unit _
+  have : (SheafOfModules.IsQuasicoherentOnSite (Space.structureSheafModule B integerBase hZ Y.total)) :=
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _
   refine Space.isZero_rightDerived_modulePushforward_of_coveringChart B integerBase hZ Y.toBase hp
     Y.proper.2.1.2 (Space.isQuasiSeparated_of_isSeparated B integerBase hZ Y.proper.1) U hUaff hU
     _ q ?_
@@ -145,3 +147,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

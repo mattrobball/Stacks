@@ -88,7 +88,7 @@ def HilbertFamily.add {T : Over S} (Z : HilbertFamily X T d) (W : HilbertFamily 
     haveI := smoothOfRelativeDimension_pullback_hom X T
     haveI := Z.isFiniteLocallyFreeOfRank
     haveI := W.isFiniteLocallyFreeOfRank
-    isFiniteLocallyFreeOfRank_mul ((Over.pullback T.hom).obj X).hom Z.ideal W.ideal d e
+    AlgebraicGeometry.isFiniteLocallyFreeOfRank_mul ((Over.pullback T.hom).obj X).hom Z.ideal W.ideal d e
 
 /-- The ideal sheaf of a sum of Hilbert families is the product of their ideal sheaves. -/
 theorem HilbertFamily.add_ideal {T : Over S} (Z : HilbertFamily X T d) (W : HilbertFamily X T e) :

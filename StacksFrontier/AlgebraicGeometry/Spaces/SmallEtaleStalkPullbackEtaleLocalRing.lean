@@ -74,9 +74,10 @@ product indexed by a geometric fibre makes the problem diverge.
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.StalkPullback Stacks.Sheaves.StalkTransport
 
@@ -85,8 +86,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **The chartwise formula for a map out of the structure sheaf of `Y` on sheaves of sets.**
@@ -109,14 +111,14 @@ theorem smallEtaleStructureSetHom_postcomp_chart
     (hh : HEq (((SpacesEtale.toSpaces B S hS X).map h) ≫
         (spacesBaseChange B S hS f).projection.app
           ((comparisonFunctor B S hS Y).obj d.V)).hom
-      (yoneda.map d.g))
+      (CategoryTheory.yoneda.map d.g))
     (s : (smallEtaleStructureSetSheaf B S hS Y).obj.obj (op d.V)) :
     H.obj.map h.op
         (((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
             (smallEtaleRingedToposModulesHom B S hS f).fSharp ≫
           (smallEtaleRingedToposHom B S hS f).toToposHom.pushforward.map a ≫
           (smallEtaleRingedToposHom_pushforward B S hS f).hom.app H).hom.app (op d.V) s) =
-      a.hom.app (op d.U) (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
+      a.hom.app (op d.U) (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
   have hc := chartCorrespondence_postcomp B S hS f
     (smallEtaleStructureSetSheaf B S hS X) (smallEtaleStructureSetSheaf B S hS Y) H a
     ((fMapEquivPushforwardHom_ringUniverse B S hS f
@@ -128,7 +130,7 @@ theorem smallEtaleStructureSetHom_postcomp_chart
         (smallEtaleStructureSetSheaf B S hS X) (smallEtaleStructureSetSheaf B S hS Y)).symm
       ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
         (smallEtaleRingedToposModulesHom B S hS f).fSharp)).app d s =
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s := by
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s := by
     rw [setFSharp_eq_forgetRing_fSharp]
     exact smallEtaleRingedToposHom_chart B S hS f d s
   rw [hd] at hc
@@ -174,7 +176,7 @@ theorem smallEtaleStructureSetFiberMap_toPresheafFiber
           (smallEtaleStructureSetSheaf B S hS Y).obj s) =
       (etaleSitePoint B S hS X.obj x X.property).toPresheafFiber d.U p
         (smallEtaleStructureSetSheaf B S hS X).obj
-        (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
+        (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
   have := (spacesBaseChange_isMorphismOfSites B S hS f).isContinuous
   have hgerm : (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x) Y.property).toPresheafFiber
         d.V q (smallEtaleStructureSetSheaf B S hS Y).obj ≫
@@ -183,7 +185,7 @@ theorem smallEtaleStructureSetFiberMap_toPresheafFiber
         Pi.π (fun _ : GeometricFiber B S hS Y.obj (geometricPointMap f.hom x) d.V =>
           smallEtaleStructureSetFiber B S hS x) q := by
     rw [smallEtaleStructureSetFiberMap, fiberIso_comp_setFSharpInverseImage]
-    exact Point.toPresheafFiber_comp_skyscraperSheafAdjunction_homEquiv_symm
+    exact CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_comp_skyscraperSheafAdjunction_homEquiv_symm
       (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x) Y.property)
       (smallEtaleStructureSetSheaf B S hS Y) (smallEtaleStructureSetFiber B S hS x)
       (smallEtaleStructureSetSkyscraperHom B S hS f x) d.V q
@@ -195,7 +197,7 @@ theorem smallEtaleStructureSetFiberMap_toPresheafFiber
       (((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
         (smallEtaleRingedToposModulesHom B S hS f).fSharp).hom.app (op d.V) s))) ?_
   rw [spacesBaseChangeFiberIso_inv_app B S hS f x d p q hpq]
-  refine Eq.trans (types_congr_hom (Point.skyscraperPresheaf_map_π
+  refine Eq.trans (types_congr_hom (CategoryTheory.GrothendieckTopology.Point.skyscraperPresheaf_map_π
     (spacesEtaleSitePoint x) (baseChangeArrowOfChartDiagram B S hS f d)
     (smallEtaleStructureSetFiber B S hS x) p) _).symm ?_
   refine Eq.trans (congrArg (fun z =>
@@ -206,9 +208,9 @@ theorem smallEtaleStructureSetFiberMap_toPresheafFiber
         (smallEtaleStructureSetFiber B S hS x))
       (smallEtaleStructureSetUnit B S hS x) d (baseChangeArrowOfChartDiagram B S hS f d)
       (heq_of_eq (yoneda_map_baseChangeArrowOfChartDiagram B S hS f d)) s)) ?_
-  exact types_congr_hom (Point.skyscraperSheafAdjunction_unit_π
+  exact types_congr_hom (CategoryTheory.GrothendieckTopology.Point.skyscraperSheafAdjunction_unit_π
     (etaleSitePoint B S hS X.obj x X.property) (smallEtaleStructureSetSheaf B S hS X) d.U p)
-    (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s)
+    (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s)
 
 /-- **The homomorphism `(𝒪_Y)_{f ∘ x̄} ⟶ (𝒪_X)_{x̄}` of structure-sheaf stalks** along which
 Stacks 05V5 extends scalars, for the morphism of small étale ringed topoi of Stacks 03G8 and the
@@ -238,7 +240,7 @@ theorem smallEtaleStalkPullbackRingMap_toPresheafFiber
           (smallEtaleRingedTopos B S hS Y).O.obj s) =
       (etaleSitePoint B S hS X.obj x X.property).toPresheafFiber d.U p
         (smallEtaleRingedTopos B S hS X).O.obj
-        (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
+        (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
   refine Eq.trans (stalkRingMap_toPresheafFiber (smallEtaleRingedToposModulesHom B S hS f)
     (etaleSitePoint B S hS X.obj x X.property)
     (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x) Y.property)
@@ -252,10 +254,10 @@ theorem smallEtaleStalkPullbackRingMap_toPresheafFiber
     (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O.obj).hom.hom
     (ringStalkComparison_ringGerm (etaleSitePoint B S hS X.obj x X.property)
       (smallEtaleStructureRingSheaf B S hS X) d.U p
-      (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s))) ?_
+      (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s))) ?_
   exact Stacks.commRingPresheafFiberIso_hom_toPresheafFiber
     (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O.obj d.U p
-    (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s)
+    (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s)
 
 /-- **The germ characterization of the homomorphism of stalk rings.**  Transported to the étale
 local rings, the homomorphism along which Stacks 05V5 extends scalars pulls germs of regular
@@ -269,7 +271,7 @@ theorem isEtaleLocalRingMap_smallEtaleStalkPullbackRingMap :
   intro U V g hcomm hpoint
   refine RingHom.ext fun s => ?_
   have hX := pointStalkRingEquiv_germ_neighborhood B S hS X x U
-    (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g)) s)
+    (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g)) s)
   have hY := pointStalkRingEquiv_germ_neighborhood B S hS Y (geometricPointMap f.hom x) V s
   have hg := smallEtaleStalkPullbackRingMap_toPresheafFiber B S hS f x
     ⟨U.chart, V.chart, g, hcomm⟩
@@ -303,3 +305,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

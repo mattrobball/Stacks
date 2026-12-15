@@ -38,17 +38,19 @@ the neighbourhoods, one per point of `U`, are glued by
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z X Q Z' X' Q' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 05Y4 along arbitrary cartesian squares.** Let `z : Z ⟶ Q`, `x : X ⟶ Q` and
@@ -65,12 +67,12 @@ theorem exists_isPullback_relativeHom_of_isPullback (z : Z ⟶ Q) (x : X ⟶ Q) 
         Space.relativeHom B S hS Z X Q z x hZ hX hQ,
       IsPullback g (Space.relativeHomProjection B S hS Z' X' Q' z' x' hZ' hX' hQ')
         (Space.relativeHomProjection B S hS Z X Q z x hZ hX hQ) q := by
-  let e : Z' ≅ pullback q z := ha.flip.isoPullback
+  let e : Z' ≅ Limits.pullback q z := ha.flip.isoPullback
   have he : e.hom ≫ pullback.fst q z = z' := ha.flip.isoPullback_hom_fst
-  let ε : X' ≅ pullback q x := hc.flip.isoPullback
+  let ε : X' ≅ Limits.pullback q x := hc.flip.isoPullback
   have hε : ε.hom ≫ pullback.fst q x = x' := hc.flip.isoPullback_hom_fst
   let H := Space.relativeHomData B S hS Z X Q z x hZ hX hQ
-  let H' : Space.RelativeHomConstruction B S hS (pullback q z) (pullback q x) Q'
+  let H' : Space.RelativeHomConstruction B S hS (Limits.pullback q z) (Limits.pullback q x) Q'
       (pullback.fst q z) (pullback.fst q x) :=
     { functor := Space.relativeHom B S hS Z' X' Q' z' x' hZ' hX' hQ'
       projection := Space.relativeHomProjection B S hS Z' X' Q' z' x' hZ' hX' hQ'
@@ -107,8 +109,8 @@ theorem exists_affine_etale_isPullback_isProjectiveMorphism
     (s : (BigFppfOver.toScheme B integerBase hZ).obj S) :
     ∃ (U : BigFppfOver B integerBase hZ) (φ : U ⟶ S)
       (u : (BigFppfOver.toScheme B integerBase hZ).obj U),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) ∧
       (BigFppfOver.toScheme B integerBase hZ).map φ u = s ∧
       ∀ i, ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ (X i).total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) (X i).toBase
@@ -144,8 +146,8 @@ theorem isAlgebraicSpace_relativeHom_of_etaleLocal (hE : ProjectiveMorFunctorsBo
     (hxfp : Space.IsFinitePresentation B integerBase hZ x.hom)
     (hloc : ∀ s : (BigFppfOver.toScheme B integerBase hZ).obj U,
       ∃ (V : BigFppfOver B integerBase hZ) (φ : V ⟶ U),
-        Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
-        IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj V) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj V) ∧
         s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
         ∃ (Z₁ Z₂ : BigFppfOver B integerBase hZ) (q₁ : Z₁ ⟶ V) (q₂ : Z₂ ⟶ V)
           (p₁ : schemeSpace Z₁ ⟶ Z) (p₂ : schemeSpace Z₂ ⟶ X),
@@ -159,11 +161,11 @@ theorem isAlgebraicSpace_relativeHom_of_etaleLocal (hE : ProjectiveMorFunctorsBo
   classical
   choose V φ hφ hV hs Z₁ Z₂ q₁ q₂ p₁ p₂ hp₁ hp₂ hq₁ hq₂ using hloc
   -- the uniform bound: the neighbourhoods are étale over `U` and quasi-compact
-  set μ : Cardinal.{u} := 2 ^ ((BigFppfOver.toScheme B integerBase hZ).obj U).size
-  have hUc : ((BigFppfOver.toScheme B integerBase hZ).obj U).size < B.cutoff := U.left.property
+  set μ : Cardinal.{u} := 2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B integerBase hZ).obj U))
+  have hUc : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B integerBase hZ).obj U)) < B.cutoff := U.left.property
   have hμ : μ < B.cutoff := B.cutoff_isStrongPrelimit hUc
   obtain ⟨κ, hκ, hEκ⟩ := hE μ hμ
-  have hVsize : ∀ s, ((BigFppfOver.toScheme B integerBase hZ).obj (V s)).size ≤ μ := fun s => by
+  have hVsize : ∀ s, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B integerBase hZ).obj (V s))) ≤ μ := fun s => by
     have := hφ s
     have := hV s
     exact (Scheme.size_le_of_locallyOfFiniteType
@@ -248,3 +250,4 @@ theorem curveMorFunctorsAlgebraic_of_projectiveMorFunctorsBounded
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

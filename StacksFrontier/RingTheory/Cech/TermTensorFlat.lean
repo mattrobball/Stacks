@@ -32,7 +32,7 @@ flat `A`-module, so the whole term is `M ⊗[A] N` for a single flat module `N`.
 open CategoryTheory TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 
@@ -52,7 +52,7 @@ of `M` with a flat module: the direct sum of the localizations `A_{g_S}`. -/
 theorem nonempty_linearEquiv_cechTerm_tensor_flat {A : Type u} [CommRing A] {r : ℕ}
     (g : Fin r → A) (M : Type u) [AddCommGroup M] [Module A M] (p : ℕ) :
     ∃ (N : Type u) (_ : AddCommGroup N) (_ : Module A N) (_ : Module.Flat A N),
-      Nonempty (TensorProduct A M N ≃ₗ[A] Cech.cechTerm g M p) := by
+      Nonempty (TensorProduct A M N ≃ₗ[A] Root.Cech.cechTerm g M p) := by
   refine ⟨DirectSum {s : Finset (Fin r) // s.card = p}
       fun s => Localization (Cech.cechSub g s.val), inferInstance, inferInstance, inferInstance,
     ⟨(TensorProduct.directSumRight A A M fun s : {s : Finset (Fin r) // s.card = p} =>
@@ -67,9 +67,9 @@ theorem nonempty_iso_adicCompletionFunctor_single_cechTerm {A : Type u} [CommRin
     (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M] (p : ℕ) :
     Nonempty ((Stacks.Algebraization.adicCompletionFunctor A I hI).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
-          (ModuleCat.of A (Cech.cechTerm g M p))) ≅
+          (ModuleCat.of A (Root.Cech.cechTerm g M p))) ≅
       (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
-        (ModuleCat.of A (AdicCompletion I (Cech.cechTerm g M p)))) := by
+        (ModuleCat.of A (AdicCompletion I (Root.Cech.cechTerm g M p)))) := by
   obtain ⟨N, instGroup, instModule, instFlat, ⟨e⟩⟩ :=
     nonempty_linearEquiv_cechTerm_tensor_flat g M p
   let := instGroup

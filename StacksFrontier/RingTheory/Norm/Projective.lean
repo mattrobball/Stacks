@@ -45,6 +45,7 @@ When `A` is finite free over `R` this is `Algebra.norm`.
 * [Stacks Project, Tag 0BD2](https://stacks.math.columbia.edu/tag/0BD2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -208,6 +209,7 @@ theorem det_lmul_one {R A : Type u}
 end ProjectiveDeterminant
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable (R : Type u) {A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 
@@ -348,6 +350,7 @@ theorem projectiveNorm_eq_zero_of_field_hom
 end Algebra
 
 namespace Module
+open scoped _root_.Module
 
 /-- A module whose localizations at a spanning family are free is flat. -/
 private theorem flat_of_free_away {R M ι : Type u} [CommRing R] [AddCommGroup M] [Module R M]
@@ -435,3 +438,4 @@ theorem finite_and_projective_of_isFiniteLocallyFree
 end Module
 
 end
+end Stacks

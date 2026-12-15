@@ -42,15 +42,17 @@ matching the canonical images of the sections of `U` on both sides.
 * [Stacks Project, Tag 0BGW](https://stacks.math.columbia.edu/tag/0BGW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     {hX' : IsAlgebraicSpace B S hS X'}
 
@@ -177,3 +179,4 @@ theorem henselianLocalRingEquivOfIso_sectionHom (hx : pointsMap B S hS X e.hom x
 end AlgebraicGeometry.Space
 
 end
+end Stacks

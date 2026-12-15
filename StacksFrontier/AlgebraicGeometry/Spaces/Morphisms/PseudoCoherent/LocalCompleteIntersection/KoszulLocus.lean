@@ -51,17 +51,19 @@ algebraic space, and the statements below are at that generality.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The Koszul locus of a morphism of algebraic spaces is open in the point space of its
@@ -147,3 +149,4 @@ theorem koszulOpenSubspace_eq_preimage_of_setOf_koszulAt_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

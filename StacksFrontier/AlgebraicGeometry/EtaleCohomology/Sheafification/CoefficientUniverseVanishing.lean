@@ -49,7 +49,7 @@ quasi-separated scheme commutes with filtered colimits (Stacks 03Q5,
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -72,11 +72,11 @@ theorem preservesInjectiveObjects_uliftSheafFunctor_smallEtale_of_univLE (X : Sc
   let e := equivSmallModel.{max (u + 1) v₀} X.Etale
   let J₀ := e.inverse.inducedTopology X.smallEtaleTopology
   let : EssentiallySmall.{max (max (u + 1) v₀) v} (SmallModel.{max (u + 1) v₀} X.Etale) :=
-    essentiallySmall_lift.{v, max (u + 1) v₀} _
+    CategoryTheory.essentiallySmall_lift.{v, max (u + 1) v₀} _
   let : HasSheafify J₀ AddCommGrpCat.{max (max (u + 1) v₀) v} :=
-    hasSheafify_addCommGrpCat_of_essentiallySmall.{max (max (u + 1) v₀) v} J₀
+    CategoryTheory.hasSheafify_addCommGrpCat_of_essentiallySmall.{max (max (u + 1) v₀) v} J₀
   let : HasSheafify J₀ AddCommGrpCat.{max (u + 1) v₀} :=
-    hasSheafify_addCommGrpCat_of_essentiallySmall.{max (u + 1) v₀} J₀
+    CategoryTheory.hasSheafify_addCommGrpCat_of_essentiallySmall.{max (u + 1) v₀} J₀
   have : AddCommGrpCat.uliftFunctor.{v, max (u + 1) v₀}.PreservesInjectiveObjects :=
     preservesInjectiveObjects_addCommGrpCat_uliftFunctor.{v, max (u + 1) v₀}
   have h : (uliftSheafFunctor.{v, max (u + 1) v₀} J₀).PreservesInjectiveObjects :=
@@ -234,9 +234,9 @@ def smallSubpresheafCocone : Cocone (smallSubpresheafDiagram F) where
 /-- **The underlying presheaf of `F` is the filtered union of its small subpresheaves.** -/
 def smallSubpresheafCoconeIsColimit : IsColimit (smallSubpresheafCocone F) := by
   refine evaluationJointlyReflectsColimits _ fun U ↦ ?_
-  have : ReflectsColimitsOfShape (SmallSubpresheaf F) (forget AddCommGrpCat.{max (u + 1) v}) :=
+  have : ReflectsColimitsOfShape (SmallSubpresheaf F) (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) :=
     reflectsColimitsOfShape_of_reflectsIsomorphisms
-  apply isColimitOfReflects (forget AddCommGrpCat.{max (u + 1) v})
+  apply isColimitOfReflects (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})
   apply Types.FilteredColimit.isColimitOf'
   · exact fun y ↦ ⟨SmallSubpresheaf.generated y, ⟨y, SmallSubpresheaf.mem_generated y⟩, rfl⟩
   · exact fun S y z h ↦ ⟨S, 𝟙 S, congrArg _ (Subtype.ext h : y = z)⟩
@@ -303,8 +303,8 @@ def smallSubpresheafSheafIso (S : SmallSubpresheaf F) :
         ((presheafToSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj S.shrinkPresheaf) ≅
       (smallSubpresheafSheafDiagram F).obj S :=
   haveI : X.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-    wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
-  haveI := wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
+    AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
+  haveI := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
   haveI : X.smallEtaleTopology.PreservesSheafification AddCommGrpCat.uliftFunctor.{v, u + 1} :=
     preservesSheafification_uliftFunctor.{u + 1, u, u + 1, v}
   ((sheafComposeNatIso X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{v, u + 1}
@@ -345,8 +345,8 @@ theorem subsingleton_sheafH_of_forall_subsingleton_sheafH_univ (X : Scheme.{u})
     Subsingleton (Sheaf.H.{max (u + 1) v} F q) := by
   let R := (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived q
   have : X.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-    wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
-  have := wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
+    AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
   have : (uliftSheafFunctor.{v, u + 1} X.smallEtaleTopology).PreservesInjectiveObjects :=
     preservesInjectiveObjects_uliftSheafFunctor_smallEtale_of_univLE.{0, v} X
   have hpiece : ∀ S : SmallSubpresheaf F,

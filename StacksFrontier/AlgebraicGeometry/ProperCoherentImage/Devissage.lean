@@ -71,10 +71,11 @@ rather than bound with `have`, which would make it opaque.
 * [Stacks Project, Tag 05TE](https://stacks.math.columbia.edu/tag/05TE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,11 +95,11 @@ theorem isCoherent_of_exact₄ {A₀ A₁ A₂ A₃ A₄ : SheafOfModules.{u} R}
     (w₀ : f₀ ≫ f₁ = 0) (w₁ : f₁ ≫ f₂ = 0) (w₂ : f₂ ≫ f₃ = 0)
     (e₀ : (ShortComplex.mk f₀ f₁ w₀).Exact) (e₁ : (ShortComplex.mk f₁ f₂ w₁).Exact)
     (e₂ : (ShortComplex.mk f₂ f₃ w₂).Exact)
-    (h₀ : A₀.IsCoherent) (h₁ : A₁.IsCoherent) (h₃ : A₃.IsCoherent) (h₄ : A₄.IsCoherent) :
-    A₂.IsCoherent :=
-  ObjectProperty.prop_mid_of_exact₄
-    (P := fun M : SheafOfModules.{u} R => M.IsCoherent)
-    (fun _ hA => ObjectProperty.prop_obj₂_of_exact _ _ hA)
+    (h₀ : (Root.SheafOfModules.IsCoherent A₀)) (h₁ : (Root.SheafOfModules.IsCoherent A₁)) (h₃ : (Root.SheafOfModules.IsCoherent A₃)) (h₄ : (Root.SheafOfModules.IsCoherent A₄)) :
+    (Root.SheafOfModules.IsCoherent A₂) :=
+  CategoryTheory.ObjectProperty.prop_mid_of_exact₄
+    (P := fun M : SheafOfModules.{u} R => (Root.SheafOfModules.IsCoherent M))
+    (fun _ hA => CategoryTheory.ObjectProperty.prop_obj₂_of_exact _ _ hA)
     w₀ w₁ w₂ e₀ e₁ e₂ h₀ h₁ h₃ h₄
 
 end FiveTerm
@@ -121,16 +122,16 @@ noncomputable def higherDirectImageDeltaFunctor {X S : Scheme.{u}} (f : X ⟶ S)
 image. -/
 theorem higherDirectImageDeltaFunctor_functor {X S : Scheme.{u}} (f : X ⟶ S) (n : ℕ) :
     (higherDirectImageDeltaFunctor f).functor n =
-      (Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ) :=
+      (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ)) :=
   rfl
 
 /-! ### The two dévissage inputs -/
 
 /-- Every higher direct image of the terminal, that is zero, `𝒪_X`-module is coherent. -/
 theorem isCoherent_higherDirectImage_terminal {X S : Scheme.{u}} (f : X ⟶ S) (p : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj (⊤_ X.Modules)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj (⊤_ X.Modules))) := by
   refine ObjectProperty.prop_of_isZero
-    (P := fun M : SheafOfModules.{u} S.ringCatSheaf => M.IsCoherent) ?_
+    (P := fun M : SheafOfModules.{u} S.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)) ?_
   change IsZero (((higherDirectImageDeltaFunctor f).functor p).obj (⊤_ X.Modules))
   exact Functor.map_isZero _ ((isZero_zero X.Modules).of_iso
     (HasZeroObject.zeroIsoTerminal (C := X.Modules)).symm)
@@ -140,10 +141,10 @@ sequence of `𝒪_X`-modules. If every higher direct image of `F₁` and every h
 of `F₃` along `f` is coherent, then so is every higher direct image of `F₂`. -/
 theorem isCoherent_higherDirectImage_X₂_of_shortExact {X S : Scheme.{u}} (f : X ⟶ S)
     {T : ShortComplex X.Modules} (hT : T.ShortExact)
-    (h₁ : ∀ p : ℕ, (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₁).IsCoherent)
-    (h₃ : ∀ p : ℕ, (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₃).IsCoherent)
+    (h₁ : ∀ p : ℕ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₁)))
+    (h₃ : ∀ p : ℕ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₃)))
     (p : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₂).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₂)) := by
   match p with
   | 0 =>
       exact isCoherent_of_exact₄
@@ -176,7 +177,7 @@ theorem isCoherent_higherDirectImage_X₂_of_shortExact {X S : Scheme.{u}} (f : 
 
 /-- The source of a proper morphism to an affine locally Noetherian scheme is Noetherian. -/
 theorem isNoetherian_of_isProper_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine S]
-    [IsLocallyNoetherian S] [IsProper f] : IsNoetherian X :=
+    [IsLocallyNoetherian S] [IsProper f] : AlgebraicGeometry.IsNoetherian X :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   ⟨⟩
@@ -188,11 +189,11 @@ higher direct image of the direct image of a quasi-coherent ideal sheaf on an in
 subscheme of the source is coherent. -/
 def HigherDirectImageIsCoherentOnIntegralIdeals : Prop :=
   ∀ (X S : Scheme.{u}) (f : X ⟶ S), IsAffine S → IsLocallyNoetherian S → IsProper f →
-    ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → IsIntegral Z →
+    ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → AlgebraicGeometry.IsIntegral Z →
       ∀ I : (SheafOfModules.unit Z.ringCatSheaf).Submodule,
         I.toSheafOfModules.IsQuasicoherent → ∀ p : ℕ,
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj
-            ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)).IsCoherent
+          (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj
+            ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)))
 
 /-- Let `f : X ⟶ S` be a proper morphism to an affine locally Noetherian scheme, such that `X`
 admits irreducible dévissage. If every higher direct image along `f` of the direct image of a
@@ -201,17 +202,17 @@ direct image along `f` of every coherent `𝒪_X`-module is coherent. -/
 theorem isCoherent_higherDirectImage_of_integralIdeals {X S : Scheme.{u}} (f : X ⟶ S)
     [IsAffine S] [IsLocallyNoetherian S] [IsProper f]
     (hirr : Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage X)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → IsIntegral Z →
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → AlgebraicGeometry.IsIntegral Z →
       ∀ I : (SheafOfModules.unit Z.ringCatSheaf).Submodule,
         I.toSheafOfModules.IsQuasicoherent → ∀ p : ℕ,
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj
-            ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)).IsCoherent)
-    (F : X.Modules) (hF : F.IsCoherent) (p : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F).IsCoherent :=
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
+          (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj
+            ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))))
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (p : ℕ) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F)) :=
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
   Stacks.AlgebraicGeometry.IdealPowerSmul.property_of_irreducibleDevissage hirr
     (fun G => ∀ q : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj G).IsCoherent)
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj G)))
     (isCoherent_higherDirectImage_terminal f)
     (fun _ hT _ _ _ hP₁ hP₃ => isCoherent_higherDirectImage_X₂_of_shortExact f hT hP₁ hP₃)
     (fun i hi hZ I hI => hideal i hi hZ I hI)
@@ -221,7 +222,7 @@ theorem isCoherent_higherDirectImage_of_integralIdeals {X S : Scheme.{u}} (f : X
 `HigherDirectImageIsCoherentOnIntegralIdeals` implies
 `HigherDirectImageIsCoherentOverAffineBase`. -/
 theorem higherDirectImageIsCoherentOverAffineBase_of_integralIdeals
-    (hirr : ∀ Y : Scheme.{u}, IsNoetherian Y →
+    (hirr : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y →
       Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage Y)
     (hideal : HigherDirectImageIsCoherentOnIntegralIdeals.{u}) :
     HigherDirectImageIsCoherentOverAffineBase.{u} := fun X S f hS hN hf F hF p =>
@@ -243,7 +244,7 @@ theorem higherDirectImageIsCoherentOnIntegralIdeals_of_overAffineBase
 `HigherDirectImageIsCoherentOnIntegralIdeals` is equivalent to
 `HigherDirectImageIsCoherentOverAffineBase`. -/
 theorem higherDirectImageIsCoherentOnIntegralIdeals_iff_overAffineBase
-    (hirr : ∀ Y : Scheme.{u}, IsNoetherian Y →
+    (hirr : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y →
       Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage Y) :
     HigherDirectImageIsCoherentOnIntegralIdeals.{u} ↔
       HigherDirectImageIsCoherentOverAffineBase.{u} :=
@@ -253,7 +254,7 @@ theorem higherDirectImageIsCoherentOnIntegralIdeals_iff_overAffineBase
 /-- If every Noetherian scheme admits irreducible dévissage, then
 `HigherDirectImageIsCoherentOnIntegralIdeals` implies `HigherDirectImageIsCoherent`. -/
 theorem higherDirectImageIsCoherent_of_integralIdeals
-    (hirr : ∀ Y : Scheme.{u}, IsNoetherian Y →
+    (hirr : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y →
       Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage Y)
     (hideal : HigherDirectImageIsCoherentOnIntegralIdeals.{u}) :
     HigherDirectImageIsCoherent.{u} :=
@@ -263,3 +264,4 @@ theorem higherDirectImageIsCoherent_of_integralIdeals
 end AlgebraicGeometry.ProperCoherentImage
 
 end
+end Stacks

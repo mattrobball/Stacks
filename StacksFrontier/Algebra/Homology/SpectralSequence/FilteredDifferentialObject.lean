@@ -34,9 +34,10 @@ identification of the associated graded of the cohomology with a subquotient of 
 
 @[expose] public section
 
+namespace Stacks
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable (C : Type*) [Category C] [Abelian C]
 
@@ -106,7 +107,7 @@ For a filtered differential object `(K, F, d)` the *induced filtration* on the c
 short complex `K --d--> K --d--> K` and `F^p K` carries the restriction of `d`.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace FilteredDifferentialObject
 
@@ -197,7 +198,7 @@ Stacks 012I; those are `FilteredDifferentialObject.WeaklyConverges` and
 `StacksFrontier.Algebra.Homology.SpectralSequence.FilteredDifferentialObjectSpectralSequence`.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace FilteredDifferentialObject
 
@@ -282,38 +283,39 @@ which is the criterion for weak convergence.
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Preadditive
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive
 
 section
 
-variable {C : Type u} [Category.{v} C] [Abelian C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C]
 
 section ShortComplex
 
 /-- The cycles of a short complex, as a subobject of `S.X₂`, are the kernel of `S.g`. -/
-private lemma mk_iCycles (S : ShortComplex C) [S.HasHomology] :
-    Subobject.mk S.iCycles = kernelSubobject S.g :=
-  Subobject.mk_eq_mk_of_comm _ _ S.cyclesIsoKernel (by simp)
+private lemma mk_iCycles (S : CategoryTheory.ShortComplex C) [S.HasHomology] :
+    CategoryTheory.Subobject.mk S.iCycles = kernelSubobject S.g :=
+  CategoryTheory.Subobject.mk_eq_mk_of_comm _ _ S.cyclesIsoKernel (by simp)
 
-variable {S : ShortComplex C} [S.HasHomology]
+variable {S : CategoryTheory.ShortComplex C} [S.HasHomology]
 
 /-- The arrow of the pullback of `G` along `S.iCycles` lies in `G` when viewed in `S.X₂`. -/
-private lemma factors_pullback_arrow_comp_iCycles {S : ShortComplex C} [S.HasHomology]
-    (G : Subobject S.X₂) : G.Factors (((Subobject.pullback S.iCycles).obj G).arrow ≫ S.iCycles) :=
-  (pullback_factors_iff _ _ _).1 (Subobject.factors_self _)
+private lemma factors_pullback_arrow_comp_iCycles {S : CategoryTheory.ShortComplex C} [S.HasHomology]
+    (G : CategoryTheory.Subobject S.X₂) : G.Factors (((CategoryTheory.Subobject.pullback S.iCycles).obj G).arrow ≫ S.iCycles) :=
+  (pullback_factors_iff _ _ _).1 (CategoryTheory.Subobject.factors_self _)
 
 /-- Let `c` be a cycle of `S` lying in `G`, and suppose that in `S.X₂` it lies in
 `Im(S.f) ⊓ G ⊔ G'`. Then the class of `c` in homology lies in the image of the cycles lying in
 `G'`. -/
-private lemma factors_imageSubobject_homologyπ_of_factors_sup {G G' : Subobject S.X₂} {T : C}
+private lemma factors_imageSubobject_homologyπ_of_factors_sup {G G' : CategoryTheory.Subobject S.X₂} {T : C}
     (c : T ⟶ S.cycles) (hcG : G.Factors (c ≫ S.iCycles))
     (hc : (imageSubobject S.f ⊓ G ⊔ G').Factors (c ≫ S.iCycles)) :
-    (imageSubobject (((Subobject.pullback S.iCycles).obj G').arrow ≫ S.homologyπ)).Factors
+    (imageSubobject (((CategoryTheory.Subobject.pullback S.iCycles).obj G').arrow ≫ S.homologyπ)).Factors
       (c ≫ S.homologyπ) := by
   have hmod : (imageSubobject S.f ⊔ kernelSubobject S.g ⊓ G').Factors (c ≫ S.iCycles) := by
-    refine Subobject.factors_of_le _ ?_ ((Subobject.inf_factors _).2 ⟨(Subobject.inf_factors _).2
-      ⟨kernelSubobject_factors _ _ (by rw [Category.assoc, S.iCycles_g, comp_zero]), hcG⟩, hc⟩)
+    refine CategoryTheory.Subobject.factors_of_le _ ?_ ((CategoryTheory.Subobject.inf_factors _).2 ⟨(CategoryTheory.Subobject.inf_factors _).2
+      ⟨kernelSubobject_factors _ _ (by rw [CategoryTheory.Category.assoc, S.iCycles_g, comp_zero]), hcG⟩, hc⟩)
     calc (kernelSubobject S.g ⊓ G) ⊓ (imageSubobject S.f ⊓ G ⊔ G')
         ≤ (imageSubobject S.f ⊔ G') ⊓ kernelSubobject S.g :=
           le_inf (inf_le_right.trans (sup_le_sup_right inf_le_left _))
@@ -328,55 +330,55 @@ private lemma factors_imageSubobject_homologyπ_of_factors_sup {G G' : Subobject
   set L := S.liftCycles (imageSubobject S.f).arrow (imageSubobject_arrow_comp_eq_zero S.zero)
   set M := S.liftCycles ((kernelSubobject S.g ⊓ G').arrow) hγ0
   have hboundary : L ≫ S.homologyπ = 0 := by
-    rw [← cancel_epi (factorThruImageSubobject S.f), comp_zero, ← Category.assoc,
+    rw [← CategoryTheory.cancel_epi (factorThruImageSubobject S.f), comp_zero, ← CategoryTheory.Category.assoc,
       show factorThruImageSubobject S.f ≫ L = S.toCycles from by
-        rw [← cancel_mono S.iCycles, Category.assoc, S.liftCycles_i, imageSubobject_arrow_comp,
+        rw [← CategoryTheory.cancel_mono S.iCycles, CategoryTheory.Category.assoc, S.liftCycles_i, imageSubobject_arrow_comp,
           S.toCycles_i],
       S.toCycles_comp_homologyπ]
   have hclass : z ≫ c ≫ S.homologyπ = γ ≫ M ≫ S.homologyπ := by
-    rw [← Category.assoc, show z ≫ c = β ≫ L + γ ≫ M from by
-      rw [← cancel_mono S.iCycles, add_comp, Category.assoc, Category.assoc, Category.assoc,
+    rw [← CategoryTheory.Category.assoc, show z ≫ c = β ≫ L + γ ≫ M from by
+      rw [← CategoryTheory.cancel_mono S.iCycles, add_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
         S.liftCycles_i, S.liftCycles_i]
-      exact fac, add_comp, Category.assoc, Category.assoc, hboundary, comp_zero, zero_add]
-  have hfac : ((Subobject.pullback S.iCycles).obj G').Factors M := by
+      exact fac, add_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hboundary, comp_zero, zero_add]
+  have hfac : ((CategoryTheory.Subobject.pullback S.iCycles).obj G').Factors M := by
     rw [pullback_factors_iff, S.liftCycles_i]
-    exact Subobject.factors_of_le _ inf_le_right (Subobject.factors_self _)
+    exact CategoryTheory.Subobject.factors_of_le _ inf_le_right (CategoryTheory.Subobject.factors_self _)
   rw [Subobject.imageSubobject_factors_iff]
-  refine ⟨T', z, hz, γ ≫ ((Subobject.pullback S.iCycles).obj G').factorThru M hfac, ?_⟩
-  rwa [Category.assoc, ← Category.assoc _ ((Subobject.pullback S.iCycles).obj G').arrow,
-    Subobject.factorThru_arrow]
+  refine ⟨T', z, hz, γ ≫ ((CategoryTheory.Subobject.pullback S.iCycles).obj G').factorThru M hfac, ?_⟩
+  rwa [CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc _ ((CategoryTheory.Subobject.pullback S.iCycles).obj G').arrow,
+    CategoryTheory.Subobject.factorThru_arrow]
 
 /-- Let `c` be a cycle of `S` lying in `G`, and suppose that the class of `c` in homology lies in
 the image of the cycles lying in `G' ≤ G`. Then in `S.X₂` the cycle `c` lies in
 `Im(S.f) ⊓ G ⊔ G'`. -/
-private lemma factors_sup_of_factors_imageSubobject_homologyπ {G G' : Subobject S.X₂}
+private lemma factors_sup_of_factors_imageSubobject_homologyπ {G G' : CategoryTheory.Subobject S.X₂}
     (hG : G' ≤ G) {T : C} (c : T ⟶ S.cycles) (hcG : G.Factors (c ≫ S.iCycles))
-    (hc : (imageSubobject (((Subobject.pullback S.iCycles).obj G').arrow ≫ S.homologyπ)).Factors
+    (hc : (imageSubobject (((CategoryTheory.Subobject.pullback S.iCycles).obj G').arrow ≫ S.homologyπ)).Factors
       (c ≫ S.homologyπ)) :
     (imageSubobject S.f ⊓ G ⊔ G').Factors (c ≫ S.iCycles) := by
-  set P := (Subobject.pullback S.iCycles).obj G'
+  set P := (CategoryTheory.Subobject.pullback S.iCycles).obj G'
   obtain ⟨T', z, hz, x, fac⟩ := (Subobject.imageSubobject_factors_iff _ _).1 hc
   have hzero : (z ≫ c - x ≫ P.arrow) ≫ S.homologyπ = 0 := by
-    rw [sub_comp, Category.assoc, Category.assoc, fac, sub_self]
+    rw [sub_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, fac, sub_self]
   obtain ⟨T'', z', hz', ρ, fac'⟩ :=
-    (Limits.CokernelCofork.IsColimit.comp_π_eq_zero_iff_up_to_refinements
+    (CokernelCofork.IsColimit.comp_π_eq_zero_iff_up_to_refinements
       S.homologyIsCokernel _).1 hzero
   have hG' := factors_pullback_arrow_comp_iCycles G'
   have hsplit : (z' ≫ z) ≫ c ≫ S.iCycles
       = (z' ≫ (z ≫ c - x ≫ P.arrow)) ≫ S.iCycles + (z' ≫ x) ≫ (P.arrow ≫ S.iCycles) := by
-    simp only [comp_sub, sub_comp, Category.assoc, sub_add_cancel]
+    simp only [comp_sub, sub_comp, CategoryTheory.Category.assoc, sub_add_cancel]
   have him : (imageSubobject S.f).Factors ((z' ≫ (z ≫ c - x ≫ P.arrow)) ≫ S.iCycles) := by
-    rw [fac', Category.assoc, S.toCycles_i]
+    rw [fac', CategoryTheory.Category.assoc, S.toCycles_i]
     exact imageSubobject_factors_comp_self _ ρ
   have hg : G.Factors ((z' ≫ (z ≫ c - x ≫ P.arrow)) ≫ S.iCycles) := by
     rw [eq_sub_of_add_eq hsplit.symm]
-    exact Subobject.factors_sub _ _ (Subobject.factors_of_factors_right _ hcG)
-      (Subobject.factors_of_factors_right _ (Subobject.factors_of_le _ hG hG'))
+    exact Subobject.factors_sub _ _ (CategoryTheory.Subobject.factors_of_factors_right _ hcG)
+      (CategoryTheory.Subobject.factors_of_factors_right _ (CategoryTheory.Subobject.factors_of_le _ hG hG'))
   refine Subobject.factors_of_epi_comp z _ (Subobject.factors_of_epi_comp z' _ ?_)
-  rw [← Category.assoc, hsplit]
-  exact Subobject.factors_add _ _
-    (Subobject.sup_factors_of_factors_left ((Subobject.inf_factors _).2 ⟨him, hg⟩))
-    (Subobject.sup_factors_of_factors_right (Subobject.factors_of_factors_right _ hG'))
+  rw [← CategoryTheory.Category.assoc, hsplit]
+  exact CategoryTheory.Subobject.factors_add _ _
+    (CategoryTheory.Subobject.sup_factors_of_factors_left ((CategoryTheory.Subobject.inf_factors _).2 ⟨him, hg⟩))
+    (CategoryTheory.Subobject.sup_factors_of_factors_right (CategoryTheory.Subobject.factors_of_factors_right _ hG'))
 
 end ShortComplex
 
@@ -391,26 +393,26 @@ the graded piece of the cohomology for the induced filtration, by the isomorphis
 the two quotient maps out of `Ker(d) ⊓ F^p K`. In particular the limit term `E_∞^p = Zinf / Binf`
 is defined and has `gr^p H(K, d)` as a subquotient. -/
 @[stacks 012F]
-public theorem gr_homology_isSubquotient_stablePage {C : Type u} [Category.{v} C] [Abelian C]
-    {K : C} {d : K ⟶ K} (hd : d ≫ d = 0) {F : ℤ → Subobject K} {p : ℤ} (hFp : F (p + 1) ≤ F p)
-    {Zinf Binf : Subobject K}
+public theorem gr_homology_isSubquotient_stablePage {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C]
+    {K : C} {d : K ⟶ K} (hd : d ≫ d = 0) {F : ℤ → CategoryTheory.Subobject K} {p : ℤ} (hFp : F (p + 1) ≤ F p)
+    {Zinf Binf : CategoryTheory.Subobject K}
     (hZinf : IsGLB (Set.range fun r : ℕ =>
-      F p ⊓ (Subobject.pullback d).obj (F (p + (r : ℤ))) ⊔ F (p + 1)) Zinf)
+      F p ⊓ (CategoryTheory.Subobject.pullback d).obj (F (p + (r : ℤ))) ⊔ F (p + 1)) Zinf)
     (hBinf : IsLUB (Set.range fun r : ℕ =>
       F p ⊓ imageSubobject ((F (p - (r : ℤ))).arrow ≫ d) ⊔ F (p + 1)) Binf)
-    {D N : Subobject K} (hD : D = imageSubobject d ⊓ F p ⊔ F (p + 1))
+    {D N : CategoryTheory.Subobject K} (hD : D = imageSubobject d ⊓ F p ⊔ F (p + 1))
     (hN : N = kernelSubobject d ⊓ F p ⊔ F (p + 1))
     (j : (D : C) ⟶ (N : C)) (hj : j ≫ N.arrow = D.arrow)
-    {V W : Subobject (ShortComplex.mk d d hd).cycles}
-    (hV : V = (Subobject.pullback (ShortComplex.mk d d hd).iCycles).obj (F p))
-    (hW : W = (Subobject.pullback (ShortComplex.mk d d hd).iCycles).obj (F (p + 1)))
-    {FH FH' : Subobject (ShortComplex.mk d d hd).homology}
-    (hFH : FH = imageSubobject (V.arrow ≫ (ShortComplex.mk d d hd).homologyπ))
-    (hFH' : FH' = imageSubobject (W.arrow ≫ (ShortComplex.mk d d hd).homologyπ))
+    {V W : CategoryTheory.Subobject (CategoryTheory.ShortComplex.mk d d hd).cycles}
+    (hV : V = (CategoryTheory.Subobject.pullback (CategoryTheory.ShortComplex.mk d d hd).iCycles).obj (F p))
+    (hW : W = (CategoryTheory.Subobject.pullback (CategoryTheory.ShortComplex.mk d d hd).iCycles).obj (F (p + 1)))
+    {FH FH' : CategoryTheory.Subobject (CategoryTheory.ShortComplex.mk d d hd).homology}
+    (hFH : FH = imageSubobject (V.arrow ≫ (CategoryTheory.ShortComplex.mk d d hd).homologyπ))
+    (hFH' : FH' = imageSubobject (W.arrow ≫ (CategoryTheory.ShortComplex.mk d d hd).homologyπ))
     (ι : (FH' : C) ⟶ (FH : C)) (hι : ι ≫ FH.arrow = FH'.arrow)
-    (a : (V : C) ⟶ (N : C)) (ha : a ≫ N.arrow = V.arrow ≫ (ShortComplex.mk d d hd).iCycles)
+    (a : (V : C) ⟶ (N : C)) (ha : a ≫ N.arrow = V.arrow ≫ (CategoryTheory.ShortComplex.mk d d hd).iCycles)
     (b : (V : C) ⟶ (FH : C))
-    (hb : b ≫ FH.arrow = V.arrow ≫ (ShortComplex.mk d d hd).homologyπ) :
+    (hb : b ≫ FH.arrow = V.arrow ≫ (CategoryTheory.ShortComplex.mk d d hd).homologyπ) :
     Binf ≤ D ∧ D ≤ N ∧ N ≤ Zinf ∧
       ∃ e : cokernel j ≅ cokernel ι, a ≫ cokernel.π j ≫ e.hom = b ≫ cokernel.π ι := by
   refine ⟨hBinf.2 ?_, ?_, hZinf.2 ?_, ?_⟩
@@ -422,33 +424,34 @@ public theorem gr_homology_isSubquotient_stablePage {C : Type u} [Category.{v} C
     exact sup_le_sup_right (inf_le_inf_right _ (_root_.image_le_kernel d d hd)) _
   · rintro X ⟨r, rfl⟩
     rw [hN]
-    refine sup_le_sup_right (le_inf inf_le_right (Subobject.le_of_factors ?_)) _
+    refine sup_le_sup_right (le_inf inf_le_right (CategoryTheory.Subobject.le_of_factors ?_)) _
     rw [pullback_factors_iff, Subobject.arrow_comp_eq_zero_of_le_kernelSubobject
       (inf_le_left : kernelSubobject d ⊓ F p ≤ _)]
-    exact Subobject.factors_zero
+    exact CategoryTheory.Subobject.factors_zero
   · have hVp : ∀ {T : C} (g : T ⟶ (V : C)),
-        (F p).Factors ((g ≫ V.arrow) ≫ (ShortComplex.mk d d hd).iCycles) := by
+        (F p).Factors ((g ≫ V.arrow) ≫ (CategoryTheory.ShortComplex.mk d d hd).iCycles) := by
       intro T g
-      rw [Category.assoc]
-      exact Subobject.factors_of_factors_right _
-        (by rw [hV]; exact factors_pullback_arrow_comp_iCycles (S := ShortComplex.mk d d hd) _)
-    have hVN : Subobject.mk (V.arrow ≫ (ShortComplex.mk d d hd).iCycles)
+      rw [CategoryTheory.Category.assoc]
+      exact CategoryTheory.Subobject.factors_of_factors_right _
+        (by rw [hV]; exact factors_pullback_arrow_comp_iCycles (S := CategoryTheory.ShortComplex.mk d d hd) _)
+    have hVN : CategoryTheory.Subobject.mk (V.arrow ≫ (CategoryTheory.ShortComplex.mk d d hd).iCycles)
         = kernelSubobject d ⊓ F p := by
       rw [hV, Subobject.mk_pullback_arrow_comp, mk_iCycles]
-    have : Mono (a ≫ N.arrow) := by rw [ha]; infer_instance
-    have hNsup : N ≤ Subobject.mk (a ≫ N.arrow) ⊔ F (p + 1) := by
+    have : CategoryTheory.Mono (a ≫ N.arrow) := by rw [ha]; infer_instance
+    have hNsup : N ≤ CategoryTheory.Subobject.mk (a ≫ N.arrow) ⊔ F (p + 1) := by
       simp only [ha]
       rw [hVN, hN]
-    have hepia : Epi (a ≫ cokernel.π j) :=
+    have hepia : CategoryTheory.Epi (a ≫ cokernel.π j) :=
       Subobject.epi_comp_cokernel_π j hj a hNsup (by rw [hD]; exact le_sup_right)
-    have : Epi b := Subobject.epi_of_comp_arrow_eq hFH b hb
+    have : CategoryTheory.Epi b := Subobject.epi_of_comp_arrow_eq hFH b hb
     refine Subobject.exists_iso_cokernel_of_factors_iff j hj ι hι a b ?_
     intro T g
     rw [ha, hb, hD, hFH', hW]
-    simp only [← Category.assoc]
-    exact ⟨factors_imageSubobject_homologyπ_of_factors_sup (S := ShortComplex.mk d d hd) _ (hVp g),
-      factors_sup_of_factors_imageSubobject_homologyπ (S := ShortComplex.mk d d hd) hFp _ (hVp g)⟩
+    simp only [← CategoryTheory.Category.assoc]
+    exact ⟨factors_imageSubobject_homologyπ_of_factors_sup (S := CategoryTheory.ShortComplex.mk d d hd) _ (hVp g),
+      factors_sup_of_factors_imageSubobject_homologyπ (S := CategoryTheory.ShortComplex.mk d d hd) hFp _ (hVp g)⟩
 
 end CategoryTheory
 
 end
+end Stacks

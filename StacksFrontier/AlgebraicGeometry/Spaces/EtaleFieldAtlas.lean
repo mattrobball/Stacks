@@ -43,18 +43,20 @@ field `k` is itself the spectrum of a field `k'`, and `k` is a finite separable 
 * [Stacks Project, Tag 03DZ](https://stacks.math.columbia.edu/tag/03DZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The comparison isomorphisms of `AlgebraicGeometry.Space.pointsYonedaIso` carry the map of
 functors of points induced by a morphism between images of a fully faithful presenting functor
 to the map of represented presheaves induced by its preimage. -/
-theorem pointsYonedaIso_inv_comp {C : Type v} [Category.{u} C] {S : Scheme.{u}} (Φ : C ⥤ Over S)
+theorem pointsYonedaIso_inv_comp {C : Type v} [Category.{u} C] {S : AlgebraicGeometry.Scheme.{u}} (Φ : C ⥤ Over S)
     [Φ.Full] [Φ.Faithful] {X Y : C} (φ : Φ.obj X ⟶ Φ.obj Y) :
     (pointsYonedaIso Φ X).inv ≫ Φ.op.whiskerLeft (yoneda.map φ) ≫ (pointsYonedaIso Φ Y).hom =
       yoneda.map (Φ.preimage φ) := by
@@ -67,17 +69,17 @@ theorem pointsYonedaIso_inv_comp {C : Type v} [Category.{u} C] {S : Scheme.{u}} 
 represented by `t, s : R ⟶ U` is represented by any object `U'` of the site receiving from `U`
 a faithfully flat morphism of finite presentation whose kernel pair is again `t, s`. -/
 theorem exists_iso_yoneda_of_isPullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {U R U' : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F) (t s : R ⟶ U)
     (hR : IsPullback (yoneda.map t) (yoneda.map s) f f)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (π : (Over.post B.inclusion).obj U ⟶ (Over.post B.inclusion).obj U')
-    (hflat : Flat π.left) (hlfp : LocallyOfFinitePresentation π.left)
-    (hsurjπ : Surjective π.left)
+    (hflat : AlgebraicGeometry.Flat π.left) (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation π.left)
+    (hsurjπ : AlgebraicGeometry.Surjective π.left)
     (hπ : IsPullback ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s) π π) :
     ∃ (m : U ⟶ U') (e : F ≅ yoneda.obj U'),
       (Over.post B.inclusion).map m = π ∧ f ≫ e.hom = yoneda.map m := by
@@ -134,7 +136,7 @@ theorem exists_iso_yoneda_of_isPullback
     change Presheaf.IsLocallySurjective J p
     rw [hp]
     infer_instance
-  obtain ⟨hcolimM⟩ := Sheaf.nonempty_isColimitCoforkOfKernelPair tf sf pf hwp hker hlocsurj
+  obtain ⟨hcolimM⟩ := CategoryTheory.Sheaf.nonempty_isColimitCoforkOfKernelPair tf sf pf hwp hker hlocsurj
   obtain ⟨hcolimF⟩ := hcolimF
   have hpres : f ≫ ((sheafToPresheaf J (Type u)).mapIso
       (IsColimit.coconePointUniqueUpToIso hcolimF hcolimM)).hom = p :=
@@ -160,14 +162,14 @@ of arrows admits a quotient: an affine scheme over `S`, no larger than the schem
 quotient of, receiving a surjective finite locally free morphism whose kernel pair is the
 relation. -/
 @[sga "3 V 7.1" "special case"]
-theorem exists_quotient_of_isFiniteLocallyFree_relation (S : Scheme.{u}) {R U : Over S}
-    (t s : R ⟶ U) [IsAffine U.left] [IsAffine R.left]
+theorem exists_quotient_of_isFiniteLocallyFree_relation (S : AlgebraicGeometry.Scheme.{u}) {R U : Over S}
+    (t s : R ⟶ U) [AlgebraicGeometry.IsAffine U.left] [AlgebraicGeometry.IsAffine R.left]
     [Stacks.Morphisms.IsFiniteLocallyFree s.left]
     [Stacks.Morphisms.IsFiniteLocallyFree t.left]
     [IsEquivalenceRelation t s] :
-    ∃ (A : Type u) (_ : CommRing A) (g : Spec (.of A) ⟶ S) (π : U ⟶ Over.mk g),
-      (Spec (CommRingCat.of A)).size ≤ U.left.size ∧
-        Stacks.Morphisms.IsFiniteLocallyFree π.left ∧ Surjective π.left ∧
+    ∃ (A : Type u) (_ : CommRing A) (g : AlgebraicGeometry.Spec (.of A) ⟶ S) (π : U ⟶ Over.mk g),
+      (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of A))) ≤ (AlgebraicGeometry.Scheme.size U.left) ∧
+        Stacks.Morphisms.IsFiniteLocallyFree π.left ∧ AlgebraicGeometry.Surjective π.left ∧
         IsPullback t s π π := by
   classical
   set j : Stacks.Groupoids.PreRelation R U := prod.lift t s with hj
@@ -186,8 +188,8 @@ theorem exists_quotient_of_isFiniteLocallyFree_relation (S : Scheme.{u}) {R U : 
     rw [hsrcG]; simp [Over.eqToHom_left]
   have htgtL : G.target.left = eqToHom haL ≫ t.left ≫ eqToHom hoL.symm := by
     rw [htgtG]; simp [Over.eqToHom_left]
-  have _ : IsAffine G.objects.left := by rw [hoL]; infer_instance
-  have _ : IsAffine G.arrows.left := by rw [haL]; infer_instance
+  have _ : AlgebraicGeometry.IsAffine G.objects.left := by rw [hoL]; infer_instance
+  have _ : AlgebraicGeometry.IsAffine G.arrows.left := by rw [haL]; infer_instance
   have hconj : ∀ (g : R ⟶ U) [Stacks.Morphisms.IsFiniteLocallyFree g.left],
       Stacks.Morphisms.IsFiniteLocallyFree (eqToHom haL ≫ g.left ≫ eqToHom hoL.symm) :=
     fun g _ ↦ MorphismProperty.RespectsIso.precomp
@@ -208,27 +210,27 @@ theorem exists_quotient_of_isFiniteLocallyFree_relation (S : Scheme.{u}) {R U : 
   have hπL : π₀.left =
       eqToHom hoL.symm ≫ (GroupoidScheme.toInvariantSpectrumOver G).left := by
     rw [hπ₀]; simp [Over.eqToHom_left]
-  have hsize : (Spec (CommRingCat.of ↥(invariantRing G))).size ≤ U.left.size := by
+  have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of ↥(invariantRing G)))) ≤ (AlgebraicGeometry.Scheme.size U.left) := by
     rw [Scheme.size_Spec, Scheme.size_of_isAffine U.left]
     refine max_le_max le_rfl ?_
     calc Cardinal.mk ↥(CommRingCat.of ↥(invariantRing G))
         ≤ Cardinal.mk ↥Γ(G.objects.left, ⊤) :=
           Cardinal.mk_le_of_injective Subtype.val_injective
       _ = Cardinal.mk ↥Γ(U.left, ⊤) :=
-          congrArg (fun X : Scheme.{u} => Cardinal.mk ↥Γ(X, ⊤)) hoL
+          congrArg (fun X : AlgebraicGeometry.Scheme.{u} => Cardinal.mk ↥Γ(X, ⊤)) hoL
   have hflf : Stacks.Morphisms.IsFiniteLocallyFree π₀.left := by
     rw [hπL]
     exact MorphismProperty.RespectsIso.precomp
       (@Stacks.Morphisms.IsFiniteLocallyFree.{u}) _ _
       (GroupoidScheme.isFiniteLocallyFree_objectsToInvariantSpectrum G)
-  have _ : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hsurj0 : Surjective (GroupoidScheme.toInvariantSpectrumOver G).left := by
+  have hsurj0 : AlgebraicGeometry.Surjective (GroupoidScheme.toInvariantSpectrumOver G).left := by
     rw [GroupoidScheme.toInvariantSpectrumOver_left]
     exact ⟨GroupoidScheme.surjective_objectsToInvariantSpectrum G⟩
-  have hsurjπ : Surjective π₀.left := by
+  have hsurjπ : AlgebraicGeometry.Surjective π₀.left := by
     rw [hπL]
-    exact MorphismProperty.RespectsIso.precomp (@Surjective.{u}) _ _ hsurj0
+    exact MorphismProperty.RespectsIso.precomp (@AlgebraicGeometry.Surjective.{u}) _ _ hsurj0
   have hpb : IsPullback t s π₀ π₀ := by
     refine (GroupoidScheme.isPullback_toInvariantSpectrumOver G).of_iso (eqToIso ha)
       (eqToIso ho) (eqToIso ho) (Iso.refl _) ?_ ?_ ?_ ?_
@@ -245,21 +247,21 @@ theorem exists_quotient_of_isFiniteLocallyFree_relation (S : Scheme.{u}) {R U : 
 spectrum of a field `k` is itself a field, and `k` is a finite extension of it. The given
 morphism is then the one induced by that extension. -/
 theorem exists_algebra_isField_of_isFinite_flat_surjective {A : Type u} [CommRing A]
-    (k : Type u) [Field k] (ψ : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A))
-    (hfin : _root_.AlgebraicGeometry.IsFinite ψ) (hflat : Flat ψ) (hsurj : Surjective ψ) :
+    (k : Type u) [Field k] (ψ : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
+    (hfin : _root_.AlgebraicGeometry.IsFinite ψ) (hflat : AlgebraicGeometry.Flat ψ) (hsurj : AlgebraicGeometry.Surjective ψ) :
     ∃ (_ : Algebra A k) (_ : Module.Finite A k), IsField A ∧
-      ψ = Spec.map (CommRingCat.ofHom (algebraMap A k)) := by
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective ψ
+      ψ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A k)) := by
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective ψ
   let instAlg : Algebra A k := φ.hom.toAlgebra
   have hφ' : φ = CommRingCat.ofHom (algebraMap A k) :=
     CommRingCat.hom_ext (RingHom.algebraMap_toAlgebra φ.hom).symm
-  have hFin : _root_.AlgebraicGeometry.IsFinite (Spec.map φ) := by rw [hφ]; exact hfin
+  have hFin : _root_.AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map φ) := by rw [hφ]; exact hfin
   let instFinite : Module.Finite A k :=
     (_root_.AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp hFin
   let instFF : Module.FaithfullyFlat A k := by
     refine RingHom.faithfullyFlat_algebraMap_iff.mp ?_
     simpa [RingHom.algebraMap_toAlgebra] using
-      (flat_and_surjective_SpecMap_iff φ).mp
+      (AlgebraicGeometry.flat_and_surjective_SpecMap_iff φ).mp
         ⟨by rw [hφ]; exact hflat, by rw [hφ]; exact hsurj⟩
   have _ : Algebra.IsIntegral A k := Algebra.IsIntegral.of_finite A k
   refine ⟨instAlg, instFinite, isField_of_isIntegral_of_isField
@@ -271,22 +273,22 @@ spectrum of a field `k` is the spectrum of a field `k'`, and `k` is a finite sep
 of `k'`. -/
 @[stacks 03DZ]
 theorem exists_iso_yoneda_spec_of_surjective_etale_fieldSpec
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal F)
     (k : Type u) [Field k] {U : BigFppfOver B S hS}
-    (eU : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of k)) (f : yoneda.obj U ⟶ F)
+    (eU : (BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of k)) (f : yoneda.obj U ⟶ F)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k' k) (_ : Module.Finite k' k)
       (_ : Algebra.IsSeparable k' k) (U' : BigFppfOver B S hS)
-      (eU' : (BigFppfOver.toScheme B S hS).obj U' ≅ Spec (.of k'))
+      (eU' : (BigFppfOver.toScheme B S hS).obj U' ≅ AlgebraicGeometry.Spec (.of k'))
       (m : U ⟶ U') (e : F ≅ yoneda.obj U'),
       f ≫ e.hom = yoneda.map m ∧
         eU.inv ≫ (BigFppfOver.toScheme B S hS).map m ≫ eU'.hom =
-          Spec.map (CommRingCat.ofHom (algebraMap k' k)) := by
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k' k)) := by
   classical
   have hrep : yoneda.relativelyRepresentable f := hsurj.rep
   set R : BigFppfOver B S hS := hrep.pullback f with hRdef
@@ -297,31 +299,31 @@ theorem exists_iso_yoneda_spec_of_surjective_etale_fieldSpec
     Stacks.Spaces.compactSpace_of_iso eU.symm inferInstance
   have hRcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj R) :=
     compactSpace_of_isAbsolutelyQuasiSeparated B S hS B.contains_terminal hqs hR hUcpt hUcpt
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := IsAffine.of_isIso eU.hom
-  have _ : MorphismProperty.RespectsIso (@Etale.{u}) :=
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := AlgebraicGeometry.IsAffine.of_isIso eU.hom
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hsE : Etale ((BigFppfOver.toScheme B S hS).map s) :=
+  have hsE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) :=
     hetale.property f (yoneda.map t) s hR
-  have htE : Etale ((BigFppfOver.toScheme B S hS).map t) :=
+  have htE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) :=
     hetale.property f (yoneda.map s) t hR.flip
-  have hqE : ∀ g : R ⟶ U, Etale ((BigFppfOver.toScheme B S hS).map g) →
-      Etale ((BigFppfOver.toScheme B S hS).map g ≫ eU.hom) := fun g hg ↦
-    MorphismProperty.RespectsIso.postcomp (@Etale.{u}) eU.hom _ hg
-  have hRaff : IsAffine ((BigFppfOver.toScheme B S hS).obj R) := by
-    have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map s ≫ eU.hom) :=
+  have hqE : ∀ g : R ⟶ U, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g ≫ eU.hom) := fun g hg ↦
+    MorphismProperty.RespectsIso.postcomp (@AlgebraicGeometry.Etale.{u}) eU.hom _ hg
+  have hRaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) := by
+    have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map s ≫ eU.hom) :=
       quasiCompact_of_compactSpace_of_isAffine _ inferInstance hRcpt
     obtain ⟨_, _⟩ := (etale_iff_unramified_over_field k
       ((BigFppfOver.toScheme B S hS).map s ≫ eU.hom)).mp (hqE s hsE)
     exact isAffine_of_unramified_quasiCompact k ((BigFppfOver.toScheme B S hS).map s ≫ eU.hom)
-  have hflf : ∀ g : R ⟶ U, Etale ((BigFppfOver.toScheme B S hS).map g) →
+  have hflf : ∀ g : R ⟶ U, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) →
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map g) := fun g hg ↦ by
     have _ := hqE g hg
     exact (MorphismProperty.cancel_right_of_respectsIso
       (@Stacks.Morphisms.IsFiniteLocallyFree.{u}) _ eU.hom).1
       ((Stacks.Morphisms.isFiniteLocallyFree_iff_of_specTarget _).mpr
         ⟨isFinite_of_isAffine_of_etale_over_field k _, inferInstance, inferInstance⟩)
-  have _ : IsAffine ((Over.post B.inclusion).obj U).left := hUaff
-  have _ : IsAffine ((Over.post B.inclusion).obj R).left := hRaff
+  have _ : AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj U).left := hUaff
+  have _ : AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj R).left := hRaff
   have _ : Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map s).left :=
     hflf s hsE
   have _ : Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map t).left :=
@@ -332,16 +334,16 @@ theorem exists_iso_yoneda_spec_of_surjective_etale_fieldSpec
   obtain ⟨A, _, g, π, hsize, hflf, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S
       ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)
-  have hk' : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.property
+  have hk' : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.property
   set U' : BigFppfOver B S hS := Over.mk (⟨g⟩ : B.obj hk' ⟶ B.obj hS) with hU'def
-  let eU' : (BigFppfOver.toScheme B S hS).obj U' ≅ Spec (CommRingCat.of A) := Iso.refl _
+  let eU' : (BigFppfOver.toScheme B S hS).obj U' ≅ AlgebraicGeometry.Spec (CommRingCat.of A) := Iso.refl _
   obtain ⟨m, e, hmπ, he⟩ :=
     exists_iso_yoneda_of_isPullback B S hS hF f t s hR hsurj hetale (U' := U') π
       (Stacks.Morphisms.IsFiniteLocallyFree.flat π.left)
       (Stacks.Morphisms.IsFiniteLocallyFree.locallyOfFinitePresentation π.left) hsurjπ hpb
   have hmleft : (BigFppfOver.toScheme B S hS).map m = π.left :=
     congrArg (fun h => h.left) hmπ
-  have hcancel : ∀ (P : MorphismProperty Scheme.{u}), P.RespectsIso →
+  have hcancel : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}), P.RespectsIso →
       P π.left → P (eU.inv ≫ π.left) :=
     fun P _ hP ↦ MorphismProperty.RespectsIso.precomp P eU.inv _ hP
   obtain ⟨instAlg, instFinite, hAfield, hψ⟩ :=
@@ -353,20 +355,20 @@ theorem exists_iso_yoneda_spec_of_surjective_etale_fieldSpec
       (hcancel _ MorphismProperty.IsStableUnderBaseChange.respectsIso hsurjπ)
   let instFieldA : Field A := hAfield.toField
   have hPe : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map m) := by
     rw [← he]
     exact MorphismProperty.RespectsIso.postcomp _ e.hom f hetale
-  have hmE : Etale ((BigFppfOver.toScheme B S hS).map m) :=
+  have hmE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) :=
     MorphismProperty.of_relative_map
-      (P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) (F := yoneda) hPe
-  have hEt : Etale (Spec.map (CommRingCat.ofHom (algebraMap A k))) := by
+  have hEt : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A k))) := by
     rw [← hψ]
     exact hcancel _ MorphismProperty.IsStableUnderBaseChange.respectsIso (hmleft ▸ hmE)
   have hSep : Algebra.IsSeparable A k := by
     have hre : RingHom.Etale (algebraMap A k) := by
-      simpa using (HasRingHomProperty.Spec_iff (P := @Etale)).mp hEt
+      simpa using (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp hEt
     have _ : Algebra.Etale A k := (RingHom.etale_algebraMap (R := A) (S := k)).mp hre
     rw [← Algebra.FormallyEtale.iff_isSeparable]
     infer_instance
@@ -377,3 +379,4 @@ theorem exists_iso_yoneda_spec_of_surjective_etale_fieldSpec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

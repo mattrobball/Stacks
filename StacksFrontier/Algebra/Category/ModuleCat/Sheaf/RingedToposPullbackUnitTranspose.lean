@@ -24,13 +24,15 @@ structure sheaves is invertible as soon as its transpose is `f♯` on underlying
   morphisms of maps with the same underlying sheaf map are invertible together.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w v' u' w'
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -44,12 +46,12 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
 /-- **The transpose of the unit comparison `f^*O_D ⟶ O_C` is the structure map**, on
 underlying sheaves of sets. -/
 lemma moduleSheafFunctor_map_homEquiv_pullbackModulesUnitIso_inv :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
         (f.pullbackAdjPushforwardModules.homEquiv _ _
           (Stacks.Sheaves.FinitePresentation.pullbackModulesUnitIso f.toModulesHom).inv) =
       (sheafCompose Y.J (forget RingCat.{w'})).map f.fSharpRing := by
   refine (congrArg
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
     (Adjunction.homEquiv_ofNatIsoRight_apply
       (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules f.toModulesHom)
       f.toModulesPushforwardIso
@@ -71,7 +73,7 @@ theorem isIso_homEquiv_symm_of_moduleSheafFunctor_map
     (b : B ⟶ SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))
     (hb : IsIso b)
     (β : A ⟶ f.pushforwardModules.obj B)
-    (hβ : (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+    (hβ : (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
         (a ≫ β ≫ f.pushforwardModules.map b) =
       (sheafCompose Y.J (forget RingCat.{w'})).map f.fSharpRing) :
     IsIso ((f.pullbackAdjPushforwardModules.homEquiv A B).symm β) := by
@@ -108,7 +110,7 @@ theorem isIso_homEquiv_symm_of_eq_unit
     (hA : A = SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))
     (hB : B = SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))
     (β : A ⟶ f.pushforwardModules.obj B)
-    (hβ : (Sheaf.moduleSheafFunctor
+    (hβ : (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map β ≍
       (sheafCompose Y.J (forget RingCat.{w'})).map f.fSharpRing) :
     IsIso ((f.pullbackAdjPushforwardModules.homEquiv A B).symm β) := by
@@ -126,9 +128,9 @@ theorem isIso_homEquiv_symm_iff_of_eq {g : RingedToposHom X Y} (hg : f = g)
     {B B' : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))}
     (hB : B = B')
     (β : A ⟶ f.pushforwardModules.obj B) (β' : A' ⟶ g.pushforwardModules.obj B')
-    (h : (Sheaf.moduleSheafFunctor
+    (h : (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map β ≍
-      (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map β') :
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map β') :
     IsIso ((f.pullbackAdjPushforwardModules.homEquiv A B).symm β) ↔
       IsIso ((g.pullbackAdjPushforwardModules.homEquiv A' B').symm β') := by
   subst hg hA hB
@@ -138,3 +140,4 @@ theorem isIso_homEquiv_symm_iff_of_eq {g : RingedToposHom X Y} (hg : f = g)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

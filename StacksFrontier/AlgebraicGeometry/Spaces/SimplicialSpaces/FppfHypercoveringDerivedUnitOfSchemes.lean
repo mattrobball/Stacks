@@ -36,15 +36,17 @@ The same statements on the small étale site `X_étale` of Stacks 03ED, which ar
 * [Stacks Project, Tag 0DDS](https://stacks.math.columbia.edu/tag/0DDS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-- Small discrete limits of presheaves on the big fppf site (instance search times out without
@@ -76,7 +78,7 @@ hypotheses of `IsFppfHypercovering.isIso_derivedUnit`, `RΓ(X_spaces,étale, K) 
 naturally in `K ∈ D⁺(X_spaces,étale)`. -/
 def IsFppfHypercovering.derivedGlobalSectionsIso (hA : IsFppfHypercovering A) :
     (Sheaf.Γ (SpacesEtale.topology B S hS A.right) AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus ≅
-      (etaleAugmentationAbelianInverseImage A).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleAugmentationAbelianInverseImage A)) ⋙
         (Sheaf.Γ (etaleSimplicialSite A).totalTopology
           AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus :=
   hA.derivedGlobalSectionsIsoOfFppfSpacesEtaleAcyclic
@@ -86,3 +88,4 @@ def IsFppfHypercovering.derivedGlobalSectionsIso (hA : IsFppfHypercovering A) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

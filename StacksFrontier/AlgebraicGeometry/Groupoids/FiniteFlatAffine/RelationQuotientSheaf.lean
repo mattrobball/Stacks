@@ -52,16 +52,16 @@ maps finite locally free, and the base small enough to lie in the chosen big fpp
 representing object is the spectrum of the ring of invariant functions. -/
 @[sga "3 V 4.1" "(iv), special case", sga "3 VIA 5.4.1" "special case"]
 theorem isRepresentable_quotientSheaf_of_isFiniteLocallyFree
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {R U : Over S}
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {R U : Over S}
     (j : PreRelation R U) [IsAffine U.left] [IsAffine R.left]
     [Stacks.Morphisms.IsFiniteLocallyFree j.source.left]
     [Stacks.Morphisms.IsFiniteLocallyFree j.target.left]
-    [IsEquivalenceRelation j.target j.source] (hU : U.left.size < B.cutoff) :
-    (quotientSheaf (BigFppfOver.topology B S hS)
+    [IsEquivalenceRelation j.target j.source] (hU : (AlgebraicGeometry.Scheme.size U.left) < B.cutoff) :
+    (quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS)
       (Over.post B.inclusion) j).obj.IsRepresentable := by
   classical
   obtain ⟨A, _, g, π, hsize, hflf, hsurj, hpb⟩ :=
-    Space.exists_quotient_of_isFiniteLocallyFree_relation S j.target j.source
+    AlgebraicGeometry.Space.exists_quotient_of_isFiniteLocallyFree_relation S j.target j.source
   have _ := hflf
   have _ := hsurj
   have _ : Flat π.left := Stacks.Morphisms.IsFiniteLocallyFree.flat π.left
@@ -85,11 +85,11 @@ theorem isRepresentable_quotientSheaf_of_isFiniteLocallyFree
   have _ : IsIso (pullback.lift j.target j.source hf).left := by
     change IsIso ((Over.forget S).map (pullback.lift j.target j.source hf))
     infer_instance
-  have hiso : IsIso (quotientSheafToPoints (BigFppfOver.topology B S hS)
+  have hiso : IsIso (quotientSheafToPoints (AlgebraicGeometry.BigFppfOver.topology B S hS)
       (Over.post B.inclusion) j π hf hM) :=
     isIso_quotientSheafToPoints _ _ j π hf hM
-      (isLocallySurjective_pointsMap_of_flat_locallyOfFinitePresentation_surjective B S hS π)
-      (isLocallySurjective_pointsMap_of_flat_locallyOfFinitePresentation_surjective B S hS
+      (AlgebraicGeometry.isLocallySurjective_pointsMap_of_flat_locallyOfFinitePresentation_surjective B S hS π)
+      (AlgebraicGeometry.isLocallySurjective_pointsMap_of_flat_locallyOfFinitePresentation_surjective B S hS
         (pullback.lift j.target j.source hf))
   have _ := hiso
   -- The quotient scheme lies in the site, so its functor of points is representable.
@@ -97,12 +97,12 @@ theorem isRepresentable_quotientSheaf_of_isFiniteLocallyFree
       (Over.mk g)).IsRepresentable := by
     refine isRepresentable_of_natIso
       (yoneda.obj (Over.mk (⟨g⟩ : B.obj hcontains ⟶ B.obj hS))) ?_
-    exact (Space.pointsYonedaIso (Over.post (X := B.obj hS) B.inclusion)
+    exact (AlgebraicGeometry.Space.pointsYonedaIso (Over.post (X := B.obj hS) B.inclusion)
       (Over.mk (⟨g⟩ : B.obj hcontains ⟶ B.obj hS))).symm
   have _ := hrep
   exact isRepresentable_of_natIso (points (Over.post (X := B.obj hS) B.inclusion) (Over.mk g))
-    ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type u)).mapIso
-      (asIso (quotientSheafToPoints (BigFppfOver.topology B S hS)
+    ((sheafToPresheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)).mapIso
+      (asIso (quotientSheafToPoints (AlgebraicGeometry.BigFppfOver.topology B S hS)
         (Over.post B.inclusion) j π hf hM))).symm
 
 end Stacks.Groupoids

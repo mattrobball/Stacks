@@ -52,15 +52,17 @@ being limit cones this property determines `cosk_m U(φ)`.
 * [Stacks, Tag 0AMA](https://stacks.math.columbia.edu/tag/0AMA)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory CategoryTheory.Limits Opposite Simplicial
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
 variable {C : Type u} [Category.{v} C]
 
@@ -82,7 +84,7 @@ simplicial objects correspond naturally to morphisms `sk_m U ⟶ V` of `m`-trunc
 theorem exists_rightAdjoint_truncation [HasFiniteLimits C] (m : ℕ) :
     ∃ G : SimplicialObject.Truncated C m ⥤ SimplicialObject C,
       Nonempty (SimplicialObject.truncation (C := C) m ⊣ G) :=
-  ⟨Truncated.cosk m, ⟨SimplicialObject.coskAdj m⟩⟩
+  ⟨SimplicialObject.Truncated.cosk m, ⟨SimplicialObject.coskAdj m⟩⟩
 
 /-- **The bijection `Mor(U, cosk_m V) = Mor(sk_m U, V)`** of [Stacks, Equation 0181], over a
 category with finite limits: the coskeleton functor is right adjoint to the skeleton functor, an
@@ -91,7 +93,7 @@ adjunction being exactly that bijection, natural in both variables. -/
   sga "4 V 7.1.0" "adjunction i_n* ⊣ i_{n*}",
   sga "4 Vbis 3.0.1"]
 noncomputable def coskAdjunction [HasFiniteLimits C] (m : ℕ) :
-    SimplicialObject.truncation (C := C) m ⊣ Truncated.cosk m :=
+    SimplicialObject.truncation (C := C) m ⊣ SimplicialObject.Truncated.cosk m :=
   SimplicialObject.coskAdj m
 
 /-- **Stacks 0AMA**.
@@ -141,7 +143,7 @@ noncomputable def coskCone (m : ℕ) (U : SimplicialObject.Truncated C m) (n : �
 
 /-- The apex of the canonical cone over `U(n)` is the object of `n`-simplices of `cosk_m U`. -/
 theorem coskCone_pt (m : ℕ) (U : SimplicialObject.Truncated C m) (n : ℕ) :
-    (coskCone m U n).pt = ((Truncated.cosk m).obj U).obj (op (SimplexCategory.mk n)) :=
+    (coskCone m U n).pt = ((SimplicialObject.Truncated.cosk m).obj U).obj (op (SimplexCategory.mk n)) :=
   rfl
 
 /-- The leg of the canonical cone at an object `α : [k] → [n]` of `(Δ/[n])_{≤ m}` is
@@ -149,7 +151,7 @@ theorem coskCone_pt (m : ℕ) (U : SimplicialObject.Truncated C m) (n : ℕ) :
 theorem coskCone_π_app (m : ℕ) (U : SimplicialObject.Truncated C m) (n : ℕ)
     (α : TruncSlice m n) :
     (coskCone m U n).π.app (op α) =
-      ((Truncated.cosk m).obj U).map α.hom.op ≫
+      ((SimplicialObject.Truncated.cosk m).obj U).map α.hom.op ≫
         ((SimplexCategory.Truncated.inclusion m).op.ranCounit.app U).app (op α.left) :=
   rfl
 
@@ -166,7 +168,7 @@ noncomputable def coskConeIsLimit (m : ℕ) (U : SimplicialObject.Truncated C m)
 /-- The degreewise limit formula as an isomorphism: `(cosk_m U)_n` is isomorphic to the limit of
 the diagram `U(n)` over `((Δ/[n])_{≤ m})ᵒᵖ`. -/
 noncomputable def coskObjObjIsoLimit (m : ℕ) (U : SimplicialObject.Truncated C m) (n : ℕ) :
-    ((Truncated.cosk m).obj U).obj (op (SimplexCategory.mk n)) ≅ limit (sliceDiagram m U n) :=
+    ((SimplicialObject.Truncated.cosk m).obj U).obj (op (SimplexCategory.mk n)) ≅ limit (sliceDiagram m U n) :=
   (coskConeIsLimit m U n).conePointUniqueUpToIso (limit.isLimit (sliceDiagram m U n))
 
 /-- A map `φ : [n] → [n']` carries an object `α : [k] → [n]` of `(Δ/[n])_{≤ m}` to
@@ -174,7 +176,7 @@ noncomputable def coskObjObjIsoLimit (m : ℕ) (U : SimplicialObject.Truncated C
 degree `n'` at `φ ∘ α`. -/
 theorem map_comp_coskCone_π_app {m : ℕ} (U : SimplicialObject.Truncated C m) {n n' : ℕ}
     (φ : SimplexCategory.mk n ⟶ SimplexCategory.mk n') (α : TruncSlice m n) :
-    ((Truncated.cosk m).obj U).map φ.op ≫ (coskCone m U n).π.app (op α) =
+    ((SimplicialObject.Truncated.cosk m).obj U).map φ.op ≫ (coskCone m U n).π.app (op α) =
       (coskCone m U n').π.app (op ((CostructuredArrow.map φ).obj α)) := by
   rw [coskCone_π_app, coskCone_π_app, ← Category.assoc, ← Functor.map_comp]
   rfl
@@ -187,16 +189,17 @@ along that functor being a cone over `U(n)`. -/
   map `cosk_m U(φ)` comes from the identification of `U(n')` restricted along `φ` with `U(n)`"]
 theorem map_eq_coskConeIsLimit_lift {m : ℕ} (U : SimplicialObject.Truncated C m) {n n' : ℕ}
     (φ : SimplexCategory.mk n ⟶ SimplexCategory.mk n') :
-    ((Truncated.cosk m).obj U).map φ.op =
+    ((SimplicialObject.Truncated.cosk m).obj U).map φ.op =
       (coskConeIsLimit m U n).lift
         ((coskCone m U n').whisker (CostructuredArrow.map φ).op) :=
   (coskConeIsLimit m U n).uniq
     (show Cone (sliceDiagram m U n) from
       (coskCone m U n').whisker (CostructuredArrow.map φ).op)
-    (((Truncated.cosk m).obj U).map φ.op) fun α => map_comp_coskCone_π_app U φ α.unop
+    (((SimplicialObject.Truncated.cosk m).obj U).map φ.op) fun α => map_comp_coskCone_π_app U φ α.unop
 
 end CategoryTheory.SimplicialObject.Truncated
 
 end
 
 end
+end Stacks

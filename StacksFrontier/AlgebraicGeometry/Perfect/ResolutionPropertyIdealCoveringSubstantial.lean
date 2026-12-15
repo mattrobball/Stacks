@@ -87,24 +87,26 @@ proof.
 * [Stacks Project, Tag 01ZR](https://stacks.math.columbia.edu/tag/01ZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ModuleLimits
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of a morphism `θ : F ⟶ 𝒪_Y` whose pullback along `f` factors as an isomorphism, an
 epimorphism onto a sheaf of ideals `J` and its inclusion cuts out, after pulling back, the open
 complement `U` of the vanishing locus of `J`. -/
-theorem preimage_compl_support_idealSheafDataOfHom_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem preimage_compl_support_idealSheafDataOfHom_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (F : Y.Modules) [F.IsQuasicoherent] (θ : F ⟶ structureModule Y) {E : X.Modules}
     [E.IsQuasicoherent] {J : X.IdealSheafData} {U : X.Opens}
-    (κ : (Scheme.Modules.pullback f).obj F ≅ E) (q : E ⟶ idealPow J 1) [Epi q]
-    (hκ : (Scheme.Modules.pullback f).map θ ≫ (Scheme.Modules.pullbackUnitIso f).hom =
+    (κ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj F ≅ E) (q : E ⟶ idealPow J 1) [Epi q]
+    (hκ : (AlgebraicGeometry.Scheme.Modules.pullback f).map θ ≫ (Scheme.Modules.pullbackUnitIso f).hom =
       κ.hom ≫ q ≫ (Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple J 1
         (structureModule X)).ι)
     (hJ : (J.support : Set X) = (U : Set X)ᶜ) :
@@ -121,18 +123,18 @@ theorem preimage_compl_support_idealSheafDataOfHom_eq {X Y : Scheme.{u}} (f : X 
 /-- A Noetherian scheme `Y` has the resolution property as soon as it is covered by affine opens
 `W j`, each the preimage under some `g j : Y ⟶ Z j` of the complement of the vanishing locus of
 the image of a morphism `θ j` from a finite locally free module to the structure sheaf. -/
-theorem hasResolutionProperty_of_isNoetherian_of_preimage_compl_support {Y : Scheme.{u}}
-    [IsNoetherian Y] {m : ℕ} {Z : Fin m → Scheme.{u}} (g : ∀ j, Y ⟶ Z j)
+theorem hasResolutionProperty_of_isNoetherian_of_preimage_compl_support {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian Y] {m : ℕ} {Z : Fin m → AlgebraicGeometry.Scheme.{u}} (g : ∀ j, Y ⟶ Z j)
     (F : ∀ j, (Z j).Modules) [∀ j, (F j).IsQuasicoherent]
     (hF : ∀ j, SheafOfModules.IsFiniteLocallyFree (R := (Z j).ringCatSheaf) (F j))
     (θ : ∀ j, F j ⟶ structureModule (Z j)) (W : Fin m → Y.Opens)
-    (hW : ∀ j, IsAffineOpen (W j)) (hcov : ⨆ j, W j = ⊤)
+    (hW : ∀ j, AlgebraicGeometry.IsAffineOpen (W j)) (hcov : ⨆ j, W j = ⊤)
     (hpre : ∀ j, g j ⁻¹ᵁ ((idealSheafDataOfHom (F j) (θ j)).support.compl : (Z j).Opens) = W j) :
     HasResolutionProperty Y := by
   refine hasResolutionProperty_of_isNoetherian_of_coe_support_idealSheafDataOfHom W
-    (fun j => (Scheme.Modules.pullback (g j)).obj (F j))
+    (fun j => (AlgebraicGeometry.Scheme.Modules.pullback (g j)).obj (F j))
     (fun j => SheafOfModules.IsFiniteLocallyFree.pullback_scheme (g j) (F j) (hF j))
-    (fun j => (Scheme.Modules.pullback (g j)).map (θ j) ≫
+    (fun j => (AlgebraicGeometry.Scheme.Modules.pullback (g j)).map (θ j) ≫
       (Scheme.Modules.pullbackUnitIso (g j)).hom)
     (fun _ => inferInstance) hW hcov fun j => ?_
   refine (coe_support_idealSheafDataOfHom_pullback_of_appLE (g j) (F j) (θ j) _
@@ -142,8 +144,8 @@ theorem hasResolutionProperty_of_isNoetherian_of_preimage_compl_support {Y : Sch
 
 section
 
-variable {K : Type u} [Category.{u} K] [IsCofiltered K] (D : K ⥤ Scheme.{u})
-  [∀ {i j : K} (g : i ⟶ j), IsAffineHom (D.map g)] (c : Cone D)
+variable {K : Type u} [Category.{u} K] [IsCofiltered K] (D : K ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {i j : K} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] (c : Cone D)
 
 include c in
 /-- **The substantial direction of [Stacks, Tag 0F89] along a Noetherian presentation.**  Let
@@ -152,7 +154,7 @@ morphisms.  If the limit carries a finite affine open covering `U` and finite ty
 quasi-coherent sheaves of ideals `J` cutting out the complements of its members, and each `J j`
 is the quotient of a finite locally free module, then the limit has the resolution property. -/
 theorem hasResolutionProperty_of_isLimit_of_isIdealAffineCovering (hc : IsLimit c)
-    (hN : ∀ i, IsNoetherian (D.obj i)) {m : ℕ} {U : Fin m → c.pt.Opens}
+    (hN : ∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)) {m : ℕ} {U : Fin m → c.pt.Opens}
     {J : Fin m → c.pt.IdealSheafData} (h : IsIdealAffineCovering c.pt U J)
     (E : Fin m → c.pt.Modules)
     (hE : ∀ j, SheafOfModules.IsFiniteLocallyFree (R := c.pt.ringCatSheaf) (E j))
@@ -161,15 +163,15 @@ theorem hasResolutionProperty_of_isLimit_of_isIdealAffineCovering (hc : IsLimit 
   classical
   have hcs : ∀ i, CompactSpace (D.obj i) := fun i => (hN i).toCompactSpace
   have hqs : ∀ i, QuasiSeparatedSpace (D.obj i) := fun i =>
-    have _ : IsLocallyNoetherian (D.obj i) := (hN i).toIsLocallyNoetherian
-    IsLocallyNoetherian.quasiSeparatedSpace
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (D.obj i) := (hN i).toIsLocallyNoetherian
+    AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
   -- the affine covering of the limit comes from a stage
   obtain ⟨i₀, V, hVcov, hV⟩ :=
-    Scheme.exists_isOpenCover_and_isAffine_of_finite D c hc U h.isOpenCover h.isAffineOpen
+    AlgebraicGeometry.Scheme.exists_isOpenCover_and_isAffine_of_finite D c hc U h.isOpenCover h.isAffineOpen
   -- pulling a quasi-compact open back along `D.map f` and then the cone projection
   have hw {a b : K} (f : a ⟶ b) (O : (D.obj b).Opens) :
       c.π.app a ⁻¹ᵁ D.map f ⁻¹ᵁ O = c.π.app b ⁻¹ᵁ O := by
-    rw [← Scheme.Hom.comp_preimage, c.w]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]
   -- the resolutions descend to stages over `i₀`
   have hEqc : ∀ j, (E j).IsQuasicoherent := fun j =>
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree
@@ -193,22 +195,22 @@ theorem hasResolutionProperty_of_isLimit_of_isIdealAffineCovering (hc : IsLimit 
   have hcompact (i : K) (O : (D.obj i).Opens) : IsCompact (O : Set (D.obj i)) :=
     have := hN i; NoetherianSpace.isCompact _
   choose k t hk using fun j : Fin m =>
-    exists_map_preimage_eq_map_preimage D c hc (hcompact (l j) _) (hcompact (l j) _) (hleft j)
+    AlgebraicGeometry.exists_map_preimage_eq_map_preimage D c hc (hcompact (l j) _) (hcompact (l j) _) (hleft j)
   -- one stage below all of them
   obtain ⟨kk, hkk⟩ := IsCofiltered.inf_objs_exists (Finset.univ.image k)
   have r : ∀ j, kk ⟶ k j := fun j =>
     (hkk (Finset.mem_image_of_mem _ (Finset.mem_univ j))).some
   -- Tag 01Z4: the covering becomes a covering at a stage
   have hcovlim : c.π.app kk ⁻¹ᵁ (⨆ j, D.map (r j ≫ t j ≫ e j) ⁻¹ᵁ V j) = ⊤ := by
-    rw [Scheme.Hom.preimage_iSup, iSup_congr fun j => hw (r j ≫ t j ≫ e j) (V j),
-      ← Scheme.Hom.preimage_iSup, hVcov.iSup_eq_top]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_iSup, iSup_congr fun j => hw (r j ≫ t j ≫ e j) (V j),
+      ← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hVcov.iSup_eq_top]
     simp
   obtain ⟨kk', s, hs⟩ :=
-    exists_map_eq_top D c hc (⨆ j, D.map (r j ≫ t j ≫ e j) ⁻¹ᵁ V j) hcovlim
+    AlgebraicGeometry.exists_map_eq_top D c hc (⨆ j, D.map (r j ≫ t j ≫ e j) ⁻¹ᵁ V j) hcovlim
   have hpre : ∀ j, D.map (s ≫ r j ≫ t j) ⁻¹ᵁ
         ((@idealSheafDataOfHom _ (F j) (hFqc j) (θ j)).support.compl : (D.obj (l j)).Opens)
       = D.map (s ≫ r j ≫ t j ≫ e j) ⁻¹ᵁ V j := fun j => by
-    simp only [D.map_comp, Scheme.Hom.comp_preimage]
+    simp only [D.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage]
     rw [hk j]
   -- the Noetherian case of the tag at the stage `kk'`
   have := hN kk'
@@ -216,7 +218,7 @@ theorem hasResolutionProperty_of_isLimit_of_isIdealAffineCovering (hc : IsLimit 
     (Z := fun j => D.obj (l j)) (fun j => D.map (s ≫ r j ≫ t j)) F hF θ
     (fun j => D.map (s ≫ r j ≫ t j ≫ e j) ⁻¹ᵁ V j)
     (fun j => (hV j).1.preimage _) (by
-      simp only [← hs, Scheme.Hom.preimage_iSup, D.map_comp, Scheme.Hom.comp_preimage]) hpre
+      simp only [← hs, AlgebraicGeometry.Scheme.Hom.preimage_iSup, D.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage]) hpre
   exact hasResolutionProperty_of_isLimit D c hc kk'
 
 end
@@ -231,7 +233,7 @@ loci are the complements of the `U j`.  If each `I j` is the quotient of a finit
 direction the source calls trivial, it is the equivalence the tag asserts. -/
 @[stacks 0F89 "the substantial direction, at the source's generality: finite-locally-free \
 quotients of the ideals give the resolution property"]
-theorem hasResolutionProperty_of_isIdealAffineCovering {X : Scheme.{u}} {m : ℕ}
+theorem hasResolutionProperty_of_isIdealAffineCovering {X : AlgebraicGeometry.Scheme.{u}} {m : ℕ}
     {U : Fin m → X.Opens} {I : Fin m → X.IdealSheafData} (h : IsIdealAffineCovering X U I)
     (E : Fin m → X.Modules)
     (hE : ∀ j, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (E j))
@@ -245,7 +247,7 @@ theorem hasResolutionProperty_of_isIdealAffineCovering {X : Scheme.{u}} {m : ℕ
   let _ : Nonempty A := hne
   let _ : IsDirected A (· ≤ ·) := hdir
   have _ : IsCofiltered Aᵒᵈ := inferInstance
-  have _ : ∀ {i j : Aᵒᵈ} (g : i ⟶ j), IsAffineHom (D.map g) := fun g => haff g
+  have _ : ∀ {i j : Aᵒᵈ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => haff g
   exact hasResolutionProperty_of_isLimit_of_isIdealAffineCovering D (Cone.mk X cπ) hlim
     (fun i => isNoetherian_of_locallyOfFiniteType_terminalFrom _ (hft i) (hqc i)) h E hE q hq
 
@@ -262,18 +264,18 @@ counterpart of
 and nothing is reproved: the sheaf of ideals is `AlgebraicGeometry.idealSheafDataOfHom`, of
 finite type by `AlgebraicGeometry.isFiniteType_idealSheafDataOfHom`, and the epimorphism onto it
 is `AlgebraicGeometry.epi_toIdealPowOfHom`. -/
-theorem hasResolutionProperty_of_coe_support_idealSheafDataOfHom {X : Scheme.{u}} {m : ℕ}
+theorem hasResolutionProperty_of_coe_support_idealSheafDataOfHom {X : AlgebraicGeometry.Scheme.{u}} {m : ℕ}
     (U : Fin m → X.Opens) (E : Fin m → X.Modules)
     (hE : ∀ j, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (E j))
     (θ : ∀ j, E j ⟶ structureModule X) (hqc : ∀ j, (E j).IsQuasicoherent)
-    (hU : ∀ j, IsAffineOpen (U j)) (hcov : ⨆ j, U j = ⊤)
+    (hU : ∀ j, AlgebraicGeometry.IsAffineOpen (U j)) (hcov : ⨆ j, U j = ⊤)
     (hsupp : ∀ j,
       (((@idealSheafDataOfHom X (E j) (hqc j) (θ j)).support : Set X)) = ((U j : Set X))ᶜ) :
     HasResolutionProperty X := by
   have hEft : ∀ j, (E j).IsFiniteType := fun j =>
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isFinitePresentation
       (E j) (SheafOfModules.IsFiniteLocallyFree.isFinitePresentation (E j) (hE j))).2
-  have hft : ∀ j, (@idealSheafDataOfHom X (E j) (hqc j) (θ j)).IsFiniteType := fun j =>
+  have hft : ∀ j, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (@idealSheafDataOfHom X (E j) (hqc j) (θ j))) := fun j =>
     have _ := hqc j
     have _ := hEft j
     isFiniteType_idealSheafDataOfHom (E j) (θ j)
@@ -286,3 +288,4 @@ theorem hasResolutionProperty_of_coe_support_idealSheafDataOfHom {X : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

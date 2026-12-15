@@ -41,9 +41,10 @@ unbounded derived category, and the computation of the derived limit on single m
 Part of `ModuleInverseLimitFunctor`.
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u v
 
@@ -146,7 +147,7 @@ private theorem presheaf_mittagLeffler_of_epi
     (quotient : source ⟶ target) [Epi quotient]
     (mittagLeffler : (source.presheaf ⋙ forget Ab).IsMittagLeffler) :
     (target.presheaf ⋙ forget Ab).IsMittagLeffler :=
-  Functor.isMittagLeffler_of_surjective_natTrans
+  CategoryTheory.Functor.isMittagLeffler_of_surjective_natTrans
     (Functor.whiskerRight ((PresheafOfModules.toPresheaf rings).map quotient) (forget Ab))
     (fun index => PresheafOfModules.surjective_of_epi quotient index) mittagLeffler
 
@@ -177,10 +178,10 @@ private theorem inverseLimit_hasPointwiseRightDerivedFunctor_of_enough_ml
       letI := derived
       (fun system : PresheafOfModules.{v} rings =>
         (system.presheaf ⋙ forget Ab).IsMittagLeffler) ≤
-          (ModuleInverseLimit.inverseLimit rings).rightAcyclic :=
-  (ModuleInverseLimit.inverseLimit rings).hasPointwiseRightDerivedFunctor_and_le_rightAcyclic
+          (CategoryTheory.Functor.rightAcyclic (ModuleInverseLimit.inverseLimit rings)) :=
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_le_rightAcyclic (ModuleInverseLimit.inverseLimit rings)
     (fun system => (system.presheaf ⋙ forget Ab).IsMittagLeffler) enough
-    (inverseLimit_adapted_shortExact rings)
+    (inverseLimit_adapted_shortExact rings))
 
 namespace ModuleInverseLimit
 
@@ -192,7 +193,7 @@ private theorem inverseLimit_bounded_pointwise
       letI := derived
       (fun system : PresheafOfModules.{v} rings =>
         (system.presheaf ⋙ forget Ab).IsMittagLeffler) ≤
-          (ModuleInverseLimit.inverseLimit rings).rightAcyclic :=
+          (CategoryTheory.Functor.rightAcyclic (ModuleInverseLimit.inverseLimit rings)) :=
   inverseLimit_hasPointwiseRightDerivedFunctor_of_enough_ml rings fun system =>
     ⟨prefixSystem rings system, prefixSystem_isMittagLeffler rings system,
       prefixUnitMap rings system, prefixUnitMap_mono rings system⟩
@@ -222,8 +223,8 @@ private theorem mittagLeffler_computes_source
   let localizer := CategoryTheory.Functor.RightAcyclicCriterion.inclusionLocalizerMorphism
     weakEquivalences (CategoryTheory.Functor.RightAcyclicCriterion.termwise mlObjects)
   obtain ⟨structureProof, derives⟩ :=
-    functor.isRightDerivabilityStructure_and_derives_of_adapted mlObjects enough
-      (inverseLimit_adapted_shortExact rings)
+    (CategoryTheory.Functor.isRightDerivabilityStructure_and_derives_of_adapted functor mlObjects enough
+      (inverseLimit_adapted_shortExact rings))
   have : localizer.IsRightDerivabilityStructure := structureProof
   obtain ⟨derived, acyclic⟩ := inverseLimit_bounded_pointwise rings
   let := derived
@@ -318,7 +319,7 @@ private theorem inverseLimit_unbounded_exists_of_bound_two
 
 end ModuleInverseLimit
 
-open CategoryTheory Limits ZeroObject DerivedCategory Pretriangulated
+open _root_.CategoryTheory Limits ZeroObject _root_.DerivedCategory Pretriangulated
 
 namespace ModuleInverseLimit.BoundTwo
 universe categoryLevel targetLevel morphismLevel targetMorphismLevel
@@ -612,3 +613,4 @@ private theorem inverseLimit_unbounded_ml_homology_one
 end ModuleInverseLimit
 
 end
+end Stacks

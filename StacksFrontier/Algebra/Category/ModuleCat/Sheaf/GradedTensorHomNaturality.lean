@@ -64,13 +64,15 @@ from the universal property of the tensor product applied to `(x, y) ↦ u x ⊗
 * [Stacks Project, Tag 0FR6](https://stacks.math.columbia.edu/tag/0FR6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a w z s g v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A B : GradedAlgebra.{t, a} R}
@@ -117,23 +119,23 @@ variable {M M' : GradedModule.{t, a, w} A} {L L' : GradedModule.{t, a, z} A}
 `f : M|_U → L|_U` with morphisms `u : M' ⟶ M` and `k : L ⟶ L'` of right graded modules. -/
 def GradedLocalHom.precompPostcomp (u : M' ⟶ M) (k : L ⟶ L') {n : ℤ} {U : C}
     (f : GradedLocalHom M L n U) : GradedLocalHom M' L' n U where
-  app i j hij V := (homSections (k.app j) (Opposite.op V.left)).comp
-    ((f.app i j hij V).comp (homSections (u.app i) (Opposite.op V.left)))
+  app i j hij V := (Root.SheafOfModules.homSections (k.app j) (Opposite.op V.left)).comp
+    ((f.app i j hij V).comp (Root.SheafOfModules.homSections (u.app i) (Opposite.op V.left)))
   map_smul i j hij V r x := by
-    change homSections (k.app j) _ (f.app i j hij V (homSections (u.app i) _ (r • x))) =
-      r • homSections (k.app j) _ (f.app i j hij V (homSections (u.app i) _ x))
+    change Root.SheafOfModules.homSections (k.app j) _ (f.app i j hij V (Root.SheafOfModules.homSections (u.app i) _ (r • x))) =
+      r • Root.SheafOfModules.homSections (k.app j) _ (f.app i j hij V (Root.SheafOfModules.homSections (u.app i) _ x))
     rw [homSections_smul, f.map_smul, homSections_smul]
   naturality i j hij {V W} q x := by
     change (L'.piece j).val.map q.left.op
-        (homSections (k.app j) _ (f.app i j hij V (homSections (u.app i) _ x))) =
-      homSections (k.app j) _ (f.app i j hij W
-        (homSections (u.app i) _ ((M'.piece i).val.map q.left.op x)))
+        (Root.SheafOfModules.homSections (k.app j) _ (f.app i j hij V (Root.SheafOfModules.homSections (u.app i) _ x))) =
+      Root.SheafOfModules.homSections (k.app j) _ (f.app i j hij W
+        (Root.SheafOfModules.homSections (u.app i) _ ((M'.piece i).val.map q.left.op x)))
     rw [homSections_naturality, f.naturality, homSections_naturality]
   map_mul i j hij p V x b := by
-    change homSections (k.app (j + p)) _ (f.app (i + p) (j + p) _ V
-        (homSections (u.app (i + p)) _ (M'.smul i p (Opposite.op V.left) x b))) =
+    change Root.SheafOfModules.homSections (k.app (j + p)) _ (f.app (i + p) (j + p) _ V
+        (Root.SheafOfModules.homSections (u.app (i + p)) _ (M'.smul i p (Opposite.op V.left) x b))) =
       L'.smul j p (Opposite.op V.left)
-        (homSections (k.app j) _ (f.app i j hij V (homSections (u.app i) _ x))) b
+        (Root.SheafOfModules.homSections (k.app j) _ (f.app i j hij V (Root.SheafOfModules.homSections (u.app i) _ x))) b
     rw [homSections_apply, homSections_apply (u.app (i + p)), u.map_smul, f.map_mul,
       homSections_apply, k.map_smul]
     rfl
@@ -244,44 +246,44 @@ values in `M' ⊗_A N'`, over an object `U` of the site. -/
 noncomputable def IsGradedTensorProduct.mapBalanced (hT' : IsGradedTensorProduct M' N' T')
     (u : M ⟶ M') (σ : N ⟶ N') (U : C) : GradedLocalBalanced M N T' 0 U where
   app i j k hijk V := (((hT'.tmul i j (Opposite.op V.left)).comp
-    (homSections (u.app i) (Opposite.op V.left))).compl₂
-      (homSections (σ.app j) (Opposite.op V.left))).compr₂
+    (Root.SheafOfModules.homSections (u.app i) (Opposite.op V.left))).compl₂
+      (Root.SheafOfModules.homSections (σ.app j) (Opposite.op V.left))).compr₂
     (castHom T'.piece (by omega : i + j = k) (Opposite.op V.left))
   map_smul_left i j k hijk V r x y := by
-    change castHom T'.piece _ _ (hT'.tmul i j _ (homSections (u.app i) _ (r • x))
-        (homSections (σ.app j) _ y)) =
-      r • castHom T'.piece _ _ (hT'.tmul i j _ (homSections (u.app i) _ x)
-        (homSections (σ.app j) _ y))
+    change castHom T'.piece _ _ (hT'.tmul i j _ (Root.SheafOfModules.homSections (u.app i) _ (r • x))
+        (Root.SheafOfModules.homSections (σ.app j) _ y)) =
+      r • castHom T'.piece _ _ (hT'.tmul i j _ (Root.SheafOfModules.homSections (u.app i) _ x)
+        (Root.SheafOfModules.homSections (σ.app j) _ y))
     rw [homSections_smul, hT'.tmul_smul_left, castHom_smul]
   map_smul_right i j k hijk V r x y := by
-    change castHom T'.piece _ _ (hT'.tmul i j _ (homSections (u.app i) _ x)
-        (homSections (σ.app j) _ (r • y))) =
-      r • castHom T'.piece _ _ (hT'.tmul i j _ (homSections (u.app i) _ x)
-        (homSections (σ.app j) _ y))
+    change castHom T'.piece _ _ (hT'.tmul i j _ (Root.SheafOfModules.homSections (u.app i) _ x)
+        (Root.SheafOfModules.homSections (σ.app j) _ (r • y))) =
+      r • castHom T'.piece _ _ (hT'.tmul i j _ (Root.SheafOfModules.homSections (u.app i) _ x)
+        (Root.SheafOfModules.homSections (σ.app j) _ y))
     rw [homSections_smul, hT'.tmul_smul_right, castHom_smul]
   naturality i j k hijk {V W} q x y := by
     change (T'.piece k).val.map q.left.op (castHom T'.piece _ _
-        (hT'.tmul i j _ (homSections (u.app i) _ x) (homSections (σ.app j) _ y))) =
+        (hT'.tmul i j _ (Root.SheafOfModules.homSections (u.app i) _ x) (Root.SheafOfModules.homSections (σ.app j) _ y))) =
       castHom T'.piece _ _ (hT'.tmul i j _
-        (homSections (u.app i) (Opposite.op W.left) ((M.piece i).val.map q.left.op x))
-        (homSections (σ.app j) (Opposite.op W.left) ((N.piece j).val.map q.left.op y)))
+        (Root.SheafOfModules.homSections (u.app i) (Opposite.op W.left) ((M.piece i).val.map q.left.op x))
+        (Root.SheafOfModules.homSections (σ.app j) (Opposite.op W.left) ((N.piece j).val.map q.left.op y)))
     rw [castHom_naturality, hT'.tmul_naturality, homSections_naturality,
       homSections_naturality]
   balanced i p j k hijk V x b y := by
     change castHom T'.piece _ _ (hT'.tmul (i + p) j _
-        (homSections (u.app (i + p)) _ (M.smul i p (Opposite.op V.left) x b))
-        (homSections (σ.app j) _ y)) =
-      castHom T'.piece _ _ (hT'.tmul i (p + j) _ (homSections (u.app i) _ x)
-        (homSections (σ.app (p + j)) _ ((N.leftMul p j).app (Opposite.op V.left) b y)))
+        (Root.SheafOfModules.homSections (u.app (i + p)) _ (M.smul i p (Opposite.op V.left) x b))
+        (Root.SheafOfModules.homSections (σ.app j) _ y)) =
+      castHom T'.piece _ _ (hT'.tmul i (p + j) _ (Root.SheafOfModules.homSections (u.app i) _ x)
+        (Root.SheafOfModules.homSections (σ.app (p + j)) _ ((N.leftMul p j).app (Opposite.op V.left) b y)))
     rw [homSections_apply (u.app (i + p)), u.map_smul, homSections_apply (σ.app (p + j)),
       σ.map_leftMul]
     exact castHom_congr_heq _ _ _ _ (hT'.tmul_balanced i p j _ _ b _)
   map_rightMul i j p k hijk V x y b := by
     obtain rfl : k = i + j := by omega
-    change castHom T'.piece _ _ (hT'.tmul i (j + p) _ (homSections (u.app i) _ x)
-        (homSections (σ.app (j + p)) _ ((N.rightMul j p).app (Opposite.op V.left) y b))) =
-      T'.smul (i + j) p (Opposite.op V.left) (hT'.tmul i j _ (homSections (u.app i) _ x)
-        (homSections (σ.app j) _ y)) b
+    change castHom T'.piece _ _ (hT'.tmul i (j + p) _ (Root.SheafOfModules.homSections (u.app i) _ x)
+        (Root.SheafOfModules.homSections (σ.app (j + p)) _ ((N.rightMul j p).app (Opposite.op V.left) y b))) =
+      T'.smul (i + j) p (Opposite.op V.left) (hT'.tmul i j _ (Root.SheafOfModules.homSections (u.app i) _ x)
+        (Root.SheafOfModules.homSections (σ.app j) _ y)) b
     rw [homSections_apply (σ.app (j + p)), σ.map_rightMul]
     exact castHom_congr_heq _ _ rfl _ (hT'.tmul_rightMul i j p _ _ _ b).symm
 
@@ -329,7 +331,7 @@ theorem tensorHomEquiv_sectionsEquiv_app (hT : IsGradedTensorProduct M N T)
     (hij : i + n = j) (U : C) (x : (M.piece i).val.obj (Opposite.op U)) (j' k : ℤ)
     (hj'k : j' + j = k) (W : Over U) (y : (N.piece j').val.obj (Opposite.op W.left)) :
     (hH.sectionsEquiv j U
-        (((tensorHomEquiv hT hH n φ).app i j hij).val.app (Opposite.op U) x)).app j' k hj'k W y =
+        (((Root.SheafOfModules.tensorHomEquiv hT hH n φ).app i j hij).val.app (Opposite.op U) x)).app j' k hj'k W y =
       (φ.app (i + j') k (by omega)).val.app (Opposite.op W.left)
         (hT.tmul i j' (Opposite.op W.left) ((M.piece i).val.map W.hom.op x) y) := by
   change (hH.sectionsEquiv j U ((hH.sectionsEquiv j U).symm
@@ -346,8 +348,8 @@ theorem tensorHomEquiv_sectionsEquiv_app (hT : IsGradedTensorProduct M N T)
 theorem tensorHomEquiv_naturality_left (hT : IsGradedTensorProduct M N T)
     (hT' : IsGradedTensorProduct M' N T') (hH : IsGradedInternalHom N L H) (u : M' ⟶ M) {n : ℤ}
     (φ : GradedHomOfDegree T L n) :
-    tensorHomEquiv hT' hH n (GradedHomOfDegree.compLeft (hT'.map hT u (𝟙 N)) φ) =
-      GradedHomOfDegree.compLeft u (tensorHomEquiv hT hH n φ) := by
+    Root.SheafOfModules.tensorHomEquiv hT' hH n (GradedHomOfDegree.compLeft (hT'.map hT u (𝟙 N)) φ) =
+      GradedHomOfDegree.compLeft u (Root.SheafOfModules.tensorHomEquiv hT hH n φ) := by
   refine GradedHomOfDegree.ext_sections fun i j hij U x => ?_
   refine hH.sections_ext fun j' k hj'k W y => ?_
   refine (tensorHomEquiv_sectionsEquiv_app hT' hH _ i j hij U x j' k hj'k W y).trans ?_
@@ -366,8 +368,8 @@ theorem tensorHomEquiv_naturality_left (hT : IsGradedTensorProduct M N T)
 theorem tensorHomEquiv_naturality_bimodule (hT : IsGradedTensorProduct M N T)
     (hT' : IsGradedTensorProduct M N' T') (hH : IsGradedInternalHom N L H)
     (hH' : IsGradedInternalHom N' L H') (σ : N ⟶ N') {n : ℤ} (φ : GradedHomOfDegree T' L n) :
-    tensorHomEquiv hT hH n (GradedHomOfDegree.compLeft (hT.map hT' (𝟙 M) σ) φ) =
-      (tensorHomEquiv hT' hH' n φ).compRight (hH'.map hH σ (𝟙 L)) := by
+    Root.SheafOfModules.tensorHomEquiv hT hH n (GradedHomOfDegree.compLeft (hT.map hT' (𝟙 M) σ) φ) =
+      (Root.SheafOfModules.tensorHomEquiv hT' hH' n φ).compRight (hH'.map hH σ (𝟙 L)) := by
   refine GradedHomOfDegree.ext_sections fun i j hij U x => ?_
   refine hH.sections_ext fun j' k hj'k W y => ?_
   refine (tensorHomEquiv_sectionsEquiv_app hT hH _ i j hij U x j' k hj'k W y).trans ?_
@@ -386,8 +388,8 @@ corresponds to postcomposition with the induced `SheafHom^gr_B(N, L) ⟶ SheafHo
 theorem tensorHomEquiv_naturality_right (hT : IsGradedTensorProduct M N T)
     (hH : IsGradedInternalHom N L H) (hH' : IsGradedInternalHom N L' H') (k : L ⟶ L') {n : ℤ}
     (φ : GradedHomOfDegree T L n) :
-    tensorHomEquiv hT hH' n (φ.compRight k) =
-      (tensorHomEquiv hT hH n φ).compRight (hH.map hH' (𝟙 N) k) := by
+    Root.SheafOfModules.tensorHomEquiv hT hH' n (φ.compRight k) =
+      (Root.SheafOfModules.tensorHomEquiv hT hH n φ).compRight (hH.map hH' (𝟙 N) k) := by
   refine GradedHomOfDegree.ext_sections fun i j hij U x => ?_
   refine hH'.sections_ext fun j' k' hj'k W y => ?_
   refine (tensorHomEquiv_sectionsEquiv_app hT hH' _ i j hij U x j' k' hj'k W y).trans ?_
@@ -524,3 +526,4 @@ end SecondIdentity
 end SheafOfModules
 
 end
+end Stacks

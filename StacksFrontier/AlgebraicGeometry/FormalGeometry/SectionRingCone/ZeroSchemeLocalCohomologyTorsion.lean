@@ -102,7 +102,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsPro
 omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- A degree-one element of the section ring lies in the irrelevant ideal. -/
 theorem of_one_mem_irrelevant (a : powSections L 1) :
-    DirectSum.of (powSections L) 1 a ∈ (HomogeneousIdeal.irrelevant (grading L)).toIdeal :=
+    DirectSum.of (powSections L) 1 a ∈ (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal :=
   (Stacks.ExternalGrading.mem_irrelevant_iff_degree_zero_eq_zero _).2
     (DirectSum.of_eq_of_ne _ _ _ (by decide))
 
@@ -115,7 +115,7 @@ is a homogeneous element of `q`. -/
 theorem irrelevant_le_of_span_le {r : ℕ} (fam : Fin r → powSections L 1)
     (hcov : ⨆ j, nvOpen L (fam j) = ⊤) (q : Ideal (sectionRing L)) [q.IsPrime]
     (hq : Ideal.span (Set.range fun j => DirectSum.of (powSections L) 1 (fam j)) ≤ q) :
-    (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤ q := by
+    (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤ q := by
   by_contra hrel
   obtain ⟨x, hx⟩ := exists_asHomogeneousIdeal_eq_homogeneousCore L k g hL q hrel
   have hxmem : x ∈ (⨆ j, nvOpen L (fam j) : X.Opens) := by rw [hcov]; trivial
@@ -166,30 +166,30 @@ theorem exists_pow_smul_localCohomologyModule_sectionRing_eq_zero
   have := isNoetherianRing_sectionRing L k g hL
   set I := Ideal.span (Set.range fun j => DirectSum.of (powSections L) 1 (fam j))
   set f := DirectSum.of (powSections L) 1 s₁
-  have hk : ∀ c : k, algebraMap k (sectionRing L) c ∈ grading L 0 :=
+  have hk : ∀ c : k, algebraMap k (sectionRing L) c ∈ AmpleFiniteAvoidance.grading L 0 :=
     sectionRingAlgebra_mem_grading_zero L k g
-  have hf1 : f ∈ grading L 1 := Stacks.ExternalGrading.of_mem_summand 1 _
+  have hf1 : f ∈ AmpleFiniteAvoidance.grading L 1 := Stacks.ExternalGrading.of_mem_summand 1 _
   have hrel : ∀ q ∈ PrimeSpectrum.zeroLocus (I : Set (sectionRing L)),
-      (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤ q.asIdeal := fun q hq =>
+      (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤ q.asIdeal := fun q hq =>
     irrelevant_le_of_span_le k g L hL fam hcov q.asIdeal hq
   exact exists_pow_smul_localCohomologyModule_eq_zero_of_depth k (sectionRing L)
     (sectionRing L) I hI f
     (fun q hq => Set.singleton_subset_iff.2 (hrel q hq (of_one_mem_irrelevant L s₁))) 2
     (fun p q hfp hq hpq => by
       have hqmax := isMaximal_sectionRing_of_irrelevant_le L k g q.asIdeal (hrel q hq)
-      have hpirr : ¬ (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤ p.asIdeal :=
+      have hpirr : ¬ (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤ p.asIdeal :=
         fun h => hfp (h (of_one_mem_irrelevant L s₁))
       obtain ⟨x, hx⟩ := exists_asHomogeneousIdeal_eq_homogeneousCore L k g hL p.asIdeal hpirr
       have hxs : x ∈ nvOpen L s₁ := by
         refine (mem_nvOpen_iff_notMem_asHomogeneousIdeal L hL one_pos s₁ x).2 ?_
         rw [hx]
-        exact fun h => hfp (Ideal.toIdeal_homogeneousCore_le (grading L) p.asIdeal h)
-      have hP : coreIdeal (grading L) p.asIdeal =
+        exact fun h => hfp (Ideal.toIdeal_homogeneousCore_le (AmpleFiniteAvoidance.grading L) p.asIdeal h)
+      have hP : coreIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal =
           ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal :=
         congrArg HomogeneousIdeal.toIdeal hx.symm
-      have hB := depth_add_trdeg_add_one_le_depthAddRelativeDim_of_eq (grading L) hk p q hqmax
+      have hB := depth_add_trdeg_add_one_le_depthAddRelativeDim_of_eq (AmpleFiniteAvoidance.grading L) hk p q hqmax
         hpq hf1 hfp _ hP
-      let := degreeZeroAlgebra (grading L) hk
+      let := degreeZeroAlgebra (AmpleFiniteAvoidance.grading L) hk
         ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal.primeCompl
       have h1 := hdepth x hxs
       rw [depth_stalk_eq_depth_atPrime L k g hL x,

@@ -87,7 +87,7 @@ forward implication of Stacks Tag 05IH. -/
 theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_tensorPullback_of_finiteType
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules) [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent]
-    (x : X) (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (x : X) (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hx : IsWeaklyAssociatedPoint
       ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
@@ -152,7 +152,7 @@ theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_tensorPullback_of_fin
   have hgerm : ∀ r : R₀, φ (algebraMap R₀ R r) = algebraMap A B (algebraMap R₀ A r) := fun r =>
     Scheme.Hom.germ_stalkMap_apply f V x hsV r |>.trans
       (X.presheaf.germ_res_apply (homOfLE hW₁V') x hxW₁ _).symm
-  let : Module A N := affineStalkModule F W₁ x hxW₁
+  let : Module A N := AlgebraicGeometry.affineStalkModule F W₁ x hxW₁
   have : IsScalarTower A B N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let : Module R₀ N := Module.compHom N (algebraMap R₀ A)
   have : IsScalarTower R₀ A N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
@@ -167,8 +167,8 @@ theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_tensorPullback_of_fin
   have : TensorProduct.CompatibleSMul R₀ R N M :=
     IsLocalization.tensorProduct_compatibleSMul p.primeCompl R N M
   let e₁ : N ⊗[R] M ≃ₗ[A] N ⊗[R₀] M := TensorProduct.equivOfCompatibleSMul R₀ R A N M
-  let g₀ : P₁ →ₗ[A] N := affineGerm F W₁ x hxW₁
-  have : IsLocalizedModule q.primeCompl g₀ := affineGerm_isLocalized F W₁ hW₁ x hxW₁
+  let g₀ : P₁ →ₗ[A] N := AlgebraicGeometry.affineGerm F W₁ x hxW₁
+  have : IsLocalizedModule q.primeCompl g₀ := AlgebraicGeometry.affineGerm_isLocalized F W₁ hW₁ x hxW₁
   let gT : P₁ ⊗[R₀] M →ₗ[A] N ⊗[R₀] M := TensorProduct.AlgebraTensorModule.rTensor R₀ M g₀
   have : IsLocalizedModule q.primeCompl gT := inferInstance
   obtain ⟨⟨w, t⟩, hwt⟩ := IsLocalizedModule.mk'_surjective q.primeCompl gT (e₁ z)
@@ -216,10 +216,10 @@ theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_tensorPullback_of_fin
   have : FW.IsFiniteType := AlgebraicGeometry.SheafOfModules.pullback_isFiniteType
     W.ι.toLRSHom.toShHom F
   let xW : W.toScheme := ⟨x, hxW⟩
-  have hflatW : IsFlatOverAt (W.ι ≫ f).toLRSHom.toShHom FW xW :=
-    (isFlatOverAt_pullback_iff_of_isFlatAt W.ι f F xW (Flat.stalkMap W.ι xW)).mp hF
+  have hflatW : AlgebraicGeometry.IsFlatOverAt (W.ι ≫ f).toLRSHom.toShHom FW xW :=
+    (AlgebraicGeometry.isFlatOverAt_pullback_iff_of_isFlatAt W.ι f F xW (Flat.stalkMap W.ι xW)).mp hF
   obtain ⟨U, hUel, X', x', gX, qX, hgx, hqx, hcomm, het, -, hX'aff, hfree⟩ :=
-    exists_etale_neighborhood_with_free_globalSections_of_locallyOfFiniteType (W.ι ≫ f) FW xW
+    AlgebraicGeometry.exists_etale_neighborhood_with_free_globalSections_of_locallyOfFiniteType (W.ι ≫ f) FW xW
       hflatW
   -- the ring `C = Γ(X', 𝒪)` and its scalars
   let R' := U.scheme.presheaf.stalk U.point
@@ -268,7 +268,7 @@ theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_tensorPullback_of_fin
     rw [hcompat]; rfl
   -- `P'` is the base change of `P₁` along `A → C`
   let ι : P₁ →ₗ[A] P' :=
-    { toFun := Scheme.Modules.pullbackSection hX F W₁ ⊤ hle
+    { toFun := AlgebraicGeometry.Scheme.Modules.pullbackSection hX F W₁ ⊤ hle
       map_add' := fun a b => map_add
         (Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackSectionsHom hX F W₁ ⊤ hle) a b
       map_smul' := fun r a => by
@@ -281,8 +281,8 @@ theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_tensorPullback_of_fin
         exact Scheme.Modules.map_smul ((Scheme.Modules.pullback hX).obj F) (homOfLE hle) _ _ }
   have hι : IsBaseChange C ι :=
     AlgebraicGeometry.ModuleCat.isBaseChange_of_extendScalarsIso (hX.appLE W₁ ⊤ hle).hom rfl
-      (affinePullbackSectionsBaseChangeIso hX F hW₁ (isAffineOpen_top X') hle) ι
-      (fun m => affinePullbackSectionsBaseChangeIso_one_tmul hX F hW₁ (isAffineOpen_top X') hle m)
+      (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso hX F hW₁ (isAffineOpen_top X') hle) ι
+      (fun m => AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul hX F hW₁ (isAffineOpen_top X') hle m)
   -- `P'` is free over `R'`, by Stacks 05KZ
   have : Module.Free R' P' := by
     let P'' := Γ((Scheme.Modules.pullback gX).obj FW, ⊤)
@@ -290,7 +290,7 @@ theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_tensorPullback_of_fin
     have : IsScalarTower R' C P'' := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     have : Module.Free R' P'' := hfree
     let E : P'' ≃ₗ[C] P' :=
-      Scheme.Modules.sectionsTopLinearEquivOfIso ((Scheme.Modules.pullbackComp gX W.ι).app F)
+      AlgebraicGeometry.Scheme.Modules.sectionsTopLinearEquivOfIso ((Scheme.Modules.pullbackComp gX W.ι).app F)
     exact Module.Free.of_equiv (E.restrictScalars R')
   -- `C` is flat over `A`
   have : Module.Flat A C := by
@@ -323,7 +323,7 @@ theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_tensorPullback_of_fin
   have hmax : p.map (algebraMap R₀ R') = maximalIdeal R' := by
     have h1 : (maximalIdeal (S.presheaf.stalk (U.toBase U.point))).map
         (U.toBase.stalkMap U.point).hom = maximalIdeal R' := by
-      refine map_maximalIdeal_eq_of_etale_fibers U.toBase (fun s => ?_) U.point
+      refine AlgebraicGeometry.map_maximalIdeal_eq_of_etale_fibers U.toBase (fun s => ?_) U.point
       change Etale (Limits.pullback.snd U.toBase (S.fromSpecResidueField s))
       infer_instance
     rw [← h1, ← hptp, ← IsLocalization.AtPrime.map_eq_maximalIdeal

@@ -428,12 +428,12 @@ variable (X : Scheme.{u}) (F : SheafOfModules.{u} X.ringCatSheaf)
 
 /-- **The degree-zero identification of the symmetric algebra of a module sheaf on a scheme
 carries the algebra unit to `1`.** -/
-theorem symmetricAlgebraPieceZeroIso_hom_one (U : (Opens X)ᵒᵖ) :
-    (symmetricAlgebraPieceZeroIso X F).hom.val.app U ((symmetricAlgebra X F).one.eval U) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso_hom_one (U : (Opens X)ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso X F).hom.val.app U ((Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).one.eval U) =
       (1 : X.ringCatSheaf.obj.obj U) :=
-  @PresheafOfModules.symmetricAlgebraSheafifyPieceZeroIso_hom_one.{u, u, u} _ _ _ X.sheaf.obj
-    X.ringCatSheaf (𝟙 X.ringCatSheaf.obj) (isLocallyInjective_id_ringCatSheaf X)
-    (isLocallySurjective_id_ringCatSheaf X) inferInstance inferInstance F.val U
+  @Stacks.PresheafOfModules.symmetricAlgebraSheafifyPieceZeroIso_hom_one.{u, u, u} _ _ _ X.sheaf.obj
+    X.ringCatSheaf (𝟙 X.ringCatSheaf.obj) (Stacks.AlgebraicGeometry.Scheme.Modules.isLocallyInjective_id_ringCatSheaf X)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isLocallySurjective_id_ringCatSheaf X) inferInstance inferInstance F.val U
 
 end AlgebraicGeometry.Scheme.Modules
 

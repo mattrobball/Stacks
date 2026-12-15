@@ -33,11 +33,11 @@ categories.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RingedToposHom
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedToposHom
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
@@ -52,8 +52,8 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -65,7 +65,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z) (ψ : RingedToposHom X Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z) (ψ : AlgebraicGeometry.RingedToposHom X Z)
 
 /-- The pullback transport attached to an isomorphism `T : (g ∘ f)_* ≅ ψ_*` of direct images: the
 uniqueness isomorphism of the left adjoints of `ψ_*`. -/
@@ -144,7 +144,7 @@ theorem conjugateEquiv_derivedPullbackCompIso_trans_hom
 /-- `conjugateEquiv_derivedPullbackCompIso_trans_hom` for a morphism `ψ'` equal to `ψ`, with the
 two composition isomorphisms given together with their identifications `hDpb`, `hE` with the
 canonical ones followed by the transport along `ψ = ψ'`. -/
-theorem conjugateEquiv_hom_eq_inv_of_eq {ψ' : RingedToposHom X Z} (hψ : ψ = ψ')
+theorem conjugateEquiv_hom_eq_inv_of_eq {ψ' : AlgebraicGeometry.RingedToposHom X Z} (hψ : ψ = ψ')
     [PreservesFiniteLimits (pushforwardModules ψ')]
     [PreservesFiniteColimits (pushforwardModules ψ')]
     (T : pushforwardModules (g.comp f) ≅ pushforwardModules ψ)
@@ -160,10 +160,10 @@ theorem conjugateEquiv_hom_eq_inv_of_eq {ψ' : RingedToposHom X Z} (hψ : ψ = �
     (Dpb : derivedPullback g ⋙ derivedPullback f ≅ derivedPullback ψ')
     (hDpb : Dpb = (derivedPullbackCompIso f g ≪≫
       derivedPullbackIsoOfPullbackModulesIso (pullbackModulesTransport f g ψ T)) ≪≫
-        eqToIso (congrArg (fun φ : RingedToposHom X Z ↦ derivedPullback φ) hψ))
+        eqToIso (congrArg (fun φ : AlgebraicGeometry.RingedToposHom X Z ↦ derivedPullback φ) hψ))
     (E : pushforwardModules f ⋙ pushforwardModules g ≅ pushforwardModules ψ')
     (hE : E = ((pushforwardModulesCompIso f g).symm ≪≫ T) ≪≫
-      eqToIso (congrArg (fun φ : RingedToposHom X Z ↦ pushforwardModules φ) hψ)) :
+      eqToIso (congrArg (fun φ : AlgebraicGeometry.RingedToposHom X Z ↦ pushforwardModules φ) hψ)) :
     conjugateEquiv ((derivedAdjunction ψ').ofNatIsoRight βψ)
         (((derivedAdjunction g).ofNatIsoRight βg).comp ((derivedAdjunction f).ofNatIsoRight βf))
         Dpb.hom =

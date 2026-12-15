@@ -27,7 +27,7 @@ data up to isomorphism, and a realization is determined by its restriction (Stac
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.GradedCategory
+open CategoryTheory _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u w
 
@@ -37,8 +37,8 @@ variable {k : Type u} [Field k] {F : Type w} [Field F] [CharZero F]
 
 section
 
-attribute [local instance 10000] GradedObject.koszulBraidedCategory
-  GradedObject.koszulSymmetricCategory
+attribute [local instance 10000] CategoryTheory.GradedObject.koszulBraidedCategory
+  CategoryTheory.GradedObject.koszulSymmetricCategory
 
 attribute [local instance] WeilData.corrFunctorBraided
 
@@ -92,7 +92,7 @@ mutually inverse bijections between isomorphism classes of data (D0)–(D3) sati
 (C) and isomorphism classes of realizations. -/
 theorem exists_quotientEquiv (Ψ : WeilRealization k F → WeilDataAxioms k F)
     (hΨ : ∀ G, (Ψ G).Realizes G) :
-    ∃ e : Quotient (isoSetoid k F) ≃ Quotient (WeilRealization.isoSetoid k F),
+    ∃ e : _root_.Quotient (isoSetoid k F) ≃ _root_.Quotient (WeilRealization.isoSetoid k F),
       (∀ T, e ⟦T⟧ = ⟦T.toWeilRealization⟧) ∧ ∀ G, e.symm ⟦G⟧ = ⟦Ψ G⟧ :=
   exists_quotientEquiv_of_rel (sα := isoSetoid k F) (sβ := WeilRealization.isoSetoid k F)
     Realizes toWeilRealization Ψ realizes_toWeilRealization hΨ

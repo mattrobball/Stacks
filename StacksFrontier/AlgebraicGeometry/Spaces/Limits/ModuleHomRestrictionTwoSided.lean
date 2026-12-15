@@ -27,17 +27,19 @@ relate inverse images of modules on two different spaces.
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {Z₁ Z₂ Z₃ : AlgebraicSpaces B S hS} (M : Modules.{u, u} B S hS Z₁.obj Z₁.property)
   (N : Modules.{u, u} B S hS Z₂.obj Z₂.property)
 
@@ -47,8 +49,8 @@ noncomputable def moduleHomRestrict₂ {P Q : AlgebraicSpaces B S hS} (g : Q ⟶
     (p' : P ⟶ Z₂) (q : Q ⟶ Z₁) (q' : Q ⟶ Z₂) (h : g ≫ p = q) (h' : g ≫ p' = q')
     (x : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p').obj N) :
     (modulePullback B S hS q).obj M ⟶ (modulePullback B S hS q').obj N :=
-  (pullbackComparison B S hS g p q h M).hom ≫ (modulePullback B S hS g).map x ≫
-    (pullbackComparison B S hS g p' q' h' N).inv
+  (QuasiCoherentDescent.pullbackComparison B S hS g p q h M).hom ≫ (modulePullback B S hS g).map x ≫
+    (QuasiCoherentDescent.pullbackComparison B S hS g p' q' h' N).inv
 
 variable {M N}
 
@@ -186,10 +188,10 @@ theorem moduleHomRestrict₂_pullbackComparison_hom {V P T : AlgebraicSpaces B S
     (p : V ⟶ Z₁) (fp : P ⟶ Z₁) (hfp : f ≫ p = fp) (s : T ⟶ P) (t : T ⟶ V) (ht : s ≫ f = t)
     (tp : T ⟶ Z₁) (htp : s ≫ fp = tp) (htp' : t ≫ p = tp) :
     moduleHomRestrict₂ M ((modulePullback B S hS p).obj M) s fp f tp t htp ht
-        (pullbackComparison B S hS f p fp hfp M).hom =
-      (pullbackComparison B S hS t p tp htp' M).hom := by
+        (QuasiCoherentDescent.pullbackComparison B S hS f p fp hfp M).hom =
+      (QuasiCoherentDescent.pullbackComparison B S hS t p tp htp' M).hom := by
   subst hfp ht htp
-  change _ = (pullbackComparison B S hS (s ≫ f) p ((s ≫ f) ≫ p) rfl M).hom
+  change _ = (QuasiCoherentDescent.pullbackComparison B S hS (s ≫ f) p ((s ≫ f) ≫ p) rfl M).hom
   rw [moduleHomRestrict₂_rfl, pullbackComparison_rfl, pullbackComparison_rfl]
   have hM := (modulePullbackCompIsoAssoc B S hS).inv_app s f p M
   simp only [Iso.symm_hom, Iso.app_inv]
@@ -200,10 +202,10 @@ theorem moduleHomRestrict₂_pullbackComparison_inv {V P T : AlgebraicSpaces B S
     (p : V ⟶ Z₁) (fp : P ⟶ Z₁) (hfp : f ≫ p = fp) (s : T ⟶ P) (t : T ⟶ V) (ht : s ≫ f = t)
     (tp : T ⟶ Z₁) (htp : s ≫ fp = tp) (htp' : t ≫ p = tp) :
     moduleHomRestrict₂ ((modulePullback B S hS p).obj M) M s f fp t tp ht htp
-        (pullbackComparison B S hS f p fp hfp M).inv =
-      (pullbackComparison B S hS t p tp htp' M).inv := by
-  have e : moduleIsoRestrict₂ s fp f tp t htp ht (pullbackComparison B S hS f p fp hfp M) =
-      pullbackComparison B S hS t p tp htp' M :=
+        (QuasiCoherentDescent.pullbackComparison B S hS f p fp hfp M).inv =
+      (QuasiCoherentDescent.pullbackComparison B S hS t p tp htp' M).inv := by
+  have e : moduleIsoRestrict₂ s fp f tp t htp ht (QuasiCoherentDescent.pullbackComparison B S hS f p fp hfp M) =
+      QuasiCoherentDescent.pullbackComparison B S hS t p tp htp' M :=
     Iso.ext (moduleHomRestrict₂_pullbackComparison_hom f p fp hfp s t ht tp htp htp')
   exact congrArg Iso.inv e
 
@@ -346,3 +348,4 @@ theorem moduleHomRestrict₂_homConjL {V P Q : AlgebraicSpaces B S hS} (a b : P 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

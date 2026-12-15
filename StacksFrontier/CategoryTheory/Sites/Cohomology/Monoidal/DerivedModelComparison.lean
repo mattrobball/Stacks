@@ -23,7 +23,7 @@ structures.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory StacksDraft.DerivedModel
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.Stacks.StacksDraft.DerivedModel
 
 universe w w' u
 
@@ -47,7 +47,7 @@ def modelEquivMonoidal (h₁ : HasDerivedCategory.{w} (Mod R))
     (h₂ : HasDerivedCategory.{w'} (Mod R)) :
     @Functor.Monoidal _ _ (@derivedMonoidal _ _ _ R _ _ h₁) _ _ (@derivedMonoidal _ _ _ R _ _ h₂)
       (modelEquiv h₁ h₂).functor :=
-  modelEquivFunctorMonoidal (exists_kFlat_resolution R) h₁ h₂
+  CategoryTheory.modelEquivFunctorMonoidal (exists_kFlat_resolution R) h₁ h₂
 
 end Stacks.SheafOfModules.DerivedMonoidal
 

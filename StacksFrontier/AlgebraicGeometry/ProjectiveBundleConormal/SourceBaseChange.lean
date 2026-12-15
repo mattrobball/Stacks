@@ -346,7 +346,7 @@ Two further rules the assembly obeys:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.ProjectiveBundleSplitting
 open Stacks.SymGraded
@@ -717,9 +717,9 @@ theorem schemePullbackCompIso_modulePullbackUnitIso (e : i ≫ k = f ≫ j) :
       (Scheme.Modules.pullback f).map (modulePullbackUnitIso j.toLRSHom.toShHom).hom ≫
         (modulePullbackUnitIso f.toLRSHom.toShHom).hom := by
   rw [schemePullbackCompIso_hom]
-  exact unitSquareAux ((Scheme.Modules.pullbackComp f j).app (Scheme.unitModule W₂))
-    _ _ _ _ _ (Scheme.Modules.pullbackUnitIso_comp_eq i k (f ≫ j) e)
-    (Scheme.Modules.pullbackUnitIso_comp f j)
+  exact unitSquareAux ((Scheme.Modules.pullbackComp f j).app (AlgebraicGeometry.Scheme.unitModule W₂))
+    _ _ _ _ _ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp_eq i k (f ≫ j) e)
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp f j)
 
 /-- Reading a square of four isomorphisms the other way round, over a bare category. Hoisted
 because the four factors are isomorphisms of `AlgebraicGeometry.Scheme.Modules` and inverting

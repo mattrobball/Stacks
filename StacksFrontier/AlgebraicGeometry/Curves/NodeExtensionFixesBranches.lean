@@ -219,7 +219,7 @@ section Node
 
 open Stacks.AlgebraicGeometry.NormalizationQuotient Stacks.NormalizationStalkAmbient
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsReduced X]
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
   [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
 /-- **At a node, an extension of a derivation to the stalk of the direct image fixes every
@@ -244,30 +244,30 @@ without the count of the `k`-points being needed. -/
 theorem forall_fixes_of_extend_normalizationStalk_of_isNode
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (hdim : topologicalKrullDim X = 1) (x : X) (hnode : IsNode k X x) :
-    letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
-    letI := directImageStalkAlgebra (Scheme.normalization X hfin) x
-    letI := directImageStalkFieldAlgebra (Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
+    letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+    letI := directImageStalkAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) x
+    letI := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
     ∀ (D : Derivation k (X.presheaf.stalk x) (X.presheaf.stalk x))
-      (F : Derivation k (((Scheme.normalization X hfin).base _*
-            (Scheme.normalizationScheme X hfin).presheaf).stalk x)
-          (((Scheme.normalization X hfin).base _*
-            (Scheme.normalizationScheme X hfin).presheaf).stalk x)),
+      (F : Derivation k (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+            (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x)
+          (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+            (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x)),
       (∀ a : X.presheaf.stalk x,
           F (algebraMap (X.presheaf.stalk x) _ a) =
             algebraMap (X.presheaf.stalk x) _ (D a)) →
-        ∀ ε : (((Scheme.normalization X hfin).base _*
-            (Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
+        ∀ ε : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+            (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
           NodalVectorFields.Fixes ε F := by
-  let : Algebra k (X.presheaf.stalk x) := (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
-  let := directImageStalkAlgebra (Scheme.normalization X hfin) x
-  let := directImageStalkFieldAlgebra (Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
+  let : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+  let := directImageStalkAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) x
+  let := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) (X ↘ Spec (.of k)) x
   have : IsNoetherianRing (X.presheaf.stalk x) :=
-    (isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) x).isNoetherianRing
+    (AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) x).isNoetherianRing
   obtain ⟨hnodal, ε₁, ε₂, -, hne⟩ :=
     exists_branchResidues_normalizationStalk_of_isNode k X hfin hdim x hnode
   intro D F hF
   exact forall_fixes_of_extend_of_algEquivTower (A := X.presheaf.stalk x)
-    (algebraMap_directImageStalkFieldAlgebra (Scheme.normalization X hfin)
+    (algebraMap_directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin)
       (X ↘ Spec (.of k)) x)
     (normalizationStalkAlgEquivIntegralClosureSelf X hfin x) ⟨ε₁, ε₂, hne⟩
     (fun δ₁ δ₂ hne' hres' D₀ =>

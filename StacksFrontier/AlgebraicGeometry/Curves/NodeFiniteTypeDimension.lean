@@ -157,7 +157,7 @@ of the node outright. -/
 theorem deltaInvariant_eq_one_and_numberOfGeometricBranches_eq_two_nodalPlaneScheme
     [IsAlgClosed k] :
     Ring.deltaInvariant ((nodalPlaneScheme k).presheaf.stalk (nodalPlaneOrigin k)) = 1 ∧
-      numberOfGeometricBranches (nodalPlaneScheme k) (nodalPlaneOrigin k) = 2 := by
+      AlgebraicGeometry.numberOfGeometricBranches (nodalPlaneScheme k) (nodalPlaneOrigin k) = 2 := by
   let : Algebra k ((nodalPlaneScheme k).presheaf.stalk (nodalPlaneOrigin k)) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
       (nodalPlaneScheme k ↘ AlgebraicGeometry.Spec (.of k)).appTop ≫

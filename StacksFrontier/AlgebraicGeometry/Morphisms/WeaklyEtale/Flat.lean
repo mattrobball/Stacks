@@ -31,12 +31,14 @@ quasi-coherence is assumed.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma stalkCongr_hom_comp {X : TopCat} (F : X.Presheaf CommRingCat)
     {x y z : X} (hxy : x = y) (hyz : y = z) :
@@ -59,7 +61,7 @@ private lemma stalkCongr_eqToHom_cancel {X : TopCat} (F : X.Presheaf CommRingCat
   cases h
   simp
 
-private lemma moduleFlat_stalk_congr {X : Scheme} (F : X.Modules)
+private lemma moduleFlat_stalk_congr {X : AlgebraicGeometry.Scheme} (F : X.Modules)
     {x y : X} (h : x = y) :
     (by
       let M : PresheafOfModules.{u}
@@ -82,8 +84,8 @@ private lemma moduleFlat_stalk_congr {X : Scheme} (F : X.Modules)
 target is flat over the source. -/
 @[stacks 094R]
 theorem isFlatOver_self_of_flat_diagonal
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules)
-    [Flat (pullback.diagonal f)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (F : X.Modules)
+    [AlgebraicGeometry.Flat (pullback.diagonal f)]
     (hF : IsFlatOver f.toLRSHom.toShHom F) :
     IsFlatOver ((𝟙 X : X ⟶ X).toLRSHom.toShHom) F := by
   intro x
@@ -105,8 +107,8 @@ theorem isFlatOver_self_of_flat_diagonal
   have hx₂₁ : (pullback.snd f f) z = (pullback.fst f f) z :=
     hx₂.trans hx₁.symm
   let h : (pullback.fst f f ≫ f).base z = (pullback.snd f f ≫ f).base z := by
-    rw [Scheme.Hom.comp_base, TopCat.comp_app,
-      Scheme.Hom.comp_base, TopCat.comp_app]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app,
+      AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app]
     exact congrArg (fun p : X => f.base p) (hx₁.trans hx₂.symm)
   let : Algebra R A := (f.stalkMap ((pullback.fst f f) z)).hom.toAlgebra
   let : Algebra R B :=
@@ -132,7 +134,7 @@ theorem isFlatOver_self_of_flat_diagonal
         ((f.stalkMap ((pullback.snd f f) z)).hom.comp
           (eqToHom (congrArg Y.presheaf.stalk h)).hom)) r) =
         (f.stalkMap ((pullback.fst f f) z)).hom r
-      have hnat := Scheme.Hom.stalkMap_congr_point f
+      have hnat := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point f
         ((pullback.snd f f) z) ((pullback.fst f f) z) hx₂₁
       have hcanc :
           eqToHom (congrArg Y.presheaf.stalk h) ≫
@@ -156,13 +158,13 @@ theorem isFlatOver_self_of_flat_diagonal
   have hψ : ψ.Flat := by
     change RingHom.Flat (eX.inv.hom.comp ((pullback.diagonal f).stalkMap x).hom)
     exact RingHom.Flat.comp
-      (Flat.stalkMap (pullback.diagonal f) x)
+      (AlgebraicGeometry.Flat.stalkMap (pullback.diagonal f) x)
       (RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso eX.inv))
   have hdiag (g : pullback f f ⟶ X) (hg : pullback.diagonal f ≫ g = 𝟙 X) (hgz : g z = x) :
       g.stalkMap z ≫ (pullback.diagonal f).stalkMap x =
         (X.presheaf.stalkCongr (.of_eq hgz)).hom := by
-    rw [← Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_congr_hom _ (𝟙 X) hg x,
-      Scheme.Hom.stalkMap_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom _ (𝟙 X) hg x,
+      AlgebraicGeometry.Scheme.Hom.stalkMap_id]
     rfl
   have hleft : ψ.comp ((pullback.fst f f).stalkMap z).hom = RingHom.id A := by
     change CommRingCat.Hom.hom
@@ -238,18 +240,19 @@ theorem isFlatOver_self_of_flat_diagonal
       RingHom.Flat.of_bijective θ.bijective
     exact RingHom.Flat.comp hθ (RingHom.Flat.comp hφ hψ)
   have hresult := flat_of_flat_of_mul_flat R A hMulFlat N hN
-  change IsFlatOverAt ((Scheme.Hom.toLRSHom (𝟙 X)).toShHom) F x
+  change IsFlatOverAt ((AlgebraicGeometry.Scheme.Hom.toLRSHom (𝟙 X)).toShHom) F x
   have hid : (𝟙 X : X ⟶ X).toLRSHom.toShHom = 𝟙 (X.toSheafedSpace) := by rfl
   rw [hid]
-  simp only [IsFlatOverAt, SheafedSpace.id_hom, PresheafedSpace.id_base, TopCat.hom_id,
+  simp only [IsFlatOverAt, AlgebraicGeometry.SheafedSpace.id_hom, AlgebraicGeometry.PresheafedSpace.id_base, TopCat.hom_id,
     ContinuousMap.id_apply]
   have hpoint := (moduleFlat_stalk_congr F hx₁).mp hresult
   have hstalk : CommRingCat.Hom.hom
       ((𝟙 (X.toSheafedSpace) : X.toSheafedSpace ⟶ X.toSheafedSpace).hom.stalkMap x) =
         RingHom.id (X.presheaf.stalk x) :=
     congrArg CommRingCat.Hom.hom
-      (PresheafedSpace.stalkMap.id X.toSheafedSpace.toPresheafedSpace x)
+      (AlgebraicGeometry.PresheafedSpace.stalkMap.id X.toSheafedSpace.toPresheafedSpace x)
   rw [hstalk]
   exact hpoint
 
 end AlgebraicGeometry
+end Stacks

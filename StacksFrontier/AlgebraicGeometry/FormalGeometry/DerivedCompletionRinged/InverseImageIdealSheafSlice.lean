@@ -87,10 +87,11 @@ the Stacks Project. [Stacks, Tag 04J0] is registered on
 * [Stacks Project, Tag 0A0I](https://stacks.math.columbia.edu/tag/0A0I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -220,7 +221,7 @@ theorem overIdeal_inverseImageIdealSheaf :
 section Generated
 
 variable (g : RingedSite.Hom X Y) {T : Y.C} (hT : IsTerminal T) (hT' : IsTerminal (g.u.obj T))
-  {s : ℕ} (t : Fin s → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  {s : ℕ} (t : Fin s → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{u}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -253,3 +254,4 @@ end Generated
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

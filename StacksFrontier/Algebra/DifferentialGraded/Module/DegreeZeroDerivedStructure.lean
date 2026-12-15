@@ -8,6 +8,7 @@ public import StacksFrontier.Algebra.DifferentialGraded.Module.DerivedCategory
 public import StacksFrontier.Algebra.DifferentialGraded.Module.ExtLinear
 public import StacksFrontier.Algebra.DifferentialGraded.Module.Pretriangulated
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -81,7 +82,7 @@ for the equivalence is `DifferentialGradedModule.degreeZeroDerivedEquivalence_fu
 `StacksFrontier/Algebra/DifferentialGraded/Module/DegreeZeroTriangulated.lean`.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open DifferentialGradedAlgebra
 open scoped ModuleCat.Algebra
 
@@ -214,3 +215,4 @@ end Derived
 end DifferentialGradedModule
 
 end
+end Stacks

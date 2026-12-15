@@ -59,7 +59,7 @@ property.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading)
 open Stacks.AlgebraicGeometry.RelativeProjTwists (absoluteTwistProduct)
 open Stacks.AlgebraicGeometry.TwistRigidity (degreeSectionOn degreeSectionOn_apply
   absoluteTwistProduct_apply)

@@ -28,16 +28,18 @@ geometry of multiplication by `n`.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.GrpObj
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrpObj
 
 open scoped CategoryTheory.MonObj
 
 open CategoryTheory.MonoidalCategory
 
-variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [BraidedCategory C]
-  (G : C) [GrpObj G] [IsCommMonObj G]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C]
+  (G : C) [CategoryTheory.GrpObj G] [CategoryTheory.IsCommMonObj G]
 
 /-- A point of a commutative group object lies in the `n`-torsion of the group of points exactly
 when multiplication by `n` carries it to the unit section. -/
@@ -46,7 +48,7 @@ theorem mem_torsionBy_additive_points_iff (n : ℕ) (p : 𝟙_ C ⟶ G) :
       p ≫ (𝟙 G : G ⟶ G) ^ (n : ℤ) = η[G] := by
   have hone : (1 : 𝟙_ C ⟶ G) = η[G] := by
     simp [_root_.CategoryTheory.Hom.one_def]
-  rw [Submodule.mem_torsionBy_iff, GrpObj.comp_zpow, Category.comp_id, zpow_natCast, ← hone,
+  rw [Submodule.mem_torsionBy_iff, CategoryTheory.GrpObj.comp_zpow, CategoryTheory.Category.comp_id, zpow_natCast, ← hone,
     Nat.cast_smul_eq_nsmul ℤ n (Additive.ofMul p)]
   exact ⟨fun h => Additive.ofMul.injective h, fun h => congrArg Additive.ofMul h⟩
 
@@ -68,3 +70,4 @@ theorem card_torsionBy_additive_points (n : ℕ) :
   Nat.card_congr (torsionByAdditivePointsEquiv G n)
 
 end CategoryTheory.GrpObj
+end Stacks

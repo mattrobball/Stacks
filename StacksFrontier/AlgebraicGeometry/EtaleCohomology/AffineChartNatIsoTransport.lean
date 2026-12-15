@@ -40,15 +40,17 @@ restriction being fully faithful.  See the module documentation of
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' u' u
 
 namespace AlgebraicGeometry.SmallAffineEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (A : Type u') [Category.{v'} A]
 
 /-- **Restriction of sheaves from the small étale site of `S` to its small affine étale site.**
@@ -73,7 +75,7 @@ direct images `g_*` and `f_{small,*}`, both of which are functors valued in shea
 is produced from the affine charts of `S`, where a standard presentation is available. -/
 def natIsoOfRestriction (i : F₁ ⋙ restriction B S hS A ≅ F₂ ⋙ restriction B S hS A) :
     F₁ ≅ F₂ :=
-  Functor.IsDenseSubsite.natIsoOfRestriction (topology B S hS)
+  CategoryTheory.Functor.IsDenseSubsite.natIsoOfRestriction (topology B S hS)
     (SmallEtale.topology B S hS) (inclusion B S hS) A i
 
 /-- **A natural transformation of sheaf-valued functors is determined by its restriction to the
@@ -82,9 +84,10 @@ theorem natTrans_injective_of_restriction {α β : F₁ ⟶ F₂}
     (h : Functor.whiskerRight α (restriction B S hS A) =
       Functor.whiskerRight β (restriction B S hS A)) :
     α = β :=
-  Functor.IsDenseSubsite.natTrans_injective_of_restriction (topology B S hS)
+  CategoryTheory.Functor.IsDenseSubsite.natTrans_injective_of_restriction (topology B S hS)
     (SmallEtale.topology B S hS) (inclusion B S hS) A h
 
 end AlgebraicGeometry.SmallAffineEtale
 
 end
+end Stacks

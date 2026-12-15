@@ -43,16 +43,18 @@ of one and the same equality of functors is named.
 * [Stacks Project, Tag 0CMR](https://stacks.math.columbia.edu/tag/0CMR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
     (BigFppfOver B S hS))
   (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴)
 
@@ -66,14 +68,14 @@ noncomputable def baseChangeFiberPullback (V : BigFppfOver B S hS) :
         ((BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.Fiber V) ⥤
       CategoricalPullback
         (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p p) V ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w})
         (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p q) V ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) :=
-  TwoFibreProductOver.asSmallFiberPullback.{max (u + 1) v w} 𝒳.val.p 𝒵.val.p 𝒴.val.p
-    (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
-    (CatFiberedInGroupoids.homFunctor_comp_p p) (CatFiberedInGroupoids.homFunctor_comp_p q) V
+  CategoryTheory.TwoFibreProductOver.asSmallFiberPullback.{max (u + 1) v w} 𝒳.val.p 𝒵.val.p 𝒴.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) V
 
 /-- The first projection of the comparison of Stacks 02XI is the fibre of the first projection of
 the base change. The two sides differ only in which proof of
@@ -82,7 +84,7 @@ lemma baseChangeFiberPullback_comp_π₁ (V : BigFppfOver B S hS) :
     baseChangeFiberPullback.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q V ⋙
         CategoricalPullback.π₁ _ _ =
       AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
           (BigFppfOver.twoFibreProductFst.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) V ⋙
         AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w} := rfl
 
@@ -92,27 +94,27 @@ lemma baseChangeFiberPullback_comp_π₂ (V : BigFppfOver B S hS) :
     baseChangeFiberPullback.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q V ⋙
         CategoricalPullback.π₂ _ _ =
       AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
           (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) V ⋙
         AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w} := rfl
 
 /-- **The filler of the square of Stacks 02XI at a fibre.** -/
 noncomputable def baseChangeFiberFiller (V : BigFppfOver B S hS) :
     (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
             (BigFppfOver.twoFibreProductFst.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) ⋙
         (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p p) V ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) ≅
       (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
             (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) ⋙
         (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p q) V ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) :=
-  CategoricalPullback.projFillerOfEq _ _ _ _
+  CategoryTheory.Limits.CategoricalPullback.projFillerOfEq _ _ _ _
     (baseChangeFiberPullback.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q V)
     (baseChangeFiberPullback_comp_π₁.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q V)
     (baseChangeFiberPullback_comp_π₂.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q V)
@@ -124,28 +126,29 @@ is an equivalence.
 
 This is the right-hand square of the first pasting of Stacks 0CMT. -/
 lemma isEquivalence_squareComparison_baseChangeFiber (V : BigFppfOver B S hS) :
-    (CategoricalPullback.squareComparison
+    (CategoryTheory.Limits.CategoricalPullback.squareComparison
       (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
           (BigFppfOver.twoFibreProductFst.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) V ⋙
         AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w})
       (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
           (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) V ⋙
         AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w})
       (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p p) V ⋙
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) V ⋙
         AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w})
       (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p q) V ⋙
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) V ⋙
         AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w})
       (baseChangeFiberFiller.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q V)).IsEquivalence :=
   let : (baseChangeFiberPullback.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q V).IsEquivalence :=
-    TwoFibreProductOver.isEquivalence_asSmallFiberPullback.{max (u + 1) v w} 𝒳.val.p 𝒵.val.p
-      𝒴.val.p (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q)
-      (CatFiberedInGroupoids.homFunctor_comp_p p) (CatFiberedInGroupoids.homFunctor_comp_p q) V
-  CategoricalPullback.isEquivalence_squareComparison_projOfEq _ _ _ _ _ _ _
+    CategoryTheory.TwoFibreProductOver.isEquivalence_asSmallFiberPullback.{max (u + 1) v w} 𝒳.val.p 𝒵.val.p
+      𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) V
+  CategoryTheory.Limits.CategoricalPullback.isEquivalence_squareComparison_projOfEq _ _ _ _ _ _ _
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -34,21 +34,23 @@ trace is perfect. The statements are phrased for pairings `Tot(A ⊗ B) ⟶ Ω^n
   `Rf_*` of the shift of `h` followed by `e`, and the trace, is perfect.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 open Stacks.Cohomology.DerivedPullbackTensor (tensorComplexBifunctorOn)
 
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.modulePullback
 
@@ -59,17 +61,17 @@ pairing `QA ⊗^L QB ⟶ Q(Ω^n[-n])` induced by `h` is perfect (every `Z ⊗^L 
 `(v ⊗ 1) ≫` it for a unique `v : Z ⟶ QA`), and `B` is a sheaf of forms placed in one degree. -/
 def IsPerfectFormsPairing {A B : CochainComplex (ModulesOn D.X.toRingedSpace) ℤ}
     (h : ((tensorComplexBifunctorOn D.X.toRingedSpace).obj A).obj B ⟶ D.topComplexX) : Prop :=
-  (∀ Z, Function.Bijective ((derivedTensorProductFunctor D.X.toRingedSpace.sheaf).pairingPrecomp
+  (∀ Z, Function.Bijective ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor D.X.toRingedSpace.sheaf)
     ((canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).toTensor A B ≫
-      DerivedCategory.Q.map h) Z)) ∧
+      DerivedCategory.Q.map h) Z))) ∧
     ∃ (k : ℕ) (a : ℤ), Nonempty (B ≅ D.formsComplexX k a)
 
 /-- The wedge product of forms placed in degree zero is a perfect pairing, in the spelling of
 `CochainComplex.singleSinglePairing`. -/
 theorem bijective_pairingPrecomp_toTensor_singleSinglePairing_wedge (p q : ℕ)
-    [SmoothOfRelativeDimension (p + q) D.f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension (p + q) D.f]
     (Z : Stacks.DerivedTensor.RingedSite.DerivedModules.{u + 1, u} D.X.toRingedSpace.sheaf) :
-    Function.Bijective ((derivedTensorProductFunctor D.X.toRingedSpace.sheaf).pairingPrecomp
+    Function.Bijective ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor D.X.toRingedSpace.sheaf)
       ((canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).toTensor
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
             (Scheme.Hom.relativeDifferentialForms D.f p))
@@ -77,23 +79,23 @@ theorem bijective_pairingPrecomp_toTensor_singleSinglePairing_wedge (p q : ℕ)
             (Scheme.Hom.relativeDifferentialForms D.f q)) ≫
         DerivedCategory.Q.map (CochainComplex.singleSinglePairing
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} D.X.toRingedSpace.sheaf) _ _ 0 0
-          ((Scheme.Hom.relativeDifferentialFormsAlgebra D.f).mulSheaf p q))) Z) := by
+          ((Scheme.Hom.relativeDifferentialFormsAlgebra D.f).mulSheaf p q))) Z)) := by
   exact ((_ : Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi.TensorHomAdjunction
     _ _).isIso_homEquiv_symm_iff _).1
     (Scheme.Hom.isIso_homEquiv_symm_formsDerivedWedge_sgl D.f p q) Z
 
 omit D in
 /-- Perfectness of a pairing is unchanged by composing with an identification of equal targets. -/
-theorem bijective_pairingPrecomp_comp_Q_map_eqToHom_iff {Y : RingedSpace.{u, u}}
+theorem bijective_pairingPrecomp_comp_Q_map_eqToHom_iff {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
     {P L : Stacks.DerivedTensor.RingedSite.DerivedModules.{u + 1, u} Y.sheaf}
     {W W' : CochainComplex (ModulesOn Y) ℤ}
     (φ : ((derivedTensorProductFunctor Y.sheaf).obj P).obj L ⟶ DerivedCategory.Q.obj W)
     (h : W = W') (Z : Stacks.DerivedTensor.RingedSite.DerivedModules.{u + 1, u} Y.sheaf) :
-    Function.Bijective ((derivedTensorProductFunctor Y.sheaf).pairingPrecomp
-      (φ ≫ DerivedCategory.Q.map (eqToHom h)) Z) ↔
-      Function.Bijective ((derivedTensorProductFunctor Y.sheaf).pairingPrecomp φ Z) := by
+    Function.Bijective ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor Y.sheaf)
+      (φ ≫ DerivedCategory.Q.map (eqToHom h)) Z)) ↔
+      Function.Bijective ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor Y.sheaf) φ Z)) := by
   subst h
   rw [eqToHom_refl, DerivedCategory.Q.map_id, Category.comp_id]
 
@@ -123,14 +125,14 @@ theorem toTensor_comp_Q_map_gradedWedgeX (p q : ℤ) (hpq : p + q = D.n) :
 /-- Perfectness of the graded wedge pairing from that of the wedge pairing. -/
 theorem bijective_pairingPrecomp_toTensor_gradedWedgeX_of (p q : ℤ) (hpq : p + q = D.n)
     (h : ∀ Z, Function.Bijective
-      ((derivedTensorProductFunctor D.X.toRingedSpace.sheaf).pairingPrecomp
-        (D.gradedWedgePairingX p q) Z))
+      ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor D.X.toRingedSpace.sheaf)
+        (D.gradedWedgePairingX p q) Z)))
     (Z : Stacks.DerivedTensor.RingedSite.DerivedModules.{u + 1, u} D.X.toRingedSpace.sheaf) :
-    Function.Bijective ((derivedTensorProductFunctor D.X.toRingedSpace.sheaf).pairingPrecomp
+    Function.Bijective ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor D.X.toRingedSpace.sheaf)
       ((canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).toTensor (D.formsComplexX p p)
-        (D.formsComplexX q q) ≫ DerivedCategory.Q.map (D.gradedWedgeX p q hpq)) Z) :=
+        (D.formsComplexX q q) ≫ DerivedCategory.Q.map (D.gradedWedgeX p q hpq)) Z)) :=
   (congrArg (fun ψ => Function.Bijective
-    ((derivedTensorProductFunctor D.X.toRingedSpace.sheaf).pairingPrecomp ψ Z))
+    ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor D.X.toRingedSpace.sheaf) ψ Z)))
       (D.toTensor_comp_Q_map_gradedWedgeX p q hpq)).mpr
     ((bijective_pairingPrecomp_comp_Q_map_eqToHom_iff _ _ Z).2 (h Z))
 
@@ -138,7 +140,7 @@ theorem bijective_pairingPrecomp_toTensor_gradedWedgeX_of (p q : ℤ) (hpq : p +
 theorem isPerfectFormsPairing_gradedWedgeX (p q : ℕ) (hpq : (p : ℤ) + q = D.n) :
     D.IsPerfectFormsPairing (D.gradedWedgeX p q hpq) := by
   have hn : p + q = D.n := by exact_mod_cast hpq
-  have : SmoothOfRelativeDimension (p + q) D.f := by
+  have : AlgebraicGeometry.SmoothOfRelativeDimension (p + q) D.f := by
     rw [hn]
     infer_instance
   refine ⟨fun Z => ?_, q, q, ⟨Iso.refl _⟩⟩
@@ -152,17 +154,17 @@ theorem IsPerfectFormsPairing.shiftedPairing {A B : CochainComplex (ModulesOn D.
     {h : ((tensorComplexBifunctorOn D.X.toRingedSpace).obj A).obj B ⟶ D.topComplexX}
     (hh : D.IsPerfectFormsPairing h) (a b : ℤ) (hab : a + b = 0) :
     D.IsPerfectFormsPairing
-      ((tensorComplexBifunctorOn D.X.toRingedSpace).shiftedPairing h a b hab) := by
+      ((CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn D.X.toRingedSpace) h a b hab)) := by
   obtain ⟨hb, k, c, ⟨eB⟩⟩ := hh
   refine ⟨fun Z => ?_, k, c - b, ⟨(shiftFunctor _ b).mapIso eB ≪≫
     ((CochainComplex.singleFunctors _).shiftIso b (c - b) c (by omega)).app _⟩⟩
   let := (canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).commShift₂
-  have hc := Functor.pairingCompatible_of_eq
+  have hc := CategoryTheory.Functor.pairingCompatible_of_eq
     ((DerivedCategory.Q.commShiftIso a).hom.app A) ((DerivedCategory.Q.commShiftIso b).hom.app B)
     (Stacks.Cohomology.DerivedPullbackTensor.shiftedPairing_toTensor_comp
       D.X.toRingedSpace h a b hab)
-  refine (Functor.bijective_pairingPrecomp_iff_of_pairingCompatible _ _ hc Z).2 ?_
-  exact (Functor.bijective_pairingPrecomp_shiftedPairing_iff
+  refine (CategoryTheory.Functor.bijective_pairingPrecomp_iff_of_pairingCompatible _ _ hc Z).2 ?_
+  exact (CategoryTheory.Functor.bijective_pairingPrecomp_shiftedPairing_iff
     (derivedTensorProductFunctor D.X.toRingedSpace.sheaf) _ a b hab Z).2 (hb _)
 
 /-- A complex isomorphic to a single complex of forms in degree `c`, shifted by `m`, is in the
@@ -170,7 +172,7 @@ derived category isomorphic to `Ω^k[0][m - c]`. -/
 def formsComplexShiftIso {B : CochainComplex (ModulesOn D.X.toRingedSpace) ℤ} (k : ℕ) (c : ℤ)
     (eB : B ≅ D.formsComplexX k c) (m : ℤ) :
     (DerivedCategory.Q.obj (B⟦m⟧) : DerivedCategory D.X.Modules) ≅
-      (D.f.formsInDegreeZero k)⟦m - c⟧ :=
+      ((Scheme.Hom.formsInDegreeZero D.f k))⟦m - c⟧ :=
   DerivedCategory.Q.mapIso ((shiftFunctor _ m).mapIso eB) ≪≫
     (DerivedCategory.Q.commShiftIso m).app _ ≪≫
     (shiftFunctor _ m).mapIso (((DerivedCategory.singleFunctorIsoCompQ D.X.Modules c).app _).symm ≪≫
@@ -240,7 +242,7 @@ theorem IsPerfectFormsPairing.isIso_homEquiv_symm_shiftedFormsPairing_comp
       (congrArg (· ≫ k.hom) (D.shiftedFormsPairing_comp_commShiftIso_hom h))
   have hfun : (fun v : Z ⟶ DerivedCategory.Q.obj A =>
       (T.map v).app (DerivedCategory.Q.obj (B⟦m⟧)) ≫ D.shiftedFormsPairing h ≫ e) =
-      (fun t => t ≫ k.hom) ∘ (fun t => (T.obj Z).map y ≫ t) ∘ T.pairingPrecomp χ Z := by
+      (fun t => t ≫ k.hom) ∘ (fun t => (T.obj Z).map y ≫ t) ∘ (CategoryTheory.Functor.pairingPrecomp T χ Z) := by
     funext v
     exact (congrArg ((T.map v).app _ ≫ ·) hφ).trans ((Category.assoc _ _ _).symm.trans
       (congrArg (· ≫ k.hom) ((Category.assoc _ _ _).symm.trans
@@ -268,13 +270,13 @@ theorem IsPerfectFormsPairing.bijective_relativeCupProduct
         (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward D.f)
         (Stacks.Duality.derivedStructureSheafInDegree D.S 0)).obj) [IsIso e]
     (Z : DerivedCategory D.S.Modules) :
-    Function.Bijective ((derivedTensorProductFunctor D.S.toRingedSpace.sheaf).pairingPrecomp
+    Function.Bijective ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor D.S.toRingedSpace.sheaf)
       (Stacks.Cohomology.DerivedRelativeCupProduct.relativeCupProduct D.f.toLRSHom.toShHom
           (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj (B⟦(2 * D.n : ℤ)⟧)) ≫
         (Stacks.Duality.derivedPushforward D.f).map (D.shiftedFormsPairing h ≫ e) ≫
         (ObjectProperty.ι _).map (Stacks.Duality.relativeDualizingComplexTrace D.f
           (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward D.f)
-          (Stacks.Duality.derivedStructureSheafInDegree D.S 0))) Z) := by
+          (Stacks.Duality.derivedStructureSheafInDegree D.S 0))) Z)) := by
   obtain ⟨k, c, ⟨eB⟩⟩ := hh.2
   have hpc := D.isPseudoCoherent_formsComplexShift k c eB (2 * D.n : ℤ)
   have hmem := D.mem_formsComplexShift k c eB (2 * D.n : ℤ)
@@ -295,3 +297,5 @@ theorem IsPerfectFormsPairing.bijective_relativeCupProduct
 end ProperFlat
 
 end AlgebraicGeometry.RelativeDualitySituation
+end
+end Stacks

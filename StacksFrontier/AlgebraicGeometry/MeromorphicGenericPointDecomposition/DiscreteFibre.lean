@@ -53,19 +53,21 @@ The identification of the total ring of fractions is reduced to the affine state
 * [Stacks Project, Tag 02LX](https://stacks.math.columbia.edu/tag/02LX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **On a scheme all of whose local rings have Krull dimension zero a regular global section is
 a unit.** A regular section has nonzerodivisor germs, and in a zero-dimensional local ring every
 nonzerodivisor is a unit; a section which is a unit in every local ring is a unit. -/
-theorem isUnit_of_isRegularSectionOn_top_of_ringKrullDim_stalk_eq_zero (X : Scheme.{u})
+theorem isUnit_of_isRegularSectionOn_top_of_ringKrullDim_stalk_eq_zero (X : AlgebraicGeometry.Scheme.{u})
     (hdim : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 0) (s : Γ(X, ⊤))
     (hs : IsRegularSectionOn X.toLocallyRingedSpace ⊤ s) : IsUnit s := by
   refine X.toLocallyRingedSpace.toRingedSpace.isUnit_of_isUnit_germ ⊤ s fun x hx => ?_
@@ -84,8 +86,8 @@ theorem isUnit_of_isRegularSectionOn_top_of_ringKrullDim_stalk_eq_zero (X : Sche
 /-- **A flat preimmersion from a scheme with zero-dimensional local rings lands in the generic
 points.** A flat preimmersion induces isomorphisms on local rings, and a point of a scheme has a
 zero-dimensional local ring exactly when it is the generic point of an irreducible component. -/
-theorem mem_genericPoints_of_flat_isPreimmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] [IsPreimmersion f] (hdim : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 0) (x : X) :
+theorem mem_genericPoints_of_flat_isPreimmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsPreimmersion f] (hdim : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 0) (x : X) :
     f x ∈ genericPoints Y := by
   refine (ringKrullDim_stalk_eq_zero_iff_mem_genericPoints Y (f x)).mp ?_
   have := isIso_stalkMap_of_flat_isPreimmersion f x
@@ -96,8 +98,8 @@ finitely many generic points is finite and discrete.** Its points inject into th
 of the target, because a flat preimmersion is an isomorphism on local rings and an embedding; and
 a point whose local ring is zero-dimensional is maximal for specialization, which makes the space
 `T1`, hence discrete once it is finite. -/
-theorem finite_and_discreteTopology_of_flat_isPreimmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] [IsPreimmersion f] (hdim : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 0)
+theorem finite_and_discreteTopology_of_flat_isPreimmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsPreimmersion f] (hdim : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 0)
     (hfinite : (genericPoints Y).Finite) : Finite X ∧ DiscreteTopology X := by
   have : Finite (genericPoints Y) := hfinite
   have : Finite X := Finite.of_injective
@@ -107,13 +109,13 @@ theorem finite_and_discreteTopology_of_flat_isPreimmersion {X Y : Scheme.{u}} (f
     ((ringKrullDim_stalk_eq_zero_iff_mem_genericPoints X x).mp (hdim x))
   have : T1Space X := t1Space_iff_specializes_imp_eq.mpr fun x y hxy =>
     (inseparable_iff_specializes_and.mpr
-      ⟨hxy, Scheme.le_iff_specializes.mp (hmax y (Scheme.le_iff_specializes.mpr hxy))⟩).eq
+      ⟨hxy, AlgebraicGeometry.Scheme.le_iff_specializes.mp (hmax y (AlgebraicGeometry.Scheme.le_iff_specializes.mpr hxy))⟩).eq
   exact ⟨inferInstance, inferInstance⟩
 
 /-- **The global sections of a discrete scheme are the product of its local rings.** Each point
 is an open subset, so the germ maps assemble into a bijection by the sheaf condition for the
 cover by singletons. -/
-theorem bijective_pi_germ_of_discreteTopology (X : Scheme.{u}) [DiscreteTopology X] :
+theorem bijective_pi_germ_of_discreteTopology (X : AlgebraicGeometry.Scheme.{u}) [DiscreteTopology X] :
     Function.Bijective (fun s : Γ(X, ⊤) => fun x : X => X.presheaf.germ ⊤ x trivial s) := by
   classical
   refine ⟨fun s t h => TopCat.Presheaf.section_ext X.sheaf ⊤ s t fun x _ => congrFun h x,
@@ -153,7 +155,7 @@ theorem bijective_pi_germ_of_discreteTopology (X : Scheme.{u}) [DiscreteTopology
 
 /-- **The global sections of a family of discrete schemes are the product of all their local
 rings.** -/
-theorem bijective_germ_family_of_discreteTopology {ι : Type*} (X : ι → Scheme.{u})
+theorem bijective_germ_family_of_discreteTopology {ι : Type*} (X : ι → AlgebraicGeometry.Scheme.{u})
     [∀ i, DiscreteTopology (X i)] :
     Function.Bijective (fun s : ∀ i, Γ(X i, ⊤) =>
       fun z : Σ i, X i => (X z.1).presheaf.germ ⊤ z.2 trivial (s z.1)) :=
@@ -163,7 +165,7 @@ theorem bijective_germ_family_of_discreteTopology {ι : Type*} (X : ι → Schem
 /-- **The product of the local rings at the generic points of an affine scheme is its total ring
 of fractions**, read on the subtype of all generic points rather than on those lying in a given
 open.  This is `AlgebraicGeometry.isLocalization_pi_stalk_genericPoints` on the open `⊤`. -/
-theorem isLocalization_pi_stalk_genericPoints_top {X : Scheme.{u}} [IsAffine X]
+theorem isLocalization_pi_stalk_genericPoints_top {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
     letI : ∀ η : genericPoints X, Algebra Γ(X, ⊤) (X.presheaf.stalk η.val) := fun η =>
@@ -174,7 +176,7 @@ theorem isLocalization_pi_stalk_genericPoints_top {X : Scheme.{u}} [IsAffine X]
   let _ : ∀ η : {η : genericPoints X // η.val ∈ (⊤ : X.Opens)},
       Algebra Γ(X, ⊤) (X.presheaf.stalk η.val.val) := fun η =>
     X.presheaf.algebra_section_stalk ⟨η.val.val, η.property⟩
-  have := isLocalization_pi_stalk_genericPoints hass hfinite (isAffineOpen_top X)
+  have := isLocalization_pi_stalk_genericPoints hass hfinite (AlgebraicGeometry.isAffineOpen_top X)
   exact IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors Γ(X, ⊤))
     (show (∀ η : {η : genericPoints X // η.val ∈ (⊤ : X.Opens)}, X.presheaf.stalk η.val.val)
         ≃ₐ[Γ(X, ⊤)]
@@ -191,8 +193,8 @@ global sections of the `T i` is the total ring of fractions of `Γ(X, 𝒪)`.
 The product of the sections is the product of all the local rings of the `T i`, those local rings
 are the local rings of `X` at the corresponding generic points, and the product of the local
 rings at the generic points is the total ring of fractions. -/
-theorem isLocalization_pi_sections_of_genericPoints {ι : Type*} (X : Scheme.{u}) [IsAffine X]
-    (T : ι → Scheme.{u}) (f : ∀ i, T i ⟶ X) [∀ i, Flat (f i)] [∀ i, IsPreimmersion (f i)]
+theorem isLocalization_pi_sections_of_genericPoints {ι : Type*} (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
+    (T : ι → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, T i ⟶ X) [∀ i, AlgebraicGeometry.Flat (f i)] [∀ i, AlgebraicGeometry.IsPreimmersion (f i)]
     [∀ i, DiscreteTopology (T i)] (hg : ∀ i (z : T i), f i z ∈ genericPoints X)
     (hb : Function.Bijective (fun z : Σ i, T i => (⟨f z.1 z.2, hg z.1 z.2⟩ : genericPoints X)))
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
@@ -232,3 +234,4 @@ theorem isLocalization_pi_sections_of_genericPoints {ι : Type*} (X : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

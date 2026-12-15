@@ -51,15 +51,17 @@ the construction of the inverse image.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (hg : yoneda.relativelyRepresentable (yoneda.map g))
 
@@ -91,16 +93,16 @@ backwards: it is a comparison of *functors*, so this is the naturality of its in
 theorem associatedModuleBaseChangeIso_inv_naturality
     {𝓕 𝓖 : ((BigFppfOver.toScheme B S hS).obj T).Modules} (ψ : 𝓕 ⟶ 𝓖) :
     (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g)).map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map ψ) ≫
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso
+        (SmallEtale.associatedModuleObjBaseChangeIso
           (associatedBigEtaleSite B) g.left 𝓖).inv =
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso
+      (SmallEtale.associatedModuleObjBaseChangeIso
             (associatedBigEtaleSite B) g.left 𝓕).inv ≫
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
-          ((Scheme.Modules.pullback (B.inclusion.map g.left)).map ψ) :=
-  (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left)).map ψ) :=
+  (SmallEtale.associatedModuleBaseChangeIso
     (associatedBigEtaleSite B) g.left).inv.naturality ψ
 
 /-- The transport at an associated module, as the composite of its two factors.
@@ -112,10 +114,10 @@ theorem representedAssociatedModulePullbackIso_eq
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj T).Modules) :
     representedAssociatedModulePullbackIso B S hS g hg 𝓕 =
       representedModuleObjPullbackIso B S hS g hg
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕) ≪≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.mapIso
-          (_root_.AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso
+          (SmallEtale.associatedModuleObjBaseChangeIso
             (associatedBigEtaleSite B) g.left 𝓕).symm :=
   rfl
 
@@ -125,18 +127,18 @@ theorem functor_mapIso_associatedModuleObjBaseChangeIso_symm_naturality
     {𝓕 𝓖 : ((BigFppfOver.toScheme B S hS).obj T).Modules} (ψ : 𝓕 ⟶ 𝓖) :
     (representedSmallEtaleModuleEquivalence B S hS T').functor.map
             ((SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g)).map
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+              ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map ψ)) ≫
           ((representedSmallEtaleModuleEquivalence B S hS T').functor.mapIso
-            (_root_.AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso
+            (SmallEtale.associatedModuleObjBaseChangeIso
               (associatedBigEtaleSite B) g.left 𝓖).symm).hom =
         ((representedSmallEtaleModuleEquivalence B S hS T').functor.mapIso
-              (_root_.AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso
+              (SmallEtale.associatedModuleObjBaseChangeIso
                 (associatedBigEtaleSite B) g.left 𝓕).symm).hom ≫
           (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
-              ((Scheme.Modules.pullback (B.inclusion.map g.left)).map ψ)) := by
+              ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left)).map ψ)) := by
   simp only [Functor.mapIso_hom, Iso.symm_hom]
   rw [← Functor.map_comp, ← Functor.map_comp, associatedModuleBaseChangeIso_inv_naturality]
 
@@ -151,22 +153,23 @@ theorem representedAssociatedModulePullbackIso_naturality
     {𝓕 𝓖 : ((BigFppfOver.toScheme B S hS).obj T).Modules} (ψ : 𝓕 ⟶ 𝓖) :
     (modulePullback B S hS (representedSpaceMap B S hS g)).map
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map ψ)) ≫
         (representedAssociatedModulePullbackIso B S hS g hg 𝓖).hom =
       (representedAssociatedModulePullbackIso B S hS g hg 𝓕).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
-            ((Scheme.Modules.pullback (B.inclusion.map g.left)).map ψ)) :=
+            ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left)).map ψ)) :=
   Stacks.Equivalence.trans_naturality
     (representedAssociatedModulePullbackIso_eq B S hS g hg 𝓕)
     (representedAssociatedModulePullbackIso_eq B S hS g hg 𝓖)
     (representedModuleObjPullbackIso_naturality B S hS g hg
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map ψ))
     (functor_mapIso_associatedModuleObjBaseChangeIso_symm_naturality B S hS g ψ)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

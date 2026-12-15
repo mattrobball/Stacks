@@ -62,12 +62,12 @@ the target the projection U × A^r to U is an isomorphism of Chow groups in ever
 @[stacks 02TU "the whole remark: both assertions"]
 theorem flatPullbackChow_bijective_vectorBundle_and_affineSpaceBundle (C : ChowSituation.{u}) :
     (∀ {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (E : X.Modules)
-      [E.IsQuasicoherent] (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
+      [E.IsQuasicoherent] (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
       (k : ℤ),
       letI := locallyOfFiniteType_vectorBundleToBase E r
       letI := flat_vectorBundleToBase E r
       Function.Bijective (flatPullbackChowOfRelativeDimension C
-        (Scheme.Modules.vectorBundleToBase X E ≫ sX) sX (Scheme.Modules.vectorBundleToBase X E)
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ≫ sX) sX (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E)
         rfl r (relativeDimension_vectorBundleToBase E r) k)) ∧
     (∀ {X Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
       [LocallyOfFiniteType f] [Flat f] (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r)

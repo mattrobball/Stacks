@@ -134,14 +134,14 @@ theorem pushoutInl_comp_pushoutProj :
 /-- The inclusion of `R` into the pushout, on sections. -/
 theorem pushoutInl_app (X : Cᵒᵖ) (r : ↥(R.obj.obj X)) :
     (pushoutInl π N ψ).hom.app X r =
-      (pushoutMk π N ψ).hom.app X (sqZeroExtMk (M := modules N) r
+      (pushoutMk π N ψ).hom.app X (PresheafOfModules.sqZeroExtMk (M := modules N) r
         (0 : ↥((modules N).obj X))) :=
   rfl
 
 /-- An antidiagonal section of the trivial square-zero extension dies in the pushout. -/
 theorem pushoutMk_app_graphSection (X : Cᵒᵖ) (g : ↥(kernelIdeal π.hom X)) :
     (pushoutMk π N ψ).hom.app X (graphSection π N ψ X g) = 0 := by
-  change ((toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))).app X).hom
+  change ((CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))).app X).hom
     (Ideal.Quotient.mk (Stacks.Sites.sectionIdeal (graphIdealSubsheaf π N ψ) X)
       (graphSection π N ψ X g)) = 0
   rw [show Ideal.Quotient.mk (Stacks.Sites.sectionIdeal (graphIdealSubsheaf π N ψ) X)
@@ -155,10 +155,10 @@ theorem pushoutInl_app_kernel (X : Cᵒᵖ) (g : ↥(kernelIdeal π.hom X)) :
     (pushoutInl π N ψ).hom.app X (g : ↥(R.obj.obj X)) =
       pushoutInr π N ψ X (ψ.app X g) := by
   have hsum : graphSection π N ψ X g + inrSection N X (ψ.app X g) =
-      sqZeroExtMk (M := modules N) (g : ↥(R.obj.obj X)) (0 : ↥((modules N).obj X)) := by
-    refine sqZeroExt_ext ?_ ?_
-    · rw [sqZeroExtFst_add, graphSection_fst, inrSection_fst, add_zero, sqZeroExtFst_mk]
-    · rw [sqZeroExtSnd_add, graphSection_snd, inrSection_snd, sqZeroExtSnd_mk, neg_add_cancel]
+      PresheafOfModules.sqZeroExtMk (M := modules N) (g : ↥(R.obj.obj X)) (0 : ↥((modules N).obj X)) := by
+    refine PresheafOfModules.sqZeroExt_ext ?_ ?_
+    · rw [PresheafOfModules.sqZeroExtFst_add, graphSection_fst, inrSection_fst, add_zero, PresheafOfModules.sqZeroExtFst_mk]
+    · rw [PresheafOfModules.sqZeroExtSnd_add, graphSection_snd, inrSection_snd, PresheafOfModules.sqZeroExtSnd_mk, neg_add_cancel]
   refine (pushoutInl_app π N ψ X (g : ↥(R.obj.obj X))).trans ?_
   refine (congrArg (ConcreteCategory.hom ((pushoutMk π N ψ).hom.app X)) hsum.symm).trans ?_
   refine (map_add (ConcreteCategory.hom ((pushoutMk π N ψ).hom.app X))
@@ -177,11 +177,11 @@ instance isLocallySurjective_pushoutMk :
     Presheaf.isLocallySurjective_of_surjective K _
       (fun X => Stacks.Sites.toQuotientPresheaf_app_surjective (graphIdealSubsheaf π N ψ) X)
   have h₂ : Presheaf.IsLocallySurjective K
-      (toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))) :=
+      (CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))) :=
     (K.W_toSheafify _).isLocallySurjective
   change Presheaf.IsLocallySurjective K
     (Stacks.Sites.toQuotientPresheaf (graphIdealSubsheaf π N ψ) ≫
-      toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ)))
+      CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ)))
   infer_instance
 
 /-- **The ideal `𝒢` of the pushout is acted on through `ℬ`.** For an arbitrary local section `s`
@@ -205,7 +205,7 @@ theorem mul_pushoutInr_of_local_smul {X : Cᵒᵖ} (s : ↥((pushoutSheaf π N �
       (pushoutMk π N ψ).hom.app (op Y) w := hw.symm
   have hproj : (pushoutProj π N ψ).hom.app (op Y)
       (((pushoutSheaf π N ψ).obj.map f.op).hom s) =
-        π.hom.app (op Y) (sqZeroExtFst (M := modules N) w) := by
+        π.hom.app (op Y) (PresheafOfModules.sqZeroExtFst (M := modules N) w) := by
     rw [hs]
     exact congrArg (fun α : (sqZeroExtSheaf R N).obj ⟶ B.obj => α.app (op Y) w)
       (pushoutMk_comp_pushoutProj_hom π N ψ)

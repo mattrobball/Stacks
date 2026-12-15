@@ -35,15 +35,17 @@ quasi-separatedness all three.
 * [Stacks Project, Tag 03XQ](https://stacks.math.columbia.edu/tag/03XQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03XQ**, the case of being of finite presentation: the composite of two morphisms
 of algebraic spaces over `S` which are of finite presentation is of finite presentation.
@@ -66,3 +68,4 @@ theorem isFinitePresentation_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

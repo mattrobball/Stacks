@@ -73,8 +73,8 @@ namespace ModuleObj
 when it is additive in each argument and compatible with the action of `R` in each argument.
 Each condition is a single commuting diagram, stated at the universal generalized elements in the
 same way as the axioms of `CategoryTheory.RingObj` and `CategoryTheory.ModuleObj`. -/
-structure IsBilinear (R : C) {F G H : C} [RingObj R] [ModuleObj R F] [ModuleObj R G]
-    [ModuleObj R H] (f : F ⊗ G ⟶ H) : Prop where
+structure _root_.Stacks.CategoryTheory.ModuleObj.IsBilinear (R : C) {F G H : C} [RingObj R] [Stacks.CategoryTheory.ModuleObj R F] [Stacks.CategoryTheory.ModuleObj R G]
+    [Stacks.CategoryTheory.ModuleObj R H] (f : F ⊗ G ⟶ H) : Prop where
   /-- `f (x + y, z) = f (x, z) + f (y, z)`. -/
   add_left : σ ▷ G ≫ f = lift (fst F F ▷ G ≫ f) (snd F F ▷ G ≫ f) ≫ σ
   /-- `f (x, y + z) = f (x, y) + f (x, z)`. -/
@@ -88,13 +88,13 @@ structure IsBilinear (R : C) {F G H : C} [RingObj R] [ModuleObj R F] [ModuleObj 
     lift (snd F (R ⊗ G) ≫ fst R G) (lift (fst F (R ⊗ G)) (snd F (R ⊗ G) ≫ snd R G) ≫ f) ≫
       γ[R, H]
 
-variable {R F G H : C} [RingObj R] [ModuleObj R F] [ModuleObj R G] [ModuleObj R H]
+variable {R F G H : C} [RingObj R] [Stacks.CategoryTheory.ModuleObj R F] [Stacks.CategoryTheory.ModuleObj R G] [Stacks.CategoryTheory.ModuleObj R H]
 
 /-- Bilinearity read on generalized elements: `f` is bilinear if and only if, for every object
 `X`, the rule `Hom(X, F) × Hom(X, G) → Hom(X, H)`, `(a, b) ↦ lift a b ≫ f`, is bilinear over the
 ring `Hom(X, R)`. -/
-theorem isBilinear_iff (f : F ⊗ G ⟶ H) :
-    IsBilinear R f ↔
+theorem _root_.Stacks.CategoryTheory.ModuleObj.isBilinear_iff (f : F ⊗ G ⟶ H) :
+    Stacks.CategoryTheory.ModuleObj.IsBilinear R f ↔
       (∀ ⦃X : C⦄ (a a' : X ⟶ F) (b : X ⟶ G), lift (a + a') b ≫ f = lift a b ≫ f + lift a' b ≫ f) ∧
       (∀ ⦃X : C⦄ (a : X ⟶ F) (b b' : X ⟶ G), lift a (b + b') ≫ f = lift a b ≫ f + lift a b' ≫ f) ∧
       (∀ ⦃X : C⦄ (r : X ⟶ R) (a : X ⟶ F) (b : X ⟶ G), lift (r • a) b ≫ f = r • (lift a b ≫ f)) ∧
@@ -158,7 +158,7 @@ end CategoryTheory
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory _root_.CategoryTheory.Sheaf Opposite
 open scoped MonObj AddMonObj RingObj ModuleObj
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
@@ -173,7 +173,7 @@ lemma sheafModuleObj_add (G : _root_.SheafOfModules.{w} (Tensor.ringSheaf O)) :
     letI := sheafCommRingObj J O
     letI := sheafModuleObj J O G
     (σ : underlyingModuleSheaf J G ⊗ underlyingModuleSheaf J G ⟶ underlyingModuleSheaf J G) =
-      moduleAddHom (Tensor.ringSheaf O) G :=
+      CategoryTheory.Sheaf.moduleAddHom (Tensor.ringSheaf O) G :=
   rfl
 
 /-- The action of the ring object on the module object carried by a sheaf of modules is the
@@ -184,7 +184,7 @@ lemma sheafModuleObj_smul (G : _root_.SheafOfModules.{w} (Tensor.ringSheaf O)) :
     letI := sheafModuleObj J O G
     (γ[underlyingRingSheaf J O, underlyingModuleSheaf J G] :
         underlyingRingSheaf J O ⊗ underlyingModuleSheaf J G ⟶ underlyingModuleSheaf J G) =
-      moduleSMulHom (Tensor.ringSheaf O) G :=
+      CategoryTheory.Sheaf.moduleSMulHom (Tensor.ringSheaf O) G :=
   rfl
 
 /-- **Bilinear maps of sheaves of modules are bilinear maps of module objects.** Let `O` be a sheaf
@@ -201,15 +201,15 @@ category with finite products (a cartesian monoidal category). The ring and modu
 opens of a ringed space"]
 theorem isBilinearPairing_iff_moduleObj_isBilinear
     {A B N : _root_.SheafOfModules.{w} (Tensor.ringSheaf O)}
-    (q : moduleSheaf (Tensor.ringSheaf O) A ⨯ moduleSheaf (Tensor.ringSheaf O) B ⟶
-      moduleSheaf (Tensor.ringSheaf O) N) :
+    (q : CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) A ⨯ CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) B ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) N) :
     IsBilinearPairing (Tensor.ringSheaf O) q ↔
       letI := hasSheafCompose_forget₂_commRingCat.{w} J
       letI := sheafCommRingObj J O
       letI := sheafModuleObj J O A
       letI := sheafModuleObj J O B
       letI := sheafModuleObj J O N
-      ModuleObj.IsBilinear (underlyingRingSheaf J O) (F := underlyingModuleSheaf J A)
+      CategoryTheory.ModuleObj.IsBilinear (underlyingRingSheaf J O) (F := underlyingModuleSheaf J A)
         (G := underlyingModuleSheaf J B) (H := underlyingModuleSheaf J N) q := by
   let := hasSheafCompose_forget₂_commRingCat.{w} J
   let := sheafCommRingObj J O
@@ -217,7 +217,7 @@ theorem isBilinearPairing_iff_moduleObj_isBilinear
   let := sheafModuleObj J O B
   let := sheafModuleObj J O N
   refine (isBilinearPairing_iff_forall_coyoneda _ q).trans
-    (Iff.trans ?_ (ModuleObj.isBilinear_iff _).symm)
+    (Iff.trans ?_ (CategoryTheory.ModuleObj.isBilinear_iff _).symm)
   simp only [isBilinearPairingObj_iff, coyoneda_pairingObj, coyoneda_moduleAddObj,
     coyoneda_moduleSMulObj, forall_and]
   exact Iff.rfl

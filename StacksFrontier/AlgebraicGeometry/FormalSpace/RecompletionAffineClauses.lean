@@ -91,15 +91,17 @@ in this library; this is how Stacks 0GVQ, Stacks 0GVR and Stacks 0GVT are stated
 * [Stacks Project, Tag 0GVV](https://stacks.math.columbia.edu/tag/0GVV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Clause (1): the completion of an affine formal algebraic space is affine formal -/
 
@@ -154,3 +156,4 @@ abbrev CompletionOfMcQuillanIsSpf : Prop :=
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

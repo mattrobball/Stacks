@@ -45,7 +45,7 @@ extended by zero to `X`: on each `X_n` it restricts to `⋀ⁿ𝒩[-n]`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace ExtensionByZeroModules
+open AlgebraicGeometry CategoryTheory TopologicalSpace _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -87,7 +87,7 @@ def normalExteriorTerm (hi : IsKoszulRegularImmersion i) (n : ℤ) :
     SheafOfModules.{u} (structureSheaf X.toRingedSpace.sheaf) :=
   (jShriek (normalRankLocus i hi n) (structureSheaf X.toRingedSpace.sheaf)).obj
     ((jStar (normalRankLocus i hi n) (structureSheaf X.toRingedSpace.sheaf)).obj
-      (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) n))
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) n))
 
 /-- **The complex `⋀^r 𝒩 [-r]`**, with zero differential: its degree-`n` term is `⋀ⁿ𝒩` on the
 locus where the rank `r` of `𝒩` is `n`, extended by zero. On each such locus it is `⋀ⁿ𝒩[-n]`. -/

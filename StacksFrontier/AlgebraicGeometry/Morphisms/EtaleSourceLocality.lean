@@ -66,40 +66,42 @@ not an output parameter and so cannot be inferred from `AlgebraicGeometry.Smooth
 * [Stacks Project, Tag 036H](https://stacks.math.columbia.edu/tag/036H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale covering of an affine scheme has a finite refinement by affine schemes; each
 member of the refinement is an affine open subscheme of a member of the original covering. -/
-theorem exists_finite_affine_etale_refinement {T : Scheme.{u}} [IsAffine T]
-    (U : T.Cover.{v} (Scheme.precoverage (@Etale.{u}))) :
-    ∃ (V : T.AffineCover.{u} (@Etale.{u}))
+theorem exists_finite_affine_etale_refinement {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (U : T.Cover.{v} (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u}))) :
+    ∃ (V : T.AffineCover.{u} (@AlgebraicGeometry.Etale.{u}))
         (refinement : V.cover.toPreZeroHypercover.Hom U.toPreZeroHypercover),
-      Finite V.I₀ ∧ ∀ j, IsOpenImmersion (refinement.h₀ j) := by
+      Finite V.I₀ ∧ ∀ j, AlgebraicGeometry.IsOpenImmersion (refinement.h₀ j) := by
   classical
   choose i y hy using
-    ((Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀).1
+    ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀).1
   choose W hW hxW _ using fun t =>
-    exists_isAffineOpen_mem_and_subset (X := U.X (i t)) (x := y t) (U := ⊤) (by simp)
-  let g (t : T) : Spec Γ(U.X (i t), W t) ⟶ T := (hW t).fromSpec ≫ U.f (i t)
-  have : ∀ t, Etale (U.f (i t)) := fun t => U.map_prop (i t)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := U.X (i t)) (x := y t) (U := ⊤) (by simp)
+  let g (t : T) : AlgebraicGeometry.Spec Γ(U.X (i t), W t) ⟶ T := (hW t).fromSpec ≫ U.f (i t)
+  have : ∀ t, AlgebraicGeometry.Etale (U.f (i t)) := fun t => U.map_prop (i t)
   have hopen (t : T) : IsOpen (Set.range (g t)) := by
-    convert (U.f (i t)).isOpenMap _ (IsOpenImmersion.isOpen_range (hW t).fromSpec) using 1
+    convert (U.f (i t)).isOpenMap _ (AlgebraicGeometry.IsOpenImmersion.isOpen_range (hW t).fromSpec) using 1
     ext z
-    simp only [Set.mem_range, Set.mem_image, g, Scheme.Hom.comp_apply]
+    simp only [Set.mem_range, Set.mem_image, g, AlgebraicGeometry.Scheme.Hom.comp_apply]
     aesop
   have hmem (t : T) : t ∈ Set.range (g t) := by
     refine ⟨(hW t).isoSpec.hom ⟨y t, hxW t⟩, ?_⟩
     have hh : ((hW t).isoSpec.hom ≫ (hW t).fromSpec) ⟨y t, hxW t⟩ = y t := by
-      rw [IsAffineOpen.isoSpec_hom_fromSpec]
+      rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom_fromSpec]
       rfl
     have hh' : (hW t).fromSpec ((hW t).isoSpec.hom ⟨y t, hxW t⟩) = y t := hh
-    simpa only [g, Scheme.Hom.comp_apply, hh'] using hy t
+    simpa only [g, AlgebraicGeometry.Scheme.Hom.comp_apply, hh'] using hy t
   obtain ⟨s, hsU⟩ := CompactSpace.elim_nhds_subcover
     (fun t : T => Set.range (g t)) (fun t => (hopen t).mem_nhds (hmem t))
   have hs : ∀ t : T, ∃ q : s, t ∈ Set.range (g q.val) := by
@@ -108,7 +110,7 @@ theorem exists_finite_affine_etale_refinement {T : Scheme.{u}} [IsAffine T]
     rw [← hsU, Set.mem_iUnion] at ht
     rcases ht with ⟨q, _, ⟨hq, rfl⟩, hqt⟩
     exact ⟨⟨q, hq⟩, hqt⟩
-  let V : T.AffineCover.{u} (@Etale.{u}) :=
+  let V : T.AffineCover.{u} (@AlgebraicGeometry.Etale.{u}) :=
     { I₀ := s
       X q := Γ(U.X (i q.val), W q.val)
       f q := g q.val
@@ -121,39 +123,39 @@ theorem exists_finite_affine_etale_refinement {T : Scheme.{u}} [IsAffine T]
                h₀ q := (hW q.val).fromSpec
                w₀ q := rfl }, ?_, ?_⟩
   · exact inferInstanceAs (Finite s)
-  · exact fun q => (inferInstance : IsOpenImmersion ((hW q.val).fromSpec))
+  · exact fun q => (inferInstance : AlgebraicGeometry.IsOpenImmersion ((hW q.val).fromSpec))
 
 /-- **Stacks Project, Tag 036H, étale case.** A property of morphisms of schemes which is
 Zariski local on the source and on the target, which is preserved by precomposition with étale
 morphisms, and which descends along surjective étale morphisms of affine schemes, is étale
 local on the source. -/
 @[stacks 036H "étale case"]
-theorem isLocalAtSource_etale_of_affine_descent (P : MorphismProperty Scheme.{u})
-    [P.RespectsLeft (@Etale.{u})] [IsZariskiLocalAtSource P] [IsZariskiLocalAtTarget P]
-    (hAffine : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-      (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → Etale g → P (g ≫ f) → P f) :
-    P.IsLocalAtSource Scheme.etalePrecoverage := by
-  have := precoverage_isStableUnderBaseChange (@Etale.{u})
-  have h : P.IsLocalAtSource (Scheme.precoverage (@Etale.{u})) := by
-    refine isLocalAtSource_of_affineCriterion (P := P) (Q := @Etale.{u})
-      (K := Scheme.precoverage (@Etale.{u})) (fun U i ↦ ?_) (fun {X Y} _ _ f U hU ↦ ?_)
-    · exact ((Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀).2 i
-    · let U' : X.Cover (Scheme.precoverage (@Etale.{u})) :=
+theorem isLocalAtSource_etale_of_affine_descent (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsLeft (@AlgebraicGeometry.Etale.{u})] [AlgebraicGeometry.IsZariskiLocalAtSource P] [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    (hAffine : ∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+      (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → AlgebraicGeometry.Etale g → P (g ≫ f) → P f) :
+    P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage := by
+  have := precoverage_isStableUnderBaseChange (@AlgebraicGeometry.Etale.{u})
+  have h : P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u})) := by
+    refine isLocalAtSource_of_affineCriterion (P := P) (Q := @AlgebraicGeometry.Etale.{u})
+      (K := AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u})) (fun U i ↦ ?_) (fun {X Y} _ _ f U hU ↦ ?_)
+    · exact ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff U.toPreZeroHypercover).mp U.mem₀).2 i
+    · let U' : X.Cover (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u})) :=
         { __ := U.toPreZeroHypercover, mem₀ := U.mem₀ }
       obtain ⟨V, r, hfinite, hopen⟩ := exists_finite_affine_etale_refinement U'
       have : Finite V.I₀ := hfinite
       exact affine_descent_of_refinement P f U' V r hopen hU hAffine
-        (sigmaDesc_of_hasRingHomProperty (Q := @Etale.{u}) V.f V.map_prop)
+        (sigmaDesc_of_hasRingHomProperty (Q := @AlgebraicGeometry.Etale.{u}) V.f V.map_prop)
   exact h
 
 /-- Precomposition with an étale morphism preserves smoothness: an étale morphism is smooth,
 and smooth morphisms compose. -/
 theorem Smooth.respectsLeft_etale :
-    MorphismProperty.RespectsLeft (@Smooth : MorphismProperty Scheme.{u})
-      (@Etale : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsLeft (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   precomp i hi f hf := by
-    have : Etale i := hi
-    have : Smooth f := hf
+    have : AlgebraicGeometry.Etale i := hi
+    have : AlgebraicGeometry.Smooth f := hf
     infer_instance
 
 /-- Being a smooth morphism of schemes is étale local on the source and target, given that
@@ -164,18 +166,19 @@ Neither Tag 04R2 nor locality of smoothness on the target is used: étale postco
 preserves smoothness outright, by `AlgebraicGeometry.Smooth.respectsRight_etale`, and étale
 base change is Mathlib's `AlgebraicGeometry.smooth_isStableUnderBaseChange`. -/
 theorem smooth_isEtaleLocalOnSourceAndTarget_of_affine_descent
-    (hAffine : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-      (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → Etale g → Smooth (g ≫ f) → Smooth f) :
-    IsEtaleLocalOnSourceAndTarget (@Smooth : MorphismProperty Scheme.{u}) :=
+    (hAffine : ∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+      (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → AlgebraicGeometry.Etale g → AlgebraicGeometry.Smooth (g ≫ f) → AlgebraicGeometry.Smooth f) :
+    IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   let := Smooth.respectsLeft_etale.{u}
-  let : IsZariskiLocalAtSource (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
-  let : IsZariskiLocalAtTarget (@Smooth.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Smooth.{u}) (Q := RingHom.Smooth)
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Smooth.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Smooth.{u}) (Q := RingHom.Smooth)
   let := isLocalAtSource_etale_of_affine_descent
-    (@Smooth : MorphismProperty Scheme.{u}) hAffine
+    (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) hAffine
   smooth_isEtaleLocalOnSourceAndTarget
 
 end AlgebraicGeometry
 
 end
+end Stacks

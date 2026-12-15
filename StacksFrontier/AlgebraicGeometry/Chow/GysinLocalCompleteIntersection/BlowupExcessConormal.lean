@@ -51,7 +51,7 @@ with `𝒞_{P'/P}` the pullback of `𝒞_{Z/X}` by flat base change (Stacks 0473
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
@@ -239,7 +239,7 @@ kernel of the canonical map `π^*𝒞_{Z/X} ⟶ 𝒞_{E/X'}`: both are the inter
 noncomputable def baseChangeExcessConormalIsoKernel {E X' Z X : Scheme.{u}} {j : E ⟶ X'}
     {π : E ⟶ Z} {f : X' ⟶ X} {i : Z ⟶ X} [IsClosedImmersion i] [IsImmersion j]
     (hsq : IsPullback j π f i) (hj : IsH1RegularImmersion j)
-    (hπ : IsLocalCompleteIntersectionMorphism π) (Fb : SmoothFactorization f) :
+    (hπ : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism π) (Fb : SmoothFactorization f) :
     Fb.baseChangeExcessConormal hsq ≅
       kernel (immersionConormalSheafMap j i π f (toShHom_square hsq.w)) := by
   -- Every proof inside a map below is a named hypothesis, and the base change `E ⟶ P ×_X Z` of
@@ -340,7 +340,7 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 /-- **The sheaf `𝓕` of Stacks 0FVA**: for the blowing up `b : X' ⟶ X` along a closed immersion
 `i : Z ⟶ X`, with exceptional divisor `E = X' ×_X Z`, `j : E ⟶ X'` and `π : E ⟶ Z`, the kernel of
 the canonical map `π^*𝒞_{Z/X} ⟶ 𝒞_{E/X'}` (Stacks 01R4). -/
-noncomputable def blowupExcessConormal : (pullback (Stacks.Blowup.blowUpToBase i.ker) i).Modules :=
+noncomputable def blowupExcessConormal : (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i).Modules :=
   kernel (immersionConormalSheafMap (pullback.fst (Stacks.Blowup.blowUpToBase i.ker) i) i
     (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i) (Stacks.Blowup.blowUpToBase i.ker)
     (toShHom_square pullback.condition))
@@ -348,11 +348,11 @@ noncomputable def blowupExcessConormal : (pullback (Stacks.Blowup.blowUpToBase i
 /-- The projection `E = X' ×_X Z ⟶ Z` of the exceptional divisor of the blowing up along a
 regular closed immersion is a local complete intersection morphism, being smooth. -/
 theorem isLocalCompleteIntersectionMorphism_pullbackSnd_blowUpToBase (hi : IsRegularImmersion i) :
-    IsLocalCompleteIntersectionMorphism (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i) := by
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i) := by
   have := Stacks.Blowup.smooth_pullbackSnd_blowUpToBase i hi
-  have h := isLocalCompleteIntersectionMorphism_comp_of_smooth
+  have h := AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp_of_smooth
     (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i) (𝟙 Z)
-    (isLocalCompleteIntersectionMorphism_of_isOpenImmersion (𝟙 Z))
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isOpenImmersion (𝟙 Z))
   rwa [Category.comp_id] at h
 
 /-- **The excess conormal sheaf of a factorization of the blowing up is `𝓕`.** Let `i : Z ⟶ X`
@@ -380,7 +380,7 @@ theorem isFiniteLocallyFree_blowupExcessConormal [IsLocallyNoetherian X] (hi : I
     (IsPullback.of_hasPullback (Stacks.Blowup.blowUpToBase i.ker) i)
     (Stacks.Blowup.isLocalCompleteIntersectionMorphism_blowUpToBase i hi)
     (isLocalCompleteIntersectionMorphism_pullbackSnd_blowUpToBase i hi)
-  exact SheafOfModules.IsFiniteLocallyFree.of_iso
+  exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
     (baseChangeExcessConormalIsoBlowupExcessConormal i hi Fb)
 
 end Blowup

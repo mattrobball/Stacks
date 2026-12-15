@@ -57,11 +57,13 @@ terms lie in `𝔪^{m+n+1}`.
 
 @[expose] public noncomputable section
 
-open MvPolynomial
+namespace Stacks
+open _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.SemistableReduction
+open scoped _root_.AlgebraicGeometry
 
 namespace BinaryPolynomialSymbol
 
@@ -314,3 +316,4 @@ theorem binaryPolynomialMonomialSymbol_ideal_one_ne_top (k : Type u) [CommRing k
   simp at h0
 
 end AlgebraicGeometry.SemistableReduction
+end Stacks

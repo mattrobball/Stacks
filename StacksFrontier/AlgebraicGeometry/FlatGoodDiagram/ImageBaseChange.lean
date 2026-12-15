@@ -79,11 +79,13 @@ the ascription in the proof is for.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
@@ -92,7 +94,7 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 
 namespace GoodDiagram
 
-variable {X : Scheme.{u}} {p : X ⟶ D.limitScheme}
+variable {X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ D.limitScheme}
 
 /-- The transition between the base changes of the model of a good diagram to two stages is a
 base change of the corresponding transition of the base system. -/
@@ -108,23 +110,23 @@ public lemma isPullback_stageTargetMap (G : GoodDiagram D p) {j k : Over (op G.i
 /-- Each stage of the image system of a good diagram is Noetherian: it is a closed subscheme of
 a base change of the model, which is of finite type over a Noetherian stage. -/
 public instance isNoetherian_imageSystem_obj (G : GoodDiagram D p) (j : Over (op G.index)) :
-    IsNoetherian (G.imageSystem.obj j) := by
-  change IsNoetherian (G.stageMap j).image
+    AlgebraicGeometry.IsNoetherian (G.imageSystem.obj j) := by
+  change AlgebraicGeometry.IsNoetherian (G.stageMap j).image
   let q : (G.stageMap j).image ⟶ D.system.obj j.left :=
     (G.stageMap j).imageι ≫ pullback.fst (D.system.map j.hom) G.modelMap
-  let : IsNoetherian (D.system.obj j.left) := D.noetherian (unop j.left)
-  let : LocallyOfFiniteType q := inferInstance
-  let : QuasiCompact q := inferInstance
+  let : AlgebraicGeometry.IsNoetherian (D.system.obj j.left) := D.noetherian (unop j.left)
+  let : AlgebraicGeometry.LocallyOfFiniteType q := inferInstance
+  let : AlgebraicGeometry.QuasiCompact q := inferInstance
   exact
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian q
-      toCompactSpace := QuasiCompact.compactSpace_of_compactSpace q }
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+      toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q }
 
 /-- The square comparing the closed immersion attached to a good diagram with the one attached
 to a model over its model is cartesian. The names are those of the application: `s` is a limit
 projection, `m` the model morphism, `p` the structure morphism of `Y`, `y` its morphism to the
 model, `q` the morphism of the new model to the old, and `a`, `f` the two legs of a cartesian
 square over `q`, `y`. -/
-public lemma isPullback_induced_baseChange {S B W Z Y X : Scheme.{u}} (s : S ⟶ B) (m : W ⟶ B)
+public lemma isPullback_induced_baseChange {S B W Z Y X : AlgebraicGeometry.Scheme.{u}} (s : S ⟶ B) (m : W ⟶ B)
     (pp : Y ⟶ S) (y : Y ⟶ W) (q : Z ⟶ W) (a : X ⟶ Z) (f : X ⟶ Y)
     (hy : pp ≫ s = y ≫ m) (hx : a ≫ q = f ≫ y) (h : IsPullback a f q y) :
     IsPullback
@@ -168,7 +170,7 @@ public noncomputable def imageStageGoodDiagram (G : GoodDiagram D p) (j : Over (
   let q := G.stageMap j
   let b := q.imageι ≫ pullback.fst (D.system.map j.hom) G.modelMap
   have hb : p ≫ D.limitCone.π.app j.left = q.toImage ≫ b := by
-    simp only [b, ← Category.assoc, Scheme.Hom.toImage_imageι]
+    simp only [b, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     exact (pullback.lift_fst _ _ _).symm
   let l := pullback.lift p q.toImage hb
   let a : pullback (D.limitCone.π.app j.left) b ⟶
@@ -179,29 +181,29 @@ public noncomputable def imageStageGoodDiagram (G : GoodDiagram D p) (j : Over (
         change pullback.fst _ _ ≫ D.limitCone.π.app (op G.index) =
           pullback.snd _ _ ≫ b ≫ D.system.map j.hom
         rw [← pullback.condition_assoc, D.limitCone.w j.hom])
-  let : IsAffineHom (D.limitCone.π.app j.left) :=
+  let : AlgebraicGeometry.IsAffineHom (D.limitCone.π.app j.left) :=
     EventualLimit.isAffineHom_π_app D.system D.limitCone D.isLimit j.left
-  let : IsAffineHom (D.limitCone.π.app (op G.index)) :=
+  let : AlgebraicGeometry.IsAffineHom (D.limitCone.π.app (op G.index)) :=
     EventualLimit.isAffineHom_π_app D.system D.limitCone D.isLimit (op G.index)
   let hsbc : MorphismProperty.IsStableUnderBaseChange
-      (@IsAffineHom : MorphismProperty Scheme.{u}) := inferInstance
-  let : IsAffineHom (pullback.snd (D.limitCone.π.app j.left) b) :=
+      (@AlgebraicGeometry.IsAffineHom : MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
+  let : AlgebraicGeometry.IsAffineHom (pullback.snd (D.limitCone.π.app j.left) b) :=
     hsbc.of_isPullback (IsPullback.of_hasPullback (D.limitCone.π.app j.left) b) inferInstance
-  let : IsAffineHom q.imageι := inferInstance
-  let : IsAffineHom (D.system.map j.hom) := D.transition_affine j.hom
-  let : IsAffineHom (pullback.snd (D.system.map j.hom) G.modelMap) :=
+  let : AlgebraicGeometry.IsAffineHom q.imageι := inferInstance
+  let : AlgebraicGeometry.IsAffineHom (D.system.map j.hom) := D.transition_affine j.hom
+  let : AlgebraicGeometry.IsAffineHom (pullback.snd (D.system.map j.hom) G.modelMap) :=
     hsbc.of_isPullback (IsPullback.of_hasPullback (D.system.map j.hom) G.modelMap) inferInstance
-  have : IsAffineHom (a ≫ pullback.snd _ _) := by
+  have : AlgebraicGeometry.IsAffineHom (a ≫ pullback.snd _ _) := by
     rw [pullback.lift_snd]
     infer_instance
-  have : IsAffineHom a := IsAffineHom.of_comp a (pullback.snd _ _)
+  have : AlgebraicGeometry.IsAffineHom a := AlgebraicGeometry.IsAffineHom.of_comp a (pullback.snd _ _)
   have hla : l ≫ a = G.induced := by
     refine pullback.hom_ext ?_ ?_
     · simp only [l, a, Category.assoc, pullback.lift_fst]
     · simp only [l, a, Category.assoc, pullback.lift_snd]
-      rw [← Category.assoc, pullback.lift_snd, ← Category.assoc, Scheme.Hom.toImage_imageι]
+      rw [← Category.assoc, pullback.lift_snd, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
       exact pullback.lift_snd _ _ _
-  have : IsClosedImmersion (l ≫ a) := hla ▸ G.isClosedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion (l ≫ a) := hla ▸ G.isClosedImmersion
   exact
     { index := unop j.left
       W := q.image
@@ -210,7 +212,7 @@ public noncomputable def imageStageGoodDiagram (G : GoodDiagram D p) (j : Over (
       commutes := hb
       locallyOfFiniteType := inferInstance
       quasiCompact := inferInstance
-      isClosedImmersion := IsClosedImmersion.of_comp l a }
+      isClosedImmersion := AlgebraicGeometry.IsClosedImmersion.of_comp l a }
 
 end GoodDiagram
 
@@ -221,11 +223,11 @@ leg `Y ⟶ Y_j` of a flat morphism of finite presentation over `Y_j`.
 This is `AlgebraicGeometry.exists_flat_model_of_noetherian_limit` applied to the image system,
 whose cone is limiting by Stacks 0CNQ and whose legs are scheme-theoretically dominant. -/
 public lemma exists_flat_model_imageSystem (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pY : Y ⟶ D.limitScheme} [QuasiSeparated pY] [LocallyOfFiniteType pY]
-    [QuasiCompact pY] (f : X ⟶ Y) [Flat f] (hfp : FinitePresentation f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pY : Y ⟶ D.limitScheme} [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY]
+    [AlgebraicGeometry.QuasiCompact pY] (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (G : GoodDiagram D pY) :
     ∃ (j : Over (op G.index)) (Z : Over (G.imageSystem.obj j)),
-      FinitePresentation Z.hom ∧ Flat Z.hom ∧
+      FinitePresentation Z.hom ∧ AlgebraicGeometry.Flat Z.hom ∧
         Nonempty (Over.mk f ≅ (Over.pullback (G.imageCone.π.app j)).obj Z) := by
   have : Nonempty (Set.Ici G.index) := ⟨⟨G.index, le_rfl⟩⟩
   have := directed_tail (I := I) G.index
@@ -234,14 +236,14 @@ public lemma exists_flat_model_imageSystem (D : LimitNoetherianSituation.{v, u} 
   let A := T ⋙ G.imageSystem
   let c := G.imageCone.whisker T
   have hc : IsLimit c := (Functor.Initial.isLimitWhiskerEquiv T _).symm G.isLimit_imageCone
-  have (j : (Set.Ici G.index)ᵒᵖ) : IsNoetherian (A.obj j) :=
+  have (j : (Set.Ici G.index)ᵒᵖ) : AlgebraicGeometry.IsNoetherian (A.obj j) :=
     G.isNoetherian_imageSystem_obj (T.obj j)
-  have {j k : (Set.Ici G.index)ᵒᵖ} (a : j ⟶ k) : IsAffineHom (A.map a) :=
+  have {j k : (Set.Ici G.index)ᵒᵖ} (a : j ⟶ k) : AlgebraicGeometry.IsAffineHom (A.map a) :=
     G.isAffineHom_imageSystem_map (T.map a)
-  have (j : (Set.Ici G.index)ᵒᵖ) : IsSchemeTheoreticallyDominant (c.π.app j) :=
+  have (j : (Set.Ici G.index)ᵒᵖ) : AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app j) :=
     G.isSchemeTheoreticallyDominant_π (T.obj j)
   let f' : X ⟶ c.pt := f
-  have : Flat f' := inferInstanceAs (Flat f)
+  have : AlgebraicGeometry.Flat f' := inferInstanceAs (AlgebraicGeometry.Flat f)
   have hfp' : FinitePresentation f' := hfp
   obtain ⟨j, Z, h⟩ := exists_flat_model_of_noetherian_limit A c hc f' hfp'
   exact ⟨T.obj j, Z, h⟩
@@ -249,3 +251,4 @@ public lemma exists_flat_model_imageSystem (D : LimitNoetherianSituation.{v, u} 
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

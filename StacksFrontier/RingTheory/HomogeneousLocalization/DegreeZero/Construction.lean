@@ -70,6 +70,7 @@ itself.  That faithfulness, which holds only under `f ∈ 𝒜 d` and `1 ≤ d`,
 
 @[expose] public section
 
+namespace Stacks
 open DirectSum
 
 /-- The `VAdd ℕ ℤ` used to express the grading compatibility
@@ -272,3 +273,4 @@ theorem gradeZero_finiteType [Algebra.FiniteType R S] : Algebra.FiniteType R (�
   exact RingHom.finiteType_algebraMap.mp hcomp
 
 end GradedSetup
+end Stacks

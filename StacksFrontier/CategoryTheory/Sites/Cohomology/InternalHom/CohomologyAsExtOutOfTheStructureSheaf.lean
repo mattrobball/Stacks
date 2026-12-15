@@ -64,9 +64,10 @@ carries).
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.Cohomology.SiteModules
 
@@ -214,3 +215,4 @@ theorem derivedGlobalSectionsExtEquiv_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

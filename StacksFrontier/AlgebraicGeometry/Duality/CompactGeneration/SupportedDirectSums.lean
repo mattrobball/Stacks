@@ -93,12 +93,12 @@ the rest of the stalk-colimit API in
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-  TopologicalSpace WeakSerre
+  TopologicalSpace _root_.Stacks.WeakSerre
 
 universe w u
 
@@ -131,9 +131,9 @@ variable {X : TopCat.{u}} (𝒪 : Sheaf (Opens.grothendieckTopology X) RingCat.{
 This belongs with the rest of the stalk-colimit API in
 `StacksFrontier/Topology/Sheaves/Modules/Colimits.lean`. -/
 theorem preservesColimitsOfShape_stalkAddCommGroupFunctor (x : X) (J : Type u) :
-    PreservesColimitsOfShape (Discrete J) (SheafOfModules.stalkAddCommGroupFunctor 𝒪 x) := by
-  rw [← SheafOfModules.stalkFunctor_comp_forget₂]
-  have := SheafOfModules.stalkFunctor_preservesColimits 𝒪 x
+    PreservesColimitsOfShape (Discrete J) (AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor 𝒪 x) := by
+  rw [← AlgebraicGeometry.SheafOfModules.stalkFunctor_comp_forget₂]
+  have := AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesColimits 𝒪 x
   infer_instance
 
 /-! ### Direct sums of sheaves of modules with support -/
@@ -146,7 +146,7 @@ theorem supportedModules_sigmaObj {J : Type u} (M : J → SheafOfModules.{u} �
   intro x hx
   have := preservesColimitsOfShape_stalkAddCommGroupFunctor 𝒪 x J
   refine IsZero.of_iso ?_
-    (preservesColimitIso (SheafOfModules.stalkAddCommGroupFunctor 𝒪 x) (Discrete.functor M))
+    (preservesColimitIso (AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor 𝒪 x) (Discrete.functor M))
   exact IsColimit.isZero_pt (colimit.isColimit _) (Functor.isZero _ fun j => hM j.as x hx)
 
 section Derived
@@ -239,7 +239,7 @@ end Scheme
 
 section BrownRepresentability
 
-open CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory.Pretriangulated Opposite
 
 /-- **Brown representability for `D_{QCoh,T}(𝒪_Z)`** ([Stacks, Tag 0A8G]). Let `Z` be a scheme,
 `T ⊆ Z` a subset and `F : D_{QCoh,T}(𝒪_Z) ⥤ D` an exact functor of triangulated categories which
@@ -283,7 +283,7 @@ theorem exists_isTriangulated_rightAdjoint_of_compactlyGenerated (Z : Scheme.{u}
     ∃ (G : D ⥤ QuasiCoherentSupportedDerivedCategory Z T) (adj : F ⊣ G) (_ : G.CommShift ℤ),
       adj.IsTriangulated :=
   have := hasCoproducts_quasiCoherentSupportedDerivedCategory Z T
-  Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated F E hE
+  CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated F E hE
 
 end BrownRepresentability
 

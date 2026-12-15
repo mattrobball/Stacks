@@ -53,16 +53,18 @@ Stacks 0DI7.  The derived pullbacks are composed with the canonical pseudofuncto
 * [Stacks Project, Tag 0DKU](https://stacks.math.columbia.edu/tag/0DKU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.RelativeDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- **Stacks 0DKV.** In Situation 0DKU, with `Y = lim Yᵢ` the limit of algebraic spaces of
 Stacks 07SF (a limit of schemes on affine charts), let `K₀`, `L₀` be objects of `D(𝒪_{X₀})`
@@ -129,3 +131,4 @@ theorem isIso_colimitDesc_homCocone_of_isPseudoCoherent_of_countable [Countable 
 end AlgebraicGeometry.Space.RelativeDescentSituation
 
 end
+end Stacks

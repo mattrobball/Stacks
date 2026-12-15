@@ -36,13 +36,15 @@ All five are in the namespace `AlgebraicGeometry.Stack`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 
 /-- The isomorphism `R⁰f_* ≅ f_*` for a direct image of modules on the `τ`-sites of algebraic
@@ -67,7 +69,7 @@ theorem isLocallyQuasicoherent_stackModuleDirectImage_of_isAffineRepresentable
     IsLocallyQuasicoherent B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       ((stackModuleDirectImage B S hS f .etale).obj F).val :=
   (isLocallyQuasicoherent_iff_forall_isIso_restrictionBaseChange B E h S hS _ _ _).2
-    fun _ _ φ hy hy' hφ ↦ isIso_restrictionBaseChange_stackModuleDirectImage B S hS @Etale
+    fun _ _ φ hy hy' hφ ↦ isIso_restrictionBaseChange_stackModuleDirectImage B S hS @AlgebraicGeometry.Etale
       .etale f h𝒳 h𝒴 F
       ((isLocallyQuasicoherent_iff_forall_isIso_restrictionBaseChange B E h S hS _ _ F).1 hF)
       φ hy hy' hφ
@@ -137,3 +139,4 @@ theorem isLocallyQuasicoherent_stackModuleHigherDirectImage
     (preservesHigherDirectImagesOfAffine_locallyQuasicoherentModuleRule B S hS E h) f hqc hqs i F hF
 
 end AlgebraicGeometry.Stack
+end Stacks

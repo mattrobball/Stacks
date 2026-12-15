@@ -55,9 +55,10 @@ is in `StacksFrontier/RingTheory/Dualizing/UbiquityStability.lean`.
 * [Stacks Project, Tag 0BFR](https://stacks.math.columbia.edu/tag/0BFR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Dualizing.extendScalars_additive
@@ -106,19 +107,19 @@ theorem isDualizingComplex_completion_henselization
         (algebraMap A (AdicCompletion I A))).mapDerivedCategory.obj K) ∧
     ∀ [IsLocalRing A],
       (∀ (Ah : Type w) [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-          [IsHenselization A (ResidueField A) Ah],
-          haveI : Module.Flat A Ah := IsHenselization.flat (L := ResidueField A)
+          [IsLocalRing.IsHenselization A (ResidueField A) Ah],
+          haveI : Module.Flat A Ah := IsLocalRing.IsHenselization.flat (L := ResidueField A)
           haveI : IsNoetherianRing Ah :=
-            isNoetherianRing_of_isHenselization (A := A) (B := Ah) (ResidueField A)
+            IsLocalRing.isNoetherianRing_of_isHenselization (A := A) (B := Ah) (ResidueField A)
           IsDualizingComplex
             ((ModuleCat.extendScalars.{u, w, max u v w}
               (algebraMap A Ah)).mapDerivedCategory.obj K)) ∧
       (∀ (L : Type t) [Field L] [Algebra (ResidueField A) L]
           (Ash : Type w) [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
-          [IsHenselization A L Ash],
-          haveI : Module.Flat A Ash := IsHenselization.flat (L := L)
+          [IsLocalRing.IsHenselization A L Ash],
+          haveI : Module.Flat A Ash := IsLocalRing.IsHenselization.flat (L := L)
           haveI : IsNoetherianRing Ash :=
-            isNoetherianRing_of_isHenselization (A := A) (B := Ash) L
+            IsLocalRing.isNoetherianRing_of_isHenselization (A := A) (B := Ash) L
           IsDualizingComplex
             ((ModuleCat.extendScalars.{u, w, max u v w}
               (algebraMap A Ash)).mapDerivedCategory.obj K)) :=
@@ -131,3 +132,4 @@ theorem isDualizingComplex_completion_henselization
 end Dualizing
 
 end
+end Stacks

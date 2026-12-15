@@ -50,9 +50,10 @@ graded homomorphisms of bimodules and nothing weaker.
   graded homomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -321,3 +322,4 @@ theorem tensorGradedHomOfBimodule_toGradedHom (N N' : Bimodule A B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

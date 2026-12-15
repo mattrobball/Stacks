@@ -142,17 +142,19 @@ either: the tag states part (1) for a quasi-coherent `F`, and the construction u
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The points of a preimage subfunctor -/
 
@@ -171,7 +173,7 @@ theorem range_pointsMap_preimage_ι (f : G ⟶ F) (Z : Subfunctor F) :
     Set.range (pointsMap B S hS (Z.preimage f).toFunctor (Z.preimage f).ι) =
       pointsMap B S hS G f ⁻¹' Set.range (pointsMap B S hS Z.toFunctor Z.ι) := by
   have h := preimage_image_pointsMap_of_isPullback B S hS
-    (Subfunctor.isPullback_preimage f Z) Set.univ
+    (CategoryTheory.Subfunctor.isPullback_preimage f Z) Set.univ
   simpa [Set.image_univ] using h.symm
 
 end Points
@@ -285,7 +287,7 @@ noncomputable def strictTransformSubfunctor (E : Subfunctor A'.obj) :
     Subfunctor (strictTransformPullback B S hS f b).obj :=
   sInf {Z | ∃ hZ : IsClosedSubspace B S hS Z,
     ∀ U : SmallEtale B S hS (strictTransformPullback B S hS f b).obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
       definingIdealAt B S hS (strictTransformPullback B S hS f b) ⟨Z, hZ⟩ (op U) ≤
         (strictTransformIdealSubmodule B S hS f b E).toSubmodule.obj (op U)}
 
@@ -367,3 +369,4 @@ end SpaceTransform
 end AlgebraicGeometry.Space
 
 end
+end Stacks

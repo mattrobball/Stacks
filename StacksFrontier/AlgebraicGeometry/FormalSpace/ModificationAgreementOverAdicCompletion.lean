@@ -45,17 +45,19 @@ radical of the complete ring `Â` (Mathlib's `IsAdicComplete.le_jacobson`), and 
 * [Stacks Project, Tag 0316](https://stacks.math.columbia.edu/tag/0316)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -71,7 +73,7 @@ closed subset: its image in `Spec Â` is closed and contains a closed point, whi
 `V(I)` since `I Â` is contained in the Jacobson radical of `Â`. -/
 theorem inter_preimage_nonempty_of_isProper_adicCompletionObj
     {X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX' : IsAlgebraicSpace B S hS X')
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     {T : Set (points B S hS (yoneda.obj V))}
@@ -79,7 +81,7 @@ theorem inter_preimage_nonempty_of_isProper_adicCompletionObj
       ((BigFppfOver.toScheme B S hS).obj V).zeroLocus
         (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
     (f : X' ⟶ yoneda.obj V) (hf : IsProper B S hS f)
-    (C : Set (points B S hS (pullback (yoneda.map (adicCompletionObjHom B S hS V I)) f)))
+    (C : Set (points B S hS (Limits.pullback (yoneda.map (adicCompletionObjHom B S hS V I)) f)))
     (hC : IsClosed C) (hCne : C.Nonempty) :
     (C ∩ pointsMap B S hS _ (pullback.snd (yoneda.map (adicCompletionObjHom B S hS V I)) f) ⁻¹'
       (pointsMap B S hS X' f ⁻¹' T)).Nonempty := by
@@ -111,16 +113,16 @@ theorem inter_preimage_nonempty_of_isProper_adicCompletionObj
   rw [← Function.comp_apply (f := pointsMap B S hS X' f), ← pointsMap_comp,
     ← pullback.condition, pointsMap_comp, Function.comp_apply, hTI,
     pointsToScheme_pointsMap_yoneda, hcM]
-  exact (Set.ext_iff.mp (Scheme.isoSpec_inv_preimage_zeroLocus _
+  exact (Set.ext_iff.mp (AlgebraicGeometry.Scheme.isoSpec_inv_preimage_zeroLocus _
     (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
-    (Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))) M)).mpr hIM
 
 /-- The composites `X' ×_V Spec Â ⟶ Spec Â ⟶ W` (through `h`) and `X' ×_V Spec Â ⟶ X' ⟶ W`
 (through `w'`) agree on the completion of `X' ×_V Spec Â` along the inverse image of `T`. -/
 theorem completion_comp_pullback_fst_eq_snd_of_adicCompletionObj
     {X' W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     {T : Set (points B S hS (yoneda.obj V))} (f : X' ⟶ yoneda.obj V) (w' : X' ⟶ W)
     (ŵ : (completionSubfunctor B S hS (yoneda.obj V) T).toFunctor ⟶ W ⋙ uliftFunctor.{u + 1})
@@ -194,7 +196,7 @@ to an algebraic space inducing the same morphism `X'_{/T} ⟶ W`. If `h : Spec �
 theorem comp_eq_comp_of_isProper_of_adicCompletionObj
     {X' W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX' : IsAlgebraicSpace B S hS X') (hW : IsAlgebraicSpace B S hS W)
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     {T : Set (points B S hS (yoneda.obj V))}
@@ -220,19 +222,19 @@ theorem comp_eq_comp_of_isProper_of_adicCompletionObj
     isAlgebraicSpace_yoneda B S hS _
   have hV : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
   have hY : IsAlgebraicSpace B S hS
-      (pullback (yoneda.map (adicCompletionObjHom B S hS V I)) f) :=
+      (Limits.pullback (yoneda.map (adicCompletionObjHom B S hS V I)) f) :=
     isAlgebraicSpace_pullback B S hS _ f hXh hX' hV
   have hXhnoeth : HasEtaleLocalProperty B S hS (yoneda.obj (adicCompletionObj B S hS V I))
-      (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
-    hasEtaleLocalProperty_of_representable B S hS _ (fun V : Scheme.{u} => IsLocallyNoetherian V)
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
+    hasEtaleLocalProperty_of_representable B S hS _ (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)
       (adicCompletionObj B S hS V I) (Iso.refl _)
-      (inferInstanceAs (IsLocallyNoetherian
-        (Spec (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))))))
+      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian
+        (AlgebraicGeometry.Spec (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))))))
   have hYnoeth := isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hY hXh _
     (IsProper.isFiniteType B S hS (isProper_pullback_fst B S hS hX' hV hXh f _ hf)).1 hXhnoeth
   have hTclosed : IsClosed T := by
     rw [isClosed_pointTopology_yoneda_iff_isClosed_image]
-    convert Scheme.zeroLocus_isClosed ((BigFppfOver.toScheme B S hS).obj V)
+    convert AlgebraicGeometry.Scheme.zeroLocus_isClosed ((BigFppfOver.toScheme B S hS).obj V)
       (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) using 1
     ext y
     obtain ⟨x, rfl⟩ := surjective_pointsToScheme B S hS V y
@@ -256,3 +258,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

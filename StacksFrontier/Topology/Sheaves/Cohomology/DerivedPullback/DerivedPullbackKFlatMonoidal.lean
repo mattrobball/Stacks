@@ -42,7 +42,7 @@ pullback. Hence `Lf^*` is a strong monoidal functor `D(𝒪_Y) ⥤ D(𝒪_X)`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
-open CochainComplex.KFlatBifunctor RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.KFlatBifunctor _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w₁ w₂ u
 
@@ -132,7 +132,7 @@ def derivedPullbackCanonicalMonoidal :
     @Functor.Monoidal _ _ (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Y.sheaf)
       _ _ (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal X.sheaf)
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f) :=
-  @MonoidalCategory.reseatFunctorMonoidal _ _
+  @CategoryTheory.MonoidalCategory.reseatFunctorMonoidal _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Y.sheaf) _ _ _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.sheaf) _ _
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f)
@@ -184,7 +184,7 @@ lemma derivedPullbackCanonicalMonoidal_ε :
           (derivedPullbackKFlatMonoidal f).toLaxMonoidal ≫
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).map
           (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso Y.sheaf).hom :=
-  @MonoidalCategory.reseatFunctorMonoidal_ε _ _
+  @CategoryTheory.MonoidalCategory.reseatFunctorMonoidal_ε _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Y.sheaf) _ _ _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.sheaf) _ _
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f)

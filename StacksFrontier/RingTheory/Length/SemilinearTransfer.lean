@@ -39,6 +39,7 @@ algebra over a commutative ring; the restriction of scalars is installed here as
   unchanged by a surjective change of rings.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **Length transfer along a surjection.** Let `φ : R →+* T` be a surjective homomorphism of
@@ -61,3 +62,4 @@ theorem Module.length_eq_of_surjective_of_addEquiv {R T : Type*} [CommRing R] [C
       (by rwa [RingHom.algebraMap_toAlgebra]))
 
 end
+end Stacks

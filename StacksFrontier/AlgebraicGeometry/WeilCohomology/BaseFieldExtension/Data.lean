@@ -68,13 +68,13 @@ structure FieldExtensionComparison (𝔇 : FirstChernClassData k F)
   /-- The isomorphism `F(1) ⊗_F F' ≅ F'(1)`. -/
   tateEquiv : F' ⊗[F] 𝔇.tate ≃ₗ[F'] 𝔇'.tate
   /-- The isomorphisms `H^*(X) ⊗_F F' ≅ (H')^*(X_{k'})`, of `F'`-algebras. -/
-  iso : ∀ X, F' ⊗[F] 𝔇.H X ≃ₐ[F'] 𝔇'.H ((baseChange k k').obj X)
+  iso : ∀ X, F' ⊗[F] 𝔇.H X ≃ₐ[F'] 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)
   /-- They are graded. -/
   iso_grade : ∀ X (n : ℤ) (a : 𝔇.H X), a ∈ 𝔇.grade X n →
-    iso X (1 ⊗ₜ a) ∈ 𝔇'.grade ((baseChange k k').obj X) n
+    iso X (1 ⊗ₜ a) ∈ 𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) n
   /-- They are functorial. -/
   iso_natural : ∀ {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) (a : 𝔇.H Y),
-    iso X (1 ⊗ₜ 𝔇.pull f a) = 𝔇'.pull ((baseChange k k').map f) (iso Y (1 ⊗ₜ a))
+    iso X (1 ⊗ₜ 𝔇.pull f a) = 𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map f) (iso Y (1 ⊗ₜ a))
   /-- The squares with the first Chern classes commute: for an invertible `𝒪_X`-module `ℒ`, the
   image of `c₁^H(ℒ)` is `c₁^{H'}` of the pullback of `ℒ` to `X_{k'}`. Every class of `Pic(X)` is
   the class of such an `ℒ`. -/
@@ -82,7 +82,7 @@ structure FieldExtensionComparison (𝔇 : FirstChernClassData k F)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
       ((toScheme k).obj X).ringCatSheaf.property L),
     twistOneBaseChange tateEquiv (iso X).toLinearMap (1 ⊗ₜ 𝔇.c₁ X (picardClassOf _ L hL)) =
-      𝔇'.c₁ ((baseChange k k').obj X)
+      𝔇'.c₁ ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)
         (picardClassOf _ ((Scheme.Modules.pullback (baseChangeProj X)).obj L)
           (isInvertible_pullback_obj _ L hL))
 

@@ -42,15 +42,17 @@ not proved in this library.
 * [Stacks Project, Tag 0AJ7](https://stacks.math.columbia.edu/tag/0AJ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AN3, clause (1).** The fibre product of two affine formal algebraic spaces over a
 separated formal algebraic space is an affine formal algebraic space. -/
@@ -60,10 +62,11 @@ theorem isAffineFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace
     (hZsep : IsSeparated B S hS Z)
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y) :
-    IsAffineFormalAlgebraicSpace B S hS (pullback p q) :=
+    IsAffineFormalAlgebraicSpace B S hS (Limits.pullback p q) :=
   isAffineFormalAlgebraicSpace_pullback B S hS p q
     (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hZ) hZsep hX hY
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

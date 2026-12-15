@@ -49,18 +49,20 @@ towers, which does not terminate in reasonable time.
 * [Stacks Project, Tag 099M](https://stacks.math.columbia.edu/tag/099M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory NoetherianAdicCompletion
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory NoetherianAdicCompletion
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
   Stacks.ModuleSheaf.derivedMonoidal
 
-variable {X : Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ]
+variable {X : AlgebraicGeometry.Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ]
   {I : Ideal Λ}
 
 omit [IsNoetherianRing Λ] in
@@ -68,15 +70,15 @@ omit [IsNoetherianRing Λ] in
 is its derived limit**, the projections being the limit projections placed in degree zero
 (Stacks 0947 (3)). -/
 theorem isDerivedLimitWithProjections_singleFunctor_limit_of_epi
-    (G : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (G : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (hG : ∀ n : ℕ, Epi (G.map (homOfLE (Nat.le_succ n)).op)) :
     IsDerivedLimitWithProjections (G ⋙ DerivedCategory.singleFunctor _ 0)
       ((DerivedCategory.singleFunctor _ 0).obj (limit G))
       (fun n ↦ (DerivedCategory.singleFunctor _ 0).map (limit.π G ⟨n⟩)) := by
-  have : HasProductsOfShape ℕ (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
+  have : HasProductsOfShape ℕ (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
     hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape (sheafToPresheaf _ _)
   have : HasProductsOfShape ℕ
-      (CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ) :=
+      (CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ) :=
     HomologicalComplex.instHasLimitsOfShape
   let F := G ⋙ CochainComplex.singleFunctor _ 0
   have hc := isLimitMapConeSingle (limit.isLimit G)
@@ -85,7 +87,7 @@ theorem isDerivedLimitWithProjections_singleFunctor_limit_of_epi
       (fun n : ℕ ↦ F.map (homOfLE (Nat.le_succ n)).op)) :=
     HomologicalComplex.epi_milnorDifference_of_epi_eval F fun i ↦
       epi_milnorDifference_sheafModuleCat X Λ (F ⋙ HomologicalComplex.eval
-        (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (ComplexShape.up ℤ) i)
+        (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) (ComplexShape.up ℤ) i)
         fun n ↦ by
         by_cases hi : i = 0
         · subst hi
@@ -114,16 +116,16 @@ omit [IsNoetherianRing Λ] in
 of `Λ`-modules on `X_proét`, the projections being the reductions. -/
 theorem isDerivedLimitWithProjections_singleFunctor_completedConstantSheaf :
     IsDerivedLimitWithProjections
-      (Stacks.ModuleSheaf.quotientPowerTower (Scheme.ProEt.topology X) Λ I)
+      (Stacks.ModuleSheaf.quotientPowerTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I)
       ((DerivedCategory.singleFunctor _ 0).obj
-        (completedConstantSheaf X Λ I (Functor.unitModule Λ)))
+        (completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ)))
       (fun n ↦ (DerivedCategory.singleFunctor _ 0).map (limit.π
-        (Stacks.ModuleSheaf.constantAdicQuotientTower (Scheme.ProEt.topology X) Λ I
-          (Functor.unitModule Λ)) ⟨n⟩)) := by
+        (Stacks.ModuleSheaf.constantAdicQuotientTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
+          (CategoryTheory.Functor.unitModule Λ)) ⟨n⟩)) := by
   have h := isDerivedLimitWithProjections_singleFunctor_limit_of_epi
-    (Stacks.ModuleSheaf.constantAdicQuotientTower (Scheme.ProEt.topology X) Λ I
-      (Functor.unitModule Λ)) fun n ↦
-    Stacks.ModuleSheaf.epi_constantAdicQuotientTower_map (Scheme.ProEt.topology X) Λ I _ _
+    (Stacks.ModuleSheaf.constantAdicQuotientTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
+      (CategoryTheory.Functor.unitModule Λ)) fun n ↦
+    Stacks.ModuleSheaf.epi_constantAdicQuotientTower_map (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I _ _
   exact h
 
 omit [IsNoetherianRing Λ] in
@@ -131,27 +133,27 @@ omit [IsNoetherianRing Λ] in
 sheaf is the derived limit of the derived reductions of the constant sheaf `\underline{Λ}`. -/
 theorem isDerivedLimitWithProjections_derivedReductionTower_completedConstantSheaf :
     IsDerivedLimitWithProjections
-      (Stacks.ModuleSheaf.derivedReductionTower (Scheme.ProEt.topology X) Λ I
+      (Stacks.ModuleSheaf.derivedReductionTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
         ((DerivedCategory.singleFunctor _ 0).obj
-          ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
-            (Functor.unitModule Λ))))
+          ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
+            (CategoryTheory.Functor.unitModule Λ))))
       ((DerivedCategory.singleFunctor _ 0).obj
-        (completedConstantSheaf X Λ I (Functor.unitModule Λ)))
+        (completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ)))
       (fun n ↦ (DerivedCategory.singleFunctor _ 0).map (limit.π
-        (Stacks.ModuleSheaf.constantAdicQuotientTower (Scheme.ProEt.topology X) Λ I
-          (Functor.unitModule Λ)) ⟨n⟩) ≫
+        (Stacks.ModuleSheaf.constantAdicQuotientTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
+          (CategoryTheory.Functor.unitModule Λ)) ⟨n⟩) ≫
         (Stacks.ModuleSheaf.derivedReductionTowerConstantSheafIso
-          (Scheme.ProEt.topology X) Λ I).inv.app ⟨n⟩) := by
-  let e := Stacks.ModuleSheaf.derivedReductionTowerConstantSheafIso (Scheme.ProEt.topology X) Λ I
+          (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I).inv.app ⟨n⟩) := by
+  let e := Stacks.ModuleSheaf.derivedReductionTowerConstantSheafIso (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
   have he : HasEventualInverses e.inv :=
     @hasEventualInverses_of_isIso _ _ _ _ e.inv (Iso.isIso_inv e)
   -- The towers are given explicitly: inferring them from `e.inv` does not terminate in time.
   have h := IsDerivedLimitWithProjections.comp_of_hasEventualInverses
-    (F := Stacks.ModuleSheaf.quotientPowerTower (Scheme.ProEt.topology X) Λ I)
-    (G := Stacks.ModuleSheaf.derivedReductionTower (Scheme.ProEt.topology X) Λ I
+    (F := Stacks.ModuleSheaf.quotientPowerTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I)
+    (G := Stacks.ModuleSheaf.derivedReductionTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
       ((DerivedCategory.singleFunctor _ 0).obj
-        ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
-          (Functor.unitModule Λ)))) e.inv he
+        ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
+          (CategoryTheory.Functor.unitModule Λ)))) e.inv he
     isDerivedLimitWithProjections_singleFunctor_completedConstantSheaf
   convert h using 1
 
@@ -162,41 +164,41 @@ reductions of `\underline{Λ}` and the projections of
 theorem singleFunctor_map_completedConstantSheafMap_comp (n : ℕ) :
     (DerivedCategory.singleFunctor _ 0).map (completedConstantSheafMap X I) ≫
         (DerivedCategory.singleFunctor _ 0).map (limit.π
-          (Stacks.ModuleSheaf.constantAdicQuotientTower (Scheme.ProEt.topology X) Λ I
-            (Functor.unitModule Λ)) ⟨n⟩) ≫
+          (Stacks.ModuleSheaf.constantAdicQuotientTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
+            (CategoryTheory.Functor.unitModule Λ)) ⟨n⟩) ≫
           (Stacks.ModuleSheaf.derivedReductionTowerConstantSheafIso
-            (Scheme.ProEt.topology X) Λ I).inv.app ⟨n⟩ =
-      (Stacks.ModuleSheaf.derivedReductionMap (Scheme.ProEt.topology X) Λ I
+            (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I).inv.app ⟨n⟩ =
+      (Stacks.ModuleSheaf.derivedReductionMap (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
         ((DerivedCategory.singleFunctor _ 0).obj
-          ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
-            (Functor.unitModule Λ)))).app ⟨n⟩ := by
+          ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).obj
+            (CategoryTheory.Functor.unitModule Λ)))).app ⟨n⟩ := by
   have h : (DerivedCategory.singleFunctor _ 0).map (completedConstantSheafMap X I) ≫
       (DerivedCategory.singleFunctor _ 0).map (limit.π
-        (Stacks.ModuleSheaf.constantAdicQuotientTower (Scheme.ProEt.topology X) Λ I
-          (Functor.unitModule Λ)) ⟨n⟩) =
+        (Stacks.ModuleSheaf.constantAdicQuotientTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I
+          (CategoryTheory.Functor.unitModule Λ)) ⟨n⟩) =
       (DerivedCategory.singleFunctor _ 0).map
-        ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).map
+        ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).map
           ((adicQuotientCone Λ I (ModuleCat.of Λ Λ)).app ⟨n⟩)) := by
     rw [← Functor.map_comp]
     exact congrArg _ (completedConstantSheafMap_π X I n)
   rw [reassoc_of% h]
   convert (Stacks.ModuleSheaf.derivedReductionMap_app_constantSheaf
-    (Scheme.ProEt.topology X) Λ I ⟨n⟩).symm using 1
+    (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I ⟨n⟩).symm using 1
 
 /-- **Maps from `\underline{Λ}^∧` into a derived complete object.** For every `K` in the derived
 category of sheaves of `Λ`-modules on `X_proét` which is derived complete with respect to `I`,
 precomposition with `\underline{Λ} → \underline{Λ}^∧` is a bijection
 `Hom(\underline{Λ}^∧, K) → Hom(\underline{Λ}, K)`. -/
 theorem bijective_comp_singleFunctor_zero_map_completedConstantSheafMap
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (hK : IsDerivedComplete I K) :
     Function.Bijective (fun φ : (DerivedCategory.singleFunctor _ 0).obj
-        (completedConstantSheaf X Λ I (Functor.unitModule Λ)) ⟶ K ↦
+        (completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ)) ⟶ K ↦
       (DerivedCategory.singleFunctor _ 0).map (completedConstantSheafMap X I) ≫ φ) := by
   -- The hypotheses are passed as proofs: unifying the conclusion with the statement does not
   -- terminate in time.
   have h := Stacks.ModuleSheaf.bijective_comp_of_isDerivedLimitWithProjections_derivedReductionTower
-    (Scheme.ProEt.topology X) Λ I _ _ _
+    (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I _ _ _
     isDerivedLimitWithProjections_derivedReductionTower_completedConstantSheaf _
     (fun n ↦ by convert singleFunctor_map_completedConstantSheafMap_comp n using 1) K hK
   exact h
@@ -234,7 +236,7 @@ private theorem bijective_comp_of_arrow_iso {C : Type*} [Category C] {A B A' B' 
 /-- The single functor in degree `n` is the single functor in degree zero followed by the shift
 by `-n`. -/
 private abbrev singleFunctorShiftIso (n : ℤ) :
-    DerivedCategory.singleFunctor (Sheaf (Scheme.ProEt.topology X)
+    DerivedCategory.singleFunctor (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
         (ModuleCat.{max (u + 1) w} Λ)) 0 ⋙ shiftFunctor _ (-n) ≅
       DerivedCategory.singleFunctor _ n :=
   (DerivedCategory.singleFunctors _).shiftIso (-n) n 0 (neg_add_cancel n)
@@ -244,16 +246,16 @@ derived category of sheaves of `Λ`-modules on `X_proét` which is derived compl
 `I`, precomposition with `\underline{Λ}[-n] → \underline{Λ}^∧[-n]` is a bijection
 `Hom(\underline{Λ}^∧[-n], K) → Hom(\underline{Λ}[-n], K)`. -/
 theorem bijective_comp_singleFunctor_map_completedConstantSheafMap (n : ℤ)
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (hK : IsDerivedComplete I K) :
     Function.Bijective (fun φ : (DerivedCategory.singleFunctor _ n).obj
-        (completedConstantSheaf X Λ I (Functor.unitModule Λ)) ⟶ K ↦
+        (completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ)) ⟶ K ↦
       (DerivedCategory.singleFunctor _ n).map (completedConstantSheafMap X I) ≫ φ) := by
   let ε := singleFunctorShiftIso (X := X) (Λ := Λ) n
   have hK' : IsDerivedComplete I (K⟦n⟧) := fun a ha ↦
     isDerivedCompleteAt_map (shiftFunctor _ n) K a (hK a ha)
   have h₁ := bijective_comp_map_of_adjunction
-    (shiftEquiv (DerivedCategory (Sheaf (Scheme.ProEt.topology X)
+    (shiftEquiv (DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} Λ))) n).symm.toAdjunction
     ((DerivedCategory.singleFunctor _ 0).map (completedConstantSheafMap X I)) K
     (bijective_comp_singleFunctor_zero_map_completedConstantSheafMap (K⟦n⟧) hK')
@@ -264,7 +266,7 @@ theorem bijective_comp_singleFunctor_map_completedConstantSheafMap (n : ℤ)
 `I`.** For every sheaf `N` of `Λ`-modules on `X_proét` with `IN = 0`, the map
 `\underline{Λ} ⊗_Λ^L N → \underline{Λ}^∧ ⊗_Λ^L N` is an isomorphism. -/
 theorem isIso_whiskerRight_singleFunctor_zero_map_completedConstantSheafMap
-    (N : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (N : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (hN : ∀ x ∈ I, x • 𝟙 N = 0) :
     IsIso ((DerivedCategory.singleFunctor _ 0).map (completedConstantSheafMap X I) ▷
       (DerivedCategory.singleFunctor _ 0).obj N) := by
@@ -272,7 +274,7 @@ theorem isIso_whiskerRight_singleFunctor_zero_map_completedConstantSheafMap
     rw [← CategoryTheory.Functor.map_id, ← Functor.map_smul, hN x hx, Functor.map_zero]
   have h :=
     Stacks.ModuleSheaf.isIso_whiskerRight_of_isDerivedLimitWithProjections_derivedReductionTower
-    (Scheme.ProEt.topology X) Λ I _ _ _
+    (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I _ _ _
     isDerivedLimitWithProjections_derivedReductionTower_completedConstantSheaf _
     (fun n ↦ by convert singleFunctor_map_completedConstantSheafMap_comp n using 1) _ hN'
   exact h
@@ -281,7 +283,7 @@ theorem isIso_whiskerRight_singleFunctor_zero_map_completedConstantSheafMap
 killed by `I`.** For every `n : ℤ` and every sheaf `N` of `Λ`-modules on `X_proét` with `IN = 0`,
 the map `\underline{Λ}[-n] ⊗_Λ^L N → \underline{Λ}^∧[-n] ⊗_Λ^L N` is an isomorphism. -/
 theorem isIso_whiskerRight_singleFunctor_map_completedConstantSheafMap (n : ℤ)
-    (N : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (N : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (hN : ∀ x ∈ I, x • 𝟙 N = 0) :
     IsIso ((DerivedCategory.singleFunctor _ n).map (completedConstantSheafMap X I) ▷
       (DerivedCategory.singleFunctor _ 0).obj N) := by
@@ -289,7 +291,7 @@ theorem isIso_whiskerRight_singleFunctor_map_completedConstantSheafMap (n : ℤ)
   let g := (DerivedCategory.singleFunctor _ 0).map (completedConstantSheafMap X I)
   let M := (DerivedCategory.singleFunctor _ 0).obj N
   obtain ⟨s, -⟩ := Stacks.ModuleSheaf.exists_commShift_isTriangulated_tensorRight
-    (Scheme.ProEt.topology X) Λ M
+    (AlgebraicGeometry.Scheme.ProEt.topology X) Λ M
   let := s
   have h₀ : IsIso (g ▷ M) :=
     isIso_whiskerRight_singleFunctor_zero_map_completedConstantSheafMap N hN
@@ -318,16 +320,16 @@ with a sheaf killed by `I`.** For every `n : ℤ`, `t : ℕ` and every sheaf `N`
 `X_proét` with `IN = 0`, the direct sum of `t` copies of `\underline{Λ} → \underline{Λ}^∧`, placed
 in degree `n` and tensored with `N`, is an isomorphism. -/
 theorem isIso_whiskerRight_singleFunctor_map_biproductMap_completedConstantSheafMap (n : ℤ)
-    (t : ℕ) (N : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (t : ℕ) (N : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (hN : ∀ x ∈ I, x • 𝟙 N = 0) :
     IsIso ((DerivedCategory.singleFunctor _ n).map
         (biproduct.map fun _ : Fin t ↦ completedConstantSheafMap X I) ▷
       (DerivedCategory.singleFunctor _ 0).obj N) := by
   let M := (DerivedCategory.singleFunctor _ 0).obj N
   obtain ⟨s, hs⟩ := Stacks.ModuleSheaf.exists_commShift_isTriangulated_tensorRight
-    (Scheme.ProEt.topology X) Λ M
+    (AlgebraicGeometry.Scheme.ProEt.topology X) Λ M
   let := s
-  let F := DerivedCategory.singleFunctor (Sheaf (Scheme.ProEt.topology X)
+  let F := DerivedCategory.singleFunctor (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
     (ModuleCat.{max (u + 1) w} Λ)) n ⋙ MonoidalCategory.tensorRight M
   let g : ∀ _ : Fin t, _ ⟶ _ := fun _ ↦ completedConstantSheafMap X I
   have hg : ∀ j, IsIso (F.map (g j)) := fun _ ↦
@@ -348,3 +350,4 @@ end Biproduct
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

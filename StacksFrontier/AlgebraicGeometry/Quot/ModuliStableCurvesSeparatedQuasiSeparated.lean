@@ -40,15 +40,17 @@ those two facts directly:
 * [Stacks Project, Tag 0D55](https://stacks.math.columbia.edu/tag/0D55)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.OpenSubstack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The refined valuative criterion of separation on an open substack, quasi-separatedness
@@ -60,7 +62,7 @@ arrows is either empty or a setoid with exactly one isomorphism class, then `�
 separated. This is Stacks 0E95 applied to `𝒰 ⟶ 𝒲` and `𝒲 ⟶ 𝒴`. -/
 theorem isSeparated_inclusion_comp_of_denseTestUniqueness_of_isQuasiSeparated (f : 𝒳 ⟶ 𝒴)
     (W : OpenSubstack 𝒳)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hft : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (hWqs : AlgebraicStacks.IsQuasiSeparated B S hS (W.inclusion ≫ f))
     (T : Set (AlgebraicStacks.points B S hS W.toAlgebraicStack))
@@ -83,6 +85,7 @@ theorem isSeparated_inclusion_comp_of_denseTestUniqueness_of_isQuasiSeparated (f
 end AlgebraicGeometry.Stack.OpenSubstack
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -135,18 +138,18 @@ theorem isSeparated_moduliStableCurvesOfGenus_of_isQuasiSeparated (g : ℕ) (_hg
       (W.inclusion ≫ Stack.structureMorphism B integerBase hZ (curvesAlgebraicStack B hZ h))),
       (∃ u : Stack.schemeFibredCategory B integerBase hZ
           (siteObject B integerBase hZ q.field_mem
-            (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶
             (Stack.OpenSubstack.ofIsOpen B integerBase hZ T hTo).toAlgebraicStack.val,
         q.x = u ≫ (Stack.OpenSubstack.ofIsOpen B integerBase hZ T hTo).inclusion.hom) →
       ∀ {η : W.toAlgebraicStack.val.val.obj}
         (r : η ⟶ q.x.hom.toFunctor.obj (Over.mk (𝟙 (siteObject B integerBase hZ q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))),
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))),
         IsSmoothH0Family B hZ ((curvesSmallEquivalence B hZ h).inverse.obj η.obj) ∧
           CurveFamily.HasGenus B hZ ((curvesSmallEquivalence B hZ h).inverse.obj η.obj) g := by
     rintro q ⟨u, hu⟩ η r
     have hx : (Stack.OpenSubstack.ofIsOpen B integerBase hZ T hTo).property
         (q.x.hom.toFunctor.obj (Over.mk (𝟙 (siteObject B integerBase hZ q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))))) := by
       rw [hu]
       exact (u.hom.toFunctor.obj _).property
     exact prop_curvesSmallEquivalence_inverse_obj hQ
@@ -157,7 +160,7 @@ theorem isSeparated_moduliStableCurvesOfGenus_of_isQuasiSeparated (g : ℕ) (_hg
       {a b : W.toAlgebraicStack.val.val.obj} (m : a ⟶ b)
       (hm : W.toAlgebraicStack.val.val.p.IsHomLift f m) :=
     (isHomLift_curvesSmallEquivalence_inverse_map_iff f m.hom).1
-      ((Functor.isHomLift_comp_iff W.property.ι _ _ _).1 hm)
+      ((CategoryTheory.Functor.isHomLift_comp_iff W.property.ι _ _ _).1 hm)
   refine Stack.ValuativeSquare.denseTestUniqueness_of_fibre B integerBase hZ _ ?_ ?_
   · intro q hq hu ξ η c r hc hr t ht htc
     have hc' := hlift _ c hc
@@ -167,7 +170,7 @@ theorem isSeparated_moduliStableCurvesOfGenus_of_isQuasiSeparated (g : ℕ) (_hg
     have hηK : (curvesProjectionOver B hZ).obj
         ((curvesSmallEquivalence B hZ h).inverse.obj η.obj) =
         siteObject B integerBase hZ q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) := by
       have := hc'
       exact IsHomLift.domain_eq _ q.genericMap
         ((curvesSmallEquivalence B hZ h).inverse.map c.hom)
@@ -202,7 +205,7 @@ theorem isSeparated_moduliStableCurvesOfGenus_of_isQuasiSeparated (g : ℕ) (_hg
       (prop_curvesSmallEquivalence_inverse_obj hP ξ'.property) hsm hgenus hc₀ hc₀' hs₀
     let t₁ : ξ.obj ⟶ ξ'.obj := (curvesSmallEquivalence B hZ h).inverse.preimage t₀
     have hmt : (curvesSmallEquivalence B hZ h).inverse.map t₁ = t₀ := Functor.map_preimage _ t₀
-    refine ⟨ObjectProperty.homMk t₁, (Functor.isHomLift_comp_iff W.property.ι _ _ _).2
+    refine ⟨ObjectProperty.homMk t₁, (CategoryTheory.Functor.isHomLift_comp_iff W.property.ι _ _ _).2
       ((isHomLift_curvesSmallEquivalence_inverse_map_iff _ t₁).2 (by rwa [hmt])), ?_⟩
     apply ObjectProperty.hom_ext
     apply (curvesSmallEquivalence B hZ h).inverse.map_injective
@@ -241,3 +244,4 @@ theorem isSeparated_moduliStableCurvesOfGenus_of_isQuasiCompact_isom (g : ℕ) (
 end AlgebraicGeometry
 
 end
+end Stacks

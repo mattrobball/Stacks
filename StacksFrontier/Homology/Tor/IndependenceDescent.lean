@@ -54,13 +54,15 @@ rings have been brought down to the universe of the schemes by
 * [Stacks Project, Tag 08IQ](https://stacks.math.columbia.edu/tag/08IQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open scoped TensorProduct
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe u
 
@@ -200,3 +202,4 @@ theorem subsingleton_localizedModule_torObj_of_flat_lifts
 end RingTheory.TorIndependence
 
 end
+end Stacks

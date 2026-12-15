@@ -142,16 +142,18 @@ as an explicit `eqToIso` through the statements rather than to lean on the `rfl`
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.SliceTopos
+open scoped _root_.CategoryTheory
 
-open Limits MonoidalCategory CartesianMonoidalCategory OverShriek
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.CartesianMonoidalCategory OverShriek
 
 universe u
 
 attribute [local instance] Functor.isContinuous_overPost_of_isContinuous
 
-variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
-  (J : GrothendieckTopology C) (K : GrothendieckTopology D) (u : C ⥤ D) (V : C)
+variable {C : Type u} [CategoryTheory.SmallCategory C] {D : Type u} [CategoryTheory.SmallCategory D]
+  (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D) (u : C ⥤ D) (V : C)
   [u.IsContinuous J K]
 
 noncomputable section
@@ -163,17 +165,17 @@ which `sheafPullbackOverPostIso` identifies; the two ends are rewritten by
 `OverShriek.sheafFunctorToOverForgetIso`, which says that the sheaf underlying `Φ_U G` is
 `j_{U!}G`. -/
 def underlyingIso :
-    (Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ⋙
-        sheafFunctorToOver (U := u.obj V) K ⋙ Over.forget _ ≅
-      sheafFunctorToOver (U := V) J ⋙ Over.forget _ ⋙ u.sheafPullback (Type u) J K :=
-  Functor.isoWhiskerLeft _ (sheafFunctorToOverForgetIso (U := u.obj V) K) ≪≫
+    (CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ⋙
+        sheafFunctorToOver (U := u.obj V) K ⋙ CategoryTheory.Over.forget _ ≅
+      sheafFunctorToOver (U := V) J ⋙ CategoryTheory.Over.forget _ ⋙ u.sheafPullback (Type u) J K :=
+  CategoryTheory.Functor.isoWhiskerLeft _ (sheafFunctorToOverForgetIso (U := u.obj V) K) ≪≫
     sheafPullbackOverPostIso J K u V (Type u) ≪≫
-    Functor.isoWhiskerRight (sheafFunctorToOverForgetIso (U := V) J).symm _
+    CategoryTheory.Functor.isoWhiskerRight (sheafFunctorToOverForgetIso (U := V) J).symm _
 
 /-- `Φ_V` is an equivalence, hence carries the terminal sheaf on `C/V` to a terminal object of
 `Sh(C)/h_V^#`, whose structure map is therefore an isomorphism `j_{V!}⊤ ≅ h_V^#`. -/
 lemma isIso_hom_sheafFunctorToOver_terminal :
-    IsIso ((sheafFunctorToOver (U := V) J).obj (⊤_ (Sheaf (J.over V) (Type u)))).hom :=
+    CategoryTheory.IsIso ((sheafFunctorToOver (U := V) J).obj (⊤_ (CategoryTheory.Sheaf (J.over V) (Type u)))).hom :=
   Over.isIso_hom_of_isTerminal (IsTerminal.isTerminalObj _ _ terminalIsTerminal)
 
 /-- **`(f')⁻¹` preserves the terminal object, and this is a consequence of clause (a), not of
@@ -181,10 +183,10 @@ clause (c).**  By clause (a) `Over.post u` is a morphism of sites
 (`Functor.isMorphismOfSites_overPost_of_isMorphismOfSites`), so `(f')⁻¹` is left exact; hence
 `(f')⁻¹⊤` is terminal, and `Φ_U` being an equivalence carries it to a terminal object of
 `Sh(D)/h_U^#`, whose structure map is an isomorphism. -/
-lemma isIso_hom_sheafFunctorToOver_sheafPullback_terminal (hu : u.IsMorphismOfSites J K) :
-    IsIso ((sheafFunctorToOver (U := u.obj V) K).obj
-      (((Over.post (X := V) u).sheafPullback (Type u) (J.over V)
-        (K.over (u.obj V))).obj (⊤_ (Sheaf (J.over V) (Type u))))).hom :=
+lemma isIso_hom_sheafFunctorToOver_sheafPullback_terminal (hu : (Functor.IsMorphismOfSites u J K)) :
+    CategoryTheory.IsIso ((sheafFunctorToOver (U := u.obj V) K).obj
+      (((CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V)
+        (K.over (u.obj V))).obj (⊤_ (CategoryTheory.Sheaf (J.over V) (Type u))))).hom :=
   have := (Functor.isMorphismOfSites_overPost_of_isMorphismOfSites J K u V
     hu).preservesFiniteLimits
   Over.isIso_hom_of_isTerminal
@@ -201,17 +203,17 @@ of the two terminal-object structure maps with `underlyingIso`.
 Stacks reaches the same identification from Lemma 04D3, as `f⁻¹h_V^# = h_{u(V)}^#`; that
 `yonedaIso` agrees with `sheafPullbackSheafifyYonedaIso` is
 `yonedaIso_eq_sheafPullbackSheafifyYonedaIso` in `Sites/SliceTopos/InverseImageYoneda.lean`. -/
-def yonedaIso (hu : u.IsMorphismOfSites J K) :
-    (u.sheafPullback (Type u) J K).obj ((presheafToSheaf J (Type u)).obj (yoneda.obj V)) ≅
-      (presheafToSheaf K (Type u)).obj (yoneda.obj (u.obj V)) :=
+def yonedaIso (hu : (Functor.IsMorphismOfSites u J K)) :
+    (u.sheafPullback (Type u) J K).obj ((CategoryTheory.presheafToSheaf J (Type u)).obj (CategoryTheory.yoneda.obj V)) ≅
+      (CategoryTheory.presheafToSheaf K (Type u)).obj (CategoryTheory.yoneda.obj (u.obj V)) :=
   haveI := isIso_hom_sheafFunctorToOver_terminal J V
   haveI := isIso_hom_sheafFunctorToOver_sheafPullback_terminal J K u V hu
-  (asIso ((u.sheafPullback (Type u) J K).map
-        ((sheafFunctorToOver (U := V) J).obj (⊤_ (Sheaf (J.over V) (Type u)))).hom)).symm ≪≫
-    ((underlyingIso J K u V).app (⊤_ (Sheaf (J.over V) (Type u)))).symm ≪≫
-    asIso ((sheafFunctorToOver (U := u.obj V) K).obj
-      (((Over.post (X := V) u).sheafPullback (Type u) (J.over V)
-        (K.over (u.obj V))).obj (⊤_ (Sheaf (J.over V) (Type u))))).hom
+  (CategoryTheory.asIso ((u.sheafPullback (Type u) J K).map
+        ((sheafFunctorToOver (U := V) J).obj (⊤_ (CategoryTheory.Sheaf (J.over V) (Type u)))).hom)).symm ≪≫
+    ((underlyingIso J K u V).app (⊤_ (CategoryTheory.Sheaf (J.over V) (Type u)))).symm ≪≫
+    CategoryTheory.asIso ((sheafFunctorToOver (U := u.obj V) K).obj
+      (((CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V)
+        (K.over (u.obj V))).obj (⊤_ (CategoryTheory.Sheaf (J.over V) (Type u))))).hom
 
 /-- **Stacks 03CF, clause (c).**  Under the identifications `Sh(C/V) = Sh(C)/h_V^#` and
 `Sh(D/U) = Sh(D)/h_U^#` of Stacks 00Y1, the inverse image `(f')⁻¹` is "apply `f⁻¹` to the sheaf and
@@ -222,24 +224,24 @@ to its structure map":
 The two sides agree after `Over.forget` by `underlyingIso`, and by `Over.comp_hom_of_terminal` the
 remaining triangle need only be checked at the terminal sheaf, where `yonedaIso` was defined to
 make it commute. -/
-def sheafFunctorToOverCompOverPostIso (hu : u.IsMorphismOfSites J K) :
-    (Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ⋙
+def sheafFunctorToOverCompOverPostIso (hu : (Functor.IsMorphismOfSites u J K)) :
+    (CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ⋙
         sheafFunctorToOver (U := u.obj V) K ≅
-      sheafFunctorToOver (U := V) J ⋙ Over.post (u.sheafPullback (Type u) J K) ⋙
-        Over.map (yonedaIso J K u V hu).hom :=
+      sheafFunctorToOver (U := V) J ⋙ CategoryTheory.Over.post (u.sheafPullback (Type u) J K) ⋙
+        CategoryTheory.Over.map (yonedaIso J K u V hu).hom :=
   haveI := isIso_hom_sheafFunctorToOver_terminal J V
   haveI := isIso_hom_sheafFunctorToOver_sheafPullback_terminal J K u V hu
   Over.natIsoOfForgetIsoTerminal (underlyingIso J K u V) (by
-    have h : ((sheafFunctorToOver (U := V) J ⋙ Over.post (u.sheafPullback (Type u) J K) ⋙
-          Over.map (yonedaIso J K u V hu).hom).obj (⊤_ (Sheaf (J.over V) (Type u)))).hom =
+    have h : ((sheafFunctorToOver (U := V) J ⋙ CategoryTheory.Over.post (u.sheafPullback (Type u) J K) ⋙
+          CategoryTheory.Over.map (yonedaIso J K u V hu).hom).obj (⊤_ (CategoryTheory.Sheaf (J.over V) (Type u)))).hom =
         (u.sheafPullback (Type u) J K).map
-            ((sheafFunctorToOver (U := V) J).obj (⊤_ (Sheaf (J.over V) (Type u)))).hom ≫
+            ((sheafFunctorToOver (U := V) J).obj (⊤_ (CategoryTheory.Sheaf (J.over V) (Type u)))).hom ≫
           (yonedaIso J K u V hu).hom := rfl
     rw [h, yonedaIso]
-    simp only [Functor.comp_obj, Iso.trans_hom, asIso_hom, Iso.symm_hom, asIso_inv,
-      IsIso.hom_inv_id_assoc]
-    exact Iso.hom_inv_id_assoc ((underlyingIso J K u V).app
-      (⊤_ (Sheaf (J.over V) (Type u)))) _)
+    simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Iso.trans_hom, CategoryTheory.asIso_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.asIso_inv,
+      CategoryTheory.IsIso.hom_inv_id_assoc]
+    exact CategoryTheory.Iso.hom_inv_id_assoc ((underlyingIso J K u V).app
+      (⊤_ (CategoryTheory.Sheaf (J.over V) (Type u)))) _)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- `f⁻¹` turns a product with `h_V^#` into a product with `h_U^#`:
@@ -247,31 +249,31 @@ set_option backward.isDefEq.respectTransparency false in
 
 This is the one place where exactness of `f⁻¹` is used, and it is used only for binary products.
 Together with Stacks 04IQ it is what turns clause (c) into clause (b). -/
-def toOverCompOverPostIso (hu : u.IsMorphismOfSites J K) :
+def toOverCompOverPostIso (hu : (Functor.IsMorphismOfSites u J K)) :
     u.sheafPullback (Type u) J K ⋙
-        toOver ((presheafToSheaf K (Type u)).obj (yoneda.obj (u.obj V))) ≅
-      toOver ((presheafToSheaf J (Type u)).obj (yoneda.obj V)) ⋙
-        Over.post (u.sheafPullback (Type u) J K) ⋙ Over.map (yonedaIso J K u V hu).hom :=
+        CategoryTheory.toOver ((CategoryTheory.presheafToSheaf K (Type u)).obj (CategoryTheory.yoneda.obj (u.obj V))) ≅
+      CategoryTheory.toOver ((CategoryTheory.presheafToSheaf J (Type u)).obj (CategoryTheory.yoneda.obj V)) ⋙
+        CategoryTheory.Over.post (u.sheafPullback (Type u) J K) ⋙ CategoryTheory.Over.map (yonedaIso J K u V hu).hom :=
   haveI := hu.preservesFiniteLimits
   letI : (u.sheafPullback (Type u) J K).Monoidal :=
-    Functor.Monoidal.ofChosenFiniteProducts _
-  NatIso.ofComponents
-    (fun G => Over.isoMk
+    CategoryTheory.Functor.Monoidal.ofChosenFiniteProducts _
+  CategoryTheory.NatIso.ofComponents
+    (fun G => CategoryTheory.Over.isoMk
       (whiskerLeftIso _ (yonedaIso J K u V hu).symm ≪≫
-        Functor.Monoidal.μIso (u.sheafPullback (Type u) J K) G
-          ((presheafToSheaf J (Type u)).obj (yoneda.obj V)))
+        CategoryTheory.Functor.Monoidal.μIso (u.sheafPullback (Type u) J K) G
+          ((CategoryTheory.presheafToSheaf J (Type u)).obj (CategoryTheory.yoneda.obj V)))
       (by
-        change (_ ≫ Functor.LaxMonoidal.μ _ _ _) ≫
+        change (_ ≫ CategoryTheory.Functor.LaxMonoidal.μ _ _ _) ≫
           (u.sheafPullback (Type u) J K).map (snd _ _) ≫ (yonedaIso J K u V hu).hom = snd _ _
-        rw [Category.assoc, ← Category.assoc (Functor.LaxMonoidal.μ _ _ _),
-          Functor.Monoidal.μ_snd, ← Category.assoc, whiskerLeftIso_hom, whiskerLeft_snd,
-          Category.assoc, Iso.symm_hom, Iso.inv_hom_id, Category.comp_id]))
-    (fun {G G'} g => Over.OverMorphism.ext (by
-      change (_ ▷ _) ≫ _ ≫ Functor.LaxMonoidal.μ _ _ _ =
-        (_ ≫ Functor.LaxMonoidal.μ _ _ _) ≫ (u.sheafPullback (Type u) J K).map (_ ▷ _)
+        rw [CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc (CategoryTheory.Functor.LaxMonoidal.μ _ _ _),
+          CategoryTheory.Functor.Monoidal.μ_snd, ← CategoryTheory.Category.assoc, whiskerLeftIso_hom, whiskerLeft_snd,
+          CategoryTheory.Category.assoc, CategoryTheory.Iso.symm_hom, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id]))
+    (fun {G G'} g => CategoryTheory.Over.OverMorphism.ext (by
+      change (_ ▷ _) ≫ _ ≫ CategoryTheory.Functor.LaxMonoidal.μ _ _ _ =
+        (_ ≫ CategoryTheory.Functor.LaxMonoidal.μ _ _ _) ≫ (u.sheafPullback (Type u) J K).map (_ ▷ _)
       simp only [whiskerLeftIso_hom]
-      rw [Category.assoc, ← Functor.LaxMonoidal.μ_natural_left, ← Category.assoc,
-        ← Category.assoc, whisker_exchange]))
+      rw [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.LaxMonoidal.μ_natural_left, ← CategoryTheory.Category.assoc,
+        ← CategoryTheory.Category.assoc, whisker_exchange]))
 
 /-- **Stacks 03CF, clause (b): the square of topoi commutes.**
 ```
@@ -290,17 +292,17 @@ does not depend on which identification is used. -/
   03CF's own generality, from `u.IsMorphismOfSites` alone. Clause (a) is
   `Functor.isMorphismOfSites_overPost_of_isMorphismOfSites`; clause (d) is
   `sheafPushforwardContinuous_overPost_eq`."]
-def overPullbackCompSheafPullbackOverPostIso (hu : u.IsMorphismOfSites J K) :
+def overPullbackCompSheafPullbackOverPostIso (hu : (Functor.IsMorphismOfSites u J K)) :
     J.overPullback (Type u) V ⋙
-        (Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ≅
+        (CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ≅
       u.sheafPullback (Type u) J K ⋙ K.overPullback (Type u) (u.obj V) :=
-  Functor.fullyFaithfulCancelRight (sheafFunctorToOver (U := u.obj V) K)
-    (Functor.isoWhiskerLeft (J.overPullback (Type u) V)
+  CategoryTheory.Functor.fullyFaithfulCancelRight (sheafFunctorToOver (U := u.obj V) K)
+    (CategoryTheory.Functor.isoWhiskerLeft (J.overPullback (Type u) V)
         (sheafFunctorToOverCompOverPostIso J K u V hu) ≪≫
-      Functor.isoWhiskerRight (overPullbackCompSheafFunctorToOverIso (U := V) J)
-        (Over.post (u.sheafPullback (Type u) J K) ⋙ Over.map (yonedaIso J K u V hu).hom) ≪≫
+      CategoryTheory.Functor.isoWhiskerRight (overPullbackCompSheafFunctorToOverIso (U := V) J)
+        (CategoryTheory.Over.post (u.sheafPullback (Type u) J K) ⋙ CategoryTheory.Over.map (yonedaIso J K u V hu).hom) ≪≫
       (toOverCompOverPostIso J K u V hu).symm ≪≫
-      Functor.isoWhiskerLeft (u.sheafPullback (Type u) J K)
+      CategoryTheory.Functor.isoWhiskerLeft (u.sheafPullback (Type u) J K)
         (overPullbackCompSheafFunctorToOverIso (U := u.obj V) K).symm)
 
 /-- **Clause (c) with Stacks 04D3's identification, from the equation of identifications.**
@@ -310,12 +312,12 @@ isomorphism is the one forced by the triangle at the terminal sheaf — the sing
 `yonedaIso = sheafPullbackSheafifyYonedaIso`, proved in `InverseImageYoneda.lean` — clause (c)
 holds in Stacks' own formulation, and Stacks 04IU and 04IW follow from it together with 04IQ and
 04IS.  `InverseImageYoneda.lean` applies it to obtain clause (c) in Stacks' own formulation. -/
-def sheafFunctorToOverCompOverPostIso_of_eq (hu : u.IsMorphismOfSites J K)
+def sheafFunctorToOverCompOverPostIso_of_eq (hu : (Functor.IsMorphismOfSites u J K))
     (h : yonedaIso J K u V hu = sheafPullbackSheafifyYonedaIso u J K V) :
-    (Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ⋙
+    (CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ⋙
         sheafFunctorToOver (U := u.obj V) K ≅
-      sheafFunctorToOver (U := V) J ⋙ Over.post (u.sheafPullback (Type u) J K) ⋙
-        Over.map (sheafPullbackSheafifyYonedaIso u J K V).hom :=
+      sheafFunctorToOver (U := V) J ⋙ CategoryTheory.Over.post (u.sheafPullback (Type u) J K) ⋙
+        CategoryTheory.Over.map (sheafPullbackSheafifyYonedaIso u J K V).hom :=
   h ▸ sheafFunctorToOverCompOverPostIso J K u V hu
 
 /-! ### Clause (b) as a Beck–Chevalley mate
@@ -339,12 +341,12 @@ produced by `Functor.fullyFaithfulCancelRight` from Stacks 00Y1's equivalence, s
 its components, whereas this transformation is an explicit unit/counit composite. -/
 noncomputable def overPullbackCompSheafPullbackOverPostMate :
     J.overPullback (Type u) V ⋙
-        (Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ⟶
+        (CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ⟶
       u.sheafPullback (Type u) J K ⋙ K.overPullback (Type u) (u.obj V) :=
-  (mateEquiv (u.sheafAdjunctionContinuous (Type u) J K)
-      ((Over.post (X := V) u).sheafAdjunctionContinuous (Type u) (J.over V)
+  (CategoryTheory.mateEquiv (u.sheafAdjunctionContinuous (Type u) J K)
+      ((CategoryTheory.Over.post (X := V) u).sheafAdjunctionContinuous (Type u) (J.over V)
         (K.over (u.obj V)))).symm
-    (eqToHom (sheafPushforwardContinuous_overPost_eq J K u V (Type u)).symm)
+    (CategoryTheory.eqToHom (sheafPushforwardContinuous_overPost_eq J K u V (Type u)).symm)
 
 /-- **The equation that pins the mate down.**  Applying `j_{U!}` to the mate of clause (d) and
 composing with the counit of `j_{U!} ⊣ j_U^{-1}` gives the comparison
@@ -357,19 +359,19 @@ equation determines the mate completely.  It is an instance of the general
 `Stacks.CategoryTheory.mateEquiv_symm_eqToHom_comp_counit`: the two further edges of the square,
 `j_V^{-1}` and `j_U^{-1}`, have left adjoints `j_{V!}` and `j_{U!}`, and the two triangle
 identities do the rest. -/
-theorem overPullbackCompSheafPullbackOverPostMate_comp_counit (A : Sheaf J (Type u)) :
-    ((Over.forget (u.obj V)).sheafPullback (Type u) (K.over (u.obj V)) K).map
+theorem overPullbackCompSheafPullbackOverPostMate_comp_counit (A : CategoryTheory.Sheaf J (Type u)) :
+    ((CategoryTheory.Over.forget (u.obj V)).sheafPullback (Type u) (K.over (u.obj V)) K).map
           ((overPullbackCompSheafPullbackOverPostMate J K u V).app A) ≫
-        ((Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V))
+        ((CategoryTheory.Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V))
             K).counit.app ((u.sheafPullback (Type u) J K).obj A) =
       (sheafPullbackOverPostIso J K u V (Type u)).hom.app ((J.overPullback (Type u) V).obj A) ≫
         (u.sheafPullback (Type u) J K).map
-          (((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A) :=
+          (((CategoryTheory.Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A) :=
   Stacks.CategoryTheory.mateEquiv_symm_eqToHom_comp_counit
     (u.sheafAdjunctionContinuous (Type u) J K)
-    ((Over.post (X := V) u).sheafAdjunctionContinuous (Type u) (J.over V) (K.over (u.obj V)))
-    ((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J)
-    ((Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V)) K) _ A
+    ((CategoryTheory.Over.post (X := V) u).sheafAdjunctionContinuous (Type u) (J.over V) (K.over (u.obj V)))
+    ((CategoryTheory.Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J)
+    ((CategoryTheory.Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V)) K) _ A
 
 /-! ### Clause (b) *is* the mate
 
@@ -384,10 +386,10 @@ below by unwinding, one factor at a time, the isomorphism that clause (b) is can
 
 /-- The components of `underlyingIso`: the two whiskerings contribute Stacks 00Y1's identification
 of the sheaf underlying `Φ G` with `j_!G` at the two ends of `sheafPullbackOverPostIso`. -/
-theorem underlyingIso_hom_app (G : Sheaf (J.over V) (Type u)) :
+theorem underlyingIso_hom_app (G : CategoryTheory.Sheaf (J.over V) (Type u)) :
     (underlyingIso J K u V).hom.app G =
       (sheafFunctorToOverForgetIso (U := u.obj V) K).hom.app
-          (((Over.post (X := V) u).sheafPullback (Type u) (J.over V)
+          (((CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V)
             (K.over (u.obj V))).obj G) ≫
         (sheafPullbackOverPostIso J K u V (Type u)).hom.app G ≫
           (u.sheafPullback (Type u) J K).map
@@ -396,8 +398,8 @@ theorem underlyingIso_hom_app (G : Sheaf (J.over V) (Type u)) :
 
 /-- `Over.forget` of clause (c) is `underlyingIso`.  `Over.natIsoOfForgetIso` builds its
 components with `Over.isoMk`, whose underlying map is the given one. -/
-theorem left_sheafFunctorToOverCompOverPostIso_hom_app (hu : u.IsMorphismOfSites J K)
-    (G : Sheaf (J.over V) (Type u)) :
+theorem left_sheafFunctorToOverCompOverPostIso_hom_app (hu : (Functor.IsMorphismOfSites u J K))
+    (G : CategoryTheory.Sheaf (J.over V) (Type u)) :
     ((sheafFunctorToOverCompOverPostIso J K u V hu).hom.app G).left =
       (underlyingIso J K u V).hom.app G :=
   rfl
@@ -410,22 +412,22 @@ sides of `left_toOverCompOverPostIso_inv_app_comp_fst` are type-correct only at 
 transparency: there one of them is a map between the sheaves underlying objects of a slice
 category, so the rewriting has to happen in a context where the product is visible. -/
 private theorem inv_μIso_whiskerLeft_comp_fst {S : Type*} [Category* S] {T : Type*} [Category* T]
-    [CartesianMonoidalCategory S] [CartesianMonoidalCategory T] (F : S ⥤ T) [mF : F.Monoidal]
+    [CategoryTheory.CartesianMonoidalCategory S] [CategoryTheory.CartesianMonoidalCategory T] (F : S ⥤ T) [mF : F.Monoidal]
     (X Y : S) {Z : T} (e : F.obj Y ⟶ Z) :
-    (Functor.Monoidal.μIso F X Y).inv ≫ (F.obj X ◁ e) ≫ fst (F.obj X) Z = F.map (fst X Y) := by
+    (CategoryTheory.Functor.Monoidal.μIso F X Y).inv ≫ (F.obj X ◁ e) ≫ fst (F.obj X) Z = F.map (fst X Y) := by
   rw [whiskerLeft_fst]
-  exact (Iso.inv_comp_eq _).2 (Functor.Monoidal.μ_fst _ _ _).symm
+  exact (CategoryTheory.Iso.inv_comp_eq _).2 (CategoryTheory.Functor.Monoidal.μ_fst _ _ _).symm
 
 /-- `toOverCompOverPostIso` undone, followed by the projection to the first factor, is `f⁻¹` of
 that projection: the component is a product comparison, and `whiskerLeft_fst` together with
 `Functor.Monoidal.μ_fst` strips its two factors. -/
-theorem left_toOverCompOverPostIso_inv_app_comp_fst (hu : u.IsMorphismOfSites J K)
-    (A : Sheaf J (Type u)) :
+theorem left_toOverCompOverPostIso_inv_app_comp_fst (hu : (Functor.IsMorphismOfSites u J K))
+    (A : CategoryTheory.Sheaf J (Type u)) :
     ((toOverCompOverPostIso J K u V hu).inv.app A).left ≫
         fst ((u.sheafPullback (Type u) J K).obj A)
-          ((presheafToSheaf K (Type u)).obj (yoneda.obj (u.obj V))) =
+          ((CategoryTheory.presheafToSheaf K (Type u)).obj (CategoryTheory.yoneda.obj (u.obj V))) =
       (u.sheafPullback (Type u) J K).map
-        (fst A ((presheafToSheaf J (Type u)).obj (yoneda.obj V))) := by
+        (fst A ((CategoryTheory.presheafToSheaf J (Type u)).obj (CategoryTheory.yoneda.obj V))) := by
   have := hu.preservesFiniteLimits
   exact inv_μIso_whiskerLeft_comp_fst (mF := .ofChosenFiniteProducts _)
     (u.sheafPullback (Type u) J K) A _ (yonedaIso J K u V hu).hom
@@ -443,42 +445,42 @@ side becomes the composite of the four factors clause (b) is cancelled from, rea
 projection `j_{V!}j_V^{-1}A × h_V^# ⟶ j_{V!}j_V^{-1}A`, the last cancels against Stacks 04IQ at
 `u(V)`, and 04IQ at `V` turns that projection into the counit. -/
 theorem shriek_overPullbackCompSheafPullbackOverPostIso_hom_app_comp_counit
-    (hu : u.IsMorphismOfSites J K) (A : Sheaf J (Type u)) :
-    ((Over.forget (u.obj V)).sheafPullback (Type u) (K.over (u.obj V)) K).map
+    (hu : (Functor.IsMorphismOfSites u J K)) (A : CategoryTheory.Sheaf J (Type u)) :
+    ((CategoryTheory.Over.forget (u.obj V)).sheafPullback (Type u) (K.over (u.obj V)) K).map
           ((overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app A) ≫
-        ((Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V))
+        ((CategoryTheory.Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V))
             K).counit.app ((u.sheafPullback (Type u) J K).obj A) =
       (sheafPullbackOverPostIso J K u V (Type u)).hom.app ((J.overPullback (Type u) V).obj A) ≫
         (u.sheafPullback (Type u) J K).map
-          (((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A) := by
+          (((CategoryTheory.Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A) := by
   -- The four factors clause (b) is cancelled from, with the last cancelled against 04IQ at `u(V)`.
   have hcomp : (sheafFunctorToOver (U := u.obj V) K).map
           ((overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app A) ≫
         (overPullbackCompSheafFunctorToOverIso (U := u.obj V) K).hom.app
           ((u.sheafPullback (Type u) J K).obj A) =
       (sheafFunctorToOverCompOverPostIso J K u V hu).hom.app ((J.overPullback (Type u) V).obj A) ≫
-        (Over.post (u.sheafPullback (Type u) J K) ⋙
-            Over.map (yonedaIso J K u V hu).hom).map
+        (CategoryTheory.Over.post (u.sheafPullback (Type u) J K) ⋙
+            CategoryTheory.Over.map (yonedaIso J K u V hu).hom).map
           ((overPullbackCompSheafFunctorToOverIso (U := V) J).hom.app A) ≫
         (toOverCompOverPostIso J K u V hu).inv.app A := by
     have hmap : (sheafFunctorToOver (U := u.obj V) K).map
           ((overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app A) =
         (sheafFunctorToOverCompOverPostIso J K u V hu).hom.app
             ((J.overPullback (Type u) V).obj A) ≫
-          (Over.post (u.sheafPullback (Type u) J K) ⋙
-              Over.map (yonedaIso J K u V hu).hom).map
+          (CategoryTheory.Over.post (u.sheafPullback (Type u) J K) ⋙
+              CategoryTheory.Over.map (yonedaIso J K u V hu).hom).map
             ((overPullbackCompSheafFunctorToOverIso (U := V) J).hom.app A) ≫
           ((toOverCompOverPostIso J K u V hu).inv.app A ≫
             (overPullbackCompSheafFunctorToOverIso (U := u.obj V) K).inv.app
               ((u.sheafPullback (Type u) J K).obj A)) :=
       (sheafFunctorToOver (U := u.obj V) K).map_preimage _
     rw [hmap]
-    simp only [Category.assoc, Functor.comp_obj, Iso.inv_hom_id_app, Category.comp_id]
+    simp only [CategoryTheory.Category.assoc, CategoryTheory.Functor.comp_obj, CategoryTheory.Iso.inv_hom_id_app, CategoryTheory.Category.comp_id]
   -- Stacks 00Y1's identification is natural in the comparison of clause (b).
   have hnat : (sheafFunctorToOverForgetIso (U := u.obj V) K).hom.app
-          (((Over.post (X := V) u).sheafPullback (Type u) (J.over V)
+          (((CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V)
             (K.over (u.obj V))).obj ((J.overPullback (Type u) V).obj A)) ≫
-        ((Over.forget (u.obj V)).sheafPullback (Type u) (K.over (u.obj V)) K).map
+        ((CategoryTheory.Over.forget (u.obj V)).sheafPullback (Type u) (K.over (u.obj V)) K).map
           ((overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app A) =
       ((sheafFunctorToOver (U := u.obj V) K).map
           ((overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app A)).left ≫
@@ -489,70 +491,70 @@ theorem shriek_overPullbackCompSheafPullbackOverPostIso_hom_app_comp_counit
   have hcounitV : (sheafFunctorToOverForgetIso (U := V) J).inv.app
           ((J.overPullback (Type u) V).obj A) ≫
         (((overPullbackCompSheafFunctorToOverIso (U := V) J).hom.app A).left ≫
-          fst A ((presheafToSheaf J (Type u)).obj (yoneda.obj V))) =
-      ((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A := by
+          fst A ((CategoryTheory.presheafToSheaf J (Type u)).obj (CategoryTheory.yoneda.obj V))) =
+      ((CategoryTheory.Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A := by
     rw [left_overPullbackCompSheafFunctorToOverIso_hom_app_comp_fst (U := V) J A,
-      ← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
+      ← CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_app, CategoryTheory.Category.id_comp]
   -- The two middle factors, read through `Over.forget` and followed by the first projection.
   have hmid : (u.sheafPullback (Type u) J K).map
           (((overPullbackCompSheafFunctorToOverIso (U := V) J).hom.app A).left) ≫
         (((toOverCompOverPostIso J K u V hu).inv.app A).left ≫
           fst ((u.sheafPullback (Type u) J K).obj A)
-            ((presheafToSheaf K (Type u)).obj (yoneda.obj (u.obj V)))) =
+            ((CategoryTheory.presheafToSheaf K (Type u)).obj (CategoryTheory.yoneda.obj (u.obj V)))) =
       (u.sheafPullback (Type u) J K).map
         ((((overPullbackCompSheafFunctorToOverIso (U := V) J).hom.app A).left ≫
-          fst A ((presheafToSheaf J (Type u)).obj (yoneda.obj V)))) :=
+          fst A ((CategoryTheory.presheafToSheaf J (Type u)).obj (CategoryTheory.yoneda.obj V)))) :=
     (congrArg _ (left_toOverCompOverPostIso_inv_app_comp_fst J K u V hu A)).trans
-      (Functor.map_comp _ _ _).symm
+      (CategoryTheory.Functor.map_comp _ _ _).symm
   -- The two ends of `underlyingIso` cancel the two copies of Stacks 00Y1's identification at `V`.
   have hunder : (underlyingIso J K u V).hom.app ((J.overPullback (Type u) V).obj A) ≫
         (u.sheafPullback (Type u) J K).map
           ((((overPullbackCompSheafFunctorToOverIso (U := V) J).hom.app A).left ≫
-            fst A ((presheafToSheaf J (Type u)).obj (yoneda.obj V)))) =
+            fst A ((CategoryTheory.presheafToSheaf J (Type u)).obj (CategoryTheory.yoneda.obj V)))) =
       (sheafFunctorToOverForgetIso (U := u.obj V) K).hom.app
-          (((Over.post (X := V) u).sheafPullback (Type u) (J.over V)
+          (((CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V)
             (K.over (u.obj V))).obj ((J.overPullback (Type u) V).obj A)) ≫
         (sheafPullbackOverPostIso J K u V (Type u)).hom.app
             ((J.overPullback (Type u) V).obj A) ≫
           (u.sheafPullback (Type u) J K).map
-            (((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A) := by
-    rw [underlyingIso_hom_app, Category.assoc, Category.assoc, ← Functor.map_comp, hcounitV]
+            (((CategoryTheory.Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A) := by
+    rw [underlyingIso_hom_app, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, hcounitV]
   -- The adjunct of clause (b), read through 00Y1 and 04IQ at `u(V)`.
   have hnat2 : ((sheafFunctorToOver (U := u.obj V) K).map
           ((overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app A) ≫
         (overPullbackCompSheafFunctorToOverIso (U := u.obj V) K).hom.app
           ((u.sheafPullback (Type u) J K).obj A)).left ≫
       fst ((u.sheafPullback (Type u) J K).obj A)
-        ((presheafToSheaf K (Type u)).obj (yoneda.obj (u.obj V))) =
+        ((CategoryTheory.presheafToSheaf K (Type u)).obj (CategoryTheory.yoneda.obj (u.obj V))) =
     (sheafFunctorToOverForgetIso (U := u.obj V) K).hom.app
-          (((Over.post (X := V) u).sheafPullback (Type u) (J.over V)
+          (((CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V)
             (K.over (u.obj V))).obj ((J.overPullback (Type u) V).obj A)) ≫
-        ((Over.forget (u.obj V)).sheafPullback (Type u) (K.over (u.obj V)) K).map
+        ((CategoryTheory.Over.forget (u.obj V)).sheafPullback (Type u) (K.over (u.obj V)) K).map
             ((overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app A) ≫
-          ((Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V))
+          ((CategoryTheory.Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V))
               K).counit.app ((u.sheafPullback (Type u) J K).obj A) := by
     change ((sheafFunctorToOver (U := u.obj V) K).map
           ((overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app A)).left ≫
         (((overPullbackCompSheafFunctorToOverIso (U := u.obj V) K).hom.app
             ((u.sheafPullback (Type u) J K).obj A)).left ≫
           fst ((u.sheafPullback (Type u) J K).obj A)
-            ((presheafToSheaf K (Type u)).obj (yoneda.obj (u.obj V)))) = _
+            ((CategoryTheory.presheafToSheaf K (Type u)).obj (CategoryTheory.yoneda.obj (u.obj V)))) = _
     rw [left_overPullbackCompSheafFunctorToOverIso_hom_app_comp_fst (U := u.obj V) K
-      ((u.sheafPullback (Type u) J K).obj A), ← Category.assoc, ← hnat, Category.assoc]
+      ((u.sheafPullback (Type u) J K).obj A), ← CategoryTheory.Category.assoc, ← hnat, CategoryTheory.Category.assoc]
   -- The same adjunct, read through the four factors clause (b) is cancelled from.
   have hleft : ((sheafFunctorToOver (U := u.obj V) K).map
           ((overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app A) ≫
         (overPullbackCompSheafFunctorToOverIso (U := u.obj V) K).hom.app
           ((u.sheafPullback (Type u) J K).obj A)).left ≫
       fst ((u.sheafPullback (Type u) J K).obj A)
-        ((presheafToSheaf K (Type u)).obj (yoneda.obj (u.obj V))) =
+        ((CategoryTheory.presheafToSheaf K (Type u)).obj (CategoryTheory.yoneda.obj (u.obj V))) =
     (sheafFunctorToOverForgetIso (U := u.obj V) K).hom.app
-          (((Over.post (X := V) u).sheafPullback (Type u) (J.over V)
+          (((CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V)
             (K.over (u.obj V))).obj ((J.overPullback (Type u) V).obj A)) ≫
         (sheafPullbackOverPostIso J K u V (Type u)).hom.app
             ((J.overPullback (Type u) V).obj A) ≫
           (u.sheafPullback (Type u) J K).map
-            (((Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A) := by
+            (((CategoryTheory.Over.forget V).sheafAdjunctionContinuous (Type u) (J.over V) J).counit.app A) := by
     rw [hcomp]
     change ((sheafFunctorToOverCompOverPostIso J K u V hu).hom.app
           ((J.overPullback (Type u) V).obj A)).left ≫
@@ -560,11 +562,11 @@ theorem shriek_overPullbackCompSheafPullbackOverPostIso_hom_app_comp_counit
             (((overPullbackCompSheafFunctorToOverIso (U := V) J).hom.app A).left) ≫
           (((toOverCompOverPostIso J K u V hu).inv.app A).left ≫
             fst ((u.sheafPullback (Type u) J K).obj A)
-              ((presheafToSheaf K (Type u)).obj (yoneda.obj (u.obj V))))) = _
+              ((CategoryTheory.presheafToSheaf K (Type u)).obj (CategoryTheory.yoneda.obj (u.obj V))))) = _
     exact (congrArg (fun z => ((sheafFunctorToOverCompOverPostIso J K u V hu).hom.app
       ((J.overPullback (Type u) V).obj A)).left ≫ z) hmid).trans hunder
-  exact (Iso.cancel_iso_hom_left ((sheafFunctorToOverForgetIso (U := u.obj V) K).app
-    (((Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V))).obj
+  exact (CategoryTheory.Iso.cancel_iso_hom_left ((sheafFunctorToOverForgetIso (U := u.obj V) K).app
+    (((CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V))).obj
       ((J.overPullback (Type u) V).obj A))) _ _).1 (hnat2.symm.trans hleft)
 
 /-- **Stacks 03CF's clause (b) is the Beck–Chevalley mate of its clause (d).**
@@ -579,13 +581,13 @@ This is what gives clause (b) computable components: every statement about the c
 be read off the unit and counit composite defining the mate. -/
 @[stacks 03CF "Clause (b) is the Beck-Chevalley mate of clause (d), which is what makes its
   components computable."]
-theorem overPullbackCompSheafPullbackOverPostIso_hom (hu : u.IsMorphismOfSites J K) :
+theorem overPullbackCompSheafPullbackOverPostIso_hom (hu : (Functor.IsMorphismOfSites u J K)) :
     (overPullbackCompSheafPullbackOverPostIso J K u V hu).hom =
       overPullbackCompSheafPullbackOverPostMate J K u V := by
-  refine NatTrans.ext (funext fun A => ?_)
-  refine (((Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V))
+  refine CategoryTheory.NatTrans.ext (funext fun A => ?_)
+  refine (((CategoryTheory.Over.forget (u.obj V)).sheafAdjunctionContinuous (Type u) (K.over (u.obj V))
     K).homEquiv _ ((u.sheafPullback (Type u) J K).obj A)).symm.injective ?_
-  rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit,
+  rw [CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_counit,
     shriek_overPullbackCompSheafPullbackOverPostIso_hom_app_comp_counit J K u V hu,
     overPullbackCompSheafPullbackOverPostMate_comp_counit]
 
@@ -598,34 +600,35 @@ This is the second of the two equations the mates correspondence attaches to cla
 first being `overPullbackCompSheafPullbackOverPostMate_comp_counit` — and it is the form in which
 the square of ringed topoi of Stacks 04J0 uses clause (b) on structure sheaves. -/
 theorem overPullbackCompSheafPullbackOverPostIso_hom_app_comp_counit
-    (hu : u.IsMorphismOfSites J K) (B : Sheaf K (Type u)) :
+    (hu : (Functor.IsMorphismOfSites u J K)) (B : CategoryTheory.Sheaf K (Type u)) :
     (overPullbackCompSheafPullbackOverPostIso J K u V hu).hom.app
           ((u.sheafPushforwardContinuous (Type u) J K).obj B) ≫
         (K.overPullback (Type u) (u.obj V)).map
           ((u.sheafAdjunctionContinuous (Type u) J K).counit.app B) =
-      ((Over.post (X := V) u).sheafAdjunctionContinuous (Type u) (J.over V)
+      ((CategoryTheory.Over.post (X := V) u).sheafAdjunctionContinuous (Type u) (J.over V)
           (K.over (u.obj V))).counit.app
         ((K.overPullback (Type u) (u.obj V)).obj B) := by
   -- Clause (d) is a strict identity, so the 2-cell it is the mate of has identity components.
-  have hid : ((Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V))).map
-        ((eqToHom (sheafPushforwardContinuous_overPost_eq J K u V (Type u)).symm).app B) =
+  have hid : ((CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V))).map
+        ((CategoryTheory.eqToHom (sheafPushforwardContinuous_overPost_eq J K u V (Type u)).symm).app B) =
       𝟙 _ :=
     CategoryTheory.Functor.map_id _ _
   rw [overPullbackCompSheafPullbackOverPostIso_hom J K u V hu]
   refine (CategoryTheory.mateEquiv_counit_symm (u.sheafAdjunctionContinuous (Type u) J K)
-      ((Over.post (X := V) u).sheafAdjunctionContinuous (Type u) (J.over V)
+      ((CategoryTheory.Over.post (X := V) u).sheafAdjunctionContinuous (Type u) (J.over V)
         (K.over (u.obj V)))
-      (eqToHom (sheafPushforwardContinuous_overPost_eq J K u V (Type u)).symm) B).symm.trans ?_
-  exact (congrArg (fun z => z ≫ ((Over.post (X := V) u).sheafAdjunctionContinuous (Type u)
+      (CategoryTheory.eqToHom (sheafPushforwardContinuous_overPost_eq J K u V (Type u)).symm) B).symm.trans ?_
+  exact (congrArg (fun z => z ≫ ((CategoryTheory.Over.post (X := V) u).sheafAdjunctionContinuous (Type u)
     (J.over V) (K.over (u.obj V))).counit.app
-      ((K.overPullback (Type u) (u.obj V)).obj B)) hid).trans (Category.id_comp _)
+      ((K.overPullback (Type u) (u.obj V)).obj B)) hid).trans (CategoryTheory.Category.id_comp _)
 
 /-- The mate of Stacks 03CF's clause (d) is an isomorphism: it is clause (b). -/
-theorem isIso_overPullbackCompSheafPullbackOverPostMate (hu : u.IsMorphismOfSites J K) :
-    IsIso (overPullbackCompSheafPullbackOverPostMate J K u V) :=
+theorem isIso_overPullbackCompSheafPullbackOverPostMate (hu : (Functor.IsMorphismOfSites u J K)) :
+    CategoryTheory.IsIso (overPullbackCompSheafPullbackOverPostMate J K u V) :=
   overPullbackCompSheafPullbackOverPostIso_hom J K u V hu ▸
-    inferInstanceAs (IsIso (overPullbackCompSheafPullbackOverPostIso J K u V hu).hom)
+    inferInstanceAs (CategoryTheory.IsIso (overPullbackCompSheafPullbackOverPostIso J K u V hu).hom)
 
 end
 
 end CategoryTheory.SliceTopos
+end Stacks

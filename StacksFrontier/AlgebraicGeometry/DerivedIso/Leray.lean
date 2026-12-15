@@ -104,8 +104,8 @@ theorem rightAcyclic_absoluteCechComplexPlus_X (f : X ⟶ S) (T : X.AffineOpenCo
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     [IsAffineHom (pullback.diagonal (terminal.from S))]
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) (n : ℤ) :
-    (Scheme.Modules.pushforward f).rightAcyclic
-      (((absoluteCechComplexPlus T).obj F).obj.X n) := by
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
+      (((absoluteCechComplexPlus T).obj F).obj.X n)) := by
   rcases Int.lt_or_le n 0 with hn | hn
   · refine Stacks.RightAcyclicProduct.rightAcyclic_of_isZero _ ?_
     refine HomologicalComplex.isZero_extend_X _ ComplexShape.embeddingUpNat n (fun m hm ↦ ?_)

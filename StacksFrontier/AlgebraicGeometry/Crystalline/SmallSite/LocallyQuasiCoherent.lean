@@ -90,10 +90,11 @@ The cohomology of `F_T` is `Hgroup`, the right derived functor of the sections o
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -155,7 +156,7 @@ of `𝒪_{X/S}`. -/
 theorem isQuasicoherentOnSite_moduleRestriction
     {F : SheafOfModules.{u} (structureSheaf S)} (hF : IsLocallyQuasiCoherent F)
     (A : CrystallineThickening S) :
-    (CrystallineThickening.moduleRestriction A F).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (CrystallineThickening.moduleRestriction A F)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictScalars_of_isIso
     (Thickening.ringRestrictionSheafStructureIso A.obj).inv _ (hF A).choose_spec
 
@@ -185,3 +186,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

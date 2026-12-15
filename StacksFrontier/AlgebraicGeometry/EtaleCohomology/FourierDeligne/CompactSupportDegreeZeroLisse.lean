@@ -55,7 +55,7 @@ theorem extensionByZero_section_eq_zero_of_isLocallyConstantWith
   obtain ⟨z, hzc, hzr⟩ : ∃ z, z ∈ closure (Set.range j) ∧ z ∉ Set.range j :=
     Set.not_subset.1 fun h => hj (closure_subset_iff_isClosed.1 h)
   let T : Y.Etale := Scheme.Etale.mk (𝟙 Y)
-  let P := (Scheme.Etale.smallEtaleCompose j).op.lan.obj G.obj
+  let P := (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan.obj G.obj
   have : Y.smallEtaleTopology.WEqualsLocallyBijective (ModuleCat.{u + 1} Λ) :=
     Stacks.ConstantSheaf.wEqualsLocallyBijective_moduleCat.{u, u + 1, u + 1, 0} _ Λ
   have hls : Presheaf.IsLocallySurjective.{u, u + 1, u + 1, u + 2, u + 1, u + 1}
@@ -76,7 +76,7 @@ theorem extensionByZero_section_eq_zero_of_isLocallyConstantWith
     rw [show yW.left ≫ W.hom = zbar from Over.w yW]
     exact Scheme.fromSpecResidueField_apply z _
   have hP : IsZero (P.obj (op W)) := by
-    have : IsEmpty (W ⟶ Scheme.Etale.smallEtaleSource j) := ⟨fun φ => hzr ⟨φ.left y, by
+    have : IsEmpty (W ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) := ⟨fun φ => hzr ⟨φ.left y, by
       rw [← hWz, ← MorphismProperty.Over.w φ]
       rfl⟩⟩
     refine IsZero.of_iso ?_ (extensionByZeroPresheafSectionIso j G.obj W).symm
@@ -124,7 +124,7 @@ not have closed image. -/
 theorem isZero_homology_zero_derivedLowerShriek_of_isLocallyConstantWith
     (Q : ModuleCat.{u + 1} Λ → Prop) (Ω : Type u) [Field Ω] [IsSepClosed Ω] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of Ω)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (j : CompactificationOf (Over.mk f)) [ConnectedSpace X]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) [ConnectedSpace X]
     (hj : ¬ IsClosed (Set.range j.immersion)) (G : EtaleModules.{u, 0} Λ X)
     (hG : Stacks.ConstantSheaf.IsLocallyConstantWith Λ X.smallEtaleTopology Q G) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ 0).obj

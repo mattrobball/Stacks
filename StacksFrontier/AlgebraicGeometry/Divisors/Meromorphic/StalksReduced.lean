@@ -44,11 +44,13 @@ algebra structure induced by the canonical map from the structure sheaf.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an affine open of any scheme, the sections of the *presheaf* of meromorphic functions
 form the total quotient ring of the ring of regular functions: the localization at all
@@ -56,7 +58,7 @@ nonzerodivisors. This is not part (5) of [Stacks, Tag 02OW], which is about the 
 sheafification `K_X`; that statement is
 `AlgebraicGeometry.isLocalization_totalQuotientSheaf_obj_of_isReduced`. -/
 theorem IsAffineOpen.isLocalization_totalQuotientPresheaf_obj
-    {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) :
+    {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : Algebra Γ(X, U)
         ((X.presheaf.totalQuotientPresheaf).obj (Opposite.op U)) :=
       (X.presheaf.toTotalQuotientPresheaf.app (Opposite.op U)).hom.toAlgebra
@@ -75,7 +77,7 @@ theorem IsAffineOpen.isLocalization_totalQuotientPresheaf_obj
 the germs of regular sections at every point are exactly the nonzerodivisors in its local
 ring. -/
 @[stacks 02OW "part (3)"]
-theorem regularSectionGerms_eq_nonZeroDivisors_of_isReduced (X : Scheme.{u}) [IsReduced X]
+theorem regularSectionGerms_eq_nonZeroDivisors_of_isReduced (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
     (⨆ (U : Opens X) (hx : x ∈ U),
@@ -90,7 +92,7 @@ theorem regularSectionGerms_eq_nonZeroDivisors_of_isReduced (X : Scheme.{u}) [Is
 the stalk of the presheaf of meromorphic functions at any point is the total quotient ring of
 the local ring there. -/
 @[stacks 02OW "part (4)"]
-theorem stalk_totalQuotientPresheaf_isFractionRing_of_isReduced (X : Scheme.{u}) [IsReduced X]
+theorem stalk_totalQuotientPresheaf_isFractionRing_of_isReduced (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
     letI : Algebra (X.presheaf.stalk x) (X.presheaf.totalQuotientPresheaf.stalk x) :=
@@ -101,3 +103,4 @@ theorem stalk_totalQuotientPresheaf_isFractionRing_of_isReduced (X : Scheme.{u})
     (weaklyAssociatedPointsOfScheme_eq_genericPoints X).subset hfinite x
 
 end AlgebraicGeometry
+end Stacks

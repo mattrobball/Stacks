@@ -83,6 +83,7 @@ integral over `R[T;T⁻¹]` by `gradedTwist_isIntegral`, hence integral over `R`
 
 @[expose] public section
 
+namespace Stacks
 universe u_1 u_2
 variable {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S] [Algebra R S]
 variable (ℛ : ℕ → AddSubgroup R) (𝒮 : ℕ → AddSubgroup S)
@@ -389,3 +390,4 @@ theorem isIntegralElem_of_unit_mul
       rw [hpow]
       ring
     rw [Finset.sum_congr rfl hkey, ← Finset.mul_sum, hpeval, mul_zero]
+end Stacks

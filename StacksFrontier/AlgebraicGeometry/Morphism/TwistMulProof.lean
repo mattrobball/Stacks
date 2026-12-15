@@ -91,7 +91,7 @@ exist for a general `ψ`. No such sibling is needed: see the implementation note
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 open Stacks.AlgebraicGeometry.ProjShared
 open Stacks.AlgebraicGeometry.ProjTwistChain
@@ -313,11 +313,11 @@ public theorem midMul (m n : ℤ) (U : S.affineOpens) :
   TwistMulLeg.mul_of_comparison_split_gen
     ((Stacks.PullbackTensorIso.pullbackTensorIso
       (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).toLRSHom.toShHom).app
-        (twistingSheaf (A.grading U.val) m, twistingSheaf (A.grading U.val) n))
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) m, ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) n))
     ((Stacks.PullbackTensorIso.pullbackTensorIso
       (mapDomain (A.grading U.val) (B.grading U.val)
         (ψ.sectionHom U.val)).ι.toLRSHom.toShHom).app
-        (twistingSheaf (B.grading U.val) m, twistingSheaf (B.grading U.val) n))
+        (ProjectiveSpectrum.Proj.twistingSheaf (B.grading U.val) m, ProjectiveSpectrum.Proj.twistingSheaf (B.grading U.val) n))
     (TwistMulLeg.pbMul_eq (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
       (twistMultiplicationMap (A.grading U.val) m n))
     (TwistMulLeg.pbMul_eq (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι

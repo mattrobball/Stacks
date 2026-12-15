@@ -37,15 +37,17 @@ made at the level of functors of points by `CategoryTheory.baseChangeShriekOfLif
 * [Stacks Project, Tag 08FE](https://stacks.math.columbia.edu/tag/08FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0G4W.** Let `f : X ⟶ Y` be a proper morphism of Noetherian schemes, let
 `V ⊆ Y` be open and let `U = f⁻¹(V)`, with `j : U ⟶ X`, `j' : V ⟶ Y` the open immersions and
@@ -63,12 +65,12 @@ constant with value `Rg_* K` by flat base change, so by the uniqueness of Delign
 (Stacks 0G2H) it represents `Rj'_! Rg_* K`; this identification is natural in `K`
 (`CategoryTheory.baseChangeShriekOfLifting`). -/
 @[stacks 0G4W]
-public def extensionByZeroProperBaseChangeIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
-    [IsNoetherian X] [IsNoetherian Y] (V : Y.Opens) :
+public def extensionByZeroProperBaseChangeIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (V : Y.Opens) :
     properPushforwardBoundedCoherent (f ∣_ V) ⋙ extensionByZeroOpenImmersion V.ι ≅
       extensionByZeroOpenImmersion (f ⁻¹ᵁ V).ι ⋙
-        ProSeq.map (properPushforwardBoundedCoherent f) :=
-  baseChangeShriekOfLifting (DeligneSystem.values (f ⁻¹ᵁ V).ι) (DeligneSystem.values V.ι)
+        CategoryTheory.ProSeq.map (properPushforwardBoundedCoherent f) :=
+  CategoryTheory.baseChangeShriekOfLifting (DeligneSystem.values (f ⁻¹ᵁ V).ι) (DeligneSystem.values V.ι)
     (properPushforwardBoundedCoherent f) (properPushforwardBoundedCoherent (f ∣_ V))
     (properPushforwardRestrictIso f V) fun K N =>
       (DeligneSystem.values V.ι).restrictionLifting_of_proIsoDeligne
@@ -77,3 +79,4 @@ public def extensionByZeroProperBaseChangeIso {X Y : Scheme.{u}} (f : X ⟶ Y) [
 end AlgebraicGeometry
 
 end
+end Stacks

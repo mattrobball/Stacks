@@ -101,7 +101,7 @@ end OpenBaseChange
 section Composition
 
 variable (Λ : Type w) [Ring Λ] {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-  (jg : CompactificationOf (Over.mk g)) (jX : CompactificationOf (Over.mk (f ≫ jg.immersion)))
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)))
 
 /-- **`R(g ∘ f)_! ≅ Rg_! ∘ Rf_!` for the compactifications of the proof of [Stacks, Tag 0F7J]**,
 on `D⁺_tors(X_étale, Λ)`, from the open immersion case `β` of [Stacks, Tag 0F7B]:
@@ -110,28 +110,28 @@ cohomology by `j_!`. The chain is
 `R(ḡ ∘ f̄)_* (j' ∘ j)_! ≅ Rḡ_* Rf̄_* j'_! j_! ≅ Rḡ_* i_! Rf'_* j_!`, the first isomorphism being
 the composition of direct images and of extensions by zero. -/
 def derivedLowerShriekCompOverIsoOfBaseChangeUniv
-    (β : (isTorsionPlus.{u, w} Λ (CompactificationOf.restrictBase jg jX).space).ι ⋙
-        (etaleModuleDerivedExtensionByZero.{u, w} Λ (CompactificationOf.restrictBaseι jg jX) ⋙
+    (β : (isTorsionPlus.{u, w} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).space).ι ⋙
+        (etaleModuleDerivedExtensionByZero.{u, w} Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) ⋙
           etaleModuleDerivedDirectImage.{u, w} Λ jX.toBase) ≅
-      (isTorsionPlus.{u, w} Λ (CompactificationOf.restrictBase jg jX).space).ι ⋙
-        (etaleModuleDerivedDirectImage.{u, w} Λ (CompactificationOf.restrictBase jg jX).toBase ⋙
+      (isTorsionPlus.{u, w} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).space).ι ⋙
+        (etaleModuleDerivedDirectImage.{u, w} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase ⋙
           etaleModuleDerivedExtensionByZero.{u, w} Λ jg.immersion))
     (hj : ∀ K, isTorsionPlus.{u, w} Λ X K →
-      isTorsionPlus.{u, w} Λ (CompactificationOf.restrictBase jg jX).space
+      isTorsionPlus.{u, w} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).space
         ((etaleModuleDerivedExtensionByZero.{u, w} Λ
-          (CompactificationOf.restrictBase jg jX).immersion).obj K)) :
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion).obj K)) :
     (isTorsionPlus.{u, w} Λ X).ι ⋙
-        derivedLowerShriek.{u, w} (f ≫ g) (CompactificationOf.compOver jg jX) Λ ≅
+        derivedLowerShriek.{u, w} (f ≫ g) (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ ≅
       (isTorsionPlus.{u, w} Λ X).ι ⋙
-        derivedLowerShriek.{u, w} f (CompactificationOf.restrictBase jg jX) Λ ⋙
+        derivedLowerShriek.{u, w} f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) Λ ⋙
           derivedLowerShriek.{u, w} g jg Λ := by
-  let a := (CompactificationOf.restrictBase jg jX).immersion
-  let b := CompactificationOf.restrictBaseι jg jX
+  let a := (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+  let b := AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX
   -- `(b ∘ a)_! ≅ b_! ∘ a_!` and `R(ḡ ∘ f̄)_* ≅ Rḡ_* ∘ Rf̄_*`
   let e₁ : etaleModuleDerivedExtensionByZero.{u, w} Λ (a ≫ b) ≅
       etaleModuleDerivedExtensionByZero.{u, w} Λ a ⋙
         etaleModuleDerivedExtensionByZero.{u, w} Λ b :=
-    (Functor.rightDerivedFunctorPlusCompIsoOfExact
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact
       (etaleModuleExtensionByZero.{u, w} Λ a) (etaleModuleExtensionByZero.{u, w} Λ b)
       (etaleModuleExtensionByZero.{u, w} Λ (a ≫ b))
       (etaleModuleExtensionByZeroCompIso.{u, w} Λ a b).symm).symm
@@ -139,21 +139,21 @@ def derivedLowerShriekCompOverIsoOfBaseChangeUniv
     (jX.toBase ≫ jg.toBase) rfl
   -- `j_!` carries `D⁺_tors(X)` into `D⁺_tors(U)`
   let L := ObjectProperty.lift
-    (isTorsionPlus.{u, w} Λ (CompactificationOf.restrictBase jg jX).space)
+    (isTorsionPlus.{u, w} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).space)
     ((isTorsionPlus.{u, w} Λ X).ι ⋙ etaleModuleDerivedExtensionByZero.{u, w} Λ a)
     (fun K => hj K.obj K.property)
-  let eL : L ⋙ (isTorsionPlus.{u, w} Λ (CompactificationOf.restrictBase jg jX).space).ι ≅
+  let eL : L ⋙ (isTorsionPlus.{u, w} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).space).ι ≅
       (isTorsionPlus.{u, w} Λ X).ι ⋙ etaleModuleDerivedExtensionByZero.{u, w} Λ a :=
     ObjectProperty.liftCompιIso _ _ _
   let ιX := (isTorsionPlus.{u, w} Λ X).ι
-  let ιU := (isTorsionPlus.{u, w} Λ (CompactificationOf.restrictBase jg jX).space).ι
+  let ιU := (isTorsionPlus.{u, w} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).space).ι
   let Ra := etaleModuleDerivedExtensionByZero.{u, w} Λ a
   let Rb := etaleModuleDerivedExtensionByZero.{u, w} Λ b
   let Rfb := etaleModuleDerivedDirectImage.{u, w} Λ jX.toBase
   let Rgb := etaleModuleDerivedDirectImage.{u, w} Λ jg.toBase
-  let Rf' := etaleModuleDerivedDirectImage.{u, w} Λ (CompactificationOf.restrictBase jg jX).toBase
+  let Rf' := etaleModuleDerivedDirectImage.{u, w} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase
   let Ri := etaleModuleDerivedExtensionByZero.{u, w} Λ jg.immersion
-  let s₁ : ιX ⋙ derivedLowerShriek.{u, w} (f ≫ g) (CompactificationOf.compOver jg jX) Λ ≅
+  let s₁ : ιX ⋙ derivedLowerShriek.{u, w} (f ≫ g) (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ ≅
       (ιX ⋙ Ra) ⋙ ((Rb ⋙ Rfb) ⋙ Rgb) :=
     Functor.isoWhiskerLeft ιX (Functor.isoWhiskerRight e₁ _ ≪≫ Functor.isoWhiskerLeft _ e₂)
   let s₂ : (ιX ⋙ Ra) ⋙ ((Rb ⋙ Rfb) ⋙ Rgb) ≅ (L ⋙ ιU) ⋙ ((Rb ⋙ Rfb) ⋙ Rgb) :=
@@ -171,13 +171,13 @@ immersion case of [Stacks, Tag 0F7B]
 (`Stacks.EtaleCohomology.etaleModuleDerivedExtensionByZeroDirectImageIsoOfIsProperUniv`). -/
 def derivedLowerShriekCompOverIsoUniv :
     (isTorsionPlus.{u, w} Λ X).ι ⋙
-        derivedLowerShriek.{u, w} (f ≫ g) (CompactificationOf.compOver jg jX) Λ ≅
+        derivedLowerShriek.{u, w} (f ≫ g) (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ ≅
       (isTorsionPlus.{u, w} Λ X).ι ⋙
-        derivedLowerShriek.{u, w} f (CompactificationOf.restrictBase jg jX) Λ ⋙
+        derivedLowerShriek.{u, w} f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) Λ ⋙
           derivedLowerShriek.{u, w} g jg Λ :=
   derivedLowerShriekCompOverIsoOfBaseChangeUniv Λ jg jX
     (etaleModuleDerivedExtensionByZeroDirectImageIsoOfIsProperUniv Λ jX.toBase jg.immersion
-      (CompactificationOf.restrictBaseι jg jX) (CompactificationOf.restrictBase jg jX).toBase
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase
       (IsPullback.of_hasPullback jX.toBase jg.immersion))
     (fun K hK => isTorsionPlus_etaleModuleDerivedExtensionByZero_obj_univ Λ _ K hK)
 
@@ -202,18 +202,18 @@ compactifications by [Stacks, Tag 0F7I]
 def derivedLowerShriekCompIsoUniv [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] [CompactSpace Z] [QuasiSeparatedSpace Z] [IsSeparated f]
     [LocallyOfFiniteType f] [IsSeparated g] [LocallyOfFiniteType g]
-    (jf : CompactificationOf (Over.mk f)) (jg : CompactificationOf (Over.mk g))
-    (j : CompactificationOf (Over.mk (f ≫ g))) :
+    (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) :
     (isTorsionPlus.{u, w} Λ X).ι ⋙ derivedLowerShriek.{u, w} (f ≫ g) j Λ ≅
       (isTorsionPlus.{u, w} Λ X).ι ⋙ derivedLowerShriek.{u, w} f jf Λ ⋙
         derivedLowerShriek.{u, w} g jg Λ :=
   haveI : QuasiCompact f := quasiCompact_of_compactSpace f
   haveI : QuasiCompact (f ≫ g) := quasiCompact_of_compactSpace _
   let jX := (nonempty_compactificationOf_comp_immersion f g jg).some
-  derivedLowerShriekCompactificationIsoUniv (f ≫ g) j (CompactificationOf.compOver jg jX) Λ ≪≫
+  derivedLowerShriekCompactificationIsoUniv (f ≫ g) j (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ ≪≫
     derivedLowerShriekCompOverIsoUniv Λ jg jX ≪≫
     Functor.isoWhiskerRight
-      (derivedLowerShriekCompactificationIsoUniv f (CompactificationOf.restrictBase jg jX) jf Λ)
+      (derivedLowerShriekCompactificationIsoUniv f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) jf Λ)
       (derivedLowerShriek.{u, w} g jg Λ)
 
 end CompositionIso

@@ -20,18 +20,20 @@ of Stacks 0E1J into `AlgebraicGeometry.CurveFamily.HasFiniteLocallyFreeFirstHigh
   part (2) of Stacks 0E1J from its covering-family form.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The identity chart of a represented presheaf is a final object of its small étale site.**
 A chart of `yoneda.obj U` is a morphism to `yoneda.obj U`, so it has exactly one morphism to the
 identity chart. -/
-noncomputable def Space.isTerminal_selfChart (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def Space.isTerminal_selfChart (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (U : BigFppfOver B S hS) :
     IsTerminal (Space.selfChart B S hS U) :=
   IsTerminal.isTerminalOfObj (ObjectProperty.ι _) _ CostructuredArrow.mkIdTerminal
@@ -43,7 +45,7 @@ on the small étale site of the base in the covering-family sense of Stacks 03DL
 finite locally free in the sense of Stacks 01C6(2). -/
 theorem CurveFamily.hasFiniteLocallyFreeFirstHigherDirectImage_of_isFiniteLocallyFreeOnSite
     (X : CurveFamily B hZ)
-    (h : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite (X.firstDirectImage B hZ)) :
+    (h : SheafOfModules.IsFiniteLocallyFreeOnSite (X.firstDirectImage B hZ)) :
     X.HasFiniteLocallyFreeFirstHigherDirectImage :=
   have hsh : ∀ Y : (Space.smallEtaleRingedSite B integerBase hZ (schemeSpace X.base).obj
         (schemeSpace X.base).property).C,
@@ -66,3 +68,4 @@ theorem CurveFamily.hasFiniteLocallyFreeFirstHigherDirectImage_of_isFiniteLocall
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -79,7 +79,7 @@ is the same device as in `StacksDraft.Ch20.Sec27Pullback.Tag06YJ`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedPullback.Composition
 

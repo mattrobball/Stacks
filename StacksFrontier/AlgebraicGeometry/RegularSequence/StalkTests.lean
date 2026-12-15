@@ -120,20 +120,20 @@ This is `Stacks.RegularSequence.exists_stalkRingEquiv_quotient` at the construct
 local surjectivity and kernel hypotheses are the Tag 0639 datum's own fields, the kernel one
 through `AlgebraicGeometry.RegularSequenceMultiplicationData.mem_precedingIdeal_iff`. -/
 theorem exists_regularSequenceMultiplication_stalkRingEquiv (i : Fin r) (x : X) :
-    ∃ e : (regularSequenceMultiplication X f i).quotientSheaf.presheaf.stalk x
+    ∃ e : (AlgebraicGeometry.regularSequenceMultiplication X f i).quotientSheaf.presheaf.stalk x
         ≃+* (X.presheaf.stalk x ⧸ precedingGermIdeal X f i x),
       ∀ (U : Opens X) (hx : x ∈ U) (s : X.presheaf.obj (op U)),
-        e ((regularSequenceMultiplication X f i).quotientSheaf.presheaf.germ U x hx
-            ((regularSequenceMultiplication X f i).quotientMap U s)) =
+        e ((AlgebraicGeometry.regularSequenceMultiplication X f i).quotientSheaf.presheaf.germ U x hx
+            ((AlgebraicGeometry.regularSequenceMultiplication X f i).quotientMap U s)) =
           Ideal.Quotient.mk (precedingGermIdeal X f i x) (X.presheaf.germ U x hx s) :=
   exists_stalkRingEquiv_quotient X f
-    (regularSequenceMultiplication X f i).quotientSheaf
-    (regularSequenceMultiplication X f i).quotientMap
-    (regularSequenceMultiplication X f i).quotientMap_naturality i
+    (AlgebraicGeometry.regularSequenceMultiplication X f i).quotientSheaf
+    (AlgebraicGeometry.regularSequenceMultiplication X f i).quotientMap
+    (AlgebraicGeometry.regularSequenceMultiplication X f i).quotientMap_naturality i
     (fun U s y hy =>
-      (regularSequenceMultiplication X f i).quotientMap_locallySurjective U s y hy)
-    (fun U s => ((regularSequenceMultiplication X f i).quotientMap_eq_zero_iff U s).trans
-      ((regularSequenceMultiplication X f i).mem_precedingIdeal_iff U s))
+      (AlgebraicGeometry.regularSequenceMultiplication X f i).quotientMap_locallySurjective U s y hy)
+    (fun U s => ((AlgebraicGeometry.regularSequenceMultiplication X f i).quotientMap_eq_zero_iff U s).trans
+      ((AlgebraicGeometry.regularSequenceMultiplication X f i).mem_precedingIdeal_iff U s))
     x
 
 /-- **The stalk of the Tag 0639 multiplication endomorphism.** Under any isomorphism of the kind
@@ -145,24 +145,24 @@ This is `Stacks.RegularSequence.germ_mul_eq_germSequence_mul` at the constructed
 only property of the endomorphism used is the Tag 0639 datum's field
 `multiplication_quotientMap`. -/
 theorem regularSequenceMultiplication_stalk (i : Fin r) (x : X)
-    (e : (regularSequenceMultiplication X f i).quotientSheaf.presheaf.stalk x
+    (e : (AlgebraicGeometry.regularSequenceMultiplication X f i).quotientSheaf.presheaf.stalk x
       ≃+* (X.presheaf.stalk x ⧸ precedingGermIdeal X f i x))
     (he : ∀ (U : Opens X) (hx : x ∈ U) (s : X.presheaf.obj (op U)),
-      e ((regularSequenceMultiplication X f i).quotientSheaf.presheaf.germ U x hx
-          ((regularSequenceMultiplication X f i).quotientMap U s)) =
+      e ((AlgebraicGeometry.regularSequenceMultiplication X f i).quotientSheaf.presheaf.germ U x hx
+          ((AlgebraicGeometry.regularSequenceMultiplication X f i).quotientMap U s)) =
         Ideal.Quotient.mk (precedingGermIdeal X f i x) (X.presheaf.germ U x hx s))
     (U : Opens X) (hx : x ∈ U) (s : X.presheaf.obj (op U)) :
-    e ((regularSequenceMultiplication X f i).quotientSheaf.presheaf.germ U x hx
-        (((regularSequenceMultiplication X f i).multiplication.app (op U))
-          ((regularSequenceMultiplication X f i).quotientMap U s))) =
+    e ((AlgebraicGeometry.regularSequenceMultiplication X f i).quotientSheaf.presheaf.germ U x hx
+        (((AlgebraicGeometry.regularSequenceMultiplication X f i).multiplication.app (op U))
+          ((AlgebraicGeometry.regularSequenceMultiplication X f i).quotientMap U s))) =
       Ideal.Quotient.mk (precedingGermIdeal X f i x) (germSequence X f x i) *
-        e ((regularSequenceMultiplication X f i).quotientSheaf.presheaf.germ U x hx
-          ((regularSequenceMultiplication X f i).quotientMap U s)) :=
+        e ((AlgebraicGeometry.regularSequenceMultiplication X f i).quotientSheaf.presheaf.germ U x hx
+          ((AlgebraicGeometry.regularSequenceMultiplication X f i).quotientMap U s)) :=
   germ_mul_eq_germSequence_mul X f
-    (regularSequenceMultiplication X f i).quotientSheaf
-    (regularSequenceMultiplication X f i).quotientMap i
-    (fun U t => (regularSequenceMultiplication X f i).multiplication.app (op U) t)
-    (regularSequenceMultiplication X f i).multiplication_quotientMap e he U hx s
+    (AlgebraicGeometry.regularSequenceMultiplication X f i).quotientSheaf
+    (AlgebraicGeometry.regularSequenceMultiplication X f i).quotientMap i
+    (fun U t => (AlgebraicGeometry.regularSequenceMultiplication X f i).multiplication.app (op U) t)
+    (AlgebraicGeometry.regularSequenceMultiplication X f i).multiplication_quotientMap e he U hx s
 
 end Quotient
 
@@ -212,7 +212,7 @@ noncomputable def koszulAlgebras (Osharp : Sheaf (Opens.grothendieckTopology ↥
 namespace KoszulChainData
 
 variable {φ : koszulFreeSheaf Osharp r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **The stalk comparison for the Koszul complex of a sequence of global sections, at the
 constructed algebra bundle.** This is
@@ -224,7 +224,7 @@ theorem exists_stalkChainIso_algebras
     (K : KoszulChainData.{u, u, u} (koszulAlgebras Osharp r) φ)
     (f : Fin r → ↑(Osharp.obj.obj (op (⊤ : Opens ↥X))))
     (hφ : ∀ k : Fin r,
-      ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
+      ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
         (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k) (x : ↥X) :
     ∃ e : (((stalkAbFunctor Osharp x).mapHomologicalComplex (ComplexShape.down ℤ)).obj
           K.chain) ≅

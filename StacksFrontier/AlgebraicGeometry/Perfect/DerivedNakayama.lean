@@ -47,9 +47,10 @@ pseudo-coherent object over a local ring with vanishing derived fibre is zero
 * [Stacks Project, Tag 0BDI](https://stacks.math.columbia.edu/tag/0BDI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 universe u
@@ -116,8 +117,9 @@ theorem isZero_of_isZero_totalDerivedExtensionScalars_of_isLocalHom {R S : Type 
 end StacksDraft.Perfect
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **An object of `D(𝒪_X)` is zero as soon as all its derived stalks are.** -/
 theorem isZero_of_forall_isZero_derivedStalkFunctor (F : DerivedCategory X.Modules)
@@ -126,7 +128,7 @@ theorem isZero_of_forall_isZero_derivedStalkFunctor (F : DerivedCategory X.Modul
   intro n
   refine isZero_of_forall_modulesStalk _ fun x ↦ ?_
   exact (Functor.map_isZero _ (h x)).of_iso
-    (((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).mapDerivedCategoryHomologyIso n).app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor X x) n)).app
       F).symm
 
 /-- **The derived stalk of a perfect object is pseudo-coherent** over the local ring. -/
@@ -146,23 +148,23 @@ theorem isZero_derivedStalkFunctor_obj_of_isZero_derivedPullback (F : DerivedCat
   set f := X.fromSpecResidueField x
   set pt := IsLocalRing.closedPoint (X.residueField x)
   have hpt : f.base pt = x := X.fromSpecResidueField_apply x pt
-  have : (Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec (X.residueField x)) pt).Additive :=
-    modulesStalkFunctor_additive (X := Spec (X.residueField x)) pt
+  have : (Stacks.ModuleSkyscraper.modulesStalkFunctor (AlgebraicGeometry.Spec (X.residueField x)) pt).Additive :=
+    modulesStalkFunctor_additive (X := AlgebraicGeometry.Spec (X.residueField x)) pt
   have : PreservesFiniteLimits
-      (Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec (X.residueField x)) pt) :=
-    modulesStalkFunctor_preservesFiniteLimits (X := Spec (X.residueField x)) pt
+      (Stacks.ModuleSkyscraper.modulesStalkFunctor (AlgebraicGeometry.Spec (X.residueField x)) pt) :=
+    modulesStalkFunctor_preservesFiniteLimits (X := AlgebraicGeometry.Spec (X.residueField x)) pt
   have : PreservesFiniteColimits
-      (Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec (X.residueField x)) pt) :=
-    have := modulesStalkFunctor_preservesColimits (X := Spec (X.residueField x)) pt
+      (Stacks.ModuleSkyscraper.modulesStalkFunctor (AlgebraicGeometry.Spec (X.residueField x)) pt) :=
+    have := modulesStalkFunctor_preservesColimits (X := AlgebraicGeometry.Spec (X.residueField x)) pt
     PreservesColimitsOfSize.preservesFiniteColimits _
-  have : IsLocalRing ((Spec (X.residueField x)).presheaf.stalk pt) :=
-    (Spec (X.residueField x)).toLocallyRingedSpace.isLocalRing pt
+  have : IsLocalRing ((AlgebraicGeometry.Spec (X.residueField x)).presheaf.stalk pt) :=
+    (AlgebraicGeometry.Spec (X.residueField x)).toLocallyRingedSpace.isLocalRing pt
   have : IsLocalHom (f.stalkMap pt).hom := f.prop pt
   have h₀ : IsZero ((derivedStalkFunctor pt).obj
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         f.toLRSHom.toShHom).obj F)) :=
     Functor.map_isZero
-      (Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec (X.residueField x))
+      (Stacks.ModuleSkyscraper.modulesStalkFunctor (AlgebraicGeometry.Spec (X.residueField x))
         pt).mapDerivedCategory h
   have h₁ := h₀.of_iso ((derivedPullbackStalkIso f pt).app F).symm
   have key : IsZero ((derivedStalkFunctor (f.base pt)).obj F) :=
@@ -183,3 +185,4 @@ theorem isZero_of_forall_isZero_derivedPullback_fromSpecResidueField
 end AlgebraicGeometry
 
 end
+end Stacks

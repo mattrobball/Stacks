@@ -75,13 +75,15 @@ of its assertions, and the tag sits on the four clauses in
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
   {e : projectiveLineProj k ≅ D.subscheme}
 
 namespace ExceptionalMonomialData
@@ -132,7 +134,7 @@ The effective Cartier instance is redundant — it is `hE.1` — but `hgen` ment
 `gradedSectionsDegreeOneProducts`, which needs it to be stated at all. -/
 public def ofGradedSectionsDegreeOneGeneration
     [Stacks.Divisors.IsEffectiveCartierDivisor D] (hE : IsExceptionalCurveOfFirstKind D k e)
-    (hgen : ∀ (p : ℕ) (x : Γ((Scheme.Modules.pullback D.subschemeι).obj
+    (hgen : ∀ (p : ℕ) (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj
         (Stacks.Divisors.negativeTwist (D ^ (p + 1 + 1))), (⊤ : D.subscheme.Opens))),
       x ∈ AddSubgroup.closure (gradedSectionsDegreeOneProducts D p)) :
     ExceptionalMonomialData D :=
@@ -144,3 +146,4 @@ end ExceptionalMonomialData
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

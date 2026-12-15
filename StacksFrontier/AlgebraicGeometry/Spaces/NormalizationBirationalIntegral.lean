@@ -40,17 +40,19 @@ the irreducible space `|F|`), is irreducible.
 * [Stacks Project, Tag 0AD4](https://stacks.math.columbia.edu/tag/0AD4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Compatible charts along a morphism.** Given a morphism `f : F ⟶ G`, a chart `c` of `F` at
 `x` and a chart `d` of `G` at the image of `x`, there is a chart `c'` of `F` at `x` refining `c`
@@ -108,7 +110,7 @@ reduced local ring of dimension zero is a field. -/
 theorem isField_genericChart_localRing_of_isReduced
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hred : HasEtaleLocalProperty B S hS F
-      (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z))
+      (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z))
     (x : points B S hS F) (hx : localRingDimension B S hS x = 0) (c : GenericChart B S hS x) :
     IsField (c.localRing B S hS) := by
   let T := BigFppfOver.toScheme B S hS
@@ -116,7 +118,7 @@ theorem isField_genericChart_localRing_of_isReduced
   have heta := presheaf_etale_of_isOpenImmersion B S hS c.isOpen
   have hredU : _root_.AlgebraicGeometry.IsReduced (T.obj c.U) :=
     (exists_atlas_iff_forall_etale B S hS F
-      (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) hF).mp hred c.U
+      (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) hF).mp hred c.U
       c.immersion heta
   have hchart : ChartPoint B S hS c.U c.immersion t x := ⟨c.point, rfl, c.mapsTo⟩
   have hdim : ringKrullDim (c.localRing B S hS) = 0 :=
@@ -190,7 +192,7 @@ theorem IsBirational.comp {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     rw [← Category.assoc, hk₁, Category.assoc, hk₂, ← Category.assoc, ← Functor.map_comp]
   have hkp : T.map (k₁ ≫ k₂) (schemePoint B S hS c.U c.point) =
       schemePoint B S hS e.U e.point := by
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, hk₁p, hk₂p]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hk₁p, hk₂p]
   have h₁ := hf.isIso_stalkMap_of_compatible hx rfl c d k₁ hk₁ hk₁p
   have h₂ := hg.isIso_stalkMap_of_compatible hy (by rw [hcomp, Function.comp_apply]) d e k₂
     hk₂ hk₂p
@@ -203,7 +205,7 @@ theorem IsBirational.comp {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     have key : ∀ φ, φ = T.map k₁ ≫ T.map k₂ →
         IsIso (φ.stalkMap (schemePoint B S hS c.U c.point)) := by
       rintro φ rfl
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₂' h₁
     exact key _ (Functor.map_comp T k₁ k₂)
   have he := (exists_genericLocalRingMap B S hS hX hZ
@@ -222,7 +224,7 @@ irreducible components is birational.** -/
 theorem isBirational_hom (D : NormalizationData B S hS F) (hF : IsAlgebraicSpace B S hS F)
     (hdec : IsDecentSpace B S hS F)
     (hred : HasEtaleLocalProperty B S hS F
-      (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z))
+      (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z))
     (hfinite : (irreducibleComponents (points B S hS F)).Finite) :
     IsBirational B S hS D.isAlgebraicSpace hF (D.isDecentSpace hF hdec) hdec
       (D.finite_irreducibleComponents hF hdec hfinite) hfinite D.hom := by
@@ -298,3 +300,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,7 +61,7 @@ Noetherian base, where the statement is
 and `ℓ = 0` on `S`). -/
 @[stacks 0GKV, sga "4 XIV 1.11" "partial"]
 theorem isConstructibleEtaleModule_rightDerivedConstantUnit_of_isProper_of_smooth
-    (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
     [GeometricallyConnected f] (hdim : ∀ s : S.obj, topologicalKrullDim (f.fiber s) ≤ 1)
     (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ) :
     IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)) :=

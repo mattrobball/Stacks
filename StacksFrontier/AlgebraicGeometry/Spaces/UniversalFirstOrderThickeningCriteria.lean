@@ -54,16 +54,18 @@ scheme, which exhibits `T'` as the coequalizer of `U ×_{T'} U ⇉ U` in fppf sh
 * [Stacks Project, Tag 04CO](https://stacks.math.columbia.edu/tag/04CO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Inverse images of thickenings along an étale morphism -/
 
@@ -97,10 +99,10 @@ theorem eq_of_comp_eq_of_surjectiveEtale
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     {V : BigFppfOver B S hS} (φ : yoneda.obj V ⟶ F)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     {w₁ w₂ : F ⟶ G} (hw : φ ≫ w₁ = φ ≫ w₂) : w₁ = w₂ := by
   have hrep : yoneda.relativelyRepresentable φ := hetale.1
@@ -120,14 +122,14 @@ theorem eq_of_comp_eq_of_surjectiveEtale
 theorem isStableUnderComposition_presheaf_surjective :
     MorphismProperty.IsStableUnderComposition
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
   have : MorphismProperty.IsStableUnderComposition
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     (inferInstance : MorphismProperty.IsMultiplicative
-      (@Surjective.{u} : MorphismProperty Scheme.{u})).toIsStableUnderComposition
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).toIsStableUnderComposition
   have : MorphismProperty.IsStableUnderComposition
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   MorphismProperty.relative_isStableUnderComposition _
@@ -193,10 +195,10 @@ private theorem comp_eq_comp_of_representableLifting
     {U R : BigFppfOver B S hS} (f : yoneda.obj U ⟶ T'.obj) (s t : R ⟶ U)
     (hpb : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hsEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map s))
     (hfEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) {l : yoneda.obj U ⟶ Z'.obj}
     (hl₁ : (T.preimage f).ι ≫ l = (T.fromPreimage f ≫ a) ≫ Z.ι)
     (hl₂ : l ≫ p.hom = f ≫ b) :
@@ -263,11 +265,11 @@ private theorem exists_lift_of_representableLifting
       ∃ (R : BigFppfOver B S hS) (s t : R ⟶ U),
         IsPullback (yoneda.map s) (yoneda.map t) f f ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) (yoneda.map s) :=
     ⟨hrep.pullback f, hrep.snd f, hrep.fst' f, (hrep.isPullback' f).flip,
       (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (hrep.snd f)).2
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hrep.snd f)).2
         (hetale.2 f (hrep.fst f) (hrep.snd f) (hrep.isPullback f))⟩
   obtain ⟨l, ⟨hl₁, hl₂⟩, -⟩ := exists_lift_along_etale B S hS h T hT a b comm f hfEtale
   have hcompat := comp_eq_comp_of_representableLifting B S hS h T hT a b comm f s t hpb
@@ -295,15 +297,15 @@ private theorem exists_lift_of_representableLifting
         AlgebraicSpaces B S hS) ⟶ T') hfEtale hT
     obtain ⟨V, e, heSurj, heEtale⟩ := hTU.1.1.1.exists_atlas
     have hqSurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) (T.fromPreimage f) :=
       (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-        (Subfunctor.isPullback_preimage f T).flip hsurj
+        (CategoryTheory.Subfunctor.isPullback_preimage f T).flip hsurj
     have hqEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) (T.fromPreimage f) :=
       (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-        (Subfunctor.isPullback_preimage f T).flip hetale
+        (CategoryTheory.Subfunctor.isPullback_preimage f T).flip hetale
     have hcompS := isStableUnderComposition_presheaf_surjective B S hS
     have hcompE := (isMultiplicative_presheaf_etale B S hS).toIsStableUnderComposition
     refine eq_of_comp_eq_of_surjectiveEtale B S hS hT.1.1.1 Z'.property.isSheaf
@@ -374,3 +376,4 @@ end Criterion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

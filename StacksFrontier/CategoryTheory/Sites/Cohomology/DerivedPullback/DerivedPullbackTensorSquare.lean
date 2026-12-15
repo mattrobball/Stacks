@@ -54,7 +54,7 @@ open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 open scoped CategoryTheory.Prod
 
 /-- The algebra of `derivedPullback_map_derivedPullbackTensorIso_comp_model`, over variables. -/
-theorem _root_.CategoryTheory.tensor_comp_model_aux {𝒜 𝒞 : Type*} [Category 𝒜] [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.tensor_comp_model_aux {𝒜 𝒞 : Type*} [Category 𝒜] [Category 𝒞]
     (La : 𝒜 ⥤ 𝒞) {S₀ A₁ A₂ A₃ A₄ A₅ : 𝒜} {O₂ V₁ W₁ W₂ V₂ W₀ : 𝒞}
     (x₁ : S₀ ⟶ A₁) (x₂ : A₁ ⟶ A₂) (x₃ : A₂ ⟶ A₃) (x₄ : A₃ ⟶ A₄) (x₄' : A₄ ⟶ A₃) (x₅ : A₄ ⟶ A₅)
     (t : La.obj A₅ ⟶ O₂) (t' : La.obj A₄ ⟶ V₁) (k : V₁ ⟶ O₂) (c₂ : La.obj A₃ ⟶ W₁)
@@ -71,7 +71,7 @@ theorem _root_.CategoryTheory.tensor_comp_model_aux {𝒜 𝒞 : Type*} [Categor
 
 /-- Reassociation of a composite of five morphisms, in the shape the model description of the
 comparison of Stacks 07A4 is built in. -/
-theorem _root_.CategoryTheory.assoc_model_aux {𝒞 : Type*} [Category 𝒞] {A₀ A₁ A₂ A₃ A₄ A₅ : 𝒞}
+theorem _root_.Stacks.CategoryTheory.assoc_model_aux {𝒞 : Type*} [Category 𝒞] {A₀ A₁ A₂ A₃ A₄ A₅ : 𝒞}
     (a : A₀ ⟶ A₁) (b : A₁ ⟶ A₂) (c : A₂ ⟶ A₃) (d : A₃ ⟶ A₄) (e : A₄ ⟶ A₅) :
     (a ≫ b) ≫ ((c ≫ d) ≫ e) = a ≫ b ≫ c ≫ d ≫ e := by
   simp only [Category.assoc]
@@ -276,7 +276,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -291,11 +291,11 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)]
-  {f : RingedToposHom X Y} {g : RingedToposHom Y' Y} {f' : RingedToposHom X' Y'}
-  {g' : RingedToposHom X' X} (s : TwoIso (g.comp f') (f.comp g'))
+  {f : Stacks.AlgebraicGeometry.RingedToposHom X Y} {g : Stacks.AlgebraicGeometry.RingedToposHom Y' Y} {f' : Stacks.AlgebraicGeometry.RingedToposHom X' Y'}
+  {g' : Stacks.AlgebraicGeometry.RingedToposHom X' X} (s : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
 
 /-- The algebra behind `derivedPullbackSquareIso_hom_app_flatPullbackIso`, over variables. -/
-theorem _root_.CategoryTheory.square_flat_aux {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜] [Category ℬ]
+theorem _root_.Stacks.CategoryTheory.square_flat_aux {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜] [Category ℬ]
     [Category 𝒞] [Category 𝒟] (Lg : 𝒜 ⥤ ℬ) (Lf' : ℬ ⥤ 𝒟) (Lf : 𝒜 ⥤ 𝒞) (Lg' : 𝒞 ⥤ 𝒟)
     (S : Lg ⋙ Lf' ⟶ Lf ⋙ Lg') {QP H : 𝒜} (a : QP ⟶ H)
     {Hf Qf : 𝒞} (cf : Lf.obj H ⟶ Hf) (qf : Hf ≅ Qf)
@@ -318,7 +318,7 @@ theorem _root_.CategoryTheory.square_flat_aux {𝒜 ℬ 𝒞 𝒟 : Type*} [Cate
   rw [← reassoc_of% hnat, reassoc_of% hS, hq]
 
 /-- The algebra of `tensorComparison_square_model`, over variables. -/
-theorem _root_.CategoryTheory.tensor_square_model_aux {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.tensor_square_model_aux {𝒞 : Type*} [Category 𝒞]
     {S₀ O₁ T₁ T U₁ U₂ U₃ U₄ U₅ V R₀ R₁ R₂ R₃ R₄ R₅ V' Z₁ : 𝒞}
     (l₁ : S₀ ⟶ O₁) (l₂ : O₁ ⟶ T₁) (σt : T₁ ⟶ T) (σ₀ : S₀ ⟶ R₀) (r₁ : R₀ ⟶ Z₁) (r₂ : Z₁ ⟶ T)
     (A₁ : S₀ ⟶ U₁) (A₂ : U₁ ⟶ U₂) (A₃ : U₂ ⟶ U₃) (A₄ : U₃ ⟶ U₄) (A₅ : U₄ ⟶ U₅) (A₆ : U₅ ⟶ V)
@@ -337,12 +337,12 @@ theorem _root_.CategoryTheory.tensor_square_model_aux {𝒞 : Type*} [Category �
 /-- **`Σ` on a K-flat complex with flat terms**: `Σ` followed by the computations of
 `L(g')^* Lf^*` by degreewise pullbacks is the computations of `L(f')^* Lg^*` by degreewise
 pullbacks followed by `m`. -/
-theorem derivedPullbackSquareIso_hom_app_flatPullbackIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso_hom_app_flatPullbackIso
     (P : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
-    (hP : CochainComplex.KFlatBifunctor.KFlat
+    (hP : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) P)
-    (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i)) :
-    (derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj P) ≫
+    (hflat : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i)) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj P) ≫
         (derivedPullback g').map (flatPullbackIso f P hP hflat).hom ≫
         (flatPullbackIso g' ((Stacks.Sheaves.DerivedPullback.KFlatPullbackOfToposHom.pullbackComplex
             f).obj P) (kFlatBifunctor_pullbackComplex f P hP hflat)
@@ -353,31 +353,31 @@ theorem derivedPullbackSquareIso_hom_app_flatPullbackIso
             g).obj P) (kFlatBifunctor_pullbackComplex g P hP hflat)
           (Stacks.Sheaves.DerivedPullback.KFlatPullbackOfToposHom.isFlat_pullbackComplex_X g P
             hflat)).hom ≫
-        DerivedCategory.Q.map (squarePullbackComplexIso s P).hom := by
-  have hS := derivedPullbackSquareIso_hom_app_comp s
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s P).hom := by
+  have hS := Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso_hom_app_comp s
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P)
   have hq := DerivedCategory.quotientCompQhIso_hom_naturality
     (C := SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O))
-    (squarePullbackComplexIso s P).hom
-  exact CategoryTheory.square_flat_aux (derivedPullback g) (derivedPullback f')
-    (derivedPullback f) (derivedPullback g') (derivedPullbackSquareIso s).hom
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s P).hom
+  exact Stacks.CategoryTheory.square_flat_aux (derivedPullback g) (derivedPullback f')
+    (derivedPullback f) (derivedPullback g') (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom
     ((DerivedCategory.quotientCompQhIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).inv.app P)
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ rfl rfl rfl rfl hS hq
 
 /-- `Σ` on a K-flat complex with flat terms, in terms of the computations of the two iterated
 derived pullbacks by degreewise pullbacks. -/
-theorem flatPullbackCompIso_inv_comp_derivedPullbackSquareIso_hom_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.flatPullbackCompIso_inv_comp_derivedPullbackSquareIso_hom_app
     (P : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
-    (hP : CochainComplex.KFlatBifunctor.KFlat
+    (hP : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) P)
-    (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i)) :
+    (hflat : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) (P.X i)) :
     (flatPullbackCompIso f' g P hP hflat).inv ≫
-        (derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj P) =
-      DerivedCategory.Q.map (squarePullbackComplexIso s P).hom ≫
+        (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.app (DerivedCategory.Q.obj P) =
+      DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s P).hom ≫
         (flatPullbackCompIso g' f P hP hflat).inv := by
   rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
-  exact (derivedPullbackSquareIso_hom_app_flatPullbackIso s P hP hflat).trans
+  exact (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso_hom_app_flatPullbackIso s P hP hflat).trans
     (Category.assoc _ _ _).symm
 
 end AlgebraicGeometry.RingedToposHom.TwoIso

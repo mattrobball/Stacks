@@ -69,13 +69,15 @@ identity.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -87,14 +89,14 @@ agrees object by object with the Fourier-Mukai functor of a perfect kernel `M` o
 `Φ_M(E) ≅ F(E)` for every perfect `E`. Over an algebraically closed field this follows from
 [Stacks, Tag 0G0B] and [Stacks, Tag 0G27] (whose automorphism is then the identity). -/
 def ObjectwiseFourierMukaiOfEquivalence (K : Type u) [Field K] : Prop :=
-  ∀ A B : Over (Spec (CommRingCat.of K)),
-    Smooth A.hom → IsProper A.hom → Smooth B.hom → IsProper B.hom →
+  ∀ A B : Over (AlgebraicGeometry.Spec (CommRingCat.of K)),
+    AlgebraicGeometry.Smooth A.hom → AlgebraicGeometry.IsProper A.hom → AlgebraicGeometry.Smooth B.hom → AlgebraicGeometry.IsProper B.hom →
       letI : Linear K A.left.Modules := modulesLinear K A
       letI : Linear K B.left.Modules := modulesLinear K B
       ∀ e : PerfectDerivedCategory A.left ≌ PerfectDerivedCategory B.left,
         e.functor.Linear K → ∀ h : e.functor.CommShift ℤ, (letI := h; e.functor.IsTriangulated) →
-          ∃ M : DerivedCategory (pullback A.hom B.hom).Modules,
-            IsPerfect (X := (pullback A.hom B.hom).toRingedSpace) M ∧
+          ∃ M : DerivedCategory (Limits.pullback A.hom B.hom).Modules,
+            IsPerfect (X := (Limits.pullback A.hom B.hom).toRingedSpace) M ∧
               ∀ E : PerfectDerivedCategory A.left,
                 Nonempty ((fourierMukai A.hom B.hom M).obj E.obj ≅ (e.functor.obj E).obj)
 
@@ -104,9 +106,9 @@ perfect `E` is isomorphic to `Δ_*𝒪_X`. This is [Stacks, Tag 0G0E] with its h
 object-wise; it holds over an algebraically closed field (see the module docstring for why not
 in general). -/
 def ObjectwiseIdentityKernelIsDiagonal (K : Type u) [Field K] : Prop :=
-  ∀ (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of K)), Smooth f → IsProper f →
-    ∀ A : DerivedCategory (pullback f f).Modules,
-      IsPerfect (X := (pullback f f).toRingedSpace) A →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), AlgebraicGeometry.Smooth f → AlgebraicGeometry.IsProper f →
+    ∀ A : DerivedCategory (Limits.pullback f f).Modules,
+      IsPerfect (X := (Limits.pullback f f).toRingedSpace) A →
         (∀ E : DerivedCategory X.Modules, IsPerfect (X := X.toRingedSpace) E →
           Nonempty ((fourierMukai f f A).obj E ≅ E)) →
           Nonempty (diagonalKernel f ≅ A)
@@ -115,17 +117,17 @@ def ObjectwiseIdentityKernelIsDiagonal (K : Type u) [Field K] : Prop :=
 
 section Composition
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- **Composition of Fourier-Mukai functors, object by object** ([Stacks, Tag 0FYS]). For `g`
 flat, `X` and `Z` tor independent over `S`, `f` and `g` quasi-compact and quasi-separated, and
 kernels with quasi-coherent cohomology, `Φ_{K'}(Φ_K(E)) ≅ Φ_{K ∘ K'}(E)` for every `E` with
 quasi-coherent cohomology. -/
-def fourierMukaiConvolutionObjIso [Flat g] [QuasiCompact f] [QuasiSeparated f]
-    [QuasiCompact g] [QuasiSeparated g] [QuasiCompact h] [QuasiSeparated h]
+def fourierMukaiConvolutionObjIso [AlgebraicGeometry.Flat g] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g] [AlgebraicGeometry.QuasiCompact h] [AlgebraicGeometry.QuasiSeparated h]
     (htor : TorIndependent f h)
-    {K : DerivedCategory (pullback f g).Modules} (hK : IsQCohAll K)
-    {K' : DerivedCategory (pullback g h).Modules} (hK' : IsQCohAll K')
+    {K : DerivedCategory (Limits.pullback f g).Modules} (hK : IsQCohAll K)
+    {K' : DerivedCategory (Limits.pullback g h).Modules} (hK' : IsQCohAll K')
     (E : DerivedCategory X.Modules) (hE : IsQCohAll E) :
     (fourierMukai g h K').obj ((fourierMukai f g K).obj E) ≅
       (fourierMukai f h (fourierMukaiConvolution f g h K K')).obj E :=
@@ -139,24 +141,24 @@ end Composition
 
 section Inverse
 
-variable {K : Type u} [Field K] {X Y : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of K))
-  (g : Y ⟶ Spec (CommRingCat.of K))
+variable {K : Type u} [Field K] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of K))
+  (g : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of K))
 
 /-- One half of `AlgebraicGeometry.isRelativeEquivalenceKernel_of_objIso`: if
 `Φ_{M'} ∘ Φ_M` is object-wise the identity on perfect complexes, the convolution of `M` and `M'`
 is the diagonal kernel. -/
 lemma nonempty_diagonalKernel_iso_convolution_of_objIso
     (hdiag : ObjectwiseIdentityKernelIsDiagonal K)
-    [Smooth f] [IsProper f] [Smooth g] [IsProper g]
-    {M : DerivedCategory (pullback f g).Modules}
-    (hM : IsPerfect (X := (pullback f g).toRingedSpace) M)
-    {M' : DerivedCategory (pullback g f).Modules}
-    (hM' : IsPerfect (X := (pullback g f).toRingedSpace) M')
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsProper g]
+    {M : DerivedCategory (Limits.pullback f g).Modules}
+    (hM : IsPerfect (X := (Limits.pullback f g).toRingedSpace) M)
+    {M' : DerivedCategory (Limits.pullback g f).Modules}
+    (hM' : IsPerfect (X := (Limits.pullback g f).toRingedSpace) M')
     (hinv : ∀ E : DerivedCategory X.Modules, IsPerfect (X := X.toRingedSpace) E →
       Nonempty ((fourierMukai g f M').obj ((fourierMukai f g M).obj E) ≅ E)) :
     Nonempty (diagonalKernel f ≅ fourierMukaiConvolution f g f M M') := by
-  have : IsNoetherian (pullback f f) := isNoetherian_of_locallyOfFiniteType (pullback.snd f f ≫ f)
-  have : LocallyOfFinitePresentation g := inferInstance
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback f f) := isNoetherian_of_locallyOfFiniteType (pullback.snd f f ≫ f)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
   refine hdiag X f inferInstance inferInstance _
     (isPerfect_fourierMukaiConvolution_of_isNoetherian f g f hM hM') fun E hE => ?_
   obtain ⟨e⟩ := hinv E hE
@@ -169,11 +171,11 @@ equivalence** ([Stacks, Tag 0G0I]), over a field over which
 `AlgebraicGeometry.ObjectwiseIdentityKernelIsDiagonal` holds. -/
 theorem isRelativeEquivalenceKernel_of_objIso
     (hdiag : ObjectwiseIdentityKernelIsDiagonal K)
-    [Smooth f] [IsProper f] [Smooth g] [IsProper g]
-    {M : DerivedCategory (pullback f g).Modules}
-    (hM : IsPerfect (X := (pullback f g).toRingedSpace) M)
-    {M' : DerivedCategory (pullback g f).Modules}
-    (hM' : IsPerfect (X := (pullback g f).toRingedSpace) M')
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsProper g]
+    {M : DerivedCategory (Limits.pullback f g).Modules}
+    (hM : IsPerfect (X := (Limits.pullback f g).toRingedSpace) M)
+    {M' : DerivedCategory (Limits.pullback g f).Modules}
+    (hM' : IsPerfect (X := (Limits.pullback g f).toRingedSpace) M')
     (hX : ∀ E : DerivedCategory X.Modules, IsPerfect (X := X.toRingedSpace) E →
       Nonempty ((fourierMukai g f M').obj ((fourierMukai f g M).obj E) ≅ E))
     (hY : ∀ E : DerivedCategory Y.Modules, IsPerfect (X := Y.toRingedSpace) E →
@@ -188,9 +190,9 @@ end Inverse
 
 /-- If `Φ_M` agrees object-wise with `e` and `Φ_{M'}` with its inverse on perfect complexes, then
 `Φ_{M'} ∘ Φ_M` is object-wise the identity on perfect complexes. -/
-private lemma nonempty_fourierMukai_obj_iso_of_equivalence {S X Y : Scheme.{u}}
-    (f : X ⟶ S) (g : Y ⟶ S) {M : DerivedCategory (pullback f g).Modules}
-    {M' : DerivedCategory (pullback g f).Modules}
+private lemma nonempty_fourierMukai_obj_iso_of_equivalence {S X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : Y ⟶ S) {M : DerivedCategory (Limits.pullback f g).Modules}
+    {M' : DerivedCategory (Limits.pullback g f).Modules}
     (e : PerfectDerivedCategory X ≌ PerfectDerivedCategory Y)
     (hM : ∀ E : PerfectDerivedCategory X,
       Nonempty ((fourierMukai f g M).obj E.obj ≅ (e.functor.obj E).obj))
@@ -228,3 +230,4 @@ theorem derivedEquivalenceHasRelativeKernel_of_objectwise {K : Type u} [Field K]
     (nonempty_fourierMukai_obj_iso_of_equivalence _ _ e.symm hM'E hME)⟩
 
 end AlgebraicGeometry
+end Stacks

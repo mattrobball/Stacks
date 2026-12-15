@@ -70,9 +70,10 @@ latter.
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.AffinePushforward
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 open Stacks.AlgebraicGeometry.TorsionQuasicoherent
@@ -246,7 +247,7 @@ theorem exists_isAffineOpen_nhds_denominator_numerator_isUnit
         (fun c : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
           X.sheaf).obj.obj
           (op U) => c • (L.val.restrictₛₗ (homOfLE hUV).op g))) ∧
-      ∃ b : Γ(X, V), IsUnit (X.toTotalQuotientSheaf.hom.app (op V) b) ∧
+      ∃ b : Γ(X, V), IsUnit ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V) b) ∧
         ∃ a : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
           X.sheaf).obj.obj (op V),
           ((meromorphicSectionMul X L s).val.app (op V)).hom b
@@ -258,13 +259,13 @@ theorem exists_isAffineOpen_nhds_denominator_numerator_isUnit
   have hWW₀ : W₀ ⊓ W₁ ≤ W₀ := inf_le_left
   have hxW : x ∈ W₀ ⊓ W₁ := ⟨hxW₀, hxW₁⟩
   have h1 := Stacks.Meromorphic.exists_forall_smul_eval_eq_oneTmul
-    (Opens.grothendieckTopology X) X.toTotalQuotientSheaf.hom
+    (Opens.grothendieckTopology X) (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom
     (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-      X.totalQuotientSheaf).property
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).property
     L.val (L.val.restrictₛₗ (homOfLE hWW₀).op g₀)
     ((hbij (W₀ ⊓ W₁) hWW₀).surjective) _ s hz
   obtain ⟨u, hgenu⟩ := h1
-  have h2 := X.exists_isAffineOpen_nhds_isFraction_totalQuotientSheaf (U := W₀ ⊓ W₁) u hxW
+  have h2 := (AlgebraicGeometry.Scheme.exists_isAffineOpen_nhds_isFraction_totalQuotientSheaf X (U := W₀ ⊓ W₁) u hxW)
   obtain ⟨V, hVW, hVaff, hxV, a, b, hb, hbu, heq⟩ := h2
   refine ⟨V, hxV, hVaff, L.val.restrictₛₗ (homOfLE (hVW.trans hWW₀)).op g₀,
     fun U hUV => ?_, b, hbu, a, ?_⟩
@@ -297,7 +298,7 @@ theorem exists_denominatorIdeal_inclusion_app_eq_iff_mul_eq
         => c • g))
     (b : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj (op W))
-    (hbu : IsUnit (X.toTotalQuotientSheaf.hom.app (op W) b))
+    (hbu : IsUnit ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W) b))
     (a : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj (op W))
     (heq : ((meromorphicSectionMul X L s).val.app (op W)).hom b
@@ -311,12 +312,12 @@ theorem exists_denominatorIdeal_inclusion_app_eq_iff_mul_eq
         f * a = b * c := by
   have hinj : Function.Injective
       ((toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom :=
-    SheafOfModules.app_injective_of_mono hmono (op W)
+    CategoryTheory.SheafOfModules.app_injective_of_mono hmono (op W)
   have hbinj : Function.Injective
       (fun z : (meromorphicSectionSheafAsModule X L).val.obj (op W) => b • z) := by
     have h : IsUnit (show (Stacks.Sheaves.Differentials.ringSheaf
-        (J := Opens.grothendieckTopology X) X.totalQuotientSheaf).obj.obj (op W) from
-        X.toTotalQuotientSheaf.hom.app (op W) b) := hbu
+        (J := Opens.grothendieckTopology X) (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.obj (op W) from
+        (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W) b) := hbu
     exact (h.smul_bijective (β := (meromorphicSectionSheaf X.sheaf L).val.obj (op W))).injective
   have hkey : b • (((meromorphicSectionMul X L s).val.app (op W)).hom f)
       = ((toMeromorphicSectionSheafAsModule X L).val.app (op W)).hom ((f * a) • g) :=
@@ -369,7 +370,7 @@ theorem exists_denominatorIdeal_inclusion_app_eq_iff_mul_eq_of_le
       (fun c : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
         X.sheaf).obj.obj (op U)
         => c • (L.val.restrictₛₗ (homOfLE hUV).op g)))
-    (b : Γ(X, V)) (hbu : IsUnit (X.toTotalQuotientSheaf.hom.app (op V) b))
+    (b : Γ(X, V)) (hbu : IsUnit ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V) b))
     (a : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
       X.sheaf).obj.obj (op V))
     (heq : ((meromorphicSectionMul X L s).val.app (op V)).hom b
@@ -379,14 +380,14 @@ theorem exists_denominatorIdeal_inclusion_app_eq_iff_mul_eq_of_le
         ((denominatorIdealι X L s).val.app (op W)).hom d = f) ↔
       ∃ c : Γ(X, W), f * X.presheaf.map (homOfLE hWV).op (show Γ(X, V) from a)
         = X.presheaf.map (homOfLE hWV).op b * c := by
-  have hbuW : IsUnit (X.toTotalQuotientSheaf.hom.app (op W)
+  have hbuW : IsUnit ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W)
       (X.presheaf.map (homOfLE hWV).op b)) := by
-    have hnat := X.toTotalQuotientSheaf.hom.naturality (homOfLE hWV).op
-    have h1 : X.toTotalQuotientSheaf.hom.app (op W) (X.presheaf.map (homOfLE hWV).op b)
-        = X.totalQuotientSheaf.presheaf.map (homOfLE hWV).op
-            (X.toTotalQuotientSheaf.hom.app (op V) b) := congr($hnat b)
+    have hnat := (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.naturality (homOfLE hWV).op
+    have h1 : (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op W) (X.presheaf.map (homOfLE hWV).op b)
+        = (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE hWV).op
+            ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V) b) := congr($hnat b)
     rw [h1]
-    exact hbu.map (X.totalQuotientSheaf.presheaf.map (homOfLE hWV).op).hom
+    exact hbu.map ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE hWV).op).hom
   exact exists_denominatorIdeal_inclusion_app_eq_iff_mul_eq X L s hmono W
     (L.val.restrictₛₗ (homOfLE hWV).op g) (hbij W hWV)
     (X.presheaf.map (homOfLE hWV).op b) hbuW
@@ -433,7 +434,7 @@ theorem denominatorIdeal_isQuasicoherent
     rwa [← X.presheaf.map_comp] at h
   refine isLocalizedModule_restrictₗ_of_colon (denominatorIdeal X L s)
     (fun W d => ((denominatorIdealι X L s).val.app (op W)).hom d)
-    (fun W => SheafOfModules.app_injective_of_mono hmonoι (op W))
+    (fun W => CategoryTheory.SheafOfModules.app_injective_of_mono hmonoι (op W))
     (fun W r d => ((denominatorIdealι X L s).val.app (op W)).hom.map_smul r d)
     (fun W W' h d => PresheafOfModules.naturality_apply (denominatorIdealι X L s).val
       (homOfLE h).op d)
@@ -448,3 +449,4 @@ theorem denominatorIdeal_isQuasicoherent
 end AlgebraicGeometry
 
 end
+end Stacks

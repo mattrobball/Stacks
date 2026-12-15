@@ -19,15 +19,17 @@ map `C → D` gives a morphism `Spec D ⟶ Spec C` over `T'`.
 * `AlgebraicGeometry.Space.ChartGlue.specMap`: the morphism `Spec D ⟶ Spec C` of an algebra map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartGlue
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
 
 /-- The ring of global sections `A' = Γ(T', ⊤)`. -/
 abbrev ringOf : CommRingCat.{u} := Γ((BigFppfOver.toScheme B S hS).obj T', ⊤)
@@ -35,64 +37,64 @@ abbrev ringOf : CommRingCat.{u} := Γ((BigFppfOver.toScheme B S hS).obj T', ⊤)
 /-- The structure map of the spectrum of an `A'`-algebra, to `T'`, through `T' ≅ Spec A'` when `T'`
 is affine. -/
 def specStr (C : Type u) [CommRing C] [Algebra (ringOf B S hS T') C]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] :
-    Spec (CommRingCat.of C) ⟶ (BigFppfOver.toScheme B S hS).obj T' :=
-  Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C)) ≫
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] :
+    AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ (BigFppfOver.toScheme B S hS).obj T' :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C)) ≫
     ((BigFppfOver.toScheme B S hS).obj T').isoSpec.inv
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 /-- **The spectrum of an `A'`-algebra**, as an object of the site over `S`. -/
 def specObj (C : Type u) [CommRing C] [Algebra (ringOf B S hS T') C]
-    (hC : B.Contains (Spec (CommRingCat.of C))) : BigFppfOver B S hS :=
+    (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C))) : BigFppfOver B S hS :=
   BigFppfOver.mk B S hS hC (specStr B S hS T' C ≫ B.inclusion.map T'.hom)
 
 /-- The underlying scheme of `specObj B S hS T' C hC` is `Spec C`. -/
 lemma toScheme_specObj (C : Type u) [CommRing C] [Algebra (ringOf B S hS T') C]
-    (hC : B.Contains (Spec (CommRingCat.of C))) :
-    (BigFppfOver.toScheme B S hS).obj (specObj B S hS T' C hC) = Spec (CommRingCat.of C) := rfl
+    (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C))) :
+    (BigFppfOver.toScheme B S hS).obj (specObj B S hS T' C hC) = AlgebraicGeometry.Spec (CommRingCat.of C) := rfl
 
 /-- The morphism `Spec C ⟶ T'`. -/
 def specToT (C : Type u) [CommRing C] [Algebra (ringOf B S hS T') C]
-    (hC : B.Contains (Spec (CommRingCat.of C))) : specObj B S hS T' C hC ⟶ T' :=
+    (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C))) : specObj B S hS T' C hC ⟶ T' :=
   Over.homMk (ObjectProperty.homMk (specStr B S hS T' C)) (by
     apply ObjectProperty.hom_ext
     rfl)
 
 /-- The underlying morphism of schemes of `specToT B S hS T' C hC` is `specStr B S hS T' C`. -/
 lemma toScheme_map_specToT (C : Type u) [CommRing C] [Algebra (ringOf B S hS T') C]
-    (hC : B.Contains (Spec (CommRingCat.of C))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C))) :
     (BigFppfOver.toScheme B S hS).map (specToT B S hS T' C hC) = specStr B S hS T' C := rfl
 
 /-- For an `A'`-algebra map `f : C → D`, the structure map of `Spec D` to `T'` factors as `Spec f`
 followed by the structure map of `Spec C`. -/
 lemma specMap_comm {C D : Type u} [CommRing C] [Algebra (ringOf B S hS T') C] [CommRing D]
     [Algebra (ringOf B S hS T') D] (f : C →ₐ[ringOf B S hS T'] D) :
-    Spec.map (CommRingCat.ofHom (f : C →+* D)) ≫ specStr B S hS T' C = specStr B S hS T' D := by
-  simp only [specStr, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f : C →+* D)) ≫ specStr B S hS T' C = specStr B S hS T' D := by
+  simp only [specStr, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     AlgHom.comp_algebraMap]
 
 /-- **The morphism `Spec D ⟶ Spec C` of an algebra map `C → D`.** -/
 def specMap {C D : Type u} [CommRing C] [Algebra (ringOf B S hS T') C] [CommRing D]
-    [Algebra (ringOf B S hS T') D] (hC : B.Contains (Spec (CommRingCat.of C)))
-    (hD : B.Contains (Spec (CommRingCat.of D))) (f : C →ₐ[ringOf B S hS T'] D) :
+    [Algebra (ringOf B S hS T') D] (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C)))
+    (hD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D))) (f : C →ₐ[ringOf B S hS T'] D) :
     specObj B S hS T' D hD ⟶ specObj B S hS T' C hC :=
-  BigFppfOver.homMk B S hS hC _ (Spec.map (CommRingCat.ofHom (f : C →+* D))) (by
-    change Spec.map (CommRingCat.ofHom (f : C →+* D)) ≫ specStr B S hS T' C ≫
+  BigFppfOver.homMk B S hS hC _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f : C →+* D))) (by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f : C →+* D)) ≫ specStr B S hS T' C ≫
       B.inclusion.map T'.hom = specStr B S hS T' D ≫ B.inclusion.map T'.hom
     rw [← Category.assoc, specMap_comm])
 
 /-- The underlying morphism of schemes of `specMap B S hS T' hC hD f` is `Spec f`. -/
 lemma toScheme_map_specMap {C D : Type u} [CommRing C] [Algebra (ringOf B S hS T') C] [CommRing D]
-    [Algebra (ringOf B S hS T') D] (hC : B.Contains (Spec (CommRingCat.of C)))
-    (hD : B.Contains (Spec (CommRingCat.of D))) (f : C →ₐ[ringOf B S hS T'] D) :
+    [Algebra (ringOf B S hS T') D] (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C)))
+    (hD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D))) (f : C →ₐ[ringOf B S hS T'] D) :
     (BigFppfOver.toScheme B S hS).map (specMap B S hS T' hC hD f) =
-      Spec.map (CommRingCat.ofHom (f : C →+* D)) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f : C →+* D)) := rfl
 
 /-- The morphism `specMap B S hS T' hC hD f` is a morphism over `T'`. -/
 lemma specMap_specToT {C D : Type u} [CommRing C] [Algebra (ringOf B S hS T') C] [CommRing D]
-    [Algebra (ringOf B S hS T') D] (hC : B.Contains (Spec (CommRingCat.of C)))
-    (hD : B.Contains (Spec (CommRingCat.of D))) (f : C →ₐ[ringOf B S hS T'] D) :
+    [Algebra (ringOf B S hS T') D] (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C)))
+    (hD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D))) (f : C →ₐ[ringOf B S hS T'] D) :
     specMap B S hS T' hC hD f ≫ specToT B S hS T' C hC = specToT B S hS T' D hD :=
   (BigFppfOver.toScheme B S hS).map_injective (specMap_comm B S hS T' f)
 
@@ -100,22 +102,23 @@ lemma specMap_specToT {C D : Type u} [CommRing C] [Algebra (ringOf B S hS T') C]
 `f`. -/
 lemma specMap_comp {C D E : Type u} [CommRing C] [Algebra (ringOf B S hS T') C] [CommRing D]
     [Algebra (ringOf B S hS T') D] [CommRing E] [Algebra (ringOf B S hS T') E]
-    (hC : B.Contains (Spec (CommRingCat.of C))) (hD : B.Contains (Spec (CommRingCat.of D)))
-    (hE : B.Contains (Spec (CommRingCat.of E))) (f : C →ₐ[ringOf B S hS T'] D)
+    (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C))) (hD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D)))
+    (hE : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of E))) (f : C →ₐ[ringOf B S hS T'] D)
     (g : D →ₐ[ringOf B S hS T'] E) :
     specMap B S hS T' hC hE (g.comp f) = specMap B S hS T' hD hE g ≫ specMap B S hS T' hC hD f := by
   apply (BigFppfOver.toScheme B S hS).map_injective
-  change Spec.map (CommRingCat.ofHom ((g.comp f : C →ₐ[_] E) : C →+* E)) =
-    Spec.map (CommRingCat.ofHom (g : D →+* E)) ≫ Spec.map (CommRingCat.ofHom (f : C →+* D))
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((g.comp f : C →ₐ[_] E) : C →+* E)) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g : D →+* E)) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f : C →+* D))
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   rfl
 
 /-- `specMap` sends the identity algebra map to the identity morphism. -/
 lemma specMap_id {C : Type u} [CommRing C] [Algebra (ringOf B S hS T') C]
-    (hC : B.Contains (Spec (CommRingCat.of C))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C))) :
     specMap B S hS T' hC hC (AlgHom.id _ C) = 𝟙 _ :=
-  (BigFppfOver.toScheme B S hS).map_injective (Spec.map_id (CommRingCat.of C))
+  (BigFppfOver.toScheme B S hS).map_injective (AlgebraicGeometry.Spec.map_id (CommRingCat.of C))
 
 end AlgebraicGeometry.Space.ChartGlue
 
 end
+end Stacks

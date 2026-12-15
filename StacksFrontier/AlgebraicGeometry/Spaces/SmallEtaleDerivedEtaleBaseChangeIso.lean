@@ -25,6 +25,7 @@ right derived functors of the direct image) specialised to `spaceDerivedPushforw
 * [Stacks Project, Tag 08GE](https://stacks.math.columbia.edu/tag/08GE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_spaceDerivedPushforward
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -32,18 +33,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y X' Y' : AlgebraicSpaces B S hS} {i : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
   {g : Y' ⟶ Y}
@@ -58,9 +60,9 @@ def spaceDerivedPushforwardEtaleBaseChangeIso (sq : IsPullback i f' f g)
       (etaleModulePullback.{u, u} B S hS i
           (isEtale_of_isPullback B S hS f' i g f sq.flip hg)).mapDerivedCategory ⋙
         spaceDerivedPushforward B S hS f' :=
-  haveI := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
+  haveI := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
     (etaleModulePullback.{u, u} B S hS i (isEtale_of_isPullback B S hS f' i g f sq.flip hg))
-  haveI := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
+  haveI := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
     (etaleModulePullback.{u, u} B S hS g hg)
   derivedModulePushforwardEtaleRestrictIsoOfIsEtale B S hS sq hg
     (spaceDerivedPushforward B S hS f) (spaceDerivedPushforward B S hS f') _ _
@@ -83,3 +85,5 @@ def spaceDerivedPushforwardPullBaseChangeIso (sq : IsPullback i f' f g)
       (isEtale_of_isPullback B S hS f' i g f sq.flip hg)).symm _
 
 end AlgebraicGeometry.Space
+end
+end Stacks

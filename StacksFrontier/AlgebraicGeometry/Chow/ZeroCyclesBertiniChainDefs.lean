@@ -70,13 +70,13 @@ def NonvanishingAtGenericOff (I T : X.IdealSheafData) (M : X.Modules) [IsInverti
 the pulled-back module. -/
 def restrictedSection (T : X.IdealSheafData) (M : X.Modules) (s : Γ(M, ⊤)) :
     ((Scheme.Modules.pullback T.subschemeι).obj M).sections :=
-  Stacks.SheafOfModules.sectionsOfTopOfRingSheaf _ (pullbackGlobalSections T.subschemeι M s)
+  Stacks.SheafOfModules.sectionsOfTopOfRingSheaf _ (AlgebraicGeometry.pullbackGlobalSections T.subschemeι M s)
 
 /-- The value of `restrictedSection T M s` on the whole closed subscheme is the pullback of `s`
 along `T.subschemeι`. -/
 @[simp]
 theorem restrictedSection_eval_top (T : X.IdealSheafData) (M : X.Modules) (s : Γ(M, ⊤)) :
-    (restrictedSection T M s).eval (op ⊤) = pullbackGlobalSections T.subschemeι M s :=
+    (restrictedSection T M s).eval (op ⊤) = AlgebraicGeometry.pullbackGlobalSections T.subschemeι M s :=
   Stacks.SheafOfModules.sectionsOfTopOfRingSheaf_eval_top _ _
 
 end Stacks.Chow.BertiniChain

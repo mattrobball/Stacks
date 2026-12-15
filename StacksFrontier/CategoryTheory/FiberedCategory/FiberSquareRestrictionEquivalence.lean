@@ -51,13 +51,15 @@ structure enter only in the proofs here.
 * [Stacks Project, Tag 0D44](https://stacks.math.columbia.edu/tag/0D44)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Limits.CategoricalPullback
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Limits.CategoricalPullback
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳] (p : 𝒳 ⥤ 𝒮)
   [p.IsFibered]
@@ -67,7 +69,7 @@ cartesian morphisms. -/
 @[reassoc]
 theorem fiberInclusion_map_eqToHom_app_comp_fiberPullbackHom {R S : 𝒮} {k k' : R ⟶ S}
     (h : k = k') (a : p.Fiber S) :
-    Fiber.fiberInclusion.map
+    Functor.Fiber.fiberInclusion.map
         ((eqToHom (congrArg (fun k : R ⟶ S ↦ fiberPullback p k) h)).app a) ≫
       fiberPullbackHom p k' a = fiberPullbackHom p k a := by
   subst h
@@ -83,16 +85,16 @@ morphisms**: followed by the cartesian morphisms down to `a`, it carries the com
 `V` to the composite through `U'`. -/
 @[reassoc]
 theorem fiberInclusion_map_fiberPullbackSquareIso_hom_app (a : p.Fiber V') :
-    Fiber.fiberInclusion.map ((fiberPullbackSquareIso p i q r w hsq).hom.app a) ≫
+    Functor.Fiber.fiberInclusion.map ((fiberPullbackSquareIso p i q r w hsq).hom.app a) ≫
         fiberPullbackHom p i ((fiberPullback p r).obj a) ≫ fiberPullbackHom p r a =
       fiberPullbackHom p q ((fiberPullback p w).obj a) ≫ fiberPullbackHom p w a := by
-  have h3 : Fiber.fiberInclusion.map ((fiberPullbackCompIso p i r).inv.app a) ≫
+  have h3 : Functor.Fiber.fiberInclusion.map ((fiberPullbackCompIso p i r).inv.app a) ≫
       fiberPullbackHom p i ((fiberPullback p r).obj a) ≫ fiberPullbackHom p r a =
         fiberPullbackHom p (i ≫ r) a := by
     rw [← fiberInclusion_map_fiberPullbackCompIsoApp_hom p i r a, ← Functor.map_comp_assoc]
-    change Fiber.fiberInclusion.map ((fiberPullbackCompIsoApp p i r a).inv ≫
+    change Functor.Fiber.fiberInclusion.map ((fiberPullbackCompIsoApp p i r a).inv ≫
       (fiberPullbackCompIsoApp p i r a).hom) ≫ _ = _
-    rw [Iso.inv_hom_id, Functor.map_id, Category.id_comp]
+    rw [Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
   simp only [fiberPullbackSquareIso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     Functor.map_comp, Category.assoc, eqToIso.hom]
   rw [h3, fiberInclusion_map_eqToHom_app_comp_fiberPullbackHom p hsq]
@@ -109,29 +111,29 @@ theorem fiberSquareRestriction_obj_iso (a : p.Fiber V') :
 /-- A morphism of fibres has the given base change iff the corresponding square with a cartesian
 morphism `c`, identified with the chosen one, commutes. -/
 private theorem fiberPullback_map_eq_iff {R S : 𝒮} (k : R ⟶ S) {a b : p.Fiber S} {x : 𝒳}
-    (c : x ⟶ Fiber.fiberInclusion.obj a) [p.IsCartesian k c] (φ : a ⟶ b)
+    (c : x ⟶ Functor.Fiber.fiberInclusion.obj a) [p.IsCartesian k c] (φ : a ⟶ b)
     (σ : (fiberPullback p k).obj a ⟶ (fiberPullback p k).obj b) :
     (fiberPullback p k).map φ = σ ↔
-      c ≫ Fiber.fiberInclusion.map φ =
-        (IsCartesian.domainUniqueUpToIso p k (fiberPullbackHom p k a) c).hom ≫
-          Fiber.fiberInclusion.map σ ≫ fiberPullbackHom p k b := by
-  have h : (IsCartesian.domainUniqueUpToIso p k (fiberPullbackHom p k a) c).hom ≫
-      fiberPullbackHom p k a = c := IsCartesian.fac p k _ c
-  generalize IsCartesian.domainUniqueUpToIso p k (fiberPullbackHom p k a) c = e at h ⊢
+      c ≫ Functor.Fiber.fiberInclusion.map φ =
+        (Functor.IsCartesian.domainUniqueUpToIso p k (fiberPullbackHom p k a) c).hom ≫
+          Functor.Fiber.fiberInclusion.map σ ≫ fiberPullbackHom p k b := by
+  have h : (Functor.IsCartesian.domainUniqueUpToIso p k (fiberPullbackHom p k a) c).hom ≫
+      fiberPullbackHom p k a = c := Functor.IsCartesian.fac p k _ c
+  generalize Functor.IsCartesian.domainUniqueUpToIso p k (fiberPullbackHom p k a) c = e at h ⊢
   rw [← h, Category.assoc, cancel_epi, ← fiberPullback_map_fac]
-  exact ⟨fun h ↦ by rw [h], fun h ↦ Fiber.hom_ext (IsCartesian.ext p k _ _ _ h)⟩
+  exact ⟨fun h ↦ by rw [h], fun h ↦ Functor.Fiber.hom_ext (Functor.IsCartesian.ext p k _ _ _ h)⟩
 
 /-- **Gluing of morphisms along a square makes the comparison functor faithful.** -/
 theorem fiberSquareRestriction_faithful
-    (hFF : ∀ a : p.Fiber V', ∃ (aV aU' aU : 𝒳) (c : aV ⟶ Fiber.fiberInclusion.obj a)
-      (d : aU' ⟶ Fiber.fiberInclusion.obj a) (u : aU ⟶ aV) (v : aU ⟶ aU'),
+    (hFF : ∀ a : p.Fiber V', ∃ (aV aU' aU : 𝒳) (c : aV ⟶ Functor.Fiber.fiberInclusion.obj a)
+      (d : aU' ⟶ Functor.Fiber.fiberInclusion.obj a) (u : aU ⟶ aV) (v : aU ⟶ aU'),
       p.IsCartesian w c ∧ p.IsCartesian r d ∧ p.IsHomLift q u ∧ p.IsHomLift i v ∧
         u ≫ c = v ≫ d ∧
-        ∀ (b : p.Fiber V') (α : aV ⟶ Fiber.fiberInclusion.obj b)
-          (β : aU' ⟶ Fiber.fiberInclusion.obj b), p.IsHomLift w α → p.IsHomLift r β →
+        ∀ (b : p.Fiber V') (α : aV ⟶ Functor.Fiber.fiberInclusion.obj b)
+          (β : aU' ⟶ Functor.Fiber.fiberInclusion.obj b), p.IsHomLift w α → p.IsHomLift r β →
           u ≫ α = v ≫ β →
-          ∃! φ : a ⟶ b, c ≫ Fiber.fiberInclusion.map φ = α ∧
-            d ≫ Fiber.fiberInclusion.map φ = β) :
+          ∃! φ : a ⟶ b, c ≫ Functor.Fiber.fiberInclusion.map φ = α ∧
+            d ≫ Functor.Fiber.fiberInclusion.map φ = β) :
     (fiberSquareRestriction p i q r w hsq).Faithful where
   map_injective {a b} φ φ' h := by
     obtain ⟨aV, aU', aU, c, d, u, v, hc, hd, -, -, huv, hglue⟩ := hFF a
@@ -139,57 +141,57 @@ theorem fiberSquareRestriction_faithful
       congrArg CategoricalPullback.Hom.fst h.symm
     have h2 : (fiberPullback p r).map φ' = (fiberPullback p r).map φ :=
       congrArg CategoricalPullback.Hom.snd h.symm
-    have hc' : c ≫ Fiber.fiberInclusion.map φ' = c ≫ Fiber.fiberInclusion.map φ := by
+    have hc' : c ≫ Functor.Fiber.fiberInclusion.map φ' = c ≫ Functor.Fiber.fiberInclusion.map φ := by
       rw [(fiberPullback_map_eq_iff p w c φ' _).1 rfl,
         (fiberPullback_map_eq_iff p w c φ _).1 rfl,
         h1]
-    have hd' : d ≫ Fiber.fiberInclusion.map φ' = d ≫ Fiber.fiberInclusion.map φ := by
+    have hd' : d ≫ Functor.Fiber.fiberInclusion.map φ' = d ≫ Functor.Fiber.fiberInclusion.map φ := by
       rw [(fiberPullback_map_eq_iff p r d φ' _).1 rfl,
         (fiberPullback_map_eq_iff p r d φ _).1 rfl,
         h2]
-    obtain ⟨ψ, -, huniq⟩ := hglue b (c ≫ Fiber.fiberInclusion.map φ)
-      (d ≫ Fiber.fiberInclusion.map φ) inferInstance inferInstance
+    obtain ⟨ψ, -, huniq⟩ := hglue b (c ≫ Functor.Fiber.fiberInclusion.map φ)
+      (d ≫ Functor.Fiber.fiberInclusion.map φ) inferInstance inferInstance
       (by rw [reassoc_of% huv])
     exact (huniq φ ⟨rfl, rfl⟩).trans (huniq φ' ⟨hc', hd'⟩).symm
 
 /-- **Gluing of morphisms along a square makes the comparison functor full.** -/
 theorem fiberSquareRestriction_full
-    (hFF : ∀ a : p.Fiber V', ∃ (aV aU' aU : 𝒳) (c : aV ⟶ Fiber.fiberInclusion.obj a)
-      (d : aU' ⟶ Fiber.fiberInclusion.obj a) (u : aU ⟶ aV) (v : aU ⟶ aU'),
+    (hFF : ∀ a : p.Fiber V', ∃ (aV aU' aU : 𝒳) (c : aV ⟶ Functor.Fiber.fiberInclusion.obj a)
+      (d : aU' ⟶ Functor.Fiber.fiberInclusion.obj a) (u : aU ⟶ aV) (v : aU ⟶ aU'),
       p.IsCartesian w c ∧ p.IsCartesian r d ∧ p.IsHomLift q u ∧ p.IsHomLift i v ∧
         u ≫ c = v ≫ d ∧
-        ∀ (b : p.Fiber V') (α : aV ⟶ Fiber.fiberInclusion.obj b)
-          (β : aU' ⟶ Fiber.fiberInclusion.obj b), p.IsHomLift w α → p.IsHomLift r β →
+        ∀ (b : p.Fiber V') (α : aV ⟶ Functor.Fiber.fiberInclusion.obj b)
+          (β : aU' ⟶ Functor.Fiber.fiberInclusion.obj b), p.IsHomLift w α → p.IsHomLift r β →
           u ≫ α = v ≫ β →
-          ∃! φ : a ⟶ b, c ≫ Fiber.fiberInclusion.map φ = α ∧
-            d ≫ Fiber.fiberInclusion.map φ = β) :
+          ∃! φ : a ⟶ b, c ≫ Functor.Fiber.fiberInclusion.map φ = α ∧
+            d ≫ Functor.Fiber.fiberInclusion.map φ = β) :
     (fiberSquareRestriction p i q r w hsq).Full where
   map_surjective {a b} τ := by
     obtain ⟨aV, aU', aU, c, d, u, v, hc, hd, hu, hv, huv, hglue⟩ := hFF a
-    let eV := IsCartesian.domainUniqueUpToIso p w (fiberPullbackHom p w a) c
-    let eU' := IsCartesian.domainUniqueUpToIso p r (fiberPullbackHom p r a) d
-    have heV : eV.hom ≫ fiberPullbackHom p w a = c := IsCartesian.fac p w _ c
-    have heU' : eU'.hom ≫ fiberPullbackHom p r a = d := IsCartesian.fac p r _ d
+    let eV := Functor.IsCartesian.domainUniqueUpToIso p w (fiberPullbackHom p w a) c
+    let eU' := Functor.IsCartesian.domainUniqueUpToIso p r (fiberPullbackHom p r a) d
+    have heV : eV.hom ≫ fiberPullbackHom p w a = c := Functor.IsCartesian.fac p w _ c
+    have heU' : eU'.hom ≫ fiberPullbackHom p r a = d := Functor.IsCartesian.fac p r _ d
     let σ : (fiberPullback p w).obj a ⟶ (fiberPullback p w).obj b := τ.fst
     let ρ : (fiberPullback p r).obj a ⟶ (fiberPullback p r).obj b := τ.snd
-    let sa := Fiber.fiberInclusion.map ((fiberPullbackSquareIso p i q r w hsq).hom.app a)
-    let sb := Fiber.fiberInclusion.map ((fiberPullbackSquareIso p i q r w hsq).hom.app b)
-    have hτ : Fiber.fiberInclusion.map ((fiberPullback p q).map σ) ≫ sb =
-        sa ≫ Fiber.fiberInclusion.map ((fiberPullback p i).map ρ) := by
+    let sa := Functor.Fiber.fiberInclusion.map ((fiberPullbackSquareIso p i q r w hsq).hom.app a)
+    let sb := Functor.Fiber.fiberInclusion.map ((fiberPullbackSquareIso p i q r w hsq).hom.app b)
+    have hτ : Functor.Fiber.fiberInclusion.map ((fiberPullback p q).map σ) ≫ sb =
+        sa ≫ Functor.Fiber.fiberInclusion.map ((fiberPullback p i).map ρ) := by
       have h0 : (fiberPullback p q).map σ ≫ (fiberPullbackSquareIso p i q r w hsq).hom.app b =
           (fiberPullbackSquareIso p i q r w hsq).hom.app a ≫ (fiberPullback p i).map ρ := τ.w
       simp only [sa, sb, ← Functor.map_comp, h0]
-    let α := eV.hom ≫ Fiber.fiberInclusion.map σ ≫ fiberPullbackHom p w b
-    let β := eU'.hom ≫ Fiber.fiberInclusion.map ρ ≫ fiberPullbackHom p r b
-    let k := IsCartesian.map p q (fiberPullbackHom p q ((fiberPullback p w).obj a)) (u ≫ eV.hom)
-    let k' := IsCartesian.map p i (fiberPullbackHom p i ((fiberPullback p r).obj a))
+    let α := eV.hom ≫ Functor.Fiber.fiberInclusion.map σ ≫ fiberPullbackHom p w b
+    let β := eU'.hom ≫ Functor.Fiber.fiberInclusion.map ρ ≫ fiberPullbackHom p r b
+    let k := Functor.IsCartesian.map p q (fiberPullbackHom p q ((fiberPullback p w).obj a)) (u ≫ eV.hom)
+    let k' := Functor.IsCartesian.map p i (fiberPullbackHom p i ((fiberPullback p r).obj a))
       (v ≫ eU'.hom)
     have hk : k ≫ fiberPullbackHom p q ((fiberPullback p w).obj a) = u ≫ eV.hom :=
-      IsCartesian.fac p q _ _
+      Functor.IsCartesian.fac p q _ _
     have hk' : k' ≫ fiberPullbackHom p i ((fiberPullback p r).obj a) = v ≫ eU'.hom :=
-      IsCartesian.fac p i _ _
+      Functor.IsCartesian.fac p i _ _
     have hkk : k ≫ sa = k' := by
-      apply IsCartesian.ext p (i ≫ r)
+      apply Functor.IsCartesian.ext p (i ≫ r)
         (fiberPullbackHom p i ((fiberPullback p r).obj a) ≫ fiberPullbackHom p r a)
       rw [Category.assoc, fiberInclusion_map_fiberPullbackSquareIso_hom_app, reassoc_of% hk,
         reassoc_of% hk', heV, heU', huv]
@@ -198,12 +200,12 @@ theorem fiberSquareRestriction_full
       fiberInclusion_map_fiberPullbackSquareIso_hom_app p i q r w hsq b
     have hαβ : u ≫ α = v ≫ β := by
       calc u ≫ α = k ≫ fiberPullbackHom p q ((fiberPullback p w).obj a) ≫
-            Fiber.fiberInclusion.map σ ≫ fiberPullbackHom p w b := by
+            Functor.Fiber.fiberInclusion.map σ ≫ fiberPullbackHom p w b := by
               simp only [α, reassoc_of% hk]
-        _ = k ≫ Fiber.fiberInclusion.map ((fiberPullback p q).map σ) ≫ sb ≫
+        _ = k ≫ Functor.Fiber.fiberInclusion.map ((fiberPullback p q).map σ) ≫ sb ≫
             fiberPullbackHom p i ((fiberPullback p r).obj b) ≫ fiberPullbackHom p r b := by
               rw [← fiberPullback_map_fac_assoc p q σ (fiberPullbackHom p w b), e3]
-        _ = k ≫ sa ≫ Fiber.fiberInclusion.map ((fiberPullback p i).map ρ) ≫
+        _ = k ≫ sa ≫ Functor.Fiber.fiberInclusion.map ((fiberPullback p i).map ρ) ≫
             fiberPullbackHom p i ((fiberPullback p r).obj b) ≫ fiberPullbackHom p r b := by
               rw [reassoc_of% hτ]
         _ = v ≫ β := by
@@ -218,35 +220,35 @@ theorem fiberSquareRestriction_full
 /-- **Gluing of objects along a square makes the comparison functor essentially surjective.** -/
 theorem fiberSquareRestriction_essSurj
     (hES : ∀ (xV : p.Fiber V) (xU' : p.Fiber U') (xU : 𝒳)
-      (u : xU ⟶ Fiber.fiberInclusion.obj xV) (v : xU ⟶ Fiber.fiberInclusion.obj xU'),
+      (u : xU ⟶ Functor.Fiber.fiberInclusion.obj xV) (v : xU ⟶ Functor.Fiber.fiberInclusion.obj xU'),
       p.IsCartesian q u → p.IsCartesian i v →
-      ∃ (a : p.Fiber V') (μ : Fiber.fiberInclusion.obj xV ⟶ Fiber.fiberInclusion.obj a)
-        (ν : Fiber.fiberInclusion.obj xU' ⟶ Fiber.fiberInclusion.obj a),
+      ∃ (a : p.Fiber V') (μ : Functor.Fiber.fiberInclusion.obj xV ⟶ Functor.Fiber.fiberInclusion.obj a)
+        (ν : Functor.Fiber.fiberInclusion.obj xU' ⟶ Functor.Fiber.fiberInclusion.obj a),
         p.IsCartesian w μ ∧ p.IsCartesian r ν ∧ u ≫ μ = v ≫ ν) :
     (fiberSquareRestriction p i q r w hsq).EssSurj where
   mem_essImage x := by
-    let e := (Fiber.fiberInclusion (p := p) (S := U)).mapIso x.iso
+    let e := (Functor.Fiber.fiberInclusion (p := p) (S := U)).mapIso x.iso
     have he : p.IsHomLift (𝟙 U) e.hom := by
-      change p.IsHomLift (𝟙 U) (Fiber.fiberInclusion.map x.iso.hom)
+      change p.IsHomLift (𝟙 U) (Functor.Fiber.fiberInclusion.map x.iso.hom)
       infer_instance
     have hcart : p.IsCartesian i (e.hom ≫ fiberPullbackHom p i x.snd) :=
-      IsCartesian.of_iso_comp p i (fiberPullbackHom p i x.snd) e
+      Functor.IsCartesian.of_iso_comp p i (fiberPullbackHom p i x.snd) e
     obtain ⟨a, μ, ν, hμ, hν, huv⟩ := hES x.fst x.snd _ (fiberPullbackHom p q x.fst)
       (e.hom ≫ fiberPullbackHom p i x.snd) inferInstance hcart
-    let eV := IsCartesian.domainUniqueUpToIso p w μ (fiberPullbackHom p w a)
-    let eU' := IsCartesian.domainUniqueUpToIso p r ν (fiberPullbackHom p r a)
-    have heV : eV.hom ≫ μ = fiberPullbackHom p w a := IsCartesian.fac p w _ _
-    have heU' : eU'.hom ≫ ν = fiberPullbackHom p r a := IsCartesian.fac p r _ _
+    let eV := Functor.IsCartesian.domainUniqueUpToIso p w μ (fiberPullbackHom p w a)
+    let eU' := Functor.IsCartesian.domainUniqueUpToIso p r ν (fiberPullbackHom p r a)
+    have heV : eV.hom ≫ μ = fiberPullbackHom p w a := Functor.IsCartesian.fac p w _ _
+    have heU' : eU'.hom ≫ ν = fiberPullbackHom p r a := Functor.IsCartesian.fac p r _ _
     let eₗ : (fiberPullback p w).obj a ≅ x.fst := fiberIsoMk p eV inferInstance
     let eᵣ : (fiberPullback p r).obj a ≅ x.snd := fiberIsoMk p eU' inferInstance
     refine ⟨a, ⟨CategoricalPullback.mkIso eₗ eᵣ ?_⟩⟩
     change (fiberPullback p q).map eₗ.hom ≫ x.iso.hom =
       (fiberPullbackSquareIso p i q r w hsq).hom.app a ≫ (fiberPullback p i).map eᵣ.hom
-    apply Fiber.hom_ext
-    apply IsCartesian.ext p (i ≫ r) (fiberPullbackHom p i x.snd ≫ ν)
+    apply Functor.Fiber.hom_ext
+    apply Functor.IsCartesian.ext p (i ≫ r) (fiberPullbackHom p i x.snd ≫ ν)
     simp only [Functor.map_comp, Category.assoc]
-    have hl : Fiber.fiberInclusion.map eₗ.hom ≫ μ = fiberPullbackHom p w a := heV
-    have hr : Fiber.fiberInclusion.map eᵣ.hom ≫ ν = fiberPullbackHom p r a := heU'
+    have hl : Functor.Fiber.fiberInclusion.map eₗ.hom ≫ μ = fiberPullbackHom p w a := heV
+    have hr : Functor.Fiber.fiberInclusion.map eᵣ.hom ≫ ν = fiberPullbackHom p r a := heU'
     simp only [e, Functor.mapIso_hom, Category.assoc] at huv
     rw [← huv, fiberPullback_map_fac_assoc p q eₗ.hom μ, fiberPullback_map_fac_assoc p i eᵣ.hom ν,
       hl, hr, fiberInclusion_map_fiberPullbackSquareIso_hom_app p i q r w hsq a]
@@ -254,20 +256,20 @@ theorem fiberSquareRestriction_essSurj
 /-- **The comparison functor of a square of fibre categories is an equivalence** as soon as
 morphisms and objects glue along the square. -/
 theorem isEquivalence_fiberSquareRestriction
-    (hFF : ∀ a : p.Fiber V', ∃ (aV aU' aU : 𝒳) (c : aV ⟶ Fiber.fiberInclusion.obj a)
-      (d : aU' ⟶ Fiber.fiberInclusion.obj a) (u : aU ⟶ aV) (v : aU ⟶ aU'),
+    (hFF : ∀ a : p.Fiber V', ∃ (aV aU' aU : 𝒳) (c : aV ⟶ Functor.Fiber.fiberInclusion.obj a)
+      (d : aU' ⟶ Functor.Fiber.fiberInclusion.obj a) (u : aU ⟶ aV) (v : aU ⟶ aU'),
       p.IsCartesian w c ∧ p.IsCartesian r d ∧ p.IsHomLift q u ∧ p.IsHomLift i v ∧
         u ≫ c = v ≫ d ∧
-        ∀ (b : p.Fiber V') (α : aV ⟶ Fiber.fiberInclusion.obj b)
-          (β : aU' ⟶ Fiber.fiberInclusion.obj b), p.IsHomLift w α → p.IsHomLift r β →
+        ∀ (b : p.Fiber V') (α : aV ⟶ Functor.Fiber.fiberInclusion.obj b)
+          (β : aU' ⟶ Functor.Fiber.fiberInclusion.obj b), p.IsHomLift w α → p.IsHomLift r β →
           u ≫ α = v ≫ β →
-          ∃! φ : a ⟶ b, c ≫ Fiber.fiberInclusion.map φ = α ∧
-            d ≫ Fiber.fiberInclusion.map φ = β)
+          ∃! φ : a ⟶ b, c ≫ Functor.Fiber.fiberInclusion.map φ = α ∧
+            d ≫ Functor.Fiber.fiberInclusion.map φ = β)
     (hES : ∀ (xV : p.Fiber V) (xU' : p.Fiber U') (xU : 𝒳)
-      (u : xU ⟶ Fiber.fiberInclusion.obj xV) (v : xU ⟶ Fiber.fiberInclusion.obj xU'),
+      (u : xU ⟶ Functor.Fiber.fiberInclusion.obj xV) (v : xU ⟶ Functor.Fiber.fiberInclusion.obj xU'),
       p.IsCartesian q u → p.IsCartesian i v →
-      ∃ (a : p.Fiber V') (μ : Fiber.fiberInclusion.obj xV ⟶ Fiber.fiberInclusion.obj a)
-        (ν : Fiber.fiberInclusion.obj xU' ⟶ Fiber.fiberInclusion.obj a),
+      ∃ (a : p.Fiber V') (μ : Functor.Fiber.fiberInclusion.obj xV ⟶ Functor.Fiber.fiberInclusion.obj a)
+        (ν : Functor.Fiber.fiberInclusion.obj xU' ⟶ Functor.Fiber.fiberInclusion.obj a),
         p.IsCartesian w μ ∧ p.IsCartesian r ν ∧ u ≫ μ = v ≫ ν) :
     (fiberSquareRestriction p i q r w hsq).IsEquivalence where
   faithful := fiberSquareRestriction_faithful p i q r w hsq hFF
@@ -279,3 +281,4 @@ end Square
 end CategoryTheory.Functor
 
 end
+end Stacks

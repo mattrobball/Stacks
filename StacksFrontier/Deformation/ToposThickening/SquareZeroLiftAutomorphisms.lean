@@ -51,9 +51,10 @@ has objects in an arbitrary universe and morphisms in the universe of the sectio
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d d₀ u u'
 
@@ -102,3 +103,4 @@ def squareZeroLiftAutEquiv (L : DerivedLift (derivedExtensionOfScalarsData.{d, d
 end Deformation.ComplexLift
 
 end
+end Stacks

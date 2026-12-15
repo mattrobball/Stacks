@@ -49,6 +49,7 @@ representatives are homotopic because `F` is K-projective, and that homotopy des
 `Homotopy.comm` into the three displayed relations.
 -/
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace TwoTermComplexExt
@@ -453,3 +454,4 @@ theorem exists_homotopy_components_of_Q_map_eq
   exact exists_homotopy_components_of_homotopy M K hM_pos hK ab ab' hab_2 hab'_2 H
 
 end TwoTermComplexExt
+end Stacks

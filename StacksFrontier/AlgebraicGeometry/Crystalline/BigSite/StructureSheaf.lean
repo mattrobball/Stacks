@@ -86,9 +86,10 @@ structure presheaf that restriction is the structure sheaf of the ambient scheme
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -114,10 +115,10 @@ theorem isIso_restrictOpenHom_top (A : Thickening S) :
     IsIso (A.restrictOpenHom (⊤ : A.thickening.target.scheme.Opens)) := by
   have hs : IsIso (A.restrictOpenHom (⊤ : A.thickening.target.scheme.Opens)).sourceHom := by
     rw [restrictOpenHom_sourceHom]
-    exact isIso_ι_of_eq_top rfl
+    exact AlgebraicGeometry.isIso_ι_of_eq_top rfl
   have ht : IsIso (A.restrictOpenHom (⊤ : A.thickening.target.scheme.Opens)).targetHom.hom := by
     rw [restrictOpenHom_targetHom, DividedPowerScheme.restrictι_hom]
-    exact isIso_ι_of_eq_top rfl
+    exact AlgebraicGeometry.isIso_ι_of_eq_top rfl
   exact isIso_of_isIso_sourceHom_targetHom _
 
 /-- **The universal property of the restriction of an object of `CRIS(X/S)` to an open `V` of its
@@ -337,3 +338,4 @@ def crystallineStructureSheaf (S : GlobalCrystallineSituation.{u}) :
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

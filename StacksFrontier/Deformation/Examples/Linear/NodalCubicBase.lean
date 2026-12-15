@@ -57,6 +57,7 @@ non-solvability argument work.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -204,3 +205,4 @@ theorem not_isASSol_ncY : ¬ ∃ a : NC, IsASSol ncY a := by
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

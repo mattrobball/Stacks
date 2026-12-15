@@ -52,16 +52,18 @@ over `V`, the sections over `g'⁻¹U ∩ f'⁻¹V'` are the tensor product
 * [The Stacks Project, Lemma 10.75.5 (00M3)](https://stacks.math.columbia.edu/tag/00M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 open RingTheory.TorIndependence
 
 universe u v
 
 namespace RingHom
+open scoped _root_.RingHom
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -115,7 +117,7 @@ of `B` over `A` to relative pseudo-coherence of `A' ⊗[A] B` over `A'`; the der
 @[sga "6 III 1.1.3" "Clause (ii)",
   sga "6 III 1.10" "special case",
   sga "6 III 4.7" "(a), special case"]
-private theorem _root_.Algebra.PseudoCoherent.baseChange_of_flat
+private theorem _root_.Stacks.Algebra.PseudoCoherent.baseChange_of_flat
     {A B A' : Type u} [CommRing A] [CommRing B] [CommRing A']
     [Algebra A B] [Algebra A A'] [Module.Flat A A']
     [h : Algebra.PseudoCoherent A B] :
@@ -124,7 +126,7 @@ private theorem _root_.Algebra.PseudoCoherent.baseChange_of_flat
   let : Algebra A' (A' ⊗[A] B) := Algebra.TensorProduct.leftAlgebra
   obtain ⟨_, hrel⟩ := Algebra.pseudoCoherent_iff_exists_isModuleRelativelyPseudoCoherent.mp h
   have hfFlat : (Algebra.TensorProduct.includeRight.toRingHom : B →+* A' ⊗[A] B).Flat :=
-    flat_algebraMap_iff.mpr <| Module.Flat.isBaseChange A B A' (A' ⊗[A] B)
+    RingHom.flat_algebraMap_iff.mpr <| Module.Flat.isBaseChange A B A' (A' ⊗[A] B)
       (Algebra.IsPushout.out (R := A) (S := B) (R' := A') (S' := A' ⊗[A] B))
   have hmain :=
     PseudoCoherence.derivedExtensionScalars_preserves_relativelyPseudoCoherent_of_torIndependent
@@ -139,7 +141,7 @@ private theorem _root_.Algebra.PseudoCoherent.baseChange_of_flat
 /-- **The algebra content of Stacks 0680.** Let `A → B` be a pseudo-coherent ring map and let
 `A → A'` be flat. Then the base change `A' → B'` is pseudo-coherent, for any presentation of
 `B'` as the pushout `A' ⊗_A B`. -/
-theorem _root_.Algebra.PseudoCoherent.of_isPushout_of_flat
+theorem _root_.Stacks.Algebra.PseudoCoherent.of_isPushout_of_flat
     (A B : Type u) {A' : Type u} {B' : Type v} [CommRing A] [CommRing B] [CommRing A']
     [CommRing B'] [Algebra A B] [Algebra A A'] [Algebra A B'] [Algebra B B'] [Algebra A' B']
     [IsScalarTower A B B'] [IsScalarTower A A' B']
@@ -157,18 +159,18 @@ namespace AlgebraicGeometry
 pseudo-coherent: if `f : X ⟶ S` is pseudo-coherent, `g : S' ⟶ S` is flat and the square with
 sides `g' : X' ⟶ X` and `f' : X' ⟶ S'` is cartesian, then `f'` is pseudo-coherent. -/
 @[stacks 0680]
-theorem pseudoCoherent_of_isPullback_of_flat {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
-    {g' : X' ⟶ X} {f' : X' ⟶ S'} (sq : IsPullback g' f' f g) [Flat g] [PseudoCoherent f] :
+theorem pseudoCoherent_of_isPullback_of_flat {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+    {g' : X' ⟶ X} {f' : X' ⟶ S'} (sq : IsPullback g' f' f g) [AlgebraicGeometry.Flat g] [PseudoCoherent f] :
     PseudoCoherent f' := by
-  refine (HasRingHomProperty.iff_exists_appLE (P := @PseudoCoherent)
+  refine (AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @PseudoCoherent)
     RingHom.pseudoCoherent_stableUnderCompositionWithLocalizationAway.left).mpr fun x ↦ ?_
-  obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show f.base (g'.base x) ∈ (⊤ : S.Opens) from trivial)
   have hbase : g.base (f'.base x) = f.base (g'.base x) :=
     (congrArg (fun q : X' ⟶ S => q.base x) sq.w).symm
-  obtain ⟨U, hU, hxU, hUV⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hxU, hUV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show g'.base x ∈ f ⁻¹ᵁ V from hxV)
-  obtain ⟨V', hV', hxV', hV'V⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V', hV', hxV', hV'V⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show f'.base x ∈ g ⁻¹ᵁ V by simpa [hbase] using hxV)
   have hsq := isPushout_appLE_of_isPullback sq hV hU hUV hV' hV'V rfl
   have hcomp : (g'.appLE U (g' ⁻¹ᵁ U ⊓ f' ⁻¹ᵁ V') inf_le_left).hom.comp
@@ -194,17 +196,18 @@ theorem pseudoCoherent_of_isPullback_of_flat {X X' S S' : Scheme.{u}} {f : X ⟶
   have := algebra_isPushout_appLE_of_isPullback sq hV hU hUV hV' hV'V rfl
     (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)
   have : Module.Flat Γ(S, V) Γ(S', V') :=
-    HasRingHomProperty.appLE @Flat g ‹Flat g› ⟨V, hV⟩ ⟨V', hV'⟩ hV'V
-  exact (HasRingHomProperty.appLE @PseudoCoherent f ‹PseudoCoherent f› ⟨V, hV⟩ ⟨U, hU⟩
+    AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Flat g ‹AlgebraicGeometry.Flat g› ⟨V, hV⟩ ⟨V', hV'⟩ hV'V
+  exact (AlgebraicGeometry.HasRingHomProperty.appLE @PseudoCoherent f ‹PseudoCoherent f› ⟨V, hV⟩ ⟨U, hU⟩
     hUV).of_isPushout_of_flat
 
 /-- The `pullback` spelling of `AlgebraicGeometry.pseudoCoherent_of_isPullback_of_flat`: the
 projection to a flat base from the fibre product of a pseudo-coherent morphism with it is
 pseudo-coherent. -/
-theorem pseudoCoherent_pullback_snd {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [Flat g]
+theorem pseudoCoherent_pullback_snd {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [AlgebraicGeometry.Flat g]
     [PseudoCoherent f] : PseudoCoherent (Limits.pullback.snd f g) :=
   pseudoCoherent_of_isPullback_of_flat (IsPullback.of_hasPullback f g)
 
 end AlgebraicGeometry
 
 end
+end Stacks

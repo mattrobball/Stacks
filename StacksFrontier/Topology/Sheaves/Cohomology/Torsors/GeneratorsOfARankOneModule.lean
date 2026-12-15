@@ -85,7 +85,7 @@ namespace Stacks.Cohomology.Generators
 /-- The functor sending a commutative ring to its multiplicative group of units,
 regarded as an additive commutative group. -/
 public abbrev unitsAddCommGrpFunctor :
-    Functor CommRingCat.{u} AddCommGrpCat.{u} :=
+    CategoryTheory.Functor CommRingCat.{u} AddCommGrpCat.{u} :=
   forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙ CommGrpCat.toAddCommGrp
 
 /-- The sheaf of units of a ringed space, written additively. -/

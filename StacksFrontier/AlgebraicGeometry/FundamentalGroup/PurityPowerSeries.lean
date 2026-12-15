@@ -64,7 +64,7 @@ public theorem isEquivalence_finiteEtaleBaseChange_and_hasPurity_mvPowerSeries (
     (hV₂ : ∀ q : PrimeSpectrum (MvPowerSeries (Fin d) A),
       q.asIdeal = Ideal.map (MvPowerSeries.C : A →+* MvPowerSeries (Fin d) A)
         (maximalIdeal A) → q ∈ V) :
-    (finiteEtaleBaseChange V.ι).IsEquivalence ∧ HasPurity (MvPowerSeries (Fin d) A) := by
+    (AlgebraicGeometry.finiteEtaleBaseChange V.ι).IsEquivalence ∧ AlgebraicGeometry.HasPurity (MvPowerSeries (Fin d) A) := by
   have hCA : algebraMap A (MvPowerSeries (Fin d) A) =
       (MvPowerSeries.C : A →+* MvPowerSeries (Fin d) A) := by
     ext a; simp [MvPowerSeries.algebraMap_apply]
@@ -79,7 +79,7 @@ public theorem isEquivalence_finiteEtaleBaseChange_and_hasPurity_mvPowerSeries (
       (hW₂ : ∀ q : PrimeSpectrum (MvPowerSeries (Fin d) A),
         q.asIdeal = Ideal.map (MvPowerSeries.C : A →+* MvPowerSeries (Fin d) A)
           (maximalIdeal A) → q ∈ W) :
-      (finiteEtaleBaseChange W.ι).IsEquivalence :=
+      (AlgebraicGeometry.finiteEtaleBaseChange W.ι).IsEquivalence :=
     isEquivalence_finiteEtaleBaseChange_mvPowerSeries A d hd hdepth W hW₁ hW₂
       (dense_of_comap_ne_maximalIdeal_mem_of_flat A (MvPowerSeries (Fin d) A) hdepth₁ W
         fun q hq => hW₁ q (hCA ▸ hq))

@@ -22,12 +22,14 @@ summands of the total tensor complex, and shows that, read over `R₀`, it is th
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section SingleTensor
 
@@ -159,7 +161,7 @@ theorem ι_modelRestrictIso_inv (M : CochainComplex (ModuleCat.{u} A) ℤ) (p q 
     (modelBifunctorIso (M.X p) (F.X q)).inv ≫
       (ModuleCat.restrictScalars (algebraMap R₀ B₀)).map
         (HomologicalComplex.ιMapBifunctor M F modelBifunctor (ComplexShape.up ℤ) p q n h) :=
-  Functor.ι_mapBifunctorTotalIso_inv (modelBifunctor (R := R) (A := A) (R₀ := R₀))
+  CategoryTheory.Functor.ι_mapBifunctorTotalIso_inv (modelBifunctor (R := R) (A := A) (R₀ := R₀))
     (curriedTensor (ModuleCat.{u} R₀))
     (ModuleCat.restrictScalars (algebraMap R A) ⋙ baseChangeFunctor R R₀) (𝟭 _)
     (ModuleCat.restrictScalars (algebraMap R₀ B₀)) modelBifunctorIso
@@ -505,3 +507,4 @@ theorem modelMapE_restrict (M : CochainComplex (ModuleCat.{u} A) ℤ) :
     rw [ι_modelMapE_eq_zero F ε M p q n hq hpq, Functor.map_zero, comp_zero, zero_comp]
 
 end RingTheory.TorIndependence
+end Stacks

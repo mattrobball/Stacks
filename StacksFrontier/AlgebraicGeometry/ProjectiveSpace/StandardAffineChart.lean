@@ -73,21 +73,23 @@ against it in tactic mode.
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open HomogeneousLocalization Stacks.AlgebraicGeometry.ProjPolyChart
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.HomogeneousLocalization Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.SectionsToProjectiveSpace
 
 namespace AlgebraicGeometry.projectiveSpaceOver
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
-attribute [local implicit_reducible] projectiveSpaceAtUniverse AffineSpace
+attribute [local implicit_reducible] projectiveSpaceAtUniverse AlgebraicGeometry.AffineSpace
 
 variable {σ : Type u} (n : ℕ) (i : Fin (n + 1)) (e : σ ≃ {j : Fin (n + 1) // j ≠ i})
-  (S : Scheme.{u})
+  (S : AlgebraicGeometry.Scheme.{u})
 
 /-! ### The coordinate ring of a standard chart of the integral model -/
 
@@ -115,30 +117,30 @@ instance isIso_ofHom_chartRingHom : IsIso (CommRingCat.ofHom (chartRingHom n i e
 coordinate ring by `AlgebraicGeometry.Proj.basicOpenIsoSpec`, the variable `Tᵢ` being
 homogeneous of degree one, and that ring is a polynomial ring in `n` variables by
 `AlgebraicGeometry.projectiveSpaceOver.chartRingEquiv`. -/
-def chartIsoBasicOpen : Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))) ≅
-    (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)).toScheme :=
-  asIso (Spec.map (CommRingCat.ofHom (chartRingHom n i e))) ≪≫
-    (Proj.basicOpenIsoSpec (coordGrading.{u} n) (MvPolynomial.X i)
+def chartIsoBasicOpen : AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))) ≅
+    (AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)).toScheme :=
+  asIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartRingHom n i e))) ≪≫
+    (AlgebraicGeometry.Proj.basicOpenIsoSpec (coordGrading.{u} n) (MvPolynomial.X i)
       (X_mem_one (ULift.{u} ℤ) n i) one_pos).symm
 
 /-- **The `i`-th standard affine chart of the integral model `ℙⁿ_ℤ`**, as an open immersion of
 `𝔸ⁿ_ℤ` onto `D₊(Tᵢ)`. -/
-def affineChartAtUniverse : Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))) ⟶
+def affineChartAtUniverse : AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))) ⟶
     projectiveSpaceAtUniverse.{u} n :=
-  (chartIsoBasicOpen n i e).hom ≫ (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)).ι
+  (chartIsoBasicOpen n i e).hom ≫ (AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)).ι
 
 /-- The `i`-th standard affine chart of `ℙⁿ_ℤ` is an open immersion. -/
-instance : IsOpenImmersion (affineChartAtUniverse n i e) := by
+instance : AlgebraicGeometry.IsOpenImmersion (affineChartAtUniverse n i e) := by
   unfold affineChartAtUniverse
   infer_instance
 
 /-- The image of the `i`-th standard affine chart of `ℙⁿ_ℤ` is `D₊(Tᵢ)`. -/
 theorem opensRange_affineChartAtUniverse :
     (affineChartAtUniverse n i e).opensRange =
-      Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) := by
+      AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) := by
   unfold affineChartAtUniverse
-  rw [Scheme.Hom.opensRange_comp_of_isIso]
-  exact (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)).opensRange_ι
+  rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso]
+  exact (AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)).opensRange_ι
 
 /-! ### The standard affine charts of `ℙⁿ_S` -/
 
@@ -151,9 +153,9 @@ def affineChart : 𝔸(σ; S) ⟶ projectiveSpaceOver n S :=
     (𝟙 S) (affineChartAtUniverse n i e) (𝟙 _) (by simp) (by simp)
 
 /-- The `i`-th standard affine chart of `ℙⁿ_S` is an open immersion. -/
-instance : IsOpenImmersion (affineChart n i e S) := by
+instance : AlgebraicGeometry.IsOpenImmersion (affineChart n i e S) := by
   unfold affineChart
-  exact MorphismProperty.pullbackMap (P := @IsOpenImmersion) inferInstance inferInstance
+  exact MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsOpenImmersion) inferInstance inferInstance
     (by simp) (by simp)
 
 /-- The `i`-th standard affine chart of `ℙⁿ_S` composed with the projection of `ℙⁿ_S` to the
@@ -162,7 +164,7 @@ theorem affineChart_comp_fst :
     affineChart n i e S ≫ pullback.fst (terminal.from S)
         (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
       pullback.fst (terminal.from S)
-        (terminal.from (Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))))) :=
+        (terminal.from (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))))) :=
   (pullback.lift_fst _ _ _).trans (Category.comp_id _)
 
 /-- The `i`-th standard affine chart of `ℙⁿ_S` composed with the projection of `ℙⁿ_S` to the
@@ -172,7 +174,7 @@ theorem affineChart_comp_snd :
     affineChart n i e S ≫ pullback.snd (terminal.from S)
         (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
       pullback.snd (terminal.from S)
-          (terminal.from (Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))))) ≫
+          (terminal.from (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))))) ≫
         affineChartAtUniverse n i e :=
   pullback.lift_snd _ _ _
 
@@ -187,7 +189,7 @@ integral model. -/
 @[reassoc]
 theorem affineChart_toIntegralAtUniverse :
     affineChart n i e S ≫ toIntegralAtUniverse n S =
-      AffineSpace.toSpecMvPoly σ S ≫ affineChartAtUniverse n i e :=
+      AlgebraicGeometry.AffineSpace.toSpecMvPoly σ S ≫ affineChartAtUniverse n i e :=
   affineChart_comp_snd n i e S
 
 /-- The `i`-th standard affine chart of `ℙⁿ_S` is the base change of the `i`-th standard affine
@@ -195,7 +197,7 @@ chart of the integral model: `𝔸ⁿ_S` is the fibre product of `ℙⁿ_S` and 
 def pullbackIsoAffineSpace :
     𝔸(σ; S) ≅ pullback (toIntegralAtUniverse n S) (affineChartAtUniverse n i e) where
   hom := pullback.lift (affineChart n i e S) (pullback.snd (terminal.from S)
-    (terminal.from (Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))))))
+    (terminal.from (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial σ (ULift.{u} ℤ))))))
     (affineChart_comp_snd n i e S)
   inv := pullback.lift (pullback.fst _ _ ≫ pullback.fst (terminal.from S)
     (terminal.from (projectiveSpaceAtUniverse.{u} n))) (pullback.snd _ _)
@@ -227,7 +229,7 @@ theorem range_affineChart :
   have h : ((pullbackIsoAffineSpace n i e S).hom ≫
       pullback.fst (toIntegralAtUniverse n S) (affineChartAtUniverse n i e)).opensRange =
       standardChart n S i := by
-    rw [Scheme.Hom.opensRange_comp_of_isIso, Scheme.Hom.opensRange_pullbackFst,
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso, AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst,
       opensRange_affineChartAtUniverse]
     rfl
   rw [← pullbackIsoAffineSpace_hom_fst n i e S, ← h]
@@ -241,15 +243,15 @@ theorem opensRange_affineChart :
 /-- **The `i`-th standard chart of `ℙⁿ_S` is affine `n`-space over `S`**: the identification
 `D₊(Tᵢ) ≅ 𝔸ⁿ_S`. -/
 def standardChartIso : 𝔸(σ; S) ≅ (standardChart n S i).toScheme :=
-  IsOpenImmersion.isoOfRangeEq (affineChart n i e S) (standardChart n S i).ι
-    ((range_affineChart n i e S).trans (Scheme.Opens.range_ι _).symm)
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (affineChart n i e S) (standardChart n S i).ι
+    ((range_affineChart n i e S).trans (AlgebraicGeometry.Scheme.Opens.range_ι _).symm)
 
 /-- The identification `AlgebraicGeometry.projectiveSpaceOver.standardChartIso` followed by the
 inclusion of the `i`-th standard chart into `ℙⁿ_S` is the `i`-th standard affine chart. -/
 @[reassoc (attr := simp)]
 theorem standardChartIso_hom_ι :
     (standardChartIso n i e S).hom ≫ (standardChart n S i).ι = affineChart n i e S :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 /-- The identification of the `i`-th standard chart of `ℙⁿ_S` with `𝔸ⁿ_S` is a morphism over
 `S`. -/
@@ -262,6 +264,7 @@ theorem standardChartIso_hom_ι_over :
 end AlgebraicGeometry.projectiveSpaceOver
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -272,10 +275,10 @@ the base, which gives a closed immersion into an affine space over the base
 of a projective space over the base
 (`AlgebraicGeometry.projectiveSpaceOver.affineChart`), and a closed immersion followed by an
 open immersion is an immersion. This is a case of [Stacks, Tag 02O5]. -/
-theorem exists_isImmersion_projectiveSpaceOver_of_isAffine {Y S : Scheme.{u}} (g : Y ⟶ S)
-    [IsAffine Y] [IsAffine S] [LocallyOfFiniteType g] :
+theorem exists_isImmersion_projectiveSpaceOver_of_isAffine {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S)
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.LocallyOfFiniteType g] :
     ∃ (m : ℕ) (j : Y ⟶ projectiveSpaceOver m S),
-      IsImmersion j ∧ j ≫ (projectiveSpaceOver m S ↘ S) = g := by
+      AlgebraicGeometry.IsImmersion j ∧ j ≫ (projectiveSpaceOver m S ↘ S) = g := by
   obtain ⟨m, c, hc, hcS⟩ := exists_isClosedImmersion_affineSpace g
   have := hc
   refine ⟨m, c ≫ projectiveSpaceOver.affineChart m 0
@@ -286,3 +289,4 @@ theorem exists_isImmersion_projectiveSpaceOver_of_isAffine {Y S : Scheme.{u}} (g
 end AlgebraicGeometry
 
 end
+end Stacks

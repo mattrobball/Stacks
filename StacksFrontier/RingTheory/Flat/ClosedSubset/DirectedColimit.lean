@@ -25,6 +25,7 @@ along a closed subset to a stage of the colimit.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u v w x uS uM uL uT uA uB uLam
@@ -319,7 +320,7 @@ theorem AlgHom.rTensorSemilinear_tmul
     {S B C : Type*} [CommSemiring S] [CommSemiring B] [CommSemiring C]
     [Algebra S B] [Algebra S C] (f : B →ₐ[S] C)
     (M : Type*) [AddCommMonoid M] [Module S M] (b : B) (m : M) :
-    f.rTensorSemilinear M (b ⊗ₜ[S] m) = f b ⊗ₜ[S] m := rfl
+    (rTensorSemilinear f M (b ⊗ₜ[S] m)) = f b ⊗ₜ[S] m := rfl
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The scalar extension of a module along an algebra homomorphism is a base change. -/
@@ -332,7 +333,7 @@ theorem AlgHom.isBaseChange_rTensorSemilinear
     letI : IsScalarTower B C (C ⊗[S] M) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     IsBaseChange C
-      (⟨(f.rTensorSemilinear M).toAddHom, fun z y => (f.rTensorSemilinear M).map_smul' z y⟩ :
+      (⟨((rTensorSemilinear f M)).toAddHom, fun z y => ((rTensorSemilinear f M)).map_smul' z y⟩ :
         B ⊗[S] M →ₗ[B] C ⊗[S] M) := by
   let : Algebra B C := f.toRingHom.toAlgebra
   let : Module B (C ⊗[S] M) := Module.compHom (C ⊗[S] M) f.toRingHom
@@ -343,7 +344,7 @@ theorem AlgHom.isBaseChange_rTensorSemilinear
   apply IsBaseChange.of_equiv (TensorProduct.AlgebraTensorModule.cancelBaseChange S B C C M)
   intro z
   change (TensorProduct.AlgebraTensorModule.cancelBaseChange S B C C M)
-    (1 ⊗ₜ[B] z) = f.rTensorSemilinear M z
+    (1 ⊗ₜ[B] z) = (rTensorSemilinear f M z)
   induction z with
   | tmul b m =>
     rw [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
@@ -367,7 +368,7 @@ noncomputable def AlgHom.localizationAwayMap
 theorem AlgHom.localizationAwayMap_algebraMap
     {S B C : Type*} [CommRing S] [CommRing B] [CommRing C]
     [Algebra S B] [Algebra S C] (f : B →ₐ[S] C) (z : B) (y : C) (h : f z = y)
-    (t : B) : f.localizationAwayMap z y h (algebraMap B (Localization.Away z) t) =
+    (t : B) : (localizationAwayMap f z y h (algebraMap B (Localization.Away z) t)) =
       algebraMap C (Localization.Away y) (f t) := by
   subst y
   simp [AlgHom.localizationAwayMap, IsLocalization.Away.mapₐ, IsLocalization.Away.map]
@@ -377,8 +378,8 @@ theorem AlgHom.localizationAwayMap_mk'
     {S B C : Type*} [CommRing S] [CommRing B] [CommRing C]
     [Algebra S B] [Algebra S C] (f : B →ₐ[S] C) (z : B) (y : C) (h : f z = y)
     (t : B) (n : ℕ) :
-    f.localizationAwayMap z y h (IsLocalization.mk' (M := Submonoid.powers z)
-      (Localization.Away z) t ⟨z ^ n, ⟨n, rfl⟩⟩) =
+    (localizationAwayMap f z y h (IsLocalization.mk' (M := Submonoid.powers z)
+      (Localization.Away z) t ⟨z ^ n, ⟨n, rfl⟩⟩)) =
       IsLocalization.mk' (M := Submonoid.powers y)
         (Localization.Away y) (f t) ⟨y ^ n, ⟨n, rfl⟩⟩ := by
   subst y
@@ -405,23 +406,23 @@ theorem IsDirectedColimit.localizationAway
     (hz : ∀ ⦃i j⦄ (h : i ≤ j), b h (z i) = z j)
     (hy : ∀ i, σ i (z i) = y) :
     IsDirectedColimit (fun i => Localization.Away (z i))
-      (fun {_ _} h => (b h).localizationAwayMap _ _ (hz h))
-      (Localization.Away y) (fun i => (σ i).localizationAwayMap _ _ (hy i)) := by
+      (fun {_ _} h => (AlgHom.localizationAwayMap (b h) _ _ (hz h)))
+      (Localization.Away y) (fun i => (AlgHom.localizationAwayMap (σ i) _ _ (hy i))) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro i j k hij hjk t
     exact localizationAway_algHom_apply_eq (z i)
-      (((b hjk).localizationAwayMap _ _ (hz hjk)).comp ((b hij).localizationAwayMap _ _ (hz hij)))
-      ((b (hij.trans hjk)).localizationAwayMap _ _ (hz (hij.trans hjk)))
+      (((AlgHom.localizationAwayMap (b hjk) _ _ (hz hjk))).comp ((AlgHom.localizationAwayMap (b hij) _ _ (hz hij))))
+      ((AlgHom.localizationAwayMap (b (hij.trans hjk)) _ _ (hz (hij.trans hjk))))
       (fun t => by simp only [AlgHom.comp_apply, AlgHom.localizationAwayMap_algebraMap,
         hc.map_comp]) t
   · intro i t
-    exact localizationAway_algHom_apply_eq (z i) ((b (le_refl i)).localizationAwayMap _ _ (hz _))
+    exact localizationAway_algHom_apply_eq (z i) ((AlgHom.localizationAwayMap (b (le_refl i)) _ _ (hz _)))
       (AlgHom.id S _)
       (fun t => by simp only [AlgHom.localizationAwayMap_algebraMap, hc.map_id, AlgHom.id_apply]) t
   · intro i j hij t
     exact localizationAway_algHom_apply_eq (z i)
-      (((σ j).localizationAwayMap _ _ (hy j)).comp ((b hij).localizationAwayMap _ _ (hz hij)))
-      ((σ i).localizationAwayMap _ _ (hy i))
+      (((AlgHom.localizationAwayMap (σ j) _ _ (hy j))).comp ((AlgHom.localizationAwayMap (b hij) _ _ (hz hij))))
+      ((AlgHom.localizationAwayMap (σ i) _ _ (hy i)))
       (fun t => by simp only [AlgHom.comp_apply, AlgHom.localizationAwayMap_algebraMap,
         hc.comp]) t
   · intro t
@@ -450,19 +451,19 @@ theorem Algebra.IsPushout.localizationAway_of_algebraMap_eq
     [IsScalarTower R S U] [IsScalarTower R T U] [Algebra.IsPushout R S T U]
     (z : T) (y : U) (h : algebraMap T U z = y) :
     letI : Algebra (Localization.Away z) (Localization.Away y) :=
-      ((IsScalarTower.toAlgHom R T U).localizationAwayMap z y h).toRingHom.toAlgebra
+      ((AlgHom.localizationAwayMap (IsScalarTower.toAlgHom R T U) z y h)).toRingHom.toAlgebra
     letI : IsScalarTower R (Localization.Away z) (Localization.Away y) :=
-      IsScalarTower.of_algHom ((IsScalarTower.toAlgHom R T U).localizationAwayMap z y h)
+      IsScalarTower.of_algHom ((AlgHom.localizationAwayMap (IsScalarTower.toAlgHom R T U) z y h))
     Algebra.IsPushout R S (Localization.Away z) (Localization.Away y) := by
   let : Algebra (Localization.Away z) (Localization.Away y) :=
-    ((IsScalarTower.toAlgHom R T U).localizationAwayMap z y h).toRingHom.toAlgebra
+    ((AlgHom.localizationAwayMap (IsScalarTower.toAlgHom R T U) z y h)).toRingHom.toAlgebra
   let : IsScalarTower R (Localization.Away z) (Localization.Away y) :=
-    IsScalarTower.of_algHom ((IsScalarTower.toAlgHom R T U).localizationAwayMap z y h)
+    IsScalarTower.of_algHom ((AlgHom.localizationAwayMap (IsScalarTower.toAlgHom R T U) z y h))
   have : IsScalarTower T (Localization.Away z) (Localization.Away y) :=
     IsScalarTower.of_algebraMap_eq fun t => by
       change algebraMap T (Localization.Away y) t =
-        (IsScalarTower.toAlgHom R T U).localizationAwayMap z y h
-          (algebraMap T (Localization.Away z) t)
+        (AlgHom.localizationAwayMap (IsScalarTower.toAlgHom R T U) z y h
+          (algebraMap T (Localization.Away z) t))
       rw [AlgHom.localizationAwayMap_algebraMap]
       exact IsScalarTower.algebraMap_apply T U _ t
   have : Algebra.IsPushout R T S U := Algebra.IsPushout.symm inferInstance
@@ -528,3 +529,4 @@ theorem Module.flat_localizedModule_away_tensor_iff
       (Localization.Away g) M)
   exact ⟨fun _ => Module.Flat.of_linearEquiv (e.symm.restrictScalars A),
     fun _ => Module.Flat.of_linearEquiv (e.restrictScalars A)⟩
+end Stacks

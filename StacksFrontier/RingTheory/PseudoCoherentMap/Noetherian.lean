@@ -27,9 +27,11 @@ the module case of Stacks 067F: over a Noetherian base, relative pseudo-coherenc
 * [The Stacks Project, Lemma 15.83.2 (067I)](https://stacks.math.columbia.edu/tag/067I)
 -/
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Algebra.PseudoCoherent
+open scoped _root_.Algebra
 
 universe u
 
@@ -46,3 +48,4 @@ public theorem of_finiteType
       inferInstance)
 
 end Algebra.PseudoCoherent
+end Stacks

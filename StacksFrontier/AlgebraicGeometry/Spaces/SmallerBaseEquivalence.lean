@@ -37,15 +37,17 @@ algebraic spaces over `S'`.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- If `X` is a presheaf on the big fppf site of `S'` over the representable presheaf of
@@ -66,7 +68,7 @@ theorem isAlgebraicSpace_smallerBasePresheafEquivalence_inverse
 /-- A presheaf on the big fppf site of `S` is an algebraic space over `S` exactly when its
 lower-shriek extension along `g : S ⟶ S'` is an algebraic space over `S'`. -/
 theorem isAlgebraicSpace_viewOver_iff (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    IsAlgebraicSpace B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F) ↔
+    IsAlgebraicSpace B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) ↔
       IsAlgebraicSpace B S hS F := by
   refine ⟨fun h => ?_, isAlgebraicSpace_viewOver B S S' hS hS' g F⟩
   refine isAlgebraicSpace_of_iso B S hS
@@ -104,3 +106,4 @@ theorem spacesOverSmallerBaseEquivalence_functor :
 end AlgebraicGeometry
 
 end
+end Stacks

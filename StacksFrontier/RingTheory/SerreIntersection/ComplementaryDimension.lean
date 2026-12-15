@@ -324,7 +324,7 @@ end Sandwich
 
 section Growth
 
-open Polynomial
+open _root_.Polynomial
 
 /-- A rational polynomial that is eventually nonnegative at the natural numbers has nonnegative
 leading coefficient. -/

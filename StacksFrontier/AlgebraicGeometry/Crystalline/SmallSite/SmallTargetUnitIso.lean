@@ -45,6 +45,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,7 +57,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -376,7 +377,7 @@ theorem changeBaseRanUnit_comp_dominationPiOf (G : Sheaf (topology S) AddCommGrp
       ((ι S).op.ranCounit.app ((ι S).op ⋙ G.obj)).app (op B) = 𝟙 _ :=
     (ι S).op.ranCounit_app_app_ranAdjunction_unit_app_app G.obj (op B)
   rw [dominationPiOf, ← Category.assoc,
-    Functor.ran_map_app_comp_coneAt_π (changeBase S S' fS fX hf).op (unitPresheafMap S G)
+    CategoryTheory.Functor.ran_map_app_comp_coneAt_π (changeBase S S' fS fX hf).op (unitPresheafMap S G)
       (op ((ι S').obj D)) (ranIndex S S' fS fX hf D ((ι S).obj B) h)]
   dsimp only [ranIndex_right]
   rw [Category.assoc, ← Category.assoc ((unitPresheafMap S G).app (op ((ι S).obj B))), htri,
@@ -420,7 +421,7 @@ instance isIso_changeBaseRanUnit (G : Sheaf (topology S) AddCommGrpCat.{u + 1}) 
       changeBaseRanCone_π_comp S S' fS fX hf G.obj D d I.Y I.f]
   · refine (isLimitChangeBaseRanCone S S' fS fX hf (unitTargetPresheaf S G) D).hom_ext fun d ↦ ?_
     rw [Category.assoc,
-      Functor.ran_map_app_comp_coneAt_π (changeBase S S' fS fX hf).op (unitPresheafMap S G)
+      CategoryTheory.Functor.ran_map_app_comp_coneAt_π (changeBase S S' fS fX hf).op (unitPresheafMap S G)
         (op ((ι S').obj D)) d,
       ← Category.assoc, dominationUnitInv_comp_π, Category.id_comp]
     refine ((ι S).op.isPointwiseRightKanExtensionRanCounit ((ι S).op ⋙ G.obj)
@@ -483,3 +484,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

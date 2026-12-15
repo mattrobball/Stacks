@@ -37,13 +37,15 @@ morphism `f : X → Y` of smooth proper curves this is applied to
 * [Stacks Project, Tag 0AYT](https://stacks.math.columbia.edu/tag/0AYT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The degree jumps by the length of a zero-dimensional cokernel.** For a short exact
 sequence `0 → ℒ₁ → ℒ₂ → 𝒬 → 0` on a proper scheme of dimension at most one over `k`, with `ℒ₁`
@@ -51,12 +53,12 @@ and `ℒ₂` finite locally free of rank one and `𝒬` coherent with support of
 `deg(ℒ₂) = deg(ℒ₁) + dim_k H⁰(X, 𝒬)`: the degrees are Euler characteristics shifted by
 `χ(𝒪_X)`, the Euler characteristic is additive ([Stacks, Tag 08AA]), and
 `χ(𝒬) = dim_k H⁰(X, 𝒬)` ([Stacks, Tag 0AYT] (4)). -/
-theorem curveDegree_eq_add_finrank_of_shortExact (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsProper p] (hdim : topologicalKrullDim X ≤ 1)
+theorem curveDegree_eq_add_finrank_of_shortExact (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (hdim : topologicalKrullDim X ≤ 1)
     (S : ShortComplex X.Modules) (hS : S.ShortExact)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ 1]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₂ 1] [S.X₃.IsCoherent]
-    (h₃ : topologicalKrullDim (_root_.SheafOfModules.supp S.X₃) ≤ 0) :
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₂ 1] [(Root.SheafOfModules.IsCoherent S.X₃)]
+    (h₃ : topologicalKrullDim (SheafOfModules.supp S.X₃) ≤ 0) :
     curveDegree k p hdim S.X₂ 1 =
       curveDegree k p hdim S.X₁ 1 + Module.finrank k (cohomologyOverField k p S.X₃ 0) := by
   have := Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank k p
@@ -73,7 +75,7 @@ section Integral
 
 open Stacks.ModuleStalk Opposite
 
-variable {X : Scheme.{u}} [IsIntegral X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
 
 /-- **A morphism into a torsion-free module on an integral scheme is determined by its stalk at
 the generic point**, the germ maps of a torsion-free quasi-coherent module at the generic point
@@ -102,7 +104,7 @@ locally Noetherian scheme is a monomorphism.** Its kernel `𝒦` is a submodule 
 module `𝒩`; the stalk `𝒩_η` at the generic point is a line over the function field on which the
 stalk of the morphism is nonzero, so `𝒦_η = 0`, and a torsion-free module vanishing at the
 generic point is zero. -/
-theorem mono_of_ne_zero_of_isTorsionFree [IsLocallyNoetherian X] {N M : X.Modules}
+theorem mono_of_ne_zero_of_isTorsionFree [AlgebraicGeometry.IsLocallyNoetherian X] {N M : X.Modules}
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] [M.IsQuasicoherent]
     (hM : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree M)
     (φ : N ⟶ M) (hφ : φ ≠ 0) : Mono φ := by
@@ -137,15 +139,15 @@ end Integral
 
 section Curve
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsCurve k pX]
-  [Smooth pX]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX]
+  [AlgebraicGeometry.Smooth pX]
 
 /-- **The sheaf of differentials of a smooth curve over a field is finite locally free of rank
 one** ([Stacks, Tag 02G1]): it is finite locally free, and its rank at the generic point is the
 dimension of the curve. -/
 theorem isFiniteLocallyFreeOfRank_one_relativeDifferentials :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials pX) 1 := by
-  have := pX.isFiniteLocallyFree_relativeDifferentials
+  have := (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials pX)
   have : (Scheme.Hom.relativeDifferentials pX).IsFiniteType :=
     (Stacks.AlgebraicGeometry.CoherentKernel.isQuasicoherent_isFiniteType_of_isFiniteLocallyFree
       (F := Scheme.Hom.relativeDifferentials pX)).2
@@ -157,8 +159,8 @@ end Curve
 
 section Morphism
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-  (pY : Y ⟶ Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [Smooth pX] [Smooth pY] [IsProper pX]
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.Smooth pY] [AlgebraicGeometry.IsProper pX]
   (f : X ⟶ Y) (hf : f ≫ pY = pX)
 
 /-- **`deg(Ω_{X/k}) = deg(f^*Ω_{Y/k}) + dim_k H⁰(X, Ω_{X/Y})`** for a morphism `f : X → Y` of
@@ -167,7 +169,7 @@ smooth curves over `k`, with `X` proper, whose differential `f^*Ω_{Y/k} → Ω_
 exact ([Stacks, Tag 01UX]; on the left because a nonzero map of invertible modules on an integral
 scheme is injective), and `Ω_{X/Y}` is supported on finitely many closed points. -/
 theorem curveDegree_relativeDifferentials_eq_add_finrank
-    (hdf : Scheme.Hom.relativeDifferentialsMap f pY pX (𝟙 (Spec (.of k)))
+    (hdf : Scheme.Hom.relativeDifferentialsMap f pY pX (𝟙 (AlgebraicGeometry.Spec (.of k)))
       (by simpa using hf) ≠ 0) :
     letI := isFiniteLocallyFreeOfRank_one_relativeDifferentials pX
     letI := isFiniteLocallyFreeOfRank_one_relativeDifferentials pY
@@ -175,24 +177,24 @@ theorem curveDegree_relativeDifferentials_eq_add_finrank
     curveDegree k pX (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := pX)))
         (Scheme.Hom.relativeDifferentials pX) 1 =
       curveDegree k pX (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := pX)))
-          ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pY)) 1 +
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pY)) 1 +
         Module.finrank k (cohomologyOverField k pX (Scheme.Hom.relativeDifferentials f) 0) := by
   subst hf
   let := isFiniteLocallyFreeOfRank_one_relativeDifferentials (f ≫ pY)
   let := isFiniteLocallyFreeOfRank_one_relativeDifferentials pY
   let := isFiniteLocallyFreeOfRank_pullback f (Scheme.Hom.relativeDifferentials pY) 1
-  have : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f pY
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (f ≫ pY)
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType (f ≫ pY)
+  have : AlgebraicGeometry.LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_comp f pY
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f ≫ pY)
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType (f ≫ pY)
   have hdim : topologicalKrullDim X ≤ 1 :=
     le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f ≫ pY))
   obtain ⟨hzero, hexact⟩ := Scheme.Hom.toRelativeDifferentials_exact f pY
-  let df := Scheme.Hom.relativeDifferentialsMap f pY (f ≫ pY) (𝟙 (Spec (.of k)))
+  let df := Scheme.Hom.relativeDifferentialsMap f pY (f ≫ pY) (𝟙 (AlgebraicGeometry.Spec (.of k)))
     (Category.comp_id (f ≫ pY)).symm
   let S : ShortComplex X.Modules :=
     ShortComplex.mk df (Scheme.Hom.toRelativeDifferentials f pY) hzero
   -- the target `Ω_{X/k}` is torsion free and the source is invertible
-  have hΩc : (Scheme.Hom.relativeDifferentials (f ≫ pY)).IsCoherent :=
+  have hΩc : (Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentials (f ≫ pY))) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank k
       (f ≫ pY) _ 1
   have hΩq : (Scheme.Hom.relativeDifferentials (f ≫ pY)).IsQuasicoherent :=
@@ -200,9 +202,9 @@ theorem curveDegree_relativeDifferentials_eq_add_finrank
   have htf : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree
       (Scheme.Hom.relativeDifferentials (f ≫ pY)) :=
     (isTorsionFree_iff_isFiniteLocallyFree (isRegular_of_smooth_over_field (f ≫ pY)) hdim
-      _).mpr ((f ≫ pY).isFiniteLocallyFree_relativeDifferentials)
+      _).mpr ((AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials (f ≫ pY)))
   have hinv : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pY)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pY)) :=
     Stacks.ModuleDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one X _ inferInstance
   have hmono : Mono df := mono_of_ne_zero_of_isTorsionFree htf df hdf
   have hS : S.ShortExact :=
@@ -212,7 +214,7 @@ theorem curveDegree_relativeDifferentials_eq_add_finrank
   -- the cokernel `Ω_{X/Y}` is coherent and supported in dimension zero
   have hQq : (Scheme.Hom.relativeDifferentials f).IsQuasicoherent :=
     Scheme.Hom.isQuasicoherent_relativeDifferentials f
-  have : (Scheme.Hom.relativeDifferentials f).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentials f)) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent'_of_isQuasicoherent_of_isFiniteType _
   have hη : genericPoint X ∉ SheafOfModules.supp (Scheme.Hom.relativeDifferentials f) :=
     (exists_proper_closed_supset_supp_iff_genericPoint_notMem _).mp
@@ -226,3 +228,4 @@ end Morphism
 end AlgebraicGeometry
 
 end
+end Stacks

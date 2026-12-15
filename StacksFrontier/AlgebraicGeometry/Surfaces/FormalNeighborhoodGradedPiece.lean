@@ -42,6 +42,7 @@ extension to all of `Γ(Eₘ₊₁, 𝒪)` need not exist: in characteristic `p`
 * [Stacks Project, Tag 0C4T](https://stacks.math.columbia.edu/tag/0C4T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry.SemistableReduction
@@ -49,8 +50,9 @@ open AlgebraicGeometry.SemistableReduction
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-! ### The graded piece is the kernel of the thickening restriction -/
 
@@ -95,7 +97,7 @@ public theorem projection_mul_eq_of_sub_mem_formalNeighborhoodFiltration_one (m 
   refine mul_eq_zero_of_appTop_inclusion_eq_zero (D ^ 1) (D ^ (m + 1)) (D ^ (m + 2))
     (pow_succ_le_pow_succ D (show 0 ≤ m + 1 by omega))
     (pow_succ_le_pow_succ D (Nat.le_succ m)) (fun U => ?_) ?_ hz
-  · simp only [ideal_pow, Pi.pow_apply]
+  · simp only [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
     rw [← pow_add]
     exact le_of_eq (congrArg _ (by omega))
   · exact (thickeningRestrictionLE_formalNeighborhoodProjection D
@@ -155,3 +157,4 @@ public theorem le_span_pow_sup_iff_coeff_mem_one_of_gradedPiece
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

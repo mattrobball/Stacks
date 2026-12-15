@@ -40,7 +40,7 @@ namespace CategoryTheory.Limits
 /-- Let `Q : C ⥤ D` be essentially surjective and preserve colimits of shape `Discrete I`. A
 functor `G : D ⥤ E` preserves them as soon as `Q ⋙ G ≅ H ⋙ Q'` for functors `H` and `Q'` which
 preserve them: every discrete diagram in `D` is isomorphic to the image of one in `C`. -/
-lemma preservesColimitsOfShape_of_comp_localization {C D E C' : Type*} [Category* C]
+lemma _root_.Stacks.CategoryTheory.Limits.preservesColimitsOfShape_of_comp_localization {C D E C' : Type*} [Category* C]
     [Category* D] [Category* E] [Category* C'] {I : Type w}
     [HasColimitsOfShape (Discrete I) C]
     (Q : C ⥤ D) [Q.EssSurj] [PreservesColimitsOfShape (Discrete I) Q]
@@ -173,7 +173,7 @@ instance preservesColimitsOfShape_tensor_obj (T : DerivedTensorProduct.{c, u, u,
     (A := Modules.{c, u, u} X) I
   suffices PreservesColimitsOfShape (Discrete I) (T.tensor.obj (DerivedCategory.Q.obj P)) from
     preservesColimitsOfShape_of_natIso (T.tensor.mapIso eE)
-  refine preservesColimitsOfShape_of_comp_localization DerivedCategory.Q _
+  refine CategoryTheory.Limits.preservesColimitsOfShape_of_comp_localization DerivedCategory.Q _
     ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj P) DerivedCategory.Q
     (NatIso.ofComponents (fun K ↦ T.comparisonLeft P K hP) (fun {K K'} f ↦ ?_))
   have h := T.comparisonLeft_naturality (𝟙 P) f hP hP
@@ -195,7 +195,7 @@ instance preservesColimitsOfShape_tensor_flip_obj (T : DerivedTensorProduct.{c, 
   suffices PreservesColimitsOfShape (Discrete I)
       (T.tensor.flip.obj (DerivedCategory.Q.obj P)) from
     preservesColimitsOfShape_of_natIso (T.tensor.flip.mapIso eE)
-  refine preservesColimitsOfShape_of_comp_localization DerivedCategory.Q _
+  refine CategoryTheory.Limits.preservesColimitsOfShape_of_comp_localization DerivedCategory.Q _
     ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).flip.obj P) DerivedCategory.Q
     (NatIso.ofComponents (fun K ↦ T.comparisonRight K P hP) (fun {K K'} f ↦ ?_))
   have h := T.comparisonRight_naturality f (𝟙 P) hP hP

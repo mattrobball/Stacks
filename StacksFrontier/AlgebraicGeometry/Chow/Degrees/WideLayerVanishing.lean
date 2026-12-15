@@ -53,7 +53,7 @@ theorem cycleDimensionLayerWideHom_eq_zero_of_shortExact (C : ChowSituation.{u})
     (hα : dimensionLayerCycle C p k Q₂ - dimensionLayerCycle C p k Q₁ = α) :
     cycleDimensionLayerWideHom C p k α = 0 := by
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian p
-  have : IsNoetherian W := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian W := ⟨⟩
   have hsurj : Function.Surjective (cycleDimensionLayerHom C p k) :=
     surjective_cycleDimensionLayerHom C p k
   rw [← hα, map_sub,
@@ -80,7 +80,7 @@ theorem cycleDimensionLayerWideHom_properPushforward_eq_zero_of_shortExact
     (hα : properPushforwardHom C sW sX π hπ k c = α) :
     cycleDimensionLayerWideHom C sX k α = 0 :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   cycleDimensionLayerWideHom_eq_zero_of_properPushforwardHom_eq C sW sX π hπ k hα
     (cycleDimensionLayerWideHom_eq_zero_of_shortExact C sW k hS hT e₁ e₂ hQ₁ hQ₂ hc)
 

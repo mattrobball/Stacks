@@ -357,7 +357,7 @@ the two local rings are abstract localizations at `q`, resp. `q'`, with the `k`-
 `K`-algebra structure induced from `S`, resp. `S'`, as in item (1) of Lemma 00SG. A complete
 intersection over a field (Definition 00SD) is `IsCompleteIntersection`. See the module
 docstring.", ega "IV 19.3.4" "affine case"]
-public theorem Algebra.IsPushout.isCompleteIntersection_localization_atPrime_iff
+public theorem _root_.Stacks.Algebra.IsPushout.isCompleteIntersection_localization_atPrime_iff
     (k : Type*) [Field k] (K : Type*) [Field K] [Algebra k K]
     (S : Type*) [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
     (S' : Type*) [CommRing S'] [Algebra k S'] [Algebra K S'] [Algebra S S']
@@ -367,7 +367,7 @@ public theorem Algebra.IsPushout.isCompleteIntersection_localization_atPrime_iff
     [Algebra k Sq] [IsScalarTower k S Sq]
     (S'q' : Type*) [CommRing S'q'] [Algebra S' S'q'] [IsLocalization.AtPrime S'q' q']
     [Algebra K S'q'] [IsScalarTower K S' S'q'] :
-    IsCompleteIntersection K S'q' ↔ IsCompleteIntersection k Sq :=
+    Stacks.IsCompleteIntersection K S'q' ↔ Stacks.IsCompleteIntersection k Sq :=
   Stacks.CompleteIntersection.BaseChange.solution k K S S' q q' Sq S'q'
 
 end

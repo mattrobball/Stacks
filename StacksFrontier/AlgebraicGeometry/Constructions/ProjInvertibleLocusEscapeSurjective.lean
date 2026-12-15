@@ -355,8 +355,8 @@ public theorem mapHom_coverHom_surjective_and_not_range_subset_twistInvertibleLo
             AlgebraicGeometry.Proj.basicOpen E.naturalGrading f ↔
           (y.val : ProjectiveSpectrum (projectiveGrading E)) ∈
             Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj (projectiveGrading E))
-              (twistingSheaf (projectiveGrading E) (d : ℤ))
-              (degreeSection (projectiveGrading E) d
+              (ProjectiveSpectrum.Proj.twistingSheaf (projectiveGrading E) (d : ℤ))
+              (ProjectiveSpectrum.Proj.degreeSection (projectiveGrading E) d
                 ⟨coverHom E f, coverAlgHom_mem_projectiveGrading E hf⟩)) ∧
       Function.Surjective (mapHom E.naturalGrading (projectiveGrading E) (coverHom E)).base ∧
       twistInvertibleLocus E.naturalGrading 1 ≠ ⊤ ∧

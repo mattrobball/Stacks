@@ -149,8 +149,8 @@ end Stacks.MateSquare
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) (G : SheafOfModules.{u} (structureSheaf B S hS))
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
 
 /-! ### The mate square -/
 
@@ -161,10 +161,10 @@ it is given a name is its *stated* source, which is the value at `𝒢|_{S_Zar}`
 `AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso`, so the two compose on the
 nose rather than through an unfolding of
 `AlgebraicGeometry.BigFppfOver.zariskiComparisonModule`. -/
-public def objRestrictCounit :
-    (associatedModule B S hS ⋙ objRestrict B S hS T).obj ((restrictModule B S hS).obj G) ⟶
-      (objRestrict B S hS T).obj G :=
-  (objRestrict B S hS T).map (zariskiComparisonMap B S hS G)
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCounit :
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS ⋙ Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G) ⟶
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B S hS G)
 
 /-- **The mate square for `associatedModule ⊣ restrictModule` along the restriction to the big
 fppf site of an object.**  For `g : X ⟶ S` the structure morphism of an object `T` of
@@ -187,23 +187,23 @@ associated-module adjunction at `X`, of the left-hand side — its first factor
 `AlgebraicGeometry.BigFppfOver.zariskiComparisonRestrictIso` is the unit at `g^*(𝒢|_{S_Zar})`
 followed by the restriction of `α`, and its second is the restriction of `φ`.  So the square is
 the inverse pair `Equiv.symm_apply_apply` of that transpose, which is the triangle identity. -/
-public theorem mateSquare_objRestrictCounit :
-    ((associatedModuleObjRestrictNatIso B S hS T).app
-          ((restrictModule B S hS).obj G)).hom ≫ objRestrictCounit B S hS T G =
-      (associatedModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
-          (zariskiClause2Map B S hS T G) ≫
-        zariskiComparisonMap B (objScheme B S hS T) (contains_objScheme B S hS T)
-          ((objRestrict B S hS T).obj G) := by
-  have hc2 : zariskiClause2Map B S hS T G =
-      (associatedModuleAdjunction B (objScheme B S hS T)
-            (contains_objScheme B S hS T)).homEquiv _ _
-        (((associatedModuleObjRestrictNatIso B S hS T).app
-              ((restrictModule B S hS).obj G)).hom ≫ objRestrictCounit B S hS T G) := by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.mateSquare_objRestrictCounit :
+    ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS T).app
+          ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G)).hom ≫ Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCounit B S hS T G =
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).map
+          (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G) ≫
+        Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G) := by
+  have hc2 : Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G =
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+            (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).homEquiv _ _
+        (((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS T).app
+              ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G)).hom ≫ Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCounit B S hS T G) := by
     rw [Adjunction.homEquiv_unit, Functor.map_comp]
-    simp only [zariskiClause2Map, objRestrictCounit, Category.assoc]
+    simp only [Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map, Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCounit, Category.assoc]
     rfl
-  rw [hc2, zariskiComparisonMap_eq B (objScheme B S hS T) (contains_objScheme B S hS T)
-    ((objRestrict B S hS T).obj G), ← Adjunction.homEquiv_counit, Equiv.symm_apply_apply]
+  rw [hc2, Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap_eq B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G), ← Adjunction.homEquiv_counit, Equiv.symm_apply_apply]
 
 /-! ### The composite object `Y → X → S` -/
 
@@ -214,31 +214,31 @@ variable {B S hS T}
 /-- **The composite object.**  An object `Y` of the big fppf category over the scheme `X` of an
 object `T` of the big fppf category over `S`, read as an object of the latter by composing its
 structure morphism with that of `T`. -/
-public def objComp
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T)) :
-    BigFppfOver B S hS :=
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objComp
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) :
+    Stacks.AlgebraicGeometry.BigFppfOver B S hS :=
   Over.mk (Y.hom ≫ T.hom)
 
 /-- The composite object lies over `T`, by its own structure morphism. -/
-public def objCompHom
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T)) :
-    objComp Y ⟶ T :=
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objCompHom
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) :
+    Stacks.AlgebraicGeometry.BigFppfOver.objComp Y ⟶ T :=
   Over.homMk Y.hom
 
 /-- `Y` is recovered from `AlgebraicGeometry.BigFppfOver.objCompHom`, which is what lets
 `AlgebraicGeometry.BigFppfOver.objRestrictComp` be read at `Y`. -/
-public theorem objComp_mk
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T)) :
-    Over.mk (objCompHom Y).left = Y := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objComp_mk
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) :
+    Over.mk (Stacks.AlgebraicGeometry.BigFppfOver.objCompHom Y).left = Y := rfl
 
 /-- A morphism property stable under composition holds for the composite object if it holds for
 `T` and for `Y`. -/
-private theorem property_objComp (W : MorphismProperty Scheme.{u}) [W.IsStableUnderComposition]
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T))
+private theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.property_objComp (W : MorphismProperty Scheme.{u}) [W.IsStableUnderComposition]
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
     (h1 : W ((Over.post B.inclusion).obj T).hom)
     (h2 : W ((Over.post B.inclusion).obj Y).hom) :
-    W ((Over.post B.inclusion).obj (objComp Y)).hom := by
-  have heq : ((Over.post B.inclusion).obj (objComp (T := T) Y)).hom
+    W ((Over.post B.inclusion).obj (Stacks.AlgebraicGeometry.BigFppfOver.objComp Y)).hom := by
+  have heq : ((Over.post B.inclusion).obj (Stacks.AlgebraicGeometry.BigFppfOver.objComp (T := T) Y)).hom
       = ((Over.post B.inclusion).obj Y).hom ≫ ((Over.post B.inclusion).obj T).hom :=
     B.inclusion.map_comp _ _
   rw [heq]
@@ -248,66 +248,66 @@ private theorem property_objComp (W : MorphismProperty Scheme.{u}) [W.IsStableUn
 `S`: its structure morphism is the composite of the two, and flatness is stable under
 composition. -/
 @[ega "IV 2.1.6" "special case"]
-public theorem flat_objComp
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T))
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.flat_objComp
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
     (h1 : Flat ((Over.post B.inclusion).obj T).hom)
     (h2 : Flat ((Over.post B.inclusion).obj Y).hom) :
-    Flat ((Over.post B.inclusion).obj (objComp Y)).hom :=
-  property_objComp (@Flat) Y h1 h2
+    Flat ((Over.post B.inclusion).obj (Stacks.AlgebraicGeometry.BigFppfOver.objComp Y)).hom :=
+  Stacks.AlgebraicGeometry.BigFppfOver.property_objComp (@Flat) Y h1 h2
 
 /-- **The composite object is locally of finite presentation over `S`** when `Y` is over `X` and
 `T` is over `S`: its structure morphism is the composite of the two, and the property is stable
 under composition. -/
 @[ega "IV 1.4.3" "(ii), special case"]
-public theorem locallyOfFinitePresentation_objComp
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T))
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.locallyOfFinitePresentation_objComp
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
     (h1 : LocallyOfFinitePresentation ((Over.post B.inclusion).obj T).hom)
     (h2 : LocallyOfFinitePresentation ((Over.post B.inclusion).obj Y).hom) :
-    LocallyOfFinitePresentation ((Over.post B.inclusion).obj (objComp Y)).hom :=
-  property_objComp (@LocallyOfFinitePresentation) Y h1 h2
+    LocallyOfFinitePresentation ((Over.post B.inclusion).obj (Stacks.AlgebraicGeometry.BigFppfOver.objComp Y)).hom :=
+  Stacks.AlgebraicGeometry.BigFppfOver.property_objComp (@LocallyOfFinitePresentation) Y h1 h2
 
 /-- Restriction to the big fppf site of the composite object, with its target read at the scheme
 of `Y` rather than at the scheme of `AlgebraicGeometry.BigFppfOver.objComp`.  The two schemes are
 the same; naming the functor once at the spelling its consumers use keeps the two out of each
 other's way. -/
-public def objRestrictOfComp
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T)) :
-    SheafOfModules.{u} (structureSheaf B S hS) ⥤
-      SheafOfModules.{u} (structureSheaf B
-        (objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)
-        (contains_objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)) :=
-  objRestrict B S hS (objComp Y)
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOfComp
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) ⥤
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B
+        (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)) :=
+  Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS (Stacks.AlgebraicGeometry.BigFppfOver.objComp Y)
 
 /-- **Restricting to `(Sch/X)_fppf` and then to the big fppf site of `Y` over `X` is restricting
 to the big fppf site of the composite object.**  This is
 `AlgebraicGeometry.BigFppfOver.objRestrictComp` at
 `AlgebraicGeometry.BigFppfOver.objCompHom`, read through
 `AlgebraicGeometry.BigFppfOver.objComp_mk`. -/
-public def objRestrictCompObj
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T)) :
-    objRestrict B S hS T ⋙
-        objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T) Y ≅
-      objRestrictOfComp Y :=
-  objRestrictComp B S hS (objCompHom Y)
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompObj
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)) :
+    Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T ⋙
+        Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y ≅
+      Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOfComp Y :=
+  Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS (Stacks.AlgebraicGeometry.BigFppfOver.objCompHom Y)
 
 /-- **A morphism inverted on the small Zariski site of the composite object is inverted on the
 small Zariski site of `Y` over `X`**, and conversely: the two restrictions are isomorphic
 functors by `AlgebraicGeometry.BigFppfOver.objRestrictCompObj`. -/
-public theorem isIso_map_objRestrict_comp
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T))
-    {M N : SheafOfModules.{u} (structureSheaf B S hS)} (φ : M ⟶ N)
-    (h : IsIso ((restrictModule B (objScheme B (objScheme B S hS T)
-            (contains_objScheme B S hS T) Y)
-          (contains_objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)).map
-        ((objRestrictOfComp Y).map φ))) :
-    IsIso ((restrictModule B (objScheme B (objScheme B S hS T)
-          (contains_objScheme B S hS T) Y)
-        (contains_objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)).map
-      ((objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T) Y).map
-        ((objRestrict B S hS T).map φ))) :=
-  (NatIso.isIso_map_iff (Functor.isoWhiskerRight (objRestrictCompObj Y)
-    (restrictModule B (objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)
-      (contains_objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y))) φ).mpr h
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isIso_map_objRestrict_comp
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
+    {M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)} (φ : M ⟶ N)
+    (h : IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+            (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)
+          (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)).map
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOfComp Y).map φ))) :
+    IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+          (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)).map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y).map
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map φ))) :=
+  (NatIso.isIso_map_iff (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCompObj Y)
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y))) φ).mpr h
 
 /-- **The comparison map at the base `X` is an isomorphism on the small Zariski site of `Y`.**
 Let `𝒢` be a sheaf of `𝒪`-modules on `(Sch/S)_fppf` with `𝒢|_{S_Zar}` quasi-coherent, let `T` be
@@ -324,39 +324,39 @@ small Zariski site of `Y` over `X` is its restriction to the small Zariski site 
 object, by `AlgebraicGeometry.BigFppfOver.isIso_map_objRestrict_comp`, which clause (2) at the
 composite object inverts through
 `AlgebraicGeometry.BigFppfOver.isIso_objZariskiRestrict_map_zariskiComparisonMap`. -/
-public theorem isIso_objZariskiRestrict_map_counit_objRestrict
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isIso_objZariskiRestrict_map_counit_objRestrict
     (hqc : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
-      ((restrictModule B S hS).obj G))
-    (Y : BigFppfOver B (objScheme B S hS T) (contains_objScheme B S hS T))
-    (h2T : IsIso (zariskiClause2Map B S hS T G))
-    (h2Z : IsIso (zariskiClause2Map B S hS (objComp Y) G)) :
-    IsIso ((restrictModule B (objScheme B (objScheme B S hS T)
-          (contains_objScheme B S hS T) Y)
-        (contains_objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)).map
-      ((objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T) Y).map
-        (zariskiComparisonMap B (objScheme B S hS T) (contains_objScheme B S hS T)
-          ((objRestrict B S hS T).obj G)))) := by
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G))
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
+    (h2T : IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G))
+    (h2Z : IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS (Stacks.AlgebraicGeometry.BigFppfOver.objComp Y) G)) :
+    IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+          (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)).map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y).map
+        (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G)))) := by
   have := h2T
-  have hB : IsIso ((objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T) Y ⋙
-      restrictModule B (objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)
-        (contains_objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)).map
-      (objRestrictCounit B S hS T G)) :=
-    isIso_map_objRestrict_comp Y (zariskiComparisonMap B S hS G)
-      (isIso_objZariskiRestrict_map_zariskiComparisonMap B S hS (objComp Y) G hqc h2Z)
-  have hA : IsIso ((objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T) Y ⋙
-      restrictModule B (objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)
-        (contains_objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)).map
-      (((associatedModuleObjRestrictNatIso B S hS T).app
-          ((restrictModule B S hS).obj G)).hom ≫ objRestrictCounit B S hS T G)) := by
+  have hB : IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y ⋙
+      Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)).map
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCounit B S hS T G)) :=
+    Stacks.AlgebraicGeometry.BigFppfOver.isIso_map_objRestrict_comp Y (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B S hS G)
+      (Stacks.AlgebraicGeometry.BigFppfOver.isIso_objZariskiRestrict_map_zariskiComparisonMap B S hS (Stacks.AlgebraicGeometry.BigFppfOver.objComp Y) G hqc h2Z)
+  have hA : IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y ⋙
+      Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)).map
+      (((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS T).app
+          ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G)).hom ≫ Stacks.AlgebraicGeometry.BigFppfOver.objRestrictCounit B S hS T G)) := by
     rw [Functor.map_comp]
     infer_instance
   exact Stacks.MateSquare.isIso_map_of_comp_eq
-    (objRestrict B (objScheme B S hS T) (contains_objScheme B S hS T) Y ⋙
-      restrictModule B (objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y)
-        (contains_objScheme B (objScheme B S hS T) (contains_objScheme B S hS T) Y))
-    ((associatedModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
-      (zariskiClause2Map B S hS T G))
-    inferInstance (mateSquare_objRestrictCounit B S hS T G).symm hA
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y ⋙
+      Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) Y))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).map
+      (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G))
+    inferInstance (Stacks.AlgebraicGeometry.BigFppfOver.mateSquare_objRestrictCounit B S hS T G).symm hA
 
 end Comp
 
@@ -371,12 +371,12 @@ attribute [local instance] Stacks.Topology.hasExt_sheafOpens
   Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_essentiallySmallSite
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
 
-variable (U : BigFppfOver B S hS)
+variable (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
   (hqc : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
-    ((restrictModule B S hS).obj G))
-  (hcl2 : ∀ Z : BigFppfOver B S hS, Flat ((Over.post B.inclusion).obj Z).hom →
+    ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G))
+  (hcl2 : ∀ Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS, Flat ((Over.post B.inclusion).obj Z).hom →
     LocallyOfFinitePresentation ((Over.post B.inclusion).obj Z).hom →
-    IsIso (zariskiClause2Map B S hS Z G))
+    IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS Z G))
   (hU₁ : Flat ((Over.post B.inclusion).obj U).hom)
   (hU₂ : LocallyOfFinitePresentation ((Over.post B.inclusion).obj U).hom)
 
@@ -402,17 +402,17 @@ the mate square is used; its two inputs are clause (2) at `U` and clause (2) at 
 object `Y → X → S`, flat and locally of finite presentation over `S` by
 `AlgebraicGeometry.BigFppfOver.flat_objComp` and
 `AlgebraicGeometry.BigFppfOver.locallyOfFinitePresentation_objComp`. -/
-public theorem isIso_zariskiClause2Map_objRestrict
-    (Y : BigFppfOver B (objScheme B S hS U) (contains_objScheme B S hS U))
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isIso_zariskiClause2Map_objRestrict
+    (Y : Stacks.AlgebraicGeometry.BigFppfOver B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U))
     (hY₁ : Flat ((Over.post B.inclusion).obj Y).hom)
     (hY₂ : LocallyOfFinitePresentation ((Over.post B.inclusion).obj Y).hom) :
-    IsIso (zariskiClause2Map B (objScheme B S hS U) (contains_objScheme B S hS U) Y
-      ((objRestrict B S hS U).obj G)) := by
-  have := isIso_objZariskiRestrict_map_counit_objRestrict (T := U) G hqc Y
+    IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U) Y
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS U).obj G)) := by
+  have := Stacks.AlgebraicGeometry.BigFppfOver.isIso_objZariskiRestrict_map_counit_objRestrict (T := U) G hqc Y
     (hcl2 U hU₁ hU₂)
-    (hcl2 (objComp Y) (flat_objComp Y hU₁ hY₁) (locallyOfFinitePresentation_objComp Y hU₂ hY₂))
-  rw [zariskiClause2Map_eq B (objScheme B S hS U) (contains_objScheme B S hS U) Y
-    ((objRestrict B S hS U).obj G) (isQuasicoherent_objZariskiRestrict B S hS U G hqc
+    (hcl2 (Stacks.AlgebraicGeometry.BigFppfOver.objComp Y) (Stacks.AlgebraicGeometry.BigFppfOver.flat_objComp Y hU₁ hY₁) (Stacks.AlgebraicGeometry.BigFppfOver.locallyOfFinitePresentation_objComp Y hU₂ hY₂))
+  rw [Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map_eq B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U) Y
+    ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS U).obj G) (Stacks.AlgebraicGeometry.BigFppfOver.isQuasicoherent_objZariskiRestrict B S hS U G hqc
       (hcl2 U hU₁ hU₂))]
   infer_instance
 
@@ -454,16 +454,16 @@ The attribute records the topology: this is the tag at `τ = Zariski`, and nothi
 `AlgebraicGeometry.BigFppfOver.flatSmallEtaleSiteCohomologyAddEquiv`, in
 `StacksFrontier/AlgebraicGeometry/Descent/Parasitic/FlatCohomologyEtaleConclusion.lean`. -/
 @[stacks 0756 "Zariski topology"]
-public def flatSmallSiteCohomologyAddEquiv (p : ℕ) :
-    Sheaf.H.{u} ((SheafOfModules.toSheaf (structureSheaf B (objScheme B S hS U)
-        (contains_objScheme B S hS U))).obj ((objRestrict B S hS U).obj G)) p ≃+
-      Sheaf.H.{u} ((SheafOfModules.toSheaf (objScheme B S hS U).ringCatSheaf).obj
-        ((restrictModule B (objScheme B S hS U) (contains_objScheme B S hS U)).obj
-          ((objRestrict B S hS U).obj G))) p :=
-  zariskiSmallSiteCohomologyAddEquiv B (objScheme B S hS U) (contains_objScheme B S hS U)
-    ((objRestrict B S hS U).obj G)
-    (isQuasicoherent_objZariskiRestrict B S hS U G hqc (hcl2 U hU₁ hU₂))
-    (fun Y hY₁ hY₂ => isIso_zariskiClause2Map_objRestrict B S hS G U hqc hcl2 hU₁ hU₂ Y hY₁ hY₂)
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.flatSmallSiteCohomologyAddEquiv (p : ℕ) :
+    Sheaf.H.{u} ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U))).obj ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS U).obj G)) p ≃+
+      Sheaf.H.{u} ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U).ringCatSheaf).obj
+        ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U)).obj
+          ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS U).obj G))) p :=
+  Stacks.AlgebraicGeometry.BigFppfOver.zariskiSmallSiteCohomologyAddEquiv B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS U).obj G)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isQuasicoherent_objZariskiRestrict B S hS U G hqc (hcl2 U hU₁ hU₂))
+    (fun Y hY₁ hY₂ => Stacks.AlgebraicGeometry.BigFppfOver.isIso_zariskiClause2Map_objRestrict B S hS G U hqc hcl2 hU₁ hU₂ Y hY₁ hY₂)
     p
 
 /-- **The conclusion of [Stacks, Tag 0756] at `τ = Zar`, with the right-hand side on the small
@@ -485,22 +485,22 @@ The big Zariski site `BZ` carrying `X_Zar` is unrelated to the big fppf site `B`
 
 The attribute records the topology: this is the tag at `τ = Zariski`. -/
 @[stacks 0756 "Zariski topology, with the small site read as in 020T (2)"]
-public def flatSmallZariskiSiteCohomologyAddEquiv (BZ : BigZariskiSite.{u})
-    (hXZ : BZ.Contains (objScheme B S hS U)) (p : ℕ) :
-    Sheaf.H.{u} ((SheafOfModules.toSheaf (structureSheaf B (objScheme B S hS U)
-        (contains_objScheme B S hS U))).obj ((objRestrict B S hS U).obj G)) p ≃+
-      Sheaf.H.{u} (@smallZariskiAssociatedSheaf BZ (objScheme B S hS U) hXZ
-        ((restrictModule B (objScheme B S hS U) (contains_objScheme B S hS U)).obj
-          ((objRestrict B S hS U).obj G))
-        (isQuasicoherent_objZariskiRestrict B S hS U G hqc (hcl2 U hU₁ hU₂))) p :=
-  haveI : SheafOfModules.IsQuasicoherent (R := (objScheme B S hS U).ringCatSheaf)
-      ((restrictModule B (objScheme B S hS U) (contains_objScheme B S hS U)).obj
-        ((objRestrict B S hS U).obj G)) :=
-    isQuasicoherent_objZariskiRestrict B S hS U G hqc (hcl2 U hU₁ hU₂)
-  (flatSmallSiteCohomologyAddEquiv B S hS G U hqc hcl2 hU₁ hU₂ p).trans
-    (smallZariskiQuasiCoherentSiteCohomologyAddEquiv BZ (objScheme B S hS U) hXZ
-      ((restrictModule B (objScheme B S hS U) (contains_objScheme B S hS U)).obj
-        ((objRestrict B S hS U).obj G)) p)
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.flatSmallZariskiSiteCohomologyAddEquiv (BZ : Stacks.AlgebraicGeometry.BigZariskiSite.{u})
+    (hXZ : BZ.Contains (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U)) (p : ℕ) :
+    Sheaf.H.{u} ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U))).obj ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS U).obj G)) p ≃+
+      Sheaf.H.{u} (@Stacks.AlgebraicGeometry.smallZariskiAssociatedSheaf BZ (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) hXZ
+        ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U)).obj
+          ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS U).obj G))
+        (Stacks.AlgebraicGeometry.BigFppfOver.isQuasicoherent_objZariskiRestrict B S hS U G hqc (hcl2 U hU₁ hU₂))) p :=
+  haveI : SheafOfModules.IsQuasicoherent (R := (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U).ringCatSheaf)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U)).obj
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS U).obj G)) :=
+    Stacks.AlgebraicGeometry.BigFppfOver.isQuasicoherent_objZariskiRestrict B S hS U G hqc (hcl2 U hU₁ hU₂)
+  (Stacks.AlgebraicGeometry.BigFppfOver.flatSmallSiteCohomologyAddEquiv B S hS G U hqc hcl2 hU₁ hU₂ p).trans
+    (Stacks.AlgebraicGeometry.smallZariskiQuasiCoherentSiteCohomologyAddEquiv BZ (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) hXZ
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS U) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS U)).obj
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS U).obj G)) p)
 
 end Conclusion
 

@@ -61,7 +61,7 @@ def boundaryPoints {Y : Scheme.{u}} (V : Y.Opens) : Set Y :=
 
 /-- The family of orders of vanishing, at the boundary points of codimension one, of a unit of
 the sections over `V` read as an element of the function field. -/
-noncomputable def boundaryOrd {Y : Scheme.{u}} [IsIntegral Y] [IsLocallyNoetherian Y]
+noncomputable def boundaryOrd {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y]
     (V : Y.Opens) [Nonempty V] (u : Γ(Y, V)ˣ) (b : boundaryPoints V) : ℤ :=
   Scheme.ord (Y.germToFunctionField V u.val) b.val
 
@@ -73,7 +73,7 @@ noncomputable def structMapOpen (k : Type u) [Field k] {Y : Scheme.{u}} (g : Y �
 
 section Basic
 
-variable {Y : Scheme.{u}} [IsIntegral Y] (V : Y.Opens) [Nonempty V]
+variable {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (V : Y.Opens) [Nonempty V]
 
 /-- A unit of the sections over a nonempty open has invertible image in the function field. -/
 theorem isUnit_germToFunctionField (u : Γ(Y, V)ˣ) : IsUnit (Y.germToFunctionField V u.val) := by

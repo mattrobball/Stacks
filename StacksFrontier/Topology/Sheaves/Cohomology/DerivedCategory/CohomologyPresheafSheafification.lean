@@ -78,10 +78,10 @@ private def totalDerivedHomologyPostcompIso {X : TopCat.{u}}
       Functor.whiskerRight αF (Hq ⋙ E) ≫
       (Functor.associator DerivedCategory.Qh R (Hq ⋙ E)).hom
   have hpt :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       S (moduleExistsKInjectiveResolution A)
   have hptF :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       F (moduleExistsKInjectiveResolution A)
   let t := R0.rightDerivedDesc α0 W T β
   have ht (Y : DerivedCategory A) : IsIso (t.app Y) := by

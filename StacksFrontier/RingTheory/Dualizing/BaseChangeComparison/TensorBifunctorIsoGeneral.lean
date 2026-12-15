@@ -54,9 +54,10 @@ Only `Dualizing.natTransOfResolutions_app_of_prop` is reused from that file.
 * [Stacks Project, Tag 068I](https://stacks.math.columbia.edu/tag/068I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped MonoidalCategory
 open CochainComplex.DerivedTensor
 open ModuleSystemRlimTensor
@@ -314,3 +315,4 @@ lemma derivedHomAdjunctionTensorNatIsoGeneral_hom_app_kFlat
 end Dualizing
 
 end
+end Stacks

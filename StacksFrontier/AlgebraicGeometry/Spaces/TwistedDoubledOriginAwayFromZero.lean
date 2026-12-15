@@ -63,14 +63,16 @@ puncture is an isomorphism because the automorphism is one.
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open scoped TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Polynomial.algebra
 
@@ -121,7 +123,7 @@ private theorem subsingleton_of_locallySurjective {C : Type v} [Category.{w} C]
 
 /-- A binary coproduct of base changes along a common morphism is the base change of the
 binary coproduct, because schemes are finitarily preextensive. -/
-theorem coproductPullback_isPullback {Y Z : Scheme.{u}} (X : Bool → Scheme.{u})
+theorem coproductPullback_isPullback {Y Z : AlgebraicGeometry.Scheme.{u}} (X : Bool → AlgebraicGeometry.Scheme.{u})
     (f : (i : Bool) → X i ⟶ Y) (g : Z ⟶ Y) :
     IsPullback
       (coprod.desc (pullback.fst (f true) g ≫ coprod.inl)
@@ -131,13 +133,13 @@ theorem coproductPullback_isPullback {Y Z : Scheme.{u}} (X : Bool → Scheme.{u}
   let a : Cofan X := Cofan.mk (X true ⨿ X false) (fun
     | true => coprod.inl
     | false => coprod.inr)
-  let F : (i : Bool) → Scheme := fun i => pullback (f i) g
+  let F : (i : Bool) → AlgebraicGeometry.Scheme := fun i => pullback (f i) g
   let q₁ : (i : Bool) → F i ⟶ X i := fun i => pullback.fst (f i) g
   let q₂ : (i : Bool) → F i ⟶ Z := fun i => pullback.snd (f i) g
   let d : Cofan F := Cofan.mk (F true ⨿ F false) (fun
     | true => coprod.inl
     | false => coprod.inr)
-  have colimit (W : Bool → Scheme.{u}) :
+  have colimit (W : Bool → AlgebraicGeometry.Scheme.{u}) :
       IsColimit (Cofan.mk (W true ⨿ W false) (fun
         | true => coprod.inl
         | false => coprod.inr)) := by
@@ -161,7 +163,7 @@ theorem coproductPullback_isPullback {Y Z : Scheme.{u}} (X : Bool → Scheme.{u}
       cases i
       · exact coprod.inr_desc _ _
       · exact coprod.inl_desc _ _)
-  have hdesc {W : Scheme.{u}} (g : (i : Bool) → F i ⟶ W) :
+  have hdesc {W : AlgebraicGeometry.Scheme.{u}} (g : (i : Bool) → F i ⟶ W) :
       Cofan.IsColimit.desc hd g = coprod.desc (g true) (g false) := by
     apply coprod.hom_ext
     · rw [coprod.inl_desc]
@@ -252,25 +254,25 @@ private instance isIso_puncturedGraphPullbackComparison (σ : K ≃ₐ[k] K) :
 
 /-- A point of the chart whose image in the base lands in the puncture factors through the
 puncture of the chart. -/
-def factorThroughPuncturedCover {T : Scheme.{u}} (f : T ⟶ cover K)
+def factorThroughPuncturedCover {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ cover K)
     (a : T ⟶ (puncturedBase k).toScheme) (h : f ≫ coverMap k K = a ≫ (puncturedBase k).ι) :
     T ⟶ (puncturedCover K).toScheme :=
   T.topIso.inv ≫ f.resLE (puncturedCover K) ⊤ (by
-    rw [← coverMap_preimage_puncturedBase k K, ← Scheme.Hom.comp_preimage, h]
+    rw [← coverMap_preimage_puncturedBase k K, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, h]
     simp)
 
 /-- The factorization `factorThroughPuncturedCover` composed with the inclusion of the puncture
 of the chart recovers the original point. -/
 @[simp]
-theorem factorThroughPuncturedCover_ι {T : Scheme.{u}} (f : T ⟶ cover K)
+theorem factorThroughPuncturedCover_ι {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ cover K)
     (a : T ⟶ (puncturedBase k).toScheme) (h : f ≫ coverMap k K = a ≫ (puncturedBase k).ι) :
     factorThroughPuncturedCover k K f a h ≫ (puncturedCover K).ι = f := by
-  simp [factorThroughPuncturedCover, Scheme.Hom.resLE_comp_ι]
+  simp [factorThroughPuncturedCover, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
 
 /-- The restriction of the map of affine lines to the punctures. -/
 def coverPuncturedMap : (puncturedCover K).toScheme ⟶ (puncturedBase k).toScheme :=
   ((cover K).isoOfEq (coverMap_preimage_puncturedBase k K)).inv ≫
-    morphismRestrict (coverMap k K) (puncturedBase k)
+    AlgebraicGeometry.morphismRestrict (coverMap k K) (puncturedBase k)
 
 /-- The punctured chart regarded as a scheme over the base. -/
 abbrev coverPuncturedOverBase : Over (base k) :=
@@ -284,10 +286,10 @@ def coverPuncturedInclusion : coverPuncturedOverBase k K ⟶ coverOverBase k K :
 def coverPuncturedToBase : coverPuncturedOverBase k K ⟶ puncturedBaseOverBase k :=
   Over.homMk (coverPuncturedMap k K) (by
     change ((cover K).isoOfEq (coverMap_preimage_puncturedBase k K)).inv ≫
-      morphismRestrict (coverMap k K) (puncturedBase k) ≫ (puncturedBase k).ι = _
-    rw [morphismRestrict_ι]
+      AlgebraicGeometry.morphismRestrict (coverMap k K) (puncturedBase k) ≫ (puncturedBase k).ι = _
+    rw [AlgebraicGeometry.morphismRestrict_ι]
     exact congrArg (fun f => f ≫ coverMap k K)
-      (Scheme.isoOfEq_inv_ι (cover K) (coverMap_preimage_puncturedBase k K)))
+      (AlgebraicGeometry.Scheme.isoOfEq_inv_ι (cover K) (coverMap_preimage_puncturedBase k K)))
 
 /-! ### The relation is everything over the punctured base -/
 
@@ -307,7 +309,7 @@ private theorem kernelSource_punctured_isPullback (hdegree : Module.finrank k K 
         (pullback.snd (galoisAction k K σ) (puncturedCover K).ι))
       (pullback.snd (coverMap k K) (coverMap k K)) (puncturedCover K).ι := by
   let e := coverFiberProductSplitIso k K hdegree σ hσ
-  let f : Bool → Scheme := fun _ => cover K
+  let f : Bool → AlgebraicGeometry.Scheme := fun _ => cover K
   let p : (i : Bool) → f i ⟶ cover K := fun
     | true => 𝟙 (cover K)
     | false => galoisAction k K σ
@@ -342,7 +344,7 @@ private theorem kernelSource_punctured_isPullback (hdegree : Module.finrank k K 
 /-- **Stacks 03FN.** Two points of the chart which agree over the base and whose second one
 factors through the puncture are related by the twisted relation. -/
 theorem exists_relation_of_punctured (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K)
-    (hσ : σ ≠ 1) {T : Scheme.{u}} (a b : T ⟶ cover K) (c : T ⟶ (puncturedCover K).toScheme)
+    (hσ : σ ≠ 1) {T : AlgebraicGeometry.Scheme.{u}} (a b : T ⟶ cover K) (c : T ⟶ (puncturedCover K).toScheme)
     (h : a ≫ coverMap k K = b ≫ coverMap k K) (hc : b = c ≫ (puncturedCover K).ι) :
     ∃ r : T ⟶ relationScheme K,
       r ≫ (relationFirst k K).left = a ∧ r ≫ (relationSecond k K σ).left = b := by
@@ -402,18 +404,18 @@ theorem exists_relation_of_punctured (hdegree : Module.finrank k K = 2) (σ : K 
 
 /-- The chart is flat, surjective and locally of finite presentation over the base. -/
 theorem coverMap_fppf :
-    Flat (coverMap k K) ∧ LocallyOfFinitePresentation (coverMap k K) ∧
-      Surjective (coverMap k K) := by
+    AlgebraicGeometry.Flat (coverMap k K) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (coverMap k K) ∧
+      AlgebraicGeometry.Surjective (coverMap k K) := by
   have : Algebra.FinitePresentation k K :=
     Algebra.FinitePresentation.of_finiteType.mp inferInstance
   have : Module.FaithfullyFlat (Polynomial k) (Polynomial K) :=
     Module.FaithfullyFlat.of_linearEquiv _ _ (polynomialCoefficientEquiv k K).toLinearEquiv
-  have hf : Flat (coverMap k K) ∧ Surjective (coverMap k K) := by
-    rw [coverMap, flat_and_surjective_SpecMap_iff]
+  have hf : AlgebraicGeometry.Flat (coverMap k K) ∧ AlgebraicGeometry.Surjective (coverMap k K) := by
+    rw [coverMap, AlgebraicGeometry.flat_and_surjective_SpecMap_iff]
     change (algebraMap (Polynomial k) (Polynomial K)).FaithfullyFlat
     exact RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance
   refine ⟨hf.1, ?_, hf.2⟩
-  rw [coverMap, HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)]
+  rw [coverMap, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)]
   change (algebraMap (Polynomial k) (Polynomial K)).FinitePresentation
   exact RingHom.finitePresentation_algebraMap.mpr
     (Algebra.FinitePresentation.equiv (polynomialCoefficientEquiv k K).symm)
@@ -421,12 +423,12 @@ theorem coverMap_fppf :
 /-- The punctured chart is flat, surjective and locally of finite presentation over the
 punctured base. -/
 theorem coverPuncturedMap_fppf :
-    Flat (coverPuncturedMap k K) ∧ LocallyOfFinitePresentation (coverPuncturedMap k K) ∧
-      Surjective (coverPuncturedMap k K) := by
+    AlgebraicGeometry.Flat (coverPuncturedMap k K) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (coverPuncturedMap k K) ∧
+      AlgebraicGeometry.Surjective (coverPuncturedMap k K) := by
   obtain ⟨hf, hfp, hs⟩ := coverMap_fppf k K
-  have : Surjective (morphismRestrict (coverMap k K) (puncturedBase k)) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Surjective)
-      (isPullback_morphismRestrict (coverMap k K) (puncturedBase k)).flip hs
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.morphismRestrict (coverMap k K) (puncturedBase k)) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Surjective)
+      (AlgebraicGeometry.isPullback_morphismRestrict (coverMap k K) (puncturedBase k)).flip hs
   dsimp [coverPuncturedMap]
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
@@ -437,7 +439,7 @@ theorem puncturedCover_points_locallySurjective (B : BigFppfSite.{u})
     Presheaf.IsLocallySurjective (BigFppfOver.topology B (base k) hS)
       ((Over.post (X := B.obj hS) B.inclusion).op.whiskerLeft
         (yoneda.map (coverPuncturedToBase k K))) := by
-  have hfp : LocallyOfFinitePresentation (coverMap k K) := (coverMap_fppf k K).2.1
+  have hfp : AlgebraicGeometry.LocallyOfFinitePresentation (coverMap k K) := (coverMap_fppf k K).2.1
   have hU : B.Contains (cover K) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (coverMap k K) hS
   have hU' : B.Contains (puncturedCover K).toScheme :=
@@ -517,3 +519,4 @@ theorem isIso_quadraticGaloisTwistedDoubledOrigin_over_puncturedBase
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

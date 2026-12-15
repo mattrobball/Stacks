@@ -61,21 +61,21 @@ theorem isZero_homology_two_derivedLowerShriek_affineLineOpen (Ω : Type u) [Fie
     (ι : C ⟶ X) [IsOpenImmersion ι] [Nonempty C] (N : EtaleModules.{u, 0} Λ C)
     (hN : Stacks.ConstantSheaf.IsLocallyConstantWith Λ C.smallEtaleTopology
       (fun E => Module.Finite Λ E) N)
-    (hNQ : HasNoConstantSimpleQuotient Λ N) (jc : CompactificationOf (Over.mk (ι ≫ f))) :
+    (hNQ : HasNoConstantSimpleQuotient Λ N) (jc : AlgebraicGeometry.CompactificationOf (Over.mk (ι ≫ f))) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ 2).obj
       ((derivedLowerShriek.{u, 0} (ι ≫ f) jc Λ).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj N))) := by
   obtain ⟨e, he⟩ := hX
-  have := isCurve_projectiveSpaceOver_one Ω
+  have := AlgebraicGeometry.isCurve_projectiveSpaceOver_one Ω
   let j₀ : AffineSpace (ULift.{u} (Fin 1)) (Spec (.of Ω)) ⟶
-      projectiveSpaceOver 1 (Spec (.of Ω)) :=
-    ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of Ω))
-  have : IsOpenImmersion j₀ := ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of Ω))
-  have hj₀ : j₀ ≫ (projectiveSpaceOver 1 (Spec (.of Ω)) ↘ Spec (.of Ω)) =
+      AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of Ω)) :=
+    AlgebraicGeometry.ProjectiveSpace.fromAffineSpace.{u} 1 0 (Spec (.of Ω))
+  have : IsOpenImmersion j₀ := AlgebraicGeometry.ProjectiveSpace.isOpenImmersion_fromAffineSpace 1 0 (Spec (.of Ω))
+  have hj₀ : j₀ ≫ (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of Ω)) ↘ Spec (.of Ω)) =
       AffineSpace (ULift.{u} (Fin 1)) (Spec (.of Ω)) ↘ Spec (.of Ω) :=
-    ProjectiveSpace.fromAffineSpace_over 1 0 (Spec (.of Ω))
+    AlgebraicGeometry.ProjectiveSpace.fromAffineSpace_over 1 0 (Spec (.of Ω))
   exact isZero_homology_two_derivedLowerShriek_of_hasNoConstantSimpleQuotient Ω Λ hΛ
-    (projectiveSpaceOver 1 (Spec (.of Ω)) ↘ Spec (.of Ω)) (ι ≫ e.hom ≫ j₀) (ι ≫ f)
+    (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of Ω)) ↘ Spec (.of Ω)) (ι ≫ e.hom ≫ j₀) (ι ≫ f)
     (by rw [Category.assoc, Category.assoc, hj₀, he]) N hN hNQ jc
 
 /-- **The characteristic of a finite ring in which `#k` is a unit is invertible in every field over
@@ -118,8 +118,8 @@ theorem fourierFibreCoinvariantVanishingInput_of_twist
   refine ⟨U, jU, hU, hUne, fun y jc => ?_⟩
   let pr₁ := pullback.fst (𝔸f k) (𝔸f k)
   let pr₂ := pullback.snd (𝔸f k) (𝔸f k)
-  let s := (GeometricPoint.ofPoint U y).hom ≫ jU
-  let Ω := (GeometricPoint.ofPoint U y).residueField
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU
+  let Ω := (AlgebraicGeometry.GeometricPoint.ofPoint U y).residueField
   let f' := pullback.snd pr₂ s
   let u' := pullback.fst pr₂ s
   let w := u' ≫ pr₁
@@ -130,7 +130,7 @@ theorem fourierFibreCoinvariantVanishingInput_of_twist
     (IsPullback.of_hasPullback pr₂ s).paste_horiz (IsPullback.of_hasPullback (𝔸f k) (𝔸f k))
   have : Surjective (s ≫ 𝔸f k) := ⟨fun _ => ⟨(default : Spec (.of Ω)), Subsingleton.elim _ _⟩⟩
   have hw : Surjective w := MorphismProperty.of_isPullback (P := @Surjective) hsq.flip inferInstance
-  have : Nonempty ↥(pullback w jV : Scheme.{u}) := by
+  have : Nonempty ↥(Limits.pullback w jV : Scheme.{u}) := by
     obtain ⟨v⟩ := ‹Nonempty V›
     obtain ⟨z, hz⟩ := hw.surj (jV v)
     obtain ⟨c, -⟩ : z ∈ Set.range ι.base := by

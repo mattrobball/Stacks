@@ -30,6 +30,7 @@ the divided power envelope `D = D_{B,γ}(J)` are spanned by the images of `dt₁
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
@@ -141,3 +142,4 @@ theorem subsingleton_envelopeForms_of_etale
 end Envelope
 
 end Crystalline
+end Stacks

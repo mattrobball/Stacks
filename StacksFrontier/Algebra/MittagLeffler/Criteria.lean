@@ -340,7 +340,7 @@ public theorem solution {R : Type u} [CommRing R] [Small.{w} R] {J : Type w}
           LinearMap.ker ((c.ι.app i).hom.rTensor T) ≤ LinearMap.ker ((F.map u).hom.rTensor T),
         ∀ i : J, ∃ (j : J) (u : i ⟶ j), ∀ (k : J) (v : i ⟶ k),
           ∃ h : F.obj k ⟶ F.obj j, F.map u = F.map v ≫ h,
-        F.IsMittagLefflerSystem,
+        (CategoryTheory.Functor.IsMittagLefflerSystem F),
         (F.op ⋙ yoneda.obj (ModuleCat.of R (∀ s : J, F.obj s))).IsMittagLeffler] := by
   classical
   tfae_have 1 → 2 := by
@@ -516,7 +516,7 @@ be a colimit cocone on `F`, so that `M = c.pt` is `colim_{i ∈ J} M i` with can
 5. that inverse system is Mittag-Leffler for the single module `T = ∏_{s ∈ J} M s`. -/
 @[stacks 059E "Domination is spelled out as containment of the kernels of the tensored maps;
 condition (4) is 059A's `IsMittagLefflerSystem`."]
-public theorem tfae_isMittagLefflerSystem {R : Type u} [CommRing R] [Small.{w} R] {J : Type w}
+public theorem _root_.Stacks.CategoryTheory.Functor.tfae_isMittagLefflerSystem {R : Type u} [CommRing R] [Small.{w} R] {J : Type w}
     [Preorder J] [IsDirectedOrder J] [Nonempty J] (F : J ⥤ ModuleCat.{w} R)
     [∀ i, Module.FinitePresentation R (F.obj i)] {c : Cocone F} (hc : IsColimit c) :
     List.TFAE
@@ -528,7 +528,7 @@ public theorem tfae_isMittagLefflerSystem {R : Type u} [CommRing R] [Small.{w} R
           LinearMap.ker ((c.ι.app i).hom.rTensor T) ≤ LinearMap.ker ((F.map u).hom.rTensor T),
         ∀ i : J, ∃ (j : J) (u : i ⟶ j), ∀ (k : J) (v : i ⟶ k),
           ∃ h : F.obj k ⟶ F.obj j, F.map u = F.map v ≫ h,
-        F.IsMittagLefflerSystem,
+        (Stacks.CategoryTheory.Functor.IsMittagLefflerSystem F),
         (F.op ⋙ yoneda.obj (ModuleCat.of R (∀ s : J, F.obj s))).IsMittagLeffler] :=
     by exact Stacks.MittagLeffler.SystemCriterion.solution F hc
 
@@ -745,7 +745,7 @@ out in the intrinsic form 059E (1): the same condition with `F` ranging over all
 presented modules. -/
 @[stacks 05CP "Mittag-Leffler is spelled out inline as condition (1) of 059E; domination as
 equality of the kernels of the tensored maps."]
-public theorem Module.mittagLeffler_iff_forall_finite_free {R : Type u} [CommRing R] [Small.{v} R]
+public theorem _root_.Stacks.Module.mittagLeffler_iff_forall_finite_free {R : Type u} [CommRing R] [Small.{v} R]
     {M : Type v} [AddCommGroup M] [Module R M] :
     (∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]
         (f : P →ₗ[R] M), ∃ (Q : Type v) (_ : AddCommGroup Q) (_ : Module R Q)

@@ -105,7 +105,7 @@ universe u
 
 namespace Stacks.ConormalSequenceSplit
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- A split epimorphism preceded by an isomorphism is a split epimorphism. -/
 private theorem isSplitEpi_of_isIso_comp {C : Type*} [Category* C] {A B D : C}
@@ -144,24 +144,24 @@ Nothing is assumed about `i`; in particular it need not be an immersion. -/
 theorem isSplitEpi_relativeDifferentialsMap_of_retraction
     (i : Z ⟶ X) (p : X ⟶ S) (q : Z ⟶ S) (hq : i ≫ p = q)
     (g : X ⟶ Z) (hg : i ≫ g = 𝟙 Z) (hgS : g ≫ q = p) :
-    IsSplitEpi (relativeDifferentialsMap i p q (𝟙 S)
+    IsSplitEpi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p q (𝟙 S)
       (hq.trans (Category.comp_id q).symm)) := by
-  have hbm : IsRelativeDifferentialsMap i p q
-      (relativeDifferentialsMap i p q (𝟙 S) (hq.trans (Category.comp_id q).symm)) :=
-    isRelativeDifferentialsMap_relativeDifferentialsMap i p q (𝟙 S) _
-  have hcm : IsRelativeDifferentialsMap g q p
-      (relativeDifferentialsMap g q p (𝟙 S) (hgS.trans (Category.comp_id p).symm)) :=
-    isRelativeDifferentialsMap_relativeDifferentialsMap g q p (𝟙 S) _
+  have hbm : AlgebraicGeometry.Scheme.Hom.IsRelativeDifferentialsMap i p q
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p q (𝟙 S) (hq.trans (Category.comp_id q).symm)) :=
+    AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap i p q (𝟙 S) _
+  have hcm : AlgebraicGeometry.Scheme.Hom.IsRelativeDifferentialsMap g q p
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap g q p (𝟙 S) (hgS.trans (Category.comp_id p).symm)) :=
+    AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap g q p (𝟙 S) _
   have e1 := ((hcm.comp hbm).congr_left hg).unique (𝟙 S) (by simp)
-    (isRelativeDifferentialsMap_id q)
-  refine IsSplitEpi.mk' ⟨(Scheme.Modules.pullbackId Z).inv.app (relativeDifferentials q) ≫
-    (Scheme.Modules.pullbackCongr hg).inv.app (relativeDifferentials q) ≫
-    (Scheme.Modules.pullbackComp i g).inv.app (relativeDifferentials q) ≫
+    (AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_id q)
+  refine IsSplitEpi.mk' ⟨(Scheme.Modules.pullbackId Z).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) ≫
+    (Scheme.Modules.pullbackCongr hg).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) ≫
+    (Scheme.Modules.pullbackComp i g).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) ≫
     (Scheme.Modules.pullback i).map
-      (relativeDifferentialsMap g q p (𝟙 S) (hgS.trans (Category.comp_id p).symm)), ?_⟩
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap g q p (𝟙 S) (hgS.trans (Category.comp_id p).symm)), ?_⟩
   simp only [Category.assoc]
   rw [e1]
-  exact (Scheme.Modules.pullbackId Z).inv_hom_id_app (relativeDifferentials q)
+  exact (Scheme.Modules.pullbackId Z).inv_hom_id_app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)
 
 /-- **[Stacks, Tag 0474], a left inverse splits the second arrow.**  For an immersion
 `i : Z ⟶ X` of schemes over `S` admitting a left inverse `g : X ⟶ Z` over `S`, the second arrow
@@ -174,7 +174,7 @@ supplies the section for, is
 @[stacks 0474 "a left inverse splits the second arrow"]
 theorem isSplitEpi_differentialsMapOver_of_retraction (i : Z ⟶ X) [IsImmersion i] (p : X ⟶ S)
     (g : X ⟶ Z) (hg : i ≫ g = 𝟙 Z) (hgS : g ≫ (i ≫ p) = p) :
-    IsSplitEpi (relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) :=
+    IsSplitEpi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) :=
   isSplitEpi_relativeDifferentialsMap_of_retraction i p (i ≫ p) rfl g hg hgS
 
 /-- **A left inverse of `i` over an open splits the canonical map `i^*Ω_{X/S} ⟶ Ω_{Z/S}` over
@@ -192,23 +192,23 @@ theorem isSplitEpi_relativeDifferentialsMap_restrict_of_localRetraction
     (g : U.toScheme ⟶ V.toScheme) (hg : j ≫ g = 𝟙 V.toScheme)
     (hgS : g ≫ (V.ι ≫ i ≫ p) = U.ι ≫ p) :
     IsSplitEpi ((Scheme.Modules.pullback V.ι).map
-      (relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))) := by
   have hq : j ≫ (U.ι ≫ p) = V.ι ≫ i ≫ p := by
     rw [← Category.assoc, ← hfac, Category.assoc]
   have hj := isSplitEpi_relativeDifferentialsMap_of_retraction j (U.ι ≫ p)
     (V.ι ≫ i ≫ p) hq g hg hgS
   have hVi : (V.ι ≫ i) ≫ p = (V.ι ≫ i ≫ p) ≫ 𝟙 S := by simp
-  have hUm := isRelativeDifferentialsMap_relativeDifferentialsMap U.ι p (U.ι ≫ p) (𝟙 S)
+  have hUm := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap U.ι p (U.ι ≫ p) (𝟙 S)
     (by simp)
-  have hjm := isRelativeDifferentialsMap_relativeDifferentialsMap j (U.ι ≫ p)
+  have hjm := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap j (U.ι ≫ p)
     (V.ι ≫ i ≫ p) (𝟙 S) (hq.trans (Category.comp_id _).symm)
   have eA := ((hUm.comp hjm).congr_left hfac.symm).eq_relativeDifferentialsMap (𝟙 S) hVi
-  have hA : IsSplitEpi (relativeDifferentialsMap (V.ι ≫ i) p (V.ι ≫ i ≫ p) (𝟙 S) hVi) := by
+  have hA : IsSplitEpi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (V.ι ≫ i) p (V.ι ≫ i ≫ p) (𝟙 S) hVi) := by
     rw [← eA]
     infer_instance
-  have hbm := isRelativeDifferentialsMap_relativeDifferentialsMap i p (i ≫ p) (𝟙 S)
+  have hbm := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap i p (i ≫ p) (𝟙 S)
     (by simp)
-  have hVm := isRelativeDifferentialsMap_relativeDifferentialsMap V.ι (i ≫ p)
+  have hVm := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap V.ι (i ≫ p)
     (V.ι ≫ i ≫ p) (𝟙 S) (by simp)
   have eB := (hbm.comp hVm).eq_relativeDifferentialsMap (𝟙 S) hVi
   rw [← eB] at hA
@@ -230,7 +230,7 @@ theorem isSplitEpi_differentialsMapOver_restrictFunctor_of_localRetraction
     (g : U.toScheme ⟶ V.toScheme) (hg : j ≫ g = 𝟙 V.toScheme)
     (hgS : g ≫ (V.ι ≫ i ≫ p) = U.ι ≫ p) :
     IsSplitEpi ((Scheme.Modules.restrictFunctor V.ι).map
-      (relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))) :=
   isSplitEpi_map_of_natIso (Scheme.Modules.restrictFunctorIsoPullback V.ι) _
     (isSplitEpi_relativeDifferentialsMap_restrict_of_localRetraction i p V U j hfac g hg hgS)
 
@@ -255,7 +255,7 @@ theorem forall_exists_isSplitEpi_restrict_of_localRetraction
         g ≫ (V.ι ≫ i ≫ p) = U.ι ≫ p) :
     ∀ z : Z, ∃ V : Z.Opens, z ∈ V ∧
       IsSplitEpi ((Scheme.Modules.pullback V.ι).map
-        (relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))) := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))) := by
   intro z
   obtain ⟨V, U, j, g, hzV, hfac, hg, hgS⟩ := hloc z
   exact ⟨V, hzV, isSplitEpi_relativeDifferentialsMap_restrict_of_localRetraction
@@ -271,7 +271,7 @@ isomorphism, which is
 half it rests on. -/
 theorem isSplitEpi_relativeDifferentialsMap_of_section (p : X ⟶ S) (s : S ⟶ X)
     (hs : s ≫ p = 𝟙 S) :
-    IsSplitEpi (relativeDifferentialsMap s p (s ≫ p) (𝟙 S) (by simp)) :=
+    IsSplitEpi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap s p (s ≫ p) (𝟙 S) (by simp)) :=
   isSplitEpi_relativeDifferentialsMap_of_retraction s p (s ≫ p) rfl p hs
     (by rw [hs, Category.comp_id])
 

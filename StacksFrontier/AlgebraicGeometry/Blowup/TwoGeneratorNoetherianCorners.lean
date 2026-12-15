@@ -167,24 +167,24 @@ private instance isAffineHom_stageBaseChangeDiagram_map
     (X : Over ((noetherianStageSpecDiagram A f₁ f₂).obj (initialIndex A)))
     {a b : Over (initialIndex A)} (g : a ⟶ b) :
     IsAffineHom
-      ((baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A) X).map g) :=
-  isAffineHom_baseChangeDiagram_map _ _ _ g
+      ((AlgebraicGeometry.baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A) X).map g) :=
+  AlgebraicGeometry.isAffineHom_baseChangeDiagram_map _ _ _ g
 
 /-- Every stage of a base change of a quasi-compact scheme is quasi-compact. -/
 private instance compactSpace_stageBaseChangeDiagram_obj
     (X : Over ((noetherianStageSpecDiagram A f₁ f₂).obj (initialIndex A))) [CompactSpace X.left]
     (j : Over (initialIndex A)) :
     CompactSpace
-      ((baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A) X).obj j) :=
-  compactSpace_baseChangeDiagram_obj _ _ _ j
+      ((AlgebraicGeometry.baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A) X).obj j) :=
+  AlgebraicGeometry.compactSpace_baseChangeDiagram_obj _ _ _ j
 
 /-- Every stage of a base change of a quasi-separated scheme is quasi-separated. -/
 private instance quasiSeparatedSpace_stageBaseChangeDiagram_obj
     (X : Over ((noetherianStageSpecDiagram A f₁ f₂).obj (initialIndex A)))
     [QuasiSeparatedSpace X.left] (j : Over (initialIndex A)) :
     QuasiSeparatedSpace
-      ((baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A) X).obj j) :=
-  quasiSeparatedSpace_baseChangeDiagram_obj _ _ _ j
+      ((AlgebraicGeometry.baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A) X).obj j) :=
+  AlgebraicGeometry.quasiSeparatedSpace_baseChangeDiagram_obj _ _ _ j
 
 /-! ### The centre -/
 
@@ -195,7 +195,7 @@ def centerStageOver : Over ((noetherianStageSpecDiagram A f₁ f₂).obj (initia
 /-- **The diagram of the centres over the stages**, indexed by the stages later than the initial
 one. -/
 abbrev centerStageDiagram : Over (initialIndex A) ⥤ Scheme.{u} :=
-  baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
+  AlgebraicGeometry.baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
     (centerStageOver A f₁ f₂)
 
 /-- **The centre over `A` is the base change of the centre over the initial stage.** -/
@@ -210,15 +210,15 @@ theorem isPullback_centerToBase_initialStage :
 
 /-- **The cone over the centres of the stages with vertex the centre over `A`.** -/
 def centerStageCone : Cone (centerStageDiagram A f₁ f₂) :=
-  (baseChangeCone (noetherianStageSpecDiagram A f₁ f₂) (noetherianStageSpecCone A f₁ f₂)
+  (AlgebraicGeometry.baseChangeCone (noetherianStageSpecDiagram A f₁ f₂) (noetherianStageSpecCone A f₁ f₂)
       (initialIndex A) (centerStageOver A f₁ f₂)).extend
     (isPullback_centerToBase_initialStage A f₁ f₂).isoPullback.hom
 
 /-- **The centre over `A` is the cofiltered limit of the centres over the stages.** -/
 def isLimit_centerStageCone : IsLimit (centerStageCone A f₁ f₂) :=
-  IsLimit.ofIsoLimit (baseChangeConeIsLimit (noetherianStageSpecDiagram A f₁ f₂)
+  IsLimit.ofIsoLimit (AlgebraicGeometry.baseChangeConeIsLimit (noetherianStageSpecDiagram A f₁ f₂)
       (isLimit_noetherianStageSpecCone A f₁ f₂) (initialIndex A) (centerStageOver A f₁ f₂))
-    (Cone.extendIso (baseChangeCone (noetherianStageSpecDiagram A f₁ f₂)
+    (Cone.extendIso (AlgebraicGeometry.baseChangeCone (noetherianStageSpecDiagram A f₁ f₂)
       (noetherianStageSpecCone A f₁ f₂) (initialIndex A) (centerStageOver A f₁ f₂))
       (isPullback_centerToBase_initialStage A f₁ f₂).isoPullback.symm)
 
@@ -236,9 +236,9 @@ private instance quasiSeparatedSpace_centerStageOver :
 /-- **[Stacks, Tag 0B8W] (1) at the centre.** -/
 theorem exists_stage_isFiniteLocallyFree_pullback_iso_center
     (E : (centerStageCone A f₁ f₂).pt.Modules)
-    (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
     ∃ (j : Over (initialIndex A)) (Eⱼ : ((centerStageDiagram A f₁ f₂).obj j).Modules),
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eⱼ ∧
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eⱼ ∧
         Nonempty (E ≅
           (Scheme.Modules.pullback ((centerStageCone A f₁ f₂).π.app j)).obj Eⱼ) := by
   exact Stacks.AlgebraicGeometry.ModuleLimits.exists_isFiniteLocallyFree_pullback_iso
@@ -256,7 +256,7 @@ def modificationStageOver :
 
 /-- **The diagram of the modifications over the stages.** -/
 abbrev modificationStageDiagram : Over (initialIndex A) ⥤ Scheme.{u} :=
-  baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
+  AlgebraicGeometry.baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
     (modificationStageOver A f₁ f₂)
 
 /-- **The modification over `A` is the base change of the modification over the initial
@@ -273,15 +273,15 @@ theorem isPullback_modificationToBase_initialStage :
 
 /-- **The cone over the modifications of the stages with vertex the modification over `A`.** -/
 def modificationStageCone : Cone (modificationStageDiagram A f₁ f₂) :=
-  (baseChangeCone (noetherianStageSpecDiagram A f₁ f₂) (noetherianStageSpecCone A f₁ f₂)
+  (AlgebraicGeometry.baseChangeCone (noetherianStageSpecDiagram A f₁ f₂) (noetherianStageSpecCone A f₁ f₂)
       (initialIndex A) (modificationStageOver A f₁ f₂)).extend
     (isPullback_modificationToBase_initialStage A f₁ f₂).isoPullback.hom
 
 /-- **The modification over `A` is the cofiltered limit of the modifications over the stages.** -/
 def isLimit_modificationStageCone : IsLimit (modificationStageCone A f₁ f₂) :=
-  IsLimit.ofIsoLimit (baseChangeConeIsLimit (noetherianStageSpecDiagram A f₁ f₂)
+  IsLimit.ofIsoLimit (AlgebraicGeometry.baseChangeConeIsLimit (noetherianStageSpecDiagram A f₁ f₂)
       (isLimit_noetherianStageSpecCone A f₁ f₂) (initialIndex A) (modificationStageOver A f₁ f₂))
-    (Cone.extendIso (baseChangeCone (noetherianStageSpecDiagram A f₁ f₂)
+    (Cone.extendIso (AlgebraicGeometry.baseChangeCone (noetherianStageSpecDiagram A f₁ f₂)
       (noetherianStageSpecCone A f₁ f₂) (initialIndex A) (modificationStageOver A f₁ f₂))
       (isPullback_modificationToBase_initialStage A f₁ f₂).isoPullback.symm)
 
@@ -305,10 +305,10 @@ private instance quasiSeparatedSpace_modificationStageOver :
 /-- **[Stacks, Tag 0B8W] (1) at the modification.** -/
 theorem exists_stage_isFiniteLocallyFree_pullback_iso_modification
     (E : (modificationStageCone A f₁ f₂).pt.Modules)
-    (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
     ∃ (j : Over (initialIndex A))
       (Eⱼ : ((modificationStageDiagram A f₁ f₂).obj j).Modules),
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eⱼ ∧
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eⱼ ∧
         Nonempty (E ≅
           (Scheme.Modules.pullback ((modificationStageCone A f₁ f₂).π.app j)).obj Eⱼ) := by
   exact Stacks.AlgebraicGeometry.ModuleLimits.exists_isFiniteLocallyFree_pullback_iso
@@ -326,7 +326,7 @@ def exceptionalStageOver :
 
 /-- **The diagram of the exceptional lines over the stages.** -/
 abbrev exceptionalStageDiagram : Over (initialIndex A) ⥤ Scheme.{u} :=
-  baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
+  AlgebraicGeometry.baseChangeDiagram (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
     (exceptionalStageOver A f₁ f₂)
 
 /-- **The exceptional line over `A` is the base change of the exceptional line over the initial
@@ -344,16 +344,16 @@ theorem isPullback_exceptionalToBase_initialStage :
 /-- **The cone over the exceptional lines of the stages with vertex the exceptional line over
 `A`.** -/
 def exceptionalStageCone : Cone (exceptionalStageDiagram A f₁ f₂) :=
-  (baseChangeCone (noetherianStageSpecDiagram A f₁ f₂) (noetherianStageSpecCone A f₁ f₂)
+  (AlgebraicGeometry.baseChangeCone (noetherianStageSpecDiagram A f₁ f₂) (noetherianStageSpecCone A f₁ f₂)
       (initialIndex A) (exceptionalStageOver A f₁ f₂)).extend
     (isPullback_exceptionalToBase_initialStage A f₁ f₂).isoPullback.hom
 
 /-- **The exceptional line over `A` is the cofiltered limit of the exceptional lines over the
 stages.** -/
 def isLimit_exceptionalStageCone : IsLimit (exceptionalStageCone A f₁ f₂) :=
-  IsLimit.ofIsoLimit (baseChangeConeIsLimit (noetherianStageSpecDiagram A f₁ f₂)
+  IsLimit.ofIsoLimit (AlgebraicGeometry.baseChangeConeIsLimit (noetherianStageSpecDiagram A f₁ f₂)
       (isLimit_noetherianStageSpecCone A f₁ f₂) (initialIndex A) (exceptionalStageOver A f₁ f₂))
-    (Cone.extendIso (baseChangeCone (noetherianStageSpecDiagram A f₁ f₂)
+    (Cone.extendIso (AlgebraicGeometry.baseChangeCone (noetherianStageSpecDiagram A f₁ f₂)
       (noetherianStageSpecCone A f₁ f₂) (initialIndex A) (exceptionalStageOver A f₁ f₂))
       (isPullback_exceptionalToBase_initialStage A f₁ f₂).isoPullback.symm)
 
@@ -373,10 +373,10 @@ private instance quasiSeparatedSpace_exceptionalStageOver :
 /-- **[Stacks, Tag 0B8W] (1) at the exceptional line.** -/
 theorem exists_stage_isFiniteLocallyFree_pullback_iso_exceptional
     (E : (exceptionalStageCone A f₁ f₂).pt.Modules)
-    (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
     ∃ (j : Over (initialIndex A))
       (Eⱼ : ((exceptionalStageDiagram A f₁ f₂).obj j).Modules),
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eⱼ ∧
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eⱼ ∧
         Nonempty (E ≅
           (Scheme.Modules.pullback ((exceptionalStageCone A f₁ f₂).π.app j)).obj Eⱼ) := by
   exact Stacks.AlgebraicGeometry.ModuleLimits.exists_isFiniteLocallyFree_pullback_iso
@@ -398,7 +398,7 @@ def exceptionalToCenterStageOver :
 onto the centre.** -/
 abbrev exceptionalToCenterStageDiagram :
     exceptionalStageDiagram A f₁ f₂ ⟶ centerStageDiagram A f₁ f₂ :=
-  baseChangeDiagramMap (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
+  AlgebraicGeometry.baseChangeDiagramMap (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
     (exceptionalToCenterStageOver A f₁ f₂)
 
 /-- **The projection of the exceptional line onto the centre is compatible with the two limit
@@ -419,12 +419,12 @@ theorem isPullback_exceptionalToCenter_stageCone_π (a : Over (initialIndex A)) 
       (exceptionalToCenter A f₁ f₂)
       ((exceptionalToCenterStageDiagram A f₁ f₂).app a)
       ((centerStageCone A f₁ f₂).π.app a) :=
-  (baseChangeCone_π_isPullback (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
+  (AlgebraicGeometry.baseChangeCone_π_isPullback (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
     (exceptionalToCenterStageOver A f₁ f₂) (noetherianStageSpecCone A f₁ f₂) a).of_iso
       (isPullback_exceptionalToBase_initialStage A f₁ f₂).isoPullback.symm (Iso.refl _)
       (isPullback_centerToBase_initialStage A f₁ f₂).isoPullback.symm (Iso.refl _)
       ((Category.comp_id _).trans (Iso.inv_hom_id_assoc _ _).symm)
-      (baseChangeMap_comp_isoPullback_inv _ (exceptionalToCenterStageOver A f₁ f₂)
+      (AlgebraicGeometry.baseChangeMap_comp_isoPullback_inv _ (exceptionalToCenterStageOver A f₁ f₂)
         (isPullback_exceptionalToBase_initialStage A f₁ f₂)
         (isPullback_centerToBase_initialStage A f₁ f₂)
         (exceptionalToCenter A f₁ f₂) rfl
@@ -451,7 +451,7 @@ def exceptionalToModificationStageOver :
 the modification.** -/
 abbrev exceptionalToModificationStageDiagram :
     exceptionalStageDiagram A f₁ f₂ ⟶ modificationStageDiagram A f₁ f₂ :=
-  baseChangeDiagramMap (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
+  AlgebraicGeometry.baseChangeDiagramMap (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
     (exceptionalToModificationStageOver A f₁ f₂)
 
 /-- **The inclusion of the exceptional line into the modification is compatible with the two limit
@@ -474,12 +474,12 @@ theorem isPullback_exceptionalToModification_stageCone_π (a : Over (initialInde
       ((exceptionalToModificationStageDiagram A f₁ f₂).app a)
       ((modificationStageCone A f₁ f₂).π.app a) := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
-  refine (baseChangeCone_π_isPullback (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
+  refine (AlgebraicGeometry.baseChangeCone_π_isPullback (noetherianStageSpecDiagram A f₁ f₂) (initialIndex A)
     (exceptionalToModificationStageOver A f₁ f₂) (noetherianStageSpecCone A f₁ f₂) a).of_iso
       (isPullback_exceptionalToBase_initialStage A f₁ f₂).isoPullback.symm (Iso.refl _)
       (isPullback_modificationToBase_initialStage A f₁ f₂).isoPullback.symm (Iso.refl _)
       ((Category.comp_id _).trans (Iso.inv_hom_id_assoc _ _).symm)
-      (baseChangeMap_comp_isoPullback_inv _ (exceptionalToModificationStageOver A f₁ f₂)
+      (AlgebraicGeometry.baseChangeMap_comp_isoPullback_inv _ (exceptionalToModificationStageOver A f₁ f₂)
         (isPullback_exceptionalToBase_initialStage A f₁ f₂)
         (isPullback_modificationToBase_initialStage A f₁ f₂)
         (exceptionalToModification A f₁ f₂) (twoGenerator_isPullback A f₁ f₂).w
@@ -509,18 +509,18 @@ This is the form the Noetherian reduction of [Stacks, Tag 0EXD] consumes: a comp
 comparisons can only be descended once all three modules live over one stage. -/
 theorem exists_common_stage_isFiniteLocallyFree_pullback_iso
     (Ec : (centerStageCone A f₁ f₂).pt.Modules)
-    (hEc : SheafOfModules.IsFiniteLocallyFree.{u, u, u} Ec)
+    (hEc : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Ec)
     (Em : (modificationStageCone A f₁ f₂).pt.Modules)
-    (hEm : SheafOfModules.IsFiniteLocallyFree.{u, u, u} Em)
+    (hEm : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Em)
     (Ee : (exceptionalStageCone A f₁ f₂).pt.Modules)
-    (hEe : SheafOfModules.IsFiniteLocallyFree.{u, u, u} Ee) :
+    (hEe : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Ee) :
     ∃ (j : Over (initialIndex A))
       (Ecj : ((centerStageDiagram A f₁ f₂).obj j).Modules)
       (Emj : ((modificationStageDiagram A f₁ f₂).obj j).Modules)
       (Eej : ((exceptionalStageDiagram A f₁ f₂).obj j).Modules),
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} Ecj ∧
-        SheafOfModules.IsFiniteLocallyFree.{u, u, u} Emj ∧
-        SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eej ∧
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Ecj ∧
+        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Emj ∧
+        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eej ∧
         Nonempty (Ec ≅
           (Scheme.Modules.pullback ((centerStageCone A f₁ f₂).π.app j)).obj Ecj) ∧
         Nonempty (Em ≅
@@ -567,8 +567,8 @@ quasi-compactness and quasi-separatedness of the stages are the same instances t
 `Stacks.AlmostBlowUp.exists_stage_isFiniteLocallyFree_pullback_iso_exceptional` uses. -/
 theorem exists_stage_map_exceptional (j : Over (initialIndex A))
     (F G : ((exceptionalStageDiagram A f₁ f₂).obj j).Modules)
-    (hF : SheafOfModules.IsFiniteLocallyFree.{u, u, u} F)
-    (hG : SheafOfModules.IsFiniteLocallyFree.{u, u, u} G)
+    (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F)
+    (hG : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G)
     (φ : (Scheme.Modules.pullback ((exceptionalStageCone A f₁ f₂).π.app j)).obj F ⟶
       (Scheme.Modules.pullback ((exceptionalStageCone A f₁ f₂).π.app j)).obj G) :
     ∃ (k : Over (initialIndex A)) (ε : k ⟶ j)
@@ -626,9 +626,9 @@ the reduction the source's proof opens with — after it, the base may be assume
 is what makes a finite locally free module coherent and hence [Stacks, Tag 01Y3] available. -/
 theorem exists_stage_compatible_triple
     (Ec : (centerStageCone A f₁ f₂).pt.Modules)
-    (hEc : SheafOfModules.IsFiniteLocallyFree.{u, u, u} Ec)
+    (hEc : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Ec)
     (Em : (modificationStageCone A f₁ f₂).pt.Modules)
-    (hEm : SheafOfModules.IsFiniteLocallyFree.{u, u, u} Em)
+    (hEm : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Em)
     (φ : letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
       (Scheme.Modules.pullback (exceptionalToCenter A f₁ f₂)).obj Ec ≅
         (Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)).obj Em) :
@@ -642,8 +642,8 @@ theorem exists_stage_compatible_triple
             ((exceptionalToCenterStageDiagram A f₁ f₂).app k)).obj Eck ≅
           (Scheme.Modules.pullback
             ((exceptionalToModificationStageDiagram A f₁ f₂).app k)).obj Emk),
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eck ∧
-        SheafOfModules.IsFiniteLocallyFree.{u, u, u} Emk ∧
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eck ∧
+        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Emk ∧
         (stageComparison (centerStageDiagram A f₁ f₂) (modificationStageDiagram A f₁ f₂)
             (exceptionalStageDiagram A f₁ f₂) (centerStageCone A f₁ f₂)
             (modificationStageCone A f₁ f₂) (exceptionalStageCone A f₁ f₂)

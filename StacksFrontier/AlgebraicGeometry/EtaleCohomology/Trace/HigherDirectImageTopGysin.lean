@@ -44,22 +44,22 @@ witness `G'`, then `R² g_! G' ⊞ K_G ⊞ K_{G'}` is a witness for `R² g_! G`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The Gysin map of `R² g_!` along a divisor finite étale over the base** (cohomological
@@ -77,7 +77,7 @@ def LAdicSheaf.HigherDirectImageTopGysinInput (R : LAdicSheaf.HigherDirectImageF
     Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (p n : ℕ) [Fact p.Prime] [CharP k p],
     Fintype.card k = p ^ n → ℓ ≠ p → ∀ (U W : B.Scheme)
-    [IsNoetherian U.obj] [IsNoetherian W.obj] [IsReduced W.obj] (g : U ⟶ W)
+    [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] [AlgebraicGeometry.IsReduced W.obj] (g : U ⟶ W)
     [LocallyOfFiniteType (B.inclusion.map g)]
     [QuasiCompact (B.inclusion.map g)] [IsSeparated (B.inclusion.map g)]
     [SmoothOfRelativeDimension 1 (B.inclusion.map g)] [IsAffineHom (B.inclusion.map g)]
@@ -87,10 +87,10 @@ def LAdicSheaf.HigherDirectImageTopGysinInput (R : LAdicSheaf.HigherDirectImageF
       (∀ (w : W.obj) (z : closedPoints U.obj), z ∈ Z w → (B.inclusion.map g).base z.val = w) ∧
       ∀ G : LAdicSheaf.{u, u + 1} B U ℓ, G.IsLisse →
       ∃ (V : B.Scheme) (jV : V ⟶ W), IsOpenImmersion (B.inclusion.map jV) ∧ Nonempty V.obj ∧
-        ∀ (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj] (jV' : V' ⟶ V)
+        ∀ (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj] (jV' : V' ⟶ V)
           (jU : U' ⟶ U) (g' : U' ⟶ V') [LocallyOfFiniteType (B.inclusion.map g')]
           [QuasiCompact (B.inclusion.map g')] [IsSeparated (B.inclusion.map g')]
-          (jg' : CompactificationOf (Over.mk (B.inclusion.map g'))),
+          (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g'))),
           IsOpenImmersion (B.inclusion.map jV') →
           IsPullback (B.inclusion.map jU) (B.inclusion.map g') (B.inclusion.map g)
             (B.inclusion.map (jV' ≫ jV)) →
@@ -161,7 +161,7 @@ public theorem LAdicSheaf.higherDirectImageTopRealizableInput_of_gysinInput
     hL U W g G' hG' ⟨(B.inclusion.map g).base (Classical.arbitrary U.obj)⟩
   let O : (B.inclusion.obj W).Opens := (B.inclusion.map j₁).opensRange ⊓
     (B.inclusion.map j₂).opensRange ⊓ (B.inclusion.map j₃).opensRange
-  have hOB : B.Contains O.toScheme := (Scheme.size_le_of_isOpenImmersion O.ι).trans_lt W.property
+  have hOB : B.Contains O.toScheme := (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion O.ι).trans_lt W.property
   let V : B.Scheme := B.obj O.toScheme hOB
   let jV : V ⟶ W := ObjectProperty.homMk O.ι
   have hjV : B.inclusion.map jV = O.ι := rfl

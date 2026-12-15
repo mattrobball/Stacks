@@ -344,31 +344,31 @@ namespace AlgebraicGeometry.Stack
 
 /-- The inverse image of sheaves of modules of Stacks 06WE is additive, in every module universe:
 it does not change the addition of morphisms. -/
-instance additive_modulePullback_univ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+instance _root_.Stacks.AlgebraicGeometry.Stack.additive_modulePullback_univ (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : 𝒴 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
     (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
-    (modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).Additive where
+    (Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).Additive where
   map_add := by intros; rfl
 
 section Injectives
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : 𝒴 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- The inverse image of sheaves of modules is the pushforward along the structure-sheaf
 identification of `AlgebraicGeometry.Stack.ringStructureSheafCoreHom`. -/
-theorem modulePullback_eq_pushforward_ringStructureSheafCoreHom :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.modulePullback_eq_pushforward_ringStructureSheafCoreHom :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
     letI := ((hq.isFibredOneMorphism hf).isContinuous_and_isCocontinuous_inheritedTopology
       (τ.over (B.obj hS))).1
-    modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ =
-      SheafOfModules.pushforward.{m} (ringStructureSheafCoreHom B S hS p q f τ hp hq hf hτ) := by
+    Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ =
+      SheafOfModules.pushforward.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCoreHom B S hS p q f τ hp hq hf hτ) := by
   subst hf
   rfl
 
@@ -376,60 +376,60 @@ theorem modulePullback_eq_pushforward_ringStructureSheafCoreHom :
 source has equalizers, the inverse image of sheaves of modules carries injective sheaves of
 modules to injective ones; the size conditions are essential smallness of the source and local
 smallness of the target in the module universe. -/
-theorem preservesInjectiveObjects_modulePullback [f.Faithful] [HasEqualizers 𝒳]
+theorem _root_.Stacks.AlgebraicGeometry.Stack.preservesInjectiveObjects_modulePullback [f.Faithful] [HasEqualizers 𝒳]
     [EssentiallySmall.{u} 𝒳] [LocallySmall.{u} 𝒴]
-    [HasSheafify (associatedTopology B S hS q τ) AddCommGrpCat.{u}]
-    [(associatedTopology B S hS q τ).WEqualsLocallyBijective AddCommGrpCat.{u}] :
-    (modulePullback.{u, v, w, u, v', w'} B S hS p q hp hq f hf τ hτ).PreservesInjectiveObjects := by
+    [HasSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ) AddCommGrpCat.{u}]
+    [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ).WEqualsLocallyBijective AddCommGrpCat.{u}] :
+    (Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, u, v', w'} B S hS p q hp hq f hf τ hτ).PreservesInjectiveObjects := by
   let : p.IsFibered := hp.isFibered
   let : q.IsFibered := hq.isFibered
   let := ((hq.isFibredOneMorphism hf).isContinuous_and_isCocontinuous_inheritedTopology
     (τ.over (B.obj hS))).1
   have hPre : (PresheafOfModules.pushforward.{u}
-      (ringStructureSheafCoreHom B S hS p q f τ hp hq hf hτ).hom).IsRightAdjoint :=
-    PresheafOfModules.isRightAdjoint_pushforward_of_essentiallySmall.{u} _
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCoreHom B S hS p q f τ hp hq hf hτ).hom).IsRightAdjoint :=
+    Stacks.PresheafOfModules.isRightAdjoint_pushforward_of_essentiallySmall.{u} _
   have hK : ∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{u}, f.op.HasPointwiseLeftKanExtension G := fun _ Y => by
     have := hasColimitsOfShape_of_essentiallySmall.{u} (CostructuredArrow f.op Y)
       AddCommGrpCat.{u}
     infer_instance
   refine ⟨fun {I} _ => ?_⟩
-  rw [modulePullback_eq_pushforward_ringStructureSheafCoreHom]
-  exact injective_sheafOfModules_pushforward_obj B S hS p q f τ hp hq hf hτ hPre I
+  rw [Stacks.AlgebraicGeometry.Stack.modulePullback_eq_pushforward_ringStructureSheafCoreHom]
+  exact Stacks.AlgebraicGeometry.Stack.injective_sheafOfModules_pushforward_obj B S hS p q f τ hp hq hf hτ hPre I
 
 end Injectives
 
 section DirectImage
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : 𝒴 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
-  [f.IsCocontinuous (associatedTopology B S hS p τ) (associatedTopology B S hS q τ)]
+  [f.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ)]
   [∀ F : 𝒳ᵒᵖ ⥤ RingCat.{u}, f.op.HasPointwiseRightKanExtension F]
 
 /-- The structure map `𝒪_𝒴 ⟶ f_*𝒪_𝒳` of a 1-morphism of categories fibred in groupoids: the
 unit of the right Kan extension adjunction at the structure sheaf of the target, read through the
 identification `𝒪_𝒳 = f⁻¹𝒪_𝒴` of Stacks 06TW. -/
-noncomputable def moduleDirectImageStructureMap :
-    ringStructureSheafCore B S hS q hq τ hτ ⟶
-      (f.sheafPushforwardCocontinuous RingCat.{u} (associatedTopology B S hS p τ)
-        (associatedTopology B S hS q τ)).obj (ringStructureSheafCore B S hS p hp τ hτ) :=
-  ⟨Stacks.SheafOfModules.ranUnitRing f (ringStructureSheafCore B S hS q hq τ hτ).obj ≫
-    f.op.ran.map (eqToHom (ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ).symm)⟩
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.moduleDirectImageStructureMap :
+    Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ ⟶
+      (f.sheafPushforwardCocontinuous RingCat.{u} (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)
+        (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS q τ)).obj (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ) :=
+  ⟨Stacks.SheafOfModules.ranUnitRing f (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ).obj ≫
+    f.op.ran.map (eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ).symm)⟩
 
 /-- The ring map `𝒪_𝒴(V) ⟶ 𝒪_𝒳(U)` that the structure map cuts out at a leg `(U, ψ)` of the
 right Kan extension is restriction of the structure sheaf of the base along `ψ`, read through
 Stacks 06TW. -/
-theorem scalarπ_moduleDirectImageStructureMap (V : 𝒴ᵒᵖ) (j : StructuredArrow V f.op) :
-    Stacks.SheafOfModules.scalarπ f (moduleDirectImageStructureMap B S hS p q hp hq f hf τ hτ).hom
+theorem _root_.Stacks.AlgebraicGeometry.Stack.scalarπ_moduleDirectImageStructureMap (V : 𝒴ᵒᵖ) (j : StructuredArrow V f.op) :
+    Stacks.SheafOfModules.scalarπ f (Stacks.AlgebraicGeometry.Stack.moduleDirectImageStructureMap B S hS p q hp hq f hf τ hτ).hom
         V j =
-      (ringStructureSheafCore B S hS q hq τ hτ).obj.map j.hom ≫
-        (eqToHom (ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ).symm).app j.right := by
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ).obj.map j.hom ≫
+        (eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ).symm).app j.right := by
   subst hf
-  have h1 : (moduleDirectImageStructureMap B S hS (f ⋙ q) q hp hq f rfl τ hτ).hom =
-      Stacks.SheafOfModules.ranUnitRing f (ringStructureSheafCore B S hS q hq τ hτ).obj :=
+  have h1 : (Stacks.AlgebraicGeometry.Stack.moduleDirectImageStructureMap B S hS (f ⋙ q) q hp hq f rfl τ hτ).hom =
+      Stacks.SheafOfModules.ranUnitRing f (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ).obj :=
     (congrArg (_ ≫ ·) ((congrArg f.op.ran.map (eqToHom_refl _ _)).trans
       (f.op.ran.map_id _))).trans (Category.comp_id _)
   rw [h1]
@@ -443,11 +443,11 @@ variable [∀ F : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{m}, f.op.HasPointwiseRightKanExt
 groupoids, at an arbitrary module universe: the canonical direct image
 `Stacks.SheafOfModules.pushforwardCocontinuous` along the cocontinuous functor `f`, with the
 structure map `moduleDirectImageStructureMap`. -/
-noncomputable abbrev moduleDirectImage :
-    SheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ hτ) ⥤
-      SheafOfModules.{m} (ringStructureSheafCore B S hS q hq τ hτ) :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Stack.moduleDirectImage :
+    SheafOfModules.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ) ⥤
+      SheafOfModules.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ) :=
   Stacks.SheafOfModules.pushforwardCocontinuous.{m} f
-    (moduleDirectImageStructureMap B S hS p q hp hq f hf τ hτ)
+    (Stacks.AlgebraicGeometry.Stack.moduleDirectImageStructureMap B S hS p q hp hq f hf τ hτ)
 
 /-- **The direct image of sheaves of modules is right adjoint to the inverse image** of
 Stacks 06WE, at an arbitrary module universe: `modulePullback ⊣ moduleDirectImage`.
@@ -457,62 +457,62 @@ transported along Stacks 06TW, and the direct image is the right Kan extension w
 structure cut out by the transported tautological structure map; the presheaf-level adjunction is
 `Stacks.SheafOfModules.pushforward₀RestrictScalarsRanPushforwardAdjunction`, and it restricts to
 sheaves along the fully faithful forgetful functors. -/
-noncomputable def moduleDirectImageAdjunction :
-    modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ ⊣
-      moduleDirectImage.{u, v, w, v', w', m} B S hS p q hp hq f hf τ hτ :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.moduleDirectImageAdjunction :
+    Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ ⊣
+      Stacks.AlgebraicGeometry.Stack.moduleDirectImage.{u, v, w, v', w', m} B S hS p q hp hq f hf τ hτ :=
   Adjunction.restrictFullyFaithful
-    (iC := SheafOfModules.forget (ringStructureSheafCore B S hS q hq τ hτ))
-    (iD := SheafOfModules.forget (ringStructureSheafCore B S hS p hp τ hτ))
-    (L := modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ)
-    (R := moduleDirectImage.{u, v, w, v', w', m} B S hS p q hp hq f hf τ hτ)
+    (iC := SheafOfModules.forget (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ))
+    (iD := SheafOfModules.forget (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ))
+    (L := Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ)
+    (R := Stacks.AlgebraicGeometry.Stack.moduleDirectImage.{u, v, w, v', w', m} B S hS p q hp hq f hf τ hτ)
     (Stacks.SheafOfModules.pushforward₀RestrictScalarsRanPushforwardAdjunction.{v, w, v', w', m}
-      f (ringStructureSheafCore B S hS q hq τ hτ).obj
-      (ringStructureSheafCore B S hS p hp τ hτ).obj
-      (ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ))
+      f (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ).obj
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ).obj
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ))
     (SheafOfModules.fullyFaithfulForget _) (SheafOfModules.fullyFaithfulForget _)
-    (modulePullbackForgetIso.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).symm
+    (Stacks.AlgebraicGeometry.Stack.modulePullbackForgetIso.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).symm
     (Iso.refl _)
 
 /-- **The unit of `f^* ⊣ f_*`, followed by the leg at `(U, ψ)` of the right Kan extension, is the
 restriction map along `ψ`**: for a module `M` on `𝒴` and an arrow `ψ : V ⟶ f(U)`, the section of
 `f_* f^* M` over `V` that the unit attaches to `m ∈ M(V)` has component `M(ψ)(m)` at `(U, ψ)`. -/
-theorem moduleDirectImageAdjunction_unit_app_ranπ
-    (M : SheafOfModules.{m} (ringStructureSheafCore B S hS q hq τ hτ)) (V : 𝒴ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.moduleDirectImageAdjunction_unit_app_ranπ
+    (M : SheafOfModules.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ)) (V : 𝒴ᵒᵖ)
     (j : StructuredArrow V f.op) :
-    (Stacks.SheafOfModules.presheafMap ((moduleDirectImageAdjunction.{u, v, w, v', w', m}
+    (Stacks.SheafOfModules.presheafMap ((Stacks.AlgebraicGeometry.Stack.moduleDirectImageAdjunction.{u, v, w, v', w', m}
       B S hS p q hp hq f hf τ hτ).unit.app M).val).app V ≫
       Stacks.SheafOfModules.ranπ f.op
-        ((modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).obj M).val.presheaf V j =
+        ((Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).obj M).val.presheaf V j =
       M.val.presheaf.map j.hom := by
   have key := Adjunction.map_restrictFullyFaithful_unit_app
-    (iC := SheafOfModules.forget (ringStructureSheafCore B S hS q hq τ hτ))
-    (iD := SheafOfModules.forget (ringStructureSheafCore B S hS p hp τ hτ))
-    (L := modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ)
-    (R := moduleDirectImage.{u, v, w, v', w', m} B S hS p q hp hq f hf τ hτ)
+    (iC := SheafOfModules.forget (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ))
+    (iD := SheafOfModules.forget (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ))
+    (L := Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ)
+    (R := Stacks.AlgebraicGeometry.Stack.moduleDirectImage.{u, v, w, v', w', m} B S hS p q hp hq f hf τ hτ)
     (Stacks.SheafOfModules.pushforward₀RestrictScalarsRanPushforwardAdjunction.{v, w, v', w', m}
-        f (ringStructureSheafCore B S hS q hq τ hτ).obj
-        (ringStructureSheafCore B S hS p hp τ hτ).obj
-        (ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ))
+        f (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ).obj
+        (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ).obj
+        (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ))
     (SheafOfModules.fullyFaithfulForget _) (SheafOfModules.fullyFaithfulForget _)
-    (modulePullbackForgetIso.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).symm
+    (Stacks.AlgebraicGeometry.Stack.modulePullbackForgetIso.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).symm
     (Iso.refl _) M
   have leg :=
     Stacks.SheafOfModules.pushforward₀RestrictScalarsRanPushforwardAdjunction_unit_app_ranπ f _ _
-      (ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ) M.val V j
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ) M.val V j
   have aux := Stacks.SheafOfModules.ranπ_presheafMap_comp_ranPushforward_map_apply f _
-    (Stacks.SheafOfModules.ranUnitRing f (ringStructureSheafCore B S hS q hq τ hτ).obj ≫
-      f.op.ran.map (eqToHom (ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ).symm))
+    (Stacks.SheafOfModules.ranUnitRing f (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ).obj ≫
+      f.op.ran.map (eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ).symm))
     ((Stacks.SheafOfModules.pushforward₀RestrictScalarsRanPushforwardAdjunction.{v, w, v', w', m}
-        f (ringStructureSheafCore B S hS q hq τ hτ).obj
-        (ringStructureSheafCore B S hS p hp τ hτ).obj
-        (ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ)).unit.app M.val)
-    ((modulePullbackForgetIso.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).symm.hom.app M) V j
+        f (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq τ hτ).obj
+        (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ).obj
+        (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS p q hp hq f hf τ hτ)).unit.app M.val)
+    ((Stacks.AlgebraicGeometry.Stack.modulePullbackForgetIso.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).symm.hom.app M) V j
   ext z
   specialize aux z
   have e1 := congrArg (fun φ => ((Stacks.SheafOfModules.presheafMap φ).app V).hom z) key
   refine (ConcreteCategory.comp_apply _ _ z).trans ?_
   refine (congrArg (Stacks.SheafOfModules.ranπ f.op
-    ((modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).obj M).val.presheaf V j).hom
+    ((Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).obj M).val.presheaf V j).hom
       e1).trans ?_
   refine aux.trans ?_
   exact ConcreteCategory.congr_hom leg z
@@ -522,7 +522,7 @@ end DirectImage
 /-- An `eqToHom` from an object to itself, in front of a composite ending in an `eqToHom`, may be
 dropped, and the trailing pair of `eqToHom`s may be replaced by any other pair with the same
 endpoints. -/
-theorem _root_.CategoryTheory.eqToHom_comp_comp_eqToHom_of_self {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.eqToHom_comp_comp_eqToHom_of_self {C : Type*} [Category C]
     {A B B₁ B₂ B₃ : C} (h : A = A) (k : A ⟶ B) (e₁ : B = B₁) (e₂ : B₁ = B₂) (e₃ : B = B₃)
     (e₄ : B₃ = B₂) :
     eqToHom h ≫ k ≫ eqToHom e₁ ≫ eqToHom e₂ = k ≫ eqToHom e₃ ≫ eqToHom e₄ := by
@@ -532,72 +532,72 @@ section BaseChange
 
 universe v₁ w₁ v₂ w₂ v₃ w₃
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒴' : Type v₂} [Category.{w₂} 𝒴']
   {𝒴 : Type v₃} [Category.{w₃} 𝒴]
-  (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴' : 𝒴' ⥤ BigFppfOver B S hS)
-  (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS) (f : 𝒳 ⥤ 𝒴) (g : 𝒴' ⥤ 𝒴)
+  (p𝒳 : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (p𝒴' : 𝒴' ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (p𝒴 : 𝒴 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (f : 𝒳 ⥤ 𝒴) (g : 𝒴' ⥤ 𝒴)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
-  (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-  (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
-  (P : TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g ⥤ BigFppfOver B S hS)
-  (hP : P.IsFiberedInGroupoids)
-  (hPf : TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g ⋙ p𝒳 = P)
-  (hPs : TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g ⋙ p𝒴' = P)
-  [f.IsCocontinuous (associatedTopology B S hS p𝒳 τ) (associatedTopology B S hS p𝒴 τ)]
-  [(TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).IsCocontinuous (associatedTopology B S hS P τ)
-    (associatedTopology B S hS p𝒴' τ)]
+  (h𝒳 : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+  (h𝒴 : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
+  (P : Stacks.CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hP : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids P))
+  (hPf : Stacks.CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g ⋙ p𝒳 = P)
+  (hPs : Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g ⋙ p𝒴' = P)
+  [f.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒳 τ) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒴 τ)]
+  [(Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).IsCocontinuous (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS P τ)
+    (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒴' τ)]
   [∀ F : 𝒳ᵒᵖ ⥤ RingCat.{u}, f.op.HasPointwiseRightKanExtension F]
-  [∀ F : (TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ RingCat.{u},
-    (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension F]
+  [∀ F : (Stacks.CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ RingCat.{u},
+    (Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension F]
   [∀ F : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{m}, f.op.HasPointwiseRightKanExtension F]
-  [∀ F : (TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{m},
-    (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension F]
+  [∀ F : (Stacks.CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)ᵒᵖ ⥤ AddCommGrpCat.{m},
+    (Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op.HasPointwiseRightKanExtension F]
 
 omit [∀ F : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{m}, f.op.HasPointwiseRightKanExtension F] in
 /-- The two ring maps through which a section of `𝒪_{𝒴'}` acts on a leg of the right Kan
 extension along the second projection agree with the ones acting on the corresponding leg of the
 right Kan extension along `f`: both are restriction of the structure sheaf of the base, the
 comparison isomorphism of the 2-fibre product lying over an identity. -/
-theorem scalarπ_baseChange (V' : 𝒴'ᵒᵖ)
-    (j : StructuredArrow V' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op) :
-    (eqToHom (ringStructureSheafCore_obj_eq B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ)).app V' ≫
+theorem _root_.Stacks.AlgebraicGeometry.Stack.scalarπ_baseChange (V' : 𝒴'ᵒᵖ)
+    (j : StructuredArrow V' (Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g).op) :
+    (eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ)).app V' ≫
         Stacks.SheafOfModules.scalarπ f
-          (moduleDirectImageStructureMap B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ).hom (g.op.obj V')
+          (Stacks.AlgebraicGeometry.Stack.moduleDirectImageStructureMap B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ).hom (g.op.obj V')
           (StructuredArrow.mk (g.op.map j.hom ≫
-            (baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).op.app j.right)) =
-      Stacks.SheafOfModules.scalarπ (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-          (moduleDirectImageStructureMap B S hS P p𝒴' hP h𝒴'
-            (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ).hom V' j ≫
-        (eqToHom (ringStructureSheafCore_obj_eq B S hS P p𝒳 hP h𝒳
-          (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ)).app j.right := by
-  rw [scalarπ_moduleDirectImageStructureMap, scalarπ_moduleDirectImageStructureMap]
+            (Stacks.AlgebraicGeometry.Stack.baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).op.app j.right)) =
+      Stacks.SheafOfModules.scalarπ (Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+          (Stacks.AlgebraicGeometry.Stack.moduleDirectImageStructureMap B S hS P p𝒴' hP h𝒴'
+            (Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ).hom V' j ≫
+        (eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS P p𝒳 hP h𝒳
+          (Stacks.CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ)).app j.right := by
+  rw [Stacks.AlgebraicGeometry.Stack.scalarπ_moduleDirectImageStructureMap, Stacks.AlgebraicGeometry.Stack.scalarπ_moduleDirectImageStructureMap]
   subst hfc hgc hPs
-  have hv := TwoFibreProductOver.psiIso_hom_vertical (p𝒳 := f ⋙ p𝒴) (p𝒴 := g ⋙ p𝒴)
+  have hv := Stacks.CategoryTheory.TwoFibreProductOver.psiIso_hom_vertical (p𝒳 := f ⋙ p𝒴) (p𝒴 := g ⋙ p𝒴)
     (p𝒮 := p𝒴) (F := f) (G := g) j.right.unop
   have hfac := IsHomLift.fac' p𝒴 (𝟙 j.right.unop.base)
-    ((TwoFibreProductOver.psiIso (f ⋙ p𝒴) (g ⋙ p𝒴) p𝒴 f g).hom.app j.right.unop)
+    ((Stacks.CategoryTheory.TwoFibreProductOver.psiIso (f ⋙ p𝒴) (g ⋙ p𝒴) p𝒴 f g).hom.app j.right.unop)
   simp only [eqToHom_app]
-  change eqToHom _ ≫ (BigFppfOver.structureSheaf B S hS).obj.map
-      (p𝒴.map ((TwoFibreProductOver.psiIso (f ⋙ p𝒴) (g ⋙ p𝒴) p𝒴 f g).hom.app j.right.unop ≫
+  change eqToHom _ ≫ (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj.map
+      (p𝒴.map ((Stacks.CategoryTheory.TwoFibreProductOver.psiIso (f ⋙ p𝒴) (g ⋙ p𝒴) p𝒴 f g).hom.app j.right.unop ≫
         g.map j.hom.unop)).op ≫ eqToHom _ =
-    ((BigFppfOver.structureSheaf B S hS).obj.map (p𝒴.map (g.map j.hom.unop)).op ≫
+    ((Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS).obj.map (p𝒴.map (g.map j.hom.unop)).op ≫
       eqToHom _) ≫ eqToHom _
   rw [p𝒴.map_comp, hfac]
   simp only [op_comp, Functor.map_comp, eqToHom_op, eqToHom_map, Category.id_comp,
     Category.assoc, eqToHom_trans]
-  exact eqToHom_comp_comp_eqToHom_of_self _ _ _ _ _ _
+  exact Stacks.CategoryTheory.eqToHom_comp_comp_eqToHom_of_self _ _ _ _ _ _
 
 
 /-- **The base change map of Stacks 075H in degree zero, for sheaves of modules**:
 `g⁻¹ f_* ⟶ f'_* (g')⁻¹` for the canonical 2-cartesian square, with `g' = fst` and `f' = snd`. -/
-def moduleDirectImageBaseChange :
-    moduleDirectImage.{u, v₁, w₁, v₃, w₃, m} B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ ⋙
-        modulePullback.{u, v₂, w₂, m, v₃, w₃} B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ ⟶
-      modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, m, v₁, w₁} B S hS P p𝒳 hP h𝒳
-          (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ ⋙
-        moduleDirectImage.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₂, w₂, m} B S hS P p𝒴' hP h𝒴'
-          (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ :=
+def _root_.Stacks.AlgebraicGeometry.Stack.moduleDirectImageBaseChange :
+    Stacks.AlgebraicGeometry.Stack.moduleDirectImage.{u, v₁, w₁, v₃, w₃, m} B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ ⋙
+        Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v₂, w₂, m, v₃, w₃} B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ ⟶
+      Stacks.AlgebraicGeometry.Stack.modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, m, v₁, w₁} B S hS P p𝒳 hP h𝒳
+          (Stacks.CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ ⋙
+        Stacks.AlgebraicGeometry.Stack.moduleDirectImage.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₂, w₂, m} B S hS P p𝒴' hP h𝒴'
+          (Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ :=
   letI : p𝒳.IsFibered := h𝒳.isFibered
   letI : p𝒴.IsFibered := h𝒴.isFibered
   letI : p𝒴'.IsFibered := h𝒴'.isFibered
@@ -606,89 +606,89 @@ def moduleDirectImageBaseChange :
     (τ.over (B.obj hS))).1
   letI := ((h𝒳.isFibredOneMorphism hPf).isContinuous_and_isCocontinuous_inheritedTopology
     (τ.over (B.obj hS))).1
-  Stacks.SheafOfModules.twoSquareComparison (baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g)
-    ⟨eqToHom (ringStructureSheafCore_obj_eq B S hS P p𝒳 hP h𝒳
-      (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ)⟩
-    ⟨eqToHom (ringStructureSheafCore_obj_eq B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ)⟩
-    (moduleDirectImageStructureMap B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ)
-    (moduleDirectImageStructureMap B S hS P p𝒴' hP h𝒴'
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ)
-    (scalarπ_baseChange B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc P hP hPf hPs)
+  Stacks.SheafOfModules.twoSquareComparison (Stacks.AlgebraicGeometry.Stack.baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g)
+    ⟨eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS P p𝒳 hP h𝒳
+      (Stacks.CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ)⟩
+    ⟨eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ)⟩
+    (Stacks.AlgebraicGeometry.Stack.moduleDirectImageStructureMap B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ)
+    (Stacks.AlgebraicGeometry.Stack.moduleDirectImageStructureMap B S hS P p𝒴' hP h𝒴'
+      (Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ)
+    (Stacks.AlgebraicGeometry.Stack.scalarπ_baseChange B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc P hP hPf hPs)
 
 /-- **Stacks 075H in degree zero for sheaves of modules**: the base change map is invertible.
 Its underlying map of presheaves of abelian groups is the base change of right Kan extensions along
 the opposite of the 2-fibre product square, which is invertible because that square is Guitart
 exact (Stacks 075B, `CategoryTheory.TwoFibreProductOver.guitartExact_twoFibreProductSquare`). -/
-instance isIso_moduleDirectImageBaseChange :
-    IsIso (moduleDirectImageBaseChange.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
+instance _root_.Stacks.AlgebraicGeometry.Stack.isIso_moduleDirectImageBaseChange :
+    IsIso (Stacks.AlgebraicGeometry.Stack.moduleDirectImageBaseChange.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
       P hP hPf hPs) := by
-  have : (baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).GuitartExact :=
-    TwoFibreProductOver.guitartExact_twoFibreProductSquare p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
-  have : (baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).op.GuitartExact := inferInstance
+  have : (Stacks.AlgebraicGeometry.Stack.baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).GuitartExact :=
+    Stacks.CategoryTheory.TwoFibreProductOver.guitartExact_twoFibreProductSquare p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
+  have : (Stacks.AlgebraicGeometry.Stack.baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).op.GuitartExact := inferInstance
   refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ (fun M => ?_)
-  have h1 : IsIso (((baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).op.ranBaseChange
+  have h1 : IsIso (((Stacks.AlgebraicGeometry.Stack.baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).op.ranBaseChange
       (D := AddCommGrpCat.{m})).app M.val.presheaf) := inferInstance
   have h2 : IsIso ((sheafToPresheaf _ AddCommGrpCat.{m}).map
       ((SheafOfModules.toSheaf.{m} _).map
-        ((moduleDirectImageBaseChange.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
+        ((Stacks.AlgebraicGeometry.Stack.moduleDirectImageBaseChange.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
           P hP hPf hPs).app M))) := h1
   have h3 := isIso_of_reflects_iso ((SheafOfModules.toSheaf.{m} _).map
-        ((moduleDirectImageBaseChange.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
-          P hP hPf hPs).app M)) (sheafToPresheaf (associatedTopology B S hS p𝒴' τ)
+        ((Stacks.AlgebraicGeometry.Stack.moduleDirectImageBaseChange.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
+          P hP hPf hPs).app M)) (sheafToPresheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒴' τ)
     AddCommGrpCat.{m})
   exact isIso_of_reflects_iso _ (SheafOfModules.toSheaf.{m} _)
 
 /-- **Stacks 075H in degree zero for sheaves of modules**, as an isomorphism
 `g⁻¹ f_* ≅ f'_* (g')⁻¹`. -/
-def moduleDirectImageBaseChangeIso :
-    moduleDirectImage.{u, v₁, w₁, v₃, w₃, m} B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ ⋙
-        modulePullback.{u, v₂, w₂, m, v₃, w₃} B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ ≅
-      modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, m, v₁, w₁} B S hS P p𝒳 hP h𝒳
-          (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ ⋙
-        moduleDirectImage.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₂, w₂, m} B S hS P p𝒴' hP h𝒴'
-          (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ :=
-  asIso (moduleDirectImageBaseChange.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
+def _root_.Stacks.AlgebraicGeometry.Stack.moduleDirectImageBaseChangeIso :
+    Stacks.AlgebraicGeometry.Stack.moduleDirectImage.{u, v₁, w₁, v₃, w₃, m} B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ ⋙
+        Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v₂, w₂, m, v₃, w₃} B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ ≅
+      Stacks.AlgebraicGeometry.Stack.modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, m, v₁, w₁} B S hS P p𝒳 hP h𝒳
+          (Stacks.CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ ⋙
+        Stacks.AlgebraicGeometry.Stack.moduleDirectImage.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₂, w₂, m} B S hS P p𝒴' hP h𝒴'
+          (Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ :=
+  asIso (Stacks.AlgebraicGeometry.Stack.moduleDirectImageBaseChange.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
     P hP hPf hPs)
 
 section HigherDirectImages
 
-variable [HasSheafify (associatedTopology B S hS p𝒳 τ) AddCommGrpCat.{m}]
-  [(associatedTopology B S hS p𝒳 τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
-  [HasSheafify (associatedTopology B S hS p𝒴 τ) AddCommGrpCat.{m}]
-  [(associatedTopology B S hS p𝒴 τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
-  [HasSheafify (associatedTopology B S hS p𝒴' τ) AddCommGrpCat.{m}]
-  [(associatedTopology B S hS p𝒴' τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
-  [HasSheafify (associatedTopology B S hS P τ) AddCommGrpCat.{m}]
-  [(associatedTopology B S hS P τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
-  [HasInjectiveResolutions (SheafOfModules.{m} (ringStructureSheafCore B S hS p𝒳 h𝒳 τ hτ))]
-  [HasInjectiveResolutions (SheafOfModules.{m} (ringStructureSheafCore B S hS P hP τ hτ))]
-  [(modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, m, v₁, w₁} B S hS P p𝒳 hP h𝒳
-    (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ).PreservesInjectiveObjects]
+variable [HasSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒳 τ) AddCommGrpCat.{m}]
+  [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒳 τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
+  [HasSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒴 τ) AddCommGrpCat.{m}]
+  [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒴 τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
+  [HasSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒴' τ) AddCommGrpCat.{m}]
+  [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p𝒴' τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
+  [HasSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS P τ) AddCommGrpCat.{m}]
+  [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS P τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
+  [HasInjectiveResolutions (SheafOfModules.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p𝒳 h𝒳 τ hτ))]
+  [HasInjectiveResolutions (SheafOfModules.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS P hP τ hτ))]
+  [(Stacks.AlgebraicGeometry.Stack.modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, m, v₁, w₁} B S hS P p𝒳 hP h𝒳
+    (Stacks.CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ).PreservesInjectiveObjects]
 
 open Stacks.SheafOfModules in
 /-- The inverse image of sheaves of modules along a 1-morphism of categories fibred in groupoids
 is exact. -/
-theorem preservesHomology_modulePullback {𝒜 : Type v} [Category.{w} 𝒜] {ℬ : Type v'}
-    [Category.{w'} ℬ] (a : 𝒜 ⥤ BigFppfOver B S hS) (b : ℬ ⥤ BigFppfOver B S hS)
-    (ha : a.IsFiberedInGroupoids) (hb : b.IsFiberedInGroupoids) (k : 𝒜 ⥤ ℬ) (hk : k ⋙ b = a)
-    [HasSheafify (associatedTopology B S hS a τ) AddCommGrpCat.{m}]
-    [(associatedTopology B S hS a τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
-    [HasSheafify (associatedTopology B S hS b τ) AddCommGrpCat.{m}]
-    [(associatedTopology B S hS b τ).WEqualsLocallyBijective AddCommGrpCat.{m}] :
-    (modulePullback.{u, v, w, m, v', w'} B S hS a b ha hb k hk τ hτ).PreservesHomology := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.preservesHomology_modulePullback {𝒜 : Type v} [Category.{w} 𝒜] {ℬ : Type v'}
+    [Category.{w'} ℬ] (a : 𝒜 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (b : ℬ ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (ha : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids a)) (hb : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids b)) (k : 𝒜 ⥤ ℬ) (hk : k ⋙ b = a)
+    [HasSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS a τ) AddCommGrpCat.{m}]
+    [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS a τ).WEqualsLocallyBijective AddCommGrpCat.{m}]
+    [HasSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS b τ) AddCommGrpCat.{m}]
+    [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS b τ).WEqualsLocallyBijective AddCommGrpCat.{m}] :
+    (Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, m, v', w'} B S hS a b ha hb k hk τ hτ).PreservesHomology := by
   let : a.IsFibered := ha.isFibered
   let : b.IsFibered := hb.isFibered
   have hc := ((hb.isFibredOneMorphism hk).isContinuous_and_isCocontinuous_inheritedTopology
     (τ.over (B.obj hS)))
   let := hc.1
   let := hc.2
-  have := preservesFiniteLimits_modulePullback'.{u, v, w, v', w', m} B S hS a b ha hb k hk τ hτ
+  have := Stacks.AlgebraicGeometry.Stack.preservesFiniteLimits_modulePullback'.{u, v, w, v', w', m} B S hS a b ha hb k hk τ hτ
   have : PreservesFiniteColimits
-      (modulePullback.{u, v, w, m, v', w'} B S hS a b ha hb k hk τ hτ) :=
+      (Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v, w, m, v', w'} B S hS a b ha hb k hk τ hτ) :=
     PushforwardRightExact.preservesFiniteColimits_pushforward_of_isAlmostCocontinuous
-      k (⟨eqToHom (ringStructureSheafCore_obj_eq B S hS a b ha hb k hk τ hτ)⟩ :
-        ringStructureSheafCore B S hS a ha τ hτ ⟶ _)
-      (isAlmostCocontinuous_of_isCocontinuous k _ _)
+      k (⟨eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS a b ha hb k hk τ hτ)⟩ :
+        Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS a ha τ hτ ⟶ _)
+      (Stacks.isAlmostCocontinuous_of_isCocontinuous k _ _)
   infer_instance
 
 /-- **Stacks 075H for sheaves of modules, in every degree**:
@@ -699,22 +699,22 @@ square, provided `(g')⁻¹` carries injective sheaves of modules to injective o
 The exact `g⁻¹` is pulled out of the right derived functor (`rightDerivedCompIso`), the
 degree-zero base change `moduleDirectImageBaseChangeIso` identifies the composites, and the exact,
 injective-preserving `(g')⁻¹` is pulled out on the other side (`compRightDerivedIso`). -/
-def moduleHigherDirectImageBaseChangeIso (n : ℕ) :
-    (moduleDirectImage.{u, v₁, w₁, v₃, w₃, m} B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ).rightDerived n ⋙
-        modulePullback.{u, v₂, w₂, m, v₃, w₃} B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ ≅
-      modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, m, v₁, w₁} B S hS P p𝒳 hP h𝒳
-          (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ ⋙
-        (moduleDirectImage.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₂, w₂, m} B S hS P p𝒴' hP
-          h𝒴' (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ).rightDerived n :=
-  haveI := preservesHomology_modulePullback.{u, v₂, w₂, v₃, w₃, m} B S hS τ hτ p𝒴' p𝒴 h𝒴' h𝒴
+def _root_.Stacks.AlgebraicGeometry.Stack.moduleHigherDirectImageBaseChangeIso (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Stack.moduleDirectImage.{u, v₁, w₁, v₃, w₃, m} B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc τ hτ).rightDerived n ⋙
+        Stacks.AlgebraicGeometry.Stack.modulePullback.{u, v₂, w₂, m, v₃, w₃} B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc τ hτ ≅
+      Stacks.AlgebraicGeometry.Stack.modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, m, v₁, w₁} B S hS P p𝒳 hP h𝒳
+          (Stacks.CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf τ hτ ⋙
+        (Stacks.AlgebraicGeometry.Stack.moduleDirectImage.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₂, w₂, m} B S hS P p𝒴' hP
+          h𝒴' (Stacks.CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hPs τ hτ).rightDerived n :=
+  haveI := Stacks.AlgebraicGeometry.Stack.preservesHomology_modulePullback.{u, v₂, w₂, v₃, w₃, m} B S hS τ hτ p𝒴' p𝒴 h𝒴' h𝒴
     g hgc
-  haveI := preservesHomology_modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₁, w₁, m}
-    B S hS τ hτ P p𝒳 hP h𝒳 (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf
-  (Functor.rightDerivedCompIso _ _ n).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso
-      (moduleDirectImageBaseChangeIso.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
+  haveI := Stacks.AlgebraicGeometry.Stack.preservesHomology_modulePullback.{u, max (u + 1) v₁ v₂ w₃, max u w₁ w₂, v₁, w₁, m}
+    B S hS τ hτ P p𝒳 hP h𝒳 (Stacks.CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) hPf
+  (Stacks.CategoryTheory.Functor.rightDerivedCompIso _ _ n).symm ≪≫
+    Stacks.CategoryTheory.Functor.rightDerivedIsoOfNatIso
+      (Stacks.AlgebraicGeometry.Stack.moduleDirectImageBaseChangeIso.{u, m} B S hS p𝒳 p𝒴' p𝒴 f g τ hτ h𝒳 h𝒴' h𝒴 hfc hgc
         P hP hPf hPs) n ≪≫
-    Functor.compRightDerivedIso _ _ n
+    Stacks.CategoryTheory.Functor.compRightDerivedIso _ _ n
 
 end HigherDirectImages
 

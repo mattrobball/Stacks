@@ -63,16 +63,18 @@ space, so no compatibility with the structure morphism needs to be stated.
 * [Stacks Project, Tag 0CPN](https://stacks.math.columbia.edu/tag/0CPN)
 * [Stacks Project, Tag 0CPQ](https://stacks.math.columbia.edu/tag/0CPQ)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory Opposite
-open CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory Opposite
+open _root_.CategoryTheory.Pseudofunctor
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-! ### Generic helpers -/
 
@@ -85,7 +87,7 @@ private theorem isHomLift_of_isHomLift_map {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ �
     {R T : 𝒞} (f : R ⟶ T) {a b : 𝒳} (φ : a ⟶ b) (h : q.IsHomLift f (F.map φ)) :
     p.IsHomLift f φ := by
   subst hF
-  exact (Functor.isHomLift_comp_iff F q f φ).2 h
+  exact (CategoryTheory.Functor.isHomLift_comp_iff F q f φ).2 h
 
 /-- **A fully faithful functor strictly over the base lifts vertical arrows to vertical arrows.**
 The preimage of a vertical arrow is vertical, since its image under the structure functor of the
@@ -143,21 +145,21 @@ and `f : W ⟶ V` surjective and locally of finite presentation, `W` is nonempty
 has a closed point, whose residue field is `k` by the Nullstellensatz; that point is a section. -/
 @[ega "IV 1.3.7" "special case"]
 theorem exists_section_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k]
-    {V W : BigFppfOver C S hS} (e : (BigFppfOver.toScheme C S hS).obj V ≅ Spec (.of k))
-    (f : W ⟶ V) (hlfp : LocallyOfFinitePresentation (C.inclusion.map f.left))
-    (hsurj : Surjective (C.inclusion.map f.left)) :
+    {V W : BigFppfOver C S hS} (e : (BigFppfOver.toScheme C S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
+    (f : W ⟶ V) (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map f.left))
+    (hsurj : AlgebraicGeometry.Surjective (C.inclusion.map f.left)) :
     ∃ σ : V ⟶ W, σ ≫ f = 𝟙 V := by
   let g : C.inclusion.obj W.left ⟶ C.inclusion.obj V.left := C.inclusion.map f.left
-  let h : C.inclusion.obj W.left ⟶ Spec (.of k) := g ≫ e.hom
-  have : LocallyOfFiniteType h := inferInstance
-  have : JacobsonSpace (C.inclusion.obj W.left) := LocallyOfFiniteType.jacobsonSpace h
+  let h : C.inclusion.obj W.left ⟶ AlgebraicGeometry.Spec (.of k) := g ≫ e.hom
+  have : AlgebraicGeometry.LocallyOfFiniteType h := inferInstance
+  have : JacobsonSpace (C.inclusion.obj W.left) := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace h
   obtain ⟨w₀, -⟩ := hsurj.surj (e.inv (IsLocalRing.closedPoint k))
   obtain ⟨w, -, hw⟩ := nonempty_inter_closedPoints (X := C.inclusion.obj W.left)
     (Z := Set.univ) ⟨w₀, trivial⟩ isClosed_univ.isLocallyClosed
-  let s₀ := pointOfClosedPoint h w hw
+  let s₀ := AlgebraicGeometry.pointOfClosedPoint h w hw
   have hs₀ : s₀ ≫ g = e.inv := by
     rw [← cancel_mono e.hom, Category.assoc, Iso.inv_hom_id]
-    exact pointOfClosedPoint_comp h w hw
+    exact AlgebraicGeometry.pointOfClosedPoint_comp h w hw
   let σl : V.left ⟶ W.left := C.inclusion.preimage (e.hom ≫ s₀)
   have hσl : σl ≫ f.left = 𝟙 V.left := by
     apply C.inclusion.map_injective
@@ -177,7 +179,7 @@ pullback along a surjective, flat morphism `f : W ⟶ V` locally of finite prese
 presented object is presented. -/
 theorem exists_presented_of_isAlgClosed {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B) (k : Type u) [Field k] [IsAlgClosed k]
-    (V : BigFppfOver C S hS) (e : (BigFppfOver.toScheme C S hS).obj V ≅ Spec (.of k))
+    (V : BigFppfOver C S hS) (e : (BigFppfOver.toScheme C S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (x : (quotientStack G).p.Fiber V) :
     ∃ a : G.objects.obj.obj (op V),
       Nonempty ((pointwiseToQuotientStackFiber G V).obj a ≅ x) := by
@@ -186,8 +188,8 @@ theorem exists_presented_of_isAlgClosed {B : AlgebraicSpaces C S hS}
   obtain ⟨σ, hσ⟩ := exists_section_of_isAlgClosed k e f hlfp hsurj
   exact ⟨G.objects.obj.map σ.op a,
     ⟨(presentedPullbackIso G W a _ rfl (Over.mk σ)).symm ≪≫
-      Functor.pullbackFiberIso ea σ ≪≫ Functor.pullbackFiberCompIso' x f σ (𝟙 V) hσ ≪≫
-      Functor.pullbackFiberIdIso x⟩⟩
+      CategoryTheory.Functor.pullbackFiberIso ea σ ≪≫ CategoryTheory.Functor.pullbackFiberCompIso' x f σ (𝟙 V) hσ ≪≫
+      CategoryTheory.Functor.pullbackFiberIdIso x⟩⟩
 
 end Presented
 
@@ -238,7 +240,7 @@ theorem exists_lift_quotientStackMap (f : GroupoidInAlgebraicSpaces.Hom G H)
         (quotientStack G).p.IsHomLift (𝟙 V) u → (quotientStack H).p.IsHomLift (𝟙 V) (M.map u) :=
       fun u hu => by
         have := hu
-        exact Functor.isHomLift_map_of_comp_eq M.w (𝟙 V) u
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq M.w (𝟙 V) u
     exact isHomLift_id_comp_id _ _ _ hc₁ (isHomLift_id_comp_id _ _ _ (hj _ ι₁.hom.property)
       (isHomLift_id_comp_id _ _ _ hβ (isHomLift_id_comp_id _ _ _ (hj _ ι₂.inv.property) hc₂)))
   obtain ⟨arr, harr⟩ := exists_evaluationArrow H V _ _ m hm
@@ -337,7 +339,7 @@ of `Spec k`-points is full by the lifting hypothesis
 `AlgebraicGeometry.Stack.exists_lift_quotientStackMap` applies. -/
 theorem liftsTwoArrowsAtGeometricPoints_classifyingMap (φ : G₁ ⟶ G₂)
     (hlift : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver C S hS),
-      ((BigFppfOver.toScheme C S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme C S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
         ∀ x : yoneda.obj V ⟶ G₂.obj.X.left, ∃ z : yoneda.obj V ⟶ G₁.obj.X.left,
           z ≫ φ.hom.hom.hom.left = x) :
     LiftsTwoArrowsAtGeometricPoints C S hS (classifyingMap.{u, w} h₁ h₂ φ) := by
@@ -369,7 +371,7 @@ universally injective.** Let `φ : G₁ ⟶ G₂` be a homomorphism of smooth gr
 of Stacks 0CPN. -/
 theorem universallyInjective_classifyingMap (φ : G₁ ⟶ G₂)
     (hlift : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver C S hS),
-      ((BigFppfOver.toScheme C S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme C S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
         ∀ x : yoneda.obj V ⟶ G₂.obj.X.left, ∃ z : yoneda.obj V ⟶ G₁.obj.X.left,
           z ≫ φ.hom.hom.hom.left = x) :
     UniversallyInjective C S hS (classifyingMap.{u, w} h₁ h₂ φ) :=
@@ -381,3 +383,4 @@ end ClassifyingMap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

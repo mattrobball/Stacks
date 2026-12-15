@@ -55,13 +55,15 @@ provides.
 * [Stacks Project, Tag 0F9P](https://stacks.math.columbia.edu/tag/0F9P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The global sections of a scheme over `Spec R`, with the module structure
 induced by its structure map, are glueable for `(R → R', f)`. -/
@@ -69,12 +71,12 @@ abbrev IsGlueableGlobalSections
     {R : Type u} {R' : Type v} [CommRing R] [CommRing R']
     (g : R →+* R') (f : R)
     (B : BigFppfSite.{u})
-    (hX : B.Contains (Spec (.of R)))
-    (W : BigFppfOver B (Spec (.of R)) hX) : Prop :=
-  let T := (BigFppfOver.toScheme B (Spec (.of R)) hX).obj W
+    (hX : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (W : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX) : Prop :=
+  let T := (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).obj W
   letI : Algebra R R' := g.toAlgebra
   letI : Algebra R Γ(T, ⊤) :=
-    (((Scheme.ΓSpecIso (.of R)).inv ≫
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫
       (B.inclusion.map W.hom).appTop).hom).toAlgebra
   BeauvilleLaszlo.IsGlueableFor (S := R') Γ(T, ⊤) f
 
@@ -84,34 +86,34 @@ abbrev IsGlueableAlgebraicSpace
     {R : Type u} {R' : Type v} [CommRing R] [CommRing R']
     (g : R →+* R') (f : R)
     (B : BigFppfSite.{u})
-    (hX : B.Contains (Spec (.of R)))
-    (Y : _root_.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX) : Prop :=
-  ∀ (W : BigFppfOver B (Spec (.of R)) hX)
+    (hX : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hX) : Prop :=
+  ∀ (W : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX)
       (p : yoneda.obj W ⟶ Y.obj),
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj W) →
-      IsEtale B (Spec (.of R)) hX p →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).obj W) →
+      IsEtale B (AlgebraicGeometry.Spec (.of R)) hX p →
       IsGlueableGlobalSections g f B hX W
 
 /-- The structure map of an object of the site over `Spec R` induces on global sections the
 algebra map of the canonical `R`-algebra structure. -/
 private theorem globalSections_algebraMap_comp
     {R : Type u} [CommRing R] (B : BigFppfSite.{u})
-    (hX : B.Contains (Spec (.of R)))
-    {V W : BigFppfOver B (Spec (.of R)) hX} (q : V ⟶ W) :
-    (((Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map V.hom).appTop).hom) =
+    (hX : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    {V W : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX} (q : V ⟶ W) :
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map V.hom).appTop).hom) =
     ((B.inclusion.map q.left).appTop.hom).comp
-      (((Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map W.hom).appTop).hom) := by
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map W.hom).appTop).hom) := by
   change ((B.inclusion.map V.hom).appTop.hom).comp
-      (Scheme.ΓSpecIso (.of R)).inv.hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom =
     ((B.inclusion.map q.left).appTop.hom).comp
       (((B.inclusion.map W.hom).appTop.hom).comp
-        (Scheme.ΓSpecIso (.of R)).inv.hom)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom)
   have hq : (B.inclusion.map q.left).appTop.hom.comp
       (B.inclusion.map W.hom).appTop.hom =
       (B.inclusion.map V.hom).appTop.hom := by
     have h := congrArg (fun k => k.appTop.hom) (congrArg B.inclusion.map q.w)
-    simpa only [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using h
-  exact (congrArg (fun z => z.comp (Scheme.ΓSpecIso (.of R)).inv.hom) hq).symm
+    simpa only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using h
+  exact (congrArg (fun z => z.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom) hq).symm
 
 /-- Glueability for a glueing pair is inherited by the base change of a module along a flat
 algebra map: the two base-change tensor products and the comparison sequence are carried along
@@ -354,27 +356,27 @@ private theorem isGlueableGlobalSections_of_flat_map
     {R : Type u} {R' : Type v} [CommRing R] [CommRing R']
     (g : R →+* R') (f : R)
     (B : BigFppfSite.{u})
-    (hX : B.Contains (Spec (.of R)))
-    (W V : BigFppfOver B (Spec (.of R)) hX)
+    (hX : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (W V : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX)
     (q : V ⟶ W)
-    (hWaff : IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj W))
-    (hVaff : IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj V))
-    (hflat : Flat ((BigFppfOver.toScheme B (Spec (.of R)) hX).map q)) :
+    (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).obj W))
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).obj V))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).map q)) :
     (IsGlueableGlobalSections g f B hX W → IsGlueableGlobalSections g f B hX V) ∧
-      (((BigFppfOver.toScheme B (Spec (.of R)) hX).map q).appTop.hom.FaithfullyFlat →
+      (((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).map q).appTop.hom.FaithfullyFlat →
         IsGlueableGlobalSections g f B hX V → IsGlueableGlobalSections g f B hX W) := by
   classical
-  let G := BigFppfOver.toScheme B (Spec (.of R)) hX
+  let G := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX
   let T := G.obj W
   let T' := G.obj V
   let A := Γ(T, ⊤)
   let A' := Γ(T', ⊤)
   let : Algebra R R' := g.toAlgebra
   let : Algebra R A :=
-    (((Scheme.ΓSpecIso (.of R)).inv ≫
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫
       (B.inclusion.map W.hom).appTop).hom).toAlgebra
   let : Algebra R A' :=
-    (((Scheme.ΓSpecIso (.of R)).inv ≫
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫
       (B.inclusion.map V.hom).appTop).hom).toAlgebra
   let : Algebra A A' := (G.map q).appTop.hom.toAlgebra
   let : IsScalarTower R A A' :=
@@ -645,15 +647,15 @@ private theorem isGlueableFor_pi_iff
 
 /-- Restriction to the summands identifies the global sections of a coproduct of schemes with the
 product of the global sections of the summands. -/
-private lemma sigma_global_sections_bijective {ι : Type u} (Y : ι → Scheme.{u}) :
+private lemma sigma_global_sections_bijective {ι : Type u} (Y : ι → AlgebraicGeometry.Scheme.{u}) :
     Function.Bijective (fun (s : Γ(∐ Y, ⊤)) (i : ι) =>
       (Sigma.ι Y i).appTop.hom s) := by
   classical
-  let T : Scheme.{u} := ∐ Y
+  let T : AlgebraicGeometry.Scheme.{u} := ∐ Y
   let O (i : ι) : T.Opens := Sigma.ι Y i ''ᵁ ⊤
   have hO : ⨆ i, O i = ⊤ := by
-    simp only [O, Scheme.Hom.image_top_eq_opensRange]
-    exact (sigmaOpenCover Y).iSup_opensRange
+    simp only [O, AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange]
+    exact (AlgebraicGeometry.sigmaOpenCover Y).iSup_opensRange
   let G : TopCat.Sheaf CommRingCat T.toTopCat := T.sheaf
   have hcompat (sf : ∀ i, Γ(T, O i)) :
       TopCat.Presheaf.IsCompatible G.obj O sf := by
@@ -662,8 +664,8 @@ private lemma sigma_global_sections_bijective {ι : Type u} (Y : ι → Scheme.{
     · subst j
       rfl
     · have hd : O i ⊓ O j = ⊥ := by
-        simpa only [O, Scheme.Hom.image_top_eq_opensRange] using
-          (disjoint_iff.mp (disjoint_opensRange_sigmaι Y i j hij))
+        simpa only [O, AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange] using
+          (disjoint_iff.mp (AlgebraicGeometry.disjoint_opensRange_sigmaι Y i j hij))
       have : Subsingleton (G.obj.obj (Opposite.op (O i ⊓ O j))) := by
         rw [hd]
         exact CommRingCat.subsingleton_of_isTerminal T.sheaf.isTerminalOfEmpty
@@ -706,7 +708,7 @@ private lemma sigma_global_sections_bijective {ι : Type u} (Y : ι → Scheme.{
 
 /-- A Zariski covering of an algebraic space by open subspaces is an étale covering. -/
 private theorem isEtaleCovering_of_isZariskiCover_subfunctor
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {I : Type u} (X : I → Subfunctor F) (hX : IsZariskiCover B S hS I X) :
     IsEtaleCovering B S hS (fun i => (X i).toFunctor) (fun i => (X i).ι) :=
@@ -718,14 +720,14 @@ private theorem isEtaleCovering_of_isZariskiCover_subfunctor
 /-- A surjective étale morphism from a representable presheaf into an algebraic space is an
 étale covering by one member. -/
 private theorem isEtaleCovering_punit_of_surjective_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {U : BigFppfOver B S hS} (q : yoneda.obj U ⟶ F)
     (hsurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (het : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     IsEtaleCovering B S hS (fun _ : PUnit => yoneda.obj U) (fun _ => q) := by
   let : HasPullbacks B.Schemes := inferInstance
@@ -743,11 +745,11 @@ private theorem isEtaleCovering_punit_of_surjective_etale
       (isAlgebraicSpace_yoneda B S hS U) hF q hrepr).mp hsurj
   refine ⟨hF, fun _ => isAlgebraicSpace_yoneda B S hS U, ?_, ?_⟩
   · intro _ T φ hφ
-    let Q := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
     let : MorphismProperty.IsStableUnderComposition
-        (@Etale.{u} : MorphismProperty Scheme.{u}) :=
-      ⟨fun a b ha hb => Etale.etale_comp b (f := a)⟩
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+      ⟨fun a b ha hb => AlgebraicGeometry.Etale.etale_comp b (f := a)⟩
     let : Q.IsStableUnderComposition :=
       MorphismProperty.IsStableUnderComposition.inverseImage _
     let : Q.presheaf.IsStableUnderComposition :=
@@ -761,8 +763,8 @@ private theorem isEtaleCovering_punit_of_surjective_etale
 /-- Pulling back a base-change stable property along the structure functor to schemes is again
 base-change stable. -/
 private theorem isStableUnderBaseChange_inverseImage_toScheme
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   ⟨by
     intro _ _ _ _ _ _ _ _ hs hg
@@ -771,20 +773,20 @@ private theorem isStableUnderBaseChange_inverseImage_toScheme
 
 /-- An étale morphism of representable presheaves is sent to an étale morphism of schemes. -/
 private theorem etale_map_of_isEtale_yoneda_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V W : BigFppfOver B S hS} (φ : V ⟶ W) (h : IsEtale B S hS (yoneda.map φ)) :
-    Etale ((BigFppfOver.toScheme B S hS).map φ) := by
-  have := isStableUnderBaseChange_inverseImage_toScheme B S hS (@Etale.{u})
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map φ) := by
+  have := isStableUnderBaseChange_inverseImage_toScheme B S hS (@AlgebraicGeometry.Etale.{u})
   apply (MorphismProperty.relative_map_iff (F := yoneda)
-    (P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).1
   have hid : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (𝟙 V)) := by
     apply (MorphismProperty.relative_map_iff (F := yoneda)
-      (P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).2
-    change Etale ((BigFppfOver.toScheme B S hS).map (𝟙 V))
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 V))
     infer_instance
   simpa using h V (𝟙 (yoneda.obj V)) hid
 
@@ -796,14 +798,14 @@ theorem exists_etaleCovering_iff_isGlueable
   (g : R →+* R') (f : R)
   (_hglue : BeauvilleLaszlo.IsGlueingPair g f)
   (B : BigFppfSite.{u})
-  (hX : B.Contains (Spec (.of R)))
-  (Y : _root_.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX) :
+  (hX : B.Contains (AlgebraicGeometry.Spec (.of R)))
+  (Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hX) :
   (∃ (I : Type (u + 1))
-      (W : I → BigFppfOver B (Spec (.of R)) hX)
+      (W : I → BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX)
       (p : ∀ i, yoneda.obj (W i) ⟶ Y.obj),
-      IsEtaleCovering B (Spec (.of R)) hX
+      IsEtaleCovering B (AlgebraicGeometry.Spec (.of R)) hX
         (fun i ↦ yoneda.obj (W i)) p ∧
-        ∀ i, IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj (W i)) ∧
+        ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).obj (W i)) ∧
           IsGlueableGlobalSections g f B hX (W i)) ↔
     IsGlueableAlgebraicSpace g f B hX Y := by
   let : Algebra R R' := g.toAlgebra
@@ -812,48 +814,48 @@ theorem exists_etaleCovering_iff_isGlueable
     intro W p hWaff hWetale
     classical
     have hpb := isEtaleCovering_pullback
-      B (Spec (.of R)) hX p (isAlgebraicSpace_yoneda
-        B (Spec (.of R)) hX W) (fun i => yoneda.obj (W₀ i)) p₀ hcover
-    let G := BigFppfOver.toScheme B (Spec (.of R)) hX
-    have := isStableUnderBaseChange_inverseImage_toScheme B (Spec (.of R)) hX (@Etale.{u})
+      B (AlgebraicGeometry.Spec (.of R)) hX p (isAlgebraicSpace_yoneda
+        B (AlgebraicGeometry.Spec (.of R)) hX W) (fun i => yoneda.obj (W₀ i)) p₀ hcover
+    let G := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX
+    have := isStableUnderBaseChange_inverseImage_toScheme B (AlgebraicGeometry.Spec (.of R)) hX (@AlgebraicGeometry.Etale.{u})
     let : HasPullbacks B.Schemes := inferInstance
     let : PreservesLimitsOfShape WalkingCospan G := by
       apply comp_preservesLimitsOfShape
-    let : HasPullbacks (BigFppfOver B (Spec (.of R)) hX) := inferInstance
-    let : HasBinaryProducts (BigFppfOver B (Spec (.of R)) hX) :=
+    let : HasPullbacks (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX) := inferInstance
+    let : HasBinaryProducts (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX) :=
       hasBinaryProducts_of_hasTerminal_and_pullbacks _
-    have hPshPb : HasPullbacks ((BigFppfOver B (Spec (.of R)) hX)ᵒᵖ ⥤ Type u) := by
+    have hPshPb : HasPullbacks ((BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX)ᵒᵖ ⥤ Type u) := by
       infer_instance
-    have hPshPb' : ∀ {X₁ X₂ X₃ : (BigFppfOver B (Spec (.of R)) hX)ᵒᵖ ⥤ Type u}
+    have hPshPb' : ∀ {X₁ X₂ X₃ : (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX)ᵒᵖ ⥤ Type u}
         (f₁ : X₁ ⟶ X₃) (f₂ : X₂ ⟶ X₃), HasLimit (cospan f₁ f₂) :=
       fun _ _ => HasLimitsOfShape.has_limit _
-    let Ppull (i : I) := pullback p (p₀ i)
+    let Ppull (i : I) := Limits.pullback p (p₀ i)
     choose J X hZarCover hAtlas using fun i =>
-      exists_zariski_cover_affine_etale_atlas B (Spec (.of R)) hX
+      exists_zariski_cover_affine_etale_atlas B (AlgebraicGeometry.Spec (.of R)) hX
         (Ppull i) (hpb.source_isAlgebraicSpace i)
     choose U q V hUaff hUsurj hUet hVaff hVbase using hAtlas
-    have hOuter : ∀ i, IsEtaleCovering B (Spec (.of R)) hX
+    have hOuter : ∀ i, IsEtaleCovering B (AlgebraicGeometry.Spec (.of R)) hX
         (fun j => (X i j).toFunctor) (fun j => (X i j).ι) := fun i =>
-      isEtaleCovering_of_isZariskiCover_subfunctor B (Spec (.of R)) hX
+      isEtaleCovering_of_isZariskiCover_subfunctor B (AlgebraicGeometry.Spec (.of R)) hX
         (hpb.source_isAlgebraicSpace i) (X i) (hZarCover i)
-    have hInner : ∀ i j, IsEtaleCovering B (Spec (.of R)) hX
+    have hInner : ∀ i j, IsEtaleCovering B (AlgebraicGeometry.Spec (.of R)) hX
         (fun _ : PUnit => yoneda.obj (U i j)) (fun _ => q i j) := fun i j =>
-      isEtaleCovering_punit_of_surjective_etale B (Spec (.of R)) hX
+      isEtaleCovering_punit_of_surjective_etale B (AlgebraicGeometry.Spec (.of R)) hX
         ((hZarCover i).1 j).1 (q i j) (hUsurj i j) (hUet i j)
     let K₁ : ∀ i, Type u := fun i => Σ j : J i, PUnit
-    let U₁ : ∀ i, K₁ i → (BigFppfOver B (Spec (.of R)) hX)ᵒᵖ ⥤ Type u :=
+    let U₁ : ∀ i, K₁ i → (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX)ᵒᵖ ⥤ Type u :=
       fun i ij => yoneda.obj (U i ij.1)
     let q₁ : ∀ i ij, U₁ i ij ⟶ Ppull i :=
       fun i ij => q i ij.1 ≫ (X i ij.1).ι
-    have hRefined : ∀ i, IsEtaleCovering B (Spec (.of R)) hX
+    have hRefined : ∀ i, IsEtaleCovering B (AlgebraicGeometry.Spec (.of R)) hX
         (U₁ i) (q₁ i) := fun i =>
       isEtaleCovering_comp
-        B (Spec (.of R)) hX (fun _ : J i => PUnit)
+        B (AlgebraicGeometry.Spec (.of R)) hX (fun _ : J i => PUnit)
         (fun j => (X i j).toFunctor) (fun j => (X i j).ι)
         (fun j _ => yoneda.obj (U i j)) (fun j _ => q i j)
         (hOuter i) (hInner i)
     have hFinal := isEtaleCovering_comp
-      B (Spec (.of R)) hX K₁ Ppull
+      B (AlgebraicGeometry.Spec (.of R)) hX K₁ Ppull
       (fun i => pullback.fst p (p₀ i)) U₁ q₁ hpb hRefined
     let K := Σ i, K₁ i
     let chart (k : K) := U k.1 k.2.1
@@ -862,68 +864,68 @@ theorem exists_etaleCovering_iff_isGlueable
     let qChart (k : K) : chart k ⟶ W := yoneda.preimage (θ k)
     have hqChart (k : K) : yoneda.map (qChart k) = θ k := by
       simp [qChart]
-    let hWalg := isAlgebraicSpace_yoneda B (Spec (.of R)) hX W
-    let : TopologicalSpace (points B (Spec (.of R)) hX (yoneda.obj W)) :=
-      pointTopology B (Spec (.of R)) hX (yoneda.obj W)
+    let hWalg := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of R)) hX W
+    let : TopologicalSpace (points B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj W)) :=
+      pointTopology B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj W)
     let Qsurj := MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) G
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G
     have : Qsurj.IsStableUnderBaseChange :=
-      isStableUnderBaseChange_inverseImage_toScheme B (Spec (.of R)) hX (@Surjective.{u})
-    have hQC : IsQuasiCompactSpace B (Spec (.of R)) hX (yoneda.obj W) := by
+      isStableUnderBaseChange_inverseImage_toScheme B (AlgebraicGeometry.Spec (.of R)) hX (@AlgebraicGeometry.Surjective.{u})
+    have hQC : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj W) := by
       refine ⟨W, 𝟙 (yoneda.obj W), ?_, ?_, ?_⟩
-      · let : IsAffine (G.obj W) := hWaff
-        exact Scheme.compactSpace_of_isAffine (G.obj W)
+      · let : AlgebraicGeometry.IsAffine (G.obj W) := hWaff
+        exact AlgebraicGeometry.Scheme.compactSpace_of_isAffine (G.obj W)
       · change Qsurj.presheaf (yoneda.map (𝟙 W))
         apply (MorphismProperty.relative_map_iff (F := yoneda) (P := Qsurj)).2
-        change Surjective (G.map (𝟙 W))
+        change AlgebraicGeometry.Surjective (G.map (𝟙 W))
         infer_instance
       · intro U φ hφ
         simpa using hφ
-    let : CompactSpace (points B (Spec (.of R)) hX (yoneda.obj W)) :=
-      (isQuasiCompactSpace_iff_compactSpace_points B (Spec (.of R)) hX
+    let : CompactSpace (points B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj W)) :=
+      (isQuasiCompactSpace_iff_compactSpace_points B (AlgebraicGeometry.Spec (.of R)) hX
         (yoneda.obj W) hWalg).mp hQC
     have hOpen : ∀ k : K, IsOpen (Set.range
-        (pointsMap B (Spec (.of R)) hX (yoneda.obj (chart k)) (θ k))) := by
+        (pointsMap B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj (chart k)) (θ k))) := by
       intro k
-      let : TopologicalSpace (points B (Spec (.of R)) hX
-          (yoneda.obj (chart k))) := pointTopology B (Spec (.of R)) hX
+      let : TopologicalSpace (points B (AlgebraicGeometry.Spec (.of R)) hX
+          (yoneda.obj (chart k))) := pointTopology B (AlgebraicGeometry.Spec (.of R)) hX
             (yoneda.obj (chart k))
-      exact (isOpenMap_pointsMap_of_isEtale B (Spec (.of R)) hX (θ k)
+      exact (isOpenMap_pointsMap_of_isEtale B (AlgebraicGeometry.Spec (.of R)) hX (θ k)
         (hFinal.source_isAlgebraicSpace k) hWalg (hFinal.etale k)).isOpen_range
     have hCoverEq : (⋃ k : K, Set.range
-        (pointsMap B (Spec (.of R)) hX (yoneda.obj (chart k)) (θ k))) =
+        (pointsMap B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj (chart k)) (θ k))) =
           Set.univ := by
       simpa [K, chart, θ] using hFinal.jointly_surjective
     have hCover : Set.univ ⊆ ⋃ k : K, Set.range
-        (pointsMap B (Spec (.of R)) hX (yoneda.obj (chart k)) (θ k)) := by
+        (pointsMap B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj (chart k)) (θ k)) := by
       rw [← hCoverEq]
-    let O (k : K) : Set (points B (Spec (.of R)) hX (yoneda.obj W)) :=
-      Set.range (pointsMap B (Spec (.of R)) hX (yoneda.obj (chart k)) (θ k))
+    let O (k : K) : Set (points B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj W)) :=
+      Set.range (pointsMap B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj (chart k)) (θ k))
     have hOopen : ∀ k, IsOpen (O k) := hOpen
     obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover O hOopen hCover
-    let Wsp : _root_.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX :=
+    let Wsp : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hX :=
       ⟨yoneda.obj W, hWalg⟩
-    let W0sp (i : I) : _root_.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX :=
+    let W0sp (i : I) : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hX :=
       ⟨yoneda.obj (W₀ i), hcover.source_isAlgebraicSpace i⟩
     let psp : Wsp ⟶ Y := ObjectProperty.homMk p
     let p0sp (i : I) : W0sp i ⟶ Y := ObjectProperty.homMk (p₀ i)
-    have hSndEtale (i : I) : IsEtale B (Spec (.of R)) hX
+    have hSndEtale (i : I) : IsEtale B (AlgebraicGeometry.Spec (.of R)) hX
         (pullback.snd p (p₀ i)) := by
-      let Psp := _root_.AlgebraicGeometry.AlgebraicSpaces.fiberProduct B (Spec (.of R)) hX
+      let Psp := AlgebraicSpaces.fiberProduct B (AlgebraicGeometry.Spec (.of R)) hX
         psp (p0sp i)
-      have hpbsp := _root_.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct
-        B (Spec (.of R)) hX psp (p0sp i)
-      exact isEtale_of_isPullback B (Spec (.of R)) hX
+      have hpbsp := AlgebraicSpaces.isPullback_fiberProduct
+        B (AlgebraicGeometry.Spec (.of R)) hX psp (p0sp i)
+      exact isEtale_of_isPullback B (AlgebraicGeometry.Spec (.of R)) hX
         (ObjectProperty.homMk (pullback.fst p (p₀ i)) : Psp ⟶ Wsp)
         (ObjectProperty.homMk (pullback.snd p (p₀ i)) : Psp ⟶ W0sp i)
         psp (p0sp i) (by simpa [Psp, psp, p0sp] using hpbsp) hWetale
     let I' := ULift.{u} (Fin t.card)
     let eFin : (↑t : Type (u + 1)) ≃ Fin t.card := t.equivFin
     let sel (i : I') : K := (eFin.symm i.down).val
-    let YI (i : I') : Scheme.{u} := G.obj (chart (sel i))
-    let A : Scheme.{u} := ∐ YI
-    have hAsmall : A.size < B.cutoff := by
-      change (∐ YI).size < B.cutoff
+    let YI (i : I') : AlgebraicGeometry.Scheme.{u} := G.obj (chart (sel i))
+    let A : AlgebraicGeometry.Scheme.{u} := ∐ YI
+    have hAsmall : (AlgebraicGeometry.Scheme.size A) < B.cutoff := by
+      change (AlgebraicGeometry.Scheme.size (∐ YI)) < B.cutoff
       have hI : Cardinal.mk I' ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0
       exact Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
         hI YI (fun i => (chart (sel i)).left.property)
@@ -934,7 +936,7 @@ theorem exists_etaleCovering_iff_isGlueable
       Limits.Sigma.ι_comp_desc _ _
     let aSite : B.obj hAsmall ⟶ W.left := B.inclusion.preimage
       (show B.inclusion.obj (B.obj hAsmall) ⟶ B.inclusion.obj W.left from a)
-    let V : BigFppfOver B (Spec (.of R)) hX := Over.mk (aSite ≫ W.hom)
+    let V : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX := Over.mk (aSite ≫ W.hom)
     let q : V ⟶ W := Over.homMk aSite
     let viArrow (i : I') : (chart (sel i)).left ⟶ V.left :=
       B.inclusion.preimage
@@ -967,81 +969,81 @@ theorem exists_etaleCovering_iff_isGlueable
       change Limits.Sigma.ι YI i ≫ a = B.inclusion.map (qChart (sel i)).left
       exact hSigma i
     have hβsurj : Function.Surjective
-        (pointsMap B (Spec (.of R)) hX (yoneda.obj V) (yoneda.map q)) := by
+        (pointsMap B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj V) (yoneda.map q)) := by
       intro x
       obtain ⟨k, hk⟩ := Set.mem_iUnion.mp (ht (Set.mem_univ x))
       obtain ⟨hkT, hmem⟩ := Set.mem_iUnion.mp hk
       obtain ⟨z, hz⟩ := Set.mem_range.mp hmem
       let i : I' := ULift.up (eFin ⟨k, hkT⟩)
       have hiSel : sel i = k := by simp [sel, i]
-      let z' : points B (Spec (.of R)) hX
+      let z' : points B (AlgebraicGeometry.Spec (.of R)) hX
           (yoneda.obj (chart (sel i))) := hiSel.symm ▸ z
-      refine ⟨pointsMap B (Spec (.of R)) hX
+      refine ⟨pointsMap B (AlgebraicGeometry.Spec (.of R)) hX
         (yoneda.obj (chart (sel i))) (yoneda.map (hvi i)) z', ?_⟩
       calc
-        pointsMap B (Spec (.of R)) hX (yoneda.obj V) (yoneda.map q)
-            (pointsMap B (Spec (.of R)) hX (yoneda.obj (chart (sel i)))
+        pointsMap B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj V) (yoneda.map q)
+            (pointsMap B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj (chart (sel i)))
               (yoneda.map (hvi i)) z') =
-          pointsMap B (Spec (.of R)) hX (yoneda.obj (chart (sel i)))
+          pointsMap B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj (chart (sel i)))
             (yoneda.map (hvi i) ≫ yoneda.map q) z' := by
               induction z' using Quot.inductionOn with
               | h r => simp only [pointsMap_class]; rfl
-        _ = pointsMap B (Spec (.of R)) hX (yoneda.obj (chart (sel i)))
+        _ = pointsMap B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj (chart (sel i)))
             (yoneda.map (qChart (sel i))) z' := by rw [← Functor.map_comp, hvi_comp]
         _ = x := by
           have hcast (k₁ k₂ : K) (h : k₁ = k₂)
-              (z : points B (Spec (.of R)) hX (yoneda.obj (chart k₁))) :
-              pointsMap B (Spec (.of R)) hX
+              (z : points B (AlgebraicGeometry.Spec (.of R)) hX (yoneda.obj (chart k₁))) :
+              pointsMap B (AlgebraicGeometry.Spec (.of R)) hX
                 (yoneda.obj (chart k₂)) (yoneda.map (qChart k₂)) (h ▸ z) =
-              pointsMap B (Spec (.of R)) hX
+              pointsMap B (AlgebraicGeometry.Spec (.of R)) hX
                 (yoneda.obj (chart k₁)) (yoneda.map (qChart k₁)) z := by
             cases h
             rfl
           calc
-            pointsMap B (Spec (.of R)) hX
+            pointsMap B (AlgebraicGeometry.Spec (.of R)) hX
                 (yoneda.obj (chart (sel i))) (yoneda.map (qChart (sel i))) z' =
-              pointsMap B (Spec (.of R)) hX
+              pointsMap B (AlgebraicGeometry.Spec (.of R)) hX
                 (yoneda.obj (chart k)) (yoneda.map (qChart k)) z :=
                   hcast k (sel i) hiSel.symm z
-            _ = pointsMap B (Spec (.of R)) hX
+            _ = pointsMap B (AlgebraicGeometry.Spec (.of R)) hX
                 (yoneda.obj (chart k)) (θ k) z := by rw [hqChart]
             _ = x := hz
-    have hqSurj : Surjective (G.map q) :=
+    have hqSurj : AlgebraicGeometry.Surjective (G.map q) :=
       (MorphismProperty.relative_map_iff (F := yoneda)
         (P := MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u}) G)).1 <|
-        (surjective_iff_surjective_pointsMap B (Spec (.of R)) hX
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G)).1 <|
+        (surjective_iff_surjective_pointsMap B (AlgebraicGeometry.Spec (.of R)) hX
           (yoneda.obj W) hWalg V (yoneda.map q)).2 hβsurj
-    let : ∀ i : I', IsAffine (YI i) := fun i => hUaff (sel i).1 (sel i).2.1
-    let : IsAffine A := inferInstance
-    let : IsAffine (G.obj V) := by change IsAffine A; infer_instance
-    have hqFlat : Flat (G.map q) := by
-      have hcompFlat (i : I') : Flat (G.map (qChart (sel i))) := by
-        have : Etale (G.map (qChart (sel i))) :=
-          etale_map_of_isEtale_yoneda_map B (Spec (.of R)) hX _
+    let : ∀ i : I', AlgebraicGeometry.IsAffine (YI i) := fun i => hUaff (sel i).1 (sel i).2.1
+    let : AlgebraicGeometry.IsAffine A := inferInstance
+    let : AlgebraicGeometry.IsAffine (G.obj V) := by change AlgebraicGeometry.IsAffine A; infer_instance
+    have hqFlat : AlgebraicGeometry.Flat (G.map q) := by
+      have hcompFlat (i : I') : AlgebraicGeometry.Flat (G.map (qChart (sel i))) := by
+        have : AlgebraicGeometry.Etale (G.map (qChart (sel i))) :=
+          etale_map_of_isEtale_yoneda_map B (AlgebraicGeometry.Spec (.of R)) hX _
             (by rw [hqChart]; exact hFinal.etale (sel i))
         infer_instance
-      have hdesc : Flat a := by
-        let : HasRingHomProperty @Flat RingHom.Flat := inferInstance
-        let : IsZariskiLocalAtSource @Flat :=
-          HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat)
-        change Flat (Sigma.desc (fun i : I' => G.map (qChart (sel i))))
-        exact IsZariskiLocalAtSource.sigmaDesc (P := @Flat) hcompFlat
+      have hdesc : AlgebraicGeometry.Flat a := by
+        let : AlgebraicGeometry.HasRingHomProperty @AlgebraicGeometry.Flat RingHom.Flat := inferInstance
+        let : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Flat :=
+          AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Flat)
+        change AlgebraicGeometry.Flat (Limits.Sigma.desc (fun i : I' => G.map (qChart (sel i))))
+        exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.Flat) hcompFlat
       rw [hmapq]
       exact hdesc
     have hff : (G.map q).appTop.hom.FaithfullyFlat :=
-      (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine (G.map q)).mp
+      (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine (G.map q)).mp
         ⟨hqFlat, hqSurj⟩
     let θ₀ (k : K) : (yoneda.obj (chart k)) ⟶ yoneda.obj (W₀ k.1) :=
       q₁ k.1 k.2 ≫ pullback.snd p (p₀ k.1)
     let qChart₀ (k : K) : chart k ⟶ W₀ k.1 := yoneda.preimage (θ₀ k)
     have hqChart₀ (k : K) : yoneda.map (qChart₀ k) = θ₀ k := by
       simp [qChart₀]
-    have hEtale₀ (k : K) : IsEtale B (Spec (.of R)) hX (θ₀ k) :=
-      isEtale_comp B (Spec (.of R)) hX ((hRefined k.1).etale k.2) (hSndEtale k.1)
+    have hEtale₀ (k : K) : IsEtale B (AlgebraicGeometry.Spec (.of R)) hX (θ₀ k) :=
+      isEtale_comp B (AlgebraicGeometry.Spec (.of R)) hX ((hRefined k.1).etale k.2) (hSndEtale k.1)
     have hChartGlue (k : K) : IsGlueableGlobalSections g f B hX (chart k) := by
-      have : Etale (G.map (qChart₀ k)) :=
-        etale_map_of_isEtale_yoneda_map B (Spec (.of R)) hX _
+      have : AlgebraicGeometry.Etale (G.map (qChart₀ k)) :=
+        etale_map_of_isEtale_yoneda_map B (AlgebraicGeometry.Spec (.of R)) hX _
           (by rw [hqChart₀]; exact hEtale₀ k)
       exact (isGlueableGlobalSections_of_flat_map g f B hX (W₀ k.1) (chart k)
         (qChart₀ k) (hlocal k.1).1 (hUaff k.1 k.2.1) inferInstance).1
@@ -1049,7 +1051,7 @@ theorem exists_etaleCovering_iff_isGlueable
     let Ai : I' → Type u := fun i => Γ(YI i, ⊤)
     let : ∀ i : I', CommRing (Ai i) := fun _ => inferInstance
     let : ∀ i : I', Algebra R (Ai i) := fun i =>
-      (((Scheme.ΓSpecIso (.of R)).inv ≫
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫
         (B.inclusion.map (chart (sel i)).hom).appTop).hom).toAlgebra
     have hlocalProd : ∀ i : I',
         BeauvilleLaszlo.IsGlueableFor (S := R') (Ai i) f := fun i => hChartGlue (sel i)
@@ -1058,7 +1060,7 @@ theorem exists_etaleCovering_iff_isGlueable
         (RingHom.pi (fun i => (Sigma.ι YI i).appTop.hom))
         (sigma_global_sections_bijective YI)
     let : Algebra R Γ(G.obj V, ⊤) :=
-      (((Scheme.ΓSpecIso (.of R)).inv ≫
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫
         (B.inclusion.map V.hom).appTop).hom).toAlgebra
     let : Algebra R (∀ i : I', Ai i) :=
       (RingHom.pi (fun i => algebraMap R (Ai i))).toAlgebra
@@ -1068,7 +1070,7 @@ theorem exists_etaleCovering_iff_isGlueable
           (B.inclusion.map (chart (sel i)).hom).appTop.hom := by
       rw [← hmapvi i]
       have hh := congrArg (fun z => (B.inclusion.map z).appTop.hom) (hvi i).w
-      simpa only [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+      simpa only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
         using hh
     have hcompat : (algebraMap R (∀ i : I', Ai i)) =
         (eR.toRingHom.comp (algebraMap R Γ(G.obj V, ⊤))) := by
@@ -1080,7 +1082,7 @@ theorem exists_etaleCovering_iff_isGlueable
       simpa only [RingHom.algebraMap_toAlgebra, CommRingCat.hom_comp,
         RingHom.comp_apply] using
         (congrArg (fun z : R →+* Ai i => z r)
-          (congrArg (fun z => z.comp (Scheme.ΓSpecIso (.of R)).inv.hom)
+          (congrArg (fun z => z.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom)
             (hsections i))).symm
     have hTower : IsScalarTower R Γ(G.obj V, ⊤) (∀ i : I', Ai i) :=
       IsScalarTower.of_algebraMap_eq' hcompat
@@ -1106,30 +1108,30 @@ theorem exists_etaleCovering_iff_isGlueable
       hqFlat).2 hff hVGlue
   · intro hglueable
     obtain ⟨I, X, hZarCover, hAtlas⟩ :=
-      exists_zariski_cover_affine_etale_atlas B (Spec (.of R)) hX
+      exists_zariski_cover_affine_etale_atlas B (AlgebraicGeometry.Spec (.of R)) hX
         Y.obj Y.property
     choose U q V hUaff hUsurj hUet hVaff hVbase using hAtlas
-    have hOuter : IsEtaleCovering B (Spec (.of R)) hX
+    have hOuter : IsEtaleCovering B (AlgebraicGeometry.Spec (.of R)) hX
         (fun i => (X i).toFunctor) (fun i => (X i).ι) :=
-      isEtaleCovering_of_isZariskiCover_subfunctor B (Spec (.of R)) hX
+      isEtaleCovering_of_isZariskiCover_subfunctor B (AlgebraicGeometry.Spec (.of R)) hX
         Y.property X hZarCover
-    have hInner : ∀ i, IsEtaleCovering B (Spec (.of R)) hX
+    have hInner : ∀ i, IsEtaleCovering B (AlgebraicGeometry.Spec (.of R)) hX
         (fun _ : PUnit => yoneda.obj (U i)) (fun _ => q i) := fun i =>
-      isEtaleCovering_punit_of_surjective_etale B (Spec (.of R)) hX
+      isEtaleCovering_punit_of_surjective_etale B (AlgebraicGeometry.Spec (.of R)) hX
         (hZarCover.1 i).1 (q i) (hUsurj i) (hUet i)
     let J : I → Type u := fun _ => PUnit
-    let U' : ∀ i, J i → (BigFppfOver B (Spec (.of R)) hX)ᵒᵖ ⥤ Type u :=
+    let U' : ∀ i, J i → (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX)ᵒᵖ ⥤ Type u :=
       fun i _ => yoneda.obj (U i)
     let q' : ∀ i j, U' i j ⟶ (X i).toFunctor := fun i _ => q i
     have hFinal := isEtaleCovering_comp
-      B (Spec (.of R)) hX J (fun i => (X i).toFunctor)
+      B (AlgebraicGeometry.Spec (.of R)) hX J (fun i => (X i).toFunctor)
       (fun i => (X i).ι) U' q' hOuter hInner
     let K := ULift.{u + 1} (Σ i, J i)
-    let W : K → BigFppfOver B (Spec (.of R)) hX :=
+    let W : K → BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX :=
       fun ij => U ij.down.1
     let p : ∀ ij, yoneda.obj (W ij) ⟶ Y.obj :=
       fun ij => q ij.down.1 ≫ (X ij.down.1).ι
-    have hCover : IsEtaleCovering B (Spec (.of R)) hX
+    have hCover : IsEtaleCovering B (AlgebraicGeometry.Spec (.of R)) hX
         (fun ij => yoneda.obj (W ij)) p := by
       refine ⟨hFinal.target_isAlgebraicSpace,
         (fun ij => hFinal.source_isAlgebraicSpace ij.down),
@@ -1137,7 +1139,7 @@ theorem exists_etaleCovering_iff_isGlueable
       rw [Set.eq_univ_iff_forall]
       intro z
       have hz : z ∈ ⋃ ij : (Σ i, J i),
-          Set.range (pointsMap B (Spec (.of R)) hX
+          Set.range (pointsMap B (AlgebraicGeometry.Spec (.of R)) hX
             (yoneda.obj (U ij.1)) (q ij.1 ≫ (X ij.1).ι)) := by
         rw [hFinal.jointly_surjective]
         exact Set.mem_univ z
@@ -1154,11 +1156,11 @@ of `W` are glueable for `(R → R', f)`, then so are those of `V`: the global se
 a flat algebra over those of `W`, and glueability is inherited by flat base change. -/
 theorem isGlueableGlobalSections_of_flat
     {R : Type u} {R' : Type v} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
-    {V W : BigFppfOver B (Spec (.of R)) hX} (q : V ⟶ W)
-    (hWaff : IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj W))
-    (hVaff : IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj V))
-    (hflat : Flat ((BigFppfOver.toScheme B (Spec (.of R)) hX).map q))
+    (g : R →+* R') (f : R) (B : BigFppfSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    {V W : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hX} (q : V ⟶ W)
+    (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).obj W))
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).obj V))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hX).map q))
     (hW : IsGlueableGlobalSections g f B hX W) :
     IsGlueableGlobalSections g f B hX V :=
   (isGlueableGlobalSections_of_flat_map g f B hX W V q hWaff hVaff hflat).1 hW
@@ -1166,3 +1168,4 @@ theorem isGlueableGlobalSections_of_flat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

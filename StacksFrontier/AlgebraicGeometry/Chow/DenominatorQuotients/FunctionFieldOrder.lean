@@ -83,14 +83,14 @@ differ by the order of vanishing of `g` at `x`.
 
 The two stalk maps are lattices in the function field, and the distance between a lattice and
 its image under multiplication by `g` is `ord_x(g)`. -/
-theorem sheafMultiplicity_cokernel_sub_eq_ord {X : Scheme.{u}} [IsIntegral X]
+theorem sheafMultiplicity_cokernel_sub_eq_ord {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (g : X.functionFieldˣ) {x : X} (hx : Order.coheight x = 1)
     {F : X.Modules} (i j : F ⟶ unitModule X)
-    (hne : ∃ m, Scheme.Modules.unitStalkLinearMap x i m ≠ 0)
+    (hne : ∃ m, AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x i m ≠ 0)
     (hmul : ∀ m, (g : X.functionField) * algebraMap (X.presheaf.stalk x) X.functionField
-          (Scheme.Modules.unitStalkLinearMap x i m) =
+          (AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x i m) =
         algebraMap (X.presheaf.stalk x) X.functionField
-          (Scheme.Modules.unitStalkLinearMap x j m)) :
+          (AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x j m)) :
     sheafMultiplicity (cokernel j) x - sheafMultiplicity (cokernel i) x =
       X.ord (g : X.functionField) x :=
   have hdim : ringKrullDim (X.presheaf.stalk x) = 1 := by
@@ -98,7 +98,7 @@ theorem sheafMultiplicity_cokernel_sub_eq_ord {X : Scheme.{u}} [IsIntegral X]
   (congrArg₂ (· - ·) (sheafMultiplicity_cokernel_unit j x)
       (sheafMultiplicity_cokernel_unit i x)).trans
     ((length_quotient_sub_length_quotient_eq_ordR hdim g
-        (Scheme.Modules.unitStalkLinearMap x i) (Scheme.Modules.unitStalkLinearMap x j)
+        (AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x i) (AlgebraicGeometry.Scheme.Modules.unitStalkLinearMap x j)
         hne hmul).trans (ord_eq_ordR g x hx).symm)
 
 end Stacks.Chow
@@ -112,17 +112,17 @@ denominators of `g`.
 
 This is the coefficient at `x` of the claim `[𝒪_X/I]_k − [𝒪_X/gI]_k = div(g)` in the proof of
 Stacks 0FDS. -/
-theorem sheafMultiplicity_denominator_sub_eq_ord {X : Scheme.{u}} [IsIntegral X]
+theorem _root_.Stacks.AlgebraicGeometry.sheafMultiplicity_denominator_sub_eq_ord {X : Scheme.{u}} [IsIntegral X]
     [IsLocallyNoetherian X] (g : X.functionFieldˣ) {x : X} (hx : Order.coheight x = 1) :
     Stacks.Chow.sheafMultiplicity
-        (cokernel (denominatorIdealMul X (unitModule X)
-          (meromorphicSectionOfFunctionField X g))) x -
+        (cokernel (Stacks.AlgebraicGeometry.denominatorIdealMul X (unitModule X)
+          (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g))) x -
       Stacks.Chow.sheafMultiplicity
-        (cokernel (denominatorIdealι X (unitModule X)
-          (meromorphicSectionOfFunctionField X g))) x =
+        (cokernel (Stacks.AlgebraicGeometry.denominatorIdealι X (unitModule X)
+          (Stacks.AlgebraicGeometry.meromorphicSectionOfFunctionField X g))) x =
       X.ord (g : X.functionField) x :=
   Stacks.Chow.sheafMultiplicity_cokernel_sub_eq_ord g hx _ _
-    (exists_unitStalkLinearMap_denominatorIdealι_ne_zero X g x)
-    (mul_algebraMap_unitStalkLinearMap_denominatorIdealι X g x)
+    (Stacks.AlgebraicGeometry.exists_unitStalkLinearMap_denominatorIdealι_ne_zero X g x)
+    (Stacks.AlgebraicGeometry.mul_algebraMap_unitStalkLinearMap_denominatorIdealι X g x)
 
 end AlgebraicGeometry

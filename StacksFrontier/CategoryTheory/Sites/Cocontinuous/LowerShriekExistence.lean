@@ -23,9 +23,11 @@ Tags covered: 09VR.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe u
 
@@ -59,8 +61,9 @@ cocontinuous: that hypothesis is not needed for it. -/
 @[stacks 09VR, stacks 00XY "v defines a morphism of sites (cocontinuity of u is not needed)",
   sga "4 III 2.5" "u^s left exact"]
 theorem isMorphismOfSites_of_isLeftAdjoint (adj : u ⊣ v) [v.IsContinuous K J] :
-    v.IsMorphismOfSites K J :=
+    (Functor.IsMorphismOfSites v K J) :=
   have : v.IsRightAdjoint := adj.isRightAdjoint
   Functor.isMorphismOfSites_of_representablyFlat v K J
 
 end CategoryTheory.Adjunction
+end Stacks

@@ -45,14 +45,16 @@ of `|G|`, which ends the proof. Neither separatedness of `G` nor any limit argum
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space.GroupOverField
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -86,7 +88,7 @@ theorem exists_dense_affineLocus {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     ∃ D : Set (points C S hS X), IsOpen D ∧ Dense D ∧
       ∀ s : Set (points C S hS X), s.Finite → s ⊆ D →
         ∃ (A : BigFppfOver C S hS) (i : yoneda.obj A ⟶ X),
-          IsAffine ((BigFppfOver.toScheme C S hS).obj A) ∧ IsOpenImmersion C S hS i ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj A) ∧ IsOpenImmersion C S hS i ∧
             s ⊆ Set.range (pointsMap C S hS _ i) := by
   classical
   obtain ⟨hVo, hVr⟩ := isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace
@@ -147,13 +149,13 @@ theorem range_pointsMap_subset_range_ι {F G : (BigFppfOver C S hS)ᵒᵖ ⥤ Ty
   rw [← Function.comp_apply (f := pointsMap C S hS _ (Subfunctor.range f).ι), ← pointsMap_comp,
     Subfunctor.toRange_ι]
 
-variable {C S hS} {k : Type u} [Field k] (e : S ≅ Spec (.of k))
+variable {C S hS} {k : Type u} [Field k] (e : S ≅ AlgebraicGeometry.Spec (.of k))
 variable (G : GroupAlgebraicSpace C S hS (yoneda.obj (⊤_ (BigFppfOver C S hS)))
   (isAlgebraicSpace_yoneda C S hS _))
 
 section ExtObj
 
-variable (L : Type u) [Field L] [Algebra k L] [Module.Finite k L] (hL : C.Contains (Spec (.of L)))
+variable (L : Type u) [Field L] [Algebra k L] [Module.Finite k L] (hL : C.Contains (AlgebraicGeometry.Spec (.of L)))
 
 /-- The base change `X_L ⟶ X` along a finite extension `L/k` is open on points. -/
 theorem isOpenMap_pointsMap_prod_snd_extObj (X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :
@@ -199,7 +201,7 @@ end ExtObj
 finite over `k`. -/
 theorem exists_finite_point_mem_iInter {K L₀ : Type u} [Field K] [Algebra k K]
     [Module.Finite k K] [Field L₀] [Algebra k L₀] [Module.Finite k L₀]
-    {hK : C.Contains (Spec (.of K))} (hL₀ : C.Contains (Spec (.of L₀)))
+    {hK : C.Contains (AlgebraicGeometry.Spec (.of K))} (hL₀ : C.Contains (AlgebraicGeometry.Spec (.of L₀)))
     (hlft : IsLocallyOfFiniteType C S hS ((isTerminal_yoneda_obj_base C S hS).from G.obj.X.left))
     {D : Set (points C S hS G.obj.X.left)} (hDo : IsOpen D) (hDd : Dense D)
     (ρ : yoneda.obj (extObj C S hS e K hK) ⟶ G.obj.X.left) (ι₀ : K →ₐ[k] L₀) :
@@ -230,8 +232,8 @@ translation by the `L₀`-point `ρ ∘ τ`. Then for every `k`-embedding `j : M
 `L`-rational point `g = a ∘ j` translates every `L`-point `ρ ∘ τ` into `D`. -/
 theorem class_ptOf_mul_mem_of_mem_iInter {K L₀ M L : Type u} [Field K] [Algebra k K]
     [Algebra.IsAlgebraic k K] [Field L₀] [Algebra k L₀] [Normal k L₀] [Field M] [Algebra k M]
-    [Field L] [Algebra k L] {hK : C.Contains (Spec (.of K))} {hL₀ : C.Contains (Spec (.of L₀))}
-    {hM : C.Contains (Spec (.of M))} (hL : C.Contains (Spec (.of L))) (ι₀ : K →ₐ[k] L₀)
+    [Field L] [Algebra k L] {hK : C.Contains (AlgebraicGeometry.Spec (.of K))} {hL₀ : C.Contains (AlgebraicGeometry.Spec (.of L₀))}
+    {hM : C.Contains (AlgebraicGeometry.Spec (.of M))} (hL : C.Contains (AlgebraicGeometry.Spec (.of L))) (ι₀ : K →ₐ[k] L₀)
     (ρ : yoneda.obj (extObj C S hS e K hK) ⟶ G.obj.X.left) {D : Set (points C S hS G.obj.X.left)}
     (a : yoneda.obj (extObj C S hS e M hM) ⟶ yoneda.obj (extObj C S hS e L₀ hL₀) ⨯ G.obj.X.left)
     (ha : (ptOf C S hS e _ M hM a).class C S hS _ ∈ ⋂ τ : K →ₐ[k] L₀, pointsMap C S hS _
@@ -262,9 +264,9 @@ theorem mem_schematicLocus_of_forall_mul_mem {K L : Type u} [Field K] [Algebra k
     [Normal k L] {D : Set (points C S hS G.obj.X.left)}
     (hDfin : ∀ s : Set (points C S hS G.obj.X.left), s.Finite → s ⊆ D →
       ∃ (A : BigFppfOver C S hS) (i : yoneda.obj A ⟶ G.obj.X.left),
-        IsAffine ((BigFppfOver.toScheme C S hS).obj A) ∧ IsOpenImmersion C S hS i ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj A) ∧ IsOpenImmersion C S hS i ∧
           s ⊆ Set.range (pointsMap C S hS _ i))
-    {hK : C.Contains (Spec (.of K))} (hL : C.Contains (Spec (.of L)))
+    {hK : C.Contains (AlgebraicGeometry.Spec (.of K))} (hL : C.Contains (AlgebraicGeometry.Spec (.of L)))
     (ρ : yoneda.obj (extObj C S hS e K hK) ⟶ G.obj.X.left) (σ : K →ₐ[k] L)
     (g : yoneda.obj (extObj C S hS e L hL) ⟶ G.obj.X.left)
     (hgD : ∀ τ : K →ₐ[k] L,
@@ -291,13 +293,13 @@ theorem mem_schematicLocus_of_forall_mul_mem {K L : Type u} [Field K] [Algebra k
   have hG₂ : IsOpenSubspace C S hS G₂ := isOpenSubspace_preimage C S hS _ GA hX hY hGA
   have hG₂aff : IsAffineSpace C S hS G₂.toFunctor :=
     IsFinite.isAffineSpace_source (isFinite_of_isPullback C S hS
-      (Subfunctor.isPullback_preimage _ GA).flip (isFinite_prod_snd_extObj e L hL hX)) hGAaff
+      (CategoryTheory.Subfunctor.isPullback_preimage _ GA).flip (isFinite_prod_snd_extObj e L hL hX)) hGAaff
   let mu := leftTrans G g
   let G₃ := G₂.preimage mu.hom
   have hG₃ : IsOpenSubspace C S hS G₃ := isOpenSubspace_preimage C S hS _ G₂ hY hY hG₂
   have hG₃aff : IsAffineSpace C S hS G₃.toFunctor := by
     have : IsIso (G₂.fromPreimage mu.hom) :=
-      (Subfunctor.isPullback_preimage mu.hom G₂).isIso_fst_of_isIso
+      (CategoryTheory.Subfunctor.isPullback_preimage mu.hom G₂).isIso_fst_of_isIso
     exact hG₂aff.of_iso (asIso (G₂.fromPreimage mu.hom)).symm
   obtain ⟨U, hU, ⟨eU⟩⟩ := hG₃aff
   have hi : IsOpenImmersion C S hS (eU.inv ≫ G₃.ι) :=
@@ -320,10 +322,10 @@ theorem mem_schematicLocus_of_forall_mul_mem {K L : Type u} [Field K] [Algebra k
     prod.lift_snd]
 
 /-- A field finite over `k` embeds into a finite normal extension of `k` that lies in the site. -/
-private theorem exists_normal_finite_extension (hk : C.Contains (Spec (.of k))) (l : Type u)
+private theorem exists_normal_finite_extension (hk : C.Contains (AlgebraicGeometry.Spec (.of k))) (l : Type u)
     [Field l] [Algebra k l] [Module.Finite k l] :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra k L) (_ : Normal k L) (_ : Module.Finite k L),
-      C.Contains (Spec (.of L)) ∧ Nonempty (l →ₐ[k] L) := by
+      C.Contains (AlgebraicGeometry.Spec (.of L)) ∧ Nonempty (l →ₐ[k] L) := by
   have : Algebra.IsAlgebraic k l := Algebra.IsAlgebraic.of_finite k _
   let L := IntermediateField.normalClosure k l (AlgebraicClosure k)
   have : Algebra.IsAlgebraic k L := Algebra.IsAlgebraic.of_finite k _
@@ -341,14 +343,14 @@ theorem mem_schematicLocus_of_finite
     (D : Set (points C S hS G.obj.X.left)) (hDo : IsOpen D) (hDd : Dense D)
     (hDfin : ∀ s : Set (points C S hS G.obj.X.left), s.Finite → s ⊆ D →
       ∃ (A : BigFppfOver C S hS) (i : yoneda.obj A ⟶ G.obj.X.left),
-        IsAffine ((BigFppfOver.toScheme C S hS).obj A) ∧ IsOpenImmersion C S hS i ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj A) ∧ IsOpenImmersion C S hS i ∧
           s ⊆ Set.range (pointsMap C S hS _ i))
     (p : FieldValuedPoint C S hS G.obj.X.left)
     (hfin : letI := pointAlgebra C S hS e p; Module.Finite k p.carrier) :
     p.class C S hS _ ∈ Set.range (pointsMap C S hS
       (schematicLocus C S hS G.obj.X.left).toFunctor (schematicLocus C S hS G.obj.X.left).ι) := by
   classical
-  have hk : C.Contains (Spec (.of k)) := (Scheme.size_congr e).symm.trans_lt hS
+  have hk : C.Contains (AlgebraicGeometry.Spec (.of k)) := (Scheme.size_congr e).symm.trans_lt hS
   let := pointAlgebra C S hS e p
   have := hfin
   obtain ⟨ρ, hρ⟩ := exists_ptOf C S hS e p
@@ -380,7 +382,7 @@ Such a point lies in the schematic locus by
 extension `L/k` its fibre consists of `L`-rational points, a translation of the group carries all
 of them into one affine open of a dense open subset of `G` in which finite sets lie in affine
 opens, and Stacks 0BA1 for the finite locally free surjection `G_L ⟶ G` concludes. -/
-theorem isRepresentable_of_isDecentSpace_of_isLocallyOfFiniteType (e : S ≅ Spec (.of k))
+theorem isRepresentable_of_isDecentSpace_of_isLocallyOfFiniteType (e : S ≅ AlgebraicGeometry.Spec (.of k))
     (hdec : IsDecentSpace C S hS G.obj.X.left)
     (hlft : IsLocallyOfFiniteType C S hS ((isTerminal_yoneda_obj_base C S hS).from G.obj.X.left)) :
     G.obj.X.left.IsRepresentable := by
@@ -402,3 +404,4 @@ theorem isRepresentable_of_isDecentSpace_of_isLocallyOfFiniteType (e : S ≅ Spe
   exact isRepresentable_of_natIso _ (asIso (schematicLocus C S hS G.obj.X.left).ι)
 
 end AlgebraicGeometry.Space.GroupOverField
+end Stacks

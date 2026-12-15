@@ -50,6 +50,7 @@ the universe in which the gluing construction naturally lands.
 * [Stacks Project, Tag 0ALR](https://stacks.math.columbia.edu/tag/0ALR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -158,7 +159,7 @@ private theorem exists_surjective_prod_awayMap_bijective_of_cotangent_annihilate
   have : Module.Finite R C' := Module.Finite.of_surjective (Algebra.linearMap R C') hC'
   exact ⟨C', inferInstance, inferInstance, hC', inferInstance, hloc⟩
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- For a finite `R`-algebra `D` over a Noetherian ring `R`, the canonical `R`-linear comparison
 map from `AdicCompletion I R ⊗[R] D` to the `ID`-adic completion of `D`. -/
@@ -484,7 +485,7 @@ noncomputable def adicCompletionCongr
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
   rfl
 
-open CategoryTheory FormalGlueing
+open _root_.CategoryTheory FormalGlueing
 
 attribute [local instance] restrictScalarsCommRing
 
@@ -595,3 +596,4 @@ theorem exists_finiteType_algEquiv_adicCompletion_of_cotangent_annihilated
     ⟨G.trans (adicCompletionCongr I ULift.algEquiv.symm)⟩⟩
 
 end
+end Stacks

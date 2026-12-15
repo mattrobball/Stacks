@@ -36,15 +36,17 @@ morphism of presheaves is continuous on points.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point of the scheme `U` underlying a field-valued point of its represented
 presheaf: the image of the closed point of the field spectrum along the section. -/
@@ -137,3 +139,4 @@ theorem continuous_pointsMap {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

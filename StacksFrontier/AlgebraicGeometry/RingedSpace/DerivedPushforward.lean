@@ -53,15 +53,17 @@ the standard choice.
 * [Stacks Project, Tag 079W](https://stacks.math.columbia.edu/tag/079W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory RingedSpaceModuleAdjunction
+open _root_.CategoryTheory RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u w
 
-variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 
 /-- Degreewise pushforward of complexes of `𝒪_X`-modules, followed by localization to the
 derived category of `𝒪_Y`-modules. Its right derived functor is the derived direct image. -/
@@ -73,7 +75,7 @@ public def pushforwardToDerivedCategory
 
 /-- Every complex of `𝒪_X`-modules admits a K-injective resolution, by the functorial
 K-injective resolutions of `Stacks.Injectives.kInjectiveResolutionFunctor`. -/
-private theorem exists_quasiIso_isKInjective_oxMod (X : RingedSpace.{u, u}) :
+private theorem exists_quasiIso_isKInjective_oxMod (X : AlgebraicGeometry.RingedSpace.{u, u}) :
     ∀ K : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ,
       ∃ (I : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ) (g : K ⟶ I),
         I.IsKInjective ∧ QuasiIso g := fun K =>
@@ -87,7 +89,7 @@ public instance pushforwardToDerivedCategory_hasRightDerivedFunctor
     (pushforwardToDerivedCategory f).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X))
         (ComplexShape.up ℤ)) := by
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
     u, w, u, u + 1, u + 1, u + 1} (pushforwardToDerivedCategory f)
     (exists_quasiIso_isKInjective_oxMod X)).1
   infer_instance
@@ -135,10 +137,11 @@ public theorem isIso_derivedPushforwardUnit_app_of_isKInjective
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ) (hI : I.IsKInjective) :
     IsIso ((derivedPushforwardUnit f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (pushforwardToDerivedCategory f) (exists_quasiIso_isKInjective_oxMod X)).2
     DerivedCategory.Qh _ (derivedPushforwardUnit f) I hI
 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

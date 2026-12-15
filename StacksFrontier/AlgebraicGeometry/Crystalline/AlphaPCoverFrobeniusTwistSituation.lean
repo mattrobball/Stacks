@@ -82,9 +82,10 @@ that the base be a scheme in characteristic `p`.
 * [Stacks Project, Tag 0CC9](https://stacks.math.columbia.edu/tag/0CC9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Frobenius
 
 universe u
@@ -120,7 +121,7 @@ theorem isInCharacteristic_closedFiber_of_prime_mem :
 /-- **`X^{(1)} = X ×_{S₀, F_{S₀}} S₀`**, the Frobenius twist of `X` over the closed fibre, as a
 scheme over `S₀`. -/
 abbrev frobeniusTwistOver : Over (DividedPowerScheme.closedFiber T.S) :=
-  (frobeniusTwist (DividedPowerScheme.closedFiber T.S) T.p
+  (AlgebraicGeometry.frobeniusTwist (DividedPowerScheme.closedFiber T.S) T.p
     (T.isInCharacteristic_closedFiber_of_prime_mem hp)).obj T.overClosedFiber
 
 /-- **The projection `X^{(1)} ⟶ X`**, the first projection of the fibre product defining the
@@ -163,14 +164,14 @@ theorem frobeniusTwistSituation_toClosedFiber :
 
 /-- **The relative Frobenius `F_{X/S₀} : X ⟶ X^{(1)}`** of [Stacks, Tag 07QB]. -/
 def relativeFrobeniusToTwist : T.X ⟶ (T.frobeniusTwistOver hp).left :=
-  (relativeFrobenius (DividedPowerScheme.closedFiber T.S) T.p
+  (AlgebraicGeometry.relativeFrobenius (DividedPowerScheme.closedFiber T.S) T.p
     (T.isInCharacteristic_closedFiber_of_prime_mem hp) T.overClosedFiber).left
 
 /-- The relative Frobenius is a morphism over `S₀`: followed by the structure morphism of
 `X^{(1)}` it is the structure morphism of `X`. -/
 theorem relativeFrobeniusToTwist_comp_toClosedFiber :
     T.relativeFrobeniusToTwist hp ≫ (T.frobeniusTwistOver hp).hom = T.toClosedFiber :=
-  relativeFrobenius_snd (DividedPowerScheme.closedFiber T.S) T.p
+  AlgebraicGeometry.relativeFrobenius_snd (DividedPowerScheme.closedFiber T.S) T.p
     (T.isInCharacteristic_closedFiber_of_prime_mem hp) T.overClosedFiber
 
 /-- **The relative Frobenius is a morphism of global crystalline situations over the identity of
@@ -194,9 +195,9 @@ This is `AlgebraicGeometry.isIteratedAlphaPCover_relativeFrobenius`, whose base 
 characteristic `p`, at the closed fibre `S₀ = V(I)`. -/
 theorem isIteratedAlphaPCover_relativeFrobeniusToTwist (d : ℕ)
     [SmoothOfRelativeDimension d T.toClosedFiber] :
-    IsIteratedAlphaPCover T.p (T.relativeFrobeniusToTwist hp) :=
+    AlgebraicGeometry.IsIteratedAlphaPCover T.p (T.relativeFrobeniusToTwist hp) :=
   have : SmoothOfRelativeDimension d T.overClosedFiber.hom := ‹_›
-  isIteratedAlphaPCover_relativeFrobenius (DividedPowerScheme.closedFiber T.S) T.p
+  AlgebraicGeometry.isIteratedAlphaPCover_relativeFrobenius (DividedPowerScheme.closedFiber T.S) T.p
     (T.isInCharacteristic_closedFiber_of_prime_mem hp) T.overClosedFiber d
 
 /-- **`F_{X/S₀}` has constant degree `p ^ d`**, for `X ⟶ S₀` smooth of relative dimension `d`:
@@ -207,9 +208,9 @@ This is `AlgebraicGeometry.hasConstantDegree_relativeFrobenius`, whose base is a
 characteristic `p`, at the closed fibre `S₀ = V(I)`. -/
 theorem hasConstantDegree_relativeFrobeniusToTwist (d : ℕ)
     [SmoothOfRelativeDimension d T.toClosedFiber] :
-    HasConstantDegree (T.relativeFrobeniusToTwist hp) (T.p ^ d) :=
+    AlgebraicGeometry.HasConstantDegree (T.relativeFrobeniusToTwist hp) (T.p ^ d) :=
   have : SmoothOfRelativeDimension d T.overClosedFiber.hom := ‹_›
-  hasConstantDegree_relativeFrobenius (DividedPowerScheme.closedFiber T.S) T.p
+  AlgebraicGeometry.hasConstantDegree_relativeFrobenius (DividedPowerScheme.closedFiber T.S) T.p
     (T.isInCharacteristic_closedFiber_of_prime_mem hp) T.overClosedFiber d
 
 /-- **`F_{X/S₀}` is an iterated `α_p`-cover of degree `p ^ d`**, the first sentence of
@@ -225,8 +226,8 @@ the bound on crystalline cohomology, is
 -/
 theorem isIteratedAlphaPCoverOfDegree_relativeFrobeniusToTwist (d : ℕ)
     [SmoothOfRelativeDimension d T.toClosedFiber] :
-    IsIteratedAlphaPCover T.p (T.relativeFrobeniusToTwist hp) ∧
-      HasConstantDegree (T.relativeFrobeniusToTwist hp) (T.p ^ d) :=
+    AlgebraicGeometry.IsIteratedAlphaPCover T.p (T.relativeFrobeniusToTwist hp) ∧
+      AlgebraicGeometry.HasConstantDegree (T.relativeFrobeniusToTwist hp) (T.p ^ d) :=
   ⟨T.isIteratedAlphaPCover_relativeFrobeniusToTwist hp d,
     T.hasConstantDegree_relativeFrobeniusToTwist hp d⟩
 
@@ -254,3 +255,4 @@ end Crystalline.FCrystalSituation
 end
 
 end
+end Stacks

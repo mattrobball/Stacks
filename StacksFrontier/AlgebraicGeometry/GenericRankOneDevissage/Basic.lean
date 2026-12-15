@@ -119,16 +119,16 @@ every integral closed subscheme `Z ⟶ X`.
 This is the Noetherian induction of [Stacks, Tag 01YI]: the criterion of [Stacks, Tag 01YH] at
 the range of the immersion consumes the modules coming from the integral closed subschemes
 strictly inside it, which are supplied by the inductive hypothesis. -/
-theorem pushforward_ideal_property_of_genericRankOne (X : Scheme.{u}) [IsNoetherian X]
+theorem pushforward_ideal_property_of_genericRankOne (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop)
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧
         (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
-    (hgeneric : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (hgeneric : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (ξ : X), IsGenericPoint ξ (Set.range i.base) →
-      ∃ G : X.Modules, G.IsCoherent ∧
+      ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
         SheafOfModules.supp G = Set.range i.base ∧
         Stacks.ClosedImmersion.StalkKilledByMaximalIdeal G ξ ∧
         (letI : Module (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) :=
@@ -136,13 +136,13 @@ theorem pushforward_ideal_property_of_genericRankOne (X : Scheme.{u}) [IsNoether
             (R := X.presheaf) G.val ξ
          Module.length (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) = 1) ∧
         P G) :
-    ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       H.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) := by
   classical
   let motive : Closeds X → Prop := fun C =>
-    ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z],
+    ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z],
       Set.range i.base = (C : Set X) →
       ∀ H : (SheafOfModules.unit Z.ringCatSheaf).Submodule,
         H.toSheafOfModules.IsQuasicoherent →
@@ -158,7 +158,7 @@ theorem pushforward_ideal_property_of_genericRankOne (X : Scheme.{u}) [IsNoether
       CoherentDevissageGlue.isGenericPoint_toImage_genericPoint i
     have hirr : IsIrreducible (Set.range i.base) := hxi ▸ isIrreducible_singleton.closure
     have hproper : ∀ (Z' : Scheme.{u}) (i' : Z' ⟶ X) [IsClosedImmersion i']
-        [IsIntegral Z'], Set.range i'.base ⊂ Set.range i.base →
+        [AlgebraicGeometry.IsIntegral Z'], Set.range i'.base ⊂ Set.range i.base →
         ∀ (I' : (SheafOfModules.unit Z'.ringCatSheaf).Submodule)
           [I'.toSheafOfModules.IsQuasicoherent],
           P ((Scheme.Modules.pushforward i').obj I'.toSheafOfModules) := by
@@ -183,11 +183,11 @@ for the zero module.** Apply condition (1) of [Stacks, Tag 01YI] to `0 → 𝒢 
 outer two terms are `𝒢` and whose third term is the zero module. -/
 theorem property_terminal_of_genericRankOne (X : Scheme.{u}) (P : X.Modules → Prop)
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧
         (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
-    {G : X.Modules} (hG : G.IsCoherent) (hP : P G) : P (⊤_ X.Modules) := by
+    {G : X.Modules} (hG : (Root.SheafOfModules.IsCoherent G)) (hP : P G) : P (⊤_ X.Modules) := by
   let T : X.Modules := ⊤_ X.Modules
   have hT : IsZero T := IsTerminal.isZero terminalIsTerminal
   let S : ShortComplex X.Modules := ShortComplex.mk (𝟙 G) (0 : G ⟶ T) (by simp [T])
@@ -214,16 +214,16 @@ identically false property satisfies the other two hypotheses. -/
 @[stacks 01YI "corrected: the source statement is false on the empty scheme, where condition (2)
 is vacuous and the identically false property satisfies both hypotheses, so `P` on the zero
 module is added"]
-theorem property_of_genericRankOne (X : Scheme.{u}) [IsNoetherian X]
+theorem property_of_genericRankOne (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (hzero : P (⊤_ X.Modules))
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧
         (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
-    (hgeneric : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (hgeneric : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (ξ : X), IsGenericPoint ξ (Set.range i.base) →
-      ∃ G : X.Modules, G.IsCoherent ∧
+      ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
         SheafOfModules.supp G = Set.range i.base ∧
         Stacks.ClosedImmersion.StalkKilledByMaximalIdeal G ξ ∧
         (letI : Module (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) :=
@@ -231,7 +231,7 @@ theorem property_of_genericRankOne (X : Scheme.{u}) [IsNoetherian X]
             (R := X.presheaf) G.val ξ
          Module.length (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) = 1) ∧
         P G) :
-    ∀ F : X.Modules, F.IsCoherent → P F := by
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F := by
   refine CoherentDevissage.property_of_isCoherent X P hzero
     (fun S hS h1 h2 h3 hp1 hp3 => (hexact S hS h1 h2 h3).2.1 ⟨hp1, hp3⟩) ?_
   intro Z i hi hZ H hH
@@ -250,17 +250,17 @@ satisfies conditions (1) and (2) and fails for the coherent zero module. -/
 @[stacks 01YI "corrected: the source statement is false on the empty scheme, where condition (2)
 is vacuous and the identically false property satisfies both hypotheses, so the existence of one
 integral closed subscheme is added"]
-theorem property_of_genericRankOne_of_exists_isIntegral (X : Scheme.{u}) [IsNoetherian X]
-    (hne : ∃ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i ∧ IsIntegral Z)
+theorem property_of_genericRankOne_of_exists_isIntegral (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    (hne : ∃ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i ∧ AlgebraicGeometry.IsIntegral Z)
     (P : X.Modules → Prop)
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧
         (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
-    (hgeneric : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (hgeneric : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (ξ : X), IsGenericPoint ξ (Set.range i.base) →
-      ∃ G : X.Modules, G.IsCoherent ∧
+      ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
         SheafOfModules.supp G = Set.range i.base ∧
         Stacks.ClosedImmersion.StalkKilledByMaximalIdeal G ξ ∧
         (letI : Module (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) :=
@@ -268,7 +268,7 @@ theorem property_of_genericRankOne_of_exists_isIntegral (X : Scheme.{u}) [IsNoet
             (R := X.presheaf) G.val ξ
          Module.length (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) = 1) ∧
         P G) :
-    ∀ F : X.Modules, F.IsCoherent → P F := by
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F := by
   obtain ⟨Z, i, hi, hZ⟩ := hne
   obtain ⟨G, hGc, -, -, -, hGP⟩ :=
     hgeneric Z i _ (CoherentDevissageGlue.isGenericPoint_toImage_genericPoint i)

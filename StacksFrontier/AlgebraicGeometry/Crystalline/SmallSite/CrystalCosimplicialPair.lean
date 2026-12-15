@@ -35,6 +35,7 @@ the coface `δ : ⦋0⦌ ⟶ ⦋1⦌, 0 ↦ 1`, which holds because `M(δ)` is t
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,10 +47,11 @@ attribute [local instance high]
 
 universe u
 
-open CategoryTheory AlgebraicGeometry Simplicial DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Simplicial _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp] (Fc : QuasiCoherentCrystal S)
@@ -83,7 +85,7 @@ theorem crystalCoprojectionBeta_of_tmul (b : ℕ)
     (m : (wholeSpaceCosimplicialModule hp Fc).carrier 0) :
     letI := (wholeSpaceDPAlgebra hp).coprojectionAlgebra S.p b
     crystalCoprojectionBeta hp Fc b
-        (AdicCompletion.of (pAdicIdeal (A := (wholeSpaceDPAlgebra hp).completedRing S.p b) S.p)
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := (wholeSpaceDPAlgebra hp).completedRing S.p b) S.p)
           ((wholeSpaceDPAlgebra hp).completedRing S.p b ⊗[
               (wholeSpaceDPAlgebra hp).completedRing S.p 0]
             (wholeSpaceCosimplicialModule hp Fc).carrier 0)
@@ -126,3 +128,4 @@ def crystalCosimplicialPair : CosimplicialCompletedPair.{u, u, u} (wholeSpaceDPA
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

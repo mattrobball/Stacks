@@ -40,9 +40,10 @@ cancel.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -52,7 +53,7 @@ namespace CategoryTheory.SimplicialSemiRepresentable
 
 open CategoryTheory.SimplicialSiteSituation
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- The comparison of the inverse image of the sheaf of rings `O_C` along restriction to the
@@ -143,3 +144,4 @@ def structurePullbackModulesRestrictionIso :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -414,7 +414,7 @@ Stacks 00L0. Then the minimal elements of the set `{𝔭ᵢ}` are exactly the mi
 `Supp(M)`, and each minimal `𝔭 ∈ Supp(M)` occurs among the `𝔭ᵢ` exactly
 `length_{R_𝔭} M_𝔭` times. -/
 @[stacks 00L7]
-public theorem setOf_minimal_range_eq_setOf_minimal_support_and_ncard_eq_length {R M : Type*}
+public theorem _root_.Stacks.Module.setOf_minimal_range_eq_setOf_minimal_support_and_ncard_eq_length {R M : Type*}
     [CommRing R] [AddCommGroup M] [Module R M] {n : ℕ} (N : Fin (n + 1) → Submodule R M)
     (p : Fin n → PrimeSpectrum R) (hle : ∀ i : Fin n, N i.castSucc ≤ N i.succ)
     (hquot : ∀ i : Fin n,

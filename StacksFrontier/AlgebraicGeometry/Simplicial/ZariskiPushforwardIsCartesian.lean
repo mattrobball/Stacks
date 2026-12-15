@@ -51,14 +51,16 @@ the source delimits.
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- **The direct image of a cartesian module is cartesian.** Let `f : V ⟶ U` be a cartesian
 morphism of simplicial schemes such that the face maps of `U` are flat and every component
@@ -68,17 +70,17 @@ Zariski site of `U`.
 
 These are the hypotheses of Stacks 07TJ, with quasi-coherence of `G` on the total site replaced
 by the right-hand side of Stacks 0D7M, which is what the source's proof uses. -/
-public theorem isCartesianModule_modulePushforward {V U : SimplicialObject Scheme.{u}}
+public theorem isCartesianModule_modulePushforward {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
     (f : V ⟶ U) (hf : NatTrans.Equifibered f)
-    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), Flat (U.δ j))
-    (hqc : ∀ k : SimplexCategoryᵒᵖ, QuasiCompact (f.app k))
-    (hqs : ∀ k : SimplexCategoryᵒᵖ, QuasiSeparated (f.app k))
+    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), AlgebraicGeometry.Flat (U.δ j))
+    (hqc : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiCompact (f.app k))
+    (hqs : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiSeparated (f.app k))
     (G : Modules V) (hG : IsCartesianModule V G)
     (hqcoh : ∀ k : SimplexCategoryᵒᵖ, ((componentModule V k).obj G).IsQuasicoherent) :
     IsCartesianModule U ((modulePushforward f).obj G) := by
   rw [isCartesianModule_iff_faces]
   intro k i
-  have hFlat : Flat (U.map (SimplexCategory.δ i).op) := hflat k i
+  have hFlat : AlgebraicGeometry.Flat (U.map (SimplexCategory.δ i).op) := hflat k i
   have := hqc (op (SimplexCategory.mk k))
   have := hqs (op (SimplexCategory.mk k))
   have := hqcoh (op (SimplexCategory.mk k))
@@ -87,3 +89,4 @@ public theorem isCartesianModule_modulePushforward {V U : SimplicialObject Schem
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

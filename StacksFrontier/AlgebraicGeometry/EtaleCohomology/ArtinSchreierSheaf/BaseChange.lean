@@ -82,7 +82,7 @@ public theorem specMap_ringMap_comp_coverHom :
 /-- **The equivariant morphism from the Artin–Schreier cover of `φ(g)` to the base change of that
 of `g`**, over `Spec A'`. -/
 public def coverBaseChangeHom :
-    cover k A' (φ g) ⟶ (finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom φ.toRingHom))).obj
+    cover k A' (φ g) ⟶ (AlgebraicGeometry.finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom φ.toRingHom))).obj
       (cover k A g) :=
   MorphismProperty.Over.homMk (pullback.lift (Spec.map (CommRingCat.ofHom (ringMap k g φ)))
     (coverHom k A' (φ g)) (specMap_ringMap_comp_coverHom k g φ)) (pullback.lift_snd _ _ _)
@@ -90,16 +90,16 @@ public def coverBaseChangeHom :
 public theorem coverTranslate_comp_coverBaseChangeHom (a : k) :
     coverTranslate k A' (φ g) a ≫ coverBaseChangeHom k g φ =
       coverBaseChangeHom k g φ ≫
-        (finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom φ.toRingHom))).map
+        (AlgebraicGeometry.finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom φ.toRingHom))).map
           (coverTranslate k A g a) := by
   ext : 1
   have hf := pullback.lift_fst (Spec.map (CommRingCat.ofHom (ringMap k g φ)))
     (coverHom k A' (φ g)) (specMap_ringMap_comp_coverHom k g φ)
   have hs := pullback.lift_snd (Spec.map (CommRingCat.ofHom (ringMap k g φ)))
     (coverHom k A' (φ g)) (specMap_ringMap_comp_coverHom k g φ)
-  have hb := finiteEtaleBaseChange_map_left_fst (Spec.map (CommRingCat.ofHom φ.toRingHom))
+  have hb := AlgebraicGeometry.finiteEtaleBaseChange_map_left_fst (Spec.map (CommRingCat.ofHom φ.toRingHom))
     (coverTranslate k A g a)
-  have hb' : ((finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom φ.toRingHom))).map
+  have hb' : ((AlgebraicGeometry.finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom φ.toRingHom))).map
       (coverTranslate k A g a)).left ≫
         pullback.snd (cover k A g).hom (Spec.map (CommRingCat.ofHom φ.toRingHom)) =
       pullback.snd (cover k A g).hom (Spec.map (CommRingCat.ofHom φ.toRingHom)) :=
@@ -121,18 +121,18 @@ public theorem coverTranslate_comp_coverBaseChangeHom (a : k) :
 /-- **The character of the Artin–Schreier cover of `φ(g)` is that of `g` composed with
 `π₁(Spec A') → π₁(Spec A)`.** -/
 public theorem torsorCover_character_map [ConnectedSpace (Spec (.of A))]
-    [ConnectedSpace (Spec (.of A'))] (y : GeometricPoint (Spec (.of A')))
-    (p₀ : (finiteEtaleFiberFunctor y).obj (cover k A' (φ g)))
-    (σ : EtaleFundamentalGroup (Spec (.of A')) y) :
+    [ConnectedSpace (Spec (.of A'))] (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k A' (φ g)))
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of A')) y) :
     (torsorCover k A' (φ g)).character y p₀ σ =
       (torsorCover k A g).character (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)))
-        (finiteEtaleFiberProjection (Spec.map (CommRingCat.ofHom φ.toRingHom)) y (cover k A g)
-          ((finiteEtaleFiberFunctor y).map (coverBaseChangeHom k g φ) p₀))
-        (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y σ) :=
-  (TorsorCover.character_eq_of_hom (T₁ := torsorCover k A' (φ g))
+        (AlgebraicGeometry.finiteEtaleFiberProjection (Spec.map (CommRingCat.ofHom φ.toRingHom)) y (cover k A g)
+          ((AlgebraicGeometry.finiteEtaleFiberFunctor y).map (coverBaseChangeHom k g φ) p₀))
+        (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom φ.toRingHom)) y σ) :=
+  (AlgebraicGeometry.TorsorCover.character_eq_of_hom (T₁ := torsorCover k A' (φ g))
     (T₂ := (torsorCover k A g).baseChange (Spec.map (CommRingCat.ofHom φ.toRingHom)))
     (coverBaseChangeHom k g φ) (coverTranslate_comp_coverBaseChangeHom k g φ) y p₀ σ).trans
-    (TorsorCover.baseChange_character (torsorCover k A g)
+    (AlgebraicGeometry.TorsorCover.baseChange_character (torsorCover k A g)
       (Spec.map (CommRingCat.ofHom φ.toRingHom)) y _ σ)
 
 end Stacks.ArtinSchreier

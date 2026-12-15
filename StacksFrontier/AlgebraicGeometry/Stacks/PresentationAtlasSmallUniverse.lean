@@ -45,16 +45,18 @@ and transports the two conclusions of Stacks 04X0 to it.
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 -- `AlgebraicGeometry.Stack.liftedObjectSpace` and `AlgebraicGeometry.Stack.liftedFibredCategory`
 -- agree definitionally but not reducibly.
@@ -64,7 +66,7 @@ attribute [local implicit_reducible] liftedObjectSpace liftedSpace liftedFibredC
 fibred in groupoids of Stacks 0458 attached to the sheaf of points of the object space, without
 the universe lift that `AlgebraicGeometry.Stack.liftedObjectSpace` performs. -/
 noncomputable abbrev objectStack (P : GroupoidPresentation B S hS 𝒳.val) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
   fibredCategory B S hS P.groupoid.objects.obj
 
 /-- **The atlas of a presentation, at the morphism universe of the stack.** The universe lift of
@@ -143,3 +145,4 @@ theorem isRelativelySurjective_atlasMap
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

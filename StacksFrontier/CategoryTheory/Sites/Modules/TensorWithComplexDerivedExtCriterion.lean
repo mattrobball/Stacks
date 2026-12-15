@@ -39,16 +39,18 @@ bijectivity of the localization functor on `Hom_{K(O)}(K[k], K)`.
 * [Stacks Project, Tag 09LZ](https://stacks.math.columbia.edu/tag/09LZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DifferentialGradedModule
+open _root_.CategoryTheory _root_.CategoryTheory.Limits DifferentialGradedModule
 
 universe u v w t s
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory
@@ -165,3 +167,4 @@ theorem tensorWithComplexDerived_bijective_map_regular_of_bijective
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

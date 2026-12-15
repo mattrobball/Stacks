@@ -56,13 +56,15 @@ forms of `StacksFrontier.AlgebraicGeometry.Quot.CurvesH01Inputs`.
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -126,10 +128,10 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_over_field_iff_of_betti
           z ⋙ ObjectProperty.ι (IsH01CurveFamily B hZ) = y) ↔
         IsH01CurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
     (∀ {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
       (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
       (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
       (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -150,3 +152,4 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_over_field_iff_of_betti
 end AlgebraicGeometry
 
 end
+end Stacks

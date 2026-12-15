@@ -31,11 +31,13 @@ There is one scheme universe; the index preorder lives in it, as
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.FiniteTypeApproximation.indexPreorder
   Scheme.FiniteTypeApproximation.indexNonempty Scheme.FiniteTypeApproximation.indexDirected
@@ -45,14 +47,14 @@ attribute [local instance] Scheme.FiniteTypeApproximation.indexPreorder
 schemes of finite type over the integers with affine transition morphisms.  Then that system
 extends to such a system approximating `S`, compatibly with `D` on `U`. -/
 theorem exists_finiteTypeApproximation {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ Scheme.{u})
-    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), IsAffineHom (D.map v)]
-    [∀ i, LocallyOfFiniteType (terminal.from (D.obj i))]
-    [∀ i, QuasiCompact (terminal.from (D.obj i))]
-    (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens)
-    [CompactSpace (U : Scheme.{u})]
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))]
+    [∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))]
+    (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens)
+    [CompactSpace (U : AlgebraicGeometry.Scheme.{u})]
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     Nonempty (Scheme.FiniteTypeApproximation D S U p) :=
   Scheme.FiniteTypeApproximation.nonempty_of_isLimit D S U p hp
 
@@ -62,15 +64,16 @@ so it is noncomputable; the construction is propositional throughout, every stag
 chosen from an existential statement. -/
 @[stacks 07RN]
 noncomputable def finiteTypeApproximationOfIsLimit {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ Scheme.{u})
-    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), IsAffineHom (D.map v)]
-    [∀ i, LocallyOfFiniteType (terminal.from (D.obj i))]
-    [∀ i, QuasiCompact (terminal.from (D.obj i))]
-    (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens)
-    [CompactSpace (U : Scheme.{u})]
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))]
+    [∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))]
+    (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens)
+    [CompactSpace (U : AlgebraicGeometry.Scheme.{u})]
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     Scheme.FiniteTypeApproximation D S U p :=
   (exists_finiteTypeApproximation D S U p hp).some
 
 end AlgebraicGeometry
+end Stacks

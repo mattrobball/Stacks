@@ -86,7 +86,7 @@ The cocycle characterization of the comparison is
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -189,10 +189,10 @@ degree on an injective object.  Acyclicity in the sense of Stacks 0157 then foll
 Stacks 015C part (2), sections over an open being left exact. -/
 theorem rightAcyclic_sections_toSheaf_obj_of_injective (U : Opens X.carrier)
     (M : SheafOfModules.{u} (structureSheafRing X)) (hM : Injective M) :
-    ((sheafSections (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}).obj
-        (op U)).rightAcyclic ((SheafOfModules.toSheaf (structureSheafRing X)).obj M) := by
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}).obj
+        (op U)) ((SheafOfModules.toSheaf (structureSheafRing X)).obj M)) := by
   have := hM
-  refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+  refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     ((sheafSections (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}).obj (op U))
     _).2 inferInstance).2 ?_
   intro i hi
@@ -228,15 +228,15 @@ pushforward. -/
 def sectionsAcyclic (Z : RingedSpace.{u, u}) :
     ObjectProperty (Sheaf (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}) :=
   fun F => ∀ U : Opens Z.carrier,
-    ((sheafSections (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}).obj
-      (op U)).rightAcyclic F
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}).obj
+      (op U)) F)
 
 /-- **An injective object is right acyclic for every additive functor.**  Right acyclicity is
 invertibility of the derived-functor unit at the complex `I[0]`, and that complex is a bounded
 below complex of injective objects, so it computes the right derived functor. -/
 theorem rightAcyclic_of_injective {A B : Type*} [Category* A] [Category* B] [Abelian A]
     [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B] (F : A ⥤ B) [F.Additive]
-    [EnoughInjectives A] (M : A) (hM : Injective M) : F.rightAcyclic M := by
+    [EnoughInjectives A] (M : A) (hM : Injective M) : (CategoryTheory.Functor.rightAcyclic F M) := by
   have : ∀ m : ℤ, Injective (((HomotopyCategory.Plus.singleFunctor A 0).obj M).obj.as.X m) := by
     intro m
     have := hM
@@ -325,11 +325,11 @@ theorem sectionsAcyclic_and_shortExact_map_abelianPushforward
         (Opens.grothendieckTopology Y.carrier)
         (Opens.grothendieckTopology X.carrier))).ShortExact := by
   have key : ∀ U : Opens X.carrier,
-      ((sheafSections (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}).obj
-            (op U)).rightAcyclic S.X₃ ∧
+      (CategoryTheory.Functor.rightAcyclic ((sheafSections (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}).obj
+            (op U)) S.X₃) ∧
         (S.map ((sheafSections (Opens.grothendieckTopology X.carrier)
           AddCommGrpCat.{u}).obj (op U))).ShortExact :=
-    fun U => (Functor.rightAcyclic_and_shortExact_map_of_shortExact _ S hS).2.1 (h₁ U) (h₂ U)
+    fun U => (CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact _ S hS).2.1 (h₁ U) (h₂ U)
   refine ⟨fun U => (key U).1, ?_⟩
   have hlex := (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono
     ((opensMap f).sheafPushforwardContinuous AddCommGrpCat.{u}
@@ -349,11 +349,11 @@ This is the acyclicity hypothesis of Stacks 015E and 015M for the pair
 `(SheafOfModules.toSheaf (structureSheafRing X), f_*)`. -/
 theorem rightAcyclic_abelianPushforward_toSheaf_obj_of_injective
     (M : SheafOfModules.{u} (structureSheafRing X)) (hM : Injective M) :
-    ((opensMap f).sheafPushforwardContinuous AddCommGrpCat.{u}
+    (CategoryTheory.Functor.rightAcyclic ((opensMap f).sheafPushforwardContinuous AddCommGrpCat.{u}
         (Opens.grothendieckTopology Y.carrier)
-        (Opens.grothendieckTopology X.carrier)).rightAcyclic
+        (Opens.grothendieckTopology X.carrier)))
       ((SheafOfModules.toSheaf (structureSheafRing X)).obj M) :=
-  Functor.le_rightAcyclic _ (sectionsAcyclic X) exists_mono_sectionsAcyclic
+  CategoryTheory.Functor.le_rightAcyclic _ (sectionsAcyclic X) exists_mono_sectionsAcyclic
     (fun S hS h₁ h₂ => sectionsAcyclic_and_shortExact_map_abelianPushforward f S hS h₁ h₂) _
     (fun U => rightAcyclic_sections_toSheaf_obj_of_injective U M hM)
 
@@ -400,7 +400,7 @@ noncomputable def derivedComposition :
 underlying abelian sheaf of an injective sheaf of modules is acyclic for the abelian
 pushforward, which is `rightAcyclic_abelianPushforward_toSheaf_obj_of_injective`. -/
 instance isIso_derivedComposition : IsIso (derivedComposition f) :=
-  (Functor.isIso_iff_rightAcyclic_obj_injective _ _ (derivedComposition f)
+  (CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective _ _ (derivedComposition f)
     (Functor.rightDerived_fac _ _ _ _ _)).2
     fun M hM => rightAcyclic_abelianPushforward_toSheaf_obj_of_injective f M hM
 
@@ -415,12 +415,12 @@ noncomputable def toSheafSingleFunctorIso :
           (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) 0 :=
   have : IsIso (SheafOfModules.toSheaf (structureSheafRing X)).rightDerivedFunctorPlusUnith :=
     Stacks.Cohomology.HigherDirectImage.isIso_rightDerivedFunctorPlusUnit _
-  Functor.isoWhiskerRight (Functor.singleFunctorPlusIsoCompQh 0)
+  Functor.isoWhiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0)
       (SheafOfModules.toSheaf (structureSheafRing X)).rightDerivedFunctorPlus ≪≫
     Functor.isoWhiskerLeft
       (HomotopyCategory.Plus.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0)
       (asIso (SheafOfModules.toSheaf (structureSheafRing X)).rightDerivedFunctorPlusUnith).symm ≪≫
-    Functor.mapSingleFunctorCompQhIso (SheafOfModules.toSheaf (structureSheafRing X))
+    CategoryTheory.Functor.mapSingleFunctorCompQhIso (SheafOfModules.toSheaf (structureSheafRing X))
 
 /-- **The forgetful functor commutes with deriving the abelian pushforward.**  This is the
 `Sheaf`-valued analogue of Tag 03FD, in the shape needed for part (2) of Tag 01F1: the right

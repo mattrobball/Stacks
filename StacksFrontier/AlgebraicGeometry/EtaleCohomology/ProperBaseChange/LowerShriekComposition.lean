@@ -76,13 +76,13 @@ compactifications (the objectwise content of [Stacks, Tag 0F7I]) and composes th
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.CompactificationOf
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -98,7 +98,7 @@ variable (Λ : Type r) [Ring Λ]
 
 section Independence
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} [QuasiCompact f] (j₁ j₂ : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} [QuasiCompact f] (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (h095T : ∀ ⦃S T : Scheme.{u}⦄ (p : S ⟶ T) [IsProper p],
       CohomologyCommutesWithBaseChange.{u, r} p)
   (K : DerivedCategory (EtaleModules.{u, r} Λ X)) (n : ℤ) [K.IsGE n]
@@ -149,21 +149,21 @@ end Stacks.EtaleCohomology
 
 namespace AlgebraicGeometry.CompactificationOf
 
-variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : CompactificationOf (Over.mk g))
-  (J : CompactificationOf (Over.mk (f ≫ jg.immersion)))
+variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk g))
+  (J : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)))
 
 /-- **The compactification of `f` cut out of a compactification of `X` over `Ȳ`.** For a
 compactification `i : Y ⟶ Ȳ` of `g` and a compactification `J : X ⟶ X̄` of `i ∘ f : X ⟶ Ȳ`, the
 inverse image `U = X̄ ×_Ȳ Y` of `Y` in `X̄`, proper over `Y`, with the open immersion
 `X ⟶ U`. -/
-abbrev overCompactificationRestrict : CompactificationOf (Over.mk f) :=
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationRestrict : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f) :=
   J.baseChange (show IsPullback (𝟙 X) f (f ≫ jg.immersion) jg.immersion from
     IsPullback.of_horiz_isIso_mono ⟨by simp⟩)
 
 /-- **The compactification of `g ∘ f` given by a compactification of `X` over `Ȳ`.** For a
 compactification `i : Y ⟶ Ȳ` of `g` and a compactification `J : X ⟶ X̄` of `i ∘ f`, the open
 immersion `J` itself, `X̄` being proper over `Z` through `X̄ ⟶ Ȳ ⟶ Z`. -/
-def overCompactificationComp : CompactificationOf (Over.mk (f ≫ g)) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationComp : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g)) :=
   ⟨StructuredArrow.mk (Y := Over.mk (J.toBase ≫ jg.toBase))
       (Over.homMk (U := Over.mk (f ≫ g)) (V := Over.mk (J.toBase ≫ jg.toBase)) J.immersion
         (by simp)),
@@ -172,64 +172,64 @@ def overCompactificationComp : CompactificationOf (Over.mk (f ≫ g)) :=
 
 /-- The ambient scheme of `overCompactificationComp jg J` is that of `J`. -/
 @[simp]
-lemma overCompactificationComp_space : (overCompactificationComp jg J).space = J.space := rfl
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationComp_space : (overCompactificationComp jg J).space = J.space := rfl
 
 /-- The open immersion of `overCompactificationComp jg J` is that of `J`. -/
 @[simp]
-lemma overCompactificationComp_immersion :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationComp_immersion :
     (overCompactificationComp jg J).immersion = J.immersion := rfl
 
 /-- The structure morphism of `overCompactificationComp jg J` is `X̄ ⟶ Ȳ ⟶ Z`. -/
 @[simp]
-lemma overCompactificationComp_toBase :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationComp_toBase :
     (overCompactificationComp jg J).toBase = J.toBase ≫ jg.toBase := rfl
 
 /-- The open immersion `U = X̄ ×_Ȳ Y ⟶ X̄` of the ambient scheme of the restricted
 compactification into `X̄`. -/
-def overCompactificationRestrictι : (overCompactificationRestrict jg J).space ⟶ J.space :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationRestrictι : (overCompactificationRestrict jg J).space ⟶ J.space :=
   pullback.fst J.toBase jg.immersion
 
 /-- The morphism `U = X̄ ×_Ȳ Y ⟶ X̄` is an open immersion. -/
-instance : IsOpenImmersion (overCompactificationRestrictι jg J) :=
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.instIsOpenImmersionOverCompactificationRestrictι : IsOpenImmersion (overCompactificationRestrictι jg J) :=
   inferInstanceAs (IsOpenImmersion (pullback.fst J.toBase jg.immersion))
 
 /-- The ambient scheme `U` of the restricted compactification is the inverse image of `Y` in
 `X̄`. -/
-theorem isPullback_overCompactificationRestrict :
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.isPullback_overCompactificationRestrict :
     IsPullback (overCompactificationRestrictι jg J) (overCompactificationRestrict jg J).toBase
       J.toBase jg.immersion :=
   IsPullback.of_hasPullback J.toBase jg.immersion
 
 /-- The open immersion of the restricted compactification followed by `U ⟶ X̄` is `J`. -/
 @[reassoc (attr := simp)]
-lemma overCompactificationRestrict_immersion_ι :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationRestrict_immersion_ι :
     (overCompactificationRestrict jg J).immersion ≫ overCompactificationRestrictι jg J =
       J.immersion :=
   (pullback.lift_fst _ _ _).trans (Category.id_comp _)
 
 section OfComp
 
-variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : CompactificationOf (Over.mk g))
-  (jgf : CompactificationOf (Over.mk (f ≫ g)))
+variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk g))
+  (jgf : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g)))
 
 /-- The morphism `(J_{g ∘ f}, i ∘ f) : X ⟶ X̄ ×_Z Ȳ` attached to a compactification
 `J_{g ∘ f} : X ⟶ X̄` of `g ∘ f` and a compactification `i : Y ⟶ Ȳ` of `g`. -/
-abbrev overCompactificationOfLift : X ⟶ pullback jgf.toBase jg.toBase :=
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationOfLift : X ⟶ pullback jgf.toBase jg.toBase :=
   pullback.lift jgf.immersion (f ≫ jg.immersion) (by
     rw [immersion_toBase_general, Category.assoc, immersion_toBase_general])
 
 variable [QuasiCompact jgf.immersion]
 
 /-- Over the interior of `X̄`, the scheme-theoretic image of `(J_{g ∘ f}, i ∘ f)` is `X`. -/
-theorem isPullback_overCompactificationOfLift :
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.isPullback_overCompactificationOfLift :
     IsPullback (overCompactificationOfLift jg jgf).toImage (𝟙 X)
       ((overCompactificationOfLift jg jgf).imageι ≫ pullback.fst jgf.toBase jg.toBase)
       jgf.immersion :=
-  isPullback_toImage_of_comp_eq_openImmersion _ _ _ (pullback.lift_fst _ _ _)
+  Stacks.AlgebraicGeometry.isPullback_toImage_of_comp_eq_openImmersion _ _ _ (pullback.lift_fst _ _ _)
 
 /-- The morphism from `X` to the scheme-theoretic image of `(J_{g ∘ f}, i ∘ f)` is an open
 immersion. -/
-instance isOpenImmersion_overCompactificationOfLift_toImage :
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.isOpenImmersion_overCompactificationOfLift_toImage :
     IsOpenImmersion (overCompactificationOfLift jg jgf).toImage :=
   MorphismProperty.of_isPullback (P := @IsOpenImmersion)
     (isPullback_overCompactificationOfLift jg jgf).flip inferInstance
@@ -240,7 +240,7 @@ compactification `J_{g ∘ f} : X ⟶ X̄` of `g ∘ f`, the open immersion of `
 scheme-theoretic image `X̄'` of `(J_{g ∘ f}, i ∘ f) : X ⟶ X̄ ×_Z Ȳ`, which is closed in
 `X̄ ×_Z Ȳ` and hence proper over `Ȳ`. With it the composition isomorphism of Tag 0F7J needs no
 appeal to Nagata's theorem (Tag 0F41). -/
-def overCompactificationOf : CompactificationOf (Over.mk (f ≫ jg.immersion)) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationOf : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)) :=
   ⟨StructuredArrow.mk (Y := Over.mk ((overCompactificationOfLift jg jgf).imageι ≫
       pullback.snd jgf.toBase jg.toBase))
       (Over.homMk (U := Over.mk (f ≫ jg.immersion))
@@ -255,20 +255,20 @@ def overCompactificationOf : CompactificationOf (Over.mk (f ≫ jg.immersion)) :
 /-- The open immersion of `overCompactificationOf jg jgf` is the morphism from `X` to the
 scheme-theoretic image `X̄'` of `(J_{g ∘ f}, i ∘ f)`. -/
 @[simp]
-lemma overCompactificationOf_immersion :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationOf_immersion :
     (overCompactificationOf jg jgf).immersion = (overCompactificationOfLift jg jgf).toImage :=
   rfl
 
 /-- The structure morphism of `overCompactificationOf jg jgf` is `X̄' ⟶ X̄ ×_Z Ȳ ⟶ Ȳ`. -/
 @[simp]
-lemma overCompactificationOf_toBase :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationOf_toBase :
     (overCompactificationOf jg jgf).toBase =
       (overCompactificationOfLift jg jgf).imageι ≫ pullback.snd jgf.toBase jg.toBase :=
   rfl
 
 /-- The morphism from the compactification of `g ∘ f` given by `overCompactificationOf` to the
 compactification `J_{g ∘ f}` it was built from: the projection `X̄' ⟶ X̄`. -/
-def overCompactificationOfHom :
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationOfHom :
     overCompactificationComp jg (overCompactificationOf jg jgf) ⟶ jgf :=
   ObjectProperty.homMk (StructuredArrow.homMk
     (Over.homMk ((overCompactificationOfLift jg jgf).imageι ≫ pullback.fst jgf.toBase jg.toBase)
@@ -287,13 +287,13 @@ def overCompactificationOfHom :
 /-- The underlying morphism of `overCompactificationOfHom jg jgf` is the projection
 `X̄' ⟶ X̄ ×_Z Ȳ ⟶ X̄`. -/
 @[simp]
-lemma overCompactificationOfHom_map :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.overCompactificationOfHom_map :
     Hom.map (overCompactificationOfHom jg jgf) =
       (overCompactificationOfLift jg jgf).imageι ≫ pullback.fst jgf.toBase jg.toBase :=
   rfl
 
 /-- `X` is cartesian along the morphism `overCompactificationOfHom`. -/
-theorem isPullback_overCompactificationOfHom :
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.isPullback_overCompactificationOfHom :
     IsPullback (overCompactificationComp jg (overCompactificationOf jg jgf)).immersion (𝟙 X)
       (Hom.map (overCompactificationOfHom jg jgf)) jgf.immersion :=
   isPullback_overCompactificationOfLift jg jgf
@@ -363,7 +363,7 @@ theorem conjugateEquiv_etaleModuleDerivedExtensionByZeroUnboundedCompIso_hom {U 
         (etaleModuleDerivedExtensionByZeroUnboundedAdj.{u, r} Λ (a ≫ b))
         (etaleModuleDerivedExtensionByZeroUnboundedCompIso.{u, r} Λ a b).hom =
       (etaleModuleDerivedInverseImageCompIsoUnconditional.{u, r} Λ a b).inv := by
-  have h := leftAdjointUniq_eq_conjugateEquiv_symm_id
+  have h := CategoryTheory.leftAdjointUniq_eq_conjugateEquiv_symm_id
     (((etaleModuleDerivedExtensionByZeroUnboundedAdj.{u, r} Λ a).comp
       (etaleModuleDerivedExtensionByZeroUnboundedAdj.{u, r} Λ b)).ofNatIsoRight
         (etaleModuleDerivedInverseImageCompIsoUnconditional.{u, r} Λ a b).symm)
@@ -387,8 +387,8 @@ end ExtensionByZero
 
 section Composition
 
-variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : CompactificationOf (Over.mk g))
-  (J : CompactificationOf (Over.mk (f ≫ jg.immersion)))
+variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
+  (J : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)))
 
 /-- The rebracketing `Rg_! ∘ Rf_! ≅ Rj_! ⋙ ((Rf'_* ⋙ Ri_!) ⋙ Rḡ_*)` of the source of the map of
 Tag 0F7J. -/
@@ -458,7 +458,7 @@ theorem isIso_derivedLowerShriekUnboundedCompMap_app
     IsIso ((derivedLowerShriekUnboundedCompMap.{u, r} Λ jg J).app K) := by
   have hGE : ((etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ
       (overCompactificationRestrict jg J).immersion).obj K).IsGE n := by
-    have := Functor.isGE_obj_mapDerivedCategory
+    have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory
       (etaleModuleExtensionByZero.{u, r} Λ (overCompactificationRestrict jg J).immersion) K n
       inferInstance
     exact DerivedCategory.TStructure.t.isGE_of_iso
@@ -492,7 +492,7 @@ Tag 0F7I. The compactification `J` is
 def derivedLowerShriekUnboundedCompIsoUniv [QuasiCompact f] [QuasiCompact g]
     (h095T : ∀ ⦃S T : Scheme.{u}⦄ (p : S ⟶ T) [IsProper p],
       CohomologyCommutesWithBaseChange.{u, r} p)
-    (jf : CompactificationOf (Over.mk f)) (jgf : CompactificationOf (Over.mk (f ≫ g)))
+    (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (jgf : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g)))
     (K : DerivedCategory (EtaleModules.{u, r} Λ X)) (n : ℤ) [K.IsGE n]
     (hK : Stacks.Torsion.torsionCohomologyProperty.{max (u + 1) r} X.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, r} Λ X).obj K)) :
@@ -519,7 +519,7 @@ section Thickening
 equivalence: base change along `i` exhibits the small étale site of `X'` as a dense subsite of that
 of `X` (Tag 03SI part (1)). -/
 theorem isEquivalence_etaleModuleDirectImage_of_universalHomeomorphism {X X' : Scheme.{u}}
-    (i : X ⟶ X') [UniversalHomeomorphism i] :
+    (i : X ⟶ X') [AlgebraicGeometry.UniversalHomeomorphism i] :
     (etaleModuleDirectImage.{u, r} Λ i).IsEquivalence :=
   have := isDenseSubsite_of_universalHomeomorphism i
   have : HasLimitsOfSize.{u, u + 1} (ModuleCat.{max (u + 1) r} Λ) :=
@@ -529,7 +529,7 @@ theorem isEquivalence_etaleModuleDirectImage_of_universalHomeomorphism {X X' : S
 /-- Along a universal homeomorphism `i : X ⟶ X'` the unit `F ⟶ i_* i⁻¹ F` of the adjunction
 `i⁻¹ ⊣ i_*` on sheaves of `Λ`-modules is an isomorphism. -/
 theorem isIso_etaleModuleInverseImageAdj_unit_of_universalHomeomorphism {X X' : Scheme.{u}}
-    (i : X ⟶ X') [UniversalHomeomorphism i] :
+    (i : X ⟶ X') [AlgebraicGeometry.UniversalHomeomorphism i] :
     IsIso (etaleModuleInverseImageAdj.{u, r} Λ i).unit :=
   have := isEquivalence_etaleModuleDirectImage_of_universalHomeomorphism.{u, r} Λ i
   have := (etaleModuleInverseImageAdj.{u, r} Λ i).isEquivalence_left_of_isEquivalence_right
@@ -550,10 +550,10 @@ def etaleModuleDerivedInverseImageDirectImageIsoOfThickening {X X' : Scheme.{u}}
   (DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _).symm ≪≫
     DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
       (asIso (etaleModuleInverseImageAdj.{u, r} Λ i).unit).symm ≪≫
-    Functor.mapDerivedCategoryId _
+    CategoryTheory.Functor.mapDerivedCategoryId _
 
 variable {X X' Y : Scheme.{u}} {f' : X' ⟶ Y} [QuasiCompact f']
-  (j' : CompactificationOf (Over.mk f')) (i : X ⟶ X') [IsClosedImmersion i]
+  (j' : AlgebraicGeometry.CompactificationOf (Over.mk f')) (i : X ⟶ X') [IsClosedImmersion i]
   (hi : Function.Surjective i.base)
 
 /-- **Stacks Project, Tag 0GKQ.** Let `f' : X' ⟶ Y` be a separated morphism of finite type of
@@ -587,14 +587,14 @@ followed by `derivedLowerShriekUnboundedThickeningIso`. -/
 def derivedLowerShriekUnboundedThickeningIsoOfCompactification
     (h095T : ∀ ⦃S T : Scheme.{u}⦄ (p : S ⟶ T) [IsProper p],
       CohomologyCommutesWithBaseChange.{u, r} p)
-    (jf : CompactificationOf (Over.mk (i ≫ f')))
+    (jf : AlgebraicGeometry.CompactificationOf (Over.mk (i ≫ f')))
     (K' : DerivedCategory (EtaleModules.{u, r} Λ X')) (n : ℤ) [K'.IsGE n]
     (hK' : Stacks.Torsion.torsionCohomologyProperty.{max (u + 1) r} X'.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, r} Λ X').obj K')) :
     (derivedLowerShriekUnbounded.{u, r} (i ≫ f') jf Λ).obj
         ((etaleModuleDerivedInverseImageGeneral.{u, r} Λ i).obj K') ≅
       (derivedLowerShriekUnbounded.{u, r} f' j' Λ).obj K' :=
-  haveI := Functor.isGE_obj_mapDerivedCategory (etaleModuleInverseImage.{u, r} Λ i) K' n
+  haveI := CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleModuleInverseImage.{u, r} Λ i) K' n
     inferInstance
   derivedLowerShriekUnboundedCompactificationIsoUnconditional.{u, r} Λ jf (j'.restrictClosed i)
       h095T ((etaleModuleDerivedInverseImageGeneral.{u, r} Λ i).obj K') n
@@ -608,7 +608,7 @@ end Thickening
 section GeometricFibre
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (y : GeometricPoint Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (y : AlgebraicGeometry.GeometricPoint Y)
 
 /-- **[Stacks, Tag 0GK0] for the derived lower shriek, granted the proper base change theorem.**
 Let `f : X ⟶ Y` be a separated morphism of finite type with a compactification `j`, and let

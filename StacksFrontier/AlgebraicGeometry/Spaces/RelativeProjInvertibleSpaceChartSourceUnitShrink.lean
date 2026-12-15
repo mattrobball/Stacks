@@ -43,9 +43,10 @@ the instance with the bridge times out.
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -54,6 +55,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 section Bridge
 
@@ -63,7 +65,7 @@ For a morphism `a : T ⟶ Y` of algebraic spaces with `T` represented, a morphis
 modules on the scheme of `F` and an identification `σ : a^*M ≅ (c^*N)^a`, the square
 `(U_a⁻¹ ≫ a^*x) ≫ σ = (U_c⁻¹ ≫ c^*u)^a` (Stacks 03LU, Stacks 03DX (2)) over the site `B₁` gives
 the same square over a site `B₂ = B₁`, for heterogeneously equal leaves. -/
-theorem unitChartSquare_of_heq {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂) {S₁ S₂ : Scheme.{u}}
+theorem unitChartSquare_of_heq {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂) {S₁ S₂ : AlgebraicGeometry.Scheme.{u}}
     (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {T₁ F₁ : BigFppfOver B₁ S₁ hS₁} {Y₁ : AlgebraicSpaces B₁ S₁ hS₁}
     {a₁ : (⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B₁ S₁ hS₁ T₁⟩ : AlgebraicSpaces B₁ S₁ hS₁) ⟶ Y₁}
@@ -209,3 +211,4 @@ theorem modulePullback_map_thetaSourceUnit_chartMap_of_squares
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

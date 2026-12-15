@@ -424,7 +424,7 @@ variable {K : Type u} [Field K] [IsAlgClosed K]
 /-- **`#H⁰(X, ℤ/m) = m`** on an integral scheme over an algebraically closed field in which `m`
 is invertible: every class is a constant class. -/
 theorem natCard_sheafH_zero_etaleConstantSheaf_zmod {X : Scheme.{u}} (gX : X ⟶ Spec (.of K))
-    [IsIntegral X] {m : ℕ} (hm : IsUnit (m : K)) :
+    [AlgebraicGeometry.IsIntegral X] {m : ℕ} (hm : IsUnit (m : K)) :
     Nat.card (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} X (ZMod m)) 0) = m := by
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hm
   have hm0 := ne_zero_of_isUnit_natCast hm
@@ -434,12 +434,12 @@ theorem natCard_sheafH_zero_etaleConstantSheaf_zmod {X : Scheme.{u}} (gX : X ⟶
 /-- **`#H¹(X, ℤ/m) = m^{2g}`** for a smooth proper curve of genus `g` over an algebraically
 closed field in which `m` is invertible: `ℤ/m ≅ μ_m` and `H¹(X, μ_m) = Pic(X)[m]`. -/
 theorem natCard_sheafH_one_etaleConstantSheaf_zmod_of_isProper {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of K)) [IsCurve K f] [Smooth f] [IsProper f] {m : ℕ} (hm : IsUnit (m : K)) :
-    Nat.card (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} X (ZMod m)) 1) = m ^ (2 * genus f) := by
+    (f : X ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K f] [Smooth f] [IsProper f] {m : ℕ} (hm : IsUnit (m : K)) :
+    Nat.card (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} X (ZMod m)) 1) = m ^ (2 * AlgebraicGeometry.genus f) := by
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hm
   have hm0 := ne_zero_of_isUnit_natCast hm
-  have : IsProjectiveVariety K f := (isProjectiveVariety_iff_isProjectiveMorphism K f).2
-    (isProjectiveMorphism_of_isProper_of_isCurve K f)
+  have : AlgebraicGeometry.IsProjectiveVariety K f := (AlgebraicGeometry.isProjectiveVariety_iff_isProjectiveMorphism K f).2
+    (AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve K f)
   rw [Nat.card_congr (sheafHRootsOfUnityConstantAddEquiv f hζ hm0 1).toEquiv,
     Nat.card_congr (Stacks.Kummer.h1RootsOfUnityAddEquivPicardTorsion_of_isCurve.{u + 1, 0, u}
       X m hm0 (Stacks.Kummer.isUnit_natCast_globalSections X m f hm) f hm).toEquiv]
@@ -447,7 +447,7 @@ theorem natCard_sheafH_one_etaleConstantSheaf_zmod_of_isProper {X : Scheme.{u}}
 
 /-- On a finite reduced scheme the `m`-th roots of unity of the global functions are finite and
 number at most `m^{#Z}`: a global function is determined by its values in the residue fields. -/
-theorem finite_rootsOfUnity_and_natCard_le_pow_natCard (Z : Scheme.{u}) [IsReduced Z] [Finite Z]
+theorem finite_rootsOfUnity_and_natCard_le_pow_natCard (Z : Scheme.{u}) [AlgebraicGeometry.IsReduced Z] [Finite Z]
     (m : ℕ) [NeZero m] :
     Finite (rootsOfUnity m Γ(Z, ⊤)) ∧ Nat.card (rootsOfUnity m Γ(Z, ⊤)) ≤ m ^ Nat.card Z := by
   classical
@@ -477,7 +477,7 @@ theorem finite_rootsOfUnity_and_natCard_le_pow_natCard (Z : Scheme.{u}) [IsReduc
 /-- **`#H⁰(Z, ℤ/m) ≤ m^{#Z}`** on a finite reduced scheme over an algebraically closed field in
 which `m` is invertible: through `ℤ/m ≅ μ_m`, a class is an `m`-th root of unity in `Γ(Z, 𝒪_Z)`. -/
 theorem natCard_sheafH_zero_etaleConstantSheaf_zmod_le_of_finite {Z : Scheme.{u}}
-    (gZ : Z ⟶ Spec (.of K)) [IsReduced Z] [Finite Z] {m : ℕ} (hm : IsUnit (m : K)) :
+    (gZ : Z ⟶ Spec (.of K)) [AlgebraicGeometry.IsReduced Z] [Finite Z] {m : ℕ} (hm : IsUnit (m : K)) :
     Nat.card (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} Z (ZMod m)) 0) ≤ m ^ Nat.card Z := by
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hm
   have hm0 := ne_zero_of_isUnit_natCast hm
@@ -489,7 +489,7 @@ theorem natCard_sheafH_zero_etaleConstantSheaf_zmod_le_of_finite {Z : Scheme.{u}
 /-- `H⁰(Z, ℤ/m)` is finite on a finite reduced scheme over an algebraically closed field in which
 `m` is invertible. -/
 theorem finite_sheafH_zero_etaleConstantSheaf_zmod_of_finite {Z : Scheme.{u}}
-    (gZ : Z ⟶ Spec (.of K)) [IsReduced Z] [Finite Z] {m : ℕ} (hm : IsUnit (m : K)) :
+    (gZ : Z ⟶ Spec (.of K)) [AlgebraicGeometry.IsReduced Z] [Finite Z] {m : ℕ} (hm : IsUnit (m : K)) :
     Finite (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} Z (ZMod m)) 0) := by
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hm
   have hm0 := ne_zero_of_isUnit_natCast hm
@@ -575,8 +575,8 @@ end KummerCount
 section Boundary
 
 variable {K : Type u} [Field K] {D Db : Scheme.{u}}
-  (q : D ⟶ Spec (.of K)) [IsCurve K q] (qb : Db ⟶ Spec (.of K)) [IsCurve K qb]
-  (jD : D ⟶ Db) [IsOpenImmersion jD] [IsIntegral D] [IsIntegral Db]
+  (q : D ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K q] (qb : Db ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K qb]
+  (jD : D ⟶ Db) [IsOpenImmersion jD] [AlgebraicGeometry.IsIntegral D] [AlgebraicGeometry.IsIntegral Db]
 
 /-- The divisors on `Db` supported on the closed points outside `D`. -/
 abbrev boundaryDivisors : AddSubgroup (closedPoints Db →₀ ℤ) :=
@@ -750,7 +750,7 @@ theorem coe_unitBoundaryDivisor (a : Additive (Γ(D, ⊤))ˣ) :
 
 /-- **The principal boundary divisors are the divisors of the units on `D`** (algebraic
 Hartogs on the normal curve `D`). -/
-theorem boundaryClassMap_eq_zero_iff [IsNormal D] (x : boundaryDivisors q qb jD) :
+theorem boundaryClassMap_eq_zero_iff [AlgebraicGeometry.IsNormal D] (x : boundaryDivisors q qb jD) :
     boundaryClassMap q qb jD x = 0 ↔ x ∈ (unitBoundaryDivisor q qb jD).range := by
   constructor
   · intro hx
@@ -822,8 +822,8 @@ section LowerBound
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {D Db : Scheme.{u}}
-  (q : D ⟶ Spec (.of K)) [IsCurve K q] [Smooth q]
-  (qb : Db ⟶ Spec (.of K)) [IsCurve K qb] [Smooth qb]
+  (q : D ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K q] [Smooth q]
+  (qb : Db ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K qb] [Smooth qb]
   (jD : D ⟶ Db) [IsOpenImmersion jD]
 
 include q qb in
@@ -833,7 +833,7 @@ theorem finite_compl_range_of_isCurve : ((Set.range jD.base)ᶜ).Finite := by
   obtain ⟨_, _, _, _⟩ :=
     isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve qb
   refine Stacks.Topology.Dimension.finite_of_isClosed_of_ne_univ
-    (IsCurve.topologicalKrullDim_eq_one (k := K) (f := qb)).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := qb)).le
     jD.isOpenEmbedding.isOpen_range.isClosed_compl fun h => ?_
   obtain ⟨x⟩ : Nonempty D := inferInstance
   exact Set.eq_univ_iff_forall.1 h (jD.base x) ⟨x, rfl⟩
@@ -858,7 +858,7 @@ theorem exists_nsmul_eq_of_dvd_curveClassGroupDegree {n : ℕ} (hn : IsUnit (n :
     (p : closedPoints Db) (c : curveClassGroup qb) (hc : (n : ℤ) ∣ curveClassGroupDegree qb c) :
     ∃ b : curveClassGroup qb, c = n • b := by
   have hdim : topologicalKrullDim Db ≤ 1 :=
-    (IsCurve.topologicalKrullDim_eq_one (k := K) (f := qb)).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := qb)).le
   obtain ⟨k, hk⟩ := hc
   set P : curveClassGroup qb :=
     (QuotientAddGroup.mk (Finsupp.single p (1 : ℤ)) : curveClassGroup qb)
@@ -867,7 +867,7 @@ theorem exists_nsmul_eq_of_dvd_curveClassGroupDegree {n : ℕ} (hn : IsUnit (n :
   have h0 : c - ((n : ℤ) * k) • P ∈ (curveClassGroupDegree qb).ker := by
     rw [AddMonoidHom.mem_ker, map_sub, map_zsmul, hP, hk, smul_eq_mul, mul_one, sub_self]
   set e := curveClassGroupDegreeZeroAddEquiv qb hdim
-  obtain ⟨y, hy⟩ := exists_nsmul_eq_of_mem_picardDegreeZero qb hdim hn (e ⟨_, h0⟩)
+  obtain ⟨y, hy⟩ := AlgebraicGeometry.exists_nsmul_eq_of_mem_picardDegreeZero qb hdim hn (e ⟨_, h0⟩)
   have hy' : n • e.symm y = ⟨_, h0⟩ := by
     rw [← map_nsmul, hy, AddEquiv.symm_apply_apply]
   have hx : n • (e.symm y : curveClassGroup qb) = c - ((n : ℤ) * k) • P := by
@@ -886,7 +886,7 @@ of `D` being the principal boundary divisors, and `#Cl(Db)[n] = n^{2g}`, the con
 `[Q : ψ⁻¹(n Cl(Db))]` being at most `n` (degrees modulo `n`, `Pic⁰(Db)` being `n`-divisible). -/
 theorem pow_le_natCard_sheafH_one_etaleConstantSheaf_zmod_of_isOpenImmersion {n : ℕ}
     (hn : IsUnit (n : K)) :
-    n ^ (2 * genus qb + (Nat.card (BoundaryPoints jD) - 1)) ≤
+    n ^ (2 * AlgebraicGeometry.genus qb + (Nat.card (BoundaryPoints jD) - 1)) ≤
       Nat.card (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} D (ZMod n)) 1) := by
   classical
   have hn0 := ne_zero_of_isUnit_natCast hn
@@ -901,7 +901,7 @@ theorem pow_le_natCard_sheafH_one_etaleConstantSheaf_zmod_of_isOpenImmersion {n 
   set ψ := boundaryClassMap q qb jD
   set S := (nsmulAddMonoidHom n : closedPointClassGroup Db →+ _).range.comap ψ
   have hA : Nat.card (AddSubgroup.torsionBy (closedPointClassGroup Db) (n : ℤ)) =
-      n ^ (2 * genus qb) := by
+      n ^ (2 * AlgebraicGeometry.genus qb) := by
     refine (natCard_torsionBy_congr (curveClassGroupAddEquivSchemePicard qb) n).trans ?_
     refine (natCard_torsionBy_congr
       (Stacks.GluePicard.picardModelAddEquiv Db.toRingedSpace) n).symm.trans ?_
@@ -969,8 +969,8 @@ theorem pow_le_natCard_sheafH_one_etaleConstantSheaf_zmod_of_isOpenImmersion {n 
     rw [hidx.2.2 inferInstance, hr, pow_zero, mul_one, mul_one] at hcone
     rwa [hr, Nat.zero_sub, add_zero]
   · refine Nat.le_of_mul_le_mul_right ?_ (Nat.pos_of_ne_zero hn0)
-    calc n ^ (2 * genus qb + (Nat.card (BoundaryPoints jD) - 1)) * n
-        = n ^ (2 * genus qb) * n ^ Nat.card (BoundaryPoints jD) := by
+    calc n ^ (2 * AlgebraicGeometry.genus qb + (Nat.card (BoundaryPoints jD) - 1)) * n
+        = n ^ (2 * AlgebraicGeometry.genus qb) * n ^ Nat.card (BoundaryPoints jD) := by
           rw [← pow_succ, ← pow_add]
           congr 1
           omega
@@ -996,7 +996,7 @@ variable (Λ : Type) [Ring Λ] (E : ModuleCat.{u + 1} Λ) [Finite E]
 /-- **`Hⁱ(Y, E_Y)` computed in sheaves of `Λ`-modules is `Hⁱ(Y, E_Y)` of abelian sheaves**, `E`
 being replaced by a small copy. -/
 def constantModuleCohomologyAddEquivSheafH (Y : Scheme.{u}) (i : ℕ) :
-    ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj
         ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E) ≃+
       Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} Y (Shrink.{0} E)) i :=
   (etaleModuleCohomologyAddEquivSheafH Y _ i).trans
@@ -1016,7 +1016,7 @@ include hΛ in
 theorem natCard_rightDerivedPlus_constantSheaf_eq_pow (Y : Scheme.{u}) (i k : ℕ)
     (h : ∀ m : ℕ, IsUnit (m : K) →
       Nat.card (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} Y (ZMod m)) i) = m ^ k) :
-    Nat.card (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj
+    Nat.card (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj
       ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) = Nat.card E ^ k := by
   have := Fintype.ofFinite Λ
   rw [Nat.card_congr (constantModuleCohomologyAddEquivSheafH Λ E Y i).toEquiv,
@@ -1029,7 +1029,7 @@ include hΛ in
 theorem natCard_rightDerivedPlus_constantSheaf_le_pow (Y : Scheme.{u}) (i k : ℕ)
     (h : ∀ m : ℕ, IsUnit (m : K) →
       Nat.card (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} Y (ZMod m)) i) ≤ m ^ k) :
-    Nat.card (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj
+    Nat.card (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj
       ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) ≤ Nat.card E ^ k := by
   have := Fintype.ofFinite Λ
   rw [Nat.card_congr (constantModuleCohomologyAddEquivSheafH Λ E Y i).toEquiv,
@@ -1043,7 +1043,7 @@ include hΛ in
 theorem pow_le_natCard_rightDerivedPlus_constantSheaf (Y : Scheme.{u}) (i k : ℕ)
     (h : ∀ m : ℕ, IsUnit (m : K) →
       m ^ k ≤ Nat.card (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} Y (ZMod m)) i)) :
-    Nat.card E ^ k ≤ Nat.card (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj
+    Nat.card E ^ k ≤ Nat.card (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj
       ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) := by
   have := Fintype.ofFinite Λ
   rw [Nat.card_congr (constantModuleCohomologyAddEquivSheafH Λ E Y i).toEquiv,
@@ -1057,7 +1057,7 @@ include hΛ in
 theorem finite_rightDerivedPlus_constantSheaf (Y : Scheme.{u}) (i : ℕ)
     (h : ∀ m : ℕ, IsUnit (m : K) →
       Finite (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} Y (ZMod m)) i)) :
-    Finite (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj
+    Finite (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj
       ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) := by
   have := Fintype.ofFinite Λ
   have := finite_sheafH_etaleConstantSheaf_of_zmod Y i (Fintype.card Λ)
@@ -1080,8 +1080,8 @@ def moduleCatUliftFunctorZeroIso (Λ : Type) [Ring Λ] :
     (fun _ => by ext; rfl)
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {D Db : Scheme.{u}}
-  (q : D ⟶ Spec (.of K)) [IsCurve K q] [Smooth q]
-  (qb : Db ⟶ Spec (.of K)) [IsCurve K qb] [Smooth qb] [IsProper qb]
+  (q : D ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K q] [Smooth q]
+  (qb : Db ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K qb] [Smooth qb] [IsProper qb]
   (jD : D ⟶ Db) [IsOpenImmersion jD]
   (Λ : Type) [Ring Λ] [Finite Λ] (E : ModuleCat.{u + 1} Λ) [Finite E]
 
@@ -1105,13 +1105,13 @@ include q qb in
 omit [IsAlgClosed K] [Smooth q] [Smooth qb] in
 /-- **`H⁰(Db, j_!(E_D)) = 0`** when `D` misses a point of `Db`. -/
 theorem subsingleton_rightDerivedPlus_zero_extensionByZero [Nonempty (BoundaryPoints jD)] :
-    Subsingleton (((etaleModuleGlobalSections.{u, 0} Λ Db).rightDerivedPlus ((0 : ℕ) : ℤ)).obj
+    Subsingleton (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Db) ((0 : ℕ) : ℤ))).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ jD).obj
         ((constantSheaf D.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) := by
   set H := (constantSheaf D.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E
   have := small_pair.{u} D Db
-  let B := BigEtaleSite.ofSet {D, Db}
-  have hD : B.Contains D := BigEtaleSite.contains_ofSet _ (by simp)
+  let B := AlgebraicGeometry.BigEtaleSite.ofSet {D, Db}
+  have hD : B.Contains D := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
   have : ConnectedSpace D :=
     { toPreconnectedSpace :=
         ⟨IsPreirreducible.isPreconnected (IrreducibleSpace.isIrreducible_univ D).2⟩
@@ -1140,13 +1140,13 @@ open in a smooth proper curve `Db` of genus `g` with `r` points at infinity, and
 `#H¹(Db, E) = #E^{2g}`, and `H⁰(Db, j_!(E_D)) = 0` when `r ≥ 1`. -/
 theorem finite_and_natCard_rightDerivedPlus_one_extensionByZero_le
     (hΛ : IsUnit (Nat.card Λ : K)) :
-    Finite (((etaleModuleGlobalSections.{u, 0} Λ Db).rightDerivedPlus ((1 : ℕ) : ℤ)).obj
+    Finite (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Db) ((1 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jD).obj
           ((constantSheaf D.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) ∧
-      Nat.card (((etaleModuleGlobalSections.{u, 0} Λ Db).rightDerivedPlus ((1 : ℕ) : ℤ)).obj
+      Nat.card (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Db) ((1 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jD).obj
           ((constantSheaf D.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) ≤
-        Nat.card E ^ (2 * genus qb + (Nat.card (BoundaryPoints jD) - 1)) := by
+        Nat.card E ^ (2 * AlgebraicGeometry.genus qb + (Nat.card (BoundaryPoints jD) - 1)) := by
   obtain ⟨_, _, _, _⟩ :=
     isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve qb
   have := finite_boundaryPoints q qb jD
@@ -1167,7 +1167,7 @@ theorem finite_and_natCard_rightDerivedPlus_one_extensionByZero_le
     (etaleModuleExtensionByZero.{u, 0} Λ jD).mapIso
       (((etaleModuleInverseImageConstantIso.{u, 0} Λ jD).app E).symm ≪≫
         (etaleModuleInverseImageRestrictionIso.{u, 0} Λ jD).app F)
-  have hdim1 := IsCurve.topologicalKrullDim_eq_one (k := K) (f := qb)
+  have hdim1 := AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := qb)
   have hmem : ∀ z, (openImmersionReducedComplementι jD).base z ∈ (Set.range jD.base)ᶜ := fun z => by
     rw [← range_openImmersionReducedComplementι]
     exact Set.mem_range_self z
@@ -1192,16 +1192,16 @@ theorem finite_and_natCard_rightDerivedPlus_one_extensionByZero_le
   have hB0 : Nat.card ((Dl.functor 0).obj S.X₂) = Nat.card E :=
     (natCard_rightDerivedPlus_constantSheaf_eq_pow Λ E hΛ Db 0 1 fun m hm =>
       (natCard_sheafH_zero_etaleConstantSheaf_zmod qb hm).trans (pow_one m).symm).trans (pow_one _)
-  have hB1 : Nat.card ((Dl.functor 1).obj S.X₂) = Nat.card E ^ (2 * genus qb) :=
+  have hB1 : Nat.card ((Dl.functor 1).obj S.X₂) = Nat.card E ^ (2 * AlgebraicGeometry.genus qb) :=
     natCard_rightDerivedPlus_constantSheaf_eq_pow Λ E hΛ Db 1 _
       (fun m hm => natCard_sheafH_one_etaleConstantSheaf_zmod_of_isProper qb hm)
   let eC := integralDirectImageCohomologyIso Λ (openImmersionReducedComplementι jD)
       ((etaleModuleInverseImage.{u, 0} Λ (openImmersionReducedComplementι jD)).obj F)
       ((0 : ℕ) : ℤ) ≪≫
-    ((etaleModuleGlobalSections.{u, 0} Λ
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
       (Scheme.IdealSheafData.vanishingIdeal
-        (openImmersionReducedComplementCloseds jD)).subscheme).rightDerivedPlus
-        ((0 : ℕ) : ℤ)).mapIso
+        (openImmersionReducedComplementCloseds jD)).subscheme)
+        ((0 : ℕ) : ℤ))).mapIso
       ((etaleModuleInverseImageConstantIso.{u, 0} Λ (openImmersionReducedComplementι jD)).app E)
   have hC0 : Nat.card ((Dl.functor 0).obj S.X₃) ≤ Nat.card E ^ Nat.card (BoundaryPoints jD) := by
     refine (Nat.card_congr eC.toLinearEquiv.toEquiv).trans_le
@@ -1221,7 +1221,7 @@ theorem finite_and_natCard_rightDerivedPlus_one_extensionByZero_le
   have hgδ := moduleCat_g_eq_zero_iff_of_exact (Dl.exact_δ₁ hS 0)
   have hfg := moduleCat_g_eq_zero_iff_of_exact (Dl.exact_map hS 0)
   have key : Finite ((Dl.functor 1).obj S.X₁) ∧ Nat.card ((Dl.functor 1).obj S.X₁) ≤
-      Nat.card E ^ (2 * genus qb + (Nat.card (BoundaryPoints jD) - 1)) := by
+      Nat.card E ^ (2 * AlgebraicGeometry.genus qb + (Nat.card (BoundaryPoints jD) - 1)) := by
     rcases isEmpty_or_nonempty (BoundaryPoints jD) with he | hne
     · have hr : Nat.card (BoundaryPoints jD) = 0 := Nat.card_of_isEmpty
       obtain ⟨hfin, hle⟩ := finite_and_natCard_le_of_exact (Dl.δ hS 0).hom.toAddMonoidHom
@@ -1229,12 +1229,12 @@ theorem finite_and_natCard_rightDerivedPlus_one_extensionByZero_le
       refine ⟨hfin, hle.trans ?_⟩
       rw [hr, Nat.zero_sub, add_zero]
       calc Nat.card ((Dl.functor 0).obj S.X₃) * Nat.card ((Dl.functor (0 + 1)).obj S.X₂)
-          ≤ Nat.card E ^ 0 * Nat.card E ^ (2 * genus qb) :=
+          ≤ Nat.card E ^ 0 * Nat.card E ^ (2 * AlgebraicGeometry.genus qb) :=
             Nat.mul_le_mul (hr ▸ hC0) hB1.le
-        _ = Nat.card E ^ (2 * genus qb) := by rw [pow_zero, one_mul]
+        _ = Nat.card E ^ (2 * AlgebraicGeometry.genus qb) := by rw [pow_zero, one_mul]
     · have : Subsingleton ((Dl.functor 0).obj S.X₁) :=
         subsingleton_of_moduleIso Λ
-          (((etaleModuleGlobalSections.{u, 0} Λ Db).rightDerivedPlus ((0 : ℕ) : ℤ)).mapIso eX)
+          (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Db) ((0 : ℕ) : ℤ))).mapIso eX)
           (subsingleton_rightDerivedPlus_zero_extensionByZero q qb jD Λ E)
       have : Finite ((Dl.functor 0).obj S.X₁) := Finite.of_subsingleton
       obtain ⟨hfin, hle⟩ := finite_and_natCard_mul_le_of_exact
@@ -1248,15 +1248,15 @@ theorem finite_and_natCard_rightDerivedPlus_one_extensionByZero_le
       calc Nat.card ((Dl.functor 1).obj S.X₁) * Nat.card E
           ≤ Nat.card ((Dl.functor 0).obj S.X₁) * Nat.card ((Dl.functor 0).obj S.X₃) *
               Nat.card ((Dl.functor (0 + 1)).obj S.X₂) := hle
-        _ ≤ 1 * Nat.card E ^ Nat.card (BoundaryPoints jD) * Nat.card E ^ (2 * genus qb) :=
+        _ ≤ 1 * Nat.card E ^ Nat.card (BoundaryPoints jD) * Nat.card E ^ (2 * AlgebraicGeometry.genus qb) :=
             Nat.mul_le_mul
               (Nat.mul_le_mul (Finite.card_le_one_iff_subsingleton.2 inferInstance) hC0) hB1.le
-        _ = Nat.card E ^ (2 * genus qb + (Nat.card (BoundaryPoints jD) - 1)) * Nat.card E := by
+        _ = Nat.card E ^ (2 * AlgebraicGeometry.genus qb + (Nat.card (BoundaryPoints jD) - 1)) * Nat.card E := by
             rw [one_mul, ← pow_succ, ← pow_add, mul_comm]
             congr 1
             omega
-  let e1 := ((etaleModuleGlobalSections.{u, 0} Λ Db).rightDerivedPlus ((1 : ℕ) : ℤ)).mapIso eX
-  have : Finite (((etaleModuleGlobalSections.{u, 0} Λ Db).rightDerivedPlus ((1 : ℕ) : ℤ)).obj
+  let e1 := ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Db) ((1 : ℕ) : ℤ))).mapIso eX
+  have : Finite (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Db) ((1 : ℕ) : ℤ))).obj
     S.X₁) := key.1
   refine ⟨Finite.of_equiv _ e1.toLinearEquiv.toEquiv.symm, ?_⟩
   rw [Nat.card_congr e1.toLinearEquiv.toEquiv]
@@ -1288,7 +1288,7 @@ theorem finite_and_finite_and_natCard_rightDerived_one_extensionByZero_le
   have hE : 0 < Nat.card E := Nat.card_pos
   obtain ⟨hfin, hup⟩ := finite_and_natCard_rightDerivedPlus_one_extensionByZero_le q qb jD E hΛ
   have hlow := pow_le_natCard_rightDerivedPlus_constantSheaf Λ E hΛ D 1
-    (2 * genus qb + (Nat.card (BoundaryPoints jD) - 1))
+    (2 * AlgebraicGeometry.genus qb + (Nat.card (BoundaryPoints jD) - 1))
     (fun m hm => pow_le_natCard_sheafH_one_etaleConstantSheaf_zmod_of_isOpenImmersion q qb hm)
   let eb := (Stacks.DerivedIndexing.rightDerivedIso (etaleModuleGlobalSections.{u, 0} Λ Db) 1).app
     ((etaleModuleExtensionByZero.{u, 0} Λ jD).obj

@@ -74,17 +74,19 @@ sheaves of `ℱ[0]` are `ℱ` and zero, hence coherent, and for a proper `f` eve
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe u v
 
 namespace AlgebraicGeometry.ProperPushforwardKZero
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -165,7 +167,7 @@ has class `∑_{i < N} [C i]`: the coproduct is the coproduct of its first `N` t
 `sigmaFinIsoOfIsZeroTail`, that is a finite biproduct formed in `B`, and `mk_biproduct_sum`
 computes its class. -/
 theorem mk_eq_sum_range_of_iso_sigma {A : Type*} [Category A] [Abelian A]
-    (B : ObjectProperty A) [B.IsWeakSerreClass] [hA : Abelian B.FullSubcategory]
+    (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] [hA : Abelian B.FullSubcategory]
     (C : ℕ → B.FullSubcategory) [HasCoproduct fun i : ℕ => (C i).obj] (N : ℕ)
     [HasCoproduct fun i : Fin N => (C i.val).obj] (E : B.FullSubcategory)
     (e : E.obj ≅ ∐ fun i : ℕ => (C i).obj) (hz : ∀ i, N ≤ i → IsZero ((C i).obj)) :
@@ -268,12 +270,12 @@ theorem alternating_sum_range {M : Type*} [AddCommGroup M] (g : ℕ → M) (N : 
 
 /-- A term of an alternating sum vanishes when the underlying object is zero. -/
 private theorem negOnePow_smul_mk_eq_zero_of_isZero {A : Type*} [Category A] [Abelian A]
-    (B : ObjectProperty A) [B.IsWeakSerreClass] [Abelian B.FullSubcategory] (n : ℤ)
+    (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] [Abelian B.FullSubcategory] (n : ℤ)
     (G : B.FullSubcategory) (h : IsZero G.obj) :
     (n.negOnePow : ℤ) • KZero.mk B.FullSubcategory G = 0 := by
   rw [KZero.mk_eq_zero_of_isZero (IsZero.of_full_of_faithful_of_isZero B.ι _ h), smul_zero]
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **[Stacks, Tag 0FDL]: the quasi-compact restatement `f_*[ℱ] = ∑ (−1)ⁱ [R ⁱ f_* ℱ]`.** For a
 proper morphism `f : X ⟶ Y` of locally Noetherian schemes with `Y` quasi-compact, the proper
@@ -285,8 +287,8 @@ The value of `f_*` on `[ℱ]` is `[⨁_{i ≥ 0} R ²ⁱ f_* ℱ] − [⨁_{i �
 `exists_isZero_higherDirectImage_of_compactSpace`, so `mk_eq_sum_range_of_iso_sigma` expands its
 class as a finite sum, and `alternating_sum_range` recombines the two finite sums by parity. -/
 @[stacks 0FDL "the quasi-compact restatement f_*[ℱ] = ∑ (-1)ⁱ [R ⁱ f_* ℱ] of the remark"]
-theorem properPushforward_mk_eq_finsum (f : X ⟶ Y) [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] [IsProper f] [CompactSpace Y]
+theorem properPushforward_mk_eq_finsum (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f] [CompactSpace Y]
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
     properPushforward f (KZero.mk _ F) =
       ∑ᶠ i : ℕ, ((i : ℤ).negOnePow : ℤ) • KZero.mk _ (coherentHigherDirectImage f F i) := by
@@ -362,7 +364,7 @@ theorem isZero_coherentZeroHomologyFunctor_obj_shift [P.IsTriangulated]
 `B` it is the composite of the triangulated inclusion of `P` with the homological functor `H ⁰` of
 `D(A)`, hence homological; and the inclusion of `B` is exact and faithful, so it reflects the
 exactness of a short complex. -/
-theorem coherentZeroHomologyFunctor_isHomological [B.IsWeakSerreClass]
+theorem coherentZeroHomologyFunctor_isHomological [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)]
     [hA : Abelian B.FullSubcategory] [P.IsTriangulated]
     (hB : ∀ E : P.FullSubcategory, B ((DerivedCategory.homologyFunctor A 0).obj E.obj)) :
     (coherentZeroHomologyFunctor B P hB).IsHomological := by
@@ -375,8 +377,8 @@ theorem coherentZeroHomologyFunctor_isHomological [B.IsWeakSerreClass]
     apply ObjectProperty.hom_ext
     change (P.ι ⋙ DerivedCategory.homologyFunctor A 0).map (0 : X ⟶ Y) = 0
     simp
-  have : PreservesFiniteLimits B.ι := B.preservesFiniteLimits_ι_of_isWeakSerreClass
-  have : PreservesFiniteColimits B.ι := B.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have : PreservesFiniteLimits B.ι := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass B)
+  have : PreservesFiniteColimits B.ι := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass B)
   have : B.ι.PreservesHomology := Functor.preservesHomologyOfExact B.ι
   have hIncl : (H ⋙ B.ι).IsHomological := by
     have : (P.ι ⋙ DerivedCategory.homologyFunctor A 0).IsHomological := inferInstance
@@ -390,17 +392,17 @@ theorem coherentZeroHomologyFunctor_isHomological [B.IsWeakSerreClass]
 
 /-- **The Euler characteristic of [Stacks, Tag 0FCR] for the zeroth homology functor** is the
 alternating sum of the classes of the homology objects. -/
-theorem coherentEulerClass_eq_homologyFinsum [P.IsTriangulated] [B.IsWeakSerreClass]
+theorem coherentEulerClass_eq_homologyFinsum [P.IsTriangulated] [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)]
     [Abelian B.FullSubcategory]
     (hB : ∀ E : P.FullSubcategory, B ((DerivedCategory.homologyFunctor A 0).obj E.obj))
     (E : P.FullSubcategory)
     (hE : ∀ i : ℤ, B ((DerivedCategory.homologyFunctor A i).obj E.obj)) :
-    _root_.eulerClass P.FullSubcategory B.FullSubcategory
+    eulerClass P.FullSubcategory B.FullSubcategory
         (coherentZeroHomologyFunctor B P hB) E =
       ∑ᶠ i : ℤ, (i.negOnePow : ℤ) • KZero.mk B.FullSubcategory
         ⟨(DerivedCategory.homologyFunctor A i).obj E.obj, hE i⟩ := by
   classical
-  unfold _root_.eulerClass
+  unfold eulerClass
   refine finsum_congr fun i => ?_
   have hIso : ((coherentZeroHomologyFunctor B P hB).obj
       ((shiftFunctor P.FullSubcategory i).obj E)).obj ≅
@@ -419,12 +421,12 @@ private theorem isZero_homologyFunctor_obj_of_isGE_of_isLE (K : DerivedCategory 
 
 /-- **The Euler characteristic of a sheaf placed in degree zero is its class.** All but the
 zeroth homology of such an object vanish. -/
-theorem coherentEulerClass_eq_mk_of_iso_single [P.IsTriangulated] [B.IsWeakSerreClass]
+theorem coherentEulerClass_eq_mk_of_iso_single [P.IsTriangulated] [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)]
     [Abelian B.FullSubcategory]
     (hB : ∀ E : P.FullSubcategory, B ((DerivedCategory.homologyFunctor A 0).obj E.obj))
     (E : P.FullSubcategory) (G : B.FullSubcategory)
     (e : E.obj ≅ (DerivedCategory.singleFunctor A 0).obj G.obj) :
-    _root_.eulerClass P.FullSubcategory B.FullSubcategory
+    eulerClass P.FullSubcategory B.FullSubcategory
       (coherentZeroHomologyFunctor B P hB) E = KZero.mk _ G := by
   classical
   have : ((DerivedCategory.singleFunctor A (0 : ℤ)).obj G.obj).IsGE 0 := inferInstance
@@ -444,7 +446,7 @@ theorem coherentEulerClass_eq_mk_of_iso_single [P.IsTriangulated] [B.IsWeakSerre
   calc _ = ∑ᶠ i : ℤ, (i.negOnePow : ℤ) • KZero.mk B.FullSubcategory
           ((coherentZeroHomologyFunctor B P hB).obj
             ((shiftFunctor P.FullSubcategory i).obj E)) := by
-        unfold _root_.eulerClass
+        unfold eulerClass
         refine finsum_congr fun i => ?_
         cases i <;> simp [Int.negOnePow]
     _ = KZero.mk B.FullSubcategory ((coherentZeroHomologyFunctor B P hB).obj
@@ -468,20 +470,20 @@ The alternating sum is the Euler characteristic of the zeroth homology functor, 
 object of `B` placed in degree `0` the alternating sum has the single term that object, so
 `φ ∘ e` agrees with the identity on the classes of objects, hence is the identity; `e` being
 bijective, `φ` is its inverse. -/
-theorem addEquiv_eulerClass_eq_cls [B.IsWeakSerreClass] [Abelian B.FullSubcategory]
+theorem addEquiv_eulerClass_eq_cls [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] [Abelian B.FullSubcategory]
     [P.IsTriangulated]
     (hBmem : ∀ E : P.FullSubcategory, B ((DerivedCategory.homologyFunctor A 0).obj E.obj))
     (hbdd : ∀ E : P.FullSubcategory, ∃ a b : ℤ, ∀ i : ℤ, (i < a ∨ b < i) →
       IsZero ((DerivedCategory.homologyFunctor A i).obj E.obj))
-    (e : KZero B.FullSubcategory ≃+ Pretriangulated.K0 P.FullSubcategory)
+    (e : KZero B.FullSubcategory ≃+ CategoryTheory.Pretriangulated.K0 P.FullSubcategory)
     (hexists : ∀ G : B.FullSubcategory, ∃ D : P.FullSubcategory,
       Nonempty (D.obj ≅ (DerivedCategory.singleFunctor A 0).obj G.obj))
     (hchar : ∀ (G : B.FullSubcategory) (D : P.FullSubcategory),
       (D.obj ≅ (DerivedCategory.singleFunctor A 0).obj G.obj) →
-        e (KZero.mk B.FullSubcategory G) = Pretriangulated.K0.cls D)
+        e (KZero.mk B.FullSubcategory G) = CategoryTheory.Pretriangulated.K0.cls D)
     (E : P.FullSubcategory) :
-    e (_root_.eulerClass P.FullSubcategory B.FullSubcategory
-        (coherentZeroHomologyFunctor B P hBmem) E) = Pretriangulated.K0.cls E := by
+    e (eulerClass P.FullSubcategory B.FullSubcategory
+        (coherentZeroHomologyFunctor B P hBmem) E) = CategoryTheory.Pretriangulated.K0.cls E := by
   classical
   have hfinite : ∀ E : P.FullSubcategory,
       {i : ℤ | ¬ IsZero ((coherentZeroHomologyFunctor B P hBmem).obj
@@ -500,15 +502,15 @@ theorem addEquiv_eulerClass_eq_cls [B.IsWeakSerreClass] [Abelian B.FullSubcatego
     have hc : φ.comp e.toAddMonoidHom = AddMonoidHom.id (KZero B.FullSubcategory) := by
       refine KZero.hom_ext fun G => ?_
       obtain ⟨D0, ⟨iso⟩⟩ := hexists G
-      calc φ (e (KZero.mk B.FullSubcategory G)) = φ (Pretriangulated.K0.cls D0) := by
+      calc φ (e (KZero.mk B.FullSubcategory G)) = φ (CategoryTheory.Pretriangulated.K0.cls D0) := by
             rw [hchar G D0 iso]
-        _ = _root_.eulerClass P.FullSubcategory B.FullSubcategory
+        _ = eulerClass P.FullSubcategory B.FullSubcategory
               (coherentZeroHomologyFunctor B P hBmem) D0 := hφ D0
         _ = KZero.mk B.FullSubcategory G :=
             coherentEulerClass_eq_mk_of_iso_single B P hBmem D0 G iso
     intro x
     exact DFunLike.congr_fun hc x
-  obtain ⟨x, hx⟩ := e.surjective (Pretriangulated.K0.cls E)
+  obtain ⟨x, hx⟩ := e.surjective (CategoryTheory.Pretriangulated.K0.cls E)
   rw [← hφ E, ← hx, hcomp x]
 
 /-- All but the zeroth homology of an object placed in degree zero vanish. -/
@@ -530,7 +532,7 @@ end Euler
 
 /-! ### The class of the total derived direct image -/
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **[Stacks, Tag 08E2] for a coherent sheaf placed in degree zero.** For a proper morphism
 `f : X ⟶ Y` to a Noetherian scheme and a coherent `𝒪_X`-module `ℱ`, the total derived direct
@@ -540,14 +542,14 @@ The cohomology sheaves of `ℱ[0]` are `ℱ` in degree `0` and zero elsewhere, h
 every closed subset of the source of a proper morphism is proper over the target, so
 [Stacks, Tag 08E2] — `derivedCategoryBBounded_derivedPushforward_of_properSupp` — applies. -/
 @[sga "6 0 3.1" "partial", sga "6 III 2.2.1" "special case", sga "6 IV 2.11.1" "special case"]
-theorem derivedCategoryBBounded_derivedPushforward_single (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [IsProper f] [CompactSpace Y] (F : X.Modules) [F.IsCoherent] :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => N.IsCoherent)
+theorem derivedCategoryBBounded_derivedPushforward_single (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.IsProper f] [CompactSpace Y] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj F)) := by
-  have : IsNoetherian Y := IsNoetherian.mk
-  have hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj
-      ((DerivedCategory.singleFunctor X.Modules 0).obj F)).IsCoherent := by
+  have : AlgebraicGeometry.IsNoetherian Y := AlgebraicGeometry.IsNoetherian.mk
+  have hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj
+      ((DerivedCategory.singleFunctor X.Modules 0).obj F))) := by
     intro j
     rcases eq_or_ne j 0 with rfl | hj
     · have e : (DerivedCategory.homologyFunctor X.Modules 0).obj
@@ -559,13 +561,13 @@ theorem derivedCategoryBBounded_derivedPushforward_single (f : X ⟶ Y) [IsLocal
   open Stacks.AlgebraicGeometry in
   refine ProperSupportCoherent.derivedCategoryBBounded_derivedPushforward_of_properSupp
     f _ hcoh (fun j => ?_) 0 0 inferInstance inferInstance
-  change IsProper ((Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫ f)
+  change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫ f)
   infer_instance
 
 /-- **[Stacks, Tag 08E2] for a coherent sheaf placed in degree zero**, at the spelling of
 coherence that `AlgebraicGeometry.CoherentKZero` is formed over. -/
 theorem derivedCategoryBBounded_derivedPushforward_single_coherentModules (f : X ⟶ Y)
-    [IsLocallyNoetherian Y] [IsProper f] [CompactSpace Y] (F : X.Modules) [F.IsCoherent] :
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f] [CompactSpace Y] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     DerivedCategoryB.derivedCategoryBBounded
         (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)
       ((derivedPushforwardModules f).obj
@@ -576,38 +578,38 @@ theorem derivedCategoryBBounded_derivedPushforward_single_coherentModules (f : X
 /-- **The higher direct images vanish in all large integer degrees.** For a proper `f` to a
 quasi-compact target there is one bound `N` with `R ⁱ f_* ℱ = 0` for every coherent `ℱ` and every
 integer `i ≥ N`. -/
-theorem exists_isZero_rightDerivedPlus_of_compactSpace (f : X ⟶ Y) [IsProper f]
-    [CompactSpace Y] : ∃ N : ℕ, ∀ F : X.Modules, F.IsCoherent → ∀ i : ℤ, (N : ℤ) ≤ i →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F) := by
+theorem exists_isZero_rightDerivedPlus_of_compactSpace (f : X ⟶ Y) [AlgebraicGeometry.IsProper f]
+    [CompactSpace Y] : ∃ N : ℕ, ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → ∀ i : ℤ, (N : ℤ) ≤ i →
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) i)).obj F) := by
   obtain ⟨N, hN⟩ := exists_isZero_higherDirectImage_of_compactSpace f
   refine ⟨N, fun F hF i hi => ?_⟩
-  have h : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus
-      ((i.toNat : ℕ) : ℤ)).obj F) := hN F hF i.toNat (by omega)
+  have h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f)
+      ((i.toNat : ℕ) : ℤ))).obj F) := hN F hF i.toNat (by omega)
   rwa [show ((i.toNat : ℤ)) = i from Int.toNat_of_nonneg (by omega)] at h
 
 /-- **`f_*[ℱ]` is the class of any object with the cohomology sheaves of `Rf_* ℱ`.** Under an
 identification `K'₀(Y) = K₀(D^b_Coh(𝒪_Y))` sending the class of a coherent sheaf to the class of
 that sheaf placed in degree `0`, the class `f_*[ℱ]` is the class of every object `D` of
 `D^b_Coh(𝒪_Y)` whose `i`-th cohomology sheaf is `R ⁱ f_* ℱ` for all `i`. -/
-theorem properPushforward_mk_eq_cls_of_homology_iso (f : X ⟶ Y) [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] [IsProper f] [CompactSpace Y]
+theorem properPushforward_mk_eq_cls_of_homology_iso (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f] [CompactSpace Y]
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
     (D : (DerivedCategoryB.derivedCategoryBBounded
         (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)).FullSubcategory)
     (hD : ∀ i : ℤ, Nonempty ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} Y.ringCatSheaf) i).obj D.obj ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F.obj))
-    (e : CoherentKZero Y ≃+ Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
+      ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) i)).obj F.obj))
+    (e : CoherentKZero Y ≃+ CategoryTheory.Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
         (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)).FullSubcategory)
     (he : ∀ (G : Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf)
         (D' : (DerivedCategoryB.derivedCategoryBBounded
           (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)).FullSubcategory),
         (D'.obj ≅ (DerivedCategory.singleFunctor
           (SheafOfModules.{u} Y.ringCatSheaf) 0).obj G.obj) →
-          e (KZero.mk _ G) = Pretriangulated.K0.cls D') :
-    e (properPushforward f (KZero.mk _ F)) = Pretriangulated.K0.cls D := by
+          e (KZero.mk _ G) = CategoryTheory.Pretriangulated.K0.cls D') :
+    e (properPushforward f (KZero.mk _ F)) = CategoryTheory.Pretriangulated.K0.cls D := by
   classical
-  have hFcoh : F.obj.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+  have hFcoh : (Root.SheafOfModules.IsCoherent F.obj) := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
   obtain ⟨-, hexists, -⟩ := exists_addEquiv_coherentKZero_K0 Y
   obtain ⟨N, hN⟩ := exists_isZero_rightDerivedPlus_of_compactSpace f
   have hBmem : ∀ E : (DerivedCategoryB.derivedCategoryBBounded
@@ -617,7 +619,7 @@ theorem properPushforward_mk_eq_cls_of_homology_iso (f : X ⟶ Y) [IsLocallyNoet
     fun E => E.property.2 0
   have hiso : ∀ i : ℤ, (DerivedCategory.homologyFunctor
       (SheafOfModules.{u} Y.ringCatSheaf) i).obj D.obj ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F.obj := fun i => (hD i).some
+      ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) i)).obj F.obj := fun i => (hD i).some
   have hzero : ∀ i : ℤ, IsZero ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} Y.ringCatSheaf) i).obj D.obj) →
       ((i.negOnePow : ℤ) • KZero.mk
@@ -626,7 +628,7 @@ theorem properPushforward_mk_eq_cls_of_homology_iso (f : X ⟶ Y) [IsLocallyNoet
           D.property.2 i⟩) = 0 := by
     intro i h
     exact negOnePow_smul_mk_eq_zero_of_isZero _ _ _ h
-  have heuler : _root_.eulerClass _ (Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf)
+  have heuler : eulerClass _ (Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf)
       (coherentZeroHomologyFunctor _ _ hBmem) D =
       ∑ᶠ i : ℕ, ((i : ℤ).negOnePow : ℤ) •
         KZero.mk _ (coherentHigherDirectImage f F i) := by
@@ -657,23 +659,23 @@ composite of the identification with `φ` is the identity on the classes of cohe
 hence the identity. -/
 @[stacks 0FDL "the quasi-compact restatement f_*[ℱ] = [Rf_* ℱ] of the remark, under the \
 identification K'₀(Y) = K₀(D^b_Coh(𝒪_Y)) of Tag 0FDF"]
-theorem properPushforward_mk_eq_derivedClass (f : X ⟶ Y) [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] [IsProper f] [CompactSpace Y]
+theorem properPushforward_mk_eq_derivedClass (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f] [CompactSpace Y]
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
     ∃ E : (DerivedCategoryB.derivedCategoryBBounded
         (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)).FullSubcategory,
       Nonempty (E.obj ≅ (derivedPushforwardModules f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F.obj)) ∧
-        ∀ e : CoherentKZero Y ≃+ Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
+        ∀ e : CoherentKZero Y ≃+ CategoryTheory.Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
             (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)).FullSubcategory,
           (∀ (G : Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf)
               (D : (DerivedCategoryB.derivedCategoryBBounded
                 (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)).FullSubcategory),
               (D.obj ≅ (DerivedCategory.singleFunctor
                 (SheafOfModules.{u} Y.ringCatSheaf) 0).obj G.obj) →
-                e (KZero.mk _ G) = Pretriangulated.K0.cls D) →
-            e (properPushforward f (KZero.mk _ F)) = Pretriangulated.K0.cls E := by
-  have : F.obj.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+                e (KZero.mk _ G) = CategoryTheory.Pretriangulated.K0.cls D) →
+            e (properPushforward f (KZero.mk _ F)) = CategoryTheory.Pretriangulated.K0.cls E := by
+  have : (Root.SheafOfModules.IsCoherent F.obj) := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
   exact ⟨⟨_, derivedCategoryBBounded_derivedPushforward_single_coherentModules f F.obj⟩,
     ⟨Iso.refl _⟩, properPushforward_mk_eq_cls_of_homology_iso f F _ fun i =>
     Stacks.AlgebraicGeometry.ProperSupportCoherent.nonempty_homology_derivedPushforward_single_zero
@@ -683,22 +685,22 @@ theorem properPushforward_mk_eq_derivedClass (f : X ⟶ Y) [IsLocallyNoetherian 
 identification `K'₀(Y) = K₀(D^b_Coh(𝒪_Y))` of [Stacks, Tag 0FDF] exhibited. -/
 @[stacks 0FDL "the quasi-compact restatement f_*[ℱ] = [Rf_* ℱ] of the remark, with the \
 identification K'₀(Y) = K₀(D^b_Coh(𝒪_Y)) of Tag 0FDF exhibited"]
-theorem exists_addEquiv_properPushforward_eq_derivedClass (f : X ⟶ Y) [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] [IsProper f] [CompactSpace Y] :
-    ∃ e : CoherentKZero Y ≃+ Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
+theorem exists_addEquiv_properPushforward_eq_derivedClass (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f] [CompactSpace Y] :
+    ∃ e : CoherentKZero Y ≃+ CategoryTheory.Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
         (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)).FullSubcategory,
       (∀ (G : Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf)
           (D : (DerivedCategoryB.derivedCategoryBBounded
             (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)).FullSubcategory),
           (D.obj ≅ (DerivedCategory.singleFunctor
             (SheafOfModules.{u} Y.ringCatSheaf) 0).obj G.obj) →
-            e (KZero.mk _ G) = Pretriangulated.K0.cls D) ∧
+            e (KZero.mk _ G) = CategoryTheory.Pretriangulated.K0.cls D) ∧
         ∀ F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
           ∃ E : (DerivedCategoryB.derivedCategoryBBounded
               (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)).FullSubcategory,
             Nonempty (E.obj ≅ (derivedPushforwardModules f).obj
                 ((DerivedCategory.singleFunctor X.Modules 0).obj F.obj)) ∧
-              e (properPushforward f (KZero.mk _ F)) = Pretriangulated.K0.cls E := by
+              e (properPushforward f (KZero.mk _ F)) = CategoryTheory.Pretriangulated.K0.cls E := by
   obtain ⟨e0, hexists, hsingle⟩ := exists_addEquiv_coherentKZero_K0 Y
   refine ⟨e0, hsingle, fun F => ?_⟩
   obtain ⟨E, hE, hval⟩ := properPushforward_mk_eq_derivedClass f F
@@ -707,3 +709,4 @@ theorem exists_addEquiv_properPushforward_eq_derivedClass (f : X ⟶ Y) [IsLocal
 end AlgebraicGeometry.ProperPushforwardKZero
 
 end
+end Stacks

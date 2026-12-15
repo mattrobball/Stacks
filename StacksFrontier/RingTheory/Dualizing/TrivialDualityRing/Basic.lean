@@ -61,7 +61,8 @@ assumed in
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v wA wB
 
@@ -94,7 +95,7 @@ instance coextendScalarsToDerivedCategory_hasPointwiseRightDerivedFunctor (f : A
     (coextendScalarsToDerivedCategory.{u, v, wB} f).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (ModuleCat.{max v u} A) (.up ℤ)) := by
   have := ModuleCat.enoughInjectives A
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       max v u, wB, max v u, max (u + 1) (v + 1), max (u + 1) (v + 1),
       max (u + 1) (v + 1)}
     (coextendScalarsToDerivedCategory.{u, v, wB} f) (fun K ↦ by
@@ -152,7 +153,7 @@ structure HomologyExtComparison where
     ((ModuleCat.restrictScalars f).obj
       ((DerivedCategory.homologyFunctor (ModuleCat.{max v u} B) q).obj (RF.obj K)) :
         Type (max v u)) ≃ₗ[A]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           ((ModuleCat.restrictScalars f).obj (ModuleCat.of B (ULift.{v} B)))) K q
   /-- Naturality in the derived argument. -/
@@ -302,3 +303,4 @@ instance derivedHom_isRightDerivedFunctor (f : A →+* B) :
 end
 
 end Dualizing
+end Stacks

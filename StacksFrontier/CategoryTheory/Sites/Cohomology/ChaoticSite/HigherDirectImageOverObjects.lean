@@ -143,7 +143,7 @@ def higherDirectImageSectionsIso (p : ℕ) (V : D) :
     HigherDirectImageDelta.higherDirectImage (⊥ : GrothendieckTopology D) K A u p ⋙
         (sheafSections (⊥ : GrothendieckTopology D) A).obj (op V) ≅
       ((sheafSections K A).obj (op (u.obj V))).rightDerived p :=
-  (Functor.rightDerivedCompIso (u.sheafPushforwardContinuous A (⊥ : GrothendieckTopology D) K)
+  (CategoryTheory.Functor.rightDerivedCompIso (u.sheafPushforwardContinuous A (⊥ : GrothendieckTopology D) K)
     ((sheafSections (⊥ : GrothendieckTopology D) A).obj (op V)) p).symm
 
 omit [HasSheafify (⊥ : GrothendieckTopology D) A] in

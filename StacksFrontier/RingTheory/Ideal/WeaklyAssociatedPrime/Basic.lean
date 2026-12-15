@@ -24,6 +24,7 @@ to `M`.
 
 @[expose] public section
 
+namespace Stacks
 /-- Stacks Tag 0588 (Lemma 10.66.5): an `R`-module `M` is the zero module if and
 only if it has no weakly associated primes. -/
 @[stacks 0588]
@@ -97,3 +98,5 @@ theorem weakAss_subset_image_comap
   -- Find a minimal prime of the S-annihilator contracting to `p`.
   obtain ⟨q, hq, hqp⟩ := Ideal.exists_minimalPrimes_comap_eq φ p hm
   exact ⟨q, ⟨m, hq⟩, hqp⟩
+end
+end Stacks

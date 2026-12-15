@@ -39,13 +39,15 @@ where the domain structure is given by `letI`. Its proof is the library's
 * [Stacks Project, Tag 0B4Q](https://stacks.math.columbia.edu/tag/0B4Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed point of a modification of a two-dimensional normal local base has a
 two-dimensional local ring.** Let `A` be a two-dimensional Noetherian local normal domain and
@@ -54,14 +56,14 @@ either it is isolated in that fibre, and then `f` is an isomorphism by Zariski's
 the generic point of the component of the fibre through `x` and the generic point of `X` give a
 chain of two proper specializations into `x`. -/
 theorem ringKrullDim_stalk_eq_two_of_isModification (A : Type u) [CommRing A] [IsLocalRing A]
-    [IsNormalDomain A] [IsNoetherianRing A] (hdim : ringKrullDim A = 2) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (hmod : IsModification f) (x : X) (hx : IsClosed ({x} : Set X)) :
+    [IsNormalDomain A] [IsNoetherianRing A] (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hmod : IsModification f) (x : X) (hx : IsClosed ({x} : Set X)) :
     ringKrullDim (X.presheaf.stalk x) = 2 := by
   classical
-  have : IsIntegral X := hmod.source_isIntegral
-  have : IsProper f := hmod.isProper
+  have : AlgebraicGeometry.IsIntegral X := hmod.source_isIntegral
+  have : AlgebraicGeometry.IsProper f := hmod.isProper
   have hdimX : topologicalKrullDim X = 2 := by
-    have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
+    have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
     rw [IsBirational.topologicalKrullDim_eq_of_isClosedMap hmod.1 f.isClosedMap]
     change topologicalKrullDim (PrimeSpectrum A) = 2
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, hdim]
@@ -70,17 +72,17 @@ theorem ringKrullDim_stalk_eq_two_of_isModification (A : Type u) [CommRing A] [I
     exact le_iSup_of_le x le_rfl
   refine le_antisymm hle ?_
   have hfx : f x = IsLocalRing.closedPoint A := by
-    have himage : IsClosed ({f x} : Set (Spec (.of A))) := by
+    have himage : IsClosed ({f x} : Set (AlgebraicGeometry.Spec (.of A))) := by
       simpa using f.isClosedMap _ hx
-    have hmem : (IsLocalRing.closedPoint A : Spec (.of A)) ∈
-        ({f x} : Set (Spec (.of A))) := by
+    have hmem : (IsLocalRing.closedPoint A : AlgebraicGeometry.Spec (.of A)) ∈
+        ({f x} : Set (AlgebraicGeometry.Spec (.of A))) := by
       rw [← himage.closure_eq]
       exact specializes_iff_mem_closure.mp (IsLocalRing.specializes_closedPoint (f x))
     exact (Set.mem_singleton_iff.mp hmem).symm
-  have : IsClosedImmersion ((Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A)) :=
-    isClosed_singleton_iff_isClosedImmersion.mp (IsLocalRing.isClosed_singleton_closedPoint A)
-  have : IsClosedImmersion (f.fiberι (IsLocalRing.closedPoint A)) :=
-    inferInstanceAs (IsClosedImmersion (Limits.pullback.fst f _))
+  have : AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A)) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp (IsLocalRing.isClosed_singleton_closedPoint A)
+  have : AlgebraicGeometry.IsClosedImmersion (f.fiberι (IsLocalRing.closedPoint A)) :=
+    inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (Limits.pullback.fst f _))
   have hinj : Function.Injective (f.fiberι (IsLocalRing.closedPoint A)) :=
     (f.fiberι (IsLocalRing.closedPoint A)).isClosedEmbedding.injective
   have hmem : x ∈ f ⁻¹' {IsLocalRing.closedPoint A} :=
@@ -115,7 +117,7 @@ theorem ringKrullDim_stalk_eq_two_of_isModification (A : Type u) [CommRing A] [I
       Stacks.Topology.Irreducible.isOpen_singleton_of_mem_irreducibleComponents hfin p
         (hCsingle ▸ hCmem)
     have hiso : IsIso f := hmod.isIso_of_isOpen_singleton_fiber p hopen
-    have hstalk : IsIso (f.stalkMap x) := ((isIso_iff_isIso_stalkMap f).mp hiso).2 x
+    have hstalk : IsIso (f.stalkMap x) := ((AlgebraicGeometry.isIso_iff_isIso_stalkMap f).mp hiso).2 x
     have heq := ringKrullDim_eq_of_ringEquiv
       (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv
     rw [hfx, ringKrullDim_stalk_closedPoint, hdim] at heq
@@ -129,15 +131,15 @@ theorem ringKrullDim_stalk_eq_two_of_isModification (A : Type u) [CommRing A] [I
       genericPoint_specializes _
     have htopne : genericPoint X ≠ f.fiberι (IsLocalRing.closedPoint A) hCmem.1.genericPoint := by
       intro he
-      have hgenf : f (genericPoint X) = genericPoint (Spec (.of A)) :=
+      have hgenf : f (genericPoint X) = genericPoint (AlgebraicGeometry.Spec (.of A)) :=
         IsBirational.genericPoint_eq f hmod.isBirational
-      have hclosed : genericPoint (Spec (.of A)) = IsLocalRing.closedPoint A := by
+      have hclosed : genericPoint (AlgebraicGeometry.Spec (.of A)) = IsLocalRing.closedPoint A := by
         rw [← hgenf, he]
-        exact f.apply_fiberι (IsLocalRing.closedPoint A) hCmem.1.genericPoint
+        exact (Scheme.Hom.apply_fiberι f (IsLocalRing.closedPoint A) hCmem.1.genericPoint)
       refine maximalIdeal_ne_bot_of_dimension_two A hdim ?_
       have hbot : (IsLocalRing.closedPoint A : PrimeSpectrum A) = (⊥ : PrimeSpectrum A) := by
         rw [← hclosed]
-        exact genericPoint_eq_bot_of_affine (.of A)
+        exact AlgebraicGeometry.genericPoint_eq_bot_of_affine (.of A)
       simpa [IsLocalRing.closedPoint] using congrArg PrimeSpectrum.asIdeal hbot
     exact two_le_ringKrullDim_stalk_of_specializes_of_specializes htop hmid htopne hmidne
 
@@ -153,3 +155,4 @@ theorem definesRationalSingularity_of_isRegularLocalRing_of_ringKrullDim_eq_two 
 end AlgebraicGeometry
 
 end
+end Stacks

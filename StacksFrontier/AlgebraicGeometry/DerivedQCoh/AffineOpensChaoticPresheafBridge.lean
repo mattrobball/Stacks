@@ -142,19 +142,21 @@ is `StacksDraft.DerivedModel.derivedCategoryBModelEquiv`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.CartesianQuasicoherent
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-! ### Sheaves for the chaotic topology are presheaves -/
 
@@ -162,25 +164,25 @@ variable (X : Scheme.{u})
 two namings of `𝒪_⊥` that the change-of-topology statements and the quasi-coherence statements
 use are the same term. -/
 theorem Scheme.affineChaoticRingedSite_ringSheaf_eq_ofLE :
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O) =
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O).ofLE
-        (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-          X.affineZariskiRingedSite.J) :=
+    (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O) =
+      (CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O))
+        (bot_le : (⊥ : GrothendieckTopology (affineZariskiRingedSite X).C) ≤
+          (affineZariskiRingedSite X).J)) :=
   rfl
 
 /-- **On the chaotic affine site of a scheme, sheaves of modules are presheaves of modules.** The
 topology is `⊥`, for which every presheaf is a sheaf, so the forgetful functor is an
 equivalence. -/
 def Scheme.affineChaoticSheafPresheafEquivalence :
-    SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O) ≌
+    SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O) ≌
       _root_.PresheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O).obj :=
   Stacks.ModulesOnACategory.chaoticSheafPresheafEquivalence _
 
 /-- The equivalence `AlgebraicGeometry.Scheme.affineChaoticSheafPresheafEquivalence` is
 `SheafOfModules.forget`, so it is additive on the nose. -/
 instance Scheme.additive_affineChaoticSheafPresheafEquivalence_functor :
-    X.affineChaoticSheafPresheafEquivalence.functor.Additive :=
+    (affineChaoticSheafPresheafEquivalence X).functor.Additive :=
   ⟨rfl⟩
 
 /-- **The two ambient derived categories of item (4) of [Stacks, Tag 0GZZ] are equivalent**:
@@ -188,23 +190,23 @@ instance Scheme.additive_affineChaoticSheafPresheafEquivalence_functor :
 modules. -/
 def Scheme.affineChaoticDerivedSheafPresheafEquivalence :
     DerivedCategory
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O)) ≌
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O)) ≌
       Stacks.ModulesOnACategory.QuasiCoherentEquivalence.DMod.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj :=
-  Stacks.DerivedQCoh.Equivalence.mapDerivedCategory X.affineChaoticSheafPresheafEquivalence
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O).obj :=
+  Stacks.DerivedQCoh.Equivalence.mapDerivedCategory (affineChaoticSheafPresheafEquivalence X)
 
 /-- Quasi-coherence on the chaotic affine site of the sheaf corresponding to a presheaf of modules
 is invariant under isomorphism of presheaves. -/
 private theorem isQuasicoherentOnSite_inverse_iff_of_iso
     {A B : _root_.PresheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O).obj} (e : A ≅ B) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O).obj} (e : A ≅ B) :
     SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O)
-        (X.affineChaoticSheafPresheafEquivalence.inverse.obj A) ↔
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O)
+        ((Scheme.affineChaoticSheafPresheafEquivalence X).inverse.obj A) ↔
       SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O)
-        (X.affineChaoticSheafPresheafEquivalence.inverse.obj B) :=
-  ObjectProperty.prop_iff_of_iso _ (X.affineChaoticSheafPresheafEquivalence.inverse.mapIso e)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.affineChaoticRingedSite X).O)
+        ((Scheme.affineChaoticSheafPresheafEquivalence X).inverse.obj B) :=
+  ObjectProperty.prop_iff_of_iso _ ((Scheme.affineChaoticSheafPresheafEquivalence X).inverse.mapIso e)
 
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology in
 /-- **Quasi-coherent cohomology on the chaotic affine site means the same thing on sheaves and on
@@ -218,21 +220,21 @@ transported complex with the transport of its cohomology,
 `CategoryTheory.Functor.mapDerivedCategoryHomologyIso`. -/
 theorem Scheme.qcohCohomologyProperty_affineChaotic_iff
     (K : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O))) :
-    qcohCohomologyProperty.{u} X.affineChaoticRingedSite
-        (X.affineChaoticDerivedSheafPresheafEquivalence.functor.obj K) ↔
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O))) :
+    qcohCohomologyProperty.{u} (affineChaoticRingedSite X)
+        ((affineChaoticDerivedSheafPresheafEquivalence X).functor.obj K) ↔
       DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O)) K := by
+          (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O)) K := by
   have hcomp := fun n : ℤ ↦
     (CategoryTheory.Functor.mapDerivedCategoryHomologyIso
-      X.affineChaoticSheafPresheafEquivalence.functor n).app K
+      (affineChaoticSheafPresheafEquivalence X).functor n).app K
   exact forall_congr' fun n ↦
     ⟨fun ⟨_, hQC⟩ ↦ ObjectProperty.prop_of_iso _
-        (X.affineChaoticSheafPresheafEquivalence.unitIso.symm.app _)
+        ((affineChaoticSheafPresheafEquivalence X).unitIso.symm.app _)
         ((isQuasicoherentOnSite_inverse_iff_of_iso X (hcomp n)).1 hQC),
       fun h ↦ ⟨Presheaf.isSheaf_bot _, (isQuasicoherentOnSite_inverse_iff_of_iso X (hcomp n)).2
-        (ObjectProperty.prop_of_iso _ (X.affineChaoticSheafPresheafEquivalence.unitIso.app _) h)⟩⟩
+        (ObjectProperty.prop_of_iso _ ((affineChaoticSheafPresheafEquivalence X).unitIso.app _) h)⟩⟩
 
 /-- **The two spellings of item (4) of [Stacks, Tag 0GZZ] cut out equivalent subcategories.** The
 full subcategory of `D(X_affine, 𝒪)` on sheaves of modules whose cohomology is quasi-coherent is
@@ -243,21 +245,21 @@ modules, by the restriction of
 def Scheme.affineChaoticQcohCohomologyEquivalence :
     (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O))).FullSubcategory ≌
+          (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O))).FullSubcategory ≌
       (Stacks.ModulesOnACategory.QuasiCoherentCohomology.qcohCohomologyProperty.{u}
-        X.affineChaoticRingedSite).FullSubcategory :=
+        (affineChaoticRingedSite X)).FullSubcategory :=
   haveI : (Stacks.ModulesOnACategory.QuasiCoherentCohomology.qcohCohomologyProperty.{u}
-      X.affineChaoticRingedSite).IsClosedUnderIsomorphisms :=
+      (affineChaoticRingedSite X)).IsClosedUnderIsomorphisms :=
     ⟨fun {_ _} e hK n ↦ by
       obtain ⟨_, hQC⟩ := hK n
       refine ⟨Presheaf.isSheaf_bot _, ?_⟩
       exact (inferInstance : (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          X.affineChaoticRingedSite.O)).IsClosedUnderIsomorphisms).of_iso
-        (X.affineChaoticSheafPresheafEquivalence.inverse.mapIso
+          (affineChaoticRingedSite X).O)).IsClosedUnderIsomorphisms).of_iso
+        ((affineChaoticSheafPresheafEquivalence X).inverse.mapIso
           ((DerivedCategory.homologyFunctor _ n).mapIso e)) hQC⟩
-  X.affineChaoticDerivedSheafPresheafEquivalence.congrFullSubcategory
-    (funext fun K ↦ propext (X.qcohCohomologyProperty_affineChaotic_iff K))
+  (affineChaoticDerivedSheafPresheafEquivalence X).congrFullSubcategory
+    (funext fun K ↦ propext ((qcohCohomologyProperty_affineChaotic_iff X K)))
 
 /-! ### The chain (1) ≃ (2) ≃ (3) ≃ (4) at the locally small model -/
 
@@ -278,16 +280,16 @@ def Scheme.quasicoherentDerivedAffineChaoticEquivalenceLocallySmall :
     Stacks.Duality.quasiCoherentDerivedCategory X ≌
       (DerivedCategoryB.derivedCategoryB
         (Stacks.Cohomology.CompareTopologies.imageOfLE
-          (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-            X.affineZariskiRingedSite.J)
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)
+          (bot_le : (⊥ : GrothendieckTopology (affineZariskiRingedSite X).C) ≤
+            (affineZariskiRingedSite X).J)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)
           (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
             (Stacks.SheafOfModules.Tensor.ringSheaf
-              X.affineZariskiRingedSite.O)))).FullSubcategory :=
+              (affineZariskiRingedSite X).O)))).FullSubcategory :=
   (StacksDraft.DerivedModel.derivedCategoryBModelEquiv
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)
       (SheafOfModules.hasDerivedCategory _) (HasDerivedCategory.standard _)).trans
-    (X.quasicoherentDerivedAffineChaoticEquivalenceOfIsQuasicoherent.trans
+    ((quasicoherentDerivedAffineChaoticEquivalenceOfIsQuasicoherent X).trans
       (StacksDraft.DerivedModel.derivedCategoryBModelEquiv _
         (HasDerivedCategory.standard _) (SheafOfModules.hasDerivedCategory _)))
 
@@ -305,12 +307,12 @@ theorem Scheme.isIso_canonicalMap_affineChaotic_of_isQuasicoherent
     (M' : SheafOfModules.{u} X.ringCatSheaf)
     (hM' : SheafOfModules.isQuasicoherent X.ringCatSheaf M')
     {U V : X.affineOpens} (f : U ⟶ V) :
-    IsIso (Stacks.SheafOfModules.canonicalMap X.affineChaoticRingedSite
-      ((_root_.SheafOfModules.ofLE
-        (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-          X.affineZariskiRingedSite.J)
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)).obj
-        (X.affineOpensModuleRestriction.obj M')) f) := by
+    IsIso (Stacks.SheafOfModules.canonicalMap (affineChaoticRingedSite X)
+      ((Stacks.SheafOfModules.ofLE
+        (bot_le : (⊥ : GrothendieckTopology (affineZariskiRingedSite X).C) ≤
+          (affineZariskiRingedSite X).J)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)).obj
+        ((affineOpensModuleRestriction X).obj M')) f) := by
   have : M'.IsQuasicoherent := hM'
   have hle : (U : X.Opens) ≤ (V : X.Opens) := leOfHom f
   exact isIso_restrictionBaseChange_of_isQuasicoherent M' U.property V.property hle
@@ -334,39 +336,40 @@ hence in the image of `ε_*` at all; it is
 `StacksFrontier/AlgebraicGeometry/DerivedQCoh/AffineOpensChaoticQuasicoherentEquality.lean`. -/
 theorem Scheme.imageOfLE_le_isQuasicoherentOnSite_affineChaotic :
     Stacks.Cohomology.CompareTopologies.imageOfLE
-        (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-          X.affineZariskiRingedSite.J)
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)
+        (bot_le : (⊥ : GrothendieckTopology (affineZariskiRingedSite X).C) ≤
+          (affineZariskiRingedSite X).J)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)
         (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)) ≤
+          (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)) ≤
       SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O) := by
+        (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O) := by
   rintro N ⟨M, hM, ⟨eN⟩⟩
-  have hiso : X.affineOpensModuleRestriction.obj
-      (X.affineOpensModuleRestrictionEquivalence.inverse.obj M) ≅ M :=
-    X.affineOpensModuleRestrictionEquivalence.counitIso.app M
+  have hiso : (affineOpensModuleRestriction X).obj
+      ((affineOpensModuleRestrictionEquivalence X).inverse.obj M) ≅ M :=
+    (affineOpensModuleRestrictionEquivalence X).counitIso.app M
   have hres : SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)
-      (X.affineOpensModuleRestriction.obj
-        (X.affineOpensModuleRestrictionEquivalence.inverse.obj M)) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)
+      ((affineOpensModuleRestriction X).obj
+        ((affineOpensModuleRestrictionEquivalence X).inverse.obj M)) :=
     ObjectProperty.prop_of_iso _ hiso.symm hM
   have hM'q : SheafOfModules.isQuasicoherent X.ringCatSheaf
-      (X.affineOpensModuleRestrictionEquivalence.inverse.obj M) :=
-    X.isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf ▸
-      (X.isQuasicoherentOnSite_affineOpensModuleRestriction_iff _).1 hres
-  have hqc : ((Stacks.Cohomology.CompareTopologies.pushforward
-      (bot_le : (⊥ : GrothendieckTopology X.affineZariskiRingedSite.C) ≤
-        X.affineZariskiRingedSite.J)
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O)).obj
-        (X.affineOpensModuleRestriction.obj
-          (X.affineOpensModuleRestrictionEquivalence.inverse.obj M))).IsQuasicoherentOnSite :=
-    (Stacks.SheafOfModules.isQuasicoherent_iff_canonicalMap_isIso X.affineChaoticRingedSite
+      ((affineOpensModuleRestrictionEquivalence X).inverse.obj M) :=
+    (isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf X) ▸
+      ((isQuasicoherentOnSite_affineOpensModuleRestriction_iff X _)).1 hres
+  have hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.Cohomology.CompareTopologies.pushforward
+      (bot_le : (⊥ : GrothendieckTopology (affineZariskiRingedSite X).C) ≤
+        (affineZariskiRingedSite X).J)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O)).obj
+        ((affineOpensModuleRestriction X).obj
+          ((affineOpensModuleRestrictionEquivalence X).inverse.obj M)))) :=
+    (Stacks.SheafOfModules.isQuasicoherent_iff_canonicalMap_isIso (affineChaoticRingedSite X)
       _ rfl).2 fun {_ _} f ↦
-        X.isIso_canonicalMap_affineChaotic_of_isQuasicoherent _ hM'q f
+        (isIso_canonicalMap_affineChaotic_of_isQuasicoherent X _ hM'q f)
   exact (SheafOfModules.isQuasicoherentOnSite.{u, u, u, u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.affineChaoticRingedSite.O)).prop_of_iso
+    (Stacks.SheafOfModules.Tensor.ringSheaf (affineChaoticRingedSite X).O)).prop_of_iso
     (((Stacks.Cohomology.CompareTopologies.pushforward _ _).mapIso hiso).trans eN) hqc
 
 end AlgebraicGeometry
 
 end
+end Stacks

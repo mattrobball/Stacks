@@ -65,9 +65,10 @@ out by `AlgebraicGeometry.ProjectiveSpaceOfModule.lineSubmodule`, and not as a f
 * [Stacks Project, Tag 05F7](https://stacks.math.columbia.edu/tag/05F7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -196,3 +197,4 @@ public theorem exists_isOpen_inter_projectionCone_eq [IsAlgClosed k] [Module.Fin
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -46,50 +46,50 @@ variable {Z X : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] (𝒩 : VirtualN
 /-- The family in degree `p` at a component is the class of `𝒩|_{Z_k}` computed with any rank
 instance `n = p`. -/
 theorem componentFamily_eq (k : _root_.ConnectedComponents Z) (n : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.restrictComponent k).bundle n]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.restrictComponent k).bundle n]
     (p : ℤ) (hn : (n : ℤ) = p) :
     𝒩.componentFamily C sX sZ hZ p k =
       hn ▸ (𝒩.restrictComponent k).virtualNormalClass C ((componentAmbient i k).ι ≫ sX)
-        ((Z.connectedComponentOpens k).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
         (baseChange_structure (isPullback_componentPiece i k) C sX sZ hZ) n := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe k
   have hr : 𝒩.componentRank (ConnectedComponents.mk x) = n :=
-    Scheme.Modules.isFiniteLocallyFreeOfRank_unique (𝒩.restrictComponent _).bundle
+    AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique (𝒩.restrictComponent _).bundle
       inferInstance ‹_› ⟨x, rfl⟩
   subst hr hn
   exact 𝒩.componentFamily_rank C sX sZ hZ _
 
 section Rank
 
-variable (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+variable (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- `𝒩|_{Z_k}` has rank `r` when `𝒩` does. -/
 instance isFiniteLocallyFreeOfRank_restrictComponent_of_rank (k : _root_.ConnectedComponents Z) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.restrictComponent k).bundle r :=
-  isFiniteLocallyFreeOfRank_modulePullback (Z.connectedComponentOpens k).ι 𝒩.bundle r ‹_›
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.restrictComponent k).bundle r :=
+  isFiniteLocallyFreeOfRank_modulePullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι 𝒩.bundle r ‹_›
 
 omit [IsLocallyNoetherian X] in
 /-- When `𝒩` has rank `r` so does it on every connected component. -/
 theorem componentRank_eq_of_rank (k : _root_.ConnectedComponents Z) : 𝒩.componentRank k = r := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe k
   exact (𝒩.fiberRank_eq_componentRank _ x rfl).symm.trans
-    (Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank 𝒩.bundle r x)
+    (AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank 𝒩.bundle r x)
 
 /-- **The restriction of `c(Z ⟶ X, 𝒩)` to a piece**: on the cartesian square of `Z_k ⟶ W_k` over
 `i`, the restriction of `c(Z ⟶ X, 𝒩)` to `Z_k ⟶ W_k` (Stacks 0FDZ) is
 `c(Z_k ⟶ W_k, 𝒩|_{Z_k})` (the base change clause of Stacks 0FBK). -/
 theorem bivariantPieceRestrictionOfInvertible_virtualNormalClass
     (k : _root_.ConnectedComponents Z) :
-    bivariantPieceRestrictionOfInvertible C sZ sX i hZ r Z.connectedComponentOpens
+    bivariantPieceRestrictionOfInvertible C sZ sX i hZ r (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
         (componentAmbient i) id (le_preimage_componentAmbient i) k
         (𝒩.virtualNormalClass C sX sZ hZ r) =
       (𝒩.restrictComponent k).virtualNormalClass C ((componentAmbient i k).ι ≫ sX)
-        ((Z.connectedComponentOpens k).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
         (baseChange_structure (isPullback_componentPiece i k) C sX sZ hZ) r := by
   refine BivariantClass.ext C _ _ _ _ _ _ fun t _ n β => ?_
   refine Eq.trans ?_ ((Comparison.ofBaseChange (isPullback_componentPiece i k)
     𝒩).virtualNormalClass_cap_eq_chowGroupRestrict C sX sZ hZ r t (t ≫ (componentAmbient i k).ι)
-    rfl (pieceComparison i Z.connectedComponentOpens (componentAmbient i) id
+    rfl (pieceComparison i (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id
       (le_preimage_componentAmbient i) k t)
     (opensPullbackComparison_fst _ _ _ _ _ _) (opensPullbackComparison_snd _ _ _ _ _ _)
     (pieceComparison_comp_structureMorphism _ _ _ _ _ _ _ sZ) (Category.assoc _ _ _).symm n
@@ -101,9 +101,9 @@ theorem bivariantPieceRestrictionOfInvertible_virtualNormalClass
 theorem degreeClass_of_rank (p : ℤ) :
     𝒩.degreeClass C sX sZ hZ p =
       if h : (r : ℤ) = p then h ▸ 𝒩.virtualNormalClass C sX sZ hZ r else 0 := by
-  refine (bivariantPieceEquivOfInvertible C sZ sX i hZ p Z.connectedComponentOpens
+  refine (bivariantPieceEquivOfInvertible C sZ sX i hZ p (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
     (componentAmbient i) id (le_preimage_componentAmbient i)
-    Z.isClopenDecomposition_connectedComponentOpens).injective (funext fun k => ?_)
+    (AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens Z)).injective (funext fun k => ?_)
   refine (𝒩.bivariantPieceRestrictionOfInvertible_degreeClass C sX sZ hZ p k).trans ?_
   rw [bivariantPieceEquivOfInvertible_apply]
   split_ifs with h
@@ -112,7 +112,7 @@ theorem degreeClass_of_rank (p : ℤ) :
       𝒩.bivariantPieceRestrictionOfInvertible_virtualNormalClass C sX sZ hZ r k]
   · rw [𝒩.componentFamily_of_ne C sX sZ hZ (by rwa [𝒩.componentRank_eq_of_rank r k])]
     exact (bivariantPieceRestriction_zero C (gysinSystemOfInvertible C) sZ sX i hZ p
-      Z.connectedComponentOpens (componentAmbient i) id (le_preimage_componentAmbient i) k
+      (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id (le_preimage_componentAmbient i) k
       (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)).symm
 
 /-- **Stacks 0FBK, constant rank**: `c(Z ⟶ X, 𝒩) ∈ A^r(Z ⟶ X)`. If `𝒩` has constant rank `r`,

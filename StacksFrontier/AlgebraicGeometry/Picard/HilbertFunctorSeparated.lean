@@ -115,9 +115,9 @@ private theorem isIso_overPullback_subschemeMap_iff_comap_eq {B Q T : Scheme.{u}
   let u := subschemeMapOver q i hi
   let η := ((Over.pullback e).map u).left
   let r := pullback.fst q e
-  let α : pullback (I.subschemeι ≫ q) e ≅ pullback I.subschemeι r :=
+  let α : Limits.pullback (I.subschemeι ≫ q) e ≅ Limits.pullback I.subschemeι r :=
     (pullbackRightPullbackFstIso q e _).symm
-  let β : pullback (J.subschemeι ≫ q) e ≅ pullback J.subschemeι r :=
+  let β : Limits.pullback (J.subschemeι ≫ q) e ≅ Limits.pullback J.subschemeι r :=
     (pullbackRightPullbackFstIso q e _).symm
   let φ := pullback.map I.subschemeι r J.subschemeι r i (𝟙 _) (𝟙 Q) hi.symm (by simp)
   have hηfst : η ≫ pullback.fst (J.subschemeι ≫ q) e =
@@ -213,7 +213,7 @@ private theorem exists_closedImmersion_hom_iff_comap_sup_eq {B P : Scheme.{u}} (
 map `X ×_S T ⟶ X ×_S Q` of a morphism `u : T ⟶ Q` agree, because the base change map factors
 through the projection. -/
 private theorem comap_familyBaseChangeMap_eq_of_comap_pullback_eq {S : Scheme.{u}}
-    (X Q T : Over S) (u : T ⟶ Q) (I J : (pullback X.hom Q.hom).IdealSheafData)
+    (X Q T : Over S) (u : T ⟶ Q) (I J : (Limits.pullback X.hom Q.hom).IdealSheafData)
     (h : I.comap (pullback.fst ((Over.pullback Q.hom).obj X).hom u.left) =
       J.comap (pullback.fst ((Over.pullback Q.hom).obj X).hom u.left)) :
     I.comap (familyBaseChangeMap X u) = J.comap (familyBaseChangeMap X u) := by
@@ -222,7 +222,7 @@ private theorem comap_familyBaseChangeMap_eq_of_comap_pullback_eq {S : Scheme.{u
   have hb : b ≫ π = pullback.snd X.hom T.hom ≫ u.left := by
     dsimp [b, π, familyBaseChangeMap]
     simp [pullback.map]
-  let t : ((Over.pullback T.hom).obj X).left ⟶ pullback π u.left :=
+  let t : ((Over.pullback T.hom).obj X).left ⟶ Limits.pullback π u.left :=
     pullback.lift b (pullback.snd X.hom T.hom) hb
   have ht : t ≫ pullback.fst π u.left = b :=
     pullback.lift_fst _ _ _
@@ -279,7 +279,7 @@ public theorem isSeparated_of_representsHilbertFunctorOfRank' {S : Scheme.{u}}
     (X H : Over S) (d : ℕ)
     (hH : RepresentsHilbertFunctorOfRank X H d) :
     IsSeparated H.hom := by
-  let Q := pullback H.hom H.hom
+  let Q := Limits.pullback H.hom H.hom
   let p₁ : Q ⟶ H.left := pullback.fst H.hom H.hom
   let p₂ : Q ⟶ H.left := pullback.snd H.hom H.hom
   let q : Q ⟶ S := p₁ ≫ H.hom
@@ -295,7 +295,7 @@ public theorem isSeparated_of_representsHilbertFunctorOfRank' {S : Scheme.{u}}
     (hH.family f₂).isFiniteLocallyFreeOfRank
   obtain ⟨W₁, hW₁closed, hW₁⟩ := exists_closedImmersion_hom_iff_comap_sup_eq π I J d
   obtain ⟨W₂, hW₂closed, hW₂⟩ := exists_closedImmersion_hom_iff_comap_sup_eq π J I d
-  let r : pullback W₁.hom W₂.hom ⟶ Q := pullback.fst W₁.hom W₂.hom ≫ W₁.hom
+  let r : Limits.pullback W₁.hom W₂.hom ⟶ Q := pullback.fst W₁.hom W₂.hom ≫ W₁.hom
   have hK_I := (hW₁ r).mp ⟨Over.homMk (pullback.fst W₁.hom W₂.hom) rfl⟩
   have hK_J := (hW₂ r).mp ⟨Over.homMk (pullback.snd W₁.hom W₂.hom) pullback.condition.symm⟩
   have hg : r ≫ p₁ = r ≫ p₂ := (comp_left_eq_iff_comap_eq hH f₁ f₂ r).mpr
@@ -307,7 +307,7 @@ public theorem isSeparated_of_representsHilbertFunctorOfRank' {S : Scheme.{u}}
     ((comp_left_eq_iff_comap_eq hH f₁ f₂ δ).mp (hδ₁.trans hδ₂.symm))
   obtain ⟨d₁⟩ := (hW₁ δ).mpr hKδI
   obtain ⟨d₂⟩ := (hW₂ δ).mpr hKδJ
-  let d : H.left ⟶ pullback W₁.hom W₂.hom :=
+  let d : H.left ⟶ Limits.pullback W₁.hom W₂.hom :=
     pullback.lift d₁.left d₂.left (d₁.w.trans d₂.w.symm)
   have hd : d ≫ r = δ := by simp [d, r]
   have hrFactor : (r ≫ p₁) ≫ δ = r := by

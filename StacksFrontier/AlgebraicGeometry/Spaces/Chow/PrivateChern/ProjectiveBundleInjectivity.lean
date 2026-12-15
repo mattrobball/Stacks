@@ -54,13 +54,15 @@ good algebraic space.
 * W. Fulton, *Intersection theory*, Theorem 3.3.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
 
@@ -97,7 +99,7 @@ private theorem isProper_fst_of_isProper
     (hP : IsAlgebraicSpace D.site D.base D.base_mem P)
     (hY : IsAlgebraicSpace D.site D.base D.base_mem Y) (π : P ⟶ X)
     (hπ : IsProper D.site D.base D.base_mem π) (f : Y ⟶ X)
-    (hQ : IsAlgebraicSpace D.site D.base D.base_mem (pullback f π)) :
+    (hQ : IsAlgebraicSpace D.site D.base D.base_mem (Limits.pullback f π)) :
     IsProper D.site D.base D.base_mem (pullback.fst f π) :=
   isProper_of_isPullback D.site D.base D.base_mem hQ hP hY hX
     (IsPullback.of_hasPullback f π).flip hπ
@@ -112,7 +114,7 @@ theorem isGood_pullback_of_isProper
     (hπ : IsProper D.site D.base D.base_mem π) (sY : Y ⟶ D.space) (hY : D.IsGood sY)
     (f : Y ⟶ X) :
     D.IsGood (pullback.fst f π ≫ sY) := by
-  have hQ : IsAlgebraicSpace D.site D.base D.base_mem (pullback f π) :=
+  have hQ : IsAlgebraicSpace D.site D.base D.base_mem (Limits.pullback f π) :=
     isAlgebraicSpace_pullback D.site D.base D.base_mem f π hY.1 hP hX.1
   have hq := isProper_fst_of_isProper D hX.1 hP hY.1 π hπ f hQ
   exact ⟨hQ,
@@ -156,7 +158,7 @@ theorem hasInjectiveChowBaseChange_of_leftInverse
   have hbc := isFlat_and_hasRelativeDimension_of_isPullback D (pullback.fst f π ≫ sY) hQ
     sY hY sP hP sX hX rfl hπP sq.flip d hflat hd
   obtain ⟨Ψ, hΨ, hleft⟩ := h sY hY f hf hbc.2.1 hbc.2.2
-  exact ⟨pullback f π, pullback.fst f π ≫ sY, hQ, pullback.snd f π, pullback.fst f π, sq, rfl,
+  exact ⟨Limits.pullback f π, pullback.fst f π ≫ sY, hQ, pullback.snd f π, pullback.fst f π, sq, rfl,
     hbc.2.1, hbc.2.2,
     flatPullbackReflectsRationalEquivalence_of_leftInverse D _ hQ sY hY _ rfl d _ _ Ψ hΨ hleft⟩
 
@@ -272,7 +274,7 @@ theorem hasInjectiveChowBaseChange_of_topSegre
       (hqc : IsQuasiCompact D.site D.base D.base_mem (pullback.fst f π))
       (hflatq : IsFlat D.site D.base D.base_mem (pullback.fst f π))
       (hdq : HasRelativeDimension d D.site D.base D.base_mem (pullback.fst f π)),
-      let p : (⟨pullback f π, hQ.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨P, hP.1⟩ :=
+      let p : (⟨Limits.pullback f π, hQ.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨P, hP.1⟩ :=
         ObjectProperty.homMk (pullback.snd f π)
       let hLQ := modulePullbackInvertible p L hL
       (∀ (k : ℤ) (α : CycleGroup D (pullback.fst f π ≫ sY) (k + 1)),
@@ -304,3 +306,4 @@ theorem hasInjectiveChowBaseChange_of_topSegre
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

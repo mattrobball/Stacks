@@ -56,15 +56,17 @@ lifts and differ only in which proposition the lift is required to satisfy, so
 * [Stacks Project, Tag 04K0](https://stacks.math.columbia.edu/tag/04K0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
   {x : GeometricPoint B S hS Y.obj}
 
@@ -158,7 +160,7 @@ def restrictionPresheafFiberIso (t : GeometricPointLift B S hS f.hom x) :
           (smallEtalePostcomp B S hS f hf).op ⋙
         (liftSitePoint B S hS f t).presheafFiber ≅
       (etaleSitePoint B S hS Y.obj x Y.property).presheafFiber :=
-  colimIsoOfFinalPrecomp
+  CategoryTheory.Limits.colimIsoOfFinalPrecomp
     (Functor.Elements.π (etaleSitePoint B S hS Y.obj x Y.property).fiber).op
     (liftFiberPostcomp B S hS f hf t).op
 
@@ -208,3 +210,4 @@ theorem restrictionSheafFiberIso_toPresheafFiber (t : GeometricPointLift B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

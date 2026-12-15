@@ -372,51 +372,51 @@ end Stacks.SheafOfModules
 
 namespace Crystalline.GlobalCrystallineSituation
 
-variable {S : GlobalCrystallineSituation.{u}}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
 
 /-! ### The splitting of the sections of `𝒪_{T'}` -/
 
 /-- **`p₀` splits the restriction along the diagonal**, on the sections of `𝒪_{X/S}`. -/
-theorem crysSheafRingMap_siteι_siteP₀ (A : Thickening S) (b : crysSheafRing S A) :
-    crysSheafRingMap (firstOrderThickeningSiteι S A)
-      (crysSheafRingMap (firstOrderThickeningSiteP₀ S A) b) = b :=
-  moduleSiteRestrict_siteι_siteP₀ (SheafOfModules.unit (crystallineStructureSheaf S)) A b
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap_siteι_siteP₀ (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (b : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteι S A)
+      (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) b) = b :=
+  Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict_siteι_siteP₀ (SheafOfModules.unit (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) A b
 
 /-- **`p₀` lands in the first summand**: the differential component of a section pulled back
 along `p₀` vanishes. -/
 @[simp]
-theorem crysDiffPart_siteP₀ (A : Thickening S) (b : crysSheafRing S A) :
-    crysDiffPart A (crysSheafRingMap (firstOrderThickeningSiteP₀ S A) b) = 0 := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_siteP₀ (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (b : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) b) = 0 := rfl
 
 /-- The differential component of a section of `𝒪_{T'}`, as an additive map. -/
-def crysDiffPartHom (A : Thickening S) :
-    crysSheafRing S (firstOrderThickeningObject S A) →+ crysDiffSections A :=
-  AddMonoidHom.mk' (crysDiffPart A) (crysDiffPart_add A)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartHom (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) →+ Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A :=
+  AddMonoidHom.mk' (Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A) (Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_add A)
 
 /-- The differential component, as an additive map, is the differential component. -/
 @[simp]
-theorem crysDiffPartHom_apply (A : Thickening S)
-    (t : crysSheafRing S (firstOrderThickeningObject S A)) :
-    crysDiffPartHom A t = crysDiffPart A t := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartHom_apply (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (t : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartHom A t = Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A t := rfl
 
 /-- **The splitting `𝒪_{T'}(T') = 𝒪_T(T) ⊕ Ω` of [Stacks, Tag 07J2]**, written as the statement
 that the two components recover the section. -/
-theorem siteP₀_siteι_add_diffSection (A : Thickening S)
-    (t : crysSheafRing S (firstOrderThickeningObject S A)) :
-    crysSheafRingMap (firstOrderThickeningSiteP₀ S A)
-          (crysSheafRingMap (firstOrderThickeningSiteι S A) t) +
-        firstOrderThickeningDiffSection A (crysDiffPart A t) = t := by
-  set b := crysSheafRingMap (firstOrderThickeningSiteι S A) t with hb
-  have hker : crysSheafRingMap (firstOrderThickeningSiteι S A)
-      (t - crysSheafRingMap (firstOrderThickeningSiteP₀ S A) b) = 0 := by
-    rw [map_sub, crysSheafRingMap_siteι_siteP₀, ← hb, sub_self]
-  have hpart : crysDiffPart A (t - crysSheafRingMap (firstOrderThickeningSiteP₀ S A) b) =
-      crysDiffPart A t := by
-    have := map_sub (crysDiffPartHom A) t (crysSheafRingMap (firstOrderThickeningSiteP₀ S A) b)
-    rw [crysDiffPartHom_apply, crysDiffPartHom_apply, crysDiffPartHom_apply,
-      crysDiffPart_siteP₀, sub_zero] at this
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.siteP₀_siteι_add_diffSection (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (t : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A)
+          (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteι S A) t) +
+        Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningDiffSection A (Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A t) = t := by
+  set b := Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteι S A) t with hb
+  have hker : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteι S A)
+      (t - Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) b) = 0 := by
+    rw [map_sub, Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap_siteι_siteP₀, ← hb, sub_self]
+  have hpart : Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A (t - Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) b) =
+      Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A t := by
+    have := map_sub (Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartHom A) t (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) b)
+    rw [Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartHom_apply, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartHom_apply, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartHom_apply,
+      Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_siteP₀, sub_zero] at this
     exact this
-  have := firstOrderThickeningDiffSection_crysDiffPart A _ hker
+  have := Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningDiffSection_crysDiffPart A _ hker
   rw [hpart] at this
   rw [this]
   abel
@@ -425,243 +425,243 @@ theorem siteP₀_siteι_add_diffSection (A : Thickening S)
 
 /-- The sections of `𝒪_{X/S}` over the first-order universal thickening, as an algebra over the
 sections over the object, through `p₀`. -/
-instance algebraCrysSheafRingSiteP₀ (A : Thickening S) :
-    Algebra (crysSheafRing S A) (crysSheafRing S (firstOrderThickeningObject S A)) :=
-  (crysSheafRingMap (firstOrderThickeningSiteP₀ S A)).toAlgebra
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.algebraCrysSheafRingSiteP₀ (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Algebra (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A) (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) :=
+  (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A)).toAlgebra
 
 /-- The structure map of that algebra is the restriction map of `𝒪_{X/S}` along `p₀`. -/
-theorem algebraMap_crysSheafRing_siteP₀ (A : Thickening S) (b : crysSheafRing S A) :
-    algebraMap (crysSheafRing S A) (crysSheafRing S (firstOrderThickeningObject S A)) b =
-      crysSheafRingMap (firstOrderThickeningSiteP₀ S A) b := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.algebraMap_crysSheafRing_siteP₀ (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (b : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A) :
+    algebraMap (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A) (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) b =
+      Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) b := rfl
 
 /-- The scalars of `Γ(T, 𝒪_T)` act on `Γ(T', 𝒪_{T'})` by multiplication after `p₀`. -/
-theorem crysSheafRing_smul_def (A : Thickening S) (b : crysSheafRing S A)
-    (t : crysSheafRing S (firstOrderThickeningObject S A)) :
-    b • t = crysSheafRingMap (firstOrderThickeningSiteP₀ S A) b * t := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing_smul_def (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (b : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A)
+    (t : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) :
+    b • t = Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) b * t := rfl
 
 /-- **The differential component is semilinear over `p₀`.** -/
-theorem crysDiffPart_smul (A : Thickening S) (b : crysSheafRing S A)
-    (t : crysSheafRing S (firstOrderThickeningObject S A)) :
-    crysDiffPart A (b • t) = b • crysDiffPart A t := by
-  obtain ⟨c, ω, rfl⟩ : ∃ c ω, t = crysSheafRingMap (firstOrderThickeningSiteP₀ S A) c +
-      firstOrderThickeningDiffSection A ω :=
-    ⟨crysSheafRingMap (firstOrderThickeningSiteι S A) t, crysDiffPart A t,
-      (siteP₀_siteι_add_diffSection A t).symm⟩
-  rw [crysSheafRing_smul_def, mul_add, ← map_mul, crysSheafRingMap_siteP₀_mul_diffSection,
-    crysDiffPart_add, crysDiffPart_add, crysDiffPart_siteP₀, crysDiffPart_siteP₀,
-    crysDiffPart_diffSection, crysDiffPart_diffSection, zero_add, zero_add]
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_smul (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (b : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A)
+    (t : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A (b • t) = b • Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A t := by
+  obtain ⟨c, ω, rfl⟩ : ∃ c ω, t = Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) c +
+      Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningDiffSection A ω :=
+    ⟨Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteι S A) t, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A t,
+      (Stacks.Crystalline.GlobalCrystallineSituation.siteP₀_siteι_add_diffSection A t).symm⟩
+  rw [Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing_smul_def, mul_add, ← map_mul, Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap_siteP₀_mul_diffSection,
+    Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_add, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_add, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_siteP₀, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_siteP₀,
+    Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_diffSection, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_diffSection, zero_add, zero_add]
 
 /-- **Restriction along the diagonal, as a map of `Γ(T, 𝒪_T)`-modules.**  It is linear and not
 only semilinear because the scalars act on `𝒪_{T'}(T')` through `p₀`, which `i` splits. -/
-def crysSheafRingMapSiteιLinear (A : Thickening S) :
-    crysSheafRing S (firstOrderThickeningObject S A) →ₗ[crysSheafRing S A] crysSheafRing S A where
-  toFun := crysSheafRingMap (firstOrderThickeningSiteι S A)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMapSiteιLinear (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) →ₗ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A where
+  toFun := Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteι S A)
   map_add' := map_add _
   map_smul' b t := by
-    rw [crysSheafRing_smul_def, map_mul, crysSheafRingMap_siteι_siteP₀, smul_eq_mul,
+    rw [Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing_smul_def, map_mul, Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap_siteι_siteP₀, smul_eq_mul,
       RingHom.id_apply]
 
 /-- Restriction along the diagonal, read linearly, is restriction along the diagonal. -/
 @[simp]
-theorem crysSheafRingMapSiteιLinear_apply (A : Thickening S)
-    (t : crysSheafRing S (firstOrderThickeningObject S A)) :
-    crysSheafRingMapSiteιLinear A t = crysSheafRingMap (firstOrderThickeningSiteι S A) t := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMapSiteιLinear_apply (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (t : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMapSiteιLinear A t = Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteι S A) t := rfl
 
 /-- **The differential component, as a map of `Γ(T, 𝒪_T)`-modules.** -/
-def crysDiffPartLinear (A : Thickening S) :
-    crysSheafRing S (firstOrderThickeningObject S A) →ₗ[crysSheafRing S A] crysDiffSections A where
-  toFun := crysDiffPart A
-  map_add' := crysDiffPart_add A
-  map_smul' := crysDiffPart_smul A
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartLinear (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) →ₗ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A where
+  toFun := Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A
+  map_add' := Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_add A
+  map_smul' := Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_smul A
 
 /-- The differential component, read linearly, is the differential component. -/
 @[simp]
-theorem crysDiffPartLinear_apply (A : Thickening S)
-    (t : crysSheafRing S (firstOrderThickeningObject S A)) :
-    crysDiffPartLinear A t = crysDiffPart A t := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartLinear_apply (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (t : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartLinear A t = Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A t := rfl
 
 /-- **A differential, read as a section of `𝒪_{T'}`, linearly in the differential.**  The
 scalars of `Γ(T, 𝒪_T)` act on `𝒪_{T'}(T')` through `p₀`, and `p₀(b) · ω = b · ω`. -/
-def firstOrderDiffSectionLinear (A : Thickening S) :
-    crysDiffSections A →ₗ[crysSheafRing S A]
-      crysSheafRing S (firstOrderThickeningObject S A) where
-  toFun := firstOrderThickeningDiffSection A
-  map_add' := firstOrderThickeningDiffSection_add A
-  map_smul' b ω := (crysSheafRingMap_siteP₀_mul_diffSection A b ω).symm
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffSectionLinear (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A →ₗ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A]
+      Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) where
+  toFun := Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningDiffSection A
+  map_add' := Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningDiffSection_add A
+  map_smul' b ω := (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap_siteP₀_mul_diffSection A b ω).symm
 
 /-- A differential read linearly as a section of `𝒪_{T'}` is that reading. -/
 @[simp]
-theorem firstOrderDiffSectionLinear_apply (A : Thickening S) (ω : crysDiffSections A) :
-    firstOrderDiffSectionLinear A ω = firstOrderThickeningDiffSection A ω := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffSectionLinear_apply (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (ω : Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A) :
+    Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffSectionLinear A ω = Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningDiffSection A ω := rfl
 
-variable (M : SheafOfModules.{u} (crystallineStructureSheaf S))
+variable (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S))
 
 /-- The bilinear datum of
 `Crystalline.GlobalCrystallineSituation.extensionSectionsMap`. -/
-def extensionSectionsAux (A : Thickening S) :
-    crysSheafRing S (firstOrderThickeningObject S A) →+
-      (M.val.obj (op A) →+ M.val.obj (op (firstOrderThickeningObject S A))) :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsAux (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) →+
+      (M.val.obj (op A) →+ M.val.obj (op (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A))) :=
   AddMonoidHom.mk'
     (fun t ↦ AddMonoidHom.mk'
-      (fun s ↦ t • moduleSiteRestrict M (firstOrderThickeningSiteP₀ S A) s)
+      (fun s ↦ t • Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) s)
       (fun s s' ↦ by rw [map_add, smul_add]))
     (fun t t' ↦ by
       ext s
-      change (t + t') • moduleSiteRestrict M (firstOrderThickeningSiteP₀ S A) s =
-        t • moduleSiteRestrict M (firstOrderThickeningSiteP₀ S A) s +
-          t' • moduleSiteRestrict M (firstOrderThickeningSiteP₀ S A) s
+      change (t + t') • Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) s =
+        t • Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) s +
+          t' • Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) s
       rw [add_smul])
 
 /-- **The base change of the sections of `F` along `p₀`**, on the algebraic tensor product of
 global sections: the map `Γ(T', 𝒪_{T'}) ⊗_{Γ(T, 𝒪_T)} Γ(T, F_T) ⟶ Γ(T', F_{T'})` sending
 `b ⊗ s` to `b · p₀^* s`. -/
-def extensionSectionsMap (A : Thickening S) :
-    crysSheafRing S (firstOrderThickeningObject S A) ⊗[crysSheafRing S A] M.val.obj (op A) →+
-      M.val.obj (op (firstOrderThickeningObject S A)) :=
-  TensorProduct.liftAddHom (extensionSectionsAux M A) (fun b t s ↦ by
-    change (b • t) • moduleSiteRestrict M (firstOrderThickeningSiteP₀ S A) s =
-      t • moduleSiteRestrict M (firstOrderThickeningSiteP₀ S A) (b • s)
-    rw [map_smulₛₗ, crysSheafRing_smul_def, smul_smul, mul_comm])
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A) →+
+      M.val.obj (op (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) :=
+  TensorProduct.liftAddHom (Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsAux M A) (fun b t s ↦ by
+    change (b • t) • Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) s =
+      t • Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) (b • s)
+    rw [map_smulₛₗ, Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing_smul_def, smul_smul, mul_comm])
 
 /-- **The base change of scalars on a pure tensor**: `t ⊗ s ↦ t · p₀^* s`. -/
 @[simp]
-theorem extensionSectionsMap_tmul (A : Thickening S)
-    (t : crysSheafRing S (firstOrderThickeningObject S A)) (s : M.val.obj (op A)) :
-    extensionSectionsMap M A (t ⊗ₜ[crysSheafRing S A] s) =
-      t • moduleSiteRestrict M (firstOrderThickeningSiteP₀ S A) s :=
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap_tmul (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (t : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) (s : M.val.obj (op A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap M A (t ⊗ₜ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] s) =
+      t • Stacks.Crystalline.GlobalCrystallineSituation.moduleSiteRestrict M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A) s :=
   TensorProduct.liftAddHom_tmul _ _ t s
 
 /-! ### The splitting of the base change -/
 
 /-- The reading of the second summand of the splitting `Γ(T', 𝒪_{T'}) = Γ(T, 𝒪_T) ⊕ Ω` inside
 the base change, `Ω ⊗_D Γ(T, F_T) ⟶ Γ(T', 𝒪_{T'}) ⊗_D Γ(T, F_T)`. -/
-def firstOrderDiffTensorMap (A : Thickening S) :
-    crysDiffSections A ⊗[crysSheafRing S A] M.val.obj (op A) →ₗ[crysSheafRing S A]
-      crysSheafRing S (firstOrderThickeningObject S A) ⊗[crysSheafRing S A] M.val.obj (op A) :=
-  TensorProduct.map (firstOrderDiffSectionLinear A) LinearMap.id
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A) →ₗ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A]
+      Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A) :=
+  TensorProduct.map (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffSectionLinear A) LinearMap.id
 
 /-- The second summand of the splitting, on a pure tensor. -/
 @[simp]
-theorem firstOrderDiffTensorMap_tmul (A : Thickening S) (ω : crysDiffSections A)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap_tmul (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (ω : Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A)
     (s : M.val.obj (op A)) :
-    firstOrderDiffTensorMap M A (ω ⊗ₜ[crysSheafRing S A] s) =
-      firstOrderThickeningDiffSection A ω ⊗ₜ[crysSheafRing S A] s :=
+    Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap M A (ω ⊗ₜ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] s) =
+      Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningDiffSection A ω ⊗ₜ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] s :=
   TensorProduct.map_tmul _ _ ω s
 
 /-- **The splitting of [Stacks, Tag 07J2], read on the base change of the sections**: the map
 `Γ(T, F_T) × (Ω ⊗_D Γ(T, F_T)) ⟶ Γ(T', 𝒪_{T'}) ⊗_D Γ(T, F_T)`, `(s, z) ↦ 1 ⊗ s + z`. -/
-def firstOrderSplitTensor (A : Thickening S) :
-    M.val.obj (op A) × (crysDiffSections A ⊗[crysSheafRing S A] M.val.obj (op A)) →+
-      crysSheafRing S (firstOrderThickeningObject S A) ⊗[crysSheafRing S A] M.val.obj (op A) :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    M.val.obj (op A) × (Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A)) →+
+      Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A) :=
   AddMonoidHom.mk'
-    (fun x ↦ (1 : crysSheafRing S (firstOrderThickeningObject S A)) ⊗ₜ[crysSheafRing S A] x.1 +
-      firstOrderDiffTensorMap M A x.2)
+    (fun x ↦ (1 : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) ⊗ₜ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] x.1 +
+      Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap M A x.2)
     (fun x y ↦ by
-      change (1 : crysSheafRing S (firstOrderThickeningObject S A)) ⊗ₜ[crysSheafRing S A]
-            (x.1 + y.1) + firstOrderDiffTensorMap M A (x.2 + y.2) = _
+      change (1 : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) ⊗ₜ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A]
+            (x.1 + y.1) + Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap M A (x.2 + y.2) = _
       rw [TensorProduct.tmul_add, map_add]
       abel)
 
 /-- The splitting of the base change, on a pair. -/
 @[simp]
-theorem firstOrderSplitTensor_apply (A : Thickening S) (s : M.val.obj (op A))
-    (z : crysDiffSections A ⊗[crysSheafRing S A] M.val.obj (op A)) :
-    firstOrderSplitTensor M A (s, z) =
-      (1 : crysSheafRing S (firstOrderThickeningObject S A)) ⊗ₜ[crysSheafRing S A] s +
-        firstOrderDiffTensorMap M A z := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor_apply (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (s : M.val.obj (op A))
+    (z : Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor M A (s, z) =
+      (1 : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) ⊗ₜ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] s +
+        Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap M A z := rfl
 
 /-- **The inverse of the splitting of
 `Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor`**: a pure tensor `t ⊗ s` goes to
 the pair `(i^*(t) · s, dpart(t) ⊗ s)` of its two components under the splitting
 `Γ(T', 𝒪_{T'}) = Γ(T, 𝒪_T) ⊕ Ω` of [Stacks, Tag 07J2]. -/
-def firstOrderSplitTensorInv (A : Thickening S) :
-    crysSheafRing S (firstOrderThickeningObject S A) ⊗[crysSheafRing S A] M.val.obj (op A) →ₗ[
-        crysSheafRing S A]
-      M.val.obj (op A) × (crysDiffSections A ⊗[crysSheafRing S A] M.val.obj (op A)) :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A) →ₗ[
+        Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A]
+      M.val.obj (op A) × (Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A)) :=
   LinearMap.prod
-    ((TensorProduct.lid (crysSheafRing S A) (M.val.obj (op A))).toLinearMap ∘ₗ
-      TensorProduct.map (crysSheafRingMapSiteιLinear A) LinearMap.id)
-    (TensorProduct.map (crysDiffPartLinear A) LinearMap.id)
+    ((TensorProduct.lid (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A) (M.val.obj (op A))).toLinearMap ∘ₗ
+      TensorProduct.map (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMapSiteιLinear A) LinearMap.id)
+    (TensorProduct.map (Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartLinear A) LinearMap.id)
 
 /-- The inverse of the splitting, on a pure tensor. -/
 @[simp]
-theorem firstOrderSplitTensorInv_tmul (A : Thickening S)
-    (t : crysSheafRing S (firstOrderThickeningObject S A)) (s : M.val.obj (op A)) :
-    firstOrderSplitTensorInv M A (t ⊗ₜ[crysSheafRing S A] s) =
-      (crysSheafRingMap (firstOrderThickeningSiteι S A) t • s,
-        crysDiffPart A t ⊗ₜ[crysSheafRing S A] s) := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv_tmul (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (t : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) (s : M.val.obj (op A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv M A (t ⊗ₜ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] s) =
+      (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteι S A) t • s,
+        Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A t ⊗ₜ[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] s) := by
   refine Prod.ext ?_ ?_ <;>
-    simp [firstOrderSplitTensorInv, crysSheafRingMapSiteιLinear, crysDiffPartLinear]
+    simp [Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv, Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMapSiteιLinear, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPartLinear]
 
 /-- The differential component of the unit section of `𝒪_{T'}` vanishes. -/
 @[simp]
-theorem crysDiffPart_one (A : Thickening S) :
-    crysDiffPart A (1 : crysSheafRing S (firstOrderThickeningObject S A)) = 0 := by
-  rw [← map_one (crysSheafRingMap (firstOrderThickeningSiteP₀ S A)), crysDiffPart_siteP₀]
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_one (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart A (1 : Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) = 0 := by
+  rw [← map_one (Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A)), Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_siteP₀]
 
 /-- The inverse of the splitting undoes the second summand. -/
-theorem firstOrderSplitTensorInv_firstOrderDiffTensorMap (A : Thickening S)
-    (z : crysDiffSections A ⊗[crysSheafRing S A] M.val.obj (op A)) :
-    firstOrderSplitTensorInv M A (firstOrderDiffTensorMap M A z) = (0, z) := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv_firstOrderDiffTensorMap (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (z : Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv M A (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap M A z) = (0, z) := by
   induction z using TensorProduct.inductionOn with
   | tmul ω s =>
-      rw [firstOrderDiffTensorMap_tmul, firstOrderSplitTensorInv_tmul,
-        crysSheafRingMap_siteι_diffSection, crysDiffPart_diffSection, zero_smul]
+      rw [Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap_tmul, Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv_tmul,
+        Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRingMap_siteι_diffSection, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_diffSection, zero_smul]
   | add z z' hz hz' => rw [map_add, map_add, hz, hz', Prod.mk_add_mk, add_zero]
 
 /-- **The splitting of [Stacks, Tag 07J2] on the base change of the sections**, as an additive
 equivalence `Γ(T, F_T) × (Ω ⊗_D Γ(T, F_T)) ≃+ Γ(T', 𝒪_{T'}) ⊗_D Γ(T, F_T)`. -/
-def firstOrderSplitTensorEquiv (A : Thickening S) :
-    M.val.obj (op A) × (crysDiffSections A ⊗[crysSheafRing S A] M.val.obj (op A)) ≃+
-      crysSheafRing S (firstOrderThickeningObject S A) ⊗[crysSheafRing S A] M.val.obj (op A) where
-  toFun := firstOrderSplitTensor M A
-  invFun := firstOrderSplitTensorInv M A
-  map_add' := map_add (firstOrderSplitTensor M A)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorEquiv (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    M.val.obj (op A) × (Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A)) ≃+
+      Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A) where
+  toFun := Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor M A
+  invFun := Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv M A
+  map_add' := map_add (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor M A)
   left_inv x := by
-    rw [firstOrderSplitTensor_apply, map_add, firstOrderSplitTensorInv_tmul,
-      firstOrderSplitTensorInv_firstOrderDiffTensorMap, map_one, crysDiffPart_one, one_smul,
+    rw [Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor_apply, map_add, Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv_tmul,
+      Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv_firstOrderDiffTensorMap, map_one, Stacks.Crystalline.GlobalCrystallineSituation.crysDiffPart_one, one_smul,
       TensorProduct.zero_tmul, Prod.mk_add_mk, add_zero, zero_add]
   right_inv t := by
     induction t using TensorProduct.inductionOn with
     | tmul t s =>
-        rw [firstOrderSplitTensorInv_tmul, firstOrderSplitTensor_apply,
-          firstOrderDiffTensorMap_tmul, ← TensorProduct.smul_tmul, crysSheafRing_smul_def,
-          mul_one, ← TensorProduct.add_tmul, siteP₀_siteι_add_diffSection]
+        rw [Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorInv_tmul, Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor_apply,
+          Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap_tmul, ← TensorProduct.smul_tmul, Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing_smul_def,
+          mul_one, ← TensorProduct.add_tmul, Stacks.Crystalline.GlobalCrystallineSituation.siteP₀_siteι_add_diffSection]
     | add t t' ht ht' => rw [map_add, map_add, ht, ht']
 
 /-! ### The two base-change maps agree -/
 
 /-- **On the second summand the base change of the sections is the canonical map of
 [Stacks, Tag 07J6].** -/
-theorem extensionSectionsMap_firstOrderDiffTensorMap (A : Thickening S)
-    (z : crysDiffSections A ⊗[crysSheafRing S A] M.val.obj (op A)) :
-    extensionSectionsMap M A (firstOrderDiffTensorMap M A z) = diffAction M A z := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap_firstOrderDiffTensorMap (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (z : Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap M A (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap M A z) = Stacks.Crystalline.GlobalCrystallineSituation.diffAction M A z := by
   induction z using TensorProduct.inductionOn with
-  | tmul ω s => rw [firstOrderDiffTensorMap_tmul, extensionSectionsMap_tmul, diffAction_tmul]
+  | tmul ω s => rw [Stacks.Crystalline.GlobalCrystallineSituation.firstOrderDiffTensorMap_tmul, Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap_tmul, Stacks.Crystalline.GlobalCrystallineSituation.diffAction_tmul]
   | add z z' hz hz' => rw [map_add, map_add, map_add, hz, hz']
 
 /-- **The base-change map on global sections of
 `Crystalline.GlobalCrystallineSituation.firstOrderSectionsMap` is the base change of the sections
 along `p₀`**, read through the splitting `Γ(T', 𝒪_{T'}) = Γ(T, 𝒪_T) ⊕ Ω` of
 [Stacks, Tag 07J2]. -/
-theorem extensionSectionsMap_firstOrderSplitTensorEquiv (A : Thickening S)
-    (x : M.val.obj (op A) × (crysDiffSections A ⊗[crysSheafRing S A] M.val.obj (op A))) :
-    extensionSectionsMap M A (firstOrderSplitTensorEquiv M A x) = firstOrderSectionsMap M A x := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap_firstOrderSplitTensorEquiv (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (x : M.val.obj (op A) × (Stacks.Crystalline.GlobalCrystallineSituation.crysDiffSections A ⊗[Stacks.Crystalline.GlobalCrystallineSituation.crysSheafRing S A] M.val.obj (op A))) :
+    Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap M A (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorEquiv M A x) = Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSectionsMap M A x := by
   obtain ⟨s, z⟩ := x
-  change extensionSectionsMap M A (firstOrderSplitTensor M A (s, z)) = _
-  rw [firstOrderSplitTensor_apply, map_add, extensionSectionsMap_tmul,
-    extensionSectionsMap_firstOrderDiffTensorMap, one_smul, firstOrderSectionsMap_apply]
+  change Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap M A (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor M A (s, z)) = _
+  rw [Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensor_apply, map_add, Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap_tmul,
+    Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap_firstOrderDiffTensorMap, one_smul, Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSectionsMap_apply]
 
 /-- **The bijectivity of [Stacks, Tag 07J6] on global sections is the bijectivity of the base
 change of the sections along `p₀`.**  Unconditional: the two maps differ by the additive
 equivalence `Γ(T', 𝒪_{T'}) ⊗_D Γ(T, F_T) ≅ Γ(T, F_T) ⊕ (Ω ⊗_D Γ(T, F_T))` that the splitting
 `Γ(T', 𝒪_{T'}) = Γ(T, 𝒪_T) ⊕ Ω` of [Stacks, Tag 07J2] induces. -/
-theorem bijective_firstOrderSectionsMap_iff_bijective_extensionSectionsMap (A : Thickening S) :
-    Function.Bijective (firstOrderSectionsMap M A) ↔
-      Function.Bijective (extensionSectionsMap M A) := by
-  rw [show (firstOrderSectionsMap M A : _ → _) =
-      (extensionSectionsMap M A) ∘ (firstOrderSplitTensorEquiv M A) from
-    funext fun x ↦ (extensionSectionsMap_firstOrderSplitTensorEquiv M A x).symm,
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.bijective_firstOrderSectionsMap_iff_bijective_extensionSectionsMap (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSectionsMap M A) ↔
+      Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap M A) := by
+  rw [show (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSectionsMap M A : _ → _) =
+      (Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap M A) ∘ (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderSplitTensorEquiv M A) from
+    funext fun x ↦ (Stacks.Crystalline.GlobalCrystallineSituation.extensionSectionsMap_firstOrderSplitTensorEquiv M A x).symm,
     EquivLike.bijective_comp]
 
 end Crystalline.GlobalCrystallineSituation

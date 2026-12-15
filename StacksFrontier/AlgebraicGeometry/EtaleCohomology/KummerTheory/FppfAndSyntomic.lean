@@ -54,9 +54,10 @@ fully faithful and preserves kernels, so it reflects the cokernel as well.
 * [Stacks Project, Tag 040N](https://stacks.math.columbia.edu/tag/040N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -537,7 +538,7 @@ end
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -556,3 +557,4 @@ public theorem exists_syntomic_cover_with_root (n : ℕ) (hn : 0 < n)
 end AlgebraicGeometry
 
 end
+end Stacks

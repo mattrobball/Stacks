@@ -426,7 +426,7 @@ theorem bundleChernCapFamily_eq_binomialTransform (E' : X.Modules)
     haveI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E'
       (n + 1)
     ∀ (g : bundle E' ⟶ bundle E) [IsIso g] (_ : g ≫ bundleProj E = bundleProj E')
-      (_ : bundleTwist E' ≅ Scheme.Modules.tensorObj
+      (_ : bundleTwist E' ≅ AlgebraicGeometry.Scheme.Modules.tensorObj
         ((Scheme.Modules.pullback g).obj (bundleTwist E))
         ((Scheme.Modules.pullback (bundleProj E')).obj L))
       (k : ℤ) (α : chowGroup C sX k) {m : ℕ} (_ : m ≤ n + 1),
@@ -492,7 +492,7 @@ theorem chernCap_eq_sum_of_bundleIso (E E' : X.Modules) (r : ℕ)
       haveI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E r
       haveI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E' r
       ∃ g : bundle E' ⟶ bundle E, IsIso g ∧ g ≫ bundleProj E = bundleProj E' ∧
-        Nonempty (bundleTwist E' ≅ Scheme.Modules.tensorObj
+        Nonempty (bundleTwist E' ≅ AlgebraicGeometry.Scheme.Modules.tensorObj
           ((Scheme.Modules.pullback g).obj (bundleTwist E))
           ((Scheme.Modules.pullback (bundleProj E')).obj L)))
     (k : ℤ) (i : Fin (r + 1)) (α : chowGroup C sX k) :

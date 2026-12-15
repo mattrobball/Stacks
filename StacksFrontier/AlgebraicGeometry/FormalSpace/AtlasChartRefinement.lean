@@ -61,15 +61,17 @@ sheaf with an étale cover by formal algebraic spaces.
 * [Stacks Project, Tag 0AKX](https://stacks.math.columbia.edu/tag/0AKX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The refinement of an atlas against an affine étale chart.** Let `X` be a formal algebraic
 space over `S`, let `{Xᵢ ⟶ X}` be an atlas as in Definition **Stacks 0AIM**, and let
@@ -89,7 +91,7 @@ theorem exists_affineEtaleFamily_over_chart_of_atlas
     (hXiet : ∀ i, IsRepresentableEtale B S hS (fi i))
     (hcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fi))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fi))
     {Y : FppfSheaf B S hS} (g : Y ⟶ X)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y) (hg : IsRepresentableEtale B S hS g) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
@@ -98,11 +100,11 @@ theorem exists_affineEtaleFamily_over_chart_of_atlas
       (∀ k, IsAffineFormalAlgebraicSpace B S hS (U k)) ∧
       (∀ k, IsRepresentableEtale B S hS (w k)) ∧
       (∀ k, IsRepresentableEtale B S hS (v k)) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc w) := by
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc w) := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   -- the fibre products of the atlas members with the chart, Stacks 0AJ3
-  have hfib : ∀ i, IsFormalAlgebraicSpace B S hS (pullback (fi i) g) := fun i ↦
+  have hfib : ∀ i, IsFormalAlgebraicSpace B S hS (Limits.pullback (fi i) g) := fun i ↦
     isFormalAlgebraicSpace_pullback_chart_of_isFormalAlgebraicSpace B S hS (fi i) g hX
       (hXiaff i) (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hY)
   choose J U a hUaff hUet hUcov using fun i ↦ (hfib i).2
@@ -117,22 +119,23 @@ theorem exists_affineEtaleFamily_over_chart_of_atlas
     fun k ↦ IsRepresentableEtale.comp B S hS (hUet k.1 k.2) (hsnd k.1),
     fun k ↦ IsRepresentableEtale.comp B S hS (hUet k.1 k.2) (hfst k.1), ?_⟩
   -- joint local surjectivity, by the epimorphy of the two stages
-  let q (i : I) : (∐ fun j ↦ U i j) ⟶ pullback (fi i) g := Sigma.desc (a i)
-  let e : (∐ fun k : Σ i, J i ↦ U k.1 k.2) ⟶ (∐ fun i ↦ pullback (fi i) g) :=
-    Sigma.desc fun k ↦ a k.1 k.2 ≫ Sigma.ι (fun i ↦ pullback (fi i) g) k.1
+  let q (i : I) : (∐ fun j ↦ U i j) ⟶ Limits.pullback (fi i) g := Limits.Sigma.desc (a i)
+  let e : (∐ fun k : Σ i, J i ↦ U k.1 k.2) ⟶ (∐ fun i ↦ Limits.pullback (fi i) g) :=
+    Limits.Sigma.desc fun k ↦ a k.1 k.2 ≫ Sigma.ι (fun i ↦ Limits.pullback (fi i) g) k.1
   have he : Epi e := by
     refine ⟨fun {T} k l hkl ↦ Sigma.hom_ext _ _ fun i ↦ ?_⟩
     have : Epi (q i) := (Sheaf.isLocallySurjective_iff_epi (q i)).mp (hUcov i)
     refine (cancel_epi (q i)).1 (Sigma.hom_ext _ _ fun j ↦ ?_)
     simpa [q, e] using congrArg (Sigma.ι (fun k : Σ i, J i ↦ U k.1 k.2) ⟨i, j⟩ ≫ ·) hkl
-  have hcomp : e ≫ (Sigma.desc fun i ↦ pullback.snd (fi i) g)
-      = Sigma.desc fun k : Σ i, J i ↦ a k.1 k.2 ≫ pullback.snd (fi k.1) g :=
+  have hcomp : e ≫ (Limits.Sigma.desc fun i ↦ pullback.snd (fi i) g)
+      = Limits.Sigma.desc fun k : Σ i, J i ↦ a k.1 k.2 ≫ pullback.snd (fi k.1) g :=
     Sigma.hom_ext _ _ fun k ↦ by simp [e]
   have := (Sheaf.isLocallySurjective_iff_epi _).mp
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g fi hcover)
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g fi hcover)
   rw [← hcomp]
   exact (Sheaf.isLocallySurjective_iff_epi _).mpr (epi_comp e _)
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

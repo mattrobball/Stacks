@@ -83,17 +83,19 @@ Finiteness of the sections over the identity chart, which
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The identity chart is terminal -/
 
@@ -126,7 +128,7 @@ change (`Module.IsFiniteLocallyFreeOfRank.baseChange`), and
 ranks. -/
 theorem isFiniteLocallyFreeOfRank_of_selfChart
     (H : Modules.{u, u} B S hS (yoneda.obj W) hW) (hH : IsCartesianOnAffineCharts H)
-    (hWaff : IsAffine (chartScheme (selfChart B S hS W))) (s : ℕ)
+    (hWaff : AlgebraicGeometry.IsAffine (chartScheme (selfChart B S hS W))) (s : ℕ)
     (hfin : Module.Finite (chartRing B S hS (yoneda.obj W) hW (selfChart B S hS W))
       (H.val.obj (op (selfChart B S hS W))))
     (hs : Module.IsFiniteLocallyFreeOfRank
@@ -181,7 +183,7 @@ private noncomputable def modulePullbackSectionsEquiv {X Y : AlgebraicSpaces B S
     (V : SmallEtale B S hS X.obj) :
     (((modulePullback B S hS f).obj G).val.obj (op V)) ≃ₗ[chartRing B S hS X.obj X.property V]
       (((etaleModulePullback.{u, u} B S hS f hf).obj G).val.obj (op V)) :=
-  ((SheafOfModules.evaluation
+  ((_root_.SheafOfModules.evaluation
     (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS X.obj X.property).O) (op V)).mapIso
       ((modulePullbackIsoEtaleModulePullback B S hS f hf).app G)).toLinearEquiv
@@ -234,7 +236,7 @@ away-localization and the sections are the localized module, so the basis transp
 basis of the localized module, which is finite because that module is. -/
 theorem exists_basicOpen_chart_basis_of_isFiniteLocallyFree (H : Modules.{u, u} B S hS F hF)
     (hH : IsCartesianOnAffineCharts H) {V : SmallEtale B S hS F}
-    (hV : IsAffine (chartScheme V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hfree : Module.IsFiniteLocallyFree (chartRing B S hS F hF V) (H.val.obj (op V)))
     (z : chartScheme V) :
     ∃ (g : chartRing B S hS F hF V) (n : ℕ), z ∈ (chartScheme V).basicOpen g ∧
@@ -246,7 +248,7 @@ theorem exists_basicOpen_chart_basis_of_isFiniteLocallyFree (H : Modules.{u, u} 
   have := hV
   have hle : (⊤ : (chartScheme V).Opens) ≤
       ⨆ f : (Set.range gf), (chartScheme V).basicOpen f.val :=
-    (isAffineOpen_top (chartScheme V)).self_le_iSup_basicOpen_iff.mpr hspan
+    (AlgebraicGeometry.isAffineOpen_top (chartScheme V)).self_le_iSup_basicOpen_iff.mpr hspan
   obtain ⟨f, hzf⟩ := TopologicalSpace.Opens.mem_iSup.mp
     (hle (show z ∈ (⊤ : (chartScheme V).Opens) from trivial))
   obtain ⟨i, hi⟩ := f.property
@@ -298,8 +300,8 @@ sections are genuinely free; `AlgebraicGeometry.Space.openChart_selfChart_eq_eta
 to every chart of the piece. -/
 theorem exists_basicOpen_isFiniteLocallyFreeOfRank (W : BigFppfOver B S hS)
     (hW : IsAlgebraicSpace B S hS (yoneda.obj W)) (H : Modules.{u, u} B S hS (yoneda.obj W) hW)
-    (hHqc : H.IsQuasicoherentOnSite)
-    (hWaff : IsAffine (chartScheme (selfChart B S hS W)))
+    (hHqc : (SheafOfModules.IsQuasicoherentOnSite H))
+    (hWaff : AlgebraicGeometry.IsAffine (chartScheme (selfChart B S hS W)))
     (hfree : Module.IsFiniteLocallyFree
       (chartRing B S hS (yoneda.obj W) hW (selfChart B S hS W))
       (H.val.obj (op (selfChart B S hS W))))
@@ -360,11 +362,11 @@ The isomorphism is left abstract on purpose: with a concrete
 `AlgebraicGeometry.Space.restrictToChart` in its place, unification has to reduce a
 sheafification carrying the `HasSheafify` instance of an essentially small site, which does not
 terminate in the available budget. -/
-private theorem flat_sections_of_iso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
+private theorem flat_sections_of_iso {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
     (V : Y.Opens) (h : Module.Flat Γ(Y, V) Γ(N, V)) :
     Module.Flat Γ(Y, V) Γ(M, V) := by
   have := h
-  let l := ((SheafOfModules.evaluation Y.ringCatSheaf (op V)).mapIso e).toLinearEquiv
+  let l := ((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op V)).mapIso e).toLinearEquiv
   exact Module.Flat.of_semilinearEquiv (RingEquiv.refl Γ(Y, V))
     (show (Γ(M, V) : Type u) ≃+ (Γ(N, V) : Type u) from l.toAddEquiv)
     fun a m => l.map_smul a m
@@ -400,8 +402,8 @@ on an affine representing scheme is flatness of its global sections; those are t
 the module over the identity chart. -/
 theorem flat_sections_selfChart_of_isFlatOver_id (T : BigFppfOver B S hS)
     (hT : IsAlgebraicSpace B S hS (yoneda.obj T)) (G : Modules.{u, u} B S hS (yoneda.obj T) hT)
-    (hGqc : G.IsQuasicoherentOnSite) (hflat : IsFlatOver B S hS hT (𝟙 (yoneda.obj T)) G)
-    (hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hflat : IsFlatOver B S hS hT (𝟙 (yoneda.obj T)) G)
+    (hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     Module.Flat (chartRing B S hS (yoneda.obj T) hT (selfChart B S hS T))
       (G.val.obj (op (selfChart B S hS T))) := by
   have := hTaff
@@ -410,7 +412,7 @@ theorem flat_sections_selfChart_of_isFlatOver_id (T : BigFppfOver B S hS)
       (restrictToChartIsoChartRestrictionSheaf B S hS ⟨yoneda.obj T, hT⟩ G
         (selfChart B S hS T)).symm ⊤ ?_)
   exact flat_sections_representedZariskiRestriction_of_isFlatOver_id B S hS T hT G hGqc hflat ⊤
-    (isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj T))
+    (AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj T))
 
 /-- **The sections over the identity chart of an affine object of a quasi-coherent module of
 finite presentation flat over its own space are finite locally free.**  This is Stacks 00NX, the
@@ -421,9 +423,9 @@ finitely presented by Stacks 0CZ3,
 flat by `AlgebraicGeometry.Space.flat_sections_selfChart_of_isFlatOver_id`. -/
 theorem isFiniteLocallyFree_sections_selfChart (T : BigFppfOver B S hS)
     (hT : IsAlgebraicSpace B S hS (yoneda.obj T)) (G : Modules.{u, u} B S hS (yoneda.obj T) hT)
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (hflat : IsFlatOver B S hS hT (𝟙 (yoneda.obj T)) G)
-    (hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     Module.IsFiniteLocallyFree (chartRing B S hS (yoneda.obj T) hT (selfChart B S hS T))
       (G.val.obj (op (selfChart B S hS T))) :=
   (Module.isFiniteLocallyFree_iff _ _).2
@@ -447,9 +449,9 @@ is the single `s` that
 and then `AlgebraicGeometry.Space.existsUnique_lift_fittingRankStratum_iff` consume. -/
 theorem exists_basicOpen_isFiniteLocallyFreeOfRank_of_isFlatOver_id (W : BigFppfOver B S hS)
     (hW : IsAlgebraicSpace B S hS (yoneda.obj W)) (H : Modules.{u, u} B S hS (yoneda.obj W) hW)
-    (hHqc : H.IsQuasicoherentOnSite) (hHfp : SheafOfModules.IsFinitePresentationOnSite H)
+    (hHqc : (SheafOfModules.IsQuasicoherentOnSite H)) (hHfp : SheafOfModules.IsFinitePresentationOnSite H)
     (hflat : IsFlatOver B S hS hW (𝟙 (yoneda.obj W)) H)
-    (hWaff : IsAffine (chartScheme (selfChart B S hS W)))
+    (hWaff : AlgebraicGeometry.IsAffine (chartScheme (selfChart B S hS W)))
     (z : (BigFppfOver.toScheme B S hS).obj W) :
     ∃ (g : chartRing B S hS (yoneda.obj W) hW (selfChart B S hS W)) (n : ℕ),
       z ∈ ((BigFppfOver.toScheme B S hS).obj W).basicOpen g ∧
@@ -468,3 +470,4 @@ end FromFlatness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

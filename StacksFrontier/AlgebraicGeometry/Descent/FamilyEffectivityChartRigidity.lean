@@ -43,6 +43,7 @@ projections of the charts `AlgebraicGeometry.DescentData.Chart.ofIso` and
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -50,12 +51,13 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DescentData
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 namespace Chart
 
@@ -108,7 +110,7 @@ theorem hom_ext_of_proj_comp_eq (hfaith : (canonicalFamilyDescentFunctor f).func
 /-- **A morphism out of the scheme a chart is built on is determined by its composites with the
 projections of the chart**, for a datum relative to a covering family for the fpqc topology. -/
 theorem hom_ext_of_proj_comp_eq_of_fpqc {𝒰 : PreZeroHypercover.{u} S}
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) {D : DescentData 𝒰.f}
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) {D : DescentData 𝒰.f}
     (C : D.Chart) {T : Over S} {a b : C.base ⟶ T}
     (h : ∀ i, C.proj i ≫ a.left = C.proj i ≫ b.left) : a = b :=
   (canonicalFamilyDescentFunctor_fullyFaithful_of_fpqc h𝒰).elim fun hff ↦
@@ -120,7 +122,7 @@ variable {𝒰 : PreZeroHypercover.{u} S}
 
 /-- The morphism over the base between the schemes two charts of one datum relative to a covering
 family for the fpqc topology are built on, compatible with their projections. -/
-def chartHom (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) {D : DescentData 𝒰.f}
+def chartHom (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) {D : DescentData 𝒰.f}
     (C C' : D.Chart) : C.base ⟶ C'.base :=
   (existsUnique_hom_comp_proj_eq_of_fpqc h𝒰 C C').exists.choose
 
@@ -128,14 +130,14 @@ def chartHom (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage
 projections: its composite with each projection of the first chart is the corresponding projection
 of the second. -/
 @[reassoc]
-lemma proj_comp_chartHom (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S)
+lemma proj_comp_chartHom (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     {D : DescentData 𝒰.f} (C C' : D.Chart) (i : 𝒰.I₀) :
     C.proj i ≫ (chartHom h𝒰 C C').left = C'.proj i :=
   (existsUnique_hom_comp_proj_eq_of_fpqc h𝒰 C C').exists.choose_spec i
 
 /-- **Two charts of one datum relative to a covering family for the fpqc topology are isomorphic
 over the base**, compatibly with their projections. -/
-def isoOfCharts (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S)
+def isoOfCharts (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     {D : DescentData 𝒰.f} (C C' : D.Chart) : C.base ≅ C'.base where
   hom := chartHom h𝒰 C C'
   inv := chartHom h𝒰 C' C
@@ -149,7 +151,7 @@ def isoOfCharts (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecover
 /-- The comparison isomorphism `isoOfCharts` of two charts intertwines their projections: its
 composite with each projection of the first chart is the corresponding projection of the second. -/
 @[reassoc]
-lemma proj_comp_isoOfCharts_hom (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S)
+lemma proj_comp_isoOfCharts_hom (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     {D : DescentData 𝒰.f} (C C' : D.Chart) (i : 𝒰.I₀) :
     C.proj i ≫ (isoOfCharts h𝒰 C C').hom.left = C'.proj i :=
   proj_comp_chartHom h𝒰 C C' i
@@ -222,3 +224,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

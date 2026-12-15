@@ -47,6 +47,7 @@ Everything below lives in the namespace `Crystalline.GlobalCrystallineSituation.
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -59,7 +60,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.AlgebraicTopology Opposite Simplicial
 
 universe u
 
@@ -364,3 +365,6 @@ theorem cechComparison_comp_cechDoubleMap
 end CechSystemHom
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

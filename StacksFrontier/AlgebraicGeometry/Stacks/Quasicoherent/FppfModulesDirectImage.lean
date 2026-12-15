@@ -52,13 +52,15 @@ inverse image at `u`, whose universe lift is the direct image at `u + 1` of the 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The universe lift `Mod_u(𝒪_𝒳) ⥤ Mod_{u+1}(𝒪_𝒳)` of modules on the fppf site of an algebraic
 stack: the module sections are lifted along `ULift`, the structure sheaf is unchanged. -/
@@ -97,13 +99,13 @@ abbrev stackModuleULift (𝒳 : AlgebraicStacks.{u, w} B S hS) :
 def stackModuleInverseImageULiftIso :
     Stacks.RelativeCech.moduleInverseImage.{u, u + 1, u + 1, u, u, u} B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         τ ⋙ stackModuleULift B S hS τ 𝒳 ≅
       stackModuleULift B S hS τ 𝒴 ⋙
         Stacks.RelativeCech.moduleInverseImage.{u, u + 1, u + 1, u, u, u + 1} B S hS 𝒳.val.val.p
           𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ :=
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ :=
   NatIso.ofComponents (fun _ ↦ (SheafOfModules.fullyFaithfulForget _).preimageIso
     (PresheafOfModules.isoMk (fun _ ↦ Iso.refl _) (fun _ _ _ ↦ rfl))) (fun _ ↦ rfl)
 
@@ -115,7 +117,7 @@ abbrev stackModuleDirectImageSucc :
         𝒴.val.isFiberedInGroupoids τ) :=
   Stacks.RelativeCech.moduleDirectImage.{u, u + 1, u + 1, u, u, u} B S hS 𝒳.val.val.p
     𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ
 
 /-- The direct image at module universe `u + 1` of the universe lift of a module at `u` has
 `u`-small sections. -/
@@ -127,7 +129,7 @@ theorem small_stackModuleDirectImageSucc_obj
   have : ∀ X, Small.{u} (((stackModuleULift B S hS τ 𝒳).obj M).val.obj X) := fun X ↦
     small_ulift (M.val.obj X)
   have hF := (𝒴.val.isFiberedInGroupoids.isFibredOneMorphism
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom))
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   let : 𝒴.val.val.p.IsFibered := 𝒴.val.isFiberedInGroupoids.isFibered
   let := (hF.isContinuous_and_isCocontinuous_inheritedTopology
@@ -173,11 +175,11 @@ def stackModuleDirectImageULiftIso :
 def stackModuleInverseDirectImageAdjunction :
     Stacks.RelativeCech.moduleInverseImage.{u, u + 1, u + 1, u, u, u} B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         τ ⊣ stackModuleDirectImage B S hS f τ :=
   (Stacks.RelativeCech.moduleInverseDirectImageAdjunction.{u, u + 1, u + 1, u, u, u} B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     τ).restrictFullyFaithful
     (stackModuleULiftFullyFaithful B S hS τ 𝒴) (stackModuleULiftFullyFaithful B S hS τ 𝒳)
     (stackModuleInverseImageULiftIso B S hS f τ).symm
@@ -187,7 +189,7 @@ def stackModuleInverseDirectImageAdjunction :
 instance stackModuleDirectImage_additive : (stackModuleDirectImage B S hS f τ).Additive :=
   have := Stacks.RelativeCech.moduleInverseImage_additive.{u, u + 1, u + 1, u, u, u} B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ
   (stackModuleInverseDirectImageAdjunction B S hS f τ).right_adjoint_additive
 
 /-- **The higher direct images `Rⁱf_*` of modules on the `τ`-sites along a `1`-morphism of
@@ -236,8 +238,8 @@ abbrev fppfModulesPushforwardSucc :
     AlgebraicStacks.fppfModules B S hS 𝒳 ⥤ AlgebraicStacks.fppfModules B S hS 𝒴 :=
   moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl
 
 /-- The direct image at module universe `u + 1` of the universe lift of a module at `u` on the
 fppf sites has `u`-small sections. -/
@@ -245,10 +247,10 @@ theorem small_fppfModulesPushforwardSucc_obj (M : fppfModules B S hS 𝒳)
     (y : 𝒴.val.val.objᵒᵖ) :
     Small.{u} (((fppfModulesPushforwardSucc B S hS f).obj
       ((fppfModulesULift B S hS 𝒳).obj M)).val.obj y) := by
-  let F := CatFiberedInGroupoids.homFunctor f.hom
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   let W := moduleFunctoriality.{u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids F
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
   let N := (fppfModulesULift B S hS 𝒳).obj M
   let D₀ := StructuredArrow.proj y F.op ⋙ M.val.presheaf
   have : HasLimit D₀ := hasLimitsOfShape_of_essentiallySmall _ _ |>.has_limit D₀
@@ -271,12 +273,12 @@ universe, is `AlgebraicGeometry.Stack.modulePullback`. -/
 theorem moduleInverseImage_fppf_eq_modulePullback :
     Stacks.RelativeCech.moduleInverseImage.{u, u + 1, u + 1, u, u, t} B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         .fppf =
       modulePullback.{u, u + 1, u, t, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl := by
   unfold Stacks.RelativeCech.moduleInverseImage modulePullback
   congr 1
   ext1
@@ -288,12 +290,12 @@ theorem moduleInverseImage_fppf_eq_modulePullback :
 def moduleInverseImageFppfIsoModulePullback :
     Stacks.RelativeCech.moduleInverseImage.{u, u + 1, u + 1, u, u, t} B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         .fppf ≅
       modulePullback.{u, u + 1, u, t, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl :=
   eqToIso (moduleInverseImage_fppf_eq_modulePullback.{u, w, t} B S hS f)
 
 /-- On the fppf sites at module universe `u`, the inverse image is left adjoint to the direct
@@ -310,13 +312,13 @@ def stackModuleDirectImageSuccFppfIso :
     stackModuleDirectImageSucc B S hS f .fppf ≅ fppfModulesPushforwardSucc B S hS f :=
   ((Stacks.RelativeCech.moduleInverseDirectImageAdjunction.{u, u + 1, u + 1, u, u, u} B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     .fppf).ofNatIsoLeft
       (moduleInverseImageFppfIsoModulePullback.{u, w, u + 1} B S hS f)).rightAdjointUniq
     (moduleSheafAdjunction.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl)
 
 /-- The universe lift of the direct image at `u` is the direct image at `u + 1` of the lift. -/
 def fppfModulesPushforwardULiftIso :
@@ -346,8 +348,9 @@ attribute [local instance] AlgebraicStacks.hasSheafify_fppfAssociatedTopology
 weak Serre class**: the essential image of `AlgebraicGeometry.Stack.fppfModulesULift` is closed
 under kernels, cokernels and extensions. -/
 theorem isWeakSerreClass_essImage_fppfModulesULift (𝒳 : AlgebraicStacks.{u, w} B S hS) :
-    (fppfModulesULift B S hS 𝒳).essImage.IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (fppfModulesULift B S hS 𝒳).essImage) :=
   Stacks.SheafOfModules.isWeakSerreClass_essImage_moduleULift _
 
 
 end AlgebraicGeometry.Stack
+end Stacks

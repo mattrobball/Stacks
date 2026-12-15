@@ -41,17 +41,17 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 categories**, with the degreewise derived functors of its two legs. -/
 def mapDerivedCategoryPlusEquivalence (e : C ≌ D) [e.functor.Additive] [e.inverse.Additive] :
     DerivedCategory.Plus C ≌ DerivedCategory.Plus D :=
-  CategoryTheory.Equivalence.mk e.functor.mapDerivedCategoryPlus e.inverse.mapDerivedCategoryPlus
-    (Functor.mapDerivedCategoryPlusIdIso.symm ≪≫
-      (Functor.mapDerivedCategoryPlusCompIsoh e.unitIso.symm).symm)
-    (Functor.mapDerivedCategoryPlusCompIsoh e.counitIso ≪≫ Functor.mapDerivedCategoryPlusIdIso)
+  CategoryTheory.Equivalence.mk (CategoryTheory.Functor.mapDerivedCategoryPlus e.functor) (CategoryTheory.Functor.mapDerivedCategoryPlus e.inverse)
+    (CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.symm ≪≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh e.unitIso.symm).symm)
+    (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh e.counitIso ≪≫ CategoryTheory.Functor.mapDerivedCategoryPlusIdIso)
 
 /-- The functor of `mapDerivedCategoryPlusEquivalence e` is the degreewise derived functor of
 `e.functor`. -/
 @[simp]
 theorem mapDerivedCategoryPlusEquivalence_functor (e : C ≌ D) [e.functor.Additive]
     [e.inverse.Additive] :
-    (mapDerivedCategoryPlusEquivalence e).functor = e.functor.mapDerivedCategoryPlus := rfl
+    (mapDerivedCategoryPlusEquivalence e).functor = (CategoryTheory.Functor.mapDerivedCategoryPlus e.functor) := rfl
 
 end Stacks.CategoryHomology
 
@@ -67,7 +67,7 @@ unit `K ⟶ R(L K)` is invertible at every `K` of `D⁺(C)`, then the derived un
 `e ⋙ L ⊣ R ⋙ e⁻¹` is invertible at every `K` of `D⁺(D)`: invertibility of the unit everywhere is
 full faithfulness of the derived left adjoint, which is preserved by precomposing with the derived
 equivalence `Stacks.CategoryHomology.mapDerivedCategoryPlusEquivalence e`. -/
-theorem isIso_derivedPlusAdjunction_unit_app_comp_equivalence (e : D ≌ C)
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_derivedPlusAdjunction_unit_app_comp_equivalence (e : D ≌ C)
     [e.functor.Additive] [e.inverse.Additive]
     {L : C ⥤ E} {R : E ⥤ C} [L.Additive] [R.Additive]
     [PreservesFiniteLimits L] [PreservesFiniteColimits L] (adj : L ⊣ R)
@@ -79,8 +79,8 @@ theorem isIso_derivedPlusAdjunction_unit_app_comp_equivalence (e : D ≌ C)
     NatIso.isIso_of_isIso_app _
   let hL := (Stacks.ComparingTopologies.derivedPlusAdjunction adj).fullyFaithfulLOfIsIsoUnit
   let hE := (Stacks.CategoryHomology.mapDerivedCategoryPlusEquivalence e).fullyFaithfulFunctor
-  let h' : (e.functor ⋙ L).mapDerivedCategoryPlus.FullyFaithful :=
-    (hE.comp hL).ofIso (Functor.mapDerivedCategoryPlusCompIsoh (Iso.refl (e.functor ⋙ L)))
+  let h' : (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus (e.functor ⋙ L)).FullyFaithful :=
+    (hE.comp hL).ofIso (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh (Iso.refl (e.functor ⋙ L)))
   have := h'.full
   have := h'.faithful
   infer_instance

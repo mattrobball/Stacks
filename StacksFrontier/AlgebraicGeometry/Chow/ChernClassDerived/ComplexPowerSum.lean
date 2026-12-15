@@ -58,7 +58,7 @@ variable {C : ChowSituation.{u}} {Y : Scheme.{u}} {sY : Y ⟶ C.S} [LocallyOfFin
 /-- **A total class as the power series of its homogeneous components**, a ring homomorphism to
 the power series over the ring of total classes. -/
 def homSeries : TotalChowClass C sY →+* (TotalChowClass C sY)⟦X⟧ where
-  toFun c := mk fun i ↦ homComponent i c
+  toFun c := PowerSeries.mk fun i ↦ homComponent i c
   map_one' := by
     ext n
     rw [coeff_mk, homComponent_one, coeff_one]
@@ -75,7 +75,7 @@ def homSeries : TotalChowClass C sY →+* (TotalChowClass C sY)⟦X⟧ where
 @[simp]
 theorem coeff_homSeries (c : TotalChowClass C sY) (i : ℕ) :
     coeff i (homSeries c) = homComponent i c :=
-  show coeff i (mk fun i ↦ homComponent i c) = _ from coeff_mk _ _
+  show coeff i (PowerSeries.mk fun i ↦ homComponent i c) = _ from coeff_mk _ _
 
 variable (C sY) in
 /-- **The homogeneous components of the Chern classes of finite locally free modules commute**:

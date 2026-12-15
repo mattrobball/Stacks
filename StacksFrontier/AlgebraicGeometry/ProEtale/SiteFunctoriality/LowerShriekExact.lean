@@ -33,13 +33,15 @@ the construction available at the chosen coefficient universe.
 * [Stacks Project, Tag 04BH](https://stacks.math.columbia.edu/tag/04BH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The left adjoint to restriction from the big pro-étale site over `S` to the
 small pro-étale site of `T` is exact on abelian sheaves. -/
@@ -62,3 +64,4 @@ public theorem smallProetaleToBigProetaleLowerShriek_exact
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

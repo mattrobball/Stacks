@@ -31,6 +31,6 @@ a restricted copy, exactly as Tags 0G3Q, 0G3R and 0G3S are recorded.
 @[expose] public section
 
 add_to_stacks 0G3T "the ringed-space case of 09CU"
-  AlgebraicGeometry.SheafOfModules.moduleOfPrincipalParts
+  Stacks.AlgebraicGeometry.SheafOfModules.moduleOfPrincipalParts
 
 end

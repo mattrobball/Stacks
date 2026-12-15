@@ -92,7 +92,7 @@ public theorem exists_flat_quasiSection_of_isClosed_asFiber {X S : Scheme.{u}} (
   let A₀ := S.presheaf.stalk s
   let m₀ := maximalIdeal A₀
   have hfin : (f.residueFieldMap z).hom.Finite :=
-    (isClosed_asFiber_iff_finite_residueField f z).mp hz
+    (AlgebraicGeometry.isClosed_asFiber_iff_finite_residueField f z).mp hz
   let e₀ : ResidueField A₀ ≃+* m₀.ResidueField :=
     RingEquiv.ofBijective _ (Ideal.bijective_algebraMap_quotient_residueField m₀)
   let ρ : S.residueField s →+* X.residueField z := (f.residueFieldMap z).hom
@@ -134,9 +134,9 @@ public theorem exists_flat_quasiSection_of_isClosed_asFiber {X S : Scheme.{u}} (
     rfl
   let α₁ : Spec (.of S₁) ⟶ S := Spec.map (CommRingCat.ofHom φ₁) ≫ S.fromSpecStalk s
   have : Flat (Spec.map (CommRingCat.ofHom φ₁)) := flat_specMap_algebraMap A₀ S₁
-  have : Flat (S.fromSpecStalk s) := flat_fromSpecStalk S s
+  have : Flat (S.fromSpecStalk s) := AlgebraicGeometry.flat_fromSpecStalk S s
   have : Flat α₁ := inferInstance
-  let X₁ := pullback f α₁
+  let X₁ := Limits.pullback f α₁
   let f₁ : X₁ ⟶ Spec (.of S₁) := pullback.snd f α₁
   have : Smooth f₁ :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f α₁) inferInstance
@@ -198,7 +198,7 @@ public theorem exists_flat_quasiSection_of_isClosed_asFiber {X S : Scheme.{u}} (
     ⟨fun x => by
       obtain ⟨a, rfl⟩ := hres.2 x
       exact isAlgebraic_algebraMap a⟩
-  have hclosed := isClosed_asFiber_of_isAlgebraic_residueField f₁ z₁ halg
+  have hclosed := AlgebraicGeometry.isClosed_asFiber_of_isAlgebraic_residueField f₁ z₁ halg
   have hsep := isTranscendentalSeparable_of_bijective_algebraMap
     ((Spec (.of S₁)).residueField (f₁ z₁)) (X₁.residueField z₁) hres
   obtain ⟨Z, i, z₀, hi, hiz, het, hfib⟩ :=
@@ -270,7 +270,7 @@ public theorem exists_flat_powerSeries_chart {X S : Scheme.{u}} (f : X ⟶ S) [S
     exists_flat_quasiSection_of_isClosed_asFiber f z hz
   let A'' := Z.presheaf.stalk z₀
   let ι := Z.fromSpecStalk z₀
-  have : Flat ι := flat_fromSpecStalk Z z₀
+  have : Flat ι := AlgebraicGeometry.flat_fromSpecStalk Z z₀
   let α'' : Spec A'' ⟶ S := ι ≫ β
   let τ : Spec A'' ⟶ X := ι ≫ γ
   have hτ : τ ≫ f = α'' := by rw [Category.assoc, hγ]
@@ -288,7 +288,7 @@ public theorem exists_flat_powerSeries_chart {X S : Scheme.{u}} (f : X ⟶ S) [S
     rw [h1, Scheme.fromSpecStalk_closedPoint]
   have hsq : IsPullback (pullback.fst f α'') (pullback.snd f α'') f α'' :=
     IsPullback.of_hasPullback f α''
-  let X'' := pullback f α''
+  let X'' := Limits.pullback f α''
   let f'' : X'' ⟶ Spec A'' := pullback.snd f α''
   have : Smooth f'' := MorphismProperty.of_isPullback hsq inferInstance
   have : Flat (pullback.fst f α'') := MorphismProperty.of_isPullback hsq.flip inferInstance
@@ -297,7 +297,7 @@ public theorem exists_flat_powerSeries_chart {X S : Scheme.{u}} (f : X ⟶ S) [S
   have hσ : σ ≫ f'' = 𝟙 _ := pullback.lift_snd _ _ _
   have hσfst : σ ≫ pullback.fst f α'' = τ := pullback.lift_fst _ _ _
   obtain ⟨U, V, hU, hV, hsU, hσV, hVU, hUV, sectionHom, hsec, hfree, ⟨eAdic₀⟩⟩ :=
-    exists_affineOpens_free_conormal_powerSeries f'' σ hσ (IsLocalRing.closedPoint A'')
+    AlgebraicGeometry.exists_affineOpens_free_conormal_powerSeries f'' σ hσ (IsLocalRing.closedPoint A'')
       (InfinitesimalLifting.smoothAt_of_smooth f'' _)
   have hUtop : U = ⊤ := by
     refine eq_top_iff.mpr fun t _ => ?_

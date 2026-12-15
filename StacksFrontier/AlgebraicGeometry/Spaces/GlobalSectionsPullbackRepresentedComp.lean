@@ -37,17 +37,19 @@ or along the composite. This file proves that the comparison `h^*t^*N ≅ (h ≫
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the big fppf site over `S`, as a morphism of the algebraic spaces it represents:
 an abbreviation of `AlgebraicGeometry.schemeSpaceMap`. -/
@@ -63,7 +65,7 @@ with its projection to `T`, which is étale. -/
 def representedChartPullback (t : yoneda.obj T ⟶ X.obj) (V : SmallEtale B S hS X.obj) :
     SmallEtale B S hS (yoneda.obj T) :=
   ⟨CostructuredArrow.mk (yoneda.map (V.property.rep.snd t)), by
-    have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
       inverseImage_isStableUnderBaseChange B S hS inferInstance
     exact MorphismProperty.relative_map (V.property.property_snd t)⟩
@@ -172,3 +174,4 @@ theorem modulePullbackCompIso_globalSectionsPullbackMap_represented (h : T' ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

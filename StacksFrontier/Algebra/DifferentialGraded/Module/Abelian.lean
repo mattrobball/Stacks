@@ -21,6 +21,7 @@ underlying preadditive structure is `DifferentialGradedModule.instPreadditive`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w
@@ -39,3 +40,4 @@ noncomputable instance instAbelian (A : DifferentialGradedAlgebra.{u, v} R) :
   Abelian.mk
 
 end DifferentialGradedModule
+end Stacks

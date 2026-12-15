@@ -50,9 +50,10 @@ Cauchy–Binet formula or a rank argument.
 * [Stacks Project, Tag 0B1R](https://stacks.math.columbia.edu/tag/0B1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -149,3 +150,4 @@ public theorem det_eq_zero_of_forall_apply_eq_zero {K : Type v} [CommRing K] [Al
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

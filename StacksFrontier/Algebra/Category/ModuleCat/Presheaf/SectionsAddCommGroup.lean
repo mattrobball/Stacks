@@ -51,6 +51,7 @@ semilinear form of `PresheafOfModules.map`: the restriction map itself is a morp
 structure of that restriction of scalars and not at the one of `M.obj Y`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v₁ u₁ u
@@ -58,6 +59,7 @@ universe v v₁ u₁ u
 open CategoryTheory
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -74,12 +76,12 @@ def sectionsAddSubgroup (M : PresheafOfModules.{v} R) :
   add_mem' {a b} ha hb := by
     intro X Y f
     refine (map_add (M.restrictₛₗ f) (a X) (b X)).trans ?_
-    simp only [restrictₛₗ_apply, Pi.add_apply]
+    simp only [_root_.PresheafOfModules.restrictₛₗ_apply, Pi.add_apply]
     rw [ha f, hb f]
   neg_mem' {a} ha := by
     intro X Y f
     refine (map_neg (M.restrictₛₗ f) (a X)).trans ?_
-    simp only [restrictₛₗ_apply, Pi.neg_apply]
+    simp only [_root_.PresheafOfModules.restrictₛₗ_apply, Pi.neg_apply]
     rw [ha f]
 
 /-- **The global sections of a presheaf of modules form an abelian group**, under pointwise
@@ -87,7 +89,7 @@ addition: this is `PresheafOfModules.sectionsAddSubgroup`, whose carrier is the 
 on the nose. -/
 noncomputable instance sectionsAddCommGroup (M : PresheafOfModules.{v} R) :
     AddCommGroup M.sections :=
-  inferInstanceAs (AddCommGroup M.sectionsAddSubgroup)
+  inferInstanceAs (AddCommGroup (Stacks.PresheafOfModules.sectionsAddSubgroup M))
 
 /-- The value of a sum of sections of a presheaf of modules over an object is the sum of the
 values. -/
@@ -109,7 +111,7 @@ theorem sections_eval_neg {M : PresheafOfModules.{v} R} (s : M.sections) (X : C�
 /-- The restriction map along `g` sends the value of a global section over `X` to its value
 over `Y`. -/
 private theorem restrictₛₗ_eval {M : PresheafOfModules.{v} R} (s : M.sections) {X Y : Cᵒᵖ}
-    (g : X ⟶ Y) : M.restrictₛₗ g (s.eval X) = s.eval Y := sections_property s g
+    (g : X ⟶ Y) : M.restrictₛₗ g (s.eval X) = s.eval Y := _root_.PresheafOfModules.sections_property s g
 
 /-- **An additivity relation between the values of three global sections over an object passes
 to the objects above it.**  This is the step that makes additivity of a map of global sections a
@@ -132,18 +134,19 @@ theorem sections_restrictₛₗ_eval_add {M : PresheafOfModules.{v} R} {t t₁ t
 
 /-- **The map on global sections induced by a morphism of presheaves of modules is additive.** -/
 theorem sectionsMap_add {M N : PresheafOfModules.{v} R} (φ : M ⟶ N) (s t : M.sections) :
-    sectionsMap φ (s + t) = sectionsMap φ s + sectionsMap φ t :=
-  sections_ext _ _ fun X ↦ map_add (φ.app X).hom (s.eval X) (t.eval X)
+    _root_.PresheafOfModules.sectionsMap φ (s + t) = _root_.PresheafOfModules.sectionsMap φ s + _root_.PresheafOfModules.sectionsMap φ t :=
+  _root_.PresheafOfModules.sections_ext _ _ fun X ↦ map_add (φ.app X).hom (s.eval X) (t.eval X)
 
 /-- The map on global sections induced by a morphism of presheaves of modules, bundled as a
 morphism of abelian groups. -/
 @[simps]
 noncomputable def sectionsAddMonoidHom {M N : PresheafOfModules.{v} R} (φ : M ⟶ N) :
     M.sections →+ N.sections where
-  toFun := sectionsMap φ
-  map_zero' := sections_ext _ _ fun X ↦ map_zero (φ.app X).hom
+  toFun := _root_.PresheafOfModules.sectionsMap φ
+  map_zero' := _root_.PresheafOfModules.sections_ext _ _ fun X ↦ map_zero (φ.app X).hom
   map_add' := sectionsMap_add φ
 
 end PresheafOfModules
 
 end
+end Stacks

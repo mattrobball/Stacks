@@ -120,9 +120,10 @@ before instance search runs.
 * [Stacks Project, Tag 0GQ0](https://stacks.math.columbia.edu/tag/0GQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf)
@@ -308,3 +309,4 @@ end Derived
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -93,13 +93,13 @@ locally Noetherian base is syntomic.**  It is flat by
 [Stacks, Tag 069M], `Y ⟶ S` being smooth, hence syntomic and a local complete intersection
 morphism, and `X ⟶ S` smooth; flat local complete intersection morphisms are syntomic
 ([Stacks, Tag 069K]). -/
-theorem syntomic_of_smoothOfRelativeDimension_of_locallyQuasiFinite : Syntomic f := by
+theorem syntomic_of_smoothOfRelativeDimension_of_locallyQuasiFinite : AlgebraicGeometry.Syntomic f := by
   have : Smooth pX := SmoothOfRelativeDimension.smooth n pX
   have : Smooth (f ≫ pX) := SmoothOfRelativeDimension.smooth n (f ≫ pX)
-  exact syntomic_of_flat_of_isLocalCompleteIntersectionMorphism
+  exact AlgebraicGeometry.syntomic_of_flat_of_isLocalCompleteIntersectionMorphism
     (flat_of_locallyQuasiFinite pX f n)
-    (isLocalCompleteIntersectionMorphism_of_comp_of_smooth f pX
-      (isLocalCompleteIntersectionMorphism_of_syntomic (syntomic_of_smooth (f ≫ pX))))
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_comp_of_smooth f pX
+      (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_syntomic (AlgebraicGeometry.syntomic_of_smooth (f ≫ pX))))
 
 /-- **The different of `f` is its Kähler different, on affine opens.**  The ideal of sections of
 the different `f.different` of [Stacks, Tag 0BW4] over every affine open of `Y` is the ideal of
@@ -110,7 +110,7 @@ theorem different_sections_eq_kaehlerDifferent_ideal_of_smoothOfRelativeDimensio
     letI : IsLocallyNoetherian X := isLocallyNoetherian_of_smoothOfRelativeDimension pX n
     letI : IsLocallyNoetherian Y := isLocallyNoetherian_of_smoothOfRelativeDimension (f ≫ pX) n
     letI : Flat f := flat_of_locallyQuasiFinite pX f n
-    (show Ideal Γ(Y, V.val) from f.different.toSubmodule.obj (op V.val)) =
+    (show Ideal Γ(Y, V.val) from (AlgebraicGeometry.Scheme.Hom.different f).toSubmodule.obj (op V.val)) =
       (kaehlerDifferent f).ideal V := by
   let : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
   let : IsLocallyNoetherian X := isLocallyNoetherian_of_smoothOfRelativeDimension pX n
@@ -191,14 +191,14 @@ theorem differentIdealSheaf_eq_zeroScheme_of_tensorFactorization :
       (e : (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).obj
             ((Scheme.Modules.pullback f).obj
-              (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))).obj M) ≅
-        Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)),
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))).obj M) ≅
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)),
       AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M ∧
       ∀ (O : Y.Opens) (x : Γ((Scheme.Modules.pullback f).obj
-          (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), O)),
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), O)),
         Scheme.Modules.Hom.app e.hom O
             (toTensorSheafSection Y.toRingedSpace ((Scheme.Modules.pullback f).obj
-              (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op O)
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op O)
               (x ⊗ₜ[Y.presheaf.obj (op O)] σ.eval (op O))) =
           Scheme.Modules.Hom.app (topFormsMap pX f n) O x) ∧
     ∀ (M : Y.Modules)
@@ -207,33 +207,33 @@ theorem differentIdealSheaf_eq_zeroScheme_of_tensorFactorization :
       (e : (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).obj
             ((Scheme.Modules.pullback f).obj
-              (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))).obj M) ≅
-        Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)),
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))).obj M) ≅
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)),
       (∀ (O : Y.Opens) (x : Γ((Scheme.Modules.pullback f).obj
-          (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), O)),
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), O)),
         Scheme.Modules.Hom.app e.hom O
             (toTensorSheafSection Y.toRingedSpace ((Scheme.Modules.pullback f).obj
-              (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op O)
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op O)
               (x ⊗ₜ[Y.presheaf.obj (op O)] σ.eval (op O))) =
           Scheme.Modules.Hom.app (topFormsMap pX f n) O x) →
-      zeroScheme Y M (σ.eval (op ⊤)) =
+      AlgebraicGeometry.zeroScheme Y M (σ.eval (op ⊤)) =
         differentIdealSheaf (relativeDualizingModuleData f)
           (RelativeTraceSection.canonical (relativeDualizingModuleData f)) := by
   rw [differentIdealSheaf_eq_kaehlerDifferent_of_smoothOfRelativeDimension pX f n]
   refine ⟨?_, fun M _ σ e he => zeroScheme_eq_kaehlerDifferent_of_tensorFactorization pX f n
     M σ e he⟩
   have : Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (_root_.structureSheafRing Y.toRingedSpace).property
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) :=
+      (structureSheafRing Y.toRingedSpace).property
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) :=
     isInvertible_pullback_relativeDifferentialForms pX f n
   have : Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (_root_.structureSheafRing Y.toRingedSpace).property
-      (Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) :=
+      (structureSheafRing Y.toRingedSpace).property
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) :=
     isInvertible_relativeDifferentialForms (f ≫ pX) n
   obtain ⟨M, σ, e, hM, he⟩ :=
     Stacks.SheafOfModules.TensorFactorization.exists_tensorFactorization Y.toRingedSpace
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))
-      (Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) (topFormsMap pX f n)
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) (topFormsMap pX f n)
   exact ⟨M, σ, e, hM, fun O x => he (op O) x⟩
 
 /-- **[Stacks, Tag 0BWJ], local principality.**  The closed subscheme `R ⊆ Y` cut out by the
@@ -260,7 +260,7 @@ any associated point of `Y`. -/
 @[stacks 0BWJ "if `f` is étale at the associated points of `Y` then the closed subscheme `R` cut
 out by the different of `f` (Tag 0BW4) is an effective Cartier divisor"]
 theorem isEffectiveCartierDivisor_differentIdealSheaf_of_smoothOfRelativeDimension
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y) :
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y) :
     letI : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
     letI : IsLocallyNoetherian X := isLocallyNoetherian_of_smoothOfRelativeDimension pX n
     letI : IsLocallyNoetherian Y := isLocallyNoetherian_of_smoothOfRelativeDimension (f ≫ pX) n
@@ -282,7 +282,7 @@ as invertible sheaves on `Y`, where `R` is the closed subscheme cut out by the d
 `f^*Ω^n_{X/S} ⊗_{𝒪_Y} 𝒪_Y(R) = Ω^n_{Y/S}` as invertible sheaves on `Y`, where `R` is the closed
 subscheme cut out by the different of `f` (Tag 0BW4)"]
 theorem nonempty_tensorIso_invertibleSheaf_differentIdealSheaf_of_etaleAt
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y) :
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y) :
     letI : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
     letI : IsLocallyNoetherian X := isLocallyNoetherian_of_smoothOfRelativeDimension pX n
     letI : IsLocallyNoetherian Y := isLocallyNoetherian_of_smoothOfRelativeDimension (f ≫ pX) n
@@ -290,11 +290,11 @@ theorem nonempty_tensorIso_invertibleSheaf_differentIdealSheaf_of_etaleAt
     Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).obj
           ((Scheme.Modules.pullback f).obj
-            (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))).obj
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))).obj
           (Stacks.Divisors.invertibleSheaf'
             (differentIdealSheaf (relativeDualizingModuleData f)
               (RelativeTraceSection.canonical (relativeDualizingModuleData f))))) ≅
-      Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) := by
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) := by
   rw [differentIdealSheaf_eq_kaehlerDifferent_of_smoothOfRelativeDimension pX f n]
   exact nonempty_tensorIso_invertibleSheaf_kaehlerDifferent_of_etaleAt pX f n hét
 

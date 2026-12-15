@@ -65,26 +65,28 @@ matched argument by argument rather than through the unfolding of the inverse-im
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Surjectivity read on the scheme -/
 
 section Epi
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism of modules on a represented algebraic space whose reading on the scheme is an
 epimorphism is an epimorphism**, for a quasi-coherent target: the reading is injective on the
 morphisms out of a quasi-coherent module (Stacks 03DX (2)). -/
 theorem epi_of_epi_representedZariski_map {T : BigFppfOver B S hS}
     {M N : SheafOfModules.{u} (representedStructureRingSheaf B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (f : M ⟶ N)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (f : M ⟶ N)
     (hf : Epi ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
         ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map f))) :
@@ -103,7 +105,7 @@ end Epi
 
 section OfEpi
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A : AlgebraicSpaces B S hS}
   {G : GroupoidInAlgebraicSpaces B S hS A}
 
 /-- **A quotient of a quasi-coherent module on a groupoid, with a compatible transition, is a
@@ -174,7 +176,7 @@ section DescendQuotient
 
 attribute [local instance 10000] smallEtaleModulesAbelian
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS A) {X : AlgebraicSpaces B S hS} (φ : G.objects ⟶ X)
   (hφet : IsEtale B S hS φ.hom) (hφ : G.target ≫ φ = G.source ≫ φ)
   (hcov : IsEtaleCovering B S hS (fun _ : Unit => G.objects.obj) (fun _ => φ.hom))
@@ -236,7 +238,7 @@ end DescendQuotient
 
 section Bridge
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism `q : φ^*M ⟶ L` is **compatible with the canonical comparison** along a pair
 `a, b` with `a ≫ φ = b ≫ φ`: there is a morphism `β : a^*L ⟶ b^*L` with
@@ -292,8 +294,8 @@ end Bridge
 
 section Twist
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 omit hE in
@@ -449,3 +451,4 @@ end Twist
 end AlgebraicGeometry.Space
 
 end
+end Stacks

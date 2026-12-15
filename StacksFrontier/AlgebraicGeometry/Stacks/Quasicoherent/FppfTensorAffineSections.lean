@@ -40,14 +40,16 @@ objectwise tensor product (`Stacks.SheafOfModules.Tensor.sheafTensor`).  Then
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [HasWeakSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
   [(BigFppfOver.associatedTopology B S hS p .fppf).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -58,19 +60,19 @@ include hp in
 of affines is cartesian along flat morphisms of affines.** -/
 theorem isIso_restrictionBaseChange_tensorObj_of_flat
     (F G : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf).obj)
-    (hF : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hF : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) F φ.op))
-    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) G φ.op))
-    {z x : 𝒳} (φ : z ⟶ x) (hz : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)))
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
-    (hφ : Flat ((BigFppfOver.toScheme B S hS).map (p.map φ))) :
+    {z x : 𝒳} (φ : z ⟶ x) (hz : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)))
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
+    (hφ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ))) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (structureSheaf B S hS p hp .fppf).obj)
       (PresheafOfModules.tensorObj (O := (structureSheaf B S hS p hp .fppf).obj) F G) φ.op) := by
@@ -86,17 +88,17 @@ their sections**: the sheafification unit `F(x) ⊗_{𝒪(x)} G(x) ⟶ (F ⊗_{�
 bijective. -/
 theorem bijective_sheafTensor_unit_app_of_isAffine
     (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hF : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) F.val φ.op))
-    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) G.val φ.op))
-    {x : 𝒳} (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
+    {x : 𝒳} (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
     Function.Bijective (((PresheafOfModules.sheafificationAdjunction
       (𝟙 (ringStructureSheafCore B S hS p hp .fppf).obj)).unit.app
         (PresheafOfModules.tensorObj (O := (structureSheaf B S hS p hp .fppf).obj) F.val
@@ -109,19 +111,19 @@ include hp in
 is cartesian along flat morphisms of affines.** -/
 theorem isIso_restrictionBaseChange_sheafTensor
     (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hF : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) F.val φ.op))
-    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
+    (hG : ∀ {z x : 𝒳} (φ : z ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) G.val φ.op))
-    {z x : 𝒳} (φ : z ⟶ x) (hz : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)))
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
-    (hφ : Flat ((BigFppfOver.toScheme B S hS).map (p.map φ))) :
+    {z x : 𝒳} (φ : z ⟶ x) (hz : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)))
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
+    (hφ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ))) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (structureSheaf B S hS p hp .fppf).obj)
       ((PresheafOfModules.sheafification (𝟙 (ringStructureSheafCore B S hS p hp .fppf).obj)).obj
@@ -130,7 +132,7 @@ theorem isIso_restrictionBaseChange_sheafTensor
   let η := (PresheafOfModules.sheafificationAdjunction
     (𝟙 (ringStructureSheafCore B S hS p hp .fppf).obj)).unit.app
       (PresheafOfModules.tensorObj (O := (structureSheaf B S hS p hp .fppf).obj) F.val G.val)
-  have hη : ∀ {y : 𝒳}, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
+  have hη : ∀ {y : 𝒳}, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
       IsIso (η.app (op y)) := fun hy ↦ (ConcreteCategory.isIso_iff_bijective _).2
     (bijective_sheafTensor_unit_app_of_isAffine B S hS p hp F G hF hG hy)
   have h1 := @Functor.map_isIso _ _ _ _ _ _ (ModuleCat.extendScalars
@@ -147,3 +149,4 @@ theorem isIso_restrictionBaseChange_sheafTensor
   exact @IsIso.of_isIso_comp_left _ _ _ _ _ _ _ h1 h2
 
 end AlgebraicGeometry.FibredSite
+end Stacks

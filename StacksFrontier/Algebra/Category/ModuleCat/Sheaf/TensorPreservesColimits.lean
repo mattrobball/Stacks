@@ -81,7 +81,7 @@ restriction equation in term mode without changing the representation of tensor 
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open PresheafOfModules (tensorObj tensorHom)
+open _root_.Stacks.PresheafOfModules (tensorObj tensorHom)
 
 universe u v w z a
 

@@ -170,7 +170,7 @@ theorem exists_directed_system_sections
             ∃ (j : I) (hij : i ≤ j),
               (D.map (homOfLE hij)).app W t = (D.map (homOfLE hij)).app W t') := by
   obtain ⟨I, _, _, _, D, φ, hfp, ⟨hc⟩⟩ :=
-    _root_.AlgebraicGeometry.exists_directed_system_of_isFinitePresentation X F
+    exists_directed_system_of_isFinitePresentation X F
   refine ⟨I, inferInstance, inferInstance, inferInstance, D, φ, hfp, ⟨hc⟩,
     fun W hW s => exists_section_of_isColimit hc W hW s, fun W hW i t t' h => ?_⟩
   obtain ⟨k, f, g, hfg⟩ := exists_map_eq_of_isColimit hc W hW t t' h
@@ -193,7 +193,7 @@ theorem exists_isFinitePresentation_hom_section
       (t : Γ(G, W)), ψ.app W t = s := by
   obtain ⟨I, _, _, _, D, φ, hfp, -, hsurj, -⟩ := exists_directed_system_sections X F
   obtain ⟨i, t, ht⟩ := hsurj W hW s
-  exact ⟨D.obj i, hfp i, _root_.isQuasicoherent_of_isFinitePresentation _, φ.app i, t, ht⟩
+  exact ⟨D.obj i, hfp i, isQuasicoherent_of_isFinitePresentation _, φ.app i, t, ht⟩
 
 /-- **The same for the underlying module of a quasi-coherent algebra.**
 
@@ -208,7 +208,7 @@ as a quasi-coherent algebra of finite presentation, so no part of [Stacks, Tag 0
 here and no attribute for it is attached. -/
 theorem exists_isFinitePresentation_hom_section_algebra
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
-    (A : X.QuasicoherentAlgebra) (hA : Scheme.QuasicoherentAlgebra.IsQuasicoherent A)
+    (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) (hA : Scheme.QuasicoherentAlgebra.IsQuasicoherent A)
     (W : X.Opens) (hW : IsCompact (W : Set ↥X))
     (a : Γ(Scheme.QuasicoherentAlgebra.underlyingModule A, W)) :
     ∃ (G : X.Modules) (_ : G.IsFinitePresentation) (_ : G.IsQuasicoherent)

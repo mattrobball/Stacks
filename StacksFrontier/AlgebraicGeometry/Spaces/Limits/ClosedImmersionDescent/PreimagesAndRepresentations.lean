@@ -70,7 +70,8 @@ whose size is bounded by the cardinality of the ring of global sections of the s
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Filter Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter Opposite
 
 universe u
 
@@ -82,6 +83,7 @@ whose limit is the preimage in the limit.  This is the shape in which an open su
 limit of algebraic spaces is presented as a limit of open subspaces of the stages. -/
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 universe w₀ v₁ u₀ u₁
 
@@ -94,7 +96,7 @@ theorem isPullback_of_comp_ι_eq {F F' : C ⥤ Type w₀} (G : Subfunctor F) (p 
     {W : Subfunctor F'} (hW : W = G.preimage p) (q : W.toFunctor ⟶ G.toFunctor)
     (hq : q ≫ G.ι = W.ι ≫ p) : IsPullback q W.ι G.ι p := by
   subst hW
-  have hqe : q = G.fromPreimage p := (cancel_mono G.ι).1 (by rw [hq, fromPreimage_ι])
+  have hqe : q = G.fromPreimage p := (cancel_mono G.ι).1 (by rw [hq, CategoryTheory.Subfunctor.fromPreimage_ι])
   rw [hqe]
   exact Subfunctor.isPullback_fromPreimage G p
 
@@ -102,8 +104,8 @@ theorem isPullback_of_comp_ι_eq {F F' : C ⥤ Type w₀} (G : Subfunctor F) (p 
 preimage of `V` at the stage `k`: this is what defines the transition maps of
 `preimageDiagram`. -/
 theorem range_le_preimage_app {j k : J} (φ : j ⟶ k) :
-    range ((V.preimage (τ.app j)).ι ≫ Dg.map φ) ≤ V.preimage (τ.app k) := by
-  rw [range_comp, range_ι, image_le_iff, ← preimage_comp]
+    CategoryTheory.Subfunctor.range ((V.preimage (τ.app j)).ι ≫ Dg.map φ) ≤ V.preimage (τ.app k) := by
+  rw [CategoryTheory.Subfunctor.range_comp, CategoryTheory.Subfunctor.range_ι, CategoryTheory.Subfunctor.image_le_iff, ← CategoryTheory.Subfunctor.preimage_comp]
   simp
 
 /-- The inverse system of preimages of a subfunctor of the target of a natural transformation
@@ -111,7 +113,7 @@ to a constant diagram. -/
 @[simps]
 def preimageDiagram : J ⥤ C ⥤ Type w₀ where
   obj j := (V.preimage (τ.app j)).toFunctor
-  map {j k} φ := lift ((V.preimage (τ.app j)).ι ≫ Dg.map φ) (range_le_preimage_app τ V φ)
+  map {j k} φ := CategoryTheory.Subfunctor.lift ((V.preimage (τ.app j)).ι ≫ Dg.map φ) (range_le_preimage_app τ V φ)
   map_id j := by
     apply (cancel_mono (V.preimage (τ.app j)).ι).1
     simp
@@ -125,7 +127,7 @@ theorem isPullback_preimageDiagram_map {j k : J} (φ : j ⟶ k) :
     IsPullback ((preimageDiagram τ V).map φ) ((V.preimage (τ.app j)).ι)
       ((V.preimage (τ.app k)).ι) (Dg.map φ) :=
   isPullback_of_comp_ι_eq _ _ (by
-    rw [← preimage_comp]
+    rw [← CategoryTheory.Subfunctor.preimage_comp]
     simp) _ (by simp [preimageDiagram])
 
 variable {cg : Cone Dg} {σ : cg.pt ⟶ Z}
@@ -134,15 +136,15 @@ variable {cg : Cone Dg} {σ : cg.pt ⟶ Z}
 under `σ` into the preimage of `V` at its stage: this is what defines the legs of
 `preimageCone`. -/
 theorem range_le_preimage_cone (hσ : ∀ j, cg.π.app j ≫ τ.app j = σ) (j : J) :
-    range ((V.preimage σ).ι ≫ cg.π.app j) ≤ V.preimage (τ.app j) := by
-  rw [range_comp, range_ι, image_le_iff, ← preimage_comp, hσ j]
+    CategoryTheory.Subfunctor.range ((V.preimage σ).ι ≫ cg.π.app j) ≤ V.preimage (τ.app j) := by
+  rw [CategoryTheory.Subfunctor.range_comp, CategoryTheory.Subfunctor.range_ι, CategoryTheory.Subfunctor.image_le_iff, ← CategoryTheory.Subfunctor.preimage_comp, hσ j]
 
 /-- The cone over the inverse system of preimages induced by a cone over the system itself. -/
 @[simps]
 def preimageCone (hσ : ∀ j, cg.π.app j ≫ τ.app j = σ) : Cone (preimageDiagram τ V) where
   pt := (V.preimage σ).toFunctor
   π :=
-    { app j := lift ((V.preimage σ).ι ≫ cg.π.app j) (range_le_preimage_cone τ V hσ j)
+    { app j := CategoryTheory.Subfunctor.lift ((V.preimage σ).ι ≫ cg.π.app j) (range_le_preimage_cone τ V hσ j)
       naturality {j k} φ := by
         apply (cancel_mono (V.preimage (τ.app k)).ι).1
         simp [preimageDiagram, cg.w φ] }
@@ -163,7 +165,7 @@ def preimageConeDown (s : Cone (preimageDiagram τ V)) : Cone Dg where
 def isLimitPreimageCone [Nonempty J] (hσ : ∀ j, cg.π.app j ≫ τ.app j = σ)
     (hcg : IsLimit cg) :
     IsLimit (preimageCone τ V hσ) where
-  lift s := lift (hcg.lift (preimageConeDown τ V s)) (by
+  lift s := CategoryTheory.Subfunctor.lift (hcg.lift (preimageConeDown τ V s)) (by
     obtain ⟨j₀⟩ := ‹Nonempty J›
     have hα : hcg.lift (preimageConeDown τ V s) ≫ cg.π.app j₀
         = s.π.app j₀ ≫ (V.preimage (τ.app j₀)).ι := hcg.fac _ j₀
@@ -172,7 +174,7 @@ def isLimitPreimageCone [Nonempty J] (hσ : ∀ j, cg.π.app j ≫ τ.app j = σ
     obtain ⟨y, rfl⟩ := hx
     have h1 := ConcreteCategory.congr_hom (congr_app hα A) y
     have h2 := ((s.π.app j₀).app A y).property
-    simp only [preimage_obj, Set.mem_preimage] at h2 ⊢
+    simp only [CategoryTheory.Subfunctor.preimage_obj, Set.mem_preimage] at h2 ⊢
     simp only [NatTrans.comp_app, types_comp_apply] at h1
     rw [← hσ j₀]
     simp only [NatTrans.comp_app, types_comp_apply, h1]
@@ -201,12 +203,13 @@ private instance (priority := high) hasLimitsOfShape_discrete_preimagesAndRepres
   Limits.functorCategoryHasLimitsOfShape
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Immersion
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism from a quasi-compact algebraic space whose points land in an open set of the
@@ -278,7 +281,7 @@ theorem exists_isQuasiCompactSpace_isClosedImmersion_of_isOpenSubspace
     rw [Category.assoc, Subfunctor.homOfLe_ι, hhι]
   have _ : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact ⟨U, h, hU, hUqc, MorphismProperty.of_isPullback
@@ -317,6 +320,7 @@ end Immersion
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 noncomputable abbrev restrictedPoints
     {C : Type*} [Category.{u} C] {E : Type*} [Category.{u} E]
@@ -346,7 +350,7 @@ lemma restrictedPointsIso_naturality
   rw [F.map_preimage, F.map_comp, F.map_preimage]
 
 private lemma mk_globalSections_lt
-    (B : BigFppfSite.{u}) {T : Scheme.{u}} (hT : B.Contains T) :
+    (B : BigFppfSite.{u}) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) :
     Cardinal.mk Γ(T, ⊤) < B.cutoff := by
   let r : Γ(T, ⊤) → ∀ U : T.affineOpens, Γ(T, U.val) :=
     fun x U => T.presheaf.map (homOfLE (show U.val ≤ ⊤ from le_top)).op x
@@ -354,52 +358,52 @@ private lemma mk_globalSections_lt
     intro x y h
     apply T.IsSheaf.section_ext
     intro p _
-    obtain ⟨U, hU, hpU, _⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨U, hU, hpU, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (show p ∈ (⊤ : T.Opens) from trivial)
     exact ⟨U, le_top, hpU, congrFun h ⟨U, hU⟩⟩
-  have hcard : Cardinal.mk Γ(T, ⊤) ≤ T.size ^ T.size := by
+  have hcard : Cardinal.mk Γ(T, ⊤) ≤ (AlgebraicGeometry.Scheme.size T) ^ (AlgebraicGeometry.Scheme.size T) := by
     apply (Cardinal.mk_le_of_injective hr).trans
     calc
       Cardinal.mk (∀ U : T.affineOpens, Γ(T, U.val)) ≤
-          T.size ^ Cardinal.mk T.affineOpens := by
+          (AlgebraicGeometry.Scheme.size T) ^ Cardinal.mk T.affineOpens := by
         rw [Cardinal.mk_pi, ← Cardinal.prod_const' T.affineOpens]
-        exact Cardinal.prod_le_prod _ _ (fun U => T.mk_sections_le_size U)
-      _ ≤ T.size ^ T.size := Cardinal.power_le_power_left
-        (ne_of_gt (Cardinal.aleph0_pos.trans_le T.aleph0_le_size)) T.mk_affineOpens_le_size
+        exact Cardinal.prod_le_prod _ _ (fun U => (AlgebraicGeometry.Scheme.mk_sections_le_size T U))
+      _ ≤ (AlgebraicGeometry.Scheme.size T) ^ (AlgebraicGeometry.Scheme.size T) := Cardinal.power_le_power_left
+        (ne_of_gt (Cardinal.aleph0_pos.trans_le (AlgebraicGeometry.Scheme.aleph0_le_size T))) (AlgebraicGeometry.Scheme.mk_affineOpens_le_size T)
   apply hcard.trans_lt
-  rw [Cardinal.power_self_eq (T.aleph0_le_size)]
+  rw [Cardinal.power_self_eq ((AlgebraicGeometry.Scheme.aleph0_le_size T))]
   exact B.cutoff_isStrongPrelimit hT
 
 private lemma exists_small_affine_closed_factorization
-    (B : BigFppfSite.{u}) {T U : Scheme.{u}}
-    (hT : B.Contains T) [IsAffine U] (f : T ⟶ U) :
-    ∃ (V : Scheme.{u}) (_ : B.Contains V) (_ : IsAffine V)
+    (B : BigFppfSite.{u}) {T U : AlgebraicGeometry.Scheme.{u}}
+    (hT : B.Contains T) [AlgebraicGeometry.IsAffine U] (f : T ⟶ U) :
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (_ : B.Contains V) (_ : AlgebraicGeometry.IsAffine V)
       (a : T ⟶ V) (b : V ⟶ U), _root_.AlgebraicGeometry.IsClosedImmersion b ∧ a ≫ b = f := by
   let f' := f ≫ U.isoSpec.hom
-  let V := Spec (specTargetImage f')
-  let a := specTargetImageFactorization f'
-  let b := Spec.map (specTargetImageRingHom f') ≫ U.isoSpec.inv
-  have ha : Function.Injective a.appTop := specTargetImageFactorization_app_injective f'
+  let V := AlgebraicGeometry.Spec (AlgebraicGeometry.specTargetImage f')
+  let a := AlgebraicGeometry.specTargetImageFactorization f'
+  let b := AlgebraicGeometry.Spec.map (AlgebraicGeometry.specTargetImageRingHom f') ≫ U.isoSpec.inv
+  have ha : Function.Injective a.appTop := AlgebraicGeometry.specTargetImageFactorization_app_injective f'
   have hV : B.Contains V := by
     rw [BigFppfSite.Contains, Scheme.size_of_isAffine]
     exact max_lt B.aleph0_lt_cutoff
       ((Cardinal.mk_le_of_injective ha).trans_lt (mk_globalSections_lt B hT))
-  have : _root_.AlgebraicGeometry.IsClosedImmersion (Spec.map (specTargetImageRingHom f')) :=
+  have : _root_.AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (AlgebraicGeometry.specTargetImageRingHom f')) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
-      (specTargetImageRingHom_surjective f')
+      (AlgebraicGeometry.specTargetImageRingHom_surjective f')
   refine ⟨V, hV, inferInstance, a, b, inferInstance, ?_⟩
   simp [a, b, f']
 
 private lemma factor_through_mono_of_atlas
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {G H K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : IsAlgebraicSpace B S hS G)
     (hH : Presheaf.IsSheaf (BigFppfOver.topology B S hS) H)
     (hK : Presheaf.IsSheaf (BigFppfOver.topology B S hS) K)
     {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ G)
-    (haS : (MorphismProperty.inverseImage (@Surjective.{u})
+    (haS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (haE : (MorphismProperty.inverseImage (@Etale.{u})
+    (haE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (f : G ⟶ H) (m : K ⟶ H) [Mono m] (k : yoneda.obj T ⟶ K)
     (hk : k ≫ m = a ≫ f) : ∃ b : G ⟶ K, b ≫ m = f := by
@@ -437,11 +441,11 @@ which is representable with a property `P` after every represented base change i
 isomorphism, the restricted points of a morphism of schemes with `P` from an object of the site,
 as soon as `P` is preserved by composing with a closed immersion. -/
 lemma exists_representation_of_presheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
-    (hP : ∀ {X Y Z : Scheme.{u}} (q : X ⟶ Y) (m : Y ⟶ Z), P q →
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y) (m : Y ⟶ Z), P q →
       _root_.AlgebraicGeometry.IsClosedImmersion m → P (q ≫ m))
-    (U : Over S) [IsAffine U.left]
+    (U : Over S) [AlgebraicGeometry.IsAffine U.left]
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : IsAlgebraicSpace B S hS G)
     (hU : Presheaf.IsSheaf (BigFppfOver.topology B S hS)
@@ -510,3 +514,4 @@ lemma exists_representation_of_presheaf
   congr 1
 
 end AlgebraicGeometry.Space
+end Stacks

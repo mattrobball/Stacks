@@ -92,8 +92,8 @@ variable {C : Type u} [SmallCategory C] (U : C) (J : GrothendieckTopology C)
 /-- **The tautological section of `h_U^#` over the localized site.** For a sheaf `W` on `C/U` the
 map `W ⟶ j_U^{-1}h_U^#` which over the object `V →φ U` of `C/U` sends every section of `W` to the
 image of `φ` under the sheafification unit of `h_U`. -/
-def tautologicalSection (W : Sheaf (J.over U) (Type u)) :
-    W ⟶ (localizationPullback U J).obj ((presheafToSheaf J (Type u)).obj (yoneda.obj U)) :=
+def _root_.Stacks.CategoryTheory.OverShriek.tautologicalSection (W : Sheaf (J.over U) (Type u)) :
+    W ⟶ (Stacks.CategoryTheory.OverShriek.localizationPullback U J).obj ((presheafToSheaf J (Type u)).obj (yoneda.obj U)) :=
   ObjectProperty.homMk
     { app := fun A => ↾fun _ =>
         ((sheafificationAdjunction J (Type u)).unit.app (yoneda.obj U)).app
@@ -109,127 +109,127 @@ def tautologicalSection (W : Sheaf (J.over U) (Type u)) :
 
 /-- **The tautological section is constant.** It does not depend on the sheaf it is taken on:
 precomposing it with any map of sheaves on `C/U` gives the tautological section again. -/
-theorem comp_tautologicalSection {W W' : Sheaf (J.over U) (Type u)} (f : W ⟶ W') :
-    f ≫ tautologicalSection U J W' = tautologicalSection U J W :=
+theorem _root_.Stacks.CategoryTheory.OverShriek.comp_tautologicalSection {W W' : Sheaf (J.over U) (Type u)} (f : W ⟶ W') :
+    f ≫ Stacks.CategoryTheory.OverShriek.tautologicalSection U J W' = Stacks.CategoryTheory.OverShriek.tautologicalSection U J W :=
   rfl
 
 /-- The adjunct, under the Stacks 03CD adjunction followed by sheafification on `C`, of the
 sheafification of `prodSnd` is the adjunct, under sheafification on `C/U`, of the tautological
 section. -/
-theorem presheafUnitLevel (F : Cᵒᵖ ⥤ Type u) :
-    ((presheafAdjunction (U := U)).comp (sheafificationAdjunction J (Type u))).unit.app
-          (restrict.obj F) ≫
-        (localizationPullback U J ⋙ sheafToPresheaf (J.over U) (Type u)).map
-          ((presheafToSheaf J (Type u)).map (prodSnd U F)) =
-      (sheafificationAdjunction (J.over U) (Type u)).unit.app (restrict.obj F) ≫
+theorem _root_.Stacks.CategoryTheory.OverShriek.presheafUnitLevel (F : Cᵒᵖ ⥤ Type u) :
+    ((Stacks.CategoryTheory.OverShriek.presheafAdjunction (U := U)).comp (sheafificationAdjunction J (Type u))).unit.app
+          (Stacks.CategoryTheory.OverShriek.restrict.obj F) ≫
+        (Stacks.CategoryTheory.OverShriek.localizationPullback U J ⋙ sheafToPresheaf (J.over U) (Type u)).map
+          ((presheafToSheaf J (Type u)).map (Stacks.CategoryTheory.OverShriek.prodSnd U F)) =
+      (sheafificationAdjunction (J.over U) (Type u)).unit.app (Stacks.CategoryTheory.OverShriek.restrict.obj F) ≫
         (sheafToPresheaf (J.over U) (Type u)).map
-          (tautologicalSection U J
-            ((presheafToSheaf (J.over U) (Type u)).obj (restrict.obj F))) := by
-  have htaut : (presheafAdjunction (U := U)).unit.app (restrict.obj F) ≫
-        restrict.map (prodSnd U F ≫
+          (Stacks.CategoryTheory.OverShriek.tautologicalSection U J
+            ((presheafToSheaf (J.over U) (Type u)).obj (Stacks.CategoryTheory.OverShriek.restrict.obj F))) := by
+  have htaut : (Stacks.CategoryTheory.OverShriek.presheafAdjunction (U := U)).unit.app (Stacks.CategoryTheory.OverShriek.restrict.obj F) ≫
+        Stacks.CategoryTheory.OverShriek.restrict.map (Stacks.CategoryTheory.OverShriek.prodSnd U F ≫
           (sheafificationAdjunction J (Type u)).unit.app (yoneda.obj U)) =
-      (sheafificationAdjunction (J.over U) (Type u)).unit.app (restrict.obj F) ≫
+      (sheafificationAdjunction (J.over U) (Type u)).unit.app (Stacks.CategoryTheory.OverShriek.restrict.obj F) ≫
         (sheafToPresheaf (J.over U) (Type u)).map
-          (tautologicalSection U J
-            ((presheafToSheaf (J.over U) (Type u)).obj (restrict.obj F))) := by
+          (Stacks.CategoryTheory.OverShriek.tautologicalSection U J
+            ((presheafToSheaf (J.over U) (Type u)).obj (Stacks.CategoryTheory.OverShriek.restrict.obj F))) := by
     refine NatTrans.ext (funext fun A => ?_)
     ext s
     rfl
-  have hnat : (presheafAdjunction (U := U)).unit.app (restrict.obj F) ≫
-        restrict.map ((sheafificationAdjunction J (Type u)).unit.app
-            (presheafFunctor.obj (restrict.obj F)) ≫
-          (presheafToSheaf J (Type u) ⋙ sheafToPresheaf J (Type u)).map (prodSnd U F)) =
-      (sheafificationAdjunction (J.over U) (Type u)).unit.app (restrict.obj F) ≫
+  have hnat : (Stacks.CategoryTheory.OverShriek.presheafAdjunction (U := U)).unit.app (Stacks.CategoryTheory.OverShriek.restrict.obj F) ≫
+        Stacks.CategoryTheory.OverShriek.restrict.map ((sheafificationAdjunction J (Type u)).unit.app
+            (Stacks.CategoryTheory.OverShriek.presheafFunctor.obj (Stacks.CategoryTheory.OverShriek.restrict.obj F)) ≫
+          (presheafToSheaf J (Type u) ⋙ sheafToPresheaf J (Type u)).map (Stacks.CategoryTheory.OverShriek.prodSnd U F)) =
+      (sheafificationAdjunction (J.over U) (Type u)).unit.app (Stacks.CategoryTheory.OverShriek.restrict.obj F) ≫
         (sheafToPresheaf (J.over U) (Type u)).map
-          (tautologicalSection U J
-            ((presheafToSheaf (J.over U) (Type u)).obj (restrict.obj F))) :=
+          (Stacks.CategoryTheory.OverShriek.tautologicalSection U J
+            ((presheafToSheaf (J.over U) (Type u)).obj (Stacks.CategoryTheory.OverShriek.restrict.obj F))) :=
     (congrArg
-      (fun m => (presheafAdjunction (U := U)).unit.app (restrict.obj F) ≫ restrict.map m)
-      ((sheafificationAdjunction J (Type u)).unit.naturality (prodSnd U F)).symm).trans htaut
+      (fun m => (Stacks.CategoryTheory.OverShriek.presheafAdjunction (U := U)).unit.app (Stacks.CategoryTheory.OverShriek.restrict.obj F) ≫ Stacks.CategoryTheory.OverShriek.restrict.map m)
+      ((sheafificationAdjunction J (Type u)).unit.naturality (Stacks.CategoryTheory.OverShriek.prodSnd U F)).symm).trans htaut
   exact (eq_whisker
-        (Adjunction.comp_unit_app (presheafAdjunction (U := U))
-          (sheafificationAdjunction J (Type u)) (restrict.obj F))
-        ((localizationPullback U J ⋙ sheafToPresheaf (J.over U) (Type u)).map
-          ((presheafToSheaf J (Type u)).map (prodSnd U F)))).trans
+        (Adjunction.comp_unit_app (Stacks.CategoryTheory.OverShriek.presheafAdjunction (U := U))
+          (sheafificationAdjunction J (Type u)) (Stacks.CategoryTheory.OverShriek.restrict.obj F))
+        ((Stacks.CategoryTheory.OverShriek.localizationPullback U J ⋙ sheafToPresheaf (J.over U) (Type u)).map
+          ((presheafToSheaf J (Type u)).map (Stacks.CategoryTheory.OverShriek.prodSnd U F)))).trans
     ((Category.assoc _ _ _).trans
       ((congrArg
-            (fun m => (presheafAdjunction (U := U)).unit.app (restrict.obj F) ≫ m)
-            (restrict.map_comp
+            (fun m => (Stacks.CategoryTheory.OverShriek.presheafAdjunction (U := U)).unit.app (Stacks.CategoryTheory.OverShriek.restrict.obj F) ≫ m)
+            (Stacks.CategoryTheory.OverShriek.restrict.map_comp
               ((sheafificationAdjunction J (Type u)).unit.app
-                (presheafFunctor.obj (restrict.obj F)))
+                (Stacks.CategoryTheory.OverShriek.presheafFunctor.obj (Stacks.CategoryTheory.OverShriek.restrict.obj F)))
               ((presheafToSheaf J (Type u) ⋙ sheafToPresheaf J (Type u)).map
-                (prodSnd U F))).symm).trans
+                (Stacks.CategoryTheory.OverShriek.prodSnd U F))).symm).trans
         hnat))
 
 /-- **Stacks 03CD followed by the sheafification of `prodSnd` is the adjunct of the tautological
 section.** The comparison `sheafifyNatIso` of the two left adjoints, followed by the map to
 `h_U^#` that remembers only the index, is the adjunct under `j_{U!} ⊣ j_U^{-1}` of the
 tautological section of `h_U^#`. -/
-theorem sheafifyNatIso_hom_app_comp_prodSnd (F : Cᵒᵖ ⥤ Type u) :
-    (sheafifyNatIso J).hom.app (restrict.obj F) ≫
-        (presheafToSheaf J (Type u)).map (prodSnd U F) =
-      (localizationShriek U J).map
-          (tautologicalSection U J
-            ((presheafToSheaf (J.over U) (Type u)).obj (restrict.obj F))) ≫
+theorem _root_.Stacks.CategoryTheory.OverShriek.sheafifyNatIso_hom_app_comp_prodSnd (F : Cᵒᵖ ⥤ Type u) :
+    (Stacks.CategoryTheory.OverShriek.sheafifyNatIso J).hom.app (Stacks.CategoryTheory.OverShriek.restrict.obj F) ≫
+        (presheafToSheaf J (Type u)).map (Stacks.CategoryTheory.OverShriek.prodSnd U F) =
+      (Stacks.CategoryTheory.OverShriek.localizationShriek U J).map
+          (Stacks.CategoryTheory.OverShriek.tautologicalSection U J
+            ((presheafToSheaf (J.over U) (Type u)).obj (Stacks.CategoryTheory.OverShriek.restrict.obj F))) ≫
         ((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J).counit.app
           ((presheafToSheaf J (Type u)).obj (yoneda.obj U)) :=
   Stacks.CategoryTheory.leftAdjointUniq_hom_app_comp_of_unit
     (sheafificationAdjunction (J.over U) (Type u))
     ((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J)
-    ((presheafAdjunction (U := U)).comp (sheafificationAdjunction J (Type u)))
-    (restrict.obj F) ((presheafToSheaf J (Type u)).obj (yoneda.obj U))
-    ((presheafToSheaf J (Type u)).map (prodSnd U F))
-    (tautologicalSection U J ((presheafToSheaf (J.over U) (Type u)).obj (restrict.obj F)))
-    (presheafUnitLevel U J F)
+    ((Stacks.CategoryTheory.OverShriek.presheafAdjunction (U := U)).comp (sheafificationAdjunction J (Type u)))
+    (Stacks.CategoryTheory.OverShriek.restrict.obj F) ((presheafToSheaf J (Type u)).obj (yoneda.obj U))
+    ((presheafToSheaf J (Type u)).map (Stacks.CategoryTheory.OverShriek.prodSnd U F))
+    (Stacks.CategoryTheory.OverShriek.tautologicalSection U J ((presheafToSheaf (J.over U) (Type u)).obj (Stacks.CategoryTheory.OverShriek.restrict.obj F)))
+    (Stacks.CategoryTheory.OverShriek.presheafUnitLevel U J F)
 
 /-- The `prod.fst` component of Stacks 03EE is the composite of the sheafification counit of
 `C/U`, Stacks 03CD, and the sheafification of `prodSnd`. -/
-theorem overShriekOverPullbackNatIso_hom_app_prod_fst_aux (X : Sheaf J (Type u)) :
-    (overShriekOverPullbackNatIso U J).hom.app X ≫ prod.fst =
-      (localizationShriek U J).map ((overPullbackNatIso U J).inv.app X) ≫
-        (sheafifyNatIso J).hom.app ((sheafToPresheaf J (Type u) ⋙ restrict).obj X) ≫
-          (presheafToSheaf J (Type u)).map (prodSnd U ((sheafToPresheaf J (Type u)).obj X)) := by
-  refine Eq.trans (congrArg (· ≫ prod.fst) (overShriekOverPullbackNatIso_hom_app U J X)) ?_
-  change (localizationShriek U J).map ((overPullbackNatIso U J).inv.app X) ≫
-      (sheafifyNatIso J).hom.app ((sheafToPresheaf J (Type u) ⋙ restrict).obj X) ≫
+theorem _root_.Stacks.CategoryTheory.OverShriek.overShriekOverPullbackNatIso_hom_app_prod_fst_aux (X : Sheaf J (Type u)) :
+    (Stacks.CategoryTheory.OverShriek.overShriekOverPullbackNatIso U J).hom.app X ≫ prod.fst =
+      (Stacks.CategoryTheory.OverShriek.localizationShriek U J).map ((Stacks.CategoryTheory.OverShriek.overPullbackNatIso U J).inv.app X) ≫
+        (Stacks.CategoryTheory.OverShriek.sheafifyNatIso J).hom.app ((sheafToPresheaf J (Type u) ⋙ Stacks.CategoryTheory.OverShriek.restrict).obj X) ≫
+          (presheafToSheaf J (Type u)).map (Stacks.CategoryTheory.OverShriek.prodSnd U ((sheafToPresheaf J (Type u)).obj X)) := by
+  refine Eq.trans (congrArg (· ≫ prod.fst) (Stacks.CategoryTheory.OverShriek.overShriekOverPullbackNatIso_hom_app U J X)) ?_
+  change (Stacks.CategoryTheory.OverShriek.localizationShriek U J).map ((Stacks.CategoryTheory.OverShriek.overPullbackNatIso U J).inv.app X) ≫
+      (Stacks.CategoryTheory.OverShriek.sheafifyNatIso J).hom.app ((sheafToPresheaf J (Type u) ⋙ Stacks.CategoryTheory.OverShriek.restrict).obj X) ≫
         (presheafToSheaf J (Type u)).map
-            (prod.lift (prodSnd U ((sheafToPresheaf J (Type u)).obj X))
-              (prodFst U ((sheafToPresheaf J (Type u)).obj X))) ≫
+            (prod.lift (Stacks.CategoryTheory.OverShriek.prodSnd U ((sheafToPresheaf J (Type u)).obj X))
+              (Stacks.CategoryTheory.OverShriek.prodFst U ((sheafToPresheaf J (Type u)).obj X))) ≫
           prodComparison (presheafToSheaf J (Type u)) (yoneda.obj U)
               ((sheafToPresheaf J (Type u)).obj X) ≫
             prod.map (𝟙 ((presheafToSheaf J (Type u)).obj (yoneda.obj U)))
                 ((sheafificationAdjunction J (Type u)).counit.app X) ≫ prod.fst =
-    (localizationShriek U J).map ((overPullbackNatIso U J).inv.app X) ≫
-      (sheafifyNatIso J).hom.app ((sheafToPresheaf J (Type u) ⋙ restrict).obj X) ≫
-        (presheafToSheaf J (Type u)).map (prodSnd U ((sheafToPresheaf J (Type u)).obj X))
+    (Stacks.CategoryTheory.OverShriek.localizationShriek U J).map ((Stacks.CategoryTheory.OverShriek.overPullbackNatIso U J).inv.app X) ≫
+      (Stacks.CategoryTheory.OverShriek.sheafifyNatIso J).hom.app ((sheafToPresheaf J (Type u) ⋙ Stacks.CategoryTheory.OverShriek.restrict).obj X) ≫
+        (presheafToSheaf J (Type u)).map (Stacks.CategoryTheory.OverShriek.prodSnd U ((sheafToPresheaf J (Type u)).obj X))
   rw [prod.map_fst, Category.comp_id, prodComparison_fst, ← Functor.map_comp]
   exact congrArg
-    (fun m => (localizationShriek U J).map ((overPullbackNatIso U J).inv.app X) ≫
-      (sheafifyNatIso J).hom.app ((sheafToPresheaf J (Type u) ⋙ restrict).obj X) ≫
+    (fun m => (Stacks.CategoryTheory.OverShriek.localizationShriek U J).map ((Stacks.CategoryTheory.OverShriek.overPullbackNatIso U J).inv.app X) ≫
+      (Stacks.CategoryTheory.OverShriek.sheafifyNatIso J).hom.app ((sheafToPresheaf J (Type u) ⋙ Stacks.CategoryTheory.OverShriek.restrict).obj X) ≫
         (presheafToSheaf J (Type u)).map m)
-    (prod.lift_fst (prodSnd U ((sheafToPresheaf J (Type u)).obj X))
-      (prodFst U ((sheafToPresheaf J (Type u)).obj X)))
+    (prod.lift_fst (Stacks.CategoryTheory.OverShriek.prodSnd U ((sheafToPresheaf J (Type u)).obj X))
+      (Stacks.CategoryTheory.OverShriek.prodFst U ((sheafToPresheaf J (Type u)).obj X)))
 
 /-- **The `prod.fst` component of Stacks 03EE is the tautological section.** The isomorphism
 `j_{U!}j_U^{-1}F ≅ h_U^# × F`, followed by the projection onto `h_U^#`, is the adjunct under
 `j_{U!} ⊣ j_U^{-1}` of the tautological section of `h_U^#` over `C/U`. -/
-theorem overShriekOverPullbackNatIso_hom_app_prod_fst (X : Sheaf J (Type u)) :
-    (overShriekOverPullbackNatIso U J).hom.app X ≫ prod.fst =
-      (localizationShriek U J).map (tautologicalSection U J ((localizationPullback U J).obj X)) ≫
+theorem _root_.Stacks.CategoryTheory.OverShriek.overShriekOverPullbackNatIso_hom_app_prod_fst (X : Sheaf J (Type u)) :
+    (Stacks.CategoryTheory.OverShriek.overShriekOverPullbackNatIso U J).hom.app X ≫ prod.fst =
+      (Stacks.CategoryTheory.OverShriek.localizationShriek U J).map (Stacks.CategoryTheory.OverShriek.tautologicalSection U J ((Stacks.CategoryTheory.OverShriek.localizationPullback U J).obj X)) ≫
         ((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J).counit.app
           ((presheafToSheaf J (Type u)).obj (yoneda.obj U)) :=
-  (overShriekOverPullbackNatIso_hom_app_prod_fst_aux U J X).trans
+  (Stacks.CategoryTheory.OverShriek.overShriekOverPullbackNatIso_hom_app_prod_fst_aux U J X).trans
     ((congrArg
-          (fun m => (localizationShriek U J).map ((overPullbackNatIso U J).inv.app X) ≫ m)
-          (sheafifyNatIso_hom_app_comp_prodSnd U J ((sheafToPresheaf J (Type u)).obj X))).trans
+          (fun m => (Stacks.CategoryTheory.OverShriek.localizationShriek U J).map ((Stacks.CategoryTheory.OverShriek.overPullbackNatIso U J).inv.app X) ≫ m)
+          (Stacks.CategoryTheory.OverShriek.sheafifyNatIso_hom_app_comp_prodSnd U J ((sheafToPresheaf J (Type u)).obj X))).trans
       ((Category.assoc _ _ _).symm.trans
         (eq_whisker
-          (((localizationShriek U J).map_comp ((overPullbackNatIso U J).inv.app X)
-                (tautologicalSection U J
+          (((Stacks.CategoryTheory.OverShriek.localizationShriek U J).map_comp ((Stacks.CategoryTheory.OverShriek.overPullbackNatIso U J).inv.app X)
+                (Stacks.CategoryTheory.OverShriek.tautologicalSection U J
                   ((presheafToSheaf (J.over U) (Type u)).obj
-                    ((sheafToPresheaf J (Type u) ⋙ restrict).obj X)))).symm.trans
-            (congrArg (localizationShriek U J).map
-              (comp_tautologicalSection U J ((overPullbackNatIso U J).inv.app X))))
+                    ((sheafToPresheaf J (Type u) ⋙ Stacks.CategoryTheory.OverShriek.restrict).obj X)))).symm.trans
+            (congrArg (Stacks.CategoryTheory.OverShriek.localizationShriek U J).map
+              (Stacks.CategoryTheory.OverShriek.comp_tautologicalSection U J ((Stacks.CategoryTheory.OverShriek.overPullbackNatIso U J).inv.app X))))
           (((Over.forget U).sheafAdjunctionContinuous (Type u) (J.over U) J).counit.app
             ((presheafToSheaf J (Type u)).obj (yoneda.obj U))))))
 

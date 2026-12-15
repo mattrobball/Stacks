@@ -93,37 +93,37 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)`: `n` coefficients, `l` generators, and an `l × n` matrix. -/
 abbrev factorizationAmbient : Sheaf J (Type w) :=
-  (∏ᶜ fun _ : Fin n => ringSheaf R) ⨯
-    ((∏ᶜ fun _ : Fin l => moduleSheaf R M) ⨯
-      (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => ringSheaf R))
+  (∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R) ⨯
+    ((∏ᶜ fun _ : Fin l => CategoryTheory.Sheaf.moduleSheaf R M) ⨯
+      (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R))
 
 /-- The `i`-th coefficient of a section of `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)`. -/
-def factorizationCoeff (i : Fin n) : factorizationAmbient R M n l ⟶ ringSheaf R :=
+def factorizationCoeff (i : Fin n) : factorizationAmbient R M n l ⟶ CategoryTheory.Sheaf.ringSheaf R :=
   Limits.prod.fst ≫ Limits.Pi.π _ i
 
 /-- The `k`-th generator of a section of `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)`. -/
-def factorizationGen (k : Fin l) : factorizationAmbient R M n l ⟶ moduleSheaf R M :=
+def factorizationGen (k : Fin l) : factorizationAmbient R M n l ⟶ CategoryTheory.Sheaf.moduleSheaf R M :=
   Limits.prod.snd ≫ Limits.prod.fst ≫ Limits.Pi.π _ k
 
 /-- The `(k, i)`-th matrix entry of a section of `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)`. -/
-def factorizationMatrix (k : Fin l) (i : Fin n) : factorizationAmbient R M n l ⟶ ringSheaf R :=
+def factorizationMatrix (k : Fin l) (i : Fin n) : factorizationAmbient R M n l ⟶ CategoryTheory.Sheaf.ringSheaf R :=
   Limits.prod.snd ≫ Limits.prod.snd ≫ Limits.Pi.π _ k ≫ Limits.Pi.π _ i
 
 /-- The `k`-th row of the matrix condition, `∑ᵢ Bₖᵢ aᵢ`, as a generalized element of `R`. -/
-def factorizationRow (k : Fin l) : factorizationAmbient R M n l ⟶ ringSheaf R :=
+def factorizationRow (k : Fin l) : factorizationAmbient R M n l ⟶ CategoryTheory.Sheaf.ringSheaf R :=
   ∑ i : Fin n, factorizationMatrix R M n l k i * factorizationCoeff R M n l i
 
 /-- The matrix condition `B ∘ a = 0`, as a morphism into `Rˡ`. -/
-def factorizationContract : factorizationAmbient R M n l ⟶ ∏ᶜ fun _ : Fin l => ringSheaf R :=
+def factorizationContract : factorizationAmbient R M n l ⟶ ∏ᶜ fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R :=
   Limits.Pi.lift (factorizationRow R M n l)
 
 /-- The constantly-zero morphism into `Rˡ`.  `Sheaf J (Type w)` has no zero morphisms, so the
 target of the equalizer below is written as an explicit `Pi.lift` of zeros. -/
-def factorizationZero : factorizationAmbient R M n l ⟶ ∏ᶜ fun _ : Fin l => ringSheaf R :=
-  Limits.Pi.lift (fun _ : Fin l => (0 : factorizationAmbient R M n l ⟶ ringSheaf R))
+def factorizationZero : factorizationAmbient R M n l ⟶ ∏ᶜ fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R :=
+  Limits.Pi.lift (fun _ : Fin l => (0 : factorizationAmbient R M n l ⟶ CategoryTheory.Sheaf.ringSheaf R))
 
 /-- `∑ₖ Bₖᵢ • tₖ`: the `i`-th element of the relation a factorization factors. -/
-def factorizationElt (i : Fin n) : factorizationAmbient R M n l ⟶ moduleSheaf R M :=
+def factorizationElt (i : Fin n) : factorizationAmbient R M n l ⟶ CategoryTheory.Sheaf.moduleSheaf R M :=
   ∑ k : Fin l, factorizationMatrix R M n l k i • factorizationGen R M n l k
 
 /-- The sheaf of rank-`l` finite-free factorizations of `n` sections annihilating a coefficient
@@ -146,34 +146,34 @@ rows `∑ᵢ Bₖᵢ aᵢ` vanishes. -/
 lemma factorizationIota_comp_factorizationRow (k : Fin l) :
     factorizationIota R M n l ≫ factorizationRow R M n l k = 0 := by
   have h : (factorizationIota R M n l ≫ factorizationContract R M n l) ≫
-        Limits.Pi.π (fun _ : Fin l => ringSheaf R) k =
+        Limits.Pi.π (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R) k =
       (factorizationIota R M n l ≫ factorizationZero R M n l) ≫
-        Limits.Pi.π (fun _ : Fin l => ringSheaf R) k :=
-    congrArg (fun m => m ≫ Limits.Pi.π (fun _ : Fin l => ringSheaf R) k)
+        Limits.Pi.π (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R) k :=
+    congrArg (fun m => m ≫ Limits.Pi.π (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R) k)
       (factorizationIota_comp_factorizationContract R M n l)
   rw [Category.assoc, Category.assoc, factorizationContract, factorizationZero,
     Limits.Pi.lift_comp_π, Limits.Pi.lift_comp_π] at h
-  rw [h, comp_hom_ringZero]
+  rw [h, CategoryTheory.Sheaf.comp_hom_ringZero]
 
 /-- On sections, the `k`-th row is the expected sum: its value at a section of
 `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)` over `X` is `∑ᵢ Bₖᵢ aᵢ`. -/
 lemma sections_factorizationRow (X : Cᵒᵖ) (k : Fin l)
-    (p : (sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
-    (sectionsFunctor J X).map (factorizationRow R M n l k) p =
-      ∑ i : Fin n, (sectionsFunctor J X).map (factorizationMatrix R M n l k i) p *
-        (sectionsFunctor J X).map (factorizationCoeff R M n l i) p := by
-  rw [factorizationRow, sectionsFunctor_map_hom_ringSum]
-  exact Finset.sum_congr rfl fun i _ => sectionsFunctor_map_hom_mul X _ _ p
+    (p : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationRow R M n l k) p =
+      ∑ i : Fin n, (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationMatrix R M n l k i) p *
+        (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationCoeff R M n l i) p := by
+  rw [factorizationRow, CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringSum]
+  exact Finset.sum_congr rfl fun i _ => CategoryTheory.Sheaf.sectionsFunctor_map_hom_mul X _ _ p
 
 /-- On sections, the `i`-th exhibited element is the expected sum: its value at a section of
 `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)` over `X` is `∑ₖ Bₖᵢ • tₖ`. -/
 lemma sections_factorizationElt (X : Cᵒᵖ) (i : Fin n)
-    (p : (sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
-    (sectionsFunctor J X).map (factorizationElt R M n l i) p =
-      ∑ k : Fin l, (sectionsFunctor J X).map (factorizationMatrix R M n l k i) p •
-        (sectionsFunctor J X).map (factorizationGen R M n l k) p := by
-  rw [factorizationElt, sectionsFunctor_map_hom_sum]
-  exact Finset.sum_congr rfl fun k _ => sectionsFunctor_map_hom_smul X _ _ p
+    (p : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationElt R M n l i) p =
+      ∑ k : Fin l, (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationMatrix R M n l k i) p •
+        (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationGen R M n l k) p := by
+  rw [factorizationElt, CategoryTheory.Sheaf.sectionsFunctor_map_hom_sum]
+  exact Finset.sum_congr rfl fun k _ => CategoryTheory.Sheaf.sectionsFunctor_map_hom_smul X _ _ p
 
 end Stacks.Sheaves.RelationSheaf
 
@@ -211,15 +211,15 @@ for the inverse-image sheaf of rings and module.  It is the inner half of
 `Stacks.Sheaves.ToposPullback.factorizationAmbientComparison`, split off because the matrix
 factor is a nested product and needs one extra `Limits.Pi.mapIso`. -/
 def factorizationTailComparison :
-    Φ.obj ((∏ᶜ fun _ : Fin l => moduleSheaf R M) ⨯
-        (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => ringSheaf R)) ≅
-      (∏ᶜ fun _ : Fin l => Φ.obj (moduleSheaf R M)) ⨯
-        (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => Φ.obj (ringSheaf R)) :=
+    Φ.obj ((∏ᶜ fun _ : Fin l => CategoryTheory.Sheaf.moduleSheaf R M) ⨯
+        (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R)) ≅
+      (∏ᶜ fun _ : Fin l => Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)) ⨯
+        (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) :=
   Limits.PreservesLimitPair.iso Φ _ _ ≪≫
-    Limits.prod.mapIso (Limits.PreservesProduct.iso Φ (fun _ : Fin l => moduleSheaf R M))
-      (Limits.PreservesProduct.iso Φ (fun _ : Fin l => ∏ᶜ fun _ : Fin n => ringSheaf R) ≪≫
+    Limits.prod.mapIso (Limits.PreservesProduct.iso Φ (fun _ : Fin l => CategoryTheory.Sheaf.moduleSheaf R M))
+      (Limits.PreservesProduct.iso Φ (fun _ : Fin l => ∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R) ≪≫
         Limits.Pi.mapIso fun _ : Fin l =>
-          Limits.PreservesProduct.iso Φ (fun _ : Fin n => ringSheaf R))
+          Limits.PreservesProduct.iso Φ (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R))
 
 /-- The comparison identifying the inverse image of the factorization ambient with the
 corresponding product for the inverse-image sheaf of rings and module.
@@ -231,11 +231,11 @@ equal by `rfl`, and the consumer-facing statements below are at the second spell
 transparency and does not cross the two. -/
 def factorizationAmbientComparison :
     Φ.obj (factorizationAmbient R M n l) ≅
-      (∏ᶜ fun _ : Fin n => Φ.obj (ringSheaf R)) ⨯
-        ((∏ᶜ fun _ : Fin l => Φ.obj (moduleSheaf R M)) ⨯
-          (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => Φ.obj (ringSheaf R))) :=
+      (∏ᶜ fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) ⨯
+        ((∏ᶜ fun _ : Fin l => Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)) ⨯
+          (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R))) :=
   Limits.PreservesLimitPair.iso Φ _ _ ≪≫
-    Limits.prod.mapIso (Limits.PreservesProduct.iso Φ (fun _ : Fin n => ringSheaf R))
+    Limits.prod.mapIso (Limits.PreservesProduct.iso Φ (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R))
       (factorizationTailComparison J Φ R M n l)
 
 omit [J.HasSheafCompose (forget RingCat.{ww})]
@@ -243,8 +243,8 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 /-- The tail comparison undoes the inverse image of the `k`-th generator projection. -/
 lemma factorizationTailComparison_inv_comp_map_gen (k : Fin l) :
     (factorizationTailComparison J Φ R M n l).inv ≫
-        Φ.map (Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin l => moduleSheaf R M) k) =
-      Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin l => Φ.obj (moduleSheaf R M)) k := by
+        Φ.map (Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin l => CategoryTheory.Sheaf.moduleSheaf R M) k) =
+      Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin l => Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)) k := by
   rw [Φ.map_comp, factorizationTailComparison, Iso.trans_inv, Category.assoc,
     ← Category.assoc (Limits.PreservesLimitPair.iso Φ _ _).inv,
     Limits.PreservesLimitPair.iso_inv_fst, Limits.prod.mapIso_inv,
@@ -257,11 +257,11 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 lemma factorizationTailComparison_inv_comp_map_matrix (k : Fin l) (i : Fin n) :
     (factorizationTailComparison J Φ R M n l).inv ≫
         Φ.map (Limits.prod.snd ≫
-          Limits.Pi.π (fun _ : Fin l => ∏ᶜ fun _ : Fin n => ringSheaf R) k ≫
-            Limits.Pi.π (fun _ : Fin n => ringSheaf R) i) =
+          Limits.Pi.π (fun _ : Fin l => ∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R) k ≫
+            Limits.Pi.π (fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R) i) =
       Limits.prod.snd ≫
-        Limits.Pi.π (fun _ : Fin l => ∏ᶜ fun _ : Fin n => Φ.obj (ringSheaf R)) k ≫
-          Limits.Pi.π (fun _ : Fin n => Φ.obj (ringSheaf R)) i := by
+        Limits.Pi.π (fun _ : Fin l => ∏ᶜ fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) k ≫
+          Limits.Pi.π (fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) i := by
   rw [Φ.map_comp, factorizationTailComparison, Iso.trans_inv, Category.assoc,
     ← Category.assoc (Limits.PreservesLimitPair.iso Φ _ _).inv,
     Limits.PreservesLimitPair.iso_inv_snd, Limits.prod.mapIso_inv,
@@ -276,7 +276,7 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 /-- The comparison undoes the inverse image of the `i`-th coefficient projection. -/
 lemma factorizationAmbientComparison_inv_comp_map_factorizationCoeff (i : Fin n) :
     (factorizationAmbientComparison J Φ R M n l).inv ≫ Φ.map (factorizationCoeff R M n l i) =
-      Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (ringSheaf R)) i := by
+      Limits.prod.fst ≫ Limits.Pi.π (fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) i := by
   rw [factorizationCoeff, Φ.map_comp, factorizationAmbientComparison, Iso.trans_inv,
     Category.assoc, ← Category.assoc (Limits.PreservesLimitPair.iso Φ _ _).inv,
     Limits.PreservesLimitPair.iso_inv_fst, Limits.prod.mapIso_inv,
@@ -289,7 +289,7 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 lemma factorizationAmbientComparison_inv_comp_map_factorizationGen (k : Fin l) :
     (factorizationAmbientComparison J Φ R M n l).inv ≫ Φ.map (factorizationGen R M n l k) =
       Limits.prod.snd ≫ Limits.prod.fst ≫
-        Limits.Pi.π (fun _ : Fin l => Φ.obj (moduleSheaf R M)) k := by
+        Limits.Pi.π (fun _ : Fin l => Φ.obj (CategoryTheory.Sheaf.moduleSheaf R M)) k := by
   rw [factorizationGen, Φ.map_comp, factorizationAmbientComparison, Iso.trans_inv,
     Category.assoc, ← Category.assoc (Limits.PreservesLimitPair.iso Φ _ _).inv,
     Limits.PreservesLimitPair.iso_inv_snd, Limits.prod.mapIso_inv,
@@ -303,8 +303,8 @@ lemma factorizationAmbientComparison_inv_comp_map_factorizationMatrix (k : Fin l
     (factorizationAmbientComparison J Φ R M n l).inv ≫
         Φ.map (factorizationMatrix R M n l k i) =
       Limits.prod.snd ≫ Limits.prod.snd ≫
-        Limits.Pi.π (fun _ : Fin l => ∏ᶜ fun _ : Fin n => Φ.obj (ringSheaf R)) k ≫
-          Limits.Pi.π (fun _ : Fin n => Φ.obj (ringSheaf R)) i := by
+        Limits.Pi.π (fun _ : Fin l => ∏ᶜ fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) k ≫
+          Limits.Pi.π (fun _ : Fin n => Φ.obj (CategoryTheory.Sheaf.ringSheaf R)) i := by
   rw [factorizationMatrix, Φ.map_comp, factorizationAmbientComparison, Iso.trans_inv,
     Category.assoc, ← Category.assoc (Limits.PreservesLimitPair.iso Φ _ _).inv,
     Limits.PreservesLimitPair.iso_inv_snd, Limits.prod.mapIso_inv,
@@ -380,8 +380,8 @@ sheaf of rings is zero, at the shape the matrix condition uses. -/
 lemma factorizationAmbientComparison_hom_comp_ringZero :
     (factorizationAmbientComparison J Φ R M n l).hom ≫
         (0 : factorizationAmbient (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n l ⟶
-          ringSheaf (pullbackRingSheaf J Φ R)) =
-      Φ.map (0 : factorizationAmbient R M n l ⟶ ringSheaf R) :=
+          CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J Φ R)) =
+      Φ.map (0 : factorizationAmbient R M n l ⟶ CategoryTheory.Sheaf.ringSheaf R) :=
   ((Iso.inv_comp_eq _).mp
     (inverseImageRingElt_zero J Φ (factorizationAmbientComparison J Φ R M n l).inv)).symm
 
@@ -391,7 +391,7 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 of the inverse images of the rows.  Stated purely at the `Φ.obj` spelling. -/
 lemma map_factorizationContract_comp_piComparison :
     Φ.map (factorizationContract R M n l) ≫
-        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => ringSheaf R)).hom =
+        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R)).hom =
       Limits.Pi.lift (fun k : Fin l => Φ.map (factorizationRow R M n l k)) := by
   rw [factorizationContract, Limits.PreservesProduct.iso_hom]
   exact map_piLift_comp_piComparison J Φ _ _
@@ -402,9 +402,9 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 lift of the inverse images of the zeros.  Stated purely at the `Φ.obj` spelling. -/
 lemma map_factorizationZero_comp_piComparison :
     Φ.map (factorizationZero R M n l) ≫
-        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => ringSheaf R)).hom =
+        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R)).hom =
       Limits.Pi.lift (fun _ : Fin l =>
-        Φ.map (0 : factorizationAmbient R M n l ⟶ ringSheaf R)) := by
+        Φ.map (0 : factorizationAmbient R M n l ⟶ CategoryTheory.Sheaf.ringSheaf R)) := by
   rw [factorizationZero, Limits.PreservesProduct.iso_hom]
   exact map_piLift_comp_piComparison J Φ _ _
 
@@ -426,7 +426,7 @@ theorem factorizationAmbientComparison_hom_comp_factorizationContract :
     (factorizationAmbientComparison J Φ R M n l).hom ≫
         factorizationContract (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n l =
       Φ.map (factorizationContract R M n l) ≫
-        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => ringSheaf R)).hom := by
+        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R)).hom := by
   exact comp_piLift_eq_map_piLift_comp_iso Φ _ _ _
     (factorizationAmbientComparison_hom_comp_factorizationRow J Φ R M n l)
 
@@ -437,7 +437,7 @@ theorem factorizationAmbientComparison_hom_comp_factorizationZero :
     (factorizationAmbientComparison J Φ R M n l).hom ≫
         factorizationZero (pullbackRingSheaf J Φ R) (pullbackModuleObj J Φ R M) n l =
       Φ.map (factorizationZero R M n l) ≫
-        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => ringSheaf R)).hom :=
+        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R)).hom :=
   comp_piLift_eq_map_piLift_comp_iso Φ _ _ _
     fun _ => factorizationAmbientComparison_hom_comp_ringZero J Φ R M n l
 
@@ -447,9 +447,9 @@ omit [J.HasSheafCompose (forget RingCat.{ww})]
 product comparison.  Stated purely at the `Φ.obj` spelling. -/
 lemma map_factorizationIota_comp_map_factorizationContract_comp_piComparison :
     Φ.map (factorizationIota R M n l) ≫ Φ.map (factorizationContract R M n l) ≫
-        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => ringSheaf R)).hom =
+        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R)).hom =
       Φ.map (factorizationIota R M n l) ≫ Φ.map (factorizationZero R M n l) ≫
-        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => ringSheaf R)).hom := by
+        (Limits.PreservesProduct.iso Φ (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R)).hom := by
   rw [← Category.assoc, ← Category.assoc, ← Φ.map_comp, ← Φ.map_comp,
     factorizationIota_comp_factorizationContract]
 

@@ -49,19 +49,21 @@ nonempty.
 * [Stacks Project, Tag 0H2X](https://stacks.math.columbia.edu/tag/0H2X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0H2X.** Two representatives of the same point factor uniquely through a
 representative whose map to the algebraic space is a monomorphism. -/
 @[stacks 0H2X]
 theorem FieldValuedPoint.existsUnique_factor_of_class_eq_of_mono
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
     (p q : FieldValuedPoint B S hS F)
@@ -111,7 +113,7 @@ theorem FieldValuedPoint.existsUnique_factor_of_class_eq_of_mono
 isomorphic over the algebraic space. -/
 @[stacks 03E1]
 theorem iso_of_mono_of_point_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
     (p q : FieldValuedPoint B S hS F)
@@ -131,3 +133,4 @@ theorem iso_of_mono_of_point_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

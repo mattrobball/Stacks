@@ -39,7 +39,7 @@ variable {A : Type u} [CommRing A] {D : Type*} [Category D]
 
 /-- **Natural endomorphisms of a colimit-preserving functor out of `Mod(A)` are determined by
 their value at the free module `A`.** -/
-theorem NatTrans.ext_of_app_moduleCat_self {α β : Φ ⟶ Φ}
+theorem _root_.Stacks.CategoryTheory.NatTrans.ext_of_app_moduleCat_self {α β : Φ ⟶ Φ}
     (h : α.app (ModuleCat.of A A) = β.app (ModuleCat.of A A)) : α = β := by
   ext M
   let p : (∐ fun _ : M => ModuleCat.of A A) ⟶ M :=
@@ -139,7 +139,7 @@ theorem map_smul_id_eq_globalSmul (a : A) (M : ModuleCat.{w} A) :
     { app M := globalSmul R (unitIsoRingHom R Φ e a) (Φ.obj M)
       naturality M N f := comp_globalSmul R _ (Φ.map f) }
   have hαβ : α = β := by
-    refine NatTrans.ext_of_app_moduleCat_self Φ ?_
+    refine CategoryTheory.NatTrans.ext_of_app_moduleCat_self Φ ?_
     change Φ.map (a • 𝟙 (ModuleCat.of A A)) =
       globalSmul R (unitIsoRingHom R Φ e a) (Φ.obj (ModuleCat.of A A))
     have h₁ := comp_globalSmul R (unitIsoRingHom R Φ e a) e.hom

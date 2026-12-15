@@ -68,9 +68,10 @@ glueing functor are large enough that definitional unfolding of them is expensiv
 * [Stacks Project, Tag 0F9Q](https://stacks.math.columbia.edu/tag/0F9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -96,61 +97,61 @@ private theorem map_surjective_of_iso {C : Type*} [Category C] {D : Type*} [Cate
 
 section Sections
 
-variable (B : BigFppfSite.{u}) {S X : Scheme.{u}} (hS : B.Contains S) (hX : B.Contains X)
-  (j : B.obj hS ⟶ B.obj hX) (T T' : BigFppfOver B S hS) (W W' : BigFppfOver B X hX)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {S X : Scheme.{u}} (hS : B.Contains S) (hX : B.Contains X)
+  (j : B.obj hS ⟶ B.obj hX) (T T' : AlgebraicGeometry.BigFppfOver B S hS) (W W' : AlgebraicGeometry.BigFppfOver B X hX)
 
 /-- A section over `T` of the restriction along `j` of the presheaf represented by `W`, read as
 a morphism of the big fppf category over `X`. -/
-private def sectHom (s : ((OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
+private def sectHom (s : ((CategoryTheory.OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
     (Over.map j).obj T ⟶ W := s
 
 /-- The morphism of the site underlying a section of a restricted representable presheaf. -/
-private def sectLeft (s : ((OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
+private def sectLeft (s : ((CategoryTheory.OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
     T.left ⟶ W.left :=
   (sectHom B hS hX j T W s).left
 
 /-- A section of a restricted representable presheaf is determined by its underlying morphism
 of the site. -/
-private theorem sect_ext {s t : ((OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)}
+private theorem sect_ext {s t : ((CategoryTheory.OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)}
     (h : sectLeft B hS hX j T W s = sectLeft B hS hX j T W t) : s = t :=
   Over.OverMorphism.ext h
 
 /-- The section of a restricted representable presheaf attached to a morphism of the site
 satisfying the structural triangle. -/
 private def sectMk (m : T.left ⟶ W.left) (hm : m ≫ W.hom = T.hom ≫ j) :
-    ((OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T) :=
+    ((CategoryTheory.OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T) :=
   Over.homMk m hm
 
 /-- The structural triangle satisfied by a section of a restricted representable presheaf. -/
 private theorem sectLeft_comp_hom
-    (s : ((OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
+    (s : ((CategoryTheory.OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
     sectLeft B hS hX j T W s ≫ W.hom = T.hom ≫ j :=
   (sectHom B hS hX j T W s).w
 
 /-- Restricting a section along a morphism of the site composes the underlying morphisms. -/
 private theorem sectLeft_map (κ : T ⟶ T')
-    (s : ((OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T')) :
+    (s : ((CategoryTheory.OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T')) :
     sectLeft B hS hX j T W
-        (((OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).map κ.op s) =
+        (((CategoryTheory.OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).map κ.op s) =
       κ.left ≫ sectLeft B hS hX j T' W s :=
   rfl
 
 /-- Pushing a section forward along the Yoneda image of a morphism of the site composes the
 underlying morphisms. -/
 private theorem sectLeft_yoneda_map (k : W ⟶ W')
-    (s : ((OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
+    (s : ((CategoryTheory.OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
     sectLeft B hS hX j T W'
-        (((OverShriek.relocalizeRestrict j).map (yoneda.map k)).app (op T) s) =
+        (((CategoryTheory.OverShriek.relocalizeRestrict j).map (yoneda.map k)).app (op T) s) =
       sectLeft B hS hX j T W s ≫ k.left :=
   rfl
 
 /-- The canonical identification of two restrictions along equal morphisms of the site does
 not change the underlying morphism of a section. -/
 private theorem sectLeft_eqToHom {j' : B.obj hS ⟶ B.obj hX} (hj : j = j')
-    (s : ((OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
+    (s : ((CategoryTheory.OverShriek.relocalizeRestrict j).obj (yoneda.obj W)).obj (op T)) :
     sectLeft B hS hX j' T W
         ((eqToHom (congrArg
-          (fun k => (OverShriek.relocalizeRestrict k).obj (yoneda.obj W)) hj)).app (op T) s) =
+          (fun k => (CategoryTheory.OverShriek.relocalizeRestrict k).obj (yoneda.obj W)) hj)).app (op T) s) =
       sectLeft B hS hX j T W s := by
   subst hj
   rfl
@@ -161,17 +162,17 @@ end Sections
 
 section RingData
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **The spectrum of a base change of two contained rings is contained**: it is the fibre
 product of their spectra. -/
-private theorem contains_spec_tensorProduct (B : BigFppfSite.{u}) (R A S : Type u) [CommRing R]
+private theorem contains_spec_tensorProduct (B : AlgebraicGeometry.BigFppfSite.{u}) (R A S : Type u) [CommRing R]
     [CommRing A] [CommRing S] [Algebra R A] [Algebra R S]
     (hA : B.Contains (Spec (.of A))) (hS : B.Contains (Spec (.of S))) :
     B.Contains (Spec (.of (A ⊗[R] S))) := by
-  change (Spec (.of (A ⊗[R] S))).size < B.cutoff
-  rw [← Scheme.size_congr (pullbackSpecIso R A S)]
-  exact Scheme.size_pullback_lt _ _ hA hS
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (A ⊗[R] S)))) < B.cutoff
+  rw [← AlgebraicGeometry.Scheme.size_congr (pullbackSpecIso R A S)]
+  exact AlgebraicGeometry.Scheme.size_pullback_lt _ _ hA hS
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] (f : R)
 
@@ -218,19 +219,19 @@ end RingData
 
 section BaseChangeSection
 
-variable (B : BigFppfSite.{u}) {Rc A C Sc As : CommRingCat.{u}} (hX : B.Contains (Spec Rc))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {Rc A C Sc As : CommRingCat.{u}} (hX : B.Contains (Spec Rc))
   (hA : B.Contains (Spec A)) (hC : B.Contains (Spec C)) (hS : B.Contains (Spec Sc))
   (hAs : B.Contains (Spec As)) (φ : Rc ⟶ A) (ν : Rc ⟶ C) (ρ : Rc ⟶ Sc) (φs : Sc ⟶ As)
 
 /-- The section of the restriction along `Spec ρ` of the presheaf of points of `Spec A`, over
 the spectrum of a base change `As` of `A`, attached to a ring map `A ⟶ As` over `Rc`. -/
 private noncomputable def baseChangeSection (ψ : A ⟶ As) (hw : φ ≫ ψ = ρ ≫ φs) :
-    ((OverShriek.relocalizeRestrict
+    ((CategoryTheory.OverShriek.relocalizeRestrict
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-        (yoneda.obj (BigFppfOver.specOver B hX hA φ))).obj
-      (op (BigFppfOver.specOver B hS hAs φs)) :=
+        (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ))).obj
+      (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs)) :=
   sectMk B hS hX (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-    (BigFppfOver.specOver B hS hAs φs) (BigFppfOver.specOver B hX hA φ)
+    (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs) (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)
     (ObjectProperty.homMk (Spec.map ψ) : B.obj hAs ⟶ B.obj hA) (by
       apply ObjectProperty.hom_ext
       change Spec.map ψ ≫ Spec.map φ = Spec.map φs ≫ Spec.map ρ
@@ -239,59 +240,59 @@ private noncomputable def baseChangeSection (ψ : A ⟶ As) (hw : φ ≫ ψ = ρ
 /-- The morphism of the site underlying `BeauvilleLaszlo.Space.baseChangeSection`. -/
 private theorem sectLeft_baseChangeSection (ψ : A ⟶ As) (hw : φ ≫ ψ = ρ ≫ φs) :
     sectLeft B hS hX (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-        (BigFppfOver.specOver B hS hAs φs) (BigFppfOver.specOver B hX hA φ)
+        (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs) (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)
         (baseChangeSection B hX hA hS hAs φ ρ φs ψ hw) =
       (ObjectProperty.homMk (Spec.map ψ) : B.obj hAs ⟶ B.obj hA) :=
   rfl
 
 /-- **A section is the canonical section of the ring map it induces.** -/
 private theorem eq_baseChangeSection
-    (s : ((OverShriek.relocalizeRestrict
+    (s : ((CategoryTheory.OverShriek.relocalizeRestrict
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-        (yoneda.obj (BigFppfOver.specOver B hX hC ν))).obj
-      (op (BigFppfOver.specOver B hS hAs φs)))
+        (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν))).obj
+      (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs)))
     (θ : C ⟶ As) (hθ : ν ≫ θ = ρ ≫ φs)
     (hs : sectLeft B hS hX (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-        (BigFppfOver.specOver B hS hAs φs) (BigFppfOver.specOver B hX hC ν) s =
+        (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs) (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν) s =
       (ObjectProperty.homMk (Spec.map θ) : B.obj hAs ⟶ B.obj hC)) :
     s = baseChangeSection B hX hC hS hAs ν ρ φs θ hθ :=
   sect_ext B hS hX (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-    (BigFppfOver.specOver B hS hAs φs) (BigFppfOver.specOver B hX hC ν)
+    (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs) (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν)
     (hs.trans (sectLeft_baseChangeSection B hX hC hS hAs ν ρ φs θ hθ).symm)
 
 /-- The ring map induced by a section of the restriction along `Spec ρ` of the presheaf of
 points of `Spec C`, over the spectrum of a base change `As`. -/
 private noncomputable def sectRing
-    (s : ((OverShriek.relocalizeRestrict
+    (s : ((CategoryTheory.OverShriek.relocalizeRestrict
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-        (yoneda.obj (BigFppfOver.specOver B hX hC ν))).obj
-      (op (BigFppfOver.specOver B hS hAs φs))) : C ⟶ As :=
+        (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν))).obj
+      (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))) : C ⟶ As :=
   Spec.preimage (B.inclusion.map
     (sectLeft B hS hX (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-      (BigFppfOver.specOver B hS hAs φs) (BigFppfOver.specOver B hX hC ν) s))
+      (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs) (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν) s))
 
 /-- `BeauvilleLaszlo.Space.sectRing` recovers the morphism of the site of a section. -/
 private theorem specMap_sectRing
-    (s : ((OverShriek.relocalizeRestrict
+    (s : ((CategoryTheory.OverShriek.relocalizeRestrict
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-        (yoneda.obj (BigFppfOver.specOver B hX hC ν))).obj
-      (op (BigFppfOver.specOver B hS hAs φs))) :
+        (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν))).obj
+      (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))) :
     sectLeft B hS hX (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-        (BigFppfOver.specOver B hS hAs φs) (BigFppfOver.specOver B hX hC ν) s =
+        (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs) (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν) s =
       (ObjectProperty.homMk (Spec.map (sectRing B hX hC hS hAs ν ρ φs s)) :
         B.obj hAs ⟶ B.obj hC) :=
   ObjectProperty.hom_ext _ (Spec.map_preimage _).symm
 
 /-- The triangle satisfied by `BeauvilleLaszlo.Space.sectRing`. -/
 private theorem comp_sectRing
-    (s : ((OverShriek.relocalizeRestrict
+    (s : ((CategoryTheory.OverShriek.relocalizeRestrict
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-        (yoneda.obj (BigFppfOver.specOver B hX hC ν))).obj
-      (op (BigFppfOver.specOver B hS hAs φs))) :
+        (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν))).obj
+      (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))) :
     ν ≫ sectRing B hX hC hS hAs ν ρ φs s = ρ ≫ φs := by
   have h := sectLeft_comp_hom B hS hX
     (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-    (BigFppfOver.specOver B hS hAs φs) (BigFppfOver.specOver B hX hC ν) s
+    (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs) (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν) s
   rw [specMap_sectRing] at h
   apply Spec.map_injective
   rw [Spec.map_comp, Spec.map_comp]
@@ -302,64 +303,64 @@ corresponds, under the base change isomorphism of
 `AlgebraicGeometry.BigFppfOver.relocalizeRestrictSpecOverIso`, to the canonical section. -/
 private theorem relocalizeRestrictSpecOverIso_inv_app_id (ψ : A ⟶ As)
     (hpo : IsPushout φ ρ ψ φs) :
-    (BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv.app
-        (op (BigFppfOver.specOver B hS hAs φs))
-        (𝟙 (BigFppfOver.specOver B hS hAs φs)) =
+    (AlgebraicGeometry.BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv.app
+        (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
+        (𝟙 (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs)) =
       baseChangeSection B hX hA hS hAs φ ρ φs ψ hpo.w := by
   refine eq_baseChangeSection B hX hA hS hAs φ ρ φs _ ψ hpo.w ?_
-  have h1 : (BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv.app
-        (op (BigFppfOver.specOver B hS hAs φs))
-        (𝟙 (BigFppfOver.specOver B hS hAs φs)) =
-      (OverShriek.restrictYonedaIso
+  have h1 : (AlgebraicGeometry.BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv.app
+        (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
+        (𝟙 (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs)) =
+      (CategoryTheory.OverShriek.restrictYonedaIso
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-          (BigFppfOver.specOver B hX hA φ)).hom.app
-        (op (BigFppfOver.specOver B hS hAs φs))
-        (BigFppfOver.pullbackSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv := by
-    change (OverShriek.restrictYonedaIso
+          (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)).hom.app
+        (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
+        (AlgebraicGeometry.BigFppfOver.pullbackSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv := by
+    change (CategoryTheory.OverShriek.restrictYonedaIso
         (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-        (BigFppfOver.specOver B hX hA φ)).hom.app
-          (op (BigFppfOver.specOver B hS hAs φs))
-          (𝟙 (BigFppfOver.specOver B hS hAs φs) ≫
-            (BigFppfOver.pullbackSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv) = _
+        (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)).hom.app
+          (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
+          (𝟙 (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs) ≫
+            (AlgebraicGeometry.BigFppfOver.pullbackSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv) = _
     rw [Category.id_comp]
   rw [h1]
-  change ((OverShriek.restrictYonedaIso
+  change ((CategoryTheory.OverShriek.restrictYonedaIso
       (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-      (BigFppfOver.specOver B hX hA φ)).hom.app
-        (op (BigFppfOver.specOver B hS hAs φs))
-        (BigFppfOver.pullbackSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv).left = _
-  rw [OverShriek.restrictYonedaIso_hom_app_left,
-    BigFppfOver.pullbackSpecOverIso_inv_left]
-  exact (BigFppfOver.isPullback_specOver B hX hA hS hAs φ ρ φs ψ hpo).isoPullback_hom_fst
+      (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)).hom.app
+        (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
+        (AlgebraicGeometry.BigFppfOver.pullbackSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv).left = _
+  rw [CategoryTheory.OverShriek.restrictYonedaIso_hom_app_left,
+    AlgebraicGeometry.BigFppfOver.pullbackSpecOverIso_inv_left]
+  exact (AlgebraicGeometry.BigFppfOver.isPullback_specOver B hX hA hS hAs φ ρ φs ψ hpo).isoPullback_hom_fst
 
 /-- **Two morphisms out of a restricted representable presheaf of an affine object agree as
 soon as they agree on the canonical section.** -/
 private theorem hom_ext_baseChangeSection (ψ : A ⟶ As) (hpo : IsPushout φ ρ ψ φs)
-    {G : (BigFppfOver B (Spec Sc) hS)ᵒᵖ ⥤ Type u}
-    (α β : (OverShriek.relocalizeRestrict
+    {G : (AlgebraicGeometry.BigFppfOver B (Spec Sc) hS)ᵒᵖ ⥤ Type u}
+    (α β : (CategoryTheory.OverShriek.relocalizeRestrict
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-        (yoneda.obj (BigFppfOver.specOver B hX hA φ)) ⟶ G)
-    (h : α.app (op (BigFppfOver.specOver B hS hAs φs))
+        (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)) ⟶ G)
+    (h : α.app (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
           (baseChangeSection B hX hA hS hAs φ ρ φs ψ hpo.w) =
-        β.app (op (BigFppfOver.specOver B hS hAs φs))
+        β.app (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
           (baseChangeSection B hX hA hS hAs φ ρ φs ψ hpo.w)) : α = β := by
-  rw [← (BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).cancel_iso_inv_left]
+  rw [← (AlgebraicGeometry.BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).cancel_iso_inv_left]
   apply yonedaEquiv.injective
-  change α.app (op (BigFppfOver.specOver B hS hAs φs))
-      ((BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv.app
-        (op (BigFppfOver.specOver B hS hAs φs))
-        (𝟙 (BigFppfOver.specOver B hS hAs φs))) =
-    β.app (op (BigFppfOver.specOver B hS hAs φs))
-      ((BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv.app
-        (op (BigFppfOver.specOver B hS hAs φs))
-        (𝟙 (BigFppfOver.specOver B hS hAs φs)))
+  change α.app (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
+      ((AlgebraicGeometry.BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv.app
+        (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
+        (𝟙 (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))) =
+    β.app (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
+      ((AlgebraicGeometry.BigFppfOver.relocalizeRestrictSpecOverIso B hX hA hS hAs φ ρ φs ψ hpo).inv.app
+        (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
+        (𝟙 (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs)))
   rw [relocalizeRestrictSpecOverIso_inv_app_id]
   exact h
 
 end BaseChangeSection
 
 /-- The morphism of the site given by `Spec.map` reverses the composition of ring maps. -/
-private theorem homMk_spec_map_comp (B : BigFppfSite.{u}) {P Q T : CommRingCat.{u}}
+private theorem homMk_spec_map_comp (B : AlgebraicGeometry.BigFppfSite.{u}) {P Q T : CommRingCat.{u}}
     (hP : B.Contains (Spec P)) (hQ : B.Contains (Spec Q)) (hT : B.Contains (Spec T))
     (a : P ⟶ Q) (b : Q ⟶ T) :
     (ObjectProperty.homMk (Spec.map (a ≫ b)) : B.obj hT ⟶ B.obj hP) =
@@ -371,7 +372,7 @@ private theorem homMk_spec_map_comp (B : BigFppfSite.{u}) {P Q T : CommRingCat.{
 
 section ReadOff
 
-variable (B : BigFppfSite.{u}) {Rc A C Sc As : CommRingCat.{u}} (hX : B.Contains (Spec Rc))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {Rc A C Sc As : CommRingCat.{u}} (hX : B.Contains (Spec Rc))
   (hA : B.Contains (Spec A)) (hC : B.Contains (Spec C)) (hS : B.Contains (Spec Sc))
   (hAs : B.Contains (Spec As)) (φ : Rc ⟶ A) (ν : Rc ⟶ C) (ρ : Rc ⟶ Sc) (φs : Sc ⟶ As)
 
@@ -380,24 +381,24 @@ Yoneda image of a ring map**, as soon as it carries the canonical section to the
 that ring map. -/
 private theorem relocalizeRestrict_map_eq_of_sectRing (ψA : A ⟶ As)
     (hpoA : IsPushout φ ρ ψA φs)
-    (α : (OverShriek.relocalizeRestrict
+    (α : (CategoryTheory.OverShriek.relocalizeRestrict
             (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-          (yoneda.obj (BigFppfOver.specOver B hX hA φ)) ⟶
-        (OverShriek.relocalizeRestrict
+          (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)) ⟶
+        (CategoryTheory.OverShriek.relocalizeRestrict
             (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-          (yoneda.obj (BigFppfOver.specOver B hX hC ν)))
+          (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν)))
     (χ : C ⟶ A) (hχ : ν ≫ χ = φ)
     (h : sectRing B hX hC hS hAs ν ρ φs
-          (α.app (op (BigFppfOver.specOver B hS hAs φs))
+          (α.app (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
             (baseChangeSection B hX hA hS hAs φ ρ φs ψA hpoA.w)) = χ ≫ ψA) :
-    (OverShriek.relocalizeRestrict
+    (CategoryTheory.OverShriek.relocalizeRestrict
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).map
-        (yoneda.map ((BigFppfOver.specOverHomEquiv B hX hA hC φ ν).symm ⟨χ, hχ⟩)) = α := by
+        (yoneda.map ((AlgebraicGeometry.BigFppfOver.specOverHomEquiv B hX hA hC φ ν).symm ⟨χ, hχ⟩)) = α := by
   refine hom_ext_baseChangeSection B hX hA hS hAs φ ρ φs ψA hpoA _ _ ?_
   refine sect_ext B hS hX (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
-    (BigFppfOver.specOver B hS hAs φs) (BigFppfOver.specOver B hX hC ν) ?_
+    (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs) (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν) ?_
   rw [sectLeft_yoneda_map, sectLeft_baseChangeSection, specMap_sectRing, h,
-    BigFppfOver.specOverHomEquiv_symm_left, homMk_spec_map_comp B _ hA]
+    AlgebraicGeometry.BigFppfOver.specOverHomEquiv_symm_left, homMk_spec_map_comp B _ hA]
   rfl
 
 end ReadOff
@@ -406,7 +407,7 @@ end ReadOff
 
 section Middle
 
-variable (B : BigFppfSite.{u}) {Rc A C Sc Tc As At : CommRingCat.{u}}
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {Rc A C Sc Tc As At : CommRingCat.{u}}
   (hX : B.Contains (Spec Rc)) (hA : B.Contains (Spec A)) (hC : B.Contains (Spec C))
   (hS : B.Contains (Spec Sc)) (hT : B.Contains (Spec Tc)) (hAs : B.Contains (Spec As))
   (hAt : B.Contains (Spec At)) (φ : Rc ⟶ A) (ν : Rc ⟶ C) (ρ : Rc ⟶ Sc) (w : Sc ⟶ Tc)
@@ -416,74 +417,74 @@ variable (B : BigFppfSite.{u}) {Rc A C Sc Tc As At : CommRingCat.{u}}
 further base change.** -/
 private theorem sectLeft_relocalizeRestrict_map (hpoA : IsPushout φ ρ ψA φs)
     (hΨ₂ : φs ≫ Ψ = w ≫ φt)
-    (α : (OverShriek.relocalizeRestrict
+    (α : (CategoryTheory.OverShriek.relocalizeRestrict
             (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-          (yoneda.obj (BigFppfOver.specOver B hX hA φ)) ⟶
-        (OverShriek.relocalizeRestrict
+          (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)) ⟶
+        (CategoryTheory.OverShriek.relocalizeRestrict
             (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-          (yoneda.obj (BigFppfOver.specOver B hX hC ν)))
-    (sA : ((OverShriek.relocalizeRestrict
+          (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν)))
+    (sA : ((CategoryTheory.OverShriek.relocalizeRestrict
           ((ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS) ≫
             (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX))).obj
-        (yoneda.obj (BigFppfOver.specOver B hX hA φ))).obj
-      (op (BigFppfOver.specOver B hT hAt φt)))
+        (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ))).obj
+      (op (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt)))
     (hsA : sectLeft B hT hX
         ((ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS) ≫
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX))
-        (BigFppfOver.specOver B hT hAt φt) (BigFppfOver.specOver B hX hA φ) sA =
+        (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt) (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ) sA =
       (ObjectProperty.homMk (Spec.map (ψA ≫ Ψ)) : B.obj hAt ⟶ B.obj hA)) :
     sectLeft B hT hX
         ((ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS) ≫
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX))
-        (BigFppfOver.specOver B hT hAt φt) (BigFppfOver.specOver B hX hC ν)
-        (((OverShriek.relocalizeRestrict
+        (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt) (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν)
+        (((CategoryTheory.OverShriek.relocalizeRestrict
             (ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS)).map α).app
-          (op (BigFppfOver.specOver B hT hAt φt)) sA) =
+          (op (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt)) sA) =
       (ObjectProperty.homMk (Spec.map (sectRing B hX hC hS hAs ν ρ φs
-          (α.app (op (BigFppfOver.specOver B hS hAs φs))
+          (α.app (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
             (baseChangeSection B hX hA hS hAs φ ρ φs ψA hpoA.w)) ≫ Ψ)) :
         B.obj hAt ⟶ B.obj hC) := by
   have hκ : (ObjectProperty.homMk (Spec.map Ψ) : B.obj hAt ⟶ B.obj hAs) ≫
-      (BigFppfOver.specOver B hS hAs φs).hom =
+      (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs).hom =
       ((Over.map (ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS)).obj
-        (BigFppfOver.specOver B hT hAt φt)).hom := by
+        (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt)).hom := by
     apply ObjectProperty.hom_ext
     change Spec.map Ψ ≫ Spec.map φs = Spec.map φt ≫ Spec.map w
     rw [← Spec.map_comp, ← Spec.map_comp, hΨ₂]
   set κ : (Over.map (ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS)).obj
-      (BigFppfOver.specOver B hT hAt φt) ⟶ BigFppfOver.specOver B hS hAs φs :=
+      (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt) ⟶ AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs :=
     Over.homMk (ObjectProperty.homMk (Spec.map Ψ)) hκ with hκdef
   have hκleft : κ.left = (ObjectProperty.homMk (Spec.map Ψ) : B.obj hAt ⟶ B.obj hAs) := rfl
   have h2 : sectLeft B hS hX (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
       ((Over.map (ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS)).obj
-        (BigFppfOver.specOver B hT hAt φt)) (BigFppfOver.specOver B hX hA φ)
-      (((OverShriek.relocalizeRestrict
+        (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt)) (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)
+      (((CategoryTheory.OverShriek.relocalizeRestrict
             (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-          (yoneda.obj (BigFppfOver.specOver B hX hA φ))).map κ.op
+          (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ))).map κ.op
         (baseChangeSection B hX hA hS hAs φ ρ φs ψA hpoA.w)) =
       (ObjectProperty.homMk (Spec.map (ψA ≫ Ψ)) : B.obj hAt ⟶ B.obj hA) := by
     rw [sectLeft_map, sectLeft_baseChangeSection, hκleft,
       homMk_spec_map_comp B _ hAs]
     rfl
-  have hsA' : sA = ((OverShriek.relocalizeRestrict
+  have hsA' : sA = ((CategoryTheory.OverShriek.relocalizeRestrict
         (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-      (yoneda.obj (BigFppfOver.specOver B hX hA φ))).map κ.op
+      (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ))).map κ.op
       (baseChangeSection B hX hA hS hAs φ ρ φs ψA hpoA.w) := by
     refine sect_ext B hT hX _ _ _ ?_
     rw [hsA]
     exact h2.symm
   have h3 : sectLeft B hS hX (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)
       ((Over.map (ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS)).obj
-        (BigFppfOver.specOver B hT hAt φt)) (BigFppfOver.specOver B hX hC ν)
+        (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt)) (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν)
       (α.app (op ((Over.map
             (ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS)).obj
-          (BigFppfOver.specOver B hT hAt φt)))
-        (((OverShriek.relocalizeRestrict
+          (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt)))
+        (((CategoryTheory.OverShriek.relocalizeRestrict
               (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX)).obj
-            (yoneda.obj (BigFppfOver.specOver B hX hA φ))).map κ.op
+            (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ))).map κ.op
           (baseChangeSection B hX hA hS hAs φ ρ φs ψA hpoA.w))) =
       (ObjectProperty.homMk (Spec.map (sectRing B hX hC hS hAs ν ρ φs
-          (α.app (op (BigFppfOver.specOver B hS hAs φs))
+          (α.app (op (AlgebraicGeometry.BigFppfOver.specOver B hS hAs φs))
             (baseChangeSection B hX hA hS hAs φ ρ φs ψA hpoA.w)) ≫ Ψ)) :
         B.obj hAt ⟶ B.obj hC) := by
     rw [NatTrans.naturality_apply α κ.op, sectLeft_map, specMap_sectRing, hκleft,
@@ -498,7 +499,7 @@ end Middle
 
 section Glueability
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **Glueability of the global sections of `Spec A` is glueability of `A`.** The ring of global
 sections of `Spec A` is identified with `A` as an `R`-algebra by
@@ -506,10 +507,10 @@ sections of `Spec A` is identified with `A` as an `R`-algebra by
 `R`-linear isomorphism. -/
 theorem isGlueableFor_of_isGlueableGlobalSections
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
     (A : Type u) [CommRing A] [Algebra R A] (hA : B.Contains (Spec (.of A)))
     (hY : AlgebraicGeometry.Space.IsGlueableGlobalSections g f B hX
-      (BigFppfOver.specOver B hX hA (CommRingCat.ofHom (algebraMap R A)))) :
+      (AlgebraicGeometry.BigFppfOver.specOver B hX hA (CommRingCat.ofHom (algebraMap R A)))) :
     @BeauvilleLaszlo.IsGlueableFor R R' _ _ g.toAlgebra A _ _ f := by
   let _ : Algebra R R' := g.toAlgebra
   let _ : Algebra R Γ(Spec (CommRingCat.of A), ⊤) :=
@@ -555,14 +556,14 @@ private theorem id_comp_eqToHom_comp_id {C : Type*} [Category C] {Y Z : C} (h h'
 
 /-- **The structural arrow of the canonical glueing triple is the canonical cast** attached to
 the commutativity of the square. -/
-private theorem squareBaseChangeIso_hom_app_hom (B : BigFppfSite.{u})
+private theorem squareBaseChangeIso_hom_app_hom (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U) (hX' : B.Contains X')
     (hX : B.Contains X) (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
-    (hcomm : gU ≫ jU = gX' ≫ jX') (Y : AlgebraicSpaces B X hX) :
+    (hcomm : gU ≫ jU = gX' ≫ jX') (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     ((squareBaseChangeIso B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).hom.app Y).hom =
       eqToHom (congrArg
-        (fun k => (OverShriek.relocalizeRestrict k).obj Y.obj) hcomm) := by
+        (fun k => (CategoryTheory.OverShriek.relocalizeRestrict k).obj Y.obj) hcomm) := by
   have h : (squareBaseChangeIso B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).hom.app Y =
       eqToHom (congrArg (fun k => (baseChange B U' X hU' hX k).obj Y) hcomm) := by
     simp only [squareBaseChangeIso, baseChangeIterToDirectIso, Iso.trans_hom, Iso.symm_hom,
@@ -579,7 +580,7 @@ end SquareCast
 
 section Components
 
-variable (B : BigFppfSite.{u}) (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
   (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
   (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
   (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
@@ -587,7 +588,7 @@ variable (B : BigFppfSite.{u}) (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
 
 /-- The middle component of a morphism of canonical glueing triples is the base change of its
 `U`-component: the inner structure arrows are identities. -/
-private theorem glueingSpaces_hom_left_left {Y Z : AlgebraicSpaces B X hX}
+private theorem glueingSpaces_hom_left_left {Y Z : AlgebraicGeometry.AlgebraicSpaces B X hX}
     (a : (beauvilleLaszloGlueingSpaces B U' U X' X hU' hU hX' hX
         gU gX' jU jX' hcomm).functor.obj Y ⟶
       (beauvilleLaszloGlueingSpaces B U' U X' X hU' hU hX' hX
@@ -596,7 +597,7 @@ private theorem glueingSpaces_hom_left_left {Y Z : AlgebraicSpaces B X hX}
   eq_of_comp_id_eq_id_comp a.hom.left.w
 
 /-- **The commutative square of a morphism of canonical glueing triples.** -/
-private theorem glueingSpaces_hom_w {Y Z : AlgebraicSpaces B X hX}
+private theorem glueingSpaces_hom_w {Y Z : AlgebraicGeometry.AlgebraicSpaces B X hX}
     (a : (beauvilleLaszloGlueingSpaces B U' U X' X hU' hU hX' hX
         gU gX' jU jX' hcomm).functor.obj Y ⟶
       (beauvilleLaszloGlueingSpaces B U' U X' X hU' hU hX' hX
@@ -619,7 +620,7 @@ private theorem overX'_map_eq {D E : GlueingData B U' U X' hU' hU hX' gU gX'} (a
   rfl
 
 /-- The `U`-component of the image of a morphism under the canonical glueing functor. -/
-private theorem overU_map_glueingSpaces_map {Y Z : AlgebraicSpaces B X hX} (k : Y ⟶ Z) :
+private theorem overU_map_glueingSpaces_map {Y Z : AlgebraicGeometry.AlgebraicSpaces B X hX} (k : Y ⟶ Z) :
     (overU B U' U X' hU' hU hX' gU gX').map
         ((beauvilleLaszloGlueingSpaces B U' U X' X hU' hU hX' hX
           gU gX' jU jX' hcomm).functor.map k) =
@@ -627,7 +628,7 @@ private theorem overU_map_glueingSpaces_map {Y Z : AlgebraicSpaces B X hX} (k : 
   rfl
 
 /-- The `X'`-component of the image of a morphism under the canonical glueing functor. -/
-private theorem overX'_map_glueingSpaces_map {Y Z : AlgebraicSpaces B X hX} (k : Y ⟶ Z) :
+private theorem overX'_map_glueingSpaces_map {Y Z : AlgebraicGeometry.AlgebraicSpaces B X hX} (k : Y ⟶ Z) :
     (overX' B U' U X' hU' hU hX' gU gX').map
         ((beauvilleLaszloGlueingSpaces B U' U X' X hU' hU hX' hX
           gU gX' jU jX' hcomm).functor.map k) =
@@ -635,12 +636,12 @@ private theorem overX'_map_glueingSpaces_map {Y Z : AlgebraicSpaces B X hX} (k :
   rfl
 
 /-- **The outer structure arrow acts on sections as the canonical cast.** -/
-private theorem sectLeft_squareBaseChangeIso (W : BigFppfOver B X hX)
-    (T : BigFppfOver B U' hU')
-    (s : ((OverShriek.relocalizeRestrict (gU ≫ jU)).obj (yoneda.obj W)).obj (op T)) :
+private theorem sectLeft_squareBaseChangeIso (W : AlgebraicGeometry.BigFppfOver B X hX)
+    (T : AlgebraicGeometry.BigFppfOver B U' hU')
+    (s : ((CategoryTheory.OverShriek.relocalizeRestrict (gU ≫ jU)).obj (yoneda.obj W)).obj (op T)) :
     sectLeft B hU' hX (gX' ≫ jX') T W
         (((squareBaseChangeIso B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).hom.app
-            (schemeSpace W)).hom.app (op T) s) =
+            (AlgebraicGeometry.schemeSpace W)).hom.app (op T) s) =
       sectLeft B hU' hX (gU ≫ jU) T W s := by
   rw [squareBaseChangeIso_hom_app_hom]
   exact sectLeft_eqToHom B hU' hX (gU ≫ jU) T W hcomm s
@@ -651,7 +652,7 @@ end Components
 
 section IteratedSection
 
-variable (B : BigFppfSite.{u}) {Rc A Sc Tc At : CommRingCat.{u}} (hX : B.Contains (Spec Rc))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {Rc A Sc Tc At : CommRingCat.{u}} (hX : B.Contains (Spec Rc))
   (hA : B.Contains (Spec A)) (hS : B.Contains (Spec Sc)) (hT : B.Contains (Spec Tc))
   (hAt : B.Contains (Spec At)) (φ : Rc ⟶ A) (ρ : Rc ⟶ Sc) (w : Sc ⟶ Tc) (φt : Tc ⟶ At)
 
@@ -659,15 +660,15 @@ variable (B : BigFppfSite.{u}) {Rc A Sc Tc At : CommRingCat.{u}} (hX : B.Contain
 spectrum of a base change of `A` to `Tc`. -/
 private noncomputable def iteratedBaseChangeSection (ψ : A ⟶ At)
     (hw : φ ≫ ψ = (ρ ≫ w) ≫ φt) :
-    ((OverShriek.relocalizeRestrict
+    ((CategoryTheory.OverShriek.relocalizeRestrict
         ((ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS) ≫
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX))).obj
-      (yoneda.obj (BigFppfOver.specOver B hX hA φ))).obj
-    (op (BigFppfOver.specOver B hT hAt φt)) :=
+      (yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ))).obj
+    (op (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt)) :=
   sectMk B hT hX
     ((ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS) ≫
       (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX))
-    (BigFppfOver.specOver B hT hAt φt) (BigFppfOver.specOver B hX hA φ)
+    (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt) (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)
     (ObjectProperty.homMk (Spec.map ψ)) (by
       apply ObjectProperty.hom_ext
       change Spec.map ψ ≫ Spec.map φ = Spec.map φt ≫ (Spec.map w ≫ Spec.map ρ)
@@ -681,7 +682,7 @@ private theorem sectLeft_iteratedBaseChangeSection (ψ : A ⟶ At)
     sectLeft B hT hX
         ((ObjectProperty.homMk (Spec.map w) : B.obj hT ⟶ B.obj hS) ≫
           (ObjectProperty.homMk (Spec.map ρ) : B.obj hS ⟶ B.obj hX))
-        (BigFppfOver.specOver B hT hAt φt) (BigFppfOver.specOver B hX hA φ)
+        (AlgebraicGeometry.BigFppfOver.specOver B hT hAt φt) (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ)
         (iteratedBaseChangeSection B hX hA hS hT hAt φ ρ w φt ψ hw) =
       (ObjectProperty.homMk (Spec.map ψ) : B.obj hAt ⟶ B.obj hA) :=
   rfl
@@ -692,7 +693,7 @@ end IteratedSection
 
 section Full
 
-variable (B : BigFppfSite.{u}) {Rc A C Sf Sr St Af Ar At : CommRingCat.{u}}
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {Rc A C Sf Sr St Af Ar At : CommRingCat.{u}}
   (hX : B.Contains (Spec Rc)) (hA : B.Contains (Spec A)) (hC : B.Contains (Spec C))
   (hU : B.Contains (Spec Sf)) (hX' : B.Contains (Spec Sr)) (hU' : B.Contains (Spec St))
   (φ : Rc ⟶ A) (ν : Rc ⟶ C) (ρf : Rc ⟶ Sf) (ρr : Rc ⟶ Sr) (ρt : Rc ⟶ St)
@@ -730,13 +731,13 @@ private theorem map_surjective_of_glueing
           (ObjectProperty.homMk (Spec.map wr) : B.obj hU' ⟶ B.obj hX')
           (ObjectProperty.homMk (Spec.map ρf) : B.obj hU ⟶ B.obj hX)
           (ObjectProperty.homMk (Spec.map ρr) : B.obj hX' ⟶ B.obj hX) hcomm).functor.map
-        (X := schemeSpace (BigFppfOver.specOver B hX hA φ))
-        (Y := schemeSpace (BigFppfOver.specOver B hX hC ν))) := by
+        (X := AlgebraicGeometry.schemeSpace (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ))
+        (Y := AlgebraicGeometry.schemeSpace (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν))) := by
   intro a
   have hsqf : φ ≫ ψt = (ρf ≫ wf) ≫ φt := by rw [hρf]; exact hpoT
-  set sf := a.hom.left.right.hom.app (op (BigFppfOver.specOver B hU hAf φf))
+  set sf := a.hom.left.right.hom.app (op (AlgebraicGeometry.BigFppfOver.specOver B hU hAf φf))
     (baseChangeSection B hX hA hU hAf φ ρf φf ψf poF.w)
-  set sr := a.hom.right.hom.app (op (BigFppfOver.specOver B hX' hAR φr))
+  set sr := a.hom.right.hom.app (op (AlgebraicGeometry.BigFppfOver.specOver B hX' hAR φr))
     (baseChangeSection B hX hA hX' hAR φ ρr φr ψr poR.w)
   set sA := iteratedBaseChangeSection B hX hA hU hU' hAT φ ρf wf φt ψt hsqf
   have hkey : sectRing B hX hC hU hAf ν ρf φf sf ≫ Ψf =
@@ -750,26 +751,26 @@ private theorem map_surjective_of_glueing
     simp only [ObjectProperty.FullSubcategory.comp_hom] at hh
     have happ := (natTrans_comp_app_apply _ _ _ _).symm.trans
       ((ConcreteCategory.congr_hom
-          (NatTrans.congr_app hh (op (BigFppfOver.specOver B hU' hAT φt)))
+          (NatTrans.congr_app hh (op (AlgebraicGeometry.BigFppfOver.specOver B hU' hAT φt)))
           sA).trans
         (natTrans_comp_app_apply _ _ _ _))
     have hfin := congrArg
       (sectLeft B hU' hX
         ((ObjectProperty.homMk (Spec.map wr) : B.obj hU' ⟶ B.obj hX') ≫
           (ObjectProperty.homMk (Spec.map ρr) : B.obj hX' ⟶ B.obj hX))
-        (BigFppfOver.specOver B hU' hAT φt) (BigFppfOver.specOver B hX hC ν)) happ
+        (AlgebraicGeometry.BigFppfOver.specOver B hU' hAT φt) (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν)) happ
     have e := fun W => sectLeft_squareBaseChangeIso B (Spec St) (Spec Sf) (Spec Sr) (Spec Rc)
       hU' hU hX' hX (ObjectProperty.homMk (Spec.map wf) : B.obj hU' ⟶ B.obj hU)
       (ObjectProperty.homMk (Spec.map wr) : B.obj hU' ⟶ B.obj hX')
       (ObjectProperty.homMk (Spec.map ρf) : B.obj hU ⟶ B.obj hX)
       (ObjectProperty.homMk (Spec.map ρr) : B.obj hX' ⟶ B.obj hX) hcomm W
-      (BigFppfOver.specOver B hU' hAT φt)
-    have e1 := e (BigFppfOver.specOver B hX hC ν)
-      (((OverShriek.relocalizeRestrict
+      (AlgebraicGeometry.BigFppfOver.specOver B hU' hAT φt)
+    have e1 := e (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν)
+      (((CategoryTheory.OverShriek.relocalizeRestrict
             (ObjectProperty.homMk (Spec.map wf) : B.obj hU' ⟶ B.obj hU)).map
-          a.hom.left.right.hom).app (op (BigFppfOver.specOver B hU' hAT φt))
+          a.hom.left.right.hom).app (op (AlgebraicGeometry.BigFppfOver.specOver B hU' hAT φt))
         sA)
-    have e3 := e (BigFppfOver.specOver B hX hA φ) sA
+    have e3 := e (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ) sA
     have e2 := sectLeft_relocalizeRestrict_map B hX hA hC hU hU' hAf hAT φ ν ρf wf φf ψf φt Ψf
       poF hΨf a.hom.left.right.hom
       sA ((sectLeft_iteratedBaseChangeSection B hX hA hU hU' hAT φ ρf wf φt ψt hsqf).trans
@@ -781,8 +782,8 @@ private theorem map_surjective_of_glueing
               (ObjectProperty.homMk (Spec.map wr) : B.obj hU' ⟶ B.obj hX')
               (ObjectProperty.homMk (Spec.map ρf) : B.obj hU ⟶ B.obj hX)
               (ObjectProperty.homMk (Spec.map ρr) : B.obj hX' ⟶ B.obj hX) hcomm).hom.app
-            (schemeSpace (BigFppfOver.specOver B hX hA φ))).hom.app
-        (op (BigFppfOver.specOver B hU' hAT φt)) sA)
+            (AlgebraicGeometry.schemeSpace (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ))).hom.app
+        (op (AlgebraicGeometry.BigFppfOver.specOver B hU' hAT φt)) sA)
       (e3.trans
         ((sectLeft_iteratedBaseChangeSection B hX hA hU hU' hAT φ ρf wf φt ψt hsqf).trans
           (by rw [hψr])))
@@ -791,7 +792,7 @@ private theorem map_surjective_of_glueing
   obtain ⟨χ, hχ, hχf, hχr⟩ := hglue (sectRing B hX hC hX' hAR ν ρr φr sr)
     (sectRing B hX hC hU hAf ν ρf φf sf) (comp_sectRing B hX hC hU hAf ν ρf φf sf)
     (comp_sectRing B hX hC hX' hAR ν ρr φr sr) hkey
-  refine ⟨schemeSpaceMap ((BigFppfOver.specOverHomEquiv B hX hA hC φ ν).symm ⟨χ, hχ⟩), ?_⟩
+  refine ⟨AlgebraicGeometry.schemeSpaceMap ((AlgebraicGeometry.BigFppfOver.specOverHomEquiv B hX hA hC φ ν).symm ⟨χ, hχ⟩), ?_⟩
   refine glueingData_hom_ext B (Spec St) (Spec Sf) (Spec Sr) hU' hU hX'
     (ObjectProperty.homMk (Spec.map wf) : B.obj hU' ⟶ B.obj hU)
     (ObjectProperty.homMk (Spec.map wr) : B.obj hU' ⟶ B.obj hX') ?_ ?_
@@ -811,14 +812,14 @@ end Full
 
 section Canonical
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **Fullness of the glueing functor on the spectra of two rings, in the Beauville--Laszlo
 square.** The three base changes of `A` are the tensor products `A ⊗[R] R_f`, `A ⊗[R] R'` and
 `A ⊗[R] R'_f`, and the ring-theoretic input is
 `BeauvilleLaszlo.exists_unique_algHom_of_isGlueableFor`. -/
 private theorem map_surjective_specOver
-    {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] (f : R) (B : BigFppfSite.{u})
+    {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (algebraMap R R' f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -834,8 +835,8 @@ private theorem map_surjective_specOver
           (canGU (algebraMap R R' : R →+* R') f B hU' hU)
           (canGX' (algebraMap R R' : R →+* R') f B hU' hX') (canJU f B hU hX)
           (canJX' (algebraMap R R' : R →+* R') B hX' hX) hcomm).functor.map
-        (X := schemeSpace (BigFppfOver.specOver B hX hA (CommRingCat.ofHom (algebraMap R A))))
-        (Y := schemeSpace (BigFppfOver.specOver B hX hC
+        (X := AlgebraicGeometry.schemeSpace (AlgebraicGeometry.BigFppfOver.specOver B hX hA (CommRingCat.ofHom (algebraMap R A))))
+        (Y := AlgebraicGeometry.schemeSpace (AlgebraicGeometry.BigFppfOver.specOver B hX hC
           (CommRingCat.ofHom (algebraMap R C))))) := by
   refine map_surjective_of_glueing B hX hA hC hU hX' hU'
     (CommRingCat.ofHom (algebraMap R A)) (CommRingCat.ofHom (algebraMap R C))
@@ -905,7 +906,7 @@ end Canonical
 section Objective
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-  (B : BigFppfSite.{u})
+  (B : AlgebraicGeometry.BigFppfSite.{u})
   (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
   (hU : B.Contains (Spec (.of (Localization.Away f))))
   (hX' : B.Contains (Spec (.of R')))
@@ -930,28 +931,28 @@ is kept as a binder anyway, so that this statement presents the same interface a
 `BeauvilleLaszlo.Space.affineGlueingEquivalenceOfParts`, exactly as
 `AlgebraicGeometry.Space.exists_etaleCovering_iff_isGlueable` keeps its own unused copy. -/
 theorem canonicalAffineGlueableRestriction_full
-    (_hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) :
+    (_hglue : IsGlueingPair g f) :
     (canonicalAffineGlueableRestriction g f B hU' hU hX' hX hcomm).Full := by
   let _ : Algebra R R' := g.toAlgebra
   constructor
   intro Y Z a
   obtain ⟨TA, hTA, ⟨eA⟩⟩ := Y.property.1
-  obtain ⟨A, hA, φ, ⟨eA'⟩⟩ := BigFppfOver.exists_specOver B hX TA hTA
+  obtain ⟨A, hA, φ, ⟨eA'⟩⟩ := AlgebraicGeometry.BigFppfOver.exists_specOver B hX TA hTA
   obtain ⟨TC, hTC, ⟨eC⟩⟩ := Z.property.1
-  obtain ⟨C, hC, ν, ⟨eC'⟩⟩ := BigFppfOver.exists_specOver B hX TC hTC
+  obtain ⟨C, hC, ν, ⟨eC'⟩⟩ := AlgebraicGeometry.BigFppfOver.exists_specOver B hX TC hTC
   let _ : Algebra R A := φ.hom.toAlgebra
   let _ : Algebra R C := ν.hom.toAlgebra
-  have iA : Y.obj ≅ schemeSpace (BigFppfOver.specOver B hX hA φ) :=
+  have iA : Y.obj ≅ AlgebraicGeometry.schemeSpace (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ) :=
     ObjectProperty.isoMk _ (eA ≪≫ yoneda.mapIso eA')
-  have iC : Z.obj ≅ schemeSpace (BigFppfOver.specOver B hX hC ν) :=
+  have iC : Z.obj ≅ AlgebraicGeometry.schemeSpace (AlgebraicGeometry.BigFppfOver.specOver B hX hC ν) :=
     ObjectProperty.isoMk _ (eC ≪≫ yoneda.mapIso eC')
   have : IsIso iA.inv.hom := by
-    change IsIso ((ObjectProperty.ι (IsAlgebraicSpace B (Spec (.of R)) hX)).map iA.inv)
+    change IsIso ((ObjectProperty.ι (AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of R)) hX)).map iA.inv)
     infer_instance
   have hAgs : AlgebraicGeometry.Space.IsGlueableGlobalSections g f B hX
-      (BigFppfOver.specOver B hX hA φ) :=
-    Y.property.2 (BigFppfOver.specOver B hX hA φ) iA.inv.hom
-      (BigFppfOver.isAffine_toScheme_obj_specOver B hX hA φ)
+      (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ) :=
+    Y.property.2 (AlgebraicGeometry.BigFppfOver.specOver B hX hA φ) iA.inv.hom
+      (AlgebraicGeometry.BigFppfOver.isAffine_toScheme_obj_specOver B hX hA φ)
       (AlgebraicGeometry.Space.isEtale_of_isIso B (Spec (.of R)) hX iA.inv.hom)
   have hsurj := map_surjective_of_iso
     (beauvilleLaszloGlueingSpaces B _ _ _ _ hU' hU hX' hX _ _ _ _ hcomm).functor iA iC
@@ -965,3 +966,4 @@ end Objective
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

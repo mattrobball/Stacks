@@ -65,10 +65,11 @@ than merely locally is carried by the uniqueness of a cokernel.
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap multiplicationMap reductionTensorMap
   multiplicationMap_eq_of_tmul reductionTensorMap_tmul reductionTensorMap_epi)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
@@ -85,7 +86,7 @@ variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
   [HasWeakSheafify X'.J AddCommGrpCat.{w}] [HasSheafify X'.J AddCommGrpCat.{w}]
   {j : RingedToposHom X X'} (hj : FirstOrderThickening j)
   (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing j)))
-  (E : Abelian.YonedaExtension ((structureRestrict j).obj F)
+  (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict j).obj F)
     ((structureRestrict j).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing j)).flip.obj F).obj hj.I)) 0)
 
@@ -240,3 +241,4 @@ end Assembly
 end Deformation.ToposThickening
 
 end
+end Stacks

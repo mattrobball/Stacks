@@ -105,7 +105,7 @@ open Stacks.AlgebraicGeometry.GabberColimit
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
+attribute [local instance] Stacks.AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
 
 namespace Stacks.AlgebraicGeometry.GroupoidCardinalGeneration
 
@@ -460,7 +460,7 @@ theorem successiveDescent_invariantDescent (hinv : IsInvariant M N) :
       (invariantι M N hN)) := Functor.map_mono _ _
   refine (cancel_mono ((Scheme.Modules.pullback (G.comp.left ≫ G.source.left)).map
     (invariantι M N hN))).1 ?_
-  rw [_root_.AlgebraicGeometry.GroupoidScheme.successiveDescent_naturality G
+  rw [AlgebraicGeometry.GroupoidScheme.successiveDescent_naturality G
       (invariantDescent M N hN hinv) M.alpha (invariantι M N hN)
       (invariantDescent_comp_ι M N hN hinv),
     reindexHom_naturality G.comp.left (invariantDescent M N hN hinv) M.alpha (invariantι M N hN)
@@ -474,7 +474,7 @@ by cancelling the inclusion of the subsheaf. -/
 theorem identityDescent_invariantDescent (hinv : IsInvariant M N) :
     identityDescent G (invariantDescent M N hN hinv) = 𝟙 (invariantModule M N hN) := by
   refine (cancel_mono (invariantι M N hN)).1 ?_
-  rw [_root_.AlgebraicGeometry.GroupoidScheme.identityDescent_naturality G
+  rw [AlgebraicGeometry.GroupoidScheme.identityDescent_naturality G
       (invariantDescent M N hN hinv) M.alpha (invariantι M N hN)
       (invariantDescent_comp_ι M N hN hinv), M.identity, Category.comp_id, Category.id_comp]
 
@@ -682,7 +682,7 @@ theorem exists_transitionInvariant_mono_of_section [Flat s] {κ : Cardinal.{u}}
     (hR : Cardinal.mk R.affineOpens ≤ κ) (O : U.Opens) (x : Γ(F, O)) :
     ∃ (Y : U.Modules) (ι : Y ⟶ F)
       (β : (Scheme.Modules.pullback t).obj Y ⟶ (Scheme.Modules.pullback s).obj Y),
-      Mono ι ∧ Y.IsQuasicoherent ∧ CardinalGeneration.IsCardinalGenerated Y κ ∧
+      Mono ι ∧ Y.IsQuasicoherent ∧ (Stacks.SheafOfModules.IsCardinalGenerated Y κ) ∧
         β ≫ (Scheme.Modules.pullback s).map ι = (Scheme.Modules.pullback t).map ι ≫ α ∧
         x ∈ Set.range (ι.app O) := by
   obtain ⟨T, hTb, hN, hinv, hloc⟩ :=
@@ -715,7 +715,7 @@ theorem exists_invariantObject_of_section {κ : Cardinal.{u}} (hκ : Cardinal.al
     (hR : Cardinal.mk G.arrows.left.affineOpens ≤ κ)
     (O : G.objects.left.Opens) (x : Γ(M.module, O)) :
     ∃ (P : QuasicoherentModule G) (j : P ⟶ M), Mono j ∧
-      CardinalGeneration.IsCardinalGenerated P.module κ ∧ x ∈ Set.range (j.hom.app O) := by
+      (Stacks.SheafOfModules.IsCardinalGenerated P.module κ) ∧ x ∈ Set.range (j.hom.app O) := by
   obtain ⟨T, hTb, hN, hinv, hloc⟩ := exists_invariant_compatible_family_of_section
     G.target.left G.source.left M.module M.alpha hκ hU hR O x
   refine ⟨invariantObject M _ hN hinv, invariantHom M _ hN hinv, inferInstance, ?_,

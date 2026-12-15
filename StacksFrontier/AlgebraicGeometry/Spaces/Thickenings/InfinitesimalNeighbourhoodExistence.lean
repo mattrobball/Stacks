@@ -45,9 +45,10 @@ and both sheaves of ideals in question are cartesian on affine charts, so the tw
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -65,8 +66,9 @@ theorem Ideal.eq_of_forall_map_eq {C : Type u} [CommRing C] {ι : Type v} [Finit
     fun i => by rw [Ideal.map_sup, h i, sup_idem]).symm
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **An identity `K(A) = I(A)ⁿ` of sheaves of ideals descends from the affine charts over a
@@ -83,24 +85,24 @@ theorem chartIdeal_eq_pow_of_forall_isAffine_hom
     (hI : IsCartesianOnAffineCharts I.toSheafOfModules) (n : ℕ)
     (Uc : SmallEtale B S hS X.obj) (hsurj : IsSurjective B S hS Uc.obj.hom)
     (h : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       (A ⟶ Uc) → chartIdeal B S hS X K A = chartIdeal B S hS X I A ^ n)
     (A : SmallEtale B S hS X.obj)
-    (hA : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A)) :
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A)) :
     chartIdeal B S hS X K A = chartIdeal B S hS X I A ^ n := by
   classical
   obtain ⟨m, z, φ, hzaff, hzmem, -, het⟩ := SmallEtale.exists_finite_affine_etale_ofArrows_le
     B S hS X.obj hA (SmallEtale.coversTop_of_isSurjective B S hS X.obj X.property Uc hsurj A)
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) :=
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) :=
     hA
-  have _ : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj (z i))) := hzaff
   let _ : ∀ i, Algebra Γ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj A), ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj (z i)), ⊤) :=
     fun i => ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS X.obj).map (φ i))).appTop.hom.toAlgebra
-  have hffΓ := _root_.AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage
+  have hffΓ := faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage
     (fun i => (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map (φ i)))
     (Scheme.etalePrecoverage_le_fppfPrecoverage _ het) fun _ => rfl
   let _ : ∀ i,
@@ -125,7 +127,7 @@ then on every étale chart `V` the kernel ideal sheaf of `N ×_X V ⟶ V` is the
 affine open of `V` are the defining ideals over the affine chart that open cuts out. -/
 theorem ker_eq_ker_sq_of_forall_isAffine (Z N : ClosedSubspaces B S hS X.obj)
     (h : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       chartIdeal B S hS X (definingIdealSheaf B S hS X N) A =
         chartIdeal B S hS X (definingIdealSheaf B S hS X Z) A ^ 2)
     (V : SmallEtale B S hS X.obj) :
@@ -133,8 +135,8 @@ theorem ker_eq_ker_sq_of_forall_isAffine (Z N : ClosedSubspaces B S hS X.obj)
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd V.obj.hom)).ker ^ 2 := by
   rw [ker_rep_snd_eq_idealSheafDataOfChart B S hS X N V,
     ker_rep_snd_eq_idealSheafDataOfChart B S hS X Z V]
-  refine Scheme.IdealSheafData.ext (funext fun W => ?_)
-  rw [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply, ideal_idealSheafDataOfChart,
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun W => ?_)
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, Pi.pow_apply, ideal_idealSheafDataOfChart,
     ideal_idealSheafDataOfChart, openChartIdeal, openChartIdeal,
     h (openChart B S hS X.obj V W.val) W.property, Ideal.map_pow]
 
@@ -170,17 +172,18 @@ theorem exists_ker_eq_ker_sq (Z : ClosedSubspaces B S hS X.obj) :
       ⟨CostructuredArrow.mk φ, he⟩
       ((presheafSurjective_iff_isSurjective_yoneda B S hS X.obj X.property U φ).1 hs)
       fun A hA m => ?_)⟩
-  have hT : IsAffineOpen (⊤ : (chartScheme A).Opens) := @isAffineOpen_top _ hA
-  have hker := (Scheme.IdealSheafData.ker_subschemeι_app (idealSheafDataOfChart B S hS X
+  have hT : AlgebraicGeometry.IsAffineOpen (⊤ : (chartScheme A).Opens) := @AlgebraicGeometry.isAffineOpen_top _ hA
+  have hker := (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app (idealSheafDataOfChart B S hS X
     (definingIdealSheaf B S hS X Z) hI A) ⟨⊤, hT⟩).symm.trans
     (ker_appTop_subschemeι_idealSheafDataOfChart B S hS X _ hI A hA)
   change definingIdealAt B S hS X ⟨_, hNc⟩ (op A) = _
   rw [definingIdealAt_nthOrderInfinitesimalNeighbourhood B S hS hs he hJ 1 hNc A m,
     Stacks.IdealSheaf.comap_pow, comap_idealSheafDataOfChart]
-  refine (Scheme.IdealSheafData.ker_subschemeι_app _ ⟨⊤, hT⟩).trans ?_
-  rw [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
+  refine (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app _ ⟨⊤, hT⟩).trans ?_
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
   exact congrArg (· ^ (1 + 1)) hker
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

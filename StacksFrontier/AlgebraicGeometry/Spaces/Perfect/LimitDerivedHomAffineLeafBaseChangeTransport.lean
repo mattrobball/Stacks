@@ -31,24 +31,26 @@ followed by the change of base along `V ≅ h_T`.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {V : AlgebraicSpaces B S hS} (g : V ⟶ D.stage D.base)
-  {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   (e : V.obj ≅ yoneda.obj T) (u : yoneda.obj T ⟶ (stagesSystem D).obj (op (baseStage D)))
   (hu : e.inv ≫ g.hom = u) (hconv : SiteContainsBaseChangeLimits B S hS D.system)
 
@@ -68,18 +70,18 @@ theorem isColim_baseChangeSystem_of_affineModelSystem (X Y : derivedModules B S 
       ((smallEtaleDerivedModulePullback B S hS eS.inv).obj X)
       ((smallEtaleDerivedModulePullback B S hS eS.inv).obj Y)
       (canonicalPullbackData B S hS) j) := fun j =>
-    PullbackData.bijective_factorHom_of_fullyFaithful _ _
+    CategoryTheory.PullbackData.bijective_factorHom_of_fullyFaithful _ _
       (smallEtaleDerivedModulePullbackEquivalence B S hS
         (affineModelBaseChangeIso g hT e u hu j)).fullyFaithfulFunctor _ _
   have hlim : Function.Bijective (α.limitMap
       ((smallEtaleDerivedModulePullback B S hS eS.inv).obj X)
       ((smallEtaleDerivedModulePullback B S hS eS.inv).obj Y)
       (canonicalPullbackData B S hS)) :=
-    PullbackData.bijective_factorHom_of_fullyFaithful _ _
+    CategoryTheory.PullbackData.bijective_factorHom_of_fullyFaithful _ _
       (smallEtaleDerivedModulePullbackEquivalence B S hS
         (affineModelBaseChangeLimitIso g hT e u hu hconv)).fullyFaithfulFunctor _ _
-  exact (((PullbackData.LimitSystem.isColim_comp_iff (S := baseChangeSystem g) hP eS.hom _ _).1
-    ((PullbackData.LimitSystem.Hom.isColim_iff α _ _ hP hst hlim).2 h)).of_iso_fst hP
+  exact (((CategoryTheory.PullbackData.LimitSystem.isColim_comp_iff (S := baseChangeSystem g) hP eS.hom _ _).1
+    ((CategoryTheory.PullbackData.LimitSystem.Hom.isColim_iff α _ _ hP hst hlim).2 h)).of_iso_fst hP
       ((smallEtaleDerivedModulePullbackHomInvIso B S hS eS).app X)).of_iso_snd
     hP _ ((smallEtaleDerivedModulePullbackHomInvIso B S hS eS).app Y)
 
@@ -93,7 +95,7 @@ theorem shiftedIsColim_baseChangeSystem_of_affineModelSystem (X Y : derivedModul
       (canonicalPullbackData B S hS)
       ((smallEtaleDerivedModulePullback B S hS (baseChangeAffinePointIso e).inv).obj (X⟦n⟧))
       ((smallEtaleDerivedModulePullback B S hS (baseChangeAffinePointIso e).inv).obj Y)) :
-    PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem g)
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem g)
       (smallEtaleDerivedPullbackData B S hS) X Y :=
   (shiftedIsColim_canonicalPullbackData_iff (baseChangeSystem g) X Y).1 fun n =>
     isColim_baseChangeSystem_of_affineModelSystem g hT e u hu hconv _ _ (h n)
@@ -103,3 +105,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

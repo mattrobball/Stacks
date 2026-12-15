@@ -54,15 +54,17 @@ identity of `W`, so it is manifestly additive in the map.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
-variable {C : Type u} [Category.{v} C] (W : C) {G : Type w} [Group G] (act : G →* Aut W)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (W : C) {G : Type w} [Group G] (act : G →* CategoryTheory.Aut W)
     (χ : G →* ℤˣ)
 
 /-! ### Sections transforming according to a character -/
@@ -99,7 +101,7 @@ lemma characterRelations_le_comap {V V' : C} (f : V' ⟶ V) :
   rw [characterRelations, AddSubgroup.closure_le]
   rintro x ⟨g, φ, rfl⟩
   refine AddSubgroup.subset_closure ⟨g, f ≫ φ, ?_⟩
-  simp only [map_sub, map_zsmul, FreeAddCommGroup.map_of_apply, Category.assoc]
+  simp only [map_sub, map_zsmul, FreeAddCommGroup.map_of_apply, CategoryTheory.Category.assoc]
 
 /-- Two homomorphisms out of the free abelian group on the morphisms `V ⟶ W` modulo the
 relations imposed by `χ` agree as soon as they agree on the classes of the generators. -/
@@ -158,8 +160,8 @@ lemma app_twistedGenerator {F : Cᵒᵖ ⥤ AddCommGrpCat.{v}}
     (u : characterTwistPresheaf W act χ ⟶ F) {V : C} (φ : V ⟶ W) :
     (u.app (op V)) (twistedGenerator W act χ φ) =
       (F.map φ.op) ((u.app (op W)) (twistedGenerator W act χ (𝟙 W))) := by
-  have hnat := NatTrans.naturality_apply u φ.op (twistedGenerator W act χ (𝟙 W))
-  rwa [characterTwistPresheaf_map_twistedGenerator, Category.comp_id] at hnat
+  have hnat := CategoryTheory.NatTrans.naturality_apply u φ.op (twistedGenerator W act χ (𝟙 W))
+  rwa [characterTwistPresheaf_map_twistedGenerator, CategoryTheory.Category.comp_id] at hnat
 
 /-- Two maps out of the twisted free abelian presheaf agree as soon as they agree on the
 class of the identity of `W`. -/
@@ -167,7 +169,7 @@ lemma characterTwistPresheaf_hom_ext {F : Cᵒᵖ ⥤ AddCommGrpCat.{v}}
     {u u' : characterTwistPresheaf W act χ ⟶ F}
     (h : (u.app (op W)) (twistedGenerator W act χ (𝟙 W)) =
       (u'.app (op W)) (twistedGenerator W act χ (𝟙 W))) : u = u' := by
-  apply NatTrans.ext
+  apply CategoryTheory.NatTrans.ext
   funext V
   apply AddCommGrpCat.hom_ext
   refine characterRelations_hom_ext W act χ _ _ fun φ => ?_
@@ -188,8 +190,8 @@ def characterSectionsApp (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) (s : characterSecti
         rw [characterRelations, AddSubgroup.closure_le]
         rintro y ⟨g, φ, rfl⟩
         simp only [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sub, map_zsmul,
-          FreeAddCommGroup.lift_apply_of, sub_eq_zero, op_comp, Functor.map_comp]
-        rw [show (ConcreteCategory.hom (F.map ((act g).asIso.hom).op ≫ F.map φ.op)) s.val =
+          FreeAddCommGroup.lift_apply_of, sub_eq_zero, CategoryTheory.op_comp, CategoryTheory.Functor.map_comp]
+        rw [show (CategoryTheory.ConcreteCategory.hom (F.map ((act g).asIso.hom).op ≫ F.map φ.op)) s.val =
           (F.map φ.op) ((F.map ((act g).asIso.hom).op) s.val) from rfl, s.property g, map_zsmul]))
 
 /-- The map attached to a section `s` sends the class of `φ : V ⟶ W` to the restriction of
@@ -212,7 +214,7 @@ def characterTwistPresheafHomEquiv (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) :
     have hgen : twistedGenerator W act χ ((act g).asIso.hom) =
         (χ g : ℤ) • twistedGenerator W act χ (𝟙 W) := by
       have hid := twistedGenerator_act W act χ (𝟙 W) g
-      rwa [Category.id_comp] at hid
+      rwa [CategoryTheory.Category.id_comp] at hid
     rw [hgen, map_zsmul] at h
     exact h.symm⟩
   invFun s :=
@@ -227,7 +229,7 @@ def characterTwistPresheafHomEquiv (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) :
         rw [show (characterTwistPresheaf W act χ).map m (twistedGenerator W act χ φ) =
             twistedGenerator W act χ (m.unop ≫ φ) from rfl,
           characterSectionsApp_twistedGenerator, characterSectionsApp_twistedGenerator,
-          op_comp, F.map_comp]
+          CategoryTheory.op_comp, F.map_comp]
         rfl }
   left_inv u := by
     apply characterTwistPresheaf_hom_ext
@@ -248,33 +250,33 @@ lemma characterTwistPresheafHomEquiv_apply (F : Cᵒᵖ ⥤ AddCommGrpCat.{v})
 
 /-! ### The twisted sheaf -/
 
-variable (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{v}]
+variable (J : CategoryTheory.GrothendieckTopology C) [CategoryTheory.HasSheafify J AddCommGrpCat.{v}]
 
 /-- The sheaf `ℤ(χ)`: the sheafification of the free abelian presheaf on the representable
 presheaf of `W`, divided by the relations imposed by the character `χ`. -/
-noncomputable def characterTwist : Sheaf J AddCommGrpCat.{v} :=
-  (presheafToSheaf J AddCommGrpCat.{v}).obj (characterTwistPresheaf W act χ)
+noncomputable def characterTwist : CategoryTheory.Sheaf J AddCommGrpCat.{v} :=
+  (CategoryTheory.presheafToSheaf J AddCommGrpCat.{v}).obj (characterTwistPresheaf W act χ)
 
 /-- A map `ℤ(χ) ⟶ F` of abelian sheaves is the same thing as a section of `F` over `W`
 transforming according to the character `χ`. -/
-noncomputable def characterTwistHomEquiv (F : Sheaf J AddCommGrpCat.{v}) :
+noncomputable def characterTwistHomEquiv (F : CategoryTheory.Sheaf J AddCommGrpCat.{v}) :
     (characterTwist W act χ J ⟶ F) ≃ characterSections W act χ F.obj :=
-  ((sheafificationAdjunction J AddCommGrpCat.{v}).homEquiv
+  ((CategoryTheory.sheafificationAdjunction J AddCommGrpCat.{v}).homEquiv
       (characterTwistPresheaf W act χ) F).trans
     (characterTwistPresheafHomEquiv W act χ F.obj)
 
 /-- The section attached to a map `ℤ(χ) ⟶ F` of abelian sheaves is its value on the image in
 the sheafification of the class of the identity of `W`. -/
-lemma characterTwistHomEquiv_apply (F : Sheaf J AddCommGrpCat.{v})
+lemma characterTwistHomEquiv_apply (F : CategoryTheory.Sheaf J AddCommGrpCat.{v})
     (u : characterTwist W act χ J ⟶ F) :
     ((characterTwistHomEquiv W act χ J F u) : F.obj.obj (op W)) =
-      (u.hom.app (op W)) ((toSheafify J (characterTwistPresheaf W act χ)).app (op W)
+      (u.hom.app (op W)) ((CategoryTheory.toSheafify J (characterTwistPresheaf W act χ)).app (op W)
         (twistedGenerator W act χ (𝟙 W))) :=
   rfl
 
 /-- The identification of maps out of `ℤ(χ)` with the sections transforming according to `χ`
 is natural in the sheaf: composing with a morphism of sheaves takes its component at `W`. -/
-lemma characterTwistHomEquiv_comp {F F' : Sheaf J AddCommGrpCat.{v}}
+lemma characterTwistHomEquiv_comp {F F' : CategoryTheory.Sheaf J AddCommGrpCat.{v}}
     (u : characterTwist W act χ J ⟶ F) (k : F ⟶ F') :
     ((characterTwistHomEquiv W act χ J F' (u ≫ k)) : F'.obj.obj (op W)) =
       (k.hom.app (op W)) ((characterTwistHomEquiv W act χ J F u) : F.obj.obj (op W)) :=
@@ -285,7 +287,7 @@ lemma characterTwistHomEquiv_comp {F F' : Sheaf J AddCommGrpCat.{v}}
 /-- The quotient map from the free abelian presheaf on the representable presheaf of `W` to
 the twisted free abelian presheaf. -/
 def freeYonedaCharacterTwistProjectionPresheaf :
-    (yoneda.obj W ⋙ AddCommGrpCat.free) ⟶ characterTwistPresheaf W act χ where
+    (CategoryTheory.yoneda.obj W ⋙ AddCommGrpCat.free) ⟶ characterTwistPresheaf W act χ where
   app V := AddCommGrpCat.ofHom (QuotientAddGroup.mk' (characterRelations W act χ V.unop))
   naturality := by
     intro V₁ V₂ m
@@ -295,9 +297,9 @@ def freeYonedaCharacterTwistProjectionPresheaf :
 
 /-- `ℤ(χ)` is a quotient of the free abelian sheaf on `W`. -/
 noncomputable def freeYonedaCharacterTwistProjection :
-    (presheafToSheaf J AddCommGrpCat.{v}).obj (yoneda.obj W ⋙ AddCommGrpCat.free) ⟶
+    (CategoryTheory.presheafToSheaf J AddCommGrpCat.{v}).obj (CategoryTheory.yoneda.obj W ⋙ AddCommGrpCat.free) ⟶
       characterTwist W act χ J :=
-  (presheafToSheaf J AddCommGrpCat.{v}).map
+  (CategoryTheory.presheafToSheaf J AddCommGrpCat.{v}).map
     (freeYonedaCharacterTwistProjectionPresheaf W act χ)
 
 /-- The quotient map sends the generator of the free abelian group at `φ : V ⟶ W` to the class
@@ -312,3 +314,4 @@ lemma freeYonedaCharacterTwistProjectionPresheaf_app_of {V : C} (φ : V ⟶ W) :
 end CategoryTheory
 
 end
+end Stacks

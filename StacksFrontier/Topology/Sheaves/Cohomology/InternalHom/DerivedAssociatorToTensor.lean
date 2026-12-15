@@ -37,7 +37,7 @@ universe u
 with a family of associativity morphisms.  If the square holds for `A'`, `B'`, `D'`, the maps `t`
 are natural along `a`, `b`, `d`, `q` and the associativity morphisms are natural along `a`, `b`,
 `d`, with `a`, `b`, `d` invertible, then it holds for `A`, `B`, `D`. -/
-private alias assoc_descent := Stacks.Cohomology.DualityDescent.assoc_descent
+private alias _root_.Stacks.assoc_descent := Stacks.Cohomology.DualityDescent.assoc_descent
 
 namespace Stacks.SheafOfModules
 

@@ -38,15 +38,17 @@ a bijection.
 * [Stacks Project, Tag 044X](https://stacks.math.columbia.edu/tag/044X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **Stacks 044X**, part (2). A transition isomorphism between two objects of a fibre of the
@@ -57,13 +59,14 @@ faithful. This is Stacks 044V read through the identity map of the test object. 
 theorem fullyFaithful_fiberFunctor_toQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS) :
-    Nonempty (Functor.fiberFunctorOfCompEq
+    Nonempty (CategoryTheory.Functor.fiberFunctorOfCompEq
       (isFibredOneMorphism_toQuotientStack G).comp_eq T).FullyFaithful := by
   refine (Functor.FullyFaithful.nonempty_iff_map_bijective _).mpr fun x y => ?_
   have := isomPresheaf_equiv_arrowFiber C S hS G T x y
-  exact Comma.bijective_fiberFunctor_map_of_bijective_app
+  exact CategoryTheory.Comma.bijective_fiberFunctor_map_of_bijective_app
     (isFibredOneMorphism_toQuotientStack G) x y ((isIso_iff_bijective _).mp inferInstance)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

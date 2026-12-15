@@ -67,39 +67,39 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- **A degree-`d` Hilbert family of a smooth curve is a relative effective Cartier divisor**
 ([Stacks, Tag 0B9D]). -/
-theorem isRelativeEffectiveCartierDivisor_hilbertFamily [IsCurve k f] [Smooth f] {d : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] {d : ℕ}
     {T : Over (Spec (.of k))} (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T d) :
     Stacks.Divisors.IsRelativeEffectiveCartierDivisor (pullback.snd f T.hom) Z.ideal := by
-  let : SmoothOfRelativeDimension 1 f := smoothOfRelativeDimension_one_of_isCurve _ f
+  let : SmoothOfRelativeDimension 1 f := Stacks.AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve _ f
   let : SmoothOfRelativeDimension 1 (pullback.snd f T.hom) :=
     (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
       (IsPullback.of_hasPullback f T.hom) inferInstance
   let : Stacks.Morphisms.IsFiniteLocallyFree (Z.ideal.subschemeι ≫ pullback.snd f T.hom) :=
     @Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ _ _ d
       Z.isFiniteLocallyFreeOfRank
-  exact isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree _ _
+  exact Stacks.AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree _ _
 
 /-- The Picard class `[𝒪(Z)]` of a Hilbert family of a smooth curve. -/
-def familyClass [IsCurve k f] [Smooth f] {d : ℕ} {T : Over (Spec (.of k))}
+def _root_.Stacks.AlgebraicGeometry.RigidifiedPicard.familyClass [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] {d : ℕ} {T : Over (Spec (.of k))}
     (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T d) :
     Stacks.Picard.ofScheme (pullback f T.hom) :=
   @Stacks.Divisors.picardClass (pullback f T.hom) Z.ideal
-    (isRelativeEffectiveCartierDivisor_hilbertFamily f Z).1
+    (Stacks.AlgebraicGeometry.RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily f Z).1
 
 /-- **The Abel map commutes with base change**: the class of the base change of a family along
 `g : T' ⟶ T` is the pullback of its class along `X_{T'} ⟶ X_T`. This is the naturality of the
 Abel map `γ_d : Hilb^d_{X/k} → Pic_{X/k}`, `Z ↦ [𝒪(Z)]`, of Stacks Tag 0BA0 (4) at the level of
 functors. -/
-theorem familyClass_baseChange [IsCurve k f] [Smooth f] {d : ℕ} {T T' : Over (Spec (.of k))}
+theorem _root_.Stacks.AlgebraicGeometry.RigidifiedPicard.familyClass_baseChange [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] {d : ℕ} {T T' : Over (Spec (.of k))}
     (g : T' ⟶ T) (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T d) :
-    familyClass f (Stacks.Hilbert.baseChange (Over.mk f) g Z) =
+    Stacks.AlgebraicGeometry.RigidifiedPicard.familyClass f (Stacks.Hilbert.baseChange (Over.mk f) g Z) =
       Stacks.Picard.schemePullbackClass (Stacks.Hilbert.familyBaseChangeMap (Over.mk f) g)
-        (familyClass f Z) :=
+        (Stacks.AlgebraicGeometry.RigidifiedPicard.familyClass f Z) :=
   (@Stacks.Divisors.schemePullbackClass_picardClass_of_eq_comap _ _
     (Stacks.Hilbert.familyBaseChangeMap (Over.mk f) g) Z.ideal
     (Stacks.Hilbert.baseChange (Over.mk f) g Z).ideal
-    (isRelativeEffectiveCartierDivisor_hilbertFamily f Z).1
-    (isRelativeEffectiveCartierDivisor_hilbertFamily f _).1 rfl).symm
+    (Stacks.AlgebraicGeometry.RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily f Z).1
+    (Stacks.AlgebraicGeometry.RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily f _).1 rfl).symm
 
 end AlgebraicGeometry.RigidifiedPicard
 

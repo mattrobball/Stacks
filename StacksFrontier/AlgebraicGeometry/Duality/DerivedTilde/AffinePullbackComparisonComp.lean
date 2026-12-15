@@ -31,13 +31,14 @@ derived functor `(T ⊗ᴸ_R -) ⋙ (~)`, reducing the claim to the underived co
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open CochainComplex.DerivedExtensionScalars
 
 universe u
@@ -417,3 +418,5 @@ theorem affinePullbackComparison_comp_derivedPullbackCompIso
     exact map_eq_comp₅ DerivedCategory.Q (tildePullbackComplexIso_comp_hom_app R S T f g P)
 
 end AlgebraicGeometry
+end
+end Stacks

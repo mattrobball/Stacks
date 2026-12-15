@@ -87,10 +87,11 @@ of a convergence chain at a free `HasDerivedCategory` binder is needed to join t
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.TopologicalSpace _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardUnit)
 open Stacks.Cohomology.DerivedSectionsLeray
@@ -148,7 +149,7 @@ underlying groups, so no separate transport along it is needed. -/
 public theorem isZero_rightDerivedPlus_preimageSections_of_isAffineOpen (f : X ⟶ Y) (V : Y.Opens)
     (hV : IsAffineOpen (f ⁻¹ᵁ V)) (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     (hM : M.IsQuasicoherent) (p : ℤ) (hp : 0 < p) :
-    IsZero (((preimageSections f.toLRSHom.toShHom V).rightDerivedPlus p).obj M) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (preimageSections f.toLRSHom.toShHom V) p)).obj M) := by
   have hM' : (M : X.Modules).IsQuasicoherent := hM
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) := ⟨p.toNat, (Int.toNat_of_nonneg hp.le).symm⟩
   refine (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff
@@ -159,9 +160,9 @@ public theorem isZero_rightDerivedPlus_preimageSections_of_isAffineOpen (f : X �
     @Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X M hM' (f ⁻¹ᵁ V) hV n
       (by exact_mod_cast hp)
   exact ModuleCat.isZero_iff_subsingleton.mpr (AddCommGrpCat.subsingleton_of_isZero
-    (hAb.of_iso (((preimageSections f.toLRSHom.toShHom V).rightDerivedCompIso
+    (hAb.of_iso (((CategoryTheory.Functor.rightDerivedCompIso (preimageSections f.toLRSHom.toShHom V)
       (forget₂ (ModuleCat.{u} ((structureSheafRing Y.toRingedSpace).obj.obj (op V)))
-        AddCommGrpCat.{u}) n).app M).symm))
+        AddCommGrpCat.{u}) n)).app M).symm))
 
 /-! ### The bound over an affine inverse image, and on the derived direct image -/
 
@@ -285,3 +286,4 @@ public theorem isIso_homologyFunctor_map_derivedPushforward_truncGEπ (f : X ⟶
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -65,15 +65,17 @@ flat-fppf one at once.
 * [Stacks Project, Tag 0787](https://stacks.math.columbia.edu/tag/0787)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- The smooth objects of an algebraic stack `𝒳` over `S`: an object `x` is *smooth* when the
@@ -124,3 +126,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

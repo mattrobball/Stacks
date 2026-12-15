@@ -55,7 +55,7 @@ def polynomialCoeffEquiv (σ : Type*) :
 
 /-- `polynomialCoeffEquiv` sends a variable `Tᵢ` to the constant `Tᵢ`. -/
 theorem polynomialCoeffEquiv_X (σ : Type*) (i : σ) :
-    polynomialCoeffEquiv k σ (X i) = Polynomial.C (X i) := by
+    polynomialCoeffEquiv k σ (MvPolynomial.X i) = Polynomial.C (MvPolynomial.X i) := by
   simp [polynomialCoeffEquiv, mapAlgEquiv_apply]
 
 /-- `polynomialCoeffEquiv` sends the constant `t` to the variable `t`. -/
@@ -65,19 +65,19 @@ theorem polynomialCoeffEquiv_C_X (σ : Type*) :
 
 /-- The cubic `1 + x³ + y³` over `k`, the value of the chart equation at `t = 0`. -/
 abbrev chartFermat : MvPolynomial (Fin 2) k :=
-  1 + X 0 ^ 3 + X 1 ^ 3
+  1 + MvPolynomial.X 0 ^ 3 + MvPolynomial.X 1 ^ 3
 
 /-- No coordinate divides `1 + x³ + y³`: it does not vanish at the origin. -/
-theorem not_X_dvd_chartFermat (i : Fin 2) : ¬ (X i : MvPolynomial (Fin 2) k) ∣ chartFermat k := by
+theorem not_X_dvd_chartFermat (i : Fin 2) : ¬ (MvPolynomial.X i : MvPolynomial (Fin 2) k) ∣ chartFermat k := by
   rintro ⟨q, hq⟩
-  have h := congrArg (eval (0 : Fin 2 → k)) hq
+  have h := congrArg (MvPolynomial.eval (0 : Fin 2 → k)) hq
   simp at h
 
 /-- The monomial `x y` and `1 + x³ + y³` are coprime. -/
 theorem isRelPrime_X_mul_chartFermat :
-    IsRelPrime (X 0 * X 1 : MvPolynomial (Fin 2) k) (chartFermat k) := by
+    IsRelPrime (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) k) (chartFermat k) := by
   let _ := UniqueFactorizationMonoid.toGCDMonoid (MvPolynomial (Fin 2) k)
-  have h (i : Fin 2) : IsRelPrime (X i : MvPolynomial (Fin 2) k) (chartFermat k) :=
+  have h (i : Fin 2) : IsRelPrime (MvPolynomial.X i : MvPolynomial (Fin 2) k) (chartFermat k) :=
     (MvPolynomial.prime_X (R := k) (i := i)).irreducible.isRelPrime_iff_not_dvd.mpr
       (not_X_dvd_chartFermat k i)
   exact (h 0).mul_left (h 1)
@@ -85,7 +85,7 @@ theorem isRelPrime_X_mul_chartFermat :
 /-- The image of the chart equation in `(k[x, y])[t]`: `(1 + x³ + y³) - x y t`. -/
 theorem polynomialCoeffEquiv_cubicChartEquation :
     polynomialCoeffEquiv k (Fin 2) (cubicChartEquation k) =
-      Polynomial.C (-(X 0 * X 1)) * Polynomial.X + Polynomial.C (chartFermat k) := by
+      Polynomial.C (-(MvPolynomial.X 0 * MvPolynomial.X 1)) * Polynomial.X + Polynomial.C (chartFermat k) := by
   simp only [cubicChartEquation, map_add, map_sub, map_mul, map_pow, map_one,
     polynomialCoeffEquiv_X, polynomialCoeffEquiv_C_X, chartFermat, map_neg]
   ring
@@ -137,7 +137,7 @@ instance : Nontrivial (CubicChartRing k) :=
 
 /-- **The cubic surface is reduced**: it is covered by the spectra of the chart rings, which are
 domains. -/
-instance isReduced_cubicSurface : IsReduced (cubicSurface k) := by
+instance isReduced_cubicSurface : AlgebraicGeometry.IsReduced (cubicSurface k) := by
   have (y : cubicSurface k) : _root_.IsReduced ((cubicSurface k).presheaf.stalk y) := by
     have hy : y ∈ ⨆ j : Fin 3, (cubicChart k j).opensRange := by
       rw [iSup_opensRange_cubicChart]; trivial
@@ -149,7 +149,7 @@ instance isReduced_cubicSurface : IsReduced (cubicSurface k) := by
 
 /-- **The cubic surface `Y` is integral**: it is irreducible
 (`Stacks.Examples.CurveFamilyNotScheme.irreducibleSpace_cubicSurface`) and reduced. -/
-instance isIntegral_cubicSurface : IsIntegral (cubicSurface k) := by
+instance isIntegral_cubicSurface : AlgebraicGeometry.IsIntegral (cubicSurface k) := by
   have := irreducibleSpace_cubicSurface k
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 

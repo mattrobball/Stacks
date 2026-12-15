@@ -67,17 +67,19 @@ disjointness makes the pairwise intersections initial, which is
 `AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne` read in the slice.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Cofan
 
@@ -107,16 +109,16 @@ family need not be open immersions; the injections of the coproduct are, which i
 theorem exists_surjective_etale_sigma_isColimit_of_etaleCover {ι : Type u}
     (X : ι → BigFppfOver B S hS)
     (T : BigFppfOver B S hS) (g : ∀ i, X i ⟶ T)
-    (hg : ∀ i, Etale ((toScheme B S hS).map (g i)))
+    (hg : ∀ i, AlgebraicGeometry.Etale ((toScheme B S hS).map (g i)))
     (hcov : ∀ x : (toScheme B S hS).obj T, ∃ i, x ∈ Set.range ((toScheme B S hS).map (g i)))
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
-    (hX : ∀ i, ((toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj (X i))) ≤ μ) :
     ∃ (V : BigFppfOver B S hS) (j : ∀ i, X i ⟶ V) (q : V ⟶ T),
       (∀ i, j i ≫ q = g i) ∧
-      (∀ i, IsOpenImmersion ((toScheme B S hS).map (j i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (j i))) ∧
       (∀ x : (toScheme B S hS).obj V, ∃ i, x ∈ Set.range ((toScheme B S hS).map (j i))) ∧
-      Surjective ((toScheme B S hS).map q) ∧
-      Etale ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((toScheme B S hS).map q) ∧
       Nonempty (IsColimit (Cofan.mk V j)) ∧
       Nonempty (IsColimit (Cofan.mk ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V)
         fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i))) ∧
@@ -131,7 +133,7 @@ theorem exists_surjective_etale_sigma_isColimit_of_etaleCover {ι : Type u}
       exact congrArg _ (Cofan.IsColimit.fac hjsite g i)
   refine ⟨V, j, Cofan.IsColimit.desc hjsite g, fun i => Cofan.IsColimit.fac hjsite g i,
     hjopen, hjcov, ?_, ?_, ⟨hjsite⟩, hjsheaf, hjsch⟩
-  · rw [surjective_iff]
+  · rw [AlgebraicGeometry.surjective_iff]
     intro t
     obtain ⟨i, y, hy⟩ := hcov t
     exact ⟨_, by rw [← hy, ← hfac i]; rfl⟩
@@ -140,12 +142,12 @@ theorem exists_surjective_etale_sigma_isColimit_of_etaleCover {ι : Type u}
         X := fun i => (toScheme B S hS).obj (X i)
         f := fun i => (toScheme B S hS).map (j i)
         mem₀ := by
-          rw [Scheme.presieve₀_mem_precoverage_iff]
+          rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
           exact ⟨hjcov, hjopen⟩ }
-    have : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
-    change Etale ((toScheme B S hS).map (j i) ≫ _)
+    have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+    change AlgebraicGeometry.Etale ((toScheme B S hS).map (j i) ≫ _)
     rw [hfac i]
     exact hg i
 
@@ -154,3 +156,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

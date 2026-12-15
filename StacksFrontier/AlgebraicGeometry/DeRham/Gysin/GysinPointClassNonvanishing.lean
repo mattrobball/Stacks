@@ -59,8 +59,8 @@ impossible by `KaehlerDifferential.prod_pow_smul_ιMulti_D_notMem`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -75,14 +75,14 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 /-- The ordered product of degree-one relative differential forms is their ordered product in the
 underlying graded algebra of presheaves. -/
-theorem prodDegOne_eq_homogeneousProd {Y S : Scheme.{u}} (q : Y ⟶ S) (U : Y.Opensᵒᵖ) (n : ℕ)
-    (z : Fin n → ((relativeDifferentialFormsAlgebra q).piece 1).val.obj U) :
-    (relativeDifferentialFormsAlgebra q).prodDegOne U n z =
-      (relativeDifferentialFormsAlgebra q).toPresheafGradedAlgebra.homogeneousProd U n z := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.prodDegOne_eq_homogeneousProd {Y S : Scheme.{u}} (q : Y ⟶ S) (U : Y.Opensᵒᵖ) (n : ℕ)
+    (z : Fin n → ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).piece 1).val.obj U) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).prodDegOne U n z =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).toPresheafGradedAlgebra.homogeneousProd U n z := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [SheafOfModules.GradedAlgebra.prodDegOne_succ, ih]
+    rw [Stacks.SheafOfModules.GradedAlgebra.prodDegOne_succ, ih]
     rfl
 
 end AlgebraicGeometry.Scheme.Hom
@@ -153,33 +153,33 @@ class of `ω ∧ d g₁ ∧ ⋯ ∧ d g_c / (g₁ ⋯ g_c)` in the cokernel of t
 extended alternating Čech complex: the two differ by the comparison of [Stacks, Tag 0G7L], which
 is an isomorphism, and the identification of the two spellings of the target. -/
 theorem gysinWedgeHom_comp_fractionHom_comp_cokernelπ_eq_zero {Y S : Scheme.{u}} (q : Y ⟶ S)
-    {e : ℕ} (g : Fin (e + 1) → Γ(Y, ⊤)) (h0 : gysinFormulaHom q g ((0 : ℕ) : ℤ) = 0) :
-    gysinWedgeHom q g ((0 : ℕ) : ℤ) ≫
-        fractionHom g (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) e ≫
+    {e : ℕ} (g : Fin (e + 1) → Γ(Y, ⊤)) (h0 : AlgebraicGeometry.Scheme.Hom.gysinFormulaHom q g ((0 : ℕ) : ℤ) = 0) :
+    AlgebraicGeometry.Scheme.Hom.gysinWedgeHom q g ((0 : ℕ) : ℤ) ≫
+        fractionHom g (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) e ≫
           cokernel.π (lastDif g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))) = 0 := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))) = 0 := by
   have h := Stacks.Perfect.supportedFractionSource_comp_supportCohomologyToPushforward g
-    (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
   have h' : supportedFractionSource g
-      (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
       (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet g) subset_rfl =
-      fractionHom g (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) e ≫
-        cokernel.π (lastDif g (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))) ≫
+      fractionHom g (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) e ≫
+        cokernel.π (lastDif g (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))) ≫
           cokernelLastDifToSupport g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
             (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet g) subset_rfl := by
     rw [supportedFractionSource, ← Category.assoc, cokernelπ_comp_supportedFractionClass,
       Category.assoc]
   have := isIso_cokernelLastDifToSupport g
-    (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
     (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet g) subset_rfl subset_rfl
-  have key : gysinFormulaHom q g ((0 : ℕ) : ℤ) =
-      gysinWedgeHom q g ((0 : ℕ) : ℤ) ≫
+  have key : AlgebraicGeometry.Scheme.Hom.gysinFormulaHom q g ((0 : ℕ) : ℤ) =
+      AlgebraicGeometry.Scheme.Hom.gysinWedgeHom q g ((0 : ℕ) : ℤ) ≫
         (supportedFractionSource g
-          (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))
           (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet g) subset_rfl ≫
           (Stacks.Perfect.CechSupportTransport.supportCohomologyToPushforward g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))).hom) := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))).hom) := by
     rw [h]
     rfl
   rw [key, h'] at h0
@@ -191,11 +191,11 @@ theorem gysinWedgeHom_comp_fractionHom_comp_cokernelπ_eq_zero {Y S : Scheme.{u}
 degrees `0 + c = c`. -/
 theorem gysinWedgeHom_app_one_heq {Y S : Scheme.{u}} (q : Y ⟶ S) {c : ℕ}
     (g : Fin c → Γ(Y, ⊤)) :
-    HEq ((gysinWedgeHom q g ((0 : ℕ) : ℤ)).app ⊤
-      ((relativeDifferentialFormsAlgebra q).one.eval (op ⊤)))
-      ((relativeDifferentialFormsAlgebra q).prodDegOne (op ⊤) c fun j =>
-        exactOneForm q (op ⊤) (Y.presheaf.map (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op (g j))) :=
-  (relativeDifferentialFormsAlgebra q).one_mul (c : ℤ) (op ⊤) _
+    HEq ((AlgebraicGeometry.Scheme.Hom.gysinWedgeHom q g ((0 : ℕ) : ℤ)).app ⊤
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).one.eval (op ⊤)))
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).prodDegOne (op ⊤) c fun j =>
+        AlgebraicGeometry.Scheme.Hom.exactOneForm q (op ⊤) (Y.presheaf.map (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op (g j))) :=
+  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).one_mul (c : ℤ) (op ⊤) _
 
 /-- **The equation wedge on an affine chart is the wedge of the Kähler differentials** under the
 identification `Γ(Y, Ω^c_{Y/S}) = ⋀^c Ω_{B/A}` of [Stacks, Tag 01UT] and [Stacks, Tag 01I8],
@@ -204,17 +204,17 @@ theorem relativeFormsSectionsEquiv_prodDegOne_exactOneForm {Y S : Scheme.{u}} (q
     [IsAffine Y] [IsAffine S] (hle : (⊤ : Y.Opens) ≤ q ⁻¹ᵁ ⊤) {c : ℕ} (g : Fin c → Γ(Y, ⊤)) :
     letI := (q.appLE ⊤ ⊤ hle).hom.toAlgebra
     AlgebraicGeometry.Scheme.relativeFormsSectionsEquiv q (isAffineOpen_top Y)
-      (isAffineOpen_top S) hle c ((relativeDifferentialFormsAlgebra q).prodDegOne (op ⊤) c fun j =>
-        exactOneForm q (op ⊤) (Y.presheaf.map (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op (g j))) =
+      (isAffineOpen_top S) hle c ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).prodDegOne (op ⊤) c fun j =>
+        AlgebraicGeometry.Scheme.Hom.exactOneForm q (op ⊤) (Y.presheaf.map (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op (g j))) =
       exteriorPower.ιMulti Γ(Y, ⊤) c (fun j => KaehlerDifferential.D Γ(S, ⊤) Γ(Y, ⊤) (g j)) := by
   let := (q.appLE ⊤ ⊤ hle).hom.toAlgebra
-  have hz : (fun j => exactOneForm q (op ⊤)
+  have hz : (fun j => AlgebraicGeometry.Scheme.Hom.exactOneForm q (op ⊤)
         (Y.presheaf.map (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op (g j))) =
       fun j =>
         (Stacks.AlgebraicGeometry.AffineOpenDifferentialForms.relativeDifferentialFormsGenerator
-          q).val.app (op ⊤) ((universalRelativeDerivation q).d
+          q).val.app (op ⊤) ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d
           (Y.presheaf.map (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op (g j))) := rfl
-  rw [prodDegOne_eq_homogeneousProd, hz,
+  rw [AlgebraicGeometry.Scheme.Hom.prodDegOne_eq_homogeneousProd, hz,
     AlgebraicGeometry.Scheme.relativeFormsSectionsEquiv_homogeneousProd_d q
       (isAffineOpen_top Y) (isAffineOpen_top S) hle c
       (fun j => Y.presheaf.map (homOfLE (le_top : (⊤ : Y.Opens) ≤ ⊤)).op (g j))]
@@ -229,14 +229,14 @@ differentials.** On an affine `Y` over an affine `S`, a relation
 theorem smul_ιMulti_D_mem_of_smul_gysinWedgeHom_one_mem {Y S : Scheme.{u}} (q : Y ⟶ S)
     [IsAffine Y] [IsAffine S] (hle : (⊤ : Y.Opens) ≤ q ⁻¹ᵁ ⊤) {c : ℕ} (g : Fin c → Γ(Y, ⊤))
     (r : Γ(Y, ⊤)) (I : Ideal Γ(Y, ⊤))
-    (h : r • (gysinWedgeHom q g ((0 : ℕ) : ℤ)).app ⊤
-        ((relativeDifferentialFormsAlgebra q).one.eval (op ⊤)) ∈
+    (h : r • (AlgebraicGeometry.Scheme.Hom.gysinWedgeHom q g ((0 : ℕ) : ℤ)).app ⊤
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).one.eval (op ⊤)) ∈
       (I • ⊤ : Submodule Γ(Y, ⊤)
-        Γ(relativeDifferentialForms q (((0 : ℕ) : ℤ) + (c : ℤ)), ⊤))) :
+        Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + (c : ℤ)), ⊤))) :
     letI := (q.appLE ⊤ ⊤ hle).hom.toAlgebra
     r • exteriorPower.ιMulti Γ(Y, ⊤) c (fun j => KaehlerDifferential.D Γ(S, ⊤) Γ(Y, ⊤) (g j)) ∈
       (I • ⊤ : Submodule Γ(Y, ⊤) (⋀[Γ(Y, ⊤)]^c Ω[Γ(Y, ⊤)⁄Γ(S, ⊤)])) := by
-  have hx := smul_mem_of_heq (relativeDifferentialFormsAlgebra q).piece
+  have hx := smul_mem_of_heq (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).piece
     (show ((0 : ℕ) : ℤ) + (c : ℤ) = (c : ℤ) by simp) (gysinWedgeHom_app_one_heq q g) r I h
   have hmap := smul_map_mem_ideal_smul_top (AlgebraicGeometry.Scheme.relativeFormsSectionsEquiv
     q (isAffineOpen_top Y) (isAffineOpen_top S) hle c) I r hx
@@ -258,9 +258,9 @@ theorem gysinFormulaHom_ne_zero {Y S : Scheme.{u}} (q : Y ⟶ S) [IsAffine Y] [I
       Function.Surjective (algebraMap Γ(S, ⊤) (Γ(Y, ⊤) ⧸ m)))
     (b : letI := (q.appLE ⊤ ⊤ hle).hom.toAlgebra
       Module.Basis (Fin (e + 1)) Γ(Y, ⊤) Ω[Γ(Y, ⊤)⁄Γ(S, ⊤)]) :
-    gysinFormulaHom q g ((0 : ℕ) : ℤ) ≠ 0 := by
+    AlgebraicGeometry.Scheme.Hom.gysinFormulaHom q g ((0 : ℕ) : ℤ) ≠ 0 := by
   intro h0
-  have h2 := congrArg (fun φ => (φ.app ⊤) ((relativeDifferentialFormsAlgebra q).one.eval (op ⊤)))
+  have h2 := congrArg (fun φ => (φ.app ⊤) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).one.eval (op ⊤)))
     (gysinWedgeHom_comp_fractionHom_comp_cokernelπ_eq_zero q g h0)
   obtain ⟨n, hn⟩ :=
     Stacks.Perfect.SupportedFraction.exists_prod_pow_smul_mem_of_cokernelπ_fractionHom_eq_zero
@@ -399,51 +399,51 @@ theorem isIso_cechHomologyToSupport {Y : Scheme.{u}} {m : ℕ} (e : Fin m → Γ
 nonempty scheme: the class map of [Stacks, Tag 0G7Q] of an empty family is an isomorphism and the
 wedge with the empty family of differentials is the identity, so the value on `1` is not zero. -/
 theorem gysinFormulaHom_empty_ne_zero {Y S : Scheme.{u}} (q : Y ⟶ S) [Nonempty Y]
-    (g : Fin 0 → Γ(Y, ⊤)) : gysinFormulaHom q g ((0 : ℕ) : ℤ) ≠ 0 := by
+    (g : Fin 0 → Γ(Y, ⊤)) : AlgebraicGeometry.Scheme.Hom.gysinFormulaHom q g ((0 : ℕ) : ℤ) ≠ 0 := by
   intro h0
   have hcls := Stacks.Perfect.FractionClass.classMapToSupport_comp_supportCohomologyToPushforward
-    g (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
+    g (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
   have := isIso_cechHomologyToSupport g
-    (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
     (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet g) subset_rfl subset_rfl 0
-  have hiso : IsIso (formFractionClass q g (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ))) := by
-    have h : formFractionClass q g (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)) =
+  have hiso : IsIso (AlgebraicGeometry.Scheme.Hom.formFractionClass q g (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ))) := by
+    have h : AlgebraicGeometry.Scheme.Hom.formFractionClass q g (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)) =
         Stacks.Perfect.FractionClass.classMap g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ))) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ))) ≫
           Stacks.Perfect.SupportedFraction.cechHomologyToSupport g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
             (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet g) subset_rfl 0 ≫
           (Stacks.Perfect.CechSupportTransport.supportCohomologyToPushforward g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))).hom := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))).hom := by
       have h' : Stacks.Perfect.FractionClass.classMap g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ))) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ))) ≫
           Stacks.Perfect.SupportedFraction.cechHomologyToSupport g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
             (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet g) subset_rfl 0 ≫
           (Stacks.Perfect.CechSupportTransport.supportCohomologyToPushforward g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))).hom =
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))).hom =
           Stacks.Perfect.FractionClass.classMapToSupport g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))
             (Stacks.Perfect.CechDerivedSupport.isClosed_equationsClosedSet g) subset_rfl ≫
           (Stacks.Perfect.CechSupportTransport.supportCohomologyToPushforward g
-            (relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))).hom := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)))).hom := by
         rw [Stacks.Perfect.FractionClass.classMapToSupport, Category.assoc]
       rw [h', hcls]
       rfl
     rw [h]
     infer_instance
-  rw [gysinFormulaHom] at h0
+  rw [AlgebraicGeometry.Scheme.Hom.gysinFormulaHom] at h0
   have h1 := (cancel_mono _).1 (h0.trans zero_comp.symm)
   have : Nonempty (⊤ : Y.Opens) := ⟨⟨Classical.arbitrary Y, trivial⟩⟩
-  let θ := relativeDifferentialFormsZeroIso q
-  let ω : (relativeDifferentialForms q ((0 : ℕ) : ℤ)).val.obj (op ⊤) :=
+  let θ := AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso q
+  let ω : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q ((0 : ℕ) : ℤ)).val.obj (op ⊤) :=
     θ.inv.val.app (op ⊤) (show Γ(Y, ⊤) from 1)
   have hω : ω ≠ 0 := by
     intro hω0
     have hbij := ConcreteCategory.bijective_of_isIso
       ((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).mapIso θ).inv
     exact one_ne_zero (α := Γ(Y, ⊤)) (hbij.1 (hω0.trans (map_zero _).symm))
-  have hheq := gysinWedgeHom_empty_apply q g ((0 : ℕ) : ℤ) (op ⊤) ω
+  have hheq := AlgebraicGeometry.Scheme.Hom.gysinWedgeHom_empty_apply q g ((0 : ℕ) : ℤ) (op ⊤) ω
   rw [h1] at hheq
   exact hω (eq_of_heq hheq).symm
 
@@ -455,7 +455,7 @@ private theorem gysinFormulaHom_eq_zero_of_conormalGysinHom_eq_zero (i : Z ⟶ X
     [IsClosedImmersion i] [LocallyOfFinitePresentation i] (π : X ⟶ S) {c : ℕ}
     (hE : ConormalRank i c) (h0 : Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE = 0)
     (a : EquationChart i c) :
-    gysinFormulaHom (a.ambient.ι ≫ π) (restrictEquations a.ambient a.equations) ((0 : ℕ) : ℤ) =
+    AlgebraicGeometry.Scheme.Hom.gysinFormulaHom (a.ambient.ι ≫ π) (restrictEquations a.ambient a.equations) ((0 : ℕ) : ℤ) =
       0 := by
   rw [← chartGysin_formula i π a.ambient a.equations 0 (isCutOutByEquationsOn_equationChart i a),
     chartGysin_eq_zero_of_conormalGysinHom_eq_zero i π 0 hE h0 a, comp_zero]

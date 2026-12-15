@@ -32,13 +32,15 @@ quasi-separated schemes whose rings of sections over affine opens are all counta
 * [Stacks Project, Tag 0CNT](https://stacks.math.columbia.edu/tag/0CNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finitely generated algebra over a countable ring is countable.** -/
 theorem countable_of_finiteType (R B : Type*) [CommRing R] [CommRing B] [Algebra R B]
@@ -53,11 +55,11 @@ theorem countable_of_finiteType (R B : Type*) [CommRing R] [CommRing B] [Algebra
 /-- **Countable rings of sections over affine opens, from finite type over a countable affine
 base.** If `q : Y ⟶ S` is locally of finite type and `S` is affine with countable ring of global
 sections, then the ring of sections of `Y` over every affine open is countable. -/
-theorem countable_sections_of_locallyOfFiniteType {Y S : Scheme.{u}} (q : Y ⟶ S)
-    [LocallyOfFiniteType q] [IsAffine S] (hS : Countable Γ(S, ⊤)) (V : Y.Opens)
-    (hV : IsAffineOpen V) : Countable Γ(Y, V) := by
-  have e : V ≤ q ⁻¹ᵁ ⊤ := by rw [Scheme.Hom.preimage_top]; exact le_top
-  have h := HasRingHomProperty.appLE @LocallyOfFiniteType q inferInstance ⟨⊤, isAffineOpen_top S⟩
+theorem countable_sections_of_locallyOfFiniteType {Y S : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.IsAffine S] (hS : Countable Γ(S, ⊤)) (V : Y.Opens)
+    (hV : AlgebraicGeometry.IsAffineOpen V) : Countable Γ(Y, V) := by
+  have e : V ≤ q ⁻¹ᵁ ⊤ := by rw [AlgebraicGeometry.Scheme.Hom.preimage_top]; exact le_top
+  have h := AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFiniteType q inferInstance ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩
     ⟨V, hV⟩ e
   let := (q.appLE ⊤ V e).hom.toAlgebra
   have : Algebra.FiniteType Γ(S, ⊤) Γ(Y, V) := h
@@ -70,13 +72,13 @@ theorem countable_sections_top_specAdjoinFinsetDiagram_obj (A : Type u) [CommRin
   have := finiteType_adjoinFinset_int A i.unop
   have : Countable (Algebra.adjoin ℤ ((i.unop : Finset A) : Set A)) :=
     countable_of_finiteType ℤ _
-  exact Function.Injective.countable (f := (Scheme.ΓSpecIso (CommRingCat.of
+  exact Function.Injective.countable (f := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
     (Algebra.adjoin ℤ ((i.unop : Finset A) : Set A)))).hom.hom)
     ((ConcreteCategory.bijective_of_isIso _).1)
 
 section Stage
 
-variable {A : Type u} [CommRing A] {Y : Scheme.{u}}
+variable {A : Type u} [CommRing A] {Y : AlgebraicGeometry.Scheme.{u}}
   {q : Y ⟶ (specLimitNoetherianSituation A).limitScheme}
 
 /-- The stages of the system of scheme-theoretic images of a good diagram over the Noetherian
@@ -84,7 +86,7 @@ approximation of `Spec A` are of finite type over a stage of the base system. -/
 theorem locallyOfFiniteType_imageSystem_obj
     (G : LimitNoetherianSituation.GoodDiagram (specLimitNoetherianSituation A) q)
     (k : Over (op G.index)) :
-    LocallyOfFiniteType ((G.stageMap k).imageι ≫ pullback.fst _ _) := by
+    AlgebraicGeometry.LocallyOfFiniteType ((G.stageMap k).imageι ≫ pullback.fst _ _) := by
   have := G.locallyOfFiniteType
   infer_instance
 
@@ -97,21 +99,21 @@ theorem compactSpace_quasiSeparatedSpace_countable_imageSystem_obj
     CompactSpace ((LimitNoetherianSituation.GoodDiagram.imageSystem G).obj k) ∧
       QuasiSeparatedSpace ((LimitNoetherianSituation.GoodDiagram.imageSystem G).obj k) ∧
       ∀ V : ((LimitNoetherianSituation.GoodDiagram.imageSystem G).obj k).Opens,
-        IsAffineOpen V →
+        AlgebraicGeometry.IsAffineOpen V →
           Countable Γ((LimitNoetherianSituation.GoodDiagram.imageSystem G).obj k, V) := by
   have := G.locallyOfFiniteType
   have := G.quasiCompact
   have hS := (specLimitNoetherianSituation A).noetherian k.left.unop
   let r := (G.stageMap k).imageι ≫ pullback.fst _ _
-  have : LocallyOfFiniteType r := locallyOfFiniteType_imageSystem_obj G k
-  have : QuasiCompact r := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType r := locallyOfFiniteType_imageSystem_obj G k
+  have : AlgebraicGeometry.QuasiCompact r := inferInstance
   have hc : CompactSpace ((LimitNoetherianSituation.GoodDiagram.imageSystem G).obj k) :=
-    QuasiCompact.compactSpace_of_compactSpace r
-  have : IsLocallyNoetherian ((LimitNoetherianSituation.GoodDiagram.imageSystem G).obj k) :=
-    LocallyOfFiniteType.isLocallyNoetherian r
-  have : IsNoetherian ((LimitNoetherianSituation.GoodDiagram.imageSystem G).obj k) := ⟨⟩
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace r
+  have : AlgebraicGeometry.IsLocallyNoetherian ((LimitNoetherianSituation.GoodDiagram.imageSystem G).obj k) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian r
+  have : AlgebraicGeometry.IsNoetherian ((LimitNoetherianSituation.GoodDiagram.imageSystem G).obj k) := ⟨⟩
   refine ⟨hc, inferInstance, fun V hV => ?_⟩
-  have : IsAffine ((specLimitNoetherianSituation A).system.obj k.left) :=
+  have : AlgebraicGeometry.IsAffine ((specLimitNoetherianSituation A).system.obj k.left) :=
     isAffine_specAdjoinFinsetDiagram_obj A k.left
   exact countable_sections_of_locallyOfFiniteType r
     (countable_sections_top_specAdjoinFinsetDiagram_obj A k.left) V hV
@@ -124,19 +126,19 @@ ring `A` and `f : U ⟶ X` flat and of finite presentation. Then there are a fla
 and quasi-separated `f₀ : U₀ ⟶ X₀`, with `U₀` and `X₀` quasi-compact, quasi-separated and with
 countable rings of sections over affine opens, and a cartesian square
 `U ⟶ U₀`, `f`, `f₀`, `X ⟶ X₀`. -/
-theorem exists_countable_flat_model {A : Type u} [CommRing A] {X U : Scheme.{u}}
-    (p : X ⟶ Spec (.of A)) [LocallyOfFinitePresentation p] [QuasiCompact p] [QuasiSeparated p]
-    (f : U ⟶ X) [Flat f] [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] :
-    ∃ (X₀ U₀ : Scheme.{u}) (g : X ⟶ X₀) (g' : U ⟶ U₀) (f₀ : U₀ ⟶ X₀),
-      IsPullback g' f f₀ g ∧ Flat f₀ ∧ QuasiCompact f₀ ∧ QuasiSeparated f₀ ∧
+theorem exists_countable_flat_model {A : Type u} [CommRing A] {X U : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFinitePresentation p] [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p]
+    (f : U ⟶ X) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
+    ∃ (X₀ U₀ : AlgebraicGeometry.Scheme.{u}) (g : X ⟶ X₀) (g' : U ⟶ U₀) (f₀ : U₀ ⟶ X₀),
+      IsPullback g' f f₀ g ∧ AlgebraicGeometry.Flat f₀ ∧ AlgebraicGeometry.QuasiCompact f₀ ∧ AlgebraicGeometry.QuasiSeparated f₀ ∧
       CompactSpace X₀ ∧ QuasiSeparatedSpace X₀ ∧ CompactSpace U₀ ∧ QuasiSeparatedSpace U₀ ∧
-      (∀ V : X₀.Opens, IsAffineOpen V → Countable Γ(X₀, V)) ∧
-      (∀ V : U₀.Opens, IsAffineOpen V → Countable Γ(U₀, V)) := by
+      (∀ V : X₀.Opens, AlgebraicGeometry.IsAffineOpen V → Countable Γ(X₀, V)) ∧
+      (∀ V : U₀.Opens, AlgebraicGeometry.IsAffineOpen V → Countable Γ(U₀, V)) := by
   let D := specLimitNoetherianSituation A
   let p' : X ⟶ D.limitScheme := p
-  have : QuasiSeparated p' := ‹QuasiSeparated p›
-  have : QuasiCompact p' := ‹QuasiCompact p›
-  have : LocallyOfFinitePresentation p' := ‹LocallyOfFinitePresentation p›
+  have : AlgebraicGeometry.QuasiSeparated p' := ‹AlgebraicGeometry.QuasiSeparated p›
+  have : AlgebraicGeometry.QuasiCompact p' := ‹AlgebraicGeometry.QuasiCompact p›
+  have : AlgebraicGeometry.LocallyOfFinitePresentation p' := ‹AlgebraicGeometry.LocallyOfFinitePresentation p›
   obtain ⟨GX⟩ := LimitNoetherianSituation.nonempty_goodDiagram D p'
   obtain ⟨GU⟩ := LimitNoetherianSituation.nonempty_goodDiagram D (f ≫ p')
   obtain ⟨i₀, hU, hX, ⟨F⟩⟩ := LimitNoetherianSituation.exists_morphismAt D f rfl GU GX
@@ -154,21 +156,21 @@ theorem exists_countable_flat_model {A : Type u} [CommRing A] {X U : Scheme.{u}}
   obtain ⟨hXc, hXs, hXct⟩ := compactSpace_quasiSeparatedSpace_countable_imageSystem_obj GX kX
   obtain ⟨hUc, hUs, hUct⟩ := compactSpace_quasiSeparatedSpace_countable_imageSystem_obj GU kU
   let f₀ := F.maps.app j
-  have hf₀ : Flat f₀ := hflat j h₁
+  have hf₀ : AlgebraicGeometry.Flat f₀ := hflat j h₁
   have hterm : f₀ ≫ terminal.from _ = terminal.from _ := terminal.hom_ext _ _
-  have hqs : QuasiSeparated f₀ := by
-    have : QuasiSeparated (f₀ ≫ terminal.from _) := by
+  have hqs : AlgebraicGeometry.QuasiSeparated f₀ := by
+    have : AlgebraicGeometry.QuasiSeparated (f₀ ≫ terminal.from _) := by
       rw [hterm]
-      exact (quasiSeparatedSpace_iff_quasiSeparated _).1 hUs
-    exact QuasiSeparated.of_comp f₀ (terminal.from _)
-  have hqc : QuasiCompact f₀ := by
-    have : QuasiSeparated (terminal.from ((Over.map (homOfLE hX).op ⋙
+      exact (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated _).1 hUs
+    exact AlgebraicGeometry.QuasiSeparated.of_comp f₀ (terminal.from _)
+  have hqc : AlgebraicGeometry.QuasiCompact f₀ := by
+    have : AlgebraicGeometry.QuasiSeparated (terminal.from ((Over.map (homOfLE hX).op ⋙
         LimitNoetherianSituation.GoodDiagram.imageSystem GX).obj j)) :=
-      (quasiSeparatedSpace_iff_quasiSeparated _).1 hXs
-    have : QuasiCompact (f₀ ≫ terminal.from _) := by
+      (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated _).1 hXs
+    have : AlgebraicGeometry.QuasiCompact (f₀ ≫ terminal.from _) := by
       rw [hterm]
-      exact (quasiCompact_iff_compactSpace _).2 hUc
-    exact QuasiCompact.of_comp f₀ (terminal.from _)
+      exact (AlgebraicGeometry.quasiCompact_iff_compactSpace _).2 hUc
+    exact AlgebraicGeometry.QuasiCompact.of_comp f₀ (terminal.from _)
   exact ⟨_, _, (LimitNoetherianSituation.GoodDiagram.imageCone GX).π.app kX,
     (LimitNoetherianSituation.GoodDiagram.imageCone GU).π.app kU, f₀, (hpb j h₂).flip, hf₀,
     hqc, hqs, hXc, hXs, hUc, hUs, hXct, hUct⟩
@@ -176,3 +178,4 @@ theorem exists_countable_flat_model {A : Type u} [CommRing A] {X U : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

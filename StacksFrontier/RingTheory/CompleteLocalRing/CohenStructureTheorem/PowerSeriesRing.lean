@@ -51,7 +51,7 @@ complete.
 
 namespace Stacks.CompleteLocalRing.RegularSubring
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-! ### Generalities -/
 
@@ -217,7 +217,7 @@ theorem ringKrullDim_mvPowerSeries_le (Λ : Type*) [CommRing Λ] [IsNoetherianRi
 
 section PowerSeries
 
-open PowerSeries
+open _root_.PowerSeries
 
 /-- **A power series lies in `a·A⟦X⟧ + (X ^ n)` exactly when its coefficients below degree `n` lie
 in `a`.** This describes the ideals of the second filtration of `A⟦X⟧` coefficientwise. -/

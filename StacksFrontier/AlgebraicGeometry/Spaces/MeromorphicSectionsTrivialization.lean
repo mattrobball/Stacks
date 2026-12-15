@@ -67,17 +67,19 @@ property.
 * [Stacks Project, Tag 03CU](https://stacks.math.columbia.edu/tag/03CU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CodimensionZeroPresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj) (M : Modules.{u, u} B S hS X.obj X.property)
     (τ : (η : CodimensionZeroPoints B S hS X.obj) → P.genericPointPullback η.property M ≅
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -308,3 +310,4 @@ end CodimensionZeroPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

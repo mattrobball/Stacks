@@ -25,11 +25,13 @@ invertible whenever the unit of `F ⊣ G` is.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- The unit of the derived adjunction `CategoryTheory.Adjunction.mapDerivedCategory` is invertible
 as soon as the unit of the underived adjunction is. -/
@@ -39,15 +41,15 @@ theorem isIso_mapDerivedCategory_unit
     {F : C ⥤ D} {G : D ⥤ C} [F.Additive] [G.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [PreservesFiniteLimits G] [PreservesFiniteColimits G] (adj : F ⊣ G) [IsIso adj.unit] :
-    IsIso adj.mapDerivedCategory.unit := by
+    IsIso (mapDerivedCategory adj).unit := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro M
   obtain ⟨K, ⟨e⟩⟩ : ∃ K, Nonempty (DerivedCategory.Q.obj K ≅ M) :=
     ⟨_, ⟨(Localization.essSurj DerivedCategory.Q
       (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))).mem_essImage M |>.getIso⟩⟩
   rw [NatTrans.isIso_app_iff_of_iso _ e.symm]
-  have : IsIso ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K) := by
-    have : ∀ n, IsIso (((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K).f n) :=
+  have : IsIso (((mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K) := by
+    have : ∀ n, IsIso ((((mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K).f n) :=
       fun n ↦ by
         change IsIso (adj.unit.app (K.X n))
         infer_instance
@@ -58,6 +60,7 @@ theorem isIso_mapDerivedCategory_unit
 end CategoryTheory.Adjunction
 
 namespace Stacks.ExtensionByZero
+open scoped _root_.Stacks.ExtensionByZero
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -65,3 +68,4 @@ attribute [local instance] preservesBinaryBiproducts_of_preservesBinaryCoproduct
   preservesBinaryBiproducts_of_preservesBinaryProducts
 
 end Stacks.ExtensionByZero
+end Stacks

@@ -47,24 +47,26 @@ cohomology is the global sections — together with
 * [Stacks Project, Tag 0FD8](https://stacks.math.columbia.edu/tag/0FD8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The `k`-linear map on global sections induced by a morphism of `𝒪_X`-modules.** -/
 def globalSectionsOverFieldMap {F G : X.Modules} (φ : F ⟶ G) :
     globalSectionsOverField k f F ⟶ globalSectionsOverField k f G :=
   (ModuleCat.restrictScalars
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).map
-    ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).map φ)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).map
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).map φ)
 
 /-- The map `globalSectionsOverFieldMap k f φ` sends a global section `x` to `φ.app ⊤ x`. -/
 @[simp] theorem globalSectionsOverFieldMap_apply {F G : X.Modules} (φ : F ⟶ G)
@@ -73,7 +75,7 @@ def globalSectionsOverFieldMap {F G : X.Modules} (φ : F ⟶ G) :
 
 /-- **The global sections of a coherent module on a proper scheme over a field form a
 finite-dimensional vector space.** -/
-instance finiteDimensional_globalSectionsOverField [IsProper f] (F : X.Modules) [F.IsCoherent] :
+instance finiteDimensional_globalSectionsOverField [AlgebraicGeometry.IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     FiniteDimensional k (globalSectionsOverField k f F) :=
   haveI := finiteDimensional_cohomologyOverField_of_isProper k f F 0
   (cohomologyOverFieldZeroIso k f F).toLinearEquiv.finiteDimensional
@@ -117,3 +119,4 @@ theorem le_finrank_ker_globalSectionsOverFieldMap {F G : X.Modules}
 end AlgebraicGeometry
 
 end
+end Stacks

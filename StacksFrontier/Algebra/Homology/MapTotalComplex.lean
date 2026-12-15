@@ -60,9 +60,11 @@ instance resolution.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace HomologicalComplex₂.TotalMap
+open scoped _root_.HomologicalComplex₂
 
 universe v v' u u' i₁ i₂ i₁₂
 
@@ -267,3 +269,4 @@ theorem totalMap_naturality_functor {G' : C ⥤ D} [G'.Additive] (α : G ⟶ G')
   exact (α.naturality (K.ιTotal c₁₂ i₁ i₂ n h)).symm
 
 end HomologicalComplex₂.TotalMap
+end Stacks

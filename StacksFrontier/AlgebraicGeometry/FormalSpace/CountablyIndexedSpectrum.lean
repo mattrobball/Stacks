@@ -99,15 +99,17 @@ says that the `S`-structure of `Spf A` is the one induced from `R`: each structu
 * [Stacks Project, Tag 0AMV](https://stacks.math.columbia.edu/tag/0AMV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presentation of an fppf sheaf `X` over `S` as the formal spectrum of a topological ring:
 a linearly topologized ring, a quotient system making it a ring over `S` in the sense of
@@ -159,7 +161,7 @@ abbrev HasNilpotentIdealChain (X : FppfSheaf B S hS) : Prop :=
       T2Space P.ring ∧
       ∃ I : ℕ → Ideal P.ring, Antitone I ∧ (∀ n, IsOpen (I n : Set P.ring)) ∧
         (nhds (0 : P.ring)).HasBasis (fun _ : ℕ ↦ True) (fun n ↦ (I n : Set P.ring)) ∧
-        (∀ n, ((I n).map (Ideal.Quotient.mk (I (n + 1)))).LocallyNilpotent)
+        (∀ n, (Stacks.Ideal.LocallyNilpotent ((I n).map (Ideal.Quotient.mk (I (n + 1))))))
 
 /-- Condition (5) of **Stacks 0AN1**: `X = Spf A` where `A = lim R/Jₙ` carries the limit
 topology, for a descending chain `R ⊇ J₁ ⊇ J₂ ⊇ ⋯` of ideals of an `S`-algebra `R` whose
@@ -170,9 +172,9 @@ abbrev IsLimitOfNilpotentQuotients (X : FppfSheaf B S hS) : Prop :=
   ∃ P : SpfPresentation B S hS X, ∃ (R : Type u) (inst : CommRing R),
     letI : CommRing R := inst
     ∃ (J : ℕ → Ideal R) (hJ : Antitone J)
-      (g : ∀ n, Spec (.of (R ⧸ J n)) ⟶ S) (π : ∀ n, P.ring →+* R ⧸ J n),
-      (∀ n, ((J n).map (Ideal.Quotient.mk (J (n + 1)))).LocallyNilpotent) ∧
-      (∀ n, Spec.map (CommRingCat.ofHom
+      (g : ∀ n, AlgebraicGeometry.Spec (.of (R ⧸ J n)) ⟶ S) (π : ∀ n, P.ring →+* R ⧸ J n),
+      (∀ n, (Stacks.Ideal.LocallyNilpotent ((J n).map (Ideal.Quotient.mk (J (n + 1)))))) ∧
+      (∀ n, AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.factor (hJ (Nat.le_succ n)))) ≫ g (n + 1) = g n) ∧
       (∀ n, (Ideal.Quotient.factor (hJ (Nat.le_succ n))).comp (π (n + 1)) = π n) ∧
       (∀ x : ∀ n, R ⧸ J n,
@@ -183,7 +185,7 @@ abbrev IsLimitOfNilpotentQuotients (X : FppfSheaf B S hS) : Prop :=
       (∀ K : { I : Ideal P.ring // TopologicalRing.IsWeakIdealOfDefinition I },
         ∃ (n : ℕ) (q : R ⧸ J n →+* P.ring ⧸ K.val),
           Ideal.Quotient.mk K.val = q.comp (π n) ∧
-          Spec.map (CommRingCat.ofHom q) ≫ g n = P.system.overS K)
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom q) ≫ g n = P.system.overS K)
 
 /-! ### Conditions (2), (3) and (4) -/
 
@@ -209,7 +211,7 @@ any prescribed member of the system. -/
 private theorem isTopologicallyNilpotent_of_locallyNilpotent_chain {A : Type*} [CommRing A]
     [TopologicalSpace A] {I : ℕ → Ideal A}
     (hbasis : (nhds (0 : A)).HasBasis (fun _ : ℕ ↦ True) (fun n ↦ (I n : Set A)))
-    (hnil : ∀ n, ((I n).map (Ideal.Quotient.mk (I (n + 1)))).LocallyNilpotent)
+    (hnil : ∀ n, (Stacks.Ideal.LocallyNilpotent ((I n).map (Ideal.Quotient.mk (I (n + 1))))))
     {x : A} (hx : x ∈ I 0) : IsTopologicallyNilpotent x := by
   have hstep (n p : ℕ) (hp : x ^ p ∈ I n) : ∃ q, x ^ q ∈ I (n + 1) := by
     obtain ⟨q, hq⟩ := hnil n (Ideal.Quotient.mk (I (n + 1)) (x ^ p))
@@ -235,7 +237,7 @@ ideal: an element of the first is topologically nilpotent, so some power of it l
 second. -/
 private theorem locallyNilpotent_map_of_isWeakIdealOfDefinition {A : Type*} [CommRing A]
     [TopologicalSpace A] {I J : Ideal A} (hI : TopologicalRing.IsWeakIdealOfDefinition I)
-    (hJ : IsOpen (J : Set A)) : (I.map (Ideal.Quotient.mk J)).LocallyNilpotent := by
+    (hJ : IsOpen (J : Set A)) : (Stacks.Ideal.LocallyNilpotent (I.map (Ideal.Quotient.mk J))) := by
   intro y hy
   obtain ⟨x, hx, rfl⟩ :=
     (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp hy
@@ -447,7 +449,7 @@ and `Kₙ/Kₙ₊₁` is locally nilpotent because an element of `Kₙ` has its 
 `Jₙ/Jₙ₊₁`. Hence every element of `K₀` is topologically nilpotent, so `K₀` is a weak ideal of
 definition; completeness and separatedness come from the limit presentation. -/
 private theorem isWeaklyAdmissible_of_limit [IsLinearTopology A A] (hJ : Antitone J)
-    (hnil : ∀ n, ((J n).map (Ideal.Quotient.mk (J (n + 1)))).LocallyNilpotent)
+    (hnil : ∀ n, (Stacks.Ideal.LocallyNilpotent ((J n).map (Ideal.Quotient.mk (J (n + 1))))))
     (π : ∀ n, A →+* R ⧸ J n)
     (hπ : ∀ n, (Ideal.Quotient.factor (hJ (Nat.le_succ n))).comp (π (n + 1)) = π n)
     (hlim : ∀ x : ∀ n, R ⧸ J n,
@@ -461,8 +463,8 @@ private theorem isWeaklyAdmissible_of_limit [IsLinearTopology A A] (hJ : Antiton
     antitone_nat_of_succ_le fun n a ha ↦ by
       refine RingHom.mem_ker.mpr ?_
       rw [← hπ' n a, RingHom.mem_ker.mp ha, map_zero]
-  have hnilK (n : ℕ) : ((RingHom.ker (π n)).map
-      (Ideal.Quotient.mk (RingHom.ker (π (n + 1))))).LocallyNilpotent := by
+  have hnilK (n : ℕ) : (Stacks.Ideal.LocallyNilpotent ((RingHom.ker (π n)).map
+      (Ideal.Quotient.mk (RingHom.ker (π (n + 1)))))) := by
     intro y hy
     obtain ⟨x, hx, rfl⟩ :=
       (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp hy
@@ -502,7 +504,7 @@ private theorem isThickening_spec_quotient_factor {A : Type u} [CommRing A]
     (hI : TopologicalRing.IsWeakIdealOfDefinition I)
     (hK : TopologicalRing.IsWeakIdealOfDefinition K) :
     Stacks.Thickenings.IsThickening
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKI))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKI))) := by
   have hsurj : Function.Surjective (Ideal.Quotient.factor hKI) :=
     Ideal.Quotient.factor_surjective hKI
   have hnil (x : A ⧸ K) (hx : x ∈ RingHom.ker (Ideal.Quotient.factor hKI)) :
@@ -510,7 +512,7 @@ private theorem isThickening_spec_quotient_factor {A : Type u} [CommRing A]
     locallyNilpotent_map_of_isWeakIdealOfDefinition hI hK.1 x
       (by rwa [← Ideal.Quotient.factor_ker hKI])
   have hspec : Function.Surjective
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKI))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKI))) := by
     intro p
     let _ : p.asIdeal.IsPrime := p.isPrime
     have hkerle : RingHom.ker (Ideal.Quotient.factor hKI) ≤ p.asIdeal := by
@@ -523,7 +525,7 @@ private theorem isThickening_spec_quotient_factor {A : Type u} [CommRing A]
       (p.asIdeal.map (Ideal.Quotient.factor hKI)) = p.asIdeal
     rw [Ideal.comap_map_of_surjective _ hsurj, sup_eq_left]
     exact hkerle
-  exact ⟨IsClosedImmersion.spec_of_surjective _ hsurj, hspec⟩
+  exact ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hsurj, hspec⟩
 
 attribute [local instance] sheaf_hasColimits
 
@@ -542,9 +544,9 @@ private theorem isCountablyIndexed_of_countableWeakPresentation {X : FppfSheaf B
   let e := hmono.functor
   let _ : Functor.Final e := hmono.final_functor_iff.mpr fun K ↦ by
     exact exists_le_of_isWeakIdealOfDefinition hbasis K.property
-  let H := BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let H := BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   refine ⟨e ⋙ P.system.diagram, fun {i j} f ↦ ?_, ?_⟩
-  · change Stacks.Thickenings.IsThickening (Spec.map (CommRingCat.ofHom
+  · change Stacks.Thickenings.IsThickening (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.factor (show I j ≤ I i from hanti (leOfHom f)))))
     exact isThickening_spec_quotient_factor (hanti (leOfHom f)) (hweak i) (hweak j)
   · exact P.iso.map fun hX ↦
@@ -568,7 +570,7 @@ theorem QuotientSystem.hasLargeSite_of_isCountablyGenerated {A : Type u} [CommRi
   obtain ⟨I, hanti, hweak, hbasis⟩ := exists_antitone_weakIdeal_basis hA hc
   -- each quotient by a member of the chain is small, hence so is their supremum
   have hquot (n : ℕ) : Cardinal.mk (A ⧸ I n) < B.cutoff := by
-    have hsite : (Spec (.of (A ⧸ I n))).size < B.cutoff := D.inSite ⟨I n, hweak n⟩
+    have hsite : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (A ⧸ I n)))) < B.cutoff := D.inSite ⟨I n, hweak n⟩
     rw [Scheme.size_Spec] at hsite
     exact (le_max_right _ _).trans_lt hsite
   have hsup : (⨆ n : ULift.{u} ℕ, Cardinal.mk (A ⧸ I n.down)) < B.cutoff :=
@@ -674,3 +676,4 @@ theorem isCountablyIndexedAffine_tfae (X : FppfSheaf B S hS) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

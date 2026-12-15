@@ -74,11 +74,11 @@ exactly properness of `X`, perfectness of `E` and boundedness with coherent coho
 theorem finite_setOf_not_subsingleton_ext_of_isPerfect_general
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K) :
-    {n : ℤ | ¬ Subsingleton (DerivedCategory.Ext E K n)}.Finite := by
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K) :
+    {n : ℤ | ¬ Subsingleton (CategoryTheory.DerivedCategory.Ext E K n)}.Finite := by
   have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
   have : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
-  have : IsNoetherian X.left := isNoetherian_of_isProper_over_field X
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_isProper_over_field X
   obtain ⟨c, hc⟩ := hK.1.1
   obtain ⟨d, hd⟩ := hK.1.2
   have hKqc : ∀ i : ℤ,
@@ -103,14 +103,14 @@ This form is stated for any model `RΓ` of the derived global sections functor; 
 theorem cardinalSum_rank_ext_lt_aleph0_general
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K) :
-    Cardinal.sum (fun n : ℤ => Module.rank k (DerivedCategory.Ext E K n)) <
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K) :
+    Cardinal.sum (fun n : ℤ => Module.rank k (CategoryTheory.DerivedCategory.Ext E K n)) <
       Cardinal.aleph0 := by
-  have : IsNoetherian X.left := isNoetherian_of_isProper_over_field X
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_isProper_over_field X
   have hEb : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) E :=
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) E :=
     PerfectCohomology.isBoundedCoherent_of_isPerfect X.left E hE
-  have hExtFinite : ∀ n : ℤ, Module.Finite k (DerivedCategory.Ext E K n) := fun n =>
+  have hExtFinite : ∀ n : ℤ, Module.Finite k (CategoryTheory.DerivedCategory.Ext E K n) := fun n =>
     moduleFinite_ext_of_proper X E K ⟨hEb.1.2, hEb.2⟩ ⟨hK.1.1, hK.2⟩ n
   exact lt_aleph0_cardinalSum
     ((finite_setOf_not_subsingleton_ext_of_isPerfect_general X RΓ α E K hE hK).subset
@@ -137,8 +137,8 @@ theorem cardinalSum_rank_ext_lt_aleph0_of_isProper {k : Type u} [Field k]
     (X : Over (Spec (.of k))) [IsProper X.hom] (E K : DerivedCategory X.left.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K) :
-    Cardinal.sum (fun n : ℤ => Module.rank k (DerivedCategory.Ext E K n)) <
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K) :
+    Cardinal.sum (fun n : ℤ => Module.rank k (CategoryTheory.DerivedCategory.Ext E K n)) <
       Cardinal.aleph0 := by
   let F := (sectionsFunctor X.left ⊤).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh

@@ -29,17 +29,19 @@ change of an adjoint of `ψ` into a morphism of attached modules.
 * [Stacks Project, Tag 085L](https://stacks.math.columbia.edu/tag/085L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space.C1359Bridge
+open scoped _root_.AlgebraicGeometry
 
 open RelativeProjPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Abstract
 
@@ -133,7 +135,7 @@ variable {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   (d : RelativeProjPoints B S hS π) (Px : Presentation B S hS X.obj X.property)
   (hP : IsAlgebraicSpace B S hS P)
   (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-  (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+  (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
 
 /-- **The chart identification of `π^*𝒜_n` through the square comparison.**  The chart
 identification `c^*(π^*𝒜_n) ≅ (π_U^*(u^*𝒜)_n)^a` is the comparison `c^*π^* ≅ π_U^*u^*` of the
@@ -163,3 +165,4 @@ theorem chartPullbackIso_eq_squareComparison (n : ℤ) :
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

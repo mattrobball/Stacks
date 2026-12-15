@@ -96,13 +96,13 @@ namespace AlgebraicGeometry.IdealSheafData
 
 /-- The kernel of the stalk map of the closed immersion of the subscheme cut out by an ideal
 sheaf is the stalk of that ideal sheaf. -/
-theorem ker_stalkMap_subschemeι_eq_stalk {X : Scheme.{u}} (I : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι_eq_stalk {X : Scheme.{u}} (I : X.IdealSheafData)
     (ξ : I.subscheme) :
-    RingHom.ker (I.subschemeι.stalkMap ξ).hom = stalk I (I.subschemeι.base ξ) := by
+    RingHom.ker (I.subschemeι.stalkMap ξ).hom = Stacks.AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base ξ) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hξU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (I.subschemeι.base ξ)) isOpen_univ
-  rw [← stalk_ker_eq_of_affine_target I.subschemeι ξ U hU hξU, I.ker_subschemeι]
+  rw [← Stacks.AlgebraicGeometry.stalk_ker_eq_of_affine_target I.subschemeι ξ U hU hξU, I.ker_subschemeι]
 
 end AlgebraicGeometry.IdealSheafData
 
@@ -139,7 +139,7 @@ theorem range_subschemeι_integralComponentAt_genericPoint {X : Scheme.{u}}
 /-- **Stacks 02R8.** Along a flat morphism to an integral scheme every reduced irreducible
 component of the source dominates the target: the image of an irreducible component of the
 source of a flat morphism is dense. -/
-theorem isDominant_subschemeι_integralComponentAt_comp {X Y : Scheme.{u}} [IsIntegral Y]
+theorem isDominant_subschemeι_integralComponentAt_comp {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     (f : X ⟶ Y) [Flat f] (W : irreducibleComponents X) :
     IsDominant ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ f) := by
   rw [isDominant_iff, denseRange_iff_closure_range]
@@ -157,7 +157,7 @@ theorem isDominant_subschemeι_integralComponentAt_comp {X Y : Scheme.{u}} [IsIn
 residue-field extension there has transcendence degree `r`. -/
 theorem relativeDimension_genericPoint_irreducibleComponent (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
-    [LocallyOfFiniteType sY] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
+    [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
     (hbase : f ≫ sY = sX) (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) {k : ℤ}
     (hY : schemeDeltaDimension C sY = (k : EInt)) (W : irreducibleComponents X) :
     relativeDimension C.dimensionFunction sX W.property.1.genericPoint = k + (r : ℤ) := by
@@ -176,7 +176,7 @@ theorem relativeDimension_genericPoint_irreducibleComponent (C : ChowSituation.{
 `k`, every reduced irreducible component of the source has delta-dimension `k + r`. -/
 theorem schemeDeltaDimension_integralComponentAt_comp (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
-    [LocallyOfFiniteType sY] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
+    [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
     (hbase : f ≫ sY = sX) (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) {k : ℤ}
     (hY : schemeDeltaDimension C sY = (k : EInt)) (W : irreducibleComponents X) :
     schemeDeltaDimension C ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ sX) =
@@ -193,7 +193,7 @@ private theorem one_le_coheight_of_lt_of_isMax {α : Type*} [Preorder α] {a b :
   simpa [hb.coheight_eq_zero] using coheight_add_one_le hlt
 
 /-- The generic point of an integral scheme is a maximal point. -/
-private theorem isMax_genericPoint_of_isIntegral {T : Scheme.{u}} [IsIntegral T] :
+private theorem isMax_genericPoint_of_isIntegral {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] :
     IsMax (genericPoint T) := fun w _ ↦ genericPoint_specializes w
 
 /-- If `y` is a nontrivial generalization of `x` in a scheme, then `x < y`. -/
@@ -203,7 +203,7 @@ private theorem lt_of_specializes_of_ne {T : Scheme.{u}} {x y : T} (h : y ⤳ x)
     fun hback ↦ hne (Specializes.antisymm h (Scheme.le_iff_specializes.mp hback)).eq⟩
 
 /-- A point of an integral scheme other than the generic point has coheight at least one. -/
-private theorem one_le_coheight_of_ne_genericPoint {T : Scheme.{u}} [IsIntegral T] {z : T}
+private theorem one_le_coheight_of_ne_genericPoint {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] {z : T}
     (hz : z ≠ genericPoint T) : 1 ≤ coheight z :=
   one_le_coheight_of_lt_of_isMax
     (lt_of_specializes_of_ne (genericPoint_specializes z) hz.symm) isMax_genericPoint_of_isIntegral
@@ -296,7 +296,7 @@ all maximal and which does not lie over the generic point of the target has imag
 one: a generalization of its image lifts to a generalization of the point, which is then the
 generic point of an irreducible component and so lies over the generic point of the target. -/
 @[ega "IV 21.10.7" "special case"]
-theorem coheight_map_eq_one_of_flat {X Y : Scheme.{u}} [IsIntegral Y] (f : X ⟶ Y) [Flat f]
+theorem coheight_map_eq_one_of_flat {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [Flat f]
     {x : X} (hxmax : ∀ z : X, z ⤳ x → z ≠ x → IsMax z)
     (hy : f.base x ≠ genericPoint Y) : coheight (f.base x) = 1 := by
   refine le_antisymm (coheight_le_coe_iff.mpr fun y' hylt ↦ ?_) ?_
@@ -341,9 +341,9 @@ theorem toNat_residueTrdeg_le_of_relativeDimension {X Y : Scheme.{u}} (f : X ⟶
     change LocallyOfFiniteType (pullback.snd f (Y.fromSpecResidueField (f.base x)))
     infer_instance
   have hfibre := hf (f.base x) ⟨f.asFiber x⟩
-  have hAt := @topologicalKrullDimAt_eq_of_equidimensional _ _ (f.fiber (f.base x))
+  have hAt := @AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional _ _ (f.fiber (f.base x))
     (f.fiberToSpecResidueField (f.base x)) hq r hfibre.1 hfibre.2 (f.asFiber x)
-  have hfx := topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
+  have hfx := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
   change topologicalKrullDimAt (f.fiber (f.base x)) (f.asFiber x) =
     ringKrullDim ((f.fiber (f.base x)).presheaf.stalk (f.asFiber x)) +
       (Cardinal.toENat (residueTrdeg f x) : WithBot ℕ∞) at hfx
@@ -450,7 +450,7 @@ theorem ideal_integralComponentAt {X : Scheme.{u}} (x : X) (U : X.affineOpens)
 ideal of the local ring at `x`: on an affine open the ideal is the prime of `x`, and the local
 ring is the localization there. -/
 theorem idealSheafStalk_integralComponentAt_self {X : Scheme.{u}} (x : X) :
-    IdealSheafData.stalk (integralComponentAt x) x =
+    AlgebraicGeometry.IdealSheafData.stalk (integralComponentAt x) x =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -471,10 +471,10 @@ theorem componentMultiplicity_comap_eq_length_quotient {X Y : Scheme.{u}} (f : X
       ((Module.length (X.presheaf.stalk ((I.comap f).subschemeι.base ξ.val))
         (X.presheaf.stalk ((I.comap f).subschemeι.base ξ.val) ⧸
           Ideal.map (f.stalkMap ((I.comap f).subschemeι.base ξ.val)).hom
-            (IdealSheafData.stalk I
+            (AlgebraicGeometry.IdealSheafData.stalk I
               (f.base ((I.comap f).subschemeι.base ξ.val))))).toNat : ℤ) := by
   rw [componentMultiplicity_eq_length_quotient_ker,
-    IdealSheafData.ker_stalkMap_subschemeι_eq_stalk, IdealSheafData.stalk_comap]
+    AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι_eq_stalk, AlgebraicGeometry.IdealSheafData.stalk_comap]
 
 /-- **Stacks 02RB.** At a point `x` of relative dimension `j` which is the image of a generic
 point of the scheme-theoretic inverse image of the reduced closure of `f x`, the flat pullback
@@ -510,28 +510,28 @@ namespace AlgebraicGeometry
 /-- For a flat local homomorphism `A → B` of local rings, the colength of a principal ideal
 generated by an element of `A` is the colength of that element in `A` times the colength of the
 extended maximal ideal: the quotient `B ⧸ aB` is the base change of `A ⧸ aA`. -/
-theorem length_quotient_span_algebraMap {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
+theorem _root_.Stacks.AlgebraicGeometry.length_quotient_span_algebraMap {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [IsLocalRing A] [IsLocalRing B] [IsLocalHom (algebraMap A B)] [Module.Flat A B] (a : A) :
     Module.length B (B ⧸ Ideal.span {algebraMap A B a}) =
       Module.length A (A ⧸ Ideal.span {a}) *
-        Module.length B (B ⧸ extendedMaximalIdeal A B) := by
+        Module.length B (B ⧸ Stacks.extendedMaximalIdeal A B) := by
   have hmap : Ideal.map (algebraMap A B) (Ideal.span {a}) =
       Ideal.span {algebraMap A B a} := by
     rw [Ideal.map_span, Set.image_singleton]
   rw [← hmap, (Algebra.TensorProduct.quotIdealMapEquivTensorQuot B
     (Ideal.span {a})).toLinearEquiv.length_eq]
-  exact (length_baseChange_eq_length_mul_length_quotient A B (A ⧸ Ideal.span {a})).symm
+  exact (Stacks.length_baseChange_eq_length_mul_length_quotient A B (A ⧸ Ideal.span {a})).symm
 
 /-- **Stacks 02QG, in the flat form.** For a flat local homomorphism `A → B` of Noetherian local
 rings with `B` one-dimensional, and a nonzerodivisor coming from `A`, the colength of that
 element in `A` times the colength of the extended maximal ideal is the sum over the minimal
 primes `p` of `B` of the length of `B_p` times the colength of `(a, p)`. -/
-theorem length_quotient_extendedMaximalIdeal_mul_eq_finsum_minimalPrimes
+theorem _root_.Stacks.AlgebraicGeometry.length_quotient_extendedMaximalIdeal_mul_eq_finsum_minimalPrimes
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [IsLocalRing A] [IsLocalRing B]
     [IsLocalHom (algebraMap A B)] [Module.Flat A B] [IsNoetherianRing B]
     (hdim : ringKrullDim B = 1) (a : A) (hreg : IsSMulRegular B (algebraMap A B a)) :
     ((Module.length A (A ⧸ Ideal.span {a})).toNat : ℤ) *
-        ((Module.length B (B ⧸ extendedMaximalIdeal A B)).toNat : ℤ) =
+        ((Module.length B (B ⧸ Stacks.extendedMaximalIdeal A B)).toNat : ℤ) =
       ∑ᶠ p : {p : PrimeSpectrum B // p.asIdeal ∈ minimalPrimes B},
         ((Module.length (Localization.AtPrime p.val.asIdeal)
             (Localization.AtPrime p.val.asIdeal)).toNat : ℤ) *
@@ -543,22 +543,22 @@ theorem length_quotient_extendedMaximalIdeal_mul_eq_finsum_minimalPrimes
     exact hreg (by simpa [smul_eq_mul, mul_comm] using hzero)
   have hfinite : Module.length B (B ⧸ Ideal.span {algebraMap A B a}) ≠ ⊤ :=
     Module.length_ne_top_iff.mpr (isFiniteLength_quotient_span_singleton B hnonzero)
-  rw [← natCast_length_quotient_span_eq_sum_minimalPrimes (algebraMap A B a) hreg hdim hfinite,
-    length_quotient_span_algebraMap a, ENat.toNat_mul, Nat.cast_mul]
+  rw [← Stacks.AlgebraicGeometry.natCast_length_quotient_span_eq_sum_minimalPrimes (algebraMap A B a) hreg hdim hfinite,
+    Stacks.AlgebraicGeometry.length_quotient_span_algebraMap a, ENat.toNat_mul, Nat.cast_mul]
 
 /-- The colength of a principal ideal together with the kernel of a surjection is the colength
 of the image of the generator downstairs: the preimage of the ideal generated by the image is
 the ideal generated by the element together with the kernel. -/
-theorem length_quotient_span_sup_ker {B C : Type*} [CommRing B] [CommRing C] (ψ : B →+* C)
+theorem _root_.Stacks.AlgebraicGeometry.length_quotient_span_sup_ker {B C : Type*} [CommRing B] [CommRing C] (ψ : B →+* C)
     (hψ : Function.Surjective ψ) (a : B) :
     Module.length B (B ⧸ (Ideal.span {a} ⊔ RingHom.ker ψ)) =
       Module.length C (C ⧸ Ideal.span {ψ a}) := by
-  let J : Ideal C := Ideal.span {ψ a}
+  let J : _root_.Ideal C := Ideal.span {ψ a}
   let φ : B →+* C ⧸ J := (Ideal.Quotient.mk J).comp ψ
   have hφ : Function.Surjective φ := Ideal.Quotient.mk_surjective.comp hψ
   have hkerφ : RingHom.ker φ = Ideal.span {a} ⊔ RingHom.ker ψ := by
     rw [← RingHom.comap_ker, Ideal.mk_ker,
-      show (J : Ideal C) = Ideal.map ψ (Ideal.span {a}) by
+      show (J : _root_.Ideal C) = Ideal.map ψ (Ideal.span {a}) by
         rw [Ideal.map_span, Set.image_singleton],
       Ideal.comap_map_of_surjective ψ hψ, ← RingHom.ker_eq_comap_bot]
   let _ : Algebra B C := ψ.toAlgebra
@@ -572,7 +572,7 @@ theorem length_quotient_span_sup_ker {B C : Type*} [CommRing B] [CommRing C] (ψ
 
 /-- A nonzero element of the local ring at the generic point of an integral scheme is a unit:
 that local ring is the function field. -/
-theorem isUnit_of_ne_zero_of_eq_genericPoint {Y : Scheme.{u}} [IsIntegral Y] {y : Y}
+theorem _root_.Stacks.AlgebraicGeometry.isUnit_of_ne_zero_of_eq_genericPoint {Y : Scheme.{u}} [IsIntegral Y] {y : Y}
     (hy : y = genericPoint Y) {a : Y.presheaf.stalk y} (ha : a ≠ 0) : IsUnit a := by
   subst hy
   exact isUnit_iff_ne_zero.mpr ha
@@ -585,7 +585,7 @@ namespace Stacks.Chow
 
 /-- The order of vanishing of a quotient of two elements of the local ring at a point of
 codimension one is the difference of their colengths there. -/
-theorem ord_div_algebraMap_eq_length_sub {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem ord_div_algebraMap_eq_length_sub {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {x : X} (hx : coheight x = 1) {a b : X.presheaf.stalk x} (ha : a ≠ 0) (hb : b ≠ 0) :
     X.ord (algebraMap (X.presheaf.stalk x) X.functionField a /
         algebraMap (X.presheaf.stalk x) X.functionField b) x =
@@ -619,7 +619,7 @@ theorem ord_div_algebraMap_eq_length_sub {X : Scheme.{u}} [IsIntegral X] [IsLoca
 
 /-- Every nonzero rational function on an integral scheme is a quotient of two nonzero elements
 of the local ring at any given point. -/
-theorem exists_div_algebraMap_stalk_eq {Y : Scheme.{u}} [IsIntegral Y] (y : Y)
+theorem exists_div_algebraMap_stalk_eq {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (y : Y)
     {g : Y.functionField} (hg : g ≠ 0) :
     ∃ a b : Y.presheaf.stalk y, a ≠ 0 ∧ b ≠ 0 ∧
       algebraMap (Y.presheaf.stalk y) Y.functionField a /
@@ -632,13 +632,13 @@ theorem exists_div_algebraMap_stalk_eq {Y : Scheme.{u}} [IsIntegral Y] (y : Y)
 
 /-- **Stacks 02JU.** The function-field map of a dominant morphism of integral schemes is
 compatible with the stalk maps: a germ at a point is carried to the germ of its image. -/
-theorem algebraMap_functionField_stalkMap {T Y : Scheme.{u}} [IsIntegral T] [IsIntegral Y]
+theorem algebraMap_functionField_stalkMap {T Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral Y]
     (h : T ⟶ Y) [IsDominant h] (z : T) (v : Y.presheaf.stalk (h.base z)) :
     algebraMap (T.presheaf.stalk z) T.functionField ((h.stalkMap z).hom v) =
-      dominantFunctionFieldMap h
+      AlgebraicGeometry.dominantFunctionFieldMap h
         (algebraMap (Y.presheaf.stalk (h.base z)) Y.functionField v) := by
   have hgen : h.base (genericPoint T) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral h).out 1 2).mp (inferInstance : IsDominant h)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral h).out 1 2).mp (inferInstance : IsDominant h)
   have hsp : genericPoint T ⤳ z := genericPoint_specializes z
   have hspY : h.base (genericPoint T) ⤳ h.base z := h.base.hom.map_specializes hsp
   have hcongr : Y.presheaf.stalkSpecializes (genericPoint_specializes (h.base z)) ≫
@@ -651,19 +651,19 @@ theorem algebraMap_functionField_stalkMap {T Y : Scheme.{u}} [IsIntegral T] [IsI
       Y.presheaf.stalkSpecializes (genericPoint_specializes (h.base z)) ≫
         eqToHom (congrArg Y.presheaf.stalk hgen.symm) ≫ h.stalkMap (genericPoint T) := by
     rw [← hnat, ← Category.assoc, hcongr]
-  have hfield : dominantFunctionFieldMap h =
+  have hfield : AlgebraicGeometry.dominantFunctionFieldMap h =
       (eqToHom (congrArg Y.presheaf.stalk hgen.symm) ≫ h.stalkMap (genericPoint T)).hom := by
-    rw [dominantFunctionFieldMap, stalkMap_eqToHom_eq_cast h (genericPoint T) _ hgen]
+    rw [AlgebraicGeometry.dominantFunctionFieldMap, stalkMap_eqToHom_eq_cast h (genericPoint T) _ hgen]
   rw [hfield]
   exact congrArg (fun m : Y.presheaf.stalk (h.base z) ⟶ T.functionField ↦ m.hom v) hmor
 
 /-- The order of vanishing upstairs of the pullback of a quotient of two elements of the local
 ring downstairs is the difference of the colengths of their images in the local ring
 upstairs. -/
-theorem ord_dominantFunctionFieldMap_eq_length_sub {T Y : Scheme.{u}} [IsIntegral T]
-    [IsIntegral Y] [IsLocallyNoetherian T] (h : T ⟶ Y) [IsDominant h] {z : T}
+theorem ord_dominantFunctionFieldMap_eq_length_sub {T Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral T]
+    [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian T] (h : T ⟶ Y) [IsDominant h] {z : T}
     (hz : coheight z = 1) {a b : Y.presheaf.stalk (h.base z)} (ha : a ≠ 0) (hb : b ≠ 0) :
-    T.ord (dominantFunctionFieldMap h
+    T.ord (AlgebraicGeometry.dominantFunctionFieldMap h
         (algebraMap (Y.presheaf.stalk (h.base z)) Y.functionField a /
           algebraMap (Y.presheaf.stalk (h.base z)) Y.functionField b)) z =
       ((Module.length (T.presheaf.stalk z)
@@ -671,7 +671,7 @@ theorem ord_dominantFunctionFieldMap_eq_length_sub {T Y : Scheme.{u}} [IsIntegra
         ((Module.length (T.presheaf.stalk z)
           (T.presheaf.stalk z ⧸ Ideal.span {(h.stalkMap z).hom b})).toNat : ℤ) := by
   have hinjAll : ∀ w : T, Function.Injective (h.stalkMap w) :=
-    ((tfae_isDominant_of_isIntegral h).out 1 6).mp (inferInstance : IsDominant h)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral h).out 1 6).mp (inferInstance : IsDominant h)
   have hne (v : Y.presheaf.stalk (h.base z)) (hv : v ≠ 0) : (h.stalkMap z).hom v ≠ 0 :=
     fun hzero ↦ hv (hinjAll z (by simpa using hzero))
   rw [map_div₀, ← algebraMap_functionField_stalkMap h z a,
@@ -681,18 +681,18 @@ theorem ord_dominantFunctionFieldMap_eq_length_sub {T Y : Scheme.{u}} [IsIntegra
 /-- Over the generic point of the target a pulled-back rational function has order of vanishing
 zero: it is a quotient of units of the local ring there, whose images are units upstairs. -/
 theorem ord_dominantFunctionFieldMap_eq_zero_of_map_eq_genericPoint {T Y : Scheme.{u}}
-    [IsIntegral T] [IsIntegral Y] [IsLocallyNoetherian T] (h : T ⟶ Y) [IsDominant h] {z : T}
+    [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian T] (h : T ⟶ Y) [IsDominant h] {z : T}
     (hz : coheight z = 1) (hgen : h.base z = genericPoint Y) {g : Y.functionField}
-    (hg : g ≠ 0) : T.ord (dominantFunctionFieldMap h g) z = 0 := by
+    (hg : g ≠ 0) : T.ord (AlgebraicGeometry.dominantFunctionFieldMap h g) z = 0 := by
   obtain ⟨a, b, ha, hb, hrep⟩ := exists_div_algebraMap_stalk_eq (h.base z) hg
   have hunit (v : Y.presheaf.stalk (h.base z)) (hv : v ≠ 0) :
       Module.length (T.presheaf.stalk z)
         (T.presheaf.stalk z ⧸ Ideal.span {(h.stalkMap z).hom v}) = 0 := by
     have htop : Ideal.span {(h.stalkMap z).hom v} = ⊤ :=
       Ideal.span_singleton_eq_top.mpr
-        ((isUnit_of_ne_zero_of_eq_genericPoint hgen hv).map (h.stalkMap z).hom)
+        ((AlgebraicGeometry.isUnit_of_ne_zero_of_eq_genericPoint hgen hv).map (h.stalkMap z).hom)
     rw [htop]
-    have _ : Subsingleton (T.presheaf.stalk z ⧸ (⊤ : Ideal (T.presheaf.stalk z))) :=
+    have _ : Subsingleton (T.presheaf.stalk z ⧸ (⊤ : _root_.Ideal (T.presheaf.stalk z))) :=
       Ideal.Quotient.subsingleton_iff.mpr rfl
     exact Module.length_eq_zero
   rw [← hrep, ord_dominantFunctionFieldMap_eq_length_sub h hz ha hb, hunit a ha, hunit b hb]
@@ -702,7 +702,7 @@ theorem ord_dominantFunctionFieldMap_eq_zero_of_map_eq_genericPoint {T Y : Schem
 codimension one has codimension one: a closed immersion is a strictly monotone injection for
 specialization, and the generic point is the unique maximal point. -/
 theorem coheight_eq_one_of_isClosedImmersion {X T : Scheme.{u}} (i : T ⟶ X)
-    [IsClosedImmersion i] [IsIntegral T] {z : T} (hx : coheight (i.base z) = 1)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral T] {z : T} (hx : coheight (i.base z) = 1)
     (hz : z ≠ genericPoint T) : coheight z = 1 := by
   have hmono : StrictMono (fun w : T ↦ i.base w) := by
     intro first second hlt
@@ -723,7 +723,7 @@ difference of the colengths, in the local ring of `X` at `x`, of the numerator a
 denominator together with the stalk of the ideal sheaf of `I`. -/
 theorem properPushforward_principalDivisorCycle_apply_eq_length_sub (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (I : X.IdealSheafData)
-    (hI : IsIntegral I.subscheme) (f : X ⟶ Y) [IsIntegral Y]
+    (hI : AlgebraicGeometry.IsIntegral I.subscheme) (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y]
     (hdom : IsDominant (I.subschemeι ≫ f)) {n : ℤ}
     (hn : schemeDeltaDimension C (I.subschemeι ≫ sX) = (n : EInt)) {g : Y.functionField}
     {x : X} (hxI : x ∈ Set.range I.subschemeι.base) (hcoh : coheight x = 1)
@@ -735,13 +735,13 @@ theorem properPushforward_principalDivisorCycle_apply_eq_length_sub (C : ChowSit
     letI := hdom
     (properPushforward C (I.subschemeι ≫ sX) sX I.subschemeι rfl (n - 1)
         (principalDivisorCycle C (I.subschemeι ≫ sX) hn
-          (dominantFunctionFieldMap (I.subschemeι ≫ f) g))).val x =
+          (AlgebraicGeometry.dominantFunctionFieldMap (I.subschemeι ≫ f) g))).val x =
       ((Module.length (X.presheaf.stalk x)
           (X.presheaf.stalk x ⧸
-            (Ideal.span {(f.stalkMap x).hom a} ⊔ IdealSheafData.stalk I x))).toNat : ℤ) -
+            (Ideal.span {(f.stalkMap x).hom a} ⊔ AlgebraicGeometry.IdealSheafData.stalk I x))).toNat : ℤ) -
         ((Module.length (X.presheaf.stalk x)
           (X.presheaf.stalk x ⧸
-            (Ideal.span {(f.stalkMap x).hom b} ⊔ IdealSheafData.stalk I x))).toNat : ℤ) := by
+            (Ideal.span {(f.stalkMap x).hom b} ⊔ AlgebraicGeometry.IdealSheafData.stalk I x))).toNat : ℤ) := by
   let := hI
   let := hdom
   let : IsLocallyNoetherian I.subscheme :=
@@ -760,12 +760,12 @@ theorem properPushforward_principalDivisorCycle_apply_eq_length_sub (C : ChowSit
       Module.length (X.presheaf.stalk (I.subschemeι.base z))
           (X.presheaf.stalk (I.subschemeι.base z) ⧸
             (Ideal.span {(f.stalkMap (I.subschemeι.base z)).hom v} ⊔
-              IdealSheafData.stalk I (I.subschemeι.base z))) =
+              AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z))) =
         Module.length (I.subscheme.presheaf.stalk z)
           (I.subscheme.presheaf.stalk z ⧸
             Ideal.span {((I.subschemeι ≫ f).stalkMap z).hom v}) := by
-    rw [← IdealSheafData.ker_stalkMap_subschemeι_eq_stalk I z,
-      length_quotient_span_sup_ker (I.subschemeι.stalkMap z).hom
+    rw [← AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι_eq_stalk I z,
+      AlgebraicGeometry.length_quotient_span_sup_ker (I.subschemeι.stalkMap z).hom
         (I.subschemeι.stalkMap_surjective z), hcomp v]
   rw [properPushforward_apply_image_of_isClosedImmersion, principalDivisorCycle_apply,
     ← hrep, htransfer a, htransfer b]
@@ -800,7 +800,7 @@ theorem finsum_eq_finsum_of_equiv_subtype {α β M : Type*} [AddCommMonoid M] {p
 section ComponentFormula
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
+  (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
   [Flat f] (hbase : f ≫ sY = sX) (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) {k : ℤ}
   (hY : schemeDeltaDimension C sY = (k : EInt))
 
@@ -809,16 +809,16 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfF
 theorem properPushforward_principalDivisorCycle_integralComponentAt_apply_eq_zero
     {g : Y.functionField} (hg : g ≠ 0) (x : X) (hy : f.base x = genericPoint Y)
     (W : irreducibleComponents X) :
-    letI : IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
+    letI : AlgebraicGeometry.IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
       isIntegral_integralComponentAt _
     letI := isDominant_subschemeι_integralComponentAt_comp f W
     (properPushforward C ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ sX) sX
       (integralComponentAt W.property.1.genericPoint).subschemeι rfl (k + (r : ℤ) - 1)
       (principalDivisorCycle C _
         (schemeDeltaDimension_integralComponentAt_comp C sX sY f hbase r hf hY W)
-        (dominantFunctionFieldMap
+        (AlgebraicGeometry.dominantFunctionFieldMap
           ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ f) g))).val x = 0 := by
-  let : IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
+  let : AlgebraicGeometry.IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
     isIntegral_integralComponentAt _
   let := isDominant_subschemeι_integralComponentAt_comp f W
   let : IsLocallyNoetherian (integralComponentAt W.property.1.genericPoint).subscheme :=
@@ -893,9 +893,9 @@ theorem flatPullback_principalDivisorCycle_apply_eq_finsum_minimalPrimes {g : Y.
       fun p _ q _ h ↦ PrimeSpectrum.ext h).to_subtype
   rw [flatPullback_apply, principalDivisorCycle_apply, hweight, ← hrep,
     ord_div_algebraMap_eq_length_sub hycoh ha hb, sub_mul,
-    length_quotient_extendedMaximalIdeal_mul_eq_finsum_minimalPrimes hBdim a
+    AlgebraicGeometry.length_quotient_extendedMaximalIdeal_mul_eq_finsum_minimalPrimes hBdim a
       (isSMulRegular_algebraMap_of_ne_zero ha),
-    length_quotient_extendedMaximalIdeal_mul_eq_finsum_minimalPrimes hBdim b
+    AlgebraicGeometry.length_quotient_extendedMaximalIdeal_mul_eq_finsum_minimalPrimes hBdim b
       (isSMulRegular_algebraMap_of_ne_zero hb)]
   exact (finsum_sub_distrib (Set.toFinite _) (Set.toFinite _)).symm
 
@@ -910,7 +910,7 @@ theorem cycleAssociatedToClosedSubscheme_mul_properPushforward_apply_eq_length_s
       algebraMap (Y.presheaf.stalk (f.base x)) Y.functionField b = g)
     (W : {W : irreducibleComponents X // x ∈ (W : Set X)}) :
     (cycleAssociatedToClosedSubscheme C sX (𝟙 X) (k + (r : ℤ))).val W.val.property.1.genericPoint *
-        (letI : IsIntegral (integralComponentAt W.val.property.1.genericPoint).subscheme :=
+        (letI : AlgebraicGeometry.IsIntegral (integralComponentAt W.val.property.1.genericPoint).subscheme :=
            isIntegral_integralComponentAt _
          letI := isDominant_subschemeι_integralComponentAt_comp f W.val
          (properPushforward C
@@ -918,33 +918,33 @@ theorem cycleAssociatedToClosedSubscheme_mul_properPushforward_apply_eq_length_s
            (integralComponentAt W.val.property.1.genericPoint).subschemeι rfl (k + (r : ℤ) - 1)
            (principalDivisorCycle C _
              (schemeDeltaDimension_integralComponentAt_comp C sX sY f hbase r hf hY W.val)
-             (dominantFunctionFieldMap
+             (AlgebraicGeometry.dominantFunctionFieldMap
                ((integralComponentAt W.val.property.1.genericPoint).subschemeι ≫ f) g))).val x) =
       ((Module.length
-          (Localization.AtPrime (irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal)
-          (Localization.AtPrime (irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal)).toNat :
+          (Localization.AtPrime (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal)
+          (Localization.AtPrime (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal)).toNat :
             ℤ) *
         ((Module.length (X.presheaf.stalk x) (X.presheaf.stalk x ⧸
           (Ideal.span {(f.stalkMap x).hom a} ⊔
-            (irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal))).toNat : ℤ) -
+            (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal))).toNat : ℤ) -
       ((Module.length
-          (Localization.AtPrime (irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal)
-          (Localization.AtPrime (irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal)).toNat :
+          (Localization.AtPrime (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal)
+          (Localization.AtPrime (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal)).toNat :
             ℤ) *
         ((Module.length (X.presheaf.stalk x) (X.presheaf.stalk x ⧸
           (Ideal.span {(f.stalkMap x).hom b} ⊔
-            (irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal))).toNat : ℤ) := by
+            (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x W).val.asIdeal))).toNat : ℤ) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have hgen := relativeDimension_genericPoint_irreducibleComponent C sX sY f hbase r hf hY
   have hcoh : coheight x = 1 :=
     coheight_eq_one_of_relativeDimension_eq_sub_one C sX hgen (n := k + (r : ℤ)) (by omega)
-  let : IsIntegral (integralComponentAt W.val.property.1.genericPoint).subscheme :=
+  let : AlgebraicGeometry.IsIntegral (integralComponentAt W.val.property.1.genericPoint).subscheme :=
     isIntegral_integralComponentAt _
   let := isDominant_subschemeι_integralComponentAt_comp f W.val
   set p : PrimeSpectrum (X.presheaf.stalk x) :=
-    (irreducibleComponentsEquivMinimalPrimes x W).val with hpdef
+    (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x W).val with hpdef
   have hp : X.fromSpecStalk x p = (genericPoints.ofComponent W.val : X) :=
-    fromSpecStalk_irreducibleComponentsEquivMinimalPrimes x W
+    AlgebraicGeometry.fromSpecStalk_irreducibleComponentsEquivMinimalPrimes x W
   have hWdim : deltaDimension C sX
       ⟨W.val.val, W.val.property.1,
           isClosed_of_mem_irreducibleComponents W.val.val W.val.property⟩ =
@@ -969,11 +969,11 @@ theorem cycleAssociatedToClosedSubscheme_mul_properPushforward_apply_eq_length_s
     intro heq
     rw [heq, hgen W.val] at hx
     omega
-  have hstalk : IdealSheafData.stalk (integralComponentAt W.val.property.1.genericPoint) x =
+  have hstalk : AlgebraicGeometry.IdealSheafData.stalk (integralComponentAt W.val.property.1.genericPoint) x =
       p.asIdeal := by
     rw [integralComponentAt_genericPoint_eq_vanishingIdeal W.val]
-    exact stalk_vanishingIdeal_eq_of_mem_minimalPrimes x W.val W.property p
-      (irreducibleComponentsEquivMinimalPrimes x W).property
+    exact AlgebraicGeometry.stalk_vanishingIdeal_eq_of_mem_minimalPrimes x W.val W.property p
+      (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x W).property
       (hp ▸ (genericPoints.isGenericPoint_ofComponent W.val).mem)
   have hpush := properPushforward_principalDivisorCycle_apply_eq_length_sub C sX
     (integralComponentAt W.val.property.1.genericPoint) (isIntegral_integralComponentAt _) f
@@ -993,14 +993,14 @@ theorem finsum_components_eq_finsum_minimalPrimes {g : Y.functionField} (x : X)
       algebraMap (Y.presheaf.stalk (f.base x)) Y.functionField b = g) :
     ∑ᶠ W : irreducibleComponents X,
         (cycleAssociatedToClosedSubscheme C sX (𝟙 X) (k + (r : ℤ))).val W.property.1.genericPoint *
-          (letI : IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
+          (letI : AlgebraicGeometry.IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
              isIntegral_integralComponentAt _
            letI := isDominant_subschemeι_integralComponentAt_comp f W
            (properPushforward C ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ sX) sX
              (integralComponentAt W.property.1.genericPoint).subschemeι rfl (k + (r : ℤ) - 1)
              (principalDivisorCycle C _
                (schemeDeltaDimension_integralComponentAt_comp C sX sY f hbase r hf hY W)
-               (dominantFunctionFieldMap
+               (AlgebraicGeometry.dominantFunctionFieldMap
                  ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ f) g))).val x) =
       ∑ᶠ p : {p : PrimeSpectrum (X.presheaf.stalk x) //
           p.asIdeal ∈ minimalPrimes (X.presheaf.stalk x)},
@@ -1012,11 +1012,11 @@ theorem finsum_components_eq_finsum_minimalPrimes {g : Y.functionField} (x : X)
             (Localization.AtPrime p.val.asIdeal)).toNat : ℤ) *
           ((Module.length (X.presheaf.stalk x) (X.presheaf.stalk x ⧸
             (Ideal.span {(f.stalkMap x).hom b} ⊔ p.val.asIdeal))).toNat : ℤ)) := by
-  refine finsum_eq_finsum_of_equiv_subtype (irreducibleComponentsEquivMinimalPrimes x)
+  refine finsum_eq_finsum_of_equiv_subtype (AlgebraicGeometry.irreducibleComponentsEquivMinimalPrimes x)
     (fun W hW ↦ ?_)
     (cycleAssociatedToClosedSubscheme_mul_properPushforward_apply_eq_length_sub C sX sY f hbase r
       hf hY x hx ha hb hrep)
-  let : IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
+  let : AlgebraicGeometry.IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
     isIntegral_integralComponentAt _
   let := isDominant_subschemeι_integralComponentAt_comp f W
   refine mul_eq_zero_of_right _ (properPushforward_apply_of_notMem_range C _ sX _ rfl _ _
@@ -1037,20 +1037,20 @@ with their reduced structure and `n_j` is the multiplicity of `X_j` in the funda
 @[stacks 0EPH]
 theorem flatPullback_principalDivisor_eq_sum_components (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
-    [LocallyOfFiniteType sY] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
+    [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
     (hbase : f ≫ sY = sX) (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) {k : ℤ}
     (hY : schemeDeltaDimension C sY = (k : EInt)) (g : Y.functionField) (hg : g ≠ 0) (x : X) :
     (flatPullback C sX sY f hbase r hf (k - 1) (principalDivisorCycle C sY hY g)).val x =
       ∑ᶠ W : irreducibleComponents X,
         (cycleAssociatedToClosedSubscheme C sX (𝟙 X) (k + (r : ℤ))).val W.property.1.genericPoint *
-          (letI : IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
+          (letI : AlgebraicGeometry.IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
              isIntegral_integralComponentAt _
            letI := isDominant_subschemeι_integralComponentAt_comp f W
            (properPushforward C ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ sX) sX
              (integralComponentAt W.property.1.genericPoint).subschemeι rfl (k + (r : ℤ) - 1)
              (principalDivisorCycle C _
                (schemeDeltaDimension_integralComponentAt_comp C sX sY f hbase r hf hY W)
-               (dominantFunctionFieldMap
+               (AlgebraicGeometry.dominantFunctionFieldMap
                  ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ f) g))).val x) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY

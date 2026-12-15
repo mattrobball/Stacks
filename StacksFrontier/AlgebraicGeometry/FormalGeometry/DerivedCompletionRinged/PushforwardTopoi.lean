@@ -64,14 +64,16 @@ the source, and the one at which [Stacks, Tag 03CR] is available.
 * [Stacks Project, Tag 03CR](https://stacks.math.columbia.edu/tag/03CR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -118,16 +120,16 @@ direct image of that of `X`. -/
 abbrev denseReplacement : RingedSite.{u, u, u} where
   C := C'
   J := J'
-  O := (Functor.IsDenseSubsite.morphismOfTopoi X.J J' v).pushforwardRing.obj X.O
+  O := (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J J' v).pushforwardRing.obj X.O
 
 /-- The equivalence of ringed topoi `X ⟶ denseReplacement X J' v`, with identity structure map. -/
 abbrev denseReplacementHom : RingedToposHom X (denseReplacement X J' v) where
-  toToposHom := Functor.IsDenseSubsite.morphismOfTopoi X.J J' v
+  toToposHom := CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J J' v
   fSharp := 𝟙 _
 
 /-- The direct image of sheaves of sets along the replacement equivalence is an equivalence. -/
 instance : (denseReplacementHom X J' v).toToposHom.pushforward.IsEquivalence :=
-  Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J J' v
+  CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J J' v
 
 /-- The structure map of the replacement equivalence is an isomorphism. -/
 theorem isIso_denseReplacementHom_j' : IsIso (denseReplacementHom X J' v).fSharp :=
@@ -312,7 +314,7 @@ theorem mem_submodule_iff_exists {Z : RingedSite.{u, u, u}}
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) (U : Z.C)
     (s : (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj.obj (op U)) :
     s ∈ I.toSubmodule.obj (op U) ↔
-      ∃ y, ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map I.ι).hom.app
+      ∃ y, ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map I.ι).hom.app
         (op U) y = s :=
   ⟨fun h => ⟨⟨s, h⟩, rfl⟩, fun ⟨y, hy⟩ => hy ▸ y.property⟩
 
@@ -394,16 +396,16 @@ theorem mem_of_square
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))))
     (I' : SheafOfModules.Submodule
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (ψ : (Sheaf.moduleSheafFunctor
+    (ψ : (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj I.toSheafOfModules ⟶
       f.toToposHom.pushforward.obj
-        ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).obj
           I'.toSheafOfModules))
-    (hψ : (Sheaf.moduleSheafFunctor
+    (hψ : (CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map I.ι ≫
         forgetFSharp f =
       ψ ≫ f.toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).map I'.ι))
     (W : Y.C) (s : ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj.obj (op W))
     (hsI : s ∈ I.toSubmodule.obj (op W)) (U : X.C) (a : v.obj U ⟶ hs.u.obj (w.obj W))
@@ -415,15 +417,15 @@ theorem mem_of_square
     t ∈ I'.toSubmodule.obj (op U) := by
   obtain ⟨y, rfl⟩ := (mem_submodule_iff_exists I W s).1 hsI
   refine (mem_submodule_iff_exists I' U t).2 ?_
-  let ι := (Sheaf.moduleSheafFunctor
+  let ι := (CategoryTheory.Sheaf.moduleSheafFunctor
     ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map I.ι
-  let ι' := (Sheaf.moduleSheafFunctor
+  let ι' := (CategoryTheory.Sheaf.moduleSheafFunctor
     ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).map I'.ι
   let e := denseReplacementHom Y K' w
   let g := denseReplacementHom X J' v
   let cY := e.toToposHom.adj.counit
   let cX := g.toToposHom.adj.counit
-  let z := (inv (cY.app ((Sheaf.moduleSheafFunctor
+  let z := (inv (cY.app ((CategoryTheory.Sheaf.moduleSheafFunctor
     ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj I.toSheafOfModules))).hom.app
       (op W) y
   have hz : (cY.app _).hom.app (op W) z = y :=
@@ -445,7 +447,7 @@ theorem mem_of_square
       (hom_app_apply_congr (cY.naturality ι) _ z).symm
   have hsq := hom_app_apply_congr
     (pushforward_comp_forgetFSharp f J' v K' w hs τ ι ι' ψ hψ) (op (w.obj W)) z
-  let q := (τ.e.inv.app ((Sheaf.moduleSheafFunctor
+  let q := (τ.e.inv.app ((CategoryTheory.Sheaf.moduleSheafFunctor
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).obj I'.toSheafOfModules)).hom.app
         (op (w.obj W))
     ((e.toToposHom.pushforward.map ψ).hom.app (op (w.obj W)) z)
@@ -453,7 +455,7 @@ theorem mem_of_square
       (RingedSite.fSharpSection (denseRestrictSite Y K' w) W (ι.hom.app (op W) y)) =
       (g.toToposHom.pushforward.map ι').hom.app (op (hs.u.obj (w.obj W))) q :=
     (congrArg (RingedSite.fSharpSection hs (w.obj W)) hσ₀).trans hsq
-  let q' := (g.toToposHom.pushforward.obj ((Sheaf.moduleSheafFunctor
+  let q' := (g.toToposHom.pushforward.obj ((CategoryTheory.Sheaf.moduleSheafFunctor
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).obj I'.toSheafOfModules)).obj.map
         a.op q
   have hres : (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -483,36 +485,36 @@ theorem ι_comp_forgetFSharp_eq_homEquiv_comp (f : RingedToposHom.{u, u, u, u, u
     (I' : SheafOfModules.Submodule
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (φ : f.toToposHom.inverseImage.obj
-        ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj
           I.toSheafOfModules) ⟶
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).obj
           I'.toSheafOfModules)
     (hφ : f.toToposHom.inverseImage.map
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map I.ι) ≫
         X.forgetRing.map f.fSharpInverseImage =
-      φ ≫ (Sheaf.moduleSheafFunctor
+      φ ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).map I'.ι) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map I.ι ≫
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map I.ι ≫
       forgetFSharp f = f.toToposHom.adj.homEquiv _ _ φ ≫ f.toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).map I'.ι) := by
   have h1 : forgetFSharp f = f.toToposHom.adj.homEquiv (Y.forgetRing.obj Y.O)
       (X.forgetRing.obj X.O) (X.forgetRing.map f.fSharpInverseImage) :=
     ((congrArg (f.toToposHom.adj.homEquiv (Y.forgetRing.obj Y.O) (X.forgetRing.obj X.O))
       (fSharpInverseImage_forget_homEquiv.{u, u, u, u, u, u} f)).trans
       (Equiv.apply_symm_apply _ _)).symm
-  exact (congrArg (fun k => (Sheaf.moduleSheafFunctor
+  exact (congrArg (fun k => (CategoryTheory.Sheaf.moduleSheafFunctor
       ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map I.ι ≫ k) h1).trans
-    ((f.toToposHom.adj.homEquiv_naturality_left (X' := (Sheaf.moduleSheafFunctor
+    ((f.toToposHom.adj.homEquiv_naturality_left (X' := (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj I.toSheafOfModules)
         (X := Y.forgetRing.obj Y.O) (Y := X.forgetRing.obj X.O)
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map I.ι)
         (X.forgetRing.map f.fSharpInverseImage)).symm.trans
       ((congrArg (f.toToposHom.adj.homEquiv _ (X.forgetRing.obj X.O)) hφ).trans
         (f.toToposHom.adj.homEquiv_naturality_right φ
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).map I'.ι))))
 
 /-- **[Stacks, Tag 099J].** Let `f : (Sh(𝒞), 𝒪_X) ⟶ (Sh(𝒟), 𝒪_Y)` be a morphism of ringed topoi
@@ -530,15 +532,15 @@ theorem derivedPushforward_isDerivedComplete (f : RingedToposHom.{u, u, u, u, u,
     (I' : SheafOfModules.Submodule
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (hI : ∃ φ : f.toToposHom.inverseImage.obj
-        ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj
           I.toSheafOfModules) ⟶
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).obj
           I'.toSheafOfModules,
       f.toToposHom.inverseImage.map
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map I.ι) ≫
         X.forgetRing.map f.fSharpInverseImage =
-      φ ≫ (Sheaf.moduleSheafFunctor
+      φ ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).map I'.ι)
     (K : DerivedCategory
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
@@ -603,3 +605,4 @@ end AlgebraicGeometry.RingedToposHom
 
 end
 
+end Stacks

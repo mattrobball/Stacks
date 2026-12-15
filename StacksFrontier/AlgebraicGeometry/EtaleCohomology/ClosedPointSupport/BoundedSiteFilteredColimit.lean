@@ -83,8 +83,8 @@ attribute [local instance] AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_sh
 /-- Global sections of abelian sheaves on the size-bounded small étale site of
 [Stacks, Tag 021B] is an additive functor, being a right adjoint. -/
 public instance additive_Γ_boundedSmallEtale
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) :
-    (Sheaf.Γ (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}).Additive :=
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) :
+    (Sheaf.Γ (AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}).Additive :=
   additive_sheafΓ _ _
 
 /-- Global sections of abelian sheaves on Mathlib's small étale site is an additive functor,
@@ -97,9 +97,9 @@ public instance additive_Γ_smallEtaleTopology (X : Scheme.{u}) :
 size-bounded small étale site into Mathlib's have limits at abelian coefficients: they are
 essentially small in the universe of the schemes, because the size-bounded site is. -/
 private theorem hasLimitsOfShape_structuredArrow_toEtaleSite
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) :
     ∀ T : (X.Etale)ᵒᵖ, HasLimitsOfShape
-      (StructuredArrow T (SmallEtale.toEtaleSite B X hX).op) AddCommGrpCat.{u + 1} :=
+      (StructuredArrow T (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX).op) AddCommGrpCat.{u + 1} :=
   fun _ ↦ hasLimitsOfShape_of_essentiallySmall.{u} _ _
 
 /-- **Étale cohomology commutes with filtered colimits on the size-bounded small étale site of
@@ -115,15 +115,15 @@ This is [Stacks, Tag 03Q5], which is
 `Stacks.EtaleCohomology.isIso_colimit_post_rightDerived_Γ_smallEtale` on Mathlib's small étale
 site, transported back along the embedding of the size-bounded site as a dense subsite. -/
 public theorem isIso_colimit_post_rightDerived_Γ_boundedSmallEtale
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
     [CompactSpace X] [QuasiSeparatedSpace X] (p : ℕ)
     {I : Type (u + 1)} [SmallCategory I] [IsFiltered I]
-    (F : I ⥤ Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}) :
+    (F : I ⥤ Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}) :
     IsIso (colimit.post F
-      ((Sheaf.Γ (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}).rightDerived p)) := by
+      ((Sheaf.Γ (AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}).rightDerived p)) := by
   have := hasLimitsOfShape_structuredArrow_toEtaleSite B X hX
   refine isIso_colimit_post_rightDerived_globalSections_of_isDenseSubsite
-    (SmallEtale.topology B X hX) X.smallEtaleTopology (SmallEtale.toEtaleSite B X hX)
+    (AlgebraicGeometry.SmallEtale.topology B X hX) X.smallEtaleTopology (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX)
     AddCommGrpCat.{u + 1} p F ?_
   exact isIso_colimit_post_rightDerived_Γ_smallEtale.{u + 1, u} X p _
 

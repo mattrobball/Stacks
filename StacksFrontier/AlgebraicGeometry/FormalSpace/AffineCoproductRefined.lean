@@ -29,9 +29,10 @@ presented in the same way over the product preorder `CategoryTheory.PiOrder Idx`
   over `CategoryTheory.PiOrder Idx`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -60,19 +61,20 @@ variable {C : Type*} [Category C] [FinitaryExtensive C] {ι : Type*} [Finite ι]
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {ι : Type v} [Finite ι] [Small.{u} ι] {X Y : ι → Scheme.{u}}
+variable {ι : Type v} [Finite ι] [Small.{u} ι] {X Y : ι → AlgebraicGeometry.Scheme.{u}}
 
 namespace BigAffineFppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type w} [Finite I] [Small.{u} I] (A : I → BigAffineFppf B S hS)
 
 end BigAffineFppf
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A finite coproduct of affine formal algebraic spaces -/
 
@@ -87,31 +89,31 @@ theorem exists_piOrder_presentation_sigma {I : Type (u + 1)} [Finite I]
     (hthick : ∀ (i : I) ⦃j k : Idx i⦄ (f : j ⟶ k),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map ((D i).map f)))
     (hiso : ∀ i, Nonempty (Z i ≅ colimit (D i ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    ∃ E : PiOrder Idx ⥤ BigAffineFppf B S hS,
-      (∀ ⦃k k' : PiOrder Idx⦄ (h : k ⟶ k'),
+    ∃ E : CategoryTheory.PiOrder Idx ⥤ BigAffineFppf B S hS,
+      (∀ ⦃k k' : CategoryTheory.PiOrder Idx⦄ (h : k ⟶ k'),
         Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (E.map h))) ∧
         Nonempty ((∐ Z) ≅ colimit (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let : Small.{u} I := Countable.toSmall.{u} I
   let J := BigFppfOver.topology B S hS
-  let G := BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J
-  let T : Discrete I ⥤ (PiOrder Idx ⥤ BigAffineFppf B S hS) :=
-    Discrete.functor fun i ↦ PiOrder.proj i ⋙ D i
-  let E : PiOrder Idx ⥤ BigAffineFppf B S hS := T.flip ⋙ colim
-  let Stage : PiOrder Idx → I → BigAffineFppf B S hS := fun k i ↦ (T.flip.obj k).obj ⟨i⟩
-  have cof : ∀ k : PiOrder Idx, IsColimit ((Cocone.precompose
+  let G := BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J
+  let T : Discrete I ⥤ (CategoryTheory.PiOrder Idx ⥤ BigAffineFppf B S hS) :=
+    Discrete.functor fun i ↦ CategoryTheory.PiOrder.proj i ⋙ D i
+  let E : CategoryTheory.PiOrder Idx ⥤ BigAffineFppf B S hS := T.flip ⋙ colim
+  let Stage : CategoryTheory.PiOrder Idx → I → BigAffineFppf B S hS := fun k i ↦ (T.flip.obj k).obj ⟨i⟩
+  have cof : ∀ k : CategoryTheory.PiOrder Idx, IsColimit ((Cocone.precompose
       (Discrete.natIsoFunctor (F := T.flip.obj k)).hom).obj
       (Cofan.mk (BigAffineFppf.sigmaObj B S hS (Stage k))
         (BigAffineFppf.sigmaIncl B S hS (Stage k)))) := fun k ↦
     (IsColimit.precomposeHomEquiv _ _).symm (BigAffineFppf.isColimitSigmaCofan B S hS (Stage k))
-  let eK : ∀ k : PiOrder Idx, colimit (T.flip.obj k) ≅
+  let eK : ∀ k : CategoryTheory.PiOrder Idx, colimit (T.flip.obj k) ≅
       BigAffineFppf.sigmaObj B S hS (Stage k) := fun k ↦
     IsColimit.coconePointUniqueUpToIso (colimit.isColimit (T.flip.obj k)) (cof k)
-  have heK : ∀ (k : PiOrder Idx) (i : I), colimit.ι (T.flip.obj k) ⟨i⟩ ≫ (eK k).hom =
+  have heK : ∀ (k : CategoryTheory.PiOrder Idx) (i : I), colimit.ι (T.flip.obj k) ⟨i⟩ ≫ (eK k).hom =
       BigAffineFppf.sigmaIncl B S hS (Stage k) i := by
     intro k i
     have h0 : colimit.ι (T.flip.obj k) ⟨i⟩ ≫ (eK k).hom =
@@ -121,20 +123,20 @@ theorem exists_piOrder_presentation_sigma {I : Type (u + 1)} [Finite I]
         (colimit.isColimit (T.flip.obj k)) (cof k) ⟨i⟩
     rw [h0]
     simp
-  have hthickE : ∀ ⦃k k' : PiOrder Idx⦄ (h : k ⟶ k'),
+  have hthickE : ∀ ⦃k k' : CategoryTheory.PiOrder Idx⦄ (h : k ⟶ k'),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (E.map h)) := by
     intro k k' h
     set ψ : BigAffineFppf.sigmaObj B S hS (Stage k) ⟶
         BigAffineFppf.sigmaObj B S hS (Stage k') := (eK k).inv ≫ E.map h ≫ (eK k').hom with hψdef
     have hψ : ∀ i, colimit.ι (T.flip.obj k) ⟨i⟩ ≫ E.map h ≫ (eK k').hom =
-        (D i).map ((PiOrder.proj i).map h) ≫
+        (D i).map ((CategoryTheory.PiOrder.proj i).map h) ≫
           BigAffineFppf.sigmaIncl B S hS (Stage k') i := by
       intro i
       rw [show E.map h = colimMap (T.flip.map h) from rfl, ← Category.assoc, ι_colimMap,
         Category.assoc, heK k' i]
       rfl
     have hψ' : ∀ i, BigAffineFppf.sigmaIncl B S hS (Stage k) i ≫ ψ =
-        (D i).map ((PiOrder.proj i).map h) ≫
+        (D i).map ((CategoryTheory.PiOrder.proj i).map h) ≫
           BigAffineFppf.sigmaIncl B S hS (Stage k') i := by
       intro i
       calc BigAffineFppf.sigmaIncl B S hS (Stage k) i ≫ ψ
@@ -146,7 +148,7 @@ theorem exists_piOrder_presentation_sigma {I : Type (u + 1)} [Finite I]
       Stacks.Thickenings.isThickening_of_cofan
         (BigAffineFppf.isColimitToSchemeSigmaCofan B S hS (Stage k))
         (BigAffineFppf.isColimitToSchemeSigmaCofan B S hS (Stage k'))
-        (fun i ↦ (BigAffineFppf.toScheme B S hS).map ((D i).map ((PiOrder.proj i).map h)))
+        (fun i ↦ (BigAffineFppf.toScheme B S hS).map ((D i).map ((CategoryTheory.PiOrder.proj i).map h)))
         (fun i ↦ by rw [← Functor.map_comp, hψ' i, Functor.map_comp])
         (fun i ↦ hthick i _)
     have hE : E.map h = (eK k).hom ≫ ψ ≫ (eK k').inv := by
@@ -160,17 +162,17 @@ theorem exists_piOrder_presentation_sigma {I : Type (u + 1)} [Finite I]
       exact (((BigAffineFppf.toScheme B S hS).map (eK k).hom) ≫
         ((BigAffineFppf.toScheme B S hS).map ψ) ≫
         ((BigAffineFppf.toScheme B S hS).map (eK k').inv)).surjective
-  let W : Discrete I ⥤ (PiOrder Idx ⥤ FppfSheaf B S hS) :=
-    T ⋙ (Functor.whiskeringRight (PiOrder Idx) (BigAffineFppf B S hS)
+  let W : Discrete I ⥤ (CategoryTheory.PiOrder Idx ⥤ FppfSheaf B S hS) :=
+    T ⋙ (Functor.whiskeringRight (CategoryTheory.PiOrder Idx) (BigAffineFppf B S hS)
       (FppfSheaf B S hS)).obj G
   have e1 : E ⋙ G ≅ W.flip ⋙ colim :=
     Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft T.flip (preservesColimitNatIso G) ≪≫
         (Functor.associator _ _ _).symm
-  have hfin : ∀ i : I, (PiOrder.proj (Idx := Idx) i).Final := fun i ↦ PiOrder.final_proj i
+  have hfin : ∀ i : I, (CategoryTheory.PiOrder.proj (Idx := Idx) i).Final := fun i ↦ CategoryTheory.PiOrder.final_proj i
   have e3 : W ⋙ colim ≅ Discrete.functor Z :=
     Discrete.natIso fun i ↦
-      Functor.Final.colimitIso (PiOrder.proj i.as) (D i.as ⋙ G) ≪≫ (hiso i.as).some.symm
+      Functor.Final.colimitIso (CategoryTheory.PiOrder.proj i.as) (D i.as ⋙ G) ≪≫ (hiso i.as).some.symm
   exact ⟨E, hthickE, ⟨(HasColimit.isoOfNatIso e1 ≪≫
     colimitFlipCompColimIsoColimitCompColim W ≪≫ HasColimit.isoOfNatIso e3).symm⟩⟩
 
@@ -179,3 +181,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

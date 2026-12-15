@@ -45,9 +45,10 @@ right adjoint. The formula itself is not proved here, in either case.
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -76,3 +77,4 @@ def componentModuleRestrictionAdjunction :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

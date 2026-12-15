@@ -161,7 +161,7 @@ theorem isSheaf_rings (hJ : IsFlatCofinal L J) :
     intro U E hfin hE
     obtain ⟨hcover, hflat⟩ := (Scheme.presieve₀_mem_precoverage_iff (E.map L)).mp hE
     let _ (i : E.I₀) : Flat (L.map (E.f i)) := hflat i
-    exact Scheme.faithfullyFlat_pi_appTop (fun i => L.obj (E.X i))
+    exact AlgebraicGeometry.Scheme.faithfullyFlat_pi_appTop (fun i => L.obj (E.X i))
       (fun i => L.map (E.f i)) hcover
   have hpo : ∀ {X Y Z P : C} {fst : P ⟶ X} {snd : P ⟶ Y} {a : X ⟶ Z} {b : Y ⟶ Z},
       IsPullback fst snd a b →
@@ -281,9 +281,9 @@ theorem isZero_rightDerived_evaluation_baseChange (x : C)
       Stacks.Cohomology.FreeYonedaUnivLE.nonempty_extFunctorObj_iso_rightDerived_sections.{
         max t u} (J.over x) V q
     exact (AddCommGrpCat.isZero_iff_subsingleton.mpr h).of_iso (e.app Y).symm
-  have hac : ∀ I : SheafOfModules.{max t u v w} R', Injective I → G.rightAcyclic (F.obj I) := by
+  have hac : ∀ I : SheafOfModules.{max t u v w} R', Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)) := by
     intro I hI
-    rw [rightAcyclic_iff_isZero_rightDerived]
+    rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
     intro q hq
     exact hzero _ q (@subsingleton_ext_toSheaf_injective.{t} C _ L _ _ _ J hJ x _ _ I hI V q hq)
   have e1 := Stacks.Cohomology.AcyclicCollapse.rightDerivedCompIsoOfAcyclic F G hac p

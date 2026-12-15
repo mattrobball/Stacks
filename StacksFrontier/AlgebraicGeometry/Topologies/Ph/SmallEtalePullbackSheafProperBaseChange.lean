@@ -29,15 +29,17 @@ that.
 * [Stacks Project, Tag 0GF0](https://stacks.math.columbia.edu/tag/0GF0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) S hS) (Type (u + 1)))
 
 /-- **Descent for the explicit pseudofunctor gives the proper-surjective half of the ph sheaf
@@ -47,15 +49,15 @@ then `π_S⁻¹F` satisfies descent along every proper surjective morphism of th
 over `S`. -/
 public theorem smallEtaleInverseImage_isProperSurjectiveSheaf_of_inverseImageDescent
     (h0GF0 : ∀ {X Y : (phAssociatedBigEtaleSite B).Scheme} (f : X ⟶ Y)
-      [Surjective ((phAssociatedBigEtaleSite B).inclusion.map f)]
-      [IsProper ((phAssociatedBigEtaleSite B).inclusion.map f)],
+      [AlgebraicGeometry.Surjective ((phAssociatedBigEtaleSite B).inclusion.map f)]
+      [AlgebraicGeometry.IsProper ((phAssociatedBigEtaleSite B).inclusion.map f)],
       (smallEtaleSheafInverseImageDescentFunctor (phAssociatedBigEtaleSite B) f).IsEquivalence) :
     IsProperSurjectiveSheaf B S hS
       ((bigEtaleToSmallEtaleMorphism (phAssociatedBigEtaleSite B) S hS).inverseImage.obj
         F).obj := by
   intro X Y f hp hs
-  have : IsProper ((phAssociatedBigEtaleSite B).inclusion.map f.left) := hp
-  have : Surjective ((phAssociatedBigEtaleSite B).inclusion.map f.left) := hs
+  have : AlgebraicGeometry.IsProper ((phAssociatedBigEtaleSite B).inclusion.map f.left) := hp
+  have : AlgebraicGeometry.Surjective ((phAssociatedBigEtaleSite B).inclusion.map f.left) := hs
   rw [Presieve.ofArrows_pUnit]
   exact isSheafFor_smallEtaleInverseImage_singleton_of_inverseImageDescent
     (phAssociatedBigEtaleSite B) ((phAssociatedBigEtaleSite B).obj S hS) F f (h0GF0 f.left)
@@ -66,8 +68,8 @@ big ph category over `S`, and the unit of `ε_S⁻¹ ⊣ ε_{S,*}` at `π_S⁻¹
 hypothesis `h0A3U` is the statement of Stacks 0A3U for sheaves of sets;
 `AlgebraicGeometry.isIso_smallEtaleSetBaseChange_of_isProper_forall` proves it. -/
 public theorem smallEtaleInverseImage_isSheaf_ph_of_properBaseChange
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-      (sq : IsPullback g' f' f g), IsProper f →
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+      (sq : IsPullback g' f' f g), AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w)) :
     Presieve.IsSheaf (BigPHOver.topology B S hS)
         ((bigEtaleToSmallEtaleMorphism (phAssociatedBigEtaleSite B) S hS).inverseImage.obj
@@ -84,3 +86,4 @@ public theorem smallEtaleInverseImage_isSheaf_ph_of_properBaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

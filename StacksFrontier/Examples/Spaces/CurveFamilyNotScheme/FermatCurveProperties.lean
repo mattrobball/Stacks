@@ -58,13 +58,13 @@ The hypothesis `IsAlgClosed k` of the main statements is not used.
 
 open AlgebraicGeometry CategoryTheory MvPolynomial
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme PlaneCurveData
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme PlaneCurveData
   genus_planeCurve)
 open Stacks.ProjectiveChart (dehomCoeff dehomCoeff_eq_aeval subschemeChart chartQuotientEquiv
   isAffineOpen_subschemeChart iSup_subschemeChart_eq_top)
 open Stacks.AlgebraicGeometry.ProjPolyChart (projToSpecCoeff)
 open Stacks.RingTheory.HomogeneousQuotient (quotientGrading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (projectivePlane_isCohenMacaulay_iff_hasNoEmbeddedPoints
   projectivePlane_isCurve_iff_irreducible_of_equidimensional)
 open Stacks.ProjQuotientChartIdeal (mem_idealOfClosedSubscheme_projQuotientHom
@@ -94,9 +94,9 @@ theorem three_ne_zero_of_ringChar_ne_three {k : Type u} [Field k] (h3 : ringChar
 /-- The linear form `Y₀ + Y₁` is prime in `k[Y₀, Y₁]`: splitting off `Y₀` it is the monic linear
 polynomial `Y₀ + Y₁` over `k[Y₁]`. -/
 theorem prime_X_zero_add_X_one :
-    Prime (X 0 + X 1 : MvPolynomial (Fin 2) k) := by
+    Prime (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k) := by
   refine (MulEquiv.prime_iff (MvPolynomial.finSuccEquiv k 1).toMulEquiv).mp ?_
-  change Prime (MvPolynomial.finSuccEquiv k 1 (X 0 + X 1))
+  change Prime (MvPolynomial.finSuccEquiv k 1 (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1))
   rw [map_add, MvPolynomial.finSuccEquiv_X_zero, show (1 : Fin 2) = Fin.succ 0 from rfl,
     MvPolynomial.finSuccEquiv_X_succ, ← sub_neg_eq_add, ← map_neg]
   exact Polynomial.prime_X_sub_C _
@@ -106,7 +106,7 @@ theorem prime_X_zero_add_X_one :
 `T₂ ^ 3 - (-(T₀ ^ 3 + T₁ ^ 3))`. -/
 theorem cubicChart_fermatCubic :
     Stacks.Curves.InseparableGenus.cubicChart k (fermatCubic k) =
-      Polynomial.X ^ 3 - Polynomial.C (-(X 0 ^ 3 + X 1 ^ 3)) := by
+      Polynomial.X ^ 3 - Polynomial.C (-(_root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3)) := by
   rw [fermatCubic]
   simp only [map_add, map_pow, map_neg, Stacks.Curves.InseparableGenus.cubicChart_X_zero,
     Stacks.Curves.InseparableGenus.cubicChart_X_one,
@@ -116,12 +116,12 @@ theorem cubicChart_fermatCubic :
 /-- `(Y₀ + Y₁) ^ 2` does not divide `Y₀ ^ 3 + Y₁ ^ 3` when `3 ≠ 0`: the cofactor
 `Y₀ ^ 2 - Y₀ Y₁ + Y₁ ^ 2` takes the value `3` at `(-1, 1)`, where `Y₀ + Y₁` vanishes. -/
 theorem not_sq_dvd_X_zero_pow_three_add_X_one_pow_three {k : Type u} [Field k] (h3 : (3 : k) ≠ 0) :
-    ¬ (X 0 + X 1 : MvPolynomial (Fin 2) k) ^ 2 ∣ X 0 ^ 3 + X 1 ^ 3 := by
+    ¬ (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k) ^ 2 ∣ _root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 := by
   intro h
-  have hfac : (X 0 ^ 3 + X 1 ^ 3 : MvPolynomial (Fin 2) k) =
-      (X 0 + X 1) * (X 0 ^ 2 - X 0 * X 1 + X 1 ^ 2) := by ring
+  have hfac : (_root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 : MvPolynomial (Fin 2) k) =
+      (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1) * (_root_.MvPolynomial.X 0 ^ 2 - _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + _root_.MvPolynomial.X 1 ^ 2) := by ring
   rw [hfac, sq] at h
-  have hne : (X 0 + X 1 : MvPolynomial (Fin 2) k) ≠ 0 := (prime_X_zero_add_X_one k).ne_zero
+  have hne : (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) k) ≠ 0 := (prime_X_zero_add_X_one k).ne_zero
   obtain ⟨r, hr⟩ := (mul_dvd_mul_iff_left hne).mp h
   have hev := congrArg (MvPolynomial.eval fun j : Fin 2 => if j = 0 then (-1 : k) else 1) hr
   simp only [map_add, map_sub, map_mul, map_pow, MvPolynomial.eval_X] at hev
@@ -137,7 +137,7 @@ theorem irreducible_fermatCubic {k : Type u} [Field k] (h3 : ringChar k ≠ 3) :
   change Irreducible (Stacks.Curves.InseparableGenus.cubicChart k (fermatCubic k))
   rw [cubicChart_fermatCubic]
   refine Stacks.Curves.InseparableGenus.irreducible_X_pow_sub_C_of_prime_dvd_notDvd_sq
-    (prime_X_zero_add_X_one k) (dvd_neg.mpr ⟨X 0 ^ 2 - X 0 * X 1 + X 1 ^ 2, by ring⟩) ?_
+    (prime_X_zero_add_X_one k) (dvd_neg.mpr ⟨_root_.MvPolynomial.X 0 ^ 2 - _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 + _root_.MvPolynomial.X 1 ^ 2, by ring⟩) ?_
     (by decide)
   rw [dvd_neg]
   exact not_sq_dvd_X_zero_pow_three_add_X_one_pow_three (three_ne_zero_of_ringChar_ne_three h3)
@@ -221,7 +221,7 @@ theorem irreducibleSpace_fermatCurve {k : Type u} [Field k] (h3 : ringChar k ≠
 
 /-- On `D₊(T₀)` the Fermat cubic becomes `Y₀ ^ 3 + Y₁ ^ 3 + 1`. -/
 theorem dehomCoeff_fermatCubic_zero :
-    dehomCoeff k (0 : Fin 3) (fermatCubic k) = X 0 ^ 3 + X 1 ^ 3 + 1 := by
+    dehomCoeff k (0 : Fin 3) (fermatCubic k) = _root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 + 1 := by
   have h1 : finSuccEquiv' (0 : Fin 3) 1 = some 0 := by decide
   have h2 : finSuccEquiv' (0 : Fin 3) 2 = some 1 := by decide
   rw [dehomCoeff_eq_aeval, fermatCubic]
@@ -230,7 +230,7 @@ theorem dehomCoeff_fermatCubic_zero :
 
 /-- On `D₊(T₁)` the Fermat cubic becomes `Y₀ ^ 3 + Y₁ ^ 3 + 1`. -/
 theorem dehomCoeff_fermatCubic_one :
-    dehomCoeff k (1 : Fin 3) (fermatCubic k) = X 0 ^ 3 + X 1 ^ 3 + 1 := by
+    dehomCoeff k (1 : Fin 3) (fermatCubic k) = _root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 + 1 := by
   have h1 : finSuccEquiv' (1 : Fin 3) 0 = some 0 := by decide
   have h2 : finSuccEquiv' (1 : Fin 3) 2 = some 1 := by decide
   rw [dehomCoeff_eq_aeval, fermatCubic]
@@ -239,7 +239,7 @@ theorem dehomCoeff_fermatCubic_one :
 
 /-- On `D₊(T₂)` the Fermat cubic becomes `Y₀ ^ 3 + Y₁ ^ 3 + 1`. -/
 theorem dehomCoeff_fermatCubic_two :
-    dehomCoeff k (2 : Fin 3) (fermatCubic k) = X 0 ^ 3 + X 1 ^ 3 + 1 := by
+    dehomCoeff k (2 : Fin 3) (fermatCubic k) = _root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 + 1 := by
   have h1 : finSuccEquiv' (2 : Fin 3) 0 = some 0 := by decide
   have h2 : finSuccEquiv' (2 : Fin 3) 1 = some 1 := by decide
   rw [dehomCoeff_eq_aeval, fermatCubic]
@@ -247,7 +247,7 @@ theorem dehomCoeff_fermatCubic_two :
 
 /-- **All three dehomogenizations of the Fermat cubic are `Y₀ ^ 3 + Y₁ ^ 3 + 1`.** -/
 theorem dehomCoeff_fermatCubic (j : Fin 3) :
-    dehomCoeff k j (fermatCubic k) = X 0 ^ 3 + X 1 ^ 3 + 1 := by
+    dehomCoeff k j (fermatCubic k) = _root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 + 1 := by
   obtain rfl | rfl | rfl : j = 0 ∨ j = 1 ∨ j = 2 := by fin_cases j <;> simp
   · exact dehomCoeff_fermatCubic_zero k
   · exact dehomCoeff_fermatCubic_one k
@@ -256,8 +256,8 @@ theorem dehomCoeff_fermatCubic (j : Fin 3) :
 /-- The affine Fermat cubic `Y₀ ^ 3 + Y₁ ^ 3 + 1` is nonzero and not a unit: it takes the value
 `1` at the origin and vanishes at `(-1, 0)`. -/
 theorem affineFermat_ne_zero_and_not_isUnit :
-    (X 0 ^ 3 + X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k) ≠ 0 ∧
-      ¬ IsUnit (X 0 ^ 3 + X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k) := by
+    (_root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k) ≠ 0 ∧
+      ¬ IsUnit (_root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k) := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · have hev := congrArg (MvPolynomial.eval (0 : Fin 2 → k)) h
     simp at hev
@@ -291,23 +291,23 @@ theorem smooth_quotient_span_of_forall_isPrime {k : Type u} [Field k]
 `1 = (Y₀ ^ 3 + Y₁ ^ 3 + 1) - Y₀ ^ 3 - Y₁ ^ 3`, if it also contains the equation. -/
 theorem smooth_affineFermat {k : Type u} [Field k] (h3 : (3 : k) ≠ 0) :
     Algebra.Smooth k (MvPolynomial (Fin 2) k ⧸
-      Ideal.span {(X 0 ^ 3 + X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k)}) := by
+      Ideal.span {(_root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k)}) := by
   obtain ⟨hne, hnu⟩ := affineFermat_ne_zero_and_not_isUnit k
   refine smooth_quotient_span_of_forall_isPrime hne hnu fun P hP hf h => ?_
   have hunit : IsUnit (3 : MvPolynomial (Fin 2) k) := by
     have h := (isUnit_iff_ne_zero.mpr h3).map (C : k →+* MvPolynomial (Fin 2) k)
     rwa [map_ofNat] at h
-  have hX : ∀ i : Fin 2, X i ∈ P := by
+  have hX : ∀ i : Fin 2, _root_.MvPolynomial.X i ∈ P := by
     intro i
-    have hd : pderiv i (X 0 ^ 3 + X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k) = 3 * X i ^ 2 := by
+    have hd : pderiv i (_root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k) = 3 * _root_.MvPolynomial.X i ^ 2 := by
       obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
       all_goals simp [pderiv_X]
     have hmem := hd ▸ h i
-    have hsq : X i ^ 2 ∈ P :=
+    have hsq : _root_.MvPolynomial.X i ^ 2 ∈ P :=
       (hP.mem_or_mem hmem).resolve_left fun h' => hP.ne_top (Ideal.eq_top_of_isUnit_mem _ h' hunit)
     exact hP.mem_of_pow_mem 2 hsq
   refine hP.ne_top ((Ideal.eq_top_iff_one _).mpr ?_)
-  have : (X 0 ^ 3 + X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k) - X 0 ^ 2 * X 0 - X 1 ^ 2 * X 1 = 1 := by
+  have : (_root_.MvPolynomial.X 0 ^ 3 + _root_.MvPolynomial.X 1 ^ 3 + 1 : MvPolynomial (Fin 2) k) - _root_.MvPolynomial.X 0 ^ 2 * _root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1 ^ 2 * _root_.MvPolynomial.X 1 = 1 := by
     ring
   rw [← this]
   exact sub_mem (sub_mem hf (Ideal.mul_mem_left _ _ (hX 0))) (Ideal.mul_mem_left _ _ (hX 1))
@@ -405,7 +405,7 @@ theorem forall_mem_irreducibleComponents_topologicalKrullDim_fermatCurve {k : Ty
 smooth over `k`, hence regular, hence Cohen–Macaulay, which for a one-dimensional closed
 subscheme of `𝐏²_k` is the absence of embedded points ([Stacks, Tag 0BYB]). -/
 theorem hasNoEmbeddedPoints_fermatCurve {k : Type u} [Field k] (h3 : ringChar k ≠ 3) :
-    HasNoEmbeddedPoints (fermatCurve k) := by
+    AlgebraicGeometry.HasNoEmbeddedPoints (fermatCurve k) := by
   have := smooth_fermatCurveToSpec_of_three_ne_zero (three_ne_zero_of_ringChar_ne_three h3)
   exact (projectivePlane_isCohenMacaulay_iff_hasNoEmbeddedPoints k (fermatEmbedding k)
       (forall_mem_irreducibleComponents_topologicalKrullDim_fermatCurve h3)).mp
@@ -418,7 +418,7 @@ theorem hasNoEmbeddedPoints_fermatCurve {k : Type u} [Field k] (h3 : ringChar k 
 ([Stacks, Tag 0BYC]: a one-dimensional plane curve is a curve exactly when its equation is
 irreducible). -/
 theorem isCurve_fermatCurveToSpec [IsAlgClosed k] (h3 : ringChar k ≠ 3) :
-    IsCurve k (fermatCurveToSpec k) := by
+    AlgebraicGeometry.IsCurve k (fermatCurveToSpec k) := by
   have := nonempty_fermatCurve h3
   exact (projectivePlane_isCurve_iff_irreducible_of_equidimensional k (fermatEmbedding k)
     (forall_mem_irreducibleComponents_topologicalKrullDim_fermatCurve h3)
@@ -444,7 +444,7 @@ def fermatPlaneCurveData {k : Type u} [Field k] (h3 : ringChar k ≠ 3) : PlaneC
 /-- **The genus of the Fermat cubic curve is one** in characteristic other than three: the degree
 formula `(d - 1)(d - 2)/2` of [Stacks, Tag 0BYD] at `d = 3`. -/
 theorem genus_fermatCurveToSpec [IsAlgClosed k] (h3 : ringChar k ≠ 3) :
-    genus (fermatCurveToSpec k) = 1 :=
+    AlgebraicGeometry.genus (fermatCurveToSpec k) = 1 :=
   (genus_planeCurve (fermatPlaneCurveData h3)).trans (by rw [fermatPlaneCurveData_deg])
 
 end Stacks.Examples.CurveFamilyNotScheme

@@ -49,18 +49,20 @@ so the structure sheaf of the source is the restriction of that of the target by
 No tag is recorded: this is bookkeeping toward the affine case of **Stacks 0765**.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Type (u + 1)} [Category.{u} 𝒳] [Category.{u} 𝒴]
   (q : 𝒴 ⥤ BigFppfOver B S hS) (f : 𝒳 ⥤ 𝒴)
-  (hp : (f ⋙ q).IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   {G : 𝒴 ⥤ 𝒳} (adj : f ⊣ G)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
@@ -144,7 +146,7 @@ theorem isZero_moduleSheafHigherDirectImage_of_rightAdjoint (i : ℕ)
       Sieve.ofArrows z π ∈ associatedTopology B S hS q τ y ∧ ∀ j, P (z j))
     (hvan : ∀ y : 𝒴, P y →
       letI := enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS (f ⋙ q) hp τ hτ
-      IsZero (((SheafOfModules.evaluation.{u + 1}
+      IsZero (((_root_.SheafOfModules.evaluation.{u + 1}
         (ringStructureSheafCore B S hS (f ⋙ q) hp τ hτ) (op (G.obj y))).rightDerived i).obj F)) :
     IsZero ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS (f ⋙ q) q hp hq f rfl
       τ hτ i).obj F) := by
@@ -173,7 +175,7 @@ theorem isZero_moduleSheafHigherDirectImage_of_rightAdjoint (i : ℕ)
       Subsingleton (cohomologyOverObject G O𝒳 i y F))
   suffices hz : IsZero ((presheafToSheaf (associatedTopology B S hS q τ) AddCommGrpCat.{u + 1}).obj
       Pr.presheaf) by
-    have hz2 : IsZero ((SheafOfModules.toSheaf O𝒴).obj (moduleSheafification O𝒴 |>.obj Pr)) :=
+    have hz2 : IsZero ((SheafOfModules.toSheaf O𝒴).obj (Root.moduleSheafification O𝒴 |>.obj Pr)) :=
       hz.of_iso ((PresheafOfModules.sheafificationCompToSheaf (𝟙 O𝒴.obj)).app Pr)
     rw [IsZero.iff_id_eq_zero]
     apply (SheafOfModules.toSheaf O𝒴).map_injective
@@ -219,21 +221,21 @@ noncomputable def basedFunctorIsoOverMap
 underlying morphism of the site. -/
 noncomputable def schemeStackAdjunction
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) :
-    CatFiberedInGroupoids.homFunctor f.hom ⊣ Over.pullback (schemeMapOfFunctor B S hS f.hom.hom) :=
+    CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⊣ Over.pullback (schemeMapOfFunctor B S hS f.hom.hom) :=
   (Over.mapPullbackAdj (schemeMapOfFunctor B S hS f.hom.hom)).ofNatIsoLeft
     (basedFunctorIsoOverMap B S hS f.hom.hom).symm
 
 /-- A fibre product of objects of the big fppf category over `S` lying over affine schemes lies
 over an affine scheme. -/
 theorem isAffine_toScheme_pullback {Z W V : BigFppfOver B S hS} (a : Z ⟶ V) (b : W ⟶ V)
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback a b)) := by
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback a b)) := by
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
     dsimp [BigFppfOver.toScheme]
     infer_instance
-  exact @IsAffine.of_isIso _ _ (PreservesPullback.iso (BigFppfOver.toScheme B S hS) a b).hom
+  exact @AlgebraicGeometry.IsAffine.of_isIso _ _ (PreservesPullback.iso (BigFppfOver.toScheme B S hS) a b).hom
     inferInstance inferInstance
 
 /-- **Stacks 0765, condition (4) of Stacks 076Z in positive degrees, from the affine acyclicity.**
@@ -248,59 +250,59 @@ one over an affine scheme, `X` and `Y` being affine; and objects over affine sch
 (`AlgebraicGeometry.Stack.exists_affine_etale_ofArrows`). So
 `AlgebraicGeometry.Stack.isZero_moduleSheafHigherDirectImage_of_rightAdjoint` applies. -/
 theorem isZero_moduleSheafHigherDirectImage_schemeStack_of_affine
-    (hX : IsAffine ((BigFppfOver.toScheme B S hS).obj X))
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
+    (hX : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X))
+    (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y))
     (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) (i : ℕ)
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
       (etaleTopology_le_topology B)))
     (hvan : ∀ x : (schemeStack.{u, t} B S hS X).val.val.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj
-        ((CatFiberedInGroupoids.homFunctor f.hom ⋙
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙
           (schemeStack.{u, t} B S hS Y).val.val.p).obj x)) →
       letI := hasSheafify_associatedTopology_of_category_succ B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
       letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
       letI := enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
         (etaleTopology_le_topology B)
-      IsZero (((SheafOfModules.evaluation.{u + 1} (ringStructureSheafCore B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+      IsZero (((_root_.SheafOfModules.evaluation.{u + 1} (ringStructureSheafCore B S hS
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
         (etaleTopology_le_topology B)) (op x)).rightDerived i).obj F)) :
     letI := hasSheafify_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
     letI := hasSheafify_associatedTopology_of_category_succ B S hS
       (schemeStack.{u, t} B S hS Y).val.val.p
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
       (schemeStack.{u, t} B S hS Y).val.val.p
     IsZero ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
       (schemeStack.{u, t} B S hS Y).val.val.p
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
       (etaleTopology_le_topology B) i).obj F) := by
   let := hasSheafify_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ (schemeStack.{u, t} B S hS Y).val.val.p)
   let := hasSheafify_associatedTopology_of_category_succ B S hS
     (schemeStack.{u, t} B S hS Y).val.val.p
   let := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
     (schemeStack.{u, t} B S hS Y).val.val.p
   let c := schemeMapOfFunctor B S hS f.hom.hom
   refine isZero_moduleSheafHigherDirectImage_of_rightAdjoint B S hS
-    (schemeStack.{u, t} B S hS Y).val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
+    (schemeStack.{u, t} B S hS Y).val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
     (schemeStack.{u, t} B S hS Y).val.isFiberedInGroupoids
     (schemeStackAdjunction B S hS f) (etaleTopology B) (etaleTopology_le_topology B) i F
-    (fun y => IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (fun y => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((schemeStack.{u, t} B S hS Y).val.val.p.obj y))) ?_ ?_
   · intro y
     obtain ⟨I, z, π, haff, -, -, hc⟩ := exists_affine_etale_ofArrows B S hS
@@ -312,7 +314,7 @@ theorem isZero_moduleSheafHigherDirectImage_schemeStack_of_affine
     have hw : ((schemeStack.{u, t} B S hS Y).val.val.p.obj
           (f.hom.hom.obj ((Over.pullback c).obj y))) =
         ((Over.pullback c).obj y).left := f.hom.hom.w_obj _
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((schemeStack.{u, t} B S hS Y).val.val.p.obj (f.hom.hom.obj ((Over.pullback c).obj y))))
     rw [hw]
     exact isAffine_toScheme_pullback B S hS _ _ hy hX hY
@@ -322,3 +324,4 @@ end SchemeStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -77,15 +77,17 @@ arises.
 * [Stacks Project, Tag 06Q4](https://stacks.math.columbia.edu/tag/06Q4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06Q4**, the local assertion. A base change of a 1-morphism of algebraic stacks over
 `S` which is locally of finite presentation is locally of finite presentation: if `P` is a 2-fibre
@@ -101,8 +103,8 @@ existential one. Local finite presentation is smooth local on the source-and-tar
 theorem isLocallyOfFinitePresentation_baseChange
     {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsLocallyOfFinitePresentation B S hS f) :
     IsLocallyOfFinitePresentation B S hS P.fst := by
   have : (Stack.spaceProperty B S hS
@@ -126,15 +128,16 @@ local assertion above, the second by **Stacks 050V** and the third by **Stacks 0
 @[stacks 06Q4 "finite presentation"]
 theorem isFinitePresentation_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsFinitePresentation B S hS f) :
     IsFinitePresentation B S hS P.fst :=
   ⟨isLocallyOfFinitePresentation_baseChange B S hS f g P hP hf.1,
     Stack.isQuasiCompactMorphism_baseChange B S hS f g P hP hf.2.1,
     isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS f g P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hf.2.2⟩
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hf.2.2⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

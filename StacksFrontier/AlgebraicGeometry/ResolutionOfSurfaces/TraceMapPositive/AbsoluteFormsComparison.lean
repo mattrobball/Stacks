@@ -69,56 +69,56 @@ variable (Λ A : Type*) [CommRing Λ] [CommRing A] [Algebra Λ A]
 
 /-- **The comparison map `Ω^n_{A/ℤ} → Ω^n_{A/Λ}`**: the `n`-th exterior power of the canonical
 surjection of the absolute differentials onto the differentials relative to `Λ`. -/
-def absoluteToRelative (n : ℕ) : ⋀[A]^n Ω[A⁄ℤ] →ₗ[A] ⋀[A]^n Ω[A⁄Λ] :=
+def _root_.Stacks.KaehlerDifferential.absoluteToRelative (n : ℕ) : ⋀[A]^n Ω[A⁄ℤ] →ₗ[A] ⋀[A]^n Ω[A⁄Λ] :=
   exteriorPower.map n (KaehlerDifferential.map ℤ Λ A A)
 
 /-- The comparison map sends a wedge `v₁ ∧ ⋯ ∧ vₙ` of absolute differentials to the wedge of their
 images in `Ω_{A/Λ}`. -/
 @[simp]
-theorem absoluteToRelative_ιMulti (n : ℕ) (v : Fin n → Ω[A⁄ℤ]) :
-    absoluteToRelative Λ A n (exteriorPower.ιMulti A n v) =
+theorem _root_.Stacks.KaehlerDifferential.absoluteToRelative_ιMulti (n : ℕ) (v : Fin n → Ω[A⁄ℤ]) :
+    Stacks.KaehlerDifferential.absoluteToRelative Λ A n (exteriorPower.ιMulti A n v) =
       exteriorPower.ιMulti A n fun i => KaehlerDifferential.map ℤ Λ A A (v i) :=
   exteriorPower.map_apply_ιMulti _ _
 
 /-- The comparison map sends `d_ℤ b₁ ∧ ⋯ ∧ d_ℤ bₙ` to `d_Λ b₁ ∧ ⋯ ∧ d_Λ bₙ`. -/
-theorem absoluteToRelative_ιMulti_D (n : ℕ) (b : Fin n → A) :
-    absoluteToRelative Λ A n (exteriorPower.ιMulti A n fun i => D ℤ A (b i)) =
+theorem _root_.Stacks.KaehlerDifferential.absoluteToRelative_ιMulti_D (n : ℕ) (b : Fin n → A) :
+    Stacks.KaehlerDifferential.absoluteToRelative Λ A n (exteriorPower.ιMulti A n fun i => D ℤ A (b i)) =
       exteriorPower.ιMulti A n fun i => D Λ A (b i) := by
-  rw [absoluteToRelative_ιMulti]
+  rw [Stacks.KaehlerDifferential.absoluteToRelative_ιMulti]
   simp only [map_D, Algebra.algebraMap_self, RingHom.id_apply]
 
 /-- The comparison map `Ω^n_{A/ℤ} → Ω^n_{A/Λ}` is surjective. -/
-theorem absoluteToRelative_surjective (n : ℕ) :
-    Function.Surjective (absoluteToRelative Λ A n) :=
+theorem _root_.Stacks.KaehlerDifferential.absoluteToRelative_surjective (n : ℕ) :
+    Function.Surjective (Stacks.KaehlerDifferential.absoluteToRelative Λ A n) :=
   exteriorPower.map_surjective (KaehlerDifferential.map_surjective ℤ Λ A)
 
 /-- The comparison maps are multiplicative for the wedge product. -/
-theorem absoluteToRelative_wedgeMul (i j : ℕ) (α : ⋀[A]^i Ω[A⁄ℤ]) (β : ⋀[A]^j Ω[A⁄ℤ]) :
-    absoluteToRelative Λ A (i + j) (exteriorPower.wedgeMul i j α β) =
-      exteriorPower.wedgeMul i j (absoluteToRelative Λ A i α) (absoluteToRelative Λ A j β) :=
-  exteriorPower.wedgeMul_map i j _ α β
+theorem _root_.Stacks.KaehlerDifferential.absoluteToRelative_wedgeMul (i j : ℕ) (α : ⋀[A]^i Ω[A⁄ℤ]) (β : ⋀[A]^j Ω[A⁄ℤ]) :
+    Stacks.KaehlerDifferential.absoluteToRelative Λ A (i + j) (Stacks.exteriorPower.wedgeMul i j α β) =
+      Stacks.exteriorPower.wedgeMul i j (Stacks.KaehlerDifferential.absoluteToRelative Λ A i α) (Stacks.KaehlerDifferential.absoluteToRelative Λ A j β) :=
+  Stacks.exteriorPower.wedgeMul_map i j _ α β
 
 /-- In degree zero the comparison map is the identity of `A`. -/
-theorem zeroEquiv_absoluteToRelative (ω : ⋀[A]^0 Ω[A⁄ℤ]) :
-    exteriorPower.zeroEquiv A (Ω[A⁄Λ]) (absoluteToRelative Λ A 0 ω) =
+theorem _root_.Stacks.KaehlerDifferential.zeroEquiv_absoluteToRelative (ω : ⋀[A]^0 Ω[A⁄ℤ]) :
+    exteriorPower.zeroEquiv A (Ω[A⁄Λ]) (Stacks.KaehlerDifferential.absoluteToRelative Λ A 0 ω) =
       exteriorPower.zeroEquiv A (Ω[A⁄ℤ]) ω :=
   LinearMap.congr_fun (exteriorPower.zeroEquiv_naturality _) ω
 
 /-- **The comparison maps commute with the de Rham differentials.**  Both composites send
 `b₀ · (db₁ ∧ ⋯ ∧ db_n)` to `db₀ ∧ ⋯ ∧ db_n`, and those elements span `Ω^n_{A/ℤ}` over `ℤ`. -/
-theorem absoluteToRelative_deRhamDifferential (n : ℕ) (η : ⋀[A]^n Ω[A⁄ℤ]) :
-    absoluteToRelative Λ A (n + 1) (deRhamDifferential (A := ℤ) n η) =
-      deRhamDifferential (A := Λ) n (absoluteToRelative Λ A n η) := by
-  have key : ((absoluteToRelative Λ A (n + 1)).restrictScalars ℤ) ∘ₗ
-      deRhamDifferential (A := ℤ) (B := A) n =
-      (deRhamDifferential (A := Λ) (B := A) n).restrictScalars ℤ ∘ₗ
-        ((absoluteToRelative Λ A n).restrictScalars ℤ) := by
-    refine LinearMap.ext_on (Crystalline.span_range_smul_ιMulti_eq_top (R := ℤ) (D ℤ A)
+theorem _root_.Stacks.KaehlerDifferential.absoluteToRelative_deRhamDifferential (n : ℕ) (η : ⋀[A]^n Ω[A⁄ℤ]) :
+    Stacks.KaehlerDifferential.absoluteToRelative Λ A (n + 1) (Stacks.KaehlerDifferential.deRhamDifferential (A := ℤ) n η) =
+      Stacks.KaehlerDifferential.deRhamDifferential (A := Λ) n (Stacks.KaehlerDifferential.absoluteToRelative Λ A n η) := by
+  have key : ((Stacks.KaehlerDifferential.absoluteToRelative Λ A (n + 1)).restrictScalars ℤ) ∘ₗ
+      Stacks.KaehlerDifferential.deRhamDifferential (A := ℤ) (B := A) n =
+      (Stacks.KaehlerDifferential.deRhamDifferential (A := Λ) (B := A) n).restrictScalars ℤ ∘ₗ
+        ((Stacks.KaehlerDifferential.absoluteToRelative Λ A n).restrictScalars ℤ) := by
+    refine LinearMap.ext_on (Stacks.Crystalline.span_range_smul_ιMulti_eq_top (R := ℤ) (D ℤ A)
       (span_range_derivation ℤ A) n) ?_
     rintro _ ⟨b, rfl⟩
     simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply]
-    rw [deRhamDifferential_smul_ιMulti_D n b, absoluteToRelative_ιMulti_D, map_smul,
-      absoluteToRelative_ιMulti_D, deRhamDifferential_smul_ιMulti_D n b]
+    rw [Stacks.KaehlerDifferential.deRhamDifferential_smul_ιMulti_D n b, Stacks.KaehlerDifferential.absoluteToRelative_ιMulti_D, map_smul,
+      Stacks.KaehlerDifferential.absoluteToRelative_ιMulti_D, Stacks.KaehlerDifferential.deRhamDifferential_smul_ιMulti_D n b]
   exact LinearMap.congr_fun key η
 
 end Comparison
@@ -127,7 +127,7 @@ section Kernel
 
 /-- The kernel of `Ω_{B/A₀} → Ω_{B/A}` for a tower `A₀ → A → B` is generated over `B` by the
 differentials of the elements of `A`. -/
-theorem ker_map_le_span_D_algebraMap (A₀ A B : Type*) [CommRing A₀] [CommRing A] [CommRing B]
+theorem _root_.Stacks.KaehlerDifferential.ker_map_le_span_D_algebraMap (A₀ A B : Type*) [CommRing A₀] [CommRing A] [CommRing B]
     [Algebra A₀ A] [Algebra A₀ B] [Algebra A B] [IsScalarTower A₀ A B] :
     LinearMap.ker (KaehlerDifferential.map A₀ A B B) ≤
       Submodule.span B (Set.range fun a : A => D A₀ B (algebraMap A B a)) := by
@@ -153,13 +153,13 @@ theorem ker_map_le_span_D_algebraMap (A₀ A B : Type*) [CommRing A₀] [CommRin
 
 /-- The kernel of `⋀^{n+1}` of a surjection `q` is spanned by the wedges whose first factor lies
 in the kernel of `q`. -/
-theorem ker_exteriorPower_map_le_span {K M N : Type*} [CommRing K] [AddCommGroup M] [Module K M]
+theorem _root_.Stacks.KaehlerDifferential.ker_exteriorPower_map_le_span {K M N : Type*} [CommRing K] [AddCommGroup M] [Module K M]
     [AddCommGroup N] [Module K N] (q : M →ₗ[K] N) (hq : Function.Surjective q) (n : ℕ) :
     LinearMap.ker (exteriorPower.map (n + 1) q) ≤
       Submodule.span K {z | ∃ (a : M) (s : Fin n → M),
         q a = 0 ∧ z = exteriorPower.ιMulti K (n + 1) (Fin.cons a s)} := by
   intro z hz
-  obtain ⟨t, rfl⟩ := exterior_ker_le_im_beta q.ker.subtype q hq
+  obtain ⟨t, rfl⟩ := Stacks.exterior_ker_le_im_beta q.ker.subtype q hq
     (Submodule.range_subtype _).symm.le n hz
   clear hz
   induction t using TensorProduct.inductionOn with
@@ -174,7 +174,7 @@ theorem ker_exteriorPower_map_le_span {K M N : Type*} [CommRing K] [AddCommGroup
       apply Submodule.subset_span
       refine ⟨a, s, a.property, ?_⟩
       apply Subtype.ext
-      simp only [ExtPow.beta_tmul, exteriorPower.ιMulti_apply_coe,
+      simp only [Stacks.ExtPow.beta_tmul, exteriorPower.ιMulti_apply_coe,
         ExteriorAlgebra.ιMulti_succ_apply, Fin.cons_zero]
       rfl
     | zero => simp
@@ -184,14 +184,14 @@ theorem ker_exteriorPower_map_le_span {K M N : Type*} [CommRing K] [AddCommGroup
       simpa only [TensorProduct.tmul_smul, map_smul] using Submodule.smul_mem _ r hx
 
 /-- A wedge with a degree-one element in front, read in degree `n + 1`. -/
-theorem degCongr_wedgeMul_one {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
+theorem _root_.Stacks.KaehlerDifferential.degCongr_wedgeMul_one {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
     (n : ℕ) (m : M) (s : Fin n → M) :
-    exteriorPower.degCongr (Nat.add_comm 1 n)
-        (exteriorPower.wedgeMul 1 n (exteriorPower.ιMulti K 1 fun _ => m)
+    Stacks.exteriorPower.degCongr (Nat.add_comm 1 n)
+        (Stacks.exteriorPower.wedgeMul 1 n (exteriorPower.ιMulti K 1 fun _ => m)
           (exteriorPower.ιMulti K n s)) =
       exteriorPower.ιMulti K (n + 1) (Fin.cons m s) :=
   Subtype.ext (by
-    simp only [exteriorPower.coe_degCongr, exteriorPower.wedgeMul_apply_coe,
+    simp only [Stacks.exteriorPower.coe_degCongr, Stacks.exteriorPower.wedgeMul_apply_coe,
       exteriorPower.ιMulti_apply_coe, ExteriorAlgebra.ιMulti_succ_apply, Fin.cons_zero,
       ExteriorAlgebra.ιMulti_zero_apply, mul_one]
     rfl)
@@ -200,25 +200,25 @@ variable (Λ A : Type*) [CommRing Λ] [CommRing A] [Algebra Λ A]
 
 /-- **The kernel of `Ω^{n+1}_{A/ℤ} → Ω^{n+1}_{A/Λ}`** is spanned over `A` by the wedges
 `dλ ∧ η`, `λ ∈ Λ`, `η ∈ Ω^n_{A/ℤ}`. -/
-theorem ker_absoluteToRelative_le (n : ℕ) :
-    LinearMap.ker (absoluteToRelative Λ A (n + 1)) ≤
+theorem _root_.Stacks.KaehlerDifferential.ker_absoluteToRelative_le (n : ℕ) :
+    LinearMap.ker (Stacks.KaehlerDifferential.absoluteToRelative Λ A (n + 1)) ≤
       Submodule.span A (Set.range fun lη : Λ × ⋀[A]^n Ω[A⁄ℤ] =>
-        exteriorPower.degCongr (Nat.add_comm 1 n)
-          (exteriorPower.wedgeMul 1 n
+        Stacks.exteriorPower.degCongr (Nat.add_comm 1 n)
+          (Stacks.exteriorPower.wedgeMul 1 n
             (exteriorPower.ιMulti A 1 fun _ => D ℤ A (algebraMap Λ A lη.1)) lη.2)) := by
   set G := Submodule.span A (Set.range fun lη : Λ × ⋀[A]^n Ω[A⁄ℤ] =>
-    exteriorPower.degCongr (Nat.add_comm 1 n)
-      (exteriorPower.wedgeMul 1 n
+    Stacks.exteriorPower.degCongr (Nat.add_comm 1 n)
+      (Stacks.exteriorPower.wedgeMul 1 n
         (exteriorPower.ιMulti A 1 fun _ => D ℤ A (algebraMap Λ A lη.1)) lη.2)) with hG
-  refine (ker_exteriorPower_map_le_span _ (KaehlerDifferential.map_surjective ℤ Λ A) n).trans ?_
+  refine (Stacks.KaehlerDifferential.ker_exteriorPower_map_le_span _ (KaehlerDifferential.map_surjective ℤ Λ A) n).trans ?_
   rw [Submodule.span_le]
   rintro _ ⟨a, s, ha, rfl⟩
-  have ha' := ker_map_le_span_D_algebraMap ℤ Λ A ha
+  have ha' := Stacks.KaehlerDifferential.ker_map_le_span_D_algebraMap ℤ Λ A ha
   clear ha
   induction ha' using Submodule.span_induction with
   | mem v hv =>
       obtain ⟨l, rfl⟩ := hv
-      rw [← degCongr_wedgeMul_one]
+      rw [← Stacks.KaehlerDifferential.degCongr_wedgeMul_one]
       exact Submodule.subset_span ⟨(l, exteriorPower.ιMulti A n s), rfl⟩
   | zero =>
       rw [(exteriorPower.ιMulti A (n + 1)).map_coord_zero 0 (Fin.cons_zero _ _)]
@@ -246,7 +246,7 @@ variable (Λ R S : Type u) [CommRing Λ] [CommRing R] [CommRing S] [Algebra Λ R
 
 /-- Changing the base from `ℤ` to `Λ` commutes with the pull-back of differentials along
 `R → S`. -/
-theorem map_map_int_eq (w : Ω[R⁄ℤ]) :
+theorem _root_.Stacks.KaehlerDifferential.map_map_int_eq (w : Ω[R⁄ℤ]) :
     KaehlerDifferential.map ℤ Λ S S (KaehlerDifferential.map ℤ ℤ R S w) =
       KaehlerDifferential.map Λ Λ R S (KaehlerDifferential.map ℤ Λ R R w) := by
   refine LinearMap.congr_fun (LinearMap.ext_on_range (R := R) (v := D ℤ R)
@@ -259,21 +259,21 @@ theorem map_map_int_eq (w : Ω[R⁄ℤ]) :
 /-- **The comparison maps are compatible with the pull-back of forms** along `R → S`: absolute
 forms are pulled back by `⋀^n` of `Ω_{R/ℤ} → Ω_{S/ℤ}` and relative forms by
 `KaehlerDifferential.mapExteriorPower`. -/
-theorem absoluteToRelative_formsMap (n : ℕ) (ω : ⋀[R]^n Ω[R⁄ℤ]) :
-    absoluteToRelative Λ S n (ExteriorAlgebra.powMapₛₗ n (algebraMap R S)
+theorem _root_.Stacks.KaehlerDifferential.absoluteToRelative_formsMap (n : ℕ) (ω : ⋀[R]^n Ω[R⁄ℤ]) :
+    Stacks.KaehlerDifferential.absoluteToRelative Λ S n (Stacks.ExteriorAlgebra.powMapₛₗ n (algebraMap R S)
         (Stacks.DeRham.kaehlerMapₛₗ R S) ω) =
-      mapExteriorPower Λ R S n (absoluteToRelative Λ R n ω) := by
+      Stacks.KaehlerDifferential.mapExteriorPower Λ R S n (Stacks.KaehlerDifferential.absoluteToRelative Λ R n ω) := by
   have hω : ω ∈ Submodule.span R (Set.range (exteriorPower.ιMulti R n)) := by
     rw [exteriorPower.ιMulti_span]
     trivial
   induction hω using Submodule.span_induction with
   | mem v hv =>
       obtain ⟨v, rfl⟩ := hv
-      rw [ExteriorAlgebra.powMapₛₗ_ιMulti, absoluteToRelative_ιMulti, absoluteToRelative_ιMulti,
-        mapExteriorPower_ιMulti]
+      rw [Stacks.ExteriorAlgebra.powMapₛₗ_ιMulti, Stacks.KaehlerDifferential.absoluteToRelative_ιMulti, Stacks.KaehlerDifferential.absoluteToRelative_ιMulti,
+        Stacks.KaehlerDifferential.mapExteriorPower_ιMulti]
       congr 1
       funext i
-      exact map_map_int_eq Λ R S (v i)
+      exact Stacks.KaehlerDifferential.map_map_int_eq Λ R S (v i)
   | zero => simp only [map_zero]
   | add x y _ _ hx hy => simp only [map_add, hx, hy]
   | smul r x _ hx =>
@@ -283,10 +283,10 @@ end PullBack
 
 /-- A family of maps between exterior powers commutes with reindexing along an equality of
 degrees. -/
-theorem family_degCongr {K K' M N : Type*} [CommRing K] [CommRing K'] [AddCommGroup M]
+theorem _root_.Stacks.KaehlerDifferential.family_degCongr {K K' M N : Type*} [CommRing K] [CommRing K'] [AddCommGroup M]
     [Module K M] [AddCommGroup N] [Module K' N]
     (F : (n : ℕ) → ⋀[K]^n M → ⋀[K']^n N) {m n : ℕ} (h : m = n) (y : ⋀[K]^m M) :
-    F n (exteriorPower.degCongr h y) = exteriorPower.degCongr h (F m y) := by
+    F n (Stacks.exteriorPower.degCongr h y) = Stacks.exteriorPower.degCongr h (F m y) := by
   subst h
   rfl
 
@@ -299,45 +299,45 @@ variable (Λ) in
 /-- **A family linear over the forms of `R` kills the kernel of `Ω^n_{S/ℤ} → Ω^n_{S/Λ}` modulo
 the kernel of `Ω^n_{R/ℤ} → Ω^n_{R/Λ}`**: `Θ(dλ ∧ η) = dλ ∧ Θ(η)`, and `dλ` vanishes in
 `Ω_{R/Λ}`. -/
-theorem ker_absoluteToRelative_le_ker_comp
+theorem _root_.Stacks.KaehlerDifferential.ker_absoluteToRelative_le_ker_comp
     (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ]) (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ)
     (n : ℕ) :
-    LinearMap.ker ((absoluteToRelative Λ S n).restrictScalars R) ≤
-      LinearMap.ker (absoluteToRelative Λ R n ∘ₗ Θ n) := by
+    LinearMap.ker ((Stacks.KaehlerDifferential.absoluteToRelative Λ S n).restrictScalars R) ≤
+      LinearMap.ker (Stacks.KaehlerDifferential.absoluteToRelative Λ R n ∘ₗ Θ n) := by
   intro x hx
   rw [LinearMap.mem_ker, LinearMap.restrictScalars_apply] at hx
   rw [LinearMap.mem_ker, LinearMap.comp_apply]
   cases n with
   | zero =>
       have hx0 : x = 0 := by
-        have h := zeroEquiv_absoluteToRelative Λ S x
+        have h := Stacks.KaehlerDifferential.zeroEquiv_absoluteToRelative Λ S x
         rw [hx, map_zero] at h
         exact (exteriorPower.zeroEquiv S (Ω[S⁄ℤ])).injective (h.symm.trans (map_zero _).symm)
       rw [hx0, map_zero, map_zero]
   | succ k =>
-  have hmem := ker_absoluteToRelative_le Λ S k hx
+  have hmem := Stacks.KaehlerDifferential.ker_absoluteToRelative_le Λ S k hx
   -- the generators, multiplied by any scalar of `S`, are killed
   have hgen : ∀ (l : Λ) (η : ⋀[S]^k Ω[S⁄ℤ]),
-      absoluteToRelative Λ R (k + 1) (Θ (k + 1) (exteriorPower.degCongr (Nat.add_comm 1 k)
-        (exteriorPower.wedgeMul 1 k
+      Stacks.KaehlerDifferential.absoluteToRelative Λ R (k + 1) (Θ (k + 1) (Stacks.exteriorPower.degCongr (Nat.add_comm 1 k)
+        (Stacks.exteriorPower.wedgeMul 1 k
           (exteriorPower.ιMulti S 1 fun _ => D ℤ S (algebraMap Λ S l)) η))) = 0 := by
     intro l η
     have hpull : (exteriorPower.ιMulti S 1 fun _ => D ℤ S (algebraMap Λ S l)) =
-        ExteriorAlgebra.powMapₛₗ 1 (algebraMap R S) (Stacks.DeRham.kaehlerMapₛₗ R S)
+        Stacks.ExteriorAlgebra.powMapₛₗ 1 (algebraMap R S) (Stacks.DeRham.kaehlerMapₛₗ R S)
           (exteriorPower.ιMulti R 1 fun _ => D ℤ R (algebraMap Λ R l)) := by
-      rw [ExteriorAlgebra.powMapₛₗ_ιMulti]
+      rw [Stacks.ExteriorAlgebra.powMapₛₗ_ιMulti]
       congr 1
       funext _
       change _ = KaehlerDifferential.map ℤ ℤ R S _
       rw [map_D, ← IsScalarTower.algebraMap_apply]
-    rw [family_degCongr (fun n => ⇑(Θ n)), hpull, hΘ 1 k,
-      family_degCongr (fun n => ⇑(absoluteToRelative Λ R n)), absoluteToRelative_wedgeMul,
-      absoluteToRelative_ιMulti_D]
+    rw [Stacks.KaehlerDifferential.family_degCongr (fun n => ⇑(Θ n)), hpull, hΘ 1 k,
+      Stacks.KaehlerDifferential.family_degCongr (fun n => ⇑(Stacks.KaehlerDifferential.absoluteToRelative Λ R n)), Stacks.KaehlerDifferential.absoluteToRelative_wedgeMul,
+      Stacks.KaehlerDifferential.absoluteToRelative_ιMulti_D]
     have hz : (exteriorPower.ιMulti R 1 fun _ => D Λ R (algebraMap Λ R l)) = 0 := by
       rw [Derivation.map_algebraMap]
       exact (exteriorPower.ιMulti R 1).map_coord_zero 0 rfl
     rw [hz, LinearMap.map_zero₂, LinearEquiv.map_zero]
-  suffices h : ∀ c : S, absoluteToRelative Λ R (k + 1) (Θ (k + 1) (c • x)) = 0 by
+  suffices h : ∀ c : S, Stacks.KaehlerDifferential.absoluteToRelative Λ R (k + 1) (Θ (k + 1) (c • x)) = 0 by
     simpa only [one_smul] using h 1
   clear hx
   induction hmem using Submodule.span_induction with
@@ -355,101 +355,101 @@ variable (Λ) in
 `Θ^n : Ω^n_{S/ℤ} → Ω^n_{R/ℤ}` which is linear over the forms of `R`: the unique map with
 `relativeTrace (ω mod Λ) = Θ(ω) mod Λ`.  This is the passage from (2) to (3) in Stacks,
 Proposition 0FLC. -/
-def relativeTrace (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
+def _root_.Stacks.KaehlerDifferential.relativeTrace (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
     (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ) (n : ℕ) : ⋀[S]^n Ω[S⁄Λ] →ₗ[R] ⋀[R]^n Ω[R⁄Λ] :=
-  ((LinearMap.ker ((absoluteToRelative Λ S n).restrictScalars R)).liftQ
-      (absoluteToRelative Λ R n ∘ₗ Θ n) (ker_absoluteToRelative_le_ker_comp Λ Θ hΘ n)).comp
-    (LinearMap.quotKerEquivOfSurjective ((absoluteToRelative Λ S n).restrictScalars R)
-      (absoluteToRelative_surjective Λ S n)).symm.toLinearMap
+  ((LinearMap.ker ((Stacks.KaehlerDifferential.absoluteToRelative Λ S n).restrictScalars R)).liftQ
+      (Stacks.KaehlerDifferential.absoluteToRelative Λ R n ∘ₗ Θ n) (Stacks.KaehlerDifferential.ker_absoluteToRelative_le_ker_comp Λ Θ hΘ n)).comp
+    (LinearMap.quotKerEquivOfSurjective ((Stacks.KaehlerDifferential.absoluteToRelative Λ S n).restrictScalars R)
+      (Stacks.KaehlerDifferential.absoluteToRelative_surjective Λ S n)).symm.toLinearMap
 
 variable (Λ) in
 /-- **The defining property of the trace on relative forms**: it is induced by `Θ`. -/
-theorem relativeTrace_absoluteToRelative (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
+theorem _root_.Stacks.KaehlerDifferential.relativeTrace_absoluteToRelative (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
     (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ) (n : ℕ) (x : ⋀[S]^n Ω[S⁄ℤ]) :
-    relativeTrace Λ Θ hΘ n (absoluteToRelative Λ S n x) =
-      absoluteToRelative Λ R n (Θ n x) := by
-  unfold relativeTrace
+    Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ n (Stacks.KaehlerDifferential.absoluteToRelative Λ S n x) =
+      Stacks.KaehlerDifferential.absoluteToRelative Λ R n (Θ n x) := by
+  unfold Stacks.KaehlerDifferential.relativeTrace
   rw [LinearMap.comp_apply]
-  rw [show absoluteToRelative Λ S n x = LinearMap.quotKerEquivOfSurjective
-      ((absoluteToRelative Λ S n).restrictScalars R) (absoluteToRelative_surjective Λ S n)
+  rw [show Stacks.KaehlerDifferential.absoluteToRelative Λ S n x = LinearMap.quotKerEquivOfSurjective
+      ((Stacks.KaehlerDifferential.absoluteToRelative Λ S n).restrictScalars R) (Stacks.KaehlerDifferential.absoluteToRelative_surjective Λ S n)
         (Submodule.Quotient.mk x) from rfl]
   rw [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, Submodule.liftQ_apply,
     LinearMap.comp_apply]
 
 variable (Λ) in
 /-- The trace on relative forms is the only map with the defining property. -/
-theorem eq_relativeTrace (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
+theorem _root_.Stacks.KaehlerDifferential.eq_relativeTrace (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
     (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ) (n : ℕ) (θ : ⋀[S]^n Ω[S⁄Λ] →ₗ[R] ⋀[R]^n Ω[R⁄Λ])
-    (hθ : ∀ x, θ (absoluteToRelative Λ S n x) = absoluteToRelative Λ R n (Θ n x)) :
-    θ = relativeTrace Λ Θ hΘ n := by
+    (hθ : ∀ x, θ (Stacks.KaehlerDifferential.absoluteToRelative Λ S n x) = Stacks.KaehlerDifferential.absoluteToRelative Λ R n (Θ n x)) :
+    θ = Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ n := by
   refine LinearMap.ext fun y => ?_
-  obtain ⟨x, rfl⟩ := absoluteToRelative_surjective Λ S n y
-  rw [hθ, relativeTrace_absoluteToRelative]
+  obtain ⟨x, rfl⟩ := Stacks.KaehlerDifferential.absoluteToRelative_surjective Λ S n y
+  rw [hθ, Stacks.KaehlerDifferential.relativeTrace_absoluteToRelative]
 
 variable (Λ) in
 /-- **The trace on relative forms is linear over the relative forms of `R`**:
 `Θ(α ∧ β) = α ∧ Θ(β)` for `α ∈ Ω^i_{R/Λ}` and `β ∈ Ω^j_{S/Λ}`. -/
-theorem relativeTrace_wedgeMul (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
+theorem _root_.Stacks.KaehlerDifferential.relativeTrace_wedgeMul (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
     (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ) (i j : ℕ) (α : ⋀[R]^i Ω[R⁄Λ]) (β : ⋀[S]^j Ω[S⁄Λ]) :
-    relativeTrace Λ Θ hΘ (i + j)
-        (exteriorPower.wedgeMul i j (mapExteriorPower Λ R S i α) β) =
-      exteriorPower.wedgeMul i j α (relativeTrace Λ Θ hΘ j β) := by
-  obtain ⟨α', rfl⟩ := absoluteToRelative_surjective Λ R i α
-  obtain ⟨β', rfl⟩ := absoluteToRelative_surjective Λ S j β
-  rw [← absoluteToRelative_formsMap, ← absoluteToRelative_wedgeMul,
-    relativeTrace_absoluteToRelative, hΘ, absoluteToRelative_wedgeMul,
-    relativeTrace_absoluteToRelative]
+    Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ (i + j)
+        (Stacks.exteriorPower.wedgeMul i j (Stacks.KaehlerDifferential.mapExteriorPower Λ R S i α) β) =
+      Stacks.exteriorPower.wedgeMul i j α (Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ j β) := by
+  obtain ⟨α', rfl⟩ := Stacks.KaehlerDifferential.absoluteToRelative_surjective Λ R i α
+  obtain ⟨β', rfl⟩ := Stacks.KaehlerDifferential.absoluteToRelative_surjective Λ S j β
+  rw [← Stacks.KaehlerDifferential.absoluteToRelative_formsMap, ← Stacks.KaehlerDifferential.absoluteToRelative_wedgeMul,
+    Stacks.KaehlerDifferential.relativeTrace_absoluteToRelative, hΘ, Stacks.KaehlerDifferential.absoluteToRelative_wedgeMul,
+    Stacks.KaehlerDifferential.relativeTrace_absoluteToRelative]
 
 variable (Λ) in
 /-- **The trace on relative forms commutes with the de Rham differentials**, when `Θ` does. -/
-theorem relativeTrace_deRhamDifferential
+theorem _root_.Stacks.KaehlerDifferential.relativeTrace_deRhamDifferential
     (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ]) (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ)
     (hd : Stacks.FormsTrace.CommutesWithD R S Θ)
     (n : ℕ) (β : ⋀[S]^n Ω[S⁄Λ]) :
-    relativeTrace Λ Θ hΘ (n + 1) (deRhamDifferential (A := Λ) n β) =
-      deRhamDifferential (A := Λ) n (relativeTrace Λ Θ hΘ n β) := by
-  obtain ⟨β', rfl⟩ := absoluteToRelative_surjective Λ S n β
-  rw [← absoluteToRelative_deRhamDifferential, relativeTrace_absoluteToRelative, hd,
-    absoluteToRelative_deRhamDifferential, relativeTrace_absoluteToRelative]
+    Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ (n + 1) (Stacks.KaehlerDifferential.deRhamDifferential (A := Λ) n β) =
+      Stacks.KaehlerDifferential.deRhamDifferential (A := Λ) n (Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ n β) := by
+  obtain ⟨β', rfl⟩ := Stacks.KaehlerDifferential.absoluteToRelative_surjective Λ S n β
+  rw [← Stacks.KaehlerDifferential.absoluteToRelative_deRhamDifferential, Stacks.KaehlerDifferential.relativeTrace_absoluteToRelative, hd,
+    Stacks.KaehlerDifferential.absoluteToRelative_deRhamDifferential, Stacks.KaehlerDifferential.relativeTrace_absoluteToRelative]
 
 variable (Λ) in
 /-- In degree zero the trace on relative forms is `Θ⁰`. -/
-theorem zeroEquiv_relativeTrace_zero (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
+theorem _root_.Stacks.KaehlerDifferential.zeroEquiv_relativeTrace_zero (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
     (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ) (s : S) :
     exteriorPower.zeroEquiv R (Ω[R⁄Λ])
-        (relativeTrace Λ Θ hΘ 0 ((exteriorPower.zeroEquiv S (Ω[S⁄Λ])).symm s)) =
+        (Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ 0 ((exteriorPower.zeroEquiv S (Ω[S⁄Λ])).symm s)) =
       exteriorPower.zeroEquiv R (Ω[R⁄ℤ])
         (Θ 0 ((exteriorPower.zeroEquiv S (Ω[S⁄ℤ])).symm s)) := by
   have hs : (exteriorPower.zeroEquiv S (Ω[S⁄Λ])).symm s =
-      absoluteToRelative Λ S 0 ((exteriorPower.zeroEquiv S (Ω[S⁄ℤ])).symm s) := by
+      Stacks.KaehlerDifferential.absoluteToRelative Λ S 0 ((exteriorPower.zeroEquiv S (Ω[S⁄ℤ])).symm s) := by
     apply (exteriorPower.zeroEquiv S (Ω[S⁄Λ])).injective
-    rw [zeroEquiv_absoluteToRelative, LinearEquiv.apply_symm_apply,
+    rw [Stacks.KaehlerDifferential.zeroEquiv_absoluteToRelative, LinearEquiv.apply_symm_apply,
       LinearEquiv.apply_symm_apply]
-  rw [hs, relativeTrace_absoluteToRelative, zeroEquiv_absoluteToRelative]
+  rw [hs, Stacks.KaehlerDifferential.relativeTrace_absoluteToRelative, Stacks.KaehlerDifferential.zeroEquiv_absoluteToRelative]
 
 variable (Λ) in
 /-- **The trace on relative forms as a map of de Rham complexes**
 `Ω^•_{S/Λ} ⟶ Ω^•_{R/Λ}`, for a family `Θ` linear over the forms of `R` and commuting with the
 absolute de Rham differentials (Stacks, Proposition 0FLC (3)). -/
-def relativeTraceComplex (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
+def _root_.Stacks.KaehlerDifferential.relativeTraceComplex (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
     (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ)
     (hd : Stacks.FormsTrace.CommutesWithD R S Θ) :
-    deRhamComplex Λ S ⟶ deRhamComplex Λ R :=
+    Stacks.KaehlerDifferential.deRhamComplex Λ S ⟶ Stacks.KaehlerDifferential.deRhamComplex Λ R :=
   CochainComplex.ofHom
-    (fun n => ModuleCat.ofHom ((relativeTrace Λ Θ hΘ n).restrictScalars Λ))
+    (fun n => ModuleCat.ofHom ((Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ n).restrictScalars Λ))
     fun n => by
       ext β
-      simp only [deRhamComplex_d]
-      exact relativeTrace_deRhamDifferential Λ Θ hΘ hd n β
+      simp only [Stacks.KaehlerDifferential.deRhamComplex_d]
+      exact Stacks.KaehlerDifferential.relativeTrace_deRhamDifferential Λ Θ hΘ hd n β
 
 /-- In degree `n`, the trace map of de Rham complexes is the relative trace on `n`-forms. -/
 @[simp]
-theorem relativeTraceComplex_f (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
+theorem _root_.Stacks.KaehlerDifferential.relativeTraceComplex_f (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
     (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ)
     (hd : Stacks.FormsTrace.CommutesWithD R S Θ)
     (n : ℕ) :
-    (relativeTraceComplex Λ Θ hΘ hd).f n =
-      ModuleCat.ofHom ((relativeTrace Λ Θ hΘ n).restrictScalars Λ) := rfl
+    (Stacks.KaehlerDifferential.relativeTraceComplex Λ Θ hΘ hd).f n =
+      ModuleCat.ofHom ((Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ n).restrictScalars Λ) := rfl
 
 end Descent
 
@@ -462,7 +462,7 @@ ring maps, with maps `A₀ → A` and `B₀ → B`, and let `θ₀ : Ω_{B₀/�
 `θ : Ω_{B/ℤ} → Ω_{A/ℤ}` be compatible with the pull-backs of differentials.  If `θ₀` sends
 `x₀ ^ (d - 1) dx₀` to `da₀`, then `θ` sends `x ^ (d - 1) dx` to `da` for the images `x` of `x₀`
 and `a` of `a₀`. -/
-theorem eq_D_of_baseChange {A₀ B₀ A B : Type*} [CommRing A₀] [CommRing B₀] [CommRing A]
+theorem _root_.Stacks.KaehlerDifferential.eq_D_of_baseChange {A₀ B₀ A B : Type*} [CommRing A₀] [CommRing B₀] [CommRing A]
     [CommRing B] [Algebra A₀ A] [Algebra B₀ B] (θ₀ : Ω[B₀⁄ℤ] → Ω[A₀⁄ℤ]) (θ : Ω[B⁄ℤ] → Ω[A⁄ℤ])
     (hθ : ∀ ω, θ (KaehlerDifferential.map ℤ ℤ B₀ B ω) =
       KaehlerDifferential.map ℤ ℤ A₀ A (θ₀ ω))
@@ -476,17 +476,17 @@ theorem eq_D_of_baseChange {A₀ B₀ A B : Type*} [CommRing A₀] [CommRing B�
 
 /-- The base of the universal `d`-th root, `ℤ[T]`, in universe `u`: the polynomial ring over `ℤ`
 in one variable indexed by `PUnit`. -/
-abbrev UniversalBase : Type u := MvPolynomial PUnit.{u + 1} ℤ
+abbrev _root_.Stacks.KaehlerDifferential.UniversalBase : Type u := MvPolynomial PUnit.{u + 1} ℤ
 
 /-- The variable `T` of `UniversalBase`. -/
-abbrev universalVar : UniversalBase.{u} := MvPolynomial.X PUnit.unit
+abbrev _root_.Stacks.KaehlerDifferential.universalVar : Stacks.KaehlerDifferential.UniversalBase.{u} := MvPolynomial.X PUnit.unit
 
 /-- **The universal `d`-th root**: `ℤ[T][x]/(x ^ d - T)` over `ℤ[T]`, in universe `u`. -/
-abbrev UniversalRoot (d : ℕ) : Type u := AdjoinRoot (X ^ d - C universalVar.{u})
+abbrev _root_.Stacks.KaehlerDifferential.UniversalRoot (d : ℕ) : Type u := AdjoinRoot (X ^ d - C Stacks.KaehlerDifferential.universalVar.{u})
 
 /-- The absolute differentials of a polynomial ring over `ℤ` are torsion free: `Ω_{ℤ[σ]/ℤ}` is
 free over the domain `ℤ[σ]`. -/
-theorem mvPolynomial_kaehler_eq_zero_of_natCast_smul {σ : Type*} {d : ℕ} (hd : 0 < d)
+theorem _root_.Stacks.KaehlerDifferential.mvPolynomial_kaehler_eq_zero_of_natCast_smul {σ : Type*} {d : ℕ} (hd : 0 < d)
     (ω : Ω[MvPolynomial σ ℤ⁄ℤ]) (h : ((d : MvPolynomial σ ℤ)) • ω = 0) : ω = 0 := by
   have hd' : (d : MvPolynomial σ ℤ) ≠ 0 := by exact_mod_cast hd.ne'
   apply (KaehlerDifferential.mvPolynomialBasis ℤ σ).repr.injective
@@ -507,43 +507,43 @@ formula `θ(b · ω) = Trace(b) · ω` sends `x ^ (d - 1) dx` to `dT`: the absol
 Θ(x ^ (d - 1) dx) = dT for the universal extension ℤ[T][x]/(x ^ d - T), from the projection
 formula alone
 -/
-theorem universalRoot_eq_D {d : ℕ} (hd : 0 < d)
-    (θ : Ω[UniversalRoot.{u} d⁄ℤ] →ₗ[UniversalBase.{u}] Ω[UniversalBase.{u}⁄ℤ])
-    (hθ : ∀ (b : UniversalRoot.{u} d) (ω : Ω[UniversalBase.{u}⁄ℤ]),
-      θ (b • KaehlerDifferential.map ℤ ℤ UniversalBase.{u} (UniversalRoot.{u} d) ω) =
-        Algebra.trace UniversalBase.{u} (UniversalRoot.{u} d) b • ω) :
-    θ (AdjoinRoot.root (X ^ d - C universalVar.{u}) ^ (d - 1) •
-        D ℤ (UniversalRoot.{u} d) (AdjoinRoot.root (X ^ d - C universalVar.{u}))) =
-      D ℤ UniversalBase.{u} universalVar.{u} :=
-  eq_D_of_smul_map_eq_trace_smul hd universalVar (AlgEquiv.refl) θ hθ
-    (mvPolynomial_kaehler_eq_zero_of_natCast_smul hd)
+theorem _root_.Stacks.KaehlerDifferential.universalRoot_eq_D {d : ℕ} (hd : 0 < d)
+    (θ : Ω[Stacks.KaehlerDifferential.UniversalRoot.{u} d⁄ℤ] →ₗ[Stacks.KaehlerDifferential.UniversalBase.{u}] Ω[Stacks.KaehlerDifferential.UniversalBase.{u}⁄ℤ])
+    (hθ : ∀ (b : Stacks.KaehlerDifferential.UniversalRoot.{u} d) (ω : Ω[Stacks.KaehlerDifferential.UniversalBase.{u}⁄ℤ]),
+      θ (b • KaehlerDifferential.map ℤ ℤ Stacks.KaehlerDifferential.UniversalBase.{u} (Stacks.KaehlerDifferential.UniversalRoot.{u} d) ω) =
+        Algebra.trace Stacks.KaehlerDifferential.UniversalBase.{u} (Stacks.KaehlerDifferential.UniversalRoot.{u} d) b • ω) :
+    θ (AdjoinRoot.root (X ^ d - C Stacks.KaehlerDifferential.universalVar.{u}) ^ (d - 1) •
+        D ℤ (Stacks.KaehlerDifferential.UniversalRoot.{u} d) (AdjoinRoot.root (X ^ d - C Stacks.KaehlerDifferential.universalVar.{u}))) =
+      D ℤ Stacks.KaehlerDifferential.UniversalBase.{u} Stacks.KaehlerDifferential.universalVar.{u} :=
+  Stacks.KaehlerDifferential.eq_D_of_smul_map_eq_trace_smul hd Stacks.KaehlerDifferential.universalVar (AlgEquiv.refl) θ hθ
+    (Stacks.KaehlerDifferential.mvPolynomial_kaehler_eq_zero_of_natCast_smul hd)
 
 /-- The map `ℤ[T] → R`, `T ↦ a`. -/
-abbrev universalBaseMap {R : Type*} [CommRing R] (a : R) : UniversalBase.{u} →+* R :=
+abbrev _root_.Stacks.KaehlerDifferential.universalBaseMap {R : Type*} [CommRing R] (a : R) : Stacks.KaehlerDifferential.UniversalBase.{u} →+* R :=
   (MvPolynomial.aeval fun _ => a).toRingHom
 
 /-- The map `ℤ[T] → R`, `T ↦ a`, sends `T` to `a`. -/
-theorem universalBaseMap_var {R : Type*} [CommRing R] (a : R) :
-    universalBaseMap.{u} a universalVar = a :=
+theorem _root_.Stacks.KaehlerDifferential.universalBaseMap_var {R : Type*} [CommRing R] (a : R) :
+    Stacks.KaehlerDifferential.universalBaseMap.{u} a Stacks.KaehlerDifferential.universalVar = a :=
   MvPolynomial.aeval_X _ _
 
 /-- The map `ℤ[T][x]/(x ^ d - T) → R[x]/(x ^ d - a) ≅ S`, `T ↦ a`, `x ↦ x`. -/
-noncomputable def universalRootMap {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {d : ℕ}
-    (a : R) (e : AdjoinRoot (X ^ d - C a) ≃ₐ[R] S) : UniversalRoot.{u} d →+* S :=
-  AdjoinRoot.lift ((algebraMap R S).comp (universalBaseMap.{u} a))
+noncomputable def _root_.Stacks.KaehlerDifferential.universalRootMap {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {d : ℕ}
+    (a : R) (e : AdjoinRoot (X ^ d - C a) ≃ₐ[R] S) : Stacks.KaehlerDifferential.UniversalRoot.{u} d →+* S :=
+  AdjoinRoot.lift ((algebraMap R S).comp (Stacks.KaehlerDifferential.universalBaseMap.{u} a))
     (e (AdjoinRoot.root (X ^ d - C a))) (by
       have h := AdjoinRoot.eval₂_root (X ^ d - C a)
       rw [Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X, Polynomial.eval₂_C,
         sub_eq_zero] at h
       rw [Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X, Polynomial.eval₂_C,
-        sub_eq_zero, RingHom.comp_apply, universalBaseMap_var, ← map_pow, h,
+        sub_eq_zero, RingHom.comp_apply, Stacks.KaehlerDifferential.universalBaseMap_var, ← map_pow, h,
         ← AdjoinRoot.algebraMap_eq, AlgEquiv.commutes])
 
 /-- The map `ℤ[T][x]/(x ^ d - T) → S` sends the root `x` to the image under `e` of the root of
 `x ^ d - a`. -/
-theorem universalRootMap_root {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {d : ℕ}
+theorem _root_.Stacks.KaehlerDifferential.universalRootMap_root {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {d : ℕ}
     (a : R) (e : AdjoinRoot (X ^ d - C a) ≃ₐ[R] S) :
-    universalRootMap.{u} a e (AdjoinRoot.root (X ^ d - C universalVar.{u})) =
+    Stacks.KaehlerDifferential.universalRootMap.{u} a e (AdjoinRoot.root (X ^ d - C Stacks.KaehlerDifferential.universalVar.{u})) =
       e (AdjoinRoot.root (X ^ d - C a)) :=
   AdjoinRoot.lift_root _
 
@@ -555,25 +555,25 @@ the projection formula.  Then `θ(x ^ (d - 1) dx) = da`.
 [Stacks, Tag 0FLD] (not registered here: this is not the whole statement of the tag): Θ(x ^ (d -
 1) dx) = da for R[x]/(x ^ d - a), by base change from the universal case
 -/
-theorem eq_D_of_universal {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {d : ℕ}
+theorem _root_.Stacks.KaehlerDifferential.eq_D_of_universal {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {d : ℕ}
     (hd : 0 < d) (a : R) (e : AdjoinRoot (X ^ d - C a) ≃ₐ[R] S)
-    (θ₀ : Ω[UniversalRoot.{u} d⁄ℤ] →ₗ[UniversalBase.{u}] Ω[UniversalBase.{u}⁄ℤ])
-    (hθ₀ : ∀ (b : UniversalRoot.{u} d) (ω : Ω[UniversalBase.{u}⁄ℤ]),
-      θ₀ (b • KaehlerDifferential.map ℤ ℤ UniversalBase.{u} (UniversalRoot.{u} d) ω) =
-        Algebra.trace UniversalBase.{u} (UniversalRoot.{u} d) b • ω)
+    (θ₀ : Ω[Stacks.KaehlerDifferential.UniversalRoot.{u} d⁄ℤ] →ₗ[Stacks.KaehlerDifferential.UniversalBase.{u}] Ω[Stacks.KaehlerDifferential.UniversalBase.{u}⁄ℤ])
+    (hθ₀ : ∀ (b : Stacks.KaehlerDifferential.UniversalRoot.{u} d) (ω : Ω[Stacks.KaehlerDifferential.UniversalBase.{u}⁄ℤ]),
+      θ₀ (b • KaehlerDifferential.map ℤ ℤ Stacks.KaehlerDifferential.UniversalBase.{u} (Stacks.KaehlerDifferential.UniversalRoot.{u} d) ω) =
+        Algebra.trace Stacks.KaehlerDifferential.UniversalBase.{u} (Stacks.KaehlerDifferential.UniversalRoot.{u} d) b • ω)
     (θ : Ω[S⁄ℤ] → Ω[R⁄ℤ])
-    (hθ : letI := (universalBaseMap.{u} a).toAlgebra
-      letI := (universalRootMap.{u} a e).toAlgebra
-      ∀ ω, θ (KaehlerDifferential.map ℤ ℤ (UniversalRoot.{u} d) S ω) =
-        KaehlerDifferential.map ℤ ℤ UniversalBase.{u} R (θ₀ ω)) :
+    (hθ : letI := (Stacks.KaehlerDifferential.universalBaseMap.{u} a).toAlgebra
+      letI := (Stacks.KaehlerDifferential.universalRootMap.{u} a e).toAlgebra
+      ∀ ω, θ (KaehlerDifferential.map ℤ ℤ (Stacks.KaehlerDifferential.UniversalRoot.{u} d) S ω) =
+        KaehlerDifferential.map ℤ ℤ Stacks.KaehlerDifferential.UniversalBase.{u} R (θ₀ ω)) :
     θ (e (AdjoinRoot.root (X ^ d - C a)) ^ (d - 1) • D ℤ S (e (AdjoinRoot.root (X ^ d - C a)))) =
       D ℤ R a := by
-  let := (universalBaseMap.{u} a).toAlgebra
-  let := (universalRootMap.{u} a e).toAlgebra
-  have h := eq_D_of_baseChange θ₀ θ hθ d _ _ (universalRoot_eq_D hd θ₀ hθ₀)
-  have hx : algebraMap (UniversalRoot.{u} d) S (AdjoinRoot.root (X ^ d - C universalVar.{u})) =
-      e (AdjoinRoot.root (X ^ d - C a)) := universalRootMap_root a e
-  have ha : algebraMap UniversalBase.{u} R universalVar = a := universalBaseMap_var a
+  let := (Stacks.KaehlerDifferential.universalBaseMap.{u} a).toAlgebra
+  let := (Stacks.KaehlerDifferential.universalRootMap.{u} a e).toAlgebra
+  have h := Stacks.KaehlerDifferential.eq_D_of_baseChange θ₀ θ hθ d _ _ (Stacks.KaehlerDifferential.universalRoot_eq_D hd θ₀ hθ₀)
+  have hx : algebraMap (Stacks.KaehlerDifferential.UniversalRoot.{u} d) S (AdjoinRoot.root (X ^ d - C Stacks.KaehlerDifferential.universalVar.{u})) =
+      e (AdjoinRoot.root (X ^ d - C a)) := Stacks.KaehlerDifferential.universalRootMap_root a e
+  have ha : algebraMap Stacks.KaehlerDifferential.UniversalBase.{u} R Stacks.KaehlerDifferential.universalVar = a := Stacks.KaehlerDifferential.universalBaseMap_var a
   rwa [hx, ha] at h
 
 end Universal
@@ -586,12 +586,12 @@ variable {p : ℕ} {Λ R S : Type u} [CommRing Λ] [CommRing R] [CommRing S] [Al
   [Algebra Λ S] [Algebra R S] [IsScalarTower Λ R S]
 
 /-- A form of degree zero on `S`, written as a scalar multiple of the pull-back of the unit. -/
-theorem zeroEquiv_symm_eq_smul_powMapₛₗ (s : S) :
+theorem _root_.Stacks.KaehlerDifferential.zeroEquiv_symm_eq_smul_powMapₛₗ (s : S) :
     (exteriorPower.zeroEquiv S (Ω[S⁄ℤ])).symm s =
-      s • ExteriorAlgebra.powMapₛₗ 0 (algebraMap R S) (Stacks.DeRham.kaehlerMapₛₗ R S)
+      s • Stacks.ExteriorAlgebra.powMapₛₗ 0 (algebraMap R S) (Stacks.DeRham.kaehlerMapₛₗ R S)
         (exteriorPower.ιMulti R 0 fun i => i.elim0) := by
   apply (exteriorPower.zeroEquiv S (Ω[S⁄ℤ])).injective
-  rw [LinearEquiv.apply_symm_apply, ExteriorAlgebra.powMapₛₗ_ιMulti, map_smul,
+  rw [LinearEquiv.apply_symm_apply, Stacks.ExteriorAlgebra.powMapₛₗ_ιMulti, map_smul,
     exteriorPower.zeroEquiv_ιMulti, smul_eq_mul, mul_one]
 
 /-- **Tr = Θ_{S/R} (Stacks, Remark 0FLF), for the map of complexes induced by absolute traces.**
@@ -601,7 +601,7 @@ family of maps of absolute differential forms which is compatible with the trace
 de Rham differentials, and sends `x ^ (p - 1) dx` to `da` (Example 0FLD).  Then the induced map
 of relative de Rham complexes `Ω^•_{S/Λ} ⟶ Ω^•_{R/Λ}` (Proposition 0FLC (3)) is the map built
 from the trace `Tr` of Lemma 0AX5. -/
-theorem relativeTraceComplex_eq_higherTraceComplexMap (hp : p.Prime) [CharP Λ p] (a : R)
+theorem _root_.Stacks.KaehlerDifferential.relativeTraceComplex_eq_higherTraceComplexMap (hp : p.Prime) [CharP Λ p] (a : R)
     (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) [Module.Finite R S] [Module.Projective R S]
     (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
     (htr : Stacks.FormsTrace.IsFormsTrace R S Θ)
@@ -610,33 +610,33 @@ theorem relativeTraceComplex_eq_higherTraceComplexMap (hp : p.Prime) [CharP Λ p
     (htop : Θ 1 (exteriorPower.ιMulti S 1 fun _ =>
         e (AdjoinRoot.root (X ^ p - C a)) ^ (p - 1) • D ℤ S (e (AdjoinRoot.root (X ^ p - C a)))) =
       exteriorPower.ιMulti R 1 fun _ => D ℤ R a) :
-    relativeTraceComplex Λ Θ hΘ hd = higherTraceComplexMap hp a e := by
+    Stacks.KaehlerDifferential.relativeTraceComplex Λ Θ hΘ hd = Stacks.KaehlerDifferential.higherTraceComplexMap hp a e := by
   set x := e (AdjoinRoot.root (X ^ p - C a)) with hx
   have : Module.Free R S :=
     Module.Free.of_basis ((AdjoinRoot.powerBasis' (monic_X_pow_sub_C a hp.ne_zero)).map e).basis
-  refine eq_higherTraceComplexMap hp a e _ (fun s => ?_) (fun i j α β => ?_) ?_
+  refine Stacks.KaehlerDifferential.eq_higherTraceComplexMap hp a e _ (fun s => ?_) (fun i j α β => ?_) ?_
   · change exteriorPower.zeroEquiv R (Ω[R⁄Λ])
-        (relativeTrace Λ Θ hΘ 0 ((exteriorPower.zeroEquiv S (Ω[S⁄Λ])).symm s)) = _
-    rw [zeroEquiv_relativeTrace_zero, zeroEquiv_symm_eq_smul_powMapₛₗ (R := R), htr, map_smul,
+        (Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ 0 ((exteriorPower.zeroEquiv S (Ω[S⁄Λ])).symm s)) = _
+    rw [Stacks.KaehlerDifferential.zeroEquiv_relativeTrace_zero, Stacks.KaehlerDifferential.zeroEquiv_symm_eq_smul_powMapₛₗ (R := R), htr, map_smul,
       exteriorPower.zeroEquiv_ιMulti, smul_eq_mul, mul_one, LinearMap.comp_apply,
       Stacks.Discriminant.finiteProjectiveTrace_eq_trace]
     rfl
-  · exact relativeTrace_wedgeMul Λ Θ hΘ i j α β
-  · change relativeTrace Λ Θ hΘ 1 _ = _
+  · exact Stacks.KaehlerDifferential.relativeTrace_wedgeMul Λ Θ hΘ i j α β
+  · change Stacks.KaehlerDifferential.relativeTrace Λ Θ hΘ 1 _ = _
     have hlift : (exteriorPower.ιMulti S 1 fun _ => x ^ (p - 1) • D Λ S x) =
-        absoluteToRelative Λ S 1 (exteriorPower.ιMulti S 1 fun _ => x ^ (p - 1) • D ℤ S x) := by
-      rw [absoluteToRelative_ιMulti]
+        Stacks.KaehlerDifferential.absoluteToRelative Λ S 1 (exteriorPower.ιMulti S 1 fun _ => x ^ (p - 1) • D ℤ S x) := by
+      rw [Stacks.KaehlerDifferential.absoluteToRelative_ιMulti]
       simp only [map_smul, map_D, Algebra.algebraMap_self, RingHom.id_apply]
-    rw [hlift, relativeTrace_absoluteToRelative, htop]
-    exact absoluteToRelative_ιMulti_D Λ R 1 fun _ => a
+    rw [hlift, Stacks.KaehlerDifferential.relativeTrace_absoluteToRelative, htop]
+    exact Stacks.KaehlerDifferential.absoluteToRelative_ιMulti_D Λ R 1 fun _ => a
 
 /-- In degree one the pull-back of forms is the map of differentials. -/
-theorem formsMap_one_oneEquiv_symm {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
+theorem _root_.Stacks.KaehlerDifferential.formsMap_one_oneEquiv_symm {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (w : Ω[A⁄ℤ]) :
     Stacks.FormsTrace.formsMap A B 1 ((exteriorPower.oneEquiv A (Ω[A⁄ℤ])).symm w) =
       (exteriorPower.oneEquiv B (Ω[B⁄ℤ])).symm (KaehlerDifferential.map ℤ ℤ A B w) := by
   rw [exteriorPower.oneEquiv_symm_apply, exteriorPower.oneEquiv_symm_apply,
-    Stacks.FormsTrace.formsMap, ExteriorAlgebra.powMapₛₗ_ιMulti]
+    Stacks.FormsTrace.formsMap, Stacks.ExteriorAlgebra.powMapₛₗ_ιMulti]
   rfl
 
 /-- **Tr = Θ_{S/R} (Stacks, Remark 0FLF), with Example 0FLD supplied by base change.**  Let
@@ -647,7 +647,7 @@ that in degree one `Θ` is the base change of a family `Θ₀` with property (1)
 instance the universal one, `A₀ = ℤ[T]`, `a₀ = T`), along maps `A₀ → R`, `B₀ → S` sending
 `a₀ ↦ a` and `x₀ ↦ x`.  Then the induced map of relative de Rham complexes
 `Ω^•_{S/Λ} ⟶ Ω^•_{R/Λ}` is the map built from the trace `Tr` of Lemma 0AX5. -/
-theorem relativeTraceComplex_eq_higherTraceComplexMap_of_baseChange (hp : p.Prime) [CharP Λ p]
+theorem _root_.Stacks.KaehlerDifferential.relativeTraceComplex_eq_higherTraceComplexMap_of_baseChange (hp : p.Prime) [CharP Λ p]
     (a : R) (e : AdjoinRoot (X ^ p - C a) ≃ₐ[R] S) [Module.Finite R S] [Module.Projective R S]
     (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[R]^n Ω[R⁄ℤ])
     (htr : Stacks.FormsTrace.IsFormsTrace R S Θ) (hΘ : Stacks.FormsTrace.IsWedgeLinear R S Θ)
@@ -661,7 +661,7 @@ theorem relativeTraceComplex_eq_higherTraceComplexMap_of_baseChange (hp : p.Prim
     (hx : algebraMap B₀ S (e₀ (AdjoinRoot.root (X ^ p - C a₀))) = e (AdjoinRoot.root (X ^ p - C a)))
     (hbc : ∀ η, Θ 1 (Stacks.FormsTrace.formsMap B₀ S 1 η) =
       Stacks.FormsTrace.formsMap A₀ R 1 (Θ₀ 1 η)) :
-    relativeTraceComplex Λ Θ hΘ hd = higherTraceComplexMap hp a e := by
+    Stacks.KaehlerDifferential.relativeTraceComplex Λ Θ hΘ hd = Stacks.KaehlerDifferential.higherTraceComplexMap hp a e := by
   have : Module.Free A₀ B₀ :=
     Module.Free.of_basis ((AdjoinRoot.powerBasis' (monic_X_pow_sub_C a₀ hp.ne_zero)).map e₀).basis
   let θ₀ : Ω[B₀⁄ℤ] →ₗ[A₀] Ω[A₀⁄ℤ] :=
@@ -673,7 +673,7 @@ theorem relativeTraceComplex_eq_higherTraceComplexMap_of_baseChange (hp : p.Prim
     change exteriorPower.oneEquiv A₀ (Ω[A₀⁄ℤ])
       (Θ₀ 1 ((exteriorPower.oneEquiv B₀ (Ω[B₀⁄ℤ])).symm
         (b • KaehlerDifferential.map ℤ ℤ A₀ B₀ ω))) = _
-    rw [map_smul, ← formsMap_one_oneEquiv_symm, htr₀ 1 b, map_smul, LinearEquiv.apply_symm_apply,
+    rw [map_smul, ← Stacks.KaehlerDifferential.formsMap_one_oneEquiv_symm, htr₀ 1 b, map_smul, LinearEquiv.apply_symm_apply,
       Stacks.FormsTrace.trace, LinearMap.comp_apply,
       Stacks.Discriminant.finiteProjectiveTrace_eq_trace]
     rfl
@@ -681,14 +681,14 @@ theorem relativeTraceComplex_eq_higherTraceComplexMap_of_baseChange (hp : p.Prim
       exteriorPower.oneEquiv R (Ω[R⁄ℤ]) (Θ 1 ((exteriorPower.oneEquiv S (Ω[S⁄ℤ])).symm
         (KaehlerDifferential.map ℤ ℤ B₀ S w))) = KaehlerDifferential.map ℤ ℤ A₀ R (θ₀ w) := by
     intro w
-    rw [← formsMap_one_oneEquiv_symm, hbc, ← LinearEquiv.eq_symm_apply,
-      ← formsMap_one_oneEquiv_symm]
+    rw [← Stacks.KaehlerDifferential.formsMap_one_oneEquiv_symm, hbc, ← LinearEquiv.eq_symm_apply,
+      ← Stacks.KaehlerDifferential.formsMap_one_oneEquiv_symm]
     exact congrArg _ (LinearEquiv.symm_apply_apply _ _).symm
-  have h₀ := eq_D_of_smul_map_eq_trace_smul (k := ℤ) hp.pos a₀ e₀ θ₀ hθ₀ htors
-  have h := eq_D_of_baseChange θ₀ (fun w => exteriorPower.oneEquiv R (Ω[R⁄ℤ]) (Θ 1
+  have h₀ := Stacks.KaehlerDifferential.eq_D_of_smul_map_eq_trace_smul (k := ℤ) hp.pos a₀ e₀ θ₀ hθ₀ htors
+  have h := Stacks.KaehlerDifferential.eq_D_of_baseChange θ₀ (fun w => exteriorPower.oneEquiv R (Ω[R⁄ℤ]) (Θ 1
     ((exteriorPower.oneEquiv S (Ω[S⁄ℤ])).symm w))) hθ p _ _ h₀
   rw [hx, ha] at h
-  refine relativeTraceComplex_eq_higherTraceComplexMap hp a e Θ htr hΘ hd ?_
+  refine Stacks.KaehlerDifferential.relativeTraceComplex_eq_higherTraceComplexMap hp a e Θ htr hΘ hd ?_
   rw [← exteriorPower.oneEquiv_symm_apply, ← exteriorPower.oneEquiv_symm_apply, ← h,
     LinearEquiv.symm_apply_apply]
 

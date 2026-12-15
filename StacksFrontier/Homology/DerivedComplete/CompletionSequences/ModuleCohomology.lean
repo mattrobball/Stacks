@@ -10,12 +10,13 @@ first-derived-limit comparisons, and the module short exact sequence and vanishi
 for the derived completion of a module at a principal ideal.
 -/
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Preadditive CategoryTheory.Linear DerivedCategory PrincipalTorsionTower
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  CategoryTheory.Preadditive CategoryTheory.Linear _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory PrincipalTorsionTower
 
 universe u v
 
@@ -93,7 +94,7 @@ private lemma milnorTriangle_homology_shortExact
   let i := cokernel.desc δ₁ (e₁.inv ≫ c) hc
   let q₀ := kernel.lift δ₀ (H.map T.mor₁ ≫ e₀.hom) ha
   let eLim : limit (E ⋙ DerivedCategory.Q ⋙ H) ≅ kernel δ₀ :=
-    (inverseSystemLimitKernelForkIsLimit (E ⋙ DerivedCategory.Q ⋙ H)).conePointUniqueUpToIso
+    (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit (E ⋙ DerivedCategory.Q ⋙ H)).conePointUniqueUpToIso
       (limit.isLimit _)
   let q := q₀ ≫ eLim.inv
   have heLim : eLim.hom ≫ kernel.ι δ₀ =
@@ -559,3 +560,4 @@ end CompletionSequences
 end
 
 end
+end Stacks

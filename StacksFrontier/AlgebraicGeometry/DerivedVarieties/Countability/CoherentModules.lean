@@ -54,12 +54,14 @@ overlap `U i ∩ U j` by affine opens. A coherent module `M` is quasi-coherent a
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ModuleLimits Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.CoherentCountability
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Linear algebra -/
 
@@ -102,25 +104,25 @@ theorem linearMap_ext_of_surjective {A M N : Type*} [CommRing A] [AddCommGroup M
 
 /-! ### Morphisms of quasi-coherent modules and their sections over affine opens -/
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Two morphisms of quasi-coherent modules agreeing on the sections over an affine open `O`
 agree on the sections over every open contained in `O`. -/
 theorem app_eq_of_isAffineOpen {M N : X.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent]
-    {O : X.Opens} (hO : IsAffineOpen O) {φ ψ : M ⟶ N}
+    {O : X.Opens} (hO : AlgebraicGeometry.IsAffineOpen O) {φ ψ : M ⟶ N}
     (h : ∀ m : Γ(M, O), φ.app O m = ψ.app O m) {U : X.Opens} (hU : U ≤ O) :
     φ.app U = ψ.app U := by
   ext m
   exact sectionFamily_ext_of_isAffineOpen hO (fun U _ => φ.app U) (fun U _ => ψ.app U)
-    (fun _ _ _ _ => map_add _ _ _) (fun _ _ r m => Scheme.Modules.Hom.app_smul φ r m)
+    (fun _ _ _ _ => map_add _ _ _) (fun _ _ r m => AlgebraicGeometry.Scheme.Modules.Hom.app_smul φ r m)
     (fun _ _ hUV _ m => (Hom_app_presheaf_map φ hUV m).symm)
-    (fun _ _ _ _ => map_add _ _ _) (fun _ _ r m => Scheme.Modules.Hom.app_smul ψ r m)
+    (fun _ _ _ _ => map_add _ _ _) (fun _ _ r m => AlgebraicGeometry.Scheme.Modules.Hom.app_smul ψ r m)
     (fun _ _ hUV _ m => (Hom_app_presheaf_map ψ hUV m).symm) h U hU m
 
 /-- Over affine opens `W ≤ O`, the restrictions to `W` of generators of the sections of a
 quasi-coherent module over `O` generate its sections over `W`. -/
 theorem span_restrict_eq_top (M : X.Modules) [M.IsQuasicoherent] {O W : X.Opens}
-    (hO : IsAffineOpen O) (hW : IsAffineOpen W) (hWO : W ≤ O) {n : ℕ}
+    (hO : AlgebraicGeometry.IsAffineOpen O) (hW : AlgebraicGeometry.IsAffineOpen W) (hWO : W ≤ O) {n : ℕ}
     (π : (Fin n → Γ(X, O)) →ₗ[Γ(X, O)] Γ(M, O)) (hπ : Function.Surjective π) :
     Submodule.span Γ(X, W)
       (Set.range fun t : Fin n => M.presheaf.map (homOfLE hWO).op (π (Pi.single t 1))) = ⊤ := by
@@ -136,7 +138,7 @@ theorem span_restrict_eq_top (M : X.Modules) [M.IsQuasicoherent] {O W : X.Opens}
       exact Submodule.subset_span ⟨t, rfl⟩
     | zero => rw [map_zero]; exact S.zero_mem
     | add x y _ _ hx hy => rw [map_add]; exact S.add_mem hx hy
-    | smul a x _ hx => rw [Scheme.Modules.map_smul]; exact S.smul_mem _ hx
+    | smul a x _ hx => rw [AlgebraicGeometry.Scheme.Modules.map_smul]; exact S.smul_mem _ hx
   let := algebraOfLE X hWO
   let := moduleOfLE M hWO
   let := isScalarTowerOfLE M hWO
@@ -150,7 +152,7 @@ theorem span_restrict_eq_top (M : X.Modules) [M.IsQuasicoherent] {O W : X.Opens}
 
 section Cover
 
-variable {I : Type u} (U : I → X.Opens) (hU : ∀ i, IsAffineOpen (U i))
+variable {I : Type u} (U : I → X.Opens) (hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i))
   (hcov : ∀ x : X, ∃ i, x ∈ U i)
 
 include hU hcov in
@@ -340,21 +342,22 @@ end Cover
 end AlgebraicGeometry.CoherentCountability
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CoherentCountability
 
 /-- **The category `Coh(𝒪_X)` is essentially countable** on a Noetherian scheme whose rings of
 sections over affine opens are countable: it has countably many morphisms between any two
 objects and countably many isomorphism classes of objects. -/
-theorem essentiallyCountable_coherentModules (X : Scheme.{u}) [IsNoetherian X]
-    (hΓ : ∀ U : X.Opens, IsAffineOpen U → Countable Γ(X, U)) :
-    EssentiallyCountableCategory (SheafOfModules.CoherentModules X.ringCatSheaf) := by
+theorem essentiallyCountable_coherentModules (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    (hΓ : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → Countable Γ(X, U)) :
+    CategoryTheory.EssentiallyCountableCategory (SheafOfModules.CoherentModules X.ringCatSheaf) := by
   classical
   -- every open is covered by finitely many affine opens contained in it
   have hfc : ∀ O : X.Opens, ∃ t : Finset X.affineOpens, (∀ W ∈ t, (W : X.Opens) ≤ O) ∧
       ∀ x ∈ O, ∃ W ∈ t, x ∈ (W : X.Opens) := by
     intro O
-    obtain ⟨t, ht, htU⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X)
+    obtain ⟨t, ht, htU⟩ := (AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X)
       (U := O)).mp (TopologicalSpace.NoetherianSpace.isCompact _)
     refine ⟨ht.toFinset, fun W hW => ?_, fun x hx => ?_⟩
     · rw [htU]
@@ -367,7 +370,7 @@ theorem essentiallyCountable_coherentModules (X : Scheme.{u}) [IsNoetherian X]
   -- a finite affine open cover `U` of `X`
   obtain ⟨s, -, hsU⟩ := hfc ⊤
   let U : s → X.Opens := fun i => i.val.val
-  have hU : ∀ i, IsAffineOpen (U i) := fun i => i.val.property
+  have hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i) := fun i => i.val.property
   have hcov : ∀ x : X, ∃ i, x ∈ U i := fun x => by
     obtain ⟨W, hW, hx⟩ := hsU x trivial
     exact ⟨⟨W, hW⟩, hx⟩
@@ -390,7 +393,7 @@ theorem essentiallyCountable_coherentModules (X : Scheme.{u}) [IsNoetherian X]
       (∀ i j (W : V i j), Fin (n i) → Fin (n j) → Γ(X, W.val.val))
     have : Countable Code := by
       have (i : s) : IsNoetherianRing Γ(X, U i) :=
-        IsLocallyNoetherian.component_noetherian ⟨U i, hU i⟩
+        AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U i, hU i⟩
       have (n : s → ℕ) (i : s) : Countable (Submodule Γ(X, U i) (Fin (n i) → Γ(X, U i))) :=
         countable_submodule _ _
       have (i j : s) (W : V i j) : Countable Γ(X, W.val.val) := hΓ _ W.val.property
@@ -426,13 +429,13 @@ theorem essentiallyCountable_coherentModules (X : Scheme.{u}) [IsNoetherian X]
 /-- On a scheme of finite type over a countable ring, the ring of sections over every affine open
 is countable. -/
 theorem countable_sections_of_finiteType {R : Type u} [CommRing R] [Countable R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] [QuasiCompact f]
-    {U : X.Opens} (hU : IsAffineOpen U) : Countable Γ(X, U) := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hR : Cardinal.mk Γ(Spec (.of R), ⊤) ≤ Cardinal.aleph0 := by
-    rw [Cardinal.mk_congr (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv.toEquiv]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) : Countable Γ(X, U) := by
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hR : Cardinal.mk Γ(AlgebraicGeometry.Spec (.of R), ⊤) ≤ Cardinal.aleph0 := by
+    rw [Cardinal.mk_congr (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv.toEquiv]
     exact Cardinal.mk_le_aleph0
-  have hsize : X.size ≤ Cardinal.aleph0 :=
+  have hsize : (AlgebraicGeometry.Scheme.size X) ≤ Cardinal.aleph0 :=
     (Scheme.size_le_of_locallyOfFiniteType f).trans <| by
       rw [Scheme.size_of_isAffine]
       exact max_le le_rfl hR
@@ -442,10 +445,11 @@ theorem countable_sections_of_finiteType {R : Type u} [CommRing R] [Countable R]
 countable Noetherian ring: it has countably many morphisms between any two coherent
 `𝒪_X`-modules and countably many isomorphism classes of coherent `𝒪_X`-modules. -/
 theorem essentiallyCountable_coherentModules_of_finiteType {R : Type u} [CommRing R]
-    [Countable R] [IsNoetherianRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] [QuasiCompact f] :
-    EssentiallyCountableCategory (SheafOfModules.CoherentModules X.ringCatSheaf) :=
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    [Countable R] [IsNoetherianRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
+    CategoryTheory.EssentiallyCountableCategory (SheafOfModules.CoherentModules X.ringCatSheaf) :=
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   essentiallyCountable_coherentModules X fun _ hU => countable_sections_of_finiteType f hU
 
 end AlgebraicGeometry
+end Stacks

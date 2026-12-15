@@ -84,17 +84,19 @@ decompositions are open covers, so the composite is surjective on points, which 
 * [Stacks Project, Tag 0GVM](https://stacks.math.columbia.edu/tag/0GVM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FormalSpace.DependentProduct
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transport of the dependent product along an isomorphism of its source -/
 
@@ -132,11 +134,11 @@ the thick end: the cartesian square of Stacks 039R, recorded inside the site. -/
 theorem exists_isPullback_affine_etale_lift_of_isThickening {T₀ T : BigFppfOver B S hS}
     (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
-    (A : BigFppfOver B S hS) (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
-    (a : A ⟶ T₀) (ha : Etale ((BigFppfOver.toScheme B S hS).map a)) :
+    (A : BigFppfOver B S hS) (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    (a : A ⟶ T₀) (ha : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a)) :
     ∃ (V : BigFppfOver B S hS) (q : V ⟶ T) (b : A ⟶ V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧ IsPullback b a q k := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧ IsPullback b a q k := by
   obtain ⟨V, q, hq, hVaff, e, he⟩ :=
     exists_affine_etale_lift_of_isThickening B S hS k hk A hA
       ((BigFppfOver.toScheme B S hS).map a) ha
@@ -159,13 +161,13 @@ theorem exists_affine_etale_iso_liftAlong_of_isThickening {T₀ T : BigFppfOver 
     (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
     {W : FppfSheaf B S hS} {p : W ⟶ liftSheaf B S hS (schemeSpace T₀)}
-    (A : BigFppfOver B S hS) (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
-    (a : A ⟶ T₀) (ha : Etale ((BigFppfOver.toScheme B S hS).map a))
+    (A : BigFppfOver B S hS) (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    (a : A ⟶ T₀) (ha : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a))
     (ε : liftSheaf B S hS (schemeSpace A) ≅ W)
     (hε : ε.hom ≫ p = liftSheafMap B S hS (schemeSpaceMap a)) :
     ∃ (V : BigFppfOver B S hS) (q : V ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
         ∃ e : liftSheaf B S hS (schemeSpace V)
             ≅ liftAlong B S hS (liftSheafMap B S hS (schemeSpaceMap k)) p,
           e.hom ≫ liftAlongBase B S hS (liftSheafMap B S hS (schemeSpaceMap k)) p
@@ -279,14 +281,14 @@ theorem exists_affine_etale_iso_pullback_liftAlongBase {X I W : FppfSheaf B S hS
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
     {x : liftSheaf B S hS (schemeSpace T) ⟶ X} {g : liftSheaf B S hS (schemeSpace T₀) ⟶ I}
     (hsq : IsPullback (liftSheafMap B S hS (schemeSpaceMap k)) g x i)
-    (A : BigFppfOver B S hS) (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
-    (a : A ⟶ T₀) (ha : Etale ((BigFppfOver.toScheme B S hS).map a))
-    (ε : liftSheaf B S hS (schemeSpace A) ≅ pullback p g)
+    (A : BigFppfOver B S hS) (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    (a : A ⟶ T₀) (ha : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a))
+    (ε : liftSheaf B S hS (schemeSpace A) ≅ Limits.pullback p g)
     (hε : ε.hom ≫ pullback.snd p g = liftSheafMap B S hS (schemeSpaceMap a)) :
     ∃ (V : BigFppfOver B S hS) (q : V ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧
-        ∃ e : liftSheaf B S hS (schemeSpace V) ≅ pullback (liftAlongBase B S hS i p) x,
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+        ∃ e : liftSheaf B S hS (schemeSpace V) ≅ Limits.pullback (liftAlongBase B S hS i p) x,
           e.hom ≫ pullback.snd (liftAlongBase B S hS i p) x
             = liftSheafMap B S hS (schemeSpaceMap q) := by
   obtain ⟨c, hc⟩ := exists_isPullback_liftAlong_point p hsq
@@ -316,13 +318,13 @@ theorem isAffineFormalAlgebraicSpace_of_affine_stages
     (hYset : SatisfiesSetTheoreticCondition B S hS Y) (u : Z ⟶ Y)
     (hu : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS u.hom)
     (hst : ∀ ν : Λ, ∃ V : BigFppfOver B S hS,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       Nonempty (liftSheaf B S hS (schemeSpace V) ≅
-        pullback (colimit.ι (presentationDiagram D) ν) (u ≫ eY.hom))) :
+        Limits.pullback (colimit.ι (presentationDiagram D) ν) (u ≫ eY.hom))) :
     IsAffineFormalAlgebraicSpace B S hS Z := by
   set v : Z ⟶ colimit (presentationDiagram D) := u ≫ eY.hom with hv
   set E : Λ ⥤ FppfSheaf B S hS :=
-    _root_.CategoryTheory.Limits.baseChangeDiagram
+    CategoryTheory.Limits.baseChangeDiagram
       (colimit.cocone (presentationDiagram D)) v with hE
   -- every stage of the base-changed diagram is an affine formal algebraic space
   have hEaff : ∀ ν : Λ, IsAffineFormalAlgebraicSpace B S hS (E.obj ν) := by
@@ -334,23 +336,23 @@ theorem isAffineFormalAlgebraicSpace_of_affine_stages
         (isAffineFormalAlgebraicSpace_sheafifiedYoneda' B S hS V hVaff))
   -- the transition morphisms of the presentation are representable thickenings
   have hFthick : ∀ ⦃ν μ : Λ⦄ (f : ν ⟶ μ), MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ((presentationDiagram D).map f) := by
     intro ν μ f
     exact (relative_sheafifiedYoneda_iff_uliftYoneda' B S hS _
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D.map f)))).mpr
       (isRepresentableThickeningULift_sheafifiedYoneda_map B S hS _ (hD f))
   -- hence so are the transition morphisms of the base-changed diagram
   have hEthick : ∀ ⦃ν μ : Λ⦄ (f : ν ⟶ μ), MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) (E.map f) := fun ν μ f ↦
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-      (equifibered_baseChangeπ (colimit.cocone (presentationDiagram D)) v f).flip (hFthick f)
+      (CategoryTheory.Limits.equifibered_baseChangeπ (colimit.cocone (presentationDiagram D)) v f).flip (hFthick f)
   exact isAffineFormalAlgebraicSpace_colimit B S hS E hEaff hEthick Z
     (isoColimitPresentationBaseChange D v)
     (SetTheoreticDescent.satisfiesSetTheoreticCondition_of_representable_over B S hS u hu hYset)
@@ -388,7 +390,7 @@ theorem isAlgebraicSpaceULift_isEtaleULift_of_isRepresentableEtale
       (g : W ⟶ (uliftYoneda.{u + 1}).obj T),
       (∀ (V : BigFppfOver B S hS)
         (ξ : (uliftYoneda.{u + 1}).obj V ⟶ (uliftYoneda.{u + 1}).obj T),
-        Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ g)) →
+        Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ g)) →
       (∀ (V : BigFppfOver B S hS)
         (ξ : (uliftYoneda.{u + 1}).obj V ⟶ (uliftYoneda.{u + 1}).obj T),
         Space.IsEtaleULift.{u + 1} B S hS (pullback.fst ξ g)) →
@@ -431,14 +433,14 @@ theorem exists_affine_etale_charts_of_isRepresentableEtale
     (hf : IsRepresentableEtale B S hS f) :
     ∃ (M : Type u) (A : M → BigFppfOver B S hS) (a : ∀ m, A m ⟶ T)
       (w : ∀ m, liftSheaf B S hS (schemeSpace (A m)) ⟶ Z),
-      (∀ m, IsAffine ((BigFppfOver.toScheme B S hS).obj (A m))) ∧
-      (∀ m, Etale ((BigFppfOver.toScheme B S hS).map (a m))) ∧
+      (∀ m, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (A m))) ∧
+      (∀ m, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (a m))) ∧
       (∀ m, w m ≫ f = liftSheafMap B S hS (schemeSpaceMap (a m))) ∧
       ∀ (N : BigFppfOver B S hS) (z : liftSheaf B S hS (schemeSpace N) ⟶ Z),
         ∃ (K : Type u) (E : K → BigFppfOver B S hS) (π : ∀ n, E n ⟶ N) (m : K → M)
           (t : ∀ n, E n ⟶ A (m n)),
-          (∀ n, IsAffine ((BigFppfOver.toScheme B S hS).obj (E n))) ∧
-          (∀ n, Etale ((BigFppfOver.toScheme B S hS).map (π n))) ∧
+          (∀ n, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E n))) ∧
+          (∀ n, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (π n))) ∧
           (∀ x : (BigFppfOver.toScheme B S hS).obj N,
             ∃ n y, (BigFppfOver.toScheme B S hS).map (π n) y = x) ∧
           ∀ n, liftSheafMap B S hS (schemeSpaceMap (t n)) ≫ w (m n)
@@ -461,7 +463,7 @@ theorem exists_affine_etale_charts_of_isRepresentableEtale
       ((Space.isEtale_iff_presheaf_of_yoneda B S hS fU).mpr hUet)
   -- the composite `U ⟶ T`, inside the site, and its étaleness
   obtain ⟨u₀, hu₀⟩ := exists_liftSheafMap_schemeSpaceMap_eq (wU ≫ f)
-  have hu₀et : Etale ((BigFppfOver.toScheme B S hS).map u₀) := by
+  have hu₀et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map u₀) := by
     have h : Space.IsEtaleULift.{u + 1} B S hS ((wU ≫ f).hom) :=
       isEtaleULift_comp B S hS hwUet hfet
     rw [← hu₀] at h
@@ -469,8 +471,8 @@ theorem exists_affine_etale_charts_of_isRepresentableEtale
   -- the affine opens of the chart
   obtain ⟨M, A, ι, hAaff, hιopen, -, hιcov⟩ := BigFppfOver.exists_affine_open_cover' B S hS U
   have hopet : ∀ {A C : BigFppfOver B S hS} (g : A ⟶ C),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map g) →
-        Etale ((BigFppfOver.toScheme B S hS).map g) := fun g _ ↦ inferInstance
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map g) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) := fun g _ ↦ inferInstance
   refine ⟨M, A, fun m ↦ ι m ≫ u₀, fun m ↦ liftSheafMap B S hS (schemeSpaceMap (ι m)) ≫ wU,
     hAaff, fun m ↦ ?_, fun m ↦ ?_, ?_⟩
   · rw [Functor.map_comp]
@@ -490,8 +492,8 @@ theorem exists_affine_etale_charts_of_isRepresentableEtale
   -- the base change of the chart to `N`, an object of the site surjective and étale over `N`
   set Q : BigFppfOver B S hS := hUsurj.rep.pullback z' with hQ
   set qN : Q ⟶ N := hUsurj.rep.snd z' with hqN
-  have hqNsurj : Surjective ((BigFppfOver.toScheme B S hS).map qN) := hUsurj.property_snd z'
-  have hqNet : Etale ((BigFppfOver.toScheme B S hS).map qN) :=
+  have hqNsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map qN) := hUsurj.property_snd z'
+  have hqNet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map qN) :=
     hUet.property z' (hUsurj.rep.fst z') (hUsurj.rep.snd z') (hUsurj.rep.isPullback z')
   set ρ : Q ⟶ U := yoneda.preimage (hUsurj.rep.fst z') with hρ
   have hρw : liftSheafMap B S hS (schemeSpaceMap ρ) ≫ wU
@@ -508,7 +510,7 @@ theorem exists_affine_etale_charts_of_isRepresentableEtale
       ((BigFppfOver.toScheme B S hS).map (Limits.pullback.snd ρ (ι m)))
       ((BigFppfOver.toScheme B S hS).map ρ) ((BigFppfOver.toScheme B S hS).map (ι m)) :=
     fun m ↦ (IsPullback.of_hasPullback ρ (ι m)).map (BigFppfOver.toScheme B S hS)
-  have hpbet : ∀ m, Etale ((BigFppfOver.toScheme B S hS).map (Limits.pullback.fst ρ (ι m))) :=
+  have hpbet : ∀ m, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (Limits.pullback.fst ρ (ι m))) :=
     fun m ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback (hsq m).flip
       (hopet _ (hιopen m))
   -- the affine open covers of those pieces
@@ -524,7 +526,7 @@ theorem exists_affine_etale_charts_of_isRepresentableEtale
   · intro x
     obtain ⟨q, hq⟩ := hqNsurj.surj x
     obtain ⟨m, y, hy⟩ := hιcov ((BigFppfOver.toScheme B S hS).map ρ q)
-    obtain ⟨p, hp₁, -⟩ := Scheme.Pullback.exists_preimage_pullback q y hy.symm
+    obtain ⟨p, hp₁, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback q y hy.symm
     obtain ⟨n, e, hn⟩ := hEpcov m ((hsq m).isoPullback.inv p)
     refine ⟨⟨m, n⟩, e, ?_⟩
     have hfst : (hsq m).isoPullback.inv ≫
@@ -550,3 +552,4 @@ theorem exists_affine_etale_charts_of_isRepresentableEtale
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -34,11 +34,13 @@ tensor product `A ⊗_B M` and the functorial extension of scalars
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Relative finite presentation of the global sections of the pullback of a quasi-coherent
 module along `Spec` of a ring map, given relative finite presentation of the base change of a
@@ -46,13 +48,13 @@ module presenting it. -/
 theorem finitePresentationRel_pullback_specMap_of_baseChange
     {R B A : Type u} [CommRing R] [CommRing B] [CommRing A]
     [Algebra R A] [Algebra B A]
-    (G : (Spec (.of B)).Modules) [G.IsQuasicoherent]
-    (M : ModuleCat B) (eG : (tilde.functor (R := .of B)).obj M ≅ G)
+    (G : (AlgebraicGeometry.Spec (.of B)).Modules) [G.IsQuasicoherent]
+    (M : ModuleCat B) (eG : (AlgebraicGeometry.tilde.functor (R := .of B)).obj M ≅ G)
     (hbase : Module.FinitePresentationRel R A (TensorProduct B A M)) :
     Module.FinitePresentationRel R A
-      ((moduleSpecΓFunctor (R := .of A)).obj
-        ((Scheme.Modules.pullback
-          (Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj G)) := by
+      ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of A)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj G)) := by
   let T : ModuleCat B := (ModuleCat.restrictScalars (algebraMap B A)).obj (ModuleCat.of A A)
   let : IsScalarTower B A T := IsScalarTower.of_algebraMap_smul (by intro b x; rfl)
   let eT : T ≃ₗ[A] A :=
@@ -69,23 +71,24 @@ theorem finitePresentationRel_pullback_specMap_of_baseChange
       ((ModuleCat.extendScalars (algebraMap B A)).obj M) :=
     Module.FinitePresentationRel.of_linearEquiv eTensor hbase
   have : IsIso G.fromTildeΓ := inferInstance
-  let eAffine : (Scheme.Modules.pullback
-      (Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj
-        ((tilde.functor (R := .of B)).obj M) ≅
-      (tilde.functor (R := .of A)).obj ((ModuleCat.extendScalars (algebraMap B A)).obj M) :=
+  let eAffine : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj
+        ((AlgebraicGeometry.tilde.functor (R := .of B)).obj M) ≅
+      (AlgebraicGeometry.tilde.functor (R := .of A)).obj ((ModuleCat.extendScalars (algebraMap B A)).obj M) :=
     (pullbackTildeIso (.of B) (.of A) (CommRingCat.ofHom (algebraMap B A))).app M
-  let e₀ : (Scheme.Modules.pullback
-      (Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj G ≅
-      (tilde.functor (R := .of A)).obj ((ModuleCat.extendScalars (algebraMap B A)).obj M) :=
-    ((Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom (algebraMap B A)))).mapIso
+  let e₀ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj G ≅
+      (AlgebraicGeometry.tilde.functor (R := .of A)).obj ((ModuleCat.extendScalars (algebraMap B A)).obj M) :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B A)))).mapIso
       eG.symm) ≪≫ eAffine
-  let e₁ : (moduleSpecΓFunctor (R := .of A)).obj
-      ((Scheme.Modules.pullback
-        (Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj G) ≅
+  let e₁ : (AlgebraicGeometry.moduleSpecΓFunctor (R := .of A)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj G) ≅
       (ModuleCat.extendScalars (algebraMap B A)).obj M :=
-    (moduleSpecΓFunctor (R := .of A)).mapIso e₀ ≪≫
-      ((tilde.toTildeΓNatIso (R := .of A)).app
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := .of A)).mapIso e₀ ≪≫
+      ((AlgebraicGeometry.tilde.toTildeΓNatIso (R := .of A)).app
         ((ModuleCat.extendScalars (algebraMap B A)).obj M)).symm
   exact Module.FinitePresentationRel.of_linearEquiv e₁.symm.toLinearEquiv hbase'
 
 end AlgebraicGeometry
+end Stacks

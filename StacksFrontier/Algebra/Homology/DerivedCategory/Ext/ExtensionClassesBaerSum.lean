@@ -37,17 +37,19 @@ in both variables.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-open Limits hiding pullback pushout
+open _root_.CategoryTheory.Limits hiding pullback pushout
 
-attribute [local simp] Limits.pullback.lift_fst Limits.pullback.lift_snd
-  Limits.pullback.lift_fst_assoc Limits.pullback.lift_snd_assoc Limits.pushout.inl_desc
-  Limits.pushout.inr_desc Limits.pushout.inl_desc_assoc Limits.pushout.inr_desc_assoc
+attribute [local simp] CategoryTheory.Limits.pullback.lift_fst CategoryTheory.Limits.pullback.lift_snd
+  CategoryTheory.Limits.pullback.lift_fst_assoc CategoryTheory.Limits.pullback.lift_snd_assoc CategoryTheory.Limits.pushout.inl_desc
+  CategoryTheory.Limits.pushout.inr_desc CategoryTheory.Limits.pushout.inl_desc_assoc CategoryTheory.Limits.pushout.inr_desc_assoc
 
-variable {C : Type u} [Category.{v} C] [Abelian C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C]
 
 namespace Extension
 
@@ -67,14 +69,14 @@ def homToShortComplex {E F : Extension B A} (φ : E ⟶ F) :
   comm₂₃ := by simp
 
 /-- The map of middle terms of a morphism of extensions is an isomorphism (five lemma). -/
-lemma isIso_hom {E F : Extension B A} (φ : E ⟶ F) : IsIso φ.hom :=
-  ShortComplex.isIso₂_of_shortExact_of_isIso₁₃' (homToShortComplex φ) E.shortExact
-    F.shortExact (inferInstanceAs (IsIso (𝟙 A))) (inferInstanceAs (IsIso (𝟙 B)))
+lemma isIso_hom {E F : Extension B A} (φ : E ⟶ F) : CategoryTheory.IsIso φ.hom :=
+  CategoryTheory.ShortComplex.isIso₂_of_shortExact_of_isIso₁₃' (homToShortComplex φ) E.shortExact
+    F.shortExact (inferInstanceAs (CategoryTheory.IsIso (𝟙 A))) (inferInstanceAs (CategoryTheory.IsIso (𝟙 B)))
 
 /-- Every morphism of extensions is an isomorphism. -/
-instance isIso {E F : Extension B A} (φ : E ⟶ F) : IsIso φ := by
+instance isIso {E F : Extension B A} (φ : E ⟶ F) : CategoryTheory.IsIso φ := by
   have := isIso_hom φ
-  exact (isoMk (asIso φ.hom) φ.comm_f φ.comm_g).isIso_hom
+  exact (isoMk (CategoryTheory.asIso φ.hom) φ.comm_f φ.comm_g).isIso_hom
 
 /-! ### Pullback, pushout and direct sum of extensions -/
 
@@ -82,48 +84,48 @@ instance isIso {E F : Extension B A} (φ : E ⟶ F) : IsIso φ := by
 extension of `B'` by `A`. -/
 @[simps]
 noncomputable abbrev pullback (E : Extension B A) (β : B' ⟶ B) : Extension B' A where
-  X := Limits.pullback E.g β
-  f := Limits.pullback.lift E.f 0 (E.zero.trans zero_comp.symm)
-  g := Limits.pullback.snd E.g β
-  zero := Limits.pullback.lift_snd _ _ _
+  X := CategoryTheory.Limits.pullback E.g β
+  f := CategoryTheory.Limits.pullback.lift E.f 0 (E.zero.trans zero_comp.symm)
+  g := CategoryTheory.Limits.pullback.snd E.g β
+  zero := CategoryTheory.Limits.pullback.lift_snd _ _ _
   shortExact' := by
-    have : Mono (Limits.pullback.lift (f := E.g) (g := β) E.f 0 (E.zero.trans zero_comp.symm)) :=
-      mono_of_mono_fac (Limits.pullback.lift_fst _ _ _)
-    refine ShortComplex.ShortExact.mk' ?_ this inferInstance
-    rw [ShortComplex.exact_iff_exact_up_to_refinements]
+    have : CategoryTheory.Mono (CategoryTheory.Limits.pullback.lift (f := E.g) (g := β) E.f 0 (E.zero.trans zero_comp.symm)) :=
+      CategoryTheory.mono_of_mono_fac (CategoryTheory.Limits.pullback.lift_fst _ _ _)
+    refine CategoryTheory.ShortComplex.ShortExact.mk' ?_ this inferInstance
+    rw [CategoryTheory.ShortComplex.exact_iff_exact_up_to_refinements]
     intro T k hk
     dsimp at hk
-    have hk' : (k ≫ Limits.pullback.fst E.g β) ≫ E.g = 0 := by
-      rw [Category.assoc, Limits.pullback.condition, reassoc_of% hk, zero_comp]
+    have hk' : (k ≫ CategoryTheory.Limits.pullback.fst E.g β) ≫ E.g = 0 := by
+      rw [CategoryTheory.Category.assoc, CategoryTheory.Limits.pullback.condition, reassoc_of% hk, zero_comp]
     refine ⟨T, 𝟙 T, inferInstance, E.shortExact.exact.lift _ hk', ?_⟩
     dsimp
-    apply Limits.pullback.hom_ext
-    · simp only [Category.id_comp, Category.assoc, Limits.pullback.lift_fst]
+    apply CategoryTheory.Limits.pullback.hom_ext
+    · simp only [CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, CategoryTheory.Limits.pullback.lift_fst]
       exact (E.shortExact.exact.lift_f _ hk').symm
-    · simp only [Category.id_comp, Category.assoc, hk, Limits.pullback.lift_snd, comp_zero]
+    · simp only [CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, hk, CategoryTheory.Limits.pullback.lift_snd, comp_zero]
 
 /-- The *pushout* `A' ⨿_A E` of an extension `E` of `B` by `A` along `α : A → A'`, an
 extension of `B` by `A'`. -/
 @[simps]
 noncomputable abbrev pushout (E : Extension B A) (α : A ⟶ A') : Extension B A' where
-  X := Limits.pushout E.f α
-  f := Limits.pushout.inr E.f α
-  g := Limits.pushout.desc E.g 0 (E.zero.trans comp_zero.symm)
-  zero := Limits.pushout.inr_desc _ _ _
+  X := CategoryTheory.Limits.pushout E.f α
+  f := CategoryTheory.Limits.pushout.inr E.f α
+  g := CategoryTheory.Limits.pushout.desc E.g 0 (E.zero.trans comp_zero.symm)
+  zero := CategoryTheory.Limits.pushout.inr_desc _ _ _
   shortExact' := by
-    have : Epi (Limits.pushout.desc (f := E.f) (g := α) E.g 0 (E.zero.trans comp_zero.symm)) :=
-      epi_of_epi_fac (Limits.pushout.inl_desc _ _ _)
-    refine ShortComplex.ShortExact.mk' ?_ inferInstance this
-    refine ShortComplex.exact_of_g_is_cokernel _
+    have : CategoryTheory.Epi (CategoryTheory.Limits.pushout.desc (f := E.f) (g := α) E.g 0 (E.zero.trans comp_zero.symm)) :=
+      CategoryTheory.epi_of_epi_fac (CategoryTheory.Limits.pushout.inl_desc _ _ _)
+    refine CategoryTheory.ShortComplex.ShortExact.mk' ?_ inferInstance this
+    refine CategoryTheory.ShortComplex.exact_of_g_is_cokernel _
       (CokernelCofork.IsColimit.ofπ' _ _ fun {T} k hk => ?_)
     dsimp at hk
-    have hk' : E.f ≫ Limits.pushout.inl E.f α ≫ k = 0 := by
-      rw [Limits.pushout.condition_assoc, hk, comp_zero]
-    refine ⟨E.shortExact.exact.desc (Limits.pushout.inl E.f α ≫ k) hk', ?_⟩
-    apply Limits.pushout.hom_ext
-    · simp only [Limits.pushout.inl_desc_assoc]
+    have hk' : E.f ≫ CategoryTheory.Limits.pushout.inl E.f α ≫ k = 0 := by
+      rw [CategoryTheory.Limits.pushout.condition_assoc, hk, comp_zero]
+    refine ⟨E.shortExact.exact.desc (CategoryTheory.Limits.pushout.inl E.f α ≫ k) hk', ?_⟩
+    apply CategoryTheory.Limits.pushout.hom_ext
+    · simp only [CategoryTheory.Limits.pushout.inl_desc_assoc]
       exact E.shortExact.exact.g_desc _ hk'
-    · simp only [Limits.pushout.inr_desc_assoc, zero_comp, hk]
+    · simp only [CategoryTheory.Limits.pushout.inr_desc_assoc, zero_comp, hk]
 
 /-- The *direct sum* `E₁ ⊕ E₂` of an extension `E₁` of `B₁` by `A₁` and an extension `E₂` of
 `B₂` by `A₂`, an extension of `B₁ ⊕ B₂` by `A₁ ⊕ A₂`. -/
@@ -135,8 +137,8 @@ noncomputable abbrev directSum {A₁ A₂ B₁ B₂ : C} (E₁ : Extension B₁ 
   g := biprod.map E₁.g E₂.g
   zero := by ext <;> simp
   shortExact' := by
-    refine ShortComplex.ShortExact.mk' ?_ inferInstance inferInstance
-    rw [ShortComplex.exact_iff_exact_up_to_refinements]
+    refine CategoryTheory.ShortComplex.ShortExact.mk' ?_ inferInstance inferInstance
+    rw [CategoryTheory.ShortComplex.exact_iff_exact_up_to_refinements]
     intro T x hx
     dsimp at hx
     have h₁ : (x ≫ biprod.fst) ≫ E₁.g = 0 := by simpa using hx =≫ biprod.fst
@@ -145,9 +147,9 @@ noncomputable abbrev directSum {A₁ A₂ B₁ B₂ : C} (E₁ : Extension B₁ 
       (E₂.shortExact.exact.lift _ h₂), ?_⟩
     dsimp
     apply biprod.hom_ext
-    · simp only [Category.id_comp, Category.assoc, biprod.map_fst, biprod.lift_fst_assoc]
+    · simp only [CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, biprod.map_fst, biprod.lift_fst_assoc]
       exact (E₁.shortExact.exact.lift_f _ h₁).symm
-    · simp only [Category.id_comp, Category.assoc, biprod.map_snd, biprod.lift_snd_assoc]
+    · simp only [CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, biprod.map_snd, biprod.lift_snd_assoc]
       exact (E₂.shortExact.exact.lift_f _ h₂).symm
 
 /-- The *trivial* (split) extension `0 → A → A ⊕ B → B → 0`. -/
@@ -157,15 +159,15 @@ noncomputable abbrev trivial (B A : C) : Extension B A where
   f := biprod.inl
   g := biprod.snd
   zero := biprod.inl_snd
-  shortExact' := (ShortComplex.Splitting.ofHasBinaryBiproduct A B).shortExact
+  shortExact' := (CategoryTheory.ShortComplex.Splitting.ofHasBinaryBiproduct A B).shortExact
 
 /-- A map `g : E → F` from an extension of `B'` by `A` to an extension of `B` by `A`, lying over
 `𝟙 A` and `β : B' → B`, factors through the pullback `F ×_B B'`. -/
 @[simps]
 noncomputable def toPullback {E : Extension B' A} {F : Extension B A} {β : B' ⟶ B}
     (g : E.X ⟶ F.X) (h₁ : E.f ≫ g = F.f) (h₂ : g ≫ F.g = E.g ≫ β) : E ⟶ F.pullback β where
-  hom := Limits.pullback.lift g E.g h₂
-  comm_f := by apply Limits.pullback.hom_ext <;> simp [h₁]
+  hom := CategoryTheory.Limits.pullback.lift g E.g h₂
+  comm_f := by apply CategoryTheory.Limits.pullback.hom_ext <;> simp [h₁]
   comm_g := by simp
 
 /-- A map `g : E → F` from an extension of `B` by `A` to an extension of `B` by `A'`, lying over
@@ -173,9 +175,9 @@ noncomputable def toPullback {E : Extension B' A} {F : Extension B A} {β : B' �
 @[simps]
 noncomputable def fromPushout {E : Extension B A} {F : Extension B A'} {α : A ⟶ A'}
     (g : E.X ⟶ F.X) (h₁ : E.f ≫ g = α ≫ F.f) (h₂ : g ≫ F.g = E.g) : E.pushout α ⟶ F where
-  hom := Limits.pushout.desc g F.f h₁
+  hom := CategoryTheory.Limits.pushout.desc g F.f h₁
   comm_f := by simp
-  comm_g := by apply Limits.pushout.hom_ext <;> simp [h₂]
+  comm_g := by apply CategoryTheory.Limits.pushout.hom_ext <;> simp [h₂]
 
 /-- A map `g : E → F` from an extension of `B` by `A` to an extension of `B'` by `A'`, lying over
 `α : A → A'` and `β : B → B'`, induces a morphism of extensions `A' ⨿_A E → F ×_{B'} B` of `B`
@@ -184,23 +186,23 @@ by `A'`. -/
 noncomputable def pushoutToPullback {E : Extension B A} {F : Extension B' A'} {α : A ⟶ A'}
     {β : B ⟶ B'} (g : E.X ⟶ F.X) (h₁ : E.f ≫ g = α ≫ F.f) (h₂ : g ≫ F.g = E.g ≫ β) :
     E.pushout α ⟶ F.pullback β where
-  hom := Limits.pullback.lift (Limits.pushout.desc g F.f h₁) (E.pushout α).g (by
-    apply Limits.pushout.hom_ext <;> simp [h₂])
-  comm_f := by apply Limits.pullback.hom_ext <;> simp
+  hom := CategoryTheory.Limits.pullback.lift (CategoryTheory.Limits.pushout.desc g F.f h₁) (E.pushout α).g (by
+    apply CategoryTheory.Limits.pushout.hom_ext <;> simp [h₂])
+  comm_f := by apply CategoryTheory.Limits.pullback.hom_ext <;> simp
   comm_g := by simp
 
 /-- A morphism of extensions of `B` by `A` induces a morphism of their pullbacks along
 `β : B' → B`. -/
 noncomputable def pullbackMap {E F : Extension B A} (f : E ⟶ F) (β : B' ⟶ B) :
     E.pullback β ⟶ F.pullback β :=
-  toPullback (Limits.pullback.fst E.g β ≫ f.hom) (by simp)
-    (by simp [Limits.pullback.condition])
+  toPullback (CategoryTheory.Limits.pullback.fst E.g β ≫ f.hom) (by simp)
+    (by simp [CategoryTheory.Limits.pullback.condition])
 
 /-- A morphism of extensions of `B` by `A` induces a morphism of their pushouts along
 `α : A → A'`. -/
 noncomputable def pushoutMap {E F : Extension B A} (f : E ⟶ F) (α : A ⟶ A') :
     E.pushout α ⟶ F.pushout α :=
-  fromPushout (f.hom ≫ Limits.pushout.inl F.f α) (by simp [Limits.pushout.condition])
+  fromPushout (f.hom ≫ CategoryTheory.Limits.pushout.inl F.f α) (by simp [CategoryTheory.Limits.pushout.condition])
     (by simp)
 
 /-- Morphisms of extensions induce a morphism of their direct sums. -/
@@ -221,7 +223,7 @@ variable {A A' A'' B B' B'' : C}
 /-- Two extensions have the same class if and only if there is a morphism of extensions between
 them. -/
 lemma mk_eq_mk_iff_nonempty_hom {E F : Extension B A} : mk E = mk F ↔ Nonempty (E ⟶ F) :=
-  mk_eq_mk_iff.trans ⟨fun ⟨e⟩ => ⟨e.hom⟩, fun ⟨φ⟩ => ⟨asIso φ⟩⟩
+  mk_eq_mk_iff.trans ⟨fun ⟨e⟩ => ⟨e.hom⟩, fun ⟨φ⟩ => ⟨CategoryTheory.asIso φ⟩⟩
 
 lemma mk_eq_mk_of_hom {E F : Extension B A} (φ : E ⟶ F) : mk E = mk F :=
   mk_eq_mk_iff_nonempty_hom.2 ⟨φ⟩
@@ -236,7 +238,7 @@ lemma induction_on {motive : YonedaExt B A → Prop} (x : YonedaExt B A)
 of extensions descends to `Ext_C(B, A)`. -/
 def lift {X : Sort*} (f : Extension B A → X) (hf : ∀ E F, (E ⟶ F) → f E = f F) :
     YonedaExt B A → X :=
-  _root_.Quotient.lift f fun E F (h : IsIsomorphic E F) => h.elim fun e => hf E F e.hom
+  _root_.Quotient.lift f fun E F (h : CategoryTheory.IsIsomorphic E F) => h.elim fun e => hf E F e.hom
 
 @[simp]
 lemma lift_mk {X : Sort*} (f : Extension B A → X) (hf : ∀ E F, (E ⟶ F) → f E = f F)
@@ -299,9 +301,9 @@ lemma pullback_id (x : YonedaExt B A) : pullback (𝟙 B) x = x :=
 lemma pullback_comp (f : B'' ⟶ B') (g : B' ⟶ B) (x : YonedaExt B A) :
     pullback (f ≫ g) x = pullback f (pullback g x) :=
   induction_on x fun E => (mk_eq_pullback (E := (E.pullback g).pullback f) (F := E)
-    (Limits.pullback.fst _ _ ≫ Limits.pullback.fst _ _) (by simp) (by
-      simp only [Extension.pullback_X, Extension.pullback_g, Category.assoc]
-      rw [Limits.pullback.condition, Limits.pullback.condition_assoc])).symm
+    (CategoryTheory.Limits.pullback.fst _ _ ≫ CategoryTheory.Limits.pullback.fst _ _) (by simp) (by
+      simp only [Extension.pullback_X, Extension.pullback_g, CategoryTheory.Category.assoc]
+      rw [CategoryTheory.Limits.pullback.condition, CategoryTheory.Limits.pullback.condition_assoc])).symm
 
 @[simp]
 lemma pushout_id (x : YonedaExt B A) : pushout (𝟙 A) x = x :=
@@ -310,16 +312,16 @@ lemma pushout_id (x : YonedaExt B A) : pushout (𝟙 A) x = x :=
 lemma pushout_comp (f : A ⟶ A') (g : A' ⟶ A'') (x : YonedaExt B A) :
     pushout (f ≫ g) x = pushout g (pushout f x) :=
   induction_on x fun E => pushout_eq_mk (E := E) (F := (E.pushout f).pushout g)
-    (Limits.pushout.inl _ _ ≫ Limits.pushout.inl _ _) (by
-      simp only [Extension.pushout_X, Extension.pushout_f, Category.assoc]
-      rw [Limits.pushout.condition_assoc, Limits.pushout.condition]) (by simp)
+    (CategoryTheory.Limits.pushout.inl _ _ ≫ CategoryTheory.Limits.pushout.inl _ _) (by
+      simp only [Extension.pushout_X, Extension.pushout_f, CategoryTheory.Category.assoc]
+      rw [CategoryTheory.Limits.pushout.condition_assoc, CategoryTheory.Limits.pushout.condition]) (by simp)
 
 /-- Pushout and pullback commute: `A' ⨿_A (E ×_B B') ≅ (A' ⨿_A E) ×_B B'`. -/
 lemma pushout_pullback (α : A ⟶ A') (β : B' ⟶ B) (x : YonedaExt B A) :
     pushout α (pullback β x) = pullback β (pushout α x) :=
   induction_on x fun E => pushout_eq_pullback (E := E.pullback β) (F := E.pushout α)
-    (Limits.pullback.fst _ _ ≫ Limits.pushout.inl _ _)
-    (by simp [Limits.pushout.condition]) (by simp [Limits.pullback.condition])
+    (CategoryTheory.Limits.pullback.fst _ _ ≫ CategoryTheory.Limits.pushout.inl _ _)
+    (by simp [CategoryTheory.Limits.pushout.condition]) (by simp [CategoryTheory.Limits.pullback.condition])
 
 /-! ### Compatibilities with direct sums -/
 
@@ -328,16 +330,16 @@ lemma pushout_directSum {A₁ A₂ A₁' A₂' B₁ B₂ : C} (α₁ : A₁ ⟶ 
     pushout (biprod.map α₁ α₂) (directSum x y) = directSum (pushout α₁ x) (pushout α₂ y) :=
   induction_on x fun E₁ => induction_on y fun E₂ =>
     pushout_eq_mk (E := E₁.directSum E₂) (F := (E₁.pushout α₁).directSum (E₂.pushout α₂))
-      (biprod.map (Limits.pushout.inl _ _) (Limits.pushout.inl _ _))
-      (by ext <;> simp [Limits.pushout.condition]) (by ext <;> simp)
+      (biprod.map (CategoryTheory.Limits.pushout.inl _ _) (CategoryTheory.Limits.pushout.inl _ _))
+      (by ext <;> simp [CategoryTheory.Limits.pushout.condition]) (by ext <;> simp)
 
 lemma pullback_directSum {A₁ A₂ B₁ B₂ B₁' B₂' : C} (β₁ : B₁' ⟶ B₁) (β₂ : B₂' ⟶ B₂)
     (x : YonedaExt B₁ A₁) (y : YonedaExt B₂ A₂) :
     pullback (biprod.map β₁ β₂) (directSum x y) = directSum (pullback β₁ x) (pullback β₂ y) :=
   induction_on x fun E₁ => induction_on y fun E₂ =>
     (mk_eq_pullback (E := (E₁.pullback β₁).directSum (E₂.pullback β₂)) (F := E₁.directSum E₂)
-      (biprod.map (Limits.pullback.fst _ _) (Limits.pullback.fst _ _))
-      (by ext <;> simp) (by ext <;> simp [Limits.pullback.condition])).symm
+      (biprod.map (CategoryTheory.Limits.pullback.fst _ _) (CategoryTheory.Limits.pullback.fst _ _))
+      (by ext <;> simp) (by ext <;> simp [CategoryTheory.Limits.pullback.condition])).symm
 
 lemma pushout_directSum_associator {A₁ A₂ A₃ B₁ B₂ B₃ : C} (x : YonedaExt B₁ A₁)
     (y : YonedaExt B₂ A₂) (z : YonedaExt B₃ A₃) :
@@ -504,7 +506,7 @@ lemma baerSum_assoc (x y z : YonedaExt B A) : x + y + z = x + (y + z) := by
     ext <;> simp [biprod.lift_eq]
   have h₃ : directSum x (directSum y z) = pullback (biprod.associator B B B).inv
       (pushout (biprod.associator A A A).hom (directSum (directSum x y) z)) := by
-    rw [pushout_directSum_associator, ← pullback_comp, Iso.inv_hom_id, pullback_id]
+    rw [pushout_directSum_associator, ← pullback_comp, CategoryTheory.Iso.inv_hom_id, pullback_id]
   rw [baerSum_add_add, baerSum_add_add', h₃, pushout_pullback,
     ← pullback_comp (biprod.lift (𝟙 B) (𝟙 B) ≫ biprod.map (𝟙 B) (biprod.lift (𝟙 B) (𝟙 B))),
     ← pushout_comp (biprod.associator A A A).hom, h₁, h₂]
@@ -583,3 +585,4 @@ noncomputable def functor : Cᵒᵖ ⥤ C ⥤ AddCommGrpCat.{max u v} where
 end YonedaExt
 
 end CategoryTheory.Abelian
+end Stacks

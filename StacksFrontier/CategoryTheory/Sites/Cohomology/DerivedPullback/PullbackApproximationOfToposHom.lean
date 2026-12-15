@@ -54,7 +54,7 @@ at an arbitrary model, to read the cohomology of a cone off a distinguished tria
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 open Stacks.Sheaves.DerivedPullback.KFlatPullbackOfToposHom
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (isIso_homologyFunctor_map_Q_map_iff
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (isIso_homologyFunctor_map_Q_map_iff
   epi_homologyFunctor_map_Q_map_iff)
 
 universe v u w v' u' w'
@@ -65,7 +65,7 @@ section Bounded
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Y : RingedSite.{u', v', w'}}
+variable {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w'})]
@@ -109,7 +109,7 @@ end Bounded
 
 section Approximation
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -122,7 +122,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
 omit [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')] in
 /-- Degreewise pullback along a morphism of ringed topoi preserves strict boundedness above. -/
-theorem isStrictlyLE_pullbackComplex (f : RingedToposHom X Y)
+theorem isStrictlyLE_pullbackComplex (f : AlgebraicGeometry.RingedToposHom X Y)
     (F : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) (n : ℤ)
     [F.IsStrictlyLE n] : ((pullbackComplex f).obj F).IsStrictlyLE n :=
   (CochainComplex.isStrictlyLE_iff _ _).2 fun i hi =>
@@ -132,7 +132,7 @@ theorem isStrictlyLE_pullbackComplex (f : RingedToposHom X Y)
 K-flat complexes with flat terms.**  Let `α : R ⟶ P` be a map of complexes of `𝒪_D`-modules,
 both K-flat with flat terms, which is an isomorphism on cohomology in degrees `> m` and an
 epimorphism on cohomology in degree `m`.  Then `f^*α` has the same two properties. -/
-theorem pullbackComplex_approximation (f : RingedToposHom X Y)
+theorem pullbackComplex_approximation (f : AlgebraicGeometry.RingedToposHom X Y)
     {R P : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ}
     (α : R ⟶ P)
     (hR : IsKFlat (Y := Y) ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj R))

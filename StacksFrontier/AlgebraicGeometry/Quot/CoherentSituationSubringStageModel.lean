@@ -50,15 +50,17 @@ The stages `AlgebraicGeometry.Space.finsetStage`, their cone and the system
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-! ### The inverse system of finitely generated subrings -/
 
@@ -69,7 +71,7 @@ variable (R : Type u) [CommRing R]
 /-- Every stage `Spec ℤ[i]` is a Noetherian scheme. -/
 instance isNoetherian_subringStage (i : (Finset R)ᵒᵖ) :
     _root_.AlgebraicGeometry.IsNoetherian
-      ((BigAffineFppf.toScheme B (⊤_ Scheme.{u}) hZ).obj (finsetStage hZ R i)) :=
+      ((BigAffineFppf.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (finsetStage hZ R i)) :=
   isNoetherian_specAdjoinFinsetDiagram_obj R i
 
 end Stages
@@ -78,7 +80,7 @@ end Stages
 
 section Cone
 
-variable (T : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+variable (T : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
 
 end Cone
 
@@ -86,24 +88,24 @@ end Cone
 
 section Model
 
-variable (T : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+variable (T : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
 
 /-- The cone of represented presheaves with vertex `T` over the stages is a limit cone. -/
 def isLimit_yoneda_subringStageCone :
-    IsLimit (yoneda.mapCone ((BigAffineFppf.inclusion B (⊤_ Scheme.{u}) hZ).mapCone
+    IsLimit (yoneda.mapCone ((BigAffineFppf.inclusion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone
       (finsetStageCone hZ T))) :=
   BigFppfOver.isLimitYonedaMapConeOfIsLimitToScheme (isLimit_finsetStageCone hZ T)
 
 /-- **The stages `Spec ℤ[i]` of `Γ(T)` as Situation 09RH**, with limit `T` and chosen index
 `j₀`. -/
 def subringStageSituation (j₀ : Finset (affineRing hZ T)) :
-    DescentSituation B (⊤_ Scheme.{u}) hZ hZ (Finset (affineRing hZ T)) where
+    DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (Finset (affineRing hZ T)) where
   system := stageSystem hZ T
   algebraicSpace i := stageSystem_isAlgebraicSpace hZ T (op i)
   transition_affine m := stageSystem_isAffineHom hZ T m
   quasiCompact i := stageSystem_isQuasiCompactSpace hZ T (op i)
   quasiSeparated i := stageSystem_isAbsolutelyQuasiSeparated hZ T (op i)
-  limitCone := yoneda.mapCone ((BigAffineFppf.inclusion B (⊤_ Scheme.{u}) hZ).mapCone
+  limitCone := yoneda.mapCone ((BigAffineFppf.inclusion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone
     (finsetStageCone hZ T))
   isLimit := isLimit_yoneda_subringStageCone hZ T
   limitAlgebraicSpace := isAlgebraicSpace_yoneda B _ hZ _
@@ -126,3 +128,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

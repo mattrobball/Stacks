@@ -27,9 +27,10 @@ The slot `hb` (the `ψ` leg as the composite of its two factors) is
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe v₁ u₁ u m
@@ -38,6 +39,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The `.hom` of a composite of three isomorphisms is the composite of their `.hom`s: a
 morphism equal to the first is equal to the second. -/
@@ -49,6 +51,7 @@ theorem hom_eq_comp_comp_of_eq_trans_hom {C : Type u₁} [Category.{v₁} C] {X 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -84,3 +87,4 @@ theorem chartTargetIso_hom_eq :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

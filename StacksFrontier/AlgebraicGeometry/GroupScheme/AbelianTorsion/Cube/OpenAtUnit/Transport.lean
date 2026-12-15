@@ -13,7 +13,7 @@ Triviality of `a^* ρ^* N` (in the `Scheme.Modules.pullback` spelling) from triv
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

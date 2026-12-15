@@ -68,6 +68,7 @@ needed.
 * [Stacks Project, Tag 022V](https://stacks.math.columbia.edu/tag/022V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -107,13 +108,14 @@ noncomputable def Functor.RepresentableBy.overPullback {F : Cᵒᵖ ⥤ Type w} 
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ring of homomorphisms out of a fixed ring into global sections is represented by the
 spectrum of that ring: a ring map `E ⟶ Γ(T, 𝒪_T)` is the same thing as a morphism of schemes
 `T ⟶ Spec E`. This is the `Γ`-`Spec` adjunction read as a representability statement. -/
 noncomputable def coyonedaCompΓRepresentableBy (E : CommRingCat.{u}) :
-    (Scheme.Γ.{u} ⋙ coyoneda.obj (op E)).RepresentableBy (Spec E) where
-  homEquiv {T} := (ΓSpec.adjunction.homEquiv T (op E)).symm.trans (opEquiv _ _)
+    (AlgebraicGeometry.Scheme.Γ.{u} ⋙ coyoneda.obj (op E)).RepresentableBy (AlgebraicGeometry.Spec E) where
+  homEquiv {T} := (AlgebraicGeometry.ΓSpec.adjunction.homEquiv T (op E)).symm.trans (opEquiv _ _)
   homEquiv_comp {T T'} f g := by
     dsimp only [Equiv.trans_apply]
     rw [Adjunction.homEquiv_naturality_left_symm]
@@ -125,17 +127,17 @@ it suffices that `Hom(E, Γ(-, 𝒪))` be a sheaf of types for every ring `E`; t
 represented by `Spec E`, and the fpqc topology is subcanonical. -/
 @[sga "4 VII 4.2" "special case"]
 theorem Scheme.isSheaf_fpqcTopology_Γ :
-    Presheaf.IsSheaf Scheme.fpqcTopology.{u} Scheme.Γ.{u} := fun E ↦
-  have : (Scheme.Γ.{u} ⋙ coyoneda.obj (op E)).IsRepresentable :=
+    Presheaf.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} AlgebraicGeometry.Scheme.Γ.{u} := fun E ↦
+  have : (AlgebraicGeometry.Scheme.Γ.{u} ⋙ coyoneda.obj (op E)).IsRepresentable :=
     (coyonedaCompΓRepresentableBy E).isRepresentable
   GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _
 
 /-- The structure presheaf `𝒪` of the big site of a scheme `S`: it sends an `S`-scheme `T` to
 the ring `Γ(T, 𝒪_T)` of global regular functions on `T`, and a morphism of `S`-schemes to
 pullback of functions along it. -/
-noncomputable abbrev Scheme.bigStructurePresheaf (S : Scheme.{u}) :
+noncomputable abbrev Scheme.bigStructurePresheaf (S : AlgebraicGeometry.Scheme.{u}) :
     (Over S)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (Over.forget S).op ⋙ Scheme.Γ.{u}
+  (Over.forget S).op ⋙ AlgebraicGeometry.Scheme.Γ.{u}
 
 /-- **Stacks 03O5.** The additive group scheme `𝐆_{a,S}` over `S` represents the underlying
 presheaf of sets of the structure presheaf of the big site of `S`: a morphism of `S`-schemes
@@ -144,18 +146,18 @@ presheaf of sets of the structure presheaf of the big site of `S`: a morphism of
 This is Stacks 022V's representability of global sections by the affine line over the integers,
 transported to the schemes over `S` along the base change defining `𝐆_{a,S}`. -/
 @[ega "I 3.3.15" "more general", ega "II 1.7.12" "more general", sga "3 I 4.3.1" "more general"]
-noncomputable def bigStructurePresheafRepresentableBy (S : Scheme.{u}) :
+noncomputable def bigStructurePresheafRepresentableBy (S : AlgebraicGeometry.Scheme.{u}) :
     (Scheme.bigStructurePresheaf S ⋙ forget CommRingCat).RepresentableBy
-      (Scheme.asOver (additiveGroupBaseChange S) S) :=
-  globalSectionsRepresentableBy.overPullback specULiftZIsTerminal
-    (additiveGroup ↘ Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S)
+      (AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) :=
+  (CategoryTheory.Functor.RepresentableBy.overPullback globalSectionsRepresentableBy AlgebraicGeometry.specULiftZIsTerminal
+    (additiveGroup ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S))
 
 /-- **Stacks 03O5.** The natural bijection `Mor_S(T, 𝐆_{a,S}) ≃ Γ(T, 𝒪_T)`, as an isomorphism
 of presheaves of sets on the schemes over `S`: the presheaf represented by the additive group
 scheme over `S` is the presheaf of global regular functions. -/
 @[stacks 03O5 "functor of points"]
-noncomputable def additiveGroupBaseChangeYonedaIsoBigStructurePresheaf (S : Scheme.{u}) :
-    yoneda.obj (Scheme.asOver (additiveGroupBaseChange S) S) ≅
+noncomputable def additiveGroupBaseChangeYonedaIsoBigStructurePresheaf (S : AlgebraicGeometry.Scheme.{u}) :
+    yoneda.obj (AlgebraicGeometry.Scheme.asOver (additiveGroupBaseChange S) S) ≅
       Scheme.bigStructurePresheaf S ⋙ forget CommRingCat :=
   Functor.representableByEquiv (bigStructurePresheafRepresentableBy S)
 
@@ -163,8 +165,8 @@ noncomputable def additiveGroupBaseChangeYonedaIsoBigStructurePresheaf (S : Sche
 the sheaf condition for the fpqc topology: it is represented by the additive group scheme over
 `S`, and the fpqc topology on the schemes over `S` is subcanonical. -/
 @[stacks 03O5 "fpqc sheaf of sets"]
-theorem isSheaf_fpqc_bigStructurePresheaf_forget (S : Scheme.{u}) :
-    Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
+theorem isSheaf_fpqc_bigStructurePresheaf_forget (S : AlgebraicGeometry.Scheme.{u}) :
+    Presieve.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)
       (Scheme.bigStructurePresheaf S ⋙ forget CommRingCat) :=
   have : (Scheme.bigStructurePresheaf S ⋙ forget CommRingCat).IsRepresentable :=
     (bigStructurePresheafRepresentableBy S).isRepresentable
@@ -176,15 +178,16 @@ satisfies the sheaf condition for the fpqc topology on the schemes over `S`.
 This is `AlgebraicGeometry.Scheme.isSheaf_fpqcTopology_Γ` restricted along the forgetful functor
 `Sch/S ⥤ Sch`, which is continuous from the localized fpqc topology to the fpqc topology. -/
 @[stacks 03O5 "fpqc sheaf of rings", sga "4 VII 4.2" "special case"]
-theorem Scheme.isSheaf_fpqc_bigStructurePresheaf (S : Scheme.{u}) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S) (Scheme.bigStructurePresheaf S) :=
+theorem Scheme.isSheaf_fpqc_bigStructurePresheaf (S : AlgebraicGeometry.Scheme.{u}) :
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) (Scheme.bigStructurePresheaf S) :=
   (Over.forget S).op_comp_isSheaf_of_isSheaf _ _ _ Scheme.isSheaf_fpqcTopology_Γ
 
 /-- The structure sheaf of rings on the big fpqc site of a scheme `S`. -/
-noncomputable def Scheme.bigStructureSheaf (S : Scheme.{u}) :
-    Sheaf (Scheme.fpqcTopology.{u}.over S) CommRingCat.{u} :=
+noncomputable def Scheme.bigStructureSheaf (S : AlgebraicGeometry.Scheme.{u}) :
+    Sheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) CommRingCat.{u} :=
   ⟨Scheme.bigStructurePresheaf S, Scheme.isSheaf_fpqc_bigStructurePresheaf S⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

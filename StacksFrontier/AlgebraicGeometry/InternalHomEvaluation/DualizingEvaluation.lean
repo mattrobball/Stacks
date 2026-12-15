@@ -52,8 +52,8 @@ the canonical biduality morphism of [Stacks, Tag 0A89].
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -78,10 +78,10 @@ theorem isLE_derivedSheafHomSelf_restrict [IsLocallyNoetherian X] (W : X.Opens)
     ((((Stacks.SheafOfModules.ringedSite X.sheaf).over W).derivedSheafHomBifunctor.obj
       (op ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj K))).obj
         ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj K)).IsLE d := by
-  let := RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over W)
+  let := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over W)
   have hu : (𝟙_ (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       ((Stacks.SheafOfModules.ringedSite X.sheaf).over W).O)))).IsLE 0 :=
-    inferInstanceAs ((DerivedCategory.Q.obj (RingedSite.structureSheafComplex
+    inferInstanceAs ((DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex
       ((Stacks.SheafOfModules.ringedSite X.sheaf).over W))).IsLE 0)
   have h0 : ((((Stacks.SheafOfModules.ringedSite X.sheaf).over W).derivedSheafHomBifunctor.obj
         (op ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj K))).obj
@@ -103,7 +103,7 @@ theorem isGE_derivedTensor_derivedSheafHomSelf_restrict [IsLocallyNoetherian X] 
         (op ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj K))).obj
           ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj K))).obj
             Z).IsGE q := by
-  let := RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over W)
+  let := AlgebraicGeometry.RingedSite.derivedTensorMonoidal ((Stacks.SheafOfModules.ringedSite X.sheaf).over W)
   exact DerivedCategory.TStructure.t.isGE_of_iso
     (((Stacks.SheafOfModules.derivedTensorProductFunctor
         ((Stacks.SheafOfModules.ringedSite X.sheaf).over W)).mapIso
@@ -119,7 +119,7 @@ basic open `D(g)` of `V` containing `x`, a strictly perfect complex mapping to `
 invertibly on cohomology above `m` and epimorphically in degree `m`. -/
 theorem exists_basicOpen_hasSiteApproximation [IsLocallyNoetherian X]
     (E : DerivedCategory X.Modules) (b : ℤ) (hE : E.IsLE b)
-    (hEcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsCoherent)
+    (hEcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E)))
     (m : ℤ) (V : X.affineOpens) (x : X) (hxV : x ∈ V.val) :
     ∃ (NN : CochainComplex (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) ℤ) (g : Γ(X, V.val)),
       x ∈ X.basicOpen g ∧ Nonempty (DerivedCategory.Q.obj NN ≅ E) ∧
@@ -147,16 +147,16 @@ point of `X`. Then `x` has an open neighbourhood `W` over whose slice site `Open
 evaluation morphism at the restrictions of `L`, `K`, `K` is invertible on `Hⁿ`. -/
 theorem exists_isIso_homologyMap_derivedSheafHomEvaluation_restrict [IsLocallyNoetherian X]
     {K L : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
-    (hLcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent)
+    (hLcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L)))
     (n : ℤ) (x : X) :
     ∃ W : X.Opens, x ∈ W ∧
       IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf
               ((Stacks.SheafOfModules.ringedSite X.sheaf).over W).O)) n).map
-        (RingedSite.derivedSheafHomEvaluation ((Stacks.SheafOfModules.ringedSite X.sheaf).over W)
+        (AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation ((Stacks.SheafOfModules.ringedSite X.sheaf).over W)
           (Stacks.SheafOfModules.canonicalDerivedTensorProduct
             ((Stacks.SheafOfModules.ringedSite X.sheaf).over W))
-          (RingedSite.derivedInternalHomOfBifunctor
+          (AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor
             ((Stacks.SheafOfModules.ringedSite X.sheaf).over W))
           ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj L)
           ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj K)
@@ -190,7 +190,7 @@ theorem exists_isIso_homologyMap_derivedSheafHomEvaluation_restrict [IsLocallyNo
       g) (V.property.basicOpen g)
     ((DerivedCategory.TStructure.t.truncGE (n + max 0 (b' - a') + 1)).obj L)
     (fun i => AlgebraicGeometry.isCoherent_homology_obj_truncGE L hLcoh _ i)
-  refine RingedSite.isIso_homologyMap_derivedSheafHomEvaluation_of_triangle
+  refine AlgebraicGeometry.RingedSite.isIso_homologyMap_derivedSheafHomEvaluation_of_triangle
     ((Stacks.SheafOfModules.ringedSite X.sheaf).over (X.basicOpen g)) _ _ _ _ _ _ _ hT n
     ?hK' ?h1 ?h2
   case h1 =>
@@ -211,29 +211,29 @@ theorem exists_isIso_homologyMap_derivedSheafHomEvaluation_restrict [IsLocallyNo
       fun j hj => (DerivedCategory.isIso_homologyFunctor_map_Q_map_iff α₀ j).2 (hαiso j hj)
     have hcohP := isCoherent_homology_sliceSpecFunctor_Q_of_isStrictlyPerfect
       (X.basicOpen g) (V.property.basicOpen g) hP
-    have hcohN : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
+    have hcohN : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
         (Spec Γ(X, X.basicOpen g)).Modules i).obj
           ((sliceSpecFunctor (X.basicOpen g) (V.property.basicOpen g)).obj
             (DerivedCategory.Q.obj
               ((Stacks.SheafOfModules.ringedSite X.sheaf).restrictComplex NN
-                (X.basicOpen g))))).IsCoherent := fun i =>
+                (X.basicOpen g)))))) := fun i =>
       AlgebraicGeometry.isCoherent_of_modulesIso
         ((DerivedCategory.homologyFunctor (Spec Γ(X, X.basicOpen g)).Modules i).mapIso
           ((sliceSpecFunctor (X.basicOpen g) (V.property.basicOpen g)).mapIso
-            (RingedSite.restrictModelIso (Stacks.SheafOfModules.ringedSite X.sheaf)
+            (AlgebraicGeometry.RingedSite.restrictModelIso (Stacks.SheafOfModules.ringedSite X.sheaf)
               (X.basicOpen g) eNN))).symm
         (isCoherent_homology_sliceSpecFunctor_restrict (X.basicOpen g) (V.property.basicOpen g)
           ((DerivedCategory.TStructure.t.truncLE (n + max 0 (b' - a'))).obj L)
           (fun j => AlgebraicGeometry.isCoherent_homology_obj_truncLE L hLcoh _ j) i)
-    have h₀ := RingedSite.isIso_homologyMap_derivedSheafHomEvaluation_of_approximation_of_isLE
+    have h₀ := AlgebraicGeometry.RingedSite.isIso_homologyMap_derivedSheafHomEvaluation_of_approximation_of_isLE
       ((Stacks.SheafOfModules.ringedSite X.sheaf).over (X.basicOpen g)) _ _ _ hP
       (DerivedCategory.Q.map α₀) (n - max 0 (b' - a') - 1) hαiso' hepi
       0 (max 0 (b' - a'))
       (isLE_derivedSheafHomSelf_restrict (X.basicOpen g) (V.property.basicOpen g) hK _ (by omega))
       (fun Z gz hz hTz => ?_) n (by omega)
-    · exact (RingedSite.isIso_homologyMap_derivedSheafHomEvaluation_iff_of_iso
+    · exact (AlgebraicGeometry.RingedSite.isIso_homologyMap_derivedSheafHomEvaluation_iff_of_iso
         ((Stacks.SheafOfModules.ringedSite X.sheaf).over (X.basicOpen g)) _ _
-        (RingedSite.restrictModelIso (Stacks.SheafOfModules.ringedSite X.sheaf)
+        (AlgebraicGeometry.RingedSite.restrictModelIso (Stacks.SheafOfModules.ringedSite X.sheaf)
           (X.basicOpen g) eNN) (Iso.refl _) (Iso.refl _) n).1 h₀
     · have hZLE : Z.IsLE (n - max 0 (b' - a') - 1 - 1) :=
         DerivedCategory.triangle_obj₃_isLE_of_approximation _ hTz _ hαiso' hepi
@@ -257,9 +257,9 @@ theorem exists_isIso_homologyMap_derivedSheafHomEvaluation_restrict [IsLocallyNo
 site `Opens(X)/W` is invertible on `Hⁿ`. -/
 theorem exists_isIsoHomologyMapEvaluationOver_of_isDualizingComplex [IsLocallyNoetherian X]
     {K L : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
-    (hLcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent)
+    (hLcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L)))
     (n : ℤ) (x : X) :
-    ∃ W : X.Opens, x ∈ W ∧ RingedSite.IsIsoHomologyMapEvaluationOver
+    ∃ W : X.Opens, x ∈ W ∧ AlgebraicGeometry.RingedSite.IsIsoHomologyMapEvaluationOver
       (Stacks.SheafOfModules.ringedSite X.sheaf) L K K n W :=
   exists_isIso_homologyMap_derivedSheafHomEvaluation_restrict hK hLcoh n x
 
@@ -273,11 +273,11 @@ morphism of [Stacks, Tag 0A8U]
 is an isomorphism. -/
 theorem isIso_derivedSheafHomEvaluation_of_isDualizingComplex [IsLocallyNoetherian X]
     {K L : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
-    (hLcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent) :
+    (hLcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L))) :
     IsIso (Stacks.SheafOfModules.derivedSheafHomEvaluation X.sheaf L K K) := by
-  refine RingedSite.isIso_derivedSheafHomEvaluation_of_coversTop_isIsoHomologyMapEvaluationOver
+  refine AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_of_coversTop_isIsoHomologyMapEvaluationOver
     (Stacks.SheafOfModules.ringedSite X.sheaf) _ _ L K K fun n => ?_
-  refine ⟨{ W : X.Opens // RingedSite.IsIsoHomologyMapEvaluationOver
+  refine ⟨{ W : X.Opens // AlgebraicGeometry.RingedSite.IsIsoHomologyMapEvaluationOver
       (Stacks.SheafOfModules.ringedSite X.sheaf) L K K n W }, fun p => p.val, ?_,
           fun p => p.property⟩
   rw [Opens.coversTop_iff]

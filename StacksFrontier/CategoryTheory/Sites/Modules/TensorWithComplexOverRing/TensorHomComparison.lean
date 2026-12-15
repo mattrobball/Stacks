@@ -40,9 +40,10 @@ comparison through which the composite `D(A) → D(O) → D(B)` of Remark 09SU i
 * [Stacks Project, Tag 09LV](https://stacks.math.columbia.edu/tag/09LV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -297,3 +298,4 @@ theorem tensorHomComparison_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

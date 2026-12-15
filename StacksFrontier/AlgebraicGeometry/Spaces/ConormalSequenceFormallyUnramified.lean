@@ -107,16 +107,18 @@ order thickening, in
   is, in inverse-image form, the argument `hsharp`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {h' : Z' ⟶ X}
 
 /-! ### The smaller space of the thickening as a closed subspace -/
@@ -266,3 +268,4 @@ theorem thickeningConormalSequence_exact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

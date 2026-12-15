@@ -45,20 +45,22 @@ with their factors given explicitly.
 * [Stacks Project, Tag 061C](https://stacks.math.columbia.edu/tag/061C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Cancelling the first factor of a composite of natural isomorphisms evaluated at an object
 and followed by a morphism. -/
-theorem _root_.CategoryTheory.Iso.inv_app_comp_trans_hom_app_comp {𝒜 ℬ : Type*} [Category 𝒜]
+theorem _root_.Stacks.CategoryTheory.Iso.inv_app_comp_trans_hom_app_comp {𝒜 ℬ : Type*} [Category 𝒜]
     [Category ℬ] {F₁ F₂ F₃ : 𝒜 ⥤ ℬ} (A : F₁ ≅ F₂) (R : F₂ ≅ F₃) (M : 𝒜) {N : ℬ}
     (k : F₃.obj M ⟶ N) :
     A.inv.app M ≫ (A ≪≫ R).hom.app M ≫ k = R.hom.app M ≫ k := by
@@ -85,7 +87,7 @@ private theorem modulePushforwardCompIso_hom_app_comp_val_app {X Y Z : Algebraic
     (V : (SmallEtale B S hS Z.obj)ᵒᵖ) (y : M.val.obj V) :
     (a ≫ ((modulePushforwardCompIso B S hS f g).hom.app N)).val.app V y =
       ((smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj N)).hom.app V
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj N)).hom.app V
         (a.val.app V y) :=
   (modules_comp_val_app B S hS _ _ V y).trans
     (modulePushforwardCompIso_hom_app_val_app B S hS f g N V _)
@@ -316,7 +318,7 @@ theorem pushforward_conormalSetInclusion_restriction_conormal_app
         ((smallToposMorphismTypeU B S hS h).pushforward.map
           (conormalSetInclusion B S hS Z₂ hZ₂))).hom.app V
       (((smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).pushforward.map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
           ((modulePullbackAdjunction B S hS h).homEquiv
             ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
@@ -339,7 +341,7 @@ theorem pushforward_conormalSetInclusion_restriction_conormal_app
   have e6 := (congrArg (fun φ ↦ (modulePullbackCompIso B S hS h
       (subspaceInclusion B S hS X Z)).inv.app (definingIdealSheaf B S hS X Z).toSheafOfModules ≫ φ)
       (conormalMap_eq_trans_hom_app_comp B S hS Z₂ Z h' h hsq)).trans
-    (Iso.inv_app_comp_trans_hom_app_comp _ _ _ _)
+    (CategoryTheory.Iso.inv_app_comp_trans_hom_app_comp _ _ _ _)
   have e7a := (congrArg ((modulePullbackAdjunction B S hS
       (@CategoryStruct.comp (AlgebraicSpaces B S hS) _ _ _ _ h
           (subspaceInclusion B S hS X Z))).homEquiv (definingIdealSheaf B S hS X Z).toSheafOfModules
@@ -358,7 +360,7 @@ theorem pushforward_conormalSetInclusion_restriction_conormal_app
       (conormalModule B S hS X₂ Z₂) _ V t)).trans
     (congrArg (fun y ↦ ((smallToposMorphismTypeU_comp B S hS h
       (subspaceInclusion B S hS X Z)).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S hS))).obj
           (conormalModule B S hS X₂ Z₂))).hom.app V y)
       (modulePullbackAdjunction_homEquiv_val_app B S hS _ _ _ _ V t))
@@ -372,7 +374,7 @@ theorem pushforward_conormalSetInclusion_restriction_conormal_app
       ((smallToposMorphismTypeU_comp B S hS h (subspaceInclusion B S hS X Z)).hom.naturality
         (conormalSetInclusion B S hS Z₂ hZ₂)) V _).trans
       (setSheaf_comp_hom_app_apply _ _ V _))).trans e11
-  have e13 := (Sheaf.iso_inv_hom_app_apply
+  have e13 := (CategoryTheory.Sheaf.iso_inv_hom_app_apply
     ((smallToposMorphismTypeU_comp B S hS h (subspaceInclusion B S hS X Z)).app
       ((sheafCompose (SmallEtale.topology B S hS
           (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S hS).obj)
@@ -392,7 +394,7 @@ sheaves of sets on the small étale site of `Z`: for a square `i₂ ≫ h' = h �
 `𝒞_{Z₂/X₂} ⟶ i₂^{-1}𝒪_{X₂}` is the inclusion `𝒞_{Z/X} ⟶ i^{-1}𝒪_X` followed by the transported
 comorphism `i^{-1}𝒪_X ⟶ h_*(i₂^{-1}𝒪_{X₂})` of the square. -/
 theorem conormalSetInclusion_restriction :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
         (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
         ((modulePullbackAdjunction B S hS h).homEquiv
           ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
@@ -411,10 +413,10 @@ theorem conormalSetInclusion_restriction :
       (essImage_modulePushforward_definingIdealSheaf_of_isFirstOrderThickening B S hS Z hZ)
   refine (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).pushforward.map_injective
     ?_
-  refine ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).mapIso
+  refine ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).mapIso
     (@asIso _ _ _ _ ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).unit.app
       (definingIdealSheaf B S hS X Z).toSheafOfModules) hI)).cancel_iso_hom_left _ _ |>.1 ?_
-  refine Sheaf.hom_ext_sections
+  refine CategoryTheory.Sheaf.hom_ext_sections
     fun V (t : (definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj V) ↦ ?_
   refine (setSheaf_comp_hom_app_apply _ _ V _).trans
     (Eq.trans ?_ (setSheaf_comp_hom_app_apply _ _ V _).symm)
@@ -438,13 +440,13 @@ theorem moduleSheafFunctor_map_homEquiv_comp_heq
     {T : Sheaf (SmallEtale.topology B S hS
         (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS).obj)
       (Type u)}
-    (k : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (k : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).obj
               ((modulePushforward B S hS h).obj N) ⟶ T) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
               ((modulePullbackAdjunction B S hS h).homEquiv A N γ) ≫ k)
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
               ((modulePullbackAdjunction B S hS h).homEquiv A' N γ') ≫ k) := by
   subst hA
@@ -455,7 +457,7 @@ theorem moduleSheafFunctor_map_homEquiv_comp_heq
 written as the conormal module `𝒞_{Z/X}`, the spelling of the derivations of
 [Stacks Project, Tag 0619] it is used with. -/
 theorem conormalSetInclusion_restriction_conormalModule :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
         ((modulePullbackAdjunction B S hS h).homEquiv (conormalModule B S hS X Z)
           (conormalModule B S hS X₂ Z₂) (conormalMap B S hS Z₂ Z h' h hsq)) ≫
@@ -525,12 +527,12 @@ theorem sheafCompose_map_pushforwardRingSheafCompHom {V₁ V₂ V₃ : Algebraic
 through the comparison `(e₀)_*h_* ≅ (h ≫ e₀)_*` of [Stacks Project, Tag 03G2], part (3). -/
 theorem pushforward_conormalSetInclusion_restriction :
     (smallToposMorphismTypeU B S hS e₀).pushforward.map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
           ((modulePullbackAdjunction B S hS h).homEquiv (conormalModule B S hS X Z)
             (conormalModule B S hS X₂ Z₂) (conormalMap B S hS Z₂ Z h' h hsq))) ≫
       (smallToposMorphismTypeU_comp B S hS h e₀).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S hS))).obj
           (conormalModule B S hS X₂ Z₂)) ≫
       (smallToposMorphismTypeU B S hS
@@ -550,7 +552,7 @@ theorem pushforward_conormalSetInclusion_restriction :
   have nat := (smallToposMorphismTypeU_comp B S hS h e₀).hom.naturality
     (conormalSetInclusion B S hS Z₂ hZ₂)
   exact (congrArg ((smallToposMorphismTypeU B S hS e₀).pushforward.map
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
           ((modulePullbackAdjunction B S hS h).homEquiv (conormalModule B S hS X Z)
             (conormalModule B S hS X₂ Z₂) (conormalMap B S hS Z₂ Z h' h hsq))) ≫ ·) nat.symm).trans
@@ -644,19 +646,19 @@ theorem restrictedSquareZeroValues_ι_conormalMap_restriction
   have key := setSheafHom_congr_app_apply
     (pushforward_conormalSetInclusion_restriction B S hS Z₂ Z W₀ h' h e₀ hsq hZ₂ hZ) V m
   refine (setSheaf_comp_hom_app_apply ((smallToposMorphismTypeU_comp B S hS h e₀).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S hS))).obj
           (conormalModule B S hS X₂ Z₂)))
         ((smallToposMorphismTypeU B S hS
           (@CategoryStruct.comp (AlgebraicSpaces B S hS) _ _ _ _ h e₀)).pushforward.map
             (conormalSetInclusion B S hS Z₂ hZ₂)) V _).symm.trans ?_
   refine (setSheaf_comp_hom_app_apply ((smallToposMorphismTypeU B S hS e₀).pushforward.map
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
           ((modulePullbackAdjunction B S hS h).homEquiv (conormalModule B S hS X Z)
             (conormalModule B S hS X₂ Z₂) (conormalMap B S hS Z₂ Z h' h hsq))))
                 (((smallToposMorphismTypeU_comp B S hS h e₀).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S hS))).obj
           (conormalModule B S hS X₂ Z₂))) ≫
               ((smallToposMorphismTypeU B S hS
@@ -690,3 +692,4 @@ end Target
 end AlgebraicGeometry.Space
 
 end
+end Stacks

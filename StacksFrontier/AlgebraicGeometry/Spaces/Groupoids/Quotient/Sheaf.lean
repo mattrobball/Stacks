@@ -36,15 +36,17 @@ quotient presheaf of Stacks 044I. This file constructs it, together with the can
 * [Stacks Project, Tag 044J](https://stacks.math.columbia.edu/tag/044J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {Z : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
 
 /-- The two maps of a pre-relation have the same composite to the base. -/
@@ -129,3 +131,4 @@ theorem toQuotientSheaf_quotientSheafToBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

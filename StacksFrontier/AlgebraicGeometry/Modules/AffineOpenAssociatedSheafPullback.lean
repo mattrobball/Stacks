@@ -43,14 +43,16 @@ The affine comparison is read as a morphism of ringed spaces, `V.toRingedSpace �
 * [Stacks Project, Tag 01I7](https://stacks.math.columbia.edu/tag/01I7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- Extension of scalars along equal ring maps is the same functor. -/
 theorem extendScalars_eq_of_eq {R S : Type u} [CommRing R] [CommRing S] {f f' : R →+* S}
@@ -61,50 +63,52 @@ theorem extendScalars_eq_of_eq {R S : Type u} [CommRing R] [CommRing S] {f f' : 
 end ModuleCat
 
 namespace AlgebraicGeometry.IsAffineOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.IsAffineOpen
 
-variable {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
+variable {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
 
 /-- The isomorphism `V ≅ Spec Γ(X, V)` of an affine open, as a morphism of ringed spaces. -/
 abbrev isoSpecRingedSpaceHom :
-    V.toScheme.toRingedSpace ⟶ (Spec Γ(X, V)).toRingedSpace :=
+    V.toScheme.toRingedSpace ⟶ (AlgebraicGeometry.Spec Γ(X, V)).toRingedSpace :=
   hV.isoSpec.hom.toLRSHom.toShHom
 
 /-- The isomorphism `V ≅ Spec Γ(X, V)` of an affine open is invertible as a morphism of ringed
 spaces. -/
-instance isIso_isoSpecRingedSpaceHom : IsIso hV.isoSpecRingedSpaceHom :=
-  inferInstanceAs (IsIso ((Scheme.forgetToLocallyRingedSpace ⋙
-    LocallyRingedSpace.forgetToSheafedSpace).map hV.isoSpec.hom))
+instance isIso_isoSpecRingedSpaceHom : IsIso (IsAffineOpen.isoSpecRingedSpaceHom hV) :=
+  inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace ⋙
+    AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace).map hV.isoSpec.hom))
 
 /-- **Tensor sheafification on an affine open is the pullback of tensor sheafification on
 `Spec Γ(X, V)` along `V ≅ Spec Γ(X, V)`.** -/
 def associatedSheafPullbackIso :
-    Stacks.AssociatedSheaf.associatedSheafFunctor.{u, u} (Spec Γ(X, V)).toRingedSpace
-          (Scheme.ΓSpecIso Γ(X, V)).inv.hom ⋙ modulePullback hV.isoSpecRingedSpaceHom ≅
+    Stacks.AssociatedSheaf.associatedSheafFunctor.{u, u} (AlgebraicGeometry.Spec Γ(X, V)).toRingedSpace
+          (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv.hom ⋙ modulePullback (IsAffineOpen.isoSpecRingedSpaceHom hV) ≅
       Stacks.AssociatedSheaf.associatedSheafFunctor.{u, u} V.toScheme.toRingedSpace
         V.topIso.inv.hom := by
   refine Functor.isoWhiskerRight (Stacks.AssociatedSheaf.associatedSheafFunctorIsoExtendScalars
-      (Scheme.ΓSpecIso Γ(X, V)).inv.hom) (modulePullback hV.isoSpecRingedSpaceHom) ≪≫ ?_
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv.hom) (modulePullback (IsAffineOpen.isoSpecRingedSpaceHom hV)) ≪≫ ?_
   refine Functor.associator _ _ _ ≪≫ ?_
-  refine Functor.isoWhiskerLeft (ModuleCat.extendScalars (Scheme.ΓSpecIso Γ(X, V)).inv.hom)
+  refine Functor.isoWhiskerLeft (ModuleCat.extendScalars (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv.hom)
       (Stacks.AssociatedSheaf.ringedSpacePullbackAssociatedSheafIso
-        hV.isoSpecRingedSpaceHom) ≪≫ ?_
+        (IsAffineOpen.isoSpecRingedSpaceHom hV)) ≪≫ ?_
   refine (Functor.associator _ _ _).symm ≪≫ ?_
   refine Functor.isoWhiskerRight (ModuleCat.extendScalarsComp
-      (Scheme.ΓSpecIso Γ(X, V)).inv.hom
-      (SheafedSpace.Γ.map hV.isoSpecRingedSpaceHom.op).hom).symm _ ≪≫ ?_
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv.hom
+      (AlgebraicGeometry.SheafedSpace.Γ.map (IsAffineOpen.isoSpecRingedSpaceHom hV).op).hom).symm _ ≪≫ ?_
   refine Functor.isoWhiskerRight (eqToIso (ModuleCat.extendScalars_eq_of_eq
-      hV.Γ_map_isoSpec_hom_comp_ΓSpecIso_inv_hom)) _ ≪≫ ?_
+      (Γ_map_isoSpec_hom_comp_ΓSpecIso_inv_hom hV))) _ ≪≫ ?_
   exact (Stacks.AssociatedSheaf.associatedSheafFunctorIsoExtendScalars V.topIso.inv.hom).symm
 
 /-- **The associated-sheaf functor on an affine open is the pullback of the affine
 associated-sheaf functor along `V ≅ Spec Γ(X, V)`.** -/
 def tildePullbackIsoAssociatedSheafFunctor :
-    tilde.functor Γ(X, V) ⋙ modulePullback hV.isoSpecRingedSpaceHom ≅
+    AlgebraicGeometry.tilde.functor Γ(X, V) ⋙ modulePullback (IsAffineOpen.isoSpecRingedSpaceHom hV) ≅
       Stacks.AssociatedSheaf.associatedSheafFunctor.{u, u} V.toScheme.toRingedSpace
         V.topIso.inv.hom :=
   Functor.isoWhiskerRight (tilde.associatedSheafNatIso Γ(X, V))
-      (modulePullback hV.isoSpecRingedSpaceHom) ≪≫ hV.associatedSheafPullbackIso
+      (modulePullback (IsAffineOpen.isoSpecRingedSpaceHom hV)) ≪≫ (IsAffineOpen.associatedSheafPullbackIso hV)
 
 end AlgebraicGeometry.IsAffineOpen
 
 end
+end Stacks

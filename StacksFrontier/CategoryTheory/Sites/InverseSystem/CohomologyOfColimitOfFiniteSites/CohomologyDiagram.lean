@@ -1614,7 +1614,7 @@ in any universe containing the universe of the sites. The inverse image is exact
 private theorem restriction_preservesInjectiveObjects
     {C D : Type w} [SmallCategory C] [SmallCategory D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-    (a : C ⥤ D) (ha : a.IsMorphismOfSites J K) :
+    (a : C ⥤ D) (ha : (CategoryTheory.Functor.IsMorphismOfSites a J K)) :
     letI := ha.isContinuous
     (a.sheafPushforwardContinuous (Ab.{max w s}) J K).PreservesInjectiveObjects := by
   let := ha.isContinuous

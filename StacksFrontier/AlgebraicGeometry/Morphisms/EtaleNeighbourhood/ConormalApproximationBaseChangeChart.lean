@@ -117,7 +117,7 @@ open `W₀` of `W` and whose two other charts are the chart `V` of the base chan
 `Spec κ(t)`. -/
 theorem isPushout_chart_of_fibreImmersion :
     IsPushout
-      (CommRingCat.ofHom ((pullback.snd p b).appLE W₀ V.val (chart_le_preimage_right hV)).hom)
+      (CommRingCat.ofHom ((pullback.snd p b).appLE W₀ V.val (AlgebraicGeometry.chart_le_preimage_right hV)).hom)
       (CommRingCat.ofHom (r.appLE W₀ ⊤ hrW).hom)
       (CommRingCat.ofHom
         (j.appLE V.val (j ⁻¹ᵁ V.val) le_rfl).hom)
@@ -126,9 +126,9 @@ theorem isPushout_chart_of_fibreImmersion :
   have hpre : j ⁻¹ᵁ V.val = j ⁻¹ᵁ V.val ⊓ p.fiberToSpecResidueField t ⁻¹ᵁ ⊤ :=
     preimage_eq_of_fibreImmersion p t b j V
   have hsq := (isPullback_fibre_of_immersionData p t b r j hr hfst hsnd).flip
-  exact isPushout_appLE_of_isPullback_inter hsq hW₀ V.property
+  exact AlgebraicGeometry.isPushout_appLE_of_isPullback_inter hsq hW₀ V.property
     (isAffineOpen_top (Spec (CommRingCat.of (T.residueField t))))
-    (chart_le_preimage_right hV) hrW hpre le_rfl (by simp)
+    (AlgebraicGeometry.chart_le_preimage_right hV) hrW hpre le_rfl (by simp)
 
 include hr hfst hsnd hW₀ hrW hV in
 /-- **The fibre is cut out in the chart of the base change by the ideal of the chosen point.** The
@@ -140,7 +140,7 @@ theorem chartIdeal_eq_of_fibreImmersion
     (hsurj : Function.Surjective (r.appLE W₀ ⊤ hrW).hom) :
     Stacks.Conormal.chartIdeal j V =
       (RingHom.ker (r.appLE W₀ ⊤ hrW).hom).map
-        ((pullback.snd p b).appLE W₀ V.val (chart_le_preimage_right hV)).hom := by
+        ((pullback.snd p b).appLE W₀ V.val (AlgebraicGeometry.chart_le_preimage_right hV)).hom := by
   have hpo := isPushout_chart_of_fibreImmersion p t b r j hr hfst hsnd hW₀ hrW V hV
   have hk := Stacks.Flatness.ker_inl_of_isPushout hpo hsurj
   rw [Stacks.Conormal.chartIdeal, Scheme.Hom.app_eq_appLE]
@@ -163,16 +163,16 @@ theorem map_chartIdeal_sectionsTensorEquiv (I : Ideal D)
     (hI : (RingHom.ker (r.appLE W₀ ⊤ hrW).hom).map (eD : Γ(W, W₀) →+* D) = I)
     (hsurj : Function.Surjective (r.appLE W₀ ⊤ hrW).hom) :
     (Stacks.Conormal.chartIdeal j V).map
-        (sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB
+        (AlgebraicGeometry.sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB
             hD hB :
           Γ(pullback p b, V.val) →+* TensorProduct C D B) =
       I.map (algebraMap D (TensorProduct C D B)) := by
-  have hleg : (sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB
+  have hleg : (AlgebraicGeometry.sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB
           hD hB : Γ(pullback p b, V.val) →+* TensorProduct C D B).comp
-        ((pullback.snd p b).appLE W₀ V.val (chart_le_preimage_right hV)).hom =
+        ((pullback.snd p b).appLE W₀ V.val (AlgebraicGeometry.chart_le_preimage_right hV)).hom =
       (Algebra.TensorProduct.includeLeftRingHom : D →+* TensorProduct C D B).comp
         (eD : Γ(W, W₀) →+* D) :=
-    RingHom.ext fun d => sectionsTensorEquiv_appLE_right (IsPullback.of_hasPullback p b) hW₀T hUT
+    RingHom.ext fun d => AlgebraicGeometry.sectionsTensorEquiv_appLE_right (IsPullback.of_hasPullback p b) hW₀T hUT
       hV hT₀ hW₀ hU eC eD eB hD hB d
   have halg : (algebraMap D (TensorProduct C D B) : D →+* TensorProduct C D B) =
       Algebra.TensorProduct.includeLeftRingHom :=
@@ -199,7 +199,7 @@ def chartQuotientPresentationOfPullbackChart {n m : ℕ}
       (I.map (MvPolynomial.C : D →+* MvPolynomial (Fin n) D))
       (LinearMap.range (relationMapOfHom (algebraMap C D) P.relation)) :=
   chartQuotientPresentationOfBaseChange j V P I
-    (sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB hD hB)
+    (AlgebraicGeometry.sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB hD hB)
     (map_chartIdeal_sectionsTensorEquiv p t b r j hr hfst hsnd hT₀ hW₀ hU hW₀T hUT hrW V hV
       eC eD eB hD hB I hI hsurj)
 
@@ -212,7 +212,7 @@ theorem chartQuotientPresentationOfPullbackChart_equiv {n m : ℕ}
     (hsurj : Function.Surjective (r.appLE W₀ ⊤ hrW).hom) :
     (chartQuotientPresentationOfPullbackChart p t b r j hr hfst hsnd hT₀ hW₀ hU hW₀T hUT hrW V hV
         eC eD eB hD hB P I hI hsurj).equiv =
-      (sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB
+      (AlgebraicGeometry.sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB
           hD hB).trans
         (quotRangeEquivTensor D P).symm.toRingEquiv :=
   rfl
@@ -226,7 +226,7 @@ private theorem equiv_symm_mk_chartQuotientPresentationOfPullbackChart {n m : �
     (chartQuotientPresentationOfPullbackChart p t b r j hr hfst hsnd hT₀ hW₀ hU hW₀T hUT hrW V hV
           eC eD eB hD hB P I hI hsurj).equiv.symm
         (Ideal.Quotient.mk (LinearMap.range (relationMapOfHom (algebraMap C D) P.relation)) a) =
-      (sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB
+      (AlgebraicGeometry.sectionsTensorEquiv (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀ hU eC eD eB
           hD hB).symm (MvPolynomial.aeval (R := D) (fun i => (1 : D) ⊗ₜ[C] P.val i) a) :=
   rfl
 
@@ -246,8 +246,8 @@ theorem toSourceHom_chartQuotientPresentationOfPullbackChart_C {n m : ℕ}
     (chartQuotientPresentationOfPullbackChart p t b r j hr hfst hsnd hT₀ hW₀ hU hW₀T hUT hrW V hV
           eC eD eB hD hB P I hI hsurj).toSourceHom (MvPolynomial.C d) =
       (j.app V.val).hom
-        (((pullback.snd p b).appLE W₀ V.val (chart_le_preimage_right hV)).hom (eD.symm d)) := by
-  have hleg := sectionsTensorEquiv_appLE_right (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀
+        (((pullback.snd p b).appLE W₀ V.val (AlgebraicGeometry.chart_le_preimage_right hV)).hom (eD.symm d)) := by
+  have hleg := AlgebraicGeometry.sectionsTensorEquiv_appLE_right (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀
     hU eC eD eB hD hB (eD.symm d)
   rw [eD.apply_symm_apply] at hleg
   rw [Stacks.Conormal.ChartQuotientPresentation.toSourceHom_apply,
@@ -269,9 +269,9 @@ theorem toSourceHom_chartQuotientPresentationOfPullbackChart_X {n m : ℕ}
     (chartQuotientPresentationOfPullbackChart p t b r j hr hfst hsnd hT₀ hW₀ hU hW₀T hUT hrW V hV
           eC eD eB hD hB P I hI hsurj).toSourceHom (MvPolynomial.X i) =
       (j.app V.val).hom
-        (((pullback.fst p b).appLE U V.val (chart_le_preimage_left hV)).hom
+        (((pullback.fst p b).appLE U V.val (AlgebraicGeometry.chart_le_preimage_left hV)).hom
           (eB.symm (P.val i))) := by
-  have hleg := sectionsTensorEquiv_appLE_left (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀
+  have hleg := AlgebraicGeometry.sectionsTensorEquiv_appLE_left (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀
     hU eC eD eB hD hB (eB.symm (P.val i))
   rw [eB.apply_symm_apply] at hleg
   rw [Stacks.Conormal.ChartQuotientPresentation.toSourceHom_apply,
@@ -346,7 +346,7 @@ theorem equiv_restrict_chartQuotientPresentationOfPullbackChart
               (LinearMap.range (relationMapOfHom (algebraMap C D) P.relation)) a))) =
       Ideal.Quotient.mk (LinearMap.range (relationMapOfHom (algebraMap C D) P'.relation))
         (MvPolynomial.rename ι a) := by
-  have hnat := sectionsTensorEquiv_naturality (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀
+  have hnat := AlgebraicGeometry.sectionsTensorEquiv_naturality (IsPullback.of_hasPullback p b) hW₀T hUT hV hT₀ hW₀
     hU eC eD eB hD hB hUU hU'T hU' eB' hB' hV' hVV res hres
   rw [equiv_symm_mk_chartQuotientPresentationOfPullbackChart p t b r j hr hfst hsnd hT₀ hW₀ hU
       hW₀T hUT hrW V hV eC eD eB hD hB P I hI hsurj,
@@ -420,7 +420,7 @@ theorem chartIdeal_eq_of_fibreImmersion_fromSpecStalk
     Stacks.Conormal.chartIdeal j V =
       (RingHom.ker (r.appLE W₀ ⊤ hrW).hom).map
         ((pullback.snd p (Spec.map σ ≫ T.fromSpecStalk t)).appLE W₀ V.val
-          (chart_le_preimage_right hV)).hom :=
+          (AlgebraicGeometry.chart_le_preimage_right hV)).hom :=
   chartIdeal_eq_of_fibreImmersion p t _ r j hr hfst hsnd hW₀ hrW V hV
     (surjective_appLE_of_comp_eq_fromSpecResidueField t σ r hr W₀ hrW)
 

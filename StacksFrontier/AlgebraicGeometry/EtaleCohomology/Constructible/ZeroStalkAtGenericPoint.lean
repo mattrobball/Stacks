@@ -88,9 +88,10 @@ generic point of an irreducible component of a Kolmogorov space has no other gen
 * [Stacks Project, Tag 09YS](https://stacks.math.columbia.edu/tag/09YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -109,6 +110,7 @@ public theorem Topology.notMem_closure_of_mem_genericPoints_of_isConstructible
   hηE (TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hη z hz ▸ hzE)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -210,10 +212,10 @@ public theorem exists_isFilteredColimit_isConstructibleAbelianSheaf_notMem_suppo
   set P : ObjectProperty (Arrow I) :=
     fun a => (smallEtaleGeometricStalkFunctor B X p).map (D.map a.hom) = 0 with hP
   have hφ' : ∀ i, P (Arrow.mk (φ i)) := hφ
-  have _ : IsFiltered P.FullSubcategory := isFiltered_arrowFullSubcategory P φ hφ'
-  obtain ⟨hcolim⟩ := isColimitArrowImageCocone P D φ hφ' hc
-  refine ⟨P.FullSubcategory, inferInstance, inferInstance, arrowImageDiagram P D,
-    (arrowImageCocone P D (Cocone.mk ℱ ι)).ι, ⟨hcolim⟩,
+  have _ : IsFiltered P.FullSubcategory := CategoryTheory.Limits.isFiltered_arrowFullSubcategory P φ hφ'
+  obtain ⟨hcolim⟩ := CategoryTheory.Limits.isColimitArrowImageCocone P D φ hφ' hc
+  refine ⟨P.FullSubcategory, inferInstance, inferInstance, CategoryTheory.Limits.arrowImageDiagram P D,
+    (CategoryTheory.Limits.arrowImageCocone P D (Cocone.mk ℱ ι)).ι, ⟨hcolim⟩,
     fun a => isConstructibleAbelianSheaf_image B X (D.map a.obj.hom) (hD _) (hD _),
     fun a => ?_⟩
   have hzero : IsZero (etaleStalk B X.obj X.property p
@@ -281,3 +283,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

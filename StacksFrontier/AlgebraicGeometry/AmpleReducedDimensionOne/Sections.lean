@@ -63,7 +63,7 @@ two spellings need no conversion.
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open Stacks.Topology.Irreducible
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

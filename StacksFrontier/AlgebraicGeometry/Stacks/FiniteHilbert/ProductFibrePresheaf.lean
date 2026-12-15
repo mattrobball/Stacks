@@ -107,21 +107,23 @@ values of `w`.
 * [Stacks Project, Tag 05YH](https://stacks.math.columbia.edu/tag/05YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 universe u w v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTargetProduct
   absoluteHilbertTargetProductProjection finiteHilbertCategory absoluteHilbertCategory
   absoluteHilbertProjection finiteHilbertProjection
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
@@ -134,13 +136,13 @@ variable [𝒴.toBasedCategory.p.IsFibered] (P : AbsoluteHilbert.Object B S hS d
 objects of `𝒴` indexed by the big fppf site of `Z`. -/
 noncomputable abbrev coverTargetSlice : Over P.Z.left ⥤ 𝒴.toBasedCategory.obj :=
   Over.iteratedSliceBackward P.Z ⋙
-    Functor.pullbackSliceFunctor 𝒴.toBasedCategory.p (Functor.Fiber.mk hyZ)
+    CategoryTheory.Functor.pullbackSliceFunctor 𝒴.toBasedCategory.p (Functor.Fiber.mk hyZ)
 
 /-- The chosen-pullback 1-morphism of the image under `F` of the object of `𝒳` carried by `P`,
 as a family of objects of `𝒴` indexed by the big fppf site of `Z`. -/
 noncomputable abbrev coverSourceSlice : Over P.Z.left ⥤ 𝒴.toBasedCategory.obj :=
   Over.iteratedSliceBackward P.Z ⋙
-    Functor.pullbackSliceFunctor 𝒴.toBasedCategory.p
+    CategoryTheory.Functor.pullbackSliceFunctor 𝒴.toBasedCategory.p
       (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P))
 
 /-- **The presheaf of vertical morphisms from the restrictions of `y|_Z` to the restrictions of
@@ -148,9 +150,9 @@ noncomputable abbrev coverSourceSlice : Over P.Z.left ⥤ 𝒴.toBasedCategory.o
 `Isom_𝒴(y|_Z, F x)`. -/
 noncomputable def productCoverVertHomPresheaf : (Over P.Z.left)ᵒᵖ ⥤ Type v₂ :=
   VertHom.presheaf 𝒴.isStackInGroupoids.isFiberedInGroupoids
-    (Functor.backward_pullbackSliceFunctor_comp 𝒴.toBasedCategory.p P.Z
+    (CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒴.toBasedCategory.p P.Z
       (Functor.Fiber.mk hyZ))
-    (Functor.backward_pullbackSliceFunctor_comp 𝒴.toBasedCategory.p P.Z
+    (CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒴.toBasedCategory.p P.Z
       (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P)))
 
 /-- **The presheaf of vertical morphisms is the Isom presheaf**, Stacks 045G read at the two
@@ -158,10 +160,10 @@ objects of the fibre of `𝒴` over the cover which the fibre computation of Sta
 compares. -/
 noncomputable def productCoverVertHomPresheafIso :
     productCoverVertHomPresheaf (F := F) P yZ hyZ ≅
-      (Over.iteratedSliceBackward P.Z).op ⋙ 𝒴.toBasedCategory.p.isomPresheaf
+      (Over.iteratedSliceBackward P.Z).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒴.toBasedCategory.p
         (Functor.Fiber.mk hyZ)
-        (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P)) :=
-  Functor.vertHomPresheafIsoIsomPresheaf 𝒴.toBasedCategory.p P.Z (Functor.Fiber.mk hyZ)
+        (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P))) :=
+  CategoryTheory.Functor.vertHomPresheafIsoIsomPresheaf 𝒴.toBasedCategory.p P.Z (Functor.Fiber.mk hyZ)
     (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P))
     𝒴.isStackInGroupoids.isFiberedInGroupoids
 
@@ -199,10 +201,10 @@ theorem productFibrePresheaf_eq_vertHomPresheaf
     𝒴.isStackInGroupoids.isFiberedInGroupoids _ _ h₁ h₂
 
 variable (I : (BigFppfOver B P.Z.left.obj P.Z.left.property)ᵒᵖ ⥤ Type u)
-  (w : (OverShriek.relocalizePresheafFunctor P.q.left).obj I ⟶
+  (w : (CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj I ⟶
     yoneda.obj (Over.mk P.q.left : BigFppfOver B (B.inclusion.obj P.U.left) P.U.left.property))
   (hw : ∀ (T : BigFppfOver B (B.inclusion.obj P.U.left) P.U.left.property)
-    (s : ((OverShriek.relocalizePresheafFunctor P.q.left).obj I).obj (op T)),
+    (s : ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj I).obj (op T)),
     (w.app (op T) s).left = s.val.fst)
 
 /-- **The space of sections over `U` of the relocalization of a presheaf on the big fppf site of
@@ -210,7 +212,7 @@ variable (I : (BigFppfOver B P.Z.left.obj P.Z.left.property)ᵒᵖ ⥤ Type u)
 `AlgebraicGeometry.Stack.productFamilySectionEquiv`, read as an isomorphism of presheaves. -/
 noncomputable def sectionSpaceIsoCoverPullback :
     Space.sectionSpace B (B.inclusion.obj P.U.left) P.U.left.property (Over.mk P.q.left)
-        ((OverShriek.relocalizePresheafFunctor P.q.left).obj I) w ≅
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj I) w ≅
       (productFamilyCover P y hy).op ⋙ I :=
   NatIso.ofComponents
     (fun T => Equiv.toIso (productFamilySectionEquiv P y hy I w hw T.unop))
@@ -229,13 +231,13 @@ family of covers is the space of sections
 (`AlgebraicGeometry.Stack.sectionSpaceIsoCoverPullback`). -/
 theorem nonempty_natIso_productFibrePresheaf_sectionSpace
     (hI : Nonempty (I ⋙ uliftFunctor.{v₂, u} ≅
-      ((Over.iteratedSliceBackward P.Z).op ⋙ 𝒴.toBasedCategory.p.isomPresheaf
+      ((Over.iteratedSliceBackward P.Z).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒴.toBasedCategory.p
           (Functor.Fiber.mk hyZ)
-          (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P))) ⋙
+          (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P)))) ⋙
         uliftFunctor.{u, v₂})) :
     Nonempty (productFibrePresheaf (F := F) P y hy yZ hyZ ⋙ uliftFunctor.{u, v₂} ≅
       Space.sectionSpace B (B.inclusion.obj P.U.left) P.U.left.property (Over.mk P.q.left)
-          ((OverShriek.relocalizePresheafFunctor P.q.left).obj I) w ⋙
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj I) w ⋙
         uliftFunctor.{v₂, u}) := by
   obtain ⟨i⟩ := hI
   refine ⟨?_⟩
@@ -255,16 +257,16 @@ presheaf of sets determines the presheaf, so this is
 `CategoryTheory.PresheafOfCategories.nonempty_equivalenceOver_iff`. -/
 theorem nonempty_equivalenceOver_productFibrePresheaf_sectionSpace
     (hI : Nonempty (I ⋙ uliftFunctor.{v₂, u} ≅
-      ((Over.iteratedSliceBackward P.Z).op ⋙ 𝒴.toBasedCategory.p.isomPresheaf
+      ((Over.iteratedSliceBackward P.Z).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒴.toBasedCategory.p
           (Functor.Fiber.mk hyZ)
-          (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P))) ⋙
+          (Functor.Fiber.mk (AbsoluteHilbert.Object.obj_map_over (𝒴 := 𝒴) (F := F) P)))) ⋙
         uliftFunctor.{u, v₂})) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (presheafOfCategories (productFibrePresheaf (F := F) P y hy yZ hyZ ⋙ typeToCat)).p
-      (presheafOfCategories (Space.sectionSpace B (B.inclusion.obj P.U.left)
+      (CategoryTheory.presheafOfCategories (productFibrePresheaf (F := F) P y hy yZ hyZ ⋙ typeToCat)).p
+      (CategoryTheory.presheafOfCategories (Space.sectionSpace B (B.inclusion.obj P.U.left)
         P.U.left.property (Over.mk P.q.left)
-        ((OverShriek.relocalizePresheafFunctor P.q.left).obj I) w ⋙ typeToCat)).p) :=
-  (PresheafOfCategories.nonempty_equivalenceOver_iff _ _).2
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.q.left).obj I) w ⋙ typeToCat)).p) :=
+  (CategoryTheory.PresheafOfCategories.nonempty_equivalenceOver_iff _ _).2
     (nonempty_natIso_productFibrePresheaf_sectionSpace P y hy yZ hyZ I w hw hI)
 
 end Fibre
@@ -305,7 +307,7 @@ abbrev FibreIsVertHomElements [𝒴.toBasedCategory.p.IsFibered] : Prop :=
     𝒴.toBasedCategory.p.IsHomLift P.q φ →
     ∀ hyZ : 𝒴.toBasedCategory.p.obj yZ = P.Z,
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map P.U.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map P.U.hom)
           (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
             (d := d)).p
           (absoluteHilbertTargetProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)
@@ -313,7 +315,7 @@ abbrev FibreIsVertHomElements [𝒴.toBasedCategory.p.IsFibered] : Prop :=
           (productFamily P y hy)
           (forgetToProduct (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
             (F := F)).toFunctor)
-        (presheafOfCategories (productFibrePresheaf (F := F) P y hy yZ hyZ ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories (productFibrePresheaf (F := F) P y hy yZ hyZ ⋙ typeToCat)).p)
 
 /-- **The fibre identification of Stacks 05YH follows from the statement about vertical
 morphisms.** Given `AlgebraicGeometry.Stack.FibreIsVertHomElements`, the diagonal hypothesis of
@@ -347,8 +349,9 @@ theorem fibres_absoluteHilbertTargetProduct_forgetToProduct_of_fibreIsVertHom
     exists_isAlgebraicSpace_restrictionOfScalars_isomPresheaf (F := F) hΔ Px yy hy
   exact ⟨_, halg, ⟨(hfib Px yy hy yZ φ hφ hyZ).some.trans
     (nonempty_equivalenceOver_productFibrePresheaf_sectionSpace Px yy hy yZ hyZ I
-      (OverShriek.relocalizeToYoneda Px.q.left I) (fun _ _ => rfl) hiso).some⟩⟩
+      (CategoryTheory.OverShriek.relocalizeToYoneda Px.q.left I) (fun _ _ => rfl) hiso).some⟩⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

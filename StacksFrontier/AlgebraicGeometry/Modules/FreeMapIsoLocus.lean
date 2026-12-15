@@ -58,15 +58,17 @@ equivalent to invertibility (Stacks 089Q).
 * [Stacks Project, Tag 089Q](https://stacks.math.columbia.edu/tag/089Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {Z : Scheme.{u}} {r : ℕ}
+variable {Z : AlgebraicGeometry.Scheme.{u}} {r : ℕ}
 
 /-- The morphism `𝒪_Z^r ⟶ M` sending the `i`-th basis section to `s i`. -/
 def freeHomOfSections (M : Z.Modules) (s : Fin r → Γ(M, ⊤)) :
@@ -115,7 +117,7 @@ theorem bijective_app_top_freeHomOfSections_of_basis (M : Z.Modules)
   let L : Γ(Scheme.Modules.free Z (ULift.{u} (Fin r)), ⊤) →ₗ[Γ(Z, ⊤)] Γ(M, ⊤) :=
     { toFun := (freeHomOfSections M b).app ⊤
       map_add' := map_add _
-      map_smul' := Hom.app_smul _ }
+      map_smul' := AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ }
   have hL : L = ((freeSectionsBasis Z r).equiv b (Equiv.refl _)).toLinearMap := by
     refine (freeSectionsBasis Z r).ext fun j ↦ ?_
     rw [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply]
@@ -145,24 +147,24 @@ theorem isIso_of_bijective_app_top
   let χ := freeHomOfSections (Scheme.Modules.free Z (ULift.{u} (Fin r)))
     (fun j ↦ g.symm (freeSectionsBasis Z r j))
   have h₁ : χ ≫ ψ = 𝟙 _ := free_hom_ext fun j ↦ by
-    rw [Hom.comp_app, CategoryTheory.comp_apply, freeHomOfSections_app_freeSectionsBasis]
+    rw [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, freeHomOfSections_app_freeSectionsBasis]
     exact g.apply_symm_apply _
   exact ⟨χ, free_hom_ext fun j ↦
     hψ.1 (app_top_comp_eq_self χ ψ h₁ _), h₁⟩
 
 /-- **Pulling back the morphism given by sections** gives the morphism given by the pulled back
 sections, once the pullback of `𝒪_Z^r` is identified with `𝒪_T^r`. -/
-theorem pullback_map_freeHomOfSections {T : Scheme.{u}} (h : T ⟶ Z) (M : Z.Modules)
+theorem pullback_map_freeHomOfSections {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ Z) (M : Z.Modules)
     (s : Fin r → Γ(M, ⊤)) :
-    (Scheme.Modules.pullback h).map (freeHomOfSections M s) =
+    (AlgebraicGeometry.Scheme.Modules.pullback h).map (freeHomOfSections M s) =
       (schemeModulesPullbackObjFreeIso h (ULift.{u} (Fin r))).hom ≫
-        freeHomOfSections ((Scheme.Modules.pullback h).obj M)
+        freeHomOfSections ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M)
           (fun i ↦ pullbackSectionHom h M ⊤ ⊤ le_top (s i)) := by
-  let e : (Scheme.Modules.pullback h).obj (Scheme.Modules.free Z (ULift.{u} (Fin r))) ≅
+  let e : (AlgebraicGeometry.Scheme.Modules.pullback h).obj (Scheme.Modules.free Z (ULift.{u} (Fin r))) ≅
       Scheme.Modules.free T (ULift.{u} (Fin r)) :=
     schemeModulesPullbackObjFreeIso h (ULift.{u} (Fin r))
   refine (Iso.inv_comp_eq e).1 (free_hom_ext fun j ↦ ?_)
-  rw [freeHomOfSections_app_freeSectionsBasis, Hom.comp_app, CategoryTheory.comp_apply,
+  rw [freeHomOfSections_app_freeSectionsBasis, AlgebraicGeometry.Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply,
     ← schemeModulesPullbackObjFreeIso_hom_pullbackSectionHom h r le_top j]
   refine (congrArg _ (app_top_comp_eq_self e.hom e.inv e.hom_inv_id _)).trans ?_
   exact (pullbackSectionHom_naturality_apply h (freeHomOfSections M s) ⊤ ⊤ le_top _).trans
@@ -171,21 +173,21 @@ theorem pullback_map_freeHomOfSections {T : Scheme.{u}} (h : T ⟶ Z) (M : Z.Mod
 /-! ### The locus where a morphism `𝒪_Z^r ⟶ M` becomes an isomorphism -/
 
 /-- A module on a scheme is zero exactly when its support is empty. -/
-theorem isZero_iff_supp_eq_empty {X : Scheme.{u}} (N : X.Modules) :
-    IsZero N ↔ _root_.SheafOfModules.supp N = ∅ :=
-  ⟨fun hN ↦ _root_.SheafOfModules.supp_eq_empty_of_isZero hN,
-    fun hN ↦ _root_.SheafOfModules.isZero_of_supp_eq_empty N hN⟩
+theorem isZero_iff_supp_eq_empty {X : AlgebraicGeometry.Scheme.{u}} (N : X.Modules) :
+    IsZero N ↔ SheafOfModules.supp N = ∅ :=
+  ⟨fun hN ↦ SheafOfModules.supp_eq_empty_of_isZero hN,
+    fun hN ↦ SheafOfModules.isZero_of_supp_eq_empty N hN⟩
 
 /-- **The pullback of a morphism into a module of finite type is surjective exactly over the
 complement of the support of its cokernel.** -/
-theorem epi_pullback_map_iff_range_subset {X T : Scheme.{u}} {N P : X.Modules} [P.IsFiniteType]
+theorem epi_pullback_map_iff_range_subset {X T : AlgebraicGeometry.Scheme.{u}} {N P : X.Modules} [P.IsFiniteType]
     (p : N ⟶ P) (h : T ⟶ X) :
-    Epi ((Scheme.Modules.pullback h).map p) ↔
-      Set.range h ⊆ (_root_.SheafOfModules.supp (cokernel p))ᶜ := by
+    Epi ((AlgebraicGeometry.Scheme.Modules.pullback h).map p) ↔
+      Set.range h ⊆ (SheafOfModules.supp (cokernel p))ᶜ := by
   have : (cokernel p).IsFiniteType := isFiniteType_cokernel p ‹_›
-  let F := Scheme.Modules.pullback h
+  let F := AlgebraicGeometry.Scheme.Modules.pullback h
   let : PreservesColimitsOfSize.{u, u} F :=
-    (Scheme.Modules.pullbackPushforwardAdjunction h).leftAdjoint_preservesColimits
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).leftAdjoint_preservesColimits
   rw [Preadditive.epi_iff_isZero_cokernel, ← (PreservesCokernel.iso F p).isZero_iff,
     isZero_iff_supp_eq_empty, Stacks.Modules.supp_pullback]
   simp only [Set.eq_empty_iff_forall_notMem, Set.mem_preimage, Set.range_subset_iff,
@@ -196,24 +198,25 @@ theorem epi_pullback_map_iff_range_subset {X T : Scheme.{u}} {N P : X.Modules} [
 `U` of `Z` such that for every morphism `h : T ⟶ Z` along which `M` pulls back to a finite
 locally free module of rank `r`, the pullback of `φ` is an isomorphism exactly when `h` factors
 through `U`. The open `U` is the complement of the support of the cokernel of `φ`. -/
-theorem exists_isoLocus {Z : Scheme.{u}} (M : Z.Modules) [M.IsFiniteType] {r : ℕ}
+theorem exists_isoLocus {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules) [M.IsFiniteType] {r : ℕ}
     (φ : _root_.SheafOfModules.free (ULift.{u} (Fin r)) ⟶ M) :
-    ∃ U : Z.Opens, ∀ {T : Scheme.{u}} (h : T ⟶ Z),
+    ∃ U : Z.Opens, ∀ {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ Z),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        ((Scheme.Modules.pullback h).obj M) r →
-      (IsIso ((Scheme.Modules.pullback h).map φ) ↔ Set.range h ⊆ U) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M) r →
+      (IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map φ) ↔ Set.range h ⊆ U) := by
   let φ' : Scheme.Modules.free Z (ULift.{u} (Fin r)) ⟶ M := φ
-  refine ⟨⟨(_root_.SheafOfModules.supp (cokernel φ'))ᶜ,
+  refine ⟨⟨(SheafOfModules.supp (cokernel φ'))ᶜ,
     (isClosed_supp_cokernel φ' ‹_›).isOpen_compl⟩, fun {T} h hrank ↦ ?_⟩
   have hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback h).obj (Scheme.Modules.free Z (ULift.{u} (Fin r)))) r :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (Scheme.Modules.free Z (ULift.{u} (Fin r)))) r :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
       (schemeModulesPullbackObjFreeIso h (ULift.{u} (Fin r))).symm
       (SheafOfModules.isFiniteLocallyFreeOfRank_free_of_equiv _ r Equiv.ulift)
   exact (@Stacks.SheafOfModules.isIso_iff_epi_of_isFiniteLocallyFreeOfRank
     T.toLocallyRingedSpace.toRingedSpace inferInstance inferInstance _ _ r hF hrank
-    ((Scheme.Modules.pullback h).map φ')).trans (epi_pullback_map_iff_range_subset φ' h)
+    ((AlgebraicGeometry.Scheme.Modules.pullback h).map φ')).trans (epi_pullback_map_iff_range_subset φ' h)
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

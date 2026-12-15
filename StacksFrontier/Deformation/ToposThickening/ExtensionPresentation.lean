@@ -99,10 +99,11 @@ the site and the ring universe, is a sheaf of modules in the universe of the pre
 * [Stacks Project, Tag 08TY](https://stacks.math.columbia.edu/tag/08TY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sites.Conormal (IdealRestriction conormalDesc conormalSheaf kernelIdeal
   kernelIdeal_le_comap hom_of_comp_eq presentationScalar)
@@ -230,7 +231,7 @@ theorem exists_base [IsIso S.baseReduction] :
 variable [HasWeakSheafify X.J CommRingCat.{u}]
 
 /-- The sheaf of sets `ℰ` of the source: the one underlying `𝒪'`. -/
-abbrev generators : Functor X.Cᵒᵖ (Type u) := underlyingPresheaf X.J P.extension
+abbrev generators : CategoryTheory.Functor X.Cᵒᵖ (Type u) := underlyingPresheaf X.J P.extension
 
 /-- The map `α : ℰ ⟶ 𝒪` of the source: the reduction, read on underlying sets. -/
 abbrev generatorsMap : P.generators ⟶ underlyingPresheaf X.J X.O :=
@@ -292,7 +293,7 @@ sets `ℰ` and maps `α' : ℰ ⟶ 𝒪'`, `α : ℰ ⟶ 𝒪` forming a commuta
 sheaf of sets underlying `𝒪'` and `α'` is the identity. -/
 @[stacks 0GQ6 "the choice of ℰ with α' : ℰ ⟶ 𝒪' and α : ℰ ⟶ 𝒪 making f⁻¹𝒪_ℬ[ℰ] ⟶ 𝒪 surjective"]
 theorem exists_generators :
-    ∃ (E : Functor X.Cᵒᵖ (Type u)) (α' : E ⟶ underlyingPresheaf X.J P.extension)
+    ∃ (E : CategoryTheory.Functor X.Cᵒᵖ (Type u)) (α' : E ⟶ underlyingPresheaf X.J P.extension)
       (α : E ⟶ underlyingPresheaf X.J X.O),
       α' ≫ Functor.whiskerRight P.reduction.hom (forget CommRingCat.{u}) = α ∧
         Presheaf.IsLocallySurjective X.J
@@ -402,7 +403,7 @@ first Ext class of the map `𝒥/𝒥² ⟶ 𝒢`. -/
 @[stacks 0GQ6 "the class in Ext¹_𝒪(NL(α), 𝒢) that α' determines through the map 𝒥/𝒥² ⟶ 𝒢"]
 def extClass (base : inverseImageBaseRing S ⟶ P.extension)
     (hbase : base ≫ P.reduction = S.f.fSharpInverseImage) :
-    DerivedCategory.Ext (DerivedCategory.Q.obj P.naiveCotangentComplex)
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj P.naiveCotangentComplex)
       ((DerivedCategory.singleFunctor _ 0).obj S.G) 1 :=
   Stacks.SheafOfModules.presentationConormalExtClass.{u, u, u, t} X.J (inverseImageBaseRing S)
     X.O S.f.fSharpInverseImage P.generators P.generatorsMap S.G
@@ -415,3 +416,4 @@ end CompatibleFirstOrderThickening
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

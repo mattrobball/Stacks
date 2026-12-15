@@ -41,19 +41,21 @@ Tor-independent base change along the closed immersion `Δ` (Stacks 0E23) identi
   independent.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
 
 /-- `g' × g' : X' ×_{S'} X' ⟶ X ×_S X` for a commutative square `g' ≫ f = f' ≫ g`. -/
-abbrev pullbackMapOfIsPullback (hpb : IsPullback g' f' f g) : pullback f' f' ⟶ pullback f f :=
+abbrev pullbackMapOfIsPullback (hpb : IsPullback g' f' f g) : Limits.pullback f' f' ⟶ Limits.pullback f f :=
   pullback.map f' f' f f g' g' g hpb.w.symm hpb.w.symm
 
 /-- `g' × g'` followed by the first projection of `X ×_S X` is the first projection of
@@ -79,7 +81,7 @@ theorem diagonal_comp_pullbackMapOfIsPullback (hpb : IsPullback g' f' f g) :
 /-- The identification `X' ×_{S'} X' ≅ (X ×_S S') ×_{S'} (X ×_S S')` carried by the cartesian
 square. -/
 def pullbackIsoOfIsPullback (hpb : IsPullback g' f' f g) :
-    pullback f' f' ≅ pullback (pullback.snd f g) (pullback.snd f g) :=
+    Limits.pullback f' f' ≅ Limits.pullback (pullback.snd f g) (pullback.snd f g) :=
   haveI : IsIso (pullback.map f' f' (pullback.snd f g) (pullback.snd f g) hpb.isoPullback.hom
       hpb.isoPullback.hom (𝟙 S') (by simp) (by simp)) := inferInstance
   asIso (pullback.map f' f' (pullback.snd f g) (pullback.snd f g) hpb.isoPullback.hom
@@ -100,7 +102,7 @@ theorem pullbackIsoOfIsPullback_hom_comp (hpb : IsPullback g' f' f g) :
 
 /-- **Stacks 0CTA at the diagonal square of a cartesian square.** For `f` flat, `g' × g'` and the
 relative diagonal of `f` are Tor independent over `X ×_S X`. -/
-theorem torIndependent_pullbackMapOfIsPullback [Flat f] (hpb : IsPullback g' f' f g) :
+theorem torIndependent_pullbackMapOfIsPullback [AlgebraicGeometry.Flat f] (hpb : IsPullback g' f' f g) :
     TorIndependent (pullbackMapOfIsPullback hpb) (pullback.diagonal f) := by
   rw [← pullbackIsoOfIsPullback_hom_comp hpb]
   exact TorIndependent.iso_left (pullbackIsoOfIsPullback hpb)
@@ -115,13 +117,13 @@ attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImm
 
 /-- The diagonal `Y ⟶ W` followed by the first projection `W ⟶ Y` is the identity. -/
 @[reassoc (attr := simp)]
-theorem diag_ι_fst {Y T : Scheme.{u}} {h : Y ⟶ T} (E : DiagonalOpen h) :
+theorem diag_ι_fst {Y T : AlgebraicGeometry.Scheme.{u}} {h : Y ⟶ T} (E : DiagonalOpen h) :
     E.diag ≫ E.ι ≫ pullback.fst h h = 𝟙 Y := by
   rw [← Category.assoc, E.fac, pullback.diagonal_fst]
 
 /-- The diagonal `Y ⟶ W` followed by the second projection `W ⟶ Y` is the identity. -/
 @[reassoc (attr := simp)]
-theorem diag_ι_snd {Y T : Scheme.{u}} {h : Y ⟶ T} (E : DiagonalOpen h) :
+theorem diag_ι_snd {Y T : AlgebraicGeometry.Scheme.{u}} {h : Y ⟶ T} (E : DiagonalOpen h) :
     E.diag ≫ E.ι ≫ pullback.snd h h = 𝟙 Y := by
   rw [← Category.assoc, E.fac, pullback.diagonal_snd]
 
@@ -169,7 +171,7 @@ theorem isPullback_diag_baseChange : IsPullback D'.diag g' w D.diag := by
 
 include hw in
 /-- **`X` and `W'` are Tor independent over `W`** (Stacks 0CTA at the diagonal). -/
-theorem torIndependent_diag_baseChange [Flat f] : TorIndependent D.diag w := by
+theorem torIndependent_diag_baseChange [AlgebraicGeometry.Flat f] : TorIndependent D.diag w := by
   have H := (torIndependent_pullbackMapOfIsPullback hpb).symm
   rw [torIndependent_iff_forall_torIndependentAt] at H ⊢
   intro x y h
@@ -177,9 +179,9 @@ theorem torIndependent_diag_baseChange [Flat f] : TorIndependent D.diag w := by
   have hb : D'.ι ≫ pullbackMapOfIsPullback hpb = w ≫ D.ι := hw.symm
   have h₁ : (pullback.diagonal f).base ((𝟙 X : X ⟶ X).base x) =
       (pullbackMapOfIsPullback hpb).base (D'.ι.base y) := by
-    have e₁ := congrArg (fun k : X ⟶ pullback f f => k.base x) ha
-    have e₂ := congrArg (fun k : D'.W ⟶ pullback f f => k.base y) hb
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at e₁ e₂
+    have e₁ := congrArg (fun k : X ⟶ Limits.pullback f f => k.base x) ha
+    have e₂ := congrArg (fun k : D'.W ⟶ Limits.pullback f f => k.base y) hb
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at e₁ e₂
     rw [e₁, e₂, h]
   exact (torIndependentAt_iff_of_isIso_stalkMap (𝟙 X) D'.ι D.ι ha hb h h₁).1 (H _ _ h₁)
 
@@ -188,7 +190,7 @@ section Derived
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- `Δ_*𝒪_X` is the derived direct image of `𝒪_X[0]` along the closed immersion `Δ`. -/
-def diagonalObjectIsoDerivedPushforward {Y T : Scheme.{u}} {h : Y ⟶ T} (E : DiagonalOpen h) :
+def diagonalObjectIsoDerivedPushforward {Y T : AlgebraicGeometry.Scheme.{u}} {h : Y ⟶ T} (E : DiagonalOpen h) :
     E.diagonalObject ≅ (derivedPushforward E.diag.toLRSHom.toShHom).obj (structureSingle Y) :=
   E.diagonalObjectIso ≪≫
     ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategoryOfSchemes E.diag).app _).symm
@@ -197,7 +199,7 @@ def diagonalObjectIsoDerivedPushforward {Y T : Scheme.{u}} {h : Y ⟶ T} (E : Di
 `Lw^*(Δ_*𝒪_X) ≅ Δ'_*𝒪_{X'}`, by Tor-independent base change along the closed immersion `Δ`
 (Stacks 0E23) at the cartesian square `isPullback_diag_baseChange`, whose Tor independence is
 Stacks 0CTA, followed by `L(g')^*𝒪_X ≅ 𝒪_{X'}`. -/
-def baseChangeDiagonalIso [Flat f] :
+def baseChangeDiagonalIso [AlgebraicGeometry.Flat f] :
     (derivedPullback w.toLRSHom.toShHom).obj D.diagonalObject ≅ D'.diagonalObject :=
   (derivedPullback w.toLRSHom.toShHom).mapIso D.diagonalObjectIsoDerivedPushforward ≪≫
     (Stacks.Cohomology.ClosedImmersionBaseChange.derivedBaseChangeSquareIso
@@ -214,3 +216,4 @@ end DiagonalOpen
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

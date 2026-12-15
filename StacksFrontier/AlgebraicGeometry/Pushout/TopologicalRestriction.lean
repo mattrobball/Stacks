@@ -248,7 +248,7 @@ def pushoutSetoid (hi : Function.Injective i) : Setoid ((X : Type u) ⊕ (Y : Ty
 /-- The pushout of `X ← Z → Y` in topological spaces, realized as the quotient of `X ⊕ Y` by
 `Stacks.Pushout.pushoutSetoid`. -/
 def pushoutQuotient (hi : Function.Injective i) : TopCat.{u} :=
-  TopCat.of (Quotient (pushoutSetoid i j hi))
+  TopCat.of (_root_.Quotient (pushoutSetoid i j hi))
 
 /-- The canonical map from `X` to `Stacks.Pushout.pushoutQuotient`. -/
 def pushoutQuotientInl (hi : Function.Injective i) : X ⟶ pushoutQuotient i j hi :=

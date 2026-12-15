@@ -85,15 +85,17 @@ presentation over `Y`.
 * [Stacks Project, Tag 0AMM](https://stacks.math.columbia.edu/tag/0AMM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -113,7 +115,7 @@ the restrictions of the functions. -/
 theorem definingIdealAt_vanishingSubspace_eq_vanishingIdealAt (X : AlgebraicSpaces B S hS)
     {r : ℕ} (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
     definingIdealAt B S hS X (vanishingSubspace B S hS X f) (op U) =
       vanishingIdealAt B S hS X f U := by
   obtain ⟨Z, -, hZid⟩ := exists_vanishingSubfunctor_eq B S hS X f
@@ -132,7 +134,7 @@ theorem fg_vanishingIdealAt (X : AlgebraicSpaces B S hS) {r : ℕ}
 theorem fg_definingIdealAt_vanishingSubspace (X : AlgebraicSpaces B S hS) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
     (definingIdealAt B S hS X (vanishingSubspace B S hS X f) (op U)).FG := by
   rw [definingIdealAt_vanishingSubspace_eq_vanishingIdealAt B S hS X f U hU]
   exact fg_vanishingIdealAt B S hS X f U
@@ -162,12 +164,12 @@ theorem isLocallyOfFinitePresentation_ι_vanishingSubfunctor_of_affineEtaleChart
     (X : AlgebraicSpaces B S hS) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     {V : BigFppfOver B S hS} {b : yoneda.obj V ⟶ X.obj}
-    (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (hbEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hbSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     IsLocallyOfFinitePresentation B S hS (vanishingSubfunctor B S hS X f).ι := by
   refine ((isFinitePresentation_iff_fg_ker_of_surjectiveEtaleChart B S hS
@@ -198,7 +200,7 @@ theorem isLocallyOfFinitePresentation_ι_vanishingSubfunctor (X : AlgebraicSpace
     (isEtale_of_isOpenImmersion B S hS (hcov.1 idx).2) f
     (definingIdealAt_vanishingSubspace_eq_vanishingIdealAt B S hS X f),
     ObjectProperty.homMk_hom] at hres
-  have hsq := Subfunctor.isPullback_preimage (W idx).ι (vanishingSubfunctor B S hS X f)
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage (W idx).ι (vanishingSubfunctor B S hS X f)
   have hpre := (isClosedSubspace_preimage B S hS (W idx).ι (vanishingSubfunctor B S hS X f)
       X.property
     (hcov.1 idx).1 (vanishingSubfunctor_isClosedSubspace B S hS X f)).1
@@ -245,7 +247,7 @@ theorem isLocallyOfFinitePresentation_ι_preimage_vanishingSubfunctor_comp
     (hg : IsLocallyOfFinitePresentation B S hS g) :
     IsLocallyOfFinitePresentation B S hS
       (((vanishingSubfunctor B S hS X f).preimage V.ι).ι ≫ V.ι ≫ g) := by
-  have hsq := Subfunctor.isPullback_preimage V.ι (vanishingSubfunctor B S hS X f)
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage V.ι (vanishingSubfunctor B S hS X f)
   have hpre := (isClosedSubspace_preimage B S hS V.ι (vanishingSubfunctor B S hS X f) X.property
     hV.1 (vanishingSubfunctor_isClosedSubspace B S hS X f)).1
   refine isLocallyOfFinitePresentation_comp B S hS hpre hV.1 Y.property _ _ ?_ ?_
@@ -300,7 +302,7 @@ theorem exists_openSubspace_isFlat_isLocallyOfFinitePresentation_vanishingSubfun
       pt.contained pt.toBase (yonedaEquiv.symm pt.value) q z.val
   have hreg' := isRegular_ofFn_etaleLocalRingMap_eval_of_dominates B S hS X f hF p d hd hreg
   obtain ⟨w, hw⟩ := exists_geometricPoint_pullback_fst_eq B S hS q z' c hc
-  have hF' : IsAlgebraicSpace B S hS (pullback q (yoneda.map c)) :=
+  have hF' : IsAlgebraicSpace B S hS (Limits.pullback q (yoneda.map c)) :=
     isAlgebraicSpace_pullback B S hS q (yoneda.map c) hF
       (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _)
   have hregw := isRegular_ofFn_etaleLocalRingMap_eval_pullback_fst B S hS X f hF p
@@ -318,41 +320,41 @@ theorem exists_openSubspace_isFlat_isLocallyOfFinitePresentation_vanishingSubfun
   set U : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk aX, haXEt⟩
   have hNcomm' : N.chart.obj.hom ≫
       (ObjectProperty.homMk (pullback.fst q (yoneda.map c) ≫ p) :
-        (⟨pullback q (yoneda.map c), hF'⟩ : AlgebraicSpaces B S hS) ⟶ X).hom =
+        (⟨Limits.pullback q (yoneda.map c), hF'⟩ : AlgebraicSpaces B S hS) ⟶ X).hom =
       yoneda.map cU ≫ U.obj.hom := hNcomm
   have hiff := isRegular_ofFn_etaleLocalRingMap_etaleLocalRingGerm_iff_fiber B S hS
     (ObjectProperty.homMk (pullback.fst q (yoneda.map c) ≫ p) :
-      (⟨pullback q (yoneda.map c), hF'⟩ : AlgebraicSpaces B S hS) ⟶ X) w N U cU hNcomm'
+      (⟨Limits.pullback q (yoneda.map c), hF'⟩ : AlgebraicSpaces B S hS) ⟶ X) w N U cU hNcomm'
     ((BigFppfOver.toScheme B S hS).map gUV) v φ e.hom hm
     (fun i => (f i).eval (op U))
   have hregchart := hiff.mp (hregw (targetNeighborhood B S hS N U cU hNcomm'))
   have happ := congrArg (fun m : chartScheme N.chart ⟶
       (BigFppfOver.toScheme B S hS).obj Uobj =>
-    m (chartPoint B S hS (pullback q (yoneda.map c)) N)) hm
-  simp only [Scheme.Hom.comp_apply] at happ
+    m (chartPoint B S hS (Limits.pullback q (yoneda.map c)) N)) hm
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at happ
   have hgvgen : ∀ t : (((BigFppfOver.toScheme B S hS).map gUV).fiber v),
       (BigFppfOver.toScheme B S hS).map gUV
         (((BigFppfOver.toScheme B S hS).map gUV).fiberι v t) = v := by
     intro t
     have hmem : ((BigFppfOver.toScheme B S hS).map gUV).fiberι v t ∈
         Set.range (((BigFppfOver.toScheme B S hS).map gUV).fiberι v) := Set.mem_range_self _
-    rwa [Scheme.Hom.range_fiberι, Set.mem_preimage, Set.mem_singleton_iff] at hmem
+    rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι, Set.mem_preimage, Set.mem_singleton_iff] at hmem
   have hgv : (BigFppfOver.toScheme B S hS).map gUV
-      ((BigFppfOver.toScheme B S hS).map cU (chartPoint B S hS (pullback q (yoneda.map c)) N))
+      ((BigFppfOver.toScheme B S hS).map cU (chartPoint B S hS (Limits.pullback q (yoneda.map c)) N))
       = v := by rw [happ]; exact hgvgen _
   subst hgv
   have hgsflat : _root_.AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map gUV) :=
     hflat Uobj Vobj aX cY gUV haXEt hcYEt hUVcomm
-  have hgslfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map gUV) :=
+  have hgslfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map gUV) :=
     hg Uobj Vobj aX cY gUV haXEt hcYEt hUVcomm
   obtain ⟨O, hxO, hfl⟩ := exists_affineOpen_isFlat_preimage_vanishingSubfunctor B S hS X Y g f
     Vobj cY hcYEt U gUV hUVcomm
-    ((BigFppfOver.toScheme B S hS).map cU (chartPoint B S hS (pullback q (yoneda.map c)) N))
+    ((BigFppfOver.toScheme B S hS).map cU (chartPoint B S hS (Limits.pullback q (yoneda.map c)) N))
     _ happ.symm ((_root_.AlgebraicGeometry.Flat.iff_flat_stalkMap _).1 hgsflat _) hregchart
   have hzz' : z'.image = z.image :=
     FieldValuedPoint.class_eq_class_of_hasCommonExtension B S hS F
       ⟨z'.val, FieldValuedPoint.dominates_refl B S hS F z'.val, ⟨d, hd⟩⟩
-  have hw' : pointsMap B S hS (pullback q (yoneda.map c)) (pullback.fst q (yoneda.map c))
+  have hw' : pointsMap B S hS (Limits.pullback q (yoneda.map c)) (pullback.fst q (yoneda.map c))
       w.image = z.image := by
     rw [← geometricPointMap_image, hw]; exact hzz'
   have hchain : pointsMap B S hS (yoneda.obj N.chart.obj.left)
@@ -363,13 +365,13 @@ theorem exists_openSubspace_isFlat_isLocallyOfFinitePresentation_vanishingSubfun
       pointsMap_comp, Function.comp_apply, hw']
   have hcls : (chartFieldValuedPoint N).class B S hS (yoneda.obj N.chart.obj.left)
       = (canonicalSiteFieldPoint B S hS N.chart.obj.left
-          (chartPoint B S hS (pullback q (yoneda.map c)) N)).class B S hS
+          (chartPoint B S hS (Limits.pullback q (yoneda.map c)) N)).class B S hS
             (yoneda.obj N.chart.obj.left) :=
     (canonicalSiteFieldPoint_class_eq B S hS N.chart.obj.left (chartFieldValuedPoint N) _
       rfl).symm
   have hchain3 : chartSchemeToPoints B S hS X.obj U
       ((BigFppfOver.toScheme B S hS).map cU
-        (chartPoint B S hS (pullback q (yoneda.map c)) N))
+        (chartPoint B S hS (Limits.pullback q (yoneda.map c)) N))
       = pointsMap B S hS F p z.image := by
     rw [← hchain, hNcomm, hcls, pointsMap_comp, Function.comp_apply,
       pointsMap_yoneda_map_class_canonicalSiteFieldPoint]
@@ -391,3 +393,4 @@ theorem exists_openSubspace_isFlat_isLocallyOfFinitePresentation_vanishingSubfun
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,39 +33,41 @@ quasi-finite morphism of schemes is quasi-affine, in the form
 * [Stacks Project, Tag 0247](https://stacks.math.columbia.edu/tag/0247)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Separatedness together with local quasi-finiteness, being locally of finite type and
 quasi-compactness — the property of Stacks 02W8 together with quasi-compactness — is Zariski
 local on the target. -/
 theorem isSeparated_inf_quasiFinite_isZariskiLocalAtTarget :
-    IsZariskiLocalAtTarget
-      (@IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact :
-        MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have := isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isZariskiLocalAtTarget.{u}
-  have : IsZariskiLocalAtTarget (@QuasiCompact : MorphismProperty Scheme.{u}) :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _
-      instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+      AlgebraicGeometry.instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
   MorphismProperty.IsLocalAtTarget.inf _ _
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Effective descent along the surjective étale morphisms of the big fppf site of `S` for the
 quasi-affine morphisms of schemes implies effective descent for the separated quasi-finite ones. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_isSeparated_inf_quasiFinite_of_isQuasiAffineHom
     (h0247 : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})) :
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓
-        @LocallyOfFiniteType ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓
+        @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   isEffectiveDescentAlongSurjectiveEtale_isSeparated_inf_quasiFinite
     isSeparated_inf_quasiFinite_le_isQuasiAffineHom h0247
 
@@ -73,10 +75,10 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isSeparated_inf_quasiFinite_of_is
 morphisms of schemes implies effective descent for the separated quasi-finite ones. -/
 theorem isEffectiveDescentAlongCoveringSieve_isSeparated_inf_quasiFinite_of_isQuasiAffineHom
     (h0247 : IsEffectiveDescentAlongCoveringSieve B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})) :
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsEffectiveDescentAlongCoveringSieve B S hS
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓
-        @LocallyOfFiniteType ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓
+        @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have _h1 := isSeparated_inf_quasiFinite_isZariskiLocalAtTarget.{u}
   have _h2 := isSeparated_inf_quasiFinite_descendsAlong_fppf.{u}
   isEffectiveDescentAlongCoveringSieve_of_le h0247
@@ -87,3 +89,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

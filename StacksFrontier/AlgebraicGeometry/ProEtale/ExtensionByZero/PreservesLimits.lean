@@ -99,9 +99,10 @@ another.
 * [Stacks Project, Tag 096V](https://stacks.math.columbia.edu/tag/096V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w w' a a' e e'
 
@@ -184,19 +185,20 @@ theorem preservesLimitsOfShape_of_isKernel
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of an open immersion is the complement of the image of a closed immersion: the
 closed complement carries the subscheme structure cut out by its vanishing ideal.
 
 This is what makes the hypothesis `Set.range j.base = (Set.range i.base)ᶜ` below a situation
 that occurs. -/
-theorem exists_closedComplement {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i ∧
+theorem exists_closedComplement {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i ∧
       Set.range j.base = (Set.range i.base)ᶜ := by
-  refine ⟨_, (Scheme.IdealSheafData.vanishingIdeal
+  refine ⟨_, (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨(Set.range j.base)ᶜ, j.isOpenEmbedding.isOpen_range.isClosed_compl⟩ :
       TopologicalSpace.Closeds X)).subschemeι, inferInstance, ?_⟩
-  rw [Scheme.IdealSheafData.range_subschemeι]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
   simp
 
 /-! ### Testing preservation of limits on a covering family of objects -/
@@ -221,7 +223,7 @@ theorem preservesLimitsOfShape_of_hasEnoughObjects
     {C : Type w} [Category.{w'} C] {A : Type a} [Category.{a'} A] [Abelian A] [HasLimits A]
     {J : GrothendieckTopology C} [HasSheafify J A] {B : ObjectProperty C}
     {E : Type e} [Category.{e'} E] {I : Type a'} [Category.{a'} I]
-    (hB : J.HasEnoughObjects B) (Φ : E ⥤ Sheaf J A)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)) (Φ : E ⥤ Sheaf J A)
     (hΦ : ∀ ⦃V : C⦄, B V →
       PreservesLimitsOfShape I (Φ ⋙ (sheafSections J A).obj (op V))) :
     PreservesLimitsOfShape I Φ := by
@@ -265,48 +267,48 @@ theorem preservesLimitsOfShape_of_hasEnoughObjects
 commutes with limits on sections: the counit `j_! j^{-1} F ⟶ F` is invertible there, naturally
 in `F`, and sections of sheaves commute with limits. -/
 theorem preservesLimitsOfShape_sections_extensionByZero_of_proetalePostcompose
-    {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
+    {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     {I : Type max (u + 1) v} [Category.{max (u + 1) v} I]
     (V : X.ProEt) (W : U.ProEt) (e : V ≅ (proetalePostcompose j).obj W) :
     PreservesLimitsOfShape I
       ((Abelian.proetaleRestriction.{u, v} j ⋙ Abelian.extensionByZero.{u, v} j) ⋙
-        (sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj (op V)) :=
+        (sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj (op V)) :=
   haveI := hasSheafify_proetale.{u, v} X
   by
-  have hiso : ∀ F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v},
+  have hiso : ∀ F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v},
       IsIso (((Abelian.extensionByZero_adjunction.{u, v} j).counit.app F).hom.app (op V)) := by
     intro F
     have hW : IsIso (((Abelian.extensionByZero_adjunction.{u, v} j).counit.app F).hom.app
         (op ((proetalePostcompose j).obj W))) := by
       have _ := isIso_proetaleRestriction_map_counit.{u, v} j F
       exact inferInstanceAs (IsIso
-        (((sheafSections (Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v}).obj
+        (((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v}).obj
           (op W)).map ((Abelian.proetaleRestriction.{u, v} j).map
             ((Abelian.extensionByZero_adjunction.{u, v} j).counit.app F))))
     exact (NatTrans.isIso_app_iff_of_iso _ e.op).mp hW
-  have _ := preservesLimitsOfShape_sheafSections (J := Scheme.ProEt.topology X)
+  have _ := preservesLimitsOfShape_sheafSections (J := AlgebraicGeometry.Scheme.ProEt.topology X)
     (A := AddCommGrpCat.{max (u + 1) v}) (I := I) V
   let wr := Functor.whiskerRight (Abelian.extensionByZero_adjunction.{u, v} j).counit
-    ((sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj (op V))
+    ((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj (op V))
   have _ : ∀ F, IsIso (wr.app F) := hiso
   have _ : IsIso wr := NatIso.isIso_of_isIso_app wr
   exact preservesLimitsOfShape_of_natIso
-    ((Functor.leftUnitor ((sheafSections (Scheme.ProEt.topology X)
+    ((Functor.leftUnitor ((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X)
       AddCommGrpCat.{max (u + 1) v}).obj (op V))).symm ≪≫ (asIso wr).symm)
 
 /-- Over an object of `X_proétale` all of whose points specialize into the closed fibre, the
 functor `j_! j^{-1}` commutes with limits on sections: those sections vanish, by
 [Stacks, Tag 09AG](https://stacks.math.columbia.edu/tag/09AG). -/
 theorem preservesLimitsOfShape_sections_extensionByZero_of_specializes_to_closed
-    {Z U X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (j : U ⟶ X) [WeaklyEtale j]
-    (hdisjoint : IsEmpty (pullback j i : Scheme.{u}))
+    {Z U X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
+    (hdisjoint : IsEmpty (pullback j i : AlgebraicGeometry.Scheme.{u}))
     {I : Type max (u + 1) v} [Category.{max (u + 1) v} I]
-    (V : X.ProEt) [IsAffine V.left]
-    (hV : ∀ x : V.left, ∃ z : (pullback V.hom i : Scheme.{u}),
+    (V : X.ProEt) [AlgebraicGeometry.IsAffine V.left]
+    (hV : ∀ x : V.left, ∃ z : (pullback V.hom i : AlgebraicGeometry.Scheme.{u}),
       Specializes x ((pullback.fst V.hom i).base z)) :
     PreservesLimitsOfShape I
       ((Abelian.proetaleRestriction.{u, v} j ⋙ Abelian.extensionByZero.{u, v} j) ⋙
-        (sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj (op V)) :=
+        (sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj (op V)) :=
   Functor.preservesLimitsOfShape_of_isZero _
     ((Functor.isZero_iff _).2 fun F ↦
       isZero_extensionByZero_sections_of_specializes_to_closed.{u, v} j i hdisjoint V hV
@@ -316,7 +318,7 @@ theorem preservesLimitsOfShape_sections_extensionByZero_of_specializes_to_closed
 
 section Complement
 
-variable {Z U X : Scheme.{u}} (i : Z ⟶ X) (j : U ⟶ X)
+variable {Z U X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (j : U ⟶ X)
 
 /-- The functor `j_! j^{-1}` commutes with limits, granted that the open-closed sequence
 `0 → j_! j^{-1} F → F → i_* i^{-1} F → 0` of
@@ -333,9 +335,9 @@ needed: see `preservesLimits_proetaleRestriction_comp_extensionByZero_of_quasiCo
 computes the sections of `j_! j^{-1}` on a covering family instead. The hypotheses are what
 makes the statement available for a merely weakly étale `j`, for which that covering family is
 not. -/
-theorem preservesLimits_proetaleRestriction_comp_extensionByZero [WeaklyEtale j]
+theorem preservesLimits_proetaleRestriction_comp_extensionByZero [AlgebraicGeometry.WeaklyEtale j]
     (hij : Set.range j.base = (Set.range i.base)ᶜ)
-    (hker : ∀ F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v},
+    (hker : ∀ F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v},
       (openClosedShortComplex.{u, v} i j hij F).ShortExact)
     (hlim : PreservesLimits (Abelian.proetaleInverseImage.{u, v} i)) :
     PreservesLimits
@@ -344,7 +346,7 @@ theorem preservesLimits_proetaleRestriction_comp_extensionByZero [WeaklyEtale j]
   by
   have _ : (Abelian.proetaleDirectImage.{u, v} i).IsRightAdjoint :=
     (Abelian.proetaleInverseImageDirectImageAdj.{u, v} i).isRightAdjoint
-  exact ⟨fun {J} _ ↦ preservesLimitsOfShape_of_isKernel_of_detectsZero
+  exact ⟨fun {J} _ ↦ CategoryTheory.Limits.preservesLimitsOfShape_of_isKernel_of_detectsZero
     (Abelian.extensionByZero_adjunction.{u, v} j).counit
     (Abelian.proetaleInverseImageDirectImageAdj.{u, v} i).unit
     (extensionByZero_counit_comp_proetaleInverseImage_unit i j hij)
@@ -359,7 +361,7 @@ end Complement
 
 section Conclusion
 
-variable {U X : Scheme.{u}} (j : U ⟶ X)
+variable {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
 
 /-- For a quasi-compact open immersion `j : U ⟶ X`, the functor `j_! j^{-1}` of abelian
 pro-étale sheaves commutes with limits, with nothing assumed.
@@ -369,7 +371,7 @@ covering family it gives are handled by
 `preservesLimitsOfShape_sections_extensionByZero_of_proetalePostcompose` and
 `preservesLimitsOfShape_sections_extensionByZero_of_specializes_to_closed`. -/
 theorem preservesLimits_proetaleRestriction_comp_extensionByZero_of_quasiCompact
-    [IsOpenImmersion j] [QuasiCompact j] :
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] :
     PreservesLimits
       (Abelian.proetaleRestriction.{u, v} j ⋙ Abelian.extensionByZero.{u, v} j) :=
   haveI := hasSheafify_proetale.{u, v} X
@@ -392,7 +394,7 @@ the sections of `j_! j^{-1}` on the covering family that quasi-compactness of `j
 `j_!` is isomorphic to `j_! j^{-1} j_*` because the counit of `j^{-1} ⊣ j_*` is invertible for
 an open immersion. -/
 @[stacks 09BP]
-theorem preservesLimits_extensionByZero_unconditional [IsOpenImmersion j] [QuasiCompact j] :
+theorem preservesLimits_extensionByZero_unconditional [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] :
     PreservesLimits (Abelian.extensionByZero.{u, v} j) := by
   have _ : PreservesLimits
       (Abelian.proetaleRestriction.{u, v} j ⋙ Abelian.extensionByZero.{u, v} j) :=
@@ -408,7 +410,7 @@ end Conclusion
 
 section ConclusionWithHypotheses
 
-variable {U X : Scheme.{u}} (j : U ⟶ X)
+variable {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
 
 /-- **Stacks 09BP.** For a quasi-compact open immersion `j : U ⟶ X` of schemes, extension by
 zero `j_! : Ab(U_proétale) ⥤ Ab(X_proétale)` of abelian sheaves on the small pro-étale sites
@@ -416,7 +418,7 @@ commutes with limits.
 
 This is `preservesLimits_extensionByZero_unconditional`, under the name by which the statement
 is cited. -/
-theorem preservesLimits_extensionByZero [IsOpenImmersion j] [QuasiCompact j] :
+theorem preservesLimits_extensionByZero [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] :
     PreservesLimits (Abelian.extensionByZero.{u, v} j) :=
   preservesLimits_extensionByZero_unconditional.{u, v} j
 
@@ -425,3 +427,4 @@ end ConclusionWithHypotheses
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

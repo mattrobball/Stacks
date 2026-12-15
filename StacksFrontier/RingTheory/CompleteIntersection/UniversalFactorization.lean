@@ -48,6 +48,7 @@ given degrees; and the canonical presentation is a relative global complete inte
 * [Stacks Project, Tag 00SQ](https://stacks.math.columbia.edu/tag/00SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -55,6 +56,7 @@ open scoped TensorProduct
 open Polynomial
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable (R : Type*) [CommRing R] (n m k : ℕ) (hn : n = m + k)
 
@@ -79,11 +81,11 @@ total degree being `n = m + k`"]
 noncomputable def universalFactorizationMapBaseChangeAlgHomEquiv (K L : Type*) [CommRing K]
     [CommRing L] [Algebra (MvPolynomial (Fin n) R) K] [Algebra K L]
     [Algebra (MvPolynomial (Fin n) R) L] [IsScalarTower (MvPolynomial (Fin n) R) K L] :
-    letI := (universalFactorizationMap R n m k hn).toAlgebra
+    letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
     (K ⊗[MvPolynomial (Fin n) R] (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) →ₐ[K] L) ≃
       {q : MonicDegreeEq L m × MonicDegreeEq L k //
         q.1.val * q.2.val = (freeMonic R n).map (algebraMap (MvPolynomial (Fin n) R) L)} :=
-  letI := (universalFactorizationMap R n m k hn).toAlgebra
+  letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
   letI : Algebra R L := ((algebraMap (MvPolynomial (Fin n) R) L).comp (algebraMap R _)).toAlgebra
   haveI : IsScalarTower R (MvPolynomial (Fin n) R) L := .of_algebraMap_eq' rfl
   (AlgHom.liftEquiv _ K _ L).symm.trans <|
@@ -92,11 +94,11 @@ noncomputable def universalFactorizationMapBaseChangeAlgHomEquiv (K L : Type*) [
        left_inv _ := rfl
        right_inv _ := rfl } :
       ((MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) →ₐ[MvPolynomial (Fin n) R] L) ≃
-        {f // AlgHom.comp f (universalFactorizationMap R n m k hn) =
+        {f // AlgHom.comp f (_root_.MvPolynomial.universalFactorizationMap R n m k hn) =
           IsScalarTower.toAlgHom R (MvPolynomial (Fin n) R) L}).trans <|
     (Equiv.subtypeEquivRight fun f ↦ by rw [Equiv.symm_apply_apply]).trans <|
-    (universalFactorizationMapLiftEquiv R L n m k hn
-      (mapEquivMonic R L n (IsScalarTower.toAlgHom R (MvPolynomial (Fin n) R) L))).trans <|
+    (_root_.MvPolynomial.universalFactorizationMapLiftEquiv R L n m k hn
+      (_root_.MvPolynomial.mapEquivMonic R L n (IsScalarTower.toAlgHom R (MvPolynomial (Fin n) R) L))).trans <|
     Equiv.subtypeEquivRight fun _ ↦ Iff.rfl
 
 /-- The first factor of the factorization attached to a `K`-algebra map `f : K ⊗_{R[a]} S → L` is
@@ -105,7 +107,7 @@ polynomial over `S`. -/
 theorem coe_fst_universalFactorizationMapBaseChangeAlgHomEquiv (K L : Type*) [CommRing K]
     [CommRing L] [Algebra (MvPolynomial (Fin n) R) K] [Algebra K L]
     [Algebra (MvPolynomial (Fin n) R) L] [IsScalarTower (MvPolynomial (Fin n) R) K L] :
-    letI := (universalFactorizationMap R n m k hn).toAlgebra
+    letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
     ∀ f : K ⊗[MvPolynomial (Fin n) R] (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) →ₐ[K] L,
       ((universalFactorizationMapBaseChangeAlgHomEquiv R n m k hn K L f).val.1 : L[X]) =
         ((freeMonic R m).map Algebra.TensorProduct.includeLeftRingHom).map
@@ -118,7 +120,7 @@ polynomial over `S`. -/
 theorem coe_snd_universalFactorizationMapBaseChangeAlgHomEquiv (K L : Type*) [CommRing K]
     [CommRing L] [Algebra (MvPolynomial (Fin n) R) K] [Algebra K L]
     [Algebra (MvPolynomial (Fin n) R) L] [IsScalarTower (MvPolynomial (Fin n) R) K L] :
-    letI := (universalFactorizationMap R n m k hn).toAlgebra
+    letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
     ∀ f : K ⊗[MvPolynomial (Fin n) R] (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) →ₐ[K] L,
       ((universalFactorizationMapBaseChangeAlgHomEquiv R n m k hn K L f).val.2 : L[X]) =
         ((freeMonic R k).map Algebra.TensorProduct.includeRight.toRingHom).map
@@ -157,6 +159,7 @@ theorem finite_monicDegreeEq_mul_eq (L : Type*) [Field L] (m k : ℕ) (p : L[X])
 end Polynomial
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable (R : Type*) [CommRing R] (n m k : ℕ) (hn : n = m + k)
 
@@ -164,25 +167,25 @@ variable (R : Type*) [CommRing R] (n m k : ℕ) (hn : n = m + k)
 @[stacks 00SQ "the source's last paragraph: each of `b_i, c_j` is integral over `R`; here every
 element of `S`, over any base ring, the total degree being `n = m + k`"]
 theorem isIntegral_universalFactorizationMap :
-    letI := (universalFactorizationMap R n m k hn).toAlgebra
+    letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
     Algebra.IsIntegral (MvPolynomial (Fin n) R)
       (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) := by
-  let := (universalFactorizationMap R n m k hn).toAlgebra
+  let := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
   have : Module.Finite (MvPolynomial (Fin n) R)
       (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) :=
-    finite_universalFactorizationMap R n m k hn
+    _root_.MvPolynomial.finite_universalFactorizationMap R n m k hn
   infer_instance
 
 /-- Every fibre `K ⊗_{R[a]} S` of the universal factorization map over a field `K` is Artinian. -/
 private theorem isArtinianRing_tensorProduct_universalFactorizationMap (K : Type*) [Field K]
     [Algebra (MvPolynomial (Fin n) R) K] :
-    letI := (universalFactorizationMap R n m k hn).toAlgebra
+    letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
     IsArtinianRing
       (K ⊗[MvPolynomial (Fin n) R] (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R)) := by
-  let := (universalFactorizationMap R n m k hn).toAlgebra
+  let := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
   have : Module.Finite (MvPolynomial (Fin n) R)
       (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) :=
-    finite_universalFactorizationMap R n m k hn
+    _root_.MvPolynomial.finite_universalFactorizationMap R n m k hn
   exact .of_finite K _
 
 /-- Every fibre `K ⊗_{R[a]} S` of the universal factorization map `R[a] → S` over a field `K` has
@@ -191,10 +194,10 @@ finitely many points. -/
 points, over any base ring, the total degree being `n = m + k`"]
 theorem finite_primeSpectrum_tensorProduct_universalFactorizationMap (K : Type*) [Field K]
     [Algebra (MvPolynomial (Fin n) R) K] :
-    letI := (universalFactorizationMap R n m k hn).toAlgebra
+    letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
     Finite (PrimeSpectrum
       (K ⊗[MvPolynomial (Fin n) R] (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R))) := by
-  let := (universalFactorizationMap R n m k hn).toAlgebra
+  let := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
   have := isArtinianRing_tensorProduct_universalFactorizationMap R n m k hn K
   infer_instance
 
@@ -204,12 +207,12 @@ theorem finite_primeSpectrum_tensorProduct_universalFactorizationMap (K : Type*)
 total degree being `n = m + k`; the fibre over a prime `p` is the case `K = κ(p)`"]
 theorem ringKrullDim_tensorProduct_universalFactorizationMap (K : Type*) [Field K]
     [Algebra (MvPolynomial (Fin n) R) K] :
-    letI := (universalFactorizationMap R n m k hn).toAlgebra
+    letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
     Nontrivial
         (K ⊗[MvPolynomial (Fin n) R] (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R)) →
       ringKrullDim
         (K ⊗[MvPolynomial (Fin n) R] (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R)) = 0 := by
-  let := (universalFactorizationMap R n m k hn).toAlgebra
+  let := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
   intro _
   have := isArtinianRing_tensorProduct_universalFactorizationMap R n m k hn K
   exact ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance
@@ -221,10 +224,10 @@ intersection. -/
 presentation by the `b_i, c_j` and the equations `a_k = a_k(b_i, c_j)`, over any base ring, the
 total degree being `n = m + k`"]
 theorem universalFactorizationMapPresentation_isRelativeGlobalCompleteIntersection :
-    letI := (universalFactorizationMap R n m k hn).toAlgebra
+    letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
     Algebra.Presentation.IsRelativeGlobalCompleteIntersection
-      (universalFactorizationMapPresentation R n m k hn).toPresentation := by
-  let := (universalFactorizationMap R n m k hn).toAlgebra
+      (_root_.MvPolynomial.universalFactorizationMapPresentation R n m k hn).toPresentation := by
+  let := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
   refine ⟨fun p _ hp ↦ ?_⟩
   rw [ringKrullDim_tensorProduct_universalFactorizationMap R n m k hn p.ResidueField hp]
   simp [hn]
@@ -234,15 +237,16 @@ complete intersection. -/
 @[stacks 00SQ "the source's `R → S` is a relative global complete intersection, as a property of
 the ring map, over any base ring, the total degree being `n = m + k`"]
 theorem isRelativeGlobalCompleteIntersection_universalFactorizationMap :
-    letI := (universalFactorizationMap R n m k hn).toAlgebra
+    letI := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
     Algebra.IsRelativeGlobalCompleteIntersection (MvPolynomial (Fin n) R)
       (MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) := by
-  let := (universalFactorizationMap R n m k hn).toAlgebra
+  let := (_root_.MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
   have := universalFactorizationMapPresentation_isRelativeGlobalCompleteIntersection R n m k hn
-  refine ⟨m + k, n, (universalFactorizationMapPresentation R n m k hn).toPresentation.reindex
+  refine ⟨m + k, n, (_root_.MvPolynomial.universalFactorizationMapPresentation R n m k hn).toPresentation.reindex
     finSumFinEquiv.symm (.refl _), ⟨fun p _ hp ↦ ?_⟩⟩
   simpa [hn] using this.ringKrullDim_fiber_add_card_eq_card p hp
 
 end MvPolynomial
 
 end
+end Stacks

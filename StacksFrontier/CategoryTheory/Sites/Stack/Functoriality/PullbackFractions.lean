@@ -75,21 +75,23 @@ than the set of identities, so the system is a witness rather than an empty one.
 * [StacksProject 04WF](https://stacks.math.columbia.edu/tag/04WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{v₂} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮]
 
 /-- Prepending an `eqToHom` to the base morphism preserves `IsStronglyCartesian`: the decoration
 is erased by `subst`. The cartesian lifts produced by `p.IsFibered` lie over a morphism out of
 the chosen limit rather than out of `p` of the lifted object, so this moves them across. -/
 private lemma isStronglyCartesian_eqToHom_comp {p : 𝒮 ⥤ 𝒞} {R R' S : 𝒞} {a b : 𝒮}
     (hR : R' = R) (f : R ⟶ S) (φ : a ⟶ b) (hf : p.IsStronglyCartesian f φ) :
-    p.IsStronglyCartesian (eqToHom hR ≫ f) φ := by
+    p.IsStronglyCartesian (CategoryTheory.eqToHom hR ≫ f) φ := by
   subst hR; simpa using hf
 
 /-- A strongly cartesian lift of a morphism `f : R ⟶ p(x)` of a fibred category, with source
@@ -97,10 +99,10 @@ private lemma isStronglyCartesian_eqToHom_comp {p : 𝒮 ⥤ 𝒞} {R R' S : �
 private lemma exists_stronglyCartesianOver_lift (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {x : 𝒮} {R : 𝒞}
     (f : R ⟶ p.obj x) :
     ∃ (z : 𝒮) (γ : z ⟶ x) (hz : p.obj z = R),
-      p.map γ = eqToHom hz ≫ f ∧ stronglyCartesianOver p γ := by
-  obtain ⟨z, γ, _⟩ := Functor.IsPreFibered.exists_isCartesian' (p := p) (a := x) f
-  have hz : p.obj z = R := IsHomLift.domain_eq p f γ
-  have hγmap : p.map γ = eqToHom hz ≫ f := by simpa using IsHomLift.fac' p f γ
+      p.map γ = CategoryTheory.eqToHom hz ≫ f ∧ stronglyCartesianOver p γ := by
+  obtain ⟨z, γ, _⟩ := CategoryTheory.Functor.IsPreFibered.exists_isCartesian' (p := p) (a := x) f
+  have hz : p.obj z = R := CategoryTheory.IsHomLift.domain_eq p f γ
+  have hγmap : p.map γ = CategoryTheory.eqToHom hz ≫ f := by simpa using CategoryTheory.IsHomLift.fac' p f γ
   refine ⟨z, γ, hz, hγmap, ?_⟩
   dsimp only [stronglyCartesianOver]
   rw [hγmap]
@@ -108,27 +110,27 @@ private lemma exists_stronglyCartesianOver_lift (p : 𝒮 ⥤ 𝒞) [p.IsFibered
 
 /-- Applying `F` to the `eqToHom` that cancels the one in `g = eqToHom h ≫ f` gives `F.map f`. -/
 private lemma map_eqToHom_symm_comp_map {F : 𝒞 ⥤ 𝒟} {A B C : 𝒞} (h : A = B) (f : B ⟶ C)
-    (g : A ⟶ C) (hg : g = eqToHom h ≫ f) : F.map (eqToHom h.symm) ≫ F.map g = F.map f := by
+    (g : A ⟶ C) (hg : g = CategoryTheory.eqToHom h ≫ f) : F.map (CategoryTheory.eqToHom h.symm) ≫ F.map g = F.map f := by
   subst h; simp [hg]
 
 /-- RMS1 for the set `R`: it contains the identities and is stable under composition. The
 `𝒟`-component of a composite of two `eqToHom`s is the `eqToHom` of the composite equality, and
 strongly cartesian morphisms compose (Stacks 02XL). -/
 private lemma isMultiplicative_stronglyCartesianOver (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟) :
-    MorphismProperty.IsMultiplicative
-      (fun (X Y : Comma (𝟭 𝒟) (p ⋙ u)) (f : X ⟶ Y) =>
-        (∃ h : X.left = Y.left, f.left = eqToHom h) ∧ stronglyCartesianOver p f.right) :=
-  have : MorphismProperty.ContainsIdentities
-      (fun (X Y : Comma (𝟭 𝒟) (p ⋙ u)) (f : X ⟶ Y) =>
-        (∃ h : X.left = Y.left, f.left = eqToHom h) ∧ stronglyCartesianOver p f.right) :=
+    CategoryTheory.MorphismProperty.IsMultiplicative
+      (fun (X Y : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) (f : X ⟶ Y) =>
+        (∃ h : X.left = Y.left, f.left = CategoryTheory.eqToHom h) ∧ stronglyCartesianOver p f.right) :=
+  have : CategoryTheory.MorphismProperty.ContainsIdentities
+      (fun (X Y : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) (f : X ⟶ Y) =>
+        (∃ h : X.left = Y.left, f.left = CategoryTheory.eqToHom h) ∧ stronglyCartesianOver p f.right) :=
     ⟨fun X => ⟨⟨rfl, by simp⟩, stronglyCartesianOver_id p X.right⟩⟩
-  have : MorphismProperty.IsStableUnderComposition
-      (fun (X Y : Comma (𝟭 𝒟) (p ⋙ u)) (f : X ⟶ Y) =>
-        (∃ h : X.left = Y.left, f.left = eqToHom h) ∧ stronglyCartesianOver p f.right) :=
+  have : CategoryTheory.MorphismProperty.IsStableUnderComposition
+      (fun (X Y : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) (f : X ⟶ Y) =>
+        (∃ h : X.left = Y.left, f.left = CategoryTheory.eqToHom h) ∧ stronglyCartesianOver p f.right) :=
     ⟨fun f g hf hg => by
       obtain ⟨⟨h₁, hf₁⟩, hf₂⟩ := hf
       obtain ⟨⟨h₂, hg₁⟩, hg₂⟩ := hg
-      exact ⟨⟨h₁.trans h₂, by rw [Comma.comp_left, hf₁, hg₁, eqToHom_trans]⟩,
+      exact ⟨⟨h₁.trans h₂, by rw [CategoryTheory.Comma.comp_left, hf₁, hg₁, CategoryTheory.eqToHom_trans]⟩,
         stronglyCartesianOver_comp p f.right g.right hf₂ hg₂⟩⟩
   ⟨⟩
 
@@ -139,56 +141,56 @@ commutes with the fibre product the pair `(X.hom, f.left ≫ Y.hom)` is a morphi
 over `X`; the second leg `g` is the factorization of `γ ≫ f.right` through the strongly
 cartesian `s.right`. -/
 private lemma exists_rightFraction_stronglyCartesianOver (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟)
-    [p.IsFibered] [Limits.HasPullbacks 𝒞]
-    [Limits.PreservesLimitsOfShape Limits.WalkingCospan u]
-    {X Y Y' : Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y') (s : Y ⟶ Y')
-    (hs : Y.left = Y'.left) (hsl : s.left = eqToHom hs)
+    [p.IsFibered] [CategoryTheory.Limits.HasPullbacks 𝒞]
+    [CategoryTheory.Limits.PreservesLimitsOfShape CategoryTheory.Limits.WalkingCospan u]
+    {X Y Y' : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y') (s : Y ⟶ Y')
+    (hs : Y.left = Y'.left) (hsl : s.left = CategoryTheory.eqToHom hs)
     (hsc : stronglyCartesianOver p s.right) :
-    ∃ (X' : Comma (𝟭 𝒟) (p ⋙ u)) (t : X' ⟶ X) (g : X' ⟶ Y),
-      ((∃ h : X'.left = X.left, t.left = eqToHom h) ∧ stronglyCartesianOver p t.right) ∧
+    ∃ (X' : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) (t : X' ⟶ X) (g : X' ⟶ Y),
+      ((∃ h : X'.left = X.left, t.left = CategoryTheory.eqToHom h) ∧ stronglyCartesianOver p t.right) ∧
         t ≫ f = g ≫ s := by
   have : p.IsStronglyCartesian (p.map s.right) s.right := hsc
   -- A strongly cartesian lift `γ` of the first projection of `p(X) ×_{p(Y')} p(Y)`.
   obtain ⟨z, γ, hz, hγmap, hγ⟩ := exists_stronglyCartesianOver_lift (x := X.right) p
-    (Limits.pullback.fst (p.map f.right) (p.map s.right))
+    (CategoryTheory.Limits.pullback.fst (p.map f.right) (p.map s.right))
   -- The second leg, from the universal property of the strongly cartesian `s.right`.
   have hβ' : p.map (γ ≫ f.right) =
-      (eqToHom hz ≫ Limits.pullback.snd (p.map f.right) (p.map s.right)) ≫ p.map s.right := by
-    rw [p.map_comp, hγmap, Category.assoc, Category.assoc, Limits.pullback.condition]
+      (CategoryTheory.eqToHom hz ≫ CategoryTheory.Limits.pullback.snd (p.map f.right) (p.map s.right)) ≫ p.map s.right := by
+    rw [p.map_comp, hγmap, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Limits.pullback.condition]
   obtain ⟨β, ⟨hβlift, hβfac⟩, -⟩ :=
-    Functor.IsStronglyCartesian.universal_property p (p.map s.right) s.right
-      (eqToHom hz ≫ Limits.pullback.snd (p.map f.right) (p.map s.right))
+    CategoryTheory.Functor.IsStronglyCartesian.universal_property p (p.map s.right) s.right
+      (CategoryTheory.eqToHom hz ≫ CategoryTheory.Limits.pullback.snd (p.map f.right) (p.map s.right))
       (p.map (γ ≫ f.right)) hβ' (γ ≫ f.right)
   have hβmap : p.map β =
-      eqToHom hz ≫ Limits.pullback.snd (p.map f.right) (p.map s.right) := by
+      CategoryTheory.eqToHom hz ≫ CategoryTheory.Limits.pullback.snd (p.map f.right) (p.map s.right) := by
     have := hβlift
-    exact (IsHomLift.eq_of_isHomLift p _ β).symm
+    exact (CategoryTheory.IsHomLift.eq_of_isHomLift p _ β).symm
   -- `u` commutes with the fibre product, so `(X.hom, f.left ≫ Y.hom)` lifts to it.
   have hfw : X.hom ≫ u.map (p.map f.right) = f.left ≫ Y'.hom := f.w.symm
-  have hsw : Y.hom ≫ u.map (p.map s.right) = eqToHom hs ≫ Y'.hom := by
+  have hsw : Y.hom ≫ u.map (p.map s.right) = CategoryTheory.eqToHom hs ≫ Y'.hom := by
     rw [← hsl]; exact s.w.symm
   obtain ⟨ψ, hψ₁, hψ₂⟩ :
-      ∃ ψ : X.left ⟶ u.obj (Limits.pullback (p.map f.right) (p.map s.right)),
-        ψ ≫ u.map (Limits.pullback.fst (p.map f.right) (p.map s.right)) = X.hom ∧
-          ψ ≫ u.map (Limits.pullback.snd (p.map f.right) (p.map s.right)) =
-            f.left ≫ eqToHom hs.symm ≫ Y.hom := by
-    obtain ⟨ψ, hψ₁, hψ₂⟩ := Limits.PullbackCone.IsLimit.lift'
-      (Limits.isLimitOfHasPullbackOfPreservesLimit u (p.map f.right) (p.map s.right))
-      X.hom (f.left ≫ eqToHom hs.symm ≫ Y.hom) (by
-        rw [hfw, Category.assoc, Category.assoc, hsw, eqToHom_trans_assoc, eqToHom_refl,
-          Category.id_comp])
+      ∃ ψ : X.left ⟶ u.obj (CategoryTheory.Limits.pullback (p.map f.right) (p.map s.right)),
+        ψ ≫ u.map (CategoryTheory.Limits.pullback.fst (p.map f.right) (p.map s.right)) = X.hom ∧
+          ψ ≫ u.map (CategoryTheory.Limits.pullback.snd (p.map f.right) (p.map s.right)) =
+            f.left ≫ CategoryTheory.eqToHom hs.symm ≫ Y.hom := by
+    obtain ⟨ψ, hψ₁, hψ₂⟩ := CategoryTheory.Limits.PullbackCone.IsLimit.lift'
+      (CategoryTheory.Limits.isLimitOfHasPullbackOfPreservesLimit u (p.map f.right) (p.map s.right))
+      X.hom (f.left ≫ CategoryTheory.eqToHom hs.symm ≫ Y.hom) (by
+        rw [hfw, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hsw, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl,
+          CategoryTheory.Category.id_comp])
     exact ⟨ψ, hψ₁, hψ₂⟩
   -- The two `eqToHom` cancellations that make the comma-square conditions hold.
-  refine ⟨Comma.mk X.left z (ψ ≫ u.map (eqToHom hz.symm)), ⟨𝟙 X.left, γ, ?_⟩,
-    ⟨f.left ≫ eqToHom hs.symm, β, ?_⟩, ⟨⟨rfl, by simp⟩, ?_⟩, ?_⟩
-  · dsimp only [Functor.id_obj, Functor.comp_obj, Functor.id_map, Functor.comp_map]
-    rw [Category.id_comp, Category.assoc, map_eqToHom_symm_comp_map hz _ _ hγmap, hψ₁]
-  · dsimp only [Functor.id_obj, Functor.comp_obj, Functor.id_map, Functor.comp_map]
-    rw [Category.assoc, Category.assoc, map_eqToHom_symm_comp_map hz _ _ hβmap, hψ₂]
+  refine ⟨CategoryTheory.Comma.mk X.left z (ψ ≫ u.map (CategoryTheory.eqToHom hz.symm)), ⟨𝟙 X.left, γ, ?_⟩,
+    ⟨f.left ≫ CategoryTheory.eqToHom hs.symm, β, ?_⟩, ⟨⟨rfl, by simp⟩, ?_⟩, ?_⟩
+  · dsimp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.id_map, CategoryTheory.Functor.comp_map]
+    rw [CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, map_eqToHom_symm_comp_map hz _ _ hγmap, hψ₁]
+  · dsimp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.id_map, CategoryTheory.Functor.comp_map]
+    rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, map_eqToHom_symm_comp_map hz _ _ hβmap, hψ₂]
   · exact hγ
-  · refine Comma.hom_ext _ _ ?_ ?_
-    · dsimp only [Functor.id_obj, Functor.comp_obj, Comma.comp_left]
-      rw [Category.id_comp, hsl, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
+  · refine CategoryTheory.Comma.hom_ext _ _ ?_ ?_
+    · dsimp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Comma.comp_left]
+      rw [CategoryTheory.Category.id_comp, hsl, CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans, CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id]
     · dsimp only
       exact hβfac.symm
 
@@ -199,65 +201,65 @@ by `p(s.right)`. The equalizer `E` of `a₁, a₂` in `𝒞` carries a strongly 
 `t = (δ, id)` equalizes `f₁, f₂` by the uniqueness half of the universal property of the
 strongly cartesian `s.right`. -/
 private lemma ext_stronglyCartesianOver (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟)
-    [p.IsFibered] [Limits.HasEqualizers 𝒞]
-    [Limits.PreservesLimitsOfShape Limits.WalkingParallelPair u]
-    {X Y Y' : Comma (𝟭 𝒟) (p ⋙ u)} (f₁ f₂ : X ⟶ Y) (s : Y ⟶ Y')
-    (hs : Y.left = Y'.left) (hsl : s.left = eqToHom hs)
+    [p.IsFibered] [CategoryTheory.Limits.HasEqualizers 𝒞]
+    [CategoryTheory.Limits.PreservesLimitsOfShape CategoryTheory.Limits.WalkingParallelPair u]
+    {X Y Y' : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)} (f₁ f₂ : X ⟶ Y) (s : Y ⟶ Y')
+    (hs : Y.left = Y'.left) (hsl : s.left = CategoryTheory.eqToHom hs)
     (hsc : stronglyCartesianOver p s.right) (hfs : f₁ ≫ s = f₂ ≫ s) :
-    ∃ (X' : Comma (𝟭 𝒟) (p ⋙ u)) (t : X' ⟶ X),
-      ((∃ h : X'.left = X.left, t.left = eqToHom h) ∧ stronglyCartesianOver p t.right) ∧
+    ∃ (X' : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) (t : X' ⟶ X),
+      ((∃ h : X'.left = X.left, t.left = CategoryTheory.eqToHom h) ∧ stronglyCartesianOver p t.right) ∧
         t ≫ f₁ = t ≫ f₂ := by
   have : p.IsStronglyCartesian (p.map s.right) s.right := hsc
   -- The two components of `f₁ ≫ s = f₂ ≫ s`.
   have hleft : f₁.left = f₂.left := by
     have h : (f₁ ≫ s).left = (f₂ ≫ s).left := by rw [hfs]
-    rw [Comma.comp_left, Comma.comp_left, hsl] at h
-    exact (cancel_mono (eqToHom hs)).mp h
+    rw [CategoryTheory.Comma.comp_left, CategoryTheory.Comma.comp_left, hsl] at h
+    exact (CategoryTheory.cancel_mono (CategoryTheory.eqToHom hs)).mp h
   have hright : f₁.right ≫ s.right = f₂.right ≫ s.right := by
     have h : (f₁ ≫ s).right = (f₂ ≫ s).right := by rw [hfs]
-    rwa [Comma.comp_right, Comma.comp_right] at h
+    rwa [CategoryTheory.Comma.comp_right, CategoryTheory.Comma.comp_right] at h
   -- A strongly cartesian lift `δ` of the equalizer of the two base components.
   obtain ⟨w, δ, hw, hδmap, hδ⟩ := exists_stronglyCartesianOver_lift (x := X.right) p
-    (Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right))
+    (CategoryTheory.Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right))
   -- `u` commutes with the equalizer, so `X.hom` factors through `u(E)`.
   have hf₁w : X.hom ≫ u.map (p.map f₁.right) = f₁.left ≫ Y.hom := f₁.w.symm
   have hf₂w : X.hom ≫ u.map (p.map f₂.right) = f₂.left ≫ Y.hom := f₂.w.symm
   obtain ⟨ψ, hψ⟩ :
-      ∃ ψ : X.left ⟶ u.obj (Limits.equalizer (p.map f₁.right) (p.map f₂.right)),
-        ψ ≫ u.map (Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right)) = X.hom := by
-    obtain ⟨ψ, hψ⟩ := Limits.Fork.IsLimit.lift'
-      (Limits.isLimitOfHasEqualizerOfPreservesLimit u (p.map f₁.right) (p.map f₂.right))
+      ∃ ψ : X.left ⟶ u.obj (CategoryTheory.Limits.equalizer (p.map f₁.right) (p.map f₂.right)),
+        ψ ≫ u.map (CategoryTheory.Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right)) = X.hom := by
+    obtain ⟨ψ, hψ⟩ := CategoryTheory.Limits.Fork.IsLimit.lift'
+      (CategoryTheory.Limits.isLimitOfHasEqualizerOfPreservesLimit u (p.map f₁.right) (p.map f₂.right))
       X.hom (by rw [hf₁w, hf₂w, hleft])
     exact ⟨ψ, hψ⟩
-  refine ⟨Comma.mk X.left w (ψ ≫ u.map (eqToHom hw.symm)), ⟨𝟙 X.left, δ, ?_⟩,
+  refine ⟨CategoryTheory.Comma.mk X.left w (ψ ≫ u.map (CategoryTheory.eqToHom hw.symm)), ⟨𝟙 X.left, δ, ?_⟩,
     ⟨⟨rfl, by simp⟩, ?_⟩, ?_⟩
-  · dsimp only [Functor.id_obj, Functor.comp_obj, Functor.id_map, Functor.comp_map]
-    rw [Category.id_comp, Category.assoc, map_eqToHom_symm_comp_map hw _ _ hδmap, hψ]
+  · dsimp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.id_map, CategoryTheory.Functor.comp_map]
+    rw [CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, map_eqToHom_symm_comp_map hw _ _ hδmap, hψ]
   · exact hδ
-  · refine Comma.hom_ext _ _ ?_ ?_
-    · dsimp only [Functor.id_obj, Functor.comp_obj, Comma.comp_left]
+  · refine CategoryTheory.Comma.hom_ext _ _ ?_ ?_
+    · dsimp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Comma.comp_left]
       rw [hleft]
-    · dsimp only [Functor.id_obj, Functor.comp_obj, Comma.comp_right]
-      have h₁ : p.IsHomLift (eqToHom hw ≫
-          Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right)
+    · dsimp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Comma.comp_right]
+      have h₁ : p.IsHomLift (CategoryTheory.eqToHom hw ≫
+          CategoryTheory.Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right)
           (δ ≫ f₁.right) := by
-        have h : p.map (δ ≫ f₁.right) = eqToHom hw ≫
-            Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right := by
-          rw [p.map_comp, hδmap, Category.assoc]
+        have h : p.map (δ ≫ f₁.right) = CategoryTheory.eqToHom hw ≫
+            CategoryTheory.Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right := by
+          rw [p.map_comp, hδmap, CategoryTheory.Category.assoc]
         rw [← h]; infer_instance
-      have h₂ : p.IsHomLift (eqToHom hw ≫
-          Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right)
+      have h₂ : p.IsHomLift (CategoryTheory.eqToHom hw ≫
+          CategoryTheory.Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right)
           (δ ≫ f₂.right) := by
-        have h : p.map (δ ≫ f₂.right) = eqToHom hw ≫
-            Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right := by
-          rw [p.map_comp, hδmap, Category.assoc,
-            Limits.equalizer.condition (p.map f₁.right) (p.map f₂.right)]
+        have h : p.map (δ ≫ f₂.right) = CategoryTheory.eqToHom hw ≫
+            CategoryTheory.Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right := by
+          rw [p.map_comp, hδmap, CategoryTheory.Category.assoc,
+            CategoryTheory.Limits.equalizer.condition (p.map f₁.right) (p.map f₂.right)]
         rw [← h]; infer_instance
       have := h₁
       have := h₂
-      exact Functor.IsStronglyCartesian.ext p (p.map s.right) s.right
-        (eqToHom hw ≫ Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right)
-        (by rw [Category.assoc, Category.assoc, hright])
+      exact CategoryTheory.Functor.IsStronglyCartesian.ext p (p.map s.right) s.right
+        (CategoryTheory.eqToHom hw ≫ CategoryTheory.Limits.equalizer.ι (p.map f₁.right) (p.map f₂.right) ≫ p.map f₁.right)
+        (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hright])
 
 /-- **The morphisms with identity base component and strongly cartesian fibre component form a
 right multiplicative system.** Let `u : 𝒞 ⥤ 𝒟` be a functor, let `p : 𝒮 ⥤ 𝒞` be a fibred category,
@@ -272,26 +274,26 @@ element of `R` are equalized by precomposition with an element of `R` (RMS3). -/
 @[stacks 04WF]
 public theorem Comma.hasRightCalculusOfFractions_stronglyCartesianOver
     (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟) [p.IsFibered] [HasNonemptyFiniteLimits 𝒞]
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u) :
-    MorphismProperty.HasRightCalculusOfFractions
-      (fun (X Y : Comma (𝟭 𝒟) (p ⋙ u)) (f : X ⟶ Y) =>
-        (∃ h : X.left = Y.left, f.left = eqToHom h) ∧ stronglyCartesianOver p f.right) := by
-  have : Limits.HasBinaryProducts 𝒞 := hasBinaryProducts_of_hasNonemptyFiniteLimits 𝒞
-  have : Limits.HasEqualizers 𝒞 := hasEqualizers_of_hasNonemptyFiniteLimits 𝒞
-  have : Limits.HasPullbacks 𝒞 :=
-    Limits.hasPullbacks_of_hasBinaryProducts_of_hasEqualizers 𝒞
-  have : Nonempty Limits.WalkingCospan := ⟨Limits.WalkingCospan.one⟩
-  have : Nonempty Limits.WalkingParallelPair := ⟨Limits.WalkingParallelPair.zero⟩
-  have := hu Limits.WalkingCospan
-  have := hu Limits.WalkingParallelPair
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u) :
+    CategoryTheory.MorphismProperty.HasRightCalculusOfFractions
+      (fun (X Y : CategoryTheory.Comma (𝟭 𝒟) (p ⋙ u)) (f : X ⟶ Y) =>
+        (∃ h : X.left = Y.left, f.left = CategoryTheory.eqToHom h) ∧ stronglyCartesianOver p f.right) := by
+  have : CategoryTheory.Limits.HasBinaryProducts 𝒞 := hasBinaryProducts_of_hasNonemptyFiniteLimits 𝒞
+  have : CategoryTheory.Limits.HasEqualizers 𝒞 := hasEqualizers_of_hasNonemptyFiniteLimits 𝒞
+  have : CategoryTheory.Limits.HasPullbacks 𝒞 :=
+    CategoryTheory.Limits.hasPullbacks_of_hasBinaryProducts_of_hasEqualizers 𝒞
+  have : Nonempty CategoryTheory.Limits.WalkingCospan := ⟨CategoryTheory.Limits.WalkingCospan.one⟩
+  have : Nonempty CategoryTheory.Limits.WalkingParallelPair := ⟨CategoryTheory.Limits.WalkingParallelPair.zero⟩
+  have := hu CategoryTheory.Limits.WalkingCospan
+  have := hu CategoryTheory.Limits.WalkingParallelPair
   have := isMultiplicative_stronglyCartesianOver p u
   exact
     { exists_rightFraction := fun {X Y} φ => by
         obtain ⟨⟨hs, hsl⟩, hsc⟩ := φ.hs
         obtain ⟨X', t, g, ht, hcomm⟩ :=
           exists_rightFraction_stronglyCartesianOver p u φ.f φ.s hs hsl hsc
-        exact ⟨MorphismProperty.RightFraction.mk t ht g, hcomm⟩
+        exact ⟨CategoryTheory.MorphismProperty.RightFraction.mk t ht g, hcomm⟩
       ext := fun {X Y Y'} f₁ f₂ s hs hfs => by
         obtain ⟨⟨hsl, hsl'⟩, hsc⟩ := hs
         obtain ⟨X', t, ht, hcomm⟩ :=
@@ -301,3 +303,4 @@ public theorem Comma.hasRightCalculusOfFractions_stronglyCartesianOver
 end CategoryTheory
 
 end
+end Stacks

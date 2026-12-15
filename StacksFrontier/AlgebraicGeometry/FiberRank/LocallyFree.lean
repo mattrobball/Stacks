@@ -54,13 +54,15 @@ Tag 05P2 hang, is reached by `Stacks.StalkFreeBridge.finiteLocallyFree_isFiniteL
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 section Trivialisation
 
@@ -235,7 +237,7 @@ theorem pointwise_isFiniteLocallyFree_of_free_stalk_of_isLocallyConstant {X : Sc
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val x
   let : Module.Free A M := hfree x
-  let : Module.Finite A M := _root_.SheafOfModules.finite_stalk X.sheaf F x
+  let : Module.Finite A M := SheafOfModules.finite_stalk X.sheaf F x
   let I := Module.Free.ChooseBasisIndex A M
   let b : Module.Basis I A M := Module.Free.chooseBasis A M
   let : Finite I := Module.Finite.finite_basis b
@@ -351,3 +353,4 @@ end Implication
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

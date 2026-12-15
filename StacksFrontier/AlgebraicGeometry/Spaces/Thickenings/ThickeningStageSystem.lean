@@ -26,15 +26,17 @@ ideal sheaf of `G` on one affine surjective étale chart of `X`.
 * [Stacks Project, Tag 07VS](https://stacks.math.columbia.edu/tag/07VS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Finite-order stages of a thickening `G ⊆ X`.** An affine object `V` of the site with a
 surjective étale morphism `φ : h_V ⟶ X`, and a directed antitone family `stage` of closed
@@ -45,15 +47,15 @@ structure ThickeningStageSystem (X : AlgebraicSpaces B S hS) (G : ClosedSubspace
   /-- The affine chart. -/
   V : BigFppfOver B S hS
   /-- The chart is an affine scheme. -/
-  isAffine_V : IsAffine ((BigFppfOver.toScheme B S hS).obj V)
+  isAffine_V : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)
   /-- The chart morphism. -/
   φ : yoneda.obj V ⟶ X.obj
   /-- The chart morphism is surjective. -/
   surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ
   /-- The chart morphism is étale. -/
   etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ
   /-- The index of the stages. -/
   I : Type u
   [preorder : Preorder I]
@@ -78,3 +80,4 @@ attribute [instance] ThickeningStageSystem.preorder ThickeningStageSystem.isDire
 end AlgebraicGeometry.Space
 
 end
+end Stacks

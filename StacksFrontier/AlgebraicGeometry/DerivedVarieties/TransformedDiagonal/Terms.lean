@@ -52,15 +52,17 @@ supplies two things those declarations are used with.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
 
 universe w w₁ w₂ w₃ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The three spellings of the category of modules on a scheme -/
 
@@ -68,14 +70,14 @@ namespace AlgebraicGeometry
 sheaf of the underlying ringed space, which is the spelling the derived pullback of
 [Stacks, Tag 06YJ] is stated at.  The type is `W.Modules` by `rfl`, but an instance proved at
 one spelling is not retrieved at the other. -/
-local instance (priority := 10000) hasDerivedCategoryRingedSpace (W : Scheme.{u})
+local instance (priority := 10000) hasDerivedCategoryRingedSpace (W : AlgebraicGeometry.Scheme.{u})
     [i : HasDerivedCategory.{w} W.Modules] :
     HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheafRing W.toRingedSpace)) := i
 
 /-- `HasDerivedCategory` for `𝒪_W`-modules spelled through
 `Stacks.SheafOfModules.Tensor.ringSheaf`, which is the spelling the derived tensor product of
 [Stacks, Tag 06YU] is stated at.  Again the type is `W.Modules` by `rfl`. -/
-local instance (priority := 10000) hasDerivedCategoryTensorSite (W : Scheme.{u})
+local instance (priority := 10000) hasDerivedCategoryTensorSite (W : AlgebraicGeometry.Scheme.{u})
     [i : HasDerivedCategory.{w} W.Modules] :
     HasDerivedCategory.{w} (Stacks.DerivedTensor.RingedSite.Modules W.sheaf) := i
 
@@ -90,12 +92,12 @@ At the locally small model it is `AlgebraicGeometry.derivedExternalTensor`
 (`AlgebraicGeometry.derivedExternalTensorAt_eq`); the binders are what let it be read at
 `CategoryTheory.HasDerivedCategory.standard`. -/
 @[sga "5 III 6.2", sga "6 III 1.6", sga "6 III 3.5", sga "6 III 4.7"]
-def derivedExternalTensorAt {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+def derivedExternalTensorAt {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     [HasDerivedCategory.{w₁} X.Modules] [HasDerivedCategory.{w₂} Y.Modules]
-    [HasDerivedCategory.{w₃} (pullback f g).Modules]
+    [HasDerivedCategory.{w₃} (Limits.pullback f g).Modules]
     (K : DerivedCategory X.Modules) (L : DerivedCategory Y.Modules) :
-    DerivedCategory (pullback f g).Modules :=
-  ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (pullback f g).sheaf).obj
+    DerivedCategory (Limits.pullback f g).Modules :=
+  ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (Limits.pullback f g).sheaf).obj
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.fst f g).toLRSHom.toShHom).obj K)).obj
     ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -103,7 +105,7 @@ def derivedExternalTensorAt {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **At the locally small model the derived external tensor product of any model is
 `AlgebraicGeometry.derivedExternalTensor`.** -/
-theorem derivedExternalTensorAt_eq {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+theorem derivedExternalTensorAt_eq {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (K : DerivedCategory X.Modules) (L : DerivedCategory Y.Modules) :
     derivedExternalTensorAt f g K L = derivedExternalTensor f g K L :=
   rfl
@@ -112,7 +114,7 @@ theorem derivedExternalTensorAt_eq {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶
 
 namespace DiagonalResolution
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} {f : X ⟶ Spec (.of A)}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of A)}
   (R : DiagonalResolution f)
 
 /-- **A second factor of a resolution of the diagonal, placed in degree zero, is a perfect
@@ -126,13 +128,13 @@ theorem isPerfect_singleFunctor_right (i : ℕ) :
 
 /-! ### The terms and the transport, read at that proof -/
 
-variable {Y : Scheme.{u}} (g : Y ⟶ Spec (.of A)) (F : perfectDerived X ⥤ perfectDerived Y)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) (F : perfectDerived X ⥤ perfectDerived Y)
 
 /-- The term `ℰᵢ ⊠ F(𝒢ᵢ)` of the complex of [Stacks, Tag 0G0A]:
 `AlgebraicGeometry.DiagonalResolution.transformedTerm` at the perfectness of the second factors
 proved by `AlgebraicGeometry.DiagonalResolution.isPerfect_singleFunctor_right`, so with nothing
 carried. -/
-abbrev imageTerm (i : ℕ) : DerivedCategory (pullback f g).Modules :=
+abbrev imageTerm (i : ℕ) : DerivedCategory (Limits.pullback f g).Modules :=
   R.transformedTerm g F R.isPerfect_singleFunctor_right i
 
 /-- An identification of the Hom groups between the terms `ℰᵢ ⊠ 𝒢ᵢ` with those between the terms
@@ -151,3 +153,4 @@ end DiagonalResolution
 end AlgebraicGeometry
 
 end
+end Stacks

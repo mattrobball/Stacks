@@ -97,18 +97,20 @@ also how Stacks 0DK4 is proved.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (π : X ⟶ Y)
     {𝒜 : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}}
     {ℬ : Sheaf (SmallEtale.topology B S hS Y.obj) CommRingCat.{u}}
@@ -564,3 +566,4 @@ theorem nonempty_derivedTensorPushforwardIso (hπ : IsFinite B S hS π.hom)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

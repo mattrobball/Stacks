@@ -42,6 +42,7 @@ there.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe w v u
@@ -49,16 +50,17 @@ universe w v u
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FibreProductLimit
 
-variable {I : Type v} [Category.{w} I] {A B C : I ⥤ Scheme.{u}} (α : A ⟶ C) (β : B ⟶ C)
+variable {I : Type v} [Category.{w} I] {A B C : I ⥤ AlgebraicGeometry.Scheme.{u}} (α : A ⟶ C) (β : B ⟶ C)
 
 section Diagram
 
 /-- **The diagram of fibre products** of two natural transformations with common target. -/
 @[simps obj, implicit_reducible]
-def diagram : I ⥤ Scheme.{u} where
+def diagram : I ⥤ AlgebraicGeometry.Scheme.{u} where
   obj i := pullback (α.app i) (β.app i)
   map {i j} e :=
     pullback.map _ _ _ _ (A.map e) (B.map e) (C.map e) (α.naturality e).symm (β.naturality e).symm
@@ -86,9 +88,9 @@ lemma diagram_map_snd {i j : I} (e : i ⟶ j) :
   pullback.lift_snd _ _ _
 
 /-- The fibre product of two affine schemes over an affine scheme is affine. -/
-instance isAffine_diagram_obj [∀ i, IsAffine (A.obj i)] [∀ i, IsAffine (B.obj i)]
-    [∀ i, IsAffine (C.obj i)] (i : I) : IsAffine ((diagram α β).obj i) :=
-  inferInstanceAs (IsAffine (pullback (α.app i) (β.app i)))
+instance isAffine_diagram_obj [∀ i, AlgebraicGeometry.IsAffine (A.obj i)] [∀ i, AlgebraicGeometry.IsAffine (B.obj i)]
+    [∀ i, AlgebraicGeometry.IsAffine (C.obj i)] (i : I) : AlgebraicGeometry.IsAffine ((diagram α β).obj i) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (pullback (α.app i) (β.app i)))
 
 end Diagram
 
@@ -199,3 +201,4 @@ end FibreProductLimit
 end AlgebraicGeometry
 
 end
+end Stacks

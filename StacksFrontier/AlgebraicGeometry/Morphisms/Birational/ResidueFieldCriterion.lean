@@ -33,6 +33,7 @@ residue field of the common image in `S`, after transport along the equality of 
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -40,6 +41,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0552.** Let `X` and `Y` be integral schemes locally of finite type over `S`, with
 generic points `x` and `y`. The following are equivalent: (1) `X` and `Y` are `S`-birational,
@@ -48,9 +50,9 @@ maps; (2) there are nonempty opens of `X` and `Y` which are `S`-isomorphic; (3) 
 to the same point `s` of `S` and `κ(x) ≅ κ(y)` as extensions of `κ(s)`. -/
 @[stacks 0552]
 theorem tfae_dominantBirationalOver_residueField_genericPoint
-    {S X Y : Scheme.{u}} [X.Over S] [Y.Over S]
-    [IsIntegral X] [IsIntegral Y]
-    [LocallyOfFiniteType (X ↘ S)] [LocallyOfFiniteType (Y ↘ S)] :
+    {S X Y : AlgebraicGeometry.Scheme.{u}} [X.Over S] [Y.Over S]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.LocallyOfFiniteType (X ↘ S)] [AlgebraicGeometry.LocallyOfFiniteType (Y ↘ S)] :
     List.TFAE
       [Scheme.DominantBirationalOver S X Y,
         ∃ (U : X.Opens) (V : Y.Opens),
@@ -69,3 +71,4 @@ theorem tfae_dominantBirationalOver_residueField_genericPoint
 end AlgebraicGeometry
 
 end
+end Stacks

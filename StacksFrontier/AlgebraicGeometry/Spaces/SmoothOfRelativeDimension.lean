@@ -53,15 +53,17 @@ finite type, which is what Stacks 04NS asks of the morphism being base changed.
 * [Stacks Project, Tag 06LR](https://stacks.math.columbia.edu/tag/06LR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of algebraic spaces over `S` is *smooth of relative dimension `d`* when it is
 smooth and has relative dimension `d` at every point of its source. -/
@@ -126,3 +128,4 @@ instance smoothOfRelativeDimension_isLocalAtTarget_fppf (d : ℕ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

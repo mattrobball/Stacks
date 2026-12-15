@@ -46,15 +46,17 @@ over a scheme of the site, and is therefore itself of size below the cutoff of t
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The blowup of a scheme of the site in an ideal of finite type lies in the site.**  If the
 ideal sheaf `I` on the scheme underlying an object `Y₀` of the big fppf site is finitely
@@ -67,9 +69,9 @@ theorem contains_relativeProj_reesSituation_of_fg {Y₀ : BigFppfOver B S hS}
     (I : ((BigFppfOver.toScheme B S hS).obj Y₀).IdealSheafData)
     (hfg : ∀ V : ((BigFppfOver.toScheme B S hS).obj Y₀).affineOpens, (I.ideal V).FG) :
     B.Contains (Stacks.Blowup.reesSituation I).relativeProj := by
-  have := _root_.AlgebraicGeometry.isProper_blowUpToBase_of_fg I hfg
+  have := isProper_blowUpToBase_of_fg I hfg
   exact contains_of_locallyOfFiniteType_of_quasiCompact B S hS
-    ((Stacks.Blowup.reesSituationBlowUpIso I).hom ≫ _root_.AlgebraicGeometry.blowUpToBase I)
+    ((Stacks.Blowup.reesSituationBlowUpIso I).hom ≫ AlgebraicGeometry.blowUpToBase I)
 
 /-- **A finitely presented closed subspace cuts out an ideal of finite type on every étale
 chart.**  For a closed subspace `K` of an algebraic space `X` whose inclusion is of finite
@@ -99,11 +101,11 @@ theorem fg_ideal_idealSheafDataOfChart_centreIdeal {X : AlgebraicSpaces B S hS}
       ((BigFppfOver.toScheme B S hS).map
           (K.property.2.rep.snd A.obj.hom)) := K.property.2.property_snd A.obj.hom
   have ha : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (K.property.2.rep.fst A.obj.hom) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (K.property.2.rep.isPullback A.obj.hom).flip A.property
-  refine (_root_.AlgebraicGeometry.locallyOfFinitePresentation_iff_fg_ker _).mp ?_ V
+  refine (locallyOfFinitePresentation_iff_fg_ker _).mp ?_ V
   exact hK.1 _ A.obj.left (K.property.2.rep.fst A.obj.hom) A.obj.hom (K.property.2.rep.snd
       A.obj.hom) ha A.property
     ((K.property.2.rep.isPullback A.obj.hom).w).symm
@@ -140,3 +142,4 @@ theorem contains_reesProj_of_isFinitePresentation {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

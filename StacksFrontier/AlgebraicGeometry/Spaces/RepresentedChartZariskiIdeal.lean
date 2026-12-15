@@ -61,37 +61,39 @@ statements hold for that defining ideal sheaf.
 * [Stacks Project, Tag 082Z](https://stacks.math.columbia.edu/tag/082Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The scheme-level step -/
 
 /-- **A regular function on an open `W` of `Y` is killed by the projection of any fibre product
 of `W ⟶ Y` with `f : X ⟶ Y` exactly when it is killed by `f` on sections over `W`.** -/
-theorem Γ_map_topIso_inv_eq_zero_iff_of_isPullback {X Y : Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens)
-    {Q : Scheme.{u}} (q : Q ⟶ W.toScheme) (p : Q ⟶ X) (hpb : IsPullback q p W.ι f)
+theorem Γ_map_topIso_inv_eq_zero_iff_of_isPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens)
+    {Q : AlgebraicGeometry.Scheme.{u}} (q : Q ⟶ W.toScheme) (p : Q ⟶ X) (hpb : IsPullback q p W.ι f)
     (r : Γ(Y, W)) :
-    (Scheme.Γ.map q.op).hom (W.topIso.inv.hom r) = 0 ↔ (f.app W).hom r = 0 := by
-  set e := hpb.isoIsPullback _ _ (isPullback_morphismRestrict f W) with he
+    (AlgebraicGeometry.Scheme.Γ.map q.op).hom (W.topIso.inv.hom r) = 0 ↔ (f.app W).hom r = 0 := by
+  set e := hpb.isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict f W) with he
   have hfac : e.hom ≫ (f ∣_ W) = q :=
-    hpb.isoIsPullback_hom_fst _ _ (isPullback_morphismRestrict f W)
+    hpb.isoIsPullback_hom_fst _ _ (AlgebraicGeometry.isPullback_morphismRestrict f W)
   set ψ : Γ(X, f ⁻¹ᵁ W) ≅ Γ(Q, ⊤) :=
-    (f ⁻¹ᵁ W).topIso.symm ≪≫ Scheme.Γ.mapIso e.op with hψ
-  have hsplit : Scheme.Γ.map q.op
-      = Scheme.Γ.map (f ∣_ W).op ≫ Scheme.Γ.map e.hom.op := by
-    rw [← hfac, op_comp, Scheme.Γ.map_comp]
-  have hkey : W.topIso.inv ≫ Scheme.Γ.map q.op = f.app W ≫ ψ.hom :=
+    (f ⁻¹ᵁ W).topIso.symm ≪≫ AlgebraicGeometry.Scheme.Γ.mapIso e.op with hψ
+  have hsplit : AlgebraicGeometry.Scheme.Γ.map q.op
+      = AlgebraicGeometry.Scheme.Γ.map (f ∣_ W).op ≫ AlgebraicGeometry.Scheme.Γ.map e.hom.op := by
+    rw [← hfac, op_comp, AlgebraicGeometry.Scheme.Γ.map_comp]
+  have hkey : W.topIso.inv ≫ AlgebraicGeometry.Scheme.Γ.map q.op = f.app W ≫ ψ.hom :=
     (congrArg (fun z => W.topIso.inv ≫ z) hsplit).trans
       ((Category.assoc _ _ _).symm.trans
-        ((congrArg (fun z => z ≫ Scheme.Γ.map e.hom.op)
+        ((congrArg (fun z => z ≫ AlgebraicGeometry.Scheme.Γ.map e.hom.op)
             (topIso_inv_comp_Γ_map_morphismRestrict f W)).trans
           (Category.assoc _ _ _)))
-  have happ : (Scheme.Γ.map q.op).hom (W.topIso.inv.hom r) = ψ.hom.hom ((f.app W).hom r) :=
+  have happ : (AlgebraicGeometry.Scheme.Γ.map q.op).hom (W.topIso.inv.hom r) = ψ.hom.hom ((f.app W).hom r) :=
     congrArg (fun φ : Γ(Y, W) ⟶ Γ(Q, ⊤) => φ.hom r) hkey
   have hzero : ∀ x : Γ(X, f ⁻¹ᵁ W), ψ.hom.hom x = 0 → x = 0 := by
     intro x hx
@@ -107,20 +109,20 @@ theorem Γ_map_topIso_inv_eq_zero_iff_of_isPullback {X Y : Scheme.{u}} (f : X �
 /-- `AlgebraicGeometry.Γ_map_topIso_inv_eq_zero_iff_of_isPullback` as an equivalence of
 memberships in the two kernel ideals, with the transported function given as a separate argument
 together with the equation that computes it. -/
-theorem mem_ker_Γ_map_iff_mem_ker_app_of_isPullback {X Y : Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens)
-    {Q : Scheme.{u}} (q : Q ⟶ W.toScheme) (p : Q ⟶ X) (hpb : IsPullback q p W.ι f)
+theorem mem_ker_Γ_map_iff_mem_ker_app_of_isPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens)
+    {Q : AlgebraicGeometry.Scheme.{u}} (q : Q ⟶ W.toScheme) (p : Q ⟶ X) (hpb : IsPullback q p W.ι f)
     (r : Γ(Y, W)) (a : Γ(W.toScheme, ⊤)) (ha : a = W.topIso.inv.hom r) :
-    (a ∈ RingHom.ker (Scheme.Γ.map q.op).hom) ↔ r ∈ RingHom.ker (f.app W).hom := by
-  have hleft : (a ∈ RingHom.ker (Scheme.Γ.map q.op).hom) ↔
-      (Scheme.Γ.map q.op).hom a = 0 := RingHom.mem_ker
+    (a ∈ RingHom.ker (AlgebraicGeometry.Scheme.Γ.map q.op).hom) ↔ r ∈ RingHom.ker (f.app W).hom := by
+  have hleft : (a ∈ RingHom.ker (AlgebraicGeometry.Scheme.Γ.map q.op).hom) ↔
+      (AlgebraicGeometry.Scheme.Γ.map q.op).hom a = 0 := RingHom.mem_ker
   have hright : (r ∈ RingHom.ker (f.app W).hom) ↔ (f.app W).hom r = 0 := RingHom.mem_ker
   exact hleft.trans
-    (((congrArg (fun y => (Scheme.Γ.map q.op).hom y = 0) ha).to_iff).trans
+    (((congrArg (fun y => (AlgebraicGeometry.Scheme.Γ.map q.op).hom y = 0) ha).to_iff).trans
       ((Γ_map_topIso_inv_eq_zero_iff_of_isPullback f W q p hpb r).trans hright.symm))
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison of scalars at a chart is the comparison of `topIso` -/
 
@@ -203,7 +205,7 @@ theorem openChartIdeal_kernelIdealSheaf_selfChart
       (kernelIdealSheaf B S hS (representedSpaceMap B S hS j)) (selfChart B S hS V) W
   have hker : (kernelIdealSheaf B S hS (representedSpaceMap B S hS j)).obj
           (op (openChart B S hS (yoneda.obj V) (selfChart B S hS V) W))
-      = RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      = RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((relativelyRepresentable_yoneda_map B S hS j).snd
             (openChart B S hS (yoneda.obj V) (selfChart B S hS V) W).obj.hom)).op).hom := by
     rw [kernelIdealSheaf_obj, ker_structureSharp_eq B S hS (representedSpaceMap B S hS j)
@@ -327,3 +329,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -103,15 +103,17 @@ Stacks 0GTC, which this development carries.
 * [Stacks Project, Tag 03ME](https://stacks.math.columbia.edu/tag/03ME)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- For `f : X ⟶ Y` a surjective finite locally free morphism of algebraic spaces over a scheme
@@ -156,3 +158,4 @@ theorem hasResolutionProperty_of_isSurjective_isFiniteLocallyFree_of_dualTwist (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

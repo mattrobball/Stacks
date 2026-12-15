@@ -64,12 +64,14 @@ statement here; `CategoryTheory.HasDerivedCategory.standard` supplies both, as i
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.TwistFlatness
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -87,32 +89,32 @@ with all the higher cohomology of the twists `ℋ(d)` vanishing for `d` large �
 The bound in degrees at least the affine covering number of projective space is supplied here and
 needs no hypothesis, so the dévissage is run only over the finitely many degrees below it. -/
 public theorem exists_isZero_cohomologyOverField_projectiveTwist_of_devissage
-    (step : ∀ G : (projectiveSpaceOverRing n (.of k)).Modules, G.IsCoherent →
+    (step : ∀ G : (projectiveSpaceOverRing n (.of k)).Modules, (Root.SheafOfModules.IsCoherent G) →
       ∃ T : ShortComplex (projectiveSpaceOverRing n (.of k)).Modules,
-        T.X₃ = G ∧ T.X₁.IsCoherent ∧ T.ShortExact ∧
+        T.X₃ = G ∧ (Root.SheafOfModules.IsCoherent T.X₁) ∧ T.ShortExact ∧
         ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
-          IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+          IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
             (projectiveTwist n T.X₂ d) m))
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (i : ℕ) (hi : 0 < i) :
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) (hi : 0 < i) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+      IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n F d) i) := by
   obtain ⟨d₀, hd₀⟩ :=
     exists_isZero_hgroup_projectiveTwist_of_descending_devissage
-      (R := k) n ⊤ (fun G => G.IsCoherent)
-      ((projectiveSpaceOverRing n (.of k)).affineCoverNum ⊤)
+      (R := k) n ⊤ (fun G => (Root.SheafOfModules.IsCoherent G))
+      ((Scheme.affineCoverNum (projectiveSpaceOverRing n (.of k))) ⊤)
       (fun p hp G hG d =>
         have hq : (projectiveTwist n G d).IsQuasicoherent :=
           @isQuasicoherent_projectiveTwist k _ n G (isQuasicoherent_of_isCoherent G) d
         (isZero_cohomologyOverField_iff_isZero_hgroup k _ _ p).1
           (@isZero_cohomologyOverField_of_affineCoverNum_le k _ _
-            (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) _
+            (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) _
             (projectiveTwist n G d) hq p hp.le))
       (fun G hG => by
         obtain ⟨T, hT₃, hT₁, hTse, d₂, hd₂⟩ := step G hG
         exact ⟨T, hT₃, hT₁, hTse, d₂, fun d hd m hm =>
           (isZero_cohomologyOverField_iff_isZero_hgroup k _ _ m).1 (hd₂ d hd m hm)⟩)
-      i hi F ‹F.IsCoherent›
+      i hi F ‹(Root.SheafOfModules.IsCoherent F)›
   exact ⟨d₀, fun d hd =>
     (isZero_cohomologyOverField_iff_isZero_hgroup k _ _ i).2 (hd₀ d hd)⟩
 
@@ -122,17 +124,17 @@ agreeing with the Hilbert polynomial of `ℱ` at every integer. Under the dévis
 `AlgebraicGeometry.exists_isZero_cohomologyOverField_projectiveTwist_of_devissage`, beyond some
 twist degree `P(d)` is the dimension over the ground field of the global sections of `ℱ(d)`. -/
 public theorem exists_hilbertPolynomial_eval_eq_finrank_zero_of_devissage
-    (step : ∀ G : (projectiveSpaceOverRing n (.of k)).Modules, G.IsCoherent →
+    (step : ∀ G : (projectiveSpaceOverRing n (.of k)).Modules, (Root.SheafOfModules.IsCoherent G) →
       ∃ T : ShortComplex (projectiveSpaceOverRing n (.of k)).Modules,
-        T.X₃ = G ∧ T.X₁.IsCoherent ∧ T.ShortExact ∧
+        T.X₃ = G ∧ (Root.SheafOfModules.IsCoherent T.X₁) ∧ T.ShortExact ∧
         ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
-          IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+          IsZero (cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
             (projectiveTwist n T.X₂ d) m))
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent]
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (P : Polynomial ℚ) (hP : ∀ d : ℤ, P.eval (d : ℚ) = (hilbertPolynomial k n F d : ℚ)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
       P.eval (d : ℚ) = (Module.finrank k (cohomologyOverField k
-        (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) (projectiveTwist n F d) 0) : ℚ) :=
+        (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) (projectiveTwist n F d) 0) : ℚ) :=
   exists_hilbertPolynomial_eval_eq_finrank_zero_of_lt k n F
     (fun i hi _ => exists_isZero_cohomologyOverField_projectiveTwist_of_devissage k n step F i hi)
     P hP
@@ -140,3 +142,4 @@ public theorem exists_hilbertPolynomial_eval_eq_finrank_zero_of_devissage
 end AlgebraicGeometry
 
 end
+end Stacks

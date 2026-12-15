@@ -37,13 +37,15 @@ on the words of weight `w`, again because the differential strictly lowers the w
 
 * [Stacks Project, Tag 0FU1](https://stacks.math.columbia.edu/tag/0FU1)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets DifferentialGradedModule
 
@@ -74,7 +76,7 @@ variable (Osharp)
 
 /-- The degree-`n` piece of `F_D O⟨S⟩`. -/
 noncomputable abbrev filtPiece (D : Set (I →₀ ℕ)) (n : ℤ) :
-    SheafOfModules.{t} (toRingCat J Osharp) :=
+    SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   freePieceOf Osharp (wordsIn 𝒮 D n).toFunctor
 
 /-- The inclusion of `F_D` into `O⟨S⟩` in degree `n`. -/
@@ -216,7 +218,7 @@ theorem algToSheaf_eq_sum {n : ℤ} {U : Cᵒᵖ} (a : algSections Osharp 𝒮 n
 /-- Two morphisms out of `O⟨S⟩` that agree on the generators of words of weight in `D` agree on
 the image of a presentation element whose words all have weight in `D`. -/
 private theorem hom_app_algToSheaf_eq {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ}
-    {P : SheafOfModules.{t} (toRingCat J Osharp)} (f g : algPiece (Osharp := Osharp) 𝒮 n ⟶ P)
+    {P : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)} (f g : algPiece (Osharp := Osharp) 𝒮 n ⟶ P)
     {a : algSections Osharp 𝒮 n U} (ha : IsPresIn 𝒮 D a)
     (h : ∀ w : WordIdx 𝒮 n U, wordWt w.val ∈ D →
       f.val.app U (freeGen Osharp (F := wordPresheaf 𝒮 n) w) =
@@ -233,7 +235,7 @@ private theorem hom_app_algToSheaf_eq {D : Set (I →₀ ℕ)} {n : ℤ} {U : C�
 /-- Two morphisms out of `O⟨S⟩` that agree on the image of every presentation element of weights
 in `D` agree on every local section of weights in `D`. -/
 private theorem hom_app_eq_of_isLocallyIn {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ}
-    {P : SheafOfModules.{t} (toRingCat J Osharp)} (f g : algPiece (Osharp := Osharp) 𝒮 n ⟶ P)
+    {P : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)} (f g : algPiece (Osharp := Osharp) 𝒮 n ⟶ P)
     {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyIn 𝒮 D z)
     (h : ∀ (V : Cᵒᵖ) (a : algSections Osharp 𝒮 n V), IsPresIn 𝒮 D a →
       f.val.app V ((algToSheaf (Osharp := Osharp) 𝒮 n).app V a) =
@@ -351,7 +353,7 @@ theorem filtD_comp_filtD {D : Set (I →₀ ℕ)} (hD : IsWeightLower D) (n : �
 variable (Osharp) in
 /-- **The complex `F_D`** of `O`-modules, for `D` closed downwards. -/
 noncomputable def filtComplex {D : Set (I →₀ ℕ)} (hD : IsWeightLower D) :
-    CochainComplex (SheafOfModules.{t} (toRingCat J Osharp)) ℤ :=
+    CochainComplex (SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ :=
   CochainComplex.of (filtPiece Osharp 𝒮 D) (filtD Osharp 𝒮 δ D)
     (filtD_comp_filtD 𝒮 δ hδ htri hD)
 
@@ -564,7 +566,7 @@ theorem weightIncl_weightProj (w : Colex (I →₀ ℕ)) :
 
 /-- **The short exact sequence `0 ⟶ F_{<w} ⟶ F_{≤w} ⟶ (weight w part) ⟶ 0`.** -/
 noncomputable abbrev weightShortComplex (w : Colex (I →₀ ℕ)) :
-    ShortComplex (CochainComplex (SheafOfModules.{t} (toRingCat J Osharp)) ℤ) :=
+    ShortComplex (CochainComplex (SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ) :=
   ShortComplex.mk _ _ (weightIncl_weightProj 𝒮 δ hδ htri w)
 
 /-- The projection `F_{≤w} ⟶ F_{<w}` is a retraction of the inclusion `F_{<w} ⟶ F_{≤w}`. -/
@@ -733,3 +735,4 @@ end Complex
 end SheafOfModules
 
 end
+end Stacks

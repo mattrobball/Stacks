@@ -53,14 +53,14 @@ variable (k : Type u) [Field k]
 /-- **[Stacks, Tag 0BET] for a morphism of integral proper schemes of the same dimension.**
 There is an integer `δ` (the degree of `f` onto its image, or `0`) with
 `(f^*𝓛_1 ⋯ f^*𝓛_d · Y) = δ (𝓛_1 ⋯ 𝓛_d · X)` for all invertible `𝓛_i` on `X`. -/
-theorem exists_intersectionNumber_pullback_eq_mul {X Y : Scheme.{u}} (pY : Y ⟶ Spec (.of k))
+theorem _root_.Stacks.AlgebraicGeometry.exists_intersectionNumber_pullback_eq_mul {X Y : Scheme.{u}} (pY : Y ⟶ Spec (.of k))
     (pX : X ⟶ Spec (.of k)) [IsProper pY] [IsProper pX] (f : Y ⟶ X) (hf : f ≫ pX = pY)
     [IsIntegral Y] [IsIntegral X] (d : ℕ) (hY : topologicalKrullDim Y = d)
     (hX : topologicalKrullDim X = d) :
     ∃ δ : ℤ, ∀ (L : Fin d → X.Modules)
-      [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)],
-      intersectionNumber k pY (𝟙 Y) d hY.le (fun j => (Scheme.Modules.pullback f).obj (L j)) =
-        δ * intersectionNumber k pX (𝟙 X) d hX.le L := by
+      [∀ j, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)],
+      Stacks.AlgebraicGeometry.intersectionNumber k pY (𝟙 Y) d hY.le (fun j => (Scheme.Modules.pullback f).obj (L j)) =
+        δ * Stacks.AlgebraicGeometry.intersectionNumber k pX (𝟙 X) d hX.le L := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
   have hcomp : 𝟙 Y ≫ f = f := Category.id_comp f
   have hle : topologicalKrullDim (𝟙 Y ≫ f).image ≤ d := by
@@ -69,12 +69,12 @@ theorem exists_intersectionNumber_pullback_eq_mul {X Y : Scheme.{u}} (pY : Y ⟶
   rcases hle.lt_or_eq with hlt | heq
   · exact ⟨0, fun L _ => by
       rw [zero_mul]
-      exact intersectionNumber_pullback_eq_zero k pY pX f hf (𝟙 Y) d hY.le L hlt⟩
-  · have : IsProper (𝟙 Y ≫ f) := isProper_comp_of_structureMap k pY pX f hf (𝟙 Y)
+      exact Stacks.AlgebraicGeometry.intersectionNumber_pullback_eq_zero k pY pX f hf (𝟙 Y) d hY.le L hlt⟩
+  · have : IsProper (𝟙 Y ≫ f) := Stacks.AlgebraicGeometry.isProper_comp_of_structureMap k pY pX f hf (𝟙 Y)
     have : IsIntegral (𝟙 Y ≫ f).image := Stacks.Chow.isIntegral_image (𝟙 Y ≫ f)
     have : IsProper (𝟙 Y ≫ f).toImage := Stacks.Chow.isProper_toImage (𝟙 Y ≫ f)
-    refine ⟨degreeOver (𝟙 Y ≫ f).toImage, fun L _ => ?_⟩
-    rw [intersectionNumber_pullback_eq_degreeOver_mul k pY pX f hf (𝟙 Y) d hY L heq]
+    refine ⟨Stacks.AlgebraicGeometry.degreeOver (𝟙 Y ≫ f).toImage, fun L _ => ?_⟩
+    rw [Stacks.AlgebraicGeometry.intersectionNumber_pullback_eq_degreeOver_mul k pY pX f hf (𝟙 Y) d hY L heq]
     congr 1
     have : CompactSpace X :=
       ⟨QuasiCompact.isCompact_preimage (f := pX) _ isOpen_univ isCompact_univ⟩
@@ -93,8 +93,8 @@ theorem exists_intersectionNumber_pullback_eq_mul {X Y : Scheme.{u}} (pY : Y ⟶
         obtain ⟨z, -, hz⟩ := (IrreducibleSpace.isIrreducible_univ X).2 _ _ isOpen_interior
           hclosed.isOpen_compl ⟨x, trivial, hx⟩ ⟨y, trivial, hy⟩
         exact hz.2 (interior_subset hz.1)
-      have hlt := hnd.topologicalKrullDim_lt hclosed inferInstance
-        (by rw [hX]; exact ne_of_beq_false rfl)
+      have hlt := (Stacks.IsNowhereDense.topologicalKrullDim_lt hnd hclosed inferInstance
+        (by rw [hX]; exact ne_of_beq_false rfl))
       have hrange := Scheme.IdealSheafData.range_subschemeι (𝟙 Y ≫ f).ker
       have hind : Topology.IsInducing (Set.codRestrict (𝟙 Y ≫ f).imageι.base
           ((𝟙 Y ≫ f).ker.support : Set X) (fun x => hrange ▸ Set.mem_range_self x)) :=
@@ -105,7 +105,7 @@ theorem exists_intersectionNumber_pullback_eq_mul {X Y : Scheme.{u}} (pY : Y ⟶
     have : IsIso (𝟙 Y ≫ f).imageι :=
       (Scheme.isIso_subschemeι_iff_eq_bot _).2
         ((Scheme.IdealSheafData.support_eq_top_iff).1 hsupp)
-    exact intersectionNumber_eq_intersectionNumber_id k pX _ d _ hX.le L
+    exact Stacks.AlgebraicGeometry.intersectionNumber_eq_intersectionNumber_id k pX _ d _ hX.le L
 
 end AlgebraicGeometry
 
@@ -113,7 +113,7 @@ namespace Stacks.CurvePower
 
 section Trace
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [IsVariety k C.hom]
+variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [AlgebraicGeometry.IsVariety k C.hom]
   [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] (hC : topologicalKrullDim C.left = 1)
   (c₀ : power C 0 ⟶ C)
 
@@ -124,7 +124,7 @@ instance subsingleton_powerPic_zero : Subsingleton (PowerPic C 0) :=
         (structureSheafRing (Spec (CommRingCat.of k)).toRingedSpace).property L := hL
     exact Stacks.PicardUFD.isTrivial_of_isInvertible_spec k L
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- A class pulled back along a morphism factoring through `C^0 = Spec k` vanishes. -/
 theorem schemePullbackClass_eq_zero_of_factor {m n : ℕ} (h : power C n ⟶ power C m)
     (h₀ : power C 0 ⟶ power C m) (hh : h = toPowerZero C n ≫ h₀) (A : PowerPic C m) :
@@ -144,7 +144,7 @@ theorem schemePullbackClass_sum {X Y : Scheme.{u}} (h : X ⟶ Y) {α : Type*} (s
 abbrev linClass (A : PowerPic C 1) (m : ℕ) (w : Fin m → ℤ) : PowerPic C m :=
   ∑ i, w i • Stacks.Picard.schemePullbackClass (reindex C (fun _ : Fin 1 => i)).left A
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- Restricting `∑ᵢ wᵢ pᵢ^* A` along the insertion of `c₀` in slot `i` drops the weight `wᵢ`. -/
 theorem schemePullbackClass_insertPoint_linClass (A : PowerPic C 1) (m : ℕ) (i : Fin (m + 1))
     (w : Fin (m + 1) → ℤ) :
@@ -191,11 +191,11 @@ theorem powerForm_linClass (A : PowerPic C 1) :
 variable (J : Over (Spec (.of k))) [GrpObj J] [IsCommMonObj J]
   [AlgebraicGeometry.IsAbelianVariety k J]
   (aj : C ⟶ J) (L : SheafOfModules.{u} (structureSheafRing J.left.toRingedSpace))
-  (hL : Stacks.SheafOfModules.IsInvertible J.left.presheaf J.left.ringCatIsSheaf L)
+  (hL : Stacks.SheafOfModules.IsInvertible J.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf J.left) L)
 
 /-- The antisymmetrization `P(f) = Q(f) - Q(-f)`, the class of `f^*(L - (-1)^* L)`. -/
 abbrev classP {T : Over (Spec (.of k))} (x : Additive (T ⟶ J)) :
-    Stacks.SheafOfModules.PicardGroup T.left.presheaf T.left.ringCatIsSheaf :=
+    Stacks.SheafOfModules.PicardGroup T.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T.left) :=
   classQ J L hL x - classQ J L hL (-x)
 
 omit [IsAlgClosed k] in
@@ -212,7 +212,7 @@ theorem classP_add {T : Over (Spec (.of k))} (x y : Additive (T ⟶ J)) :
 
 /-- `P` as a homomorphism. -/
 def classPHom (T : Over (Spec (.of k))) :
-    Additive (T ⟶ J) →+ Stacks.SheafOfModules.PicardGroup T.left.presheaf T.left.ringCatIsSheaf :=
+    Additive (T ⟶ J) →+ Stacks.SheafOfModules.PicardGroup T.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T.left) :=
   AddMonoidHom.mk' (classP J L hL) (classP_add J L hL)
 
 omit [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k J] in
@@ -223,7 +223,7 @@ theorem schemePullbackClass_classP {X Y : Over (Spec (.of k))} (h : X ⟶ Y) (x 
   rw [classP, schemePullbackClass_sub, schemePullbackClass_classQ, schemePullbackClass_classQ,
     map_neg]
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- `P(σ_w) = ∑ᵢ wᵢ pᵢ^* P(aj)` on `C^m`. -/
 theorem classP_sumMap (m : ℕ) (w : Fin m → ℤ) :
     classP J L hL (Additive.ofMul (sumMap C J aj m w)) =
@@ -250,24 +250,24 @@ theorem curveDeg_classP_eq_zero :
   have h2 : classP J L hL (Additive.ofMul σ) =
       Stacks.Picard.schemePullbackClass σ.left (classP J L hL (Additive.ofMul (𝟙 J))) := by
     rw [schemePullbackClass_classP, precompHom_apply, toMul_ofMul, Category.comp_id]
-  rw [h2, powerForm, picardIntersection_apply,
-    ← intersectionNumber_eq_of_forall_iso k _ _ (g + 1) _
+  rw [h2, powerForm, AlgebraicGeometry.picardIntersection_apply,
+    ← AlgebraicGeometry.intersectionNumber_eq_of_forall_iso k _ _ (g + 1) _
       (fun _ => (Scheme.Modules.pullback σ.left).obj
-        (picardRep (classP J L hL (Additive.ofMul (𝟙 J))))) _
+        (AlgebraicGeometry.picardRep (classP J L hL (Additive.ofMul (𝟙 J))))) _
       (fun _ => nonempty_pullback_picardRep_iso σ.left _)] at h1
-  have : IsIntegral (power C (g + 1)).left := (isVariety_power C (g + 1)).toIsIntegral
+  have : AlgebraicGeometry.IsIntegral (power C (g + 1)).left := (isVariety_power C (g + 1)).toIsIntegral
   have hlt : topologicalKrullDim (𝟙 (power C (g + 1)).left ≫ σ.left).image <
       ((g + 1 : ℕ) : WithBot ℕ∞) := by
     refine lt_of_le_of_lt (b := (g : WithBot ℕ∞)) ?_ (by exact_mod_cast Nat.lt_succ_self g)
     rw [← Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension J]
     exact (𝟙 _ ≫ σ.left).imageι.isClosedEmbedding.isInducing.topologicalKrullDim_le
-  rw [intersectionNumber_pullback_eq_zero k _ J.hom σ.left (Over.w σ) (𝟙 _) (g + 1) _ _ hlt] at h1
+  rw [AlgebraicGeometry.intersectionNumber_pullback_eq_zero k _ J.hom σ.left (Over.w σ) (𝟙 _) (g + 1) _ _ hlt] at h1
   have hfac : ((g + 1).factorial : ℤ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos _).ne'
   exact pow_eq_zero_iff (Nat.succ_ne_zero g) |>.1 ((mul_eq_zero.1 h1.symm).resolve_left hfac)
 
 /-- The class `Y(f) = B(α ∘ f, f)` of a morphism into `J`. -/
 abbrev classYα (α : J ⟶ J) (T : Over (Spec (.of k))) (x : Additive (T ⟶ J)) :
-    Stacks.SheafOfModules.PicardGroup T.left.presheaf T.left.ringCatIsSheaf :=
+    Stacks.SheafOfModules.PicardGroup T.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T.left) :=
   Stacks.QuadraticMap.cubeBilin (classQ J L hL) (Additive.ofMul (Additive.toMul x ≫ α)) x
 
 omit [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k J] in
@@ -310,20 +310,20 @@ omit [IsAlgClosed k] in
 /-- The intersection form on classes is symmetric. -/
 theorem picardIntersection_comp_perm {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ) (hd : topologicalKrullDim Z ≤ d)
-    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf)
+    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X))
     (σ : Equiv.Perm (Fin d)) :
-    picardIntersection k f i d hd (fun j => x (σ j)) = picardIntersection k f i d hd x := by
-  rw [picardIntersection_apply, picardIntersection_apply]
-  exact intersectionNumber_comp_perm k f i d hd (fun q => picardRep (x q)) σ
+    AlgebraicGeometry.picardIntersection k f i d hd (fun j => x (σ j)) = AlgebraicGeometry.picardIntersection k f i d hd x := by
+  rw [AlgebraicGeometry.picardIntersection_apply, AlgebraicGeometry.picardIntersection_apply]
+  exact AlgebraicGeometry.intersectionNumber_comp_perm k f i d hd (fun q => AlgebraicGeometry.picardRep (x q)) σ
 
 omit [IsAlgClosed k] in
 /-- The intersection form is unchanged by transporting the number of slots along `d = d'`. -/
 theorem picardIntersection_cast {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     (i : Z ⟶ X) [IsClosedImmersion i] {d d' : ℕ} (e : d = d') (hd : topologicalKrullDim Z ≤ d)
     (hd' : topologicalKrullDim Z ≤ d')
-    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf) :
-    picardIntersection k f i d hd x =
-      picardIntersection k f i d' hd' (fun q => x (Fin.cast e.symm q)) := by
+    (x : Fin d → Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)) :
+    AlgebraicGeometry.picardIntersection k f i d hd x =
+      AlgebraicGeometry.picardIntersection k f i d' hd' (fun q => x (Fin.cast e.symm q)) := by
   subst e
   rfl
 
@@ -346,7 +346,7 @@ theorem update_const_eq_seqClass {G : Type*} (x y : G) :
 section Closed
 
 variable (Y : ∀ T : Over (Spec (.of k)), Additive (T ⟶ J) →
-    Stacks.SheafOfModules.PicardGroup T.left.presheaf T.left.ringCatIsSheaf)
+    Stacks.SheafOfModules.PicardGroup T.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T.left))
   (hYnat : ∀ (T T' : Over (Spec (.of k))) (h : T' ⟶ T) (x : Additive (T ⟶ J)),
     Stacks.Picard.schemePullbackClass h.left (Y T x) = Y T' (precompHom J h x))
 
@@ -422,19 +422,19 @@ theorem abelianVarietyTrace_eq_curveDeg (haj : c₀ ≫ aj = 1)
       Stacks.Picard.schemePullbackClass h.left (classX J L hL x) =
         classX J L hL (precompHom J h x) := fun T T' h x => schemePullbackClass_classX J L hL h x
   set σ := sumMap C J aj g 1
-  have : IsIntegral (power C g).left := (isVariety_power C g).toIsIntegral
-  have : IsIntegral J.left := inferInstance
-  obtain ⟨δ, hδ⟩ := exists_intersectionNumber_pullback_eq_mul k (power C g).hom J.hom σ.left
+  have : AlgebraicGeometry.IsIntegral (power C g).left := (isVariety_power C g).toIsIntegral
+  have : AlgebraicGeometry.IsIntegral J.left := inferInstance
+  obtain ⟨δ, hδ⟩ := AlgebraicGeometry.exists_intersectionNumber_pullback_eq_mul k (power C g).hom J.hom σ.left
     (Over.w σ) g (topologicalKrullDim_power hC g)
     (Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension J)
-  have hδ' : ∀ x : Fin g → Stacks.SheafOfModules.PicardGroup J.left.presheaf J.left.ringCatIsSheaf,
+  have hδ' : ∀ x : Fin g → Stacks.SheafOfModules.PicardGroup J.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf J.left),
       powerForm C hC g (fun q => Stacks.Picard.schemePullbackClass σ.left (x q)) =
-        δ * picardIntersection k J.hom (𝟙 J.left) g
+        δ * AlgebraicGeometry.picardIntersection k J.hom (𝟙 J.left) g
           (Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension J).le x := by
     intro x
-    rw [powerForm, picardIntersection_apply, picardIntersection_apply,
-      ← intersectionNumber_eq_of_forall_iso k _ _ g _
-        (fun q => (Scheme.Modules.pullback σ.left).obj (picardRep (x q))) _
+    rw [powerForm, AlgebraicGeometry.picardIntersection_apply, AlgebraicGeometry.picardIntersection_apply,
+      ← AlgebraicGeometry.intersectionNumber_eq_of_forall_iso k _ _ g _
+        (fun q => (Scheme.Modules.pullback σ.left).obj (AlgebraicGeometry.picardRep (x q))) _
         (fun q => nonempty_pullback_picardRep_iso σ.left (x q))]
     exact hδ _
   have hσW : Stacks.Picard.schemePullbackClass σ.left (classX J L hL (Additive.ofMul (𝟙 J))) =
@@ -458,7 +458,7 @@ theorem abelianVarietyTrace_eq_curveDeg (haj : c₀ ≫ aj = 1)
         (fun _ => classX J L hL (Additive.ofMul σ)) i
           (classYα J L hL α (power C g) (Additive.ofMul σ))) : ℤ) : ℚ) := by
     have e1 : powerForm C hC g (fun _ => classX J L hL (Additive.ofMul σ)) =
-        δ * picardIntersection k J.hom (𝟙 J.left) g
+        δ * AlgebraicGeometry.picardIntersection k J.hom (𝟙 J.left) g
           (Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension J).le
           (fun _ => classX J L hL (Additive.ofMul (𝟙 J))) := by
       rw [← hδ']
@@ -466,7 +466,7 @@ theorem abelianVarietyTrace_eq_curveDeg (haj : c₀ ≫ aj = 1)
     have e2 : ∀ i : Fin g, powerForm C hC g (Function.update
         (fun _ => classX J L hL (Additive.ofMul σ)) i
           (classYα J L hL α (power C g) (Additive.ofMul σ))) =
-        δ * picardIntersection k J.hom (𝟙 J.left) g
+        δ * AlgebraicGeometry.picardIntersection k J.hom (𝟙 J.left) g
           (Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension J).le
           (Function.update (fun _ => classX J L hL (Additive.ofMul (𝟙 J))) i
             (Stacks.QuadraticMap.cubeBilin (classQ J L hL) (Additive.ofMul α)

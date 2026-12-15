@@ -252,7 +252,7 @@ def cechCohomologyIsoRightDerived (n : ℕ) :
   let c : CechComparison.CechDerivedComparison.{u} O 𝒰 :=
     CechComparisonU.cechDerivedComparisonEquiv O 𝒰
       (CechComparisonU.cechDerivedComparison.{u, u, u, u} O 𝒰)
-  let ev : DeltaFunctor (Modules.{u} O) (SectionModules.{u} O 𝒰) ⥤
+  let ev : CategoryTheory.DeltaFunctor (Modules.{u} O) (SectionModules.{u} O 𝒰) ⥤
       (Modules.{u} O ⥤ SectionModules.{u} O 𝒰) :=
     { obj := fun G => G.functor n
       map := fun f => f.app n }
@@ -932,11 +932,11 @@ lemma resolutionDerivedIso_naturality {A : Type*} [Category* A] [Abelian A]
           ((singlePlusToCochainQuotientIso (A := A)).hom.app N) :=
     map_comp_eq_map_comp DerivedCategory.Plus.Qh
       ((singlePlusToCochainQuotientIso (A := A)).hom.naturality f).symm
-  have hA : (Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
+  have hA : (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
       DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.singleFunctor A 0).map f) =
       (DerivedCategory.Plus.singleFunctor A 0).map f ≫
-        (Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app N :=
-    ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.naturality f).symm
+        (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app N :=
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.naturality f).symm
   rw [resolutionDerivedIso_hom_eq', resolutionDerivedIso_hom_eq']
   simp only [Category.assoc]
   rw [hC, reassoc_of% hB, reassoc_of% hA]

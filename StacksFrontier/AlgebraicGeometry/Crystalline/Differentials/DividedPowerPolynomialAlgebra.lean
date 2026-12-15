@@ -34,13 +34,14 @@ so a divided power derivation of `P` is free data on the coefficients and on the
 * [Stacks Project, Tag 07HS](https://stacks.math.columbia.edu/tag/07HS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
 
 section DividedPowerPolynomial
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 universe uA uB uW uN
@@ -81,7 +82,7 @@ private theorem trivSqZeroExt_mul_pair {R M : Type*} [CommRing R] [AddCommGroup 
 section UniversalDerivations
 
 variable (B : DividedPowerRing.{uB}) (W : Type uW) (N : Type uN) [AddCommGroup N]
-  [Module (setIndexedDividedPowerPolynomialAlgebra B W) N]
+  [Module (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) N]
 
 /-- A divided power derivation of `B⟨x_w⟩` into a module exists for every prescribed
 derivation on the coefficients obeying the divided power chain rule and every prescribed
@@ -89,24 +90,24 @@ family of values on the variables. -/
 private theorem exists_dividedPowerPolynomialDerivation
     (dB : (B : Type uB) →+ N)
     (hleib : ∀ b b' : B, dB (b * b') =
-      algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b • dB b' +
-        algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b' • dB b)
+      algebraMap (B : Type uB) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b • dB b' +
+        algebraMap (B : Type uB) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b' • dB b)
     (hdp : ∀ (k : ℕ), ∀ x ∈ B.ideal, dB (B.dividedPowers.dpow (k + 1) x) =
-      algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)
+      algebraMap (B : Type uB) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (B.dividedPowers.dpow k x) • dB x)
     (v : W → N) :
-    ∃ D : setIndexedDividedPowerPolynomialAlgebra B W →+ N,
+    ∃ D : Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W →+ N,
       (∀ x y, D (x * y) = x • D y + y • D x) ∧
-      (∀ (k : ℕ), ∀ x ∈ dividedPowerPolynomialIdeal B.ideal W,
-        D ((setIndexedDividedPowerPolynomialDividedPowers B W).dpow (k + 1) x) =
-          (setIndexedDividedPowerPolynomialDividedPowers B W).dpow k x • D x) ∧
+      (∀ (k : ℕ), ∀ x ∈ Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal W,
+        D ((Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W).dpow (k + 1) x) =
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W).dpow k x • D x) ∧
       (∀ b : B, D (algebraMap (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W) b) = dB b) ∧
-      (∀ w : W, D (dividedPowerPolynomialVariable (B : Type uB) w) = v w) := by
+        (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b) = dB b) ∧
+      (∀ w : W, D (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w) = v w) := by
   classical
-  set P := setIndexedDividedPowerPolynomialAlgebra B W with hPdef
-  set JP := dividedPowerPolynomialIdeal B.ideal W with hJPdef
-  set dP := setIndexedDividedPowerPolynomialDividedPowers B W with hdPdef
+  set P := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W with hPdef
+  set JP := Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal W with hJPdef
+  set dP := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W with hdPdef
   obtain ⟨_, _⟩ := exists_isCentralScalar_mulOpposite P N
   let T := TrivSqZeroExt P N
   let JT : Ideal T := Ideal.comap (TrivSqZeroExt.fstHom P P N).toRingHom JP
@@ -141,7 +142,7 @@ private theorem exists_dividedPowerPolynomialDerivation
           rw [map_add]
         · change dB (b + b') = dB b + dB b'
           exact dB.map_add b b' }
-  have hcoeffDP := setIndexedDividedPowerPolynomialCoefficient_isDPMorphism B W
+  have hcoeffDP := Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficient_isDPMorphism B W
   have hfmemJT : ∀ x ∈ B.ideal, fRing x ∈ JT := by
     intro x hx
     exact hcoeffDP.ideal_comp (Ideal.mem_map_of_mem _ hx)
@@ -168,10 +169,10 @@ private theorem exists_dividedPowerPolynomialDerivation
   let fDP : DividedPowers.DPMorphism B.dividedPowers C.dividedPowers :=
     DividedPowers.DPMorphism.mk' hfDP
   let kVar : W → C.ideal := fun w =>
-    ⟨(dividedPowerPolynomialVariable (B : Type uB) w, v w),
-      (hmem _).2 (variable_mem_polynomialIdeal B w)⟩
+    ⟨(Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w, v w),
+      (hmem _).2 (Stacks.DividedPowers.variable_mem_polynomialIdeal B w)⟩
   obtain ⟨phi, ⟨hphiC, hphiV⟩, -⟩ :=
-    existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B W C fDP kVar
+    Stacks.DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B W C fDP kVar
   -- the first component of `phi` is the identity
   let piRing : T →+* P := (TrivSqZeroExt.fstHom P P N).toRingHom
   have hpiDP : DividedPowers.IsDPMorphism gT dP piRing :=
@@ -185,16 +186,16 @@ private theorem exists_dividedPowerPolynomialDerivation
       q.toRingHom b) hphiC
   have hfst : ∀ x : P, (phi x).fst = x := by
     have hpsi : psi = DividedPowers.DPMorphism.id dP := by
-      refine (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B W PRing
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism B W)
-        (fun w => ⟨dividedPowerPolynomialVariable (B : Type uB) w,
-          variable_mem_polynomialIdeal B w⟩)).unique ⟨?_, ?_⟩ ⟨?_, ?_⟩
+      refine (Stacks.DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B W PRing
+        (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B W)
+        (fun w => ⟨Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w,
+          Stacks.DividedPowers.variable_mem_polynomialIdeal B w⟩)).unique ⟨?_, ?_⟩ ⟨?_, ?_⟩
       · refine DFunLike.ext _ _ fun b => ?_
         change piRing (phi (algebraMap (B : Type uB) P b)) = algebraMap (B : Type uB) P b
         rw [hphiCval b]
         rfl
       · intro w
-        change piRing (phi (dividedPowerPolynomialVariable (B : Type uB) w)) = _
+        change piRing (phi (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) = _
         rw [hphiV w]
         rfl
       · refine DFunLike.ext _ _ fun b => ?_
@@ -235,33 +236,33 @@ private theorem exists_dividedPowerPolynomialDerivation
     rw [show phi.toRingHom (algebraMap (B : Type uB) P b) = fRing b from hphiCval b]
     rfl
   · intro w
-    change (phi.toRingHom (dividedPowerPolynomialVariable (B : Type uB) w)).snd = v w
-    rw [show phi.toRingHom (dividedPowerPolynomialVariable (B : Type uB) w) = (kVar w : T) from
+    change (phi.toRingHom (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)).snd = v w
+    rw [show phi.toRingHom (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w) = (kVar w : T) from
       hphiV w]
     rfl
 
 /-- A divided power derivation of `B⟨x_w⟩` is determined by its restriction to the
 coefficients together with its values on the variables. -/
 private theorem dividedPowerPolynomialDerivation_ext
-    (D E : setIndexedDividedPowerPolynomialAlgebra B W →+ N)
+    (D E : Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W →+ N)
     (hD : ∀ x y, D (x * y) = x • D y + y • D x)
     (hE : ∀ x y, E (x * y) = x • E y + y • E x)
-    (hDdp : ∀ (k : ℕ), ∀ x ∈ dividedPowerPolynomialIdeal B.ideal W,
-      D ((setIndexedDividedPowerPolynomialDividedPowers B W).dpow (k + 1) x) =
-        (setIndexedDividedPowerPolynomialDividedPowers B W).dpow k x • D x)
-    (hEdp : ∀ (k : ℕ), ∀ x ∈ dividedPowerPolynomialIdeal B.ideal W,
-      E ((setIndexedDividedPowerPolynomialDividedPowers B W).dpow (k + 1) x) =
-        (setIndexedDividedPowerPolynomialDividedPowers B W).dpow k x • E x)
+    (hDdp : ∀ (k : ℕ), ∀ x ∈ Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal W,
+      D ((Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W).dpow (k + 1) x) =
+        (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W).dpow k x • D x)
+    (hEdp : ∀ (k : ℕ), ∀ x ∈ Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal W,
+      E ((Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W).dpow (k + 1) x) =
+        (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W).dpow k x • E x)
     (hcoeff : ∀ b : B, D (algebraMap (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W) b) =
-      E (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b))
-    (hvar : ∀ w : W, D (dividedPowerPolynomialVariable (B : Type uB) w) =
-      E (dividedPowerPolynomialVariable (B : Type uB) w)) :
+        (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b) =
+      E (algebraMap (B : Type uB) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b))
+    (hvar : ∀ w : W, D (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w) =
+      E (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) :
     ∀ x, D x = E x := by
   classical
-  set P := setIndexedDividedPowerPolynomialAlgebra B W with hPdef
-  set JP := dividedPowerPolynomialIdeal B.ideal W with hJPdef
-  set dP := setIndexedDividedPowerPolynomialDividedPowers B W with hdPdef
+  set P := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W with hPdef
+  set JP := Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal W with hJPdef
+  set dP := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W with hdPdef
   obtain ⟨_, _⟩ := exists_isCentralScalar_mulOpposite P N
   let T := TrivSqZeroExt P N
   let JT : Ideal T := Ideal.comap (TrivSqZeroExt.fstHom P P N).toRingHom JP
@@ -288,14 +289,14 @@ private theorem dividedPowerPolynomialDerivation_ext
   obtain ⟨mD, hmD⟩ := hgraph D hD hDdp
   obtain ⟨mE, hmE⟩ := hgraph E hE hEdp
   let kVar : W → C.ideal := fun w =>
-    ⟨mD.toRingHom (dividedPowerPolynomialVariable (B : Type uB) w),
-      (hmem _).2 (by rw [hmD]; exact variable_mem_polynomialIdeal B w)⟩
+    ⟨mD.toRingHom (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w),
+      (hmem _).2 (by rw [hmD]; exact Stacks.DividedPowers.variable_mem_polynomialIdeal B w)⟩
   have hext : ∀ x, D x = E x → mE.toRingHom x = mD.toRingHom x := fun x h => by
     rw [hmD, hmE]
     exact TrivSqZeroExt.ext rfl h.symm
   have hme : mD = mE :=
-    (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B W C
-      (mD.comp (setIndexedDividedPowerPolynomialCoefficientDPMorphism B W)) kVar).unique
+    (Stacks.DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial B W C
+      (mD.comp (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism B W)) kVar).unique
       ⟨rfl, fun w => rfl⟩
       ⟨DFunLike.ext _ _ fun b => hext _ (hcoeff b), fun w => hext _ (hvar w)⟩
   intro x
@@ -309,9 +310,9 @@ end UniversalDerivations
 `(B, I, δ)`, bundled with its divided power ideal `I·B⟨x_w⟩ + B⟨x_w⟩₊` as a divided power ring. -/
 private noncomputable abbrev dividedPowerPolynomialDPRing
     (B : DividedPowerRing.{uB}) (W : Type uW) : DividedPowerRing.{max uB uW} :=
-  DividedPowerRing.of (setIndexedDividedPowerPolynomialAlgebra B W)
-    (dividedPowerPolynomialIdeal B.ideal W)
-    (setIndexedDividedPowerPolynomialDividedPowers B W)
+  DividedPowerRing.of (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal W)
+    (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
 
 /-- The universal divided power differential is additive. -/
 private lemma dividedPowerDifferential_map_add {A C : Type*} [CommRing A] [CommRing C]
@@ -334,9 +335,9 @@ private noncomputable def dividedPowerPolynomialCoefficientDerivation
     {A : Type uA} [CommRing A] (B : DividedPowerRing.{uB}) [Algebra A B] (W : Type uW) :
     DividedPowerDerivation A B (algebraMap A B)
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowers B W)) := by
-  let P := setIndexedDividedPowerPolynomialAlgebra B W
-  let dP := setIndexedDividedPowerPolynomialDividedPowers B W
+        (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) := by
+  let P := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W
+  let dP := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W
   let M := dividedPowerDifferentials (A := A) dP
   letI : LinearMap.CompatibleSMul Ω[P⁄A] M B P := ⟨fun F b x ↦ by
     rw [← IsScalarTower.algebraMap_smul P b x, map_smul,
@@ -345,7 +346,7 @@ private noncomputable def dividedPowerPolynomialCoefficientDerivation
     ((dividedPowerDifferentialRelations (A := A) dP).mkQ).restrictScalars B
   let D : Derivation A B M :=
     q.compDer ((KaehlerDifferential.map A A B P).compDer (KaehlerDifferential.D A B))
-  have hc := setIndexedDividedPowerPolynomialCoefficient_isDPMorphism B W
+  have hc := Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficient_isDPMorphism B W
   have hgen (x : B) (hx : x ∈ B.ideal) (n : ℕ) :
       D (B.dividedPowers.dpow (n + 1) x) = B.dividedPowers.dpow n x • D x := by
     dsimp [D]
@@ -377,7 +378,7 @@ of the coefficients. -/
 private noncomputable def dividedPowerPolynomialCoefficientLift :
     dividedPowerDifferentials (A := A) B.dividedPowers →ₗ[B]
       dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowers B W) :=
+        (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) :=
   Classical.choose (dividedPowerDifferentials_lift B
     (dividedPowerPolynomialCoefficientDerivation (A := A) B W))
 
@@ -386,8 +387,8 @@ differential of the image of `b`. -/
 private lemma dividedPowerPolynomialCoefficientLift_apply (b : B) :
     dividedPowerPolynomialCoefficientLift (A := A) B W
         (dividedPowerDifferential (A := A) B.dividedPowers b) =
-      dividedPowerDifferential (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W)
-        (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b) := by
+      dividedPowerDifferential (A := A) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+        (algebraMap (B : Type uB) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b) := by
   have h := (Classical.choose_spec (dividedPowerDifferentials_lift B
     (dividedPowerPolynomialCoefficientDerivation (A := A) B W))).1 b
   refine h.trans ?_
@@ -397,14 +398,14 @@ private lemma dividedPowerPolynomialCoefficientLift_apply (b : B) :
 /-- The scalar extension `B⟨x_w⟩ ⊗_B Ω¹_{B/A,δ} → Ω¹_{B⟨x_w⟩/A,δ'}` of the coefficient
 comparison. -/
 private noncomputable def dividedPowerPolynomialTensorLift :
-    (setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+    (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
         dividedPowerDifferentials (A := A) B.dividedPowers) →ₗ[
-      setIndexedDividedPowerPolynomialAlgebra B W]
+      Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
       dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowers B W) := by
-  let P := setIndexedDividedPowerPolynomialAlgebra B W
+        (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) := by
+  let P := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W
   let M := dividedPowerDifferentials (A := A)
-    (setIndexedDividedPowerPolynomialDividedPowers B W)
+    (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
   let c := dividedPowerPolynomialCoefficientLift (A := A) B W
   let f : P →ₗ[P] (dividedPowerDifferentials (A := A) B.dividedPowers →ₗ[B] M) :=
     { toFun := fun p =>
@@ -422,7 +423,7 @@ private noncomputable def dividedPowerPolynomialTensorLift :
 /-- The scalar extension sends a pure tensor to the comparison of its one-form, scaled by
 the polynomial factor. -/
 private lemma dividedPowerPolynomialTensorLift_tmul
-    (p : setIndexedDividedPowerPolynomialAlgebra B W)
+    (p : Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (om : dividedPowerDifferentials (A := A) B.dividedPowers) :
     dividedPowerPolynomialTensorLift (A := A) B W (p ⊗ₜ[B] om) =
       p • dividedPowerPolynomialCoefficientLift (A := A) B W om :=
@@ -431,17 +432,17 @@ private lemma dividedPowerPolynomialTensorLift_tmul
 /-- The map `(B⟨x_w⟩ ⊗_B Ω¹_{B/A,δ}) × (W →₀ B⟨x_w⟩) → Ω¹_{B⟨x_w⟩/A,δ'}` which extends the
 coefficient comparison and sends the `w`-th basis vector of the second summand to `d x_w`. -/
 private noncomputable def dividedPowerPolynomialInverseMap :
-    ((setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+    ((Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
           dividedPowerDifferentials (A := A) B.dividedPowers) ×
-        (W →₀ setIndexedDividedPowerPolynomialAlgebra B W)) →ₗ[
-      setIndexedDividedPowerPolynomialAlgebra B W]
+        (W →₀ Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) →ₗ[
+      Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
       dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowers B W) := by
+        (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) := by
   let c := dividedPowerPolynomialTensorLift (A := A) B W
-  let dx := Finsupp.linearCombination (setIndexedDividedPowerPolynomialAlgebra B W)
+  let dx := Finsupp.linearCombination (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (fun w : W => dividedPowerDifferential (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowers B W)
-      (dividedPowerPolynomialVariable (B : Type uB) w))
+      (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+      (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w))
   exact
     { toFun := fun x => c x.1 + dx x.2
       map_add' := by
@@ -464,21 +465,21 @@ coefficient `b` to `1 ⊗ d b` and the differential of a variable `x_w` to the `
 vector. -/
 private theorem exists_dividedPowerPolynomialForwardMap :
     ∃ F : dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) →ₗ[
-        setIndexedDividedPowerPolynomialAlgebra B W]
-        ((setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) →ₗ[
+        Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+        ((Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
             dividedPowerDifferentials (A := A) B.dividedPowers) ×
-          (W →₀ setIndexedDividedPowerPolynomialAlgebra B W)),
+          (W →₀ Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)),
       (∀ b : B, F (dividedPowerDifferential (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b)) =
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (algebraMap (B : Type uB) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b)) =
         (1 ⊗ₜ[B] dividedPowerDifferential (A := A) B.dividedPowers b, 0)) ∧
       (∀ w : W, F (dividedPowerDifferential (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (dividedPowerPolynomialVariable (B : Type uB) w)) = (0, Finsupp.single w 1)) := by
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) = (0, Finsupp.single w 1)) := by
   classical
-  set P := setIndexedDividedPowerPolynomialAlgebra B W with hPdef
-  set dP := setIndexedDividedPowerPolynomialDividedPowers B W with hdPdef
+  set P := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W with hPdef
+  set dP := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W with hdPdef
   set OmB := dividedPowerDifferentials (A := A) B.dividedPowers with hOmB
   set M := ((P ⊗[B] OmB) × (W →₀ P)) with hM
   have htmul : ∀ (x : B) (om : OmB),
@@ -567,21 +568,21 @@ variable {A : Type uA} [CommRing A] (B : DividedPowerRing.{uB}) [Algebra A B] (W
 differentials of coefficients and of variables. -/
 public theorem exists_dividedPowerPolynomialDifferentialsEquiv :
     Nonempty { e : dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) ≃ₗ[
-        setIndexedDividedPowerPolynomialAlgebra B W]
-        ((setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) ≃ₗ[
+        Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+        ((Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
             dividedPowerDifferentials (A := A) B.dividedPowers) ×
-          (W →₀ setIndexedDividedPowerPolynomialAlgebra B W)) //
+          (W →₀ Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) //
       (∀ b : B, e (dividedPowerDifferential (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b)) =
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (algebraMap (B : Type uB) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b)) =
         (1 ⊗ₜ[B] dividedPowerDifferential (A := A) B.dividedPowers b, 0)) ∧
       (∀ w : W, e (dividedPowerDifferential (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (dividedPowerPolynomialVariable (B : Type uB) w)) = (0, Finsupp.single w 1)) } := by
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) = (0, Finsupp.single w 1)) } := by
   classical
-  set P := setIndexedDividedPowerPolynomialAlgebra B W with hPdef
-  set dP := setIndexedDividedPowerPolynomialDividedPowers B W with hdPdef
+  set P := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W with hPdef
+  set dP := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W with hdPdef
   set OmB := dividedPowerDifferentials (A := A) B.dividedPowers with hOmB
   set OmP := dividedPowerDifferentials (A := A) dP with hOmP
   let F := Classical.choose (exists_dividedPowerPolynomialForwardMap (A := A) B W)
@@ -594,18 +595,18 @@ public theorem exists_dividedPowerPolynomialDifferentialsEquiv :
     change dividedPowerPolynomialTensorLift (A := A) B W
         (1 ⊗ₜ[B] dividedPowerDifferential (A := A) B.dividedPowers b) +
       Finsupp.linearCombination P (fun w : W => dividedPowerDifferential (A := A) dP
-        (dividedPowerPolynomialVariable (B : Type uB) w)) 0 = _
+        (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) 0 = _
     rw [map_zero, add_zero, dividedPowerPolynomialTensorLift_tmul,
       dividedPowerPolynomialCoefficientLift_apply, one_smul]
   have hGv : ∀ w : W, G ((0 : P ⊗[B] OmB), Finsupp.single w (1 : P)) =
-      dividedPowerDifferential (A := A) dP (dividedPowerPolynomialVariable (B : Type uB) w) := by
+      dividedPowerDifferential (A := A) dP (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w) := by
     intro w
     change dividedPowerPolynomialTensorLift (A := A) B W 0 +
       Finsupp.linearCombination P (fun w : W => dividedPowerDifferential (A := A) dP
-        (dividedPowerPolynomialVariable (B : Type uB) w)) (Finsupp.single w 1) = _
+        (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) (Finsupp.single w 1) = _
     rw [map_zero, zero_add, Finsupp.linearCombination_single, one_smul]
   -- `G ∘ F` is the identity
-  have hdPdpow : ∀ (k : ℕ), ∀ x ∈ dividedPowerPolynomialIdeal B.ideal W,
+  have hdPdpow : ∀ (k : ℕ), ∀ x ∈ Stacks.DividedPowers.dividedPowerPolynomialIdeal B.ideal W,
       dividedPowerDifferential (A := A) dP (dP.dpow (k + 1) x) =
         dP.dpow k x • dividedPowerDifferential (A := A) dP x := by
     intro k x hx
@@ -636,9 +637,9 @@ public theorem exists_dividedPowerPolynomialDifferentialsEquiv :
         rfl)
       (fun w => by
         change L (dividedPowerDifferential (A := A) dP
-          (dividedPowerPolynomialVariable (B : Type uB) w)) = _
+          (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) = _
         change G (F (dividedPowerDifferential (A := A) dP
-          (dividedPowerPolynomialVariable (B : Type uB) w))) = _
+          (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w))) = _
         rw [hFv w, hGv w]
         rfl)
     exact fun q => hE q
@@ -681,18 +682,18 @@ public theorem exists_dividedPowerPolynomialDifferentialsEquiv :
         exact Prod.ext rfl (add_zero _)
   have hFfinsupp : ∀ y : W →₀ P, F (Finsupp.linearCombination P
       (fun w : W => dividedPowerDifferential (A := A) dP
-        (dividedPowerPolynomialVariable (B : Type uB) w)) y) = (0, y) := by
+        (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) y) = (0, y) := by
     intro y
     have h : F.comp (Finsupp.linearCombination P
         (fun w : W => dividedPowerDifferential (A := A) dP
-          (dividedPowerPolynomialVariable (B : Type uB) w))) =
+          (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w))) =
         { toFun := fun y : W →₀ P => ((0 : P ⊗[B] OmB), y)
           map_add' := fun x y => Prod.ext (add_zero _).symm rfl
           map_smul' := fun p x => Prod.ext (smul_zero p).symm rfl } := by
       refine Finsupp.lhom_ext' fun w => LinearMap.ext fun p => ?_
       change F (Finsupp.linearCombination P
         (fun w : W => dividedPowerDifferential (A := A) dP
-          (dividedPowerPolynomialVariable (B : Type uB) w)) (Finsupp.single w p)) = _
+          (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) (Finsupp.single w p)) = _
       rw [Finsupp.linearCombination_single, map_smul, hFv w]
       refine Prod.ext ?_ ?_
       · exact smul_zero p
@@ -703,7 +704,7 @@ public theorem exists_dividedPowerPolynomialDifferentialsEquiv :
     refine LinearMap.ext fun x => ?_
     change F (dividedPowerPolynomialTensorLift (A := A) B W x.1 +
       Finsupp.linearCombination P (fun w : W => dividedPowerDifferential (A := A) dP
-        (dividedPowerPolynomialVariable (B : Type uB) w)) x.2) = x
+        (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) x.2) = x
     rw [map_add, hFtensor, hFfinsupp]
     refine Prod.ext ?_ ?_
     · change x.1 + 0 = x.1
@@ -721,18 +722,18 @@ values on the differentials of coefficients and of variables. -/
 public noncomputable def dividedPowerDifferentialsDividedPowerPolynomialEquiv
     {A : Type uA} [CommRing A] (B : DividedPowerRing.{uB}) [Algebra A B] (W : Type uW) :
     { e : dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) ≃ₗ[
-        setIndexedDividedPowerPolynomialAlgebra B W]
-        ((setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) ≃ₗ[
+        Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+        ((Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
             dividedPowerDifferentials (A := A) B.dividedPowers) ×
-          (W →₀ setIndexedDividedPowerPolynomialAlgebra B W)) //
+          (W →₀ Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) //
       (∀ b : B, e (dividedPowerDifferential (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b)) =
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (algebraMap (B : Type uB) (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b)) =
         (1 ⊗ₜ[B] dividedPowerDifferential (A := A) B.dividedPowers b, 0)) ∧
       (∀ w : W, e (dividedPowerDifferential (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (dividedPowerPolynomialVariable (B : Type uB) w)) = (0, Finsupp.single w 1)) } :=
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (Stacks.DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w)) = (0, Finsupp.single w 1)) } :=
   Classical.choice (exists_dividedPowerPolynomialDifferentialsEquiv B W)
 
 end Decomposition
@@ -742,3 +743,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

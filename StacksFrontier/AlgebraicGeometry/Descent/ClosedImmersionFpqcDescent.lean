@@ -54,13 +54,15 @@ relative to an arbitrary fpqc covering, so it is stated here instead.
 * [Stacks Project, Tag 03I0](https://stacks.math.columbia.edu/tag/03I0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentData
 
@@ -75,10 +77,10 @@ covering, Stacks 0245, at a smaller class of morphisms. -/
   sga "3 IV 4.7" "partial",
   sga "3 IV 6.4.1" "partial",
   sga "3 VIII 6.4" "Object effectivity"]
-theorem isFamilyEffective_of_isClosedImmersion {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S) (D : DescentData f)
-    (hD : ∀ i, IsClosedImmersion (D.obj i).hom) :
+theorem isFamilyEffective_of_isClosedImmersion {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (D : DescentData f)
+    (hD : ∀ i, AlgebraicGeometry.IsClosedImmersion (D.obj i).hom) :
     D.IsFamilyEffective :=
   isFamilyEffective_of_isAffineHom_of_anyIndex f hf D fun i ↦ have := hD i; inferInstance
 
@@ -87,3 +89,4 @@ end DescentData
 end AlgebraicGeometry
 
 end
+end Stacks

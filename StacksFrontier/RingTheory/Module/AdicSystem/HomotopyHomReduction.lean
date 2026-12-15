@@ -33,7 +33,7 @@ condition.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite CochainComplex
-  CochainComplex.HomComplex CochainComplex.KFlatBifunctor
+  CochainComplex.HomComplex _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe u
 
@@ -42,7 +42,7 @@ namespace CategoryTheory.Functor
 /-- **The Mittag-Leffler condition passes along natural bijections.** If `F` and `G` are
 inverse systems of sets, possibly in different universes, and `e` is a family of bijections
 `F j ≃ G j` compatible with the transition maps, then `F` is Mittag-Leffler when `G` is. -/
-theorem IsMittagLeffler.of_equiv {J : Type*} [Category J] {F : J ⥤ Type*} {G : J ⥤ Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.IsMittagLeffler.of_equiv {J : Type*} [Category J] {F : J ⥤ Type*} {G : J ⥤ Type*}
     (e : ∀ j, F.obj j ≃ G.obj j)
     (he : ∀ ⦃i j : J⦄ (f : i ⟶ j) (x : F.obj i), e j (F.map f x) = G.map f (e i x))
     (hG : G.IsMittagLeffler) : F.IsMittagLeffler := by
@@ -98,8 +98,8 @@ variable (M : CochainComplex (ModuleCat.{u} A) ℤ) (a b : ℤ) [M.IsStrictlyGE 
 /-- The comparison `E(Hom^•(M, M) ⊗ L) ≅ Hom^•(M, E(M ⊗ L))` of Hom complexes with the linear
 functor `E(- ⊗ L)`, an isomorphism since `M` is bounded with finite projective terms. -/
 def comparisonIso (L : ModuleCat.{u} A) :
-    ((tensorRight L ⋙ E).mapHomologicalComplex _).obj (HomComplexR A M M) ≅
-      HomComplexR A M (((tensorRight L ⋙ E).mapHomologicalComplex _).obj M) :=
+    ((tensorRight L ⋙ E).mapHomologicalComplex _).obj (Stacks.CochainComplex.HomComplexR A M M) ≅
+      Stacks.CochainComplex.HomComplexR A M (((tensorRight L ⋙ E).mapHomologicalComplex _).obj M) :=
   letI := Stacks.HomComplex.LinearFunctor.isIso_comparison M (tensorRight L ⋙ E) a b hM
   asIso (Stacks.HomComplex.LinearFunctor.comparison M M (tensorRight L ⋙ E))
 
@@ -138,17 +138,17 @@ bounded with finite projective terms and `E` exact and `A`-linear: the compariso
 complexes with the linear functor `E(- ⊗ L)`, followed by the commutation of cohomology with the
 exact functor `E`. -/
 def homologyHomComplexIso (L : ModuleCat.{u} A) :
-    (HomComplexR A M (((tensorRight L ⋙ E).mapHomologicalComplex _).obj M)).homology 0 ≅
-      E.obj ((((tensorRight L).mapHomologicalComplex _).obj (HomComplexR A M M)).homology 0) :=
+    (Stacks.CochainComplex.HomComplexR A M (((tensorRight L ⋙ E).mapHomologicalComplex _).obj M)).homology 0 ≅
+      E.obj ((((tensorRight L).mapHomologicalComplex _).obj (Stacks.CochainComplex.HomComplexR A M M)).homology 0) :=
   HomologicalComplex.homologyMapIso (comparisonIso M a b hM E L).symm 0 ≪≫
-    mapHomologyIsoComp E (tensorRight L) (HomComplexR A M M)
+    mapHomologyIsoComp E (tensorRight L) (Stacks.CochainComplex.HomComplexR A M M)
 
 /-- The forward map of `homologyHomComplexIso`, as the map on degree-zero cohomology induced by
 the inverse of `comparisonIso` followed by `mapHomologyIsoComp`. -/
 lemma homologyHomComplexIso_hom (L : ModuleCat.{u} A) :
     (homologyHomComplexIso M a b hM E L).hom =
       HomologicalComplex.homologyMap (comparisonIso M a b hM E L).inv 0 ≫
-        (mapHomologyIsoComp E (tensorRight L) (HomComplexR A M M)).hom :=
+        (mapHomologyIsoComp E (tensorRight L) (Stacks.CochainComplex.HomComplexR A M M)).hom :=
   rfl
 
 /-- **Naturality of `homologyHomComplexIso` in the module `L`.** -/
@@ -158,7 +158,7 @@ theorem homologyHomComplexIso_hom_naturality {L L' : ModuleCat.{u} A} (g : L ⟶
         (homologyHomComplexIso M a b hM E L').hom =
       (homologyHomComplexIso M a b hM E L).hom ≫
         E.map (HomologicalComplex.homologyMap ((NatTrans.mapHomologicalComplex
-          ((curriedTensor (ModuleCat.{u} A)).flip.map g) _).app (HomComplexR A M M)) 0) := by
+          ((curriedTensor (ModuleCat.{u} A)).flip.map g) _).app (Stacks.CochainComplex.HomComplexR A M M)) 0) := by
   have hnat := Stacks.HomComplex.LinearFunctor.comparison_natTrans M M _
     (Functor.whiskerRight ((curriedTensor (ModuleCat.{u} A)).flip.map g) E)
   rw [← comparisonIso_hom M a b hM E L, ← comparisonIso_hom M a b hM E L'] at hnat
@@ -167,7 +167,7 @@ theorem homologyHomComplexIso_hom_naturality {L L' : ModuleCat.{u} A} (g : L ⟶
         (comparisonIso M a b hM E L').inv =
       (comparisonIso M a b hM E L).inv ≫ (NatTrans.mapHomologicalComplex
         (Functor.whiskerRight ((curriedTensor (ModuleCat.{u} A)).flip.map g) E) _).app
-          (HomComplexR A M M) := by
+          (Stacks.CochainComplex.HomComplexR A M M) := by
     rw [Iso.eq_inv_comp, ← Category.assoc, ← hnat, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
   rw [homologyHomComplexIso_hom, homologyHomComplexIso_hom,
@@ -179,7 +179,7 @@ def homotopyHomEquiv (L : ModuleCat.{u} A) :
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj M ⟶
         (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           (((tensorRight L ⋙ E).mapHomologicalComplex _).obj M)) ≃
-      E.obj ((((tensorRight L).mapHomologicalComplex _).obj (HomComplexR A M M)).homology 0) :=
+      E.obj ((((tensorRight L).mapHomologicalComplex _).obj (Stacks.CochainComplex.HomComplexR A M M)).homology 0) :=
   (Stacks.HomComplex.homologyZeroHomotopyHomEquiv A M _).symm.toEquiv.trans
     (homologyHomComplexIso M a b hM E L).toLinearEquiv.toEquiv
 
@@ -192,7 +192,7 @@ theorem homotopyHomEquiv_naturality {L L' : ModuleCat.{u} A} (g : L ⟶ L')
         ((NatTrans.mapHomologicalComplex
           (Functor.whiskerRight ((curriedTensor (ModuleCat.{u} A)).flip.map g) E) _).app M)) =
       (E.map (HomologicalComplex.homologyMap ((NatTrans.mapHomologicalComplex
-        ((curriedTensor (ModuleCat.{u} A)).flip.map g) _).app (HomComplexR A M M)) 0)).hom
+        ((curriedTensor (ModuleCat.{u} A)).flip.map g) _).app (Stacks.CochainComplex.HomComplexR A M M)) 0)).hom
           (homotopyHomEquiv M a b hM E L x) := by
   obtain ⟨y, rfl⟩ := (Stacks.HomComplex.homologyZeroHomotopyHomEquiv A M _).surjective x
   rw [← Stacks.HomComplex.homologyZeroHomotopyHomEquiv_naturality]
@@ -203,7 +203,7 @@ theorem homotopyHomEquiv_naturality {L L' : ModuleCat.{u} A} (g : L ⟶ L')
             (Functor.whiskerRight ((curriedTensor (ModuleCat.{u} A)).flip.map g) E) _).app M))
               0).hom y))) =
     (E.map (HomologicalComplex.homologyMap ((NatTrans.mapHomologicalComplex
-        ((curriedTensor (ModuleCat.{u} A)).flip.map g) _).app (HomComplexR A M M)) 0)).hom
+        ((curriedTensor (ModuleCat.{u} A)).flip.map g) _).app (Stacks.CochainComplex.HomComplexR A M M)) 0)).hom
       ((homologyHomComplexIso M a b hM E L).hom.hom
         ((Stacks.HomComplex.homologyZeroHomotopyHomEquiv A M _).symm
           ((Stacks.HomComplex.homologyZeroHomotopyHomEquiv A M _) y)))
@@ -223,15 +223,15 @@ theorem isMittagLeffler_coyoneda_adicQuotient_rowFunctor [IsNoetherianRing A] (�
           E.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙
               coyoneda.obj (op ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj M))) := by
-  have hP : ∀ n, Module.Finite A ((HomComplexR A M M).X n) := fun n =>
+  have hP : ∀ n, Module.Finite A ((Stacks.CochainComplex.HomComplexR A M M).X n) := fun n =>
     finite_cochain M M a b (fun p => (hM p).1) (fun p => (hM p).1) n
   have h0 :=
     Stacks.PseudoCoherent.AdicCompletion.isMittagLefflerCategorical_adicQuotient_rowFunctor_homology
-      𝔞 (HomComplexR A M M) hP 0
+      𝔞 (Stacks.CochainComplex.HomComplexR A M M) hP 0
   have h1 := isMittagLeffler_forget_of_isMittagLefflerCategorical _ (h0.map _ E)
-  exact Functor.IsMittagLeffler.of_equiv
+  exact CategoryTheory.Functor.IsMittagLeffler.of_equiv
     (G := ((AlgebraicGeometry.ProEtale.adicQuotientModuleSystem A 𝔞 (ModuleCat.of A A) ⋙
-      rowFunctor (curriedTensor (ModuleCat.{u} A)) (HomComplexR A M M) ⋙
+      rowFunctor (curriedTensor (ModuleCat.{u} A)) (Stacks.CochainComplex.HomComplexR A M M) ⋙
         HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) 0) ⋙ E) ⋙
           forget (ModuleCat.{u} A))
     (fun j => homotopyHomEquiv M a b hM E

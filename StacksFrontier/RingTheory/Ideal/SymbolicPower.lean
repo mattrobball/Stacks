@@ -38,7 +38,9 @@ the `p`-saturation of `p ^ n`; the ordinary power is contained in the symbolic o
 * [Stacks 0313](https://stacks.math.columbia.edu/tag/0313), Definition 10.64.1.
 -/
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 @[expose] public section
 
@@ -62,7 +64,7 @@ extension of the `n`th symbolic power of `p` is the `n`th symbolic power of `q`.
 
 @[expose] public section
 
-open Ideal
+open Ideal _root_.Ideal
 
 /-- The `n`th symbolic power `Ideal.symbolicPower p n` of a prime ideal `p` of a commutative
 ring. -/
@@ -699,3 +701,5 @@ theorem symbolicPower_map_of_flat {R S : Type*} [CommRing R] [CommRing S] (φ : 
     (hφ : φ.Flat) (p : Ideal R) [p.IsPrime] (hq : (p.map φ).IsPrime) (n : ℕ) :
     (symbolicPower' p n).map φ = symbolicPower' (p.map φ) n :=
   le_antisymm (symbolicPower_map_le_of_flat φ hφ p hq n) (le_symbolicPower_map_of_flat φ hφ p hq n)
+end
+end Stacks

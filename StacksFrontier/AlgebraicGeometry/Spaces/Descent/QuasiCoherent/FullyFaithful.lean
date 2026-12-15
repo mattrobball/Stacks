@@ -67,15 +67,17 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {A C D : AlgebraicSpaces B S hS}
 
 /-! ### Isomorphisms of modules read on sections -/
@@ -653,3 +655,4 @@ theorem eqToHom_val_map_eqToHom {V₁ V₂ : SmallEtale B S hS X.obj} (e : V₁ 
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

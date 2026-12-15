@@ -25,17 +25,19 @@ together with the constant sections of the affine line and the zero loci of the 
 * `AlgebraicGeometry.TwistedAffineLine.exists_generic_fibre`: every fibre has a generic point.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedAffineLine
+open scoped _root_.AlgebraicGeometry
 
 open _root_.AlgebraicGeometry.AffineSpace
 
-variable {V : Scheme.{u}}
+variable {V : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Constant sections -/
 
@@ -58,7 +60,7 @@ theorem constSection_appTop_coord (c : Γ(V, ⊤)) (i : Idx.{u}) :
 @[simp]
 theorem constSection_apply_over (c : Γ(V, ⊤)) (v : V) :
     (𝔸(Idx; V) ↘ V) (constSection c v) = v := by
-  rw [← Scheme.Hom.comp_apply, constSection_over]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, constSection_over]
   rfl
 
 /-- The constant section at a point lies in the nonvanishing locus of the coordinate exactly when
@@ -67,20 +69,20 @@ theorem constSection_mem_basicOpen_iff (c : Γ(V, ⊤)) (v : V) (a : Γ(𝔸(Idx
     (b : Γ(V, ⊤)) (ha : (constSection c).appTop a = b) :
     constSection c v ∈ (𝔸(Idx; V)).basicOpen a ↔ v ∈ V.basicOpen b := by
   change v ∈ constSection c ⁻¹ᵁ (𝔸(Idx; V)).basicOpen a ↔ _
-  rw [Scheme.preimage_basicOpen_top, ha]
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, ha]
 
 /-- The zero section lies in the vanishing locus of the coordinate. -/
 theorem constSection_zero_notMem_basicOpen_coord (v : V) :
     constSection 0 v ∉ (𝔸(Idx; V)).basicOpen (coord V c₀) := by
   rw [constSection_mem_basicOpen_iff 0 v _ 0 (constSection_appTop_coord 0 c₀),
-    Scheme.basicOpen_zero]
+    AlgebraicGeometry.Scheme.basicOpen_zero]
   exact fun h ↦ h
 
 /-- The one section lies in the nonvanishing locus of the coordinate. -/
 theorem constSection_one_mem_basicOpen_coord (v : V) :
     constSection 1 v ∈ (𝔸(Idx; V)).basicOpen (coord V c₀) := by
   rw [constSection_mem_basicOpen_iff 1 v _ 1 (constSection_appTop_coord 1 c₀),
-    Scheme.basicOpen_one]
+    AlgebraicGeometry.Scheme.basicOpen_one]
   trivial
 
 /-- The zero and one sections take distinct values at every point. -/
@@ -88,13 +90,13 @@ theorem constSection_zero_ne_one (v : V) : constSection 0 v ≠ constSection 1 v
   constSection_zero_notMem_basicOpen_coord v (h ▸ constSection_one_mem_basicOpen_coord v)
 
 /-- The constant sections are natural along a morphism of bases. -/
-theorem constSection_comp_map {W : Scheme.{u}} (f : V ⟶ W) (c : Γ(W, ⊤)) :
-    constSection (f.appTop c) ≫ AffineSpace.map Idx f = f ≫ constSection c := by
+theorem constSection_comp_map {W : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ W) (c : Γ(W, ⊤)) :
+    constSection (f.appTop c) ≫ AlgebraicGeometry.AffineSpace.map Idx f = f ≫ constSection c := by
   ext1
   · simp
   · rename_i i
-    rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AffineSpace.map_appTop_coord,
-      constSection_appTop_coord, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, map_appTop_coord,
+      constSection_appTop_coord, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
       constSection_appTop_coord]
 
 /-! ### The affine line over a field -/
@@ -122,7 +124,7 @@ theorem ringKrullDim_mvPolynomial_idx (K : Type u) [CommRing K] (hK : IsField K)
 /-- **On the affine line over a field**, a point with a proper specialization specializes to every
 point. -/
 theorem specializes_of_specializes_of_ne_field {K : CommRingCat.{u}} (hK : IsField K)
-    {p q : 𝔸(Idx; Spec K)} (hpq : p ⤳ q) (hne : p ≠ q) (r : 𝔸(Idx; Spec K)) : p ⤳ r := by
+    {p q : 𝔸(Idx; AlgebraicGeometry.Spec K)} (hpq : p ⤳ q) (hne : p ≠ q) (r : 𝔸(Idx; AlgebraicGeometry.Spec K)) : p ⤳ r := by
   set e := SpecIso Idx K
   have hdim : ringKrullDim (CommRingCat.of (MvPolynomial Idx.{u} K)) = 1 :=
     ringKrullDim_mvPolynomial_idx K hK
@@ -146,36 +148,36 @@ theorem specializes_of_specializes_of_ne_field {K : CommRingCat.{u}} (hK : IsFie
     rw [show (e.hom p).asIdeal = ⊥ from hbot]
     exact bot_le
   have := h3.map e.inv.continuous
-  rwa [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, e.hom_inv_id] at this
+  rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id] at this
 
 /-! ### Fibres of the affine line over a scheme -/
 
 /-- The affine line over the residue field of a point maps onto the fibre of the affine line over
 that point, as a preimmersion. -/
 theorem isPreimmersion_map_fromSpecResidueField (v : V) :
-    IsPreimmersion (AffineSpace.map Idx (V.fromSpecResidueField v)) :=
-  MorphismProperty.of_isPullback (AffineSpace.isPullback_map _).flip inferInstance
+    AlgebraicGeometry.IsPreimmersion (AlgebraicGeometry.AffineSpace.map Idx (V.fromSpecResidueField v)) :=
+  MorphismProperty.of_isPullback (isPullback_map _).flip inferInstance
 
 /-- The range of the affine line over a morphism is the preimage of the range of the morphism. -/
-private theorem range_map_aux {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Set.range (AffineSpace.map Idx f) = (𝔸(Idx; Y) ↘ Y) ⁻¹' Set.range f := by
-  have h := AffineSpace.isPullback_map (n := Idx.{u}) f
+private theorem range_map_aux {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    Set.range (AlgebraicGeometry.AffineSpace.map Idx f) = (𝔸(Idx; Y) ↘ Y) ⁻¹' Set.range f := by
+  have h := isPullback_map (n := Idx.{u}) f
   have hsurj : Function.Surjective h.isoPullback.hom := h.isoPullback.hom.homeomorph.surjective
-  rw [← h.isoPullback_hom_fst, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-    hsurj.range_eq, Set.image_univ, Scheme.Pullback.range_fst]
+  rw [← h.isoPullback_hom_fst, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+    hsurj.range_eq, Set.image_univ, AlgebraicGeometry.Scheme.Pullback.range_fst]
 
 /-- The affine line over the residue field of `v` has image the fibre of `𝔸¹_V ⟶ V` over `v`. -/
 theorem range_map_fromSpecResidueField (v : V) :
-    Set.range (AffineSpace.map Idx (V.fromSpecResidueField v)) = (𝔸(Idx; V) ↘ V) ⁻¹' {v} := by
-  rw [range_map_aux, Scheme.range_fromSpecResidueField]
+    Set.range (AlgebraicGeometry.AffineSpace.map Idx (V.fromSpecResidueField v)) = (𝔸(Idx; V) ↘ V) ⁻¹' {v} := by
+  rw [range_map_aux, AlgebraicGeometry.Scheme.range_fromSpecResidueField]
 
 /-- Every point of the fibre of `𝔸¹_V ⟶ V` over `v` comes from a point of the affine line over the
 residue field of `v`. -/
 theorem exists_map_fromSpecResidueField_eq {v : V} {p : 𝔸(Idx; V)}
     (hp : (𝔸(Idx; V) ↘ V) p = v) :
-    ∃ p' : 𝔸(Idx; Spec (V.residueField v)),
-      AffineSpace.map Idx (V.fromSpecResidueField v) p' = p := by
-  have : p ∈ Set.range (AffineSpace.map Idx (V.fromSpecResidueField v)) := by
+    ∃ p' : 𝔸(Idx; AlgebraicGeometry.Spec (V.residueField v)),
+      AlgebraicGeometry.AffineSpace.map Idx (V.fromSpecResidueField v) p' = p := by
+  have : p ∈ Set.range (AlgebraicGeometry.AffineSpace.map Idx (V.fromSpecResidueField v)) := by
     rw [range_map_fromSpecResidueField]
     exact hp
   exact this
@@ -189,7 +191,7 @@ theorem specializes_of_specializes_of_ne {p q : 𝔸(Idx; V)} (hpq : p ⤳ q) (h
   obtain ⟨v, hv⟩ : ∃ v, (𝔸(Idx; V) ↘ V) p = v := ⟨_, rfl⟩
   rw [hv] at hfib hr
   have := isPreimmersion_map_fromSpecResidueField v
-  set m := AffineSpace.map Idx (V.fromSpecResidueField v)
+  set m := AlgebraicGeometry.AffineSpace.map Idx (V.fromSpecResidueField v)
   obtain ⟨p', rfl⟩ := exists_map_fromSpecResidueField_eq (v := v) (p := p) hv
   obtain ⟨q', rfl⟩ := exists_map_fromSpecResidueField_eq (v := v) hfib
   obtain ⟨r', rfl⟩ := exists_map_fromSpecResidueField_eq (v := v) hr
@@ -203,14 +205,14 @@ theorem specializes_of_specializes_of_ne {p q : 𝔸(Idx; V)} (hpq : p ⤳ q) (h
 theorem exists_generic_fibre (v : V) :
     ∃ g : 𝔸(Idx; V), (𝔸(Idx; V) ↘ V) g = v ∧
       ∀ r : 𝔸(Idx; V), (𝔸(Idx; V) ↘ V) r = v → g ⤳ r := by
-  set m := AffineSpace.map Idx (V.fromSpecResidueField v)
-  set g' := genericPoint 𝔸(Idx; Spec (V.residueField v))
+  set m := AlgebraicGeometry.AffineSpace.map Idx (V.fromSpecResidueField v)
+  set g' := genericPoint 𝔸(Idx; AlgebraicGeometry.Spec (V.residueField v))
   have hg' : (𝔸(Idx; V) ↘ V) (m g') = v := by
     rw [← Set.mem_singleton_iff, ← Set.mem_preimage, ← range_map_fromSpecResidueField]
     exact ⟨g', rfl⟩
   refine ⟨m g', hg', fun r hr ↦ ?_⟩
   obtain ⟨r', rfl⟩ := exists_map_fromSpecResidueField_eq (v := v) hr
-  exact ((genericPoint_spec 𝔸(Idx; Spec (V.residueField v))).specializes
+  exact ((genericPoint_spec 𝔸(Idx; AlgebraicGeometry.Spec (V.residueField v))).specializes
     (Set.mem_univ r')).map m.continuous
 
 /-- A point of a fibre which specializes to two distinct points of that fibre specializes to
@@ -232,34 +234,34 @@ theorem eq_of_fibre_generic {g g' : 𝔸(Idx; V)}
   ((hg g' hfib).antisymm (hg' g rfl)).eq
 
 /-- The range of the affine line over a morphism is the preimage of the range of the morphism. -/
-theorem range_map {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Set.range (AffineSpace.map Idx f) = (𝔸(Idx; Y) ↘ Y) ⁻¹' Set.range f :=
+theorem range_map {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    Set.range (AlgebraicGeometry.AffineSpace.map Idx f) = (𝔸(Idx; Y) ↘ Y) ⁻¹' Set.range f :=
   range_map_aux f
 
 /-! ### Points of the twisted relation, at the level of schemes -/
 
 section TwistedPoints
 
-variable {E : Scheme.{u}} (s t : E ⟶ V) (e : Γ(E, ⊤))
+variable {E : AlgebraicGeometry.Scheme.{u}} (s t : E ⟶ V) (e : Γ(E, ⊤))
 
 /-- The affine line over `s` pulls the coordinate back to the coordinate. -/
 theorem map_mem_basicOpen_coord_iff (r : 𝔸(Idx; E)) :
-    AffineSpace.map Idx s r ∈ (𝔸(Idx; V)).basicOpen (coord V c₀) ↔
+    AlgebraicGeometry.AffineSpace.map Idx s r ∈ (𝔸(Idx; V)).basicOpen (coord V c₀) ↔
       r ∈ (𝔸(Idx; E)).basicOpen (coord E c₀) := by
-  change r ∈ AffineSpace.map Idx s ⁻¹ᵁ (𝔸(Idx; V)).basicOpen (coord V c₀) ↔ _
-  rw [Scheme.preimage_basicOpen_top, AffineSpace.map_appTop_coord]
+  change r ∈ AlgebraicGeometry.AffineSpace.map Idx s ⁻¹ᵁ (𝔸(Idx; V)).basicOpen (coord V c₀) ↔ _
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, map_appTop_coord]
 
 /-- The twisted target projection pulls the coordinate back to `c + e (1 - 2c)`. -/
 theorem twist_map_appTop_coord :
-    (twist e ≫ AffineSpace.map Idx t).appTop (coord V c₀) =
+    (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx t).appTop (coord V c₀) =
       coord E c₀ + (𝔸(Idx; E) ↘ E).appTop e * (1 - 2 * coord E c₀) := by
-  rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AffineSpace.map_appTop_coord,
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, map_appTop_coord,
     twist_appTop_coord]
 
 /-- The constant section followed by the twisted target projection is the section over `t` with
 coordinate `c + e (1 - 2c)`. -/
 theorem constSection_twist_map (c : Γ(E, ⊤)) :
-    constSection c ≫ twist e ≫ AffineSpace.map Idx t =
+    constSection c ≫ twist e ≫ AlgebraicGeometry.AffineSpace.map Idx t =
       homOfVector t fun _ ↦ c + e * (1 - 2 * c) := by
   rw [← Category.assoc, constSection, homOfVector_comp_twist, homOfVector_comp_map]
   simp
@@ -268,20 +270,20 @@ end TwistedPoints
 
 /-- A point lies in the nonvanishing locus of a global section exactly when the pullback of that
 section along a morphism is a unit in the stalk at the point. -/
-private theorem map_mem_basicOpen_iff_isUnit_germ {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Γ(Y, ⊤))
+private theorem map_mem_basicOpen_iff_isUnit_germ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Γ(Y, ⊤))
     (r : X) : f r ∈ Y.basicOpen g ↔ IsUnit (X.presheaf.germ ⊤ r trivial (f.appTop g)) := by
-  rw [← Scheme.mem_basicOpen_top, ← Scheme.preimage_basicOpen_top]
+  rw [← AlgebraicGeometry.Scheme.mem_basicOpen_top, ← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   rfl
 
 /-- A point of `𝔸¹_E` lies in the nonvanishing locus of `e` exactly when its image in `E` does. -/
-private theorem mem_basicOpen_appTop_iff {E : Scheme.{u}} (e : Γ(E, ⊤)) (r : 𝔸(Idx; E)) :
+private theorem mem_basicOpen_appTop_iff {E : AlgebraicGeometry.Scheme.{u}} (e : Γ(E, ⊤)) (r : 𝔸(Idx; E)) :
     r ∈ (𝔸(Idx; E)).basicOpen ((𝔸(Idx; E) ↘ E).appTop e) ↔ (𝔸(Idx; E) ↘ E) r ∈ E.basicOpen e := by
-  rw [← Scheme.preimage_basicOpen_top]
+  rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   rfl
 
 section TwistedZeroLocus
 
-variable {E : Scheme.{u}} (t : E ⟶ V) {e : Γ(E, ⊤)} (he : IsIdempotentElem e)
+variable {E : AlgebraicGeometry.Scheme.{u}} (t : E ⟶ V) {e : Γ(E, ⊤)} (he : IsIdempotentElem e)
 include he
 
 /-- **The twisted target projection on the zero locus of the coordinate, away from the twisting
@@ -290,13 +292,13 @@ vanishes is carried to the zero locus of the coordinate of `𝔸¹_V`. -/
 theorem twist_map_notMem_basicOpen_coord {r : 𝔸(Idx; E)}
     (hr : r ∉ (𝔸(Idx; E)).basicOpen (coord E c₀))
     (he₀ : (𝔸(Idx; E) ↘ E) r ∉ E.basicOpen e) :
-    (twist e ≫ AffineSpace.map Idx t) r ∉ (𝔸(Idx; V)).basicOpen (coord V c₀) := by
+    (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx t) r ∉ (𝔸(Idx; V)).basicOpen (coord V c₀) := by
   have he' : IsIdempotentElem ((𝔸(Idx; E) ↘ E).appTop e) := he.map _
   rw [← mem_basicOpen_appTop_iff] at he₀
   intro h
   rw [map_mem_basicOpen_iff_isUnit_germ, twist_map_appTop_coord, map_add, map_mul,
     Scheme.germ_eq_zero_of_isIdempotentElem_of_notMem he' r he₀, zero_mul, add_zero,
-    ← Scheme.mem_basicOpen_top] at h
+    ← AlgebraicGeometry.Scheme.mem_basicOpen_top] at h
   exact hr h
 
 /-- **The twisted target projection on the zero locus of the coordinate, where the twisting
@@ -305,7 +307,7 @@ where `e` is one is carried to the zero locus of `coord - 1` on `𝔸¹_V`. -/
 theorem twist_map_notMem_basicOpen_coord_sub_one {r : 𝔸(Idx; E)}
     (hr : r ∉ (𝔸(Idx; E)).basicOpen (coord E c₀))
     (he₁ : (𝔸(Idx; E) ↘ E) r ∈ E.basicOpen e) :
-    (twist e ≫ AffineSpace.map Idx t) r ∉ (𝔸(Idx; V)).basicOpen (coord V c₀ - 1) := by
+    (twist e ≫ AlgebraicGeometry.AffineSpace.map Idx t) r ∉ (𝔸(Idx; V)).basicOpen (coord V c₀ - 1) := by
   have he' : IsIdempotentElem ((𝔸(Idx; E) ↘ E).appTop e) := he.map _
   rw [← mem_basicOpen_appTop_iff] at he₁
   intro h
@@ -313,7 +315,7 @@ theorem twist_map_notMem_basicOpen_coord_sub_one {r : 𝔸(Idx; E)}
     map_add, map_mul, map_sub, map_mul, map_one, map_ofNat,
     (Scheme.germ_eq_one_iff_mem_basicOpen_of_isIdempotentElem he' r).2 he₁,
     show ∀ x : ((𝔸(Idx; E)).presheaf.stalk r), x + 1 * (1 - 2 * x) - 1 = -x from fun x ↦ by ring,
-    IsUnit.neg_iff, ← Scheme.mem_basicOpen_top] at h
+    IsUnit.neg_iff, ← AlgebraicGeometry.Scheme.mem_basicOpen_top] at h
   exact hr h
 
 end TwistedZeroLocus
@@ -323,9 +325,10 @@ theorem constSection_zero_mem_basicOpen_coord_sub_one (v : V) :
     constSection 0 v ∈ (𝔸(Idx; V)).basicOpen (coord V c₀ - 1) := by
   rw [constSection_mem_basicOpen_iff 0 v (coord V c₀ - 1) (-1) (by
       rw [map_sub, map_one, constSection_appTop_coord]; ring)]
-  rw [Scheme.basicOpen_of_isUnit V (isUnit_one.neg)]
+  rw [AlgebraicGeometry.Scheme.basicOpen_of_isUnit V (isUnit_one.neg)]
   trivial
 
 end AlgebraicGeometry.TwistedAffineLine
 
 end
+end Stacks

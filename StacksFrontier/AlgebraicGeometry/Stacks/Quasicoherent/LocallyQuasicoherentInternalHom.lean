@@ -81,15 +81,17 @@ No sheafification hypothesis on the associated étale site of `𝒳` is needed.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The associated étale site of `𝒳` with its structure sheaf, as a ringed site. -/
 noncomputable abbrev etaleRingedSite : RingedSite.{v, w, u} where
@@ -218,10 +220,10 @@ scheme below `y` is the kernel of a map between finite products of copies of the
 theorem isQuasicoherentOnSite_restrictSheafToSmallEtale_etaleInternalHom (y : 𝒳)
     (F G : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (hG : ((restrictSheafToSmallEtale B E h S hS p hp y).obj G).IsQuasicoherentOnSite)
-    (hy : (F.over y).HasFiniteGlobalPresentation) :
-    ((restrictSheafToSmallEtale B E h S hS p hp y).obj
-      (etaleInternalHom B S hS p hp F G)).IsQuasicoherentOnSite := by
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((restrictSheafToSmallEtale B E h S hS p hp y).obj G)))
+    (hy : (SheafOfModules.HasFiniteGlobalPresentation (F.over y))) :
+    (SheafOfModules.IsQuasicoherentOnSite ((restrictSheafToSmallEtale B E h S hS p hp y).obj
+      (etaleInternalHom B S hS p hp F G))) := by
   classical
   let X := etaleRingedSite B S hS p hp
   let Rs := ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)
@@ -231,7 +233,7 @@ theorem isQuasicoherentOnSite_restrictSheafToSmallEtale_etaleInternalHom (y : �
   have hL : L.FullyFaithful := Stacks.SheafOfModules.moduleULiftFullyFaithful _
   have : PreservesFiniteLimits L := Stacks.SheafOfModules.preservesFiniteLimits_moduleULift
   let IH : SheafOfModules.{max (max v w) w u} (Rs.over y) :=
-    (X.over y).internalHomSheaf (F.over y).uliftForPresentation (L.obj (G.over y))
+    (X.over y).internalHomSheaf (SheafOfModules.uliftForPresentation (F.over y)) (L.obj (G.over y))
   obtain ⟨f', ⟨e'⟩⟩ : ∃ f' : (∏ᶜ fun _ : Fin n => L.obj (G.over y)) ⟶
       ∏ᶜ fun _ : Fin k => L.obj (G.over y), Nonempty (IH ≅ kernel f') :=
     RingedSite.exists_internalHomSheaf_iso_kernel (X.over y) ι hP κ hQ a b hab hb
@@ -271,7 +273,7 @@ theorem isQuasicoherentOnSite_restrictSheafToSmallEtale_etaleInternalHom (y : �
     kernel.mapIso _ _ (ε n).symm (ε k).symm
       (Iso.inv_hom_id_assoc (ε n) (r.map f.val ≫ (ε k).inv)).symm
   let e₅ : kernel (ft.map φ) ≅ ft.obj (kernel φ) := (PreservesKernel.iso ft φ).symm
-  have hT : ∀ m : ℕ, (∏ᶜ fun _ : Fin m => T).IsQuasicoherentOnSite := fun m =>
+  have hT : ∀ m : ℕ, (SheafOfModules.IsQuasicoherentOnSite (∏ᶜ fun _ : Fin m => T)) := fun m =>
     (SheafOfModules.isQuasicoherentOnSite _).prop_limit _ (fun _ => hG)
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((SheafOfModules.fullyFaithfulForget _).preimageIso (e₁ ≪≫ e₂ ≪≫ e₃ ≪≫ e₄ ≪≫ e₅)).symm
@@ -298,19 +300,19 @@ theorem isLocallyQuasicoherent_etaleInternalHom
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
     (_hF : IsLocallyQuasicoherent B E h S hS p hp F.val)
     (hG : IsLocallyQuasicoherent B E h S hS p hp G.val)
-    (hfp : F.IsFinitePresentationOnSite) :
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite F)) :
     IsLocallyQuasicoherent B E h S hS p hp (etaleInternalHom B S hS p hp F G).val := by
   refine (isLocallyQuasicoherent_iff B E h S hS p hp _).2 fun x => ?_
   obtain ⟨I, V, f, hcov, hpres⟩ := hfp.locally_hasFiniteGlobalPresentation x
   obtain ⟨E', hE', hle⟩ := exists_etaleCovering_le_of_mem_associatedTopology B S hS p hp _ hcov
   have hmem : ((E'.map p).map (BigFppfOver.forget B S hS)).presieve₀ ∈
       etalePrecoverage B ((BigFppfOver.forget B S hS).obj (p.obj x)) := ⟨_, rfl, hE'⟩
-  have hetale : ∀ j, Etale (B.inclusion.map (p.map (E'.f j)).left) := fun j =>
+  have hetale : ∀ j, AlgebraicGeometry.Etale (B.inclusion.map (p.map (E'.f j)).left) := fun j =>
     etale_of_mem_etalePrecoverage B _ hmem _ (Presieve.ofArrows.mk j)
   have hsurj := map_mem_schemeEtalePrecoverage_of_mem_etalePrecoverage B _ hmem
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows] at hsurj
-  replace hsurj := (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mp hsurj
-  have hpresE : ∀ j, (F.over (E'.X j)).HasFiniteGlobalPresentation := fun j => by
+  replace hsurj := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).mp hsurj
+  have hpresE : ∀ j, (SheafOfModules.HasFiniteGlobalPresentation (F.over (E'.X j))) := fun j => by
     obtain ⟨W, g, fi, ⟨i⟩, -⟩ := hle _ _ (Presieve.ofArrows.mk j)
     exact Stacks.SheafOfModules.FinitePresentationTransport.hasFiniteGlobalPresentation_overMap
       F g (hpres i)
@@ -320,3 +322,4 @@ theorem isLocallyQuasicoherent_etaleInternalHom
         F G ((isLocallyQuasicoherent_iff B E h S hS p hp G).1 hG _) (hpresE j))
 
 end AlgebraicGeometry.Stack
+end Stacks

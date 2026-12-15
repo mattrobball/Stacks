@@ -37,9 +37,10 @@ an `A`-derivation `θ ∘ d` of `B` (a vector field). Contraction against `θ` i
 * N. Katz, *Nilpotent connections and the monodromy theorem*, Publ. Math. IHÉS 39 (1970), §7.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory KaehlerDifferential exteriorPower
+open _root_.CategoryTheory _root_.KaehlerDifferential _root_.exteriorPower
 
 universe u
 
@@ -51,18 +52,18 @@ variable (A : Type u) {B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 /-- **The Lie derivative** `L_θ = d ι_θ + ι_θ d` on `Ω^i_{B/A}`, with `L_θ = ι_θ d` on
 functions. -/
 def lie : (i : ℕ) → ⋀[B]^i (Ω[B⁄A]) →ₗ[A] ⋀[B]^i (Ω[B⁄A])
-  | 0 => (contraction θ 0).restrictScalars A ∘ₗ deRhamDifferential 0
-  | i + 1 => deRhamDifferential i ∘ₗ (contraction θ i).restrictScalars A +
-      (contraction θ (i + 1)).restrictScalars A ∘ₗ deRhamDifferential (i + 1)
+  | 0 => (exteriorPower.contraction θ 0).restrictScalars A ∘ₗ deRhamDifferential 0
+  | i + 1 => deRhamDifferential i ∘ₗ (exteriorPower.contraction θ i).restrictScalars A +
+      (exteriorPower.contraction θ (i + 1)).restrictScalars A ∘ₗ deRhamDifferential (i + 1)
 
 /-- On functions, `L_θ x = ι_θ dx`. -/
 theorem lie_zero_apply (x : ⋀[B]^0 (Ω[B⁄A])) :
-    lie A θ 0 x = contraction θ 0 (deRhamDifferential (A := A) 0 x) := rfl
+    lie A θ 0 x = exteriorPower.contraction θ 0 (deRhamDifferential (A := A) 0 x) := rfl
 
 /-- In positive degree, `L_θ x = d(ι_θ x) + ι_θ dx`. -/
 theorem lie_succ_apply (i : ℕ) (x : ⋀[B]^(i + 1) (Ω[B⁄A])) :
-    lie A θ (i + 1) x = deRhamDifferential (A := A) i (contraction θ i x) +
-      contraction θ (i + 1) (deRhamDifferential (A := A) (i + 1) x) := rfl
+    lie A θ (i + 1) x = deRhamDifferential (A := A) i (exteriorPower.contraction θ i x) +
+      exteriorPower.contraction θ (i + 1) (deRhamDifferential (A := A) (i + 1) x) := rfl
 
 /-- **`L_θ` commutes with `d`.** -/
 theorem deRhamDifferential_lie (i : ℕ) (x : ⋀[B]^i (Ω[B⁄A])) :
@@ -82,7 +83,7 @@ theorem lie_zero_eq_zero_of_closed (x : ⋀[B]^0 (Ω[B⁄A]))
 /-- On a closed form of positive degree, `L_θ z = d(ι_θ z)`. -/
 theorem lie_succ_eq_of_closed (i : ℕ) (x : ⋀[B]^(i + 1) (Ω[B⁄A]))
     (hx : deRhamDifferential (A := A) (i + 1) x = 0) :
-    lie A θ (i + 1) x = deRhamDifferential (A := A) i (contraction θ i x) := by
+    lie A θ (i + 1) x = deRhamDifferential (A := A) i (exteriorPower.contraction θ i x) := by
   rw [lie_succ_apply, hx, map_zero, add_zero]
 
 /-- The powers of `L_θ` commute with `d`. -/
@@ -106,7 +107,7 @@ theorem deRhamDifferential_lie_pow_eq_zero (i m : ℕ) (x : ⋀[B]^i (Ω[B⁄A])
 theorem lie_pow_eq_deRhamDifferential (i m : ℕ) (x : ⋀[B]^(i + 1) (Ω[B⁄A]))
     (hx : deRhamDifferential (A := A) (i + 1) x = 0) :
     (lie A θ (i + 1) ^ (m + 1)) x =
-      deRhamDifferential (A := A) i ((lie A θ i ^ m) (contraction θ i x)) := by
+      deRhamDifferential (A := A) i ((lie A θ i ^ m) (exteriorPower.contraction θ i x)) := by
   rw [deRhamDifferential_lie_pow, pow_succ, mul_apply_eq_comp, lie_succ_eq_of_closed A θ i x hx]
 
 /-- The powers `L_θ^m`, `m ≥ 1`, kill closed functions. -/
@@ -116,17 +117,17 @@ theorem lie_pow_zero_eq_zero_of_closed (m : ℕ) (x : ⋀[B]^0 (Ω[B⁄A]))
 
 /-- In degree zero, `ι_θ (e ∧ ξ) = θ(e) ξ`. -/
 private theorem contraction_wedgeLeft_zero_apply (e : Ω[B⁄A]) (ξ : ⋀[B]^0 (Ω[B⁄A])) :
-    contraction θ 0 (wedgeLeft e 0 ξ) = θ e • ξ :=
-  LinearMap.congr_fun (contraction_comp_wedgeLeft_zero θ e) ξ
+    exteriorPower.contraction θ 0 (exteriorPower.wedgeLeft e 0 ξ) = θ e • ξ :=
+  LinearMap.congr_fun (exteriorPower.contraction_comp_wedgeLeft_zero θ e) ξ
 
 /-- The Koszul identity `ι_θ (e ∧ ξ) + e ∧ ι_θ ξ = θ(e) ξ`, applied to a form. -/
 private theorem contraction_wedgeLeft_add_wedgeLeft_contraction (e : Ω[B⁄A]) (i : ℕ)
     (ξ : ⋀[B]^(i + 1) (Ω[B⁄A])) :
-    contraction θ (i + 1) (wedgeLeft e (i + 1) ξ) + wedgeLeft e i (contraction θ i ξ) =
+    exteriorPower.contraction θ (i + 1) (exteriorPower.wedgeLeft e (i + 1) ξ) + exteriorPower.wedgeLeft e i (exteriorPower.contraction θ i ξ) =
       θ e • ξ := by
   simpa only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.smul_apply,
     LinearMap.id_coe, id_eq] using
-    LinearMap.congr_fun (contraction_comp_wedgeLeft_add_wedgeLeft_comp_contraction θ e i) ξ
+    LinearMap.congr_fun (exteriorPower.contraction_comp_wedgeLeft_add_wedgeLeft_comp_contraction θ e i) ξ
 
 /-- **The first derivation rule**: `L_θ (f ξ) = θ(df) ξ + f L_θ ξ`. -/
 theorem lie_smul (i : ℕ) (f : B) (ξ : ⋀[B]^i (Ω[B⁄A])) :
@@ -143,8 +144,8 @@ theorem lie_smul (i : ℕ) (f : B) (ξ : ⋀[B]^i (Ω[B⁄A])) :
 
 /-- **The second derivation rule**: `L_θ (dg ∧ ξ) = d(θ(dg)) ∧ ξ + dg ∧ L_θ ξ`. -/
 theorem lie_wedgeLeft_D (i : ℕ) (g : B) (ξ : ⋀[B]^i (Ω[B⁄A])) :
-    lie A θ (i + 1) (wedgeLeft (D A B g) i ξ) =
-      wedgeLeft (D A B (θ (D A B g))) i ξ + wedgeLeft (D A B g) i (lie A θ i ξ) := by
+    lie A θ (i + 1) (exteriorPower.wedgeLeft (D A B g) i ξ) =
+      exteriorPower.wedgeLeft (D A B (θ (D A B g))) i ξ + exteriorPower.wedgeLeft (D A B g) i (lie A θ i ξ) := by
   rw [lie_succ_apply, deRhamDifferential_wedgeLeft_D, map_neg]
   cases i with
   | zero =>
@@ -183,3 +184,4 @@ end CharP
 end KaehlerDifferential.Cartier
 
 end
+end Stacks

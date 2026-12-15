@@ -48,7 +48,7 @@ universe u v
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -60,7 +60,7 @@ abbrev cotangentCone : CochainComplex (ModuleCat.{max u v} B) ℤ :=
   CochainComplex.mappingCone (conormalToCotangentComplex A B)
 
 /-- The inclusion of `L_{B/A}` into the cone. -/
-abbrev cotangentConeInr : cotangentComplex A B ⟶ cotangentCone A B :=
+abbrev cotangentConeInr : CommAlgCat.cotangentComplex A B ⟶ cotangentCone A B :=
   CochainComplex.mappingCone.inr (conormalToCotangentComplex A B)
 
 /-- **The cone inclusion is an isomorphism after `τ_{≥ -1}`.** This is the step
@@ -82,7 +82,7 @@ theorem isIso_truncGE_map_inr :
 standard resolution. -/
 def truncGEConeIso :
     (DerivedCategory.TStructure.t.truncGE (-1)).obj
-        (DerivedCategory.Q.obj (cotangentComplex A B)) ≅
+        (DerivedCategory.Q.obj (CommAlgCat.cotangentComplex A B)) ≅
       (DerivedCategory.TStructure.t.truncGE (-1)).obj
         (DerivedCategory.Q.obj (cotangentCone A B)) :=
   haveI := isIso_truncGE_map_inr A B

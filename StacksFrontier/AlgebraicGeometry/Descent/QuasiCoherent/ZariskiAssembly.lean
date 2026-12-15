@@ -78,14 +78,16 @@ chain to Stacks 023T carries a hypothesis.
 * [Stacks Project, Tag 023E](https://stacks.math.columbia.edu/tag/023E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   Pseudofunctor.LocallyDiscreteOpToCat
 
 universe w₃ w₂ w₁ v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace QuasicoherentDescentData
 
@@ -101,8 +103,8 @@ morphism to a member of the family is the component at that member of the morphi
 descent data it induces.  It is `AlgebraicGeometry.pullHom_ext` with the Zariski covering
 replaced by an arbitrary fpqc one, at the cost of quasi-coherence of the two sheaves. -/
 @[sga "1 VIII 1.2" "Injectivity of Hom_S(F"]
-theorem pullHom_ext_of_mem_fpqcPrecoverage {V : Scheme.{u}} (𝒱 : PreZeroHypercover.{v} V)
-    (h𝒱 : 𝒱.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} V) {Z₁ Z₂ : Scheme.{u}}
+theorem pullHom_ext_of_mem_fpqcPrecoverage {V : AlgebraicGeometry.Scheme.{u}} (𝒱 : PreZeroHypercover.{v} V)
+    (h𝒱 : 𝒱.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} V) {Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}}
     {M₁ : modulePullbackPseudofunctor.obj (.mk (op Z₁))}
     {M₂ : modulePullbackPseudofunctor.obj (.mk (op Z₂))} {g₁ : V ⟶ Z₁} {g₂ : V ⟶ Z₂}
     (hM₁ : (pullMod g₁ M₁).IsQuasicoherent) (hM₂ : (pullMod g₂ M₂).IsQuasicoherent)
@@ -132,7 +134,7 @@ theorem pullHom_ext_of_mem_fpqcPrecoverage {V : Scheme.{u}} (𝒱 : PreZeroHyper
 
 section Dictionary
 
-variable {T T' W : Scheme.{u}} {𝒱 : PreZeroHypercover.{w₁} T} {𝒲 : PreZeroHypercover.{w₂} T'}
+variable {T T' W : AlgebraicGeometry.Scheme.{u}} {𝒱 : PreZeroHypercover.{w₁} T} {𝒲 : PreZeroHypercover.{w₂} T'}
   {𝒳 : PreZeroHypercover.{w₃} W}
 
 /-- **A family of morphisms between the components of two restricted descent data is a morphism
@@ -146,11 +148,11 @@ isomorphisms of the pullback pseudofunctor, and the conjugating isomorphisms can
 displayed identity between pullbacks of the components, which mentions no comparison isomorphism
 at all.  This is the two-restriction companion of `…pullHom_hom_comp_eq`, whose source is a
 canonical datum rather than a restricted one. -/
-theorem hom_comm_of_pullHom_comm {k : W ⟶ T} (Φ : 𝒳.HomOver 𝒱 k) {k' : W ⟶ T'}
-    (Φ' : 𝒳.HomOver 𝒲 k') (E : modulePullbackPseudofunctor.DescentData 𝒱.f)
+theorem hom_comm_of_pullHom_comm {k : W ⟶ T} (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒱 k)) {k' : W ⟶ T'}
+    (Φ' : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒲 k')) (E : modulePullbackPseudofunctor.DescentData 𝒱.f)
     (E' : modulePullbackPseudofunctor.DescentData 𝒲.f)
     (φ : ∀ j, pullMod (Φ.h₀ j) (E.obj (Φ.s₀ j)) ⟶ pullMod (Φ'.h₀ j) (E'.obj (Φ'.s₀ j)))
-    {Y : Scheme.{u}} (y : Y ⟶ W) {j₁ j₂ : 𝒳.I₀} (d₁ : Y ⟶ 𝒳.X j₁) (d₂ : Y ⟶ 𝒳.X j₂)
+    {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ W) {j₁ j₂ : 𝒳.I₀} (d₁ : Y ⟶ 𝒳.X j₁) (d₂ : Y ⟶ 𝒳.X j₂)
     (hd₁ : d₁ ≫ 𝒳.f j₁ = y) (hd₂ : d₂ ≫ 𝒳.f j₂ = y)
     (q : Y ⟶ T) (hq : y ≫ k = q) (q' : Y ⟶ T') (hq' : y ≫ k' = q')
     (b₁ : Y ⟶ 𝒱.X (Φ.s₀ j₁)) (b₂ : Y ⟶ 𝒱.X (Φ.s₀ j₂))
@@ -204,14 +206,14 @@ compatible with pullback by `…pullHom_localTransition`, so they glue; this sta
 that gluing, and it is the only thing
 `…zariskiDescentDatumOverAffineCover_of_transition` below assumes. -/
 abbrev ZariskiTransitionOverAnyBase : Prop :=
-  ∀ {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f)
-    (a b : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
+  ∀ {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f)
+    (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b),
       g₁ ≫ S.affineCover.f a = q → g₂ ≫ S.affineCover.f b = q →
         ∃ τ : pullMod g₁ (affineOpenModule 𝒰 h𝒰 D a).obj ⟶
             pullMod g₂ (affineOpenModule 𝒰 h𝒰 D b).obj,
-          ∀ {W : Scheme.{u}} (m : W ⟶ V) (i : 𝒰.I₀) (c : W ⟶ 𝒰.X i)
+          ∀ {W : AlgebraicGeometry.Scheme.{u}} (m : W ⟶ V) (i : 𝒰.I₀) (c : W ⟶ 𝒰.X i)
             (m₁ : W ⟶ S.affineCover.X a) (m₂ : W ⟶ S.affineCover.X b)
             (hm₁ : m ≫ g₁ = m₁) (hm₂ : m ≫ g₂ = m₂)
             (h₁ : m₁ ≫ S.affineCover.f a = c ≫ 𝒰.f i)
@@ -222,13 +224,13 @@ abbrev ZariskiTransitionOverAnyBase : Prop :=
 
 section Assembly
 
-variable {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
-  (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f)
+variable {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
+  (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f)
 
 /-- **The transition between two local solutions is the composite of a comparison with an
 inverse comparison**, which is how `AlgebraicGeometry.QuasicoherentDescentData.localTransition`
 is defined; stated so that it can be rewritten with. -/
-theorem localTransition_eq_comp (a b : S.affineCover.I₀) {V : Scheme.{u}}
+theorem localTransition_eq_comp (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b) (i : 𝒰.I₀) (c : V ⟶ 𝒰.X i)
     (h₁ : g₁ ≫ S.affineCover.f a = c ≫ 𝒰.f i)
     (h₂ : g₂ ≫ S.affineCover.f b = c ≫ 𝒰.f i) :
@@ -238,7 +240,7 @@ theorem localTransition_eq_comp (a b : S.affineCover.I₀) {V : Scheme.{u}}
 
 /-- **The pullback of a chosen local solution is quasi-coherent**, quasi-coherence being stable
 under pullback (Stacks 01BG). -/
-theorem isQuasicoherent_pullMod_affineOpenModule (a : S.affineCover.I₀) {V : Scheme.{u}}
+theorem isQuasicoherent_pullMod_affineOpenModule (a : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ S.affineCover.X a) :
     (pullMod g (affineOpenModule 𝒰 h𝒰 D a).obj).IsQuasicoherent :=
   Stacks.Modules.isQuasicoherent_pullback g _ (affineOpenModule 𝒰 h𝒰 D a).property
@@ -248,7 +250,7 @@ determined by its restrictions to the base change of `𝒰`**, that base change 
 covering of that scheme.  This is `pullHom_ext_of_mem_fpqcPrecoverage` at the covering family the
 remaining step descends along, and it is what makes every field of the datum below a formality
 once the transition itself is available. -/
-theorem transition_ext (a b : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
+theorem transition_ext (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b)
     {τ τ' : pullMod g₁ (affineOpenModule 𝒰 h𝒰 D a).obj ⟶
       pullMod g₂ (affineOpenModule 𝒰 h𝒰 D b).obj}
@@ -277,7 +279,7 @@ noncomputable def affineOpenComponentIso (a : S.affineCover.I₀) (i : 𝒰.I₀
 /-- **A morphism to a member of the affine-open refinement lying over `y : Y ⟶ S` through the
 first projection lies over `y` through the second one too**, the fibre-product square
 commuting. -/
-theorem pullbackSnd_comp_f_eq (a : S.affineCover.I₀) (i : 𝒰.I₀) {Y : Scheme.{u}}
+theorem pullbackSnd_comp_f_eq (a : S.affineCover.I₀) (i : 𝒰.I₀) {Y : AlgebraicGeometry.Scheme.{u}}
     (d : Y ⟶ pullback (S.affineCover.f a) (𝒰.f i)) (y : Y ⟶ S)
     (hd : (d ≫ pullback.fst (S.affineCover.f a) (𝒰.f i)) ≫ S.affineCover.f a = y) :
     (d ≫ pullback.snd (S.affineCover.f a) (𝒰.f i)) ≫ 𝒰.f i = y := by
@@ -287,7 +289,7 @@ variable (hT : ZariskiTransitionOverAnyBase.{v, u})
 
 /-- **The descended transition between two chosen local solutions, over an arbitrary scheme over
 `S`**: the morphism the remaining step provides, chosen once and for all. -/
-noncomputable def zariskiTransition (a b : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
+noncomputable def zariskiTransition (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b)
     (hg₁ : g₁ ≫ S.affineCover.f a = q) (hg₂ : g₂ ≫ S.affineCover.f b = q) :
     pullMod g₁ (affineOpenModule 𝒰 h𝒰 D a).obj ⟶
@@ -296,10 +298,10 @@ noncomputable def zariskiTransition (a b : S.affineCover.I₀) {V : Scheme.{u}} 
 
 /-- **The descended transition restricts to `…localTransition` over every scheme mapping to a
 member of `𝒰`**: the defining property of `zariskiTransition`. -/
-theorem pullHom_zariskiTransition (a b : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
+theorem pullHom_zariskiTransition (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b)
     (hg₁ : g₁ ≫ S.affineCover.f a = q) (hg₂ : g₂ ≫ S.affineCover.f b = q)
-    {W : Scheme.{u}} (m : W ⟶ V) (i : 𝒰.I₀) (c : W ⟶ 𝒰.X i)
+    {W : AlgebraicGeometry.Scheme.{u}} (m : W ⟶ V) (i : 𝒰.I₀) (c : W ⟶ 𝒰.X i)
     (m₁ : W ⟶ S.affineCover.X a) (m₂ : W ⟶ S.affineCover.X b)
     (hm₁ : m ≫ g₁ = m₁) (hm₂ : m ≫ g₂ = m₂)
     (h₁ : m₁ ≫ S.affineCover.f a = c ≫ 𝒰.f i)
@@ -310,7 +312,7 @@ theorem pullHom_zariskiTransition (a b : S.affineCover.I₀) {V : Scheme.{u}} (q
 
 /-- The descended transition restricted along the first projection of the base change of `𝒰` is
 the corresponding `…localTransition`. -/
-private theorem pullHom_zariskiTransition_fst (a b : S.affineCover.I₀) {V : Scheme.{u}}
+private theorem pullHom_zariskiTransition_fst (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}}
     (q : V ⟶ S) (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b)
     (hg₁ : g₁ ≫ S.affineCover.f a = q) (hg₂ : g₂ ≫ S.affineCover.f b = q) (i : 𝒰.I₀) :
     pullHom (zariskiTransition 𝒰 h𝒰 D hT a b q g₁ g₂ hg₁ hg₂) (pullback.fst q (𝒰.f i))
@@ -323,7 +325,7 @@ private theorem pullHom_zariskiTransition_fst (a b : S.affineCover.I₀) {V : Sc
 /-- **The descended transition is compatible with pullback**, which is the `pullHom_hom`
 condition of the datum being built.  Both sides restrict to the same `…localTransition` over
 every member of the base change of `𝒰`, so they agree by `transition_ext`. -/
-theorem pullHom_zariskiTransition_eq (a b : S.affineCover.I₀) {V' V : Scheme.{u}} (g : V' ⟶ V)
+theorem pullHom_zariskiTransition_eq (a b : S.affineCover.I₀) {V' V : AlgebraicGeometry.Scheme.{u}} (g : V' ⟶ V)
     (q : V ⟶ S) (q' : V' ⟶ S) (hq : g ≫ q = q')
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b)
     (hg₁ : g₁ ≫ S.affineCover.f a = q) (hg₂ : g₂ ≫ S.affineCover.f b = q)
@@ -348,7 +350,7 @@ theorem pullHom_zariskiTransition_eq (a b : S.affineCover.I₀) {V' V : Scheme.{
 
 /-- **The descended transition at a repeated member of the affine open covering is the
 identity**, which is the `hom_self` condition of the datum being built. -/
-theorem zariskiTransition_self (a : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
+theorem zariskiTransition_self (a : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
     (g : V ⟶ S.affineCover.X a) (hg : g ≫ S.affineCover.f a = q) :
     zariskiTransition 𝒰 h𝒰 D hT a a q g g hg hg = 𝟙 _ := by
   refine transition_ext 𝒰 h𝒰 D a a q g g fun i ↦ ?_
@@ -357,7 +359,7 @@ theorem zariskiTransition_self (a : S.affineCover.I₀) {V : Scheme.{u}} (q : V 
 
 /-- **The descended transitions compose**, which is the `hom_comp` condition of the datum being
 built; over a member of `𝒰` this is `…localTransition_comp`. -/
-theorem zariskiTransition_comp (a b d : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
+theorem zariskiTransition_comp (a b d : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b) (g₃ : V ⟶ S.affineCover.X d)
     (hg₁ : g₁ ≫ S.affineCover.f a = q) (hg₂ : g₂ ≫ S.affineCover.f b = q)
     (hg₃ : g₃ ≫ S.affineCover.f d = q) :
@@ -393,7 +395,7 @@ noncomputable def zariskiDatum : QuasicoherentDescentData (affineZeroHypercover 
   property a := (affineOpenModule 𝒰 h𝒰 D a).property
 
 /-- The transitions of `zariskiDatum` are the descended transitions. -/
-theorem zariskiDatum_hom (a b : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
+theorem zariskiDatum_hom (a b : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
     (g₁ : V ⟶ S.affineCover.X a) (g₂ : V ⟶ S.affineCover.X b)
     (hg₁ : g₁ ≫ (affineZeroHypercover S).f a = q)
     (hg₂ : g₂ ≫ (affineZeroHypercover S).f b = q) :
@@ -409,7 +411,7 @@ transition of `D`, which is again a local comparison by `…localComparison_comp
 right-hand side is the descended transition read off the member `i₂` of `𝒰`, which is a local
 comparison followed by an inverse comparison, followed by that same comparison back again. -/
 theorem pullHom_affineOpenComponent_comp (a₁ a₂ : S.affineCover.I₀) (i₁ i₂ : 𝒰.I₀)
-    {Y : Scheme.{u}} (y : Y ⟶ S)
+    {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ S)
     (d₁ : Y ⟶ pullback (S.affineCover.f a₁) (𝒰.f i₁))
     (d₂ : Y ⟶ pullback (S.affineCover.f a₂) (𝒰.f i₂))
     (b₁ : Y ⟶ S.affineCover.X a₁) (b₂ : Y ⟶ S.affineCover.X a₂)
@@ -484,3 +486,4 @@ end QuasicoherentDescentData
 end AlgebraicGeometry
 
 end
+end Stacks

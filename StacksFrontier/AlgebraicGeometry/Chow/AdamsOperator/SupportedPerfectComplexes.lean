@@ -27,4 +27,4 @@ local Noetherianness is not needed to form the category; later results impose it
 * [Stacks Project, Tag 0FEP](https://stacks.math.columbia.edu/tag/0FEP)
 -/
 
-add_to_stacks 0FEP "supported_perfect_complexes" AlgebraicGeometry.supportedPerfectDerivedCategory
+add_to_stacks 0FEP "supported_perfect_complexes" Stacks.AlgebraicGeometry.supportedPerfectDerivedCategory

@@ -30,6 +30,7 @@ Applied to the Kähler differentials this says that the *Kähler different* — 
 
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -106,6 +107,7 @@ theorem Module.annihilator_baseChange (A B M : Type*) [CommRing A] [CommRing B] 
     TensorProduct.AlgebraTensorModule.rid_symm_apply, hlt b]
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 /-- **Flat base change of the Kähler different.** Let `B = S ⊗[R] A` be a pushout of `R`-algebras
 with `B` flat over `A`, and let `Ω[A⁄R]` be a finite `A`-module. Then the annihilator of
@@ -145,3 +147,4 @@ theorem annihilator_eq_map_of_isLocalization (R S A B : Type*) [CommRing R] [Com
 end KaehlerDifferential
 
 end
+end Stacks

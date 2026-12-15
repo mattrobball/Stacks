@@ -38,15 +38,17 @@ they are preserved; and the pullback along `f : X ⟶ T` of the section `1 ⊗ m
 * [Stacks Project, Tag 0D3F](https://stacks.math.columbia.edu/tag/0D3F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
 
 /-- **The section `1 ⊗ m` of `𝒪_X ⊗_R M`**: the image of `m` under the unit of the mapping
@@ -174,3 +176,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

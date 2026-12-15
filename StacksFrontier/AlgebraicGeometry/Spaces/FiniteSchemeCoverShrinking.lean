@@ -35,9 +35,10 @@ of Stacks 0GV5.
 * [Stacks Project, Tag 0GV5](https://stacks.math.columbia.edu/tag/0GV5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology _root_.TopologicalSpace
 
 universe u
 
@@ -54,8 +55,9 @@ theorem PrespectralSpace.exists_isOpen_isCompact_subset_of_finite {α : Type*}
     fun x hx => Set.mem_iUnion.2 ⟨⟨x, hx⟩, hxK ⟨x, hx⟩⟩, Set.iUnion_subset hKO⟩
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -69,7 +71,7 @@ containing all the `ηᵢ` there is a quasi-compact dense open subspace `U' ≤ 
 
 The `ηᵢ` are the points of `T` lying over the generic points of `|X|`. -/
 theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.exists_shrink
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (hXfin : (irreducibleComponents (points B S hS X)).Finite)
     {Y : BigFppfOver B S hS} {f : yoneda.obj Y ⟶ X} {U : Subfunctor X}
@@ -115,8 +117,8 @@ theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.exists_shrink
       isEtaleAt_of_isEtale_pullback_fst B S hS hX hYalg U hU f hUet y (hGU hy)
     have hygen : y ∈ genericPoints (points B S hS (yoneda.obj Y)) :=
       (hyet.mem_genericPoints_iff B S hS hZ hYalg hX hYqs hXqs).1 hy
-    refine mem_genericPoints_of_forall_specializes_eq fun t ht => ?_
-    have h := forall_specializes_eq_of_mem_genericPoints hygen (e.symm t)
+    refine Stacks.TopologicalSpace.mem_genericPoints_of_forall_specializes_eq fun t ht => ?_
+    have h := Stacks.TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hygen (e.symm t)
       (by simpa using ht.map e.symm.continuous)
     rw [← h, Homeomorph.apply_symm_apply]
   -- Enumerate them.
@@ -166,3 +168,4 @@ theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.exists_shrink
 end AlgebraicGeometry.Space
 
 end
+end Stacks

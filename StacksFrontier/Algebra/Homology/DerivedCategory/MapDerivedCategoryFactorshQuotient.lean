@@ -42,11 +42,13 @@ localization functors are therefore compared only through that isomorphism.
 last factor from `CategoryTheory.Functor.mapDerivedCategoryFactorsh_hom_app`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
@@ -111,3 +113,4 @@ theorem Qh_map_quotient_map {A B : CochainComplex C₁ ℤ} (f : A ⟶ B) :
 end CategoryTheory.Functor
 
 end
+end Stacks

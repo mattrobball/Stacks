@@ -38,7 +38,7 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 
-variable (Λ : Type) [Ring Λ] {X : Scheme.{u}} [IsIntegral X] [IsNormal X]
+variable (Λ : Type) [Ring Λ] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
 
 /-- **(L3) `Ext¹(P, L) = 0` for `P` punctual and `L` locally constant** on an integral normal
 scheme. -/
@@ -52,7 +52,7 @@ theorem subsingleton_ext_one_of_isPunctual_of_isLocallyConstantWith
   have := hU
   have : IsIso ((etaleModuleInverseImageAdj.{u, 0} Λ jU).unit.app L) :=
     lisseOpenUnitIsoInput jU Λ Q L hL
-  exact Abelian.Ext.subsingleton_ext_one_of_isIso_unit_app (etaleModuleInverseImageAdj.{u, 0} Λ jU)
+  exact CategoryTheory.Abelian.Ext.subsingleton_ext_one_of_isIso_unit_app (etaleModuleInverseImageAdj.{u, 0} Λ jU)
     P hz L
 
 attribute [local instance] HasDerivedCategory.standard in

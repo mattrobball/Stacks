@@ -39,15 +39,17 @@ and that morphisms are detected on the opens contained in `V`.
   open are determined on the opens contained in it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.BigHOver.RingSheafSystem
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (𝓡 : RingSheafSystem B S hS)
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (𝓡 : RingSheafSystem B S hS)
 
 /-- **The restriction property of a system of sheaves of rings**: along the inclusion of every
 open `V` of every object `U`, the unit of extension of scalars is bijective on the sections over
@@ -130,7 +132,7 @@ end Sections
 variable {U : BigHOver B S hS}
 
 /-- Every open of the open subscheme `V` is the preimage of an open contained in `V`. -/
-private lemma exists_le_preimage_eq {X : Scheme.{u}} (V : X.Opens) (T' : V.toScheme.Opens) :
+private lemma exists_le_preimage_eq {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) (T' : V.toScheme.Opens) :
     ∃ T : X.Opens, T ≤ V ∧ (Opens.map V.ι.base).obj T = T' :=
   ⟨V.ι ''ᵁ T', (V.ι.image_le_opensRange _).trans_eq V.opensRange_ι, V.ι.preimage_image_eq _⟩
 
@@ -246,7 +248,7 @@ lemma pushTriangle_assoc {Y' Y X U : BigHOver B S hS} (c : Y' ⟶ Y) (b : Y ⟶ 
 lemma opensHom_comp_opensHom {V W W' : ((toScheme B S hS).obj U).Opens} (h₁ : V ≤ W)
     (h₂ : W ≤ W') :
     opensHom B S hS h₁ ≫ opensHom B S hS h₂ = opensHom B S hS (h₁.trans h₂) :=
-  Over.OverMorphism.ext (ObjectProperty.hom_ext _ (Scheme.homOfLE_homOfLE _ h₁ h₂))
+  Over.OverMorphism.ext (ObjectProperty.hom_ext _ (AlgebraicGeometry.Scheme.homOfLE_homOfLE _ h₁ h₂))
 
 /-- The restriction map of a pushforward from an open `W` from an open `V` to `V ⊓ W` is
 bijective: both have the same preimage in `W`. -/
@@ -386,3 +388,4 @@ lemma bijective_etaG_opensHom (h𝓡 : 𝓡.UnitBijective) {P W : ((toScheme B S
 end AlgebraicGeometry.BigHOver.RingSheafSystem
 
 end
+end Stacks

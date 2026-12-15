@@ -58,23 +58,23 @@ universe u v
 
 /-- Evaluation at a point is natural for the restriction maps of a morphism, with the point of the
 target presented as a point `y` equal to `f x`. -/
-theorem AlgebraicGeometry.Scheme.Hom.residueFieldMapOfEq_evaluation {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.residueFieldMapOfEq_evaluation {X Y : Scheme.{u}} (f : X ⟶ Y)
     {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U) (x : X) (hx : x ∈ V) {y : Y} (hy : f x = y)
     (hyU : y ∈ U) (a : Γ(Y, U)) :
-    f.residueFieldMapOfEq hy (Y.evaluation U y hyU a) =
+    (Stacks.AlgebraicGeometry.Scheme.Hom.residueFieldMapOfEq f hy (Y.evaluation U y hyU a)) =
       X.evaluation V x hx (f.appLE U V hVU a) := by
   subst hy
-  rw [Scheme.Hom.residueFieldMapOfEq_rfl]
-  exact f.evaluation_appLE_apply hVU x hx hyU a
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.residueFieldMapOfEq_rfl]
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.evaluation_appLE_apply f hVU x hx hyU a)
 
 /-- Geometric irreducibility transports along an isomorphism of the base field: if `e : k ≃+* k'`
 and the structure map of `A` over `k` is that over `k'` precomposed with `e`, then `A` is
 geometrically irreducible over `k` as soon as it is over `k'`. -/
-theorem Algebra.isGeometricallyIrreducible_of_ringEquiv_base {k k' A : Type u} [Field k]
+theorem _root_.Stacks.Algebra.isGeometricallyIrreducible_of_ringEquiv_base {k k' A : Type u} [Field k]
     [Field k'] [CommRing A] [Algebra k A] [Algebra k' A] (e : k ≃+* k')
     (he : ∀ a : k, algebraMap k' A (e a) = algebraMap k A a)
-    (h : Algebra.IsGeometricallyIrreducible k' A) :
-    Algebra.IsGeometricallyIrreducible k A := by
+    (h : Stacks.Algebra.IsGeometricallyIrreducible k' A) :
+    Stacks.Algebra.IsGeometricallyIrreducible k A := by
   have : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : IsIso (CommRingCat.ofHom (e : k →+* k')) := e.toCommRingCatIso.isIso_hom
@@ -110,7 +110,7 @@ of `Γ(𝔸^r_k, ⊤)` into the residue field, read through
 def parameterSpecResidueFieldAlgebra :
     Algebra (MvPolynomial D.basisIndex D.k) D.parameterSpecResidueField :=
   ((@algebraMap Γ(D.parameterBase, ⊤) D.parameterSpecResidueField _ _
-      (specResidueFieldAlgebra Γ(D.parameterBase, ⊤)
+      (AlgebraicGeometry.specResidueFieldAlgebra Γ(D.parameterBase, ⊤)
         (genericPoint (Spec Γ(D.parameterBase, ⊤))))).comp
     D.parameterBaseΓEquiv.toRingHom).toAlgebra
 
@@ -120,10 +120,10 @@ polynomial ring in the parameters: `κ(η) = k(xⱼ)`. -/
 theorem isFractionRing_parameterSpecResidueField :
     letI := D.parameterSpecResidueFieldAlgebra
     IsFractionRing (MvPolynomial D.basisIndex D.k) D.parameterSpecResidueField := by
-  let := specResidueFieldAlgebra Γ(D.parameterBase, ⊤)
+  let := AlgebraicGeometry.specResidueFieldAlgebra Γ(D.parameterBase, ⊤)
     (genericPoint (Spec Γ(D.parameterBase, ⊤)))
   have : IsFractionRing Γ(D.parameterBase, ⊤) D.parameterSpecResidueField :=
-    isFractionRing_specResidueField_genericPoint Γ(D.parameterBase, ⊤)
+    AlgebraicGeometry.isFractionRing_specResidueField_genericPoint Γ(D.parameterBase, ⊤)
   exact (IsFractionRing.isFractionRing_iff_of_base_ringEquiv
     (S := D.parameterSpecResidueField) D.parameterBaseΓEquiv.symm).mp inferInstance
 
@@ -177,8 +177,8 @@ theorem residueFieldMapOfEq_universalFamily_algebraMap (c : D.Chart)
       genericPoint (Spec Γ(D.parameterBase, ⊤)))
     (p : MvPolynomial D.basisIndex D.k) :
     letI := D.parameterSpecResidueFieldAlgebra
-    (D.universalFamily ≫ D.parameterBase.isoSpec.hom).residueFieldMapOfEq hη
-        (algebraMap (MvPolynomial D.basisIndex D.k) D.parameterSpecResidueField p) =
+    (AlgebraicGeometry.Scheme.Hom.residueFieldMapOfEq (D.universalFamily ≫ D.parameterBase.isoSpec.hom) hη
+        (algebraMap (MvPolynomial D.basisIndex D.k) D.parameterSpecResidueField p)) =
       Algebra.universalDivisorChartMap (reducedChartRing c.U)
         (D.universalDivisorScheme.residueField (genericPoint D.universalDivisorScheme))
         (reducedChartEquation c) (MvPolynomial.map (reducedChartRingHom c.U) p) := by
@@ -199,10 +199,10 @@ theorem residueFieldMapOfEq_universalFamily_algebraMap (c : D.Chart)
       D.universalFamily.appLE ⊤ (D.chartDivisorOpen c.U) le_top (D.parameterBaseΓEquiv p) :=
     (CommRingCat.comp_apply _ _ _).symm.trans
       (congrArg (fun φ : Γ(D.parameterBase, ⊤) ⟶ _ ↦ φ.hom (D.parameterBaseΓEquiv p)) hmor)
-  have h2 := (D.universalFamily ≫ D.parameterBase.isoSpec.hom).residueFieldMapOfEq_evaluation
+  have h2 := (AlgebraicGeometry.Scheme.Hom.residueFieldMapOfEq_evaluation (D.universalFamily ≫ D.parameterBase.isoSpec.hom)
     (U := ⊤) (V := D.chartDivisorOpen c.U) le_top (genericPoint D.universalDivisorScheme)
     (D.genericPoint_mem_chartDivisorOpen c) hη trivial
-    ((Scheme.ΓSpecIso Γ(D.parameterBase, ⊤)).inv (D.parameterBaseΓEquiv p))
+    ((Scheme.ΓSpecIso Γ(D.parameterBase, ⊤)).inv (D.parameterBaseΓEquiv p)))
   exact h2.trans ((congrArg _ h3).trans
     ((hev (D.universalFamily.appLE ⊤ (D.chartDivisorOpen c.U) le_top
       (D.parameterBaseΓEquiv p))).symm.trans
@@ -223,23 +223,23 @@ theorem base_genericPoint_universalFamily :
       genericPoint D.parameterBase := by
   have := h.irreducibleSpace_universalDivisorScheme
   have := h.isDominant_universalFamily
-  exact D.universalFamily.base_genericPoint_eq_of_denseRange
-    (Scheme.Hom.denseRange D.universalFamily) (by simpa using genericPoint_spec D.parameterBase)
+  exact (AlgebraicGeometry.Scheme.Hom.base_genericPoint_eq_of_denseRange D.universalFamily
+    (Scheme.Hom.denseRange D.universalFamily) (by simpa using genericPoint_spec D.parameterBase))
 
 /-- The residue field of `H_univ` at its generic point is geometrically irreducible over `κ(η)`. -/
 @[stacks 0G4F "the generic fibre, read on the residue field of the universal divisor"]
 theorem isGeometricallyIrreducible_residueField_genericPoint :
     haveI := h.irreducibleSpace_universalDivisorScheme
-    letI := residueFieldAlgebraOfEq (D.universalFamily ≫ D.parameterBase.isoSpec.hom)
-      (comp_isoSpec_genericPoint_eq D.universalFamily h.base_genericPoint_universalFamily)
+    letI := AlgebraicGeometry.residueFieldAlgebraOfEq (D.universalFamily ≫ D.parameterBase.isoSpec.hom)
+      (AlgebraicGeometry.comp_isoSpec_genericPoint_eq D.universalFamily h.base_genericPoint_universalFamily)
     Algebra.IsGeometricallyIrreducible D.parameterSpecResidueField
       (D.universalDivisorScheme.residueField (genericPoint D.universalDivisorScheme)) := by
   have := h.irreducibleSpace_universalDivisorScheme
   let := D.parameterSpecResidueFieldAlgebra
   let := D.parameterSpecResidueFieldBaseAlgebra
   have := D.isFractionRing_parameterSpecResidueField
-  let := residueFieldAlgebraOfEq (D.universalFamily ≫ D.parameterBase.isoSpec.hom)
-    (comp_isoSpec_genericPoint_eq D.universalFamily h.base_genericPoint_universalFamily)
+  let := AlgebraicGeometry.residueFieldAlgebraOfEq (D.universalFamily ≫ D.parameterBase.isoSpec.hom)
+    (AlgebraicGeometry.comp_isoSpec_genericPoint_eq D.universalFamily h.base_genericPoint_universalFamily)
   obtain ⟨c, m, b, b', hbb', hb'b, hrest⟩ := h.exists_chart_substitution
   let := reducedChartAlgebra c.U
   obtain ⟨g, w, hg, hw, hcodim⟩ := hrest
@@ -278,7 +278,7 @@ theorem isGeometricallyIrreducible_residueField_genericPoint :
     ↥(D.universalDivisorScheme.residueField (genericPoint D.universalDivisorScheme))
     g w hg hw hcodim hlift
   have hψ := fun p ↦ residueFieldMapOfEq_universalFamily_algebraMap c hev
-    (comp_isoSpec_genericPoint_eq D.universalFamily h.base_genericPoint_universalFamily) p
+    (AlgebraicGeometry.comp_isoSpec_genericPoint_eq D.universalFamily h.base_genericPoint_universalFamily) p
   have hhom := universalDivisorChartMap_comp_map_reducedChartRingHom c
     ↥(D.universalDivisorScheme.residueField (genericPoint D.universalDivisorScheme)) hlift
   have : IsScalarTower D.k D.parameterSpecResidueField
@@ -314,12 +314,12 @@ theorem isGeometricallyIrreducible_residueField_genericPoint :
   sga "7 XVIII 6.1.6.1" "Case s = 1 of 6.1.6.1"]
 theorem geometricallyIrreducible_fiber_genericPoint :
     haveI := h.irreducibleSpace_universalDivisorScheme
-    GeometricallyIrreducible
+    AlgebraicGeometry.GeometricallyIrreducible
       (D.universalFamily.fiberToSpecResidueField (genericPoint D.parameterBase)) := by
   have := h.irreducibleSpace_universalDivisorScheme
-  let := residueFieldAlgebraOfEq (D.universalFamily ≫ D.parameterBase.isoSpec.hom)
-    (comp_isoSpec_genericPoint_eq D.universalFamily h.base_genericPoint_universalFamily)
-  exact (geometricallyIrreducible_fiber_genericPoint_iff_residueField_of_isAffine
+  let := AlgebraicGeometry.residueFieldAlgebraOfEq (D.universalFamily ≫ D.parameterBase.isoSpec.hom)
+    (AlgebraicGeometry.comp_isoSpec_genericPoint_eq D.universalFamily h.base_genericPoint_universalFamily)
+  exact (AlgebraicGeometry.geometricallyIrreducible_fiber_genericPoint_iff_residueField_of_isAffine
     D.universalFamily h.base_genericPoint_universalFamily).mpr
     h.isGeometricallyIrreducible_residueField_genericPoint
 
@@ -336,7 +336,7 @@ theorem forGeneral_geometricallyIrreducible :
     D.ForGeneral (fun K _ _ w =>
       ∀ a : Fin (Module.finrank D.k D.V) → K,
         w = ∑ i, TensorProduct.tmul D.k (D.basis i) (a i) →
-          GeometricallyIrreducible
+          AlgebraicGeometry.GeometricallyIrreducible
             ((D.specializedDivisor K a).subschemeι ≫ D.baseChangeToSpec K)) := by
   have := h.locallyOfFiniteType
   have := h.quasiCompact

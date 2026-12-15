@@ -39,12 +39,14 @@ space, and it is available for a scheme in an arbitrary universe.
 
 @[expose] public section
 
-open AlgebraicGeometry AlgebraicGeometry.tilde CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry AlgebraicGeometry.tilde CategoryTheory CategoryTheory.Limits
   TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- On an affine open, support of the sections module agrees with support of the
 quasi-coherent sheaf. -/
@@ -89,3 +91,4 @@ public lemma mem_support_sections_iff_mem_supp {X : Scheme.{u}} (F : X.Modules)
   exact (localIso.toAddEquiv.trans stalkEquiv).toEquiv.nontrivial_congr
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

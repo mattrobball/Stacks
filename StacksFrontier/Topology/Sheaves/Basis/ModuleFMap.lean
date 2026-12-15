@@ -52,47 +52,49 @@ same data indexed only by the basis opens.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite TopCat
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-- The structure sheaf of a ringed space, viewed as a presheaf of (not-necessarily-commutative)
 rings. -/
-def presheafRing (X : RingedSpace.{u, u}) : TopCat.Presheaf RingCat.{u} X.carrier :=
+def presheafRing (X : AlgebraicGeometry.RingedSpace.{u, u}) : TopCat.Presheaf RingCat.{u} X.carrier :=
   X.presheaf ⋙ (CategoryTheory.forget₂ CommRingCat.{u} RingCat.{u})
 
 /-- The ring of sections of the structure sheaf over an open `U`. -/
-abbrev sections (X : RingedSpace.{u, u}) (U : Opens X.carrier) : CommRingCat.{u} :=
+abbrev sections (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) : CommRingCat.{u} :=
   X.presheaf.obj (op U)
 
 /-- Restriction of sections of the structure sheaf from `U` to `V ⊆ U`, as a ring
 homomorphism. -/
-noncomputable def resRing (X : RingedSpace.{u, u}) {U V : Opens X.carrier} (h : V ≤ U) :
-    X.sections U →+* X.sections V :=
+noncomputable def resRing (X : AlgebraicGeometry.RingedSpace.{u, u}) {U V : Opens X.carrier} (h : V ≤ U) :
+    (AlgebraicGeometry.RingedSpace.sections X U) →+* (AlgebraicGeometry.RingedSpace.sections X) V :=
   (X.presheaf.map (homOfLE h).op).hom
 
 /-- The component of `f^♯` at an open `V ⊆ Y`, as a ring homomorphism
 `f^♯_V : O_Y(V) → O_X(f⁻¹V)`. -/
-noncomputable def cApp {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (V : Opens Y.carrier) :
-    Y.sections V →+* X.sections ((Opens.map f.hom.base).obj V) :=
+noncomputable def cApp {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y) (V : Opens Y.carrier) :
+    (AlgebraicGeometry.RingedSpace.sections Y V) →+* (AlgebraicGeometry.RingedSpace.sections X) ((Opens.map f.hom.base).obj V) :=
   (f.hom.c.app (op V)).hom
 
 /-- A *sheaf of `O_X`-modules* on a ringed space `X`: a `PresheafOfModules` over the
 structure ring presheaf of `X` whose underlying presheaf of abelian groups is a sheaf. -/
-structure ModuleSheaf (X : RingedSpace.{u, u}) where
+structure ModuleSheaf (X : AlgebraicGeometry.RingedSpace.{u, u}) where
   /-- The underlying presheaf of modules over the structure sheaf of `X`. -/
-  toPresheaf : PresheafOfModules.{u} X.presheafRing
+  toPresheaf : PresheafOfModules.{u} (AlgebraicGeometry.RingedSpace.presheafRing X)
   /-- The underlying presheaf of abelian groups is a sheaf. -/
   isSheaf : TopCat.Presheaf.IsSheaf (X := X.carrier) toPresheaf.presheaf
 
 namespace ModuleSheaf
 
-variable {X : RingedSpace.{u, u}} (F : ModuleSheaf X)
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} (F : ModuleSheaf X)
 
 /-- The module of sections of `F` over an open `U`. -/
-def obj (U : Opens X.carrier) : ModuleCat.{u} (X.sections U) :=
+def obj (U : Opens X.carrier) : ModuleCat.{u} ((AlgebraicGeometry.RingedSpace.sections X U)) :=
   F.toPresheaf.obj (op U)
 
 /-- The restriction map `F(U) → F(V)` (as an additive group homomorphism). -/
@@ -110,9 +112,9 @@ structure via the ring homomorphism $f^\sharp_V : \mathcal{O}_Y(V) \to
 $a \cdot s := f^\sharp_V(a) \cdot s$. -/
 @[reducible]
 noncomputable def ModuleSheaf.pullbackModule
-    {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (F : ModuleSheaf X) (V : Opens Y.carrier) :
-    Module (Y.sections V) (F.obj ((Opens.map f.hom.base).obj V)) :=
+    Module ((AlgebraicGeometry.RingedSpace.sections Y V)) (F.obj ((Opens.map f.hom.base).obj V)) :=
   Module.compHom _ (cApp f V)
 
 /-- An $f$-map of modules.
@@ -125,13 +127,13 @@ $\varphi_V : \mathcal{G}(V) \to \mathcal{F}(f^{-1}V)$ (with the
 $\mathcal{O}_Y(V)$-module structure on the target via `f^♯`), such that
 for every inclusion $V' \subseteq V$ of opens in $Y$, the restriction maps
 make a commuting square. -/
-structure FMapModuleSheaf {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+structure FMapModuleSheaf {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X) where
   /-- For each open `V ⊆ Y`, an additive group hom $\varphi_V : G(V) \to F(f^{-1}V)$. -/
   app : (V : Opens Y.carrier) → G.obj V →+ F.obj ((Opens.map f.hom.base).obj V)
   /-- Each $\varphi_V$ is $\mathcal{O}_Y(V)$-linear (with the target $\mathcal{O}_Y(V)$-module
   structure of $a \cdot s = f^\sharp_V(a) \cdot s$). -/
-  app_smul : ∀ (V : Opens Y.carrier) (a : Y.sections V) (s : G.obj V),
+  app_smul : ∀ (V : Opens Y.carrier) (a : (AlgebraicGeometry.RingedSpace.sections Y V)) (s : G.obj V),
     app V (a • s) = (cApp f V a) • (app V s : F.obj _)
   /-- Compatibility with restriction: for $V' \subseteq V$ open in $Y$, the square
   involving restriction maps of $\mathcal{G}$ and $\mathcal{F}$ commutes. -/
@@ -148,13 +150,13 @@ $\mathcal{F}$, and a basis $\mathcal{B}$ for the topology on $Y$, this is
 the data of an $\mathcal{O}_Y(V)$-module homomorphism $\varphi_V : G(V) \to
 F(f^{-1}V)$ for every $V \in \mathcal{B}$, compatible with restriction maps for
 pairs $V' \subseteq V$ both in $\mathcal{B}$. -/
-structure FMapOnBasis {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+structure FMapOnBasis {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X) (B : Set (Opens Y.carrier)) where
   /-- For each `V ∈ B`, an additive group hom $\varphi_V : G(V) \to F(f^{-1}V)$. -/
   app : (V : Opens Y.carrier) → V ∈ B → G.obj V →+ F.obj ((Opens.map f.hom.base).obj V)
   /-- Each $\varphi_V$ is $\mathcal{O}_Y(V)$-linear. -/
   app_smul : ∀ (V : Opens Y.carrier) (hV : V ∈ B)
-      (a : Y.sections V) (s : G.obj V),
+      (a : (AlgebraicGeometry.RingedSpace.sections Y V)) (s : G.obj V),
     app V hV (a • s) = (cApp f V a) • (app V hV s : F.obj _)
   /-- Compatibility with restriction maps for $V' \subseteq V$ both in $\mathcal{B}$. -/
   naturality : ∀ {V V' : Opens Y.carrier} (hV : V ∈ B) (hV' : V' ∈ B) (h : V' ≤ V),
@@ -163,7 +165,7 @@ structure FMapOnBasis {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 
 /-- Two systems of maps on a basis are equal if their components agree on every section. -/
 @[ext]
-theorem FMapOnBasis.ext {X Y : RingedSpace.{u, u}} {f : X ⟶ Y}
+theorem FMapOnBasis.ext {X Y : AlgebraicGeometry.RingedSpace.{u, u}} {f : X ⟶ Y}
     {G : ModuleSheaf Y} {F : ModuleSheaf X} {B : Set (Opens Y.carrier)}
     {a b : FMapOnBasis f G F B}
     (h : ∀ V hV s, a.app V hV s = b.app V hV s) : a = b := by
@@ -173,7 +175,7 @@ theorem FMapOnBasis.ext {X Y : RingedSpace.{u, u}} {f : X ⟶ Y}
   exact AddMonoidHom.ext (h V hV)
 
 /-- Restriction of an `f`-map to a basis. -/
-noncomputable def FMapModuleSheaf.restrictToBasis {X Y : RingedSpace.{u, u}} {f : X ⟶ Y}
+noncomputable def FMapModuleSheaf.restrictToBasis {X Y : AlgebraicGeometry.RingedSpace.{u, u}} {f : X ⟶ Y}
     {G : ModuleSheaf Y} {F : ModuleSheaf X} (φ : FMapModuleSheaf f G F)
     (B : Set (Opens Y.carrier)) : FMapOnBasis f G F B where
   app V _ := φ.app V
@@ -184,16 +186,16 @@ noncomputable def FMapModuleSheaf.restrictToBasis {X Y : RingedSpace.{u, u}} {f 
 
 /-- The basis opens contained in an open `U`: pairs of an open `V` and a proof of
 `V ∈ B ∧ V ≤ U`. -/
-abbrev BasisCover {Y : RingedSpace.{u, u}} (B : Set (Opens Y.carrier)) (U : Opens Y.carrier) :=
+abbrev BasisCover {Y : AlgebraicGeometry.RingedSpace.{u, u}} (B : Set (Opens Y.carrier)) (U : Opens Y.carrier) :=
   { V : Opens Y.carrier // V ∈ B ∧ V ≤ U }
 
 /-- The family of opens in the basis cover. -/
-def basisCoverOpens {Y : RingedSpace.{u, u}} (B : Set (Opens Y.carrier)) (U : Opens Y.carrier) :
+def basisCoverOpens {Y : AlgebraicGeometry.RingedSpace.{u, u}} (B : Set (Opens Y.carrier)) (U : Opens Y.carrier) :
     BasisCover B U → Opens Y.carrier :=
   fun i => i.val
 
 /-- Every open is the supremum of the basis opens it contains. -/
-lemma eq_iSup_basisCoverOpens {Y : RingedSpace.{u, u}} {B : Set (Opens Y.carrier)}
+lemma eq_iSup_basisCoverOpens {Y : AlgebraicGeometry.RingedSpace.{u, u}} {B : Set (Opens Y.carrier)}
     (hB : Opens.IsBasis B) (U : Opens Y.carrier) :
     U = iSup (basisCoverOpens B U) := by
   apply le_antisymm
@@ -206,7 +208,7 @@ lemma eq_iSup_basisCoverOpens {Y : RingedSpace.{u, u}} {B : Set (Opens Y.carrier
     exact hVU
 
 /-- Sheaf separation: two sections that agree on a cover are equal. -/
-lemma sheaf_separation {X : RingedSpace.{u, u}} (F : ModuleSheaf X)
+lemma sheaf_separation {X : AlgebraicGeometry.RingedSpace.{u, u}} (F : ModuleSheaf X)
     {U : Opens X.carrier} {ι : Type u} (V : ι → Opens X.carrier)
     (hcover : U = iSup V)
     (s t : F.obj U)
@@ -242,7 +244,7 @@ lemma sheaf_separation {X : RingedSpace.{u, u}} (F : ModuleSheaf X)
   exact (hsheaf V sf hcompat).unique hglue_s hglue_t
 
 /-- Sheaf gluing: a compatible family can be glued to a unique section over the sup. -/
-lemma sheaf_gluing {X : RingedSpace.{u, u}} (F : ModuleSheaf X)
+lemma sheaf_gluing {X : AlgebraicGeometry.RingedSpace.{u, u}} (F : ModuleSheaf X)
     {ι : Type u} (V : ι → Opens X.carrier)
     (sf : (i : ι) → F.obj (V i))
     (hcompat : ∀ i j, F.res (inf_le_left (a := V i) (b := V j)) (sf i) =
@@ -275,7 +277,7 @@ lemma sheaf_gluing {X : RingedSpace.{u, u}} (F : ModuleSheaf X)
 
 /-- Restriction is functorial: composing restrictions equals restricting by the composed
 inclusion. -/
-private lemma res_comp {X : RingedSpace.{u, u}} (F : ModuleSheaf X)
+private lemma res_comp {X : AlgebraicGeometry.RingedSpace.{u, u}} (F : ModuleSheaf X)
     {U V W : Opens X.carrier} (hVU : V ≤ U) (hWV : W ≤ V) (s : F.obj U) :
     F.res hWV (F.res hVU s) = F.res (le_trans hWV hVU) s := by
   simp only [ModuleSheaf.res]
@@ -290,7 +292,7 @@ private lemma res_comp {X : RingedSpace.{u, u}} (F : ModuleSheaf X)
 
 /-- For `s : G(U)`, the sections `φ_V(s|_V)`, for the basis opens `V ≤ U`, form a compatible family
 on the cover of `f⁻¹U` by the `f⁻¹V`. -/
-lemma basis_family_compatible {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+lemma basis_family_compatible {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
@@ -331,7 +333,7 @@ lemma basis_family_compatible {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (key j inf_le_right _ (hEVij.trans inf_le_right)).symm
 
 /-- The preimage of an open `U` is covered by the preimages of the basis opens contained in `U`. -/
-private lemma map_obj_eq_iSup_basisCover {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+private lemma map_obj_eq_iSup_basisCover {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     {B : Set (Opens Y.carrier)} (hB : Opens.IsBasis B) (U : Opens Y.carrier) :
     (Opens.map f.hom.base).obj U =
       iSup (fun i : BasisCover B U => (Opens.map f.hom.base).obj (basisCoverOpens B U i)) := by
@@ -344,7 +346,7 @@ private lemma map_obj_eq_iSup_basisCover {X Y : RingedSpace.{u, u}} (f : X ⟶ Y
 
 /-- Two sections over `f⁻¹U` are equal if they have equal restrictions to `f⁻¹V` for every basis
 open `V ≤ U`. -/
-private lemma eq_of_res_eq_of_basis {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (F : ModuleSheaf X)
+private lemma eq_of_res_eq_of_basis {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y) (F : ModuleSheaf X)
     {B : Set (Opens Y.carrier)} (hB : Opens.IsBasis B) {U : Opens Y.carrier}
     {s t : F.obj ((Opens.map f.hom.base).obj U)}
     (h : ∀ V (_ : V ∈ B) (hVU : V ≤ U),
@@ -355,7 +357,7 @@ private lemma eq_of_res_eq_of_basis {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (F 
 
 /-- For `s : G(U)`, the section of `F` over `f⁻¹U` whose restriction to `f⁻¹V` is `φ_V(s|_V)` for
 every `V ∈ B` with `V ≤ U`, obtained by gluing. -/
-noncomputable def glueBasisMap {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+noncomputable def glueBasisMap {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
@@ -383,14 +385,14 @@ noncomputable def glueBasisMap {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   exact hcover ▸ hexists.choose
 
 /-- Restriction commutes with transport along an equality of the source open. -/
-private lemma res_eq_mpr {X : RingedSpace.{u, u}} (F : ModuleSheaf X)
+private lemma res_eq_mpr {X : AlgebraicGeometry.RingedSpace.{u, u}} (F : ModuleSheaf X)
     {U U' V : Opens X.carrier} (heq : U = U') (hVU : V ≤ U) (s : F.obj U') :
     F.res hVU (heq ▸ s) = F.res (heq ▸ hVU) s := by
   subst heq; rfl
 
 /-- For `V ∈ B` with `V ≤ U`, the restriction of `glueBasisMap f G F B hB φ U s` to `f⁻¹V` is
 `φ_V(s|_V)`. -/
-lemma glueBasisMap_res {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+lemma glueBasisMap_res {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
@@ -406,7 +408,7 @@ lemma glueBasisMap_res {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     ((sheaf_gluing F _ _ (basis_family_compatible f G F B hB φ U s)).choose_spec.1 ⟨V, hV, hVU⟩)
 
 /-- `glueBasisMap` is additive. -/
-lemma glueBasisMap_add {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+lemma glueBasisMap_add {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
@@ -418,7 +420,7 @@ lemma glueBasisMap_add {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   simp only [map_add, glueBasisMap_res f G F B hB φ _ _ V hV hVU]
 
 /-- `glueBasisMap` maps zero to zero. -/
-lemma glueBasisMap_zero {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+lemma glueBasisMap_zero {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
@@ -429,31 +431,31 @@ lemma glueBasisMap_zero {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   simp only [map_zero, glueBasisMap_res f G F B hB φ _ _ V hV hVU]
 
 /-- `glueBasisMap` is `O_Y(U)`-linear through `f^♯_U`. -/
-lemma glueBasisMap_smul {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+lemma glueBasisMap_smul {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
     (φ : FMapOnBasis f G F B)
-    (U : Opens Y.carrier) (a : Y.sections U) (s : G.obj U) :
+    (U : Opens Y.carrier) (a : (AlgebraicGeometry.RingedSpace.sections Y U)) (s : G.obj U) :
     glueBasisMap f G F B hB φ U (a • s) =
     (cApp f U a) • glueBasisMap f G F B hB φ U s := by
   refine eq_of_res_eq_of_basis f F hB fun V hV hVU => ?_
-  have step3 : X.resRing ((Opens.map f.hom.base).map (homOfLE hVU)).le (cApp f U a) =
-      cApp f V (Y.resRing hVU a) := by
+  have step3 : (AlgebraicGeometry.RingedSpace.resRing X ((Opens.map f.hom.base).map (homOfLE hVU)).le (cApp f U a)) =
+      cApp f V ((AlgebraicGeometry.RingedSpace.resRing Y hVU a)) := by
     simp only [resRing, cApp]
     exact (congr_arg (fun g => g.hom a) (f.hom.c.naturality (homOfLE hVU).op)).symm
   have step1 : F.res ((Opens.map f.hom.base).map (homOfLE hVU)).le
       (cApp f U a • glueBasisMap f G F B hB φ U s) =
-      X.resRing ((Opens.map f.hom.base).map (homOfLE hVU)).le (cApp f U a) •
+      (AlgebraicGeometry.RingedSpace.resRing X ((Opens.map f.hom.base).map (homOfLE hVU)).le (cApp f U a)) •
         F.res ((Opens.map f.hom.base).map (homOfLE hVU)).le (glueBasisMap f G F B hB φ U s) :=
     PresheafOfModules.map_smul F.toPresheaf _ _ _
-  have g_smul : G.res hVU (a • s) = (Y.resRing hVU a) • G.res hVU s :=
+  have g_smul : G.res hVU (a • s) = ((AlgebraicGeometry.RingedSpace.resRing Y hVU a)) • G.res hVU s :=
     PresheafOfModules.map_smul G.toPresheaf (homOfLE hVU).op a s
   rw [step1, step3, glueBasisMap_res f G F B hB φ U s V hV hVU,
     glueBasisMap_res f G F B hB φ U (a • s) V hV hVU, g_smul, φ.app_smul]
 
 /-- `glueBasisMap` commutes with restriction. -/
-lemma glueBasisMap_natural {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+lemma glueBasisMap_natural {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
@@ -466,7 +468,7 @@ lemma glueBasisMap_natural {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     glueBasisMap_res f G F B hB φ _ _ V hV hVU', res_comp G]
 
 /-- On a basis open `V`, `glueBasisMap` agrees with `φ_V`. -/
-lemma glueBasisMap_basis {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+lemma glueBasisMap_basis {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
@@ -478,7 +480,7 @@ lemma glueBasisMap_basis {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   exact (congr_fun (congrArg DFunLike.coe (φ.naturality hV hW hWV)) s).symm
 
 /-- An `f`-map `Ψ` restricting to `φ` on `B` agrees with `glueBasisMap` on every open. -/
-lemma app_eq_glueBasisMap {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+lemma app_eq_glueBasisMap {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
@@ -504,7 +506,7 @@ $\varphi_V : \mathcal{G}(V) \to \mathcal{F}(f^{-1}V)$ for $V \in \mathcal{B}$,
 there exists a unique $f$-map $\varphi : \mathcal{G} \to \mathcal{F}$ whose
 basis-restricted family equals $\{\varphi_V\}_{V \in \mathcal{B}}$. -/
 @[stacks 009W, ega "0 3.2.5" "special case"]
-theorem existsUnique_fMap_of_basis {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+theorem existsUnique_fMap_of_basis {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : ModuleSheaf Y) (F : ModuleSheaf X)
     (B : Set (Opens Y.carrier))
     (hB : Opens.IsBasis B)
@@ -539,3 +541,4 @@ theorem existsUnique_fMap_of_basis {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   exact funext (fun V => AddMonoidHom.ext (heq V))
 
 end AlgebraicGeometry.RingedSpace
+end Stacks

@@ -39,7 +39,7 @@ as one proposition:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open scoped AlgebraicGeometry
 
 universe u
@@ -48,16 +48,16 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **A family of higher direct images with compact support**: to a separated morphism of finite
@@ -65,10 +65,10 @@ type `g : U ⟶ W` of noetherian schemes, a compactification `j` of `g`, an ℓ-
 and `r : ℕ`, an ℓ-adic sheaf `R g j G r` on `W`, in the role of `Rʳ g_! G`. The properties of
 `Rʳ g_!` used in the induction step of Weil II are stated for such a family. -/
 abbrev LAdicSheaf.HigherDirectImageFamily : Type (u + 2) :=
-  ∀ {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
+  ∀ {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
     [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
     [IsSeparated (B.inclusion.map g)],
-    CompactificationOf (Over.mk (B.inclusion.map g)) → LAdicSheaf.{u, u + 1} B U ℓ → ℕ →
+    AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)) → LAdicSheaf.{u, u + 1} B U ℓ → ℕ →
       LAdicSheaf.{u, u + 1} B W ℓ
 
 variable {B ℓ}
@@ -81,18 +81,18 @@ weights `≤ b + r + i` along `ι`, then for some compactification of `U` the ei
 def LAdicSheaf.LerayWeightInput (R : LAdicSheaf.HigherDirectImageFamily B ℓ) : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q),
-    ℓ ≠ p → ∀ (ι : ℚ_[ℓ] →+* ℂ) (U W : B.Scheme) [IsNoetherian U.obj] [IsNoetherian W.obj]
+    ℓ ≠ p → ∀ (ι : ℚ_[ℓ] →+* ℂ) (U W : B.Scheme) [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj]
       (g : U ⟶ W) [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-      [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+      [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
       (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW] [QuasiCompact fW] [IsSeparated fW]
       (G : LAdicSheaf.{u, u + 1} B U ℓ) (b : ℤ),
-      (∀ (r : ℕ) (jW : CompactificationOf (Over.mk fW)) (i : ℤ) [FiniteDimensional ℚ_[ℓ]
+      (∀ (r : ℕ) (jW : AlgebraicGeometry.CompactificationOf (Over.mk fW)) (i : ℤ) [FiniteDimensional ℚ_[ℓ]
           (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B W ℓ fW jW kbar
             (R g jg G r) i)],
         IsCharpolyNormMixedOfWeightLE (p ^ q) ι (b + r + i)
           (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B W ℓ fW jW kbar p q hcard
             (R g jg G r) i).hom) →
-      ∃ jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)), ∀ (i : ℤ)
+      ∃ jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)), ∀ (i : ℤ)
         [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ
           (B.inclusion.map g ≫ fW) jU kbar G i)],
         IsCharpolyNormMixedOfWeightLE (p ^ q) ι (b + i)
@@ -106,12 +106,12 @@ of the finite field `κ(w)` on `Hʳ_c` of the fibre `U_w = U ×_W Spec κ(w)` ov
 coefficients in `G|_{U_w} ⊗ ℚ_ℓ`, for one compactification of `U_w` over `κ(w)` serving every
 `G` and every `r`. -/
 def LAdicSheaf.HigherDirectImageStalkInput (R : LAdicSheaf.HigherDirectImageFamily B ℓ) : Prop :=
-  ∀ (k : Type u) [Field k] [Fintype k] (U W : B.Scheme) [IsNoetherian U.obj] [IsNoetherian W.obj]
+  ∀ (k : Type u) [Field k] [Fintype k] (U W : B.Scheme) [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj]
     (g : U ⟶ W) [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+    [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
     (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
     (w : closedPoints W.obj) (hB : B.Contains ((B.inclusion.map g).fiber w.val))
-    [IsNoetherian ((B.inclusion.map g).fiber w.val)]
+    [AlgebraicGeometry.IsNoetherian ((B.inclusion.map g).fiber w.val)]
     [LocallyOfFiniteType ((B.inclusion.map g).fiberToSpecResidueField w.val)]
     [QuasiCompact ((B.inclusion.map g).fiberToSpecResidueField w.val)]
     [IsSeparated ((B.inclusion.map g).fiberToSpecResidueField w.val)]
@@ -119,7 +119,7 @@ def LAdicSheaf.HigherDirectImageStalkInput (R : LAdicSheaf.HigherDirectImageFami
     [Algebra (W.obj.residueField w.val) kbar] [IsAlgClosure (W.obj.residueField w.val) kbar]
     (p n : ℕ) [Fact p.Prime] [CharP (W.obj.residueField w.val) p]
     (hcard : Fintype.card (W.obj.residueField w.val) = p ^ n),
-    ∃ jw : CompactificationOf (Over.mk ((B.inclusion.map g).fiberToSpecResidueField w.val)),
+    ∃ jw : AlgebraicGeometry.CompactificationOf (Over.mk ((B.inclusion.map g).fiberToSpecResidueField w.val)),
       ∀ (G : LAdicSheaf.{u, u + 1} B U ℓ) (r : ℕ) [FiniteDimensional ℚ_[ℓ]
         (LAdicSheaf.rationalGeometricCompactlySupportedCohomology
           (k := W.obj.residueField w.val) B (B.obj ((B.inclusion.map g).fiber w.val) hB) ℓ
@@ -141,14 +141,14 @@ def LAdicSheaf.HigherDirectImageStalkInput (R : LAdicSheaf.HigherDirectImageFami
 `V' ⊆ V`, with `g' : U' ⟶ V'` the base change of `g`, every `Rʳ g'_! (G|_{U'})` is lisse. -/
 def LAdicSheaf.HigherDirectImageLisseLocusInput (R : LAdicSheaf.HigherDirectImageFamily B ℓ) :
     Prop :=
-  ∀ (U W : B.Scheme) [IsNoetherian U.obj] [IsNoetherian W.obj] [IsReduced W.obj] (g : U ⟶ W)
+  ∀ (U W : B.Scheme) [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] [AlgebraicGeometry.IsReduced W.obj] (g : U ⟶ W)
     [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
     [IsSeparated (B.inclusion.map g)] (G : LAdicSheaf.{u, u + 1} B U ℓ), G.IsLisse →
     Nonempty W.obj → ∃ (V : B.Scheme) (jV : V ⟶ W), IsOpenImmersion (B.inclusion.map jV) ∧
-      Nonempty V.obj ∧ ∀ (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj]
+      Nonempty V.obj ∧ ∀ (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
         (jV' : V' ⟶ V) (jU : U' ⟶ U) (g' : U' ⟶ V') [LocallyOfFiniteType (B.inclusion.map g')]
         [QuasiCompact (B.inclusion.map g')] [IsSeparated (B.inclusion.map g')]
-        (jg' : CompactificationOf (Over.mk (B.inclusion.map g'))),
+        (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g'))),
         IsOpenImmersion (B.inclusion.map jV') →
         IsPullback (B.inclusion.map jU) (B.inclusion.map g') (B.inclusion.map g)
           (B.inclusion.map (jV' ≫ jV)) →
@@ -165,7 +165,7 @@ def LAdicSheaf.HigherDirectImageRealizableInput (R : LAdicSheaf.HigherDirectImag
     Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (p n : ℕ) [Fact p.Prime] [CharP k p],
     Fintype.card k = p ^ n → ℓ ≠ p → ∀ (q : ℕ) (ι : ℚ_[ℓ] →+* ℂ) (U W : B.Scheme)
-    [IsNoetherian U.obj] [IsNoetherian W.obj] [IsReduced W.obj] (g : U ⟶ W)
+    [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] [AlgebraicGeometry.IsReduced W.obj] (g : U ⟶ W)
     [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
     [IsSeparated (B.inclusion.map g)] [SmoothOfRelativeDimension 1 (B.inclusion.map g)]
     [IsAffineHom (B.inclusion.map g)]
@@ -175,10 +175,10 @@ def LAdicSheaf.HigherDirectImageRealizableInput (R : LAdicSheaf.HigherDirectImag
     LAdicSheaf.IsIotaRealizable B U ℓ (B.inclusion.map g ≫ fW) G ι →
     IrreducibleSpace W.obj → Nonempty U.obj →
     ∃ (V : B.Scheme) (jV : V ⟶ W), IsOpenImmersion (B.inclusion.map jV) ∧
-      Nonempty V.obj ∧ ∀ (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj]
+      Nonempty V.obj ∧ ∀ (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
         (jV' : V' ⟶ V) (jU : U' ⟶ U) (g' : U' ⟶ V') [LocallyOfFiniteType (B.inclusion.map g')]
         [QuasiCompact (B.inclusion.map g')] [IsSeparated (B.inclusion.map g')]
-        (jg' : CompactificationOf (Over.mk (B.inclusion.map g'))),
+        (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g'))),
         IsOpenImmersion (B.inclusion.map jV') →
         IsPullback (B.inclusion.map jU) (B.inclusion.map g') (B.inclusion.map g)
           (B.inclusion.map (jV' ≫ jV)) →
@@ -193,7 +193,7 @@ the finite levels and finite dimensional rational compactly supported cohomology
 def LAdicSheaf.FiniteCompactSupportCohomologyInput : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p], Fintype.card k = p ^ q →
-    ℓ ≠ p → ∀ (X : B.Scheme) [IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
+    ℓ ≠ p → ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
       [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f],
       LAdicSheaf.HasFiniteCompactSupportCohomology B ℓ kbar X f
 
@@ -203,9 +203,9 @@ compactification of `X` used to define it. -/
 def LAdicSheaf.CompactSupportCompactificationIndependenceInput : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q),
-    ℓ ≠ p → ∀ (X : B.Scheme) [IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
+    ℓ ≠ p → ∀ (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] (f : X.obj ⟶ Spec (.of k))
       [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-      (j₁ j₂ : CompactificationOf (Over.mk f)) (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
+      (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
       [FiniteDimensional ℚ_[ℓ]
         (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j₁ kbar F i)]
       [FiniteDimensional ℚ_[ℓ]

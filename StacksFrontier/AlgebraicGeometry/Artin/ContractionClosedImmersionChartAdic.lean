@@ -21,13 +21,15 @@ factors through the quotient stage `Spec (A^∧ ⧸ I ^ (n + 1) A^∧)` of the q
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section AdicTopology
 
@@ -91,8 +93,8 @@ end AdicTopology
 
 section Stage
 
-variable {A : Type u} [CommRing A] [IsNoetherianRing A] (hA : B.Contains (Spec (.of A)))
-  (f : Spec (.of A) ⟶ S) (I : Ideal A) (hI : I.FG)
+variable {A : Type u} [CommRing A] [IsNoetherianRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+  (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (I : Ideal A) (hI : I.FG)
 
 /-- The `I`-adic module topology on the `I`-adic completion `A^∧`. -/
 noncomputable local instance instTopologicalSpaceAdicCompletionChart :
@@ -117,7 +119,7 @@ theorem exists_stage_factor (n : ℕ) {V : BigFppfOver B S hS} (v : V ⟶ affine
           (quotientSystemCompatible_adicQuotientSystem B S hS hA f I hI)
           (adicCompletionPowStageIdeal I hI n) = v ∧
         ∀ a : A, ((BigFppfOver.toScheme B S hS).map v').appTop
-          ((Scheme.ΓSpecIso
+          ((AlgebraicGeometry.Scheme.ΓSpecIso
               (CommRingCat.of (AdicCompletion I A ⧸ (adicCompletionPowStageIdeal I hI n).val))).inv
             (Ideal.Quotient.mk (adicCompletionPowStageIdeal I hI n).val
               (algebraMap A (AdicCompletion I A) a))) =
@@ -134,15 +136,15 @@ theorem exists_stage_factor (n : ℕ) {V : BigFppfOver B S hS} (v : V ⟶ affine
     hv a (mem_pow_of_algebraMap_mem_map_pow I (n + 1) (Ideal.Quotient.eq_zero_iff_mem.1 ha))
   let ψ := q.liftOfSurjective hq ⟨chartRing v, hker⟩
   have hψ : ψ.comp q = chartRing v := q.liftOfSurjective_comp hq ⟨chartRing v, hker⟩
-  let g : (BigFppfOver.toScheme B S hS).obj V ⟶ Spec (CommRingCat.of
+  let g : (BigFppfOver.toScheme B S hS).obj V ⟶ AlgebraicGeometry.Spec (CommRingCat.of
       (AdicCompletion I A ⧸ J.val)) :=
-    ((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ Spec.map (CommRingCat.ofHom ψ)
-  have hg : g ≫ Spec.map (CommRingCat.ofHom q) = (BigFppfOver.toScheme B S hS).map v := by
-    rw [Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hψ]
+    ((BigFppfOver.toScheme B S hS).obj V).toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)
+  have hg : g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom q) = (BigFppfOver.toScheme B S hS).map v := by
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hψ]
     exact toSpecΓ_comp_spec_chartRing v
   let Q := quotientStageToAffine B S hS hA f I (adicQuotientSystem B S hS hA f I hI)
     (quotientSystemCompatible_adicQuotientSystem B S hS hA f I hI) J
-  have hQ : (BigFppfOver.toScheme B S hS).map Q = Spec.map (CommRingCat.ofHom q) := rfl
+  have hQ : (BigFppfOver.toScheme B S hS).map Q = AlgebraicGeometry.Spec.map (CommRingCat.ofHom q) := rfl
   let v' : V ⟶ (BigAffineFppf.inclusion B S hS).obj
       ((adicQuotientSystem B S hS hA f I hI).stage J) :=
     Over.homMk (ObjectProperty.homMk g) (by
@@ -154,12 +156,12 @@ theorem exists_stage_factor (n : ℕ) {V : BigFppfOver B S hS} (v : V ⟶ affine
   · apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     exact hg
-  · have key : (Spec.map (CommRingCat.ofHom q)).appTop ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a)
-        = (Scheme.ΓSpecIso (CommRingCat.of (AdicCompletion I A ⧸ J.val))).inv (q a) :=
-      (congrArg (fun φ => φ.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom q))).symm
+  · have key : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q)).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv a)
+        = (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (AdicCompletion I A ⧸ J.val))).inv (q a) :=
+      (congrArg (fun φ => φ.hom a) (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom q))).symm
     have e : chartRing v a = ((BigFppfOver.toScheme B S hS).map v').appTop
-        ((Spec.map (CommRingCat.ofHom q)).appTop ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a)) := by
-      change ((Scheme.ΓSpecIso _).inv ≫ ((BigFppfOver.toScheme B S hS).map v).appTop).hom a = _
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom q)).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv a)) := by
+      change ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ ((BigFppfOver.toScheme B S hS).map v).appTop).hom a = _
       rw [← hg]
       rfl
     rw [e, key]
@@ -168,3 +170,4 @@ theorem exists_stage_factor (n : ℕ) {V : BigFppfOver B S hS} (v : V ⟶ affine
 end Stage
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

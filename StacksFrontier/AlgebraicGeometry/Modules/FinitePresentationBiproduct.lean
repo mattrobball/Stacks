@@ -22,19 +22,22 @@ is of finite presentation.
   modules on a scheme is finitely presented.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.SheafOfModules
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The restriction of a presentation of `M|_U` to a smaller open `V ≤ U`. -/
-noncomputable def presentationOfLE {X : Scheme.{u}} {U V : X.Opens} (h : V ≤ U) (M : X.Modules)
+noncomputable def presentationOfLE {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (h : V ≤ U) (M : X.Modules)
     (P : (M.over U).Presentation) : (M.over V).Presentation := by
   let f : V ⟶ U := homOfLE h
   let F := SheafOfModules.overMap X.ringCatSheaf f
@@ -46,7 +49,7 @@ noncomputable def presentationOfLE {X : Scheme.{u}} {U V : X.Opens} (h : V ≤ U
   exact P'.ofIsIso e.hom
 
 /-- The restriction of a finite presentation to a smaller open is finite. -/
-theorem isFinite_presentationOfLE {X : Scheme.{u}} {U V : X.Opens} (h : V ≤ U) (M : X.Modules)
+theorem isFinite_presentationOfLE {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (h : V ≤ U) (M : X.Modules)
     (P : (M.over U).Presentation) [P.IsFinite] :
     (presentationOfLE h M P).IsFinite := by
   unfold presentationOfLE
@@ -65,7 +68,7 @@ theorem isFinite_presentationOfLE {X : Scheme.{u}} {U V : X.Opens} (h : V ≤ U)
 
 /-- The restriction of a biproduct of two modules to an open is the biproduct of their
 restrictions. -/
-noncomputable def overBiprodIso {X : Scheme.{u}} (A B : X.Modules) [HasBinaryBiproduct A B]
+noncomputable def overBiprodIso {X : AlgebraicGeometry.Scheme.{u}} (A B : X.Modules) [HasBinaryBiproduct A B]
     (U : X.Opens) : (A ⊞ B).over U ≅ (A.over U) ⊞ (B.over U) := by
   letI : Abelian (SheafOfModules (X.ringCatSheaf.over U)) := inferInstance
   letI : HasBinaryBiproducts (SheafOfModules (X.ringCatSheaf.over U)) :=
@@ -80,7 +83,7 @@ noncomputable def overBiprodIso {X : Scheme.{u}} (A B : X.Modules) [HasBinaryBip
 end Scheme.Modules
 
 /-- **A biproduct of two finitely presented modules on a scheme is finitely presented.** -/
-theorem isFinitePresentation_biprod {X : Scheme.{u}} (A B : X.Modules)
+theorem isFinitePresentation_biprod {X : AlgebraicGeometry.Scheme.{u}} (A B : X.Modules)
     [A.IsFinitePresentation] [B.IsFinitePresentation] :
     (A ⊞ B).IsFinitePresentation := by
   classical
@@ -95,8 +98,8 @@ theorem isFinitePresentation_biprod {X : Scheme.{u}} (A B : X.Modules)
     Scheme.Modules.presentationOfLE (inf_le_right : U ij ≤ qB.X ij.2) B (qB.presentation ij.2)
   have hP (ij) : (P ij).IsFinite := Scheme.Modules.isFinite_presentationOfLE _ _ _
   have hQ (ij) : (Q ij).IsFinite := Scheme.Modules.isFinite_presentationOfLE _ _ _
-  let T (ij) := (P ij).biprod (Q ij)
-  have hT (ij) : (T ij).IsFinite := Presentation.isFinite_biprod _ _
+  let T (ij) := (SheafOfModules.Presentation.biprod (P ij) (Q ij))
+  have hT (ij) : (T ij).IsFinite := SheafOfModules.Presentation.isFinite_biprod _ _
   let q : (A ⊞ B).QuasicoherentData.{u} :=
     { I := qA.I × qB.I
       X := U
@@ -118,3 +121,4 @@ theorem isFinitePresentation_biprod {X : Scheme.{u}} (A B : X.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

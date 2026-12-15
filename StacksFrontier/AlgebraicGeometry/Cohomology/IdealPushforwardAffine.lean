@@ -69,7 +69,7 @@ namespace Stacks.AlgebraicGeometry.AffineIdealPushforward
 
 section
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- Transporting `Scheme.Hom.appLE` along equalities of the opens involved. -/
 private theorem appLE_hom_heq {X Y : Scheme.{u}} (f : Y ⟶ X)

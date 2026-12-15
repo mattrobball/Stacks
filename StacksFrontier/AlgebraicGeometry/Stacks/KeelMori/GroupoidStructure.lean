@@ -35,11 +35,13 @@ Each is obtained from the universal property of a categorical moduli space.
   pasting lemma for categories fibred in groupoids.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe v₁ u₁
 
@@ -64,16 +66,17 @@ noncomputable def isTwoFibreProduct_of_isTwoFibreProduct_paste'
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Equalities of 1-morphisms into the category attached to a presheaf -/
 
 section Discrete
 
-variable {A A' A'' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {A A' A'' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Composition of 1-morphisms into the category attached to a presheaf is associative on the
@@ -98,7 +101,7 @@ theorem discrete_whiskerLeft (x : A ⟶ A') {y z : A' ⟶ fibredCategory B S hS 
 
 /-- Chasing a 1-morphism through two commuting squares into the category attached to a presheaf:
 if `x ≫ m = u ≫ φ` and `φ ≫ s = p ≫ q`, then `x ≫ (m ≫ s) = (u ≫ p) ≫ q`. -/
-private theorem discrete_comp_comp_eq {A₁ A₂ : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+private theorem discrete_comp_comp_eq {A₁ A₂ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
     (BigFppfOver B S hS)} {x : A ⟶ A'} {m : A' ⟶ A''} {s : A'' ⟶ fibredCategory B S hS F}
     {u : A ⟶ A₁} {φ : A₁ ⟶ A''} {p : A₁ ⟶ A₂} {q : A₂ ⟶ fibredCategory B S hS F}
     (hm : x ≫ m = u ≫ φ) (hs : φ ≫ s = p ≫ q) : x ≫ (m ≫ s) = (u ≫ p) ≫ q :=
@@ -113,7 +116,7 @@ end Discrete
 /-- A categorical moduli space `p` out of `𝒳` factors every 1-morphism `𝒳 ⟶ Y` through a morphism
 of schemes `X ⟶ Y`, up to the equality of 1-morphisms. -/
 private theorem exists_hom_of_isCategoricalModuliSpace
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {X Y : BigFppfOver B S hS} {p : 𝒳 ⟶ fibredCategory B S hS (yoneda.obj X)}
     (hp : IsCategoricalModuliSpace B S hS ⟨yoneda.obj X, isAlgebraicSpace_yoneda B S hS X⟩ p)
     (w : 𝒳 ⟶ fibredCategory B S hS (yoneda.obj Y)) :
@@ -126,14 +129,14 @@ private theorem exists_hom_of_isCategoricalModuliSpace
 /-- **A 2-fibre product over the category attached to a presheaf may be read with equal
 projections, over equal legs, and with any filler.** -/
 noncomputable def isTwoFibreProduct_congr_of_discrete'
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a a' : 𝒴 ⟶ fibredCategory B S hS F} {f f' : 𝒳 ⟶ fibredCategory B S hS F}
     (ha : a = a') (hf : f = f')
-    (P : Bicategory.TwoCommSq a f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq a f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     {x : P.pt ⟶ 𝒴} {y : P.pt ⟶ 𝒳} (hx : P.fst = x) (hy : P.snd = y)
     (φ : x ≫ a' ≅ y ≫ f') :
-    Bicategory.IsTwoFibreProduct (⟨P.pt, x, y, φ⟩ : Bicategory.TwoCommSq a' f') := by
+    CategoryTheory.Bicategory.IsTwoFibreProduct (⟨P.pt, x, y, φ⟩ : CategoryTheory.Bicategory.TwoCommSq a' f') := by
   subst ha hf hx hy
   exact isTwoFibreProduct_of_eq_of_discrete B S hS P hP φ
 
@@ -144,12 +147,12 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} (C : KeelMoriCover B S hS 𝒳)
 /-! ### The identity -/
 
 /-- The diagonal square `(𝒳 i, 𝟙, 𝟙)` over the cospan `(g i, g i)`. -/
-noncomputable abbrev diagSq (i : C.ι) : Bicategory.TwoCommSq (C.map i) (C.map i) :=
+noncomputable abbrev diagSq (i : C.ι) : CategoryTheory.Bicategory.TwoCommSq (C.map i) (C.map i) :=
   ⟨C.obj i, 𝟙 _, 𝟙 _, Iso.refl _⟩
 
 /-- The diagonal `𝒳 i ⟶ 𝒳 i ×_𝒳 𝒳 i`, with its comparisons to the two projections. -/
-noncomputable def diag (i : C.ι) : Bicategory.TwoCommSq.PreHom (C.diagSq i) (C.pairSq i i) :=
-  Bicategory.twoFibreProductPreHom
+noncomputable def diag (i : C.ι) : CategoryTheory.Bicategory.TwoCommSq.PreHom (C.diagSq i) (C.pairSq i i) :=
+  CategoryTheory.Bicategory.twoFibreProductPreHom
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (C.map i) (C.map i)) _
 
 /-- There is a morphism `e : M i ⟶ N i i` through which the moduli map `f i` composed with `e`
@@ -188,7 +191,7 @@ theorem e_comp_s (i : C.ι) : C.e i ≫ C.s i i = 𝟙 _ := by
   refine C.hom_ext_M _ _ ?_
   rw [associatedMap_yoneda_comp, associatedMap_yoneda_id]
   exact (discrete_comp_comp_eq (C.f_comp_e i) (C.φ_comp_s i i)).trans
-    ((discrete_whisker (Bicategory.InducedBicategory.isoHom (C.diag i).isoFst).inv _).trans
+    ((discrete_whisker (CategoryTheory.Bicategory.InducedBicategory.isoHom (C.diag i).isoFst).inv _).trans
       ((discrete_id_comp _).trans (hom_eq_of_hom₂ B S hS (Bicategory.rightUnitor _).hom).symm))
 
 /-- The identity is a section of the target: `e i ≫ t i i = 𝟙 (M i)`. -/
@@ -196,7 +199,7 @@ theorem e_comp_t (i : C.ι) : C.e i ≫ C.t i i = 𝟙 _ := by
   refine C.hom_ext_M _ _ ?_
   rw [associatedMap_yoneda_comp, associatedMap_yoneda_id]
   exact (discrete_comp_comp_eq (C.f_comp_e i) (C.φ_comp_t i i)).trans
-    ((discrete_whisker (Bicategory.InducedBicategory.isoHom (C.diag i).isoSnd).inv _).trans
+    ((discrete_whisker (CategoryTheory.Bicategory.InducedBicategory.isoHom (C.diag i).isoSnd).inv _).trans
       ((discrete_id_comp _).trans (hom_eq_of_hom₂ B S hS (Bicategory.rightUnitor _).hom).symm))
 
 /-! ### The second morphism of a pair is separated and étale -/
@@ -205,7 +208,7 @@ theorem e_comp_t (i : C.ι) : C.e i ≫ C.t i i = 𝟙 _ := by
 isomorphism `e : N i j ≅ N'` and a separated étale `s' : N' ⟶ M j` with `t i j = e.hom ≫ s'`. -/
 theorem exists_t_eq (i j : C.ι) :
     ∃ (N' : BigFppfOver B S hS) (e : C.N i j ≅ N') (s' : N' ⟶ C.M j),
-      Etale ((BigFppfOver.toScheme B S hS).map s') ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s') ∧
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map s') ∧
       C.t i j = e.hom ≫ s' := by
   obtain ⟨N', φ', s', hcomm, het, hsep, ⟨hP⟩⟩ :=
@@ -234,7 +237,7 @@ theorem exists_t_eq (i j : C.ι) :
           (associatedMap B S hS (yoneda.map s')).val) := discrete_assoc _ _ _
 
 /-- The morphism `t i j : N i j ⟶ M j` is étale. -/
-instance etale_t (i j : C.ι) : Etale ((BigFppfOver.toScheme B S hS).map (C.t i j)) := by
+instance etale_t (i j : C.ι) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (C.t i j)) := by
   obtain ⟨N', e, s', het, -, h⟩ := C.exists_t_eq i j
   rw [h, Functor.map_comp]
   infer_instance
@@ -250,8 +253,8 @@ instance isSeparated_t (i j : C.ι) :
 
 /-- The exchange of factors `𝒳 i ×_𝒳 𝒳 j ⟶ 𝒳 j ×_𝒳 𝒳 i`, with its comparisons. -/
 noncomputable def swap (i j : C.ι) :
-    Bicategory.TwoCommSq.PreHom (C.pairSq i j).swap (C.pairSq j i) :=
-  Bicategory.twoFibreProductPreHom
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (C.pairSq i j).swap (C.pairSq j i) :=
+  CategoryTheory.Bicategory.twoFibreProductPreHom
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (C.map j) (C.map i)) _
 
 /-- There is a morphism `v : N i j ⟶ N j i` such that `φ i j` composed with `v` agrees with the
@@ -277,7 +280,7 @@ theorem inv_comp_s (i j : C.ι) : C.inv i j ≫ C.s j i = C.t i j := by
   refine C.hom_ext_N _ _ ?_
   rw [associatedMap_yoneda_comp]
   exact (discrete_comp_comp_eq (C.φ_comp_inv i j) (C.φ_comp_s j i)).trans
-    ((discrete_whisker (Bicategory.InducedBicategory.isoHom (C.swap i j).isoFst).inv _).trans
+    ((discrete_whisker (CategoryTheory.Bicategory.InducedBicategory.isoHom (C.swap i j).isoFst).inv _).trans
       (C.φ_comp_t i j).symm)
 
 /-- The inverse exchanges target and source: `inv i j ≫ t j i = s i j`. -/
@@ -285,20 +288,20 @@ theorem inv_comp_t (i j : C.ι) : C.inv i j ≫ C.t j i = C.s i j := by
   refine C.hom_ext_N _ _ ?_
   rw [associatedMap_yoneda_comp]
   exact (discrete_comp_comp_eq (C.φ_comp_inv i j) (C.φ_comp_t j i)).trans
-    ((discrete_whisker (Bicategory.InducedBicategory.isoHom (C.swap i j).isoSnd).inv _).trans
+    ((discrete_whisker (CategoryTheory.Bicategory.InducedBicategory.isoHom (C.swap i j).isoSnd).inv _).trans
       (C.φ_comp_s i j).symm)
 
 /-! ### The composition -/
 
 /-- The triple product square `(𝒳 i ×_𝒳 𝒳 j) ×_{𝒳 j} (𝒳 j ×_𝒳 𝒳 k)`. -/
-noncomputable abbrev triSq (i j k : C.ι) : Bicategory.TwoCommSq (C.pr₂ i j) (C.pr₁ j k) :=
+noncomputable abbrev triSq (i j k : C.ι) : CategoryTheory.Bicategory.TwoCommSq (C.pr₂ i j) (C.pr₁ j k) :=
   twoFibreProductSquareAlgebraicStacks B S hS (C.pr₂ i j) (C.pr₁ j k)
 
 /-- The triple product `𝒳 i ×_𝒳 𝒳 j ×_𝒳 𝒳 k`. -/
 noncomputable abbrev X₃ (i j k : C.ι) : AlgebraicStacks.{u, w} B S hS := (C.triSq i j k).pt
 
 /-- The scheme `N i j ×_{t, M j, s} N j k`. -/
-noncomputable abbrev P (i j k : C.ι) : BigFppfOver B S hS := pullback (C.t i j) (C.s j k)
+noncomputable abbrev P (i j k : C.ι) : BigFppfOver B S hS := Limits.pullback (C.t i j) (C.s j k)
 
 /-- The first projection of `N i j ×_{t, M j, s} N j k`. -/
 noncomputable abbrev p₁ (i j k : C.ι) : C.P i j k ⟶ C.N i j := pullback.fst _ _
@@ -319,13 +322,13 @@ theorem isPullback_yoneda_P (i j k : C.ι) :
   (C.isPullback_P i j k).map yoneda
 
 /-- The first projection `p₁ : N i j ×_{t, M j, s} N j k ⟶ N i j` is étale. -/
-instance etale_p₁ (i j k : C.ι) : Etale ((BigFppfOver.toScheme B S hS).map (C.p₁ i j k)) :=
-  MorphismProperty.of_isPullback (P := @Etale)
+instance etale_p₁ (i j k : C.ι) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (C.p₁ i j k)) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Etale)
     ((C.isPullback_P i j k).map (BigFppfOver.toScheme B S hS)).flip inferInstance
 
 /-- The square of presheaves `N i j ×_{M j} N j k`, read on the attached categories. -/
 noncomputable abbrev PSq (i j k : C.ι) :
-    Bicategory.TwoCommSq (associatedMap B S hS (yoneda.map (C.t i j))).val
+    CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (yoneda.map (C.t i j))).val
       (associatedMap B S hS (yoneda.map (C.s j k))).val :=
   fibredCategorySquare (C.isPullback_yoneda_P i j k).w
 
@@ -341,7 +344,7 @@ theorem X₃_comm (i j k : C.ι) :
     _ = (C.triSq i j k).fst.hom ≫ ((C.pr₂ i j).hom ≫ (C.f j).hom) := by rw [φ_comp_t]
     _ = ((C.triSq i j k).fst.hom ≫ (C.pr₂ i j).hom) ≫ (C.f j).hom := (discrete_assoc _ _ _).symm
     _ = ((C.triSq i j k).snd.hom ≫ (C.pr₁ j k).hom) ≫ (C.f j).hom :=
-          discrete_whisker (Bicategory.InducedBicategory.isoHom (C.triSq i j k).iso).hom _
+          discrete_whisker (CategoryTheory.Bicategory.InducedBicategory.isoHom (C.triSq i j k).iso).hom _
     _ = (C.triSq i j k).snd.hom ≫ ((C.pr₁ j k).hom ≫ (C.f j).hom) := discrete_assoc _ _ _
     _ = (C.triSq i j k).snd.hom ≫ ((C.φ j k).hom ≫
           (associatedMap B S hS (yoneda.map (C.s j k))).val) := by rw [φ_comp_s]
@@ -350,15 +353,15 @@ theorem X₃_comm (i j k : C.ι) :
 
 /-- The triple product, as a square over the cospan of `N i j ×_{M j} N j k`. -/
 noncomputable abbrev X₃Sq (i j k : C.ι) :
-    Bicategory.TwoCommSq (associatedMap B S hS (yoneda.map (C.t i j))).val
+    CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (yoneda.map (C.t i j))).val
       (associatedMap B S hS (yoneda.map (C.s j k))).val :=
   ⟨(C.X₃ i j k).val, (C.triSq i j k).fst.hom ≫ (C.φ i j).hom,
     (C.triSq i j k).snd.hom ≫ (C.φ j k).hom, eqToIso (C.X₃_comm i j k)⟩
 
 /-- The moduli morphism of the triple product, `𝒳 i ×_𝒳 𝒳 j ×_𝒳 𝒳 k ⟶ N i j ×_{M j} N j k`,
 with its comparisons. -/
-noncomputable def φ₃Pre (i j k : C.ι) : Bicategory.TwoCommSq.PreHom (C.X₃Sq i j k) (C.PSq i j k) :=
-  Bicategory.twoFibreProductPreHom
+noncomputable def φ₃Pre (i j k : C.ι) : CategoryTheory.Bicategory.TwoCommSq.PreHom (C.X₃Sq i j k) (C.PSq i j k) :=
+  CategoryTheory.Bicategory.twoFibreProductPreHom
     (isTwoFibreProduct_fibredCategorySquare (C.isPullback_yoneda_P i j k)) _
 
 /-- The moduli morphism of the triple product. -/
@@ -382,18 +385,18 @@ theorem φ₃_comp_p₂ (i j k : C.ι) :
 
 /-- The square `(𝒳 i ×_𝒳 𝒳 j ×_𝒳 𝒳 k, φ₃, q₁)` over the cospan `(p₁, φ i j)`. -/
 noncomputable abbrev leftSq (i j k : C.ι) :
-    Bicategory.TwoCommSq (associatedMap B S hS (yoneda.map (C.p₁ i j k))).val (C.φ i j).hom :=
+    CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (yoneda.map (C.p₁ i j k))).val (C.φ i j).hom :=
   ⟨(C.X₃ i j k).val, C.φ₃ i j k, (C.triSq i j k).fst.hom, eqToIso (C.φ₃_comp_p₁ i j k)⟩
 
 /-- **The moduli morphism of the triple product is a base change of that of `𝒳 i ×_𝒳 𝒳 j`:**
 `𝒳 i ×_𝒳 𝒳 j ×_𝒳 𝒳 k = (N i j ×_{M j} N j k) ×_{N i j} (𝒳 i ×_𝒳 𝒳 j)`. -/
 noncomputable def isTwoFibreProduct_leftSq (i j k : C.ι) :
-    Bicategory.IsTwoFibreProduct (C.leftSq i j k) := by
-  refine Bicategory.isTwoFibreProduct_of_isTwoFibreProduct_paste' (Q := (C.PSq i j k).swap)
-    (Bicategory.isTwoFibreProduct_swap
+    CategoryTheory.Bicategory.IsTwoFibreProduct (C.leftSq i j k) := by
+  refine CategoryTheory.Bicategory.isTwoFibreProduct_of_isTwoFibreProduct_paste' (Q := (C.PSq i j k).swap)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_fibredCategorySquare (C.isPullback_yoneda_P i j k))) (C.leftSq i j k) ?_
-  have h₀ := Bicategory.isTwoFibreProduct_paste (C.isTwoFibreProduct_square j k)
-    (T := (C.triSq i j k).underlying.swap) (Bicategory.isTwoFibreProduct_swap
+  have h₀ := CategoryTheory.Bicategory.isTwoFibreProduct_paste (C.isTwoFibreProduct_square j k)
+    (T := (C.triSq i j k).underlying.swap) (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_underlying_algebraicStacks B S hS (C.triSq i j k)
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _)))
   exact isTwoFibreProduct_congr_of_discrete' rfl (C.φ_comp_t i j).symm _ h₀
@@ -411,7 +414,7 @@ theorem isCategoricalModuliSpace_φ₃ (i j k : C.ι) :
       a ha (C.leftSq i j k) (C.isTwoFibreProduct_leftSq i j k))
 
 /-- The square `(𝒳 i ×_𝒳 𝒳 j ×_𝒳 𝒳 k, q₁ ≫ pr₁, q₂ ≫ pr₂)` over the cospan `(g i, g k)`. -/
-noncomputable abbrev X₃ikSq (i j k : C.ι) : Bicategory.TwoCommSq (C.map i) (C.map k) :=
+noncomputable abbrev X₃ikSq (i j k : C.ι) : CategoryTheory.Bicategory.TwoCommSq (C.map i) (C.map k) :=
   ⟨C.X₃ i j k, (C.triSq i j k).fst ≫ C.pr₁ i j, (C.triSq i j k).snd ≫ C.pr₂ j k,
     Bicategory.associator _ _ _ ≪≫
       Bicategory.whiskerLeftIso (C.triSq i j k).fst (C.pairSq i j).iso ≪≫
@@ -423,8 +426,8 @@ noncomputable abbrev X₃ikSq (i j k : C.ι) : Bicategory.TwoCommSq (C.map i) (C
 
 /-- The projection `𝒳 i ×_𝒳 𝒳 j ×_𝒳 𝒳 k ⟶ 𝒳 i ×_𝒳 𝒳 k`, with its comparisons. -/
 noncomputable def pr₁₃ (i j k : C.ι) :
-    Bicategory.TwoCommSq.PreHom (C.X₃ikSq i j k) (C.pairSq i k) :=
-  Bicategory.twoFibreProductPreHom
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (C.X₃ikSq i j k) (C.pairSq i k) :=
+  CategoryTheory.Bicategory.twoFibreProductPreHom
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (C.map i) (C.map k)) _
 
 /-- There is a morphism `c : N i j ×_{t, M j, s} N j k ⟶ N i k` such that `φ₃ i j k` composed
@@ -463,7 +466,7 @@ theorem comp_comp_s (i j k : C.ι) : C.comp i j k ≫ C.s i k = C.p₁ i j k ≫
   refine C.hom_ext_P _ _ ?_
   rw [associatedMap_yoneda_comp, associatedMap_yoneda_comp]
   exact (discrete_comp_comp_eq (C.φ₃_comp_comp i j k) (C.φ_comp_s i k)).trans
-    ((discrete_whisker (Bicategory.InducedBicategory.isoHom (C.pr₁₃ i j k).isoFst).inv _).trans
+    ((discrete_whisker (CategoryTheory.Bicategory.InducedBicategory.isoHom (C.pr₁₃ i j k).isoFst).inv _).trans
       (discrete_comp_comp_eq (C.φ₃_comp_p₁ i j k) (C.φ_comp_s i j)).symm)
 
 /-- The composition is compatible with the target: `comp i j k ≫ t i k = p₂ ≫ t j k`. -/
@@ -471,7 +474,7 @@ theorem comp_comp_t (i j k : C.ι) : C.comp i j k ≫ C.t i k = C.p₂ i j k ≫
   refine C.hom_ext_P _ _ ?_
   rw [associatedMap_yoneda_comp, associatedMap_yoneda_comp]
   exact (discrete_comp_comp_eq (C.φ₃_comp_comp i j k) (C.φ_comp_t i k)).trans
-    ((discrete_whisker (Bicategory.InducedBicategory.isoHom (C.pr₁₃ i j k).isoSnd).inv _).trans
+    ((discrete_whisker (CategoryTheory.Bicategory.InducedBicategory.isoHom (C.pr₁₃ i j k).isoSnd).inv _).trans
       (discrete_comp_comp_eq (C.φ₃_comp_p₂ i j k) (C.φ_comp_t j k)).symm)
 
 end KeelMoriCover
@@ -479,3 +482,4 @@ end KeelMoriCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -92,8 +92,8 @@ section one starts from. -/
 localization of the truncation algebra at psi f, followed by restriction to the chart of the \
 punctured cone, is the punctured degreewise inclusion, for a nonnegative degree m"]
 theorem degreeZeroRingMap_coneTwistAwayHom (m : ℕ) {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (s : (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    ProjectiveSpectrum.degreeZeroRingMap (grading 𝒜) (psi 𝒜 f) (sigmaMulPsi 𝒜 f)
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    ProjectiveSpectrum.degreeZeroRingMap (Truncation.grading 𝒜) (psi 𝒜 f) (sigmaMulPsi 𝒜 f)
         ⟨d, hd, GradedRingHom.map_mem (psi 𝒜) hf⟩ ⟨d, hd, sigmaMulPsi_mem_grading 𝒜 d hf⟩
         (basicOpen_sigmaMulPsi_le_psi 𝒜) (coneTwistAwayHom 𝒜 m d hf hd s) =
       puncturedConeTwistAwayHom 𝒜 (m : ℤ) d hf hd s := by
@@ -112,25 +112,25 @@ and `Stacks.AlgebraicGeometry.ProjConeTwist.degreeZeroRingMap_coneTwistAwayHom` 
 by restriction to the punctured cone, is the punctured local degreewise inclusion, for a \
 nonnegative degree m"]
 theorem appLE_coneTwistApp (m : ℕ) {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (hle : ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f ≤
-      (openUInL 𝒜).ι ⁻¹ᵁ (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f))
-    (s : (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    ((openUInL 𝒜).ι.appLE (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
-          (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f) hle).hom
+    (hle : ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f ≤
+      (openUInL 𝒜).ι ⁻¹ᵁ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f))
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    ((openUInL 𝒜).ι.appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+          (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f) hle).hom
         ((coneTwistApp 𝒜 m d hf hd).hom s) =
       (puncturedConeTwistApp 𝒜 (m : ℤ) d hf hd).hom s := by
   have h1 := ConcreteCategory.congr_hom
     (Scheme.Hom.map_appLE (openUInL 𝒜).ι hle
       (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op)
-    ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+    ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
       (coneTwistAwayHom 𝒜 m d hf hd s))
   have h2 := ConcreteCategory.congr_hom
     (Scheme.Hom.map_appLE (openUInL 𝒜).ι (puncturedPi_preimage_basicOpen 𝒜 d hf hd).le
       (homOfLE (basicOpen_sigmaMulPsi_le_psi 𝒜)).op)
-    ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+    ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
       (coneTwistAwayHom 𝒜 m d hf hd s))
   have h3 := ConcreteCategory.congr_hom
-    (ProjectiveSpectrum.awayToSection_degreeZeroRingMap (grading 𝒜) (psi 𝒜 f) (sigmaMulPsi 𝒜 f)
+    (ProjectiveSpectrum.awayToSection_degreeZeroRingMap (Truncation.grading 𝒜) (psi 𝒜 f) (sigmaMulPsi 𝒜 f)
       ⟨d, hd, GradedRingHom.map_mem (psi 𝒜) hf⟩ ⟨d, hd, sigmaMulPsi_mem_grading 𝒜 d hf⟩
       (basicOpen_sigmaMulPsi_le_psi 𝒜))
     (coneTwistAwayHom 𝒜 m d hf hd s)
@@ -138,11 +138,11 @@ theorem appLE_coneTwistApp (m : ℕ) {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
   refine Eq.trans h1 ?_
   refine Eq.trans h2.symm ?_
   refine Eq.trans (congrArg
-    (((openUInL 𝒜).ι.appLE (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f))
-      (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+    (((openUInL 𝒜).ι.appLE (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))
+      (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
       (puncturedPi_preimage_basicOpen 𝒜 d hf hd).le).hom) h3.symm) ?_
   exact congrArg (fun z => (puncturedChartRestrict 𝒜 d hf hd).hom
-      ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 f)).hom z))
+      ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)).hom z))
     (degreeZeroRingMap_coneTwistAwayHom 𝒜 m hf hd s)
 
 /-! ### The two degreewise inclusions over an arbitrary open -/
@@ -156,37 +156,37 @@ standard opens, where the comparison is
 @[stacks 0EKG "the degreewise inclusion O_P(m) to pi_* O_L followed by restriction to the \
 punctured cone is the degreewise inclusion O_P(m) to (pi|_U)_* O_U, for a nonnegative degree m"]
 theorem appLE_coneTwistHom_app (m : ℕ) (V : Opens (ProjectiveSpectrum.top 𝒜))
-    (hleV : ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ V ≤ (openUInL 𝒜).ι ⁻¹ᵁ (pi 𝒜 ⁻¹ᵁ V))
-    (x : (twistingSheaf 𝒜 (m : ℤ)).val.obj (op V)) :
-    ((openUInL 𝒜).ι.appLE (pi 𝒜 ⁻¹ᵁ V) (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ V) hleV).hom
+    (hleV : ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ V ≤ (openUInL 𝒜).ι ⁻¹ᵁ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ V))
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op V)) :
+    ((openUInL 𝒜).ι.appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ V) (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ V) hleV).hom
         ((coneTwistHom 𝒜 m).val.app (op V) x) =
       (puncturedTwistHom 𝒜 (m : ℤ)).val.app (op V) x := by
   refine (homOfStandardOpenHomData_app_eq_of_restrict 𝒜
     (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 (m : ℤ))
-    (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜))
+    (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜))
     (puncturedConeTwistStandardOpenHomData 𝒜 (m : ℤ)) x _ ?_).symm
   intro p hp
   have hdp : 0 < Classical.choose p.property := (Classical.choose_spec p.property).1
   have hfp : p.val ∈ 𝒜 (Classical.choose p.property) := (Classical.choose_spec p.property).2
-  have hlep : ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 p.val ≤
-      (openUInL 𝒜).ι ⁻¹ᵁ (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 p.val) :=
+  have hlep : ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 p.val ≤
+      (openUInL 𝒜).ι ⁻¹ᵁ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 p.val) :=
     (Scheme.Hom.comp_preimage _ _ _).le
   have hnat := PresheafOfModules.naturality_apply (coneTwistHom 𝒜 m).val (homOfLE hp).op x
   have hmap := ConcreteCategory.congr_hom
     (Scheme.Hom.map_appLE (openUInL 𝒜).ι hlep
-      ((Opens.map (pi 𝒜).base).map (homOfLE hp)).op)
+      ((Opens.map (ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE hp)).op)
     ((coneTwistHom 𝒜 m).val.app (op V) x)
   have hmap2 := ConcreteCategory.congr_hom
     (Scheme.Hom.appLE_map (openUInL 𝒜).ι hleV
-      ((Opens.map ((openUInL 𝒜).ι ≫ pi 𝒜).base).map (homOfLE hp)).op)
+      ((Opens.map ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE hp)).op)
     ((coneTwistHom 𝒜 m).val.app (op V) x)
   simp only at hmap hmap2
   refine Eq.trans (appLE_coneTwistApp 𝒜 m hfp hdp hlep
     ((ConcreteCategory.hom ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.map
       (homOfLE hp).op)) x)).symm ?_
   refine Eq.trans (congrArg
-    ((openUInL 𝒜).ι.appLE (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 p.val)
-      (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 p.val) hlep).hom
+    ((openUInL 𝒜).ι.appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 p.val)
+      (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 p.val) hlep).hom
     (Eq.trans (congrArg (fun φ => (ConcreteCategory.hom φ)
         ((ConcreteCategory.hom ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.map
           (homOfLE hp).op)) x)) (coneTwistHom_app 𝒜 m hfp hdp).symm) hnat)) ?_
@@ -230,9 +230,9 @@ source sheaf is zero, so both sides vanish. -/
 pi_* O_L, followed by restriction to the punctured cone, is the degreewise inclusion in \
 (pi|_U)_* O_U after the inclusion of the two twist algebras"]
 theorem appLE_coneIota_app (i : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒜))
-    (hleW : ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ W ≤ (openUInL 𝒜).ι ⁻¹ᵁ (pi 𝒜 ⁻¹ᵁ W))
+    (hleW : ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ W ≤ (openUInL 𝒜).ι ⁻¹ᵁ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ W))
     (y : (nonnegTwistingSheaf 𝒜 i).val.obj (op W)) :
-    ((openUInL 𝒜).ι.appLE (pi 𝒜 ⁻¹ᵁ W) (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ W) hleW).hom
+    ((openUInL 𝒜).ι.appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ W) (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ W) hleW).hom
         ((coneIota 𝒜 i).val.app (op W) y) =
       (puncturedTwistHom 𝒜 i).val.app (op W) ((nonnegToIntegerApp 𝒜 i).val.app (op W) y) := by
   cases i with
@@ -293,8 +293,8 @@ theorem ungradedSheafMap_comp_puncturedConeUngradedSheafIso :
         Stacks.RelativeSpec.AlgebraSheaf.ringSheafMap
           (coneToPuncturedConeAlgebra (truncationConeData 𝒜)) := by
   refine ungradedSheaf_hom_ext 𝒜 fun W i y => ?_
-  have hle : ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ W.unop ≤
-      (openUInL 𝒜).ι ⁻¹ᵁ (pi 𝒜 ⁻¹ᵁ W.unop) := (Scheme.Hom.comp_preimage _ _ _).le
+  have hle : ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ W.unop ≤
+      (openUInL 𝒜).ι ⁻¹ᵁ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ W.unop) := (Scheme.Hom.comp_preimage _ _ _).le
   have hL : (ConcreteCategory.hom
         ((SheafOfModules.GradedAlgebra.ungradedSheafMap (nonnegToIntegerTwistUnitalHom 𝒜) ≫
           (puncturedConeUngradedSheafIso 𝒜).hom).hom.app W))
@@ -316,8 +316,8 @@ theorem ungradedSheafMap_comp_puncturedConeUngradedSheafIso :
         (((coneUngradedSheafIso 𝒜).hom ≫ Stacks.RelativeSpec.AlgebraSheaf.ringSheafMap
           (coneToPuncturedConeAlgebra (truncationConeData 𝒜))).hom.app W))
         ((nonnegTwistAlgebra 𝒜).ungradedIncl i y) =
-      ((openUInL 𝒜).ι.appLE (pi 𝒜 ⁻¹ᵁ W.unop)
-          (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ W.unop) hle).hom
+      ((openUInL 𝒜).ι.appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ W.unop)
+          (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ W.unop) hle).hom
         ((coneIota 𝒜 i).val.app W y) := by
     refine Eq.trans (RingCat.comp_apply ((coneUngradedSheafIso 𝒜).hom.hom.app W)
       ((Stacks.RelativeSpec.AlgebraSheaf.ringSheafMap

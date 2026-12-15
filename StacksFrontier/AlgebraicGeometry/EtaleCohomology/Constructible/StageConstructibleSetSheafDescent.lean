@@ -92,19 +92,21 @@ map of coequalizers with a map of the presenting coproducts is not supplied by i
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Charts
 
-variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
-  [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, CompactSpace (D.obj i)]
+variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)] (c : Cone D) (hc : IsLimit c)
 
 include hc in
@@ -122,27 +124,27 @@ are descended to one and the same stage. The fibre square `U₀ ×_{X_{i₀}} U�
 `X_{i₀}`, hence locally of finite presentation over it, which is what Tag 01ZC asks of its
 target. -/
 public theorem exists_stage_isPullback_etale_parallelPair (i₀ : I)
-    {Vs Us V₀ U₀ : Scheme.{u}} {v : Vs ⟶ c.pt} {u : Us ⟶ c.pt}
-    (v₀ : V₀ ⟶ D.obj i₀) (u₀ : U₀ ⟶ D.obj i₀) [Etale v₀] [Etale u₀]
+    {Vs Us V₀ U₀ : AlgebraicGeometry.Scheme.{u}} {v : Vs ⟶ c.pt} {u : Us ⟶ c.pt}
+    (v₀ : V₀ ⟶ D.obj i₀) (u₀ : U₀ ⟶ D.obj i₀) [AlgebraicGeometry.Etale v₀] [AlgebraicGeometry.Etale u₀]
     [CompactSpace V₀] [QuasiSeparatedSpace V₀] [CompactSpace U₀] [QuasiSeparatedSpace U₀]
     {θV : Vs ⟶ V₀} {θU : Us ⟶ U₀}
     (hV : IsPullback θV v v₀ (c.π.app i₀)) (hU : IsPullback θU u u₀ (c.π.app i₀))
     (as bs : Vs ⟶ Us) (has : as ≫ u = v) (hbs : bs ≫ u = v) :
-    ∃ (j : I) (Vj Uj : Scheme.{u}) (vj : Vj ⟶ D.obj j) (uj : Uj ⟶ D.obj j)
+    ∃ (j : I) (Vj Uj : AlgebraicGeometry.Scheme.{u}) (vj : Vj ⟶ D.obj j) (uj : Uj ⟶ D.obj j)
       (ψa ψb : Vj ⟶ Uj) (κV : Vs ⟶ Vj) (κU : Us ⟶ Uj),
-      Etale vj ∧ Etale uj ∧ CompactSpace Vj ∧ QuasiSeparatedSpace Vj ∧
+      AlgebraicGeometry.Etale vj ∧ AlgebraicGeometry.Etale uj ∧ CompactSpace Vj ∧ QuasiSeparatedSpace Vj ∧
         CompactSpace Uj ∧ QuasiSeparatedSpace Uj ∧
         IsPullback κV v vj (c.π.app j) ∧ IsPullback κU u uj (c.π.app j) ∧
         ψa ≫ uj = vj ∧ ψb ≫ uj = vj ∧
         κV ≫ ψa = as ≫ κU ∧ κV ≫ ψb = bs ≫ κU := by
-  have : QuasiCompact v₀ := quasiCompact_of_compactSpace v₀
-  have : QuasiSeparated v₀ := QuasiSeparated.of_quasiSeparatedSpace v₀
-  have : QuasiCompact u₀ := quasiCompact_of_compactSpace u₀
-  have : QuasiSeparated u₀ := QuasiSeparated.of_quasiSeparatedSpace u₀
-  have : Etale (pullback.fst u₀ u₀) :=
-    MorphismProperty.of_isPullback (IsPullback.of_hasPullback u₀ u₀).flip ‹Etale u₀›
-  have : Etale (pullback.fst u₀ u₀ ≫ u₀) := inferInstance
-  have : LocallyOfFinitePresentation (pullback.fst u₀ u₀ ≫ u₀) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact v₀ := AlgebraicGeometry.quasiCompact_of_compactSpace v₀
+  have : AlgebraicGeometry.QuasiSeparated v₀ := AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace v₀
+  have : AlgebraicGeometry.QuasiCompact u₀ := AlgebraicGeometry.quasiCompact_of_compactSpace u₀
+  have : AlgebraicGeometry.QuasiSeparated u₀ := AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace u₀
+  have : AlgebraicGeometry.Etale (pullback.fst u₀ u₀) :=
+    MorphismProperty.of_isPullback (IsPullback.of_hasPullback u₀ u₀).flip ‹AlgebraicGeometry.Etale u₀›
+  have : AlgebraicGeometry.Etale (pullback.fst u₀ u₀ ≫ u₀) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.fst u₀ u₀ ≫ u₀) := inferInstance
   -- the comparison `Vs ≅ X ×_{X_{i₀}} V₀`
   have heVfst : hV.flip.isoPullback.hom ≫ pullback.fst (c.π.app i₀) v₀ = v :=
     hV.flip.isoPullback_hom_fst
@@ -204,8 +206,8 @@ public theorem exists_stage_isPullback_etale_parallelPair (i₀ : I)
     pullback.lift (ψ ≫ pullback.snd u₀ u₀) (pullback.fst (D.map e) v₀) hwb,
     pullback.lift (v ≫ c.π.app k) θV hcV, pullback.lift θU (u ≫ c.π.app k) hcU,
     inferInstance, inferInstance, inferInstance,
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst (D.map e) v₀),
-    inferInstance, quasiSeparatedSpace_of_quasiSeparated (pullback.snd u₀ (D.map e)),
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst (D.map e) v₀),
+    inferInstance, AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd u₀ (D.map e)),
     hκV, hκU, pullback.lift_snd _ _ _, pullback.lift_snd _ _ _, ?_, ?_⟩
   · apply pullback.hom_ext
     · simp only [Category.assoc, pullback.lift_fst]
@@ -242,7 +244,7 @@ and moved to a common stage by `AlgebraicGeometry.isPullback_stage_of_isPullback
 schemes lie in the big étale site by Tag 000R (5), and a morphism of the site is determined by
 its underlying morphism of schemes. -/
 public theorem exists_stage_smallEtaleModel_parallelPair_of_qcqs (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (Vx Ux : SmallEtale B c.pt hX)
@@ -261,12 +263,12 @@ public theorem exists_stage_smallEtaleModel_parallelPair_of_qcqs (hc : IsLimit c
           εV.hom ≫ b ≫ εU.inv := by
   classical
   have : IsCofiltered Iᵒᵖ := inferInstance
-  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
+  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
     fun e => haff e
   have hqc' : ∀ p : Iᵒᵖ, CompactSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqc p.unop
   have hqs' : ∀ p : Iᵒᵖ, QuasiSeparatedSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqs p.unop
-  have : Etale (B.inclusion.map Vx.obj.hom) := Vx.property
-  have : Etale (B.inclusion.map Ux.obj.hom) := Ux.property
+  have : AlgebraicGeometry.Etale (B.inclusion.map Vx.obj.hom) := Vx.property
+  have : AlgebraicGeometry.Etale (B.inclusion.map Ux.obj.hom) := Ux.property
   have : CompactSpace (B.inclusion.obj Vx.obj.left) := hVc
   have : QuasiSeparatedSpace (B.inclusion.obj Vx.obj.left) := hVq
   have : CompactSpace (B.inclusion.obj Ux.obj.left) := hUc
@@ -277,20 +279,20 @@ public theorem exists_stage_smallEtaleModel_parallelPair_of_qcqs (hc : IsLimit c
     exists_isPullback_etale_of_etale (Dg ⋙ B.inclusion) c hc (B.inclusion.map Vx.obj.hom)
   have := hu₁e; have := hU₁c; have := hU₁q
   have := hv₁e; have := hV₁c; have := hV₁q
-  have : QuasiCompact u₁ := quasiCompact_of_compactSpace u₁
-  have : QuasiSeparated u₁ := QuasiSeparated.of_quasiSeparatedSpace u₁
-  have : QuasiCompact v₁ := quasiCompact_of_compactSpace v₁
-  have : QuasiSeparated v₁ := QuasiSeparated.of_quasiSeparatedSpace v₁
+  have : AlgebraicGeometry.QuasiCompact u₁ := AlgebraicGeometry.quasiCompact_of_compactSpace u₁
+  have : AlgebraicGeometry.QuasiSeparated u₁ := AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace u₁
+  have : AlgebraicGeometry.QuasiCompact v₁ := AlgebraicGeometry.quasiCompact_of_compactSpace v₁
+  have : AlgebraicGeometry.QuasiSeparated v₁ := AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace v₁
   obtain ⟨i, h₁, h₂⟩ := directed_of (· ≤ ·) p₁.unop p₂.unop
   have : CompactSpace ((Dg ⋙ B.inclusion).obj (op i)) := hqc' (op i)
   have : QuasiSeparatedSpace ((Dg ⋙ B.inclusion).obj (op i)) := hqs' (op i)
   -- move the two charts to the common stage `i`
   have : QuasiSeparatedSpace
-      (pullback u₁ ((Dg ⋙ B.inclusion).map ((homOfLE h₁).op : op i ⟶ p₁)) : Scheme.{u}) :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.snd u₁ _)
+      (pullback u₁ ((Dg ⋙ B.inclusion).map ((homOfLE h₁).op : op i ⟶ p₁)) : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd u₁ _)
   have : QuasiSeparatedSpace
-      (pullback v₁ ((Dg ⋙ B.inclusion).map ((homOfLE h₂).op : op i ⟶ p₂)) : Scheme.{u}) :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.snd v₁ _)
+      (pullback v₁ ((Dg ⋙ B.inclusion).map ((homOfLE h₂).op : op i ⟶ p₂)) : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd v₁ _)
   have hU₂ := isPullback_stage_of_isPullback (Dg ⋙ B.inclusion) c
     ((homOfLE h₁).op : op i ⟶ p₁) hU₁pb
   have hV₂ := isPullback_stage_of_isPullback (Dg ⋙ B.inclusion) c
@@ -305,8 +307,8 @@ public theorem exists_stage_smallEtaleModel_parallelPair_of_qcqs (hc : IsLimit c
       ((SmallEtale.toScheme B c.pt hX).map b)
       (toScheme_map_comp_hom B hX a) (toScheme_map_comp_hom B hX b)
   have := hvj; have := huj; have := hVjc; have := hVjq; have := hUjc; have := hUjq
-  have : QuasiCompact vj := quasiCompact_of_compactSpace vj
-  have : QuasiCompact uj := quasiCompact_of_compactSpace uj
+  have : AlgebraicGeometry.QuasiCompact vj := AlgebraicGeometry.quasiCompact_of_compactSpace vj
+  have : AlgebraicGeometry.QuasiCompact uj := AlgebraicGeometry.quasiCompact_of_compactSpace uj
   -- read the descended charts as objects of the small étale site of the stage
   have hVjB : B.Contains Vj :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact vj (Dg.obj k).property
@@ -452,13 +454,13 @@ carries it to the given sheaf. -/
 @[stacks 09YU "clause (1), the essential surjectivity assertion",
   sga "4 IX 2.7.4" "partial, special case"]
 public theorem smallEtaleStagesEssSurj_isConstructibleSetSheaf (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesEssSurj B (Type (u + 1)) Dg c hX
       (fun X => IsConstructibleSetSheaf B X) := by
   classical
-  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
+  have haff' : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom ((Dg ⋙ B.inclusion).map e) :=
     fun e => haff e
   have hqc' : ∀ p : Iᵒᵖ, CompactSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqc p.unop
   have hqs' : ∀ p : Iᵒᵖ, QuasiSeparatedSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqs p.unop
@@ -518,10 +520,10 @@ public theorem smallEtaleStagesEssSurj_isConstructibleSetSheaf (hc : IsLimit c)
     CategoryTheory.Sheaf.instHasFiniteColimits
   have : HasColimitsOfShape WalkingParallelPair (Sheaf Jk (Type (u + 1))) :=
     HasFiniteColimits.out _
-  set hk := Sheaf.sheafifiedYoneda Jk with hhk
-  set hx := Sheaf.sheafifiedYoneda Jx with hhx
+  set hk := CategoryTheory.Sheaf.sheafifiedYoneda Jk with hhk
+  set hx := CategoryTheory.Sheaf.sheafifiedYoneda Jx with hhx
   set P := smallEtaleSheafPullback B (Type (u + 1)) (coneStageHom B Dg c hX k) with hP
-  set ρ := Sheaf.sheafifiedYonedaCompSheafPullbackIso
+  set ρ := CategoryTheory.Sheaf.sheafifiedYonedaCompSheafPullbackIso
     (smallEtaleBaseChange B (coneStageHom B Dg c hX k)) Jk Jx with hρ
   have : PreservesColimits P :=
     ((smallEtaleBaseChange B (coneStageHom B Dg c hX k)).sheafAdjunctionContinuous (Type (u + 1)) Jk
@@ -594,3 +596,4 @@ end EssSurj
 end AlgebraicGeometry
 
 end
+end Stacks

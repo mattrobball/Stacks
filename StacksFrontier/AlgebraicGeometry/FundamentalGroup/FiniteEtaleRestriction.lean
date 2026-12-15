@@ -78,47 +78,47 @@ namespace AlgebraicGeometry
 /-- The projection from the base change of a finite étale cover `A` of `T` along `u : S ⟶ T`
 to `A` itself. This is the first projection of the defining pullback, stated at the type of the
 base-changed object so that it can be rewritten with. -/
-def finiteEtaleBaseChangeProj {S T : Scheme.{u}} (u : S ⟶ T) (A : FiniteEtaleOver T) :
-    ((finiteEtaleBaseChange u).obj A).left ⟶ A.left :=
+def _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj {S T : Scheme.{u}} (u : S ⟶ T) (A : Stacks.AlgebraicGeometry.FiniteEtaleOver T) :
+    ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange u).obj A).left ⟶ A.left :=
   pullback.fst A.hom u
 
 /-- The projection to the original cover is natural in the cover. -/
-theorem finiteEtaleBaseChangeProj_naturality {S T : Scheme.{u}} (u : S ⟶ T)
-    {A B : FiniteEtaleOver T} (φ : A ⟶ B) :
-    ((finiteEtaleBaseChange u).map φ).left ≫ finiteEtaleBaseChangeProj u B
-      = finiteEtaleBaseChangeProj u A ≫ φ.left :=
-  finiteEtaleBaseChange_map_left_fst u φ
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_naturality {S T : Scheme.{u}} (u : S ⟶ T)
+    {A B : Stacks.AlgebraicGeometry.FiniteEtaleOver T} (φ : A ⟶ B) :
+    ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange u).map φ).left ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj u B
+      = Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj u A ≫ φ.left :=
+  Stacks.AlgebraicGeometry.finiteEtaleBaseChange_map_left_fst u φ
 
 /-- The defining square of a base-changed finite étale cover commutes. -/
-theorem finiteEtaleBaseChangeProj_comp_hom {S T : Scheme.{u}} (u : S ⟶ T)
-    (A : FiniteEtaleOver T) :
-    finiteEtaleBaseChangeProj u A ≫ A.hom
-      = ((finiteEtaleBaseChange u).obj A).hom ≫ u :=
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom {S T : Scheme.{u}} (u : S ⟶ T)
+    (A : Stacks.AlgebraicGeometry.FiniteEtaleOver T) :
+    Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj u A ≫ A.hom
+      = ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange u).obj A).hom ≫ u :=
   pullback.condition
 
 /-- Two morphisms of schemes into a base-changed finite étale cover agree as soon as they agree
 after the projection to the original cover and after the structure morphism. -/
-theorem finiteEtaleBaseChangeProj_hom_ext {S T : Scheme.{u}} (u : S ⟶ T)
-    (A : FiniteEtaleOver T) {Z : Scheme.{u}}
-    {x y : Z ⟶ ((finiteEtaleBaseChange u).obj A).left}
-    (h₁ : x ≫ finiteEtaleBaseChangeProj u A = y ≫ finiteEtaleBaseChangeProj u A)
-    (h₂ : x ≫ ((finiteEtaleBaseChange u).obj A).hom
-      = y ≫ ((finiteEtaleBaseChange u).obj A).hom) : x = y :=
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_hom_ext {S T : Scheme.{u}} (u : S ⟶ T)
+    (A : Stacks.AlgebraicGeometry.FiniteEtaleOver T) {Z : Scheme.{u}}
+    {x y : Z ⟶ ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange u).obj A).left}
+    (h₁ : x ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj u A = y ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj u A)
+    (h₂ : x ≫ ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange u).obj A).hom
+      = y ≫ ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange u).obj A).hom) : x = y :=
   pullback.hom_ext h₁ h₂
 
 /-- Two morphisms of finite étale covers with target a base-changed cover agree as soon as they
 agree after the projection to the original cover: compatibility with the structure morphisms is
 automatic. -/
-theorem finiteEtaleOver_hom_ext {S T : Scheme.{u}} (u : S ⟶ T) {A : FiniteEtaleOver T}
-    {B : FiniteEtaleOver S} {x y : B ⟶ (finiteEtaleBaseChange u).obj A}
-    (h : x.left ≫ finiteEtaleBaseChangeProj u A = y.left ≫ finiteEtaleBaseChangeProj u A) :
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleOver_hom_ext {S T : Scheme.{u}} (u : S ⟶ T) {A : Stacks.AlgebraicGeometry.FiniteEtaleOver T}
+    {B : Stacks.AlgebraicGeometry.FiniteEtaleOver S} {x y : B ⟶ (Stacks.AlgebraicGeometry.finiteEtaleBaseChange u).obj A}
+    (h : x.left ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj u A = y.left ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj u A) :
     x = y :=
   MorphismProperty.Over.Hom.ext
-    (finiteEtaleBaseChangeProj_hom_ext u A h
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_hom_ext u A h
       ((MorphismProperty.Over.w x).trans (MorphismProperty.Over.w y).symm))
 
 /-- The identity of a finite étale cover, written as a morphism of its underlying schemes. -/
-theorem finiteEtaleOver_id_left {S : Scheme.{u}} (A : FiniteEtaleOver S) :
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleOver_id_left {S : Scheme.{u}} (A : Stacks.AlgebraicGeometry.FiniteEtaleOver S) :
     (𝟙 A : A ⟶ A).left = 𝟙 A.left :=
   rfl
 
@@ -128,7 +128,7 @@ The name says `finiteEtale` because `AlgebraicGeometry.pullbackIdIso` is taken, 
 identity-pullback isomorphism for a sheaf of *modules* in
 `StacksFrontier.AlgebraicGeometry.QuasicoherentBasicOpen.Basic`; the two are about different
 objects. -/
-def finiteEtalePullbackIdIso {S : Scheme.{u}} (A : FiniteEtaleOver S) :
+def _root_.Stacks.AlgebraicGeometry.finiteEtalePullbackIdIso {S : Scheme.{u}} (A : Stacks.AlgebraicGeometry.FiniteEtaleOver S) :
     pullback A.hom (𝟙 S) ≅ A.left where
   hom := pullback.fst A.hom (𝟙 S)
   inv := pullback.lift (𝟙 A.left) A.hom (by simp)
@@ -140,146 +140,146 @@ def finiteEtalePullbackIdIso {S : Scheme.{u}} (A : FiniteEtaleOver S) :
   inv_hom_id := pullback.lift_fst _ _ _
 
 /-- Base change of finite étale covers along the identity is the identity functor. -/
-def finiteEtaleBaseChangeId {S : Scheme.{u}} :
-    finiteEtaleBaseChange (𝟙 S) ≅ 𝟭 (FiniteEtaleOver S) :=
+def _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeId {S : Scheme.{u}} :
+    Stacks.AlgebraicGeometry.finiteEtaleBaseChange (𝟙 S) ≅ 𝟭 (Stacks.AlgebraicGeometry.FiniteEtaleOver S) :=
   NatIso.ofComponents
-    (fun A => MorphismProperty.Over.isoMk (finiteEtalePullbackIdIso A)
+    (fun A => MorphismProperty.Over.isoMk (Stacks.AlgebraicGeometry.finiteEtalePullbackIdIso A)
       (pullback.condition.trans (Category.comp_id _)))
-    (fun _ => MorphismProperty.Over.Hom.ext (finiteEtaleBaseChange_map_left_fst _ _))
+    (fun _ => MorphismProperty.Over.Hom.ext (Stacks.AlgebraicGeometry.finiteEtaleBaseChange_map_left_fst _ _))
 
 /-- On underlying schemes, the identity base-change isomorphism is the projection. -/
-theorem finiteEtaleBaseChangeId_hom_app_left {S : Scheme.{u}} (A : FiniteEtaleOver S) :
-    (finiteEtaleBaseChangeId.hom.app A).left = finiteEtaleBaseChangeProj (𝟙 S) A :=
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeId_hom_app_left {S : Scheme.{u}} (A : Stacks.AlgebraicGeometry.FiniteEtaleOver S) :
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeId.hom.app A).left = Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj (𝟙 S) A :=
   rfl
 
 /-- Base change along a composite is the composite of the base changes, in the other order.
 The composite is supplied as a separate argument so that the isomorphism can be used for a
 morphism that is only *equal* to a composite, which is what happens for the inclusions of a
 poset of opens. -/
-def finiteEtaleBaseChangeComp {S T U : Scheme.{u}} (f : S ⟶ T) (g : T ⟶ U)
+def _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp {S T U : Scheme.{u}} (f : S ⟶ T) (g : T ⟶ U)
     (fg : S ⟶ U := f ≫ g) (hfg : fg = f ≫ g := by cat_disch) :
-    finiteEtaleBaseChange fg ≅ finiteEtaleBaseChange g ⋙ finiteEtaleBaseChange f :=
+    Stacks.AlgebraicGeometry.finiteEtaleBaseChange fg ≅ Stacks.AlgebraicGeometry.finiteEtaleBaseChange g ⋙ Stacks.AlgebraicGeometry.finiteEtaleBaseChange f :=
   MorphismProperty.Over.pullbackComp f g fg hfg
 
 /-- The composition isomorphism is compatible with the projections to the original cover. -/
-theorem finiteEtaleBaseChangeComp_hom_app_left_proj {S T U : Scheme.{u}} (f : S ⟶ T) (g : T ⟶ U)
-    (fg : S ⟶ U) (hfg : fg = f ≫ g) (A : FiniteEtaleOver U) :
-    ((finiteEtaleBaseChangeComp f g fg hfg).hom.app A).left ≫
-        finiteEtaleBaseChangeProj f ((finiteEtaleBaseChange g).obj A) ≫
-        finiteEtaleBaseChangeProj g A
-      = finiteEtaleBaseChangeProj fg A := by
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_hom_app_left_proj {S T U : Scheme.{u}} (f : S ⟶ T) (g : T ⟶ U)
+    (fg : S ⟶ U) (hfg : fg = f ≫ g) (A : Stacks.AlgebraicGeometry.FiniteEtaleOver U) :
+    ((Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp f g fg hfg).hom.app A).left ≫
+        Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj f ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange g).obj A) ≫
+        Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj g A
+      = Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj fg A := by
   subst hfg
   exact MorphismProperty.Over.pullbackComp_left_fst_fst f g A
 
 /-- Two morphisms of finite étale covers into a threefold base change agree as soon as they
 agree after all three projections to the original cover. -/
-theorem finiteEtaleOver_hom_ext₃ {A₀ B C D : Scheme.{u}} (a : D ⟶ C) (b : C ⟶ B) (c : B ⟶ A₀)
-    (A : FiniteEtaleOver A₀) {W : FiniteEtaleOver D}
-    {x y : W ⟶ (finiteEtaleBaseChange a).obj
-      ((finiteEtaleBaseChange b).obj ((finiteEtaleBaseChange c).obj A))}
-    (h : x.left ≫ finiteEtaleBaseChangeProj a _ ≫ finiteEtaleBaseChangeProj b _ ≫
-          finiteEtaleBaseChangeProj c A
-        = y.left ≫ finiteEtaleBaseChangeProj a _ ≫ finiteEtaleBaseChangeProj b _ ≫
-          finiteEtaleBaseChangeProj c A) :
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleOver_hom_ext₃ {A₀ B C D : Scheme.{u}} (a : D ⟶ C) (b : C ⟶ B) (c : B ⟶ A₀)
+    (A : Stacks.AlgebraicGeometry.FiniteEtaleOver A₀) {W : Stacks.AlgebraicGeometry.FiniteEtaleOver D}
+    {x y : W ⟶ (Stacks.AlgebraicGeometry.finiteEtaleBaseChange a).obj
+      ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange b).obj ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange c).obj A))}
+    (h : x.left ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj a _ ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj b _ ≫
+          Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj c A
+        = y.left ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj a _ ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj b _ ≫
+          Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj c A) :
     x = y := by
-  have key : ∀ z : W ⟶ (finiteEtaleBaseChange a).obj
-      ((finiteEtaleBaseChange b).obj ((finiteEtaleBaseChange c).obj A)),
-      (z.left ≫ finiteEtaleBaseChangeProj a
-          ((finiteEtaleBaseChange b).obj ((finiteEtaleBaseChange c).obj A))) ≫
-        ((finiteEtaleBaseChange b).obj ((finiteEtaleBaseChange c).obj A)).hom
+  have key : ∀ z : W ⟶ (Stacks.AlgebraicGeometry.finiteEtaleBaseChange a).obj
+      ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange b).obj ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange c).obj A)),
+      (z.left ≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj a
+          ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange b).obj ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange c).obj A))) ≫
+        ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange b).obj ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange c).obj A)).hom
         = W.hom ≫ a := by
     intro z
-    rw [Category.assoc, finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc,
+    rw [Category.assoc, Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc,
       MorphismProperty.Over.w]
-  refine finiteEtaleOver_hom_ext a (finiteEtaleBaseChangeProj_hom_ext b _ ?_ ?_)
-  · refine finiteEtaleBaseChangeProj_hom_ext c A ?_ ?_
+  refine Stacks.AlgebraicGeometry.finiteEtaleOver_hom_ext a (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_hom_ext b _ ?_ ?_)
+  · refine Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_hom_ext c A ?_ ?_
     · simpa only [Category.assoc] using h
-    · simp only [Category.assoc, finiteEtaleBaseChangeProj_comp_hom]
+    · simp only [Category.assoc, Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom]
       simp only [← Category.assoc, key x, key y]
   · exact (key x).trans (key y).symm
 
 /-- **The pentagon identity** for the base-change composition isomorphism: the two ways of
 comparing base change along a threefold composite with the threefold composite of base changes
 agree. -/
-theorem finiteEtaleBaseChangeComp_assoc {A₀ B C D : Scheme.{u}} (a : D ⟶ C) (b : C ⟶ B)
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_assoc {A₀ B C D : Scheme.{u}} (a : D ⟶ C) (b : C ⟶ B)
     (c : B ⟶ A₀) (bc : C ⟶ A₀) (hbc : bc = b ≫ c) (ab : D ⟶ B) (hab : ab = a ≫ b)
     (w : D ⟶ A₀) (hw : w = a ≫ bc) (hw' : w = ab ≫ c) :
-    (finiteEtaleBaseChangeComp a bc w hw).hom ≫
-        Functor.whiskerRight (finiteEtaleBaseChangeComp b c bc hbc).hom
-          (finiteEtaleBaseChange a) ≫
-        (Functor.associator (finiteEtaleBaseChange c) (finiteEtaleBaseChange b)
-          (finiteEtaleBaseChange a)).hom ≫
-        Functor.whiskerLeft (finiteEtaleBaseChange c)
-          (finiteEtaleBaseChangeComp a b ab hab).inv ≫
-        (finiteEtaleBaseChangeComp ab c w hw').inv
-      = eqToHom (rfl : finiteEtaleBaseChange w = finiteEtaleBaseChange w) := by
-  have key : (finiteEtaleBaseChangeComp a bc w hw).hom ≫
-      Functor.whiskerRight (finiteEtaleBaseChangeComp b c bc hbc).hom
-        (finiteEtaleBaseChange a) ≫
-      (Functor.associator (finiteEtaleBaseChange c) (finiteEtaleBaseChange b)
-        (finiteEtaleBaseChange a)).hom
-      = (finiteEtaleBaseChangeComp ab c w hw').hom ≫
-        Functor.whiskerLeft (finiteEtaleBaseChange c)
-          (finiteEtaleBaseChangeComp a b ab hab).hom := by
-    refine NatTrans.ext (funext fun A => finiteEtaleOver_hom_ext₃ a b c A ?_)
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp a bc w hw).hom ≫
+        Functor.whiskerRight (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp b c bc hbc).hom
+          (Stacks.AlgebraicGeometry.finiteEtaleBaseChange a) ≫
+        (Functor.associator (Stacks.AlgebraicGeometry.finiteEtaleBaseChange c) (Stacks.AlgebraicGeometry.finiteEtaleBaseChange b)
+          (Stacks.AlgebraicGeometry.finiteEtaleBaseChange a)).hom ≫
+        Functor.whiskerLeft (Stacks.AlgebraicGeometry.finiteEtaleBaseChange c)
+          (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp a b ab hab).inv ≫
+        (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp ab c w hw').inv
+      = eqToHom (rfl : Stacks.AlgebraicGeometry.finiteEtaleBaseChange w = Stacks.AlgebraicGeometry.finiteEtaleBaseChange w) := by
+  have key : (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp a bc w hw).hom ≫
+      Functor.whiskerRight (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp b c bc hbc).hom
+        (Stacks.AlgebraicGeometry.finiteEtaleBaseChange a) ≫
+      (Functor.associator (Stacks.AlgebraicGeometry.finiteEtaleBaseChange c) (Stacks.AlgebraicGeometry.finiteEtaleBaseChange b)
+        (Stacks.AlgebraicGeometry.finiteEtaleBaseChange a)).hom
+      = (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp ab c w hw').hom ≫
+        Functor.whiskerLeft (Stacks.AlgebraicGeometry.finiteEtaleBaseChange c)
+          (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp a b ab hab).hom := by
+    refine NatTrans.ext (funext fun A => Stacks.AlgebraicGeometry.finiteEtaleOver_hom_ext₃ a b c A ?_)
     simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
       Functor.associator_hom_app, MorphismProperty.Comma.comp_left, Category.assoc,
       Functor.comp_obj]
-    rw [finiteEtaleOver_id_left, Category.id_comp]
-    slice_lhs 2 3 => rw [finiteEtaleBaseChangeProj_naturality]
-    slice_lhs 3 5 => rw [finiteEtaleBaseChangeComp_hom_app_left_proj b c bc hbc A]
-    slice_lhs 1 3 => rw [finiteEtaleBaseChangeComp_hom_app_left_proj a bc w hw A]
-    slice_rhs 2 4 => rw [finiteEtaleBaseChangeComp_hom_app_left_proj a b ab hab _]
-    slice_rhs 1 3 => rw [finiteEtaleBaseChangeComp_hom_app_left_proj ab c w hw' A]
+    rw [Stacks.AlgebraicGeometry.finiteEtaleOver_id_left, Category.id_comp]
+    slice_lhs 2 3 => rw [Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_naturality]
+    slice_lhs 3 5 => rw [Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_hom_app_left_proj b c bc hbc A]
+    slice_lhs 1 3 => rw [Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_hom_app_left_proj a bc w hw A]
+    slice_rhs 2 4 => rw [Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_hom_app_left_proj a b ab hab _]
+    slice_rhs 1 3 => rw [Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_hom_app_left_proj ab c w hw' A]
   slice_lhs 1 3 => rw [key]
   slice_lhs 2 3 => rw [← Functor.whiskerLeft_comp, Iso.hom_inv_id]
   simp
 
 /-- The right unitor identity: comparing base change along `f` with base change along `f`
 followed by base change along an identity. -/
-theorem finiteEtaleBaseChangeComp_id_right {S T : Scheme.{u}} (f : S ⟶ T) (g : T ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_id_right {S T : Scheme.{u}} (f : S ⟶ T) (g : T ⟶ T)
     (hg : g = 𝟙 T) (fg : S ⟶ T) (hfg : fg = f ≫ g) :
-    (finiteEtaleBaseChangeComp f g fg hfg).hom ≫
-        Functor.whiskerRight (eqToIso (by rw [hg]) ≪≫ finiteEtaleBaseChangeId).hom
-          (finiteEtaleBaseChange f) ≫
-        (Functor.leftUnitor (finiteEtaleBaseChange f)).hom
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp f g fg hfg).hom ≫
+        Functor.whiskerRight (eqToIso (by rw [hg]) ≪≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeId).hom
+          (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f) ≫
+        (Functor.leftUnitor (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f)).hom
       = eqToHom (by rw [hfg, hg, Category.comp_id]) := by
   subst hg
   rw [Category.comp_id] at hfg
   subst hfg
-  refine NatTrans.ext (funext fun A => finiteEtaleOver_hom_ext fg ?_)
+  refine NatTrans.ext (funext fun A => Stacks.AlgebraicGeometry.finiteEtaleOver_hom_ext fg ?_)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Iso.trans_hom, eqToIso.hom,
     eqToHom_refl, Functor.leftUnitor_hom_app, MorphismProperty.Comma.comp_left,
     NatTrans.id_app, Category.id_comp, Category.assoc, Functor.comp_obj, Functor.id_obj,
     MorphismProperty.Comma.id_hom, CategoryTheory.Comma.id_left]
-  rw [finiteEtaleBaseChangeProj_naturality, finiteEtaleBaseChangeId_hom_app_left]
-  exact finiteEtaleBaseChangeComp_hom_app_left_proj fg (𝟙 T) fg hfg A
+  rw [Stacks.AlgebraicGeometry.finiteEtaleBaseChangeProj_naturality, Stacks.AlgebraicGeometry.finiteEtaleBaseChangeId_hom_app_left]
+  exact Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_hom_app_left_proj fg (𝟙 T) fg hfg A
 
 /-- The left unitor identity: comparing base change along `g` with base change along an
 identity followed by base change along `g`. -/
-theorem finiteEtaleBaseChangeComp_id_left {S T : Scheme.{u}} (f : S ⟶ S) (hf : f = 𝟙 S)
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_id_left {S T : Scheme.{u}} (f : S ⟶ S) (hf : f = 𝟙 S)
     (g : S ⟶ T) (fg : S ⟶ T) (hfg : fg = f ≫ g) :
-    (finiteEtaleBaseChangeComp f g fg hfg).hom ≫
-        Functor.whiskerLeft (finiteEtaleBaseChange g)
-          (eqToIso (by rw [hf]) ≪≫ finiteEtaleBaseChangeId).hom ≫
-        (Functor.rightUnitor (finiteEtaleBaseChange g)).hom
+    (Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp f g fg hfg).hom ≫
+        Functor.whiskerLeft (Stacks.AlgebraicGeometry.finiteEtaleBaseChange g)
+          (eqToIso (by rw [hf]) ≪≫ Stacks.AlgebraicGeometry.finiteEtaleBaseChangeId).hom ≫
+        (Functor.rightUnitor (Stacks.AlgebraicGeometry.finiteEtaleBaseChange g)).hom
       = eqToHom (by rw [hfg, hf, Category.id_comp]) := by
   subst hf
   rw [Category.id_comp] at hfg
   subst hfg
-  refine NatTrans.ext (funext fun A => finiteEtaleOver_hom_ext fg ?_)
+  refine NatTrans.ext (funext fun A => Stacks.AlgebraicGeometry.finiteEtaleOver_hom_ext fg ?_)
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Iso.trans_hom, eqToIso.hom,
     eqToHom_refl, Functor.rightUnitor_hom_app, MorphismProperty.Comma.comp_left,
     NatTrans.id_app, Category.id_comp, Category.assoc, Functor.comp_obj, Functor.id_obj,
     MorphismProperty.Comma.id_hom, CategoryTheory.Comma.id_left]
-  rw [finiteEtaleBaseChangeId_hom_app_left]
-  exact finiteEtaleBaseChangeComp_hom_app_left_proj (𝟙 S) fg fg hfg A
+  rw [Stacks.AlgebraicGeometry.finiteEtaleBaseChangeId_hom_app_left]
+  exact Stacks.AlgebraicGeometry.finiteEtaleBaseChangeComp_hom_app_left_proj (𝟙 S) fg fg hfg A
 
 end AlgebraicGeometry
 
 namespace Stacks.FundamentalGroup
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable (X : Scheme.{u}) (Y : X.IdealSheafData)
 
@@ -357,10 +357,10 @@ instance : IsFiltered (Neighborhood X Y) where
 neighbourhood. This is the comparison that identifies restriction to the closed subscheme with
 restriction along the transition maps of the diagram. -/
 def Neighborhood.baseChangeCompIso {W W' : Neighborhood X Y} (i : W ⟶ W') :
-    finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W) ≅
-      finiteEtaleBaseChange (X.homOfLE i.le) ⋙
-        finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W') :=
-  finiteEtaleBaseChangeComp (Neighborhood.toSchemeHom X Y W') (X.homOfLE i.le)
+    AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W) ≅
+      AlgebraicGeometry.finiteEtaleBaseChange (X.homOfLE i.le) ⋙
+        AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W') :=
+  AlgebraicGeometry.finiteEtaleBaseChangeComp (Neighborhood.toSchemeHom X Y W') (X.homOfLE i.le)
     (Neighborhood.toSchemeHom X Y W) (Neighborhood.toSchemeHom_comp X Y i).symm
 
 /-- **Restriction of finite étale covers to the neighbourhoods of a closed subscheme.**
@@ -370,28 +370,28 @@ inclusion is base change along it. -/
 def finiteEtaleRestrictionPseudofunctor :
     { F : Pseudofunctor (LocallyDiscrete (Neighborhood X Y)) Cat.{u, u + 1} //
       ∃ hobj : ∀ W : Neighborhood X Y,
-          F.obj ⟨W⟩ = Cat.of (FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
+          F.obj ⟨W⟩ = Cat.of (AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y W).toScheme),
         ∀ {W W' : Neighborhood X Y} (i : W ⟶ W'),
           eqToHom (hobj W).symm ≫ F.map ⟨i⟩ ≫ eqToHom (hobj W') =
-            (finiteEtaleBaseChange (X.homOfLE i.le)).toCatHom } :=
+            (AlgebraicGeometry.finiteEtaleBaseChange (X.homOfLE i.le)).toCatHom } :=
   ⟨LocallyDiscrete.mkPseudofunctor
-      (fun W => Cat.of (FiniteEtaleOver (Neighborhood.open X Y W).toScheme))
-      (fun {_ _} i => (finiteEtaleBaseChange (X.homOfLE i.le)).toCatHom)
+      (fun W => Cat.of (AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y W).toScheme))
+      (fun {_ _} i => (AlgebraicGeometry.finiteEtaleBaseChange (X.homOfLE i.le)).toCatHom)
       (fun _ => Cat.Hom.isoMk
-        (eqToIso (by rw [Scheme.homOfLE_rfl]) ≪≫ finiteEtaleBaseChangeId))
+        (eqToIso (by rw [Scheme.homOfLE_rfl]) ≪≫ AlgebraicGeometry.finiteEtaleBaseChangeId))
       (fun {_ _ _} i j => Cat.Hom.isoMk
-        (finiteEtaleBaseChangeComp (X.homOfLE j.le) (X.homOfLE i.le)
+        (AlgebraicGeometry.finiteEtaleBaseChangeComp (X.homOfLE j.le) (X.homOfLE i.le)
           (X.homOfLE (i ≫ j).le) (Scheme.homOfLE_homOfLE X j.le i.le).symm))
       (fun {_ _ _ _} i j k => Cat.Hom₂.ext
-        (finiteEtaleBaseChangeComp_assoc (X.homOfLE k.le) (X.homOfLE j.le) (X.homOfLE i.le)
+        (AlgebraicGeometry.finiteEtaleBaseChangeComp_assoc (X.homOfLE k.le) (X.homOfLE j.le) (X.homOfLE i.le)
           (X.homOfLE (i ≫ j).le) (Scheme.homOfLE_homOfLE X j.le i.le).symm
           (X.homOfLE (j ≫ k).le) (Scheme.homOfLE_homOfLE X k.le j.le).symm
           (X.homOfLE (i ≫ j ≫ k).le) _ _))
       (fun {b₀ _} i => Cat.Hom₂.ext
-        (finiteEtaleBaseChangeComp_id_right (X.homOfLE i.le) (X.homOfLE (𝟙 b₀).le)
+        (AlgebraicGeometry.finiteEtaleBaseChangeComp_id_right (X.homOfLE i.le) (X.homOfLE (𝟙 b₀).le)
           (Scheme.homOfLE_rfl X _) (X.homOfLE (𝟙 b₀ ≫ i).le) _))
       (fun {_ b₁} i => Cat.Hom₂.ext
-        (finiteEtaleBaseChangeComp_id_left (X.homOfLE (𝟙 b₁).le) (Scheme.homOfLE_rfl X _)
+        (AlgebraicGeometry.finiteEtaleBaseChangeComp_id_left (X.homOfLE (𝟙 b₁).le) (Scheme.homOfLE_rfl X _)
           (X.homOfLE i.le) (X.homOfLE (i ≫ 𝟙 b₁).le) _)),
     fun _ => rfl, fun _ => rfl⟩
 
@@ -410,7 +410,7 @@ structure FiniteEtaleColimitPresentation where
   /-- Each value of the strict diagram is equivalent to the finite étale covers of the
   corresponding neighbourhood. -/
   stage (W : Neighborhood X Y) : (diagram.obj W) ≌
-    FiniteEtaleOver (Neighborhood.open X Y W).toScheme
+    AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X Y W).toScheme
   /-- The strong transformation identifying the strict diagram with the restriction
   pseudofunctor. -/
   comparison : Pseudofunctor.StrongTrans diagram.toPseudofunctor'
@@ -423,12 +423,12 @@ structure FiniteEtaleColimitPresentation where
   /-- The restriction cocone. -/
   cocone : Cocone diagram
   /-- Its point is the category of finite étale covers of the closed subscheme. -/
-  coconePointIso : cocone.pt ≅ Cat.of (FiniteEtaleOver Y.subscheme)
+  coconePointIso : cocone.pt ≅ Cat.of (AlgebraicGeometry.FiniteEtaleOver Y.subscheme)
   /-- At every stage the cocone is restriction to the closed subscheme. This is an isomorphism
   and not an equality: the two functors send a cover to two independently chosen pullbacks,
   which are canonically isomorphic and not equal. -/
   restriction (W : Neighborhood X Y) :
-    (stage W).functor ⋙ finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W) ≅
+    (stage W).functor ⋙ AlgebraicGeometry.finiteEtaleBaseChange (Neighborhood.toSchemeHom X Y W) ≅
       (cocone.ι.app W).toFunctor ⋙ coconePointIso.hom.toFunctor
 
 end Stacks.FundamentalGroup

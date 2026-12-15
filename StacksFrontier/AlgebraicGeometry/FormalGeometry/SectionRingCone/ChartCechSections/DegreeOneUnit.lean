@@ -26,10 +26,10 @@ and it is what lets the ideal of a zero scheme be read inside the localization.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast
   mem_homogeneousSubmodule)
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 universe u w
 

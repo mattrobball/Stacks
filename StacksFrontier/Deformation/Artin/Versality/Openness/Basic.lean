@@ -30,12 +30,13 @@ geometric criterion for the Artin-axioms functor to take its unique value.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 /-! ### A functor of algebras used in the Artin axioms example -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
@@ -70,17 +71,17 @@ end
 /-! ### The category associated to the Artin-axioms functor -/
 
 section
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 /-- A scheme over `Spec k[s,t]` has an affine open cover whose coordinate rings
 all satisfy the nonemptiness condition for the Artin-axioms functor. -/
 public abbrev IsArtinAxiomsObject (k : Type u) [Field k]
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
-    (X : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS) : Prop :=
-  ∃ 𝒰 : Scheme.AffineOpenCover.{u, u} ((BigFppfOver.toScheme B _ hS).obj X),
+    (X : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS) : Prop :=
+  ∃ 𝒰 : Scheme.AffineOpenCover.{u, u} ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj X),
     ∀ i : 𝒰.I₀,
       letI : Algebra (MvPolynomial (Fin 2) k) Γ(Spec (𝒰.X i), ⊤) :=
         ((AlgebraicGeometry.toSpecΓ (.of (MvPolynomial (Fin 2) k))) ≫
@@ -91,7 +92,7 @@ public abbrev IsArtinAxiomsObject (k : Type u) [Field k]
 cover on which the functor of Tag 07XR has its unique value. -/
 @[stacks 07XR "category"]
 public abbrev artinAxiomsCategory (k : Type u) [Field k]
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))) :=
   ObjectProperty.FullSubcategory (IsArtinAxiomsObject k B hS)
 
@@ -100,7 +101,7 @@ end
 /-! ### Smoothness on predeformation categories -/
 
 noncomputable section
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v₁ v₂ w₁ w₂
 
@@ -108,11 +109,11 @@ universe u v₁ v₂ w₁ w₂
 finite-type field-valued point of the source. -/
 @[stacks 07XS]
 public abbrev IsSmoothOnPredeformationCategories
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type v₁} [Category.{w₁} X]
     {Y : Type v₂} [Category.{w₂} Y]
-    (pX : X ⥤ BigFppfOver B S hS)
-    (pY : Y ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (F : X ⥤ Y) (hF : F ⋙ pY = pX) : Prop :=
   let qX := pX ⋙ Over.post B.inclusion
   let qY := pY ⋙ Over.post B.inclusion
@@ -138,7 +139,7 @@ end
 /-! ### Openness of versality -/
 
 noncomputable section
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u vX vY wX wY
 
@@ -151,14 +152,14 @@ B.inclusion` with `p` fibred in groupoids over the big fppf site `B`, the fibred
 fails as soon as `p` has an object (`not_isFiberedInGroupoids_comp_post`). The definition of
 record of Stacks 07XQ (1) is `Deformation.Artin.IsOpenVersalityOverSite`. -/
 public abbrev IsOpenVersality {S : Scheme.{u}} {X : Type vX} [Category.{wX} X]
-    (q : X ⥤ Over S) (_hq : q.IsFiberedInGroupoids) : Prop :=
+    (q : X ⥤ Over S) (_hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) : Prop :=
   ∀ (U : Over S), LocallyOfFiniteType U.hom →
     ∀ (x : X) (hx : q.obj x = U) (u₀ : U.left),
-      IsFiniteTypePoint u₀ →
+      AlgebraicGeometry.IsFiniteTypePoint u₀ →
       IsVersalAt U q u₀ x hx →
       ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
         ∀ (u : U.left), u ∈ V.carrier →
-          IsFiniteTypePoint u →
+          AlgebraicGeometry.IsFiniteTypePoint u →
           IsVersalAt U q u x hx
 
 /-- A morphism has openness of versality if its 2-fibre product with every
@@ -170,18 +171,18 @@ definition of record of Stacks 07XQ (2) is `Deformation.Artin.IsOpenVersalityMor
 public noncomputable abbrev IsOpenVersalityMorphism {S : Scheme.{u}}
     {X : Type vX} [Category.{wX} X] {Y : Type vY} [Category.{wY} Y]
     (pX : X ⥤ Over S) (pY : Y ⥤ Over S) (F : X ⥤ Y)
-    (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
     (hF : F ⋙ pY = pX) : Prop :=
   ∀ (U : Over S), LocallyOfFiniteType U.hom →
     ∀ (y : Y) (hy : pY.obj y = U),
       let rX := pX ⋙ Over.forget S
       let rY := pY ⋙ Over.forget S
-      let hrX := Functor.IsFiberedInGroupoids.comp pX (Over.forget S) hpX
-        (Functor.IsFiberedInGroupoids.over_forget S)
-      let hrY := Functor.IsFiberedInGroupoids.comp pY (Over.forget S) hpY
-        (Functor.IsFiberedInGroupoids.over_forget S)
+      let hrX := CategoryTheory.Functor.IsFiberedInGroupoids.comp pX (Over.forget S) hpX
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget S)
+      let hrY := CategoryTheory.Functor.IsFiberedInGroupoids.comp pY (Over.forget S) hpY
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget S)
       letI : rY.IsFibered := hrY.isFibered
-      let c := rY.chosenPullbacks
+      let c := (CategoryTheory.Functor.chosenPullbacks rY)
       let y' : rY.Fiber U.left :=
         ⟨y, congrArg (fun V : Over S => V.left) hy⟩
       let G := c.sliceFunctor y'
@@ -191,8 +192,8 @@ public noncomputable abbrev IsOpenVersalityMorphism {S : Scheme.{u}}
         simpa only [Functor.assoc] using
           congrArg (fun p => p ⋙ Over.forget S) hF
       IsOpenVersality
-        (TwoFibreProductOver.fst (Over.forget U.left) rX rY G F)
-        (TwoFibreProductOver.fst_isFiberedInGroupoids U.left rX rY F G
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget U.left) rX rY G F)
+        (CategoryTheory.TwoFibreProductOver.fst_isFiberedInGroupoids U.left rX rY F G
           hrX hrY hF' hG)
 
 /-- **Openness of versality** (Stacks 07XQ (1)). Let `p : X ⥤ (Sch/S)_{fppf}` be a category
@@ -207,16 +208,16 @@ over `S` with an object `x` over it is quantifying over the schemes of the site.
 does not use that `S` is locally Noetherian, the standing assumption of Stacks 07XQ. -/
 @[stacks 07XQ "part (1): openness of versality of a category fibred in groupoids over
   `(Sch/S)_{fppf}`"]
-public abbrev IsOpenVersalityOverSite (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X : Type vX} [Category.{wX} X] (p : X ⥤ BigFppfOver B S hS)
-    (_hp : p.IsFiberedInGroupoids) : Prop :=
+public abbrev IsOpenVersalityOverSite (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X : Type vX} [Category.{wX} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (_hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) : Prop :=
   ∀ (U : Over S), LocallyOfFiniteType U.hom →
     ∀ (x : X) (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-      IsFiniteTypePoint u₀ →
+      AlgebraicGeometry.IsFiniteTypePoint u₀ →
       IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx →
       ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
         ∀ (u : U.left), u ∈ V.carrier →
-          IsFiniteTypePoint u →
+          AlgebraicGeometry.IsFiniteTypePoint u →
           IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx
 
 /-- **Openness of versality of a 1-morphism** (Stacks 07XQ (2)). Let `F : X ⥤ Y` be a
@@ -234,28 +235,28 @@ first projection of the 2-fibre product is fibred in groupoids
 that `S` is locally Noetherian, the standing assumption of Stacks 07XQ. -/
 @[stacks 07XQ "part (2): openness of versality of a 1-morphism of categories fibred in groupoids
   over `(Sch/S)_{fppf}`"]
-public abbrev IsOpenVersalityMorphismOverSite (B : BigFppfSite.{u}) (S : Scheme.{u})
+public abbrev IsOpenVersalityMorphismOverSite (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {X : Type vX} [Category.{wX} X] {Y : Type vY} [Category.{wY} Y]
-    (pX : X ⥤ BigFppfOver B S hS) (pY : Y ⥤ BigFppfOver B S hS) (F : X ⥤ Y)
-    (_hpX : pX.IsFiberedInGroupoids) (_hpY : pY.IsFiberedInGroupoids)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) (F : X ⥤ Y)
+    (_hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (_hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
     (_hF : F ⋙ pY = pX) : Prop :=
-  ∀ (V : BigFppfOver B S hS), LocallyOfFiniteType (B.inclusion.map V.hom) →
-    ∀ (y : BigFppfOver B V.left.obj V.left.property ⥤ Y), y ⋙ pY = Over.map V.hom →
-      let q := TwoFibreProductOver.fst (Over.map V.hom) pX pY y F ⋙ Over.post B.inclusion
+  ∀ (V : AlgebraicGeometry.BigFppfOver B S hS), LocallyOfFiniteType (B.inclusion.map V.hom) →
+    ∀ (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ Y), y ⋙ pY = Over.map V.hom →
+      let q := CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) pX pY y F ⋙ Over.post B.inclusion
       ∀ (U : Over V.left.obj), LocallyOfFiniteType U.hom →
-        ∀ (x : TwoFibreProductOver (Over.map V.hom) pX pY y F) (hx : q.obj x = U)
+        ∀ (x : CategoryTheory.TwoFibreProductOver (Over.map V.hom) pX pY y F) (hx : q.obj x = U)
           (u₀ : U.left),
-          IsFiniteTypePoint u₀ →
+          AlgebraicGeometry.IsFiniteTypePoint u₀ →
           IsVersalAt U q u₀ x hx →
           ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-            ∀ u ∈ W.carrier, IsFiniteTypePoint u → IsVersalAt U q u x hx
+            ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u → IsVersalAt U q u x hx
 
 end
 
 /-! ### A geometric criterion for the Artin-axioms functor -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
@@ -412,3 +413,4 @@ public theorem nonempty_artinAxiomsFunctor_iff_exists_isCompact_open
 end
 
 end Deformation.Artin
+end Stacks

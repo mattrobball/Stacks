@@ -76,35 +76,37 @@ the groupoid calculus of Stacks 043W, so no stabilizer is needed.
 * [Stacks Project, Tag 08BH](https://stacks.math.columbia.edu/tag/08BH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme with finitely many points which is étale over the spectrum of a field is affine:
 it is a disjoint union of spectra of finite separable extensions, and finitely many points
 force the index set of that union to be finite. -/
-private theorem isAffine_of_finite_of_etale_over_field (k : Type u) [Field k] {W : Scheme.{u}}
-    (t : W ⟶ Spec (.of k)) (ht : Etale t) (hW : Finite W) : IsAffine W := by
+private theorem isAffine_of_finite_of_etale_over_field (k : Type u) [Field k] {W : AlgebraicGeometry.Scheme.{u}}
+    (t : W ⟶ AlgebraicGeometry.Spec (.of k)) (ht : AlgebraicGeometry.Etale t) (hW : Finite W) : AlgebraicGeometry.IsAffine W := by
   obtain ⟨I, K, hfield, halg, -, -, ε, -⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable k t).mp ht
   let _ (i : I) : Field (K i) := hfield i
   let _ (i : I) : Algebra k (K i) := halg i
-  have hcop : Finite ((∐ fun i ↦ Spec (.of (K i)) : Scheme.{u}) : Type u) :=
-    Finite.of_equiv _ (Scheme.homeoOfIso ε).toEquiv
-  have hsig : Finite (Σ i : I, (Spec (.of (K i)) : Type u)) :=
-    Finite.of_equiv _ (AlgebraicGeometry.sigmaMk fun i ↦ Spec (.of (K i))).toEquiv.symm
-  have hne (i : I) : Nonempty (Spec (.of (K i)) : Type u) := inferInstance
+  have hcop : Finite ((∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i)) : AlgebraicGeometry.Scheme.{u}) : Type u) :=
+    Finite.of_equiv _ (AlgebraicGeometry.Scheme.homeoOfIso ε).toEquiv
+  have hsig : Finite (Σ i : I, (AlgebraicGeometry.Spec (.of (K i)) : Type u)) :=
+    Finite.of_equiv _ (AlgebraicGeometry.sigmaMk fun i ↦ AlgebraicGeometry.Spec (.of (K i))).toEquiv.symm
+  have hne (i : I) : Nonempty (AlgebraicGeometry.Spec (.of (K i)) : Type u) := inferInstance
   have hI : Finite I :=
     Finite.of_injective
-      (fun i ↦ (⟨i, (hne i).some⟩ : Σ i : I, (Spec (.of (K i)) : Type u)))
+      (fun i ↦ (⟨i, (hne i).some⟩ : Σ i : I, (AlgebraicGeometry.Spec (.of (K i)) : Type u)))
       fun i j hij ↦ by simpa using congrArg Sigma.fst hij
-  have : IsAffine (∐ fun i ↦ Spec (.of (K i))) := inferInstance
-  exact IsAffine.of_isIso ε.hom
+  have : AlgebraicGeometry.IsAffine (∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))) := inferInstance
+  exact AlgebraicGeometry.IsAffine.of_isIso ε.hom
 
 /-- A morphism split by a retraction stays split after an isomorphism of its source: if
 `δ.hom ≫ g = f` and `r` is a retraction of `f`, then `r ≫ δ.hom` is a retraction of `g`.
@@ -122,6 +124,7 @@ private theorem comp_retraction_eq_id {D : Type*} [Category D] {A B Y : D} (δ :
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The algebraic space of an affine scheme is separated -/
 
@@ -132,27 +135,27 @@ Relocalizing to the terminal scheme carries it to the algebraic space of the ima
 again affine, by Stacks 03I4 (2); the structure morphism of that object to the terminal object
 of the site over the terminal scheme is a separated morphism of schemes by Stacks 03KY, and a
 space with a separated morphism to a terminal presheaf is separated over its base. -/
-private theorem isAbsolutelySeparated_yoneda_of_isAffine (C : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : C.Contains S) (hZ : C.Contains (⊤_ Scheme.{u})) (V : BigFppfOver C S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme C S hS).obj V)) :
+private theorem isAbsolutelySeparated_yoneda_of_isAffine (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : C.Contains S) (hZ : C.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (V : BigFppfOver C S hS)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj V)) :
     IsAbsolutelySeparated C S hS hZ (yoneda.obj V) := by
   have hterm : IsTerminal (Over.mk (𝟙 (C.obj hZ))) := Over.mkIdTerminal
   have hterm' :=
-    IsTerminal.isTerminalObj (yoneda (C := BigFppfOver C (⊤_ Scheme.{u}) hZ)) _ hterm
-  have haffV : IsAffine ((BigFppfOver.toScheme C (⊤_ Scheme.{u}) hZ).obj
+    IsTerminal.isTerminalObj (yoneda (C := BigFppfOver C (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) _ hterm
+  have haffV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
       ((Over.map (⟨terminal.from S⟩ : C.obj hS ⟶ C.obj hZ)).obj V)) := hV
-  have haff0 : IsAffine ((BigFppfOver.toScheme C (⊤_ Scheme.{u}) hZ).obj
-      (Over.mk (𝟙 (C.obj hZ)))) := inferInstanceAs (IsAffine (⊤_ Scheme.{u}))
-  have hm : IsSeparated C (⊤_ Scheme.{u}) hZ (yoneda.map (hterm.from
+  have haff0 : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
+      (Over.mk (𝟙 (C.obj hZ)))) := inferInstanceAs (AlgebraicGeometry.IsAffine (⊤_ AlgebraicGeometry.Scheme.{u}))
+  have hm : IsSeparated C (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.map (hterm.from
       ((Over.map (⟨terminal.from S⟩ : C.obj hS ⟶ C.obj hZ)).obj V))) :=
-    isSeparated_yoneda_map_of_isAffine C (⊤_ Scheme.{u}) hZ _ haffV haff0
-  have hiso := (OverShriek.relocalizeYonedaIso
+    isSeparated_yoneda_map_of_isAffine C (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ haffV haff0
+  have hiso := (CategoryTheory.OverShriek.relocalizeYonedaIso
     (⟨terminal.from S⟩ : C.obj hS ⟶ C.obj hZ)).app V
-  refine (isSeparatedOver_iff_isSeparated_of_isTerminal C (⊤_ Scheme.{u}) hZ hterm'
+  refine (isSeparatedOver_iff_isSeparated_of_isTerminal C (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hterm'
     (hiso.hom ≫ yoneda.map (hterm.from
       ((Over.map (⟨terminal.from S⟩ : C.obj hS ⟶ C.obj hZ)).obj V)))).2 ?_
-  exact isSeparated_comp C (⊤_ Scheme.{u}) hZ _ _
-    (isSeparated_of_isIso C (⊤_ Scheme.{u}) hZ hiso.hom) hm
+  exact isSeparated_comp C (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _
+    (isSeparated_of_isIso C (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hiso.hom) hm
 
 /-! ### A section of a decent algebraic space over a field spectrum -/
 
@@ -166,22 +169,22 @@ through the retraction, so cancelling the finiteness of the fibre over the field
 against that separated morphism makes the fibre finite over the chart, and a finite
 monomorphism of schemes is a closed immersion. -/
 private theorem isClosedImmersion_of_isPullback_of_isAffine (C : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : C.Contains S) {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (p : FieldValuedPoint C S hS X) (hmono : Mono (fieldMorphism C S hS X p))
     (hqc : IsQuasiCompact C S hS (fieldMorphism C S hS X p))
     (r : X ⟶ yoneda.obj p.siteObject)
     (hr : fieldMorphism C S hS X p ≫ r = 𝟙 _) {V W : BigFppfOver C S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme C S hS).obj V)) (g : yoneda.obj V ⟶ X)
-    (hg : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj V)) (g : yoneda.obj V ⟶ X)
+    (hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf g)
     (t : W ⟶ p.siteObject) (n : W ⟶ V)
     (sq : IsPullback (yoneda.map t) (yoneda.map n) (fieldMorphism C S hS X p) g) :
     _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme C S hS).map n) := by
-  have hetT : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hetT : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf (yoneda.map t) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sq.flip hg
-  have : Etale ((BigFppfOver.toScheme C S hS).map t) :=
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme C S hS).map t) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff C S hS _ t).1 hetT
   have hVcpt : CompactSpace ((BigFppfOver.toScheme C S hS).obj V) := inferInstance
   have hqcs : IsQuasiCompactSpace C S hS (pullback g (fieldMorphism C S hS X p)) :=
@@ -192,10 +195,10 @@ private theorem isClosedImmersion_of_isPullback_of_isAffine (C : BigFppfSite.{u}
       (hqcs.of_iso C S hS
         ((IsPullback.of_hasPullback g (fieldMorphism C S hS X p)).isoIsPullback _ _ sq.flip))
   have hsub : Subsingleton ((BigFppfOver.toScheme C S hS).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have hWfin : Finite ((BigFppfOver.toScheme C S hS).obj W) :=
     finite_of_etale_of_subsingleton ((BigFppfOver.toScheme C S hS).map t)
-  have hWaff : IsAffine ((BigFppfOver.toScheme C S hS).obj W) :=
+  have hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj W) :=
     isAffine_of_finite_of_etale_over_field p.carrier
       ((BigFppfOver.toScheme C S hS).map t) inferInstance hWfin
   have hfinT : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme C S hS).map t) :=
@@ -212,7 +215,7 @@ private theorem isClosedImmersion_of_isPullback_of_isAffine (C : BigFppfSite.{u}
     have : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme C S hS).map n ≫
         (BigFppfOver.toScheme C S hS).map u) := by
       rwa [← Functor.map_comp, hfac]
-    exact IsFinite.of_comp _ ((BigFppfOver.toScheme C S hS).map u)
+    exact AlgebraicGeometry.IsFinite.of_comp _ ((BigFppfOver.toScheme C S hS).map u)
   have : Mono n := yoneda.mono_of_mono_map sq.mono_snd_of_mono
   have : Mono ((BigFppfOver.toScheme C S hS).map n) :=
     Functor.map_mono (BigFppfOver.toScheme C S hS) n
@@ -228,7 +231,7 @@ Zariski local on the target, so it may be checked over the affine opens of the c
 representable because the space has a representable diagonal, so fppf descent of closed
 immersions along the surjective étale chart transports the conclusion to the section itself. -/
 private theorem isClosedImmersion_fieldMorphism_of_section (C : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : C.Contains S) {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace C S hS X) (p : FieldValuedPoint C S hS X)
     (hmono : Mono (fieldMorphism C S hS X p))
     (hqc : IsQuasiCompact C S hS (fieldMorphism C S hS X p))
@@ -243,11 +246,11 @@ private theorem isClosedImmersion_fieldMorphism_of_section (C : BigFppfSite.{u})
   have := isMultiplicative_presheaf_etale C S hS
   have hq : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme C S hS).map (hrep.snd a)) := by
-    rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top
+    rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top
       (P := @_root_.AlgebraicGeometry.IsClosedImmersion.{u})
       (fun V : ((BigFppfOver.toScheme C S hS).obj U).affineOpens ↦
         (V : ((BigFppfOver.toScheme C S hS).obj U).Opens))
-      (iSup_affineOpens_eq_top _)]
+      (AlgebraicGeometry.iSup_affineOpens_eq_top _)]
     intro V
     have hVsize : C.Contains (V : ((BigFppfOver.toScheme C S hS).obj U).Opens).toScheme :=
       (Scheme.size_coe_opens_le ((BigFppfOver.toScheme C S hS).obj U) V.val).trans_lt
@@ -257,10 +260,10 @@ private theorem isClosedImmersion_fieldMorphism_of_section (C : BigFppfSite.{u})
           C.obj hVsize ⟶ U.left) ≫ U.hom) : BigFppfOver C S hS) ⟶ U :=
       Over.homMk (ObjectProperty.homMk
         (V : ((BigFppfOver.toScheme C S hS).obj U).Opens).ι) rfl
-    have hvEt : Etale ((BigFppfOver.toScheme C S hS).map v) := by
-      change Etale (V : ((BigFppfOver.toScheme C S hS).obj U).Opens).ι
+    have hvEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme C S hS).map v) := by
+      change AlgebraicGeometry.Etale (V : ((BigFppfOver.toScheme C S hS).obj U).Opens).ι
       infer_instance
-    have haV : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have haV : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf (yoneda.map v ≫ a) :=
       MorphismProperty.comp_mem _ _ _
         ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff C S hS _ v).2 hvEt) haet
@@ -270,7 +273,7 @@ private theorem isClosedImmersion_fieldMorphism_of_section (C : BigFppfSite.{u})
       simpa only [Functor.map_comp] using
         ((IsPullback.of_hasPullback (hrep.snd a) v).map yoneda).paste_horiz
           (hrep.isPullback' a)
-    have hVaff : IsAffine ((BigFppfOver.toScheme C S hS).obj
+    have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
         (Over.mk ((ObjectProperty.homMk
           (V : ((BigFppfOver.toScheme C S hS).obj U).Opens).ι :
             C.obj hVsize ⟶ U.left) ≫ U.hom) : BigFppfOver C S hS)) := V.property
@@ -283,7 +286,7 @@ private theorem isClosedImmersion_fieldMorphism_of_section (C : BigFppfSite.{u})
         (V : ((BigFppfOver.toScheme C S hS).obj U).Opens).ι :=
       (IsPullback.of_hasPullback (hrep.snd a) v).map (BigFppfOver.toScheme C S hS)
     let j := sp.isoIsPullback _ _
-      (isPullback_morphismRestrict
+      (AlgebraicGeometry.isPullback_morphismRestrict
         ((BigFppfOver.toScheme C S hS).map (hrep.snd a)) V.val).flip
     have hj : j.inv ≫ (BigFppfOver.toScheme C S hS).map (pullback.snd (hrep.snd a) v) =
         (BigFppfOver.toScheme C S hS).map (hrep.snd a) ∣_ V.val := by simp [j]
@@ -291,7 +294,7 @@ private theorem isClosedImmersion_fieldMorphism_of_section (C : BigFppfSite.{u})
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) j.inv _ hci
     rwa [hj] at hh
   have hcl : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf (yoneda.map (hrep.snd a)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff C S hS _ (hrep.snd a)).2 hq
   have := Stacks.Descent.isClosedImmersion_descendsAlong_fppf.{u}
@@ -309,9 +312,9 @@ monomorphism up to an isomorphism of field spectra, which is
 This is not Stacks 08AL, whose hypotheses are a closed image point and a finite residue
 extension rather than a retraction. -/
 private theorem isClosedImmersion_section_of_isDecentSpace (C : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : C.Contains S) {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace C S hS X) (hd : IsDecentSpace C S hS X) (k : Type u) [Field k]
-    (hk : C.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : C.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (r : X ⟶ yoneda.obj (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS)))
     (e : yoneda.obj (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS)) ⟶ X)
     (he : e ≫ r = 𝟙 _) : IsClosedImmersion C S hS e := by
@@ -347,9 +350,9 @@ affine, so Stacks 04ZH part (1) upgrades separatedness of the structure morphism
 separatedness of the group space. -/
 @[stacks 08BH "a decent group algebraic space over a field"]
 theorem isAbsolutelySeparated_groupAlgebraicSpace_of_isDecentSpace (k : Type u) [Field k]
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-    (structureMap : Spec (.of k) ⟶ S) (hk : C.Contains (Spec (.of k)))
-    (hZ : C.Contains (⊤_ Scheme.{u}))
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+    (hZ : C.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (G : GroupAlgebraicSpace C S hS
       (yoneda.obj (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS)))
       (isAlgebraicSpace_yoneda C S hS
@@ -359,7 +362,7 @@ theorem isAbsolutelySeparated_groupAlgebraicSpace_of_isDecentSpace (k : Type u) 
   have hbase : IsAbsolutelySeparated C S hS hZ
       (yoneda.obj (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS))) :=
     isAbsolutelySeparated_yoneda_of_isAffine C S hS hZ _
-      (inferInstanceAs (IsAffine (Spec (.of k))))
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k))))
   have hsep : IsSeparated C S hS G.obj.X.hom :=
     (isSeparated_iff_identity_isClosedImmersion C S hS _ G).mpr
       (isClosedImmersion_section_of_isDecentSpace C S hS G.property hG k hk structureMap
@@ -369,8 +372,9 @@ theorem isAbsolutelySeparated_groupAlgebraicSpace_of_isDecentSpace (k : Type u) 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### Separatedness of the target morphism of a groupoid -/
@@ -498,7 +502,7 @@ theorem isSeparated_target_of_identityArrow_isClosedImmersion
     Space.IsSeparated C S hS G.target.hom :=
   (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS))).of_isPullback
     (isPullback_diagonal_target_identityArrow G).flip he
 
@@ -513,9 +517,9 @@ the arrow space is decent; the target morphism is then separated, and the object
 separated because the spectrum of a field is affine, so Stacks 04ZH part (1) applies. -/
 @[stacks 08BH "the arrows of a decent groupoid on a field"]
 theorem isAbsolutelySeparated_arrows_of_isDecentSpace (k : Type u) [Field k]
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
-    (structureMap : Spec (.of k) ⟶ S) (hk : C.Contains (Spec (.of k)))
-    (hZ : C.Contains (⊤_ Scheme.{u})) (B : AlgebraicSpaces C S hS)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+    (hZ : C.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (B : AlgebraicSpaces C S hS)
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (hU : G.objects.obj =
       yoneda.obj (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS)))
@@ -531,15 +535,16 @@ theorem isAbsolutelySeparated_arrows_of_isDecentSpace (k : Type u) [Field k]
       k hk structureMap (G.source.hom ≫ i.hom) (i.inv ≫ (identityArrow G).hom) hsec
     have h2 := MorphismProperty.RespectsIso.precomp
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf i.hom _ h
     rwa [← Category.assoc, i.hom_inv_id, Category.id_comp] at h2
   refine Space.isAbsolutelySeparated_of_isSeparated C S hS hZ ?_
     (isSeparated_target_of_identityArrow_isClosedImmersion G hunit)
   rw [hU]
   exact Space.isAbsolutelySeparated_yoneda_of_isAffine C S hS hZ _
-    (inferInstanceAs (IsAffine (Spec (.of k))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k))))
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

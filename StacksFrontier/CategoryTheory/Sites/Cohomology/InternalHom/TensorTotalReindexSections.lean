@@ -51,9 +51,10 @@ first two multiply to the third, and the third appears twice.
 * [Stacks Project, Lemma 20.49.10 (Tag 0BYR)](https://stacks.math.columbia.edu/tag/0BYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -141,3 +142,4 @@ lemma tensorTotalReindexIso₂_tensorTotalSection
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

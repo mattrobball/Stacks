@@ -37,14 +37,15 @@ Noetherian hypothesis on `B`.
 * [Stacks Project, Tag 0DWA](https://stacks.math.columbia.edu/tag/0DWA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace Dualizing
 
-open RingTheory.Sequence
-open scoped Pointwise TensorProduct
+open _root_.RingTheory.Sequence
+open scoped Pointwise _root_.TensorProduct
 
 /-- Koszul-regularity of a sequence on a module only depends on the module up to a linear
 equivalence. Alias of `RingHom.isKoszulRegularOn_linearEquiv`. -/
@@ -339,7 +340,7 @@ Gorenstein. -/
 @[stacks 0DWA]
 public theorem isGorensteinRing_of_isLocalCompleteIntersection
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] [IsNoetherianRing A]
-    (f : A →+* B) (hf : f.IsLocalCompleteIntersection)
+    (f : A →+* B) (hf : (RingHom.IsLocalCompleteIntersection f))
     (hA : IsGorensteinRing A) :
     letI := f.toAlgebra
     letI : Algebra.FiniteType A B := hf.1
@@ -359,3 +360,4 @@ public theorem isGorensteinRing_of_isLocalCompleteIntersection
 end Dualizing
 
 end
+end Stacks

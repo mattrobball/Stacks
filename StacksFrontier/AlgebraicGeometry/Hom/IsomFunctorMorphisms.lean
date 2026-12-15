@@ -173,11 +173,13 @@ complete identification `bijective_isomMorOfSpaceIsom` is stated.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Conjugation carries a composite to the composite of the conjugates. -/
 private theorem conjHom_comp_eq {C : Type*} {D₁ : Type*} {D₂ : Type*}
@@ -244,6 +246,7 @@ theorem isIso_of_isIso_conjHom {C : Type*} {D₁ : Type*} {D₂ : Type*}
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 universe w
 
@@ -262,18 +265,19 @@ the inclusion gives the morphism back. -/
 @[simp]
 theorem liftOfMem_ι {C : Type*} [Category* C] {F : C ⥤ Type w} (G : Subfunctor F)
     {P : C ⥤ Type w} (v : P ⟶ F) (hv : ∀ (U : C) (x : P.obj U), v.app U x ∈ G.obj U) :
-    G.liftOfMem v hv ≫ G.ι = v :=
+    (CategoryTheory.Subfunctor.liftOfMem G v hv) ≫ G.ι = v :=
   NatTrans.ext (funext fun _ => ConcreteCategory.hom_ext _ _ fun _ => rfl)
 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace HomSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (s : HomSituation B S hS)
 
 /-! ### Invertibility of a homomorphism over an algebraic space over the base -/
@@ -306,7 +310,7 @@ module homomorphisms so that invertibility can be read off from it. -/
 theorem toSpaceModuleHom_homOverSpaceMap {U T : Over s.base} (g : U ⟶ T)
     (α : s.spaceHomAt T) :
     s.toSpaceModuleHom (s.homOverSpaceMap g α) =
-      Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α) :=
+      CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α) :=
   rfl
 
 /-- **Pullback of homomorphisms of any two modules along a surjective étale morphism of
@@ -324,9 +328,9 @@ theorem spaceConjHom_injective {U T : Over s.base} (g : U ⟶ T)
     (hsurj : IsSurjective B S hS g.left.hom) (hetale : IsEtale B S hS g.left.hom)
     (M N : Modules.{u, u} B S hS s.X.obj s.X.property) :
     Function.Injective
-      (Functor.conjHom (s.spaceBaseChangeComparison g) (M := M) (N := N)) := by
+      (CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) (M := M) (N := N)) := by
   have hcov := s.isEtaleCovering_overBaseChangeMap g hsurj hetale
-  refine Functor.conjHom_injective (M := M) (N := N) (s.spaceBaseChangeComparison g)
+  refine CategoryTheory.Functor.conjHom_injective (M := M) (N := N) (s.spaceBaseChangeComparison g)
     fun α β hαβ => ?_
   exact QuasiCoherentDescent.modulePullback_map_injective_of_isEtaleCovering B S hS
     (fun _ : PUnit.{u + 1} => overBaseChange s.f U) (fun _ => overBaseChangeMap s.f g) hcov
@@ -343,7 +347,7 @@ theorem isIsomOverAt_homOverSpaceMap_iff {U T : Over s.base} (g : U ⟶ T)
       IsIso ((modulePullback B S hS (overBaseChangeMap s.f g)).map
         (s.toSpaceModuleHom α)) := by
   rw [s.isIsomOverAt_iff (s.homOverSpaceMap g α), s.toSpaceModuleHom_homOverSpaceMap g α]
-  exact Functor.isIso_conjHom_iff
+  exact CategoryTheory.Functor.isIso_conjHom_iff
     (L := modulePullback B S hS (overBaseChangeMap s.f g)) (M := s.F) (N := s.G)
     (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α)
 
@@ -384,11 +388,11 @@ structure EtaleReverseHomDescent : Prop where
       IsPullback p.left.hom q.left.hom g.left.hom g.left.hom →
       ∀ w : (modulePullback B S hS (overProjection s.f U)).obj s.G ⟶
         (modulePullback B S hS (overProjection s.f U)).obj s.F,
-        Functor.conjHom (s.spaceBaseChangeComparison p) w =
-            Functor.conjHom (s.spaceBaseChangeComparison q) w →
+        CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison p) w =
+            CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison q) w →
           ∃ α : (modulePullback B S hS (overProjection s.f T)).obj s.G ⟶
             (modulePullback B S hS (overProjection s.f T)).obj s.F,
-            Functor.conjHom (s.spaceBaseChangeComparison g) α = w
+            CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) α = w
 
 /-- **Invertibility descends along a surjective étale morphism of algebraic spaces over the
 base admitting a kernel pair.**  Let `g : U ⟶ T` be surjective and étale, let `(p, q)` be a
@@ -411,34 +415,34 @@ theorem isIsomOverAt_of_isIsomOverAt_homOverSpaceMap (hc : ModulePushforwardCohe
     s.IsIsomOverAt α := by
   have hpq : p ≫ g = q ≫ g :=
     Over.OverMorphism.ext (ObjectProperty.hom_ext _ hpb.w)
-  have hiso : IsIso (Functor.conjHom (s.spaceBaseChangeComparison g)
+  have hiso : IsIso (CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g)
       (s.toSpaceModuleHom α)) := by
     rw [← s.toSpaceModuleHom_homOverSpaceMap g α]
     exact hα
-  have hA : Functor.conjHom (s.spaceBaseChangeComparison p)
-        (Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α)) =
-      Functor.conjHom (s.spaceBaseChangeComparison q)
-        (Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α)) := by
+  have hA : CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison p)
+        (CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α)) =
+      CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison q)
+        (CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α)) := by
     have h₁ := s.homOverSpaceMap_comp hc p g α
     have h₂ := s.homOverSpaceMap_comp hc q g α
     have h₃ : s.homOverSpaceMap (p ≫ g) α = s.homOverSpaceMap (q ≫ g) α := by rw [hpq]
     rw [h₁, h₂] at h₃
     exact h₃
-  have hcompat := Functor.conjHom_eq_conjHom_of_inv (s.spaceBaseChangeComparison p)
+  have hcompat := CategoryTheory.Functor.conjHom_eq_conjHom_of_inv (s.spaceBaseChangeComparison p)
     (s.spaceBaseChangeComparison q)
-    (Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α))
-    (inv (Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α)))
+    (CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α))
+    (inv (CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α)))
     (IsIso.hom_inv_id _) (IsIso.inv_hom_id _) hA
   obtain ⟨γ, hγ⟩ := hd.exists_conjHom_eq g hsurj hetale p q hpb _ hcompat
-  have h₁ : Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α) ≫
-      Functor.conjHom (s.spaceBaseChangeComparison g) γ = 𝟙 _ := by
+  have h₁ : CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α) ≫
+      CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) γ = 𝟙 _ := by
     rw [hγ]
     exact IsIso.hom_inv_id _
-  have h₂ : Functor.conjHom (s.spaceBaseChangeComparison g) γ ≫
-      Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α) = 𝟙 _ := by
+  have h₂ : CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) γ ≫
+      CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) (s.toSpaceModuleHom α) = 𝟙 _ := by
     rw [hγ]
     exact IsIso.inv_hom_id _
-  exact Functor.isIso_of_isIso_conjHom (s.spaceBaseChangeComparison g)
+  exact CategoryTheory.Functor.isIso_of_isIso_conjHom (s.spaceBaseChangeComparison g)
     (s.spaceConjHom_injective g hsurj hetale s.F s.F)
     (s.spaceConjHom_injective g hsurj hetale s.G s.G) h₁ h₂
 
@@ -456,10 +460,10 @@ theorem isIsomOverAt_of_chart (hc : ModulePushforwardCoherence B S hS)
     (hd : s.EtaleReverseHomDescent) {T : AlgebraicSpaces B S hS} (h : T ⟶ s.base)
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ T.obj}
     (hasurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {x : T.obj.obj (Opposite.op U)} (hx : yonedaEquiv.symm x = a)
     (α : s.spaceHomAt (Over.mk h))
@@ -562,7 +566,7 @@ def isomMorOfSpaceIsom (hc : ModulePushforwardCoherence B S hS)
     {T : AlgebraicSpaces B S hS} (h : T ⟶ s.base) (u : s.spaceHomAt (Over.mk h))
     (hu : s.IsIsomOverAt u) :
     T.obj ⋙ uliftFunctor.{u + 1, u} ⟶ s.isomSitePresheaf hc :=
-  (s.isomSubpresheaf hc).liftOfMem (s.morOfSpaceHom hc ⟨h, u⟩) fun V y => by
+  (CategoryTheory.Subfunctor.liftOfMem (s.isomSubpresheaf hc) (s.morOfSpaceHom hc ⟨h, u⟩)) fun V y => by
     change s.IsIsomOverAt (s.homOverOfPair (⟨h, u⟩ : s.SpaceHomPair T) y.down).hom
     rw [s.homOverOfPair_eq_mk h u y.down]
     exact s.isIsomOverAt_homOverSpaceMap (s.pointOver h y.down) hu
@@ -575,7 +579,7 @@ theorem isomMorToHom_isomMorOfSpaceIsom (hc : ModulePushforwardCoherence B S hS)
     (hu : s.IsIsomOverAt u) :
     s.isomMorToHom hc (s.isomMorOfSpaceIsom hc h u hu) =
       s.morOfSpaceHom hc (⟨h, u⟩ : s.SpaceHomPair T) :=
-  (s.isomSubpresheaf hc).liftOfMem_ι _ _
+  (CategoryTheory.Subfunctor.liftOfMem_ι (s.isomSubpresheaf hc) _ _)
 
 /-- **The morphism to the base is recovered from the morphism of presheaves into the Isom
 presheaf**: for a pair `(h, u)` with `u` invertible the morphism underlying
@@ -696,3 +700,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

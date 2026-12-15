@@ -193,7 +193,7 @@ theorem isZero_rightDerivedPlus_moduleGlobalSections_of_forall_stalk_isZero
     (hdim : topologicalKrullDim S ≤ (d : WithBot ℕ∞)) (hi : (d : ℤ) < i) (F : X.Modules)
     (hF : ∀ x : (X : Type u), x ∉ S →
       IsZero (TopCat.Presheaf.stalk (X := X.toTopCat) F.val.presheaf x)) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) i)).obj F) := by
   obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ i by omega)
   refine (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (moduleGlobalSections X)
     (n := p) rfl F).2 ?_

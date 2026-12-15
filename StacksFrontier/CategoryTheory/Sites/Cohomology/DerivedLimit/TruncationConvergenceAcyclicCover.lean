@@ -74,11 +74,11 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- A site with enough `B`-objects has, over every object, a covering by `B`-objects presented as
 a `PreZeroHypercover` indexed in `max u v`. -/
 lemma exists_preZeroHypercover_of_hasEnoughObjects {B : ObjectProperty C}
-    (hB : J.HasEnoughObjects B) (U : C) :
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)) (U : C) :
     ∃ 𝒰 : PreZeroHypercover.{max u v} U, 𝒰.sieve₀ ∈ J U ∧ ∀ i, B (𝒰.X i) := by
   obtain ⟨I, Ui, f, hf, hBi⟩ := hB U
   refine ⟨PreZeroHypercover.reindex ⟨I, Ui, f⟩ (Equiv.ulift (α := I)), ?_, fun i => hBi _⟩
-  rw [PreZeroHypercover.sieve₀_reindex]
+  rw [CategoryTheory.PreZeroHypercover.sieve₀_reindex]
   exact hf
 
 /-- **On a site with enough `B`-objects the `B`-coverings of an object are cofinal.** Every
@@ -86,7 +86,7 @@ covering family `𝒰` of `V` is refined by a covering family of `V` all of whos
 cover each `𝒰.X i` by `B`-objects and bind, the bound family refining `𝒰` by the covering
 morphisms of the chosen covers and covering `V` by transitivity of the topology. -/
 lemma exists_cover_nonempty_hom_of_hasEnoughObjects {B : ObjectProperty C}
-    (hB : J.HasEnoughObjects B) {V : C} (𝒰 : PreZeroHypercover.{max u v} V)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)) {V : C} (𝒰 : PreZeroHypercover.{max u v} V)
     (h𝒰 : 𝒰.sieve₀ ∈ J V) :
     ∃ 𝒱 : PreZeroHypercover.{max u v} V,
       (𝒱.sieve₀ ∈ J V ∧ ∀ i, B (𝒱.X i)) ∧ Nonempty (𝒱.Hom 𝒰) := by
@@ -124,7 +124,7 @@ cohomology on the members of a class of objects covering the site, then the cano
 theorem isIso_to_isDerivedLimit_truncGETower_of_acyclic
     (E : DerivedCategory (SheafOfModules.{wModule} O))
     (B : ObjectProperty C)
-    (hB : J.HasEnoughObjects B)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hvan : ∀ V : C, B V → ∀ p : ℕ, 0 < p → ∀ q : ℤ,
       IsZero (((SheafOfModules.evaluation O (.op V)).rightDerived p).obj
         ((DerivedCategory.homologyFunctor (SheafOfModules.{wModule} O) q).obj E)))
@@ -173,7 +173,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 object**: the distinguished coverings of `V` are those covering families of `V` whose members all
 have `B`, and they are cofinal by
 `Stacks.Cohomology.AcyclicCover.exists_cover_nonempty_hom_of_hasEnoughObjects`. -/
-def ofHasEnoughObjects {B : ObjectProperty C} (hB : J.HasEnoughObjects B) (V : C) :
+def ofHasEnoughObjects {B : ObjectProperty C} (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)) (V : C) :
     CofinalCoveringSystem J V where
   cov := {𝒰 | 𝒰.sieve₀ ∈ J V ∧ ∀ i, B (𝒰.X i)}
   isCover _ h := h.1

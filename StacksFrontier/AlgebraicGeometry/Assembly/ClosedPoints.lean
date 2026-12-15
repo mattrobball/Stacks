@@ -49,15 +49,17 @@ part of it, and Tag 0BPA is not carded in this repository.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] {s : I → S} {hs : ∀ i, s i ∈ closedPoints S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] {s : I → S} {hs : ∀ i, s i ∈ closedPoints S}
   (W : I → S.Opens)
 
 /-- **The open complement of the family, together with one neighbourhood of each member, covers
@@ -97,16 +99,16 @@ hypotheses discharged by the avoidance.  What it does *not* supply is the overla
 those are the content of Tag 0BPA's items (1), (2) and the descent along the punctured inverse
 limit. -/
 theorem exists_finitePresentation_isPullback_glueAvoiding (hW : ∀ i, s i ∈ W i)
-    (havoid : ∀ i j, j ≠ i → s j ∉ W i) {A : Scheme.{u}}
-    {a : A ⟶ ((complementOfClosedPoints s hs : S.Opens) : Scheme.{u})}
-    (ha : FinitePresentation a) {Z : I → Scheme.{u}}
-    {z : ∀ i, Z i ⟶ ((W i : S.Opens) : Scheme.{u})} (hz : ∀ i, FinitePresentation (z i))
+    (havoid : ∀ i j, j ≠ i → s j ∉ W i) {A : AlgebraicGeometry.Scheme.{u}}
+    {a : A ⟶ ((complementOfClosedPoints s hs : S.Opens) : AlgebraicGeometry.Scheme.{u})}
+    (ha : FinitePresentation a) {Z : I → AlgebraicGeometry.Scheme.{u}}
+    {z : ∀ i, Z i ⟶ ((W i : S.Opens) : AlgebraicGeometry.Scheme.{u})} (hz : ∀ i, FinitePresentation (z i))
     (φ : ∀ i, (Over.pullback (S.homOfLE
           (inf_le_left : complementOfClosedPoints s hs ⊓ W i ≤
             complementOfClosedPoints s hs))).obj (Over.mk a) ≅
       (Over.pullback (S.homOfLE
         (inf_le_right : complementOfClosedPoints s hs ⊓ W i ≤ W i))).obj (Over.mk (z i))) :
-    ∃ (X : Scheme.{u}) (q : X ⟶ S) (jA : A ⟶ X), FinitePresentation q ∧
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (q : X ⟶ S) (jA : A ⟶ X), FinitePresentation q ∧
       IsPullback a jA (complementOfClosedPoints s hs).ι q ∧
         ∀ i, ∃ jZ : Z i ⟶ X, IsPullback (z i) jZ (W i).ι q ∧
           pullback.fst a (S.homOfLE
@@ -122,3 +124,4 @@ theorem exists_finitePresentation_isPullback_glueAvoiding (hW : ∀ i, s i ∈ W
 end AlgebraicGeometry
 
 end
+end Stacks

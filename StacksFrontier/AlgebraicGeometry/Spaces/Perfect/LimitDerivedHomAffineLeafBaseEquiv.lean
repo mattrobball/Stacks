@@ -63,17 +63,19 @@ relation into the unit identity the computation needs.
 * [Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₀ v₁ v₂ t₀ t₁ t₂ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 section ConjHom
 
@@ -123,6 +125,7 @@ end ConjHom
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -135,10 +138,10 @@ attribute [local instance] additive_extendScalars_representedAffineRingHom
 
 attribute [local instance 6000] preadditive_smallEtaleModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U U' U'' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {U U' U'' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'')]
 
 /-- **The transition map of the second argument attached to a factorisation of affine
 representables.**  For `g : U' ⟶ U`, `g₂ : U'' ⟶ U'` and `N` in `D(R)`, `R = Γ(U, 𝒪)`, this is
@@ -208,7 +211,7 @@ theorem representedAffineDerivedPullbackHomEquivBase_factorHom (g : U' ⟶ U) (g
         ((canonicalPullbackData B S hS).factorHom
           (representedSpaceMap_comp B S hS g₂ g) φ)) = _
   rw [representedAffineDerivedPullbackHomEquiv_factorHom]
-  exact Adjunction.homEquiv_conjHom_of_conjugateEquiv
+  exact CategoryTheory.Adjunction.homEquiv_conjHom_of_conjugateEquiv
     (representedAffineDerivedExtensionAdjunction B S hS g)
     (representedAffineDerivedExtensionAdjunction B S hS g₂)
     (representedAffineDerivedExtensionAdjunction B S hS (g₂ ≫ g)) _ _
@@ -221,3 +224,4 @@ theorem representedAffineDerivedPullbackHomEquivBase_factorHom (g : U' ⟶ U) (g
 end AlgebraicGeometry.Space
 
 end
+end Stacks

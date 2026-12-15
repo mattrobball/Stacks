@@ -37,13 +37,15 @@ space of the big fppf site of `Spec k` therefore has dimension one in the sense 
 * [Stacks Project, Tag 04N5](https://stacks.math.columbia.edu/tag/04N5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Polynomial
 
 universe u
 
 namespace LaurentPolynomial
+open scoped _root_.LaurentPolynomial
 
 /-- The `R`-algebra structures on `R[T, T⁻¹]` directly and through `R[X]` agree. -/
 theorem isScalarTower_polynomial (R : Type*) [CommRing R] :
@@ -57,7 +59,7 @@ theorem smooth (R : Type u) [CommRing R] : Algebra.Smooth R (LaurentPolynomial R
     AlgebraicGeometry.smooth_mvPolynomial R PUnit.{u + 1}
   have : Algebra.Smooth R R[X] :=
     Algebra.Smooth.of_equiv (MvPolynomial.uniqueAlgEquiv.{u, u} R PUnit.{u + 1})
-  have : Algebra.Smooth R[X] (LaurentPolynomial R) := Algebra.Smooth.of_isLocalization_Away X
+  have : Algebra.Smooth R[X] (LaurentPolynomial R) := Algebra.Smooth.of_isLocalization_Away Polynomial.X
   have := isScalarTower_polynomial R
   exact Algebra.Smooth.comp R R[X] (LaurentPolynomial R)
 
@@ -65,11 +67,11 @@ theorem smooth (R : Type u) [CommRing R] : Algebra.Smooth R (LaurentPolynomial R
 element `T - 1`. -/
 theorem not_isField (k : Type*) [Field k] : ¬ IsField (LaurentPolynomial k) := by
   intro hF
-  let ev : LaurentPolynomial k →+* k := eval₂ (RingHom.id k) 1
-  have hT : ev (T 1 - 1) = 0 := by simp [ev]
-  have hne : (T 1 - 1 : LaurentPolynomial k) ≠ 0 := by
+  let ev : LaurentPolynomial k →+* k := LaurentPolynomial.eval₂ (RingHom.id k) 1
+  have hT : ev (LaurentPolynomial.T 1 - 1) = 0 := by simp [ev]
+  have hne : (LaurentPolynomial.T 1 - 1 : LaurentPolynomial k) ≠ 0 := by
     intro h
-    have h1 : Polynomial.toLaurent (X : k[X]) = Polynomial.toLaurent 1 := by
+    have h1 : Polynomial.toLaurent (Polynomial.X : k[X]) = Polynomial.toLaurent 1 := by
       rw [Polynomial.toLaurent_X, map_one]
       exact sub_eq_zero.mp h
     have h2 := congrArg Polynomial.natDegree (Polynomial.toLaurent_injective h1)
@@ -83,7 +85,7 @@ theorem not_isField (k : Type*) [Field k] : ¬ IsField (LaurentPolynomial k) := 
 `k[X]` away from the nonzero element `X`, hence a Dedekind domain, and it is not a field. -/
 theorem ringKrullDim_eq_one (k : Type*) [Field k] : ringKrullDim (LaurentPolynomial k) = 1 := by
   have : IsDomain (LaurentPolynomial k) :=
-    IsLocalization.isDomain_of_le_nonZeroDivisors (M := Submonoid.powers (X : k[X])) _
+    IsLocalization.isDomain_of_le_nonZeroDivisors (M := Submonoid.powers (Polynomial.X : k[X])) _
       (powers_le_nonZeroDivisors_of_noZeroDivisors X_ne_zero)
   have : IsDedekindDomain (LaurentPolynomial k) :=
     IsLocalization.isDedekindDomain k[X]
@@ -99,37 +101,38 @@ theorem ringKrullDim_eq_one (k : Type*) [Field k] : ringKrullDim (LaurentPolynom
 end LaurentPolynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The multiplicative group is smooth over the integers.** -/
 @[sga "3 I 4.4.4" "special case"]
 theorem smooth_multiplicativeGroupULift :
-    Smooth (multiplicativeGroupULift.{u} ↘ Spec (.of (ULift.{u} ℤ))) := by
+    AlgebraicGeometry.Smooth (multiplicativeGroupULift.{u} ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := by
   have := LaurentPolynomial.smooth (ULift.{u} ℤ)
   exact smooth_Spec_map_algebraMap (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ))
 
 /-- **The multiplicative group over a scheme `S` is smooth over `S`**, being a base change of the
 multiplicative group over the integers. -/
 @[sga "3 I 4.4.4" "G_m,S is smooth over S", sga "3 VIII 2.1" "special case"]
-theorem smooth_multiplicativeGroupBaseChange (S : Scheme.{u}) :
-    Smooth (Scheme.asOver (multiplicativeGroupBaseChange S) S).hom :=
+theorem smooth_multiplicativeGroupBaseChange (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange S) S).hom :=
   MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth.{u})
-    (IsPullback.of_hasPullback (multiplicativeGroupULift.{u} ↘ Spec (.of (ULift.{u} ℤ)))
-      (specULiftZIsTerminal.from S)) smooth_multiplicativeGroupULift
+    (IsPullback.of_hasPullback (multiplicativeGroupULift.{u} ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+      (AlgebraicGeometry.specULiftZIsTerminal.from S)) smooth_multiplicativeGroupULift
 
 /-- The Krull dimension of the multiplicative group over a field is one. -/
 theorem topologicalKrullDim_multiplicativeGroupBaseChange (k : Type u) [Field k] :
-    topologicalKrullDim (multiplicativeGroupBaseChange (Spec (.of k))) = 1 := by
+    topologicalKrullDim (multiplicativeGroupBaseChange (AlgebraicGeometry.Spec (.of k))) = 1 := by
   let : Algebra (ULift.{u} ℤ) k := ULift.algebra' ℤ k
-  have hfrom : specULiftZIsTerminal.from (Spec (.of k)) =
-      Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) :=
-    specULiftZIsTerminal.hom_ext _ _
-  have hstr : (multiplicativeGroupULift.{u} ↘ Spec (.of (ULift.{u} ℤ))) =
-      Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)))) :=
+  have hfrom : AlgebraicGeometry.specULiftZIsTerminal.from (AlgebraicGeometry.Spec (.of k)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) :=
+    AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
+  have hstr : (multiplicativeGroupULift.{u} ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)))) :=
     rfl
-  let e : multiplicativeGroupBaseChange (Spec (.of k)) ≅
-      Spec (.of (TensorProduct (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) k)) :=
-    pullback.congrHom hstr hfrom ≪≫ pullbackSpecIso _ _ _
-  calc topologicalKrullDim (multiplicativeGroupBaseChange (Spec (.of k)))
+  let e : multiplicativeGroupBaseChange (AlgebraicGeometry.Spec (.of k)) ≅
+      AlgebraicGeometry.Spec (.of (TensorProduct (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) k)) :=
+    pullback.congrHom hstr hfrom ≪≫ AlgebraicGeometry.pullbackSpecIso _ _ _
+  calc topologicalKrullDim (multiplicativeGroupBaseChange (AlgebraicGeometry.Spec (.of k)))
       = topologicalKrullDim
           (PrimeSpectrum (TensorProduct (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) k)) :=
         e.hom.homeomorph.isHomeomorph.topologicalKrullDim_eq
@@ -144,13 +147,13 @@ theorem topologicalKrullDim_multiplicativeGroupBaseChange (k : Type u) [Field k]
 
 namespace Space
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S)
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S)
 
 /-- The structure morphism of `𝐆_{m,S}`, read through the object of the site it defines, is
 smooth. -/
 @[sga "3 VIII 2.1" "special case"]
 theorem smooth_toScheme_map_multiplicativeGroupSiteObject :
-    Smooth ((BigFppfOver.toScheme 𝒞 S hS).map
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme 𝒞 S hS).map
       (Over.mkIdTerminal.from (multiplicativeGroupSiteObject 𝒞 S hS))) := by
   have h : Over.mkIdTerminal.from (multiplicativeGroupSiteObject 𝒞 S hS) =
       Over.homMk (multiplicativeGroupSiteObject 𝒞 S hS).hom :=
@@ -182,19 +185,19 @@ theorem isSmooth_multiplicativeGroupSpace {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤
 algebraic space of the big fppf site of `Spec k`, the algebraic space underlying `𝐆_m` is
 isomorphic to the one represented by the scheme `𝐆_{m,k}`, whose Krull dimension is one. -/
 theorem dimension_multiplicativeGroupSpace_terminalSpace {k : Type u} [Field k]
-    (hk : 𝒞.Contains (Spec (.of k))) :
-    dimension 𝒞 (Spec (.of k)) hk
-        (multiplicativeGroupSpace 𝒞 (Spec (.of k)) hk (terminalSpace 𝒞 (Spec (.of k)) hk).obj
-          (terminalSpace 𝒞 (Spec (.of k)) hk).property).obj.X.left
-        (multiplicativeGroupSpace 𝒞 (Spec (.of k)) hk (terminalSpace 𝒞 (Spec (.of k)) hk).obj
-          (terminalSpace 𝒞 (Spec (.of k)) hk).property).property = 1 := by
-  let a := multiplicativeGroupSiteObject 𝒞 (Spec (.of k)) hk
-  let r := pointsOnSiteRepresentableBy 𝒞 (Spec (.of k)) hk a
-    (multiplicativeGroupSiteObjectGrpObj 𝒞 (Spec (.of k)) hk)
-  let e : (multiplicativeGroupSpace 𝒞 (Spec (.of k)) hk (terminalSpace 𝒞 (Spec (.of k)) hk).obj
-        (terminalSpace 𝒞 (Spec (.of k)) hk).property).obj.X.left ≅ yoneda.obj a :=
-    terminalSpaceProdIso 𝒞 (Spec (.of k)) hk _ ≪≫ r.toIso.symm
-  rw [dimension_eq_of_iso 𝒞 (Spec (.of k)) hk _ (isAlgebraicSpace_yoneda 𝒞 (Spec (.of k)) hk a) e,
+    (hk : 𝒞.Contains (AlgebraicGeometry.Spec (.of k))) :
+    dimension 𝒞 (AlgebraicGeometry.Spec (.of k)) hk
+        (multiplicativeGroupSpace 𝒞 (AlgebraicGeometry.Spec (.of k)) hk (terminalSpace 𝒞 (AlgebraicGeometry.Spec (.of k)) hk).obj
+          (terminalSpace 𝒞 (AlgebraicGeometry.Spec (.of k)) hk).property).obj.X.left
+        (multiplicativeGroupSpace 𝒞 (AlgebraicGeometry.Spec (.of k)) hk (terminalSpace 𝒞 (AlgebraicGeometry.Spec (.of k)) hk).obj
+          (terminalSpace 𝒞 (AlgebraicGeometry.Spec (.of k)) hk).property).property = 1 := by
+  let a := multiplicativeGroupSiteObject 𝒞 (AlgebraicGeometry.Spec (.of k)) hk
+  let r := pointsOnSiteRepresentableBy 𝒞 (AlgebraicGeometry.Spec (.of k)) hk a
+    (multiplicativeGroupSiteObjectGrpObj 𝒞 (AlgebraicGeometry.Spec (.of k)) hk)
+  let e : (multiplicativeGroupSpace 𝒞 (AlgebraicGeometry.Spec (.of k)) hk (terminalSpace 𝒞 (AlgebraicGeometry.Spec (.of k)) hk).obj
+        (terminalSpace 𝒞 (AlgebraicGeometry.Spec (.of k)) hk).property).obj.X.left ≅ yoneda.obj a :=
+    terminalSpaceProdIso 𝒞 (AlgebraicGeometry.Spec (.of k)) hk _ ≪≫ r.toIso.symm
+  rw [dimension_eq_of_iso 𝒞 (AlgebraicGeometry.Spec (.of k)) hk _ (isAlgebraicSpace_yoneda 𝒞 (AlgebraicGeometry.Spec (.of k)) hk a) e,
     dimension_yoneda_eq_topologicalKrullDim]
   exact_mod_cast topologicalKrullDim_multiplicativeGroupBaseChange k
 
@@ -203,3 +206,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

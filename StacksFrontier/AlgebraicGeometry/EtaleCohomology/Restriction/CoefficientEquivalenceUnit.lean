@@ -32,13 +32,15 @@ cancelled, and the change of coefficients is faithful, which removes it.
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe va vb a b v u v' u'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   (f : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -118,3 +120,4 @@ public theorem unit_comp_sheafPullbackCoefficientIso_inv_app_app
 end CategoryTheory.Sheaf
 
 end
+end Stacks

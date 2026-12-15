@@ -100,7 +100,7 @@ affine opens of the base:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample (IsInvertibleModule unitModule)
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
@@ -114,7 +114,7 @@ section AffineCore
 
 open Stacks.Ample (IsAmple nonvanishingLocus mem_nonvanishingLocus_iff tensorPowModule)
 open Stacks.AlgebraicGeometry.SectionsBaseChange
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **A section of a quasi-coherent module that survives a flat affine base change is the
 restriction of nothing, but its nonvanishing points are hit by global sections downstairs.** For
@@ -257,9 +257,9 @@ theorem isAmple_of_forall_isAmple_pullbackModule_of_affineFlatCover {V Y : Schem
     rw [heq]
     exact Stacks.AmpleQuasiAffineCover.isQuasiAffine_nonvanishingOpen_of_isAmple
       (pullbackModule (pr i) M) (hA i) hn _
-  have hqah : IsQuasiAffineHom (A.ι ≫ qY) :=
-    (forall_iff_of_fpqcCover (P := @IsQuasiAffineHom) hfpqc hsq').mpr fun i =>
-      (isQuasiAffineHom_iff_isQuasiAffine _).mpr (hqa i)
+  have hqah : AlgebraicGeometry.IsQuasiAffineHom (A.ι ≫ qY) :=
+    (forall_iff_of_fpqcCover (P := @AlgebraicGeometry.IsQuasiAffineHom) hfpqc hsq').mpr fun i =>
+      (AlgebraicGeometry.isQuasiAffineHom_iff_isQuasiAffine _).mpr (hqa i)
   exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isQuasiAffineHom (A.ι ≫ qY)
 
 end AffineCore

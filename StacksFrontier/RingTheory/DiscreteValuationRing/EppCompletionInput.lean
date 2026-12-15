@@ -83,18 +83,18 @@ variable (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 
 The forward half of Tag 0AP1, with the domain instance carried alongside because
 `IsDiscreteValuationRing` does not imply it. -/
-theorem exists_isDomain_isDiscreteValuationRing_adicCompletion :
+theorem _root_.Stacks.IsDiscreteValuationRing.exists_isDomain_isDiscreteValuationRing_adicCompletion :
     ∃ _ : IsDomain (AdicCompletion (maximalIdeal A) A),
       IsDiscreteValuationRing (AdicCompletion (maximalIdeal A) A) :=
-  isDiscreteValuationRing_iff_adicCompletion_maximalIdeal.mp ⟨inferInstance, inferInstance⟩
+  Stacks.isDiscreteValuationRing_iff_adicCompletion_maximalIdeal.mp ⟨inferInstance, inferInstance⟩
 
 /-- The completion of a discrete valuation ring has Krull dimension one.
 
 This is the second of the two hypotheses Tag 09EJ asks for, and it is what
 `ringKrullDim_adicCompletion_maximalIdeal` gives once the base is known to have dimension one. -/
-theorem ringKrullDim_adicCompletion_eq_one :
+theorem _root_.Stacks.IsDiscreteValuationRing.ringKrullDim_adicCompletion_eq_one :
     ringKrullDim (AdicCompletion (maximalIdeal A) A) = 1 :=
-  (ringKrullDim_adicCompletion_maximalIdeal (A := A)).symm.trans (ringKrullDim_eq_one A)
+  (Stacks.ringKrullDim_adicCompletion_maximalIdeal (A := A)).symm.trans (ringKrullDim_eq_one A)
 
 /-- **The completion of a discrete valuation ring is henselian local**, with no hypothesis.
 
@@ -104,9 +104,9 @@ second into henselianness. So every statement that asks for a henselian local ri
 passing to the completion, at no cost in hypotheses — which is what
 `exists_isWeaklyUnramified_algHom_of_adicCompletion` does below. -/
 @[sga "3 X 4.0" "special case"]
-theorem henselianLocalRing_adicCompletion :
+theorem _root_.Stacks.IsDiscreteValuationRing.henselianLocalRing_adicCompletion :
     HenselianLocalRing (AdicCompletion (maximalIdeal A) A) :=
-  henselianLocalRing_of_isAdicComplete_maximalIdeal _
+  Stacks.henselianLocalRing_of_isAdicComplete_maximalIdeal _
 
 /-- **`A → A^` is an extension of discrete valuation rings**, with the two instances that statement
 presupposes carried alongside.
@@ -120,11 +120,11 @@ together is that the first two are only available from
 
 This is the instance stack the base-change package for `A → A^` needs, and with
 `canonicalBaseChange` it is everything required to *build* that package. -/
-theorem exists_isExtension_adicCompletion :
+theorem _root_.Stacks.IsDiscreteValuationRing.exists_isExtension_adicCompletion :
     ∃ (_ : IsDomain (AdicCompletion (maximalIdeal A) A))
       (_ : IsDiscreteValuationRing (AdicCompletion (maximalIdeal A) A)),
-      IsExtension A (AdicCompletion (maximalIdeal A) A) := by
-  obtain ⟨hdom, hdvr⟩ := exists_isDomain_isDiscreteValuationRing_adicCompletion A
+      Stacks.IsDiscreteValuationRing.IsExtension A (AdicCompletion (maximalIdeal A) A) := by
+  obtain ⟨hdom, hdvr⟩ := Stacks.IsDiscreteValuationRing.exists_isDomain_isDiscreteValuationRing_adicCompletion A
   refine ⟨hdom, hdvr, ?_⟩
   let _ := hdom
   let _ := hdvr
@@ -143,29 +143,29 @@ discrete valuation ring to instance search, so `FractionRing` of it is available
 to destructure anything. -/
 
 /-- The `maximalIdeal A`-adic completion of a discrete valuation ring `A` is a domain. -/
-instance isDomain_adicCompletion : IsDomain (AdicCompletion (maximalIdeal A) A) :=
-  Exists.elim (exists_isDomain_isDiscreteValuationRing_adicCompletion A) fun h _ => h
+instance _root_.Stacks.IsDiscreteValuationRing.isDomain_adicCompletion : IsDomain (AdicCompletion (maximalIdeal A) A) :=
+  Exists.elim (Stacks.IsDiscreteValuationRing.exists_isDomain_isDiscreteValuationRing_adicCompletion A) fun h _ => h
 
 /-- The `maximalIdeal A`-adic completion of a discrete valuation ring `A` is a discrete valuation
 ring. -/
-instance isDiscreteValuationRing_adicCompletion :
+instance _root_.Stacks.IsDiscreteValuationRing.isDiscreteValuationRing_adicCompletion :
     IsDiscreteValuationRing (AdicCompletion (maximalIdeal A) A) :=
-  Exists.elim (exists_isDomain_isDiscreteValuationRing_adicCompletion A) fun _ h => h
+  Exists.elim (Stacks.IsDiscreteValuationRing.exists_isDomain_isDiscreteValuationRing_adicCompletion A) fun _ h => h
 
 /-- `A` acts faithfully on its `maximalIdeal A`-adic completion: the map `A → A^` is injective. -/
-instance faithfulSMul_adicCompletion : FaithfulSMul A (AdicCompletion (maximalIdeal A) A) :=
+instance _root_.Stacks.IsDiscreteValuationRing.faithfulSMul_adicCompletion : FaithfulSMul A (AdicCompletion (maximalIdeal A) A) :=
   (faithfulSMul_iff_algebraMap_injective A (AdicCompletion (maximalIdeal A) A)).mpr
     (AdicCompletion.of_injective (maximalIdeal A) A)
 
 /-- The map from `A` to its `maximalIdeal A`-adic completion is an extension of discrete valuation
 rings. -/
-instance isExtension_adicCompletion : IsExtension A (AdicCompletion (maximalIdeal A) A) := ⟨⟩
+instance _root_.Stacks.IsDiscreteValuationRing.isExtension_adicCompletion : Stacks.IsDiscreteValuationRing.IsExtension A (AdicCompletion (maximalIdeal A) A) := ⟨⟩
 
 /-- **A uniformizer of `A` stays a uniformizer in `A^`.**
 
 `AdicCompletion.maximalIdeal_eq_map` says the maximal ideal of the completion is the image of the
 maximal ideal, and the image of a span is the span of the image. -/
-theorem irreducible_algebraMap_adicCompletion {π : A} (hπ : Irreducible π) :
+theorem _root_.Stacks.IsDiscreteValuationRing.irreducible_algebraMap_adicCompletion {π : A} (hπ : Irreducible π) :
     Irreducible (algebraMap A (AdicCompletion (maximalIdeal A) A) π) := by
   refine (irreducible_iff_uniformizer _).mpr ?_
   rw [AdicCompletion.maximalIdeal_eq_map, (irreducible_iff_uniformizer π).mp hπ, Ideal.map_span]
@@ -176,20 +176,20 @@ theorem irreducible_algebraMap_adicCompletion {π : A} (hπ : Irreducible π) :
 This is the ramification-theoretic content of completion, and the reason the weak solution for
 `A → A^` below is available at all. A uniformizer of `A` maps to a uniformizer of `A^`, so the
 valuation of its image is one, and that valuation *is* the ramification index. -/
-theorem ramificationIdx_adicCompletion_eq_one :
+theorem _root_.Stacks.IsDiscreteValuationRing.ramificationIdx_adicCompletion_eq_one :
     Stacks.DiscreteValuationRing.Ramification.ramificationIdx A (AdicCompletion (maximalIdeal A) A)
       = 1 := by
   obtain ⟨π, hπprime⟩ := exists_prime A
   have hπ : Irreducible π := hπprime.irreducible
   have h := Stacks.DiscreteValuationRing.Ramification.addVal_algebraMap_eq_ramificationIdx A
     (AdicCompletion (maximalIdeal A) A) π hπ
-  rw [addVal_uniformizer (irreducible_algebraMap_adicCompletion A hπ)] at h
+  rw [addVal_uniformizer (Stacks.IsDiscreteValuationRing.irreducible_algebraMap_adicCompletion A hπ)] at h
   exact_mod_cast h.symm
 
 /-- `A → A^` is weakly unramified, in the named form. -/
-theorem isWeaklyUnramified_adicCompletion :
-    IsWeaklyUnramified A (AdicCompletion (maximalIdeal A) A) :=
-  ramificationIdx_adicCompletion_eq_one A
+theorem _root_.Stacks.IsDiscreteValuationRing.isWeaklyUnramified_adicCompletion :
+    Stacks.IsDiscreteValuationRing.IsWeaklyUnramified A (AdicCompletion (maximalIdeal A) A) :=
+  Stacks.IsDiscreteValuationRing.ramificationIdx_adicCompletion_eq_one A
 
 end Completion
 
@@ -207,16 +207,16 @@ so a caller may use either; this is the canonical choice, and the one to hand th
 The `A`-algebra structure on it is *already* an instance, from `Algebra A A^` composed with
 `Algebra A^ (FractionRing A^)`, so it is deliberately not redeclared here. -/
 @[sga "4 X 2.2.1"]
-abbrev AdicCompletionFractionField : Type _ :=
+abbrev _root_.Stacks.IsDiscreteValuationRing.AdicCompletionFractionField : Type _ :=
   FractionRing (AdicCompletion (maximalIdeal A) A)
 
 /-- `A → K^` is injective: it is `A → A^` followed by `A^ → Frac A^`, and both are. -/
-theorem injective_algebraMap_adicCompletionFractionField :
-    Function.Injective (algebraMap A (AdicCompletionFractionField A)) := by
+theorem _root_.Stacks.IsDiscreteValuationRing.injective_algebraMap_adicCompletionFractionField :
+    Function.Injective (algebraMap A (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)) := by
   rw [IsScalarTower.algebraMap_eq A (AdicCompletion (maximalIdeal A) A)
-    (AdicCompletionFractionField A)]
+    (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)]
   exact (IsFractionRing.injective (AdicCompletion (maximalIdeal A) A)
-    (AdicCompletionFractionField A)).comp (AdicCompletion.of_injective (maximalIdeal A) A)
+    (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)).comp (AdicCompletion.of_injective (maximalIdeal A) A)
 
 variable (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
 
@@ -228,10 +228,10 @@ arbitrary among fraction fields of `A`, so an instance would fire on unrelated f
 introduces it with `letI` — `exists_algebra_isScalarTower_adicCompletionFractionField` below
 packages it with the tower, which is the form the descent consumes. -/
 @[instance_reducible]
-noncomputable def algebraAdicCompletionFractionField : Algebra K (AdicCompletionFractionField A) :=
-  (IsFractionRing.lift (A := A) (K := K) (L := AdicCompletionFractionField A)
-    (g := algebraMap A (AdicCompletionFractionField A))
-    (injective_algebraMap_adicCompletionFractionField A)).toAlgebra
+noncomputable def _root_.Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionField : Algebra K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) :=
+  (IsFractionRing.lift (A := A) (K := K) (L := Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A)
+    (g := algebraMap A (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A))
+    (Stacks.IsDiscreteValuationRing.injective_algebraMap_adicCompletionFractionField A)).toAlgebra
 
 /-- **The tower `A → K → K^`.**
 
@@ -239,24 +239,24 @@ noncomputable def algebraAdicCompletionFractionField : Algebra K (AdicCompletion
 `A → K → K^` is `A → K^` by `IsFractionRing.lift_algebraMap`. This is the form a caller that has
 already introduced `algebraAdicCompletionFractionField` with `letI` needs; the existential below
 packages the two together for a caller that has not. -/
-theorem isScalarTower_adicCompletionFractionField :
-    letI := algebraAdicCompletionFractionField A K
-    IsScalarTower A K (AdicCompletionFractionField A) := by
-  let _ := algebraAdicCompletionFractionField A K
+theorem _root_.Stacks.IsDiscreteValuationRing.isScalarTower_adicCompletionFractionField :
+    letI := Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionField A K
+    IsScalarTower A K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) := by
+  let _ := Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionField A K
   exact IsScalarTower.of_algebraMap_eq fun a =>
     (IsFractionRing.lift_algebraMap (A := A) (K := K)
-      (injective_algebraMap_adicCompletionFractionField A) a).symm
+      (Stacks.IsDiscreteValuationRing.injective_algebraMap_adicCompletionFractionField A) a).symm
 
 /-- **The fraction field of the completion, with the two structures the descent asks for.**
 
 The descent needs `Kc` to be a field, to receive `A^` as its fraction field, to receive `K`, and to
 sit in a tower `A → K → Kc`. The first two are Mathlib's for `FractionRing`; these are the other
 two. -/
-theorem exists_algebra_isScalarTower_adicCompletionFractionField :
-    ∃ alg : Algebra K (AdicCompletionFractionField A),
+theorem _root_.Stacks.IsDiscreteValuationRing.exists_algebra_isScalarTower_adicCompletionFractionField :
+    ∃ alg : Algebra K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A),
       letI := alg
-      IsScalarTower A K (AdicCompletionFractionField A) :=
-  ⟨algebraAdicCompletionFractionField A K, isScalarTower_adicCompletionFractionField A K⟩
+      IsScalarTower A K (Stacks.IsDiscreteValuationRing.AdicCompletionFractionField A) :=
+  ⟨Stacks.IsDiscreteValuationRing.algebraAdicCompletionFractionField A K, Stacks.IsDiscreteValuationRing.isScalarTower_adicCompletionFractionField A K⟩
 
 end FractionField
 
@@ -268,7 +268,7 @@ variable (B : Type*) [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
 
 Both sides agree after `residue`, which is surjective. Mathlib states the bijectivity below for
 `ResidueField.map`, and this identifies it with `algebraMap` between the two residue fields. -/
-theorem algebraMap_residueField_adicCompletion_eq_map :
+theorem _root_.Stacks.IsDiscreteValuationRing.algebraMap_residueField_adicCompletion_eq_map :
     (algebraMap (ResidueField B) (ResidueField (AdicCompletion (maximalIdeal B) B))) =
       ResidueField.map (algebraMap B (AdicCompletion (maximalIdeal B) B)) := by
   refine RingHom.ext fun y => ?_
@@ -283,10 +283,10 @@ This is Mathlib's `AdicCompletion.residueField_map_bijective` transported across
 `algebraMap_residueField_adicCompletion_eq_map`, and surjectivity is exactly the hypothesis `hsurj`
 of `Stacks.EppTheorem.EppCondition.exists_isWeaklyUnramified_algHom_of_completion` — so passing to
 the completion of `B` costs nothing on the residue side. -/
-theorem surjective_algebraMap_residueField_adicCompletion :
+theorem _root_.Stacks.IsDiscreteValuationRing.surjective_algebraMap_residueField_adicCompletion :
     Function.Surjective
       (algebraMap (ResidueField B) (ResidueField (AdicCompletion (maximalIdeal B) B))) := by
-  rw [algebraMap_residueField_adicCompletion_eq_map]
+  rw [Stacks.IsDiscreteValuationRing.algebraMap_residueField_adicCompletion_eq_map]
   exact (AdicCompletion.residueField_map_bijective B).surjective
 
 /-- The exponential characteristic of the residue field is unchanged by completion.
@@ -294,7 +294,7 @@ theorem surjective_algebraMap_residueField_adicCompletion :
 A map of fields is injective, so this needs nothing about the completion beyond the algebra
 structure; it is recorded because the per-factor package asks for `ExpChar` on both residue
 fields separately. -/
-theorem expChar_residueField_adicCompletion (p : ℕ) [ExpChar (ResidueField B) p] :
+theorem _root_.Stacks.IsDiscreteValuationRing.expChar_residueField_adicCompletion (p : ℕ) [ExpChar (ResidueField B) p] :
     ExpChar (ResidueField (AdicCompletion (maximalIdeal B) B)) p :=
   expChar_of_injective_algebraMap
     (algebraMap (ResidueField B)
@@ -313,20 +313,20 @@ variable (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 `surjective_algebraMap_residueField_adicCompletion` plus injectivity of a map of fields makes
 `κ_A → κ_{A^}` bijective, so the extension is formally smooth by transport along the equivalence,
 and formal smoothness of a field extension is separability. -/
-theorem isTranscendentalSeparable_residueField_adicCompletion :
+theorem _root_.Stacks.IsDiscreteValuationRing.isTranscendentalSeparable_residueField_adicCompletion :
     Algebra.IsTranscendentalSeparable (ResidueField A)
       (ResidueField (AdicCompletion (maximalIdeal A) A)) := by
   have hbij : Function.Bijective
       (algebraMap (ResidueField A) (ResidueField (AdicCompletion (maximalIdeal A) A))) :=
     ⟨(algebraMap (ResidueField A)
         (ResidueField (AdicCompletion (maximalIdeal A) A))).injective,
-      surjective_algebraMap_residueField_adicCompletion A⟩
+      Stacks.IsDiscreteValuationRing.surjective_algebraMap_residueField_adicCompletion A⟩
   have hfs : Algebra.FormallySmooth (ResidueField A)
       (ResidueField (AdicCompletion (maximalIdeal A) A)) :=
     Algebra.FormallySmooth.of_equiv (AlgEquiv.ofBijective
       (Algebra.ofId (ResidueField A)
         (ResidueField (AdicCompletion (maximalIdeal A) A))) hbij)
-  exact (Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).mp hfs
+  exact (Stacks.Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).mp hfs
 
 /-- **`A → A^` is formally smooth in the adic sense.**
 
@@ -342,12 +342,12 @@ propagates formal smoothness to the localizations of the base-changed closures, 
 backwards turns that into ramification index one at each maximal ideal, which is the definition of
 a weak solution. -/
 @[ega "0 19.3.6" "a)⇒b) with B = A"]
-theorem formallySmoothNAdic_algebraMap_adicCompletion :
-    RingHom.FormallySmoothNAdic.{u} (algebraMap A (AdicCompletion (maximalIdeal A) A))
+theorem _root_.Stacks.IsDiscreteValuationRing.formallySmoothNAdic_algebraMap_adicCompletion :
+    Stacks.RingHom.FormallySmoothNAdic.{u} (algebraMap A (AdicCompletion (maximalIdeal A) A))
       (maximalIdeal (AdicCompletion (maximalIdeal A) A)) :=
-  (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A
+  (Stacks.IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A
       (AdicCompletion (maximalIdeal A) A)).mpr
-    ⟨isWeaklyUnramified_adicCompletion A, isTranscendentalSeparable_residueField_adicCompletion A⟩
+    ⟨Stacks.IsDiscreteValuationRing.isWeaklyUnramified_adicCompletion A, Stacks.IsDiscreteValuationRing.isTranscendentalSeparable_residueField_adicCompletion A⟩
 
 end FormallySmooth
 
@@ -363,7 +363,7 @@ hypotheses discharged. That statement asks for `[IsDomain (AdicCompletion (maxim
 This is the form in which the completion descent needs Tag 09EJ: the descent is handed a weak
 solution `M / K^` upstairs and has to produce the finite extension `K₁ / K` downstairs whose base
 change to `K^` is `M`, and it has no completeness hypothesis of its own to pay with. -/
-theorem exists_finite_separable_extension_tensorProduct_equiv_of_isDVR
+theorem _root_.Stacks.IsDiscreteValuationRing.exists_finite_separable_extension_tensorProduct_equiv_of_isDVR
     {A K Khat M : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [Field K] [Algebra A K] [IsFractionRing A K]
     [Field Khat]
@@ -383,8 +383,8 @@ theorem exists_finite_separable_extension_tensorProduct_equiv_of_isDVR
     ∃ L : IntermediateField K (AlgebraicClosure K),
       FiniteDimensional K L ∧ Algebra.IsSeparable K L ∧
         Nonempty (TensorProduct K Khat L ≃ₐ[Khat] M) := by
-  exact Krasner.exists_finite_separable_extension_tensorProduct_equiv
-    (ringKrullDim_adicCompletion_eq_one A)
+  exact Stacks.Krasner.exists_finite_separable_extension_tensorProduct_equiv
+    (Stacks.IsDiscreteValuationRing.ringKrullDim_adicCompletion_eq_one A)
 
 end IsDiscreteValuationRing
 
@@ -392,7 +392,7 @@ namespace Stacks.EppTheorem
 
 universe u v
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- **The per-factor package at the completion of `B`, with the henselian hypothesis discharged
 outright rather than traded for completeness.**

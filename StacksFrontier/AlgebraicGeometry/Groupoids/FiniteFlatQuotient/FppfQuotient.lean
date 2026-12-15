@@ -73,9 +73,10 @@ of the first kind.
 * [Stacks Project, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Groupoids Stacks.Morphisms
 
 universe u v
@@ -155,7 +156,7 @@ private theorem exists_chart_aux (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
     (H : Restriction G g) {A : Type u} [CommRing A] {q : Spec (CommRingCat.of A) ⟶ S}
     (π : H.groupoid.objects ⟶ Over.mk q)
     (hVsize : B.Contains (V : Scheme.{u})) (hAsize : B.Contains (Spec (CommRingCat.of A)))
-    (hsize : (Spec (CommRingCat.of A)).size ≤ G.objects.left.size)
+    (hsize : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) ≤ (AlgebraicGeometry.Scheme.size G.objects.left))
     (hflfπ : IsFiniteLocallyFree π.left) (hsurjπ : Surjective π.left)
     (hpb : IsPullback H.groupoid.target H.groupoid.source π π)
     (h02WU : Space.IsOpenImmersion B S hS
@@ -163,7 +164,7 @@ private theorem exists_chart_aux (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
     ∃ (Vo Xo : BigFppfOver B S hS) (v : Vo ⟶ objectsSite B S hS G hU) (c : Vo ⟶ Xo)
       (f : yoneda.obj Xo ⟶ (quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) (groupoidPreRelation G)).obj),
-      ((BigFppfOver.toScheme B S hS).obj Xo).size ≤ G.objects.left.size ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Xo)) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) ∧
         IsOpenImmersion ((BigFppfOver.toScheme B S hS).map v) ∧
         Set.range ((BigFppfOver.toScheme B S hS).map v).base = (V : Set G.objects.left) ∧
         (openImmersionOver B S hS).presheaf f ∧
@@ -317,7 +318,7 @@ theorem exists_chart_of_isInvariantAffineOpen (B : BigFppfSite.{u}) (S : Scheme.
     ∃ (Vo Xo : BigFppfOver B S hS) (v : Vo ⟶ objectsSite B S hS G hU) (c : Vo ⟶ Xo)
       (f : yoneda.obj Xo ⟶ (quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) (groupoidPreRelation G)).obj),
-      ((BigFppfOver.toScheme B S hS).obj Xo).size ≤ G.objects.left.size ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Xo)) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) ∧
         IsOpenImmersion ((BigFppfOver.toScheme B S hS).map v) ∧
         Set.range ((BigFppfOver.toScheme B S hS).map v).base = (V : Set G.objects.left) ∧
         (openImmersionOver B S hS).presheaf f ∧
@@ -369,7 +370,7 @@ theorem exists_schemeQuotient (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
       (hp : (groupoidPreRelation G).target ≫ p = (groupoidPreRelation G).source ≫ p)
       (hM : Presheaf.IsSheaf (BigFppfOver.topology B S hS)
         (points (Over.post B.inclusion) M)),
-      M.left.size ≤ G.objects.left.size ∧ IsFiniteLocallyFree p.left ∧ Surjective p.left ∧
+      (AlgebraicGeometry.Scheme.size M.left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) ∧ IsFiniteLocallyFree p.left ∧ Surjective p.left ∧
         IsPullback G.target G.source p p ∧
         IsIso (quotientSheafToPoints (BigFppfOver.topology B S hS) (Over.post B.inclusion)
           (groupoidPreRelation G) p hp hM) := by
@@ -377,7 +378,7 @@ theorem exists_schemeQuotient (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
   -- the index set of charts: the invariant affine opens of the object scheme
   have hIne : Nonempty (invariantAffineIndex G) :=
     ⟨⟨⟨⊥, isAffineOpen_bot G.objects.left⟩, fun r hr => absurd hr (by simp)⟩⟩
-  have hIle : Cardinal.mk (invariantAffineIndex G) ≤ G.objects.left.size :=
+  have hIle : Cardinal.mk (invariantAffineIndex G) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) :=
     (Cardinal.mk_subtype_le _).trans (Scheme.mk_affineOpens_le_size G.objects.left)
   have hIlt : Cardinal.mk (invariantAffineIndex G) < B.cutoff := hIle.trans_lt hU
   obtain ⟨V0, hV0aff, hV0inv, -, hV0top⟩ := exists_invariantAffineOpen_iSup_eq_top G h3
@@ -417,7 +418,7 @@ theorem exists_schemeQuotient (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
     exact Presheaf.isLocallySurjective_comp _ _ _
   have hsurjf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
       (Limits.Sigma.desc f) :=
-    Presheaf.isLocallySurjective_sigmaDesc_of_fac (BigFppfOver.topology B S hS) f
+    CategoryTheory.Presheaf.isLocallySurjective_sigmaDesc_of_fac (BigFppfOver.topology B S hS) f
       (fun i => yoneda.map (v i)) (fun i => yoneda.map (c i))
       (yonedaToQuotientSheaf B S hS G hU) hu hqU fun i => (hsq i).w
   -- glue
@@ -577,7 +578,7 @@ theorem exists_schemeQuotient_of_isFiniteLocallyFree_relation (B : BigFppfSite.{
     (hflft : IsFiniteLocallyFree t.left) (hflfs : IsFiniteLocallyFree s.left)
     (hrel : IsEquivalenceRelation t s) (hUc : B.Contains U.left)
     (haff : ∀ E : Set U.left, E.Finite → ∃ O : U.left.Opens, IsAffineOpen O ∧ E ⊆ O) :
-    ∃ (M : Over S) (π : U ⟶ M), M.left.size ≤ U.left.size ∧
+    ∃ (M : Over S) (π : U ⟶ M), (AlgebraicGeometry.Scheme.size M.left) ≤ (AlgebraicGeometry.Scheme.size U.left) ∧
       IsFiniteLocallyFree π.left ∧ Surjective π.left ∧ IsPullback t s π π := by
   classical
   have _ := hflft
@@ -644,3 +645,4 @@ theorem exists_schemeQuotient_of_isFiniteLocallyFree_relation (B : BigFppfSite.{
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

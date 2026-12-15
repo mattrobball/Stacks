@@ -149,7 +149,7 @@ theorem pullback_snd_projectiveLine_comp : pullback.snd σ σ ≫ σ = σ₂ :=
 
 /-- The generic point of a closed copy of `P¹` in `P¹ × P¹`, compatible with the structure
 morphisms, has relative dimension one over `k`. -/
-private theorem relativeDimension_genericPoint_of_closedCopy (j : ℙ ⟶ pullback σ σ)
+private theorem relativeDimension_genericPoint_of_closedCopy (j : ℙ ⟶ Limits.pullback σ σ)
     [IsClosedImmersion j] (hj : j ≫ σ₂ = σ) :
     relativeDimension (fieldChowSituation k).dimensionFunction σ₂
       (j.base (genericPoint ℙ)) = 1 := by
@@ -157,8 +157,8 @@ private theorem relativeDimension_genericPoint_of_closedCopy (j : ℙ ⟶ pullba
 
 /-- A point of a closed copy of `P¹` in `P¹ × P¹` of relative dimension one is the generic point
 of the copy. -/
-private theorem eq_genericPoint_of_closedCopy (j : ℙ ⟶ pullback σ σ) [IsClosedImmersion j]
-    (hj : j ≫ σ₂ = σ) {z : (pullback σ σ : Scheme.{u})} (hz : z ∈ Set.range j.base)
+private theorem eq_genericPoint_of_closedCopy (j : ℙ ⟶ Limits.pullback σ σ) [IsClosedImmersion j]
+    (hj : j ≫ σ₂ = σ) {z : (Limits.pullback σ σ : Scheme.{u})} (hz : z ∈ Set.range j.base)
     (hd : relativeDimension (fieldChowSituation k).dimensionFunction σ₂ z = 1) :
     z = j.base (genericPoint ℙ) := by
   obtain ⟨w, rfl⟩ := hz
@@ -167,7 +167,7 @@ private theorem eq_genericPoint_of_closedCopy (j : ℙ ⟶ pullback σ σ) [IsCl
 
 /-- The cycle of the scheme-theoretic image of a closed immersion is the cycle of the closed
 immersion. -/
-private theorem cycle_imageι_eq (j : ℙ ⟶ pullback σ σ) [IsClosedImmersion j] (n : ℤ) :
+private theorem cycle_imageι_eq (j : ℙ ⟶ Limits.pullback σ σ) [IsClosedImmersion j] (n : ℤ) :
     cycleAssociatedToClosedSubscheme (fieldChowSituation k) σ₂ j.imageι n =
       cycleAssociatedToClosedSubscheme (fieldChowSituation k) σ₂ j n :=
   (cycleAssociatedToClosedSubscheme_eq_of_iso (fieldChowSituation k) σ₂ _ _
@@ -175,7 +175,7 @@ private theorem cycle_imageι_eq (j : ℙ ⟶ pullback σ σ) [IsClosedImmersion
 
 /-- The class of a closed copy `j : P¹ → P¹ × P¹` of the projective line, compatible with the
 structure morphisms, is the prime cycle of the image of the generic point. -/
-theorem cycle_eq_single_of_isClosedImmersion (j : ℙ ⟶ pullback σ σ)
+theorem cycle_eq_single_of_isClosedImmersion (j : ℙ ⟶ Limits.pullback σ σ)
     [IsClosedImmersion j] (hj : j ≫ σ₂ = σ) :
     (cycleAssociatedToClosedSubscheme (fieldChowSituation k) σ₂ j 1).val =
       @Function.locallyFinsuppWithin.single _ _ ℤ (Classical.decEq _) _
@@ -185,15 +185,15 @@ theorem cycle_eq_single_of_isClosedImmersion (j : ℙ ⟶ pullback σ σ)
 
 /-- The coefficient at the generic point of the pushforward along `p : P¹ × P¹ → P¹` of the class
 of a closed copy of `P¹`, `A₁(P¹ × P¹) → A₁(P¹) → ℤ`. -/
-abbrev projectionCoeff (p : pullback σ σ ⟶ ℙ) [IsProper p] (hp : p ≫ σ = σ₂) :
+abbrev projectionCoeff (p : Limits.pullback σ σ ⟶ ℙ) [IsProper p] (hp : p ≫ σ = σ₂) :
     chowGroup (fieldChowSituation k) σ₂ 1 →+ ℤ :=
   (projectiveLineGenericCoeff k).comp
     (properChowPushforward (fieldChowSituation k) σ₂ σ p hp 1
       (properPushforwardDescends _ _ _ _ _ _))
 
 /-- A closed copy `j` of `P¹` which is a section of the projection `p` has pushforward `[P¹]`. -/
-theorem projectionCoeff_of_section (p : pullback σ σ ⟶ ℙ) [IsProper p]
-    (hp : p ≫ σ = σ₂) (j : ℙ ⟶ pullback σ σ) [IsClosedImmersion j]
+theorem projectionCoeff_of_section (p : Limits.pullback σ σ ⟶ ℙ) [IsProper p]
+    (hp : p ≫ σ = σ₂) (j : ℙ ⟶ Limits.pullback σ σ) [IsClosedImmersion j]
     (hj : j ≫ σ₂ = σ) (hjp : j ≫ p = 𝟙 _) :
     projectionCoeff p hp
       (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k) σ₂ j 1)) =
@@ -213,8 +213,8 @@ theorem projectionCoeff_of_section (p : pullback σ σ ⟶ ℙ) [IsProper p]
 
 /-- A closed copy `j` of `P¹` which the projection `p` contracts to a rational point has
 pushforward zero. -/
-theorem projectionCoeff_of_constant (p : pullback σ σ ⟶ ℙ) [IsProper p]
-    (hp : p ≫ σ = σ₂) (j : ℙ ⟶ pullback σ σ) [IsClosedImmersion j]
+theorem projectionCoeff_of_constant (p : Limits.pullback σ σ ⟶ ℙ) [IsProper p]
+    (hp : p ≫ σ = σ₂) (j : ℙ ⟶ Limits.pullback σ σ) [IsClosedImmersion j]
     (hj : j ≫ σ₂ = σ) (x : (fieldChowSituation k).S ⟶ ℙ)
     (hx : x ≫ σ = 𝟙 (fieldChowSituation k).S) (hjp : j ≫ p = σ ≫ x) :
     projectionCoeff p hp
@@ -242,13 +242,13 @@ include hx
 /-- The closed immersion `P¹ → P¹ × P¹`, `y ↦ (x, y)`, onto the fibre `x × P¹`. -/
 abbrev pointFibreEmbedding (x : (fieldChowSituation k).S ⟶ ℙ)
     (hx : x ≫ σ = 𝟙 (fieldChowSituation k).S) :
-    ℙ ⟶ pullback σ σ :=
+    ℙ ⟶ Limits.pullback σ σ :=
   graphMorphism σ σ (σ ≫ x) (constantMorphism_comp_base σ x hx)
 
 /-- The closed immersion `P¹ → P¹ × P¹`, `y ↦ (y, x)`, onto the fibre `P¹ × x`. -/
 abbrev fibrePointEmbedding (x : (fieldChowSituation k).S ⟶ ℙ)
     (hx : x ≫ σ = 𝟙 (fieldChowSituation k).S) :
-    ℙ ⟶ pullback σ σ :=
+    ℙ ⟶ Limits.pullback σ σ :=
   pointFibreEmbedding x hx ≫ (pullbackSymmetry σ σ).hom
 
 /-- The embedding `y ↦ (x, y)` commutes with the structure morphisms. -/
@@ -262,12 +262,12 @@ theorem fibrePointEmbedding_comp : fibrePointEmbedding x hx ≫ σ₂ = σ := by
 
 /-- The generic point of the fibre `x × P¹`. -/
 abbrev pointFibreGenericPoint (x : (fieldChowSituation k).S ⟶ ℙ)
-    (hx : x ≫ σ = 𝟙 (fieldChowSituation k).S) : (pullback σ σ : Scheme.{u}) :=
+    (hx : x ≫ σ = 𝟙 (fieldChowSituation k).S) : (Limits.pullback σ σ : Scheme.{u}) :=
   (pointFibreEmbedding x hx).base (genericPoint ℙ)
 
 /-- The generic point of the fibre `P¹ × x`. -/
 abbrev fibrePointGenericPoint (x : (fieldChowSituation k).S ⟶ ℙ)
-    (hx : x ≫ σ = 𝟙 (fieldChowSituation k).S) : (pullback σ σ : Scheme.{u}) :=
+    (hx : x ≫ σ = 𝟙 (fieldChowSituation k).S) : (Limits.pullback σ σ : Scheme.{u}) :=
   (fibrePointEmbedding x hx).base (genericPoint ℙ)
 
 /-- The generic point of the fibre `x × P¹` has relative dimension one over `k`. -/
@@ -349,14 +349,14 @@ theorem range_fibrePointEmbedding :
     rfl
 
 /-- A point of `x × P¹` of relative dimension one is the generic point of the fibre. -/
-theorem eq_pointFibreGenericPoint {z : (pullback σ σ : Scheme.{u})}
+theorem eq_pointFibreGenericPoint {z : (Limits.pullback σ σ : Scheme.{u})}
     (hz : z ∈ Set.range (pointFibreEmbedding x hx).base)
     (hd : relativeDimension (fieldChowSituation k).dimensionFunction σ₂ z = 1) :
     z = pointFibreGenericPoint x hx :=
   eq_genericPoint_of_closedCopy _ (pointFibreEmbedding_comp x hx) hz hd
 
 /-- A point of `P¹ × x` of relative dimension one is the generic point of the fibre. -/
-theorem eq_fibrePointGenericPoint {z : (pullback σ σ : Scheme.{u})}
+theorem eq_fibrePointGenericPoint {z : (Limits.pullback σ σ : Scheme.{u})}
     (hz : z ∈ Set.range (fibrePointEmbedding x hx).base)
     (hd : relativeDimension (fieldChowSituation k).dimensionFunction σ₂ z = 1) :
     z = fibrePointGenericPoint x hx :=
@@ -510,7 +510,7 @@ theorem subsingleton_chowGroup_affinePlane_one :
     (by norm_num : (0 : ℤ) + ((1 : ℕ) : ℤ) = 1)).symm.toEquiv.subsingleton
 
 /-- The open immersion `𝔸¹_k × 𝔸¹_k → P¹_k × P¹_k` of the product of the affine charts. -/
-abbrev affinePlaneEmbedding : (pullback τ τ : Scheme.{u}) ⟶ pullback σ σ :=
+abbrev affinePlaneEmbedding : (Limits.pullback τ τ : Scheme.{u}) ⟶ Limits.pullback σ σ :=
   pullback.map τ τ σ σ (affineChart _) (affineChart _) (𝟙 _)
     (by rw [Category.comp_id, affineChart_comp]) (by rw [Category.comp_id, affineChart_comp])
 
@@ -520,7 +520,7 @@ theorem affinePlaneEmbedding_comp :
   rw [← Category.assoc, pullback.lift_fst, Category.assoc, affineChart_comp, pullback.condition]
 
 /-- The affine plane `𝔸¹_k × 𝔸¹_k`, as an open subscheme of `P¹_k × P¹_k`. -/
-abbrev affinePlaneOpen : (pullback σ σ : Scheme.{u}).Opens := (affinePlaneEmbedding k).opensRange
+abbrev affinePlaneOpen : (Limits.pullback σ σ : Scheme.{u}).Opens := (affinePlaneEmbedding k).opensRange
 
 /-- The open affine plane of `P¹_k × P¹_k` has no one-cycles up to rational equivalence. -/
 theorem subsingleton_chowGroup_affinePlaneOpen_one :
@@ -533,7 +533,7 @@ theorem subsingleton_chowGroup_affinePlaneOpen_one :
 
 /-- A point of `P¹_k × P¹_k` outside the affine plane lies over the point at infinity of one of
 the two factors. -/
-theorem mem_range_infinity_of_notMem_affinePlaneOpen {z : (pullback σ σ : Scheme.{u})}
+theorem mem_range_infinity_of_notMem_affinePlaneOpen {z : (Limits.pullback σ σ : Scheme.{u})}
     (hz : z ∉ affinePlaneOpen k) :
     (pullback.fst σ σ).base z ∈ Set.range (lineInfinitySection (Spec (CommRingCat.of k))).base ∨
       (pullback.snd σ σ).base z ∈
@@ -575,8 +575,8 @@ theorem exists_eq_zsmul_add_zsmul_infinity (q : chowGroup (fieldChowSituation k)
   classical
   have hx : lineInfinitySection (Spec (CommRingCat.of k)) ≫ σ = 𝟙 _ := lineInfinitySection_comp _
   obtain ⟨α, rfl⟩ := QuotientAddGroup.mk_surjective q
-  let Z : TopologicalSpace.Closeds (pullback σ σ : Scheme.{u}) :=
-    ⟨((affinePlaneOpen k : (pullback σ σ : Scheme.{u}).Opens) : Set _)ᶜ,
+  let Z : TopologicalSpace.Closeds (Limits.pullback σ σ : Scheme.{u}) :=
+    ⟨((affinePlaneOpen k : (Limits.pullback σ σ : Scheme.{u}).Opens) : Set _)ᶜ,
       (affinePlaneOpen k).isOpen.isClosed_compl⟩
   let i := (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι
   have hrange : Set.range i.base = (Set.range (affinePlaneOpen k).ι.base)ᶜ := by

@@ -43,13 +43,15 @@ quasi-separatedness, the subject of Stacks 03KY
 * [Stacks Project, Tag 03KY](https://stacks.math.columbia.edu/tag/03KY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -60,9 +62,9 @@ as a family of curves in the sense of Stacks 0D4Z.
 Quasi-compactness (Stacks 04XW) and separatedness and quasi-separatedness (Stacks 03KY) of the
 induced morphism of algebraic spaces are hypotheses. -/
 def curveFamilyOfSchemeMorphism {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -83,7 +85,7 @@ def curveFamilyOfSchemeMorphism {T U : BigFppfOver B integerBase hZ} (g : T ⟶ 
           (isAlgebraicSpace_yoneda B integerBase hZ T)
           (isAlgebraicSpace_yoneda B integerBase hZ U) hrep).1
         (Space.presheaf_yoneda_map_of_inverseImage B integerBase hZ
-          (P := @UniversallyClosed.{u}) inferInstance g inferInstance)
+          (P := @AlgebraicGeometry.UniversallyClosed.{u}) inferInstance g inferInstance)
   finitePresentation :=
     ⟨(Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
         LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget g).2 hlfp,
@@ -94,3 +96,4 @@ def curveFamilyOfSchemeMorphism {T U : BigFppfOver B integerBase hZ} (g : T ⟶ 
 end AlgebraicGeometry
 
 end
+end Stacks

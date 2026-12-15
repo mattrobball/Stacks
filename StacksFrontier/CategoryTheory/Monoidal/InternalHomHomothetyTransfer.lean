@@ -48,11 +48,13 @@ applies to that composite, and `u` and `t` being isomorphisms carries invertibil
 `R a`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory.MonoidalCategory
 
 universe v₁ v₂ u₁ u₂
 
@@ -87,7 +89,7 @@ theorem isIso_map_of_whiskerRight_comp_eq_leftUnitor_of_iso_tensorUnit
   have h1 : R.map a ▷ R.obj K ≫ (c A K).inv = (c (𝟙_ C) K).inv ≫ R.map (a ▷ K) := by
     rw [Iso.comp_inv_eq, Category.assoc, hc a K, Iso.inv_hom_id_assoc]
   have key : (u.inv ≫ R.map a ≫ t) ▷ R.obj K ≫ e' = (λ_ (R.obj K)).hom := by
-    rw [comp_whiskerRight, comp_whiskerRight, Category.assoc, Category.assoc, ht,
+    rw [CategoryTheory.MonoidalCategory.comp_whiskerRight, CategoryTheory.MonoidalCategory.comp_whiskerRight, Category.assoc, Category.assoc, ht,
       reassoc_of% h1, ← R.map_comp, ha, hu]
   have : IsIso (u.inv ≫ R.map a ≫ t) :=
     isIso_of_whiskerRight_comp_eq_leftUnitor_of_iso_tensorUnit e' he' key ψ
@@ -98,3 +100,4 @@ theorem isIso_map_of_whiskerRight_comp_eq_leftUnitor_of_iso_tensorUnit
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

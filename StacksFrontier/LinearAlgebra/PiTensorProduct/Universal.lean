@@ -14,9 +14,11 @@ same universal property is identified with it by a unique linear isomorphism `e`
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace PiTensorProduct
+open scoped _root_.PiTensorProduct
 
 universe u v w t
 
@@ -34,37 +36,38 @@ theorem existsUnique_linearEquiv_of_universal (T : Type t) [AddCommMonoid T] [Mo
     (g : (Π i, s i) →ₘₗ[R] T)
     (hg : ∀ (P : Type (max u v w t)) [AddCommMonoid P] [Module R P] (f : (Π i, s i) →ₘₗ[R] P),
       ∃! f' : T →ₗ[R] P, f'.compMultilinearMap g = f) :
-    ∃! e : (⨂[R] i, s i) ≃ₗ[R] T, e.toLinearMap.compMultilinearMap (tprod R) = g := by
+    ∃! e : (⨂[R] i, s i) ≃ₗ[R] T, e.toLinearMap.compMultilinearMap (PiTensorProduct.tprod R) = g := by
   obtain ⟨ψ', hψ', -⟩ := hg (ULift.{t} (⨂[R] i, s i))
-    ((ULift.moduleEquiv (R := R)).symm.toLinearMap.compMultilinearMap (tprod R))
+    ((ULift.moduleEquiv (R := R)).symm.toLinearMap.compMultilinearMap (PiTensorProduct.tprod R))
   let ψ : T →ₗ[R] ⨂[R] i, s i := (ULift.moduleEquiv (R := R)).toLinearMap ∘ₗ ψ'
-  have hψx (x : Π i, s i) : ψ (g x) = tprod R x := by
+  have hψx (x : Π i, s i) : ψ (g x) = PiTensorProduct.tprod R x := by
     have := congrArg (fun F : (Π i, s i) →ₘₗ[R] ULift.{t} (⨂[R] i, s i) => F x) hψ'
     simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_toLinearMap] at this
     simp only [ψ, LinearMap.comp_apply, this, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply]
-  have hφ : (lift g).compMultilinearMap (tprod R) = g := by
+  have hφ : (PiTensorProduct.lift g).compMultilinearMap (PiTensorProduct.tprod R) = g := by
     ext x
-    simp only [LinearMap.compMultilinearMap_apply, lift.tprod]
-  have h₁ : (lift g).comp ψ = LinearMap.id := by
+    simp only [LinearMap.compMultilinearMap_apply, PiTensorProduct.lift.tprod]
+  have h₁ : (PiTensorProduct.lift g).comp ψ = LinearMap.id := by
     obtain ⟨_, -, huniq⟩ := hg (ULift.{max u v w} T)
       ((ULift.moduleEquiv (R := R)).symm.toLinearMap.compMultilinearMap g)
-    have key := (huniq ((ULift.moduleEquiv (R := R)).symm.toLinearMap ∘ₗ (lift g).comp ψ)
+    have key := (huniq ((ULift.moduleEquiv (R := R)).symm.toLinearMap ∘ₗ (PiTensorProduct.lift g).comp ψ)
       ?_).trans (huniq ((ULift.moduleEquiv (R := R)).symm.toLinearMap) ?_).symm
     · ext y
       simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.id_apply,
         LinearEquiv.symm_apply_eq, LinearEquiv.apply_symm_apply] using
         congrArg (ULift.moduleEquiv (R := R)) (LinearMap.congr_fun key y)
     · ext x
-      simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, hψx, lift.tprod]
+      simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, hψx, PiTensorProduct.lift.tprod]
     · ext x
       simp only [LinearMap.compMultilinearMap_apply]
-  have h₂ : ψ.comp (lift g) = LinearMap.id := by
+  have h₂ : ψ.comp (PiTensorProduct.lift g) = LinearMap.id := by
     ext x
-    simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, lift.tprod,
+    simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, PiTensorProduct.lift.tprod,
       LinearMap.id_apply, hψx]
-  refine ⟨LinearEquiv.ofLinearMap (lift g) ψ h₁ h₂, hφ, fun e he => ?_⟩
+  refine ⟨LinearEquiv.ofLinearMap (PiTensorProduct.lift g) ψ h₁ h₂, hφ, fun e he => ?_⟩
   apply LinearEquiv.toLinearMap_injective
   exact PiTensorProduct.ext (he.trans hφ.symm)
 
 end PiTensorProduct
+end Stacks

@@ -33,6 +33,7 @@ part (2):
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -42,11 +43,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -54,7 +56,7 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
   isGrothendieckAbelian_ringedToposStructureRingSheaf
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ModelDiagonal
 
@@ -75,7 +77,7 @@ def smallEtaleTensorDualHomTrans (X : AlgebraicSpaces B S hS) :
               (smallEtaleModelRingedSite B S hS X.obj X.property))).rightOp ⋙
         (smallEtaleModelDerivedEquivalence B S hS X).inverse.op) ⋙
       smallEtaleDerivedSheafHom B S hS X :=
-  Functor.tensorDualHomTransport (smallEtaleModelDerivedEquivalence B S hS X)
+  CategoryTheory.Functor.tensorDualHomTransport (smallEtaleModelDerivedEquivalence B S hS X)
     (smallEtaleDerivedTensor B S hS X)
     (Stacks.SheafOfModules.derivedTensorProductFunctor
         (smallEtaleModelRingedSite B S hS X.obj X.property))
@@ -101,7 +103,7 @@ theorem isIso_smallEtaleTensorDualHomTrans_app_of_isPerfect (X : AlgebraicSpaces
   let e := smallEtaleModelDerivedEquivalence B S hS X
   have hP := isPerfect_smallEtaleModelDerivedEquivalence_functor_obj B S hS X E hE
   exact (NatTrans.isIso_iff_isIso_app _).2 fun K ↦
-    Functor.isIso_tensorDualHomTransportApp _ _ _ _ _ _ _ _ _ E K
+    CategoryTheory.Functor.isIso_tensorDualHomTransportApp _ _ _ _ _ _ _ _ _ E K
     ((((Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.braidingNatIso M
       (RingedSite.canonicalRingedSiteDerivedTensorProduct M)).app (e.functor.obj E)).app
         (e.functor.obj K)).isIso_hom)
@@ -121,7 +123,7 @@ system `L` of perfect objects (the duals `Lₙ = Eₙ^∨`) and natural maps
 `K`. -/
 theorem exists_isHomotopyColimitCocone_derivedHom_of_tensor
     {U X : AlgebraicSpaces B S hS} (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : U ⟶ X)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : U ⟶ X)
     (p : X ⟶ schemeSpace T)
     (q : U ⟶ schemeSpace T)
     (E : ℕ ⥤ DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
@@ -131,7 +133,7 @@ theorem exists_isHomotopyColimitCocone_derivedHom_of_tensor
           smallEtaleDerivedModulePullback B S hS f ⋙ derivedModulePushforward B S hS q ⋙
             representedAffineDerivedSections B S hS T)
     (hι : ∀ K, QcohDerived B S hS X K →
-        IsHomotopyColimitCocone
+        CategoryTheory.Pretriangulated.IsHomotopyColimitCocone
           (E ⋙ (smallEtaleDerivedTensor B S hS X).flip.obj K ⋙
             derivedModulePushforward B S hS p ⋙ representedAffineDerivedSections B S hS T)
           fun n ↦ (ι n).app K) :
@@ -142,7 +144,7 @@ theorem exists_isHomotopyColimitCocone_derivedHom_of_tensor
             smallEtaleDerivedModulePullback B S hS f ⋙ derivedModulePushforward B S hS q ⋙
               representedAffineDerivedSections B S hS T,
         ∀ K, QcohDerived B S hS X K →
-          IsHomotopyColimitCocone
+          CategoryTheory.Pretriangulated.IsHomotopyColimitCocone
             (L.rightOp ⋙ (smallEtaleDerivedSheafHom B S hS X).flip.obj K ⋙
               derivedModulePushforward B S hS p ⋙ representedAffineDerivedSections B S hS T)
             fun n ↦ (ι' n).app K := by
@@ -170,3 +172,4 @@ theorem exists_isHomotopyColimitCocone_derivedHom_of_tensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

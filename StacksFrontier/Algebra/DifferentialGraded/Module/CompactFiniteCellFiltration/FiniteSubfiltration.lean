@@ -65,9 +65,10 @@ structure fields of the filtration are discharged by `exact` for the same reason
 * [Stacks Project, Tag 09R2](https://stacks.math.columbia.edu/tag/09R2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DifferentialGradedModule
 
@@ -127,7 +128,7 @@ private lemma exists_complement_hom_of_fg_differential {I : Type u}
 private lemma exists_larger_complement_hom_killing_compact_map {I : Type u}
     (G : I → DifferentialGradedModule.{u, u, u} A) {M : DifferentialGradedModule.{u, u, u} A}
     (s : Finset I) (q : M ⟶ ∐ fun i : {i : I // i ∉ s} => G i.val)
-    (E : derivedCategory' A) [IsCompactObject.{u} E]
+    (E : derivedCategory' A) [CategoryTheory.IsCompactObject.{u} E]
     (f : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj M) :
     ∃ t : Finset I, s ⊆ t ∧
       f ≫ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).map
@@ -183,7 +184,7 @@ private lemma exists_kernel_factorization_of_fg_differential {I : Type u} (k : I
     (r : GradedHom M (∐ fun i => shift (regularModule A) (k i)))
     (hr : Function.Surjective r.toFun)
     (hd : (LinearMap.range (gradedHomDifferential r)).FG)
-    (E : derivedCategory' A) [IsCompactObject.{u} E]
+    (E : derivedCategory' A) [CategoryTheory.IsCompactObject.{u} E]
     (f : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj M) :
     ∃ (s : Finset I) (q : M ⟶ ∐ fun i : {i : I // i ∉ s} => shift (regularModule A) (k i.val)),
       q.toFun = (finiteComplementProjection
@@ -253,7 +254,7 @@ private lemma exists_kernel_factorization_of_finite_quotient
     {K M : DifferentialGradedModule.{u, u, u} A} (i : K ⟶ M) (hi : IsAdmissibleMono i)
     [Module.Finite (MulOpposite A.A) (M.M ⧸ Hom.range i)] {I : Type u} (k : I → ℤ)
     (q : K ⟶ ∐ fun j => shift (regularModule A) (k j)) [Epi q]
-    (E : derivedCategory' A) [IsCompactObject.{u} E]
+    (E : derivedCategory' A) [CategoryTheory.IsCompactObject.{u} E]
     (f : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj M) :
     ∃ (s : Finset I) (q' : M ⟶ ∐ fun j : {j : I // j ∉ s} => shift (regularModule A) (k j.val)),
       i ≫ q' = q ≫ finiteComplementProjection (fun j => shift (regularModule A) (k j)) s ∧
@@ -339,7 +340,7 @@ private lemma kernelFiltration_cokernel_iso (i : ℕ)
   let a := F.diagram.map (homOfLE (Nat.le_succ i))
   let a' := (kernelFiltration q F).diagram.map (homOfLE (Nat.le_succ i))
   let b := (kernelFiltrationBeta q F).app (i + 1) ≫ cokernel.π a
-  have ha : a ≫ F.ι.app (i + 1) = F.ι.app i := F.diagram_map_comp_ι_app (homOfLE (Nat.le_succ i))
+  have ha : a ≫ F.ι.app (i + 1) = F.ι.app i := (CategoryTheory.Filtration.diagram_map_comp_ι_app F (homOfLE (Nat.le_succ i)))
   have hπ (x : (F.obj i).M) : (cokernel.π a).toFun (a.toFun x) = 0 :=
     congrArg (fun t : F.obj i ⟶ cokernel a => t.toFun x) (cokernel.condition a)
   have hb : Function.Surjective b.toFun := by
@@ -411,7 +412,7 @@ private lemma kernelFiltration_finite_piece {M : DifferentialGradedModule.{u, u,
       obtain ⟨y, hy⟩ := (hc x.val).mp (congrArg Subtype.val hx)
       have hyq : (F.ι.app i ≫ q).toFun y = 0 := by
         have ha : a ≫ F.ι.app (i + 1) = F.ι.app i :=
-          F.diagram_map_comp_ι_app (homOfLE (Nat.le_succ i))
+          (CategoryTheory.Filtration.diagram_map_comp_ι_app F (homOfLE (Nat.le_succ i)))
         rw [← ha, Category.assoc]
         change (F.ι.app (i + 1) ≫ q).toFun (a.toFun y) = 0
         rw [hy]
@@ -506,7 +507,7 @@ private lemma filtration_tail_split_finite {M : DifferentialGradedModule.{u, u, 
       rw [← range_eq_linearMap_range]
       exact hf j htj hj
     have he : F.diagram.map (homOfLE (Nat.le_succ j)) ≫ F.ι.app (j + 1) = F.ι.app j :=
-      F.diagram_map_comp_ι_app (homOfLE (Nat.le_succ j))
+      (CategoryTheory.Filtration.diagram_map_comp_ι_app F (homOfLE (Nat.le_succ j)))
     rw [← he]
     refine ⟨admissibleMono_comp (hs j htj hj) hmono, ?_⟩
     rw [range_eq_linearMap_range]
@@ -600,7 +601,7 @@ private lemma finiteLayers_step (A : DifferentialGradedAlgebra.{u, u} R) (n : �
     (htop : IsIso (F.ι.app (n + 1))) (J : Fin (n + 1) → Type u) (k : ∀ i, J i → ℤ)
     (e : ∀ i : Fin (n + 1), cokernel (F.diagram.map (homOfLE (Nat.le_succ i.val))) ≅
       ∐ fun j : J i => shift (regularModule A) (k i j))
-    (E : derivedCategory' A) [IsCompactObject.{u} E]
+    (E : derivedCategory' A) [CategoryTheory.IsCompactObject.{u} E]
     (f : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P)
     (m : ℕ) (hm : m ≤ n) (T : FiniteLayers A n P F J k e E f (m + 1)) :
     Nonempty (FiniteLayers A n P F J k e E f m) := by
@@ -639,9 +640,9 @@ private lemma finiteLayers_step (A : DifferentialGradedAlgebra.{u, u} R) (n : �
     let b := H.diagram.map (homOfLE (Nat.le_succ m))
     have hca : b ≫ c = 0 := Hom.ext (LinearMap.ext fun x =>
       (exact_of_comparison_iso H F β m (e l) (b.toFun x)).mpr ⟨x, rfl⟩)
-    have ha : a ≫ H.ι.app m = H.ι.app i := H.diagram_map_comp_ι_app (homOfLE him)
+    have ha : a ≫ H.ι.app m = H.ι.app i := (CategoryTheory.Filtration.diagram_map_comp_ι_app H (homOfLE him))
     have hb : b ≫ H.ι.app (m + 1) = H.ι.app m :=
-      H.diagram_map_comp_ι_app (homOfLE (Nat.le_succ m))
+      (CategoryTheory.Filtration.diagram_map_comp_ι_app H (homOfLE (Nat.le_succ m)))
     rw [← ha, ← hb, Category.assoc, Category.assoc, hq, ← Category.assoc b, hca, zero_comp,
       comp_zero]
   refine ⟨{ obj := Hom.kernelObj q
@@ -677,7 +678,7 @@ private lemma finiteLayers_step (A : DifferentialGradedAlgebra.{u, u} R) (n : �
         let a := H.diagram.map (homOfLE (show m + 1 ≤ i.val by omega))
         refine ⟨a.toFun x, ?_⟩
         have ha : a ≫ H.ι.app i.val = H.ι.app (m + 1) :=
-          H.diagram_map_comp_ι_app (homOfLE (show m + 1 ≤ i.val by omega))
+          (CategoryTheory.Filtration.diagram_map_comp_ι_app H (homOfLE (show m + 1 ≤ i.val by omega)))
         exact (congrArg (fun t : H.obj (m + 1) ⟶ _ => t.toFun x)
           (show a ≫ (H.ι.app i.val ≫ q) = H.ι.app (m + 1) ≫ q by
             rw [← Category.assoc, ha])).trans hx
@@ -710,7 +711,7 @@ theorem exists_factorThrough_finiteSubfiltration (A : DifferentialGradedAlgebra.
     (J : Fin (n + 1) → Type u) (k : ∀ i, J i → ℤ)
     (e : ∀ i : Fin (n + 1), cokernel (F.diagram.map (homOfLE (Nat.le_succ i.val))) ≅
       ∐ fun j : J i => shift (regularModule A) (k i j))
-    (E : derivedCategory' A) [IsCompactObject.{u} E]
+    (E : derivedCategory' A) [CategoryTheory.IsCompactObject.{u} E]
     (f : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P) :
     ∃ (P' : DifferentialGradedModule.{u, u, u} A) (p : P' ⟶ P),
       Mono p ∧
@@ -771,3 +772,4 @@ theorem exists_factorThrough_finiteSubfiltration (A : DifferentialGradedAlgebra.
 end DifferentialGradedModule
 
 end
+end Stacks

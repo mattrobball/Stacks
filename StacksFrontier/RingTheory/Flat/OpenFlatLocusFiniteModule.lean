@@ -22,6 +22,7 @@ over a *finitely presented* algebra it is, which is
   of the relative flat locus of a finite module to the case of a polynomial ring.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -60,3 +61,4 @@ theorem Module.isOpen_setOf_flat_localizedModule_atPrime_of_mvPolynomial {A : Ty
     q.asIdeal).symm
 
 end
+end Stacks

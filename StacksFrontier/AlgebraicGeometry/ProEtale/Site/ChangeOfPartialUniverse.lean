@@ -74,18 +74,20 @@ in the counterpart `AlgebraicGeometry.cohomologyRestrictionIso` for the other fi
 * [Stacks Project, Tag 03YU](https://stacks.math.columbia.edu/tag/03YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- **A big pro-étale site over a scheme is essentially small at the universe of its
 morphisms.** It is a slice of the category of schemes below a cardinal, which is essentially
 small by Stacks 000J. -/
-theorem essentiallySmall_bigProetaleOver (B : BigProetaleSite.{u}) (S : Scheme.{u})
+theorem essentiallySmall_bigProetaleOver (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : EssentiallySmall.{u} (BigProetaleOver B S hS) := by
   have : EssentiallySmall.{u} B.Scheme := AlgebraicGeometry.essentiallySmall_schemeBelow B.cutoff
   change EssentiallySmall.{u} (CostructuredArrow (𝟭 B.Scheme) (⟨S, hS⟩ : B.Scheme))
@@ -206,7 +208,7 @@ noncomputable def abelianExtensionOverRestrictionIso
   let : G.IsCocontinuous J K := h.functorOver_isCocontinuous S hS
   let : G.Full := (h.fullyFaithfulFunctorOver S hS).full
   let : G.Faithful := (h.fullyFaithfulFunctorOver S hS).faithful
-  let hff := Functor.full_and_faithful_sheafPullback G Ab.{u} J K
+  let hff := CategoryTheory.Functor.full_and_faithful_sheafPullback G Ab.{u} J K
   let : (G.sheafPullback Ab.{u} J K).Full := hff.1
   let : (G.sheafPullback Ab.{u} J K).Faithful := hff.2
   exact (asIso ((G.sheafAdjunctionContinuous Ab.{u} J K).unit.app F)).symm
@@ -231,3 +233,4 @@ end BigProetaleSite.IsContainedIn
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

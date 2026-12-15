@@ -71,10 +71,11 @@ require the terms to typecheck.
 * [Stacks Project, Tag 0B6E](https://stacks.math.columbia.edu/tag/0B6E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open Stacks.Cohomology.ModuleSections CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open Stacks.Cohomology.ModuleSections _root_.CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -113,7 +114,7 @@ the canonical map written as derived global sections of the derived internal Hom
 theorem homComplexToGlobalDerivedHom_shift_iso (F G : CochainComplex (SheafOfModules.{u}
   (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) [G.IsKInjective]
     (n : ℤ) :
-    DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom ≫
+    DerivedCategory.Q.map (CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom ≫
         (homComplexToGlobalDerivedHom X F (G⟦n⟧) :
             DerivedCategory.Q.obj (F.HomComplex (G⟦n⟧)) ⟶
               (derivedModuleGlobalSections X).obj
@@ -174,7 +175,7 @@ theorem homComplexToGlobalDerivedHom_shift_comp (F G : CochainComplex (SheafOfMo
             ((derivedSheafHomBifunctor X).obj (op (DerivedCategory.Q.obj F))).map
               ((DerivedCategory.Q.commShiftIso n).inv.app G)) =
       (DerivedCategory.Q.commShiftIso n).inv.app (F.HomComplex G) ≫
-        DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom ≫
+        DerivedCategory.Q.map (CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom ≫
           (homComplexToGlobalDerivedHom X F (G⟦n⟧) :
             DerivedCategory.Q.obj (F.HomComplex (G⟦n⟧)) ⟶
               (derivedModuleGlobalSections X).obj
@@ -197,7 +198,7 @@ theorem homComplexToGlobalDerivedHom_shift_comp (F G : CochainComplex (SheafOfMo
             (derivedSheafHomTargetShiftIsoOfKInjective X F G n).inv) =
         (globalDerivedHomTargetShiftIsoOfKInjective X F G n).inv from rfl]
   exact comp_inv_eq_of_comp_hom_eq ((DerivedCategory.Q.commShiftIso n).app (F.HomComplex G)) _
-    (DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom) _ _
+    (DerivedCategory.Q.map (CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom) _ _
       (homComplexToGlobalDerivedHom_shift_iso X F G n)
 
 /-- **The degree-`n` reading of the canonical map is the degree-zero reading at the pair
@@ -219,7 +220,7 @@ theorem globalDerivedHomDegreeEquiv_homologyMap_eq_degreeZero (F G : CochainComp
         (DerivedCategory.Q.obj (G⟦n⟧))
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((DerivedCategory.Q.commShiftIso n).inv.app (F.HomComplex G) ≫
-            DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom ≫
+            DerivedCategory.Q.map (CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom ≫
               homComplexToGlobalDerivedHom X F (G⟦n⟧))
           ((((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).isoShift n).inv.app
         (DerivedCategory.Q.obj (F.HomComplex G))) η)) := by
@@ -333,7 +334,7 @@ theorem homComplexToGlobalDerivedHom_homology_of_isKFlat (F G : CochainComplex (
               (((DerivedCategory.homologyFunctorFactors AddCommGrpCat.{u} 0).app
                 (F.HomComplex (G⟦n⟧))).hom ((DerivedCategory.homologyFunctor AddCommGrpCat.{u}
                   0).map ((DerivedCategory.Q.commShiftIso n).inv.app (F.HomComplex G) ≫
-          DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom)
+          DerivedCategory.Q.map (CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom)
             ((((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).isoShift n).inv.app
         (DerivedCategory.Q.obj (F.HomComplex G))) η))))) ≫
           (HomotopyCategory.quotient
@@ -350,12 +351,12 @@ theorem homComplexToGlobalDerivedHom_homology_of_isKFlat (F G : CochainComplex (
         ((((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).isoShift n).inv.app
         (DerivedCategory.Q.obj (F.HomComplex G))) η)))
     (Category.assoc ((DerivedCategory.Q.commShiftIso n).inv.app (F.HomComplex G))
-      (DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom)
+      (DerivedCategory.Q.map (CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom)
       (homComplexToGlobalDerivedHom X F (G⟦n⟧))).symm).trans ?_
   refine (congrArg (fun z => derivedSheafHomGlobalSectionsEquiv X (DerivedCategory.Q.obj F)
       (DerivedCategory.Q.obj (G⟦n⟧)) z)
     (homologyZero_map_comp_apply ((DerivedCategory.Q.commShiftIso n).inv.app (F.HomComplex G) ≫
-          DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom)
+          DerivedCategory.Q.map (CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom)
             (homComplexToGlobalDerivedHom X F (G⟦n⟧)) ((((DerivedCategory.homologyFunctor
             AddCommGrpCat.{u} 0).isoShift n).inv.app
         (DerivedCategory.Q.obj (F.HomComplex G))) η)).symm).trans ?_
@@ -363,10 +364,11 @@ theorem homComplexToGlobalDerivedHom_homology_of_isKFlat (F G : CochainComplex (
   exact homComplexToGlobalDerivedHom_homology_zero_of_isKFlat X F (G⟦n⟧) hF
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map ((DerivedCategory.Q.commShiftIso
     n).inv.app (F.HomComplex G) ≫
-          DerivedCategory.Q.map (homComplexTargetShiftIso F G n).hom)
+          DerivedCategory.Q.map (CochainComplex.HomComplex.homComplexTargetShiftIso F G n).hom)
             ((((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).isoShift n).inv.app
         (DerivedCategory.Q.obj (F.HomComplex G))) η))
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

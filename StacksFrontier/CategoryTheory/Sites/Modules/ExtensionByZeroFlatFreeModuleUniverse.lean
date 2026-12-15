@@ -116,7 +116,7 @@ namespace Stacks.SheafOfModules.FlatExtensionByZero.FreeModuleUniverse
 
 universe a v u
 
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sites.ExtensionByZero.FreeModuleUniverse
   (extendByZero tensorLeftIsoSheafTensorRight restrictionTensorIso

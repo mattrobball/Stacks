@@ -52,7 +52,8 @@ normalization of the morphism `Spec E ⟶ X` through the generic point.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -85,7 +86,7 @@ local instance : Algebra (X.residueField (sbar.hom default)) sbar.residueField :
   GeometricPoint.residueFieldAlgebra sbar
 
 private theorem unramified_normalization_iff_finite_etale_normalization
-    {Y : Scheme.{u}} (f : Y ⟶ X) [IsIntegral Y] [IsIntegral X]
+    {Y : Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral X]
     [IsNormal X] [QuasiCompact f] [QuasiSeparated f] [IsDominant f] :
     Unramified f.fromNormalization ↔
       (IsFinite f.fromNormalization ∧ Etale f.fromNormalization) := by
@@ -118,8 +119,8 @@ private theorem genericFieldExtensionHom_isDominant
 
 /-- A normal irreducible scheme is integral. -/
 private theorem isIntegral_of_isNormal (X : Scheme.{u}) [IrreducibleSpace X] [IsNormal X] :
-    IsIntegral X :=
-  have : IsReduced X := isReduced_of_isReduced_stalk X
+    AlgebraicGeometry.IsIntegral X :=
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_isReduced_stalk X
   (isIntegral_iff_irreducibleSpace_and_isReduced X).2 ⟨inferInstance, inferInstance⟩
 
 private theorem quasiCompact_genericFieldExtensionHom
@@ -284,7 +285,7 @@ private theorem genericFieldExtensionHom_toNormalization_mono
   simpa [Category.assoc] using this
 
 public theorem finiteExtension_toNormalization_mono_at_generic
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (x : X) (hx : x = genericPoint X)
     {Ω : Type u} [Field Ω] [Algebra (X.residueField x) Ω]
     (E : IntermediateField (X.residueField x) Ω)
@@ -297,7 +298,7 @@ public theorem finiteExtension_toNormalization_mono_at_generic
   exact genericFieldExtensionHom_toNormalization_mono X E
 
 private theorem isUnramifiedIn_iff_finite_etale_normalization
-    [IsIntegral X] [IsNormal X] {Ω : Type u} [Field Ω]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X] {Ω : Type u} [Field Ω]
     [Algebra ((X.residueField (genericPoint X))) Ω]
     (E : IntermediateField ((X.residueField (genericPoint X))) Ω) :
     IsUnramifiedIn X E ↔
@@ -434,7 +435,7 @@ public theorem exists_integral_finiteEtale_factor
     (X : Scheme.{u}) [IrreducibleSpace X] [IsNormal X]
     (Y : FiniteEtaleOver X) {L : Type u} [Field L]
     (p : Spec (.of L) ⟶ Y.left) :
-    ∃ Z : FiniteEtaleOver X, IsIntegral Z.left ∧
+    ∃ Z : FiniteEtaleOver X, AlgebraicGeometry.IsIntegral Z.left ∧
       ∃ (i : Z ⟶ Y) (q : Spec (.of L) ⟶ Z.left), Mono i.left ∧ q ≫ i.left = p := by
   let g : Y.left ⟶ X := Y.hom
   have : Etale g := Y.prop.2
@@ -492,8 +493,8 @@ private theorem eq_genericPoint_of_image_eq_genericPoint
   exact (congrArg Subtype.val heq).symm
 
 private theorem etale_normalization_residueField
-    {X Y : Scheme.{u}} [IsIntegral X] [IsNormal X]
-    (f : Y ⟶ X) [IsFinite f] [Etale f] [IsIntegral Y] :
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
+    (f : Y ⟶ X) [IsFinite f] [Etale f] [AlgebraicGeometry.IsIntegral Y] :
     Etale (Y.fromSpecResidueField (genericPoint Y) ≫ f).fromNormalization := by
   have : IsIso (Y.residue (genericPoint Y)) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
@@ -515,7 +516,7 @@ private theorem etale_normalization_residueField
 private theorem exists_unramified_intermediate_factor
     (X : Scheme.{u}) [IrreducibleSpace X] [IsNormal X]
     (L : Type u) [Field L] [Algebra ((X.residueField (genericPoint X))) L]
-    {Y : Scheme.{u}} [IsIntegral Y] (g : Y ⟶ X) [IsFinite g] [Etale g]
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (g : Y ⟶ X) [IsFinite g] [Etale g]
     (p : Spec (.of L) ⟶ Y)
     (hp : p ≫ g = Spec.map (CommRingCat.ofHom (algebraMap ((X.residueField (genericPoint X))) L)) ≫
       X.fromSpecResidueField (genericPoint X)) :
@@ -594,7 +595,7 @@ private theorem exists_unramified_intermediate_factor
 private theorem exists_finiteEtale_intermediate_factor
     [IrreducibleSpace X] [IsNormal X]
     (Ω : Type u) [Field Ω] [Algebra ((X.residueField (genericPoint X))) Ω]
-    {Y : Scheme.{u}} [IsIntegral Y] (g : Y ⟶ X) [IsFinite g] [Etale g]
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (g : Y ⟶ X) [IsFinite g] [Etale g]
     (p : Spec (.of Ω) ⟶ Y)
     (hp : p ≫ g = Spec.map (CommRingCat.ofHom
       (algebraMap ((X.residueField (genericPoint X))) Ω)) ≫
@@ -612,10 +613,10 @@ private theorem exists_finiteEtale_intermediate_factor
     (isUnramifiedIn_iff_finite_etale_normalization X E).mp hunramified, j, hjmono, hj⟩
 
 public theorem exists_finiteEtale_intermediate_factor_at
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (x : X) (hx : x = genericPoint X)
     (Ω : Type u) [Field Ω] [Algebra (X.residueField x) Ω]
-    {Y : Scheme.{u}} [IsIntegral Y] (g : Y ⟶ X) [IsFinite g] [Etale g]
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (g : Y ⟶ X) [IsFinite g] [Etale g]
     (p : Spec (.of Ω) ⟶ Y)
     (hp : p ≫ g = Spec.map (CommRingCat.ofHom
       (algebraMap (X.residueField x) Ω)) ≫ X.fromSpecResidueField x) :
@@ -710,7 +711,7 @@ public theorem galoisToFundamentalGroup_restrict_apply
 /-- The maximal finite-étale extension is normal over the function field. -/
 @[stacks 03VG "Galois extension"]
 public theorem normal_maximalEtaleExtension
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hs : GeometricPoint.IsAlgebraic sbar) :
     Normal (X.residueField (sbar.hom default)) (maximalEtaleExtension X sbar) := by
   let K := X.residueField (sbar.hom default)
@@ -732,7 +733,7 @@ public theorem normal_maximalEtaleExtension
 subextensions. -/
 @[stacks 03VG "maximality"]
 public theorem le_maximalEtaleExtension
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hs : GeometricPoint.IsAlgebraic sbar)
     (M : IntermediateField (X.residueField (sbar.hom default)) sbar.residueField)
     (hM : ∀ L : IntermediateField (X.residueField (sbar.hom default)) sbar.residueField,
@@ -755,3 +756,4 @@ public theorem le_maximalEtaleExtension
   exact le_sSup (Set.mem_ofPred.mpr (hM E hEM hEfinite)) hxE
 
 end AlgebraicGeometry
+end Stacks

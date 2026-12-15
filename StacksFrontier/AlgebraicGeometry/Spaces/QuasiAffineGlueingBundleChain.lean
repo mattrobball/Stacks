@@ -54,28 +54,30 @@ the middle component of the triple.
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Affine-space bundles -/
 
 /-- **The conclusion of Stacks 0F82 for a morphism.** A morphism `p : T ⟶ X` is an *affine
 `n`-space bundle* when its base change along every morphism from an affine scheme `X'` is affine
 `n`-space over `X'`. -/
-abbrev IsAffineSpaceBundle (n : ℕ) {T X : Scheme.{u}} (p : T ⟶ X) : Prop :=
-  ∀ (X' : Scheme.{u}) (_ : IsAffine X') (k : X' ⟶ X),
+abbrev IsAffineSpaceBundle (n : ℕ) {T X : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ X) : Prop :=
+  ∀ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (k : X' ⟶ X),
     Nonempty (Over.mk (pullback.fst k p) ≅
-      Over.mk (AffineSpace.over (ULift.{u} (Fin n)) X').hom)
+      Over.mk (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) X').hom)
 
 namespace IsAffineSpaceBundle
 
 /-- **Base change of an affine-space bundle is an affine-space bundle.** -/
-theorem of_isPullback {n : ℕ} {T X T' X' : Scheme.{u}} {p : T ⟶ X} {p' : T' ⟶ X'}
+theorem of_isPullback {n : ℕ} {T X T' X' : AlgebraicGeometry.Scheme.{u}} {p : T ⟶ X} {p' : T' ⟶ X'}
     {a : T' ⟶ T} {k : X' ⟶ X} (sq : IsPullback a p' p k) (hp : IsAffineSpaceBundle n p) :
     IsAffineSpaceBundle n p' := by
   intro X'' hX'' k'
@@ -86,22 +88,22 @@ theorem of_isPullback {n : ℕ} {T X T' X' : Scheme.{u}} {p : T ⟶ X} {p' : T' 
     hpb.isoPullback_hom_fst ≪≫ e⟩
 
 /-- **Post-composing an affine-space bundle with an isomorphism.** -/
-theorem comp_iso {n : ℕ} {T X Y : Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p)
+theorem comp_iso {n : ℕ} {T X Y : AlgebraicGeometry.Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p)
     (i : X ≅ Y) : IsAffineSpaceBundle n (p ≫ i.hom) :=
   of_isPullback (a := 𝟙 T) (k := i.inv) (IsPullback.of_horiz_isIso ⟨by simp⟩) hp
 
 /-- A property local on the target for the Zariski topology which holds for the projection of
 affine space over every affine scheme holds for every affine-space bundle. -/
-theorem prop {n : ℕ} (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    [IsZariskiLocalAtTarget P]
-    (hP : ∀ (V : Scheme.{u}), IsAffine V → P (𝔸(ULift.{u} (Fin n); V) ↘ V))
-    {T X : Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p) : P p := by
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top
-    (fun V : X.affineOpens => (V : X.Opens)) (iSup_affineOpens_eq_top X) fun V => ?_
-  have hVaff : IsAffine (V.val : Scheme.{u}) := V.property
-  obtain ⟨e⟩ := hp (V.val : Scheme.{u}) hVaff V.val.ι
-  have : IsIso e.hom.left := ((Over.forget (V.val : Scheme.{u})).mapIso e).isIso_hom
-  have hw : e.hom.left ≫ (𝔸(ULift.{u} (Fin n); (V.val : Scheme.{u})) ↘ (V.val : Scheme.{u})) =
+theorem prop {n : ℕ} (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    (hP : ∀ (V : AlgebraicGeometry.Scheme.{u}), AlgebraicGeometry.IsAffine V → P (𝔸(ULift.{u} (Fin n); V) ↘ V))
+    {T X : AlgebraicGeometry.Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p) : P p := by
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top
+    (fun V : X.affineOpens => (V : X.Opens)) (AlgebraicGeometry.iSup_affineOpens_eq_top X) fun V => ?_
+  have hVaff : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
+  obtain ⟨e⟩ := hp (V.val : AlgebraicGeometry.Scheme.{u}) hVaff V.val.ι
+  have : IsIso e.hom.left := ((Over.forget (V.val : AlgebraicGeometry.Scheme.{u})).mapIso e).isIso_hom
+  have hw : e.hom.left ≫ (𝔸(ULift.{u} (Fin n); (V.val : AlgebraicGeometry.Scheme.{u})) ↘ (V.val : AlgebraicGeometry.Scheme.{u})) =
       pullback.fst V.val.ι p := Over.w e.hom
   have hfst : P (pullback.fst V.val.ι p) := by
     rw [← hw]
@@ -111,32 +113,32 @@ theorem prop {n : ℕ} (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
     rw [← pullbackSymmetry_hom_comp_fst p V.val.ι]
     exact (MorphismProperty.cancel_left_of_respectsIso
       (P := P) (pullbackSymmetry p V.val.ι).hom _).mpr hfst
-  rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict p V.val] at hsnd
+  rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict p V.val] at hsnd
   exact (MorphismProperty.cancel_left_of_respectsIso
-    (P := P) (pullbackRestrictIsoRestrict p V.val).hom _).mp hsnd
+    (P := P) (AlgebraicGeometry.pullbackRestrictIsoRestrict p V.val).hom _).mp hsnd
 
 /-- `prop` for a base-change stable property given by a local ring-hom property. -/
-private theorem prop_of_hasRingHomProperty {n : ℕ} (P : MorphismProperty Scheme.{u})
+private theorem prop_of_hasRingHomProperty {n : ℕ} (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
-    [HasRingHomProperty P Q] [P.IsStableUnderBaseChange]
-    (hP : ∀ (V : Scheme.{u}), IsAffine V → P (𝔸(ULift.{u} (Fin n); V) ↘ V))
-    {T X : Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p) : P p :=
+    [AlgebraicGeometry.HasRingHomProperty P Q] [P.IsStableUnderBaseChange]
+    (hP : ∀ (V : AlgebraicGeometry.Scheme.{u}), AlgebraicGeometry.IsAffine V → P (𝔸(ULift.{u} (Fin n); V) ↘ V))
+    {T X : AlgebraicGeometry.Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p) : P p :=
   have := MorphismProperty.IsStableUnderBaseChange.respectsIso (P := P)
   prop P hP hp
 
 /-- An affine-space bundle is flat. -/
-theorem flat {n : ℕ} {T X : Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p) : Flat p :=
-  prop_of_hasRingHomProperty (@Flat.{u}) (fun V _ => flat_affineSpace _ V) hp
+theorem flat {n : ℕ} {T X : AlgebraicGeometry.Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p) : AlgebraicGeometry.Flat p :=
+  prop_of_hasRingHomProperty (@AlgebraicGeometry.Flat.{u}) (fun V _ => flat_affineSpace _ V) hp
 
 /-- An affine-space bundle is locally of finite presentation. -/
-theorem locallyOfFinitePresentation {n : ℕ} {T X : Scheme.{u}} {p : T ⟶ X}
-    (hp : IsAffineSpaceBundle n p) : LocallyOfFinitePresentation p :=
-  prop_of_hasRingHomProperty (@LocallyOfFinitePresentation.{u}) (fun _ _ => inferInstance) hp
+theorem locallyOfFinitePresentation {n : ℕ} {T X : AlgebraicGeometry.Scheme.{u}} {p : T ⟶ X}
+    (hp : IsAffineSpaceBundle n p) : AlgebraicGeometry.LocallyOfFinitePresentation p :=
+  prop_of_hasRingHomProperty (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) (fun _ _ => inferInstance) hp
 
 /-- An affine-space bundle is surjective. -/
-theorem surjective {n : ℕ} {T X : Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p) :
-    Surjective p :=
-  prop (@Surjective.{u}) (fun _ _ => inferInstance) hp
+theorem surjective {n : ℕ} {T X : AlgebraicGeometry.Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p) :
+    AlgebraicGeometry.Surjective p :=
+  prop (@AlgebraicGeometry.Surjective.{u}) (fun _ _ => inferInstance) hp
 
 end IsAffineSpaceBundle
 
@@ -144,7 +146,7 @@ end IsAffineSpaceBundle
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An isomorphism of the big fppf category over `S` from one of underlying schemes** which
 commutes with the two structure morphisms. -/
@@ -174,7 +176,7 @@ theorem toScheme_map_isoOfToScheme_hom {T W : BigFppfOver B S hS}
 
 /-- The square of schemes underlying the base change of an object of the site along a morphism
 of the site is cartesian. -/
-theorem isPullback_toScheme_pullback {S' : Scheme.{u}} {hS' : B.Contains S'}
+theorem isPullback_toScheme_pullback {S' : AlgebraicGeometry.Scheme.{u}} {hS' : B.Contains S'}
     (g : B.obj hS' ⟶ B.obj hS) (A : BigFppfOver B S hS) :
     IsPullback (B.inclusion.map (pullback.fst A.hom g)) (B.inclusion.map (pullback.snd A.hom g))
       (B.inclusion.map A.hom) (B.inclusion.map g) :=
@@ -182,19 +184,19 @@ theorem isPullback_toScheme_pullback {S' : Scheme.{u}} {hS' : B.Contains S'}
 
 /-- The square of schemes underlying the base change of a morphism of the site is cartesian:
 `CategoryTheory.Over.pullback` acts on a morphism by base change. -/
-theorem isPullback_toScheme_pullback_map {S' : Scheme.{u}} {hS' : B.Contains S'}
+theorem isPullback_toScheme_pullback_map {S' : AlgebraicGeometry.Scheme.{u}} {hS' : B.Contains S'}
     (g : B.obj hS' ⟶ B.obj hS) {A A' : BigFppfOver B S hS} (k : A ⟶ A') :
     IsPullback ((BigFppfOver.toScheme B S' hS').map ((Over.pullback g).map k))
       (B.inclusion.map (pullback.fst A.hom g))
       (B.inclusion.map (pullback.fst A'.hom g)) ((BigFppfOver.toScheme B S hS).map k) :=
-  Functor.map_isPullback B.inclusion (OverShriek.isPullback_pullback_map g k)
+  Functor.map_isPullback B.inclusion (CategoryTheory.OverShriek.isPullback_pullback_map g k)
 
 /-! ### Affine space and base change -/
 
 /-- **Affine space commutes with base change of the site.** For an object `T` over `S` and
 a morphism `g : S' ⟶ S` of the site, the base change of
 `A^n_T` along `g` is `A^n` over the base change of `T`, compatibly with the two projections. -/
-theorem exists_affineSpacePullbackIso (n : ℕ) {S' : Scheme.{u}} {hS' : B.Contains S'}
+theorem exists_affineSpacePullbackIso (n : ℕ) {S' : AlgebraicGeometry.Scheme.{u}} {hS' : B.Contains S'}
     (g : B.obj hS' ⟶ B.obj hS) (T : BigFppfOver B S hS) :
     ∃ e : (Over.pullback g).obj (BigFppfOver.affineSpace B S hS n T) ≅
         BigFppfOver.affineSpace B S' hS' n ((Over.pullback g).obj T),
@@ -208,7 +210,7 @@ theorem exists_affineSpacePullbackIso (n : ℕ) {S' : Scheme.{u}} {hS' : B.Conta
   let P := Ts.obj ((Over.pullback g).obj T)
   let e₀ : Ts.obj ((Over.pullback g).obj A) ≅ 𝔸(ULift.{u} (Fin n); P) :=
     hB.isoIsPullback _ _ hA
-  have hfst : e₀.hom ≫ AffineSpace.map (ULift.{u} (Fin n))
+  have hfst : e₀.hom ≫ AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n))
       (B.inclusion.map (pullback.fst T.hom g)) = B.inclusion.map (pullback.fst A.hom g) :=
     hB.isoIsPullback_hom_fst _ _ hA
   have hsnd : e₀.hom ≫ ((𝔸(ULift.{u} (Fin n); P) ↘ P) ≫
@@ -220,10 +222,10 @@ theorem exists_affineSpacePullbackIso (n : ℕ) {S' : Scheme.{u}} {hS' : B.Conta
     · calc (e₀.hom ≫ (𝔸(ULift.{u} (Fin n); P) ↘ P)) ≫ B.inclusion.map (pullback.fst T.hom g)
           = e₀.hom ≫ ((𝔸(ULift.{u} (Fin n); P) ↘ P) ≫
               B.inclusion.map (pullback.fst T.hom g)) := Category.assoc _ _ _
-        _ = e₀.hom ≫ (AffineSpace.map (ULift.{u} (Fin n))
+        _ = e₀.hom ≫ (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n))
               (B.inclusion.map (pullback.fst T.hom g)) ≫
               (𝔸(ULift.{u} (Fin n); B.inclusion.obj T.left) ↘ B.inclusion.obj T.left)) :=
-            congrArg (e₀.hom ≫ ·) (AffineSpace.map_over (n := ULift.{u} (Fin n))
+            congrArg (e₀.hom ≫ ·) (AlgebraicGeometry.AffineSpace.map_over (n := ULift.{u} (Fin n))
               (B.inclusion.map (pullback.fst T.hom g))).symm
         _ = B.inclusion.map (pullback.fst A.hom g) ≫
               (𝔸(ULift.{u} (Fin n); B.inclusion.obj T.left) ↘ B.inclusion.obj T.left) :=
@@ -247,7 +249,7 @@ have affine source. Then `A^n_L`, with its projection to `L`, is the fibre produ
 `r`. -/
 theorem exists_isPullback_affineSpace_of_isAffineSpaceBundle (n : ℕ)
     {L R Q : BigFppfOver B S hS} (l : L ⟶ Q) (r : R ⟶ Q)
-    (hL : IsAffine ((BigFppfOver.toScheme B S hS).obj L))
+    (hL : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj L))
     (hr : IsAffineSpaceBundle n ((BigFppfOver.toScheme B S hS).map r)) :
     ∃ β : BigFppfOver.affineSpace B S hS n L ⟶ R,
       IsPullback (BigFppfOver.affineSpaceProj B S hS n L) β l r := by
@@ -285,13 +287,13 @@ site, `A` over `U` and `A'` over `X'` objects with an identification `c` of thei
 sources have affine base changes to `U'`. Then the base changes to `U'` of `A^{n'}_{T₁}`
 and of `A^{n₁}_{T'}` are identified, compatibly with the two maps down to the base change of
 `A'`. -/
-theorem exists_affineSpace_chain {U' U X' : Scheme.{u}} {hU' : B.Contains U'}
+theorem exists_affineSpace_chain {U' U X' : AlgebraicGeometry.Scheme.{u}} {hU' : B.Contains U'}
     {hU : B.Contains U} {hX' : B.Contains X'} (g : B.obj hU' ⟶ B.obj hU)
     (g' : B.obj hU' ⟶ B.obj hX') {A : BigFppfOver B U hU} {A' : BigFppfOver B X' hX'}
     (c : (Over.pullback g).obj A ≅ (Over.pullback g').obj A') {n₁ n' : ℕ}
     {T₁ : BigFppfOver B U hU} {T' : BigFppfOver B X' hX'} (p : T₁ ⟶ A) (q : T' ⟶ A')
-    (hL : IsAffine ((BigFppfOver.toScheme B U' hU').obj ((Over.pullback g).obj T₁)))
-    (hR : IsAffine ((BigFppfOver.toScheme B U' hU').obj ((Over.pullback g').obj T')))
+    (hL : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B U' hU').obj ((Over.pullback g).obj T₁)))
+    (hR : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B U' hU').obj ((Over.pullback g').obj T')))
     (hp : IsAffineSpaceBundle n₁ ((BigFppfOver.toScheme B U hU).map p))
     (hq : IsAffineSpaceBundle n' ((BigFppfOver.toScheme B X' hX').map q)) :
     ∃ chain : (Over.pullback g).obj (BigFppfOver.affineSpace B U hU n' T₁) ≅
@@ -331,3 +333,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

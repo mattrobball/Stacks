@@ -70,8 +70,8 @@ and the isomorphism is the uniqueness of right derived functors.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -103,7 +103,7 @@ of `D(X_étale, Λ)` is invertible as soon as it is invertible in `D(X_étale)`,
 being computed by the exact and conservative forgetful functor. -/
 instance etaleModuleForgetDerived_reflectsIsomorphisms (X : Scheme.{u}) :
     (etaleModuleForgetDerived.{u, r} Λ X).ReflectsIsomorphisms :=
-  Functor.reflectsIsomorphisms_mapDerivedCategory _
+  CategoryTheory.Functor.reflectsIsomorphisms_mapDerivedCategory _
 
 /-! ### The derived inverse image -/
 

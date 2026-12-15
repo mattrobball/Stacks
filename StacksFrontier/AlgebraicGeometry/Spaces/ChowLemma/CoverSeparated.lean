@@ -47,15 +47,17 @@ most one lift. These are the hypotheses `hqs`, `hlft`, `hf` and `hunique` of
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (X' : BigFppfOver B S hS)
 
@@ -140,13 +142,13 @@ attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToSch
 morphism of algebraic spaces. -/
 private theorem isQuasiCompact_yonedaMap_of_quasiCompact_toScheme
     {A T : BigFppfOver B S hS} (f : A ⟶ T)
-    (hf : QuasiCompact ((BigFppfOver.toScheme B S hS).map f)) :
+    (hf : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f)) :
     IsQuasiCompact B S hS (yoneda.map f) := by
-  have hstab : (MorphismProperty.inverseImage (@QuasiCompact.{u} : MorphismProperty Scheme.{u})
+  have hstab : (MorphismProperty.inverseImage (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := ⟨by
     intro _ _ _ _ _ _ _ _ hs hg
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @QuasiCompact) (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
+      (P := @AlgebraicGeometry.QuasiCompact) (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
   exact isQuasiCompact_of_presheaf_quasiCompact B S hS (MorphismProperty.relative_map hf)
 
 /-- The structure morphism of the presheaf represented by an H-quasi-projective object of the
@@ -179,7 +181,7 @@ theorem isQuasiCompact_yoneda_map_of_compactSpace {A T : BigFppfOver B S hS} (f 
     (hT : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj T)) :
     IsQuasiCompact B S hS (yoneda.map f) :=
   isQuasiCompact_yonedaMap_of_quasiCompact_toScheme B S hS f
-    (quasiCompact_of_compactSpace ((BigFppfOver.toScheme B S hS).map f))
+    (AlgebraicGeometry.quasiCompact_of_compactSpace ((BigFppfOver.toScheme B S hS).map f))
 
 /-- Every valuative square for a morphism from an H-quasi-projective object of the site into a
 presheaf over the base has at most one lift. -/
@@ -192,3 +194,4 @@ theorem subsingleton_lift_of_isHQuasiProjective_source
 end AlgebraicGeometry.Space
 
 end
+end Stacks

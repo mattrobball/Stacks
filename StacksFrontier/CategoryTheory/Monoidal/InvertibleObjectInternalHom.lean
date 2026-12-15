@@ -31,33 +31,36 @@ exact pairing.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-open MonoidalClosed
+open _root_.CategoryTheory.MonoidalClosed
 
-variable {C : Type*} [Category C] [MonoidalCategory C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C]
 
 namespace HasInverse
 
-variable [MonoidalClosed C] {L : C} (h : HasInverse L)
+variable [CategoryTheory.MonoidalClosed C] {L : C} (h : HasInverse L)
 
 /-- **The internal Hom out of an invertible object is tensoring with its inverse**: both are
 right adjoint to `L ⊗ -`. -/
-def ihomIso : ihom L ≅ tensorLeft h.inv :=
-  letI : ExactPairing h.inv L :=
+def ihomIso : CategoryTheory.ihom L ≅ CategoryTheory.MonoidalCategory.tensorLeft h.inv :=
+  letI : CategoryTheory.ExactPairing h.inv L :=
     HasInverse.exactPairing h.hasInverseInv
-  (ihom.adjunction L).rightAdjointUniq (tensorLeftAdjunction h.inv L)
+  (CategoryTheory.ihom.adjunction L).rightAdjointUniq (CategoryTheory.tensorLeftAdjunction h.inv L)
 
 /-- **The dual of an invertible object is its inverse**: `𝓗om(L, 𝟙) ≅ L'`. -/
-def ihomUnitIso : (ihom L).obj (𝟙_ C) ≅ h.inv :=
+def ihomUnitIso : (CategoryTheory.ihom L).obj (𝟙_ C) ≅ h.inv :=
   h.ihomIso.app (𝟙_ C) ≪≫ ρ_ h.inv
 
 /-- The dual of an invertible object is invertible. -/
-def ihomUnitHasInverse : HasInverse ((ihom L).obj (𝟙_ C)) :=
+def ihomUnitHasInverse : HasInverse ((CategoryTheory.ihom L).obj (𝟙_ C)) :=
   { inv := L
-    isoLeft := whiskerRightIso h.ihomUnitIso L ≪≫ h.isoRight
-    isoRight := whiskerLeftIso L h.ihomUnitIso ≪≫ h.isoLeft }
+    isoLeft := CategoryTheory.MonoidalCategory.whiskerRightIso h.ihomUnitIso L ≪≫ h.isoRight
+    isoRight := CategoryTheory.MonoidalCategory.whiskerLeftIso L h.ihomUnitIso ≪≫ h.isoLeft }
 
 end HasInverse
 
 end CategoryTheory.MonoidalCategory
+end Stacks

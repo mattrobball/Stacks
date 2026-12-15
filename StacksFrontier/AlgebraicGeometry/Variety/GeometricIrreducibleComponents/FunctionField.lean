@@ -43,10 +43,12 @@ homeomorphism or dense embedding.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 open CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -69,26 +71,26 @@ private theorem irreducibleSpace_iff_of_denseEmbedding {α β : Type*}
   exact hf.toHomeomorph.irreducibleSpace_iff.mpr (Subtype.irreducibleSpace hrange)
 
 private theorem genericPoint_eq_nilradical (A : Type u) [CommRing A]
-    [hA : IrreducibleSpace (Spec (.of A))] :
-    genericPoint (Spec (.of A)) = ⟨nilradical A,
+    [hA : IrreducibleSpace (AlgebraicGeometry.Spec (.of A))] :
+    genericPoint (AlgebraicGeometry.Spec (.of A)) = ⟨nilradical A,
       PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical.mp hA⟩ := by
-  apply (genericPoint_spec (Spec (.of A))).eq
+  apply (genericPoint_spec (AlgebraicGeometry.Spec (.of A))).eq
   change closure ({⟨nilradical A,
     PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical.mp ‹_›⟩} :
       Set (PrimeSpectrum A)) = Set.univ
   rw [← PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure,
     PrimeSpectrum.vanishingIdeal_singleton, ← PrimeSpectrum.zeroLocus_nilradical]
 
-private theorem primeIdealOf_genericPoint_of_irreducible {X : Scheme.{u}}
-    [IrreducibleSpace X] {U : X.Opens} (hU : IsAffineOpen U) [Nonempty U]
-    [IrreducibleSpace (Spec Γ(X, U))] :
+private theorem primeIdealOf_genericPoint_of_irreducible {X : AlgebraicGeometry.Scheme.{u}}
+    [IrreducibleSpace X] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) [Nonempty U]
+    [IrreducibleSpace (AlgebraicGeometry.Spec Γ(X, U))] :
     hU.primeIdealOf ⟨genericPoint X,
       ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using ‹Nonempty U›)⟩ =
-      genericPoint (Spec Γ(X, U)) := by
+      genericPoint (AlgebraicGeometry.Spec Γ(X, U)) := by
   have : IrreducibleSpace U.toScheme := U.ι.isOpenEmbedding.irreducibleSpace
   apply hU.fromSpec.isOpenEmbedding.injective
   rw [hU.fromSpec_primeIdealOf]
-  exact (genericPoint_eq_of_isOpenImmersion hU.fromSpec).symm
+  exact (AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion hU.fromSpec).symm
 
 private noncomputable def residueField_localization_equiv
     (k A S : Type u) [Field k] [CommRing A] [CommRing S] [IsLocalRing S]
@@ -99,30 +101,30 @@ private noncomputable def residueField_localization_equiv
     (IsLocalization.algEquiv I.primeCompl (Localization.AtPrime I) S)).restrictScalars k
 
 private theorem affineSections_stalk_scalarTower
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (ξ : X) (U : X.Opens) (hξU : ξ ∈ U) :
     letI : Algebra k Γ(X, U) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
     letI : Algebra k (X.presheaf.stalk ξ) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ ξ (by simp)).hom.toAlgebra
     letI : Algebra Γ(X, U) (X.presheaf.stalk ξ) :=
       (X.presheaf.germ U ξ hξU).hom.toAlgebra
     IsScalarTower k Γ(X, U) (X.presheaf.stalk ξ) := by
   let : Algebra k Γ(X, U) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
   let : Algebra k (X.presheaf.stalk ξ) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.germ ⊤ ξ (by simp)).hom.toAlgebra
   let : Algebra Γ(X, U) (X.presheaf.stalk ξ) :=
     (X.presheaf.germ U ξ hξU).hom.toAlgebra
   apply IsScalarTower.of_algebraMap_eq'
   refine RingHom.ext fun a => ?_
   change X.presheaf.germ ⊤ ξ (by simp)
-      ((f.appTop).hom ((Scheme.ΓSpecIso (.of k)).inv.hom a)) =
+      ((f.appTop).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom a)) =
     X.presheaf.germ U ξ hξU
       (X.presheaf.map (homOfLE (show U ≤ ⊤ from le_top)).op
-        ((f.appTop).hom ((Scheme.ΓSpecIso (.of k)).inv.hom a)))
+        ((f.appTop).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom a)))
   exact (X.presheaf.germ_res_apply (homOfLE (show U ≤ ⊤ from le_top)) ξ hξU _).symm
 
 /-- Geometric irreducibility of two `k`-algebras is equivalent once irreducibility of the prime
@@ -222,12 +224,12 @@ private theorem isGeometricallyIrreducible_iff_residueField
     (irreducibleSpace_tensor_quotient_iff_residueField k A I F)
 
 private theorem affineSections_iff_geometricallyIrreducible_residueField
-    (k : Type u) [Field k] {X : Scheme.{u}} [IrreducibleSpace X]
-    (f : X ⟶ Spec (.of k)) (U : X.affineOpens) (hU : Nonempty (U : Set X)) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (U : X.affineOpens) (hU : Nonempty (U : Set X)) :
     letI : Algebra k Γ(X, U.val) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U.val (by simp)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U.val (by simp)).hom.toAlgebra
     letI : Algebra k (X.residueField (genericPoint X)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.Γevaluation (genericPoint X)).hom.toAlgebra
     Algebra.IsGeometricallyIrreducible k Γ(X, U.val) ↔
       Algebra.IsGeometricallyIrreducible k (X.residueField (genericPoint X)) := by
@@ -238,11 +240,11 @@ private theorem affineSections_iff_geometricallyIrreducible_residueField
       (by simpa using Set.nonempty_coe_sort.mp hU)
   let xU : U.val := ⟨genericPoint X, hξU⟩
   have : IrreducibleSpace U.val.toScheme := U.val.ι.isOpenEmbedding.irreducibleSpace
-  have : IrreducibleSpace (Spec
+  have : IrreducibleSpace (AlgebraicGeometry.Spec
       Γ(X, U.val)) := U.property.isoSpec.hom.homeomorph.irreducibleSpace_iff.mp ‹_›
   let A : Type u := Γ(X, U.val)
   let p : PrimeSpectrum A := U.property.primeIdealOf xU
-  have hp : p = genericPoint (Spec (.of A)) :=
+  have hp : p = genericPoint (AlgebraicGeometry.Spec (.of A)) :=
     primeIdealOf_genericPoint_of_irreducible U.property
   let I : Ideal A := p.asIdeal
   have : I.IsPrime := p.isPrime
@@ -250,12 +252,12 @@ private theorem affineSections_iff_geometricallyIrreducible_residueField
     change p.asIdeal = nilradical A
     rw [hp, genericPoint_eq_nilradical A]
   let : Algebra k A :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U.val (by simp)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U.val (by simp)).hom.toAlgebra
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   let : Algebra k (X.presheaf.stalk (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.germ ⊤ (genericPoint X) (by simp)).hom.toAlgebra
   let : Algebra A (X.presheaf.stalk (genericPoint X)) :=
     (X.presheaf.germ U.val (genericPoint X) hξU).hom.toAlgebra
@@ -276,17 +278,17 @@ is geometrically irreducible over `k`; and the separable closure of `k` in that 
 trivial. -/
 @[stacks 054Q, ega "IV 4.5.12", ega "IV 4.5.9" "(a) ⇔ (c)"]
 public theorem geometricallyIrreducible_tfae_functionField
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     [IrreducibleSpace X] (ξ : X) (hξ : IsGenericPoint ξ Set.univ) :
     letI : Algebra k (X.residueField ξ) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation ξ).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation ξ).hom.toAlgebra
     List.TFAE [
-      GeometricallyIrreducible f,
+      AlgebraicGeometry.GeometricallyIrreducible f,
       Algebra.IsGeometricallyIrreducible k (X.residueField ξ),
       separableClosure k (X.residueField ξ) = ⊥] := by
   obtain rfl : ξ = genericPoint X := hξ.eq (genericPoint_spec X)
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   tfae_have 1 ↔ 2 := by
     have hlocal := (geometricallyIrreducible_tfae_local k f).out 1 2
@@ -294,7 +296,7 @@ public theorem geometricallyIrreducible_tfae_functionField
       (affineSections_iff_geometricallyIrreducible_residueField k f U hU).mpr hK⟩⟩
     let U : X.affineOpens :=
       ⟨(X.affineCover.f (X.affineCover.idx (genericPoint X))).opensRange,
-        isAffineOpen_opensRange _⟩
+        AlgebraicGeometry.isAffineOpen_opensRange _⟩
     have hU : Nonempty (U : Set X) := ⟨genericPoint X, X.affineCover.covers (genericPoint X)⟩
     exact (affineSections_iff_geometricallyIrreducible_residueField k f U hU).mp
       ((hlocal.mp hf).2 U hU)
@@ -306,3 +308,4 @@ public theorem geometricallyIrreducible_tfae_functionField
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

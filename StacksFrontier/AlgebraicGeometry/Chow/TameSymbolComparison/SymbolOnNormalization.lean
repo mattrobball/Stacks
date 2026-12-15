@@ -45,7 +45,7 @@ ratio of residue-field determinants of multiplications (Stacks 02PN), which are 
 @[expose] public noncomputable section
 
 open IsLocalRing IsDiscreteValuationRing Stacks.Normalization AlgebraicGeometry
-  Module.FiniteLength
+  _root_.Stacks.Module.FiniteLength
 
 universe u v
 
@@ -60,9 +60,9 @@ variable {A : Type u} [CommRing A] [IsLocalRing A] {S : Type v} [CommRing S] [Al
 /-- The residue field of `A` acts on `S / I` as soon as `I` contains the image of the maximal
 ideal of `A`. -/
 @[instance_reducible]
-def quotientResidueAlgebra (I : Ideal S) (hI : ∀ a ∈ maximalIdeal A, algebraMap A S a ∈ I) :
+def quotientResidueAlgebra (I : Ideal S) (hI : ∀ a ∈ _root_.IsLocalRing.maximalIdeal A, algebraMap A S a ∈ I) :
     Algebra (ResidueField A) (S ⧸ I) :=
-  (Ideal.Quotient.lift (maximalIdeal A) (algebraMap A (S ⧸ I)) fun a ha ↦ by
+  (Ideal.Quotient.lift (_root_.IsLocalRing.maximalIdeal A) (algebraMap A (S ⧸ I)) fun a ha ↦ by
     rw [IsScalarTower.algebraMap_apply A S (S ⧸ I), Ideal.Quotient.algebraMap_eq,
       Ideal.Quotient.eq_zero_iff_mem]
     exact hI a ha).toAlgebra
@@ -70,14 +70,14 @@ def quotientResidueAlgebra (I : Ideal S) (hI : ∀ a ∈ maximalIdeal A, algebra
 /-- Under `quotientResidueAlgebra`, the residue class of `a ∈ A` acts on `S / I` as the class of
 `algebraMap A S a`. -/
 theorem quotientResidueAlgebra_algebraMap_residue (I : Ideal S)
-    (hI : ∀ a ∈ maximalIdeal A, algebraMap A S a ∈ I) (a : A) :
+    (hI : ∀ a ∈ _root_.IsLocalRing.maximalIdeal A, algebraMap A S a ∈ I) (a : A) :
     letI := quotientResidueAlgebra I hI
     algebraMap (ResidueField A) (S ⧸ I) (residue A a) = Ideal.Quotient.mk I (algebraMap A S a) :=
   rfl
 
 /-- The `A`-action on `S / I` factors through the residue field action `quotientResidueAlgebra`. -/
 theorem isScalarTower_quotientResidueAlgebra (I : Ideal S)
-    (hI : ∀ a ∈ maximalIdeal A, algebraMap A S a ∈ I) :
+    (hI : ∀ a ∈ _root_.IsLocalRing.maximalIdeal A, algebraMap A S a ∈ I) :
     letI := quotientResidueAlgebra I hI
     IsScalarTower A (ResidueField A) (S ⧸ I) :=
   let := quotientResidueAlgebra I hI
@@ -86,9 +86,9 @@ theorem isScalarTower_quotientResidueAlgebra (I : Ideal S)
 /-- **The residue-field determinant of a multiplication on `S / aS` is a norm.** -/
 theorem determinantAutomorphism_singletonQuotientMulEquiv [Module.Finite A S] (a b : S)
     (h : IsCoprime a b) (hL : IsFiniteLength A (singletonQuotient S a))
-    (hI : ∀ r ∈ maximalIdeal A, algebraMap A S r ∈ Ideal.span {a}) :
+    (hI : ∀ r ∈ _root_.IsLocalRing.maximalIdeal A, algebraMap A S r ∈ Ideal.span {a}) :
     letI := quotientResidueAlgebra (Ideal.span {a}) hI
-    (determinantAutomorphism (singletonQuotientMulEquiv (R := A) a b h) hL : ResidueField A) =
+    (AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := A) a b h) hL : ResidueField A) =
       Algebra.norm (ResidueField A) (Ideal.Quotient.mk (Ideal.span {a}) b) := by
   let := quotientResidueAlgebra (Ideal.span {a}) hI
   have := isScalarTower_quotientResidueAlgebra (Ideal.span {a}) hI
@@ -103,8 +103,8 @@ theorem determinantAutomorphism_singletonQuotientMulEquiv [Module.Finite A S] (a
 /-- On a zero quotient the residue-field determinant of a multiplication is `1`. -/
 theorem determinantAutomorphism_singletonQuotientMulEquiv_of_isUnit (a b : S)
     (h : IsCoprime a b) (hL : IsFiniteLength A (singletonQuotient S a)) (ha : IsUnit a) :
-    determinantAutomorphism (singletonQuotientMulEquiv (R := A) a b h) hL = 1 := by
-  have hI : ∀ r ∈ maximalIdeal A, algebraMap A S r ∈ Ideal.span {a} := fun r _ ↦ by
+    AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := A) a b h) hL = 1 := by
+  have hI : ∀ r ∈ _root_.IsLocalRing.maximalIdeal A, algebraMap A S r ∈ Ideal.span {a} := fun r _ ↦ by
     rw [Ideal.span_singleton_eq_top.mpr ha]; trivial
   have : Subsingleton (S ⧸ Ideal.span {a}) :=
     Ideal.Quotient.subsingleton_iff.mpr (Ideal.span_singleton_eq_top.mpr ha)
@@ -126,9 +126,9 @@ private theorem finiteAlgebraSymbol_isFiniteLength_of_isCoprime {R : Type u} {S 
     [Module.Finite R S] (hdim : Module.supportDim R S = 1) {a b : S} {ha : IsRegular a}
     {hb : IsRegular b} (h : IsCoprime a b) :
     finiteAlgebraSymbol a b ha hb (isFiniteLength_singletonQuotient hdim (a * b) (ha.mul hb)) =
-      (determinantAutomorphism (singletonQuotientMulEquiv (R := R) a b h)
+      (AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := R) a b h)
         (isFiniteLength_singletonQuotient hdim a ha))⁻¹ *
-      determinantAutomorphism (singletonQuotientMulEquiv (R := R) b a h.symm)
+      AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := R) b a h.symm)
         (isFiniteLength_singletonQuotient hdim b hb) :=
   finiteAlgebraSymbol_of_isCoprime _ _ ha hb h _ _ _
 
@@ -162,14 +162,14 @@ variable [Ring.DimensionLEOne A]
 /-- The unit of `F` attached to a nonzero element of the normalization. -/
 def normalizationFractionUnit : nonZeroDivisors ↥(integralClosure A F) →* Fˣ :=
   haveI := Stacks.Normalization.isFractionRing_integralClosure A F
-  fractionUnitMap
+  AlgebraicGeometry.fractionUnitMap
 
 omit [IsLocalRing A] [IsNoetherianRing A] [Ring.DimensionLEOne A] in
 /-- The unit `normalizationFractionUnit x` of `F` is `x` itself, viewed in `F`. -/
 theorem coe_normalizationFractionUnit (x : nonZeroDivisors ↥(integralClosure A F)) :
     (normalizationFractionUnit x : F) = ((x : ↥(integralClosure A F)) : F) :=
   have := Stacks.Normalization.isFractionRing_integralClosure A F
-  fractionUnitMap_val x
+  AlgebraicGeometry.fractionUnitMap_val x
 
 omit [IsNoetherianRing A] [Ring.DimensionLEOne A] in
 /-- For a nonzero element `a` of `A`, `normalizationFractionUnit` recovers the unit of `F` given
@@ -270,7 +270,7 @@ the symbol `d_A(a, b)` may be computed on the finite `A`-module `A'`, the inclus
 injective with cokernel of finite length. -/
 theorem tameSymbol_eq_normalizationSymbol_of_mem (hdim : ringKrullDim A = 1)
     (a b : nonZeroDivisors A) :
-    tameSymbol (K := F) hdim (IsLocalization.map_units F (M := nonZeroDivisors A) a).unit
+    AlgebraicGeometry.tameSymbol (K := F) hdim (IsLocalization.map_units F (M := nonZeroDivisors A) a).unit
         (IsLocalization.map_units F (M := nonZeroDivisors A) b).unit =
       normalizationSymbol hdim (toNormalizationNonZeroDivisors (F := F) a)
         (toNormalizationNonZeroDivisors (F := F) b) := by
@@ -280,7 +280,7 @@ theorem tameSymbol_eq_normalizationSymbol_of_mem (hdim : ringKrullDim A = 1)
         (toNormalizationNonZeroDivisors (F := F) c).property
   have hsm : ∀ c : nonZeroDivisors A, IsSMulRegular ↥(integralClosure A F) (c : A) :=
     fun c x y h ↦ (hreg c).left (by simpa only [Algebra.smul_def] using h)
-  have h1 := (tameSymbol (K := F) hdim).eq_moduleSymbol a b
+  have h1 := (AlgebraicGeometry.tameSymbol (K := F) hdim).eq_moduleSymbol a b
     (isRegular_iff_mem_nonZeroDivisors.mpr a.property)
         (isRegular_iff_mem_nonZeroDivisors.mpr b.property)
   refine h1.trans ?_
@@ -302,7 +302,7 @@ theorem tameSymbol_eq_normalizationSymbol_of_mem (hdim : ringKrullDim A = 1)
       LinearMap.range (Algebra.linearMap A ↥(integralClosure A F)))
     rw [Module.supportDim, support_of_isFiniteLength hL]
     exact Order.krullDim_nonpos_of_subsingleton
-  rw [moduleSymbol_eq_of_ker_coker_supportDim_le_zero (Algebra.linearMap A ↥(integralClosure A F))
+  rw [AlgebraicGeometry.moduleSymbol_eq_of_ker_coker_supportDim_le_zero (Algebra.linearMap A ↥(integralClosure A F))
     a b _ _ (hsm a) (hsm b) _ hdimB hker hcoker,
     moduleSymbol_eq_finiteAlgebraSymbol hdimB a b (hsm a) (hsm b) (hreg a) (hreg b)]
   rfl
@@ -312,10 +312,10 @@ omit [Ring.DimensionLEOne A] in
 `d^A_{A'}`.** -/
 theorem tameSymbol_eq_normalizationSymbol (hdim : ringKrullDim A = 1)
     (x y : nonZeroDivisors ↥(integralClosure A F)) :
-    tameSymbol (K := F) hdim (normalizationFractionUnit x) (normalizationFractionUnit y) =
+    AlgebraicGeometry.tameSymbol (K := F) hdim (normalizationFractionUnit x) (normalizationFractionUnit y) =
       normalizationSymbol hdim x y := by
   have hA : ∀ a b : nonZeroDivisors A,
-      tameSymbol (K := F) hdim (normalizationFractionUnit (toNormalizationNonZeroDivisors a))
+      AlgebraicGeometry.tameSymbol (K := F) hdim (normalizationFractionUnit (toNormalizationNonZeroDivisors a))
         (normalizationFractionUnit (toNormalizationNonZeroDivisors b)) =
       normalizationSymbol hdim (toNormalizationNonZeroDivisors a)
         (toNormalizationNonZeroDivisors b) := fun a b ↦ by
@@ -323,17 +323,17 @@ theorem tameSymbol_eq_normalizationSymbol (hdim : ringKrullDim A = 1)
       normalizationFractionUnit_toNormalizationNonZeroDivisors]
     exact tameSymbol_eq_normalizationSymbol_of_mem hdim a b
   have hleft : ∀ (x : nonZeroDivisors ↥(integralClosure A F)) (b : nonZeroDivisors A),
-      tameSymbol (K := F) hdim (normalizationFractionUnit x)
+      AlgebraicGeometry.tameSymbol (K := F) hdim (normalizationFractionUnit x)
         (normalizationFractionUnit (toNormalizationNonZeroDivisors b)) =
       normalizationSymbol hdim x (toNormalizationNonZeroDivisors b) := fun x b ↦ by
     obtain ⟨d, a, hda⟩ := exists_toNormalizationNonZeroDivisors_eq_mul x
     have h := hA a b
-    rw [hda, map_mul, (tameSymbol (K := F) hdim).map_mul_left, normalizationSymbol_mul_left,
+    rw [hda, map_mul, (AlgebraicGeometry.tameSymbol (K := F) hdim).map_mul_left, normalizationSymbol_mul_left,
       hA d b] at h
     exact mul_left_cancel h
   obtain ⟨e, b, heb⟩ := exists_toNormalizationNonZeroDivisors_eq_mul y
   have h := hleft x b
-  rw [heb, map_mul, (tameSymbol (K := F) hdim).map_mul_right, normalizationSymbol_mul_right,
+  rw [heb, map_mul, (AlgebraicGeometry.tameSymbol (K := F) hdim).map_mul_right, normalizationSymbol_mul_right,
     hleft x e] at h
   exact mul_left_cancel h
 
@@ -346,15 +346,15 @@ section Generators
 
 variable {A : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] [IsNoetherianRing A]
   {F : Type u} [Field F] [Algebra A F] [IsFractionRing A F] [Ring.DimensionLEOne A]
-  (hA : maximalIdeal A ≠ ⊥)
+  (hA : _root_.IsLocalRing.maximalIdeal A ≠ ⊥)
 
 /-- The maximal ideal of `A` lands in `(t_𝔪)`. -/
 theorem algebraMap_mem_span_normalizationUniformizer
-    (m : MaximalSpectrum ↥(integralClosure A F)) (r : A) (hr : r ∈ maximalIdeal A) :
+    (m : MaximalSpectrum ↥(integralClosure A F)) (r : A) (hr : r ∈ _root_.IsLocalRing.maximalIdeal A) :
     algebraMap A ↥(integralClosure A F) r ∈ Ideal.span {normalizationUniformizer A F hA m} := by
   rw [span_normalizationUniformizer]
   have := liesOver_maximalIdeal A F m.asIdeal
-  have h := Ideal.LiesOver.over (p := maximalIdeal A) (P := m.asIdeal)
+  have h := Ideal.LiesOver.over (p := _root_.IsLocalRing.maximalIdeal A) (P := m.asIdeal)
   rw [h] at hr
   exact hr
 
@@ -395,7 +395,7 @@ theorem determinantAutomorphism_normalizationUniformizer
     (h : IsCoprime (normalizationUniformizer A F hA m) b)
     (hL : IsFiniteLength A (singletonQuotient _ (normalizationUniformizer A F hA m))) :
     haveI := isLocalHom_algebraMap_localization A F m.asIdeal
-    (determinantAutomorphism (singletonQuotientMulEquiv (R := A) _ b h) hL : ResidueField A) =
+    (AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := A) _ b h) hL : ResidueField A) =
       Algebra.norm (ResidueField A)
         (residue _ (algebraMap _ (Localization.AtPrime m.asIdeal) b)) := by
   rw [determinantAutomorphism_singletonQuotientMulEquiv _ b h hL
@@ -434,7 +434,7 @@ omit [IsDomain A] [Ring.DimensionLEOne A] in
 theorem normalizationSymbol_unit_left (hdim : ringKrullDim A = 1)
     (u y : nonZeroDivisors ↥(integralClosure A F)) (hu : IsUnit (u : ↥(integralClosure A F))) :
     normalizationSymbol hdim u y =
-      determinantAutomorphism (singletonQuotientMulEquiv (R := A) (y : ↥(integralClosure A F)) u
+      AlgebraicGeometry.determinantAutomorphism (singletonQuotientMulEquiv (R := A) (y : ↥(integralClosure A F)) u
         (isCoprime_comm.mp (isCoprime_of_isUnit_left hu _)))
         (finiteLength_singletonQuotient_normalization hdim y) := by
   rw [normalizationSymbol, finiteAlgebraSymbol_isFiniteLength_of_isCoprime (R := A)

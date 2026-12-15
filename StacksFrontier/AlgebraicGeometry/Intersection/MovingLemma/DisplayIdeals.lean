@@ -71,11 +71,11 @@ namespace AlgebraicGeometry
 rings induced by a closed immersion `i` at a point `z` is the stalk of the ideal sheaf of `i`,
 which is contained in the stalk of the reduced ideal sheaf of the closure of any point of the
 support of `i`. -/
-public theorem ker_stalkMap_le_localIdealAt {X Y : Scheme.{u}} (i : X ⟶ Y) [IsClosedImmersion i]
+public theorem _root_.Stacks.AlgebraicGeometry.ker_stalkMap_le_localIdealAt {X Y : Scheme.{u}} (i : X ⟶ Y) [IsClosedImmersion i]
     (z : X) {y : Y} (hy : y ∈ (i.ker.support : Set Y)) :
-    RingHom.ker (i.stalkMap z).hom ≤ TorFormula.localIdealAt y (i.base z) := by
+    RingHom.ker (i.stalkMap z).hom ≤ Stacks.AlgebraicGeometry.TorFormula.localIdealAt y (i.base z) := by
   rw [Stacks.Chow.ker_stalkMap_eq_idealStalk_ker i z]
-  exact IdealSheafData.stalk_mono
+  exact Stacks.AlgebraicGeometry.IdealSheafData.stalk_mono
     ((Stacks.Chow.le_integralComponentAt_iff_mem_support i.ker y).mpr hy) _
 
 namespace ProjectiveSpaceOfModule
@@ -92,45 +92,45 @@ the one that `C` cuts out there.
 This is the source's `C ∩ X = π^{-1}(π(Z))` in the form the local form of Stacks 0B1J consumes;
 see the implementation notes of this module for why only one of the two containments is an
 inequality, and for the lemma that looks like this one and is not. -/
-public theorem map_stalkMap_localIdealAt_projection_le (W : Submodule k V) {X : Scheme.{u}}
-    (iX : X ⟶ projectiveSpaceOfModule k V) (j : X ⟶ (projectionDomain k V W).toScheme)
-    (hj : j ≫ (projectionDomain k V W).ι = iX)
-    {Zi : Set (projectiveSpaceOfModule k ↥W)} (hZcl : IsClosed Zi)
-    {x : projectiveSpaceOfModule k V}
-    (hx : closure ({x} : Set (projectiveSpaceOfModule k V)) =
-      closure (projectionPreimage k V W Zi))
-    {ζ : X} (hζ : closure ({(j ≫ projection k V W).base ζ} :
-      Set (projectiveSpaceOfModule k ↥W)) = Zi) :
-    Ideal.map ((j ≫ projection k V W).stalkMap ζ).hom
-        (TorFormula.localIdealAt ((j ≫ projection k V W).base ζ)
-          ((j ≫ projection k V W).base ζ)) ≤
-      Ideal.map (iX.stalkMap ζ).hom (TorFormula.localIdealAt x (iX.base ζ)) := by
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.map_stalkMap_localIdealAt_projection_le (W : Submodule k V) {X : Scheme.{u}}
+    (iX : X ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V) (j : X ⟶ (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).toScheme)
+    (hj : j ≫ (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).ι = iX)
+    {Zi : Set (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k ↥W)} (hZcl : IsClosed Zi)
+    {x : Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V}
+    (hx : closure ({x} : Set (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k V)) =
+      closure (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionPreimage k V W Zi))
+    {ζ : X} (hζ : closure ({(j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base ζ} :
+      Set (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k ↥W)) = Zi) :
+    Ideal.map ((j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).stalkMap ζ).hom
+        (Stacks.AlgebraicGeometry.TorFormula.localIdealAt ((j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base ζ)
+          ((j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base ζ)) ≤
+      Ideal.map (iX.stalkMap ζ).hom (Stacks.AlgebraicGeometry.TorFormula.localIdealAt x (iX.base ζ)) := by
   classical
   -- the reduced ideal sheaf of the cone, read inside the domain of definition of `r_W`
-  set I : (projectionDomain k V W).toScheme.IdealSheafData :=
+  set I : (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).toScheme.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal
-      ⟨(projection k V W).base ⁻¹' Zi, hZcl.preimage (projection k V W).continuous⟩ with hIdef
-  have : IsReduced I.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  have hIsupp : (I.support : Set (projectionDomain k V W).toScheme) =
-      (projection k V W).base ⁻¹' Zi := by
+      ⟨(Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base ⁻¹' Zi, hZcl.preimage (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).continuous⟩ with hIdef
+  have : IsReduced I.subscheme := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have hIsupp : (I.support : Set (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).toScheme) =
+      (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base ⁻¹' Zi := by
     rw [hIdef, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   -- the reduced ideal sheaf of `C` is the closure ideal of `I`
   have hCeq : Stacks.Chow.integralComponentAt x =
-      Stacks.IdealSheaf.closureIdeal (projectionDomain k V W).ι I := by
+      Stacks.IdealSheaf.closureIdeal (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionDomain k V W).ι I := by
     rw [Stacks.Chow.integralComponentAt, Stacks.IdealSheaf.closureIdeal]
     refine congrArg Scheme.IdealSheafData.vanishingIdeal (Closeds.ext ?_)
-    rw [Closeds.coe_closure, Closeds.coe_closure, hIsupp, hx, projectionPreimage]
-  rw [← IdealSheafData.stalk_comap, ← IdealSheafData.stalk_comap, hCeq]
-  refine IdealSheafData.stalk_mono ?_ ζ
-  rw [← hj, comap_closureIdeal_projection_comp k V W j I,
+    rw [Closeds.coe_closure, Closeds.coe_closure, hIsupp, hx, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projectionPreimage]
+  rw [← Stacks.AlgebraicGeometry.IdealSheafData.stalk_comap, ← Stacks.AlgebraicGeometry.IdealSheafData.stalk_comap, hCeq]
+  refine Stacks.AlgebraicGeometry.IdealSheafData.stalk_mono ?_ ζ
+  rw [← hj, Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.comap_closureIdeal_projection_comp k V W j I,
     Scheme.IdealSheafData.comap_comp]
   refine Scheme.IdealSheafData.comap_mono j ?_
   refine Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp (le_of_eq (Closeds.ext ?_).symm)
   rw [Scheme.IdealSheafData.support_comap]
-  change (projection k V W).base ⁻¹'
-    ((Stacks.Chow.integralComponentAt ((j ≫ projection k V W).base ζ)).support :
-      Set (projectiveSpaceOfModule k ↥W)) = (projection k V W).base ⁻¹' Zi
+  change (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base ⁻¹'
+    ((Stacks.Chow.integralComponentAt ((j ≫ Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base ζ)).support :
+      Set (Stacks.AlgebraicGeometry.projectiveSpaceOfModule k ↥W)) = (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.projection k V W).base ⁻¹' Zi
   rw [Stacks.Chow.coe_support_integralComponentAt, hζ]
 
 end ProjectiveSpaceOfModule

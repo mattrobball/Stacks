@@ -37,15 +37,17 @@ the homomorphisms of étale local rings induced by a morphism `f : F ⟶ H`: eva
 * [Stacks Project, Tag 04HX](https://stacks.math.columbia.edu/tag/04HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The value in the field of a geometric point of a global regular function on the chart of a
@@ -54,17 +56,17 @@ field through `AlgebraicGeometry.Scheme.ΓSpecIso`. -/
 @[sga "3 I 4.3.3.1" "special case"]
 def geometricEvalApp {x : GeometricPoint B S hS F} (N : SmallEtaleNeighborhood x) :
     ((structurePresheaf B S hS F).obj (op N.chart)) →+* x.val.carrier :=
-  (Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom.comp
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map N.point).op).hom
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom.comp
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map N.point).op).hom
 
 /-- Taking global sections of the schemes underlying a composite of morphisms of the big fppf site
 over `S` gives the composite of the maps on global sections, in the opposite order. -/
 private theorem Γ_map_toScheme_comp {X Y Z : BigFppfOver B S hS} (a : X ⟶ Y) (b : Y ⟶ Z)
     (c : X ⟶ Z) (h : a ≫ b = c) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map b).op) ≫
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map a).op) =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map c).op := by
-  rw [← Scheme.Γ.map_comp, ← op_comp, ← (BigFppfOver.toScheme B S hS).map_comp, h]
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map b).op) ≫
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map a).op) =
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map c).op := by
+  rw [← AlgebraicGeometry.Scheme.Γ.map_comp, ← op_comp, ← (BigFppfOver.toScheme B S hS).map_comp, h]
 
 /-- Values at a geometric point are unchanged by restriction to a refinement of the
 neighbourhood. -/
@@ -75,7 +77,7 @@ theorem geometricEvalApp_comp {x : GeometricPoint B S hS F} {N M : SmallEtaleNei
       geometricEvalApp B S hS F N := by
   have hG := Γ_map_toScheme_comp B S hS _ _ _ k.point_comp
   ext a
-  exact congrArg (Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom
+  exact congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom
     (DFunLike.congr_fun (congrArg CommRingCat.Hom.hom hG) a)
 
 /-- The cocone on the diagram of sections over the small étale neighbourhoods of a geometric
@@ -136,14 +138,15 @@ theorem geometricEval_isEtaleLocalRingMap_germ {H : (BigFppfOver B S hS)ᵒᵖ �
         (etaleLocalRingGerm B S hS H (geometricPointMap f x) (op V) a) := by
   have h : φ (etaleLocalRingGerm B S hS H (geometricPointMap f x) (op V) a) =
       etaleLocalRingGerm B S hS F x (op U)
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a) :=
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a) :=
     (DFunLike.congr_fun (hφ U V g hover hpoint) a).symm
   have hG := Γ_map_toScheme_comp B S hS _ _ _ hpoint
   rw [h, geometricEval_etaleLocalRingGerm]
   exact (geometricEval_etaleLocalRingGerm B S hS F x U _).trans
-    (congrArg (Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom
+    (congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).hom.hom
       (DFunLike.congr_fun (congrArg CommRingCat.Hom.hom hG) a))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

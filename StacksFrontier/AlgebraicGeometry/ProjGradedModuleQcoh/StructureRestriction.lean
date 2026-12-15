@@ -32,7 +32,9 @@ and `f` is already invertible in the target.
 
 @[expose] public section
 
+namespace Stacks
 namespace ProjectiveSpectrum
+open scoped _root_.ProjectiveSpectrum
 
 open CategoryTheory Opposite
 
@@ -98,3 +100,4 @@ public theorem awayToSection_degreeZeroRingMap (f g : S)
   rw [val_mapId, val_mapId, val_degreeZeroRingMap, map_localizedRingMap]
 
 end ProjectiveSpectrum
+end Stacks

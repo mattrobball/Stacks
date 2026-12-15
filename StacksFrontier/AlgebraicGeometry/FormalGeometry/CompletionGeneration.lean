@@ -209,10 +209,10 @@ public theorem exists_epi_completionFunctor_of_isRelativelyAmple
       (p : (completionFunctor X (baseIdealSheaf A I f)).obj P ⟶ 𝓕), Epi p := by
   have hamp : Stacks.Ample.IsAmple X L :=
     (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple f L).mp hL
-  have _ : (𝓕.obj.obj (op 0)).IsCoherent := 𝓕.property.1 0
+  have _ : (Root.SheafOfModules.IsCoherent (𝓕.obj.obj (op 0))) := 𝓕.property.1 0
   obtain ⟨n₀, hn₀⟩ := Stacks.AmpleLocalGeneration.isEventuallyGloballyGenerated_of_isAmple L hamp
     (𝓕.obj.obj (op 0)) (isQuasicoherent_of_isCoherent (𝓕.obj.obj (op 0)))
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.Coherent.exists_compatible_sections_whiskerRight_tensorPowModule A I f L hL 𝓕
   obtain ⟨σ, hσ⟩ := hn₀ (max d₀ n₀) (le_max_right d₀ n₀)

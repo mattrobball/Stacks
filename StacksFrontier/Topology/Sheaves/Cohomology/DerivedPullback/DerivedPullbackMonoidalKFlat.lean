@@ -26,7 +26,7 @@ degreewise comparison of [Stacks, Tag 01CD]: at the standard model it is the com
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
-open CochainComplex.KFlatBifunctor RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.KFlatBifunctor _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped CategoryTheory.Prod
 
 universe w₁ w₂ u
@@ -247,7 +247,7 @@ theorem derivedPullbackCanonicalMonoidal_δ_eq_derivedPullbackTensorIso
       (derivedPullbackTensorIso f).hom.app (K, L) := by
   have res : ∀ M : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y),
       ∃ (P : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y) ℤ)
-        (_ : KFlat (curriedTensor (RingedSpace.KFlatDerivedPullback.Modules Y)) P),
+        (_ : KFlat (curriedTensor (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y)) P),
         Nonempty (DerivedCategory.Q.obj P ≅ M) := by
     intro M
     obtain ⟨P, π, hP, hπ⟩ :=

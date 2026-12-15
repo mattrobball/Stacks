@@ -49,15 +49,17 @@ and one-step blowups.
 * [Stacks Project, Tag 0803](https://stacks.math.columbia.edu/tag/0803)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The transport along the composite centre -/
 
@@ -137,3 +139,4 @@ theorem exists_isAdmissibleBlowup_isFlatOver_strictTransformSheaf_of_successive
 end AlgebraicGeometry
 
 end
+end Stacks

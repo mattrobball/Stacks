@@ -35,8 +35,9 @@ derived functor of the internal Hom.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open CategoryTheory.Functor
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
 open Stacks.DerivedFunctor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -114,8 +115,8 @@ public theorem derivedRestrictionSheafHom_comp_isDerivedFunctor
   let F := sheafHom.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
   have : F.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) :=
-    (F.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
-      u + 1, u + 1, u + 1, u + 1, u + 1} hK).1
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+      u + 1, u + 1, u + 1, u + 1, u + 1} F hK).1
   have hterminal : ∀ Y : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf),
       Nonempty (Σ t : CostructuredArrow DerivedCategory.Qh Y, Limits.IsTerminal t) := by
     intro Y
@@ -188,7 +189,7 @@ public noncomputable def derivedRestrictionSheafHomAdjunction
     derivedSheafHom derivedSheafHomComparison derivedRestriction derivedRestrictionComparison
   letI := h.1
   letI := h.2
-  (underivedAdjunction.mapHomotopyCategory (ComplexShape.up ℤ)).derived
+  ((CategoryTheory.Adjunction.mapHomotopyCategory underivedAdjunction (ComplexShape.up ℤ))).derived
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
     derivedRestrictionComparison derivedSheafHomComparison
@@ -233,7 +234,7 @@ public theorem derivedRestrictionSheafHomAdjunction_counit_fac
       derivedRestrictionComparison.app ((sheafHom.mapHomotopyCategory (ComplexShape.up ℤ)).obj
           ((HomotopyCategory.quotient _ _).obj M)) ≫
         DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-          ((underivedAdjunction.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app M)) := by
+          (((CategoryTheory.Adjunction.mapHomologicalComplex underivedAdjunction (ComplexShape.up ℤ))).counit.app M)) := by
   let : (SheafOfModules.restrictScalars f.toRingCatSheafHom).Additive :=
     SheafOfModules.instAdditiveRestrictScalars f.toRingCatSheafHom
   have h := derivedRestrictionSheafHom_comp_isDerivedFunctor f sheafHom underivedAdjunction
@@ -241,8 +242,9 @@ public theorem derivedRestrictionSheafHomAdjunction_counit_fac
   have := h.1
   have := h.2
   unfold derivedRestrictionSheafHomAdjunction
-  exact (underivedAdjunction.mapHomotopyCategory (ComplexShape.up ℤ)).derivedε_fac_app
+  exact ((CategoryTheory.Adjunction.mapHomotopyCategory underivedAdjunction (ComplexShape.up ℤ))).derivedε_fac_app
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) derivedRestrictionComparison
     derivedSheafHomComparison ((HomotopyCategory.quotient _ _).obj M)
 
 end AlgebraicGeometry
+end Stacks

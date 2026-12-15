@@ -124,30 +124,30 @@ universe u
 
 section Zero
 
-variable (Y : RingedSite.{u, u, u})
+variable (Y : AlgebraicGeometry.RingedSite.{u, u, u})
 
 /-- The internal Hom sheaf into a zero module is zero: a morphism into a zero object is the
 zero morphism, so the sheaf of such morphisms has only the zero section. -/
 theorem internalHomSheaf_isZero_of_isZero_target
     {A B : _root_.SheafOfModules.{u} (Tensor.ringSheaf Y.O)} (hB : IsZero B) :
-    IsZero (RingedSite.internalHomSheaf Y A B) := by
+    IsZero (AlgebraicGeometry.RingedSite.internalHomSheaf Y A B) := by
   apply (IsZero.iff_id_eq_zero _).2
   ext U s
   have hz := (_root_.SheafOfModules.overFunctor (Tensor.ringSheaf Y.O) U.unop).map_isZero hB
   exact congrArg _root_.SheafOfModules.Hom.val
     (hz.eq_of_tgt (⟨s⟩ : A.over U.unop ⟶ B.over U.unop)
-      ⟨(0 : (RingedSite.internalHomSheaf Y A B).val.obj U)⟩)
+      ⟨(0 : (AlgebraicGeometry.RingedSite.internalHomSheaf Y A B).val.obj U)⟩)
 
 /-- The internal Hom complex into a zero complex is zero: each of its terms is a product of
 internal Hom sheaves into the zero terms of the target. -/
 theorem sheafHomComplex_isZero_of_isZero_target
     (E : CochainComplex (_root_.SheafOfModules.{u} (Tensor.ringSheaf Y.O)) ℤ)
     {L : CochainComplex (_root_.SheafOfModules.{u} (Tensor.ringSheaf Y.O)) ℤ} (hL : IsZero L) :
-    IsZero (RingedSite.sheafHomComplex Y E L).obj := by
-  apply RingedSite.complex_isZero_of_terms
+    IsZero (AlgebraicGeometry.RingedSite.sheafHomComplex Y E L).obj := by
+  apply AlgebraicGeometry.RingedSite.complex_isZero_of_terms
   intro n
   apply (IsZero.iff_id_eq_zero _).2
-  refine RingedSite.homDegree_hom_ext Y n _ _ fun q => ?_
+  refine AlgebraicGeometry.RingedSite.homDegree_hom_ext Y n _ _ fun q => ?_
   exact (internalHomSheaf_isZero_of_isZero_target Y
     ((HomologicalComplex.eval _ _ (n - q)).map_isZero hL)).eq_of_tgt _ _
 
@@ -186,12 +186,12 @@ quasi-isomorphism when `E` is bounded with every term a direct summand of a fini
 theorem acyclic_sheafHomComplex_of_acyclic
     (E T : CochainComplex (StructureSheafModules Rc) ℤ)
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
-    (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
+    (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
     (hT : T.Acyclic) :
     (sheafHomComplex Rc E T).obj.Acyclic := by
   have hq : QuasiIso (0 : (0 : CochainComplex (StructureSheafModules Rc) ℤ) ⟶ T) :=
     quasiIso_zero_of_acyclic Rc hT
-  have hmap := @RingedSite.homMap_quasiIso_of_isFiniteFreeSummand (ringedSite Rc) _ _
+  have hmap := @AlgebraicGeometry.RingedSite.homMap_quasiIso_of_isFiniteFreeSummand (ringedSite Rc) _ _
     (0 : (0 : CochainComplex (StructureSheafModules Rc) ℤ) ⟶ T) hq E hE hterm
   refine (HomologicalComplex.acyclic_iff_of_quasiIso _ hmap).1 ?_
   exact acyclic_of_isZero Rc
@@ -209,12 +209,12 @@ statement by choice, so the comparison is only pinned down by that characterisat
 what `Stacks.SheafOfModules.DiagonalBetterConstruction.hom_ext` turns into an equality. -/
 theorem diagonalBetter_eq_tensorHomInterchange
     (K L M : CochainComplex (StructureSheafModules Rc) ℤ) :
-    diagonalBetter Rc K L M = RingedSite.tensorHomInterchange (ringedSite Rc) K L M := by
+    diagonalBetter Rc K L M = AlgebraicGeometry.RingedSite.tensorHomInterchange (ringedSite Rc) K L M := by
   refine DiagonalBetterConstruction.hom_ext fun U t r a c hac x y m => ?_
   obtain rfl : c = t + (a + r) := by omega
   refine Eq.trans
     ((diagonalBetterConstruction Rc).diagonal_tmul K L M U t r a (a + r) rfl x y m) ?_
-  exact (RingedSite.tensorHomInterchange_applyHomSection (ringedSite Rc) K L M U t r a (a + r)
+  exact (AlgebraicGeometry.RingedSite.tensorHomInterchange_applyHomSection (ringedSite Rc) K L M U t r a (a + r)
     (t + (a + r)) rfl (by omega) x y m).symm
 
 /-- **The Stacks 0BYR comparison `Tot(G ⊗ SheafHom(E, F)) ⟶ SheafHom(E, Tot(G ⊗ F))` is a
@@ -227,10 +227,10 @@ needed. -/
 theorem quasiIso_diagonalBetter_of_isFiniteFreeSummand
     (G F E : CochainComplex (StructureSheafModules Rc) ℤ)
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
-    (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i)) :
+    (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i)) :
     QuasiIso (diagonalBetter Rc G F E) := by
   rw [diagonalBetter_eq_tensorHomInterchange]
-  exact RingedSite.tensorHomInterchange_quasiIso_of_isFiniteFreeSummand
+  exact AlgebraicGeometry.RingedSite.tensorHomInterchange_quasiIso_of_isFiniteFreeSummand
     (ringedSite Rc) G F E hE hterm
 
 variable
@@ -260,20 +260,20 @@ about. -/
 theorem isKFlat_sheafHomComplex_of_isKFlat
     (E F : CochainComplex (StructureSheafModules Rc) ℤ)
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
-    (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
+    (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
     (hF : IsKFlat Rc F) :
     IsKFlat Rc (sheafHomComplex Rc E F).obj := by
   intro G hG
   have h1 : (tensorTotal Rc G F).Acyclic :=
     (HomologicalComplex.acyclic_iff_of_quasiIso
-      (RingedSite.tensorTotalIsoTensorComplex (ringedSite Rc) G F).hom inferInstance).2 (hF G hG)
+      (AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex (ringedSite Rc) G F).hom inferInstance).2 (hF G hG)
   have h2 : (sheafHomComplex Rc E (tensorTotal Rc G F)).obj.Acyclic :=
     acyclic_sheafHomComplex_of_acyclic Rc E _ hE hterm h1
   have h3 : (tensorTotal Rc G (sheafHomComplex Rc E F).obj).Acyclic :=
     (HomologicalComplex.acyclic_iff_of_quasiIso _
       (quasiIso_diagonalBetter_of_isFiniteFreeSummand Rc G F E hE hterm)).2 h2
   exact (HomologicalComplex.acyclic_iff_of_quasiIso
-    (RingedSite.tensorTotalIsoTensorComplex (ringedSite Rc) G
+    (AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex (ringedSite Rc) G
       (sheafHomComplex Rc E F).obj).hom inferInstance).1 h3
 
 end Stacks.SheafOfModules

@@ -95,7 +95,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasExt.{w} A]
 (`CategoryTheory.Abelian.Ext.mk₀_bijective`), so it carries `𝟙 X ≠ 0` across, and `𝟙 X ≠ 0` is
 `CategoryTheory.Limits.IsZero.iff_id_eq_zero`.  This is what makes the functoriality laws below
 equations between non-zero classes rather than between zeros. -/
-theorem mk₀_id_ne_zero {X : A} (hX : ¬ IsZero X) : Ext.mk₀ (𝟙 X) ≠ (0 : Ext.{w} X X 0) := by
+theorem _root_.Stacks.ModuleSheafCohomology.mk₀_id_ne_zero {X : A} (hX : ¬ IsZero X) : Ext.mk₀ (𝟙 X) ≠ (0 : Ext.{w} X X 0) := by
   intro h
   refine hX ((IsZero.iff_id_eq_zero X).2 ((Ext.mk₀_bijective X X).1 ?_))
   rw [h, Ext.mk₀_zero]
@@ -112,18 +112,18 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasExt.{w} A] [EnoughInjecti
 
 /-- `ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X` is a universal δ-functor: `Ext` out of `X`
 against an injective object vanishes in positive degree. -/
-theorem extDeltaFunctor_id_isUniversal (X : A) :
-    (extDeltaFunctor (𝟭 A) X).IsUniversal :=
-  extDeltaFunctor_isUniversal (𝟭 A) X fun _ _ _ e => Ext.eq_zero_of_injective e
+theorem _root_.Stacks.ModuleSheafCohomology.extDeltaFunctor_id_isUniversal (X : A) :
+    (Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X).IsUniversal :=
+  Stacks.ModuleSheafCohomology.extDeltaFunctor_isUniversal (𝟭 A) X fun _ _ _ e => Ext.eq_zero_of_injective e
 
 /-- Two morphisms of δ-functors out of `extDeltaFunctor (𝟭 A) X` agree once they agree on the
 degree-zero classes `Ext.mk₀ f`. -/
-private theorem extDeltaFunctor_id_hom_ext {X : A} {D : DeltaFunctor A Ab.{w}}
-    {z z' : extDeltaFunctor (𝟭 A) X ⟶ D}
+private theorem _root_.Stacks.ModuleSheafCohomology.extDeltaFunctor_id_hom_ext {X : A} {D : Stacks.CategoryTheory.DeltaFunctor A Ab.{w}}
+    {z z' : Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X ⟶ D}
     (h : ∀ {G : A} (f : X ⟶ G), AddCommGrpCat.Hom.hom ((z.app 0).app G) (Ext.mk₀ f) =
       AddCommGrpCat.Hom.hom ((z'.app 0).app G) (Ext.mk₀ f)) : z = z' := by
-  have := extDeltaFunctor_id_isUniversal (A := A) X
-  refine DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
+  have := Stacks.ModuleSheafCohomology.extDeltaFunctor_id_isUniversal (A := A) X
+  refine Stacks.CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
   ext G (e : Ext X G 0)
   obtain ⟨f, rfl⟩ := (Ext.mk₀_bijective X G).2 e
   exact h f
@@ -134,12 +134,12 @@ identity of morphisms of δ-functors out of `extDeltaFunctor (𝟭 A) X`.
 Both sides are morphisms out of a universal δ-functor, so they agree as soon as they agree in
 degree zero, where every class is an `Ext.mk₀` and the claim is
 `(Ψ ⋙ Ψ').map f = Ψ'.map (Ψ.map f)`. -/
-theorem extMapExactHom_comp (Ψ : A ⥤ A') [Ψ.Additive] [PreservesFiniteLimits Ψ]
+theorem _root_.Stacks.ModuleSheafCohomology.extMapExactHom_comp (Ψ : A ⥤ A') [Ψ.Additive] [PreservesFiniteLimits Ψ]
     [PreservesFiniteColimits Ψ] (Ψ' : A' ⥤ A'') [Ψ'.Additive] [PreservesFiniteLimits Ψ']
     [PreservesFiniteColimits Ψ'] (X : A) :
-    extMapExactHom (𝟭 A) (Ψ ⋙ Ψ') X =
-      extMapExactHom (𝟭 A) Ψ X ≫ extMapExactHom Ψ Ψ' (Ψ.obj X) := by
-  refine extDeltaFunctor_id_hom_ext fun f => ?_
+    Stacks.ModuleSheafCohomology.extMapExactHom (𝟭 A) (Ψ ⋙ Ψ') X =
+      Stacks.ModuleSheafCohomology.extMapExactHom (𝟭 A) Ψ X ≫ Stacks.ModuleSheafCohomology.extMapExactHom Ψ Ψ' (Ψ.obj X) := by
+  refine Stacks.ModuleSheafCohomology.extDeltaFunctor_id_hom_ext fun f => ?_
   change Ext.mapExactFunctor (Ψ ⋙ Ψ') (Ext.mk₀ f) =
     Ext.mapExactFunctor Ψ' (Ext.mapExactFunctor Ψ (Ext.mk₀ f))
   rw [Ext.mapExactFunctor_mk₀, Ext.mapExactFunctor_mk₀, Ext.mapExactFunctor_mk₀]
@@ -147,9 +147,9 @@ theorem extMapExactHom_comp (Ψ : A ⥤ A') [Ψ.Additive] [PreservesFiniteLimits
 
 /-- **Acting by the identity functor on `Ext`-classes is the identity**, as an identity of
 morphisms of δ-functors.  The same argument as `extMapExactHom_comp`. -/
-theorem extMapExactHom_id (X : A) :
-    extMapExactHom (𝟭 A) (𝟭 A) X = 𝟙 (extDeltaFunctor (𝟭 A) X) := by
-  refine extDeltaFunctor_id_hom_ext fun f => ?_
+theorem _root_.Stacks.ModuleSheafCohomology.extMapExactHom_id (X : A) :
+    Stacks.ModuleSheafCohomology.extMapExactHom (𝟭 A) (𝟭 A) X = 𝟙 (Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X) := by
+  refine Stacks.ModuleSheafCohomology.extDeltaFunctor_id_hom_ext fun f => ?_
   change Ext.mapExactFunctor (𝟭 A) (Ext.mk₀ f) = Ext.mk₀ f
   rw [Ext.mapExactFunctor_mk₀]
   rfl
@@ -160,19 +160,19 @@ degree and an arbitrary class.  This is the law Mathlib does not have: its
 `Ext`-classes, not with composition of the functors.
 
 It is the degree-`n` component of `extMapExactHom_comp`, read at the object `Y`. -/
-theorem mapExactFunctor_comp_exactFunctor (Ψ : A ⥤ A') [Ψ.Additive] [PreservesFiniteLimits Ψ]
+theorem _root_.Stacks.ModuleSheafCohomology.mapExactFunctor_comp_exactFunctor (Ψ : A ⥤ A') [Ψ.Additive] [PreservesFiniteLimits Ψ]
     [PreservesFiniteColimits Ψ] (Ψ' : A' ⥤ A'') [Ψ'.Additive] [PreservesFiniteLimits Ψ']
     [PreservesFiniteColimits Ψ'] {X Y : A} {n : ℕ} (e : Ext.{w} X Y n) :
     e.mapExactFunctor (Ψ ⋙ Ψ') = (e.mapExactFunctor Ψ).mapExactFunctor Ψ' :=
-  congrArg (fun z : extDeltaFunctor (𝟭 A) X ⟶ extDeltaFunctor (Ψ ⋙ Ψ') ((Ψ ⋙ Ψ').obj X) =>
-    AddCommGrpCat.Hom.hom ((z.app n).app Y) e) (extMapExactHom_comp Ψ Ψ' X)
+  congrArg (fun z : Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X ⟶ Stacks.ModuleSheafCohomology.extDeltaFunctor (Ψ ⋙ Ψ') ((Ψ ⋙ Ψ').obj X) =>
+    AddCommGrpCat.Hom.hom ((z.app n).app Y) e) (Stacks.ModuleSheafCohomology.extMapExactHom_comp Ψ Ψ' X)
 
 /-- **Acting by the identity functor on an `Ext`-class is the identity**, pointwise.  The
 degree-`n` component of `extMapExactHom_id`, read at the object `Y`. -/
-theorem mapExactFunctor_id {X Y : A} {n : ℕ} (e : Ext.{w} X Y n) :
+theorem _root_.Stacks.ModuleSheafCohomology.mapExactFunctor_id {X Y : A} {n : ℕ} (e : Ext.{w} X Y n) :
     e.mapExactFunctor (𝟭 A) = e :=
-  congrArg (fun z : extDeltaFunctor (𝟭 A) X ⟶ extDeltaFunctor (𝟭 A) ((𝟭 A).obj X) =>
-    AddCommGrpCat.Hom.hom ((z.app n).app Y) e) (extMapExactHom_id (A := A) X)
+  congrArg (fun z : Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) X ⟶ Stacks.ModuleSheafCohomology.extDeltaFunctor (𝟭 A) ((𝟭 A).obj X) =>
+    AddCommGrpCat.Hom.hom ((z.app n).app Y) e) (Stacks.ModuleSheafCohomology.extMapExactHom_id (A := A) X)
 
 /-! #### Non-degeneracy
 
@@ -187,17 +187,17 @@ instance of `mapExactFunctor_id` is non-zero for the same reason.
 This is the positive test, not an argument: the hypothesis `¬ IsZero (Ψ'.obj (Ψ.obj X))` is
 satisfied in every application, since the exact functors of [Stacks, Tag 0A37] are inverse images
 of abelian sheaves, which carry a non-zero sheaf to a non-zero sheaf. -/
-theorem mapExactFunctor_comp_exactFunctor_ne_zero (Ψ : A ⥤ A') [Ψ.Additive]
+theorem _root_.Stacks.ModuleSheafCohomology.mapExactFunctor_comp_exactFunctor_ne_zero (Ψ : A ⥤ A') [Ψ.Additive]
     [PreservesFiniteLimits Ψ] [PreservesFiniteColimits Ψ] (Ψ' : A' ⥤ A'') [Ψ'.Additive]
     [PreservesFiniteLimits Ψ'] [PreservesFiniteColimits Ψ'] {X : A}
     (h : ¬ IsZero (Ψ'.obj (Ψ.obj X))) :
     (Ext.mk₀ (𝟙 X)).mapExactFunctor (Ψ ⋙ Ψ') ≠ 0 ∧
       (Ext.mk₀ (𝟙 X)).mapExactFunctor (Ψ ⋙ Ψ') =
         ((Ext.mk₀ (𝟙 X)).mapExactFunctor Ψ).mapExactFunctor Ψ' := by
-  refine ⟨?_, mapExactFunctor_comp_exactFunctor Ψ Ψ' _⟩
+  refine ⟨?_, Stacks.ModuleSheafCohomology.mapExactFunctor_comp_exactFunctor Ψ Ψ' _⟩
   have hid : (Ψ ⋙ Ψ').map (𝟙 X) = 𝟙 ((Ψ ⋙ Ψ').obj X) := (Ψ ⋙ Ψ').map_id X
   rw [Ext.mapExactFunctor_mk₀, hid]
-  exact mk₀_id_ne_zero (A := A'') h
+  exact Stacks.ModuleSheafCohomology.mk₀_id_ne_zero (A := A'') h
 
 end MapExactFunctorial
 
@@ -224,20 +224,20 @@ are explicit `Ext`-composites.  Acting with `Ψ'` on the composite
 `…_mk₀`, and `…mapExactFunctor Ψ` into `…mapExactFunctor (Ψ ⋙ Ψ')` by
 `mapExactFunctor_comp_exactFunctor`; the two `Ext.mk₀`s then merge by
 `CategoryTheory.Abelian.Ext.mk₀_comp_mk₀_assoc`. -/
-theorem extPullbackHom_comp (Ψ : A ⥤ A') [Ψ.Additive] [PreservesFiniteLimits Ψ]
+theorem _root_.Stacks.ModuleSheafCohomology.extPullbackHom_comp (Ψ : A ⥤ A') [Ψ.Additive] [PreservesFiniteLimits Ψ]
     [PreservesFiniteColimits Ψ] (Ψ' : A' ⥤ A'') [Ψ'.Additive] [PreservesFiniteLimits Ψ']
     [PreservesFiniteColimits Ψ'] (X : A) {X' : A'} (ρ : X' ⟶ Ψ.obj X) {X'' : A''}
     (ρ' : X'' ⟶ Ψ'.obj X') :
-    extPullbackHom (Ψ ⋙ Ψ') X (ρ' ≫ Ψ'.map ρ) =
-      extPullbackHom Ψ X ρ ≫ extMapExactHom Ψ Ψ' X' ≫
-        extDeltaFunctorPrecomp (Ψ ⋙ Ψ') ρ' := by
-  refine DeltaFunctor.hom_ext fun n => ?_
+    Stacks.ModuleSheafCohomology.extPullbackHom (Ψ ⋙ Ψ') X (ρ' ≫ Ψ'.map ρ) =
+      Stacks.ModuleSheafCohomology.extPullbackHom Ψ X ρ ≫ Stacks.ModuleSheafCohomology.extMapExactHom Ψ Ψ' X' ≫
+        Stacks.ModuleSheafCohomology.extDeltaFunctorPrecomp (Ψ ⋙ Ψ') ρ' := by
+  refine Stacks.CategoryTheory.DeltaFunctor.hom_ext fun n => ?_
   ext G (e : Ext X G n)
   change (Ext.mk₀ (ρ' ≫ Ψ'.map ρ)).comp (e.mapExactFunctor (Ψ ⋙ Ψ')) (zero_add n) =
     (Ext.mk₀ ρ').comp
       (((Ext.mk₀ ρ).comp (e.mapExactFunctor Ψ) (zero_add n)).mapExactFunctor Ψ') (zero_add n)
   rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀, Ext.mk₀_comp_mk₀_assoc,
-    mapExactFunctor_comp_exactFunctor]
+    Stacks.ModuleSheafCohomology.mapExactFunctor_comp_exactFunctor]
 
 end ExtPullbackComp
 

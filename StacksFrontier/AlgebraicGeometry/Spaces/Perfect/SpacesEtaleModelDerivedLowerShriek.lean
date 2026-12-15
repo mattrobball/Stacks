@@ -39,6 +39,7 @@ along the stages of a limit in the proof of Stacks 09RI.
   base change for derived extension by zero along a cartesian square.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 attribute [local instance]
@@ -50,9 +51,10 @@ attribute [local instance] AlgebraicGeometry.Space.spacesEtaleModelLowerShriek_a
 
 universe u
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi
@@ -61,7 +63,7 @@ attribute [local instance high] HasDerivedCategory.standard
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Adjunction
 
@@ -83,7 +85,7 @@ def spacesEtaleModelDerivedLowerShriekAdjunction :
     spacesEtaleModelDerivedLowerShriek B S hS j hj ⊣
       derivedPullback (spacesEtaleModelHom B S hS j) :=
   haveI := preservesFiniteLimits_spacesEtaleModelHom_pullbackTopos B S hS j hj
-  (Adjunction.mapDerivedCategory (spacesEtaleModelLowerShriekAdjunction B S hS j hj)).ofNatIsoRight
+  (CategoryTheory.Adjunction.mapDerivedCategory (spacesEtaleModelLowerShriekAdjunction B S hS j hj)).ofNatIsoRight
     (spacesEtaleModelDerivedPullbackIsoOfEtale B S hS j hj).symm
 
 end Adjunction
@@ -101,7 +103,7 @@ theorem isIso_mateEquiv_symm_spacesEtaleModelDerivedLowerShriekAdjunction
     IsIso ((mateEquiv (spacesEtaleModelDerivedLowerShriekAdjunction B S hS j hj)
       (spacesEtaleModelDerivedLowerShriekAdjunction B S hS j' hj')).symm
         (spacesEtaleModelDerivedPullbackSquare B S hS g h j j' comm)) :=
-  (Adjunction.isIso_mateEquiv_symm_iff_isIso_mateEquiv _ _ _
+  (CategoryTheory.Adjunction.isIso_mateEquiv_symm_iff_isIso_mateEquiv _ _ _
     (derivedAdjunction (spacesEtaleModelHom B S hS h)
       (isMorphismOfSites_spacesEtaleModelHom B S hS h))
     (derivedAdjunction (spacesEtaleModelHom B S hS g)
@@ -112,3 +114,4 @@ theorem isIso_mateEquiv_symm_spacesEtaleModelDerivedLowerShriekAdjunction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,9 +47,10 @@ of degreewise extension of scalars.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ModuleGlueing StacksDraft.PseudoCoherence
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ModuleGlueing StacksDraft.PseudoCoherence
   StacksDraft.DerivedExtensionScalarsModelComp
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe w₁ w₂ w₃ w₄ u
 
@@ -325,8 +326,8 @@ private theorem homEquiv_symm_comp_Q_map_comp {R T : Type u} [CommRing R] [CommR
     ((CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
       f F α).homEquiv _ _).symm
         (e ≫ DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).homEquiv _ _ ψ.hom) ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+              (ComplexShape.up ℤ))).homEquiv _ _ ψ.hom) ≫
           (ModuleCat.restrictScalars.{u} f).mapDerivedCategoryFactors.inv.app X ≫
             (ModuleCat.restrictScalars.{u} f).mapDerivedCategory.map m) =
       F.map e ≫ (α.app K ≫ DerivedCategory.Q.map ψ.hom) ≫ m := by
@@ -335,7 +336,7 @@ private theorem homEquiv_symm_comp_Q_map_comp {R T : Type u} [CommRing R] [CommR
   exact congrArg (fun t ↦ F.map e ≫ t ≫ m)
     (derivedExtensionScalarsAdjunction_homEquiv_symm_Q_map f F α K X ψ)
 
-open CochainComplex.DerivedExtensionScalars (derivedExtensionScalarsAdjunction) in
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (derivedExtensionScalarsAdjunction) in
 /-- Let `B' = B ×_A A'` be a fibre product of rings in which `A' → A` is surjective with kernel `I`
 and `(A', I)` is a henselian pair. Let `M ∈ D(B)` and `K' ∈ D(A')` be pseudo-coherent and
 `α : M ⊗ᴸ_B A ≅ K' ⊗ᴸ_{A'} A`, and let `M' → M ⊕ K' → (K' ⊗ᴸ_{A'} A) → M'[1]` be a distinguished
@@ -493,7 +494,7 @@ theorem isIso_and_compatible_of_distinguished_glueingMap (hI : HenselianPair A' 
   simp only [Functor.map_comp, Category.assoc]
   rw [hrel, reassoc_of% nat₁, reassoc_of% hX, reassoc_of% nat₂]
 
-open CochainComplex.DerivedExtensionScalars (derivedExtensionScalarsAdjunction) in
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (derivedExtensionScalarsAdjunction) in
 /-- Let `B' = B ×_A A'` be a fibre product of rings in which `A' → A` is surjective with kernel `I`
 and `(A', I)` is a henselian pair. Let `M ∈ D(B)` and `K' ∈ D(A')` be pseudo-coherent and
 `α : M ⊗ᴸ_B A ≅ K' ⊗ᴸ_{A'} A`. Then the triple `(M, K', α)` is in the essential image of derived
@@ -534,7 +535,7 @@ theorem exists_derivedExtension_iso_of_isPseudoCoherent_of_le_nilradical
 
 section Transport
 
-open CochainComplex.DerivedExtensionScalars (derivedExtensionScalarsAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (derivedExtensionScalarsAdjunction
   totalDerivedExtensionScalars)
 
 /-- If the right adjoint of `adj` is isomorphic to that of `adj₀`, then transposing along `adj` is
@@ -651,3 +652,4 @@ theorem isIso_homEquiv_symm_of_distinguished_glueingMap (hI : HenselianPair A' I
 end Transport
 
 end MilnorPatching
+end Stacks

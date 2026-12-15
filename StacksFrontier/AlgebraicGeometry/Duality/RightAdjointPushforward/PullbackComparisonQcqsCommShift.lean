@@ -54,8 +54,8 @@ field of the derived tensor product by
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -94,7 +94,7 @@ theorem commShift_derivedPullbackTensoratorLeft (M : DerivedCategory Y.Modules) 
         f.toLRSHom.toShHom M) ℤ := by
   have h := Stacks.Cohomology.DerivedPullbackTensor.commShift_derivedPullbackCanonicalMonoidalδLeft
     f.toLRSHom.toShHom M
-  exact NatTrans.commShift_of_eq_data (by rw [commShiftDerivedTensorFlipObj_eq]; rfl)
+  exact CategoryTheory.NatTrans.commShift_of_eq_data (by rw [commShiftDerivedTensorFlipObj_eq]; rfl)
     (by rw [commShiftDerivedTensorFlipObj_eq]; rfl) _ h
 
 /-- **The tensorator of `Lf^*` on `D_QCoh` commutes with the shift in its first variable**, for
@@ -111,7 +111,7 @@ theorem commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback
     letI := commShift_quasiCoherentDerivedPullback f
       (isQuasicoherent_homology_derivedPullback' f) hpush
     NatTrans.CommShift
-      (MonoidalProjectionFormula.oplaxNatTransLeft (quasiCoherentDerivedPullback' f) M) ℤ :=
+      (CategoryTheory.MonoidalProjectionFormula.oplaxNatTransLeft (quasiCoherentDerivedPullback' f) M) ℤ :=
   commShift_oplaxNatTransLeft_quasiCoherentDerivedPullback_of f hpush M
     (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidalδLeft
       f.toLRSHom.toShHom M.obj)

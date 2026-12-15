@@ -191,16 +191,16 @@ theorem range_complementClosedImmersion {U X : Scheme.{u}} (j : U ⟶ X) [IsOpen
 private theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_complement
     (h095T : ∀ ⦃S T : Scheme.{u}⦄ (p : S ⟶ T) [IsProper p],
       CohomologyCommutesWithBaseChange.{u, u + 1} p)
-    {n : ℕ} (hn0 : 0 < n) (hM : ∀ m : M, n • m = 0) {Z X V : Scheme.{u}} [IsNoetherian V]
+    {n : ℕ} (hn0 : 0 < n) (hM : ∀ m : M, n • m = 0) {Z X V : Scheme.{u}} [AlgebraicGeometry.IsNoetherian V]
     (iZ : Z ⟶ X) (p : X ⟶ V) [IsSeparated (iZ ≫ p)] [QuasiCompact (iZ ≫ p)]
     [LocallyQuasiFinite (iZ ≫ p)] [LocallyOfFiniteType (iZ ≫ p)]
-    (J : CompactificationOf (Over.mk (iZ ≫ p))) :
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk (iZ ≫ p))) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, u + 1} (iZ ≫ p) J Λ).obj
       ((etaleModuleDerivedInverseImageGeneral.{u, u + 1} Λ iZ).obj
         (constantEtaleComplex Λ M X))) := by
   have : LocallyOfFinitePresentation (iZ ≫ p) :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
-  have := Functor.isGE_obj_mapDerivedCategory (etaleModuleInverseImage.{u, u + 1} Λ iZ)
+  have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleModuleInverseImage.{u, u + 1} Λ iZ)
     (constantEtaleComplex Λ M X) 0 inferInstance
   exact isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_locallyQuasiFinite Λ h095T
     (iZ ≫ p) _ _ 0
@@ -239,14 +239,14 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_restrictOpen_ofI
     {n : ℕ} (hn0 : 0 < n) (hM : ∀ m : M, n • m = 0)
     {Ybar T V U : Scheme.{u}} (qbar : Ybar ⟶ T) (t : T ⟶ V) [IsProper qbar] [Smooth qbar]
     [GeometricallyConnected qbar] (hqd : ∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1)
-    [IsFinite t] [Etale t] [IsNoetherian V] (jU : U ⟶ Ybar) [IsOpenImmersion jU]
+    [IsFinite t] [Etale t] [AlgebraicGeometry.IsNoetherian V] (jU : U ⟶ Ybar) [IsOpenImmersion jU]
     (hjU : ∀ s : T, ∃ y : U, qbar (jU y) = s) :
     IsConstructibleEtaleComplex Λ
       ((derivedLowerShriekUnbounded.{u, u + 1} (jU ≫ qbar ≫ t)
-        ((CompactificationOf.ofIsProper (qbar ≫ t)).restrictOpen jU) Λ).obj
+        ((AlgebraicGeometry.CompactificationOf.ofIsProper (qbar ≫ t)).restrictOpen jU) Λ).obj
         (constantEtaleComplex Λ M U)) := by
   classical
-  let Jbar := CompactificationOf.ofIsProper (qbar ≫ t)
+  let Jbar := AlgebraicGeometry.CompactificationOf.ofIsProper (qbar ≫ t)
   let iZ := complementClosedImmersion jU
   have hij : Set.range jU.base = (Set.range iZ.base)ᶜ := by
     rw [range_complementClosedImmersion, compl_compl]
@@ -275,21 +275,21 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_restrictOpen_ofI
     refine (IsConstructibleEtaleModule Λ).prop_of_iso
       ((DerivedCategory.homologyFunctor _ q).mapIso
         ((etaleModuleDerivedDirectImageUnboundedIsoOfIsIntegralHom.{u, u + 1} Λ t).app _) ≪≫
-        ((etaleModuleDirectImage.{u, u + 1} Λ t).mapDerivedCategoryHomologyIso q).app _).symm ?_
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleDirectImage.{u, u + 1} Λ t) q)).app _).symm ?_
     exact isConstructibleEtaleModule_etaleModuleDirectImage_of_finite_of_etale Λ t _
       (isConstructibleEtaleModule_homology_derivedDirectImage_constant h0GKV qbar
         (fun s ↦ hqd s) Λ M n hn0 hM q)
   · -- the closed complement is quasi-finite over `V`
     have hdense : ∀ s, Dense ((qbar.fiberι s) ⁻¹' (jU.opensRange : Set Ybar)) := by
       intro s
-      rw [dense_preimage_fiberι_iff]
+      rw [AlgebraicGeometry.dense_preimage_fiberι_iff]
       have :=
-        isIrreducible_iff_irreducibleSpace.1 (isIrreducible_preimage_singleton_of_smooth qbar s)
+        isIrreducible_iff_irreducibleSpace.1 (AlgebraicGeometry.isIrreducible_preimage_singleton_of_smooth qbar s)
       obtain ⟨y, hy⟩ := hjU s
       exact IsOpen.dense (jU.opensRange.isOpen.preimage continuous_subtypeVal)
         ⟨⟨jU y, hy⟩, ⟨y, rfl⟩⟩
     have : LocallyQuasiFinite (iZ ≫ qbar) :=
-      locallyQuasiFinite_comp_of_dense_fiber qbar hqd jU.opensRange hdense iZ (by
+      AlgebraicGeometry.locallyQuasiFinite_comp_of_dense_fiber qbar hqd jU.opensRange hdense iZ (by
         rw [range_complementClosedImmersion]
         exact subset_rfl)
     have : LocallyQuasiFinite (iZ ≫ qbar ≫ t) := by
@@ -331,8 +331,8 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_curveDiagram
                   (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))))))
     {n : ℕ} (hn0 : 0 < n) (hM : ∀ m : M, n • m = 0)
     {XV V T Ybar Y : Scheme.{u}} (pV : XV ⟶ V) [IsSeparated pV] [QuasiCompact pV]
-    [LocallyOfFiniteType pV] [IsNoetherian V] (hpd : ∀ s, topologicalKrullDim (pV.fiber s) ≤ 1)
-    (JV : CompactificationOf (Over.mk pV)) (t : T ⟶ V) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar)
+    [LocallyOfFiniteType pV] [AlgebraicGeometry.IsNoetherian V] (hpd : ∀ s, topologicalKrullDim (pV.fiber s) ≤ 1)
+    (JV : AlgebraicGeometry.CompactificationOf (Over.mk pV)) (t : T ⟶ V) (qbar : Ybar ⟶ T) (jY : Y ⟶ Ybar)
     (ν : Y ⟶ XV) (W : XV.Opens) (hcomm : ν ≫ pV = jY ≫ qbar ≫ t) [IsFinite t] [Etale t]
     [Smooth qbar] [IsProper qbar] [GeometricallyConnected qbar]
     (hqd : ∀ s, topologicalKrullDim (qbar.fiber s) ≤ 1) [IsOpenImmersion jY] [IsFinite ν]
@@ -341,15 +341,15 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_curveDiagram
     IsConstructibleEtaleComplex Λ
       ((derivedLowerShriekUnbounded.{u, u + 1} pV JV Λ).obj (constantEtaleComplex Λ M XV)) := by
   classical
-  have : IsNoetherian XV := isNoetherian_of_locallyOfFiniteType pV
+  have : AlgebraicGeometry.IsNoetherian XV := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType pV
   -- density of `W` in the fibres
   have hO : IsOpen (ν ⁻¹' (W : Set XV)) := W.isOpen.preimage ν.continuous
   have hdense₁ : ∀ s : T, Dense (((jY ≫ qbar).fiberι s) ⁻¹' (ν ⁻¹' (W : Set XV))) :=
-    dense_preimage_fiberι_of_smooth qbar jY hO fun s ↦ by
+    AlgebraicGeometry.dense_preimage_fiberι_of_smooth qbar jY hO fun s ↦ by
       obtain ⟨y, hy, hys⟩ := hWs s
       exact ⟨y, hy, hys⟩
   have hdense : ∀ s : V, Dense ((pV.fiberι s) ⁻¹' (W : Set XV)) :=
-    dense_preimage_fiberι_of_surjective pV t (jY ≫ qbar) ν (by rw [hcomm, Category.assoc]) _
+    AlgebraicGeometry.dense_preimage_fiberι_of_surjective pV t (jY ≫ qbar) ν (by rw [hcomm, Category.assoc]) _
       hdense₁
   -- the triangle of `W ⊆ X_V` and its complement
   let iZ := complementClosedImmersion W.ι
@@ -368,8 +368,8 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_curveDiagram
     let jU := (ν ⁻¹ᵁ W).ι ≫ jY
     have hg : τ ≫ W.ι ≫ pV = jU ≫ qbar ≫ t := by
       simp only [τ, jU, morphismRestrict_ι_assoc, Category.assoc, hcomm]
-    let J₂ := CompactificationOf.ofEq hg
-      ((CompactificationOf.ofIsProper (qbar ≫ t)).restrictOpen jU)
+    let J₂ := AlgebraicGeometry.CompactificationOf.ofEq hg
+      ((AlgebraicGeometry.CompactificationOf.ofIsProper (qbar ≫ t)).restrictOpen jU)
     have h₂ : IsConstructibleEtaleComplex Λ
         ((derivedLowerShriekUnbounded.{u, u + 1} (τ ≫ W.ι ≫ pV) J₂ Λ).obj
           (constantEtaleComplex Λ M (ν ⁻¹ᵁ W))) :=
@@ -397,7 +397,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_curveDiagram
         (torsionCohomologyProperty_constantEtaleComplex Λ M hn0 hM _)) h₂
   · -- the closed complement is quasi-finite over `V`
     have : LocallyQuasiFinite (iZ ≫ pV) :=
-      locallyQuasiFinite_comp_of_dense_fiber pV hpd W hdense iZ (by
+      AlgebraicGeometry.locallyQuasiFinite_comp_of_dense_fiber pV hpd W hdense iZ (by
         rw [range_complementClosedImmersion, Scheme.Opens.range_ι])
     exact isConstructibleEtaleComplex_derivedLowerShriekUnbounded_complement Λ M h095T hn0 hM iZ
       pV _
@@ -410,7 +410,7 @@ def constantEtaleComplexDerivedLowerShriekBaseChangeIso
       CohomologyCommutesWithBaseChange.{u, u + 1} p)
     {n : ℕ} (hn0 : 0 < n) (hM : ∀ m : M, n • m = 0)
     {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-    (sq : IsPullback g' f' f g) (J : CompactificationOf (Over.mk f)) :
+    (sq : IsPullback g' f' f g) (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     (etaleModuleDerivedInverseImageGeneral.{u, u + 1} Λ g).obj
         ((derivedLowerShriekUnbounded.{u, u + 1} f J Λ).obj (constantEtaleComplex Λ M X)) ≅
       (derivedLowerShriekUnbounded.{u, u + 1} f' (J.baseChange sq) Λ).obj
@@ -450,26 +450,26 @@ theorem exists_mem_isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_me
                 ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ))).obj
                   (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))))))
     {n : ℕ} (hn0 : 0 < n) (hM : ∀ m : M, n • m = 0)
-    {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) [IsSeparated f] [QuasiCompact f]
-    [SmoothOfRelativeDimension 1 f] (J : CompactificationOf (Over.mk f)) (η : S)
+    {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [IsSeparated f] [QuasiCompact f]
+    [SmoothOfRelativeDimension 1 f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (η : S)
     (hη : η ∈ genericPoints S) :
     ∃ U : S.Opens, η ∈ U ∧ IsConstructibleEtaleComplex Λ
       ((etaleModuleDerivedInverseImageGeneral.{u, u + 1} Λ U.ι).obj
         ((derivedLowerShriekUnbounded.{u, u + 1} f J Λ).obj (constantEtaleComplex Λ M X))) := by
   classical
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have hfp : FinitePresentation f := ⟨inferInstance, inferInstance, inferInstance⟩
+  have hfp : AlgebraicGeometry.FinitePresentation f := ⟨inferInstance, inferInstance, inferInstance⟩
   have hfd : ∀ s, topologicalKrullDim (f.fiber s) ≤ 1 := fun s ↦ by
-    simpa using topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 f s
+    simpa using AlgebraicGeometry.topologicalKrullDim_fiber_le_of_smoothOfRelativeDimension 1 f s
   obtain ⟨U, hηU, V, v, hvf, hvs, hvi, XV, a, pV, hsq, T, Ybar, Y, t, qbar, jY, ν, W, hcomm, htf,
-    hte, hqs, hqp, hqc, hqd, hj, hνf, hνs, hW, hWs⟩ := exists_curveDiagram_single f hfp η hη (hfd η)
+    hte, hqs, hqp, hqc, hqd, hj, hνf, hνs, hW, hWs⟩ := AlgebraicGeometry.exists_curveDiagram_single f hfp η hη (hfd η)
   refine ⟨U, hηU, ?_⟩
   have : CompactSpace U :=
     isCompact_iff_compactSpace.1 (TopologicalSpace.NoetherianSpace.isCompact _)
-  have : IsNoetherian U := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian U := ⟨⟩
   have := hvf
   have := hvs
-  have : IsNoetherian V := isNoetherian_of_locallyOfFiniteType v
+  have : AlgebraicGeometry.IsNoetherian V := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType v
   have := htf
   have := hte
   have := hqs
@@ -487,7 +487,7 @@ theorem exists_mem_isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_me
   refine isConstructibleEtaleComplex_of_iso Λ
     (constantEtaleComplexDerivedLowerShriekBaseChangeIso Λ M h095T hn0 hM hsq J).symm ?_
   exact isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_curveDiagram Λ M h095T h0GKV
-    hn0 hM pV (forall_topologicalKrullDim_fiber_le_of_isPullback hsq hfd) _ t qbar jY ν W hcomm
+    hn0 hM pV (AlgebraicGeometry.forall_topologicalKrullDim_fiber_le_of_isPullback hsq hfd) _ t qbar jY ν W hcomm
     hqd hW hWs
 
 /-- **Tag 0GKX for a module killed by an integer**, granted Tags 095T and 0GKV. Let `S` be a
@@ -516,17 +516,17 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_constantSheaf_of
                 ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ))).obj
                   (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))))))
     {n : ℕ} (hn0 : 0 < n) (hM : ∀ m : M, n • m = 0)
-    {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) [IsSeparated f] [QuasiCompact f]
-    [SmoothOfRelativeDimension 1 f] (j : CompactificationOf (Over.mk f)) :
+    {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [IsSeparated f] [QuasiCompact f]
+    [SmoothOfRelativeDimension 1 f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, u + 1} f j Λ).obj
       ((DerivedCategory.singleFunctor (EtaleModules.{u, u + 1} Λ X) 0).obj
         ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M))) := by
   classical
   refine isConstructibleEtaleComplex_of_forall_exists_opens Λ _ fun T i _ hT ↦ ?_
-  have : IsNoetherian T := isNoetherian_of_isClosedImmersion i
+  have : AlgebraicGeometry.IsNoetherian T := AlgebraicGeometry.isNoetherian_of_isClosedImmersion i
   obtain ⟨x⟩ := hT
   obtain ⟨η, hη⟩ := genericPoints.ofComponent
-    ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
+    ⟨_root_.irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
   have sq := IsPullback.of_hasPullback f i
   have : SmoothOfRelativeDimension 1 (pullback.snd f i) :=
     let _ := smoothOfRelativeDimension_isStableUnderBaseChange 1
@@ -574,8 +574,8 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_constantSheaf
                   (Stacks.EtaleCohomology.EtaleModules.{u, 0} (ZMod ℓ) X) 0).obj
                 ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ))).obj
                   (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))))))
-    {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) [IsSeparated f] [QuasiCompact f]
-    [SmoothOfRelativeDimension 1 f] (j : CompactificationOf (Over.mk f)) (hΛ : IsAddTorsion Λ) :
+    {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [IsSeparated f] [QuasiCompact f]
+    [SmoothOfRelativeDimension 1 f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (hΛ : IsAddTorsion Λ) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, u + 1} f j Λ).obj
       ((DerivedCategory.singleFunctor (EtaleModules.{u, u + 1} Λ X) 0).obj
         ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M))) := by

@@ -91,15 +91,17 @@ tag: it is infrastructure inside the instantiation of Stacks 0BGY used by Stacks
 * [Stacks Project, Tag 06QY](https://stacks.math.columbia.edu/tag/06QY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section General
 
@@ -113,8 +115,8 @@ hit by `ρ ≫ f` is the image of the point of `Spec(k)`. Then `f` carries the i
 image of `ρ ≫ f` isomorphically onto that image. -/
 theorem isIso_fromPreimage_range_of_isEtale (hV : IsAlgebraicSpace B S hS V)
     (hX : IsAlgebraicSpace B S hS X) (f : V ⟶ X) (hf : IsEtale B S hS f)
-    (hred : IsReduced ((BigFppfOver.toScheme B S hS).obj R))
-    (hnoe : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj R))
+    (hred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj R))
+    (hnoe : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj R))
     (hsub : Subsingleton (points B S hS (yoneda.obj R)))
     (hne : Nonempty (points B S hS (yoneda.obj R)))
     (ρ : yoneda.obj R ⟶ V) (hmono : Mono (ρ ≫ f))
@@ -130,45 +132,45 @@ theorem isIso_fromPreimage_range_of_isEtale (hV : IsAlgebraicSpace B S hS V)
   have hlι : l ≫ T.ι = ρ ≫ f := Subfunctor.toRange_ι (ρ ≫ f)
   have hT : IsAlgebraicSpace B S hS T.toFunctor :=
     (isAlgebraicSpace_yoneda B S hS R).of_iso (asIso l)
-  have hW : IsAlgebraicSpace B S hS (pullback T.ι f) :=
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback T.ι f) :=
     isAlgebraicSpace_pullback B S hS T.ι f hT hV hX
   have hfst : IsEtale B S hS (pullback.fst T.ι f) :=
     isEtale_pullback_fst B S hS hT hX hV T.ι f hf
-  set σ : yoneda.obj R ⟶ pullback T.ι f := pullback.lift l ρ hlι
+  set σ : yoneda.obj R ⟶ Limits.pullback T.ι f := pullback.lift l ρ hlι
   have hσfst : σ ≫ pullback.fst T.ι f = l := pullback.lift_fst _ _ _
   have hlmono : Mono l := IsIso.mono_of_iso l
   have hσmono : Mono σ := mono_of_mono_fac hσfst
-  have hWloc : ∀ (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage],
-      P ((BigFppfOver.toScheme B S hS).obj R) → HasEtaleLocalProperty B S hS (pullback T.ι f) P :=
+  have hWloc : ∀ (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage],
+      P ((BigFppfOver.toScheme B S hS).obj R) → HasEtaleLocalProperty B S hS (Limits.pullback T.ι f) P :=
     fun P _ h => hasEtaleLocalProperty_of_isEtale B S hS hW hT hfst
       (hasEtaleLocalProperty_of_representable B S hS T.toFunctor P R (asIso l).symm h)
-  have hWred := hWloc (fun Y : Scheme.{u} => IsReduced Y) hred
-  have hWnoe := hWloc (fun Y : Scheme.{u} => IsLocallyNoetherian Y) hnoe
-  have hWne : Nonempty (points B S hS (pullback T.ι f)) :=
+  have hWred := hWloc (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) hred
+  have hWnoe := hWloc (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) hnoe
+  have hWne : Nonempty (points B S hS (Limits.pullback T.ι f)) :=
     ⟨pointsMap B S hS (yoneda.obj R) σ hne.some⟩
-  have key : ∀ c : points B S hS (pullback T.ι f),
-      pointsMap B S hS (pullback T.ι f) (pullback.snd T.ι f) c =
+  have key : ∀ c : points B S hS (Limits.pullback T.ι f),
+      pointsMap B S hS (Limits.pullback T.ι f) (pullback.snd T.ι f) c =
         pointsMap B S hS (yoneda.obj R) ρ hne.some := by
     intro c
     obtain ⟨z, hz⟩ := pointsMap_surjective_of_isIso B S hS l
-      (pointsMap B S hS (pullback T.ι f) (pullback.fst T.ι f) c)
+      (pointsMap B S hS (Limits.pullback T.ι f) (pullback.fst T.ι f) c)
     refine (hfib _ z ?_).trans (congrArg _ (hsub.elim z hne.some))
     rw [← pointsMap_comp_apply, ← pullback.condition, pointsMap_comp_apply, ← hz,
       ← pointsMap_comp_apply, hlι]
-  have hWsub : Subsingleton (points B S hS (pullback T.ι f)) :=
+  have hWsub : Subsingleton (points B S hS (Limits.pullback T.ι f)) :=
     ⟨fun a b => pointsMap_injective_of_mono B S hS (pullback.snd T.ι f)
       ((key a).trans (key b).symm)⟩
   -- Stacks 06QX and 06QY
-  have hcover : HasLocallyOfFinitePresentationFlatFieldCover B S hS (pullback T.ι f) :=
+  have hcover : HasLocallyOfFinitePresentationFlatFieldCover B S hS (Limits.pullback T.ι f) :=
     (isReduced_locallyNoetherian_singleton_iff_hasFinitePresentationCover B S hS
-      (pullback T.ι f) hW).1 ⟨hWred, hWnoe, hWne, hWsub⟩
+      (Limits.pullback T.ι f) hW).1 ⟨hWred, hWnoe, hWne, hWsub⟩
   have hσiso : IsIso σ := by
     rcases isEmpty_points_or_isIso_of_mono_of_hasFinitePresentationCover B S hS
       (isAlgebraicSpace_yoneda B S hS R) hW σ hcover with hempty | hiso
     · exact (hempty.false hne.some).elim
     · exact hiso
   have hfstiso : IsIso (pullback.fst T.ι f) := IsIso.of_isIso_fac_left hσfst
-  have hfac := (Subfunctor.isPullback_fromPreimage T f).isoPullback_hom_fst
+  have hfac := (CategoryTheory.Subfunctor.isPullback_fromPreimage T f).isoPullback_hom_fst
   rw [← hfac]
   infer_instance
 
@@ -283,10 +285,10 @@ theorem isIso_fromPreimage_pointSubspace (i : Fin n) :
     D.space.property (D.toSpaceHom i).hom (D.neighborhood i).etale_toSpace ?_ ?_
     (D.subsingleton_points_residualObject i) (D.nonempty_points_residualObject i)
     (D.residualToNeighborhood i) hmono ?_
-  · exact inferInstanceAs (IsReduced
-      (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point))))
-  · exact inferInstanceAs (IsLocallyNoetherian
-      (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point))))
+  · exact inferInstanceAs (AlgebraicGeometry.IsReduced
+      (AlgebraicGeometry.Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point))))
+  · exact inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian
+      (AlgebraicGeometry.Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point))))
   · intro w z hw
     rw [D.pointsMap_residualToSpace i z] at hw
     rw [D.pointsMap_residualToNeighborhood i z]
@@ -297,3 +299,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

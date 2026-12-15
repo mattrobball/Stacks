@@ -26,16 +26,18 @@ whose sections over an affine `T` are `𝒪(T) ⊗_A M`.  This is the identifica
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
 
 /-- Sheafification into abelian groups on the fppf site of an algebraic stack. -/
 instance AlgebraicStacks.hasWeakSheafify_fppfSiteTopology (𝒴 : AlgebraicStacks.{u, w} B S hS) :
@@ -72,7 +74,7 @@ noncomputable abbrev schemeGlobalRing : CommRingCat.{u} := Γ((BigFppfOver.toSch
 
 /-- The structure presheaf of commutative rings of the fppf site `Sch/U`: `T ↦ Γ(T, 𝒪_T)`. -/
 noncomputable abbrev schemeStructurePresheaf : (Over U)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (Over.forget U).op ⋙ (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ
+  (Over.forget U).op ⋙ (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- `schemeStructurePresheaf U` is the structure presheaf of the algebraic stack `Sch/U`. -/
 theorem schemeStructurePresheaf_eq :
@@ -90,7 +92,7 @@ noncomputable def schemeGlobalRingHom :
     have h1 : ((BigFppfOver.toScheme B S hS).map T'.unop.hom).appTop =
         ((BigFppfOver.toScheme B S hS).map T.unop.hom).appTop ≫
           ((BigFppfOver.toScheme B S hS).map f.unop.left).appTop := by
-      rw [← Over.w f.unop, Functor.map_comp, Scheme.Hom.comp_appTop]
+      rw [← Over.w f.unop, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     exact (Category.id_comp _).trans h1
 
 /-- An `A`-module, read as a constant presheaf of modules over the constant presheaf of rings
@@ -178,6 +180,7 @@ instance : PreservesColimitsOfSize.{u, u} (tildeFunctor.{u, w} U) := by
 end AlgebraicGeometry.Stack
 
 namespace ModuleCat.ExtendScalars
+open scoped _root_.ModuleCat _root_.ModuleCat.ExtendScalars
 
 universe v
 
@@ -206,6 +209,7 @@ lemma objSelfIso_hom_one_tmul_mul (a m : A) :
 end ModuleCat.ExtendScalars
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- An endomorphism intertwined by an isomorphism `i`, carried through a functor and composed with
 an isomorphism `c` natural for the target endomorphism. -/
@@ -216,3 +220,4 @@ lemma map_comp_mapIso_trans_hom {C D : Type*} [Category* C] [Category* D] (L : C
   simp only [Iso.trans_hom, Functor.mapIso_hom, Category.assoc, h₂, ← L.map_comp_assoc, h₁]
 
 end CategoryTheory.Functor
+end Stacks

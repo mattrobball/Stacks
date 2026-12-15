@@ -30,15 +30,17 @@ is already a sheaf.
 * [Stacks Project, Tag 0H04](https://stacks.math.columbia.edu/tag/0H04)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.TerminalBaseChange
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.TerminalBaseChange
 
 universe u m
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Affine objects cover the small étale site.** -/
 theorem generate_isAffine_mem_topology (U : SmallEtale B S hS) :
@@ -62,7 +64,7 @@ include hXa in
 /-- Over an affine object of the small étale site, the counit of the base change adjunction at a
 quasi-coherent module is bijective. -/
 theorem bijective_baseChangeAdj_counit_app_app
-    (G : SheafOfModules.{max (u + 1) m} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{max (u + 1) m} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (Z : SmallEtale B S hS) (hZ : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Z)) :
     Function.Bijective
       (((baseChangeAdj.{max (u + 1) m} (structureSheaf B S hS).obj hX).counit.app G.val).app
@@ -79,7 +81,7 @@ theorem bijective_baseChangeAdj_counit_app_app
 include hXa in
 /-- The counit of the base change adjunction at a quasi-coherent module is locally surjective. -/
 theorem isLocallySurjective_baseChangeAdj_counit
-    (G : SheafOfModules.{max (u + 1) m} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite) :
+    (G : SheafOfModules.{max (u + 1) m} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     PresheafOfModules.IsLocallySurjective (topology B S hS)
       ((baseChangeAdj.{max (u + 1) m} (structureSheaf B S hS).obj hX).counit.app G.val) :=
   isLocallySurjective_of_surjective_app_of_generate_mem
@@ -91,7 +93,7 @@ theorem isLocallySurjective_baseChangeAdj_counit
 include hXa in
 /-- The counit of the base change adjunction at a quasi-coherent module is locally injective. -/
 theorem isLocallyInjective_baseChangeAdj_counit
-    (G : SheafOfModules.{max (u + 1) m} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite) :
+    (G : SheafOfModules.{max (u + 1) m} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     PresheafOfModules.IsLocallyInjective (topology B S hS)
       ((baseChangeAdj.{max (u + 1) m} (structureSheaf B S hS).obj hX).counit.app G.val) :=
   Stacks.TerminalFreeResolution.isLocallyInjective_of_injective_app_of_generate_mem
@@ -111,7 +113,7 @@ theorem exists_isSheaf_obj_iso_of_isTerminal
   have := hds.1
   have := hds.2
   have : HasSheafify (topology B S hS) AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
   have : (topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max (u + 1) m,
       u + 1, u} _
@@ -129,3 +131,4 @@ theorem exists_isSheaf_obj_iso_of_isTerminal
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

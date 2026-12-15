@@ -38,33 +38,33 @@ predicate along the canonical full inclusion. Thus no second copy of any site is
 
 @[expose] public section
 
-add_to_stacks 03XB "big fppf category" AlgebraicGeometry.BigFppfOver
-add_to_stacks 03XB "big fppf coverings" AlgebraicGeometry.BigFppfOver.IsCovering
-add_to_stacks 03XB "big fppf topology" AlgebraicGeometry.BigFppfOver.topology
+add_to_stacks 03XB "big fppf category" Stacks.AlgebraicGeometry.BigFppfOver
+add_to_stacks 03XB "big fppf coverings" Stacks.AlgebraicGeometry.BigFppfOver.IsCovering
+add_to_stacks 03XB "big fppf topology" Stacks.AlgebraicGeometry.BigFppfOver.topology
 
-add_to_stacks 03XB "big syntomic category" AlgebraicGeometry.BigSyntomicOver
-add_to_stacks 03XB "big syntomic coverings" AlgebraicGeometry.BigSyntomicOver.IsCovering
-add_to_stacks 03XB "big syntomic topology" AlgebraicGeometry.BigSyntomicOver.topology
+add_to_stacks 03XB "big syntomic category" Stacks.AlgebraicGeometry.BigSyntomicOver
+add_to_stacks 03XB "big syntomic coverings" Stacks.AlgebraicGeometry.BigSyntomicOver.IsCovering
+add_to_stacks 03XB "big syntomic topology" Stacks.AlgebraicGeometry.BigSyntomicOver.topology
 
-add_to_stacks 03XB "big smooth category" AlgebraicGeometry.BigSmoothOver
-add_to_stacks 03XB "big smooth coverings" AlgebraicGeometry.BigSmoothOver.IsCovering
-add_to_stacks 03XB "big smooth topology" AlgebraicGeometry.BigSmoothOver.topology
+add_to_stacks 03XB "big smooth category" Stacks.AlgebraicGeometry.BigSmoothOver
+add_to_stacks 03XB "big smooth coverings" Stacks.AlgebraicGeometry.BigSmoothOver.IsCovering
+add_to_stacks 03XB "big smooth topology" Stacks.AlgebraicGeometry.BigSmoothOver.topology
 
-add_to_stacks 03XB "big étale category" AlgebraicGeometry.BigEtaleOver
-add_to_stacks 03XB "big étale coverings" AlgebraicGeometry.BigEtaleOver.IsCovering
-add_to_stacks 03XB "big étale topology" AlgebraicGeometry.BigEtaleOver.topology
+add_to_stacks 03XB "big étale category" Stacks.AlgebraicGeometry.BigEtaleOver
+add_to_stacks 03XB "big étale coverings" Stacks.AlgebraicGeometry.BigEtaleOver.IsCovering
+add_to_stacks 03XB "big étale topology" Stacks.AlgebraicGeometry.BigEtaleOver.topology
 
-add_to_stacks 03XB "big Zariski category" AlgebraicGeometry.BigZariskiOver
-add_to_stacks 03XB "big Zariski coverings" AlgebraicGeometry.BigZariskiOver.IsCovering
-add_to_stacks 03XB "big Zariski topology" AlgebraicGeometry.BigZariskiOver.topology
+add_to_stacks 03XB "big Zariski category" Stacks.AlgebraicGeometry.BigZariskiOver
+add_to_stacks 03XB "big Zariski coverings" Stacks.AlgebraicGeometry.BigZariskiOver.IsCovering
+add_to_stacks 03XB "big Zariski topology" Stacks.AlgebraicGeometry.BigZariskiOver.topology
 
-add_to_stacks 03XB "small étale category" AlgebraicGeometry.SmallEtale
-add_to_stacks 03XB "small étale coverings" AlgebraicGeometry.SmallEtale.IsCovering
-add_to_stacks 03XB "small étale topology" AlgebraicGeometry.SmallEtale.topology
+add_to_stacks 03XB "small étale category" Stacks.AlgebraicGeometry.SmallEtale
+add_to_stacks 03XB "small étale coverings" Stacks.AlgebraicGeometry.SmallEtale.IsCovering
+add_to_stacks 03XB "small étale topology" Stacks.AlgebraicGeometry.SmallEtale.topology
 
-add_to_stacks 03XB "small Zariski category" AlgebraicGeometry.SmallZariski
-add_to_stacks 03XB "small Zariski coverings" AlgebraicGeometry.SmallZariski.IsCovering
-add_to_stacks 03XB "small Zariski topology" AlgebraicGeometry.SmallZariski.topology
+add_to_stacks 03XB "small Zariski category" Stacks.AlgebraicGeometry.SmallZariski
+add_to_stacks 03XB "small Zariski coverings" Stacks.AlgebraicGeometry.SmallZariski.IsCovering
+add_to_stacks 03XB "small Zariski topology" Stacks.AlgebraicGeometry.SmallZariski.topology
 
 /-!
 ## The four sites named in the étale cohomology chapter
@@ -79,23 +79,23 @@ families and the topology they generate.
 * [Stacks Project, Tag 03PI](https://stacks.math.columbia.edu/tag/03PI)
 -/
 
-add_to_stacks 03PI "big étale site (Sch/S)_étale, category" AlgebraicGeometry.BigEtaleOver
+add_to_stacks 03PI "big étale site (Sch/S)_étale, category" Stacks.AlgebraicGeometry.BigEtaleOver
 add_to_stacks 03PI "big étale site (Sch/S)_étale, coverings"
-  AlgebraicGeometry.BigEtaleOver.IsCovering
+  Stacks.AlgebraicGeometry.BigEtaleOver.IsCovering
 add_to_stacks 03PI "big étale site (Sch/S)_étale, topology"
-  AlgebraicGeometry.BigEtaleOver.topology
+  Stacks.AlgebraicGeometry.BigEtaleOver.topology
 
-add_to_stacks 03PI "small étale site S_étale, category" AlgebraicGeometry.SmallEtale
-add_to_stacks 03PI "small étale site S_étale, coverings" AlgebraicGeometry.SmallEtale.IsCovering
-add_to_stacks 03PI "small étale site S_étale, topology" AlgebraicGeometry.SmallEtale.topology
+add_to_stacks 03PI "small étale site S_étale, category" Stacks.AlgebraicGeometry.SmallEtale
+add_to_stacks 03PI "small étale site S_étale, coverings" Stacks.AlgebraicGeometry.SmallEtale.IsCovering
+add_to_stacks 03PI "small étale site S_étale, topology" Stacks.AlgebraicGeometry.SmallEtale.topology
 
-add_to_stacks 03PI "big Zariski site (Sch/S)_Zar, category" AlgebraicGeometry.BigZariskiOver
+add_to_stacks 03PI "big Zariski site (Sch/S)_Zar, category" Stacks.AlgebraicGeometry.BigZariskiOver
 add_to_stacks 03PI "big Zariski site (Sch/S)_Zar, coverings"
-  AlgebraicGeometry.BigZariskiOver.IsCovering
+  Stacks.AlgebraicGeometry.BigZariskiOver.IsCovering
 add_to_stacks 03PI "big Zariski site (Sch/S)_Zar, topology"
-  AlgebraicGeometry.BigZariskiOver.topology
+  Stacks.AlgebraicGeometry.BigZariskiOver.topology
 
-add_to_stacks 03PI "small Zariski site S_Zar, category" AlgebraicGeometry.SmallZariski
+add_to_stacks 03PI "small Zariski site S_Zar, category" Stacks.AlgebraicGeometry.SmallZariski
 add_to_stacks 03PI "small Zariski site S_Zar, coverings"
-  AlgebraicGeometry.SmallZariski.IsCovering
-add_to_stacks 03PI "small Zariski site S_Zar, topology" AlgebraicGeometry.SmallZariski.topology
+  Stacks.AlgebraicGeometry.SmallZariski.IsCovering
+add_to_stacks 03PI "small Zariski site S_Zar, topology" Stacks.AlgebraicGeometry.SmallZariski.topology

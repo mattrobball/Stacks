@@ -153,7 +153,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {R : Sheaf J
 
 /-- **The ungraded realization of a sheaf of graded algebras with commutative homogeneous
 multiplication has commuting sections.** -/
-theorem mul_comm_ungradedSheaf (A : GradedAlgebra.{u, u} R)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mul_comm_ungradedSheaf (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} R)
     (hc : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
       HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
     (W : Cᵒᵖ) (s t : A.ungradedSheaf.obj.obj W) : s * t = t * s :=
@@ -162,7 +162,7 @@ theorem mul_comm_ungradedSheaf (A : GradedAlgebra.{u, u} R)
 
 /-- **The ungraded realization of a sheaf of graded algebras with commutative homogeneous
 multiplication, as a sheaf of commutative rings.** -/
-def ungradedCommSheaf (A : GradedAlgebra.{u, u} R)
+def _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedCommSheaf (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} R)
     (hc : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
       HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a)) :
     Sheaf J CommRingCat.{u} :=
@@ -172,8 +172,8 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 
 /-- **The structure map of the ungraded realization, as a morphism of sheaves of commutative
 rings** out of the sheaf of commutative rings the graded algebra is an algebra over. -/
-def ungradedCommStructureMap {O : Sheaf J CommRingCat.{u}}
-    (A : GradedAlgebra.{u, u} ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O))
+def _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedCommStructureMap {O : Sheaf J CommRingCat.{u}}
+    (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O))
     (hc : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
       HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a)) :
     O ⟶ A.ungradedCommSheaf hc :=

@@ -29,6 +29,7 @@ that the representing complex vanishes outside the specified interval.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace StacksDraft.InjectiveDimension
@@ -52,3 +53,4 @@ public def HasFiniteInjectiveDimension (K : DerivedCategory C) : Prop :=
   ∃ a b : ℤ, HasInjectiveAmplitude K a b
 
 end StacksDraft.InjectiveDimension
+end Stacks

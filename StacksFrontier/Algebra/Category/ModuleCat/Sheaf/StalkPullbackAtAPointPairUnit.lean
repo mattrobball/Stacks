@@ -18,7 +18,7 @@ open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.StalkInverseImage Stacks.Sheaves.StalkTransport
 open scoped TensorProduct ChangeOfRings
 
-attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
+attribute [local instance] Stacks.MorphismOfTopoi.preservesFiniteLimits
 
 noncomputable section
 
@@ -46,14 +46,14 @@ a germ `z` of the underlying sheaf of sets of `G` at `Ψ`, the inverse of
 theorem stalkFunctorIso_inv_app_one_tmul_moduleStalkComparison
     (G : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (z : (Ψ.sheafFiber (A := Type w)).obj
-      (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) :
+      (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) :
     (stalkFunctorIso f Φ Ψ e).inv.app G
         ((1 : Stacks.ringFiber Φ X.O.obj) ⊗ₜ[Stacks.ringFiber Ψ Y.O.obj, stalkRingMap f Φ Ψ e]
           (moduleStalkComparison Ψ ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G z)) =
       moduleStalkComparison Φ ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         ((RingedToposHom.pullbackModules f).obj G)
         ((Φ.sheafFiber (A := Type w)).map
-          ((Sheaf.moduleSheafFunctor (inverseImageStructureRing f)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageStructureRing f)).map
             ((extendRestrictScalarsAdjunction X.J (fSharpCommRing f)
               (inverseImageStructureRing f).property
               ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).property).unit.app
@@ -115,14 +115,14 @@ theorem stalkFunctorIso_inv_app_one_tmul_of_eq (k k' : RingedToposHom X Y) (hk :
     (e : Ψ.sheafFiber (A := Type w) ≅ k'.toToposHom.inverseImage ⋙ Φ.sheafFiber (A := Type w))
     (G : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (z : (Ψ.sheafFiber (A := Type w)).obj
-      (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) :
+      (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) :
     (eqToIso h ≪≫ stalkFunctorIso k' Φ Ψ e).inv.app G
         ((1 : Stacks.ringFiber Φ X.O.obj) ⊗ₜ[Stacks.ringFiber Ψ Y.O.obj, stalkRingMap k' Φ Ψ e]
           (moduleStalkComparison Ψ ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G z)) =
       moduleStalkComparison Φ ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         ((RingedToposHom.pullbackModules k).obj G)
         ((Φ.sheafFiber (A := Type w)).map
-          ((Sheaf.moduleSheafFunctor (inverseImageStructureRing k)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageStructureRing k)).map
             ((extendRestrictScalarsAdjunction X.J (fSharpCommRing k)
               (inverseImageStructureRing k).property
               ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).property).unit.app
@@ -130,12 +130,12 @@ theorem stalkFunctorIso_inv_app_one_tmul_of_eq (k k' : RingedToposHom X Y) (hk :
           ((Φ.sheafFiber (A := Type w)).map
             (eqToHom (congrArg (fun T : MorphismOfTopoi X.Topos Y.Topos =>
               T.inverseImage.obj
-                (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) hT.symm))
+                (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) hT.symm))
             (e.hom.app _ z))) := by
   subst hk
   have hh : eqToIso h = Iso.refl _ := rfl
   have hT' : eqToHom (congrArg (fun T : MorphismOfTopoi X.Topos Y.Topos =>
-      T.inverseImage.obj (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G))
+      T.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G))
       hT.symm) = 𝟙 _ := rfl
   rw [hh, Iso.refl_trans, hT', CategoryTheory.Functor.map_id]
   exact stalkFunctorIso_inv_app_one_tmul_moduleStalkComparison k Φ Ψ e G z
@@ -155,14 +155,14 @@ theorem iso_inv_app_one_tmul_of_eq_stalkFunctorIso
     (hσ : σ = eqToIso h ≪≫ stalkFunctorIso k' Φ Ψ e)
     (G : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (z : (Ψ.sheafFiber (A := Type w)).obj
-      (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) :
+      (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) :
     σ.inv.app G
         ((1 : Stacks.ringFiber Φ X.O.obj) ⊗ₜ[Stacks.ringFiber Ψ Y.O.obj, stalkRingMap k' Φ Ψ e]
           (moduleStalkComparison Ψ ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G z)) =
       moduleStalkComparison Φ ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (f.toModulesHom.pullbackModules.obj G)
         ((Φ.sheafFiber (A := Type w)).map
-          ((Sheaf.moduleSheafFunctor (inverseImageStructureRing f.toModulesHom)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageStructureRing f.toModulesHom)).map
             ((extendRestrictScalarsAdjunction X.J (fSharpCommRing f.toModulesHom)
               (inverseImageStructureRing f.toModulesHom).property
               ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).property).unit.app
@@ -170,7 +170,7 @@ theorem iso_inv_app_one_tmul_of_eq_stalkFunctorIso
           ((Φ.sheafFiber (A := Type w)).map
             (eqToHom (congrArg (fun T : MorphismOfTopoi X.Topos Y.Topos =>
               T.inverseImage.obj
-                (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) hT.symm))
+                (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) G)) hT.symm))
             (e.hom.app _ z))) := by
   subst hσ
   exact stalkFunctorIso_inv_app_one_tmul_of_eq Φ Ψ f.toModulesHom k' hk hT h e G z

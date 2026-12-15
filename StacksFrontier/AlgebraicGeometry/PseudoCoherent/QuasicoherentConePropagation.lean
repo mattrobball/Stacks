@@ -70,15 +70,17 @@ the repeat is weaker; the conclusion here is that one with a further conjunct.
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- **The quasi-coherent `𝒪_S`-modules are a weak Serre subcategory**, written at the spelling
 `AlgebraicGeometry.RingedSite.ringSheaf` of the structure sheaf of the small Zariski ringed site.
@@ -89,11 +91,11 @@ and it is written out because `AlgebraicGeometry.RingedSite.ringSheaf` is a `def
 search does not cross between the two spellings. -/
 public theorem isQuasicoherent_isWeakSerre_zariskiRingedSite :
     WeakSerre.IsWeakSerre (SheafOfModules.isQuasicoherent
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) :=
   Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre S
 
 variable [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))]
 
 /-- **Quasi-coherence of the cohomology sheaves travels to the cone.**  Let `T` be a distinguished
 triangle of `D(𝒪_S)`.  If every cohomology sheaf of `T.obj₁` and of `T.obj₂` is quasi-coherent,
@@ -105,18 +107,18 @@ form a weak Serre subcategory, and
 `DerivedCategoryB.derivedCategoryB_mem_obj₃_of_distinguished` reads that along the triangle. -/
 public theorem isQuasicoherent_homology_obj₃_of_distinguished_zariskiRingedSite
     (T : Triangle (DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))))
     (hT : T ∈ distTriang (DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))))
     (h₁ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) j).obj
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) j).obj
         T.obj₁).IsQuasicoherent)
     (h₂ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) j).obj
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) j).obj
         T.obj₂).IsQuasicoherent)
     (j : ℤ) :
     ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) j).obj
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) j).obj
         T.obj₃).IsQuasicoherent :=
   DerivedCategoryB.derivedCategoryB_mem_obj₃_of_distinguished _
     (isQuasicoherent_isWeakSerre_zariskiRingedSite S) T hT h₁ h₂ j
@@ -128,12 +130,12 @@ has quasi-coherent cohomology in every degree. -/
 public theorem isQuasicoherent_homology_shift_singleFunctor_obj_free (n : ℤ) (ι : Type u)
     (j : ℤ) :
     ((DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) j).obj
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) j).obj
       (((DerivedCategory.singleFunctor
-            (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+            (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
               0).obj
           (SheafOfModules.free
-            (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+            (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
               ι))⟦(-n : ℤ)⟧)).IsQuasicoherent :=
   DerivedCategoryB.derivedCategoryB_shift_mem _
     (isQuasicoherent_isWeakSerre_zariskiRingedSite S) (-n)
@@ -141,7 +143,7 @@ public theorem isQuasicoherent_homology_shift_singleFunctor_obj_free (n : ℤ) (
       (isQuasicoherent_isWeakSerre_zariskiRingedSite S) 0
       (inferInstance :
         (SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf
-          S.zariskiRingedSite.O)) ι).IsQuasicoherent)) j
+          (Scheme.zariskiRingedSite S).O)) ι).IsQuasicoherent)) j
 
 /-- **The triangle of the induction step of Stacks 08HE (2) ⇒ (1), with quasi-coherence of the
 cohomology carried to the third vertex.**
@@ -163,68 +165,68 @@ rebuilt beside it, so that the two conjuncts of `P` would never meet on a single
 clause to this very triangle. -/
 public theorem exists_distTriang_free_of_lift_isQuasicoherent (m n : ℤ)
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)))
     [DerivedCategory.IsLE E n] (ι : Type u) [Finite ι]
-    (φ : SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+    (φ : SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
         ι ⟶
       (DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) n).obj
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) n).obj
           E)
     (hφ : Epi φ)
     (f : (DerivedCategory.singleFunctor
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) 0).obj
-        (SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) 0).obj
+        (SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
           ι) ⟶ E⟦n⟧)
     (hf : f ≫ (DerivedCategory.TStructure.t.truncGEπ 0).app (E⟦n⟧) =
       DerivedCategory.singleMapTruncGEZeroShift E n φ)
     (hE : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) j).obj
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) j).obj
         E).IsQuasicoherent) :
     ∃ T : Triangle (DerivedCategory
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))),
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))),
       T ∈ distTriang (DerivedCategory
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))) ∧
-        Nonempty (T.obj₂ ≅ E) ∧ S.zariskiRingedSite.IsPseudoCoherentFrom T.obj₁ m ∧
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))) ∧
+        Nonempty (T.obj₂ ≅ E) ∧ (Scheme.zariskiRingedSite S).IsPseudoCoherentFrom T.obj₁ m ∧
           Nonempty (T.obj₁ ≅ (DerivedCategory.singleFunctor
-            (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+            (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
               n).obj
               (SheafOfModules.free
-                (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ι)) ∧
+                (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) ι)) ∧
           (∀ j : ℤ, ((DerivedCategory.homologyFunctor
-            (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+            (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
               j).obj T.obj₃).IsQuasicoherent) ∧
             ∀ j : ℤ, n ≤ j →
               IsZero ((DerivedCategory.homologyFunctor
                 (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-                  S.zariskiRingedSite.O)) j).obj T.obj₃) := by
+                  (Scheme.zariskiRingedSite S).O)) j).obj T.obj₃) := by
   have := hφ
   -- `𝒪_S^{⊕t}` in degree zero, shifted by `-n`, is `𝒪_S^{⊕t}` in degree `n`.
   let e : ((DerivedCategory.singleFunctor
-            (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+            (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
               0).obj
           (SheafOfModules.free
-            (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ι))⟦(-n : ℤ)⟧ ≅
+            (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) ι))⟦(-n : ℤ)⟧ ≅
       (DerivedCategory.singleFunctor
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) n).obj
-        (SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) n).obj
+        (SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
           ι) :=
     ((DerivedCategory.singleFunctors
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-          S.zariskiRingedSite.O))).shiftIso (-n) n 0 (by omega)).app
-      (SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ι)
+          (Scheme.zariskiRingedSite S).O))).shiftIso (-n) n 0 (by omega)).app
+      (SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) ι)
   have hK : ∀ j : ℤ, n < j →
       IsZero ((DerivedCategory.homologyFunctor
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) j).obj
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O)) j).obj
         (((DerivedCategory.singleFunctor
-              (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+              (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
                 0).obj
             (SheafOfModules.free
-              (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+              (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
                 ι))⟦(-n : ℤ)⟧)) :=
     fun j hj =>
       IsZero.of_iso (DerivedCategory.isZero_of_isLE _ n j hj)
         ((DerivedCategory.homologyFunctor
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedSite S).O))
             j).mapIso e)
   obtain ⟨Q, g, h, hT, hQ⟩ := RingedSite.exists_distTriang_isZero_homology_obj₃_of_epi n
     (f⟦(-n : ℤ)⟧' ≫ (shiftShiftNeg E n).hom) hK
@@ -232,8 +234,8 @@ public theorem exists_distTriang_free_of_lift_isQuasicoherent (m n : ℤ)
     (DerivedCategory.epi_homologyMap_shiftBack_of_lift E n f _ hf
       (DerivedCategory.epi_homologyMap_singleMapTruncGEZeroShift E n φ))
   refine ⟨Triangle.mk (f⟦(-n : ℤ)⟧' ≫ (shiftShiftNeg E n).hom) g h, hT, ⟨Iso.refl _⟩,
-    RingedSite.isPseudoCoherentFrom_of_iso S.zariskiRingedSite m
-      (S.zariskiRingedSite.isPseudoCoherentFrom_singleFunctor_obj_free n m ι) e,
+    RingedSite.isPseudoCoherentFrom_of_iso (Scheme.zariskiRingedSite S) m
+      ((Scheme.zariskiRingedSite S).isPseudoCoherentFrom_singleFunctor_obj_free n m ι) e,
     ⟨e⟩, ?_, hQ⟩
   exact isQuasicoherent_homology_obj₃_of_distinguished_zariskiRingedSite S _ hT
     (isQuasicoherent_homology_shift_singleFunctor_obj_free S n ι) hE
@@ -241,3 +243,4 @@ public theorem exists_distTriang_free_of_lift_isQuasicoherent (m n : ℤ)
 end AlgebraicGeometry
 
 end
+end Stacks

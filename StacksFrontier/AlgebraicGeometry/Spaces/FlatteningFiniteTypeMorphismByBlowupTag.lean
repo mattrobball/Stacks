@@ -33,7 +33,7 @@ ambient big site contains `Spec ℤ`, which `BigFppfSite.contains_terminal` alwa
 
 @[expose] public section
 
-open AlgebraicGeometry.Space in
+open _root_.Stacks.AlgebraicGeometry.Space in
 add_to_stacks 087E
   exists_isBlowupAlong_isFlat_isFinitePresentation_strictTransformSpaceToBlowUp_of_isFiniteType
 

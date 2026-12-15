@@ -184,7 +184,7 @@ namespace AlgebraicGeometry
 /-- **A universally closed morphism from an integral scheme to the spectrum of a field which
 admits a section has only constant functions.** The comparison of sheaves of rings of `f` is an
 isomorphism, that is, `f_*𝒪_X = 𝒪_S`. -/
-theorem isIso_c_of_section_of_universallyClosed {k : Type u} [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isIso_c_of_section_of_universallyClosed {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsIntegral X] [UniversallyClosed f]
     (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _) :
     IsIso f.toLRSHom.toHom.c := by
@@ -213,7 +213,7 @@ theorem isIso_c_of_section_of_universallyClosed {k : Type u} [Field k] {X : Sche
 point, given as a section `σ` of its structure morphism `f`. Then `𝒪_T ⟶ f_{T,*}𝒪_{X_T}` is an
 isomorphism for every `k`-scheme `T`. -/
 @[stacks 0B9U]
-theorem isIso_c_baseChange_of_isCurve_of_section {k : Type u} [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isIso_c_baseChange_of_isCurve_of_section {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
     (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
     {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) :

@@ -74,15 +74,17 @@ construction of the structure morphisms.
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -517,19 +519,19 @@ noncomputable def pointwise (V : (BigFppfOver C S hS)ᵒᵖ) :
       (unitHom_comp_arrowHom fp)
   · intro q
     refine (congrArg
-      (fun k : pullback fp.sourceHom t' ⟶ fp.objects.obj =>
+      (fun k : Limits.pullback fp.sourceHom t' ⟶ fp.objects.obj =>
         k.app V ((composableToPullback fp.sourceHom t').app V q))
       (compHom_comp_sourceHom fp t' ht')).trans ?_
     exact congrArg (fp.sourceHom.app V) (composableToPullback_snd fp.sourceHom t' V q)
   · intro q
     refine (congrArg
-      (fun k : pullback fp.sourceHom t' ⟶ fp.objects.obj =>
+      (fun k : Limits.pullback fp.sourceHom t' ⟶ fp.objects.obj =>
         k.app V ((composableToPullback fp.sourceHom t').app V q))
       (compHom_comp_target fp t' ht' hinj)).trans ?_
     exact congrArg (t'.app V) (composableToPullback_fst fp.sourceHom t' V q)
   · intro q
     refine (congrArg
-      (fun k : pullback fp.sourceHom t' ⟶ G.arrows.obj =>
+      (fun k : Limits.pullback fp.sourceHom t' ⟶ G.arrows.obj =>
         k.app V ((composableToPullback fp.sourceHom t').app V q))
       (compHom_comp_arrowHom fp t' ht')).trans ?_
     exact Deformation.GroupoidInFunctors.compose_congr G.toGroupoidInFunctors V _ _
@@ -612,7 +614,7 @@ noncomputable def groupoidHom : Hom (groupoid fp t' ht' hinj) G where
           (congrArg (fp.arrowHom.app V)
             (composableToPullback_snd fp.sourceHom t' V ⟨(a, b), h⟩)).symm).trans
           (congrArg
-            (fun k : pullback fp.sourceHom t' ⟶ G.arrows.obj =>
+            (fun k : Limits.pullback fp.sourceHom t' ⟶ G.arrows.obj =>
               k.app V ((composableToPullback fp.sourceHom t').app V ⟨(a, b), h⟩))
             (compHom_comp_arrowHom fp t' ht')).symm }
   mapObjects_over := rfl
@@ -655,3 +657,4 @@ noncomputable def finitePartGroupoidHom (hsep : Space.IsSeparated C S hS G.sourc
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -60,15 +60,17 @@ available, and which is the only input of the main result.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable {B : BigFppfSite.{u}} {S₀ : Scheme.{u}} {hS₀ : B.Contains S₀}
+variable {B : BigFppfSite.{u}} {S₀ : AlgebraicGeometry.Scheme.{u}} {hS₀ : B.Contains S₀}
 variable {T T' S S' : BigFppfOver B S₀ hS₀} (i : T ⟶ T') (f : T ⟶ S) (g : T' ⟶ S') (h : S ⟶ S')
 
 /-- A morphism of the site whose underlying morphism of schemes is affine gives an affine
@@ -238,6 +240,7 @@ noncomputable def properPushoutRS_of_hasEtaleChartLifts (hlift : HasEtaleChartLi
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -250,10 +253,11 @@ noncomputable def curvePushoutEquivalence_of_hasEtaleChartLifts
     {T T' S S' : B.Schemes}
     (i : T ⟶ T') (f : T ⟶ S) (g : T' ⟶ S') (h : S ⟶ S')
     (hi : Stacks.Thickenings.IsThickening (B.inclusion.map i))
-    [IsAffineHom (B.inclusion.map f)]
+    [AlgebraicGeometry.IsAffineHom (B.inclusion.map f)]
     (hsq : IsPushout (B.inclusion.map i) (B.inclusion.map f)
       (B.inclusion.map g) (B.inclusion.map h)) :
     CurvePushoutEquivalenceData B hZ i f g h :=
   curvePushoutEquivalence B hZ (Space.properPushoutRS_of_hasEtaleChartLifts hlift) i f g h hi hsq
 
 end AlgebraicGeometry
+end Stacks

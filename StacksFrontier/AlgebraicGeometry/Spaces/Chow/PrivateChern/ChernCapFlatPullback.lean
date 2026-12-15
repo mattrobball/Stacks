@@ -32,15 +32,17 @@ base change of the Segre operations applies
 * [Stacks Project, Tag 01O3](https://stacks.math.columbia.edu/tag/01O3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.PrivateChern.isQuasicoherentOnSite_pullbackModule
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local irreducible] AlgebraicGeometry.Space.modulePullback
   Stacks.RelativeProj.symmetricSituationOfQuasicoherent
@@ -90,3 +92,4 @@ theorem chernCap_spaceModulePullback_flatPullbackChow {Z P : D.Ambient} {sZ : Z 
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

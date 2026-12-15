@@ -50,11 +50,12 @@ prime divisor, with the multiplicity read on a chart stalk.
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing
+open _root_.CategoryTheory Opposite _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
@@ -62,6 +63,7 @@ universe u
 /-! ### The order of vanishing of a unit along a flat local homomorphism -/
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- Along a flat ring homomorphism `φ : A →+* A'` the nonzerodivisors of `A` are carried into
 the nonzerodivisors of `A'`: `A⁰ ≤ A'⁰.comap φ`. -/
@@ -108,10 +110,11 @@ theorem ordTotalFracInt_map_of_flatHom {A A' : Type*} [CommRing A] [CommRing A']
 end Ring
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The chart ratio of a pulled-back section, over an arbitrary chart diagram -/
@@ -169,14 +172,14 @@ of `Q(𝒪_{d.U, u})` as reading the chart pullback of `c` at `u`. -/
 theorem chartPointMeromorphicMap_chartMeromorphicFunctionPullback_of_isFlat (f : X ⟶ Y)
     (hf : IsFlat B S hS f.hom) (hfm : PullbacksMeromorphicSections B S hS f.hom)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (hKU : IsFractionRing ((structurePresheaf B S hS X.obj).obj (op d.U))
       ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op d.U)))
     (hKV : IsFractionRing ((structurePresheaf B S hS Y.obj).obj (op d.V))
       ((meromorphicFunctionSheaf B S hS Y.obj Y.property).obj.obj (op d.V)))
     (u : chartScheme d.U)
     (c : (meromorphicFunctionSheaf B S hS Y.obj Y.property).obj.obj (op d.V)) :
-    haveI : Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
+    haveI : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
       hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property d.comm.symm
     IsLocalization.map (T := ((chartScheme d.U).presheaf.stalk u)⁰)
         (FractionRing ((chartScheme d.U).presheaf.stalk u))
@@ -186,7 +189,7 @@ theorem chartPointMeromorphicMap_chartMeromorphicFunctionPullback_of_isFlat (f :
           (((BigFppfOver.toScheme B S hS).map d.g).base u) c) =
       chartPointMeromorphicMap B S hS X d.U hU hKU u
         (chartMeromorphicFunctionPullback B S hS f hfm d c) := by
-  have : Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
     hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property d.comm.symm
   have := hKU
   have := hKV
@@ -221,15 +224,15 @@ theorem chartPointMeromorphicMap_chartMeromorphicFunctionPullback_of_isFlat (f :
       IsLocalization.map_eq _ _
     refine (congrArg ψ h1).trans (h4.trans (Eq.trans ?_ ((congrArg
       (chartPointMeromorphicMap B S hS X d.U hU hKU u) hpull).trans h2).symm))
-    exact congrArg (algebraMap _ _) (Scheme.Hom.germ_stalkMap_apply g ⊤ u trivial a)
+    exact congrArg (algebraMap _ _) (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply g ⊤ u trivial a)
   exact RingHom.congr_fun key c
 
 /-! ### The order of vanishing of a pulled-back section -/
 
 variable (hXdec : IsDecentSpace B S hS X.obj) (hYdec : IsDecentSpace B S hS Y.obj)
     (hXint : IsIntegralSpace B S hS X.obj) (hYint : IsIntegralSpace B S hS Y.obj)
-    (hXN : HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} ↦ IsLocallyNoetherian W))
-    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun W : Scheme.{u} ↦ IsLocallyNoetherian W))
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian W))
+    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun W : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian W))
 
 include hXdec hYdec hXint hYint hXN hYN in
 /-- **The order of vanishing of a meromorphic section pulls back with the multiplicity, on one
@@ -254,7 +257,7 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_length_mul (f : X 
     (s : MeromorphicSection.{u, u} B S hS Y.obj Y.property L)
     (hs : IsRegularMeromorphicSection.{u, u} B S hS Y.obj Y.property L s)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (eM : (W : SmallEtale B S hS Y.obj) → (W ⟶ d.V) → L.val.obj (op W))
     (hMcompat : ∀ (W W' : SmallEtale B S hS Y.obj) (k : W ⟶ d.V) (g : W' ⟶ W),
       (L.val.map g.op).hom (eM W k) = eM W' (g ≫ k))
@@ -278,7 +281,7 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_length_mul (f : X 
     [Ring.KrullDimLE 1 ((chartScheme d.V).presheaf.stalk
       (((BigFppfOver.toScheme B S hS).map d.g).base u))]
     {m : ℕ}
-    (hm : haveI : Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
+    (hm : haveI : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
         hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property
             d.comm.symm
       Module.length ((chartScheme d.U).presheaf.stalk u)
@@ -330,7 +333,7 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_length_mul (f : X 
   have : ∀ W : PrimeDivisor B S hS Y.obj,
       Ring.KrullDimLE 1 ↥(W.genericHenselianLocalRing B S hS Y.property hYdec) := fun W =>
     W.krullDimLE_genericHenselianLocalRing B S hS Y.property hYdec hYint hYN
-  have : Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
     hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property d.comm.symm
   have hwaX := localRingDimension_eq_zero_of_mem_weaklyAssociatedPointsOfSpace_of_isIntegralSpace
     B S hS X.property hXint
@@ -392,3 +395,4 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_length_mul (f : X 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

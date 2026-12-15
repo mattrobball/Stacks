@@ -67,9 +67,10 @@ type-correct at `implicit` transparency and neither `rw` nor `simp` will touch t
 * [Stacks Project, Tag 01GN](https://stacks.math.columbia.edu/tag/01GN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -568,3 +569,4 @@ end SimplicialSemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

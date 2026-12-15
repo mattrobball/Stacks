@@ -125,7 +125,7 @@ private theorem surjective_ΓSpecIso_inv :
 /-- **[Stacks, Tag 02O6] over a ring base.** For `f : X ⟶ Spec A` proper with `A` Noetherian and
 `F` coherent, `Hᵖ(X, F)` is a finite `A`-module for the action through `baseRingHom`. -/
 public theorem moduleFinite_cohomologyOverBase [IsNoetherianRing A] [IsProper f]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] (p : ℕ) :
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (p : ℕ) :
     Module.Finite A ↥(cohomologyOverBase A f p F) :=
   @moduleFinite_of_surjective_ringHom A ↥Γ(Spec (.of A), ⊤) _ _
     (CommRingCat.Hom.hom (Scheme.ΓSpecIso (.of A)).inv) (surjective_ΓSpecIso_inv A)
@@ -133,7 +133,7 @@ public theorem moduleFinite_cohomologyOverBase [IsNoetherianRing A] [IsProper f]
     ((ModuleCat.restrictScalars (Scheme.Hom.appTop f).hom).obj
       (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F)).isModule
     _ (fun _ _ => rfl)
-    (_root_.AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology f F p)
+    (AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology f F p)
 
 end Finite
 

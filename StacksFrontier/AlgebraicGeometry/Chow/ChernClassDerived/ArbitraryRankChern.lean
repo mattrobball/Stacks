@@ -119,7 +119,7 @@ theorem res_totalChernOfFiniteLocallyFree_of_rank {X' : Scheme.{u}} {sX' : X' �
         ((Scheme.Modules.pullback (h ⁻¹ᵁ rankLociFamily F r).ι).obj
           ((Scheme.Modules.pullback h).obj F)) r.down :=
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e hpr
-    exact totalChern_congr C _ e (Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ hr hps y)
+    exact totalChern_congr C _ e (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ hr hps y)
 
 /-- **The operation of `c(ℰ)`** on a test scheme `g : T ⟶ X` along which `g^*ℰ` has constant
 rank `s` is the total Chern class `c(g^*ℰ)` of the pulled back module, in the ring of graded cap
@@ -248,7 +248,7 @@ theorem totalChernOfFiniteLocallyFree_eq_mul_of_shortExact (S : ShortComplex X.M
   have := GenuineChern.isFiniteLocallyFree_of_shortExact S hS h₁ h₃
   refine TotalChowClass.eq_of_res_eq_of_constantRank₂ C sX S.X₁ S.X₃
     fun {T sT _} g _ hs r s hr hs' ↦ ?_
-  have hS' := Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree g S hS
+  have hS' := AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_isFiniteLocallyFree g S hS
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (S.map (Scheme.Modules.pullback g)).X₁ r := hr
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}

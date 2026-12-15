@@ -136,13 +136,13 @@ public structure TopDegreeFrobeniusComparison (p : ℕ) (k : Type u) [Field k] {
     (Ga : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (φ : Ga ⟶ Ga) (d : ℕ) where
   /-- The comparison of the degree-`d` étale cohomology of `Ga` with `H ^ d (X, 𝒪_X)`. -/
   equiv : Sheaf.H.{w, u + 1} Ga d ≃+
-    cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d
+    AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d
   /-- The Frobenius `F` on `H ^ d (X, 𝒪_X)`. -/
-  frobenius : cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d →+
-    cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d
+  frobenius : AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d →+
+    AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d
   /-- `F` is Frobenius-semilinear: `F (a • v) = a ^ p • F v`. -/
   frobenius_smul : ∀ (a : k)
-    (v : cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d),
+    (v : AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d),
     frobenius (a • v) = a ^ p • frobenius v
   /-- Under the comparison, the Artin–Schreier map `φ` becomes `F - 1`. -/
   equiv_map : ∀ x : Sheaf.H.{w, u + 1} Ga d,
@@ -165,12 +165,12 @@ public theorem surjective_sheafH_map_of_topDegreeFrobeniusComparison {p : ℕ} (
     {Ga : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} (φ : Ga ⟶ Ga) {d : ℕ}
     (cmp : TopDegreeFrobeniusComparison p k f Ga φ d)
     (hfin : FiniteDimensional k
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d))
+      (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d))
     (y : Sheaf.H.{w, u + 1} Ga d) :
     ∃ x : Sheaf.H.{w, u + 1} Ga d, Sheaf.H.map φ d x = y := by
   have := hfin
   obtain ⟨v, hv⟩ := frobeniusSemilinear_sub_id_surjective k hp
-    (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d) cmp.frobenius
+    (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d) cmp.frobenius
     cmp.frobenius_smul (cmp.equiv y)
   refine ⟨cmp.equiv.symm v, cmp.equiv.injective ?_⟩
   rw [cmp.equiv_map, cmp.equiv.apply_symm_apply]
@@ -202,7 +202,7 @@ public theorem subsingleton_etaleH_constantZMod_of_isAlgClosed {p : ℕ} (hp : 0
     (d : ℕ) (hd : topologicalKrullDim (X : Type u) = (d : WithBot ℕ∞))
     (cmp : TopDegreeFrobeniusComparison p k f AS.Ga AS.φ d)
     (hfin : FiniteDimensional k
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d))
+      (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d))
     (q : ℕ) (hq : d + 1 ≤ q) :
     Subsingleton (Sheaf.H.{w, u + 1} (etaleConstantZMod X p) q) := by
   have : NeZero p := ⟨Nat.ne_of_gt hp⟩

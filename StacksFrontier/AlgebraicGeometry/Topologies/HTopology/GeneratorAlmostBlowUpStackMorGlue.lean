@@ -49,17 +49,19 @@ h topology is stability of a Grothendieck topology under pullback.
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {𝒳 : Type t} [Category.{v} 𝒳] {p : 𝒳 ⥤ BigHOver B S hS} [p.IsFibered]
 variable {U : BigHOver B S hS} {x y : p.Fiber U}
 variable {I : Type (u + 1)} {V : I → BigHOver B S hS} {f : ∀ i, V i ⟶ U}
@@ -69,14 +71,14 @@ variable {I : Type (u + 1)} {V : I → BigHOver B S hS} {f : ∀ i, V i ⟶ U}
 agrees with the family `ψ` when, for every `i` and every object `Z` mapping to `V i` and to `W` so
 that the two composites into `U` are one named morphism `q`, the base changes of `m` and of `ψ i`
 to `Z` over `q` coincide. -/
-public def MorAgree (ψ : ∀ i, Functor.pullbackFiber p x (f i) ⟶ Functor.pullbackFiber p y (f i))
+public def MorAgree (ψ : ∀ i, CategoryTheory.Functor.pullbackFiber p x (f i) ⟶ CategoryTheory.Functor.pullbackFiber p y (f i))
     {W : BigHOver B S hS} (F : W ⟶ U)
-    (m : Functor.pullbackFiber p x F ⟶ Functor.pullbackFiber p y F) : Prop :=
+    (m : CategoryTheory.Functor.pullbackFiber p x F ⟶ CategoryTheory.Functor.pullbackFiber p y F) : Prop :=
   ∀ (i : I) (Z : BigHOver B S hS) (ε : Z ⟶ V i) (δ : Z ⟶ W) (q : Z ⟶ U)
     (h₁ : ε ≫ f i = q) (h₂ : δ ≫ F = q),
-    Functor.baseChangeFiberMor m δ q h₂ q h₂ = Functor.baseChangeFiberMor (ψ i) ε q h₁ q h₁
+    CategoryTheory.Functor.baseChangeFiberMor m δ q h₂ q h₂ = CategoryTheory.Functor.baseChangeFiberMor (ψ i) ε q h₁ q h₁
 
-variable {ψ : ∀ i, Functor.pullbackFiber p x (f i) ⟶ Functor.pullbackFiber p y (f i)}
+variable {ψ : ∀ i, CategoryTheory.Functor.pullbackFiber p x (f i) ⟶ CategoryTheory.Functor.pullbackFiber p y (f i)}
 
 /-- **Agreement is stable under base change.** The base change along `δ` of a morphism agreeing
 with `ψ` agrees with `ψ`.
@@ -85,11 +87,11 @@ This is `CategoryTheory.Functor.baseChangeFiberMor_baseChangeFiberMor`: a base c
 change is the base change along the composite, which is one of the composites the agreement
 condition for `m` is quantified over. -/
 public theorem MorAgree.baseChange {W W' : BigHOver B S hS} {F : W ⟶ U}
-    {m : Functor.pullbackFiber p x F ⟶ Functor.pullbackFiber p y F} (hm : MorAgree ψ F m)
+    {m : CategoryTheory.Functor.pullbackFiber p x F ⟶ CategoryTheory.Functor.pullbackFiber p y F} (hm : MorAgree ψ F m)
     (δ : W' ⟶ W) (q : W' ⟶ U) (hq : δ ≫ F = q) :
-    MorAgree ψ q (Functor.baseChangeFiberMor m δ q hq q hq) := by
+    MorAgree ψ q (CategoryTheory.Functor.baseChangeFiberMor m δ q hq q hq) := by
   intro i Z ε δ' q' h₁ h₂
-  rw [Functor.baseChangeFiberMor_baseChangeFiberMor]
+  rw [CategoryTheory.Functor.baseChangeFiberMor_baseChangeFiberMor]
   exact hm i Z ε (δ' ≫ δ) q' h₁ (by rw [Category.assoc, hq, h₂])
 
 /-- The canonical fibre products of the family with `F` form an h covering of the source of `F`.
@@ -120,11 +122,11 @@ public theorem MorAgree.eq
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     (hf : Sieve.ofArrows V f ∈ BigHOver.topology B S hS U)
     {W : BigHOver B S hS} {F : W ⟶ U}
-    {m m' : Functor.pullbackFiber p x F ⟶ Functor.pullbackFiber p y F}
+    {m m' : CategoryTheory.Functor.pullbackFiber p x F ⟶ CategoryTheory.Functor.pullbackFiber p y F}
     (hm : MorAgree ψ F m) (hm' : MorAgree ψ F m') : m = m' := by
   refine eq_of_pullbackFiberHom_eq_of_covering h1 h2 h3 h4 m m'
     (fun i ↦ Limits.pullback.snd (f i) F) (sieve_ofArrows_pullback_mem_topology hf F) fun i ↦ ?_
-  refine Functor.pullbackFiberHom_eq_of_baseChangeFiberMor_eq m m'
+  refine CategoryTheory.Functor.pullbackFiberHom_eq_of_baseChangeFiberMor_eq m m'
     (Limits.pullback.snd (f i) F) Limits.pullback.condition.symm ?_
   rw [hm i _ (Limits.pullback.fst (f i) F) (Limits.pullback.snd (f i) F) _ rfl
       Limits.pullback.condition.symm,
@@ -135,11 +137,11 @@ public theorem MorAgree.eq
 taken along beyond that morphism itself: two equal base morphisms give the same base change. -/
 public theorem baseChangeFiberMor_congr {Ux Uy V' W : BigHOver B S hS} {a : p.Fiber Ux}
     {b : p.Fiber Uy} {fa : V' ⟶ Ux} {fb : V' ⟶ Uy}
-    (ξ : Functor.pullbackFiber p a fa ⟶ Functor.pullbackFiber p b fb) {g g' : W ⟶ V'} (hg : g = g')
+    (ξ : CategoryTheory.Functor.pullbackFiber p a fa ⟶ CategoryTheory.Functor.pullbackFiber p b fb) {g g' : W ⟶ V'} (hg : g = g')
     {mx : W ⟶ Ux} (hmx : g ≫ fa = mx) (hmx' : g' ≫ fa = mx) {my : W ⟶ Uy} (hmy : g ≫ fb = my)
     (hmy' : g' ≫ fb = my) :
-    Functor.baseChangeFiberMor ξ g mx hmx my hmy =
-      Functor.baseChangeFiberMor ξ g' mx hmx' my hmy' := by
+    CategoryTheory.Functor.baseChangeFiberMor ξ g mx hmx my hmy =
+      CategoryTheory.Functor.baseChangeFiberMor ξ g' mx hmx' my hmy' := by
   subst hg
   rfl
 
@@ -158,24 +160,24 @@ public theorem morAgree_of_covering
     (h3 : IsOneGeneratorAlmostBlowUpStack B S hS p)
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     {W : BigHOver B S hS} {F : W ⟶ U}
-    (m : Functor.pullbackFiber p x F ⟶ Functor.pullbackFiber p y F)
+    (m : CategoryTheory.Functor.pullbackFiber p x F ⟶ CategoryTheory.Functor.pullbackFiber p y F)
     {K : Type (u + 1)} {T : K → BigHOver B S hS} (γ : ∀ k, T k ⟶ W) (q : ∀ k, T k ⟶ U)
     (hq : ∀ k, γ k ≫ F = q k)
     (hcov : Sieve.ofArrows T γ ∈ BigHOver.topology B S hS W)
-    (h : ∀ k, MorAgree ψ (q k) (Functor.baseChangeFiberMor m (γ k) (q k) (hq k) (q k) (hq k))) :
+    (h : ∀ k, MorAgree ψ (q k) (CategoryTheory.Functor.baseChangeFiberMor m (γ k) (q k) (hq k) (q k) (hq k))) :
     MorAgree ψ F m := by
   intro i Z ε δ r h₁ h₂
   refine eq_of_pullbackFiberHom_eq_of_covering h1 h2 h3 h4 _ _
     (fun k ↦ Limits.pullback.snd (γ k) δ)
     (sieve_ofArrows_pullback_mem_topology hcov δ) fun k ↦ ?_
-  refine Functor.pullbackFiberHom_eq_of_baseChangeFiberMor_eq _ _
+  refine CategoryTheory.Functor.pullbackFiberHom_eq_of_baseChangeFiberMor_eq _ _
     (Limits.pullback.snd (γ k) δ) rfl ?_
   have key := h k i _ (Limits.pullback.snd (γ k) δ ≫ ε) (Limits.pullback.fst (γ k) δ) _
     (by rw [Category.assoc, h₁])
     (by rw [← hq k, ← Category.assoc, Limits.pullback.condition, Category.assoc, h₂])
-  rw [Functor.baseChangeFiberMor_baseChangeFiberMor] at key
-  rw [Functor.baseChangeFiberMor_baseChangeFiberMor,
-    Functor.baseChangeFiberMor_baseChangeFiberMor,
+  rw [CategoryTheory.Functor.baseChangeFiberMor_baseChangeFiberMor] at key
+  rw [CategoryTheory.Functor.baseChangeFiberMor_baseChangeFiberMor,
+    CategoryTheory.Functor.baseChangeFiberMor_baseChangeFiberMor,
     baseChangeFiberMor_congr m (Limits.pullback.condition (f := γ k) (g := δ)).symm
       (by rw [Category.assoc, h₂])
       (by rw [Limits.pullback.condition, Category.assoc, h₂])
@@ -188,3 +190,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

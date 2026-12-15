@@ -34,9 +34,10 @@ spelling of both the K-flatness development and Tag 03EU.
 * [The Stacks Project, Tag 03EU](https://stacks.math.columbia.edu/tag/03EU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 noncomputable section
 
@@ -72,3 +73,4 @@ end AlgebraicGeometry.SheafOfModules
 end
 
 end
+end Stacks

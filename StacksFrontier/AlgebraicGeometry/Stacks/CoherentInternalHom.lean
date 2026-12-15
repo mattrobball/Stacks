@@ -83,9 +83,10 @@ universe free, so no lift is needed.
 * [Stacks Project, Tag 07UE](https://stacks.math.columbia.edu/tag/07UE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t
 
@@ -106,7 +107,7 @@ local-generators form of finite local freeness is
 theorem isCoherentModule_internalHomSheaf (𝒳 : AlgebraicStacks.{u, t} B S hS)
     (ℱ 𝒢 : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))
-    (hℱ : ℱ.IsFiniteLocallyFreeOnSite) (h𝒢 : 𝒢.IsFinitePresentationOnSite) :
+    (hℱ : (SheafOfModules.IsFiniteLocallyFreeOnSite ℱ)) (h𝒢 : (SheafOfModules.IsFinitePresentationOnSite 𝒢)) :
     IsCoherentModule B S hS 𝒳
       ((FibredSite.ringedSite B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         SiteKind.fppf).internalHomSheaf ℱ 𝒢) := by
@@ -138,7 +139,7 @@ theorem isCoherent_internalHomSheaf (𝒳 : AlgebraicStacks.{u, t} B S hS)
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
     (ℱ 𝒢 : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))
-    (hℱ : ℱ.IsFiniteLocallyFreeOnSite) (h𝒢 : IsCoherent B S hS 𝒳 𝒢) :
+    (hℱ : (SheafOfModules.IsFiniteLocallyFreeOnSite ℱ)) (h𝒢 : IsCoherent B S hS 𝒳 𝒢) :
     IsCoherent B S hS 𝒳
       ((FibredSite.ringedSite B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         SiteKind.fppf).internalHomSheaf ℱ 𝒢) :=
@@ -148,3 +149,4 @@ theorem isCoherent_internalHomSheaf (𝒳 : AlgebraicStacks.{u, t} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

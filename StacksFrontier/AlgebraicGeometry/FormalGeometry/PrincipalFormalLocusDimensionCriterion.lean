@@ -109,7 +109,7 @@ Stacks 0EG2. The injectivity half is `Stacks.Algebraization.mono_comparisonMap`,
 unconditional. -/
 def ComparisonSurjectivity : Prop :=
   ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] (J b : Ideal B), J ≤ b →
-    ∀ (G : (complementZeroLocus B b : Scheme).Modules) [G.IsCoherent],
+    ∀ (G : (complementZeroLocus B b : Scheme).Modules) [(Root.SheafOfModules.IsCoherent G)],
       IsAdicComplete J B →
       (∃ K : DerivedCategory (ModuleCat.{v} B), Dualizing.IsDualizingComplex K) →
       (∀ x : (complementZeroLocus B b : Scheme),
@@ -134,7 +134,7 @@ the associated points of `ℱ` is assumed. This is
 `Stacks.Algebraization.mono_comparisonMap` at the principal ideal `(f)`. -/
 @[stacks 0H49 "injectivity"]
 theorem mono_comparisonMap_span_singleton (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (a : Ideal A) (f : A) (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent] :
+    (a : Ideal A) (f : A) (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     Mono (comparisonMap A (Ideal.span {f}) a F) :=
   mono_comparisonMap A (Ideal.span {f}) a F
 

@@ -30,65 +30,67 @@ separatedness used in the proof of [Stacks, Tag 0B9X].
 * [Stacks Project, Tag 0B9X](https://stacks.math.columbia.edu/tag/0B9X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Pseudofunctor CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Pseudofunctor CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 universe u
 
 namespace AlgebraicGeometry.RigidifiedPicard
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (σ : AlgebraicGeometry.Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
 
 /-- The member `U_i` of an open cover of a `k`-scheme `T`, as a `k`-scheme. -/
-abbrev coverObj (T : Over (Spec (.of k))) (𝒰 : T.left.OpenCover) (i : 𝒰.I₀) :
-    Over (Spec (.of k)) :=
+abbrev coverObj (T : Over (AlgebraicGeometry.Spec (.of k))) (𝒰 : T.left.OpenCover) (i : 𝒰.I₀) :
+    Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.mk (𝒰.f i ≫ T.hom)
 
 /-- The inclusion `U_i ⟶ T` of a member of an open cover, as a morphism of `k`-schemes. -/
-abbrev coverHom (T : Over (Spec (.of k))) (𝒰 : T.left.OpenCover) (i : 𝒰.I₀) :
+abbrev coverHom (T : Over (AlgebraicGeometry.Spec (.of k))) (𝒰 : T.left.OpenCover) (i : 𝒰.I₀) :
     coverObj T 𝒰 i ⟶ T :=
   Over.homMk (𝒰.f i)
 
 /-- The overlap `U_i ×_T U_j` of two members of an open cover, as a `k`-scheme. -/
-abbrev coverOverlap (T : Over (Spec (.of k))) (𝒰 : T.left.OpenCover) (i j : 𝒰.I₀) :
-    Over (Spec (.of k)) :=
+abbrev coverOverlap (T : Over (AlgebraicGeometry.Spec (.of k))) (𝒰 : T.left.OpenCover) (i j : 𝒰.I₀) :
+    Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.mk (pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i ≫ T.hom)
 
 /-- The first projection of an overlap. -/
-abbrev coverOverlapFst (T : Over (Spec (.of k))) (𝒰 : T.left.OpenCover) (i j : 𝒰.I₀) :
+abbrev coverOverlapFst (T : Over (AlgebraicGeometry.Spec (.of k))) (𝒰 : T.left.OpenCover) (i j : 𝒰.I₀) :
     coverOverlap T 𝒰 i j ⟶ coverObj T 𝒰 i :=
   Over.homMk (pullback.fst (𝒰.f i) (𝒰.f j))
 
 /-- The second projection of an overlap. -/
-abbrev coverOverlapSnd (T : Over (Spec (.of k))) (𝒰 : T.left.OpenCover) (i j : 𝒰.I₀) :
+abbrev coverOverlapSnd (T : Over (AlgebraicGeometry.Spec (.of k))) (𝒰 : T.left.OpenCover) (i j : 𝒰.I₀) :
     coverOverlap T 𝒰 i j ⟶ coverObj T 𝒰 j :=
   Over.homMk (pullback.snd (𝒰.f i) (𝒰.f j)) (pullback.condition_assoc _).symm
 
 /-- The two composites `U_i ×_T U_j ⟶ U_i ⟶ T` and `U_i ×_T U_j ⟶ U_j ⟶ T` agree. -/
-theorem coverOverlap_condition (T : Over (Spec (.of k))) (𝒰 : T.left.OpenCover) (i j : 𝒰.I₀) :
+theorem coverOverlap_condition (T : Over (AlgebraicGeometry.Spec (.of k))) (𝒰 : T.left.OpenCover) (i j : 𝒰.I₀) :
     coverOverlapFst T 𝒰 i j ≫ coverHom T 𝒰 i = coverOverlapSnd T 𝒰 i j ≫ coverHom T 𝒰 j := by
   ext
   exact pullback.condition
 
 /-- The base change to `X` of an open cover of `T` is an fpqc covering family of `X_T`. -/
-theorem baseChangeMap_coverHom_mem_fpqcPrecoverage (T : Over (Spec (.of k)))
+theorem baseChangeMap_coverHom_mem_fpqcPrecoverage (T : Over (AlgebraicGeometry.Spec (.of k)))
     (𝒰 : T.left.OpenCover) :
-    Presieve.ofArrows (fun i => pullback f (coverObj T 𝒰 i).hom)
+    Presieve.ofArrows (fun i => Limits.pullback f (coverObj T 𝒰 i).hom)
         (fun i => baseChangeMap f (coverHom T 𝒰 i)) ∈
-      Scheme.fpqcPrecoverage.{u} (pullback f T.hom) := by
-  have h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fppfPrecoverage T.left :=
-    Scheme.zariskiPrecoverage_le_fppfPrecoverage _ 𝒰.mem₀
-  apply Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} (Limits.pullback f T.hom) := by
+  have h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T.left :=
+    AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ 𝒰.mem₀
+  apply AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact Precoverage.mem_coverings_of_isPullback 𝒰.f h𝒰 (pullback.snd f T.hom)
     (fun i => baseChangeMap f (coverHom T 𝒰 i)) (fun i => pullback.snd f (coverObj T 𝒰 i).hom)
     fun i => Stacks.AlgebraicGeometry.Tag05JXGeneral.isPullback_baseChangeMap f _ _
       (coverHom T 𝒰 i).left (Over.w (coverHom T 𝒰 i)).symm
 
 /-- The base change to `X` of the overlap square of an open cover is a pullback square. -/
-theorem isPullback_baseChangeMap_coverOverlap (T : Over (Spec (.of k)))
+theorem isPullback_baseChangeMap_coverOverlap (T : Over (AlgebraicGeometry.Spec (.of k)))
     (𝒰 : T.left.OpenCover) (i j : 𝒰.I₀) :
     IsPullback (baseChangeMap f (coverOverlapFst T 𝒰 i j))
       (baseChangeMap f (coverOverlapSnd T 𝒰 i j))
@@ -107,19 +109,19 @@ theorem isPullback_baseChangeMap_coverOverlap (T : Over (Spec (.of k)))
 
 section Separated
 
-variable [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+variable [IsCurve k f] [IsProjectiveVariety k f] [AlgebraicGeometry.Smooth f]
 
 include hσ in
 /-- **A trivialisation along the section normalises a local trivialisation**: given an
 isomorphism `β : σ_T^*ℳ ≅ σ_T^*𝒩` of the restrictions of two invertible modules on `X_T` along
 `σ_T`, and `g : T' ⟶ T` over which `ℳ` and `𝒩` become isomorphic, there is an isomorphism of
 their pullbacks to `X_{T'}` whose restriction along `σ_{T'}` is the restriction of `β`. -/
-theorem exists_pullHom_section_eq {T T' : Over (Spec (.of k))}
-    (M N : (pullback f T.hom).Modules)
-    (hM : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-      (pullback f T.hom).ringCatSheaf.property M)
-    (hN : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-      (pullback f T.hom).ringCatSheaf.property N)
+theorem exists_pullHom_section_eq {T T' : Over (AlgebraicGeometry.Spec (.of k))}
+    (M N : (Limits.pullback f T.hom).Modules)
+    (hM : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+      (Limits.pullback f T.hom).ringCatSheaf.property M)
+    (hN : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+      (Limits.pullback f T.hom).ringCatSheaf.property N)
     (β : (modulePullbackPseudofunctor.map (sectionAt f σ hσ T).op.toLoc).toFunctor.obj M ≅
       (modulePullbackPseudofunctor.map (sectionAt f σ hσ T).op.toLoc).toFunctor.obj N)
     (g : T' ⟶ T)
@@ -132,11 +134,11 @@ theorem exists_pullHom_section_eq {T T' : Over (Spec (.of k))}
           (sectionAt_baseChangeMap f σ hσ g).symm := by
   have hsec : sectionAt f σ hσ T' ≫ pullback.snd f T'.hom = 𝟙 _ := pullback.lift_snd _ _ _
   have hc := isIso_c_baseChange_of_isCurve_of_section f σ hσ T'.hom
-  have hbij := fun (A B : (pullback f T.hom).Modules)
-      (hA : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-        (pullback f T.hom).ringCatSheaf.property A)
-      (hB : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-        (pullback f T.hom).ringCatSheaf.property B)
+  have hbij := fun (A B : (Limits.pullback f T.hom).Modules)
+      (hA : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+        (Limits.pullback f T.hom).ringCatSheaf.property A)
+      (hB : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+        (Limits.pullback f T.hom).ringCatSheaf.property B)
       (eAB : (modulePullbackPseudofunctor.map (baseChangeMap f g).op.toLoc).toFunctor.obj A ≅
         (modulePullbackPseudofunctor.map (baseChangeMap f g).op.toLoc).toFunctor.obj B) =>
     Stacks.Picard.bijective_pullHom_section' (baseChangeMap f g) (baseChangeMap f g)
@@ -167,15 +169,15 @@ include hσ in
 along the sections to the restriction of one `β` downstairs, then their pullbacks to any `W`
 mapping to both (compatibly over `T`) agree, being determined by their restriction along `σ_W`
 ([Stacks, Tag 0B9U]). -/
-theorem pullHom_eq_of_pullHom_section_eq {T : Over (Spec (.of k))}
-    (M N : (pullback f T.hom).Modules)
-    (hM : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-      (pullback f T.hom).ringCatSheaf.property M)
-    (hN : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-      (pullback f T.hom).ringCatSheaf.property N)
+theorem pullHom_eq_of_pullHom_section_eq {T : Over (AlgebraicGeometry.Spec (.of k))}
+    (M N : (Limits.pullback f T.hom).Modules)
+    (hM : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+      (Limits.pullback f T.hom).ringCatSheaf.property M)
+    (hN : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+      (Limits.pullback f T.hom).ringCatSheaf.property N)
     (β : (modulePullbackPseudofunctor.map (sectionAt f σ hσ T).op.toLoc).toFunctor.obj M ⟶
       (modulePullbackPseudofunctor.map (sectionAt f σ hσ T).op.toLoc).toFunctor.obj N)
-    {U₁ U₂ W : Over (Spec (.of k))} (g₁ : U₁ ⟶ T) (g₂ : U₂ ⟶ T)
+    {U₁ U₂ W : Over (AlgebraicGeometry.Spec (.of k))} (g₁ : U₁ ⟶ T) (g₂ : U₂ ⟶ T)
     (ψ₁ : (modulePullbackPseudofunctor.map (baseChangeMap f g₁).op.toLoc).toFunctor.obj M ⟶
       (modulePullbackPseudofunctor.map (baseChangeMap f g₁).op.toLoc).toFunctor.obj N)
     (ψ₂ : (modulePullbackPseudofunctor.map (baseChangeMap f g₂).op.toLoc).toFunctor.obj M ⟶
@@ -234,12 +236,12 @@ include hσ in
 /-- **Normalised local isomorphisms agree on the overlaps of an open cover**: if `ψ_i` over
 `U_i ⟶ T` restrict along the sections to the restriction of one `β`, then their pullbacks along
 any `a₁ : Y ⟶ X_{U_{i₁}}` and `a₂ : Y ⟶ X_{U_{i₂}}` over the same `q : Y ⟶ X_T` agree. -/
-theorem pullHom_coverHom_eq_of_pullHom_section_eq {T : Over (Spec (.of k))}
-    (𝒰 : T.left.OpenCover) (M N : (pullback f T.hom).Modules)
-    (hM : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-      (pullback f T.hom).ringCatSheaf.property M)
-    (hN : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-      (pullback f T.hom).ringCatSheaf.property N)
+theorem pullHom_coverHom_eq_of_pullHom_section_eq {T : Over (AlgebraicGeometry.Spec (.of k))}
+    (𝒰 : T.left.OpenCover) (M N : (Limits.pullback f T.hom).Modules)
+    (hM : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+      (Limits.pullback f T.hom).ringCatSheaf.property M)
+    (hN : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+      (Limits.pullback f T.hom).ringCatSheaf.property N)
     (β : (modulePullbackPseudofunctor.map (sectionAt f σ hσ T).op.toLoc).toFunctor.obj M ⟶
       (modulePullbackPseudofunctor.map (sectionAt f σ hσ T).op.toLoc).toFunctor.obj N)
     (ψ : ∀ i, (modulePullbackPseudofunctor.map
@@ -253,8 +255,8 @@ theorem pullHom_coverHom_eq_of_pullHom_section_eq {T : Over (Spec (.of k))}
         (coverOverlapFst T 𝒰 i₁ i₂ ≫ coverHom T 𝒰 i₁)).op.toLoc).toFunctor.obj M ≅
       (modulePullbackPseudofunctor.map (baseChangeMap f
         (coverOverlapFst T 𝒰 i₁ i₂ ≫ coverHom T 𝒰 i₁)).op.toLoc).toFunctor.obj N)
-    {Y : Scheme.{u}} (q : Y ⟶ pullback f T.hom) (a₁ : Y ⟶ pullback f (coverObj T 𝒰 i₁).hom)
-    (a₂ : Y ⟶ pullback f (coverObj T 𝒰 i₂).hom)
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ Limits.pullback f T.hom) (a₁ : Y ⟶ Limits.pullback f (coverObj T 𝒰 i₁).hom)
+    (a₂ : Y ⟶ Limits.pullback f (coverObj T 𝒰 i₂).hom)
     (ha₁ : a₁ ≫ baseChangeMap f (coverHom T 𝒰 i₁) = q)
     (ha₂ : a₂ ≫ baseChangeMap f (coverHom T 𝒰 i₂) = q) :
     pullHom (ψ i₁) a₁ q q ha₁ ha₁ = pullHom (ψ i₂) a₂ q q ha₂ ha₂ := by
@@ -284,29 +286,29 @@ vanishes on every member of an open cover of `T` is zero. The local trivialisati
 normalised against a trivialisation along `σ_T` (`exists_pullHom_section_eq`); on an overlap
 `U_i ×_T U_j` the two normalised trivialisations have the same restriction along the section,
 hence agree ([Stacks, Tag 0B9U]), and they descend along the fpqc covering `{X_{U_i} ⟶ X_T}`. -/
-theorem eq_zero_of_forall_kernelMap_coverHom_eq_zero (T : Over (Spec (.of k)))
+theorem eq_zero_of_forall_kernelMap_coverHom_eq_zero (T : Over (AlgebraicGeometry.Spec (.of k)))
     (𝒰 : T.left.OpenCover) (c : kernelAt f σ hσ T)
     (hc : ∀ i, kernelMap f σ hσ (coverHom T 𝒰 i) c = 0) : c = 0 := by
   classical
   apply Subtype.ext
   change c.val = 0
-  set N := Stacks.Picard.picardRepresentative (pullback f T.hom).toRingedSpace c.val
-  have hLinv : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-      (pullback f T.hom).ringCatSheaf.property N.obj := N.property
-  have hOinv : Stacks.SheafOfModules.IsInvertible (pullback f T.hom).presheaf
-      (pullback f T.hom).ringCatSheaf.property (SheafOfModules.unit
-          (pullback f T.hom).ringCatSheaf) :=
+  set N := Stacks.Picard.picardRepresentative (Limits.pullback f T.hom).toRingedSpace c.val
+  have hLinv : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+      (Limits.pullback f T.hom).ringCatSheaf.property N.obj := N.property
+  have hOinv : Stacks.SheafOfModules.IsInvertible (Limits.pullback f T.hom).presheaf
+      (Limits.pullback f T.hom).ringCatSheaf.property (SheafOfModules.unit
+          (Limits.pullback f T.hom).ringCatSheaf) :=
     Stacks.SheafOfModules.isInvertible_unit _ _
   obtain ⟨β⟩ := Stacks.Picard.nonempty_pullHomIso_of_schemePullbackClass_eq_zero
     (sectionAt f σ hσ T) c.val c.property
   have hloc : ∀ i, Stacks.Picard.schemePullbackClass (baseChangeMap f (coverHom T 𝒰 i)) c.val = 0 :=
     fun i => congrArg Subtype.val (hc i)
-  have etriv : ∀ {V : Over (Spec (.of k))} (i : 𝒰.I₀) (b' : V ⟶ coverObj T 𝒰 i),
+  have etriv : ∀ {V : Over (AlgebraicGeometry.Spec (.of k))} (i : 𝒰.I₀) (b' : V ⟶ coverObj T 𝒰 i),
       Nonempty ((modulePullbackPseudofunctor.map
           (baseChangeMap f b' ≫ baseChangeMap f (coverHom T 𝒰 i)).op.toLoc).toFunctor.obj N.obj ≅
         (modulePullbackPseudofunctor.map
           (baseChangeMap f b' ≫ baseChangeMap f (coverHom T 𝒰 i)).op.toLoc).toFunctor.obj
-            (SheafOfModules.unit (pullback f T.hom).ringCatSheaf)) := by
+            (SheafOfModules.unit (Limits.pullback f T.hom).ringCatSheaf)) := by
     intro V i b'
     refine Stacks.Picard.nonempty_pullHomIso_of_schemePullbackClass_eq_zero _ c.val ?_
     rw [← Stacks.Picard.schemePullbackClass_comp, hloc i]
@@ -315,7 +317,7 @@ theorem eq_zero_of_forall_kernelMap_coverHom_eq_zero (T : Over (Spec (.of k)))
           (baseChangeMap f (coverHom T 𝒰 i)).op.toLoc).toFunctor.obj N.obj ≅
         (modulePullbackPseudofunctor.map
           (baseChangeMap f (coverHom T 𝒰 i)).op.toLoc).toFunctor.obj
-            (SheafOfModules.unit (pullback f T.hom).ringCatSheaf),
+            (SheafOfModules.unit (Limits.pullback f T.hom).ringCatSheaf),
       pullHom ψ.hom (sectionAt f σ hσ (coverObj T 𝒰 i)) _ _ rfl rfl =
         pullHom β.hom (coverHom T 𝒰 i).left _ _
           (sectionAt_baseChangeMap f σ hσ (coverHom T 𝒰 i)).symm
@@ -346,3 +348,4 @@ end Separated
 end AlgebraicGeometry.RigidifiedPicard
 
 end
+end Stacks

@@ -38,6 +38,7 @@ family is not the sections of a quasi-coherent sheaf. It is passed as a hypothes
 imposed on the type, since the divisor applications verify it by hand.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -45,8 +46,9 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The quotient of two quasi-coherent ideal sheaves.** For sheaves of ideals `ℐ` and `𝒥` on a
 scheme `X`, with `𝒥` finitely generated on every affine open, this is the sheaf of ideals whose
@@ -76,13 +78,13 @@ def colon (I J : X.IdealSheafData)
 theorem ideal_colon (I J : X.IdealSheafData)
     (hJ : ∀ U : X.affineOpens, (J.ideal U : Submodule Γ(X, U) Γ(X, U)).FG)
     (U : X.affineOpens) :
-    (I.colon J hJ).ideal U =
+    ((IdealSheafData.colon I J hJ)).ideal U =
       (I.ideal U).colon ((J.ideal U : Ideal Γ(X, U)) : Set Γ(X, U)) := rfl
 
 /-- The defining property of the quotient: multiplying by `𝒥` lands back inside `ℐ`. -/
 theorem mul_colon_le (I J : X.IdealSheafData)
     (hJ : ∀ U : X.affineOpens, (J.ideal U : Submodule Γ(X, U) Γ(X, U)).FG) :
-    J * I.colon J hJ ≤ I := fun U => by
+    J * (IdealSheafData.colon I) J hJ ≤ I := fun U => by
   refine Ideal.mul_le.mpr fun a ha b hb => ?_
   simpa only [smul_eq_mul, mul_comm a b] using (Submodule.mem_colon.mp hb) a ha
 
@@ -90,7 +92,7 @@ theorem mul_colon_le (I J : X.IdealSheafData)
 contained in `ℐ : 𝒥` exactly when `𝒥 · 𝒦 ≤ ℐ`. -/
 theorem le_colon_iff {I J K : X.IdealSheafData}
     (hJ : ∀ U : X.affineOpens, (J.ideal U : Submodule Γ(X, U) Γ(X, U)).FG) :
-    K ≤ I.colon J hJ ↔ J * K ≤ I := by
+    K ≤ (IdealSheafData.colon I J hJ) ↔ J * K ≤ I := by
   refine ⟨fun h => le_trans (fun U => Ideal.mul_mono_right (h U)) (mul_colon_le I J hJ),
     fun h U => fun a ha => Submodule.mem_colon.mpr fun b hb => ?_⟩
   simpa only [smul_eq_mul, mul_comm a b] using h U (Ideal.mul_mem_mul hb ha)
@@ -98,3 +100,4 @@ theorem le_colon_iff {I J K : X.IdealSheafData}
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

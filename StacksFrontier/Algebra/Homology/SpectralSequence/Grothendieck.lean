@@ -42,13 +42,15 @@ and boundaries) are properties of that presentation. The subobjects `F^pK^n`, `Z
 * [Stacks, Tag 0132]
 -/
 
+namespace Stacks
 public section
 
 universe w w' w'' v v' v'' u u' u''
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -71,12 +73,12 @@ filtration on each `H^n(K)`, and converges to `H^*(K)`. -/
   sga "4½ Arcata 2.3.4" "more general"]
 theorem exists_spectralSequence_rightDerivedFunctorPlus_comp (F : A ⥤ B) (G : B ⥤ C)
     [F.Additive] [G.Additive] [EnoughInjectives A] [EnoughInjectives B]
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) (X : DerivedCategory.Plus A) :
+    (hFG : ∀ I : A, Injective I → (rightAcyclic G (F.obj I))) (X : DerivedCategory.Plus A) :
     ∃ K : FilteredObject (CochainComplex C ℤ) ℤᵒᵖ,
       (∀ n : ℤ, Nonempty (K.X.homology n ≅
         (DerivedCategory.Plus.homologyFunctor C n).obj
           ((F ⋙ G).rightDerivedFunctorPlus.obj X))) ∧
-      K.filtration.IsDegreewiseFinite ∧
+      (Filtration.IsDegreewiseFinite K.filtration) ∧
       ∀ (Fil : ∀ (_p n : ℤ), Subobject (K.X.X n))
         (_ : ∀ p n : ℤ, Fil p n = Subobject.mk ((K.filtration.ι.app (op p)).f n))
         (Z : ∀ (_r _p n : ℤ), Subobject (K.X.X n))
@@ -92,7 +94,7 @@ theorem exists_spectralSequence_rightDerivedFunctorPlus_comp (F : A ⥤ B) (G : 
         (_ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
           cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n))),
         (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-          (G.rightDerivedPlus p).obj
+          ((rightDerivedPlus G p)).obj
             ((DerivedCategory.Plus.homologyFunctor B q).obj (F.rightDerivedFunctorPlus.obj X)))) ∧
         (∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 0).X (p, n - p))}.Finite) ∧
         (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ FH n a = ⊤ ∧ FH n b = ⊥) ∧
@@ -107,20 +109,20 @@ theorem exists_spectralSequence_rightDerivedFunctorPlus_comp (F : A ⥤ B) (G : 
               Fil p n ⊓ (Subobject.«exists» (K.X.d (n - 1) n)).obj (Fil (p - r) (n - 1)) ⊔
                 Fil (p + 1) n)
             (imageSubobject (K.X.d (n - 1) n) ⊓ Fil p n ⊔ Fil (p + 1) n)) := by
-  let β := whiskerRight (mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).inv
+  let β := Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).inv
       DerivedCategory.Plus.Qh ≫
-    whiskerLeft F.mapHomotopyCategoryPlus G.rightDerivedFunctorPlusUnith ≫
-    whiskerRight F.rightDerivedFunctorPlusUnith G.rightDerivedFunctorPlus
+    Functor.whiskerLeft F.mapHomotopyCategoryPlus G.rightDerivedFunctorPlusUnith ≫
+    Functor.whiskerRight F.rightDerivedFunctorPlusUnith G.rightDerivedFunctorPlus
   let t := (F ⋙ G).rightDerivedFunctorPlus.rightDerivedDesc
     (F ⋙ G).rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso A)
     (F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus) β
-  have ht : (F ⋙ G).rightDerivedFunctorPlusUnith ≫ whiskerLeft DerivedCategory.Plus.Qh t = β :=
+  have ht : (F ⋙ G).rightDerivedFunctorPlusUnith ≫ Functor.whiskerLeft DerivedCategory.Plus.Qh t = β :=
     Functor.rightDerived_fac _ _ _ _ _
   have : IsIso t := (isIso_iff_rightAcyclic_obj_injective F G t ht).2 hFG
   obtain ⟨M, ⟨eM⟩⟩ :=
     DerivedCategory.Plus.exists_iso_Q_obj (F.rightDerivedFunctorPlus.obj X)
   obtain ⟨n₀, hn₀⟩ := M.property
-  obtain ⟨I, hI⟩ := M.obj.exists_cartanEilenbergResolution n₀
+  obtain ⟨I, hI⟩ := (CochainComplex.exists_cartanEilenbergResolution M.obj n₀)
   let L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ) :=
     ((G.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj I.bicomplex
@@ -137,21 +139,22 @@ theorem exists_spectralSequence_rightDerivedFunctorPlus_comp (F : A ⥤ B) (G : 
       (DerivedCategory.Plus.homologyFunctor B q).obj (F.rightDerivedFunctorPlus.obj X) :=
     fun q => ((DerivedCategory.homologyFunctorFactors B q).app M.obj).symm ≪≫
       (DerivedCategory.Plus.homologyFunctor B q).mapIso eM
-  refine ⟨L.totalFiltration₂, fun n => ?_, L.isDegreewiseFinite_totalFiltration₂ hfin,
+  refine ⟨(HomologicalComplex₂.totalFiltration₂ L), fun n => ?_, (HomologicalComplex₂.isDegreewiseFinite_totalFiltration₂ L hfin),
     fun Fil hFil Z hZ D hD FH hFH => ?_⟩
   · obtain ⟨e⟩ := h3 n
     exact ⟨e ≪≫ (DerivedCategory.Plus.homologyFunctor C n).mapIso
       (G.rightDerivedFunctorPlus.mapIso eM ≪≫ (asIso (t.app X)).symm)⟩
   · obtain ⟨E, e, -, hδ, -, -, -⟩ :=
-      CochainComplex.exists_cohomologicalSpectralSequence L.totalFiltration₂ Fil hFil Z hZ D hD
-    obtain ⟨-, -, hE2⟩ := L.exists_iso_pages_totalFiltration₂ Fil hFil Z hZ D hD E e hδ
+      CochainComplex.exists_cohomologicalSpectralSequence (HomologicalComplex₂.totalFiltration₂ L) Fil hFil Z hZ D hD
+    obtain ⟨-, -, hE2⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₂ L Fil hFil Z hZ D hD E e hδ)
     obtain ⟨c₁, c₂, c₃, c₄, -⟩ :=
-      L.isBounded_and_converges_totalFiltration₂ hfin Fil hFil Z hZ D hD FH hFH E e
+      (HomologicalComplex₂.isBounded_and_converges_totalFiltration₂ L hfin Fil hFil Z hZ D hD FH hFH E e)
     refine ⟨E, e, fun p q => ?_, c₁, c₂, c₃, c₄⟩
     obtain ⟨e₂⟩ := hE2 p q
     obtain ⟨e₂'⟩ := h2 p q
-    exact ⟨e₂ ≪≫ e₂' ≪≫ (G.rightDerivedPlus p).mapIso (eH q)⟩
+    exact ⟨e₂ ≪≫ e₂' ≪≫ ((rightDerivedPlus G p)).mapIso (eH q)⟩
 
 end CategoryTheory.Functor
 
 end
+end Stacks

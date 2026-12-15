@@ -150,10 +150,10 @@ invertibility of the comparison maps `Stacks.CechSite.conerveSectionsMap`. -/
 noncomputable def sliceCechCosimplicialObjectIsoAmitsurOfPowerSections
     (hpow : powerSections (Over.mk h) H ≅
       powerSections (Over.mk h) Γ ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ algebraMapArrow R A)
+    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ AlgebraicTopology.algebraMapArrow R A)
     (hiso : ∀ n : SimplexCategory, IsIso (conerveSectionsMap (Over.mk h) Γ n)) :
     sliceCechCosimplicialObject (PreZeroHypercover.singleton.{max uR uA uM} h) H ≅
-      (amitsurAugmentation R A M).right :=
+      (AlgebraicTopology.amitsurAugmentation R A M).right :=
   sliceSingletonCechCosimplicialIso.{max uR uA uM} h H ≪≫ hpow ≪≫
     Functor.isoWhiskerRight (conerveSectionsIso (Over.mk h) Γ hiso).symm
         (amitsurCoefficients.{uR, uA, uM} R M) ≪≫
@@ -166,7 +166,7 @@ covering `{V → T}` with coefficients `H` on the slice vanishes, under the hypo
 theorem isZero_sliceCechCohomology_singleton_succ_of_powerSections [Module.FaithfullyFlat R A]
     (hpow : powerSections (Over.mk h) H ≅
       powerSections (Over.mk h) Γ ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ algebraMapArrow R A)
+    (harrow : sectionsTerminalArrow (Over.mk h) Γ ≅ AlgebraicTopology.algebraMapArrow R A)
     (hiso : ∀ n : SimplexCategory, IsIso (conerveSectionsMap (Over.mk h) Γ n)) (p : ℕ) :
     IsZero (sliceCechCohomology (PreZeroHypercover.singleton.{max uR uA uM} h) H (p + 1)) :=
   (exactAt_amitsurCochainComplex_succ R A M p).isZero_homology.of_iso
@@ -195,10 +195,10 @@ noncomputable def sliceCechCosimplicialObjectIsoAmitsurOfAdjunction (adj : L ⊣
     [G.Faithful] [PreservesLimitsOfSize.{0, 0} G] (a : CommAlgCat.{max uR uA} (ULift.{uA} R))
     (hpow : powerSections (G.obj (op a)) H ≅
       powerSections (G.obj (op a)) L.leftOp ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (G.obj (op a)) L.leftOp ≅ algebraMapArrow R A) :
+    (harrow : sectionsTerminalArrow (G.obj (op a)) L.leftOp ≅ AlgebraicTopology.algebraMapArrow R A) :
     sliceCechCosimplicialObject
         (PreZeroHypercover.singleton.{max uR uA uM} (G.obj (op a)).hom) H ≅
-      (amitsurAugmentation R A M).right :=
+      (AlgebraicTopology.amitsurAugmentation R A M).right :=
   sliceCechCosimplicialObjectIsoAmitsurOfPowerSections (G.obj (op a)).hom H L.leftOp hpow harrow
     (fun n => isIso_conerveSectionsMap_of_adjunction adj a n)
 
@@ -209,7 +209,7 @@ noncomputable def sliceCechComplexIsoAmitsurOfAdjunction (adj : L ⊣ G) [G.Full
     [PreservesLimitsOfSize.{0, 0} G] (a : CommAlgCat.{max uR uA} (ULift.{uA} R))
     (hpow : powerSections (G.obj (op a)) H ≅
       powerSections (G.obj (op a)) L.leftOp ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (G.obj (op a)) L.leftOp ≅ algebraMapArrow R A) :
+    (harrow : sectionsTerminalArrow (G.obj (op a)) L.leftOp ≅ AlgebraicTopology.algebraMapArrow R A) :
     sliceCechComplex (PreZeroHypercover.singleton.{max uR uA uM} (G.obj (op a)).hom) H ≅
       amitsurCochainComplex R A M :=
   sliceCechComplexIsoOfCosimplicialIso
@@ -224,7 +224,7 @@ theorem isZero_sliceCechCohomology_singleton_succ_of_adjunction_of_powerSections
     [PreservesLimitsOfSize.{0, 0} G] (a : CommAlgCat.{max uR uA} (ULift.{uA} R))
     (hpow : powerSections (G.obj (op a)) H ≅
       powerSections (G.obj (op a)) L.leftOp ⋙ amitsurCoefficients.{uR, uA, uM} R M)
-    (harrow : sectionsTerminalArrow (G.obj (op a)) L.leftOp ≅ algebraMapArrow R A)
+    (harrow : sectionsTerminalArrow (G.obj (op a)) L.leftOp ≅ AlgebraicTopology.algebraMapArrow R A)
     (p : ℕ) :
     IsZero (sliceCechCohomology
       (PreZeroHypercover.singleton.{max uR uA uM} (G.obj (op a)).hom) H (p + 1)) :=

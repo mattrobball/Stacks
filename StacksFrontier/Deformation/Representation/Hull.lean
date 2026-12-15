@@ -36,9 +36,10 @@ All in the namespace `Deformation`.
 * [Stacks Project, Tag 0DVT](https://stacks.math.columbia.edu/tag/0DVT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] HasExt.standard
@@ -148,3 +149,4 @@ theorem exists_hull_isomorphismClasses_representation (V : Type m) [AddCommGroup
 end Deformation
 
 end
+end Stacks

@@ -96,21 +96,23 @@ source's regular schemes of finite type over a field; part (4) holds for every p
 * [Stacks Project, Tag 0FXU](https://stacks.math.columbia.edu/tag/0FXU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedSectionsLeray in
 /-- **Hypercohomology of a complex supported at a closed point is its derived stalk there.**
 For `L` in `D(𝒪_X)` with cohomology sheaves supported on the closed point `x`, the vanishing of
 `H^n(X, L)` forces the vanishing of `H^n(L_x)`. -/
-theorem isZero_homology_derivedStalk_of_isZero_homology_globalSections (X : Scheme.{u}) (x : X)
+theorem isZero_homology_derivedStalk_of_isZero_homology_globalSections (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hx : IsClosed ({x} : Set X)) (L : DerivedCategory X.Modules)
     (hL : CohomologySupportedOn X.ringCatSheaf ({x} : Set X) L) (n : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
@@ -128,16 +130,16 @@ theorem isZero_homology_derivedStalk_of_isZero_homology_globalSections (X : Sche
     inst L n).mp h
   have h2 := h1.of_iso (Stacks.Cohomology.SupportedComplexes.homologyIsoDerivedStalk
     X.toRingedSpace x hx L hL n).symm
-  have h3 := h2.of_iso (((ModuleCat.restrictScalars
+  have h3 := h2.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars
     (Stacks.Cohomology.SupportedComplexes.structureSheafGermTop X.toRingedSpace
-      x)).mapDerivedCategoryHomologyIso n).app
+      x)) n)).app
         ((SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategory.obj L)).symm
   exact ModuleCat.isZero_iff_subsingleton.mpr ((ModuleCat.isZero_iff_subsingleton
     (R := (structureSheafRing X.toRingedSpace).obj.obj (op (⊤ : Opens X.carrier)))).mp h3)
 
 /-- **The shifted form**: for `L` supported on the closed point `x`, the vanishing of
 `H^0(X, L[n])` forces the vanishing of `H^n(L_x)`. -/
-theorem isZero_homology_derivedStalk_of_isZero_homology_globalSections_shift (X : Scheme.{u})
+theorem isZero_homology_derivedStalk_of_isZero_homology_globalSections_shift (X : AlgebraicGeometry.Scheme.{u})
     (x : X) (hx : IsClosed ({x} : Set X)) (L : DerivedCategory X.Modules)
     (hL : CohomologySupportedOn X.ringCatSheaf ({x} : Set X) L) (n : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
@@ -170,7 +172,7 @@ def bifunctorShiftShiftIso {C : Type*} [Category* C] [HasShift C ℤ] (F : C ⥤
 
 /-- The derived tensor product of the ringed site of opens commutes with shifts in both
 variables: `A[a] ⊗^𝐋 B[b] ≅ (A ⊗^𝐋 B)[a + b]`. -/
-def derivedTensorShiftShiftIso (X : Scheme.{u}) (A B : DerivedCategory X.Modules) (a b : ℤ) :
+def derivedTensorShiftShiftIso (X : AlgebraicGeometry.Scheme.{u}) (A B : DerivedCategory X.Modules) (a b : ℤ) :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor
         (Stacks.SheafOfModules.ringedSite X.sheaf)).obj (A⟦a⟧)).obj (B⟦b⟧) ≅
       (((Stacks.SheafOfModules.derivedTensorProductFunctor
@@ -185,20 +187,20 @@ section Tensor
 
 /-- The derived tensor product `K ⊗^𝐋_{𝒪_X} 𝒪_x`, formed with the derived tensor product of the
 ringed site of opens of `X` in which [Stacks, Tag 0G02] is stated. -/
-abbrev derivedTensorSkyscraper (X : Scheme.{u}) (x : X) (K : DerivedCategory X.Modules) :
+abbrev derivedTensorSkyscraper (X : AlgebraicGeometry.Scheme.{u}) (x : X) (K : DerivedCategory X.Modules) :
     DerivedCategory X.Modules :=
   ((Stacks.SheafOfModules.derivedTensorProductFunctor
     (Stacks.SheafOfModules.ringedSite X.sheaf)).obj K).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj (residueFieldSkyscraperSheaf X x))
 
 /-- The two derived tensor products of `K` with the skyscraper `𝒪_x` agree. -/
-def derivedTensorSkyscraperIso (X : Scheme.{u}) (x : X) (K : DerivedCategory X.Modules) :
+def derivedTensorSkyscraperIso (X : AlgebraicGeometry.Scheme.{u}) (x : X) (K : DerivedCategory X.Modules) :
     derivedTensorSkyscraper X x K ≅ derivedTensorResidueFieldSkyscraper X x K :=
   RingedSite.derivedTensorObjIso (Stacks.SheafOfModules.ringedSite X.sheaf) K
     ((DerivedCategory.singleFunctor X.Modules 0).obj (residueFieldSkyscraperSheaf X x))
 
 /-- `K ⊗^𝐋_{𝒪_X} 𝒪_x` has its cohomology sheaves supported on the closed point `x`. -/
-theorem cohomologySupportedOn_derivedTensorResidueFieldSkyscraper (X : Scheme.{u}) (x : X)
+theorem cohomologySupportedOn_derivedTensorResidueFieldSkyscraper (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hx : IsClosed ({x} : Set X)) (K : DerivedCategory X.Modules) :
     CohomologySupportedOn X.ringCatSheaf ({x} : Set X)
       (derivedTensorResidueFieldSkyscraper X x K) := by
@@ -209,7 +211,7 @@ theorem cohomologySupportedOn_derivedTensorResidueFieldSkyscraper (X : Scheme.{u
     X.sheaf ({x} : Set X) K _ hO
 
 /-- An isomorphism `L ≅ L'` transfers the vanishing of `H^n(X, L)` to that of `H^n(X, L')`. -/
-private theorem isZero_homology_globalSections_of_iso (X : Scheme.{u})
+private theorem isZero_homology_globalSections_of_iso (X : AlgebraicGeometry.Scheme.{u})
     {L L' : DerivedCategory X.Modules} (e : L ≅ L') (n : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
       ((Stacks.Cohomology.ModuleSections.derivedModuleGlobalSections
@@ -222,7 +224,7 @@ private theorem isZero_homology_globalSections_of_iso (X : Scheme.{u})
       (Stacks.SheafOfModules.ringedSite X.sheaf)).mapIso e)).symm
 
 /-- **The vanishing of `H^i(X, K ⊗^𝐋 𝒪_x)` is the vanishing of `H^i(K_x ⊗^𝐋 κ(x))`.** -/
-theorem isZero_homology_derivedStalk_derivedTensorResidueFieldSkyscraper (X : Scheme.{u}) (x : X)
+theorem isZero_homology_derivedStalk_derivedTensorResidueFieldSkyscraper (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hx : IsClosed ({x} : Set X)) (K : DerivedCategory X.Modules) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
       ((Stacks.Cohomology.ModuleSections.derivedModuleGlobalSections
@@ -244,7 +246,7 @@ field is), x a closed point and K perfect: H^i(X, -) is the cohomology of the de
 sections of the ringed site of opens, and H^i(K)|_U = 0 is read as the vanishing of the stalk of \
 H^i(K) at every point of U"]
 theorem exists_mem_isZero_stalkHomology_of_isZero_homology_globalSections_derivedTensor
-    (X : Scheme.{u}) [IsNoetherian X] (x : X) (hx : IsClosed ({x} : Set X))
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X) (hx : IsClosed ({x} : Set X))
     (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
       ((Stacks.Cohomology.ModuleSections.derivedModuleGlobalSections
@@ -261,7 +263,7 @@ theorem exists_mem_isZero_stalkHomology_of_isZero_homology_globalSections_derive
 field is), x a closed point and K perfect: if H^i(X, K ⊗^L 𝒪_x) = 0 for all i then every \
 cohomology sheaf of K has vanishing stalk at every point of an open neighbourhood of x"]
 theorem exists_mem_forall_isZero_stalkHomology_of_isZero_homology_globalSections_derivedTensor
-    (X : Scheme.{u}) [IsNoetherian X] (x : X) (hx : IsClosed ({x} : Set X))
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X) (hx : IsClosed ({x} : Set X))
     (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ i : ℤ, IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
       ((Stacks.Cohomology.ModuleSections.derivedModuleGlobalSections
@@ -274,7 +276,7 @@ theorem exists_mem_forall_isZero_stalkHomology_of_isZero_homology_globalSections
 
 /-- If `H^0(X, K[a] ⊗^𝐋 𝒪_x[b]) = 0` then `H^{a+b}(K_x ⊗^𝐋 κ(x)) = 0`. -/
 theorem isZero_homology_derivedStalk_of_isZero_homology_globalSections_derivedTensor_shift
-    (X : Scheme.{u}) (x : X) (hx : IsClosed ({x} : Set X)) (K : DerivedCategory X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) (hx : IsClosed ({x} : Set X)) (K : DerivedCategory X.Modules)
     (a b : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((Stacks.Cohomology.ModuleSections.derivedModuleGlobalSections
@@ -295,10 +297,10 @@ theorem isZero_homology_derivedStalk_of_isZero_homology_globalSections_derivedTe
 end Tensor
 
 /-- A regular scheme of finite type over a field is Noetherian. -/
-theorem isNoetherian_of_isRegular_of_finiteType (k : Type u) [Field k] (X : Scheme.{u})
-    (sX : X ⟶ Spec (CommRingCat.of k)) [QuasiCompact sX] (hX : IsRegular X) : IsNoetherian X := by
-  have : IsLocallyNoetherian X := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).1
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace sX
+theorem isNoetherian_of_isRegular_of_finiteType (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (sX : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.QuasiCompact sX] (hX : IsRegular X) : AlgebraicGeometry.IsNoetherian X := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).1
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace sX
   exact {}
 
 /-- **[Stacks, Tag 0G03] part (1).** Let `k` be a field, `X` a regular scheme of finite type
@@ -311,8 +313,8 @@ Ext^i_X(𝒪_x, K) is Hom_{D(𝒪_X)}(𝒪_x, K[i]); d_x = dim 𝒪_{X,x} is the
 ringKrullDim 𝒪_{X,x} = d, produced by the conclusion; H^{i-d_x}(K)|_U = 0 is read as the vanishing \
 of the stalk of H^{i-d_x}(K) at every point of U"]
 theorem exists_mem_isZero_stalkHomology_of_subsingleton_hom_from_residueFieldSkyscraper
-    (k : Type u) [Field k] (X : Scheme.{u}) (sX : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType sX] [QuasiCompact sX] (hX : IsRegular X)
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (sX : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.QuasiCompact sX] (hX : IsRegular X)
     (x : X) (hx : IsClosed ({x} : Set X))
     (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (i : ℤ)
@@ -322,7 +324,7 @@ theorem exists_mem_isZero_stalkHomology_of_subsingleton_hom_from_residueFieldSky
       ∃ U : Opens X.carrier, x ∈ U ∧ ∀ y : X, y ∈ U →
         IsZero (SheafOfModules.stalkObj X.ringCatSheaf y
           ((DerivedCategory.homologyFunctor X.Modules (i - d)).obj K)) := by
-  have : IsNoetherian X := isNoetherian_of_isRegular_of_finiteType k X sX hX
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isRegular_of_finiteType k X sX hX
   have := isCoherent_residueFieldSkyscraperSheaf X x hx
   obtain ⟨d, hd, e, -⟩ := exists_ringKrullDim_eq_and_homAddEquiv_homologyDerivedTensor k X sX
     hX x hx (residueFieldSkyscraperSheaf X x) (residueFieldSkyscraperSheaf X x)
@@ -341,7 +343,7 @@ cohomology sheaf of a perfect `K` on a Noetherian scheme vanishes near `x`, then
 vanish on one common neighbourhood of `x`: outside the cohomological bounds of `K` every
 cohomology sheaf vanishes, and the neighbourhoods of the finitely many degrees inside them have
 open intersection. -/
-theorem exists_mem_forall_isZero_stalkHomology_of_forall_exists (X : Scheme.{u}) [IsNoetherian X]
+theorem exists_mem_forall_isZero_stalkHomology_of_forall_exists (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (x : X) (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ i : ℤ, ∃ U : Opens X.carrier, x ∈ U ∧ ∀ y : X, y ∈ U →
       IsZero (SheafOfModules.stalkObj X.ringCatSheaf y
@@ -372,8 +374,8 @@ neighbourhood of `x`. -/
 type over k, x a closed point, K perfect; if Hom_{D(𝒪_X)}(𝒪_x, K[i]) = 0 for all i then every \
 cohomology sheaf of K has vanishing stalk at every point of an open neighbourhood of x"]
 theorem exists_mem_forall_isZero_stalkHomology_of_subsingleton_hom_from_residueFieldSkyscraper
-    (k : Type u) [Field k] (X : Scheme.{u}) (sX : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType sX] [QuasiCompact sX] (hX : IsRegular X)
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (sX : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.QuasiCompact sX] (hX : IsRegular X)
     (x : X) (hx : IsClosed ({x} : Set X))
     (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ i : ℤ, Subsingleton ((DerivedCategory.singleFunctor X.Modules 0).obj
@@ -381,7 +383,7 @@ theorem exists_mem_forall_isZero_stalkHomology_of_subsingleton_hom_from_residueF
     ∃ U : Opens X.carrier, x ∈ U ∧ ∀ y : X, y ∈ U → ∀ i : ℤ,
       IsZero (SheafOfModules.stalkObj X.ringCatSheaf y
         ((DerivedCategory.homologyFunctor X.Modules i).obj K)) := by
-  have : IsNoetherian X := isNoetherian_of_isRegular_of_finiteType k X sX hX
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isRegular_of_finiteType k X sX hX
   obtain ⟨d, hd, -⟩ :=
     exists_mem_isZero_stalkHomology_of_subsingleton_hom_from_residueFieldSkyscraper
       k X sX hX x hx K hK 0 (h 0)
@@ -393,7 +395,7 @@ theorem exists_mem_forall_isZero_stalkHomology_of_subsingleton_hom_from_residueF
   simpa using hU
 
 /-- The derived tensor product of the ringed site of opens of a scheme is symmetric. -/
-def schemeDerivedTensorSymmIso (X : Scheme.{u}) (A B : DerivedCategory X.Modules) :
+def schemeDerivedTensorSymmIso (X : AlgebraicGeometry.Scheme.{u}) (A B : DerivedCategory X.Modules) :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor
         (Stacks.SheafOfModules.ringedSite X.sheaf)).obj A).obj B ≅
       ((Stacks.SheafOfModules.derivedTensorProductFunctor
@@ -415,7 +417,7 @@ theorem subsingleton_of_addEquiv {A B : Type*} {iA : Add A} {iB : Add B}
 the direction used below: if `Hom(K, M) = 0` then `H^0(X, M ⊗^𝐋 K^∨) = 0`. This is
 [Stacks, Tag 08JJ] at a perfect object, in the form
 `AlgebraicGeometry.RingedSite.homAddEquivHomologyDerivedTensorOfDual`. -/
-theorem isZero_homology_derivedTensor_derivedDual_of_subsingleton_hom (X : Scheme.{u})
+theorem isZero_homology_derivedTensor_derivedDual_of_subsingleton_hom (X : AlgebraicGeometry.Scheme.{u})
     (K M : DerivedCategory X.Modules) (hK : (Stacks.SheafOfModules.ringedSite X.sheaf).IsPerfect K)
     (h : Subsingleton (K ⟶ M)) :
     IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
@@ -437,7 +439,7 @@ field is), x a closed point and K perfect: Ext^i_X(K, 𝒪_x) is Hom_{D(𝒪_X)}
 R𝓗om(K, 𝒪_X), and H^i(K^∨)|_U = 0 is read as the vanishing of the stalk of H^i(K^∨) at every \
 point of U"]
 theorem exists_mem_isZero_stalkHomology_derivedDual_of_subsingleton_hom_to_residueFieldSkyscraper
-    (X : Scheme.{u}) [IsNoetherian X] (x : X) (hx : IsClosed ({x} : Set X))
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X) (hx : IsClosed ({x} : Set X))
     (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) (i : ℤ)
     (h : Subsingleton (K ⟶ ((DerivedCategory.singleFunctor X.Modules 0).obj
       (residueFieldSkyscraperSheaf X x))⟦i⟧)) :
@@ -470,7 +472,7 @@ the skyscraper at `x` with value `κ(x)` and `K` a perfect object of `D(𝒪_X)`
 field is), x any point and K perfect: if Hom_{D(𝒪_X)}(K, 𝒪_x[i]) = 0 for all i then every \
 cohomology sheaf of K has vanishing stalk at every point of an open neighbourhood of x"]
 theorem exists_mem_forall_isZero_stalkHomology_of_subsingleton_hom_to_residueFieldSkyscraper
-    (X : Scheme.{u}) [IsNoetherian X] (x : X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (x : X)
     (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ i : ℤ, Subsingleton (K ⟶ ((DerivedCategory.singleFunctor X.Modules 0).obj
       (residueFieldSkyscraper X x))⟦i⟧)) :
@@ -489,3 +491,4 @@ theorem exists_mem_forall_isZero_stalkHomology_of_subsingleton_hom_to_residueFie
 end AlgebraicGeometry
 
 end
+end Stacks

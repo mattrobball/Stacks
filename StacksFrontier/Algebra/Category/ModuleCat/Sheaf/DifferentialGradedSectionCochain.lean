@@ -35,11 +35,13 @@ section modules it induces.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex DirectSum
+namespace Stacks
+open _root_.CategoryTheory CochainComplex.HomComplex _root_.DirectSum
 
 universe t v w u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -127,7 +129,7 @@ theorem cochainSectionAdd_act {k : ℤ} (c : Cochain M.complex N.complex k)
 map `M(U) ⟶ N(U)` of degree `k` of differential graded `A(U)`-modules. -/
 def sectionHomogeneous {k : ℤ} (c : Cochain M.complex N.complex k) (hc : IsSectionActionLinear c)
     (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.HomogeneousMap (A.sectionAlgebra U) (M.sectionModule U)
+    Stacks.DifferentialGradedModule.HomogeneousMap (A.sectionAlgebra U) (M.sectionModule U)
       (N.sectionModule U) k :=
   ⟨uliftIntLinear (cochainSectionAdd c U), by
     refine ⟨?_, fun a x ↦ cochainSectionAdd_act c hc U x a⟩
@@ -146,7 +148,7 @@ def sectionHomogeneous {k : ℤ} (c : Cochain M.complex N.complex k) (hc : IsSec
 /-- Two homogeneous maps out of a section module agreeing on every homogeneous section are
 equal. -/
 theorem sectionHomogeneous_ext {k : ℤ} (U : Cᵒᵖ)
-    {f g : _root_.DifferentialGradedModule.HomogeneousMap (A.sectionAlgebra U) (M.sectionModule U)
+    {f g : Stacks.DifferentialGradedModule.HomogeneousMap (A.sectionAlgebra U) (M.sectionModule U)
       (N.sectionModule U) k}
     (h : ∀ (p : ℤ) (x : M.sectionsPiece U p),
       f.val (DirectSum.of (M.sectionsPiece U) p x) = g.val (DirectSum.of (M.sectionsPiece U) p x)) :
@@ -173,7 +175,7 @@ theorem sectionHomogeneous_add {k : ℤ} (c c' : Cochain M.complex N.complex k)
 theorem sectionHomogeneous_delta {k : ℤ} (c : Cochain M.complex N.complex k)
     (hc : IsSectionActionLinear c) (hδ : IsSectionActionLinear (δ k (k + 1) c)) (U : Cᵒᵖ) :
     sectionHomogeneous (δ k (k + 1) c) hδ U =
-      _root_.DifferentialGradedModule.homogeneousMapDifferential (A.sectionAlgebra U)
+      DifferentialGradedModule.homogeneousMapDifferential (A.sectionAlgebra U)
         (sectionHomogeneous c hc U) :=
   sectionHomogeneous_ext U fun p x ↦ by
     change (sectionHomogeneous (δ k (k + 1) c) hδ U).val _ =
@@ -199,7 +201,7 @@ theorem sectionHomogeneous_delta {k : ℤ} (c : Cochain M.complex N.complex k)
         (c • a).val.app U x = (c : ℤ) • a.val.app U x := fun c a ↦ by
       rw [Units.smul_def]
       exact map_zsmul (evalSectionHom U x) (c : ℤ) a
-    rw [e, comp_val_app_apply, e', comp_val_app_apply, map_add, map_zsmul]
+    rw [e, Root.SheafOfModules.comp_val_app_apply, e', Root.SheafOfModules.comp_val_app_apply, map_add, map_zsmul]
     refine (congrArg (_ + ·) ?_).trans (sub_eq_add_neg _ _).symm
     refine Eq.trans ?_ (congrArg Neg.neg (uliftInt_smul_eq' (N.sectionModule U).module _ _)).symm
     rw [down_gradedSign, Int.negOnePow_succ, Units.val_neg, neg_smul]
@@ -210,7 +212,7 @@ theorem sectionHomogeneous_comp {k l m : ℤ} (c : Cochain M.complex N.complex k
     (c' : Cochain N.complex P.complex l) (h : k + l = m) (hc : IsSectionActionLinear c)
     (hc' : IsSectionActionLinear c') (hcc' : IsSectionActionLinear (c.comp c' h)) (U : Cᵒᵖ) :
     sectionHomogeneous (c.comp c' h) hcc' U =
-      _root_.DifferentialGradedModule.homogeneousMapComp (A.sectionAlgebra U)
+      DifferentialGradedModule.homogeneousMapComp (A.sectionAlgebra U)
         (show l + k = m by omega) (sectionHomogeneous c' hc' U) (sectionHomogeneous c hc U) :=
   sectionHomogeneous_ext U fun p x ↦ by
     change (sectionHomogeneous (c.comp c' h) hcc' U).val
@@ -220,14 +222,14 @@ theorem sectionHomogeneous_comp {k l m : ℤ} (c : Cochain M.complex N.complex k
     rw [sectionHomogeneous_apply, sectionHomogeneous_apply, sectionHomogeneous_apply,
       cochainSectionAdd_of, cochainSectionAdd_of,
       cochainSectionAdd_of' c' U (show p + k + l = p + m by omega),
-      Cochain.comp_v c c' h p (p + k) (p + m) rfl (by omega), comp_val_app_apply]
+      Cochain.comp_v c c' h p (p + k) (p + m) rfl (by omega), Root.SheafOfModules.comp_val_app_apply]
 
 /-- **On a morphism, the reading on sections is the induced homomorphism of section
 modules.** -/
 theorem sectionHomogeneous_ofHom (f : M ⟶ N)
     (hf : IsSectionActionLinear (Cochain.ofHom f.toHomologicalComplex)) (U : Cᵒᵖ) :
     sectionHomogeneous (Cochain.ofHom f.toHomologicalComplex) hf U =
-      (_root_.DifferentialGradedModule.cocycleOfHom (A.sectionAlgebra U) (sectionMap f U)).val :=
+      (DifferentialGradedModule.cocycleOfHom (A.sectionAlgebra U) (sectionMap f U)).val :=
   sectionHomogeneous_ext U fun p x ↦ by
     change (sectionHomogeneous (Cochain.ofHom f.toHomologicalComplex) hf U).val
         (DirectSum.of (M.sectionsPiece U) p x : (M.sectionModule U).M) =
@@ -260,3 +262,4 @@ theorem sectionModuleRestriction_sectionHomogeneous {k : ℤ} (c : Cochain M.com
   sectionRestrictAdd_cochainSectionAdd c a x
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

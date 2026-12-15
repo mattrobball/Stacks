@@ -18,15 +18,17 @@ relative dimension `0`.
 * `AlgebraicGeometry.Space.hasRelativeDimension_zero_of_isIso`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An isomorphism of algebraic spaces has relative dimension `0`**: it is étale
@@ -39,3 +41,4 @@ theorem hasRelativeDimension_zero_of_isIso (f : X ⟶ Y) [IsIso f]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

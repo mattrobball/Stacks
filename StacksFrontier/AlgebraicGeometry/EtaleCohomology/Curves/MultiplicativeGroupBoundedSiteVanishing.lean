@@ -68,14 +68,16 @@ subsite.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 open Stacks.Cohomology.CoefficientLift
 
 universe w w' a v₁ u₁ v₂ u₂ t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Universe lifting of abelian coefficients on the size-bounded small étale site is
 compatible with sheafification and preserves injective objects.**  These are the two hypotheses
@@ -84,7 +86,7 @@ lift of abelian groups has no left adjoint.  Both are proved on a small dense su
 transported, and the site of [Stacks, Tag 021B] supplies such a subsite out of itself, being
 essentially `u`-small by `AlgebraicGeometry.SmallEtale.essentiallySmall`. -/
 theorem boundedSmallEtaleUlift_properties
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (SmallEtale.topology B S hS).PreservesSheafification AddCommGrpCat.uliftFunctor.{t, u} ∧
     (sheafCompose (SmallEtale.topology B S hS)
       AddCommGrpCat.uliftFunctor.{t, u}).PreservesInjectiveObjects := by
@@ -101,16 +103,16 @@ theorem boundedSmallEtaleUlift_properties
 /-- The final object `S / S` of the size-bounded small étale site of [Stacks, Tag 021D] is
 carried by the embedding to a terminal object of Mathlib's small étale site, namely the identity
 of `S`. -/
-private def isTerminal_toEtaleSite_final (B : BigEtaleSite.{u}) (S : Scheme.{u})
+private def isTerminal_toEtaleSite_final (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     IsTerminal ((SmallEtale.toEtaleSite B S hS).obj (SmallEtale.final B S hS)) :=
-  have : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun _ => inferInstance⟩
   MorphismProperty.Over.mkIdTerminal _ _
 
 section
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- `Ext` of abelian sheaves on the size-bounded small étale site at the universe of the objects
 of that site.  Instance search does not reach this on its own, the general instance being
@@ -141,8 +143,8 @@ nose*, both being the units presheaf precomposed with a functor of sites and pos
 `AddCommGrpCat.uliftFunctor`; so the site comparison runs at the upper coefficient universe and
 the coefficient universe then descends on the size-bounded site alone. -/
 theorem subsingleton_sheafH_kummerSmallEtale_X₂_smoothCurve
-    {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsCurve k g] [Smooth g] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
+    {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k g] [AlgebraicGeometry.Smooth g] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
     [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
     (q : ℕ) (hq : 2 ≤ q) :
     Subsingleton (Sheaf.H.{t} (kummerSmallEtale B X hX n).X₂ q) := by
@@ -162,3 +164,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

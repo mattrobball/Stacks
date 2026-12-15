@@ -28,7 +28,7 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] etaleModuleMonoidalCategory etaleModuleBraidedCategory
 

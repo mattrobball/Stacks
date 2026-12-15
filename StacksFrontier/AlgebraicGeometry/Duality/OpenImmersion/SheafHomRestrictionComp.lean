@@ -36,8 +36,8 @@ currying bijection of [Stacks, Tag 08J8] the same holds for the canonical map of
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -236,7 +236,7 @@ namespace Stacks.Duality
 
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Duality.UpperShriekDuality (pullCompIso)
-open CategoryTheory.MonoidalClosed (dualInto)
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed
@@ -268,12 +268,12 @@ theorem fNewShriekRestrictIso_hom_app (f : X ⟶ Y) (k : V ⟶ Y) (e : ι ≫ f 
 theorem dualInto_map_natIsoOp_inv_app {Z T : Scheme.{u}} {F G : Std T ⥤ Std Z} (ω : Std Z)
     (e : F ≅ G) (D : (Std T)ᵒᵖ) :
     (dualInto ω).map ((NatIso.op e).inv.app D) =
-      ((sheafHom Z).map (e.inv.app D.unop).op).app ω :=
+      ((TwistedInverseImageDuality.sheafHom Z).map (e.inv.app D.unop).op).app ω :=
   pre_app_std Z _ ω
 
 /-- The components of `dualIntoMapIso`. -/
 theorem relativeDualMapIso_inv_app_eq {Z : Scheme.{u}} {ω ω' : Std Z} (e : ω ≅ ω') (P : (Std Z)ᵒᵖ) :
-    (dualIntoMapIso e).inv.app P = ((sheafHom Z).obj P).map e.inv :=
+    (dualIntoMapIso e).inv.app P = ((TwistedInverseImageDuality.sheafHom Z).obj P).map e.inv :=
   rfl
 
 /-- The chase behind `fNewShriekRestrictIso_comp`. -/

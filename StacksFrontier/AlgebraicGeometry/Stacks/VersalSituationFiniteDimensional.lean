@@ -30,11 +30,13 @@ statement is made for every such `Spec Λ`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- In Situation 0DQU, let `x₀` be an object of `𝒳` over `Spec k`, for a field `k` of finite type
 over `S`, and let `Spec Λ ⊆ S` be an affine open through which `Spec k ⟶ S` factors with `Λ → k`
@@ -43,12 +45,12 @@ automorphisms are finite-dimensional over `k`. -/
 @[stacks 0DQW]
 theorem isFiniteDimensionalDeformationCategory_of_versalSituation
     (D : VersalSituation.{u, w}) {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] (iΛ : Spec (.of Λ) ⟶ D.S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ)
+    [Module.Finite Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : D.𝒳.val.val.obj)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     letI := (Deformation.Artin.predeformationCategory iΛ
       (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) x₀ hx₀).category
     Deformation.IsFiniteDimensionalDeformationCategory
@@ -69,9 +71,10 @@ theorem isFiniteDimensionalDeformationCategory_of_versalSituation
     AlgebraicStacks.isLocallyOfFiniteType_comp D.B D.S D.hS aS (structureMorphism D.B D.S D.hS D.𝒳)
       haType D.locallyFiniteType
   rw [comp_structureMorphism] at hchain
-  have : LocallyOfFiniteType (D.B.inclusion.map U.hom) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (D.B.inclusion.map U.hom) :=
     locallyOfFiniteType_structureMap.{u, w} D.B D.S D.hS U _ hchain
   exact Deformation.Artin.isFiniteDimensionalDeformationCategory_of_algebraicStack D.𝒳 U
     (Bicategory.InducedBicategory.mkHom a) hrep ha iΛ hiΛ x₀ hx₀ hfinite
 
 end AlgebraicGeometry.Stack
+end Stacks

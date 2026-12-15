@@ -39,9 +39,10 @@ its member maps are all of the form `(clopenPart U hU b).ι`; a `Sum`- or `if`-s
 would make the member *type* depend on the index and force a transport at every use.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.AlgebraicGeometry
 
 universe u
 
@@ -118,3 +119,4 @@ theorem injective_map_clopenCover (U : X.Opens) (hU : IsOpen ((U : Set X)ᶜ))
 end AlgebraicGeometry
 
 end
+end Stacks

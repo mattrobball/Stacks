@@ -107,13 +107,13 @@ on the localized module: `(IⁿX)_S = (S⁻¹I)ⁿ(X_S)`.
 
 This is `Submodule.localized'_smul_top` at the ideal `Iⁿ`, together with `Ideal.map_pow` to move
 the power across the extension of ideals. -/
-theorem Submodule.localized'_pow_smul_top {A : Type u} [CommRing A] (S : Submonoid A)
+theorem _root_.Stacks.Submodule.localized'_pow_smul_top {A : Type u} [CommRing A] (S : Submonoid A)
     (I : Ideal A) (A_S : Type*) [CommRing A_S] [Algebra A A_S] [IsLocalization S A_S]
     {X Y : Type*} [AddCommGroup X] [AddCommGroup Y] [Module A X] [Module A Y] [Module A_S Y]
     [IsScalarTower A A_S Y] (φ : X →ₗ[A] Y) [IsLocalizedModule S φ] (n : ℕ) :
     (I ^ n • (⊤ : Submodule A X)).localized' A_S S φ =
       I.map (algebraMap A A_S) ^ n • (⊤ : Submodule A_S Y) := by
-  rw [Submodule.localized'_smul_top, Ideal.map_pow]
+  rw [Stacks.Submodule.localized'_smul_top, Ideal.map_pow]
 
 namespace Stacks.LocalCohomology
 

@@ -61,7 +61,7 @@ is the assertion that `f_* 𝒪_X` is integral over `𝒪_S`.
 Only universal closedness is needed; the quasi-compactness and quasi-separatedness of Tag 03GQ
 are what make `f_* 𝒪_X` a quasi-coherent algebra, not what make it integral. -/
 @[stacks 03GQ "integrality of the pushed-forward structure sheaf"]
-theorem isIntegral_app_of_universallyClosed (f : X ⟶ S) [UniversallyClosed f] {U : S.Opens}
+theorem _root_.Stacks.Root.AlgebraicGeometry.isIntegral_app_of_universallyClosed (f : X ⟶ S) [UniversallyClosed f] {U : S.Opens}
     (hU : IsAffineOpen U) : RingHom.IsIntegral (f.app U).hom := by
   have _ : IsAffine U.toScheme := hU
   have _ : UniversallyClosed (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
@@ -85,13 +85,13 @@ in `Γ(X, f⁻¹(U))`, and every section of `X` over `f⁻¹(U)` is integral ove
 `AlgebraicGeometry.isIntegral_app_of_universallyClosed`.
 
 This is the local input to [Stacks, Tag 03GQ]. -/
-theorem isIso_toNormalization_app (f : X ⟶ S) [UniversallyClosed f] [QuasiSeparated f]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_toNormalization_app (f : X ⟶ S) [UniversallyClosed f] [QuasiSeparated f]
     {U : S.Opens} (hU : IsAffineOpen U) :
     IsIso (f.toNormalization.app (f.fromNormalization ⁻¹ᵁ U)) := by
   let _ : Algebra Γ(S, U) Γ(X, f ⁻¹ᵁ U) := (f.app U).hom.toAlgebra
   have : Algebra.IsIntegral Γ(S, U) Γ(X, f ⁻¹ᵁ U) := by
     rw [← algebraMap_isIntegral_iff, RingHom.algebraMap_toAlgebra]
-    exact isIntegral_app_of_universallyClosed f hU
+    exact Stacks.Root.AlgebraicGeometry.isIntegral_app_of_universallyClosed f hU
   have hval : IsIso (CommRingCat.ofHom
       (Subalgebra.val (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U))).toRingHom) := by
     rw [ConcreteCategory.isIso_iff_bijective]

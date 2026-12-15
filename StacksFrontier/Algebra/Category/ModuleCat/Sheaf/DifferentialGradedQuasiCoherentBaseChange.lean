@@ -59,13 +59,15 @@ adjoint to `sd.baseChange (F.op.map a') ⋙ msd.baseChange U'`.
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe s t a m v u t' a' m' v' u' d e d' e'
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### The carried base changes are derived extension of scalars -/
 
@@ -89,9 +91,9 @@ def SectionData.baseChangeIsoDerivedTensor (sd : SectionData Λ gA) {U V : Cᵒ�
 /-- The comparison of the carried base change with derived extension of scalars is the one
 compatible with the units of the two adjunctions, which determines it. -/
 theorem SectionData.unit_baseChangeIsoDerivedTensor (sd : SectionData Λ gA) {U V : Cᵒᵖ}
-    (a : V ⟶ U) (X : _root_.DifferentialGradedModule.derivedCategory' (sd.algebra V)) :
+    (a : V ⟶ U) (X : DifferentialGradedModule.derivedCategory' (sd.algebra V)) :
     (sd.baseChangeAdj a).unit.app X ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (sd.restriction a)).map
+        (DifferentialGradedModule.derivedRestriction (sd.restriction a)).map
           ((sd.baseChangeIsoDerivedTensor a).hom.app X) =
       (DifferentialGraded.Bimodule.derivedTensorFunctor_adj_derivedRestriction
         (sd.restriction a)).unit.app X :=
@@ -163,8 +165,8 @@ restriction homomorphism of `A`. -/
 def MorphismSectionData.baseChangeAdjThroughA (msd : MorphismSectionData F sd sd')
     {U' V' : C'ᵒᵖ} (a' : V' ⟶ U') :
     sd.baseChange (F.op.map a') ⋙ msd.baseChange U' ⊣
-      _root_.DifferentialGradedModule.derivedRestriction (msd.structureHom U') ⋙
-        _root_.DifferentialGradedModule.derivedRestriction (sd.restriction (F.op.map a')) :=
+      DifferentialGradedModule.derivedRestriction (msd.structureHom U') ⋙
+        DifferentialGradedModule.derivedRestriction (sd.restriction (F.op.map a')) :=
   (sd.baseChangeAdj (F.op.map a')).comp (msd.adj U')
 
 /-- Base change along the structure homomorphism at `V'`, followed by base change along the
@@ -174,8 +176,8 @@ structure homomorphism at `V'`. -/
 def MorphismSectionData.baseChangeAdjThroughA' (msd : MorphismSectionData F sd sd')
     {U' V' : C'ᵒᵖ} (a' : V' ⟶ U') :
     msd.baseChange V' ⋙ sd'.baseChange a' ⊣
-      _root_.DifferentialGradedModule.derivedRestriction (sd'.restriction a') ⋙
-        _root_.DifferentialGradedModule.derivedRestriction (msd.structureHom V') :=
+      DifferentialGradedModule.derivedRestriction (sd'.restriction a') ⋙
+        DifferentialGradedModule.derivedRestriction (msd.structureHom V') :=
   (msd.adj V').comp (sd'.baseChangeAdj a')
 
 /-- **The square of derived restrictions of scalars.** Derived restriction along the restriction
@@ -186,15 +188,15 @@ composite homomorphism of section algebras, and the two composites agree by the 
 `φ`. -/
 def MorphismSectionData.derivedRestrictionSquare (msd : MorphismSectionData F sd sd')
     {U' V' : C'ᵒᵖ} (a' : V' ⟶ U') :
-    _root_.DifferentialGradedModule.derivedRestriction (sd'.restriction a') ⋙
-        _root_.DifferentialGradedModule.derivedRestriction (msd.structureHom V') ≅
-      _root_.DifferentialGradedModule.derivedRestriction (msd.structureHom U') ⋙
-        _root_.DifferentialGradedModule.derivedRestriction (sd.restriction (F.op.map a')) :=
-  _root_.DifferentialGradedModule.derivedRestrictionComp (msd.structureHom V')
+    DifferentialGradedModule.derivedRestriction (sd'.restriction a') ⋙
+        DifferentialGradedModule.derivedRestriction (msd.structureHom V') ≅
+      DifferentialGradedModule.derivedRestriction (msd.structureHom U') ⋙
+        DifferentialGradedModule.derivedRestriction (sd.restriction (F.op.map a')) :=
+  DifferentialGradedModule.derivedRestrictionComp (msd.structureHom V')
       (sd'.restriction a') ≪≫
-    eqToIso (congrArg _root_.DifferentialGradedModule.derivedRestriction
+    eqToIso (congrArg DifferentialGradedModule.derivedRestriction
       (msd.structureHom_comp_restriction a').symm) ≪≫
-    (_root_.DifferentialGradedModule.derivedRestrictionComp (sd.restriction (F.op.map a'))
+    (DifferentialGradedModule.derivedRestrictionComp (sd.restriction (F.op.map a'))
       (msd.structureHom U')).symm
 
 /-- **The base-change square of the morphism of chaotic ringed sites.** Base change along a
@@ -214,13 +216,13 @@ the unique natural transformation compatible with the square of derived restrict
 counits of the two composite adjunctions. -/
 theorem MorphismSectionData.baseChangeSquare_hom_counit (msd : MorphismSectionData F sd sd')
     {U' V' : C'ᵒᵖ} (a' : V' ⟶ U')
-    (X : _root_.DifferentialGradedModule.derivedCategory' (sd'.algebra U')) :
+    (X : DifferentialGradedModule.derivedCategory' (sd'.algebra U')) :
     (sd.baseChange (F.op.map a') ⋙ msd.baseChange U').map
           ((msd.derivedRestrictionSquare a').hom.app X) ≫
         (msd.baseChangeAdjThroughA a').counit.app X =
       (msd.baseChangeSquare a').hom.app
-          ((_root_.DifferentialGradedModule.derivedRestriction (sd'.restriction a') ⋙
-            _root_.DifferentialGradedModule.derivedRestriction (msd.structureHom V')).obj X) ≫
+          ((DifferentialGradedModule.derivedRestriction (sd'.restriction a') ⋙
+            DifferentialGradedModule.derivedRestriction (msd.structureHom V')).obj X) ≫
         (msd.baseChangeAdjThroughA' a').counit.app X :=
   CategoryTheory.conjugateEquiv_counit_symm _ _ _ X
 
@@ -229,13 +231,13 @@ adjunction through `A'` with the square of derived restrictions is composing the
 composite adjunction through `A` with the derived restriction of the square. -/
 theorem MorphismSectionData.unit_baseChangeSquare_hom (msd : MorphismSectionData F sd sd')
     {U' V' : C'ᵒᵖ} (a' : V' ⟶ U')
-    (X : _root_.DifferentialGradedModule.derivedCategory' (sd.algebra (F.op.obj V'))) :
+    (X : DifferentialGradedModule.derivedCategory' (sd.algebra (F.op.obj V'))) :
     (msd.baseChangeAdjThroughA' a').unit.app X ≫
         (msd.derivedRestrictionSquare a').hom.app
           ((msd.baseChange V' ⋙ sd'.baseChange a').obj X) =
       (msd.baseChangeAdjThroughA a').unit.app X ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (msd.structureHom U') ⋙
-            _root_.DifferentialGradedModule.derivedRestriction
+        (DifferentialGradedModule.derivedRestriction (msd.structureHom U') ⋙
+            DifferentialGradedModule.derivedRestriction
               (sd.restriction (F.op.map a'))).map
           ((msd.baseChangeSquare a').hom.app X) :=
   CategoryTheory.unit_conjugateEquiv_symm _ _ _ X
@@ -250,7 +252,7 @@ def DerivedPullbackSectionData.ofSectionsIso (msd : MorphismSectionData F sd sd'
       sd.derivedSections (F.op.obj U') ⋙ msd.baseChange U')
     (hrestrict : ∀ {U' V' : C'ᵒᵖ} (a' : V' ⟶ U') (K : D),
       (sd'.restrictionMap a').app (Lg.derived.obj K) ≫
-          (_root_.DifferentialGradedModule.derivedRestriction (sd'.restriction a')).map
+          (DifferentialGradedModule.derivedRestriction (sd'.restriction a')).map
             ((sectionsIso U').hom.app K) =
         (sectionsIso V').hom.app K ≫
           (msd.baseChange V').map ((sd.restrictionMap (F.op.map a')).app K) ≫
@@ -284,3 +286,4 @@ end Pullback
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

@@ -117,6 +117,7 @@ missing middle-exactness argument would consume.
 * [Stacks Project, Tag 080W](https://stacks.math.columbia.edu/tag/080W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -124,11 +125,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Quotients by a chain of subobjects in an abelian category -/
 
@@ -205,7 +207,7 @@ private theorem epi_of_exact_mk (hC : C.ShortExact) [Mono ι₂] [Mono ι₃]
   have hepig : Epi C.g := hC.epi_g
   obtain ⟨P, pr₁, pr₂, hpr, hepi₂⟩ : ∃ (P : 𝒜) (pr₁ : P ⟶ C.X₂) (pr₂ : P ⟶ N₃),
       pr₁ ≫ C.g = pr₂ ≫ ι₃ ∧ Epi pr₂ :=
-    ⟨pullback C.g ι₃, pullback.fst _ _, pullback.snd _ _, pullback.condition, inferInstance⟩
+    ⟨Limits.pullback C.g ι₃, pullback.fst _ _, pullback.snd _ _, pullback.condition, inferInstance⟩
   have hv : (pr₁ ≫ cokernel.π ι₂) ≫ g' = 0 := by
     rw [Category.assoc, hg', ← Category.assoc, hpr, Category.assoc, cokernel.condition,
       comp_zero]
@@ -213,7 +215,7 @@ private theorem epi_of_exact_mk (hC : C.ShortExact) [Mono ι₂] [Mono ι₃]
     ⟨hex.lift _ hv, hex.lift_f _ hv⟩
   obtain ⟨Q, q, e, hq, hepie⟩ : ∃ (Q : 𝒜) (q : Q ⟶ C.X₁) (e : Q ⟶ P),
       q ≫ cokernel.π ι₁ = e ≫ l ∧ Epi e :=
-    ⟨pullback (cokernel.π ι₁) l, pullback.fst _ _, pullback.snd _ _, pullback.condition,
+    ⟨Limits.pullback (cokernel.π ι₁) l, pullback.fst _ _, pullback.snd _ _, pullback.condition,
       inferInstance⟩
   have h1 : (q ≫ C.f) ≫ cokernel.π ι₂ = e ≫ (pr₁ ≫ cokernel.π ι₂) := by
     rw [Category.assoc, ← hf', reassoc_of% hq, hl]
@@ -233,7 +235,7 @@ end AbelianAux
 
 section Supported
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     (T : Set (points B S hS F))
 
@@ -266,7 +268,7 @@ end Supported
 
 section Quotient
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS} (T : Set (points B S hS X.obj))
 
 /-- The left-hand map of the short exact sequence of a submodule and its quotient is the
@@ -438,7 +440,7 @@ end Quotient
 
 section StrictTransform
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A X A' : AlgebraicSpaces B S hS} (f : X ⟶ A) (b : A' ⟶ A)
 
 /-- The pullback to `X ×_A A'` of a short complex of `𝒪_X`-modules. -/
@@ -535,3 +537,4 @@ end StrictTransform
 end AlgebraicGeometry.Space
 
 end
+end Stacks

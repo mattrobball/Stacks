@@ -32,29 +32,31 @@ is `S₀`-perfect is `S`-perfect. This is Stacks 0DJZ.
 * [Stacks Project, Lemma 20.48.8 (Tag 09U9)](https://stacks.math.columbia.edu/tag/09U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
+variable {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
   (I : Ideal R)
 
 /-- The chart morphism of an affine open, read on spectra, is the morphism of spectra of the
 structure map `R ⟶ Γ(X, V)`. -/
-theorem fromSpec_comp_eq_specMap_chartHom {V : X.Opens} (hV : IsAffineOpen V) :
+theorem fromSpec_comp_eq_specMap_chartHom {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     letI : Algebra R Γ(X, V) := (chartHom f V).toAlgebra
-    (hV.fromSpec : Spec (CommRingCat.of Γ(X, V)) ⟶ X) ≫ f =
+    (hV.fromSpec : AlgebraicGeometry.Spec (CommRingCat.of Γ(X, V)) ⟶ X) ≫ f =
       AffineRelativeTorAmplitude.specMap R Γ(X, V) := by
   let : Algebra R Γ(X, V) := (chartHom f V).toAlgebra
-  rw [← IsAffineOpen.SpecMap_appLE_fromSpec f (isAffineOpen_top _) hV le_top,
-    IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv, ← Spec.map_comp]
+  rw [← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f (AlgebraicGeometry.isAffineOpen_top _) hV le_top,
+    AlgebraicGeometry.IsAffineOpen.fromSpec_top, AlgebraicGeometry.Scheme.isoSpec_Spec_inv, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- **Tor amplitude over the base at a generization of a point of the closed fibre, on an affine
@@ -69,8 +71,8 @@ On `V = Spec A` the object `E` is the class of `M̃^•` for a pseudo-coherent c
 `A`-modules. The bound on `E₀` at `x₀` is a bound on the derived fibre of `M` at the prime `q₀`
 of `x₀`, and Stacks 0DJH turns it into the bound `[a - d, b]` for `M_{q₀}` over `R`, which
 localises to the prime of `y`. -/
-theorem hasTorAmplitudeCanonical_derivedStalk_of_affineChart [Flat f]
-    [LocallyOfFinitePresentation f] {V : X.Opens} (hV : IsAffineOpen V) (d : ℕ)
+theorem hasTorAmplitudeCanonical_derivedStalk_of_affineChart [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (d : ℕ)
     (ψ : MvPolynomial (Fin d) R →+* Γ(X, V)) (hψ : Function.Surjective ψ)
     (hψC : ψ.comp MvPolynomial.C = chartHom f V)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
@@ -78,13 +80,13 @@ theorem hasTorAmplitudeCanonical_derivedStalk_of_affineChart [Flat f]
     (x₀ : closedFibre f I) (hx₀ : (closedFibreToTotal f I).base x₀ ∈ V) (y : X)
     (hy : y ⤳ (closedFibreToTotal f I).base x₀) (a b : ℤ)
     (h₀ : HasTorAmplitudeCanonical
-      (ToType ((Spec (CommRingCat.of (R ⧸ I))).presheaf.stalk
+      (ToType ((AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).presheaf.stalk
         ((closedFibreToBase f I).base x₀)))
       ((ModuleCat.restrictScalars ((closedFibreToBase f I).stalkMap x₀).hom).mapDerivedCategory.obj
         ((derivedStalkFunctor x₀).obj
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
             (closedFibreToTotal f I).toLRSHom.toShHom).obj E))) a b) :
-    HasTorAmplitudeCanonical (ToType ((Spec (CommRingCat.of R)).presheaf.stalk (f.base y)))
+    HasTorAmplitudeCanonical (ToType ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (f.base y)))
       ((ModuleCat.restrictScalars (f.stalkMap y).hom).mapDerivedCategory.obj
         ((derivedStalkFunctor y).obj E)) (a - (d : ℤ)) b := by
   let : Algebra R Γ(X, V) := (chartHom f V).toAlgebra
@@ -95,12 +97,12 @@ theorem hasTorAmplitudeCanonical_derivedStalk_of_affineChart [Flat f]
       commutes' r := by
         rw [show algebraMap R Γ(X, V) = chartHom f V from rfl, ← hψC]
         simp [MvPolynomial.algebraMap_eq] }
-  let ι : Spec (CommRingCat.of Γ(X, V)) ⟶ X := hV.fromSpec
-  have : IsOpenImmersion ι := inferInstanceAs (IsOpenImmersion hV.fromSpec)
+  let ι : AlgebraicGeometry.Spec (CommRingCat.of Γ(X, V)) ⟶ X := hV.fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion ι := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion hV.fromSpec)
   have hι := fromSpec_comp_eq_specMap_chartHom f hV
   let F := (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
     ι.toLRSHom.toShHom).obj E
-  have hF : RingedSpace.IsPseudoCoherent (X := (Spec (CommRingCat.of Γ(X, V))).toRingedSpace) F :=
+  have hF : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec (CommRingCat.of Γ(X, V))).toRingedSpace) F :=
     Scheme.Hom.isPseudoCoherent_derivedPullback ι E hE
   obtain ⟨K, hK, ⟨eK⟩⟩ :=
     RingedSpace.exists_isPseudoCoherent_iso_mapDerivedCategory_tilde (CommRingCat.of Γ(X, V)) F hF
@@ -110,22 +112,22 @@ theorem hasTorAmplitudeCanonical_derivedStalk_of_affineChart [Flat f]
     StacksDraft.PseudoCoherence.IsPseudoCoherent.ofIso hK eM.symm
   let eF : DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex
       (R := CommRingCat.of Γ(X, V)) M) ≅ F :=
-    ((tilde.functor (CommRingCat.of Γ(X, V))).mapDerivedCategoryFactors.app M).symm ≪≫
-      (tilde.functor (CommRingCat.of Γ(X, V))).mapDerivedCategory.mapIso eM ≪≫ eK
+    ((AlgebraicGeometry.tilde.functor (CommRingCat.of Γ(X, V))).mapDerivedCategoryFactors.app M).symm ≪≫
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of Γ(X, V))).mapDerivedCategory.mapIso eM ≪≫ eK
   have hrange : ∀ z ∈ V, ∃ w : PrimeSpectrum Γ(X, V), ι.base w = z := fun z hz =>
     (hV.range_fromSpec.symm ▸ hz : z ∈ Set.range ι.base)
   obtain ⟨w₀, hw₀⟩ := hrange _ hx₀
   obtain ⟨w, hw⟩ := hrange y (hy.mem_open V.isOpen hx₀)
-  have hspec : (w : Spec (CommRingCat.of Γ(X, V))) ⤳ w₀ :=
+  have hspec : (w : AlgebraicGeometry.Spec (CommRingCat.of Γ(X, V))) ⤳ w₀ :=
     ι.isOpenEmbedding.isInducing.specializes_iff.mp (by rwa [hw, hw₀])
   have hq : w.asIdeal ≤ w₀.asIdeal := (PrimeSpectrum.le_iff_specializes w w₀).mpr hspec
-  have : IsClosedImmersion (closedBase I) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have : AlgebraicGeometry.IsClosedImmersion (closedBase I) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have hpb : IsPullback (closedFibreToTotal f I) (closedFibreToBase f I) f (closedBase I) :=
     (IsPullback.of_hasPullback (closedBase I) f).flip
   have hpt : (closedBase I).base ((closedFibreToBase f I).base x₀) =
       f.base ((closedFibreToTotal f I).base x₀) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition]
   have hFS := Stacks.Thickenings.hasTorAmplitudeCanonical_derivedFibre_derivedStalk_of_isPullback
     hpb x₀ hpt E a b h₀
   obtain ⟨ε, hfib⟩ := exists_hasTorAmplitudeCanonical_derivedFibre_tilde f ι hι E M eF _ w₀ hw₀
@@ -158,22 +160,22 @@ The closed fibre is quasi-compact, so one interval bounds `E₀` on it; finitely
 presented by polynomial algebras cover `X`; every point of `X` specializes into the closed fibre;
 and on a chart containing the specialization the bound is
 `hasTorAmplitudeCanonical_derivedStalk_of_affineChart`. -/
-theorem exists_uniform_derivedStalk_bound_of_closedFibre [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
+theorem exists_uniform_derivedStalk_bound_of_closedFibre [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding))
     (hD₀ : IsGenuineRelativeTensorFamily (closedFibreToBase f I) D₀)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
-    (hE₀ : (closedFibreToBase f I).IsPerfectRelativeTo D₀
+    (hE₀ : (IsPerfectRelativeTo (closedFibreToBase f I) D₀
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (closedFibreToTotal f I).toLRSHom.toShHom).obj E)) :
+        (closedFibreToTotal f I).toLRSHom.toShHom).obj E))) :
     ∃ a b : ℤ, ∀ y : X,
-      HasTorAmplitudeCanonical (ToType ((Spec (CommRingCat.of R)).presheaf.stalk (f.base y)))
+      HasTorAmplitudeCanonical (ToType ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (f.base y)))
         ((ModuleCat.restrictScalars.{u}
             ((SemilinearStalk.commStalkRingEquiv X.presheaf y).symm.toRingHom.comp
               (f.stalkMap y).hom)).mapDerivedCategory.obj
@@ -216,27 +218,27 @@ Relative perfectness is read at families of certified derived tensor products on
 subspaces of the inverse-image ringed spaces, pinned to the tensor product of sheaves of modules,
 which is the tensor product of the source's definition. -/
 @[stacks 0DJZ]
-theorem isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre_of_genuine [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
+theorem isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre_of_genuine [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
     (D : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
           U.isOpenEmbedding))
     (hD : IsGenuineRelativeTensorFamily f D)
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding))
     (hD₀ : IsGenuineRelativeTensorFamily (closedFibreToBase f I) D₀)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
-    (hE₀ : (closedFibreToBase f I).IsPerfectRelativeTo D₀
+    (hE₀ : (IsPerfectRelativeTo (closedFibreToBase f I) D₀
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (closedFibreToTotal f I).toLRSHom.toShHom).obj E)) :
-    f.IsPerfectRelativeTo D E :=
+        (closedFibreToTotal f I).toLRSHom.toShHom).obj E))) :
+    (IsPerfectRelativeTo f D E) :=
   ⟨hE, locallyHasFiniteTorDimension_derivedScalarRestriction_of_exists_uniform_base_bound f D hD E
     (exists_uniform_derivedStalk_bound_of_closedFibre f I hI D₀ hD₀ E hE hE₀)⟩
 
@@ -247,19 +249,19 @@ pseudo-coherent object of `D(𝒪_X)`. If the derived restriction `E₀` of `E` 
 `S₀`-perfect, then `E` is `S`-perfect, relative perfectness being read at the canonical derived
 tensor products on both sides. -/
 @[stacks 0DJZ]
-theorem isPerfectRelativeTo_canonical_of_closedFibre [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
+theorem isPerfectRelativeTo_canonical_of_closedFibre [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
-    (hE₀ : (closedFibreToBase f I).IsPerfectRelativeTo
+    (hE₀ : (IsPerfectRelativeTo (closedFibreToBase f I)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base))
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (closedFibreToTotal f I).toLRSHom.toShHom).obj E)) :
-    f.IsPerfectRelativeTo
+        (closedFibreToTotal f I).toLRSHom.toShHom).obj E))) :
+    (IsPerfectRelativeTo f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base)) E :=
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base)) E) :=
   isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre_of_genuine f I hI _
     (isGenuineRelativeTensorFamily_canonical f) _
     (isGenuineRelativeTensorFamily_canonical (closedFibreToBase f I)) E hE hE₀
@@ -267,3 +269,4 @@ theorem isPerfectRelativeTo_canonical_of_closedFibre [IsProper f] [Flat f]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

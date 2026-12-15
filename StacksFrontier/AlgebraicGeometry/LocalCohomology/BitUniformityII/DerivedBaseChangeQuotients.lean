@@ -48,7 +48,7 @@ resolutions of the quotients `P/Jⁿ`, where the derived base change is degreewi
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.InverseSequence
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.InverseSequence
   CategoryTheory.MonoidalCategory
 open scoped ChangeOfRings
 
@@ -124,7 +124,7 @@ theorem homologyMap_extendScalars_eq_zero {K L : ChainComplex (ModuleCat.{u} P) 
       (((tensorLeft (restrictedRing f)).mapHomologicalComplex _).map φ) p = 0) :
     HomologicalComplex.homologyMap
       (((ModuleCat.extendScalars.{u, u, u} f).mapHomologicalComplex _).map φ) p = 0 := by
-  apply ShortComplex.homologyMap_eq_zero_of_mem_range
+  apply CategoryTheory.ShortComplex.homologyMap_eq_zero_of_mem_range
   intro x hx
   have hx' : ((tensorLeft (restrictedRing f)).map (K.d p ((ComplexShape.down ℕ).next p))).hom x
       = 0 := (extendScalars_map_apply f _ x).symm.trans hx
@@ -259,7 +259,7 @@ end Counit
 
 /-! ### The main theorem -/
 
-open DerivedCategory in
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory in
 /-- **The derived base change of the quotients by the powers of an ideal is strictly
 pro-isomorphic to the underived one.** Let `f : P → A` be a finite ring map with `P`
 Noetherian and `J ⊆ P` an ideal, and let `B` be a total left derived functor of extension of
@@ -326,7 +326,7 @@ theorem hasUniformInverses_extensionCounit_quotientSingleSystem [IsNoetherianRin
   obtain ⟨t, gens, hgens⟩ :=
     Submodule.fg_iff_exists_fin_generating_family.mp (IsNoetherian.noetherian J)
   obtain ⟨N, c, hNc⟩ := exists_uniform_hasLiftVanishingAbove_quotientFactor gens hgens.symm
-  refine hasUniformInverses_of_isLE_zero (Functor.whiskerLeft S α) hZ (fun n ↦ (hW n).1)
+  refine DerivedCategory.hasUniformInverses_of_isLE_zero (Functor.whiskerLeft S α) hZ (fun n ↦ (hW n).1)
     (fun n ↦ (hW n).2) hφ (-(t : ℤ) - 1) (by omega)
     ⟨N + c, fun n m h hm V hV g => ?_⟩ (fun d hd₁ hd₂ => ?_)
   · let X := ModuleCat.of P (P ⧸ J ^ (m + 1))

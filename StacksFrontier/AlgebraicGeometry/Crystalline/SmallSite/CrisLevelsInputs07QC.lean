@@ -28,6 +28,7 @@ first term is `SmallSite.isPseudoCoherentIn_levelCohomology`.
   pseudo-coherent and `RΓ(CRIS(X/S), E) ⊗^L_A Γ(S_{N₀}, ⊤) ≅ RΓ(CRIS(X/S_{N₀}), E_{N₀})`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -40,13 +41,14 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 attribute [local instance 1100] HasDerivedCategory.standard
@@ -100,7 +102,7 @@ theorem ι_map_levelDerivedTransition (hN₀ : 0 < N₀) (N : BigModuleSheaf S) 
   refine Eq.trans ?_ (levelT_eq S h₀ N n).symm
   refine congrArg (_ ≫ · ≫ _) ?_
   exact StacksDraft.DerivedInverseLimit.ι_map_app_eq_derivedRestrictScalarsComp_hom_app.{u, u + 1}
-    _ _ _ _ _ (Functor.mapDerivedCategoryPlusCompTransOfComp_compat _) _
+    _ _ _ _ _ (CategoryTheory.Functor.mapDerivedCategoryPlusCompTransOfComp_compat _) _
 
 /-- **The Milnor triangle of `RΓ(CRIS(X/S), N)` over the levels `S_{N₀(n+1)}`**, in the form of the
 levels assembly. -/
@@ -161,3 +163,5 @@ theorem levels_isPseudoCoherentIn_and_isIso [IsNoetherianRing Γ(S.S.scheme, ⊤
   exact levels_isPseudoCoherentIn_and_isIso_of_triangle S h₀ hproper hE hN₀ δ hδ
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

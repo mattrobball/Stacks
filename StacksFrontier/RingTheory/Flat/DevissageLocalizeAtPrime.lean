@@ -55,9 +55,10 @@ the lower algebras of a complete dévissage.
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat
 
 universe u v w
 
@@ -110,11 +111,11 @@ public theorem Module.finite_of_isLocalization (R B : Type u) [CommRing R] [Comm
 geometrically irreducible fibres, then so does `Spec B' → Spec R'`. -/
 public theorem AlgebraicGeometry.geometricallyIrreducible_spec_of_isLocalization (R B : Type u)
     [CommRing R] [CommRing B] [Algebra R B]
-    [GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (P : Submonoid R)
+    [AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (P : Submonoid R)
     (R' B' : Type u) [CommRing R'] [CommRing B'] [Algebra R R'] [Algebra B B']
     [IsLocalization P R'] [IsLocalization (Algebra.algebraMapSubmonoid B P) B'] [Algebra R' B']
     [Algebra R B'] [IsScalarTower R R' B'] [IsScalarTower R B B'] :
-    GeometricallyIrreducible (Spec.map (ofHom (algebraMap R' B'))) := by
+    AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R' B'))) := by
   have hcomm : (algebraMap R' B').comp (algebraMap R R') =
       (algebraMap B B').comp (algebraMap R B) := by
     ext x
@@ -147,7 +148,7 @@ public theorem Ideal.map_maximalIdeal_eq_map_map_of_isLocalization (R B : Type u
 with geometrically irreducible fibres, then `B'` is a projective `R'`-module. -/
 public theorem Module.projective_of_isLocalization_of_smooth (R B : Type u) [CommRing R]
     [CommRing B] [Algebra R B] [Algebra.Smooth R B]
-    [GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (P : Submonoid R)
+    [AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (P : Submonoid R)
     (R' B' : Type u) [CommRing R'] [CommRing B'] [Algebra R R'] [Algebra B B']
     [IsLocalization P R'] [IsLocalization (Algebra.algebraMapSubmonoid B P) B'] [Algebra R' B']
     [Algebra R B'] [IsScalarTower R R' B'] [IsScalarTower R B B'] :
@@ -161,7 +162,7 @@ with geometrically irreducible fibres, the ideal generated in the localized alge
 maximal ideal of `R_r` is prime. -/
 public theorem Ideal.isPrime_map_maximalIdeal_of_isLocalization (R B : Type u) [CommRing R]
     [CommRing B] [Algebra R B] [Algebra.Smooth R B]
-    [GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (r : Ideal R) [r.IsPrime]
+    [AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (r : Ideal R) [r.IsPrime]
     (R' B' : Type u) [CommRing R'] [CommRing B'] [IsLocalRing R'] [Algebra R R'] [Algebra B B']
     [IsLocalization r.primeCompl R']
     [IsLocalization (Algebra.algebraMapSubmonoid B r.primeCompl) B'] [Algebra R' B']
@@ -174,7 +175,7 @@ public theorem Ideal.isPrime_map_maximalIdeal_of_isLocalization (R B : Type u) [
 /-- **A flat algebra with geometrically irreducible fibres is faithfully flat.** -/
 public theorem Module.faithfullyFlat_of_geometricallyIrreducible (R B : Type u) [CommRing R]
     [CommRing B] [Algebra R B] [Module.Flat R B]
-    [GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] :
+    [AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] :
     Module.FaithfullyFlat R B :=
   have hs : Surjective (Spec.map (ofHom (algebraMap R B))) := inferInstance
   Module.FaithfullyFlat.of_comap_surjective hs.surj
@@ -184,7 +185,7 @@ geometrically irreducible fibres the ideal `rB` contracts to `r`. -/
 @[ega "0 22.4.8" "special case"]
 public theorem Ideal.comap_map_of_geometricallyIrreducible (R B : Type u) [CommRing R]
     [CommRing B] [Algebra R B] [Module.Flat R B]
-    [GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (r : Ideal R) :
+    [AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (r : Ideal R) :
     (Ideal.map (algebraMap R B) r).comap (algebraMap R B) = r :=
   have := Module.faithfullyFlat_of_geometricallyIrreducible R B
   Ideal.comap_map_eq_self_of_faithfullyFlat r
@@ -194,13 +195,14 @@ public theorem Ideal.comap_map_of_geometricallyIrreducible (R B : Type u) [CommR
 irreducible fibres. -/
 public theorem Algebra.algebraMapSubmonoid_le_primeCompl_map (R B : Type u) [CommRing R]
     [CommRing B] [Algebra R B] [Module.Flat R B]
-    [GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (r : Ideal R) [r.IsPrime]
+    [AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R B)))] (r : Ideal R) [r.IsPrime]
     [(Ideal.map (algebraMap R B) r).IsPrime] :
     Algebra.algebraMapSubmonoid B r.primeCompl ≤ (Ideal.map (algebraMap R B) r).primeCompl := by
   rintro x ⟨y, hy, rfl⟩ hmem
   exact hy (Ideal.comap_map_of_geometricallyIrreducible R B r ▸ hmem)
 
 namespace Module.CompleteDevissage
+open scoped _root_.Module
 
 /-- The lower algebra of a stage of a complete dévissage stays smooth after localizing the base
 at `r`. -/
@@ -223,7 +225,7 @@ public theorem geometricallyIrreducible_localizedLowerAlgebra {R : Type u} {S : 
     [CommRing B'] [Algebra R R'] [Algebra (D.B i) B'] [IsLocalization r.primeCompl R']
     [IsLocalization (Algebra.algebraMapSubmonoid (D.B i) r.primeCompl) B'] [Algebra R' B']
     [Algebra R B'] [IsScalarTower R R' B'] [IsScalarTower R (D.B i) B'] :
-    GeometricallyIrreducible (Spec.map (ofHom (algebraMap R' B'))) :=
+    AlgebraicGeometry.GeometricallyIrreducible (Spec.map (ofHom (algebraMap R' B'))) :=
   AlgebraicGeometry.geometricallyIrreducible_spec_of_isLocalization R (D.B i) r.primeCompl R' B'
 
 /-- The localized lower algebra of a stage of a complete dévissage is projective over the
@@ -278,3 +280,4 @@ public theorem algebraMapSubmonoid_le_primeCompl_localizedLowerAlgebra {R : Type
 end Module.CompleteDevissage
 
 end
+end Stacks

@@ -37,6 +37,7 @@ The isomorphism is produced by `CategoryTheory.Localization.liftNatIso` at
 complexes. Lifting rather than defining the components by hand is what supplies naturality.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
@@ -44,6 +45,7 @@ open CategoryTheory Category Limits
 universe w₁ w₂ w₃ w₄ v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCategory.{w₁} C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂] [HasDerivedCategory.{w₂} C₂]
@@ -94,3 +96,4 @@ theorem mapDerivedCategorySquareIso_hom_app_Q (e : T ⋙ R ≅ L ⋙ B) (K : Coc
 end CategoryTheory.Functor
 
 end
+end Stacks

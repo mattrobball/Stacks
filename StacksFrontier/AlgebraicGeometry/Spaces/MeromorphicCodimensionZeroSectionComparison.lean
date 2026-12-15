@@ -63,19 +63,21 @@ the image of `U`, their number being bounded by hypothesis (b).
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CodimensionZeroPresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj) {x : points B S hS X.obj}
     (hx : localRingDimension B S hS x = 0)
 
@@ -221,12 +223,12 @@ theorem subsingleton_genericPointStructureSheaf_obj (V : SmallEtale B S hS X.obj
 
 /-- **The base change of an affine étale chart to `Spec(𝒪_{X, η})` is affine.** -/
 theorem isAffine_genericPointChart (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (smallEtaleScheme B S hS X.obj U)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS (P.specStalkSpace hx).obj).obj (P.genericPointChart hx U))) := by
   have := P.flat_genericPointProjection hx U
   have := P.isPreimmersion_genericPointProjection hx U
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
   obtain ⟨_, _⟩ := finite_and_discreteTopology_of_flat_isPreimmersion
     ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection hx U))
     (P.ringKrullDim_stalk_specStalkChart hx X.property (P.genericPointChart hx U))
@@ -239,8 +241,8 @@ theorem isAffine_genericPointChart (hfin : HasLocallyFiniteIrreducibleComponents
 at a quasi-coherent module over an affine étale chart is bijective.** -/
 theorem bijective_modulePullbackChartBaseChange_genericPoint
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (smallEtaleScheme B S hS X.obj U)) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U)) :
     letI := chartDiagramAlgebra B S hS (P.genericMorphism hx X.property)
       (P.genericPointChartDiagram hx U)
     Function.Bijective (modulePullbackChartBaseChange B S hS (P.genericMorphism hx X.property) F
@@ -257,8 +259,8 @@ sections over an affine étale chart.** -/
 theorem bijective_pi_genericPointMeromorphicComparison_app
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (smallEtaleScheme B S hS X.obj U)) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U)) :
     Function.Bijective fun z : ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRings
           (toMeromorphicFunctionSheaf B S hS X.obj X.property).hom).obj F.val).obj (op U) =>
       fun η : CodimensionZeroPoints B S hS X.obj =>
@@ -323,3 +325,4 @@ end CodimensionZeroPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

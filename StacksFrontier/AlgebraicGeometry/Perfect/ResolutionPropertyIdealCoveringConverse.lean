@@ -39,14 +39,16 @@ into the equivalence the tag asserts.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **[Stacks, Tag 0F89].** Let `X` be a scheme with
 1. a finite affine open covering `X = U 0 ∪ ⋯ ∪ U (m - 1)`, and
@@ -78,3 +80,4 @@ theorem idealCoveringImpliesResolutionProperty : IdealCoveringImpliesResolutionP
     h).2 hE
 
 end AlgebraicGeometry
+end Stacks

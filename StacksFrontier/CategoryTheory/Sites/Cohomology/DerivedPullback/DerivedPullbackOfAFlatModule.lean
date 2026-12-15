@@ -88,7 +88,7 @@ universe u
 
 section Flatness
 
-variable (Y : RingedSite.{u, u, u})
+variable (Y : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **Every term of `ℳ[q]` is flat when `ℳ` is.** In degree `q` the term is `ℳ` itself, and in
@@ -116,12 +116,12 @@ section Derived
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -137,7 +137,7 @@ one degree is the pullback of its one module placed in that degree, by
 `HomologicalComplex.singleMapHomologicalComplex`.
 
 This is the step [Stacks, Tag 08PU] writes as `Li^* = i^*`. -/
-def derivedPullbackSingleIso (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def derivedPullbackSingleIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     (hM : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O) M) (q : ℤ) :
     (derivedPullback f).obj
@@ -200,7 +200,7 @@ def derivedCoefficientChangeSingleIso (α : O ⟶ O')
           M) :=
   Stacks.Sheaves.DerivedPullback.derivedPullbackSingleIso
     (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α)
-    (Functor.isMorphismOfSites_id J) M hM q
+    (CategoryTheory.Functor.isMorphismOfSites_id J) M hM q
 
 end Stacks.Cohomology
 

@@ -77,9 +77,10 @@ this file mentions coproducts, and the standard model is a legitimate derived ca
 * [Stacks Project, Tag 0A64](https://stacks.math.columbia.edu/tag/0A64)
 * [Stacks Project, Tag 06XS](https://stacks.math.columbia.edu/tag/06XS)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory CochainComplex
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory _root_.CochainComplex
 open CochainComplex.HomComplex
 
 namespace StacksDraft.DerivedHom.ExtComparison
@@ -478,3 +479,4 @@ public theorem extIntoOmegaAtLinearEquiv_naturality
 end Dualizing
 
 end
+end Stacks

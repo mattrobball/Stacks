@@ -59,15 +59,17 @@ No `@[stacks]` attribute: this is one step of the proof of Tag 05ZT.
 * [Stacks Project, Tag 03LC](https://stacks.math.columbia.edu/tag/03LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SquareZeroExtension
 
@@ -90,14 +92,14 @@ theorem chartZariskiSheaf_obj (V : SmallEtale B S hS X.obj) (W : (chartScheme V)
 def chartZariskiπ (V : SmallEtale B S hS X.obj) :
     chartZariskiSheaf B S hS E V ⟶ (chartScheme V).sheaf :=
   ⟨Functor.whiskerLeft (openChartFunctor B S hS X.obj V).op E.π.hom ≫
-    (Scheme.restrictFunctorΓ (X := chartScheme V)).hom⟩
+    (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).hom⟩
 
 /-- The reduction on the Zariski restriction, over an open, is `E.π` over the corresponding chart
 followed by the identification of global functions of the open subscheme with sections. -/
 theorem chartZariskiπ_app (V : SmallEtale B S hS X.obj) (W : (chartScheme V).Opens)
     (a : (chartZariskiSheaf B S hS E V).obj.obj (op W)) :
     (chartZariskiπ B S hS E V).hom.app (op W) a =
-      (Scheme.restrictFunctorΓ (X := chartScheme V)).hom.app (op W)
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).hom.app (op W)
         (E.π.hom.app (op ((openChartFunctor B S hS X.obj V).obj W)) a) := rfl
 
 /-- **The reduction on the Zariski restriction is locally surjective**: over an affine open the
@@ -109,15 +111,15 @@ theorem isLocallySurjective_chartZariskiπ (V : SmallEtale B S hS X.obj) :
   obtain ⟨_, ⟨W', hW', rfl⟩, hxW', hW'W⟩ :=
     (chartScheme V).isBasis_affineOpens.exists_subset_of_mem_open hx W.is_open'
   refine ⟨W', hW'W, ?_, hxW'⟩
-  have haff : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have haff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
       ((openChartFunctor B S hS X.obj V).obj W')) := hW'
   obtain ⟨s, hs⟩ := SquareZeroExtension.surjective_π_app_of_isAffine B S hS E _ haff
-    ((Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op W')
+    ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op W')
       ((chartScheme V).presheaf.map (homOfLE hW'W).op t))
   refine ⟨s, (chartZariskiπ_app B S hS E V W' s).trans ?_⟩
   rw [hs]
   exact ConcreteCategory.congr_hom
-    ((Scheme.restrictFunctorΓ (X := chartScheme V)).inv_hom_id_app (op W')) _
+    ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv_hom_id_app (op W')) _
 
 /-- A surjective ring map onto a local ring whose kernel consists of elements of square zero
 reflects units. -/
@@ -156,8 +158,8 @@ private theorem eq_zero_of_chartZariskiπ_app_eq_zero_aux (V : SmallEtale B S hS
     (ha : (chartZariskiπ B S hS E V).hom.app (op W) a = 0) :
     E.π.hom.app (op ((openChartFunctor B S hS X.obj V).obj W)) a = 0 :=
   (ConcreteCategory.congr_hom
-    ((Scheme.restrictFunctorΓ (X := chartScheme V)).hom_inv_id_app (op W)) _).symm.trans
-    ((congrArg ((Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op W)) ha).trans
+    ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).hom_inv_id_app (op W)) _).symm.trans
+    ((congrArg ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op W)) ha).trans
       (map_zero _))
 
 /-- An element of the kernel of the reduction over an open is the image of a section of `ℐ`. -/
@@ -208,12 +210,12 @@ theorem isLocalHom_stalkMap_chartZariskiπ (V : SmallEtale B S hS X.obj) (x : ch
     (sq_eq_zero_of_mem_ker_stalkMap_chartZariskiπ B S hS E V x) ha⟩
 
 /-- The sheafed space with the topology of the chart and the restricted extension sheaf. -/
-abbrev chartThickenedSpace (V : SmallEtale B S hS X.obj) : SheafedSpace CommRingCat.{u} :=
+abbrev chartThickenedSpace (V : SmallEtale B S hS X.obj) : AlgebraicGeometry.SheafedSpace CommRingCat.{u} :=
   Stacks.Thickenings.thickenedSpace (chartScheme V) (chartZariskiSheaf B S hS E V)
 
 /-- **The thickened chart is a locally ringed space**: its stalks surject onto the local stalks
 of the chart scheme with a kernel of square-zero elements. -/
-def chartThickenedLRS (V : SmallEtale B S hS X.obj) : LocallyRingedSpace.{u} where
+def chartThickenedLRS (V : SmallEtale B S hS X.obj) : AlgebraicGeometry.LocallyRingedSpace.{u} where
   toSheafedSpace := chartThickenedSpace B S hS E V
   isLocalRing x :=
     isLocalRing_of_surjective_of_sq_eq_zero
@@ -249,7 +251,7 @@ theorem chartZariskiInclusion_stalkMap (V : SmallEtale B S hS X.obj) (x : chartS
 /-- The inclusion of a chart into its thickened locally ringed space. -/
 def chartZariskiInclusionLRS (V : SmallEtale B S hS X.obj) :
     (chartScheme V).toLocallyRingedSpace ⟶ chartThickenedLRS B S hS E V :=
-  LocallyRingedSpace.homMk (X := (chartScheme V).toLocallyRingedSpace)
+  AlgebraicGeometry.LocallyRingedSpace.homMk (X := (chartScheme V).toLocallyRingedSpace)
     (Y := chartThickenedLRS B S hS E V) (chartZariskiInclusion B S hS E V) fun x => by
     change IsLocalHom ((chartZariskiInclusion B S hS E V).hom.stalkMap x).hom
     rw [chartZariskiInclusion_stalkMap]
@@ -258,18 +260,18 @@ def chartZariskiInclusionLRS (V : SmallEtale B S hS X.obj) :
 /-- The structure morphism of the thickened chart to `Spec ℤ`, as a morphism of locally ringed
 spaces. -/
 def chartThickenedToSpecZ (V : SmallEtale B S hS X.obj) :
-    chartThickenedLRS B S hS E V ⟶ (Spec (CommRingCat.of (ULift.{u} ℤ))).toLocallyRingedSpace :=
-  LocallyRingedSpace.toΓSpec (chartThickenedLRS B S hS E V) ≫
-    Spec.locallyRingedSpaceMap
+    chartThickenedLRS B S hS E V ⟶ (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).toLocallyRingedSpace :=
+  AlgebraicGeometry.LocallyRingedSpace.toΓSpec (chartThickenedLRS B S hS E V) ≫
+    AlgebraicGeometry.Spec.locallyRingedSpaceMap
       (CommRingCat.ofHom ((Int.castRingHom _).comp ULift.ringEquiv.toRingHom))
 
 /-- The inclusion of a chart into its thickened locally ringed space, followed by the structure
 morphism to `Spec ℤ`, is the structure morphism of the chart. -/
 theorem chartZariskiInclusionLRS_comp_chartThickenedToSpecZ (V : SmallEtale B S hS X.obj) :
     chartZariskiInclusionLRS B S hS E V ≫ chartThickenedToSpecZ B S hS E V =
-      (specULiftZIsTerminal.from (chartScheme V)).toLRSHom :=
-  congrArg Scheme.Hom.toLRSHom (specULiftZIsTerminal.hom_ext
-    (Scheme.Hom.mk (chartZariskiInclusionLRS B S hS E V ≫ chartThickenedToSpecZ B S hS E V)) _)
+      (AlgebraicGeometry.specULiftZIsTerminal.from (chartScheme V)).toLRSHom :=
+  congrArg AlgebraicGeometry.Scheme.Hom.toLRSHom (AlgebraicGeometry.specULiftZIsTerminal.hom_ext
+    (AlgebraicGeometry.Scheme.Hom.mk (chartZariskiInclusionLRS B S hS E V ≫ chartThickenedToSpecZ B S hS E V)) _)
 
 /-- The kernel `ℐ` restricted to the Zariski site of the scheme of an étale chart. -/
 def chartZariskiIdeal (V : SmallEtale B S hS X.obj) : (chartScheme V).Modules :=
@@ -295,7 +297,7 @@ theorem eq_zero_of_chartZariskiπ_app_eq_zero (V : SmallEtale B S hS X.obj)
 `V` is a square-zero extension of `𝒪_V` in the sense of the scheme-level datum**, over the
 terminal scheme `Spec ℤ`. -/
 def chartSchemeExtension (V : SmallEtale B S hS X.obj) :
-    Stacks.Thickenings.SquareZeroExtension (specULiftZIsTerminal.from (chartScheme V)) where
+    Stacks.Thickenings.SquareZeroExtension (AlgebraicGeometry.specULiftZIsTerminal.from (chartScheme V)) where
   A := chartZariskiSheaf B S hS E V
   π := chartZariskiπ B S hS E V
   locallySurjective_π := isLocallySurjective_chartZariskiπ B S hS E V
@@ -303,14 +305,14 @@ def chartSchemeExtension (V : SmallEtale B S hS X.obj) :
   inclusion_base := rfl
   inclusion_sheaf := HEq.rfl
   toBase := (chartThickenedToSpecZ B S hS E V).toShHom
-  over_base := congrArg LocallyRingedSpace.Hom.toShHom
+  over_base := congrArg AlgebraicGeometry.LocallyRingedSpace.Hom.toShHom
     (chartZariskiInclusionLRS_comp_chartThickenedToSpecZ B S hS E V)
   I := chartZariskiIdeal B S hS E V
   quasicoherent := isQuasicoherent_chartZariskiIdeal B S hS E V
   ι W := E.ι (op ((openChartFunctor B S hS X.obj V).obj W.unop))
   naturality g x := E.naturality ((openChartFunctor B S hS X.obj V).op.map g) x
   mem_kernel W x := by
-    change (Scheme.restrictFunctorΓ (X := chartScheme V)).hom.app W
+    change (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).hom.app W
       (E.π.hom.app (op ((openChartFunctor B S hS X.obj V).obj W.unop)) (E.ι _ x)) = 0
     exact (congrArg _ (E.mem_kernel _ x)).trans (map_zero _)
   exact_kernel W a ha :=
@@ -321,7 +323,7 @@ def chartSchemeExtension (V : SmallEtale B S hS X.obj) :
     exact congrArg (fun r => ((E.I.val.obj (op ((openChartFunctor B S hS X.obj V).obj W.unop))).smul
         r).asHom x)
       (ConcreteCategory.congr_hom
-        ((Scheme.restrictFunctorΓ (X := chartScheme V)).hom_inv_id_app W) _)
+        ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).hom_inv_id_app W) _)
   square_zero W x y := E.square_zero _ x y
 
 /-- A realization of the restricted extension over a chart, by [Stacks Project, Tag 05YV]. -/
@@ -333,20 +335,20 @@ def chartRealization (V : SmallEtale B S hS X.obj) :
 thickened chart. -/
 def chartAmbientIso (V : SmallEtale B S hS X.obj) :
     (chartRealization B S hS E V).ambient.toLocallyRingedSpace ≅ chartThickenedLRS B S hS E V :=
-  LocallyRingedSpace.isoOfSheafedSpaceIso (chartRealization B S hS E V).sheafedIso
+  AlgebraicGeometry.LocallyRingedSpace.isoOfSheafedSpaceIso (chartRealization B S hS E V).sheafedIso
 
 /-- **The thickened chart `V'`**: the locally ringed space with the points of the chart `V` and
 the restricted extension sheaf as structure sheaf, which is a scheme because it is isomorphic to
 the ambient scheme of [Stacks Project, Tag 05YV]. -/
-def chartThickening (V : SmallEtale B S hS X.obj) : Scheme.{u} :=
-  LocallyRingedSpace.IsOpenImmersion.scheme (chartThickenedLRS B S hS E V) fun x => by
+def chartThickening (V : SmallEtale B S hS X.obj) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.scheme (chartThickenedLRS B S hS E V) fun x => by
     let e := chartAmbientIso B S hS E V
     let Z := (chartRealization B S hS E V).ambient
     obtain ⟨i, y, hy⟩ := Z.affineCover.exists_eq (e.inv.base x)
-    have hi : LocallyRingedSpace.IsOpenImmersion (Z.affineCover.f i).toLRSHom :=
+    have hi : AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion (Z.affineCover.f i).toLRSHom :=
       inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Z.affineCover.f i))
     refine ⟨_, (Z.affineCover.f i).toLRSHom ≫ e.hom, ⟨y, ?_⟩,
-      LocallyRingedSpace.IsOpenImmersion.comp (H := hi) _ e.hom⟩
+      AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.comp (H := hi) _ e.hom⟩
     change e.hom.base ((Z.affineCover.f i).base y) = x
     rw [hy]
     change (e.inv ≫ e.hom).base x = x
@@ -359,22 +361,22 @@ theorem chartThickening_toLocallyRingedSpace (V : SmallEtale B S hS X.obj) :
 
 /-- The inclusion `V ⟶ V'` of a chart into its thickening. -/
 def chartImmersion (V : SmallEtale B S hS X.obj) : chartScheme V ⟶ chartThickening B S hS E V :=
-  Scheme.Hom.mk (chartZariskiInclusionLRS B S hS E V)
+  AlgebraicGeometry.Scheme.Hom.mk (chartZariskiInclusionLRS B S hS E V)
 
 /-- The ambient scheme of the realization is isomorphic, as a scheme, to the thickened chart. -/
 def chartAmbientSchemeIso (V : SmallEtale B S hS X.obj) :
     (chartRealization B S hS E V).ambient ≅ chartThickening B S hS E V where
-  hom := Scheme.Hom.mk (chartAmbientIso B S hS E V).hom
-  inv := Scheme.Hom.mk (chartAmbientIso B S hS E V).inv
-  hom_inv_id := Scheme.Hom.ext' (chartAmbientIso B S hS E V).hom_inv_id
-  inv_hom_id := Scheme.Hom.ext' (chartAmbientIso B S hS E V).inv_hom_id
+  hom := AlgebraicGeometry.Scheme.Hom.mk (chartAmbientIso B S hS E V).hom
+  inv := AlgebraicGeometry.Scheme.Hom.mk (chartAmbientIso B S hS E V).inv
+  hom_inv_id := AlgebraicGeometry.Scheme.Hom.ext' (chartAmbientIso B S hS E V).hom_inv_id
+  inv_hom_id := AlgebraicGeometry.Scheme.Hom.ext' (chartAmbientIso B S hS E V).inv_hom_id
 
 /-- The immersion of the realization followed by the isomorphism of its ambient scheme with the
 thickened chart is the inclusion `chartImmersion`. -/
 theorem immersion_comp_chartAmbientSchemeIso (V : SmallEtale B S hS X.obj) :
     (chartRealization B S hS E V).immersion ≫ (chartAmbientSchemeIso B S hS E V).hom =
       chartImmersion B S hS E V :=
-  Scheme.Hom.ext' (LocallyRingedSpace.forgetToSheafedSpace.map_injective
+  AlgebraicGeometry.Scheme.Hom.ext' (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map_injective
     (chartRealization B S hS E V).inclusion_eq)
 
 /-- **The inclusion of a chart into its thickening is a first-order thickening.** -/
@@ -393,3 +395,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

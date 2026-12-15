@@ -69,11 +69,13 @@ forgetful functor of Stacks 0B23).
 * [Stacks Project, Tag 0AIV](https://stacks.math.columbia.edu/tag/0AIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -297,3 +299,4 @@ example (X : LTRS.{u}) [Finite ↥X] (𝒮 : Set (IdealSheaf X)) (V₁ V₂ : Op
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

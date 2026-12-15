@@ -82,12 +82,13 @@ is the statement below with `h0` gone.
 * [Stacks Project, Tag 00ME](https://stacks.math.columbia.edu/tag/00ME)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
-open StacksDraft.DegreewiseChase (ResidueFieldAt)
+open _root_.Stacks.StacksDraft.DegreewiseChase (ResidueFieldAt)
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -253,3 +254,4 @@ end
 end Dualizing
 
 end
+end Stacks

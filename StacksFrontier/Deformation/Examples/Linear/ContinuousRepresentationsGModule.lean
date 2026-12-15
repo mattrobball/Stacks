@@ -43,7 +43,8 @@ finiteness of the module is used — and the right one by
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -70,3 +71,4 @@ public theorem isContinuousRepresentation_iff_isContinuous
   exact continuousSMul_iff_stabilizer_isOpen
 
 end Deformation.Examples
+end Stacks

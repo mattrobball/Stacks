@@ -78,7 +78,7 @@ namespace Stacks.SheafOfModules
 variable {C : Type u₁} [Category.{v₁} C]
   {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-  (F : Functor C D) [F.IsContinuous J K]
+  (F : CategoryTheory.Functor C D) [F.IsContinuous J K]
   {S : Sheaf J RingCat.{u}} {R : Sheaf K RingCat.{u}}
   (phi : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
   [(_root_.SheafOfModules.pushforward.{w} phi).IsRightAdjoint]
@@ -203,7 +203,7 @@ namespace Stacks.SheafOfModules
 variable {C : Type u₁} [Category.{v₁} C]
   {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-  {F : Functor C D} [F.IsContinuous J K]
+  {F : CategoryTheory.Functor C D} [F.IsContinuous J K]
   {S : Sheaf J RingCat.{u}} {R : Sheaf K RingCat.{u}}
   (phi : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
 
@@ -233,7 +233,7 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
 action.** Let `L ⊣ G`, let `θ : L A ⟶ B` and `ε : A ⟶ G B` be isomorphisms, and suppose that
 for every `g : B ⟶ Y` the transpose of `θ ≫ g` is `ε ≫ G g`. Then `G` is bijective on morphisms
 out of `B`: it is, up to the isomorphisms `θ` and `ε`, the adjunction bijection. -/
-theorem Adjunction.map_bijective_of_homEquiv_comp {L : C ⥤ D} {G : D ⥤ C} (adj : L ⊣ G)
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_bijective_of_homEquiv_comp {L : C ⥤ D} {G : D ⥤ C} (adj : L ⊣ G)
     {A : C} {B : D} (θ : L.obj A ⟶ B) [IsIso θ] (ε : A ⟶ G.obj B) [IsIso ε]
     (h : ∀ {Y : D} (g : B ⟶ Y), adj.homEquiv A Y (θ ≫ g) = ε ≫ G.map g) (Y : D) :
     Function.Bijective (fun g : B ⟶ Y => G.map g) := by
@@ -248,7 +248,7 @@ theorem Adjunction.map_bijective_of_homEquiv_comp {L : C ⥤ D} {G : D ⥤ C} (a
 /-- Being bijective on morphisms out of an object is invariant under isomorphism of the object:
 the action of `G` on morphisms out of `X` is its action on morphisms out of `B`, conjugated by
 `X ≅ B` and by its image under `G`. -/
-theorem Functor.map_bijective_of_iso (G : D ⥤ C) {X B : D} (a : X ≅ B)
+theorem _root_.Stacks.CategoryTheory.Functor.map_bijective_of_iso (G : D ⥤ C) {X B : D} (a : X ≅ B)
     (h : ∀ Y : D, Function.Bijective (fun g : B ⟶ Y => G.map g)) (Y : D) :
     Function.Bijective (fun f : X ⟶ Y => G.map f) := by
   have he : (fun f : X ⟶ Y => G.map f) =

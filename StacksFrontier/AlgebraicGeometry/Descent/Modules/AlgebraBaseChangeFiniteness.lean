@@ -37,6 +37,7 @@ polynomial ring does not enlarge the contraction of an extended ideal.
 * [Stacks Project, Tag 08XE](https://stacks.math.columbia.edu/tag/08XE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -46,6 +47,7 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Stacks Project, Tag 08XE (finite type).** Finite type descends along a
 universally injective ring map and is preserved by base change. -/
@@ -74,7 +76,7 @@ theorem finiteType_iff_tensorProduct
     simp [g, f, ← hat, i]
   intro y
   obtain ⟨z, rfl⟩ := hg y
-  use TensorProduct.comm R S (MvPolynomial (Σ x : s, Fin (k x)) R) z
+  use _root_.Algebra.TensorProduct.comm R S (MvPolynomial (Σ x : s, Fin (k x)) R) z
   induction z with
   | add x y hx hy => simp_all
   | tmul x y => rfl
@@ -84,7 +86,7 @@ when `R → S` is universally injective. -/
 private theorem ideal_comap_map_includeRight
     {R S P : Type u} [CommRing R] [CommRing S] [CommRing P]
     [Algebra R S] [Algebra R P]
-    (h : _root_.UniversallyInjective (Algebra.linearMap R S)) (I : Ideal P) :
+    (h : Stacks.UniversallyInjective (Algebra.linearMap R S)) (I : Ideal P) :
     Ideal.comap
         (Algebra.TensorProduct.includeRight (R := R) (A := S) (B := P)).toRingHom
         (Ideal.map
@@ -105,7 +107,7 @@ private theorem ideal_comap_map_includeRight
   apply baseChangeUnit_injective h (P ⧸ I)
   rw [map_zero, baseChangeUnit_apply]
   change (1 : S) ⊗ₜ[R] (Ideal.Quotient.mk I x) = 0 at hzero
-  simpa using congrArg (TensorProduct.comm R S (P ⧸ I)) hzero
+  simpa using congrArg (_root_.Algebra.TensorProduct.comm R S (P ⧸ I)) hzero
 
 /-- An ideal whose extension along a ring map with trivial contraction is finitely generated
 is itself finitely generated. -/
@@ -172,3 +174,4 @@ theorem finitePresentation_iff_baseChange_of_universallyInjective
 end Algebra
 
 end
+end Stacks

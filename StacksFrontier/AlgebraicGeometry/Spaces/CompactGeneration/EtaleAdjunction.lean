@@ -28,6 +28,7 @@ distinguished squares of [Stacks, Tag 08GP].
   étale monomorphism the counit `(Rj_* E)|_U ⟶ E` is invertible on `D_QCoh`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -35,18 +36,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- The restricted étale restriction functor commutes with the shift. -/
 @[instance_reducible]
@@ -112,9 +114,9 @@ theorem isIso_quasicoherentDerivedEtaleAdjunction_counit_app (f : X ⟶ Y)
         X.property)
     (h : IsIso ((etaleDerivedModuleAdjunction B S hS f hf).counit.app N.obj)) :
     IsIso ((quasicoherentDerivedEtaleAdjunction B S hS f hf hfqc hfqs).counit.app N) := by
-  have h' := (Adjunction.isIso_counit_app_iff_bijective_map
+  have h' := (CategoryTheory.Adjunction.isIso_counit_app_iff_bijective_map
     (etaleDerivedModuleAdjunction B S hS f hf) N.obj).1 h
-  refine (Adjunction.isIso_counit_app_iff_bijective_map _ _).2 fun M => ?_
+  refine (CategoryTheory.Adjunction.isIso_counit_app_iff_bijective_map _ _).2 fun M => ?_
   let ι := (QcohDerived B S hS X).ι
   let ιY := (QcohDerived B S hS Y).ι
   let e := quasicoherentDerivedPushforwardCompιIso B S hS f hfqc hfqs
@@ -139,3 +141,4 @@ theorem isIso_quasicoherentDerivedEtaleAdjunction_counit_app (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

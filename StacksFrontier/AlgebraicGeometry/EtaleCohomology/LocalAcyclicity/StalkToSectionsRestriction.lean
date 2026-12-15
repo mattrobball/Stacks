@@ -50,10 +50,11 @@ the source's construction for this map.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -204,13 +205,13 @@ private theorem restriction_eqToHom {g g' : strictHenselization B X hX x ⟶ X} 
           (smallEtaleDerivedGlobalSectionsRestriction c) ≫
         (Functor.associator _ _ _).inv ≫
           Functor.whiskerRight
-            (Functor.mapDerivedCategoryCompIsoOfCompIso (smallEtalePullbackAbCompIso c g')).hom
+            (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (smallEtalePullbackAbCompIso c g')).hom
             (smallEtaleDerivedGlobalSections T) =
       Functor.whiskerLeft (smallEtaleDerivedPullbackAb g)
           (smallEtaleDerivedGlobalSectionsRestriction c) ≫
         (Functor.associator _ _ _).inv ≫
           Functor.whiskerRight
-            (Functor.mapDerivedCategoryCompIsoOfCompIso (smallEtalePullbackAbCompIso c g)).hom
+            (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (smallEtalePullbackAbCompIso c g)).hom
             (smallEtaleDerivedGlobalSections T) ≫
           Functor.whiskerRight
             (eqToHom (congrArg (fun m => smallEtaleDerivedPullbackAb (c ≫ m)) h))
@@ -243,15 +244,15 @@ theorem smallEtaleDerivedStalkToSections_eq_restriction (c : T ⟶ strictHenseli
           (smallEtaleDerivedGlobalSectionsRestriction c) ≫
         (Functor.associator _ _ _).inv ≫
           Functor.whiskerRight
-            (Functor.mapDerivedCategoryCompIsoOfCompIso
+            (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
               (smallEtalePullbackAbCompIso c (strictHenselizationToBase B X hX x))).hom
             (smallEtaleDerivedGlobalSections T) := by
   have key := vanishingCyclesMap_comp B X hX x (𝟙 _) c
   have hM : ∀ (m : T ⟶ X) (h : c ≫ 𝟙 _ ≫ strictHenselizationToBase B X hX x = m),
-      (Functor.mapDerivedCategoryCompIsoOfCompIso
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
           (smallEtalePullbackAbCompIso c (𝟙 _ ≫ strictHenselizationToBase B X hX x) ≪≫
             eqToIso (congrArg (fun m : T ⟶ X => smallEtalePullbackAb m) h))).hom =
-        (Functor.mapDerivedCategoryCompIsoOfCompIso
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
             (smallEtalePullbackAbCompIso c (𝟙 _ ≫ strictHenselizationToBase B X hX x))).hom ≫
           eqToHom (congrArg (fun m : T ⟶ X => smallEtaleDerivedPullbackAb m) h) := by
     intro m h
@@ -289,7 +290,7 @@ theorem stalkToVanishingCyclesFibreSections_eq_restriction :
             (vanishingCyclesFibreToStrictHenselization B hX hS f x t)) ≫
         (Functor.associator _ _ _).inv ≫
           Functor.whiskerRight
-            (Functor.mapDerivedCategoryCompIsoOfCompIso
+            (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
               (smallEtalePullbackAbCompIso (vanishingCyclesFibreToStrictHenselization B hX hS f x t)
                 (strictHenselizationToBase B X hX x))).hom
             (smallEtaleDerivedGlobalSections (vanishingCyclesFibre B hX hS f x t)) :=
@@ -301,3 +302,4 @@ end VanishingCycles
 end AlgebraicGeometry
 
 end
+end Stacks

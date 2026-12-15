@@ -45,34 +45,37 @@ morphism compatible with the inclusions.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v u v₂ u₂
 
 namespace NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
-variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroMorphisms C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 /-- A composable pair of natural transformations whose composite vanishes has composite zero at
 every object. -/
 public theorem app_comp_app_eq_zero {A B Z : D ⥤ C} {f : A ⟶ B} {g : B ⟶ Z} (h : f ≫ g = 0)
     (X : D) : f.app X ≫ g.app X = 0 := by
-  rw [← NatTrans.comp_app, h, zero_app]
+  rw [← CategoryTheory.NatTrans.comp_app, h, zero_app]
 
 omit [HasZeroMorphisms C] in
 /-- A commuting square of natural transformations commutes at every object. -/
 public theorem app_comp_app_eq {B Z B' C' : D ⥤ C} {g : B ⟶ Z} {γ : Z ⟶ C'} {β : B ⟶ B'}
     {g' : B' ⟶ C'} (h : g ≫ γ = β ≫ g') (X : D) :
     g.app X ≫ γ.app X = β.app X ≫ g'.app X := by
-  rw [← NatTrans.comp_app, h, NatTrans.comp_app]
+  rw [← CategoryTheory.NatTrans.comp_app, h, CategoryTheory.NatTrans.comp_app]
 
 end NatTrans
 
 namespace Limits
 
-variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroMorphisms C]
 
 section
 
@@ -83,7 +86,7 @@ variable {A B Z B' C' : C} {g' : B' ⟶ C'} {f : A ⟶ B} {g : B ⟶ Z}
 of `g'`. -/
 public theorem comp_comp_eq_zero_of_square (hfg : f ≫ g = 0) (hsq : g ≫ γ = β ≫ g') :
     (f ≫ β) ≫ g' = 0 := by
-  rw [Category.assoc, ← hsq, ← Category.assoc, hfg, zero_comp]
+  rw [CategoryTheory.Category.assoc, ← hsq, ← CategoryTheory.Category.assoc, hfg, zero_comp]
 
 variable {c : KernelFork g'}
 
@@ -128,14 +131,14 @@ public theorem kernelForkLift_naturality (hc₁ : IsLimit c₁) (hc₂ : IsLimit
     (ha : f₁ ≫ b = a ≫ f₂) (hb : β₁ ≫ b' = b ≫ β₂) (hk : k ≫ Fork.ι c₂ = Fork.ι c₁ ≫ b') :
     kernelForkLift hc₁ hfg₁ hsq₁ ≫ k = a ≫ kernelForkLift hc₂ hfg₂ hsq₂ :=
   Fork.IsLimit.hom_ext hc₂ <| by
-    rw [Category.assoc, hk, kernelForkLift_comp_ι_assoc, Category.assoc, hb,
-      ← Category.assoc, ha, Category.assoc, kernelForkLift_comp_ι]
+    rw [CategoryTheory.Category.assoc, hk, kernelForkLift_comp_ι_assoc, CategoryTheory.Category.assoc, hb,
+      ← CategoryTheory.Category.assoc, ha, CategoryTheory.Category.assoc, kernelForkLift_comp_ι]
 
 end Naturality
 
 section Functorial
 
-variable {D : Type u₂} [Category.{v₂} D] {A B Z A' B' C' : D ⥤ C}
+variable {D : Type u₂} [CategoryTheory.Category.{v₂} D] {A B Z A' B' C' : D ⥤ C}
   {f : A ⟶ B} {g : B ⟶ Z} {f' : A' ⟶ B'} {g' : B' ⟶ C'} {β : B ⟶ B'} {γ : Z ⟶ C'}
   (hfg : f ≫ g = 0) (hf'g' : f' ≫ g' = 0)
   (hc : ∀ X, IsLimit (KernelFork.ofι (f'.app X) (NatTrans.app_comp_app_eq_zero hf'g' X)))
@@ -174,3 +177,4 @@ end Functorial
 end Limits
 
 end CategoryTheory
+end Stacks

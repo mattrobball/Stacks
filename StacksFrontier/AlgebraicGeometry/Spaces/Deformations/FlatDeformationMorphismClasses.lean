@@ -59,17 +59,19 @@ In the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 05WT](https://stacks.math.columbia.edu/tag/05WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatDeformationDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FlatDeformationDiagram B S hS)
 
 /-- The source inclusion of a flat deformation diagram is a thickening morphism. -/
@@ -109,7 +111,7 @@ theorem isLocallyOfFiniteType_f : IsLocallyOfFiniteType B S hS D.f.hom :=
 
 end FlatDeformationDiagram
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Representability of a morphism of algebraic spaces is invariant under a flat deformation. -/
 @[stacks 0CGX "part (1): representable"]
@@ -239,3 +241,4 @@ theorem isFinite_iff_of_flatDeformationDiagram (D : FlatDeformationDiagram B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,13 +61,13 @@ morphism `𝒪_X[0] ⟶ K` factors through a perfect complex with cohomology sup
 theorem exists_fac_isPerfect_cohomologySupportedOn [CompactSpace X] [QuasiSeparatedSpace X]
     {T : Set X} (hT : IsClosed T) (hTc : IsCompact Tᶜ) (K : DerivedCategory X.Modules)
     (hKqc : DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf) K)
-    (hKT : CohomologySupportedOn X.ringCatSheaf T K)
+    (hKT : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T K)
     (ζ : (DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf) ⟶
       K) :
     ∃ (Q : DerivedCategory X.Modules)
       (a : (DerivedCategory.singleFunctor X.Modules 0).obj
         (SheafOfModules.unit X.ringCatSheaf) ⟶ Q) (b : Q ⟶ K),
-      IsPerfect (X := X.toRingedSpace) Q ∧ CohomologySupportedOn X.ringCatSheaf T Q ∧
+      IsPerfect (X := X.toRingedSpace) Q ∧ AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T Q ∧
         a ≫ b = ζ := by
   obtain ⟨Q, a, b, hQp, hQs, hab⟩ :=
     exists_fac_perfectSupported hT hTc ((standardToLocallySmall X).functor.obj K)
@@ -113,7 +113,7 @@ theorem exists_isPerfect_isIso_derivedRestrict_comp_eq_zero [CompactSpace X]
     [QuasiSeparatedSpace X] {T : Set X} (hT : IsClosed T) (hTc : IsCompact Tᶜ)
     (K : DerivedCategory X.Modules)
     (hKqc : DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf) K)
-    (hKT : CohomologySupportedOn X.ringCatSheaf T K)
+    (hKT : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T K)
     (ζ : (DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf) ⟶
       K) :
     ∃ (I : DerivedCategory X.Modules) (f : I ⟶ (DerivedCategory.singleFunctor X.Modules 0).obj

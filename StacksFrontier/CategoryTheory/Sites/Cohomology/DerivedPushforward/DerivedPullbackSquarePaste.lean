@@ -37,7 +37,7 @@ namespace Stacks.Cohomology.DerivedBaseChangeOfToposHom
 
 noncomputable section
 
-variable {A₁ A₂ A₃ : RingedSite.{uA, vA, wA}} {C₁ C₂ C₃ : RingedSite.{uC, vC, wC}}
+variable {A₁ A₂ A₃ : AlgebraicGeometry.RingedSite.{uA, vA, wA}} {C₁ C₂ C₃ : AlgebraicGeometry.RingedSite.{uC, vC, wC}}
   [A₁.J.HasSheafCompose (forget RingCat.{wA})]
   [A₁.J.HasSheafCompose (forget₂ CommRingCat.{wA} RingCat.{wA})]
   [A₁.J.HasSheafCompose (forget AddCommGrpCat.{wA})]
@@ -68,9 +68,9 @@ variable {A₁ A₂ A₃ : RingedSite.{uA, vA, wA}} {C₁ C₂ C₃ : RingedSite
   [C₃.J.HasSheafCompose (forget AddCommGrpCat.{wC})]
   [HasSheafify C₃.J AddCommGrpCat.{wC}] [C₃.J.WEqualsLocallyBijective AddCommGrpCat.{wC}]
   [HasSheafify C₃.J (Type wC)]
-  (c₁ : RingedToposHom A₁ C₁) (c₂ : RingedToposHom A₂ C₂) (c₃ : RingedToposHom A₃ C₃)
-  (f₁ : RingedToposHom C₁ C₂) (f₂ : RingedToposHom C₂ C₃) (f₁₂ : RingedToposHom C₁ C₃)
-  (x₁ : RingedToposHom A₁ A₂) (x₂ : RingedToposHom A₂ A₃) (x₁₂ : RingedToposHom A₁ A₃)
+  (c₁ : AlgebraicGeometry.RingedToposHom A₁ C₁) (c₂ : AlgebraicGeometry.RingedToposHom A₂ C₂) (c₃ : AlgebraicGeometry.RingedToposHom A₃ C₃)
+  (f₁ : AlgebraicGeometry.RingedToposHom C₁ C₂) (f₂ : AlgebraicGeometry.RingedToposHom C₂ C₃) (f₁₂ : AlgebraicGeometry.RingedToposHom C₁ C₃)
+  (x₁ : AlgebraicGeometry.RingedToposHom A₁ A₂) (x₂ : AlgebraicGeometry.RingedToposHom A₂ A₃) (x₁₂ : AlgebraicGeometry.RingedToposHom A₁ A₃)
 
 /-- **The derived squares of 2-commutative squares of ringed topoi paste.** For squares
 `τ₁ : f₁ ∘ c₁ ≅ c₂ ∘ x₁` and `τ₂ : f₂ ∘ c₂ ≅ c₃ ∘ x₂` and a square `τ₁₂ : f₁₂ ∘ c₁ ≅ c₃ ∘ x₁₂`
@@ -79,12 +79,12 @@ which is the horizontal pasting of `τ₂` and `τ₁` conjugated by `σC : f₂
 `Lf₂^* ⋙ Lf₁^* ⟶ L(f₂ ∘ f₁)^* ≅ Lf₁₂^*`, is the derived square of `τ₁` followed by that of `τ₂`
 and by the composition isomorphism `Lx₂^* ⋙ Lx₁^* ≅ L(x₂ ∘ x₁)^* ≅ Lx₁₂^*`. -/
 theorem derivedPullbackSquare_pasteHorizontal_hom_app
-    (τ₁ : RingedToposHom.TwoIso (f₁.comp c₁) (c₂.comp x₁))
-    (τ₂ : RingedToposHom.TwoIso (f₂.comp c₂) (c₃.comp x₂))
-    (τ₁₂ : RingedToposHom.TwoIso (f₁₂.comp c₁) (c₃.comp x₁₂))
-    (σC : RingedToposHom.TwoIso (f₂.comp f₁) f₁₂) (σX : RingedToposHom.TwoIso (x₂.comp x₁) x₁₂)
+    (τ₁ : AlgebraicGeometry.RingedToposHom.TwoIso (f₁.comp c₁) (c₂.comp x₁))
+    (τ₂ : AlgebraicGeometry.RingedToposHom.TwoIso (f₂.comp c₂) (c₃.comp x₂))
+    (τ₁₂ : AlgebraicGeometry.RingedToposHom.TwoIso (f₁₂.comp c₁) (c₃.comp x₁₂))
+    (σC : AlgebraicGeometry.RingedToposHom.TwoIso (f₂.comp f₁) f₁₂) (σX : AlgebraicGeometry.RingedToposHom.TwoIso (x₂.comp x₁) x₁₂)
     (hτ : τ₁₂ = (σC.symm.whiskerLeft c₁).trans
-      ((RingedToposHom.TwoIso.pasteHorizontal τ₂ τ₁).trans (σX.whiskerRight c₃)))
+      ((AlgebraicGeometry.RingedToposHom.TwoIso.pasteHorizontal τ₂ τ₁).trans (σX.whiskerRight c₃)))
     (K : DerivedCategory (SheafOfModules.{wC} (SheafOfModules.Tensor.ringSheaf C₃.O))) :
     (derivedPullback c₁).map ((derivedPullbackCompComparison f₁ f₂).app K ≫
         (derivedPullbackIsoOfTwoIso σC).hom.app K) ≫
@@ -99,20 +99,20 @@ theorem derivedPullbackSquare_pasteHorizontal_hom_app
   subst hτ
   have h₂ : (derivedPullback c₁).map ((derivedPullbackCompComparison f₁ f₂).app K) ≫
       (derivedPullbackCompComparison c₁ (f₂.comp f₁)).app K ≫
-      (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.associator c₁ f₁ f₂)).inv.app K =
+      (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator c₁ f₁ f₂)).inv.app K =
       (derivedPullbackCompComparison c₁ f₁).app ((derivedPullback f₂).obj K) ≫
         (derivedPullbackCompComparison (f₁.comp c₁) f₂).app K := by
     rw [← Category.assoc, ← derivedPullbackCompComparison_assoc_associator c₁ f₁ f₂ K]
     simp only [Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
   have h₄ : (derivedPullbackCompComparison (c₂.comp x₁) f₂).app K ≫
-      (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.associator x₁ c₂ f₂)).hom.app K =
+      (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator x₁ c₂ f₂)).hom.app K =
       (derivedPullbackCompIso x₁ c₂).inv.app ((derivedPullback f₂).obj K) ≫
         (derivedPullback x₁).map ((derivedPullbackCompComparison c₂ f₂).app K) ≫
         (derivedPullbackCompComparison x₁ (f₂.comp c₂)).app K := by
     rw [← derivedPullbackCompComparison_assoc_associator x₁ c₂ f₂ K,
       ← derivedPullbackCompIso_hom x₁ c₂, Iso.inv_hom_id_app_assoc]
   have h₆ : (derivedPullbackCompComparison x₁ (c₃.comp x₂)).app K ≫
-      (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.associator x₁ x₂ c₃)).inv.app K =
+      (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator x₁ x₂ c₃)).inv.app K =
       (derivedPullback x₁).map ((derivedPullbackCompIso x₂ c₃).inv.app K) ≫
         (derivedPullbackCompComparison x₁ x₂).app ((derivedPullback c₃).obj K) ≫
         (derivedPullbackCompComparison (x₂.comp x₁) c₃).app K := by
@@ -122,7 +122,7 @@ theorem derivedPullbackSquare_pasteHorizontal_hom_app
       ← reassoc_of% (derivedPullbackCompComparison_assoc_associator x₁ x₂ c₃ K),
       Iso.hom_inv_id_app, Category.comp_id]
   simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, derivedPullbackCompIso_hom,
-    derivedPullbackIsoOfTwoIso_trans, RingedToposHom.TwoIso.pasteHorizontal,
+    derivedPullbackIsoOfTwoIso_trans, AlgebraicGeometry.RingedToposHom.TwoIso.pasteHorizontal,
     derivedPullbackIsoOfTwoIso_symm, Functor.map_comp, Category.assoc]
   rw [reassoc_of% (derivedPullbackCompComparison_whiskerLeft c₁ σC.symm K),
     derivedPullbackIsoOfTwoIso_symm, Iso.symm_hom,
@@ -139,11 +139,11 @@ omit [HasSheafify A₁.J (Type wA)] [HasSheafify A₂.J (Type wA)] [HasSheafify 
   [HasSheafify C₁.J (Type wC)] [HasSheafify C₂.J (Type wC)] [HasSheafify C₃.J (Type wC)]
   [HasSheafify A₂.J AddCommGrpCat.{wA}] [A₂.J.WEqualsLocallyBijective AddCommGrpCat.{wA}] in
 /-- A 2-isomorphism `σ` and its inverse have inverse pullback isomorphisms. -/
-theorem _root_.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_symm
-    {f g : RingedToposHom A₁ A₂} (σ : RingedToposHom.TwoIso f g) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_symm
+    {f g : AlgebraicGeometry.RingedToposHom A₁ A₂} (σ : AlgebraicGeometry.RingedToposHom.TwoIso f g) :
     σ.symm.pullbackModulesIso = σ.pullbackModulesIso.symm := by
-  have h := RingedToposHom.TwoIso.pullbackModulesIso_trans σ σ.symm
-  rw [RingedToposHom.TwoIso.trans_symm_self, RingedToposHom.TwoIso.pullbackModulesIso_refl] at h
+  have h := AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_trans σ σ.symm
+  rw [AlgebraicGeometry.RingedToposHom.TwoIso.trans_symm_self, AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_refl] at h
   refine Iso.ext ?_
   rw [Iso.symm_hom, ← cancel_epi σ.pullbackModulesIso.hom, Iso.hom_inv_id]
   exact (congrArg Iso.hom h).symm
@@ -163,17 +163,17 @@ theorem derivedPullbackSquare_paste_hom_app
       DerivedCategory (SheafOfModules.{wC} (SheafOfModules.Tensor.ringSheaf C₁.O))}
     (ι₁ : F₁ ≅ derivedPullback f₁) (ι₂ : F₂ ≅ derivedPullback f₂)
     (ι₁₂ : F₁₂ ≅ derivedPullback f₁₂) (Γ : F₂ ⋙ F₁ ⟶ F₁₂)
-    (τ₁ : RingedToposHom.TwoIso (f₁.comp c₁) (c₂.comp x₁))
-    (τ₂ : RingedToposHom.TwoIso (f₂.comp c₂) (c₃.comp x₂))
-    (τ₁₂ : RingedToposHom.TwoIso (f₁₂.comp c₁) (c₃.comp x₁₂))
-    (σC : RingedToposHom.TwoIso (f₂.comp f₁) f₁₂) {x₁₂' : RingedToposHom A₁ A₃}
-    (σX : RingedToposHom.TwoIso x₁₂' (x₂.comp x₁)) (hx : x₁₂' = x₁₂)
+    (τ₁ : AlgebraicGeometry.RingedToposHom.TwoIso (f₁.comp c₁) (c₂.comp x₁))
+    (τ₂ : AlgebraicGeometry.RingedToposHom.TwoIso (f₂.comp c₂) (c₃.comp x₂))
+    (τ₁₂ : AlgebraicGeometry.RingedToposHom.TwoIso (f₁₂.comp c₁) (c₃.comp x₁₂))
+    (σC : AlgebraicGeometry.RingedToposHom.TwoIso (f₂.comp f₁) f₁₂) {x₁₂' : AlgebraicGeometry.RingedToposHom A₁ A₃}
+    (σX : AlgebraicGeometry.RingedToposHom.TwoIso x₁₂' (x₂.comp x₁)) (hx : x₁₂' = x₁₂)
     (hΓ : ∀ K, Γ.app K ≫ ι₁₂.hom.app K = ι₁.hom.app (F₂.obj K) ≫
       (derivedPullback f₁).map (ι₂.hom.app K) ≫ (derivedPullbackCompComparison f₁ f₂).app K ≫
         (derivedPullbackIsoOfTwoIso σC).hom.app K)
     (hτ : τ₁₂ = (σC.symm.whiskerLeft c₁).trans
-      ((RingedToposHom.TwoIso.pasteHorizontal τ₂ τ₁).trans
-        ((σX.symm.trans (RingedToposHom.TwoIso.ofEq hx)).whiskerRight c₃)))
+      ((AlgebraicGeometry.RingedToposHom.TwoIso.pasteHorizontal τ₂ τ₁).trans
+        ((σX.symm.trans (AlgebraicGeometry.RingedToposHom.TwoIso.ofEq hx)).whiskerRight c₃)))
     (K : DerivedCategory (SheafOfModules.{wC} (SheafOfModules.Tensor.ringSheaf C₃.O))) :
     (derivedPullback c₁).map (Γ.app K) ≫
       (Functor.isoWhiskerRight ι₁₂ (derivedPullback c₁) ≪≫ derivedPullbackCompIso c₁ f₁₂ ≪≫
@@ -192,10 +192,10 @@ theorem derivedPullbackSquare_paste_hom_app
       (derivedPullbackCongr hx).hom.app ((derivedPullback c₃).obj K) := by
   subst hx
   have key := derivedPullbackSquare_pasteHorizontal_hom_app c₁ c₂ c₃ f₁ f₂ f₁₂ x₁ x₂ x₁₂' τ₁ τ₂
-    τ₁₂ σC σX.symm (by rw [hτ, RingedToposHom.TwoIso.ofEq_rfl]; rfl) K
+    τ₁₂ σC σX.symm (by rw [hτ, AlgebraicGeometry.RingedToposHom.TwoIso.ofEq_rfl]; rfl) K
   have hσ : derivedPullbackIsoOfPullbackModulesIso σX.pullbackModulesIso.symm =
       derivedPullbackIsoOfTwoIso σX.symm := by
-    rw [← RingedToposHom.TwoIso.pullbackModulesIso_symm]
+    rw [← AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_symm]
     rfl
   have hcongr : (derivedPullbackCongr (rfl : x₁₂' = x₁₂')).hom.app ((derivedPullback c₃).obj K) =
       𝟙 _ := rfl

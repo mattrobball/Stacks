@@ -101,7 +101,7 @@ The compatibility of the pullback with the cup product of Hodge cohomology is no
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule globalClass globalClass_map
   sectionsComplex globalSections)
@@ -116,7 +116,7 @@ open Stacks.Cohomology.LerayComposite (pushforwardCompComplexHom pushforwardComp
   lerayCohomologyIso_comp)
 open Stacks.Cohomology.DerivedPushforwardAssociativity (modulePushforwardIdComplex)
 open Stacks.Cohomology.HomologyPullback (map_map_comp_apply)
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent underlyingRingSheaf)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent underlyingRingSheaf)
 
 universe u
 
@@ -431,24 +431,24 @@ open Scheme.Hom in
 /-- Pulling back an exact wedge `d b₁ ∧ ⋯ ∧ d bₚ` along the identity square does nothing. -/
 theorem relativeDifferentialFormsPullback_id_of_isExactWedge (f : X ⟶ S)
     (w : 𝟙 X ≫ f = f ≫ 𝟙 S) :
-    ∀ (p : ℕ) (U : X.Opens) (ω : Γ(relativeDifferentialForms f (p : ℤ), U)),
-      SheafOfModules.IsExactWedge (deRhamAlgebras f) (op U) p ω →
-      relativeDifferentialFormsPullback (𝟙 X) f f (𝟙 S) w (p : ℤ) U ω = ω := by
+    ∀ (p : ℕ) (U : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), U)),
+      AlgebraicGeometry.SheafOfModules.IsExactWedge (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (op U) p ω →
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (𝟙 X) f f (𝟙 S) w (p : ℤ) U ω = ω := by
   intro p
   induction p with
   | zero =>
       intro U ω hω
-      have hω' : ω = (relativeDifferentialFormsAlgebra f).one.eval (op U) := hω
+      have hω' : ω = (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).one.eval (op U) := hω
       subst hω'
-      exact relativeDifferentialFormsPullback_one (𝟙 X) f f (𝟙 S) w U
+      exact AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one (𝟙 X) f f (𝟙 S) w U
   | succ p ih =>
       intro U ω hω
       obtain ⟨b, η, hη, hheq⟩ := hω
-      refine eq_of_heq ((relativeDifferentialFormsPullback_heq (𝟙 X) f f (𝟙 S) w
+      refine eq_of_heq ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_heq (𝟙 X) f f (𝟙 S) w
         (show ((p + 1 : ℕ) : ℤ) = 1 + (p : ℤ) by push_cast; ring) U hheq).trans ?_)
-      refine HEq.trans (heq_of_eq ((relativeDifferentialFormsPullback_mul (𝟙 X) f f (𝟙 S) w 1
+      refine HEq.trans (heq_of_eq ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_mul (𝟙 X) f f (𝟙 S) w 1
         (p : ℤ) U _ η).trans ?_)) hheq.symm
-      rw [relativeDifferentialFormsPullback_exactOne, ih U η hη, Scheme.Hom.id_app]
+      rw [AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_exactOne, ih U η hη, Scheme.Hom.id_app]
       rfl
 
 open Scheme.Hom in
@@ -456,19 +456,19 @@ open Scheme.Hom in
 sides are additive and natural, and they agree on the multiples of the exact wedges, which
 generate the sheaf of differential forms locally. -/
 theorem relativeDifferentialFormsPullback_id (f : X ⟶ S) (w : 𝟙 X ≫ f = f ≫ 𝟙 S) (p : ℕ)
-    (U : X.Opens) (ω : Γ(relativeDifferentialForms f (p : ℤ), U)) :
-    relativeDifferentialFormsPullback (𝟙 X) f f (𝟙 S) w (p : ℤ) U ω = ω := by
-  refine SheafOfModules.eq_of_exactWedges (deRhamAlgebras f) p
-    (N := (deRhamAlgebras f).exteriorPower p)
-    (fun V => AddMonoidHom.mk' (fun x => relativeDifferentialFormsPullback (𝟙 X) f f (𝟙 S) w
-      (p : ℤ) V.unop x) (relativeDifferentialFormsPullback_add (𝟙 X) f f (𝟙 S) w (p : ℤ) V.unop))
+    (U : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), U)) :
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (𝟙 X) f f (𝟙 S) w (p : ℤ) U ω = ω := by
+  refine AlgebraicGeometry.SheafOfModules.eq_of_exactWedges (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p
+    (N := (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exteriorPower p)
+    (fun V => AddMonoidHom.mk' (fun x => AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (𝟙 X) f f (𝟙 S) w
+      (p : ℤ) V.unop x) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_add (𝟙 X) f f (𝟙 S) w (p : ℤ) V.unop))
     (fun V => AddMonoidHom.id _) ?_ ?_ ?_ (op U) ω
   · intro V W i x
-    exact relativeDifferentialFormsPullback_map (𝟙 X) f f (𝟙 S) w (p : ℤ) i.unop.le x
+    exact AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_map (𝟙 X) f f (𝟙 S) w (p : ℤ) i.unop.le x
   · intro V W i x
     rfl
   · intro V b η hη
-    refine (relativeDifferentialFormsPullback_smul (𝟙 X) f f (𝟙 S) w (p : ℤ) V.unop b η).trans ?_
+    refine (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_smul (𝟙 X) f f (𝟙 S) w (p : ℤ) V.unop b η).trans ?_
     refine (congrArg (fun z => (Scheme.Hom.app (𝟙 X) V.unop).hom b • z)
       (relativeDifferentialFormsPullback_id_of_isExactWedge f w p V.unop η hη)).trans ?_
     congr 1
@@ -486,7 +486,7 @@ variable {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
 placed in degree `0`; its cohomology is the Hodge cohomology `H^q(X, Ω^p_{X/S})`. -/
 abbrev formsSingle (f : X ⟶ S) (p : ℕ) :
     CochainComplex (SheafOfModules.{u} (structureSheafRing (inverseImageBase f))) ℤ :=
-  (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj ((Scheme.Hom.deRhamComplex f).X p)
+  (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)
 
 /-- **The canonical map `Ω^p_{X/S}[0] ⟶ g₀_*(Ω^p_{X'/S'}[0])`** of a commutative square, where
 `g₀ : (X', f'⁻¹𝒪_{S'}) ⟶ (X, f⁻¹𝒪_S)` is the morphism of ringed spaces of the square: the
@@ -498,7 +498,7 @@ def formsSinglePushforward (p : ℕ) :
     (formsPushforward g' f' f g w p ≫
       (StacksDraft.KFlat.modulePushforward (inverseImageBaseMap g' f' f g w)).map
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-          ((Scheme.Hom.deRhamComplex f').X p)).inv)
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p)).inv)
     (fun k _ => by
       have hd : ((pushforwardComplex (inverseImageBaseMap g' f' f g w)).obj
           (formsSingle f' p)).d 0 k = 0 :=
@@ -521,8 +521,8 @@ a commutative square (Section 50.5, Tag 0FM4): the canonical map `Ω^p_{X/S} ⟶
 followed by the comparison `g₀_* ⟶ Rg₀_*` and the Leray identification
 `H^q(X, Rg₀_* -) = H^q(X', -)`. It is additive and semilinear over `hodgeBaseRingHom`. -/
 def hodgePullback (p : ℕ) (q : ℤ) :
-    hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q →ₛₗ[hodgeBaseRingHom g' f' f g w]
-      hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f') p q where
+    hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q →ₛₗ[hodgeBaseRingHom g' f' f g w]
+      hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p q where
   toFun x := (cohomologyPullback (inverseImageBaseMap g' f' f g w)
     (formsSinglePushforward g' f' f g w p) q).hom x
   map_add' x y := map_add _ x y
@@ -532,7 +532,7 @@ def hodgePullback (p : ℕ) (q : ℤ) :
 /-- `hodgePullback g' f' f g w p q` acts on a class `x` as `cohomologyPullback` of the canonical
 map `Ω^p_{X/S}[0] ⟶ g₀_*(Ω^p_{X'/S'}[0])` in degree `q`. -/
 theorem hodgePullback_apply (p : ℕ) (q : ℤ)
-    (x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) :
+    (x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) :
     hodgePullback g' f' f g w p q x =
       (cohomologyPullback (inverseImageBaseMap g' f' f g w)
         (formsSinglePushforward g' f' f g w p) q).hom x :=
@@ -542,17 +542,17 @@ theorem hodgePullback_apply (p : ℕ) (q : ℤ)
 theorem formsSinglePushforward_f_zero (p : ℕ) :
     (formsSinglePushforward g' f' f g w p).f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-          ((Scheme.Hom.deRhamComplex f).X p)).hom ≫ formsPushforward g' f' f g w p ≫
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)).hom ≫ formsPushforward g' f' f g w p ≫
         (StacksDraft.KFlat.modulePushforward (inverseImageBaseMap g' f' f g w)).map
           (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-            ((Scheme.Hom.deRhamComplex f').X p)).inv :=
+            ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p)).inv :=
   HomologicalComplex.mkHomFromSingle_f _ _
 
 /-- On local sections the canonical map in degree `0` is the pullback of differential forms. -/
 theorem formsSinglePushforward_f_zero_val_app (p : ℕ)
     (U : (Opens (inverseImageBase f).carrier)ᵒᵖ) (x : ((formsSingle f p).X 0).val.obj U) :
     ((formsSinglePushforward g' f' f g w p).f 0).val.app U x =
-      Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop x :=
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop x :=
   congrArg (fun t : (formsSingle f p).X 0 ⟶
       ((pushforwardComplex (inverseImageBaseMap g' f' f g w)).obj (formsSingle f' p)).X 0 =>
         t.val.app U x) (formsSinglePushforward_f_zero g' f' f g w p)
@@ -561,7 +561,7 @@ theorem formsSinglePushforward_f_zero_val_app (p : ℕ)
 theorem formsSinglePushforward_f_zero_val_app_heq (p : ℕ)
     (U : (Opens (inverseImageBase f).carrier)ᵒᵖ) (x : ((formsSingle f p).X 0).val.obj U) :
     HEq (((formsSinglePushforward g' f' f g w p).f 0).val.app U x)
-      (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop x) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop x) :=
   heq_of_eq (formsSinglePushforward_f_zero_val_app g' f' f g w p U x)
 
 /-! #### The identity square -/
@@ -603,7 +603,7 @@ theorem cohomologyPullback_formsSinglePushforward_id (f : X ⟶ S) (w : 𝟙 X �
 /-- **The identity square induces the identity on Hodge cohomology**:
 `(𝟙 X)^* = id` on `H^q(X, Ω^p_{X/S})`. -/
 theorem hodgePullback_id (f : X ⟶ S) (w : 𝟙 X ≫ f = f ≫ 𝟙 S) (p : ℕ) (q : ℤ)
-    (x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) :
+    (x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) :
     hodgePullback (𝟙 X) f f (𝟙 S) w p q x = x :=
   cohomologyPullback_formsSinglePushforward_id f w p q x
 
@@ -630,8 +630,8 @@ theorem formsSinglePushforward_comp_val_app (p : ℕ)
     (((pushforwardComplex (inverseImageBaseMap g' f' f g w)).map
         (formsSinglePushforward g'' f'' f' h w' p)).f 0).val.app U
         (((formsSinglePushforward g' f' f g w p).f 0).val.app U x) =
-      Scheme.Hom.relativeDifferentialFormsPullback g'' f' f'' h w' (p : ℤ) (g' ⁻¹ᵁ U.unop)
-        (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop x) :=
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g'' f' f'' h w' (p : ℤ) (g' ⁻¹ᵁ U.unop)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop x) :=
   (formsSinglePushforward_f_zero_val_app g'' f'' f' h w' p
     (op (g' ⁻¹ᵁ U.unop)) (((formsSinglePushforward g' f' f g w p).f 0).val.app U x)).trans
     (congrArg _ (formsSinglePushforward_f_zero_val_app g' f' f g w p U x))
@@ -643,7 +643,7 @@ theorem formsSinglePushforward_comp_val_app_heq (p : ℕ)
     HEq ((((pushforwardComplex (inverseImageBaseMap g' f' f g w)).map
         (formsSinglePushforward g'' f'' f' h w' p)).f 0).val.app U
         (((formsSinglePushforward g' f' f g w p).f 0).val.app U x))
-      (Scheme.Hom.relativeDifferentialFormsPullback (g'' ≫ g') f f'' (h ≫ g) w'' (p : ℤ) U.unop
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback (g'' ≫ g') f f'' (h ≫ g) w'' (p : ℤ) U.unop
         x) :=
   heq_of_eq ((formsSinglePushforward_comp_val_app g' f' f g w g'' f'' h w' p U x).trans
     (Stacks.Gysin.relativeDifferentialFormsPullback_comp g' g'' f f' f'' g h (h ≫ g)
@@ -662,7 +662,7 @@ theorem formsSinglePushforward_comp_heq (n : ℤ) (p : ℕ)
     exact (formsSinglePushforward_f_zero_val_app_heq (g'' ≫ g') f'' f (h ≫ g) w'' p U x).trans
       (formsSinglePushforward_comp_val_app_heq g' f' f g w g'' f'' h w' w'' p U x).symm
   · have := subsingleton_pushforwardComplex_single_X
-      (inverseImageBaseMap (g'' ≫ g') f'' f (h ≫ g) w'') ((Scheme.Hom.deRhamComplex f'').X p) hn U
+      (inverseImageBaseMap (g'' ≫ g') f'' f (h ≫ g) w'') ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f'').X p) hn U
     exact @Subsingleton.helim _ _ this (congrArg (fun k => (((((pushforwardComplex k).obj
       (formsSingle f'' p)).X n).val.obj U : ModuleCat _) : Type u))
       (inverseImageBaseMap_comp g' f' f g w g'' f'' h w' w'')) _ _
@@ -670,7 +670,7 @@ theorem formsSinglePushforward_comp_heq (n : ℤ) (p : ℕ)
 /-- **Pasting two squares induces the composite of the pullbacks on Hodge cohomology**:
 `(g'' ≫ g')^* = g''^* ∘ g'^*` on `H^q(X, Ω^p_{X/S})`. -/
 theorem hodgePullback_comp (p : ℕ) (q : ℤ)
-    (x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) :
+    (x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) :
     hodgePullback (g'' ≫ g') f'' f (h ≫ g) w'' p q x =
       hodgePullback g'' f'' f' h w' p q (hodgePullback g' f' f g w p q x) :=
   cohomologyPullback_comp_of_heq (inverseImageBaseMap g'' f'' f' h w')
@@ -693,7 +693,7 @@ end Comp
 itself. -/
 theorem hodgePullback_congr_base {g₁ g₂ : S' ⟶ S} (hg : g₁ = g₂) (w₁ : g' ≫ f = f' ≫ g₁)
     (w₂ : g' ≫ f = f' ≫ g₂) (p : ℕ) (q : ℤ)
-    (x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q) :
+    (x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q) :
     hodgePullback g' f' f g₁ w₁ p q x = hodgePullback g' f' f g₂ w₂ p q x := by
   subst hg
   rfl
@@ -704,7 +704,7 @@ which datum (D1) uses it for schemes over `Spec k`: for morphisms `g'' : X'' ⟶
 theorem hodgePullback_comp_overBase {X'' : Scheme.{u}} (fX : X ⟶ S) (fX' : X' ⟶ S)
     (fX'' : X'' ⟶ S) (g'' : X'' ⟶ X') (w : g' ≫ fX = fX' ≫ 𝟙 S)
     (w' : g'' ≫ fX' = fX'' ≫ 𝟙 S) (w'' : (g'' ≫ g') ≫ fX = fX'' ≫ 𝟙 S) (p : ℕ) (q : ℤ)
-    (x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras fX) p q) :
+    (x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras fX) p q) :
     hodgePullback (g'' ≫ g') fX'' fX (𝟙 S) w'' p q x =
       hodgePullback g'' fX'' fX' (𝟙 S) w' p q (hodgePullback g' fX' fX (𝟙 S) w p q x) :=
   (hodgePullback_congr_base (g'' ≫ g') fX'' fX (Category.comp_id (𝟙 S)).symm w''
@@ -715,8 +715,8 @@ theorem hodgePullback_comp_overBase {X'' : Scheme.{u}} (fX : X ⟶ S) (fX' : X' 
 bases**: `Γ(S, 𝒪_S) ⟶ Γ(X, f⁻¹𝒪_S) ⟶ Γ(X', f'⁻¹𝒪_{S'})` is
 `Γ(S, 𝒪_S) ⟶ Γ(S', 𝒪_{S'}) ⟶ Γ(X', f'⁻¹𝒪_{S'})`. -/
 theorem hodgeBaseRingHom_comp_inverseImageGlobalSections :
-    (hodgeBaseRingHom g' f' f g w).comp (Scheme.Hom.inverseImageGlobalSections f).hom =
-      (Scheme.Hom.inverseImageGlobalSections f').hom.comp (g.app ⊤).hom := by
+    (hodgeBaseRingHom g' f' f g w).comp (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections f).hom =
+      (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections f').hom.comp (g.app ⊤).hom := by
   have h := PresheafedSpace.congr_app (congrArg InducedCategory.Hom.hom
     (inverseImageBaseMap_comp_inverseImageBaseProjection g' f' f g w)) (op ⊤)
   have h' := (h.trans (congrArg (_ ≫ ·) ((congrArg (inverseImageBase f').presheaf.map
@@ -729,8 +729,8 @@ theorem hodgeBaseRingHom_comp_inverseImageGlobalSections :
 `Γ(S, 𝒪_S)`: the pullback is `Γ(S, 𝒪_S)`-linear. -/
 theorem hodgeBaseRingHom_comp_inverseImageGlobalSections_overBase (fX : X ⟶ S) (fX' : X' ⟶ S)
     (w : g' ≫ fX = fX' ≫ 𝟙 S) :
-    (hodgeBaseRingHom g' fX' fX (𝟙 S) w).comp (Scheme.Hom.inverseImageGlobalSections fX).hom =
-      (Scheme.Hom.inverseImageGlobalSections fX').hom := by
+    (hodgeBaseRingHom g' fX' fX (𝟙 S) w).comp (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections fX).hom =
+      (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections fX').hom := by
   rw [hodgeBaseRingHom_comp_inverseImageGlobalSections, Scheme.Hom.id_app]
   rfl
 

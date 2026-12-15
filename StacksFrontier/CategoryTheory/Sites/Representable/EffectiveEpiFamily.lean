@@ -42,6 +42,7 @@ Tags covered: 00WP, 023Q.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksEffectiveEpi
 
 open CategoryTheory CategoryTheory.Limits
@@ -384,3 +385,4 @@ theorem isEffectiveEpiFamily_of_isFpqcCovering {ι : Type*} {T : Scheme} (T' : �
   refine ⟨hrep, fun S g hg => ?_⟩
   exact (Presieve.isSheafFor_arrows_iff ..).mp (hf.isSheafFor_yoneda S) g
     ((hrep.compatible_iff T' f g).mp hg)
+end Stacks

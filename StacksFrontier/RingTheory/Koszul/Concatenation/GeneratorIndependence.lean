@@ -3,6 +3,7 @@ module
 public import StacksFrontier.RingTheory.Koszul.Concatenation.QuasiRegularAppend
 import all StacksFrontier.RingTheory.Koszul.Concatenation.QuasiRegularAppend
 
+namespace Stacks
 @[expose] public section
 
 /-! # Independence of the generators
@@ -16,7 +17,7 @@ namespace Koszul
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ## Independence of the generators (Tag 066A)
 
@@ -38,7 +39,7 @@ section GeneratorIndependence
 
 noncomputable section
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 open scoped TensorProduct
 
 /-! ### Comparing the canonical maps of two generating sequences -/
@@ -232,8 +233,8 @@ private theorem canonicalMap_injective_of_eq_span (f g : Fin c → R)
   exact (Submodule.Quotient.mk_eq_zero _).mp hev
 
 private theorem isQuasiRegular_of_eq_span (f g : Fin c → R)
-    (h : Jid f = Jid g) (hg : IsQuasiRegular R (List.ofFn g)) :
-    IsQuasiRegular R (List.ofFn f) :=
+    (h : Jid f = Jid g) (hg : RingTheory.Sequence.IsQuasiRegular R (List.ofFn g)) :
+    RingTheory.Sequence.IsQuasiRegular R (List.ofFn f) :=
   (isQuasiRegular_ofFn_iff f).2
     ⟨canonicalMap_injective_of_eq_span f g h ((isQuasiRegular_ofFn_iff g).1 hg).1,
       quasiRegularCanonicalMap_surjective f⟩
@@ -419,7 +420,7 @@ private theorem homology_isZero_of_change_matrix
   rw [map_add, map_smul, hu, hw', ← mul_smul, ← add_smul, sub_add_cancel, one_smul]
 
 private theorem homology_isZero_of_eq_span (f g : Fin c → R) (h : Jid f = Jid g)
-    (hq : IsQuasiRegular R (List.ofFn g)) (n : ℕ)
+    (hq : RingTheory.Sequence.IsQuasiRegular R (List.ofFn g)) (n : ℕ)
     (hg : Limits.IsZero ((Koszul.seqComplex g).homology (n + 1))) :
     Limits.IsZero ((Koszul.seqComplex f).homology (n + 1)) := by
   obtain ⟨A, t, hA, ht⟩ := exists_change_matrix_det f g h ((isQuasiRegular_ofFn_iff g).1 hq).1
@@ -462,3 +463,4 @@ end GeneratorIndependence
 end Koszul
 
 end
+end Stacks

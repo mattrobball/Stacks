@@ -64,13 +64,15 @@ the Euler characteristics enters.
 * [Stacks Project, Tag 0EDF](https://stacks.math.columbia.edu/tag/0EDF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **The mixed finite difference of a polynomial of low degree vanishes.**  For a rational
 polynomial `P` in `d` variables of total degree `< d`, or zero,
@@ -82,11 +84,11 @@ The alternating sum is the coefficient of `n₁ ⋯ n_d`
 theorem sum_neg_one_pow_mul_eval_indicator_eq_zero_of_totalDegree_lt {d : ℕ}
     (P : MvPolynomial (Fin d) ℚ) (hP : P = 0 ∨ P.totalDegree < d) :
     ∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
-        eval (fun j => if j ∈ S then (1 : ℚ) else 0) P = 0 := by
+        _root_.MvPolynomial.eval (fun j => if j ∈ S then (1 : ℚ) else 0) P = 0 := by
   rcases hP with rfl | hP
   · simp
   rw [sum_neg_one_pow_mul_eval_indicator_eq_coeff_one P hP.le]
-  refine coeff_eq_zero_of_totalDegree_lt (hP.trans_le (le_of_eq ?_))
+  refine _root_.MvPolynomial.coeff_eq_zero_of_totalDegree_lt (hP.trans_le (le_of_eq ?_))
   change d = (Finsupp.equivFunOnFinite.symm fun _ : Fin d => 1).sum fun _ e => e
   rw [Finsupp.sum_fintype _ _ fun _ => rfl]
   simp
@@ -94,12 +96,13 @@ theorem sum_neg_one_pow_mul_eval_indicator_eq_zero_of_totalDegree_lt {d : ℕ}
 end MvPolynomial
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section ClosedSubspace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The support of `i_*𝒪_Z` is `|Z|`.**  For a closed immersion `i : Z ⟶ X` of algebraic
 spaces, the support of the direct image of the structure sheaf of `Z` is the image of `|Z|` in
@@ -151,8 +154,8 @@ end ClosedSubspace
 
 section IntersectionNumber
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (X Z : AlgebraicSpaces B (Spec (.of k)) hk)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk)
 
 /-- **The intersection number is additive along a decomposition up to lower degree.**  Let
 `i : Z ⟶ X` be a closed subspace of dimension `d` of a proper algebraic space over `k`, let
@@ -170,26 +173,26 @@ intersection numbers are the mixed finite differences at the indicator tuples
 and that of a polynomial of total degree `< d` vanishes
 (`MvPolynomial.sum_neg_one_pow_mul_eval_indicator_eq_zero_of_totalDegree_lt`). -/
 theorem intersectionNumber_eq_finsum_mul_of_eval_eq_sub_finsum (d : ℕ)
-    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    (i : Z ⟶ X) (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (i : Z ⟶ X) (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
-    {ι : Type*} [Finite ι] (Zc : ι → AlgebraicSpaces B (Spec (.of k)) hk)
-    (ic : ∀ j, Zc j ⟶ X) (hic : ∀ j, IsClosedImmersion B (Spec (.of k)) hk (ic j).hom)
-    (hdc : ∀ j, dimension B (Spec (.of k)) hk (Zc j).obj (Zc j).property = d) (m : ι → ℤ)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
+    {ι : Type*} [Finite ι] (Zc : ι → AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk)
+    (ic : ∀ j, Zc j ⟶ X) (hic : ∀ j, IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk (ic j).hom)
+    (hdc : ∀ j, dimension B (AlgebraicGeometry.Spec (.of k)) hk (Zc j).obj (Zc j).property = d) (m : ι → ℤ)
     (P : MvPolynomial (Fin d) ℚ) (hPdeg : P = 0 ∨ P.totalDegree < d)
     (hP : ∀ n : Fin d → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n)
           (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w}
             k B hk X Z f hf i hi L n) : ℤ) : ℚ) -
         ∑ᶠ j, (m j : ℚ) * ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk (ic j)) L n)
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk (ic j)) L n)
             (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w}
               k B hk X (Zc j) f hf (ic j) (hic j) L n) : ℤ) : ℚ)) :
     intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L =
@@ -231,51 +234,51 @@ component of dimension `d` has dimension `d`
 defined, and `AlgebraicGeometry.Space.intersectionNumber_eq_finsum_mul_of_eval_eq_sub_finsum`
 applies. -/
 theorem intersectionNumber_eq_finsum_mul_of_eval_eq_sub_finsum_irreducibleComponents (d : ℕ)
-    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    (i : Z ⟶ X) (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (i : Z ⟶ X) (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
-    (hdec : IsDecentSpace B (Spec (.of k)) hk X.obj) {T : Set (points B (Spec (.of k)) hk X.obj)}
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
+    (hdec : IsDecentSpace B (AlgebraicGeometry.Spec (.of k)) hk X.obj) {T : Set (points B (AlgebraicGeometry.Spec (.of k)) hk X.obj)}
     (hT : IsClosed T) (hTd : topologicalKrullDim T = d) [Finite (irreducibleComponents T)]
     (m : irreducibleComponents T → ℤ) (P : MvPolynomial (Fin d) ℚ)
     (hPdeg : P = 0 ∨ (P.totalDegree : WithBot ℕ∞) < topologicalKrullDim T)
     (hP : ∀ n : Fin d → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n)
           (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w}
             k B hk X Z f hf i hi L n) : ℤ) : ℚ) -
         ∑ᶠ C ∈ {C : irreducibleComponents T |
             topologicalKrullDim (Subtype.val '' (C : Set T)) = topologicalKrullDim T},
           (m C : ℚ) * ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-            (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-              (structureSheafPushforward B (Spec (.of k)) hk
-                (closedSubfunctorι B (Spec (.of k)) hk
-                  (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-                    (closedSetComponentPoints B (Spec (.of k)) hk T hT C).isClosed))) L n)
+            (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+              (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
+                (closedSubfunctorι B (AlgebraicGeometry.Spec (.of k)) hk
+                  (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+                    (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C).isClosed))) L n)
               (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X _ f hf
-                (closedSubfunctorι B (Spec (.of k)) hk
-                  (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-                    (closedSetComponentPoints B (Spec (.of k)) hk T hT C).isClosed))
-                (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-                  (closedSetComponentPoints B (Spec (.of k)) hk T hT C).isClosed).2 L n) :
+                (closedSubfunctorι B (AlgebraicGeometry.Spec (.of k)) hk
+                  (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+                    (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C).isClosed))
+                (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+                  (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C).isClosed).2 L n) :
                 ℤ) : ℚ)) :
     intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L =
       ∑ᶠ (C : {C : irreducibleComponents T //
           topologicalKrullDim (Subtype.val '' (C : Set T)) = d}),
         m C.val * intersectionNumber.{u, w} k B hk X
-          (closedSubfunctorSpace B (Spec (.of k)) hk
-            (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-              (closedSetComponentPoints B (Spec (.of k)) hk T hT C.val).isClosed)) d f hf
-          (closedSubfunctorι B (Spec (.of k)) hk
-            (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-              (closedSetComponentPoints B (Spec (.of k)) hk T hT C.val).isClosed))
-          (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-            (closedSetComponentPoints B (Spec (.of k)) hk T hT C.val).isClosed).2
-          ((dimension_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property hdec _ _).trans
+          (closedSubfunctorSpace B (AlgebraicGeometry.Spec (.of k)) hk
+            (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+              (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C.val).isClosed)) d f hf
+          (closedSubfunctorι B (AlgebraicGeometry.Spec (.of k)) hk
+            (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+              (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C.val).isClosed))
+          (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+            (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C.val).isClosed).2
+          ((dimension_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property hdec _ _).trans
               C.property) L := by
   refine intersectionNumber_eq_finsum_mul_of_eval_eq_sub_finsum.{u, w} k B hk X Z d f hf i hi hd L
     (ι := {C : irreducibleComponents T // topologicalKrullDim (Subtype.val '' (C : Set T)) = d})
@@ -307,58 +310,58 @@ coefficient of `n₁ ⋯ n_d` vanishes, and comparing that coefficient is
 The length `m_C` is a natural number by Stacks 0EE4. -/
 @[stacks 0EDI, sga "6 X 4.4" "partial"]
 theorem intersectionNumber_eq_finsum_mul_intersectionNumber_irreducibleComponents (d : ℕ)
-    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    (i : Z ⟶ X) (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (i : Z ⟶ X) (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
-    (x : irreducibleComponents (Set.range (pointsMap B (Spec (.of k)) hk Z.obj i.hom)) →
-      GeometricPoint B (Spec (.of k)) hk X.obj)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
+    (x : irreducibleComponents (Set.range (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Z.obj i.hom)) →
+      GeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
     (hx : ∀ C, IsGenericPoint (x C).image
-      (Subtype.val '' (C : Set (Set.range (pointsMap B (Spec (.of k)) hk Z.obj i.hom))))) :
+      (Subtype.val '' (C : Set (Set.range (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Z.obj i.hom))))) :
     intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L =
-      ∑ᶠ (C : {C : irreducibleComponents (Set.range (pointsMap B (Spec (.of k)) hk Z.obj i.hom)) //
+      ∑ᶠ (C : {C : irreducibleComponents (Set.range (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Z.obj i.hom)) //
           topologicalKrullDim (Subtype.val ''
-            (C : Set (Set.range (pointsMap B (Spec (.of k)) hk Z.obj i.hom)))) = d}),
-        ((geometricLength B (Spec (.of k)) hk X (x C.val)
-            (structureSheafPushforward B (Spec (.of k)) hk i)).toNat : ℤ) *
+            (C : Set (Set.range (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Z.obj i.hom)))) = d}),
+        ((geometricLength B (AlgebraicGeometry.Spec (.of k)) hk X (x C.val)
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i)).toNat : ℤ) *
           intersectionNumber.{u, w} k B hk X
-            (closedSubfunctorSpace B (Spec (.of k)) hk
-              (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-                (closedSetComponentPoints B (Spec (.of k)) hk _
-                  (isClosed_range_pointsMap_of_isClosedImmersion B (Spec (.of k)) hk X.property
+            (closedSubfunctorSpace B (AlgebraicGeometry.Spec (.of k)) hk
+              (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+                (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk _
+                  (isClosed_range_pointsMap_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk X.property
                       i.hom hi)
                   C.val).isClosed)) d f hf
-            (closedSubfunctorι B (Spec (.of k)) hk
-              (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-                (closedSetComponentPoints B (Spec (.of k)) hk _
-                  (isClosed_range_pointsMap_of_isClosedImmersion B (Spec (.of k)) hk X.property
+            (closedSubfunctorι B (AlgebraicGeometry.Spec (.of k)) hk
+              (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+                (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk _
+                  (isClosed_range_pointsMap_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk X.property
                       i.hom hi)
                   C.val).isClosed))
-            (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-              (closedSetComponentPoints B (Spec (.of k)) hk _
-                (isClosed_range_pointsMap_of_isClosedImmersion B (Spec (.of k)) hk X.property
+            (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+              (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk _
+                (isClosed_range_pointsMap_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk X.property
                     i.hom hi)
                 C.val).isClosed).2
-            ((dimension_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property
+            ((dimension_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
               (isDecentSpace_of_isProper_baseObject k B hk X.obj X.property f hf) _ _).trans
                   C.property) L := by
   have hdec := isDecentSpace_of_isProper_baseObject k B hk X.obj X.property f hf
-  have hT := isClosed_range_pointsMap_of_isClosedImmersion B (Spec (.of k)) hk X.property i.hom hi
-  have hTd : topologicalKrullDim (Set.range (pointsMap B (Spec (.of k)) hk Z.obj i.hom)) = d :=
-    (dimension_eq_topologicalKrullDim_range_of_isClosedImmersion B (Spec (.of k)) hk X.property hdec
+  have hT := isClosed_range_pointsMap_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk X.property i.hom hi
+  have hTd : topologicalKrullDim (Set.range (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Z.obj i.hom)) = d :=
+    (dimension_eq_topologicalKrullDim_range_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk X.property hdec
         Z.property
       i.hom hi).symm.trans hd
   have := noetherianSpace_points_of_isProper_baseObject k B hk X.obj X.property f hf
-  have : Finite (irreducibleComponents (Set.range (pointsMap B (Spec (.of k)) hk Z.obj i.hom))) :=
+  have : Finite (irreducibleComponents (Set.range (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk Z.obj i.hom))) :=
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
-  have hF := isCoherent_structureSheafPushforward B (Spec (.of k)) hk
+  have hF := isCoherent_structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
     (hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk X.obj X.property f hf) i hi
   obtain ⟨P, hPdeg, hP⟩ := exists_twistedEuler_sub_finsum_mul_componentStructureSheaf.{u, w}
     k B hk X f hf L hT x hx _ hF
-    (moduleSupportSet_structureSheafPushforward_of_isClosedImmersion B (Spec (.of k)) hk i hi).le
+    (moduleSupportSet_structureSheafPushforward_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i hi).le
   exact intersectionNumber_eq_finsum_mul_of_eval_eq_sub_finsum_irreducibleComponents.{u, w}
     k B hk X Z d f hf i hi hd L hdec hT hTd _ P hPdeg hP
 
@@ -367,3 +370,4 @@ end IntersectionNumber
 end AlgebraicGeometry.Space
 
 end
+end Stacks

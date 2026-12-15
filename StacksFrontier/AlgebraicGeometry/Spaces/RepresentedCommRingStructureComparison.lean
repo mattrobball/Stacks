@@ -72,35 +72,37 @@ is why the inverse-image form of the identification's structure map is the ident
 * [Stacks Project, Tag 03G7](https://stacks.math.columbia.edu/tag/03G7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The direct image along the equivalence of the two small étale sites, at `CommRingCat`. -/
 noncomputable abbrev representedCommRingPushforward :
-    Sheaf (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    Sheaf (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) CommRingCat.{u} ⥤
       Sheaf (SmallEtale.topology B S hS (yoneda.obj U)) CommRingCat.{u} :=
   (representedSmallEtaleEquivalence B S hS U).functor.sheafPushforwardContinuous
     CommRingCat.{u} (SmallEtale.topology B S hS (yoneda.obj U))
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
 
 /-- The direct image along the inverse equivalence of the two small étale sites, at
 `CommRingCat`. -/
 noncomputable abbrev representedCommRingPushforwardInverse :
     Sheaf (SmallEtale.topology B S hS (yoneda.obj U)) CommRingCat.{u} ⥤
-      Sheaf (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      Sheaf (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) CommRingCat.{u} :=
   (representedSmallEtaleEquivalence B S hS U).inverse.sheafPushforwardContinuous
     CommRingCat.{u}
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (SmallEtale.topology B S hS (yoneda.obj U))
 
@@ -114,7 +116,7 @@ two agree by `AlgebraicGeometry.Space.sheafCompose_representedCommRingStructureM
 noncomputable def representedCommRingStructureMap :
     structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⟶
       (representedCommRingPushforward B S hS U).obj
-        (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+        (SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property) where
   hom := 𝟙 _
 
@@ -128,7 +130,7 @@ theorem representedCommRingStructureMap_hom :
 
 /-- The comparison of structure sheaves of commutative rings read in the other direction. -/
 noncomputable def representedCommRingStructureMapInverse :
-    _root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+    SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⟶
       (representedCommRingPushforwardInverse B S hS U).obj
         (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)) where
@@ -140,7 +142,7 @@ scheme underlying `U`. -/
 @[simp]
 theorem representedCommRingStructureMapInverse_hom :
     (representedCommRingStructureMapInverse B S hS U).hom =
-      𝟙 (_root_.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf
+      𝟙 (SmallEtale.commRingStructurePresheaf
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :=
   rfl
 
@@ -160,7 +162,7 @@ presheaf map is the identity again, so it is inverse to
 `AlgebraicGeometry.Space.representedCommRingStructureMap`. -/
 noncomputable def representedCommRingStructureMapBack :
     (representedCommRingPushforward B S hS U).obj
-        (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+        (SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ⟶
       structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) where
   hom := 𝟙 _
@@ -170,7 +172,7 @@ the identity on the underlying presheaf. -/
 noncomputable def representedCommRingStructureIso :
     structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ≅
       (representedCommRingPushforward B S hS U).obj
-        (_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+        (SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property) where
   hom := representedCommRingStructureMap B S hS U
   inv := representedCommRingStructureMapBack B S hS U
@@ -189,14 +191,14 @@ backwards. -/
 noncomputable def representedCommRingStructureMapInverseBack :
     (representedCommRingPushforwardInverse B S hS U).obj
         (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)) ⟶
-      _root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+      SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property where
   hom := 𝟙 _
 
 /-- **The comparison of structure sheaves of commutative rings along the inverse equivalence is
 an isomorphism.** -/
 noncomputable def representedCommRingStructureInverseIso :
-    _root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+    SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ≅
       (representedCommRingPushforwardInverse B S hS U).obj
         (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)) where
@@ -215,3 +217,4 @@ instance isIso_representedCommRingStructureMapInverse :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

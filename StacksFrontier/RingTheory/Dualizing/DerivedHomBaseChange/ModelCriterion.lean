@@ -71,11 +71,12 @@ isomorphism of the proof of Stacks 0A6A, which is private to that file and reach
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
-open CochainComplex
+open _root_.CochainComplex
 open StacksDraft.DerivedHom
 open StacksDraft.DerivedHom.DerivedInternalHom.Model
 
@@ -145,12 +146,12 @@ private theorem isIso_iff_of_comp_eq {C : Type*} [Category C] {X Y X' Y' : C}
 to a composite whose only possibly non-invertible factor is the tensor--Hom diagonal. This is the
 equation inside the proof of Stacks 0A6A, isolated so that it can be read in both directions. -/
 private theorem restrict_modelUnitComparison_eq_diagonal
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     (M : DerivedCategory (ModuleCat.{u} R)) :
     let U := (ModuleCat.restrictScalars f).mapDerivedCategory
     let B := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))
-    let H := (Functor.curry.obj (hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
+    let H := (Functor.curry.obj (DerivedInternalHom.Model.hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
     let e := Stacks.DerivedHom.BaseChangeIso.modelRestrictionHomIso f F α (DerivedCategory.Q.obj K)
     let b := (Stacks.DerivedHom.BaseChangeIso.scalarAdjunctionWithUnitComparison f F α).val
     let proj := Stacks.DerivedHom.BaseChangeIso.derivedExtensionRestrictionIso f F α
@@ -161,8 +162,8 @@ private theorem restrict_modelUnitComparison_eq_diagonal
   let B := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
     ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))
   let G := (Functor.curry.obj (tensor R)).obj B
-  let H := (Functor.curry.obj (hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
-  let J := (Functor.curry.obj (hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
+  let H := (Functor.curry.obj (DerivedInternalHom.Model.hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
+  let J := (Functor.curry.obj (DerivedInternalHom.Model.hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
   let e := Stacks.DerivedHom.BaseChangeIso.modelRestrictionHomIso f F α (DerivedCategory.Q.obj K)
   let b := (Stacks.DerivedHom.BaseChangeIso.scalarAdjunctionWithUnitComparison f F α).val
   let proj := Stacks.DerivedHom.BaseChangeIso.derivedExtensionRestrictionIso f F α
@@ -195,18 +196,18 @@ private theorem isIso_mapDerivedCategory_restrictScalars_iff
 tensor--Hom diagonal is. -/
 private theorem isIso_modelUnitComparison_iff_diagonal_of_kFlat
     (a : F ⊣ (ModuleCat.restrictScalars f).mapDerivedCategory)
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     (M : DerivedCategory (ModuleCat.{u} R)) :
     IsIso ((a.homEquiv _ _).symm
-      ((hom R).map (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op (DerivedCategory.Q.obj K)))
+      ((DerivedInternalHom.Model.hom R).map (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op (DerivedCategory.Q.obj K)))
         (a.unit.app M)) ≫
         (Stacks.DerivedHom.BaseChangeIso.modelRestrictionHomIso f F α
           (DerivedCategory.Q.obj K)).hom.app (F.obj M))) ↔
     IsIso (diagonal
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))) M (DerivedCategory.Q.obj K)) := by
-  let H := (Functor.curry.obj (hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
-  let J := (Functor.curry.obj (hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
+  let H := (Functor.curry.obj (DerivedInternalHom.Model.hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
+  let J := (Functor.curry.obj (DerivedInternalHom.Model.hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
   let e := Stacks.DerivedHom.BaseChangeIso.modelRestrictionHomIso f F α (DerivedCategory.Q.obj K)
   let b := (Stacks.DerivedHom.BaseChangeIso.scalarAdjunctionWithUnitComparison f F α).val
   let proj := Stacks.DerivedHom.BaseChangeIso.derivedExtensionRestrictionIso f F α
@@ -223,7 +224,7 @@ private theorem isIso_modelUnitComparison_iff_diagonal
     (a : F ⊣ (ModuleCat.restrictScalars f).mapDerivedCategory)
     (K M : DerivedCategory (ModuleCat.{u} R)) :
     IsIso ((a.homEquiv _ _).symm
-      ((hom R).map (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op K)) (a.unit.app M)) ≫
+      ((DerivedInternalHom.Model.hom R).map (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op K)) (a.unit.app M)) ≫
         (Stacks.DerivedHom.BaseChangeIso.modelRestrictionHomIso f F α K).hom.app (F.obj M))) ↔
     IsIso (diagonal
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
@@ -238,7 +239,7 @@ private theorem isIso_modelUnitComparison_iff_diagonal
   refine (Stacks.DerivedHom.BaseChangeIso.isIso_modelUnitComparison_iff_of_iso
     f F α a k M).trans ?_
   refine (isIso_modelUnitComparison_iff_diagonal_of_kFlat f F α a P hP M).trans ?_
-  let hR := (Functor.curry.obj (hom R)).mapIso k.op
+  let hR := (Functor.curry.obj (DerivedInternalHom.Model.hom R)).mapIso k.op
   exact isIso_iff_of_comp_eq ((tensor R).mapIso ((Iso.refl B).prod (hR.app M)))
     (hR.app ((tensor R).obj (B, M))) _ _
     (StacksDraft.DerivedHom.derivedTensorHomDiagonal_natural.2.2 (K := B) (L := M) k.hom)
@@ -262,7 +263,7 @@ public theorem isIso_derivedHomBaseChange_iff_derivedTensorHomDiagonal
       (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).isRightAdjoint
     letI : (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).IsLeftAdjoint :=
       (ModuleCat.restrictCoextendScalarsAdj.{max uR uM, uR, uA} f).isLeftAdjoint
-    ∀ (F : Functor (DerivedCategory (ModuleCat.{max uR uA uM} R))
+    ∀ (F : CategoryTheory.Functor (DerivedCategory (ModuleCat.{max uR uA uM} R))
       (DerivedCategory (ModuleCat.{max uR uA uM} A)))
     (comparison : DerivedCategory.Q ⋙ F ⟶
       (ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
@@ -309,3 +310,4 @@ end Criterion
 end Dualizing
 
 end
+end Stacks

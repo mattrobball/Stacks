@@ -14,10 +14,11 @@ kernels of the conormal sequence of deformation situations, their comparison wit
 module of a presentation, and the splitting of that sequence over `A[Ω_{A/Λ}]`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Pretriangulated NaiveCotangent
-open ComplexShape (upIntRelNegOneZero)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated NaiveCotangent
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -29,7 +30,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Kernels
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {Λ A : Type u} [CommRing Λ] [CommRing A] [Algebra Λ A]
 
@@ -129,7 +130,7 @@ public theorem pushoutKernelHom_inv_apply (E : Algebra.Extension.{u} Λ A)
   · rw [TrivSqZeroExt.snd_inr]
     exact h1
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 variable (E : Algebra.Extension.{u} Λ A) (affineOpen : Spec (.of Λ) ⟶ S)
 variable (hfact : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ affineOpen = toS)
@@ -519,7 +520,7 @@ end Kernels
 
 section BoundarySplitting
 
-open TensorProduct
+open _root_.TensorProduct
 
 variable {Λ A : Type u} [CommRing Λ] [CommRing A] [Algebra Λ A]
 
@@ -633,3 +634,4 @@ end BoundarySplitting
 end Deformation.Artin
 
 end
+end Stacks

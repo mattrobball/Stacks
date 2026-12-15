@@ -46,10 +46,10 @@ zero morphisms and therefore zero objects.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
-attribute [local instance] AlgebraicGeometry.RingedSite.additive_constantFunctorOver
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.additive_constantFunctorOver
 
 @[expose] public noncomputable section
 
@@ -100,18 +100,18 @@ variable {C : Type} [SmallCategory C] (J : GrothendieckTopology C) (Λ : Type) [
 /-- For a bounded above complex `P` of finite projective `Λ`-modules, the complex obtained by
 applying `AlgebraicGeometry.RingedSite.constantFunctorOver` termwise to `P` is K-flat over the
 restriction of the constant ring sheaf `Λ̲` to `U`. -/
-theorem isKFlat_constantFunctorOver_mapHomologicalComplex
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isKFlat_constantFunctorOver_mapHomologicalComplex
     (P : CochainComplex (ModuleCat.{0} Λ) ℤ) (b : ℤ) [P.IsStrictlyLE b]
     (hfin : ∀ i : ℤ, Module.Finite Λ (P.X i))
     (hproj : ∀ i : ℤ, Module.Projective Λ (P.X i)) :
-    IsKFlat ((constantRingedSite J Λ).O.over U)
-      (((constantFunctorOver J Λ U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) := by
-  let := preservesBinaryBiproducts_of_preservesBinaryCoproducts (constantFunctorOver J Λ U)
-  have := Functor.additive_of_preservesBinaryBiproducts (constantFunctorOver J Λ U)
+    IsKFlat ((Stacks.AlgebraicGeometry.RingedSite.constantRingedSite J Λ).O.over U)
+      (((Stacks.AlgebraicGeometry.RingedSite.constantFunctorOver J Λ U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) := by
+  let := preservesBinaryBiproducts_of_preservesBinaryCoproducts (Stacks.AlgebraicGeometry.RingedSite.constantFunctorOver J Λ U)
+  have := Functor.additive_of_preservesBinaryBiproducts (Stacks.AlgebraicGeometry.RingedSite.constantFunctorOver J Λ U)
   exact @isKFlat_mapHomologicalComplex_of_boundedAbove_finite_projective Λ _
-    ((constantRingedSite J Λ).over U) _ _ (constantFunctorOver J Λ U) this
-    (preservesFiniteColimits_constantFunctorOver J Λ U)
-    (constantFunctorOverUnitIso J Λ U) P b _ hfin hproj
+    ((Stacks.AlgebraicGeometry.RingedSite.constantRingedSite J Λ).over U) _ _ (Stacks.AlgebraicGeometry.RingedSite.constantFunctorOver J Λ U) this
+    (Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_constantFunctorOver J Λ U)
+    (Stacks.AlgebraicGeometry.RingedSite.constantFunctorOverUnitIso J Λ U) P b _ hfin hproj
 
 end AlgebraicGeometry.RingedSite
 

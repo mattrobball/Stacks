@@ -56,14 +56,16 @@ of the two degrees is negative.
 * [Stacks Project, Tag 0FKM](https://stacks.math.columbia.edu/tag/0FKM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory ComplexShape Opposite TopologicalSpace
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport along equalities of sheaves of modules -/
 
@@ -75,15 +77,15 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {R : Sheaf J
 sheaves. -/
 def bilinearMapOfEq {M M' N N' P P' : _root_.SheafOfModules.{u} R}
     (hM : M = M') (hN : N = N') (hP : P = P')
-    (m : _root_.SheafOfModules.BilinearMap M N P) :
-    _root_.SheafOfModules.BilinearMap M' N' P' := by
+    (m : SheafOfModules.BilinearMap M N P) :
+    SheafOfModules.BilinearMap M' N' P' := by
   cases hM; cases hN; cases hP; exact m
 
 /-- A transported bilinear map agrees with the original one on local sections identified by the
 transport. -/
 private theorem bilinearMapOfEq_app_heq {M M' N N' P P' : _root_.SheafOfModules.{u} R}
     (hM : M = M') (hN : N = N') (hP : P = P')
-    (m : _root_.SheafOfModules.BilinearMap M N P) (U : Cᵒᵖ)
+    (m : SheafOfModules.BilinearMap M N P) (U : Cᵒᵖ)
     (x : M'.val.obj U) (y : N'.val.obj U) (x' : M.val.obj U) (y' : N.val.obj U)
     (hx : HEq x x') (hy : HEq y y') :
     HEq ((bilinearMapOfEq hM hN hP m).app U x y) (m.app U x' y') := by
@@ -122,12 +124,12 @@ private theorem XIsoOfEq_hom_app_heq {ι : Type*} {c : ComplexShape ι}
 
 /-- Transport along an equality of degrees acts trivially on local sections. -/
 private theorem gradedCast_heq {ι : Type*} (Y : ι → Type*) {i j : ι} (h : i = j) (x : Y i) :
-    HEq (_root_.SheafOfModules.gradedCast Y h x) x := by
+    HEq (SheafOfModules.gradedCast Y h x) x := by
   cases h; rfl
 
 /-- Transport along an equality of degrees sends zero to zero. -/
 private theorem gradedCast_zero {ι : Type*} (Y : ι → Type*) [∀ i, Zero (Y i)] {i j : ι}
-    (h : i = j) : _root_.SheafOfModules.gradedCast Y h 0 = 0 := by
+    (h : i = j) : SheafOfModules.gradedCast Y h 0 = 0 := by
   cases h; rfl
 
 /-- Two zero sections of terms of equal degree are heterogeneously equal. -/
@@ -145,8 +147,8 @@ private theorem add_zsmul_heq {S : Type u} [Ring S] {M N : ModuleCat.{u} S} (hMN
 
 /-! ### The graded Leibniz rule on local sections -/
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-- A sum of morphisms of sheaves of `A`-modules whose second summand is scaled by an integer
@@ -163,14 +165,14 @@ private theorem add_zsmul_val_app
 /-- A bilinear map of sheaves of modules vanishes when its first argument does. -/
 private theorem bilinear_app_eq_zero_left
     {M N P : _root_.SheafOfModules.{u} (underlyingRingSheaf A)}
-    (m : _root_.SheafOfModules.BilinearMap M N P) (U : (Opens X.carrier)ᵒᵖ)
+    (m : SheafOfModules.BilinearMap M N P) (U : (Opens X.carrier)ᵒᵖ)
     {x : M.val.obj U} (y : N.val.obj U) (hx : x = 0) : m.app U x y = 0 := by
   rw [hx, map_zero, AddMonoidHom.zero_apply]
 
 /-- A bilinear map of sheaves of modules vanishes when its second argument does. -/
 private theorem bilinear_app_eq_zero_right
     {M N P : _root_.SheafOfModules.{u} (underlyingRingSheaf A)}
-    (m : _root_.SheafOfModules.BilinearMap M N P) (U : (Opens X.carrier)ᵒᵖ)
+    (m : SheafOfModules.BilinearMap M N P) (U : (Opens X.carrier)ᵒᵖ)
     (x : M.val.obj U) {y : N.val.obj U} (hy : y = 0) : m.app U x y = 0 := by
   rw [hy, map_zero]
 
@@ -239,7 +241,7 @@ noncomputable abbrev deRhamTermInt (i : ℤ) : _root_.SheafOfModules.{u} (underl
 bilinear map of sheaves of `A`-modules. It is the multiplication of the exterior algebra of `Ω`,
 which is bilinear over `𝒪_X` and hence over `A`. -/
 noncomputable def deRhamMulInt (i j : ℤ) :
-    _root_.SheafOfModules.BilinearMap (deRhamTermInt B i) (deRhamTermInt B j)
+    SheafOfModules.BilinearMap (deRhamTermInt B i) (deRhamTermInt B j)
       (deRhamTermInt B (i + j)) where
   app U := (B.exterior.mul i j).app U
   map_smul_left U r x y := (B.exterior.mul i j).map_smul_left U (φ.hom.app U r) x y
@@ -314,7 +316,7 @@ private theorem exists_heq_piece (i : ℤ) (hi : 0 ≤ i) (U : (Opens X.carrier)
 of nonnegative degrees: the multiplication of the exterior algebra, transported along
 `AlgebraicGeometry.SheafOfModules.deRhamComplexInt_X_of_nonneg`. -/
 noncomputable def deRhamComplexIntMulOfNonneg (i j : ℤ) (hi : 0 ≤ i) (hj : 0 ≤ j) :
-    _root_.SheafOfModules.BilinearMap ((deRhamComplexInt B D).X i) ((deRhamComplexInt B D).X j)
+    SheafOfModules.BilinearMap ((deRhamComplexInt B D).X i) ((deRhamComplexInt B D).X j)
       ((deRhamComplexInt B D).X (i + j)) :=
   bilinearMapOfEq (deRhamComplexInt_X_of_nonneg B D i hi).symm
     (deRhamComplexInt_X_of_nonneg B D j hj).symm
@@ -323,7 +325,7 @@ noncomputable def deRhamComplexIntMulOfNonneg (i j : ℤ) (hi : 0 ≤ i) (hj : 0
 /-- The zero bilinear map from the terms of degrees `i` and `j` of the relative de Rham complex
 extended by zero to its term of degree `i + j`. -/
 noncomputable def deRhamComplexIntMulZero (i j : ℤ) :
-    _root_.SheafOfModules.BilinearMap ((deRhamComplexInt B D).X i) ((deRhamComplexInt B D).X j)
+    SheafOfModules.BilinearMap ((deRhamComplexInt B D).X i) ((deRhamComplexInt B D).X j)
       ((deRhamComplexInt B D).X (i + j)) where
   app _ := 0
   map_smul_left _ r _ _ := (smul_zero r).symm
@@ -333,7 +335,7 @@ noncomputable def deRhamComplexIntMulZero (i j : ℤ) :
 /-- **The multiplication of the relative de Rham differential graded algebra**: wedge
 multiplication in nonnegative degrees, and zero as soon as one of the two degrees is negative. -/
 noncomputable def deRhamComplexIntMul (i j : ℤ) :
-    _root_.SheafOfModules.BilinearMap ((deRhamComplexInt B D).X i) ((deRhamComplexInt B D).X j)
+    SheafOfModules.BilinearMap ((deRhamComplexInt B D).X i) ((deRhamComplexInt B D).X j)
       ((deRhamComplexInt B D).X (i + j)) :=
   if hi : 0 ≤ i then
     if hj : 0 ≤ j then deRhamComplexIntMulOfNonneg B D i j hi hj
@@ -376,12 +378,12 @@ private theorem deRhamComplexIntMul_leibniz_of_nonneg (n m : ℤ) (hn : 0 ≤ n)
     (y : ((deRhamComplexInt B D).X m).val.obj U) :
     ((deRhamComplexInt B D).d (n + m) (n + m + 1)).val.app U
         ((deRhamComplexIntMul B D n m).app U x y) =
-      _root_.SheafOfModules.gradedCast
+      SheafOfModules.gradedCast
           (fun k => ((deRhamComplexInt B D).X k).val.obj U) (add_right_comm n 1 m)
           ((deRhamComplexIntMul B D (n + 1) m).app U
             (((deRhamComplexInt B D).d n (n + 1)).val.app U x) y) +
         (Int.negOnePow n : ℤ) •
-          _root_.SheafOfModules.gradedCast
+          SheafOfModules.gradedCast
             (fun k => ((deRhamComplexInt B D).X k).val.obj U) (add_assoc n m 1).symm
             ((deRhamComplexIntMul B D n (m + 1)).app U x
               (((deRhamComplexInt B D).d m (m + 1)).val.app U y)) := by
@@ -434,7 +436,7 @@ private theorem deRhamComplexIntMul_leibniz_of_nonneg (n m : ℤ) (hn : 0 ≤ n)
 algebra, as a sheaf of differential graded `A`-algebras. -/
 @[stacks 0FU6 "relative_de_rham_dga"]
 noncomputable def deRhamDifferentialGradedAlgebra :
-    _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (underlyingRingSheaf A) where
+    SheafOfModules.DifferentialGradedAlgebra.{u, u} (underlyingRingSheaf A) where
   complex := deRhamComplexInt B D
   mul := deRhamComplexIntMul B D
   one := deRhamComplexIntOne B D
@@ -528,10 +530,11 @@ algebras `AlgebraicGeometry.SheafOfModules.differentialAlgebras` and the de Rham
 `AlgebraicGeometry.SheafOfModules.deRhamDifferential`, which by
 `AlgebraicGeometry.SheafOfModules.deRhamDifferential_unique` is the only one. -/
 noncomputable def relativeDeRhamDifferentialGradedAlgebra (φ : A ⟶ X.sheaf) :
-    _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (underlyingRingSheaf A) :=
+    SheafOfModules.DifferentialGradedAlgebra.{u, u} (underlyingRingSheaf A) :=
   deRhamDifferentialGradedAlgebra (differentialAlgebras φ)
     (deRhamDifferential (differentialAlgebras φ))
 
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

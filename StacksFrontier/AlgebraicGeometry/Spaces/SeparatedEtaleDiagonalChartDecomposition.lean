@@ -59,15 +59,17 @@ pair of sections over the two pieces.
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Monomorphisms of the small étale site -/
 
@@ -254,9 +256,9 @@ theorem ofArrows_diagonalChartPair_mem_topology (f : X ⟶ Y) (het : IsEtale B S
     (hsep : IsSeparated B S hS f.hom)
     (V : SmallEtale B S hS (selfFibreSquare B S hS f).obj) :
     Sieve.ofArrows
-        (pairFamily (diagonalChart B S hS f het hsep V)
+        (CategoryTheory.pairFamily (diagonalChart B S hS f het hsep V)
           (diagonalChartComplement B S hS f het hsep V))
-        (pairHom (diagonalChartHom B S hS f het hsep V)
+        (CategoryTheory.pairHom (diagonalChartHom B S hS f het hsep V)
           (diagonalChartComplementHom B S hS f het hsep V)) ∈
       SmallEtale.topology B S hS (selfFibreSquare B S hS f).obj V := by
   refine SmallEtale.ofArrows_mem_topology B S hS (selfFibreSquare B S hS f).obj _ _ ?_
@@ -285,7 +287,7 @@ theorem bot_mem_topology_of_diagonalChartPair (f : X ⟶ Y) (het : IsEtale B S h
   refine SmallEtale.bot_mem_topology B S hS (selfFibreSquare B S hS f).obj Z ⟨fun z ↦ ?_⟩
   have hz := congrArg (fun k : Z ⟶ V ↦ ((BigFppfOver.toScheme B S hS).map
     ((SmallEtale.toOver B S hS (selfFibreSquare B S hS f).obj).map k)) z) hg
-  simp only [Functor.map_comp, Scheme.Hom.comp_apply] at hz
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at hz
   have hmem := (range_toScheme_toOver_map_diagonalChartHom B S hS f het hsep V).le
     ⟨((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS (selfFibreSquare B S hS f).obj).map g)) z, rfl⟩
@@ -307,12 +309,13 @@ theorem existsUnique_section_of_diagonalChartPair (f : X ⟶ Y) (het : IsEtale B
     ∃! x : P.obj (op V),
       P.map (diagonalChartHom B S hS f het hsep V).op x = s ∧
         P.map (diagonalChartComplementHom B S hS f het hsep V).op x = t :=
-  hP.existsUnique_section_of_pair _ _
+  (CategoryTheory.Presieve.IsSheaf.existsUnique_section_of_pair hP _ _
     (ofArrows_diagonalChartPair_mem_topology B S hS f het hsep V)
     (mono_diagonalChartHom B S hS f het hsep V)
     (mono_diagonalChartComplementHom B S hS f het hsep V)
-    (bot_mem_topology_of_diagonalChartPair B S hS f het hsep V) s t
+    (bot_mem_topology_of_diagonalChartPair B S hS f het hsep V) s t)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

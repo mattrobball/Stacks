@@ -57,6 +57,7 @@ separate distinct points of the quotient.
 
 @[expose] public section
 
+namespace Stacks
 open Topology Set
 
 /-! ### Generalities about the intersection of clopens through a point -/
@@ -199,7 +200,7 @@ lemma spectral_iInter_isClopen_isPreconnected
   have hcut : ∀ {A B U V : Set X}, IsOpen U → IsOpen V → C ⊆ U ∪ V → Disjoint C (U ∩ V) →
       Q ∩ A ⊆ U → Q ∩ B ⊆ V → x ∈ A → (Q ∩ B).Nonempty → False :=
     fun hU hV hCUV hCdisj hAU hBV hxA ⟨y, hyQ, hyB⟩ => by
-    obtain ⟨hyC, hyU⟩ := iInter_isClopen_subset x (hC.inter_of_subset_union hU hV hCUV hCdisj)
+    obtain ⟨hyC, hyU⟩ := iInter_isClopen_subset x ((Stacks.IsClopen.inter_of_subset_union hC hU hV hCUV hCdisj))
       ⟨hxC, hAU ⟨hxQ, hxA⟩⟩ hyQ
     exact disjoint_left.mp hCdisj hyC ⟨hyU, hBV ⟨hyQ, hyB⟩⟩
   rcases hQAB hxQ with hxA | hxB
@@ -272,3 +273,4 @@ theorem connectedComponents_isProfinite
   ⟨⟨fun a b hab => exists_disjoint_open_of_ne
       (spectral_connectedComponent_eq_iInter_isClopen X) a b hab⟩,
     inferInstance, inferInstance⟩
+end Stacks

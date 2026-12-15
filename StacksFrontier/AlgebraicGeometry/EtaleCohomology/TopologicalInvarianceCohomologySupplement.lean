@@ -20,7 +20,7 @@ universe u v w
 
 namespace Stacks.EtaleCohomology
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
 
 /-- **Topological invariance of the étale site.** Let `f : X ⟶ Y` be a universal homeomorphism
 of schemes (for example the closed immersion defined by a nilpotent sheaf of ideals). Then

@@ -123,14 +123,14 @@ its unit is the sheafification of the presheaf unit, and the underlying presheaf
 isomorphism, and it holds at default transparency, which is what lets
 `AlgebraicGeometry.SheafOfModules.unitIso` be used with the monoidal unit as its source. -/
 theorem monoidalUnit_eq_sheafify_unit (X : Scheme.{u}) :
-    (𝟙_ X.Modules) = (sheafify X.presheaf (hStruct X)).obj
+    (𝟙_ X.Modules) = (SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj
       ((forgetFun X).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) :=
   rfl
 
 /-- The forward direction of `AlgebraicGeometry.SheafOfModules.unitIso` is the counit of the
 sheafification adjunction at Mathlib's unit. -/
 theorem unitIso_hom (X : Scheme.{u}) :
-    (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom =
+    (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom =
       (sheafifyAdjunction X.presheaf (hStruct X)).counit.app
         (_root_.SheafOfModules.unit X.ringCatSheaf) :=
   rfl
@@ -142,37 +142,37 @@ declaration a caller holding `L.unitHomEquiv.symm s` reaches for: its result has
 `Stacks.TensorSectionNonvanishing.mulRight` requires. -/
 def ofUnitHom {L : X.Modules}
     (g : (_root_.SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ L) : 𝟙_ X.Modules ⟶ L :=
-  (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom ≫ g
+  (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom ≫ g
 
 /-- `ofUnitHom` is pre-composition with the comparison isomorphism. -/
 theorem ofUnitHom_eq {L : X.Modules}
     (g : (_root_.SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ L) :
     ofUnitHom g =
-      (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom ≫ g :=
+      (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom ≫ g :=
   rfl
 
 /-- **A morphism out of the monoidal unit, read as a morphism out of Mathlib's unit**: the inverse
 of `ofUnitHom`, and what feeds `AlgebraicGeometry.SheafOfModules.unitHomEquiv`. -/
 def toUnitHom {L : X.Modules} (f : 𝟙_ X.Modules ⟶ L) :
     (_root_.SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ L :=
-  (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).inv ≫ f
+  (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).inv ≫ f
 
 /-- `toUnitHom` is pre-composition with the inverse of the comparison isomorphism. -/
 theorem toUnitHom_eq {L : X.Modules} (f : 𝟙_ X.Modules ⟶ L) :
     toUnitHom f =
-      (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).inv ≫ f :=
+      (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).inv ≫ f :=
   rfl
 
 /-- Re-seating out of the monoidal unit and back is the identity. -/
 theorem ofUnitHom_toUnitHom {L : X.Modules} (f : 𝟙_ X.Modules ⟶ L) :
     ofUnitHom (toUnitHom f) = f :=
-  (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom_inv_id_assoc f
+  (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom_inv_id_assoc f
 
 /-- Re-seating out of Mathlib's unit and back is the identity. -/
 theorem toUnitHom_ofUnitHom {L : X.Modules}
     (g : (_root_.SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ L) :
     toUnitHom (ofUnitHom g) = g :=
-  (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).inv_hom_id_assoc g
+  (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).inv_hom_id_assoc g
 
 /-- **Re-seating is a bijection**: the morphisms out of Mathlib's unit into `L` are exactly the
 morphisms out of the monoidal unit into `L`. -/
@@ -213,9 +213,9 @@ wherever `f : 𝟙_ X.Modules ⟶ L` is required. -/
 theorem mulRight_ofUnitHom (F : X.Modules) {L : X.Modules}
     (g : (_root_.SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ L) :
     mulRight F (ofUnitHom g) = (ρ_ F).inv ≫
-      F ◁ (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom ≫ F ◁ g :=
+      F ◁ (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom ≫ F ◁ g :=
   whisker_eq (ρ_ F).inv (MonoidalCategory.whiskerLeft_comp F
-    (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom g)
+    (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom g)
 
 /-- **Nothing is lost by always re-seating.** Multiplication by an arbitrary morphism `f` out of
 the monoidal unit is multiplication by the morphism out of Mathlib's unit carrying the same
@@ -238,7 +238,7 @@ theorem monoidalUnitHomEquiv_ofUnitHom_unitHomEquiv_symm (L : X.Modules) (s : L.
 every open. Stated with the inverse as data, and for plain `PresheafOfModules` variables, so that
 only one spelling of the category occurs inside the proof. -/
 theorem app_bijective_of_hom_inv
-    {P Q : PresheafOfModules.{u} (structureSheaf X.presheaf (hStruct X)).obj}
+    {P Q : PresheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf X.presheaf (hStruct X)).obj}
     {φ : P ⟶ Q} {φ' : Q ⟶ P} (h1 : φ ≫ φ' = 𝟙 P) (h2 : φ' ≫ φ = 𝟙 Q) (U : X.Opens) :
     Function.Bijective (φ.app (op U)) := by
   have : IsIso φ := ⟨φ', h1, h2⟩
@@ -247,7 +247,7 @@ theorem app_bijective_of_hom_inv
 /-- A morphism of presheaves of modules that factors as a composite of two maps bijective on
 sections over `U` is bijective on sections over `U`. -/
 theorem app_bijective_of_eq_comp
-    {P Q R : PresheafOfModules.{u} (structureSheaf X.presheaf (hStruct X)).obj}
+    {P Q R : PresheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf X.presheaf (hStruct X)).obj}
     {φ : P ⟶ R} {α : P ⟶ Q} {β : Q ⟶ R} (hφ : φ = α ≫ β) (U : X.Opens)
     (hα : Function.Bijective (α.app (op U))) (hβ : Function.Bijective (β.app (op U))) :
     Function.Bijective (φ.app (op U)) := by
@@ -264,15 +264,15 @@ theorem app_bijective_ofUnitHom {L : X.Modules}
     (h : Function.Bijective (((forgetFun X).map g).app (op U))) :
     Function.Bijective (((forgetFun X).map (ofUnitHom g)).app (op U)) := by
   have hmap : (forgetFun X).map (ofUnitHom g) = (forgetFun X).map
-        (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom ≫
+        (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom ≫
       (forgetFun X).map g :=
     (forgetFun X).map_comp
-      (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom g
+      (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom g
   exact app_bijective_of_eq_comp hmap U
     (app_bijective_of_hom_inv ((forgetFun X).mapIso
-        (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X))).hom_inv_id
+        (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X))).hom_inv_id
       ((forgetFun X).mapIso
-        (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X))).inv_hom_id U) h
+        (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X))).inv_hom_id U) h
 
 /-! ### The payoff: clause 2 of Tag 01CY with its hypothesis discharged -/
 

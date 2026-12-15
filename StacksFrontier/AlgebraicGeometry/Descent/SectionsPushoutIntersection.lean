@@ -27,29 +27,31 @@ opens. Then the ring of functions on `p⁻¹E` is the pushout of the ring of fun
 * [Stacks Project, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `p : X ⟶ Y` be the base change of a flat morphism `g : Spec R ⟶ Spec A` along
 `πY : Y ⟶ Spec A`, with `Y` quasi-separated, and let `E ⊆ Y` be an intersection of a nonempty
 family of quasi-compact opens of `Y`. Then the square of restrictions of global functions to `E`
 and to `p⁻¹E` is a pushout of rings, with comparison morphism
 `AlgebraicGeometry.Scheme.sectionsRingOnSubsetMap p E (p⁻¹E)`. -/
-theorem isPushout_sectionsRingOnSubsetMap_of_flat {A R : CommRingCat.{u}} {Y X : Scheme.{u}}
-    {πY : Y ⟶ Spec A} {g : Spec R ⟶ Spec A} {p : X ⟶ Y} {k : X ⟶ Spec R}
-    (H : IsPullback p k πY g) [Flat g] [QuasiSeparatedSpace Y] {I : Type u} [Nonempty I]
+theorem isPushout_sectionsRingOnSubsetMap_of_flat {A R : CommRingCat.{u}} {Y X : AlgebraicGeometry.Scheme.{u}}
+    {πY : Y ⟶ AlgebraicGeometry.Spec A} {g : AlgebraicGeometry.Spec R ⟶ AlgebraicGeometry.Spec A} {p : X ⟶ Y} {k : X ⟶ AlgebraicGeometry.Spec R}
+    (H : IsPullback p k πY g) [AlgebraicGeometry.Flat g] [QuasiSeparatedSpace Y] {I : Type u} [Nonempty I]
     (V : I → Y.Opens) (hV : ∀ i, IsCompact (V i : Set Y))
     (E : Set Y) (hE : E = ⋂ i, (V i : Set Y)) :
-    IsPushout (πY.appTop ≫ Y.topToSubset E) g.appTop
+    IsPushout (πY.appTop ≫ (Scheme.topToSubset Y E)) g.appTop
       (Scheme.sectionsRingOnSubsetMap p E (⇑p ⁻¹' E) (Set.Subset.refl _))
-      (k.appTop ≫ X.topToSubset (⇑p ⁻¹' E)) := by
+      (k.appTop ≫ (Scheme.topToSubset X (⇑p ⁻¹' E))) := by
   classical
   have hEY : ∀ j, E ⊆ (V j : Set Y) := fun j ↦ hE ▸ Set.iInter_subset _ j
   let J : Type u := { U : Y.Opens // IsCompact (U : Set Y) ∧ E ⊆ (U : Set Y) }
@@ -86,29 +88,29 @@ be a Cartesian square of schemes with `S` and `B` affine, `g` flat and `Y` quasi
 let `E ⊆ Y` be an intersection of a nonempty family of quasi-compact opens of `Y`. Then the
 square of restrictions of global functions to `E` and to `p⁻¹E` is a pushout of rings, with
 comparison morphism `AlgebraicGeometry.Scheme.sectionsRingOnSubsetMap p E (p⁻¹E)`. -/
-theorem isPushout_sectionsRingOnSubsetMap_of_flat_of_isAffine {S B Y Z : Scheme.{u}}
-    [IsAffine S] [IsAffine B] {πY : Y ⟶ S} {g : B ⟶ S} {p : Z ⟶ Y} {k : Z ⟶ B}
-    (H : IsPullback p k πY g) [Flat g] [QuasiSeparatedSpace Y] {I : Type u} [Nonempty I]
+theorem isPushout_sectionsRingOnSubsetMap_of_flat_of_isAffine {S B Y Z : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine B] {πY : Y ⟶ S} {g : B ⟶ S} {p : Z ⟶ Y} {k : Z ⟶ B}
+    (H : IsPullback p k πY g) [AlgebraicGeometry.Flat g] [QuasiSeparatedSpace Y] {I : Type u} [Nonempty I]
     (V : I → Y.Opens) (hV : ∀ i, IsCompact (V i : Set Y))
     (E : Set Y) (hE : E = ⋂ i, (V i : Set Y)) :
-    IsPushout (πY.appTop ≫ Y.topToSubset E) g.appTop
+    IsPushout (πY.appTop ≫ (Scheme.topToSubset Y E)) g.appTop
       (Scheme.sectionsRingOnSubsetMap p E (⇑p ⁻¹' E) (Set.Subset.refl _))
-      (k.appTop ≫ Z.topToSubset (⇑p ⁻¹' E)) := by
-  have hg : Spec.map g.appTop = B.isoSpec.inv ≫ g ≫ S.isoSpec.hom := by
-    rw [← Category.assoc, ← Scheme.isoSpec_inv_naturality g, Category.assoc, Iso.inv_hom_id,
+      (k.appTop ≫ (Scheme.topToSubset Z (⇑p ⁻¹' E))) := by
+  have hg : AlgebraicGeometry.Spec.map g.appTop = B.isoSpec.inv ≫ g ≫ S.isoSpec.hom := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality g, Category.assoc, Iso.inv_hom_id,
       Category.comp_id]
-  have : Flat (Spec.map g.appTop) := by rw [hg]; infer_instance
-  have H' : IsPullback p (k ≫ B.isoSpec.hom) (πY ≫ S.isoSpec.hom) (Spec.map g.appTop) :=
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map g.appTop) := by rw [hg]; infer_instance
+  have H' : IsPullback p (k ≫ B.isoSpec.hom) (πY ≫ S.isoSpec.hom) (AlgebraicGeometry.Spec.map g.appTop) :=
     (IsPullback.paste_horiz H.flip
-      (IsPullback.of_horiz_isIso ⟨Scheme.isoSpec_hom_naturality g⟩)).flip
+      (IsPullback.of_horiz_isIso ⟨AlgebraicGeometry.Scheme.isoSpec_hom_naturality g⟩)).flip
   refine (isPushout_sectionsRingOnSubsetMap_of_flat H' V hV E hE).of_iso'
-    (Scheme.ΓSpecIso Γ(S, ⊤)).symm (Iso.refl _) (Scheme.ΓSpecIso Γ(B, ⊤)).symm (Iso.refl _)
+    (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, ⊤)).symm (Iso.refl _) (AlgebraicGeometry.Scheme.ΓSpecIso Γ(B, ⊤)).symm (Iso.refl _)
     ?_ ?_ ?_ ?_
-  · simp only [Scheme.isoSpec_hom, Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop, Iso.refl_hom,
+  · simp only [AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop, Iso.refl_hom,
       Iso.symm_hom, Category.comp_id, Category.assoc, Iso.inv_hom_id_assoc]
-  · simp [Scheme.ΓSpecIso_inv_naturality]
+  · simp [AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   · simp
-  · simp only [Scheme.isoSpec_hom, Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop, Iso.refl_hom,
+  · simp only [AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop, Iso.refl_hom,
       Iso.symm_hom, Category.comp_id, Category.assoc, Iso.inv_hom_id_assoc]
 
 end AlgebraicGeometry
@@ -116,3 +118,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

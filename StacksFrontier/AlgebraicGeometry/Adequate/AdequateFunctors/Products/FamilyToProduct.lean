@@ -17,6 +17,7 @@ This is the second part of
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 universe w v u u₁ v₁
 
@@ -533,3 +534,4 @@ lemma isAdequate_familyToProduct (n : ℕ) (A : Fin n → Type u)
   exact ⟨M', N', f', ⟨(presheafOfModulesUliftIso _ _).symm ≪≫ e'⟩⟩
 
 end AdequateFunctor
+end Stacks

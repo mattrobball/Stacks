@@ -131,7 +131,7 @@ theorem bijOn_schemePullbackClass_zsmulTorsion_of_isPurelyInseparable
       (schemePullbackClass (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k k')))))
       (zsmulTorsion (ofScheme X) n)
       (zsmulTorsion
-        (ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) n) := by
+        (ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) n) := by
   have : NeZero p := ⟨hp.ne'⟩
   have : Fact p.Prime := CharP.char_is_prime_of_pos k p
   refine ⟨mapsTo_schemePullbackClass_zsmulTorsion _ n,
@@ -151,9 +151,9 @@ theorem bijOn_schemePullbackClass_zsmulTorsion_of_isPurelyInseparable
     (bijOn_schemePullbackClass_zsmulTorsion_of_hasExponent k E p hn f).surjOn hnz
   refine ⟨x, hx, ?_⟩
   calc schemePullbackClass (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) x
-      = schemePullbackClass (q ≫ pullback.fst f (spectrumMap k E)) x :=
+      = schemePullbackClass (q ≫ pullback.fst f (AlgebraicGeometry.spectrumMap k E)) x :=
         (congrArg (fun g => schemePullbackClass g x) hq₁).symm
-    _ = schemePullbackClass q (schemePullbackClass (pullback.fst f (spectrumMap k E)) x) :=
+    _ = schemePullbackClass q (schemePullbackClass (pullback.fst f (AlgebraicGeometry.spectrumMap k E)) x) :=
         (schemePullbackClass_comp _ _ x).symm
     _ = y := by rw [hxz, hz]
 

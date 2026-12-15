@@ -38,15 +38,17 @@ is torsion free over the Dedekind domain `A`, hence flat.
 * [Stacks Project, Tag 0GCD](https://stacks.math.columbia.edu/tag/0GCD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The formal spectrum of a flat continuous homomorphism `g : A → C` of Noetherian adic
 topological rings over `S` is flat: the identity of `Spf C`, factored through the identity of
@@ -74,7 +76,7 @@ theorem isFlat_formalSpectrumMap_of_flat {A C : Type u} [CommRing A] [Topologica
       ⟨fun _ ↦ hEaff, fun _ ↦ isRepresentableEtale_id B S hS _, ?_⟩,
       fun _ ↦ ⟨formalSpectrum D, 𝟙 _, formalSpectrumMap hAw g, hDaff,
         isRepresentableEtale_id B S hS _, by simp, ?_⟩⟩
-  · have : IsSplitEpi (Sigma.desc fun _ : PUnit.{u + 2} ↦ 𝟙 (formalSpectrum E)) :=
+  · have : IsSplitEpi (Limits.Sigma.desc fun _ : PUnit.{u + 2} ↦ 𝟙 (formalSpectrum E)) :=
       ⟨⟨Sigma.ι (fun _ : PUnit.{u + 2} ↦ formalSpectrum E) PUnit.unit, by simp⟩⟩
     exact (Sheaf.isLocallySurjective_iff_epi _).2 inferInstance
   · refine hasPropertyOnAffineChartMap_of_presentation B S hS TopologicalRing.IsNoetherianAdic
@@ -113,3 +115,4 @@ theorem isFlat_formalSpectrumMap_of_isExtension (A A' : Type u) [CommRing A] [Is
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

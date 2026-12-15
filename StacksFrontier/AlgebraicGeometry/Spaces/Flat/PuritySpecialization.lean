@@ -195,17 +195,19 @@ is stronger than the mere meeting of the closure.
 * [Stacks Project, Tag 05VU](https://stacks.math.columbia.edu/tag/05VU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The criterion for purity of Stacks 05L3 on an étale scheme chart.** For every algebraic
@@ -216,7 +218,7 @@ specializes to a point of `WeakAss_{V/Y}(φ^*F)` lying over `s`.
 This is the schemes-level statement of Stacks 05L3 read through the relative weak assassin of
 Stacks 0CV0; see the implementation notes of this file. -/
 def ChartPurityCriterion (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] [SheafOfModules.IsFiniteTypeOnSite F]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [SheafOfModules.IsFiniteTypeOnSite F]
     (s : points B S hS Y.obj) : Prop :=
   IsLocallyOfFiniteType B S hS f.hom →
     (∀ t : points B S hS X.obj, pointsMap B S hS X.obj f.hom t = s → IsFlatAt B S hS f.hom t) →
@@ -235,7 +237,7 @@ def ChartPurityCriterion (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.proper
 This is `AlgebraicGeometry.Space.ChartPurityCriterion` with its hypotheses stripped off, and it
 is all that the descent of the criterion from the chart to the algebraic space consumes. -/
 def ChartPuritySpecialization (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] [SheafOfModules.IsFiniteTypeOnSite F]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [SheafOfModules.IsFiniteTypeOnSite F]
     (s : points B S hS Y.obj) : Prop :=
   ∀ V : AlgebraicSpaces B S hS, (∃ T : BigFppfOver B S hS, Nonempty (yoneda.obj T ≅ V.obj)) →
     ∀ φ : V ⟶ X, IsEtale B S hS φ.hom →
@@ -256,7 +258,7 @@ Stacks 05L3 it rests on — assumes.
 
 See the section of the module docstring on the two flatness conditions. -/
 def ChartPurityCriterionFlatOver (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] [SheafOfModules.IsFiniteTypeOnSite F]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [SheafOfModules.IsFiniteTypeOnSite F]
     (s : points B S hS Y.obj) : Prop :=
   IsLocallyOfFiniteType B S hS f.hom →
     (∀ t : points B S hS X.obj, pointsMap B S hS X.obj f.hom t = s →
@@ -279,7 +281,7 @@ produces a specialization `u' ⤳ v` with `v` in `WeakAss_{V/Y}(φ^*F)` over `s`
 `φ(v)` is the required point, the map on points being continuous. -/
 theorem exists_specializes_isRelativeWeaklyAssociatedPoint_fibre_of_chart
     (f : X ⟶ Y) (hXdec : IsDecentSpace B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     [SheafOfModules.IsFiniteTypeOnSite F] (s : points B S hS Y.obj)
     (htail : ChartPuritySpecialization B S hS f F s)
     {x' : points B S hS X.obj} (hx' : IsRelativeWeaklyAssociatedPoint B S hS f F x')
@@ -349,7 +351,7 @@ of `StacksFrontier/AlgebraicGeometry/Spaces/Flat/PuritySchemeBase.lean`, which i
 statement — base a scheme of the site, flatness on the module — and is unconditional. -/
 theorem exists_specializes_isRelativeWeaklyAssociatedPoint_fibre (f : X ⟶ Y)
     (hXdec : IsDecentSpace B S hS X.obj) (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     [SheafOfModules.IsFiniteTypeOnSite F] (s : points B S hS Y.obj)
     (hflat : ∀ t : points B S hS X.obj, pointsMap B S hS X.obj f.hom t = s →
       IsFlatAt B S hS f.hom t)
@@ -395,7 +397,7 @@ because an affine étale chart over a represented base makes the comparison of t
 weak assassins provable. -/
 theorem exists_specializes_isRelativeWeaklyAssociatedPoint_fibre_of_isFlatOver (f : X ⟶ Y)
     (hXdec : IsDecentSpace B S hS X.obj) (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     [SheafOfModules.IsFiniteTypeOnSite F] (s : points B S hS Y.obj)
     (hflat : ∀ t : points B S hS X.obj, pointsMap B S hS X.obj f.hom t = s →
       IsFlatOverAtPoint B S hS X.property f.hom F t)
@@ -410,3 +412,4 @@ theorem exists_specializes_isRelativeWeaklyAssociatedPoint_fibre_of_isFlatOver (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

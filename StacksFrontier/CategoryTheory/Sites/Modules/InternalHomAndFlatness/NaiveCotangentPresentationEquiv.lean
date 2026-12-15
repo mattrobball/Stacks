@@ -58,7 +58,7 @@ open Stacks.Sites.FreeAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}]
-variable (A : Sheaf J CommRingCat.{w}) (E₁ E₂ : Functor Cᵒᵖ (Type w))
+variable (A : Sheaf J CommRingCat.{w}) (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w))
   (h : E₁ ⟶ E₂) (k : E₂ ⟶ E₁)
   (B : Sheaf J CommRingCat.{w}) (a : A ⟶ B)
   (α₁ : E₁ ⟶ underlyingPresheaf J B) (α₂ : E₂ ⟶ underlyingPresheaf J B)

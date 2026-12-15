@@ -279,16 +279,16 @@ noncomputable def tensorOverIsoOfTrivial (M N : SheafOfModules.{u} (structureShe
 agree. -/
 theorem isCoherent_iff {Y : Type u} [TopologicalSpace Y]
     {R : Sheaf (Opens.grothendieckTopology Y) RingCat.{u}} (M : SheafOfModules.{u} R) :
-    _root_.SheafOfModules.IsCoherent M ↔ Stacks.SheafOfModules.IsCoherent M :=
+    Root.SheafOfModules.IsCoherent M ↔ Stacks.SheafOfModules.IsCoherent M :=
   ⟨fun h => ⟨h.isFiniteType, h.kernel_isFiniteType⟩,
       fun h => ⟨h.isFiniteType, h.kernel_isFiniteType⟩⟩
 
 /-- The tensor product of a coherent sheaf of modules with a locally trivial one is coherent. -/
 theorem isCoherent_tensorSheaf_of_isLocallyTrivial
     (M N : SheafOfModules.{u} (structureSheafRing X))
-    (hM : _root_.SheafOfModules.IsCoherent M)
+    (hM : Root.SheafOfModules.IsCoherent M)
     (hN : Stacks.SheafOfModules.Invertible.IsLocallyTrivial N) :
-    _root_.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf,
+    Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf,
         (X).IsSheaf⟩).obj (M)).obj (N))) := by
   have hMc : Stacks.SheafOfModules.IsCoherent M := (isCoherent_iff M).1 hM
   obtain ⟨I, W, hW, θ⟩ := hN.exists_trivializing_cover
@@ -489,12 +489,12 @@ open Stacks.SheafOfModules.TensorOver (isCoherent_iff isCoherentOn_tensorSheaf_o
 /-- On a ringed space, the tensor product of a sheaf of modules of finite presentation with a
 coherent sheaf of modules is coherent. -/
 @[stacks 01CE "tensor_finite_presentation_coherent", instance]
-theorem tensorSheaf_isCoherent_of_isFinitePresentation
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent_of_isFinitePresentation
     (X : AlgebraicGeometry.RingedSpace.{u, u})
     (F G : _root_.SheafOfModules.{u}
-      (structureSheafRing X))
-    [F.IsFinitePresentation] [_root_.SheafOfModules.IsCoherent G] :
-    _root_.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf,
+      (Stacks.structureSheafRing X))
+    [F.IsFinitePresentation] [Stacks.Root.SheafOfModules.IsCoherent G] :
+    Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf,
         ((X)).IsSheaf⟩).obj (F)).obj (G))) := by
   classical
   have hG : Stacks.SheafOfModules.IsCoherent G := (isCoherent_iff G).1 ‹_›
@@ -515,31 +515,31 @@ theorem tensorSheaf_isCoherent_of_isFinitePresentation
       have := hq.isFinite_presentation (idx x)
       isCoherentOn_tensorSheaf_of_presentation (q.X (idx x)) G F (q.presentation (idx x))
   exact (isCoherent_iff _).2 ((Stacks.SheafOfModules.coherentModules
-    (structureSheafRing X)).prop_of_iso
+    (Stacks.structureSheafRing X)).prop_of_iso
       (Stacks.SheafOfModules.Invertible.tensorProductBraiding X.presheaf
-        (structureSheafRing X).property G F) hGF)
+        (Stacks.structureSheafRing X).property G F) hGF)
 
 /-- The tensor product of two coherent sheaves of modules is coherent. -/
 @[stacks 01CE "tensor_coherent",
   stacks 01Y2 "tensor product",
   instance,
   ega "0 5.3.5" "tensor product", ega "I 9.1.1" "coherent tensor"]
-theorem tensorSheaf_isCoherent (X : AlgebraicGeometry.RingedSpace.{u, u})
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent (X : AlgebraicGeometry.RingedSpace.{u, u})
     (F G : _root_.SheafOfModules.{u}
-      (structureSheafRing X))
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G] :
-    _root_.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf,
+      (Stacks.structureSheafRing X))
+    [Stacks.Root.SheafOfModules.IsCoherent F] [Stacks.Root.SheafOfModules.IsCoherent G] :
+    Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf,
         ((X)).IsSheaf⟩).obj (F)).obj (G))) :=
-  have := isFinitePresentation_of_isCoherent F
-  tensorSheaf_isCoherent_of_isFinitePresentation X F G
+  have := Stacks.isFinitePresentation_of_isCoherent F
+  Stacks.AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent_of_isFinitePresentation X F G
 
 /-- On a scheme, the tensor product of a coherent sheaf of modules with an invertible one is
 coherent. -/
-theorem isCoherent_tensorSheaf_of_isInvertible (X : Scheme.{u}) (M N : X.Modules)
-    [_root_.SheafOfModules.IsCoherent M] [IsInvertible X.presheaf X.ringCatSheaf.property N] :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible (X : Scheme.{u}) (M N : X.Modules)
+    [Stacks.Root.SheafOfModules.IsCoherent M] [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] :
+    (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
         (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj (M)).obj
-        (N))).IsCoherent := by
+        (N)))) := by
   have hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ N).2 ‹_›
   have : Stacks.SheafOfModules.Invertible.IsLocallyTrivial N :=
@@ -554,12 +554,12 @@ namespace AlgebraicGeometry
 open CategoryTheory
 
 /-- Every twist of a coherent sheaf of modules by invertible sheaves of modules is coherent. -/
-theorem twistedSheaf_isCoherent {X : Scheme.{u}} {r : ℕ} (F : X.Modules) (L : Fin r → X.Modules)
-    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
-    [_root_.SheafOfModules.IsCoherent F] (n : Fin r → ℤ) :
-    (twistedSheaf F L n).IsCoherent :=
-  twistedSheaf_isCoherent_of_tensorSheaf_isCoherent F L n fun M N _ _ =>
-    SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X M N
+theorem _root_.Stacks.AlgebraicGeometry.twistedSheaf_isCoherent {X : Scheme.{u}} {r : ℕ} (F : X.Modules) (L : Fin r → X.Modules)
+    [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
+    [Stacks.Root.SheafOfModules.IsCoherent F] (n : Fin r → ℤ) :
+    (Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.twistedSheaf F L n)) :=
+  Stacks.AlgebraicGeometry.twistedSheaf_isCoherent_of_tensorSheaf_isCoherent F L n fun M N _ _ =>
+    Stacks.AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X M N
 
 end AlgebraicGeometry
 

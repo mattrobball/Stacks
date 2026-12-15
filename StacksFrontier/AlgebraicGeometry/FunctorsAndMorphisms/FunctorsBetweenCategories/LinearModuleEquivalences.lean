@@ -25,9 +25,11 @@ with an invertible module.
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped ModuleCat.Algebra ChangeOfRings
 
 universe u v
@@ -120,3 +122,4 @@ public theorem exists_algEquiv_invertible_iso_extensionTensorFunctor
   exact ⟨AlgEquiv.ofCommutes e he, L, hL, ⟨η⟩⟩
 
 end ModuleCat
+end Stacks

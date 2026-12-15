@@ -84,13 +84,13 @@ universe u m
 
 /-- Flatness of morphisms of schemes, named as a `MorphismProperty` so that the stability
 instances of its precoverage can be located by instance search. -/
-private abbrev flatPropertyOfAffineSite :
+private abbrev _root_.Stacks.flatPropertyOfAffineSite :
     MorphismProperty AlgebraicGeometry.Scheme.{u} :=
   @AlgebraicGeometry.Flat
 
 namespace Stacks.PresheafOfModules
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry Stacks.AlgebraicGeometry
 
 variable {C : Type (u + 1)} [Category.{u} C] [HasPullbacks C]
     (L : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan L] [∀ X, IsAffine (L.obj X)]
@@ -148,7 +148,7 @@ theorem isIso_restrictionBaseChange_over_of_hasGlobalPresentation (P : Precovera
     (M : SheafOfModules.{max m (u + 1)}
       (⟨(L.op ⋙ Scheme.Γ) ⋙ forget₂ CommRingCat RingCat, hRing⟩ :
         Sheaf P.toGrothendieck RingCat.{u}))
-    (U : C) (hM : (M.over U).HasGlobalPresentation) {X Y : (Over U)ᵒᵖ} (f : X ⟶ Y) :
+    (U : C) (hM : (SheafOfModules.HasGlobalPresentation (M.over U))) {X Y : (Over U)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (restrictionBaseChange.{u + 1, u, u, max m (u + 1)}
       (R := (Over.forget U).op ⋙ L.op ⋙ Scheme.Γ) (M.over U).val f) :=
   isIso_restrictionBaseChange_of_hasGlobalPresentation.{u + 1, u, u, m}
@@ -209,7 +209,7 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_flat (P : Precovera
     (M : SheafOfModules.{max m (u + 1)}
       (⟨(L.op ⋙ Scheme.Γ) ⋙ forget₂ CommRingCat RingCat, hRing⟩ :
         Sheaf P.toGrothendieck RingCat.{u}))
-    (hM : M.IsQuasicoherentOnSite) {U V : C} (f : U ⟶ V)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {U V : C} (f : U ⟶ V)
     (hflat : ((L.op ⋙ Scheme.Γ).map f.op).hom.Flat) :
     IsIso (restrictionBaseChange.{u + 1, u, u, max m (u + 1)} M.val f.op) := by
   classical
@@ -237,7 +237,7 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite (P : Precoverage C)
     (M : SheafOfModules.{max m (u + 1)}
       (⟨(L.op ⋙ Scheme.Γ) ⋙ forget₂ CommRingCat RingCat, hRing⟩ :
         Sheaf P.toGrothendieck RingCat.{u}))
-    (hM : M.IsQuasicoherentOnSite) {U V : C} (f : U ⟶ V) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {U V : C} (f : U ⟶ V) :
     IsIso (restrictionBaseChange.{u + 1, u, u, max m (u + 1)} M.val f.op) := by
   classical
   -- a finite flat covering of `V` on whose slices `M` has a global presentation
@@ -245,7 +245,7 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite (P : Precoverage C)
   obtain ⟨E, hfin, hEflat, hES⟩ := Stacks.Sites.exists_finite_flat_refinement L P hP
     (Sieve.ofArrows W g) hcover
   have _ := hfin
-  have hEpres : ∀ i, ((M.over (E.X i)).HasGlobalPresentation) := by
+  have hEpres : ∀ i, ((SheafOfModules.HasGlobalPresentation (M.over (E.X i)))) := by
     intro i
     obtain ⟨Z, a, b, ⟨j⟩, hab⟩ :=
       hES _ (Sieve.le_generate E.presieve₀ _ _ (Presieve.ofArrows.mk i))
@@ -299,23 +299,23 @@ open Stacks.PresheafOfModules
 `(Aff/S)_fppf` which is quasi-coherent on the ringed site `((Aff/S)_fppf, 𝒪_Aff)` has all its
 base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` isomorphisms. -/
 @[stacks 0GZV "(6) ⇒ (1), from the quasi-coherence conjunct of (6)"]
-theorem bigAffineFppf_isIso_canonicalMap_of_isQuasicoherentOnSite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineFppf_isIso_canonicalMap_of_isQuasicoherentOnSite
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineFppfRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) {U V : BigAffineFppf B S hS} (f : U ⟶ V) :
-    IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineFppfRingedSite B S hS) M f) := by
-  have h2 := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {U V : Stacks.AlgebraicGeometry.BigAffineFppf B S hS} (f : U ⟶ V) :
+    IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS) M f) := by
+  have h2 := Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
   have h3 := isIso_restrictionBaseChange_of_isQuasicoherentOnSite.{u, u}
-    (BigAffineFppf.toScheme B S hS) (BigAffineFppf.precoverage B S hS)
-    (bigAffineFppf_covering_finite_flat B S hS) _ _ h2 f
+    (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS) (Stacks.AlgebraicGeometry.BigAffineFppf.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.bigAffineFppf_covering_finite_flat B S hS) _ _ h2 f
   have h4 := bijective_restrictionBaseChange_of_uliftForPresentation
-    (bigAffineFppfRingedSite B S hS).O.obj _ M f.op h3
+    (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS).O.obj _ M f.op h3
   exact (ConcreteCategory.isIso_iff_bijective _).mpr h4
 
 /-- A finite family whose image under `L` is a flat covering of schemes is a finite covering
 presieve with flat image. -/
-private theorem uncurry_finite_and_map_mem_flat {D : Type*} [Category D] (L : D ⥤ Scheme.{u})
+private theorem _root_.Stacks.AlgebraicGeometry.uncurry_finite_and_map_mem_flat {D : Type*} [Category D] (L : D ⥤ Scheme.{u})
     {U : D} (E : PreZeroHypercover.{u + 1} U) (hfin : Finite E.I₀)
     (hflat : (E.map L).presieve₀ ∈ Scheme.precoverage @Flat (L.obj U)) :
     E.presieve₀.uncurry.Finite ∧ E.presieve₀.map L ∈ Scheme.precoverage @Flat (L.obj U) :=
@@ -323,118 +323,118 @@ private theorem uncurry_finite_and_map_mem_flat {D : Type*} [Category D] (L : D 
 
 /-- A covering presieve of the big affine Zariski site is finite, and its image under
 `BigAffineZariski.toScheme` is a covering for the flat precoverage of schemes. -/
-theorem bigAffineZariski_covering_finite_flat (B : BigZariskiSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {U : BigAffineZariski B S hS} (P : Presieve U)
-    (hP : P ∈ BigAffineZariski.precoverage B S hS U) :
-    P.uncurry.Finite ∧ P.map (BigAffineZariski.toScheme B S hS) ∈
-      Scheme.precoverage @Flat ((BigAffineZariski.toScheme B S hS).obj U) := by
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineZariski_covering_finite_flat (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {U : Stacks.AlgebraicGeometry.BigAffineZariski B S hS} (P : Presieve U)
+    (hP : P ∈ Stacks.AlgebraicGeometry.BigAffineZariski.precoverage B S hS U) :
+    P.uncurry.Finite ∧ P.map (Stacks.AlgebraicGeometry.BigAffineZariski.toScheme B S hS) ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineZariski.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hP
-  obtain ⟨hfin, hflat⟩ := bigAffineZariski_covering_flat B S hS E hE
-  exact uncurry_finite_and_map_mem_flat _ E hfin hflat
+  obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineZariski_covering_flat B S hS E hE
+  exact Stacks.AlgebraicGeometry.uncurry_finite_and_map_mem_flat _ E hfin hflat
 
 /-- A covering presieve of the big affine étale site is finite, and its image under
 `BigAffineEtale.toScheme` is a covering for the flat precoverage of schemes. -/
-theorem bigAffineEtale_covering_finite_flat (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {U : BigAffineEtale B S hS} (P : Presieve U)
-    (hP : P ∈ BigAffineEtale.precoverage B S hS U) :
-    P.uncurry.Finite ∧ P.map (BigAffineEtale.toScheme B S hS) ∈
-      Scheme.precoverage @Flat ((BigAffineEtale.toScheme B S hS).obj U) := by
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineEtale_covering_finite_flat (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {U : Stacks.AlgebraicGeometry.BigAffineEtale B S hS} (P : Presieve U)
+    (hP : P ∈ Stacks.AlgebraicGeometry.BigAffineEtale.precoverage B S hS U) :
+    P.uncurry.Finite ∧ P.map (Stacks.AlgebraicGeometry.BigAffineEtale.toScheme B S hS) ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineEtale.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hP
-  obtain ⟨hfin, hflat⟩ := bigAffineEtale_covering_flat B S hS E hE
-  exact uncurry_finite_and_map_mem_flat _ E hfin hflat
+  obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineEtale_covering_flat B S hS E hE
+  exact Stacks.AlgebraicGeometry.uncurry_finite_and_map_mem_flat _ E hfin hflat
 
 /-- A covering presieve of the big affine smooth site is finite, and its image under
 `BigAffineSmooth.toScheme` is a covering for the flat precoverage of schemes. -/
-theorem bigAffineSmooth_covering_finite_flat (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) {U : BigAffineSmooth B S hS} (P : Presieve U)
-    (hP : P ∈ BigAffineSmooth.precoverage B S hS U) :
-    P.uncurry.Finite ∧ P.map (BigAffineSmooth.toScheme B S hS) ∈
-      Scheme.precoverage @Flat ((BigAffineSmooth.toScheme B S hS).obj U) := by
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineSmooth_covering_finite_flat (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff) {U : Stacks.AlgebraicGeometry.BigAffineSmooth B S hS} (P : Presieve U)
+    (hP : P ∈ Stacks.AlgebraicGeometry.BigAffineSmooth.precoverage B S hS U) :
+    P.uncurry.Finite ∧ P.map (Stacks.AlgebraicGeometry.BigAffineSmooth.toScheme B S hS) ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineSmooth.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hP
-  obtain ⟨hfin, hflat⟩ := bigAffineSmooth_covering_flat B S hS E hE
-  exact uncurry_finite_and_map_mem_flat _ E hfin hflat
+  obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineSmooth_covering_flat B S hS E hE
+  exact Stacks.AlgebraicGeometry.uncurry_finite_and_map_mem_flat _ E hfin hflat
 
 /-- A covering presieve of the big affine syntomic site is finite, and its image under
 `BigAffineSyntomic.toScheme` is a covering for the flat precoverage of schemes. -/
-theorem bigAffineSyntomic_covering_finite_flat (B : BigSyntomicSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {U : BigAffineSyntomic B S hS} (P : Presieve U)
-    (hP : P ∈ BigAffineSyntomic.precoverage B S hS U) :
-    P.uncurry.Finite ∧ P.map (BigAffineSyntomic.toScheme B S hS) ∈
-      Scheme.precoverage @Flat ((BigAffineSyntomic.toScheme B S hS).obj U) := by
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineSyntomic_covering_finite_flat (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {U : Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS} (P : Presieve U)
+    (hP : P ∈ Stacks.AlgebraicGeometry.BigAffineSyntomic.precoverage B S hS U) :
+    P.uncurry.Finite ∧ P.map (Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS) ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hP
-  obtain ⟨hfin, hflat⟩ := bigAffineSyntomic_covering_flat B S hS E hE
-  exact uncurry_finite_and_map_mem_flat _ E hfin hflat
+  obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineSyntomic_covering_flat B S hS E hE
+  exact Stacks.AlgebraicGeometry.uncurry_finite_and_map_mem_flat _ E hfin hflat
 
 /-- **Stacks 0GZV, condition (2) implies condition (1).** A sheaf of `𝒪_Aff`-modules on
 `(Aff/S)_Zar` which is quasi-coherent on the ringed site `((Aff/S)_Zar, 𝒪_Aff)` has all its
 base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` isomorphisms. -/
 @[stacks 0GZV "(2) ⇒ (1), from the quasi-coherence conjunct of (2)"]
-theorem bigAffineZariski_isIso_canonicalMap_of_isQuasicoherentOnSite
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineZariski_isIso_canonicalMap_of_isQuasicoherentOnSite
+    (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineZariskiRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) {U V : BigAffineZariski B S hS} (f : U ⟶ V) :
-    IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineZariskiRingedSite B S hS) M f) := by
-  have h2 := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {U V : Stacks.AlgebraicGeometry.BigAffineZariski B S hS} (f : U ⟶ V) :
+    IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS) M f) := by
+  have h2 := Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
   have h3 := isIso_restrictionBaseChange_of_isQuasicoherentOnSite.{u, u}
-    (BigAffineZariski.toScheme B S hS) (BigAffineZariski.precoverage B S hS)
-    (bigAffineZariski_covering_finite_flat B S hS) _ _ h2 f
+    (Stacks.AlgebraicGeometry.BigAffineZariski.toScheme B S hS) (Stacks.AlgebraicGeometry.BigAffineZariski.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.bigAffineZariski_covering_finite_flat B S hS) _ _ h2 f
   have h4 := bijective_restrictionBaseChange_of_uliftForPresentation
-    (bigAffineZariskiRingedSite B S hS).O.obj _ M f.op h3
+    (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS).O.obj _ M f.op h3
   exact (ConcreteCategory.isIso_iff_bijective _).mpr h4
 
 /-- **Stacks 0GZV, condition (3) implies condition (1).** A sheaf of `𝒪_Aff`-modules on
 `(Aff/S)_étale` which is quasi-coherent on the ringed site `((Aff/S)_étale, 𝒪_Aff)` has all its
 base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` isomorphisms. -/
 @[stacks 0GZV "(3) ⇒ (1), from the quasi-coherence conjunct of (3)"]
-theorem bigAffineEtale_isIso_canonicalMap_of_isQuasicoherentOnSite
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineEtale_isIso_canonicalMap_of_isQuasicoherentOnSite
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineEtaleRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) {U V : BigAffineEtale B S hS} (f : U ⟶ V) :
-    IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineEtaleRingedSite B S hS) M f) := by
-  have h2 := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {U V : Stacks.AlgebraicGeometry.BigAffineEtale B S hS} (f : U ⟶ V) :
+    IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS) M f) := by
+  have h2 := Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
   have h3 := isIso_restrictionBaseChange_of_isQuasicoherentOnSite.{u, u}
-    (BigAffineEtale.toScheme B S hS) (BigAffineEtale.precoverage B S hS)
-    (bigAffineEtale_covering_finite_flat B S hS) _ _ h2 f
+    (Stacks.AlgebraicGeometry.BigAffineEtale.toScheme B S hS) (Stacks.AlgebraicGeometry.BigAffineEtale.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.bigAffineEtale_covering_finite_flat B S hS) _ _ h2 f
   have h4 := bijective_restrictionBaseChange_of_uliftForPresentation
-    (bigAffineEtaleRingedSite B S hS).O.obj _ M f.op h3
+    (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS).O.obj _ M f.op h3
   exact (ConcreteCategory.isIso_iff_bijective _).mpr h4
 
 /-- **Stacks 0GZV, condition (4) implies condition (1).** A sheaf of `𝒪_Aff`-modules on
 `(Aff/S)_smooth` which is quasi-coherent on the ringed site `((Aff/S)_smooth, 𝒪_Aff)` has all its
 base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` isomorphisms. -/
 @[stacks 0GZV "(4) ⇒ (1), from the quasi-coherence conjunct of (4)"]
-theorem bigAffineSmooth_isIso_canonicalMap_of_isQuasicoherentOnSite
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineSmooth_isIso_canonicalMap_of_isQuasicoherentOnSite
+    (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSmoothRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) {U V : BigAffineSmooth B S hS} (f : U ⟶ V) :
-    IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineSmoothRingedSite B S hS) M f) := by
-  have h2 := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {U V : Stacks.AlgebraicGeometry.BigAffineSmooth B S hS} (f : U ⟶ V) :
+    IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS) M f) := by
+  have h2 := Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
   have h3 := isIso_restrictionBaseChange_of_isQuasicoherentOnSite.{u, u}
-    (BigAffineSmooth.toScheme B S hS) (BigAffineSmooth.precoverage B S hS)
-    (bigAffineSmooth_covering_finite_flat B S hS) _ _ h2 f
+    (Stacks.AlgebraicGeometry.BigAffineSmooth.toScheme B S hS) (Stacks.AlgebraicGeometry.BigAffineSmooth.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.bigAffineSmooth_covering_finite_flat B S hS) _ _ h2 f
   have h4 := bijective_restrictionBaseChange_of_uliftForPresentation
-    (bigAffineSmoothRingedSite B S hS).O.obj _ M f.op h3
+    (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS).O.obj _ M f.op h3
   exact (ConcreteCategory.isIso_iff_bijective _).mpr h4
 
 /-- **Stacks 0GZV, condition (5) implies condition (1).** A sheaf of `𝒪_Aff`-modules on
 `(Aff/S)_syntomic` which is quasi-coherent on the ringed site `((Aff/S)_syntomic, 𝒪_Aff)` has all
 its base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` isomorphisms. -/
 @[stacks 0GZV "(5) ⇒ (1), from the quasi-coherence conjunct of (5)"]
-theorem bigAffineSyntomic_isIso_canonicalMap_of_isQuasicoherentOnSite
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineSyntomic_isIso_canonicalMap_of_isQuasicoherentOnSite
+    (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSyntomicRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) {U V : BigAffineSyntomic B S hS} (f : U ⟶ V) :
-    IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineSyntomicRingedSite B S hS) M f) := by
-  have h2 := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {U V : Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS} (f : U ⟶ V) :
+    IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS) M f) := by
+  have h2 := Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hM
   have h3 := isIso_restrictionBaseChange_of_isQuasicoherentOnSite.{u, u}
-    (BigAffineSyntomic.toScheme B S hS) (BigAffineSyntomic.precoverage B S hS)
-    (bigAffineSyntomic_covering_finite_flat B S hS) _ _ h2 f
+    (Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS) (Stacks.AlgebraicGeometry.BigAffineSyntomic.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.bigAffineSyntomic_covering_finite_flat B S hS) _ _ h2 f
   have h4 := bijective_restrictionBaseChange_of_uliftForPresentation
-    (bigAffineSyntomicRingedSite B S hS).O.obj _ M f.op h3
+    (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS).O.obj _ M f.op h3
   exact (ConcreteCategory.isIso_iff_bijective _).mpr h4
 
 /-- **Stacks 0GZV, (1) ⇔ (6), for a sheaf of modules.** A sheaf of `𝒪_Aff`-modules on
@@ -444,15 +444,15 @@ its base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphi
 The sheaf conjunct of condition (6) is carried by the type of `M`; for a presheaf of modules it
 is `AlgebraicGeometry.bigAffineFppf_isSheaf_of_cartesian`. -/
 @[stacks 0GZV "(1) ⇔ (6), for a sheaf of modules"]
-theorem bigAffineFppf_isQuasicoherentOnSite_iff_canonicalMap_isIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineFppf_isQuasicoherentOnSite_iff_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineFppfRingedSite B S hS).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ∀ ⦃U V : BigAffineFppf B S hS⦄ (f : U ⟶ V),
-        IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineFppfRingedSite B S hS) M f) :=
-  ⟨fun hM _ _ f => bigAffineFppf_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
-    fun h => bigAffineFppf_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS).O)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineFppf B S hS⦄ (f : U ⟶ V),
+        IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS) M f) :=
+  ⟨fun hM _ _ f => Stacks.AlgebraicGeometry.bigAffineFppf_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
+    fun h => Stacks.AlgebraicGeometry.bigAffineFppf_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
 
 /-- **Stacks 0GZV, (1) ⇔ (2), for a sheaf of modules.** A sheaf of `𝒪_Aff`-modules on
 `(Aff/S)_Zar` is quasi-coherent on the ringed site `((Aff/S)_Zar, 𝒪_Aff)` exactly when all of
@@ -461,15 +461,15 @@ its base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphi
 The sheaf conjunct of condition (2) is carried by the type of `M`; for a presheaf of modules it
 is `AlgebraicGeometry.bigAffineZariski_isSheaf_of_cartesian`. -/
 @[stacks 0GZV "(1) ⇔ (2), for a sheaf of modules"]
-theorem bigAffineZariski_isQuasicoherentOnSite_iff_canonicalMap_isIso
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineZariski_isQuasicoherentOnSite_iff_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineZariskiRingedSite B S hS).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ∀ ⦃U V : BigAffineZariski B S hS⦄ (f : U ⟶ V),
-        IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineZariskiRingedSite B S hS) M f) :=
-  ⟨fun hM _ _ f => bigAffineZariski_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
-    fun h => bigAffineZariski_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS).O)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineZariski B S hS⦄ (f : U ⟶ V),
+        IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS) M f) :=
+  ⟨fun hM _ _ f => Stacks.AlgebraicGeometry.bigAffineZariski_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
+    fun h => Stacks.AlgebraicGeometry.bigAffineZariski_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
 
 /-- **Stacks 0GZV, (1) ⇔ (3), for a sheaf of modules.** A sheaf of `𝒪_Aff`-modules on
 `(Aff/S)_étale` is quasi-coherent on the ringed site `((Aff/S)_étale, 𝒪_Aff)` exactly when all of
@@ -478,15 +478,15 @@ its base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphi
 The sheaf conjunct of condition (3) is carried by the type of `M`; for a presheaf of modules it
 is `AlgebraicGeometry.bigAffineEtale_isSheaf_of_cartesian`. -/
 @[stacks 0GZV "(1) ⇔ (3), for a sheaf of modules"]
-theorem bigAffineEtale_isQuasicoherentOnSite_iff_canonicalMap_isIso
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineEtale_isQuasicoherentOnSite_iff_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineEtaleRingedSite B S hS).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ∀ ⦃U V : BigAffineEtale B S hS⦄ (f : U ⟶ V),
-        IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineEtaleRingedSite B S hS) M f) :=
-  ⟨fun hM _ _ f => bigAffineEtale_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
-    fun h => bigAffineEtale_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS).O)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineEtale B S hS⦄ (f : U ⟶ V),
+        IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS) M f) :=
+  ⟨fun hM _ _ f => Stacks.AlgebraicGeometry.bigAffineEtale_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
+    fun h => Stacks.AlgebraicGeometry.bigAffineEtale_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
 
 /-- **Stacks 0GZV, (1) ⇔ (4), for a sheaf of modules.** A sheaf of `𝒪_Aff`-modules on
 `(Aff/S)_smooth` is quasi-coherent on the ringed site `((Aff/S)_smooth, 𝒪_Aff)` exactly when all of
@@ -495,15 +495,15 @@ its base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are isomorphi
 The sheaf conjunct of condition (4) is carried by the type of `M`; for a presheaf of modules it
 is `AlgebraicGeometry.bigAffineSmooth_isSheaf_of_cartesian`. -/
 @[stacks 0GZV "(1) ⇔ (4), for a sheaf of modules"]
-theorem bigAffineSmooth_isQuasicoherentOnSite_iff_canonicalMap_isIso
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineSmooth_isQuasicoherentOnSite_iff_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSmoothRingedSite B S hS).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ∀ ⦃U V : BigAffineSmooth B S hS⦄ (f : U ⟶ V),
-        IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineSmoothRingedSite B S hS) M f) :=
-  ⟨fun hM _ _ f => bigAffineSmooth_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
-    fun h => bigAffineSmooth_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS).O)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineSmooth B S hS⦄ (f : U ⟶ V),
+        IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS) M f) :=
+  ⟨fun hM _ _ f => Stacks.AlgebraicGeometry.bigAffineSmooth_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
+    fun h => Stacks.AlgebraicGeometry.bigAffineSmooth_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
 
 /-- **Stacks 0GZV, (1) ⇔ (5), for a sheaf of modules.** A sheaf of `𝒪_Aff`-modules on
 `(Aff/S)_syntomic` is quasi-coherent on the ringed site `((Aff/S)_syntomic, 𝒪_Aff)` exactly when
@@ -512,15 +512,15 @@ all of its base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are is
 The sheaf conjunct of condition (5) is carried by the type of `M`; for a presheaf of modules it
 is `AlgebraicGeometry.bigAffineSyntomic_isSheaf_of_cartesian`. -/
 @[stacks 0GZV "(1) ⇔ (5), for a sheaf of modules"]
-theorem bigAffineSyntomic_isQuasicoherentOnSite_iff_canonicalMap_isIso
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem _root_.Stacks.AlgebraicGeometry.bigAffineSyntomic_isQuasicoherentOnSite_iff_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSyntomicRingedSite B S hS).O)) :
-    M.IsQuasicoherentOnSite ↔
-      ∀ ⦃U V : BigAffineSyntomic B S hS⦄ (f : U ⟶ V),
-        IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineSyntomicRingedSite B S hS) M f) :=
-  ⟨fun hM _ _ f => bigAffineSyntomic_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
-    fun h => bigAffineSyntomic_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS).O)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔
+      ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS⦄ (f : U ⟶ V),
+        IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS) M f) :=
+  ⟨fun hM _ _ f => Stacks.AlgebraicGeometry.bigAffineSyntomic_isIso_canonicalMap_of_isQuasicoherentOnSite B S hS M hM f,
+    fun h => Stacks.AlgebraicGeometry.bigAffineSyntomic_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS M h⟩
 
 end AlgebraicGeometry
 

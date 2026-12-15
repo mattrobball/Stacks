@@ -250,8 +250,8 @@ an affine base `W`, for `n = m + 1 ≥ 1` and for `d ≤ -n - 1`. -/
 def globalSectionsRightDerivedPlusIso (m : ℕ) (W : Scheme.{u}) [IsAffine W] {d : ℤ}
     (hd : d ≤ -((m + 1 : ℕ) : ℤ) - 1) :
     (moduleGlobalSections W).obj
-        (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) W ↘ W)).rightDerivedPlus
-          ((m + 1 : ℕ) : ℤ)).obj (twistOver (m + 1) W d)) ≅
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) W ↘ W))
+          ((m + 1 : ℕ) : ℤ))).obj (twistOver (m + 1) W d)) ≅
       ModuleCat.of ↥(Γ(W, ⊤))
         (MonomialIndex.{u} (m + 1) (-((m + 1 : ℕ) : ℤ) - 1 - d) →₀ ↥(Γ(W, ⊤))) :=
   (moduleGlobalSections W).mapIso ((Stacks.DerivedIndexing.rightDerivedIso
@@ -273,8 +273,8 @@ This is the degree-`n` row of [Stacks, Tag 01XW] over an affine base: the sheaf 
 polynomial algebra is free of finite rank on the monomials of total degree `e`, so its dual is
 free on the same index set. For `-n - 1 < d` the index set is empty and both sides vanish. -/
 def rightDerivedPlusPushforwardTwistOverTopIso (m : ℕ) (W : Scheme.{u}) [IsAffine W] (d : ℤ) :
-    (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) W ↘ W)).rightDerivedPlus
-        ((m + 1 : ℕ) : ℤ)).obj (twistOver (m + 1) W d)) ≅
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) W ↘ W))
+        ((m + 1 : ℕ) : ℤ))).obj (twistOver (m + 1) W d)) ≅
       SheafOfModules.free (R := W.ringCatSheaf)
         (MonomialIndex.{u} (m + 1) (-((m + 1 : ℕ) : ℤ) - 1 - d)) := by
   by_cases hd : d ≤ -((m + 1 : ℕ) : ℤ) - 1

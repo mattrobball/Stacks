@@ -39,15 +39,17 @@ represented by an object of the site.
 * [Stacks Project, Tag 03WM](https://stacks.math.columbia.edu/tag/03WM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The factorization inside the site -/
 
@@ -55,7 +57,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 and quasi-separated source and quasi-separated target, factors as a closed immersion followed by
 a morphism of finite presentation whose intermediate object is again an object of the site. -/
 theorem exists_finitePresentation_isClosedImmersion_site {W Z : BigFppfOver B S hS} (k : W ⟶ Z)
-    (hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k))
+    (hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k))
     (hWqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj W))
     (hWqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj W))
     (hZqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj Z)) :
@@ -69,10 +71,10 @@ theorem exists_finitePresentation_isClosedImmersion_site {W Z : BigFppfOver B S 
   have := hZqs
   obtain ⟨T, p, i, hp, hi, hcomp⟩ :=
     exists_finitePresentation_closedImmersion ((BigFppfOver.toScheme B S hS).map k)
-  have hpfp : LocallyOfFinitePresentation p := FinitePresentation.locallyOfFinitePresentation hp
-  have hpft : LocallyOfFiniteType p := inferInstance
-  have hpqc : QuasiCompact p := FinitePresentation.quasiCompact hp
-  have hsize : T.size < B.cutoff :=
+  have hpfp : AlgebraicGeometry.LocallyOfFinitePresentation p := FinitePresentation.locallyOfFinitePresentation hp
+  have hpft : AlgebraicGeometry.LocallyOfFiniteType p := inferInstance
+  have hpqc : AlgebraicGeometry.QuasiCompact p := FinitePresentation.quasiCompact hp
+  have hsize : (AlgebraicGeometry.Scheme.size T) < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p Z.left.property
   let L : B.Schemes := B.obj hsize
   let str : B.inclusion.obj L ⟶ B.inclusion.obj (B.obj hS) := p ≫ B.inclusion.map Z.hom
@@ -123,7 +125,7 @@ theorem exists_iso_yoneda_of_isQuasiAffineHom {Z : BigFppfOver B S hS}
     (hX : IsAlgebraicSpace B S hS X) (hqa : IsQuasiAffineHom B S hS f) :
     ∃ (W : BigFppfOver B S hS) (k : W ⟶ Z) (e : yoneda.obj W ≅ X),
       e.hom ≫ f = yoneda.map k ∧
-        _root_.AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map k) := by
+        AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map k) := by
   have hpre := presheaf_isQuasiAffineHom_of_isQuasiAffineHom_of_isAlgebraicSpace B S hS hX
     (isAlgebraicSpace_yoneda B S hS Z) hqa
   have hpb := hpre.rep.isPullback (𝟙 (yoneda.obj Z))
@@ -150,20 +152,20 @@ theorem exists_isFinitePresentation_isClosedImmersion_of_isQuasiAffineHom
   have := hZqs
   obtain ⟨W, k, e, hek, hkqa⟩ := exists_iso_yoneda_of_isQuasiAffineHom B S hS f hX hqa
   have := hkqa
-  have hkqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map k) := inferInstance
-  have hkqs : QuasiSeparated ((BigFppfOver.toScheme B S hS).map k) := inferInstance
+  have hkqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map k) := inferInstance
+  have hkqs : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map k) := inferInstance
   have _hri : MorphismProperty.RespectsIso (@IsLocallyOfFiniteType B S hS) :=
     holdsOnEveryEtaleChart_respectsIso_presheaf B S hS
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   have hftk : IsLocallyOfFiniteType B S hS (yoneda.map k) :=
     hek ▸ MorphismProperty.RespectsIso.precomp _ e.hom f hft
-  have hftks : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k) :=
+  have hftks : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget k).1 hftk
   have hWqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj W) :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map k)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map k)
   have hWqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj W) :=
-    quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map k)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map k)
   obtain ⟨Z', p, i, hp, hi, hcomp⟩ :=
     exists_finitePresentation_isClosedImmersion_site B S hS k hftks hWqc hWqs hZqs
   refine ⟨yoneda.obj Z', yoneda.map p, e.inv ≫ yoneda.map i,
@@ -176,3 +178,4 @@ theorem exists_isFinitePresentation_isClosedImmersion_of_isQuasiAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

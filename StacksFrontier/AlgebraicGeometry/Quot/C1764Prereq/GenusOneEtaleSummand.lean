@@ -44,6 +44,7 @@ This is the first step of the genus one case of the proof of [Stacks, Tag 0E6Y].
 * [Stacks Project, Tag 0E6Y](https://stacks.math.columbia.edu/tag/0E6Y)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -54,7 +55,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -63,6 +64,7 @@ attribute [-instance] AlgebraicGeometry.RingedSpace.hasDerivedCategoryOXMod
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -73,7 +75,7 @@ namespace C1764Prereq
 section Generic
 
 
-variable {S : Scheme.{u}} {hS : B.Contains S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The summand in degree one of `Lg^*E ≅ 𝒪 ⊕ 𝒪^{⊕ m}[-1]` is nonzero when `H¹(E)` has nonzero
 rank at the image point.** If `E` has no cohomology above degree one, `H¹(E)` is finite locally
@@ -85,9 +87,9 @@ theorem ne_zero_of_iso_biprod_single_free {Y Z : AlgebraicSpaces B S hS}
     (hR : SheafOfModules.IsFiniteLocallyFreeOnSite
       ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} (Space.ringedToposStructureRingSheaf B S hS Y)) 1).obj E))
-    (hRq : ((DerivedCategory.homologyFunctor
+    (hRq : (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} (Space.ringedToposStructureRingSheaf B S hS Y)) 1).obj
-          E).IsQuasicoherentOnSite)
+          E)))
     {r : ℕ} (hr : r ≠ 0) (g : Z ⟶ Y) (z : Space.points B S hS Z.obj)
     (hz : Space.pointsMap B S hS Z.obj g.hom z ∈
       Space.rankLocus ((DerivedCategory.homologyFunctor
@@ -141,10 +143,10 @@ theorem exists_isAffineOpen_openChart_point {F : AlgebraicSpaces B S hS}
     ∃ (O : ((BigFppfOver.toScheme B S hS).obj ((Space.SmallEtale.toOver B S hS F.obj).obj U)).Opens)
       (w' : Space.points B S hS (yoneda.obj ((Space.SmallEtale.toOver B S hS F.obj).obj
         (Space.openChart B S hS F.obj U O)))),
-      IsAffineOpen O ∧
+      AlgebraicGeometry.IsAffineOpen O ∧
         Space.pointsMap B S hS _
           (Space.chartMap B S hS F (Space.openChartInclusion B S hS F.obj U O)).hom w' = w := by
-  obtain ⟨O, hO, hwO, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨O, hO, hwO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := (⊤ : ((BigFppfOver.toScheme B S hS).obj
       ((Space.SmallEtale.toOver B S hS F.obj).obj U)).Opens))
     (Set.mem_univ (Space.pointsToScheme B S hS _ w))
@@ -219,7 +221,7 @@ theorem exists_isSplitEpi_biprod_single_free {Z : AlgebraicSpaces B S hS} (m : �
   let i : ULift.{u} (Fin m) := ⟨⟨0, hm⟩⟩
   let r : SheafOfModules.free (R := Space.ringedToposStructureRingSheaf B S hS Z)
       (ULift.{u} (Fin m)) ⟶ SheafOfModules.unit _ :=
-    Sigma.desc fun j => if j = i then 𝟙 _ else 0
+    Limits.Sigma.desc fun j => if j = i then 𝟙 _ else 0
   have hr : SheafOfModules.ιFree i ≫ r = 𝟙 _ := (Sigma.ι_comp_desc _ _).trans (ite_eq_left rfl)
   have : IsSplitEpi r := IsSplitEpi.mk' ⟨_, hr⟩
   exact ⟨biprod.snd ≫ (DerivedCategory.singleFunctor _ 1).map r, inferInstance⟩
@@ -284,7 +286,7 @@ theorem exists_affine_etale_iso_biprod {X : CurveFamily B hZ}
     (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) :
     ∃ (T : BigFppfOver B integerBase hZ) (c : T ⟶ X.base)
       (t : (BigFppfOver.toScheme B integerBase hZ).obj T) (m : ℕ),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
       Space.IsEtale B integerBase hZ (schemeSpaceMap c).hom ∧
       (BigFppfOver.toScheme B integerBase hZ).map c t = s ∧
       Nonempty ((Space.smallEtaleDerivedModulePullback B integerBase hZ (schemeSpaceMap c)).obj
@@ -358,8 +360,8 @@ theorem exists_etale_isSplitEpi_of_genus_ne_zero {X : CurveFamily B hZ}
     (hg : genus (CurveFamily.fibreMap B hZ X s v) ≠ 0) :
     ∃ (T : BigFppfOver B integerBase hZ) (c : T ⟶ X.base)
       (t : (BigFppfOver.toScheme B integerBase hZ).obj T),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map c) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map c) ∧
       (BigFppfOver.toScheme B integerBase hZ).map c t = s ∧
       ∃ π : (Space.derivedModulePushforward B integerBase hZ (X.baseChange c).toBase).obj
           (structureSheafShifted (X.baseChange c).total).obj ⟶
@@ -409,3 +411,5 @@ theorem exists_etale_isSplitEpi_of_genus_ne_zero {X : CurveFamily B hZ}
 end C1764Prereq
 
 end AlgebraicGeometry
+end
+end Stacks

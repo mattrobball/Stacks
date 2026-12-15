@@ -58,13 +58,15 @@ will not unfold, so a rewrite under `•` does not fire there.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The powers of an ideal subsheaf, as a decreasing family of ideal subsheaves.
 The `n`-th power is the smallest subsheaf containing the sectionwise ideal powers. -/
@@ -176,3 +178,4 @@ lemma mem_idealPowerAnnihilator
   Iff.rfl
 
 end AlgebraicGeometry
+end Stacks

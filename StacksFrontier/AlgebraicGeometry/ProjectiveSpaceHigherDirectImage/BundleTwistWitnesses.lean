@@ -73,9 +73,9 @@ public theorem isFiniteLocallyFreeOfRank_freeModule (S : Scheme.{u}) (r : ℕ) :
 [Stacks, Tag 01NR], `Stacks.AlgebraicGeometry.GluedTwistAlgebra.twistDataOfGradedAlgebra`. -/
 public theorem isZero_rightDerivedPlus_pushforward_twist_freeModule (S : Scheme.{u}) (n : ℕ)
     (d : ℤ) (q : ℤ) (hq : q < 0 ∨ (n : ℤ) < q) :
-    IsZero (((Scheme.Modules.pushforward
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
         (relativeProj (Stacks.SymGraded.freeSymGradedAlgebra
-          (X := S) (ULift.{u} (Fin (n + 1))))).toBase).rightDerivedPlus q).obj
+          (X := S) (ULift.{u} (Fin (n + 1))))).toBase) q)).obj
       ((Stacks.AlgebraicGeometry.GluedTwistAlgebra.twistDataOfGradedAlgebra
         (Stacks.SymGraded.freeSymGradedAlgebra
           (X := S) (ULift.{u} (Fin (n + 1))))).algebra.piece d)) :=

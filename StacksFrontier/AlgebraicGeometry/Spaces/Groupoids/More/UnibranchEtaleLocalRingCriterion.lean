@@ -46,17 +46,19 @@ two paragraphs of the source proof, which is the hard part of the tag.
 * [Stacks Project, Tag 06DK](https://stacks.math.columbia.edu/tag/06DK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
-  {k : Type u} [Field k] (hk : C.Contains (Spec (.of k)))
-  (structureMap : Spec (.of k) ⟶ S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
+  {k : Type u} [Field k] (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+  (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (hU : G.objects = Space.fieldSpace C hS hk structureMap)
 
@@ -75,7 +77,7 @@ No `@[stacks 06E4]` attribute is claimed: the hypothesis is the local computatio
 hard part of the tag. -/
 theorem isGeometricallyUnibranch_arrows_of_minimalPrimes
     (hres : ∀ (k' : Type u) (_ : Field k') (_ : IsAlgClosed k') (i : k →+* k')
-      (hk' : C.Contains (Spec (.of k'))),
+      (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))),
       Space.HasUniqueMinimalPrimeAtGeometricPoints C S hS
         (restrictionArrows G
           (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj
@@ -94,3 +96,4 @@ theorem isGeometricallyUnibranch_arrows_of_minimalPrimes
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

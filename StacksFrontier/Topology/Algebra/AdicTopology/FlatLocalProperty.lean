@@ -75,11 +75,12 @@ contained in it, by Tags 090T and 0319.
 * [Stacks Project, Tag 0ANI](https://stacks.math.columbia.edu/tag/0ANI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open TensorProduct CategoryTheory CategoryTheory.Limits
+open _root_.TensorProduct _root_.CategoryTheory CategoryTheory.Limits
 
 section Transport
 
@@ -330,3 +331,4 @@ public theorem flat_isStableUnderCompositionNoetherian :
 end TopologicalRing
 
 end
+end Stacks

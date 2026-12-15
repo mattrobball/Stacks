@@ -40,11 +40,12 @@ Gabber's germ-killing step at a valuation ring `V` of `K = Frac B` dominating `B
 * [Stacks Project, Tag 09YQ](https://stacks.math.columbia.edu/tag/09YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -125,3 +126,4 @@ theorem valuationGermDeath_of_centerLimitGermDeath (h : CenterLimitGermDeath.{u}
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

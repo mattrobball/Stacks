@@ -62,13 +62,15 @@ slice site, related to `det(F)|_U` by
 * [Stacks Project, Section 0FJ9](https://stacks.math.columbia.edu/tag/0FJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe w v u
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 /-! ### The exterior power of a retract of a finite free sheaf of modules -/
 
@@ -78,15 +80,15 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {G : SheafOfModules.{w} (toRingCat J Osharp)} (B : TensorExteriorSymmetricAlgebras J G)
+  {G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (B : TensorExteriorSymmetricAlgebras J G)
   {ι : Type w} [Finite ι]
   (B' : TensorExteriorSymmetricAlgebras J
-    (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι))
+    (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι))
 
 /-- The degree-`n` exterior power of a retract is a retract of the degree-`n` exterior power, by
 the images of the two morphisms under `⋀ⁿ`. -/
 def exteriorPowerRetract
-    (ρ : Retract G (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι)) (n : ℕ) :
+    (ρ : Retract G (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)) (n : ℕ) :
     Retract (B.exteriorPower n) (B'.exteriorPower n) where
   i := B.exteriorPowerMap B' ρ.i (n : ℤ)
   r := B'.exteriorPowerMap B ρ.r (n : ℤ)
@@ -97,9 +99,9 @@ def exteriorPowerRetract
 modules is a retract of a finite free sheaf of modules**, the free sheaf of modules on the
 `n`-element subsets of the index type. -/
 def exteriorPowerRetractFree [LinearOrder ι]
-    (ρ : Retract G (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι)) (n : ℕ) :
+    (ρ : Retract G (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)) (n : ℕ) :
     Retract (B.exteriorPower n)
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) (Set.powersetCard ι n)) :=
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) (Set.powersetCard ι n)) :=
   (exteriorPowerRetract B B' ρ n).trans
     (Retract.ofIso (Stacks.SheafOfModules.exteriorPowerFreeIso J n B'))
 
@@ -113,30 +115,30 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {G : SheafOfModules.{w} (toRingCat J Osharp)} (B : TensorExteriorSymmetricAlgebras J G)
+  {G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (B : TensorExteriorSymmetricAlgebras J G)
 
 /-- The rings of sections of the underlying sheaf of rings of a sheaf of commutative rings are
 commutative. -/
 instance isMulCommutative_toRingCat (V : Cᵒᵖ) :
-    IsMulCommutative ((toRingCat J Osharp).obj.obj V) :=
+    IsMulCommutative ((CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V) :=
   inferInstanceAs (IsMulCommutative (Osharp.obj.obj V))
 
-variable (f : ((toRingCat J Osharp).obj ⋙ CategoryTheory.forget RingCat).sections) (n : ℕ)
+variable (f : ((CategoryTheory.Sheaf.toRingCat J Osharp).obj ⋙ CategoryTheory.forget RingCat).sections) (n : ℕ)
 
 /-- **The degree-`n` exterior annihilator is a retract of a finite free sheaf of modules**, when
 multiplication by `f` maps the degree-`n` exterior power into the annihilator and is the identity
 on it, and the sheaf of modules is a retract of a finite free one. -/
 def retract_exteriorAnnihilator_free {ι : Type w} [Finite ι]
     (B' : TensorExteriorSymmetricAlgebras J
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι))
-    (ρ : Retract G (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι)) [LinearOrder ι]
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι))
+    (ρ : Retract G (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)) [LinearOrder ι]
     (hmem : ∀ (V : Cᵒᵖ) (x : (B.exteriorPower n).val.obj V),
       f.val V • x ∈ (B.exteriorAnnihilator n).obj V)
     (hself : ∀ (V : Cᵒᵖ) (y : (B.exteriorAnnihilator n).obj V),
       f.val V • (y : (B.exteriorPower n).val.obj V) = (y : (B.exteriorPower n).val.obj V)) :
     Retract (B.exteriorAnnihilator n).toSheafOfModules
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) (Set.powersetCard ι n)) :=
-  (Stacks.SheafOfModules.retractOfSmul (toRingCat J Osharp) (B.exteriorAnnihilator n) f hmem
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) (Set.powersetCard ι n)) :=
+  (Stacks.SheafOfModules.retractOfSmul (CategoryTheory.Sheaf.toRingCat J Osharp) (B.exteriorAnnihilator n) f hmem
     hself).trans (exteriorPowerRetractFree B B' ρ n)
 
 end Annihilator
@@ -149,7 +151,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {G : SheafOfModules.{w} (toRingCat J Osharp)} (B : TensorExteriorSymmetricAlgebras J G)
+  {G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (B : TensorExteriorSymmetricAlgebras J G)
 
 /-- **The determinant of a sheaf of modules which is a retract of a finite free sheaf of modules
 has a finite presentation**, given scalars `f n` such that multiplication by `f n` maps the
@@ -157,9 +159,9 @@ degree-`n` exterior power into the degree-`n` exterior annihilator and is the id
 finite set `s` outside which the exterior annihilators vanish. -/
 theorem exists_isFinite_presentation_determinant_of_idempotents {ι : Type w} [Finite ι]
     (B' : TensorExteriorSymmetricAlgebras J
-      (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι))
-    (ρ : Retract G (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι))
-    (f : ℕ → ((toRingCat J Osharp).obj ⋙ CategoryTheory.forget RingCat).sections) (s : Finset ℕ)
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι))
+    (ρ : Retract G (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι))
+    (f : ℕ → ((CategoryTheory.Sheaf.toRingCat J Osharp).obj ⋙ CategoryTheory.forget RingCat).sections) (s : Finset ℕ)
     (hz : ∀ n ∉ s, IsZero (B.exteriorAnnihilator n).toSheafOfModules)
     (hmem : ∀ (n : ℕ) (V : Cᵒᵖ) (x : (B.exteriorPower n).val.obj V),
       (f n).val V • x ∈ (B.exteriorAnnihilator n).obj V)
@@ -179,7 +181,7 @@ theorem exists_isFinite_presentation_determinant_of_idempotents {ι : Type w} [F
 `F|_U` on the slice site, `F|_U` as a retract of a finite free sheaf of modules, and scalars as in
 `exists_isFinite_presentation_determinant_of_idempotents` for `B`. -/
 theorem exists_isFinite_presentation_determinant_over
-    {F : SheafOfModules.{w} (toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
+    {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
     (U : C) [HasBinaryProducts C]
     [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -187,10 +189,10 @@ theorem exists_isFinite_presentation_determinant_over
     (B : TensorExteriorSymmetricAlgebras (Osharp := Osharp.over U) (J.over U) (F.over U))
     {ι : Type w} [Finite ι]
     (B' : TensorExteriorSymmetricAlgebras (Osharp := Osharp.over U) (J.over U)
-      (_root_.SheafOfModules.free (R := toRingCat (J.over U) (Osharp.over U)) ι))
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)) ι))
     (ρ : Retract (F.over U)
-      (_root_.SheafOfModules.free (R := toRingCat (J.over U) (Osharp.over U)) ι))
-    (f : ℕ → ((toRingCat (J.over U) (Osharp.over U)).obj ⋙
+      (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)) ι))
+    (f : ℕ → ((CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)).obj ⋙
       CategoryTheory.forget RingCat).sections) (s : Finset ℕ)
     (hz : ∀ n ∉ s, IsZero (B.exteriorAnnihilator n).toSheafOfModules)
     (hmem : ∀ (n : ℕ) (V : (Over U)ᵒᵖ) (x : (B.exteriorPower n).val.obj V),
@@ -221,17 +223,17 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **The determinant of a sheaf of modules is of finite presentation** if each member of a
 covering family carries the data of `exists_isFinite_presentation_determinant_over`. -/
 theorem isFinitePresentation_determinant_of_coversTop
-    {F : SheafOfModules.{w} (toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
+    {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
     {I : Type*} (X : I → C) (hX : J.CoversTop X)
     (h : ∀ i, ∃ (B : TensorExteriorSymmetricAlgebras (Osharp := Osharp.over (X i))
         (J.over (X i)) (F.over (X i))) (κ : Type w) (_ : Finite κ)
         (_ : TensorExteriorSymmetricAlgebras (Osharp := Osharp.over (X i)) (J.over (X i))
           (_root_.SheafOfModules.free
-            (R := toRingCat (J.over (X i)) (Osharp.over (X i))) κ))
+            (R := CategoryTheory.Sheaf.toRingCat (J.over (X i)) (Osharp.over (X i))) κ))
         (_ : Retract (F.over (X i))
           (_root_.SheafOfModules.free
-            (R := toRingCat (J.over (X i)) (Osharp.over (X i))) κ))
-        (f : ℕ → ((toRingCat (J.over (X i)) (Osharp.over (X i))).obj ⋙
+            (R := CategoryTheory.Sheaf.toRingCat (J.over (X i)) (Osharp.over (X i))) κ))
+        (f : ℕ → ((CategoryTheory.Sheaf.toRingCat (J.over (X i)) (Osharp.over (X i))).obj ⋙
           CategoryTheory.forget RingCat).sections)
         (s : Finset ℕ),
       (∀ n ∉ s, IsZero (B.exteriorAnnihilator n).toSheafOfModules) ∧
@@ -250,3 +252,4 @@ end CoversTop
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 end
+end Stacks

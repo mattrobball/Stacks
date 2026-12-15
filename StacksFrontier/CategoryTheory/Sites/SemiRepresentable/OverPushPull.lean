@@ -40,11 +40,13 @@ the functor between the sites.
 * [Stacks Project, Tag 0D86](https://stacks.math.columbia.edu/tag/0D86)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.SemiRepresentable
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 open CategoryTheory.OverShriek
 
 universe u
@@ -306,3 +308,4 @@ noncomputable def componentwiseLocalizationPushforwardPullbackNatIsoSheafHom
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

@@ -119,7 +119,7 @@ private lemma isZero_Tor'_one_obj_X₃_iff_mono {S : ShortComplex (ModuleCat.{u}
     (hS : S.ShortExact) (M : ModuleCat.{u} R)
     (h : IsZero (((Tor' (ModuleCat.{u} R) 1).obj M).obj S.X₂)) :
     IsZero (((Tor' (ModuleCat.{u} R) 1).obj M).obj S.X₃) ↔ Mono (M ◁ S.f) := by
-  obtain ⟨δ, hex⟩ := (hS.exists_Tor'_one_composableArrows_exact_and_epi M).1
+  obtain ⟨δ, hex⟩ := ((CategoryTheory.ShortComplex.ShortExact.exists_Tor'_one_composableArrows_exact_and_epi hS M)).1
   refine ⟨fun h₃ => (hex.exact' 2 3 4).mono_g (h₃.eq_of_src _ _), fun hm => ?_⟩
   exact (hex.exact' 1 2 3).isZero_X₂ (h.eq_of_src _ _)
     (zero_of_comp_mono (M ◁ S.f) (hex.toIsComplex.zero 2))
@@ -189,7 +189,7 @@ namespace Module.Flat
 all finitely generated ideals `I ⊆ R`. Here `Tor_i(M, -)` is `(Tor' (ModuleCat R) i).obj M`, the
 `i`-th left derived functor of `- ⊗ N` evaluated at `M`. -/
 @[stacks 00M5, ega "0 6.1.1"]
-public theorem tfae_isZero_Tor' {R : Type u} [CommRing R] (M : ModuleCat.{u} R) :
+public theorem _root_.Stacks.Module.Flat.tfae_isZero_Tor' {R : Type u} [CommRing R] (M : ModuleCat.{u} R) :
     List.TFAE
       [Module.Flat R M,
         ∀ i, 0 < i → IsZero ((Tor' (ModuleCat.{u} R) i).obj M),

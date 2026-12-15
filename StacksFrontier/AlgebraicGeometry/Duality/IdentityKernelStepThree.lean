@@ -57,7 +57,7 @@ invertibility above; and step 4 is
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -69,7 +69,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- **`R p_*(𝒦[0]) ≅ (p_*𝒦)[0]` for a module whose scheme-theoretic support is finite over the
 target.**  `p` need not be affine: it is affine on the closed subscheme cut out by the
 annihilator ideal of `𝒦`, from which `𝒦` is a direct image. -/
-theorem nonempty_derivedPushforwardSingleIso_of_isFinite_subschemeι
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_derivedPushforwardSingleIso_of_isFinite_subschemeι
     {W Y : Scheme.{u}} (p : W ⟶ Y) (𝒦 : W.Modules) [𝒦.IsQuasicoherent] [𝒦.IsFiniteType]
     [IsFinite ((Scheme.Modules.annihilatorIdeal 𝒦).subschemeι ≫ p)] :
     Nonempty ((derivedPushforward p.toLRSHom.toShHom).obj
@@ -107,8 +107,8 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smoot
 are noetherian. -/
 private theorem isNoetherian_spec_and_source {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [Smooth f] [IsProper f] :
-    IsNoetherian (Spec (CommRingCat.of k)) ∧ IsNoetherian X := by
-  have : IsNoetherian (Spec (CommRingCat.of k)) :=
+    AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of k)) ∧ AlgebraicGeometry.IsNoetherian X := by
+  have : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of k)) :=
     isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
   exact ⟨this, isNoetherian_of_locallyOfFiniteType f⟩
 
@@ -130,9 +130,9 @@ theorem nonempty_derivedPushforwardSnd_iso_unit
     (K : DerivedCategory (Limits.pullback f f).Modules)
     (hΦ : RepresentsIdentityOnPerfect f K) :
     Nonempty ((dpush (Limits.pullback.snd f f)).obj K ≅ derivedUnitObject X) := by
-  have hreg : IsRegular X := isRegular_of_smooth_over_field f
+  have hreg : AlgebraicGeometry.IsRegular X := isRegular_of_smooth_over_field f
   obtain ⟨_, _⟩ := isNoetherian_spec_and_source f
-  have hcoh : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have hperf : perfectDerivedObjects X (derivedUnitObject X) :=
     perfectDerivedObjects_single_of_coherentObjects hreg ⟨_, hcoh⟩
@@ -162,7 +162,7 @@ theorem nonempty_iso_diagonalFourierMukaiKernel
     (DerivedCategory.homologyFunctor (Limits.pullback f f).Modules 0).mapIso eK ≪≫
       (DerivedCategory.singleFunctorCompHomologyFunctorIso
         (Limits.pullback f f).Modules 0).app 𝒦
-  have h𝒦coh : 𝒦.IsCoherent :=
+  have h𝒦coh : (Root.SheafOfModules.IsCoherent 𝒦) :=
     have := isCoherent_homology_of_perfectDerivedObjects f K hK 0
     Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso eKh.symm
   have : 𝒦.IsQuasicoherent := isQuasicoherent_of_isCoherent _

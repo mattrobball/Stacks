@@ -68,12 +68,14 @@ of the two localizations, with no hypothesis. That map is
 * [Stacks Project, Tag 0B6E](https://stacks.math.columbia.edu/tag/0B6E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open Stacks.Cohomology.ModuleSections CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open Stacks.Cohomology.ModuleSections _root_.CochainComplex.HomComplex
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex
 
 universe v u
 
@@ -203,8 +205,9 @@ theorem homComplexToGlobalDerivedHom_homology_degree_of_isKFlat
   refine (homComplexToGlobalDerivedHom_homology_of_isKFlat X F G hF n η).trans ?_
   refine congrArg (fun z => homotopyHomDerivedCategoryEquiv F (G⟦n⟧) z) ?_
   rw [Category.id_comp]
-  exact homComplexHomologyAddEquiv_degreeShift_Q F G n η
+  exact Stacks.CochainComplex.HomComplex.homComplexHomologyAddEquiv_degreeShift_Q F G n η
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

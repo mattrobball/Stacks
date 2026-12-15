@@ -104,7 +104,7 @@ theorem exists_irrelevant_pow_smul_eq_zero [IsNoetherianRing S]
     {n : ℤ} (m : 𝒨 n) (hm : degreeNToGlobalSections 𝒮 𝒨 n m = 0) :
     ∃ N : ℕ, ∀ a ∈ (HomogeneousIdeal.irrelevant 𝒮).toIdeal ^ N, a • (m : M) = 0 := by
   classical
-  obtain ⟨t, ht1, hspan⟩ := exists_finset_degreeOne_span_irrelevant 𝒮 hgen
+  obtain ⟨t, ht1, hspan⟩ := ProjectiveSpectrum.Proj.exists_finset_degreeOne_span_irrelevant 𝒮 hgen
   have hrad : (HomogeneousIdeal.irrelevant 𝒮).toIdeal ≤
       (Submodule.span S ({(m : M)} : Set M)).annihilator.radical := by
     rw [← hspan, Ideal.span_le]

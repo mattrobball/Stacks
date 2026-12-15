@@ -187,7 +187,7 @@ ring map. If `R` is a regular ring, then `S` is a regular ring. -/
   convention that a regular ring is Noetherian is carried by the predicate on both sides. \
   Mathlib has the polynomial case and transport along ring equivalences, but no ascent along a \
   smooth map. See the module docstring.", sga "1 II 3.1" "regular, O_y ⇒ O_x"]
-public theorem Algebra.isRegularRing_of_smooth (R S : Type*) [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.isRegularRing_of_smooth (R S : Type*) [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.Smooth R S] [IsRegularRing R] : IsRegularRing S :=
   -- `R` does not occur in the conclusion `IsRegularRing S`, so `apply` would leave it a
   -- metavariable and `IsRegularRing ?R` could not be synthesized; pass both explicitly.

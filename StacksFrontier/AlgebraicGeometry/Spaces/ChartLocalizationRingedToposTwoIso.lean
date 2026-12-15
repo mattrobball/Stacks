@@ -48,20 +48,22 @@ carry over from there, and both apply here:
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.hasSheafCompose_forget_ringCat
   AlgebraicGeometry.hasSheafCompose_forget_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-- **Read through the identification of the two localized topoi it is still the identity.**
@@ -248,3 +250,4 @@ noncomputable def chartLocalizationRestrictionTwoIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

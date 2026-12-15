@@ -25,15 +25,17 @@ isomorphism as soon as its restriction along `j` is.
 
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- The sieve on an object `U` of the slice over `Y` of the arrows `U' ⟶ U` whose source lifts
 through `j`, that is, whose structure morphism to `Y` factors through `j`. -/
@@ -75,3 +77,4 @@ theorem isIso_of_isIso_overMap_pushforward_map {V Y : T.Spaces} (j : V ⟶ Y)
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

@@ -29,6 +29,7 @@ This file collects the formalizations of [Stacks, Tag 0A8F], [Stacks, Tag 0A8G],
 * [Stacks, Tag 0GYH](https://stacks.math.columbia.edu/tag/0GYH)
 -/
 
+namespace Stacks
 section
 
 /-!
@@ -149,10 +150,11 @@ category `D`, never on the target.
 
 universe w w' v u u'
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
   CategoryTheory.Pretriangulated.Opposite Opposite
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 /-! ### Compactness as a finite decomposition of morphisms into a direct sum -/
 
@@ -547,9 +549,10 @@ then a category of the size Mathlib's instance is stated for, and no such lemma 
 
 universe w w' v u u'
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated.Opposite
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated.Opposite
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 section Yoneda
 
@@ -654,3 +657,4 @@ end CategoryTheory.Pretriangulated
 end
 
 end
+end Stacks

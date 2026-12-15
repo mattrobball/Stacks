@@ -34,10 +34,11 @@ functors commuting with the restrictions (`CategoryTheory.IsTowerRestriction.tra
 * [Stacks Project, Tag 09DS](https://stacks.math.columbia.edu/tag/09DS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 attribute [local instance] AlgebraicGeometry.Space.CoherentSituation.towerCategory
 
@@ -160,6 +161,7 @@ end CategoryTheory
 /-! ### The conclusion of Stacks 0CXB -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -186,7 +188,7 @@ theorem InverseSystemExistenceSituation.isTowerRestriction_of_eq
             (transitionSpace_spaceProjection s.system s.B s.containsLimitBase
               s.containsBaseAt s.X n)) ≫
           (α n).hom) :
-    IsTowerRestriction
+    CategoryTheory.IsTowerRestriction
       (fun n => modulePullback s.B (limitBase s.system) s.containsLimitBase
         (spaceProjection s.system s.B s.containsLimitBase s.containsBaseAt s.X n))
       (fun n => modulePullback s.B (limitBase s.system) s.containsLimitBase
@@ -205,10 +207,11 @@ end AlgebraicGeometry.Space
 /-! ### Compatible restrictions as morphisms of `Coh_{X/Y}` -/
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- The composite of two morphisms of `Coh_{X/Y}`, written as a structure. -/
 theorem CoherentHom.comp_eq_mk {A A' A'' : CoherentObject D} (m : CoherentHom A A')
@@ -268,7 +271,7 @@ theorem coherentHom_comp_eq_of_isTowerRestriction (ξ : ℕ ⥤ CoherentObject D
     (Z : CoherentObject D) (b : ∀ n, (ξ.obj n).T ⟶ Z.T)
     (hb : ∀ n, (ξ.map (homOfLE (n.le_add_right 1)) : CoherentHom _ _).base ≫ b (n + 1) = b n)
     (ψ : ∀ n, (modulePullback B S hS (D.relativeMap (b n))).obj Z.F ≅ (ξ.obj n).F)
-    (hψ : IsTowerRestriction (fun n => modulePullback B S hS (D.relativeMap (b n)))
+    (hψ : CategoryTheory.IsTowerRestriction (fun n => modulePullback B S hS (D.relativeMap (b n)))
       (fun n => modulePullback B S hS
         (D.relativeMap (ξ.map (homOfLE (n.le_add_right 1)) : CoherentHom _ _).base))
       (fun n => modulePullbackTriangle B S hS (D.relativeMap_comp_of_eq (hb n)))
@@ -291,12 +294,13 @@ end AlgebraicGeometry.Space.CoherentSituation
 /-! ### The transport of the tower of infinitesimal base changes to `S` -/
 
 namespace AlgebraicGeometry.Space.CoherentSituation.TowerData
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (τ : D.TowerData)
 
 /-- The infinitesimal base change of `X_T` at level `n`, over the inverse-limit base. -/
@@ -407,7 +411,7 @@ def transitionSquare (n : ℕ) :
     τ.levelTransport (n + 1) ⋙ modulePullback B S hS (D.relativeMap (τ.baseTransition n)) ≅
       modulePullback B (limitBase τ.ringSystem) τ.contains_limitBase (τ.levelTransition n) ⋙
         τ.levelTransport n :=
-  Functor.pasteSquare
+  CategoryTheory.Functor.pasteSquare
     (relocalizeModulePullbackIsoSE B (limitBase τ.ringSystem) S τ.contains_limitBase hS τ.baseMor
       (τ.levelTransition n) (τ.levelTransition_rep n)).symm
     (modulePullbackSquare B S hS rfl (τ.levelIso_inv_transition n))
@@ -464,7 +468,7 @@ theorem levelTransitionIso_def (n : ℕ) :
 
 /-- The module at level `n` is of finite presentation. -/
 theorem isFinitePresentationOnSite_levelModule (n : ℕ) :
-    (τ.levelModule n).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (τ.levelModule n)) :=
   isFinitePresentationOnSite_relocalizeModulesEquivalence_inverse τ.baseMor _
     ((modulePullbackStabilityOfFinitePresentation B S hS).finitePresentation _ _
       (τ.ξ.obj n).finitePresentation)
@@ -519,7 +523,7 @@ theorem hasProperSupport_levelModule (n : ℕ) :
 
 /-- The kernels of the transition maps of the inverse system of rings are locally nilpotent. -/
 theorem transition_locallyNilpotent (n : ℕ) :
-    (RingHom.ker (τ.ringSystem.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent := by
+    (Ideal.LocallyNilpotent (RingHom.ker (τ.ringSystem.map (homOfLE (Nat.le_succ n)).op).hom)) := by
   intro x hx
   refine ⟨2, ?_⟩
   have hx' : x * x ∈ RingHom.ker (τ.R.map (homOfLE (Nat.le_succ n)).op).hom.toRingHom ^ 2 := by
@@ -606,14 +610,14 @@ variable (F : Modules.{u, u} B (limitBase τ.ringSystem) τ.contains_limitBase �
 
 /-- The transport to `X_T` over `S` of a module of finite presentation is of finite
 presentation. -/
-theorem isFinitePresentationOnSite_limitTransport (hF : F.IsFinitePresentationOnSite) :
-    (τ.limitTransport.obj F).IsFinitePresentationOnSite :=
+theorem isFinitePresentationOnSite_limitTransport (hF : (SheafOfModules.IsFinitePresentationOnSite F)) :
+    (SheafOfModules.IsFinitePresentationOnSite (τ.limitTransport.obj F)) :=
   (modulePullbackStabilityOfFinitePresentation B S hS).finitePresentation _ _
     (isFinitePresentationOnSite_relocalizeModulesEquivalence_functor τ.baseMor F hF)
 
 /-- The transport to `X_T` over `S` of a module of finite presentation, flat over `Spec A`, is flat
 over `T`. -/
-theorem isFlatOver_limitTransport (hF : F.IsFinitePresentationOnSite)
+theorem isFlatOver_limitTransport (hF : (SheafOfModules.IsFinitePresentationOnSite F))
     (hfl : IsFlatOver B (limitBase τ.ringSystem) τ.contains_limitBase τ.siteSpace.property
       τ.siteStructure.hom F) :
     IsFlatOver B S hS (D.space τ.T).property (D.projection τ.T).hom (τ.limitTransport.obj F) :=
@@ -624,7 +628,7 @@ theorem isFlatOver_limitTransport (hF : F.IsFinitePresentationOnSite)
 
 /-- The transport to `X_T` over `S` of a module of finite presentation with closed support proper
 over `Spec A` has closed support proper over `T`. -/
-theorem properSupport_limitTransport (hF : F.IsFinitePresentationOnSite)
+theorem properSupport_limitTransport (hF : (SheafOfModules.IsFinitePresentationOnSite F))
     (hcl : IsClosed (supportOfSheaf B (limitBase τ.ringSystem) τ.contains_limitBase
       τ.siteSpace.obj ((SheafOfModules.toSheaf _).obj F)))
     (hprop : IsProperOver B (limitBase τ.ringSystem) τ.contains_limitBase τ.siteSpace.property
@@ -656,12 +660,13 @@ end AlgebraicGeometry.Space.CoherentSituation.TowerData
 /-! ### Stacks 0CXB gives Grothendieck existence on towers in `Coh_{X/Y}` -/
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- **The object over the limit of a tower of thickenings in `Coh_{X/Y}`**, given Stacks 0CXB:
 the module of Stacks 0CXB on `X_T` over `Spec (lim Aₙ)`, transported to `X_T` over `S`, with
@@ -670,7 +675,7 @@ theorem TowerData.exists_object {D : CoherentSituation B S hS} (τ : D.TowerData
     (h0CXB : ∀ s : InverseSystemExistenceSituation.{u},
       ∃ F : Modules.{u, u} s.B (limitBase s.system) s.containsLimitBase s.X.left.obj
           s.X.left.property,
-          F.IsFinitePresentationOnSite ∧
+          (SheafOfModules.IsFinitePresentationOnSite F) ∧
             IsFlatOver s.B (limitBase s.system) s.containsLimitBase s.X.left.property
                 s.X.hom.hom F ∧
             ∃ hcl : IsClosed
@@ -701,7 +706,7 @@ theorem TowerData.exists_object {D : CoherentSituation B S hS} (τ : D.TowerData
                       (α n).hom)
     (hsep : IsSeparated B S hS D.f.hom) :
     ∃ (G : Modules.{u, u} B S hS (D.space τ.T).obj (D.space τ.T).property)
-      (hq : G.IsQuasicoherentOnSite) (hfp : G.IsFinitePresentationOnSite)
+      (hq : (SheafOfModules.IsQuasicoherentOnSite G)) (hfp : (SheafOfModules.IsFinitePresentationOnSite G))
       (hfl : IsFlatOver B S hS (D.space τ.T).property (D.projection τ.T).hom G)
       (hps : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection τ.T).hom)
         (hU : IsClosed (D.support τ.T G)),
@@ -750,7 +755,7 @@ theorem towerExistence_of_existence
     (h0CXB : ∀ s : InverseSystemExistenceSituation.{u},
       ∃ F : Modules.{u, u} s.B (limitBase s.system) s.containsLimitBase s.X.left.obj
           s.X.left.property,
-          F.IsFinitePresentationOnSite ∧
+          (SheafOfModules.IsFinitePresentationOnSite F) ∧
             IsFlatOver s.B (limitBase s.system) s.containsLimitBase s.X.left.property
                 s.X.hom.hom F ∧
             ∃ hcl : IsClosed
@@ -786,3 +791,4 @@ theorem towerExistence_of_existence
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

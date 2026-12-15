@@ -44,15 +44,17 @@ those kernels decrease with `n`, and the argument above shows directly that they
 * [Stacks Project, Tag 07UL](https://stacks.math.columbia.edu/tag/07UL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Kernel ideal sheaves of isomorphisms -/
 
@@ -122,7 +124,7 @@ chart of `X`, is the chart itself. -/
 theorem smallEtalePostcomp_obj_mk_eq (V : SmallEtale T.B T.S T.hS T.X)
     (g : yoneda.obj ((SmallEtale.toOver T.B T.S T.hS T.X).obj V) ⟶ T.U.toFunctor)
     (hg : g ≫ T.U.ι = V.obj.hom) (hgEt : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme T.B T.S T.hS)).presheaf g) :
     (smallEtalePostcomp T.B T.S T.hS T.openIncl T.isEtale_openIncl).obj
       ⟨CostructuredArrow.mk g, hgEt⟩ = V := by
@@ -142,7 +144,7 @@ theorem kernelIdealSheaf_modification_obj_eq_bot (V : SmallEtale T.B T.S T.hS T.
     (isAlgebraicSpace_yoneda T.B T.S T.hS _) T.U T.hU V.obj.hom).2
       (T.range_subset_open_of_closedIdeal_obj_eq_top V hV)
   have hgEt : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme T.B T.S T.hS)).presheaf g :=
     presheaf_etale_of_isEtale T.B T.S T.hS (isEtale_of_comp_mono T.B T.S T.hS g T.U.ι
       (by rw [hg]; exact isEtale_of_presheaf_etale T.B T.S T.hS V.property))
@@ -170,8 +172,8 @@ theorem kernelIdealSheaf_modification_obj_eq_bot (V : SmallEtale T.B T.S T.hS T.
 
 /-- The kernel `𝒦` of `𝒪_X ⟶ f_* 𝒪_{X'}` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_modificationKernel :
-    (kernelIdealSheaf T.B T.S T.hS (ObjectProperty.homMk T.f :
-      T.modificationSpace ⟶ T.targetSpace)).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (kernelIdealSheaf T.B T.S T.hS (ObjectProperty.homMk T.f :
+      T.modificationSpace ⟶ T.targetSpace)).toSheafOfModules) :=
   isQuasicoherentOnSite_kernelIdealSheaf T.B T.S T.hS _ T.hf.2.1.2
 
 /-- **`𝓘ᵗ 𝒦 = 0` for some `t`** (Stacks 07UK): `𝒦` has no sections over the charts on which `𝓘` is
@@ -183,7 +185,7 @@ theorem exists_idealSmul_idealPow_modificationKernel_eq_bot
       (Stacks.Sites.idealPow (O := (smallEtaleRingedSite T.B T.S T.hS T.X T.hX).O)
         T.closedIdeal t) ⊤ = ⊥ := by
   have : Fact (HasEtaleLocalProperty T.B T.S T.hS T.X
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨T.locallyNoetherian⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨T.locallyNoetherian⟩
   refine exists_idealPowSmul_eq_bot_of_forall_subsingleton T.B T.S T.hS T.targetSpace hqc
     T.locallyNoetherian _ (isCoherent_idealSheaf T.B T.S T.hS T.X T.hX _
       T.isQuasicoherentOnSite_modificationKernel) T.closedIdeal
@@ -208,7 +210,7 @@ theorem eventually_modificationKernel_inf_neighbourhoodIdeal_eq_bot
     ∃ n₀, ∀ n, n₀ ≤ n → kernelIdealSheaf T.B T.S T.hS (ObjectProperty.homMk T.f :
         T.modificationSpace ⟶ T.targetSpace) ⊓ T.neighbourhoodIdeal n = ⊥ := by
   have : Fact (HasEtaleLocalProperty T.B T.S T.hS T.X
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨T.locallyNoetherian⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨T.locallyNoetherian⟩
   obtain ⟨t, ht⟩ := T.exists_idealSmul_idealPow_modificationKernel_eq_bot hqc
   obtain ⟨c, hc⟩ := exists_idealPowSmul_inf_eq_of_isQuasiCompactSpace T.B T.S T.hS T.X T.hX hqc
     T.locallyNoetherian _ (isCoherent_structureSheaf T.B T.S T.hS T.X T.hX)
@@ -264,3 +266,4 @@ end CoequalizerGlueSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

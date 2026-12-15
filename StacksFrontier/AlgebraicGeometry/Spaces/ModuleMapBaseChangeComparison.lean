@@ -36,21 +36,23 @@ property of `g` that is stable under base change; flatness is recorded here.
 * [Stacks Project, Tag 03MO](https://stacks.math.columbia.edu/tag/03MO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ModuleMapSituation
 
 variable (D : ModuleMapSituation.{u, u} B S hS) {X' : AlgebraicSpaces B S hS} (g : X' ⟶ D.X)
-    (hF : ((modulePullback B S hS g).obj D.F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS g).obj D.G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj D.G)))
 
 /-- The inverse image of a map of quasi-coherent modules along a morphism `g : X' ⟶ X` of the
 source space, as a situation over the same target space: the structure morphism is `g ≫ f` and
@@ -119,3 +121,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

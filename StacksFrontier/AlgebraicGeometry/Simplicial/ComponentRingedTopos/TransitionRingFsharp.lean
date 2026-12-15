@@ -40,9 +40,10 @@ from the first by transporting across the adjunction. Forgetting the ring operat
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 
 universe u
 
@@ -84,3 +85,4 @@ theorem ringSheafMap_ringFsharp_transition (φ : m ⟶ n) :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

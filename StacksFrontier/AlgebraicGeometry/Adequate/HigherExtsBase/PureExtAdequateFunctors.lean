@@ -33,9 +33,10 @@ Tag 0708 (`AdequateFunctor.injective_moduleExtension_of_pureInjective`); so
 * [Stacks Project, Tag 0709](https://stacks.math.columbia.edu/tag/0709)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -113,3 +114,4 @@ public def pureExtAddEquivExtAdequateFunctor (M N : ModuleCat.{u} A) (n : ℕ) :
 end AdequateFunctor
 
 end
+end Stacks

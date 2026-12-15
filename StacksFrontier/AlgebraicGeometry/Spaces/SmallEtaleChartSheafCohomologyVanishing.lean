@@ -140,16 +140,18 @@ Proposition 03DW rather than a tag of its own.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /- The slice of the small étale site at a chart has finite limits, as an instance local to this
@@ -171,7 +173,7 @@ space**: the covering families of an *affine* chart, indexed by a type of the un
 schemes, which are finite and all of whose members are affine charts. -/
 def affineChartCov (U : SmallEtale B S hS F) :
     Set { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ SmallEtale.topology B S hS F U } :=
-  {E | IsAffine (chartScheme U) ∧ Finite E.val.I₀ ∧ ∀ i, IsAffine (chartScheme (E.val.X i))}
+  {E | AlgebraicGeometry.IsAffine (chartScheme U) ∧ Finite E.val.I₀ ∧ ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.val.X i))}
 
 /-- **The third clause of the hypothesis `hCovObjects` of [Stacks, Tag 03F9].**  An iterated
 fibre product, in the small étale site, of affine charts over an affine chart is again an affine
@@ -181,23 +183,23 @@ This is `AlgebraicGeometry.isAffine_left_piObj` transported along the slice proj
 `AlgebraicGeometry.Space.SmallEtale.sliceToOver`, which preserves finite limits.  The product of
 the images is a product of schemes over the chart's scheme whose structure morphisms are affine,
 so its own structure morphism is affine and its source is affine over the affine chart. -/
-theorem isAffine_chartScheme_piObj {U : SmallEtale B S hS F} (hU : IsAffine (chartScheme U))
-    (E : PreZeroHypercover.{w} U) (hX : ∀ i, IsAffine (chartScheme (E.X i))) (p : ℕ)
+theorem isAffine_chartScheme_piObj {U : SmallEtale B S hS F} (hU : AlgebraicGeometry.IsAffine (chartScheme U))
+    (E : PreZeroHypercover.{w} U) (hX : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i))) (p : ℕ)
     (i : Fin (p + 1) → E.I₀) :
-    IsAffine (chartScheme (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left) := by
+    AlgebraicGeometry.IsAffine (chartScheme (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left) := by
   let A : Fin (p + 1) → Over U := fun a ↦ Over.mk (E.f (i a))
   let G : Over U ⥤ Over (chartScheme U) := sliceToOver B S hS F U
   have hF : ∀ a, _root_.AlgebraicGeometry.IsAffineHom (G.obj (A a)).hom := fun a ↦ by
-    have : IsAffine (G.obj (A a)).left := hX (i a)
-    exact isAffineHom_of_isAffine _
+    have : AlgebraicGeometry.IsAffine (G.obj (A a)).left := hX (i a)
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
   have : _root_.AlgebraicGeometry.IsAffineHom (∏ᶜ (fun a ↦ G.obj (A a))).hom :=
     isAffineHom_over_finiteProduct _ hF
-  have haff : IsAffine (∏ᶜ (fun a ↦ G.obj (A a))).left :=
-    isAffine_of_isAffineHom (∏ᶜ (fun a ↦ G.obj (A a))).hom
+  have haff : AlgebraicGeometry.IsAffine (∏ᶜ (fun a ↦ G.obj (A a))).left :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (∏ᶜ (fun a ↦ G.obj (A a))).hom
   have e : chartScheme (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left ≅
       (∏ᶜ (fun a ↦ G.obj (A a))).left :=
     (Over.forget (chartScheme U)).mapIso (PreservesProduct.iso G A)
-  exact IsAffine.of_isIso e.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso e.hom
 
 /-- **The hypothesis `hCovObjects` of [Stacks, Tag 03F9]**, verbatim, for the affine charts and
 the collection `AlgebraicGeometry.Space.SmallEtale.affineChartCov`: the target of such a
@@ -264,7 +266,7 @@ theorem isZero_sheafH'_of_isZero_cechCohomology
       letI : ∀ (r : ℕ) (i : Fin (r + 1) → E.val.I₀),
         HasProduct (fun a ↦ Over.mk (E.val.f (i a))) := fun _ _ ↦ inferInstance
       IsZero (Stacks.CechSite.cechCohomology E.val G.obj q))
-    (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U)) (p : ℕ) (hp : 0 < p) :
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H'.{u + 1} G p U) :=
   Stacks.CechSite.sheafCohomology_isZero_of_cechCohomology_isZero_of_enoughInjectives.{u + 1, u, u}
     (SmallEtale.topology B S hS F) (SmallEtale.affineObjects B S hS F)
@@ -293,8 +295,8 @@ This is `AlgebraicGeometry.Space.SmallEtale.isZero_sheafH'_of_isZero_cechCohomol
 `AlgebraicGeometry.Space.isZero_cechCohomology_of_isQuasicoherentOnSite`, the `Ȟ^p = 0` clause
 of Descent, Lemma 03FJ on this site. -/
 theorem isZero_sheafH'_of_isQuasicoherentOnSite (K : Modules.{u, u} B S hS F hF)
-    (hK : K.IsQuasicoherentOnSite) (U : SmallEtale B S hS F)
-    (hU : IsAffine (chartScheme U)) (p : ℕ) (hp : 0 < p) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (U : SmallEtale B S hS F)
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H'.{u + 1} (J := SmallEtale.topology B S hS F)
       ((SheafOfModules.toSheaf
         (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj K) p U) :=
@@ -302,7 +304,7 @@ theorem isZero_sheafH'_of_isQuasicoherentOnSite (K : Modules.{u, u} B S hS F hF)
     ((SheafOfModules.toSheaf
       (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj K)
     (fun {V} E hE q hq ↦
-      have : IsAffine (chartScheme V) := hE.1
+      have : AlgebraicGeometry.IsAffine (chartScheme V) := hE.1
       have : ∀ (r : ℕ) (i : Fin (r + 1) → E.val.I₀),
           HasProduct (fun a ↦ Over.mk (E.val.f (i a))) := fun _ _ ↦ inferInstance
       isZero_cechCohomology_of_isQuasicoherentOnSite K hK V E.val hE.2.1
@@ -312,3 +314,4 @@ theorem isZero_sheafH'_of_isQuasicoherentOnSite (K : Modules.{u, u} B S hS F hF)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

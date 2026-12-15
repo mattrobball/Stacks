@@ -195,14 +195,14 @@ variable (D : FamilyDivisors.{u, u})
 /-- **The morphism `φ_{L,ψ} : X → 𝐏(V)` of [Stacks, Tag 0FCY] attached to the family of
 divisors**, in a basis of `V` indexed by `Fin (n + 1)` whose sections generate `L`. -/
 def toProjectiveSpace {n : ℕ} (b : Module.Basis (Fin (n + 1)) D.k D.V) (hb : D.GeneratesBy b) :
-    D.X ⟶ projectiveSpaceOfModule D.k D.V :=
-  toProjectiveSpaceOfModule b (fun i => D.sectionOf (b i)) hb D.toBase
+    D.X ⟶ AlgebraicGeometry.projectiveSpaceOfModule D.k D.V :=
+  AlgebraicGeometry.toProjectiveSpaceOfModule b (fun i => D.sectionOf (b i)) hb D.toBase
 
 /-- `φ_{L,ψ}` is a morphism of schemes over `k`. -/
 theorem toProjectiveSpace_comp_toSpec {n : ℕ} (b : Module.Basis (Fin (n + 1)) D.k D.V)
     (hb : D.GeneratesBy b) :
-    D.toProjectiveSpace b hb ≫ projectiveSpaceOfModuleToSpec D.k D.V = D.toBase :=
-  toProjectiveSpaceOfModule_comp_toSpec b (fun i => D.sectionOf (b i)) hb D.toBase
+    D.toProjectiveSpace b hb ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec D.k D.V = D.toBase :=
+  AlgebraicGeometry.toProjectiveSpaceOfModule_comp_toSpec b (fun i => D.sectionOf (b i)) hb D.toBase
 
 /-! ### The immersion hypothesis -/
 
@@ -216,7 +216,7 @@ morphism `AlgebraicGeometry.toProjectiveSpaceOfModule b s hs f` built from the f
 sections and structure morphism. -/
 theorem IsImmersive.isImmersion {n : ℕ} {b : Module.Basis (Fin (n + 1)) D.k D.V}
     {hb : D.GeneratesBy b} (himm : D.IsImmersive b hb) :
-    IsImmersion (toProjectiveSpaceOfModule b (fun i => D.sectionOf (b i)) hb D.toBase) :=
+    IsImmersion (AlgebraicGeometry.toProjectiveSpaceOfModule b (fun i => D.sectionOf (b i)) hb D.toBase) :=
   himm
 
 /-- **Hypothesis (3) read on the morphism to `ℙⁿ_k`.** The morphism `φ_{L,ψ} : X → 𝐏(V)` and the
@@ -226,7 +226,7 @@ theorem isImmersive_iff_isImmersion_toProjectiveSpaceOver {n : ℕ}
     (b : Module.Basis (Fin (n + 1)) D.k D.V) (hb : D.GeneratesBy b) :
     D.IsImmersive b hb ↔
       IsImmersion (toProjectiveSpaceOver (fun i => D.sectionOf (b i)) hb D.toBase) :=
-  isImmersion_toProjectiveSpaceOfModule_iff b (fun i => D.sectionOf (b i)) hb D.toBase
+  AlgebraicGeometry.isImmersion_toProjectiveSpaceOfModule_iff b (fun i => D.sectionOf (b i)) hb D.toBase
 
 /-! ### The immersion hypothesis does not depend on the basis -/
 

@@ -125,36 +125,36 @@ namespace AlgebraicGeometry.Space
 
 open AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism of schemes over `S` is a morphism of the big fppf category over `S`.**  A
 morphism between the underlying schemes of two objects of the site which commutes with their
 structure morphisms to `S` is the image of a morphism of the site; see
 `AlgebraicGeometry.Space.toScheme_map_siteHomOfScheme`. -/
-def siteHomOfScheme {V W : BigFppfOver B S hS}
-    (h : (BigFppfOver.toScheme B S hS).obj V ⟶ (BigFppfOver.toScheme B S hS).obj W)
+def _root_.Stacks.AlgebraicGeometry.Space.siteHomOfScheme {V W : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (h : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)
     (hw : h ≫ B.inclusion.map W.hom = B.inclusion.map V.hom) : V ⟶ W :=
   Over.homMk (ObjectProperty.homMk h) (ObjectProperty.hom_ext _ hw)
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.siteHomOfScheme` is the one it
 was built from. -/
-theorem toScheme_map_siteHomOfScheme {V W : BigFppfOver B S hS}
-    (h : (BigFppfOver.toScheme B S hS).obj V ⟶ (BigFppfOver.toScheme B S hS).obj W)
+theorem _root_.Stacks.AlgebraicGeometry.Space.toScheme_map_siteHomOfScheme {V W : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (h : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)
     (hw : h ≫ B.inclusion.map W.hom = B.inclusion.map V.hom) :
-    (BigFppfOver.toScheme B S hS).map (siteHomOfScheme h hw) = h :=
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.siteHomOfScheme h hw) = h :=
   rfl
 
-variable {X : AlgebraicSpaces B S hS}
-  [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-  (Z : ClosedSubspaces B S hS X.obj) (P : Presentation B S hS X.obj X.property)
-  (hcU : B.Contains (reesChartSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
-  (hcR : B.Contains (reesRelationSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
-  (hcRR : B.Contains (reesDoubleSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+  [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+  (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property)
+  (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+  (hcR : B.Contains (Stacks.AlgebraicGeometry.Space.reesRelationSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+  (hcRR : B.Contains (Stacks.AlgebraicGeometry.Space.reesDoubleSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
 
-omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] in
 /-- **The ideal sheaf of the inverse image of the centre on an object of the site over the
 presenting scheme.**  For a morphism `w : V ⟶ U` of the site into the presenting scheme of a
 presentation of `X`, the sheaf of ideals of the inverse image of the centre along
@@ -163,15 +163,15 @@ Rees algebra the blowup is the relative `Proj` of.
 
 This is `AlgebraicGeometry.Space.ker_rep_snd_eq_reesChartIdeal` together with the composition
 rule `AlgebraicGeometry.Space.schemeKer_snd_comp` for inverse images on charts. -/
-theorem ker_rep_snd_comp_presentation_toSpace {V : BigFppfOver B S hS} (w : V ⟶ P.U) :
-    ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd (yoneda.map w ≫ P.toSpace))).ker =
-      (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P).comap
-        ((BigFppfOver.toScheme B S hS).map w) :=
-  (schemeKer_snd_comp B S hS Z P.toSpace w).trans
-    (congrArg (fun J => J.comap ((BigFppfOver.toScheme B S hS).map w))
-      (ker_rep_snd_eq_reesChartIdeal B S hS X Z P))
+theorem _root_.Stacks.AlgebraicGeometry.Space.ker_rep_snd_comp_presentation_toSpace {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (w : V ⟶ P.U) :
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd (yoneda.map w ≫ P.toSpace))).ker =
+      (Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).comap
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map w) :=
+  (Stacks.AlgebraicGeometry.Space.schemeKer_snd_comp B S hS Z P.toSpace w).trans
+    (congrArg (fun J => J.comap ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map w))
+      (Stacks.AlgebraicGeometry.Space.ker_rep_snd_eq_reesChartIdeal B S hS X Z P))
 
-omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] in
 /-- **The Rees chart ideal pulls back to an effective Cartier divisor on a chart adapted to the
 presentation.**  Let `y : Y ⟶ X` be a morphism of algebraic spaces along which the centre `Z`
 pulls back to an effective Cartier divisor, let `a : h_V ⟶ Y` be an étale scheme chart of `Y`
@@ -184,29 +184,29 @@ The chart condition of Tag 083C, available on *every* étale chart by
 condition on the ideal sheaf of the inverse image of the divisor by
 `AlgebraicGeometry.Space.isSchemeEffectiveCartierPullback_iff_ker`, and that ideal sheaf is
 computed by `AlgebraicGeometry.Space.ker_rep_snd_comp_presentation_toSpace`. -/
-theorem isEffectiveCartierDivisor_comap_reesChartIdeal_of_chart {Y : AlgebraicSpaces B S hS}
-    (y : Y ⟶ X) (hy : IsPullbackDefined B S hS y Z) {V : BigFppfOver B S hS} (w : V ⟶ P.U)
-    (a : yoneda.obj V ⟶ Y.obj) (ha : IsEtale B S hS a)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_comap_reesChartIdeal_of_chart {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (y : Y ⟶ X) (hy : Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS y Z) {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (w : V ⟶ P.U)
+    (a : yoneda.obj V ⟶ Y.obj) (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a)
     (hsq : yoneda.map w ≫ P.toSpace = a ≫ y.hom) :
     Stacks.Divisors.IsEffectiveCartierDivisor
-      ((reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P).comap
-        ((BigFppfOver.toScheme B S hS).map w)) := by
+      ((Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).comap
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map w)) := by
   have hci : _root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd (yoneda.map w ≫ P.toSpace))) :=
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd (yoneda.map w ≫ P.toSpace))) :=
     Z.property.2.property_snd _
   have hj : (Z.val.preimage y.hom).preimage a =
       Subfunctor.range (yoneda.map (Z.property.2.rep.snd (yoneda.map w ≫ P.toSpace))) := by
     rw [← Subfunctor.preimage_comp, ← hsq]
-    exact preimage_eq_range_rep_snd B S hS X Z V (yoneda.map w ≫ P.toSpace)
-  have hpull : HasEffectiveCartierEtalePullbacks B S hS Y
+    exact Stacks.AlgebraicGeometry.Space.preimage_eq_range_rep_snd B S hS X Z V (yoneda.map w ≫ P.toSpace)
+  have hpull : Stacks.AlgebraicGeometry.Space.HasEffectiveCartierEtalePullbacks B S hS Y
       ⟨Z.val.preimage y.hom,
-        isClosedSubspace_preimage B S hS y.hom Z.val X.property Y.property Z.property⟩ :=
-    hasEffectiveCartierEtalePullbacks_of_isEffectiveCartier B S hS Y _ hy
-  have hker := (isSchemeEffectiveCartierPullback_iff_ker B S hS Y
+        Stacks.AlgebraicGeometry.Space.isClosedSubspace_preimage B S hS y.hom Z.val X.property Y.property Z.property⟩ :=
+    Stacks.AlgebraicGeometry.Space.hasEffectiveCartierEtalePullbacks_of_isEffectiveCartier B S hS Y _ hy
+  have hker := (Stacks.AlgebraicGeometry.Space.isSchemeEffectiveCartierPullback_iff_ker B S hS Y
     ⟨Z.val.preimage y.hom,
-        isClosedSubspace_preimage B S hS y.hom Z.val X.property Y.property Z.property⟩ V _ a
+        Stacks.AlgebraicGeometry.Space.isClosedSubspace_preimage B S hS y.hom Z.val X.property Y.property Z.property⟩ V _ a
     (Z.property.2.rep.snd (yoneda.map w ≫ P.toSpace)) hj).1 (hpull V a ha)
-  rwa [ker_rep_snd_comp_presentation_toSpace Z P w] at hker
+  rwa [Stacks.AlgebraicGeometry.Space.ker_rep_snd_comp_presentation_toSpace Z P w] at hker
 
 /-- **The unique lift of a chart adapted to the presentation.**  Let `w : V ⟶ U` be a morphism
 of the site into the presenting scheme of the presentation the blowup is built from, and suppose
@@ -219,86 +219,86 @@ exhibits `P_U` as `X' ×_X U`, so such morphisms correspond to morphisms `V ⟶ 
 Yoneda identifies those with morphisms of the site, the forgetful functor to schemes with
 morphisms of schemes over `U`, and
 `Stacks.Blowup.existsUnique_hom_relativeProj_reesSituation` classifies those. -/
-theorem existsUnique_hom_relativeProj_blowUpGlueingData {V : BigFppfOver B S hS} (w : V ⟶ P.U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.existsUnique_hom_relativeProj_blowUpGlueingData {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (w : V ⟶ P.U)
     (hEC : Stacks.Divisors.IsEffectiveCartierDivisor
-      ((reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P).comap
-        ((BigFppfOver.toScheme B S hS).map w))) :
-    ∃! l : yoneda.obj V ⟶ (blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
-      l ≫ (blowUpGlueingData Z P hcU hcR hcRR).toBase = yoneda.map w ≫ P.toSpace := by
-  have hpb : IsPullback (blowUpGlueingData Z P hcU hcR hcRR).chart
-      (yoneda.map (blowUpGlueingData Z P hcU hcR hcRR).projChartHom)
-      (blowUpGlueingData Z P hcU hcR hcRR).toBase P.toSpace :=
-    (blowUpGlueingData Z P hcU hcR hcRR).isPullback_chart_toBase
-  have hπ : (BigFppfOver.toScheme B S hS).map
-      (blowUpGlueingData Z P hcU hcR hcRR).projChartHom =
-      (reesChartSituation (centreIdeal Z)
-        (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase := rfl
+      ((Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).comap
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map w))) :
+    ∃! l : yoneda.obj V ⟶ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
+      l ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase = yoneda.map w ≫ P.toSpace := by
+  have hpb : IsPullback (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart
+      (yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom)
+      (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase P.toSpace :=
+    (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).isPullback_chart_toBase
+  have hπ : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+      (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom =
+      (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase := rfl
   obtain ⟨gs, hgs, hgsu⟩ :=
     Stacks.Blowup.existsUnique_hom_relativeProj_reesSituation
-      (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P)
-      ((BigFppfOver.toScheme B S hS).map w) hEC
-  have hwS : (BigFppfOver.toScheme B S hS).map w ≫ B.inclusion.map P.U.hom =
+      (Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map w) hEC
+  have hwS : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map w ≫ B.inclusion.map P.U.hom =
       B.inclusion.map V.hom :=
     (B.inclusion.map_comp w.left P.U.hom).symm.trans (congrArg B.inclusion.map (Over.w w))
-  have hgsS : gs ≫ B.inclusion.map (blowUpGlueingData Z P hcU hcR hcRR).projChart.hom =
+  have hgsS : gs ≫ B.inclusion.map (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChart.hom =
       B.inclusion.map V.hom :=
-    (Category.assoc gs ((reesChartSituation (centreIdeal Z)
-        (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase)
+    (Category.assoc gs ((Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase)
         (B.inclusion.map P.U.hom)).symm.trans
       ((congrArg (fun k => k ≫ B.inclusion.map P.U.hom) hgs).trans hwS)
   obtain ⟨ws, hwsg⟩ :
-      ∃ ws : V ⟶ (blowUpGlueingData Z P hcU hcR hcRR).projChart,
-        (BigFppfOver.toScheme B S hS).map ws = gs :=
-    ⟨siteHomOfScheme gs hgsS, rfl⟩
-  have hwsπ : ws ≫ (blowUpGlueingData Z P hcU hcR hcRR).projChartHom = w := by
-    refine BigFppfOver.map_toScheme_injective B S hS ?_
-    change (BigFppfOver.toScheme B S hS).map
-      (ws ≫ (blowUpGlueingData Z P hcU hcR hcRR).projChartHom) =
-      (BigFppfOver.toScheme B S hS).map w
+      ∃ ws : V ⟶ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChart,
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ws = gs :=
+    ⟨Stacks.AlgebraicGeometry.Space.siteHomOfScheme gs hgsS, rfl⟩
+  have hwsπ : ws ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom = w := by
+    refine Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B S hS ?_
+    change (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+      (ws ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map w
     rw [Functor.map_comp, hwsg, hπ]
     exact hgs
   have hws2 : yoneda.map ws ≫
-      yoneda.map (blowUpGlueingData Z P hcU hcR hcRR).projChartHom = yoneda.map w :=
-    (yoneda.map_comp ws (blowUpGlueingData Z P hcU hcR hcRR).projChartHom).symm.trans
+      yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom = yoneda.map w :=
+    (yoneda.map_comp ws (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom).symm.trans
       (congrArg yoneda.map hwsπ)
-  have hmain : (yoneda.map ws ≫ (blowUpGlueingData Z P hcU hcR hcRR).chart) ≫
-      (blowUpGlueingData Z P hcU hcR hcRR).toBase = yoneda.map w ≫ P.toSpace :=
-    (Category.assoc (yoneda.map ws) (blowUpGlueingData Z P hcU hcR hcRR).chart
-        (blowUpGlueingData Z P hcU hcR hcRR).toBase).trans
+  have hmain : (yoneda.map ws ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart) ≫
+      (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase = yoneda.map w ≫ P.toSpace :=
+    (Category.assoc (yoneda.map ws) (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart
+        (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase).trans
       ((congrArg (fun k => yoneda.map ws ≫ k)
-          (blowUpGlueingData Z P hcU hcR hcRR).chart_comp_toBase).trans
+          (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart_comp_toBase).trans
         ((Category.assoc (yoneda.map ws)
-              (yoneda.map (blowUpGlueingData Z P hcU hcR hcRR).projChartHom)
+              (yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom)
               P.toSpace).symm.trans
           (congrArg (fun k => k ≫ P.toSpace) hws2)))
-  have huniq : ∀ l : yoneda.obj V ⟶ (blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
-      l ≫ (blowUpGlueingData Z P hcU hcR hcRR).toBase = yoneda.map w ≫ P.toSpace →
-        l = yoneda.map ws ≫ (blowUpGlueingData Z P hcU hcR hcRR).chart := by
+  have huniq : ∀ l : yoneda.obj V ⟶ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
+      l ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase = yoneda.map w ≫ P.toSpace →
+        l = yoneda.map ws ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart := by
     intro l hl
-    obtain ⟨gt, hgtm⟩ : ∃ gt : V ⟶ (blowUpGlueingData Z P hcU hcR hcRR).projChart,
+    obtain ⟨gt, hgtm⟩ : ∃ gt : V ⟶ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChart,
         yoneda.map gt = hpb.lift l (yoneda.map w) hl :=
       ⟨yoneda.preimage _, yoneda.map_preimage _⟩
-    have hgtπ : gt ≫ (blowUpGlueingData Z P hcU hcR hcRR).projChartHom = w := by
+    have hgtπ : gt ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom = w := by
       refine yoneda.map_injective ?_
       rw [Functor.map_comp, hgtm]
       exact hpb.lift_snd l (yoneda.map w) hl
-    have hgtS : (BigFppfOver.toScheme B S hS).map gt ≫
-        (reesChartSituation (centreIdeal Z)
-          (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase =
-        (BigFppfOver.toScheme B S hS).map w :=
-      (congrArg (fun k => (BigFppfOver.toScheme B S hS).map gt ≫ k) hπ).symm.trans
-        ((((BigFppfOver.toScheme B S hS).map_comp gt
-            (blowUpGlueingData Z P hcU hcR hcRR).projChartHom).symm).trans
-          (congrArg (BigFppfOver.toScheme B S hS).map hgtπ))
+    have hgtS : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map gt ≫
+        (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+          (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase =
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map w :=
+      (congrArg (fun k => (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map gt ≫ k) hπ).symm.trans
+        ((((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp gt
+            (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom).symm).trans
+          (congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map hgtπ))
     have hgteq : gt = ws :=
-      BigFppfOver.map_toScheme_injective B S hS
+      Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B S hS
         ((hgsu _ hgtS).trans hwsg.symm)
     refine Eq.trans (hpb.lift_fst l (yoneda.map w) hl).symm ?_
-    exact congrArg (fun k => k ≫ (blowUpGlueingData Z P hcU hcR hcRR).chart)
+    exact congrArg (fun k => k ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart)
       (hgtm.symm.trans (congrArg yoneda.map hgteq))
-  exact ⟨yoneda.map ws ≫ (blowUpGlueingData Z P hcU hcR hcRR).chart, hmain, huniq⟩
+  exact ⟨yoneda.map ws ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart, hmain, huniq⟩
 
-omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] in
 /-- **Every algebraic space over `X` has a surjective étale scheme chart adapted to a
 presentation of `X`.**  For a morphism `y : Y ⟶ X` of algebraic spaces there are an object `V`
 of the site, a morphism `w : V ⟶ U` into the presenting scheme of the presentation and a
@@ -308,22 +308,22 @@ Take any atlas `h_{U₀} ⟶ Y` of `Y` and base change the atlas of the presenta
 `h_{U₀} ⟶ Y ⟶ X`: the atlas of a presentation is relatively representable, so the base change
 is again an object of the site, and it is surjective and étale over `U₀` because those
 properties are tested after every representable base change. -/
-theorem exists_adapted_chart {Y : AlgebraicSpaces B S hS} (y : Y ⟶ X) :
-    ∃ (V : BigFppfOver B S hS) (w : V ⟶ P.U) (a : yoneda.obj V ⟶ Y.obj),
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_adapted_chart {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (y : Y ⟶ X) :
+    ∃ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (w : V ⟶ P.U) (a : yoneda.obj V ⟶ Y.obj),
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-          MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+          MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf a ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-            MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a ∧
+            MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf a ∧
           yoneda.map w ≫ P.toSpace = a ≫ y.hom := by
   obtain ⟨U₀, f₀, hf₀s, hf₀e⟩ := Y.property.exists_atlas
   have hrep : yoneda.relativelyRepresentable P.toSpace := P.etale.rep
   have hsqV : IsPullback (yoneda.map (hrep.fst' (f₀ ≫ y.hom)))
       (yoneda.map (hrep.snd (f₀ ≫ y.hom))) P.toSpace (f₀ ≫ y.hom) :=
     hrep.isPullback' (f₀ ≫ y.hom)
-  have hδe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
+  have hδe : AlgebraicGeometry.Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (hrep.snd (f₀ ≫ y.hom))) :=
     P.etale.property (f₀ ≫ y.hom) _ _ hsqV
-  have hδs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map
+  have hδs : AlgebraicGeometry.Surjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (hrep.snd (f₀ ≫ y.hom))) :=
     P.surjective.property (f₀ ≫ y.hom) _ _ hsqV
   have hbcS : MorphismProperty.IsStableUnderBaseChange
@@ -333,16 +333,16 @@ theorem exists_adapted_chart {Y : AlgebraicSpaces B S hS} (y : Y ⟶ X) :
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   have hinvS : MorphismProperty.IsStableUnderComposition
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) :=
+        MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   have hscS : MorphismProperty.IsStableUnderComposition
       ((MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf) := inferInstance
+        MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf) := inferInstance
   refine ⟨hrep.pullback (f₀ ≫ y.hom), hrep.fst' (f₀ ≫ y.hom),
     yoneda.map (hrep.snd (f₀ ≫ y.hom)) ≫ f₀, ?_, ?_, ?_⟩
   · exact MorphismProperty.comp_mem _ _ _
-      (presheaf_yoneda_map_of_inverseImage B S hS hbcS _ hδs) hf₀s
-  · exact etale_comp_of_scheme B S hS _ f₀ hδe hf₀e
+      (Stacks.AlgebraicGeometry.Space.presheaf_yoneda_map_of_inverseImage B S hS hbcS _ hδs) hf₀s
+  · exact Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS _ f₀ hδe hf₀e
   · exact hsqV.w.trans (Category.assoc _ _ _).symm
 
 /-- **The finality half of Stacks 085U.**  Every algebraic space `Y` over `X` on which the
@@ -356,40 +356,40 @@ of `Y` and now maps to the presenting scheme; on it
 its uniqueness, the same uniqueness identifies the two restrictions of the lift to the kernel
 pair, and `AlgebraicGeometry.existsUnique_desc_of_surjective_etale_atlas` descends it to `Y`
 and makes it unique there. -/
-theorem existsUnique_hom_blowUpAlong' {Y : AlgebraicSpaces B S hS} (y : Y ⟶ X)
-    (hy : IsPullbackDefined B S hS y Z) :
-    ∃! l : Y.obj ⟶ (blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
-      l ≫ (blowUpGlueingData Z P hcU hcR hcRR).toBase = y.hom := by
-  have hlift : ∀ {V : BigFppfOver B S hS} (w : V ⟶ P.U) (a : yoneda.obj V ⟶ Y.obj),
-      IsEtale B S hS a → yoneda.map w ≫ P.toSpace = a ≫ y.hom →
-      ∃! l : yoneda.obj V ⟶ (blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
-        l ≫ (blowUpGlueingData Z P hcU hcR hcRR).toBase = yoneda.map w ≫ P.toSpace :=
-    fun w a ha hsq => existsUnique_hom_relativeProj_blowUpGlueingData Z P hcU hcR hcRR w
-      (isEffectiveCartierDivisor_comap_reesChartIdeal_of_chart Z P y hy w a ha hsq)
-  obtain ⟨V, w, a, has, hae, hsq⟩ := exists_adapted_chart P y
-  obtain ⟨lV, hlV, hlVu⟩ := hlift w a (isEtale_of_presheaf_etale B S hS hae) hsq
+theorem _root_.Stacks.AlgebraicGeometry.Space.existsUnique_hom_blowUpAlong' {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (y : Y ⟶ X)
+    (hy : Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS y Z) :
+    ∃! l : Y.obj ⟶ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
+      l ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase = y.hom := by
+  have hlift : ∀ {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (w : V ⟶ P.U) (a : yoneda.obj V ⟶ Y.obj),
+      Stacks.AlgebraicGeometry.Space.IsEtale B S hS a → yoneda.map w ≫ P.toSpace = a ≫ y.hom →
+      ∃! l : yoneda.obj V ⟶ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
+        l ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase = yoneda.map w ≫ P.toSpace :=
+    fun w a ha hsq => Stacks.AlgebraicGeometry.Space.existsUnique_hom_relativeProj_blowUpGlueingData Z P hcU hcR hcRR w
+      (Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_comap_reesChartIdeal_of_chart Z P y hy w a ha hsq)
+  obtain ⟨V, w, a, has, hae, hsq⟩ := Stacks.AlgebraicGeometry.Space.exists_adapted_chart P y
+  obtain ⟨lV, hlV, hlVu⟩ := hlift w a (Stacks.AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS hae) hsq
   have hrepa : yoneda.relativelyRepresentable a :=
     Functor.relativelyRepresentable.of_diag Y.property.diagonal_representable a
   have hKpb : IsPullback (yoneda.map (hrepa.fst' a)) (yoneda.map (hrepa.snd a)) a a :=
     hrepa.isPullback' a
-  have hk₁e : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hrepa.fst' a)) :=
+  have hk₁e : AlgebraicGeometry.Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrepa.fst' a)) :=
     hae.property a (yoneda.map (hrepa.snd a)) (hrepa.fst' a) hKpb.flip
   have hk₁a : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
+      MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf
       (yoneda.map (hrepa.fst' a) ≫ a) :=
-    etale_comp_of_scheme B S hS _ a hk₁e hae
+    Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS _ a hk₁e hae
   have hsqK : yoneda.map (hrepa.fst' a ≫ w) ≫ P.toSpace =
       (yoneda.map (hrepa.fst' a) ≫ a) ≫ y.hom := by
     rw [Functor.map_comp, Category.assoc, Category.assoc, hsq]
   obtain ⟨lK, hlK, hlKu⟩ := hlift (hrepa.fst' a ≫ w) (yoneda.map (hrepa.fst' a) ≫ a)
-    (isEtale_of_presheaf_etale B S hS hk₁a) hsqK
+    (Stacks.AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS hk₁a) hsqK
   have hk : yoneda.map (hrepa.fst' a) ≫ lV = yoneda.map (hrepa.snd a) ≫ lV := by
     have e₁ : (yoneda.map (hrepa.fst' a) ≫ lV) ≫
-        (blowUpGlueingData Z P hcU hcR hcRR).toBase =
+        (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase =
         yoneda.map (hrepa.fst' a ≫ w) ≫ P.toSpace := by
       rw [Category.assoc, hlV, Functor.map_comp, Category.assoc]
     have e₂ : (yoneda.map (hrepa.snd a) ≫ lV) ≫
-        (blowUpGlueingData Z P hcU hcR hcRR).toBase =
+        (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase =
         yoneda.map (hrepa.fst' a ≫ w) ≫ P.toSpace := by
       rw [Category.assoc, hlV, Functor.map_comp, Category.assoc, hsq, ← Category.assoc,
         ← Category.assoc, hKpb.w]
@@ -397,19 +397,19 @@ theorem existsUnique_hom_blowUpAlong' {Y : AlgebraicSpaces B S hS} (y : Y ⟶ X)
   have hkb : yoneda.map (hrepa.fst' a) ≫ a ≫ y.hom =
       yoneda.map (hrepa.snd a) ≫ a ≫ y.hom := by
     rw [← Category.assoc, ← Category.assoc, hKpb.w]
-  obtain ⟨c, hc, hcu⟩ := AlgebraicGeometry.existsUnique_desc_of_surjective_etale_atlas
+  obtain ⟨c, hc, hcu⟩ := Stacks.AlgebraicGeometry.existsUnique_desc_of_surjective_etale_atlas
     B S hS Y.property.isSheaf a hKpb has hae
-    (blowUpGlueingData Z P hcU hcR hcRR).isAlgebraicSpace_relativeProj.isSheaf lV hk
-  obtain ⟨b₀, hb₀, hbu⟩ := AlgebraicGeometry.existsUnique_desc_of_surjective_etale_atlas
+    (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).isAlgebraicSpace_relativeProj.isSheaf lV hk
+  obtain ⟨b₀, hb₀, hbu⟩ := Stacks.AlgebraicGeometry.existsUnique_desc_of_surjective_etale_atlas
     B S hS Y.property.isSheaf a hKpb has hae X.property.isSheaf (a ≫ y.hom) hkb
-  have hmain : c ≫ (blowUpGlueingData Z P hcU hcR hcRR).toBase = y.hom := by
-    have hca : a ≫ c ≫ (blowUpGlueingData Z P hcU hcR hcRR).toBase = a ≫ y.hom := by
+  have hmain : c ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase = y.hom := by
+    have hca : a ≫ c ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase = a ≫ y.hom := by
       rw [← Category.assoc, hc, hlV, hsq]
-    rw [hbu (c ≫ (blowUpGlueingData Z P hcU hcR hcRR).toBase) hca, hbu y.hom rfl]
-  have huniq : ∀ l : Y.obj ⟶ (blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
-      l ≫ (blowUpGlueingData Z P hcU hcR hcRR).toBase = y.hom → l = c := by
+    rw [hbu (c ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase) hca, hbu y.hom rfl]
+  have huniq : ∀ l : Y.obj ⟶ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).relativeProj,
+      l ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase = y.hom → l = c := by
     intro l hl
-    have hal : (a ≫ l) ≫ (blowUpGlueingData Z P hcU hcR hcRR).toBase =
+    have hal : (a ≫ l) ≫ (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase =
         yoneda.map w ≫ P.toSpace := by
       rw [Category.assoc, hl, hsq]
     exact hcu l (hlVu (a ≫ l) hal)
@@ -439,17 +439,17 @@ registered. -/
 @[stacks 085U "the blowup of an algebraic space along a closed subspace is a final object of \
 the category of those Y over X whose inverse image of the centre is an effective Cartier \
 divisor; both halves, membership and finality"]
-theorem isBlowupAlong_blowUpAlongHom' :
-    IsBlowupAlong B S hS Z (blowUpAlongHom' Z P hcU hcR hcRR) := by
-  refine isBlowupAlong_of_existsUnique_lift
-    (isEffectiveCartierDivisor_exceptionalDivisor' Z P hcU hcR hcRR) fun Y y hy => ?_
-  obtain ⟨l, hl, hlu⟩ := existsUnique_hom_blowUpAlong' Z P hcU hcR hcRR y hy
-  have h1 : (ObjectProperty.homMk l : Y ⟶ blowUpAlong' Z P hcU hcR hcRR) ≫
-      blowUpAlongHom' Z P hcU hcR hcRR = y :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isBlowupAlong_blowUpAlongHom' :
+    Stacks.AlgebraicGeometry.Space.IsBlowupAlong B S hS Z (Stacks.AlgebraicGeometry.Space.blowUpAlongHom' Z P hcU hcR hcRR) := by
+  refine Stacks.AlgebraicGeometry.Space.isBlowupAlong_of_existsUnique_lift
+    (Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_exceptionalDivisor' Z P hcU hcR hcRR) fun Y y hy => ?_
+  obtain ⟨l, hl, hlu⟩ := Stacks.AlgebraicGeometry.Space.existsUnique_hom_blowUpAlong' Z P hcU hcR hcRR y hy
+  have h1 : (ObjectProperty.homMk l : Y ⟶ Stacks.AlgebraicGeometry.Space.blowUpAlong' Z P hcU hcR hcRR) ≫
+      Stacks.AlgebraicGeometry.Space.blowUpAlongHom' Z P hcU hcR hcRR = y :=
     ObjectProperty.hom_ext _ hl
-  have h2 : ∀ m : Y ⟶ blowUpAlong' Z P hcU hcR hcRR,
-      m ≫ blowUpAlongHom' Z P hcU hcR hcRR = y →
-        m = (ObjectProperty.homMk l : Y ⟶ blowUpAlong' Z P hcU hcR hcRR) := by
+  have h2 : ∀ m : Y ⟶ Stacks.AlgebraicGeometry.Space.blowUpAlong' Z P hcU hcR hcRR,
+      m ≫ Stacks.AlgebraicGeometry.Space.blowUpAlongHom' Z P hcU hcR hcRR = y →
+        m = (ObjectProperty.homMk l : Y ⟶ Stacks.AlgebraicGeometry.Space.blowUpAlong' Z P hcU hcR hcRR) := by
     intro m hm
     exact ObjectProperty.hom_ext _
       (hlu m.hom (congrArg (fun k : Y ⟶ X => k.hom) hm))
@@ -465,10 +465,10 @@ algebraic spaces over `S`, which is how the consumers of Tag 085U use finality. 
 registered on `AlgebraicGeometry.Space.isBlowupAlong_blowUpAlongHom'`, of which this statement
 is the projection `AlgebraicGeometry.Space.IsBlowupAlong.existsUnique_lift`, so it carries no
 tag of its own. -/
-theorem existsUnique_lift_blowUpAlongHom' {Y : AlgebraicSpaces B S hS} (y : Y ⟶ X)
-    (hy : IsPullbackDefined B S hS y Z) :
-    ∃! l : Y ⟶ blowUpAlong' Z P hcU hcR hcRR, l ≫ blowUpAlongHom' Z P hcU hcR hcRR = y :=
-  (isBlowupAlong_blowUpAlongHom' Z P hcU hcR hcRR).existsUnique_lift y hy
+theorem _root_.Stacks.AlgebraicGeometry.Space.existsUnique_lift_blowUpAlongHom' {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (y : Y ⟶ X)
+    (hy : Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS y Z) :
+    ∃! l : Y ⟶ Stacks.AlgebraicGeometry.Space.blowUpAlong' Z P hcU hcR hcRR, l ≫ Stacks.AlgebraicGeometry.Space.blowUpAlongHom' Z P hcU hcR hcRR = y :=
+  (Stacks.AlgebraicGeometry.Space.isBlowupAlong_blowUpAlongHom' Z P hcU hcR hcRR).existsUnique_lift y hy
 
 end AlgebraicGeometry.Space
 

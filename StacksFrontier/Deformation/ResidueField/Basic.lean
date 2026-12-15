@@ -89,13 +89,14 @@ object used in Tag 06GS exists in that category.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Change of residue field -/
 
 noncomputable section
-open CategoryTheory CategoryTheory.Limits
-open IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.IsLocalRing
 universe u v w x y z
 
 /-- **Stacks Project, Tag 07W8.** The standing finite tower of fields over the
@@ -588,7 +589,7 @@ public theorem changeOfFieldsProjection_isCofiberedInGroupoids
   let CP := CategoricalPullback p G
   let q : CP ⥤ ArtinianLocalAlgCat.{u, x, w} S.Λ S.l :=
     CategoricalPullback.π₂ p G
-  change q.op.IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids q.op)
   refine ⟨?_, ?_⟩
   · intro V U f X hX
     let P := X.unop
@@ -697,7 +698,7 @@ end
 /-! ### Isomorphism classes after change of residue field -/
 
 noncomputable section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w x y z
 
 /-- The canonical map on isomorphism classes is induced by the fiber inclusion
@@ -707,8 +708,8 @@ public def changeOfFieldsIsoClassMap
     {F : Type y} [Category.{z} F]
     (p : F ⥤ ArtinianLocalAlgCat.{u, max x v, v} S.Λ S.k)
     (B : ArtinianLocalAlgCat.{u, x, w} S.Λ S.l) :
-    Quotient (isIsomorphicSetoid (p.Fiber ((comparisonFunctor S).functor.obj B))) →
-      Quotient (isIsomorphicSetoid ((changeOfFieldsProjection S p).Fiber B)) :=
+    _root_.Quotient (isIsomorphicSetoid (p.Fiber ((comparisonFunctor S).functor.obj B))) →
+      _root_.Quotient (isIsomorphicSetoid ((changeOfFieldsProjection S p).Fiber B)) :=
   Quotient.map (changeOfFieldsFiberInclusion S p B).obj
     (fun _ _ h => ⟨(changeOfFieldsFiberInclusion S p B).mapIso h.some⟩)
 
@@ -742,8 +743,8 @@ public noncomputable def changeOfFieldsIsoClassEquiv
     (p : F ⥤ ArtinianLocalAlgCat.{u, max x v, v} S.Λ S.k)
     (hp : IsCofiberedInGroupoids p)
     (B : ArtinianLocalAlgCat.{u, x, w} S.Λ S.l) :
-    Quotient (isIsomorphicSetoid (p.Fiber ((comparisonFunctor S).functor.obj B))) ≃
-      Quotient (isIsomorphicSetoid ((changeOfFieldsProjection S p).Fiber B)) :=
+    _root_.Quotient (isIsomorphicSetoid (p.Fiber ((comparisonFunctor S).functor.obj B))) ≃
+      _root_.Quotient (isIsomorphicSetoid ((changeOfFieldsProjection S p).Fiber B)) :=
   Equiv.ofBijective (changeOfFieldsIsoClassMap S p B)
     (changeOfFieldsIsoClassMap_bijective S p hp B)
 
@@ -772,7 +773,7 @@ public theorem changeOfFieldsIsoClassMap_naturality
           (⟨Opposite.op a.val, congrArg Opposite.op a.property⟩ :
             p.op.Fiber (Opposite.op ((comparisonFunctor S).functor.obj B)))
           ((comparisonFunctor S).functor.map f).op).property⟩
-    (changeOfFieldsProjection S p).op.isoClassPresheaf.map f.op.op
+    (CategoryTheory.Functor.isoClassPresheaf (changeOfFieldsProjection S p).op).map f.op.op
       (CategoryTheory.Functor.isoClassMk (changeOfFieldsProjection S p).op
         (⟨Opposite.op ((changeOfFieldsFiberInclusion S p B).obj a).val,
           congrArg Opposite.op ((changeOfFieldsFiberInclusion S p B).obj a).property⟩ :
@@ -793,9 +794,9 @@ public theorem changeOfFieldsIsoClassMap_naturality
   let y : q.op.Fiber (Opposite.op C) :=
     ⟨Opposite.op ((changeOfFieldsFiberInclusion S p C).obj a').val,
       congrArg Opposite.op ((changeOfFieldsFiberInclusion S p C).obj a').property⟩
-  change q.op.isoClassPresheaf.map f.op.op (q.op.isoClassMk x) = q.op.isoClassMk y
-  rw [Functor.isoClassPresheaf_map_isoClassMk]
-  apply Functor.isoClassMk_eq_of_iso
+  change (CategoryTheory.Functor.isoClassPresheaf q.op).map f.op.op ((CategoryTheory.Functor.isoClassMk q.op x)) = (CategoryTheory.Functor.isoClassMk q.op y)
+  rw [CategoryTheory.Functor.isoClassPresheaf_map_isoClassMk]
+  apply CategoryTheory.Functor.isoClassMk_eq_of_iso
   let g := (comparisonFunctor S).functor
   let α : Opposite.op a'.val ⟶ Opposite.op a.val :=
     Functor.IsPreFibered.pullbackMap (congrArg Opposite.op a.property) (g.map f).op
@@ -823,7 +824,7 @@ public theorem changeOfFieldsIsoClassMap_naturality
   have : IsGroupoid (q.op.Fiber (Opposite.op C)) :=
     (changeOfFieldsProjection_isCofiberedInGroupoids S p hp).fiber_isGroupoid
       (Opposite.op C)
-  let e : y ⟶ q.op.pullbackFiber x f.op := ⟨β, hβ⟩
+  let e : y ⟶ (CategoryTheory.Functor.pullbackFiber q.op x f.op) := ⟨β, hβ⟩
   exact (asIso e).symm
 
 end
@@ -831,8 +832,8 @@ end
 /-! ### Predeformation categories under change of residue field -/
 
 section
-open CategoryTheory
-open CategoryTheory.Functor Category IsHomLift
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Functor Category IsHomLift
 universe u v w x y z a b c d
 
 /-- The comparison functor `B ↦ B ×_l k` sends the residue-field object `l` of `𝒞_{Λ,l}` to an
@@ -949,7 +950,7 @@ the base and an object of the fiber over `R` determine an object of the fiber ov
 with a morphism to it lifting `f`. -/
 public noncomputable def cofiberedFiberLift
     {E : Type a} {D : Type b} [Category.{c} E] [Category.{d} D]
-    (p : E ⥤ D) (hp : p.op.IsFiberedInGroupoids)
+    (p : E ⥤ D) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p.op))
     {R T : D} (f : R ⟶ T) (X : p.Fiber R) :
     Σ Y : p.Fiber T, {φ : X.val ⟶ Y.val // p.IsHomLift f φ} := by
   rcases X with ⟨X, hX⟩
@@ -975,7 +976,7 @@ unique morphism between any two of its objects transports along an isomorphism o
 objects. -/
 public theorem cofibered_fiber_unique_of_iso
     {E : Type a} {D : Type b} [Category.{c} E] [Category.{d} D]
-    (p : E ⥤ D) (hp : p.op.IsFiberedInGroupoids)
+    (p : E ⥤ D) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p.op))
     {R T : D} (e : R ≅ T)
     (hR : Nonempty (p.Fiber R) ∧
       ∀ X Y : p.Fiber R, Nonempty (Unique (X ⟶ Y))) :
@@ -997,15 +998,15 @@ public theorem cofibered_fiber_unique_of_iso
   let : IsIso ψX := Functor.IsStronglyCocartesian.isIso_of_base_isIso p e.inv ψX
   let : IsIso ψY := Functor.IsStronglyCocartesian.isIso_of_base_isIso p e.inv ψY
   let sourceHom := (hR.2 LX.1 LY.1).some.default
-  let φ : X.val ⟶ Y.val := ψX ≫ sourceHom.val ≫ inv ψY
+  let φ : X.val ⟶ Y.val := ψX ≫ sourceHom.val ≫ CategoryTheory.inv ψY
   have hφ : p.IsHomLift (𝟙 T) φ := by
     let : p.IsHomLift (𝟙 R) sourceHom.val := sourceHom.property
-    let : p.IsHomLift e.hom (inv ψY) := by simpa using IsHomLift.inv p e.inv ψY
+    let : p.IsHomLift e.hom (CategoryTheory.inv ψY) := by simpa using IsHomLift.inv p e.inv ψY
     simpa using (show p.IsHomLift (e.inv ≫ 𝟙 R ≫ e.hom) φ from inferInstance)
   let m : X ⟶ Y := ⟨φ, hφ⟩
   refine ⟨{ default := m, uniq := ?_ }⟩
   intro n
-  let ψXinv : LX.1.val ⟶ X.val := inv ψX
+  let ψXinv : LX.1.val ⟶ X.val := CategoryTheory.inv ψX
   let back (k : X ⟶ Y) : LX.1 ⟶ LY.1 := by
     let : p.IsHomLift e.hom ψXinv := by simpa using IsHomLift.inv p e.inv ψX
     let : p.IsHomLift (𝟙 T) k.val := k.property
@@ -1048,3 +1049,4 @@ public theorem changeOfFieldsProjection_isPredeformationCategory
 end
 
 end Deformation
+end Stacks

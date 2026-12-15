@@ -72,13 +72,15 @@ degree condition.
 * [Stacks Project, Tag 02FY](https://stacks.math.columbia.edu/tag/02FY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An element of `WithBot ℕ∞` smaller than the successor of a natural number `m` is at most
 `m`. -/
@@ -117,14 +119,14 @@ private lemma iSup_lt_natCast {ι : Sort*} {f : ι → WithBot ℕ∞} {n : ℕ}
 
 /-- On a scheme locally of finite type over a field, the transcendence degree of the residue
 field at a point is at most the dimension of the scheme. -/
-theorem toENat_trdeg_le_topologicalKrullDim (k : Type u) [Field k] (Y : Scheme.{u})
-    (q : Y ⟶ Spec (.of k)) [LocallyOfFiniteType q] (y : Y) :
+theorem toENat_trdeg_le_topologicalKrullDim (k : Type u) [Field k] (Y : AlgebraicGeometry.Scheme.{u})
+    (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType q] (y : Y) :
     letI : Algebra k (Y.residueField y) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation y).hom.toAlgebra
     (Cardinal.toENat (Algebra.trdeg k (Y.residueField y)) : WithBot ℕ∞) ≤
       topologicalKrullDim Y := by
   let : Algebra k (Y.residueField y) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation y).hom.toAlgebra
   have : IsLocalRing (Y.presheaf.stalk y) := Y.toLocallyRingedSpace.isLocalRing y
   calc _ ≤ topologicalKrullDimAt Y y :=
         (le_add_of_nonneg_right ringKrullDim_nonneg_of_nontrivial).trans_eq
@@ -137,22 +139,22 @@ theorem toENat_trdeg_le_topologicalKrullDim (k : Type u) [Field k] (Y : Scheme.{
 natural number `n` exactly when the residue field at each of its points has transcendence degree
 less than `n` over the field. -/
 theorem topologicalKrullDim_lt_iff_forall_toENat_trdeg_lt (k : Type u) [Field k]
-    (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [LocallyOfFiniteType q] {Z : Set Y}
+    (Y : AlgebraicGeometry.Scheme.{u}) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType q] {Z : Set Y}
     (hZ : IsClosed Z) (n : ℕ) :
     topologicalKrullDim ↥Z < (n : WithBot ℕ∞) ↔
       ∀ y ∈ Z,
         letI : Algebra k (Y.residueField y) :=
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation y).hom.toAlgebra
         (Cardinal.toENat (Algebra.trdeg k (Y.residueField y)) : WithBot ℕ∞) <
           (n : WithBot ℕ∞) := by
-  let I : Y.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩
+  let I : Y.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩
   let j : I.subscheme ⟶ Y := I.subschemeι
   have hdim : topologicalKrullDim ↥Z = topologicalKrullDim I.subscheme := rfl
   have key : ∀ z : I.subscheme,
       letI : Algebra k (Y.residueField (j z)) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation (j z)).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ Y.Γevaluation (j z)).hom.toAlgebra
       letI : Algebra k (I.subscheme.residueField z) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ q).appTop ≫ I.subscheme.Γevaluation z).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ q).appTop ≫ I.subscheme.Γevaluation z).hom.toAlgebra
       (Cardinal.toENat (Algebra.trdeg k (Y.residueField (j z))) : WithBot ℕ∞) =
         (Cardinal.toENat (Algebra.trdeg k (I.subscheme.residueField z)) : WithBot ℕ∞) :=
     fun z ↦ by rw [trdeg_residueField_of_surjectiveOnStalks k q j z]
@@ -168,10 +170,10 @@ theorem topologicalKrullDim_lt_iff_forall_toENat_trdeg_lt (k : Type u) [Field k]
 /-- The residue field of a fibre at the point through `x` has the same transcendence degree over
 the residue field of `f x`, computed through the structure morphism of the fibre, as the residue
 field of `x` has through the residue field map of `f`. -/
-private lemma toENat_trdeg_fiber_asFiber_eq {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) :
+private lemma toENat_trdeg_fiber_asFiber_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     letI : Algebra (S.residueField (f x)) ((f.fiber (f x)).residueField (f.asFiber x)) :=
-      ((Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
         (f.fiberToSpecResidueField (f x)).appTop ≫
         (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
@@ -181,12 +183,12 @@ private lemma toENat_trdeg_fiber_asFiber_eq {X S : Scheme.{u}} (f : X ⟶ S)
       (Cardinal.toENat (Algebra.trdeg (S.residueField (f x)) (X.residueField x)) :
         WithBot ℕ∞) := by
   let : Algebra (S.residueField (f x)) ((f.fiber (f x)).residueField (f.asFiber x)) :=
-    ((Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField (f x)))).inv ≫
       (f.fiberToSpecResidueField (f x)).appTop ≫
       (f.fiber (f x)).Γevaluation (f.asFiber x)).hom.toAlgebra
   let : Algebra (S.residueField (f x)) (X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra
-  have : IsLocallyNoetherian (f.fiber (f x)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) :=
     isLocallyNoetherian_fiber_of_locallyOfFiniteType f (f x)
   have h1 : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       (Cardinal.toENat (Algebra.trdeg (S.residueField (f x))
@@ -206,10 +208,10 @@ private lemma toENat_trdeg_fiber_asFiber_eq {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- The residue field of a point of a fibre has the same transcendence degree over the residue
 field of the base point as the residue field of its image in the ambient scheme. -/
-private lemma toENat_trdeg_fiber_eq {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+private lemma toENat_trdeg_fiber_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (s : S) (y : f.fiber s) (x : X) (hx : f x = s) (hxy : f.fiberι s y = x) :
     letI : Algebra (S.residueField s) ((f.fiber s).residueField y) :=
-      ((Scheme.ΓSpecIso (.of (S.residueField s))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField s))).inv ≫
         (f.fiberToSpecResidueField s).appTop ≫ (f.fiber s).Γevaluation y).hom.toAlgebra
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
@@ -225,8 +227,8 @@ private lemma toENat_trdeg_fiber_eq {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfF
 
 /-- The transcendence degree of the residue field of a point over the residue field of its image
 is less than any natural number bounding the dimension of the fibre through it from above. -/
-theorem toENat_trdeg_lt_of_topologicalKrullDim_fiber_lt {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) (n : ℕ)
+theorem toENat_trdeg_lt_of_topologicalKrullDim_fiber_lt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (n : ℕ)
     (h : topologicalKrullDim (f.fiber (f x)) < (n : WithBot ℕ∞)) :
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
@@ -239,8 +241,8 @@ theorem toENat_trdeg_lt_of_topologicalKrullDim_fiber_lt {X S : Scheme.{u}} (f : 
 /-- At a point which is generic in the fibre through it, the transcendence degree of the residue
 field over the residue field of its image is the dimension of that fibre. -/
 @[ega "IV 10.6.1" "more general"]
-theorem toENat_trdeg_eq_topologicalKrullDim_fiber {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) (hx : IsGenericPoint (f.asFiber x) Set.univ) :
+theorem toENat_trdeg_eq_topologicalKrullDim_fiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hx : IsGenericPoint (f.asFiber x) Set.univ) :
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
     (Cardinal.toENat (Algebra.trdeg (S.residueField (f x)) (X.residueField x)) :
@@ -255,8 +257,8 @@ type, let `F` be a quasi-coherent `𝒪_X`-module of finite type, let `n` be a n
 let `s` be a point of `S`. The closed subset of the fibre over `s` where `F` is not flat over `S`
 has dimension less than `n` if and only if `trdeg_{κ(s)} κ(x) < n` at every point `x` over `s`
 where `F` is not flat over `S`. -/
-theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff_at {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ)
+theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff_at {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ)
     (s : S) :
     topologicalKrullDim
         ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)} <
@@ -277,16 +279,16 @@ theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff_at {X S : Scheme.{u}} 
       rwa [f.fiberι_asFiber]
     exact (toENat_trdeg_fiber_eq f (f x) (f.asFiber x) x rfl
       (f.fiberι_asFiber x)).symm.trans_lt (h (f.asFiber x) hmem)
-  · exact (toENat_trdeg_fiber_eq f s y (f.fiberι s y) (f.apply_fiberι s y) rfl).trans_lt
-      (h (f.fiberι s y) (f.apply_fiberι s y) hy)
+  · exact (toENat_trdeg_fiber_eq f s y (f.fiberι s y) ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s y)) rfl).trans_lt
+      (h (f.fiberι s y) ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s y)) hy)
 
 /-- **Stacks Project, Tag 0CWF.** Let `f : X ⟶ S` be locally of finite type, let `F` be a
 quasi-coherent `𝒪_X`-module of finite type and let `n` be a natural number. The closed subset of
 each fibre where `F` is not flat over `S` has dimension less than `n` if and only if
 `trdeg_{κ(f x)} κ(x) < n` at every point `x` where `F` is not flat over `S`. -/
 @[stacks 0CWF "the dimension criterion"]
-theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ) :
+theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ) :
     (∀ s : S, topologicalKrullDim
         ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)} <
           (n : WithBot ℕ∞)) ↔
@@ -304,23 +306,23 @@ theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff {X S : Scheme.{u}} (f 
 non-flat locus has dimension less than `n` in every fibre of `f`, then the same holds for the
 pullback of `F` along any base change of `f`. -/
 @[stacks 0CWF "stability under base change"]
-theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_of_isPullback {X S S' X' : Scheme.{u}}
+theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_of_isPullback {X S S' X' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'} (hsq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ)
     (hF : ∀ s : S, topologicalKrullDim
         ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)} <
           (n : WithBot ℕ∞)) (s' : S') :
     topologicalKrullDim
         ↥{y : f'.fiber s' | ¬ IsFlatOverAt f'.toLRSHom.toShHom
-            ((Scheme.Modules.pullback g').obj F) (f'.fiberι s' y)} < (n : WithBot ℕ∞) := by
-  have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
-  have : ((Scheme.Modules.pullback g').obj F).IsQuasicoherent :=
+            ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) (f'.fiberι s' y)} < (n : WithBot ℕ∞) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback hsq inferInstance
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent X'.toRingedSpace X.toRingedSpace
       g'.toLRSHom.toShHom F ‹F.IsQuasicoherent›
-  have : ((Scheme.Modules.pullback g').obj F).IsFiniteType :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType g'.toLRSHom.toShHom F
   refine (topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff f'
-    ((Scheme.Modules.pullback g').obj F) n).2 (fun x' hx' ↦ ?_) s'
+    ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) n).2 (fun x' hx' ↦ ?_) s'
   have hnf : ¬ IsFlatOverAt f.toLRSHom.toShHom F (g' x') := fun hflat ↦
     hx' (@modulePullback_isFlatOverAt X S S' X' f g g' f' hsq F ‹F.IsQuasicoherent› x' hflat)
   exact lt_of_le_of_lt (WithBot.coe_le_coe.mpr (Cardinal.toENat.monotone'
@@ -330,3 +332,4 @@ theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_of_isPullback {X S S' X' :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -96,7 +96,7 @@ theorem exists_isIntegral_loc [Algebra.FiniteType R B] [Algebra.IsAlgebraic R B]
   have hhu : IsUnit (algebraMap R (Localization.Away h) h) :=
     IsLocalization.Away.algebraMap_isUnit h
   have hunit : ∀ b ∈ s, IsUnit (algebraMap R (Localization.Away h) (y b)) := fun b hb =>
-    isUnit_of_dvd_unit (map_dvd _ ((Finset.dvd_prod_of_mem y hb).trans hdvd)) hhu
+    isUnit_of_dvd_unit (_root_.map_dvd _ ((Finset.dvd_prod_of_mem y hb).trans hdvd)) hhu
   let S := (integralClosure (Localization.Away h) (Loc B h)).restrictScalars R
   have hle : Algebra.adjoin R (s : Set B) ≤ S.comap (IsScalarTower.toAlgHom R B (Loc B h)) := by
     rw [Algebra.adjoin_le_iff]
@@ -202,7 +202,7 @@ theorem exists_finite_etale_localization [IsDedekindDomain R] [Algebra.FiniteTyp
     rw [← basicOpen_subset_unramifiedLocus_iff]
     refine subset_trans ?_ (basicOpen_subset_unramifiedLocus_iff.2 hfu)
     intro p hp hpf
-    exact hp (Ideal.mem_of_dvd _ (hfr.trans (map_dvd _ (dvd_mul_left r g₁))) hpf)
+    exact hp (Ideal.mem_of_dvd _ (hfr.trans (_root_.map_dvd _ (dvd_mul_left r g₁))) hpf)
   have : FormallyUnramified R (Loc B g) := FormallyUnramified.of_equiv
     ((IsLocalization.algEquiv (Submonoid.powers c) (Localization.Away c) (Loc B g)).restrictScalars
       R)

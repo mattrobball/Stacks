@@ -45,15 +45,17 @@ relative spectrum is an object of the ambient big fppf site.
   of the chart restriction is an object of the ambient big fppf site.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Cardinal Opposite
+open _root_.CategoryTheory _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS}
 
 /-! ### Restriction of sheaves of rings along the Zariski opens of a chart -/
@@ -73,10 +75,10 @@ sheaf of the chart's scheme, componentwise by `AlgebraicGeometry.Scheme.restrict
 def chartStructureSheafIso (V : SmallEtale B S hS X.obj) :
     (chartOpensPushforward B S hS V).obj (structureSheaf B S hS X.obj X.property) ≅
       (chartScheme V).sheaf where
-  hom := ⟨(Scheme.restrictFunctorΓ (X := chartScheme V)).hom⟩
-  inv := ⟨(Scheme.restrictFunctorΓ (X := chartScheme V)).inv⟩
-  hom_inv_id := Sheaf.hom_ext (Scheme.restrictFunctorΓ (X := chartScheme V)).hom_inv_id
-  inv_hom_id := Sheaf.hom_ext (Scheme.restrictFunctorΓ (X := chartScheme V)).inv_hom_id
+  hom := ⟨(AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).hom⟩
+  inv := ⟨(AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv⟩
+  hom_inv_id := Sheaf.hom_ext (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).hom_inv_id
+  inv_hom_id := Sheaf.hom_ext (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv_hom_id
 
 /-! ### Restriction of an algebra sheaf to an étale scheme chart -/
 
@@ -213,3 +215,4 @@ theorem contains_relativeSpec_restrictToChartScheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

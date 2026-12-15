@@ -38,6 +38,7 @@ which the two are used together.
 * [Stacks Project, Tag 096V](https://stacks.math.columbia.edu/tag/096V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
@@ -146,3 +147,4 @@ theorem isIndZariski_localization (M : Submonoid A) :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

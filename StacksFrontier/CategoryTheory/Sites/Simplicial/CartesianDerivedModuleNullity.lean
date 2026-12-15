@@ -43,20 +43,21 @@ All names are in the namespace `CategoryTheory.SimplicialSiteSituation`.
 * [Stacks Project, Tag 0D9B](https://stacks.math.columbia.edu/tag/0D9B)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-open AlgebraicGeometry Stacks.Cohomology.DerivedPushforward
+open _root_.AlgebraicGeometry Stacks.Cohomology.DerivedPushforward
 open StacksDraft.BrutalPostnikov
 
 attribute [local instance] HasDerivedCategory.standard
@@ -126,3 +127,4 @@ theorem eq_zero_of_derivedComponentModule_zero
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

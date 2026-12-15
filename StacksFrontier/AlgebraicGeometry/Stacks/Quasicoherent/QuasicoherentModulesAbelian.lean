@@ -48,16 +48,18 @@ that choice.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 0GQL**: `QCoh(𝒪_𝒳)` is abelian, for every algebraic stack `𝒳` (also **Stacks 06WV**
@@ -112,11 +114,11 @@ theorem injective_and_range_eq_ker_of_isLimit_kernelFork
   have hT : T.Exact := ShortComplex.exact_of_f_is_kernel _
     (hc.ofIsoLimit (Fork.ext (Iso.refl _) (Category.id_comp _)))
   have : Mono T.f := mono_of_isLimit_fork hc
-  have hQk := DeltaFunctor.isIso_map_coreflectionComparison_of_exact adj L
+  have hQk := CategoryTheory.DeltaFunctor.isIso_map_coreflectionComparison_of_exact adj L
     (lqcohSheafFbcFppfModules_quasicoherentInclusion B E h S hS 𝒳) hT
-  let k := DeltaFunctor.coreflectionComparison (i := i) T
-  let K := (DeltaFunctor.coreflectionKernelSequence (i := i) T).X₁
-  have hK : L K := DeltaFunctor.prop_coreflectionKernelSequence_X₁ L
+  let k := CategoryTheory.DeltaFunctor.coreflectionComparison (i := i) T
+  let K := (CategoryTheory.DeltaFunctor.coreflectionKernelSequence (i := i) T).X₁
+  have hK : L K := CategoryTheory.DeltaFunctor.prop_coreflectionKernelSequence_X₁ L
     (lqcohSheafFbcFppfModules_quasicoherentInclusion B E h S hS 𝒳) T
   let t := adj.homEquiv _ _ k
   have hfac : i.map t ≫ adj.counit.app K = k :=
@@ -139,10 +141,11 @@ theorem injective_and_range_eq_ker_of_isLimit_kernelFork
       k.val.app (op x) ≫ (kernel.ι (i.map φ)).val.app (op x) := by
     rw [← PresheafOfModules.comp_app, ← SheafOfModules.comp_val]
     exact congrArg (fun g => g.val.app (op x))
-      (DeltaFunctor.coreflectionComparison_ι (i := i) T).symm
+      (CategoryTheory.DeltaFunctor.coreflectionComparison_ι (i := i) T).symm
   rw [hcomp]
   refine ⟨hinj.comp hk.1, ?_⟩
   rwa [ModuleCat.hom_comp, LinearMap.range_comp_of_range_eq_top _
     (LinearMap.range_eq_top.2 hk.2)]
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

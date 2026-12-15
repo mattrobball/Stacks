@@ -49,6 +49,7 @@ the fibres of `C_{X/Λ}` have objects in `Type (u + 1)` and morphisms in `Type u
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 open Stacks.Sites.FibredCategory.FibredCategorySituation in
 attribute [local instance] hasPointwiseLeftDerivedFunctor_abelianLowerShriekOnHomotopy
 attribute [local instance]
@@ -57,16 +58,17 @@ attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.h
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sites.FibredCategory.FibredCategorySituation
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-  (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+  (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- The Zariski site of `X` has fibre products. -/
 theorem hasPullbacks_fibredCategorySituation_base :
@@ -98,7 +100,7 @@ theorem standardResolutionChart_computes_derivedLowerShriek :
     (∀ (U : X.Opens) (W : (openFunctor (Λ := Λ) (X := X) (structureMap := structureMap)).Fiber U),
       ∃ f : (standardResolutionFibreChart Λ X structureMap U).op ⋙ yoneda.obj W ⟶
           (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-        SimplicialObject.homotopyEquivalences (Type u) f) ∧
+        CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f) ∧
     (∀ (F : Sheaf (fibredCategorySituation Λ X structureMap).topology AddCommGrpCat.{u + 1})
       (U : (fibredCategorySituation Λ X structureMap).base.C) (n : ℕ),
       Nonempty (((((fibredCategorySituation Λ X structureMap).pointMooreComplex
@@ -140,3 +142,5 @@ theorem standardResolutionChart_computes_derivedLowerShriek :
       (exists_homotopyEquivalences_standardResolutionChart Λ X structureMap) F⟩
 
 end AlgebraicGeometry.PolynomialChart
+end
+end Stacks

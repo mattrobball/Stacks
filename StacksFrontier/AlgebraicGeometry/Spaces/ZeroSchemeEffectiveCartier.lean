@@ -80,9 +80,10 @@ every point on which `L` is trivial, and there the nonzerodivisor is `l₀(s)`.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -194,7 +195,7 @@ theorem isRegularSection_of_isEffectiveCartierDivisor_zeroScheme
     let R := (Stacks.SheafOfModules.Tensor.ringSheaf E.O).obj.obj (op W)
     let : CommRing R := inferInstanceAs (CommRing (E.O.obj.obj (op W)))
     let eRL : L.val.obj (op W) ≃ₗ[R] R :=
-      ((SheafOfModules.evaluation ((Stacks.SheafOfModules.Tensor.ringSheaf E.O).over VL)
+      ((_root_.SheafOfModules.evaluation ((Stacks.SheafOfModules.Tensor.ringSheaf E.O).over VL)
         (op (Over.mk gL))).mapIso eL).toLinearEquiv
     have hb : ∀ x : L.val.obj (op W), eRL x • eRL.symm 1 = x := fun x => by
       apply eRL.injective
@@ -305,7 +306,7 @@ theorem exists_affine_chart_unitIso_of_isFiniteLocallyFreeOfRank_one
       CostructuredArrow.w ι.hom]
   refine ⟨V', q.class B S hS _, haff', ?_,
     ⟨unitIsoRestrict (smallEtaleRingedSite B S hS X.obj X.property) _ ι
-      (@asIso _ _ _ _ (ιf default) (Limits.isIso_cofan_inj_of_unique ιf hcolim))⟩⟩
+      (@asIso _ _ _ _ (ιf default) (CategoryTheory.Limits.isIso_cofan_inj_of_unique ιf hcolim))⟩⟩
   have hstep : pointsMap B S hS _ V'.obj.hom (q.class B S hS _) =
       pointsMap B S hS _ U.obj.hom
         (pointsMap B S hS _ (yoneda.map (ι.hom.left ≫ (k i).hom.left))
@@ -338,7 +339,7 @@ theorem exists_isRegular_span_definingIdealAt_zeroScheme_of_unitIso
   let R := (Stacks.SheafOfModules.Tensor.ringSheaf E.O).obj.obj (op V)
   let : CommRing R := inferInstanceAs (CommRing (E.O.obj.obj (op V)))
   let eRL : L.val.obj (op V) ≃ₗ[R] R :=
-    ((SheafOfModules.evaluation ((Stacks.SheafOfModules.Tensor.ringSheaf E.O).over V)
+    ((_root_.SheafOfModules.evaluation ((Stacks.SheafOfModules.Tensor.ringSheaf E.O).over V)
       (op (Over.mk (𝟙 V)))).mapIso e.symm).toLinearEquiv
   have hb : ∀ x : L.val.obj (op V), eRL x • eRL.symm 1 = x := fun x => eRL.injective (by simp)
   have hmul : Function.Injective (fun r : R => r * eRL (s.eval (op V))) :=
@@ -396,3 +397,4 @@ theorem isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

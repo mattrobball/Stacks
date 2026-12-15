@@ -79,19 +79,21 @@ is not claimed here.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every étale morphism of schemes is smooth, so every étale covering family is a smooth
 covering family. -/
 private theorem etalePrecoverage_le_smoothPrecoverage :
-    Scheme.etalePrecoverage.{u} ≤
-      Scheme.precoverage (@Smooth.{u} : MorphismProperty Scheme.{u}) :=
-  Scheme.precoverage_mono fun _ _ f hf => by
-    let : Etale f := hf
+    AlgebraicGeometry.Scheme.etalePrecoverage.{u} ≤
+      AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.Scheme.precoverage_mono fun _ _ f hf => by
+    let : AlgebraicGeometry.Etale f := hf
     infer_instance
 
 /-! ### Item (1): locally Noetherian -/
@@ -108,7 +110,7 @@ This is Stacks 0368, which gives the fppf case, read through the inclusion of th
 precoverage in the fppf one. -/
 @[stacks 03E7 "item (2): Jacobson, by Stacks 0368"]
 instance jacobsonSpace_isLocal_etale :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => JacobsonSpace X) Scheme.etalePrecoverage :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X) AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le Scheme.etalePrecoverage_le_fppfPrecoverage
 
 /-! ### Item (3): locally Noetherian and `(S_k)` -/
@@ -121,8 +123,8 @@ precoverage in the syntomic one. -/
 @[stacks 03E7 "item (3): locally Noetherian and (S_k), by Stacks 036A"]
 instance isLocallyNoetherian_and_hasPropertySk_isLocal_etale (k : ℕ) :
     ObjectProperty.IsLocal
-      (fun X : Scheme.{u} => ∃ h : IsLocallyNoetherian X, @HasPropertySk X h k)
-      Scheme.etalePrecoverage :=
+      (fun X : AlgebraicGeometry.Scheme.{u} => ∃ h : AlgebraicGeometry.IsLocallyNoetherian X, @HasPropertySk X h k)
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le Scheme.etalePrecoverage_le_syntomicPrecoverage
 
 /-! ### Item (4): Cohen-Macaulay -/
@@ -134,7 +136,7 @@ This is Stacks 036B, which gives the syntomic case, read through the inclusion o
 precoverage in the syntomic one. -/
 @[stacks 03E7 "item (4): Cohen-Macaulay, by Stacks 036B"]
 instance isCohenMacaulay_isLocal_etale :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsCohenMacaulay X) Scheme.etalePrecoverage :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsCohenMacaulay X) AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le Scheme.etalePrecoverage_le_syntomicPrecoverage
 
 /-! ### Item (5): Gorenstein -/
@@ -142,9 +144,9 @@ instance isCohenMacaulay_isLocal_etale :
 /-- A scheme étale over a Gorenstein scheme is Gorenstein: it is locally Noetherian because
 an étale morphism is locally of finite type, and the Gorenstein condition on a stalk is
 unchanged by an étale morphism. -/
-theorem isGorenstein_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] [IsGorenstein Y] :
+theorem isGorenstein_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] [IsGorenstein Y] :
     IsGorenstein X := by
-  have hN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have hN : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   refine (isGorenstein_iff X).2 ⟨hN, fun x => ?_⟩
   obtain ⟨hNx, hGx⟩ := (noetherianGorenstein_iff_of_etale f x).2
     ⟨inferInstance, IsGorenstein.isGorensteinLocalRing (f x)⟩
@@ -152,7 +154,7 @@ theorem isGorenstein_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] [IsGore
 
 /-- Gorensteinness of schemes is closed under isomorphisms, an isomorphism being étale. -/
 private instance isGorenstein_isClosedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms (fun X : Scheme.{u} => IsGorenstein X) :=
+    ObjectProperty.IsClosedUnderIsomorphisms (fun X : AlgebraicGeometry.Scheme.{u} => IsGorenstein X) :=
   ⟨fun e hX => by
     have : IsGorenstein _ := hX
     exact isGorenstein_of_etale e.inv⟩
@@ -167,19 +169,19 @@ of the base is item (1), and the Gorenstein condition on the stalk at a point of
 transported from a point of a member of the family above it. -/
 @[stacks 03E7 "item (5): Gorenstein, the étale case of Stacks 0C01"]
 instance isGorenstein_isLocal_etale :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsGorenstein X) Scheme.etalePrecoverage where
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsGorenstein X) AlgebraicGeometry.Scheme.etalePrecoverage where
   component {X R} hR Y f hf hX := by
-    have : Etale f := hR.2 hf
+    have : AlgebraicGeometry.Etale f := hR.2 hf
     have : IsGorenstein X := hX
     exact isGorenstein_of_etale f
   of_presieve {X R} hR H := by
-    have hN : IsLocallyNoetherian X :=
-      ObjectProperty.of_presieve (P := fun X : Scheme.{u} => IsLocallyNoetherian X) hR
+    have hN : AlgebraicGeometry.IsLocallyNoetherian X :=
+      ObjectProperty.of_presieve (P := fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) hR
         fun _ _ hf => (H hf).toIsLocallyNoetherian
     refine (isGorenstein_iff X).2 ⟨hN, fun x => ?_⟩
     obtain ⟨Y, f, hf, y, hy⟩ :=
-      (Presieve.mem_comap_jointlySurjectivePrecoverage_iff Scheme.forget).1 hR.1 x
-    have : Etale f := hR.2 hf
+      (Presieve.mem_comap_jointlySurjectivePrecoverage_iff AlgebraicGeometry.Scheme.forget).1 hR.1 x
+    have : AlgebraicGeometry.Etale f := hR.2 hf
     have hY : IsGorenstein Y := H hf
     subst hy
     obtain ⟨hNy, hGy⟩ := (noetherianGorenstein_iff_of_etale f y).1
@@ -205,8 +207,8 @@ precoverage in the smooth one. -/
   ega "IV 17.5.8" "(iii), special case"]
 instance isLocallyNoetherian_and_isRegularInCodimension_isLocal_etale (k : ℕ) :
     ObjectProperty.IsLocal
-      (fun X : Scheme.{u} => IsLocallyNoetherian X ∧ IsRegularInCodimension X k)
-      Scheme.etalePrecoverage :=
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X ∧ IsRegularInCodimension X k)
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le etalePrecoverage_le_smoothPrecoverage
 
 /-! ### Item (9): regular -/
@@ -218,3 +220,4 @@ add_to_stacks 03E7 "item (9): regular, by Stacks 036D" isRegular_isLocal_etale
 add_to_stacks 03E7 "item (10): Nagata, by Stacks 036E" isNagataScheme_isLocal_etale
 
 end AlgebraicGeometry
+end Stacks

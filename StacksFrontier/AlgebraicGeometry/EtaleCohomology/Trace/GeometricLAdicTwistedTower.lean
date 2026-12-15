@@ -32,7 +32,7 @@ derived category, which is therefore a local instance here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius Stacks.InverseSystem
 
 universe u
@@ -41,20 +41,20 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- Pasting two commutative squares: `a ≫ b = c ≫ e` and `e ≫ y = x ≫ z` give
 `a ≫ b ≫ y = (c ≫ x) ≫ z`. -/
@@ -70,7 +70,7 @@ public theorem LAdicSheaf.levelComplexMap_levelComplexTransition {F G : LAdicShe
       LAdicSheaf.levelComplexTransition B X ℓ F n ≫
         (etaleModuleRestrictScalars (levelCast ℓ n) X.obj).mapCochainComplexPlus.map
           (LAdicSheaf.levelComplexMap φ n) := by
-  let E := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))
+  let E := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))
   have h₁ := congrArg E.functor.map (φ.naturality n)
   rw [Functor.map_comp, Functor.map_comp] at h₁
   have h₂ := (sheafEquivRestrictScalarsIso B X.obj X.property (levelCast ℓ n)).inv.naturality
@@ -78,13 +78,13 @@ public theorem LAdicSheaf.levelComplexMap_levelComplexTransition {F G : LAdicShe
   have h₃ : E.functor.map (φ.app (n + 1)) ≫ LAdicSheaf.etaleTransition B X ℓ G n =
       LAdicSheaf.etaleTransition B X ℓ F n ≫
         (etaleModuleRestrictScalars (levelCast ℓ n) X.obj).map
-          ((SmallEtale.sheafEquiv B X.obj X.property
+          ((sheafEquiv B X.obj X.property
             (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.map (φ.app n)) := by
     simp only [LAdicSheaf.etaleTransition]
     exact comp_comp_eq_of_comm_squares h₁ h₂
   have h₄ := (HomologicalComplex.singleMapHomologicalComplex
     (etaleModuleRestrictScalars (levelCast ℓ n) X.obj) (ComplexShape.up ℤ) 0).inv.naturality
-      ((SmallEtale.sheafEquiv B X.obj X.property
+      ((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.map (φ.app n))
   have h₅ := congrArg (HomologicalComplex.single (EtaleModules.{u, 0}
     (ZMod (ℓ ^ (n + 1 + 1))) X.obj) (ComplexShape.up ℤ) 0).map h₃
@@ -93,13 +93,13 @@ public theorem LAdicSheaf.levelComplexMap_levelComplexTransition {F G : LAdicShe
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- **The tower `Kₙ = RΓ_c(X_k̄, Fₙ)` twisted by `ψ : F ⟶ F`**: the endomorphisms are
 `π_X^* ≫ ψ_*`. -/
 public def LAdicSheaf.geometricPerfectTowerTwist (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n)))) (ψ : F ⟶ F) :
@@ -151,7 +151,7 @@ public theorem LAdicSheaf.padicCoefficientComplexLevelIso_hom_naturality
   have h₄ := (HomologicalComplex.singleMapHomologicalComplex
     (etaleModuleRestrictScalars (PadicInt.toZModPow (n + 1)) X.obj)
       (ComplexShape.up ℤ) 0).inv.naturality
-      ((SmallEtale.sheafEquiv B X.obj X.property
+      ((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.map (φ.app n))
   have h₅ := congrArg (HomologicalComplex.single (EtaleModules.{u, 0} ℤ_[ℓ] X.obj)
     (ComplexShape.up ℤ) 0).map h₂
@@ -161,7 +161,7 @@ public theorem LAdicSheaf.padicCoefficientComplexLevelIso_hom_naturality
 /-- The endomorphism `Hⁱ(ψ_*)` of `Hⁱ_c(X_k̄, Fₙ)`, as a map of `ℤ_ℓ`-modules on the level
 cohomology of the tower. -/
 public def LAdicSheaf.levelCohomologyMap (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n)))) (ψ : F ⟶ F) (i : ℤ) (n : ℕ) :
@@ -176,7 +176,7 @@ public def LAdicSheaf.levelCohomologyMap (F : LAdicSheaf B X ℓ)
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- **The level isomorphisms carry `ψ_*` to `Hⁱ(ψ_*)` on the level cohomology.** -/
 public theorem LAdicSheaf.geometricLevelCohomologyIso_map (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n)))) (ψ : F ⟶ F) (i : ℤ) (n : ℕ) :
@@ -196,7 +196,7 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- The twisted endomorphisms of the level cohomology are `Hⁱ(ψ_*) ∘ Hⁱ(π_X^*)`. -/
 public theorem LAdicSheaf.levelCohomologyEndoSystem_geometricPerfectTowerTwist
     (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n)))) (ψ : F ⟶ F) (i : ℤ) (n : ℕ) :
@@ -216,7 +216,7 @@ public theorem LAdicSheaf.levelCohomologyEndoSystem_geometricPerfectTowerTwist
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- **The system isomorphism carries `π_X^* ≫ ψ_*` to the endomorphisms of the twisted tower.** -/
 public theorem LAdicSheaf.geometricLevelCohomologySystemIso_twist (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n)))) (ψ : F ⟶ F) (i : ℤ) :
@@ -240,7 +240,7 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 levels whose `RΓ_c(X_k̄, Fₙ)` are perfect and `ψ : F ⟶ F`, the alternating sum of the traces of
 `π_X^* ≫ ψ_*` on `Hⁱ_c(X_k̄, F) ⊗ ℚ_ℓ` is the ℓ-adic trace of the twisted tower. -/
 public theorem LAdicSheaf.alternating_trace_comp_of_flat (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n)))) (ψ : F ⟶ F) :

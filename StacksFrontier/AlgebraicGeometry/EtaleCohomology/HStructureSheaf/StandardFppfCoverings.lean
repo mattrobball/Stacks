@@ -45,13 +45,15 @@ iterated fibre products have affine underlying schemes. These are the hypotheses
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The fppf precoverage is stable under composition -/
 
@@ -62,7 +64,7 @@ theorem map_ofArrows_mem_fppfPrecoverage {ι : Type (u + 1)} {X₀ : BigHOver B 
     (hR : Presieve.ofArrows X f ∈ fppfPrecoverage B S hS X₀) :
     Presieve.ofArrows (fun i ↦ (BigHOver.toScheme B S hS).obj (X i))
         (fun i ↦ (BigHOver.toScheme B S hS).map (f i)) ∈
-      Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X₀) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X₀) := by
   obtain ⟨E, hE, hEf⟩ := hR
   rw [PreZeroHypercover.presieve₀_map, hE, Presieve.map_ofArrows] at hEf
   exact hEf
@@ -72,7 +74,7 @@ instance fppfPrecoverage_isStableUnderComposition :
     (fppfPrecoverage B S hS).IsStableUnderComposition where
   comp_mem_coverings {ι} {X₀} {X} f hf {σ} {Y} g hg := by
     refine ⟨⟨Σ i, σ i, fun p ↦ Y _ p.2, fun p ↦ g _ _ ≫ f _⟩, rfl, ?_⟩
-    have h := Precoverage.comp_mem_coverings (J := Scheme.fppfPrecoverage)
+    have h := Precoverage.comp_mem_coverings (J := AlgebraicGeometry.Scheme.fppfPrecoverage)
       (fun i ↦ (BigHOver.toScheme B S hS).map (f i))
       (map_ofArrows_mem_fppfPrecoverage B S hS f hf)
       (fun i j ↦ (BigHOver.toScheme B S hS).map (g i j))
@@ -84,7 +86,7 @@ instance fppfPrecoverage_hasIsos : (fppfPrecoverage B S hS).HasIsos where
   mem_coverings_of_isIso {X Y} f _ := by
     refine ⟨⟨PUnit.{u + 2}, fun _ ↦ X, fun _ ↦ f⟩, Presieve.ofArrows_pUnit _, ?_⟩
     have : IsIso ((BigHOver.toScheme B S hS).map f) := inferInstance
-    have h := Scheme.Hom.singleton_mem_fppfPrecoverage ((BigHOver.toScheme B S hS).map f)
+    have h := AlgebraicGeometry.Scheme.Hom.singleton_mem_fppfPrecoverage ((BigHOver.toScheme B S hS).map f)
     simp [PreZeroHypercover.presieve₀, PreZeroHypercover.map, Presieve.ofArrows_pUnit]
 
 /-- **Covering sieves of the fppf topology.** A sieve of the big h category over `S` covers in the
@@ -93,7 +95,7 @@ family of morphisms of schemes is an fppf covering. -/
 theorem mem_fppfTopology_iff {X : BigHOver B S hS} {R : Sieve X} :
     R ∈ fppfTopology B S hS X ↔ ∃ E : PreZeroHypercover.{u + 1} X,
       (E.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-        Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X) ∧ E.presieve₀ ≤ R.arrows := by
+        AlgebraicGeometry.Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X) ∧ E.presieve₀ ≤ R.arrows := by
   rw [Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition]
   refine ⟨?_, ?_⟩
   · rintro ⟨_, ⟨E, rfl, hE⟩, hle⟩
@@ -105,24 +107,24 @@ theorem mem_fppfTopology_iff {X : BigHOver B S hS} {R : Sieve X} :
 
 /-- An affine scheme locally of finite type over a scheme of the big h site is again in the
 site. -/
-theorem size_lt_cutoff_of_isAffine_of_locallyOfFiniteType {X Y : Scheme.{u}} [IsAffine X]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (hY : Y.size < B.cutoff) : X.size < B.cutoff := by
-  have hcov : (⨆ _ : ULift.{u} Unit, (⟨⊤, isAffineOpen_top X⟩ : X.affineOpens).val) = ⊤ := by
+theorem size_lt_cutoff_of_isAffine_of_locallyOfFiniteType {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (hY : (AlgebraicGeometry.Scheme.size Y) < B.cutoff) : (AlgebraicGeometry.Scheme.size X) < B.cutoff := by
+  have hcov : (⨆ _ : ULift.{u} Unit, (⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ : X.affineOpens).val) = ⊤ := by
     ext x; simp
-  have hI : Cardinal.mk (ULift.{u} Unit) ≤ Y.size ^ Cardinal.aleph0 :=
+  have hI : Cardinal.mk (ULift.{u} Unit) ≤ (AlgebraicGeometry.Scheme.size Y) ^ Cardinal.aleph0 :=
     calc
       Cardinal.mk (ULift.{u} Unit) ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0
-      _ ≤ Y.size := Scheme.aleph0_le_size _
-      _ ≤ Y.size ^ Cardinal.aleph0 := Cardinal.self_le_power _ (by simp)
+      _ ≤ (AlgebraicGeometry.Scheme.size Y) := Scheme.aleph0_le_size _
+      _ ≤ (AlgebraicGeometry.Scheme.size Y) ^ Cardinal.aleph0 := Cardinal.self_le_power _ (by simp)
   exact Scheme.size_lt_of_locallyOfFiniteType_of_affineCover B.aleph0_lt_cutoff
-    B.cutoff_isStrongPrelimit f (fun _ => ⟨⊤, isAffineOpen_top X⟩) hcov hI hY
+    B.cutoff_isStrongPrelimit f (fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩) hcov hI hY
 
 /-- **Standard fppf coverings of the site.** A family of morphisms of the big h category over
 `S` with target an object with affine underlying scheme is a *standard fppf covering* when its
 underlying family of morphisms of schemes is a standard fppf covering of Stacks 03X9: finitely
 many affine sources, flat morphisms of finite presentation, jointly surjective. -/
 def IsStandardFppf {U : BigHOver B S hS} (E : PreZeroHypercover.{u} U) : Prop :=
-  ∃ _ : IsAffine ((BigHOver.toScheme B S hS).obj U),
+  ∃ _ : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U),
     IsStandardCovering .fppf (fun i ↦ (BigHOver.toScheme B S hS).obj (E.X i))
       (fun i ↦ (BigHOver.toScheme B S hS).map (E.f i))
 
@@ -137,8 +139,8 @@ theorem IsStandardFppf.finite {U : BigHOver B S hS} {E : PreZeroHypercover.{u} U
 /-- The target and the members of a standard fppf covering have affine underlying schemes. -/
 theorem IsStandardFppf.isAffine {U : BigHOver B S hS} {E : PreZeroHypercover.{u} U}
     (h : IsStandardFppf B S hS E) :
-    IsAffine ((BigHOver.toScheme B S hS).obj U) ∧
-      ∀ i, IsAffine ((BigHOver.toScheme B S hS).obj (E.X i)) := by
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U) ∧
+      ∀ i, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (E.X i)) := by
   obtain ⟨hU, h⟩ := h
   exact ⟨hU, h.affine_source⟩
 
@@ -155,13 +157,13 @@ theorem IsStandardFppf.sieve₀_mem_fppfTopology {U : BigHOver B S hS}
     rintro _ _ ⟨i⟩
     exact Sieve.ofArrows_mk _ _ i.down
   have hmem : (E'.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj U) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj U) := by
     have h₁ := hstd.ofArrows_mem_precoverage .fppf _ _
-    rw [Scheme.ofArrows_mem_precoverage_iff] at h₁
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at h₁
     change Presieve.ofArrows (fun i : ULift.{u + 1} E.I₀ ↦ (BigHOver.toScheme B S hS).obj
         (E.X i.down)) (fun i ↦ (BigHOver.toScheme B S hS).map (E.f i.down)) ∈
-      Scheme.precoverage (coveringMorphismProperty .fppf) _
-    rw [Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty .fppf) _
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun i ↦ h₁.2 i.down⟩
     obtain ⟨i, hi⟩ := h₁.1 x
     exact ⟨ULift.up i, hi⟩
@@ -173,22 +175,22 @@ variable (B S hS)
 /-- The family of the site attached to a standard fppf covering of the scheme underlying an
 object with affine underlying scheme. -/
 def standardFppfHypercover {U : BigHOver B S hS}
-    [IsAffine ((BigHOver.toScheme B S hS).obj U)] {I : Type u} {V : I → Scheme.{u}}
+    [AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U)] {I : Type u} {V : I → AlgebraicGeometry.Scheme.{u}}
     {g : ∀ i, V i ⟶ (BigHOver.toScheme B S hS).obj U} (hg : IsStandardCovering .fppf V g) :
     PreZeroHypercover.{u} U where
   I₀ := I
   X i := Over.mk ((ObjectProperty.homMk (g i) :
     (B.obj (V i) (by
       have := hg.affine_source i
-      have : Flat (g i) := (hg.standard i).1
-      have : LocallyOfFinitePresentation (g i) := (hg.standard i).2.1
+      have : AlgebraicGeometry.Flat (g i) := (hg.standard i).1
+      have : AlgebraicGeometry.LocallyOfFinitePresentation (g i) := (hg.standard i).2.1
       exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType B (g i) U.left.property)) ⟶
         U.left) ≫ U.hom)
   f i := Over.homMk (ObjectProperty.homMk (g i)) (by simp)
 
 /-- The family attached to a standard fppf covering is a standard fppf covering. -/
 theorem isStandardFppf_standardFppfHypercover {U : BigHOver B S hS}
-    [IsAffine ((BigHOver.toScheme B S hS).obj U)] {I : Type u} {V : I → Scheme.{u}}
+    [AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U)] {I : Type u} {V : I → AlgebraicGeometry.Scheme.{u}}
     {g : ∀ i, V i ⟶ (BigHOver.toScheme B S hS).obj U} (hg : IsStandardCovering .fppf V g) :
     IsStandardFppf B S hS (standardFppfHypercover B S hS hg) :=
   ⟨inferInstance, hg⟩
@@ -198,7 +200,7 @@ variable {B S hS}
 /-- **Cofinality of the standard fppf coverings, Stacks 03XA.** Every fppf covering sieve of an
 object with affine underlying scheme contains a standard fppf covering. -/
 theorem exists_isStandardFppf_sieve₀_le {U : BigHOver B S hS}
-    (hU : IsAffine ((BigHOver.toScheme B S hS).obj U)) {R : Sieve U}
+    (hU : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U)) {R : Sieve U}
     (hR : R ∈ fppfTopology B S hS U) :
     ∃ E : PreZeroHypercover.{u} U, IsStandardFppf B S hS E ∧ E.sieve₀ ≤ R := by
   classical
@@ -242,28 +244,29 @@ theorem exists_isStandardFppf_sieve₀_le {U : BigHOver B S hS}
 The underlying scheme of the product, in the slice of the site at `U`, of finitely many objects
 with affine underlying schemes is affine. -/
 theorem isAffine_toScheme_piObj {U : BigHOver B S hS}
-    (hU : IsAffine ((BigHOver.toScheme B S hS).obj U)) (E : PreZeroHypercover.{u} U)
-    (hX : ∀ i, IsAffine ((BigHOver.toScheme B S hS).obj (E.X i))) (p : ℕ)
+    (hU : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U)) (E : PreZeroHypercover.{u} U)
+    (hX : ∀ i, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (E.X i))) (p : ℕ)
     (i : Fin (p + 1) → E.I₀) :
-    IsAffine ((BigHOver.toScheme B S hS).obj (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left) := by
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left) := by
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
-  let v : BigHOver B S hS ⥤ Scheme.{u} := BigHOver.toScheme B S hS
+  let v : BigHOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} := BigHOver.toScheme B S hS
   let A : Fin (p + 1) → Over U := fun a ↦ Over.mk (E.f (i a))
-  let : IsAffine (v.obj U) := hU
+  let : AlgebraicGeometry.IsAffine (v.obj U) := hU
   let : PreservesLimit (Discrete.functor A) (Over.post (X := U) v) :=
     Stacks.Sites.preservesLimit_fibreProducts_overPost v E
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) p i
-  have hF : ∀ a, IsAffineHom ((Over.post (X := U) v).obj (A a)).hom := fun a ↦ by
-    let : IsAffine ((Over.post (X := U) v).obj (A a)).left := hX (i a)
-    exact isAffineHom_of_isAffine _
-  let : IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) v).obj (A a))).hom :=
+  have hF : ∀ a, AlgebraicGeometry.IsAffineHom ((Over.post (X := U) v).obj (A a)).hom := fun a ↦ by
+    let : AlgebraicGeometry.IsAffine ((Over.post (X := U) v).obj (A a)).left := hX (i a)
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
+  let : AlgebraicGeometry.IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) v).obj (A a))).hom :=
     isAffineHom_over_finiteProduct _ hF
-  have haff : IsAffine (∏ᶜ (fun a ↦ (Over.post (X := U) v).obj (A a))).left :=
-    isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) v).obj (A a))).hom
+  have haff : AlgebraicGeometry.IsAffine (∏ᶜ (fun a ↦ (Over.post (X := U) v).obj (A a))).left :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) v).obj (A a))).hom
   have e : v.obj (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left ≅
       (∏ᶜ (fun a ↦ (Over.post (X := U) v).obj (A a))).left :=
     (Over.forget (v.obj U)).mapIso (PreservesProduct.iso (Over.post (X := U) v) A)
-  exact IsAffine.of_isIso e.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso e.hom
 
 
 end AlgebraicGeometry.BigHOver
+end Stacks

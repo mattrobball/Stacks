@@ -43,45 +43,47 @@ shrunk to avoid all the other points of the family, and the resulting two-member
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Compactness
 
 /-- **A quasi-compact open immersion meets a quasi-compact open in a quasi-compact set**, read
 as a subset of the second open. -/
-theorem isCompact_inter_of_quasiCompact_ι {S : Scheme.{u}} (V W : S.Opens)
-    (hqc : QuasiCompact V.ι) (hW : IsCompact (W : Set S)) :
-    IsCompact ((W.ι ⁻¹ᵁ V : Set (W : Scheme.{u}))) := by
+theorem isCompact_inter_of_quasiCompact_ι {S : AlgebraicGeometry.Scheme.{u}} (V W : S.Opens)
+    (hqc : AlgebraicGeometry.QuasiCompact V.ι) (hW : IsCompact (W : Set S)) :
+    IsCompact ((W.ι ⁻¹ᵁ V : Set (W : AlgebraicGeometry.Scheme.{u}))) := by
   have h := (hqc.isCompact_preimage _ W.is_open' hW).image V.ι.continuous
   rw [Set.image_preimage_eq_inter_range, V.range_ι] at h
   rw [W.ι.isOpenEmbedding.isEmbedding.isCompact_iff]
   change IsCompact (W.ι '' (W.ι ⁻¹' (V : Set S)))
   rwa [Set.image_preimage_eq_inter_range, W.range_ι, Set.inter_comm]
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
-  [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
 
 /-- If `U` is a quasi-compact open of `D.obj i`, every object of
 `AlgebraicGeometry.opensDiagram D i U`, the preimage of `U` along a transition morphism, is
 quasi-compact. -/
 theorem compactSpace_opensDiagram_obj_of_isCompact (i : I) (U : (D.obj i).Opens)
     (hU : IsCompact (U : Set (D.obj i))) (j : Over i) :
-    CompactSpace ((opensDiagram D i U).obj j) :=
+    CompactSpace ((AlgebraicGeometry.opensDiagram D i U).obj j) :=
   isCompact_iff_compactSpace.mp
-    (QuasiCompact.isCompact_preimage (f := D.map j.hom) _ U.is_open' hU)
+    (AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := D.map j.hom) _ U.is_open' hU)
 
-omit [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] in
+omit [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- If every stage of `D` is quasi-separated, every object of
 `AlgebraicGeometry.opensDiagram D i U` is quasi-separated. -/
 theorem quasiSeparatedSpace_opensDiagram_obj [∀ j : I, QuasiSeparatedSpace (D.obj j)] (i : I)
     (U : (D.obj i).Opens) (j : Over i) :
-    QuasiSeparatedSpace ((opensDiagram D i U).obj j) :=
+    QuasiSeparatedSpace ((AlgebraicGeometry.opensDiagram D i U).obj j) :=
   (isQuasiSeparated_iff_quasiSeparatedSpace _ (D.map j.hom ⁻¹ᵁ U).is_open').mp
     (.of_quasiSeparatedSpace _)
 
@@ -89,17 +91,17 @@ end Compactness
 
 section Punctured
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 include hs in
 /-- If the open complement of the family is quasi-compact over `S`, every punctured affine open
 neighbourhood of `s i` contained in a fixed one is quasi-compact. -/
 theorem compactSpace_puncturedAffineOpenNhdsDiagram_obj
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) (i : I)
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) (i : I)
     (W₀ : AffineOpenNhds S (s i)) (j : Over W₀) :
-    CompactSpace ((opensDiagram (affineOpenNhdsDiagram S (s i)) W₀
-      (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ complementOfClosedPoints s hs)).obj j) :=
+    CompactSpace ((AlgebraicGeometry.opensDiagram (affineOpenNhdsDiagram S (s i)) W₀
+      (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ complementOfClosedPoints s hs)).obj j) :=
   compactSpace_opensDiagram_obj_of_isCompact _ _ _
     (isCompact_inter_of_quasiCompact_ι (complementOfClosedPoints s hs) W₀.obj.val hqc
       W₀.property.isCompact) j
@@ -109,8 +111,8 @@ omit [Finite I] in
 subscheme of an affine one. -/
 theorem quasiSeparatedSpace_puncturedAffineOpenNhdsDiagram_obj (i : I)
     (W₀ : AffineOpenNhds S (s i)) (V : S.Opens) (j : Over W₀) :
-    QuasiSeparatedSpace ((opensDiagram (affineOpenNhdsDiagram S (s i)) W₀
-      (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)).obj j) :=
+    QuasiSeparatedSpace ((AlgebraicGeometry.opensDiagram (affineOpenNhdsDiagram S (s i)) W₀
+      (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)).obj j) :=
   quasiSeparatedSpace_opensDiagram_obj _ _ _ j
 
 /-- The open complement of every member of the family *except* `s i`. -/
@@ -189,3 +191,4 @@ end Punctured
 end AlgebraicGeometry
 
 end
+end Stacks

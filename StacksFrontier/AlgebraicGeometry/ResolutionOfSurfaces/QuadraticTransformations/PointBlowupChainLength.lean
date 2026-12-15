@@ -49,8 +49,8 @@ public inductive PointBlowupChainOfLength (X : Scheme.{u}) (T : Set X) :
   | step {k : ℕ} {W : Scheme.{u}} {h : W ⟶ X} (hh : PointBlowupChainOfLength X T k W h) (w : W)
       (hw : IsClosed ({w} : Set W)) (hwT : h.base w ∈ T) :
       PointBlowupChainOfLength X T (k + 1)
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)
+        (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+        (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)
 
 /-- **Forgetting the number of steps.** -/
 public theorem PointBlowupChainOfLength.toPointBlowupChain {X : Scheme.{u}} {T : Set X} {k : ℕ}

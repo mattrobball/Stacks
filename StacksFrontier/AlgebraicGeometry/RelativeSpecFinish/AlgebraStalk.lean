@@ -108,7 +108,7 @@ pushout square after taking the stalk at any point of `T`. -/
 public theorem isPushout_stalk_algebraPullback (A : Stacks.RelativeSpec.AlgebraSheaf S) (t : T) :
     IsPushout
       ((stalkOnSheaf t).map ((TopCat.Sheaf.pullback CommRingCat g.base).map A.hom))
-      ((stalkOnSheaf t).map (inverseImageStructureMap g))
+      ((stalkOnSheaf t).map (AlgebraicGeometry.inverseImageStructureMap g))
       ((stalkOnSheaf t).map ((algebraPullbackMap g).app A))
       ((stalkOnSheaf t).map ((algebraPullback g).obj A).hom) :=
   @IsPushout.map _ _ _ _ (stalkOnSheaf t) _ _ _ _ _ _ _ _
@@ -139,7 +139,7 @@ public def algebraInverseImageAlgebraStalk :
 @[instance_reducible]
 public def algebraStructureStalk :
     Algebra (inverseImageBaseStalk g t) ((stalkOnSheaf t).obj T.sheaf) :=
-  ((stalkOnSheaf t).map (inverseImageStructureMap g)).hom.toAlgebra
+  ((stalkOnSheaf t).map (AlgebraicGeometry.inverseImageStructureMap g)).hom.toAlgebra
 
 /-- **The stalk of the pullback algebra is a tensor product of stalks**:
 `(g⁻¹A ⊗_{g⁻¹𝒪_S} 𝒪_T)_t ≅ (g⁻¹A)_t ⊗_{(g⁻¹𝒪_S)_t} 𝒪_{T,t}`. -/

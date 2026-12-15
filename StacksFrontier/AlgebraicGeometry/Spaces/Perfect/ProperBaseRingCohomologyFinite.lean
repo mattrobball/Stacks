@@ -49,6 +49,7 @@ terminal object of the small étale site, and those of a coherent module are fin
 * [Stacks Project, Tag 0CTM](https://stacks.math.columbia.edu/tag/0CTM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -56,13 +57,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
   {T : BigFppfOver B S hS}
 
 /-! ### Global sections on `T` are the sections over the identity chart -/
@@ -154,14 +156,14 @@ def terminalChartRingHom :
 /-- `terminalChartRingHom` is the identity of `Γ(T, 𝒪_T)`. -/
 theorem terminalChartRingHom_apply (r : baseRing B S hS T) :
     terminalChartRingHom B S hS T r = r := by
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     (chartToBaseOfMap (𝟙 (schemeSpace T)) (idEtaleChart B S hS T))).op).hom r = r
   have h2 : (BigFppfOver.toScheme B S hS).map
       (chartToBaseOfMap (𝟙 (schemeSpace T)) (idEtaleChart B S hS T)) = 𝟙 _ :=
     (congrArg (BigFppfOver.toScheme B S hS).map (chartToBaseOfMap_id_idEtaleChart B S hS)).trans
       ((BigFppfOver.toScheme B S hS).map_id T)
   rw [h2]
-  exact congrArg (fun φ => φ.hom r) ((congrArg Scheme.Γ.map op_id).trans (Scheme.Γ.map_id _))
+  exact congrArg (fun φ => φ.hom r) ((congrArg AlgebraicGeometry.Scheme.Γ.map op_id).trans (AlgebraicGeometry.Scheme.Γ.map_id _))
 
 /-- `terminalChartRingHom` is surjective. -/
 theorem surjective_terminalChartRingHom : Function.Surjective (terminalChartRingHom B S hS T) :=
@@ -254,9 +256,9 @@ section Acyclic
 `R`-modules** (Stacks 03DW): the sections over the affine identity chart have no higher derived
 functors on quasi-coherent modules. -/
 theorem acyclic_terminalGlobalSections_of_isQuasicoherentOnSite
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (M : Modules.{u, u} B S hS (schemeSpace T).obj (schemeSpace T).property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     have := enoughInjectives_modules B S hS (schemeSpace T).obj (schemeSpace T).property
     Stacks.RightDerivedComp.acyclic (terminalGlobalSections B S hS T) M := by
   intro _ p hp
@@ -297,7 +299,7 @@ theorem acyclic_terminalGlobalSections_modulePushforward_of_injective (f : X ⟶
     (isTotallyAcyclic_modulePushforward_of_injective (hZ := hI) B S hS f I)
     (idEtaleChart B S hS T) p hp
   obtain ⟨e⟩ := Stacks.Cohomology.rightDerived_comp_iso_of_preservesHomology
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (schemeSpace T).obj
         (schemeSpace T).property).O)) (op (idEtaleChart B S hS T)))
     (forget₂ (ModuleCat.{u, u}
@@ -349,17 +351,17 @@ def rightDerivedPushforwardTerminalGlobalSectionsIso (f : X ⟶ schemeSpace T)
 /-- An affine object `T` of the site with `Γ(T, 𝒪_T)` Noetherian is locally Noetherian, read as an
 algebraic space through its étale charts. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_schemeSpace
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) [IsNoetherianRing (baseRing B S hS T)] :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) [IsNoetherianRing (baseRing B S hS T)] :
     HasEtaleLocalProperty B S hS (schemeSpace T).obj
-      (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) := by
-  have hTN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) := by
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) := by
+  have hTN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) := by
     have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
       inferInstanceAs (IsNoetherianRing (baseRing B S hS T))
-    have : IsLocallyNoetherian (Spec Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :=
-      isLocallyNoetherian_Spec.mpr inferInstance
-    exact isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj T).isoSpec.hom
+    have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :=
+      AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+    exact AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj T).isoSpec.hom
   exact (exists_atlas_iff_of_representable B S hS (yoneda.obj T)
-    (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) T (Iso.refl _)).2 hTN
+    (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) T (Iso.refl _)).2 hTN
 
 /-- **Stacks 08AS over an affine object of the site.** Let `T` be affine with `R = Γ(T, 𝒪_T)`
 Noetherian, `f : X ⟶ T` a proper morphism of algebraic spaces and `𝓕` a coherent `𝒪_X`-module.
@@ -370,7 +372,7 @@ functors of global sections read as `R`-modules along `f`.
 (Stacks 08AR) hence acyclic on the affine `T` (Stacks 03DW); and the global sections of a
 coherent module on `T` are its sections over the affine identity chart, which are finite. -/
 theorem moduleFinite_rightDerived_baseRingGlobalSectionsModule_of_isProper
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) [IsNoetherianRing (baseRing B S hS T)]
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) [IsNoetherianRing (baseRing B S hS T)]
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property
         F) (n : ℕ) :
@@ -385,7 +387,7 @@ theorem moduleFinite_rightDerived_baseRingGlobalSectionsModule_of_isProper
       (((modulePushforward B S hS f).rightDerived q).obj F) :=
     fun q => isCoherent_rightDerived_of_isProper B S hS f hf hY F hF q
   have e :=
-    (Functor.rightDerivedIsoOfNatIso (pushforwardGlobalSectionsIso B S hS f).symm n).app F ≪≫
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (pushforwardGlobalSectionsIso B S hS f).symm n).app F ≪≫
     rightDerivedPushforwardTerminalGlobalSectionsIso B S hS f F
       (fun q => acyclic_terminalGlobalSections_of_isQuasicoherentOnSite B S hS hT _
         (hcohR q).toIsQuasicoherentOnSite) n
@@ -399,3 +401,4 @@ end Leray
 end AlgebraicGeometry.Space
 
 end
+end Stacks

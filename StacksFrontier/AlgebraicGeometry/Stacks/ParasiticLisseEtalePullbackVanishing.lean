@@ -60,12 +60,14 @@ identification applies to it as it stands.
 * [Stacks Project, Tag 07AR](https://stacks.math.columbia.edu/tag/07AR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -75,7 +77,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   Stacks.hasSheafCompose_forget₂_commRingCat
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **The lisse-étale morphism of ringed topoi of Stacks 0788 (1)(f)**, presented as the datum
 the pullback of sheaves of modules of **Stacks 03D6** part (2) is stated for. The closure
@@ -129,7 +131,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   FlatFppf.wEqualsLocallyBijective_addCommGrpCat
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 07AR, the whole statement.** For an algebraic stack `𝒳`:
 
@@ -162,3 +164,4 @@ theorem isParasitic_iff_isZero_pullbackModules_lisseEtale_and_flatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

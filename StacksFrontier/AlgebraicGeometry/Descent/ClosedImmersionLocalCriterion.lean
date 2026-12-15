@@ -53,15 +53,17 @@ uses.
 * [Stacks Project, Tag 03M4](https://stacks.math.columbia.edu/tag/03M4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03M4 for closed immersions**, unconditionally.
 
@@ -83,14 +85,14 @@ theorem isClosedImmersion_tfae
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
         IsClosedImmersion B S hS (pullback.snd f g)),
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsClosedImmersion B S hS (pullback.snd f g)),
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ G),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         IsClosedImmersion B S hS (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor G),
@@ -103,3 +105,4 @@ theorem isClosedImmersion_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

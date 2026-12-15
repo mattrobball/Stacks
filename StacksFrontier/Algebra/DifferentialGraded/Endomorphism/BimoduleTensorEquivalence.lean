@@ -51,6 +51,7 @@ the admissible sequences of Tag 0FQL need, their splittings being graded bimodul
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open scoped TensorProduct
 
@@ -467,3 +468,4 @@ noncomputable def tensorEquivalence : TensorEquivalence A B :=
   Classical.choice (nonempty_tensorEquivalence A B)
 
 end DifferentialGraded.Bimodule
+end Stacks

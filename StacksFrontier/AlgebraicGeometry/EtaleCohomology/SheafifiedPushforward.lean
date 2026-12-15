@@ -50,13 +50,15 @@ and then from the compatibility of a colimit injection with the induced map of c
 * [Stacks Project, Tag 0F78](https://stacks.math.columbia.edu/tag/0F78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (g : T ⟶ S)
 
@@ -255,3 +257,4 @@ public theorem sheafifiedPushforwardMap_stalk
 end AlgebraicGeometry
 
 end
+end Stacks

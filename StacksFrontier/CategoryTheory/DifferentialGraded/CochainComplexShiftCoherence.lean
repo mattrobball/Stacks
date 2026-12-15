@@ -34,13 +34,15 @@ and `K(Comp^dg(B))` are `CochainComplex.dgZeroIso` and `CochainComplex.dgAddIso`
   complexes; [Tag 0FQF](https://stacks.math.columbia.edu/tag/0FQF).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 universe v u
 
@@ -59,7 +61,7 @@ theorem rightShift_zero_comp (X z : CochainComplex B ℤ) (i k : ℤ) (hk : i + 
   obtain rfl : q = p + k := by omega
   rw [Cochain.rightShift_v _ 0 i hk p (p + k) hpq (p + k) (by omega),
     Cochain.comp_v a _ hk p (p + k) (p + k) hpq (by omega), Cochain.ofHom_v,
-    shiftFunctorZero_hom_app_f]
+    _root_.CochainComplex.shiftFunctorZero_hom_app_f]
   simp [HomologicalComplex.XIsoOfEq]
 
 /-- Shifting the target of a cochain by `n + m` is shifting it by `n` and then by `m`, up to
@@ -79,7 +81,7 @@ theorem rightShift_add_eq (X z : CochainComplex B ℤ) (k n m l : ℤ) (hl : k +
     Cochain.rightShift_v _ m l (by omega) p (p + k) hpq (p + (k + m)) (by omega),
     Cochain.rightShift_v f n (k + m) (by omega) p (p + (k + m)) (by omega)
       (p + (k + (n + m))) (by omega),
-    Cochain.ofHom_v, shiftFunctorAdd_hom_app_f]
+    Cochain.ofHom_v, _root_.CochainComplex.shiftFunctorAdd_hom_app_f]
   simp [HomologicalComplex.XIsoOfEq]
 
 /-- `CochainComplex.rightShift_add_eq` for the inverse reindexings: reindexing a degree-`i`
@@ -185,3 +187,4 @@ theorem shiftFunctorAdd_dgCategoryK_hom_app (n m : ℤ) (x : (dgCategory B).K) :
 end CochainComplex
 
 end
+end Stacks

@@ -52,20 +52,22 @@ open, which is the Zariski cohomology the chain refers to.
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03QV, the first link of the Hilbert 90 chain**: the Picard group of the spectrum of
 a field vanishes.  A field is a unique factorization domain, so every invertible module on its
 spectrum is trivial. -/
 @[ega "I 2.4.8" "special case"]
 theorem subsingleton_picardGroup_spec_field (K : Type u) [Field K] :
-    Subsingleton (Spec (.of K)).picardGroup :=
+    Subsingleton (Scheme.picardGroup (AlgebraicGeometry.Spec (.of K))) :=
   Scheme.subsingleton_picardGroup _ fun L hL =>
     have := hL; Stacks.PicardUFD.isTrivial_of_isInvertible_spec_of_ufd K L
 
@@ -73,11 +75,12 @@ theorem subsingleton_picardGroup_spec_field (K : Type u) [Field K] :
 of the structure sheaf of the spectrum of a field vanishes.  The spectrum of a field is affine
 and its structure sheaf is quasi-coherent, so this is Serre vanishing. -/
 theorem isZero_hgroup_structureSheaf_spec_field (K : Type u) [Field K] (p : ℕ) (hp : 0 < p) :
-    Limits.IsZero (Hgroup (Spec (.of K)).ringCatSheaf ⊤ p
-      (SheafOfModules.unit (Spec (.of K)).ringCatSheaf)) :=
-  Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen (Spec (.of K))
-    (SheafOfModules.unit (Spec (.of K)).ringCatSheaf) ⊤ (isAffineOpen_top _) p hp
+    Limits.IsZero (Hgroup (AlgebraicGeometry.Spec (.of K)).ringCatSheaf ⊤ p
+      (SheafOfModules.unit (AlgebraicGeometry.Spec (.of K)).ringCatSheaf)) :=
+  Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen (AlgebraicGeometry.Spec (.of K))
+    (SheafOfModules.unit (AlgebraicGeometry.Spec (.of K)).ringCatSheaf) ⊤ (AlgebraicGeometry.isAffineOpen_top _) p hp
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,9 +53,10 @@ differ.
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 noncomputable section
 
@@ -75,7 +76,7 @@ def invariantFibreEquivPrimeSpectrum (G : GroupoidScheme S) [IsAffine G.objects.
     {u : G.objects.left // (objectsToInvariantSpectrum G).base u = p} ≃
       {x : PrimeSpectrum Γ(G.objects.left, ⊤) //
         PrimeSpectrum.comap (invariantRing G).subtype x = p} :=
-  Equiv.subtypeEquiv G.objects.left.carrierEquivPrimeSpectrum fun _ => Iff.rfl
+  Equiv.subtypeEquiv (AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum G.objects.left) fun _ => Iff.rfl
 
 /-- The inclusion of the invariant ring commutes with pullback of global functions along the map
 of object schemes. This is `invariantRingMap_comp_subtype` in the `appTop` spelling of that
@@ -199,3 +200,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

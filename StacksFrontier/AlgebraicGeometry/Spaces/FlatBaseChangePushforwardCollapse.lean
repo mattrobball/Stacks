@@ -82,12 +82,13 @@ that one instantiated at the square, so a further claim would double-count both 
 * [Stacks Project, Tag 03WI](https://stacks.math.columbia.edu/tag/03WI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -96,8 +97,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace BaseChangeDiagram
 
@@ -105,7 +107,7 @@ variable (D : BaseChangeDiagram B S hS)
 
 /-- **The coefficient `𝓕' = (g')^*𝓕` of the square is quasi-coherent**, the inverse image of a
 quasi-coherent module being quasi-coherent. -/
-theorem isQuasicoherentOnSite_pulledBack : D.pulledBack.IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_pulledBack : (SheafOfModules.IsQuasicoherentOnSite D.pulledBack) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS D.g' D.F D.isQuasicoherent
 
 /-- **The collapse step of Stacks 073K, part (2).**  For a cartesian square of algebraic spaces
@@ -143,3 +145,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

@@ -35,14 +35,16 @@ Tags covered: 04H2.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v' v u' u
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-  (Φ : Point.{w} J) {X : C} (x : Φ.fiber.obj X)
+variable {C : Type u} [CategoryTheory.Category.{v} C] {J : CategoryTheory.GrothendieckTopology C}
+  (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) {X : C} (x : Φ.fiber.obj X)
 
 /-- If `y : Φ.fiber.obj V` lies over `x` along `h : V ⟶ X` and `z : Φ.fiber.obj W` maps to `y`
 along `g : W ⟶ V`, then `z` lies over `x` along `g ≫ h`. -/
@@ -50,7 +52,7 @@ lemma map_comp_apply_eq {V : C} {h : V ⟶ X} {y : Φ.fiber.obj V} (hy : Φ.fibe
     {W : C} {z : Φ.fiber.obj W} (g : W ⟶ V) (hg : Φ.fiber.map g z = y) :
     Φ.fiber.map (g ≫ h) z = x := by simp [hg, hy]
 
-variable [LocallySmall.{w} C]
+variable [CategoryTheory.LocallySmall.{w} C]
 
 /-- The category of elements of the fibre functor of `Φ.over x` is the over category of
 `x`, viewed as an object of the category of elements of `Φ.fiber`: an element of the fibre of
@@ -58,13 +60,13 @@ variable [LocallySmall.{w} C]
 resulting functor to the category of elements of `Φ.fiber`. -/
 def overElements : (Φ.over x).fiber.Elements ⥤ Φ.fiber.Elements where
   obj u := Φ.fiber.elementsMk u.obj.left u.val.val
-  map f := Functor.Elements.homMk f.hom.left (congrArg Subtype.val f.map_val)
+  map f := CategoryTheory.Functor.Elements.homMk f.hom.left (congrArg Subtype.val f.map_val)
 
 /-- `overElements` is compatible with the projections to `C`: it covers the forgetful functor
 `Over X ⥤ C`. -/
 lemma overElements_comp_π :
-    overElements Φ x ⋙ Functor.Elements.π Φ.fiber =
-      Functor.Elements.π (Φ.over x).fiber ⋙ Over.forget X :=
+    overElements Φ x ⋙ CategoryTheory.Functor.Elements.π Φ.fiber =
+      CategoryTheory.Functor.Elements.π (Φ.over x).fiber ⋙ CategoryTheory.Over.forget X :=
   rfl
 
 /-- `overElements Φ x` is an initial functor, so a colimit over the elements of `Φ.fiber`
@@ -73,31 +75,31 @@ functor of the over category of `x` in the cofiltered category `Φ.fiber.Element
 `Functor.initial_of_exists_of_isCofiltered` applies; this is what makes
 `presheafFiberOverIso` an isomorphism. -/
 instance : (overElements Φ x).Initial :=
-  Functor.initial_of_exists_of_isCofiltered _
+  CategoryTheory.Functor.initial_of_exists_of_isCofiltered _
     (fun d => by
-      refine ⟨Functor.elementsMk _ (Over.mk (IsCofiltered.minToLeft (Φ.fiber.elementsMk X x) d).hom)
-        ⟨_, (FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).2
-          (IsCofiltered.minToLeft (Φ.fiber.elementsMk X x) d).map_val⟩, ⟨?_⟩⟩
-      exact IsCofiltered.minToRight (Φ.fiber.elementsMk X x) d)
+      refine ⟨CategoryTheory.Functor.elementsMk _ (CategoryTheory.Over.mk (CategoryTheory.IsCofiltered.minToLeft (Φ.fiber.elementsMk X x) d).hom)
+        ⟨_, (CategoryTheory.FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).2
+          (CategoryTheory.IsCofiltered.minToLeft (Φ.fiber.elementsMk X x) d).map_val⟩, ⟨?_⟩⟩
+      exact CategoryTheory.IsCofiltered.minToRight (Φ.fiber.elementsMk X x) d)
     (fun {_} {c} s s' =>
-      ⟨Functor.elementsMk _ (Over.mk ((IsCofiltered.eqHom s s').hom ≫ c.obj.hom))
-        ⟨_, (FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).2
+      ⟨CategoryTheory.Functor.elementsMk _ (CategoryTheory.Over.mk ((CategoryTheory.IsCofiltered.eqHom s s').hom ≫ c.obj.hom))
+        ⟨_, (CategoryTheory.FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).2
           (map_comp_apply_eq Φ x
-            ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).1 c.val.property) _
-            (IsCofiltered.eqHom s s').map_val)⟩,
-        Functor.Elements.homMk (Over.homMk (IsCofiltered.eqHom s s').hom)
-          (Subtype.ext (IsCofiltered.eqHom s s').map_val),
-        IsCofiltered.eq_condition s s'⟩)
+            ((CategoryTheory.FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).1 c.val.property) _
+            (CategoryTheory.IsCofiltered.eqHom s s').map_val)⟩,
+        CategoryTheory.Functor.Elements.homMk (CategoryTheory.Over.homMk (CategoryTheory.IsCofiltered.eqHom s s').hom)
+          (Subtype.ext (CategoryTheory.IsCofiltered.eqHom s s').map_val),
+        CategoryTheory.IsCofiltered.eq_condition s s'⟩)
 
-variable (A : Type u') [Category.{v'} A] [HasColimitsOfSize.{w, w} A]
+variable (A : Type u') [CategoryTheory.Category.{v'} A] [HasColimitsOfSize.{w, w} A]
 
 /-- **Stacks 04H2** for presheaves.  Restricting a presheaf on `C` to `C/U` and taking its fibre
 at `q = Φ.over x` gives back its fibre at `Φ`. -/
 noncomputable def presheafFiberOverIso :
-    (Functor.whiskeringLeft _ _ A).obj (Over.forget X).op ⋙ (Φ.over x).presheafFiber ≅
+    (CategoryTheory.Functor.whiskeringLeft _ _ A).obj (CategoryTheory.Over.forget X).op ⋙ (Φ.over x).presheafFiber ≅
       Φ.presheafFiber :=
-  Functor.isoWhiskerLeft ((Functor.whiskeringLeft _ _ A).obj (Functor.Elements.π Φ.fiber).op)
-    (Functor.Final.colimIso (overElements Φ x).op)
+  CategoryTheory.Functor.isoWhiskerLeft ((CategoryTheory.Functor.whiskeringLeft _ _ A).obj (CategoryTheory.Functor.Elements.π Φ.fiber).op)
+    (CategoryTheory.Functor.Final.colimIso (overElements Φ x).op)
 
 /-- **Stacks 04H2.** The point `q = Φ.over x` of the localized site `C/U` lies above the point
 `Φ` of `C`: for every sheaf `F` on `C` the stalk of `F` at `Φ` agrees with the stalk of its
@@ -106,6 +108,7 @@ localization morphism `j_U : Sh(C/U) ⟶ Sh(C)` commutes. -/
 @[stacks 04H2, sga "4 IV 6.7" "point over (p,ξ), j_X", sga "4 IV 11.3.5" "partial"]
 noncomputable def sheafFiberOverIso :
     J.overPullback A X ⋙ (Φ.over x).sheafFiber ≅ Φ.sheafFiber :=
-  Functor.isoWhiskerLeft (sheafToPresheaf J A) (presheafFiberOverIso Φ x A)
+  CategoryTheory.Functor.isoWhiskerLeft (CategoryTheory.sheafToPresheaf J A) (presheafFiberOverIso Φ x A)
 
 end CategoryTheory.GrothendieckTopology.Point
+end Stacks

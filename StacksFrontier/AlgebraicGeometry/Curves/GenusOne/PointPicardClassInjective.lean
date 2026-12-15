@@ -27,20 +27,22 @@ a nonzero scalar; sections differing by a unit have the same zero scheme, and th
 * `AlgebraicGeometry.IsCurve.eq_of_pointPicardClass_eq`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.Divisors (divisorSheaf divisorSheafGlobalSection IsEffectiveCartierDivisor)
 
 universe u
 
 namespace AlgebraicGeometry.IsCurve
+open scoped _root_.AlgebraicGeometry
 
 /-- **On a curve of genus one, `x ↦ [𝒪_X(x)]` is injective on closed points.** Let `X` be a
 smooth proper curve of genus one over an algebraically closed field `k`. If two closed points
 `x, y` have the same class `[𝒪_X(x)] = [𝒪_X(y)]` in `Pic(X)`, then `x = y`. -/
-theorem eq_of_pointPicardClass_eq (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f] (hg : genus f = 1)
+theorem eq_of_pointPicardClass_eq (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] (hg : genus f = 1)
     {x y : X} (hx : IsClosed ({x} : Set X)) (hy : IsClosed ({y} : Set X))
     (h : pointPicardClass k f hx = pointPicardClass k f hy) : x = y := by
   have : Nonempty X := ⟨x⟩
@@ -49,8 +51,8 @@ theorem eq_of_pointPicardClass_eq (k : Type u) [Field k] [IsAlgClosed k] {X : Sc
   -- the reduced points, as divisors
   have hclx : Closeds.closure ({x} : Set X) = ⟨{x}, hx⟩ := Closeds.ext hx.closure_eq
   have hcly : Closeds.closure ({y} : Set X) = ⟨{y}, hy⟩ := Closeds.ext hy.closure_eq
-  set Dx := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hDx
-  set Dy := Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds X) with hDy
+  set Dx := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hDx
+  set Dy := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds X) with hDy
   have hEx : IsEffectiveCartierDivisor Dx := by
     have := isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k f hx
     rw [hclx] at this
@@ -78,7 +80,7 @@ theorem eq_of_pointPicardClass_eq (k : Type u) [Field k] [IsAlgClosed k] {X : Sc
     have h2 := finrank_residueField_of_isClosed f y hy
     exact h1.trans (by exact_mod_cast h2)
   have hfin : Module.finrank k ((restrictScalarsOverBase k f).obj
-      ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj (divisorSheaf Dy))) =
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj (divisorSheaf Dy))) =
         1 := by
     have hrr :=
       finrank_cohomologyOverField_zero_eq_of_two_mul_genus_sub_two_lt_invertibleCurveDegree k f hdim
@@ -101,28 +103,29 @@ theorem eq_of_pointPicardClass_eq (k : Type u) [Field k] [IsAlgClosed k] {X : Sc
       Stacks.LinearSystemScheme.zeroScheme_zero _
     exact Stacks.AbelMap.ne_bot_of_isEffectiveCartierDivisor D hD (hr.symm.trans h0)
   have hs0 : (show (restrictScalarsOverBase k f).obj
-      ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj (divisorSheaf Dy))
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj (divisorSheaf Dy))
       from s) ≠ 0 := hne Dy hEy s hzs
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ hs0).1 hfin
     (show (restrictScalarsOverBase k f).obj
-      ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj (divisorSheaf Dy))
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj (divisorSheaf Dy))
       from t)
   have hc0 : c ≠ 0 := by
     rintro rfl
     exact hne Dx hEx t hzt (hc.symm.trans (zero_smul k _))
-  have hct : t = ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c • s := hc.symm
-  have hunit : IsUnit (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c) :=
+  have hct : t = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c • s := hc.symm
+  have hunit : IsUnit (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c) :=
     (IsUnit.mk0 c hc0).map _
   have hu : Stacks.Divisors.zeroScheme X (divisorSheaf Dy)
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c • s) =
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c • s) =
       Stacks.Divisors.zeroScheme X (divisorSheaf Dy) s :=
     Stacks.LinearSystemScheme.zeroScheme_unit_smul _ _ hunit
   have hD : Dx = Dy := hzt.symm.trans ((congrArg _ hct).trans (hu.trans hzs))
   have hsupp := congrArg (fun D : X.IdealSheafData => (D.support : Set X)) hD
-  simp only [hDx, hDy, Scheme.IdealSheafData.coe_support_vanishingIdeal] at hsupp
+  simp only [hDx, hDy, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal] at hsupp
   have hxy : ({x} : Set X) = {y} := hsupp
   exact Set.singleton_eq_singleton_iff.mp hxy
 
 end AlgebraicGeometry.IsCurve
 
 end
+end Stacks

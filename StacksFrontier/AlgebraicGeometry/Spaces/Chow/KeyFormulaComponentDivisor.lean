@@ -130,13 +130,15 @@ divisors of each `W` are the ones `AlgebraicGeometry.Space.SubspaceDivisorSetup`
 * [Stacks Project, Tag 0EQJ](https://stacks.math.columbia.edu/tag/0EQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u z v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -201,7 +203,7 @@ def componentDivisorCycleRule
       LocalRatioFamily.{u, u} D.site D.base D.base_mem (setup.isSpace W) (setup.isDecent W)
         (integralClosedSubspaceRestrict D sX hX N W))
     (dim : ∀ W : IntegralClosedSubspace D.site D.base D.base_mem X,
-      DimensionFunction (points D.site D.base D.base_mem W.subspace.toFunctor))
+      TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem W.subspace.toFunctor))
     (hdim : ∀ (W : IntegralClosedSubspace D.site D.base D.base_mem X)
       (x : points D.site D.base D.base_mem W.subspace.toFunctor),
       dim W x = D.deltaValue (W.subspace.ι ≫ sX) x)
@@ -232,7 +234,7 @@ variable (t : ∀ W : IntegralClosedSubspace D.site D.base D.base_mem X,
       LocalRatioFamily.{u, u} D.site D.base D.base_mem (setup.isSpace W) (setup.isDecent W)
         (integralClosedSubspaceRestrict D sX hX N W))
     (dim : ∀ W : IntegralClosedSubspace D.site D.base D.base_mem X,
-      DimensionFunction (points D.site D.base D.base_mem W.subspace.toFunctor))
+      TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem W.subspace.toFunctor))
     (hdim : ∀ (W : IntegralClosedSubspace D.site D.base D.base_mem X)
       (x : points D.site D.base D.base_mem W.subspace.toFunctor),
       dim W x = D.deltaValue (W.subspace.ι ≫ sX) x)
@@ -288,7 +290,7 @@ Situation 0EDT, so Stacks 04ZK applies. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_integralClosedSubspace
     (W : IntegralClosedSubspace D.site D.base D.base_mem X) :
     HasEtaleLocalProperty D.site D.base D.base_mem W.subspace.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
   isLocallyNoetherian_of_isLocallyOfFiniteType D.site D.base D.base_mem
     (isGood_integralClosedSubspace D sX hX W).1 D.isAlgebraicSpace (W.subspace.ι ≫ sX)
     (isGood_integralClosedSubspace D sX hX W).2.2 D.locallyNoetherian
@@ -428,7 +430,7 @@ theorem firstChernCapCycleMap_divisorCycleAt_eq_componentDivisorSum
       LocalRatioFamily.{u, u} D.site D.base D.base_mem (setup.isSpace W) (setup.isDecent W)
         (integralClosedSubspaceRestrict D sX hX N W))
     (dimN : ∀ W : IntegralClosedSubspace D.site D.base D.base_mem X,
-      DimensionFunction (points D.site D.base D.base_mem W.subspace.toFunctor))
+      TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem W.subspace.toFunctor))
     (hdimN : ∀ (W : IntegralClosedSubspace D.site D.base D.base_mem X)
       (x : points D.site D.base D.base_mem W.subspace.toFunctor),
       dimN W x = D.deltaValue (W.subspace.ι ≫ sX) x)
@@ -442,7 +444,7 @@ theorem firstChernCapCycleMap_divisorCycleAt_eq_componentDivisorSum
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hk : k + 1 = n - 1)
@@ -507,7 +509,7 @@ theorem firstChernCapCycleMap_divisorCycleAt_eq_componentDivisorSum_divisorSuppo
       LocalRatioFamily.{u, u} D.site D.base D.base_mem (setup.isSpace W) (setup.isDecent W)
         (integralClosedSubspaceRestrict D sX hX N W))
     (dimN : ∀ W : IntegralClosedSubspace D.site D.base D.base_mem X,
-      DimensionFunction (points D.site D.base D.base_mem W.subspace.toFunctor))
+      TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem W.subspace.toFunctor))
     (hdimN : ∀ (W : IntegralClosedSubspace D.site D.base D.base_mem X)
       (x : points D.site D.base D.base_mem W.subspace.toFunctor),
       dimN W x = D.deltaValue (W.subspace.ι ≫ sX) x)
@@ -521,7 +523,7 @@ theorem firstChernCapCycleMap_divisorCycleAt_eq_componentDivisorSum_divisorSuppo
       if divisorCoefficients.{u, z} D.site D.base D.base_mem hX.1 hdec L s ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hk : k + 1 = n - 1) :
@@ -604,7 +606,7 @@ theorem firstChernCapCycleMap_divisorCycleAt_eq_componentDivisorSum_of_isInverti
     (ratioN : ∀ W : IntegralClosedSubspace D.site D.base D.base_mem X,
       LocalRatioFamily.{u, u} D.site D.base D.base_mem (setup.isSpace W) (setup.isDecent W)
         (integralClosedSubspaceRestrict D sX hX N W))
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x)
     (hfinN : ∀ W : IntegralClosedSubspace D.site D.base D.base_mem X,
       LocallyFinite fun P : PrimeDivisor D.site D.base D.base_mem W.subspace.toFunctor =>
@@ -662,7 +664,7 @@ theorem firstChernCapCycleMap_divisorCycleAt_eq_componentDivisorSum_divisorSuppo
     (ratioN : ∀ W : IntegralClosedSubspace D.site D.base D.base_mem X,
       LocalRatioFamily.{u, u} D.site D.base D.base_mem (setup.isSpace W) (setup.isDecent W)
         (integralClosedSubspaceRestrict D sX hX N W))
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x)
     (hfinN : ∀ W : IntegralClosedSubspace D.site D.base D.base_mem X,
       LocallyFinite fun P : PrimeDivisor D.site D.base D.base_mem W.subspace.toFunctor =>
@@ -708,3 +710,4 @@ end CycleIdentity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

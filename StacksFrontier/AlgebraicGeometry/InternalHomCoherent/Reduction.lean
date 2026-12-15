@@ -97,7 +97,7 @@ structure sheaf ([Stacks, Tag 01XZ]).  Local Noetherianity enters only through t
 input. -/
 @[sga "6 I 3.6" "special case"]
 theorem isCoherent_of_isLocallyStructureKernel [IsLocallyNoetherian X] (M : X.Modules)
-    (h : IsLocallyStructureKernel M) : M.IsCoherent := by
+    (h : IsLocallyStructureKernel M) : (Root.SheafOfModules.IsCoherent M) := by
   have hunit : Stacks.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     CoherenceCriteria.isCoherent'_of_isCoherent (CoherenceCriteria.structureSheaf_isCoherent X)
   exact CoherenceCriteria.isCoherent_of_isCoherent'
@@ -111,7 +111,7 @@ Integrality of `X` is not used, so this discharges the hypothesis `hcd` of
 `Stacks.AlgebraicGeometry.ReflexiveStalkCriterion.isCoherent_and_isReflexive_dualSheaf` for any
 `F` whose dual admits such a presentation. -/
 theorem isCoherent_dualSheaf_of_isLocallyStructureKernel [IsLocallyNoetherian X] (F : X.Modules)
-    (h : IsLocallyStructureKernel (dualSheaf F)) : (dualSheaf F).IsCoherent :=
+    (h : IsLocallyStructureKernel (dualSheaf F)) : (Root.SheafOfModules.IsCoherent (dualSheaf F)) :=
   isCoherent_of_isLocallyStructureKernel _ h
 
 /-- **Stacks Tag 0EBH, the adjunction, from the local kernel presentation of duals alone.**
@@ -125,8 +125,8 @@ This is `ReflexiveStalkCriterion.reflexiveHullAdjunction_of_isCoherent_dualSheaf
 coherence-of-duals hypothesis replaced by the local statement it reduces to.  The tag is
 withheld: the local presentation is Tag 01CQ's first assertion and is not proved here. -/
 noncomputable def reflexiveHullAdjunction_of_isLocallyStructureKernel (X : Scheme.{u})
-    [IsIntegral X] [IsLocallyNoetherian X]
-    (h : ∀ G : X.Modules, G.IsCoherent → IsLocallyStructureKernel (dualSheaf G)) :
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (h : ∀ G : X.Modules, (Root.SheafOfModules.IsCoherent G) → IsLocallyStructureKernel (dualSheaf G)) :
     { p : (Σ L : ReflexiveHull.CoherentModules X ⥤ ReflexiveHull.CoherentReflexiveModules X,
         L ⊣ ReflexiveHull.inclusion X) //
       ∀ F : ReflexiveHull.CoherentModules X,

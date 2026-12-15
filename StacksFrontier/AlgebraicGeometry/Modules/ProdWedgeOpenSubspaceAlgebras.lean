@@ -83,7 +83,7 @@ open Stacks.SheafOfModules
 
 /-- Two composites of the values of a bifunctor on pairs of morphisms agree as soon as the two
 components agree, that is, as soon as `f₁ ≫ f₂ = u₁ ≫ u₂` and `g₁ ≫ g₂ = v₁ ≫ v₂`. -/
-theorem bifunctorMapCompMapEq {C D E : Type*} [Category C] [Category D] [Category E]
+theorem _root_.Stacks.SheafOfModules.bifunctorMapCompMapEq {C D E : Type*} [Category C] [Category D] [Category E]
     (Φ : C × D ⥤ E) {a₀ a₁ a₂ a₃ : C} {b₀ b₁ b₂ b₃ : D}
     (f₁ : a₀ ⟶ a₁) (f₂ : a₁ ⟶ a₂) (g₁ : b₀ ⟶ b₁) (g₂ : b₁ ⟶ b₂)
     (u₁ : a₀ ⟶ a₃) (u₂ : a₃ ⟶ a₂) (v₁ : b₀ ⟶ b₃) (v₂ : b₃ ⟶ b₂)
@@ -102,13 +102,13 @@ theorem bifunctorMapCompMapEq {C D E : Type*} [Category C] [Category D] [Categor
 
 section MulSquare
 
-variable {X : RingedSpace.{u, u}} (M : SheafOfModules.{u} (structureSheafRing X))
-  (A : GradedAlgebra.{u, u} (structureSheafRing X)) (gen : M ⟶ A.piece 1)
+variable {X : RingedSpace.{u, u}} (M : SheafOfModules.{u} (Stacks.structureSheafRing X))
+  (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.structureSheafRing X)) (gen : M ⟶ A.piece 1)
   (hA : GradedAlgebra.IsExteriorAlgebra A gen) (U : Opens X.carrier)
-  (B : GradedAlgebra.{u, u} (pushforwardRingSheaf (Opens.grothendieckTopology ↥U)
-    (openSubspaceSiteFunctor U) ((structureSheafRing X).over U)))
+  (B : Stacks.SheafOfModules.GradedAlgebra.{u, u} (pushforwardRingSheaf (Opens.grothendieckTopology ↥U)
+    (openSubspaceSiteFunctor U) ((Stacks.structureSheafRing X).over U)))
   (gen' : (sheafPushforwardFunctor.{u} (Opens.grothendieckTopology ↥U)
-    (openSubspaceSiteFunctor U) ((structureSheafRing X).over U)).obj (M.over U) ⟶ B.piece 1)
+    (openSubspaceSiteFunctor U) ((Stacks.structureSheafRing X).over U)).obj (M.over U) ⟶ B.piece 1)
   (hB : GradedAlgebra.IsExteriorAlgebra B gen')
 
 include hA hB
@@ -124,7 +124,7 @@ is `SheafOfModules.exteriorRestrictOpenSubspaceIso_mul` — the same statement o
 sections — read as an equality of morphisms out of the tensor product sheaf. The comparison is the
 degree-`n` component of the unital homomorphism of sheaves of graded algebras that the universal
 property of `A|_U` produces from the generator of `B`. -/
-theorem mulSheaf_comp_exteriorRestrictOpenSubspaceIso (i j : ℤ) :
+theorem _root_.Stacks.SheafOfModules.mulSheaf_comp_exteriorRestrictOpenSubspaceIso (i j : ℤ) :
     GradedAlgebra.mulSheaf (Osharp := (restrictToOpen X U).sheaf) (openSubspaceAlg A U) i j ≫
         (exteriorRestrictOpenSubspaceIso M A gen hA U B gen' hB (i + j)).hom =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -145,7 +145,7 @@ end MulSquare
 section ProdWedge
 
 variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
-  {F G H : SheafOfModules.{u} (structureSheafRing X)}
+  {F G H : SheafOfModules.{u} (Stacks.structureSheafRing X)}
   (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F)
   (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) G)
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) H)
@@ -174,7 +174,7 @@ multiplication square `SheafOfModules.mulSheaf_comp_exteriorRestrictOpenSubspace
 crossing of the two functorial maps on exterior powers
 (`SheafOfModules.openSubspaceRestriction_map_pieceMap_comp_exteriorRestrictOpenSubspaceIso`) one
 tensor factor at a time. -/
-theorem openSubspaceRestriction_map_prodWedgeHom_comp_exteriorRestrictOpenSubspaceIso :
+theorem _root_.Stacks.SheafOfModules.openSubspaceRestriction_map_prodWedgeHom_comp_exteriorRestrictOpenSubspaceIso :
     (openSubspaceTensorBifunctorIso U (AF.exteriorPower p) (AG.exteriorPower q)).inv ≫
         (openSubspaceRestriction U).map (prodWedgeHom AF AG A iF iG p q) ≫
           (exteriorRestrictOpenSubspaceIso H A.exterior A.exteriorGenerator
@@ -241,7 +241,7 @@ maps are isomorphisms: the restriction of `SheafOfModules.prodWedgeHom`, followe
 comparison, is the source isomorphism followed by `SheafOfModules.prodWedgeHom` of the bundles on
 `U`. The source isomorphism is the tensor-product identification followed by the tensor bifunctor
 applied to the pair of source comparisons. -/
-theorem openSubspaceRestriction_map_prodWedgeHom_comp_exteriorRestrictOpenSubspaceIso_hom :
+theorem _root_.Stacks.SheafOfModules.openSubspaceRestriction_map_prodWedgeHom_comp_exteriorRestrictOpenSubspaceIso_hom :
     (openSubspaceRestriction U).map (prodWedgeHom AF AG A iF iG p q) ≫
         (exteriorRestrictOpenSubspaceIso H A.exterior A.exteriorGenerator
           A.exterior_isExteriorAlgebra U A'.exterior A'.exteriorGenerator
@@ -271,7 +271,7 @@ Restriction preserves finite colimits, which identifies the restricted cokernel 
 of the restricted morphism; the commuting square
 `SheafOfModules.openSubspaceRestriction_map_prodWedgeHom_comp_exteriorRestrictOpenSubspaceIso_hom`
 then identifies that with the cokernel on `U`. -/
-def prodWedgeHomCokernelOpenSubspaceIso :
+def _root_.Stacks.SheafOfModules.prodWedgeHomCokernelOpenSubspaceIso :
     (openSubspaceRestriction U).obj (cokernel (prodWedgeHom AF AG A iF iG p q)) ≅
       cokernel (prodWedgeHom AF' AG' A' ((openSubspaceRestriction U).map iF)
         ((openSubspaceRestriction U).map iG) p q) :=

@@ -32,18 +32,18 @@ This is Steps 4 to 9 of the proof of [Stacks, Tag 03UG]:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 open MonoidAlgebra
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace CategoryTheory.FilteredDerived
 
 /-- The additive commutator quotient of a ring killed by `M` is killed by `M`. -/
-theorem nsmul_additiveCommutatorQuotient_eq_zero {Λ : Type*} [Ring Λ] {M : ℕ} (h : (M : Λ) = 0)
+theorem _root_.Stacks.CategoryTheory.FilteredDerived.nsmul_additiveCommutatorQuotient_eq_zero {Λ : Type*} [Ring Λ] {M : ℕ} (h : (M : Λ) = 0)
     (y : AdditiveCommutatorQuotient Λ) : M • y = 0 := by
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective y
   rw [← QuotientAddGroup.mk_nsmul, nsmul_eq_mul, h, zero_mul, QuotientAddGroup.mk_zero]
@@ -68,9 +68,9 @@ end Stacks.EtaleCohomology
 namespace Stacks.EtaleCohomology
 
 variable {k : Type u} [Field k] [Fintype k] [PerfectField k] {U : Scheme.{u}} {H : Type} [Group H]
-  [Fintype H] {pU : U ⟶ Spec (.of k)} [IsCurve k pU] [Smooth pU]
-  (J : CompactificationOf (Over.mk pU))
-  (G : EtaleGaloisCovering U H) [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
+  [Fintype H] {pU : U ⟶ Spec (.of k)} [AlgebraicGeometry.IsCurve k pU] [Smooth pU]
+  (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
+  (G : AlgebraicGeometry.EtaleGaloisCovering U H) [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
   [ConnectedSpace ((𝟭 Scheme).obj G.cover.left)]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
@@ -93,18 +93,18 @@ theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_descentSheaf_eq_zer
     (h2a : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} Λ pU J kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((etaleModuleHom (dualRepModule (A := ZMod (ℓ ^ n)) ρ)
-            (dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) U).obj
+          ((etaleModuleHom (MonoidAlgebra.dualRepModule (A := ZMod (ℓ ^ n)) ρ)
+            (MonoidAlgebra.dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) U).obj
               (G.regularDescentSheaf (A := ZMod (ℓ ^ n))))))))
     (h2b : perfectDerivedTrace Λ ⟨_, h2a⟩ (DerivedCategory.Plus.ι.map
         (canonicalCompactSupportFrobenius.{u, 0} Λ pU J kbar p q hcard
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-            ((etaleModuleHom (dualRepModule (A := ZMod (ℓ ^ n)) ρ)
-              (dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) U).obj
+            ((etaleModuleHom (MonoidAlgebra.dualRepModule (A := ZMod (ℓ ^ n)) ρ)
+              (MonoidAlgebra.dualRepRightAction (A := ZMod (ℓ ^ n)) ρ) U).obj
                 (G.regularDescentSheaf (A := ZMod (ℓ ^ n))))))) =
-      functorTraceMap (homFunctor (dualRepModule (A := ZMod (ℓ ^ n)) ρ)
-          (dualRepRightAction (A := ZMod (ℓ ^ n)) ρ)) (𝟙 _)
-        (preservesFiniteProjective_homFunctor (n := ℓ ^ n) ρ)
+      functorTraceMap (homFunctor (MonoidAlgebra.dualRepModule (A := ZMod (ℓ ^ n)) ρ)
+          (MonoidAlgebra.dualRepRightAction (A := ZMod (ℓ ^ n)) ρ)) (𝟙 _)
+        (MonoidAlgebra.preservesFiniteProjective_homFunctor (n := ℓ ^ n) ρ)
         (perfectDerivedTrace (MonoidAlgebra (ZMod (ℓ ^ n)) H) ⟨_, hperf⟩
           (DerivedCategory.Plus.ι.map (canonicalCompactSupportFrobenius.{u, 0}
             (MonoidAlgebra (ZMod (ℓ ^ n)) H) pU J kbar p q hcard

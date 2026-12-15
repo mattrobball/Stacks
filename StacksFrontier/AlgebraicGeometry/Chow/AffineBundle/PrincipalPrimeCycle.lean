@@ -56,7 +56,7 @@ namespace Stacks.Chow
 section PrincipalPrimeCycle
 
 variable (C : ChowSituation.{u}) {Z : Scheme.{u}} (p : Z ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral Z]
+  [AlgebraicGeometry.IsIntegral Z]
 
 /-- On an integral scheme every irreducible component is the whole space, so the generic point of
 a component is the generic point of the scheme. -/

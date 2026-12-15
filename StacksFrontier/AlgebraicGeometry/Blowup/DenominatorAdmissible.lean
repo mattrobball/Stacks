@@ -63,7 +63,7 @@ universe u
 namespace Stacks.DenominatorBlowup
 
 variable {X : Scheme.{u}} (L : SheafOfModules.{u} (Stacks.DenominatorIdeal.O X))
-  (s : MeromorphicSection.{u, u} X.sheaf L)
+  (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- **`s` corresponds to a section of `L` over `V`.**  The restriction of the meromorphic
 section `s` to `V` lies in the image of the canonical map `L(V) ⟶ K_X(L)(V)`. -/
@@ -208,7 +208,7 @@ to a section of `L` over `U`.  Then the blowup `b : X' ⟶ X` of `X` in the idea
 of `s` is `U`-admissible. -/
 @[stacks 0ESL "the blowup in the ideal of denominators is U-admissible"]
 theorem isAdmissibleBlowup_denominatorIdealData [IsLocallyNoetherian X]
-    (_hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (_hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     Stacks.Blowup.IsAdmissibleBlowup (sectionOpens L s)
       (Stacks.Blowup.blowUpToBase (denominatorIdealData X L s)) :=
   isAdmissibleBlowup_denominatorIdealData' L s hL

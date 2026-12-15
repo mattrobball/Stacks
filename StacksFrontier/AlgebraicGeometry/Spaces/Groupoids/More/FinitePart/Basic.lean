@@ -40,19 +40,21 @@ more information and is directly usable.
 * [Stacks Project, Tag 04RQ](https://stacks.math.columbia.edu/tag/04RQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04PC.** For a morphism `f : X ⟶ Y` of algebraic spaces over `S` and an algebraic
 space `T`, a morphism `T ⟶ Y` together with an open subspace of `T ×_Y X` which is finite
 over `T`. -/
 @[stacks 04PC]
-structure FiniteOpenSubspace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure FiniteOpenSubspace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (T : AlgebraicSpaces B S hS) where
   /-- The morphism from `T` to the target of `f` along which `f` is based changed. -/
   toBase : T ⟶ Y
@@ -68,7 +70,7 @@ structure FiniteOpenSubspace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
 `T ×_Y X` which is finite over `T` and contains the section of `T ×_Y X` over `T` induced
 by `σ`. -/
 @[stacks 04RQ]
-structure FiniteOpenPairWithSection (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure FiniteOpenPairWithSection (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X Y T : AlgebraicSpaces B S hS) (f : X ⟶ Y) (σ : Y ⟶ X)
     (hσ : σ.hom ≫ f.hom = 𝟙 Y.obj) where
   /-- The morphism from `T` to the target of `f` along which `f` is base changed. -/
@@ -87,3 +89,4 @@ structure FiniteOpenPairWithSection (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

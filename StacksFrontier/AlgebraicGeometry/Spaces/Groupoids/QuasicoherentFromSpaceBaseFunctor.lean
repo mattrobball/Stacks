@@ -54,15 +54,17 @@ with `AlgebraicGeometry.Space.QuasicoherentModule.homMk` from the named
 * [Stacks Project, Tag 0441](https://stacks.math.columbia.edu/tag/0441)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   {X : AlgebraicSpaces B S hS} (φ : G.objects ⟶ X)
   (hφ : G.target ≫ φ = G.source ≫ φ)
@@ -192,3 +194,4 @@ theorem quasicoherentFromSpaceBase_map
 end AlgebraicGeometry.Space
 
 end
+end Stacks

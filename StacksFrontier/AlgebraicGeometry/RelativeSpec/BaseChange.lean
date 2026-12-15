@@ -109,7 +109,7 @@ structure AlgebraPullback where
   /-- The square defining extension of scalars is a pushout. -/
   isPushout : IsPushout
     ((TopCat.Sheaf.pullback CommRingCat g.base).map s.algebra.hom)
-    (inverseImageStructureMap g) map algebra.hom
+    (AlgebraicGeometry.inverseImageStructureMap g) map algebra.hom
   /-- Pullback preserves quasi-coherence. -/
   isQuasicoherent : algebra.IsQuasicoherent
 

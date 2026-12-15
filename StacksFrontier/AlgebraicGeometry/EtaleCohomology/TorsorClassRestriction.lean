@@ -349,27 +349,27 @@ namespace Stacks.EtaleCohomology
 open Stacks.Cohomology.Torsors
 
 variable {X Y : Scheme.{u}} (π : X ⟶ Y)
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v₁})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v₁})]
 
-omit [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X;
+omit [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v₁})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v₁})] in
 /-- On the small étale sites, the comparison of constant integer sheaves attached to the
 inverse image adjunction is the canonical identification `π^{-1} ℤ_Y ≅ ℤ_X`. -/
 theorem constantIntComparison_etaleAbelianInverseImageDirectImageAdj :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y
     ((etaleAbelianInverseImageConstantIso.{u, v₁} π).app
         (AddCommGrpCat.of (ULift.{max (u + 1) v₁} ℤ))).inv ≫
       constantIntComparison (P := etaleAbelianInverseImage.{u, v₁} π)
         Y.smallEtaleTopology X.smallEtaleTopology (smallEtaleBaseChange π)
         (etaleAbelianInverseImageDirectImageAdj.{u, v₁} π) = 𝟙 _ :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y
   by
   have h : constantIntComparison (P := etaleAbelianInverseImage.{u, v₁} π)
       Y.smallEtaleTopology X.smallEtaleTopology (smallEtaleBaseChange π)
@@ -394,24 +394,24 @@ of `TX`: `c_*(π^*[TY]) = [TX]` in `H¹(X_étale, HX)`. -/
 theorem sheafHMap_etaleCohomologyRestrictionMap_torsorClass
     (HY : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v₁})
     (HX : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v₁})
-    (c : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
+    (c : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
       (etaleAbelianInverseImage.{u, v₁} π).obj HY ⟶ HX)
     (TY : AbelianTorsor HY) (TX : AbelianTorsor HX)
     (α : TY.val.presheaf ⟶ (smallEtaleBaseChange π).op ⋙ TX.val.presheaf)
-    (hα : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
+    (hα : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
       ∀ (U : (Y.Etale)ᵒᵖ) (h : HY.obj.obj U) (s : TY.val.presheaf.obj U),
       α.app U (TY.val.act U (Multiplicative.ofAdd h) s) =
         TX.val.act ((smallEtaleBaseChange π).op.obj U)
           (Multiplicative.ofAdd
             (((etaleAbelianInverseImageDirectImageAdj.{u, v₁} π).homEquiv HY HX c).hom.app U h))
           (α.app U s)) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y
     Sheaf.H.map c 1 (etaleCohomologyRestrictionMap.{u, v₁, w} π HY 1
         (torsorIsoClassesEquivH1 HY (Quotient.mk _ TY))) =
       torsorIsoClassesEquivH1 HX (Quotient.mk _ TX) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v₁} Y
   by
   rw [Sheaf.H.map_apply, etaleCohomologyRestrictionMap_apply,
     Abelian.Ext.comp_assoc_of_third_deg_zero,

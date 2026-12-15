@@ -88,9 +88,10 @@ variables.
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -103,8 +104,9 @@ local instance (priority := high) hasPullback_presheaf_identityArrowRetractions
   HasLimitsOfShape.has_limit _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Transport of the étale local ring along an equality of geometric points. -/
@@ -232,8 +234,9 @@ theorem comp_etaleLocalRingMap_apply_eq_zero_of_factors
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### The two identity sections -/
@@ -241,14 +244,14 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 /-- The section `j₁ : R ⟶ R ×_{s, U, t} R` of the second projection sending an arrow `a` to the
 composable pair `(e(t a), a)`. -/
 def identitySectionAfterTarget (G : GroupoidInAlgebraicSpaces C S hS B) :
-    G.arrows.obj ⟶ pullback G.source.hom G.target.hom :=
+    G.arrows.obj ⟶ Limits.pullback G.source.hom G.target.hom :=
   pullback.lift (identityAfterTarget G (𝟙 _)) (𝟙 _)
     (identityAfterTarget_composable G (𝟙 _))
 
 /-- The section `j₂ : R ⟶ R ×_{s, U, t} R` of the first projection sending an arrow `a` to the
 composable pair `(a, e(s a))`. -/
 def identitySectionAfterSource (G : GroupoidInAlgebraicSpaces C S hS B) :
-    G.arrows.obj ⟶ pullback G.source.hom G.target.hom :=
+    G.arrows.obj ⟶ Limits.pullback G.source.hom G.target.hom :=
   pullback.lift (𝟙 _) (identityAfterSource G (𝟙 _))
     (identityAfterSource_composable G (𝟙 _))
 
@@ -319,7 +322,7 @@ theorem identityArrow_comp_identitySection (G : GroupoidInAlgebraicSpaces C S hS
 /-- The space of composable pairs of arrows of a groupoid in algebraic spaces is an algebraic
 space, in the spelling as a presheaf fibre product. -/
 theorem isAlgebraicSpace_composablePairs (G : GroupoidInAlgebraicSpaces C S hS B) :
-    IsAlgebraicSpace C S hS (pullback G.source.hom G.target.hom) :=
+    IsAlgebraicSpace C S hS (Limits.pullback G.source.hom G.target.hom) :=
   (AlgebraicSpaces.fiberProduct C S hS G.source G.target).property
 
 section
@@ -335,7 +338,7 @@ abbrev identityArrowPoint : Space.GeometricPoint C S hS G.arrows.obj :=
 /-- The geometric point of the space of composable pairs of arrows given by the pair of
 identity arrows at a geometric point of the object space. -/
 abbrev identityPairPoint :
-    Space.GeometricPoint C S hS (pullback G.source.hom G.target.hom) :=
+    Space.GeometricPoint C S hS (Limits.pullback G.source.hom G.target.hom) :=
   Space.geometricPointMap (identitySectionAfterSource G) (identityArrowPoint G z)
 
 /-- The other identity section carries the identity arrow to the same geometric point of the
@@ -387,7 +390,7 @@ theorem geometricPointMap_target_identityArrowPoint :
 identity arrows: the map `c^#` of [Stacks Project, Tag 06E4]. -/
 def identityPairComp :
     Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z) →+*
-      Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+      Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z) :=
   (Space.etaleLocalRingMap (isAlgebraicSpace_composablePairs G) G.comp.hom
       (identityPairPoint G z)).comp
@@ -397,7 +400,7 @@ def identityPairComp :
 identity arrows. -/
 def identityPairLeft :
     Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z) →+*
-      Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+      Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z) :=
   (Space.etaleLocalRingMap (isAlgebraicSpace_composablePairs G)
       (pullback.fst G.source.hom G.target.hom) (identityPairPoint G z)).comp
@@ -407,7 +410,7 @@ def identityPairLeft :
 identity arrows. -/
 def identityPairRight :
     Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z) →+*
-      Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+      Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z) :=
   (Space.etaleLocalRingMap (isAlgebraicSpace_composablePairs G)
       (pullback.snd G.source.hom G.target.hom) (identityPairPoint G z)).comp
@@ -416,7 +419,7 @@ def identityPairRight :
 /-- The retraction of étale local rings carried by the identity section `j₂`, undoing the
 composition law and the first projection. -/
 def identityPairFst :
-    Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+    Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z) →+*
       Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z) :=
   Space.etaleLocalRingMap G.arrows.property (identitySectionAfterSource G)
@@ -425,7 +428,7 @@ def identityPairFst :
 /-- The retraction of étale local rings carried by the identity section `j₁`, undoing the
 composition law and the second projection. -/
 def identityPairSnd :
-    Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+    Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z) →+*
       Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z) :=
   (Space.etaleLocalRingMap G.arrows.property (identitySectionAfterTarget G)
@@ -519,7 +522,7 @@ induced by the composition law at the pair of identity arrows is flat.
 
 This is Tag 06E0 — flatness of the composition law — read through Tag 04NG. -/
 theorem flat_identityPairComp {k : Type u} [Field k]
-    (structureMap : Spec (.of k) ⟶ S) (hk : C.Contains (Spec (.of k)))
+    (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
     (objects_eq : G.objects =
       schemeSpace (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS))) :
     (identityPairComp G z).Flat := by
@@ -554,23 +557,23 @@ for the pair `(A, C)` is
 and the tag is registered in `StacksFrontier.AlgebraicGeometry.Spaces.GroupoidArrowsUnibranch`. -/
 theorem existsUnique_minimalPrimes_etaleLocalRing_identityArrow
     [IsLocalRing (Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z))]
-    {k : Type u} [Field k] (structureMap : Spec (.of k) ⟶ S)
-    (hk : C.Contains (Spec (.of k)))
+    {k : Type u} [Field k] (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
+    (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
     (objects_eq : G.objects =
       schemeSpace (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS)))
     (hfield : ∀ w : Space.GeometricPoint C S hS G.objects.obj,
       IsField (Space.etaleLocalRing C S hS G.objects.obj w))
     (hbij : Set.BijOn
-      (fun q : Ideal (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+      (fun q : Ideal (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
           (identityPairPoint G z)) =>
         (q.comap (identityPairLeft G z), q.comap (identityPairRight G z)))
-      (minimalPrimes (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+      (minimalPrimes (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z)))
       (minimalPrimes (Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z)) ×ˢ
         minimalPrimes (Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z))))
     (hsmallest : ∀ q ∈ minimalPrimes (Space.etaleLocalRing C S hS
-        (pullback G.source.hom G.target.hom) (identityPairPoint G z)),
-      ∀ P : Ideal (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+        (Limits.pullback G.source.hom G.target.hom) (identityPairPoint G z)),
+      ∀ P : Ideal (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z)), P.IsPrime →
       (q.comap (identityPairLeft G z)).map (identityPairLeft G z) ≤ P →
       (q.comap (identityPairRight G z)).map (identityPairRight G z) ≤ P → q ≤ P) :
@@ -590,3 +593,4 @@ end
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

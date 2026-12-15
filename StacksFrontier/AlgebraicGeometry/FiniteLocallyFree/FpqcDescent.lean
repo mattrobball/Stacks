@@ -57,7 +57,7 @@ universe u
 /-- Flatness of a ring homomorphism codescends along faithfully flat ring homomorphisms: if
 `R → S` is faithfully flat and `S → S ⊗[R] T` is flat, then `R → T` is flat. -/
 @[sga "3 XIX 2.1" "special case"]
-lemma RingHom.Flat.codescendsAlong_faithfullyFlat :
+lemma _root_.Stacks.RingHom.Flat.codescendsAlong_faithfullyFlat :
     RingHom.CodescendsAlong RingHom.Flat RingHom.FaithfullyFlat := by
   refine RingHom.CodescendsAlong.mk _ RingHom.Flat.respectsIso ?_
   intro R S T _ _ _ _ _ hff hflat
@@ -69,11 +69,11 @@ namespace AlgebraicGeometry
 
 /-- Flat morphisms of schemes satisfy fpqc descent: if the base change of `g` along a
 surjective flat quasi-compact morphism is flat, then so is `g`. -/
-instance flat_descendsAlong_surjective_inf_flat_inf_quasiCompact :
+instance _root_.Stacks.AlgebraicGeometry.flat_descendsAlong_surjective_inf_flat_inf_quasiCompact :
     MorphismProperty.DescendsAlong (@Flat : MorphismProperty Scheme.{u})
       (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
   HasRingHomProperty.descendsAlong_flat (Q := RingHom.Flat)
-    RingHom.Flat.codescendsAlong_faithfullyFlat
+    Stacks.RingHom.Flat.codescendsAlong_faithfullyFlat
 
 end AlgebraicGeometry
 

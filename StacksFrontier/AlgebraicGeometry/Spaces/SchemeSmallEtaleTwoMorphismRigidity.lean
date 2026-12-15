@@ -49,15 +49,17 @@ them, so Stacks 04IJ is too, and the tag covers the pair.
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U V : BigFppfOver B S hS} (g : U ⟶ V)
 
 /-- **Stacks 04IJ.** A 2-morphism from the morphism of small étale ringed topoi induced by a
@@ -87,3 +89,4 @@ theorem schemeSmallEtaleRingedToposHom_twoMorphismOfRingedTopoi_eq_id
 end AlgebraicGeometry.Space
 
 end
+end Stacks

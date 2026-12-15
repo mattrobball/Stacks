@@ -39,10 +39,11 @@ file supplies those two inputs for the legs and for the transitions.
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u v₂ u₂
 
@@ -65,8 +66,9 @@ lemma comp_eqToHom_symm_comp_eqToHom_self {D : Type u₂} [Category.{v₂} D] {A
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **Restriction of scalars along the stage-`n + j` coprojection followed by restriction of
 scalars along the `j`-th power of Frobenius is restriction of scalars along the stage-`n`
@@ -84,13 +86,13 @@ leg of the cocone of Stacks Tag 0EXB**: the comparison of extension of scalars a
 the `j`-fold iterate, followed by the stage-`n + j` unit and the comparison of the `j`-fold left
 adjoint of `U_n` with the stage-`n` one. -/
 noncomputable def frobeniusIterStageHom (n j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (_root_.SheafOfModules.pullback.{u} (frobeniusSelfIterStructureMap X p hX j)).obj G ⟶
       (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX (n + j))).obj
         ((frobeniusStageExtendScalars X p hX n).obj G) :=
   (frobeniusExtendScalarsIterIso X p hX j).inv.app G ≫
     ((frobeniusStageExtendScalarsAdjunction X p hX (n + j)).unit.app
-        (((frobeniusExtendScalars X p hX).endoIter j).obj G) ≫
+        (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) ≫
       (frobeniusStageRestrictScalars X p hX (n + j)).map
         ((Adjunction.leftAdjointUniq (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
           (frobeniusStageExtendScalarsAdjunction X p hX n)).hom.app G))
@@ -100,14 +102,14 @@ noncomputable def frobeniusIterStageHom (n j : ℕ)
 adjunction, transported along
 `AlgebraicGeometry.pushforward_frobeniusRingSheafIter`. -/
 lemma unit_comp_pushforward_map_frobeniusExtendScalarsIterIso_inv_app (j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
           (frobeniusSelfIterStructureMap X p hX j)).unit.app G ≫
         (_root_.SheafOfModules.pushforward.{u} (frobeniusSelfIterStructureMap X p hX j)).map
           ((frobeniusExtendScalarsIterIso X p hX j).inv.app G) =
       (frobeniusExtendScalarsAdjunctionIter X p hX j).unit.app G ≫
         eqToHom (Functor.congr_obj (pushforward_frobeniusRingSheafIter X p hX j)
-          (((frobeniusExtendScalars X p hX).endoIter j).obj G)) := by
+          (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G)) := by
   have hi : frobeniusExtendScalarsIterIso X p hX j =
       Adjunction.leftAdjointUniq
         ((frobeniusExtendScalarsAdjunctionIter X p hX j).ofNatIsoRight
@@ -123,7 +125,7 @@ pushed forward to the pullback along the stage-`n` coprojection pushed forward.*
 shape `Stacks.SheafOfModules.toSheaf_map_comp_baseChangeTo` compares with the objectwise base
 change. -/
 noncomputable def frobeniusIterStageLeg (n j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (_root_.SheafOfModules.pushforward.{u} (frobeniusSelfIterStructureMap X p hX j)).obj
         ((_root_.SheafOfModules.pullback.{u} (frobeniusSelfIterStructureMap X p hX j)).obj G) ⟶
       (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)).obj
@@ -140,7 +142,7 @@ pullback adjunction along the stage-`n` coprojection.** This is
 `AlgebraicGeometry.frobeniusExtendScalarsIterIso`, and it is the hypothesis `hℓ` of
 `Stacks.SheafOfModules.toSheaf_map_comp_baseChangeTo`. -/
 theorem unit_comp_frobeniusIterStageLeg (n j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
           (frobeniusSelfIterStructureMap X p hX j)).unit.app G ≫
         frobeniusIterStageLeg X p hX n j G =
@@ -159,10 +161,10 @@ theorem unit_comp_frobeniusIterStageLeg (n j : ℕ)
       q ≫ eqToHom (Functor.congr_obj
         (pushforward_frobeniusStage_comp_pushforward_frobeniusIter X p hX n j)
         ((frobeniusStageExtendScalars X p hX n).obj G)))
-    (Functor.eqToHom_comp_map (pushforward_frobeniusRingSheafIter X p hX j) _)) ?_
+    (CategoryTheory.Functor.eqToHom_comp_map (pushforward_frobeniusRingSheafIter X p hX j) _)) ?_
   refine Eq.trans (congrArg (fun q ↦ (frobeniusExtendScalarsAdjunctionIter X p hX j).unit.app G ≫ q)
     ((Category.assoc _ _ _).trans (congrArg
-      (fun q ↦ ((frobeniusRestrictScalars X p hX).endoIter j).map _ ≫ q)
+      (fun q ↦ ((CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j)).map _ ≫ q)
       (eqToHom_trans _ _)))) ?_
   exact unit_comp_frobeniusStageRestrictLeg X p hX n j G
 
@@ -177,7 +179,7 @@ lemma restrictScalars_frobeniusRingPresheafι_comp_restrictScalars_id (n : ℕ) 
       ((_root_.SheafOfModules.forget (frobeniusColimitRingSheaf X p hX) ⋙
             PresheafOfModules.restrictScalars (𝟙 (frobeniusColimitRingSheaf X p hX).obj)) ⋙
           PresheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n).hom) ⋙
-        PresheafOfModules.restrictScalars (𝟙 X.ringSheafOnOpens.obj) :=
+        PresheafOfModules.restrictScalars (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj) :=
   (restrictScalars_frobeniusRingPresheafι_comp X p hX n).trans (Functor.comp_id _).symm
 
 set_option maxHeartbeats 400000 in
@@ -187,8 +189,8 @@ set_option maxHeartbeats 400000 in
 `Stacks.SheafOfModules.pullbackCompToSheafIso`, the sheafification of the objectwise base change
 along the stage-`n + j` coprojection.** -/
 theorem pullbackCompToSheafIso_frobeniusIterStageHom (n j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
-    ((_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).map
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
+    ((_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).map
             (frobeniusIterStageHom X p hX n j G) ≫
           eqToHom (Functor.congr_obj
             (frobeniusStageRestrictScalars_comp_toSheaf X p hX (n + j))
@@ -198,12 +200,12 @@ theorem pullbackCompToSheafIso_frobeniusIterStageHom (n j : ℕ)
           (frobeniusRingPresheafι X p hX n)
           (restrictScalars_frobeniusRingPresheafι_comp X p hX n)).hom.app G =
       (Stacks.SheafOfModules.pullbackCompToSheafIso
-          (frobeniusSelfIterStructureMap X p hX j) (𝟙 X.ringSheafOnOpens.obj)
+          (frobeniusSelfIterStructureMap X p hX j) (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
           (frobeniusRingSheafIter X p hX j).hom
           (restrictScalars_frobeniusRingSheafIter_comp X p hX j)).hom.app G ≫
         (presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u}).map
           (@CategoryTheory.Functor.map _ _ _ _
-            (PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj)
+            (PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
             (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
               (frobeniusRingSheafIter X p hX j).hom G.val)
             (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
@@ -214,7 +216,7 @@ theorem pullbackCompToSheafIso_frobeniusIterStageHom (n j : ℕ)
               (frobeniusRingPresheafι X p hX n)
               (frobeniusRingSheafIter_hom_comp_frobeniusRingPresheafι X p hX j n))) :=
   Stacks.SheafOfModules.pullbackCompToSheafIso_comp_baseChangeTo_of_pushforward
-    (frobeniusSelfIterStructureMap X p hX j) (𝟙 X.ringSheafOnOpens.obj)
+    (frobeniusSelfIterStructureMap X p hX j) (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
     (frobeniusRingSheafIter X p hX j).hom
     (restrictScalars_frobeniusRingSheafIter_comp X p hX j)
     (frobeniusStageStructureMap X p hX n) (toFrobeniusColimitRingSheaf X p hX)
@@ -251,8 +253,8 @@ lemma pushforward_frobeniusSelf_comp_pushforward_frobeniusIter (j k : ℕ) (hk :
       _root_.SheafOfModules.pushforward.{u} (frobeniusSelfIterStructureMap X p hX k) := by
   subst hk
   rw [← pushforward_frobeniusRingSheafIter X p hX j,
-    ← pushforward_frobeniusRingSheafIter X p hX (j + 1), Functor.endoIter_succ,
-    Functor.endoIter_comp_self]
+    ← pushforward_frobeniusRingSheafIter X p hX (j + 1), CategoryTheory.Functor.endoIter_succ,
+    CategoryTheory.Functor.endoIter_comp_self]
 
 /-- The hypothesis `hψres` of
 `Stacks.SheafOfModules.pullbackCompToSheafIso_comp_baseChangeTo_of_pushforward` for one
@@ -260,19 +262,19 @@ Frobenius: restriction of scalars along Frobenius read as an endomorphism of the
 read as a structure map agree, because the two spellings of Frobenius have the same underlying
 morphism of presheaves of rings. -/
 lemma restrictScalars_frobeniusRingSheafHom_comp :
-    (_root_.SheafOfModules.forget X.ringSheafOnOpens ⋙
-          PresheafOfModules.restrictScalars (𝟙 X.ringSheafOnOpens.obj)) ⋙
+    (_root_.SheafOfModules.forget (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⋙
+          PresheafOfModules.restrictScalars (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)) ⋙
         PresheafOfModules.restrictScalars.{u} (frobeniusRingSheafHom X p hX).hom =
-      ((_root_.SheafOfModules.forget X.ringSheafOnOpens ⋙
-            PresheafOfModules.restrictScalars (𝟙 X.ringSheafOnOpens.obj)) ⋙
+      ((_root_.SheafOfModules.forget (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⋙
+            PresheafOfModules.restrictScalars (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)) ⋙
           PresheafOfModules.pushforward.{u} (frobeniusSelfStructureMap X p hX).hom) ⋙
-        PresheafOfModules.restrictScalars (𝟙 X.ringSheafOnOpens.obj) :=
+        PresheafOfModules.restrictScalars (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj) :=
   rfl
 
 /-- **The transition morphism of the diagram of Stacks Tag 0EXB, read as a morphism of modules
 over `𝒪_X` through `φ^j`**: the adjunct of the `φ^k` unit. -/
 noncomputable def frobeniusIterTransitionHom (j k : ℕ) (hk : j + 1 = k)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (_root_.SheafOfModules.pullback.{u} (frobeniusSelfIterStructureMap X p hX j)).obj G ⟶
       (_root_.SheafOfModules.pushforward.{u} (frobeniusSelfStructureMap X p hX)).obj
         ((_root_.SheafOfModules.pullback.{u} (frobeniusSelfIterStructureMap X p hX k)).obj G) :=
@@ -288,7 +290,7 @@ noncomputable def frobeniusIterTransitionHom (j k : ℕ) (hk : j + 1 = k)
 /-- **The transition morphism carries the unit of the `φ^j` pullback adjunction to the unit of
 the `φ^k` one.** It is the adjunct of that unit, so this is the adjunction. -/
 theorem unit_comp_frobeniusIterTransitionHom (j k : ℕ) (hk : j + 1 = k)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
           (frobeniusSelfIterStructureMap X p hX j)).unit.app G ≫
         ((_root_.SheafOfModules.pushforward.{u} (frobeniusSelfIterStructureMap X p hX j)).map
@@ -324,23 +326,23 @@ the sections of the structure sheaf itself on both sides, so the two spellings o
 sheafification of the objectwise tensor product agree only after the sheafification functor is
 unfolded, and that one definition is what keeps the kernel from being asked to do it. -/
 theorem pullbackCompToSheafIso_frobeniusIterTransitionHom (j k : ℕ) (hk : j + 1 = k)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
-    ((_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).map
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
+    ((_root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).map
             (frobeniusIterTransitionHom X p hX j k hk G) ≫
           eqToHom (Functor.congr_obj (frobeniusRestrictScalars_comp_toSheaf X p hX)
             ((_root_.SheafOfModules.pullback.{u}
               (frobeniusSelfIterStructureMap X p hX k)).obj G))) ≫
         (Stacks.SheafOfModules.pullbackObjToSheafIso
-          (frobeniusSelfIterStructureMap X p hX k) (𝟙 X.ringSheafOnOpens.obj)
+          (frobeniusSelfIterStructureMap X p hX k) (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
           (frobeniusRingSheafIter X p hX k).hom
           (restrictScalars_frobeniusRingSheafIter_comp X p hX k) G).hom =
       (Stacks.SheafOfModules.pullbackObjToSheafIso
-          (frobeniusSelfIterStructureMap X p hX j) (𝟙 X.ringSheafOnOpens.obj)
+          (frobeniusSelfIterStructureMap X p hX j) (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
           (frobeniusRingSheafIter X p hX j).hom
           (restrictScalars_frobeniusRingSheafIter_comp X p hX j) G).hom ≫
         (presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u}).map
           (@CategoryTheory.Functor.map _ _ _ _
-            (PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj)
+            (PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
             (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
               (frobeniusRingSheafIter X p hX j).hom G.val)
             (Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
@@ -351,10 +353,10 @@ theorem pullbackCompToSheafIso_frobeniusIterTransitionHom (j k : ℕ) (hk : j + 
               (frobeniusRingSheafIter X p hX k).hom
               (frobeniusRingSheafIter_hom_comp_frobeniusRingSheafHom_hom' X p hX j k hk))) :=
   Stacks.SheafOfModules.pullbackObjToSheafIso_comp_baseChangeTo_of_pushforward
-    (frobeniusSelfIterStructureMap X p hX j) (𝟙 X.ringSheafOnOpens.obj)
+    (frobeniusSelfIterStructureMap X p hX j) (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
     (frobeniusRingSheafIter X p hX j).hom
     (restrictScalars_frobeniusRingSheafIter_comp X p hX j)
-    (frobeniusSelfIterStructureMap X p hX k) (𝟙 X.ringSheafOnOpens.obj)
+    (frobeniusSelfIterStructureMap X p hX k) (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
     (frobeniusRingSheafIter X p hX k).hom
     (restrictScalars_frobeniusRingSheafIter_comp X p hX k)
     (frobeniusRingSheafHom X p hX).hom
@@ -368,3 +370,4 @@ theorem pullbackCompToSheafIso_frobeniusIterTransitionHom (j k : ℕ) (hk : j + 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -361,7 +361,7 @@ public def ambU (i : ℤ) : Amb := (0, Pi.single i X)
 /-- The defining relation holds in `ℚ[X] × ∏_{i : ℤ} ℚ[X]`. -/
 public theorem ambT_sub_mul_ambU (i : ℤ) : (ambT - (i : Amb)) * ambU i = 0 := by
   have hC : ((i : ℤ) : ℚ[X]) = C ((i : ℤ) : ℚ) := (map_intCast (C : ℚ →+* ℚ[X]) i).symm
-  refine Prod.ext (by simp [ambT, ambU]) (funext fun j ↦ ?_)
+  refine Prod.ext (by simp [ambT, ambU]) (_root_.funext fun j ↦ ?_)
   rcases eq_or_ne j i with rfl | h
   · simp only [ambT, ambU, Prod.snd_mul, Prod.snd_sub, Pi.mul_apply, Pi.sub_apply,
       Prod.snd_intCast, Pi.intCast_apply, Pi.single_eq_same, Prod.snd_zero, Pi.zero_apply, hC]

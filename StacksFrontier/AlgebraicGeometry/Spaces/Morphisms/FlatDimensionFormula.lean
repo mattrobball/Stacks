@@ -42,19 +42,21 @@ image of that representative reads, on the chart, as local dimension `d` of the 
 * [Stacks Project, Tag 04N5](https://stacks.math.columbia.edu/tag/04N5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism locally of finite type whose fibres have constant local dimension `d` has
 relative dimension `d`.** Each fibre is equidimensional, its components all having the local
 dimension at their generic points, and of dimension `d`. -/
-public theorem relativeDimension_of_topologicalKrullDimAt_fiber_eq' {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] {d : ℕ}
+public theorem relativeDimension_of_topologicalKrullDimAt_fiber_eq' {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ}
     (h : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞)) :
     RelativeDimension f d := by
   have hall : ∀ (s : S) (w : f.fiber s),
@@ -62,7 +64,7 @@ public theorem relativeDimension_of_topologicalKrullDimAt_fiber_eq' {X S : Schem
     intro s w
     have hs : f (f.fiberι s w) = s := by
       have hmem := (f.fiberHomeo s w).property
-      rwa [Scheme.Hom.fiberHomeo_apply, Set.mem_preimage, Set.mem_singleton_iff] at hmem
+      rwa [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply, Set.mem_preimage, Set.mem_singleton_iff] at hmem
     rw [← Scheme.Hom.cast_asFiber_fiberι f s w hs]
     have key : ∀ (y : S) (hy : f (f.fiberι s w) = y),
         topologicalKrullDimAt (f.fiber y) (hy ▸ f.asFiber (f.fiberι s w)) =
@@ -71,14 +73,14 @@ public theorem relativeDimension_of_topologicalKrullDimAt_fiber_eq' {X S : Schem
       exact h _
     exact key s hs
   intro s hs
-  have hFT : LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
-    change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s))
+  have hFT : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s))
     infer_instance
   refine ⟨equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
     (f.fiberToSpecResidueField s) (hall s), ?_⟩
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
-  have hloc : ∀ w : f.fiber s, localKrullDim (f.fiber s) w = (d : WithBot ℕ∞) := fun w ↦ by
-    rw [← topologicalKrullDimAt_eq_localKrullDim, hall s w]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  have hloc : ∀ w : f.fiber s, TopologicalSpace.localKrullDim (f.fiber s) w = (d : WithBot ℕ∞) := fun w ↦ by
+    rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, hall s w]
   simp_rw [hloc]
   have : Nonempty (f.fiber s) := hs
   exact iSup_const
@@ -89,10 +91,10 @@ namespace Space
 type, of locally Noetherian algebraic spaces over `S`, of relative dimension `d` (Stacks 04NM) at
 every point of `X`. Then `dim_x(X) = dim_{f(x)}(Y) + d` for every point `x` of `X`. -/
 public theorem dimensionAtPoint_eq_add_of_isFlat
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hNY : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (f : X ⟶ Y) (hflat : IsFlat B S hS f) (hft : IsLocallyOfFiniteType B S hS f) {d : ℕ}
     (hd : ∀ x : points B S hS X, HasRelativeDimensionAt (d : ℕ∞) B S hS f x)
     (x : points B S hS X) :
@@ -103,11 +105,11 @@ public theorem dimensionAtPoint_eq_add_of_isFlat
   obtain ⟨V, b, hbSurj, hbEtale, hVnoeth⟩ := hNY
   obtain ⟨U, a, α, hsq, haSurj, haEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V b hbSurj hbEtale
-  have _ : IsLocallyNoetherian (T.obj V) := hVnoeth
-  have _ : Flat (T.map α) := hflat U V a b α haEtale hbEtale hsq.symm
-  have _ : LocallyOfFiniteType (T.map α) := hft U V a b α haEtale hbEtale hsq.symm
-  have _ : IsLocallyNoetherian (T.obj U) :=
-    LocallyOfFiniteType.isLocallyNoetherian (T.map α)
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (T.obj V) := hVnoeth
+  have _ : AlgebraicGeometry.Flat (T.map α) := hflat U V a b α haEtale hbEtale hsq.symm
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map α) := hft U V a b α haEtale hbEtale hsq.symm
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (T.obj U) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map α)
   -- every fibre of the chart morphism has local dimension `d` at each of its points
   have hfib : ∀ u : T.obj U,
       topologicalKrullDimAt ((T.map α).fiber ((T.map α) u)) ((T.map α).asFiber u) =
@@ -141,3 +143,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

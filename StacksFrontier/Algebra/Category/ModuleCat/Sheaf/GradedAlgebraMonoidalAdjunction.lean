@@ -122,8 +122,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {L : SheafOfModules.{w} (toRingCat K Psharp) ⥤ SheafOfModules.{w} (toRingCat J Osharp)}
-  {G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp)}
+variable {L : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {G : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)}
   (adj : L ⊣ G) [L.Monoidal] [G.LaxMonoidal] [adj.IsMonoidal]
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -132,41 +132,41 @@ variable {L : SheafOfModules.{w} (toRingCat K Psharp) ⥤ SheafOfModules.{w} (to
 
 include hO hP
 
-variable {A : GradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {B : GradedAlgebra.{w, w} (toRingCat K Psharp)}
+variable {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 /-- **The adjoint transpose of a homomorphism of sheaves of graded algebras `L(B) ⟶ A`**: a
 homomorphism `B ⟶ G(A)`, given degreewise by the hom-set bijection of the adjunction on sheaves
 of modules. -/
-noncomputable def transportHomForward (φ : transport L B hP hO ⟶ A) :
-    B ⟶ transport G A hO hP where
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.transportHomForward (φ : Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO ⟶ A) :
+    B ⟶ Stacks.SheafOfModules.GradedAlgebra.transport G A hO hP where
   app n := adj.homEquiv (B.piece n) (A.piece n) (φ.app n)
   map_mul i j := by
-    refine (mulSheaf_comp_eq_iff hP B (transport G A hO hP)
+    refine (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_comp_eq_iff hP B (Stacks.SheafOfModules.GradedAlgebra.transport G A hO hP)
       (fun n ↦ adj.homEquiv (B.piece n) (A.piece n) (φ.app n)) i j).mp ?_
-    simp only [mulSheaf_transport]
-    refine (Stacks.MonoidalGraded.mapMul_comp_iff adj (mulSheaf B i j) (mulSheaf A i j)
+    simp only [Stacks.SheafOfModules.GradedAlgebra.mulSheaf_transport]
+    refine (Stacks.MonoidalGraded.mapMul_comp_iff adj (Stacks.SheafOfModules.GradedAlgebra.mulSheaf B i j) (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j)
       (φ.app i) (φ.app j) (φ.app (i + j))).mp ?_
-    have h := (mulSheaf_comp_eq_iff hO (transport L B hP hO) A φ.app i j).mpr (φ.map_mul i j)
-    rwa [mulSheaf_transport] at h
+    have h := (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_comp_eq_iff hO (Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO) A φ.app i j).mpr (φ.map_mul i j)
+    rwa [Stacks.SheafOfModules.GradedAlgebra.mulSheaf_transport] at h
 
 /-- The degree-`n` component of `transportHomForward adj hO hP φ` is the adjoint transpose of
 the degree-`n` component of `φ`. -/
 @[simp]
-theorem transportHomForward_app (φ : transport L B hP hO ⟶ A) (n : ℤ) :
-    (transportHomForward adj hO hP φ).app n = adj.homEquiv (B.piece n) (A.piece n) (φ.app n) :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.transportHomForward_app (φ : Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO ⟶ A) (n : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.transportHomForward adj hO hP φ).app n = adj.homEquiv (B.piece n) (A.piece n) (φ.app n) :=
   rfl
 
 /-- **The adjoint transpose of a homomorphism of sheaves of graded algebras `B ⟶ G(A)`**: a
 homomorphism `L(B) ⟶ A`, given degreewise by the inverse hom-set bijection. -/
-noncomputable def transportHomBackward (ψ : B ⟶ transport G A hO hP) :
-    transport L B hP hO ⟶ A where
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.transportHomBackward (ψ : B ⟶ Stacks.SheafOfModules.GradedAlgebra.transport G A hO hP) :
+    Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO ⟶ A where
   app n := (adj.homEquiv (B.piece n) (A.piece n)).symm (ψ.app n)
   map_mul i j := by
-    refine (mulSheaf_comp_eq_iff hO (transport L B hP hO) A
+    refine (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_comp_eq_iff hO (Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO) A
       (fun n ↦ (adj.homEquiv (B.piece n) (A.piece n)).symm (ψ.app n)) i j).mp ?_
-    simp only [mulSheaf_transport]
-    refine (Stacks.MonoidalGraded.mapMul_comp_iff adj (mulSheaf B i j) (mulSheaf A i j)
+    simp only [Stacks.SheafOfModules.GradedAlgebra.mulSheaf_transport]
+    refine (Stacks.MonoidalGraded.mapMul_comp_iff adj (Stacks.SheafOfModules.GradedAlgebra.mulSheaf B i j) (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j)
       ((adj.homEquiv (B.piece i) (A.piece i)).symm (ψ.app i))
       ((adj.homEquiv (B.piece j) (A.piece j)).symm (ψ.app j))
       ((adj.homEquiv (B.piece (i + j)) (A.piece (i + j))).symm (ψ.app (i + j)))).mpr ?_
@@ -174,42 +174,42 @@ noncomputable def transportHomBackward (ψ : B ⟶ transport G A hO hP) :
         ((adj.homEquiv (B.piece n) (A.piece n)).symm (ψ.app n)) = ψ.app n :=
       fun n ↦ (adj.homEquiv (B.piece n) (A.piece n)).apply_symm_apply (ψ.app n)
     simp only [cancel]
-    have h := (mulSheaf_comp_eq_iff hP B (transport G A hO hP) ψ.app i j).mpr (ψ.map_mul i j)
-    rwa [mulSheaf_transport] at h
+    have h := (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_comp_eq_iff hP B (Stacks.SheafOfModules.GradedAlgebra.transport G A hO hP) ψ.app i j).mpr (ψ.map_mul i j)
+    rwa [Stacks.SheafOfModules.GradedAlgebra.mulSheaf_transport] at h
 
 /-- The degree-`n` component of `transportHomBackward adj hO hP ψ` is the inverse adjoint
 transpose of the degree-`n` component of `ψ`. -/
 @[simp]
-theorem transportHomBackward_app (ψ : B ⟶ transport G A hO hP) (n : ℤ) :
-    (transportHomBackward adj hO hP ψ).app n =
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.transportHomBackward_app (ψ : B ⟶ Stacks.SheafOfModules.GradedAlgebra.transport G A hO hP) (n : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.transportHomBackward adj hO hP ψ).app n =
       (adj.homEquiv (B.piece n) (A.piece n)).symm (ψ.app n) :=
   rfl
 
 /-- **Homomorphisms of sheaves of graded algebras out of `L(B)` correspond bijectively to
 homomorphisms into `G(A)`.** Degreewise the bijection is the hom-set bijection of the
 adjunction on sheaves of modules. -/
-noncomputable def transportHomEquiv (A : GradedAlgebra.{w, w} (toRingCat J Osharp))
-    (B : GradedAlgebra.{w, w} (toRingCat K Psharp)) :
-    (transport L B hP hO ⟶ A) ≃ (B ⟶ transport G A hO hP) where
-  toFun := transportHomForward adj hO hP
-  invFun := transportHomBackward adj hO hP
-  left_inv φ := Hom.ext fun n ↦ by
-    simp only [transportHomBackward_app, transportHomForward_app]
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.transportHomEquiv (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
+    (B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)) :
+    (Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO ⟶ A) ≃ (B ⟶ Stacks.SheafOfModules.GradedAlgebra.transport G A hO hP) where
+  toFun := Stacks.SheafOfModules.GradedAlgebra.transportHomForward adj hO hP
+  invFun := Stacks.SheafOfModules.GradedAlgebra.transportHomBackward adj hO hP
+  left_inv φ := Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n ↦ by
+    simp only [Stacks.SheafOfModules.GradedAlgebra.transportHomBackward_app, Stacks.SheafOfModules.GradedAlgebra.transportHomForward_app]
     exact (adj.homEquiv (B.piece n) (A.piece n)).symm_apply_apply (φ.app n)
-  right_inv ψ := Hom.ext fun n ↦ by
-    simp only [transportHomForward_app, transportHomBackward_app]
+  right_inv ψ := Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n ↦ by
+    simp only [Stacks.SheafOfModules.GradedAlgebra.transportHomForward_app, Stacks.SheafOfModules.GradedAlgebra.transportHomBackward_app]
     exact (adj.homEquiv (B.piece n) (A.piece n)).apply_symm_apply (ψ.app n)
 
 /-- The bijection `transportHomEquiv` sends `φ` to `transportHomForward adj hO hP φ`. -/
 @[simp]
-theorem transportHomEquiv_apply (φ : transport L B hP hO ⟶ A) :
-    transportHomEquiv adj hO hP A B φ = transportHomForward adj hO hP φ :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.transportHomEquiv_apply (φ : Stacks.SheafOfModules.GradedAlgebra.transport L B hP hO ⟶ A) :
+    Stacks.SheafOfModules.GradedAlgebra.transportHomEquiv adj hO hP A B φ = Stacks.SheafOfModules.GradedAlgebra.transportHomForward adj hO hP φ :=
   rfl
 
 /-- The inverse of `transportHomEquiv` sends `ψ` to `transportHomBackward adj hO hP ψ`. -/
 @[simp]
-theorem transportHomEquiv_symm_apply (ψ : B ⟶ transport G A hO hP) :
-    (transportHomEquiv adj hO hP A B).symm ψ = transportHomBackward adj hO hP ψ :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.transportHomEquiv_symm_apply (ψ : B ⟶ Stacks.SheafOfModules.GradedAlgebra.transport G A hO hP) :
+    (Stacks.SheafOfModules.GradedAlgebra.transportHomEquiv adj hO hP A B).symm ψ = Stacks.SheafOfModules.GradedAlgebra.transportHomBackward adj hO hP ψ :=
   rfl
 
 /-- **The transport of sheaves of graded algebras along the left adjoint of a monoidal
@@ -218,21 +218,21 @@ topoi this is part (3) of the functoriality of sheaves of graded algebras: the p
 graded algebras is left adjoint to the pushforward, so homomorphisms `f^*B ⟶ A` correspond to
 homomorphisms `B ⟶ f_*A`, naturally in both arguments. -/
 @[stacks 0FQX "part (3): adjunction for graded algebras"]
-noncomputable def transportAdjunction :
-    transportFunctor L hP hO ⊣ transportFunctor G hO hP :=
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.transportAdjunction :
+    Stacks.SheafOfModules.GradedAlgebra.transportFunctor L hP hO ⊣ Stacks.SheafOfModules.GradedAlgebra.transportFunctor G hO hP :=
   Adjunction.mkOfHomEquiv
-    { homEquiv := fun B A ↦ transportHomEquiv adj hO hP A B
-      homEquiv_naturality_left_symm := fun β ψ ↦ Hom.ext fun n ↦ by
-        simp only [categoryStruct_comp_app, transportFunctor_map_app]
+    { homEquiv := fun B A ↦ Stacks.SheafOfModules.GradedAlgebra.transportHomEquiv adj hO hP A B
+      homEquiv_naturality_left_symm := fun β ψ ↦ Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n ↦ by
+        simp only [Stacks.SheafOfModules.GradedAlgebra.categoryStruct_comp_app, Stacks.SheafOfModules.GradedAlgebra.transportFunctor_map_app]
         exact adj.homEquiv_naturality_left_symm (β.app n) (ψ.app n)
-      homEquiv_naturality_right := fun φ α ↦ Hom.ext fun n ↦ by
-        simp only [categoryStruct_comp_app, transportFunctor_map_app]
+      homEquiv_naturality_right := fun φ α ↦ Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n ↦ by
+        simp only [Stacks.SheafOfModules.GradedAlgebra.categoryStruct_comp_app, Stacks.SheafOfModules.GradedAlgebra.transportFunctor_map_app]
         exact adj.homEquiv_naturality_right (φ.app n) (α.app n) }
 
 /-- The hom-set bijection of `transportAdjunction` is the degreewise adjoint transpose. -/
-theorem transportAdjunction_homEquiv :
-    (transportAdjunction adj hO hP).homEquiv =
-      fun B A ↦ transportHomEquiv adj hO hP A B :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.transportAdjunction_homEquiv :
+    (Stacks.SheafOfModules.GradedAlgebra.transportAdjunction adj hO hP).homEquiv =
+      fun B A ↦ Stacks.SheafOfModules.GradedAlgebra.transportHomEquiv adj hO hP A B :=
   Adjunction.mkOfHomEquiv_homEquiv _
 
 end Adjunction

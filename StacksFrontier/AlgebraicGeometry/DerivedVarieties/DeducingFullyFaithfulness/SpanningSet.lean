@@ -36,9 +36,10 @@ inhabited standard `CategoryTheory.Functor.FullyFaithful` structure.
 
 @[expose] public section
 
+namespace Stacks
 universe v v' u u'
 
-open CategoryTheory Limits Pretriangulated
+open _root_.CategoryTheory Limits Pretriangulated
 
 namespace AlgebraicGeometry
 
@@ -329,3 +330,4 @@ public theorem fullyFaithful_of_bijective_on_spanning_set
   exact ⟨adjL.fullyFaithfulROfIsIsoCounit⟩
 
 end AlgebraicGeometry
+end Stacks

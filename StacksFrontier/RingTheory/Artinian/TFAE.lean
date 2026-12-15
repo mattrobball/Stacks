@@ -270,7 +270,7 @@ among its primes. -/
   ega "IV 10.4.3" "partial",
   sga "3 VIIB 0.1.1" "partial",
   sga "3 VIIB 3.2" "U = C"]
-public theorem isArtinianRing_tfae (R : Type u) [CommRing R] :
+public theorem _root_.Stacks.isArtinianRing_tfae (R : Type u) [CommRing R] :
     List.TFAE
       [ IsArtinianRing R,
         IsNoetherianRing R ∧ Ring.KrullDimLE 0 R,

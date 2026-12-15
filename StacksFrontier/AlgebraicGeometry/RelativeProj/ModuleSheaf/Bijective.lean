@@ -118,9 +118,9 @@ localized modules at *any* point of the preimage open above `x` is the given fam
 public theorem exists_fibre_localizedModuleMap_eq (h : IsAwayDegreewise φ g) (hg : g ∈ 𝒜 0)
     (hmod : IsAwayDegreewiseModule φ 𝒨 𝒩 f g) (W : Opens (ProjectiveSpectrum.top 𝒜))
     (hW : ∀ x : W, g ∉ x.val.asHomogeneousIdeal)
-    (b : moduleSections ℬ 𝒩 (W.comap (ProjectiveSpectrum.comap φ hφ)))
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℬ 𝒩 (W.comap (ProjectiveSpectrum.comap φ hφ)))
     (x : W) :
-    ∃ z : ModuleFiber (M := M) 𝒜 x.val,
+    ∃ z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 x.val,
       ∀ (y : W.comap (ProjectiveSpectrum.comap φ hφ))
         (_ : ProjectiveSpectrum.comapFun φ hφ y.val = x.val)
         (hIJ : x.val.asHomogeneousIdeal.toIdeal
@@ -143,15 +143,15 @@ public theorem locallyModuleFraction_of_localizedModuleMap_eq (h : IsAwayDegreew
     (hg : g ∈ 𝒜 0) (hmod : IsAwayDegreewiseModule φ 𝒨 𝒩 f g)
     (W : Opens (ProjectiveSpectrum.top 𝒜))
     (hW : ∀ x : W, g ∉ x.val.asHomogeneousIdeal)
-    (b : moduleSections ℬ 𝒩 (W.comap (ProjectiveSpectrum.comap φ hφ)))
-    (a : ∀ x : W, ModuleFiber (M := M) 𝒜 x.val)
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℬ 𝒩 (W.comap (ProjectiveSpectrum.comap φ hφ)))
+    (a : ∀ x : W, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 x.val)
     (ha : ∀ (x : W) (y : W.comap (ProjectiveSpectrum.comap φ hφ)),
       ProjectiveSpectrum.comapFun φ hφ y.val = x.val →
       ∀ hIJ : x.val.asHomogeneousIdeal.toIdeal
           = y.val.asHomogeneousIdeal.toIdeal.comap φ.toRingHom,
         localizedModuleMap φ f x.val.asHomogeneousIdeal.toIdeal
           y.val.asHomogeneousIdeal.toIdeal hIJ (a x) = b.val y) :
-    (locallyModuleFraction 𝒜 𝒨).pred a := by
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.locallyModuleFraction 𝒜 𝒨).pred a := by
   intro x
   obtain ⟨y₀, hy₀⟩ := Stacks.ProjTwistComparison.exists_comapFun_eq φ h hg hφ (hW x)
   have hy₀W : ProjectiveSpectrum.comapFun φ hφ y₀ ∈ W := by rw [hy₀]; exact x.property

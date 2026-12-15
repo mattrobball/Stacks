@@ -37,18 +37,20 @@ Noncommutative algebra, tensor product, simple algebra, central simple algebra
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct Algebra.TensorProduct
 
 variable {K A B : Type*} [Field K] [Ring A] [Algebra K A] [Ring B] [Algebra K B]
 
 namespace TwoSidedIdeal
+open scoped _root_.TwoSidedIdeal
 
 /-- If `g ∘ f` kills a two-sided ideal `J`, then `J.map f` lies in the preimage of `⊥` under `g`. -/
 private lemma map_le_comap_bot {R S T F G : Type*} [Ring R] [Ring S] [Ring T] [FunLike F R S]
     [FunLike G S T] [RingHomClass F R S] [RingHomClass G S T] {J : TwoSidedIdeal R} {f : F}
     {g : G} (h : ∀ x ∈ J, g (f x) = 0) : J.map f ≤ (⊥ : TwoSidedIdeal T).comap g :=
   (map_le_iff_le_comap _ _).2 fun x hx ↦ by
-    simp [mem_comap, h x hx]
+    simp [_root_.TwoSidedIdeal.mem_comap, h x hx]
 
 /-- Over a simple ring `A`, if `a₀ ⊗ b₀ + ∑ x ∈ s, a x ⊗ b x` lies in a two-sided ideal `I` of
 `A ⊗[K] B` with `a₀ ≠ 0`, then so does `1 ⊗ b₀ + ∑ x ∈ s, a' x ⊗ b x` for some `a'`. -/
@@ -84,7 +86,7 @@ private lemma eq_zero_of_one_tmul_add_sum_algebraMap_tmul_mem {I : TwoSidedIdeal
     {c : ι → K} {b : ι → B}
     (h : (1 : A) ⊗ₜ[K] b₀ + ∑ x ∈ s, algebraMap K A (c x) ⊗ₜ[K] b x ∈ I) :
     b₀ + ∑ x ∈ s, c x • b x = 0 := by
-  rw [← mem_bot B, ← hI, mem_comap]
+  rw [← _root_.TwoSidedIdeal.mem_bot B, ← hI, _root_.TwoSidedIdeal.mem_comap]
   simpa only [map_add, map_sum, includeRight_apply, tmul_smul, smul_tmul',
     ← Algebra.algebraMap_eq_smul_one] using h
 
@@ -155,10 +157,10 @@ lemma map_comap_includeRight (I : TwoSidedIdeal (A ⊗[K] B)) :
   have hcomap : (I.map g).comap (includeRight : B ⧸ J →ₐ[K] A ⊗[K] (B ⧸ J)) = ⊥ := by
     refine _root_.eq_bot_iff.2 fun x hx ↦ ?_
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
-    rw [mem_comap] at hx
+    rw [_root_.TwoSidedIdeal.mem_comap] at hx
     have h1y : (1 : A) ⊗ₜ[K] y ∈ I :=
       (mem_map_iff_of_surjective hsurj hle).1 (by simpa [g] using hx)
-    exact (mem_bot _).2 <| Ideal.Quotient.eq_zero_iff_mem.2 <| (mem_comap _).2 h1y
+    exact (_root_.TwoSidedIdeal.mem_bot _).2 <| Ideal.Quotient.eq_zero_iff_mem.2 <| (_root_.TwoSidedIdeal.mem_comap _).2 h1y
   have hbot := (map_eq_bot_iff_le_ker (f := g) I).1 <|
     eq_bot_of_comap_includeRight_eq_bot (I.map g) hcomap
   refine hbot.trans (Ideal.toTwoSided_le_iff.2 ?_)
@@ -173,11 +175,11 @@ lemma comap_map_includeRight [Nontrivial A] (J : TwoSidedIdeal B) :
   refine le_antisymm (fun b hb ↦ ?_) ((map_le_iff_le_comap _ _).1 le_rfl)
   have hle := map_le_comap_bot (J := J) (f := (includeRight : B →ₐ[K] A ⊗[K] B))
     (g := lTensor (S := K) A (Ideal.Quotient.mkₐ K J.asIdeal)) fun x hx ↦ by
-      simp [Ideal.Quotient.eq_zero_iff_mem.2 (mem_asIdeal.2 hx)]
+      simp [Ideal.Quotient.eq_zero_iff_mem.2 (_root_.TwoSidedIdeal.mem_asIdeal.2 hx)]
   have h0 : (includeRight : (B ⧸ J.asIdeal) →ₐ[K] A ⊗[K] (B ⧸ J.asIdeal))
       (Ideal.Quotient.mk J.asIdeal b) = 0 := by
-    simpa [mem_comap] using hle ((mem_comap _).1 hb)
-  exact mem_asIdeal.1 <| Ideal.Quotient.eq_zero_iff_mem.1 <| includeRight_injective
+    simpa [_root_.TwoSidedIdeal.mem_comap] using hle ((_root_.TwoSidedIdeal.mem_comap _).1 hb)
+  exact _root_.TwoSidedIdeal.mem_asIdeal.1 <| Ideal.Quotient.eq_zero_iff_mem.1 <| includeRight_injective
     (algebraMap K A).injective (h0.trans (map_zero _).symm)
 
 /-- This is a generalized version of stacks 074C part 1. -/
@@ -188,7 +190,7 @@ def orderIsoMapIncludeRight : TwoSidedIdeal B ≃o TwoSidedIdeal (A ⊗[K] B) wh
   left_inv := comap_map_includeRight
   right_inv := map_comap_includeRight
   map_rel_iff' {J J'} := ⟨fun h ↦ by rwa [Equiv.coe_fn_mk, map_le_iff_le_comap,
-    comap_map_includeRight] at h, map_mono _⟩
+    comap_map_includeRight] at h, _root_.TwoSidedIdeal.map_mono _⟩
 
 end TwoSidedIdeal
 
@@ -200,7 +202,7 @@ instance Algebra.TensorProduct.isSimpleRing [IsSimpleRing A] [Algebra.IsCentral 
     [IsSimpleRing B] : IsSimpleRing (A ⊗[K] B) := by
   refine ⟨⟨fun I ↦ ?_⟩⟩
   rcases eq_bot_or_eq_top (I.comap (includeRight : B →ₐ[K] A ⊗[K] B)) with h | h <;>
-    rw [← I.map_comap_includeRight, h]
+    rw [← (Stacks.TwoSidedIdeal.map_comap_includeRight I), h]
   · exact Or.inl TwoSidedIdeal.map_bot
   · exact Or.inr <| TwoSidedIdeal.eq_top _ <| by
       simpa [one_def] using TwoSidedIdeal.mem_map_of_mem (f := (includeRight : B →ₐ[K] A ⊗[K] B))
@@ -226,6 +228,7 @@ theorem Algebra.TensorProduct.nontrivial_right [Nontrivial (A ⊗[K] B)] : Nontr
   nontrivial_left (K := K) (A := B) (B := A)
 
 namespace IsSimpleRing
+open scoped _root_.IsSimpleRing
 
 variable (K A B)
 
@@ -266,3 +269,4 @@ theorem right_of_tensor [IsSimpleRing (A ⊗[K] B)] : IsSimpleRing B :=
   left_of_tensor K B A
 
 end IsSimpleRing
+end Stacks

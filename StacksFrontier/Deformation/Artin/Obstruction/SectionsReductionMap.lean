@@ -94,9 +94,10 @@ restriction map along `t.hom.specMap` needs in addition the identification of
 * [Stacks Project, Tag 03DS](https://stacks.math.columbia.edu/tag/03DS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -168,7 +169,7 @@ theorem sectionsPresheafOver_map_eq_reductionMapGen {T T' : Over S} (α : T' ⟶
           (baseChangeMap q α) (baseChangeMap_comp_snd q α)) ⊤ ≫
         (Scheme.Modules.presheaf
             ((Scheme.Modules.pullback (pullback.snd T'.hom q)).obj 𝓕)).map
-          (eqToHom (show (⊤ : (pullback T'.hom q).Opens) =
+          (eqToHom (show (⊤ : (Limits.pullback T'.hom q).Opens) =
             (baseChangeMap q α) ⁻¹ᵁ ⊤ by simp)).op :=
   rfl
 
@@ -199,7 +200,7 @@ theorem sectionsPresheafOver_map_quotHom [𝓕.IsQuasicoherent] :
       Scheme.Modules.Hom.app (reductionMap φ t q 𝓕) ⊤ ≫
         (Scheme.Modules.presheaf ((Scheme.Modules.pullback
             (pullback.snd (quotOver φ t).hom q)).obj 𝓕)).map
-          (eqToHom (show (⊤ : (pullback (quotOver φ t).hom q).Opens) =
+          (eqToHom (show (⊤ : (Limits.pullback (quotOver φ t).hom q).Opens) =
             (baseChangeMap q (quotHom φ t)) ⁻¹ᵁ ⊤ by simp)).op :=
   sectionsPresheafOver_map_eq_reductionMapGen q 𝓕 (quotHom φ t)
 
@@ -224,3 +225,4 @@ end Reduction
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

@@ -43,7 +43,7 @@ point of `f` are the matrix entries of `f`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u

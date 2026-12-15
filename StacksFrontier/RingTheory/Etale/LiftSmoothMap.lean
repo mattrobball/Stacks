@@ -48,7 +48,8 @@ Jacobi–Zariski sequence shows `H₁(L_{C⁄A})` and `Ω[C⁄A]` vanish locally
 -/
 
 
-open TensorProduct
+namespace Stacks
+open _root_.TensorProduct
 
 universe u v
 
@@ -678,3 +679,5 @@ theorem exists_etale_lift_of_smooth
     Ideal.le_comap_map) (f b) = Ideal.Quotient.mk _ (algebraMap C' A' (e (j b)))
   rw [← hσ]
   exact hcomm (e (j b))
+end
+end Stacks

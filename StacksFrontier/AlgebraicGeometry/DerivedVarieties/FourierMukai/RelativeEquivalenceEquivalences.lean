@@ -69,13 +69,15 @@ What this module still adds is the two propositions of
 * [Stacks Project, Tag 08EU](https://stacks.math.columbia.edu/tag/08EU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The priority selects the standard model of the derived categories, the one the Fourier-Mukai
 -- functor and the diagonal kernel are read at, over the locally small model arriving with the
@@ -133,3 +135,4 @@ public alias isEquivalence_perfectFourierMukai_of_isRelativeEquivalenceKernel :=
 end AlgebraicGeometry
 
 end
+end Stacks

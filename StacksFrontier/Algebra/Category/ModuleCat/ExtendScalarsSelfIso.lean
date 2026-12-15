@@ -39,6 +39,7 @@ arguments. Both the extension-side lemma and the unitor are already stated in th
 * [Stacks Project, Tag 00HL](https://stacks.math.columbia.edu/tag/00HL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -46,6 +47,7 @@ open CategoryTheory
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {A A₂ : Type u} [CommRing A] [CommRing A₂] (g : A →+* A₂)
 
@@ -78,3 +80,4 @@ def extendScalarsSelfIso :
 end ModuleCat
 
 end
+end Stacks

@@ -53,57 +53,59 @@ open of the pulled-back section, so the two open immersions are identified by
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A jointly surjective family stays jointly surjective after base change: the range of a first
 projection out of a fibre product is the preimage of the range of the morphism it is pulled back
 along, and preimages commute with unions. -/
-public lemma iUnion_range_pullback_fst_eq_univ {T V : Scheme.{u}} {I : Type v}
-    {U : I → Scheme.{u}} (f : ∀ i, U i ⟶ T) (w : V ⟶ T)
+public lemma iUnion_range_pullback_fst_eq_univ {T V : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    {U : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, U i ⟶ T) (w : V ⟶ T)
     (h : (⋃ i, Set.range (f i)) = Set.univ) :
     (⋃ i, Set.range (pullback.fst w (f i))) = Set.univ := by
-  simp only [Scheme.Pullback.range_fst]
+  simp only [AlgebraicGeometry.Scheme.Pullback.range_fst]
   rw [← Set.preimage_iUnion, h, Set.preimage_univ]
 
 /-- The base change of a basic open immersion is a basic open immersion: if `g : X ⟶ T` is the
 immersion of a basic open `T.basicOpen a` read through an isomorphism, then the first projection
 `V ×_T X ⟶ V` is the immersion of the basic open of `V` cut out by the pullback of `a`, again
 read through an isomorphism. -/
-public lemma exists_basicOpen_arrow_pullback_fst {T V X : Scheme.{u}} (a : Γ(T, ⊤))
+public lemma exists_basicOpen_arrow_pullback_fst {T V X : AlgebraicGeometry.Scheme.{u}} (a : Γ(T, ⊤))
     (e : X ≅ (T.basicOpen a).toScheme) (g : X ⟶ T) (hg : g = e.hom ≫ (T.basicOpen a).ι)
     (w : V ⟶ T) :
     ∃ b : Γ(V, ⊤), ∃ e' : pullback w g ≅ (V.basicOpen b).toScheme,
       pullback.fst w g = e'.hom ≫ (V.basicOpen b).ι := by
-  have hgopen : IsOpenImmersion g := by
+  have hgopen : AlgebraicGeometry.IsOpenImmersion g := by
     rw [hg]; infer_instance
-  have hfstopen : IsOpenImmersion (pullback.fst w g) :=
-    MorphismProperty.pullback_fst (P := @IsOpenImmersion) w g hgopen
+  have hfstopen : AlgebraicGeometry.IsOpenImmersion (pullback.fst w g) :=
+    MorphismProperty.pullback_fst (P := @AlgebraicGeometry.IsOpenImmersion) w g hgopen
   have hgr : Set.range g = (T.basicOpen a : Set T) := by
-    rw [hg, ← Scheme.Hom.coe_opensRange, Scheme.Hom.opensRange_comp_of_isIso,
-      Scheme.Opens.opensRange_ι]
+    rw [hg, ← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso,
+      AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   have hrange : Set.range (pullback.fst w g) =
       Set.range ((V.basicOpen (w.appTop a)).ι) := by
-    rw [Scheme.Pullback.range_fst, Scheme.Opens.range_ι, hgr,
-      ← Scheme.preimage_basicOpen_top w a]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι, hgr,
+      ← AlgebraicGeometry.Scheme.preimage_basicOpen_top w a]
     rfl
-  exact ⟨w.appTop a, IsOpenImmersion.isoOfRangeEq _ _ hrange,
-    (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hrange).symm⟩
+  exact ⟨w.appTop a, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq _ _ hrange,
+    (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hrange).symm⟩
 
 /-- **Base change of a standard covering.** A standard `τ`-covering of an affine scheme stays a
 standard `τ`-covering after base change along an arbitrary morphism of affine schemes, for each
 of the five topologies. -/
-public theorem IsStandardCovering.pullback_fst {τ : CoveringTopology} {T : Scheme.{u}} [IsAffine T]
-    {I : Type v} {U : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering τ U f)
-    {V : Scheme.{u}} [IsAffine V] (w : V ⟶ T) :
+public theorem IsStandardCovering.pullback_fst {τ : CoveringTopology} {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {I : Type v} {U : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering τ U f)
+    {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (w : V ⟶ T) :
     IsStandardCovering τ (fun i => pullback w (f i)) (fun i => pullback.fst w (f i)) := by
-  have haffine : ∀ i, IsAffine (pullback w (f i)) := by
+  have haffine : ∀ i, AlgebraicGeometry.IsAffine (pullback w (f i)) := by
     intro i
     have := h.affine_source i
-    have : IsAffineHom (f i) := isAffineHom_of_isAffine (f i)
+    have : AlgebraicGeometry.IsAffineHom (f i) := AlgebraicGeometry.isAffineHom_of_isAffine (f i)
     infer_instance
   refine ⟨h.finite_index, haffine,
     iUnion_range_pullback_fst_eq_univ f w h.jointly_surjective, ?_⟩
@@ -115,50 +117,51 @@ public theorem IsStandardCovering.pullback_fst {τ : CoveringTopology} {T : Sche
     (IsPullback.of_hasPullback w (f i)).flip
   cases τ with
   | fppf =>
-    exact ⟨Flat.isStableUnderBaseChange.of_isPullback sq hi.1,
-      locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback sq hi.2.1,
-      quasiCompact_isStableUnderBaseChange.of_isPullback sq hi.2.2.1,
-      quasiSeparated_isStableUnderBaseChange.of_isPullback sq hi.2.2.2⟩
+    exact ⟨AlgebraicGeometry.Flat.isStableUnderBaseChange.of_isPullback sq hi.1,
+      AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback sq hi.2.1,
+      AlgebraicGeometry.quasiCompact_isStableUnderBaseChange.of_isPullback sq hi.2.2.1,
+      AlgebraicGeometry.quasiSeparated_isStableUnderBaseChange.of_isPullback sq hi.2.2.2⟩
   | syntomic => exact isStandardSyntomic_pullback_fst (f i) w hi
   | smooth => exact isStandardSmooth_pullback_fst (f i) w hi
-  | etale => exact Etale.etale_isStableUnderBaseChange.of_isPullback sq hi
+  | etale => exact AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback sq hi
   | zariski =>
     obtain ⟨a, e, he⟩ := hi
     exact exists_basicOpen_arrow_pullback_fst a e (f i) he w
 
 /-- Base change of a standard fppf covering. -/
-public theorem IsStandardCovering.fppf_pullback_fst {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    {U : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .fppf U f)
-    {V : Scheme.{u}} [IsAffine V] (w : V ⟶ T) :
+public theorem IsStandardCovering.fppf_pullback_fst {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type v}
+    {U : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .fppf U f)
+    {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (w : V ⟶ T) :
     IsStandardCovering .fppf (fun i => pullback w (f i)) (fun i => pullback.fst w (f i)) :=
   h.pullback_fst w
 
 /-- Base change of a standard syntomic covering. -/
-public theorem IsStandardCovering.syntomic_pullback_fst {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    {U : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .syntomic U f)
-    {V : Scheme.{u}} [IsAffine V] (w : V ⟶ T) :
+public theorem IsStandardCovering.syntomic_pullback_fst {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type v}
+    {U : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .syntomic U f)
+    {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (w : V ⟶ T) :
     IsStandardCovering .syntomic (fun i => pullback w (f i)) (fun i => pullback.fst w (f i)) :=
   h.pullback_fst w
 
 /-- Base change of a standard smooth covering. -/
-public theorem IsStandardCovering.smooth_pullback_fst {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    {U : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .smooth U f)
-    {V : Scheme.{u}} [IsAffine V] (w : V ⟶ T) :
+public theorem IsStandardCovering.smooth_pullback_fst {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type v}
+    {U : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .smooth U f)
+    {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (w : V ⟶ T) :
     IsStandardCovering .smooth (fun i => pullback w (f i)) (fun i => pullback.fst w (f i)) :=
   h.pullback_fst w
 
 /-- Base change of a standard étale covering. -/
-public theorem IsStandardCovering.etale_pullback_fst {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    {U : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .etale U f)
-    {V : Scheme.{u}} [IsAffine V] (w : V ⟶ T) :
+public theorem IsStandardCovering.etale_pullback_fst {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type v}
+    {U : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .etale U f)
+    {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (w : V ⟶ T) :
     IsStandardCovering .etale (fun i => pullback w (f i)) (fun i => pullback.fst w (f i)) :=
   h.pullback_fst w
 
 /-- Base change of a standard Zariski covering. -/
-public theorem IsStandardCovering.zariski_pullback_fst {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    {U : I → Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .zariski U f)
-    {V : Scheme.{u}} [IsAffine V] (w : V ⟶ T) :
+public theorem IsStandardCovering.zariski_pullback_fst {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type v}
+    {U : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T} (h : IsStandardCovering .zariski U f)
+    {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (w : V ⟶ T) :
     IsStandardCovering .zariski (fun i => pullback w (f i)) (fun i => pullback.fst w (f i)) :=
   h.pullback_fst w
 
 end AlgebraicGeometry
+end Stacks

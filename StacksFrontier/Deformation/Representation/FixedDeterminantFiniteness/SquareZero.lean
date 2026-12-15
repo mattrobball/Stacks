@@ -19,6 +19,7 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
 @[expose] public section
 
+namespace Stacks
 open Equiv
 
 /-- A product of terms `1 + x i` whose pairwise products vanish is `1 + ∑ x i`. -/
@@ -33,6 +34,7 @@ theorem Finset.prod_one_add_of_mul_eq_zero {ι R : Type*} [CommRing R] (s : Fins
     ring
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R]
 
@@ -41,8 +43,8 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R]
 indices, contributing a product of two elements of `I`. -/
 theorem det_one_add_of_mul_eq_zero (I : Ideal R) (hI : ∀ x ∈ I, ∀ y ∈ I, x * y = 0)
     (c : Matrix n n R) (hc : ∀ i j, c i j ∈ I) : (1 + c).det = 1 + c.trace := by
-  rw [det_apply, Finset.sum_eq_single (1 : Perm n)]
-  · simp only [Perm.sign_one, one_smul, Perm.one_apply, Matrix.add_apply, one_apply_eq]
+  rw [_root_.Matrix.det_apply, Finset.sum_eq_single (1 : Perm n)]
+  · simp only [Perm.sign_one, one_smul, Perm.one_apply, Matrix.add_apply, _root_.Matrix.one_apply_eq]
     exact Finset.prod_one_add_of_mul_eq_zero _ _ fun i j => hI _ (hc i i) _ (hc j j)
   · intro σ _ hσ
     obtain ⟨i, hi⟩ : ∃ i, σ i ≠ i := by
@@ -50,7 +52,7 @@ theorem det_one_add_of_mul_eq_zero (I : Ideal R) (hI : ∀ x ∈ I, ∀ y ∈ I,
       exact hσ (Perm.ext fun i => by_contra fun hi => h ⟨i, hi⟩)
     have hj : σ (σ i) ≠ σ i := fun h => hi (σ.injective h)
     have hmem : ∀ k, σ k ≠ k → (1 + c) (σ k) k ∈ I := fun k hk => by
-      rw [Matrix.add_apply, one_apply_ne hk, zero_add]
+      rw [Matrix.add_apply, _root_.Matrix.one_apply_ne hk, zero_add]
       exact hc _ _
     have hne : σ i ≠ i := hi
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i),
@@ -92,3 +94,4 @@ theorem discreteTopology_adicTopology_of_pow_eq_bot (I : Ideal R) {k : ℕ} (hk 
   rw [this] at h
   exact isOpen_singleton_iff_nhds_eq_pure _ |>.2 (le_antisymm (Filter.le_pure_iff.2 h)
     (pure_le_nhds _))
+end Stacks

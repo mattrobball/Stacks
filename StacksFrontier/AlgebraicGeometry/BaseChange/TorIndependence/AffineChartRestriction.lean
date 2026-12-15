@@ -27,8 +27,8 @@ the restricted data, up to isomorphisms on both sides.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -80,7 +80,7 @@ namespace AlgebraicGeometry.BaseChangeChart
 /-- The comparison of two charts with the same rings, one the restriction of the other, for
 abstract functors: the affine part of the identification of Stacks 0DJ8 (2) is natural in the
 object it is applied to, and the remaining factors compare by the hypothesis `h`. -/
-theorem comparison_restrict_aux {𝒜 𝒜₀ 𝒜₀' 𝒜' ℛ ℛ' : Type*} [Category* 𝒜] [Category* 𝒜₀]
+theorem _root_.Stacks.AlgebraicGeometry.BaseChangeChart.comparison_restrict_aux {𝒜 𝒜₀ 𝒜₀' 𝒜' ℛ ℛ' : Type*} [Category* 𝒜] [Category* 𝒜₀]
     [Category* 𝒜₀'] [Category* 𝒜'] [Category* ℛ] [Category* ℛ']
     {Γ : 𝒜 ⥤ 𝒜₀} {E : 𝒜₀ ⥤ 𝒜₀'} {F' Z' : 𝒜₀' ⥤ 𝒜'} {G' : 𝒜' ⥤ 𝒜₀'} {Z F : 𝒜₀ ⥤ 𝒜}
     {Lc : 𝒜 ⥤ 𝒜'} {Ra : 𝒜₀ ⥤ ℛ} {Lb : ℛ ⥤ ℛ'} {Rd : 𝒜₀' ⥤ ℛ'} (τ : Ra ⋙ Lb ⟶ E ⋙ Rd)
@@ -127,11 +127,11 @@ variable {X₁ X₁' S₁ S₁' X₂ X₂' S₂ S₂' : Scheme.{u}} {f₁ : X₁
 /-- A chart of a square of schemes, pushed forward along a map of squares whose three components
 `X₂ ⟶ X₁`, `S₂ ⟶ S₁`, `S₂' ⟶ S₁'` are open immersions: the same rings, with the open immersions
 composed. -/
-def mapSquare (ch : BaseChangeChart f₂ g₂ f₂' g₂') (hX : X₂ ⟶ X₁) (hS : S₂ ⟶ S₁)
+def _root_.Stacks.AlgebraicGeometry.BaseChangeChart.mapSquare (ch : Stacks.AlgebraicGeometry.BaseChangeChart f₂ g₂ f₂' g₂') (hX : X₂ ⟶ X₁) (hS : S₂ ⟶ S₁)
     (hS' : S₂' ⟶ S₁') (hX' : X₂' ⟶ X₁') [IsOpenImmersion hX] [IsOpenImmersion hS]
     [IsOpenImmersion hS'] (wf : f₂ ≫ hS = hX ≫ f₁) (wg : g₂ ≫ hS = hS' ≫ g₁)
     (wg' : g₂' ≫ hX = hX' ≫ g₁') (wf' : f₂' ≫ hS' = hX' ≫ f₁') :
-    BaseChangeChart f₁ g₁ f₁' g₁' where
+    Stacks.AlgebraicGeometry.BaseChangeChart f₁ g₁ f₁' g₁' where
   R := ch.R
   A := ch.A
   R' := ch.R'
@@ -157,7 +157,7 @@ def mapSquare (ch : BaseChangeChart f₂ g₂ f₂' g₂') (hX : X₂ ⟶ X₁) 
 a map of squares with open immersions as components, the comparison on `ch.mapSquare` for
 `φ : L(g₁')^*K ⟶ K'` is invertible if and only if the comparison on `ch` is, for the restrictions
 of `K`, `K'` and of `φ`. -/
-theorem isIso_mapSquare_comparison_iff (ch : BaseChangeChart f₂ g₂ f₂' g₂') (hX : X₂ ⟶ X₁)
+theorem _root_.Stacks.AlgebraicGeometry.BaseChangeChart.isIso_mapSquare_comparison_iff (ch : Stacks.AlgebraicGeometry.BaseChangeChart f₂ g₂ f₂' g₂') (hX : X₂ ⟶ X₁)
     (hS : S₂ ⟶ S₁) (hS' : S₂' ⟶ S₁') (hX' : X₂' ⟶ X₁') [IsOpenImmersion hX]
     [IsOpenImmersion hS] [IsOpenImmersion hS'] (wf : f₂ ≫ hS = hX ≫ f₁)
     (wg : g₂ ≫ hS = hS' ≫ g₁) (wg' : g₂' ≫ hX = hX' ≫ g₁') (wf' : f₂' ≫ hS' = hX' ≫ f₁')
@@ -179,32 +179,32 @@ theorem isIso_mapSquare_comparison_iff (ch : BaseChangeChart f₂ g₂ f₂' g�
     fun x y i j h => by rw [← isIso_comp_right_iff x i.hom, h, isIso_comp_left_iff]
   refine key _ _
     ((ModuleCat.restrictScalars ch.d.hom).mapDerivedCategory.mapIso
-      ((derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).mapIso
+      ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec ch.A'))).mapIso
         ((Stacks.Duality.derivedPullbackCompIso ch.incU' hX').app K').symm))
-    ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+    ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         ch.b.hom).functor.mapIso ((ModuleCat.restrictScalars ch.a.hom).mapDerivedCategory.mapIso
-          ((derivedGlobalSectionsOver (𝟙 (Spec ch.A))).mapIso
+          ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec ch.A))).mapIso
             ((Stacks.Duality.derivedPullbackCompIso ch.incU hX).app K).symm)))
-    (comparison_restrict_aux
-      (@RingTheory.TorIndependence.derivedBaseChangeComparison _ _ _ _ _ _ _ _ _ _ _ _
+    (Stacks.AlgebraicGeometry.BaseChangeChart.comparison_restrict_aux
+      (@Stacks.RingTheory.TorIndependence.derivedBaseChangeComparison _ _ _ _ _ _ _ _ _ _ _ _
         ch.a.hom ch.b.hom ch.c.hom ch.d.hom ch.isPushout_hom
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           ch.b.hom).functor
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           ch.c.hom).functor
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           ch.b.hom).comparison
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           ch.c.hom).comparison
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           ch.b.hom).isLeftDerived
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           ch.c.hom).isLeftDerived).2.val
-      (derivedTildeGlobalSectionsAdjunction ch.A').val (derivedTildeCompι ch.A').hom
-      (affinePullbackComparison ch.A ch.A' ch.c).inv (derivedTildeCompι ch.A).inv
-      (derivedTildeGlobalSectionsAdjunction ch.A).val.counit
+      (Stacks.AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction ch.A').val (Stacks.AlgebraicGeometry.derivedTildeCompι ch.A').hom
+      (Stacks.AlgebraicGeometry.affinePullbackComparison ch.A ch.A' ch.c).inv (Stacks.AlgebraicGeometry.derivedTildeCompι ch.A).inv
+      (Stacks.AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction ch.A).val.counit
       ((Stacks.Duality.derivedPullbackCompIso ch.incU hX).inv.app K) _ _ _ _ _ _ _ _ _ ?_)
-  dsimp only [mapSquare, Iso.symm_hom, Iso.app_inv]
+  dsimp only [Stacks.AlgebraicGeometry.BaseChangeChart.mapSquare, Iso.symm_hom, Iso.app_inv]
   rw [hn]
   simp only [Functor.map_comp] at hE ⊢
   rw [reassoc_of% hE.symm]

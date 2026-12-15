@@ -54,6 +54,7 @@ differential graded categories between them requires; this is why
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe w v u r
@@ -162,3 +163,4 @@ def restrictDGFunctor (F : DGFunctor E C) :
     (restrictDGFunctor.{w} F).map φ = RightModule.restrictHom F φ := rfl
 
 end DGCategory
+end Stacks

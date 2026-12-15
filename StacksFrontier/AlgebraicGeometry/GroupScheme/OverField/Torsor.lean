@@ -43,12 +43,14 @@ that topology; the default topology is fpqc, which gives the principal homogeneo
 * [SGA3, Exposé IV, 6.5]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonoidalCategory CategoryTheory.MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -117,9 +119,9 @@ lemma isTrivial_iff_exists_globalSection
     inv_hom_id := Mod.hom_ext _ _ e.inv_hom_id }⟩
 
 /-- A pseudo-torsor trivialized by a family in a precoverage of schemes. -/
-abbrev IsTorsorFor (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X]
-    (J : Precoverage Scheme.{u}) : Prop :=
-  IsPseudoTorsor G X ∧ ∃ (I : Type (u + 1)) (T : I → Scheme.{u}) (f : ∀ i, T i ⟶ S),
+abbrev IsTorsorFor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X]
+    (J : Precoverage AlgebraicGeometry.Scheme.{u}) : Prop :=
+  IsPseudoTorsor G X ∧ ∃ (I : Type (u + 1)) (T : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, T i ⟶ S),
     Presieve.ofArrows T f ∈ J S ∧
       ∀ i, Nonempty (𝟙_ (Over (T i)) ⟶ (Over.pullback (f i)).obj X)
 
@@ -128,8 +130,8 @@ abbrev IsTorsorFor (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X]
   sga "3 IV 5.1.5" "schemes, fpqc",
   sga "3 IV 6.5" "fpqc row",
   sga "3 VIB 10.15" "G-torsor, fpqc T", sga "1 XI 4.1"]
-abbrev IsFpqcTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
-  IsTorsorFor S G X Scheme.fpqcPrecoverage
+abbrev IsFpqcTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
+  IsTorsorFor S G X AlgebraicGeometry.Scheme.fpqcPrecoverage
 
 /-- A pseudo-torsor trivialized by a Zariski covering; equivalently, a locally trivial
 torsor. -/
@@ -137,26 +139,26 @@ torsor. -/
   sga "1 XI 4.7",
   sga "3 IV 6.5" "(Zar) row, special case",
   sga "4 IV 5.9" "special case"]
-abbrev IsZariskiTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
-  IsTorsorFor S G X Scheme.zariskiPrecoverage
+abbrev IsZariskiTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
+  IsTorsorFor S G X AlgebraicGeometry.Scheme.zariskiPrecoverage
 
 /-- A pseudo-torsor trivialized by an étale covering; equivalently, a quasi-isotrivial
 torsor. -/
 @[stacks 049A "parts (2), (3): étale and quasi-isotrivial",
   sga "3 IV 5.1.5" "schemes, étale",
   sga "3 IV 6.5" "étale row", sga "3 VIB 10.15" "G-torsor, étale T"]
-abbrev IsEtaleTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
-  IsTorsorFor S G X Scheme.etalePrecoverage
+abbrev IsEtaleTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
+  IsTorsorFor S G X AlgebraicGeometry.Scheme.etalePrecoverage
 
 /-- A pseudo-torsor trivialized by a smooth covering. -/
 @[stacks 049A "part (2): smooth"]
-abbrev IsSmoothTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
-  IsTorsorFor S G X (Scheme.precoverage @Smooth)
+abbrev IsSmoothTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
+  IsTorsorFor S G X (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth)
 
 /-- A pseudo-torsor trivialized by a syntomic covering. -/
 @[stacks 049A "part (2): syntomic"]
-abbrev IsSyntomicTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
-  IsPseudoTorsor G X ∧ ∃ (I : Type (u + 1)) (T : I → Scheme.{u}) (f : ∀ i, T i ⟶ S),
+abbrev IsSyntomicTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
+  IsPseudoTorsor G X ∧ ∃ (I : Type (u + 1)) (T : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, T i ⟶ S),
     IsSyntomicCovering T f ∧
       ∀ i, Nonempty (𝟙_ (Over (T i)) ⟶ (Over.pullback (f i)).obj X)
 
@@ -164,9 +166,10 @@ abbrev IsSyntomicTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] 
 @[stacks 049A "part (2): fppf",
   sga "3 IV 5.1.5" "schemes, fppf",
   sga "3 VIB 10.15" "G-torsor, fppf T"]
-abbrev IsFppfTorsor (S : Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
-  IsTorsorFor S G X Scheme.fppfPrecoverage
+abbrev IsFppfTorsor (S : AlgebraicGeometry.Scheme.{u}) (G X : Over S) [GrpObj G] [ModObj G X] : Prop :=
+  IsTorsorFor S G X AlgebraicGeometry.Scheme.fppfPrecoverage
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -77,7 +77,7 @@ open scoped AlgebraicGeometry
 open Stacks.Cohomology.InverseSystems.TorsionFreeDivisible
 open Stacks.SheafOfModules (scalarAt scalarAt_res scalarActionLocal)
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
   Stacks.Algebraization.sectionsModuleRingCatSheaf Stacks.Algebraization.sectionsModuleΓ
   Stacks.Algebraization.sectionsModuleΓSheaf Stacks.Algebraization.monoSubmoduleι
 
@@ -124,7 +124,7 @@ def scalarIdealData {X : Scheme.{u}} (f : End (𝟭 (SheafOfModules.{u} X.ringCa
 /-- A principal ideal sheaf is of finite type. -/
 theorem scalarIdealData_finiteType {X : Scheme.{u}}
     (f : End (𝟭 (SheafOfModules.{u} X.ringCatSheaf))) :
-    Scheme.IdealSheafData.IsFiniteType (scalarIdealData f) := by
+    AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (scalarIdealData f) := by
   intro U
   change (Ideal.map (X.presheaf.map (homOfLE le_top).op).hom
     (Ideal.span {scalarAt f ⊤})).FG
@@ -429,7 +429,7 @@ theorem condition_one_iff_four_of_quasicoherent
             (Functor.ofOpSequence_map_homOfLE_succ map n).symm
           exact hassoc.trans
             (((congrArg (fun q => q ≫ (qIso n).hom) (hp n)).trans (hq n)).trans hsucc) }
-      have hI : Scheme.IdealSheafData.IsFiniteType (scalarIdealData f) :=
+      have hI : AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (scalarIdealData f) :=
         scalarIdealData_finiteType f
       choose rIso hr using fun n : ℕ => S.exists_idealPowerQuotientIso hI n
       have hpr : ∀ n : ℕ, limit.π S.system (op (n + 1)) ≫ map n =

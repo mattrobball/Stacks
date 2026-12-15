@@ -130,10 +130,10 @@ public theorem specialFiberComponentWeight_dvd_componentDegree
       (structureSheafRing S.X.toRingedSpace).property L) :
     (S.specialFiberComponentWeight Z : ℤ) ∣ S.specialFiberComponentDegree Z L hL := by
   rw [specialFiberComponentDegree, componentDegree,
-    @invertibleCurveDegree_eq_curveDegree_one S.k _ _ (S.specialFiberComponentToSpec Z)
+    @AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree_one S.k _ _ (S.specialFiberComponentToSpec Z)
       (S.isProper_specialFiberComponentToSpec Z) _ _
       (isInvertible_restrict (S.specialFiberComponentIdeal Z) L hL)]
-  exact @finrank_globalSections_dvd_curveDegree S.k _ _ (S.specialFiberComponentToSpec Z)
+  exact @AlgebraicGeometry.finrank_globalSections_dvd_curveDegree S.k _ _ (S.specialFiberComponentToSpec Z)
     (S.isProper_specialFiberComponentToSpec Z) _ _ _ _ 1 _
 
 variable [Fintype (irreducibleComponents S.specialFiber)]

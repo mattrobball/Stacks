@@ -124,7 +124,7 @@ noncomputable abbrev filteredHomComplex
 noncomputable abbrev filteredHomComplexStep
     (K : DerivedCategory A) (M : CochainComplex.Filtered A) (p : ℤ) :
     CochainComplex AddCommGrpCat ℤ :=
-  ((FilteredObject.quot (op (-p + 1))).obj M).HomComplex
+  ((CategoryTheory.FilteredObject.quot (op (-p + 1))).obj M).HomComplex
     (kInjectiveRepresentative A K).complex
 
 /-- The object of the derived category represented by the underlying complex `M•`. -/
@@ -135,12 +135,12 @@ noncomputable abbrev filteredComplexDerivedObject (M : CochainComplex.Filtered A
 /-- The object of the derived category represented by `M• / FᵖM•`. -/
 noncomputable abbrev filteredComplexQuotientDerivedObject
     (M : CochainComplex.Filtered A) (p : ℤ) : DerivedCategory A :=
-  DerivedCategory.Q.obj ((FilteredObject.quot (op p)).obj M)
+  DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.quot (op p)).obj M)
 
 /-- The object of the derived category represented by `grᵖ M•`. -/
 noncomputable abbrev filteredComplexGradedDerivedObject
     (M : CochainComplex.Filtered A) (p : ℤ) : DerivedCategory A :=
-  DerivedCategory.Q.obj ((FilteredObject.gr p).obj M)
+  DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr p).obj M)
 
 /-- The components of a cochain obtained by precomposition. -/
 private lemma precompCM_v {B : Type u₁} [Category.{v₁} B] [Abelian B]
@@ -179,7 +179,7 @@ private lemma mono_precompCM_of_epi {B : Type u₁} [Category.{v₁} B] [Abelian
 omit [IsGrothendieckAbelian.{w} A] in
 /-- The quotient map onto `M• / FⁱM•` is termwise epic. -/
 private lemma epi_quotπ_f (M : CochainComplex.Filtered A) (i n : ℤ) :
-    Epi ((FilteredObject.quotπ (op i) M).f n) := by
+    Epi ((CategoryTheory.FilteredObject.quotπ (op i) M).f n) := by
   infer_instance
 
 /-- Precomposition on Hom complexes reverses composition. -/
@@ -230,7 +230,7 @@ lemma homCongrAddEquiv_apply
 noncomputable def homologyToExt
     (K : DerivedCategory A) (L : CochainComplex A ℤ) (n : ℤ) :
     (L.HomComplex (kInjectiveRepresentative A K).complex).homology n ≃+
-      DerivedCategory.Ext (DerivedCategory.Q.obj L) K n := by
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K n := by
   let I := (kInjectiveRepresentative A K).complex
   letI : I.IsKInjective := (kInjectiveRepresentative A K).isKInjective
   let QH := HomotopyCategory.quotient A (ComplexShape.up ℤ)
@@ -371,8 +371,8 @@ private noncomputable def filteredHomComplexFiltrationCore
     (A : Type u) [Category.{v} A] [Abelian A]
     (M : CochainComplex.Filtered A) (I : CochainComplex A ℤ) :
     Filtration (M.X.HomComplex I) ℤᵒᵖ := by
-  let Q (p : ℤ) := (FilteredObject.quot (op (-p + 1))).obj M
-  let π (p : ℤ) : M.X ⟶ Q p := FilteredObject.quotπ (op (-p + 1)) M
+  let Q (p : ℤ) := (CategoryTheory.FilteredObject.quot (op (-p + 1))).obj M
+  let π (p : ℤ) : M.X ⟶ Q p := CategoryTheory.FilteredObject.quotπ (op (-p + 1)) M
   let j (p : ℤ) : (Q p).HomComplex I ⟶ M.X.HomComplex I :=
     Stacks.Cohomology.Locality.precompCM (L := I) (π p)
   have hj (p : ℤ) : Mono (j p) :=
@@ -383,7 +383,7 @@ private noncomputable def filteredHomComplexFiltrationCore
           map := fun {i k} f =>
             MonoOver.homMk
               (Stacks.Cohomology.Locality.precompCM (L := I)
-                (FilteredObject.quotStep
+                (CategoryTheory.FilteredObject.quotStep
                   (opHomOfLE (show -i.unop + 1 ≤ -k.unop + 1 by
                     have hki : k.unop ≤ i.unop := leOfHom f.unop
                     omega)) M)) (by
@@ -391,7 +391,7 @@ private noncomputable def filteredHomComplexFiltrationCore
                 rw [precompCM_comp]
                 congr 1
                 have hki : k.unop ≤ i.unop := leOfHom f.unop
-                exact FilteredObject.quotπ_quotStep
+                exact CategoryTheory.FilteredObject.quotπ_quotStep
                   (opHomOfLE (show -i.unop + 1 ≤ -k.unop + 1 by omega)) M)
           map_id := fun _ => Subsingleton.elim _ _
           map_comp := fun _ _ => Subsingleton.elim _ _ } }
@@ -412,18 +412,18 @@ compatibly with the canonical inclusion of the graded piece into the quotient. -
 private noncomputable def filteredHomComplexGrIsoCore
     (M : CochainComplex.Filtered A) (I : CochainComplex A ℤ)
     (hI : ∀ q : ℤ, Injective (I.X q)) (p : ℤ) :
-    { e : (FilteredObject.gr p).obj (filteredHomFilteredComplexCore A M I) ≅
-        ((FilteredObject.gr (-p)).obj M).HomComplex I //
-      FilteredObject.grMapπ (FilteredObject.succHom p)
+    { e : (CategoryTheory.FilteredObject.gr p).obj (filteredHomFilteredComplexCore A M I) ≅
+        ((CategoryTheory.FilteredObject.gr (-p)).obj M).HomComplex I //
+      CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p)
           (filteredHomFilteredComplexCore A M I) ≫ e.hom =
         Stacks.Cohomology.Locality.precompCM (L := I)
-          (FilteredObject.grMapι (FilteredObject.succHom (-p)) M) } := by
+          (CategoryTheory.FilteredObject.grMapι (CategoryTheory.FilteredObject.succHom (-p)) M) } := by
   classical
   let φ := filteredHomStepIndex p
   let S : ShortComplex (CochainComplex A ℤ) :=
-    FilteredObject.quotStepShortComplex φ M
+    CategoryTheory.FilteredObject.quotStepShortComplex φ M
   have hS : S.ShortExact :=
-    FilteredObject.quotStepShortComplex_shortExact φ M
+    CategoryTheory.FilteredObject.quotStepShortComplex_shortExact φ M
   let T₀ : ShortComplex (CochainComplex AddCommGrpCat.{v} ℤ) :=
     ShortComplex.mk (Stacks.Cohomology.Locality.precompCM (L := I) S.g)
       (Stacks.Cohomology.Locality.precompCM (L := I) S.f) (by
@@ -432,13 +432,13 @@ private noncomputable def filteredHomComplexGrIsoCore
     homComplexShortExactOfInjective S hS I hI
   let C : CochainComplex.Filtered AddCommGrpCat.{v} :=
     filteredHomFilteredComplexCore A M I
-  have hstep : C.filtration.step (FilteredObject.succHom p) = T₀.f := by
+  have hstep : (CategoryTheory.Filtration.step C.filtration (CategoryTheory.FilteredObject.succHom p)) = T₀.f := by
     dsimp [C, filteredHomFilteredComplexCore, filteredHomComplexFiltrationCore,
-      Filtration.step, T₀, S, FilteredObject.quotStepShortComplex, φ,
+      CategoryTheory.Filtration.step, T₀, S, CategoryTheory.FilteredObject.quotStepShortComplex, φ,
       filteredHomStepIndex]
     congr 1
   let T : ShortComplex (CochainComplex AddCommGrpCat.{v} ℤ) :=
-    ShortComplex.mk (C.filtration.step (FilteredObject.succHom p)) T₀.g (by
+    ShortComplex.mk ((CategoryTheory.Filtration.step C.filtration (CategoryTheory.FilteredObject.succHom p))) T₀.g (by
       rw [hstep]
       exact T₀.zero)
   have hT : T.ShortExact := by
@@ -447,66 +447,66 @@ private noncomputable def filteredHomComplexGrIsoCore
         dsimp [T]
         exact hstep.symm) (by rfl)) hT₀
   let hGr : IsColimit
-      (CokernelCofork.ofπ (FilteredObject.grMapπ (FilteredObject.succHom p) C)
-        (FilteredObject.step_grMapπ (FilteredObject.succHom p) C)) :=
-    FilteredObject.grMapIsCokernel (FilteredObject.succHom p) C
+      (CokernelCofork.ofπ (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) C)
+        (CategoryTheory.FilteredObject.step_grMapπ (CategoryTheory.FilteredObject.succHom p) C)) :=
+    CategoryTheory.FilteredObject.grMapIsCokernel (CategoryTheory.FilteredObject.succHom p) C
   have hColT : IsColimit (CokernelCofork.ofπ T.g T.zero) :=
     Classical.choice ((ShortComplex.exact_and_epi_g_iff_g_is_cokernel T).mp
       ⟨hT.exact, hT.epi_g⟩)
   have hCol : IsColimit
-      (CokernelCofork.ofπ (f := C.filtration.step (FilteredObject.succHom p)) T.g T.zero) :=
+      (CokernelCofork.ofπ (f := (CategoryTheory.Filtration.step C.filtration (CategoryTheory.FilteredObject.succHom p))) T.g T.zero) :=
     hColT
-  let hIso : (FilteredObject.gr p).obj C ≅ (S.X₁.HomComplex I) :=
+  let hIso : (CategoryTheory.FilteredObject.gr p).obj C ≅ (S.X₁.HomComplex I) :=
     hGr.coconePointUniqueUpToIso hCol
-  have hComp : FilteredObject.grMapπ (FilteredObject.succHom p) C ≫ hIso.hom =
-      Stacks.Cohomology.Locality.precompCM (L := I) (FilteredObject.grMapι φ M) := by
+  have hComp : CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) C ≫ hIso.hom =
+      Stacks.Cohomology.Locality.precompCM (L := I) (CategoryTheory.FilteredObject.grMapι φ M) := by
     have hh := IsColimit.comp_coconePointUniqueUpToIso_hom hGr hCol
       WalkingParallelPair.one
     change _ = T.g at hh
-    simpa [T, T₀, S, FilteredObject.quotStepShortComplex] using hh
+    simpa [T, T₀, S, CategoryTheory.FilteredObject.quotStepShortComplex] using hh
   let hidx : op (-p) ≅ op (-(p + 1) + 1) :=
     eqToIso (congrArg op (show -p = -(p + 1) + 1 by ring))
   let hstepIso : M.filtration.obj (op (-p)) ≅ M.filtration.obj (op (-(p + 1) + 1)) :=
     M.filtration.diagram.mapIso hidx
-  have hφ : φ = FilteredObject.succHom (-p) ≫ hidx.hom := by
+  have hφ : φ = CategoryTheory.FilteredObject.succHom (-p) ≫ hidx.hom := by
     dsimp [φ, hidx, filteredHomStepIndex]
     apply Subsingleton.elim
-  have hstep' : M.filtration.step (FilteredObject.succHom (-p)) ≫ hstepIso.hom =
-      M.filtration.step φ := by
+  have hstep' : (CategoryTheory.Filtration.step M.filtration (CategoryTheory.FilteredObject.succHom (-p))) ≫ hstepIso.hom =
+      (CategoryTheory.Filtration.step M.filtration φ) := by
     rw [hφ]
-    change M.filtration.step (FilteredObject.succHom (-p)) ≫
-        M.filtration.step hidx.hom =
-      M.filtration.step (FilteredObject.succHom (-p) ≫ hidx.hom)
-    exact M.filtration.step_comp _ _
-  let eStd : (FilteredObject.gr (-p)).obj M ≅ (S.X₁) :=
-    cokernel.mapIso (f := M.filtration.step (FilteredObject.succHom (-p)))
-      (M.filtration.step φ) (Iso.refl _) hstepIso (by
+    change (CategoryTheory.Filtration.step M.filtration (CategoryTheory.FilteredObject.succHom (-p))) ≫
+        (CategoryTheory.Filtration.step M.filtration hidx.hom) =
+      (CategoryTheory.Filtration.step M.filtration (CategoryTheory.FilteredObject.succHom (-p) ≫ hidx.hom))
+    exact (CategoryTheory.Filtration.step_comp M.filtration _ _)
+  let eStd : (CategoryTheory.FilteredObject.gr (-p)).obj M ≅ (S.X₁) :=
+    cokernel.mapIso (f := (CategoryTheory.Filtration.step M.filtration (CategoryTheory.FilteredObject.succHom (-p))))
+      ((CategoryTheory.Filtration.step M.filtration φ)) (Iso.refl _) hstepIso (by
       rw [hstep']
       simp)
   have hinc : hstepIso.hom ≫ M.filtration.ι.app (op (-(p + 1) + 1)) =
       M.filtration.ι.app (op (-p)) := by
     simp [hstepIso]
-  have hπ : FilteredObject.grMapπ (FilteredObject.succHom (-p)) M ≫ eStd.hom =
-      hstepIso.hom ≫ FilteredObject.grMapπ φ M := by
-    dsimp [FilteredObject.grMapπ, eStd, cokernel.mapIso, cokernel.map]
+  have hπ : CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (-p)) M ≫ eStd.hom =
+      hstepIso.hom ≫ CategoryTheory.FilteredObject.grMapπ φ M := by
+    dsimp [CategoryTheory.FilteredObject.grMapπ, eStd, cokernel.mapIso, cokernel.map]
     exact cokernel.π_desc _ _ _
-  have hι : eStd.hom ≫ FilteredObject.grMapι φ M =
-      FilteredObject.grMapι (FilteredObject.succHom (-p)) M := by
-    apply (cancel_epi (FilteredObject.grMapπ (FilteredObject.succHom (-p)) M)).1
+  have hι : eStd.hom ≫ CategoryTheory.FilteredObject.grMapι φ M =
+      CategoryTheory.FilteredObject.grMapι (CategoryTheory.FilteredObject.succHom (-p)) M := by
+    apply (cancel_epi (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (-p)) M)).1
     calc
-      FilteredObject.grMapπ (FilteredObject.succHom (-p)) M ≫ eStd.hom ≫
-          FilteredObject.grMapι φ M =
-          hstepIso.hom ≫ FilteredObject.grMapπ φ M ≫ FilteredObject.grMapι φ M := by
+      CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (-p)) M ≫ eStd.hom ≫
+          CategoryTheory.FilteredObject.grMapι φ M =
+          hstepIso.hom ≫ CategoryTheory.FilteredObject.grMapπ φ M ≫ CategoryTheory.FilteredObject.grMapι φ M := by
             rw [← Category.assoc, hπ, Category.assoc]
       _ = hstepIso.hom ≫ M.filtration.ι.app (op (-(p + 1) + 1)) ≫
-          FilteredObject.quotπ (op (-p + 1)) M := by
-            rw [FilteredObject.grMapπ_grMapι]
-      _ = M.filtration.ι.app (op (-p)) ≫ FilteredObject.quotπ (op (-p + 1)) M := by
+          CategoryTheory.FilteredObject.quotπ (op (-p + 1)) M := by
+            rw [CategoryTheory.FilteredObject.grMapπ_grMapι]
+      _ = M.filtration.ι.app (op (-p)) ≫ CategoryTheory.FilteredObject.quotπ (op (-p + 1)) M := by
             rw [← Category.assoc, hinc]
-      _ = FilteredObject.grMapπ (FilteredObject.succHom (-p)) M ≫
-          FilteredObject.grMapι (FilteredObject.succHom (-p)) M := by
-            rw [FilteredObject.grMapπ_grMapι]
-  let eHom : (S.X₁.HomComplex I) ≅ ((FilteredObject.gr (-p)).obj M).HomComplex I :=
+      _ = CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (-p)) M ≫
+          CategoryTheory.FilteredObject.grMapι (CategoryTheory.FilteredObject.succHom (-p)) M := by
+            rw [CategoryTheory.FilteredObject.grMapπ_grMapι]
+  let eHom : (S.X₁.HomComplex I) ≅ ((CategoryTheory.FilteredObject.gr (-p)).obj M).HomComplex I :=
     { hom := Stacks.Cohomology.Locality.precompCM (L := I) eStd.hom
       inv := Stacks.Cohomology.Locality.precompCM (L := I) eStd.inv
       hom_inv_id := by
@@ -518,11 +518,11 @@ private noncomputable def filteredHomComplexGrIsoCore
   refine ⟨hIso ≪≫ eHom, ?_⟩
   rw [Iso.trans_hom, ← Category.assoc, hComp]
   dsimp [C, filteredHomFilteredComplexCore, filteredHomComplexFiltrationCore, eHom]
-  change Stacks.Cohomology.Locality.precompCM (L := I) (FilteredObject.grMapι φ M) ≫
+  change Stacks.Cohomology.Locality.precompCM (L := I) (CategoryTheory.FilteredObject.grMapι φ M) ≫
       Stacks.Cohomology.Locality.precompCM (L := I) eStd.hom =
-    𝟙 (((FilteredObject.quot (op (-p + 1))).obj M).HomComplex I) ≫
+    𝟙 (((CategoryTheory.FilteredObject.quot (op (-p + 1))).obj M).HomComplex I) ≫
       Stacks.Cohomology.Locality.precompCM (L := I)
-        (FilteredObject.grMapι (FilteredObject.succHom (-p)) M)
+        (CategoryTheory.FilteredObject.grMapι (CategoryTheory.FilteredObject.succHom (-p)) M)
   rw [precompCM_comp, hι]
   simp
 
@@ -532,7 +532,7 @@ noncomputable def filteredHomComplexQuotientPrecomp
     (K : DerivedCategory A) (M : CochainComplex.Filtered A) (p : ℤ) :
     filteredHomComplexStep A K M p ⟶ filteredHomComplex A K M :=
   Stacks.Cohomology.Locality.precompCM
-    (FilteredObject.quotπ (op (-p + 1)) M)
+    (CategoryTheory.FilteredObject.quotπ (op (-p + 1)) M)
 
 /-- The filtration on the Hom complex, together with its identification with the quotient Hom
 complexes, the identification of its associated graded, and the cohomology computations. -/
@@ -549,35 +549,35 @@ structure FilteredHomComplexData
       filtration.ι.app (op p)
   /-- Its associated graded in degree `p` is the Hom complex out of `gr⁻ᵖ M`. -/
   grIso (p : ℤ) :
-    (FilteredObject.gr p).obj
+    (CategoryTheory.FilteredObject.gr p).obj
         ({ X := filteredHomComplex A K M, filtration := filtration } :
           CochainComplex.Filtered AddCommGrpCat.{v}) ≅
-      ((FilteredObject.gr (-p)).obj M).HomComplex (kInjectiveRepresentative A K).complex
+      ((CategoryTheory.FilteredObject.gr (-p)).obj M).HomComplex (kInjectiveRepresentative A K).complex
   /-- The graded isomorphism is the one induced by restricting homomorphisms along the
   canonical inclusion `gr⁻ᵖ M• ⟶ M•/F⁻ᵖ⁺¹M•`. -/
   grIso_hom_comp (p : ℤ) :
-    FilteredObject.grMapπ (FilteredObject.succHom p)
+    CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p)
           ({ X := filteredHomComplex A K M, filtration := filtration } :
             CochainComplex.Filtered AddCommGrpCat.{v}) ≫
         (grIso p).hom =
       (stepIso p).hom ≫
         Stacks.Cohomology.Locality.precompCM
-          (FilteredObject.grMapι (FilteredObject.succHom (-p)) M)
+          (CategoryTheory.FilteredObject.grMapι (CategoryTheory.FilteredObject.succHom (-p)) M)
   /-- The cohomology of a filtration step is the corresponding Ext group. -/
   stepHomologyAddEquivExt (p n : ℤ) :
     (filteredHomComplexStep A K M p).homology n ≃+
-      DerivedCategory.Ext (filteredComplexQuotientDerivedObject A M (-p + 1)) K n
+      CategoryTheory.DerivedCategory.Ext (filteredComplexQuotientDerivedObject A M (-p + 1)) K n
   /-- The cohomology of the underlying Hom complex is the corresponding Ext group. -/
   homologyAddEquivExt (n : ℤ) :
     (filteredHomComplex A K M).homology n ≃+
-      DerivedCategory.Ext (filteredComplexDerivedObject A M) K n
+      CategoryTheory.DerivedCategory.Ext (filteredComplexDerivedObject A M) K n
   /-- The cohomology identifications intertwine the filtration inclusion with the canonical
   map from Ext of the quotient to Ext of the underlying complex. -/
   homologyAddEquivExt_quotientPrecomp (p n : ℤ)
       (x : (filteredHomComplexStep A K M p).homology n) :
     homologyAddEquivExt n
         (HomologicalComplex.homologyMap (filteredHomComplexQuotientPrecomp A K M p) n x) =
-      DerivedCategory.Q.map (FilteredObject.quotπ (op (-p + 1)) M) ≫
+      DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op (-p + 1)) M) ≫
         stepHomologyAddEquivExt p n x
 
 /-- The Hom complex admits filtered-complex data whose structure maps are fixed by the quotient
@@ -596,19 +596,19 @@ theorem filteredHomComplexData_nonempty
       (filteredHomComplexGrIsoCore A M I
         (fun q => kInjectiveRepresentative_injective A K q) p).val
     grIso_hom_comp := fun p => by
-      change FilteredObject.grMapπ (FilteredObject.succHom p)
+      change CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p)
           (filteredHomFilteredComplexCore A M I) ≫
         (filteredHomComplexGrIsoCore A M I
           (fun q => kInjectiveRepresentative_injective A K q) p).val.hom =
         Stacks.Cohomology.Locality.precompCM (L := I)
-          (FilteredObject.grMapι (FilteredObject.succHom (-p)) M)
+          (CategoryTheory.FilteredObject.grMapι (CategoryTheory.FilteredObject.succHom (-p)) M)
       exact (filteredHomComplexGrIsoCore A M I
         (fun q => kInjectiveRepresentative_injective A K q) p).property
     stepHomologyAddEquivExt := fun p n =>
-      homologyToExt A K ((FilteredObject.quot (op (-p + 1))).obj M) n
+      homologyToExt A K ((CategoryTheory.FilteredObject.quot (op (-p + 1))).obj M) n
     homologyAddEquivExt := fun n => homologyToExt A K M.X n
     homologyAddEquivExt_quotientPrecomp := fun p n x =>
-      homologyToExt_precomp A K (FilteredObject.quotπ (op (-p + 1)) M) n x }⟩
+      homologyToExt_precomp A K (CategoryTheory.FilteredObject.quotπ (op (-p + 1)) M) n x }⟩
 
 /-- The filtered Hom complex data supplied by `filteredHomComplexData_nonempty`. -/
 noncomputable def filteredHomComplexData
@@ -642,8 +642,8 @@ noncomputable def filteredHomComplexFiltrationStepIso
 `gr⁻ᵖ M•` to the chosen K-injective representative of `K`. -/
 noncomputable def filteredHomComplexFiltrationGrIso
     (K : DerivedCategory A) (M : CochainComplex.Filtered A) (p : ℤ) :
-    (FilteredObject.gr p).obj (filteredHomFilteredComplex A K M) ≅
-      ((FilteredObject.gr (-p)).obj M).HomComplex (kInjectiveRepresentative A K).complex :=
+    (CategoryTheory.FilteredObject.gr p).obj (filteredHomFilteredComplex A K M) ≅
+      ((CategoryTheory.FilteredObject.gr (-p)).obj M).HomComplex (kInjectiveRepresentative A K).complex :=
   (filteredHomComplexData A K M).grIso p
 
 /-- The cohomology of the `p`-th filtration step is
@@ -651,14 +651,14 @@ noncomputable def filteredHomComplexFiltrationGrIso
 noncomputable def filteredHomComplexStepHomologyAddEquivExt
     (K : DerivedCategory A) (M : CochainComplex.Filtered A) (p n : ℤ) :
     (filteredHomComplexStep A K M p).homology n ≃+
-      DerivedCategory.Ext (filteredComplexQuotientDerivedObject A M (-p + 1)) K n :=
+      CategoryTheory.DerivedCategory.Ext (filteredComplexQuotientDerivedObject A M (-p + 1)) K n :=
   (filteredHomComplexData A K M).stepHomologyAddEquivExt p n
 
 /-- The cohomology of the underlying Hom complex is `Extⁿ(M•, K)`. -/
 noncomputable def filteredHomComplexHomologyAddEquivExt
     (K : DerivedCategory A) (M : CochainComplex.Filtered A) (n : ℤ) :
     (filteredHomComplex A K M).homology n ≃+
-      DerivedCategory.Ext (filteredComplexDerivedObject A M) K n :=
+      CategoryTheory.DerivedCategory.Ext (filteredComplexDerivedObject A M) K n :=
   (filteredHomComplexData A K M).homologyAddEquivExt n
 
 /-- The quotient-induced map on Hom-complex cohomology is the canonical contravariant map
@@ -668,7 +668,7 @@ theorem filteredHomComplexHomologyAddEquivExt_quotientPrecomp
     (x : (filteredHomComplexStep A K M p).homology n) :
     filteredHomComplexHomologyAddEquivExt A K M n
         (HomologicalComplex.homologyMap (filteredHomComplexQuotientPrecomp A K M p) n x) =
-      DerivedCategory.Q.map (FilteredObject.quotπ (op (-p + 1)) M) ≫
+      DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op (-p + 1)) M) ≫
         filteredHomComplexStepHomologyAddEquivExt A K M p n x :=
   (filteredHomComplexData A K M).homologyAddEquivExt_quotientPrecomp p n x
 
@@ -680,7 +680,7 @@ theorem filteredHomComplexHomologyAddEquivExt_ι
     filteredHomComplexHomologyAddEquivExt A K M n
         (HomologicalComplex.homologyMap
           ((filteredHomComplexFiltration A K M).ι.app (op p)) n x) =
-      DerivedCategory.Q.map (FilteredObject.quotπ (op (-p + 1)) M) ≫
+      DerivedCategory.Q.map (CategoryTheory.FilteredObject.quotπ (op (-p + 1)) M) ≫
         filteredHomComplexStepHomologyAddEquivExt A K M p n
           (HomologicalComplex.homologyMap
             (filteredHomComplexFiltrationStepIso A K M p).hom n x) := by

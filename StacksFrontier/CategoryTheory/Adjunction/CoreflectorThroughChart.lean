@@ -51,16 +51,18 @@ with the flat base change property, on which the bijection is available.
 * [Stacks Project, Tag 076S](https://stacks.math.columbia.edu/tag/076S)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ w w'
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {A : Type u₃} [Category.{v₃} A] {i : D ⥤ C} {Q : C ⥤ D} (adj : i ⊣ Q) (r : C ⥤ A)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {A : Type u₃} [CategoryTheory.Category.{v₃} A] {i : D ⥤ C} {Q : C ⥤ D} (adj : i ⊣ Q) (r : C ⥤ A)
 
 /-- **The adjunction map becomes an isomorphism on the chart.**  If `i ⋙ r` is an equivalence
 and `f ↦ r f` is a bijection `Hom(i G, M) ≃ Hom(r (i G), r M)` for every `G`, then `r` sends the
@@ -71,21 +73,21 @@ isomorphism; there, composition with `r (i (Q M) ⟶ M)` is the composite of the
 bijection `g ↦ r (i g)` of the equivalence, the adjunction bijection, and the given bijection. -/
 theorem isIso_map_counit_app_of_bijective [(i ⋙ r).IsEquivalence] (M : C)
     (h : ∀ G : D, Function.Bijective (fun f : i.obj G ⟶ M => r.map f)) :
-    IsIso (r.map (adj.counit.app M)) := by
-  rw [isIso_iff_yoneda_map_bijective]
+    CategoryTheory.IsIso (r.map (adj.counit.app M)) := by
+  rw [CategoryTheory.isIso_iff_yoneda_map_bijective]
   intro T
   let e := (i ⋙ r).objObjPreimageIso T
   set G := (i ⋙ r).objPreimage T
   have key : Function.Bijective
       (fun x : (i ⋙ r).obj G ⟶ r.obj (i.obj (Q.obj M)) => x ≫ r.map (adj.counit.app M)) := by
     have h₁ : Function.Bijective (fun g : G ⟶ Q.obj M => (i ⋙ r).map g) :=
-      (Functor.FullyFaithful.ofFullyFaithful (i ⋙ r)).map_bijective G (Q.obj M)
+      (CategoryTheory.Functor.FullyFaithful.ofFullyFaithful (i ⋙ r)).map_bijective G (Q.obj M)
     rw [← Function.Bijective.of_comp_iff _ h₁]
     have h₂ : (fun x : (i ⋙ r).obj G ⟶ r.obj (i.obj (Q.obj M)) =>
           x ≫ r.map (adj.counit.app M)) ∘ (fun g : G ⟶ Q.obj M => (i ⋙ r).map g) =
         (fun f : i.obj G ⟶ M => r.map f) ∘ (adj.homEquiv G M).symm := by
       funext g
-      simp [Adjunction.homEquiv_counit]
+      simp [CategoryTheory.Adjunction.homEquiv_counit]
     rw [h₂]
     exact (h G).comp (adj.homEquiv G M).symm.bijective
   have hpre : Function.Bijective (fun x : T ⟶ r.obj (i.obj (Q.obj M)) => e.hom ≫ x) :=
@@ -101,56 +103,56 @@ invertible on the image of `i`.**  A map `r (i G) ⟶ r (i G')` is the transpose
 `L (r (i G)) ⟶ i G'`, that is of a unique map `i G ⟶ i G'`, that is of a unique map
 `G ⟶ G'`. -/
 noncomputable def fullyFaithfulCompOfLeftAdjoint [i.Full] [i.Faithful] {L : A ⥤ C}
-    (adjL : L ⊣ r) [IsIso adjL.unit] (hc : ∀ G : D, IsIso (adjL.counit.app (i.obj G))) :
+    (adjL : L ⊣ r) [CategoryTheory.IsIso adjL.unit] (hc : ∀ G : D, CategoryTheory.IsIso (adjL.counit.app (i.obj G))) :
     (i ⋙ r).FullyFaithful where
-  preimage {G G'} g := i.preimage (inv (adjL.counit.app (i.obj G)) ≫
+  preimage {G G'} g := i.preimage (CategoryTheory.inv (adjL.counit.app (i.obj G)) ≫
     (adjL.homEquiv _ _).symm g)
   map_preimage {G G'} g := by
     have := hc G
-    have t : ∀ N : C, r.map (adjL.counit.app N) = inv (adjL.unit.app (r.obj N)) := fun N => by
-      rw [← cancel_epi (adjL.unit.app (r.obj N))]
+    have t : ∀ N : C, r.map (adjL.counit.app N) = CategoryTheory.inv (adjL.unit.app (r.obj N)) := fun N => by
+      rw [← CategoryTheory.cancel_epi (adjL.unit.app (r.obj N))]
       simp
     have nat : r.map (L.map g) =
-        inv (adjL.unit.app (r.obj (i.obj G))) ≫ g ≫ adjL.unit.app (r.obj (i.obj G')) := by
+        CategoryTheory.inv (adjL.unit.app (r.obj (i.obj G))) ≫ g ≫ adjL.unit.app (r.obj (i.obj G')) := by
       have hn : g ≫ adjL.unit.app (r.obj (i.obj G')) =
           adjL.unit.app (r.obj (i.obj G)) ≫ r.map (L.map g) := adjL.unit.naturality g
       rw [hn]
       simp
-    simp only [Functor.comp_map, Functor.map_preimage, Functor.map_comp,
-      Adjunction.homEquiv_counit, Functor.map_inv, t, nat]
+    simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.map_preimage, CategoryTheory.Functor.map_comp,
+      CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Functor.map_inv, t, nat]
     simp
   preimage_map {G G'} f := by
     apply i.map_injective
-    simp only [Functor.comp_map, Functor.map_preimage, Adjunction.homEquiv_counit]
-    rw [IsIso.inv_comp_eq]
+    simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.map_preimage, CategoryTheory.Adjunction.homEquiv_counit]
+    rw [CategoryTheory.IsIso.inv_comp_eq]
     exact adjL.counit_naturality (i.map f)
 
 /-- **Composition with the counit of `L ⊣ r` at `M` is bijective on maps out of `X`**, when the
 counit is invertible at `X` and `r` inverts it at `M`: through `X ≅ L (r X)` and the adjunction,
 it becomes composition with `r (L (r M) ⟶ M)`. -/
 theorem bijective_comp_counit_app {L : A ⥤ C} (adjL : L ⊣ r) {X : C} (M : C)
-    [IsIso (adjL.counit.app X)] [IsIso (r.map (adjL.counit.app M))] :
+    [CategoryTheory.IsIso (adjL.counit.app X)] [CategoryTheory.IsIso (r.map (adjL.counit.app M))] :
     Function.Bijective (fun f : X ⟶ L.obj (r.obj M) => f ≫ adjL.counit.app M) := by
-  let d : L.obj (r.obj X) ≅ X := asIso (adjL.counit.app X)
+  let d : L.obj (r.obj X) ≅ X := CategoryTheory.asIso (adjL.counit.app X)
   have h₁ : Function.Bijective
       (fun f : L.obj (r.obj X) ⟶ L.obj (r.obj M) => f ≫ adjL.counit.app M) := by
     have hpost : Function.Bijective
         (fun g : r.obj X ⟶ r.obj (L.obj (r.obj M)) => g ≫ r.map (adjL.counit.app M)) :=
-      ⟨fun x y hxy => (cancel_mono (r.map (adjL.counit.app M))).1 hxy,
-        fun y => ⟨y ≫ inv (r.map (adjL.counit.app M)), by simp⟩⟩
+      ⟨fun x y hxy => (CategoryTheory.cancel_mono (r.map (adjL.counit.app M))).1 hxy,
+        fun y => ⟨y ≫ CategoryTheory.inv (r.map (adjL.counit.app M)), by simp⟩⟩
     have hconj : (fun f : L.obj (r.obj X) ⟶ L.obj (r.obj M) => f ≫ adjL.counit.app M) =
         (adjL.homEquiv _ _).symm ∘
           (fun g : r.obj X ⟶ r.obj (L.obj (r.obj M)) => g ≫ r.map (adjL.counit.app M)) ∘
             adjL.homEquiv _ _ := by
       funext f
       simp only [Function.comp_apply]
-      rw [← Adjunction.homEquiv_naturality_right, Equiv.symm_apply_apply]
+      rw [← CategoryTheory.Adjunction.homEquiv_naturality_right, Equiv.symm_apply_apply]
     rw [hconj]
     exact (adjL.homEquiv _ _).symm.bijective.comp (hpost.comp (adjL.homEquiv _ _).bijective)
   have hpre : Function.Bijective (fun f : X ⟶ L.obj (r.obj M) => d.hom ≫ f) :=
-    ⟨fun x y hxy => (cancel_epi d.hom).1 hxy, fun y => ⟨d.inv ≫ y, by simp⟩⟩
+    ⟨fun x y hxy => (CategoryTheory.cancel_epi d.hom).1 hxy, fun y => ⟨d.inv ≫ y, by simp⟩⟩
   have hpre' : Function.Bijective (fun g : L.obj (r.obj X) ⟶ M => d.inv ≫ g) :=
-    ⟨fun x y hxy => (cancel_epi d.inv).1 hxy, fun y => ⟨d.hom ≫ y, by simp⟩⟩
+    ⟨fun x y hxy => (CategoryTheory.cancel_epi d.inv).1 hxy, fun y => ⟨d.hom ≫ y, by simp⟩⟩
   simpa [Function.comp_def, d] using hpre'.comp (h₁.comp hpre)
 
 /-- **The adjunction map becomes an isomorphism under a right adjoint which builds objects of
@@ -164,51 +166,51 @@ This is the formal half of Stacks 07B1: with `r = g⁻¹` the restriction to the
 composition with it becomes composition with `r (L (r M) ⟶ M)`, which the triangle identity
 makes invertible. -/
 theorem isIso_map_counit_app_of_leftAdjoint [i.Full] [i.Faithful] {L : A ⥤ C} (adjL : L ⊣ r)
-    [IsIso adjL.unit] (hc : ∀ G : D, IsIso (adjL.counit.app (i.obj G))) (M : C)
-    (hM : i.essImage (L.obj (r.obj M))) : IsIso (r.map (adj.counit.app M)) := by
+    [CategoryTheory.IsIso adjL.unit] (hc : ∀ G : D, CategoryTheory.IsIso (adjL.counit.app (i.obj G))) (M : C)
+    (hM : i.essImage (L.obj (r.obj M))) : CategoryTheory.IsIso (r.map (adj.counit.app M)) := by
   obtain ⟨G₀, ⟨e⟩⟩ := hM
-  have hrκ : IsIso (r.map (adjL.counit.app M)) :=
-    isIso_of_hom_comp_eq_id _ (adjL.right_triangle_components M)
+  have hrκ : CategoryTheory.IsIso (r.map (adjL.counit.app M)) :=
+    CategoryTheory.isIso_of_hom_comp_eq_id _ (adjL.right_triangle_components M)
   let α : i.obj G₀ ⟶ M := e.hom ≫ adjL.counit.app M
   let γ : G₀ ⟶ Q.obj M := adj.homEquiv G₀ M α
   have hα : i.map γ ≫ adj.counit.app M = α := by
-    simp [γ, Adjunction.homEquiv_unit]
-  have hγ : IsIso γ := by
-    rw [isIso_iff_yoneda_map_bijective]
+    simp [γ, CategoryTheory.Adjunction.homEquiv_unit]
+  have hγ : CategoryTheory.IsIso γ := by
+    rw [CategoryTheory.isIso_iff_yoneda_map_bijective]
     intro T
     have := hc T
     have hcomp : (fun x : T ⟶ G₀ => x ≫ γ) =
         adj.homEquiv T M ∘ (fun f : i.obj T ⟶ L.obj (r.obj M) => f ≫ adjL.counit.app M) ∘
           (fun f : i.obj T ⟶ i.obj G₀ => f ≫ e.hom) ∘ (fun x : T ⟶ G₀ => i.map x) := by
       funext x
-      simp only [Function.comp_apply, γ, α, Category.assoc,
-        Adjunction.homEquiv_naturality_left]
+      simp only [Function.comp_apply, γ, α, CategoryTheory.Category.assoc,
+        CategoryTheory.Adjunction.homEquiv_naturality_left]
     rw [hcomp]
     refine (adj.homEquiv T M).bijective.comp
       ((bijective_comp_counit_app r adjL (X := i.obj T) M).comp ?_)
     refine Function.Bijective.comp ?_
-      ((Functor.FullyFaithful.ofFullyFaithful i).map_bijective T G₀)
-    exact ⟨fun x y hxy => (cancel_mono e.hom).1 hxy, fun y => ⟨y ≫ e.inv, by simp⟩⟩
-  have hrα : IsIso (r.map α) := by
-    simp only [α, Functor.map_comp]
+      ((CategoryTheory.Functor.FullyFaithful.ofFullyFaithful i).map_bijective T G₀)
+    exact ⟨fun x y hxy => (CategoryTheory.cancel_mono e.hom).1 hxy, fun y => ⟨y ≫ e.inv, by simp⟩⟩
+  have hrα : CategoryTheory.IsIso (r.map α) := by
+    simp only [α, CategoryTheory.Functor.map_comp]
     infer_instance
-  rw [← hα, Functor.map_comp] at hrα
-  exact IsIso.of_isIso_comp_left (r.map (i.map γ)) _
+  rw [← hα, CategoryTheory.Functor.map_comp] at hrα
+  exact CategoryTheory.IsIso.of_isIso_comp_left (r.map (i.map γ)) _
 
 /-- **An object is killed by `Q` exactly when it is killed by `r`**, at an object where `r`
 inverts the adjunction map: the adjunction map identifies `r (i (Q M))` with `r M`, and the
 fully faithful functor `i ⋙ r` preserves and reflects zero objects. -/
 theorem isZero_obj_iff_isZero_map_obj_of_isIso [HasZeroMorphisms D] [HasZeroMorphisms A]
     [(i ⋙ r).Full] [(i ⋙ r).Faithful] [(i ⋙ r).PreservesZeroMorphisms] (M : C)
-    (hM : IsIso (r.map (adj.counit.app M))) : IsZero (Q.obj M) ↔ IsZero (r.obj M) := by
-  have e : r.obj (i.obj (Q.obj M)) ≅ r.obj M := asIso (r.map (adj.counit.app M))
+    (hM : CategoryTheory.IsIso (r.map (adj.counit.app M))) : IsZero (Q.obj M) ↔ IsZero (r.obj M) := by
+  have e : r.obj (i.obj (Q.obj M)) ≅ r.obj M := CategoryTheory.asIso (r.map (adj.counit.app M))
   exact ⟨fun h => ((i ⋙ r).map_isZero h).of_iso e.symm,
     fun h => IsZero.of_full_of_faithful_of_isZero (i ⋙ r) (Q.obj M) (h.of_iso e)⟩
 
 /-- **`r` kills the kernel of the adjunction map**, at an object where it inverts that map,
 provided it preserves the kernel. -/
 theorem isZero_map_kernelFork_pt_of_isIso [HasZeroMorphisms C] [HasZeroMorphisms A]
-    [r.PreservesZeroMorphisms] {M : C} (hM : IsIso (r.map (adj.counit.app M)))
+    [r.PreservesZeroMorphisms] {M : C} (hM : CategoryTheory.IsIso (r.map (adj.counit.app M)))
     {c : KernelFork (adj.counit.app M)} (hc : IsLimit c)
     [PreservesLimit (parallelPair (adj.counit.app M) 0) r] : IsZero (r.obj c.pt) :=
   KernelFork.IsLimit.isZero_of_mono (KernelFork.mapIsLimit c hc r)
@@ -216,7 +218,7 @@ theorem isZero_map_kernelFork_pt_of_isIso [HasZeroMorphisms C] [HasZeroMorphisms
 /-- **`r` kills the cokernel of the adjunction map**, at an object where it inverts that map,
 provided it preserves the cokernel. -/
 theorem isZero_map_cokernelCofork_pt_of_isIso [HasZeroMorphisms C] [HasZeroMorphisms A]
-    [r.PreservesZeroMorphisms] {M : C} (hM : IsIso (r.map (adj.counit.app M)))
+    [r.PreservesZeroMorphisms] {M : C} (hM : CategoryTheory.IsIso (r.map (adj.counit.app M)))
     {c : CokernelCofork (adj.counit.app M)} (hc : IsColimit c)
     [PreservesColimit (parallelPair (adj.counit.app M) 0) r] : IsZero (r.obj c.pt) :=
   CokernelCofork.IsColimit.isZero_of_epi (CokernelCofork.mapIsColimit c hc r)
@@ -229,27 +231,27 @@ components at the objects of the diagram and at the colimit are isomorphisms; so
 the colimit cocone under `Q ⋙ i ⋙ r` is isomorphic to its image under `r`, a colimit cocone,
 and the fully faithful functor `i ⋙ r` reflects colimits. -/
 theorem isColimit_mapCocone_of_isIso [(i ⋙ r).Full] [(i ⋙ r).Faithful] {J : Type w}
-    [Category.{w'} J]
-    {K : J ⥤ C} (hK : ∀ j, IsIso (r.map (adj.counit.app (K.obj j)))) {c : Cocone K}
-    (hc : IsColimit c) (hpt : IsIso (r.map (adj.counit.app c.pt))) [PreservesColimit K r] :
+    [CategoryTheory.Category.{w'} J]
+    {K : J ⥤ C} (hK : ∀ j, CategoryTheory.IsIso (r.map (adj.counit.app (K.obj j)))) {c : Cocone K}
+    (hc : IsColimit c) (hpt : CategoryTheory.IsIso (r.map (adj.counit.app c.pt))) [PreservesColimit K r] :
     Nonempty (IsColimit (Q.mapCocone c)) := by
   let α : K ⋙ Q ⋙ i ⋙ r ≅ K ⋙ r :=
-    NatIso.ofComponents (fun j => asIso (r.map (adj.counit.app (K.obj j))))
-      fun f => by simp [← Functor.map_comp]
+    CategoryTheory.NatIso.ofComponents (fun j => CategoryTheory.asIso (r.map (adj.counit.app (K.obj j))))
+      fun f => by simp [← CategoryTheory.Functor.map_comp]
   exact ⟨isColimitOfReflects (i ⋙ r)
     (IsColimit.equivOfNatIsoOfIso α.symm (r.mapCocone c) ((Q ⋙ i ⋙ r).mapCocone c)
-      (Cocone.ext (asIso (r.map (adj.counit.app c.pt))).symm fun j => by
-        simp [α, ← Functor.map_comp]) (isColimitOfPreserves r hc))⟩
+      (Cocone.ext (CategoryTheory.asIso (r.map (adj.counit.app c.pt))).symm fun j => by
+        simp [α, ← CategoryTheory.Functor.map_comp]) (isColimitOfPreserves r hc))⟩
 
 section Subcategory
 
-variable (P : ObjectProperty C)
+variable (P : CategoryTheory.ObjectProperty C)
 
 /-- **`Q` restricted to a full subcategory preserves the colimits `r` preserves**, of shapes
 whose colimits the subcategory computes in `C`, as soon as `r` inverts the adjunction map at
 every object of the subcategory. -/
 theorem preservesColimitsOfShape_ι_comp_of_isIso [(i ⋙ r).Full] [(i ⋙ r).Faithful]
-    (hP : ∀ M, P M → IsIso (r.map (adj.counit.app M))) (J : Type w) [Category.{w'} J]
+    (hP : ∀ M, P M → CategoryTheory.IsIso (r.map (adj.counit.app M))) (J : Type w) [CategoryTheory.Category.{w'} J]
     [PreservesColimitsOfShape J P.ι] [PreservesColimitsOfShape J r] :
     PreservesColimitsOfShape J (P.ι ⋙ Q) where
   preservesColimit {K} := ⟨fun {c} hc =>
@@ -260,7 +262,7 @@ theorem preservesColimitsOfShape_ι_comp_of_isIso [(i ⋙ r).Full] [(i ⋙ r).Fa
 finite colimits in `C`, `r` is right exact, and `r` inverts the adjunction map at every object
 of the subcategory. -/
 theorem preservesFiniteColimits_ι_comp_of_isIso [(i ⋙ r).Full] [(i ⋙ r).Faithful]
-    (hP : ∀ M, P M → IsIso (r.map (adj.counit.app M))) [PreservesFiniteColimits P.ι]
+    (hP : ∀ M, P M → CategoryTheory.IsIso (r.map (adj.counit.app M))) [PreservesFiniteColimits P.ι]
     [PreservesFiniteColimits r] : PreservesFiniteColimits (P.ι ⋙ Q) where
   preservesFiniteColimits J _ _ := preservesColimitsOfShape_ι_comp_of_isIso adj r P hP J
 
@@ -278,3 +280,4 @@ end Subcategory
 end CategoryTheory.Adjunction
 
 end
+end Stacks

@@ -32,7 +32,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -50,11 +50,11 @@ public theorem isCoherentAdicSystem_pushforward_closedImmersion (I : X.IdealShea
     (Q : ℕᵒᵖ ⥤ Z.Modules) (h : IsCoherentAdicSystem (I.comap i) Q) :
     IsCoherentAdicSystem I (Q ⋙ Scheme.Modules.pushforward i) := by
   refine ⟨fun n => ?_, fun n => ?_, fun n => ?_⟩
-  · have _ : (Q.obj (op n)).IsCoherent := h.1 n
+  · have _ : (Root.SheafOfModules.IsCoherent (Q.obj (op n))) := h.1 n
     exact isCoherent_pushforward_closedImmersion i (Q.obj (op n))
   · exact (idealPowerMultiple_pushforward_eq_bot_iff i I (n + 1) (Q.obj (op n))).mpr (h.2.1 n)
   · obtain ⟨e, he⟩ := h.2.2 n
-    have _ : (Q.obj (op (n + 1))).IsCoherent := h.1 (n + 1)
+    have _ : (Root.SheafOfModules.IsCoherent (Q.obj (op (n + 1)))) := h.1 (n + 1)
     have _ := isIso_pushforwardAdicQuotientMap i I n (Q.obj (op (n + 1)))
     refine ⟨asIso (pushforwardAdicQuotientMap i I (n + 1) (Q.obj (op (n + 1)))) ≪≫
       (Scheme.Modules.pushforward i).mapIso e, ?_⟩
@@ -68,7 +68,7 @@ public theorem isCoherentAdicSystem_pushforward_closedImmersion (I : X.IdealShea
 system of coherent `𝒪_Z`-modules is a coherent adic system along `ℐ 𝒪_Z` if and only if its
 termwise direct image is a coherent adic system along `ℐ`. -/
 public theorem isCoherentAdicSystem_pushforward_closedImmersion_iff (I : X.IdealSheafData)
-    (Q : ℕᵒᵖ ⥤ Z.Modules) (hQ : ∀ n : ℕᵒᵖ, (Q.obj n).IsCoherent) :
+    (Q : ℕᵒᵖ ⥤ Z.Modules) (hQ : ∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (Q.obj n))) :
     IsCoherentAdicSystem I (Q ⋙ Scheme.Modules.pushforward i) ↔
       IsCoherentAdicSystem (I.comap i) Q :=
   ⟨isCoherentAdicSystem_of_pushforward i I Q hQ,

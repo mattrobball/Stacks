@@ -133,13 +133,13 @@ omit [LocallyOfFiniteType f] [LocallyOfFiniteType fU] [IsOpenImmersion j] [IsOpe
 `X ×_S V` over `t`. -/
 theorem fiberRestrict_pullbackLift_comp_restrictedFiberMap (t : V) :
     fiberRestrict (pullback.snd f i) fU (pullback.lift j fU h) (pullback.lift_snd _ _ _) t ≫
-        restrictedFiberMap f (pullback.snd f i) (pullback.fst f i) i pullback.condition t =
-      restrictedFiberMap f fU j i h t := by
+        AlgebraicGeometry.restrictedFiberMap f (pullback.snd f i) (pullback.fst f i) i pullback.condition t =
+      AlgebraicGeometry.restrictedFiberMap f fU j i h t := by
   refine fiber_hom_ext f (i t) ?_ ?_
-  · rw [Category.assoc, restrictedFiberMap_fiberι, fiberRestrict_fiberι_assoc, pullback.lift_fst,
-      restrictedFiberMap_fiberι]
-  · rw [Category.assoc, restrictedFiberMap_comp_fiberToSpecResidueField,
-      fiberRestrict_fiberToSpecResidueField_assoc, restrictedFiberMap_comp_fiberToSpecResidueField]
+  · rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι, fiberRestrict_fiberι_assoc, pullback.lift_fst,
+      AlgebraicGeometry.restrictedFiberMap_fiberι]
+  · rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField,
+      fiberRestrict_fiberToSpecResidueField_assoc, AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField]
 
 /-- **Stacks Project, Tag 0H4P, part (2).** Restriction of families of cycles on fibres is a
 combination of base change and flat pullback: for open subschemes `U ⊆ X` and `V ⊆ S` with
@@ -213,7 +213,7 @@ theorem baseChangeFamily_flatPullbackFamily {X S U T : Scheme.{u}} (f : X ⟶ S)
     (α (g t)) ((fibreBaseChangeIso fU g t).hom z)
   have hpt : (fibreBaseChangeIso f g t).hom (jT z) = j' ((fibreBaseChangeIso fU g t).hom z) := by
     simpa only [Scheme.Hom.comp_apply] using
-      congrArg (fun m : (pullback.snd fU g).fiber t ⟶ pullback sX B.g => m z)
+      congrArg (fun m : (pullback.snd fU g).fiber t ⟶ Limits.pullback sX B.g => m z)
         (fibreBaseChangeIso_hom_pullbackRestrict f fU j h g t)
   have hw := flatPullbackWeight_eq_of_isIso (fieldChowSituation (T.residueField t))
     ((pullback.snd fU g).fiberToSpecResidueField t) (pullback.snd sY B.g)
@@ -305,7 +305,7 @@ source of the proper morphism `f : A ⟶ Y` carrying any structure morphism `s_A
 theorem properPushforward_baseChangeCyclePullback_of_comp_eq (B : FlatBaseChangeSituation.{u})
     {A Y : Scheme.{u}} (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (sA : A ⟶ B.base.S)
     [LocallyOfFiniteType sA] (f : A ⟶ Y) [IsProper f] (hf : f ≫ sY = sA) (k : ℤ)
-    (z : CycleGroup B.base sA k) (y : (pullback sY B.g : Scheme.{u})) :
+    (z : CycleGroup B.base sA k) (y : (Limits.pullback sY B.g : Scheme.{u})) :
     (properPushforward B.baseChange (pullback.snd sA B.g) (pullback.snd sY B.g)
         (pullbackRestrict sY sA f hf B.g) (pullbackRestrict_snd sY sA f hf B.g) (k + B.c)
         (baseChangeCyclePullback B sA k z)).val y =

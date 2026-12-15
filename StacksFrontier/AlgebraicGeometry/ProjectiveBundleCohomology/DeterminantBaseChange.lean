@@ -33,11 +33,11 @@ section Generic
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   {K : _root_.SheafOfModules.{u} (structureRingSheaf Y)}
   {K' K'' : _root_.SheafOfModules.{u} (structureRingSheaf X)}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
+  (A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier)
     (Osharp := Y.sheaf) K)
-  (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf) K')
-  (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A'' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (Osharp := X.sheaf) K'')
 
 /-- **The comparison of Tag 01CI along a composite of identifications** `f^* K ≅ K' ≅ K''` is the
@@ -62,8 +62,8 @@ variable {X X' : Scheme.{u}} (f : X' ⟶ X) (N : X.Modules)
 `Scheme.Modules.exteriorPowerPullbackIso`. -/
 public theorem extPullbackIso_refl (n : ℤ) :
     (extPullbackIso f.toLRSHom.toShHom
-        (_root_.SheafOfModules.algebras (Opens.grothendieckTopology X) (Osharp := X.sheaf) N)
-        (_root_.SheafOfModules.algebras (Opens.grothendieckTopology X') (Osharp := X'.sheaf)
+        (SheafOfModules.algebras (Opens.grothendieckTopology X) (Osharp := X.sheaf) N)
+        (SheafOfModules.algebras (Opens.grothendieckTopology X') (Osharp := X'.sheaf)
           ((Scheme.Modules.pullback f).obj N))
         (Iso.refl _) n).hom =
       (Scheme.Modules.exteriorPowerPullbackIso f N n).hom :=
@@ -72,7 +72,7 @@ public theorem extPullbackIso_refl (n : ℤ) :
 
 /-- The exterior algebra data of a module on a scheme. -/
 private abbrev moduleAlgebras {Z : Scheme.{u}} (M : Z.Modules) :=
-  _root_.SheafOfModules.algebras (Opens.grothendieckTopology Z) (Osharp := Z.sheaf) M
+  SheafOfModules.algebras (Opens.grothendieckTopology Z) (Osharp := Z.sheaf) M
 
 /-- `extPullbackIso_trans` for schemes, for any identification equal to the composite. -/
 private theorem extPullbackIso_trans_of_eq {N' N'' : X'.Modules}
@@ -132,9 +132,9 @@ public theorem detSquareIso_compat (m : ℤ) :
     (Scheme.Modules.pullback b).map (Scheme.Modules.exteriorPowerPullbackIso π E m).inv ≫
         (detSquareIso π π' b g w E E' hE m).hom =
       (extPullbackIso b.toLRSHom.toShHom
-          (_root_.SheafOfModules.algebras (Opens.grothendieckTopology P) (Osharp := P.sheaf)
+          (SheafOfModules.algebras (Opens.grothendieckTopology P) (Osharp := P.sheaf)
             ((Scheme.Modules.pullback π).obj E))
-          (_root_.SheafOfModules.algebras (Opens.grothendieckTopology P') (Osharp := P'.sheaf)
+          (SheafOfModules.algebras (Opens.grothendieckTopology P') (Osharp := P'.sheaf)
             ((Scheme.Modules.pullback π').obj E'))
           (squareModuleIso π π' b g w E E' hE) m).hom ≫
         (Scheme.Modules.exteriorPowerPullbackIso π' E' m).inv := by

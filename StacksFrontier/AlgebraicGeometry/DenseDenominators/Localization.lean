@@ -77,7 +77,7 @@ the basic open set of `r`.** This is where flatness of `S` is used: tensoring th
 `ker ⟶ Γ(Y, U ⊓ Ω) ⟶ Γ(Y, Y.basicOpen r ⊓ Ω)` with the flat module `S` keeps it exact, so such an
 element is a sum of terms `k ⊗ₜ s` with `k` a section over `U ⊓ Ω` restricting to zero over
 `Y.basicOpen r ⊓ Ω`, and each of those is killed by `r` on the reduced scheme `Y`. -/
-lemma toAmb_mul_eq_zero_of_ambRes_eq_zero [IsReduced Y] [Module.Flat Γ(Y, Ω) S] {U : Y.Opens}
+lemma toAmb_mul_eq_zero_of_ambRes_eq_zero [AlgebraicGeometry.IsReduced Y] [Module.Flat Γ(Y, Ω) S] {U : Y.Opens}
     (r : Γ(Y, U)) (w : amb Ω S U) (hw : ambRes Ω S (Y.basicOpen_le r) w = 0) :
     toAmb Ω S U r * w = 0 := by
   have hbas : Y.basicOpen (resHom (inf_le_left : U ⊓ Ω ≤ U) r) ≤ Y.basicOpen r ⊓ Ω := by
@@ -125,7 +125,7 @@ construction: `r` becomes a unit because the sections over its basic open set ar
 localization, denominators over the basic open set can be cleared to denominators over the affine
 open at the cost of a power of `r`, and flatness of `S` makes one single factor of `r` enough to
 detect equality. -/
-theorem isLocalization_away_sub {Y : Scheme.{u}} [IsReduced Y] {Ω : Y.Opens}
+theorem isLocalization_away_sub {Y : Scheme.{u}} [AlgebraicGeometry.IsReduced Y] {Ω : Y.Opens}
     {S : Type u} [CommRing S] [Algebra Γ(Y, Ω) S]
     [Module.Flat Γ(Y, Ω) S] (P : Presentation Γ(Y, Ω) S)
     {U : Y.Opens} (hU : IsAffineOpen U) (r : Γ(Y, U)) :

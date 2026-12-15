@@ -92,6 +92,7 @@ dévissage of Stacks 09RI runs on, and the one of them that is a reduction is co
 * [Stacks Project, Lemma 75.14.2 (Tag 08H6)](https://stacks.math.columbia.edu/tag/08H6)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -101,13 +102,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -130,7 +132,7 @@ This is the comparison the affine base case of Stacks 08GP needs: the base chang
 Situation 09RH along an affine algebraic space `V` and along the presheaf `h_A` it is isomorphic
 to are the two sides. -/
 def pullbackIsoPrecompInv {X Y T T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (u : T ⟶ Y)
-    (e : T ≅ T') : pullback f u ≅ pullback f (e.inv ≫ u) where
+    (e : T ≅ T') : Limits.pullback f u ≅ Limits.pullback f (e.inv ≫ u) where
   hom := pullback.lift (pullback.fst f u) (pullback.snd f u ≫ e.hom) (by
     rw [Category.assoc, Iso.hom_inv_id_assoc]
     exact pullback.condition)
@@ -164,7 +166,7 @@ theorem pullbackIsoPrecompInv_hom_comp_snd {X Y T T' : (BigFppfOver B S hS)ᵒ�
 /-- **The fibre product with an identity is the source.**  This is the comparison that reads the
 base change of Situation 09RH along the identity of the chosen stage as the situation itself. -/
 def pullbackIdRightIso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
-    pullback f (𝟙 Y) ≅ X where
+    Limits.pullback f (𝟙 Y) ≅ X where
   hom := pullback.fst f (𝟙 Y)
   inv := pullback.lift (𝟙 X) f (by rw [Category.id_comp, Category.comp_id])
   hom_inv_id := by
@@ -209,7 +211,7 @@ theorem comp_pullbackIdRightIso_inv {X X' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-! ### The conclusion of the essential-surjectivity half of Stacks 09RJ -/
 
@@ -367,3 +369,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

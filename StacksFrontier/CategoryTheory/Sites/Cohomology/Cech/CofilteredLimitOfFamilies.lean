@@ -66,7 +66,7 @@ exact complexes `K'_λ`: every element of `K^i` is the image of an element of so
 every element of `K'_λ^{i+1}` mapping to zero already maps to zero along a transition
 `K'_λ ⟶ K'_μ` compatible with the maps to `K`.  This is the elementwise content of the
 exactness of filtered colimits of abelian groups. -/
-theorem exactAt_of_forall_exists {ι : Type*} {c : ComplexShape ι}
+theorem _root_.Stacks.HomologicalComplex.exactAt_of_forall_exists {ι : Type*} {c : ComplexShape ι}
     (K : HomologicalComplex AddCommGrpCat.{a} c) (i : ι) {Λ : Type*}
     (K' : Λ → HomologicalComplex AddCommGrpCat.{a} c) (φ : ∀ j, K' j ⟶ K)
     (hK' : ∀ j, (K' j).ExactAt i) (hsurj : ∀ x : K.X i, ∃ j x', (φ j).f i x' = x)
@@ -99,7 +99,7 @@ namespace Stacks.CechSite
 elements. -/
 theorem cechComplexMap_f_apply_π {C : Type u} [Category.{v} C] {U V : C}
     (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{w} V) {f : U ⟶ V}
-    (φ : E.HomOver G f) [HasProducts.{w} AddCommGrpCat.{a}]
+    (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) [HasProducts.{w} AddCommGrpCat.{a}]
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀), HasProduct (fun a ↦ Over.mk (E.f (i a)))]
     [∀ (n : ℕ) (i : Fin (n + 1) → G.I₀), HasProduct (fun a ↦ Over.mk (G.f (i a)))]
     (F : Cᵒᵖ ⥤ AddCommGrpCat.{a}) (n : ℕ) (i : Fin (n + 1) → E.I₀)
@@ -124,7 +124,7 @@ products `E_{i 0} ×_U ⋯ ×_U E_{i n} ⟶ G_{φ (i 0)} ×_V ⋯ ×_V G_{φ (i 
 square: the fibre products of base changes are the base change of the fibre product. -/
 theorem isPullback_map_cechProductMap {C : Type u} [Category.{v} C] {D : Type*} [Category* D]
     (q : C ⥤ D) {U V : C} (E : PreZeroHypercover.{w} U) (G : PreZeroHypercover.{t} V)
-    {f : U ⟶ V} (φ : E.HomOver G f) (n : ℕ) (i : Fin (n + 1) → E.I₀)
+    {f : U ⟶ V} (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f)) (n : ℕ) (i : Fin (n + 1) → E.I₀)
     [∀ i : Fin (n + 1) → E.I₀, HasProduct (fun a ↦ Over.mk (E.f (i a)))]
     [∀ i : Fin (n + 1) → G.I₀, HasProduct (fun a ↦ Over.mk (G.f (i a)))]
     [PreservesLimit (Discrete.functor fun a ↦ Over.mk (E.f (i a))) (Over.post q)]
@@ -156,7 +156,7 @@ theorem isPullback_map_cechProductMap {C : Type u} [Category.{v} C] {D : Type*} 
       lift s ≫ q.map (Pi.π (fun a ↦ Over.mk (E.f (i a))) a).left = ℓ s a :=
     (congrArg CommaMorphism.left (hE.fac _ ⟨a⟩)).trans rfl
   refine PullbackCone.IsLimit.mk _ lift (fun s ↦ ?_) (fun s ↦ ?_) (fun s m h₁ h₂ ↦ ?_)
-  · refine Over.left_hom_ext_of_isLimit hG fun b ↦ ?_
+  · refine CategoryTheory.Over.left_hom_ext_of_isLimit hG fun b ↦ ?_
     change (lift s ≫ q.map (cechProductMap E G φ n i)) ≫
         q.map (Pi.π (fun a ↦ Over.mk (G.f (φ.s₀ (i a)))) b).left =
       s.fst ≫ q.map (Pi.π (fun a ↦ Over.mk (G.f (φ.s₀ (i a)))) b).left
@@ -166,7 +166,7 @@ theorem isPullback_map_cechProductMap {C : Type u} [Category.{v} C] {D : Type*} 
   · exact Over.w (hE.lift (Fan.mk (Over.mk s.snd) fun a ↦
       (Over.homMk (ℓ s a) ((hφ a).lift_snd _ _ _) :
         Over.mk s.snd ⟶ (Over.post q).obj (Over.mk (E.f (i a))))))
-  · refine Over.left_hom_ext_of_isLimit hE fun b ↦ ?_
+  · refine CategoryTheory.Over.left_hom_ext_of_isLimit hE fun b ↦ ?_
     change m ≫ q.map (Pi.π (fun a ↦ Over.mk (E.f (i a))) b).left =
       lift s ≫ q.map (Pi.π (fun a ↦ Over.mk (E.f (i a))) b).left
     rw [hlift s b]
@@ -192,7 +192,7 @@ abbrev stageFamily (j : Λ) : PreZeroHypercover.{w} (B.obj j) where
 
 /-- The transition morphism of families between two stages. -/
 abbrev stageFamilyHomOver {j k : Λ} (g : j ⟶ k) :
-    (stageFamily E B M m j).HomOver (stageFamily E B M m k) (B.map g) where
+    (CategoryTheory.PreZeroHypercover.HomOver (stageFamily E B M m j) (stageFamily E B M m k) (B.map g)) where
   s₀ i := i
   h₀ i := (M i).map g
   w₀ i := (m i).naturality g
@@ -214,7 +214,7 @@ variable (πB : (Functor.const Λ).obj U ⟶ B) (π : ∀ i, (Functor.const Λ).
   (hπ : ∀ i j, (π i).app j ≫ (m i).app j = E.f i ≫ πB.app j)
 
 /-- The morphism of families from `E` to the family at a stage, given by the cones. -/
-abbrev toStageFamily (j : Λ) : E.HomOver (stageFamily E B M m j) (πB.app j) where
+abbrev toStageFamily (j : Λ) : (CategoryTheory.PreZeroHypercover.HomOver E (stageFamily E B M m j) (πB.app j)) where
   s₀ i := i
   h₀ i := (π i).app j
   w₀ i := hπ i j
@@ -368,8 +368,8 @@ noncomputable def isLimitMapConeStageFibreProductCone (n : ℕ) (t : Fin (n + 1)
     (congrArg CommaMorphism.left (hP.fac _ ⟨b⟩)).trans rfl
   refine
     { lift := lift
-      fac := fun s j ↦ Over.left_hom_ext_of_isLimit (hPj j) fun b ↦ ?_
-      uniq := fun s f hf ↦ Over.left_hom_ext_of_isLimit hP fun b ↦ ?_ }
+      fac := fun s j ↦ CategoryTheory.Over.left_hom_ext_of_isLimit (hPj j) fun b ↦ ?_
+      uniq := fun s f hf ↦ CategoryTheory.Over.left_hom_ext_of_isLimit hP fun b ↦ ?_ }
   · have h₁ := (hM (t b)).fac (stageFibreProductFactorCone E B M m q n t s b) j
     dsimp at h₁
     change (lift s ≫ q.map (cechProductMap E _ (toStageFamily E B M m πB π hπ j) n t)) ≫

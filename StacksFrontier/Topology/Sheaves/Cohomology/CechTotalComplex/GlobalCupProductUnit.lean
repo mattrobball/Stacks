@@ -36,8 +36,8 @@ namespace Stacks.Cohomology.DerivedGlobalCupProduct
 
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
-open RingTheory.TorProducts (cycleClass)
-open scoped TensorProduct
+open _root_.Stacks.RingTheory.TorProducts (cycleClass)
+open scoped _root_.TensorProduct
 open Stacks.Cech.SheafTensorPairing (ι_naiveCupProductEval_f pairEval evalComplex
   naiveCupProductEval)
 open Stacks.Cech.ModuleCupProduct (CoeffRing)

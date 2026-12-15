@@ -40,6 +40,7 @@ the double dual of an `R`-module would otherwise carry two `R`-module structures
 reducibly so.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -47,6 +48,7 @@ open CategoryTheory
 universe u v w
 
 namespace CharacterModule
+open scoped _root_.CharacterModule
 
 section Exact
 
@@ -91,7 +93,7 @@ theorem exact_comp_of_exact (f : A →+ B) (g : B →+ C) (h : Function.Exact f 
 `R`-module structure on characters. -/
 theorem exact_dual_of_exact {R : Type u} [CommRing R] [Module R A] [Module R B] [Module R C]
     (f : A →ₗ[R] B) (g : B →ₗ[R] C) (h : Function.Exact f g) :
-    Function.Exact (dual (R := R) g) (dual (R := R) f) :=
+    Function.Exact (_root_.CharacterModule.dual (R := R) g) (_root_.CharacterModule.dual (R := R) f) :=
   exact_comp_of_exact f.toAddMonoidHom g.toAddMonoidHom h
 
 /-- Precomposition with a surjective map is injective on characters. -/
@@ -326,3 +328,4 @@ end Functor
 end CharacterModule
 
 end
+end Stacks

@@ -134,7 +134,7 @@ Stacks 02NK. -/
 @[stacks 0FVK "flatness and relative dimension of the base-changed morphism"]
 theorem flat_relativeDimension_baseChange (B : FlatBaseChangeSituation.{u}) {Y X : Scheme.{u}}
     (sY : Y ⟶ B.base.S) (sX : X ⟶ B.base.S) (f : Y ⟶ X) [LocallyOfFiniteType f] [Flat f]
-    (f' : (pullback sY B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}))
+    (f' : (Limits.pullback sY B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}))
     (hsq : IsPullback (pullback.fst sY B.g) f' f (pullback.fst sX B.g))
     (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) :
     letI : LocallyOfFiniteType f' :=
@@ -215,19 +215,19 @@ commutativity of the square relating `f` and `f'` matches the two identification
 private theorem closedSubschemeCycleCoeff_baseChange_flatPullback_comm
     (B : FlatBaseChangeSituation.{u}) {Y X Z : Scheme.{u}}
     (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX]
-    (f : Y ⟶ X) (f' : (pullback sY B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}))
+    (f : Y ⟶ X) (f' : (Limits.pullback sY B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}))
     (hcomm : pullback.fst sY B.g ≫ f = f' ≫ pullback.fst sX B.g)
-    (i : Z ⟶ X) [IsClosedImmersion i] (j : ℤ) (x : (pullback sY B.g : Scheme.{u})) :
+    (i : Z ⟶ X) [IsClosedImmersion i] (j : ℤ) (x : (Limits.pullback sY B.g : Scheme.{u})) :
     closedSubschemeCycleCoeff B.baseChange (pullback.snd sY B.g)
         (pullback.fst (pullback.fst sY B.g) (pullback.fst f i)) j x =
       closedSubschemeCycleCoeff B.baseChange (pullback.snd sY B.g)
         (pullback.fst f' (pullback.fst (pullback.fst sX B.g) i)) j x := by
   let eQ := pullbackRightPullbackFstIso f i (pullback.fst sY B.g)
   let eP := pullbackRightPullbackFstIso (pullback.fst sX B.g) i f'
-  let eC : pullback (pullback.fst sY B.g ≫ f) i ≅ pullback (f' ≫ pullback.fst sX B.g) i :=
+  let eC : Limits.pullback (pullback.fst sY B.g ≫ f) i ≅ Limits.pullback (f' ≫ pullback.fst sX B.g) i :=
     pullback.congrHom hcomm rfl
-  let e : pullback f' (pullback.fst (pullback.fst sX B.g) i) ≅
-      pullback (pullback.fst sY B.g) (pullback.fst f i) := eP.trans (eC.symm.trans eQ.symm)
+  let e : Limits.pullback f' (pullback.fst (pullback.fst sX B.g) i) ≅
+      Limits.pullback (pullback.fst sY B.g) (pullback.fst f i) := eP.trans (eC.symm.trans eQ.symm)
   have heC : eC.inv ≫ pullback.fst (pullback.fst sY B.g ≫ f) i =
       pullback.fst (f' ≫ pullback.fst sX B.g) i := by
     dsimp [eC]
@@ -255,7 +255,7 @@ private theorem baseChangeCyclePullback_flatPullback_integral
     (B : FlatBaseChangeSituation.{u}) {Y X Z : Scheme.{u}}
     (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX]
     (f : Y ⟶ X) [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sX = sY)
-    (f' : (pullback sY B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}))
+    (f' : (Limits.pullback sY B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}))
     [LocallyOfFiniteType f'] [Flat f']
     (hbase' : f' ≫ pullback.snd sX B.g = pullback.snd sY B.g)
     (hcomm : pullback.fst sY B.g ≫ f = f' ≫ pullback.fst sX B.g)
@@ -264,9 +264,9 @@ private theorem baseChangeCyclePullback_flatPullback_integral
     (hbc : BaseChangeClosedSubschemeCycleRule B)
     (hfp : FlatPullbackClosedSubschemeCycleRule B.baseChange (pullback.snd sY B.g)
       (pullback.snd sX B.g) f' hbase' r hf' (k + B.c))
-    (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (hZ : schemeDeltaDimension B.base (i ≫ sX) = (k : EInt))
-    (x : (pullback sY B.g : Scheme.{u})) :
+    (x : (Limits.pullback sY B.g : Scheme.{u})) :
     (baseChangeCyclePullback B sY (k + (r : ℤ))
         (flatPullback B.base sY sX f hbase r hf k
           (cycleAssociatedToClosedSubscheme B.base sX i k))).val x =
@@ -294,7 +294,7 @@ theorem baseChangeCyclePullback_flatPullback_apply
     (B : FlatBaseChangeSituation.{u}) {Y X : Scheme.{u}}
     (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX]
     (f : Y ⟶ X) [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sX = sY)
-    (f' : (pullback sY B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}))
+    (f' : (Limits.pullback sY B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}))
     [LocallyOfFiniteType f'] [Flat f']
     (hbase' : f' ≫ pullback.snd sX B.g = pullback.snd sY B.g)
     (hcomm : pullback.fst sY B.g ≫ f = f' ≫ pullback.fst sX B.g)
@@ -303,18 +303,18 @@ theorem baseChangeCyclePullback_flatPullback_apply
     (hbc : BaseChangeClosedSubschemeCycleRule B)
     (hfp : FlatPullbackClosedSubschemeCycleRule B.baseChange (pullback.snd sY B.g)
       (pullback.snd sX B.g) f' hbase' r hf' (k + B.c))
-    (z : CycleGroup B.base sX k) (x : (pullback sY B.g : Scheme.{u})) :
+    (z : CycleGroup B.base sX k) (x : (Limits.pullback sY B.g : Scheme.{u})) :
     (baseChangeCyclePullback B sY (k + (r : ℤ))
         (flatPullback B.base sY sX f hbase r hf k z)).val x =
       (flatPullback B.baseChange (pullback.snd sY B.g) (pullback.snd sX B.g) f' hbase' r hf'
         (k + B.c) (baseChangeCyclePullback B sX k z)).val x := by
   have hxy : f ((pullback.fst sY B.g) x) = (pullback.fst sX B.g) (f' x) :=
-    congrArg (fun m : (pullback sY B.g : Scheme.{u}) ⟶ X ↦ m x) hcomm
+    congrArg (fun m : (Limits.pullback sY B.g : Scheme.{u}) ⟶ X ↦ m x) hcomm
   simp only [baseChangeCyclePullback_apply, flatPullback_apply]
   by_cases hz : z.val (f ((pullback.fst sY B.g) x)) = 0
   · rw [← hxy, hz]
     ring
-  · let _ : IsIntegral (integralComponentAt (f ((pullback.fst sY B.g) x))).subscheme :=
+  · let _ : AlgebraicGeometry.IsIntegral (integralComponentAt (f ((pullback.fst sY B.g) x))).subscheme :=
       isIntegral_integralComponentAt _
     have hZ : schemeDeltaDimension B.base
         ((integralComponentAt (f ((pullback.fst sY B.g) x))).subschemeι ≫ sX) = (k : EInt) := by
@@ -393,13 +393,13 @@ private theorem baseChangeCyclePullback_flatPullback_coeff
     (B : FlatBaseChangeSituation.{u}) {Y X : Scheme.{u}}
     (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX]
     (f : Y ⟶ X) [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sX = sY)
-    (f' : (pullback sY B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}))
+    (f' : (Limits.pullback sY B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}))
     [LocallyOfFiniteType f'] [Flat f']
     (hbase' : f' ≫ pullback.snd sX B.g = pullback.snd sY B.g)
     (hcomm : pullback.fst sY B.g ≫ f = f' ≫ pullback.fst sX B.g)
     (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r)
     (hf' : AlgebraicGeometry.RelativeDimension f' r) (k : ℤ)
-    (z : CycleGroup B.base sX k) (x : (pullback sY B.g : Scheme.{u})) :
+    (z : CycleGroup B.base sX k) (x : (Limits.pullback sY B.g : Scheme.{u})) :
     (baseChangeCyclePullback B sY (k + (r : ℤ))
         (flatPullback B.base sY sX f hbase r hf k z)).val x =
       (flatPullback B.baseChange (pullback.snd sY B.g) (pullback.snd sX B.g) f' hbase' r hf'
@@ -420,7 +420,7 @@ theorem baseChange_flatPullback_cycles
     (B : FlatBaseChangeSituation.{u}) {Y X : Scheme.{u}}
     (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX]
     (f : Y ⟶ X) [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sX = sY)
-    (f' : (pullback sY B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}))
+    (f' : (Limits.pullback sY B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}))
     [LocallyOfFiniteType f'] [Flat f']
     (hbase' : f' ≫ pullback.snd sX B.g = pullback.snd sY B.g)
     (hcomm : pullback.fst sY B.g ≫ f = f' ≫ pullback.fst sX B.g)
@@ -447,7 +447,7 @@ theorem baseChange_flatPullback_chow
     (B : FlatBaseChangeSituation.{u}) {Y X : Scheme.{u}}
     (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX]
     (f : Y ⟶ X) [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sX = sY)
-    (f' : (pullback sY B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}))
+    (f' : (Limits.pullback sY B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}))
     [LocallyOfFiniteType f'] [Flat f']
     (hbase' : f' ≫ pullback.snd sX B.g = pullback.snd sY B.g)
     (hcomm : pullback.fst sY B.g ≫ f = f' ≫ pullback.fst sX B.g)

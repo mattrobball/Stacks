@@ -52,7 +52,7 @@ theorem isoRightDerivedObjOfAcyclic_hom_naturality {X Y : D} {K L : CochainCompl
     apply Subtype.ext
     change JX.ι.f 0 ≫ ψ.f 0 = ((CochainComplex.single₀ D).map φ).f 0 ≫ JY.ι.f 0
     rw [hψ, CochainComplex.single₀_map_f_zero]
-  obtain ⟨h⟩ := InjectiveResolution.nonempty_descHomotopy_of_quasiIso JY ε hw
+  obtain ⟨h⟩ := CategoryTheory.InjectiveResolution.nonempty_descHomotopy_of_quasiIso JY ε hw
   have h2 : HomologicalComplex.homologyMap ((T.mapHomologicalComplex _).map βX) n ≫
       HomologicalComplex.homologyMap ((T.mapHomologicalComplex _).map ψ) n =
       HomologicalComplex.homologyMap ((T.mapHomologicalComplex _).map Φ) n ≫

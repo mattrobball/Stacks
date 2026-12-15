@@ -69,7 +69,7 @@ If `W` is integral and is not contained in the image of the zero section, and if
 of `W` is locally principal, then it is an effective Cartier divisor on `W`: the nondegeneracy
 hypothesis makes it a *proper* closed subscheme, and on an integral scheme that forces the local
 generator to be a nonzerodivisor. -/
-theorem zeroDivisor_isEffectiveCartierDivisor_of_isLocallyPrincipal [IsIntegral W.subscheme]
+theorem zeroDivisor_isEffectiveCartierDivisor_of_isLocallyPrincipal [AlgebraicGeometry.IsIntegral W.subscheme]
     (h : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
     (hprin : Stacks.Divisors.IsLocallyPrincipal (zeroDivisor f W)) :
     Stacks.Divisors.IsEffectiveCartierDivisor (zeroDivisor f W) :=
@@ -79,7 +79,7 @@ theorem zeroDivisor_isEffectiveCartierDivisor_of_isLocallyPrincipal [IsIntegral 
 /-- **Stacks Project, Tag 02S4, part (1), for the infinity divisor, granted local
 principality.** The same argument as for the zero divisor, with the infinity section in place of
 the zero section. -/
-theorem infinityDivisor_isEffectiveCartierDivisor_of_isLocallyPrincipal [IsIntegral W.subscheme]
+theorem infinityDivisor_isEffectiveCartierDivisor_of_isLocallyPrincipal [AlgebraicGeometry.IsIntegral W.subscheme]
     (h : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f))
     (hprin : Stacks.Divisors.IsLocallyPrincipal (infinityDivisor f W)) :
     Stacks.Divisors.IsEffectiveCartierDivisor (infinityDivisor f W) :=

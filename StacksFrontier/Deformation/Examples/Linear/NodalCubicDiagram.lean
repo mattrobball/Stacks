@@ -56,6 +56,7 @@ and a diamond, which is how this was found.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -163,3 +164,4 @@ theorem flat_QRed_PRed : Module.Flat PRed QRed := by
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

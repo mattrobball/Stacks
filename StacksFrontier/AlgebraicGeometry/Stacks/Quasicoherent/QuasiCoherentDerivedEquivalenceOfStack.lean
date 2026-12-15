@@ -40,13 +40,15 @@ sections in `Type u` has fewer isomorphism classes. `D_QCoh(𝒪_𝒳)` is the V
 * [Stacks Project, Tag 0H16](https://stacks.math.columbia.edu/tag/0H16)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
@@ -54,7 +56,7 @@ attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 0H15.** Let `𝒳` be an algebraic stack and `H` an object of
 `D_QCoh(𝒪_{𝒳_{flat, fppf}})` (module universe `u + 1`). Then `Lg_! H` has the following
@@ -105,3 +107,4 @@ end ZH16
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

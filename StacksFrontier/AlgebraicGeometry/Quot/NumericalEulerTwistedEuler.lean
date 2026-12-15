@@ -44,13 +44,15 @@ and identifies the derived fibre of `K_n = Rf_{T,*}(L^{⊗ n}_T ⊗^𝐋 𝓕)` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentObject
 
@@ -83,8 +85,9 @@ end CoherentObject
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.CoherentObject
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- **The fibre square is cartesian.**  The morphism `X_t ⟶ X_T` of base changes, the two
 projections to `Spec κ(t)` and to `T`, and the residue-field point `Spec κ(t) ⟶ T` form a
@@ -96,3 +99,4 @@ theorem isPullback_fibreSpace (A : CoherentObject D) (t : A.testScheme) :
   exact isPullback_baseChangeMap D.f (A.pointTestHom t)
 
 end AlgebraicGeometry.Space.CoherentObject
+end Stacks

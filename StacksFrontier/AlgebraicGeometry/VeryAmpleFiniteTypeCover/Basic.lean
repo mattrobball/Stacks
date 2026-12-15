@@ -64,7 +64,7 @@ quasi-coherent module, the former for an immersion into the finite-dimensional p
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleProjectiveImmersion
 

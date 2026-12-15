@@ -61,9 +61,10 @@ at the standard model, while the comparison of the first two is stated at an arb
 * [The Stacks Project, Tag 0DHX](https://stacks.math.columbia.edu/tag/0DHX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 
 universe u v w
@@ -162,3 +163,4 @@ theorem derivedExtensionScalarsComp_eq_compIso :
 end PseudoCoherence
 
 end
+end Stacks

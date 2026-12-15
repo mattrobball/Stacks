@@ -31,7 +31,9 @@ and that `length(R_𝔮)` depends only on the block of `𝔮`, with value `n_i`.
 
 public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type*} [CommRing R]
 
@@ -39,7 +41,7 @@ variable {R : Type*} [CommRing R]
 private theorem finite_setOf_asIdeal_mem_minimalPrimes {R : Type*} [CommRing R]
     [IsNoetherianRing R] (I : Ideal R) :
     {q : PrimeSpectrum R | q.asIdeal ∈ I.minimalPrimes}.Finite :=
-  (finite_minimalPrimes_of_isNoetherianRing R I).preimage fun _ _ _ _ h => PrimeSpectrum.ext h
+  (_root_.Ideal.finite_minimalPrimes_of_isNoetherianRing R I).preimage fun _ _ _ _ h => PrimeSpectrum.ext h
 
 /-- A scalar acting injectively on an `R`-algebra has a nonzerodivisor image in it. -/
 private theorem algebraMap_mem_nonZeroDivisors_of_isSMulRegular {S : Type*} [CommRing S]
@@ -101,6 +103,7 @@ theorem IsRadical.length_localizedModule_quotient_eq_one {I : Ideal R} (hI : I.I
 end Ideal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
 
@@ -123,7 +126,7 @@ theorem natCast_length_quotient_span_sup_eq_finsum_of_isRadical (a : R)
     have : Subsingleton (R ⧸ (⊤ : Ideal R)) := Ideal.Quotient.subsingleton_iff.mpr rfl
     rw [finsum_of_isEmpty, sup_top_eq, Module.length_eq_zero]
     rfl
-  have hreg : IsSMulRegular (R ⧸ I) a := hI.isSMulRegular_quotient hmin ha
+  have hreg : IsSMulRegular (R ⧸ I) a := (Stacks.Ideal.IsRadical.isSMulRegular_quotient hI hmin ha)
   have hdimI : ringKrullDim (R ⧸ I) = 1 := by
     refine le_antisymm ((ringKrullDim_quotient_le I).trans hdim.le) ?_
     have hb : Ideal.Quotient.mk I a ∈ nonZeroDivisors (R ⧸ I) :=
@@ -152,7 +155,7 @@ theorem natCast_length_quotient_span_sup_eq_finsum_of_isRadical (a : R)
         Module.length (Localization.AtPrime q.asIdeal)
           (LocalizedModule q.asIdeal.primeCompl (R ⧸ I)) =
       Module.length R (R ⧸ (Ideal.span {a} ⊔ q.asIdeal)) := fun q hq => by
-    rw [hI.length_localizedModule_quotient_eq_one hq, mul_one]
+    rw [(Stacks.Ideal.IsRadical.length_localizedModule_quotient_eq_one hI hq), mul_one]
   rw [finsum_mem_congr rfl hone, ← finsum_set_coe_eq_finsum_mem] at h
   let : Fintype {q : PrimeSpectrum R // q.asIdeal ∈ I.minimalPrimes} :=
     (Ideal.finite_setOf_asIdeal_mem_minimalPrimes I).fintype
@@ -268,3 +271,4 @@ theorem natCast_length_quotient_span_eq_finsum_length_quotient_sup (a : R)
   rw [(Finset.mem_filter.mp hp).2]
 
 end AlgebraicGeometry
+end Stacks

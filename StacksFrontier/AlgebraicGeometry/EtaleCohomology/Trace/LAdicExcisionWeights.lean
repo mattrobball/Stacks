@@ -34,7 +34,7 @@ limit exact, is a hypothesis here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -42,22 +42,22 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The tower of levels of `g⁻¹F` is the inverse image of the tower of levels of `F`**, for a
 morphism `g : X' ⟶ X` of the big étale site. -/
-public def LAdicSheaf.padicTowerInverseImageIso {X X' : B.Scheme} [IsNoetherian X.obj]
-    [IsNoetherian X'.obj] (g : X' ⟶ X)
+public def LAdicSheaf.padicTowerInverseImageIso {X X' : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
+    [AlgebraicGeometry.IsNoetherian X'.obj] (g : X' ⟶ X)
     (F : LAdicSheaf.{u, u + 1} B X ℓ) :
     LAdicSheaf.padicTower B X ℓ F ⋙ etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map g) ≅
       LAdicSheaf.padicTower B X' ℓ (LAdicSheaf.inverseImage g F) :=
@@ -75,10 +75,10 @@ public def LAdicSheaf.padicTowerInverseImageIso {X X' : B.Scheme} [IsNoetherian 
         exact (inferInstance : IsIso (padicLevelInverseImageIso B g ℓ n (F.level n)).hom))
   asIso α
 
-variable {X : B.Scheme} [IsNoetherian X.obj]
+variable {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [QuasiCompact f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- Whiskering an isomorphism of towers on the right commutes with a natural endomorphism of the
@@ -106,8 +106,8 @@ Frobenius on `Hⁱ_c(U_k̄, F|_U ⊗ ℚ_ℓ)` and on `Hⁱ_c(Z_k̄, F|_Z ⊗ �
 `Hⁱ_c(X_k̄, j_{U!} F|_U,ₙ)` at the finite levels are assumed finite. -/
 public theorem
     isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobenius_of_openClosed
-    (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) {U Z : B.Scheme} [IsNoetherian U.obj]
-    [IsNoetherian Z.obj] (jU : U ⟶ X) (iZ : Z ⟶ X) [IsOpenImmersion (B.inclusion.map jU)]
+    (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) {U Z : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj]
+    [AlgebraicGeometry.IsNoetherian Z.obj] (jU : U ⟶ X) (iZ : Z ⟶ X) [IsOpenImmersion (B.inclusion.map jU)]
     [IsClosedImmersion (B.inclusion.map iZ)] [QuasiCompact (B.inclusion.map jU ≫ f)]
     (hij : Set.range (B.inclusion.map jU).base = (Set.range (B.inclusion.map iZ).base)ᶜ)
     (hfin : ∀ n, Finite ((compactSupportSheafCohomology ℤ_[ℓ] f j kbar i).obj

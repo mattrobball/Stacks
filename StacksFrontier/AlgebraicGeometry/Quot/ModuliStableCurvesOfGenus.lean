@@ -56,13 +56,15 @@ the empty substack, a stable curve having genus at least two.
 * [Stacks Project, Tag 0BY7](https://stacks.math.columbia.edu/tag/0BY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -141,7 +143,7 @@ over every point of `S` has genus `g`, as a category fibred in groupoids over th
 curves of genus `g` over fields, as in part (2) of Stacks 0E78. -/
 @[stacks 0E77 "the moduli stack of stable curves of genus g, 𝓜̄_g"]
 def moduliStableCurvesOfGenus (g : ℕ) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubstack B hZ (IsStableCurveFamilyOfFibreGenus B hZ g)
     (CurveFamily.isStableCurveFamilyOfFibreGenus_of_hom B hZ)
 
@@ -154,3 +156,4 @@ def moduliStableCurvesOfGenusInclusion (g : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

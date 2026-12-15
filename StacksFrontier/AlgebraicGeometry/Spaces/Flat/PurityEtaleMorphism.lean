@@ -199,15 +199,17 @@ outright.
 * [Stacks Project, Tag 0ABY](https://stacks.math.columbia.edu/tag/0ABY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instances (file-unique names). -/
@@ -507,7 +509,7 @@ represented by a scheme of the site isomorphic to the spectrum of a local ring, 
 point is closed for the point topology of Stacks 03BY. -/
 def PrePureSituation.IsAffineLocalAt (P : PrePureSituation.{u, u} B S hS) : Prop :=
   (∃ (T : BigFppfOver B S hS) (A : CommRingCat.{u}), IsLocalRing A ∧
-      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧
+      Nonempty (AlgebraicGeometry.Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧
       Nonempty (yoneda.obj T ≅ P.Y)) ∧
     IsClosed ({P.y} : Set (points B S hS P.Y))
 
@@ -542,15 +544,15 @@ closed point.** Every point of the spectrum of a local ring specializes to
 `IsLocalRing.closedPoint`, so a point whose singleton is closed has that point in its own
 closure and is therefore equal to it; and every point specializes to it. -/
 @[ega "I 2.4.1"]
-theorem specializes_of_isClosed_isoSpec_isLocalRing {W : Scheme.{u}} {A : CommRingCat.{u}}
-    (hA : IsLocalRing A) (φ : Spec A ≅ W) (p q : W)
+theorem specializes_of_isClosed_isoSpec_isLocalRing {W : AlgebraicGeometry.Scheme.{u}} {A : CommRingCat.{u}}
+    (hA : IsLocalRing A) (φ : AlgebraicGeometry.Spec A ≅ W) (p q : W)
     (hq : IsClosed ({q} : Set W)) : p ⤳ q := by
   have hinv : ∀ w : W, φ.hom (φ.inv w) = w := fun w => by
-    rw [← Scheme.Hom.comp_apply, φ.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, φ.inv_hom_id]
     rfl
-  have hcl : IsClosed ({φ.inv q} : Set (Spec A)) :=
+  have hcl : IsClosed ({φ.inv q} : Set (AlgebraicGeometry.Spec A)) :=
     isClosed_singleton_of_inverse φ.hom.continuous (fun z => by
-      rw [← Scheme.Hom.comp_apply, φ.hom_inv_id]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, φ.hom_inv_id]
       rfl) (hinv q) hq
   have hpspec : φ.inv p ⤳ IsLocalRing.closedPoint A := IsLocalRing.specializes_closedPoint _
   have hqspec : φ.inv q ⤳ IsLocalRing.closedPoint A := IsLocalRing.specializes_closedPoint _
@@ -612,11 +614,11 @@ theorem purityFibreSpecialization (P : PrePureSituation.{u, u} B S hS) :
     have h := (isClosed_pointTopology_yoneda_iff_isClosed_image B S hS T
       {pointsMap B S hS P.Y e.inv P.y}).1 htclosed
     rwa [Set.image_singleton] at h
-  have hnotD : ∀ θ : points B S hS (pullback e.hom P.f),
-      xi ⤳ θ → pointsMap B S hS (pullback e.hom P.f) (pullback.fst e.hom P.f) θ ≠
+  have hnotD : ∀ θ : points B S hS (Limits.pullback e.hom P.f),
+      xi ⤳ θ → pointsMap B S hS (Limits.pullback e.hom P.f) (pullback.fst e.hom P.f) θ ≠
         pointsMap B S hS P.Y e.inv P.y := by
     intro θ hθ hmapθ
-    refine hcon ⟨pointsMap B S hS (pullback e.hom P.f) (pullback.snd e.hom P.f) θ, ?_, ?_⟩
+    refine hcon ⟨pointsMap B S hS (Limits.pullback e.hom P.f) (pullback.snd e.hom P.f) θ, ?_, ?_⟩
     · rw [← hxix]
       exact hθ.map (continuous_pointsMap B S hS (pullback.snd e.hom P.f))
     · rw [← pointsMap_comp_apply, ← pullback.condition, pointsMap_comp_apply, hmapθ]
@@ -677,7 +679,7 @@ theorem exists_specializes_isRelativeWeaklyAssociatedPoint_fibre_of_isoSchemeSpa
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (T : BigFppfOver B S hS)
     (e : yoneda.obj T ≅ Y.obj) (hXdec : IsDecentSpace B S hS X.obj)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] [SheafOfModules.IsFiniteTypeOnSite F]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [SheafOfModules.IsFiniteTypeOnSite F]
     (s : points B S hS Y.obj)
     (hflat : ∀ t : points B S hS X.obj, pointsMap B S hS X.obj f.hom t = s →
       IsFlatOverAtPoint B S hS X.property f.hom F t)
@@ -968,3 +970,4 @@ end Specialization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

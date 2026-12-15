@@ -22,6 +22,7 @@ Rig-smoothness gives `c₀` and a `B`-linear map `h : Bᴺ → J / J²` with `h 
   completed polynomial presentation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -32,7 +33,7 @@ namespace NormalBundle
 
 section Data
 
-open Algebra.Extension
+open _root_.Algebra.Extension
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A] {a : A}
 
@@ -116,3 +117,4 @@ end NormalBundle
 end Rig
 
 end
+end Stacks

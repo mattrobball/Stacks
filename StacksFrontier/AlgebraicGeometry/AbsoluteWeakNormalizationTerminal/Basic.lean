@@ -57,6 +57,7 @@ unproved after this file.
 * [Stacks Project, Tag 0EUR](https://stacks.math.columbia.edu/tag/0EUR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -65,6 +66,7 @@ open Cardinal
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-- The map from a finitely presented candidate algebra to the defining colimit, using a
@@ -155,7 +157,7 @@ lemma awnStageMap_unique (A : Type u) [CommRing A]
 public def IsAbsoluteWeakNormalizationCandidate (A : Type u) [CommRing A] :
     ObjectProperty (CommAlgCat.{u} A) :=
   fun B => UniversalHomeomorphism
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)
 
 /-- The category of ring maps `A → B` which give universal homeomorphisms on spectra. -/
 public abbrev AbsoluteWeakNormalizationCategory (A : Type u) [CommRing A] :=
@@ -189,7 +191,7 @@ lemma awnCandidate_ind (A : Type u) [CommRing A]
     let : Algebra A Xj.right := Xj.hom.hom.toAlgebra
     change Algebra.FinitePresentation A Xj.right ∧
       UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Xj.right)).op)
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Xj.right)).op)
     exact ⟨RingHom.finitePresentation_algebraMap.mp (hStages j).1, (hStages j).2⟩
   exact ⟨J, hSmall, hFilt, pres'.ofIso hUnit.symm, hStage'⟩
 
@@ -262,6 +264,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The absolute weak normalization of `A` is final among `A`-algebras which give universal
 homeomorphisms on spectra. -/
@@ -277,3 +280,4 @@ public noncomputable def absoluteWeakNormalizationCategoryObject_isTerminal
 end AlgebraicGeometry
 
 end
+end Stacks

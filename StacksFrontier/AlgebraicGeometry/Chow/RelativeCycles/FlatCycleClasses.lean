@@ -130,11 +130,11 @@ theorem isRelativeCycle_familyAssociatedToModule {r : ℕ} {X S : Scheme.{u}} (f
     [LocallyOfFiniteType f] [IsLocallyNoetherian S] (F : X.Modules) [F.IsFiniteType]
     [F.IsQuasicoherent]
     (hF : ∀ s : S, topologicalKrullDim
-      ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)} < (r : WithBot ℕ∞))
+      ↥{y : f.fiber s | ¬ AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)} < (r : WithBot ℕ∞))
     (hdim : FiberSupportDimensionLE f F r) :
     IsRelativeCycle f r (familyAssociatedToModule f F r hdim) :=
   isRelativeCycle_familyAssociatedToModule_of_isFlatOverInDimensionsGE f F r
-    ((isFlatOverInDimensionsGE_iff_forall_topologicalKrullDim_lt f F r).mpr hF) hdim
+    ((AlgebraicGeometry.isFlatOverInDimensionsGE_iff_forall_topologicalKrullDim_lt f F r).mpr hF) hdim
 
 /-! ### The cycle of a closed subscheme flat over the base -/
 
@@ -164,7 +164,7 @@ theorem isRelativeCycle_familyAssociatedToClosedSubscheme {r : ℕ} {X S Z : Sch
     [IsClosedImmersion i] [(structureSheafPushforward i).IsFiniteType]
     [(structureSheafPushforward i).IsQuasicoherent]
     (hZ : ∀ s : S, topologicalKrullDim
-      ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom (structureSheafPushforward i)
+      ↥{y : f.fiber s | ¬ AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom (structureSheafPushforward i)
         (f.fiberι s y)} < (r : WithBot ℕ∞))
     (hdim : FiberSupportDimensionLE f (structureSheafPushforward i) r) :
     IsRelativeCycle f r (familyAssociatedToModule f (structureSheafPushforward i) r hdim) :=
@@ -233,7 +233,7 @@ and the support of `i_* 𝒪_Z` on the fibre `X_s` have the same dimension: by
 under the closed immersion `Z_s ⟶ X_s`, hence homeomorphic to `Z_s`. -/
 theorem topologicalKrullDim_pullback_fiberι_eq_supp {X S Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (f : X ⟶ S) (s : S) :
-    topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) =
+    topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) =
       topologicalKrullDim (SheafOfModules.supp
         ((Scheme.Modules.pullback (f.fiberι s)).obj (structureSheafPushforward i))) := by
   rw [supp_pullback_fiberι_pushforwardStructureSheaf]
@@ -252,9 +252,9 @@ This is the bound of Tag 0H3X over a discrete valuation ring, applied to `i_* �
 theorem topologicalKrullDim_pullback_fiberι_le_of_genericFibre {r : ℕ} {R : Type u} [CommRing R]
     [IsDomain R] [IsDiscreteValuationRing R] {Y Z : Scheme.{u}} (p : Y ⟶ Spec (.of R))
     [LocallyOfFiniteType p] (i : Z ⟶ Y) [IsClosedImmersion i] [Flat (i ≫ p)]
-    (hK : topologicalKrullDim (pullback i (p.fiberι (genericPoint (Spec (.of R)))) :
+    (hK : topologicalKrullDim (Limits.pullback i (p.fiberι (genericPoint (Spec (.of R)))) :
       Scheme.{u}) ≤ (r : WithBot ℕ∞)) (s : Spec (.of R)) :
-    topologicalKrullDim (pullback i (p.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞) := by
+    topologicalKrullDim (Limits.pullback i (p.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞) := by
   rw [topologicalKrullDim_pullback_fiberι_eq_supp i p s]
   exact topologicalKrullDim_supp_fiberModule_le_of_genericFibre p (structureSheafPushforward i)
     (isFlatOver_pushforwardStructureSheaf i p) r
@@ -270,9 +270,9 @@ theorem topologicalKrullDim_pullback_fiberClosedSubscheme_closedPoint_le {r : �
     [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {Y Z : Scheme.{u}}
     (p : Y ⟶ Spec (.of R)) [LocallyOfFiniteType p] (i : Z ⟶ Y) [IsClosedImmersion i]
     [Flat (i ≫ p)]
-    (hK : topologicalKrullDim (pullback i (p.fiberι (genericPoint (Spec (.of R)))) :
+    (hK : topologicalKrullDim (Limits.pullback i (p.fiberι (genericPoint (Spec (.of R)))) :
       Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
-    topologicalKrullDim (pullback i (p.fiberι (IsLocalRing.closedPoint R)) :
+    topologicalKrullDim (Limits.pullback i (p.fiberι (IsLocalRing.closedPoint R)) :
       Scheme.{u}) ≤ (r : WithBot ℕ∞) :=
   topologicalKrullDim_pullback_fiberι_le_of_genericFibre p i hK (IsLocalRing.closedPoint R)
 
@@ -292,7 +292,7 @@ theorem specializationCycle_familyAssociatedToClosedSubscheme_of_genericFibre {r
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {Y Z : Scheme.{u}}
     (p : Y ⟶ Spec (.of R)) [LocallyOfFiniteType p] (i : Z ⟶ Y) [IsClosedImmersion i]
     [Flat (i ≫ p)]
-    (hK : topologicalKrullDim (pullback i (p.fiberι (genericPoint (Spec (.of R)))) :
+    (hK : topologicalKrullDim (Limits.pullback i (p.fiberι (genericPoint (Spec (.of R)))) :
       Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
     specializationCycle p r
         (familyAssociatedToClosedSubscheme p i r (genericPoint (Spec (.of R)))) =
@@ -326,10 +326,10 @@ theorem isRelativeCycle_familyAssociatedToClosedSubscheme_of_flatInDimensionsGE 
     {X S Z : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian S]
     (i : Z ⟶ X) [IsClosedImmersion i]
     (hZ : ∀ s : S, topologicalKrullDim
-      ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom (structureSheafPushforward i)
+      ↥{y : f.fiber s | ¬ AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom (structureSheafPushforward i)
         (f.fiberι s y)} < (r : WithBot ℕ∞))
     (hdim : ∀ s : S,
-      topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
+      topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
     IsRelativeCycle f r (familyAssociatedToClosedSubscheme f i r) := by
   rw [familyAssociatedToClosedSubscheme_eq_familyAssociatedToModule f i r hdim]
   exact isRelativeCycle_familyAssociatedToModule f (structureSheafPushforward i) hZ
@@ -343,7 +343,7 @@ theorem isRelativeCycle_cycleFamily {r : ℕ} {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [IsLocallyNoetherian S] (Z : HilbertCycleDatum f r) :
     IsRelativeCycle f r (Z.cycleFamily f) :=
   isRelativeCycle_familyAssociatedToModule f Z.structureModule
-    ((isFlatOverInDimensionsGE_iff_forall_topologicalKrullDim_lt f Z.structureModule r).mp
+    ((AlgebraicGeometry.isFlatOverInDimensionsGE_iff_forall_topologicalKrullDim_lt f Z.structureModule r).mp
       (Z.isFlatOverInDimensionsGE_structureModule r))
     (Z.structureModule_fiberSupport_dimension_le f)
 
@@ -356,7 +356,7 @@ under the hypotheses of Equation 0H58 the type `Stacks.Chow.HilbertCycleDatum f 
 `Hilb(X/S, r)` of the source. -/
 def HilbertCycleDatum.ofFlat {r : ℕ} {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     [QuasiCompact f] [IsLocallyNoetherian S] (I : X.IdealSheafData)
-    [Flat (I.subschemeι ≫ f)] (hdim : RelativeDimensionLE (I.subschemeι ≫ f) r) :
+    [Flat (I.subschemeι ≫ f)] (hdim : AlgebraicGeometry.RelativeDimensionLE (I.subschemeι ≫ f) r) :
     HilbertCycleDatum f r where
   ideal := I
   flat := inferInstance
@@ -368,7 +368,7 @@ def HilbertCycleDatum.ofFlat {r : ℕ} {X S : Scheme.{u}} (f : X ⟶ S) [Locally
 @[simp]
 theorem HilbertCycleDatum.ofFlat_ideal {r : ℕ} {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [QuasiCompact f] [IsLocallyNoetherian S] (I : X.IdealSheafData)
-    [Flat (I.subschemeι ≫ f)] (hdim : RelativeDimensionLE (I.subschemeι ≫ f) r) :
+    [Flat (I.subschemeι ≫ f)] (hdim : AlgebraicGeometry.RelativeDimensionLE (I.subschemeι ≫ f) r) :
     (HilbertCycleDatum.ofFlat f I hdim).ideal = I :=
   rfl
 

@@ -20,29 +20,31 @@ Every object `x` of a category fibred in groupoids `p : 𝒳 ⥤ (Sch/S)_{fppf}`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The affine open cover of a scheme, with its index type lifted to `Type (u + 1)`. -/
-private noncomputable def affineOpenCoverULift (T : Scheme.{u}) : T.OpenCover.{u + 1} where
+private noncomputable def affineOpenCoverULift (T : AlgebraicGeometry.Scheme.{u}) : T.OpenCover.{u + 1} where
   I₀ := ULift.{u + 1} T.affineOpenCover.openCover.I₀
   X i := T.affineOpenCover.openCover.X i.down
   f i := T.affineOpenCover.openCover.f i.down
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun i ↦ T.affineOpenCover.openCover.map_prop _⟩
     obtain ⟨y, hy⟩ := T.affineOpenCover.openCover.covers x
     exact ⟨⟨T.affineOpenCover.openCover.idx x⟩, y, hy⟩
 
 /-- **Every object of the associated Zariski site carries a covering family by objects lying over
 affine schemes**: an affine open cover of the scheme below the object, lifted along `p`. -/
-theorem exists_affine_ofArrows_zariski (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
+theorem exists_affine_ofArrows_zariski (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (W : 𝒳) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳) (φ : ∀ j, y j ⟶ W),
       (∀ j, IsAffineOver B S hS (p.obj (y j))) ∧
         Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS p .zariski W := by
@@ -52,23 +54,23 @@ theorem exists_affine_ofArrows_zariski (hp : p.IsFiberedInGroupoids) (W : 𝒳) 
     { I₀ := O.I₀
       X := fun i => ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) (p.obj W).left.property⟩
       f := fun i => ObjectProperty.homMk (O.f i) }
-  have hVaff : ∀ j, IsAffine (B.inclusion.obj (V.X j)) := fun j => by
-    change IsAffine (Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X j.down))
-    exact isAffine_Spec _
+  have hVaff : ∀ j, AlgebraicGeometry.IsAffine (B.inclusion.obj (V.X j)) := fun j => by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X j.down))
+    exact AlgebraicGeometry.isAffine_Spec _
   let Vobj (j : V.I₀) : BigFppfOver B S hS := Over.mk (V.f j ≫ (p.obj W).hom)
   let vmap (j : V.I₀) : Vobj j ⟶ p.obj W := Over.homMk (V.f j)
   have hBcover : Sieve.ofArrows Vobj vmap ∈
       BigFppfOver.baseOverTopology B S hS .zariski (p.obj W) := by
     have hZ : IsZariskiCovering (⟨(p.obj W).left, V⟩ : Covering B.Schemes) := by
-      change (V.map B.inclusion).presieve₀ ∈ Scheme.zariskiPrecoverage _
+      change (V.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage _
       simpa [V, PreZeroHypercover.map] using O.mem₀
     obtain ⟨⟨T', E'⟩, hE', hbase, hfamily⟩ :=
       B.zariskiCovering_has_representative ⟨(p.obj W).left, V⟩ hZ
     change (p.obj W).left = T' at hbase
     cases hbase
     have hgen : Sieve.generate V.presieve₀ ∈ B.zariskiTopology (p.obj W).left := by
-      rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
-        (show PreZeroHypercover.CombinatoriallyEquivalent V E' by simpa using hfamily)]
+      rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
+        (show CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent V E' by simpa using hfamily)]
       exact Precoverage.generate_mem_toGrothendieck ⟨E', rfl, hE'⟩
     let Vover : PreZeroHypercover.{u + 1} (p.obj W) := ⟨V.I₀, Vobj, vmap⟩
     change Sieve.generate Vover.presieve₀ ∈ B.zariskiTopology.over (B.obj hS) (p.obj W)
@@ -85,10 +87,10 @@ theorem exists_affine_ofArrows_zariski (hp : p.IsFiberedInGroupoids) (W : 𝒳) 
     simpa using IsHomLift.fac p (vmap j) (φ j)
   have : p.IsFibered := hp.isFibered
   refine ⟨V.I₀, y, φ, fun j => ?_, ?_⟩
-  · change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))
+  · change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y j)))
     rw [hdom j]
     exact hVaff j
-  · refine (Functor.isInheritedTopology_inheritedTopology p
+  · refine (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
       (BigFppfOver.baseOverTopology B S hS .zariski) y φ
       fun j => hp.isStronglyCartesian (φ j)).2 ?_
     refine (BigFppfOver.baseOverTopology B S hS .zariski).superset_covering
@@ -99,7 +101,7 @@ theorem exists_affine_ofArrows_zariski (hp : p.IsFiberedInGroupoids) (W : 𝒳) 
 /-- **Every object of the associated étale site carries a covering family by objects lying over
 affine schemes**, the Zariski family of
 `AlgebraicGeometry.FibredSite.exists_affine_ofArrows_zariski` being an étale one. -/
-theorem exists_affine_ofArrows_etale (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
+theorem exists_affine_ofArrows_etale (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (W : 𝒳) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳) (φ : ∀ j, y j ⟶ W),
       (∀ j, IsAffineOver B S hS (p.obj (y j))) ∧
         Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS p .etale W := by
@@ -113,3 +115,4 @@ theorem exists_affine_ofArrows_etale (hp : p.IsFiberedInGroupoids) (W : 𝒳) :
   exact hle _ hcov
 
 end AlgebraicGeometry.FibredSite
+end Stacks

@@ -64,9 +64,9 @@ theorem injective_etaleModuleRestriction {U X : Scheme.{u}} (j : U ⟶ X) [Etale
 /-- An étale `X`-scheme `W` is the image of the terminal object of the small étale site of `W`
 under composition with its structure morphism. -/
 def smallEtaleComposeIdIso {X : Scheme.{u}} (W : X.Etale) :
-    (Scheme.Etale.smallEtaleCompose W.hom).obj (Scheme.Etale.mk (𝟙 W.left)) ≅ W :=
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).obj (Scheme.Etale.mk (𝟙 W.left)) ≅ W :=
   MorphismProperty.Over.isoMk (Iso.refl _) (by
-    rw [Scheme.Etale.smallEtaleCompose_obj_hom]; rfl)
+    rw [AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_obj_hom]; rfl)
 
 /-- **Sections of an injective sheaf of modules over an étale `X`-scheme form an injective
 object.** They are the global sections of the restriction to `W`, which is injective. -/

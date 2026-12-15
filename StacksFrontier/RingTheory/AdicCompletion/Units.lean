@@ -90,7 +90,7 @@ unit) and the `n`-th (the one wanted), with no case distinction at `n = 0`.
 
 namespace Stacks.AdicCompletion.UnitsJacobson
 
-open _root_.AdicCompletion
+open _root_.AdicCompletion _root_.Stacks.AdicCompletion
 
 /-- A monoid homomorphism carries the inverse of a unit to the inverse of its image. -/
 private theorem map_ringInverse {A B F : Type*} [MonoidWithZero A] [MonoidWithZero B]
@@ -274,7 +274,7 @@ Then (1) any element of `R^∧` which maps to a unit of `R/I` is a unit, (2) any
 maps to an invertible element of `R^∧`, (3) any element of `1 + IR^∧` is invertible in `R^∧`, and
 (4) the ideals `IR^∧` and `Ker(R^∧ → R/I)` are contained in the Jacobson radical of `R^∧`. -/
 @[stacks 05GI "All four parts, for an arbitrary ideal of an arbitrary commutative ring."]
-public theorem isUnit_of_isUnit_evalOneₐ_and_isUnit_one_add_and_le_jacobson_bot
+public theorem _root_.Stacks.AdicCompletion.isUnit_of_isUnit_evalOneₐ_and_isUnit_one_add_and_le_jacobson_bot
     {R : Type*} [CommRing R] (I : Ideal R) :
     (∀ x : AdicCompletion I R, IsUnit (evalOneₐ I x) → IsUnit x) ∧
       (∀ a ∈ I, IsUnit (algebraMap R (AdicCompletion I R) (1 + a))) ∧

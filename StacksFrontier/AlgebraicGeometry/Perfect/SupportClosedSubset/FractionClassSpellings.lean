@@ -68,7 +68,7 @@ section Assembly
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-open CategoryTheory.Limits Stacks.Perfect.CechDerivedSupport
+open _root_.CategoryTheory.Limits Stacks.Perfect.CechDerivedSupport
 
 /-- The cokernel projection of `Stacks.Perfect.FractionClass.equationsMap` followed by
 `Stacks.Perfect.FractionClass.pushforwardFractionClass` is the class map, transported along the

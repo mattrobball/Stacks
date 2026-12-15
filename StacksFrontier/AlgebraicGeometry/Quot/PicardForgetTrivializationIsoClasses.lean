@@ -26,11 +26,13 @@ identification in the proof of Stacks 0D2A.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type*} [Category* 𝒞] {𝒮 : Type*} [Category* 𝒮] (p : 𝒮 ⥤ 𝒞)
   (X : 𝒞ᵒᵖ ⥤ Type*) (κ₀ : ∀ P : 𝒮, X.obj (op (p.obj P)))
@@ -76,12 +78,12 @@ include hκ in
 /-- Isomorphic objects of a fibre have the same value. -/
 theorem fiberClassValue_eq_of_hom {V : 𝒞} {P Q : p.Fiber V} (i : P ⟶ Q) :
     fiberClassValue p X κ₀ P = fiberClassValue p X κ₀ Q := by
-  rw [fiberClassValue_of_isHomLift hκ (𝟙 V) P Q (Fiber.fiberInclusion.map i) i.property, op_id,
+  rw [fiberClassValue_of_isHomLift hκ (𝟙 V) P Q (Functor.Fiber.fiberInclusion.map i) i.property, op_id,
     CategoryTheory.Functor.map_id, types_id_apply]
 
 /-- **The map on isomorphism classes induced by a compatible family.** -/
 def isoClassLiftOfCompatible [p.IsFibered] (V : 𝒞) :
-    p.isoClassPresheaf.obj (op V) → X.obj (op V) :=
+    (isoClassPresheaf p).obj (op V) → X.obj (op V) :=
   _root_.Quotient.lift (fiberClassValue p X κ₀) (fun _ _ h ↦
     fiberClassValue_eq_of_hom hκ ((isIsomorphicSetoid_r_iff _ _).1 h).some.hom)
 
@@ -92,19 +94,19 @@ theorem isoClassLiftOfCompatible_mk [p.IsFibered] {V : 𝒞} (P : p.Fiber V) :
 
 /-- The map on isomorphism classes is natural. -/
 theorem isoClassLiftOfCompatible_naturality [p.IsFibered] {V W : 𝒞} (f : V ⟶ W)
-    (c : p.isoClassPresheaf.obj (op W)) :
-    isoClassLiftOfCompatible hκ V (p.isoClassPresheaf.map f.op c) =
+    (c : (isoClassPresheaf p).obj (op W)) :
+    isoClassLiftOfCompatible hκ V ((isoClassPresheaf p).map f.op c) =
       X.map f.op (isoClassLiftOfCompatible hκ W c) := by
   induction c using _root_.Quotient.ind with
   | _ x =>
-    change isoClassLiftOfCompatible hκ V (p.isoClassPresheaf.map f.op (isoClassMk p x)) = _
+    change isoClassLiftOfCompatible hκ V ((isoClassPresheaf p).map f.op (isoClassMk p x)) = _
     rw [isoClassPresheaf_map_isoClassMk, isoClassLiftOfCompatible_mk]
-    exact fiberClassValue_of_isHomLift hκ f _ x (IsPreFibered.pullbackMap x.property f)
-      (IsPreFibered.pullbackMap.IsCartesian x.property f).toIsHomLift
+    exact fiberClassValue_of_isHomLift hκ f _ x (Functor.IsPreFibered.pullbackMap x.property f)
+      (Functor.IsPreFibered.pullbackMap.IsCartesian x.property f).toIsHomLift
 
 omit p in
 /-- A composite of three `eqToHom`s is an `eqToHom`. -/
-theorem _root_.CategoryTheory.eqToHom_comp_eqToHom_comp_eqToHom {a b c d : 𝒞} (h₁ : a = b)
+theorem _root_.Stacks.CategoryTheory.eqToHom_comp_eqToHom_comp_eqToHom {a b c d : 𝒞} (h₁ : a = b)
     (h₂ : b = c) (h₃ : c = d) :
     eqToHom h₁ ≫ eqToHom h₂ ≫ eqToHom h₃ = eqToHom (h₁.trans (h₂.trans h₃)) := by
   simp
@@ -125,8 +127,9 @@ theorem exists_map_eq_eqToHom_of_isHomLift_id {U : 𝒞} {a b : 𝒮} (e : a ≅
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {s : PicardSituation B S hS} (σ : s.base ⟶ s.X) (hσ : σ ≫ s.f = 𝟙 s.base)
   (hc : ModulePushforwardCoherence B S hS)
 
@@ -138,13 +141,13 @@ variable {𝒯 : Type*} [Category* 𝒯] (P𝒯 : 𝒯 ⥤ BigFppfOver B S hS)
 /-- The 2-fibre product of the forgetful 1-morphism of Stacks 0D2A with a family `y` of objects of
 `Picardstack_{X/B}` indexed by a category over the site. -/
 abbrev forgetTrivializationFibre :=
-  TwoFibreProductOver P𝒯 (sectionedPicardCFG hc (sectionTransportCoherence hc σ hσ)).val.p
+  CategoryTheory.TwoFibreProductOver P𝒯 (sectionedPicardCFG hc (sectionTransportCoherence hc σ hσ)).val.p
     (picardCFG hc s).val.p y
     (forgetTrivialization hc (sectionTransportCoherence hc σ hσ)).hom.toFunctor
 
 /-- The first projection of `forgetTrivializationFibre`. -/
 abbrev forgetTrivializationFibreFst :=
-  TwoFibreProductOver.fst P𝒯 (sectionedPicardCFG hc (sectionTransportCoherence hc σ hσ)).val.p
+  CategoryTheory.TwoFibreProductOver.fst P𝒯 (sectionedPicardCFG hc (sectionTransportCoherence hc σ hσ)).val.p
     (picardCFG hc s).val.p y
     (forgetTrivialization hc (sectionTransportCoherence hc σ hσ)).hom.toFunctor
 
@@ -205,19 +208,19 @@ theorem fibreTrivialization_map {P Q : forgetTrivializationFibre σ hσ hc P𝒯
 
 /-- **The isomorphism classes of the 2-fibre product name trivialisations along `y`.** -/
 def forgetTrivializationIsoClassMap [(forgetTrivializationFibreFst σ hσ hc P𝒯 y).IsFibered]
-    (V : 𝒯) : (forgetTrivializationFibreFst σ hσ hc P𝒯 y).isoClassPresheaf.obj (op V) →
+    (V : 𝒯) : (CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc P𝒯 y)).obj (op V) →
       (trivializationsAlongFamily σ hσ hc y).obj (op V) :=
-  Functor.isoClassLiftOfCompatible (fibreTrivialization_map σ hσ hc P𝒯 y) V
+  CategoryTheory.Functor.isoClassLiftOfCompatible (fibreTrivialization_map σ hσ hc P𝒯 y) V
 
 /-- The isomorphism-class map is natural. -/
 theorem forgetTrivializationIsoClassMap_naturality
     [(forgetTrivializationFibreFst σ hσ hc P𝒯 y).IsFibered] {V W : 𝒯} (f : V ⟶ W)
-    (c : (forgetTrivializationFibreFst σ hσ hc P𝒯 y).isoClassPresheaf.obj (op W)) :
+    (c : (CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc P𝒯 y)).obj (op W)) :
     forgetTrivializationIsoClassMap σ hσ hc P𝒯 y V
-        ((forgetTrivializationFibreFst σ hσ hc P𝒯 y).isoClassPresheaf.map f.op c) =
+        ((CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc P𝒯 y)).map f.op c) =
       (trivializationsAlongFamily σ hσ hc y).map f.op
         (forgetTrivializationIsoClassMap σ hσ hc P𝒯 y W c) :=
-  Functor.isoClassLiftOfCompatible_naturality (fibreTrivialization_map σ hσ hc P𝒯 y) f c
+  CategoryTheory.Functor.isoClassLiftOfCompatible_naturality (fibreTrivialization_map σ hσ hc P𝒯 y) f c
 
 variable {P𝒯 y}
 
@@ -249,12 +252,12 @@ theorem fibreTrivialization_fibreObjectOfTrivialization (hy : y ⋙ (picardCFG h
 variable (P𝒯 y) in
 /-- **Objects of a fibre of the 2-fibre product naming the same trivialisation are isomorphic.** -/
 theorem nonempty_iso_of_fiberClassValue_eq
-    (hfib : (forgetTrivializationFibreFst σ hσ hc P𝒯 y).IsFiberedInGroupoids) {V : 𝒯}
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (forgetTrivializationFibreFst σ hσ hc P𝒯 y))) {V : 𝒯}
     (P Q : (forgetTrivializationFibreFst σ hσ hc P𝒯 y).Fiber V)
-    (h : Functor.fiberClassValue _ _ (fibreTrivialization σ hσ hc P𝒯 y) P =
-      Functor.fiberClassValue _ _ (fibreTrivialization σ hσ hc P𝒯 y) Q) :
+    (h : CategoryTheory.Functor.fiberClassValue _ _ (fibreTrivialization σ hσ hc P𝒯 y) P =
+      CategoryTheory.Functor.fiberClassValue _ _ (fibreTrivialization σ hσ hc P𝒯 y) Q) :
     Nonempty (P ≅ Q) := by
-  have hv := Functor.map_eqToHom_of_fiberClassValue_eq _ _ _ P Q h
+  have hv := CategoryTheory.Functor.map_eqToHom_of_fiberClassValue_eq _ _ _ P Q h
   set e : P.val.x = Q.val.x := P.property.trans Q.property.symm
   have h2 := (trivializationsAlong_map_apply σ hσ hc y.obj (familyMap hc y) (familyMap_id hc y)
     (familyMap_comp hc y) (eqToHom e).op (fibreTrivialization σ hσ hc P𝒯 y Q.val)).symm.trans hv
@@ -286,8 +289,8 @@ theorem nonempty_iso_of_fiberClassValue_eq
     rw [hinv]
     exact PicardSituation.sectionTransportCoherence_transport_id σ hσ hc _ _
   let b : P.val.y ⟶ Q.val.y := (⟨m, hm⟩ : PicardSituation.SectionedPicardHom P.val.y Q.val.y)
-  obtain ⟨hP, hvP, hvP'⟩ := Functor.exists_map_eq_eqToHom_of_isHomLift_id P.val.iso P.val.vertical
-  obtain ⟨hQ, hvQ, -⟩ := Functor.exists_map_eq_eqToHom_of_isHomLift_id Q.val.iso Q.val.vertical
+  obtain ⟨hP, hvP, hvP'⟩ := CategoryTheory.Functor.exists_map_eq_eqToHom_of_isHomLift_id P.val.iso P.val.vertical
+  obtain ⟨hQ, hvQ, -⟩ := CategoryTheory.Functor.exists_map_eq_eqToHom_of_isHomLift_id Q.val.iso Q.val.vertical
   have hb' : ((sectionedPicardCFG hc (sectionTransportCoherence hc σ hσ)).val.p).map b =
       ((picardCFG hc s).val.p).map P.val.iso.inv ≫
         ((picardCFG hc s).val.p).map (y.map (eqToHom e)) ≫
@@ -301,10 +304,10 @@ theorem nonempty_iso_of_fiberClassValue_eq
         hQ)) := by
     rw [hvP', hvQ, eqToHom_map, eqToHom_map]
     simp
-  let ψ : P.val ⟶ Q.val := TwoFibreProductOver.Hom.mk' (eqToHom e) b (by
+  let ψ : P.val ⟶ Q.val := CategoryTheory.TwoFibreProductOver.Hom.mk' (eqToHom e) b (by
       refine (congrArg (fun k ↦ eqToHom P.val.hy.symm ≫ k ≫ eqToHom Q.val.hy)
         (hb'.trans hbe)).trans ?_
-      refine (eqToHom_comp_eqToHom_comp_eqToHom _ _ _).trans ?_
+      refine (CategoryTheory.eqToHom_comp_eqToHom_comp_eqToHom _ _ _).trans ?_
       rw [eqToHom_map]
       simp) (by
       change y.map (eqToHom e) ≫ Q.val.iso.hom =
@@ -319,21 +322,21 @@ theorem nonempty_iso_of_fiberClassValue_eq
     have := hfib.isStronglyCartesian_homLift (𝟙 V) ψ
     exact Functor.IsStronglyCartesian.isIso_of_base_isIso
       (p := forgetTrivializationFibreFst σ hσ hc P𝒯 y) (f := 𝟙 V) ψ
-  exact ⟨Functor.Fiber.isoMk (asIso ψ) hψ⟩
+  exact ⟨CategoryTheory.Functor.Fiber.isoMk (asIso ψ) hψ⟩
 
 variable (P𝒯 y) in
 /-- **The isomorphism classes of the 2-fibre product are the trivialisations along `y`.** -/
 theorem bijective_forgetTrivializationIsoClassMap
     [(forgetTrivializationFibreFst σ hσ hc P𝒯 y).IsFibered]
-    (hfib : (forgetTrivializationFibreFst σ hσ hc P𝒯 y).IsFiberedInGroupoids)
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (forgetTrivializationFibreFst σ hσ hc P𝒯 y)))
     (hy : y ⋙ (picardCFG hc s).val.p = P𝒯) (V : 𝒯) :
     Function.Bijective (forgetTrivializationIsoClassMap σ hσ hc P𝒯 y V) := by
   refine ⟨fun c d hcd ↦ ?_, fun β ↦ ?_⟩
-  · obtain ⟨P, rfl⟩ := Functor.isoClassMk_surjective c
-    obtain ⟨Q, rfl⟩ := Functor.isoClassMk_surjective d
+  · obtain ⟨P, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective c
+    obtain ⟨Q, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective d
     obtain ⟨i⟩ := nonempty_iso_of_fiberClassValue_eq σ hσ hc P𝒯 y hfib P Q hcd
-    exact Functor.isoClassMk_eq_of_iso i
-  · refine ⟨Functor.isoClassMk _ ⟨fibreObjectOfTrivialization σ hσ hc hy V β, rfl⟩, ?_⟩
+    exact CategoryTheory.Functor.isoClassMk_eq_of_iso i
+  · refine ⟨CategoryTheory.Functor.isoClassMk _ ⟨fibreObjectOfTrivialization σ hσ hc hy V β, rfl⟩, ?_⟩
     change (trivializationsAlongFamily σ hσ hc y).map (eqToHom rfl).op
       (fibreTrivialization σ hσ hc P𝒯 y (fibreObjectOfTrivialization σ hσ hc hy V β)) = β
     rw [eqToHom_refl, op_id, CategoryTheory.Functor.map_id, types_id_apply]
@@ -342,3 +345,4 @@ theorem bijective_forgetTrivializationIsoClassMap
 end Fibre
 
 end AlgebraicGeometry.Space
+end Stacks

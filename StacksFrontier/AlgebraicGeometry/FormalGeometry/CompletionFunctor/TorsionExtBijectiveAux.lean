@@ -212,7 +212,7 @@ public theorem restrictedScalar_kernel_cokernel_eq_zero {X : Scheme.{u}}
 
 /-- Multiplication by a section `r` of `𝒪_X` over `U`, as an endomorphism of the restriction of a
 coherent adic system to `U`. -/
-public def restrictedSystemScalar {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+public def restrictedSystemScalar {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (U : X.Opens) (r : Γ(X, U)) (M : Stacks.Coherent.CoherentAdicSystems I) :
     (Stacks.Coherent.restrictFunctor I U.ι).obj M ⟶
       (Stacks.Coherent.restrictFunctor I U.ι).obj M :=
@@ -221,7 +221,7 @@ public def restrictedSystemScalar {X : Scheme.{u}} [IsNoetherian X] (I : X.Ideal
       naturality := fun _ _ f => restrictedScalar_naturality U r (M.obj.map f) }
 
 /-- Multiplication by a section is natural in the coherent adic system. -/
-public theorem restrictedSystemScalar_naturality {X : Scheme.{u}} [IsNoetherian X]
+public theorem restrictedSystemScalar_naturality {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (U : X.Opens) (r : Γ(X, U))
     {M N : Stacks.Coherent.CoherentAdicSystems I} (f : M ⟶ N) :
     (Stacks.Coherent.restrictFunctor I U.ι).map f ≫ restrictedSystemScalar I U r N =
@@ -231,7 +231,7 @@ public theorem restrictedSystemScalar_naturality {X : Scheme.{u}} [IsNoetherian 
 
 /-- Multiplication by a section of `ℐ(U) ⁿ` is zero on a system every term of which is
 annihilated by `ℐ ⁿ`. -/
-public theorem restrictedSystemScalar_eq_zero {X : Scheme.{u}} [IsNoetherian X]
+public theorem restrictedSystemScalar_eq_zero {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (n : ℕ) (M : Stacks.Coherent.CoherentAdicSystems I)
     (hM : ∀ k : ℕ, idealPowerMultiple I n (M.obj.obj (op k)) = ⊥)
     (U : X.affineOpens) (r : Γ(X, U.val)) (hr : r ∈ I.ideal U ^ n) :
@@ -243,20 +243,20 @@ public theorem restrictedSystemScalar_eq_zero {X : Scheme.{u}} [IsNoetherian X]
 
 section ShortExact
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
   (S : ShortComplex (Stacks.Coherent.CoherentAdicSystems I))
 
 /-- An open subscheme of a Noetherian scheme is Noetherian. -/
-private theorem isNoetherian_toScheme_opens (U : X.Opens) : IsNoetherian U.toScheme := by
+private theorem isNoetherian_toScheme_opens (U : X.Opens) : AlgebraicGeometry.IsNoetherian U.toScheme := by
   let : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
   let : CompactSpace U := isCompact_iff_compactSpace.mp
     (TopologicalSpace.NoetherianSpace.isCompact (U : Set X))
-  exact (isNoetherian_iff U.toScheme).2 ⟨inferInstance, inferInstance⟩
+  exact (AlgebraicGeometry.isNoetherian_iff U.toScheme).2 ⟨inferInstance, inferInstance⟩
 
 /-- Restriction to a Noetherian open subscheme preserves short exact sequences of coherent adic
 systems. -/
 private theorem shortExact_map_restrictFunctor (hS : S.ShortExact) (U : X.Opens)
-    [IsNoetherian U.toScheme] : (S.map (Stacks.Coherent.restrictFunctor I U.ι)).ShortExact := by
+    [AlgebraicGeometry.IsNoetherian U.toScheme] : (S.map (Stacks.Coherent.restrictFunctor I U.ι)).ShortExact := by
   have hex := Stacks.Coherent.restrictFunctor_exact I U.ι
   let := hex.1
   let := hex.2
@@ -382,7 +382,7 @@ where it is the chart's own factorization read through
 `Stacks.Algebraization.completionRestrictOpenIso_inv_naturality`, and the annihilation of the
 kernel and the cokernel is the chart's, made uniform by
 `Stacks.Algebraization.isPowerAnnihilated_of_restrict`. -/
-public theorem exists_algebraization_of_map_from_completion {X : Scheme.{u}} [IsNoetherian X]
+public theorem exists_algebraization_of_map_from_completion {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData)
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (Fsys : Stacks.Coherent.CoherentAdicSystems I)

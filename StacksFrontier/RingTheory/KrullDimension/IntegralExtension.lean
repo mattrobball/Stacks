@@ -212,7 +212,7 @@ dimension. -/
 @[stacks 00OK "The source's ring inclusion `R ⊆ S` is stated as an `R`-algebra `S` with
 `algebraMap R S` injective, spelled `FaithfulSMul R S`; see the module docstring.", ega "0 16.1.5"
   "ρ injective case", ega "IV 5.4.3" "more general"]
-public theorem Algebra.IsIntegral.ringKrullDim_eq (R S : Type*) [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.IsIntegral.ringKrullDim_eq (R S : Type*) [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.IsIntegral R S] [FaithfulSMul R S] :
     ringKrullDim R = ringKrullDim S := by apply Stacks.KrullDimension.IntegralExtension.solution
 

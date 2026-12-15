@@ -249,7 +249,7 @@ theorem pasteDerivedTrans_app
 instance natTransCommShift_pasteDerivedTrans :
     NatTrans.CommShift (pasteDerivedTrans g₀ g₁ u₁ v₁ w₁ u₂) ℤ := by
   have : NatTrans.CommShift (smallEtaleDerivedPullbackAbPlusCompIso u₂ u₁).hom ℤ :=
-    Functor.natTransCommShift_rightDerivedFunctorPlusCompIsoOfExact _ _ _ _
+    CategoryTheory.Functor.natTransCommShift_rightDerivedFunctorPlusCompIsoOfExact _ _ _ _
   have : NatTrans.CommShift (smallEtaleDerivedBaseChangeAb u₁ g₀ g₁ v₁ w₁) ℤ :=
     commShift_smallEtaleDerivedBaseChangeAb u₁ g₀ g₁ v₁ w₁
   dsimp only [pasteDerivedTrans]

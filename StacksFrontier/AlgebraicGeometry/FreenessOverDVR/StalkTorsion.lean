@@ -91,7 +91,7 @@ of the local ring `𝒪_{X, x}` killed by a power of the germ of `t` is killed b
 
 On each affine open the exponent of the Noetherian ring of sections works at every point of it,
 the local ring being a localization of that ring, and finitely many affine opens cover `X`. -/
-theorem exists_forall_germ_pow_mul_eq_zero [IsNoetherian X] (t : Γ(X, ⊤)) :
+theorem exists_forall_germ_pow_mul_eq_zero [AlgebraicGeometry.IsNoetherian X] (t : Γ(X, ⊤)) :
     ∃ k : ℕ, ∀ (x : X) (a : X.presheaf.stalk x) (j : ℕ),
       (X.presheaf.Γgerm x).hom t ^ j * a = 0 → (X.presheaf.Γgerm x).hom t ^ k * a = 0 := by
   classical

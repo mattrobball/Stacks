@@ -52,7 +52,7 @@ quasi-coherence proof goes through, not chosen here.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
-  AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+  AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -64,16 +64,16 @@ variable {X : RingedSpace.{u, u}} (F : _root_.SheafOfModules.{u} (structureSheaf
 /-- **The symmetric algebra of a quasi-coherent sheaf of modules on a ringed space is
 quasi-coherent**, for the canonical package of algebras. -/
 theorem isQuasicoherent_ringedSpaceSymmetricAlgebraSheaf :
-    (_root_.SheafOfModules.ringedSpaceAlgebras X F).symmetricAlgebraSheaf.IsQuasicoherent :=
+    (ringedSpaceAlgebras X F).symmetricAlgebraSheaf.IsQuasicoherent :=
   isQuasicoherent_symmetricAlgebraSheaf_of_isQuasicoherent F
-    (_root_.SheafOfModules.ringedSpaceAlgebras X F)
+    (ringedSpaceAlgebras X F)
 
 /-- **The exterior algebra of a quasi-coherent sheaf of modules on a ringed space is
 quasi-coherent**, for the canonical package of algebras. -/
 theorem isQuasicoherent_ringedSpaceExteriorAlgebraSheaf :
-    (_root_.SheafOfModules.ringedSpaceAlgebras X F).exteriorAlgebraSheaf.IsQuasicoherent :=
+    (ringedSpaceAlgebras X F).exteriorAlgebraSheaf.IsQuasicoherent :=
   isQuasicoherent_exteriorAlgebraSheaf_of_isQuasicoherent F
-    (_root_.SheafOfModules.ringedSpaceAlgebras X F)
+    (ringedSpaceAlgebras X F)
 
 end Stacks.SheafOfModules
 

@@ -55,13 +55,15 @@ restrictions identify it with the one the universal property would produce.
 * [Stacks Project, Tag 0E25](https://stacks.math.columbia.edu/tag/0E25)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {s : PushoutAlongClosedImmersionAndIntegralSituation.{u}}
 
@@ -104,7 +106,7 @@ theorem isIso_triplePushoutMap {d e : CartesianDiagram s} (m : CartesianTripleHo
 
 /-- Two pullbacks of one cospan with a compatible comparison morphism between them are
 isomorphic through it. -/
-private theorem isIso_of_isPullback_of_isPullback {P P' X Y Z : Scheme.{u}}
+private theorem isIso_of_isPullback_of_isPullback {P P' X Y Z : AlgebraicGeometry.Scheme.{u}}
     {fst : P ⟶ X} {snd : P ⟶ Y} {fst' : P' ⟶ X} {snd' : P' ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (h : IsPullback fst snd f g) (h' : IsPullback fst' snd' f g) (m : P ⟶ P')
     (hm₁ : m ≫ fst' = fst) (hm₂ : m ≫ snd' = snd) : IsIso m := by
@@ -126,8 +128,8 @@ The hypotheses `hinl` and `hinr` pin `π` down: a morphism out of a pushout is d
 two restrictions. -/
 theorem isPullback_pushoutMap_of_isPullback
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-    {T : Scheme.{u}} (a : T ⟶ s.S)
-    [Flat a] [IsSeparated a] [LocallyOfFiniteType a] [LocallyQuasiFinite a]
+    {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ s.S)
+    [AlgebraicGeometry.Flat a] [AlgebraicGeometry.IsSeparated a] [AlgebraicGeometry.LocallyOfFiniteType a] [AlgebraicGeometry.LocallyQuasiFinite a]
     (d : CartesianDiagram s) (pXd : d.X' ⟶ T) (pYd : d.Y' ⟶ T)
     (hX : IsPullback d.f pXd s.pX a) (hY : IsPullback d.g pYd s.pY a)
     (π : pushoutScheme (inducedSituation s d) ⟶ T)
@@ -254,3 +256,4 @@ theorem isPullback_pushoutMap_of_isPullback
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,23 +35,25 @@ site object `Spec κ` of the field-valued point and `R = κ ⊗_k L`. The square
 there is only one because `R` is a field.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (k L : Type u) [Field k] [Field L] [Algebra k L] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (.of k))) (hL : B.Contains (Spec (.of L)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hL : B.Contains (AlgebraicGeometry.Spec (.of L)))
 
 /-- The projection `X_L ⟶ X` has every base-change stable property of `Spec L ⟶ Spec k`. -/
-theorem presheaf_extensionBaseChangeProj {P : MorphismProperty Scheme.{u}}
-    (hP : P.IsStableUnderBaseChange) (hPL : P (Spec.map (CommRingCat.ofHom (algebraMap k L))))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u) :
-    (P.inverseImage (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf
+theorem presheaf_extensionBaseChangeProj {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : P.IsStableUnderBaseChange) (hPL : P (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u) :
+    (P.inverseImage (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf
       (extensionBaseChangeProj k L B hk hL X) := by
   have hι : Over.mkIdTerminal.from (specExtension k L B hk hL) =
       specExtensionToBase k L B hk hL := Over.mkIdTerminal.hom_ext _ _
@@ -60,9 +62,9 @@ theorem presheaf_extensionBaseChangeProj {P : MorphismProperty Scheme.{u}}
 /-- **The projection `X_L ⟶ X` is surjective after every represented base change:** the
 spectrum of a field is a point, so `Spec L ⟶ Spec k` is surjective. -/
 theorem presheaf_surjective_extensionBaseChangeProj
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf
       (extensionBaseChangeProj k L B hk hL X) :=
   presheaf_extensionBaseChangeProj k L B hk hL inferInstance
     ((AlgebraicGeometry.surjective_iff _).2 (Function.surjective_to_subsingleton _)) X
@@ -70,20 +72,20 @@ theorem presheaf_surjective_extensionBaseChangeProj
 /-- **The projection `X_L ⟶ X` is finite locally free when `L/k` is finite:** `Spec L ⟶ Spec k`
 is finite, flat and of finite presentation, and each of these is stable under base change. -/
 theorem presheaf_isFiniteLocallyFree_extensionBaseChangeProj [FiniteDimensional k L]
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u) :
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u) :
     (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf
       (extensionBaseChangeProj k L B hk hL X) := by
   have hfin := presheaf_extensionBaseChangeProj k L B hk hL
     (P := @_root_.AlgebraicGeometry.IsFinite.{u}) inferInstance
     ((_root_.AlgebraicGeometry.IsFinite.SpecMap_iff (CommRingCat.ofHom (algebraMap k L))).mpr
       (RingHom.finite_algebraMap.mpr inferInstance)) X
-  have hflat := presheaf_extensionBaseChangeProj k L B hk hL (P := @Flat.{u}) inferInstance
-    (inferInstanceAs (Flat (Spec.map (CommRingCat.ofHom (algebraMap k L))))) X
+  have hflat := presheaf_extensionBaseChangeProj k L B hk hL (P := @AlgebraicGeometry.Flat.{u}) inferInstance
+    (inferInstanceAs (AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))))) X
   have hlfp := presheaf_extensionBaseChangeProj k L B hk hL
-    (P := @LocallyOfFinitePresentation.{u}) inferInstance
-    ((LocallyOfFinitePresentation.SpecMap_iff (CommRingCat.ofHom (algebraMap k L))).mpr
+    (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) inferInstance
+    ((AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff (CommRingCat.ofHom (algebraMap k L))).mpr
       (RingHom.finitePresentation_algebraMap.mpr
         (Algebra.FinitePresentation.of_finiteType.mp inferInstance))) X
   exact ⟨hfin.1, fun U V g p q hpb =>
@@ -95,34 +97,34 @@ theorem presheaf_isFiniteLocallyFree_extensionBaseChangeProj [FiniteDimensional 
 `Spec` of a `k`-algebra structure on `κ`. If `κ ⊗_k L` is a field, the fibre of
 `X_L ⟶ X` over the point of `p` has at most one element. -/
 theorem subsingleton_setFibre_extensionBaseChangeProj
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (p : FieldValuedPoint B (Spec (.of k)) hk X) [Algebra k p.carrier]
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk X) [Algebra k p.carrier]
     [FiniteDimensional k p.carrier] [FiniteDimensional k L]
-    (hp : Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)) = p.toBase)
+    (hp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)) = p.toBase)
     (hfield : IsField (p.carrier ⊗[k] L)) :
-    (setFibre B (Spec (.of k)) hk (extensionBaseChangeProj k L B hk hL X) p).Subsingleton := by
+    (setFibre B (AlgebraicGeometry.Spec (.of k)) hk (extensionBaseChangeProj k L B hk hL X) p).Subsingleton := by
   classical
   let R := p.carrier ⊗[k] L
   let : Field R := hfield.toField
-  have hR : B.Contains (Spec (.of R)) :=
+  have hR : B.Contains (AlgebraicGeometry.Spec (.of R)) :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit k R hk
-  let Z : BigFppfOver B (Spec (.of k)) hk := Over.mk (𝟙 (B.obj hk))
-  let Q : BigFppfOver B (Spec (.of k)) hk :=
-    Over.mk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k R))) :
+  let Z : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk := Over.mk (𝟙 (B.obj hk))
+  let Q : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
+    Over.mk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) :
       B.obj hR ⟶ B.obj hk)
   let E := specExtension k L B hk hL
   let a : Q ⟶ p.siteObject := Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (algebraMap p.carrier R)))) (by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier R)))) (by
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom (algebraMap p.carrier R)) ≫ p.toBase = _
-    rw [← hp, ← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier R)) ≫ p.toBase = _
+    rw [← hp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1)
   let b : Q ⟶ E := Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight.toRingHom : L →+* R))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight.toRingHom : L →+* R))))
     (by
       apply ObjectProperty.hom_ext
-      change Spec.map _ ≫ Spec.map _ = Spec.map _
-      rw [← Spec.map_comp]
+      change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+      rw [← AlgebraicGeometry.Spec.map_comp]
       congr 1
       ext x
       simp)
@@ -131,16 +133,16 @@ theorem subsingleton_setFibre_extensionBaseChangeProj
   have hab : IsPullback a b a₀ b₀ := by
     apply IsPullback.of_map_of_faithful (Over.forget (B.obj hk))
     apply IsPullback.of_map_of_faithful B.inclusion
-    change IsPullback (Spec.map (CommRingCat.ofHom (algebraMap p.carrier R)))
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight.toRingHom : L →+* R)))
-      p.toBase (Spec.map (CommRingCat.ofHom (algebraMap k L)))
+    change IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier R)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight.toRingHom : L →+* R)))
+      p.toBase (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))
     rw [← hp]
-    exact ((CommRingCat.isPushout_tensorProduct k p.carrier L).op.map Scheme.Spec).flip
+    exact ((CommRingCat.isPushout_tensorProduct k p.carrier L).op.map AlgebraicGeometry.Scheme.Spec).flip
   let s : yoneda.obj p.siteObject ⟶ X := yonedaEquiv.symm p.value
   let π := extensionBaseChangeProj k L B hk hL X
   have hright := isPullback_extensionBaseChangeProj k L B hk hL X
-  have hbot : s ≫ (isTerminal_yoneda_obj_base B (Spec (.of k)) hk).from X = yoneda.map a₀ :=
-    (isTerminal_yoneda_obj_base B (Spec (.of k)) hk).hom_ext _ _
+  have hbot : s ≫ (isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hk).from X = yoneda.map a₀ :=
+    (isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hk).hom_ext _ _
   let q : yoneda.obj Q ⟶ extensionBaseChange k L B hk hL X :=
     hright.lift (yoneda.map b) (yoneda.map a ≫ s) (by
       rw [Category.assoc, hbot, ← Functor.map_comp, ← Functor.map_comp, hab.w])
@@ -148,14 +150,14 @@ theorem subsingleton_setFibre_extensionBaseChangeProj
     refine IsPullback.of_right ?_ (hright.lift_snd _ _ _) hright
     rw [hright.lift_fst, hbot]
     exact (hab.map yoneda).flip
-  have : Subsingleton (points B (Spec (.of k)) hk (yoneda.obj Q)) :=
-    (pointsEquivScheme B (Spec (.of k)) hk Q).subsingleton_congr.mpr
+  have : Subsingleton (points B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj Q)) :=
+    (pointsEquivScheme B (AlgebraicGeometry.Spec (.of k)) hk Q).subsingleton_congr.mpr
       (inferInstanceAs (Subsingleton (PrimeSpectrum R)))
-  have hpt : ∀ x ∈ setFibre B (Spec (.of k)) hk π p, ∃ w : points B (Spec (.of k)) hk
-      (yoneda.obj Q), pointsMap B (Spec (.of k)) hk _ q w = x := fun x hx =>
-    (exists_points_of_isPullback B (Spec (.of k)) hk hleft x
-      ((FieldValuedPoint.tautological B (Spec (.of k)) hk p).class B (Spec (.of k)) hk _)
-      (hx.trans (FieldValuedPoint.pointsMap_class_tautological B (Spec (.of k)) hk p).symm)).imp
+  have hpt : ∀ x ∈ setFibre B (AlgebraicGeometry.Spec (.of k)) hk π p, ∃ w : points B (AlgebraicGeometry.Spec (.of k)) hk
+      (yoneda.obj Q), pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ q w = x := fun x hx =>
+    (exists_points_of_isPullback B (AlgebraicGeometry.Spec (.of k)) hk hleft x
+      ((FieldValuedPoint.tautological B (AlgebraicGeometry.Spec (.of k)) hk p).class B (AlgebraicGeometry.Spec (.of k)) hk _)
+      (hx.trans (FieldValuedPoint.pointsMap_class_tautological B (AlgebraicGeometry.Spec (.of k)) hk p).symm)).imp
       fun _ h => h.1
   intro x hx y hy
   obtain ⟨w, rfl⟩ := hpt x hx
@@ -165,3 +167,4 @@ theorem subsingleton_setFibre_extensionBaseChangeProj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

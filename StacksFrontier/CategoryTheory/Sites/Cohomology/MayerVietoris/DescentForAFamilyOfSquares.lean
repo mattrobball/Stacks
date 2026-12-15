@@ -1214,8 +1214,8 @@ theorem isZero_of_forall_isCSquareIso_of_modulePullback_isZero
         (Stacks.SheafOfModules.Tensor.ringSheaf S.O)).obj M) :=
       ((DerivedCategory.homologyFunctor (SheafOfModules.{v}
           (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) n).map_isZero
-        hzero).of_iso (((modulePullback.{u, v, w, r} h
-            (Stacks.SheafOfModules.Tensor.ringSheaf S.O)).mapDerivedCategoryHomologyIso
+        hzero).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePullback.{u, v, w, r} h
+            (Stacks.SheafOfModules.Tensor.ringSheaf S.O)))
             n).app K').symm
     exact isZero_of_isSheaf_of_modulePullback_isZero h M hsheaf hpull
   obtain ⟨bound, hbound⟩ := hplus
@@ -1344,8 +1344,8 @@ theorem essImage_iff_forall_isCSquareIso {A : Type*} (sq : A → Square S.C)
     (DerivedCategory.isGE_iff _ _).2 (fun i hi ↦
       ((modulePullback.{u, v, w, r} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O)).map_isZero
         ((DerivedCategory.isGE_iff K' _).1 hbound i hi)).of_iso
-        (((modulePullback.{u, v, w, r} h
-            (Stacks.SheafOfModules.Tensor.ringSheaf S.O)).mapDerivedCategoryHomologyIso i).app K'))
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePullback.{u, v, w, r} h
+            (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) i)).app K'))
   have hright : (Rε.obj ((modulePullback.{u, v, w, r} h
       (Stacks.SheafOfModules.Tensor.ringSheaf S.O)).mapDerivedCategory.obj
       K')).IsGE bound :=

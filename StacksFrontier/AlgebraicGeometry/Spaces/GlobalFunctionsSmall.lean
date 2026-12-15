@@ -46,15 +46,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Restriction of global functions to a surjective étale chart is injective.** A global
 function on an algebraic space is determined by its values on the chart carrying a surjective
@@ -84,10 +86,10 @@ theorem globalFunctionsChartRestriction_injective (X : AlgebraicSpaces B S hS)
   have hw : globalFunctionsChartRestriction B S hS X WC a =
       globalFunctionsChartRestriction B S hS X WC b := by
     rw [← congrFun hi a, ← congrFun hi b]
-    exact congrArg (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map i))) hab
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map j) :=
+    exact congrArg (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map i))) hab
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map j) :=
     D.surjective.property V.unop.obj.hom (yoneda.map i) j hp
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map j) := hjEtale
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j) := hjEtale
   exact Scheme.Hom.appTop_injective_of_flat_of_surjective
     ((BigFppfOver.toScheme B S hS).map j) ((congrFun hj a).trans (hw.trans (congrFun hj b).symm))
 
@@ -102,3 +104,4 @@ instance small_globalFunctions (X : AlgebraicSpaces B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

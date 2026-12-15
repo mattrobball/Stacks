@@ -78,11 +78,12 @@ out of `B` are the residue maps, and their kernels distinguish the factors.
 * [Stacks Project, Tag 0AH1](https://stacks.math.columbia.edu/tag/0AH1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -104,7 +105,7 @@ theorem isNoetherianRing_of_indEtale
   have hfg : (IsLocalRing.maximalIdeal S).FG :=
     hm ▸ (IsLocalRing.maximalIdeal R).fg_of_isNoetherianRing.map _
   have : Module.Flat R (AdicCompletion (IsLocalRing.maximalIdeal R) S) :=
-    _root_.adicCompletion_flat_of_flat _ _
+    adicCompletion_flat_of_flat _ _
   have : Module.Flat R (AdicCompletion (IsLocalRing.maximalIdeal S) S) := by
     rw [← hm]
     exact Module.Flat.of_linearEquiv (adicCompletionLinearEquivMap _ _).symm
@@ -239,7 +240,7 @@ theorem nonempty_tensor_residue_algEquiv
   let C := p.Fiber S
   let : Algebra S C := Algebra.TensorProduct.rightAlgebra
   obtain ⟨hred, hdim⟩ := fiber_reduced_and_krullDimLE_zero hi p
-  have : IsNoetherianRing C := p.isNoetherianRing_fiber S
+  have : IsNoetherianRing C := (Stacks.Ideal.isNoetherianRing_fiber p S)
   have : IsArtinianRing C := IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
   let e : p.primesOver S ≃ MaximalSpectrum C :=
     (PrimeSpectrum.primesOverOrderIsoFiber R S p).toEquiv.trans
@@ -257,6 +258,7 @@ theorem nonempty_tensor_residue_algEquiv
 end StacksDraft
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 variable {A : Type u} {B : Type w} [CommRing A] [CommRing B] [IsLocalRing A]
   [IsLocalRing B] [Algebra A B] (L : Type v) [Field L]
@@ -350,3 +352,4 @@ theorem nonempty_algEquiv_tensor_pi_residueField_minimalPrimes_of_isHenselizatio
 end IsLocalRing
 
 end
+end Stacks

@@ -14,15 +14,17 @@ the scheme-theoretic image of `X' → S` and `W'' = W ×_{S_{/Z}} Y_{/Z}`, the f
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 attribute [local instance 10000] presheafHasPullback
 
 variable (c : ContractionSituation B S hS)
@@ -227,7 +229,7 @@ theorem projections_W''
     FormalSpace.isClosedImmersion_of_isPullback B S hS hsq hw
   have hg := c.isFormalModification_g
   have hh := c.isFormalModification_completion_toImageY Z hproper hZ hT' u hu
-  let ℓ : Space.completionSheaf B S hS c.X' c.T' ⟶ pullback w (c.imageYCompletion Z) :=
+  let ℓ : Space.completionSheaf B S hS c.X' c.T' ⟶ Limits.pullback w (c.imageYCompletion Z) :=
     pullback.lift c.g (c.completionToImageY Z hT') (hom_ext_completionSheaf_terminal Z _ _)
   have hℓW : ℓ ≫ ιW = c.g := pullback.lift_fst _ _ _
   have hℓY : ℓ ≫ ιY = c.completionToImageY Z hT' := pullback.lift_snd _ _ _
@@ -235,10 +237,10 @@ theorem projections_W''
   have hWN := hg.isLocallyNoetherian_target
   have hYN := hh.isLocallyNoetherian_target
   have hιWft := FormalSpace.IsLocallyOfFiniteType.of_isClosedImmersion B S hS ιW hιW
-  have hW''f : FormalSpace.IsFormalAlgebraicSpace B S hS (pullback w (c.imageYCompletion Z)) :=
+  have hW''f : FormalSpace.IsFormalAlgebraicSpace B S hS (Limits.pullback w (c.imageYCompletion Z)) :=
     FormalSpace.isFormalAlgebraicSpace_of_isRepresentableByAlgebraicSpacesULift B S hS ιW
       hWN.1 hιW.1
-  have hW''N : FormalSpace.IsLocallyNoetherian B S hS (pullback w (c.imageYCompletion Z)) :=
+  have hW''N : FormalSpace.IsLocallyNoetherian B S hS (Limits.pullback w (c.imageYCompletion Z)) :=
     FormalSpace.isLocallyNoetherian_source_of_isLocallyOfFiniteType' B S hS ιW hW''f hWN hιWft
   have hℓft : FormalSpace.IsLocallyOfFiniteType B S hS ℓ :=
     FormalSpace.IsLocallyOfFiniteType.of_comp B S hS ℓ ιW hW''f
@@ -256,3 +258,4 @@ theorem projections_W''
     (by rw [hℓY]; exact hh.isRigEtale) (by rw [hℓY]; exact hh.isRigSurjective)⟩
 
 end AlgebraicGeometry.Artin.ContractionSituation
+end Stacks

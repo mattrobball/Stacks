@@ -74,11 +74,11 @@ private alias genericPoint_notMem_of_isNowhereDense :=
 `dim_δ(X) ≤ k + 1`. -/
 theorem relativeDimension_le_of_mem_denominatorBadLocus (C : ChowSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (L : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L)
+    (L : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) {k : ℤ}
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    {x : X} (hx : x ∈ denominatorBadLocus X L s) :
+    {x : X} (hx : x ∈ AlgebraicGeometry.denominatorBadLocus X L s) :
     relativeDimension C.dimensionFunction f x ≤ k := by
   have := LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨d, hd⟩ :=
@@ -89,8 +89,8 @@ theorem relativeDimension_le_of_mem_denominatorBadLocus (C : ChowSituation.{u})
   have hgen : IsGenericPoint hW.1.genericPoint W :=
     hW.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents W hW)
   have hne : hW.1.genericPoint ≠ x := fun h =>
-    genericPoint_notMem_of_isNowhereDense X hW hgen (denominatorBadLocus_isClosed X L s hL)
-      (denominatorBadLocus_isNowhereDense X L s hL hs) (h ▸ hx)
+    genericPoint_notMem_of_isNowhereDense X hW hgen (AlgebraicGeometry.denominatorBadLocus_isClosed X L s hL)
+      (AlgebraicGeometry.denominatorBadLocus_isNowhereDense X L s hL hs) (h ▸ hx)
   rw [schemeDeltaDimension_eq_iSup] at hdim
   have hWle : relativeDimension C.dimensionFunction f hW.1.genericPoint ≤ k + 1 := by
     have hle := WithBotTop.coe_le_coe.mp ((le_iSup
@@ -107,44 +107,44 @@ theorem relativeDimension_le_of_mem_denominatorBadLocus (C : ChowSituation.{u})
 /-- The quotient of a coherent `𝒪_X`-module `F` by its product with the ideal of denominators of
 a meromorphic section `s` of an invertible `𝒪_X`-module `L`. -/
 noncomputable def denominatorQuotient (X : Scheme.{u})
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L) :
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) :
     _root_.SheafOfModules.{u} X.ringCatSheaf :=
-  cokernel (denominatorIdealTimesModuleι X L F s)
+  cokernel (AlgebraicGeometry.denominatorIdealTimesModuleι X L F s)
 
 /-- The quotient of `F ⊗ L` by the image of the product of `F` with the ideal of denominators of
 a regular meromorphic section `s` of `L` under multiplication by `s`. -/
 noncomputable def denominatorSectionQuotient (X : Scheme.{u})
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L)
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) [F.IsCoherent]
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [(Root.SheafOfModules.IsCoherent F)]
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ) :
     _root_.SheafOfModules.{u} X.ringCatSheaf :=
-  cokernel (denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val
+  cokernel (AlgebraicGeometry.denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val
 
 /-! ### The two short exact sequences -/
 
 /-- The short complex `0 ⟶ I F ⟶ F ⟶ F / I F ⟶ 0` built from the first canonical map of
 [Stacks, Tag 02P2] and its cokernel. -/
 noncomputable def denominatorQuotientShortComplex (X : Scheme.{u})
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L) :
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) :
     ShortComplex (_root_.SheafOfModules.{u} X.ringCatSheaf) :=
-  ShortComplex.mk (denominatorIdealTimesModuleι X L F s)
-    (cokernel.π (denominatorIdealTimesModuleι X L F s)) (cokernel.condition _)
+  ShortComplex.mk (AlgebraicGeometry.denominatorIdealTimesModuleι X L F s)
+    (cokernel.π (AlgebraicGeometry.denominatorIdealTimesModuleι X L F s)) (cokernel.condition _)
 
 /-- The short complex `0 ⟶ I F ⟶ F ⊗ L ⟶ (F ⊗ L) / s(I F) ⟶ 0` built from the second canonical
 map of [Stacks, Tag 02P2] and its cokernel. -/
 noncomputable def denominatorSectionQuotientShortComplex (X : Scheme.{u})
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L)
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) [F.IsCoherent]
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [(Root.SheafOfModules.IsCoherent F)]
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ) :
     ShortComplex (_root_.SheafOfModules.{u} X.ringCatSheaf) :=
-  ShortComplex.mk (denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val
-    (cokernel.π (denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val)
+  ShortComplex.mk (AlgebraicGeometry.denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val
+    (cokernel.π (AlgebraicGeometry.denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val)
     (cokernel.condition _)
 
 /-- For `X` locally of finite type over the base of a Chow situation with `dim_δ(X) ≤ k + 1` and no
@@ -153,123 +153,123 @@ meromorphic section of the invertible module `L`, the first canonical map of the
 denominators sits in a short exact sequence `0 ⟶ I F ⟶ F ⟶ Q₁ ⟶ 0`. -/
 theorem denominatorQuotientShortComplex_shortExact (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (_hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (_hX : HasNoEmbeddedPoints X)
-    (_hF : HasNoEmbeddedAssociatedPoints F)
+    (_hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (_hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (_hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (_hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (_hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (_hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     (denominatorQuotientShortComplex X L F s).ShortExact :=
-  have := denominatorIdealTimesModuleι_mono X L F s
-  ShortComplex.shortExact_mk_cokernel_π _
+  have := AlgebraicGeometry.denominatorIdealTimesModuleι_mono X L F s
+  CategoryTheory.ShortComplex.shortExact_mk_cokernel_π _
 
 /-- In the situation of `Stacks.Chow.denominatorQuotientShortComplex_shortExact`, multiplication by
 `s` on the product of `F` with the ideal of denominators sits in a short exact sequence
 `0 ⟶ I F ⟶ F ⊗ L ⟶ Q₂ ⟶ 0`. -/
 theorem denominatorSectionQuotientShortComplex_shortExact (C : ChowSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (_hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (_hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (_hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     (@denominatorSectionQuotientShortComplex X L F s
       (LocallyOfFiniteType.isLocallyNoetherian f) hL hs inferInstance hF hSupp).ShortExact :=
   have := LocallyOfFiniteType.isLocallyNoetherian f
-  have := denominatorIdealTimesModuleMul_mono X L F s hL hs hF hSupp
-  ShortComplex.shortExact_mk_cokernel_π _
+  have := AlgebraicGeometry.denominatorIdealTimesModuleMul_mono X L F s hL hs hF hSupp
+  CategoryTheory.ShortComplex.shortExact_mk_cokernel_π _
 
 /-! ### Coherence of the two quotients -/
 
 /-- The product of the ideal of denominators with a coherent module is coherent. -/
 public theorem isCoherent_denominatorIdealTimesModule {X : Scheme.{u}}
     [IsLocallyNoetherian X] (L F : _root_.SheafOfModules.{u} X.ringCatSheaf)
-    (s : MeromorphicSection X.sheaf L)
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    [hFc : F.IsCoherent] : (denominatorIdealTimesModule X L F s).IsCoherent := by
-  have hFq : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  have hIq : (denominatorIdeal X L s).IsQuasicoherent :=
-    denominatorIdeal_isQuasicoherent X L s hL
-  have htq : (tensorModulesDecl X (denominatorIdeal X L s) F).IsQuasicoherent :=
+    [hFc : (Root.SheafOfModules.IsCoherent F)] : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.denominatorIdealTimesModule X L F s)) := by
+  have hFq : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  have hIq : (AlgebraicGeometry.denominatorIdeal X L s).IsQuasicoherent :=
+    AlgebraicGeometry.denominatorIdeal_isQuasicoherent X L s hL
+  have htq : (tensorModulesDecl X (AlgebraicGeometry.denominatorIdeal X L s) F).IsQuasicoherent :=
     @AlgebraicGeometry.tensorSheaf_isQuasicoherent X.toRingedSpace _ _ hIq hFq
-  have hPq : (denominatorIdealTimesModule X L F s).IsQuasicoherent := by
-    have hcoker : (cokernel (denominatorIdealAction X L F s)).IsQuasicoherent :=
+  have hPq : (AlgebraicGeometry.denominatorIdealTimesModule X L F s).IsQuasicoherent := by
+    have hcoker : (cokernel (AlgebraicGeometry.denominatorIdealAction X L F s)).IsQuasicoherent :=
       Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel
-        (M := tensorModulesDecl X (denominatorIdeal X L s) F) (N := F)
-        (denominatorIdealAction X L F s)
-    change (kernel (cokernel.π (denominatorIdealAction X L F s))).IsQuasicoherent
+        (M := tensorModulesDecl X (AlgebraicGeometry.denominatorIdeal X L s) F) (N := F)
+        (AlgebraicGeometry.denominatorIdealAction X L F s)
+    change (kernel (cokernel.π (AlgebraicGeometry.denominatorIdealAction X L F s))).IsQuasicoherent
     exact @Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel X F _
-      (cokernel.π (denominatorIdealAction X L F s)) inferInstance hcoker
+      (cokernel.π (AlgebraicGeometry.denominatorIdealAction X L F s)) inferInstance hcoker
   exact @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono X _ F
-    (denominatorIdealTimesModule X L F s) hFc hPq (denominatorIdealTimesModuleι X L F s)
-    (denominatorIdealTimesModuleι_mono X L F s)
+    (AlgebraicGeometry.denominatorIdealTimesModule X L F s) hFc hPq (AlgebraicGeometry.denominatorIdealTimesModuleι X L F s)
+    (AlgebraicGeometry.denominatorIdealTimesModuleι_mono X L F s)
 
 /-- The quotient of `F` by its product with the ideal of denominators of `s` is coherent. -/
 theorem isCoherent_denominatorQuotient (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L)
-    [hFc : F.IsCoherent] {k : ℤ}
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    [hFc : (Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (_hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (_hX : HasNoEmbeddedPoints X)
-    (_hF : HasNoEmbeddedAssociatedPoints F)
+    (_hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (_hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (_hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (_hs : IsRegularMeromorphicSection X.sheaf L s) :
-    (denominatorQuotient X L F s).IsCoherent :=
+    (_hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
+    (Root.SheafOfModules.IsCoherent (denominatorQuotient X L F s)) :=
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have := isCoherent_denominatorIdealTimesModule L F s hL
   have hQq : (denominatorQuotient X L F s).IsQuasicoherent :=
-    have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-    have : (denominatorIdealTimesModule X L F s).IsQuasicoherent :=
-      _root_.isQuasicoherent_of_isCoherent _
+    have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+    have : (AlgebraicGeometry.denominatorIdealTimesModule X L F s).IsQuasicoherent :=
+      isQuasicoherent_of_isCoherent _
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel
-      (M := denominatorIdealTimesModule X L F s) (N := F)
-      (denominatorIdealTimesModuleι X L F s)
+      (M := AlgebraicGeometry.denominatorIdealTimesModule X L F s) (N := F)
+      (AlgebraicGeometry.denominatorIdealTimesModuleι X L F s)
   @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi X _ F
     (denominatorQuotient X L F s) hFc hQq
-    (cokernel.π (denominatorIdealTimesModuleι X L F s)) coequalizer.π_epi
+    (cokernel.π (AlgebraicGeometry.denominatorIdealTimesModuleι X L F s)) coequalizer.π_epi
 
 /-- The quotient of `F ⊗ L` by the image of the product of `F` with the ideal of denominators of
 `s` is coherent. -/
 theorem isCoherent_denominatorSectionQuotient (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (_hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (_hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (_hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
-    (@denominatorSectionQuotient X L F s (LocallyOfFiniteType.isLocallyNoetherian f) hL hs
-      inferInstance hF hSupp).IsCoherent := by
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
+    (Root.SheafOfModules.IsCoherent (@denominatorSectionQuotient X L F s (LocallyOfFiniteType.isLocallyNoetherian f) hL hs
+      inferInstance hF hSupp)) := by
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have := isCoherent_denominatorIdealTimesModule L F s hL
-  have hFq : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+  have hFq : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr hL
-  have hLc : L.IsCoherent :=
+  have hLc : (Root.SheafOfModules.IsCoherent L) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X L
-  have hLq : L.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent L
+  have hLq : L.IsQuasicoherent := isQuasicoherent_of_isCoherent L
   have hFLq : (tensorModulesDecl X F L).IsQuasicoherent :=
     @AlgebraicGeometry.tensorSheaf_isQuasicoherent X.toRingedSpace _ _ hFq hLq
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
-  have hFLc : (tensorModulesDecl X F L).IsCoherent :=
+  have hFLc : (Root.SheafOfModules.IsCoherent (tensorModulesDecl X F L)) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X F L
-  have hPq : (denominatorIdealTimesModule X L F s).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isCoherent _
+  have hPq : (AlgebraicGeometry.denominatorIdealTimesModule X L F s).IsQuasicoherent :=
+    isQuasicoherent_of_isCoherent _
   have hQq : (denominatorSectionQuotient X L F s hL hs hF hSupp).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel
-      (M := denominatorIdealTimesModule X L F s) (N := tensorModulesDecl X F L)
-      (denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val
+      (M := AlgebraicGeometry.denominatorIdealTimesModule X L F s) (N := tensorModulesDecl X F L)
+      (AlgebraicGeometry.denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val
   exact @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi X _
     (tensorModulesDecl X F L) (denominatorSectionQuotient X L F s hL hs hF hSupp) hFLc hQq
-    (cokernel.π (denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val)
+    (cokernel.π (AlgebraicGeometry.denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val)
     coequalizer.π_epi
 
 /-! ### The delta-dimension of the two quotients -/
@@ -278,21 +278,21 @@ theorem isCoherent_denominatorSectionQuotient (C : ChowSituation.{u}) {X : Schem
 is supported in delta-dimension at most `k`. -/
 theorem schemeDeltaDimension_denominatorQuotient_le (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     schemeDeltaDimension C ((@reducedSupport X (denominatorQuotient X L F s)
         (isCoherent_denominatorQuotient C f L F s hdim hX hF hSupp hL hs)).subschemeι ≫ f)
       ≤ (k : EInt) := by
   have := isCoherent_denominatorQuotient C f L F s hdim hX hF hSupp hL hs
   refine schemeDeltaDimension_reducedSupport_le C f _ fun x hx => ?_
   refine relativeDimension_le_of_mem_denominatorBadLocus C f L s hL hs hdim ?_
-  refine denominatorIdealTimesModuleι_cokernel_support X L F s ?_
+  refine AlgebraicGeometry.denominatorIdealTimesModuleι_cokernel_support X L F s ?_
   rw [SheafOfModules.supp_eq_moduleSheaf_supp]
   exact hx
 
@@ -300,14 +300,14 @@ theorem schemeDeltaDimension_denominatorQuotient_le (C : ChowSituation.{u}) {X :
 ideal of denominators of `s` is supported in delta-dimension at most `k`. -/
 theorem schemeDeltaDimension_denominatorSectionQuotient_le (C : ChowSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    (L F : _root_.SheafOfModules.{u} X.ringCatSheaf) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     schemeDeltaDimension C
         ((@reducedSupport X
             (@denominatorSectionQuotient X L F s (LocallyOfFiniteType.isLocallyNoetherian f) hL hs
@@ -319,7 +319,7 @@ theorem schemeDeltaDimension_denominatorSectionQuotient_le (C : ChowSituation.{u
   have := isCoherent_denominatorSectionQuotient C f L F s hdim hX hF hSupp hL hs
   refine schemeDeltaDimension_reducedSupport_le C f _ fun x hx => ?_
   refine relativeDimension_le_of_mem_denominatorBadLocus C f L s hL hs hdim ?_
-  refine denominatorIdealTimesModuleMul_cokernel_supp X L F s hL hs hF hSupp ?_
+  refine AlgebraicGeometry.denominatorIdealTimesModuleMul_cokernel_supp X L F s hL hs hF hSupp ?_
   rw [SheafOfModules.supp_eq_moduleSheaf_supp]
   exact hx
 

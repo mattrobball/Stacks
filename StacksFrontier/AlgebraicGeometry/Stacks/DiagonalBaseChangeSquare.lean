@@ -59,9 +59,10 @@ chapter, about the (2,1)-category of categories, and its tag is on the absolute 
 * [Stacks Project, Tag 050F](https://stacks.math.columbia.edu/tag/050F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -94,10 +95,11 @@ theorem isHomLift_diagonalBaseChangeFiller (u : TwoFibreProductOver p𝒳 p𝒱 
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
 
 /-- The right-hand leg `r × r : 𝒰 ×_{𝒴'} 𝒰 ⟶ 𝒳 ×_𝒴 𝒳` of the base-change square for the
@@ -112,10 +114,10 @@ noncomputable def diagonalMapDiag (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
         (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom.hom ⟶
       twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.mapDiag
+    { toFunctor := CategoryTheory.TwoFibreProductOver.mapDiag
         (p𝒳 := 𝒳.val.val.p) (p𝒱 := 𝒴'.val.val.p) (p𝒴 := 𝒴.val.val.p)
         (h := f.hom.hom.toFunctor) (s := g.hom.hom.toFunctor)
-        (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
       w := by rfl }
 
 /-- The base-change square for the diagonal, over the big fppf site. With
@@ -123,7 +125,7 @@ noncomputable def diagonalMapDiag (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
 change of `f` by `g`, this is the 2-commutative square whose apex is `𝒰`, whose first leg is the
 relative diagonal `Δ_{f'}`, whose second leg is `r`, and whose cospan is `(r × r, Δ_f)`. -/
 noncomputable def diagonalBaseChangeSquare (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
-    Bicategory.TwoCommSq (diagonalMapDiag B S hS f g)
+    CategoryTheory.Bicategory.TwoCommSq (diagonalMapDiag B S hS f g)
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom) where
   pt := (twoFibreProductAlgebraicStack B S hS f g).val
   fst := relativeDiagonal.{u, u, u + 1} B S hS
@@ -131,33 +133,33 @@ noncomputable def diagonalBaseChangeSquare (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ �
     (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom
   snd := (twoFibreProductSquareAlgebraicStacks B S hS f g).fst.hom
   iso := Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
-    (TwoFibreProductOver.diagonalBaseChangeFiller
+    (CategoryTheory.TwoFibreProductOver.diagonalBaseChangeFiller
       (p𝒳 := 𝒳.val.val.p) (p𝒱 := 𝒴'.val.val.p) (p𝒴 := 𝒴.val.val.p)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom))
-    (TwoFibreProductOver.isHomLift_diagonalBaseChangeFiller
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom))
+    (CategoryTheory.TwoFibreProductOver.isHomLift_diagonalBaseChangeFiller
       (p𝒳 := 𝒳.val.val.p) (p𝒱 := 𝒴'.val.val.p) (p𝒴 := 𝒴.val.val.p)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom)))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)))
 
 /-- The canonical pre-morphism of 2-commutative squares from
 `AlgebraicGeometry.Stack.diagonalBaseChangeSquare` to the canonical 2-fibre product square of its
 cospan. Its 1-morphism is the comparison functor of Stacks 04YR over the big fppf site, and both
 of its comparison 2-cells are identities. -/
 noncomputable def diagonalBaseChangePreHom (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
-    Bicategory.TwoCommSq.PreHom (diagonalBaseChangeSquare B S hS f g)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (diagonalBaseChangeSquare B S hS f g)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (diagonalMapDiag B S hS f g)
         (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)) where
   hom := Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.diagonalBaseChangeComparison
+    { toFunctor := CategoryTheory.TwoFibreProductOver.diagonalBaseChangeComparison
         (p𝒳 := 𝒳.val.val.p) (p𝒱 := 𝒴'.val.val.p) (p𝒴 := 𝒴.val.val.p)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-      w := TwoFibreProductOver.diagonalBaseChangeComparison_comp_structureFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+      w := CategoryTheory.TwoFibreProductOver.diagonalBaseChangeComparison_comp_structureFunctor
         (p𝒳 := 𝒳.val.val.p) (p𝒱 := 𝒴'.val.val.p) (p𝒴 := 𝒴.val.val.p)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p g.hom) }
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) }
   isoFst := Iso.refl _
   isoSnd := Iso.refl _
   compat := by
@@ -169,7 +171,7 @@ noncomputable def diagonalBaseChangePreHom (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ �
           f.hom).hom.toFunctor.map (𝟙 _) ≫ 𝟙 _ =
       (diagonalMapDiag B S hS f g).hom.toFunctor.map (𝟙 _) ≫ 𝟙 _ ≫
         (diagonalBaseChangeSquare B S hS f g).iso.hom.hom.toNatTrans.app x
-    exact CatFiberedInGroupoids.map_id_comp_id_eq
+    exact CategoryTheory.CatFiberedInGroupoids.map_id_comp_id_eq
       (diagonalMapDiag B S hS f g).hom.toFunctor
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom).hom.toFunctor
       ((diagonalBaseChangeSquare B S hS f g).iso.hom.hom.toNatTrans.app x)
@@ -177,17 +179,18 @@ noncomputable def diagonalBaseChangePreHom (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ �
 /-- Stacks 04YR over the big fppf site: the base-change square for the diagonal is
 2-cartesian. -/
 noncomputable def isTwoFibreProduct_diagonalBaseChangeSquare (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
-    Bicategory.IsTwoFibreProduct (diagonalBaseChangeSquare B S hS f g) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (diagonalBaseChangeSquare B S hS f g) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (diagonalMapDiag B S hS f g)
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom))
     (diagonalBaseChangePreHom B S hS f g)
-    (TwoFibreProductOver.isEquivalence_diagonalBaseChangeComparison
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_diagonalBaseChangeComparison
       (p𝒳 := 𝒳.val.val.p) (p𝒱 := 𝒴'.val.val.p) (p𝒴 := 𝒴.val.val.p)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

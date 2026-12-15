@@ -42,15 +42,17 @@ in the form in which the base-change statements present it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The comparison isomorphism between base changing `f` first along `φ` and then along `χ`,
 and base changing it once along a composite `μ` of `χ` and `φ`. -/
-public noncomputable def iteratedBaseChangeIso {X Y Z W : Scheme.{u}}
+public noncomputable def iteratedBaseChangeIso {X Y Z W : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (φ : Z ⟶ Y) (χ : W ⟶ Z) (μ : W ⟶ Y)
     (h : χ ≫ φ = μ) :
     pullback (pullback.snd f φ) χ ≅ pullback f μ :=
@@ -62,7 +64,7 @@ public noncomputable def iteratedBaseChangeIso {X Y Z W : Scheme.{u}}
 
 /-- The comparison isomorphism for iterated base change is compatible with the projections
 down to the original scheme. -/
-public lemma iteratedBaseChangeIso_fst {X Y Z W : Scheme.{u}}
+public lemma iteratedBaseChangeIso_fst {X Y Z W : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (φ : Z ⟶ Y) (χ : W ⟶ Z) (μ : W ⟶ Y)
     (h : χ ≫ φ = μ) :
     (iteratedBaseChangeIso f φ χ μ h).hom ≫ pullback.fst f μ =
@@ -77,7 +79,7 @@ public lemma iteratedBaseChangeIso_fst {X Y Z W : Scheme.{u}}
 
 /-- The comparison isomorphism for iterated base change is compatible with the projections
 down to the base. -/
-public lemma iteratedBaseChangeIso_snd {X Y Z W : Scheme.{u}}
+public lemma iteratedBaseChangeIso_snd {X Y Z W : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (φ : Z ⟶ Y) (χ : W ⟶ Z) (μ : W ⟶ Y)
     (h : χ ≫ φ = μ) :
     (iteratedBaseChangeIso f φ χ μ h).hom ≫ pullback.snd f μ =
@@ -91,7 +93,7 @@ public lemma iteratedBaseChangeIso_snd {X Y Z W : Scheme.{u}}
 /-- The comparison morphism from the base change of `f` along a tower `χU`, `φ` to the base change
 of `f` along a second leg `ψ` of the same composite `μ`, obtained by passing through the base
 change along `μ` and projecting. -/
-public noncomputable def iteratedBaseChangeComparison {S T U V W : Scheme.{u}}
+public noncomputable def iteratedBaseChangeComparison {S T U V W : AlgebraicGeometry.Scheme.{u}}
     (f : S ⟶ T) (φ : U ⟶ T) (ψ : V ⟶ T)
     (χU : W ⟶ U) (χV : W ⟶ V) (μ : W ⟶ T)
     (hU : χU ≫ φ = μ) (hV : χV ≫ ψ = μ) :
@@ -102,7 +104,7 @@ public noncomputable def iteratedBaseChangeComparison {S T U V W : Scheme.{u}}
 
 /-- The comparison morphism between two base changes along legs of one composite is compatible
 with the projections down to the original scheme. -/
-public lemma iteratedBaseChangeComparison_fst {S T U V W : Scheme.{u}}
+public lemma iteratedBaseChangeComparison_fst {S T U V W : AlgebraicGeometry.Scheme.{u}}
     (f : S ⟶ T) (φ : U ⟶ T) (ψ : V ⟶ T)
     (χU : W ⟶ U) (χV : W ⟶ V) (μ : W ⟶ T)
     (hU : χU ≫ φ = μ) (hV : χV ≫ ψ = μ) :
@@ -126,29 +128,30 @@ attribute [irreducible] iteratedBaseChangeIso
 extensions compose to the morphism induced by `k → L`. -/
 public lemma specMap_algebraMap_comp (k K L : Type u) [Field k] [Field K] [Field L]
     [Algebra k K] [Algebra K L] [Algebra k L] [IsScalarTower k K L] :
-    Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k K)) =
-      Spec.map (CommRingCat.ofHom (algebraMap k L)) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  exact congrArg (Spec.map ∘ CommRingCat.ofHom) (IsScalarTower.algebraMap_eq k K L).symm
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+  exact congrArg (AlgebraicGeometry.Spec.map ∘ CommRingCat.ofHom) (IsScalarTower.algebraMap_eq k K L).symm
 
 /-- The morphism of spectra induced by a purely inseparable field extension is universally
 injective. -/
 public lemma universallyInjective_specMap_of_isPurelyInseparable
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsPurelyInseparable k K] :
-    UniversallyInjective (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
-  apply ((tfae_universallyInjective
-    (Spec.map (CommRingCat.ofHom (algebraMap k K)))).out 2 1).mp
+    AlgebraicGeometry.UniversallyInjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+  apply ((AlgebraicGeometry.tfae_universallyInjective
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).out 2 1).mp
   intro L _ a b hab
-  obtain ⟨a, rfl⟩ := Spec.map_surjective a
-  obtain ⟨b, rfl⟩ := Spec.map_surjective b
-  apply congrArg Spec.map
+  obtain ⟨a, rfl⟩ := AlgebraicGeometry.Spec.map_surjective a
+  obtain ⟨b, rfl⟩ := AlgebraicGeometry.Spec.map_surjective b
+  apply congrArg AlgebraicGeometry.Spec.map
   apply CommRingCat.hom_ext
   apply IsPurelyInseparable.injective_comp_algebraMap k K L
   have hcat : CommRingCat.ofHom (algebraMap k K) ≫ a =
       CommRingCat.ofHom (algebraMap k K) ≫ b := by
-    apply Spec.map_injective
-    simpa only [← Spec.map_comp] using hab
+    apply AlgebraicGeometry.Spec.map_injective
+    simpa only [← AlgebraicGeometry.Spec.map_comp] using hab
   exact congrArg CommRingCat.Hom.hom hcat
 
 end AlgebraicGeometry
+end Stacks

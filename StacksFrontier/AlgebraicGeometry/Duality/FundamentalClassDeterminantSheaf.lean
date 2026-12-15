@@ -54,27 +54,27 @@ open scoped TensorProduct
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.Duality
 
 section Space
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E₁ E₀ F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E₁ E₀ F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
-variable (A₁ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A₁ : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E₁)
-  (A₀ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A₀ : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E₀)
-  (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (AF : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) F)
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r k : ℕ)
 
 /-- In degree zero the exterior power of an epimorphism is an isomorphism. -/
 theorem isIso_extHom_app_zero : IsIso ((extHom A₀ AF π).app 0) :=
-  _root_.SheafOfModules.GradedAlgebra.isIso_unitalHom_app_zero A₀.exteriorPieceZeroIsoUnit
+  SheafOfModules.GradedAlgebra.isIso_unitalHom_app_zero A₀.exteriorPieceZeroIsoUnit
     A₀.exteriorPieceZeroIsoUnit_one AF.exteriorPieceZeroIsoUnit AF.exteriorPieceZeroIsoUnit_one
     (extHom A₀ AF π)
 
@@ -134,7 +134,7 @@ theorem detSheafPairing_wedge [Epi π]
     change (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj
           (A₁.exteriorPower r₁)).map (inv ((extHom A₀ AF π).app 0)) ≫
         wedgeHom A₁ A₀ α r₁ 0).val.app V _ = _
-    refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ V _) ?_
+    refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ V _) ?_
     have mapUnit := Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
       Osharp _ _
       (@CategoryStruct.id (_root_.SheafOfModules.{u}
@@ -193,7 +193,7 @@ open _root_.Stacks.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 variable (Y : AlgebraicGeometry.RingedSpace.{u, u})
   {E₁ E₀ F : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf)}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf)}
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r : ℕ)
 
@@ -204,12 +204,12 @@ sheaf of modules on a ringed space. -/
 noncomputable def ringedSpaceDetSheafPairing [Epi π]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r₁] :
     ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Y).presheaf, (Y).IsSheaf⟩).obj
-      ((_root_.SheafOfModules.ringedSpaceAlgebras Y E₁).exteriorPower r₁)).obj
-      ((_root_.SheafOfModules.ringedSpaceAlgebras Y F).exteriorPower r) ⟶
-      (_root_.SheafOfModules.ringedSpaceAlgebras Y E₀).exteriorPower (r₁ + r) :=
-  detSheafPairing (_root_.SheafOfModules.ringedSpaceAlgebras Y E₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y E₀)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r
+      ((SheafOfModules.ringedSpaceAlgebras Y E₁).exteriorPower r₁)).obj
+      ((SheafOfModules.ringedSpaceAlgebras Y F).exteriorPower r) ⟶
+      (SheafOfModules.ringedSpaceAlgebras Y E₀).exteriorPower (r₁ + r) :=
+  detSheafPairing (SheafOfModules.ringedSpaceAlgebras Y E₁)
+    (SheafOfModules.ringedSpaceAlgebras Y E₀)
+    (SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r
 
 /-- **The local formula of [Stacks, Tag 0E9Y] for the canonical exterior powers on a ringed
 space.** On an open `V`, local sections `t₁, …, t_{r₁}` of `E₁` and `s₁, …, s_r` of `F`, and
@@ -221,15 +221,15 @@ theorem ringedSpaceDetSheafPairing_wedge [Epi π]
     (l : Fin r → E₀.val.obj V) (hl : ∀ i, π.val.app V (l i) = s i) :
     (ringedSpaceDetSheafPairing Y α π hαπ hS r₁ r).val.app V
         ((PresheafOfModules.tensorSheafUnit
-            ((_root_.SheafOfModules.ringedSpaceAlgebras Y E₁).exteriorPower r₁)
-            ((_root_.SheafOfModules.ringedSpaceAlgebras Y F).exteriorPower r)).app V
-          (wedgeSec (_root_.SheafOfModules.ringedSpaceAlgebras Y E₁) V r₁ t ⊗ₜ
-            wedgeSec (_root_.SheafOfModules.ringedSpaceAlgebras Y F) V r s)) =
-      wedgeSec (_root_.SheafOfModules.ringedSpaceAlgebras Y E₀) V (r₁ + r)
+            ((SheafOfModules.ringedSpaceAlgebras Y E₁).exteriorPower r₁)
+            ((SheafOfModules.ringedSpaceAlgebras Y F).exteriorPower r)).app V
+          (wedgeSec (SheafOfModules.ringedSpaceAlgebras Y E₁) V r₁ t ⊗ₜ
+            wedgeSec (SheafOfModules.ringedSpaceAlgebras Y F) V r s)) =
+      wedgeSec (SheafOfModules.ringedSpaceAlgebras Y E₀) V (r₁ + r)
         (Fin.append (fun i => α.val.app V (t i)) l) :=
-  detSheafPairing_wedge (_root_.SheafOfModules.ringedSpaceAlgebras Y E₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y E₀)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r V t s l hl
+  detSheafPairing_wedge (SheafOfModules.ringedSpaceAlgebras Y E₁)
+    (SheafOfModules.ringedSpaceAlgebras Y E₀)
+    (SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r V t s l hl
 
 end RingedSpace
 

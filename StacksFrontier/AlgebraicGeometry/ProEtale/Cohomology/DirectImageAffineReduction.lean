@@ -27,13 +27,15 @@ hypothesis.
 * [Stacks Project, Tag 09BL](https://stacks.math.columbia.edu/tag/09BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -42,7 +44,7 @@ invertible as soon as it is invertible after base change to every object of the 
 site of `S` whose underlying scheme is affine. -/
 theorem smallProetaleMorphism_counit_isIso_of_affineCounit
     (hcounit : ∀ Y : SmallProetale B S.obj S.property,
-      IsAffine ((SmallProetale.toScheme B S.obj S.property).obj Y) →
+      AlgebraicGeometry.IsAffine ((SmallProetale.toScheme B S.obj S.property).obj Y) →
         IsIso (smallProetaleMorphism B ((smallProetaleBaseChange B T S f).obj Y).obj.left
           Y.obj.left (pullback.fst Y.obj.hom f)).adj.counit) :
     IsIso (smallProetaleMorphism B T S f).adj.counit :=
@@ -54,7 +56,7 @@ direct-image counit is invertible after base change to every object of the small
 `S` whose underlying scheme is affine. -/
 theorem smallProetaleMorphism_pushforward_fullyFaithful_of_affineCounit
     (hcounit : ∀ Y : SmallProetale B S.obj S.property,
-      IsAffine ((SmallProetale.toScheme B S.obj S.property).obj Y) →
+      AlgebraicGeometry.IsAffine ((SmallProetale.toScheme B S.obj S.property).obj Y) →
         IsIso (smallProetaleMorphism B ((smallProetaleBaseChange B T S f).obj Y).obj.left
           Y.obj.left (pullback.fst Y.obj.hom f)).adj.counit) :
     Nonempty (smallProetaleMorphism B T S f).pushforward.FullyFaithful :=
@@ -64,3 +66,4 @@ theorem smallProetaleMorphism_pushforward_fullyFaithful_of_affineCounit
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -89,6 +89,7 @@ subsequent `rw` fail; keeping each statement in a single vocabulary avoids that.
 * [Stacks Project, Tag 0095](https://stacks.math.columbia.edu/tag/0095)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace Functor
@@ -232,3 +233,4 @@ theorem homEquiv_modulePullbackUnitToUnit (f : X ⟶ Y) :
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

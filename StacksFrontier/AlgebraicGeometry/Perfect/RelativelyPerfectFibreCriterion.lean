@@ -44,9 +44,10 @@ and the isomorphism of residue fields. Stacks 0GEH itself,
 * [Stacks Project, Lemma 36.35.13 (Tag 0GEH)](https://stacks.math.columbia.edu/tag/0GEH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -55,13 +56,14 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Local boundedness below on schemes -/
 
 section LocallyBoundedBelow
 
 /-- Local boundedness below depends only on the isomorphism class of the object. -/
-theorem RingedSpace.IsLocallyBoundedBelow.of_iso {X : RingedSpace.{u, u}}
+theorem RingedSpace.IsLocallyBoundedBelow.of_iso {X : AlgebraicGeometry.RingedSpace.{u, u}}
     {E E' : DerivedCategory (OXMod.{u, u} X)} (e : E ≅ E')
     (h : RingedSpace.IsLocallyBoundedBelow X E) : RingedSpace.IsLocallyBoundedBelow X E' := by
   intro x
@@ -71,18 +73,18 @@ theorem RingedSpace.IsLocallyBoundedBelow.of_iso {X : RingedSpace.{u, u}}
       ((DerivedCategory.homologyFunctor _ i).mapIso e)).symm⟩
 
 /-- Local boundedness below depends only on the isomorphism class of the object. -/
-theorem RingedSpace.isLocallyBoundedBelow_iso_iff {X : RingedSpace.{u, u}}
+theorem RingedSpace.isLocallyBoundedBelow_iso_iff {X : AlgebraicGeometry.RingedSpace.{u, u}}
     {E E' : DerivedCategory (OXMod.{u, u} X)} (e : E ≅ E') :
     RingedSpace.IsLocallyBoundedBelow X E ↔ RingedSpace.IsLocallyBoundedBelow X E' :=
   ⟨RingedSpace.IsLocallyBoundedBelow.of_iso e, RingedSpace.IsLocallyBoundedBelow.of_iso e.symm⟩
 
-variable {P Q : Scheme.{u}}
+variable {P Q : AlgebraicGeometry.Scheme.{u}}
 
 /-- Derived pullback along an open immersion of schemes preserves boundedness below. -/
-theorem isGE_derivedPullback_openImmersion (φ : P ⟶ Q) [IsOpenImmersion φ]
+theorem isGE_derivedPullback_openImmersion (φ : P ⟶ Q) [AlgebraicGeometry.IsOpenImmersion φ]
     (F : DerivedCategory (OXMod.{u, u} Q.toRingedSpace)) (N : ℤ) (h : F.IsGE N) :
     ((derivedPullback φ.toLRSHom.toShHom).obj F).IsGE N := by
-  have : SheafedSpace.IsOpenImmersion φ.toLRSHom.toShHom := (inferInstance : IsOpenImmersion φ)
+  have : AlgebraicGeometry.SheafedSpace.IsOpenImmersion φ.toLRSHom.toShHom := (inferInstance : AlgebraicGeometry.IsOpenImmersion φ)
   have := (modulePullback φ.toLRSHom.toShHom).preservesFiniteLimits_of_preservesHomology
   exact isGE_derivedPullback _ F N h
 
@@ -92,26 +94,26 @@ immersion `j : Y ⟶ Q` with `Lj^*F` bounded below. -/
 theorem isLocallyBoundedBelow_iff_forall_openImmersion
     (F : DerivedCategory (OXMod.{u, u} Q.toRingedSpace)) :
     RingedSpace.IsLocallyBoundedBelow Q.toRingedSpace F ↔
-      ∀ q : Q, ∃ (Y : Scheme.{u}) (j : Y ⟶ Q) (_ : IsOpenImmersion j), q ∈ Set.range j.base ∧
+      ∀ q : Q, ∃ (Y : AlgebraicGeometry.Scheme.{u}) (j : Y ⟶ Q) (_ : AlgebraicGeometry.IsOpenImmersion j), q ∈ Set.range j.base ∧
         ∃ N : ℤ, ((derivedPullback j.toLRSHom.toShHom).obj F).IsGE N := by
   rw [RingedSpace.isLocallyBoundedBelow_iff_forall_exists_isBoundedBelow]
   refine forall_congr' fun q => ⟨?_, ?_⟩
   · rintro ⟨W, hqW, N, hN⟩
     let W' : Q.Opens := W
-    refine ⟨W', W'.ι, inferInstance, by rw [Scheme.Opens.range_ι]; exact hqW, N, ?_⟩
+    refine ⟨W', W'.ι, inferInstance, by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hqW, N, ?_⟩
     exact (isGE_congr ((Scheme.Modules.derivedRestrictModulesIsoDerivedPullback Q W').app F) N).1
       ((DerivedCategory.isGE_iff _ N).2 hN)
   · rintro ⟨Y, j, _, hq, N, hN⟩
-    refine ⟨j.opensRange, by rw [← SetLike.mem_coe, Scheme.Hom.coe_opensRange]; exact hq, N, ?_⟩
+    refine ⟨j.opensRange, by rw [← SetLike.mem_coe, AlgebraicGeometry.Scheme.Hom.coe_opensRange]; exact hq, N, ?_⟩
     have h1 : ((derivedPullback j.opensRange.ι.toLRSHom.toShHom).obj F).IsGE N :=
       (isGE_congr ((Stacks.DerivedPullback.schemeFactorIso j.isoOpensRange.inv j _
-        (Scheme.Hom.isoOpensRange_inv_comp j)).app F) N).1
+        (AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp j)).app F) N).1
         (isGE_derivedPullback_openImmersion _ _ N hN)
     exact (DerivedCategory.isGE_iff _ N).1 ((isGE_congr
       ((Scheme.Modules.derivedRestrictModulesIsoDerivedPullback Q j.opensRange).app F) N).2 h1)
 
 /-- **Local boundedness below is preserved by derived pullback along an open immersion.** -/
-theorem isLocallyBoundedBelow_derivedPullback_of_isOpenImmersion (φ : P ⟶ Q) [IsOpenImmersion φ]
+theorem isLocallyBoundedBelow_derivedPullback_of_isOpenImmersion (φ : P ⟶ Q) [AlgebraicGeometry.IsOpenImmersion φ]
     (F : DerivedCategory (OXMod.{u, u} Q.toRingedSpace))
     (h : RingedSpace.IsLocallyBoundedBelow Q.toRingedSpace F) :
     RingedSpace.IsLocallyBoundedBelow P.toRingedSpace
@@ -119,8 +121,8 @@ theorem isLocallyBoundedBelow_derivedPullback_of_isOpenImmersion (φ : P ⟶ Q) 
   rw [isLocallyBoundedBelow_iff_forall_openImmersion] at h
   refine (isLocallyBoundedBelow_iff_forall_openImmersion _).2 fun p => ?_
   obtain ⟨Y, j, _, hq, N, hN⟩ := h (φ.base p)
-  refine ⟨pullback j φ, pullback.snd j φ, inferInstance, ?_, N, ?_⟩
-  · rw [Scheme.Pullback.range_snd]
+  refine ⟨Limits.pullback j φ, pullback.snd j φ, inferInstance, ?_, N, ?_⟩
+  · rw [AlgebraicGeometry.Scheme.Pullback.range_snd]
     exact hq
   · refine (isGE_congr (((Stacks.DerivedPullback.schemeFactorIso (pullback.snd j φ) φ _
       rfl).app F) ≪≫ ((Stacks.DerivedPullback.schemeFactorIso (pullback.fst j φ) j _
@@ -132,7 +134,7 @@ image of an open immersion `φ : P ⟶ Q` with `Lφ^*F` locally bounded below, t
 bounded below. -/
 theorem isLocallyBoundedBelow_of_forall_openImmersion
     (F : DerivedCategory (OXMod.{u, u} Q.toRingedSpace))
-    (h : ∀ q : Q, ∃ (P : Scheme.{u}) (φ : P ⟶ Q) (_ : IsOpenImmersion φ),
+    (h : ∀ q : Q, ∃ (P : AlgebraicGeometry.Scheme.{u}) (φ : P ⟶ Q) (_ : AlgebraicGeometry.IsOpenImmersion φ),
       q ∈ Set.range φ.base ∧ RingedSpace.IsLocallyBoundedBelow P.toRingedSpace
         ((derivedPullback φ.toLRSHom.toShHom).obj F)) :
     RingedSpace.IsLocallyBoundedBelow Q.toRingedSpace F := by
@@ -163,19 +165,19 @@ section Fibre
 commutative square `f ≫ β = α ≫ f'` with `α`, `β` isomorphisms and a point `s` of `S`, the derived
 fibre of `Lα^*E'` over `s` is locally bounded below exactly when the derived fibre of `E'` over
 `β(s)` is. -/
-theorem isLocallyBoundedBelow_fibre_iff_of_arrowIso {X S X' S' : Scheme.{u}} (f : X ⟶ S)
+theorem isLocallyBoundedBelow_fibre_iff_of_arrowIso {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (f' : X' ⟶ S') (α : X ≅ X') (β : S ≅ S') (w : f ≫ β.hom = α.hom ≫ f')
     (E' : DerivedCategory (OXMod.{u, u} X'.toRingedSpace)) (s : S) :
-    RingedSpace.IsLocallyBoundedBelow (pullback f (S.fromSpecResidueField s)).toRingedSpace
+    RingedSpace.IsLocallyBoundedBelow (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace
         ((derivedPullback (pullback.fst f (S.fromSpecResidueField s)).toLRSHom.toShHom).obj
           ((derivedPullback α.hom.toLRSHom.toShHom).obj E')) ↔
       RingedSpace.IsLocallyBoundedBelow
-        (pullback f' (S'.fromSpecResidueField (β.hom.base s))).toRingedSpace
+        (Limits.pullback f' (S'.fromSpecResidueField (β.hom.base s))).toRingedSpace
         ((derivedPullback
           (pullback.fst f' (S'.fromSpecResidueField (β.hom.base s))).toLRSHom.toShHom).obj E') := by
   let Φ := pullback.map f (S.fromSpecResidueField s) f' (S'.fromSpecResidueField (β.hom.base s))
-    α.hom (Spec.map (β.hom.residueFieldMap s)) β.hom w
-    (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField β.hom s).symm
+    α.hom (AlgebraicGeometry.Spec.map (β.hom.residueFieldMap s)) β.hom w
+    (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField β.hom s).symm
   have hΦ : Φ ≫ pullback.fst f' (S'.fromSpecResidueField (β.hom.base s)) =
       pullback.fst f (S.fromSpecResidueField s) ≫ α.hom := pullback.lift_fst _ _ _
   refine Iff.trans (RingedSpace.isLocallyBoundedBelow_iso_iff ?_)
@@ -183,24 +185,24 @@ theorem isLocallyBoundedBelow_fibre_iff_of_arrowIso {X S X' S' : Scheme.{u}} (f 
   exact (Stacks.DerivedPullback.schemeFactorIso _ α.hom _ rfl).app E' ≪≫
     ((Stacks.DerivedPullback.schemeFactorIso Φ _ _ hΦ).app E').symm
 
-variable {X S U V : Scheme.{u}} (f : X ⟶ S) (g : U ⟶ V) (ι : U ⟶ X) (j : V ⟶ S)
-  [IsOpenImmersion ι] [IsOpenImmersion j] (hsq : g ≫ j = ι ≫ f)
+variable {X S U V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : U ⟶ V) (ι : U ⟶ X) (j : V ⟶ S)
+  [AlgebraicGeometry.IsOpenImmersion ι] [AlgebraicGeometry.IsOpenImmersion j] (hsq : g ≫ j = ι ≫ f)
 
 /-- The open immersion of the fibre of `g : U ⟶ V` over `s` into the fibre of `f : X ⟶ S` over
 `j(s)`, for a commutative square `g ≫ j = ι ≫ f` whose horizontal edges `ι`, `j` are open
 immersions. -/
 def fibreOpenImmersion (s : V) :
-    pullback g (V.fromSpecResidueField s) ⟶ pullback f (S.fromSpecResidueField (j.base s)) :=
+    Limits.pullback g (V.fromSpecResidueField s) ⟶ Limits.pullback f (S.fromSpecResidueField (j.base s)) :=
   pullback.map g (V.fromSpecResidueField s) f (S.fromSpecResidueField (j.base s)) ι
-    (Spec.map (j.residueFieldMap s)) j hsq
-    (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j s).symm
+    (AlgebraicGeometry.Spec.map (j.residueFieldMap s)) j hsq
+    (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j s).symm
 
 /-- The morphism `fibreOpenImmersion f g ι j hsq s` is an open immersion. -/
-instance (s : V) : IsOpenImmersion (fibreOpenImmersion f g ι j hsq s) := by
+instance (s : V) : AlgebraicGeometry.IsOpenImmersion (fibreOpenImmersion f g ι j hsq s) := by
   unfold fibreOpenImmersion
   infer_instance
 
-omit [IsOpenImmersion ι] [IsOpenImmersion j] in
+omit [AlgebraicGeometry.IsOpenImmersion ι] [AlgebraicGeometry.IsOpenImmersion j] in
 /-- The composite of `fibreOpenImmersion f g ι j hsq s` with the projection of the fibre of `f`
 to `X` equals the projection of the fibre of `g` to `U` followed by `ι`. -/
 theorem fibreOpenImmersion_fst (s : V) :
@@ -224,10 +226,10 @@ include hsq in
 theorem isLocallyBoundedBelow_fibre_of_openImmersion (s : V)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (h : RingedSpace.IsLocallyBoundedBelow
-      (pullback f (S.fromSpecResidueField (j.base s))).toRingedSpace
+      (Limits.pullback f (S.fromSpecResidueField (j.base s))).toRingedSpace
       ((derivedPullback (pullback.fst f (S.fromSpecResidueField (j.base s))).toLRSHom.toShHom).obj
         E)) :
-    RingedSpace.IsLocallyBoundedBelow (pullback g (V.fromSpecResidueField s)).toRingedSpace
+    RingedSpace.IsLocallyBoundedBelow (Limits.pullback g (V.fromSpecResidueField s)).toRingedSpace
       ((derivedPullback (pullback.fst g (V.fromSpecResidueField s)).toLRSHom.toShHom).obj
         ((derivedPullback ι.toLRSHom.toShHom).obj E)) :=
   (isLocallyBoundedBelow_derivedPullback_of_isOpenImmersion _ _ h).of_iso
@@ -238,13 +240,13 @@ include hsq in
 `fibreOpenImmersion`, on which the derived fibre of `E` is that of `Lι^*E`. -/
 theorem exists_openImmersion_fibre (s : V) (s₀ : S) (hs : j.base s = s₀)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (z : ↥(pullback f (S.fromSpecResidueField s₀)))
+    (z : ↥(Limits.pullback f (S.fromSpecResidueField s₀)))
     (hz : (pullback.fst f (S.fromSpecResidueField s₀)).base z ∈ Set.range ι.base)
-    (h : RingedSpace.IsLocallyBoundedBelow (pullback g (V.fromSpecResidueField s)).toRingedSpace
+    (h : RingedSpace.IsLocallyBoundedBelow (Limits.pullback g (V.fromSpecResidueField s)).toRingedSpace
       ((derivedPullback (pullback.fst g (V.fromSpecResidueField s)).toLRSHom.toShHom).obj
         ((derivedPullback ι.toLRSHom.toShHom).obj E))) :
-    ∃ (P : Scheme.{u}) (φ : P ⟶ pullback f (S.fromSpecResidueField s₀))
-      (_ : IsOpenImmersion φ), z ∈ Set.range φ.base ∧
+    ∃ (P : AlgebraicGeometry.Scheme.{u}) (φ : P ⟶ Limits.pullback f (S.fromSpecResidueField s₀))
+      (_ : AlgebraicGeometry.IsOpenImmersion φ), z ∈ Set.range φ.base ∧
         RingedSpace.IsLocallyBoundedBelow P.toRingedSpace
           ((derivedPullback φ.toLRSHom.toShHom).obj
             ((derivedPullback (pullback.fst f (S.fromSpecResidueField s₀)).toLRSHom.toShHom).obj
@@ -253,15 +255,15 @@ theorem exists_openImmersion_fibre (s : V) (s₀ : S) (hs : j.base s = s₀)
   refine ⟨_, fibreOpenImmersion f g ι j hsq s, inferInstance, ?_,
     h.of_iso (fibreOpenImmersionObjIso f g ι j hsq s E).symm⟩
   unfold fibreOpenImmersion
-  rw [Scheme.Pullback.range_map]
-  exact ⟨hz, (Spec.map (j.residueFieldMap s)).surjective _⟩
+  rw [AlgebraicGeometry.Scheme.Pullback.range_map]
+  exact ⟨hz, (AlgebraicGeometry.Spec.map (j.residueFieldMap s)).surjective _⟩
 
 end Fibre
 
 /-! ### Isomorphisms of morphisms of schemes -/
 
 /-- The square of ringed spaces attached to an isomorphism of morphisms of schemes. -/
-def ringedArrowIsoOfIso {X S X' S' : Scheme.{u}} (f : X ⟶ S) (f' : X' ⟶ S') (α : X ≅ X')
+def ringedArrowIsoOfIso {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (f' : X' ⟶ S') (α : X ≅ X')
     (β : S ≅ S') (w : f ≫ β.hom = α.hom ≫ f') :
     Scheme.Hom.ringedArrow f ≅ Scheme.Hom.ringedArrow f' :=
   Arrow.isoMk (Scheme.forgetToRingedSpace.mapIso α) (Scheme.forgetToRingedSpace.mapIso β) (by
@@ -273,14 +275,14 @@ def ringedArrowIsoOfIso {X S X' S' : Scheme.{u}} (f : X ⟶ S) (f' : X' ⟶ S') 
 
 section AffineOpens
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- Every point of `X` lies in an affine open `U` mapped by `f` into an affine open `V` of `S`. -/
 theorem exists_affineOpens_le (x : X) :
-    ∃ (V : S.Opens) (U : X.Opens), IsAffineOpen V ∧ IsAffineOpen U ∧ x ∈ U ∧ U ≤ f ⁻¹ᵁ V := by
-  obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top
+    ∃ (V : S.Opens) (U : X.Opens), AlgebraicGeometry.IsAffineOpen V ∧ AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧ U ≤ f ⁻¹ᵁ V := by
+  obtain ⟨V, hV, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top
     (f.base x))
-  obtain ⟨U, hU, hxU, hUV⟩ := exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) hxV
+  obtain ⟨U, hU, hxU, hUV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) hxV
   exact ⟨V, U, hV, hU, hxU, hUV⟩
 
 end AffineOpens
@@ -288,3 +290,4 @@ end AffineOpens
 end AlgebraicGeometry
 
 end
+end Stacks

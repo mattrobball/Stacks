@@ -62,13 +62,15 @@ and the comparison has to come from full faithfulness of the étale descent func
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentDatum.Descended
 
@@ -76,7 +78,7 @@ namespace DescentDatum.Descended
 
 section PullbackSquare
 
-variable {S S' X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {h : S' ⟶ S} {p : X' ⟶ X}
+variable {S S' X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {h : S' ⟶ S} {p : X' ⟶ X}
   {comm : p ≫ a = a' ≫ h} (P : DescentData.PullbackFunctor a a' h p comm) {D : DescentDatum a}
   (Q : D.Descended)
 
@@ -150,9 +152,9 @@ lemma pullbackSquare_base : (pullbackSquare P Q).base = (Over.pullback h).obj Q.
 lemma pullbackSquare_proj : (pullbackSquare P Q).proj = pullbackSquareProj P Q := rfl
 
 /-- The base change of an étale descended scheme is étale over `S'`. -/
-instance etale_pullbackSquare_base_hom [Etale Q.base.hom] :
-    Etale (pullbackSquare P Q).base.hom := by
-  change Etale (pullback.snd Q.base.hom h)
+instance etale_pullbackSquare_base_hom [AlgebraicGeometry.Etale Q.base.hom] :
+    AlgebraicGeometry.Etale (pullbackSquare P Q).base.hom := by
+  change AlgebraicGeometry.Etale (pullback.snd Q.base.hom h)
   infer_instance
 
 end PullbackSquare
@@ -161,7 +163,7 @@ end PullbackSquare
 
 section Transport
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} {D E : DescentDatum f}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {D E : DescentDatum f}
 
 /-- **A scheme descending a descent datum descends every isomorphic datum.** -/
 def ofDatumIso (Q : D.Descended) (e : E ≅ D) : E.Descended where
@@ -215,7 +217,7 @@ end Transport
 
 section ChangeDatum
 
-variable {S X T : Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f} (Q : D.Descended) (g : T ⟶ S)
+variable {S X T : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f} (Q : D.Descended) (g : T ⟶ S)
 
 /-- **The base change along a morphism of the base of a scheme descending a descent datum.** -/
 abbrev changeDatum : (D.changeDatum g).Descended :=
@@ -227,9 +229,9 @@ end ChangeDatum
 
 section Compare
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f}
   (hff : (etaleDescentFunctor f).FullyFaithful) (Q Q' Q'' : D.Descended)
-  [Etale Q.base.hom] [Etale Q'.base.hom] [Etale Q''.base.hom]
+  [AlgebraicGeometry.Etale Q.base.hom] [AlgebraicGeometry.Etale Q'.base.hom] [AlgebraicGeometry.Etale Q''.base.hom]
 
 /-- **The comparison of two schemes descending one datum**, for a fully faithful étale descent
 functor: the unique morphism over the base compatible with the two projections. -/
@@ -287,3 +289,4 @@ end DescentDatum.Descended
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -75,9 +75,10 @@ on hypercohomology uses.
 * [Stacks Project, Tag 0FLK](https://stacks.math.columbia.edu/tag/0FLK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 -- The additivity of `⊗_A` in each variable, and hence its preservation of zero morphisms, is
@@ -89,6 +90,7 @@ open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 universe v u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {I : Type*} {c : ComplexShape I}
 
@@ -130,6 +132,7 @@ lemma subcomplexOfSubobjectsLift_ι (L : HomologicalComplex C c) (F : ∀ n, Sub
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -162,7 +165,7 @@ end CochainComplex
 namespace AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -334,3 +337,4 @@ theorem hodgeFiltrationWedge_unique (i j : ℕ)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

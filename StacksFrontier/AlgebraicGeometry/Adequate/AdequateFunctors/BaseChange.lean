@@ -37,6 +37,7 @@ independent.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 universe w v u v₁ u₁
@@ -359,3 +360,4 @@ public theorem moduleValuedFunctorBaseChangeMap_bijective {A : Type u} [CommRing
 
 
 end AdequateFunctor
+end Stacks

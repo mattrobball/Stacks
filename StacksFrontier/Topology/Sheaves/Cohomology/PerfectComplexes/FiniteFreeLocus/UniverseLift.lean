@@ -63,8 +63,8 @@ that this colimit is exact and sends finite free sheaves to finite free modules.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-  AlgebraicGeometry.RingedSpace.PseudoCoherence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
+  _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 namespace Stacks.Cohomology.PerfectComplexes
 

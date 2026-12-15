@@ -74,14 +74,16 @@ makes `a ≫ F` smooth relative to `𝒴`. Surjectivity composes (Stacks 06D6, w
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (F : 𝒳 ⟶ 𝒴)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (F : 𝒳 ⟶ 𝒴)
   {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   (Z : BigFppfOver B S hS) (z : BigFppfOver B Z.left.obj Z.left.property ⥤ 𝒴.val.obj)
   (hz : z ⋙ 𝒴.val.p = Over.map Z.hom)
@@ -89,25 +91,25 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- The comparison 1-morphism of Stacks 02XD from the base change of `a` along the second
 projection of `(Sch/Z) ×_𝒴 𝒳` to the base change of `a ≫ F`. -/
 private def cancelSndHom :
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) F).snd a).pt ⟶
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS Z z hz) (a ≫ F)).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.cancelSnd (Over.map Z.hom) 𝒳.val.p 𝒴.val.p
-        (schemeFibredCategory B S hS U₀).val.p z (CatFiberedInGroupoids.homFunctor F)
-        (CatFiberedInGroupoids.homFunctor a) (CatFiberedInGroupoids.homFunctor (a ≫ F))
-        (CatFiberedInGroupoids.homFunctor_comp_p F) (Iso.refl _)
+    { toFunctor := CategoryTheory.TwoFibreProductOver.cancelSnd (Over.map Z.hom) 𝒳.val.p 𝒴.val.p
+        (schemeFibredCategory B S hS U₀).val.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor F)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor a) (CategoryTheory.CatFiberedInGroupoids.homFunctor (a ≫ F))
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p F) (Iso.refl _)
         (fun _ => IsHomLift.id
-          (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p (a ≫ F)) _))
-      w := TwoFibreProductOver.cancelSnd_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ }
+          (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (a ≫ F)) _))
+      w := CategoryTheory.TwoFibreProductOver.cancelSnd_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ }
 
 /-- The comparison `cancelSndHom` is an equivalence. -/
 private theorem isEquivalence_cancelSndHom :
-    Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor (cancelSndHom B S hS F a Z z hz)) :=
-  TwoFibreProductOver.isEquivalence_cancelSnd _ _ _ _ _ _ _ _ _
-    (CatFiberedInGroupoids.homFunctor_comp_p a) _ _
+    Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor (cancelSndHom B S hS F a Z z hz)) :=
+  CategoryTheory.TwoFibreProductOver.isEquivalence_cancelSnd _ _ _ _ _ _ _ _ _
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a) _ _
 
 /-- **Algebraicity of the base change of `a ≫ F` along a scheme-valued point.** If the base
 change `𝒵 = (Sch/Z) ×_𝒴 𝒳` of `F` along a scheme-valued point is an algebraic stack and `a` is
@@ -116,22 +118,22 @@ algebraic stack: it is equivalent (Stacks 02XD) to `𝒵 ×_𝒳 (Sch/U₀)`, wh
 representable by algebraic spaces (Stacks 0302), hence it is algebraic by Stacks 05UM. -/
 theorem isAlgebraicStack_baseChange_comp
     (h𝒵 : IsAlgebraicStack.{u, w} B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) F).pt.val)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom) :
     IsAlgebraicStack.{u, w} B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) (a ≫ F)).pt.val := by
-  let sqF := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let sqF := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS Z z hz) F
-  let sqa := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} sqF.snd a
+  let sqa := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} sqF.snd a
   have hsqa : IsAlgebraicStack.{u, w} B S hS sqa.pt.val :=
     isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces B S hS sqa.fst
       (isRepresentableByAlgebraicSpaces_twoFibreProductFst B S hS 𝒳 sqF.pt
         (schemeFibredCategory B S hS U₀) sqF.snd.hom a.hom ha) h𝒵
   obtain ⟨e⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     sqa.pt.isFiberedInGroupoids
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS Z z hz) (a ≫ F)).pt.isFiberedInGroupoids _
     (cancelSndHom B S hS F a Z z hz).hom.w (isEquivalence_cancelSndHom B S hS F a Z z hz)
   exact isAlgebraicStack_of_equivalenceOver B S hS e hsqa
@@ -139,7 +141,7 @@ theorem isAlgebraicStack_baseChange_comp
 /-- The fibres of a faithful functor are thin: two morphisms of a fibre lie over the same
 identity, so they have the same image. -/
 @[sga "4 I 6.5.2" "(ii), necessity"]
-theorem _root_.CategoryTheory.Functor.fiber_isThin_of_faithful {𝒞 𝒮 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.Functor.fiber_isThin_of_faithful {𝒞 𝒮 : Type*} [Category 𝒞]
     [Category 𝒮] (p : 𝒮 ⥤ 𝒞) [p.Faithful] (U : 𝒞) : Quiver.IsThin (p.Fiber U) := by
   intro P Q
   refine ⟨fun m₁ m₂ => Functor.Fiber.hom_ext (p.map_injective ?_)⟩
@@ -159,7 +161,7 @@ theorem isRepresentableByAlgebraicSpaces_comp_of_isAlgebraicStack_baseChange
     (hFalg : ∀ (Z : BigFppfOver B S hS) (z : BigFppfOver B Z.left.obj Z.left.property ⥤ 𝒴.val.obj)
       (hz : z ⋙ 𝒴.val.p = Over.map Z.hom),
       IsAlgebraicStack.{u, w} B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS Z z hz) F).pt.val)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom) :
     IsRepresentableByAlgebraicSpaces B S hS (a ≫ F).hom := by
@@ -167,25 +169,25 @@ theorem isRepresentableByAlgebraicSpaces_comp_of_isAlgebraicStack_baseChange
   dsimp only
   intro z hz
   have halg := isAlgebraicStack_baseChange_comp.{u, w} B S hS F a Z z hz (hFalg Z z hz) ha
-  let 𝒲 := (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let 𝒲 := (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS Z z hz) (a ≫ F)).pt
   have : (Over.map Z.hom).Faithful :=
     ⟨fun {_ _ k₁ k₂} h => Over.OverMorphism.ext (by
       simpa using congrArg CommaMorphism.left h)⟩
-  have hset : 𝒲.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) :=
-    TwoFibreProductOver.isStackInSetoids_of_isStack (Functor.IsFiberedInGroupoids.over_map Z.hom)
+  have hset : (CategoryTheory.Functor.IsStackInSetoids 𝒲.val.p (BigFppfOver.topology B S hS)) :=
+    CategoryTheory.TwoFibreProductOver.isStackInSetoids_of_isStack (CategoryTheory.Functor.IsFiberedInGroupoids.over_map Z.hom)
       (schemeFibredCategory B S hS U₀).isFiberedInGroupoids
-      (Functor.fiber_isThin_of_faithful (Over.map Z.hom))
-      (Functor.fiber_isThin_of_faithful (Over.forget U₀)) halg.2.1.1
+      (CategoryTheory.Functor.fiber_isThin_of_faithful (Over.map Z.hom))
+      (CategoryTheory.Functor.fiber_isThin_of_faithful (Over.forget U₀)) halg.2.1.1
   obtain ⟨G, hG, ⟨e⟩⟩ := isRepresentableByAlgebraicSpace_of_isStackInSetoids.{u, w} B S hS 𝒲
     halg hset
-  have hqf : (TwoFibreProductOver.fst (Over.map Z.hom) (schemeFibredCategory B S hS U₀).val.p
-      𝒴.val.p z (CatFiberedInGroupoids.homFunctor (a ≫ F))).IsFiberedInGroupoids :=
-    (Functor.isFiberedInGroupoids_comp_overMap_iff Z.hom _).1 (by
-      rw [TwoFibreProductOver.fst_comp_eq]
+  have hqf : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map Z.hom) (schemeFibredCategory B S hS U₀).val.p
+      𝒴.val.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor (a ≫ F)))) :=
+    (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff Z.hom _).1 (by
+      rw [CategoryTheory.TwoFibreProductOver.fst_comp_eq]
       exact 𝒲.isFiberedInGroupoids)
   exact exists_isAlgebraicSpace_equivalenceOver_of_comp_overMap B S hS Z _ hqf hG
-    (StacksRepresentableCFG.EquivalenceOver.ofEq TwoFibreProductOver.fst_comp_eq.symm e)
+    (StacksRepresentableCFG.EquivalenceOver.ofEq CategoryTheory.TwoFibreProductOver.fst_comp_eq.symm e)
 
 variable {B S hS F a} in
 /-- **The base change of `a ≫ F` along a scheme-valued point is smooth** when `a` is smooth and
@@ -196,23 +198,23 @@ base change of `F` — smooth by Stacks 045C and Stacks 06FM — with the base c
 is smooth by Stacks 06FP. -/
 theorem hasPropertyOnSomeSmoothDiagram_baseChange_comp
     (h𝒵 : IsAlgebraicStack.{u, w} B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) F).pt.val)
     (hFsmooth : HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ h => Space.IsSmooth B S hS h)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) F).fst)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom)
     (hasm : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS (Space.smoothMorphismProperty B S hS)
       a ha) :
     HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ h => Space.IsSmooth B S hS h)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) (a ≫ F)).fst := by
   have hBC : (spaceProperty B S hS
       (fun _ _ h => Space.IsSmooth B S hS h)).IsStableUnderBaseChange :=
     Space.isSmooth_isStableUnderBaseChange B S hS
-  let sqF := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let sqF := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS Z z hz) F
-  let sqa := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} sqF.snd a
+  let sqa := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} sqF.snd a
   have hfst : IsRepresentableByAlgebraicSpaces B S hS sqa.fst.hom :=
     isRepresentableByAlgebraicSpaces_twoFibreProductFst B S hS 𝒳 sqF.pt
       (schemeFibredCategory B S hS U₀) sqF.snd.hom a.hom ha
@@ -220,7 +222,7 @@ theorem hasPropertyOnSomeSmoothDiagram_baseChange_comp
       (Space.smoothMorphismProperty B S hS) sqa.fst hfst :=
     hasRelativeProperty_baseChange.{u, u, u + 1, u + 1} B S hS (Space.smoothMorphismProperty B S hS)
       (schemeFibredCategory B S hS U₀) 𝒳 sqF.pt a sqF.snd sqa
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare _ _) ha hasm
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare _ _) ha hasm
   have h₁ : HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ h => Space.IsSmooth B S hS h)
       sqa.fst :=
     hasPropertyOnSomeSmoothDiagram_of_hasRelativeProperty B S hS _ h𝒵 sqa.fst hfst hrel
@@ -237,12 +239,12 @@ variable {B S hS F a} in
 /-- **The relative smoothness of `a ≫ F`** (Stacks 03YK) when its base change along every
 scheme-valued point is smooth: this is the forward half of Stacks 06FM, read point by point, as
 in `AlgebraicGeometry.Stack.hasRelativeProperty_of_hasPropertyOnSomeSmoothDiagram`. -/
-theorem hasRelativeProperty_smooth_of_forall_baseChange {𝒯 : CatFiberedInGroupoids.{u, u, u + 1,
+theorem hasRelativeProperty_smooth_of_forall_baseChange {𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1,
     u + 1} (BigFppfOver B S hS)} (q : 𝒯 ⟶ 𝒴) (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom)
     (hbc : ∀ (Z : BigFppfOver B S hS) (z : BigFppfOver B Z.left.obj Z.left.property ⥤ 𝒴.val.obj)
       (hz : z ⋙ 𝒴.val.p = Over.map Z.hom),
       HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ h => Space.IsSmooth B S hS h)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS Z z hz) q).fst) :
     HasRelativeProperty.{u, u, u + 1, u + 1} B S hS (Space.smoothMorphismProperty B S hS) q hq := by
   intro Z z hz T hT he
@@ -251,19 +253,19 @@ theorem hasRelativeProperty_smooth_of_forall_baseChange {𝒯 : CatFiberedInGrou
   refine (prop_algebraicSpaceMap_iff B S hS (spaceProperty B S hS
     (fun _ _ h => Space.IsSmooth B S hS h)) Z T hT).2 ?_
   obtain ⟨eT⟩ := he
-  have hΛ : IsAlgebraicSpace B S hS ((OverShriek.relocalizePresheafFunctor Z.hom).obj T) :=
+  have hΛ : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor Z.hom).obj T) :=
     isAlgebraicSpace_viewOver B Z.left.obj S Z.left.property hS Z.hom T hT
   have hreloc := representingMap_relocalizeFibre B S hS Z q z T eT hz
   have hgoal := prop_representingMap_of_hasPropertyOnSomeSmoothDiagram B S hS _
       (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS)
-      (𝒳 := (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (𝒳 := (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) q).pt)
       (𝒴 := schemeSlice B S hS Z)
-      ((OverShriek.relocalizePresheafFunctor Z.hom).obj T) (yoneda.obj Z) hΛ
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor Z.hom).obj T) (yoneda.obj Z) hΛ
       (isAlgebraicSpace_yoneda B S hS Z)
       (relocalizeFibreEquivalence B S hS Z q z T eT)
       (schemeSliceEquivalenceOver B S hS Z)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) q).fst
       (hbc Z z hz)
   rwa [hreloc] at hgoal
@@ -285,19 +287,19 @@ smooth (`AlgebraicGeometry.Stack.hasPropertyOnSomeSmoothDiagram_baseChange_comp`
 (Stacks 06D6 and Stacks 06D7), so it presents `𝒴` (Stacks 05UL). -/
 theorem isAlgebraicStack_of_smooth_surjective_algebraicMorphism
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hFalg : ∀ (Z : BigFppfOver B S hS) (z : BigFppfOver B Z.left.obj Z.left.property ⥤ 𝒴.val.obj)
       (hz : z ⋙ 𝒴.val.p = Over.map Z.hom),
       IsAlgebraicStack.{u, w} B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS Z z hz) F).pt.val)
     (hFsmooth : ∀ (Z : BigFppfOver B S hS)
         (z : BigFppfOver B Z.left.obj Z.left.property ⥤ 𝒴.val.obj)
       (hz : z ⋙ 𝒴.val.p = Over.map Z.hom),
       HasPropertyOnSomeSmoothDiagram B S hS (fun _ _ h => Space.IsSmooth B S hS h)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS Z z hz) F).fst)
-    (hFsurj : IsSurjectiveOnObjects B S hS 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor F)) :
+    (hFsurj : IsSurjectiveOnObjects B S hS 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor F)) :
     IsAlgebraicStack.{u, w} B S hS 𝒴.val := by
   obtain ⟨_, _, _, U₀, g, hg, hgprop⟩ := h𝒳
   let a : schemeFibredCategory B S hS U₀ ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom g
@@ -319,11 +321,12 @@ theorem isAlgebraicStack_of_smooth_surjective_algebraicMorphism
       (Space.surjectiveMorphismProperty B S hS) (a ≫ F) hu :=
     (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u + 1} B S hS (a ≫ F) hu).1 <|
       isSurjectiveOnObjects_comp B S hS _ 𝒳.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor a) (CatFiberedInGroupoids.homFunctor F)
-        (CatFiberedInGroupoids.homFunctor_comp_p F)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor a) (CategoryTheory.CatFiberedInGroupoids.homFunctor F)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p F)
         ((isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u + 1} B S hS a ha).2
           hasurj) hFsurj
   exact isAlgebraicStack_of_smoothPresentation B S hS (a ≫ F) h𝒴
     (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U₀) hu husurj husm
 
 end AlgebraicGeometry.Stack
+end Stacks

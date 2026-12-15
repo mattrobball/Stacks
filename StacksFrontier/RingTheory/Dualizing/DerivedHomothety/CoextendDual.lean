@@ -53,9 +53,10 @@ two descriptions differ by `ULift.up`.
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u v
 
@@ -165,3 +166,4 @@ noncomputable def coextendComplexIsoHomComplexSingle
 end Dualizing
 
 end
+end Stacks

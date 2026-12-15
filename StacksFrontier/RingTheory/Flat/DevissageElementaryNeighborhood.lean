@@ -41,11 +41,13 @@ structure used below.
 * [Stacks Project, Tag 05HY](https://stacks.math.columbia.edu/tag/05HY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace Module.CompleteDevissage
+open scoped _root_.Module
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
@@ -192,3 +194,4 @@ public theorem finitePresentation_iff_all_stages [Algebra.FinitePresentation R S
 end Module.CompleteDevissage
 
 end
+end Stacks

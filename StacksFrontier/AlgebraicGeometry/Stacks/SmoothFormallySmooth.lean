@@ -98,9 +98,10 @@ bare `MorphismProperty` argument which instance search does not see through.
 * [Stacks Project, Tag 0DP0](https://stacks.math.columbia.edu/tag/0DP0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.DottedArrow
 
@@ -114,8 +115,8 @@ variable {B : Type u} [Bicategory.{w, v} B] {S T X Y : B} {x : S ⟶ X} {j : S �
 `Q` from the square itself, read as a 2-commutative square over that cospan. A dotted arrow for
 the left square `(F.hom, j, Q.fst, 𝟙)`, whose witness `γ'` is the comparison of `F` at the
 first projection, composed with the second projection of `Q`, is a dotted arrow for the square. -/
-def ofTwoFibreProduct {Q : TwoCommSq y f}
-    (F : TwoCommSq.PreHom (⟨S, j, x, γ⟩ : TwoCommSq y f) Q)
+def ofTwoFibreProduct {Q : CategoryTheory.Bicategory.TwoCommSq y f}
+    (F : CategoryTheory.Bicategory.TwoCommSq.PreHom (⟨S, j, x, γ⟩ : CategoryTheory.Bicategory.TwoCommSq y f) Q)
     {γ' : j ≫ 𝟙 T ⟶ F.hom ≫ Q.fst} (D : DottedArrow F.hom j Q.fst (𝟙 T) γ')
     (hγ' : γ' = (ρ_ j).hom ≫ F.isoFst.hom) :
     DottedArrow x j f y γ.hom where
@@ -150,15 +151,16 @@ def ofTwoFibreProduct {Q : TwoCommSq y f}
 end CategoryTheory.DottedArrow
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack with representable diagonal has every scheme-valued point representable by
 algebraic spaces. -/
 private theorem isRepresentableFromSchemes_of_hasRepresentableDiagonal
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h : HasRepresentableDiagonal B S hS 𝒳) : IsRepresentableFromSchemes B S hS 𝒳 :=
   (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒳).mp
     ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp h)
@@ -166,7 +168,7 @@ private theorem isRepresentableFromSchemes_of_hasRepresentableDiagonal
 /-- For a 1-morphism of algebraic stacks representable by algebraic spaces, the existential
 smooth-diagram test at smoothness is the relative property at smoothness. -/
 private theorem hasPropertyOnSomeSmoothDiagram_isSmooth_iff_relative
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (f : 𝒳 ⟶ 𝒴) (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom) :
     HasPropertyOnSomeSmoothDiagram B S hS
@@ -203,9 +205,9 @@ theorem exists_schemeChart_isSmooth_isSurjectiveOnObjects
         HasPropertyOnSomeSmoothDiagram B S hS
             (fun {_ _} (q : _ ⟶ _) => Space.IsSmooth B S hS q) a ∧
           IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS U).val.p 𝒳.val.val.p
-            (CatFiberedInGroupoids.homFunctor a) := by
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor a) := by
   rcases 𝒳.property with ⟨hXfib, _, hXdiag, U, atlas, _, hAtlas⟩
-  let a0 : schemeFibredCategory B S hS U ⟶ CatFiberedInGroupoids.mk 𝒳.val.val hXfib :=
+  let a0 : schemeFibredCategory B S hS U ⟶ CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val.val hXfib :=
     Bicategory.InducedBicategory.mkHom atlas
   have hrep : IsRepresentableByAlgebraicSpaces B S hS a0.hom :=
     isRepresentableFromSchemes_of_hasRepresentableDiagonal B S hS 𝒳.val hXdiag U atlas
@@ -230,16 +232,16 @@ theorem AlgebraicStacks.isFormallySmoothOnObjects_of_isSmooth
     IsFormallySmoothOnObjects B S hS 𝒳.val 𝒴.val f.hom := by
   refine (isFormallySmoothOnObjects_iff_nonempty_dottedArrow f).mpr fun d => ?_
   let y' : schemeStack.{u, w} B S hS d.T' ⟶ 𝒴 := Bicategory.InducedBicategory.mkHom d.y
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} d.y f.hom
-  let F := CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} d.y f.hom
-    ⟨schemeFibredCategory B S hS d.T, d.j, d.x, CatFiberedInGroupoids.twoIso d.γ⟩
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} d.y f.hom
+  let F := CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} d.y f.hom
+    ⟨schemeFibredCategory B S hS d.T, d.j, d.x, CategoryTheory.CatFiberedInGroupoids.twoIso d.γ⟩
   obtain ⟨D⟩ := exists_dottedArrow_of_isSmooth_of_isFirstOrderThickening B S hS d.T d.T'
     d.affine_T d.affine_T' d.i d.thickening Q.pt
     (isAlgebraicStack_twoFibreProductSquare B S hS y' f) Q.fst
     (AlgebraicStacks.isSmooth_baseChange B S hS f y' _
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS y' f) hf)
     d.j d.j_canonical F.hom ((ρ_ d.j).hom ≫ F.isoFst.hom)
-  exact ⟨DottedArrow.ofTwoFibreProduct (γ := CatFiberedInGroupoids.twoIso d.γ) F D rfl⟩
+  exact ⟨CategoryTheory.DottedArrow.ofTwoFibreProduct (γ := CategoryTheory.CatFiberedInGroupoids.twoIso d.γ) F D rfl⟩
 
 /-- **Stacks 0DP0, condition (1) implies condition (2).** A smooth 1-morphism of algebraic
 stacks over `S` is locally of finite presentation (Stacks 0DNP) and formally smooth on objects
@@ -332,8 +334,8 @@ theorem AlgebraicStacks.isSmooth_of_isLocallyOfFinitePresentation_of_isFormallyS
       hasRelativeProperty_comp.{u, u, u + 1, u + 1} B S hS
         (spaceProperty B S hS Psm) aA a0 hRep_aA hAtlasRep' hRel_aA hRelSmoothA⟩,
     isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS A).val.p Ucat.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor aA) (CatFiberedInGroupoids.homFunctor a0)
-      (CatFiberedInGroupoids.homFunctor_comp_p a0) hsurjCover hsurjAtlas, hbA, htop⟩
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor aA) (CategoryTheory.CatFiberedInGroupoids.homFunctor a0)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a0) hsurjCover hsurjAtlas, hbA, htop⟩
 
 /-- **Stacks 0DP0 (infinitesimal lifting criterion).** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic
 stacks over `S` is smooth if and only if it is locally of finite presentation and formally
@@ -353,3 +355,4 @@ theorem AlgebraicStacks.isSmooth_iff_isLocallyOfFinitePresentation_and_isFormall
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

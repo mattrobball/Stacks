@@ -109,19 +109,19 @@ structure TraceCokernelDuality (A : Type u) [CommRing A] [IsDomain A]
   /-- The dualizing module `ω_X` of a scheme over `Spec A`, normalized relative to `ω_A`. -/
   dualizingSheaf : (X : Scheme.{u}) → (X ⟶ Spec (.of A)) → X.Modules
   /-- On a normal modification the assigned module is indeed a dualizing module. -/
-  isDualizingModule : ∀ (X : Scheme.{u}) [IsNormal X] [IsLocallyNoetherian X]
-      (f : X ⟶ Spec (.of A)), IsModification f →
+  isDualizingModule : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X]
+      (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsModification f →
     Stacks.Duality.IsDualizingModule (dualizingSheaf X f)
   /-- The trace map `Γ(X, ω_X) ⟶ ω_A` on global sections. -/
   trace : (X : Scheme.{u}) → (f : X ⟶ Spec (.of A)) →
-    (globalSectionsAsBaseModule X f (dualizingSheaf X f) ⟶ ωA)
+    (AlgebraicGeometry.globalSectionsAsBaseModule X f (dualizingSheaf X f) ⟶ ωA)
   /-- The Matlis dual `Hom_A(H¹(X, 𝒪_X), E)` as a quotient of the cokernel of the trace. -/
   matlisDualOfCokernel : (X : Scheme.{u}) → (f : X ⟶ Spec (.of A)) →
     (↥ωA ⧸ LinearMap.range (trace X f).hom) →ₗ[A]
-      ↥(ModuleCat.of A (firstCohomologyAsBaseModule X f ⟶ E))
+      ↥(ModuleCat.of A (AlgebraicGeometry.firstCohomologyAsBaseModule X f ⟶ E))
   /-- For a normal modification the cokernel of the trace covers the Matlis dual. -/
-  surjective_matlisDualOfCokernel : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)),
-    IsModification f → Function.Surjective (matlisDualOfCokernel X f)
+  surjective_matlisDualOfCokernel : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)),
+    AlgebraicGeometry.IsModification f → Function.Surjective (matlisDualOfCokernel X f)
 
 /-- **The argument of [Stacks, Tag 0B4S] downstream of its duality step.** Let `A` be a local
 normal Nagata domain of dimension two with a dualizing module `ω_A`, and let `D` be a
@@ -148,13 +148,13 @@ theorem isReductionToRationalSingularitiesPossible_of_smul_traceCokernel_eq_zero
     (hi : Module.IsInjectiveHull i)
     (ωA : ModuleCat.{u} A) (_hωA : Stacks.Duality.IsDualizingRingModule A ωA)
     (D : TraceCokernelDuality A E ωA) (d : A) (hd : d ≠ 0)
-    (hcoker : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    (hcoker : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsModification f →
       ∀ z : ↥ωA ⧸ LinearMap.range (D.trace X f).hom, d • z = 0)
-    (hbound : ∃ N : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)),
-      IsModification f →
-      Module.length A (globalSectionsAsBaseModule X f (zeroSchemeStructureSheaf X f d) ⧸
-        LinearMap.range (baseToZeroSchemeSections X f d)) ≤ N) :
-    IsReductionToRationalSingularitiesPossible A := by
+    (hbound : ∃ N : ℕ, ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)),
+      AlgebraicGeometry.IsModification f →
+      Module.length A (AlgebraicGeometry.globalSectionsAsBaseModule X f (AlgebraicGeometry.zeroSchemeStructureSheaf X f d) ⧸
+        LinearMap.range (AlgebraicGeometry.baseToZeroSchemeSections X f d)) ≤ N) :
+    AlgebraicGeometry.IsReductionToRationalSingularitiesPossible A := by
   obtain ⟨N, hN⟩ := hbound
   refine isReductionToRationalSingularitiesPossible_of_matlisDual_smul_eq_zero A E i hi d N
     ?_ ?_
@@ -162,7 +162,7 @@ theorem isReductionToRationalSingularitiesPossible_of_smul_traceCokernel_eq_zero
     obtain ⟨z, hz⟩ := D.surjective_matlisDualOfCokernel X f hf φ
     rw [← hz, ← map_smul, hcoker X f hf z, map_zero]
   · intro X _ f hf
-    rw [← length_quotient_baseToZeroSchemeSections_eq X f hf hd]
+    rw [← AlgebraicGeometry.length_quotient_baseToZeroSchemeSections_eq X f hf hd]
     exact hN X f hf
 
 end Stacks.ResolutionOfSurfaces

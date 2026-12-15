@@ -36,13 +36,15 @@ so the two modules of differentials are compared by `kaehlerIsoOfAlgebraEq`.
 * [Stacks Project, Tag 01V0](https://stacks.math.columbia.edu/tag/01V0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.AffineSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.AffineSpace
 
 /-- The coefficient inclusion `ℤ → ℤ[x]`, as a morphism of commutative rings. -/
 abbrev lineCoeff : CommRingCat.of (ULift.{u} ℤ) ⟶
@@ -72,33 +74,33 @@ def kaehlerLineIso :
 /-- **`Ω_{𝔸¹_ℤ/ℤ} ≅ 𝒪_{𝔸¹_ℤ}`**: the sheaf of differentials of `Spec ℤ[x] ⟶ Spec ℤ` is the sheaf
 associated to `Ω_{ℤ[x]/ℤ}` ([Stacks, Tag 01UT]), which is free on `dx`. -/
 def relativeDifferentialsLineIso :
-    Scheme.Hom.relativeDifferentials (Spec.map lineCoeff.{u}) ≅
+    Scheme.Hom.relativeDifferentials (AlgebraicGeometry.Spec.map lineCoeff.{u}) ≅
       SheafOfModules.unit
-        (Spec (CommRingCat.of (MvPolynomial PUnit.{u+1} (ULift.{u} ℤ)))).ringCatSheaf :=
+        (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial PUnit.{u+1} (ULift.{u} ℤ)))).ringCatSheaf :=
   (Stacks.AlgebraicGeometry.AffineDifferentialsIso.tildeKaehlerIso lineCoeff).symm ≪≫
-    (tilde.functor _).mapIso kaehlerLineIso ≪≫ tildeSelf
+    (AlgebraicGeometry.tilde.functor _).mapIso kaehlerLineIso ≪≫ AlgebraicGeometry.tildeSelf
 
 /-- The affine line over `S` is the base change of `𝔸¹_ℤ ⟶ Spec ℤ` along `S ⟶ Spec ℤ`. -/
-theorem isPullback_line (S : Scheme.{u}) :
-    IsPullback (AffineSpace.toSpecMvPoly PUnit.{u+1} S) (𝔸(PUnit.{u+1}; S) ↘ S)
-      (Spec.map lineCoeff.{u}) (specULiftZIsTerminal.from S) := by
-  have e : ⊤_ Scheme.{u} ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal
+theorem isPullback_line (S : AlgebraicGeometry.Scheme.{u}) :
+    IsPullback (AlgebraicGeometry.AffineSpace.toSpecMvPoly PUnit.{u+1} S) (𝔸(PUnit.{u+1}; S) ↘ S)
+      (AlgebraicGeometry.Spec.map lineCoeff.{u}) (AlgebraicGeometry.specULiftZIsTerminal.from S) := by
+  have e : ⊤_ AlgebraicGeometry.Scheme.{u} ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    terminalIsTerminal.uniqueUpToIso AlgebraicGeometry.specULiftZIsTerminal
   refine (IsPullback.of_hasPullback (terminal.from S)
-    (terminal.from (Spec (CommRingCat.of (MvPolynomial PUnit.{u+1} (ULift.{u} ℤ)))))).flip.of_iso
+    (terminal.from (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial PUnit.{u+1} (ULift.{u} ℤ)))))).flip.of_iso
     (Iso.refl _) (Iso.refl _) (Iso.refl _) e ?_ ?_ ?_ ?_
   · exact (Category.id_comp _).symm
   · exact (Category.id_comp _).symm
-  · exact specULiftZIsTerminal.hom_ext _ _
-  · exact specULiftZIsTerminal.hom_ext _ _
+  · exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
+  · exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
 
 /-- **`𝔸¹_S ⟶ S` is smooth of relative dimension one**, as the base change of
 `Spec ℤ[x] ⟶ Spec ℤ`. -/
-instance smoothOfRelativeDimension_line (S : Scheme.{u}) :
-    SmoothOfRelativeDimension 1 (𝔸(PUnit.{u+1}; S) ↘ S) := by
-  refine (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
+instance smoothOfRelativeDimension_line (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1 (𝔸(PUnit.{u+1}; S) ↘ S) := by
+  refine (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
     (isPullback_line S) ?_
-  rw [HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)]
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.SmoothOfRelativeDimension 1)]
   refine RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _ ?_
   change (algebraMap (ULift.{u} ℤ)
     (MvPolynomial PUnit.{u+1} (ULift.{u} ℤ))).IsStandardSmoothOfRelativeDimension 1
@@ -108,19 +110,20 @@ instance smoothOfRelativeDimension_line (S : Scheme.{u}) :
 
 /-- **`Ω_{𝔸¹_S/S} ≅ 𝒪_{𝔸¹_S}`**, free on `dx`: the formation of differentials commutes with
 the base change `𝔸¹_S = S ×_{Spec ℤ} 𝔸¹_ℤ` ([Stacks, Tag 01V0]). -/
-def relativeDifferentialsIsoUnit (S : Scheme.{u}) :
+def relativeDifferentialsIsoUnit (S : AlgebraicGeometry.Scheme.{u}) :
     Scheme.Hom.relativeDifferentials (𝔸(PUnit.{u+1}; S) ↘ S) ≅
       SheafOfModules.unit 𝔸(PUnit.{u+1}; S).ringCatSheaf :=
   haveI := Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback _ _ _ _ (isPullback_line S)
   (asIso (Scheme.Hom.relativeDifferentialsMap _ _ _ _ (isPullback_line S).w)).symm ≪≫
-    (Scheme.Modules.pullback _).mapIso relativeDifferentialsLineIso ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback _).mapIso relativeDifferentialsLineIso ≪≫
     (Stacks.PullbackAlgebra.pullbackUnitIso
-        (AffineSpace.toSpecMvPoly PUnit.{u+1} S).toLRSHom.toShHom :
-      (Scheme.Modules.pullback (AffineSpace.toSpecMvPoly PUnit.{u+1} S)).obj
-          (SheafOfModules.unit (Spec (CommRingCat.of
+        (AlgebraicGeometry.AffineSpace.toSpecMvPoly PUnit.{u+1} S).toLRSHom.toShHom :
+      (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.AffineSpace.toSpecMvPoly PUnit.{u+1} S)).obj
+          (SheafOfModules.unit (AlgebraicGeometry.Spec (CommRingCat.of
             (MvPolynomial PUnit.{u+1} (ULift.{u} ℤ)))).ringCatSheaf) ≅
         SheafOfModules.unit 𝔸(PUnit.{u+1}; S).ringCatSheaf)
 
 end AlgebraicGeometry.AffineSpace
 
 end
+end Stacks

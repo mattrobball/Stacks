@@ -33,15 +33,17 @@ an étale-local spreading of a splitting of the fibre (see
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0A1B, clause (1).**  Let `f : X ⟶ Y` be a proper morphism of algebraic spaces with
@@ -54,7 +56,7 @@ the normalization of Y in X (Stacks 0822), with f = pi o f', is proper and its g
 are connected"]
 theorem isProper_and_connectedPullback_toNormalizationInQcqs (f : X ⟶ Y)
     (hf : IsProper B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     IsProper B S hS
         (toNormalizationInQcqs f hf.2.1.2 (isQuasiSeparated_of_isSeparated B S hS hf.1)).hom ∧
       ∀ y : GeometricPoint B S hS (normalizationInQcqs B S hS f hf.2.1.2
@@ -77,3 +79,4 @@ theorem isProper_and_connectedPullback_toNormalizationInQcqs (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -80,7 +80,7 @@ def homComplexRestrictCoextendIso (φ : O ⟶ O')
           (ComplexShape.up ℤ)).obj L) I ≅
       CochainComplex.HomComplex L
         (((coextendScalars.{u} φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
-  (restrictScalars_coextendScalars_adjunction φ).homComplexIso L I
+  (CategoryTheory.Adjunction.homComplexIso (restrictScalars_coextendScalars_adjunction φ) L I)
 
 /-- The isomorphism `homComplexRestrictCoextendIso φ L I` sends a cochain `z` of degree `n` to the
 cochain whose component from `p` to `q` is the image of the component `z.v p q hpq` under the

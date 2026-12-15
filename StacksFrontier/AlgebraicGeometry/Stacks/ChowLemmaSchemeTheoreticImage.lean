@@ -41,15 +41,17 @@ situation of Stacks 0CQ8.
 * [Stacks Project, Tag 0CPT](https://stacks.math.columbia.edu/tag/0CPT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A universally closed immersion of algebraic spaces is a closed immersion.** Every
 represented base change is an immersion of schemes which is universally closed, hence has closed
@@ -72,8 +74,9 @@ theorem isClosedImmersion_of_isImmersion_of_universallyClosed
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A universally closed immersion of algebraic stacks is a closed immersion.** Both are
 conditions on the algebraic spaces representing the base changes along scheme-valued points
@@ -95,7 +98,7 @@ factors, and it lies in every substack, closed under isomorphism, through which 
 theorem eq_essImage_of_isSchemeTheoreticImage_of_isClosedImmersion
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : IsClosedImmersion B S hS f)
     {P : ObjectProperty 𝒴.val.val.obj} (hP : IsSchemeTheoreticImage f P) :
-    P = (CatFiberedInGroupoids.homFunctor f.hom).essImage := by
+    P = (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage := by
   refine le_antisymm (hP.2.2 _ (isClosedSubstack_essImage f hf)
     ((factorsThroughSubstack_iff_forall f).2 fun x => ⟨x, ⟨Iso.refl _⟩⟩)) ?_
   have : P.IsClosedUnderIsomorphisms := hP.1.1
@@ -107,28 +110,28 @@ the underlying categories and `u ≫ p` is 2-isomorphic to a gerbe `g`, then `p`
 (Stacks 06P0). -/
 theorem isGerbeOver_of_isEquivalence_comp {𝒲 𝒬 𝒱 : AlgebraicStacks.{u, w} B S hS}
     (u : 𝒲 ⟶ 𝒬) (p : 𝒬 ⟶ 𝒱) (g : 𝒲 ⟶ 𝒱)
-    (hu : (CatFiberedInGroupoids.homFunctor u.hom).IsEquivalence) (η : u ≫ p ≅ g)
+    (hu : (CategoryTheory.CatFiberedInGroupoids.homFunctor u.hom).IsEquivalence) (η : u ≫ p ≅ g)
     (hg : IsGerbeOver B S hS g) : IsGerbeOver B S hS p := by
   set q := 𝒱.val.val.p
-  set a := CatFiberedInGroupoids.homFunctor u.hom
-  set F' := CatFiberedInGroupoids.homFunctor p.hom
-  have hup : CatFiberedInGroupoids.homFunctor (u ≫ p).hom ⋙ q = 𝒲.val.val.p :=
-    CatFiberedInGroupoids.homFunctor_comp_p (u ≫ p).hom
-  have hgp : CatFiberedInGroupoids.homFunctor g.hom ⋙ q = 𝒲.val.val.p :=
-    CatFiberedInGroupoids.homFunctor_comp_p g.hom
+  set a := CategoryTheory.CatFiberedInGroupoids.homFunctor u.hom
+  set F' := CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom
+  have hup : CategoryTheory.CatFiberedInGroupoids.homFunctor (u ≫ p).hom ⋙ q = 𝒲.val.val.p :=
+    CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (u ≫ p).hom
+  have hgp : CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ q = 𝒲.val.val.p :=
+    CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom
   have hcomp : CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS) q (a ⋙ F') := by
     have h := hg.of_verticalNatIso (hgp.trans hup.symm) (underlyingIso B S hS η).symm
-      (Functor.IsVerticalNatTrans.inv q (underlyingIso B S hS η)
+      (CategoryTheory.Functor.IsVerticalNatTrans.inv q (underlyingIso B S hS η)
         (isVerticalNatTrans_underlyingIso B S hS η))
     exact h
-  have hpP : F' ⋙ q = 𝒬.val.val.p := CatFiberedInGroupoids.homFunctor_comp_p p.hom
+  have hpP : F' ⋙ q = 𝒬.val.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p.hom
   have hpa : (a ⋙ F') ⋙ q = 𝒲.val.val.p := by
     rw [Functor.assoc, hpP]
-    exact CatFiberedInGroupoids.homFunctor_comp_p u.hom
+    exact CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p u.hom
   obtain ⟨e⟩ := StacksRepresentableCFG.nonempty_isEquivalenceOver_of_isEquivalence
     𝒲.val.isFiberedInGroupoids 𝒬.val.isFiberedInGroupoids a
-    (CatFiberedInGroupoids.homFunctor_comp_p u.hom) hu
-  have e' : Functor.IsEquivalenceOver ((a ⋙ F') ⋙ q) (F' ⋙ q) a := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p u.hom) hu
+  have e' : CategoryTheory.Functor.IsEquivalenceOver ((a ⋙ F') ⋙ q) (F' ⋙ q) a := by
     rw [hpa, hpP]
     exact e
   exact CategoryTheory.IsGerbeOver.of_isEquivalenceOver_base rfl e' hcomp
@@ -136,3 +139,4 @@ theorem isGerbeOver_of_isEquivalence_comp {𝒲 𝒬 𝒱 : AlgebraicStacks.{u, 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

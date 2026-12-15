@@ -130,6 +130,7 @@ lift.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -139,8 +140,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -222,7 +223,7 @@ variable {F F' : SheafOfModules.{u} (structureSheaf S)}
 as a linear equivalence over the ring `Γ(T, 𝒪_T)` of sections of the structure sheaf there. -/
 def crysSectionsEquivOfIso (e : F ≅ F') (B : CrystallineThickening S) :
     F.val.obj (op B) ≃ₗ[crysSheafRing S B.obj] F'.val.obj (op B) :=
-  ((SheafOfModules.evaluation (structureSheaf S) (op B)).mapIso e).toLinearEquiv
+  ((_root_.SheafOfModules.evaluation (structureSheaf S) (op B)).mapIso e).toLinearEquiv
 
 /-- The equivalence of sections of an isomorphism is the isomorphism, on sections. -/
 @[simp]
@@ -416,3 +417,4 @@ theorem bijective_levelExtensionSectionsMap_of_restrictIso {A : Type u} [CommRin
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

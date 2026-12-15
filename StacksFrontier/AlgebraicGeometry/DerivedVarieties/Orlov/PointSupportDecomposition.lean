@@ -53,7 +53,7 @@ variable {C D : Type*} [Category C] [Category D] [Preadditive C] [Preadditive D]
   (Φ : C ⥤ D) [Φ.Additive] {J : Type} [Finite J] {A : J → C} [HasBiproduct A]
 
 /-- An additive functor which kills every summand of a finite biproduct kills the biproduct. -/
-theorem isZero_obj_biproduct_of_isZero (h : ∀ j, IsZero (Φ.obj (A j))) :
+theorem _root_.Stacks.CategoryTheory.Limits.isZero_obj_biproduct_of_isZero (h : ∀ j, IsZero (Φ.obj (A j))) :
     IsZero (Φ.obj (⨁ A)) := by
   have := Fintype.ofFinite J
   rw [IsZero.iff_id_eq_zero, ← Φ.map_id, ← biproduct.total, Φ.map_sum]
@@ -63,7 +63,7 @@ theorem isZero_obj_biproduct_of_isZero (h : ∀ j, IsZero (Φ.obj (A j))) :
 /-- **An additive functor inverts `biproduct.desc f` if it kills all summands but one.** If
 `Φ (A j) = 0` for `j ≠ i` and `Φ (f i)` is an isomorphism, then `Φ (biproduct.desc f)` is an
 isomorphism: `Φ` sends the inclusion of the `i`-th summand to an isomorphism. -/
-theorem isIso_map_biproduct_desc_of_isZero {B : C} (f : ∀ j, A j ⟶ B) (i : J)
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_map_biproduct_desc_of_isZero {B : C} (f : ∀ j, A j ⟶ B) (i : J)
     (h : ∀ j, j ≠ i → IsZero (Φ.obj (A j))) [IsIso (Φ.map (f i))] :
     IsIso (Φ.map (biproduct.desc f)) := by
   have := Fintype.ofFinite J
@@ -88,34 +88,34 @@ variable {X : TopCat.{u}} (U : Opens X) (O : Sheaf (Opens.grothendieckTopology X
 /-- **The counit `j_!(j^*G) ⟶ G` is an isomorphism on stalks at points of `U`**: `j^*` of it is
 split by the unit, which is invertible, and stalks at points of `U` are stalks of the
 restriction. -/
-theorem isIso_stalk_counit_app_of_mem (G : SheafOfModules.{u} O) (x : X) (hx : x ∈ U) :
+theorem _root_.Stacks.ExtensionByZeroModules.isIso_stalk_counit_app_of_mem (G : SheafOfModules.{u} O) (x : X) (hx : x ∈ U) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((toAb O).map ((jShriekAdjunction U O).counit.app G))) := by
-  have := isIso_jShriekAdjunction_unit U O
-  set φ := (jShriekAdjunction U O).counit.app G
-  have hR : IsIso ((jStar U O).map φ) :=
-    isIso_of_hom_comp_eq_id _ ((jShriekAdjunction U O).right_triangle_components G)
-  have hwhisk : IsIso (Functor.whiskerLeft (TopCat.Presheaf.imF U).op ((toAb O).map φ)) := by
-    rw [← toAb_jStar_map U O φ]
-    exact Functor.map_isIso (toAb (resRing U O)) ((jStar U O).map φ)
-  have hw : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (⟨x, hx⟩ : Usp U)).map
-      (Functor.whiskerLeft (TopCat.Presheaf.imF U).op ((toAb O).map φ))) :=
+      ((Stacks.ExtensionByZeroModules.toAb O).map ((Stacks.ExtensionByZeroModules.jShriekAdjunction U O).counit.app G))) := by
+  have := Stacks.ExtensionByZeroModules.isIso_jShriekAdjunction_unit U O
+  set φ := (Stacks.ExtensionByZeroModules.jShriekAdjunction U O).counit.app G
+  have hR : IsIso ((Stacks.ExtensionByZeroModules.jStar U O).map φ) :=
+    isIso_of_hom_comp_eq_id _ ((Stacks.ExtensionByZeroModules.jShriekAdjunction U O).right_triangle_components G)
+  have hwhisk : IsIso (Functor.whiskerLeft (Stacks.TopCat.Presheaf.imF U).op ((Stacks.ExtensionByZeroModules.toAb O).map φ)) := by
+    rw [← Stacks.ExtensionByZeroModules.toAb_jStar_map U O φ]
+    exact Functor.map_isIso (Stacks.ExtensionByZeroModules.toAb (Stacks.ExtensionByZeroModules.resRing U O)) ((Stacks.ExtensionByZeroModules.jStar U O).map φ)
+  have hw : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (⟨x, hx⟩ : Stacks.ExtensionByZeroModules.Usp U)).map
+      (Functor.whiskerLeft (Stacks.TopCat.Presheaf.imF U).op ((Stacks.ExtensionByZeroModules.toAb O).map φ))) :=
     Functor.map_isIso _ _
-  simpa using (TopCat.Presheaf.isIso_stalkFunctor_map_whiskerLeft_iff U _ _
-    ((toAb O).map φ) ⟨x, hx⟩).mp hw
+  simpa using (Stacks.TopCat.Presheaf.isIso_stalkFunctor_map_whiskerLeft_iff U _ _
+    ((Stacks.ExtensionByZeroModules.toAb O).map φ) ⟨x, hx⟩).mp hw
 
 end ExtensionByZeroModules
 
 namespace Stacks.AlgebraicGeometry.DerivedVarieties.Orlov
 
-open _root_.AlgebraicGeometry ExtensionByZeroModules
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry _root_.ExtensionByZeroModules
 
 /-- **A retract of a coherent module is coherent**: if `s ≫ p = 𝟙 A` with `s : A ⟶ F` and `F`
 coherent, then `A` is the kernel of the endomorphism `𝟙 F - p ≫ s` of `F`, hence coherent
 ([Stacks, Tag 01BY]). -/
 theorem isCoherent_of_comp_eq_id {T : Type u} [TopologicalSpace T]
     {R : Sheaf (Opens.grothendieckTopology T) RingCat.{u}} {A F : SheafOfModules.{u} R}
-    (s : A ⟶ F) (p : F ⟶ A) (hsp : s ≫ p = 𝟙 A) (hF : F.IsCoherent) : A.IsCoherent := by
+    (s : A ⟶ F) (p : F ⟶ A) (hsp : s ≫ p = 𝟙 A) (hF : (Root.SheafOfModules.IsCoherent F)) : (Root.SheafOfModules.IsCoherent A) := by
   let q : F ⟶ F := 𝟙 F - p ≫ s
   have hkq := Stacks.AlgebraicGeometry.ProperMapping.isCoherent_kernel hF hF q
   have hsq : s ≫ q = 0 := by
@@ -182,19 +182,19 @@ private theorem exists_isAffineOpen_inter_eq_singleton [NoetherianSpace X] {S : 
 /-- The counit `j_! j^* 𝓕 ⟶ 𝓕` is an isomorphism on stalks (as modules) at points of `U`. -/
 private theorem isIso_stalkFunctor_map_counit_app_of_mem (U : X.Opens)
     (𝓕 : SheafOfModules X.ringCatSheaf) (y : X) (hy : y ∈ U) :
-    IsIso ((_root_.AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf y).map
-      ((jShriekAdjunction U X.ringCatSheaf).counit.app 𝓕)) := by
-  set φ := (_root_.AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf y).map
-    ((jShriekAdjunction U X.ringCatSheaf).counit.app 𝓕)
+    IsIso ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf y).map
+      ((ExtensionByZeroModules.jShriekAdjunction U X.ringCatSheaf).counit.app 𝓕)) := by
+  set φ := (AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf y).map
+    ((ExtensionByZeroModules.jShriekAdjunction U X.ringCatSheaf).counit.app 𝓕)
   have : IsIso ((forget₂ _ AddCommGrpCat.{u}).map φ) :=
-    isIso_stalk_counit_app_of_mem U X.ringCatSheaf 𝓕 y hy
+    ExtensionByZeroModules.isIso_stalk_counit_app_of_mem U X.ringCatSheaf 𝓕 y hy
   exact isIso_of_reflects_iso _ (forget₂ _ AddCommGrpCat.{u})
 
 /-- The support of the extension by zero `j_!(j^*𝓕)` of the restriction of `𝓕` to an open `U` is
 `U ∩ Supp(𝓕)`. -/
 private theorem supp_jShriek_obj_jStar_obj (U : X.Opens) (𝓕 : X.Modules) :
     SheafOfModules.supp
-        ((jShriek U X.ringCatSheaf).obj ((jStar U X.ringCatSheaf).obj 𝓕) : X.Modules) =
+        ((ExtensionByZeroModules.jShriek U X.ringCatSheaf).obj ((ExtensionByZeroModules.jStar U X.ringCatSheaf).obj 𝓕) : X.Modules) =
       (U : Set X) ∩ SheafOfModules.supp 𝓕 := by
   let O := X.ringCatSheaf
   let ι : X.Modules ⥤ SheafOfModules.{u} O := { obj := fun M => M, map := fun f => f }
@@ -202,14 +202,14 @@ private theorem supp_jShriek_obj_jStar_obj (U : X.Opens) (𝓕 : X.Modules) :
   refine (mem_supp_iff_not_isZero_stalkFunctor X _ y).trans ?_
   rw [Set.mem_inter_iff, mem_supp_iff_not_isZero_stalkFunctor]
   by_cases hy : y ∈ U
-  · let ε : ((jShriek U O).obj ((jStar U O).obj 𝓕) : X.Modules) ⟶ 𝓕 :=
-      (jShriekAdjunction U O).counit.app 𝓕
-    let Φ : X.Modules ⥤ _ := ι ⋙ _root_.AlgebraicGeometry.SheafOfModules.stalkFunctor O y
+  · let ε : ((ExtensionByZeroModules.jShriek U O).obj ((ExtensionByZeroModules.jStar U O).obj 𝓕) : X.Modules) ⟶ 𝓕 :=
+      (ExtensionByZeroModules.jShriekAdjunction U O).counit.app 𝓕
+    let Φ : X.Modules ⥤ _ := ι ⋙ AlgebraicGeometry.SheafOfModules.stalkFunctor O y
     have : IsIso (Φ.map ε) := isIso_stalkFunctor_map_counit_app_of_mem U 𝓕 y hy
     exact ⟨fun h => ⟨hy, fun h0 => h (h0.of_iso (asIso (Φ.map ε)))⟩,
       fun h h0 => h.2 (h0.of_iso (asIso (Φ.map ε)).symm)⟩
-  · exact ⟨fun h => (h ((_root_.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff
-      O y _).2 (isZero_stalk_jShriek U O _ y hy))).elim, fun h => (hy h.1).elim⟩
+  · exact ⟨fun h => (h ((AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff
+      O y _).2 (ExtensionByZeroModules.isZero_stalk_jShriek U O _ y hy))).elim, fun h => (hy h.1).elim⟩
 
 /-- **A coherent module with zero-dimensional support is a finite sum of coherent modules each
 supported at one closed point inside an affine open.** Let `X` be a scheme with Noetherian
@@ -219,13 +219,13 @@ underlying space and `𝓕` a coherent `𝒪_X`-module with `dim Supp(𝓕) ≤ 
 zero-dimensional support), such that `𝓕 ≅ ⨁ᵢ 𝓕ᵢ i`. The summand `𝓕ᵢ i` is `j_{i!} j_i^* 𝓕` for
 the inclusion `j_i : U i → X`. -/
 theorem exists_iso_biproduct_of_topologicalKrullDim_supp_le_zero [NoetherianSpace X]
-    (𝓕 : X.Modules) (h𝓕 : 𝓕.IsCoherent)
+    (𝓕 : X.Modules) (h𝓕 : (Root.SheafOfModules.IsCoherent 𝓕))
     (hdim : topologicalKrullDim (SheafOfModules.supp 𝓕) ≤ 0) :
     ∃ (n : ℕ) (𝓕ᵢ : Fin n → X.Modules) (U : Fin n → X.affineOpens) (x : Fin n → X),
       Function.Injective x ∧ Set.range x = SheafOfModules.supp 𝓕 ∧
       (∀ i, IsClosed ({x i} : Set X)) ∧ (∀ i, x i ∈ (U i : X.Opens)) ∧
       (∀ i, ((U i : X.Opens) : Set X) ∩ SheafOfModules.supp 𝓕 = {x i}) ∧
-      (∀ i, (𝓕ᵢ i).IsCoherent) ∧ (∀ i, SheafOfModules.supp (𝓕ᵢ i) = {x i}) ∧
+      (∀ i, (Root.SheafOfModules.IsCoherent (𝓕ᵢ i))) ∧ (∀ i, SheafOfModules.supp (𝓕ᵢ i) = {x i}) ∧
       (∀ i, topologicalKrullDim (SheafOfModules.supp (𝓕ᵢ i)) = 0) ∧
       Nonempty (𝓕 ≅ ⨁ 𝓕ᵢ) := by
   classical
@@ -233,12 +233,12 @@ theorem exists_iso_biproduct_of_topologicalKrullDim_supp_le_zero [NoetherianSpac
     (Stacks.AlgebraicGeometry.DevissageNoetherian.isClosed_supp_of_isCoherent 𝓕 h𝓕) hdim
   have hxS : ∀ i, x i ∈ SheafOfModules.supp 𝓕 := fun i => hrange.subset (Set.mem_range_self i)
   let O := X.ringCatSheaf
-  let 𝓕ᵢ : Fin n → X.Modules := fun i => (jShriek (W i) O).obj ((jStar (W i) O).obj 𝓕)
-  let ε : ∀ i, 𝓕ᵢ i ⟶ 𝓕 := fun i => (jShriekAdjunction (W i) O).counit.app 𝓕
+  let 𝓕ᵢ : Fin n → X.Modules := fun i => (ExtensionByZeroModules.jShriek (W i) O).obj ((ExtensionByZeroModules.jStar (W i) O).obj 𝓕)
+  let ε : ∀ i, 𝓕ᵢ i ⟶ 𝓕 := fun i => (ExtensionByZeroModules.jShriekAdjunction (W i) O).counit.app 𝓕
   let ι : X.Modules ⥤ SheafOfModules.{u} O := { obj := fun M => M, map := fun f => f }
   have : ι.Additive := ⟨rfl⟩
   let Φ : ∀ y : X, X.Modules ⥤ _ := fun y =>
-    ι ⋙ _root_.AlgebraicGeometry.SheafOfModules.stalkFunctor O y
+    ι ⋙ AlgebraicGeometry.SheafOfModules.stalkFunctor O y
   have hsupp : ∀ i, SheafOfModules.supp (𝓕ᵢ i) = {x i} := fun i =>
     (supp_jShriek_obj_jStar_obj (W i) 𝓕).trans (hWS i)
   have hzero : ∀ i y, y ≠ x i → IsZero ((Φ y).obj (𝓕ᵢ i)) := fun i y hy =>
@@ -246,16 +246,16 @@ theorem exists_iso_biproduct_of_topologicalKrullDim_supp_le_zero [NoetherianSpac
   have hσ : IsIso (biproduct.desc ε) := by
     suffices IsIso (ι.map (biproduct.desc ε)) from
       (show ι.FullyFaithful from { preimage := fun f => f }).isIso_of_isIso_map _
-    rw [_root_.AlgebraicGeometry.SheafOfModules.isIso_iff_forall_isIso_stalkFunctor_map]
+    rw [AlgebraicGeometry.SheafOfModules.isIso_iff_forall_isIso_stalkFunctor_map]
     intro y
     change IsIso ((Φ y).map (biproduct.desc ε))
     by_cases hyS : y ∈ SheafOfModules.supp 𝓕
     · obtain ⟨i, rfl⟩ : y ∈ Set.range x := hrange ▸ hyS
       have : IsIso ((Φ (x i)).map (ε i)) :=
         isIso_stalkFunctor_map_counit_app_of_mem (W i) 𝓕 (x i) (hxW i)
-      exact isIso_map_biproduct_desc_of_isZero (Φ (x i)) ε i
+      exact CategoryTheory.Limits.isIso_map_biproduct_desc_of_isZero (Φ (x i)) ε i
         fun j hj => hzero j (x i) fun h => hj (hxinj h).symm
-    · exact (isZero_obj_biproduct_of_isZero (Φ y)
+    · exact (CategoryTheory.Limits.isZero_obj_biproduct_of_isZero (Φ y)
         fun j => hzero j y fun h => hyS (h ▸ hxS j)).isIso
         (not_imp_comm.1 (mem_supp_iff_not_isZero_stalkFunctor X 𝓕 y).2 hyS) _
   refine ⟨n, 𝓕ᵢ, fun i => ⟨W i, hWaff i⟩, x, hxinj, hrange, hcl, hxW, hWS, fun i => ?_, hsupp,

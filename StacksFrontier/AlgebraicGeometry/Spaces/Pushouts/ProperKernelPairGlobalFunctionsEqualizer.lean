@@ -53,15 +53,17 @@ across the bare definitions the kernel does not finish in the default budget.
 * [Stacks Project, Tag 0GHL](https://stacks.math.columbia.edu/tag/0GHL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Fibres over a chart of `X'` identified with a fibre over a chart of `X` -/
 
@@ -376,7 +378,7 @@ theorem globalFunctionsEqualizer_cech (V : SmallEtale B S hS X.obj) :
 
 /-- The structure morphism of the degree-zero term of the Čech nerve of `π` to `X'` is proper. -/
 theorem isProper_cechBase_zero
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
     IsProper B S hS (cechBase (kernelPairSpecπ hg) (op ⦋0⦌)).hom := by
   have : IsIso (cechProj (kernelPairSpecπ hg) (n := op ⦋0⦌) 0).hom :=
     inferInstanceAs (IsIso ((ObjectProperty.ι _).map (cechProj (kernelPairSpecπ hg) 0)))
@@ -385,7 +387,7 @@ theorem isProper_cechBase_zero
 
 /-- The structure morphism of the degree-one term of the Čech nerve of `π` to `X'` is proper. -/
 theorem isProper_cechBase_one
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
     IsProper B S hS (cechBase (kernelPairSpecπ hg) (op ⦋1⦌)).hom := by
   have : IsIso (cechOneIso hg).hom.hom :=
     inferInstanceAs (IsIso ((ObjectProperty.ι _).map (cechOneIso hg).hom))
@@ -591,3 +593,4 @@ theorem properKernelPairCoequalizers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

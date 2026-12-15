@@ -55,6 +55,7 @@ the two lifting proofs above.
 * [Stacks Project, Tag 07M2](https://stacks.math.columbia.edu/tag/07M2)
 -/
 
+namespace Stacks
 open Polynomial
 
 universe u v
@@ -678,3 +679,5 @@ theorem counterexample_to_etale_lift_without_isUnit_leadingCoeff :
     (isUnit_iff_exists_inv.mpr ⟨h, by simpa only [Polynomial.map_one] using hfactor.symm⟩)
 
 end Counterexample
+end
+end Stacks

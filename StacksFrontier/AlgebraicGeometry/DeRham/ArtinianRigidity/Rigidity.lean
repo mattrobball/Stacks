@@ -103,11 +103,11 @@ theorem quasiIso_sections_of_quasiIso_deRhamComplexMap
           (ConcreteCategory.congr_hom (appLE_comp_app q p e) r).symm
       QuasiIso (KaehlerDifferential.deRhamComplexMap Γ(S, V) Γ(X, U) Γ(Y, q ⁻¹ᵁ U))) :
     QuasiIso (((abelianSections.{u, u} X.carrier U).mapHomologicalComplex
-      (ComplexShape.up ℕ)).map (Scheme.Hom.deRhamAbelianPushforwardMap q p (q ≫ p) (𝟙 S)
+      (ComplexShape.up ℕ)).map (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap q p (q ≫ p) (𝟙 S)
         (comp_comp_id q p))) := by
   have hring := ringDeRhamAbSquareMap_triangle_eq q p hU hU' hV e
   have hsq : ((abelianSections.{u, u} X.carrier U).mapHomologicalComplex
-      (ComplexShape.up ℕ)).map (Scheme.Hom.deRhamAbelianPushforwardMap q p (q ≫ p) (𝟙 S)
+      (ComplexShape.up ℕ)).map (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMap q p (q ≫ p) (𝟙 S)
         (comp_comp_id q p)) =
       (deRhamSectionsAbComplexIso p hU hV e).inv ≫
         ringDeRhamAbSquareMap q p (q ≫ p) (𝟙 S) hU hU' hV hV e

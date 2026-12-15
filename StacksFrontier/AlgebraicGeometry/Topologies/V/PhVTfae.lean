@@ -127,13 +127,15 @@ quasi-compactness of the stratum has to be read off the finite type clause of
 * [Stacks Project, Tag 0DBG](https://stacks.math.columbia.edu/tag/0DBG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A family of morphisms to an affine scheme `T` which is refined by a standard V covering is
 refined by a standard V covering all of whose members are *affine opens* of members of the
@@ -147,15 +149,15 @@ ranges over the (finite) index set, form the asserted covering. The lifting prop
 them because the spectrum of a valuation ring has a unique closed point to which every point
 specializes, so a morphism from it into `X (ρ.s₀ j)` has image inside any open containing the
 image of that closed point. -/
-theorem exists_isStandardVCovering_affineOpen_refinement {T : Scheme.{u}} [IsAffine T]
-    {I : Type v} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} {J : Type w} [Finite J]
-    {Y : J → Scheme.{u}} [∀ j, IsAffine (Y j)] {g : ∀ j, Y j ⟶ T}
+theorem exists_isStandardVCovering_affineOpen_refinement {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T} {J : Type w} [Finite J]
+    {Y : J → AlgebraicGeometry.Scheme.{u}} [∀ j, AlgebraicGeometry.IsAffine (Y j)] {g : ∀ j, Y j ⟶ T}
     (hg : IsStandardVCovering Y g)
     (ρ : ({ I₀ := J, X := Y, f := g } : PreZeroHypercover.{w} T).Hom
       ({ I₀ := I, X := X, f := f } : PreZeroHypercover.{v} T)) :
-    ∃ (K : Type max u w) (A : K → Scheme.{u}) (idx : K → I) (a : ∀ κ, A κ ⟶ X (idx κ))
-      (hK : Finite K) (hA : ∀ κ, IsAffine (A κ)),
-      (∀ κ, IsOpenImmersion (a κ)) ∧
+    ∃ (K : Type max u w) (A : K → AlgebraicGeometry.Scheme.{u}) (idx : K → I) (a : ∀ κ, A κ ⟶ X (idx κ))
+      (hK : Finite K) (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ)),
+      (∀ κ, AlgebraicGeometry.IsOpenImmersion (a κ)) ∧
         @IsStandardVCovering T _ K hK A hA fun κ ↦ a κ ≫ f (idx κ) := by
   classical
   -- An affine open cover of the member of the given family that `Y j` factors through.
@@ -165,10 +167,10 @@ theorem exists_isStandardVCovering_affineOpen_refinement {T : Scheme.{u}} [IsAff
       Set.range (ρ.h₀ j).base ⊆ ⋃ c ∈ S, Set.range ((𝒞 j).f c).base := by
     intro j
     refine (isCompact_range (ρ.h₀ j).continuous).elim_finite_subcover
-      (fun c ↦ Set.range ((𝒞 j).f c).base) (fun c ↦ IsOpenImmersion.isOpen_range _)
+      (fun c ↦ Set.range ((𝒞 j).f c).base) (fun c ↦ AlgebraicGeometry.IsOpenImmersion.isOpen_range _)
       fun x _ ↦ Set.mem_iUnion.mpr ⟨(𝒞 j).idx x, (𝒞 j).covers x⟩
   choose S hS using hsubcover
-  refine ⟨Σ j : J, {c : (𝒞 j).I₀ // c ∈ S j}, fun κ ↦ Spec ((𝒞 κ.1).X κ.2.val),
+  refine ⟨Σ j : J, {c : (𝒞 j).I₀ // c ∈ S j}, fun κ ↦ AlgebraicGeometry.Spec ((𝒞 κ.1).X κ.2.val),
     fun κ ↦ ρ.s₀ κ.1, fun κ ↦ (𝒞 κ.1).f κ.2.val, inferInstance, fun _ ↦ inferInstance,
     fun _ ↦ inferInstance, ?_⟩
   intro V _ _ _ gV
@@ -181,14 +183,14 @@ theorem exists_isStandardVCovering_affineOpen_refinement {T : Scheme.{u}} [IsAff
   have hrange : Set.range (h ≫ ρ.h₀ j).base ⊆ Set.range ((𝒞 j).f c).base := by
     rintro _ ⟨w, rfl⟩
     exact ((IsLocalRing.specializes_closedPoint w).map (h ≫ ρ.h₀ j).continuous).mem_open
-      (IsOpenImmersion.isOpen_range _) hc
+      (AlgebraicGeometry.IsOpenImmersion.isOpen_range _) hc
   refine ⟨W, inferInstance, inferInstance, inferInstance, e, he, ⟨j, c, hcS⟩,
-    IsOpenImmersion.lift ((𝒞 j).f c) (h ≫ ρ.h₀ j) hrange, ?_⟩
-  calc Spec.map (CommRingCat.ofHom e) ≫ gV = h ≫ g j := hcomm
+    AlgebraicGeometry.IsOpenImmersion.lift ((𝒞 j).f c) (h ≫ ρ.h₀ j) hrange, ?_⟩
+  calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom e) ≫ gV = h ≫ g j := hcomm
     _ = (h ≫ ρ.h₀ j) ≫ f (ρ.s₀ j) := by rw [Category.assoc, hfac]
-    _ = (IsOpenImmersion.lift ((𝒞 j).f c) (h ≫ ρ.h₀ j) hrange ≫ (𝒞 j).f c) ≫ f (ρ.s₀ j) := by
-      rw [IsOpenImmersion.lift_fac]
-    _ = IsOpenImmersion.lift ((𝒞 j).f c) (h ≫ ρ.h₀ j) hrange ≫ (𝒞 j).f c ≫ f (ρ.s₀ j) :=
+    _ = (AlgebraicGeometry.IsOpenImmersion.lift ((𝒞 j).f c) (h ≫ ρ.h₀ j) hrange ≫ (𝒞 j).f c) ≫ f (ρ.s₀ j) := by
+      rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
+    _ = AlgebraicGeometry.IsOpenImmersion.lift ((𝒞 j).f c) (h ≫ ρ.h₀ j) hrange ≫ (𝒞 j).f c ≫ f (ρ.s₀ j) :=
       Category.assoc _ _ _
 
 /-- The remaining input to Stacks 0ETR: every standard V covering of an affine scheme whose
@@ -198,8 +200,8 @@ This is the case the Stacks proof of 0ETR reduces to, and the only one of its st
 the flattening machinery: one stratifies the base by generic flatness, flattens the family by
 an admissible blowup, and recognizes the result as an fppf and hence a ph covering. -/
 def StandardVCoveringHasPHRefinement : Prop :=
-  ∀ (U : Scheme.{u}) (hU : IsAffine U) (K : Type u) (hK : Finite K) (A : K → Scheme.{u})
-    (hA : ∀ κ, IsAffine (A κ)) (a : ∀ κ, A κ ⟶ U), (∀ κ, LocallyOfFinitePresentation (a κ)) →
+  ∀ (U : AlgebraicGeometry.Scheme.{u}) (hU : AlgebraicGeometry.IsAffine U) (K : Type u) (hK : Finite K) (A : K → AlgebraicGeometry.Scheme.{u})
+    (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ)) (a : ∀ κ, A κ ⟶ U), (∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ)) →
       @IsStandardVCovering U hU K hK A hA a →
         ∃ 𝒱 : PreZeroHypercover.{u} U, @StandardPHCovering 𝒱.I₀ U hU 𝒱.X 𝒱.f ∧
           Nonempty (𝒱.Hom ({ I₀ := K, X := A, f := a } : PreZeroHypercover.{u} U))
@@ -214,17 +216,17 @@ standard V covering consisting of affine opens of the pulled back members. Those
 of finite presentation over `U`, so the hypothesis refines them by a standard ph covering, and
 composing refinements gives the one required by the definition of a ph covering. -/
 theorem isPHCovering_of_isVCovering (H : StandardVCoveringHasPHRefinement.{u})
-    {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i)) (hV : IsVCovering X f) :
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) (hV : IsVCovering X f) :
     IsPHCovering X f := by
   refine ⟨fun i ↦ have := hfp i; inferInstance, fun U hU ↦ ?_⟩
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   obtain ⟨𝒰, hfinite, haffine, hstd, ⟨ρ⟩⟩ := hV U hU
   have : Finite 𝒰.I₀ := hfinite
-  have : ∀ j, IsAffine (𝒰.X j) := haffine
+  have : ∀ j, AlgebraicGeometry.IsAffine (𝒰.X j) := haffine
   obtain ⟨K, A, idx, a, hK, hA, hopen, hstdV⟩ :=
     exists_isStandardVCovering_affineOpen_refinement (T := U.toScheme) hstd ρ
-  have hlfp : ∀ κ, LocallyOfFinitePresentation (a κ ≫ pullback.snd (f (idx κ)) U.ι) := by
+  have hlfp : ∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ ≫ pullback.snd (f (idx κ)) U.ι) := by
     intro κ
     have h₁ := hopen κ
     have h₂ := hfp (idx κ)
@@ -237,11 +239,12 @@ schemes which are locally of finite presentation is a ph covering if and only if
 covering. This is the statement of Stacks 0ETR, reduced to the standard case. -/
 theorem isPHCovering_iff_isVCovering_of_standardVCoveringHasPHRefinement
     (H : StandardVCoveringHasPHRefinement.{u})
-    {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i)) :
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) :
     IsPHCovering X f ↔ IsVCovering X f :=
   ⟨isVCovering_of_isPHCovering X f, isPHCovering_of_isVCovering H X f hfp⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

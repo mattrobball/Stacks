@@ -26,9 +26,10 @@ Let `ξ` be a versal formal object of a category `F` cofibered in groupoids over
 * [Stacks Project, Tag 06T3](https://stacks.math.columbia.edu/tag/06T3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -80,3 +81,4 @@ end
 end Deformation
 
 end
+end Stacks

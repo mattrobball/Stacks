@@ -94,7 +94,7 @@ for which the comparison from the coproduct to the product is invertible.
 A step of the proof of the implication `(2) ⟹ (1)` of Stacks 0FPG, not a clause of the tag, so it
 carries no `@[stacks]` attribute. -/
 public theorem isIso_sigmaPiComparison_toOXMod_unit (D : ProductDecomposition X) :
-    IsIso (sigmaPiComparison fun n : ℤ => (D.toOXMod n).obj
+    IsIso (CategoryTheory.Limits.sigmaPiComparison fun n : ℤ => (D.toOXMod n).obj
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))) := by
   classical
   choose U hxU hfin using D.locallyFinite
@@ -111,8 +111,8 @@ public theorem isIso_sigmaPiComparison_toOXMod_unit (D : ProductDecomposition X)
       Stacks.SheafOfModules.isZero_over_restrictScalars (D.proj n) _ (U x) (not_not.mp hn)
   let : Finite {n : ℤ // ¬ Subsingleton ((D.factor n).obj.obj (op (U x)))} :=
     (hfin x).to_subtype
-  exact isIso_map_sigmaPiComparison _ _
-    (isIso_sigmaPiComparison_of_isZero _
+  exact CategoryTheory.Limits.isIso_map_sigmaPiComparison _ _
+    (CategoryTheory.Limits.isIso_sigmaPiComparison_of_isZero _
       (fun n : ℤ => ¬ Subsingleton ((D.factor n).obj.obj (op (U x)))) hz)
 
 /-- The identification `∐_n 𝒪_n ≅ ∏_n 𝒪_n` of `isIso_sigmaPiComparison_toOXMod_unit`. -/
@@ -122,7 +122,7 @@ public def sigmaIsoPiToOXModUnit (D : ProductDecomposition X) :
       ∏ᶜ fun n : ℤ => (D.toOXMod n).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))) :=
   have := D.isIso_sigmaPiComparison_toOXMod_unit
-  asIso (sigmaPiComparison _)
+  asIso (CategoryTheory.Limits.sigmaPiComparison _)
 
 /-- **The product of the factors of a product decomposition is the structure sheaf**:
 `∏_n 𝒪_n ≅ 𝒪_X` as `𝒪_X`-modules.

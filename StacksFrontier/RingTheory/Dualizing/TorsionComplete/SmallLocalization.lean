@@ -45,9 +45,10 @@ common kernel is the torsion subcategory, the input to the coreflection of
 * [Stacks Project, Tag 0A6W](https://stacks.math.columbia.edu/tag/0A6W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -309,3 +310,4 @@ end Derived
 end Dualizing
 
 end
+end Stacks

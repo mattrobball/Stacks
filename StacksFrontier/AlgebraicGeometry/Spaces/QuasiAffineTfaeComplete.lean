@@ -31,15 +31,17 @@ quasi-affine; and `f` is quasi-affine over the members of some Zariski covering 
 * [Stacks Project, Tag 03WM](https://stacks.math.columbia.edu/tag/03WM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For a morphism `f : X ⟶ Y` of algebraic spaces over a scheme `S` the following four conditions
 are equivalent: `f` is relatively representable and all of its represented base changes are
@@ -52,19 +54,19 @@ theorem isQuasiAffineHom_tfae_of_isAlgebraicSpace
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     List.TFAE [
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f,
       IsQuasiAffineHom B S hS f,
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y)
           (W : BigFppfOver B S hS)
           (e : yoneda.obj W ≅ pullback g f),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
-        _root_.AlgebraicGeometry.IsQuasiAffineHom
+        AlgebraicGeometry.IsQuasiAffineHom
           ((BigFppfOver.toScheme B S hS).map
             (yoneda.preimage (e.hom ≫ pullback.fst g f)))),
       (∃ (I : Type u) (U : I → Subfunctor Y),
@@ -82,14 +84,14 @@ theorem exists_representing_isQuasiAffineHom_of_pullback_fst
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y} {V : BigFppfOver B S hS}
     {g : yoneda.obj V ⟶ Y} (hq : IsQuasiAffineHom B S hS (pullback.fst g f)) :
     ∃ (W : BigFppfOver B S hS) (e : yoneda.obj W ≅ pullback g f),
-      _root_.AlgebraicGeometry.IsQuasiAffineHom
+      AlgebraicGeometry.IsQuasiAffineHom
         ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (e.hom ≫ pullback.fst g f))) := by
   have hpres := presheaf_isQuasiAffineHom_of_isQuasiAffineHom_of_isAlgebraicSpace B S hS
     (isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS V) hX hY)
     (isAlgebraicSpace_yoneda B S hS V) hq
   have : (pullback g f).IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hpres.rep
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hpres.rep
   refine ⟨_, (pullback g f).reprW, ?_⟩
   refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ _).1 ?_
   rw [Functor.map_preimage]
@@ -106,15 +108,15 @@ theorem isQuasiAffineHom_tfae_etaleChart_of_isAlgebraicSpace
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     List.TFAE [
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f,
       IsQuasiAffineHom B S hS f,
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         IsQuasiAffineHom B S hS (pullback.fst g f)),
       (∃ (I : Type u) (U : I → Subfunctor Y),
@@ -140,3 +142,4 @@ theorem isQuasiAffineHom_tfae_etaleChart_of_isAlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

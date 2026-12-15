@@ -63,34 +63,36 @@ induction also uses, is the base's `AlgebraicGeometry.isRegularLocalRing_stalk_s
 that lemma, which is removed.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The dimension of the local ring is monotone along generization. -/
 @[ega "IV 5.1.13" "special case"]
-theorem ringKrullDim_stalk_le_of_specializes {X : Scheme.{u}} {x x' : X}
+theorem ringKrullDim_stalk_le_of_specializes {X : AlgebraicGeometry.Scheme.{u}} {x x' : X}
     (h : x' ⤳ x) :
     ringKrullDim (X.presheaf.stalk x') ≤ ringKrullDim (X.presheaf.stalk x) := by
-  rw [ringKrullDim_stalk_eq_coheight, ringKrullDim_stalk_eq_coheight]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
   exact WithBot.coe_le_coe.mpr (Order.coheight_anti (show x ≤ x' from h))
 
 /-- In a locally Noetherian scheme every point has finite coheight. -/
-private theorem coheight_lt_top {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X) :
+private theorem coheight_lt_top {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
     Order.coheight x < ⊤ := by
   apply WithBot.coe_lt_coe.mp
-  simpa only [WithBot.coe_top, ← ringKrullDim_stalk_eq_coheight] using
+  simpa only [WithBot.coe_top, ← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] using
     (ringKrullDim_lt_top (R := X.presheaf.stalk x))
 
 /-- The dimension of the local ring drops strictly at a proper generization. -/
-theorem ringKrullDim_stalk_lt_of_specializes {X : Scheme.{u}} [IsLocallyNoetherian X] {x x' : X}
+theorem ringKrullDim_stalk_lt_of_specializes {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {x x' : X}
     (h : x' ⤳ x) (hne : x' ≠ x) :
     ringKrullDim (X.presheaf.stalk x') < ringKrullDim (X.presheaf.stalk x) := by
-  rw [ringKrullDim_stalk_eq_coheight, ringKrullDim_stalk_eq_coheight]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
   apply WithBot.coe_lt_coe.mpr
   apply Order.coheight_strictAnti
   · exact lt_of_le_not_ge (show x ≤ x' from h) (fun h' ↦ hne (h.antisymm h').eq)
@@ -98,25 +100,25 @@ theorem ringKrullDim_stalk_lt_of_specializes {X : Scheme.{u}} [IsLocallyNoetheri
 
 /-- A point whose local ring has positive dimension has a generization whose local ring has
 dimension exactly one. -/
-theorem exists_specializes_ringKrullDim_stalk_eq_one {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem exists_specializes_ringKrullDim_stalk_eq_one {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (x : X) (hx : 1 ≤ ringKrullDim (X.presheaf.stalk x)) :
     ∃ x' : X, x' ⤳ x ∧ ringKrullDim (X.presheaf.stalk x') = 1 := by
   by_cases hdim : ringKrullDim (X.presheaf.stalk x) = 1
   · exact ⟨x, specializes_refl x, hdim⟩
   have hlt : (1 : ℕ∞) < Order.coheight x := by
     apply WithBot.coe_lt_coe.mp
-    rw [← ringKrullDim_stalk_eq_coheight]
+    rw [← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
     exact lt_of_le_of_ne hx (Ne.symm hdim)
   obtain ⟨x', hxx', hx'⟩ := (Order.coe_lt_coheight_iff (coheight_lt_top x)).mp hlt
   refine ⟨x', hxx'.le, ?_⟩
-  simpa only [Nat.cast_one, WithBot.coe_one, ringKrullDim_stalk_eq_coheight] using
+  simpa only [Nat.cast_one, WithBot.coe_one, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] using
     congrArg (fun n : ℕ∞ ↦ (n : WithBot ℕ∞)) hx'
 
 /-- A surjective closed map lifts a lower bound on the dimension of the local ring: each chain of
 generizations of `y` is lifted one step at a time, a specializing map producing the preimage of
 each step. -/
-theorem exists_preimage_ringKrullDim_stalk_ge {X Y : Scheme.{u}} [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) (hclosed : IsClosedMap f)
+theorem exists_preimage_ringKrullDim_stalk_ge {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) (hclosed : IsClosedMap f)
     (hsurj : Function.Surjective f) (y : Y) (n : ℕ)
     (hy : (n : WithBot ℕ∞) ≤ ringKrullDim (Y.presheaf.stalk y)) :
     ∃ x : X, f x = y ∧ (n : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x) := by
@@ -127,11 +129,11 @@ theorem exists_preimage_ringKrullDim_stalk_ge {X Y : Scheme.{u}} [IsLocallyNoeth
   | succ n ih =>
     have hlt : (n : ℕ∞) < Order.coheight y := by
       apply WithBot.coe_lt_coe.mp
-      rw [← ringKrullDim_stalk_eq_coheight]
+      rw [← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
       exact (show (n : WithBot ℕ∞) < (n + 1 : ℕ) by exact_mod_cast Nat.lt_succ_self n).trans_le hy
     obtain ⟨z, hyz, hdz⟩ := (Order.coe_lt_coheight_iff (coheight_lt_top y)).mp hlt
     obtain ⟨x', hx', hdx'⟩ := ih z (by
-      rw [ringKrullDim_stalk_eq_coheight, hdz]
+      rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, hdz]
       exact_mod_cast le_rfl)
     obtain ⟨x, hxx', hx⟩ := hclosed.specializingMap
       (show f x' ⤳ y from hx' ▸ hyz.le)
@@ -143,27 +145,27 @@ theorem exists_preimage_ringKrullDim_stalk_ge {X Y : Scheme.{u}} [IsLocallyNoeth
 
 /-- The local ring of `X` at a point of the image of `Spec 𝒪_{X,x} ⟶ X` is the localization of
 `𝒪_{X,x}` at the corresponding prime, so its dimension is that prime's height. -/
-theorem ringKrullDim_stalk_fromSpecStalk (X : Scheme.{u}) (x : X)
-    (q : Spec (X.presheaf.stalk x)) :
+theorem ringKrullDim_stalk_fromSpecStalk (X : AlgebraicGeometry.Scheme.{u}) (x : X)
+    (q : AlgebraicGeometry.Spec (X.presheaf.stalk x)) :
     ringKrullDim (X.presheaf.stalk (X.fromSpecStalk x q)) =
       (q.asIdeal.height : WithBot ℕ∞) := by
   have := isIso_stalkMap_of_flat_isPreimmersion (X.fromSpecStalk x) q
   have : q.asIdeal.IsPrime := q.isPrime
   exact (asIso ((X.fromSpecStalk x).stalkMap q)).commRingCatIsoToRingEquiv.ringKrullDim.trans
-    ((Spec.stalkIso (X.presheaf.stalk x) q).commRingCatIsoToRingEquiv.ringKrullDim.trans
+    ((AlgebraicGeometry.Spec.stalkIso (X.presheaf.stalk x) q).commRingCatIsoToRingEquiv.ringKrullDim.trans
       (IsLocalization.AtPrime.ringKrullDim_eq_height q.asIdeal (Localization.AtPrime q.asIdeal)))
 
 /-- Along a flat morphism the dimension of the local ring of the target at the image is at most
 that of the source: a flat local homomorphism has going down, so the height of the maximal ideal
 can only grow. -/
 @[ega "IV 21.10.7" "special case"]
-theorem ringKrullDim_stalk_le_of_flat {X' X : Scheme.{u}} (j : X' ⟶ X) [Flat j] (x' : X') :
+theorem ringKrullDim_stalk_le_of_flat {X' X : AlgebraicGeometry.Scheme.{u}} (j : X' ⟶ X) [AlgebraicGeometry.Flat j] (x' : X') :
     ringKrullDim (X.presheaf.stalk (j x')) ≤ ringKrullDim (X'.presheaf.stalk x') := by
   let R := X.presheaf.stalk (j x')
   let S := X'.presheaf.stalk x'
   let _ : Algebra R S := (j.stalkMap x').hom.toAlgebra
   have _ : IsLocalHom (algebraMap R S) := j.prop x'
-  have _ : Module.Flat R S := Flat.stalkMap j x'
+  have _ : Module.Flat R S := AlgebraicGeometry.Flat.stalkMap j x'
   have _ : Algebra.HasGoingDown R S := Algebra.HasGoingDown.of_flat
   have _ : (IsLocalRing.maximalIdeal S).LiesOver (IsLocalRing.maximalIdeal R) :=
     ⟨(IsLocalRing.maximalIdeal_comap (algebraMap R S)).symm⟩
@@ -172,10 +174,10 @@ theorem ringKrullDim_stalk_le_of_flat {X' X : Scheme.{u}} (j : X' ⟶ X) [Flat j
   exact WithBot.coe_le_coe.mpr (Ideal.height_le_height_of_liesOver_of_hasGoingDown _ _)
 
 /-- Normality of the local ring passes to generizations. -/
-theorem isNormalRing_stalk_of_specializes {X : Scheme.{u}} {x x' : X} (h : x' ⤳ x)
+theorem isNormalRing_stalk_of_specializes {X : AlgebraicGeometry.Scheme.{u}} {x x' : X} (h : x' ⤳ x)
     (hx : IsNormalRing (X.presheaf.stalk x)) : IsNormalRing (X.presheaf.stalk x') := by
   obtain ⟨q, rfl⟩ := (show x' ∈ Set.range (X.fromSpecStalk x) by
-    simpa only [Scheme.range_fromSpecStalk, Set.mem_ofPred_eq] using h)
+    simpa only [AlgebraicGeometry.Scheme.range_fromSpecStalk, Set.mem_ofPred_eq] using h)
   have := isIso_stalkMap_of_flat_isPreimmersion (X.fromSpecStalk x) q
   have _ : q.asIdeal.IsPrime := q.isPrime
   obtain ⟨hd, hn⟩ := hx q.asIdeal
@@ -183,7 +185,7 @@ theorem isNormalRing_stalk_of_specializes {X : Scheme.{u}} {x x' : X} (h : x' �
   have _ : IsIntegrallyClosed (Localization.AtPrime q.asIdeal) := hn
   exact IsNormalRing.congr
     ((asIso ((X.fromSpecStalk x).stalkMap q)).commRingCatIsoToRingEquiv.trans
-      (Spec.stalkIso (X.presheaf.stalk x) q).commRingCatIsoToRingEquiv).symm
+      (AlgebraicGeometry.Spec.stalkIso (X.presheaf.stalk x) q).commRingCatIsoToRingEquiv).symm
     (IsNormalRing.of_isIntegrallyClosed _)
 
 /-- On a Noetherian sober space, an open set containing every proper generization of `x`
@@ -219,3 +221,4 @@ theorem exists_isOpen_subset_union_closure_singleton {T : Type*} [TopologicalSpa
 end AlgebraicGeometry
 
 end
+end Stacks

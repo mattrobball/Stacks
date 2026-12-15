@@ -40,6 +40,7 @@ morphisms of ringed topoi of `X(φ) : X_n ⟶ X_m` (Stacks 0DE7) under those equ
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -51,7 +52,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
@@ -93,8 +94,9 @@ def derivedTransitionPullbackIsoDerivedPullbackSimplicialSmallEtaleStrictBridge
 end CategoryTheory.SimplicialSiteSituation
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 attribute [local implicit_reducible] AlgebraicGeometry.RingedToposHom.comp MorphismOfTopoi.comp
@@ -261,3 +263,4 @@ def strictComponentDerivedTransitionIso {m n : SimplexCategory} (φ : m ⟶ n) :
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

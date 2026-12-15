@@ -38,6 +38,7 @@ the signed symmetry of total tensor complexes, preservation of quasi-isomorphism
 with K-flat systems, and the total tensor bifunctor on homotopy categories.
 -/
 
+namespace Stacks
 open Stacks.HomologyColimit
 
 /-! ### Construction of the derived tensor product -/
@@ -46,14 +47,14 @@ section Construction
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory Opposite
+open _root_.CategoryTheory Limits MonoidalCategory Opposite
 open scoped ZeroObject
 
 universe u t w u₁ u₂ v₁ v₂
 
 namespace ModuleSystemKFlatComparison
 
-private abbrev Modules (A : Functor ℕᵒᵖ CommRingCat.{u}) :=
+private abbrev Modules (A : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u}) :=
   PresheafOfModules.{max u t} (A ⋙ forget₂ CommRingCat RingCat)
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
@@ -164,7 +165,7 @@ private local instance systemsHasTensor (A : ℕᵒᵖ ⥤ CommRingCat.{u}) :
       HomologicalComplex.HasMapBifunctor K L (curriedTensor (Modules.{u, t} A)) (.up ℤ) :=
   fun _ _ => inferInstance
 
-private abbrev HasKFlatComponents (A : Functor ℕᵒᵖ CommRingCat.{u})
+private abbrev HasKFlatComponents (A : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u})
     (M : CochainComplex
       (PresheafOfModules.{max u t} (A ⋙ forget₂ CommRingCat RingCat)) ℤ) : Prop :=
   ∀ n : ℕ,
@@ -174,7 +175,7 @@ private abbrev HasKFlatComponents (A : Functor ℕᵒᵖ CommRingCat.{u})
           (ComplexShape.up ℤ)).obj M)
 
 private theorem hasKFlatComponents_of_iso
-    (A : Functor ℕᵒᵖ CommRingCat.{u})
+    (A : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u})
     {M N : CochainComplex
       (PresheafOfModules.{max u t} (A ⋙ forget₂ CommRingCat RingCat)) ℤ}
     (e : M ≅ N) (hM : HasKFlatComponents A M) : HasKFlatComponents A N := by
@@ -186,13 +187,13 @@ private theorem hasKFlatComponents_of_iso
   exact HomologicalComplex.Acyclic.of_iso
     (tensorIso (Iso.refl X) (E.mapIso e)) (hM n X hX)
 
-private abbrev kFlatSystems (A : Functor ℕᵒᵖ CommRingCat.{u}) :
+private abbrev kFlatSystems (A : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u}) :
     ObjectProperty (CochainComplex (Modules.{u, t} A) ℤ) :=
   HasKFlatComponents A
 
 /-- Quasi-isomorphisms of compatible complexes are quasi-isomorphisms at each index. -/
 private theorem quasiIso_evaluation
-    (A : Functor ℕᵒᵖ CommRingCat.{u})
+    (A : CategoryTheory.Functor ℕᵒᵖ CommRingCat.{u})
     {M N : CochainComplex (Modules.{u, t} A) ℤ} (f : M ⟶ N) [QuasiIso f] (n : ℕ) :
     QuasiIso
       (((PresheafOfModules.evaluation
@@ -342,7 +343,7 @@ private lemma exists_surjective_kFlat_system_resolution (A : ℕᵒᵖ ⥤ CommR
       CochainComplex (ModuleCat.{max u t} (A.obj (op n))) ℤ :=
     (PresheafOfModules.evaluation.{max u t} (A ⋙ forget₂ CommRingCat RingCat)
       (op n)).mapHomologicalComplex (ComplexShape.up ℤ)
-  have hkQ : ∀ j, (E.obj (Q j)).KFlat := by
+  have hkQ : ∀ j, (Stacks.CochainComplex.KFlat (E.obj (Q j))) := by
     intro j
     have : (E.obj (Q j)).IsStrictlyLE (j : ℤ) := by
       rw [CochainComplex.isStrictlyLE_iff]
@@ -357,7 +358,7 @@ private lemma exists_surjective_kFlat_system_resolution (A : ℕᵒᵖ ⥤ CommR
         (((Q j).X i).obj (op n)).projective_of_module_projective
       infer_instance
     exact CochainComplex.KFlat.kFlat_of_flat (E.obj (Q j)) j
-  have hk : (colimit (D ⋙ E)).KFlat := CochainComplex.KFlat.kFlat_colimit (D ⋙ E) hkQ
+  have hk : (Stacks.CochainComplex.KFlat (colimit (D ⋙ E))) := CochainComplex.KFlat.kFlat_colimit (D ⋙ E) hkQ
   exact CochainComplex.KFlat.of_iso (preservesColimitIso E D).symm hk
 
 
@@ -373,7 +374,7 @@ private abbrev kFlatHomotopySystems (A : ℕᵒᵖ ⥤ CommRingCat.{u}) :
 /-- Componentwise K-flat resolutions define a left derivability structure. -/
 private theorem kFlatHomotopySystems_hasLeftResolutions
     (A : ℕᵒᵖ ⥤ CommRingCat.{u}) :
-    (LeftDerivedByResolutions.inclusionLocalizerMorphism
+    (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso (Modules.{u, t} A) (ComplexShape.up ℤ))
       (kFlatHomotopySystems.{u, t} A)).HasLeftResolutions := by
   intro M
@@ -389,11 +390,11 @@ private theorem kFlatHomotopySystems_isLocalization
       ((HomotopyCategory.quasiIso (Modules.{u, t} A) (ComplexShape.up ℤ)).inverseImage
         (kFlatHomotopySystems.{u, t} A).ι) := by
   have := kFlatHomotopySystems_hasLeftResolutions A
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (HomotopyCategory.quasiIso (Modules.{u, t} A) (ComplexShape.up ℤ))
     (kFlatHomotopySystems.{u, t} A)
   exact LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-    (LeftDerivedByResolutions.inclusionLocalizerMorphism
+    (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso (Modules.{u, t} A) (ComplexShape.up ℤ))
       (kFlatHomotopySystems.{u, t} A)) DerivedCategory.Qh
 
@@ -412,7 +413,7 @@ private lemma isIso_of_isIso_app
 private lemma quasiIso_of_componentwise
     (A : ℕᵒᵖ ⥤ CommRingCat.{u}) {M N : CochainComplex (Modules.{u, t} A) ℤ} (f : M ⟶ N)
     (hf : ∀ n : ℕ, QuasiIso (((PresheafOfModules.evaluation
-      (A ⋙ forget₂ CommRingCat RingCat) (op n)).mapHomologicalComplex
+      (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n)).mapHomologicalComplex
         (ComplexShape.up ℤ)).map f)) : QuasiIso f := by
   rw [quasiIso_iff]
   intro i
@@ -430,8 +431,8 @@ private lemma quasiIso_of_componentwise
 
 private abbrev evaluationComplex (A : ℕᵒᵖ ⥤ CommRingCat.{u}) (n : ℕ) :
     CochainComplex (Modules.{u, t} A) ℤ ⥤
-      CochainComplex (ModuleCat.{max u t} (A.obj (op n))) ℤ :=
-  (PresheafOfModules.evaluation (A ⋙ forget₂ CommRingCat RingCat) (op n)).mapHomologicalComplex
+      CochainComplex (ModuleCat.{max u t} (A.obj (Opposite.op n))) ℤ :=
+  (PresheafOfModules.evaluation (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n)).mapHomologicalComplex
     (ComplexShape.up ℤ)
 
 /-- Evaluation commutes with the total tensor product of two complexes. -/
@@ -440,7 +441,7 @@ private noncomputable def evaluationTensorIso
     (TleftCochain ((evaluationComplex A n).obj M)).obj ((evaluationComplex A n).obj N) ≅
       (evaluationComplex A n).obj ((TleftCochain M).obj N) :=
   HomologicalComplex₂.TotalMap.totalIso
-    (PresheafOfModules.evaluation (A ⋙ forget₂ CommRingCat RingCat) (op n))
+    (PresheafOfModules.evaluation (A ⋙ forget₂ CommRingCat RingCat) (Opposite.op n))
     ((((curriedTensor (Modules.{u, t} A)).mapBifunctorHomologicalComplex
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj M).obj N)
 
@@ -451,7 +452,7 @@ private lemma evaluationTensorIso_naturality
     (evaluationTensorIso A n M N).hom ≫ (evaluationComplex A n).map
         (HomologicalComplex.mapBifunctorMap f g (curriedTensor (Modules.{u, t} A)) (.up ℤ)) =
       HomologicalComplex.mapBifunctorMap ((evaluationComplex A n).map f)
-        ((evaluationComplex A n).map g) (curriedTensor (ModuleCat.{max u t} (A.obj (op n)))) (.up ℤ)
+        ((evaluationComplex A n).map g) (curriedTensor (ModuleCat.{max u t} (A.obj (Opposite.op n)))) (.up ℤ)
           ≫
           (evaluationTensorIso A n M' N').hom :=
   HomologicalComplex₂.TotalMap.totalIso_naturality _ _
@@ -565,7 +566,7 @@ private lemma quasiIso_tleft_map_iff_tright_map {R : Type u} [CommRing R]
 
 /-- Tensoring on the right by a K-flat complex preserves quasi-isomorphisms. -/
 private lemma quasiIso_tright_map {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{max u t} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{max u t} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     {L L' : CochainComplex (ModuleCat.{max u t} R) ℤ} (f : L ⟶ L') [QuasiIso f] :
     QuasiIso ((TrightCochain K).map f) := by
   have hf := (HomotopyCategory.quotient_map_mem_quasiIso_iff f).2 ‹QuasiIso f›
@@ -576,7 +577,7 @@ private lemma quasiIso_tright_map {R : Type u} [CommRing R]
 
 /-- Tensoring on the left by a K-flat complex preserves quasi-isomorphisms. -/
 private lemma quasiIso_tleft_map {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{max u t} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{max u t} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     {L L' : CochainComplex (ModuleCat.{max u t} R) ℤ} (f : L ⟶ L') [QuasiIso f] :
     QuasiIso ((TleftCochain K).map f) := by
   have := quasiIso_tright_map K hK f
@@ -605,7 +606,7 @@ preserves quasi-isomorphisms. -/
 @[ega "III 6.10.3" "Remark 6.10.3(ii)"]
 private lemma quasiIso_tright_map_between_kFlat {R : Type u} [CommRing R]
     {K K' : CochainComplex (ModuleCat.{max u t} R) ℤ} (f : K ⟶ K') [QuasiIso f]
-    (hK : K.KFlat) (hK' : K'.KFlat) (L : CochainComplex (ModuleCat.{max u t} R) ℤ) :
+    (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) (L : CochainComplex (ModuleCat.{max u t} R) ℤ) :
     QuasiIso ((TrightCochain L).map f) := by
   have := CochainComplex.DerivedTensor.quasiIso_tleftCochain_map f hK hK' L
   exact (quasiIso_tleft_map_iff_tright_map L f).1 inferInstance
@@ -700,3 +701,4 @@ end ModuleSystemKFlatComparison
 end
 
 end Construction
+end Stacks

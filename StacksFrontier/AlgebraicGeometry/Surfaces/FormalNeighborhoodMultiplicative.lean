@@ -28,15 +28,17 @@ no hypothesis on `D` or `X`.
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Products of functions vanishing on nested closed subschemes -/
 
@@ -47,32 +49,32 @@ product is zero. -/
 public theorem mul_eq_zero_of_appTop_inclusion_eq_zero (I J K : X.IdealSheafData)
     (hIK : K ≤ I) (hJK : K ≤ J) (hmul : ∀ U : X.affineOpens, I.ideal U * J.ideal U ≤ K.ideal U)
     {u v : Γ(K.subscheme, ⊤)}
-    (hu : (inclusion hIK).appTop u = 0) (hv : (inclusion hJK).appTop v = 0) :
+    (hu : (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hIK).appTop u = 0) (hv : (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hJK).appTop v = 0) :
     u * v = 0 := by
   refine K.subscheme.sheaf.eq_of_locally_eq'
     (fun U : X.affineOpens => K.subschemeι ⁻¹ᵁ U.val) ⊤ (fun _ => homOfLE le_top)
-    (le_of_eq (K.subschemeι.iSup_preimage_eq_top (iSup_affineOpens_eq_top X)).symm) _ 0 ?_
+    (le_of_eq (K.subschemeι.iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top X)).symm) _ 0 ?_
   intro U
   set res := (K.subscheme.presheaf.map
     (homOfLE (le_top (a := K.subschemeι ⁻¹ᵁ U.val))).op).hom with hres
   have key : ∀ (L : X.IdealSheafData) (h : K ≤ L) (w : Γ(K.subscheme, ⊤)),
-      ((inclusion h).app ⊤).hom w = 0 →
-      ((inclusion h).app (K.subschemeι ⁻¹ᵁ U.val)).hom (res w) = 0 := by
+      ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).app ⊤).hom w = 0 →
+      ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).app (K.subschemeι ⁻¹ᵁ U.val)).hom (res w) = 0 := by
     intro L h w hw
     have hnat := congrArg (fun φ : Γ(K.subscheme, ⊤) ⟶ Γ(L.subscheme, _) =>
         (CommRingCat.Hom.hom φ) w)
-      (Scheme.Hom.naturality (inclusion h) (U' := ⊤) (U := K.subschemeι ⁻¹ᵁ U.val)
+      (AlgebraicGeometry.Scheme.Hom.naturality (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h) (U' := ⊤) (U := K.subschemeι ⁻¹ᵁ U.val)
         (homOfLE (le_top (a := K.subschemeι ⁻¹ᵁ U.val))).op)
     simp only [CommRingCat.comp_apply] at hnat
     rw [hres, hnat, hw, map_zero]
   have mem : ∀ (L : X.IdealSheafData) (h : K ≤ L) (w : Γ(K.subscheme, ⊤)) (z : Γ(X, U.val)),
-      (K.subschemeι.app U.val).hom z = res w → ((inclusion h).app ⊤).hom w = 0 → z ∈ L.ideal U := by
+      (K.subschemeι.app U.val).hom z = res w → ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).app ⊤).hom w = 0 → z ∈ L.ideal U := by
     intro L h w z hz hw
     have happ : (K.subschemeι.app U.val ≫
-        (inclusion h).app (K.subschemeι ⁻¹ᵁ U.val)).hom z = 0 := by
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).app (K.subschemeι ⁻¹ᵁ U.val)).hom z = 0 := by
       rw [CommRingCat.comp_apply, hz]
       exact key L h w hw
-    rw [← ker_subschemeι_app L U, RingHom.mem_ker, ← inclusion_subschemeι h, Scheme.Hom.comp_app]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app L U, RingHom.mem_ker, ← AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι h, AlgebraicGeometry.Scheme.Hom.comp_app]
     exact happ
   obtain ⟨x, hx⟩ := K.subschemeι_app_surjective U (res u)
   obtain ⟨y, hy⟩ := K.subschemeι_app_surjective U (res v)
@@ -80,7 +82,7 @@ public theorem mul_eq_zero_of_appTop_inclusion_eq_zero (I J K : X.IdealSheafData
     hmul U (Ideal.mul_mem_mul (mem I hIK u x hx hu) (mem J hJK v y hy hv))
   change res (u * v) = res 0
   rw [map_zero, map_mul, ← hx, ← hy, ← map_mul]
-  exact RingHom.mem_ker.mp ((ker_subschemeι_app K U).ge hxyK)
+  exact RingHom.mem_ker.mp ((AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app K U).ge hxyK)
 
 variable (D : X.IdealSheafData)
 
@@ -88,7 +90,7 @@ variable (D : X.IdealSheafData)
 the ideal of the sum of the powers. -/
 public theorem ideal_pow_mul_ideal_pow_le (p q : ℕ) (U : X.affineOpens) :
     (D ^ (p + 1)).ideal U * (D ^ (q + 1)).ideal U ≤ (D ^ (p + q + 1 + 1)).ideal U := by
-  simp only [ideal_pow, Pi.pow_apply, ← pow_add]
+  simp only [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, Pi.pow_apply, ← pow_add]
   exact (congrArg _ (by omega)).le
 
 /-! ### Multiplicativity of the projection-kernel filtration -/
@@ -129,3 +131,4 @@ public theorem formalNeighborhoodFiltration_mul_le (m n : ℕ) :
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

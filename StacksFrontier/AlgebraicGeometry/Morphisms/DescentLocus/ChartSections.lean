@@ -26,13 +26,15 @@ isomorphisms of modules, and computes its rank for a free module when `B ≅ Γ(
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.DescentLocus
+open scoped _root_.AlgebraicGeometry
 
-variable {B : Type u} [CommRing B] {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of B))
+variable {B : Type u} [CommRing B] {X' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ AlgebraicGeometry.Spec (.of B))
 
 /-- An isomorphism of modules on a scheme over `Spec B` is `B`-linear on global sections. -/
 def baseSectionsEquivOfIso {M N : X'.Modules} (e : M ≅ N) :
@@ -73,3 +75,4 @@ theorem bijective_globalRingHom_of_isIso (h : IsIso f'.toLRSHom.toHom.c) :
   exact ConcreteCategory.bijective_of_isIso _
 
 end AlgebraicGeometry.DescentLocus
+end Stacks

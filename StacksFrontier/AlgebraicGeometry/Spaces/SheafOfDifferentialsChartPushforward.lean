@@ -114,7 +114,7 @@ equality.
 The equality `E` is substituted away, which is the only way to reduce the transport: an
 `eqToHom` of an equality of *functors*, read on sections, is not a `rfl` the elaborator can see
 through at the size of the comparison this file is for.  See the implementation notes. -/
-theorem eqToIso_trans_hom_app_val_app_apply {D : Type u₂} [Category.{v₂} D] {C : Type u₁}
+theorem _root_.Stacks.CategoryTheory.eqToIso_trans_hom_app_val_app_apply {D : Type u₂} [Category.{v₂} D] {C : Type u₁}
     [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{m}}
     {F G H : D ⥤ SheafOfModules.{m} R} (α : F ≅ G) (E : G = H) (M : D) (W : Cᵒᵖ)
     (z : (F.obj M).val.obj W) (y : (H.obj M).val.obj W)
@@ -146,11 +146,11 @@ theorem pullbackModuleFunctorIsoOfNatIso_hom_app_val_app_apply
     {Φ Φ' : Sheaf K (Type ww) ⥤ Sheaf J (Type ww)} [Limits.PreservesFiniteProducts Φ]
     [Limits.PreservesFiniteProducts Φ'] (ε : Φ ≅ Φ')
     (β : pullbackRingSheaf J Φ O ⟶ pullbackRingSheaf J Φ' O)
-    (hβ : (sheafCompose J (forget RingCat.{ww})).map β = ε.hom.app (Sheaf.ringSheaf O))
+    (hβ : (sheafCompose J (forget RingCat.{ww})).map β = ε.hom.app (CategoryTheory.Sheaf.ringSheaf O))
     (M : SheafOfModules.{ww} O) (W : Cᵒᵖ)
     (z : ((pullbackModuleFunctor J Φ O).obj M).val.obj W) :
     (((pullbackModuleFunctorIsoOfNatIso J O ε β hβ).hom.app M).val.app W).hom z =
-      (ε.hom.app (Sheaf.moduleSheaf O M)).hom.app W z :=
+      (ε.hom.app (CategoryTheory.Sheaf.moduleSheaf O M)).hom.app W z :=
   rfl
 
 omit [J.HasSheafCompose (forget RingCat.{ww})]
@@ -180,7 +180,7 @@ theorem isoWhiskerRight_restriction_hom_app_val_app_apply (G : C ⥤ D) [G.IsCon
     (ε : Φ ≅ G.sheafPushforwardContinuous (Type ww) J K)
     (β : pullbackRingSheaf J Φ O ⟶
       pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) O)
-    (hβ : (sheafCompose J (forget RingCat.{ww})).map β = ε.hom.app (Sheaf.ringSheaf O))
+    (hβ : (sheafCompose J (forget RingCat.{ww})).map β = ε.hom.app (CategoryTheory.Sheaf.ringSheaf O))
     {R : Sheaf J RingCat.{ww}} (φ : R ⟶ pullbackRingSheaf J Φ O)
     (M : SheafOfModules.{ww} O) (W : Cᵒᵖ)
     (z : ((pullbackModuleFunctor J Φ O ⋙ SheafOfModules.restrictScalars φ).obj M).val.obj W) :
@@ -189,7 +189,7 @@ theorem isoWhiskerRight_restriction_hom_app_val_app_apply (G : C ⥤ D) [G.IsCon
               Functor.isoWhiskerRight (restrictionModuleIso J K G O)
                 (SheafOfModules.restrictScalars β))
             (SheafOfModules.restrictScalars φ)).hom.app M).val.app W).hom z =
-      (ε.hom.app (Sheaf.moduleSheaf O M)).hom.app W z :=
+      (ε.hom.app (CategoryTheory.Sheaf.moduleSheaf O M)).hom.app W z :=
   (restrictionModuleIso_hom_app_val_app_apply J K O G M W _).trans
     (pullbackModuleFunctorIsoOfNatIso_hom_app_val_app_apply J K O ε β hβ M W z)
 
@@ -197,8 +197,8 @@ end Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X X' Y Y' : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X X' Y Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The chart formula for `f♯`, with the structure map written at the level of sheaves of
 sets.**  For a representable `f : X' ⟶ X`, reading `f♯` over an étale scheme chart `V` of `X`
@@ -207,15 +207,15 @@ cartesian projection `V ×_X X' ⟶ V`.
 
 This is `AlgebraicGeometry.Space.chartComparison_structureSharp` with
 `AlgebraicGeometry.Space.forgetRing_map_fSharp` applied to its left-hand side. -/
-theorem chartComparison_structureSharpSet (f : X' ⟶ X)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS X.obj)
-    (t : (structureSetSheaf B S hS X).obj.obj (op V)) :
-    ((chartComparison B S hS f hf).hom.app (structureSetSheaf B S hS X')).hom.app (op V)
-        ((structureSharpSet B S hS f).hom.app (op V) t) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartComparison_structureSharpSet (f : X' ⟶ X)
+    (hf : yoneda.relativelyRepresentable f.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (t : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X).obj.obj (op V)) :
+    ((Stacks.AlgebraicGeometry.Space.chartComparison B S hS f hf).hom.app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X')).hom.app (op V)
+        ((Stacks.AlgebraicGeometry.Space.structureSharpSet B S hS f).hom.app (op V) t) =
       (forget CommRingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) t := by
-  rw [← forgetRing_map_fSharp B S hS f]
-  exact chartComparison_structureSharp B S hS f hf V t
+        (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) t := by
+  rw [← Stacks.AlgebraicGeometry.Space.forgetRing_map_fSharp B S hS f]
+  exact Stacks.AlgebraicGeometry.Space.chartComparison_structureSharp B S hS f hf V t
 
 /-- **The derivation `f_*d_{X'/Y'} ∘ f♯` of Stacks 04CX on sections over an étale chart.**  For a
 representable `f : X' ⟶ X` and an étale scheme chart `V` of `X`, the composite
@@ -226,23 +226,23 @@ the universal differential of the pullback of `t` along the cartesian projection
 This is the module-level analogue of
 `AlgebraicGeometry.Space.structureSharp_comp_chartRanIso`; see the module documentation for why
 the two factors of the comparison cannot be computed separately. -/
-theorem chartComparison_pushforwardUniversalDerivationHom (f : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartComparison_pushforwardUniversalDerivationHom (f : X' ⟶ X)
     (hf : yoneda.relativelyRepresentable f.hom) (p' : X' ⟶ Y')
-    (V : SmallEtale B S hS X.obj) (t : (structureSetSheaf B S hS X).obj.obj (op V)) :
-    ((chartComparison B S hS f hf).hom.app
-          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X')
-            (sheafOfDifferentials B S hS p'))).hom.app (op V)
-        ((pushforwardUniversalDerivationHom B S hS f p').hom.app (op V) t) =
-      (universalDerivation B S hS p').d (X := op ((smallBaseChange B S hS f hf).obj V))
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (t : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X).obj.obj (op V)) :
+    ((Stacks.AlgebraicGeometry.Space.chartComparison B S hS f hf).hom.app
+          (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')
+            (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p'))).hom.app (op V)
+        ((Stacks.AlgebraicGeometry.Space.pushforwardUniversalDerivationHom B S hS f p').hom.app (op V) t) =
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS p').d (X := op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V))
         ((forget CommRingCat.{u}).map
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) t) := by
-  have h := CategoryTheory.Sheaf.hom_congr_app_apply
-    ((chartComparison B S hS f hf).hom.naturality (universalDerivationHom B S hS p'))
-    (op V) ((structureSharpSet B S hS f).hom.app (op V) t)
-  exact h.trans (congrArg (fun z ↦ (universalDerivation B S hS p').d z)
-    (chartComparison_structureSharpSet B S hS f hf V t))
+          (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) t) := by
+  have h := Stacks.CategoryTheory.Sheaf.hom_congr_app_apply
+    ((Stacks.AlgebraicGeometry.Space.chartComparison B S hS f hf).hom.naturality (Stacks.AlgebraicGeometry.Space.universalDerivationHom B S hS p'))
+    (op V) ((Stacks.AlgebraicGeometry.Space.structureSharpSet B S hS f).hom.app (op V) t)
+  exact h.trans (congrArg (fun z ↦ (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS p').d z)
+    (Stacks.AlgebraicGeometry.Space.chartComparison_structureSharpSet B S hS f hf V t))
 
-attribute [local instance] isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 /-- **The sections action of
 `AlgebraicGeometry.Space.modulePushforwardChartIso`.**  For a representable `f : X' ⟶ X` and an
@@ -255,22 +255,22 @@ The right-hand side is written out as
 `AlgebraicGeometry.Space.chartRanIso`, which is `AlgebraicGeometry.Space.chartComparison` by
 `AlgebraicGeometry.Space.chartComparison_hom_app`; naming the composite instead makes the proof
 below exceed the heartbeats. -/
-theorem modulePushforwardChartIso_hom_app_apply (f : X' ⟶ X)
-    (hf : yoneda.relativelyRepresentable f.hom) (M : Modules.{u, u} B S hS X'.obj X'.property)
-    (V : SmallEtale B S hS X.obj)
-    (z : ((modulePushforward B S hS f).obj M).val.obj (op V)) :
-    (((modulePushforwardChartIso B S hS f hf).hom.app M).val.app (op V)).hom z =
-      ((smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom.app
-        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X') M)).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_hom_app_apply (f : X' ⟶ X)
+    (hf : yoneda.relativelyRepresentable f.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X'.obj X'.property)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (z : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj M).val.obj (op V)) :
+    (((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.app M).val.app (op V)).hom z =
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf).hom.app
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X') M)).hom.app
           (op V) z :=
   by
-  refine CategoryTheory.eqToIso_trans_hom_app_val_app_apply _ _ M (op V) z _ ?_
+  refine Stacks.CategoryTheory.eqToIso_trans_hom_app_val_app_apply _ _ M (op V) z _ ?_
   refine heq_of_eq ?_
   exact (isoWhiskerRight_restriction_hom_app_val_app_apply
-      (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS X'.obj)
-      (structureRingSheaf B S hS X') (smallBaseChange B S hS f hf)
-      (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf)
-      (chartRingSheafMap B S hS f hf) _ (structureSharp B S hS f) M (op V) z)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X') (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf)
+      (Stacks.AlgebraicGeometry.Space.chartRingSheafMap B S hS f hf) _ (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f) M (op V) z)
 
 /-- **Restriction of derivations along a representable morphism, on sections over an étale
 chart.**  For a commutative square with representable top edge `f : X' ⟶ X` and a morphism
@@ -289,31 +289,31 @@ cartesian projection.
 It is `AlgebraicGeometry.Space.chartComparison_pushforwardUniversalDerivationHom` and
 `AlgebraicGeometry.Space.modulePushforwardChartIso_hom_app_apply` composed, with naturality of
 the chart comparison in the module moving it past the direct image of `g`. -/
-theorem modulePushforwardChartIso_restrictDerivation_d (f : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_restrictDerivation_d (f : X' ⟶ X)
     (hf : yoneda.relativelyRepresentable f.hom) (p : X ⟶ Y) (p' : X' ⟶ Y') (q : Y' ⟶ Y)
-    (hcomm : f ≫ p = p' ≫ q) (C : Modules.{u, u} B S hS X'.obj X'.property)
-    (g : sheafOfDifferentials B S hS p' ⟶ C) (V : SmallEtale B S hS X.obj)
-    (t : (structureSetSheaf B S hS X).obj.obj (op V)) :
-    (((modulePushforwardChartIso B S hS f hf).hom.app C).val.app (op V)).hom
-        ((restrictDerivation B S hS f p p' q hcomm C g).d t) =
-      (g.val.app (op ((smallBaseChange B S hS f hf).obj V))).hom
-        ((universalDerivation B S hS p').d (X := op ((smallBaseChange B S hS f hf).obj V))
+    (hcomm : f ≫ p = p' ≫ q) (C : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X'.obj X'.property)
+    (g : Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p' ⟶ C) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (t : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X).obj.obj (op V)) :
+    (((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.app C).val.app (op V)).hom
+        ((Stacks.AlgebraicGeometry.Space.restrictDerivation B S hS f p p' q hcomm C g).d t) =
+      (g.val.app (op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V))).hom
+        ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS p').d (X := op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V))
           ((forget CommRingCat.{u}).map
-            (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) t)) := by
-  have h1 : (((modulePushforwardChartIso B S hS f hf).hom.app
-        (sheafOfDifferentials B S hS p')).val.app (op V)).hom
-        ((pushforwardUniversalDerivation B S hS f p p' q hcomm).d t) =
-      (universalDerivation B S hS p').d (X := op ((smallBaseChange B S hS f hf).obj V))
+            (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) t)) := by
+  have h1 : (((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.app
+        (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p')).val.app (op V)).hom
+        ((Stacks.AlgebraicGeometry.Space.pushforwardUniversalDerivation B S hS f p p' q hcomm).d t) =
+      (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS p').d (X := op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V))
         ((forget CommRingCat.{u}).map
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) t) := by
-    refine (modulePushforwardChartIso_hom_app_apply B S hS f hf
-      (sheafOfDifferentials B S hS p') V _).trans ?_
-    exact chartComparison_pushforwardUniversalDerivationHom B S hS f hf p' V t
-  have hnat := SheafOfModules.hom_congr_app_apply
-    ((modulePushforwardChartIso B S hS f hf).hom.naturality g) (op V)
-    ((pushforwardUniversalDerivation B S hS f p p' q hcomm).d t)
+          (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op) t) := by
+    refine (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_hom_app_apply B S hS f hf
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p') V _).trans ?_
+    exact Stacks.AlgebraicGeometry.Space.chartComparison_pushforwardUniversalDerivationHom B S hS f hf p' V t
+  have hnat := Stacks.SheafOfModules.hom_congr_app_apply
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.naturality g) (op V)
+    ((Stacks.AlgebraicGeometry.Space.pushforwardUniversalDerivation B S hS f p p' q hcomm).d t)
   refine hnat.trans ?_
-  exact congrArg (fun z ↦ (g.val.app (op ((smallBaseChange B S hS f hf).obj V))).hom z) h1
+  exact congrArg (fun z ↦ (g.val.app (op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V))).hom z) h1
 
 end AlgebraicGeometry.Space
 

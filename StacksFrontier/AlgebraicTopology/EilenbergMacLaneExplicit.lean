@@ -44,10 +44,12 @@ for the Eilenberg-MacLane objects themselves.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open scoped SimplexCategory.Truncated CategoryTheory.SimplicialObject.Truncated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open scoped SimplexCategory.Truncated _root_.CategoryTheory.SimplicialObject.Truncated
 
 namespace CategoryTheory.SimplicialObject.EilenbergMacLane
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] [HasFiniteBiproducts 𝒜] (A : 𝒜)
 
@@ -161,13 +163,13 @@ include hU in
 /-- The left Kan extension `i_{k!}U` of a `k`-truncated simplicial object vanishing below the top
 degree vanishes in the degrees below `k`. -/
 theorem isZero_sk_obj (j : ℕ) (hj : j < k) :
-    IsZero (((Truncated.sk k).obj U).obj (op ⦋j⦌)) :=
-  (hU j hj).of_iso (asIso (((skAdj k).unit.app U).app (op ⦋j, hj.le⦌ₖ))).symm
+    IsZero (((CategoryTheory.SimplicialObject.Truncated.sk k).obj U).obj (op ⦋j⦌)) :=
+  (hU j hj).of_iso (asIso (((CategoryTheory.SimplicialObject.skAdj k).unit.app U).app (op ⦋j, hj.le⦌ₖ))).symm
 
 include hU in
 /-- The morphism `e.hom ≫ ι_id : U_k ⟶ (emKAk A k)_k` extends to a morphism of `k`-truncated
 simplicial objects `U ⟶ sk_k (emKAk A k)`, by [Stacks, Tag 0190](1). -/
-theorem exists_homToEmKAk : ∃ g : U ⟶ (truncation k).obj (emKAk A k),
+theorem exists_homToEmKAk : ∃ g : U ⟶ (CategoryTheory.SimplicialObject.truncation k).obj (emKAk A k),
     g.app (op ⦋k⦌ₖ) = e.hom ≫ biproduct.ι (fun _ => A) (topSummand k) :=
   ((Truncated.app_top_injective_and_exists_iff hU _).1.2 _).mpr fun m φ hφ => by
     change (e.hom ≫ biproduct.ι (fun _ => A) (topSummand k)) ≫ (emKAk A k).map φ.hom.op = 0
@@ -177,7 +179,7 @@ theorem exists_homToEmKAk : ∃ g : U ⟶ (truncation k).obj (emKAk A k),
 
 include hU in
 /-- The morphism `U ⟶ sk_k (emKAk A k)` extending `e.hom ≫ ι_id`. -/
-noncomputable def homToEmKAk : U ⟶ (truncation k).obj (emKAk A k) :=
+noncomputable def homToEmKAk : U ⟶ (CategoryTheory.SimplicialObject.truncation k).obj (emKAk A k) :=
   (exists_homToEmKAk A U hU e).choose
 
 /-- The top component of `homToEmKAk A U hU e` is `e.hom ≫ ι_id`. -/
@@ -187,25 +189,25 @@ theorem homToEmKAk_app_top :
 
 include hU e in
 /-- The morphism `i_{k!}U ⟶ emKAk A k` adjoint to `homToEmKAk`. -/
-noncomputable def skObjToEmKAk : (Truncated.sk k).obj U ⟶ emKAk A k :=
-  ((skAdj k).homEquiv U _).symm (homToEmKAk A U hU e)
+noncomputable def skObjToEmKAk : (CategoryTheory.SimplicialObject.Truncated.sk k).obj U ⟶ emKAk A k :=
+  ((CategoryTheory.SimplicialObject.skAdj k).homEquiv U _).symm (homToEmKAk A U hU e)
 
 include hU e in
 /-- The morphism `emKAk A k ⟶ i_{k!}U` attached to `e.inv` followed by the unit
 `U_k ≅ (i_{k!}U)_k`. -/
-noncomputable def emKAkToSkObj : emKAk A k ⟶ (Truncated.sk k).obj U :=
-  emKAkDesc A (e.inv ≫ ((skAdj k).unit.app U).app (op ⦋k⦌ₖ))
+noncomputable def emKAkToSkObj : emKAk A k ⟶ (CategoryTheory.SimplicialObject.Truncated.sk k).obj U :=
+  emKAkDesc A (e.inv ≫ ((CategoryTheory.SimplicialObject.skAdj k).unit.app U).app (op ⦋k⦌ₖ))
     (fun _ ψ hψ => comp_map_eq_zero_of_not_coversBelow (isZero_sk_obj U hU) _ ψ hψ)
 
 include hU e in
 /-- **Stacks 0190** (2)-(3), in general form: for a `k`-truncated simplicial object `U` with
 `U_i = 0` for `i < k` and an isomorphism `U_k ≅ A`, the left Kan extension `i_{k!}U` is
 isomorphic to the explicit simplicial object `emKAk A k`. -/
-noncomputable def skObjIsoEmKAk : (Truncated.sk k).obj U ≅ emKAk A k where
+noncomputable def skObjIsoEmKAk : (CategoryTheory.SimplicialObject.Truncated.sk k).obj U ≅ emKAk A k where
   hom := skObjToEmKAk A U hU e
   inv := emKAkToSkObj A U hU e
   hom_inv_id := by
-    refine ((skAdj k).homEquiv U _).injective
+    refine ((CategoryTheory.SimplicialObject.skAdj k).homEquiv U _).injective
       ((Truncated.app_top_injective_and_exists_iff hU _).1.1 ?_)
     dsimp only
     rw [skObjToEmKAk, Adjunction.homEquiv_naturality_right, Equiv.apply_symm_apply,
@@ -218,7 +220,7 @@ noncomputable def skObjIsoEmKAk : (Truncated.sk k).obj U ≅ emKAk A k where
     refine emKAk_hom_ext A ((?_ : _ = biproduct.ι (fun _ => A) (topSummand k)).trans
       (Category.comp_id _).symm)
     rw [NatTrans.comp_app, ← Category.assoc, emKAkToSkObj, ι_emKAkDesc_app]
-    have h : (((skAdj k).homEquiv U _) (skObjToEmKAk A U hU e)).app (op ⦋k⦌ₖ) =
+    have h : (((CategoryTheory.SimplicialObject.skAdj k).homEquiv U _) (skObjToEmKAk A U hU e)).app (op ⦋k⦌ₖ) =
         e.hom ≫ biproduct.ι (fun _ => A) (topSummand k) := by
       rw [skObjToEmKAk, Equiv.apply_symm_apply]
       exact homToEmKAk_app_top A U hU e
@@ -287,3 +289,4 @@ theorem eilenbergMacLaneShortComplex_shortExact_and_splitting (k : ℕ) :
         (emShortComplexIsoEilenbergMacLaneShortComplex A k))⟩⟩
 
 end CategoryTheory.SimplicialObject.EilenbergMacLane
+end Stacks

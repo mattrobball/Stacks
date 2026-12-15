@@ -158,8 +158,8 @@ theorem span_conormalSectionOfTop
   exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
 
 /-- The morphism `𝒪_Z^r ⟶ 𝒞_{Z/X}` sending the `j`-th basis section to the class of `y j`. -/
-def conormalFreeHom : Scheme.Modules.free Z (ULift.{u} (Fin r)) ⟶ conormalModule i :=
-  Scheme.Modules.freeHomOfSections (conormalModule i) fun j => conormalSectionOfTop i (y j)
+def conormalFreeHom : AlgebraicGeometry.Scheme.Modules.free Z (ULift.{u} (Fin r)) ⟶ conormalModule i :=
+  AlgebraicGeometry.Scheme.Modules.freeHomOfSections (conormalModule i) fun j => conormalSectionOfTop i (y j)
 
 /-- **The conormal sheaf is free on the classes of the `yⱼ`.** -/
 theorem isIso_conormalFreeHom
@@ -170,11 +170,11 @@ theorem isIso_conormalFreeHom
         ∀ j, c j ∈ chartIdeal i (Stacks.Blowup.AffineModel.wholeSpace X)) :
     IsIso (conormalFreeHom i y) := by
   have : IsAffine Z := isAffine_of_isAffineHom i
-  have : (Scheme.Modules.free Z (ULift.{u} (Fin r))).IsQuasicoherent :=
+  have : (AlgebraicGeometry.Scheme.Modules.free Z (ULift.{u} (Fin r))).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free _
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_app_top _ ?_
   exact (ConcreteCategory.isIso_iff_bijective _).2
-    (Scheme.Modules.bijective_app_top_freeHomOfSections _ _
+    (AlgebraicGeometry.Scheme.Modules.bijective_app_top_freeHomOfSections _ _
       (linearIndependent_conormalSectionOfTop i y hreg) (span_conormalSectionOfTop i y hspan))
 
 end Stacks.Conormal

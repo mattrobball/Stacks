@@ -49,9 +49,10 @@ lift is isomorphic to `G'` and the universe lift of abelian groups, being fully 
 reflects limits.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -204,3 +205,4 @@ noncomputable def affineModuleEquivalenceRestrictionInverseObjIso
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

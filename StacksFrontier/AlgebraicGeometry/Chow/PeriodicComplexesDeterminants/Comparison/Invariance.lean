@@ -28,13 +28,15 @@ preserves the periodic determinant.
 
 noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 open scoped TensorProduct
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -147,3 +149,4 @@ theorem periodicDeterminant_eq_of_linearEquiv
     φ ψ φ' ψ' α hM hM' hφψ hψφ hφ'ψ' hψ'φ' hφ hψ hKφ hKψ hQφ hQψ hconn
 
 end AlgebraicGeometry
+end Stacks

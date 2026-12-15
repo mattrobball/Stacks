@@ -53,26 +53,28 @@ kernel `I`, and the inverse image along `j` of the submodule is the conormal she
 * [Stacks Project, Tag 01PQ](https://stacks.math.columbia.edu/tag/01PQ), the sectionwise kernel.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Conormal.AffineCotangent.SourceTransport
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-open _root_.AlgebraicGeometry.SheafOfModules.Submodule (asModules ιModules)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule (asModules ιModules)
 
 /-! ### The closed immersion the sheaf of ideals cuts out -/
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The submodule of the structure sheaf attached to a quasi-coherent sheaf of ideals `I` is
 isomorphic to the ideal sheaf of the closed immersion `I.subschemeι` it cuts out. -/
 def unitSubmoduleIsoIdealSheaf :
-    asModules I.unitSubmodule ≅
+    asModules (unitSubmodule I) ≅
       Stacks.ClosedImmersion.idealSheaf I.subschemeι.toLRSHom.toShHom :=
   Stacks.ClosedSubscheme.unitSubmoduleIsoKernel I
 
@@ -82,26 +84,26 @@ submodule. -/
 theorem unitSubmoduleIsoIdealSheaf_hom_comp_idealSheafι :
     (unitSubmoduleIsoIdealSheaf I).hom ≫
         Stacks.ClosedImmersion.idealSheafι I.subschemeι.toLRSHom.toShHom =
-      ιModules I.unitSubmodule :=
+      ιModules (unitSubmodule I) :=
   SheafOfModules.Submodule.kernelIso_hom_comp_ι _
 
 /-- The inverse image of the submodule attached to `I` along the closed immersion `I.subschemeι`
 is the conormal sheaf of `I.subschemeι`, in the spelling
 `Stacks.ClosedImmersion.conormalSheaf I.subschemeι.liftCoborder.toLRSHom.toShHom`. -/
 def modulePullbackUnitSubmoduleIsoConormalSheaf :
-    (modulePullback I.subschemeι.toLRSHom.toShHom).obj (asModules I.unitSubmodule) ≅
+    (modulePullback I.subschemeι.toLRSHom.toShHom).obj (asModules (unitSubmodule I)) ≅
       Stacks.ClosedImmersion.conormalSheaf I.subschemeι.liftCoborder.toLRSHom.toShHom :=
   (modulePullback I.subschemeι.toLRSHom.toShHom).mapIso (unitSubmoduleIsoIdealSheaf I) ≪≫
     Stacks.Immersion.conormalSheafSelfIso I.subschemeι
 
 /-! ### An arbitrary closed immersion of schemes -/
 
-variable {W : Scheme.{u}} (j : W ⟶ X) [IsClosedImmersion j]
+variable {W : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ X) [AlgebraicGeometry.IsClosedImmersion j]
 
 /-- For a closed immersion of schemes `j : W ⟶ X`, the submodule of the structure sheaf attached
 to `j.ker` is isomorphic to the ideal sheaf of `j`. -/
 def kerUnitSubmoduleIsoIdealSheaf :
-    asModules j.ker.unitSubmodule ≅
+    asModules (unitSubmodule j.ker) ≅
       Stacks.ClosedImmersion.idealSheaf j.toLRSHom.toShHom :=
   unitSubmoduleIsoIdealSheaf j.ker ≪≫
     (idealSheafIsoOfIsoSourceOfCompEq (asIso j.toImage) j.ker.subschemeι j
@@ -113,7 +115,7 @@ submodule attached to `j.ker`. -/
 theorem kerUnitSubmoduleIsoIdealSheaf_hom_comp_idealSheafι :
     (kerUnitSubmoduleIsoIdealSheaf j).hom ≫
         Stacks.ClosedImmersion.idealSheafι j.toLRSHom.toShHom =
-      ιModules j.ker.unitSubmodule :=
+      ιModules (unitSubmodule j.ker) :=
   (Category.assoc _ _ _).trans
     ((congrArg ((unitSubmoduleIsoIdealSheaf j.ker).hom ≫ ·)
         (idealSheafIsoOfIsoSourceOfCompEq_inv_comp_ι (asIso j.toImage)
@@ -124,7 +126,7 @@ theorem kerUnitSubmoduleIsoIdealSheaf_hom_comp_idealSheafι :
 is the conormal sheaf of `j`, in the spelling
 `Stacks.ClosedImmersion.conormalSheaf j.liftCoborder.toLRSHom.toShHom`. -/
 def modulePullbackKerUnitSubmoduleIsoConormalSheaf :
-    (modulePullback j.toLRSHom.toShHom).obj (asModules j.ker.unitSubmodule) ≅
+    (modulePullback j.toLRSHom.toShHom).obj (asModules (unitSubmodule j.ker)) ≅
       Stacks.ClosedImmersion.conormalSheaf j.liftCoborder.toLRSHom.toShHom :=
   (modulePullback j.toLRSHom.toShHom).mapIso (kerUnitSubmoduleIsoIdealSheaf j) ≪≫
     Stacks.Immersion.conormalSheafSelfIso j
@@ -132,7 +134,7 @@ def modulePullbackKerUnitSubmoduleIsoConormalSheaf :
 /-- For a closed immersion of schemes `j : W ⟶ X` and a sheaf of ideals `I` with `j.ker = I`, the
 submodule of the structure sheaf attached to `I` is isomorphic to the ideal sheaf of `j`. -/
 def unitSubmoduleIsoIdealSheafOfKerEq (hj : j.ker = I) :
-    asModules I.unitSubmodule ≅
+    asModules (unitSubmodule I) ≅
       Stacks.ClosedImmersion.idealSheaf j.toLRSHom.toShHom := by
   subst hj
   exact kerUnitSubmoduleIsoIdealSheaf j
@@ -143,7 +145,7 @@ inclusion of the submodule attached to `I`. -/
 theorem unitSubmoduleIsoIdealSheafOfKerEq_hom_comp_idealSheafι (hj : j.ker = I) :
     (unitSubmoduleIsoIdealSheafOfKerEq I j hj).hom ≫
         Stacks.ClosedImmersion.idealSheafι j.toLRSHom.toShHom =
-      ιModules I.unitSubmodule := by
+      ιModules (unitSubmodule I) := by
   subst hj
   exact kerUnitSubmoduleIsoIdealSheaf_hom_comp_idealSheafι j
 
@@ -152,7 +154,7 @@ inverse image along `j` of the submodule of the structure sheaf attached to `I` 
 sheaf of `j`, in the spelling
 `Stacks.ClosedImmersion.conormalSheaf j.liftCoborder.toLRSHom.toShHom`. -/
 def modulePullbackUnitSubmoduleIsoConormalSheafOfKerEq (hj : j.ker = I) :
-    (modulePullback j.toLRSHom.toShHom).obj (asModules I.unitSubmodule) ≅
+    (modulePullback j.toLRSHom.toShHom).obj (asModules (unitSubmodule I)) ≅
       Stacks.ClosedImmersion.conormalSheaf j.liftCoborder.toLRSHom.toShHom := by
   subst hj
   exact modulePullbackKerUnitSubmoduleIsoConormalSheaf j
@@ -160,3 +162,4 @@ def modulePullbackUnitSubmoduleIsoConormalSheafOfKerEq (hj : j.ker = I) :
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

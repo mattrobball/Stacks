@@ -206,7 +206,7 @@ isomorphic to the inverse image `j⁻¹`. -/
 def smallEtalePullbackAbIsoEtaleRestriction :
     smallEtalePullbackAb j ≅ etaleRestriction.{u, 0} j :=
   (smallEtaleAdjunctionAb j).leftAdjointUniq
-    ((smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
       (smallEtaleTopology U) (smallEtaleTopology X))
 
 /-- The inverse image along an étale morphism preserves injective abelian sheaves: it is
@@ -225,7 +225,7 @@ invertible: on sections it is the restriction along the unit of composition with
 change along `j`, which is invertible because composition with a monomorphism is fully
 faithful. -/
 theorem isIso_smallEtaleRestrictionAdjunctionAb_counit :
-    IsIso ((smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
+    IsIso ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
       (smallEtaleTopology U) (smallEtaleTopology X)).counit := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro P
@@ -233,11 +233,11 @@ theorem isIso_smallEtaleRestrictionAdjunctionAb_counit :
     NatTrans.isIso_iff_isIso_app]
   intro V
   simp only [Adjunction.sheafPushforwardContinuous, Adjunction.whiskerLeft, Adjunction.op]
-  change IsIso (_ ≫ P.obj.map (((smallEtaleComposeBaseChangeAdj j).unit.app V.unop).op) ≫ _)
-  have i1 : IsIso (P.obj.map ((smallEtaleComposeBaseChangeAdj j).unit.app V.unop).op) :=
+  change IsIso (_ ≫ P.obj.map (((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).unit.app V.unop).op) ≫ _)
+  have i1 : IsIso (P.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).unit.app V.unop).op) :=
     inferInstance
-  have i2 : IsIso (((smallEtaleCompose j).op.associator (smallEtaleBaseChange j).op
-    P.obj).inv.app V) := Iso.isIso_inv (((smallEtaleCompose j).op.associator
+  have i2 : IsIso (((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.associator (smallEtaleBaseChange j).op
+    P.obj).inv.app V) := Iso.isIso_inv (((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.associator
       (smallEtaleBaseChange j).op P.obj).app V)
   have i3 : IsIso (P.obj.leftUnitor.hom.app V) := Iso.isIso_hom (P.obj.leftUnitor.app V)
   exact IsIso.comp_isIso' i2 (IsIso.comp_isIso' i1 i3)
@@ -245,7 +245,7 @@ theorem isIso_smallEtaleRestrictionAdjunctionAb_counit :
 /-- **The direct image along an étale monomorphism is fully faithful.** -/
 def smallEtalePushforwardAbFullyFaithful : (smallEtalePushforwardAb j).FullyFaithful :=
   have := isIso_smallEtaleRestrictionAdjunctionAb_counit j
-  ((smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
+  ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
     (smallEtaleTopology U) (smallEtaleTopology X)).fullyFaithfulROfIsIsoCounit
 
 /-- The direct image of abelian sheaves along an étale monomorphism is full. -/
@@ -314,7 +314,7 @@ end OpenImmersionSquare
 
 section UniversalHomeomorphism
 
-variable {Z X : Scheme.{u}} (i : Z ⟶ X) [UniversalHomeomorphism i]
+variable {Z X : Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.UniversalHomeomorphism i]
 
 /-- Direct image of abelian sheaves along a universal homeomorphism is an equivalence of the
 small étale topoi: base change along it is a dense subsite inclusion. -/
@@ -408,7 +408,7 @@ private theorem isIso_of_isIso_comp_comp {C : Type*} [Category C] {W X Y Z : C} 
 /-- A morphism of abelian sheaves whose inverse image along an open immersion `p` is invertible
 is invertible on the stalk at every geometric point factoring through `p`. -/
 private theorem isIso_smallEtaleStalkAb_map_of_isIso_pullbackAb {W X : Scheme.{u}} (p : W ⟶ X)
-    [IsOpenImmersion p] (x : GeometricPoint X) (hx : Set.range x.hom ⊆ Set.range p)
+    [IsOpenImmersion p] (x : AlgebraicGeometry.GeometricPoint X) (hx : Set.range x.hom ⊆ Set.range p)
     {F G : Sheaf (smallEtaleTopology X) Ab.{u + 1}} (φ : F ⟶ G)
     [IsIso ((smallEtalePullbackAb p).map φ)] : IsIso ((smallEtaleStalkAb x.hom).map φ) := by
   have hst := (NatIso.isIso_map_iff (smallEtalePullbackStalkAbIso p

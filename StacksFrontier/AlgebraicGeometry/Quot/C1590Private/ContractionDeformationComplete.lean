@@ -37,20 +37,22 @@ is proved as the source proves it:
 * [Stacks Project, Tag 0A42](https://stacks.math.columbia.edu/tag/0A42)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Deformation Deformation.Examples
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Deformation Deformation.Examples
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 open ContractionUniquenessComplete
 
 namespace ContractionDeformation
 
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
-  (hc : IsAdicComplete (maximalIdeal Λ) Λ) {X : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) [Flat fX]
+  (hc : IsAdicComplete (maximalIdeal Λ) Λ) {X : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.Flat fX]
 
 /-- The `n`-th truncation of `X`, as a deformation of its special fibre. -/
 def xLevel (n : ℕ) : SchemeDeformationCategory (Λ := Λ) (k := ResidueField Λ)
@@ -58,7 +60,7 @@ def xLevel (n : ℕ) : SchemeDeformationCategory (Λ := Λ) (k := ResidueField �
   base := AdicTruncation.obj (selfObj Λ hc) n
   scheme := adicBaseChange Λ (maximalIdeal Λ) fX n
   toBase := pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)
-  flat := inferInstanceAs (Flat (pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)))
+  flat := inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)))
   specialMap := specialToLevel hc fX n
   specialCartesian := by
     have h := isPullback_specialToLevel hc fX n
@@ -71,8 +73,8 @@ def xTransition (n : ℕ) : xLevel hc fX (n + 1) ⟶ xLevel hc fX n where
   cartesian := isPullback_adicBaseChangeSucc Λ (maximalIdeal Λ) fX n
   special_compat := specialToLevel_succ hc fX n
 
-variable {Y₀ : Scheme.{u}} (gY₀ : Y₀ ⟶ Spec (.of (ResidueField Λ)))
-  (h₀ : pullback fX (ContractionUniquenessComplete.closedPoint Λ) ⟶ Y₀)
+variable {Y₀ : AlgebraicGeometry.Scheme.{u}} (gY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ)))
+  (h₀ : Limits.pullback fX (ContractionUniquenessComplete.closedPoint Λ) ⟶ Y₀)
   (hh₀ : h₀ ≫ gY₀ = pullback.snd fX (ContractionUniquenessComplete.closedPoint Λ))
 
 include hh₀ in
@@ -81,21 +83,21 @@ deformations `Yₙ` of `Y₀` over `Λ / 𝔪ⁿ⁺¹`, with cartesian transitio
 morphisms `hₙ : Xₙ ⟶ Yₙ` deforming `h₀` ([Stacks, Tag 0E3X]). -/
 theorem exists_formalDeformation
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
-    ∃ (V : ℕ → Scheme.{u}) (pV : ∀ n, V n ⟶ adicThickening Λ (maximalIdeal Λ) n)
+        (Limits.pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
+    ∃ (V : ℕ → AlgebraicGeometry.Scheme.{u}) (pV : ∀ n, V n ⟶ adicThickening Λ (maximalIdeal Λ) n)
       (i : ∀ n, V n ⟶ V (n + 1)) (g : ∀ n, adicBaseChange Λ (maximalIdeal Λ) fX n ⟶ V n)
       (iY : ∀ n, Y₀ ⟶ V n),
-      (∀ n, Flat (pV n)) ∧
+      (∀ n, AlgebraicGeometry.Flat (pV n)) ∧
       (∀ n, IsPullback (i n) (pV n) (pV (n + 1)) (adicThickeningSucc Λ (maximalIdeal Λ) n)) ∧
       (∀ n, g n ≫ pV n = pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)) ∧
       (∀ n, adicBaseChangeSucc Λ (maximalIdeal Λ) fX n ≫ g (n + 1) = g n ≫ i n) ∧
       (∀ n, IsPullback (iY n) gY₀ (pV n) (levelPoint hc n)) ∧
       (∀ n, h₀ ≫ iY n = specialToLevel hc fX n ≫ g n) := by
-  have hD : ∀ n, ∃ (V : Scheme.{u}) (pV : V ⟶ baseSpec (AdicTruncation.obj (selfObj Λ hc) n))
+  have hD : ∀ n, ∃ (V : AlgebraicGeometry.Scheme.{u}) (pV : V ⟶ baseSpec (AdicTruncation.obj (selfObj Λ hc) n))
       (g : adicBaseChange Λ (maximalIdeal Λ) fX n ⟶ V) (iY : Y₀ ⟶ V),
-      Flat pV ∧ g ≫ pV = pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n) ∧
+      AlgebraicGeometry.Flat pV ∧ g ≫ pV = pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n) ∧
         IsPullback iY gY₀ pV (residueSpecMap (AdicTruncation.obj (selfObj Λ hc) n)) ∧
           IsPullback h₀ (specialToLevel hc fX n) iY g := fun n => by
     have := (xLevel hc fX n).flat
@@ -129,7 +131,7 @@ theorem exists_formalDeformation
            targetToBase := pV n
            over_base := hgp n
            source_flat :=
-            inferInstanceAs (Flat (pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)))
+            inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)))
            target_flat := hflat n } : SchemeMorphismFamily.{u, u} Λ (ResidueField Λ)) ⟶
           schemeMorphismFamilySpecialFiber (Λ := Λ) (k := ResidueField Λ) h₀
             (pullback.snd fX (ContractionUniquenessComplete.closedPoint Λ)) gY₀ hh₀)
@@ -161,7 +163,7 @@ theorem mem_maximalIdeal_pow_one_of_residue_eq (a b : Λ) (h : residue Λ a = re
     a - b ∈ maximalIdeal Λ ^ (0 + 1) := by
   rw [zero_add, pow_one, ← residue_eq_zero_iff, map_sub, h, sub_self]
 
-omit [Flat fX] in
+omit [AlgebraicGeometry.Flat fX] in
 /-- The closed point of the `0`-th truncation is an isomorphism `Spec κ ≅ Spec (Λ / 𝔪)`. -/
 theorem isIso_levelPoint_zero : IsIso (levelPoint hc 0) := by
   have hb' : (toResidue hc 0).hom.toRingHom =
@@ -186,14 +188,14 @@ theorem isIso_levelPoint_zero : IsIso (levelPoint hc 0) := by
 
 /-! ### Flatness from the truncations -/
 
-omit [Flat fX] in
+omit [AlgebraicGeometry.Flat fX] in
 /-- **A proper scheme over a Noetherian local ring is flat if all its truncations are**
 ([Stacks, Tag 0D4G]): it is flat at the points over the closed point, the flat locus is open,
 and a closed subset of `Y` missing the closed fibre has closed image missing the closed point,
 hence is empty. -/
-theorem flat_of_flat_adicBaseChange {Y : Scheme.{u}} (fY : Y ⟶ Spec (.of Λ)) [IsProper fY]
-    (hflat : ∀ n, Flat (pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n))) : Flat fY := by
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian fY
+theorem flat_of_flat_adicBaseChange {Y : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.IsProper fY]
+    (hflat : ∀ n, AlgebraicGeometry.Flat (pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n))) : AlgebraicGeometry.Flat fY := by
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian fY
   have hclosed : ∀ y : Y, fY y = IsLocalRing.closedPoint Λ → (fY.stalkMap y).hom.Flat :=
     fun y hy => flat_stalkMap_of_flat_pullbacks_spec_quotient_pow (maximalIdeal Λ) fY hflat y
       (by rw [hy]; exact le_rfl)
@@ -208,7 +210,7 @@ theorem flat_of_flat_adicBaseChange {Y : Scheme.{u}} (fY : Y ⟶ Spec (.of Λ)) 
         (IsLocalRing.specializes_closedPoint (fY y)).mem_closure
     obtain ⟨z, hz, hzc⟩ := hcp
     exact hz (hclosed z hzc)
-  refine Flat.of_stalkMap fY fun y => ?_
+  refine AlgebraicGeometry.Flat.of_stalkMap fY fun y => ?_
   by_contra hy
   exact hempty.subset ⟨y, hy, rfl⟩
 
@@ -221,33 +223,33 @@ ring with residue field `κ`, `X` proper and flat over `Spec Λ`, and `h₀ : X�
 `R¹h₀,*𝒪_{Xₛ} = 0`. Then there are a projective, flat `Y ⟶ Spec Λ`, a morphism `h : X ⟶ Y` over
 `Spec Λ`, and an isomorphism of `Y₀` with the special fibre of `Y` carrying `h₀` to the special
 fibre of `h`. -/
-theorem exists_contraction_of_isAdicComplete [IsProper fX] [IsProper gY₀]
+theorem exists_contraction_of_isAdicComplete [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.IsProper gY₀]
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf)))
+        (Limits.pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf)))
     (hdimY : topologicalKrullDim Y₀ ≤ ((1 : ℕ) : WithBot ℕ∞)) :
-    ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of Λ)) (h : X ⟶ Y) (hh : h ≫ fY = fX),
-      IsProjective fY ∧ IsProper fY ∧ Flat fY ∧
-      ∃ ι : Y₀ ≅ pullback fY (ContractionUniquenessComplete.closedPoint Λ),
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) (h : X ⟶ Y) (hh : h ≫ fY = fX),
+      IsProjective fY ∧ AlgebraicGeometry.IsProper fY ∧ AlgebraicGeometry.Flat fY ∧
+      ∃ ι : Y₀ ≅ Limits.pullback fY (ContractionUniquenessComplete.closedPoint Λ),
         ι.hom ≫ pullback.snd _ _ = gY₀ ∧
         h₀ ≫ ι.hom = fibreHom (ContractionUniquenessComplete.closedPoint Λ) fX fY h hh := by
   obtain ⟨V, pV, i, g, iY, hflat, hcart, hgp, hgc, htgt, hspec⟩ :=
     exists_formalDeformation hc fX gY₀ h₀ hh₀ h0 hR
   have := isIso_levelPoint_zero hc
   have : IsIso (iY 0) := (htgt 0).isIso_fst_of_isIso
-  have : IsProper (pV 0) := by
+  have : AlgebraicGeometry.IsProper (pV 0) := by
     rw [show pV 0 = inv (iY 0) ≫ gY₀ ≫ levelPoint hc 0 by rw [IsIso.eq_inv_comp, (htgt 0).w]]
     infer_instance
   have hdimV : topologicalKrullDim (V 0 : Type u) ≤ 1 :=
     (Topology.IsInducing.topologicalKrullDim_le
-      (Scheme.Hom.homeomorph (inv (iY 0))).isInducing).trans (by exact_mod_cast hdimY)
+      (AlgebraicGeometry.Scheme.Hom.homeomorph (inv (iY 0))).isInducing).trans (by exact_mod_cast hdimY)
   have : IsAdicComplete (maximalIdeal Λ) Λ := hc
   obtain ⟨Y, fY, hproj, k, hk, hkpb⟩ :=
     Stacks.FormalCurve.exists_isProjectiveMorphism_of_topologicalKrullDim_le_one Λ
       (maximalIdeal Λ) pV i hcart inferInstance hdimV
   have hfYproj := hproj.isProjective
-  have : IsProper fY := hfYproj.isProper
+  have : AlgebraicGeometry.IsProper fY := hfYproj.isProper
   -- the morphisms of the truncations
   let ε : ∀ n, V n ≅ adicBaseChange Λ (maximalIdeal Λ) fY n := fun n => (hkpb n).isoPullback
   have hεf : ∀ n, (ε n).hom ≫ pullback.fst fY (adicThickeningι Λ (maximalIdeal Λ) n) = k n :=
@@ -264,7 +266,7 @@ theorem exists_contraction_of_isAdicComplete [IsProper fX] [IsProper gY₀]
     apply pullback.hom_ext
     · simp only [g', Category.assoc, hεf]
       rw [reassoc_of% (hgc n), hk, adicBaseChangeSucc_fst, hεf]
-    · have e : ∀ {Z : Scheme.{u}} (f : Z ⟶ Spec (.of Λ)),
+    · have e : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ AlgebraicGeometry.Spec (.of Λ)),
           adicBaseChangeSucc Λ (maximalIdeal Λ) f n ≫
             pullback.snd f (adicThickeningι Λ (maximalIdeal Λ) (n + 1)) =
           pullback.snd f (adicThickeningι Λ (maximalIdeal Λ) n) ≫
@@ -274,7 +276,7 @@ theorem exists_contraction_of_isAdicComplete [IsProper fX] [IsProper gY₀]
   obtain ⟨⟨h, hh⟩, hhn, -⟩ := existsUnique_algebraization_adicBaseChangeMap_holds Λ
     (maximalIdeal Λ) hc fX fY g' g_over g_compat
   -- flatness
-  have hflY : Flat fY := flat_of_flat_adicBaseChange fY fun n => by
+  have hflY : AlgebraicGeometry.Flat fY := flat_of_flat_adicBaseChange fY fun n => by
     rw [show pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n) = (ε n).inv ≫ pV n by
       rw [Iso.eq_inv_comp, hεs]]
     have := hflat n
@@ -296,3 +298,4 @@ end ContractionDeformation
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

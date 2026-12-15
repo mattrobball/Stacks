@@ -65,13 +65,15 @@ Stacks 0EE1 the lengths do not depend on that choice.
 * [Stacks Project, Tag 08AR](https://stacks.math.columbia.edu/tag/08AR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -302,3 +304,4 @@ theorem properCyclePushforward_closedSubspaceCycle_eq {f : X ⟶ Y} (hfB : f ≫
 end AlgebraicGeometry.Space
 
 end
+end Stacks

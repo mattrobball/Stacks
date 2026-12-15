@@ -41,6 +41,7 @@ refinement, because the rank cannot be inferred from the target type.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v u₁
@@ -116,3 +117,4 @@ theorem IsFiniteLocallyFreeOfRank.of_iso {M N : _root_.SheafOfModules.{u} R} {r 
     (q.generators i) ((_root_.SheafOfModules.overFunctor R (q.X i)).mapIso e).hom)) h₁
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

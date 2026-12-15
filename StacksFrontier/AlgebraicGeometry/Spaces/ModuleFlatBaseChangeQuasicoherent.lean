@@ -49,15 +49,17 @@ flatness of `𝒪(V) ⟶ 𝒪(U')` finish the computation
 (`LinearMap.bijective_liftBaseChange_of_equalizer`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Main
 
@@ -68,16 +70,16 @@ variable {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' :
 /-- Pulling back regular functions along two morphisms in turn only depends on their composite. -/
 private theorem chartDiagramPullback_comp_apply_of_eq {U V W : BigFppfOver B S hS} (φ : U ⟶ V)
     (ψ : V ⟶ W) (χ : U ⟶ W) (h : φ ≫ ψ = χ)
-    (r : (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj W)))) :
+    (r : (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj W)))) :
     ((forget₂ CommRingCat.{u} RingCat.{u}).map
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map φ).op))
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map φ).op))
         (((forget₂ CommRingCat.{u} RingCat.{u}).map
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op)) r) =
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ψ).op)) r) =
       ((forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map χ).op)) r :=
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map χ).op)) r :=
   (chartDiagramPullback_comp_apply B S hS φ ψ r).trans (congrArg (fun m =>
     ((forget₂ CommRingCat.{u} RingCat.{u}).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) r) h)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) r) h)
 
 /-- The ring maps of the cube `W ×_V U'` commute. -/
 theorem chartDiagramRestrict_chartBaseChangeAlong (sq : IsPullback g' f' f g)
@@ -98,12 +100,12 @@ theorem chartDiagramRestrict_chartBaseChangeAlong (sq : IsPullback g' f' f g)
 sections of `F` over `W` along `𝒪(V) ⟶ 𝒪(U')`** is bijective for affine charts and
 quasi-coherent `F`. -/
 theorem exists_bijective_liftBaseChange_unitSection (sq : IsPullback g' f' f g)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (d : ChartDiagram B S hS Y'.obj Y.obj g.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine
         (chartScheme d.V)) {W : SmallEtale B S hS X.obj}
     (b : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Y.obj).obj d.V)
-    (hb : W.obj.hom ≫ f.hom = yoneda.map b ≫ d.V.obj.hom) (hW : IsAffine (chartScheme W)) :
+    (hb : W.obj.hom ≫ f.hom = yoneda.map b ≫ d.V.obj.hom) (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     letI := chartDiagramAlgebra B S hS g d
     letI : Module (chartRing B S hS Y.obj Y.property d.V) (F.val.obj (op W)) :=
       Module.compHom _ (chartDiagramRestrict B S hS f ⟨W, d.V, b, hb⟩)
@@ -134,7 +136,7 @@ theorem exists_bijective_liftBaseChange_unitSection (sq : IsPullback g' f' f g)
       chartBaseChangeAlong_fst sq d.g d.comm b hb⟩
   let e : ChartDiagram B S hS X.obj Y.obj f.hom := ⟨W, d.V, b, hb⟩
   let e' := chartBaseChangeAlongDiagram sq d.g d.comm b hb
-  have hT : IsAffine (chartScheme κ.U) := isAffine_chartBaseChangeAlong sq d.g d.comm b hb hW hU hV
+  have hT : AlgebraicGeometry.IsAffine (chartScheme κ.U) := isAffine_chartBaseChangeAlong sq d.g d.comm b hb hW hU hV
   let iRA : Algebra (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS X.obj X.property W) :=
     chartDiagramAlgebra B S hS f e
   let iAB : Algebra (chartRing B S hS X.obj X.property W) (chartRing B S hS X'.obj
@@ -158,13 +160,13 @@ theorem exists_bijective_liftBaseChange_unitSection (sq : IsPullback g' f' f g)
   have : Algebra.IsPushout (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS Y'.obj
       Y'.property d.U)
       (chartRing B S hS X.obj X.property W) (chartRing B S hS X'.obj X'.property κ.U) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) :=
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) :=
       hW
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y'.obj).obj d.U)) := hU
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj d.V)) := hV
-    have hpo := isPushout_appTop_of_isPullback (isPullback_chartScheme_chartBaseChangeAlong d.g b)
+    have hpo := AlgebraicGeometry.isPushout_appTop_of_isPullback (isPullback_chartScheme_chartBaseChangeAlong d.g b)
     exact Algebra.IsPushout.symm (CommRingCat.isPushout_iff_isPushout.1 hpo)
   let mAM' : Module (chartRing B S hS X.obj X.property W)
       (((modulePullback B S hS g').obj F).val.obj (op κ.U)) :=
@@ -247,8 +249,8 @@ theorem modulePushforwardCounitApp_moduleBaseChangeMap_chartSection (sq : IsPull
 theorem bijective_moduleBaseChangeMap_app_val_app (sq : IsPullback g' f' f g)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hg : IsFlat B S hS g.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (d : ChartDiagram B S hS Y'.obj Y.obj g.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V)) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (d : ChartDiagram B S hS Y'.obj Y.obj g.hom)
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     Function.Bijective (((moduleBaseChangeMap f g f' g' sq.w).app F).val.app (op d.U)).hom := by
   obtain ⟨W, b, hb, R, R', t, s, k, hWa, hR'a, hsurj, hpb, hk⟩ :=
     exists_affine_presentation_chartBaseChange f hfqc hfqs d.V hV
@@ -273,7 +275,7 @@ theorem bijective_moduleBaseChangeMap_app_val_app (sq : IsPullback g' f' f g)
   let N := (modulePushforward B S hS f).obj F
   let F' := (modulePullback B S hS g').obj F
   let M := (modulePushforward B S hS f').obj F'
-  have hN : N.IsQuasicoherentOnSite :=
+  have hN : (SheafOfModules.IsQuasicoherentOnSite N) :=
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS f hfqc hfqs F hF
   -- the rings and the module structures
   let iAA' := chartDiagramAlgebra B S hS g d
@@ -385,7 +387,7 @@ change map `g^*f_*F ⟶ f'_*(g')^*F` is an isomorphism at every quasi-coherent `
 theorem isIso_moduleBaseChangeMap_app_of_isFlat (sq : IsPullback g' f' f g)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hg : IsFlat B S hS g.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((moduleBaseChangeMap f g f' g' sq.w).app F) :=
   isIso_of_bijective_affineChartDiagram B S hS g _ fun d hU hV =>
     bijective_moduleBaseChangeMap_app_val_app sq hfqc hfqs hg F hF d hU hV
@@ -418,7 +420,7 @@ def FlatBaseChangeZero {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) : Prop :=
   IsQuasiCompact B S hS f.hom → IsQuasiSeparated B S hS f.hom →
     ∀ {X' Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
       (comm : g' ≫ f = f' ≫ g), IsPullback g' f' f g → IsFlat B S hS g.hom →
-        ∀ (F : Modules.{u, u} B S hS X.obj X.property), F.IsQuasicoherentOnSite →
+        ∀ (F : Modules.{u, u} B S hS X.obj X.property), (SheafOfModules.IsQuasicoherentOnSite F) →
           IsIso ((moduleBaseChangeMap f g f' g' comm).app F)
 
 /-- **Flat base change in degree zero holds for every morphism of algebraic spaces**, in the
@@ -436,3 +438,4 @@ end Pointwise
 end AlgebraicGeometry.Space
 
 end
+end Stacks

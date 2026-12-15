@@ -24,11 +24,13 @@ image of `e` that is not a boundary degree, with no support hypothesis on `K`.
   `(K.πTruncGE n).f i` is an isomorphism whenever `n < i`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category Limits ZeroObject ComplexShape
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C]
@@ -49,13 +51,14 @@ the form `e.f i` for a non-boundary degree `i`. -/
 lemma isIso_ιTruncLE_f (e : c.Embedding c') [e.IsTruncLE] {i : ι} {i' : ι'}
     (hi' : e.f i = i') (hi : ¬ e.BoundaryLE i) :
     IsIso ((K.ιTruncLE e).f i') := by
-  have := K.op.isIso_πTruncGE_f e.op hi'
-    (by simpa only [Embedding.op_boundaryGE_iff] using hi)
+  have := (HomologicalComplex.isIso_πTruncGE_f K.op e.op hi'
+    (by simpa only [Embedding.op_boundaryGE_iff] using hi))
   exact inferInstanceAs (IsIso ((K.op.πTruncGE e.op).f i').unop)
 
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C]
   (K : CochainComplex C ℤ) [∀ i, K.HasHomology i]
@@ -69,12 +72,12 @@ lemma isIso_ιTruncLE_f_of_lt (n i : ℤ) (hi : i < n) : IsIso ((K.ιTruncLE n).
   have hb : ¬ (embeddingUpIntLE n).BoundaryLE (n - i).natAbs := by
     rw [boundaryLE_embeddingUpIntLE_iff]
     lia
-  exact K.isIso_ιTruncLE_f (embeddingUpIntLE n) hf hb
+  exact (HomologicalComplex.isIso_ιTruncLE_f K (embeddingUpIntLE n) hf hb)
 
 /-- The canonical inclusion `K.truncLE n ⟶ K` is an epimorphism in every degree strictly
 below `n`. -/
 lemma epi_ιTruncLE_f_of_lt (n i : ℤ) (hi : i < n) : Epi ((K.ιTruncLE n).f i) :=
-  have := K.isIso_ιTruncLE_f_of_lt n i hi
+  have := (CochainComplex.isIso_ιTruncLE_f_of_lt K n i hi)
   inferInstance
 
 /-- For a cochain complex, the canonical projection `K ⟶ K.truncGE n` is an isomorphism in every
@@ -86,8 +89,9 @@ lemma isIso_πTruncGE_f_of_lt (n i : ℤ) (hi : n < i) : IsIso ((K.πTruncGE n).
   have hb : ¬ (embeddingUpIntGE n).BoundaryGE (i - n).natAbs := by
     rw [boundaryGE_embeddingUpIntGE_iff]
     lia
-  exact K.isIso_πTruncGE_f (embeddingUpIntGE n) hf hb
+  exact (HomologicalComplex.isIso_πTruncGE_f K (embeddingUpIntGE n) hf hb)
 
 end CochainComplex
 
 end
+end Stacks

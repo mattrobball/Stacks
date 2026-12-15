@@ -99,7 +99,7 @@ This is `Stacks.ProjQuotientChartIdeal.ker_le_ker_of_app_awayMk` with the `Grade
 hypothesis dropped; the proof is unchanged, since `AlgebraicGeometry.Scheme.Hom.ker_apply`,
 `AlgebraicGeometry.Proj.isAffineOpen_basicOpen` and
 `AlgebraicGeometry.Proj.basicOpenIsoAway` are all available at a graded ring. -/
-theorem ker_le_ker_of_app_awayMk {Z W : Scheme.{u}} (p : Z ⟶ Proj 𝒮) (q : W ⟶ Proj 𝒮)
+theorem ker_le_ker_of_app_awayMk {Z W : Scheme.{u}} (p : Z ⟶ AlgebraicGeometry.Proj 𝒮) (q : W ⟶ AlgebraicGeometry.Proj 𝒮)
     [QuasiCompact p] [QuasiCompact q] {ι : Type*} (f : ι → S) (d : ι → ℕ)
     (hf : ∀ k, f k ∈ 𝒮 (d k)) (hd : ∀ k, 0 < d k)
     (hcover : ⨆ k, Proj.basicOpen 𝒮 (f k) = ⊤)
@@ -155,13 +155,13 @@ theorem ker_eq_ker_projMap_quotientMk_of_cover
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
     {ι : Type*} [Finite ι] (g : ι → S) (hg : ∀ j, g j ∈ 𝒮 1)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (g j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i]
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i]
     (I : HomogeneousIdeal 𝒮) (hI : I.toIdeal = idealOfClosedSubscheme 𝒮 i)
     (hψ : HomogeneousIdeal.irrelevant (quotientGrading I) ≤
       (HomogeneousIdeal.irrelevant 𝒮).map (quotientMk I)) :
     i.ker = (Proj.map (quotientMk I) hψ).ker := by
   have : IsClosedImmersion (Proj.map (quotientMk I) hψ) :=
-    Proj.isClosedImmersion_map_of_surjective hψ (surjective_quotientMk I)
+    AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective hψ (surjective_quotientMk I)
   have key : ∀ (k : ι) (z : Away 𝒮 (g k)),
       ((i.app (Proj.basicOpen 𝒮 (g k))).hom ((Proj.awayToSection 𝒮 (g k)).hom z) = 0 ↔
         ((Proj.map (quotientMk I) hψ).app (Proj.basicOpen 𝒮 (g k))).hom

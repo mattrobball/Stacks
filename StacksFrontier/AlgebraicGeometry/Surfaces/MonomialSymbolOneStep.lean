@@ -97,16 +97,18 @@ Nothing here carries a `@[stacks]` attribute: this is one step of the proof of
 * [Stacks Project, Tag 0C4T](https://stacks.math.columbia.edu/tag/0C4T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- Multiplying a degree-`n` binary monomial by the first coordinate raises its degree, keeping
 the exponent of the second coordinate. -/
 theorem binaryMonomial_mul_X_zero (R : Type u) [CommRing R] {n j : ℕ} (hj : j ≤ n) :
-    binaryMonomial R n j * X 0 = binaryMonomial R (n + 1) j := by
+    binaryMonomial R n j * MvPolynomial.X 0 = binaryMonomial R (n + 1) j := by
   have h : n + 1 - j = (n - j) + 1 := by omega
   simp only [binaryMonomial, h, pow_succ]
   ring
@@ -114,7 +116,7 @@ theorem binaryMonomial_mul_X_zero (R : Type u) [CommRing R] {n j : ℕ} (hj : j 
 /-- Multiplying a degree-`n` binary monomial by the second coordinate raises its degree and the
 exponent of the second coordinate. -/
 theorem binaryMonomial_mul_X_one (R : Type u) [CommRing R] (n j : ℕ) :
-    binaryMonomial R n j * X 1 = binaryMonomial R (n + 1) (j + 1) := by
+    binaryMonomial R n j * MvPolynomial.X 1 = binaryMonomial R (n + 1) (j + 1) := by
   have h : n + 1 - (j + 1) = n - j := by omega
   simp only [binaryMonomial, h, pow_succ]
   ring
@@ -122,6 +124,7 @@ theorem binaryMonomial_mul_X_one (R : Type u) [CommRing R] (n j : ℕ) :
 end MvPolynomial
 
 namespace AlgebraicGeometry.SemistableReduction
+open scoped _root_.AlgebraicGeometry
 
 /-- A *one-step symbol system* on a commutative ring `A`, with values in a commutative ring `k`.
 
@@ -405,3 +408,4 @@ theorem OneStepSymbol.toMonomialSymbol_symbol {A : Type u} [CommRing A] {k : Typ
 end AlgebraicGeometry.SemistableReduction
 
 end
+end Stacks

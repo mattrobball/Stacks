@@ -34,20 +34,22 @@ with composition, `AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso_co
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped CategoryTheory.Prod
 open Stacks.Cohomology.DerivedInternalHomPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y Z : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The map of Stacks 08I3 on algebraic spaces is compatible with composition.** For
 `f : X ⟶ Y` and `g : Y ⟶ Z`, the map for `f ≫ g` at `(K, L)` is, through the compositor
@@ -113,3 +115,4 @@ theorem isIso_smallEtaleDerivedPullbackSheafHomMap_comp_iff (f : X ⟶ Y) (g : Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

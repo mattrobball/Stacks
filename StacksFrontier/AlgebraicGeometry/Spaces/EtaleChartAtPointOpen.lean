@@ -60,13 +60,15 @@ directions is Tag 04R7.
 * [Stacks Project, Tag 04RF](https://stacks.math.columbia.edu/tag/04RF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 /-- An open subscheme `W` of the scheme underlying an object `U` of the big fppf site over
@@ -74,13 +76,13 @@ namespace AlgebraicGeometry.Space
 scheme, so `W` is again below the cutoff of the site, and it is viewed over `S` through the
 structure morphism of `U`. -/
 noncomputable def opensSiteObject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
     BigFppfOver B S hS := by
   let T := BigFppfOver.toScheme B S hS
   have hW : B.Contains W.toScheme := by
-    change W.toScheme.size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size W.toScheme) < B.cutoff
     exact (Scheme.size_coe_opens_le (T.obj U) W).trans_lt U.left.property
   let Wobj : B.Schemes := B.obj hW
   let wi : B.inclusion.obj Wobj ⟶ B.inclusion.obj U.left := W.ι
@@ -91,13 +93,13 @@ noncomputable def opensSiteObject
 morphism of the big fppf site over `S`: the inclusion of the open subscheme `W`, which is a
 morphism over `S` by the very definition of the structure morphism of `opensSiteObject`. -/
 noncomputable def opensSiteObjectInclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
     opensSiteObject B S hS U W ⟶ U := by
   let T := BigFppfOver.toScheme B S hS
   have hW : B.Contains W.toScheme := by
-    change W.toScheme.size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size W.toScheme) < B.cutoff
     exact (Scheme.size_coe_opens_le (T.obj U) W).trans_lt U.left.property
   let Wobj : B.Schemes := B.obj hW
   let wi : B.inclusion.obj Wobj ⟶ B.inclusion.obj U.left := W.ι
@@ -107,16 +109,16 @@ noncomputable def opensSiteObjectInclusion
 /-- An open subscheme of the scheme underlying an object of the big fppf site is below the
 cutoff of the site. -/
 private theorem contains_opens
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) : B.Contains W.toScheme := by
-  change W.toScheme.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size W.toScheme) < B.cutoff
   exact (Scheme.size_coe_opens_le _ W).trans_lt U.left.property
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.opensSiteObjectInclusion`
 is the inclusion of the open subscheme it was built from. -/
 theorem map_opensSiteObjectInclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
     (BigFppfOver.toScheme B S hS).map
@@ -133,7 +135,7 @@ through
 the fullness of the site's inclusion functor, so this identification is not a definitional
 one and consumers that need to compute with the structure morphism must go through here. -/
 theorem hom_opensSiteObject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
     (opensSiteObject B S hS U W).hom.hom = W.ι ≫ U.hom.hom := by
@@ -145,7 +147,7 @@ inclusion into `U`, has image inside `W`: on points it is the same morphism read
 ambient scheme. This is the form in which consumers feed a factorisation through an open
 subobject to the set-level criteria about its image. -/
 theorem range_map_comp_opensSiteObjectInclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T U : BigFppfOver B S hS}
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (g : T ⟶ opensSiteObject B S hS U W) :
@@ -159,7 +161,7 @@ theorem range_map_comp_opensSiteObjectInclusion
 /-- The underlying morphism of `opensSiteObjectInclusion` followed by `h` is the inclusion of
 the open subscheme followed by the underlying morphism of `h`. -/
 private theorem map_opensSiteObjectInclusion_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : BigFppfOver B S hS}
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) (h : U ⟶ V) :
     (BigFppfOver.toScheme B S hS).map (opensSiteObjectInclusion B S hS U W ≫ h) =
@@ -168,26 +170,26 @@ private theorem map_opensSiteObjectInclusion_comp
   rfl
 
 private theorem etale_opensSiteObjectInclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yoneda.map (opensSiteObjectInclusion B S hS U W)) := by
   let T := BigFppfOver.toScheme B S hS
   let QO := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let : QO.IsStableUnderBaseChange := inverseImage_isStableUnderBaseChange B S hS
     (inferInstance :
       MorphismProperty.IsStableUnderBaseChange
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   have hO : QO (opensSiteObjectInclusion B S hS U W) := by
     change AlgebraicGeometry.IsOpenImmersion (T.map (opensSiteObjectInclusion B S hS U W))
     rw [map_opensSiteObjectInclusion]
     exact (inferInstance : AlgebraicGeometry.IsOpenImmersion W.ι)
   have hmon : QO ≤ MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) T := by
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T := by
     intro A C m hm
     change AlgebraicGeometry.IsOpenImmersion (T.map m) at hm
     change AlgebraicGeometry.Etale (T.map m)
@@ -196,19 +198,19 @@ private theorem etale_opensSiteObjectInclusion
     ((MorphismProperty.relative_map_iff (F := yoneda) (P := QO)).2 hO)
 
 private theorem etale_restriction_opensSiteObject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
         (yoneda.map (opensSiteObjectInclusion B S hS U W) ≫ a) := by
-  let Qe := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let Qe := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : Qe.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
@@ -217,13 +219,13 @@ private theorem etale_restriction_opensSiteObject
   exact MorphismProperty.comp_mem _ _ _ (etale_opensSiteObjectInclusion B S hS U W) ha
 
 private theorem chartOpenImage_rangeOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a) :
     @IsOpen _ (pointTopology B S hS X) (Set.range (pointsMap B S hS
       (yoneda.obj (opensSiteObject B S hS U W))
@@ -243,13 +245,13 @@ private theorem chartOpenImage_rangeOpen
   exact hopen
 
 private noncomputable def chartOpenImage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a) :
     {Z : Subfunctor X // IsOpenSubspace B S hS Z} := by
   classical
@@ -262,13 +264,13 @@ private noncomputable def chartOpenImage
       chartOpenImage_rangeOpen B S hS hX U a W ha⟩
 
 private theorem chartOpenImage_points
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a) :
     Set.range (pointsMap B S hS
       (chartOpenImage B S hS hX U a W ha).val.toFunctor
@@ -294,7 +296,7 @@ private theorem chartOpenImage_points
 
 /-- A field-valued point whose closed point lies in `W` factors through the open subobject. -/
 private theorem exists_factorization_fieldPointOnOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
@@ -303,18 +305,18 @@ private theorem exists_factorization_fieldPointOnOpen
     ∃ q : B.obj p.contained ⟶ B.obj (contains_opens B S hS U W),
       q ≫ B.inclusion.preimage (X := B.obj (contains_opens B S hS U W)) (Y := U.left) W.ι =
         p.value.left := by
-  let α : Spec (.of p.carrier) ⟶ _ := (BigFppfOver.toScheme B S hS).map p.value
+  let α : AlgebraicGeometry.Spec (.of p.carrier) ⟶ _ := (BigFppfOver.toScheme B S hS).map p.value
   have hsubset : Set.range α ⊆ Set.range W.ι := by
     rintro _ ⟨w, rfl⟩
     rw [Subsingleton.elim w (IsLocalRing.closedPoint p.carrier)]
     exact ⟨⟨_, hw⟩, rfl⟩
-  refine ⟨B.inclusion.preimage (IsOpenImmersion.lift W.ι α hsubset), ?_⟩
+  refine ⟨B.inclusion.preimage (AlgebraicGeometry.IsOpenImmersion.lift W.ι α hsubset), ?_⟩
   apply B.inclusion.map_injective
   rw [Functor.map_comp, B.inclusion.map_preimage, B.inclusion.map_preimage]
-  exact IsOpenImmersion.lift_fac W.ι α hsubset
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac W.ι α hsubset
 
 private noncomputable def fieldPointOnOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
@@ -332,7 +334,7 @@ private noncomputable def fieldPointOnOpen
     exact p.value.w)
 
 private theorem fieldPointOnOpen_value_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
@@ -343,7 +345,7 @@ private theorem fieldPointOnOpen_value_comp
   (exists_factorization_fieldPointOnOpen B S hS U W p hw).choose_spec
 
 private theorem pointsMap_open_inclusion_fieldPointOnOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
@@ -372,7 +374,7 @@ private theorem pointsMap_open_inclusion_fieldPointOnOpen
   exact FieldValuedPoint.class_eq_class_of_hasCommonExtension B S hS (yoneda.obj U) hrel
 
 private theorem pointsMap_comp_class
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (α : F ⟶ G) (β : G ⟶ H) (p : FieldValuedPoint B S hS F) :
     pointsMap B S hS F (α ≫ β) (p.class B S hS F) =
@@ -382,12 +384,12 @@ private theorem pointsMap_comp_class
   rfl
 
 private theorem exists_open_chart_factorization
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (_ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (Z : Subfunctor X) (hZ : IsOpenSubspace B S hS Z)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
@@ -449,7 +451,7 @@ private theorem exists_open_chart_factorization
 /-- The point selected by a pointed étale chart is the image of the closed point of the
 representing field. -/
 private theorem sourcePoint_eq_closedPoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {x : points B S hS X}
     (c : EtaleChartAtPoint B S hS f x) :
     c.sourcePoint B S hS = (BigFppfOver.toScheme B S hS).map c.representative.value
@@ -459,7 +461,7 @@ private theorem sourcePoint_eq_closedPoint
 /-- The commutativity of a chart square restricts along a factorisation through an open
 subobject of the source chart. -/
 private theorem yoneda_map_comp_comm
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V V' : BigFppfOver B S hS} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (i : V' ⟶ U) (h : U ⟶ V) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (f : X ⟶ Y)
     (aZ : yoneda.obj V' ⟶ Z) (ι : Z ⟶ X) (comm : yoneda.map h ≫ b = a ≫ f)
@@ -469,7 +471,7 @@ private theorem yoneda_map_comp_comm
 
 /-- The representative of the chart morphism on the whole source chart. -/
 private noncomputable def chartTopRepresentative
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {x : points B S hS X}
     (c : EtaleChartAtPoint B S hS f x) :
     MorphismOfGerms.Representative
@@ -488,8 +490,8 @@ add_to_stacks 04RF MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnS
 corresponding scheme-morphism property on an open neighbourhood of that point. -/
 @[stacks 04RF "part (2)"]
 theorem holdsOnEveryEtaleChartAtPoint_iff_exists_open
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
@@ -533,7 +535,7 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_exists_open
     let hW : opensSiteObject B S hS c.U W ⟶ c.V :=
       opensSiteObjectInclusion B S hS c.U W ≫ c.h
     have haW : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) T)) aW :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T)) aW :=
       etale_restriction_opensSiteObject B S hS c.U W c.a c.a_etale
     have hImage := chartOpenImage_points B S hS hX c.U c.a W c.a_etale
     let O := chartOpenImage B S hS hX c.U c.a W c.a_etale
@@ -555,8 +557,8 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_exists_open
       have heq : (T.obj c.U).homOfLE hWr0 ≫ r0.hom = T.map hW := by
         have hh : T.map hW = W.ι ≫ T.map c.h := map_opensSiteObjectInclusion_comp B S hS W c.h
         dsimp [r0, chartTopRepresentative]
-        rw [hh, Scheme.topIso_hom, ← Category.assoc]
-        erw [Scheme.homOfLE_ι]
+        rw [hh, AlgebraicGeometry.Scheme.topIso_hom, ← Category.assoc]
+        erw [AlgebraicGeometry.Scheme.homOfLE_ι]
         rfl
       rw [← heq]
       exact h0
@@ -599,15 +601,15 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_exists_open
     let aW : yoneda.obj V ⟶ X :=
       yoneda.map (opensSiteObjectInclusion B S hS c.U W) ≫ c.a
     have haW : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) T)) aW :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T)) aW :=
       etale_restriction_opensSiteObject B S hS c.U W c.a c.a_etale
     have hpb : IsPullback (𝟙 (yoneda.obj V)) aO aW Uo.ι := by
       apply IsPullback.of_horiz_isIso_mono
       exact ⟨by simpa using hfac.symm⟩
     have haO : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) T)) aO :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T)) aO :=
       by
-        let Qe := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+        let Qe := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
         let : PreservesLimitsOfShape WalkingCospan T := inferInstance
         let : Qe.IsStableUnderBaseChange := {
           of_isPullback := by
@@ -656,8 +658,8 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_exists_open
 its germ has the associated property at every source point. -/
 @[stacks 04RF "part (3)"]
 theorem holdsOnEveryEtaleChart_iff_forall_atPoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
@@ -705,3 +707,4 @@ theorem holdsOnEveryEtaleChart_iff_forall_atPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

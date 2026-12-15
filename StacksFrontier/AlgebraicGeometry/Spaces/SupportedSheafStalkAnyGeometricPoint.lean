@@ -39,15 +39,17 @@ image of a sheaf on `Z`, while the image point misses `|Z|` by cartesianness.
 * [Stacks Project, Tag 0AEQ](https://stacks.math.columbia.edu/tag/0AEQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Z W V : AlgebraicSpaces B S hS}
 
@@ -187,3 +189,4 @@ theorem isIso_app_smallEtaleAbelianPushforwardStalkMap_of_support_of_isPullback 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

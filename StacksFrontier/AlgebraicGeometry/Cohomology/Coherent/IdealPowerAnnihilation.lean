@@ -56,18 +56,20 @@ supremum of the finitely many local ones.
 * [Stacks Project, Tag 05JU](https://stacks.math.columbia.edu/tag/05JU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPower
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 /-- If a power of an ideal sheaf is contained in another ideal sheaf, then the first is
 contained in the radical of the second. -/
-theorem le_radical_of_pow_le {X : Scheme.{u}} {I J : X.IdealSheafData} {n : ℕ}
+theorem le_radical_of_pow_le {X : AlgebraicGeometry.Scheme.{u}} {I J : X.IdealSheafData} {n : ℕ}
     (h : I ^ n ≤ J) : I ≤ J.radical := fun U _ ha =>
   Ideal.mem_radical_iff.mpr ⟨n, h U (Ideal.pow_mem_pow ha n)⟩
 
@@ -75,36 +77,36 @@ theorem le_radical_of_pow_le {X : Scheme.{u}} {I J : X.IdealSheafData} {n : ℕ}
 the radical of another has a power contained in it. The exponent is obtained from the affine
 statement on each member of a finite affine covering, and the uniform exponent is their
 supremum. -/
-theorem exists_pow_le_of_le_radical {X : Scheme.{u}} [IsLocallyNoetherian X] [CompactSpace X]
+theorem exists_pow_le_of_le_radical {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [CompactSpace X]
     {I J : X.IdealSheafData} (h : I ≤ J.radical) : ∃ n : ℕ, I ^ n ≤ J := by
   classical
   have key : ∀ U : X.affineOpens, ∃ n : ℕ, I.ideal U ^ n ≤ J.ideal U := by
     intro U
-    have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+    have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     exact Ideal.exists_pow_le_of_le_radical_of_fg (h U) (IsNoetherian.noetherian _)
   choose m hm using key
-  obtain ⟨k, A, hA⟩ := X.exists_finite_affineOpens_sup_eq_top ⊥
-  refine ⟨Finset.univ.sup fun l : Fin k => m (A l), le_of_iSup_eq_top A (by simpa using hA) ?_⟩
+  obtain ⟨k, A, hA⟩ := (exists_finite_affineOpens_sup_eq_top X) ⊥
+  refine ⟨Finset.univ.sup fun l : Fin k => m (A l), AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top A (by simpa using hA) ?_⟩
   intro l
   exact (Ideal.pow_le_pow_right (Finset.le_sup (Finset.mem_univ l))).trans (hm (A l))
 
 /-- On a quasi-compact scheme whose affine charts are Noetherian, a power of an ideal sheaf is
 contained in another exactly when the first is contained in the radical of the second. -/
-theorem exists_pow_le_iff_le_radical {X : Scheme.{u}} [IsLocallyNoetherian X] [CompactSpace X]
+theorem exists_pow_le_iff_le_radical {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [CompactSpace X]
     {I J : X.IdealSheafData} : (∃ n : ℕ, I ^ n ≤ J) ↔ I ≤ J.radical :=
   ⟨fun ⟨_, hn⟩ => le_radical_of_pow_le hn, exists_pow_le_of_le_radical⟩
 
 /-- Two ideal sheaves cutting out the same closed subset have the same radical: the radical is
 the vanishing ideal of the closed subset, by
 `AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support`. -/
-theorem radical_eq_radical_of_support_eq {X : Scheme.{u}} {I J : X.IdealSheafData}
+theorem radical_eq_radical_of_support_eq {X : AlgebraicGeometry.Scheme.{u}} {I J : X.IdealSheafData}
     (h : I.support = J.support) : I.radical = J.radical := by
-  rw [← vanishingIdeal_support (I := I), ← vanishingIdeal_support (I := J), h]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support (I := I), ← AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support (I := J), h]
 
 /-- An ideal sheaf raised to a positive power still decreases. -/
-theorem pow_le_pow_of_le {X : Scheme.{u}} (I : X.IdealSheafData) {m n : ℕ} (h : n ≤ m) :
+theorem pow_le_pow_of_le {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) {m n : ℕ} (h : n ≤ m) :
     I ^ m ≤ I ^ n := fun U => by
-  rw [ideal_pow, ideal_pow]; exact Ideal.pow_le_pow_right h
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow]; exact Ideal.pow_le_pow_right h
 
 /-- **[Stacks, Tag 0EHR]**, the elementary input. On a quasi-compact scheme with Noetherian
 affine charts, two quasi-coherent ideal sheaves cutting out the same closed subset are cofinal in
@@ -112,14 +114,14 @@ one another: there are *positive* exponents `c` and `d` with `ℐ ^ c ⊆ 𝒥` 
 
 Positivity is what makes the two exponents usable as reindexings of an inverse system, and it is
 free: a containment for one exponent gives one for every larger exponent. -/
-theorem exists_pos_pow_le_and_pow_le_of_support_eq {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem exists_pos_pow_le_and_pow_le_of_support_eq {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     [CompactSpace X] {I J : X.IdealSheafData} (h : I.support = J.support) :
     ∃ c d : ℕ, 1 ≤ c ∧ 1 ≤ d ∧ I ^ c ≤ J ∧ J ^ d ≤ I := by
   have hrad : I.radical = J.radical := radical_eq_radical_of_support_eq h
   obtain ⟨c, hc⟩ := exists_pow_le_of_le_radical (I := I) (J := J)
-    ((le_radical I).trans hrad.le)
+    ((AlgebraicGeometry.Scheme.IdealSheafData.le_radical I).trans hrad.le)
   obtain ⟨d, hd⟩ := exists_pow_le_of_le_radical (I := J) (J := I)
-    ((le_radical J).trans hrad.ge)
+    ((AlgebraicGeometry.Scheme.IdealSheafData.le_radical J).trans hrad.ge)
   exact ⟨c + 1, d + 1, Nat.le_add_left 1 c, Nat.le_add_left 1 d,
     (pow_le_pow_of_le I (Nat.le_succ c)).trans hc,
     (pow_le_pow_of_le J (Nat.le_succ d)).trans hd⟩
@@ -127,11 +129,12 @@ theorem exists_pos_pow_le_and_pow_le_of_support_eq {X : Scheme.{u}} [IsLocallyNo
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The subsheaf `ℐ ^ n ℱ` is zero exactly when `ℐ(U) ^ n ℱ(U)` is zero for every affine open
 `U`: the subsheaf is the least one containing those submodules, and the zero subsheaf has zero
 sections over every open. -/
-lemma idealPowerMultiple_eq_bot_iff {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
+lemma idealPowerMultiple_eq_bot_iff {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
     (F : X.Modules) :
     idealPowerMultiple I n F = ⊥ ↔
       ∀ U : X.affineOpens, I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val)) = ⊥ := by
@@ -142,10 +145,10 @@ lemma idealPowerMultiple_eq_bot_iff {X : Scheme.{u}} (I : X.IdealSheafData) (n :
 
 /-- A power of an ideal sheaf annihilates a quasi-coherent module of finite type exactly when
 that power is contained in the scheme-theoretic support of the module. -/
-lemma idealPowerMultiple_eq_bot_iff_pow_le_schemeTheoreticSupport {X : Scheme.{u}}
+lemma idealPowerMultiple_eq_bot_iff_pow_le_schemeTheoreticSupport {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     idealPowerMultiple I n F = ⊥ ↔ I ^ n ≤ Scheme.Modules.schemeTheoreticSupport F := by
-  rw [idealPowerMultiple_eq_bot_iff, Scheme.IdealSheafData.le_def]
+  rw [idealPowerMultiple_eq_bot_iff, AlgebraicGeometry.Scheme.IdealSheafData.le_def]
   refine forall_congr' fun U => ?_
   change _ ↔ I.ideal U ^ n ≤ (Scheme.Modules.schemeTheoreticSupport F).ideal U
   rw [Scheme.Modules.schemeTheoreticSupport_ideal, ← Submodule.annihilator_top,
@@ -156,15 +159,15 @@ let `ℐ ⊆ 𝒪_X` be a quasi-coherent sheaf of ideals, cutting out the closed
 `Z ⊆ X`. Then some power of `ℐ` annihilates `ℱ` if and only if the support of `ℱ` is contained
 in `Z`. -/
 @[stacks 01Y9, ega "I 9.3.4"]
-theorem exists_idealPowerMultiple_eq_bot_iff_supp_subset {X : Scheme.{u}} [IsNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (I : X.IdealSheafData) :
+theorem exists_idealPowerMultiple_eq_bot_iff_supp_subset {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (I : X.IdealSheafData) :
     (∃ n : ℕ, idealPowerMultiple I n F = ⊥) ↔
       SheafOfModules.supp F ⊆ (I.support : Set X) := by
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType (M := F)
+  have : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := F)
   rw [Scheme.Modules.supp_eq_support_schemeTheoreticSupport F, SetLike.coe_subset_coe,
-    Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal,
-    Scheme.IdealSheafData.vanishingIdeal_support,
+    AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal,
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support,
     ← Scheme.IdealSheafData.exists_pow_le_iff_le_radical]
   exact exists_congr fun n =>
     idealPowerMultiple_eq_bot_iff_pow_le_schemeTheoreticSupport I n F
@@ -172,3 +175,4 @@ theorem exists_idealPowerMultiple_eq_bot_iff_supp_subset {X : Scheme.{u}} [IsNoe
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,7 +28,8 @@ be small.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -41,10 +42,11 @@ scheme has enough points. -/
 @[stacks 06VX "big_affine_fppf"]
 public theorem bigAffineFppf_hasConservativeFamily
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (AlgebraicGeometry.BigAffineFppf.topology B S hS).HasConservativeFamily.{u + 1} :=
-  Precoverage.hasConservativeFamily_toGrothendieck_of_finite.{u + 1, u, u + 1} _
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (AlgebraicGeometry.BigAffineFppf.topology B S hS)) :=
+  CategoryTheory.Precoverage.hasConservativeFamily_toGrothendieck_of_finite.{u + 1, u, u + 1} _
     fun _ _ hR ↦ by
       obtain ⟨E, hEq, hCov⟩ := (AlgebraicGeometry.BigAffineFppf.mem_precoverage_iff B S hS).mp hR
       exact ⟨E, hCov.2.finite_index, hEq⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -94,17 +94,19 @@ clauses.
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Essential surjectivity of `𝓕 ↦ 𝓕^a` on the big site `(Sch/S)_τ`**, as a hypothesis:
 every quasi-coherent module on `(Sch/S)_τ` is isomorphic to an `𝓕^a` for a quasi-coherent
@@ -211,7 +213,7 @@ over essential surjectivity of `𝓕 ↦ 𝓕^a` on the site concerned, and thos
 hypotheses; the common source `QCoh(𝒪_S)` needs no compatibility between the two chosen size
 cutoffs, since it is a category of modules on the scheme `S` and sees neither site. -/
 public noncomputable def smallEtaleBigSiteQuasicoherentEquivalence
-    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : Scheme.{u})
+    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hE : BE.Contains S) (hF : BF.Contains S) (τ : SiteKind)
     (hsmall : SmallEtale.QuasicoherentIsEssImageAssociatedModule BE S hE)
     (hbig : BigFppfOver.BaseQuasicoherentIsEssImageAssociatedModule BF S hF τ) :
@@ -236,7 +238,7 @@ surjectivity hypotheses of
 source `QCoh(𝒪_S)` needs no compatibility between the two chosen size cutoffs, since it is a
 category of modules on the scheme `S` and sees neither site. -/
 public noncomputable def smallEtaleBigSiteQuasicoherentEquivalence'
-    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : Scheme.{u})
+    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hE : BE.Contains S) (hF : BF.Contains S) (τ : SiteKind) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (SmallEtale.structureSheaf BE S hE)).FullSubcategory ≌
@@ -249,7 +251,7 @@ public noncomputable def smallEtaleBigSiteQuasicoherentEquivalence'
 `(Sch/S)_étale`.  The unconditional statement is
 `AlgebraicGeometry.smallEtaleBigEtaleQuasicoherentEquivalence'`, which is where the tag sits. -/
 public noncomputable def smallEtaleBigEtaleQuasicoherentEquivalence
-    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : Scheme.{u})
+    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hE : BE.Contains S) (hF : BF.Contains S)
     (hsmall : SmallEtale.QuasicoherentIsEssImageAssociatedModule BE S hE)
     (hbig : BigFppfOver.BaseQuasicoherentIsEssImageAssociatedModule BF S hF .etale) :
@@ -271,7 +273,7 @@ theorems of this library.  The small-étale one is
 @[stacks 0DEW "clause (4): 𝓕 ↦ 𝓕ᵃ is an equivalence between QCoh(S_étale, 𝒪) and \
 QCoh((Sch/S)_étale, 𝒪)"]
 public noncomputable def smallEtaleBigEtaleQuasicoherentEquivalence'
-    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : Scheme.{u})
+    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hE : BE.Contains S) (hF : BF.Contains S) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (SmallEtale.structureSheaf BE S hE)).FullSubcategory ≌
@@ -283,7 +285,7 @@ public noncomputable def smallEtaleBigEtaleQuasicoherentEquivalence'
 `(Sch/S)_fppf`.  The unconditional statement is
 `AlgebraicGeometry.smallEtaleBigFppfQuasicoherentEquivalence'`, which is where the tag sits. -/
 public noncomputable def smallEtaleBigFppfQuasicoherentEquivalence
-    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : Scheme.{u})
+    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hE : BE.Contains S) (hF : BF.Contains S)
     (hsmall : SmallEtale.QuasicoherentIsEssImageAssociatedModule BE S hE)
     (hbig : BigFppfOver.BaseQuasicoherentIsEssImageAssociatedModule BF S hF .fppf) :
@@ -308,7 +310,7 @@ proved by reducing the `τ` case to this `fppf` one. -/
 @[stacks 0DEW "clause (5): 𝓕 ↦ 𝓕ᵃ is an equivalence between QCoh(S_étale, 𝒪) and \
 QCoh((Sch/S)_fppf, 𝒪)"]
 public noncomputable def smallEtaleBigFppfQuasicoherentEquivalence'
-    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : Scheme.{u})
+    (BE : BigEtaleSite.{u}) (BF : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hE : BE.Contains S) (hF : BF.Contains S) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (SmallEtale.structureSheaf BE S hE)).FullSubcategory ≌
@@ -319,3 +321,4 @@ public noncomputable def smallEtaleBigFppfQuasicoherentEquivalence'
 end AlgebraicGeometry
 
 end
+end Stacks

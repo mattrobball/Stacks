@@ -113,7 +113,7 @@ the exactness form, needs no abelian structure, which is what the global-present
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u v w
 
@@ -125,7 +125,7 @@ the target is conjugate, by the counit, to the image under `L` of a morphism ups
 
 This is the zero-morphism companion of Mathlib's
 `CategoryTheory.Adjunction.preservesColimitsOfSize_iff`. -/
-lemma preservesZeroMorphisms_of_isIso_counit
+lemma _root_.Stacks.CategoryTheory.Limits.preservesZeroMorphisms_of_isIso_counit
     {A B D : Type*} [Category A] [Category B] [Category D]
     [HasZeroMorphisms A] [HasZeroMorphisms B] [HasZeroMorphisms D]
     {L : A ⥤ B} {ι : B ⥤ A} (adj : L ⊣ ι) [IsIso adj.counit]
@@ -187,7 +187,7 @@ variable (J) (O : Sheaf J CommRingCat.{w})
 /-- Sheafification of presheaves of modules along the identity of the structure sheaf is a left
 adjoint, so it preserves colimits and zero morphisms. -/
 noncomputable instance isLeftAdjoint_moduleSheafification :
-    (_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).IsLeftAdjoint :=
+    (Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).IsLeftAdjoint :=
   ⟨_, ⟨PresheafOfModules.sheafificationAdjunction.{w, v, w, u}
     (CategoryTheory.Sheaf.toRingCatMap J (𝟙 O.obj))⟩⟩
 
@@ -214,47 +214,47 @@ that preserves colimits. -/
 noncomputable def sheafifyTensorRightIso
     (P : PresheafOfModules.{w} (O.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}))
     {F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)}
-    (ε : (_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P ≅ F) :
-    _root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj) ⋙ tensorSheafRight J O F ≅
-      tensorLeft P ⋙ _root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj) :=
+    (ε : (Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P ≅ F) :
+    Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj) ⋙ tensorSheafRight J O F ≅
+      tensorLeft P ⋙ Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj) :=
   NatIso.ofComponents
     (fun Q => ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).mapIso ε.symm).app
-        ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj Q) ≪≫
-      (_root_.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).app (P, Q))
+        ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj Q) ≪≫
+      (Stacks.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).app (P, Q))
     (fun {Q Q'} f => by
-      have hnat := (_root_.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).hom.naturality
+      have hnat := (Stacks.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).hom.naturality
         (show ((P, Q) : PresheafOfModules.{w} (O.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}) ×
             PresheafOfModules.{w} (O.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w})) ⟶ (P, Q') from
           (𝟙 P, f))
       change (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).map
-          ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map (𝟙 P))).app _ ≫
+          ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map (𝟙 P))).app _ ≫
             ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).obj
-              ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P)).map
-                ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)) ≫ _ =
-        _ ≫ (_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map
+              ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P)).map
+                ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)) ≫ _ =
+        _ ≫ (Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map
           (((PresheafOfModules.tensorBifunctor.{v, u, w, w, w} O.obj).map (𝟙 P)).app Q ≫
             ((PresheafOfModules.tensorBifunctor.{v, u, w, w, w} O.obj).obj P).map f) at hnat
-      rw [(_root_.PresheafOfModules.moduleSheafification.{v, u, w, w} J (𝟙 O.obj)).map_id P,
+      rw [(Stacks.PresheafOfModules.moduleSheafification.{v, u, w, w} J (𝟙 O.obj)).map_id P,
         (PresheafOfModules.tensorBifunctor.{v, u, w, w, w} O.obj).map_id P, NatTrans.id_app,
         Category.id_comp] at hnat
       have hnat' := (congrArg (· ≫
-          (_root_.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).hom.app (P, Q'))
+          (Stacks.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).hom.app (P, Q'))
         ((congrArg (fun φ => NatTrans.app φ
-            ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj Q) ≫
+            ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj Q) ≫
               ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).obj
-                ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P)).map
-                  ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f))
+                ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P)).map
+                  ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f))
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).map_id
-            ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P))).trans
+            ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P))).trans
           (Category.id_comp _))).symm.trans hnat
       change ((Stacks.SheafOfModules.Tensor.sheafTensor O).obj F).map
-          ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f) ≫
+          ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f) ≫
             (((Stacks.SheafOfModules.Tensor.sheafTensor O).map ε.inv).app _ ≫ _) =
         (((Stacks.SheafOfModules.Tensor.sheafTensor O).map ε.inv).app _ ≫ _) ≫ _
       exact (Category.assoc _ _ _).symm.trans
         ((congrArg (· ≫ _)
           (((Stacks.SheafOfModules.Tensor.sheafTensor O).map ε.inv).naturality
-            ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f))).trans
+            ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f))).trans
         ((Category.assoc _ _ _).trans
           ((congrArg (((Stacks.SheafOfModules.Tensor.sheafTensor O).map ε.inv).app _ ≫ ·)
             hnat').trans (Category.assoc _ _ _).symm))))
@@ -263,47 +263,47 @@ noncomputable def sheafifyTensorRightIso
 noncomputable def sheafifyTensorLeftIso
     (P : PresheafOfModules.{w} (O.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}))
     {G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)}
-    (ε : (_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P ≅ G) :
-    _root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj) ⋙ tensorSheafLeft J O G ≅
-      tensorRight P ⋙ _root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj) :=
+    (ε : (Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P ≅ G) :
+    Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj) ⋙ tensorSheafLeft J O G ≅
+      tensorRight P ⋙ Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj) :=
   NatIso.ofComponents
     (fun Q => ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).obj
-        ((_root_.PresheafOfModules.moduleSheafification J (𝟙
+        ((Stacks.PresheafOfModules.moduleSheafification J (𝟙
         O.obj)).obj Q)).mapIso ε.symm ≪≫
-      (_root_.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).app (Q, P))
+      (Stacks.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).app (Q, P))
     (fun {Q Q'} f => by
-      have hnat := (_root_.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).hom.naturality
+      have hnat := (Stacks.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).hom.naturality
         (show ((Q, P) : PresheafOfModules.{w} (O.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}) ×
             PresheafOfModules.{w} (O.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w})) ⟶ (Q', P) from
           (f, 𝟙 P))
       change (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).map
-          ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)).app _ ≫
+          ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)).app _ ≫
             ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).obj
-              ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj Q')).map
-                ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map (𝟙 P))) ≫ _ =
-        _ ≫ (_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map
+              ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj Q')).map
+                ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map (𝟙 P))) ≫ _ =
+        _ ≫ (Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map
           (((PresheafOfModules.tensorBifunctor.{v, u, w, w, w} O.obj).map f).app P ≫
             ((PresheafOfModules.tensorBifunctor.{v, u, w, w, w} O.obj).obj Q').map (𝟙 P)) at hnat
-      rw [(_root_.PresheafOfModules.moduleSheafification.{v, u, w, w} J (𝟙 O.obj)).map_id P,
+      rw [(Stacks.PresheafOfModules.moduleSheafification.{v, u, w, w} J (𝟙 O.obj)).map_id P,
         ((PresheafOfModules.tensorBifunctor.{v, u, w, w, w} O.obj).obj Q').map_id P,
         Category.comp_id] at hnat
       have hnat' := (congrArg (· ≫
-          (_root_.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).hom.app (Q', P))
+          (Stacks.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).hom.app (Q', P))
         ((congrArg (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).map
-            ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)).app
-              ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P) ≫ ·)
+            ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)).app
+              ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P) ≫ ·)
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).obj
-            ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj Q')).map_id
-              ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P))).trans
+            ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj Q')).map_id
+              ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj P))).trans
           (Category.comp_id _))).symm.trans hnat
       change ((Stacks.SheafOfModules.Tensor.sheafTensor O).map
-          ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)).app G ≫
+          ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)).app G ≫
             (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj _).map ε.inv ≫ _) =
         (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj _).map ε.inv ≫ _) ≫ _
       exact (Category.assoc _ _ _).symm.trans
         ((congrArg (· ≫ _)
           (((Stacks.SheafOfModules.Tensor.sheafTensor O).map
-            ((_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)).naturality
+            ((Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).map f)).naturality
               ε.inv).symm).trans
         ((Category.assoc _ _ _).trans
           ((congrArg (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj _).map ε.inv ≫ ·)
@@ -313,7 +313,7 @@ noncomputable def sheafifyTensorLeftIso
 of its underlying presheaf of modules. -/
 noncomputable def counitIsoOfSheaf
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
-    (_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj
+    (Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj)).obj
       ((SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf O) ⋙
         PresheafOfModules.restrictScalars (CategoryTheory.Sheaf.toRingCatMap J (𝟙 O.obj))).obj F) ≅
             F :=
@@ -356,15 +356,15 @@ noncomputable instance preservesZeroMorphisms_tensorRight
 noncomputable instance preservesZeroMorphisms_tensorSheafRight
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
     (tensorSheafRight J O F).PreservesZeroMorphisms := by
-  have h : (_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj) ⋙ tensorSheafRight J O
+  have h : (Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj) ⋙ tensorSheafRight J O
       F).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_iso
       (F₁ := tensorLeft ((SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf O) ⋙
           PresheafOfModules.restrictScalars
             (CategoryTheory.Sheaf.toRingCatMap J (𝟙 O.obj))).obj F) ⋙
-        _root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj))
+        Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj))
       (sheafifyTensorRightIso J O _ (counitIsoOfSheaf J O F)).symm
-  exact preservesZeroMorphisms_of_isIso_counit
+  exact CategoryTheory.Limits.preservesZeroMorphisms_of_isIso_counit
     (PresheafOfModules.sheafificationAdjunction.{w, v, w, u}
     (CategoryTheory.Sheaf.toRingCatMap J (𝟙 O.obj))) _
 
@@ -372,15 +372,15 @@ noncomputable instance preservesZeroMorphisms_tensorSheafRight
 noncomputable instance preservesZeroMorphisms_tensorSheafLeft
     (G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
     (tensorSheafLeft J O G).PreservesZeroMorphisms := by
-  have h : (_root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj) ⋙ tensorSheafLeft J O
+  have h : (Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj) ⋙ tensorSheafLeft J O
       G).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_iso
       (F₁ := tensorRight ((SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf O) ⋙
           PresheafOfModules.restrictScalars
             (CategoryTheory.Sheaf.toRingCatMap J (𝟙 O.obj))).obj G) ⋙
-        _root_.PresheafOfModules.moduleSheafification J (𝟙 O.obj))
+        Stacks.PresheafOfModules.moduleSheafification J (𝟙 O.obj))
       (sheafifyTensorLeftIso J O _ (counitIsoOfSheaf J O G)).symm
-  exact preservesZeroMorphisms_of_isIso_counit
+  exact CategoryTheory.Limits.preservesZeroMorphisms_of_isIso_counit
     (PresheafOfModules.sheafificationAdjunction.{w, v, w, u}
     (CategoryTheory.Sheaf.toRingCatMap J (𝟙 O.obj))) _
 
@@ -461,13 +461,13 @@ theorem exists_presentation_tensorSheaf
       (tensorSheafRight J O QF).map bG ≫ (tensorSheafLeft J O G).map aF :=
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).map aF).naturality
       bG).symm
-  have hmain := @isColimitCokernelCoforkCompOfLift _ _ _ _ _ _ _ _ _ _ _ _ _ _ hpepi _ _ _ hb _
+  have hmain := @CategoryTheory.Limits.isColimitCokernelCoforkCompOfLift _ _ _ _ _ _ _ _ _ _ _ _ _ _ hpepi _ _ _ hb _
     hpi hl
   obtain ⟨μP, hμP⟩ := exists_isColimitCofan_tensorSheaf J O hPF hPG
   obtain ⟨μ1, hμ1⟩ := exists_isColimitCofan_tensorSheaf J O hPF hQG
   obtain ⟨μ2, hμ2⟩ := exists_isColimitCofan_tensorSheaf J O hQF hPG
   exact ⟨IF × IG, (IF × KG) ⊕ (KF × IG), _, _, μP, _, hμP,
-    ⟨_root_.SheafOfModules.isColimitCofanSumOfBinaryCofan hμ1.some hμ2.some
+    ⟨isColimitCofanSumOfBinaryCofan hμ1.some hμ2.some
       (bc := BinaryCofan.mk coprod.inl coprod.inr) (coprodIsCoprod _ _)⟩, _, _, _, ⟨hmain⟩⟩
 
 end Stacks.SheafOfModules.TensorLocalProperties

@@ -51,22 +51,24 @@ cartesian between affine objects
 * [Stacks Project, Tag 0GZV](https://stacks.math.columbia.edu/tag/0GZV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, t} B S hS)
 
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
 /-- The smooth objects of an algebraic stack lying over affine schemes. -/
 abbrev affineObject : ObjectProperty (LisseEtale.{u, t} B S hS 𝒳) :=
-  fun y => IsAffine (𝒳.val.val.p.obj y.obj).left.obj
+  fun y => AlgebraicGeometry.IsAffine (𝒳.val.val.p.obj y.obj).left.obj
 
 /-- **The smooth objects over affine schemes are cover dense in the lisse-étale site**: every
 smooth object is étale-covered by smooth objects over affine schemes, the lifts of an affine open
@@ -84,7 +86,7 @@ instance isCoverDense_affineObject_ι :
     let gh (i : I) : zh i ⟶ y := ObjectProperty.homMk (g i)
     have hR : Sieve.generate (Presieve.ofArrows zh gh) ∈
         inclusionTopology.{u, t} B S hS 𝒳 y := by
-      rw [inclusionTopology, Functor.inheritedTopology_eq]
+      rw [inclusionTopology, CategoryTheory.Functor.inheritedTopology_eq]
       refine Precoverage.generate_mem_toGrothendieck ⟨fun _ _ _ => inferInstance, ?_⟩
       rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
       exact hcov
@@ -104,12 +106,12 @@ theorem isQuasicoherentOnSite_of_isIso_restrictionBaseChange_affine
     (H : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos.{u, t} B S hS 𝒳
       (closedUnderSmoothMorphisms.{u, t} B S hS 𝒳)).O))
     (hH : ∀ ⦃y y' : LisseEtale.{u, t} B S hS 𝒳⦄ (f : y ⟶ y'),
-      IsAffine (𝒳.val.val.p.obj y.obj).left.obj → IsAffine (𝒳.val.val.p.obj y'.obj).left.obj →
+      AlgebraicGeometry.IsAffine (𝒳.val.val.p.obj y.obj).left.obj → AlgebraicGeometry.IsAffine (𝒳.val.val.p.obj y'.obj).left.obj →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (subsiteStructureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           (etaleTopology B) (etaleTopology_le_topology B)
           (smoothObject.{u, t} B S hS 𝒳)).obj) H.val f.op)) :
-    H.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite H) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_isIso_restrictionBaseChange_of_isCoverDense
     (affineObject B S hS 𝒳).ι (inclusionTopology.{u, t} B S hS 𝒳)
     (subsiteStructureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (etaleTopology B)
@@ -149,8 +151,8 @@ theorem fppfModulePullback_eq :
 cartesian between the smooth objects over affine schemes, being the restriction of a module
 cartesian between all objects over affine schemes. -/
 theorem isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite (G : fppfModules B S hS 𝒳)
-    (hG : G.IsQuasicoherentOnSite) :
-    ((fppfModulePullback B S hS 𝒳).obj G).IsQuasicoherentOnSite := by
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((fppfModulePullback B S hS 𝒳).obj G)) := by
   refine isQuasicoherentOnSite_of_isIso_restrictionBaseChange_affine B S hS 𝒳 _ ?_
   intro y y' f hy hy'
   -- the base change map of `G` along `f`, read successively over the fppf structure sheaf, the
@@ -218,3 +220,4 @@ theorem isIso_modulePullback_map_of_bijective {F G : fppfModules B S hS 𝒳} (�
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

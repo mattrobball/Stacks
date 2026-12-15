@@ -46,13 +46,15 @@ image of `(f)` under the inverse of `AlgebraicGeometry.Scheme.ΓSpecIso`.
 * [Stacks Project, Tag 0EVI](https://stacks.math.columbia.edu/tag/0EVI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse image of an ideal along the forward direction of an isomorphism of rings is its
 image along the backward direction. -/
@@ -69,34 +71,34 @@ public theorem ideal_comap_isoHom_eq_map_isoInv {R S : CommRingCat.{u}} (e : R �
 
 /-- **Two closed immersions with the same ideal sheaf agree up to an isomorphism of their
 sources.** The isomorphism is over the common target. -/
-public theorem exists_iso_comp_eq_of_ker_eq {Y W₁ W₂ : Scheme.{u}} (c₁ : W₁ ⟶ Y) (c₂ : W₂ ⟶ Y)
-    [IsClosedImmersion c₁] [IsClosedImmersion c₂] (hker : c₁.ker = c₂.ker) :
+public theorem exists_iso_comp_eq_of_ker_eq {Y W₁ W₂ : AlgebraicGeometry.Scheme.{u}} (c₁ : W₁ ⟶ Y) (c₂ : W₂ ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion c₁] [AlgebraicGeometry.IsClosedImmersion c₂] (hker : c₁.ker = c₂.ker) :
     ∃ i : W₁ ≅ W₂, c₁ = i.hom ≫ c₂ := by
-  have hfac := IsClosedImmersion.lift_fac c₂ c₁ hker.ge
-  have := IsClosedImmersion.isIso_of_ker_eq c₁ c₂ _ hfac hker
-  exact ⟨asIso (IsClosedImmersion.lift c₂ c₁ hker.ge), hfac.symm⟩
+  have hfac := AlgebraicGeometry.IsClosedImmersion.lift_fac c₂ c₁ hker.ge
+  have := AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq c₁ c₂ _ hfac hker
+  exact ⟨asIso (AlgebraicGeometry.IsClosedImmersion.lift c₂ c₁ hker.ge), hfac.symm⟩
 
 /-- The ideal of global sections of the ideal sheaf of a morphism to an affine scheme composed
 with the canonical isomorphism of that scheme with the spectrum of its global functions. -/
-public theorem ker_comp_isoSpec_hom_ideal_top {X W : Scheme.{u}} [IsAffine X] (p : W ⟶ X) :
-    (p ≫ X.isoSpec.hom).ker.ideal ⟨⊤, isAffineOpen_top _⟩ =
-      (RingHom.ker (p.appTop).hom).comap (Scheme.ΓSpecIso Γ(X, ⊤)).hom.hom := by
-  rw [Scheme.ker_of_isAffine, Scheme.IdealSheafData.ofIdealTop_ideal]
+public theorem ker_comp_isoSpec_hom_ideal_top {X W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (p : W ⟶ X) :
+    (p ≫ X.isoSpec.hom).ker.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ =
+      (RingHom.ker (p.appTop).hom).comap (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).hom.hom := by
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
   simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id, Ideal.map_id]
-  rw [Scheme.Hom.comp_appTop, Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop, CommRingCat.hom_comp,
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop, CommRingCat.hom_comp,
     ← RingHom.comap_ker]
 
 /-- The ideal of global sections of the ideal sheaf of `Spec` of a ring map. -/
 public theorem ker_Spec_map_ideal_top {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    (Spec.map φ).ker.ideal ⟨⊤, isAffineOpen_top _⟩ =
-      (RingHom.ker φ.hom).comap (Scheme.ΓSpecIso R).hom.hom := by
-  have happ : (Spec.map φ).appTop = (Scheme.ΓSpecIso R).hom ≫ φ ≫ (Scheme.ΓSpecIso S).inv := by
-    rw [Scheme.ΓSpecIso_inv_naturality, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
-  have hk : RingHom.ker ((φ ≫ (Scheme.ΓSpecIso S).inv)).hom = RingHom.ker φ.hom := by
+    (AlgebraicGeometry.Spec.map φ).ker.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ =
+      (RingHom.ker φ.hom).comap (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom := by
+  have happ : (AlgebraicGeometry.Spec.map φ).appTop = (AlgebraicGeometry.Scheme.ΓSpecIso R).hom ≫ φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso S).inv := by
+    rw [AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
+  have hk : RingHom.ker ((φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso S).inv)).hom = RingHom.ker φ.hom := by
     rw [CommRingCat.hom_comp]
     exact RingHom.ker_comp_of_injective _
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso S).inv).1
-  rw [Scheme.ker_of_isAffine, Scheme.IdealSheafData.ofIdealTop_ideal]
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso S).inv).1
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
   simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id, Ideal.map_id]
   rw [happ, CommRingCat.hom_comp, ← RingHom.comap_ker, hk]
 
@@ -104,52 +106,52 @@ public theorem ker_Spec_map_ideal_top {R S : CommRingCat.{u}} (φ : R ⟶ S) :
 from a principal centre has the shape of Stacks 0EVG.** The base is the spectrum of its ring of
 global functions, the modification is the spectrum of the quotient by the ideal of functions it
 kills, and the centre is cut out by the chosen generator. -/
-public theorem isOneGeneratorAlmostBlowUpModel_of_restrict_isIso {X X' : Scheme.{u}}
-    [IsAffine X] (I : X.IdealSheafData) (b : X' ⟶ X) [IsClosedImmersion b]
+public theorem isOneGeneratorAlmostBlowUpModel_of_restrict_isIso {X X' : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] (I : X.IdealSheafData) (b : X' ⟶ X) [AlgebraicGeometry.IsClosedImmersion b]
     (hfp : FinitePresentation b)
     (hiso : IsIso (b ∣_ (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : X.Opens)))
-    (t : Γ(X, ⊤)) (ht : I.ideal ⟨⊤, isAffineOpen_top X⟩ = Ideal.span {t}) :
+    (t : Γ(X, ⊤)) (ht : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ = Ideal.span {t}) :
     IsOneGeneratorAlmostBlowUpModel b I.subschemeι := by
   classical
   refine ⟨Γ(X, ⊤), inferInstance, t, RingHom.ker (b.appTop).hom,
     fg_ker_appTop_of_finitePresentation b hfp,
     exists_pow_mul_eq_zero_of_restrict_isIso I b hfp hiso t ht, ?_⟩
   change IsModelPairOverBase b I.subschemeι
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker (b.appTop).hom))))
-    (Scheme.IdealSheafData.ofIdealTop
-      (Ideal.map (Scheme.ΓSpecIso Γ(X, ⊤)).inv.hom (Ideal.span {t}))).subschemeι
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker (b.appTop).hom))))
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).inv.hom (Ideal.span {t}))).subschemeι
   obtain ⟨iX', hiX'⟩ := exists_iso_comp_eq_of_ker_eq (b ≫ X.isoSpec.hom)
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker (b.appTop).hom))))
-    (Scheme.IdealSheafData.ext_of_isAffine (by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker (b.appTop).hom))))
+    (AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine (by
       rw [ker_comp_isoSpec_hom_ideal_top, ker_Spec_map_ideal_top]
       congr 1
       exact (Ideal.mk_ker (I := RingHom.ker (b.appTop).hom)).symm))
   obtain ⟨iZ, hiZ⟩ := exists_iso_comp_eq_of_ker_eq (I.subschemeι ≫ X.isoSpec.hom)
-    (Scheme.IdealSheafData.ofIdealTop
-      (Ideal.map (Scheme.ΓSpecIso Γ(X, ⊤)).inv.hom (Ideal.span {t}))).subschemeι
-    (Scheme.IdealSheafData.ext_of_isAffine (by
-      rw [ker_comp_isoSpec_hom_ideal_top, Scheme.IdealSheafData.ker_subschemeι,
-        Scheme.IdealSheafData.ofIdealTop_ideal]
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).inv.hom (Ideal.span {t}))).subschemeι
+    (AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine (by
+      rw [ker_comp_isoSpec_hom_ideal_top, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι,
+        AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
       simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id,
         Ideal.map_id]
       rw [← ideal_comap_isoHom_eq_map_isoInv, ← ht]
       congr 1
-      exact Scheme.IdealSheafData.ker_subschemeι_app (I := I) ⟨⊤, isAffineOpen_top X⟩))
+      exact AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app (I := I) ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩))
   exact ⟨X.isoSpec, iX', iZ, hiX', hiZ⟩
 
 /-- **An almost blowup square with a closed-immersion modification and a principal centre over an
 affine base has the shape of Stacks 0EVG.** -/
-public theorem isOneGeneratorAlmostBlowUpModel_of_isAlmostBlowUpSquare {X X' : Scheme.{u}}
-    [IsAffine X] (I : X.IdealSheafData) (b : X' ⟶ X) [IsClosedImmersion b]
+public theorem isOneGeneratorAlmostBlowUpModel_of_isAlmostBlowUpSquare {X X' : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] (I : X.IdealSheafData) (b : X' ⟶ X) [AlgebraicGeometry.IsClosedImmersion b]
     (h : IsAlmostBlowUpSquare I b) (t : Γ(X, ⊤))
-    (ht : I.ideal ⟨⊤, isAffineOpen_top X⟩ = Ideal.span {t}) :
+    (ht : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ = Ideal.span {t}) :
     IsOneGeneratorAlmostBlowUpModel b I.subschemeι :=
   isOneGeneratorAlmostBlowUpModel_of_restrict_isIso I b h.finitePresentation
     (isIso_restrict_compl_support I b h) t ht
 
 /-- The shape of a pair is unchanged if the centre is replaced by an isomorphic one over the
 base. -/
-public theorem IsModelPairOverBase.of_centre_iso {X X' Z Z' Xm X'm Zm : Scheme.{u}}
+public theorem IsModelPairOverBase.of_centre_iso {X X' Z Z' Xm X'm Zm : AlgebraicGeometry.Scheme.{u}}
     {b : X' ⟶ X} {z : Z ⟶ X} {z' : Z' ⟶ X} {bm : X'm ⟶ Xm} {zm : Zm ⟶ Xm}
     (h : IsModelPairOverBase b z bm zm) (w : Over.mk z' ≅ Over.mk z) :
     IsModelPairOverBase b z' bm zm := by
@@ -161,7 +163,7 @@ public theorem IsModelPairOverBase.of_centre_iso {X X' Z Z' Xm X'm Zm : Scheme.{
 
 /-- The one-generator shape of a pair is unchanged if the centre is replaced by an isomorphic one
 over the base. -/
-public theorem IsOneGeneratorAlmostBlowUpModel.of_centre_iso {X X' Z Z' : Scheme.{u}}
+public theorem IsOneGeneratorAlmostBlowUpModel.of_centre_iso {X X' Z Z' : AlgebraicGeometry.Scheme.{u}}
     {b : X' ⟶ X} {z : Z ⟶ X} {z' : Z' ⟶ X}
     (h : IsOneGeneratorAlmostBlowUpModel b z) (w : Over.mk z' ≅ Over.mk z) :
     IsOneGeneratorAlmostBlowUpModel b z' := by
@@ -177,19 +179,19 @@ condition (3) that the image of such a square is cartesian by passing to an affi
 of the base on which the centre becomes principal, and this is the statement it uses on each
 member of that covering. -/
 public theorem BigHOver.isPullback_of_isOneGeneratorAlmostBlowUpSheaf_of_isClosedImmersion
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
     (h1 : BigHOver.IsOneGeneratorAlmostBlowUpSheaf B S hS F)
     (X X' Z E : BigHOver B S hS) (b : X' ⟶ X) (z : Z ⟶ X) (d : E ⟶ X') (e : E ⟶ Z)
     (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData)
-    (haff : IsAffine ((BigHOver.toScheme B S hS).obj X))
+    (haff : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X))
     (hb : IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b))
-    (hci : IsClosedImmersion ((BigHOver.toScheme B S hS).map b))
+    (hci : AlgebraicGeometry.IsClosedImmersion ((BigHOver.toScheme B S hS).map b))
     (hZ : Nonempty (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι))
     (hsq : IsPullback ((BigHOver.toScheme B S hS).map e) ((BigHOver.toScheme B S hS).map d)
       ((BigHOver.toScheme B S hS).map z) ((BigHOver.toScheme B S hS).map b))
     (t : Γ((BigHOver.toScheme B S hS).obj X, ⊤))
-    (ht : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {t}) :
+    (ht : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {t}) :
     IsPullback (F.map z.op) (F.map b.op) (F.map e.op) (F.map d.op) := by
   obtain ⟨w⟩ := hZ
   exact h1 X X' Z E b z d e I haff hb ⟨w⟩ hsq
@@ -198,3 +200,4 @@ public theorem BigHOver.isPullback_of_isOneGeneratorAlmostBlowUpSheaf_of_isClose
 end AlgebraicGeometry
 
 end
+end Stacks

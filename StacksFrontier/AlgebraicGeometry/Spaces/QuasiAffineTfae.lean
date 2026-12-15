@@ -53,40 +53,42 @@ projection to the affine test object to be a quasi-affine morphism. The two agre
 * [Stacks Project, Tag 03WO](https://stacks.math.columbia.edu/tag/03WO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme quasi-affine over an affine scheme is a quasi-affine scheme. -/
-theorem Scheme.isQuasiAffine_of_isQuasiAffineHom {W Z : Scheme.{u}} (p : W ⟶ Z)
-    (hp : IsQuasiAffineHom p) (hZ : IsAffine Z) : Scheme.IsQuasiAffine W := by
+theorem Scheme.isQuasiAffine_of_isQuasiAffineHom {W Z : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z)
+    (hp : IsQuasiAffineHom p) (hZ : AlgebraicGeometry.IsAffine Z) : AlgebraicGeometry.Scheme.IsQuasiAffine W := by
   have := hp
   have := hZ
-  have h : Scheme.IsQuasiAffine (p ⁻¹ᵁ (⊤ : Z.Opens)).toScheme :=
-    IsQuasiAffineHom.isQuasiAffine_preimage ⊤ (isAffineOpen_top Z)
+  have h : AlgebraicGeometry.Scheme.IsQuasiAffine (p ⁻¹ᵁ (⊤ : Z.Opens)).toScheme :=
+    IsQuasiAffineHom.isQuasiAffine_preimage ⊤ (AlgebraicGeometry.isAffineOpen_top Z)
   rw [show (p ⁻¹ᵁ (⊤ : Z.Opens)) = ⊤ from by simp] at h
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace p
-  exact Scheme.IsQuasiAffine.of_isImmersion W.topIso.inv
+  have : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p
+  exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion W.topIso.inv
 
 /-- A morphism from a quasi-affine scheme to an affine scheme is quasi-affine. -/
 @[ega "II 5.1.1" "special case"]
-theorem isQuasiAffineHom_of_isQuasiAffine {W Z : Scheme.{u}} (p : W ⟶ Z)
-    (hW : Scheme.IsQuasiAffine W) (hZ : IsAffine Z) : IsQuasiAffineHom p := by
+theorem isQuasiAffineHom_of_isQuasiAffine {W Z : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z)
+    (hW : AlgebraicGeometry.Scheme.IsQuasiAffine W) (hZ : AlgebraicGeometry.IsAffine Z) : IsQuasiAffineHom p := by
   have := hW
   have := hZ
-  have hqc : QuasiCompact p := quasiCompact_of_compactSpace p
+  have hqc : AlgebraicGeometry.QuasiCompact p := AlgebraicGeometry.quasiCompact_of_compactSpace p
   refine ⟨fun U hU ↦ ?_⟩
   have : CompactSpace (p ⁻¹ᵁ U).toScheme :=
-    isCompact_iff_compactSpace.mp ((quasiCompact_iff_forall_isAffineOpen.mp hqc) U hU)
-  exact Scheme.IsQuasiAffine.of_isImmersion (p ⁻¹ᵁ U).ι
+    isCompact_iff_compactSpace.mp ((AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen.mp hqc) U hU)
+  exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion (p ⁻¹ᵁ U).ι
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An isomorphism onto a chosen pullback exhibits its source as a pullback. -/
 theorem isPullback_of_iso_pullback {C : Type*} [Category C] {P X Y Z : C}
@@ -112,7 +114,7 @@ theorem IsQuasiAffineHom.of_isPullback {X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ T
 -/
 theorem isQuasiAffineHom_of_presheaf {f : X ⟶ Y}
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsQuasiAffineHom B S hS f := by
   intro Z g
@@ -126,17 +128,17 @@ chart represented by an object of the site. -/
 theorem exists_etaleChart_isQuasiAffineHom_of_presheaf {f : X ⟶ Y}
     (hY : IsAlgebraicSpace B S hS Y)
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) (W : BigFppfOver B S hS)
         (e : yoneda.obj W ≅ pullback g f),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
-      _root_.AlgebraicGeometry.IsQuasiAffineHom
+      AlgebraicGeometry.IsQuasiAffineHom
         ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (e.hom ≫ pullback.fst g f))) := by
   obtain ⟨V, g, hsurj, hetale⟩ := hY.exists_atlas
@@ -150,7 +152,7 @@ a Zariski covering of it. -/
 private theorem isZariskiCover_singletonTop (hY : IsAlgebraicSpace B S hS Y) :
     IsZariskiCover B S hS PUnit.{u + 1} (fun _ ↦ (⊤ : Subfunctor Y)) := by
   refine ⟨fun _ ↦ ⟨hY.of_iso (asIso (Subfunctor.ι (⊤ : Subfunctor Y))).symm,
-    MorphismProperty.presheaf_of_isIso _ _⟩, ?_⟩
+    CategoryTheory.MorphismProperty.presheaf_of_isIso _ _⟩, ?_⟩
   exact Presheaf.isLocallySurjective_of_isLocallySurjective_fac _
     (Sigma.ι_comp_desc (fun _ : PUnit.{u + 1} ↦ (⊤ : Subfunctor Y).ι) PUnit.unit)
 
@@ -170,7 +172,7 @@ on the members of a Zariski covering of its target. -/
 theorem exists_isZariskiCover_isQuasiAffineHom_of_presheaf {f : X ⟶ Y}
     (hY : IsAlgebraicSpace B S hS Y)
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     ∃ (I : Type u) (U : I → Subfunctor Y), IsZariskiCover B S hS I U ∧
       ∀ i, IsQuasiAffineHom B S hS (pullback.fst (U i).ι f) :=
@@ -181,3 +183,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,6 +53,7 @@ stalks, via `isLocalHom_of_comp` applied to the factorisation `X|_{U i} ⟶ X �
 * [Stacks Project, Tag 0AI2](https://stacks.math.columbia.edu/tag/0AI2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -60,6 +61,7 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 /-- An isomorphism of topological commutative rings is in particular a ring isomorphism of the
 underlying rings. -/
@@ -74,6 +76,7 @@ def ringEquivOfIso {R S : TopCommRingCat.{u}} (e : R ≅ S) : R.α ≃+* S.α wh
 end TopCommRingCat
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y : LTRS.{u}}
 
@@ -100,7 +103,7 @@ def ofRestrict (X : LTRS.{u}) (V : Opens X) : X.restrict V ⟶ X where
   toHom := X.toPresheafedSpace.ofRestrict V.isOpenEmbedding
   isLocalHom x :=
     @TopCommRingCat.isLocalHom_val_of_isIso _ _ _
-      (PresheafedSpace.ofRestrict_stalkMap_isIso X.toPresheafedSpace V.isOpenEmbedding x)
+      (AlgebraicGeometry.PresheafedSpace.ofRestrict_stalkMap_isIso X.toPresheafedSpace V.isOpenEmbedding x)
 
 /-- The underlying morphism of presheafed spaces of `X.ofRestrict V` is
 `AlgebraicGeometry.PresheafedSpace.ofRestrict`. -/
@@ -111,28 +114,28 @@ theorem ofRestrict_toHom (X : LTRS.{u}) (V : Opens X) :
 /-- For open subsets `V ≤ W` of a locally topologically ringed space `X`, the morphism
 `X|_V ⟶ X|_W` restricting along the inclusion. -/
 def resLE (X : LTRS.{u}) {V W : Opens X} (h : V ≤ W) : X.restrict V ⟶ X.restrict W where
-  toHom := X.toPresheafedSpace.resLE h
+  toHom := (PresheafedSpace.resLE X.toPresheafedSpace h)
   isLocalHom x :=
     @TopCommRingCat.isLocalHom_val_of_isIso _ _ _
-      (PresheafedSpace.IsOpenImmersion.stalk_iso (X.toPresheafedSpace.resLE h) x)
+      (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso ((PresheafedSpace.resLE X.toPresheafedSpace h)) x)
 
 /-- The underlying morphism of presheafed spaces of `X.resLE h` is
 `AlgebraicGeometry.PresheafedSpace.resLE`. -/
 @[simp]
 theorem resLE_toHom (X : LTRS.{u}) {V W : Opens X} (h : V ≤ W) :
-    (X.resLE h).toHom = X.toPresheafedSpace.resLE h := rfl
+    (X.resLE h).toHom = (PresheafedSpace.resLE X.toPresheafedSpace h) := rfl
 
 /-- For open subsets `V ≤ W ≤ T`, the composite `X|_V ⟶ X|_W ⟶ X|_T` is `X|_V ⟶ X|_T`. -/
 @[simp]
 theorem resLE_comp_resLE (X : LTRS.{u}) {V W T : Opens X} (h₁ : V ≤ W) (h₂ : W ≤ T) :
     X.resLE h₁ ≫ X.resLE h₂ = X.resLE (h₁.trans h₂) :=
-  Hom.ext' (X.toPresheafedSpace.resLE_comp_resLE h₁ h₂)
+  Hom.ext' ((PresheafedSpace.resLE_comp_resLE X.toPresheafedSpace h₁ h₂))
 
 /-- For open subsets `V ≤ W`, the composite `X|_V ⟶ X|_W ⟶ X` is `X|_V ⟶ X`. -/
 @[simp]
 theorem resLE_comp_ofRestrict (X : LTRS.{u}) {V W : Opens X} (h : V ≤ W) :
     X.resLE h ≫ X.ofRestrict W = X.ofRestrict V :=
-  Hom.ext' (X.toPresheafedSpace.resLE_comp_ofRestrict h)
+  Hom.ext' ((PresheafedSpace.resLE_comp_ofRestrict X.toPresheafedSpace h))
 
 /-- **Separatedness.** A morphism of locally topologically ringed spaces out of `X` is determined
 by its restrictions to the members of an open cover of `X`. -/
@@ -165,7 +168,7 @@ theorem existsUnique_hom_of_openCover {ι : Type*} (U : ι → Opens X) (hU : iS
     have key : IsLocalHom ((r ≫ g).stalkMap p).val := by
       rw [hr, hg i]
       exact (f i).isLocalHom p
-    rw [PresheafedSpace.stalkMap.comp r g p] at key
+    rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp r g p] at key
     exact @isLocalHom_of_comp _ _ _ _ _ _ (g.stalkMap (r.base p)).val (r.stalkMap p).val key
   refine ⟨⟨g, hloc⟩, fun i => Hom.ext' (hg i), fun g' hg' => ?_⟩
   exact Hom.ext' (huniq g'.toHom fun i => congrArg Hom.toHom (hg' i))
@@ -173,3 +176,4 @@ theorem existsUnique_hom_of_openCover {ι : Type*} (U : ι → Opens X) (hU : iS
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

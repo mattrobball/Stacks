@@ -142,15 +142,17 @@ every representable triple.
 * [Stacks Project, Tag 03LY](https://stacks.math.columbia.edu/tag/03LY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {A C D : AlgebraicSpaces B S hS} (h : D ⟶ A) (g : A ⟶ C)
     (hh : IsEtale B S hS h.hom) (hg : IsEtale B S hS g.hom)
     (hhg : IsEtale B S hS (h ≫ g).hom)
@@ -318,3 +320,4 @@ theorem modulePullbackCompIsoEtaleRestriction_of_square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -54,13 +54,15 @@ preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModul
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
 
 universe u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [Abelian C] [Abelian D] [Abelian E] (F : C ⥤ D) (G : D ⥤ E)
@@ -84,10 +86,11 @@ private theorem exact_map_mk_zero_of_mono (_hF : F.PreservesZeroMorphisms)
 end CategoryTheory.ShortComplex
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open SimplicialSpacesEtaleSite ExtensionByZeroStalk
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (x : GeometricPoint B S hS X.obj)
 
 /-- Base change of algebraic spaces étale over `Y` along `f`, followed by the fibre functor of the
@@ -106,7 +109,7 @@ def spacesEtaleSkyscraperIsoSpacesEtaleModulePullbackFlatExact :
         (spacesEtaleRingedToposHom f).toToposHom.pushforward ≅
       (sitePoint (geometricPointMap f.hom x)).skyscraperSheafFunctor :=
   letI := (spacesBaseChange_isMorphismOfSites B S hS f).isContinuous
-  Point.skyscraperPushforwardIso (sitePoint x) (sitePoint (geometricPointMap f.hom x))
+  CategoryTheory.GrothendieckTopology.Point.skyscraperPushforwardIso (sitePoint x) (sitePoint (geometricPointMap f.hom x))
     (spacesBaseChange B S hS f).functor
     (spacesBaseChangeFiberIsoULiftSpacesEtaleModulePullbackFlatExact f x)
 
@@ -180,7 +183,7 @@ theorem spacesEtaleStructureSetFiberMap_germ_spacesEtaleModulePullbackFlatExact
       (sheafCompose (SpacesEtale.topology B S hS X) (forget RingCat.{u + 1})).map
         (spacesEtaleRingedToposHom f).toModulesHom.fSharpInverseImage :=
     (Equiv.symm_apply_eq _).2 (spacesEtaleRingedToposHom f).toModulesHom.fSharp_adjunct
-  have hcc := Adjunction.conjugate_comp
+  have hcc := CategoryTheory.Adjunction.conjugate_comp
     (A := spacesEtaleStructureSetSheafSpacesEtaleModulePullbackFlatExact Y)
     (B := spacesEtaleStructureSetSheafSpacesEtaleModulePullbackFlatExact X)
     (M := spacesEtaleStructureSetFiberSpacesEtaleModulePullbackFlatExact x)
@@ -195,9 +198,9 @@ theorem spacesEtaleStructureSetFiberMap_germ_spacesEtaleModulePullbackFlatExact
   have hgerm := congrArg (fun k => (sitePoint (geometricPointMap f.hom x)).toPresheafFiber V v
     (spacesEtaleStructureSetSheafSpacesEtaleModulePullbackFlatExact Y).obj ≫ k) hcc
   simp only at hgerm
-  rw [Point.toPresheafFiber_comp_skyscraperSheafAdjunction_homEquiv_symm] at hgerm
+  rw [CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_comp_skyscraperSheafAdjunction_homEquiv_symm] at hgerm
   refine Eq.trans (types_congr_hom hgerm s) ?_
-  refine Eq.trans (types_congr_hom (Point.skyscraperPushforwardIso_hom_app_π (sitePoint x)
+  refine Eq.trans (types_congr_hom (CategoryTheory.GrothendieckTopology.Point.skyscraperPushforwardIso_hom_app_π (sitePoint x)
     (sitePoint (geometricPointMap f.hom x)) (spacesBaseChange B S hS f).functor
     (spacesBaseChangeFiberIsoULiftSpacesEtaleModulePullbackFlatExact f x)
     (spacesEtaleStructureSetFiberSpacesEtaleModulePullbackFlatExact x) V v)
@@ -205,7 +208,7 @@ theorem spacesEtaleStructureSetFiberMap_germ_spacesEtaleModulePullbackFlatExact
         (spacesEtaleStructureSetUnitSpacesEtaleModulePullbackFlatExact x)).hom.app (op V)
       (((sheafCompose (SpacesEtale.topology B S hS Y) (forget RingCat.{u + 1})).map
         (spacesEtaleRingedToposHom f).toModulesHom.fSharp).hom.app (op V) s))) ?_
-  exact types_congr_hom (Point.skyscraperSheafAdjunction_unit_π (sitePoint x)
+  exact types_congr_hom (CategoryTheory.GrothendieckTopology.Point.skyscraperSheafAdjunction_unit_π (sitePoint x)
     (spacesEtaleStructureSetSheafSpacesEtaleModulePullbackFlatExact X)
     ((spacesBaseChange B S hS f).functor.obj V)
     ((spacesBaseChangeFiberIsoULiftSpacesEtaleModulePullbackFlatExact f x).inv.app V v)) _
@@ -216,17 +219,17 @@ def neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact :
     SmallEtaleNeighborhood x ⥤ (sitePoint x).fiber.Elements :=
   (neighborhoodFiberElementsEquiv B S hS X.obj x).functor ⋙
     smallToSpacesFiberElements B S hS x ⋙
-      Functor.Elements.ulift.{u + 1} (spacesGeometricFiber x)
+      CategoryTheory.Functor.Elements.ulift.{u + 1} (spacesGeometricFiber x)
 
 /-- The small étale neighbourhoods are initial among the lifts of `x` into the spaces-étale
 site. -/
 instance initial_neighborhoodToSpacesPointElements_spacesEtaleModulePullbackFlatExact :
     (neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact x).Initial := by
-  have : (Functor.Elements.ulift.{u + 1} (spacesGeometricFiber x)).Initial :=
-    inferInstanceAs (Functor.Elements.uliftEquiv.{u + 1} (spacesGeometricFiber x)).functor.Initial
+  have : (CategoryTheory.Functor.Elements.ulift.{u + 1} (spacesGeometricFiber x)).Initial :=
+    inferInstanceAs (CategoryTheory.Functor.Elements.uliftEquiv.{u + 1} (spacesGeometricFiber x)).functor.Initial
   exact inferInstanceAs (Functor.Initial ((neighborhoodFiberElementsEquiv B S hS X.obj x).functor ⋙
     smallToSpacesFiberElements B S hS x ⋙
-      Functor.Elements.ulift.{u + 1} (spacesGeometricFiber x)))
+      CategoryTheory.Functor.Elements.ulift.{u + 1} (spacesGeometricFiber x)))
 
 /-- A small étale neighbourhood is sent to the image of its chart, with the lifted point. -/
 theorem neighborhoodToSpacesPointElements_obj_spacesEtaleModulePullbackFlatExact
@@ -370,16 +373,16 @@ theorem globalFunctionsSchemeSpaceIso_inv_apply_comparison_spacesEtaleModulePull
     (g : U.obj.left ⟶ V.obj.left)
     (k : (SpacesEtale.toSpaces B S hS X').obj ((comparisonFunctor B S hS X').obj U) ⟶
       (SpacesEtale.toSpaces B S hS Y').obj ((comparisonFunctor B S hS Y').obj V))
-    (hk : k.hom = yoneda.map g) (s : (structurePresheaf B S hS Y'.obj).obj (op V)) :
+    (hk : k.hom = CategoryTheory.yoneda.map g) (s : (structurePresheaf B S hS Y'.obj).obj (op V)) :
     (globalFunctionsPresheaf B S hS).map k.op
         ((globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS Y'.obj).obj V)).inv
           (ULift.up s)) =
       (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X'.obj).obj U)).inv
-        (ULift.up (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op s)) := by
+        (ULift.up (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op s)) := by
   obtain rfl : k = (schemeSpaceFunctor B S hS).map g := ObjectProperty.hom_ext _ hk
   have hm2 : (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS Y'.obj).obj V)).inv ≫
       (globalFunctionsPresheaf B S hS).map ((schemeSpaceFunctor B S hS).map g).op =
-      CommRingCat.ofHom ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom.ulift) ≫
+      CommRingCat.ofHom ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom.ulift) ≫
         (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X'.obj).obj U)).inv := by
     rw [Iso.eq_comp_inv, Category.assoc, globalFunctionsSchemeSpaceIso_naturality B S hS
       (V := (SmallEtale.toOver B S hS X'.obj).obj U)
@@ -422,7 +425,7 @@ theorem isEtaleLocalRingMap_spacesEtaleStalkPullbackRingMap_spacesEtaleModulePul
   have hY :=
     spacesPointStalkRingIso_germ_spacesEtaleModulePullbackFlatExact (geometricPointMap f.hom x) V s
   have hX := spacesPointStalkRingIso_germ_spacesEtaleModulePullbackFlatExact x U
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op s)
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op s)
   have hg := spacesEtaleStalkPullbackRingMap_germ_spacesEtaleModulePullbackFlatExact f x
     ((comparisonFunctor B S hS Y).obj V.chart) (ULift.up q) (θV.inv (ULift.up s))
   have hfib : (spacesBaseChangeFiberIsoULiftSpacesEtaleModulePullbackFlatExact f x).inv.app
@@ -571,7 +574,7 @@ theorem
   refine ⟨key _ fun x => ?_, ?_⟩
   · obtain ⟨_, _⟩ :=
       preservesFiniteLimits_and_colimits_spacesEtale_pullbackModules_comp_stalk f x hf
-    exact ShortComplex.exact_map_map_of_comp _ _ hzF (hz x) inferInstance inferInstance hσ.exact
+    exact CategoryTheory.ShortComplex.exact_map_map_of_comp _ _ hzF (hz x) inferInstance inferInstance hσ.exact
   · let T : ShortComplex (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedTopos B S hS X).O)) :=
       ShortComplex.mk (0 : (spacesEtaleRingedToposHom f).toModulesHom.pullbackModules.obj σ.X₁ ⟶
@@ -580,9 +583,10 @@ theorem
     refine (T.exact_iff_mono rfl).1 (key _ fun x => ?_)
     obtain ⟨_, _⟩ :=
       preservesFiniteLimits_and_colimits_spacesEtale_pullbackModules_comp_stalk f x hf
-    exact ShortComplex.exact_map_mk_zero_of_mono _ _ hzF (hz x) inferInstance σ.f
+    exact CategoryTheory.ShortComplex.exact_map_mk_zero_of_mono _ _ hzF (hz x) inferInstance σ.f
 
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -78,6 +78,7 @@ The cocycle condition is a hypothesis, stated in the form the `cocycle` field of
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
@@ -85,6 +86,7 @@ universe u
 open CategoryTheory TensorProduct
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
     (B : Type u) [CommRing B] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
@@ -369,3 +371,4 @@ end FaithfullyFlat
 end ModuleCat
 
 end
+end Stacks

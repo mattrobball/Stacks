@@ -17,11 +17,13 @@ sum `⨁` of sheaves of modules does not elaborate.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- Sheaves of `R`-modules on a site have finite biproducts: they are preadditive and have
 finite products. -/
@@ -30,3 +32,4 @@ instance hasFiniteBiproducts_moduleCat {C : Type u} [Category.{v} C] (J : Grothe
   HasFiniteBiproducts.of_hasFiniteProducts
 
 end CategoryTheory.Sheaf
+end Stacks

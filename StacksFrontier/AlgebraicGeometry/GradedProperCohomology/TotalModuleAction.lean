@@ -57,7 +57,7 @@ naturality of [Stacks, Tag 089W] at an endomorphism of `ℱ'`, which
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open SheafOfModules.GradedModule
+open _root_.Stacks.SheafOfModules.GradedModule
 open scoped AlgebraicGeometry ModuleCat.Algebra
 
 universe u
@@ -67,15 +67,15 @@ namespace Stacks.AlgebraicGeometry.GradedProperCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X : Scheme.{u}}
-  {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+  {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] {𝒜 : ℕ → Submodule A B}
   [_root_.GradedAlgebra 𝒜] (σ : HomogeneousSectionAssignment 𝒜 𝓑)
-  (F : _root_.SheafOfModules.GradedModule 𝓑)
+  (F : SheafOfModules.GradedModule 𝓑)
 
 /-- **The endomorphism of the total module `⨁ₙ ℱₙ` given by a homogeneous element of `B`**:
 on the summand of degree `n` it is the action `ℱₙ ⟶ ℱₙ₊ₖ` followed by the inclusion. -/
 def totalActHom {k : ℕ} (b : ↥(𝒜 k)) : totalModule F ⟶ totalModule F :=
-  Sigma.desc fun n : ℤ =>
+  Limits.Sigma.desc fun n : ℤ =>
     actHom σ F b n rfl ≫ Sigma.ι (fun m : ℤ => pieceModule F m) (n + (k : ℤ))
 
 /-- On the summand of degree `n`, `totalActHom σ F b` is the action `ℱₙ ⟶ ℱₙ₊ₖ` of `b`
@@ -164,12 +164,12 @@ conclusion is about. -/
 theorem moduleFinite_gradedCohomologySum_gradedAction
     [IsNoetherianRing A] [Algebra.FiniteType A B] (σ : HomogeneousSectionAssignment 𝒜 𝓑)
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F)
     (p : ℕ)
     {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of B)) [IsProper f']
-    (F' : X'.Modules) [F'.IsCoherent]
+    (F' : X'.Modules) [(Root.SheafOfModules.IsCoherent F')]
     (cmp : letI := gradedCohomologyModule σ F p
       gradedCohomologySum F p ≃ₗ[B]
         ↥((ModuleCat.restrictScalars (specAlgebraRingHom B f')).obj

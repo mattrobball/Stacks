@@ -51,11 +51,13 @@ are the degree-zero cochains of the three chain maps `φ[n]`, `X[0] ⟶ X` and
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open CochainComplex.HomComplex DifferentialGradedModule
 
@@ -106,3 +108,4 @@ is `CochainComplex.homComplexesCommShiftIso B K n`. -/
     Functor.commShiftIso (homComplexesFunctor B K) n = homComplexesCommShiftIso B K n := rfl
 
 end CochainComplex
+end Stacks

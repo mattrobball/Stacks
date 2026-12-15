@@ -26,15 +26,17 @@ is flatness of `B'`.
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct Cardinal
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TensorProduct _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmoothLift
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SmoothLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : Base B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : Base B S hS}
 
 /-! ### The tensor product algebra -/
 
@@ -215,7 +217,7 @@ theorem Framing.homEquiv_symm_apply (L : Ω[F.PW⁄F.PV] →ₗ[F.PW] Fr.MW) (a 
 
 /-- The ring map `Γ(V) → Γ(W)` of the chart morphism is smooth. -/
 theorem Frame.smooth_PW : Algebra.Smooth F.PV F.PW := by
-  have h := (HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).mp F.sm
+  have h := (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).mp F.sm
   exact h
 
 /-- The `A'`-module structure of the square-zero ideal. -/
@@ -521,3 +523,4 @@ theorem Framing.baseChange_bijective [Module.Flat D.A R'.R] :
     (P := F.PW) (N := Fr.MW) R'.R Ω[F.PW⁄F.PV]).comp (LinearEquiv.rTensor R'.R θ).bijective))
 
 end AlgebraicGeometry.Space.SmoothLift
+end Stacks

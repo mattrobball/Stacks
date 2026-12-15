@@ -29,6 +29,7 @@ The proof is the source's: by Stacks 08FA, `Rf_*` raises upper bounds by at most
 * [Stacks Project, Tag 08FA](https://stacks.math.columbia.edu/tag/08FA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -38,17 +39,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The uniform bound of Stacks 08FA.** Let `f : X ⟶ Y` be a quasi-compact and
 quasi-separated morphism of algebraic spaces with `Y` quasi-compact. There is an integer `N`
@@ -62,7 +64,7 @@ theorem exists_isLE_derivedModulePushforward_obj {X Y : AlgebraicSpaces B S hS} 
   obtain ⟨N, hN⟩ := exists_pushforwardRaisesBoundBy_baseChange B S hS f hfqc hfqs hY
   refine ⟨N, fun E hE c hEc => ?_⟩
   obtain ⟨I, hI, ⟨e⟩⟩ := exists_isKInjective_iso_modules B S hS E
-  have hqc : ∀ q : ℤ, (I.homology q).IsQuasicoherentOnSite := by
+  have hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite (I.homology q)) := by
     rw [← qcohDerived_Q_obj_iff]
     exact (QcohDerived B S hS X).prop_of_iso e hE
   have hc : (DerivedCategory.Q.obj I).IsLE c := DerivedCategory.TStructure.t.isLE_of_iso e c
@@ -72,7 +74,7 @@ theorem exists_isLE_derivedModulePushforward_obj {X Y : AlgebraicSpaces B S hS} 
   exact DerivedCategory.TStructure.t.isLE_of_iso
     ((derivedModulePushforward B S hS f).mapIso e ≪≫ e').symm (c + N)
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
   (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
 
@@ -140,3 +142,4 @@ theorem quasicoherentDerivedRightAdjoint_boundedBelow (hYqc : IsQuasiCompactSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -154,7 +154,7 @@ arithmetic of the *index* of `Stacks.AmpleFiniteAvoidance.grading`, whose values
 subgroups of one and the same ring, so it is a rewrite inside a proposition and transports
 nothing. -/
 private theorem mul_mem_grading {i j k : ℕ} (h : k = i + j) {x y : sectionRing L}
-    (hx : x ∈ grading L i) (hy : y ∈ grading L j) : x * y ∈ grading L k :=
+    (hx : x ∈ AmpleFiniteAvoidance.grading L i) (hy : y ∈ AmpleFiniteAvoidance.grading L j) : x * y ∈ AmpleFiniteAvoidance.grading L k :=
   h ▸ SetLike.mul_mem_graded hx hy
 
 /-- **The unit law.** `e 0 1` is the ratio of `a` by `a¹`, which is `1`. -/
@@ -165,10 +165,10 @@ public theorem chartFamily_one (hV : V ≤ nvOpen L a) : chartFamily L a hV 0 1 
 
 /-- **The compatibility with multiplying numerator and denominator by a power of `a`.** -/
 public theorem chartFamily_pow_mul (hV : V ≤ nvOpen L a) (n k : ℕ) (x : sectionRing L)
-    (hx : x ∈ grading L (n * d)) :
+    (hx : x ∈ AmpleFiniteAvoidance.grading L (n * d)) :
     chartFamily L a hV (n + k) (DirectSum.of (powSections L) d a ^ k * x)
       = chartFamily L a hV n x := by
-  have hfx : DirectSum.of (powSections L) d a * x ∈ grading L (d * (n + 1)) :=
+  have hfx : DirectSum.of (powSections L) d a * x ∈ AmpleFiniteAvoidance.grading L (d * (n + 1)) :=
     mul_mem_grading L (by ring) (Stacks.ExternalGrading.of_mem_summand d a) hx
   change numMapR L a hV (n + k + 1) (Nat.le_add_left 1 (n + k))
       (DirectSum.of (powSections L) d a *
@@ -181,14 +181,14 @@ public theorem chartFamily_pow_mul (hV : V ≤ nvOpen L a) (n k : ℕ) (x : sect
 /-- **Multiplicativity.** The product of the two shifted ratios carries one factor of `a` too
 many, and `Stacks.SectionRingChartMap.numMapR_of_mul` removes it. -/
 public theorem chartFamily_mul (hV : V ≤ nvOpen L a) (n m : ℕ) (x y : sectionRing L)
-    (hx : x ∈ grading L (n * d)) (hy : y ∈ grading L (m * d)) :
+    (hx : x ∈ AmpleFiniteAvoidance.grading L (n * d)) (hy : y ∈ AmpleFiniteAvoidance.grading L (m * d)) :
     chartFamily L a hV (n + m) (x * y)
       = chartFamily L a hV n x * chartFamily L a hV m y := by
-  have hfx : DirectSum.of (powSections L) d a * x ∈ grading L (d * (n + 1)) :=
+  have hfx : DirectSum.of (powSections L) d a * x ∈ AmpleFiniteAvoidance.grading L (d * (n + 1)) :=
     mul_mem_grading L (by ring) (Stacks.ExternalGrading.of_mem_summand d a) hx
-  have hfy : DirectSum.of (powSections L) d a * y ∈ grading L (d * (m + 1)) :=
+  have hfy : DirectSum.of (powSections L) d a * y ∈ AmpleFiniteAvoidance.grading L (d * (m + 1)) :=
     mul_mem_grading L (by ring) (Stacks.ExternalGrading.of_mem_summand d a) hy
-  have hfxy : DirectSum.of (powSections L) d a * (x * y) ∈ grading L (d * (n + m + 1)) :=
+  have hfxy : DirectSum.of (powSections L) d a * (x * y) ∈ AmpleFiniteAvoidance.grading L (d * (n + m + 1)) :=
     mul_mem_grading L (by ring) (Stacks.ExternalGrading.of_mem_summand d a)
       (mul_mem_grading L (k := (n + m) * d) (by ring) hx hy)
   change numMapR L a hV (n + m + 1) (Nat.le_add_left 1 (n + m))
@@ -224,19 +224,19 @@ ring at `a`, to the functions on any open `V ≤ X_a`. On the fraction `x / aⁿ
 This is the map out of which the morphism `X_a ⟶ Proj Γ_*(X, L)` of Stacks Tag 01PZ is produced
 by `Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv`. -/
 public noncomputable def chartRingMap (hV : V ≤ nvOpen L a) :
-    HomogeneousLocalization.Away (grading L) (DirectSum.of (powSections L) d a) →+* Γ(X, V) :=
-  Stacks.SheafOfModules.homogeneousLocalizationLiftOfDegree (grading L)
+    HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a) →+* Γ(X, V) :=
+  Stacks.SheafOfModules.homogeneousLocalizationLiftOfDegree (AmpleFiniteAvoidance.grading L)
     (Stacks.ExternalGrading.of_mem_summand d a) (chartFamily L a hV)
     (chartFamily_pow_mul L a hV) (chartFamily_one L a hV) (chartFamily_mul L a hV)
 
 /-- **The value of the chart ring map on a fraction.** -/
 public theorem chartRingMap_mk (hV : V ≤ nvOpen L a) (n : ℕ) (x : sectionRing L)
-    (hx : x ∈ grading L (n • d)) :
+    (hx : x ∈ AmpleFiniteAvoidance.grading L (n • d)) :
     chartRingMap L a hV
-        (HomogeneousLocalization.Away.mk (grading L)
+        (HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand d a) n x hx)
       = chartFamily L a hV n x :=
-  Stacks.SheafOfModules.homogeneousLocalizationLiftOfDegree_mk (grading L)
+  Stacks.SheafOfModules.homogeneousLocalizationLiftOfDegree_mk (AmpleFiniteAvoidance.grading L)
     (Stacks.ExternalGrading.of_mem_summand d a) (chartFamily L a hV)
     (chartFamily_pow_mul L a hV) (chartFamily_one L a hV) (chartFamily_mul L a hV) n x hx
 
@@ -244,11 +244,11 @@ public theorem chartRingMap_mk (hV : V ≤ nvOpen L a) (n : ℕ) (x : sectionRin
 `x` homogeneous of degree `n d` goes to the ratio `(a x) / a^{n+1}` of
 `Stacks.SectionRingChartMap.numMap`, where `a x` is named by the section `t`. -/
 public theorem chartRingMap_mk_eq_numMap (hV : V ≤ nvOpen L a) (n : ℕ) (x : sectionRing L)
-    (hx : x ∈ grading L (n • d)) (t : powSections L (d * (n + 1)))
+    (hx : x ∈ AmpleFiniteAvoidance.grading L (n • d)) (t : powSections L (d * (n + 1)))
     (ht : DirectSum.of (powSections L) (d * (n + 1)) t
       = DirectSum.of (powSections L) d a * x) :
     chartRingMap L a hV
-        (HomogeneousLocalization.Away.mk (grading L)
+        (HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand d a) n x hx)
       = numMap L a hV (n + 1) (Nat.le_add_left 1 n) (globalSection X _ t) := by
   rw [chartRingMap_mk, chartFamily_eq_numMap L a hV n x t ht]
@@ -260,9 +260,9 @@ public theorem chartRingMap_mk_eq_numMap (hV : V ≤ nvOpen L a) (n : ℕ) (x : 
 map, after identifying the global sections of the open subscheme `X_a` with the sections of
 `𝒪_X` over `X_a`. -/
 public noncomputable def chartHomSubtype (hd : 0 < d) :
-    {g : (nvOpen L a).toScheme ⟶ Proj (grading L) //
-      g ⁻¹ᵁ Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a) = ⊤} :=
-  (Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv (grading L)
+    {g : (nvOpen L a).toScheme ⟶ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) //
+      g ⁻¹ᵁ Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a) = ⊤} :=
+  (Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv (AmpleFiniteAvoidance.grading L)
       (Stacks.ExternalGrading.of_mem_summand d a) hd (nvOpen L a).toScheme).symm
     (CommRingCat.ofHom (chartRingMap L a (le_refl (nvOpen L a))) ≫
       (Scheme.Opens.topIso (nvOpen L a)).inv)
@@ -271,25 +271,25 @@ public noncomputable def chartHomSubtype (hd : 0 < d) :
 the canonical morphism of the tag is glued from these over the cover of `X` by the nonvanishing
 opens of homogeneous sections of positive degree. -/
 public noncomputable def chartHom (hd : 0 < d) :
-    (nvOpen L a).toScheme ⟶ Proj (grading L) :=
+    (nvOpen L a).toScheme ⟶ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) :=
   (chartHomSubtype L a hd).val
 
 /-- **The chart morphism lands in `D₊(a)`.** This is clause (1) of Stacks Tag 01PZ for the chart,
 read on `X_a` rather than on `X`. -/
 public theorem chartHom_preimage_basicOpen (hd : 0 < d) :
-    chartHom L a hd ⁻¹ᵁ Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a) = ⊤ :=
+    chartHom L a hd ⁻¹ᵁ Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a) = ⊤ :=
   (chartHomSubtype L a hd).property
 
 /-- **The chart morphism induces the chart ring map.** With
 `Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.eq_of_chartHomEquiv_eq` this characterizes
 `chartHom` uniquely among the morphisms `X_a ⟶ Proj Γ_*(X, L)` landing in `D₊(a)`. -/
 public theorem chartHomEquiv_chartHom (hd : 0 < d) :
-    Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv (grading L)
+    Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv (AmpleFiniteAvoidance.grading L)
         (Stacks.ExternalGrading.of_mem_summand d a) hd (nvOpen L a).toScheme
         ⟨chartHom L a hd, chartHom_preimage_basicOpen L a hd⟩
       = CommRingCat.ofHom (chartRingMap L a (le_refl (nvOpen L a))) ≫
           (Scheme.Opens.topIso (nvOpen L a)).inv :=
-  (Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv (grading L)
+  (Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv (AmpleFiniteAvoidance.grading L)
       (Stacks.ExternalGrading.of_mem_summand d a) hd (nvOpen L a).toScheme).apply_symm_apply _
 
 end Monoidal

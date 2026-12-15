@@ -78,9 +78,10 @@ is left to prove.
 * [Stacks Project, Tag 08DJ](https://stacks.math.columbia.edu/tag/08DJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 universe u
@@ -185,3 +186,4 @@ theorem derivedCurryHomEquiv_Q_map_comp_of_globalSectionsEquiv
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

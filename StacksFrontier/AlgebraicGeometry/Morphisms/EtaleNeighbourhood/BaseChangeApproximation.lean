@@ -90,9 +90,10 @@ identity has to be simplified away.
 * [Stacks Project, Tag 07QZ](https://stacks.math.columbia.edu/tag/07QZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing AdicCompletion
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -132,16 +133,16 @@ theorem exists_elementaryEtaleNeighborhood_baseApproximation
     (σ : T.presheaf.stalk t →+*
       AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))
     (hσ : IsLocalHom σ)
-    (hσbase : σ.comp (h.stalkHomAt hts) =
+    (hσbase : σ.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt h hts)) =
       algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))) :
-    ∃ V : EtaleNeighborhood S s, V.IsElementary ∧
+    ∃ V : AlgebraicGeometry.EtaleNeighborhood S s, V.IsElementary ∧
       ∃ (τ : V.scheme ⟶ T) (hτ : τ V.point = t), τ ≫ h = V.toBase ∧
         ∀ a : T.presheaf.stalk t,
           V.completionMap (σ a) -
               algebraMap (V.scheme.presheaf.stalk V.point)
                 (AdicCompletion (maximalIdeal (V.scheme.presheaf.stalk V.point))
-                  (V.scheme.presheaf.stalk V.point)) (τ.stalkHomAt hτ a) ∈
+                  (V.scheme.presheaf.stalk V.point)) ((AlgebraicGeometry.Scheme.Hom.stalkHomAt τ hτ a)) ∈
             Ideal.map
               (algebraMap (V.scheme.presheaf.stalk V.point)
                 (AdicCompletion (maximalIdeal (V.scheme.presheaf.stalk V.point))
@@ -176,7 +177,7 @@ theorem exists_elementaryEtaleNeighborhood_relativeApproximation
     {S T X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ T)
     [IsLocallyNoetherian S] [LocallyOfFiniteType f] [LocallyOfFiniteType g]
     (x : X) (hG : IsGRing (S.presheaf.stalk (f x)))
-    (V : EtaleNeighborhood S (f x)) (τ : V.scheme ⟶ T)
+    (V : AlgebraicGeometry.EtaleNeighborhood S (f x)) (τ : V.scheme ⟶ T)
     (yτ : ↥(pullback g τ)) (hyτ : pullback.snd g τ yτ = V.point)
     (N : ℕ) (hN : 1 ≤ N)
     (φ : X.presheaf.stalk x →+*
@@ -187,8 +188,8 @@ theorem exists_elementaryEtaleNeighborhood_relativeApproximation
       (algebraMap ((pullback g τ).presheaf.stalk yτ)
           (AdicCompletion (maximalIdeal ((pullback g τ).presheaf.stalk yτ))
             ((pullback g τ).presheaf.stalk yτ))).comp
-        (((pullback.snd g τ).stalkHomAt hyτ).comp V.stalkHom)) :
-    ∃ W : EtaleNeighborhood (pullback g τ) yτ, W.IsElementary ∧
+        (((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd g τ) hyτ)).comp V.stalkHom)) :
+    ∃ W : AlgebraicGeometry.EtaleNeighborhood (pullback g τ) yτ, W.IsElementary ∧
       ∃ (F : W.scheme ⟶ X) (hF : F W.point = x),
         F ≫ f = W.toBase ≫ pullback.snd g τ ≫ V.toBase ∧
         (∃ fW : W.scheme ⟶ pullback f V.toBase,
@@ -198,7 +199,7 @@ theorem exists_elementaryEtaleNeighborhood_relativeApproximation
           W.completionMap (φ a) -
               algebraMap (W.scheme.presheaf.stalk W.point)
                 (AdicCompletion (maximalIdeal (W.scheme.presheaf.stalk W.point))
-                  (W.scheme.presheaf.stalk W.point)) (F.stalkHomAt hF a) ∈
+                  (W.scheme.presheaf.stalk W.point)) ((AlgebraicGeometry.Scheme.Hom.stalkHomAt F hF a)) ∈
             Ideal.map
               (algebraMap (W.scheme.presheaf.stalk W.point)
                 (AdicCompletion (maximalIdeal (W.scheme.presheaf.stalk W.point))
@@ -209,9 +210,9 @@ theorem exists_elementaryEtaleNeighborhood_relativeApproximation
     rw [hyτ, V.map_point]
   have hGp : IsGRing (S.presheaf.stalk ((pullback.snd g τ ≫ V.toBase) yτ)) := by
     rw [hxy]; exact hG
-  have hpcomp : (pullback.snd g τ ≫ V.toBase).stalkHomAt hxy =
-      ((pullback.snd g τ).stalkHomAt hyτ).comp V.stalkHom :=
-    Scheme.Hom.stalkHomAt_comp (pullback.snd g τ) V.toBase hyτ V.map_point
+  have hpcomp : (AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd g τ ≫ V.toBase) hxy) =
+      ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd g τ) hyτ)).comp V.stalkHom :=
+    AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp (pullback.snd g τ) V.toBase hyτ V.map_point
   have hdc : ((S.presheaf.stalkCongr (.of_eq hxy.symm)).hom).hom.comp
       ((S.presheaf.stalkCongr (.of_eq hxy)).hom).hom =
       RingHom.id (S.presheaf.stalk ((pullback.snd g τ ≫ V.toBase) yτ)) := by
@@ -223,7 +224,7 @@ theorem exists_elementaryEtaleNeighborhood_relativeApproximation
             ((pullback g τ).presheaf.stalk yτ))).comp
         ((pullback.snd g τ ≫ V.toBase).stalkMap yτ).hom := by
     rw [CommRingCat.hom_comp, ← RingHom.comp_assoc, hφbase, ← hpcomp,
-      show (pullback.snd g τ ≫ V.toBase).stalkHomAt hxy =
+      show (AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd g τ ≫ V.toBase)) hxy =
           ((pullback.snd g τ ≫ V.toBase).stalkMap yτ).hom.comp
             ((S.presheaf.stalkCongr (.of_eq hxy.symm)).hom).hom from CommRingCat.hom_comp _ _,
       RingHom.comp_assoc, RingHom.comp_assoc, hdc, RingHom.comp_id]
@@ -239,3 +240,4 @@ theorem exists_elementaryEtaleNeighborhood_relativeApproximation
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

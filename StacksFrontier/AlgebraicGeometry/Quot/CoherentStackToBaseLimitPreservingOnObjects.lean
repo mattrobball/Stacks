@@ -34,21 +34,23 @@ structure morphism is `T_j ⟶ T_i ⟶ Y`; no hypothesis is put on `Y`. Equivale
 * [Stacks Project, Tag 08K2](https://stacks.math.columbia.edu/tag/08K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
-open AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section StageDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
   {I : Type u} [Category.{u} I] [IsCofiltered I] (E : I ⥤ BigAffineFppf B S hS) (c : Cone E)
   (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
@@ -71,7 +73,7 @@ alias exists_coherentHom_to_stage_of_structureMap_stage := exists_coherentHom_st
 
 end StageDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`Coh_{X/Y} ⟶ 𝒮_Y` is limit preserving on objects**, for a morphism
 `f : X ⟶ Y` of finite presentation of algebraic spaces over `S` and no hypothesis on `Y`. Let
@@ -116,7 +118,7 @@ theorem isLimitPreservingOnObjects_toBaseCFG (D : CoherentSituation B S hS) :
       change γ'.left = 𝟙 _ ≫ incl.map (E.map j.hom) ≫ 𝟙 _
       rw [Category.id_comp, Category.comp_id]
       rfl
-    exact @Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
+    exact @CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift _ _ _ _ _
       (baseCFG D.Y).isFiberedInGroupoids _ _ _ _ _ _ this
   · have hδ' : δ.base.left = incl.map (c.π.app j.left) := by
       refine hδ.trans ?_
@@ -133,3 +135,4 @@ theorem isLimitPreservingOnObjects_toBaseCFG (D : CoherentSituation B S hS) :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

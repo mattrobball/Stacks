@@ -9,9 +9,11 @@ one-variable extension — the presentation theorem `gradedDividedPowerPolynomia
 and its application to the lifted algebra, `liftPresentation`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w y z
 
@@ -547,3 +549,4 @@ end LiftPresentation
 end DividedPowers.TateResolution
 
 end
+end Stacks

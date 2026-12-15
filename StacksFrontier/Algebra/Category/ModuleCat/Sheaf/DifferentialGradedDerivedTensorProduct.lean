@@ -60,13 +60,15 @@ the relative tensor product of differential graded modules is constructed.
 * [Stacks Project, Tag 0FSI](https://stacks.math.columbia.edu/tag/0FSI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
@@ -79,13 +81,13 @@ tensor product functor. -/
 @[sga "4 IV 12.12" "more general"]
 abbrev tensorData : TensorFunctorData.{u, u, u, u, u} A A' N :=
   RelativeTensor.tensorFunctorDataDgTensorRight
-    (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)))
-    (B := (A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) N
+    (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)))
+    (B := (A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) N
 
 /-- The resolving class computing `- ⊗^𝐋_𝒜 𝒩`: right differential graded `𝒜`-modules which are
 flat as graded modules and K-flat (Tag 0FSH). -/
 abbrev tensorGood : GoodResolutionData.{u, u, u, u, u} A :=
-  GoodResolutionData.flat (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)))
+  GoodResolutionData.flat (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)))
 
 /-- **The tensor product with a bimodule is exact on flat K-flat modules**: it commutes with
 cones (Tag 0FTE), and it carries a flat, K-flat and acyclic module to an acyclic one
@@ -162,8 +164,8 @@ map is invertible there. -/
 theorem isIso_derivedTensorProductCounit_app {P : DifferentialGradedModule.{u, u, u} A}
     (hP : RelativeTensor.IsGradedFlat
         (GradedModule.ofDifferentialGraded
-          (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) ∧
-      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) :
+          (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) ∧
+      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) :
     IsIso ((derivedTensorProductCounit N).app ((HomotopyCategory.quotient A).obj P)) :=
   isIso_derivedPullbackTensorCounit_app_of_isGood _ _ hP
 
@@ -173,8 +175,8 @@ product is the image in `D(𝒜', d)` of `𝒫 ⊗_𝒜 𝒩`. -/
 def derivedTensorProductObjIso {P : DifferentialGradedModule.{u, u, u} A}
     (hP : RelativeTensor.IsGradedFlat
         (GradedModule.ofDifferentialGraded
-          (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) ∧
-      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) P) :
+          (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) ∧
+      RelativeTensor.IsKFlat (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) P) :
     (derivedTensorProduct N).obj
         ((toDerivedCategory A).obj ((HomotopyCategory.quotient A).obj P)) ≅
       (toDerivedCategory A').obj
@@ -184,3 +186,4 @@ def derivedTensorProductObjIso {P : DifferentialGradedModule.{u, u, u} A}
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

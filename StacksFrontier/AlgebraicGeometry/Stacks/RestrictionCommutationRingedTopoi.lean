@@ -96,11 +96,13 @@ i_F⁻¹ℱ = π_{F,*}ℱ`, but only `π_F` composes on the correct side to form
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
@@ -109,7 +111,7 @@ open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 attribute [local instance] hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
@@ -118,13 +120,13 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Legs
 
-variable (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (f : 𝒳 ⥤ 𝒴) (hf : p.IsFibredOneMorphism q f)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (f : 𝒳 ⥤ 𝒴) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
   (fSpace : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
   [∀ P : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension P]
 
@@ -244,3 +246,4 @@ end Legs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

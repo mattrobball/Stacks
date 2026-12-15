@@ -43,7 +43,8 @@ in `R^natural`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -480,3 +481,4 @@ public theorem perfectDerivedTrace_eq_homologyTrace (K : PerfectDerivedCategory.
 end Derived
 
 end CategoryTheory.FilteredDerived
+end Stacks

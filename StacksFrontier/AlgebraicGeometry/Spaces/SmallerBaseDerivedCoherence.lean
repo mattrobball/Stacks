@@ -43,16 +43,18 @@ Nothing here is registered; it is internal to the change of base of Stacks 0DIQ.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
@@ -173,7 +175,7 @@ end CompTransport
 
 section Conjugate
 
-variable (B : BigFppfSite.{u}) {T : Scheme.{u}} {hT : B.Contains T}
+variable (B : BigFppfSite.{u}) {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
 
 /-- **The composition isomorphism of pullbacks is conjugate to that of direct images**: the
 compositor of Stacks 03D6 followed by `AlgebraicGeometry.Space.pullbackModulesCompTransport`, read
@@ -216,12 +218,12 @@ variable {A₀ A₁ A₂ : Type*} [Category* A₀] [Category* A₁] [Category* A
 whiskered. -/
 theorem compIsoCongr_eq_isoWhisker {p p' : A₀ ⥤ A₁} {q q' : A₁ ⥤ A₂} {pq pq' : A₀ ⥤ A₂}
     (hp : p = p') (hq : q = q') (hpq : pq = pq') (P : p ⋙ q ≅ pq) :
-    Functor.compIsoCongr hp hq hpq P =
+    CategoryTheory.Functor.compIsoCongr hp hq hpq P =
       Functor.isoWhiskerRight (eqToIso hp).symm q' ≪≫ Functor.isoWhiskerLeft p (eqToIso hq).symm ≪≫
         P ≪≫ eqToIso hpq := by
   subst hp hq hpq
   ext
-  simp [Functor.compIsoCongr]
+  simp [CategoryTheory.Functor.compIsoCongr]
 
 /-- Composition isomorphisms read through two successive identifications of the functors: if `m`
 is `c` read through `P` and `χ` carries `m` to `e`, then `P ≪≫ χ` carries `c` to `e`. -/
@@ -251,7 +253,7 @@ end CompFactor
 
 section ChartComp
 
-variable (B : BigFppfSite.{u}) {T : Scheme.{u}} {hT : B.Contains T}
+variable (B : BigFppfSite.{u}) {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
   {X X' X'' : AlgebraicSpaces B T hT} (a : X ⟶ X') (b : X' ⟶ X'')
 
 /-- The composition isomorphism of direct images of Stacks 03LU is
@@ -374,7 +376,7 @@ end PushforwardSquares
 
 section ChartsComp
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
 
 /-- The inverse of the comparison of iterated base-changed charts is compatible with the
 projections to the chart. -/
@@ -395,16 +397,16 @@ theorem smallBaseChangeChartCompIso_inv_app_hom_left_snd {A C D : AlgebraicSpace
 
 variable (h : B.obj hW ⟶ B.obj hS) {Z₁ Z₂ Z₃ : AlgebraicSpaces B W hW}
   {Y₁ Y₂ Y₃ : AlgebraicSpaces B S hS}
-  (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-  (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
-  (ε₃ : (OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj)
+  (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+  (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+  (ε₃ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj)
   {f : Z₁ ⟶ Z₂} {f' : Z₂ ⟶ Z₃} {g : Y₁ ⟶ Y₂} {g' : Y₂ ⟶ Y₃}
-  (hfg : ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
+  (hfg : ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
   (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
-  (hfg' : ε₂.hom ≫ g'.hom = (OverShriek.relocalizePresheafFunctor h).map f'.hom ≫ ε₃.hom)
+  (hfg' : ε₂.hom ≫ g'.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f'.hom ≫ ε₃.hom)
   (hf' : yoneda.relativelyRepresentable f'.hom) (hg' : yoneda.relativelyRepresentable g'.hom)
   (hfg'' : ε₁.hom ≫ (g ≫ g').hom =
-    (OverShriek.relocalizePresheafFunctor h).map (f ≫ f').hom ≫ ε₃.hom)
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (f ≫ f').hom ≫ ε₃.hom)
   (hf'' : yoneda.relativelyRepresentable (f ≫ f').hom)
   (hg'' : yoneda.relativelyRepresentable (g ≫ g').hom)
 
@@ -610,3 +612,4 @@ end ChartsComp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

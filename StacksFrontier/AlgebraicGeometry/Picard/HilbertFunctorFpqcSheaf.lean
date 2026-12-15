@@ -231,7 +231,7 @@ private theorem eq_zero_of_app_eq_zero_of_flat_family {Z : Scheme.{u}} {ι : Typ
     (h : ∀ i, ((q i).app U).hom s = 0) : s = 0 := by
   have key (i : ι) (y : V i) (hy : q i y ∈ U) : Z.presheaf.germ U (q i y) hy s = 0 := by
     have := hflat i
-    refine (q i).stalkMap_injective_of_flat y ?_
+    refine (AlgebraicGeometry.Scheme.Hom.stalkMap_injective_of_flat (q i) y) ?_
     rw [map_zero, Scheme.Hom.germ_stalkMap_apply, h i, map_zero]
   refine TopCat.Presheaf.section_ext Z.sheaf U s 0 fun x hx ↦ ?_
   obtain ⟨i, y, rfl⟩ := hsurj x

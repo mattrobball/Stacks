@@ -40,7 +40,7 @@ universe u
 
 /-- **A generic point of a Noetherian space has an irreducible open neighbourhood**: the
 complement of the union of the other irreducible components, of which there are finitely many. -/
-theorem exists_isOpen_isIrreducible_of_mem_genericPoints {Z : Type*} [TopologicalSpace Z]
+theorem _root_.Stacks.exists_isOpen_isIrreducible_of_mem_genericPoints {Z : Type*} [TopologicalSpace Z]
     [NoetherianSpace Z] {η : Z} (hη : η ∈ genericPoints Z) :
     ∃ V : Set Z, IsOpen V ∧ η ∈ V ∧ IsIrreducible V := by
   set C := closure ({η} : Set Z)
@@ -66,10 +66,10 @@ theorem exists_isOpen_isIrreducible_of_mem_genericPoints {Z : Type*} [Topologica
 namespace AlgebraicGeometry
 
 /-- A nonempty reduced Noetherian scheme has an integral open subscheme. -/
-theorem exists_isIntegral_opens_of_isReduced {X : Scheme.{u}} [IsReduced X] [NoetherianSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isIntegral_opens_of_isReduced {X : Scheme.{u}} [IsReduced X] [NoetherianSpace X]
     [Nonempty X] : ∃ V : X.Opens, IsIntegral V.toScheme := by
   obtain ⟨z⟩ := ‹Nonempty X›
-  obtain ⟨V₀, hV₀, -, hirr⟩ := exists_isOpen_isIrreducible_of_mem_genericPoints
+  obtain ⟨V₀, hV₀, -, hirr⟩ := Stacks.exists_isOpen_isIrreducible_of_mem_genericPoints
     (genericPoints.ofComponent ⟨_, irreducibleComponent_mem_irreducibleComponents z⟩ :
       genericPoints X).property
   let V : X.Opens := ⟨V₀, hV₀⟩
@@ -79,14 +79,14 @@ theorem exists_isIntegral_opens_of_isReduced {X : Scheme.{u}} [IsReduced X] [Noe
 /-- If `ν : V' ⟶ V` is a finite surjective morphism of integral schemes and `o : W ⟶ V'` is an
 open immersion from a nonempty scheme, then the generic point of `V` is not the image of a point
 outside the range of `o`. -/
-theorem genericPoint_notMem_image_compl_range {V' V W : Scheme.{u}} [IsIntegral V'] [IsIntegral V]
+theorem _root_.Stacks.AlgebraicGeometry.genericPoint_notMem_image_compl_range {V' V W : Scheme.{u}} [IsIntegral V'] [IsIntegral V]
     (ν : V' ⟶ V) [IsFinite ν] [Surjective ν] (o : W ⟶ V') [IsOpenImmersion o] [Nonempty W] :
     genericPoint V ∉ ν.base '' (Set.range o.base)ᶜ := by
   rintro ⟨x, hx, hνx⟩
   have : LocallyOfFiniteType ν := IsProper.toLocallyOfFiniteType
   have : IsIntegralHom ν := inferInstance
   have hξ : ν (genericPoint V') = genericPoint V := by
-    have := NormalApproximation.mapsTo_genericPoints_of_isDominant ν
+    have := Stacks.AlgebraicGeometry.NormalApproximation.mapsTo_genericPoints_of_isDominant ν
       (by rw [genericPoints_eq_singleton]; rfl : genericPoint V' ∈ genericPoints V')
     rwa [genericPoints_eq_singleton] at this
   obtain rfl : genericPoint V' = x :=
@@ -98,7 +98,7 @@ theorem genericPoint_notMem_image_compl_range {V' V W : Scheme.{u}} [IsIntegral 
     ⟨_, Set.mem_univ _, ⟨w₀, rfl⟩⟩)
 
 /-- The restriction of a surjective morphism to the preimage of an open is surjective. -/
-theorem surjective_morphismRestrict_base {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective f]
+theorem _root_.Stacks.AlgebraicGeometry.surjective_morphismRestrict_base {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective f]
     (U : Y.Opens) : Function.Surjective (f ∣_ U).base := by
   rintro ⟨y, hy⟩
   obtain ⟨x, rfl⟩ := f.surjective y
@@ -108,7 +108,7 @@ end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- **Descent of generic constructibility along a finite surjective morphism.** Let
 `ν : T ⟶ V` be a finite surjective morphism of integral Noetherian schemes of `B` and `f : V ⟶ S`.
@@ -116,7 +116,7 @@ If the inverse image of `G` along `ν ≫ f` is constructible on a nonempty open
 inverse image of `G` along `f` is constructible on a nonempty open of `V`. -/
 theorem exists_isConstructibleEtaleModule_of_isFinite_of_surjective {S V T W : B.Scheme}
     (G : EtaleModules.{u, 0} Λ S.obj) (f : V ⟶ S) (ν : T ⟶ V) (o : W ⟶ T)
-    [IsIntegral V.obj] [IsIntegral T.obj] [IsNoetherian V.obj] [IsNoetherian T.obj]
+    [AlgebraicGeometry.IsIntegral V.obj] [AlgebraicGeometry.IsIntegral T.obj] [AlgebraicGeometry.IsNoetherian V.obj] [AlgebraicGeometry.IsNoetherian T.obj]
     [IsFinite (B.inclusion.map ν)] [Surjective (B.inclusion.map ν)]
     [IsOpenImmersion (B.inclusion.map o)] [Nonempty W.obj]
     (hW : IsBigSiteConstructibleEtaleModule B W Λ
@@ -132,10 +132,10 @@ theorem exists_isConstructibleEtaleModule_of_isFinite_of_surjective {S V T W : B
   have : IsOpenImmersion o' := ‹IsOpenImmersion (B.inclusion.map o)›
   let O : V.obj.Opens := ⟨(ν'.base '' (Set.range o'.base)ᶜ)ᶜ,
     (ν'.isClosedMap _ o'.isOpenEmbedding.isOpen_range.isClosed_compl).isOpen_compl⟩
-  have hgen : genericPoint V.obj ∈ O := genericPoint_notMem_image_compl_range ν' o'
+  have hgen : genericPoint V.obj ∈ O := AlgebraicGeometry.genericPoint_notMem_image_compl_range ν' o'
   have : QuasiCompact O.ι := inferInstance
   let OB : B.Scheme := B.obj O.toScheme
-    (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact O.ι V.property)
+    (AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact O.ι V.property)
   let P : T.obj.Opens := ν' ⁻¹ᵁ O
   let p : P.toScheme ⟶ O.toScheme := ν' ∣_ O
   have hPW : Set.range P.ι.base ⊆ Set.range o'.base := by
@@ -145,14 +145,14 @@ theorem exists_isConstructibleEtaleModule_of_isFinite_of_surjective {S V T W : B
   let k : P.toScheme ⟶ W.obj := IsOpenImmersion.lift o' P.ι hPW
   have : QuasiCompact P.ι := inferInstance
   let PB : B.Scheme := B.obj P.toScheme
-    (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact P.ι T.property)
+    (AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact P.ι T.property)
   let pB : PB ⟶ OB := ObjectProperty.homMk p
   have : CompactSpace OB.obj := isCompact_iff_compactSpace.mp (NoetherianSpace.isCompact _)
   have : QuasiSeparatedSpace OB.obj := inferInstanceAs (QuasiSeparatedSpace O.toScheme)
   have : CompactSpace PB.obj := isCompact_iff_compactSpace.mp (NoetherianSpace.isCompact _)
   have : QuasiSeparatedSpace PB.obj := inferInstanceAs (QuasiSeparatedSpace P.toScheme)
   refine ⟨OB, ObjectProperty.homMk O.ι, inferInstanceAs (IsOpenImmersion O.ι), ⟨⟨_, hgen⟩⟩,
-    isConstructibleEtaleModule_of_inverseImage B Λ pB (surjective_morphismRestrict_base ν' O) ?_⟩
+    isConstructibleEtaleModule_of_inverseImage B Λ pB (AlgebraicGeometry.surjective_morphismRestrict_base ν' O) ?_⟩
   have heq : k ≫ o' ≫ ν' ≫ f' = p ≫ O.ι ≫ f' := by
     rw [← Category.assoc k, IsOpenImmersion.lift_fac, ← Category.assoc p, morphismRestrict_ι,
       Category.assoc]
@@ -166,9 +166,9 @@ and `G` a sheaf of `Λ`-modules on `S_étale`. If for every integral normal sche
 finite type over `S` the inverse image of `G` to some nonempty open of `T` is constructible, then
 `G` is constructible. -/
 theorem isConstructibleEtaleModule_of_forall_isIntegral_isNormal (S : B.Scheme)
-    [IsNoetherian S.obj] (hS : IsNagataScheme S.obj) (G : EtaleModules.{u, 0} Λ S.obj)
+    [AlgebraicGeometry.IsNoetherian S.obj] (hS : IsNagataScheme S.obj) (G : EtaleModules.{u, 0} Λ S.obj)
     (h : ∀ (T : B.Scheme) (w : T ⟶ S), LocallyOfFiniteType (B.inclusion.map w) →
-      QuasiCompact (B.inclusion.map w) → IsIntegral T.obj → IsNormal T.obj →
+      QuasiCompact (B.inclusion.map w) → AlgebraicGeometry.IsIntegral T.obj → AlgebraicGeometry.IsNormal T.obj →
       ∃ (W : B.Scheme) (o : W ⟶ T), IsOpenImmersion (B.inclusion.map o) ∧ Nonempty W.obj ∧
         IsBigSiteConstructibleEtaleModule B W Λ
           ((etaleModuleInverseImage.{u, 0} Λ (B.inclusion.map (o ≫ w))).obj G)) :
@@ -177,32 +177,32 @@ theorem isConstructibleEtaleModule_of_forall_isIntegral_isNormal (S : B.Scheme)
     (fun Z i hi _ hne => ?_)
   let i' : Z.obj ⟶ S.obj := B.inclusion.map i
   have : IsClosedImmersion i' := hi
-  have : IsNoetherian Z.obj := isNoetherian_of_isClosedImmersion i'
-  obtain ⟨V, _⟩ := exists_isIntegral_opens_of_isReduced (X := Z.obj)
-  have : IsNoetherian V.toScheme := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType V.ι
+  have : AlgebraicGeometry.IsNoetherian Z.obj := AlgebraicGeometry.isNoetherian_of_isClosedImmersion i'
+  obtain ⟨V, _⟩ := AlgebraicGeometry.exists_isIntegral_opens_of_isReduced (X := Z.obj)
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType V.ι
   let VB : B.Scheme := B.obj V.toScheme
-    (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact V.ι Z.property)
+    (AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact V.ι Z.property)
   let vB : VB ⟶ Z := ObjectProperty.homMk V.ι
-  have hVN : IsNagataScheme V.toScheme := isNagataScheme_of_locallyOfFiniteType (V.ι ≫ i') hS
-  let V' := NormalApproximation.integralNormalization V.toScheme
-  let ν : V' ⟶ V.toScheme := NormalApproximation.integralNormalizationMap V.toScheme
-  have : IsFinite ν := NormalApproximation.isFinite_integralNormalizationMap _ hVN
+  have hVN : IsNagataScheme V.toScheme := AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType (V.ι ≫ i') hS
+  let V' := AlgebraicGeometry.NormalApproximation.integralNormalization V.toScheme
+  let ν : V' ⟶ V.toScheme := AlgebraicGeometry.NormalApproximation.integralNormalizationMap V.toScheme
+  have : IsFinite ν := AlgebraicGeometry.NormalApproximation.isFinite_integralNormalizationMap _ hVN
   have : Surjective ν :=
-    Scheme.surjective_normalization _ (finite_irreducibleComponents_of_isIntegral _)
+    AlgebraicGeometry.Scheme.surjective_normalization _ (AlgebraicGeometry.finite_irreducibleComponents_of_isIntegral _)
   have : LocallyOfFiniteType ν := IsProper.toLocallyOfFiniteType
-  let TB : B.Scheme := B.obj V' (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact ν
+  let TB : B.Scheme := B.obj V' (AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact ν
       VB.property)
   let νB : TB ⟶ VB := ObjectProperty.homMk ν
-  have : IsIntegral V' := inferInstanceAs (IsIntegral (NormalApproximation.integralNormalization _))
+  have : AlgebraicGeometry.IsIntegral V' := inferInstanceAs (AlgebraicGeometry.IsIntegral (AlgebraicGeometry.NormalApproximation.integralNormalization _))
   obtain ⟨W, o, ho, hW₀, hW⟩ := h TB (νB ≫ vB ≫ i)
     (inferInstanceAs (LocallyOfFiniteType (ν ≫ V.ι ≫ i')))
-    (inferInstanceAs (QuasiCompact (ν ≫ V.ι ≫ i'))) ‹IsIntegral V'›
-    (inferInstanceAs (IsNormal (NormalApproximation.integralNormalization _)))
-  have : IsNoetherian V' := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType ν
-  have : IsIntegral VB.obj := inferInstanceAs (IsIntegral V.toScheme)
-  have : IsNoetherian VB.obj := inferInstanceAs (IsNoetherian V.toScheme)
-  have : IsIntegral TB.obj := inferInstanceAs (IsIntegral V')
-  have : IsNoetherian TB.obj := inferInstanceAs (IsNoetherian V')
+    (inferInstanceAs (QuasiCompact (ν ≫ V.ι ≫ i'))) ‹AlgebraicGeometry.IsIntegral V'›
+    (inferInstanceAs (AlgebraicGeometry.IsNormal (AlgebraicGeometry.NormalApproximation.integralNormalization _)))
+  have : AlgebraicGeometry.IsNoetherian V' := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType ν
+  have : AlgebraicGeometry.IsIntegral VB.obj := inferInstanceAs (AlgebraicGeometry.IsIntegral V.toScheme)
+  have : AlgebraicGeometry.IsNoetherian VB.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian V.toScheme)
+  have : AlgebraicGeometry.IsIntegral TB.obj := inferInstanceAs (AlgebraicGeometry.IsIntegral V')
+  have : AlgebraicGeometry.IsNoetherian TB.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian V')
   have : IsFinite (B.inclusion.map νB) := inferInstanceAs (IsFinite ν)
   have : Surjective (B.inclusion.map νB) := inferInstanceAs (Surjective ν)
   obtain ⟨O, j, hj, hO, hc⟩ :=

@@ -60,18 +60,20 @@ commutative rings preserves limits and filtered colimits.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe v u w
 
 namespace CategoryTheory.Comonad
+open scoped _root_.CategoryTheory.Comonad
 
 /-- The data used to choose Godement's standard resolution of a comonad. -/
 structure StandardResolutionFunctorData {D : Type*} [Category D] (G : Comonad D) where
   /-- The augmented simplicial object of endofunctors. -/
   augmentation : SimplicialObject.Augmented (D ⥤ D)
   /-- Its term in degree `n` is the `(n + 1)`-fold iterate of the comonad. -/
-  obj_eq : ∀ n : ℕ, augmentation.left.obj (op ⦋n⦌) = (G : D ⥤ D).iterate (n + 1)
+  obj_eq : ∀ n : ℕ, augmentation.left.obj (op ⦋n⦌) = (Functor.iterate (G : D ⥤ D) (n + 1))
   /-- Its augmentation point is the identity functor. -/
   point_eq : augmentation.right = 𝟭 D
   /-- Its face maps are Godement's. -/
@@ -104,6 +106,7 @@ noncomputable def standardResolutionFunctorData {D : Type*} [Category D]
 end CategoryTheory.Comonad
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -155,8 +158,8 @@ theorem standardResolutionFunctor_point (A : Sheaf J CommRingCat.{max u v w}) :
 iterate of the free-forgetful comonad. -/
 theorem standardResolutionFunctor_obj (A : Sheaf J CommRingCat.{max u v w}) (n : ℕ) :
     (standardResolutionFunctor J A).left.obj (op ⦋n⦌) =
-      ((standardResolutionComonad J A : Comonad (Under A)) : Under A ⥤ Under A).iterate
-        (n + 1) :=
+      (Functor.iterate ((standardResolutionComonad J A : Comonad (Under A)) : Under A ⥤ Under A)
+        (n + 1)) :=
   (Comonad.standardResolutionFunctorData (standardResolutionComonad J A)).obj_eq n
 
 /-- The face maps of the standard resolution of endofunctors are Godement's. -/
@@ -208,8 +211,8 @@ theorem standardResolution_point {A B : Sheaf J CommRingCat.{max u v w}} (f : A 
 free-forgetful comonad applied to `B`. -/
 theorem standardResolution_obj {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B) (n : ℕ) :
     (standardResolution J f).left.obj (op ⦋n⦌) =
-      (((standardResolutionComonad J A : Comonad (Under A)) : Under A ⥤ Under A).iterate
-        (n + 1)).obj (Under.mk f) :=
+      ((Functor.iterate ((standardResolutionComonad J A : Comonad (Under A)) : Under A ⥤ Under A)
+        (n + 1))).obj (Under.mk f) :=
   Functor.congr_obj (standardResolutionFunctor_obj J A n) (Under.mk f)
 
 /-- The zeroth term of the standard resolution is the free `A`-algebra sheaf on the underlying
@@ -228,3 +231,4 @@ theorem standardResolution_obj_one {A B : Sheaf J CommRingCat.{max u v w}} (f : 
   rw [standardResolution_obj]; rfl
 
 end CategoryTheory.Sheaf
+end Stacks

@@ -37,7 +37,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace Stacks.Sites.OverModules
 
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
+open _root_.Stacks (ringPresheaf)
 
 universe u v w
 

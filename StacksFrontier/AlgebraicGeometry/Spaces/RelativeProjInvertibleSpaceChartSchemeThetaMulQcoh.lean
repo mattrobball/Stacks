@@ -50,10 +50,11 @@ the spelling of `…GradedPowerMap`; so no two spellings of a whole composite ar
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite MonoidalCategory
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.Opposite _root_.CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -289,3 +290,4 @@ end Represented
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

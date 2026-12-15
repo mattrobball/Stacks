@@ -79,9 +79,10 @@ structure's missing composition is not in the way.
 * [Stacks Project, Tag 05V5](https://stacks.math.columbia.edu/tag/05V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -189,3 +190,4 @@ add_to_stacks 03D8 "pullback"
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

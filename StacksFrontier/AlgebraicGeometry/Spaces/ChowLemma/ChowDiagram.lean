@@ -80,15 +80,17 @@ scheme, projective over the cover `Z`.
 * [Stacks Project, Tag 04NZ](https://stacks.math.columbia.edu/tag/04NZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The diagram of [Stacks, Tag 089L], from proper surjective scheme covers.** Let
 `f : X ⟶ Y` be a separated morphism of finite type of algebraic spaces over `S`. Suppose given a
@@ -109,7 +111,7 @@ theorem exists_chowDiagram_of_proper_scheme_covers
     (hπs : IsSurjective B S hS π)
     (hZqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj Z))
     (hZqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj Z))
-    (X₂ : BigFppfOver B S hS) (p : yoneda.obj X₂ ⟶ pullback f π) (hp : IsProper B S hS p)
+    (X₂ : BigFppfOver B S hS) (p : yoneda.obj X₂ ⟶ Limits.pullback f π) (hp : IsProper B S hS p)
     (hps : IsSurjective B S hS p)
     (hX₂qc : CompactSpace ((BigFppfOver.toScheme B S hS).obj X₂)) :
     ∃ (X' Xbar : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hX' : IsAlgebraicSpace B S hS X')
@@ -119,7 +121,7 @@ theorem exists_chowDiagram_of_proper_scheme_covers
   classical
   have hZalg : IsAlgebraicSpace B S hS (yoneda.obj Z) := isAlgebraicSpace_yoneda B S hS Z
   have hX₂alg : IsAlgebraicSpace B S hS (yoneda.obj X₂) := isAlgebraicSpace_yoneda B S hS X₂
-  have hPalg : IsAlgebraicSpace B S hS (pullback f π) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback f π) :=
     isAlgebraicSpace_pullback B S hS f π hX hZalg hY
   -- the morphism of schemes `X₂ ⟶ Z`
   let h : X₂ ⟶ Z := yoneda.preimage (p ≫ pullback.snd f π)
@@ -129,7 +131,7 @@ theorem exists_chowDiagram_of_proper_scheme_covers
   have hhsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map h) := by
     rw [← isSeparated_yoneda_map_iff, hh]
     exact isSeparated_comp B S hS p _ hp.1 (isSeparated_pullback B S hS f π hfsep)
-  have hhlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) := by
+  have hhlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) := by
     rw [← isLocallyOfFiniteType_yoneda_map_iff, hh]
     exact (isFiniteType_comp B S hS hX₂alg hPalg hZalg p _ hp.2.1
       ⟨IsLocallyOfFiniteType.of_isPullback B S hS hsq.flip hX hY hfft.1,
@@ -161,11 +163,11 @@ theorem exists_chowDiagram_of_proper_scheme_covers
       change i ≫ pr ≫ B.inclusion.map Z.hom = ρ ≫ B.inclusion.map X₂.hom
       rw [← Category.assoc, ← hcomm, Category.assoc, hhw])
   have hi'pn : i' ≫ pn = ρ' ≫ h := BigFppfOver.map_toScheme_injective B S hS hcomm.symm
-  have hX₃c : CompactSpace X₃ := QuasiCompact.compactSpace_of_compactSpace ρ
+  have hX₃c : CompactSpace X₃ := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ρ
   have hPnqs : QuasiSeparatedSpace (ProjectiveSpace n Zs) :=
-    quasiSeparatedSpace_of_quasiSeparated pr
-  have hi'qc : QuasiCompact ((BigFppfOver.toScheme B S hS).map i') :=
-    inferInstanceAs (QuasiCompact i)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated pr
+  have hi'qc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map i') :=
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact i)
   have hj : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (toSchemeImageObj B S hS i')) :=
     isOpenImmersion_toSchemeImageObj B S hS i' hi (Or.inl hi'qc)
@@ -205,7 +207,7 @@ quasi-separated underlying scheme.** The point space of the represented presheaf
 quasi-separated by
 `AlgebraicGeometry.Space.quasiSeparatedSpace_points_of_isAbsolutelyQuasiSeparated` and
 homeomorphic to the underlying scheme by Stacks 03BX. -/
-theorem quasiSeparatedSpace_of_isAbsolutelyQuasiSeparated_yoneda (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem quasiSeparatedSpace_of_isAbsolutelyQuasiSeparated_yoneda (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (T : BigFppfOver B S hS) (hT : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T)) :
     QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj T) := by
   let := pointTopology B S hS (yoneda.obj T)
@@ -226,7 +228,7 @@ finite type `f : X ⟶ Y` to a quasi-compact quasi-separated algebraic space fit
 The covers are applied to `Y` and to the fibre product `X ×_Y Z` with the cover `Z` of `Y`, both
 of which are quasi-compact and quasi-separated, and
 `AlgebraicGeometry.Space.exists_chowDiagram_of_proper_scheme_covers` assembles the diagram. -/
-theorem exists_chowDiagram_of_forall_properSchemeCover (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_chowDiagram_of_forall_properSchemeCover (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hcov : ∀ W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS W →
       IsQuasiCompactSpace B S hS W → IsAbsolutelyQuasiSeparated B S hS hZ W →
         ∃ (W' : BigFppfOver B S hS) (c : yoneda.obj W' ⟶ W),
@@ -248,14 +250,14 @@ theorem exists_chowDiagram_of_forall_properSchemeCover (hZ : B.Contains (⊤_ Sc
       (isQuasiSeparated_of_isSeparated B S hS hπ.1)
   have hXqc : IsQuasiCompactSpace B S hS X :=
     isQuasiCompactSpace_of_isQuasiCompact B S hS hY hYqc f hfft.2
-  have hPalg : IsAlgebraicSpace B S hS (pullback f π) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback f π) :=
     isAlgebraicSpace_pullback B S hS f π hX hZalg hY
-  have hPqc : IsQuasiCompactSpace B S hS (pullback f π) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback f π) :=
     isQuasiCompactSpace_pullback B S hS hZ f π hX hY hXqc hZqc hYqs
-  have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (pullback f π) :=
+  have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback f π) :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ hPalg hZqs
       (isQuasiSeparated_of_isSeparated B S hS (isSeparated_pullback B S hS f π hfsep))
-  obtain ⟨X₂, p, hp, hps⟩ := hcov (pullback f π) hPalg hPqc hPqs
+  obtain ⟨X₂, p, hp, hps⟩ := hcov (Limits.pullback f π) hPalg hPqc hPqs
   have hX₂qc : IsQuasiCompactSpace B S hS (yoneda.obj X₂) :=
     isQuasiCompactSpace_of_isQuasiCompact B S hS hPalg hPqc p hp.2.1.2
   exact exists_chowDiagram_of_proper_scheme_covers B S hS hX hY f hfsep hfft Z π hπ hπs
@@ -268,7 +270,7 @@ quasi-separated algebraic spaces.** This is
 `AlgebraicGeometry.Space.exists_chowDiagram_of_forall_properSchemeCover` with the covers taken
 finite, which is the form in which [Stacks, Tag 09YC], part (1), provides them: a finite morphism
 of algebraic spaces is proper by [Stacks, Tag 04NZ]. -/
-theorem exists_chowDiagram_of_forall_finiteSchemeCover (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_chowDiagram_of_forall_finiteSchemeCover (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hcov : ∀ W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS W →
       IsQuasiCompactSpace B S hS W → IsAbsolutelyQuasiSeparated B S hS hZ W →
         ∃ (W' : BigFppfOver B S hS) (c : yoneda.obj W' ⟶ W),
@@ -297,7 +299,7 @@ Every quasi-compact quasi-separated algebraic space has a finite surjective sche
 (`AlgebraicGeometry.Space.existsFiniteSurjectiveSchemeCover_of_isQuasiCompactSpace`), so
 `AlgebraicGeometry.Space.exists_chowDiagram_of_forall_finiteSchemeCover` applies. -/
 @[stacks 089L]
-theorem exists_chowDiagram (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_chowDiagram (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hYqc : IsQuasiCompactSpace B S hS Y) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
@@ -313,3 +315,4 @@ theorem exists_chowDiagram (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

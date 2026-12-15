@@ -84,7 +84,7 @@ namespace AlgebraicGeometry
 open of `S`.** The affine opens of `S` form a basis, so the image of the point lies in one of
 them; its preimage is then an open neighbourhood of the point, inside which the affine opens of
 `T` likewise form a basis. -/
-public theorem exists_affineOpen_factorization {T S : Scheme.{u}} (g : T ⟶ S) (x : T) :
+public theorem _root_.Stacks.AlgebraicGeometry.exists_affineOpen_factorization {T S : Scheme.{u}} (g : T ⟶ S) (x : T) :
     ∃ (W : T.Opens) (V : S.Opens),
       IsAffineOpen W ∧ IsAffineOpen V ∧ x ∈ W ∧ W ≤ g ⁻¹ᵁ V := by
   obtain ⟨V, hV, hgxV, -⟩ := Opens.isBasis_iff_nbhd.mp S.isBasis_affineOpens
@@ -108,7 +108,7 @@ public abbrev AffineFactorization {T S : Scheme.{u}} (g : T ⟶ S) : Type u :=
 public theorem isOpenCover_affineFactorization {T S : Scheme.{u}} (g : T ⟶ S) :
     IsOpenCover fun p : AffineFactorization g ↦ p.val.1 := by
   refine IsOpenCover.mk (eq_top_iff.mpr fun x _ ↦ ?_)
-  obtain ⟨W, V, hW, hV, hxW, hWV⟩ := exists_affineOpen_factorization g x
+  obtain ⟨W, V, hW, hV, hxW, hWV⟩ := AlgebraicGeometry.exists_affineOpen_factorization g x
   exact Opens.mem_iSup.mpr ⟨⟨(W, V), hW, hV, hWV⟩, hxW⟩
 
 /-! ### The reduction to a morphism of affine schemes -/

@@ -39,25 +39,27 @@ Cartier divisor that restriction is injective on sections over every affine open
 * [Stacks Project, Tag 07ZU](https://stacks.math.columbia.edu/tag/07ZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes whose map on sections over every affine open of the target is injective
 has trivial kernel. -/
-public theorem Scheme.Hom.ker_eq_bot_of_forall_app_injective {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem Scheme.Hom.ker_eq_bot_of_forall_app_injective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (h : ∀ U : Y.affineOpens, Function.Injective (f.app U.val).hom) : f.ker = ⊥ :=
-  Scheme.IdealSheafData.ext_of_iSup_eq_top (fun U : Y.affineOpens ↦ U)
-    (iSup_affineOpens_eq_top Y) fun U ↦
+  AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top (fun U : Y.affineOpens ↦ U)
+    (AlgebraicGeometry.iSup_affineOpens_eq_top Y) fun U ↦
       le_bot_iff.mp ((f.ideal_ker_le U).trans_eq
         ((RingHom.injective_iff_ker_eq_bot _).mp (h U)))
 
 /-- No nonzero section of the structure sheaf is supported on an effective Cartier divisor. -/
-public theorem supportedSectionsIdeal_eq_bot_of_isEffectiveCartierDivisor {X : Scheme.{u}}
+public theorem supportedSectionsIdeal_eq_bot_of_isEffectiveCartierDivisor {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) :
     supportedSectionsIdeal (I.support : Set X) = ⊥ := by
   rw [supportedSectionsIdeal_eq_complementKernel (I.support : Set X) I.support.isClosed]
@@ -68,15 +70,15 @@ public theorem supportedSectionsIdeal_eq_bot_of_isEffectiveCartierDivisor {X : S
 finitely generated on every affine open, the blowup morphism of `X` in `I` is the modification of
 an almost blowup square with centre `I`. -/
 @[ega "IV 19.4.10" "more general"]
-public theorem isAlmostBlowUpSquare_blowUpToBase_of_fg {X : Scheme.{u}} [IsLocallyNoetherian X]
+public theorem isAlmostBlowUpSquare_blowUpToBase_of_fg {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (I : X.IdealSheafData) (hfg : ∀ U : X.affineOpens, (I.ideal U).FG) :
     IsAlmostBlowUpSquare I (blowUpToBase I) := by
-  have hproper : IsProper (blowUpToBase I) := isProper_blowUpToBase_of_fg I hfg
+  have hproper : AlgebraicGeometry.IsProper (blowUpToBase I) := isProper_blowUpToBase_of_fg I hfg
   have hEff : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap (blowUpToBase I)) :=
     Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I
   have hiso : IsIso (supportedSectionsIdeal
       ((I.comap (blowUpToBase I)).support : Set (blowUp I))).subschemeι :=
-    (Scheme.isIso_subschemeι_iff_eq_bot _).2
+    (AlgebraicGeometry.Scheme.isIso_subschemeι_iff_eq_bot _).2
       (supportedSectionsIdeal_eq_bot_of_isEffectiveCartierDivisor _ hEff)
   exact ⟨(Stacks.Flatness.finitePresentation_subschemeι_iff I).mpr hfg,
     Stacks.Divisors.isLocallyPrincipal_of_isEffectiveCartierDivisor _ hEff, hproper,
@@ -87,3 +89,4 @@ public theorem isAlmostBlowUpSquare_blowUpToBase_of_fg {X : Scheme.{u}} [IsLocal
 end AlgebraicGeometry
 
 end
+end Stacks

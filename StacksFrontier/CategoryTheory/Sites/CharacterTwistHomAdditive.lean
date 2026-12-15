@@ -20,6 +20,7 @@ records it as an isomorphism of abelian groups.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Opposite
@@ -27,14 +28,15 @@ open Opposite
 universe w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type u} [Category.{v} C] (W : C) {G : Type w} [Group G] (act : G →* Aut W)
-    (χ : G →* ℤˣ) (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{v}]
+variable {C : Type u} [CategoryTheory.Category.{v} C] (W : C) {G : Type w} [Group G] (act : G →* CategoryTheory.Aut W)
+    (χ : G →* ℤˣ) (J : CategoryTheory.GrothendieckTopology C) [CategoryTheory.HasSheafify J AddCommGrpCat.{v}]
 
 /-- **A map `ℤ(χ) ⟶ F` of abelian sheaves is the same thing as a section of `F` over `W`
 transforming according to the character `χ`, as abelian groups.** Its underlying equivalence is
 `CategoryTheory.characterTwistHomEquiv`. -/
-def characterTwistHomAddEquiv (F : Sheaf J AddCommGrpCat.{v}) :
+def characterTwistHomAddEquiv (F : CategoryTheory.Sheaf J AddCommGrpCat.{v}) :
     (characterTwist W act χ J ⟶ F) ≃+ characterSections W act χ F.obj :=
   AddEquiv.mk' (characterTwistHomEquiv W act χ J F) (by
     intro u u'
@@ -45,7 +47,7 @@ def characterTwistHomAddEquiv (F : Sheaf J AddCommGrpCat.{v}) :
 /-- The additive equivalence `characterTwistHomAddEquiv` applied to a map `ℤ(χ) ⟶ F` is
 `characterTwistHomEquiv` applied to it. -/
 @[simp]
-lemma characterTwistHomAddEquiv_apply (F : Sheaf J AddCommGrpCat.{v})
+lemma characterTwistHomAddEquiv_apply (F : CategoryTheory.Sheaf J AddCommGrpCat.{v})
     (u : characterTwist W act χ J ⟶ F) :
     characterTwistHomAddEquiv W act χ J F u = characterTwistHomEquiv W act χ J F u :=
   rfl
@@ -53,3 +55,4 @@ lemma characterTwistHomAddEquiv_apply (F : Sheaf J AddCommGrpCat.{v})
 end CategoryTheory
 
 end
+end Stacks

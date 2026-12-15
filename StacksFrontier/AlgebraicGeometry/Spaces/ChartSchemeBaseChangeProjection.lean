@@ -44,17 +44,19 @@ before the compatibility fires, not after.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Sharp
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U : AlgebraicSpaces B S hS) (W : (smallEtaleRingedSite B S hS U.obj U.property).C)
 
 /-- **The structure comparison of the chart-scheme identification**: the identity, the two
@@ -79,7 +81,7 @@ end Sharp
 
 section Telescope
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z : AlgebraicSpaces B S hS} (A : SmallEtale B S hS Z.obj)
 
 /-- The chart-scheme identification carries a morphism of étale schemes over the chart scheme to
@@ -116,7 +118,7 @@ theorem chartLocalizationEquivalence_functor_map_left
 
 end Telescope
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (hrep : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj)
 
@@ -284,3 +286,4 @@ on `isFinitePresentation_iff_smallBaseChangePushforward_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

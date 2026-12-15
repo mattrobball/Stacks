@@ -68,13 +68,15 @@ consumes. The morphism of strict henselizations is its spectrum.
 * [Stacks Project, Tag 0GJM](https://stacks.math.columbia.edu/tag/0GJM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] structureSheafStalkToGeometricField_isLocalHom
 
@@ -82,7 +84,7 @@ attribute [local instance] structureSheafStalkToGeometricField_isLocalHom
 
 section ResidueField
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- Evaluation of étale germs in the residue field of a geometric point, read on the residue
 field of the étale local ring there. It is an embedding of fields. -/
@@ -214,7 +216,7 @@ end Factor
 
 section Square
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) {X S : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : X ⟶ S) (x : GeometricPoint X)
 
 /-- An element of the residue field of a geometric point separable over the residue field of the
@@ -235,7 +237,7 @@ private theorem mem_separableClosure_of_mem_separableClosure_image
     (f.residueFieldMap (x.hom (closedPoint x.residueField))).hom.toAlgebra
   have _ : IsScalarTower KS KX x.residueField :=
     IsScalarTower.of_algebraMap_eq fun r => ConcreteCategory.congr_hom
-      (Scheme.descResidueField_stalkClosedPointTo_comp f x.hom) r
+      (AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_comp f x.hom) r
   exact separableClosure.le_restrictScalars KS KX x.residueField hc
 
 /-- The homomorphism of residue fields of étale local rings induced by a morphism of schemes at a
@@ -270,7 +272,7 @@ private theorem toGeometricField_comp_fromLocalRing_stalkMap :
   refine RingHom.ext fun r => ?_
   have h1 := ConcreteCategory.congr_hom
     (ofHom_toGeometricField_comp_fromLocalRing B S hS (x.map f)) r
-  have h2 := ConcreteCategory.congr_hom (Scheme.stalkClosedPointTo_comp x.hom f) r
+  have h2 := ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.stalkClosedPointTo_comp x.hom f) r
   have h3 := ConcreteCategory.congr_hom
     (ofHom_toGeometricField_comp_fromLocalRing B X hX x)
     ((f.stalkMap (x.hom (closedPoint x.residueField))).hom r)
@@ -367,7 +369,7 @@ of its source: the spectrum of the induced homomorphism of étale local rings. -
 @[sga "4 XV 1.10", sga "4½ Th_finitude 2.11", sga "7 XIII 2.1.3" "partial"]
 public def strictHenselizationSquareMap :
     strictHenselization B X hX x ⟶ strictHenselization B S hS (x.map f) :=
-  Spec.map (CommRingCat.ofHom (etaleLocalRingHom B hX hS f x))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (etaleLocalRingHom B hX hS f x))
 
 /-- The induced morphism of strict henselizations lies over the morphism of schemes. -/
 public theorem strictHenselizationSquareMap_comp :
@@ -379,22 +381,22 @@ public theorem strictHenselizationSquareMap_comp :
         CommRingCat.ofHom (structureSheafStalkFromLocalRing B X hX x) :=
     CommRingCat.hom_ext_iff.mpr (etaleLocalRingHom_comp_fromLocalRing B hX hS f x)
   calc strictHenselizationSquareMap B hX hS f x ≫ strictHenselizationToBase B S hS (x.map f)
-      = Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS (x.map f)) ≫
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS (x.map f)) ≫
             CommRingCat.ofHom (etaleLocalRingHom B hX hS f x)) ≫
           S.fromSpecStalk ((x.map f).hom (closedPoint (x.map f).residueField)) := by
         simp only [strictHenselizationSquareMap, strictHenselizationToBase]
-        rw [← Spec.map_comp_assoc]
-    _ = Spec.map (f.stalkMap (x.hom (closedPoint x.residueField)) ≫
+        rw [← AlgebraicGeometry.Spec.map_comp_assoc]
+    _ = AlgebraicGeometry.Spec.map (f.stalkMap (x.hom (closedPoint x.residueField)) ≫
             CommRingCat.ofHom (structureSheafStalkFromLocalRing B X hX x)) ≫
           S.fromSpecStalk ((x.map f).hom (closedPoint (x.map f).residueField)) :=
-        congrArg (fun k => Spec.map k ≫
+        congrArg (fun k => AlgebraicGeometry.Spec.map k ≫
           S.fromSpecStalk ((x.map f).hom (closedPoint (x.map f).residueField))) hb
     _ = strictHenselizationToBase B X hX x ≫ f := by
         simp only [strictHenselizationToBase, Category.assoc]
-        exact (Spec.map_comp_assoc _ _ _).trans
-          (congrArg (fun m => Spec.map (CommRingCat.ofHom
+        exact (AlgebraicGeometry.Spec.map_comp_assoc _ _ _).trans
+          (congrArg (fun m => AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (structureSheafStalkFromLocalRing B X hX x)) ≫ m)
-            (Scheme.SpecMap_stalkMap_fromSpecStalk f))
+            (AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk f))
 
 /-- The induced morphism of strict henselizations carries the canonical geometric point of its
 source to the canonical geometric point of its target. -/
@@ -402,7 +404,7 @@ public theorem geometricPointToStrictHenselization_strictHenselizationSquareMap 
     geometricPointToStrictHenselization B X hX x ≫ strictHenselizationSquareMap B hX hS f x =
       geometricPointToStrictHenselization B S hS (x.map f) := by
   simp only [strictHenselizationSquareMap, geometricPointToStrictHenselization]
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, toGeometricField_comp_etaleLocalRingHom]
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, toGeometricField_comp_etaleLocalRingHom]
 
 /-- **The canonical square of strict henselizations.** The morphism of strict henselizations
 induced by a morphism of schemes at a geometric point of its source is the unique morphism which
@@ -418,42 +420,42 @@ public theorem existsUnique_strictHenselizationSquareMap :
     ⟨strictHenselizationSquareMap_comp B hX hS f x,
       geometricPointToStrictHenselization_strictHenselizationSquareMap B hX hS f x⟩, ?_⟩
   rintro m ⟨hmbase, hmpoint⟩
-  let mCat := Spec.preimage m
-  have hmCat : Spec.map mCat = m := Spec.map_preimage m
+  let mCat := AlgebraicGeometry.Spec.preimage m
+  have hmCat : AlgebraicGeometry.Spec.map mCat = m := AlgebraicGeometry.Spec.map_preimage m
   have hq : CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS (x.map f)) ≫ mCat =
       CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS (x.map f)) ≫
         CommRingCat.ofHom (etaleLocalRingHom B hX hS f x) := by
-    have hc : Spec.map mCat ≫ strictHenselizationToBase B S hS (x.map f) =
+    have hc : AlgebraicGeometry.Spec.map mCat ≫ strictHenselizationToBase B S hS (x.map f) =
         strictHenselizationSquareMap B hX hS f x ≫
           strictHenselizationToBase B S hS (x.map f) := by
       rw [hmCat, hmbase, strictHenselizationSquareMap_comp]
     simp only [strictHenselizationToBase, strictHenselizationSquareMap] at hc
-    rw [← Spec.map_comp_assoc, ← Spec.map_comp_assoc] at hc
-    exact Spec.map_injective ((cancel_mono _).mp hc)
+    rw [← AlgebraicGeometry.Spec.map_comp_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc] at hc
+    exact AlgebraicGeometry.Spec.map_injective ((cancel_mono _).mp hc)
   have hbase : mCat.hom.comp (structureSheafStalkFromLocalRing B S hS (x.map f)) =
       (structureSheafStalkFromLocalRing B X hX x).comp
         (f.stalkMap (x.hom (closedPoint x.residueField))).hom :=
     (CommRingCat.hom_ext_iff.mp hq).trans (etaleLocalRingHom_comp_fromLocalRing B hX hS f x)
   have hpoint : (structureSheafStalkToGeometricField B X hX x).comp mCat.hom =
       structureSheafStalkToGeometricField B S hS (x.map f) := by
-    have hc : Spec.map (mCat ≫ CommRingCat.ofHom
+    have hc : AlgebraicGeometry.Spec.map (mCat ≫ CommRingCat.ofHom
           (structureSheafStalkToGeometricField B X hX x)) =
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (structureSheafStalkToGeometricField B S hS (x.map f))) := by
-      rw [Spec.map_comp, hmCat]
+      rw [AlgebraicGeometry.Spec.map_comp, hmCat]
       simpa only [geometricPointToStrictHenselization] using hmpoint
-    exact CommRingCat.hom_ext_iff.mp (Spec.map_injective hc)
+    exact CommRingCat.hom_ext_iff.mp (AlgebraicGeometry.Spec.map_injective hc)
   have hring : mCat.hom = etaleLocalRingHom B hX hS f x :=
     (existsUnique_etaleLocalRingHom B hX hS f x).unique ⟨hbase, hpoint⟩
       ⟨etaleLocalRingHom_comp_fromLocalRing B hX hS f x,
         toGeometricField_comp_etaleLocalRingHom B hX hS f x⟩
   rw [← hmCat, strictHenselizationSquareMap]
-  exact congrArg Spec.map (CommRingCat.hom_ext_iff.mpr hring)
+  exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext_iff.mpr hring)
 
 /-- **The canonical square of strict henselizations attached to a morphism of schemes and a
 geometric point of its source.** It records the morphism of strict henselizations lying over the
 morphism of schemes and compatible with the canonical geometric points. -/
-public structure StrictHenselizationSquare (B : BigEtaleSite.{u}) {X S : Scheme.{u}}
+public structure StrictHenselizationSquare (B : BigEtaleSite.{u}) {X S : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S) (x : GeometricPoint X) where
   /-- The morphism of strict henselizations. -/
   map : strictHenselization B X hX x ⟶ strictHenselization B S hS (x.map f)
@@ -491,12 +493,12 @@ source and a geometric point `t` of the strict henselization of its target at th
 the fibre of the induced morphism of strict henselizations over `t`, that is
 `Spec(𝒪^sh_{X,x} ⊗_{𝒪^sh_{S,f(x)}} κ(t))`. -/
 @[sga "4½ Arcata 5.1.3", sga "4½ Th_finitude 2.11"]
-public def vanishingCyclesFibre : Scheme.{u} :=
+public def vanishingCyclesFibre : AlgebraicGeometry.Scheme.{u} :=
   pullback t.hom (strictHenselizationSquareMap B hX hS f x)
 
 /-- The variety of vanishing cycles is affine, being a fibre product of spectra. -/
-public instance isAffine_vanishingCyclesFibre : IsAffine (vanishingCyclesFibre B hX hS f x t) :=
-  inferInstanceAs (IsAffine (pullback t.hom (strictHenselizationSquareMap B hX hS f x)))
+public instance isAffine_vanishingCyclesFibre : AlgebraicGeometry.IsAffine (vanishingCyclesFibre B hX hS f x t) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (pullback t.hom (strictHenselizationSquareMap B hX hS f x)))
 
 /-- The projection from the variety of vanishing cycles to the geometric point `t`. -/
 public def vanishingCyclesFibreToGeometricPoint :
@@ -526,18 +528,18 @@ field of `t` is an algebra over the étale local ring at the image of `x` becaus
 of its spectrum, and the étale local ring at `x` is one through the induced homomorphism. -/
 public def vanishingCyclesFibreIsoSpecTensor :
     letI : Algebra ↥(etaleLocalRing B S hS (x.map f)) t.residueField :=
-      (Spec.preimage t.hom).hom.toAlgebra
+      (AlgebraicGeometry.Spec.preimage t.hom).hom.toAlgebra
     letI : Algebra ↥(etaleLocalRing B S hS (x.map f)) ↥(etaleLocalRing B X hX x) :=
       (etaleLocalRingHom B hX hS f x).toAlgebra
     vanishingCyclesFibre B hX hS f x t ≅
-      Spec (.of (TensorProduct ↥(etaleLocalRing B S hS (x.map f)) t.residueField
+      AlgebraicGeometry.Spec (.of (TensorProduct ↥(etaleLocalRing B S hS (x.map f)) t.residueField
         ↥(etaleLocalRing B X hX x))) :=
   let : Algebra ↥(etaleLocalRing B S hS (x.map f)) t.residueField :=
-    (Spec.preimage t.hom).hom.toAlgebra
+    (AlgebraicGeometry.Spec.preimage t.hom).hom.toAlgebra
   let : Algebra ↥(etaleLocalRing B S hS (x.map f)) ↥(etaleLocalRing B X hX x) :=
     (etaleLocalRingHom B hX hS f x).toAlgebra
-  pullback.congrHom (Spec.map_preimage t.hom).symm rfl ≪≫
-    pullbackSpecIso ↥(etaleLocalRing B S hS (x.map f)) t.residueField
+  pullback.congrHom (AlgebraicGeometry.Spec.map_preimage t.hom).symm rfl ≪≫
+    AlgebraicGeometry.pullbackSpecIso ↥(etaleLocalRing B S hS (x.map f)) t.residueField
       ↥(etaleLocalRing B X hX x)
 
 /-- **The diagram of the variety of vanishing cycles commutes**: its morphism to the source of
@@ -556,3 +558,4 @@ end Square
 end AlgebraicGeometry
 
 end
+end Stacks

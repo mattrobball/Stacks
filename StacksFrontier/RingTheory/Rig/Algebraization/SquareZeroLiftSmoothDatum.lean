@@ -21,6 +21,7 @@ restriction maps, maps `φ_{i,s} : W_{i,s} → H_s` lifting `χ`, and chart chan
 * `Rig.SquareZeroLift.locMapH`: the localization `W_{i,s} → H_s` of a map `W_{i,t} → H_t`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
@@ -304,3 +305,4 @@ end LocMap
 end Rig.SquareZeroLift
 
 end
+end Stacks

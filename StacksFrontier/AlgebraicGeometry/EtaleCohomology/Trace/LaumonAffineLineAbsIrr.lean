@@ -29,7 +29,7 @@ unity.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
@@ -41,29 +41,29 @@ namespace Stacks.EtaleCohomology
 `σ : π₁(𝔸¹_k, x̄) → GL_m(E)` which are irreducible over an algebraically closed field `K ⊇ E` and
 whose field of coefficients `E` contains a primitive `p`-th root of unity. -/
 public def LaumonAffineLineAbsIrrInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    [IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
+    [AlgebraicGeometry.IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
     (_ : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
-    (x : GeometricPoint U.obj)
+    (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (hσ : Continuous (restrictScalarsRep b σ)) (K : Type) [Field K] [IsAlgClosed K] [Algebra E K],
     (∀ W : Submodule K (Fin m → K),
       (∀ g, ∀ v ∈ W, (σ g).val.map (algebraMap E K) *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) →
@@ -93,21 +93,21 @@ public theorem laumonAffineLineInput_of_absIrr (h : LaumonAffineLineAbsIrrInput.
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
   have : Nonempty U.obj := ConnectedSpace.toNonempty
   have hdim : topologicalKrullDim U.obj ≤ 1 :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
-  have hFD : ∀ {N : ℕ} (τ : EtaleFundamentalGroup U.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ),
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
+  have hFD : ∀ {N : ℕ} (τ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ),
       FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j
         kbar (LAdicSheaf.representationSheaf B U x τ hτ) 1) := fun τ hτ =>
     LAdicSheaf.finite_rationalGeometricCompactlySupportedCohomology_of_topologicalKrullDim_le_one
       B U ℓ f j kbar p n hcard hdim _ 1
   let K := AlgebraicClosure E
   obtain ⟨E₁, hE₁, P, δ, hup, hirr⟩ := exists_finiteDimensional_isGradedUpper_absolutelyIrreducible
-    (k := E) (K := K) (fun g : EtaleFundamentalGroup U.obj x => (σ g).val)
+    (k := E) (K := K) (fun g : AlgebraicGeometry.EtaleFundamentalGroup U.obj x => (σ g).val)
   have := hE₁
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap ℚ_[ℓ] K).injective
   have : NeZero ((p : ℕ) : K) := ⟨Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot K p
   let E₂ : IntermediateField E K := E₁ ⊔ IntermediateField.adjoin E {ζ}
-  have hζint : IsIntegral E ζ := Algebra.IsIntegral.isIntegral ζ
+  have hζint : _root_.IsIntegral E ζ := Algebra.IsIntegral.isIntegral ζ
   have : FiniteDimensional E (IntermediateField.adjoin E {ζ}) :=
     IntermediateField.adjoin.finiteDimensional hζint
   have : FiniteDimensional E E₂ := IntermediateField.finiteDimensional_sup E₁ _
@@ -117,10 +117,10 @@ public theorem laumonAffineLineInput_of_absIrr (h : LaumonAffineLineAbsIrrInput.
     (IntermediateField.mem_adjoin_simple_self E ζ)
   let ι₁₂ : E₁ →+* E₂ := (IntermediateField.inclusion hle).toRingHom
   let P₂ : (Matrix (Fin m) (Fin m) E₂)ˣ := Units.map (RingHom.mapMatrix ι₁₂).toMonoidHom P
-  obtain ⟨σ₂, hσ₂v⟩ : ∃ σ₂ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E₂,
+  obtain ⟨σ₂, hσ₂v⟩ : ∃ σ₂ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E₂,
       ∀ g, (σ₂ g).val = (σ g).val.map (algebraMap E E₂) :=
     ⟨(Units.map (RingHom.mapMatrix (algebraMap E E₂)).toMonoidHom).comp σ, fun g => rfl⟩
-  obtain ⟨Y, hYv⟩ : ∃ Y : EtaleFundamentalGroup U.obj x →* GL (Fin m) E₂,
+  obtain ⟨Y, hYv⟩ : ∃ Y : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E₂,
       ∀ g, (Y g).val = P₂⁻¹.val * (σ g).val.map (algebraMap E E₂) * P₂.val :=
     ⟨(MulAut.conj P₂⁻¹).toMonoidHom.comp σ₂, fun g => by
       simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv,
@@ -157,13 +157,13 @@ public theorem laumonAffineLineInput_of_absIrr (h : LaumonAffineLineAbsIrrInput.
     rw [h']
     exact (continuous_const.matrix_mul (Units.continuous_val.comp hσ₂c)).matrix_mul
       continuous_const)
-  set Pb : (a : ℕ) → (EtaleFundamentalGroup U.obj x → Matrix (Fin a) (Fin a) E₂) → Prop :=
+  set Pb : (a : ℕ) → (AlgebraicGeometry.EtaleFundamentalGroup U.obj x → Matrix (Fin a) (Fin a) E₂) → Prop :=
     fun a Z => (∀ W : Submodule K (Fin a → K),
       (∀ g, ∀ v ∈ W, (Z g).map (algebraMap E₂ K) *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) ∧
       ∀ g, (Z g).charpoly ∣ (Y g).val.charpoly with hPb_def
-  have hPb : ∀ Z : EtaleFundamentalGroup U.obj x → Matrix (Fin 0) (Fin 0) E₂, Pb 0 Z := fun Z =>
+  have hPb : ∀ Z : AlgebraicGeometry.EtaleFundamentalGroup U.obj x → Matrix (Fin 0) (Fin 0) E₂, Pb 0 Z := fun Z =>
     ⟨fun W _ => Or.inl (Subsingleton.elim _ _), fun g => by rw [charpoly_isEmpty]; exact one_dvd _⟩
-  have hbase : ∀ {a : ℕ} (Y' : EtaleFundamentalGroup U.obj x →* GL (Fin a) E₂)
+  have hbase : ∀ {a : ℕ} (Y' : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin a) E₂)
       (hY' : Continuous (restrictScalarsRep b₂ Y'))
       [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j
         kbar (LAdicSheaf.representationSheaf B U x (restrictScalarsRep b₂ Y') hY') 1)],
@@ -194,7 +194,7 @@ public theorem laumonAffineLineInput_of_absIrr (h : LaumonAffineLineAbsIrrInput.
       (∀ i, δ i = t ↔ ∃ j', e₀ j' = i) → Pb a fun g => (Y g).val.submatrix e₀ e₀ := by
     intro t a e₀ he₀ hre
     refine ⟨fun W hW => ?_, fun g => ?_⟩
-    · set X : EtaleFundamentalGroup U.obj x → Matrix (Fin m) (Fin m) K := fun g =>
+    · set X : AlgebraicGeometry.EtaleFundamentalGroup U.obj x → Matrix (Fin m) (Fin m) K := fun g =>
         ((P⁻¹ : (Matrix (Fin m) (Fin m) E₁)ˣ).val * (σ g).val.map (algebraMap E E₁) *
           P.val).map (algebraMap E₁ K) with hX_def
       have hXd : ∀ g i i', δ i ≠ δ i' → gradedDiag δ (X g) i i' = 0 := fun g i i' hii' => by

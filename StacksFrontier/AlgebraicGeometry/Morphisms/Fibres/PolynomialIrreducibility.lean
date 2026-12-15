@@ -39,11 +39,13 @@ factorization equations.
 * [Stacks Project, Tag 0557](https://stacks.math.columbia.edu/tag/0557)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w x y
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 
@@ -55,24 +57,24 @@ private lemma exists_nonzero_constant_mem
     [Field L] [Algebra K L] [IsAlgClosed L] [Finite τ]
     (I : Ideal (MvPolynomial τ A))
     (h : ∀ x : τ → L, ¬ ∀ p ∈ I,
-      eval₂Hom ((algebraMap K L).comp (algebraMap A K)) x p = 0) :
-    ∃ f : A, f ≠ 0 ∧ C f ∈ I := by
+      _root_.MvPolynomial.eval₂Hom ((algebraMap K L).comp (algebraMap A K)) x p = 0) :
+    ∃ f : A, f ≠ 0 ∧ _root_.MvPolynomial.C f ∈ I := by
   classical
   let J := I.map (algebraMap (MvPolynomial τ A) (MvPolynomial τ K))
   have hJ : J = ⊤ := by
     by_contra hJ
     obtain ⟨m, hm, hJm⟩ := Ideal.exists_le_maximal J hJ
-    obtain ⟨x, hx⟩ := eq_vanishingIdeal_singleton_of_isMaximal L hm
+    obtain ⟨x, hx⟩ := _root_.MvPolynomial.eq_vanishingIdeal_singleton_of_isMaximal L hm
     apply h x
     intro p hp
     have hp' := hJm (Ideal.mem_map_of_mem
       (algebraMap (MvPolynomial τ A) (MvPolynomial τ K)) hp)
-    rw [hx, mem_vanishingIdeal_singleton_iff] at hp'
-    simpa only [MvPolynomial.algebraMap_def, aeval_eq_eval₂Hom, eval₂Hom_map_hom] using hp'
+    rw [hx, _root_.MvPolynomial.mem_vanishingIdeal_singleton_iff] at hp'
+    simpa only [MvPolynomial.algebraMap_def, _root_.MvPolynomial.aeval_eq_eval₂Hom, _root_.MvPolynomial.eval₂Hom_map_hom] using hp'
   have h1 : algebraMap (MvPolynomial τ A) (MvPolynomial τ K) 1 ∈ J := by simp [hJ]
   obtain ⟨m, hm, hmI⟩ :=
     (IsLocalization.algebraMap_mem_map_algebraMap_iff
-      ((nonZeroDivisors A).map (C (σ := τ))) (MvPolynomial τ K) I 1).mp h1
+      ((nonZeroDivisors A).map (_root_.MvPolynomial.C (σ := τ))) (MvPolynomial τ K) I 1).mp h1
   obtain ⟨f, hf, rfl⟩ := hm
   exact ⟨f, mem_nonZeroDivisors_iff_ne_zero.mp hf, by simpa using hmI⟩
 
@@ -83,14 +85,14 @@ private lemma exists_nonzero_coeff_of_not_isUnit
     ∃ d : ι →₀ ℕ, d ≠ 0 ∧ p.coeff d ≠ 0 := by
   classical
   by_contra! h
-  have he : p = C (p.coeff 0) := by
+  have he : p = _root_.MvPolynomial.C (p.coeff 0) := by
     ext d
     by_cases hd : d = 0
     · simp [hd]
-    · simp [coeff_C_of_ne_zero hd, h d hd]
+    · simp [_root_.MvPolynomial.coeff_C_of_ne_zero hd, h d hd]
   apply hu
   rw [he]
-  apply IsUnit.map C
+  apply IsUnit.map _root_.MvPolynomial.C
   apply isUnit_iff_ne_zero.mpr
   intro hc
   apply hp
@@ -103,8 +105,8 @@ private lemma not_isUnit_of_coeff_ne_zero
     {p : MvPolynomial ι R} {d : ι →₀ ℕ}
     (hd : d ≠ 0) (hc : p.coeff d ≠ 0) : ¬ IsUnit p := by
   intro hu
-  obtain ⟨a, _, rfl⟩ := isUnit_iff_eq_C_of_isReduced.mp hu
-  exact hc (coeff_C_of_ne_zero hd a)
+  obtain ⟨a, _, rfl⟩ := _root_.MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp hu
+  exact hc (_root_.MvPolynomial.coeff_C_of_ne_zero hd a)
 
 /-- A bound on the total degree bounds the support inside a box of exponents. -/
 private lemma support_subset_Iic_of_totalDegree_le
@@ -113,8 +115,8 @@ private lemma support_subset_Iic_of_totalDegree_le
     p.support ⊆ Finset.Iic (Finsupp.equivFunOnFinite.symm fun _ : ι => N) := by
   intro d hd
   rw [Finset.mem_Iic]
-  exact fun i => (le_degreeOf_of_mem_support i hd).trans
-    ((degreeOf_le_totalDegree p i).trans hp)
+  exact fun i => (_root_.MvPolynomial.le_degreeOf_of_mem_support i hd).trans
+    ((_root_.MvPolynomial.degreeOf_le_totalDegree p i).trans hp)
 
 /-- The universal polynomial with indeterminate coefficients on a given finite set of
 exponents. -/
@@ -122,45 +124,45 @@ private noncomputable def genericPolynomial
     {ι β : Type*} (R : Type*) [CommSemiring R]
     (s : Finset (ι →₀ ℕ)) (i : β) :
     MvPolynomial ι (MvPolynomial (β × s) R) :=
-  ∑ d : s, monomial d.val (X (i, d))
+  ∑ d : s, _root_.MvPolynomial.monomial d.val (_root_.MvPolynomial.X (i, d))
 
 private lemma coeff_genericPolynomial
     {ι β : Type*} (R : Type*) [CommSemiring R]
     (s : Finset (ι →₀ ℕ)) (i : β) (d : s) :
-    (genericPolynomial R s i).coeff d.val = X (i, d) := by
+    (genericPolynomial R s i).coeff d.val = _root_.MvPolynomial.X (i, d) := by
   classical
-  simp [genericPolynomial, coeff_monomial]
+  simp [genericPolynomial, _root_.MvPolynomial.coeff_monomial]
 
 private lemma map_genericPolynomial
     {R S ι β : Type*} [CommSemiring R] [CommSemiring S]
     (s : Finset (ι →₀ ℕ)) (i : β) (φ : R →+* S)
     (x : β × s → S) :
-    (genericPolynomial R s i).map (eval₂Hom φ x) =
-      ∑ d : s, monomial d.val (x (i, d)) := by
+    (genericPolynomial R s i).map (_root_.MvPolynomial.eval₂Hom φ x) =
+      ∑ d : s, _root_.MvPolynomial.monomial d.val (x (i, d)) := by
   classical
-  simp [genericPolynomial, map_sum, map_monomial]
+  simp [genericPolynomial, map_sum, _root_.MvPolynomial.map_monomial]
 
 private lemma sum_monomial_subtype_coeff
     {R ι : Type*} [CommSemiring R]
     (s : Finset (ι →₀ ℕ)) (p : MvPolynomial ι R) (hp : p.support ⊆ s) :
-    ∑ d : s, monomial d.val (p.coeff d.val) = p := by
+    ∑ d : s, _root_.MvPolynomial.monomial d.val (p.coeff d.val) = p := by
   classical
   calc
-    _ = ∑ d ∈ s, monomial d (p.coeff d) :=
-      (Finset.sum_subtype s (fun _ => Iff.rfl) (fun d => monomial d (p.coeff d))).symm
-    _ = ∑ d ∈ p.support, monomial d (p.coeff d) := by
+    _ = ∑ d ∈ s, _root_.MvPolynomial.monomial d (p.coeff d) :=
+      (Finset.sum_subtype s (fun _ => Iff.rfl) (fun d => _root_.MvPolynomial.monomial d (p.coeff d))).symm
+    _ = ∑ d ∈ p.support, _root_.MvPolynomial.monomial d (p.coeff d) := by
       symm
       apply Finset.sum_subset hp
       intro d _ hd
-      simp [notMem_support_iff.mp hd]
-    _ = p := support_sum_monomial_coeff p
+      simp [_root_.MvPolynomial.notMem_support_iff.mp hd]
+    _ = p := _root_.MvPolynomial.support_sum_monomial_coeff p
 
 /-- Specializing the generic polynomial at coefficients of `p` recovers `p`. -/
 private lemma map_genericPolynomial_eq
     {R S ι β : Type*} [CommSemiring R] [CommSemiring S]
     (s : Finset (ι →₀ ℕ)) (i : β) (φ : R →+* S) (x : β × s → S)
     (p : MvPolynomial ι S) (hp : p.support ⊆ s) (hx : ∀ d : s, x (i, d) = p.coeff d.val) :
-    (genericPolynomial R s i).map (eval₂Hom φ x) = p := by
+    (genericPolynomial R s i).map (_root_.MvPolynomial.eval₂Hom φ x) = p := by
   rw [map_genericPolynomial]
   simpa [hx] using sum_monomial_subtype_coeff s p hp
 
@@ -171,21 +173,21 @@ private noncomputable def nonconstantCertificate
     (s : Finset (ι →₀ ℕ)) (i j : β) :
     MvPolynomial (β × s) R := by
   classical
-  exact ∑ d : s, if d.val = 0 then 0 else X (j, d) * X (i, d)
+  exact ∑ d : s, if d.val = 0 then 0 else _root_.MvPolynomial.X (j, d) * _root_.MvPolynomial.X (i, d)
 
 private lemma not_isUnit_map_genericPolynomial
     {R S ι β : Type*} [CommSemiring R] [CommRing S] [IsReduced S] [Nontrivial S]
     (s : Finset (ι →₀ ℕ)) (i j : β) (φ : R →+* S)
     (x : β × s → S)
-    (h : eval₂Hom φ x (nonconstantCertificate R s i j) = 1) :
-    ¬ IsUnit ((genericPolynomial R s i).map (eval₂Hom φ x)) := by
+    (h : _root_.MvPolynomial.eval₂Hom φ x (nonconstantCertificate R s i j) = 1) :
+    ¬ IsUnit ((genericPolynomial R s i).map (_root_.MvPolynomial.eval₂Hom φ x)) := by
   classical
   intro hu
-  obtain ⟨a, _, ha⟩ := isUnit_iff_eq_C_of_isReduced.mp hu
+  obtain ⟨a, _, ha⟩ := _root_.MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp hu
   have hx (d : s) (hd : d.val ≠ 0) : x (i, d) = 0 := by
     have he := congrArg (·.coeff d.val) ha
-    simpa [coeff_map, coeff_genericPolynomial, coeff_C_of_ne_zero hd] using he
-  have hz : eval₂Hom φ x (nonconstantCertificate R s i j) = 0 := by
+    simpa [_root_.MvPolynomial.coeff_map, coeff_genericPolynomial, _root_.MvPolynomial.coeff_C_of_ne_zero hd] using he
+  have hz : _root_.MvPolynomial.eval₂Hom φ x (nonconstantCertificate R s i j) = 0 := by
     unfold nonconstantCertificate
     rw [map_sum]
     apply Finset.sum_eq_zero
@@ -201,10 +203,10 @@ private lemma eval_nonconstantCertificate
     (x : β × s → S) (d : s) (hd : d.val ≠ 0)
     (hc : x (i, d) ≠ 0)
     (hx : ∀ e : s, x (j, e) = if e = d then (x (i, d))⁻¹ else 0) :
-    eval₂Hom φ x (nonconstantCertificate R s i j) = 1 := by
+    _root_.MvPolynomial.eval₂Hom φ x (nonconstantCertificate R s i j) = 1 := by
   classical
   simp only [nonconstantCertificate, map_sum, apply_ite, map_zero, map_mul,
-    eval₂Hom_X', hx]
+    _root_.MvPolynomial.eval₂Hom_X', hx]
   rw [Finset.sum_eq_single d]
   · simp [hd, hc]
   · intro e _ he
@@ -217,7 +219,7 @@ private noncomputable def factorizationIdeal
     {A ι : Type*} [CommRing A] (P : MvPolynomial ι A) (s : Finset (ι →₀ ℕ)) :
     Ideal (MvPolynomial (Fin 4 × s) A) :=
   Ideal.span (Set.range (fun d =>
-      (P.map C - genericPolynomial A s (0 : Fin 4) * genericPolynomial A s 1).coeff d) ∪
+      (P.map _root_.MvPolynomial.C - genericPolynomial A s (0 : Fin 4) * genericPolynomial A s 1).coeff d) ∪
     {nonconstantCertificate A s (0 : Fin 4) 2 - 1, nonconstantCertificate A s (1 : Fin 4) 3 - 1})
 
 /-- If `P` stays irreducible under `c`, then no point over `c` is a common zero of
@@ -225,18 +227,18 @@ private noncomputable def factorizationIdeal
 private lemma not_forall_eval_factorizationIdeal
     {A L ι : Type*} [CommRing A] [Field L] (P : MvPolynomial ι A) (c : A →+* L)
     (hP : Irreducible (P.map c)) (s : Finset (ι →₀ ℕ)) (x : Fin 4 × s → L) :
-    ¬ ∀ p ∈ factorizationIdeal P s, eval₂Hom c x p = 0 := by
+    ¬ ∀ p ∈ factorizationIdeal P s, _root_.MvPolynomial.eval₂Hom c x p = 0 := by
   intro hx
-  let F := eval₂Hom c x
-  have hFC : F.comp C = c := by ext a; simp [F]
-  have hE : (P.map C - genericPolynomial A s (0 : Fin 4) * genericPolynomial A s 1).map F = 0 := by
+  let F := _root_.MvPolynomial.eval₂Hom c x
+  have hFC : F.comp _root_.MvPolynomial.C = c := by ext a; simp [F]
+  have hE : (P.map _root_.MvPolynomial.C - genericPolynomial A s (0 : Fin 4) * genericPolynomial A s 1).map F = 0 := by
     ext d
-    rw [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [_root_.MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
     exact hx _ (Ideal.subset_span (Or.inl ⟨d, rfl⟩))
   have hfac : P.map c =
       (genericPolynomial A s (0 : Fin 4)).map F * (genericPolynomial A s 1).map F := by
     apply sub_eq_zero.mp
-    simpa only [map_sub, map_mul, map_map, hFC] using hE
+    simpa only [map_sub, map_mul, _root_.MvPolynomial.map_map, hFC] using hE
   have hone (p : MvPolynomial (Fin 4 × s) A) (hp : p - 1 ∈ factorizationIdeal P s) : F p = 1 := by
     apply sub_eq_zero.mp
     simpa only [map_sub, map_one] using hx _ hp
@@ -252,19 +254,19 @@ private lemma exists_factorizationIdeal_le_ker
     {A S ι : Type*} [CommRing A] [Field S] (P : MvPolynomial ι A) (s : Finset (ι →₀ ℕ))
     (φ : A →+* S) {q r : MvPolynomial ι S} (hqs : q.support ⊆ s) (hrs : r.support ⊆ s)
     (hq0 : q ≠ 0) (hr0 : r ≠ 0) (hq : ¬ IsUnit q) (hr : ¬ IsUnit r) (hqr : P.map φ = q * r) :
-    ∃ x, factorizationIdeal P s ≤ RingHom.ker (eval₂Hom φ x) := by
+    ∃ x, factorizationIdeal P s ≤ RingHom.ker (_root_.MvPolynomial.eval₂Hom φ x) := by
   classical
   obtain ⟨d, hd, hqd⟩ := exists_nonzero_coeff_of_not_isUnit hq0 hq
   obtain ⟨e, he, hre⟩ := exists_nonzero_coeff_of_not_isUnit hr0 hr
-  let d' : s := ⟨d, hqs (mem_support_iff.mpr hqd)⟩
-  let e' : s := ⟨e, hrs (mem_support_iff.mpr hre)⟩
+  let d' : s := ⟨d, hqs (_root_.MvPolynomial.mem_support_iff.mpr hqd)⟩
+  let e' : s := ⟨e, hrs (_root_.MvPolynomial.mem_support_iff.mpr hre)⟩
   let x : Fin 4 × s → S := fun z =>
     if z.1 = 0 then q.coeff z.2.val else
     if z.1 = 1 then r.coeff z.2.val else
     if z.1 = 2 then (if z.2 = d' then (q.coeff d)⁻¹ else 0) else
       (if z.2 = e' then (r.coeff e)⁻¹ else 0)
-  let F := eval₂Hom φ x
-  have hFC : F.comp C = φ := by ext a; simp [F]
+  let F := _root_.MvPolynomial.eval₂Hom φ x
+  have hFC : F.comp _root_.MvPolynomial.C = φ := by ext a; simp [F]
   have hQ : (genericPolynomial A s (0 : Fin 4)).map F = q :=
     map_genericPolynomial_eq s 0 φ x q hqs fun _ => by simp [x]
   have hR : (genericPolynomial A s (1 : Fin 4)).map F = r :=
@@ -277,13 +279,13 @@ private lemma exists_factorizationIdeal_le_ker
     apply eval_nonconstantCertificate s 1 3 φ x e' he
     · simpa [x, e'] using hre
     · exact fun a => by simp [x, e']
-  have hE : (P.map C - genericPolynomial A s (0 : Fin 4) * genericPolynomial A s 1).map F = 0 := by
-    simp only [map_sub, map_mul, map_map, hFC, hQ, hR, hqr, sub_self]
+  have hE : (P.map _root_.MvPolynomial.C - genericPolynomial A s (0 : Fin 4) * genericPolynomial A s 1).map F = 0 := by
+    simp only [map_sub, map_mul, _root_.MvPolynomial.map_map, hFC, hQ, hR, hqr, sub_self]
   refine ⟨x, ?_⟩
   unfold factorizationIdeal
   apply Ideal.span_le.mpr
   rintro a (⟨d, rfl⟩ | rfl | rfl)
-  · simpa only [SetLike.mem_coe, RingHom.mem_ker, coeff_map, AddMonoidAlgebra.coeff_zero,
+  · simpa only [SetLike.mem_coe, RingHom.mem_ker, _root_.MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero,
       Finsupp.zero_apply] using congrArg (·.coeff d) hE
   · simpa only [SetLike.mem_coe, RingHom.mem_ker, map_sub, map_one, sub_eq_zero] using hU
   · simpa only [SetLike.mem_coe, RingHom.mem_ker, map_sub, map_one, sub_eq_zero] using hV
@@ -305,7 +307,7 @@ private lemma exists_nonzero_no_bounded_factorization
   refine ⟨f, hf, fun S _ φ hφ q r hqs hrs hq0 hr0 hqr => ?_⟩
   by_contra! hu
   obtain ⟨x, hx⟩ := exists_factorizationIdeal_le_ker P s φ hqs hrs hq0 hr0 hu.1 hu.2 hqr
-  exact hφ (by simpa only [RingHom.mem_ker, eval₂Hom_C] using hx hfI)
+  exact hφ (by simpa only [RingHom.mem_ker, _root_.MvPolynomial.eval₂Hom_C] using hx hfI)
 
 /-- **Stacks Project, Tag 0557.** An absolutely irreducible polynomial over a domain
 remains irreducible under every specialization to a field after restricting to a
@@ -322,7 +324,7 @@ theorem exists_away_irreducible_map
         Irreducible (P.map (φ.comp (algebraMap A (Localization.Away f)))) := by
   classical
   obtain ⟨d, hd, hPd⟩ := exists_nonzero_coeff_of_not_isUnit hP.ne_zero hP.not_isUnit
-  have hPdA : P.coeff d ≠ 0 := fun h => hPd (by simp [coeff_map, h])
+  have hPdA : P.coeff d ≠ 0 := fun h => hPd (by simp [_root_.MvPolynomial.coeff_map, h])
   let s := Finset.Iic (Finsupp.equivFunOnFinite.symm fun _ : ι => P.totalDegree)
   obtain ⟨f, hf, hspecialize⟩ :=
     exists_nonzero_no_bounded_factorization A K Kbar ι P hP s
@@ -333,14 +335,14 @@ theorem exists_away_irreducible_map
       (f * P.coeff d)).map φ).ne_zero
   rw [map_mul] at hψ
   obtain ⟨hψf, hψd⟩ := mul_ne_zero_iff.mp hψ
-  have hcoeff : (P.map ψ).coeff d ≠ 0 := by simpa only [coeff_map] using hψd
+  have hcoeff : (P.map ψ).coeff d ≠ 0 := by simpa only [_root_.MvPolynomial.coeff_map] using hψd
   have hzero : P.map ψ ≠ 0 :=
     fun h => hcoeff (by rw [h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply])
   refine ⟨not_isUnit_of_coeff_ne_zero hd hcoeff, fun q r hqr => ?_⟩
   obtain ⟨hq, hr⟩ := mul_ne_zero_iff.mp (hqr ▸ hzero : q * r ≠ 0)
   have hdegree : q.totalDegree + r.totalDegree ≤ P.totalDegree := by
-    rw [← totalDegree_mul_of_isDomain hq hr, ← hqr]
-    exact Finset.sup_mono (support_map_subset ψ P)
+    rw [← _root_.MvPolynomial.totalDegree_mul_of_isDomain hq hr, ← hqr]
+    exact Finset.sup_mono (_root_.MvPolynomial.support_map_subset ψ P)
   exact hspecialize κ ψ hψf q r
     (support_subset_Iic_of_totalDegree_le q (by omega))
     (support_subset_Iic_of_totalDegree_le r (by omega)) hq hr hqr
@@ -348,3 +350,4 @@ theorem exists_away_irreducible_map
 end MvPolynomial
 
 end
+end Stacks

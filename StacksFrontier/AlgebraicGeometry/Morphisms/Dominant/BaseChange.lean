@@ -38,20 +38,22 @@ on that map.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0H8F.** The base change of a dominant morphism of schemes along an
 open morphism is dominant. -/
 @[stacks 0H8F]
-public theorem isDominant_pullback_snd_of_isOpenMap {X S S' : Scheme.{u}}
-    (f : X ⟶ S) (g : S' ⟶ S) [IsDominant f] (hg : IsOpenMap g) :
-    IsDominant (pullback.snd f g) := by
-  simpa only [isDominant_iff, DenseRange, Scheme.Pullback.range_snd] using
-    Dense.preimage IsDominant.denseRange hg
+public theorem isDominant_pullback_snd_of_isOpenMap {X S S' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : S' ⟶ S) [AlgebraicGeometry.IsDominant f] (hg : IsOpenMap g) :
+    AlgebraicGeometry.IsDominant (pullback.snd f g) := by
+  simpa only [AlgebraicGeometry.isDominant_iff, DenseRange, AlgebraicGeometry.Scheme.Pullback.range_snd] using
+    Dense.preimage AlgebraicGeometry.IsDominant.denseRange hg
 
 /-- A map lifting generalizations carries generic points of irreducible components to generic
 points of irreducible components. -/
@@ -75,14 +77,15 @@ private lemma map_mem_genericPoints_of_generalizingMap
 of schemes is dominant. -/
 @[stacks 0H3F]
 public theorem isDominant_pullback_snd_of_generalizingMap
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [QuasiCompact f] [IsDominant f]
-    (hg : GeneralizingMap g) : IsDominant (pullback.snd f g) := by
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsDominant f]
+    (hg : GeneralizingMap g) : AlgebraicGeometry.IsDominant (pullback.snd f g) := by
   rw [isDominant_iff_genericPoints_subset_range]
   intro η' hη'
   obtain ⟨x, hx⟩ :=
     (isDominant_iff_genericPoints_subset_range f).mp inferInstance
       (map_mem_genericPoints_of_generalizingMap g hg hη')
-  obtain ⟨z, -, hz⟩ := Scheme.Pullback.exists_preimage_pullback x η' hx
+  obtain ⟨z, -, hz⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x η' hx
   exact ⟨z, hz⟩
 
 end AlgebraicGeometry
+end Stacks

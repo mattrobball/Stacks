@@ -181,7 +181,7 @@ public theorem isFlatOver_twist (D : TwistData A) (t : ℤ)
   · exact j.isAffineOpen_iff_of_isOpenImmersion.mpr
       (Proj.isAffineOpen_basicOpen (A.grading U.val) _ i.2.property i.1.property)
   · let T : (AlgebraicGeometry.Proj (A.grading U.val)).Modules :=
-      twistingSheaf (A.grading U.val) t
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) t
     let _ := A.sectionRingAlgebra U.val
     let φ := (HomogeneousLocalization.fromZeroRingHom (A.grading U.val)
       (Submonoid.powers (i.2 : A.sectionRing U.val))).comp

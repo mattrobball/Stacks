@@ -36,11 +36,13 @@ Tag 02QB for the inclusion of one span of such a sequence into another.
 * [Stacks Project, Tag 02QC](https://stacks.math.columbia.edu/tag/02QC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v w
 
@@ -107,3 +109,4 @@ end Module.FiniteLength
 end
 
 end
+end Stacks

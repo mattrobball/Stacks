@@ -66,6 +66,7 @@ is `constructibleTopology X` fails for the same reason.
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology TopologicalSpace
 
 /-- A set that is compact for a finer topology is compact for any coarser one. Recall that
@@ -78,6 +79,7 @@ theorem isCompact_of_le_of_isCompact {X : Type*} {t₁ t₂ : TopologicalSpace X
 variable {X : Type*} [TopologicalSpace X] {Y : Type*} [TopologicalSpace Y]
 
 namespace WithConstructibleTopology
+open scoped _root_.WithConstructibleTopology
 
 /-- `ofConstructible` is the identity equivalence from the constructible-topology copy of `X`
 back to `X`. -/
@@ -168,7 +170,7 @@ theorem exists_isClopen_constructibleTopology_of_mem_isOpen [PrespectralSpace X]
   obtain ⟨V, ⟨hVo, hVc⟩, hzV, hVU⟩ := exists_isOpen_isCompact_mem_subset hU hz
   exact ⟨V, hVc.isClopen_constructibleTopology_of_isOpen hVo, hzV, fun h => hw (hVU h)⟩
 
-open WithConstructibleTopology in
+open WithConstructibleTopology _root_.WithConstructibleTopology in
 /-- The constructible topology is Hausdorff. Together with
 `compactSpace_withConstructibleTopology` this is Stacks 0901.
 
@@ -220,7 +222,7 @@ theorem IsClosed.isCompact_constructibleTopology [SpectralSpace X] {s : Set X}
 as well, since the constructible topology is the finer of the two. -/
 theorem IsClosed.isCompact_of_constructibleTopology [SpectralSpace X] {s : Set X}
     (hs : @IsClosed X (constructibleTopology X) s) : IsCompact s :=
-  isCompact_of_le_of_isCompact (constructibleTopology_le X) hs.isCompact_constructibleTopology
+  isCompact_of_le_of_isCompact (constructibleTopology_le X) (isCompact_constructibleTopology hs)
 
 /-- A spectral map is continuous for the constructible topologies: it suffices to pull back the
 subbasis, and a spectral map pulls a quasi-compact open back to a quasi-compact open. -/
@@ -243,7 +245,7 @@ theorem IsSpectralMap.isClosedMap_constructibleTopology [SpectralSpace X] [Spect
     @IsClosedMap X Y (constructibleTopology X) (constructibleTopology Y) f := fun s hs =>
   @IsCompact.isClosed Y (constructibleTopology Y) (t2Space_constructibleTopology Y) _
     (@IsCompact.image X Y (constructibleTopology X) (constructibleTopology Y) s f
-      hs.isCompact_constructibleTopology hf.continuous_constructibleTopology)
+      (Stacks.IsClosed.isCompact_constructibleTopology hs) (continuous_constructibleTopology hf))
 
 /-- `IsSpectralMap.continuous_constructibleTopology` in the `WithConstructibleTopology`
 spelling: `f` read as a map `WithConstructibleTopology X → WithConstructibleTopology Y` is
@@ -255,7 +257,7 @@ theorem IsSpectralMap.continuous_withConstructibleTopology {f : X → Y} (hf : I
   @Continuous.comp (WithConstructibleTopology X) Y (WithConstructibleTopology Y) _
     (constructibleTopology Y) _ _ _ (WithTopology.continuous_toTopology _)
     (@Continuous.comp (WithConstructibleTopology X) X Y _ (constructibleTopology X)
-      (constructibleTopology Y) _ _ hf.continuous_constructibleTopology
+      (constructibleTopology Y) _ _ (continuous_constructibleTopology hf)
       (WithTopology.continuous_ofTopology _))
 
 namespace Topology
@@ -309,3 +311,4 @@ theorem exists_forall_isCompact_isOpen_mem_iff (X : Type*) [TopologicalSpace X] 
   exact hZ_meets U hUo hUc hU
 
 end Topology
+end Stacks

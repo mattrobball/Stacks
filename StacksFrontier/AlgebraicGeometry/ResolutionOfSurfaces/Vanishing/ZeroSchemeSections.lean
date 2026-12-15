@@ -37,19 +37,21 @@ vanishes. This is the injectivity of [Stacks, Tag 0AXB] in the form used by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace IsLocalRing Order
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.IsLocalRing _root_.Order
 
 universe u
 
 namespace AlgebraicGeometry.ZeroScheme
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.commRingRingCatSheafObj
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (c : A)
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (c : A)
 
 /-- The function `c` restricted to an open of `X`. -/
 abbrev baseRes (W : X.Opens) : Γ(X, W) :=
-  X.presheaf.map (homOfLE le_top).op (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) c)
+  X.presheaf.map (homOfLE le_top).op (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) c)
 
 /-- Sections of `𝒪_Z` over an open. -/
 abbrev Sec (W : X.Opens) : Type u :=
@@ -67,7 +69,7 @@ def resZ {W V : X.Opens} (h : W ≤ V) (s : Sec f c V) : Sec f c W :=
 lemma germ_baseRes (W : X.Opens) (x : X) (hx : x ∈ W) :
     X.presheaf.germ W x hx (baseRes f c W) = baseRingToStalk f x c := by
   rw [baseRes, TopCat.Presheaf.germ_res_apply, CommRingCat.comp_apply]
-  exact (Scheme.Hom.germ_stalkMap_apply f ⊤ x (Set.mem_univ _) _).symm
+  exact (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f ⊤ x (Set.mem_univ _) _).symm
 
 /-- Every section of `𝒪_Z` is, near each point of its domain, the image of a function on `X`. -/
 theorem exists_lift {V : X.Opens} (s : Sec f c V) {x : X} (hx : x ∈ V) :
@@ -182,7 +184,7 @@ lemma eq_zero_of_locally {V : X.Opens} (s : Sec f c V)
 
 section Polar
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 /-- The image in the function field of a germ is the germ at the generic point. -/
 lemma algebraMap_germ (W : X.Opens) (x : X) (hx : x ∈ W) (t : Γ(X, W)) :
@@ -268,3 +270,4 @@ theorem eq_zero_of_forall_coheight_eq_one (hdim : ringKrullDim A = 2) (hf : IsMo
 end Polar
 
 end AlgebraicGeometry.ZeroScheme
+end Stacks

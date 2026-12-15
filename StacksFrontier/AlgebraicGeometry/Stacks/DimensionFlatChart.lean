@@ -50,15 +50,17 @@ Stacks 0AFE. Hence `dim_u(T) - d = dim_t(X) - e`.
 * [Stacks Project, Tag 0DRJ](https://stacks.math.columbia.edu/tag/0DRJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The dimension of an algebraic stack at a point, read off a flat chart.** Let `𝒳` be a
 locally Noetherian algebraic stack over `S` and let `f : X ⟶ 𝒳` be flat and locally of finite
@@ -69,7 +71,7 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isFlat
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳)
     (x : points B S hS 𝒳.val.val 𝒳.val.property)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (hNX : Space.HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (hNX : Space.HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (f : algebraicSpaceStack.{u, w} B S hS X hX ⟶ 𝒳)
     (hflat : AlgebraicStacks.IsFlat B S hS f)
     (hf : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
@@ -93,8 +95,8 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isFlat
   have hXrep := isRepresentableByAlgebraicSpace_fibredCategory B S hS X hX
   let Q := twoFibreProductSquareAlgebraicStacks B S hS a f
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks.{u, w} B S hS a f
-  have hQc : Bicategory.IsTwoFibreProduct Q.underlying :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct Q.underlying :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       a.hom f.hom
   have hQpt : IsRepresentableByAlgebraicSpace B S hS Q.underlying.pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
@@ -121,7 +123,7 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isFlat
       (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS) P X hP hX eP
       (StacksRepresentableCFG.EquivalenceOver.refl _) Q.snd
       (AlgebraicStacks.isSmooth_baseChange B S hS a f Q.swap
-        (Bicategory.isTwoFibreProduct_swap hQ) hasm)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hasm)
   have hftX := Space.isLocallyOfFiniteType_of_isSmooth B S hS hsmX
   have hNP := Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hP hX _ hftX hNX
   have hpt : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -151,7 +153,7 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isFlat
   obtain ⟨p, q, -, hq, hvald⟩ := exists_eq_fieldFibreDimensionAt B S hS T hT 𝒳 a haft u
   have hrelX : Space.HasRelativeDimensionAt (dT : ℕ∞) B S hS prX z :=
     hasRelativeDimensionAt_representingMap_fst_of_fieldFibreDimensionAt.{u, w} B S hS f a
-      hTrep haft (Q := Q.underlying.swap) (Bicategory.isTwoFibreProduct_swap hQc) hQpt X P hX hP
+      hTrep haft (Q := Q.underlying.swap) (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQc) hQpt X P hX hP
       (StacksRepresentableCFG.EquivalenceOver.refl _) eP hftX rfl ζ z hz p q
       (hq.trans hζ.symm)
       (dT : ℕ∞) (by rw [← hvald, hdT]; rfl)
@@ -166,3 +168,4 @@ theorem dimensionAtPoint_eq_dimensionSubNat_of_isFlat
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

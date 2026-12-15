@@ -56,11 +56,13 @@ the affine line and `O × O` by the affine plane.
 * [Stacks Project, Tag 07AJ](https://stacks.math.columbia.edu/tag/07AJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w v₁ v₂ u₁ u₂
 
@@ -219,17 +221,18 @@ end CategoryTheory.Presheaf
 /-! ## The structure presheaf of the big site of a scheme -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open AffineSpace CategoryTheory.Presheaf
+open _root_.AlgebraicGeometry.AffineSpace CategoryTheory.Presheaf _root_.CategoryTheory.Presheaf
 
 universe t
 
-variable (B : BigFppfSite.{t}) (X : Scheme.{t}) (hX : B.Contains X)
+variable (B : BigFppfSite.{t}) (X : AlgebraicGeometry.Scheme.{t}) (hX : B.Contains X)
 
 /-- The structure presheaf of abelian groups of the big fppf category over `X`: its sections
 over `V/X` are the global functions on `V`, with their additive group structure. -/
 noncomputable abbrev bigOverPresheafAb : (BigFppfOver B X hX)ᵒᵖ ⥤ AddCommGrpCat.{t} :=
-  (BigFppfOver.toScheme B X hX).op ⋙ Scheme.Γ ⋙
+  (BigFppfOver.toScheme B X hX).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙
     forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat
 
 /-- The structure morphism to `X` of an object of the big fppf category over `X`. -/
@@ -261,9 +264,9 @@ lemma bijective_map_coord (V : BigFppfOver B X hX) :
   refine ⟨fun f₁ f₂ hf => BigFppfOver.map_toScheme_injective B X hX ?_, fun v => ?_⟩
   · have key : (BigFppfOver.toScheme B X hX).map f₁ ≫ e.hom =
         (BigFppfOver.toScheme B X hX).map f₂ ≫ e.hom := by
-      refine AffineSpace.hom_ext ?_ fun i => ?_
+      refine hom_ext ?_ fun i => ?_
       · rw [Category.assoc, Category.assoc, he, hw f₁, hw f₂]
-      · simp only [Scheme.Hom.comp_appTop, ConcreteCategory.comp_apply]
+      · simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, ConcreteCategory.comp_apply]
         exact congrFun hf i
     simpa using congrArg (fun g => g ≫ e.inv) key
   · have w : (homOfVector (BigFppfOver.str B X hX V) v ≫ e.inv) ≫
@@ -275,7 +278,7 @@ lemma bijective_map_coord (V : BigFppfOver B X hX) :
     funext i
     change ((homOfVector (BigFppfOver.str B X hX V) v ≫ e.inv)).appTop
       (e.hom.appTop (coord X i)) = v i
-    rw [← ConcreteCategory.comp_apply, ← Scheme.Hom.comp_appTop, Category.assoc,
+    rw [← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc,
       Iso.inv_hom_id, Category.comp_id, homOfVector_appTop_coord]
 
 end Represent
@@ -400,3 +403,4 @@ end Sheaf
 end AlgebraicGeometry
 
 end
+end Stacks

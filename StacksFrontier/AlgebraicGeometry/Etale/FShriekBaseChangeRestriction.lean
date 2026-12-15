@@ -51,13 +51,15 @@ image of the open of `X'_{V'}` only up to the containment proved here, not on th
 * [Stacks Project, Tag 0F6M](https://stacks.math.columbia.edu/tag/0F6M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Square
 
@@ -162,8 +164,8 @@ public theorem fiberBaseChangeSupportOpen_restriction_subset :
       (baseChange B f' (baseChange B g V₁)) ⟶
       (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V) => k.base x)
     (fiberBaseChangeScheme_naturality B p f' f g sq i)
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at hcomp
-  simp only [Set.mem_preimage, Scheme.Hom.coe_preimage] at hsub ⊢
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at hcomp
+  simp only [Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.coe_preimage] at hsub ⊢
   rwa [← hcomp]
 
 /-- The comparison of the open of `X'_{V'₁}` carrying the base change of a section supported on
@@ -193,7 +195,7 @@ public theorem fiberBaseChangeOpenRestrictionMap_map :
   openObjectMap_map B X'.obj X'.property _ _ _ _
 
 /-- The canonical open of a locally closed subset depends only on the subset. -/
-private theorem supportOpen_congr (S : Scheme.{u}) (hS : B.Contains S) (W : SmallEtale B S hS)
+private theorem supportOpen_congr (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : SmallEtale B S hS)
     {Z Z' : Set ((SmallEtale.toScheme B S hS).obj W)} (hZ : IsLocallyClosed Z)
     (hZ' : IsLocallyClosed Z') (h : Z = Z') :
     supportOpen B S hS W Z hZ = supportOpen B S hS W Z' hZ' := by
@@ -239,12 +241,12 @@ private theorem fiberBaseChangeOpenRestrictionMap_comp :
     (fiberBaseChangeSupport B p f' f g sq V E).val
     (finiteSupport_isLocallyClosed B f' (baseChange B g V)
       (fiberBaseChangeSupport B p f' f g sq V E))).ι).1
-  rw [Category.assoc, Category.assoc, openObjectHomOfLE_map, Scheme.homOfLE_ι,
+  rw [Category.assoc, Category.assoc, openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_ι,
     (finiteSupportBaseChange B f' ((abPullback.{u, v} B p).obj F)
       ((smallEtaleBaseChange B g).map i)
       (fiberBaseChangeSupport B p f' f g sq V E)).openMap_commutes,
     fiberBaseChangeOpenRestrictionMap_map.{u, v}, ← Category.assoc, openObjectHomOfLE_map,
-    Scheme.homOfLE_ι]
+    AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- The restrictions of the comparison of the two étale base changes to the canonical opens of
 a support and of its restriction to a smaller test object are compatible with the comparison of
@@ -267,8 +269,8 @@ private theorem fiberBaseChangeOpenMap_restriction :
     ← cancel_mono (supportOpen B X.obj X.property (baseChange B f V) E.val
       (finiteSupport_isLocallyClosed B f V E)).ι,
     Category.assoc, Category.assoc,
-    (finiteSupportBaseChange B f F i E).openMap_commutes, morphismRestrict_ι,
-    ← Category.assoc, morphismRestrict_ι, Category.assoc]
+    (finiteSupportBaseChange B f F i E).openMap_commutes, AlgebraicGeometry.morphismRestrict_ι,
+    ← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   conv_rhs => rw [← Category.assoc, fiberBaseChangeOpenRestrictionMap_map.{u, v},
     Category.assoc, ← fiberBaseChangeScheme_naturality B p f' f g sq i]
 
@@ -425,3 +427,4 @@ end Square
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

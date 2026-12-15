@@ -49,12 +49,12 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- An object of `D_QCoh(𝒪_X)` lying in `D⁻_Coh(𝒪_X)` on a Noetherian scheme is
 pseudo-coherent: this is the direction of [Stacks, Tag 08E8] that [Stacks, Tag 0GEW] uses. -/
-theorem isPseudoCoherent_of_derivedCategoryBMinus_isCoherent {X : Scheme.{u}} [IsNoetherian X]
+theorem isPseudoCoherent_of_derivedCategoryBMinus_isCoherent {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (L : quasiCoherentDerivedCategory X)
     (hL : DerivedCategoryB.derivedCategoryBMinus
-      (fun N : X.Modules => N.IsCoherent) L.obj) :
-    RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) L.obj :=
-  (isPseudoCoherent_iff_boundedAbove_coherent_homology X L).2 ⟨hL.1, hL.2⟩
+      (fun N : X.Modules => (Root.SheafOfModules.IsCoherent N)) L.obj) :
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) L.obj :=
+  (AlgebraicGeometry.isPseudoCoherent_iff_boundedAbove_coherent_homology X L).2 ⟨hL.1, hL.2⟩
 
 end Stacks.Duality
 

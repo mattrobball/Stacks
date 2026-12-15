@@ -105,24 +105,26 @@ The topology of Stacks 04XL takes no algebraicity hypothesis, so the three lemma
 * [Stacks Project, Tag 0CHY](https://stacks.math.columbia.edu/tag/0CHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The map on points of one 2-fibre product's first projection factors through another's.**
 A comparison 1-morphism `a : Q ⟶ P` between two 2-commutative squares over one cospan identifies
 `Q.fst` with `a.hom ≫ P.fst` up to a vertical 2-isomorphism, and 2-isomorphic 1-morphisms induce
 the same map on points of Stacks 04XG. -/
 theorem pointsMap_fst_comp_eq
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {P Q : Bicategory.TwoCommSq g f}
-    (a : Bicategory.TwoCommSq.PreHom Q P) :
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {P Q : CategoryTheory.Bicategory.TwoCommSq g f}
+    (a : CategoryTheory.Bicategory.TwoCommSq.PreHom Q P) :
     pointsMap B S hS Q.pt.val Q.pt.property 𝒵.property Q.fst.hom =
       (pointsMap B S hS P.pt.val P.pt.property 𝒵.property P.fst.hom) ∘
         (pointsMap B S hS Q.pt.val Q.pt.property P.pt.property a.hom.hom) := by
@@ -137,9 +139,9 @@ products of one cospan of categories fibred in groupoids over the big fppf site 
 projections which are open on points together: the comparison 1-morphism has an underlying
 equivalence of categories, so its map on points is open, and it identifies the two projections. -/
 theorem isOpenMap_pointsMap_fst_congr
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : @IsOpenMap _ _ (pointTopology B S hS P.pt) (pointTopology B S hS 𝒵)
       (pointsMap B S hS P.pt.val P.pt.property 𝒵.property P.fst.hom)) :
     @IsOpenMap _ _ (pointTopology B S hS Q.pt) (pointTopology B S hS 𝒵)
@@ -150,16 +152,16 @@ theorem isOpenMap_pointsMap_fst_congr
   let a := Quotient.out (hP.from Q)
   rw [pointsMap_fst_comp_eq B S hS a]
   exact h.comp (isOpenMap_pointsMap_of_isEquivalence B S hS Q.pt P.pt a.hom.hom
-    (Bicategory.isEquivalence_of_isTwoFibreProduct hQ hP a))
+    (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQ hP a))
 
 /-- **The quotient-map condition on points of the first projection is a property of the cospan.**
 Any two 2-fibre products of one cospan of categories fibred in groupoids over the big fppf site
 of `S` have first projections which are quotient maps on points together, i.e. submersive in the
 sense of Stacks 0406. -/
 theorem isQuotientMap_pointsMap_fst_congr
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : @Topology.IsQuotientMap _ _ (pointTopology B S hS P.pt) (pointTopology B S hS 𝒵)
       (pointsMap B S hS P.pt.val P.pt.property 𝒵.property P.fst.hom)) :
     @Topology.IsQuotientMap _ _ (pointTopology B S hS Q.pt) (pointTopology B S hS 𝒵)
@@ -170,7 +172,7 @@ theorem isQuotientMap_pointsMap_fst_congr
   let a := Quotient.out (hP.from Q)
   rw [pointsMap_fst_comp_eq B S hS a]
   exact h.comp (isQuotientMap_pointsMap_of_isEquivalence B S hS Q.pt P.pt a.hom.hom
-    (Bicategory.isEquivalence_of_isTwoFibreProduct hQ hP a))
+    (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQ hP a))
 
 namespace AlgebraicStacks
 
@@ -180,12 +182,12 @@ universe w
 product. -/
 private noncomputable def isTwoFibreProduct_underlying_pasteFst
     {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (𝒵 : Stack.AlgebraicStacks.{u, w} B S hS) (h : 𝒵 ⟶ 𝒴') :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (R.pasteFst (twoFibreProductSquareAlgebraicStacks B S hS h R.fst)).underlying :=
   Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
-    (Bicategory.isTwoFibreProduct_pasteFst R hR
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst R hR
       (twoFibreProductSquareAlgebraicStacks B S hS h R.fst)
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h R.fst))
 
@@ -199,7 +201,7 @@ The square is arbitrary, so this applies to any square a consumer has already ex
 @[stacks 06U3]
 theorem universallyOpen_baseChange_of_isTwoFibreProduct
     {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : UniversallyOpen B S hS f) :
     UniversallyOpen B S hS R.fst := fun 𝒵 h =>
   Stack.isOpenMap_pointsMap_fst_congr B S hS
@@ -220,7 +222,7 @@ The square is arbitrary, so this applies to any square a consumer has already ex
 @[stacks 0CHY]
 theorem isUniversallySubmersive_baseChange_of_isTwoFibreProduct
     {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsUniversallySubmersive B S hS f) :
     IsUniversallySubmersive B S hS R.fst := fun 𝒵 h =>
   Stack.isQuotientMap_pointsMap_fst_congr B S hS
@@ -236,3 +238,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

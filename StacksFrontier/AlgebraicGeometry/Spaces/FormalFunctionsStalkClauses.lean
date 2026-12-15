@@ -68,12 +68,13 @@ parameters inferred: the lemma reads the algebra structure of `A[t]` off the typ
 compares the two as arguments instead of unfolding the base changes they enter.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Polynomial
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -210,7 +211,7 @@ theorem epi_map_g_zero_of_range_le (H : ℕ → 𝒜 ⥤ ModuleCat.{v} Γ) (hD :
     (hc : ∀ m, c ≤ m → LinearMap.range ((ModuleCat.restrictScalars g).map
       ((H 1).map (incl m))).hom ≤ J ^ (m - c) • ⊤) :
     Epi ((H 0).map E.g) := by
-  obtain rfl : D.functor = H := funext hD
+  obtain rfl : D.functor = H := _root_.funext hD
   rw [ModuleCat.epi_iff_surjective]
   intro x
   have hmem : ∀ k, (show (ModuleCat.restrictScalars g).obj ((D.functor 1).obj E.X₁) from
@@ -244,8 +245,9 @@ end CategoryTheory.DeltaFunctor
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `ψ♯ sᵢ = ψ♯ π♯ aᵢ · t` for all `i`, where `ψ : X_{R'} ⟶ X_R` is induced by `φ : R →ₐ R'` and
 `π : X_R ⟶ X` is the projection.
@@ -253,7 +255,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 It is a structure over the data, so that two spellings of the algebra structure of `R'` are
 compared argument by argument. -/
 structure AlgebraBaseChangeGeneratorRelation (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {X : AlgebraicSpaces B S hS}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] {X : AlgebraicSpaces B S hS}
     (f : X ⟶ schemeSpace T) (R : Type u) [CommRing R]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
     [Algebra.FiniteType Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
@@ -274,7 +276,7 @@ structure AlgebraBaseChangeGeneratorRelation (T : BigFppfOver B S hS)
 
 section Degree
 
-variable (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
   (R : Type u) [CommRing R] [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
   [Algebra.FiniteType Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
@@ -287,7 +289,7 @@ variable (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T
       RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj)
   (ha : ∀ i (W : SmallEtale B S hS X.obj), (a i).val (op W) ∈ I.obj (op W))
   (hgen : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       ∀ b ∈ I.obj (op A),
           ∃ c : Fin r → (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
         (op A), b = ∑ i, c i * (a i).val (op A))
@@ -302,7 +304,7 @@ include ha hgen hs in
 /-- **The degree-`m` map `IᵐN₀ ⟶ π_*G`** (`AlgebraicGeometry.Space.exists_algebraImageDegreeMap`
 with the composite written out): `IᵐN₀ ⟶ N₀ ⟶ V` followed by `ρ(tᵐ)` factors through
 `π_*G ⊆ V`. -/
-theorem exists_comp_algebraImageModuleι_eq_degree (hN : N₀.toSheafOfModules.IsQuasicoherentOnSite)
+theorem exists_comp_algebraImageModuleι_eq_degree (hN : (SheafOfModules.IsQuasicoherentOnSite N₀.toSheafOfModules))
     (m : ℕ) :
     ∃ w, w ≫ algebraImageModuleι B S hS T f R R' φ N₀.toSheafOfModules =
       idealPowSmulIncl B S hS F N₀ I m ≫
@@ -337,8 +339,8 @@ theorem exists_comp_algebraImageModuleι_eq_degree (hN : N₀.toSheafOfModules.I
 include ha hgen hs in
 /-- **The degree-`m` classes lie in the image of `H^p(X_R, G)`**: `tᵐ · u(z)` for
 `z ∈ H^p(X, IᵐN₀)` is the image of a class of `H^p(X_R, G)`. -/
-theorem exists_reesImageCohomology_eq_degree (hN : N₀.toSheafOfModules.IsQuasicoherentOnSite)
-    (hG : (algebraImageModule B S hS T f R R' φ N₀.toSheafOfModules).IsQuasicoherentOnSite)
+theorem exists_reesImageCohomology_eq_degree (hN : (SheafOfModules.IsQuasicoherentOnSite N₀.toSheafOfModules))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite (algebraImageModule B S hS T f R R' φ N₀.toSheafOfModules)))
     (p m : ℕ) (tk : RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS
       (algebraBaseChange B S hS T f R').obj (algebraBaseChange B S hS T f R').property).O).obj)
     (htk : tk = t ^ m)
@@ -377,12 +379,12 @@ end Degree
 
 section Stable
 
-variable (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)] in
 /-- The `k`-th step of `cohomologyIdealPowFiltration` is the image of `H^p(X, IᵏN₀) → H^p(X, N₀)`,
 viewed as an `A`-submodule. -/
@@ -400,8 +402,8 @@ theorem cohomologyIdealPowFiltration_N (F : Modules.{u, u} B S hS X.obj
 omit [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)] in
 /-- For `f : X → Spec A` proper with `Spec A` locally Noetherian and `N` coherent, `H^p(X, N)` is a
 finite `A`-module. -/
-theorem finite_baseScalar_cohomology [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hf : IsProper B S hS f.hom)
+theorem finite_baseScalar_cohomology [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hf : IsProper B S hS f.hom)
     (N : Modules.{u, u} B S hS X.obj X.property) (hN : IsCoherent B S hS X.obj X.property
         N) (p : ℕ) :
     Module.Finite Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
@@ -415,7 +417,7 @@ theorem finite_baseScalar_cohomology [IsLocallyNoetherian ((BigFppfOver.toScheme
 /-- For `f : X → Spec A` proper and `N` coherent, with `A` Noetherian, the cohomology
 `H^p(X_R, im(π^*N → ψ_*ψ^*π^*N))` on the base change `X_R` to the Rees algebra `R = A[Jt]` is a
 finite `R`-module. -/
-theorem finite_reesImage_cohomology (hZ : B.Contains (⊤_ Scheme.{u})) (hf : IsProper B S hS f.hom)
+theorem finite_reesImage_cohomology (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hf : IsProper B S hS f.hom)
     (N : Modules.{u, u} B S hS X.obj X.property) (hN : IsCoherent B S hS X.obj X.property
         N) (p : ℕ) :
     Module.Finite (reesAlgebra J)
@@ -456,14 +458,14 @@ theorem reesTotalCohomologyAction_unit_smul (N : Modules.{u, u} B S hS X.obj X.p
 Stacks 08AW, 08AX used by Stacks 08AY), for `I` generated on affine charts by the images of
 `x₁, …, x_r ∈ J`. -/
 theorem cohomologyIdealPowFiltration_stable
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)] (hf : IsProper B S hS f.hom)
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)] (hf : IsProper B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (N₀ : F.Submodule)
     (hN₀ : IsCoherent B S hS X.obj X.property N₀.toSheafOfModules) (I : IdealSheaves B S hS X.obj
         X.property)
     (hJ : ∀ a ∈ J, ∀ W : SmallEtale B S hS X.obj, (baseScalar f a).val (op W) ∈ I.obj (op W))
     {r : ℕ} (x : Fin r → Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) (hxJ : ∀ i, x i ∈ J)
     (hgen : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
       ∀ b ∈ I.obj (op A),
           ∃ c : Fin r → (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
         (op A), b = ∑ i, c i * (baseScalar f (x i)).val (op A))
@@ -534,13 +536,14 @@ end Stable
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 
 
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 
 /-! ### The short exact sequences `0 → IⁿM → M → M/IⁿM → 0` -/
@@ -596,7 +599,7 @@ private theorem fact_hasEtaleLocalProperty_of_isProper_stalkPoint (Y : BigFppfOv
     (y : (BigFppfOver.toScheme B S hS).obj Y) {X' : AlgebraicSpaces B S hS}
     {f' : X' ⟶ representedAlgebraicSpace B S hS (stalkPointObject Y y)}
     (hf' : IsProper B S hS f'.hom) :
-    Fact (HasEtaleLocalProperty B S hS X'.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+    Fact (HasEtaleLocalProperty B S hS X'.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
   ⟨(isNoetherian_of_isProper_schemeSpace B S hS B.contains_terminal inferInstance inferInstance
     f' hf').2.2⟩
 
@@ -605,7 +608,7 @@ private theorem isCoherent_idealPowSubmodule_fibreIdeal {X : AlgebraicSpaces B S
     {P T : BigFppfOver B S hS} (ι : P ⟶ T)
     (hι : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ι))
     (f : X ⟶ representedAlgebraicSpace B S hS T)
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (n : ℕ) (G : Modules.{u, u} B S hS X.obj X.property) (hG : IsCoherent B S hS X.obj
         X.property G) :
     IsCoherent B S hS X.obj X.property (idealPowSubmodule (fibreIdeal ι hι f) n
@@ -643,8 +646,8 @@ theorem ker_rightDerived_idealPowTowerπ_le_of_range_le (G : Modules.{u, u} B S 
     (idealPowSmulIncl B S hS G ⊤ (fibreIdeal ι hι f) n) (⊤ : G.Submodule).ι
     ((Category.id_comp _).trans (Stacks.SheafOfModules.Submodule.homOfLE_comp_ι _)) h
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
   [IsNoetherianRing (RingCat.sectionsSubring
     (ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj T)
       (isAlgebraicSpace_yoneda B S hS T)).O).obj)]
@@ -653,7 +656,7 @@ variable [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
 `H¹(X, Iᵐ(IG)) ⟶ H¹(X, IG)` lie in `J^{m-c} H¹(X, IG)` and the transitions
 `H⁰(X, G/Iᵐ⁺¹G) ⟶ H⁰(X, G/IG)` are surjective, so is `H⁰(X, G) ⟶ H⁰(X, G/IG)`. -/
 theorem epi_rightDerived_zero_idealPowTowerπ_one_of_range_le
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hf : IsProper B S hS f.hom) (hJ : J ≤ Ideal.jacobson ⊥)
     (G : Modules.{u, u} B S hS X.obj X.property) (hG : IsCoherent B S hS X.obj X.property G) (c : ℕ)
     (hc : ∀ m, c ≤ m → LinearMap.range ((globalSectionsRestrictScalars B S hS f).map
@@ -712,12 +715,12 @@ section FibreBound
 
 variable {X : AlgebraicSpaces B S hS} {P T : BigFppfOver B S hS} (ι : P ⟶ T)
   (hι : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ι))
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
   (f : X ⟶ representedAlgebraicSpace B S hS T)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- A function of `Γ(h_T)` whose value at the identity chart lies in `J = ker Γ(ι)` lies in
 `J' = ker(Γ(h_T) ⟶ Γ(h_P))`. -/
 theorem mem_ker_globalSectionsRingHomSite_representedSpaceMap_of_chartEval
@@ -734,8 +737,8 @@ theorem mem_ker_globalSectionsRingHomSite_representedSpaceMap_of_chartEval
           (Category.id_comp _).trans (Category.comp_id _).symm⟩ a).trans
             (RingHom.mem_ker.1 ha)).trans (map_zero _).symm))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The functions of `Γ(h_T)` on `X` are the functions of the base read through the identity
 chart of `T`. -/
 theorem globalSectionsRingHomSite_eq_baseScalarRingHom_chartEval
@@ -759,7 +762,7 @@ theorem exists_range_idealPowSmulIncl_le_fibreIdeal (hf : IsProper B S hS f.hom)
       RingHom.ker (globalSectionsRingHomSite B S hS (representedSpaceMap B S hS ι)) ^ (m - c) •
         ⊤ := by
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   refine Exists.elim (exists_fin_span_eq_ker ι) fun r hr => Exists.elim hr fun x hx => ?_
   have hJ : ∀ a ∈ RingHom.ker ((BigFppfOver.toScheme B S hS).map ι).appTop.hom,
       ∀ W : SmallEtale B S hS X.obj, (baseScalar f a).val (op W) ∈ (fibreIdeal ι hι f).obj (op W) :=
@@ -834,3 +837,4 @@ theorem formalFunctionsImageClause : FormalFunctionsImageClause B S hS := by
 end AlgebraicGeometry.Space
 
 end
+end Stacks

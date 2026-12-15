@@ -74,13 +74,15 @@ which `fU` is an isomorphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison `i_* ⋙ f_* ≅ f'_* ⋙ g_*` of the composite spaces-étale direct images of a
 commutative square, as an isomorphism; its underlying morphism is
@@ -204,14 +206,14 @@ theorem isIso_spacesInverseImage_map_counit_of_isPullback {X Y U V : AlgebraicSp
     IsIso (((spacesBaseChange_isMorphismOfSites B S hS w).morphismOfTopoi).inverseImage.map
       ((spacesToposAdjunction B S hS f).counit.app G)) := by
   have := isIso_spacesToposAdjunction_counit_of_isIso B S hS fU
-  exact Adjunction.ModificationGlueing.isIso_map_counit_of_isIso_baseChange
+  exact CategoryTheory.Adjunction.ModificationGlueing.isIso_map_counit_of_isIso_baseChange
     (spacesToposAdjunction B S hS f) (spacesToposAdjunction B S hS u)
     (spacesToposAdjunction B S hS w) (spacesToposAdjunction B S hS fU)
     (spacesPushforwardCompSquareIso B S hS w fU f u sq.w)
     (isIso_spacesToposBaseChangeSquare B S hS w fU f u sq hu) G
 
 /-- A sheaf of sets all of whose values are terminal is terminal. -/
-def _root_.CategoryTheory.Sheaf.isTerminalOfIsTerminalVal {C : Type*} [Category C]
+def _root_.Stacks.CategoryTheory.Sheaf.isTerminalOfIsTerminalVal {C : Type*} [Category C]
     {J : GrothendieckTopology C} {A : Type*} [Category A] (F : Sheaf J A)
     (h : ∀ W, IsTerminal (F.obj.obj W)) : IsTerminal F :=
   IsTerminal.ofUniqueHom
@@ -264,7 +266,7 @@ def isTerminal_spacesInverseImage_closedImmersionComplement
         (((spacesBaseChange B S hS i).functor.sheafPushforwardContinuous (Type (u + 1))
           (SpacesEtale.topology B S hS X) (SpacesEtale.topology B S hS Z)).obj M)) :=
   IsTerminal.ofIso
-    (Sheaf.isTerminalOfIsTerminalVal _ fun W =>
+    (CategoryTheory.Sheaf.isTerminalOfIsTerminalVal _ fun W =>
       M.isTerminalOfBotCover _ (SpacesEtale.bot_mem_topology B S hS Z _
         (isEmpty_points_spacesBaseChange_spacesEtalePostcomp B S hS i hi W.unop)))
     ((spacesToposMorphism_inverseImageIso B S hS (closedImmersionComplementHom B S hS i hi)
@@ -339,7 +341,7 @@ def spacesModificationRestriction :
       CategoricalPullback
         ((spacesBaseChange_isMorphismOfSites B S hS j).morphismOfTopoi).inverseImage
         ((spacesBaseChange_isMorphismOfSites B S hS g).morphismOfTopoi).inverseImage :=
-  Adjunction.ModificationGlueing.restriction (spacesToposAdjunction B S hS f)
+  CategoryTheory.Adjunction.ModificationGlueing.restriction (spacesToposAdjunction B S hS f)
     (spacesToposAdjunction B S hS i) (spacesToposAdjunction B S hS j)
     (spacesToposAdjunction B S hS g) (spacesPushforwardCompSquareIso B S hS j g f i w)
 
@@ -349,13 +351,13 @@ def spacesModificationGlue :
         ((spacesBaseChange_isMorphismOfSites B S hS j).morphismOfTopoi).inverseImage
         ((spacesBaseChange_isMorphismOfSites B S hS g).morphismOfTopoi).inverseImage ⥤
       Sheaf (SpacesEtale.topology B S hS X) (Type (u + 1)) :=
-  Adjunction.ModificationGlueing.glue (spacesToposAdjunction B S hS j)
+  CategoryTheory.Adjunction.ModificationGlueing.glue (spacesToposAdjunction B S hS j)
     (spacesToposAdjunction B S hS g) (spacesPushforwardCompSquareIso B S hS j g f i w)
 
 /-- Restriction is left adjoint to glueing. -/
 def spacesModificationAdjunction :
     spacesModificationRestriction B S hS f i j g w ⊣ spacesModificationGlue B S hS f i j g w :=
-  Adjunction.ModificationGlueing.adjunction _ _ _ _ _
+  CategoryTheory.Adjunction.ModificationGlueing.adjunction _ _ _ _ _
 
 /-- **Glueing spaces-étale sheaves along a modification, granted Stacks 0DG0.** Let
 `j ≫ f = g ≫ i` be a cartesian square of algebraic spaces with `i : Z ⟶ X` a closed immersion,
@@ -390,9 +392,9 @@ theorem isEquivalence_spacesModificationRestriction (sq : IsPullback j g f i)
     (closedImmersionComplementHom B S hS i hi)).morphismOfTopoi).preservesFiniteLimits
   have := reflectsIsomorphisms_spacesEtaleInverseImage_of_isIso B S hS fU
   have := isIso_spacesToposAdjunction_counit_of_isClosedImmersion B S hS i hi
-  exact Adjunction.ModificationGlueing.isEquivalence_restriction _ _ _ _ _ h0DG0 _
+  exact CategoryTheory.Adjunction.ModificationGlueing.isEquivalence_restriction _ _ _ _ _ h0DG0 _
     (isTerminal_spacesInverseImage_closedImmersionComplement B S hS i hi) _ _
-    (Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
+    (CategoryTheory.Adjunction.ModificationGlueing.inverseImageIso (spacesToposAdjunction B S hS f)
       (spacesToposAdjunction B S hS (closedImmersionComplementHom B S hS i hi))
       (spacesToposAdjunction B S hS w') (spacesToposAdjunction B S hS fU)
       (spacesPushforwardCompSquareIso B S hS w' fU f _ sqU.w))
@@ -404,3 +406,4 @@ theorem isEquivalence_spacesModificationRestriction (sq : IsPullback j g f i)
       (isClosedImmersion_of_isPullback B S hS sq.flip hi) hcoverY ψ h₁ h₂)
 
 end AlgebraicGeometry.Space
+end Stacks

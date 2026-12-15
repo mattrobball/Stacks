@@ -56,13 +56,15 @@ definitional, so the hypotheses transfer by `exact`.
 * [Stacks Project, Tag 059F](https://stacks.math.columbia.edu/tag/059F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe uP uQ uN uM u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- **The second half of the proof of Stacks 05U7, for a filtered index category.** Let
 `(A, 𝔪)` be a local ring and let `(F i, u_{i i'})` be a system of free `A`-modules indexed by a
@@ -123,3 +125,4 @@ theorem isMittagLeffler_of_isFilteredColimit_free_of_injective_mapQ_maximalIdeal
 end Module
 
 end
+end Stacks

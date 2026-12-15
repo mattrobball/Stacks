@@ -66,15 +66,17 @@ Neither is a clause of the tag, so neither carries a `@[stacks]` attribute.
 * [Stacks Project, Tag 01CS](https://stacks.math.columbia.edu/tag/01CS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.InvertibleDerived (oneFactorFamily oneFactorFamily_zero oneFactorProj
   isLimitOneFactorFan subsingleton_oneFactorFamily_of_ne)
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite.InvertibleDerived
+open scoped _root_.AlgebraicGeometry
 
 section Decomposition
 
@@ -170,3 +172,4 @@ end Clause
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

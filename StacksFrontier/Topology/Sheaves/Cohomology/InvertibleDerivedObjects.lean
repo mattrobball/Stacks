@@ -85,8 +85,8 @@ The hypothesis of the perfectness assertion is inhabited over every ringed space
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open Stacks.SheafOfModules.DerivedMonoidal StrictlyPerfect
-open AlgebraicGeometry.RingedSpace.PseudoCoherence
+open Stacks.SheafOfModules.DerivedMonoidal _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 universe u d
 
@@ -121,7 +121,7 @@ public def proj (D : ProductDecomposition X) (n : ℤ) :
 /-- An `𝒪_n`-module viewed as an `𝒪_X`-module, by restriction of scalars along the projection
 onto the `n`-th factor. -/
 public abbrev toOXMod (D : ProductDecomposition X) (n : ℤ) :
-    SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)) ⥤ Mod X.sheaf :=
+    SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)) ⥤ SheafOfModules.DerivedMonoidal.Mod X.sheaf :=
   SheafOfModules.restrictScalars (D.proj n)
 
 /-- The projection `𝒪_X ⟶ 𝒪_n` of the sheaves of rings of the slice sites over an open set
@@ -232,7 +232,7 @@ public theorem isDirectSummandOfFiniteFree_restrictModules_toOXMod
     (s : L.over W ⟶ ∏ᶜ fun _ : Fin k => SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)).over W))
     (hs : IsSplitMono s) :
-    IsDirectSummandOfFiniteFree ((restrictModules X W).obj ((D.toOXMod n).obj L)) := by
+    IsDirectSummandOfFiniteFree ((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules X W).obj ((D.toOXMod n).obj L)) := by
   have := hs
   have ρ₀ : Retract (L.over W) (⨁ fun _ : Fin k => SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)).over W)) :=
@@ -261,7 +261,7 @@ public theorem exists_isDirectSummandOfFiniteFree_toOXMod
     (hL : Stacks.SheafOfModules.Tensor.IsInvertibleModule (D.factor n) L)
     (x : X.carrier) (U : Opens X.carrier) (hxU : x ∈ U) :
     ∃ W : Opens X.carrier, x ∈ W ∧ W ≤ U ∧
-      IsDirectSummandOfFiniteFree ((restrictModules X W).obj ((D.toOXMod n).obj L)) := by
+      IsDirectSummandOfFiniteFree ((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules X W).obj ((D.toOXMod n).obj L)) := by
   obtain ⟨ret⟩ := D.nonempty_retract_toOXMod_unit n
   obtain ⟨I, V, f, hcov, hsplit⟩ :=
     @Stacks.SheafOfModules.exists_cover_isDirectSummand_finiteFree
@@ -275,7 +275,7 @@ public theorem exists_isDirectSummandOfFiniteFree_toOXMod
 
 end Summand
 
-variable [inst : HasDerivedCategory.{d} (Mod X.sheaf)]
+variable [inst : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
 
 namespace ProductDecomposition
 
@@ -295,10 +295,10 @@ public theorem isZero_derivedTensor_toOXMod_unit (D : ProductDecomposition X) {n
     (hmn : m ≠ n) :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
         ((D.toOXMod n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))))
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
         ((D.toOXMod m).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor m)))))) :=
   Stacks.Cohomology.MonoidalDerived.isZero_derivedTensor_of_isZero_tensor_of_isFlat X _ _
@@ -321,7 +321,7 @@ public def HasInvertibleModuleDecomposition (M : DerivedModules X.sheaf) : Prop 
       (H : ∀ n : ℤ, SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))),
     (∀ n : ℤ, Stacks.SheafOfModules.Tensor.IsInvertibleModule (D.factor n) (H n)) ∧
       Nonempty (M ≅ ∐ fun n : ℤ =>
-        (DerivedCategory.singleFunctor (Mod X.sheaf) n).obj ((D.toOXMod n).obj (H n)))
+        (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) n).obj ((D.toOXMod n).obj (H n)))
 
 /-! ### Perfectness from a locally finite decomposition -/
 
@@ -346,18 +346,18 @@ factors of a locally finite product decomposition which survive near a point res
 there: intersecting the finitely many neighbourhoods produces an open on which the restricted
 complex is bounded with every term a direct summand of a finite free module. -/
 public theorem isPerfectComplex_of_local_data (D : ProductDecomposition X)
-    (E : CochainComplex (Mod X.sheaf) ℤ)
+    (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)
     (hsummand : ∀ (n : ℤ) (x : X.carrier) (U : Opens X.carrier), x ∈ U →
       ∃ W : Opens X.carrier, x ∈ W ∧ W ≤ U ∧
-        IsDirectSummandOfFiniteFree ((restrictModules X W).obj (E.X n)))
+        IsDirectSummandOfFiniteFree ((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules X W).obj (E.X n)))
     (hzero : ∀ (n : ℤ) (U : Opens X.carrier),
       Subsingleton ((D.factor n).obj.obj (op U)) → ∀ W ≤ U,
-        IsZero ((restrictModules X W).obj (E.X n))) :
+        IsZero ((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules X W).obj (E.X n))) :
     Stacks.Cohomology.PerfectComplexes.IsPerfectComplex E := by
   classical
   have key : ∀ x : X.carrier, ∃ W : Opens X.carrier, x ∈ W ∧
       IsStrictlyPerfect
-        (((restrictModules X W).mapHomologicalComplex (ComplexShape.up ℤ)).obj E) := by
+        (((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules X W).mapHomologicalComplex (ComplexShape.up ℤ)).obj E) := by
     intro x
     obtain ⟨U, hxU, hfin⟩ := D.locallyFinite x
     choose Wn hxWn hWnU hWns using fun n : ℤ => hsummand n x U hxU
@@ -386,7 +386,7 @@ public theorem isZero_restrict_toOXMod (D : ProductDecomposition X) (n : ℤ)
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))
     {U : Opens X.carrier} (hU : Subsingleton ((D.factor n).obj.obj (op U)))
     {W : Opens X.carrier} (hWU : W ≤ U) :
-    IsZero ((restrictModules X W).obj ((D.toOXMod n).obj L)) := by
+    IsZero ((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules X W).obj ((D.toOXMod n).obj L)) := by
   have h1 : Subsingleton
       ((Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)).obj.obj (op U)) := hU
   exact Stacks.SheafOfModules.isZero_restrictModules_restrictScalars W (D.proj n) L
@@ -408,13 +408,13 @@ public theorem isPerfect_of_isPerfectComplex_zeroDifferential (M : DerivedModule
   let _i1 : HasCoproducts.{u} (DerivedModules X.sheaf) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
   let _i2 : PreservesColimitsOfShape (Discrete (ULift.{u} ℤ))
-      (DerivedCategory.Q (C := Mod X.sheaf)) :=
+      (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :=
     Stacks.SmallDerivedCategory.derivedCategoryQ_preservesCoproducts _ _
-  let _i3 : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := Mod X.sheaf)) :=
-    preservesColimitsOfShape_discrete_shrink.{u} _ _
+  let _i3 : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :=
+    CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
   refine ⟨CochainComplex.zeroDifferentialComplex fun n => (D.toOXMod n).obj (H n),
     hyp D H hinv, ⟨?_⟩⟩
-  change (DerivedCategory.Q (C := Mod X.sheaf)).obj
+  change (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)).obj
       (CochainComplex.zeroDifferentialComplex fun n => (D.toOXMod n).obj (H n)) ≅ M
   exact (CochainComplex.derivedCoproductIso
     (fun n : ℤ => (D.toOXMod n).obj (H n))).symm ≪≫ e.symm
@@ -453,7 +453,7 @@ Stacks 0FFN, for the derived tensor product of Stacks 0FPB. This is the clause, 
 implication between clauses"]
 public def IsInvertibleObject (M : DerivedModules X.sheaf) : Prop :=
   letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
-  MonoidalCategory.IsInvertible M
+  CategoryTheory.MonoidalCategory.IsInvertible M
 
 /-- **Clause (1) of Stacks 0FPG supplies the hypothesis of Stacks 0FPD.** An object of `D(𝒪_X)`
 which is invertible for the derived tensor product admits a left dual there, in the sense of
@@ -470,7 +470,7 @@ public theorem exists_exactPairing_of_isInvertibleObject (M : DerivedModules X.s
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
     ∃ N : DerivedModules X.sheaf, Nonempty (CategoryTheory.ExactPairing M N) :=
   let := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
-  MonoidalCategory.IsInvertible.exists_exactPairing hM
+  CategoryTheory.MonoidalCategory.IsInvertible.exists_exactPairing hM
 
 /-! ### Clause (3): one invertible module in one degree, locally
 
@@ -497,12 +497,12 @@ omit inst in
 /-- **Clause (3) of Stacks 0FPG, at the level of complexes.** There is an open covering
 `X = ⋃ U_i` and for each `i` an integer `n_i` and an invertible `𝒪_{U_i}`-module `L_i` such that
 `L_i` placed in degree `n_i` is quasi-isomorphic to the restriction of the complex to `U_i`. -/
-public def IsLocallyInvertibleModuleComplex (E : CochainComplex (Mod X.sheaf) ℤ) : Prop :=
+public def IsLocallyInvertibleModuleComplex (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ) : Prop :=
   ∃ (I : Type u) (U : I → Opens X.carrier), iSup U = ⊤ ∧
     ∀ i : I, ∃ (n : ℤ) (L : StrictlyPerfect.OXMod.{u, u} (X.restrict (U i).isOpenEmbedding)),
       IsInvertibleModule _ L ∧
       ∃ f : (CochainComplex.singleFunctor _ n).obj L ⟶
-          ((restrictModules X (U i)).mapHomologicalComplex (ComplexShape.up ℤ)).obj E,
+          ((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules X (U i)).mapHomologicalComplex (ComplexShape.up ℤ)).obj E,
         QuasiIso f
 
 /-- **Clause (3) of Stacks 0FPG.** `M` is represented by a complex which, on each member of
@@ -514,7 +514,7 @@ n_i. The source's condition that every stalk 𝒪_{X,x} is a local ring belongs 
 of (3) with the other clauses, which is \
 hasInvertibleModuleDecomposition_iff_hasLocalInvertibleDegree"]
 public def HasLocalInvertibleDegree (M : DerivedModules X.sheaf) : Prop :=
-  ∃ E : CochainComplex (Mod X.sheaf) ℤ,
+  ∃ E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ,
     IsLocallyInvertibleModuleComplex E ∧ Nonempty (DerivedCategory.Q.obj E ≅ M)
 
 /-! ### The one-factor decomposition, and the non-vacuity of clause (2)
@@ -623,7 +623,7 @@ public theorem exists_hasInvertibleModuleDecomposition :
     ∃ M : DerivedModules X.sheaf, HasInvertibleModuleDecomposition X M := by
   let : HasCoproducts.{u} (DerivedModules X.sheaf) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
-  exact ⟨∐ fun n : ℤ => (DerivedCategory.singleFunctor (Mod X.sheaf) n).obj
+  exact ⟨∐ fun n : ℤ => (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) n).obj
       (((oneFactorDecomposition X).toOXMod n).obj (SheafOfModules.unit _)),
     oneFactorDecomposition X, fun n => SheafOfModules.unit _,
     fun n => Stacks.SheafOfModules.isInvertible_unit _ _, ⟨Iso.refl _⟩⟩

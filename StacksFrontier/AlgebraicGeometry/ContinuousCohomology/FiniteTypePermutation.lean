@@ -43,7 +43,7 @@ action. The coinduced module `Coind_H N` is the permutation module `N[G/H]` of f
 
 open CategoryTheory
 
-open scoped CharacterModule.MulOppositeAction
+open scoped _root_.Stacks.CharacterModule.MulOppositeAction
 
 universe u v w
 
@@ -188,7 +188,7 @@ instance epi_finiteTypeContinuousModuleUntwistSum
     Epi (finiteTypeContinuousModuleUntwistSum R H M hH) := by
   classical
   exact (finiteTypeContinuousModuleι.{u, v, max u v} R G).epi_of_epi_map
-    ((epi_iff_surjective R _).2 fun m ↦
+    ((ContinuousCohomology.epi_iff_surjective R _).2 fun m ↦
       ⟨Pi.single ((1 : G) : G ⧸ (H : Subgroup G)) m, untwistSumLinearMap_single M hH m⟩)
 
 variable {R H} in
@@ -249,7 +249,7 @@ instance mono_finiteTypeContinuousModuleUntwistUnit
     (M : FiniteTypeContinuousModule.{u, v, max u v} R G) (hH : ∀ h ∈ H, M.obj.obj.obj.ρ h = 1) :
     Mono (finiteTypeContinuousModuleUntwistUnit R H M hH) := by
   refine (finiteTypeContinuousModuleι.{u, v, max u v} R G).mono_of_mono_map
-    ((mono_iff_injective R _).2 fun m m' e ↦ ?_)
+    ((ContinuousCohomology.mono_iff_injective R _).2 fun m m' e ↦ ?_)
   have h := congrFun e ((1 : G) : G ⧸ (H : Subgroup G))
   change untwistUnitLinearMap R H M m _ = untwistUnitLinearMap R H M m' _ at h
   rwa [untwistUnitLinearMap_apply, untwistUnitLinearMap_apply, cosetInvAction_mk M hH, inv_one,

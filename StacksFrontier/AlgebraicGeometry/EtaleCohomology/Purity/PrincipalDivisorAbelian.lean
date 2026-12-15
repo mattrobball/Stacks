@@ -88,7 +88,7 @@ theorem nsmul_id_rootsOfUnityPunctured (k : Type u) [Field k] :
 omit [IsAlgClosed k] in
 include hℓ in
 /-- The torsion hypothesis of smooth base change for `j⁻¹ μ_ℓ`. -/
-theorem torsion_rootsOfUnityPunctured (t : GeometricPoint (punctured k).toScheme)
+theorem torsion_rootsOfUnityPunctured (t : AlgebraicGeometry.GeometricPoint (punctured k).toScheme)
     (a : (smallEtaleStalkAb t.hom).obj (rootsOfUnityPunctured k (ℓ := ℓ))) :
     ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(affineLine k, ⊤)) ∧ n • a = 0 :=
   ⟨ℓ, pos_of_isUnit_natCast hℓ, by
@@ -184,7 +184,7 @@ theorem nonempty_directImage_complement_constant_iso :
 
 omit [IsAlgClosed k] [Smooth φ] in
 /-- The constant sheaf `ℤ/ℓ` is killed by `ℓ`, on every stalk. -/
-theorem nsmul_eq_zero_stalk_constant {Y : Scheme.{u}} (t : GeometricPoint Y)
+theorem nsmul_eq_zero_stalk_constant {Y : Scheme.{u}} (t : AlgebraicGeometry.GeometricPoint Y)
     (a : (smallEtaleStalkAb t.hom).obj (etaleConstantSheaf Y (ZMod ℓ))) : ℓ • a = 0 := by
   have h0 : ℓ • 𝟙 (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ))) = 0 := by
     ext x

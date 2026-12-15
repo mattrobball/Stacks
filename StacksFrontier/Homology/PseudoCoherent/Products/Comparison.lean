@@ -61,13 +61,14 @@ implications.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksDraft.PseudoCoherence
 
 /-! ### Tensoring a complex with a module -/
 
 section TensorWithComplexPort
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 universe uA
 
@@ -133,7 +134,7 @@ end TensorWithComplexPort
 
 section PiDiscretePort
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section PiPreserves
 
@@ -145,7 +146,7 @@ end PiDiscretePort
 
 /-! ### The comparison morphisms -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated MonoidalCategory
 open scoped ZeroObject
 
 -- We use the standard construction of the derived category of an abelian category, which
@@ -239,7 +240,7 @@ end Comparisons
 that vanishes above `b` is K-flat. -/
 private lemma kFlat_of_flat_of_isStrictlyLE {S : Type v} [CommRing S]
     (E : CochainComplex (ModuleCat.{v} S) ℤ) (b : ℤ) [E.IsStrictlyLE b]
-    [∀ n : ℤ, Module.Flat S (E.X n)] : E.KFlat :=
+    [∀ n : ℤ, Module.Flat S (E.X n)] : (Stacks.CochainComplex.KFlat E) :=
   CochainComplex.KFlat.kFlat_of_flat.{v, v} E b
 
 private lemma isIso_tensorPowerComparison_of_isIso_tensorProductComparison
@@ -319,14 +320,14 @@ private noncomputable def tensorCommIso
 
 private lemma kFlat_left_acyclic
     (S : Type (v)) [CommRing S]
-    (E : CochainComplex (ModuleCat.{v} S) ℤ) (hE : E.KFlat)
+    (E : CochainComplex (ModuleCat.{v} S) ℤ) (hE : (Stacks.CochainComplex.KFlat E))
     (M : CochainComplex (ModuleCat.{v} S) ℤ) (hM : M.Acyclic) :
     (E ⊗ M).Acyclic :=
   HomologicalComplex.Acyclic.of_iso (tensorCommIso S M E) (hE M hM)
 
 private lemma kFlat_tleft_preserves_quasiIso
     (S : Type (v)) [CommRing S]
-    (E : CochainComplex (ModuleCat.{v} S) ℤ) (hE : E.KFlat) :
+    (E : CochainComplex (ModuleCat.{v} S) ℤ) (hE : (Stacks.CochainComplex.KFlat E)) :
     HomotopyCategory.quasiIso (ModuleCat.{v} S) (ComplexShape.up ℤ) ≤
       (HomotopyCategory.quasiIso (ModuleCat.{v} S) (ComplexShape.up ℤ)).inverseImage
         (Tleft E) := by
@@ -352,7 +353,7 @@ private lemma kFlat_tleft_preserves_quasiIso
 
 private lemma kFlat_tensorLeft_inverts_quasiIso
     (S : Type v) [CommRing S]
-    (E : CochainComplex (ModuleCat.{v} S) ℤ) (hE : E.KFlat) :
+    (E : CochainComplex (ModuleCat.{v} S) ℤ) (hE : (Stacks.CochainComplex.KFlat E)) :
     (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)).IsInvertedBy
       (tensorLeft E ⋙ DerivedCategory.Q) := by
   intro X Y f hf
@@ -371,7 +372,7 @@ private lemma isIso_derivedTensorComparison_of_kFlat
     (R : Type u) [CommRing R] [Small.{v} R]
     (T : DerivedTensorProduct.{u, v} R)
     (E : CochainComplex (ModuleCat.{v} (SmallRing.{u, v} R)) ℤ)
-    (hE : E.KFlat) : IsIso (T.comparison E) :=
+    (hE : (Stacks.CochainComplex.KFlat E)) : IsIso (T.comparison E) :=
   isIso_derivedTensorComparison_of_invertsQuasiIso R T E
     (kFlat_tensorLeft_inverts_quasiIso _ E hE)
 
@@ -500,7 +501,7 @@ private lemma isIso_tensorProductComparison_of_isPseudoCoherent
     fun n => Module.finitePresentation_of_projective S (E.X n)
   let : ∀ n, Module.Flat S (E.X n) := fun n => inferInstance
   obtain ⟨b, hb⟩ := hE.upperBound
-  have hflat : E.KFlat := kFlat_of_flat_of_isStrictlyLE E b
+  have hflat : (Stacks.CochainComplex.KFlat E) := kFlat_of_flat_of_isStrictlyLE E b
   let := isIso_derivedTensorComparison_of_kFlat R T E hflat
   let := hasProductsOfShape R P A
   let : PreservesLimitsOfShape (Discrete A) (DerivedCategory.Q (C := C)) :=
@@ -659,7 +660,7 @@ private lemma homology_tensorProductComparison_iff_of_kFlat
     (R : Type u) [CommRing R] [Small.{v} R]
     (T : DerivedTensorProduct.{u, v} R) (P : DerivedProducts.{u, v} R)
     (E : CochainComplex (ModuleCat.{v} (SmallRing.{u, v} R)) ℤ)
-    (hE : E.KFlat) (A : Type v)
+    (hE : (Stacks.CochainComplex.KFlat E)) (A : Type v)
     (Q : A → ModuleCat.{v} (SmallRing.{u, v} R)) (i : ℤ) :
     (IsIso ((DerivedCategory.homologyFunctor _ i).map
       (tensorProductComparison T P (DerivedCategory.Q.obj E) A Q)) ↔
@@ -825,3 +826,4 @@ private theorem solution_of_core
     tfae_finish
 
 end StacksDraft.PseudoCoherence
+end Stacks

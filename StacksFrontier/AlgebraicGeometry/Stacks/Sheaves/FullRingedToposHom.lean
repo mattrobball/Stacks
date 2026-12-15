@@ -61,19 +61,21 @@ that the two ringed topoi have the same universe of sections.
 * [Stacks Project, Tag 0H0C](https://stacks.math.columbia.edu/tag/0H0C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v} [Category.{w} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- **Stacks 06TW, with the sections lifted.** Restriction along a 1-morphism `F` of the lifted
@@ -88,7 +90,7 @@ theorem sheafPushforwardContinuous_liftedStructureSheaf (hF : F ⋙ q = p)
   subst hF
   rfl
 
-variable (hF : p.IsFibredOneMorphism q F)
+variable (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
 
 include hp hq hF
 
@@ -178,3 +180,4 @@ theorem isIso_fSharpInverseImage_fullRingedToposHom :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

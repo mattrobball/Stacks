@@ -62,24 +62,24 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- The dimension of the base change of a curve along two successive field extensions is at most
 one. -/
 theorem topologicalKrullDim_pullback_pullback_le_one (K Ω : Type u) [Field K] [Field Ω]
-    [Algebra k K] [Algebra K Ω] [IsCurve k f] :
-    topologicalKrullDim ↥(pullback (spectrumMap K Ω) (pullback.fst (spectrumMap k K) f)) ≤ 1 := by
-  rw [topologicalKrullDim_baseChange K Ω _ _ _ (IsPullback.of_hasPullback _ _).flip,
-    topologicalKrullDim_baseChange k K _ _ _ (IsPullback.of_hasPullback _ _).flip]
-  exact (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+    [Algebra k K] [Algebra K Ω] [AlgebraicGeometry.IsCurve k f] :
+    topologicalKrullDim ↥(Limits.pullback (AlgebraicGeometry.spectrumMap K Ω) (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)) ≤ 1 := by
+  rw [AlgebraicGeometry.topologicalKrullDim_baseChange K Ω _ _ _ (IsPullback.of_hasPullback _ _).flip,
+    AlgebraicGeometry.topologicalKrullDim_baseChange k K _ _ _ (IsPullback.of_hasPullback _ _).flip]
+  exact (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
 
 /-- **Theorem 03SC (2) on a twice base changed affine curve.** Let `X` be an affine curve over `k`,
 let `K/k` be an extension and let `Ω/K` be an algebraically closed extension. For every torsion
 abelian sheaf `G` on `(X_K)_Ω`, `H^q((X_K)_Ω, G) = 0` for `q > 1`. -/
 theorem subsingleton_sheafH_scalarExtension_algebraicClosure (K Ω : Type u) [Field K] [Field Ω]
-    [Algebra k K] [Algebra K Ω] [IsAlgClosed Ω] [IsCurve k f] [IsAffine X]
-    (G : Sheaf (pullback (spectrumMap K Ω) (pullback.fst (spectrumMap k K) f)).smallEtaleTopology
+    [Algebra k K] [Algebra K Ω] [IsAlgClosed Ω] [AlgebraicGeometry.IsCurve k f] [IsAffine X]
+    (G : Sheaf (Limits.pullback (AlgebraicGeometry.spectrumMap K Ω) (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).smallEtaleTopology
       AddCommGrpCat.{u + 1})
     (hG : Stacks.Torsion.torsionSheafProperty _ G) {q : ℕ} (hq : 1 < q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} G q) :=
   let S : TorsionSheafSituation.{u, 0} :=
     { k := Ω
-      X := pullback (spectrumMap K Ω) (pullback.fst (spectrumMap k K) f)
+      X := Limits.pullback (AlgebraicGeometry.spectrumMap K Ω) (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)
       structureMorphism := pullback.fst _ _
       dimension_le_one := topologicalKrullDim_pullback_pullback_le_one f K Ω
       F := G
@@ -95,20 +95,20 @@ extension `K'/K`, inside a fixed algebraic closure of `K`, such that `ξ` dies i
 `H^q(X_{K'}, ...)`.
 
 Here `X_K` is written `Spec K ×_{Spec k} X` and `X_{K'}` is written `Spec K' ×_{Spec K} X_K`. -/
-theorem exists_finiteDimensional_restriction_eq_zero_of_one_lt [IsCurve k f] [IsAffine X]
+theorem exists_finiteDimensional_restriction_eq_zero_of_one_lt [AlgebraicGeometry.IsCurve k f] [IsAffine X]
     (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) {n : ℕ} (hn : 0 < n)
     (hF : n • 𝟙 F = 0) {q : ℕ} (hq : 1 < q)
     (ξ : Sheaf.H.{u + 1, u + 1}
-      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (spectrumMap k K) f)).obj F) q) :
+      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).obj F) q) :
     ∃ E : IntermediateField K (AlgebraicClosure K), FiniteDimensional K E ∧
       etaleCohomologyRestrictionMap.{u, u + 1, u + 1}
-        (pullback.snd (spectrumMap K E) (pullback.fst (spectrumMap k K) f)) _ q ξ = 0 := by
+        (pullback.snd (AlgebraicGeometry.spectrumMap K E) (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)) _ q ξ = 0 := by
   refine exists_finiteDimensional_restriction_eq_zero_of_isAlgebraic
-    (pullback.fst (spectrumMap k K) f) _ q ξ ?_
+    (pullback.fst (AlgebraicGeometry.spectrumMap k K) f) _ q ξ ?_
   have := subsingleton_sheafH_scalarExtension_algebraicClosure f K (AlgebraicClosure K)
     _ (torsionSheafProperty_of_pos_nsmul_id_eq_zero hn (nsmul_id_inverseImage_eq_zero
-      (pullback.snd (spectrumMap K (AlgebraicClosure K)) (pullback.fst (spectrumMap k K) f))
-      (nsmul_id_inverseImage_eq_zero (pullback.fst (spectrumMap k K) f) hF))) hq
+      (pullback.snd (AlgebraicGeometry.spectrumMap K (AlgebraicClosure K)) (pullback.fst (AlgebraicGeometry.spectrumMap k K) f))
+      (nsmul_id_inverseImage_eq_zero (pullback.fst (AlgebraicGeometry.spectrumMap k K) f) hF))) hq
   exact Subsingleton.elim _ _
 
 end Stacks.EtaleCohomology

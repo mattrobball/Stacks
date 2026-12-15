@@ -56,7 +56,7 @@ is a closed immersion into it, so the affine computation applies on the nose.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction Opposite
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction Opposite
 
 universe u
 
@@ -165,9 +165,9 @@ noncomputable def pushforwardConormalIsoCotangent {Z X : Scheme.{u}} (i : Z ⟶ 
       ModuleCat.of Γ(U.toScheme, V) I.Cotangent :=
   factoredPushforwardConormalIsoCotangent i U i' hfac V hV
     (isAffineOpen_preimage_of_affineModel i' V I e)
-    (by rw [← Scheme.Hom.appLE_preimage_self i' V]
+    (by rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i' V]
         exact surjective_appLE_of_affineModel i' V hV I e he) I
-    (by rw [← Scheme.Hom.appLE_preimage_self i' V]
+    (by rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i' V]
         exact ker_appLE_eq_of_affineModel i' V hV I e he)
 
 /-- **[Stacks, Tag 01R3] (1), the normalization of the affine form of `i'_* 𝒞_{Z/X} = ℐ/ℐ²`.**

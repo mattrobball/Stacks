@@ -46,15 +46,17 @@ over.
 * [Stacks Project, Tag 06PF](https://stacks.math.columbia.edu/tag/06PF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u uD vD
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A monoid object of a cartesian monoidal category acts on the terminal object in exactly one
 way, namely trivially: any two morphisms to a terminal object agree. -/
@@ -67,8 +69,9 @@ noncomputable instance modObjTensorUnit {D : Type uD} [Category.{vD} D]
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **Stacks 06PF.** Let `G` be a group algebraic space over `B` and endow `B` with the trivial
 action of `G`. The structure arrow `[B/G] ⟶ B` turns `[B/G]` into a gerbe over `B`. -/
@@ -89,3 +92,4 @@ theorem isGerbeOver_quotientStackToBase_trivialAction
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

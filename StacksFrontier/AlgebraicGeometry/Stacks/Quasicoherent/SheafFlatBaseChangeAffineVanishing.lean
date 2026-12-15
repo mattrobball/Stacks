@@ -74,16 +74,18 @@ The module-valued form follows by
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w t
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 021P in the big fppf category over `S`, keeping the standard covering.** A covering
 sieve of an object of the big fppf category over `S` lying over an affine scheme contains a
@@ -101,7 +103,7 @@ theorem BigFppfOver.exists_isStandardFppfCovering_le
       Q.presieve₀ ≤ R.arrows := by
   have hRbase : (Sieve.overEquiv U) R ∈ B.topology ((BigFppfOver.forget B S hS).obj U) := by
     rwa [GrothendieckTopology.mem_over_iff] at hR
-  have hTaff : IsAffine (B.inclusion.obj ((BigFppfOver.forget B S hS).obj U)) := hU
+  have hTaff : AlgebraicGeometry.IsAffine (B.inclusion.obj ((BigFppfOver.forget B S hS).obj U)) := hU
   obtain ⟨Q, hQcover, hQstd, hQle⟩ :=
     exists_standardFppf_refinement B (T := (BigFppfOver.forget B S hS).obj U)
       (R := Sieve.overEquiv U R) hRbase
@@ -113,7 +115,7 @@ namespace Stack
 
 section Fibred
 
-variable {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The Čech complex of a locally quasi-coherent module with the flat base change property of
 Stacks 0762, along a family of arrows lying over a standard fppf covering of an affine scheme, is
@@ -131,7 +133,7 @@ theorem isZero_cechCohomology_of_sheafFlatBaseChange
     (hlqc : IsLocallyQuasicoherent B E h S hS p hp F)
     (hbc : HasSheafFlatBaseChangeProperty B E h S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B) F)
-    {x : 𝒳} [IsAffine ((toScheme B S hS p).obj x)] (𝒰 : PreZeroHypercover.{u} x)
+    {x : 𝒳} [AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)] (𝒰 : PreZeroHypercover.{u} x)
     [∀ (n : ℕ) (i : Fin (n + 1) → 𝒰.I₀), HasProduct (fun a ↦ Over.mk (𝒰.f (i a)))]
     (hstd : IsStandardCovering .fppf (fun i ↦ (toScheme B S hS p).obj (𝒰.X i))
       (fun i ↦ (toScheme B S hS p).map (𝒰.f i)))
@@ -143,17 +145,17 @@ theorem isZero_cechCohomology_of_sheafFlatBaseChange
     liftedSectionsCocycleOfSheafified_of_factorFourSquare B E h S hS p hp
       (liftedSectionsFactorFourSquareOfSheafified_of_compat B E h S hS p hp
         (associatedModuleBaseChangeFinalSectionsCompat B E h S hS p hp))
-  have hiso : ∀ (Y : Over x), Flat ((toScheme B S hS p).map Y.hom) →
+  have hiso : ∀ (Y : Over x), AlgebraicGeometry.Flat ((toScheme B S hS p).map Y.hom) →
       IsIso (sheafifiedRestrictComparison B E h S hS p hp F Y.hom (hlqc.2 _).choose) :=
     fun Y hY ↦ (isIso_sheafifiedRestrictModulePullbackComparison_iff B E h S hS p hp
       (etaleTopology B) (etaleTopology_le_topology B) Y.hom F (hlqc.2 _).choose).2 (hbc Y.hom hY)
-  let e : ∀ Y : Over x, Flat ((toScheme B S hS p).map Y.hom) →
+  let e : ∀ Y : Over x, AlgebraicGeometry.Flat ((toScheme B S hS p).map Y.hom) →
       (F.presheaf.obj (op Y.left) ≅ (quasiCoherentPresheafFunctor (p.obj x).left.obj d.val).obj
         (op ((Over.post (toScheme B S hS p)).obj Y))) := fun Y hY ↦
     liftedSectionsIsoOfSheafified B E h S hS p hp F hlqc Y.hom d.val d.isQuasicoherent d.isSheaf
       d.iso (hiso Y hY)
-  have he : ∀ {Y Y' : Over x} (hY : Flat ((toScheme B S hS p).map Y.hom))
-      (hY' : Flat ((toScheme B S hS p).map Y'.hom)) (g : Y' ⟶ Y),
+  have he : ∀ {Y Y' : Over x} (hY : AlgebraicGeometry.Flat ((toScheme B S hS p).map Y.hom))
+      (hY' : AlgebraicGeometry.Flat ((toScheme B S hS p).map Y'.hom)) (g : Y' ⟶ Y),
       F.presheaf.map g.left.op ≫ (e Y' hY').hom =
         (e Y hY).hom ≫ (quasiCoherentPresheafFunctor (p.obj x).left.obj d.val).map
           ((Over.post (toScheme B S hS p)).map g).op := by
@@ -174,7 +176,7 @@ A standard fppf covering refining the image of the sieve downstairs
 base-level input is asked of every object: the class of families fed to it asks for a standard
 covering only over an affine target, and the tautological family of a sieve supplies it
 elsewhere. The lifted family is finite, and is reindexed by `ULift (Fin n)`. -/
-theorem exists_standardFppfFamily_le_of_mem_fppf {x : 𝒳} [IsAffine ((toScheme B S hS p).obj x)]
+theorem exists_standardFppfFamily_le_of_mem_fppf {x : 𝒳} [AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)]
     {T : Sieve x} (hT : T ∈ BigFppfOver.associatedTopology B S hS p .fppf x) :
     ∃ 𝒰 : PreZeroHypercover.{u} x,
       𝒰.sieve₀ ∈ BigFppfOver.associatedTopology B S hS p .fppf x ∧
@@ -195,7 +197,7 @@ theorem exists_standardFppfFamily_le_of_mem_fppf {x : 𝒳} [IsAffine ((toScheme
           fun h => absurd h hU, ?_⟩
         exact Presieve.ofArrows_le_iff.2 fun i => i.2.property)
     hp T hT
-  obtain ⟨hcov, hstd⟩ := hE ‹IsAffine ((toScheme B S hS p).obj x)›
+  obtain ⟨hcov, hstd⟩ := hE ‹AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)›
   have hfin : Finite E₀.I₀ := hstd.finite_index
   let e : E₀.I₀ ≃ ULift.{u} (Fin (Nat.card E₀.I₀)) :=
     (Finite.equivFin E₀.I₀).trans Equiv.ulift.symm
@@ -214,9 +216,9 @@ theorem exists_standardFppfFamily_le_of_mem_fppf {x : 𝒳} [IsAffine ((toScheme
       rw [e.symm_apply_apply]
       exact ⟨a, h⟩
   have hup : Sieve.ofArrows E₀.X E₀.f ∈ BigFppfOver.associatedTopology B S hS p .fppf x := by
-    rw [BigFppfOver.associatedTopology, Functor.inheritedTopology_eq]
+    rw [BigFppfOver.associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
-      ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian hp q, ?_⟩
+      ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian hp q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     have hBcover : Sieve.ofArrows (fun i => p.obj (E₀.X i)) (fun i => p.map (E₀.f i)) ∈
         (B.topology.over (B.obj hS)) (p.obj x) := by
@@ -260,9 +262,9 @@ theorem isZero_sheafCohomology_of_sheafFlatBaseChange
   classical
   have : HasPullbacks 𝒳 := hasPullbacks_fibred B S hS p hp
   let J := BigFppfOver.associatedTopology B S hS p .fppf
-  let Bset : Set 𝒳 := {y | IsAffine ((toScheme B S hS p).obj y)}
+  let Bset : Set 𝒳 := {y | AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj y)}
   let Cov : ∀ y : 𝒳, Set {𝒰 : PreZeroHypercover.{u} y // 𝒰.sieve₀ ∈ J y} := fun y ↦
-    {𝒰 | ∃ hy : IsAffine ((toScheme B S hS p).obj y),
+    {𝒰 | ∃ hy : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj y),
       @IsStandardCovering .fppf _ hy _ (fun i ↦ (toScheme B S hS p).obj (𝒰.val.X i))
         (fun i ↦ (toScheme B S hS p).map (𝒰.val.f i))}
   have hProd : ∀ {y : 𝒳} (𝒰 : PreZeroHypercover.{u} y) (m : ℕ) (i : Fin (m + 1) → 𝒰.I₀),
@@ -274,20 +276,20 @@ theorem isZero_sheafCohomology_of_sheafFlatBaseChange
     have hy := h𝒰.1
     have hstd := h𝒰.2
     refine ⟨hy, fun i ↦ hstd.affine_source i, fun m i ↦ ?_⟩
-    have : MorphismProperty.IsStableUnderComposition @IsAffineHom :=
+    have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsAffineHom :=
       ⟨fun _ _ hf hg ↦ by have := hf; have := hg; infer_instance⟩
-    have : MorphismProperty.RespectsIso @IsAffineHom :=
+    have : MorphismProperty.RespectsIso @AlgebraicGeometry.IsAffineHom :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have haff := prop_toScheme_map_cechProduct_hom B S hS p hp @IsAffineHom 𝒰.val
+    have haff := prop_toScheme_map_cechProduct_hom B S hS p hp @AlgebraicGeometry.IsAffineHom 𝒰.val
       (fun j ↦ by have := hstd.affine_source j; infer_instance) m i
-    exact isAffine_of_isAffineHom
+    exact AlgebraicGeometry.isAffine_of_isAffineHom
       ((toScheme B S hS p).map (∏ᶜ (fun a ↦ Over.mk (𝒰.val.f (i a)))).hom)
   · intro y hy R hR
-    have : IsAffine ((toScheme B S hS p).obj y) := hy
+    have : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj y) := hy
     obtain ⟨𝒰, h𝒰J, hstd, hle⟩ := exists_standardFppfFamily_le_of_mem_fppf B S hS p hp hR
     exact ⟨⟨𝒰, h𝒰J⟩, ⟨hy, hstd⟩, hle⟩
   · intro y 𝒰 h𝒰 m hm
-    have : IsAffine ((toScheme B S hS p).obj y) := h𝒰.1
+    have : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj y) := h𝒰.1
     exact isZero_cechCohomology_of_sheafFlatBaseChange B E h S hS p hp F.val hF.1 hF.2 𝒰.val
       h𝒰.2 m hm
 
@@ -310,7 +312,7 @@ theorem isZero_rightDerived_evaluation_of_sheafFlatBaseChange
     (F : fppfSiteModules B S hS p hp)
     (hF : locallyQuasicoherentSheafFlatBaseChangeFppfSiteModules B E h S hS p hp F)
     (x : 𝒳) (hx : IsAffineOver B S hS (p.obj x)) (n : ℕ) (hn : 0 < n) :
-    IsZero (((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived
+    IsZero (((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived
       n).obj F) := by
   obtain ⟨j, rfl⟩ : ∃ j : ℕ, n = j + 1 := ⟨n - 1, (Nat.succ_pred_eq_of_pos hn).symm⟩
   exact Stacks.Cohomology.ModuleDirectImageOnACover.isZero_rightDerived_evaluation_of_isZero_H'
@@ -341,7 +343,7 @@ theorem isZero_rightDerived_evaluation_of_sheafFlatBaseChange_algebraicStack
     (F : fppfModules B S hS 𝒳)
     (hF : lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳 F)
     (x : 𝒳.val.val.obj) (hx : IsAffineOver B S hS (𝒳.val.val.p.obj x)) (n : ℕ) (hn : 0 < n) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       (fppfSiteRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids) (op x)).rightDerived
         n).obj F) :=
   have := enoughInjectives_fppfSiteSheaf_of_essentiallySmall B S hS 𝒳.val.val.p
@@ -358,3 +360,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

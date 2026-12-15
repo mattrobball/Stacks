@@ -81,13 +81,15 @@ first cycle of its key formula.  At that rule the equality itself is the theorem
 * [Stacks Project, Tag 0EPZ](https://stacks.math.columbia.edu/tag/0EPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -126,7 +128,7 @@ theorem chowClass_firstChernCapCycleMap_sub
       if divisorCoefficients.{u, u} D.site D.base D.base_mem hX.1 hdec N t ratioN W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (dim : DimensionFunction (points D.site D.base D.base_mem X))
+    (dim : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, dim x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hk : k + 1 = n - 1)
@@ -198,7 +200,7 @@ theorem firstChernClassCap_comm_iff_isRationallyEquivalentToZero
       if divisorCoefficients.{u, u} D.site D.base D.base_mem hX.1 hdec N t ratioN W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (dim : DimensionFunction (points D.site D.base D.base_mem X))
+    (dim : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, dim x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hk : k + 1 = n - 1)
@@ -232,3 +234,4 @@ end Commutativity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

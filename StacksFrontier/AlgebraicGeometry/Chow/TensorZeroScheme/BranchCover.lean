@@ -68,13 +68,13 @@ section of the tensor product of the restricted modules. The restriction of `s` 
 [Stacks, Tag 01CD] which rewrites it as a section of `L₁|_W ⊗ L₂|_W` is additive. -/
 theorem pullbackTensorSection_subschemeι_eq_zero_of_le (hW : zeroIdeal Y L₁ L₂ s ≤ W) :
     pullbackTensorSection W.subschemeι L₁ L₂ s = 0 := by
-  have h0 : pullbackGlobalSections W.subschemeι (Stacks.Divisors.tensorModules L₁ L₂) s = 0 :=
+  have h0 : AlgebraicGeometry.pullbackGlobalSections W.subschemeι (Stacks.Divisors.tensorModules L₁ L₂) s = 0 :=
     Stacks.Divisors.pullbackGlobalSections_subschemeι_eq_zero_of_le
       (Stacks.Divisors.tensorModules L₁ L₂) s W hW
   have hrfl : pullbackTensorSection W.subschemeι L₁ L₂ s =
       Scheme.Modules.Hom.app
         (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso W.subschemeι L₁ L₂).hom ⊤
-        (pullbackGlobalSections W.subschemeι (Stacks.Divisors.tensorModules L₁ L₂) s) := rfl
+        (AlgebraicGeometry.pullbackGlobalSections W.subschemeι (Stacks.Divisors.tensorModules L₁ L₂) s) := rfl
   rw [hrfl, h0, map_zero]
 
 include h₁ h₂ in

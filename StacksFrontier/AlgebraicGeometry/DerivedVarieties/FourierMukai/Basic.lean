@@ -86,9 +86,10 @@ for an arbitrary preserved pair; what is *not* here is the geometry, namely the 
   sheaves*][Mukai1981]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
@@ -96,6 +97,7 @@ open Stacks.DerivedTensor.RingedSite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -103,7 +105,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Factors
 
-variable {X' Y' : RingedSpace.{u, u}} (h : X' ⟶ Y')
+variable {X' Y' : AlgebraicGeometry.RingedSpace.{u, u}} (h : X' ⟶ Y')
 
 /-- The derived direct image along a morphism of ringed spaces commutes with the shift: it is a
 right derived functor along the quasi-isomorphisms, and those are stable under the shift. -/
@@ -119,7 +121,7 @@ local instance isTriangulated_derivedPushforward : (derivedPushforward h).IsTria
   exact Stacks.Injectives.rightDerivedFunctor_isTriangulated (modulePushforward h)
     (derivedPushforward h) (derivedPushforwardUnit h)
 
-variable (Z : RingedSpace.{u, u}) (K : DerivedModules Z.sheaf)
+variable (Z : AlgebraicGeometry.RingedSpace.{u, u}) (K : DerivedModules Z.sheaf)
 
 /-- Tensoring with a fixed complex `K` commutes with the shift; this is the commutation the
 derived tensor product of Stacks 06YU carries in its first variable. -/
@@ -137,7 +139,7 @@ end Factors
 
 /-! ### The Fourier-Mukai functor -/
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- `L pr_1^* : D(𝒪_X) ⟶ D(𝒪_{X ×_S Y})`, the derived pullback along the first projection. -/
 abbrev fourierMukaiPullback :
@@ -330,3 +332,4 @@ theorem IsFourierMukaiFunctor.of_iso
 end AlgebraicGeometry
 
 end
+end Stacks

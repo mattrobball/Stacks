@@ -76,15 +76,17 @@ one half.
 * [Stacks Project, Tag 040R](https://stacks.math.columbia.edu/tag/040R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The action of a topological group on the underlying set of a continuous `G`-set. -/
 def continuousGSetSmul {G : Type u} [Group G] [TopologicalSpace G]
@@ -194,17 +196,17 @@ end Equivariant
 
 section Galois
 
-variable (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
   (ρ : GeometricPoint.absoluteGaloisGroup sbar →
-    ∀ ⦃U : SmallEtale B (Spec (.of K)) hK⦄,
-      (geometricPointFiber B (Spec (.of K)) hK sbar).obj U →
-        (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+    ∀ ⦃U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK⦄,
+      (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U →
+        (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
   (hρ : ∀ (σ : GeometricPoint.absoluteGaloisGroup sbar)
-    ⦃U V : SmallEtale B (Spec (.of K)) hK⦄ (f : U ⟶ V)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U),
-    (geometricPointFiber B (Spec (.of K)) hK sbar).map f (ρ σ p) =
-      ρ σ ((geometricPointFiber B (Spec (.of K)) hK sbar).map f p))
+    ⦃U V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK⦄ (f : U ⟶ V)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U),
+    (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f (ρ σ p) =
+      ρ σ ((geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f p))
   (M : ContinuousGSet.{u, max u v} (GeometricPoint.absoluteGaloisGroup sbar))
 
 /-- **The sheaf condition for the inverse of the stalk functor of Stacks 03QT.**  Let `K` be a
@@ -213,18 +215,18 @@ continuous `G`-set `M`, the presheaf on the small étale site of `Spec K` whose 
 `U` are the `G`-equivariant maps from the lifts of `sbar` to `U` into `M` is a sheaf.  The
 `G`-action on the lifts is supplied as the argument `ρ`, together with its naturality `hρ`. -/
 theorem isSheaf_galoisEquivariantGeometricPointFiberHomPresheaf :
-    Presieve.IsSheaf (SmallEtale.topology B (Spec (.of K)) hK)
-      (equivariantGeometricPointFiberHomPresheaf.{u, v} B (Spec (.of K)) hK sbar ρ hρ
+    Presieve.IsSheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK)
+      (equivariantGeometricPointFiberHomPresheaf.{u, v} B (AlgebraicGeometry.Spec (.of K)) hK sbar ρ hρ
         (continuousGSetSmul M)) :=
-  isSheaf_equivariantGeometricPointFiberHomPresheaf.{u, v} B (Spec (.of K)) hK sbar ρ hρ _
+  isSheaf_equivariantGeometricPointFiberHomPresheaf.{u, v} B (AlgebraicGeometry.Spec (.of K)) hK sbar ρ hρ _
 
 /-- The sheaf on the small étale site of `Spec K` attached to a continuous set over the
 absolute Galois group of a geometric point: its sections over `U` are the equivariant maps
 from the lifts of the geometric point to `U`.  This is the value of the inverse of the stalk
 functor of [Stacks, Tag 03QT], with the Galois action on the lifts supplied as `ρ`. -/
 def galoisEquivariantGeometricPointFiberHomSheaf :
-    smallEtaleTopos.{u, max u v} B (Spec (.of K)) hK :=
-  equivariantGeometricPointFiberHomSheaf.{u, v} B (Spec (.of K)) hK sbar ρ hρ
+    smallEtaleTopos.{u, max u v} B (AlgebraicGeometry.Spec (.of K)) hK :=
+  equivariantGeometricPointFiberHomSheaf.{u, v} B (AlgebraicGeometry.Spec (.of K)) hK sbar ρ hρ
     (continuousGSetSmul M)
 
 end Galois
@@ -232,3 +234,4 @@ end Galois
 end AlgebraicGeometry
 
 end
+end Stacks

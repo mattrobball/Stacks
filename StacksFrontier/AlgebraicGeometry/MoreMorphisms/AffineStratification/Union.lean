@@ -48,7 +48,7 @@ namespace AlgebraicGeometry
 
 /-- If a morphism `f` factors as an affine morphism into an open subscheme `U`, then the
 inverse image under `f` of every affine open contained in `U` is affine. -/
-theorem isAffineOpen_preimage_of_factorisation {X Y : Scheme.{u}} {f : Y ⟶ X} {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.isAffineOpen_preimage_of_factorisation {X Y : Scheme.{u}} {f : Y ⟶ X} {U : X.Opens}
     (g : Y ⟶ U.toScheme) (hg : g ≫ U.ι = f) [IsAffineHom g] {W : X.Opens}
     (hW : IsAffineOpen W) (hWU : W ≤ U) : IsAffineOpen (f ⁻¹ᵁ W) := by
   have hpre : f ⁻¹ᵁ W = g ⁻¹ᵁ (U.ι ⁻¹ᵁ W) := by
@@ -58,38 +58,38 @@ theorem isAffineOpen_preimage_of_factorisation {X Y : Scheme.{u}} {f : Y ⟶ X} 
 
 /-- A point of `U` lies in an affine open whose preimage is affine, when the morphism factors as
 an affine morphism into `U`. -/
-private theorem exists_isAffineOpen_preimage_of_factorisation {X Y : Scheme.{u}} {f : Y ⟶ X}
+private theorem _root_.Stacks.AlgebraicGeometry.exists_isAffineOpen_preimage_of_factorisation {X Y : Scheme.{u}} {f : Y ⟶ X}
     {U : X.Opens} (g : Y ⟶ U.toScheme) (hg : g ≫ U.ι = f) [IsAffineHom g] {x : X} (hx : x ∈ U) :
     ∃ W : X.Opens, x ∈ W ∧ IsAffineOpen W ∧ IsAffineOpen (f ⁻¹ᵁ W) := by
   obtain ⟨W, hW, hxW, hWU⟩ := exists_isAffineOpen_mem_and_subset hx
-  exact ⟨W, hxW, hW, isAffineOpen_preimage_of_factorisation g hg hW hWU⟩
+  exact ⟨W, hxW, hW, Stacks.AlgebraicGeometry.isAffineOpen_preimage_of_factorisation g hg hW hWU⟩
 
 /-- A point of the target lies in `U` or in `V` when `U ⊔ V = ⊤`. -/
-private theorem mem_or_mem_of_sup_eq_top {X : Scheme.{u}} {U V : X.Opens} (hcover : U ⊔ V = ⊤)
+private theorem _root_.Stacks.AlgebraicGeometry.mem_or_mem_of_sup_eq_top {X : Scheme.{u}} {U V : X.Opens} (hcover : U ⊔ V = ⊤)
     (x : X) : x ∈ U ∨ x ∈ V := by
   have hx : x ∈ U ⊔ V := by rw [hcover]; trivial
   simpa using hx
 
 /-- A morphism is affine as soon as it factors as an affine morphism into each of two open
 subschemes covering the target. -/
-theorem isAffineHom_of_factorisations {X Y : Scheme.{u}} (f : Y ⟶ X) (U V : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.isAffineHom_of_factorisations {X Y : Scheme.{u}} (f : Y ⟶ X) (U V : X.Opens)
     (gU : Y ⟶ U.toScheme) (gV : Y ⟶ V.toScheme) (hU : gU ≫ U.ι = f) (hV : gV ≫ V.ι = f)
     [IsAffineHom gU] [IsAffineHom gV] (hcover : U ⊔ V = ⊤) : IsAffineHom f := by
   apply isAffineHom_of_forall_exists_isAffineOpen
   intro x
-  rcases mem_or_mem_of_sup_eq_top hcover x with hx | hx
-  · exact exists_isAffineOpen_preimage_of_factorisation gU hU hx
-  · exact exists_isAffineOpen_preimage_of_factorisation gV hV hx
+  rcases Stacks.AlgebraicGeometry.mem_or_mem_of_sup_eq_top hcover x with hx | hx
+  · exact Stacks.AlgebraicGeometry.exists_isAffineOpen_preimage_of_factorisation gU hU hx
+  · exact Stacks.AlgebraicGeometry.exists_isAffineOpen_preimage_of_factorisation gV hV hx
 
 /-- A morphism is affine as soon as it factors as an affine morphism into an open subscheme
 `U` and misses a second open subscheme `V` with `U ⊔ V = ⊤`. -/
-theorem isAffineHom_of_factorisation_of_preimage_eq_bot {X Y : Scheme.{u}} (f : Y ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.isAffineHom_of_factorisation_of_preimage_eq_bot {X Y : Scheme.{u}} (f : Y ⟶ X)
     (U V : X.Opens) (gU : Y ⟶ U.toScheme) (hU : gU ≫ U.ι = f) [IsAffineHom gU]
     (hcover : U ⊔ V = ⊤) (hempty : f ⁻¹ᵁ V = ⊥) : IsAffineHom f := by
   apply isAffineHom_of_forall_exists_isAffineOpen
   intro x
-  rcases mem_or_mem_of_sup_eq_top hcover x with hx | hx
-  · exact exists_isAffineOpen_preimage_of_factorisation gU hU hx
+  rcases Stacks.AlgebraicGeometry.mem_or_mem_of_sup_eq_top hcover x with hx | hx
+  · exact Stacks.AlgebraicGeometry.exists_isAffineOpen_preimage_of_factorisation gU hU hx
   · obtain ⟨W, hW, hxW, hWV⟩ := exists_isAffineOpen_mem_and_subset hx
     refine ⟨W, hxW, hW, ?_⟩
     have hbot : f ⁻¹ᵁ W = ⊥ :=
@@ -100,11 +100,11 @@ theorem isAffineHom_of_factorisation_of_preimage_eq_bot {X Y : Scheme.{u}} (f : 
 /-! ### Transport along an isomorphism -/
 
 /-- An affine stratification transports along an isomorphism of schemes. -/
-noncomputable def AffineStratification.ofIso {X Y : Scheme.{u}} {I : Type v} [PartialOrder I]
-    (e : Y ≅ X) (s : AffineStratification X I) : AffineStratification Y I := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.AffineStratification.ofIso {X Y : Scheme.{u}} {I : Type v} [PartialOrder I]
+    (e : Y ≅ X) (s : Stacks.AlgebraicGeometry.AffineStratification X I) : Stacks.AlgebraicGeometry.AffineStratification Y I := by
   let φ : Y ≃ₜ X := Scheme.homeoOfIso e
   let strata : I → Set Y := fun i => e.hom.base ⁻¹' s.strata i
-  have hlf : IsLocallyFiniteStratification strata := by
+  have hlf : Stacks.IsLocallyFiniteStratification strata := by
     refine ⟨⟨⟨fun i => ?_, fun i j hij => ?_, ?_⟩, fun j => ?_⟩, fun y => ?_⟩
     · exact (s.isLocallyFiniteStratification.isStratification.isPartition.locallyClosed
         i).preimage e.hom.continuous
@@ -147,14 +147,14 @@ noncomputable def AffineStratification.ofIso {X Y : Scheme.{u}} {I : Type v} [Pa
     have : IsAffineHom (f ≫ e.inv) := inferInstance
     have hrange : Set.range (f ≫ e.inv) = strata i := by
       change Set.range (e.inv.base ∘ f.base) = e.hom.base ⁻¹' s.strata i
-      rw [Set.range_comp, range_reducedInducedInclusion]
+      rw [Set.range_comp, Stacks.AlgebraicGeometry.range_reducedInducedInclusion]
       ext y
       constructor
       · rintro ⟨x, hx, rfl⟩
         simpa using hx
       · intro hy
         exact ⟨e.hom y, hy, by simp⟩
-    exact isAffine_reducedInduced_of_range_eq (strata i) _ (f ≫ e.inv) hrange
+    exact Stacks.AlgebraicGeometry.isAffine_reducedInduced_of_range_eq (strata i) _ (f ≫ e.inv) hrange
   exact { strata := strata
           isLocallyFiniteStratification := hlf
           isAffine := fun i => (hAff i).1
@@ -164,11 +164,11 @@ noncomputable def AffineStratification.ofIso {X Y : Scheme.{u}} {I : Type v} [Pa
 
 /-- An affine scheme is a single stratum: the affine stratification of an affine scheme indexed
 by any nonempty one-element poset. -/
-noncomputable def AffineStratification.ofIsAffine {I : Type v} [PartialOrder I] [Subsingleton I]
-    [Nonempty I] (X : Scheme.{u}) [IsAffine X] : AffineStratification X I := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.AffineStratification.ofIsAffine {I : Type v} [PartialOrder I] [Subsingleton I]
+    [Nonempty I] (X : Scheme.{u}) [IsAffine X] : Stacks.AlgebraicGeometry.AffineStratification X I := by
   have : Finite I := Finite.of_subsingleton
   let strata : I → Set X := fun _ => Set.univ
-  have hlf : IsLocallyFiniteStratification strata := by
+  have hlf : Stacks.IsLocallyFiniteStratification strata := by
     refine ⟨⟨⟨fun i => isOpen_univ.isLocallyClosed, fun i j hij => (hij
       (Subsingleton.elim _ _)).elim, ?_⟩, fun i x _ => ?_⟩, locallyFinite_of_finite _⟩
     · exact Set.eq_univ_of_forall fun x =>
@@ -179,7 +179,7 @@ noncomputable def AffineStratification.ofIsAffine {I : Type v} [PartialOrder I] 
       IsAffineHom (reducedInducedInclusion (strata i)
         (hlf.isStratification.isPartition.locallyClosed i)) := by
     simpa [strata] using
-      isAffine_reducedInduced_of_isClosed (⟨Set.univ, isClosed_univ⟩ : Closeds X)
+      Stacks.AlgebraicGeometry.isAffine_reducedInduced_of_isClosed (⟨Set.univ, isClosed_univ⟩ : Closeds X)
   exact { strata := strata
           isLocallyFiniteStratification := hlf
           isAffine := fun i => (hAff i).1
@@ -190,11 +190,11 @@ noncomputable def AffineStratification.ofIsAffine {I : Type v} [PartialOrder I] 
 /-- If the open subscheme `U` and the open subscheme `U ⊓ V` carry finite affine stratifications
 and `V` is an affine open, then `U ⊔ V` carries an affine stratification indexed by
 `WithBot (I × WithBot J)`. -/
-noncomputable def AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
+noncomputable def _root_.Stacks.AlgebraicGeometry.AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
     (hV : IsAffineOpen V) {I J : Type v} [PartialOrder I] [PartialOrder J] [Finite I] [Finite J]
-    (sU : AffineStratification U.toScheme I)
-    (sUV : AffineStratification (U ⊓ V).toScheme J) :
-    AffineStratification (U ⊔ V).toScheme (WithBot (I × WithBot J)) := by
+    (sU : Stacks.AlgebraicGeometry.AffineStratification U.toScheme I)
+    (sUV : Stacks.AlgebraicGeometry.AffineStratification (U ⊓ V).toScheme J) :
+    Stacks.AlgebraicGeometry.AffineStratification (U ⊔ V).toScheme (WithBot (I × WithBot J)) := by
   classical
   have : Finite (WithBot J) := inferInstanceAs (Finite (Option J))
   have : Finite (WithBot (I × WithBot J)) := inferInstanceAs (Finite (Option (I × WithBot J)))
@@ -206,8 +206,8 @@ noncomputable def AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
   let eU : U'.toScheme ≅ U.toScheme := Scheme.Opens.isoOfLE (le_sup_left : U ≤ W)
   let eO : O'.toScheme ≅ (U ⊓ V).toScheme :=
     Scheme.Opens.isoOfLE (inf_le_left.trans (le_sup_left : U ≤ W))
-  let sU' := AffineStratification.ofIso eU sU
-  let sO' := AffineStratification.ofIso eO sUV
+  let sU' := Stacks.AlgebraicGeometry.AffineStratification.ofIso eU sU
+  let sO' := Stacks.AlgebraicGeometry.AffineStratification.ofIso eO sUV
   have hUcover : U' ⊔ V' = ⊤ := by
     ext x
     refine ⟨fun _ => Set.mem_univ x, fun _ => ?_⟩
@@ -299,7 +299,7 @@ noncomputable def AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
     simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at hlower
     obtain ⟨l, hlj, hyk⟩ := hlower
     exact ⟨l, hlj, ⟨y, hyk, rfl⟩⟩
-  have hlf : IsLocallyFiniteStratification strata := by
+  have hlf : Stacks.IsLocallyFiniteStratification strata := by
     refine ⟨⟨⟨?_, ?_, ?_⟩, ?_⟩, locallyFinite_of_finite strata⟩
     · intro a
       cases a with
@@ -413,10 +413,10 @@ noncomputable def AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
       ⟨m.base ⁻¹' (V' : Set W.toScheme)ᶜ, V'.is_open'.isClosed_compl.preimage m.continuous⟩
     let K := Scheme.IdealSheafData.vanishingIdeal C
     let g : K.subscheme ⟶ W.toScheme := K.subschemeι ≫ m
-    have hfRange : Set.range f.base = sU'.strata i := range_reducedInducedInclusion _ _
+    have hfRange : Set.range f.base = sU'.strata i := Stacks.AlgebraicGeometry.range_reducedInducedInclusion _ _
     have hrange : Set.range g.base = strata (.some (i, ⊥)) := by
       change Set.range (m.base ∘ K.subschemeι.base) = _
-      rw [Set.range_comp, Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
+      rw [Set.range_comp, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
       change m.base '' (C : Set A) = Ui i \ (V' : Set W.toScheme)
       ext x
       constructor
@@ -435,9 +435,9 @@ noncomputable def AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
     have : IsImmersion g := by dsimp [g, m]; infer_instance
     have hfac : (K.subschemeι ≫ f) ≫ U'.ι = g := by simp [g, m]
     have : IsAffineHom g :=
-      isAffineHom_of_factorisation_of_preimage_eq_bot g U' V'
+      Stacks.AlgebraicGeometry.isAffineHom_of_factorisation_of_preimage_eq_bot g U' V'
         (K.subschemeι ≫ f) hfac hUcover hpre
-    exact isAffine_reducedInduced_of_range_eq (strata (.some (i, ⊥)))
+    exact Stacks.AlgebraicGeometry.isAffine_reducedInduced_of_range_eq (strata (.some (i, ⊥)))
       (hlf.isStratification.isPartition.locallyClosed (.some (i, ⊥))) g hrange
   have hbotLC := hlf.isStratification.isPartition.locallyClosed (⊥ : WithBot (I × WithBot J))
   have hbot : IsAffine (reducedInducedScheme (strata ⊥) hbotLC) ∧
@@ -461,7 +461,7 @@ noncomputable def AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
         exact ⟨y, show V'.ι.base y ∈ (U' : Set W.toScheme)ᶜ by rw [hy]; exact hx, hy⟩
     have hrange : Set.range g.base = strata ⊥ := by
       change Set.range (V'.ι.base ∘ K.subschemeι.base) = _
-      rw [Set.range_comp, Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
+      rw [Set.range_comp, Stacks.AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
       exact hCimage
     have : IsAffine V'.toScheme := hVaff
     have : IsAffine K.subscheme := isAffine_of_isAffineHom K.subschemeι
@@ -471,8 +471,8 @@ noncomputable def AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
       ext z
       exact ⟨fun hz => absurd hz (hrange.le ⟨z, rfl⟩), fun hz => by simp at hz⟩
     have : IsAffineHom g :=
-      isAffineHom_of_factorisation_of_preimage_eq_bot g V' U' K.subschemeι rfl hcover' hempty
-    exact isAffine_reducedInduced_of_range_eq (strata ⊥) hbotLC g hrange
+      Stacks.AlgebraicGeometry.isAffineHom_of_factorisation_of_preimage_eq_bot g V' U' K.subschemeι rfl hcover' hempty
+    exact Stacks.AlgebraicGeometry.isAffine_reducedInduced_of_range_eq (strata ⊥) hbotLC g hrange
   have hIcross (i : I) (j : J) :
       IsAffine (reducedInducedScheme (strata (.some (i, .some j)))
         (hlf.isStratification.isPartition.locallyClosed (.some (i, .some j)))) ∧
@@ -492,8 +492,8 @@ noncomputable def AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
     let gU : P ⟶ U'.toScheme := pA ≫ f
     let gV : P ⟶ V'.toScheme := pR ≫ r
     let g : P ⟶ W.toScheme := gU ≫ U'.ι
-    have hfRange : Set.range f.base = sU'.strata i := range_reducedInducedInclusion _ _
-    have hqRange : Set.range q.base = sO'.strata j := range_reducedInducedInclusion _ _
+    have hfRange : Set.range f.base = sU'.strata i := Stacks.AlgebraicGeometry.range_reducedInducedInclusion _ _
+    have hqRange : Set.range q.base = sO'.strata j := Stacks.AlgebraicGeometry.range_reducedInducedInclusion _ _
     have htRange : Set.range t.base = jOU.base '' sO'.strata j := by
       change Set.range (jOU.base ∘ q.base) = _
       rw [Set.range_comp, hqRange]
@@ -529,8 +529,8 @@ noncomputable def AffineStratification.ofSup {X : Scheme.{u}} (U V : X.Opens)
     have : IsAffineHom r := by dsimp [r]; infer_instance
     have : IsAffineHom gV := by dsimp [gV, r]; infer_instance
     have : IsImmersion g := by dsimp [g, gU]; infer_instance
-    have : IsAffineHom g := isAffineHom_of_factorisations g U' V' gU gV rfl hfacV hUcover
-    exact isAffine_reducedInduced_of_range_eq (strata (.some (i, .some j)))
+    have : IsAffineHom g := Stacks.AlgebraicGeometry.isAffineHom_of_factorisations g U' V' gU gV rfl hfacV hUcover
+    exact Stacks.AlgebraicGeometry.isAffine_reducedInduced_of_range_eq (strata (.some (i, .some j)))
       (hlf.isStratification.isPartition.locallyClosed (.some (i, .some j))) g hrange
   exact { strata := strata
           isLocallyFiniteStratification := hlf

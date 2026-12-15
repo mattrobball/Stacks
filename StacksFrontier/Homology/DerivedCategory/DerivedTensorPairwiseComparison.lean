@@ -26,6 +26,7 @@ depends on a choice of representatives and is not asserted to be natural.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -61,3 +62,4 @@ theorem nonempty_bifunctorObjIso_of_kFlatComparisons
 end CategoryTheory
 
 end
+end Stacks

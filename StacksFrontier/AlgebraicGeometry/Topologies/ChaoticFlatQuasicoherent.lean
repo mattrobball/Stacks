@@ -37,7 +37,7 @@ sheaves of modules over a ringed site. The weak Serre property is expressed by
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.Stacks.AlgebraicGeometry
 open CategoryTheory.Limits Opposite
 open scoped ZeroObject
 
@@ -298,11 +298,11 @@ private theorem hasPresentation_iff
 private theorem liftedModule_quasicoherent_iff
     (X : RingedSite.{u, v, r}) (hX : X.J = ⊥)
     (M : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (liftedModule.{u, v, r, m} X hX M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (liftedModule.{u, v, r, m} X hX M)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   have presentation : ∀ U : X.C,
-      (M.over U).HasGlobalPresentation ↔
-        ((liftedModule.{u, v, r, m} X hX M).over U).HasGlobalPresentation := by
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over U)) ↔
+        (Stacks.SheafOfModules.HasGlobalPresentation ((liftedModule.{u, v, r, m} X hX M).over U)) := by
     intro U
     let R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U
     let R' := (Stacks.SheafOfModules.Tensor.ringSheaf (liftedSite.{u, v, r, m} X hX).O).over U
@@ -400,7 +400,7 @@ private noncomputable def canonicalMapLifted
 private theorem isQuasicoherent_iff_canonicalMapLifted_isIso
     (X : RingedSite.{u, v, r}) (F : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (hX : X.J = ⊥) :
-    F.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
       ∀ ⦃U V : X.C⦄ (f : U ⟶ V), IsIso (canonicalMapLifted X hX F f) :=
   (liftedModule_quasicoherent_iff X hX F).symm.trans
     (Stacks.SheafOfModules.isQuasicoherent_iff_canonicalMap_isIso
@@ -476,7 +476,7 @@ public instance isQuasicoherentOnSite_isWeakSerreClass
     (X : RingedSite.{u, v, r}) [Fact (X.J = ⊥)]
     [Fact (∀ {U V : X.Cᵒᵖ} (a : V ⟶ U),
       RingHom.Flat (X.O.obj.map a).hom)] :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (SheafOfModules.isQuasicoherentOnSite (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :
         ObjectProperty (SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) := by
   let : HasSheafify X.J AddCommGrpCat.{m} := chaoticSheafify X Fact.out
@@ -484,7 +484,7 @@ public instance isQuasicoherentOnSite_isWeakSerreClass
     chaoticWEqualsLocallyBijective X Fact.out
   let P : ObjectProperty (SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
     SheafOfModules.isQuasicoherentOnSite (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-  rw [ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact P]
+  rw [CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact P]
   constructor
   · refine ⟨0, (isQuasicoherent_iff_canonicalMapLifted_isIso X _ Fact.out).mpr fun U V f => ?_⟩
     have hzero := isZero_zero (SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -517,7 +517,7 @@ public instance isQuasicoherentOnSite_isWeakSerreClass
       composableArrows_map_exact F₂ S hS hF₂
     let η := canonicalMapNatTrans X Fact.out f
     have hiso : ∀ M : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O),
-        M.IsQuasicoherentOnSite → IsIso (η.app M) := fun M hM =>
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite M) → IsIso (η.app M) := fun M hM =>
       (isQuasicoherent_iff_canonicalMapLifted_isIso X M Fact.out).mp hM f
     let ψ : ((F₁.mapComposableArrows 4).obj S) ⟶
         ((F₂.mapComposableArrows 4).obj S) :=

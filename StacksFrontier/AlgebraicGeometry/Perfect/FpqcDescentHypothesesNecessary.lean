@@ -72,7 +72,7 @@ clause proved elsewhere.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StrictlyPerfect
+open AlgebraicGeometry CategoryTheory _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Examples.RadicalTower (base total proj)

@@ -41,28 +41,30 @@ isomorphism on each fibre.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The associated points of a module are invariant under an isomorphism: both halves of the
 isomorphism are monomorphisms. -/
-public theorem associatedPoints_eq_of_moduleIso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G) :
+public theorem associatedPoints_eq_of_moduleIso {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (e : F ≅ G) :
     Stacks.Divisors.associatedPoints F = Stacks.Divisors.associatedPoints G :=
   Set.Subset.antisymm (associatedPoints_subset_of_mono e.hom)
     (associatedPoints_subset_of_mono e.inv)
 
 /-- The relative assassin of a module along a morphism is invariant under an isomorphism of
 modules. -/
-public theorem relativeAssassin_eq_of_moduleIso {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem relativeAssassin_eq_of_moduleIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     {F G : X.Modules} (e : F ≅ G) :
     Stacks.Divisors.relativeAssassin f F = Stacks.Divisors.relativeAssassin f G := by
   ext x
   simp only [Stacks.Divisors.mem_relativeAssassin]
   refine exists_congr fun s => exists_congr fun xs => and_congr_left fun _ => ?_
-  rw [associatedPoints_eq_of_moduleIso ((Scheme.Modules.pullback (f.fiberι s)).mapIso e)]
+  rw [associatedPoints_eq_of_moduleIso ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).mapIso e)]
 
 /-- **Stacks Project, Tag 05J6.** Universal purity along the chosen fibre can be tested by
 purity after every pointed base change. -/
@@ -73,7 +75,7 @@ public theorem isUniversallyPureAlong_iff_forall_baseChange_isPureAlong
       ∀ (Q : PrePureSituation.{u}) (g : Q.S ⟶ P.S)
         (_hg : g.base Q.s = P.s) (toX : Q.X ⟶ P.X)
         (_hpb : IsPullback toX Q.f P.f g)
-        (_hF : Q.F ≅ (Scheme.Modules.pullback toX).obj P.F),
+        (_hF : Q.F ≅ (AlgebraicGeometry.Scheme.Modules.pullback toX).obj P.F),
           IsPureAlong Q := by
   constructor
   · intro hP Q g hg toX hpb hF E hEtale hElem hEimp
@@ -87,8 +89,8 @@ public theorem isUniversallyPureAlong_iff_forall_baseChange_isPureAlong
         isPullback := E.isPullback.paste_horiz hpb
         xi := E.xi, xi_liesOver := E.xi_liesOver }
     exact hP D' ⟨(relativeAssassin_eq_of_moduleIso E.toT
-      (((Scheme.Modules.pullbackComp E.toX toX).app P.F).symm ≪≫
-        ((Scheme.Modules.pullback E.toX).mapIso hF).symm)).symm.subset hEimp.1, hEimp.2⟩
+      (((AlgebraicGeometry.Scheme.Modules.pullbackComp E.toX toX).app P.F).symm ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback E.toX).mapIso hF).symm)).symm.subset hEimp.1, hEimp.2⟩
   · intro hAll D hD
     let Q : PrePureSituation.{u} :=
       { S := D.T, X := D.X_T, f := D.toT
@@ -109,21 +111,21 @@ public theorem isUniversallyPureAlong_iff_forall_baseChange_isPureAlong
     exact hAll Q D.g D.mapsToChosenPoint D.toX D.isPullback (Iso.refl _) E inferInstance
       (EtaleNeighborhood.isElementary_self D.T D.t)
       ⟨(relativeAssassin_eq_of_moduleIso D.toT
-        ((Scheme.Modules.pullbackId D.X_T).app Q.F)).symm.subset hD.1, hD.2⟩
+        ((AlgebraicGeometry.Scheme.Modules.pullbackId D.X_T).app Q.F)).symm.subset hD.1, hD.2⟩
 
 /-- **Stacks Project, Tag 05J6, in particular.** Universal purity over the base can be tested
 by purity relative to every base change. -/
 @[stacks 05J6 "the relative equivalence"]
 public theorem isUniversallyPureRelative_iff_forall_baseChange_isPureRelative
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] :
     IsUniversallyPureRelative f F ↔
-      ∀ {X' S' : Scheme.{u}} (f' : X' ⟶ S')
-        [LocallyOfFiniteType f'] [QuasiCompact f']
+      ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ S')
+        [AlgebraicGeometry.LocallyOfFiniteType f'] [AlgebraicGeometry.QuasiCompact f']
         (F' : X'.Modules) [F'.IsFiniteType] [F'.IsQuasicoherent]
         (g : S' ⟶ S) (toX : X' ⟶ X)
         (_hpb : IsPullback toX f' f g)
-        (_hF : F' ≅ (Scheme.Modules.pullback toX).obj F),
+        (_hF : F' ≅ (AlgebraicGeometry.Scheme.Modules.pullback toX).obj F),
           IsPureRelative f' F' := by
   unfold IsUniversallyPureRelative IsPureRelative
   exact ⟨fun h X' S' f' _ _ F' _ _ g toX hpb hF s' =>
@@ -135,3 +137,4 @@ public theorem isUniversallyPureRelative_iff_forall_baseChange_isPureRelative
       fun Q g _ toX hpb hF => h Q.f Q.F g toX hpb hF Q.s⟩
 
 end AlgebraicGeometry
+end Stacks

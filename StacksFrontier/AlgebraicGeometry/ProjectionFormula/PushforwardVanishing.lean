@@ -35,7 +35,7 @@ one zero is that summand.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 open scoped CategoryTheory.Prod
 
 universe u
@@ -100,7 +100,7 @@ end Stacks.AffineProjectionFormula
 namespace CategoryTheory.Limits
 
 /-- A biproduct all of whose summands but one are zero is that summand. -/
-def biproductIsoOfIsZero {C : Type*} [Category C] [Preadditive C] {J : Type*} [Finite J]
+def _root_.Stacks.CategoryTheory.Limits.biproductIsoOfIsZero {C : Type*} [Category C] [Preadditive C] {J : Type*} [Finite J]
     [DecidableEq J] (F : J → C) [HasBiproduct F] (j₀ : J) (h : ∀ j, j ≠ j₀ → IsZero (F j)) :
     ⨁ F ≅ F j₀ where
   hom := biproduct.π F j₀

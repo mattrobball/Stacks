@@ -72,9 +72,10 @@ left to be inferred from the expected type.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
@@ -96,9 +97,9 @@ the inclusion, and the structure map is the argument; Stacks 03CR produces its t
 arrows in exactly this shape, with the identity as structure map. -/
 noncomputable def ofDenseSubsite
     (φ : Y.O ⟶ (pushforwardCommRingFunctor
-      (Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O) :
+      (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O) :
     RingedToposHom X Y where
-  toToposHom := Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w
+  toToposHom := CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w
   fSharp := φ
 
 open Stacks.Sheaves.RingedToposModules.RingedToposHom
@@ -119,7 +120,7 @@ pullback of `AlgebraicGeometry.RingedToposHom` is by definition the modules deve
 pullback along `AlgebraicGeometry.RingedToposHom.toModulesHom`. -/
 noncomputable def pullbackModulesIsoModuleRestriction
     (φ : Y.O ⟶ (pushforwardCommRingFunctor
-      (Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
+      (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
     [IsIso (ofDenseSubsite w φ).fSharpInverseImage] :
     ((ofDenseSubsite w φ).toModulesHom.pullbackModules) ≅
       (Stacks.DenseSubsiteModules.moduleRestriction X.J Y.J w
@@ -156,11 +157,11 @@ of scalars of
 isomorphism itself. -/
 theorem isLocallyFreeOnSite_pullbackModules_ofDenseSubsite
     (φ : Y.O ⟶ (pushforwardCommRingFunctor
-      (Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
+      (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
     [IsIso (ofDenseSubsite w φ).fSharpInverseImage]
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsLocallyFreeOnSite) :
-    (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj F).IsLocallyFreeOnSite := by
+    (hF : (SheafOfModules.IsLocallyFreeOnSite F)) :
+    (SheafOfModules.IsLocallyFreeOnSite (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj F)) := by
   have _ : IsIso (asIso (ofDenseSubsite w φ).toModulesHom.fSharpInverseImage).inv :=
     Iso.isIso_inv _
   exact Stacks.SheafOfModules.Intrinsic.isLocallyFreeOnSite_of_iso
@@ -180,11 +181,11 @@ inclusion.**  This is Stacks 03DL (2) along the equivalence of ringed topoi of S
 rank on each member of the covering is unchanged throughout. -/
 theorem isFiniteLocallyFreeOnSite_pullbackModules_ofDenseSubsite
     (φ : Y.O ⟶ (pushforwardCommRingFunctor
-      (Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
+      (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
     [IsIso (ofDenseSubsite w φ).fSharpInverseImage]
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsFiniteLocallyFreeOnSite) :
-    (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj F).IsFiniteLocallyFreeOnSite := by
+    (hF : (SheafOfModules.IsFiniteLocallyFreeOnSite F)) :
+    (SheafOfModules.IsFiniteLocallyFreeOnSite (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj F)) := by
   have _ : IsIso (asIso (ofDenseSubsite w φ).toModulesHom.fSharpInverseImage).inv :=
     Iso.isIso_inv _
   exact Stacks.SheafOfModules.Intrinsic.isFiniteLocallyFreeOnSite_of_iso
@@ -202,12 +203,12 @@ inclusion.**  This is Stacks 03DL (3) along the equivalence of ringed topoi of S
 index type of the generating family is unchanged throughout. -/
 theorem isLocallyGeneratedBySectionsOnSite_pullbackModules_ofDenseSubsite
     (φ : Y.O ⟶ (pushforwardCommRingFunctor
-      (Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
+      (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
     [IsIso (ofDenseSubsite w φ).fSharpInverseImage]
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsLocallyGeneratedBySectionsOnSite) :
-    (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj
-      F).IsLocallyGeneratedBySectionsOnSite := by
+    (hF : (SheafOfModules.IsLocallyGeneratedBySectionsOnSite F)) :
+    (SheafOfModules.IsLocallyGeneratedBySectionsOnSite (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj
+      F)) := by
   have _ : IsIso (asIso (ofDenseSubsite w φ).toModulesHom.fSharpInverseImage).inv :=
     Iso.isIso_inv _
   exact Stacks.SheafOfModules.Intrinsic.isLocallyGeneratedBySectionsOnSite_of_iso
@@ -229,11 +230,11 @@ theorem isQuasicoherentOnSite_pullbackModules_ofDenseSubsite
     [∀ Z : Y.Cᵒᵖ, HasLimitsOfShape (StructuredArrow Z w.op) AddCommGrpCat.{u}]
     [∀ W : X.C, EssentiallySmall.{u} (Over W)]
     (φ : Y.O ⟶ (pushforwardCommRingFunctor
-      (Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
+      (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
     [IsIso (ofDenseSubsite w φ).fSharpInverseImage]
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsQuasicoherentOnSite) :
-    (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj F)) := by
   have _ : IsIso (asIso (ofDenseSubsite w φ).toModulesHom.fSharpInverseImage).inv :=
     Iso.isIso_inv _
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -262,11 +263,11 @@ travels along; see the implementation notes of
 counterexample. -/
 theorem isCoherentOnSite_pullbackModules_ofDenseSubsite
     (φ : Y.O ⟶ (pushforwardCommRingFunctor
-      (Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
+      (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J w)).obj X.O)
     [IsIso (ofDenseSubsite w φ).fSharpInverseImage]
     (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsCoherentOnSite) :
-    (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj F).IsCoherentOnSite := by
+    (hF : (SheafOfModules.IsCoherentOnSite F)) :
+    (SheafOfModules.IsCoherentOnSite (((ofDenseSubsite w φ).toModulesHom.pullbackModules).obj F)) := by
   have _ : IsIso (asIso (ofDenseSubsite w φ).toModulesHom.fSharpInverseImage).inv :=
     Iso.isIso_inv _
   exact Stacks.SheafOfModules.isCoherentOnSite_of_iso
@@ -283,3 +284,4 @@ end Transport
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

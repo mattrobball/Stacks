@@ -62,7 +62,7 @@ def cohomologyOverIsoRestrictTop (p : ℕ) :
   haveI : EnoughInjectives
       (Sheaf (Opens.grothendieckTopology ((Opens.toTopCat X).obj U)) AddCommGrpCat.{u}) := by
     change EnoughInjectives (((Opens.toTopCat X).obj U).Sheaf AddCommGrpCat.{u}); infer_instance
-  exact Functor.rightDerivedIsoOfNatIso (F := Γ) (G := abelianRestrictOpen U ⋙ Γ')
+  exact CategoryTheory.Functor.rightDerivedIsoOfNatIso (F := Γ) (G := abelianRestrictOpen U ⋙ Γ')
       (sectionsOverIsoRestrictTop U) p ≪≫
     Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso (abelianRestrictOpen U) Γ' p
 

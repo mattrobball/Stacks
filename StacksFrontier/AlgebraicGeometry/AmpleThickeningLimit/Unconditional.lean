@@ -55,7 +55,7 @@ hypothesis beyond the source's, by the source's limit argument:
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 
 universe u
@@ -76,7 +76,7 @@ def pullbackCompEqIso {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (h : A �
 theorem isAmple_modulePullback_of_isAffineHom {A B : Scheme.{u}} (f : A ⟶ B) [IsAffineHom f]
     (M : B.Modules) [IsInvertibleModule B M] (h : IsAmple B M) :
     IsAmple A ((modulePullback f.toLRSHom.toShHom).obj M) := by
-  have : IsQuasiAffineHom f := by
+  have : AlgebraicGeometry.IsQuasiAffineHom f := by
     refine ⟨fun U hU => ?_⟩
     have : IsAffine (f ⁻¹ᵁ U).toScheme := hU.preimage f
     infer_instance
@@ -109,25 +109,25 @@ theorem isAmple_of_isAmple_modulePullback_of_isHomeomorph [IsClosedImmersion i]
   have : Surjective i := ⟨hi.surjective⟩
   have : CompactSpace Z := h.compactSpace
   have : Z.IsSeparated := Stacks.TwistedThickeningLift.isSeparated_of_isAmple _ h
-  have : X.IsSeparated := Scheme.isSeparated_of_surjective_universallyClosed i
+  have : X.IsSeparated := AlgebraicGeometry.Scheme.isSeparated_of_surjective_universallyClosed i
   have : CompactSpace X :=
     Stacks.AmpleClosedImmersion.compactSpace_of_surjective i inferInstance inferInstance
   obtain ⟨I, _, _, _, D, c, hDaff, hft, hqc, ⟨hc⟩, hpt⟩ :=
     AlgebraicGeometry.exists_isLimit_finiteType X
   subst hpt
   have hDaff' : ∀ {j k : Iᵒᵖ} (v : j ⟶ k), IsAffineHom (D.map v) := hDaff
-  have hDN : ∀ j, IsNoetherian (D.obj j) := fun j =>
-    isNoetherian_of_locallyOfFiniteType_terminalFrom _ (hft j) (hqc j)
+  have hDN : ∀ j, AlgebraicGeometry.IsNoetherian (D.obj j) := fun j =>
+    AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_terminalFrom _ (hft j) (hqc j)
   -- `L` descends to a stage
   obtain ⟨j, Lj, hLj, ⟨eL⟩⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_isInvertible_pullback_iso_of_isLimit D c hc L
       ‹IsInvertibleModule c.pt L›
   have : IsInvertibleModule (D.obj j) Lj := hLj
   -- the system of images of `Z`
-  let E := closedSubschemeImageSystem D c i
-  let ι := closedSubschemeImageSystemι D c i
-  let cZ := closedSubschemeImageCone D c i
-  have hEN : ∀ k, IsNoetherian (E.obj k) := fun k => by
+  let E := AlgebraicGeometry.closedSubschemeImageSystem D c i
+  let ι := AlgebraicGeometry.closedSubschemeImageSystemι D c i
+  let cZ := AlgebraicGeometry.closedSubschemeImageCone D c i
+  have hEN : ∀ k, AlgebraicGeometry.IsNoetherian (E.obj k) := fun k => by
     have : IsLocallyNoetherian (E.obj k) := LocallyOfFiniteType.isLocallyNoetherian (ι.app k)
     have : CompactSpace (E.obj k) := QuasiCompact.compactSpace_of_compactSpace (ι.app k)
     exact {}
@@ -135,12 +135,12 @@ theorem isAmple_of_isAmple_modulePullback_of_isHomeomorph [IsClosedImmersion i]
   -- its pullback to `Z` is `i^* L`, hence ample
   have hZM : IsAmple Z ((modulePullback (cZ.π.app j).toLRSHom.toShHom).obj Mj) :=
     isAmple_pullback_pullback_of_comp_eq i (c.π.app j) (cZ.π.app j) (ι.app j)
-      (closedSubschemeImageCone_π_app_comp_imageι D c i j).symm Lj
+      (AlgebraicGeometry.closedSubschemeImageCone_π_app_comp_imageι D c i j).symm Lj
       (isAmple_of_iso' ((modulePullback i.toLRSHom.toShHom).mapIso eL) h)
   -- [Stacks, Tag 09MT] on the system of images
   obtain ⟨j', g, hj'⟩ :=
     Stacks.AlgebraicGeometry.AmpleLimit.exists_isAmple_pullback_map_of_isLimit_of_qcqs E cZ
-      (isLimit_closedSubschemeImageCone D c i hc)
+      (AlgebraicGeometry.isLimit_closedSubschemeImageCone D c i hc)
       j Mj ((Stacks.AmpleBridge.isAmple_iff_isAmple cZ.pt
         ((modulePullback (cZ.π.app j).toLRSHom.toShHom).obj Mj)).mp hZM)
   let Lj' := (modulePullback (D.map g).toLRSHom.toShHom).obj Lj
@@ -169,7 +169,7 @@ theorem isAmple_of_isAmple_modulePullback_of_isHomeomorph [IsClosedImmersion i]
     obtain ⟨z, rfl⟩ := i.surjective x
     refine ⟨(cZ.π.app j') z, ?_⟩
     change ((cZ.π.app j') ≫ ι.app j').base z = _
-    rw [closedSubschemeImageCone_π_app_comp_imageι]
+    rw [AlgebraicGeometry.closedSubschemeImageCone_π_app_comp_imageι]
     rfl
   obtain ⟨k, hk, hkS⟩ :=
     (AlgebraicGeometry.eventually_range_transition_subset_of_isLocallyConstructible d S hS
@@ -189,7 +189,7 @@ theorem isAmple_of_isAmple_modulePullback_of_isHomeomorph [IsClosedImmersion i]
       simpa only [q, Scheme.Pullback.range_fst, Set.mem_preimage] using hx
     exact this
   let Lk := (modulePullback (D.map gk).toLRSHom.toShHom).obj Lj'
-  have hT : IsAmple (pullback (D.map gk) (ι.app j')) ((modulePullback q.toLRSHom.toShHom).obj Lk) :=
+  have hT : IsAmple (Limits.pullback (D.map gk) (ι.app j')) ((modulePullback q.toLRSHom.toShHom).obj Lk) :=
     isAmple_pullback_pullback_of_comp_eq r (ι.app j') q (D.map gk)
       pullback.condition.symm Lj' (isAmple_modulePullback_of_isAffineHom r _ hj'')
   -- [Stacks, Tag 09MS] at the Noetherian stage

@@ -105,7 +105,7 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'} (e : c.E
 /-- **Extension by zero preserves limits of any shape the target has.**  Limits of homological
 complexes are computed degreewise, and in each degree the extension is either an evaluation or
 zero. -/
-instance extendFunctor_preservesLimitsOfShape
+instance _root_.Stacks.ComplexShape.Embedding.extendFunctor_preservesLimitsOfShape
     (J : Type*) [Category* J] [HasLimitsOfShape J C] :
     PreservesLimitsOfShape J (e.extendFunctor C) :=
   HomologicalComplex.preservesLimitsOfShape_of_eval _ fun i' => by
@@ -117,7 +117,7 @@ instance extendFunctor_preservesLimitsOfShape
       exact fun K => K.isZero_extend_X e i' (by tauto)
 
 /-- **Extension by zero preserves colimits of any shape the target has.** -/
-instance extendFunctor_preservesColimitsOfShape
+instance _root_.Stacks.ComplexShape.Embedding.extendFunctor_preservesColimitsOfShape
     (J : Type*) [Category* J] [HasColimitsOfShape J C] :
     PreservesColimitsOfShape J (e.extendFunctor C) :=
   HomologicalComplex.preservesColimitsOfShape_of_eval _ fun i' => by
@@ -129,19 +129,19 @@ instance extendFunctor_preservesColimitsOfShape
       exact fun K => K.isZero_extend_X e i' (by tauto)
 
 /-- Extension by zero along a complex-shape embedding preserves finite limits. -/
-instance extendFunctor_preservesFiniteLimits [HasFiniteLimits C] :
+instance _root_.Stacks.ComplexShape.Embedding.extendFunctor_preservesFiniteLimits [HasFiniteLimits C] :
     PreservesFiniteLimits (e.extendFunctor C) :=
   ⟨by intros; infer_instance⟩
 
 /-- Extension by zero along a complex-shape embedding preserves finite colimits. -/
-instance extendFunctor_preservesFiniteColimits [HasFiniteColimits C] :
+instance _root_.Stacks.ComplexShape.Embedding.extendFunctor_preservesFiniteColimits [HasFiniteColimits C] :
     PreservesFiniteColimits (e.extendFunctor C) :=
   ⟨by intros; infer_instance⟩
 
 /-- **Extension by zero commutes with homology.**  In the degrees in the image of the embedding
 the homology of the extension is the homology of the original complex, naturally in the
 complex. -/
-def extendFunctorHomologyIso (D : Type*) [Category* D] [Abelian D] (j : ι) (j' : ι')
+def _root_.Stacks.ComplexShape.Embedding.extendFunctorHomologyIso (D : Type*) [Category* D] [Abelian D] (j : ι) (j' : ι')
     (hj : e.f j = j') :
     e.extendFunctor D ⋙ HomologicalComplex.homologyFunctor D c' j' ≅
       HomologicalComplex.homologyFunctor D c j :=
@@ -159,7 +159,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 /-- `HomologicalComplex₂.ι_total_d` with the neighbouring indices supplied as hypotheses rather
 than written out, so that it can be used at an index such as `i - 1` without a transport. -/
 @[reassoc]
-lemma ιTotal_total_d' {K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
+lemma _root_.Stacks.HomologicalComplex₂.ιTotal_total_d' {K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
     [K.HasTotal (ComplexShape.up ℤ)] (i i' j j' n n' : ℤ) (hi' : i + 1 = i') (hj' : j + 1 = j')
     (hij : i + j = n) (hn' : n + 1 = n') :
     K.ιTotal (ComplexShape.up ℤ) i j n (by dsimp; omega) ≫
@@ -170,7 +170,7 @@ lemma ιTotal_total_d' {K : HomologicalComplex₂ C (ComplexShape.up ℤ) (Compl
   obtain rfl : i' = i + 1 := by omega
   obtain rfl : j' = j + 1 := by omega
   obtain rfl : n' = n + 1 := by omega
-  exact ι_total_d i j n hij
+  exact Stacks.HomologicalComplex₂.ι_total_d i j n hij
 
 variable {K L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
   [K.HasTotal (ComplexShape.up ℤ)] [L.HasTotal (ComplexShape.up ℤ)] {Φ Ψ : K ⟶ L}
@@ -179,16 +179,16 @@ variable {K L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up �
 the outer direction: on the summand `K^{i,j}` it is the component of the given homotopy, landing
 in the summand `L^{m - j, j}`.  The Čech degree `j` is untouched, which is why no sign is
 needed and why the filtration by the second coordinate is preserved. -/
-def totalHomotopyHom (H : Homotopy Φ Ψ) (n m : ℤ) :
+def _root_.Stacks.HomologicalComplex₂.totalHomotopyHom (H : Homotopy Φ Ψ) (n m : ℤ) :
     (K.total (ComplexShape.up ℤ)).X n ⟶ (L.total (ComplexShape.up ℤ)).X m :=
   K.totalDesc fun i j _ =>
     (H.hom i (m - j)).f j ≫ L.ιTotal (ComplexShape.up ℤ) (m - j) j m (by dsimp; omega)
 
 /-- The value of `totalHomotopyHom` on the summand `K^{b,j}`, with the target summand named. -/
 @[reassoc]
-lemma ιTotal_totalHomotopyHom (H : Homotopy Φ Ψ) (a b j n m : ℤ) (hab : a + 1 = b)
+lemma _root_.Stacks.HomologicalComplex₂.ιTotal_totalHomotopyHom (H : Homotopy Φ Ψ) (a b j n m : ℤ) (hab : a + 1 = b)
     (hbj : b + j = n) (hm : m + 1 = n) :
-    K.ιTotal (ComplexShape.up ℤ) b j n (by dsimp; omega) ≫ totalHomotopyHom H n m =
+    K.ιTotal (ComplexShape.up ℤ) b j n (by dsimp; omega) ≫ Stacks.HomologicalComplex₂.totalHomotopyHom H n m =
       (H.hom b a).f j ≫ L.ιTotal (ComplexShape.up ℤ) a j m (by dsimp; omega) := by
   obtain rfl : a = m - j := by omega
   exact K.ι_totalDesc _ b j _
@@ -197,12 +197,12 @@ lemma ιTotal_totalHomotopyHom (H : Homotopy Φ Ψ) (a b j n m : ℤ) (hab : a +
 the sign `(-1)^i` carried by the vertical differential of the total complex changes by `-1` when
 the outer degree drops by one, which is exactly what makes the two terms that would otherwise
 obstruct the homotopy relation cancel. -/
-def totalHomotopy (H : Homotopy Φ Ψ) :
+def _root_.Stacks.HomologicalComplex₂.totalHomotopy (H : Homotopy Φ Ψ) :
     Homotopy (total.map Φ (ComplexShape.up ℤ)) (total.map Ψ (ComplexShape.up ℤ)) where
-  hom := totalHomotopyHom H
+  hom := Stacks.HomologicalComplex₂.totalHomotopyHom H
   zero n m hnm := by
     refine total.hom_ext _ fun i j hij => ?_
-    rw [comp_zero, totalHomotopyHom, K.ι_totalDesc _ i j hij,
+    rw [comp_zero, Stacks.HomologicalComplex₂.totalHomotopyHom, K.ι_totalDesc _ i j hij,
       H.zero i (m - j) (fun h => hnm (show m + 1 = n by
         have h' : m - j + 1 = i := h
         dsimp at hij
@@ -219,26 +219,26 @@ def totalHomotopy (H : Homotopy Φ Ψ) :
     rw [show i - 1 + 1 = i by omega] at hsucc
     have hneg : ((i - 1 : ℤ)).negOnePow = - i.negOnePow := by rw [hsucc, neg_neg]
     have e1 : K.ιTotal (ComplexShape.up ℤ) i j n hij ≫
-          ((K.total (ComplexShape.up ℤ)).d n (n + 1) ≫ totalHomotopyHom H (n + 1) n) =
+          ((K.total (ComplexShape.up ℤ)).d n (n + 1) ≫ Stacks.HomologicalComplex₂.totalHomotopyHom H (n + 1) n) =
         (K.d i (i + 1)).f j ≫ (H.hom (i + 1) i).f j ≫
             L.ιTotal (ComplexShape.up ℤ) i j n hij +
           i.negOnePow • ((K.X i).d j (j + 1) ≫ (H.hom i (i - 1)).f (j + 1) ≫
             L.ιTotal (ComplexShape.up ℤ) (i - 1) (j + 1) n (by dsimp; omega)) := by
       rw [← Category.assoc,
-        ιTotal_total_d' i (i + 1) j (j + 1) n (n + 1) rfl rfl hij' rfl,
+        Stacks.HomologicalComplex₂.ιTotal_total_d' i (i + 1) j (j + 1) n (n + 1) rfl rfl hij' rfl,
         Preadditive.add_comp, Linear.units_smul_comp, Category.assoc, Category.assoc,
-        ιTotal_totalHomotopyHom H i (i + 1) j (n + 1) n (by omega) (by omega) (by omega),
-        ιTotal_totalHomotopyHom H (i - 1) i (j + 1) (n + 1) n (by omega) (by omega) (by omega)]
+        Stacks.HomologicalComplex₂.ιTotal_totalHomotopyHom H i (i + 1) j (n + 1) n (by omega) (by omega) (by omega),
+        Stacks.HomologicalComplex₂.ιTotal_totalHomotopyHom H (i - 1) i (j + 1) (n + 1) n (by omega) (by omega) (by omega)]
     have e2 : K.ιTotal (ComplexShape.up ℤ) i j n hij ≫
-          (totalHomotopyHom H n (n - 1) ≫ (L.total (ComplexShape.up ℤ)).d (n - 1) n) =
+          (Stacks.HomologicalComplex₂.totalHomotopyHom H n (n - 1) ≫ (L.total (ComplexShape.up ℤ)).d (n - 1) n) =
         (H.hom i (i - 1)).f j ≫ (L.d (i - 1) i).f j ≫
             L.ιTotal (ComplexShape.up ℤ) i j n hij +
           (i - 1).negOnePow • ((H.hom i (i - 1)).f j ≫ (L.X (i - 1)).d j (j + 1) ≫
             L.ιTotal (ComplexShape.up ℤ) (i - 1) (j + 1) n (by dsimp; omega)) := by
       rw [← Category.assoc,
-        ιTotal_totalHomotopyHom H (i - 1) i j n (n - 1) (by omega) hij' (by omega),
+        Stacks.HomologicalComplex₂.ιTotal_totalHomotopyHom H (i - 1) i j n (n - 1) (by omega) hij' (by omega),
         Category.assoc,
-        ιTotal_total_d' (i - 1) i j (j + 1) (n - 1) n (by omega) rfl (by omega) (by omega),
+        Stacks.HomologicalComplex₂.ιTotal_total_d' (i - 1) i j (j + 1) (n - 1) n (by omega) rfl (by omega) (by omega),
         Preadditive.comp_add, Linear.comp_units_smul]
     rw [ιTotal_map, Preadditive.comp_add, Preadditive.comp_add, e1, e2, ιTotal_map, hcomm,
       HomologicalComplex.add_f_apply, HomologicalComplex.add_f_apply,
@@ -251,27 +251,27 @@ def totalHomotopy (H : Homotopy Φ Ψ) :
 /-- The homotopy of total complexes attached to an outer homotopy carries the step
 `⨁_{j ≥ p} K^{i,j}` of the filtration by the second coordinate into the corresponding step of
 the target, because its components do not change the second coordinate. -/
-lemma totalProjector_totalHomotopyHom (H : Homotopy Φ Ψ) (p n m : ℤ) :
-    K.totalProjector (fun _ j => p ≤ j) n ≫ totalHomotopyHom H n m ≫
-        L.totalProjector (fun _ j => p ≤ j) m =
-      K.totalProjector (fun _ j => p ≤ j) n ≫ totalHomotopyHom H n m := by
+lemma _root_.Stacks.HomologicalComplex₂.totalProjector_totalHomotopyHom (H : Homotopy Φ Ψ) (p n m : ℤ) :
+    (Stacks.HomologicalComplex₂.totalProjector K (fun _ j => p ≤ j) n) ≫ Stacks.HomologicalComplex₂.totalHomotopyHom H n m ≫
+        (Stacks.HomologicalComplex₂.totalProjector L (fun _ j => p ≤ j) m) =
+      (Stacks.HomologicalComplex₂.totalProjector K (fun _ j => p ≤ j) n) ≫ Stacks.HomologicalComplex₂.totalHomotopyHom H n m := by
   refine total.hom_ext _ fun i j hij => ?_
-  rw [ι_totalProjector_assoc, ι_totalProjector_assoc]
+  rw [Stacks.HomologicalComplex₂.ι_totalProjector_assoc, Stacks.HomologicalComplex₂.ι_totalProjector_assoc]
   split_ifs with hP
-  · rw [totalHomotopyHom, K.ι_totalDesc_assoc _ i j hij, K.ι_totalDesc _ i j hij,
-      Category.assoc, ι_totalProjector, ite_eq_left hP]
+  · rw [Stacks.HomologicalComplex₂.totalHomotopyHom, K.ι_totalDesc_assoc _ i j hij, K.ι_totalDesc _ i j hij,
+      Category.assoc, Stacks.HomologicalComplex₂.ι_totalProjector, ite_eq_left hP]
   · rw [zero_comp, zero_comp]
 
 /-- **An honest homotopy in the outer direction is a filtered homotopy.**  The components of the
 homotopy have degree `(-1, 0)`, which preserves the filtration of the total complex by the second
 coordinate. -/
-lemma filteredHomotopy₂_of_homotopy (H : Homotopy Φ Ψ) : FilteredHomotopy₂ Φ Ψ :=
-  ⟨totalHomotopy H, fun p n m =>
+lemma _root_.Stacks.HomologicalComplex₂.filteredHomotopy₂_of_homotopy (H : Homotopy Φ Ψ) : Stacks.HomologicalComplex₂.FilteredHomotopy₂ Φ Ψ :=
+  ⟨Stacks.HomologicalComplex₂.totalHomotopy H, fun p n m =>
     Subobject.exists_le_of_comm _
       (Subobject.factorThru _
-        ((K.stepSubobject (fun (_ : ℤ) j => j) p n).arrow ≫ totalHomotopyHom H n m)
-        (imageSubobject_factors_arrow_comp_of_comp_eq _ _ _
-          (totalProjector_totalHomotopyHom H p n m)))
+        (((Stacks.HomologicalComplex₂.stepSubobject K (fun (_ : ℤ) j => j) p n)).arrow ≫ Stacks.HomologicalComplex₂.totalHomotopyHom H n m)
+        (Stacks.CategoryTheory.Limits.imageSubobject_factors_arrow_comp_of_comp_eq _ _ _
+          (Stacks.HomologicalComplex₂.totalProjector_totalHomotopyHom H p n m)))
       (Subobject.factorThru_arrow _ _ _)⟩
 
 end HomologicalComplex₂
@@ -375,7 +375,7 @@ def cechDoubleHomologyNatIso (p q : ℕ) :
           cechCohomologyFunctor.{u, r, v, w} O 𝒰 p :=
   Functor.isoWhiskerLeft (cechDoubleOuterFunctor.{u, r, v, w} O 𝒰)
       (Functor.isoWhiskerRight
-          (Functor.mapHomologicalComplexHomologyIso
+          (CategoryTheory.Functor.mapHomologicalComplexHomologyIso
             (ComplexShape.embeddingUpNat.extendFunctor
               (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U)))) (ComplexShape.up ℤ) (q : ℤ))
           (HomologicalComplex.homologyFunctor
@@ -384,18 +384,18 @@ def cechDoubleHomologyNatIso (p q : ℕ) :
           (HomologicalComplex.homologyFunctor
             (CochainComplex (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) ℕ)
             (ComplexShape.up ℤ) (q : ℤ))
-          (ComplexShape.embeddingUpNat.extendFunctorHomologyIso
-            (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) p (p : ℤ) rfl)) ≪≫
+          ((Stacks.ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat
+            (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) p (p : ℤ) rfl))) ≪≫
     Functor.isoWhiskerRight
       (Functor.isoWhiskerLeft (cechDoubleNatFunctor.{u, r, v, w} O 𝒰)
-        (ComplexShape.embeddingUpNat.extendFunctorHomologyIso
-          (CochainComplex (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) ℕ) q (q : ℤ) rfl))
+        ((Stacks.ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat
+          (CochainComplex (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) ℕ) q (q : ℤ) rfl)))
       (HomologicalComplex.homologyFunctor
         (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) (ComplexShape.up ℕ) p) ≪≫
     Functor.isoWhiskerRight
       (Functor.isoWhiskerLeft
         ((SheafOfModules.forget.{max u r v w} O).mapHomologicalComplex (ComplexShape.up ℕ))
-        (Functor.mapHomologicalComplexHomologyIso (cechComplexFunctor.{u, r, v, w} O 𝒰)
+        (CategoryTheory.Functor.mapHomologicalComplexHomologyIso (cechComplexFunctor.{u, r, v, w} O 𝒰)
           (ComplexShape.up ℕ) q))
       (HomologicalComplex.homologyFunctor
         (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) (ComplexShape.up ℕ) p)
@@ -411,7 +411,7 @@ lemma isZero_homologyIIHomologyI_cechDoubleFunctor
         ((cechDoubleFunctor.{u, r, v, w} O 𝒰).obj Y)) := by
   refine (Iso.isZero_iff ((HomologicalComplex.homologyFunctor
       (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) (ComplexShape.up ℤ) p).mapIso
-    ((Functor.mapHomologicalComplexHomologyIso
+    ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso
       (ComplexShape.embeddingUpNat.extendFunctor
         (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U)))) (ComplexShape.up ℤ) q).app
       ((cechDoubleOuterFunctor.{u, r, v, w} O 𝒰).obj Y)))).2 ?_

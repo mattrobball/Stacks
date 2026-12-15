@@ -60,8 +60,8 @@ general `v` every universe is spelled `max (u + 1) v` and the kernel check is im
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -92,12 +92,12 @@ the inverse of the composition isomorphism `(f ≫ g)⁻¹ ≅ g⁻¹ ⋙ f⁻¹
 Both are lifts along `DerivedCategory.Qh` of the same degreewise transformation. -/
 theorem etaleAbelianDerivedInverseImageCompIso'_inv_eq :
     (etaleAbelianDerivedInverseImageCompIso'.{u, v} f g fg hfg).inv =
-      (Functor.mapDerivedCategoryCompIsoOfCompIso
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
         (etaleAbelianInverseImageCompIso'.{u, v} f g fg hfg).symm).hom := by
   refine Localization.natTrans_ext DerivedCategory.Qh
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) fun K => ?_
   rw [etaleAbelianDerivedInverseImageCompIso'_inv_app_Qh',
-    Functor.mapDerivedCategoryCompIso_hom_app_Qh]
+    CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh]
 
 /-- **The derived composition isomorphism on cohomology sheaves.** Through the comparisons
 `Hⁿ(m⁻¹ K) ≅ m⁻¹ Hⁿ(K)` of the exact inverse images with the homology functors, the derived
@@ -105,14 +105,14 @@ composition isomorphism `(f ≫ g)⁻¹ ≅ g⁻¹ ⋙ f⁻¹` is the compositio
 of sheaves. -/
 theorem etaleAbelianDerivedInverseImageCompIso'_homology (n : ℤ)
     (K : DerivedCategory (Sheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})) :
-    ((etaleAbelianInverseImage.{u, v} fg).mapDerivedCategoryHomologyIso n).inv.app K ≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} fg) n)).inv.app K ≫
         (DerivedCategory.homologyFunctor _ n).map
           ((etaleAbelianDerivedInverseImageCompIso'.{u, v} f g fg hfg).hom.app K) =
       (etaleAbelianInverseImageCompIso'.{u, v} f g fg hfg).hom.app
           ((DerivedCategory.homologyFunctor _ n).obj K) ≫
         (etaleAbelianInverseImage.{u, v} f).map
-          (((etaleAbelianInverseImage.{u, v} g).mapDerivedCategoryHomologyIso n).inv.app K) ≫
-        ((etaleAbelianInverseImage.{u, v} f).mapDerivedCategoryHomologyIso n).inv.app
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} g) n)).inv.app K) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} f) n)).inv.app
           ((etaleAbelianDerivedInverseImage.{u, v} g).obj K) := by
   have h := congrArg (fun τ => τ.app K)
     (Stacks.DerivedIndexing.mapDerivedCategoryHomologyIso_compIso
@@ -123,11 +123,11 @@ theorem etaleAbelianDerivedInverseImageCompIso'_homology (n : ℤ)
     ← etaleAbelianDerivedInverseImageCompIso'_inv_eq] at h
   have hiso : ((DerivedCategory.homologyFunctor _ n).mapIso
         ((etaleAbelianDerivedInverseImageCompIso'.{u, v} f g fg hfg).app K)).symm ≪≫
-      ((etaleAbelianInverseImage.{u, v} fg).mapDerivedCategoryHomologyIso n).app K =
-      ((etaleAbelianInverseImage.{u, v} f).mapDerivedCategoryHomologyIso n).app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} fg) n)).app K =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} f) n)).app
           ((etaleAbelianDerivedInverseImage.{u, v} g).obj K) ≪≫
         (etaleAbelianInverseImage.{u, v} f).mapIso
-          (((etaleAbelianInverseImage.{u, v} g).mapDerivedCategoryHomologyIso n).app K) ≪≫
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} g) n)).app K) ≪≫
         ((etaleAbelianInverseImageCompIso'.{u, v} f g fg hfg).app
           ((DerivedCategory.homologyFunctor _ n).obj K)).symm :=
     Iso.ext h
@@ -179,7 +179,7 @@ def etaleAbelianRightDerivedBaseChangeMap {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
         ((etaleAbelianInverseImage.{u, v} g').obj F) :=
   ((etaleAbelianInverseImage.{u, v} g).mapIso
       (etaleAbelianRightDerivedDirectImageIsoHomology.{v, u} f q F)).hom ≫
-    (((etaleAbelianInverseImage.{u, v} g).mapDerivedCategoryHomologyIso q).app _).inv ≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} g) q)).app _).inv ≫
     (DerivedCategory.homologyFunctor _ q).map
       (etaleAbelianSheafDerivedBaseChange.{u, v} f g g' f' h F) ≫
     (DerivedCategory.homologyFunctor _ q).map
@@ -207,11 +207,11 @@ private theorem pc_nI (q : ℕ)
     (φ : K ⟶ L) :
     (etaleAbelianInverseImage.{u, v} i).map
         ((DerivedCategory.homologyFunctor _ (q : ℤ)).map φ) ≫
-      ((etaleAbelianInverseImage.{u, v} i).mapDerivedCategoryHomologyIso q).inv.app L =
-    ((etaleAbelianInverseImage.{u, v} i).mapDerivedCategoryHomologyIso q).inv.app K ≫
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} i) q)).inv.app L =
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} i) q)).inv.app K ≫
       (DerivedCategory.homologyFunctor _ (q : ℤ)).map
         ((etaleAbelianDerivedInverseImage.{u, v} i).map φ) :=
-  ((etaleAbelianInverseImage.{u, v} i).mapDerivedCategoryHomologyIso q).inv.naturality φ
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} i) q)).inv.naturality φ
 
 /-- Naturality of the derived base change map, on cohomology sheaves. -/
 @[reassoc]

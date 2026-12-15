@@ -30,24 +30,26 @@ structure the `A`-linear global sections functor and its unbounded right derived
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- The `A`-linear structure on the category of `𝒪_X`-modules of a scheme `f : X ⟶ Spec A` over
 `A`: a scalar acts through `A ≅ Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)`. -/
 @[instance_reducible]
 def Scheme.linearOver : Linear A X.Modules :=
-  Scheme.linearOfRingHom.{u, u} X A ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom
+  Scheme.linearOfRingHom.{u, u} X A ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom
 
 /-- **Global sections over `A` form an `A`-linear functor** for the structure
 `AlgebraicGeometry.Scheme.linearOver`. -/
@@ -57,7 +59,7 @@ theorem globalSectionsOver_linearOver :
   let := Scheme.linearOver f
   refine ⟨fun {M N} g a => ?_⟩
   ext x
-  exact Scheme.smul_val_app_top X A ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom a g x
+  exact Scheme.smul_val_app_top X A ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom a g x
 
 /-- **Unbounded derived global sections over `A` form an `A`-linear functor** for the structure
 `AlgebraicGeometry.Scheme.linearOver`: a right derived functor of a linear functor along a
@@ -67,7 +69,9 @@ theorem derivedGlobalSectionsOver_linearOver :
     Functor.Linear A (derivedGlobalSectionsOver f) := by
   let := Scheme.linearOver f
   have := globalSectionsOver_linearOver f
-  exact Functor.IsRightDerivedFunctor.linear A (derivedGlobalSectionsOver f)
+  exact CategoryTheory.Functor.IsRightDerivedFunctor.linear A (derivedGlobalSectionsOver f)
     (derivedGlobalSectionsOverUnit f) (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))
 
 end AlgebraicGeometry
+end
+end Stacks

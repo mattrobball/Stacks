@@ -76,15 +76,15 @@ a route that does not use this file.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 open Stacks.Cohomology.DerivedSectionsLeray (derivedPreimageSections derivedSectionsOverOpen)
 open Stacks.EdgeCompat (preimageRestrictScalars preimageSectionsModelComparison)
-open StacksDraft.DerivedCategoryHomology
+open _root_.Stacks.StacksDraft.DerivedCategoryHomology
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance] RingedSpaceModuleAdjunction.preservesLimits_modulePushforward
+attribute [local instance] Stacks.RingedSpaceModuleAdjunction.preservesLimits_modulePushforward
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange

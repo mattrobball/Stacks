@@ -134,7 +134,7 @@ open Stacks.AssociatedPrimes.MinimalSupport in
 exactly the primes minimal in `Ass(M)`. -/
 @[stacks 02CE "Parts (1) and (2); the equality with part (3) is the first conclusion of \
   Stacks 00L7, which the source's own proof cites for that step."]
-public theorem setOf_minimal_support_eq_setOf_minimal_associatedPrimes {R M : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.setOf_minimal_support_eq_setOf_minimal_associatedPrimes {R M : Type*} [CommRing R]
     [IsNoetherianRing R] [AddCommGroup M] [Module R M] [Module.Finite R M] :
     {q : PrimeSpectrum R | Minimal (· ∈ Module.support R M) q} =
       {q : PrimeSpectrum R | Minimal (· ∈ PrimeSpectrum.asIdeal ⁻¹' associatedPrimes R M) q} :=
@@ -152,22 +152,22 @@ end
 /-- The canonical $R$-linear comparison map
 $\varphi \colon M \to \prod_{\mathfrak{p} \in \operatorname{Ass}(M)} M_{\mathfrak{p}}$, whose
 $\mathfrak{p}$-th component is the localization map $m \mapsto m/1$. -/
-noncomputable def assMap (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M] [Module R M] :
+noncomputable def _root_.Stacks.assMap (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M] [Module R M] :
     M →ₗ[R] (∀ p : associatedPrimes R M, LocalizedModule p.val.primeCompl M) :=
   LinearMap.pi (fun p => LocalizedModule.mkLinearMap p.val.primeCompl M)
 
 /-- Over a Noetherian ring, the canonical map from $M$ into the product of its localizations at
 associated primes is injective. -/
 @[stacks 0311]
-theorem zero_at_ass_zero (R : Type*) [CommRing R] [IsNoetherianRing R]
+theorem _root_.Stacks.zero_at_ass_zero (R : Type*) [CommRing R] [IsNoetherianRing R]
     (M : Type*) [AddCommGroup M] [Module R M] :
-    Function.Injective (assMap R M) := by
+    Function.Injective (Stacks.assMap R M) := by
   rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
   intro x hx
   have key : ∀ p : associatedPrimes R M, ∃ s : p.val.primeCompl, (s : R) • x = 0 := by
     intro p
     have hp := congrFun hx p
-    simp only [assMap, LinearMap.pi_apply, LocalizedModule.mkLinearMap_apply, Pi.zero_apply] at hp
+    simp only [Stacks.assMap, LinearMap.pi_apply, LocalizedModule.mkLinearMap_apply, Pi.zero_apply] at hp
     rw [show (0 : LocalizedModule p.val.primeCompl M) = LocalizedModule.mk 0 1 from
       (LocalizedModule.zero_mk 1).symm, LocalizedModule.mk_eq] at hp
     obtain ⟨u, hu⟩ := hp
@@ -241,7 +241,7 @@ end
 /-- Let `R` be a Noetherian ring and let `M` be an `R`-module. Any prime `𝔭` which is minimal among
 the elements of the support of `M` is an associated prime of `M`. -/
 @[stacks 05BV]
-public theorem Module.mem_associatedPrimes_of_minimal_mem_support {R : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.mem_associatedPrimes_of_minimal_mem_support {R : Type*} [CommRing R]
     [IsNoetherianRing R] {M : Type*} [AddCommGroup M] [Module R M] {p : PrimeSpectrum R}
     (hp : Minimal (· ∈ Module.support R M) p) :
     p.asIdeal ∈ associatedPrimes R M :=

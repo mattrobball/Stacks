@@ -28,14 +28,16 @@ agree, and `R/𝔮 = 𝐅_ℓ`.
 
 @[expose] public noncomputable section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 namespace Matrix.GeneralLinearGroup
+open scoped _root_.Matrix _root_.Matrix.GeneralLinearGroup
 
 /-- Pushforward along a continuous ring homomorphism is continuous on general linear groups. -/
 theorem continuous_map {n : Type*} [Fintype n] [DecidableEq n] {R S : Type*} [CommRing R]
     [CommRing S] [TopologicalSpace R] [TopologicalSpace S] (f : R →+* S) (hf : Continuous f) :
-    Continuous (map (n := n) f) :=
+    Continuous (Matrix.GeneralLinearGroup.map (n := n) f) :=
   Continuous.units_map _ (continuous_id.matrix_map hf)
 
 end Matrix.GeneralLinearGroup
@@ -68,7 +70,7 @@ theorem ker_reduce (h : IsUniversalFixedDeterminantDeformation ℓ n π ρ₀ δ
 
 /-- A ring homomorphism `ℤ_[ℓ] → A` into a ring of characteristic `ℓ` is the reduction followed by
 the structure map of `A` as a `ZMod ℓ`-algebra. -/
-theorem _root_.PadicInt.ringHom_eq_comp_toZMod {A : Type*} [CommRing A] [Algebra (ZMod ℓ) A]
+theorem _root_.Stacks.PadicInt.ringHom_eq_comp_toZMod {A : Type*} [CommRing A] [Algebra (ZMod ℓ) A]
     (f : ℤ_[ℓ] →+* A) : f = (algebraMap (ZMod ℓ) A).comp PadicInt.toZMod := by
   have hker : RingHom.ker (PadicInt.toZMod : ℤ_[ℓ] →+* ZMod ℓ) ≤ RingHom.ker f := by
     intro x hx
@@ -247,7 +249,7 @@ theorem maximalIdeal_le_of_conj_eq (hcomp : IsAdicComplete (maximalIdeal (R ⧸ 
   let tA : TopologicalSpace A := (maximalIdeal A).adicTopology
   have hmk_cont : Continuous mk := by
     rw [h.isAdicTopology]
-    refine (mk.continuous_adic_iff _ _).2 ⟨1, le_rfl, fun x hx => ?_⟩
+    refine ((RingHom.continuous_adic_iff mk _ _)).2 ⟨1, le_rfl, fun x hx => ?_⟩
     rw [pow_one] at hx
     exact (h.mk_mem_maximalIdeal_quotient_iff I x).2 hx
   have hredA_cont : Continuous redA :=
@@ -373,3 +375,4 @@ theorem eq_maximalIdeal_of_finite_image
     (h.maximalIdeal_le_of_conj_eq 𝔮 hcompA P hP)
 
 end Deformation.IsUniversalFixedDeterminantDeformation
+end Stacks

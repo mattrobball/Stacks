@@ -49,15 +49,17 @@ scheme chart `T i` of it maps étale to `Y i` and over `W`, and the resulting fa
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : AlgebraicSpaces B S hS}
 
 /-- The fibre product `Y ×_X W` of an algebraic space `Y` over `X` with the algebraic space
@@ -216,3 +218,4 @@ theorem exists_refinement_of_isZariskiCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

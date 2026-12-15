@@ -58,17 +58,19 @@ smaller object of a thickening is `Z` itself and the comparison is literally `ù
 * [Stacks Project, Tag 04F2](https://stacks.math.columbia.edu/tag/04F2), the case of schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace UniversalFirstOrderThickening
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X : AlgebraicSpaces B S hS} {h : Z ‚ü∂ X}
 
 /-! ### The identity square on `h` -/
@@ -271,3 +273,4 @@ end UniversalFirstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

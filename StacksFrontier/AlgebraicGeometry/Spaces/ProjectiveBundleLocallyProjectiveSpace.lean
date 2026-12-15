@@ -34,16 +34,18 @@ transported along the comparison of the two presentations of the scheme projecti
 * [Stacks Project, Tag 0ERT](https://stacks.math.columbia.edu/tag/0ERT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite] (n : ℕ)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)] (n : ℕ)
   (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property)
       E (n + 1))
 
@@ -74,9 +76,9 @@ theorem exists_etaleChart_isLocallyProjectiveSpace
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
     ∃ (U P' : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj)
       (a' : yoneda.obj P' ⟶ (projectiveBundle E hfree).obj) (p : P' ⟶ U),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf a ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf a ∧
         IsPullback a' (yoneda.map p) (projectiveBundleProj E hfree).hom a ∧
         Stacks.ProjectiveBundle.IsLocallyProjectiveSpace ((BigFppfOver.toScheme B S hS).map p) n :=
@@ -92,3 +94,4 @@ theorem exists_etaleChart_isLocallyProjectiveSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

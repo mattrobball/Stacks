@@ -42,28 +42,30 @@ site-size hypothesis on it is needed.
 * [Stacks Project, Tag 0AE2](https://stacks.math.columbia.edu/tag/0AE2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0AE2.** The punctured spectrum of a local ring `A`, as a subfunctor of the functor
 of points of `Spec A` on a big fppf site: a point lies in it exactly when the corresponding
 morphism of schemes factors through the open immersion of the punctured spectrum. -/
 @[stacks 0AE2 "the punctured spectrum as a subfunctor"]
 noncomputable def puncturedSpectrumSubfunctor (A : Type u) [CommRing A] [IsLocalRing A]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of A))) :
-    Subfunctor (yoneda.obj (baseTerminal B (Spec (.of A)) hS)) where
-  obj T := {f | ∃ g : (BigFppfOver.toScheme B (Spec (.of A)) hS).obj T.unop ⟶
+    (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) :
+    Subfunctor (yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)) where
+  obj T := {f | ∃ g : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS).obj T.unop ⟶
       (puncturedSpectrum A).toScheme,
     g ≫ (puncturedSpectrum A).ι =
-      (BigFppfOver.toScheme B (Spec (.of A)) hS).map f}
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS).map f}
   map := by
     intro T T' i f ⟨g, hg⟩
-    refine ⟨(BigFppfOver.toScheme B (Spec (.of A)) hS).map i.unop ≫ g, ?_⟩
+    refine ⟨(BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS).map i.unop ≫ g, ?_⟩
     simp only [Category.assoc, hg, ← Functor.map_comp]
     rfl
 
@@ -71,7 +73,7 @@ noncomputable def puncturedSpectrumSubfunctor (A : Type u) [CommRing A] [IsLocal
 subfunctor `U` of its functor of points: an algebraic space over `T` whose structure morphism is
 proper and whose base change to `U` is an isomorphism. -/
 @[stacks 0AE2 "the three defining conditions"]
-def IsProperModification (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def IsProperModification (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS) (U : Subfunctor (yoneda.obj T))
     (X : Over (yoneda.obj T)) : Prop :=
   IsModification B S hS U X ∧ IsProper B S hS X.hom
@@ -80,16 +82,16 @@ def IsProperModification (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains
 isomorphisms over the punctured spectrum of `A`. -/
 @[stacks 0AE2 "the category they form"]
 abbrev ProperModification (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of A))) :=
+    (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) :=
   ObjectProperty.FullSubcategory
-    (IsProperModification B (Spec (.of A)) hS (baseTerminal B (Spec (.of A)) hS)
+    (IsProperModification B (AlgebraicGeometry.Spec (.of A)) hS (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)
       (puncturedSpectrumSubfunctor A B hS))
 
 /-- **Stacks 0AE2.** The three conditions defining a proper modification, spelled out: the
 source is an algebraic space, its structure morphism is proper, and the base change of that
 morphism to the subfunctor is an isomorphism. -/
 @[stacks 0AE2 "the conditions spelled out"]
-theorem isProperModification_iff (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isProperModification_iff (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS) (U : Subfunctor (yoneda.obj T)) (X : Over (yoneda.obj T)) :
     IsProperModification B S hS T U X ↔
       IsAlgebraicSpace B S hS X.left ∧ IsProper B S hS X.hom ∧
@@ -99,3 +101,4 @@ theorem isProperModification_iff (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

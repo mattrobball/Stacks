@@ -117,9 +117,9 @@ inductive `Prop` indexed by the sequence, with one clause per constructor.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -141,12 +141,12 @@ Induction on `Stacks.ResolutionOfSurfaces.PointBlowupChain`: at the bottom the c
 `Stacks.BlowupTwistUnit.isCoherent_relativeDifferentials_blowUpToBase_comp` applies, the stage
 being locally Noetherian by `Stacks.BlowupTwistUnit.isLocallyNoetherian_of_pointBlowupChain`. -/
 theorem isCoherent_relativeDifferentials_of_pointBlowupChain {S₀ S : Scheme.{u}}
-    [IsNoetherian S] (p : S ⟶ S₀) {T : Set S}
-    [(Scheme.Hom.relativeDifferentials p).IsCoherent] {W : Scheme.{u}} {h : W ⟶ S}
+    [AlgebraicGeometry.IsNoetherian S] (p : S ⟶ S₀) {T : Set S}
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))] {W : Scheme.{u}} {h : W ⟶ S}
     (hc : PointBlowupChain S T W h) :
-    (Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))) := by
   induction hc with
-  | refl => simpa only [Category.id_comp] using ‹(Scheme.Hom.relativeDifferentials p).IsCoherent›
+  | refl => simpa only [Category.id_comp] using ‹(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))›
   | @step W₀ h₀ hh w hw hwT ih =>
     have := ih
     have := isLocallyNoetherian_of_pointBlowupChain hh
@@ -161,26 +161,26 @@ assumed.
 
 Compare `Stacks.BlowupTwistUnit.NormalizedTopFormData`, whose field `pushforwardIso` asks for an
 isomorphism that does not exist. -/
-structure ChainTopFormData {S₀ S : Scheme.{u}} [IsNoetherian S] (p : S ⟶ S₀) (r : ℕ)
+structure ChainTopFormData {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (p : S ⟶ S₀) (r : ℕ)
     (T : Set S) (ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules) where
   /-- `S` is integral, Noetherian, regular and of dimension two — `Spec A` for `A` a regular
   local ring of dimension two. -/
   isIntegralRegularSurface : IsIntegralRegularSurface S
   /-- `Ω_{S/S₀}` is coherent. -/
-  isCoherent_base : (Scheme.Hom.relativeDifferentials p).IsCoherent
+  isCoherent_base : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))
   /-- `Ω_{S/S₀}` is finite locally free of rank `r` — the hypothesis "`Ω_{A/A₀}` is free of rank
   `r`" of the tag. -/
   isFiniteLocallyFreeOfRank_base :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r
   /-- Every centre of the sequence has a local ring of dimension two. -/
   ringKrullDim_stalk : ∀ {W : Scheme.{u}} {h : W ⟶ S}, PointBlowupChain S T W h →
     ∀ w : W, IsClosed ({w} : Set W) → h.base w ∈ T → ringKrullDim (W.presheaf.stalk w) = 2
   /-- `ω_S = Ω^r_{S/S₀}`, the tag's definition of `ω_A`. Over a regular local base this is a
   theorem, `Stacks.BlowupTwistUnit.baseIsoOfTopForms`, and the structure is inhabited by
   `Stacks.BlowupTwistUnit.ChainTopFormData.ofTopForms` without it being assumed. -/
-  baseIso : ω S (𝟙 S) ≅ Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ)
+  baseIso : ω S (𝟙 S) ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ)
   /-- `Ω^r_{S/S₀}` is reflexive. -/
-  isReflexive_base : IsReflexive (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))
+  isReflexive_base : IsReflexive (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))
   /-- Each dualizing module of the family is quasi-coherent. -/
   isQuasicoherent_dualizing : ∀ {W : Scheme.{u}} {h : W ⟶ S},
     PointBlowupChain S T W h → (ω W h).IsQuasicoherent
@@ -200,7 +200,7 @@ structure ChainTopFormData {S₀ S : Scheme.{u}} [IsNoetherian S] (p : S ⟶ S�
 
 namespace ChainTopFormData
 
-variable {S₀ S : Scheme.{u}} [IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
+variable {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
   {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules} (D : ChainTopFormData p r T ω)
 
 /-! ### The direct-image comparison at one blowup, derived -/
@@ -267,23 +267,23 @@ def pushforwardHom {W : Scheme.{u}} {h : W ⟶ S} (hc : PointBlowupChain S T W h
 the canonical map to the reflexive hull is invertible and `ω_S` is `Ω^r_{S/S₀}`. -/
 def baseHom : hullForms p (r : ℤ) (𝟙 S) ⟶ ω S (𝟙 S) :=
   haveI : IsIso (toReflexiveHull
-      (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val :=
     (isReflexive_iff_isIso_toReflexiveHull
-      (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).mp D.isReflexive_base
-  inv (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val ≫ D.baseIso.inv
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).mp D.isReflexive_base
+  inv (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val ≫ D.baseIso.inv
 
 /-- The canonical map from `Ω^r_{S/S₀}` to its reflexive hull is invertible. -/
-private theorem isIso_toReflexiveHull_base {S₀ S : Scheme.{u}} [IsNoetherian S] {p : S ⟶ S₀}
+private theorem isIso_toReflexiveHull_base {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {p : S ⟶ S₀}
     {r : ℕ} {T : Set S} {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules}
     (D : ChainTopFormData p r T ω) :
-    IsIso (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val :=
+    IsIso (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val :=
   (isReflexive_iff_isIso_toReflexiveHull
-    (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).mp D.isReflexive_base
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).mp D.isReflexive_base
 
 /-- **The base map is the given identification**: restricting it along the canonical map to the
 reflexive hull recovers `ω_S = Ω^r_{S/S₀}`. -/
 theorem toReflexiveHull_comp_baseHom (D : ChainTopFormData p r T ω) :
-    (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val ≫ D.baseHom =
+    (toReflexiveHull (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val ≫ D.baseHom =
       D.baseIso.inv := by
   have := isIso_toReflexiveHull_base D
   exact IsIso.hom_inv_id_assoc _ _
@@ -365,7 +365,7 @@ the generic point with `baseIso.inv`. Each clause determines the morphism it con
 `Stacks.BlowupTwistUnit.ChainTopFormData.eq_baseHom_of_toReflexiveHull_comp` and
 `Stacks.BlowupTwistUnit.ChainTopFormData.eq_step_of_stepDualityEquiv` — so this is a rigid
 condition on `φ`. -/
-inductive ChainTopFormData.ExtendsIdentification {S₀ S : Scheme.{u}} [IsNoetherian S]
+inductive ChainTopFormData.ExtendsIdentification {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     {p : S ⟶ S₀} {r : ℕ} {T : Set S} {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules}
     (D : ChainTopFormData p r T ω) :
     ∀ {X : Scheme.{u}} {f : X ⟶ S}, PointBlowupChain S T X f →
@@ -374,7 +374,7 @@ inductive ChainTopFormData.ExtendsIdentification {S₀ S : Scheme.{u}} [IsNoethe
   `Ω^r_{S/S₀}` along the canonical map to the reflexive hull. -/
   | base {φ : hullForms p (r : ℤ) (𝟙 S) ⟶ ω S (𝟙 S)}
       (hφ : (toReflexiveHull
-          (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val ≫ φ = D.baseIso.inv) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val ≫ φ = D.baseIso.inv) :
       D.ExtendsIdentification PointBlowupChain.refl φ
   /-- At a blowup in a closed point the map corresponds, under the duality bijection of that
   blowup, to a map of the previous stage with the same property composed with the direct-image
@@ -392,7 +392,7 @@ inductive ChainTopFormData.ExtendsIdentification {S₀ S : Scheme.{u}} [IsNoethe
 
 namespace ChainTopFormData
 
-variable {S₀ S : Scheme.{u}} [IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
+variable {S₀ S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
   {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules} (D : ChainTopFormData p r T ω)
 
 /-- **The bottom clause determines the map it constrains**: `baseHom` is the only morphism
@@ -401,7 +401,7 @@ being invertible by `isReflexive_base`. -/
 theorem eq_baseHom_of_toReflexiveHull_comp
     {φ : hullForms p (r : ℤ) (𝟙 S) ⟶ ω S (𝟙 S)}
     (hφ : (toReflexiveHull
-        (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val ≫ φ = D.baseIso.inv) :
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val ≫ φ = D.baseIso.inv) :
     φ = D.baseHom := by
   have := isIso_toReflexiveHull_base D
   rw [← D.toReflexiveHull_comp_baseHom] at hφ
@@ -465,7 +465,7 @@ The proof is the induction of the source: the bottom stage is `baseHom`, anchore
 `toReflexiveHull_comp_baseHom`, and one blowup is `step`, whose correspondence to the previous
 stage is `stepDualityEquiv_step`. -/
 theorem exists_extendsIdentification_hullForms_chainDualizing {S₀ S : Scheme.{u}}
-    [IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
+    [AlgebraicGeometry.IsNoetherian S] {p : S ⟶ S₀} {r : ℕ} {T : Set S}
     {ω : (W : Scheme.{u}) → (W ⟶ S) → W.Modules} (D : ChainTopFormData p r T ω)
     {X : Scheme.{u}} {f : X ⟶ S} (hf : PointBlowupChain S T X f) :
     ∃ φ : hullForms p (r : ℤ) f ⟶ ω X f, D.ExtendsIdentification hf φ := by

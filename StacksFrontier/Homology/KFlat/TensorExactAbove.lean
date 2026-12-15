@@ -35,11 +35,13 @@ for every `M` makes `Im(d^k) ⊗ M → C^{k+1} ⊗ M` injective, so `C^{k+1} / I
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w wR wA
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 /-- The kernel of a surjective linear map between flat modules is flat. -/
 @[ega "0 20.6.21" "more general"]
@@ -169,10 +171,10 @@ theorem kFlat_of_rTensor_exact (C : CochainComplex (ModuleCat.{max u v} R) ℤ)
     (hC : ∀ (M : Type (max u v)) [AddCommGroup M] [Module R M] (k : ℤ), m < k →
       Function.Exact (LinearMap.rTensor M (C.d (k - 1) k).hom)
         (LinearMap.rTensor M (C.d k (k + 1)).hom)) :
-    C.KFlat := by
-  have hseq : ∀ k : ℕ, ((truncLEFromSequence C (m + 1)).obj k).KFlat := by
+    (KFlat C) := by
+  have hseq : ∀ k : ℕ, (KFlat ((truncLEFromSequence C (m + 1)).obj k)) := by
     intro k
-    change (C.truncLE (m + 1 + k)).KFlat
+    change (KFlat (C.truncLE (m + 1 + k)))
     have : ∀ i, Module.Flat R ((C.truncLE (m + 1 + k)).X i) :=
       flat_truncLE_X_of_rTensor_exact C (m + 1 + k)
         (fun M _ _ => hC M (m + 1 + k) (by omega))
@@ -187,7 +189,7 @@ theorem kFlat_of_isZero_homology_tensorComplex (C : CochainComplex (ModuleCat.{m
     [∀ i, Module.Flat R (C.X i)] (m : ℤ)
     (hC : ∀ (M : ModuleCat.{max u v} R) (k : ℤ), m < k →
       IsZero ((StacksDraft.TorAmplitude.tensorComplex C M).homology k)) :
-    C.KFlat := by
+    (KFlat C) := by
   refine kFlat_of_rTensor_exact C m fun M _ _ k hk => ?_
   have he := (HomologicalComplex.exactAt_iff_isZero_homology _ _).2 (hC (ModuleCat.of R M) k hk)
   rwa [HomologicalComplex.exactAt_iff' _ (k - 1) k (k + 1) (by simp) (by simp),
@@ -196,6 +198,7 @@ theorem kFlat_of_isZero_homology_tensorComplex (C : CochainComplex (ModuleCat.{m
 end CochainComplex.KFlat
 
 namespace CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 /-- **Derived extension of scalars is computed termwise** on a complex `C` of flat `R`-modules
 such that, for every `R`-module `M`, the termwise tensor product `C ⊗_R M` has no cohomology in
@@ -214,3 +217,4 @@ theorem comparison_isIso_of_isZero_homology_tensorComplex
     (CochainComplex.KFlat.kFlat_of_isZero_homology_tensorComplex.{u, max v w} C m hC)
 
 end CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars
+end Stacks

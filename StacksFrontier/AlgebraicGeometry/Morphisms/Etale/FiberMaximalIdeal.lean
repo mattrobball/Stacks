@@ -34,9 +34,11 @@ point with the quotient map.
 * [Stacks Project, Tag 0345](https://stacks.math.columbia.edu/tag/0345)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -54,28 +56,28 @@ private lemma stalkCongr_hom_comp_stalkCongr_hom {Z : TopCat.{u}}
 /-- A scheme formally unramified and locally of finite type over a field has zero maximal ideal
 in every local ring. -/
 private lemma maximalIdeal_stalk_eq_bot_of_unramified
-    {K : Type u} [Field K] {X : Scheme.{u}} (g : X ⟶ Spec (.of K))
-    [FormallyUnramified g] [LocallyOfFiniteType g] (x : X) :
+    {K : Type u} [Field K] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.FormallyUnramified g] [AlgebraicGeometry.LocallyOfFiniteType g] (x : X) :
     IsLocalRing.maximalIdeal (X.presheaf.stalk x) = ⊥ := by
-  have hbase : IsLocalRing.maximalIdeal ((Spec (.of K)).presheaf.stalk (g x)) = ⊥ := by
-    let e : (Spec (.of K)).presheaf.stalk (g x) ≅ CommRingCat.of K :=
-      (Spec (.of K)).presheaf.stalkCongr (.of_eq (Subsingleton.elim _ _)) ≪≫
-        stalkClosedPointIso (.of K)
+  have hbase : IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk (g x)) = ⊥ := by
+    let e : (AlgebraicGeometry.Spec (.of K)).presheaf.stalk (g x) ≅ CommRingCat.of K :=
+      (AlgebraicGeometry.Spec (.of K)).presheaf.stalkCongr (.of_eq (Subsingleton.elim _ _)) ≪≫
+        AlgebraicGeometry.stalkClosedPointIso (.of K)
     exact (Ideal.map_eq_bot_iff_of_injective (ConcreteCategory.bijective_of_isIso e.hom).1).mp
       ((IsLocalRing.map_maximalIdeal_of_surjective e.hom.hom
         (ConcreteCategory.bijective_of_isIso e.hom).2).trans IsLocalRing.maximalIdeal_eq_bot)
-  have hft := LocallyOfFiniteType.stalkMap g x
-  have hfu := FormallyUnramified.stalkMap g x
+  have hft := AlgebraicGeometry.LocallyOfFiniteType.stalkMap g x
+  have hfu := AlgebraicGeometry.FormallyUnramified.stalkMap g x
   algebraize [(g.stalkMap x).hom]
-  have : IsLocalHom (algebraMap ((Spec (.of K)).presheaf.stalk (g x))
+  have : IsLocalHom (algebraMap ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk (g x))
       (X.presheaf.stalk x)) := inferInstanceAs (IsLocalHom (g.stalkMap x).hom)
-  rw [← Algebra.FormallyUnramified.map_maximalIdeal (R := (Spec (.of K)).presheaf.stalk (g x)),
+  rw [← Algebra.FormallyUnramified.map_maximalIdeal (R := (AlgebraicGeometry.Spec (.of K)).presheaf.stalk (g x)),
     hbase, Ideal.map_bot]
 
 /-- If the maximal ideal of the local ring of the fibre at a point vanishes, then the extended
 maximal ideal at that point is the maximal ideal. -/
 private lemma map_maximalIdeal_eq_of_maximalIdeal_fiber_stalk_eq_bot
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
     (hf : IsLocalRing.maximalIdeal
       ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) = ⊥) :
     Ideal.map (f.stalkMap x).hom (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))) =
@@ -93,29 +95,29 @@ private lemma map_maximalIdeal_eq_of_maximalIdeal_fiber_stalk_eq_bot
     (Ideal.Quotient.lift _ (q.hom.comp (f.stalkMap x).hom) fun _ ha =>
       Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem _ ha))
   have hb : S.residue (f x) ≫ b = f.stalkMap x ≫ q := by ext; rfl
-  let t : Spec Q ⟶ f.fiber (f x) := pullback.lift
-    (Spec.map q ≫ X.fromSpecStalk x) (Spec.map b) (by
-      rw [Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk,
-        ← Spec.map_comp_assoc, ← hb, Spec.map_comp_assoc]
+  let t : AlgebraicGeometry.Spec Q ⟶ f.fiber (f x) := pullback.lift
+    (AlgebraicGeometry.Spec.map q ≫ X.fromSpecStalk x) (AlgebraicGeometry.Spec.map b) (by
+      rw [Category.assoc, ← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk,
+        ← AlgebraicGeometry.Spec.map_comp_assoc, ← hb, AlgebraicGeometry.Spec.map_comp_assoc]
       rfl)
-  have ht : t ≫ f.fiberι (f x) = Spec.map q ≫ X.fromSpecStalk x := pullback.lift_fst ..
+  have ht : t ≫ f.fiberι (f x) = AlgebraicGeometry.Spec.map q ≫ X.fromSpecStalk x := pullback.lift_fst ..
   let y := t (IsLocalRing.closedPoint Q)
   have hy : f.fiberι (f x) y = x := by
     change (t ≫ f.fiberι (f x)) (IsLocalRing.closedPoint Q) = x
     rw [ht]
-    exact (Scheme.Hom.comp_apply (Spec.map q) (X.fromSpecStalk x) _).trans
-      (by rw [Spec_closedPoint]; exact Scheme.fromSpecStalk_closedPoint)
+    exact (AlgebraicGeometry.Scheme.Hom.comp_apply (AlgebraicGeometry.Spec.map q) (X.fromSpecStalk x) _).trans
+      (by rw [AlgebraicGeometry.Spec_closedPoint]; exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint)
   have hxy : Inseparable x (f.fiberι (f x) y) := .of_eq hy.symm
   let a : X.presheaf.stalk x ⟶ Q :=
-    (X.presheaf.stalkCongr hxy).hom ≫ (f.fiberι (f x)).stalkMap y ≫ Scheme.stalkClosedPointTo t
+    (X.presheaf.stalkCongr hxy).hom ≫ (f.fiberι (f x)).stalkMap y ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo t
   have haq : a = q := by
-    have he : SpecToEquivOfLocalRing X Q (t ≫ f.fiberι (f x)) = ⟨x, q, inferInstance⟩ := by
+    have he : AlgebraicGeometry.SpecToEquivOfLocalRing X Q (t ≫ f.fiberι (f x)) = ⟨x, q, inferInstance⟩ := by
       rw [ht]
-      exact (SpecToEquivOfLocalRing X Q).apply_symm_apply ⟨x, q, inferInstance⟩
-    obtain ⟨h, he⟩ := SpecToEquivOfLocalRing_eq_iff.mp he
-    change Scheme.stalkClosedPointTo (t ≫ f.fiberι (f x)) = _ at he
+      exact (AlgebraicGeometry.SpecToEquivOfLocalRing X Q).apply_symm_apply ⟨x, q, inferInstance⟩
+    obtain ⟨h, he⟩ := AlgebraicGeometry.SpecToEquivOfLocalRing_eq_iff.mp he
+    change AlgebraicGeometry.Scheme.stalkClosedPointTo (t ≫ f.fiberι (f x)) = _ at he
     dsimp only [a]
-    rw [← Scheme.stalkClosedPointTo_comp, he]
+    rw [← AlgebraicGeometry.Scheme.stalkClosedPointTo_comp, he]
     exact stalkCongr_hom_comp_stalkCongr_hom X.presheaf _ _ q
   have hy' : y = f.asFiber x :=
     (f.fiberι (f x)).isEmbedding.injective (hy.trans (f.fiberι_asFiber x).symm)
@@ -127,15 +129,15 @@ private lemma map_maximalIdeal_eq_of_maximalIdeal_fiber_stalk_eq_bot
       (X.presheaf.stalkCongr hxy).hom.hom (Ideal.mem_map_of_mem _ hr)))
   have hfy : IsLocalRing.maximalIdeal ((f.fiber (f x)).presheaf.stalk y) = ⊥ := hy'.symm ▸ hf
   rw [hfy, Ideal.mem_bot] at hr'
-  change (Scheme.stalkClosedPointTo t).hom _ = 0
-  exact (congrArg (Scheme.stalkClosedPointTo t).hom hr').trans (map_zero _)
+  change (AlgebraicGeometry.Scheme.stalkClosedPointTo t).hom _ = 0
+  exact (congrArg (AlgebraicGeometry.Scheme.stalkClosedPointTo t).hom hr').trans (map_zero _)
 
 /-- If every fibre of a scheme morphism is a disjoint union of spectra of finite separable
 extensions of the relevant residue field, then extending the maximal ideal along the stalk map
 at any point gives the maximal ideal. -/
 public lemma map_maximalIdeal_eq_of_etale_fibers
-    {X S : Scheme.{u}} (f : X ⟶ S)
-    (hfib : ∀ s : S, Etale (f.fiberToSpecResidueField s)) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hfib : ∀ s : S, AlgebraicGeometry.Etale (f.fiberToSpecResidueField s)) (x : X) :
     Ideal.map (f.stalkMap x).hom (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))) =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   have := hfib (f x)
@@ -146,3 +148,4 @@ public lemma map_maximalIdeal_eq_of_etale_fibers
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,6 +33,7 @@ epimorphism are taken from the `CategoryTheory.ShortComplex.ShortExact` structur
 hypothesized.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -40,6 +41,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Balanced C]
   (P : ObjectProperty C) {S : ShortComplex C}
@@ -61,3 +63,4 @@ lemma prop_X₃_of_shortExact_of_isClosedUnderCokernels [P.IsClosedUnderCokernel
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

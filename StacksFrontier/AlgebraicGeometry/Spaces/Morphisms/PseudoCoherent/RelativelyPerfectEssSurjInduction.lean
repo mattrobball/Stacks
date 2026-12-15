@@ -34,16 +34,18 @@ isomorphic to `Y` compatibly with `c` is essentially surjective.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.RelativeDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- An étale morphism from a quasi-compact quasi-separated algebraic space to a quasi-separated
@@ -94,10 +96,10 @@ theorem essSurjOver_of_qcqs (h0DKT : RelativelyPerfectBaseChangeStable B S hS)
         F.initial_isAlgebraicSpace U f
         hsq e
     have hU₁ : IsIso (U.fromPreimage e) :=
-      (Subfunctor.isPullback_preimage e U).isIso_fst_of_isIso
+      (CategoryTheory.Subfunctor.isPullback_preimage e U).isIso_fst_of_isIso
     have hP₁ : IsIso (pullbackPreimageιLift U f e) :=
       (isPullback_pullbackPreimageιLift U f e).isIso_fst_of_isIso
-    have hVaff' : IsAffineSpace B S hS (pullback f e) :=
+    have hVaff' : IsAffineSpace B S hS (Limits.pullback f e) :=
       hVaff.of_iso (asIso (pullback.fst f e)).symm
     have hUqc' : IsQuasiCompactSpace B S hS (U.preimage e).toFunctor :=
       isQuasiCompactSpace_of_iso B S hS (asIso (U.fromPreimage e)).symm hUqc
@@ -112,14 +114,14 @@ theorem essSurjOver_of_qcqs (h0DKT : RelativelyPerfectBaseChangeStable B S hS)
         hF₀ hVaff'.isQuasiCompactSpace (hVaff'.isAbsolutelyQuasiSeparated B S hS hZ) hsq'.isEtale
     have hPalg := (edsInter B S hS (W := D'.initialSource) hsq').property
     have hPqc : IsQuasiCompactSpace B S hS
-        (pullback (U.preimage e).ι (pullback.snd f e)) := by
+        (Limits.pullback (U.preimage e).ι (pullback.snd f e)) := by
       have hq : IsQuasiCompact B S hS
           (pullback.snd (U.preimage e).ι (pullback.snd f e)) :=
         isQuasiCompact_of_isPullback B S hS (IsPullback.of_hasPullback _ _)
           hfpU.2.1
       exact isQuasiCompactSpace_of_isQuasiCompact_of_isAffineSpace B S hS _ hVaff' hq
     have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ
-        (pullback (U.preimage e).ι (pullback.snd f e)) :=
+        (Limits.pullback (U.preimage e).ι (pullback.snd f e)) :=
       isAbsolutelyQuasiSeparated_of_mono B S hS hZ hPalg
         (pullback.snd (U.preimage e).ι (pullback.snd f e)) inferInstance
         (hVaff'.isAbsolutelyQuasiSeparated B S hS hZ)
@@ -131,7 +133,7 @@ theorem essSurjOver_of_qcqs (h0DKT : RelativelyPerfectBaseChangeStable B S hS)
       (hff _)
     · refine hPU (D'.edsOpenSource hsq' hfpU) (U.fromPreimage e) hU₁ ?_
       change (U.preimage e).ι ≫ F.p₀ = _
-      rw [hp, ← Category.assoc, ← (Subfunctor.isPullback_preimage e U).w]
+      rw [hp, ← Category.assoc, ← (CategoryTheory.Subfunctor.isPullback_preimage e U).w]
       simp only [Category.assoc]
     · refine hPV (D'.edsEtaleSource hsq' hfpV) (pullback.fst f e) inferInstance ?_
       change pullback.snd f e ≫ F.p₀ = _
@@ -140,3 +142,4 @@ theorem essSurjOver_of_qcqs (h0DKT : RelativelyPerfectBaseChangeStable B S hS)
 end AlgebraicGeometry.Space.RelativeDescentSituation
 
 end
+end Stacks

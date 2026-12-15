@@ -55,15 +55,17 @@ is exact in positive degrees by definition (Stacks Tag 062E).
 * [Stacks Project, Tag 01CH](https://stacks.math.columbia.edu/tag/01CH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 /-! ### The module-level Koszul complex -/
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type u} [CommRing R] {M : Type u} [AddCommGroup M] [Module R M]
 
@@ -103,8 +105,8 @@ theorem contraction_exact_of_basis {r : ℕ} (ψ : Module.Dual R M) (b : Module.
     refine b.ext fun j => ?_
     simp [g, f, Koszul.seqDual_apply, Module.Basis.equivFun_apply, Finsupp.single_apply]
   let e : ∀ p : ℕ, ⋀[R]^p M ≃ₗ[R] ⋀[R]^p (Fin r → R) := fun p =>
-    LinearEquiv.ofLinearMap (map p g.toLinearMap) (map p g.symm.toLinearMap)
-      (by rw [← map_comp]; simp) (by rw [← map_comp]; simp)
+    LinearEquiv.ofLinearMap (_root_.exteriorPower.map p g.toLinearMap) (_root_.exteriorPower.map p g.symm.toLinearMap)
+      (by rw [← _root_.exteriorPower.map_comp]; simp) (by rw [← _root_.exteriorPower.map_comp]; simp)
   have hnat : ∀ p : ℕ, Koszul.d (Koszul.seqDual f) p ∘ₗ (e (p + 1)).toLinearMap =
       (e p).toLinearMap ∘ₗ contraction ψ p := fun p => by
     rw [← contraction_eq_koszulD, ← hξ]
@@ -114,6 +116,7 @@ theorem contraction_exact_of_basis {r : ℕ} (ψ : Module.Dual R M) (b : Module.
 end exteriorPower
 
 namespace Module.Basis
+open scoped _root_.Module _root_.Module.Basis
 
 /-- **A spanning family of `r` vectors of a free module of rank `r` is a basis.** The family
 defines a surjection `Rʳ ⟶ M ≅ Rʳ`, and a surjective endomorphism of a finitely generated module
@@ -139,9 +142,10 @@ end Module.Basis
 /-! ### The Koszul complex of a cosection -/
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 
-variable {Y : Scheme.{u}} (ℰ : Y.Modules) (φ : ℰ ⟶ SheafOfModules.unit Y.ringCatSheaf)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (ℰ : Y.Modules) (φ : ℰ ⟶ SheafOfModules.unit Y.ringCatSheaf)
 
 /-- **The Koszul differential `⋀^{n+1}ℰ ⟶ ⋀ⁿℰ`** of a cosection `φ : ℰ ⟶ 𝒪_Y`: the contraction
 `s₀ ∧ ⋯ ∧ sₙ ↦ ∑ₖ (-1)ᵏ φ(sₖ) s₀ ∧ ⋯ ∧ ŝₖ ∧ ⋯ ∧ sₙ` of Stacks Tag 062K. -/
@@ -183,7 +187,7 @@ theorem exteriorGenerator_comp_koszulDifferential_zero :
   refine SheafOfModules.hom_ext ?_
   refine PresheafOfModules.hom_ext fun U => ?_
   refine ModuleCat.hom_ext (LinearMap.ext fun s => ?_)
-  have hι : ∀ p : ℕ, ((exteriorAlgebra ℰ).extPowCmp (hO := (Sheaf.toRingCat
+  have hι : ∀ p : ℕ, ((exteriorAlgebra ℰ).extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat
       (Opens.grothendieckTopology Y) Y.sheaf).property) (exteriorGenerator ℰ)
       (isExteriorAlgebra_exteriorAlgebra ℰ).1 p).app U (exteriorPower.ιMulti _ p fun _ => s) =
       (exteriorAlgebra ℰ).toPresheafGradedAlgebra.homogeneousProd U p
@@ -201,7 +205,7 @@ theorem exteriorGenerator_comp_koszulDifferential_zero :
   refine (congrArg _ h2).trans ?_
   have h0 := hι 0
   refine (congrArg (fun w => ((SheafOfModules.algebras _ ℰ).exteriorPieceZeroIsoUnit.hom.val.app
-    U).hom w) (LinearMap.map_smul (((exteriorAlgebra ℰ).extPowCmp (hO := (Sheaf.toRingCat
+    U).hom w) (LinearMap.map_smul (((exteriorAlgebra ℰ).extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat
       (Opens.grothendieckTopology Y) Y.sheaf).property) (exteriorGenerator ℰ)
       (isExteriorAlgebra_exteriorAlgebra ℰ).1 0).app U).hom
       (SheafOfModules.unitDualApp φ U s) _)).trans ?_
@@ -292,3 +296,4 @@ theorem koszulChainComplex_exactAt_succ_of_forall {r : ℕ}
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

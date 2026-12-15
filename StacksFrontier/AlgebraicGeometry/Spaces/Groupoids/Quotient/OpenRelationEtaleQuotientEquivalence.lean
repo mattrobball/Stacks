@@ -87,11 +87,13 @@ transfers between the two readings for free.
 * [Stacks Project, Tag 003Z](https://stacks.math.columbia.edu/tag/003Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -120,30 +122,30 @@ private theorem isEquivalence_of_stackification_composite
     {p : A ⥤ D} {q : B ⥤ D} {r : E ⥤ D}
     [p.IsFibered] [q.IsFibered] [r.IsFibered]
     {J : GrothendieckTopology D} {L : A ⥤ B} {H : B ⥤ E}
-    (hL : p.IsFibredOneMorphism q L) (hH : q.IsFibredOneMorphism r H)
-    (hq : q.IsStack J) (hr : r.IsStack J)
+    (hL : (CategoryTheory.Functor.IsFibredOneMorphism p q L)) (hH : (CategoryTheory.Functor.IsFibredOneMorphism q r H))
+    (hq : (CategoryTheory.Functor.IsStack q J)) (hr : (CategoryTheory.Functor.IsStack r J))
     (hmor : ∀ (U : D) (x y : p.Fiber U),
       Presheaf.IsLocallyInjective (J.over U) (hL.morPresheafMap x y) ∧
         Presheaf.IsLocallySurjective (J.over U) (hL.morPresheafMap x y))
     (hobj : ∀ (U : D) (x : q.Fiber U), ∃ R ∈ J U, ∀ ⦃V : D⦄ ⦃f : V ⟶ U⦄,
-      R.arrows f → (Functor.fiberFunctorOfCompEq hL.comp_eq V).essImage
-        (Functor.pullbackFiber q x f))
+      R.arrows f → (CategoryTheory.Functor.fiberFunctorOfCompEq hL.comp_eq V).essImage
+        (CategoryTheory.Functor.pullbackFiber q x f))
     [(L ⋙ H).Full] [(L ⋙ H).Faithful]
     (hcompobj : ∀ (U : D) (x : r.Fiber U), ∃ R ∈ J U, ∀ ⦃V : D⦄ ⦃f : V ⟶ U⦄,
-      R.arrows f → (Functor.fiberFunctorOfCompEq (hL.comp hH).comp_eq V).essImage
-        (Functor.pullbackFiber r x f)) : H.IsEquivalence := by
+      R.arrows f → (CategoryTheory.Functor.fiberFunctorOfCompEq (hL.comp hH).comp_eq V).essImage
+        (CategoryTheory.Functor.pullbackFiber r x f)) : H.IsEquivalence := by
   have hFmor (U : D) (x y : p.Fiber U) :
       Presheaf.IsLocallyInjective (J.over U) ((hL.comp hH).morPresheafMap x y) ∧
         Presheaf.IsLocallySurjective (J.over U) ((hL.comp hH).morPresheafMap x y) := by
-    have := Comma.isIso_morPresheafMap_of_fullyFaithful (hL.comp hH) (U := U) x y
+    have := CategoryTheory.Comma.isIso_morPresheafMap_of_fullyFaithful (hL.comp hH) (U := U) x y
     exact ⟨inferInstance, inferInstance⟩
-  obtain ⟨e⟩ := Functor.Stackification.nonempty_isEquivalenceOver_of_locally_fullyFaithful
+  obtain ⟨e⟩ := CategoryTheory.Functor.Stackification.nonempty_isEquivalenceOver_of_locally_fullyFaithful
     hL hH J hmor hobj hFmor hcompobj hq hr
   exact (CategoryTheory.Equivalence.mk H e.inv e.unitIso.symm e.counitIso).isEquivalence_functor
 
 end Stackification
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### Full faithfulness of an invariant morphism whose relation is its own fibre square -/
@@ -235,24 +237,24 @@ object `U` is `X(U)`: raising the morphism universe leaves the objects, hence th
 private def liftedFiberEquiv (X : AlgebraicSpaces C S hS) (U : BigFppfOver C S hS) :
     (liftedFibredCategory X).p.Fiber U ≃ X.obj.obj (op U) :=
   (show (liftedFibredCategory X).p.Fiber U ≃
-      (PresheafOfCategories.discreteProjection X.obj).Fiber U from Equiv.refl _).trans
-    (PresheafOfCategories.discreteFiberEquiv X.obj U)
+      (CategoryTheory.PresheafOfCategories.discreteProjection X.obj).Fiber U from Equiv.refl _).trans
+    (CategoryTheory.PresheafOfCategories.discreteFiberEquiv X.obj U)
 
 /-- The section of `X` named by an object of a fibre is compatible with restriction: the chosen
 pullback of an object of the fibre over `U` along `f : V ⟶ U` names the restriction along `f` of
 the section it named. -/
 private theorem liftedFiberEquiv_pullbackFiber (X : AlgebraicSpaces C S hS)
     {U V : BigFppfOver C S hS} (f : V ⟶ U) (x : (liftedFibredCategory X).p.Fiber U) :
-    liftedFiberEquiv X V (Functor.pullbackFiber (liftedFibredCategory X).p x f) =
+    liftedFiberEquiv X V (CategoryTheory.Functor.pullbackFiber (liftedFibredCategory X).p x f) =
       X.obj.map f.op (liftedFiberEquiv X U x) := by
-  let pp := PresheafOfCategories.discreteProjection X.obj
+  let pp := CategoryTheory.PresheafOfCategories.discreteProjection X.obj
   let r := (liftedFibredCategory X).p
   let ψ := Functor.IsPreFibered.pullbackMap (p := r) x.property f
   have hlift : pp.IsHomLift f ψ.down :=
     IsHomLift.of_fac' pp f ψ.down (IsHomLift.domain_eq r f ψ)
       (IsHomLift.codomain_eq r f ψ) (IsHomLift.fac' r f ψ)
-  exact PresheafOfCategories.discreteFiberEquiv_eq_map_of_isHomLift X.obj f
-    (show pp.Fiber U from x) (show pp.Fiber V from Functor.pullbackFiber r x f) ψ.down hlift
+  exact CategoryTheory.PresheafOfCategories.discreteFiberEquiv_eq_map_of_isHomLift X.obj f
+    (show pp.Fiber U from x) (show pp.Fiber V from CategoryTheory.Functor.pullbackFiber r x f) ψ.down hlift
 
 /-! ### Stacks 0DU1: the canonical comparison is an equivalence -/
 
@@ -292,9 +294,9 @@ theorem isEquivalence_quotientStackToQuotientSheaf :
   let r := (liftedFibredCategory X).p
   let L := toQuotientStack G
   let H := liftedQuotientStackOfInvariant G φ hφ
-  have hL : p.IsFibredOneMorphism q L := isFibredOneMorphism_toQuotientStack G
-  have hH : q.IsFibredOneMorphism r H :=
-    Functor.Stackification.extendGroupoid_isFibredOneMorphism
+  have hL : (CategoryTheory.Functor.IsFibredOneMorphism p q L) := isFibredOneMorphism_toQuotientStack G
+  have hH : (CategoryTheory.Functor.IsFibredOneMorphism q r H) :=
+    CategoryTheory.Functor.Stackification.extendGroupoid_isFibredOneMorphism
       (isFiberedInGroupoids_quotientPrestack G)
       (isFiberedInGroupoids_quotientStack G)
       (isStack_quotientStack G)
@@ -327,8 +329,8 @@ theorem isEquivalence_quotientStackToQuotientSheaf :
     Space.isLocallySurjective_toQuotientSheaf (Space.groupoidPreRelation G)
   have hcompobj : ∀ (U : BigFppfOver C S hS) (x : r.Fiber U),
       ∃ R ∈ BigFppfOver.topology C S hS U, ∀ ⦃V : BigFppfOver C S hS⦄ ⦃f : V ⟶ U⦄,
-        R.arrows f → (Functor.fiberFunctorOfCompEq (hL.comp hH).comp_eq V).essImage
-          (Functor.pullbackFiber r x f) := by
+        R.arrows f → (CategoryTheory.Functor.fiberFunctorOfCompEq (hL.comp hH).comp_eq V).essImage
+          (CategoryTheory.Functor.pullbackFiber r x f) := by
     intro U x
     let v := liftedFiberEquiv X U x
     refine ⟨Presheaf.imageSieve φ.hom v, Presheaf.imageSieve_mem _ φ.hom v, ?_⟩
@@ -337,7 +339,7 @@ theorem isEquivalence_quotientStackToQuotientSheaf :
     refine ⟨z, ⟨eqToIso ?_⟩⟩
     apply (liftedFiberEquiv X V).injective
     rwa [liftedFiberEquiv_pullbackFiber X f x,
-      show (Functor.fiberFunctorOfCompEq (hL.comp hH).comp_eq V).obj z =
+      show (CategoryTheory.Functor.fiberFunctorOfCompEq (hL.comp hH).comp_eq V).obj z =
         (⟨⟨V, Discrete.mk (φ.hom.app (op V) t)⟩, rfl⟩ : r.Fiber V) from
       Subtype.ext (quotientStackOfInvariant_obj_toQuotientStack G φ hφ z.val)]
   -- The comparison, read in the enlarged universe, is an equivalence.
@@ -369,7 +371,7 @@ theorem nonempty_equivalenceOver_quotientStackToQuotientSheaf :
       e.hom.functor = (quotientStackToQuotientSheaf G hflat hlfp hopen).toFunctor } := by
   -- Stacks 003Z (2): an equivalence of categories over the site has a quasi-inverse over it.
   obtain ⟨g, hg, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over (quotientStack G).p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over (quotientStack G).p
       (fibredCategory C S hS (quotientSheafSpace G hflat hlfp hopen).obj).val.p
       (isFiberedInGroupoids_quotientStack G)
       (fibredCategory C S hS (quotientSheafSpace G hflat hlfp hopen).obj).property
@@ -426,3 +428,4 @@ end Comparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

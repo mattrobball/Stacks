@@ -66,15 +66,17 @@ assertion about the base change of a zero locus along a chart of a stack.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Closed
 
@@ -86,10 +88,10 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eP : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS c f).pt.val.val.p
-    (presheafOfCategories (P ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
   (eQ : StacksRepresentableCFG.EquivalenceOver
     (restrictionSquare.{u, w} B S hS 𝒳 U Z.toFunctor hU hZ Z.ι f 𝒲 c).pt.val.val.p
-    (presheafOfCategories (Q ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
 
 /-- **The square of representing algebraic spaces of the inner square is cartesian.** The inner
 square of `AlgebraicGeometry.Stack.restrictionInnerSquare` is the canonical 2-fibre product of
@@ -113,7 +115,7 @@ theorem isPullback_representingMap_restrictionInnerSquare :
         (twoFibreProductSquareAlgebraicStacks B S hS c f).snd.hom)
       Z.ι := by
   have := isPullback_representingMap_of_isTwoFibreProduct B S hS
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (twoFibreProductSquareAlgebraicStacks B S hS c f).snd.hom
       (algebraicSpaceStackMap.{u, w} B S hS hZ hU Z.ι).hom)
     P Z.toFunctor U Q Q eP (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -140,7 +142,7 @@ theorem exists_iso_representingMap_restrictionInnerSquare_fst (Z' : Subfunctor P
           (restrictionInnerSquare.{u, w} B S hS 𝒳 U Z.toFunctor hU hZ Z.ι f 𝒲 c).fst.hom := by
   subst hZ'
   have h := isPullback_representingMap_restrictionInnerSquare B S hS 𝒳 U hU Z hZ f 𝒲 c P Q eP eQ
-  have h' := (Subfunctor.isPullback_preimage (representingMap B S hS
+  have h' := (CategoryTheory.Subfunctor.isPullback_preimage (representingMap B S hS
     (twoFibreProductSquareAlgebraicStacks B S hS c f).pt.val
     (algebraicSpaceStack.{u, w} B S hS U hU).val P U eP
     (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -162,13 +164,13 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
   (eP : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS c f).pt.val.val.p
-    (presheafOfCategories (P ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
   (eQ : StacksRepresentableCFG.EquivalenceOver
     (restrictionSquare.{u, w} B S hS 𝒳 U
       (Space.vanishingSubfunctor B S hS ⟨U, hU⟩ b).toFunctor hU
       (Space.vanishingSubfunctor_isClosedSubspace B S hS ⟨U, hU⟩ b).1
       (Space.vanishingSubfunctor B S hS ⟨U, hU⟩ b).ι f 𝒲 c).pt.val.val.p
-    (presheafOfCategories (Q ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
 
 /-- The projection `U ×_𝒳 𝒲 ⟶ U` of **Stacks 04SW**, read as a morphism of algebraic spaces. -/
 abbrev chartBaseChangeSpaceProjection :
@@ -223,3 +225,4 @@ end ZeroLocus
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -73,24 +73,24 @@ theorem preimageScalar_comp_restrictPullbackRightDerivedPlusIso_inv
     {V : Y'.Opens} {W : Y''.Opens}
     (hle : f'' ⁻¹ᵁ W ≤ h' ⁻¹ᵁ (f' ⁻¹ᵁ V)) (F' : X'.Modules) (d : ℕ)
     (r : Γ((W : Scheme), ⊤)) :
-    ((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).map
+    ((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).map
           (preimageScalar f'' W r
             ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
               ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F'))) ≫
         (restrictPullbackRightDerivedPlusIso h' hle F' d).inv =
       (restrictPullbackRightDerivedPlusIso h' hle F' d).inv ≫
-        ((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus (d : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) (d : ℤ))).map
           (preimageScalar f'' W r
             ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
               ((Scheme.Modules.pullback h').obj F'))) :=
   comp_two_squares
-    (map_comp_square ((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d)
+    (map_comp_square ((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d)
       ((AlgebraicGeometry.baseScalar ↑Γ((W : Scheme), ⊤)
           (Over.mk ((f'' ∣_ W) ≫ (W : Scheme).toSpecΓ) :
             Over (Spec (CommRingCat.of ↑Γ((W : Scheme), ⊤)))) r).naturality
         (Stacks.Modules.restrictPullbackObjIso h' hle F').inv).symm)
     ((Stacks.DerivedIndexing.rightDerivedIso
-          (moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) d).hom.naturality
+          (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) d).hom.naturality
       (preimageScalar f'' W r
         ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
           ((Scheme.Modules.pullback h').obj F'))))

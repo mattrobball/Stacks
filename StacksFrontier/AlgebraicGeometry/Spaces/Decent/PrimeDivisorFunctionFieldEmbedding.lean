@@ -41,21 +41,23 @@ ring-theoretic conclusions of the same lemma, as
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X)
 
 /-! ### The chart at the generic point of a prime divisor -/
@@ -67,7 +69,7 @@ def PrimeDivisor.genericChart :
 
 /-- The chart at the generic point of a prime divisor is affine. -/
 instance PrimeDivisor.isAffine_genericChart :
-    IsAffine (Z.genericChart B S hS hX hdec).scheme.left.obj :=
+    AlgebraicGeometry.IsAffine (Z.genericChart B S hS hX hdec).scheme.left.obj :=
   (exists_affine_elementaryEtaleNeighborhood' B S hS hX hdec
     (Z.genericPoint B S hS X)).choose_spec.1
 
@@ -76,15 +78,15 @@ include hN in
 locally Noetherian. -/
 theorem PrimeDivisor.isLocallyNoetherian_chart
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)) :
-    IsLocallyNoetherian U.scheme.left.obj :=
-  (exists_atlas_iff_forall_etale B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).mp hN
+    AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj :=
+  (exists_atlas_iff_forall_etale B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX).mp hN
     U.scheme U.toSpace
     ((isEtale_iff_presheaf_of_yoneda B S hS U.toSpace).1 U.etale_toSpace)
 
 include hN in
 /-- The chart at the generic point of a prime divisor is locally Noetherian. -/
 theorem PrimeDivisor.isLocallyNoetherian_genericChart :
-    IsLocallyNoetherian (Z.genericChart B S hS hX hdec).scheme.left.obj :=
+    AlgebraicGeometry.IsLocallyNoetherian (Z.genericChart B S hS hX hdec).scheme.left.obj :=
   Z.isLocallyNoetherian_chart B S hS hX hN (Z.genericChart B S hS hX hdec)
 
 include hInt in
@@ -92,15 +94,15 @@ include hInt in
 reduced. -/
 theorem PrimeDivisor.isReduced_chart
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)) :
-    IsReduced U.scheme.left.obj :=
-  (exists_atlas_iff_forall_etale B S hS X (fun T : Scheme.{u} => IsReduced T) hX).mp
+    AlgebraicGeometry.IsReduced U.scheme.left.obj :=
+  (exists_atlas_iff_forall_etale B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hX).mp
     hInt.hasEtaleLocalProperty_isReduced U.scheme U.toSpace
     ((isEtale_iff_presheaf_of_yoneda B S hS U.toSpace).1 U.etale_toSpace)
 
 include hInt in
 /-- The chart at the generic point of a prime divisor is reduced. -/
 theorem PrimeDivisor.isReduced_genericChart :
-    IsReduced (Z.genericChart B S hS hX hdec).scheme.left.obj :=
+    AlgebraicGeometry.IsReduced (Z.genericChart B S hS hX hdec).scheme.left.obj :=
   Z.isReduced_chart B S hS hX hInt (Z.genericChart B S hS hX hdec)
 
 /-! ### From the chart to the henselian local ring -/
@@ -128,12 +130,12 @@ nonzerodivisors. -/
 theorem PrimeDivisor.nonZeroDivisors_le_comap_neighborhoodSectionsToGenericHenselianLocalRing
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.obj] :
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] :
     (Γ(U.scheme.left.obj, ⊤))⁰ ≤
       ((↥(Z.genericHenselianLocalRing B S hS hX hdec))⁰).comap
         (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U) :=
   fun _ ha => stalkToHenselianLocalRing_mem_nonZeroDivisors B S hS hX hdec Z U
-    (U.scheme.left.obj.nonZeroDivisors_le_comap_germ_top U.point ha)
+    ((AlgebraicGeometry.Scheme.nonZeroDivisors_le_comap_germ_top U.scheme.left.obj U.point ha))
 
 /-- The composite map from the global sections of the chart into the henselian local ring at
 the generic point of a prime divisor carries nonzerodivisors to nonzerodivisors. -/
@@ -151,7 +153,7 @@ divisor. -/
 def PrimeDivisor.neighborhoodTotalFractionRingToGeneric
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.obj] :
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] :
     FractionRing Γ(U.scheme.left.obj, ⊤) →+* Z.genericTotalFractionRing B S hS hX hdec :=
   IsLocalization.map (T := (↥(Z.genericHenselianLocalRing B S hS hX hdec))⁰) _
     (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U)
@@ -214,3 +216,4 @@ def genericFractionEmbedding : GenericFractionEmbedding B S hS hX hdec where
 end AlgebraicGeometry.Space
 
 end
+end Stacks

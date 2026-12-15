@@ -48,8 +48,8 @@ of `X`. -/
 theorem equidimensionalPushforward_closedSubschemeClass
     {P X : (SmoothProjectiveScheme k).FullSubcategory}
     (f : P ⟶ X) {Z : Scheme.{u}} (h : Z ⟶ P.obj.left) [IsClosedImmersion h]
-    [IsClosedImmersion (h ≫ f.hom.left)] {d e : ℕ} (hP : RelativeDimension P.obj.hom d)
-    (hX : RelativeDimension X.obj.hom e) (p q : ℤ) (hq : q = p + e - d) :
+    [IsClosedImmersion (h ≫ f.hom.left)] {d e : ℕ} (hP : AlgebraicGeometry.RelativeDimension P.obj.hom d)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom e) (p q : ℤ) (hq : q = p + e - d) :
     equidimensionalPushforward f d e p q hq (closedSubschemeClass P.obj.hom h p) =
       closedSubschemeClass X.obj.hom (h ≫ f.hom.left) q := by
   funext e'

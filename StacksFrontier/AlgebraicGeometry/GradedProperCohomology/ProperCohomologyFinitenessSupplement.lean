@@ -45,7 +45,7 @@ attribute [local instance]
 runs, for an `A`-algebra `B` and a morphism `f : X ⟶ Spec A`. -/
 abbrev baseChangeScheme (A : Type u) [CommRing A] (B : Type u) [CommRing B] [Algebra A B]
     (f : X ⟶ Spec (.of A)) : Scheme.{u} :=
-  pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f
+  Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f
 
 /-- The structure morphism `f' : X' ⟶ Spec B` of `baseChangeScheme`. It is proper as soon as `f`
 is, properness being stable under base change. -/
@@ -112,7 +112,7 @@ theorem exists_isCoherent_pushforward_baseChange_iso_intCoprod
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F) :
@@ -121,7 +121,7 @@ theorem exists_isCoherent_pushforward_baseChange_iso_intCoprod
       (_ : (relativeSpecQcohEquivalence
           (gradedTildePullbackAlgebraSheaf A 𝒜 f)).functor.obj G ≅
         qcohGradedTildePullbackModule A 𝒜 f F hqc),
-      (baseChangeModuleOfRelativeSpec A 𝒜 f G.obj).IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent (baseChangeModuleOfRelativeSpec A 𝒜 f G.obj)) ∧
       Nonempty ((Scheme.Modules.pushforward
           (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A B))) f)).obj
             (baseChangeModuleOfRelativeSpec A 𝒜 f G.obj) ≅
@@ -143,7 +143,7 @@ def baseChangeRelativeSpecModuleOfFiniteType
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F) :
@@ -162,7 +162,7 @@ def baseChangeModuleAlgIsoOfFiniteType
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F) :
@@ -178,7 +178,7 @@ def baseChangeModuleOfFiniteType
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F) : (baseChangeScheme A B f).Modules :=
@@ -190,11 +190,11 @@ theorem isCoherent_baseChangeModuleOfFiniteType
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F) :
-    (baseChangeModuleOfFiniteType A 𝒜 f F hqc hft).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (baseChangeModuleOfFiniteType A 𝒜 f F hqc hft)) :=
   (exists_isCoherent_pushforward_baseChange_iso_intCoprod A 𝒜 f F hqc
     hft).choose_spec.choose_spec.1
 
@@ -211,7 +211,7 @@ def baseChangeModuleIsoOfFiniteType
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F) :
@@ -235,7 +235,7 @@ on `H^p(X', F')` — restriction of scalars along `(f')^♯` — is carried acro
 @[instance_reducible]
 def gradedCohomologySumModule (A : Type u) [CommRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
     (p : ℕ) (F' : (baseChangeScheme A B f).Modules) (hqc : F'.IsQuasicoherent)
     (e : (Scheme.Modules.pushforward
@@ -297,7 +297,7 @@ def gradedCohomologySumModuleOfFiniteType
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F) (p : ℕ) :
@@ -319,9 +319,9 @@ theorem moduleFinite_gradedCohomologySum_of_iso
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
-    (p : ℕ) (F' : (baseChangeScheme A B f).Modules) [F'.IsCoherent]
+    (p : ℕ) (F' : (baseChangeScheme A B f).Modules) [(Root.SheafOfModules.IsCoherent F')]
     (e : (Scheme.Modules.pushforward
         (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A B))) f)).obj F' ≅
       ∐ fun n : ℤ => pieceModule F n) :
@@ -417,7 +417,7 @@ theorem moduleFinite_gradedCohomologySum_gradedPullback
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule
+    (F : SheafOfModules.GradedModule
       (Stacks.Conormal.gradedPullback f (Stacks.AffineGradedAlgebra.gradedTildeOf A 𝒜)))
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F) (p : ℕ) :

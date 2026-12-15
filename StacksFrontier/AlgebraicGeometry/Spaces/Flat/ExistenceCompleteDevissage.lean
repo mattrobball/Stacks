@@ -103,13 +103,15 @@ schemes are affine.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The conclusion of Stacks 05HU -/
 
@@ -122,34 +124,35 @@ dévissage along `Wᵢ ⟶ T'` over `t'`.
 No finiteness hypothesis on `g` or on `G` appears: the finiteness needed to *state* the
 complete dévissages is existentially bound inside, and the finiteness needed to *produce* them
 is the hypothesis of `AlgebraicGeometry.hasCompleteDevissageCover`. -/
-def HasCompleteDevissageCover {Z T : Scheme.{u}} (g : Z ⟶ T) (G : Z.Modules) (t : T) : Prop :=
-  ∃ (T' : EtaleNeighborhood T t) (_ : T'.IsElementary) (n : ℕ) (W : Fin n → Scheme.{u})
-    (h : ∀ i, W i ⟶ Limits.pullback g T'.toBase) (_ : ∀ i, Etale (h i))
-    (hl : ∀ i, LocallyOfFiniteType (h i ≫ Limits.pullback.snd g T'.toBase))
-    (hq : ∀ i, ((Scheme.Modules.pullback
+def HasCompleteDevissageCover {Z T : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ T) (G : Z.Modules) (t : T) : Prop :=
+  ∃ (T' : EtaleNeighborhood T t) (_ : T'.IsElementary) (n : ℕ) (W : Fin n → AlgebraicGeometry.Scheme.{u})
+    (h : ∀ i, W i ⟶ Limits.pullback g T'.toBase) (_ : ∀ i, AlgebraicGeometry.Etale (h i))
+    (hl : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (h i ≫ Limits.pullback.snd g T'.toBase))
+    (hq : ∀ i, ((AlgebraicGeometry.Scheme.Modules.pullback
       (h i ≫ Limits.pullback.fst g T'.toBase)).obj G).IsQuasicoherent)
-    (ht : ∀ i, ((Scheme.Modules.pullback
+    (ht : ∀ i, ((AlgebraicGeometry.Scheme.Modules.pullback
       (h i ≫ Limits.pullback.fst g T'.toBase)).obj G).IsFiniteType),
     (∀ i, Nonempty (@CompleteDevissage _ _ (h i ≫ Limits.pullback.snd g T'.toBase)
-      ((Scheme.Modules.pullback (h i ≫ Limits.pullback.fst g T'.toBase)).obj G) T'.point
+      ((AlgebraicGeometry.Scheme.Modules.pullback (h i ≫ Limits.pullback.fst g T'.toBase)).obj G) T'.point
       (hl i) (hq i) (ht i))) ∧
       Limits.pullback.snd g T'.toBase ⁻¹' {T'.point} ⊆ ⋃ i, Set.range (h i)
 
 /-- **Stacks Project, Tag 05HU**, in the packaging of
 `AlgebraicGeometry.HasCompleteDevissageCover`. -/
-theorem hasCompleteDevissageCover {Z T : Scheme.{u}} (g : Z ⟶ T) [LocallyOfFiniteType g]
-    [QuasiCompact g] (G : Z.Modules) [G.IsQuasicoherent] [G.IsFiniteType] (t : T) :
+theorem hasCompleteDevissageCover {Z T : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.QuasiCompact g] (G : Z.Modules) [G.IsQuasicoherent] [G.IsFiniteType] (t : T) :
     HasCompleteDevissageCover g G t :=
   exists_etaleNeighborhood_completeDevissage_cover g G t
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_ExistenceCompleteDevissage
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -180,23 +183,23 @@ file for why they are delivered at the chart `U` rather than at `X_{Y'}`. -/
 dévissages are delivered for the affine étale chart of the base change rather than for the base \
 change as an algebraic space: the sources of the covering étale morphisms carry no size bound, \
 so they are not objects of the big fppf site"]
-theorem exists_affineChart_hasCompleteDevissageCover (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_affineChart_hasCompleteDevissageCover (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsFiniteType B S hS f) (F : Modules.{u, u} B S hS X hX)
-    (hFq : F.IsQuasicoherentOnSite) (hFt : SheafOfModules.IsFiniteTypeOnSite F)
+    (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) (hFt : SheafOfModules.IsFiniteTypeOnSite F)
     (y : points B S hS Y) :
     ∃ (Y₁ : BigFppfOver B S hS) (q : yoneda.obj Y₁ ⟶ Y) (U : SmallEtale B S hS X)
       (ĝ : U.obj.left ⟶ Y₁) (hsq : yoneda.map ĝ ≫ q = U.obj.hom ≫ f)
       (w : points B S hS (yoneda.obj Y₁)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) ∧
-      IsAffine (etaleChartScheme B S hS U) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) ∧
+      AlgebraicGeometry.IsAffine (etaleChartScheme B S hS U) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
       pointsMap B S hS (yoneda.obj Y₁) q w = y ∧
       IsSurjective B S hS (Limits.pullback.lift (yoneda.map ĝ) U.obj.hom hsq) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) ∧
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map ĝ) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) ∧
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map ĝ) ∧
       HasCompleteDevissageCover ((BigFppfOver.toScheme B S hS).map ĝ)
         (restrictToChart B S hS hX F U) (pointsToScheme B S hS Y₁ w) := by
   classical
@@ -216,29 +219,29 @@ theorem exists_affineChart_hasCompleteDevissageCover (B : BigFppfSite.{u}) (S : 
       (Limits.pullback q f) hPalg).mp hPqc
   -- `c` itself is étale after every represented base change.
   have hPiso : ∀ ⦃A C : BigFppfOver B S hS⦄ (m : A ⟶ C), IsIso m →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) m := by
     intro A C m hm
     have := hm
-    change Etale ((BigFppfOver.toScheme B S hS).map m)
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m)
     infer_instance
-  have hcP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hcP : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c := by
     have h₁ := hcet X' (𝟙 (yoneda.obj X')) (presheaf_id_of_iso B S hS _ hPiso X')
     rwa [Category.id_comp] at h₁
   -- so is the projection `X ×_Y Y₁ ⟶ X`, being a base change of `q`, and hence so is their
   -- composite, which is therefore an étale chart of `X`.
-  have hsndP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hsndP : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (Limits.pullback.snd q f) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (IsPullback.of_hasPullback q f) hqet
-  have _ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
-  have hcomp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hcomp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
-  have hφP : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hφP : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (c ≫ Limits.pullback.snd q f) :=
     hcomp.comp_mem _ _ hcP hsndP
   set U : SmallEtale B S hS X :=
@@ -253,12 +256,12 @@ theorem exists_affineChart_hasCompleteDevissageCover (B : BigFppfSite.{u}) (S : 
     rw [Category.assoc, Category.assoc, Limits.pullback.condition]
   -- Local finite type of the underlying morphism of schemes: the square of étale charts
   -- `(U, Y₁)` fed to the every-étale-chart form of the finite type hypothesis.
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) :=
     hf.1 U.obj.left Y₁ U.obj.hom q ĝ hφP hqet hsq
   -- Quasi-compactness: both schemes are affine, so the morphism is affine.
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
-  have _ : IsAffine (etaleChartScheme B S hS U) := hX'aff
-  have hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map ĝ) := inferInstance
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
+  have _ : AlgebraicGeometry.IsAffine (etaleChartScheme B S hS U) := hX'aff
+  have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map ĝ) := inferInstance
   refine ⟨Y₁, q, U, ĝ, hsq, w, hY₁aff, hX'aff, hqet, hw, ?_, hlft, hqc, ?_⟩
   · -- The induced morphism into the fibre product is `c`, which is surjective on points.
     have hlift : Limits.pullback.lift (yoneda.map ĝ) U.obj.hom hsq = c := by
@@ -279,3 +282,4 @@ theorem exists_affineChart_hasCompleteDevissageCover (B : BigFppfSite.{u}) (S : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

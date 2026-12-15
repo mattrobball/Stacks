@@ -38,7 +38,7 @@ universe u t
 
 namespace Stacks.RingHomGluing
 
-open CategoryTheory Cech TensorProduct FormalGlueing
+open CategoryTheory Cech _root_.Stacks.Root.Cech TensorProduct FormalGlueing
 
 section Overlap
 

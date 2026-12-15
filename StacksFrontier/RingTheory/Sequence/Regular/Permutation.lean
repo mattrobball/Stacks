@@ -13,6 +13,7 @@ finite module `M` is again `M`-regular — is Mathlib's `IsLocalRing.isRegular_o
 asks only that `M` be a Noetherian module rather than a finite module over a Noetherian ring.
 -/
 
+namespace Stacks
 @[expose] public section
 
 add_to_stacks 00LJ "for a Noetherian module over a local ring" IsLocalRing.isRegular_of_perm
@@ -77,8 +78,8 @@ noncomputable def polySeq (fs : List R) : List (MvPolynomial (Fin fs.length) R) 
 /-- `IsRegular` for the module `R` unfolds to weak regularity plus properness of the
 generated ideal. -/
 private lemma isRegular_iff' (rs : List R) :
-    IsRegular R rs ↔ IsWeaklyRegular R rs ∧ Ideal.ofList rs ≠ ⊤ := by
-  rw [isRegular_iff]
+    RingTheory.Sequence.IsRegular R rs ↔ IsWeaklyRegular R rs ∧ Ideal.ofList rs ≠ ⊤ := by
+  rw [RingTheory.Sequence.isRegular_iff]
   constructor
   · rintro ⟨h1, h2⟩
     exact ⟨h1, fun hc => h2 (by rw [hc, ideal_smul_top])⟩
@@ -277,7 +278,7 @@ private lemma ofList_prefix_eq (fs : List R) (i : Fin fs.length) (α : Fin fs.le
 /-- Descent step: from regularity of all ordered subsequences, `fs.get i` is a nonzerodivisor on
 `R ⧸ kIdeal`. -/
 private lemma isSMulRegular_quot_kIdeal (fs : List R)
-    (h2 : ∀ l' : List R, l' <+ fs → IsRegular R l')
+    (h2 : ∀ l' : List R, l' <+ fs → RingTheory.Sequence.IsRegular R l')
     (i : Fin fs.length) (α : Fin fs.length →₀ ℕ) :
     IsSMulRegular (R ⧸ kIdeal fs.get (Finset.univ.filter (fun j => j.val < i.val)) α)
       (fs.get i) := by
@@ -287,7 +288,7 @@ private lemma isSMulRegular_quot_kIdeal (fs : List R)
     simp only [Bool.and_eq_true, decide_eq_true_eq] at hj; exact hj.left
   set pre := ((List.finRange fs.length).filter P).map fs.get with hpre
   have hsub : pre ++ [fs.get i] <+ fs := prefix_append_sublist fs i P hP
-  have hreg : IsRegular R (pre ++ [fs.get i]) := h2 _ hsub
+  have hreg : RingTheory.Sequence.IsRegular R (pre ++ [fs.get i]) := h2 _ hsub
   have hwr : IsWeaklyRegular R (pre ++ [fs.get i]) := hreg.toIsWeaklyRegular
   rw [isWeaklyRegular_append_iff] at hwr
   obtain ⟨_, hwr2⟩ := hwr
@@ -298,7 +299,7 @@ private lemma isSMulRegular_quot_kIdeal (fs : List R)
 
 open MvPolynomial in
 /-- Central nonzerodivisor step: `C (fs.get i') * X i'` is a nonzerodivisor on `S ⧸ jIdeal`. -/
-private lemma smulReg_gen (fs : List R) (h2 : ∀ l' : List R, l' <+ fs → IsRegular R l')
+private lemma smulReg_gen (fs : List R) (h2 : ∀ l' : List R, l' <+ fs → RingTheory.Sequence.IsRegular R l')
     (i' : Fin fs.length) :
     IsSMulRegular
       (MvPolynomial (Fin fs.length) R ⧸
@@ -342,7 +343,7 @@ private lemma ofList_take_polySeq (fs : List R) (i : Fin (polySeq fs).length) :
 open MvPolynomial in
 /-- Weak regularity of `polySeq fs`. -/
 private lemma weaklyReg_polySeq (fs : List R)
-    (h2 : ∀ l' : List R, l' <+ fs → IsRegular R l') :
+    (h2 : ∀ l' : List R, l' <+ fs → RingTheory.Sequence.IsRegular R l') :
     IsWeaklyRegular (MvPolynomial (Fin fs.length) R) (polySeq fs) := by
   rw [RingTheory.Sequence.isWeaklyRegular_iff_fin]
   intro i
@@ -417,8 +418,8 @@ The weak-regularity half is the monomial-grading induction; the cleanest Mathlib
 identify `S / J_i` with a graded/`Finsupp`-indexed sum and reduce nonzerodivisor-ness on each
 graded piece to hypothesis (2). -/
 private lemma sg_two_to_three (fs : List R) (hfs : Ideal.span {x | x ∈ fs} ≠ ⊤)
-    (h2 : ∀ l' : List R, l' <+ fs → IsRegular R l') :
-    IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs) := by
+    (h2 : ∀ l' : List R, l' <+ fs → RingTheory.Sequence.IsRegular R l') :
+    RingTheory.Sequence.IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs) := by
   rw [isRegular_iff']
   exact ⟨weaklyReg_polySeq fs h2, proper_polySeq fs hfs⟩
 
@@ -472,7 +473,7 @@ open MvPolynomial in
 /-- If `polySeq fs` is a regular sequence, then `fs.get i'` is a nonzerodivisor on
 `R ⧸ kIdeal fs.get {j < i'} α` for every exponent vector `α`. -/
 private lemma smulReg_kIdeal_of_polySeq (fs : List R)
-    (h3 : IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs))
+    (h3 : RingTheory.Sequence.IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs))
     (i' : Fin fs.length) (α : Fin fs.length →₀ ℕ) :
     IsSMulRegular (R ⧸ kIdeal fs.get (Finset.univ.filter (fun j => j.val < i'.val)) α)
       (fs.get i') := by
@@ -528,8 +529,8 @@ recovers the `R`-level nonzerodivisor condition for that subsequence. Formally t
 through the prefix facts of `hw` and `isSMulRegular_quot_kIdeal_of_jIdeal`. Properness of every
 subsequence follows from `hfs` (`ofList_mono`). -/
 private lemma three_to_two (fs : List R) (hfs : Ideal.span {x | x ∈ fs} ≠ ⊤)
-    (h3 : IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs)) :
-    ∀ l' : List R, l' <+ fs → IsRegular R l' := by
+    (h3 : RingTheory.Sequence.IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs)) :
+    ∀ l' : List R, l' <+ fs → RingTheory.Sequence.IsRegular R l' := by
   intro l' hsub
   rw [isRegular_iff']
   -- order-embedding from the sublist
@@ -547,7 +548,7 @@ private lemma three_to_two (fs : List R) (hfs : Ideal.span {x | x ∈ fs} ≠ �
 hypothesis side of Stacks 07DW (2), generalized to modules so that the `(2) → (1)` induction can
 descend through quotient modules `M ⧸ (c)M`. -/
 private def SubReg (M : Type*) [AddCommGroup M] [Module R M] (l : List R) : Prop :=
-  ∀ s : List R, s <+ l → IsRegular M s
+  ∀ s : List R, s <+ l → RingTheory.Sequence.IsRegular M s
 
 /-- `SubReg` passes to sublists. -/
 private lemma SubReg.mono {M : Type*} [AddCommGroup M] [Module R M] {l l' : List R}
@@ -569,8 +570,8 @@ If `[a, b]` is a regular sequence on `M` and `b` is a nonzerodivisor on `M`, the
 regular sequence on `M`. The kernel-isomorphism argument works with `IsSMulRegular`, `QuotSMulTop`,
 and `Submodule.mem_smul_pointwise_iff_exists`, with properness via `Ideal.ofList` permutation. -/
 private lemma reg_swap2_M (M : Type*) [AddCommGroup M] [Module R M] (a b : R)
-    (hab : IsRegular M [a, b]) (hb : IsSMulRegular M b) : IsRegular M [b, a] := by
-  rw [isRegular_iff] at hab ⊢
+    (hab : RingTheory.Sequence.IsRegular M [a, b]) (hb : IsSMulRegular M b) : RingTheory.Sequence.IsRegular M [b, a] := by
+  rw [RingTheory.Sequence.isRegular_iff] at hab ⊢
   obtain ⟨hwab, hpab⟩ := hab
   refine ⟨?_, ?_⟩
   · -- weak regularity of [b,a]
@@ -647,7 +648,7 @@ private lemma subReg_quot (M : Type*) [AddCommGroup M] [Module R M] (l : List R)
       have hcreg : IsSMulRegular M c :=
         hl.isSMulRegular (List.mem_cons_of_mem a (List.getElem_mem hjr))
       -- `[a, c]` is regular on `M`; swap to `[c, a]` to extract that `a` is NZD on `M ⧸ (c)`.
-      have hac : IsRegular M [a, c] := hl _ (hcmem.cons_cons a)
+      have hac : RingTheory.Sequence.IsRegular M [a, c] := hl _ (hcmem.cons_cons a)
       have h1 : IsSMulRegular (QuotSMulTop c M) a := by
         have hca := reg_swap2_M M a c hac hcreg
         rw [isRegular_cons_iff] at hca
@@ -669,7 +670,7 @@ descend to `M ⧸ (c)M` via `subReg_quot` (where the shorter list `l.eraseIdx i`
 equivalent to the tail of `l'`), apply the induction hypothesis, and reassemble with
 `isRegular_cons_iff`. -/
 private lemma subReg_perm_M (M : Type*) [AddCommGroup M] [Module R M] (l : List R)
-    (hl : SubReg M l) (l' : List R) (hperm : l'.Perm l) : IsRegular M l' := by
+    (hl : SubReg M l) (l' : List R) (hperm : l'.Perm l) : RingTheory.Sequence.IsRegular M l' := by
   induction hn : l.length using Nat.strong_induction_on generalizing M l' l with
   | _ n ih =>
     match l', hperm with
@@ -689,7 +690,7 @@ private lemma subReg_perm_M (M : Type*) [AddCommGroup M] [Module R M] (l : List 
       have hlt : n - 1 < n := by
         have : 0 < n := by rw [← hn]; exact List.length_pos_of_mem hcl
         omega
-      have htreg : IsRegular (QuotSMulTop l[i] M) t :=
+      have htreg : RingTheory.Sequence.IsRegular (QuotSMulTop l[i] M) t :=
         ih (n-1) hlt (QuotSMulTop l[i] M) (l.eraseIdx i) hsub t hperm_t hlen
       rw [isRegular_cons_iff]
       refine ⟨hcreg, ?_⟩
@@ -708,8 +709,8 @@ false over a general ring: the two pairwise-regularity facts do not survive inse
 scalars share a divisibility relation, e.g. `R = ℚ[u,v]`, `[uv, v]`. The Stacks induction is
 Noetherian-free.) -/
 private lemma sg_three_to_one (fs : List R) (hfs : Ideal.span {x | x ∈ fs} ≠ ⊤)
-    (h3 : IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs)) :
-    ∀ l' : List R, l'.Perm fs → IsRegular R l' :=
+    (h3 : RingTheory.Sequence.IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs)) :
+    ∀ l' : List R, l'.Perm fs → RingTheory.Sequence.IsRegular R l' :=
   subReg_perm_M R fs (three_to_two fs hfs h3)
 
 /-- **Stacks Tag 07DW (Lemma 10.68.10).** For `fs = [f_1, …, f_r] : List R` whose entries
@@ -720,15 +721,15 @@ the three conditions are equivalent. The proof is the 3-cycle `1 → 2 → 3 →
 @[stacks 07DW]
 theorem tfae_isRegular_perm_sublist_polySeq (fs : List R) (hfs : Ideal.span {x | x ∈ fs} ≠ ⊤) :
     List.TFAE
-      [ ∀ l' : List R, l'.Perm fs → IsRegular R l',
-        ∀ l' : List R, l' <+ fs → IsRegular R l',
-        IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs) ] := by
+      [ ∀ l' : List R, l'.Perm fs → RingTheory.Sequence.IsRegular R l',
+        ∀ l' : List R, l' <+ fs → RingTheory.Sequence.IsRegular R l',
+        RingTheory.Sequence.IsRegular (MvPolynomial (Fin fs.length) R) (polySeq fs) ] := by
   tfae_have 1 → 2 := by
     intro h l' hsub
     -- extend `l'` to a permutation of `fs`
     obtain ⟨rest, hperm⟩ := hsub.exists_perm_append
     -- `(l' ++ rest)` is a permutation of `fs`, hence regular by (1)
-    have hreg : IsRegular R (l' ++ rest) := h _ hperm.symm
+    have hreg : RingTheory.Sequence.IsRegular R (l' ++ rest) := h _ hperm.symm
     rw [isRegular_iff'] at hreg ⊢
     obtain ⟨hwr, _⟩ := hreg
     rw [isWeaklyRegular_append_iff] at hwr
@@ -738,3 +739,4 @@ theorem tfae_isRegular_perm_sublist_polySeq (fs : List R) (hfs : Ideal.span {x |
   tfae_finish
 
 end
+end Stacks

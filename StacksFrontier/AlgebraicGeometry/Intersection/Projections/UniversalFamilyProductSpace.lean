@@ -122,7 +122,7 @@ public theorem exists_iso_pullback_tensorStructureSheafBundle {k : CommRingCat.{
     {S : Scheme.{u}} (π : S ⟶ Spec k) (V : ModuleCat.{u} k) :
     ∃ e : (schemeProjectiveBundle (tensorStructureSheaf π V)
           (isQuasicoherentPieces_of_isQuasicoherent _)).scheme ≅
-        pullback π (schemeProjectiveBundle (AlgebraicGeometry.tilde V)
+        Limits.pullback π (schemeProjectiveBundle (AlgebraicGeometry.tilde V)
           (isQuasicoherentPieces_of_isQuasicoherent _)).toBase,
       e.hom ≫ pullback.fst π (schemeProjectiveBundle (AlgebraicGeometry.tilde V)
           (isQuasicoherentPieces_of_isQuasicoherent _)).toBase =
@@ -173,23 +173,23 @@ of a relative homogeneous spectrum (Tag 01O3) along the structure morphism of `�
 an affine morphism and over which nothing is assumed. -/
 @[stacks 0B2W "the identification 𝐏(V ⊗ 𝒪_𝐏) = 𝐏 × 𝐏(V) over the projective parameter space \
 𝐏 = 𝐏(Eᵛ), the target of r_ψ; the second factor is the projective bundle of Ṽ over Spec k"]
-public theorem exists_iso_pullback_universalEndTarget :
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.exists_iso_pullback_universalEndTarget :
     ∃ e : (Stacks.SymGraded.schemeProjectiveBundle
-          (constantModule k (dualEndSpace k V) V)
+          (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V)
           (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).scheme ≅
-        pullback (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
+        pullback (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V))
           (Stacks.SymGraded.schemeProjectiveBundle
             (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of k) V))
             (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).toBase,
-      e.hom ≫ pullback.fst (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
+      e.hom ≫ pullback.fst (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V))
           (Stacks.SymGraded.schemeProjectiveBundle
             (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of k) V))
             (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).toBase =
         (Stacks.SymGraded.schemeProjectiveBundle
-          (constantModule k (dualEndSpace k V) V)
+          (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V)
           (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).toBase :=
   Stacks.AlgebraicGeometry.ConstantModuleBundle.exists_iso_pullback_tensorStructureSheafBundle
-    (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
+    (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V))
     (ModuleCat.of (CommRingCat.of k) V)
 
 omit [Module.Finite k V] in
@@ -201,22 +201,22 @@ This is the statement `AlgebraicGeometry.ProjectiveSpaceOfModule.isPullback_univ
 over the projective parameter space `𝐏` instead of over the affine cone `𝔸(E)`. -/
 @[stacks 0B2W "the identification 𝐏(V ⊗ 𝒪_𝐏) = 𝐏 × 𝐏(V) as a cartesian square over Spec k, the \
 affine-cone product identification carried over to the projective parameter space 𝐏 = 𝐏(Eᵛ)"]
-public theorem exists_isPullback_universalEndTarget :
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.exists_isPullback_universalEndTarget :
     ∃ q : (Stacks.SymGraded.schemeProjectiveBundle
-          (constantModule k (dualEndSpace k V) V)
+          (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V)
           (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).scheme ⟶
         (Stacks.SymGraded.schemeProjectiveBundle
           (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of k) V))
           (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).scheme,
       IsPullback (Stacks.SymGraded.schemeProjectiveBundle
-          (constantModule k (dualEndSpace k V) V)
+          (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V)
           (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).toBase q
-        (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
+        (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V))
         (Stacks.SymGraded.schemeProjectiveBundle
           (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of k) V))
           (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).toBase :=
   Stacks.AlgebraicGeometry.ConstantModuleBundle.exists_isPullback_tensorStructureSheafBundle
-    (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
+    (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V))
     (ModuleCat.of (CommRingCat.of k) V)
 
 /-- **The universal family is a family over `𝐏` read on the product.** Composing
@@ -225,28 +225,28 @@ identification of the target with `𝐏 × 𝐏(V)`: the first projection of the
 along `r_ψ` and the identification, is the projection of `U(ψ)` to `𝐏`. -/
 @[stacks 0B2W "r_ψ followed by the identification of its target with 𝐏 × 𝐏(V) is a morphism \
 over 𝐏, the first projection of the product"]
-public theorem exists_iso_pullback_universalEndTarget_comp_toBase :
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.exists_iso_pullback_universalEndTarget_comp_toBase :
     ∃ e : (Stacks.SymGraded.schemeProjectiveBundle
-          (constantModule k (dualEndSpace k V) V)
+          (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V)
           (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).scheme ≅
-        pullback (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
+        pullback (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V))
           (Stacks.SymGraded.schemeProjectiveBundle
             (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of k) V))
             (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).toBase,
-      (universalEndSheafProjection k V ≫ e.hom) ≫
-          pullback.fst (projectiveSpaceOfModuleToSpec k (dualEndSpace k V))
+      (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafProjection k V ≫ e.hom) ≫
+          pullback.fst (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V))
             (Stacks.SymGraded.schemeProjectiveBundle
               (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of k) V))
               (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _)).toBase =
-        (universalEndSheafDomain k V).ι ≫
+        (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafDomain k V).ι ≫
           Stacks.SymGraded.schemeProjectiveBundleToBase
-            (twistObj k (dualEndSpace k V)
-              (constantModule k (dualEndSpace k V) V) ((1 : ℕ) : ℤ))
+            (twistObj k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V)
+              (constantModule k (Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.dualEndSpace k V) V) ((1 : ℕ) : ℤ))
             (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent _) := by
-  obtain ⟨e, he⟩ := exists_iso_pullback_universalEndTarget k V
+  obtain ⟨e, he⟩ := Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.exists_iso_pullback_universalEndTarget k V
   refine ⟨e, ?_⟩
   rw [Category.assoc, he]
-  exact universalEndSheafProjection_comp_toBase k V
+  exact Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.universalEndSheafProjection_comp_toBase k V
 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 

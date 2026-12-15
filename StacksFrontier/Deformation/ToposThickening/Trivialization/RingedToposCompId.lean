@@ -29,9 +29,10 @@ structure maps it is `AlgebraicGeometry.RingedToposHom.comp_fSharp_forget` toget
 `fSharp` depends on the underlying morphism of topoi.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w v' u' w'
 
@@ -87,3 +88,4 @@ theorem comp_id (i : RingedToposHom X Y) : i.comp (RingedToposHom.id X) = i := b
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

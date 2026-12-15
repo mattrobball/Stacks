@@ -79,8 +79,8 @@ consume these statements, [Stacks, Tag 09IM] and [Stacks, Tag 08DG], are treated
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open AlgebraicGeometry.RingedSpace.PseudoCoherence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.PerfectComplexes

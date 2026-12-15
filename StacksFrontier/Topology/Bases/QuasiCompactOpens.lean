@@ -27,6 +27,7 @@ quasi-compact opens with quasi-compact pairwise intersections.
 
 @[expose] public section
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- Conclusion (C3) of Stacks 0069: `U` has a cofinal system of finite open coverings by
@@ -119,3 +120,4 @@ theorem locallyCompactSpace_and_isRetrocompact_and_hasCofinalCompactRefinements
     (∀ {U : Set X}, IsOpen U → IsCompact U → HasCofinalCompactRefinements U) :=
   ⟨locallyCompactSpace_of_hasBasisOfCompactOpens h1, isRetrocompact_of_isCompact_isOpen h2,
     hasCofinalCompactRefinements_of_isCompact_isOpen h1 h2⟩
+end Stacks

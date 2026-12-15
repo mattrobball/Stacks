@@ -65,18 +65,20 @@ algebraic stacks and is not available here.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-  (𝒴 : CatFiberedInGroupoids.{u, v', u + 1, w'} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+  (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v', u + 1, w'} (BigFppfOver B S hS))
   (f : 𝒳.val ⥤ᵇ 𝒴.val)
 
 /-- **Stacks 04XT, the relative diagonal criterion.** The relative diagonal of a 1-morphism `f`
@@ -88,7 +90,7 @@ theorem isRepresentableByAlgebraicSpaces_relativeDiagonal_iff :
     IsRepresentableByAlgebraicSpaces B S hS (relativeDiagonalBasedFunctor B S hS 𝒳 𝒴 f) ↔
       ∀ (U : BigFppfOver B S hS)
         (Y : BigFppfOver B U.left.obj U.left.property ⥤
-          TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p f.toFunctor f.toFunctor)
+          CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p f.toFunctor f.toFunctor)
         (hY : Y ⋙ RelProdP 𝒳.val.p 𝒴.val.p f.toFunctor = Over.map U.hom),
         ∃ F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
           IsAlgebraicSpace B U.left.obj U.left.property F ∧
@@ -102,3 +104,4 @@ theorem isRepresentableByAlgebraicSpaces_relativeDiagonal_iff :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

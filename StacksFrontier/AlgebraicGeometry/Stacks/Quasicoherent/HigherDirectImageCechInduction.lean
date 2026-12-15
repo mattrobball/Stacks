@@ -27,9 +27,10 @@ direct images along `f`.
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t
 
@@ -42,14 +43,14 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 abbrev strictChart : 𝒰 ⟶ AlgebraicStacks.strictSource B S hS f :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
     ⟨c.hom.hom.toFunctor, by
-      change CatFiberedInGroupoids.homFunctor c.hom ⋙
-        CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = 𝒰.val.val.p
-      rw [CatFiberedInGroupoids.homFunctor_comp_p, CatFiberedInGroupoids.homFunctor_comp_p]⟩)
+      change CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = 𝒰.val.val.p
+      rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]⟩)
 
 /-- The identity functor, as a 1-morphism from `𝒳` to its strict presentation by `f`. -/
 abbrev toStrictSource : 𝒳 ⟶ AlgebraicStacks.strictSource B S hS f :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    ⟨𝟭 _, CatFiberedInGroupoids.homFunctor_comp_p f.hom⟩)
+    ⟨𝟭 _, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom⟩)
 
 /-- The retargeted chart is smooth when `c` is. -/
 theorem isSmooth_strictChart (hc : AlgebraicStacks.IsSmooth B S hS c) :
@@ -82,3 +83,4 @@ theorem preservedBy_of_cechTerms (M : StackEtaleModuleRule B S hS)
 end AlgebraicGeometry.Stack.StackEtaleModuleRule
 
 end
+end Stacks

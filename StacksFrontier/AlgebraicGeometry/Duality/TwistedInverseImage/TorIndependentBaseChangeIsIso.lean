@@ -34,8 +34,8 @@ at the locally small model is invertible for `K` with quasi-coherent cohomology
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -66,7 +66,7 @@ variable {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S}
 theorem isIso_quasiCoherentDerivedBaseChange_of_standard (sq : g' ≫ f = f' ≫ g)
     (K : quasiCoherentDerivedCategory X)
     (h : IsIso (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap g'.toLRSHom.toShHom
-      f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom (comp_toShHom_of_comm sq)
+      f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm sq)
       (K.obj : @DerivedCategory _ _ _ (HasDerivedCategory.standard
         (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace)))))) :
     IsIso (Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f) (derivedAdjunction f')
@@ -74,12 +74,12 @@ theorem isIso_quasiCoherentDerivedBaseChange_of_standard (sq : g' ≫ f = f' ≫
       (derivedPullbackCompIso g' f ≪≫ eqToIso (congrArg (fun h => derivedPullback h) sq))
       K.obj) := by
   have h' := StacksDraft.DerivedModel.isIso_baseChangeMap_of_isIso_derivedBaseChangeMap _ _ _ _
-    (comp_toShHom_of_comm sq) _ h
+    (AlgebraicGeometry.comp_toShHom_of_comm sq) _ h
   have heq : (derivedPullbackCompIso f' g).hom ≫
       (derivedPullbackCompIso g' f ≪≫ eqToIso (congrArg (fun h => derivedPullback h) sq)).inv =
       (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical f'.toLRSHom.toShHom
           g.toLRSHom.toShHom ≪≫
-        StacksDraft.DerivedModel.derivedPullbackCongr (comp_toShHom_of_comm sq).symm).hom ≫
+        StacksDraft.DerivedModel.derivedPullbackCongr (AlgebraicGeometry.comp_toShHom_of_comm sq).symm).hom ≫
       (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical g'.toLRSHom.toShHom
           f.toLRSHom.toShHom).inv :=
     hom_comp_trans_inv_eq _ _ _ _ (eqToIso_derivedPullback_inv_eq sq _)
@@ -91,19 +91,19 @@ quasi-compact and quasi-separated and `X`, `S'` Tor independent over `S`, the ba
 `Lg^*Rf_*K ⟶ Rf'_*L(g')^*K` of the derived adjunctions is invertible for every `K` in
 `D_QCoh(𝒪_X)` ([Stacks, Tag 08IB]). -/
 theorem isIso_quasiCoherentDerivedBaseChange (sq : IsPullback g' f' f g) [QuasiCompact f]
-    [QuasiSeparated f] (hTor : TorIndependent f g) (K : quasiCoherentDerivedCategory X) :
+    [QuasiSeparated f] (hTor : AlgebraicGeometry.TorIndependent f g) (K : quasiCoherentDerivedCategory X) :
     IsIso (Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f) (derivedAdjunction f')
       (derivedPullbackCompIso f' g)
       (derivedPullbackCompIso g' f ≪≫ eqToIso (congrArg (fun h => derivedPullback h) sq.w))
       K.obj) :=
   isIso_quasiCoherentDerivedBaseChange_of_standard sq.w K
-    (isIso_derivedBaseChangeMap_of_torIndependent sq hTor K.obj fun n =>
+    (AlgebraicGeometry.isIso_derivedBaseChangeMap_of_torIndependent sq hTor K.obj fun n =>
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
         ((homologyFunctorModelIso _ n).app K.obj) (K.property n))
 
 /-- `isIso_quasiCoherentDerivedBaseChange` over affine schemes `S` and `S'`. -/
 theorem isIso_quasiCoherentDerivedBaseChange_of_isAffine (sq : IsPullback g' f' f g)
-    [IsAffine S] [IsAffine S'] [QuasiCompact f] [QuasiSeparated f] (hTor : TorIndependent f g)
+    [IsAffine S] [IsAffine S'] [QuasiCompact f] [QuasiSeparated f] (hTor : AlgebraicGeometry.TorIndependent f g)
     (K : quasiCoherentDerivedCategory X) :
     IsIso (Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f) (derivedAdjunction f')
       (derivedPullbackCompIso f' g)
@@ -184,7 +184,7 @@ theorem isIso_quasiCoherentDerivedBaseChange_app_of_isIso (w : g' ≫ f = f' ≫
       (isQuasicoherent_homology_derivedPullback' g) (isQuasicoherent_homology_derivedPullback' g')
       w).app K) := by
   rw [quasiCoherentDerivedBaseChange_eq_twoSquare]
-  have e := ObjectProperty.map_restrictFullyFaithful_hom (derivedAdjunction f)
+  have e := CategoryTheory.ObjectProperty.map_restrictFullyFaithful_hom (derivedAdjunction f)
     (derivedAdjunction f') (isQuasicoherent_homology_derivedPullback' f) hpushf
     (isQuasicoherent_homology_derivedPullback' f') hpushf'
     (isQuasicoherent_homology_derivedPullback' g) (isQuasicoherent_homology_derivedPullback' g')
@@ -201,7 +201,7 @@ theorem isIso_quasiCoherentDerivedBaseChange_app_of_isIso (w : g' ≫ f = f' ≫
 and quasi-separated and `X`, `S'` Tor independent over `S`, the base change transformation
 `Rf_* ⋙ Lg^* ⟶ L(g')^* ⋙ Rf'_*` of the quasi-coherent derived categories is invertible. -/
 theorem isIso_quasiCoherentDerivedBaseChange_natTrans (sq : IsPullback g' f' f g)
-    [QuasiCompact f] [QuasiSeparated f] (hTor : TorIndependent f g) :
+    [QuasiCompact f] [QuasiSeparated f] (hTor : AlgebraicGeometry.TorIndependent f g) :
     IsIso (quasiCoherentDerivedBaseChange g' f' f g hpushg' hpushf hpushf' hpushg
       (isQuasicoherent_homology_derivedPullback' g) (isQuasicoherent_homology_derivedPullback' g')
       sq.w) := by
@@ -274,7 +274,7 @@ change map `Lf^*Rg_*K ⟶ Rg'_*L(f')^*K` of the adjunctions `Lg^* ⊣ Rg_*` and 
 the quasi-coherent derived categories is invertible for every `K` in `D_QCoh(𝒪_{S'})`
 ([Stacks, Tag 08IB] for the transposed square). -/
 theorem isIso_quasiCoherentDerivedBaseChange_transpose (sq : IsPullback g' f' f g)
-    [QuasiCompact g] [QuasiSeparated g] (hTor : TorIndependent f g)
+    [QuasiCompact g] [QuasiSeparated g] (hTor : AlgebraicGeometry.TorIndependent f g)
     (K : quasiCoherentDerivedCategory S') :
     IsIso (Stacks.CategoryTheory.BaseChange.map
       (quasiCoherentDerivedAdjunction g (isQuasicoherent_homology_derivedPullback' g) hpushg)
@@ -282,7 +282,7 @@ theorem isIso_quasiCoherentDerivedBaseChange_transpose (sq : IsPullback g' f' f 
       (quasiCoherentDerivedPullbackCompIso g' f ≪≫ quasiCoherentDerivedPullbackCongr sq.w)
       (quasiCoherentDerivedPullbackCompIso f' g) K) := by
   have hK := isIso_quasiCoherentDerivedBaseChange sq.flip hTor.symm K
-  have e := ObjectProperty.map_restrictFullyFaithful_hom (derivedAdjunction g)
+  have e := CategoryTheory.ObjectProperty.map_restrictFullyFaithful_hom (derivedAdjunction g)
     (derivedAdjunction g') (isQuasicoherent_homology_derivedPullback' g) hpushg
     (isQuasicoherent_homology_derivedPullback' g') hpushg'
     (isQuasicoherent_homology_derivedPullback' f) (isQuasicoherent_homology_derivedPullback' f')
@@ -300,7 +300,7 @@ square with `g` quasi-compact and quasi-separated and `X`, `S'` Tor independent 
 isomorphism `u : L(f')^*𝟙' ⟶ 𝟙''`, the map `τ : Lf^*Rg_*𝟙' ⟶ Rg'_*L(f')^*𝟙' ⟶ Rg'_*𝟙''` of
 `Stacks.CategoryTheory.BaseChange.transposedUnitBaseChange` is invertible. -/
 theorem isIso_quasiCoherentTransposedUnitBaseChange (sq : IsPullback g' f' f g)
-    [QuasiCompact g] [QuasiSeparated g] (hTor : TorIndependent f g)
+    [QuasiCompact g] [QuasiSeparated g] (hTor : AlgebraicGeometry.TorIndependent f g)
     (o' : quasiCoherentDerivedCategory S') (o'' : quasiCoherentDerivedCategory X')
     (u : (quasiCoherentDerivedPullback' f').obj o' ⟶ o'') [IsIso u] :
     IsIso (Stacks.CategoryTheory.BaseChange.transposedUnitBaseChange
@@ -345,7 +345,7 @@ theorem isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent
     {X' X Y' Y : Scheme.{u}} [CompactSpace X'] [QuasiSeparatedSpace X'] [CompactSpace X]
     [QuasiSeparatedSpace X] [CompactSpace Y'] [QuasiSeparatedSpace Y'] [CompactSpace Y]
     [QuasiSeparatedSpace Y] {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    (sq : IsPullback g' f' f g) (hTor : TorIndependent f g) :
+    (sq : IsPullback g' f' f g) (hTor : AlgebraicGeometry.TorIndependent f g) :
     IsIso (twistedInverseImagePushforwardBaseChange g' f' f g
       (isQuasicoherent_homology_derivedPushforward_of_qcqs g')
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)

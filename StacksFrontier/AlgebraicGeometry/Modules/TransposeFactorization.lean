@@ -94,7 +94,7 @@ public theorem homEquiv_symm_pushforwardCongr {X Y : Scheme.{u}} {f g : X ⟶ Y}
       (pullbackCongr h).inv.app M ≫
         ((pullbackPushforwardAdjunction f).homEquiv M N).symm u := by
   rw [← conjugateEquiv_pullbackCongr_inv h]
-  exact homEquiv_symm_conjugateEquiv _ _ _ u
+  exact CategoryTheory.homEquiv_symm_conjugateEquiv _ _ _ u
 
 /-- **The inverse adjoint transpose along a composite morphism is the transpose along the
 composite adjunction.** For `u : M ⟶ (a ≫ b)_* N`, the transpose along `adj_b.comp adj_a` of `u`
@@ -111,7 +111,7 @@ public theorem homEquiv_symm_pushforwardComp {X Y Z : Scheme.{u}} (a : X ⟶ Y) 
       (pullbackComp a b).hom.app M ≫
         ((pullbackPushforwardAdjunction (a ≫ b)).homEquiv M N).symm u := by
   rw [← Stacks.ModuleSkyscraper.conjugateEquiv_pullbackComp_hom a b]
-  exact homEquiv_symm_conjugateEquiv _ _ _ u
+  exact CategoryTheory.homEquiv_symm_conjugateEquiv _ _ _ u
 
 /-! ### The identification -/
 

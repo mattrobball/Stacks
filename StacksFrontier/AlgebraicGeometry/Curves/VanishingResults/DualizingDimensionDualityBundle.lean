@@ -32,9 +32,10 @@ and equidimensionality hypotheses of that tag.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -61,7 +62,7 @@ public theorem finrank_cohomologyOverField_zero_dualTensorDualizingSheafOverFiel
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E r
-  let : E.IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent E) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank k f E r
   refine Eq.trans ?_ (finrank_hom_dualizingSheafOverField_eq_finrank_cohomologyOverField_one f
     hdim E (Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E))
@@ -75,3 +76,4 @@ public theorem finrank_cohomologyOverField_zero_dualTensorDualizingSheafOverFiel
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -31,6 +31,7 @@ preserved by this conjugation.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Functor
 
 namespace CategoryTheory
@@ -136,3 +137,4 @@ end CompConj
 end Functor
 
 end CategoryTheory
+end Stacks

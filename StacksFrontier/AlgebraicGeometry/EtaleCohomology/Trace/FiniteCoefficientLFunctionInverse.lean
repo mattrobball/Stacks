@@ -37,13 +37,13 @@ theorem coeff_mul_eq_coeff_mul_of_le {S : Type*} [CommRing S] {a a' b b' : Power
   have := Finset.mem_antidiagonal.1 hx
   rw [ha x.1 (by omega), hb x.2 (by omega)]
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
   [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
-  (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  (hfin : ∀ s : GeometricPoint X.obj, Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
-  (hproj : ∀ s : GeometricPoint X.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
+  (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
+  (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
 
 /-- **A power series agreeing with the finite products of the local characteristic series up to
 every degree inverts the L-function.** -/
@@ -64,16 +64,16 @@ theorem mul_lFunctionOfFiniteProjectiveStalks_eq_one [QuasiCompact f] (c : Power
       hfin hproj x, Finset.prod_const_one]
 
 variable [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
 
 /-- **A power series agreeing with the finite products of the local characteristic series up to
 every degree inverts the L-function of a constructible flat sheaf.** -/
 theorem mul_constructibleFlatLFunction_eq_one [QuasiCompact f]
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) (c : PowerSeries Λ)
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) (c : PowerSeries Λ)
     (hc : ∀ N : ℕ, ∃ t : Finset (closedPoints X.obj),
       (∀ x : closedPoints X.obj, residueDegree f x.val ≤ N → x ∈ t) ∧
       ∀ j ≤ N, PowerSeries.coeff j c = PowerSeries.coeff j

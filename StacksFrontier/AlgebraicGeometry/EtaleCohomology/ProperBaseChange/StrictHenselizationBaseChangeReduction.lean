@@ -38,9 +38,9 @@ namespace Stacks.EtaleCohomology
 
 section Lift
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : AlgebraicGeometry.GeometricPoint S)
 
-attribute [local instance] structureSheafStalkToGeometricField_isLocalHom
+attribute [local instance] AlgebraicGeometry.structureSheafStalkToGeometricField_isLocalHom
 
 attribute [local instance] strictHenselizationResidueAlgebra
 
@@ -48,30 +48,30 @@ attribute [local instance] strictHenselizationResidueAlgebra
 point**: it is `Spec Ω ⟶ Spec κ ⟶ Spec(O^{sh})`, the evaluation of étale germs factoring through
 the residue field of the strictly henselian étale local ring. -/
 theorem geometricPointToStrictHenselization_eq :
-    geometricPointToStrictHenselization B S hS s =
+    AlgebraicGeometry.geometricPointToStrictHenselization B S hS s =
       Spec.map (CommRingCat.ofHom (algebraMap
-          (IsLocalRing.ResidueField ↥(etaleLocalRing B S hS s)) s.residueField)) ≫
-        residueFieldPoint ↥(etaleLocalRing B S hS s) := by
+          (IsLocalRing.ResidueField ↥(AlgebraicGeometry.etaleLocalRing B S hS s)) s.residueField)) ≫
+        residueFieldPoint ↥(AlgebraicGeometry.etaleLocalRing B S hS s) := by
   refine Eq.trans ?_ (Spec.map_comp (CommRingCat.ofHom (Ideal.Quotient.mk
-    (IsLocalRing.maximalIdeal ↥(etaleLocalRing B S hS s)))) (CommRingCat.ofHom (algebraMap
-      (IsLocalRing.ResidueField ↥(etaleLocalRing B S hS s)) s.residueField)))
+    (IsLocalRing.maximalIdeal ↥(AlgebraicGeometry.etaleLocalRing B S hS s)))) (CommRingCat.ofHom (algebraMap
+      (IsLocalRing.ResidueField ↥(AlgebraicGeometry.etaleLocalRing B S hS s)) s.residueField)))
   refine congrArg Spec.map ?_
   ext a
   exact (congrArg (fun φ => φ a)
     (IsLocalRing.ResidueField.lift_comp_residue
-      (structureSheafStalkToGeometricField B S hS s))).symm
+      (AlgebraicGeometry.structureSheafStalkToGeometricField B S hS s))).symm
 
 /-- **Base change at the canonical lift of a geometric point to the strict henselization.** For
 a proper `φ` over the strict henselization `Spec(O^{sh}_{S,s})`, the base change map of every
 cartesian square of `φ` over the canonical lift `s̃` of `s` is an isomorphism: `s̃` lies over the
 closed point of the strictly henselian local scheme. -/
 theorem isIso_etaleAbelianBaseChange_geometricPointToStrictHenselization {A Z : Scheme.{u}}
-    (φ : A ⟶ strictHenselization B S hS s) [IsProper φ] (p : Z ⟶ A) (q : Z ⟶ s.source)
-    (sq : IsPullback p q φ (geometricPointToStrictHenselization B S hS s)) :
-    IsIso (etaleAbelianBaseChange.{u, 0} φ (geometricPointToStrictHenselization B S hS s)
+    (φ : A ⟶ AlgebraicGeometry.strictHenselization B S hS s) [IsProper φ] (p : Z ⟶ A) (q : Z ⟶ s.source)
+    (sq : IsPullback p q φ (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)) :
+    IsIso (etaleAbelianBaseChange.{u, 0} φ (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)
       p q sq.w) :=
-  have := etaleLocalRing_strictHenselian B S hS s
-  isIso_etaleAbelianBaseChange_of_strictlyHenselian_of_eq ↥(etaleLocalRing B S hS s) φ
+  have := AlgebraicGeometry.etaleLocalRing_strictHenselian B S hS s
+  isIso_etaleAbelianBaseChange_of_strictlyHenselian_of_eq ↥(AlgebraicGeometry.etaleLocalRing B S hS s) φ
     s.residueField p q _ (geometricPointToStrictHenselization_eq B S hS s) sq
 
 end Lift
@@ -81,33 +81,33 @@ proper and `s` a geometric point of `S`. If the base change map of the square of
 strict henselization `π` becomes an isomorphism after inverse image along the canonical lift `s̃`,
 then the base change map of every cartesian square of `φ` over `s` is an isomorphism. -/
 theorem isIso_etaleAbelianBaseChange_geometricPoint_of_strictHenselization
-    (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (s : GeometricPoint S)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (s : AlgebraicGeometry.GeometricPoint S)
     {A Z : Scheme.{u}} (φ : A ⟶ S) [IsProper φ]
     (hsh : ∀ K : Sheaf A.smallEtaleTopology AddCommGrpCat.{u + 1},
-      IsIso ((etaleAbelianInverseImage.{u, 0} (geometricPointToStrictHenselization B S hS s)).map
-        ((etaleAbelianBaseChange.{u, 0} φ (strictHenselizationToBase B S hS s)
-          (pullback.fst φ (strictHenselizationToBase B S hS s))
-          (pullback.snd φ (strictHenselizationToBase B S hS s)) pullback.condition).app K)))
+      IsIso ((etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)).map
+        ((etaleAbelianBaseChange.{u, 0} φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)
+          (pullback.fst φ (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+          (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)) pullback.condition).app K)))
     (p : Z ⟶ A) (q : Z ⟶ s.source) (sqs : IsPullback p q φ s.hom) :
     IsIso (etaleAbelianBaseChange.{u, 0} φ s.hom p q sqs.w) := by
-  have hx := geometricPointToStrictHenselization_comp B S hS s
-  have hk : p ≫ φ = (q ≫ geometricPointToStrictHenselization B S hS s) ≫
-      strictHenselizationToBase B S hS s := by
+  have hx := AlgebraicGeometry.geometricPointToStrictHenselization_comp B S hS s
+  have hk : p ≫ φ = (q ≫ AlgebraicGeometry.geometricPointToStrictHenselization B S hS s) ≫
+      AlgebraicGeometry.strictHenselizationToBase B S hS s := by
     rw [Category.assoc, hx]; exact sqs.w
   obtain ⟨k, hkfst, hksnd⟩ :=
-    (IsPullback.of_hasPullback φ (strictHenselizationToBase B S hS s)).exists_lift p _ hk
-  have sqs' : IsPullback (k ≫ pullback.fst φ (strictHenselizationToBase B S hS s)) q φ
-      (geometricPointToStrictHenselization B S hS s ≫ strictHenselizationToBase B S hS s) := by
+    (IsPullback.of_hasPullback φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)).exists_lift p _ hk
+  have sqs' : IsPullback (k ≫ pullback.fst φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)) q φ
+      (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s ≫ AlgebraicGeometry.strictHenselizationToBase B S hS s) := by
     rw [hkfst, hx]
     exact sqs
-  have sqU : IsPullback k q (pullback.snd φ (strictHenselizationToBase B S hS s))
-      (geometricPointToStrictHenselization B S hS s) :=
+  have sqU : IsPullback k q (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+      (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s) :=
     IsPullback.of_right sqs' hksnd (IsPullback.of_hasPullback φ _)
   have hU := isIso_etaleAbelianBaseChange_geometricPointToStrictHenselization B S hS s
-    (pullback.snd φ (strictHenselizationToBase B S hS s)) k q sqU
+    (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)) k q sqU
   exact isIso_etaleAbelianBaseChange_of_paste_of_isIso_inverseImage.{u, 0}
-    (strictHenselizationToBase B S hS s) φ (pullback.snd φ _) (pullback.fst φ _)
-    (geometricPointToStrictHenselization B S hS s) q k pullback.condition sqU.w s.hom hx.symm p
+    (AlgebraicGeometry.strictHenselizationToBase B S hS s) φ (pullback.snd φ _) (pullback.fst φ _)
+    (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s) q k pullback.condition sqU.w s.hom hx.symm p
     hkfst.symm sqs.w hsh hU
 
 /-- **Base change for a proper direct image, from the strict henselization.** Suppose that for
@@ -117,16 +117,16 @@ of `φ` over the strict henselization `π : Spec(O^{sh}_{S,s}) ⟶ S` (taken in 
 `s̃` of `s`. Then the base change map `g^{-1} f_* ⟶ f'_* (g')^{-1}` of abelian étale sheaves is an
 isomorphism for every cartesian square with `f` proper. -/
 theorem isIso_etaleAbelianBaseChange_of_isProper_of_strictHenselization
-    (hsh : ∀ ⦃A S : Scheme.{u}⦄ (φ : A ⟶ S), IsProper φ → ∀ (s : GeometricPoint S)
+    (hsh : ∀ ⦃A S : Scheme.{u}⦄ (φ : A ⟶ S), IsProper φ → ∀ (s : AlgebraicGeometry.GeometricPoint S)
       (K : Sheaf A.smallEtaleTopology AddCommGrpCat.{u + 1}),
-      IsIso ((etaleAbelianInverseImage.{u, 0} (geometricPointToStrictHenselization
-          (BigEtaleSite.containing S) S (BigEtaleSite.contains_containing S) s)).map
-        ((etaleAbelianBaseChange.{u, 0} φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-            (BigEtaleSite.contains_containing S) s)
-          (pullback.fst φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-            (BigEtaleSite.contains_containing S) s))
-          (pullback.snd φ (strictHenselizationToBase (BigEtaleSite.containing S) S
-            (BigEtaleSite.contains_containing S) s)) pullback.condition).app K)))
+      IsIso ((etaleAbelianInverseImage.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization
+          (AlgebraicGeometry.BigEtaleSite.containing S) S (AlgebraicGeometry.BigEtaleSite.contains_containing S) s)).map
+        ((etaleAbelianBaseChange.{u, 0} φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+            (AlgebraicGeometry.BigEtaleSite.contains_containing S) s)
+          (pullback.fst φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+            (AlgebraicGeometry.BigEtaleSite.contains_containing S) s))
+          (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase (AlgebraicGeometry.BigEtaleSite.containing S) S
+            (AlgebraicGeometry.BigEtaleSite.contains_containing S) s)) pullback.condition).app K)))
     {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X)
     (f' : X' ⟶ Y') (sq : IsPullback g' f' f g) :
     IsIso (etaleAbelianBaseChange.{u, 0} f g g' f' sq.w) :=
@@ -134,7 +134,7 @@ theorem isIso_etaleAbelianBaseChange_of_isProper_of_strictHenselization
     (fun _ S _ φ hφ s p q sqs ↦
       have := hφ
       isIso_etaleAbelianBaseChange_geometricPoint_of_strictHenselization
-        (BigEtaleSite.containing S) (BigEtaleSite.contains_containing S) s φ (hsh φ hφ s) p q sqs)
+        (AlgebraicGeometry.BigEtaleSite.containing S) (AlgebraicGeometry.BigEtaleSite.contains_containing S) s φ (hsh φ hφ s) p q sqs)
     f inferInstance g g' f' sq
 
 end Stacks.EtaleCohomology

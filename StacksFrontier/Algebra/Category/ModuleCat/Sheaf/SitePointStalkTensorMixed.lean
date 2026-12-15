@@ -75,7 +75,7 @@ as `Stacks.SheafOfModules.SitePointStalkSheafify` records for its own statements
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe w v u
 

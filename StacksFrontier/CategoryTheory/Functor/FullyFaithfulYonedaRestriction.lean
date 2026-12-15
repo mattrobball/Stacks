@@ -19,24 +19,26 @@ an isomorphism of functors `C ⥤ Cᵒᵖ ⥤ Type v`, not a family of isomorphi
 * `CategoryTheory.Functor.FullyFaithful.yonedaRestrictionIso`: the identification.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] {E : Type u} [Category.{v} E] {K : C ⥤ E}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {E : Type u} [CategoryTheory.Category.{v} E] {K : C ⥤ E}
 
 /-- **Yoneda's lemma for a full subcategory.** For a fully faithful `K`, the presheaf
 represented by `K.obj c` restricts along `K` to the presheaf represented by `c`, naturally
 in `c`. -/
 @[simps! hom_app_app]
 def Functor.FullyFaithful.yonedaRestrictionIso (hK : K.FullyFaithful) :
-    K ⋙ yoneda ⋙ (Functor.whiskeringLeft Cᵒᵖ Eᵒᵖ (Type v)).obj K.op ≅ yoneda :=
-  NatIso.ofComponents
-    (fun _ ↦ NatIso.ofComponents (fun _ ↦ hK.homEquiv.symm.toIso) (by
+    K ⋙ CategoryTheory.yoneda ⋙ (CategoryTheory.Functor.whiskeringLeft Cᵒᵖ Eᵒᵖ (Type v)).obj K.op ≅ CategoryTheory.yoneda :=
+  CategoryTheory.NatIso.ofComponents
+    (fun _ ↦ CategoryTheory.NatIso.ofComponents (fun _ ↦ hK.homEquiv.symm.toIso) (by
       intro _ _ _
       ext _
       apply hK.map_injective
@@ -50,3 +52,4 @@ def Functor.FullyFaithful.yonedaRestrictionIso (hK : K.FullyFaithful) :
 end CategoryTheory
 
 end
+end Stacks

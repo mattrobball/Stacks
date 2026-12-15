@@ -32,7 +32,7 @@ universe u
 namespace Stacks.RigidifiedPicard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-  [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
+  [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
   (hdimX : topologicalKrullDim X ≤ 1)
   (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (P : Grp (Over (Spec (.of k))))
@@ -44,7 +44,7 @@ def mkElt {T : Over (Spec (.of k))} (c : Stacks.Picard.ofScheme (bc f T))
     (functor f σ hσ ⋙ forget GrpCat).obj (op T) :=
   Multiplicative.ofAdd (mkGroup f σ hσ c hc)
 
-omit [IsProper f] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- The rigidified class underlying `mkElt f σ hσ c hc` is `c`. -/
 theorem classOfElt_mkElt {T : Over (Spec (.of k))} (c : Stacks.Picard.ofScheme (bc f T))
     (hc : Stacks.Picard.schemePullbackClass (bcSection f σ hσ T) c = 0) :
@@ -55,7 +55,7 @@ include hdimX in
 /-- **A rational point of the Picard scheme of any degree.** -/
 theorem exists_point_degree_eq (d : ℤ) :
     ∃ r : Over.mk (𝟙 (Spec (.of k))) ⟶ P.X, ∀ s,
-      relativeInvertibleDegreeHomAt (bcProj f (Over.mk (𝟙 (Spec (.of k)))))
+      AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f (Over.mk (𝟙 (Spec (.of k)))))
         (topologicalKrullDim_fiber_bcProj_le f hdim _) s
           (classOfElt f σ hσ (homElt f σ hσ P e r)) = d := by
   obtain ⟨θ, hθ⟩ := exists_degree_eq f hdimX hdim σ hσ 1
@@ -76,13 +76,13 @@ theorem nonempty_degreeLocusOver_iso_zero (d : ℤ) :
   rw [add_neg_cancel] at i
   exact ⟨i⟩
 
-omit [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- **`P⁰` is isomorphic over `k` to every group scheme representing `Pic⁰_{X/k,σ}`.** -/
 theorem nonempty_degreeLocusOver_zero_iso (A : Grp (Over (Spec (.of k))))
     (eA : yonedaGrp.obj A ≅ functorZero f hdim σ hσ) :
     Nonempty (degreeLocusOver f hdim σ hσ P e 0 ≅ A.X) :=
   ⟨(degreeLocusZeroRepresentableBy f hdim σ hσ P e).uniqueUpToIso
-    (Functor.representableByEquiv.symm (representingIsoOfGrp A eA))⟩
+    (Functor.representableByEquiv.symm (AlgebraicGeometry.representingIsoOfGrp A eA))⟩
 
 include hdimX in
 /-- **Every degree component of the Picard scheme is isomorphic over `k` to every group scheme
@@ -105,24 +105,24 @@ private theorem nonempty_left_mk_id : Nonempty (Over.mk (𝟙 (Spec (.of k)))).l
 
 /-- A proper variety structure transfers along an isomorphism over `k`. -/
 theorem isProperVariety_of_iso {Y Z : Over (Spec (.of k))} (i : Y ≅ Z)
-    [IsProperVariety k Z.hom] : IsProperVariety k Y.hom := by
+    [AlgebraicGeometry.IsProperVariety k Z.hom] : AlgebraicGeometry.IsProperVariety k Y.hom := by
   have hw : i.hom.left ≫ Z.hom = Y.hom := Over.w i.hom
   have := isIso_left_hom_of_iso i
   have : Nonempty Y.left := by
     have : Nonempty Z.left := IsIntegral.nonempty
     obtain ⟨z⟩ := this
     exact ⟨i.inv.left z⟩
-  have : IsIntegral Y.left := isIntegral_of_isOpenImmersion i.hom.left
+  have : AlgebraicGeometry.IsIntegral Y.left := isIntegral_of_isOpenImmersion i.hom.left
   rw [← hw]
-  exact (isProperVariety_iff k _).2 ⟨⟨⟩, inferInstance⟩
+  exact (AlgebraicGeometry.isProperVariety_iff k _).2 ⟨⟨⟩, inferInstance⟩
 
 include hdimX in
 /-- **[Stacks, Tag 0BA0] (1), for one component**: given a group scheme `A` representing
 `Pic⁰_{X/k,σ}` which is an abelian variety, every degree component `P^d` of the Picard scheme is a
 proper variety over `k`, and it is isomorphic to `A`. -/
 theorem isProperVariety_degreeLocus (A : Grp (Over (Spec (.of k))))
-    (eA : yonedaGrp.obj A ≅ functorZero f hdim σ hσ) [IsAbelianVariety k A.X] (d : ℤ) :
-    IsProperVariety k ((degreeLocus f hdim σ hσ P e d).ι ≫ P.X.hom) := by
+    (eA : yonedaGrp.obj A ≅ functorZero f hdim σ hσ) [AlgebraicGeometry.IsAbelianVariety k A.X] (d : ℤ) :
+    AlgebraicGeometry.IsProperVariety k ((degreeLocus f hdim σ hσ P e d).ι ≫ P.X.hom) := by
   obtain ⟨i⟩ := nonempty_degreeLocusOver_iso f hdimX hdim σ hσ P e A eA d
   exact isProperVariety_of_iso i
 
@@ -152,7 +152,7 @@ theorem topologicalKrullDim_degreeLocus_eq {g : ℕ} [SmoothOfRelativeDimension 
     HasRingHomProperty.instIsZariskiLocalAtSource
   have : SmoothOfRelativeDimension g ((degreeLocus f hdim σ hσ P e d).ι ≫ P.X.hom) :=
     IsZariskiLocalAtSource.comp ‹_› _
-  exact topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field g
+  exact AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field g
     ((degreeLocus f hdim σ hσ P e d).ι ≫ P.X.hom)
 
 /-! ### Rational points of `P^d` (Stacks 0BA0 (2)) -/
@@ -161,12 +161,12 @@ theorem topologicalKrullDim_degreeLocus_eq {g : ℕ} [SmoothOfRelativeDimension 
 abbrev toBcId : X ⟶ bc f (Over.mk (𝟙 (Spec (.of k)))) :=
   pullback.lift (𝟙 X) f (by simp)
 
-omit [IsProper f] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- `toBcId f` is a section of the first projection of the base change onto `X`. -/
 theorem toBcId_fst : toBcId f ≫ pullback.fst f (Over.mk (𝟙 (Spec (.of k)))).hom = 𝟙 X :=
   pullback.lift_fst _ _ _
 
-omit [IsProper f] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- The identification `toBcId f` of `X` with its base change along the identity is an
 isomorphism. -/
 theorem isIso_toBcId : IsIso (toBcId f) := by
@@ -181,15 +181,15 @@ theorem isIso_toBcId : IsIso (toBcId f) := by
 def pointClassOf (r : Over.mk (𝟙 (Spec (.of k))) ⟶ P.X) : Stacks.Picard.ofScheme X :=
   Stacks.Picard.schemePullbackClass (toBcId f) (classOfElt f σ hσ (homElt f σ hσ P e r))
 
-omit [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- The fibrewise degree of the class of a rational point `r` of `P` equals the degree on `X` of
 `pointClassOf f σ hσ P e r`. -/
 theorem degree_pointClassOf (r : Over.mk (𝟙 (Spec (.of k))) ⟶ P.X)
     (s : (Over.mk (𝟙 (Spec (.of k)))).left) :
-    relativeInvertibleDegreeHomAt (bcProj f (Over.mk (𝟙 (Spec (.of k)))))
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f (Over.mk (𝟙 (Spec (.of k)))))
         (topologicalKrullDim_fiber_bcProj_le f hdim _) s
         (classOfElt f σ hσ (homElt f σ hσ P e r)) =
-      invertibleCurveDegreeHom k f hdimX (pointClassOf f σ hσ P e r) := by
+      AlgebraicGeometry.invertibleCurveDegreeHom k f hdimX (pointClassOf f σ hσ P e r) := by
   have hiso := isIso_toBcId f
   have hc : classOfElt f σ hσ (homElt f σ hσ P e r) = Stacks.Picard.schemePullbackClass
       (pullback.fst f (Over.mk (𝟙 (Spec (.of k)))).hom) (pointClassOf f σ hσ P e r) := by
@@ -201,7 +201,7 @@ theorem degree_pointClassOf (r : Over.mk (𝟙 (Spec (.of k))) ⟶ P.X)
   rw [hc, relativeInvertibleDegreeHomAt_fst f hdim _ _ s, relativeInvertibleDegreeHomAt_spec f
     hdimX hdim]
 
-omit [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 include hdimX in
 /-- **[Stacks, Tag 0BA0] (2): the `k`-rational points of `P^d` are the invertible modules of
 degree `d` on `X`**: `r ↦ [r^*𝒫_univ]` is a bijection from the rational points of `P` landing in
@@ -209,7 +209,7 @@ degree `d` on `X`**: `r ↦ [r^*𝒫_univ]` is a bijection from the rational poi
 theorem bijOn_pointClassOf (d : ℤ) :
     Set.BijOn (pointClassOf f σ hσ P e)
       {r | Set.range r.left ⊆ (degreeLocus f hdim σ hσ P e d : Set P.X.left)}
-      {c | invertibleCurveDegreeHom k f hdimX c = d} := by
+      {c | AlgebraicGeometry.invertibleCurveDegreeHom k f hdimX c = d} := by
   have hiso := isIso_toBcId f
   obtain ⟨s₀⟩ := nonempty_left_mk_id (k := k)
   refine ⟨fun r hr => ?_, fun r _ r' _ h => ?_, fun c hc => ?_⟩
@@ -230,7 +230,7 @@ theorem bijOn_pointClassOf (d : ℤ) :
         toBcId_fst, Stacks.Picard.schemePullbackClass_id]
     refine ⟨eltHom f σ hσ P e (mkElt f σ hσ c' hc'), ?_, hpc⟩
     refine (range_subset_degreeLocus_iff f hdim σ hσ P e _ d).2 fun s => ?_
-    change relativeInvertibleDegreeHomAt _ _ s (classOfElt f σ hσ (homElt f σ hσ P e
+    change AlgebraicGeometry.relativeInvertibleDegreeHomAt _ _ s (classOfElt f σ hσ (homElt f σ hσ P e
       (eltHom f σ hσ P e (mkElt f σ hσ c' hc')))) = d
     rw [degree_pointClassOf f hdimX hdim σ hσ P e _ s, hpc]
     exact hc

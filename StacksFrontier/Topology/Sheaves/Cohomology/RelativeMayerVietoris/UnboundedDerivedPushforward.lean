@@ -73,7 +73,7 @@ complexes rather than leaving both to be proved by hand.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -199,7 +199,7 @@ derived functor on that complex. -/
 private def derivedComparison :
     F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q ⟶
       DerivedCategory.Q ⋙ R :=
-  Functor.cochainRightDerivedUnit (quotientMapComplexIso F).hom a
+  CategoryTheory.Functor.cochainRightDerivedUnit (quotientMapComplexIso F).hom a
 
 private lemma derivedComparison_app
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ) :
@@ -208,7 +208,7 @@ private lemma derivedComparison_app
         (ComplexShape.up ℤ)).obj K) ≫
       R.map ((DerivedCategory.quotientCompQhIso
         (SheafOfModules.{u} (structureSheafRing X))).hom.app K) :=
-  Functor.cochainRightDerivedUnit_app _ _ _
+  CategoryTheory.Functor.cochainRightDerivedUnit_app _ _ _
 
 private lemma isIso_derivedComparison_app
     (I : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ)
@@ -216,7 +216,7 @@ private lemma isIso_derivedComparison_app
       (ComplexShape.up ℤ)).obj I))) :
     IsIso ((derivedComparison F R a).app I) := by
   have := h
-  exact Functor.isIso_cochainRightDerivedUnit_app _ _ I
+  exact CategoryTheory.Functor.isIso_cochainRightDerivedUnit_app _ _ I
 
 /-- The comparison is invertible at a K-injective complex. -/
 private lemma isIso_derivedComparison_app_of_isKInjective
@@ -253,7 +253,7 @@ private lemma isRightDerivedFunctor_derivedComparison
     R.IsRightDerivedFunctor (derivedComparison F R a)
       (HomologicalComplex.quasiIso (SheafOfModules.{u} (structureSheafRing X))
         (ComplexShape.up ℤ)) :=
-  Functor.isRightDerivedFunctor_cochainRightDerivedUnit (quotientMapComplexIso F).hom a
+  CategoryTheory.Functor.isRightDerivedFunctor_cochainRightDerivedUnit (quotientMapComplexIso F).hom a
 
 variable {G : SheafOfModules.{u} (structureSheafRing X) ⥤ SheafOfModules.{u} (structureSheafRing Y)}
   [G.Additive]
@@ -1115,7 +1115,7 @@ private to this file.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

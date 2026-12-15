@@ -67,18 +67,20 @@ generality as the definition.
 * [Stacks Project, Tag 0DF1](https://stacks.math.columbia.edu/tag/0DF1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 041G.** A family of open immersions whose images cover every point of the
 target. -/
 @[stacks 041G]
-abbrev IsZariskiCovering (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsZariskiCovering (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (I : Type v) (Xᵢ : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (f : ∀ i, Xᵢ i ⟶ X) : Prop :=
@@ -90,12 +92,12 @@ abbrev IsZariskiCovering (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains
 /-- **Stacks 041H.** An isomorphism gives a singleton Zariski covering. -/
 @[stacks 041H "isomorphism_cover"]
 theorem isZariskiCovering_of_isIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (f : X' ⟶ X) [IsIso f] :
     IsZariskiCovering B S hS PUnit (fun _ => X') (fun _ => f) :=
   ⟨fun _ => (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))).of_isIso f, fun x =>
     ⟨PUnit.unit, pointsMap B S hS X (inv f) x,
       Quot.inductionOn x (fun p => by
@@ -105,7 +107,7 @@ theorem isZariskiCovering_of_isIso
 Zariski covering. -/
 @[stacks 041H "composition_cover"]
 theorem isZariskiCovering_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (I : Type v) (J : I → Type w)
     (Xᵢ : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -118,7 +120,7 @@ theorem isZariskiCovering_comp
       (fun p => Xᵢⱼ p.1 p.2) (fun p => g p.1 p.2 ≫ f p.1) := by
   refine ⟨fun ⟨i, j⟩ => ?_, fun x => ?_⟩
   · have _ : ((@AlgebraicGeometry.IsOpenImmersion.{u} :
-        MorphismProperty Scheme.{u}).inverseImage
+        MorphismProperty AlgebraicGeometry.Scheme.{u}).inverseImage
           (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition _
     exact MorphismProperty.comp_mem _ _ _ ((hg i).1 j) (hf.1 i)
@@ -135,7 +137,7 @@ the fibre products of a Zariski covering `{Xᵢ ⟶ X}` with a morphism `g : X' 
 Zariski covering of `X'`. -/
 @[stacks 041H "base_change_cover"]
 theorem isZariskiCovering_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (I : Type v) (Xᵢ : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (f : ∀ i, Xᵢ i ⟶ X) (g : X' ⟶ X)
@@ -145,7 +147,7 @@ theorem isZariskiCovering_pullback
   refine ⟨fun i => ?_, fun x => ?_⟩
   · exact (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
       (IsPullback.of_hasPullback g (f i)).flip (h.1 i)
   · obtain ⟨i, y, hy⟩ := h.2 (pointsMap B S hS X' g x)
@@ -156,7 +158,7 @@ theorem isZariskiCovering_pullback
 /-- **Stacks 0DF1.** Every Zariski covering of algebraic spaces is an étale covering. -/
 @[stacks 0DF1]
 lemma isEtaleCovering_of_isZariskiCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {I : Type v} {Xᵢ : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : ∀ i, Xᵢ i ⟶ X}
@@ -166,7 +168,7 @@ lemma isEtaleCovering_of_isZariskiCovering
     IsEtaleCovering B S hS Xᵢ f := by
   refine ⟨hX, hXᵢ, ?_, ?_⟩
   · let Q := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
     have _ : Q.IsStableUnderComposition :=
       MorphismProperty.IsStableUnderComposition.inverseImage _
@@ -181,3 +183,4 @@ lemma isEtaleCovering_of_isZariskiCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

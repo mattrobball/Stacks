@@ -56,13 +56,15 @@ and are the successive differences of a decreasing chain of closed subsets
 * [Stacks Project, Tag 03UZ](https://stacks.math.columbia.edu/tag/03UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Filtration
 
@@ -125,7 +127,7 @@ section Irreducible
 variable {α : Type*} [TopologicalSpace α]
 
 /-- A nonempty relatively open part of an irreducible set is irreducible. -/
-public theorem _root_.IsIrreducible.open_inter {L V : Set α} (hL : IsIrreducible L) (hV : IsOpen V)
+public theorem _root_.Stacks.IsIrreducible.open_inter {L V : Set α} (hL : IsIrreducible L) (hV : IsOpen V)
     (hne : (V ∩ L).Nonempty) : IsIrreducible (V ∩ L) := by
   have : IrreducibleSpace L := Subtype.irreducibleSpace hL
   have h : IsPreirreducible ((Subtype.val : L → α) ⁻¹' V) :=
@@ -194,28 +196,28 @@ section Smooth
 
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- A morphism into a reduced scheme which is surjective and whose composite with an immersion is
 an immersion is an isomorphism. -/
-private theorem isIso_of_comp_isImmersion_of_range_eq_univ {X Y Z : Scheme.{u}} (g : X ⟶ Y)
-    (h : Y ⟶ Z) [IsImmersion (g ≫ h)] [IsReduced Y] [IsImmersion h]
+private theorem isIso_of_comp_isImmersion_of_range_eq_univ {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    (h : Y ⟶ Z) [AlgebraicGeometry.IsImmersion (g ≫ h)] [AlgebraicGeometry.IsReduced Y] [AlgebraicGeometry.IsImmersion h]
     (hsurj : Set.range g = Set.univ) : IsIso g := by
-  have : IsImmersion g := IsImmersion.of_comp g h
-  have : Surjective g := ⟨Set.range_eq_univ.mp hsurj⟩
-  have : IsClosedImmersion g := .of_isPreimmersion _ (by rw [hsurj]; exact isClosed_univ)
-  exact isIso_of_isClosedImmersion_of_surjective g
+  have : AlgebraicGeometry.IsImmersion g := AlgebraicGeometry.IsImmersion.of_comp g h
+  have : AlgebraicGeometry.Surjective g := ⟨Set.range_eq_univ.mp hsurj⟩
+  have : AlgebraicGeometry.IsClosedImmersion g := .of_isPreimmersion _ (by rw [hsurj]; exact isClosed_univ)
+  exact AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective g
 
 /-- Let `X` be locally of finite type over a perfect field `k` and `L` a nonempty locally closed
 subset of `X`. Then some nonempty relatively open part `V ∩ L` of `L`, with its reduced induced
 scheme structure, is smooth over `k`. -/
 @[ega "IV 17.15.12" "special case"]
 public theorem exists_isOpen_inter_smooth_reducedInducedInclusion [PerfectField k]
-    [LocallyOfFiniteType f] (L : Set X) (hL : IsLocallyClosed L) (hne : L.Nonempty) :
+    [AlgebraicGeometry.LocallyOfFiniteType f] (L : Set X) (hL : IsLocallyClosed L) (hne : L.Nonempty) :
     ∃ V : Set X, IsOpen V ∧ (V ∩ L).Nonempty ∧
-      ∀ h : IsLocallyClosed (V ∩ L), Smooth (reducedInducedInclusion (V ∩ L) h ≫ f) := by
+      ∀ h : IsLocallyClosed (V ∩ L), AlgebraicGeometry.Smooth (reducedInducedInclusion (V ∩ L) h ≫ f) := by
   let ι := reducedInducedInclusion L hL
-  have : IsImmersion ι := isImmersion_reducedInducedInclusion L hL
+  have : AlgebraicGeometry.IsImmersion ι := isImmersion_reducedInducedInclusion L hL
   obtain ⟨U, hUd, hUs⟩ := (geometricallyReduced_iff_exists_dense_open_smooth (ι ≫ f)).mp
     (geometricallyReduced_of_isReduced (ι ≫ f))
   have : Nonempty (reducedInducedScheme L hL) := by
@@ -229,18 +231,18 @@ public theorem exists_isOpen_inter_smooth_reducedInducedInclusion [PerfectField 
     rw [← hVU', Set.image_preimage_eq_inter_range, range_inclusion]
   refine ⟨V, hV, himg ▸ hUd.nonempty.image _, fun h ↦ ?_⟩
   have hrange : Set.range (U.ι ≫ ι) = V ∩ L := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Scheme.Opens.range_ι, himg]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, AlgebraicGeometry.Scheme.Opens.range_ι, himg]
   let g := reducedInducedLift (V ∩ L) h (U.ι ≫ ι) hrange.le
   have hg : g ≫ reducedInducedInclusion (V ∩ L) h = U.ι ≫ ι :=
     reducedInducedLift_inclusion _ _ _ _
-  have : IsImmersion (g ≫ reducedInducedInclusion (V ∩ L) h) := by
+  have : AlgebraicGeometry.IsImmersion (g ≫ reducedInducedInclusion (V ∩ L) h) := by
     rw [hg]
     infer_instance
   have hsurj : Set.range g = Set.univ := by
     refine Set.eq_univ_of_forall fun y ↦ ?_
     obtain ⟨x, hx⟩ := hrange.ge ((range_inclusion (V ∩ L) h).le ⟨y, rfl⟩)
     refine ⟨x, (isEmbedding_reducedInducedInclusion (V ∩ L) h).injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, hg, hx]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hg, hx]
   have := isIso_of_comp_isImmersion_of_range_eq_univ g (reducedInducedInclusion (V ∩ L) h) hsurj
   have hfac : reducedInducedInclusion (V ∩ L) h ≫ f = inv g ≫ (U.ι ≫ ι ≫ f) := by
     rw [← Category.assoc U.ι, ← hg]
@@ -252,16 +254,16 @@ public theorem exists_isOpen_inter_smooth_reducedInducedInclusion [PerfectField 
 and covered by locally closed sets `S i`. Every nonempty closed `Z ⊆ X` has a nonempty relatively
 open part `V ∩ Z` which is irreducible, lies in some `S i`, and whose reduced induced scheme is
 smooth over `k`. -/
-public theorem exists_isOpen_inter_isIrreducible_smooth [PerfectField k] [LocallyOfFiniteType f]
+public theorem exists_isOpen_inter_isIrreducible_smooth [PerfectField k] [AlgebraicGeometry.LocallyOfFiniteType f]
     [NoetherianSpace X] {κ : Type*} (S : κ → Set X) (hS : ∀ i, IsLocallyClosed (S i))
     (hcov : ⋃ i, S i = Set.univ) {Z : Set X} (hZ : IsClosed Z) (hne : Z.Nonempty) :
     ∃ V : Set X, IsOpen V ∧ IsIrreducible (V ∩ Z) ∧ (∃ i, V ∩ Z ⊆ S i) ∧
-      ∀ h : IsLocallyClosed (V ∩ Z), Smooth (reducedInducedInclusion (V ∩ Z) h ≫ f) := by
+      ∀ h : IsLocallyClosed (V ∩ Z), AlgebraicGeometry.Smooth (reducedInducedInclusion (V ∩ Z) h ≫ f) := by
   obtain ⟨V₁, hV₁, hirr, i, hi⟩ := exists_isOpen_isIrreducible_inter_subset S hS hcov hZ hne
   obtain ⟨V₂, hV₂, hne₂, hsm⟩ := exists_isOpen_inter_smooth_reducedInducedInclusion f (V₁ ∩ Z)
     (hV₁.isLocallyClosed.inter hZ.isLocallyClosed) hirr.nonempty
   have e : V₂ ∩ V₁ ∩ Z = V₂ ∩ (V₁ ∩ Z) := Set.inter_assoc _ _ _
-  refine ⟨V₂ ∩ V₁, hV₂.inter hV₁, e ▸ hirr.open_inter hV₂ hne₂,
+  refine ⟨V₂ ∩ V₁, hV₂.inter hV₁, e ▸ (Stacks.IsIrreducible.open_inter hirr hV₂ hne₂),
     ⟨i, e ▸ Set.inter_subset_right.trans hi⟩, ?_⟩
   rwa [e]
 
@@ -290,7 +292,7 @@ public structure ClosedFiltration (s : ConstructibleStratification B X ⊤) wher
   range_eq : ∀ i : Fin s.n,
     Set.range (B.inclusion.map (s.inclusion i)).base = Y i \ Y (i + 1)
   /-- The strata are reduced. -/
-  isReduced : ∀ i : Fin s.n, IsReduced (B.inclusion.obj (s.piece i))
+  isReduced : ∀ i : Fin s.n, AlgebraicGeometry.IsReduced (B.inclusion.obj (s.piece i))
 
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed in
 /-- Let `X` be an object of a big étale site which is locally of finite type over a perfect field
@@ -298,11 +300,11 @@ open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed in
 a constructible stratification `s` whose strata are irreducible and smooth over `k`, and whose
 strata are the successive differences of a closed filtration of `X`. -/
 public theorem exists_refines_irreducibleSpace_smooth_closedFiltration (B : BigEtaleSite.{u})
-    (X : B.Scheme) {k : Type u} [Field k] [PerfectField k] (f : X.obj ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [NoetherianSpace X.obj] (t : ConstructibleStratification B X ⊤) :
+    (X : B.Scheme) {k : Type u} [Field k] [PerfectField k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [NoetherianSpace X.obj] (t : ConstructibleStratification B X ⊤) :
     ∃ s : ConstructibleStratification B X ⊤, s.Refines t ∧
       (∀ i, IrreducibleSpace (s.piece i).obj) ∧
-      (∀ i, Smooth (B.inclusion.map (s.inclusion i) ≫ f)) ∧ Nonempty s.ClosedFiltration := by
+      (∀ i, AlgebraicGeometry.Smooth (B.inclusion.map (s.inclusion i) ≫ f)) ∧ Nonempty s.ClosedFiltration := by
   let S : Fin t.n → Set X.obj := fun j ↦ Set.range (B.inclusion.map (t.inclusion j)).base
   have hS : ∀ j, IsLocallyClosed (S j) := fun j ↦
     have := t.isImmersion j
@@ -310,7 +312,7 @@ public theorem exists_refines_irreducibleSpace_smooth_closedFiltration (B : BigE
   have hcov : ⋃ j, S j = Set.univ := by
     rw [← t.covers, TopologicalSpace.Opens.coe_top]
   let P : Set X.obj → Prop := fun L ↦ IsIrreducible L ∧ (∃ j, L ⊆ S j) ∧
-    ∀ h : IsLocallyClosed L, Smooth (reducedInducedInclusion L h ≫ f)
+    ∀ h : IsLocallyClosed L, AlgebraicGeometry.Smooth (reducedInducedInclusion L h ≫ f)
   obtain ⟨n, Y, hY0, hYe, hYc, hYd, hYP⟩ := exists_closed_filtration_of_noetherianSpace P
     fun Z hZ hne ↦ by
       obtain ⟨V, hV, hirr, hsub, hsm⟩ :=
@@ -322,28 +324,28 @@ public theorem exists_refines_irreducibleSpace_smooth_closedFiltration (B : BigE
   have hnoeth : NoetherianSpace (⊤ : X.obj.Opens).toScheme :=
     (⊤ : X.obj.Opens).isOpenEmbedding.isEmbedding.isInducing.noetherianSpace
   let s := ofPartition B X ⊤ A hlc (fun _ _ _ ↦ trivial)
-    (fun i ↦ isConstructible_of_isLocallyClosed ((hlc i).preimage (Scheme.Hom.continuous _)))
+    (fun i ↦ isConstructible_of_isLocallyClosed ((hlc i).preimage (AlgebraicGeometry.Scheme.Hom.continuous _)))
     (fun i j hij ↦ disjoint_sdiff_succ_of_succ_subset hYd (fun h ↦ hij (Fin.ext h)))
     (by rw [TopologicalSpace.Opens.coe_top, iUnion_sdiff_succ_eq_univ hY0 (hYe n le_rfl)])
   have hrange : ∀ i, Set.range (B.inclusion.map (s.inclusion i)).base = A i :=
     range_inclusion_ofPartition B X ⊤ A hlc _ _ _ _
   refine ⟨s, fun i ↦ ?_, fun i ↦ irreducibleSpace_reducedInducedScheme (A i) (hlc i)
     (hYP i i.isLt).2.1, fun i ↦ ?_, ⟨⟨Y, hY0, hYe, hYc, hYd, hrange, fun i ↦
-      inferInstanceAs (IsReduced (reducedInducedScheme (A i) (hlc i)))⟩⟩⟩
+      inferInstanceAs (AlgebraicGeometry.IsReduced (reducedInducedScheme (A i) (hlc i)))⟩⟩⟩
   · obtain ⟨j, hj⟩ := (hYP i i.isLt).2.2.1
     have := t.isImmersion j
-    have : IsReduced (B.inclusion.obj (s.piece i)) :=
-      inferInstanceAs (IsReduced (reducedInducedScheme (A i) (hlc i)))
+    have : AlgebraicGeometry.IsReduced (B.inclusion.obj (s.piece i)) :=
+      inferInstanceAs (AlgebraicGeometry.IsReduced (reducedInducedScheme (A i) (hlc i)))
     obtain ⟨g, hg⟩ := Scheme.exists_comp_eq_of_isImmersion_of_isReduced
       (B.inclusion.map (t.inclusion j)) (B.inclusion.map (s.inclusion i)) ((hrange i).le.trans hj)
-    have : IsImmersion (g ≫ B.inclusion.map (t.inclusion j)) := by
+    have : AlgebraicGeometry.IsImmersion (g ≫ B.inclusion.map (t.inclusion j)) := by
       rw [hg]
       exact s.isImmersion i
-    refine ⟨j, ObjectProperty.homMk g, IsImmersion.of_comp g (B.inclusion.map (t.inclusion j)),
+    refine ⟨j, ObjectProperty.homMk g, AlgebraicGeometry.IsImmersion.of_comp g (B.inclusion.map (t.inclusion j)),
       ?_⟩
     ext1
     exact hg
-  · change Smooth (B.inclusion.map (partitionInclusion B X (A i) (hlc i)) ≫ f)
+  · change AlgebraicGeometry.Smooth (B.inclusion.map (partitionInclusion B X (A i) (hlc i)) ≫ f)
     rw [map_partitionInclusion]
     exact (hYP i i.isLt).2.2.2 _
 
@@ -375,13 +377,13 @@ public theorem range_stageInclusion (j : ℕ) :
   range_partitionInclusion B X _ _
 
 /-- The members of the filtration are reduced. -/
-public instance isReduced_stage (j : ℕ) : IsReduced (B.inclusion.obj (Φ.stage j)) :=
-  inferInstanceAs (IsReduced (reducedInducedScheme (Φ.Y j) (Φ.isClosed j).isLocallyClosed))
+public instance isReduced_stage (j : ℕ) : AlgebraicGeometry.IsReduced (B.inclusion.obj (Φ.stage j)) :=
+  inferInstanceAs (AlgebraicGeometry.IsReduced (reducedInducedScheme (Φ.Y j) (Φ.isClosed j).isLocallyClosed))
 
 /-- The inclusion of a member of the filtration into `X` is a closed immersion. -/
 public instance isClosedImmersion_stageInclusion (j : ℕ) :
-    IsClosedImmersion (B.inclusion.map (Φ.stageInclusion j)) := by
-  have : IsImmersion (B.inclusion.map (Φ.stageInclusion j)) := by
+    AlgebraicGeometry.IsClosedImmersion (B.inclusion.map (Φ.stageInclusion j)) := by
+  have : AlgebraicGeometry.IsImmersion (B.inclusion.map (Φ.stageInclusion j)) := by
     rw [map_stageInclusion]
     exact isImmersion_reducedInducedInclusion _ _
   exact .of_isPreimmersion _ (by rw [range_stageInclusion]; exact Φ.isClosed j)
@@ -406,17 +408,17 @@ public theorem range_stageSucc (j : ℕ) :
 
 /-- The inclusion of the `(j + 1)`-th member into the `j`-th is a closed immersion. -/
 public instance isClosedImmersion_stageSucc (j : ℕ) :
-    IsClosedImmersion (B.inclusion.map (Φ.stageSucc j)) := by
-  have : IsImmersion (B.inclusion.map (Φ.stageSucc j)) :=
+    AlgebraicGeometry.IsClosedImmersion (B.inclusion.map (Φ.stageSucc j)) := by
+  have : AlgebraicGeometry.IsImmersion (B.inclusion.map (Φ.stageSucc j)) :=
     isImmersion_partitionComparison B X _ _ _ _ _
   exact .of_isPreimmersion _ (by
     rw [range_stageSucc]
-    exact (Φ.isClosed (j + 1)).preimage (Scheme.Hom.continuous _))
+    exact (Φ.isClosed (j + 1)).preimage (AlgebraicGeometry.Scheme.Hom.continuous _))
 
 /-- The open complement in the `j`-th member of the filtration of the `(j + 1)`-th. -/
 public def stageOpen (j : ℕ) : (B.inclusion.obj (Φ.stage j)).Opens :=
   ⟨(Set.range (B.inclusion.map (Φ.stageSucc j)).base)ᶜ,
-    (IsClosedImmersion.isClosedEmbedding
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
       (B.inclusion.map (Φ.stageSucc j))).isClosed_range.isOpen_compl⟩
 
 /-- The image of the open complement `stageOpen j` is the complement of the image of the
@@ -445,11 +447,11 @@ public theorem exists_pieceIso (i : Fin s.n) :
     rw [range_stageOpen_ι, range_stageSucc]
     intro h
     have hy : ιP.base y ∈ Φ.Y i \ Φ.Y (i + 1) := (Φ.range_eq i).le ⟨y, rfl⟩
-    exact hy.2 (by rwa [← hℓ, Scheme.Hom.comp_apply])
-  let g := IsOpenImmersion.lift (Φ.stageOpen i).ι ℓ hsub
-  have hg : g ≫ (Φ.stageOpen i).ι = ℓ := IsOpenImmersion.lift_fac _ _ _
+    exact hy.2 (by rwa [← hℓ, AlgebraicGeometry.Scheme.Hom.comp_apply])
+  let g := AlgebraicGeometry.IsOpenImmersion.lift (Φ.stageOpen i).ι ℓ hsub
+  have hg : g ≫ (Φ.stageOpen i).ι = ℓ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hgι : g ≫ (Φ.stageOpen i).ι ≫ ιY = ιP := by rw [reassoc_of% hg, hℓ]
-  have : IsImmersion (g ≫ (Φ.stageOpen i).ι ≫ ιY) := by
+  have : AlgebraicGeometry.IsImmersion (g ≫ (Φ.stageOpen i).ι ≫ ιY) := by
     rw [hgι]
     infer_instance
   have hsurj : Set.range g.base = Set.univ := by
@@ -459,7 +461,7 @@ public theorem exists_pieceIso (i : Fin s.n) :
         (range_stageOpen_ι Φ i).le ⟨u, rfl⟩ ((range_stageSucc Φ i).ge h)⟩
     obtain ⟨y, hy⟩ := (Φ.range_eq i).ge hu
     refine ⟨y, (Φ.stageOpen i).ι.isEmbedding.injective (ιY.isEmbedding.injective ?_)⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hgι, hy]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hgι, hy]
   have := isIso_of_comp_isImmersion_of_range_eq_univ g ((Φ.stageOpen i).ι ≫ ιY) hsurj
   exact ⟨asIso g, hgι⟩
 
@@ -481,9 +483,9 @@ public theorem map_stageOpenInclusion (j : ℕ) :
 
 /-- The inclusion of the open complement into the `j`-th member is an open immersion. -/
 public instance isOpenImmersion_stageOpenInclusion (j : ℕ) :
-    IsOpenImmersion (B.inclusion.map (Φ.stageOpenInclusion j)) := by
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (Φ.stageOpenInclusion j)) := by
   rw [map_stageOpenInclusion]
-  exact inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι (Φ.stageOpen j)))
+  exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (Φ.stageOpen j)))
 
 /-- In the big étale site, the `i`-th stratum is isomorphic to the open complement of the
 `(i + 1)`-th member of the filtration in the `i`-th, compatibly with the inclusions into `X`. -/
@@ -506,7 +508,7 @@ public theorem range_stageOpenInclusion_stageInclusion (j : ℕ) :
       Set.range (Φ.stageOpen j).ι.base :=
     congrArg (fun m : B.inclusion.obj (Φ.stageOpenObj j) ⟶ B.inclusion.obj (Φ.stage j) ↦
       Set.range m.base) (Φ.map_stageOpenInclusion j)
-  rw [Functor.map_comp, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, h1,
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, h1,
     range_stageOpen_ι, range_stageSucc, Set.image_compl_preimage, range_stageInclusion]
 
 /-- The stratification by the open complements of the filtration: its `i`-th stratum is the open
@@ -552,7 +554,7 @@ public def toStageFiltration : Φ.toStageStratification.ClosedFiltration where
   isClosed := Φ.isClosed
   succ_subset := Φ.succ_subset
   range_eq i := Φ.range_stageOpenInclusion_stageInclusion i
-  isReduced i := inferInstanceAs (IsReduced (Φ.stageOpen i).toScheme)
+  isReduced i := inferInstanceAs (AlgebraicGeometry.IsReduced (Φ.stageOpen i).toScheme)
 
 /-- Along the isomorphism of `exists_pieceIso_stageOpenObj`, the inverse image of a sheaf `F` on
 `X` to the `i`-th stratum is the inverse image of its restriction to the `i`-th member of the
@@ -585,3 +587,4 @@ end ConstructibleStratification
 end AlgebraicGeometry
 
 end
+end Stacks

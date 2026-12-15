@@ -54,13 +54,15 @@ direction of it as data, which is what a consumer identifying an abutment needs.
 * [Stacks, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w w' w'' v v' v'' u u' u''
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -88,7 +90,7 @@ bounded below part, as `CategoryTheory.Functor.mapHomotopyCategoryPlusCompIso` i
 def mapHomotopyCategoryPlusNatIso {F G : A ⥤ B} [F.Additive] [G.Additive] (e : F ≅ G) :
     F.mapHomotopyCategoryPlus ≅ G.mapHomotopyCategoryPlus :=
   ((HomotopyCategory.plus B).fullyFaithfulι.whiskeringRight _).preimageIso
-    (isoWhiskerLeft (HomotopyCategory.Plus.ι A)
+    (Functor.isoWhiskerLeft (HomotopyCategory.Plus.ι A)
       (mapHomotopyCategoryNatIso e (ComplexShape.up ℤ)))
 
 end HomotopyCategoryPlus
@@ -110,9 +112,9 @@ This is the uniqueness of right derived functors, `Functor.rightDerivedNatIso`: 
 isomorphic functors `K⁺(𝒜) ⥤ D⁺(ℬ)` induced by `F` and by `G`. -/
 def rightDerivedFunctorPlusNatIso {F G : A ⥤ B} [F.Additive] [G.Additive] (e : F ≅ G) :
     F.rightDerivedFunctorPlus ≅ G.rightDerivedFunctorPlus :=
-  rightDerivedNatIso _ _ F.rightDerivedFunctorPlusUnith G.rightDerivedFunctorPlusUnith
+  Functor.rightDerivedNatIso _ _ F.rightDerivedFunctorPlusUnith G.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A)
-    (isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh)
+    (Functor.isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh)
 
 end Invariance
 
@@ -133,7 +135,7 @@ the easy direction of [Stacks, Tag 015M], applied to the transformation
 `CategoryTheory.Functor.rightDerivedFunctorPlusComp`, whose characterising factorization is
 `rightDerivedFunctorPlusComp_fac`. -/
 theorem isIso_rightDerivedFunctorPlusComp_of_rightAcyclic
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) :
+    (hFG : ∀ I : A, Injective I → (rightAcyclic G (F.obj I))) :
     IsIso (rightDerivedFunctorPlusComp F G) :=
   (isIso_iff_rightAcyclic_obj_injective F G (rightDerivedFunctorPlusComp F G)
     (rightDerivedFunctorPlusComp_fac F G)).2 hFG
@@ -143,7 +145,7 @@ canonical transformation of [Stacks, Tag 05T2] as its `hom`. This is the form
 `CategoryTheory.Functor.rightDerivedFunctorPlusCompIso` takes when `F` is not assumed to
 preserve injective objects, only to carry them to objects right acyclic for `G`. -/
 def rightDerivedFunctorPlusCompIsoOfRightAcyclic
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) :
+    (hFG : ∀ I : A, Injective I → (rightAcyclic G (F.obj I))) :
     (F ⋙ G).rightDerivedFunctorPlus ≅
       F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus :=
   have := isIso_rightDerivedFunctorPlusComp_of_rightAcyclic F G hFG
@@ -154,3 +156,4 @@ end AcyclicComposition
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -42,15 +42,17 @@ finite presentation being universally open, applied to a smooth morphism being f
 * [Stacks Project, Tag 06FC](https://stacks.math.columbia.edu/tag/06FC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A smooth morphism of algebraic spaces over `S` is universally open: it is flat
 (**Stacks 04TA**) and locally of finite presentation (**Stacks 04AJ**), and such a morphism is
@@ -97,3 +99,4 @@ theorem universallyOpen_isSmoothLocalOnSourceAndTarget :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,17 +63,19 @@ hence open as well.
 * [Stacks Project, Tag 048T](https://stacks.math.columbia.edu/tag/048T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Site
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {I : Type v}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {I : Type v}
   {U : I → BigFppfOver C S hS} {V : BigFppfOver C S hS} {j : ∀ i, U i ⟶ V}
 
 /-- An object of the big fppf site over `S` which maps to two distinct summands of a coproduct
@@ -85,7 +87,7 @@ theorem BigFppfOver.isEmpty_toScheme_of_comp_eq_of_ne (hV : IsColimit (Cofan.mk 
   refine ⟨fun z => ne_toScheme_map_cofan hV hii'
     ((BigFppfOver.toScheme C S hS).map t z)
     ((BigFppfOver.toScheme C S hS).map t' z) ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
     h]
 
 /-- **A connected object of the big fppf site over `S` lies in a single summand of a
@@ -100,19 +102,19 @@ theorem BigFppfOver.exists_factor_of_isColimit_cofan_of_connectedSpace [Small.{u
     [ConnectedSpace ((BigFppfOver.toScheme C S hS).obj A)] (g : A ⟶ V) :
     ∃ i, ∃ l : A ⟶ U i, l ≫ j i = g := by
   classical
-  have hoi : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme C S hS).map (j i)) := fun i =>
+  have hoi : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme C S hS).map (j i)) := fun i =>
     isOpenImmersion_toScheme_map_cofan hV i
   have hopen : ∀ i, IsOpen (Set.range ((BigFppfOver.toScheme C S hS).map (j i))) := by
     intro i
     have := hoi i
     have h := ((BigFppfOver.toScheme C S hS).map (j i)).opensRange.isOpen
-    rwa [Scheme.Hom.coe_opensRange] at h
+    rwa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] at h
   have hmem : ∀ y : (BigFppfOver.toScheme C S hS).obj V,
       ∃ i, y ∈ Set.range ((BigFppfOver.toScheme C S hS).map (j i)) :=
     Set.iUnion_eq_univ_iff.1 (iUnion_range_toScheme_map_cofan hV)
   have hpre : ∀ i, IsOpen ((BigFppfOver.toScheme C S hS).map g ⁻¹'
       Set.range ((BigFppfOver.toScheme C S hS).map (j i))) := fun i =>
-    (hopen i).preimage (Scheme.Hom.continuous _)
+    (hopen i).preimage (AlgebraicGeometry.Scheme.Hom.continuous _)
   obtain ⟨x₀⟩ : Nonempty ((BigFppfOver.toScheme C S hS).obj A) := inferInstance
   obtain ⟨i₀, hi₀⟩ := hmem ((BigFppfOver.toScheme C S hS).map g x₀)
   have hcompl : ((BigFppfOver.toScheme C S hS).map g ⁻¹'
@@ -140,7 +142,7 @@ end Site
 
 namespace Space
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
 /-! ### Algebraic spaces supported on test schemes with no points -/
@@ -307,7 +309,7 @@ theorem exists_section_of_isColimit_cofan_representableOver {I : Type v} [Small.
     ∃ i, ∃ q : representableOver (B := B) p.siteObject (yonedaEquiv.symm p.value) ⟶ D i,
       q ≫ d i = 𝟙 _ :=
   have : ConnectedSpace ((BigFppfOver.toScheme site S hS).obj p.siteObject) :=
-    inferInstanceAs (ConnectedSpace (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (ConnectedSpace (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   exists_section_of_isColimit_cofan_of_connectedSpace _ D d hd
 
 /-- **A field-valued point of an algebraic space factors through one member of a family.**
@@ -330,3 +332,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

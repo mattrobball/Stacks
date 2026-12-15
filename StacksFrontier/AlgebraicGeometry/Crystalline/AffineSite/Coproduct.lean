@@ -72,9 +72,10 @@ the completion by passing to the inverse limit of the finite levels, and the tar
 * [Stacks Project, Tag 07KH](https://stacks.math.columbia.edu/tag/07KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w r a
 
@@ -756,3 +757,4 @@ public theorem completedEnvelope_isCoproduct
 end Crystalline
 
 end
+end Stacks

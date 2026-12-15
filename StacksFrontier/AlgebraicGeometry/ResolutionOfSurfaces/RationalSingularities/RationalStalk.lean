@@ -44,13 +44,15 @@ the spread-out morphism is an isomorphism away from `x`, and argues by Mayer–V
 * [Stacks Project, Tag 0AXF](https://stacks.math.columbia.edu/tag/0AXF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open GlueingNearPoint
 
@@ -61,19 +63,19 @@ rational singularity. -/
 theorem definesRationalSingularity_stalk_of_isModification (A : Type u) [CommRing A]
     [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2)
     (hA : DefinesRationalSingularity A)
-    {X : Scheme.{u}} [IsNormal X] (f : X ⟶ Spec (.of A)) (hf : IsModification f) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f) (x : X)
     (hx : IsClosed ({x} : Set X)) (hxη : letI := hf.source_isIntegral; x ≠ genericPoint X) :
     DefinesRationalSingularity ↥(X.presheaf.stalk x) := by
   intro Y hYnormal p hp
-  have : IsProper f := hf.isProper
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   have hemb := (puncturedOpen hx).isOpen.isOpenEmbedding_subtypeVal
   have : NoetherianSpace (puncturedOpen hx).toScheme := hemb.isEmbedding.noetherianSpace
-  have hqc : QuasiCompact (puncturedOpen hx).ι := quasiCompact_of_noetherianSpace_source _
+  have hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hx).ι := AlgebraicGeometry.quasiCompact_of_noetherianSpace_source _
   have hdimX : topologicalKrullDim X = ringKrullDim A := by
     rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
     exact hf.1.topologicalKrullDim_eq_of_isClosedMap f.isClosedMap
@@ -92,3 +94,4 @@ theorem definesRationalSingularity_stalk_of_isModification (A : Type u) [CommRin
 end AlgebraicGeometry
 
 end
+end Stacks

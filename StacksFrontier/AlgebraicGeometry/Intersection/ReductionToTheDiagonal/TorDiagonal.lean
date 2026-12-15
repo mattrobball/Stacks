@@ -78,7 +78,7 @@ quasi-coherence of `G`. The degree `p` ranges over `ℤ`, Tor being zero in nega
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
@@ -155,7 +155,7 @@ theorem isIso_toTensor_single_pullback
   have := Stacks.SheafOfModules.preservesFiniteColimits_sheafTensorFlipObj Z.sheaf B
   have : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf).flip.obj
       B).Additive :=
-    Functor.flip_obj_additive (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf) B
+    CategoryTheory.Functor.flip_obj_additive (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf) B
   have : (modulePullback g ⋙
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf).flip.obj B).Additive := by
     have : PreservesBinaryBiproducts (modulePullback g ⋙
@@ -283,10 +283,10 @@ so `pr₂^*G` is flat over `X` along `pr₁` ([Stacks, Tag 01U8]) and [Stacks, T
 theorem exactFunctor_pullbackFst_tensor :
     exactFunctor _ _ (modulePullback (pullback.fst f f).toLRSHom.toShHom ⋙
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        (pullback f f).toRingedSpace.sheaf).flip.obj
+        (Limits.pullback f f).toRingedSpace.sheaf).flip.obj
         ((modulePullback (pullback.snd f f).toLRSHom.toShHom).obj G)) :=
   Stacks.AlgebraicGeometry.ModuleBaseChange.exact_totalCoefficients
-    (IsPullback.of_hasPullback f f) G (isFlatOver_of_isField f G)
+    (IsPullback.of_hasPullback f f) G (AlgebraicGeometry.isFlatOver_of_isField f G)
 
 /-- For a flat morphism of ringed spaces `g`, `Lg^*(F[0]) ≅ (g^*F)[0]`. -/
 def derivedPullbackSingleIsoOfFlat {Y W : RingedSpace.{u, u}} (g : W ⟶ Y)
@@ -302,8 +302,8 @@ variable (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
 
 /-- The exterior tensor product `pr₁^*F ⊗ pr₂^*G` of two `𝒪_X`-modules. -/
 abbrev exteriorTensor (F G : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :
-    SheafOfModules.{u} (structureSheafRing (pullback f f).toRingedSpace) :=
-  ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (pullback f f).toRingedSpace.sheaf).obj
+    SheafOfModules.{u} (structureSheafRing (Limits.pullback f f).toRingedSpace) :=
+  ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Limits.pullback f f).toRingedSpace.sheaf).obj
     ((modulePullback (pullback.fst f f).toLRSHom.toShHom).obj F)).obj
     ((modulePullback (pullback.snd f f).toLRSHom.toShHom).obj G)
 
@@ -317,9 +317,9 @@ def exteriorDerivedTensorSingleIso :
   have hex := exactFunctor_pullbackFst_tensor f G
   haveI := ((exactFunctor_iff _).1 hex).1
   haveI := ((exactFunctor_iff _).1 hex).2
-  ((derivedTensorProductFunctor (pullback f f).toRingedSpace.sheaf).mapIso
+  ((derivedTensorProductFunctor (Limits.pullback f f).toRingedSpace.sheaf).mapIso
       (derivedPullbackSingleIsoOfFlat (pullback.fst f f).toLRSHom.toShHom F)).app _ ≪≫
-    ((derivedTensorProductFunctor (pullback f f).toRingedSpace.sheaf).obj _).mapIso
+    ((derivedTensorProductFunctor (Limits.pullback f f).toRingedSpace.sheaf).obj _).mapIso
       (derivedPullbackSingleIsoOfFlat (pullback.snd f f).toLRSHom.toShHom G) ≪≫
     singleTensorSinglePullbackIso (pullback.fst f f).toLRSHom.toShHom
       ((modulePullback (pullback.snd f f).toLRSHom.toShHom).obj G) F
@@ -339,12 +339,12 @@ part (2), `diagonalTensorIso`, followed by the commutation of the exact functor 
 cohomology. -/
 @[stacks 0B0T "(1)"]
 def torDiagonalIso (p : ℤ) :
-    Stacks.Cohomology.tor (pullback f f).toRingedSpace p (diagonalStructureModule f)
+    Stacks.Cohomology.tor (Limits.pullback f f).toRingedSpace p (diagonalStructureModule f)
         (exteriorTensor f F G) ≅
       (modulePushforward (pullback.diagonal f).toLRSHom.toShHom).obj
         (Stacks.Cohomology.tor X.toRingedSpace p F G) :=
   (DerivedCategory.homologyFunctor _ (-p)).mapIso
-      (((derivedTensorProductFunctor (pullback f f).toRingedSpace.sheaf).obj
+      (((derivedTensorProductFunctor (Limits.pullback f f).toRingedSpace.sheaf).obj
           ((DerivedCategory.singleFunctor _ 0).obj (diagonalStructureModule f))).mapIso
           (exteriorDerivedTensorSingleIso f G F).symm ≪≫
         (diagonalTensorIso f).app

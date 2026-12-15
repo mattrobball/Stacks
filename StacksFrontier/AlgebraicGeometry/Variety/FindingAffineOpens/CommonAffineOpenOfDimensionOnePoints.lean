@@ -39,7 +39,8 @@ allowed; they do not affect the conclusion. The bound on the local rings is expr
 
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -47,7 +48,7 @@ namespace AlgebraicGeometry
 
 /-- On an integral scheme the local ring at a point other than the generic point is not a
 field. -/
-private lemma stalk_not_isField_of_ne_genericPoint (X : Scheme.{u}) [IsIntegral X]
+private lemma stalk_not_isField_of_ne_genericPoint (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     {x : X} (hx : x ≠ genericPoint X) :
     ¬ IsField (X.presheaf.stalk x) := by
   intro hfield
@@ -64,7 +65,7 @@ private lemma stalk_not_isField_of_ne_genericPoint (X : Scheme.{u}) [IsIntegral 
 
 /-- On an integral scheme the local ring at a point other than the generic point, if of Krull
 dimension at most one, has Krull dimension exactly one. -/
-private lemma stalk_ringKrullDim_eq_one_of_not_genericPoint (X : Scheme.{u}) [IsIntegral X]
+private lemma stalk_ringKrullDim_eq_one_of_not_genericPoint (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     {x : X} (hx : x ≠ genericPoint X)
     (h_dimension : Ring.KrullDimLE 1 (X.presheaf.stalk x)) :
     ringKrullDim (X.presheaf.stalk x) = 1 := by
@@ -151,7 +152,7 @@ private lemma ringEquiv_toRingHom_isLocalHom {R S : Type*} [CommRing R] [CommRin
 
 /-- The local ring at a point of an integral scheme, identified with its image in the function
 field. -/
-private noncomputable def stalkRangeEquiv (X : Scheme.{u}) [IsIntegral X] (x : X) :
+private noncomputable def stalkRangeEquiv (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (x : X) :
     X.presheaf.stalk x ≃+* (algebraMap (X.presheaf.stalk x) X.functionField).range :=
   RingEquiv.ofBijective (algebraMap (X.presheaf.stalk x) X.functionField).rangeRestrict
     ⟨(fun _ _ hab => IsFractionRing.injective _ _ (congrArg Subtype.val hab)),
@@ -177,7 +178,7 @@ whose local rings are Noetherian of Krull dimension at most one, lies in a commo
 -/
 @[stacks 09NJ]
 theorem exists_isAffineOpen_containing_of_stalk_krullDimLE_one
-    (X : Scheme.{u}) [IsIntegral X] [X.IsSeparated]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [X.IsSeparated]
     {ι : Type v} [Finite ι] (x : ι → X)
     (h_noetherian : ∀ i, IsNoetherianRing (X.presheaf.stalk (x i)))
     (h_dimension : ∀ i, Ring.KrullDimLE 1 (X.presheaf.stalk (x i))) :
@@ -356,16 +357,16 @@ theorem exists_isAffineOpen_containing_of_stalk_krullDimLE_one
         _ = X.fromSpecStalk (genericPoint X) :=
           Scheme.SpecMap_stalkSpecializes_fromSpecStalk
             ((genericPoint_spec X).specializes trivial)
-    let : IsIntegral T := by
+    let : AlgebraicGeometry.IsIntegral T := by
       dsimp [T]
       infer_instance
     have hcompat (j k : J) :
         pullback.fst ((U j).ι) ((U k).ι) ≫ l j =
           pullback.snd ((U j).ι) ((U k).ι) ≫ l k := by
-      let p := pullback ((U j).ι) ((U k).ι)
+      let p := Limits.pullback ((U j).ι) ((U k).ι)
       let q' : Spec (.of K) ⟶ p := pullback.lift (q j) (q k) (by
         rw [hqT j, hqT k])
-      have : IsReduced p := AlgebraicGeometry.isReduced_of_isOpenImmersion
+      have : AlgebraicGeometry.IsReduced p := AlgebraicGeometry.isReduced_of_isOpenImmersion
         (pullback.fst ((U j).ι) ((U k).ι) ≫ (U j).ι)
       have hq'dom : IsDominant q' := by
         have : IsDominant (q' ≫ pullback.fst ((U j).ι) ((U k).ι) ≫ (U j).ι) := by
@@ -496,3 +497,4 @@ theorem exists_isAffineOpen_containing_of_stalk_krullDimLE_one
       simpa [j, hpoint j] using hiU
 
 end AlgebraicGeometry
+end Stacks

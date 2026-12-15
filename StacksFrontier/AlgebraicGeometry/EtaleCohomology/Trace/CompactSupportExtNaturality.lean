@@ -87,7 +87,7 @@ private theorem map_mapIso_square {𝒜 ℬ ℬ' 𝒞 𝒟 : Type*} [Category* �
 theorem etaleModuleRightDerivedPlusIsoExt_hom_naturality_of_commRing {Y : Scheme.{u}}
     {M M' : EtaleModules.{u, 0} Λ Y} (h : M ⟶ M') (i : ℕ) :
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map
-        (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).map h) ≫
+        (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).map h) ≫
         (etaleModuleRightDerivedPlusIsoExt Λ Y M' i).hom =
       (etaleModuleRightDerivedPlusIsoExt Λ Y M i).hom ≫
         (extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
@@ -102,7 +102,7 @@ theorem etaleModuleRightDerivedPlusIsoExt_hom_naturality_of_commRing {Y : Scheme
 
 /-- The identification `(j_! K[0])|_{X̄_k̄} ≅ ((j_! K)|_{X̄_k̄})[0]` of
 `Stacks.EtaleCohomology.compactSupportFrobeniusSingleIso` is natural in the sheaf. -/
-theorem compactSupportSingleRestriction_naturality (j : CompactificationOf (Over.mk f))
+theorem compactSupportSingleRestriction_naturality (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {K K' : EtaleModules.{u, 0} Λ X} (g : K ⟶ K') :
     (etaleModuleInverseImage.{u, 0} Λ
           (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.map
@@ -128,15 +128,15 @@ theorem compactSupportSingleRestriction_naturality (j : CompactificationOf (Over
   mapCochainComplexPlusSinglePlusIso_trans_naturality _ _ g
 
 /-- `Hⁱ_c(X_k̄, K) ≅ Hⁱ(X̄_k̄, (j_! K)|_{X̄_k̄})` is natural in the sheaf. -/
-theorem compactSupportFrobeniusSingleIso_hom_naturality (j : CompactificationOf (Over.mk f))
+theorem compactSupportFrobeniusSingleIso_hom_naturality (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {K K' : EtaleModules.{u, 0} Λ X} (g : K ⟶ K') (i : ℤ) :
     (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i).map
         ((compactSupportFrobeniusFunctor.{u, 0} Λ f j kbar).map
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map g)) ≫
         (compactSupportFrobeniusSingleIso Λ f j kbar K' i).hom =
       (compactSupportFrobeniusSingleIso Λ f j kbar K i).hom ≫
-        ((etaleModuleGlobalSections.{u, 0} Λ
-            (fieldBaseChange (Over.mk j.toBase) kbar)).rightDerivedPlus i).map
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+            (fieldBaseChange (Over.mk j.toBase) kbar)) i)).map
           ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map g)) :=
   map_mapIso_square DerivedCategory.Plus.Q
@@ -157,7 +157,7 @@ theorem compactSupportFrobeniusSingleIso_hom_naturality (j : CompactificationOf 
 
 /-- **`Hⁱ_c(X_k̄, K) ≅ Ext^i(Λ, (j_! K)|_{X̄_k̄})` is natural in the sheaf**: a morphism
 `g : K ⟶ K'` acts on the `Ext` side by composition with `(j_! g)|_{X̄_k̄}`. -/
-theorem compactSupportFrobeniusSingleIsoExt_hom_naturality (j : CompactificationOf (Over.mk f))
+theorem compactSupportFrobeniusSingleIsoExt_hom_naturality (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {K K' : EtaleModules.{u, 0} Λ X} (g : K ⟶ K') (i : ℕ) :
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map
         ((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) i).map

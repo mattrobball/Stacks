@@ -42,6 +42,7 @@ ring map `ψ : R ⟶ Γ(X, 𝒪_X)` (that is, a morphism from `X` to `Spec R`); 
 * [Stacks Project, Tag 09ST](https://stacks.math.columbia.edu/tag/09ST)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_modelQcohDerived
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
@@ -61,17 +62,18 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The global sections of `𝒪_X` restrict to the model.** A compatible family of sections of
 `𝒪_X` over the objects of the small étale site gives one over the objects of the model, the
@@ -254,3 +256,5 @@ theorem exists_equivalence_derivedTensor_complexHomBimodule
     rfl, rfl, ⟨i₁⟩, ⟨i₂⟩⟩
 
 end AlgebraicGeometry.Space
+end
+end Stacks

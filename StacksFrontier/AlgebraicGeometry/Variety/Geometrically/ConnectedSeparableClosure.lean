@@ -29,20 +29,22 @@ to `ksep` is the categorical pullback of `f` along the morphism of spectra induc
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Connectedness of a base change descends along a further field extension. -/
 @[ega "III 4.3.4" "more general"]
 private lemma descend_connectedSpace
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (k' : Type u) [Field k'] [Algebra k k']
-    (g : Spec (.of k') ⟶ Spec (.of k))
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (k' : Type u) [Field k'] [Algebra k k']
+    (g : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k))
     (K : Type u) [Field K] [Algebra k' K]
-    (y : Spec (.of K) ⟶ Spec (.of k'))
+    (y : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k'))
     (h : ConnectedSpace ↥(pullback f (y ≫ g))) :
     ConnectedSpace ↥(pullback f g) := by
   have : ConnectedSpace ↥(pullback y (pullback.fst g f)) :=
@@ -57,24 +59,25 @@ separable algebraic closure is connected. -/
 @[stacks 0387]
 public theorem geometricallyConnected_iff_connectedSpace_baseChange
     (k : Type u) [Field k] (ksep : Type u) [Field ksep] [Algebra k ksep]
-    [IsSepClosure k ksep] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
-    GeometricallyConnected f ↔
+    [IsSepClosure k ksep] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.GeometricallyConnected f ↔
       ConnectedSpace
         (CategoryTheory.Limits.pullback f
-          (Spec.map (CommRingCat.ofHom (algebraMap k ksep))) : Scheme.{u}) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep))) : AlgebraicGeometry.Scheme.{u}) := by
   refine ⟨fun hf => hf.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _), fun hsep => ?_⟩
   let : IsSepClosed ksep := IsSepClosure.sep_closed (k := k) (K := ksep)
   rw [geometricallyConnected_iff_forall_finite_separable f]
   intro k' _ _ _ _
   let ι : k' →ₐ[k] ksep := IsSepClosed.lift
   let : Algebra k' ksep := ι.toRingHom.toAlgebra
-  let y : Spec (.of ksep) ⟶ Spec (.of k') := Spec.map (CommRingCat.ofHom ι.toRingHom)
-  have hy : y ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) =
-      Spec.map (CommRingCat.ofHom (algebraMap k ksep)) := by
-    rw [← Spec.map_comp]
+  let y : AlgebraicGeometry.Spec (.of ksep) ⟶ AlgebraicGeometry.Spec (.of k') := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι.toRingHom)
+  have hy : y ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     simp [ι]
   exact descend_connectedSpace f k' _ ksep y (by rwa [hy])
 
 end AlgebraicGeometry
+end Stacks

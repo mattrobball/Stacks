@@ -75,7 +75,7 @@ private lemma uncurry_map_id_fst {A B : Type*} [Category A] [Category B] (T : A 
   change (T.map (𝟙 Z)).app W ≫ (T.obj Z).map v = _
   rw [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -125,7 +125,7 @@ def derivedPullbackCanonicalCoreMonoidal :
       (derivedPullback f) :=
   letI := canonicalDerivedMonoidal Y.O
   letI := canonicalDerivedMonoidal X.O
-  Functor.CoreMonoidal.ofAssociativeTensorator
+  CategoryTheory.Functor.CoreMonoidal.ofAssociativeTensorator
     (fun A B => ((derivedPullbackTensorIso f).app (A, B)).symm)
     (fun {A B} g A' => by
       have h := (derivedPullbackTensorIso f).inv.naturality (g ×ₘ 𝟙 A')
@@ -137,7 +137,7 @@ def derivedPullbackCanonicalCoreMonoidal :
       simp only [Functor.comp_map, Functor.prod_map, CategoryTheory.Functor.map_id] at h
       rw [uncurry_map_id_fst, uncurry_map_id_fst] at h
       exact h)
-    (@Functor.CoreMonoidal.associativity_of_oplax _ _ _ _ (canonicalDerivedMonoidal Y.O)
+    (@CategoryTheory.Functor.CoreMonoidal.associativity_of_oplax _ _ _ _ (canonicalDerivedMonoidal Y.O)
       (canonicalDerivedMonoidal X.O) (derivedPullback f)
       (fun A B => ((derivedPullbackTensorIso f).app (A, B)).symm)
       (fun P Q S => derivedPullbackTensorIso_associator_whiskered f P Q S))

@@ -77,9 +77,10 @@ reason recorded in the implementation notes of
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace CategoryTheory.Functor
 
@@ -149,7 +150,7 @@ theorem compIso_eq_isoWhiskerLeft_idIsoOfCompIso {Q : C ⥤ C} {F : A ⥤ C} (m 
 carries the component of `P` to the component of `Q`. -/
 private theorem map_app_eq_of_cocycle {B₀ B₁ B₂ : Type*} [Category B₀] [Category B₁] [Category B₂]
     {p : B₀ ⥤ B₁} {q : B₁ ⥤ B₁} {r : B₁ ⥤ B₂} {pqr : B₀ ⥤ B₂} (P : p ⋙ q ≅ p) (Q : q ⋙ r ≅ r)
-    {c c' : p ⋙ r ≅ pqr} (h : isoWhiskerLeft p Q ≪≫ c = (associator p q r).symm ≪≫
+    {c c' : p ⋙ r ≅ pqr} (h : isoWhiskerLeft p Q ≪≫ c = (Functor.associator p q r).symm ≪≫
       isoWhiskerRight P r ≪≫ c') (hc : c' = c) (N : B₀) :
     r.map (P.hom.app N) = Q.hom.app (p.obj N) := by
   subst hc
@@ -159,10 +160,11 @@ private theorem map_app_eq_of_cocycle {B₀ B₁ B₂ : Type*} [Category B₀] [
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03LU, the associativity coherence at `(𝟙 X, 𝟙 X, f)`.**  The comparison
@@ -174,7 +176,7 @@ theorem modulePushforwardCompIso_id_comp_app (f : X ⟶ Y)
         ((modulePushforward B S hS (𝟙 X)).obj M) =
       (modulePushforward B S hS f).map
         ((modulePushforwardCompIso B S hS (𝟙 X) (𝟙 X)).hom.app M) := by
-  exact (map_app_eq_of_cocycle (modulePushforwardCompIso B S hS (𝟙 X) (𝟙 X))
+  exact (CategoryTheory.Functor.map_app_eq_of_cocycle (modulePushforwardCompIso B S hS (𝟙 X) (𝟙 X))
     (modulePushforwardCompIso B S hS (𝟙 X) f)
     (modulePushforwardCompIso_assoc B S hS (𝟙 X) (𝟙 X) f) rfl M).symm
 
@@ -187,7 +189,7 @@ theorem modulePushforwardCompIso_comp_id_app (f : X ⟶ Y)
         ((modulePushforward B S hS f).obj M) =
       (modulePushforward B S hS (𝟙 Y)).map
         ((modulePushforwardCompIso B S hS f (𝟙 Y)).hom.app M) := by
-  exact (map_app_eq_of_cocycle (modulePushforwardCompIso B S hS f (𝟙 Y))
+  exact (CategoryTheory.Functor.map_app_eq_of_cocycle (modulePushforwardCompIso B S hS f (𝟙 Y))
     (modulePushforwardCompIso B S hS (𝟙 Y) (𝟙 Y))
     (modulePushforwardCompIso_assoc B S hS f (𝟙 Y) (𝟙 Y)) rfl M).symm
 
@@ -203,15 +205,15 @@ def modulePushforwardCoherenceOfIdIso
       modulePushforward B S hS (𝟙 X) ≅ 𝟭 (Modules.{u, u} B S hS X.obj X.property)) :
     ModulePushforwardCoherence B S hS where
   idIso X :=
-    Functor.idIsoOfCompIso (modulePushforwardCompIso B S hS (𝟙 X) (𝟙 X)) (v X)
+    CategoryTheory.Functor.idIsoOfCompIso (modulePushforwardCompIso B S hS (𝟙 X) (𝟙 X)) (v X)
   assoc f g h := modulePushforwardCompIso_assoc B S hS f g h
   id_comp {X _Y} f :=
-    Functor.compIso_eq_isoWhiskerRight_idIsoOfCompIso
+    CategoryTheory.Functor.compIso_eq_isoWhiskerRight_idIsoOfCompIso
       (modulePushforwardCompIso B S hS (𝟙 X) (𝟙 X))
       (modulePushforwardCompIso B S hS (𝟙 X) f) (v X)
       (modulePushforwardCompIso_id_comp_app B S hS f)
   comp_id {_X Y} f :=
-    Functor.compIso_eq_isoWhiskerLeft_idIsoOfCompIso
+    CategoryTheory.Functor.compIso_eq_isoWhiskerLeft_idIsoOfCompIso
       (modulePushforwardCompIso B S hS (𝟙 Y) (𝟙 Y))
       (modulePushforwardCompIso B S hS f (𝟙 Y)) (v Y)
       (modulePushforwardCompIso_comp_id_app B S hS f)
@@ -219,3 +221,4 @@ def modulePushforwardCoherenceOfIdIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

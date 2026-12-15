@@ -92,6 +92,7 @@ field but not as a `k`-algebra. The formalization is `(⊤ : IntermediateField k
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 /-! ## Part 2 sub-lemmas (finiteness of `[k' : k]`)
@@ -764,3 +765,4 @@ theorem tensorSep_algSep_isDomain (F K : Type*) [Field F] [Field K] [Algebra F K
   have hφinj : Function.Injective φ := map_id_injective_of_injective F K ι hιinj
   -- A subring of the domain `K ⊗[F] (SeparableClosure F)` is a domain.
   exact Function.Injective.isDomain φ.toRingHom hφinj
+end Stacks

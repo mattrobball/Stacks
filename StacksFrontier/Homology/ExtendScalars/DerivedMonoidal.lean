@@ -60,9 +60,10 @@ language as
 * [The Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
   CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -70,6 +71,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace CochainComplex.ExtendScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
@@ -345,3 +347,4 @@ lemma derivedMonoidalIso_naturality_left
 end CochainComplex.ExtendScalars
 
 end
+end Stacks

@@ -21,21 +21,23 @@ whose legs and transition morphisms are étale monomorphisms:
 Nothing here is registered.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] SmallEtale.instHasSheafify
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The underived pullback datum of the derived pullback of modules is coherent. -/
 theorem modulePullbackDataTopos_isCoherent : (modulePullbackDataTopos B S hS).IsCoherent :=
@@ -43,7 +45,7 @@ theorem modulePullbackDataTopos_isCoherent : (modulePullbackDataTopos B S hS).Is
     (fun f => toModulesHom_pullbackModules_eq_modulePullback B S hS f)
 
 /-- Surjectivity on morphisms transfers along an isomorphism of functors. -/
-theorem _root_.CategoryTheory.Functor.map_surjective_of_natIso {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.map_surjective_of_natIso {C D : Type*} [Category* C]
     [Category* D] {F G : C ⥤ D} (e : F ≅ G) {M J : C}
     (h : Function.Surjective (G.map : (M ⟶ J) → _)) :
     Function.Surjective (F.map : (M ⟶ J) → _) := by
@@ -55,10 +57,10 @@ theorem _root_.CategoryTheory.Functor.map_surjective_of_natIso {C D : Type*} [Ca
 
 /-- **Flasqueness of a relative Hom presheaf from surjectivity of the transition inverse
 images.** -/
-theorem _root_.CategoryTheory.PullbackData.relHomOpens_isFlasque_of_surjective {X₀ : Type*}
+theorem _root_.Stacks.CategoryTheory.PullbackData.relHomOpens_isFlasque_of_surjective {X₀ : Type*}
     [TopologicalSpace X₀] {A : Type*} [Category* A] {M : A → Type*} [∀ a, Category* (M a)]
-    [∀ a, Preadditive (M a)] (P : PullbackData A M) [∀ {a b : A} (f : a ⟶ b), (P.pull f).Additive]
-    (hP : P.IsCoherent) {π : Opens X₀ ⥤ A} {a₀ : A} (κ : PullbackData.ConeTo π a₀) (N N' : M a₀)
+    [∀ a, Preadditive (M a)] (P : CategoryTheory.PullbackData A M) [∀ {a b : A} (f : a ⟶ b), (P.pull f).Additive]
+    (hP : P.IsCoherent) {π : Opens X₀ ⥤ A} {a₀ : A} (κ : CategoryTheory.PullbackData.ConeTo π a₀) (N N' : M a₀)
     (hs : ∀ {V U : Opens X₀} (h : V ≤ U),
       Function.Surjective ((P.pull (π.map (homOfLE h))).map :
         ((P.pull (κ.leg U)).obj N ⟶ (P.pull (κ.leg U)).obj N') → _)) :
@@ -96,7 +98,7 @@ theorem pm_pull_map_surjective {X Y : AlgebraicSpaces B S hS} (r : X ⟶ Y)
   let F := (modulePullbackDataTopos B S hS).pull r
   let G : type_of% F := etaleModulePullback.{u, u} B S hS r hr
   let e : F ≅ G := pmEtaleIso B S hS r hr
-  Functor.map_surjective_of_natIso e
+  CategoryTheory.Functor.map_surjective_of_natIso e
     (etaleModulePullback_map_surjective_of_injective B S hS r hr M J)
 
 variable {B S hS} {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (T : SchemesOver Y)
@@ -132,3 +134,4 @@ theorem zarCone_isIso_α (W : Z₀.left.obj.Opens)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

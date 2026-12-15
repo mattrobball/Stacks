@@ -170,7 +170,7 @@ noncomputable example {M : Type u} [AddCommGroup M] [Module S M] {τ : Type t} [
       ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)) :=
-  associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 a)
+  ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 a)
 
 /-- The canonical map `M̃ ⊗ 𝒪(a) → M(a)~` on `Proj(S)`: the associated-sheaf tensor map
 followed by the sheaf map induced by the right unitor `M ⊗_S S(a) → M(a)`. This is the third
@@ -182,17 +182,17 @@ noncomputable def moduleTwistMap
     (a : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((AlgebraicGeometry.Proj
       𝒮).toRingedSpace)).presheaf, (((AlgebraicGeometry.Proj
-      𝒮).toRingedSpace)).IsSheaf⟩).obj ((associatedModuleSheaf 𝒮 𝒨))).obj ((twistingSheaf 𝒮 a))) ⟶
-      associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 a) := by
+      𝒮).toRingedSpace)).IsSheaf⟩).obj ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a))) ⟶
+      ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 a) := by
   letI := tensorGrading_decomposition (S := S) 𝒮 𝒨
-    (twistGrading (S := S) 𝒮 a)
+    (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
   letI := tensorGrading_gradedSMul (S := S) 𝒮 𝒨
-    (twistGrading (S := S) 𝒮 a)
+    (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
   exact associatedModuleSheafTensorMap 𝒮 𝒨
-      (twistGrading (S := S) 𝒮 a) ≫
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) ≫
     associatedModuleSheafMap 𝒮
       (tensorGrading 𝒨
-        (twistGrading (S := S) 𝒮 a))
+        (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a))
       (shiftedGrading 𝒨 a)
       (TensorProduct.rid S M).toLinearMap
       (Stacks.GradedModule.rid_mem_shiftedGrading 𝒮 𝒨 a)

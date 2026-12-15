@@ -171,7 +171,7 @@ integer `2^i`, and in an abelian group the two agree.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.VectorBundleKZero
+open _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
 open Stacks.FiniteLocallyFree
 open scoped TensorProduct
 
@@ -272,17 +272,17 @@ variable {R : ChowCohomologySeriesRing C G sX}
 
 /-- The constant term of the Chern class of any class in `K_0(Vect(X))` is `1`. -/
 theorem chernClassKGroup_apply_zero (D : TotalChernClassSeries C G sX R)
-    (α : VectorBundleKZero X) : chernClassKGroup D α 0 = R.one 0 :=
+    (α : AlgebraicGeometry.VectorBundleKZero X) : chernClassKGroup D α 0 = R.one 0 :=
   (Additive.toMul (chernClassKGroupHom D α) : UnitalSeries R).property
 
 /-- The Chern class map is the underlying series of the Chern class homomorphism. -/
-theorem chernClassKGroup_eq_val (D : TotalChernClassSeries C G sX R) (α : VectorBundleKZero X) :
+theorem chernClassKGroup_eq_val (D : TotalChernClassSeries C G sX R) (α : AlgebraicGeometry.VectorBundleKZero X) :
     chernClassKGroup D α = (Additive.toMul (chernClassKGroupHom D α) : UnitalSeries R).val := rfl
 
 /-- The Chern class homomorphisms of `a` and `b` are related by the scaling map exactly when
 the Chern class series are. -/
 private theorem chernClassKGroupHom_eq_iff {D : TotalChernClassSeries C G sX R}
-    {a b : VectorBundleKZero X} :
+    {a b : AlgebraicGeometry.VectorBundleKZero X} :
     chernClassKGroupHom D a = MonoidHom.toAdditive R.unitalSeriesScale (chernClassKGroupHom D b) ↔
       chernClassKGroup D a = chowSeriesScale (chernClassKGroup D b) :=
   ⟨fun h => congrArg Subtype.val (congrArg Additive.toMul h),
@@ -311,7 +311,7 @@ structure InvertibleChernClassData (C : ChowSituation.{u}) (G : GysinSystem C) {
   isInvertible_tensorSelf : ∀ L : X.Modules,
     Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L →
       Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-        (Scheme.Modules.tensorObjRingedSpace X L L)
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L L)
   /-- **Stacks 02U0.** The Chern classes of an invertible module vanish above degree `1`. -/
   ch_apply_of_two_le : ∀ L : X.Modules,
     Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L →
@@ -320,7 +320,7 @@ structure InvertibleChernClassData (C : ChowSituation.{u}) (G : GysinSystem C) {
   class. -/
   ch_tensorSelf_apply_one : ∀ L : X.Modules,
     Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L →
-      D.ch (Scheme.Modules.tensorObjRingedSpace X L L) 1 = (2 : ℕ) • D.ch L 1
+      D.ch (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L L) 1 = (2 : ℕ) • D.ch L 1
 
 /-- **The base case of the source's proof.** For an invertible module `ℒ` the total Chern class
 of its tensor square is the `2^i`-scaling of its total Chern class: both series are concentrated
@@ -329,7 +329,7 @@ factor `2` of Stacks 02SZ. -/
 theorem ch_tensorSelf_eq_chowSeriesScale {D : TotalChernClassSeries C G sX R}
     (N : InvertibleChernClassData C G sX R D) (L : X.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L) :
-    D.ch (Scheme.Modules.tensorObjRingedSpace X L L) = chowSeriesScale (D.ch L) := by
+    D.ch (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L L) = chowSeriesScale (D.ch L) := by
   funext n
   match n with
   | 0 => rw [chowSeriesScale_apply, pow_zero, one_smul, D.ch_apply_zero, D.ch_apply_zero]
@@ -396,12 +396,12 @@ theorem chernClassKGroup_pullback {P : Scheme.{u}} {sP : P ⟶ C.S} [LocallyOfFi
     (pbGradedMul : ∀ (i j n : ℕ) (h : i + j = n)
       (x : chowCohomologyComponent C G sX (i : ℤ)) (y : chowCohomologyComponent C G sX (j : ℤ)),
       pb n (R.gradedMul i j n h x y) = RP.gradedMul i j n h (pb i x) (pb j y))
-    (pK : VectorBundleKZero X →+* VectorBundleKZero P)
+    (pK : AlgebraicGeometry.VectorBundleKZero X →+* AlgebraicGeometry.VectorBundleKZero P)
     (pbCh : ∀ E' : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E' →
       ∀ i : ℕ, pb i (D.ch E' i) = DP.ch ((Scheme.Modules.pullback f).obj E') i)
     (pKClassOf : ∀ E' : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E' →
       pK (classOf X E') = classOf P ((Scheme.Modules.pullback f).obj E'))
-    (β : VectorBundleKZero X) (i : ℕ) :
+    (β : AlgebraicGeometry.VectorBundleKZero X) (i : ℕ) :
     pb i (chernClassKGroup D β i) = chernClassKGroup DP (pK β) i := by
   let pbHom : UnitalSeries R →* UnitalSeries RP :=
     MonoidHom.mk' (fun a : UnitalSeries R => ⟨fun n => pb n (a.val n), by
@@ -421,7 +421,7 @@ theorem chernClassKGroup_pullback {P : Scheme.{u}} {sP : P ⟶ C.S} [LocallyOfFi
             hmem, pbGradedMul]))
   have key : (MonoidHom.toAdditive pbHom).comp (chernClassKGroupHom D) =
       (chernClassKGroupHom DP).comp
-        (pK : VectorBundleKZero X →+ VectorBundleKZero P) := by
+        (pK : AlgebraicGeometry.VectorBundleKZero X →+ AlgebraicGeometry.VectorBundleKZero P) := by
     refine AlgebraicGeometry.VectorBundleKZero.addHom_ext fun E' hE' => ?_
     change MonoidHom.toAdditive pbHom (chernClassKGroupHom D (classOf X E')) =
       chernClassKGroupHom DP (pK (classOf X E'))
@@ -430,7 +430,7 @@ theorem chernClassKGroup_pullback {P : Scheme.{u}} {sP : P ⟶ C.S} [LocallyOfFi
     funext n
     exact pbCh E' hE' n
   have hβ := congrArg
-    (fun φ : VectorBundleKZero X →+ Additive (UnitalSeries RP) => φ β) key
+    (fun φ : AlgebraicGeometry.VectorBundleKZero X →+ Additive (UnitalSeries RP) => φ β) key
   exact congrFun (congrArg Subtype.val (congrArg Additive.toMul hβ)) i
 
 /-! ### The splitting principle -/
@@ -486,7 +486,7 @@ structure SecondAdamsSplittingAt (C : ChowSituation.{u}) (G : GysinSystem C)
   pbCh : ∀ E' : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E' →
     ∀ i : ℕ, pb i (D.ch E' i) = DP.ch ((Scheme.Modules.pullback f).obj E') i
   /-- The pullback ring map of Grothendieck rings. -/
-  pK : VectorBundleKZero X →+* VectorBundleKZero P
+  pK : AlgebraicGeometry.VectorBundleKZero X →+* AlgebraicGeometry.VectorBundleKZero P
   /-- The pullback ring map sends `[ℰ']` to `[f^*ℰ']`. -/
   pKClassOf : ∀ E' : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E' →
     pK (classOf X E') = classOf P ((Scheme.Modules.pullback f).obj E')
@@ -577,7 +577,7 @@ theorem chernClassKGroup_secondAdams_eq_chowSeriesScale
     {D : TotalChernClassSeries C G sX R} (hX : SquarePowersData X)
     (hsplit : ∀ E : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
       HasSecondAdamsSplitting C G sX R D hX E)
-    (α : VectorBundleKZero X) :
+    (α : AlgebraicGeometry.VectorBundleKZero X) :
     chernClassKGroup D (secondAdamsRingHom hX α) =
       chowSeriesScale (chernClassKGroup D α) := by
   have key : (chernClassKGroupHom D).comp (secondAdamsAddHom hX) =
@@ -585,7 +585,7 @@ theorem chernClassKGroup_secondAdams_eq_chowSeriesScale
     refine AlgebraicGeometry.VectorBundleKZero.addHom_ext fun E hE => ?_
     exact chernClassKGroupHom_eq_iff.2 (chernClassKGroup_secondAdams_classOf (hsplit E hE))
   have hα := congrArg
-    (fun φ : VectorBundleKZero X →+ Additive (UnitalSeries R) => φ α) key
+    (fun φ : AlgebraicGeometry.VectorBundleKZero X →+ Additive (UnitalSeries R) => φ α) key
   rw [secondAdamsRingHom_apply]
   exact chernClassKGroupHom_eq_iff.1 hα
 
@@ -609,7 +609,7 @@ theorem chernClassKGroup_secondAdams {D : TotalChernClassSeries C G sX R}
     (hX : SquarePowersData X)
     (hsplit : ∀ E : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
       HasSecondAdamsSplitting C G sX R D hX E)
-    (α : VectorBundleKZero X) (i : ℕ) :
+    (α : AlgebraicGeometry.VectorBundleKZero X) (i : ℕ) :
     chernClassKGroup D (secondAdamsRingHom hX α) i =
       ((2 : ℕ) ^ i) • chernClassKGroup D α i := by
   rw [chernClassKGroup_secondAdams_eq_chowSeriesScale hX hsplit α, chowSeriesScale_apply]
@@ -654,14 +654,14 @@ series and `NewtonPowerSums.powerSum_mul` forces it to vanish, whereas `ch_0` is
 Chern character of Stacks 0FEM itself, with `ch_0` the rank, is
 `Stacks.Chow.chernCharacterRingHom`. -/
 def chernCharacterKGroup {D : TotalChernClassSeries C G sX R} (N : NewtonPowerSums C G sX R)
-    (α : VectorBundleKZero X) (p : ℕ) :
+    (α : AlgebraicGeometry.VectorBundleKZero X) (p : ℕ) :
     TensorProduct ℤ ℚ (chowCohomologyComponent C G sX (p : ℤ)) :=
   ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ] N.powerSum p (chernClassKGroup D α)
 
 /-- **The Chern character is additive on `K_0(Vect(X))`.** The Chern class map turns a sum into a
 Cauchy product, and the power sums are additive for it. -/
 theorem chernCharacterKGroup_add {D : TotalChernClassSeries C G sX R}
-    (N : NewtonPowerSums C G sX R) (α β : VectorBundleKZero X) (p : ℕ) :
+    (N : NewtonPowerSums C G sX R) (α β : AlgebraicGeometry.VectorBundleKZero X) (p : ℕ) :
     chernCharacterKGroup (D := D) N (α + β) p =
       chernCharacterKGroup (D := D) N α p + chernCharacterKGroup (D := D) N β p := by
   rw [chernCharacterKGroup, chernCharacterKGroup, chernCharacterKGroup,
@@ -692,7 +692,7 @@ theorem chernCharacterKGroup_secondAdams {D : TotalChernClassSeries C G sX R}
     (N : NewtonPowerSums C G sX R) (hX : SquarePowersData X)
     (hsplit : ∀ E : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
       HasSecondAdamsSplitting C G sX R D hX E)
-    (α : VectorBundleKZero X) (i : ℕ) :
+    (α : AlgebraicGeometry.VectorBundleKZero X) (i : ℕ) :
     chernCharacterKGroup (D := D) N (secondAdamsRingHom hX α) i =
       ((2 : ℕ) ^ i) • chernCharacterKGroup (D := D) N α i := by
   have hns : ∀ (k : ℕ) (q : ℚ) (x : chowCohomologyComponent C G sX (i : ℤ)),

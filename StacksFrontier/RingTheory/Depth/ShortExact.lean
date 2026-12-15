@@ -114,8 +114,8 @@ variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {I
 
 /-- A weakly regular sequence drawn from `I` is regular as soon as `I • M ≠ M`. -/
 private lemma isRegular_of_isWeaklyRegular (hI : I • (⊤ : Submodule R M) ≠ ⊤) {rs : List R}
-    (hmem : ∀ r ∈ rs, r ∈ I) (h : IsWeaklyRegular M rs) : IsRegular M rs := by
-  refine (isRegular_iff M rs).mpr ⟨h, fun hc => hI (le_antisymm le_top ?_)⟩
+    (hmem : ∀ r ∈ rs, r ∈ I) (h : IsWeaklyRegular M rs) : RingTheory.Sequence.IsRegular M rs := by
+  refine (RingTheory.Sequence.isRegular_iff M rs).mpr ⟨h, fun hc => hI (le_antisymm le_top ?_)⟩
   calc (⊤ : Submodule R M) = Ideal.ofList rs • ⊤ := hc
     _ ≤ I • ⊤ := Submodule.smul_mono_left (Ideal.span_le.mpr hmem)
 
@@ -123,7 +123,7 @@ private lemma isRegular_of_isWeaklyRegular (hI : I • (⊤ : Submodule R M) ≠
 length `n`. -/
 private lemma natCast_le_depth_iff_exists_isRegular (hI : I • (⊤ : Submodule R M) ≠ ⊤) (n : ℕ) :
     (n : ℕ∞) ≤ Module.depth R I M ↔
-      ∃ rs : List R, rs.length = n ∧ (∀ r ∈ rs, r ∈ I) ∧ IsRegular M rs := by
+      ∃ rs : List R, rs.length = n ∧ (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular M rs := by
   have hntr : Nontrivial M :=
     (Submodule.nontrivial_iff R).mp (nontrivial_of_lt _ _ (lt_top_iff_ne_top.mpr hI))
   rw [Module.depth, ite_eq_right_of_eq_false _ _ (eq_false hI)]
@@ -277,14 +277,14 @@ injective, `g : N →ₗ[R] N''` surjective and `Function.Exact f g`. Then
 
 the subtraction being the truncated one of `ℕ∞`. -/
 @[stacks 00LX]
-public theorem min_depth_le_depth_of_exact {R : Type*} [CommRing R] [IsNoetherianRing R]
+public theorem _root_.Stacks.Module.min_depth_le_depth_of_exact {R : Type*} [CommRing R] [IsNoetherianRing R]
     (I : Ideal R) {N' N N'' : Type*} [AddCommGroup N'] [Module R N'] [AddCommGroup N]
     [Module R N] [AddCommGroup N''] [Module R N''] [Module.Finite R N] {f : N' →ₗ[R] N}
     {g : N →ₗ[R] N''} (h : Function.Exact f g) (hf : Function.Injective f)
     (hg : Function.Surjective g) :
-    min (depth R I N') (depth R I N'') ≤ depth R I N ∧
-      min (depth R I N) (depth R I N' - 1) ≤ depth R I N'' ∧
-      min (depth R I N) (depth R I N'' + 1) ≤ depth R I N' :=
+    min (Stacks.Module.depth R I N') (Stacks.Module.depth R I N'') ≤ Stacks.Module.depth R I N ∧
+      min (Stacks.Module.depth R I N) (Stacks.Module.depth R I N' - 1) ≤ Stacks.Module.depth R I N'' ∧
+      min (Stacks.Module.depth R I N) (Stacks.Module.depth R I N'' + 1) ≤ Stacks.Module.depth R I N' :=
   Stacks.Depth.ShortExactInequalities.solution I h hf hg
 
 end Module

@@ -50,7 +50,7 @@ namespace Stacks.Chow
 /-- Every local ring of a scheme smooth over a field is regular. -/
 theorem isRegularLocalRing_stalk_of_smooth {k : Type u} [Field k] {Y : Scheme.{u}}
     (q : Y ⟶ Spec (.of k)) [Smooth q] (y : Y) : IsRegularLocalRing (Y.presheaf.stalk y) :=
-  (isRegular_of_smooth_over_field q).isRegularLocalRing_stalk y
+  (AlgebraicGeometry.isRegular_of_smooth_over_field q).isRegularLocalRing_stalk y
 
 /-- Let `M` be an invertible module, `s` a global section of `M` and `ξ` a point at which the
 local ring is a domain. If the germ of `s` at `ξ` is nonzero, then multiplication by `s`,
@@ -75,9 +75,9 @@ theorem injective_stalkFunctor_map_unitHomEquiv_symm_of_isDomain {W : Scheme.{u}
   have hc0 : c ≠ 0 := by
     rintro rfl
     exact hs (hc.symm.trans (zero_smul _ _))
-  rw [stalkLMap_unitHomEquiv_symm_apply M s ξ a, stalkLMap_unitHomEquiv_symm_apply M s ξ b, ← hc',
+  rw [AlgebraicGeometry.stalkLMap_unitHomEquiv_symm_apply M s ξ a, AlgebraicGeometry.stalkLMap_unitHomEquiv_symm_apply M s ξ b, ← hc',
     smul_smul, smul_smul] at hab'
-  exact (structureSheafStalkLinearEquiv W ξ).injective (mul_right_cancel₀ hc0 (he.injective hab'))
+  exact (AlgebraicGeometry.structureSheafStalkLinearEquiv W ξ).injective (mul_right_cancel₀ hc0 (he.injective hab'))
 
 /-- A scheme smooth over a field `k` all of whose points have dimension at most `0` over `k` has
 residue fields separable over `k`. -/
@@ -93,12 +93,12 @@ theorem hasSeparableResidueField_of_smooth_of_relativeDimension_le_zero (k : Typ
     have hcl : IsClosed ({z} : Set Y) :=
       isClosed_singleton_of_relativeDimension_eq_zero k q (hzero z)
     have hgen : z ∈ genericPoints Y := by
-      refine (mem_genericPoints_iff_forall_specializes_eq z).2 fun w hwz => ?_
+      refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq z).2 fun w hwz => ?_
       by_contra hne
       simpa [hzero] using relativeDimension_lt_of_mem_closure_of_ne (fieldChowSituation k) q
         (specializes_iff_mem_closure.mp hwz) (Ne.symm hne)
-    rw [← topologicalKrullDimAt_eq_fiber_of_subsingleton q z,
-      topologicalKrullDimAt_eq_ringKrullDim_stalk_of_closed_point q z hcl,
+    rw [← AlgebraicGeometry.topologicalKrullDimAt_eq_fiber_of_subsingleton q z,
+      AlgebraicGeometry.topologicalKrullDimAt_eq_ringKrullDim_stalk_of_closed_point q z hcl,
       AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints Y z hgen]
     rfl
   have : SmoothOfRelativeDimension 0 q :=
@@ -109,7 +109,7 @@ theorem hasSeparableResidueField_of_smooth_of_relativeDimension_le_zero (k : Typ
 local ring has dimension `n`, the `δ`-dimension of the generic point of `X`. -/
 @[ega "II 7.4.1" "(a) ⇒ (b) for integral X"]
 theorem ringKrullDim_stalk_eq_of_isClosed (k : Type u) [Field k]
-    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [IsIntegral X]
+    {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X]
     (x : X) (hx : IsClosed ({x} : Set X)) (n : ℕ)
     (hn : relativeDimension (fieldChowSituation k).dimensionFunction p (genericPoint X) = n) :
     ringKrullDim (X.presheaf.stalk x) = n := by
@@ -119,8 +119,8 @@ theorem ringKrullDim_stalk_eq_of_isClosed (k : Type u) [Field k]
     (fun _ _ ↦ rfl) p (𝟙 X) (genericPoint X) hgen
   rw [show (𝟙 X : X ⟶ X).base (genericPoint X) = genericPoint X from rfl, hn,
     Int.toNat_natCast] at htop
-  rw [← topologicalKrullDimAt_eq_ringKrullDim_stalk_of_closed_point p x hx,
-    ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X p x, htop]
+  rw [← AlgebraicGeometry.topologicalKrullDimAt_eq_ringKrullDim_stalk_of_closed_point p x hx,
+    ← AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X p x, htop]
 
 end Stacks.Chow
 

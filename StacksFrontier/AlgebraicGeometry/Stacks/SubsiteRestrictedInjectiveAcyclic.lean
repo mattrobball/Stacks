@@ -54,27 +54,29 @@ The same holds for a flat 1-morphism and the flat-fppf sites.
 * [Stacks Project, Tag 0D6X](https://stacks.math.columbia.edu/tag/0D6X)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The first projection of a 2-fibre product is faithful as soon as the structure functor of the
 second factor is: a morphism of the 2-fibre product is determined by its first component, which
 determines the common base morphism, which determines the second component. -/
 theorem faithful_twoFibreProductOver_fst {𝒞 𝒜 ℬ 𝒮 : Type*} [Category 𝒞] [Category 𝒜]
     [Category ℬ] [Category 𝒮] (pA : 𝒜 ⥤ 𝒞) (pB : ℬ ⥤ 𝒞) (pS : 𝒮 ⥤ 𝒞) (eA : 𝒜 ⥤ 𝒮)
-    (eB : ℬ ⥤ 𝒮) [pB.Faithful] : (TwoFibreProductOver.fst pA pB pS eA eB).Faithful := by
-  refine ⟨fun {ξ ξ'} m m' h => TwoFibreProductOver.Hom.ext' h ?_⟩
+    (eB : ℬ ⥤ 𝒮) [pB.Faithful] : (CategoryTheory.TwoFibreProductOver.fst pA pB pS eA eB).Faithful := by
+  refine ⟨fun {ξ ξ'} m m' h => CategoryTheory.TwoFibreProductOver.Hom.ext' h ?_⟩
   have h₁ := m.hb
   have h₂ := m'.hb
   have hb : m.hbase = m'.hbase := by
@@ -91,36 +93,36 @@ of the 2-fibre product of `f` and `y` is the pullback along `f` of the represent
 `y`. -/
 def componentPresheafTwoFibreProductFstIso {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (y : 𝒴.val.val.obj) :
-    componentPresheaf (CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS
+    componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks B S hS
         f (Bicategory.InducedBicategory.mkHom (objectMorphism B S hS 𝒴.val
           (Functor.Fiber.mk (a := y) rfl)) :
             schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y) ⟶ 𝒴)).fst.hom) ≅
-      (CatFiberedInGroupoids.homFunctor f.hom).op ⋙ uliftYoneda.{u + 1}.obj y := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).op ⋙ uliftYoneda.{u + 1}.obj y := by
   let yV : schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y) ⟶ 𝒴 :=
     Bicategory.InducedBicategory.mkHom
       (objectMorphism B S hS 𝒴.val (Functor.Fiber.mk (a := y) rfl))
   have hbij := bijective_componentPresheafFstHom 𝒳.val.val.p
     (schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y)).val.val.p 𝒴.val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor yV.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor yV.hom)
     𝒳.val.isFiberedInGroupoids
     (schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y)).val.isFiberedInGroupoids
     𝒴.val.isFiberedInGroupoids f.hom.hom.w yV.hom.hom.w
   haveI hI : IsIso (componentPresheafFstHom 𝒳.val.val.p
       (schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y)).val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor yV.hom)) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor yV.hom)) :=
     haveI : ∀ a, IsIso ((componentPresheafFstHom 𝒳.val.val.p
         (schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y)).val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor yV.hom)).app a) :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor yV.hom)).app a) :=
       fun a => (isIso_iff_bijective _).2 (hbij a)
     NatIso.isIso_of_isIso_app _
-  let e := Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+  let e := CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
     (𝒴.val.val.p.obj y) (Functor.Fiber.mk (a := y) rfl)
   exact @asIso _ _ _ _ (componentPresheafFstHom 𝒳.val.val.p
       (schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y)).val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor yV.hom)) hI ≪≫
-    Functor.isoWhiskerLeft (CatFiberedInGroupoids.homFunctor f.hom).op
-      (componentPresheafIsoOfIsTerminal (CatFiberedInGroupoids.homFunctor yV.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor yV.hom)) hI ≪≫
+    Functor.isoWhiskerLeft (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).op
+      (componentPresheafIsoOfIsTerminal (CategoryTheory.CatFiberedInGroupoids.homFunctor yV.hom)
         (Over.mkIdTerminal (X := 𝒴.val.val.p.obj y)) ≪≫
       uliftYoneda.{u + 1}.mapIso (Functor.Fiber.fiberInclusion.mapIso e))
 
@@ -130,22 +132,22 @@ cohomology of `I|_{𝒳'}` over the objects of `𝒳'`. -/
 private theorem ext_restriction_eq_zero_of_iso_restriction {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (τ : SiteKind) (P : ObjectProperty 𝒳.val.val.obj)
     (hcl : IsClosedUnderSitePullback B S hS 𝒳.val.val.p P τ)
-    [P.ι.IsContinuous (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))
+    [P.ι.IsContinuous ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)))
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)]
     (hobj : ∀ I : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) AddCommGrpCat.{u + 1},
       Injective I → ∀ (x : P.FullSubcategory) (n : ℕ)
       (a : Abelian.Ext (Stacks.Cohomology.DerivedLowerShriek.extensionByZeroUnitAb.{u + 1}
-        (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)) x)
+        ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))) x)
         ((subsiteRestriction B S hS 𝒳.val.val.p (B.baseTopology τ) P).obj I) (n + 1)), a = 0)
     {K F : _ ⥤ Type (u + 1)} (e : K ≅ P.ι.op ⋙ F) (hF : RepresentedOverSubsite 𝒳 P F)
     (I : Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) AddCommGrpCat.{u + 1})
-    (hI : Injective I) (n : ℕ) (b : Abelian.Ext ((Presheaf.freeAbelianSheaf.{u + 1}
-      (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))).obj K)
+    (hI : Injective I) (n : ℕ) (b : Abelian.Ext ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1}
+      ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)))).obj K)
       ((subsiteRestriction B S hS 𝒳.val.val.p (B.baseTopology τ) P).obj I) (n + 1)) : b = 0 := by
   have := isRightAdjoint_subsiteRestriction_of_isClosedUnderSitePullback hcl
   have := hI
   exact Stacks.Cohomology.ColimitsOfCohomology.ext_eq_zero_of_iso_first
-    ((Presheaf.freeAbelianSheaf.{u + 1} _).mapIso e) (n + 1)
+    ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} _).mapIso e) (n + 1)
     (ext_restriction_eq_zero_of_mem
       (isClosedUnderRepresentableCovers_representedOverSubsite τ P hcl) hobj hF I n) b
 
@@ -166,7 +168,7 @@ For a smooth object `y` of `𝒴` the projection of the 2-fibre product of `f` a
 being a base change of `y`, and its underlying functor is faithful. -/
 theorem representedOverSubsite_twoFibreProductFst (y : LisseEtale.{u, w} B S hS 𝒴) :
     RepresentedOverSubsite 𝒳 (smoothObject.{u, w} B S hS 𝒳)
-      (componentPresheaf (CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks
+      (componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks
         B S hS f (Bicategory.InducedBicategory.mkHom (objectMorphism B S hS 𝒴.val
           (Functor.Fiber.mk (a := y.obj) rfl)) :
             schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y.obj) ⟶ 𝒴)).fst.hom)) := by
@@ -188,14 +190,14 @@ theorem representedOverSubsite_twoFibreProductFst (y : LisseEtale.{u, w} B S hS 
 of the projection of the 2-fibre product of `f` and `y`. -/
 def restrictedYonedaIso (y : LisseEtale.{u, w} B S hS 𝒴) :
     Stacks.Cohomology.CocontinuousPushforward.restrictedYoneda.{u + 1, u + 1, u, u, u}
-        (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+        (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
           (smoothObject_map.{u, w} B S hS f hf)) y ≅
       (smoothObject.{u, w} B S hS 𝒳).ι.op ⋙
-        componentPresheaf (CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks
+        componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks
           B S hS f (Bicategory.InducedBicategory.mkHom (objectMorphism B S hS 𝒴.val
             (Functor.Fiber.mk (a := y.obj) rfl)) :
               schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y.obj) ⟶ 𝒴)).fst.hom) :=
-  (Functor.isoWhiskerLeft (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+  (Functor.isoWhiskerLeft (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
       (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)).op
       (uliftYonedaRestrictIso (u := (smoothObject.{u, w} B S hS 𝒴).ι) y)).symm ≪≫
     (Functor.isoWhiskerLeft (smoothObject.{u, w} B S hS 𝒳).ι.op
@@ -212,9 +214,9 @@ theorem ext_restriction_restrictedYoneda_eq_zero
     (I : Sheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) AddCommGrpCat.{u + 1})
     [Injective I] (y : LisseEtale.{u, w} B S hS 𝒴) (n : ℕ) :
     haveI := isContinuous_inclusion B S hS 𝒳 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒳)
-    ∀ b : Abelian.Ext ((Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)).obj
+    ∀ b : Abelian.Ext ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)).obj
         (Stacks.Cohomology.CocontinuousPushforward.restrictedYoneda.{u + 1, u + 1, u, u, u}
-          (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+          (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
             (smoothObject_map.{u, w} B S hS f hf)) y))
         ((subsiteRestriction B S hS 𝒳.val.val.p (etaleTopology B)
           (smoothObject.{u, w} B S hS 𝒳)).obj I) (n + 1), b = 0 := by
@@ -241,11 +243,11 @@ theorem isZero_rightDerived_restriction_of_injective
     [Injective I] (n : ℕ) :
     haveI := isContinuous_inclusion B S hS 𝒳 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒳)
     haveI := isCocontinuous_subsiteFunctor.{u, w} B S hS f hf
-    letI := Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1}
-      (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+    letI := CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1}
+      (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf))
       (inclusionTopology.{u, w} B S hS 𝒳) (inclusionTopology.{u, w} B S hS 𝒴)
-    IsZero ((((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    IsZero ((((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (smoothObject.{u, w} B S hS 𝒳)
         (smoothObject_map.{u, w} B S hS f hf)).sheafPushforwardCocontinuous
           AddCommGrpCat.{u + 1} (inclusionTopology.{u, w} B S hS 𝒳)
@@ -276,7 +278,7 @@ For a flat object `y` of `𝒴` the projection of the 2-fibre product of `f` and
 being a base change of `y`, and its underlying functor is faithful. -/
 theorem representedOverSubsite_twoFibreProductFst (y : FlatFppf B S hS 𝒴) :
     RepresentedOverSubsite 𝒳 (flatObject B S hS 𝒳.val)
-      (componentPresheaf (CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks
+      (componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks
         B S hS f (Bicategory.InducedBicategory.mkHom (objectMorphism B S hS 𝒴.val
           (Functor.Fiber.mk (a := y.obj) rfl)) :
             schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y.obj) ⟶ 𝒴)).fst.hom)) := by
@@ -298,14 +300,14 @@ theorem representedOverSubsite_twoFibreProductFst (y : FlatFppf B S hS 𝒴) :
 of the projection of the 2-fibre product of `f` and `y`. -/
 def restrictedYonedaIso (y : FlatFppf B S hS 𝒴) :
     Stacks.Cohomology.CocontinuousPushforward.restrictedYoneda.{u + 1, u + 1, u, u, u}
-        (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+        (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
           (flatObject_map B S hS f hf)) y ≅
       (objectProperty B S hS 𝒳).ι.op ⋙
-        componentPresheaf (CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks
+        componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor (twoFibreProductSquareAlgebraicStacks
           B S hS f (Bicategory.InducedBicategory.mkHom (objectMorphism B S hS 𝒴.val
             (Functor.Fiber.mk (a := y.obj) rfl)) :
               schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y.obj) ⟶ 𝒴)).fst.hom) :=
-  (Functor.isoWhiskerLeft (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+  (Functor.isoWhiskerLeft (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
       (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)).op
       (uliftYonedaRestrictIso (u := (objectProperty B S hS 𝒴).ι) y)).symm ≪≫
     (Functor.isoWhiskerLeft (objectProperty B S hS 𝒳).ι.op
@@ -322,9 +324,9 @@ theorem ext_restriction_restrictedYoneda_eq_zero
     (I : Sheaf (associatedTopology B S hS 𝒳.val.val.p B.topology) AddCommGrpCat.{u + 1})
     [Injective I] (y : FlatFppf B S hS 𝒴) (n : ℕ) :
     haveI := isContinuous_inclusion B S hS 𝒳 (closedUnderFlatMorphisms B S hS 𝒳)
-    ∀ b : Abelian.Ext ((Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology B S hS 𝒳)).obj
+    ∀ b : Abelian.Ext ((CategoryTheory.Presheaf.freeAbelianSheaf.{u + 1} (inclusionTopology B S hS 𝒳)).obj
         (Stacks.Cohomology.CocontinuousPushforward.restrictedYoneda.{u + 1, u + 1, u, u, u}
-          (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+          (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
             (flatObject_map B S hS f hf)) y))
         ((subsiteRestriction B S hS 𝒳.val.val.p B.topology
           (flatObject B S hS 𝒳.val)).obj I) (n + 1), b = 0 := by
@@ -350,11 +352,11 @@ theorem isZero_rightDerived_restriction_of_injective
     [Injective I] (n : ℕ) :
     haveI := isContinuous_inclusion B S hS 𝒳 (closedUnderFlatMorphisms B S hS 𝒳)
     haveI := isCocontinuous_subsiteFunctor B S hS f hf
-    letI := Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1}
-      (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+    letI := CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, u + 1}
+      (CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
         (flatObject_map B S hS f hf))
       (inclusionTopology B S hS 𝒳) (inclusionTopology B S hS 𝒴)
-    IsZero ((((SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+    IsZero ((((CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
         (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)).sheafPushforwardCocontinuous
           AddCommGrpCat.{u + 1} (inclusionTopology B S hS 𝒳)
           (inclusionTopology B S hS 𝒴)).rightDerived (n + 1)).obj
@@ -368,3 +370,5 @@ theorem isZero_rightDerived_restriction_of_injective
 end FlatFppf
 
 end AlgebraicGeometry.Stack
+end
+end Stacks

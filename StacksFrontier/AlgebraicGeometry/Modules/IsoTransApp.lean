@@ -24,13 +24,15 @@ by argument, instead of evaluating the composite on the section.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The forward map of an isomorphism of modules that is a composite of two isomorphisms, on a
 section over an open: the second factor applied to the first. -/
-theorem hom_app_apply_eq_of_eq_trans {Y : Scheme.{u}} {M N P : Y.Modules} {e : M ≅ P}
+theorem hom_app_apply_eq_of_eq_trans {Y : AlgebraicGeometry.Scheme.{u}} {M N P : Y.Modules} {e : M ≅ P}
     {α : M ≅ N} {β : N ≅ P} (h : e = α ≪≫ β) (U : Y.Opens) (x : Γ(M, U)) :
     e.hom.app U x = β.hom.app U (α.hom.app U x) := by
   subst h
@@ -39,10 +41,11 @@ theorem hom_app_apply_eq_of_eq_trans {Y : Scheme.{u}} {M N P : Y.Modules} {e : M
 /-- `AlgebraicGeometry.Scheme.Modules.hom_app_apply_eq_of_eq_trans` in the spelling of the
 underlying presheaves of modules: sections over `U : Y.Opensᵒᵖ`, and `PresheafOfModules.Hom.app`
 of `SheafOfModules.Hom.val`. -/
-theorem hom_val_app_apply_eq_of_eq_trans {Y : Scheme.{u}} {M N P : Y.Modules} {e : M ≅ P}
+theorem hom_val_app_apply_eq_of_eq_trans {Y : AlgebraicGeometry.Scheme.{u}} {M N P : Y.Modules} {e : M ≅ P}
     {α : M ≅ N} {β : N ≅ P} (h : e = α ≪≫ β) (U : Y.Opensᵒᵖ) (x : M.val.obj U) :
     e.hom.val.app U x = β.hom.val.app U (α.hom.val.app U x) := by
   subst h
   rfl
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

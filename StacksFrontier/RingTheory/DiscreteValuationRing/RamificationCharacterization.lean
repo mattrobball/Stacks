@@ -24,11 +24,13 @@ For an extension `B/A` of discrete valuation rings with ramification index `e = 
 * [Stacks Project, Tag 09E4](https://stacks.math.columbia.edu/tag/09E4)
 -/
 
+namespace Stacks
 open Stacks.DiscreteValuationRing.Ramification
 
 @[expose] public section
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 variable (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [Algebra A B] [IsExtension A B]
@@ -37,7 +39,7 @@ variable (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 theorem ramificationIndex_unique (e : ℕ) (_he : 1 ≤ e)
     (h : (IsLocalRing.maximalIdeal A).map (algebraMap A B) = IsLocalRing.maximalIdeal B ^ e) :
     e = ramificationIndex A B := by
-  have hcoe : (e : ℕ∞) = (ramificationIndex A B : ℕ∞) := (idealOrderIsoENat B).symm.injective
+  have hcoe : (e : ℕ∞) = (ramificationIndex A B : ℕ∞) := (IsDiscreteValuationRing.idealOrderIsoENat B).symm.injective
     (h.symm.trans (map_maximalIdeal_eq_maximalIdeal_pow_ramificationIdx A B))
   exact_mod_cast hcoe
 
@@ -50,7 +52,7 @@ theorem exists_unit_algebraMap_eq_mul_pow (πA : A) (hπA : Irreducible πA) (π
     hπA.ne_zero (FaithfulSMul.algebraMap_injective A B (by simpa using h))
   obtain ⟨n, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hne hπB
   have hval := addVal_algebraMap_eq_ramificationIdx A B πA hπA
-  rw [hu, addVal_mul, addVal_eq_zero_of_unit, addVal_pow, addVal_uniformizer hπB, nsmul_eq_mul,
+  rw [hu, IsDiscreteValuationRing.addVal_mul, IsDiscreteValuationRing.addVal_eq_zero_of_unit, IsDiscreteValuationRing.addVal_pow, IsDiscreteValuationRing.addVal_uniformizer hπB, nsmul_eq_mul,
     zero_add, mul_one] at hval
   have hn : n = ramificationIndex A B := by exact_mod_cast hval
   exact ⟨u, hn ▸ hu⟩
@@ -79,3 +81,5 @@ theorem isWeaklyUnramified_iff_exists_unit_algebraMap_eq_mul
     (ramificationIndex A B) 1 (by simpa using hv.symm.trans hu)
 
 end IsDiscreteValuationRing
+end
+end Stacks

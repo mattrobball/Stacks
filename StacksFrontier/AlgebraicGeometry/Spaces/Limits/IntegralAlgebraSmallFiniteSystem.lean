@@ -54,19 +54,21 @@ the image of `Sym(ℱ) ⟶ 𝒜`, which is quasi-coherent and of finite type.
 * [Stacks Project, Tag 07VT](https://stacks.math.columbia.edu/tag/07VT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The symmetric algebra of a quasi-coherent module of finite type is of finite type.** -/
 theorem SymAlgSheaf.isFiniteType_symmetricAlgebraSheaf (W : AlgebraicSpaces B S hS)
-    (F : Modules.{u, u} B S hS W.obj W.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS W.obj W.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : SheafOfModules.IsFiniteTypeOnSite F) :
     (symmetricAlgebraSheaf B S hS W F).IsFiniteType := by
   intro U hU
@@ -89,7 +91,7 @@ quasi-separated algebraic space lies in a finite type quasi-coherent subalgebra.
 theorem exists_finiteTypeSubalgebra_mem (hqc : IsQuasiCompactSpace B S hS Y.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj)
     (A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (hA : A.IsQuasicoherent)
-    (U : SmallEtale B S hS Y.obj) (hU : IsAffine (chartScheme U)) (x : A.right.obj.obj (op U)) :
+    (U : SmallEtale B S hS Y.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (x : A.right.obj.obj (op U)) :
     ∃ C : FiniteTypeSubalgebra B S hS Y.obj Y.property A,
       x ∈ Set.range (C.obj.arrow.right.hom.app (op U)).hom := by
   set F := AlgebraSheaf.underlyingModule A
@@ -98,7 +100,7 @@ theorem exists_finiteTypeSubalgebra_mem (hqc : IsQuasiCompactSpace B S hS Y.obj)
   obtain ⟨D, hD⟩ := chartExtensionProperty_id (hX := Y.property) B.contains_terminal hqc hqs hF U
     U.obj.hom (Category.comp_id _) hU x
   set G := (D.toSubmodule F).toSheafOfModules
-  have hGqc : G.IsQuasicoherentOnSite :=
+  have hGqc : (SheafOfModules.IsQuasicoherentOnSite G) :=
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS Y.obj Y.property _).2
       (D.isCartesianOnAffineCharts_toSubmodule hF)
   have hGft : SheafOfModules.IsFiniteTypeOnSite G := D.isFiniteTypeOnSite_toSubmodule hF
@@ -129,13 +131,13 @@ sections over `U₀`, `C` being cartesian on affine charts, so they lie in `C'`;
 mapping to `U₀` cover every chart, `U₀` covering the final object of the small étale site; and
 membership in the subsheaf `C'` is local. -/
 theorem AlgebraSheaf.subobject_le_of_range_subset (A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property)
-    (U₀ : SmallEtale B S hS Y.obj) (hU₀ : IsAffine (chartScheme U₀))
+    (U₀ : SmallEtale B S hS Y.obj) (hU₀ : AlgebraicGeometry.IsAffine (chartScheme U₀))
     (hsurj : IsSurjective B S hS U₀.obj.hom) (C C' : Subobject A)
     (hC : (C : AlgebraSheaf.{u, u} B S hS Y.obj Y.property).IsQuasicoherent)
     (h : Set.range (C.arrow.right.hom.app (op U₀)).hom ⊆
       Set.range (C'.arrow.right.hom.app (op U₀)).hom) :
     C ≤ C' := by
-  have hstep1 : ∀ (W : SmallEtale B S hS Y.obj), IsAffine (chartScheme W) → ∀ (g : W ⟶ U₀)
+  have hstep1 : ∀ (W : SmallEtale B S hS Y.obj), AlgebraicGeometry.IsAffine (chartScheme W) → ∀ (g : W ⟶ U₀)
       (c : (C : AlgebraSheaf.{u, u} B S hS Y.obj Y.property).right.obj.obj (op W)),
       (C.arrow.right.hom.app (op W)).hom c ∈ Set.range (C'.arrow.right.hom.app (op W)).hom := by
     intro W hW g c
@@ -272,7 +274,7 @@ def FiniteTypeSubalgebraIndex.ofSubalgebra (C : FiniteTypeSubalgebra B S hS Y.ob
     FiniteTypeSubalgebraIndex A U₀ :=
   ⟨AlgebraSheaf.chartRange A U₀ C.obj, C, rfl⟩
 
-variable (hU₀ : IsAffine (chartScheme U₀)) (hsurj : IsSurjective B S hS U₀.obj.hom)
+variable (hU₀ : AlgebraicGeometry.IsAffine (chartScheme U₀)) (hsurj : IsSurjective B S hS U₀.obj.hom)
 include hU₀ hsurj
 
 /-- The subalgebra chosen at an index is monotone in the index. -/
@@ -367,3 +369,4 @@ end SmallSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

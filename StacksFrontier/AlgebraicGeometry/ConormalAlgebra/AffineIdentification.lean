@@ -114,7 +114,7 @@ carries the cotangent module across it.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction Opposite
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction Opposite
 open scoped Set.Notation TensorProduct ChangeOfRings
 
 universe u
@@ -382,7 +382,7 @@ def affineIdealPullbackIsoCotangent [IsClosedImmersion a]
       ≅ ModuleCat.of Γ(C, W) (RingHom.ker (a.app W).hom).Cotangent := by
   have bc := AlgebraicGeometry.affinePullbackSectionsBaseChangeIso a
     (Stacks.ClosedImmersion.idealSheaf a.toLRSHom.toShHom) hW hV (le_refl (a ⁻¹ᵁ W))
-  rw [Scheme.Hom.appLE_preimage_self] at bc
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_preimage_self] at bc
   letI : Algebra Γ(C, W) Γ(Z, a ⁻¹ᵁ W) := (a.app W).hom.toAlgebra
   have lin := surjectiveTensorEquivQuotSMul (R := Γ(C, W)) (S := Γ(Z, a ⁻¹ᵁ W))
     hsurj (RingHom.ker (a.app W).hom)
@@ -485,9 +485,9 @@ def affineConormalIsoCotangent {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
     (Scheme.Hom.liftCoborder_ι i) U
     (le_coborderRange_of_affineModel i U hU I e he) hU I
     (isAffineOpen_preimage_of_affineModel i U I e)
-    (by rw [← Scheme.Hom.appLE_preimage_self i U]
+    (by rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i U]
         exact ker_appLE_eq_of_affineModel i U hU I e he)
-    (by rw [← Scheme.Hom.appLE_preimage_self i U]
+    (by rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i U]
         exact surjective_appLE_of_affineModel i U hU I e he)
 
 end Stacks.Conormal

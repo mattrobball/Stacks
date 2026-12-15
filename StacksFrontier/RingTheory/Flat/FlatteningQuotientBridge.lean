@@ -81,15 +81,17 @@ tensor product, which is `LinearMap.quotRangeBaseChangeEquiv`.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x y z
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 /-- **Base changing in one step or in two gives the same injectivity.** For an `A`-algebra `A'`
 and an `A'`-algebra `R`, a map `α` of `A`-modules is injective after tensoring with `R` over `A`
@@ -139,11 +141,12 @@ theorem Module.Projective.quotient_range_baseChange {A : Type u} [CommRing A] (A
   Module.Projective.of_equiv (LinearMap.quotRangeBaseChangeEquiv A' α).symm
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- A flattening ideal characterized as the smallest one is finitely generated when `A → B` is
 essentially of finite presentation and `M` is finitely presented. -/
 private theorem fg_of_flattens_iff (S : FlatAtPointSituation.{u, v, w})
-    (hB : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M] {I : Ideal S.A}
     (hchar : ∀ K : Ideal S.A, S.Flattens K ↔ I ≤ K) : I.FG := by
   obtain ⟨K, hKle, hKfg, hKflat⟩ := S.flattensFGApprox hB I ((hchar I).mpr le_rfl)
@@ -279,7 +282,7 @@ of Stacks Tag 05MN — returns a finitely generated flattening ideal below it, w
 characterization of the flattening ideals forces to be the ideal itself. -/
 theorem exists_fg_ideal_conditionOn_iff_map_eq_bot_of_quotient
     (S : FlatAtPointSituation.{u, v, w}) [HenselianLocalRing S.A]
-    (hB : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M] (J : Ideal S.A)
     {P : Type y} [AddCommGroup P] [Module S.A P] [Module.Projective S.A P]
     {N : Type z} [AddCommGroup N] [Module S.A N] (α : P →ₗ[S.A] N)
@@ -301,7 +304,7 @@ Stacks Tag 05PG. This is the shape in which a consumer of the local flattening t
 the flattening ideals of the situation are exactly the ideals containing one finitely generated
 ideal. -/
 theorem exists_fg_smallest_flattens_of_quotient (S : FlatAtPointSituation.{u, v, w})
-    [HenselianLocalRing S.A] (hB : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    [HenselianLocalRing S.A] (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M] (J : Ideal S.A)
     {P : Type y} [AddCommGroup P] [Module S.A P] [Module.Projective S.A P]
     {N : Type z} [AddCommGroup N] [Module S.A N] (α : P →ₗ[S.A] N)
@@ -325,7 +328,7 @@ This is the `J = ⊥` reading of
 `Module.FlatAtPointSituation.exists_fg_smallest_flattens_of_quotient`, stated separately because
 the cokernel hypothesis is then about `N ⧸ Im(α)` itself and needs no reduction. -/
 theorem exists_fg_smallest_flattens_of_injective (S : FlatAtPointSituation.{u, v, w})
-    [HenselianLocalRing S.A] (hB : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    [HenselianLocalRing S.A] (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M]
     {P : Type y} [AddCommGroup P] [Module S.A P] [Module.Projective S.A P]
     {N : Type z} [AddCommGroup N] [Module S.A N] (α : P →ₗ[S.A] N)
@@ -343,3 +346,4 @@ theorem exists_fg_smallest_flattens_of_injective (S : FlatAtPointSituation.{u, v
 end Module.FlatAtPointSituation
 
 end
+end Stacks

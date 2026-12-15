@@ -141,7 +141,7 @@ universe u
 
 namespace Stacks.AdicSystem.KoszulIdealPower
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /-- The shifted positive-degree part of the Koszul complex. In the source's cohomological
 convention this is `σ_{≤ -1} K^•[-1]`. -/
@@ -1002,7 +1002,7 @@ end Stacks.AdicSystem.KoszulIdealPower
 
 namespace Stacks.AdicSystem.DerivedReductionProIso
 
-open CategoryTheory CategoryTheory.Limits Opposite LiftAcyclic
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite LiftAcyclic
 
 /-- Reduction modulo a smaller ideal maps canonically to reduction modulo a larger ideal. -/
 public noncomputable def reductionNatTrans {A : Type u} [CommRing A]
@@ -1925,11 +1925,11 @@ private lemma hasProInverse_of_isIso {J C : Type*} [Category J] [Category C]
 
 omit [IsNoetherianRing A] in
 private lemma quasiIso_tensorRight_map
-    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     {L M : CochainComplex (ModuleCat.{u} A) ℤ} (f : L ⟶ M) [QuasiIso f] :
     QuasiIso ((TrightCochain K).map f) := by
   have hf := (HomotopyCategory.quotient_map_mem_quasiIso_iff f).2 ‹QuasiIso f›
-  have h := (_root_.CochainComplex.KFlat.kFlat_tright_preserves_quasiIso K hK)
+  have h := (Stacks.CochainComplex.KFlat.kFlat_tright_preserves_quasiIso K hK)
     ((HomotopyCategory.quotient _ _).map f) hf
   change HomotopyCategory.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ)
     ((HomotopyCategory.quotient _ _ ⋙ Tright K).map f) at h
@@ -1939,7 +1939,7 @@ private lemma quasiIso_tensorRight_map
 
 omit [IsNoetherianRing A] in
 private noncomputable def tensorRightDerived
-    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} A) :=
   Localization.lift (W := HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ))
     (TrightCochain K ⋙ DerivedCategory.Q)
@@ -1951,13 +1951,13 @@ private noncomputable def tensorRightDerived
 
 omit [IsNoetherianRing A] in
 private noncomputable def tensorRightDerivedFactors
-    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     DerivedCategory.Q ⋙ tensorRightDerived K hK ≅ TrightCochain K ⋙ DerivedCategory.Q :=
   Localization.fac _ _ _
 
 private lemma koszul_tensorRight_hasProInverse
     {r : ℕ} (f : Fin r → A) (P : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hP : P.KFlat) : HasProInverse
+    (hP : (Stacks.CochainComplex.KFlat P)) : HasProInverse
       (Functor.whiskerRight (NoetherianKoszulProIso.koszulQuotientComparison f)
         (tensorRightDerived P hP)) := by
   apply HasProInverse.whiskerRight
@@ -1965,7 +1965,7 @@ private lemma koszul_tensorRight_hasProInverse
     (NoetherianKoszulProIso.koszulPowerSystem_proIso_quotientPowerSystem f)
 
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
 omit [IsNoetherianRing A] in
@@ -2262,7 +2262,7 @@ lemma extendedSingleQuotientTensorIsoReduction_naturality
 
 omit [IsNoetherianRing A] in
 private noncomputable def quotientTensorDerivedIsoReduction
-    (I : Ideal A) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (I : Ideal A) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     (tensorRightDerived P hP).obj (DerivedCategory.Q.obj
       (((ChainComplex.single₀ _).obj (ModuleCat.of A (A ⧸ I))).extend
         ComplexShape.embeddingDownNat)) ≅
@@ -2272,7 +2272,7 @@ private noncomputable def quotientTensorDerivedIsoReduction
 
 omit [IsNoetherianRing A] in
 private lemma quotientTensorDerivedIsoReduction_naturality
-    {I J : Ideal A} (h : I ≤ J) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    {I J : Ideal A} (h : I ≤ J) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     (tensorRightDerived P hP).map (DerivedCategory.Q.map (HomologicalComplex.extendMap
         ((ChainComplex.single₀ _).map (quotientModuleMap h)) ComplexShape.embeddingDownNat)) ≫
         (quotientTensorDerivedIsoReduction J P hP).hom =
@@ -2295,7 +2295,7 @@ private lemma quotientTensorDerivedIsoReduction_naturality
   rfl
 
 private noncomputable def quotientPowerTensorIsoReduction
-    {r : ℕ} (f : Fin r → A) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    {r : ℕ} (f : Fin r → A) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     NoetherianKoszulProIso.quotientPowerSystem f ⋙ tensorRightDerived P hP ≅
       idealReductionSystem (fun n => Ideal.span (Set.range fun i => f i ^ (n + 1)))
         (generatorPowers_antitone f) P := by
@@ -2316,7 +2316,7 @@ private noncomputable def quotientPowerTensorIsoReduction
 
 omit [IsNoetherianRing A] in
 private lemma quasiIso_tensorLeft_map
-    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     {L M : CochainComplex (ModuleCat.{u} A) ℤ} (f : L ⟶ M) [QuasiIso f] :
     QuasiIso ((TleftCochain K).map f) := by
   let S := (TotalTensorComplex.cochainComplex_symmetricMonoidalCategory A).choose
@@ -2410,10 +2410,10 @@ private lemma koszulComplex_kFlat {r : ℕ} (f : Fin r → A) :
         (fun j hj => hp ⟨j, hj⟩)
       have : Subsingleton (K.X i) := (ModuleCat.isZero_iff_subsingleton).1 hz
       infer_instance
-  exact _root_.CochainComplex.KFlat.kFlat_of_flat K 0
+  exact Stacks.CochainComplex.KFlat.kFlat_of_flat K 0
 
 private noncomputable def koszulAdicComparison
-    {r : ℕ} (f : Fin r → A) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    {r : ℕ} (f : Fin r → A) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     NoetherianKoszulProIso.koszulPowerSystem f ⋙ tensorRightDerived P hP ⟶
       adicReductionSystem (Ideal.span (Set.range f)) P :=
   Functor.whiskerRight (NoetherianKoszulProIso.koszulQuotientComparison f)
@@ -2424,7 +2424,7 @@ private noncomputable def koszulAdicComparison
         (span_generator_powers_le_power f) P
 
 private lemma koszulAdicComparison_hasProInverse
-    {r : ℕ} (f : Fin r → A) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    {r : ℕ} (f : Fin r → A) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     HasProInverse (koszulAdicComparison f P hP) := by
   apply HasProInverse.comp (koszul_tensorRight_hasProInverse f P hP)
   apply HasProInverse.comp (hasProInverse_of_isIso _)
@@ -2437,13 +2437,13 @@ omit [IsNoetherianRing A] in
 private lemma koszulTensorSystem_isZero_outside
     {r : ℕ} (f : Fin r → A)
     {P M : CochainComplex (ModuleCat.{u} A) ℤ} (p : P ⟶ M) [QuasiIso p]
-    (hP : P.KFlat) (a b : ℤ) [M.IsStrictlyGE a] [M.IsStrictlyLE b]
+    (hP : (Stacks.CochainComplex.KFlat P)) (a b : ℤ) [M.IsStrictlyGE a] [M.IsStrictlyLE b]
     (i : ℤ) (hi : i < -(r : ℤ) + a ∨ b < i) (n : ℕᵒᵖ) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
       ((NoetherianKoszulProIso.koszulPowerSystem f ⋙ tensorRightDerived P hP).obj n)) := by
   let K : CochainComplex (ModuleCat.{u} A) ℤ :=
     (Koszul.seqComplex (fun j => f j ^ (n.unop + 1))).extend ComplexShape.embeddingDownNat
-  have hK : K.KFlat := koszulComplex_kFlat _
+  have hK : (Stacks.CochainComplex.KFlat K) := koszulComplex_kFlat _
   have : K.IsStrictlyGE (-(r : ℤ)) := (koszulComplex_bounded _).1
   have : K.IsStrictlyLE 0 := (koszulComplex_bounded _).2
   let E : CochainComplex (ModuleCat.{u} A) ℤ := HomologicalComplex.tensorObj K M
@@ -2464,7 +2464,7 @@ private lemma koszulTensorSystem_isZero_outside
 
 private lemma adicReductionComparison_hasProInverse_of_homology
     (I : Ideal A) {P M : CochainComplex (ModuleCat.{u} A) ℤ} (p : P ⟶ M) [QuasiIso p]
-    (hP : P.KFlat) (a b : ℤ) [M.IsStrictlyGE a] [M.IsStrictlyLE b]
+    (hP : (Stacks.CochainComplex.KFlat P)) (a b : ℤ) [M.IsStrictlyGE a] [M.IsStrictlyLE b]
     (hH : ∀ i : ℤ, HasProInverse (Functor.whiskerRight
       (adicReductionComparisonNatTrans I p) (DerivedCategory.homologyFunctor _ i))) :
     HasProInverse (adicReductionComparisonNatTrans I p) := by
@@ -2490,7 +2490,7 @@ private lemma adicReductionComparison_hasProInverse_of_homology
   exact proInverse_of_common_source β (β ≫ α) α rfl hβ hγ
 
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 omit [IsNoetherianRing A] in
 private noncomputable def reductionProjection
@@ -2891,7 +2891,7 @@ public theorem derivedReduction_proIsomorphic_adicReduction
   have : ∀ i, Module.Flat A (P.X i) := fun i => by
     have : Module.Free A (P.X i) := (hPfinite i).2
     infer_instance
-  have hPflat : P.KFlat := _root_.CochainComplex.KFlat.kFlat_of_flat P b
+  have hPflat : (Stacks.CochainComplex.KFlat P) := Stacks.CochainComplex.KFlat.kFlat_of_flat P b
   have : QuasiIso p := (DerivedCategory.isIso_Q_map_iff_quasiIso _ p).1 hp
   have hpro := adicReductionComparison_hasProInverse_of_homology I p hPflat a b
     (adicReductionComparison_homology_hasProInverse I p (fun i => (hPfinite i).1) hMfinite)
@@ -2931,7 +2931,7 @@ The comparison maps are part of the data, so `isLeftDerived` is a named formal b
 bifunctor to the ordinary tensor product rather than merely an exactness assumption on an
 arbitrary family of functors. Only the shift and triangulated structures needed for
 Tor-amplitude propagation are included here. -/
-public structure DerivedTensorProduct (R : Type u) [CommRing R] where
+public structure _root_.Stacks.DerivedTensorData.DerivedTensorProduct (R : Type u) [CommRing R] where
   /-- The bifunctor `(K, L) ↦ K ⊗ᴸ[R] L`. -/
   tensor :
     DerivedCategory (ModuleCat.{v} R) ⥤
@@ -2941,7 +2941,7 @@ public structure DerivedTensorProduct (R : Type u) [CommRing R] where
   comparison : ∀ M : ModuleCat.{v} R,
     DerivedCategory.Q ⋙
         tensor.flip.obj ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj M) ⟶
-      PseudoCoherence.tensorRightComplexToDerived M
+      Stacks.PseudoCoherence.tensorRightComplexToDerived M
   /-- Tensoring with `M[0]`, together with `comparison M`, is the total left derived functor of
   termwise tensoring with `M`. -/
   isLeftDerived : ∀ M : ModuleCat.{v} R,
@@ -2958,7 +2958,7 @@ public structure DerivedTensorProduct (R : Type u) [CommRing R] where
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj M)).IsTriangulated
 
 /-- Termwise multiplication induced by a map from a module to the tensor unit. -/
-public def tensorRightUnitMapComplex {R : Type u} [CommRing R]
+public def _root_.Stacks.DerivedTensorData.tensorRightUnitMapComplex {R : Type u} [CommRing R]
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : ModuleCat.{u} R)
     (j : J ⟶ 𝟙_ (ModuleCat.{u} R)) :
     (((tensoringRight (ModuleCat.{u} R)).obj J).mapHomologicalComplex
@@ -2988,8 +2988,8 @@ noncomputable section
 
 namespace Stacks.AdicSystem.IdealPowerTensorComparison
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
-  CategoryTheory.MonoidalCategory CategoryTheory.Pretriangulated Opposite LiftAcyclic
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
+  CategoryTheory.MonoidalCategory _root_.CategoryTheory.Pretriangulated Opposite LiftAcyclic
 open scoped TensorProduct ZeroObject
 
 attribute [local instance] HasDerivedCategory.standard
@@ -3171,9 +3171,9 @@ private lemma hasPointwiseLeftDerivedFunctor_mapHomotopyCategory
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
   let P : ObjectProperty A := fun X => Projective X
   let : P.ContainsZero := ⟨0, isZero_zero A, inferInstance⟩
-  refine F.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex P
+  refine (CategoryTheory.Functor.hasPointwiseLeftDerivedFunctor_of_acyclic_mapHomologicalComplex F P
     (fun X Y hX hY => ?_) (fun X =>
-      ⟨Projective.over X, inferInstance, Projective.π X, inferInstance⟩) ?_
+      ⟨Projective.over X, inferInstance, Projective.π X, inferInstance⟩)) ?_
   · let : Projective X := hX
     let : Projective Y := hY
     exact inferInstance
@@ -3245,9 +3245,9 @@ private lemma isIso_comparison_of_isKProjective
       isoWhiskerLeft _ (DerivedCategory.quotientCompQhIso B)
   let eL := DerivedCategory.quotientCompQhIso A
   let β := ((whiskeringLeft _ _ _).obj q).preimage
-    ((Functor.associator _ _ _).inv ≫ whiskerRight eL.hom LF ≫ α ≫ eF.inv)
-  have hβ : (Functor.associator _ _ _).hom ≫ whiskerLeft q β =
-      whiskerRight eL.hom LF ≫ α ≫ eF.inv := by
+    ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight eL.hom LF ≫ α ≫ eF.inv)
+  have hβ : (Functor.associator _ _ _).hom ≫ Functor.whiskerLeft q β =
+      Functor.whiskerRight eL.hom LF ≫ α ≫ eF.inv := by
     dsimp [β]
     rw [← whiskeringLeft_obj_map, map_preimage]
     simp
@@ -3513,7 +3513,7 @@ private lemma proInverse_of_isIso_app
         s ≫ e.app (op n) = Y.map (homOfLE h).op := by
   intro n
   let := he n
-  refine ⟨n, le_rfl, inv (e.app (op n)), ?_, ?_⟩ <;> simp
+  refine ⟨n, le_rfl, CategoryTheory.inv (e.app (op n)), ?_, ?_⟩ <;> simp
 
 /-- Composition of pro-isomorphisms of inverse sequences. -/
 private lemma proInverse_comp
@@ -3596,7 +3596,7 @@ private lemma exists_triangle_proInverse_mod_hom₁
       (t ≫ f.app (op n)).hom₃ = (U.map (homOfLE h).op).hom₃ := by
   let := h₂ n
   let := h₂ m
-  let b := (U.map (homOfLE h).op).hom₂ ≫ inv (f.app (op n)).hom₂
+  let b := (U.map (homOfLE h).op).hom₂ ≫ CategoryTheory.inv (f.app (op n)).hom₂
   have hb : (f.app (op m)).hom₂ ≫ b = (T.map (homOfLE h).op).hom₂ := by
     have hh := congrArg (fun g => g.hom₂) (f.naturality (homOfLE h).op)
     change (T.map (homOfLE h).op).hom₂ ≫ (f.app (op n)).hom₂ =
@@ -3610,7 +3610,7 @@ private lemma exists_triangle_proInverse_mod_hom₁
   obtain ⟨a, ha, hc⟩ := complete_distinguished_triangle_morphism₁ _ _ (hU m) (hT n) b s hw
   refine ⟨{ hom₁ := a, hom₂ := b, hom₃ := s, comm₁ := ha, comm₂ := hw, comm₃ := hc },
     hb, hs, ?_, hs'⟩
-  change ((U.map (homOfLE h).op).hom₂ ≫ inv (f.app (op n)).hom₂) ≫ _ = _
+  change ((U.map (homOfLE h).op).hom₂ ≫ CategoryTheory.inv (f.app (op n)).hom₂) ≫ _ = _
   simp
 
 private lemma exists_proInverse_hom₁_of_isIso_hom₂_of_proInverse_hom₃
@@ -3981,7 +3981,7 @@ noncomputable section
 
 namespace Stacks.AdicSystem.IdealPowerDerivedTensor
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v
 

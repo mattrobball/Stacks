@@ -75,15 +75,17 @@ is a quotient of that free module lands in `ℱ'` (`comp_eq_zero_of_globalSectio
 * [Stacks Project, Tag 0AXY](https://stacks.math.columbia.edu/tag/0AXY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### Simple modules -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- A monomorphism from a nonzero module into a simple module is an epimorphism. -/
 public theorem epi_of_mono_of_isSimpleModule {R : Type u} [Ring R]
@@ -117,19 +119,20 @@ public theorem isZero_of_mono_of_eq_zero {R : Type u} [Ring R] {M N : ModuleCat.
 end ModuleCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The support at the generic point -/
 
 /-- A point lies in the support of a module exactly when the stalk there, read as a module over
 the local ring, is nonzero. -/
-public theorem mem_supp_iff_not_isZero_schemeStalkModuleFunctor_obj {X : Scheme.{u}}
+public theorem mem_supp_iff_not_isZero_schemeStalkModuleFunctor_obj {X : AlgebraicGeometry.Scheme.{u}}
     (G : X.Modules) (x : X) :
     x ∈ SheafOfModules.supp G ↔ ¬ IsZero ((Stacks.Duality.schemeStalkModuleFunctor x).obj G) := by
   rw [ModuleCat.isZero_iff_subsingleton, not_subsingleton_iff_nontrivial]
   exact SheafOfModules.mem_supp_iff_nontrivial_stalk G x
 
 /-- On an integral scheme a closed set containing the generic point is everything. -/
-public theorem eq_univ_of_isClosed_of_genericPoint_mem {X : Scheme.{u}} [IsIntegral X]
+public theorem eq_univ_of_isClosed_of_genericPoint_mem {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     {Z : Set X} (hZ : IsClosed Z) (hη : genericPoint X ∈ Z) : Z = Set.univ :=
   Set.eq_univ_of_univ_subset (((genericPoint_spec X).mem_closed_set_iff hZ).mp hη)
 
@@ -137,9 +140,9 @@ public theorem eq_univ_of_isClosed_of_genericPoint_mem {X : Scheme.{u}} [IsInteg
 scheme is supported at the generic point.** Its associated points are associated points of the
 ambient module ([Stacks, Tag 05AE]), which is the generic point alone by [Stacks, Tag 0AXY], and
 a nonzero quasi-coherent module has an associated point ([Stacks, Tag 05AG]). -/
-public theorem genericPoint_mem_supp_of_mono_of_isTorsionFree {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsIntegral X] {M F : X.Modules} [M.IsQuasicoherent]
-    (hF : F.IsCoherent) (hTF : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree F)
+public theorem genericPoint_mem_supp_of_mono_of_isTorsionFree {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] {M F : X.Modules} [M.IsQuasicoherent]
+    (hF : (Root.SheafOfModules.IsCoherent F)) (hTF : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree F)
     (u : M ⟶ F) [Mono u] (hM : ¬ IsZero M) : genericPoint X ∈ SheafOfModules.supp M := by
   obtain ⟨x, hx⟩ : (Stacks.Divisors.associatedPoints M).Nonempty :=
     Set.ne_empty_iff_nonempty.mp fun h => hM ((isZero_iff_associatedPoints_eq_empty X M).mpr h)
@@ -155,34 +158,34 @@ public theorem genericPoint_mem_supp_of_mono_of_isTorsionFree {X : Scheme.{u}}
 
 /-- The stalk at the generic point of an integral scheme, as a module over the function field:
 `Stacks.Duality.schemeStalkModuleFunctor` at the generic point, read on `X.Modules`. -/
-public def genericStalkFunctor (X : Scheme.{u}) [IsIntegral X] :
+public def genericStalkFunctor (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     X.Modules ⥤ ModuleCat.{u} X.functionField :=
   Stacks.Duality.schemeStalkModuleFunctor (genericPoint X)
 
 /-- The generic stalk functor preserves finite limits. -/
-public instance genericStalkFunctor_preservesFiniteLimits (X : Scheme.{u}) [IsIntegral X] :
+public instance genericStalkFunctor_preservesFiniteLimits (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     PreservesFiniteLimits (genericStalkFunctor X) :=
   Stacks.Duality.schemeStalkModuleFunctor_preservesFiniteLimits _
 
 /-- The generic stalk functor preserves finite colimits. -/
-public instance genericStalkFunctor_preservesFiniteColimits (X : Scheme.{u}) [IsIntegral X] :
+public instance genericStalkFunctor_preservesFiniteColimits (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     PreservesFiniteColimits (genericStalkFunctor X) :=
   Stacks.Duality.schemeStalkModuleFunctor_preservesFiniteColimits _
 
 /-- The generic stalk functor is additive. -/
-public instance genericStalkFunctor_additive (X : Scheme.{u}) [IsIntegral X] :
+public instance genericStalkFunctor_additive (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     (genericStalkFunctor X).Additive :=
   Stacks.Duality.schemeStalkModuleFunctor_additive _
 
 /-- The generic point lies in the support of a module exactly when its generic stalk is
 nonzero. -/
-public theorem genericPoint_mem_supp_iff {X : Scheme.{u}} [IsIntegral X] (G : X.Modules) :
+public theorem genericPoint_mem_supp_iff {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (G : X.Modules) :
     genericPoint X ∈ SheafOfModules.supp G ↔ ¬ IsZero ((genericStalkFunctor X).obj G) :=
   mem_supp_iff_not_isZero_schemeStalkModuleFunctor_obj G _
 
 /-- The cokernel of a morphism that becomes an epimorphism at the generic point is not supported
 there. -/
-public theorem genericPoint_notMem_supp_cokernel {X : Scheme.{u}} [IsIntegral X]
+public theorem genericPoint_notMem_supp_cokernel {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     {M F : X.Modules} (u : M ⟶ F) [Epi ((genericStalkFunctor X).map u)] :
     genericPoint X ∉ SheafOfModules.supp (cokernel u) := by
   refine fun h => (genericPoint_mem_supp_iff _).mp h ?_
@@ -206,8 +209,8 @@ variable {S : CohenMacaulayCurveSituation.{u}}
 dimension at most zero exactly when the generic point is not in its support.** The support is
 closed; a closed set containing the generic point is all of `X`, of dimension one, and a closed
 set missing it is a proper closed subset of an irreducible space of dimension one. -/
-public theorem topologicalKrullDim_supp_le_zero_iff [IsIntegral S.X] {G : S.X.Modules}
-    (hG : G.IsCoherent) :
+public theorem topologicalKrullDim_supp_le_zero_iff [AlgebraicGeometry.IsIntegral S.X] {G : S.X.Modules}
+    (hG : (Root.SheafOfModules.IsCoherent G)) :
     topologicalKrullDim (SheafOfModules.supp G) ≤ 0 ↔
       genericPoint S.X ∉ SheafOfModules.supp G := by
   have hcl := Stacks.AlgebraicGeometry.DevissageNoetherian.isClosed_supp_of_isCoherent G hG
@@ -223,25 +226,26 @@ public theorem topologicalKrullDim_supp_le_zero_iff [IsIntegral S.X] {G : S.X.Mo
   exact absurd h (by decide)
 
 /-- The cokernel of a monomorphism sits in a short exact sequence. -/
-private theorem shortExact_cokernel_sequence {X : Scheme.{u}} {M F : X.Modules} (u : M ⟶ F)
+private theorem shortExact_cokernel_sequence {X : AlgebraicGeometry.Scheme.{u}} {M F : X.Modules} (u : M ⟶ F)
     [Mono u] : (ShortComplex.mk u (cokernel.π u) (cokernel.condition u)).ShortExact :=
   ShortComplex.ShortExact.mk' (ShortComplex.cokernelSequence_exact u) inferInstance inferInstance
 
 /-- The cokernel of a morphism into a coherent module that is onto at the generic point is
 coherent with zero-dimensional support. -/
-private theorem isCoherent_and_dim_supp_cokernel_le_zero [IsIntegral S.X]
-    [IsLocallyNoetherian S.X] {M F : S.X.Modules}
-    [M.IsQuasicoherent] [F.IsQuasicoherent] (hF : F.IsCoherent) (u : M ⟶ F)
+private theorem isCoherent_and_dim_supp_cokernel_le_zero [AlgebraicGeometry.IsIntegral S.X]
+    [AlgebraicGeometry.IsLocallyNoetherian S.X] {M F : S.X.Modules}
+    [M.IsQuasicoherent] [F.IsQuasicoherent] (hF : (Root.SheafOfModules.IsCoherent F)) (u : M ⟶ F)
     [Epi ((genericStalkFunctor S.X).map u)] :
-    (cokernel u).IsCoherent ∧ topologicalKrullDim (SheafOfModules.supp (cokernel u)) ≤ 0 := by
-  have hc : (cokernel u).IsCoherent :=
-    Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hF
-      (cokernel.π u)
+    (Root.SheafOfModules.IsCoherent (cokernel u)) ∧ topologicalKrullDim (SheafOfModules.supp (cokernel u)) ≤ 0 := by
+  have hq := Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel u
+  have hc : Root.SheafOfModules.IsCoherent (cokernel u) :=
+    @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent
+      S.X inferInstance F (cokernel u) hq hF (cokernel.π u) inferInstance
   exact ⟨hc, (topologicalKrullDim_supp_le_zero_iff hc).mpr (genericPoint_notMem_supp_cokernel u)⟩
 
 /-- A monomorphism out of a module supported at the generic point is nonzero at the generic
 stalk. -/
-private theorem genericStalkFunctor_map_ne_zero_of_mono {X : Scheme.{u}} [IsIntegral X]
+private theorem genericStalkFunctor_map_ne_zero_of_mono {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     {M F : X.Modules} (u : M ⟶ F) [Mono u] (h : genericPoint X ∈ SheafOfModules.supp M) :
     (genericStalkFunctor X).map u ≠ 0 := fun h0 =>
   (genericPoint_mem_supp_iff _).mp h
@@ -250,7 +254,7 @@ private theorem genericStalkFunctor_map_ne_zero_of_mono {X : Scheme.{u}} [IsInte
 /-- **A morphism out of a free module factors through the module of global sections.** For
 `h : 𝒪_X^{(J)} ⟶ ℱ`, the images of the basis vectors are global sections of `ℱ`, so `h` is the
 map `𝒪_X^{(J)} ⟶ 𝒪_X^{(Γ(X, ℱ))}` they define followed by `globalSectionsHom ℱ`. -/
-public theorem eq_freeMap_comp_globalSectionsHom {X : Scheme.{u}} {F : X.Modules}
+public theorem eq_freeMap_comp_globalSectionsHom {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules}
     (h : globalSectionsFree F ⟶ F) :
     h = (SheafOfModules.freeMap (R := X.ringCatSheaf)
         ((F : SheafOfModules X.ringCatSheaf).freeHomEquiv h) :
@@ -266,7 +270,7 @@ public theorem eq_freeMap_comp_globalSectionsHom {X : Scheme.{u}} {F : X.Modules
 
 /-- A morphism killed by `globalSectionsHom ℱ` kills every morphism into `ℱ` out of the free
 module on the global sections of `ℱ`. -/
-public theorem comp_eq_zero_of_globalSectionsHom_comp_eq_zero {X : Scheme.{u}} {F G : X.Modules}
+public theorem comp_eq_zero_of_globalSectionsHom_comp_eq_zero {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (p : F ⟶ G) (hp : globalSectionsHom F ≫ p = 0) (h : globalSectionsFree F ⟶ F) :
     h ≫ p = 0 := by
   obtain ⟨t, rfl⟩ : ∃ t : globalSectionsFree F ⟶ globalSectionsFree F,
@@ -276,13 +280,13 @@ public theorem comp_eq_zero_of_globalSectionsHom_comp_eq_zero {X : Scheme.{u}} {
 /-- **The rank-one step.** In Situation [Stacks, Tag 0B5D] with `X` integral, let `ℱ` be a
 torsion-free coherent module whose stalk at the generic point is a simple module. Then a nonzero
 quasi-coherent submodule of `ℱ` has the same stalk at the generic point. -/
-public theorem isIso_map_genericStalk_of_mono [IsIntegral S.X] {M F : S.X.Modules}
-    [M.IsQuasicoherent] (hF : F.IsCoherent)
+public theorem isIso_map_genericStalk_of_mono [AlgebraicGeometry.IsIntegral S.X] {M F : S.X.Modules}
+    [M.IsQuasicoherent] (hF : (Root.SheafOfModules.IsCoherent F))
     (hTF : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree F)
     (hsimple : IsSimpleModule S.X.functionField ((genericStalkFunctor S.X).obj F))
     (u : M ⟶ F) [Mono u] (hM : ¬ IsZero M) :
     IsIso ((genericStalkFunctor S.X).map u) := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have hη := (genericPoint_mem_supp_iff M).mp
     (genericPoint_mem_supp_of_mono_of_isTorsionFree hF hTF u hM)
   rw [ModuleCat.isZero_iff_subsingleton, not_subsingleton_iff_nontrivial] at hη
@@ -306,24 +310,24 @@ and every nonzero submodule of `ℱ` live at the generic point, where all stalks
 simple module; and `ψ` is onto, because its cokernel has zero-dimensional support and the long
 exact sequence of `0 ⟶ ℱ' ⟶ ℱ' ⟶ coker ψ ⟶ 0` leaves it no global sections. So `ℱ' ⊆ ω_X`,
 and `ℱ' ⟶ 𝒬` is zero, which it is not. -/
-public theorem isZero_cokernel_of_globalSectionsHom_eq [IsIntegral S.X] {F Q I : S.X.Modules}
-    (hFc : F.IsCoherent) (hTF : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree F)
+public theorem isZero_cokernel_of_globalSectionsHom_eq [AlgebraicGeometry.IsIntegral S.X] {F Q I : S.X.Modules}
+    (hFc : (Root.SheafOfModules.IsCoherent F)) (hTF : Stacks.AlgebraicGeometry.ReflexiveModules.IsTorsionFree F)
     (α : Stacks.Duality.dualizingSheafOverField S.f ⟶ F) (β : F ⟶ Q) (hαβ : α ≫ β = 0)
-    [Mono α] (hQnz : ¬ IsZero Q) (hIc : I.IsCoherent) (ι : I ⟶ F) [Mono ι]
+    [Mono α] (hQnz : ¬ IsZero Q) (hIc : (Root.SheafOfModules.IsCoherent I)) (ι : I ⟶ F) [Mono ι]
     (e : globalSectionsFree F ⟶ I) [Epi e] (he : e ≫ ι = globalSectionsHom F)
     (hιβ : Epi (ι ≫ β))
     (hsimpleI : IsSimpleModule S.X.functionField ((genericStalkFunctor S.X).obj I))
     (hιiso : IsIso ((genericStalkFunctor S.X).map ι)) :
     IsZero (cokernel ι) := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have := Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f
-  have hωc : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent :=
+  have hωc : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent hFc α
   have hFq : F.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
   have hIq : I.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent I).1
-  have hfin : ∀ (G : S.X.Modules), G.IsCoherent → ∀ n,
+  have hfin : ∀ (G : S.X.Modules), (Root.SheafOfModules.IsCoherent G) → ∀ n,
       FiniteDimensional S.k (cohomologyOverField S.k S.f G n) :=
     forall_finiteDimensional_cohomologyOverField_of_isProper S.k S.f
   have hInt : Nontrivial ((genericStalkFunctor S.X).obj I) :=
@@ -342,7 +346,8 @@ public theorem isZero_cokernel_of_globalSectionsHom_eq [IsIntegral S.X] {F Q I :
   have hle := finrank_zeroth_le_finrank_first hT (hfin _ hIc 1) hzero
   dsimp only at hle
   have hpos : 0 < Module.finrank S.k (cohomologyOverField S.k S.f (cokernel ι) 0) := by
-    have := hfin _ hQ'c 0
+    letI : FiniteDimensional S.k (cohomologyOverField S.k S.f (cokernel ι) 0) :=
+      hfin (cokernel ι) hQ'c 0
     have : Nontrivial (cohomologyOverField S.k S.f (cokernel ι) 0) :=
       not_subsingleton_iff_nontrivial.mp fun h => hH0 (ModuleCat.isZero_of_subsingleton _)
     exact Module.finrank_pos
@@ -369,9 +374,12 @@ public theorem isZero_cokernel_of_globalSectionsHom_eq [IsIntegral S.X] {F Q I :
   /- `φ` is a monomorphism: its image is a nonzero submodule of `ω_X`, so it is nonzero at the
   generic point, hence injective there, and its kernel, a submodule of `ℱ`, vanishes. -/
   have hφmono : Mono φ := by
-    have hJc : (Abelian.image φ).IsCoherent :=
-      Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent hωc
-        (Abelian.image.ι φ)
+    have := Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel φ
+    have hJq : (Abelian.image φ).IsQuasicoherent :=
+      Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel (cokernel.π φ)
+    have hJc : Root.SheafOfModules.IsCoherent (Abelian.image φ) :=
+      @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent
+        S.X inferInstance (Abelian.image φ) _ hJq hωc (Abelian.image.ι φ) inferInstance
     have hJnz : ¬ IsZero (Abelian.image φ) := fun hJ => hφ (by
       rw [← Abelian.image.fac φ, hJ.eq_of_src (Abelian.image.ι φ) 0, comp_zero])
     have hηJ : genericPoint S.X ∈ SheafOfModules.supp (Abelian.image φ) := by
@@ -447,7 +455,7 @@ whose hypothesis holds because a submodule of `ℱ` injecting into `𝒬` has ze
 support, and `ℱ` is torsion free. The generic stalk of `ℱ` is that of `ω_X`, since `𝒬` vanishes
 there, and `ℱ' ≠ 0`; the rest is
 `AlgebraicGeometry.CohenMacaulayCurveSituation.isZero_cokernel_of_globalSectionsHom_eq`. -/
-public theorem epi_globalSectionsHom_of_isSimpleModule_genericStalk [IsIntegral S.X]
+public theorem epi_globalSectionsHom_of_isSimpleModule_genericStalk [AlgebraicGeometry.IsIntegral S.X]
     (hsimple : IsSimpleModule S.X.functionField
       ((genericStalkFunctor S.X).obj (Stacks.Duality.dualizingSheafOverField S.f)))
     {F Q : S.X.Modules} (hFq : F.IsQuasicoherent) (hFft : F.IsFiniteType)
@@ -457,13 +465,13 @@ public theorem epi_globalSectionsHom_of_isSimpleModule_genericStalk [IsIntegral 
     (hQdim : topologicalKrullDim (SheafOfModules.supp Q) ≤ 0)
     (htwo : 2 ≤ Module.finrank S.k (cohomologyOverField S.k S.f Q 0)) :
     Epi (globalSectionsHom F) := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have hωq := Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f
   have : Mono α := hS.mono_f
   have : Epi β := hS.epi_g
-  have hFc : F.IsCoherent :=
+  have hFc : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType F
-  have hQc : Q.IsCoherent :=
+  have hQc : (Root.SheafOfModules.IsCoherent Q) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hFc β
   have hQnz : ¬ IsZero Q := fun hQ => by
     have h0 := isZero_cohomologyOverField_of_isZero S.k S.f hQ 0
@@ -481,7 +489,7 @@ public theorem epi_globalSectionsHom_of_isSimpleModule_genericStalk [IsIntegral 
     have := hsimple
     exact IsSimpleModule.congr (asIso ((genericStalkFunctor S.X).map α)).symm.toLinearEquiv
   /- The hypothesis of Tag 0B5F: a coherent submodule of `ℱ` injecting into `𝒬` is zero. -/
-  have hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), M.IsCoherent → Mono u → Mono (u ≫ β) →
+  have hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), (Root.SheafOfModules.IsCoherent M) → Mono u → Mono (u ≫ β) →
       IsZero M := by
     intro M u hMc hu huβ
     by_contra hMz
@@ -498,16 +506,18 @@ public theorem epi_globalSectionsHom_of_isSimpleModule_genericStalk [IsIntegral 
       (finrank_cohomologyOverField_one_dualizingSheafOverField_eq_one S) α β hαβ hS.exact hQdim
       htwo hnosub
   /- The submodule `ℱ'` generated by the global sections, with `ℱ' ⟶ 𝒬` onto. -/
-  have hCc : (cokernel (globalSectionsHom F)).IsCoherent :=
-    Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hFc
-      (cokernel.π (globalSectionsHom F))
+  have hCq :=
+    Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel (globalSectionsHom F)
+  have hJq : (Abelian.image (globalSectionsHom F)).IsQuasicoherent :=
+    let _ := hCq
+    Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel (cokernel.π (globalSectionsHom F))
   obtain ⟨I, ι, e, hmono, hepi, he, hIc⟩ : ∃ (I : S.X.Modules) (ι : I ⟶ F)
       (e : globalSectionsFree F ⟶ I), Mono ι ∧ Epi e ∧ e ≫ ι = globalSectionsHom F ∧
-        I.IsCoherent :=
+        (Root.SheafOfModules.IsCoherent I) :=
     ⟨_, Abelian.image.ι _, Abelian.factorThruImage _, inferInstance, inferInstance,
       Abelian.image.fac _,
-      Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent hFc
-        (Abelian.image.ι (globalSectionsHom F))⟩
+      @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent
+        S.X inferInstance _ F hJq hFc (Abelian.image.ι (globalSectionsHom F)) inferInstance⟩
   have hιβ : Epi (ι ≫ β) := by
     have : Epi (e ≫ ι ≫ β) := by rw [← Category.assoc, he]; exact hgen
     exact epi_of_epi e (ι ≫ β)
@@ -530,3 +540,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -31,12 +31,13 @@ this is the required notion of 1-morphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Condition (RS) for 2-fibre products -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 /-- A morphism of algebras is surjective if it is after conjugating by `eqToHom`s. -/
@@ -57,7 +58,7 @@ private lemma surjective_component_map
     (pG : G ⥤ ArtinianLocalAlgCat.{u, v, w} Lambda k)
     (pF : F ⥤ ArtinianLocalAlgCat.{u, v, w} Lambda k)
     (f : H ⥤ F) (g : G ⥤ F)
-    {P Q : TwoFibreProductOver pH pG pF f g} (m : P ⟶ Q)
+    {P Q : CategoryTheory.TwoFibreProductOver pH pG pF f g} (m : P ⟶ Q)
     (h : Function.Surjective m.hbase.hom) :
     Function.Surjective (pH.map m.a).hom := by
   exact surjective_of_eqToHom_comp_comp_eqToHom P.hx.symm Q.hx
@@ -72,7 +73,7 @@ private lemma surjective_second_component_map
     (pG : G ⥤ ArtinianLocalAlgCat.{u, v, w} Lambda k)
     (pF : F ⥤ ArtinianLocalAlgCat.{u, v, w} Lambda k)
     (f : H ⥤ F) (g : G ⥤ F)
-    {P Q : TwoFibreProductOver pH pG pF f g} (m : P ⟶ Q)
+    {P Q : CategoryTheory.TwoFibreProductOver pH pG pF f g} (m : P ⟶ Q)
     (h : Function.Surjective m.hbase.hom) :
     Function.Surjective (pG.map m.b).hom := by
   have : pG.IsHomLift m.hbase m.b := m.hb
@@ -93,7 +94,7 @@ private lemma component_base_naturality
     (pG : G ⥤ ArtinianLocalAlgCat.{u, v, w} Lambda k)
     (pF : F ⥤ ArtinianLocalAlgCat.{u, v, w} Lambda k)
     (f : H ⥤ F) (g : G ⥤ F)
-    {P Q : TwoFibreProductOver pH pG pF f g} (m : P ⟶ Q) :
+    {P Q : CategoryTheory.TwoFibreProductOver pH pG pF f g} (m : P ⟶ Q) :
     pH.map m.a ≫ eqToHom (Q.hx.trans Q.hy.symm) =
       eqToHom (P.hx.trans P.hy.symm) ≫ pG.map m.b := by
   have : pH.IsHomLift m.hbase m.a := m.ha
@@ -171,7 +172,7 @@ private lemma base_eq_of_comparison
     {F : Type u₃} [Category.{v₃} F]
     (pF : F ⥤ ArtinianLocalAlgCat.{u, v, w} Lambda k)
     (f : H ⥤ F) (g : G ⥤ F)
-    {P Q : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {P Q : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
     (hw : f.map a ≫ Q.iso.hom = P.iso.hom ≫ g.map b) :
     eqToHom P.hy.symm ≫ (g ⋙ pF).map b ≫ eqToHom Q.hy =
@@ -277,8 +278,8 @@ private lemma isHomLift_op_map
     {E : Type u₃} [Category.{v₃} E] (p : D ⥤ C) (q : E ⥤ C) (F : D ⥤ E) (hF : F ⋙ q = p)
     {U V : C} (α : U ⟶ V) {x y : D} (a : x ⟶ y) [p.IsHomLift α a] :
     q.op.IsHomLift α.op (F.map a).op :=
-  have := Functor.isHomLift_map_of_comp_eq hF α a
-  isHomLift_op q α (F.map a)
+  have := CategoryTheory.Functor.isHomLift_map_of_comp_eq hF α a
+  CategoryTheory.isHomLift_op q α (F.map a)
 
 /-- A 2-fibre product of categories satisfying condition (RS) again satisfies condition
 (RS). -/
@@ -297,7 +298,7 @@ theorem satisfiesRS_twoFibreProductOver
     (hG : SatisfiesRS pG)
     (hF : SatisfiesRS pF) :
     SatisfiesRS
-      (TwoFibreProductOver.structureFunctor pH pG pF f g) :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pH pG pF f g) :=
   by
     subst pH
     subst pG
@@ -313,8 +314,8 @@ theorem satisfiesRS_twoFibreProductOver
           simpa using congrArg Opposite.op P.hx)
         obtain ⟨Y, b, hb⟩ := hG.1.exists_lift α (Opposite.op P.y) (by
           simpa using congrArg Opposite.op P.hy)
-        have ha' : pH.IsHomLift α.unop a.unop := isHomLift_unop pH α a (inst := ha)
-        have hb' : pG.IsHomLift α.unop b.unop := isHomLift_unop pG α b (inst := hb)
+        have ha' : pH.IsHomLift α.unop a.unop := CategoryTheory.isHomLift_unop pH α a (inst := ha)
+        have hb' : pG.IsHomLift α.unop b.unop := CategoryTheory.isHomLift_unop pG α b (inst := hb)
         have hX : pH.obj X.unop = V.unop := congrArg Opposite.unop (IsHomLift.domain_eq pH.op α a)
         have hY : pG.obj Y.unop = V.unop := congrArg Opposite.unop (IsHomLift.domain_eq pG.op α b)
         have hFa : pF.op.IsHomLift α (f.map a.unop).op := by
@@ -325,7 +326,7 @@ theorem satisfiesRS_twoFibreProductOver
           exact isHomLift_op_map pG pF g rfl α.unop b.unop
         have hPi : pF.op.IsHomLift (𝟙 (Opposite.op P.base)) P.iso.hom.op := by
           let := P.vertical
-          simpa only [op_id] using isHomLift_op pF (𝟙 P.base) P.iso.hom
+          simpa only [op_id] using CategoryTheory.isHomLift_op pF (𝟙 P.base) P.iso.hom
         have hComp : pF.op.IsHomLift α (P.iso.hom ≫ g.map b.unop).op := by
           let := hGb
           let := hPi
@@ -345,7 +346,7 @@ theorem satisfiesRS_twoFibreProductOver
           exact inferInstance
         have hcVert : pF.IsHomLift (𝟙 V.unop) cOp.unop.hom := by
           change pF.IsHomLift (𝟙 V.unop) cOp.hom.unop
-          simpa only [unop_id] using isHomLift_unop pF (𝟙 V) cOp.hom (inst := hcVertOp)
+          simpa only [unop_id] using CategoryTheory.isHomLift_unop pF (𝟙 V) cOp.hom (inst := hcVertOp)
         have hcSquare : f.map a.unop ≫ cOp.unop.hom =
             P.iso.hom ≫ g.map b.unop := by
           apply Quiver.Hom.op_inj
@@ -353,16 +354,16 @@ theorem satisfiesRS_twoFibreProductOver
           exact Functor.IsStronglyCartesian.fac pF.op α (f.map a.unop).op
             (show α = (Iso.refl V).hom ≫ α by simp)
             (P.iso.hom ≫ g.map b.unop).op
-        let Q : TwoFibreProductOver pH pG pF f g :=
+        let Q : CategoryTheory.TwoFibreProductOver pH pG pF f g :=
           { base := V.unop, x := X.unop, y := Y.unop, hx := hX, hy := hY,
             iso := cOp.unop, vertical := hcVert }
         let m : P ⟶ Q :=
           { hbase := α.unop, a := a.unop, b := b.unop,
             ha := ha', hb := hb', w := hcSquare }
-        have hm : (TwoFibreProductOver.structureFunctor pH pG pF f g).op.IsHomLift α m.op := by
-          have : (TwoFibreProductOver.structureFunctor pH pG pF f g).IsHomLift α.unop m :=
-            IsHomLift.map (p := TwoFibreProductOver.structureFunctor pH pG pF f g) m
-          exact isHomLift_op _ α.unop m
+        have hm : (CategoryTheory.TwoFibreProductOver.structureFunctor pH pG pF f g).op.IsHomLift α m.op := by
+          have : (CategoryTheory.TwoFibreProductOver.structureFunctor pH pG pF f g).IsHomLift α.unop m :=
+            IsHomLift.map (p := CategoryTheory.TwoFibreProductOver.structureFunctor pH pG pF f g) m
+          exact CategoryTheory.isHomLift_op _ α.unop m
         exact ⟨Opposite.op Q, m.op, hm⟩
       · intro X Y Z φ ψ β hβ
         rcases X with ⟨P⟩; rcases Y with ⟨Q⟩; rcases Z with ⟨R⟩
@@ -379,9 +380,9 @@ theorem satisfiesRS_twoFibreProductOver
         change pH.IsHomLift β.unop a' at haLift
         change pG.IsHomLift β.unop b' at hbLift
         have hfa : pF.IsHomLift β.unop (f.map a') :=
-          Functor.isHomLift_map_of_comp_eq (p := pH) (q := pF) (G := f) rfl β.unop a'
+          CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := pH) (q := pF) (G := f) rfl β.unop a'
         have hgb : pF.IsHomLift β.unop (g.map b') :=
-          Functor.isHomLift_map_of_comp_eq (p := pG) (q := pF) (G := g) rfl β.unop b'
+          CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := pG) (q := pF) (G := g) rfl β.unop b'
         have hA : pF.IsHomLift β.unop (f.map a' ≫ R.iso.hom) := by
           rw [← Category.comp_id β.unop]
           exact @IsHomLift.comp _ _ _ _ pF _ _ _ _ _ _ β.unop (𝟙 R.base)
@@ -412,11 +413,11 @@ theorem satisfiesRS_twoFibreProductOver
         have hAOp : pF.op.IsHomLift β (f.map a' ≫ R.iso.hom).op := by
           let := hA
           simpa only [Quiver.Hom.op_unop] using
-            isHomLift_op pF β.unop (f.map a' ≫ R.iso.hom)
+            CategoryTheory.isHomLift_op pF β.unop (f.map a' ≫ R.iso.hom)
         have hBOp : pF.op.IsHomLift β (Q.iso.hom ≫ g.map b').op := by
           let := hB
           simpa only [Quiver.Hom.op_unop] using
-            isHomLift_op pF β.unop (Q.iso.hom ≫ g.map b')
+            CategoryTheory.isHomLift_op pF β.unop (Q.iso.hom ≫ g.map b')
         have hpreOp : (f.map a' ≫ R.iso.hom).op ≫ (f.map φ.unop.a).op =
             (Q.iso.hom ≫ g.map b').op ≫ (f.map φ.unop.a).op := by
           simpa only [op_comp] using congrArg Quiver.Hom.op hpre
@@ -438,7 +439,7 @@ theorem satisfiesRS_twoFibreProductOver
           exact Quiver.Hom.op_unop β
         · apply Quiver.Hom.unop_inj
           change φ.unop ≫ m = ψ.unop
-          apply TwoFibreProductOver.Hom.ext'
+          apply CategoryTheory.TwoFibreProductOver.Hom.ext'
           · exact haFac'
           · exact hbFac'
         · intro χ hχ
@@ -446,12 +447,12 @@ theorem satisfiesRS_twoFibreProductOver
           have hbaseχ : χ.unop.hbase = β.unop := congrArg Quiver.Hom.unop hχmap
           have hfacχ : φ.unop ≫ χ.unop = ψ.unop := congrArg Quiver.Hom.unop hχfac
           have hχa : χ.unop.a = a' :=
-            haUniq _ (hbaseχ ▸ χ.unop.ha) (congrArg TwoFibreProductOver.Hom.a hfacχ)
+            haUniq _ (hbaseχ ▸ χ.unop.ha) (congrArg CategoryTheory.TwoFibreProductOver.Hom.a hfacχ)
           have hχb : χ.unop.b = b' :=
-            hbUniq _ (hbaseχ ▸ χ.unop.hb) (congrArg TwoFibreProductOver.Hom.b hfacχ)
+            hbUniq _ (hbaseχ ▸ χ.unop.hb) (congrArg CategoryTheory.TwoFibreProductOver.Hom.b hfacχ)
           apply Quiver.Hom.unop_inj
           change χ.unop = m
-          exact TwoFibreProductOver.Hom.ext' hχa hχb
+          exact CategoryTheory.TwoFibreProductOver.Hom.ext' hχa hχb
     · intro P₁ P₂ P m₁ m₂ hsurj
       have hsurjH : Function.Surjective (pH.map m₂.a).hom :=
         surjective_component_map pH pG pF f g m₂ hsurj
@@ -512,7 +513,7 @@ theorem satisfiesRS_twoFibreProductOver
         hw cH.fst dG.fst P₁.iso hcomp₁
       have hw₂ : f.map cH.snd ≫ P₂.iso.hom = compIso'.hom ≫ g.map dG'.snd :=
         hw cH.snd dG.snd P₂.iso hcomp₂
-      let T : TwoFibreProductOver pH pG pF f g :=
+      let T : CategoryTheory.TwoFibreProductOver pH pG pF f g :=
         { base := pH.obj cH.pt
           x := cH.pt
           y := dG'.pt
@@ -525,11 +526,11 @@ theorem satisfiesRS_twoFibreProductOver
       have hbase₂ := base_eq_of_comparison (P := T) (Q := P₂)
         pF f g cH.snd dG'.snd hw₂
       let l₁ : T ⟶ P₁ :=
-        TwoFibreProductOver.Hom.mk' (P := T) (Q := P₁) cH.fst dG'.fst hbase₁ hw₁
+        CategoryTheory.TwoFibreProductOver.Hom.mk' (P := T) (Q := P₁) cH.fst dG'.fst hbase₁ hw₁
       let l₂ : T ⟶ P₂ :=
-        TwoFibreProductOver.Hom.mk' (P := T) (Q := P₂) cH.snd dG'.snd hbase₂ hw₂
+        CategoryTheory.TwoFibreProductOver.Hom.mk' (P := T) (Q := P₂) cH.snd dG'.snd hbase₂ hw₂
       have hcondition : l₁ ≫ m₁ = l₂ ≫ m₂ := by
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · change cH.fst ≫ m₁.a = cH.snd ≫ m₂.a
           exact cH.condition
         · change dG'.fst ≫ m₁.b = dG'.snd ≫ m₂.b
@@ -538,11 +539,11 @@ theorem satisfiesRS_twoFibreProductOver
       have hcFG' : IsLimit (dG'.map g) := isLimit_map_mk_inv_comp g hcFG q
       let sH (s : PullbackCone m₁ m₂) : PullbackCone m₁.a m₂.a :=
         PullbackCone.mk s.fst.a s.snd.a (by
-          have h := congrArg TwoFibreProductOver.Hom.a s.condition
+          have h := congrArg CategoryTheory.TwoFibreProductOver.Hom.a s.condition
           exact h)
       let sG (s : PullbackCone m₁ m₂) : PullbackCone m₁.b m₂.b :=
         PullbackCone.mk s.fst.b s.snd.b (by
-          have h := congrArg TwoFibreProductOver.Hom.b s.condition
+          have h := congrArg CategoryTheory.TwoFibreProductOver.Hom.b s.condition
           exact h)
       let liftS (s : PullbackCone m₁ m₂) : s.pt ⟶ T := by
         let a : s.pt.x ⟶ cH.pt := hcH.lift (sH s)
@@ -563,32 +564,32 @@ theorem satisfiesRS_twoFibreProductOver
           apply PullbackCone.IsLimit.hom_ext hcFG'
           · exact hwc _ _ P₁.iso _ _ s.fst.w hw₁ ha₁ hb₁
           · exact hwc _ _ P₂.iso _ _ s.snd.w hw₂ ha₂ hb₂
-        exact TwoFibreProductOver.Hom.mk' (P := s.pt) (Q := T) a b
+        exact CategoryTheory.TwoFibreProductOver.Hom.mk' (P := s.pt) (Q := T) a b
           (base_eq_of_comparison (P := s.pt) (Q := T) pF f g a b hw) hw
       have lift_fac_left (s : PullbackCone m₁ m₂) : liftS s ≫ l₁ = s.fst :=
-        TwoFibreProductOver.Hom.ext' (hcH.fac (sH s) WalkingCospan.left)
+        CategoryTheory.TwoFibreProductOver.Hom.ext' (hcH.fac (sH s) WalkingCospan.left)
           (hdG'.fac (sG s) WalkingCospan.left)
       have lift_fac_right (s : PullbackCone m₁ m₂) : liftS s ≫ l₂ = s.snd :=
-        TwoFibreProductOver.Hom.ext' (hcH.fac (sH s) WalkingCospan.right)
+        CategoryTheory.TwoFibreProductOver.Hom.ext' (hcH.fac (sH s) WalkingCospan.right)
           (hdG'.fac (sG s) WalkingCospan.right)
       have lift_unique (s : PullbackCone m₁ m₂) (m : s.pt ⟶ T)
           (h₁ : m ≫ l₁ = s.fst) (h₂ : m ≫ l₂ = s.snd) : m = liftS s := by
         have hl₁ := lift_fac_left s
         have hl₂ := lift_fac_right s
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · apply PullbackCone.IsLimit.hom_ext hcH
-          · exact (congrArg TwoFibreProductOver.Hom.a h₁).trans
-              (congrArg TwoFibreProductOver.Hom.a hl₁).symm
-          · exact (congrArg TwoFibreProductOver.Hom.a h₂).trans
-              (congrArg TwoFibreProductOver.Hom.a hl₂).symm
+          · exact (congrArg CategoryTheory.TwoFibreProductOver.Hom.a h₁).trans
+              (congrArg CategoryTheory.TwoFibreProductOver.Hom.a hl₁).symm
+          · exact (congrArg CategoryTheory.TwoFibreProductOver.Hom.a h₂).trans
+              (congrArg CategoryTheory.TwoFibreProductOver.Hom.a hl₂).symm
         · apply PullbackCone.IsLimit.hom_ext hdG'
-          · exact (congrArg TwoFibreProductOver.Hom.b h₁).trans
-              (congrArg TwoFibreProductOver.Hom.b hl₁).symm
-          · exact (congrArg TwoFibreProductOver.Hom.b h₂).trans
-              (congrArg TwoFibreProductOver.Hom.b hl₂).symm
+          · exact (congrArg CategoryTheory.TwoFibreProductOver.Hom.b h₁).trans
+              (congrArg CategoryTheory.TwoFibreProductOver.Hom.b hl₁).symm
+          · exact (congrArg CategoryTheory.TwoFibreProductOver.Hom.b h₂).trans
+              (congrArg CategoryTheory.TwoFibreProductOver.Hom.b hl₂).symm
       have hc : IsLimit c :=
         PullbackCone.IsLimit.mk hcondition liftS lift_fac_left lift_fac_right lift_unique
-      have hmbase {P' : TwoFibreProductOver pH pG pF f g} (m : P' ⟶ P) :
+      have hmbase {P' : CategoryTheory.TwoFibreProductOver pH pG pF f g} (m : P' ⟶ P) :
           pH.map m.a = eqToHom P'.hx ≫ m.hbase ≫ eqToHom P.hx.symm := by
         have : pH.IsHomLift m.hbase m.a := m.ha
         simpa using IsHomLift.fac' pH m.hbase m.a
@@ -596,7 +597,7 @@ theorem satisfiesRS_twoFibreProductOver
         simp [l₁, T]
       have hl₂base : l₂.hbase = pH.map cH.snd ≫ eqToHom P₂.hx := by
         simp [l₂, T]
-      let pT := TwoFibreProductOver.structureFunctor pH pG pF f g
+      let pT := CategoryTheory.TwoFibreProductOver.structureFunctor pH pG pF f g
       have hcbase : IsLimit (c.map pT) := by
         let baseCone : PullbackCone m₁.hbase m₂.hbase := c.map pT
         change IsLimit baseCone
@@ -638,3 +639,4 @@ theorem satisfiesRS_twoFibreProductOver
 end
 
 end Deformation
+end Stacks

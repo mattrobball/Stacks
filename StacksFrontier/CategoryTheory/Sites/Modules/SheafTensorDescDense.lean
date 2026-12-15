@@ -33,11 +33,13 @@ the Fourier transform of [Tag 03VH](https://stacks.math.columbia.edu/tag/03VH) r
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Opposite
 
 universe w v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (G : C ⥤ D)
   {K : GrothendieckTopology D} [G.IsCoverDense K] [G.IsLocallyFull K]
@@ -80,3 +82,4 @@ theorem denseExtensionBilinear_apply (U : Cᵒᵖ) (a : F₁.obj (G.op.obj U))
     (a ⊗ₜ b)
 
 end CategoryTheory.Sheaf
+end Stacks

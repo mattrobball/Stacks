@@ -73,15 +73,17 @@ subsite and identifies the restricted topology with the induced one — the same
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Composing an étale chart with an isomorphism of the target presheaf gives an étale chart,
 and conversely: the étale-chart condition is `CategoryTheory.MorphismProperty.presheaf` of a
@@ -92,7 +94,7 @@ theorem isEtaleChart_comp_iso_iff {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
       IsEtaleChart B S hS F (CostructuredArrow.mk φ) :=
   MorphismProperty.cancel_right_of_respectsIso
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
     φ e.hom
 
 /-- The étale charts of `F` are exactly the scheme charts of `F` whose composite with `e` is an
@@ -148,20 +150,20 @@ theorem congr_precoverage_eq_comap :
 of schemes. -/
 theorem congr_functor_coverPreserving :
     CoverPreserving (topology B S hS F) (topology B S hS G) (congr B S hS e).functor :=
-  coverPreserving_toGrothendieck_of_isCovering _ (precoverage B S hS F) (precoverage B S hS G)
+  CategoryTheory.coverPreserving_toGrothendieck_of_isCovering _ (precoverage B S hS F) (precoverage B S hS G)
     (IsCovering B S hS F) (IsCovering B S hS G) (fun _ _ => mem_precoverage_iff B S hS F)
     (fun _ _ => mem_precoverage_iff B S hS G) (fun _ _ h => h)
 
 /-- The inverse equivalence of small étale sites is cover preserving, by the same argument. -/
 theorem congr_inverse_coverPreserving :
     CoverPreserving (topology B S hS G) (topology B S hS F) (congr B S hS e).inverse :=
-  coverPreserving_toGrothendieck_of_isCovering _ (precoverage B S hS G) (precoverage B S hS F)
+  CategoryTheory.coverPreserving_toGrothendieck_of_isCovering _ (precoverage B S hS G) (precoverage B S hS F)
     (IsCovering B S hS G) (IsCovering B S hS F) (fun _ _ => mem_precoverage_iff B S hS G)
     (fun _ _ => mem_precoverage_iff B S hS F) (fun _ _ h => h)
 
 /-- The equivalence of small étale sites is an isomorphism of sites. -/
 private theorem congr_isIsoOfSites :
-    (congr B S hS e).IsIsoOfSites (topology B S hS F) (topology B S hS G) :=
+    (CategoryTheory.Equivalence.IsIsoOfSites (congr B S hS e) (topology B S hS F) (topology B S hS G)) :=
   ⟨congr_functor_coverPreserving B S hS e, congr_inverse_coverPreserving B S hS e⟩
 
 /-- The inverse equivalence of small étale sites is cocontinuous: it is adjoint to a cover
@@ -212,3 +214,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

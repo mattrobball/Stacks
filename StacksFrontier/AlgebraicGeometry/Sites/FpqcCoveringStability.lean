@@ -22,6 +22,7 @@ Tags covered: 022D.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits AlgebraicGeometry
 
 section Stability
@@ -119,3 +120,4 @@ theorem isFpqcCoveringFamily_of_isIso_and_comp_and_pullback :
   ⟨fun f _ => .of_isIso f, fun hf hg => hf.sigma hg, fun g hf => hf.pullback_fst g⟩
 
 end Stability
+end Stacks

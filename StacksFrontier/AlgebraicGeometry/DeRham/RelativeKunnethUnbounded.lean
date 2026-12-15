@@ -65,7 +65,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRhamDirectImage
 open Stacks.DerivedTensor.RingedSite
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open Stacks.Cohomology.GlobalKunneth
 
 universe u
@@ -135,13 +135,13 @@ end Pullback
 
 section Generic
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 /-- **Naturality of a total morphism built from degreewise data.** Let `φ¹` and `φ²` be
 degreewise maps `T(K'^i, L'^j) ⟶ B(K^i, L^j)` for two quadruples of complexes, and let `u, v, x,
 y` be morphisms of complexes between them such that, in each bidegree, `T(u, v)` followed by `φ²`
 is `φ¹` followed by `B(x, y)`. Then the induced square of total complexes commutes. -/
-theorem _root_.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk
+theorem _root_.Stacks.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk
     {C₁ C₂ M D : Type*} [Category* C₁] [Category* C₂] [Category* M] [Category* D]
     [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [HasZeroMorphisms M] [Preadditive D]
     (T : M ⥤ M ⥤ D) [T.PreservesZeroMorphisms] [∀ X, (T.obj X).PreservesZeroMorphisms]
@@ -172,15 +172,15 @@ theorem _root_.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk
       φ₁ i j ≫ B.map (X := (K₁.X i, L₁.X j)) (Y := (K₂.X i, L₂.X j)) (x.f i, y.f j)) :
     HomologicalComplex.mapBifunctorMap u v T (ComplexShape.up ℤ) ≫
         HomologicalComplex₂.total.map
-          (mapBifunctorHomologicalComplexHomMk T B K'₂ L'₂ K₂ L₂ φ₂ h₂₁ h₂₂) (ComplexShape.up ℤ) =
+          (CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk T B K'₂ L'₂ K₂ L₂ φ₂ h₂₁ h₂₂) (ComplexShape.up ℤ) =
       HomologicalComplex₂.total.map
-          (mapBifunctorHomologicalComplexHomMk T B K'₁ L'₁ K₁ L₁ φ₁ h₁₁ h₁₂) (ComplexShape.up ℤ) ≫
+          (CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk T B K'₁ L'₁ K₁ L₁ φ₁ h₁₁ h₁₂) (ComplexShape.up ℤ) ≫
         HomologicalComplex.mapBifunctorMap x y (curryObj B) (ComplexShape.up ℤ) := by
   dsimp only [HomologicalComplex.mapBifunctorMap]
   rw [← HomologicalComplex₂.total.map_comp, ← HomologicalComplex₂.total.map_comp]
   congr 1
   ext i j
-  simp only [HomologicalComplex.comp_f, mapBifunctorHomologicalComplexHomMk_f_f,
+  simp only [HomologicalComplex.comp_f, CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk_f_f,
     Category.assoc]
   refine (hnat i j).trans ?_
   congr 1
@@ -193,7 +193,7 @@ theorem _root_.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk
   simp
 
 /-- The case of `mapBifunctorMap_comp_total_map_homMk` in which only the first complex moves. -/
-theorem _root_.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk_left
+theorem _root_.Stacks.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk_left
     {C₁ C₂ M D : Type*} [Category* C₁] [Category* C₂] [Category* M] [Category* D]
     [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [HasZeroMorphisms M] [Preadditive D]
     (T : M ⥤ M ⥤ D) [T.PreservesZeroMorphisms] [∀ X, (T.obj X).PreservesZeroMorphisms]
@@ -223,15 +223,15 @@ theorem _root_.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk_left
       φ₁ i j ≫ B.map (X := (K₁.X i, L.X j)) (Y := (K₂.X i, L.X j)) (x.f i, 𝟙 (L.X j))) :
     HomologicalComplex.mapBifunctorMap u (𝟙 L') T (ComplexShape.up ℤ) ≫
         HomologicalComplex₂.total.map
-          (mapBifunctorHomologicalComplexHomMk T B K'₂ L' K₂ L φ₂ h₂₁ h₂₂) (ComplexShape.up ℤ) =
+          (CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk T B K'₂ L' K₂ L φ₂ h₂₁ h₂₂) (ComplexShape.up ℤ) =
       HomologicalComplex₂.total.map
-          (mapBifunctorHomologicalComplexHomMk T B K'₁ L' K₁ L φ₁ h₁₁ h₁₂) (ComplexShape.up ℤ) ≫
+          (CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk T B K'₁ L' K₁ L φ₁ h₁₁ h₁₂) (ComplexShape.up ℤ) ≫
         HomologicalComplex.mapBifunctorMap x (𝟙 L) (curryObj B) (ComplexShape.up ℤ) :=
-  mapBifunctorMap_comp_total_map_homMk T B u (𝟙 L') x (𝟙 L) φ₁ h₁₁ h₁₂ φ₂ h₂₁ h₂₂
+  CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk T B u (𝟙 L') x (𝟙 L) φ₁ h₁₁ h₁₂ φ₂ h₂₁ h₂₂
     (fun i j => by simpa using hnat i j)
 
 /-- The case of `mapBifunctorMap_comp_total_map_homMk` in which only the second complex moves. -/
-theorem _root_.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk_right
+theorem _root_.Stacks.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk_right
     {C₁ C₂ M D : Type*} [Category* C₁] [Category* C₂] [Category* M] [Category* D]
     [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [HasZeroMorphisms M] [Preadditive D]
     (T : M ⥤ M ⥤ D) [T.PreservesZeroMorphisms] [∀ X, (T.obj X).PreservesZeroMorphisms]
@@ -261,17 +261,17 @@ theorem _root_.CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk_right
       φ₁ i j ≫ B.map (X := (K.X i, L₁.X j)) (Y := (K.X i, L₂.X j)) (𝟙 (K.X i), y.f j)) :
     HomologicalComplex.mapBifunctorMap (𝟙 K') v T (ComplexShape.up ℤ) ≫
         HomologicalComplex₂.total.map
-          (mapBifunctorHomologicalComplexHomMk T B K' L'₂ K L₂ φ₂ h₂₁ h₂₂) (ComplexShape.up ℤ) =
+          (CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk T B K' L'₂ K L₂ φ₂ h₂₁ h₂₂) (ComplexShape.up ℤ) =
       HomologicalComplex₂.total.map
-          (mapBifunctorHomologicalComplexHomMk T B K' L'₁ K L₁ φ₁ h₁₁ h₁₂) (ComplexShape.up ℤ) ≫
+          (CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk T B K' L'₁ K L₁ φ₁ h₁₁ h₁₂) (ComplexShape.up ℤ) ≫
         HomologicalComplex.mapBifunctorMap (𝟙 K) y (curryObj B) (ComplexShape.up ℤ) :=
-  mapBifunctorMap_comp_total_map_homMk T B (𝟙 K') v (𝟙 K) y φ₁ h₁₁ h₁₂ φ₂ h₂₁ h₂₂
+  CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk T B (𝟙 K') v (𝟙 K) y φ₁ h₁₁ h₁₂ φ₂ h₂₁ h₂₂
     (fun i j => by simpa using hnat i j)
 
 /-- **A four-step composite through a bifunctor is natural**, over variables: if each of its
 four factors commutes with the given maps, so does the composite. This is the shape of steps
 (4) and (5) of [Stacks, Tag 0G4A] as a function of the first complex. -/
-theorem _root_.CategoryTheory.Functor.bifunctor_comp_four_naturality_left
+theorem _root_.Stacks.CategoryTheory.Functor.bifunctor_comp_four_naturality_left
     {D E : Type*} [Category* D] [Category* E] (T : D ⥤ D ⥤ D) (G : E ⥤ D)
     {A₁ A₂ X X' Y Y' : D} {Z₁ Z₂ W₁ W₂ : E}
     (α : A₁ ⟶ A₂) (a₁ : A₁ ⟶ X) (a₂ : A₂ ⟶ X') (ξ : X ⟶ X') (b : Y ⟶ Y')
@@ -286,7 +286,7 @@ theorem _root_.CategoryTheory.Functor.bifunctor_comp_four_naturality_left
   simp only [Category.assoc]
 
 /-- The same as a function of the second complex. -/
-theorem _root_.CategoryTheory.Functor.bifunctor_comp_four_naturality_right
+theorem _root_.Stacks.CategoryTheory.Functor.bifunctor_comp_four_naturality_right
     {D E : Type*} [Category* D] [Category* E] (T : D ⥤ D ⥤ D) (G : E ⥤ D)
     {A X Y₁ Y₂ Y₁' Y₂' : D} {Z₁ Z₂ W₁ W₂ : E}
     (a : A ⟶ X) (β : Y₁ ⟶ Y₂) (b₁ : Y₁ ⟶ Y₁') (b₂ : Y₂ ⟶ Y₂') (η : Y₁' ⟶ Y₂')
@@ -302,7 +302,7 @@ theorem _root_.CategoryTheory.Functor.bifunctor_comp_four_naturality_right
 
 /-- **A composite with the image of a natural map under a functor is natural**, over variables:
 `x ≫ k' = k ≫ R(y)` and `y ≫ b' = b ≫ z` give `x ≫ (k' ≫ R(b')) = (k ≫ R(b)) ≫ R(z)`. -/
-theorem _root_.CategoryTheory.Functor.comp_map_naturality {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.comp_map_naturality {C D : Type*} [Category* C]
     [Category* D] (R : C ⥤ D) {A A' : D} {B B' Z Z' : C} (x : A ⟶ A') (k : A ⟶ R.obj B)
     (k' : A' ⟶ R.obj B') (y : B ⟶ B') (b : B ⟶ Z) (b' : B' ⟶ Z') (z : Z ⟶ Z')
     (hk : x ≫ k' = k ≫ R.map y) (hb : y ≫ b' = b ≫ z) :
@@ -317,14 +317,14 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- `p^{-1}` of a morphism of complexes of differential operators on `X/S`, as a morphism of the
 complexes of `f^{-1}𝒪_S`-modules on `X ×_S Y`. -/
-abbrev leftInverseImageMap {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ}
+abbrev leftInverseImageMap {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ}
     (φ : K ⟶ K') : leftInverseImageComplex a b K ⟶ leftInverseImageComplex a b K' :=
   ((RingedSpaceModuleAdjunction.modulePullback (fstProjection a b)).mapHomologicalComplex
     (ComplexShape.up ℤ)).map
     (((toInverseImageModules a).mapHomologicalComplex (ComplexShape.up ℤ)).map φ)
 
 /-- `q^{-1}` of a morphism of complexes of differential operators on `Y/S`. -/
-abbrev rightInverseImageMap {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ}
+abbrev rightInverseImageMap {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ}
     (φ : L ⟶ L') : rightInverseImageComplex a b L ⟶ rightInverseImageComplex a b L' :=
   ((RingedSpaceModuleAdjunction.modulePullback (sndProjection a b)).mapHomologicalComplex
     (ComplexShape.up ℤ)).map
@@ -333,8 +333,8 @@ abbrev rightInverseImageMap {L L' : CochainComplex (FiniteOrderDifferentialOpera
 /-- The degreewise comparison `p^{-1}𝓕^i ⊗ q^{-1}𝓖^j ⟶ 𝓕^i ⊠ 𝓖^j` is natural in a morphism of
 complexes `𝓕^• ⟶ 𝓕'^•`, at the spelling of the inverse image of a morphism of complexes. -/
 theorem relativeBoxComparison_naturality_leftInverseImageMap
-    {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) (i j : ℤ) :
+    {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) (i j : ℤ) :
     ((inverseImageSheafTensor a b).map ((leftInverseImageMap a b φ).f i)).app
         ((rightInverseImageComplex a b L).X j) ≫ relativeBoxComparison a b (K'.X i) (L.X j) =
       relativeBoxComparison a b (K.X i) (L.X j) ≫
@@ -345,10 +345,10 @@ theorem relativeBoxComparison_naturality_leftInverseImageMap
 /-- Step (5) is the total map of the morphism of double complexes given by the degreewise
 comparisons. -/
 theorem boxTotalComplexComparison_eq_total_map
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     boxTotalComplexComparison a b K L = HomologicalComplex₂.total.map
-      (Functor.mapBifunctorHomologicalComplexHomMk (inverseImageSheafTensor a b)
+      (CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk (inverseImageSheafTensor a b)
         (boxProductRelative a b) (leftInverseImageComplex a b K) (rightInverseImageComplex a b L)
         K L (fun i j => relativeBoxComparison a b (K.X i) (L.X j))
         (relativeBoxComparison_naturality_d_fst a b K L)
@@ -357,8 +357,8 @@ theorem boxTotalComplexComparison_eq_total_map
 
 /-- **Step (5) of [Stacks, Tag 0G4A] is natural in the first complex.** -/
 theorem boxTotalComplexComparison_naturality_left
-    {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     HomologicalComplex.mapBifunctorMap (leftInverseImageMap a b φ)
         (𝟙 (rightInverseImageComplex a b L)) (inverseImageSheafTensor a b) (ComplexShape.up ℤ) ≫
         boxTotalComplexComparison a b K' L =
@@ -366,13 +366,13 @@ theorem boxTotalComplexComparison_naturality_left
         HomologicalComplex.mapBifunctorMap φ (𝟙 L) (boxProductRelativeCurried a b)
           (ComplexShape.up ℤ) := by
   rw [boxTotalComplexComparison_eq_total_map, boxTotalComplexComparison_eq_total_map]
-  apply Functor.mapBifunctorMap_comp_total_map_homMk_left
+  apply CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk_left
   exact relativeBoxComparison_naturality_leftInverseImageMap a b φ L
 
 /-- The degreewise comparison is natural in a morphism of complexes `𝓖^• ⟶ 𝓖'^•`. -/
 theorem relativeBoxComparison_naturality_rightInverseImageMap
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ} (φ : L ⟶ L') (i j : ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ} (φ : L ⟶ L') (i j : ℤ) :
     ((inverseImageSheafTensor a b).obj ((leftInverseImageComplex a b K).X i)).map
         ((rightInverseImageMap a b φ).f j) ≫ relativeBoxComparison a b (K.X i) (L'.X j) =
       relativeBoxComparison a b (K.X i) (L.X j) ≫
@@ -382,8 +382,8 @@ theorem relativeBoxComparison_naturality_rightInverseImageMap
 
 /-- **Step (5) of [Stacks, Tag 0G4A] is natural in the second complex.** -/
 theorem boxTotalComplexComparison_naturality_right
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ} (φ : L ⟶ L') :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ} (φ : L ⟶ L') :
     HomologicalComplex.mapBifunctorMap (𝟙 (leftInverseImageComplex a b K))
         (rightInverseImageMap a b φ) (inverseImageSheafTensor a b) (ComplexShape.up ℤ) ≫
         boxTotalComplexComparison a b K L' =
@@ -391,13 +391,13 @@ theorem boxTotalComplexComparison_naturality_right
         HomologicalComplex.mapBifunctorMap (𝟙 K) φ (boxProductRelativeCurried a b)
           (ComplexShape.up ℤ) := by
   rw [boxTotalComplexComparison_eq_total_map, boxTotalComplexComparison_eq_total_map]
-  apply Functor.mapBifunctorMap_comp_total_map_homMk_right
+  apply CategoryTheory.Functor.mapBifunctorMap_comp_total_map_homMk_right
   exact relativeBoxComparison_naturality_rightInverseImageMap a b K φ
 
 /-- **Steps (4) and (5) of [Stacks, Tag 0G4A] are natural in the second complex.** -/
 theorem boxTotalComplexDerivedComparison_naturality_right
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ} (φ : L ⟶ L') :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ} (φ : L ⟶ L') :
     ((derivedTensorProductFunctor.{u, u + 1}
             (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).obj
           ((derivedPullback.{u, u + 1, u + 1} (fstProjection a b)).obj
@@ -409,7 +409,7 @@ theorem boxTotalComplexDerivedComparison_naturality_right
       boxTotalComplexDerivedComparison a b K L ≫
         DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (𝟙 K) φ
           (boxProductRelativeCurried a b) (ComplexShape.up ℤ)) :=
-  Functor.bifunctor_comp_four_naturality_right _ DerivedCategory.Q _ _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.Functor.bifunctor_comp_four_naturality_right _ DerivedCategory.Q _ _ _ _ _ _ _ _ _ _ _
     (pullbackComplexComparison_naturality (sndProjection a b)
       (((toInverseImageModules b).mapHomologicalComplex (ComplexShape.up ℤ)).map φ))
     ((canonicalDerivedTensorProduct
@@ -444,8 +444,8 @@ inverse-image ringed spaces (the pullbacks `Lp^*`, which computes `p^{-1}` along
 `boxTotalComplexDerivedComparison`; `Tot(F^• ⊠ G^•)` is the direct-sum total complex, formed over \
 `f^{-1}𝒪_S`"]
 def relativeBoxKunnethMapUnbounded
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).obj
           ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).obj
             (DerivedCategory.Q.obj (leftComplex a K)))).obj
@@ -465,8 +465,8 @@ def relativeBoxKunnethMapUnbounded
 
 /-- **The unbounded relative Künneth map is natural in the first complex.** -/
 theorem relativeBoxKunnethMapUnbounded_natural_left
-    {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).map
           ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).map
             (DerivedCategory.Q.map
@@ -479,15 +479,15 @@ theorem relativeBoxKunnethMapUnbounded_natural_left
             (inverseImageBaseProjection (pullback.fst a b ≫ a))).map
           (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap φ (𝟙 L)
             (boxProductRelativeCurried a b) (ComplexShape.up ℤ))) :=
-  Functor.comp_map_naturality _ _ _ _ _ _ _ _
+  CategoryTheory.Functor.comp_map_naturality _ _ _ _ _ _ _ _
     (Stacks.Cohomology.DerivedKunneth.kunnethMap_natural_left _ _ _ _ _
       (fstProjection_comp a b) (sndProjection_comp a b) _ _)
     (Stacks.Cohomology.BoxKunnethFlat.boxTotalComplexDerivedComparison_naturality_left a b φ L)
 
 /-- **The unbounded relative Künneth map is natural in the second complex.** -/
 theorem relativeBoxKunnethMapUnbounded_natural_right
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ} (φ : L ⟶ L') :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ} (φ : L ⟶ L') :
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).obj
           ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).obj
             (DerivedCategory.Q.obj (leftComplex a K)))).map
@@ -500,7 +500,7 @@ theorem relativeBoxKunnethMapUnbounded_natural_right
             (inverseImageBaseProjection (pullback.fst a b ≫ a))).map
           (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (𝟙 K) φ
             (boxProductRelativeCurried a b) (ComplexShape.up ℤ))) :=
-  Functor.comp_map_naturality _ _ _ _ _ _ _ _
+  CategoryTheory.Functor.comp_map_naturality _ _ _ _ _ _ _ _
     (Stacks.Cohomology.DerivedKunneth.kunnethMap_natural_right _ _ _ _ _
       (fstProjection_comp a b) (sndProjection_comp a b) _ _)
     (boxTotalComplexDerivedComparison_naturality_right a b K φ)

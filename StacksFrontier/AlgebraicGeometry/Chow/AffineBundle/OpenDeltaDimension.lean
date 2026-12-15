@@ -47,11 +47,11 @@ the open immersion `U.ι` to the generic point of `X`.
 This is Mathlib's `AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion` with the irreducibility
 of `U` supplied from the hypothesis: `U` is nonempty because it contains the generic point, hence
 integral by `Stacks.Chow.isIntegral_opens_of_mem`, hence irreducible. -/
-theorem genericPoint_opens_eq {X : Scheme.{u}} [IsIntegral X] (U : X.Opens)
+theorem genericPoint_opens_eq {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Opens)
     (hU : genericPoint ↥X ∈ U) :
-    haveI : IsIntegral (U : Scheme.{u}) := isIntegral_opens_of_mem U ⟨genericPoint ↥X, hU⟩
+    haveI : AlgebraicGeometry.IsIntegral (U : Scheme.{u}) := isIntegral_opens_of_mem U ⟨genericPoint ↥X, hU⟩
     U.ι.base (genericPoint ↥U.toScheme) = genericPoint ↥X := by
-  have : IsIntegral (U : Scheme.{u}) := isIntegral_opens_of_mem U ⟨genericPoint ↥X, hU⟩
+  have : AlgebraicGeometry.IsIntegral (U : Scheme.{u}) := isIntegral_opens_of_mem U ⟨genericPoint ↥X, hU⟩
   exact genericPoint_eq_of_isOpenImmersion U.ι
 
 /-- **Delta-dimension is insensitive to passing to an open subscheme through the generic
@@ -63,10 +63,10 @@ Both sides are the relative dimension at the respective generic points, and
 `Stacks.Chow.relativeDimension_opensι_comp` identifies the relative dimension of the generic
 point of `U` with that of its image, which is the generic point of `X` by
 `Stacks.Chow.genericPoint_opens_eq`. -/
-theorem schemeDeltaDimension_opensι_comp' (C : ChowSituation.{u}) {X : Scheme.{u}} [IsIntegral X]
+theorem schemeDeltaDimension_opensι_comp' (C : ChowSituation.{u}) {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (U : X.Opens) (hU : genericPoint ↥X ∈ U) :
     schemeDeltaDimension C (U.ι ≫ p) = schemeDeltaDimension C p := by
-  have : IsIntegral U.toScheme := isIntegral_opens_of_mem U ⟨genericPoint ↥X, hU⟩
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_opens_of_mem U ⟨genericPoint ↥X, hU⟩
   rw [schemeDeltaDimension_eq_genericPoint, schemeDeltaDimension_eq_genericPoint,
     relativeDimension_opensι_comp, genericPoint_opens_eq U hU]
 

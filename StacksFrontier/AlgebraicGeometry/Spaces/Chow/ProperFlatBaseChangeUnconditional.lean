@@ -92,13 +92,15 @@ the hypotheses are exactly the source's.
 * [Stacks Project, Tag 0EPB](https://stacks.math.columbia.edu/tag/0EPB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -265,3 +267,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

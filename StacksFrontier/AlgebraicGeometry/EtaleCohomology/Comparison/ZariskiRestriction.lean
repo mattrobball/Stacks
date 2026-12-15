@@ -45,16 +45,18 @@ open subscheme.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Mathlib
 
 /-- The canonical inclusion of the open subschemes of `S` into its small étale site. -/
-public def opensToEtale (S : Scheme.{u}) : S.Opens ⥤ S.Etale where
+public def opensToEtale (S : AlgebraicGeometry.Scheme.{u}) : S.Opens ⥤ S.Etale where
   obj U := .mk U.ι
   map {U V} f := MorphismProperty.Over.homMk (S.homOfLE f.le)
     (S.homOfLE_ι f.le)
@@ -68,7 +70,7 @@ public def opensToEtale (S : Scheme.{u}) : S.Opens ⥤ S.Etale where
 
 /-- The restriction of an étale abelian sheaf to the Zariski site: restrict its sections to
 the open subschemes and sheafify. -/
-public def zariskiRestriction (S : Scheme.{u})
+public def zariskiRestriction (S : AlgebraicGeometry.Scheme.{u})
     [HasSheafify (Opens.grothendieckTopology S) AddCommGrpCat.{v}]
     (F : Sheaf S.smallEtaleTopology AddCommGrpCat.{v}) :
     Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{v} :=
@@ -77,7 +79,7 @@ public def zariskiRestriction (S : Scheme.{u})
 
 /-- Direct image from the small étale site to the Zariski site, i.e. `ε_*` for the morphism of
 sites `ε : S_ét ⟶ S_Zar` given by the inclusion of the open subschemes. -/
-public def zariskiRestrictionFunctor (S : Scheme.{u})
+public def zariskiRestrictionFunctor (S : AlgebraicGeometry.Scheme.{u})
     [HasSheafify (Opens.grothendieckTopology S) AddCommGrpCat.{v}] :
     Sheaf S.smallEtaleTopology AddCommGrpCat.{v} ⥤
       Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{v} :=
@@ -87,7 +89,7 @@ public def zariskiRestrictionFunctor (S : Scheme.{u})
 
 /-- Restriction to the Zariski site is left exact. -/
 public theorem zariskiRestrictionFunctor_preservesFiniteLimits
-    (S : Scheme.{u})
+    (S : AlgebraicGeometry.Scheme.{u})
     [HasSheafify (Opens.grothendieckTopology S) AddCommGrpCat.{v}] :
     PreservesFiniteLimits (zariskiRestrictionFunctor.{u, v} S) := by
   unfold zariskiRestrictionFunctor
@@ -95,7 +97,7 @@ public theorem zariskiRestrictionFunctor_preservesFiniteLimits
 
 /-- On presheaves, the étale sheafification unit restricts each integer to the same integer on
 every open subscheme. -/
-public def constantIntPresheafRestrictionMap (S : Scheme.{u})
+public def constantIntPresheafRestrictionMap (S : AlgebraicGeometry.Scheme.{u})
     [HasSheafify S.smallEtaleTopology AddCommGrpCat.{v}] :
     (Functor.const S.Opensᵒᵖ).obj (AddCommGrpCat.of (ULift ℤ)) ⟶
       (opensToEtale S).op ⋙
@@ -114,7 +116,7 @@ public def constantIntPresheafRestrictionMap (S : Scheme.{u})
 
 /-- The canonical morphism between constant integer sheaves, obtained by sheafifying the
 restriction of the étale sheafification unit. -/
-public def constantIntSheafRestrictionHom (S : Scheme.{u})
+public def constantIntSheafRestrictionHom (S : AlgebraicGeometry.Scheme.{u})
     [HasSheafify S.smallEtaleTopology AddCommGrpCat.{v}]
     [HasSheafify (Opens.grothendieckTopology S) AddCommGrpCat.{v}] :
     (constantSheaf (Opens.grothendieckTopology S) AddCommGrpCat.{v}).obj
@@ -129,7 +131,7 @@ end Mathlib
 
 section Bounded
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The canonical inclusion of the open subschemes of `S` into the size-bounded small étale
 site `SmallEtale B S hS`. -/
@@ -138,7 +140,7 @@ public def opensToBoundedEtale : S.Opens ⥤ SmallEtale B S hS where
     let hU : B.Contains U.toScheme :=
       Scheme.size_lt_of_isOpenImmersion U.ι hS
     exact ⟨Over.mk (X := B.obj S hS) (Y := B.obj U.toScheme hU)
-      (ObjectProperty.homMk U.ι), show Etale U.ι from inferInstance⟩
+      (ObjectProperty.homMk U.ι), show AlgebraicGeometry.Etale U.ι from inferInstance⟩
   map {U V} f := by
     apply ObjectProperty.homMk
     refine Over.homMk (ObjectProperty.homMk (S.homOfLE f.le)) ?_
@@ -202,3 +204,4 @@ public def boundedConstantIntSheafRestrictionHom
 end Bounded
 
 end AlgebraicGeometry
+end Stacks

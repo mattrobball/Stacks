@@ -46,18 +46,18 @@ theorem derivedSheafHomSchemeIsoIso_natural_left {A B : Scheme.{u}} (g : A ⟶ B
     {K K' : DerivedCategory (StructureSheafModules B.sheaf)}
     (L : DerivedCategory (StructureSheafModules B.sheaf)) (k : K' ⟶ K) :
     (Scheme.Modules.restrictFunctor g).mapDerivedCategory.map
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite B.sheaf)).map k.op).app L) ≫
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite B.sheaf)).map k.op).app L) ≫
       (derivedSheafHomSchemeIsoIso g K' L).hom =
     (derivedSheafHomSchemeIsoIso g K L).hom ≫
-      ((RingedSite.derivedSheafHomBifunctor (ringedSite A.sheaf)).map
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite A.sheaf)).map
         ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.map k).op).app
           ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj L) :=
-  RingedSite.siteEquivDerivedSheafHomIsoOfIso_natural_left
+  AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomIsoOfIso_natural_left
     (X := ringedSite B.sheaf) (Y := ringedSite A.sheaf)
     (schemeIsoOpensEquivalence g) (schemeIsoPhi g) (hφ := isIso_schemeIsoPhi g)
-    (hlim := RingedSite.pushforward_preservesFiniteLimitsOfIso
+    (hlim := AlgebraicGeometry.RingedSite.pushforward_preservesFiniteLimitsOfIso
       (schemeIsoOpensEquivalence g) (schemeIsoPhi g))
-    (hcolim := RingedSite.pushforward_preservesFiniteColimitsOfIso
+    (hcolim := AlgebraicGeometry.RingedSite.pushforward_preservesFiniteColimitsOfIso
       (schemeIsoOpensEquivalence g) (schemeIsoPhi g)) L k
 
 /-- The transport of the derived internal Hom from the slice site over `U` to the open
@@ -66,13 +66,13 @@ theorem derivedSheafHomSchemeOpenIso_natural_left {S : Scheme.{u}} (U : S.Opens)
     {K K' : DerivedCategory (_root_.SheafOfModules.{u} (S.ringCatSheaf.over U))}
     (L : DerivedCategory (_root_.SheafOfModules.{u} (S.ringCatSheaf.over U))) (k : K' ⟶ K) :
     ((Scheme.Modules.overEquiv U).functor).mapDerivedCategory.map
-        (((RingedSite.derivedSheafHomBifunctor ((ringedSite S.sheaf).over U)).map k.op).app L) ≫
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite S.sheaf).over U)).map k.op).app L) ≫
       (derivedSheafHomSchemeOpenIso U K' L).hom =
     (derivedSheafHomSchemeOpenIso U K L).hom ≫
-      ((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
         (((Scheme.Modules.overEquiv U).functor).mapDerivedCategory.map k).op).app
           (((Scheme.Modules.overEquiv U).functor).mapDerivedCategory.obj L) :=
-  RingedSite.siteEquivDerivedSheafHomIsoOfIso_natural_left
+  AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomIsoOfIso_natural_left
     (X := (ringedSite S.sheaf).over U) (Y := ringedSite U.toScheme.sheaf)
     U.overEquivalence.symm (schemeOpenPhi U) (hφ := isIso_schemeOpenPhi U)
     (hlim := inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.overEquiv U).functor))
@@ -126,10 +126,10 @@ theorem derivedSheafHomSchemeRestrictionIso_natural_left
     {K K' : DerivedCategory (StructureSheafModules S.sheaf)}
     (L : DerivedCategory (StructureSheafModules S.sheaf)) (k : K' ⟶ K) :
     (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.map
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite S.sheaf)).map k.op).app L) ≫
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite S.sheaf)).map k.op).app L) ≫
       (derivedSheafHomSchemeRestrictionIso U K' L).hom =
     (derivedSheafHomSchemeRestrictionIso U K L).hom ≫
-      ((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
         ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.map k).op).app
           ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj L) := by
   have h1 := derivedSheafHomSchemeRestriction_natural_left U (L := L) k
@@ -166,10 +166,10 @@ def derivedRestrictFactorIso :
 variable. -/
 def derivedSheafHomSchemeRestrictionNatIso {S : Scheme.{u}} (U : S.Opens)
     (L : DerivedCategory (StructureSheafModules S.sheaf)) :
-    (RingedSite.derivedSheafHomBifunctor (ringedSite S.sheaf)).flip.obj L ⋙
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite S.sheaf)).flip.obj L ⋙
         (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory ≅
       (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.op ⋙
-        (RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).flip.obj
+        (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).flip.obj
           ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj L) :=
   let _ := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
     (R := S.ringCatSheaf) U
@@ -182,10 +182,10 @@ def derivedSheafHomSchemeRestrictionNatIso {S : Scheme.{u}} (U : S.Opens)
 of functors of the first variable. -/
 def derivedSheafHomSchemeIsoNatIso {A B : Scheme.{u}} (g : A ⟶ B) [IsIso g]
     (L : DerivedCategory (StructureSheafModules B.sheaf)) :
-    (RingedSite.derivedSheafHomBifunctor (ringedSite B.sheaf)).flip.obj L ⋙
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite B.sheaf)).flip.obj L ⋙
         (Scheme.Modules.restrictFunctor g).mapDerivedCategory ≅
       (Scheme.Modules.restrictFunctor g).mapDerivedCategory.op ⋙
-        (RingedSite.derivedSheafHomBifunctor (ringedSite A.sheaf)).flip.obj
+        (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite A.sheaf)).flip.obj
           ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj L) :=
   NatIso.ofComponents (fun K => derivedSheafHomSchemeIsoIso g K.unop L)
     (fun k => derivedSheafHomSchemeIsoIso_natural_left g L k.unop)
@@ -212,10 +212,10 @@ def sheafHomNatIsoComp {C D E : Type*} [Category C] [Category D] [Category E]
 ([Stacks, Tag 08DL]), as an isomorphism of functors of the first variable:
 `R𝓗om_{𝒪_Z}(K, L)|_X ≅ R𝓗om_{𝒪_X}(K|_X, L|_X)`, naturally in `K`. -/
 def derivedSheafHomOpenImmersionIso (L : DerivedCategory (StructureSheafModules Z.sheaf)) :
-    (RingedSite.derivedSheafHomBifunctor (ringedSite Z.sheaf)).flip.obj L ⋙
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Z.sheaf)).flip.obj L ⋙
         (Scheme.Modules.restrictFunctor j).mapDerivedCategory ≅
       (Scheme.Modules.restrictFunctor j).mapDerivedCategory.op ⋙
-        (RingedSite.derivedSheafHomBifunctor (ringedSite X.sheaf)).flip.obj
+        (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite X.sheaf)).flip.obj
           ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj L) :=
   sheafHomNatIsoCongr _ _ (derivedRestrictFactorIso j).symm L
     (sheafHomNatIsoComp _ _ _ _ _ L (derivedSheafHomSchemeRestrictionNatIso j.opensRange L)

@@ -36,6 +36,7 @@ a transition morphism into an affine stage is affine, so its source is affine to
 * [Stacks Project, Tag 086P](https://stacks.math.columbia.edu/tag/086P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -43,6 +44,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Affineness of one stage of the inverse system propagates to all later stages, because the
 transition morphisms are affine and the source of an affine morphism with affine target is
@@ -50,11 +52,11 @@ affine. -/
 private theorem isAffine_of_later_of_stage_isAffine
     {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
     (d : DescentSituation.{v, u} I) {i₀ : I}
-    (hi₀ : IsAffine (d.system.obj (op i₀))) :
-    ∀ i : I, i₀ ≤ i → IsAffine (d.system.obj (op i)) := by
+    (hi₀ : AlgebraicGeometry.IsAffine (d.system.obj (op i₀))) :
+    ∀ i : I, i₀ ≤ i → AlgebraicGeometry.IsAffine (d.system.obj (op i)) := by
   intro i h
   have := d.transition_affine (homOfLE h).op
-  exact isAffine_of_isAffineHom (d.system.map (homOfLE h).op)
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (d.system.map (homOfLE h).op)
 
 /-- **Stacks Project, Tag 01Z6.** In a directed inverse system of quasi-compact and
 quasi-separated schemes with affine transition morphisms, if the limit is affine then every
@@ -65,8 +67,8 @@ theorem eventually_isAffine
     {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
     [EssentiallySmall.{u} I]
     (d : DescentSituation.{v, u} I)
-    [IsAffine d.limitCone.pt] :
-    ∃ i₀ : I, ∀ i : I, i₀ ≤ i → IsAffine (d.system.obj (op i)) := by
+    [AlgebraicGeometry.IsAffine d.limitCone.pt] :
+    ∃ i₀ : I, ∀ i : I, i₀ ≤ i → AlgebraicGeometry.IsAffine (d.system.obj (op i)) := by
   classical
   have : Nonempty I := ⟨d.base⟩
   let e := equivSmallModel.{u} Iᵒᵖ
@@ -75,16 +77,17 @@ theorem eventually_isAffine
   let c := d.limitCone.whisker e.inverse
   have hc : IsLimit c :=
     (Functor.Initial.isLimitWhiskerEquiv e.inverse d.limitCone).symm d.isLimit
-  have : IsAffine c.pt := ‹IsAffine d.limitCone.pt›
+  have : AlgebraicGeometry.IsAffine c.pt := ‹AlgebraicGeometry.IsAffine d.limitCone.pt›
   have (j : SmallModel.{u} Iᵒᵖ) : CompactSpace (D.obj j) :=
     d.quasiCompact (e.inverse.obj j).unop
   have (j : SmallModel.{u} Iᵒᵖ) : QuasiSeparatedSpace (D.obj j) :=
     d.quasiSeparated (e.inverse.obj j).unop
-  have {j k : SmallModel.{u} Iᵒᵖ} (f : j ⟶ k) : IsAffineHom (D.map f) :=
+  have {j k : SmallModel.{u} Iᵒᵖ} (f : j ⟶ k) : AlgebraicGeometry.IsAffineHom (D.map f) :=
     d.transition_affine (e.inverse.map f)
-  obtain ⟨j, hj⟩ := Scheme.exists_isAffine_of_isLimit D c hc
+  obtain ⟨j, hj⟩ := AlgebraicGeometry.Scheme.exists_isAffine_of_isLimit D c hc
   exact ⟨(e.inverse.obj j).unop, isAffine_of_later_of_stage_isAffine d hj⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

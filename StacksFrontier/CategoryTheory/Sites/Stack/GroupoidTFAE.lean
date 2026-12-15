@@ -60,17 +60,19 @@ groupoids with one-object fibres and is a stack over any site.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- If every fibre of `p` is a groupoid then every section of `Mor(x, y)` is an isomorphism, so the
 subpresheaf `Isom(x, y)` of Stacks 02ZB is the whole of `Mor(x, y)`. -/
 private lemma isomSubpresheaf_eq_top (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
-    (hg : ∀ V : 𝒞, IsGroupoid (p.Fiber V)) {U : 𝒞} (x y : p.Fiber U) :
-    p.isomSubpresheaf x y = ⊤ :=
+    (hg : ∀ V : 𝒞, CategoryTheory.IsGroupoid (p.Fiber V)) {U : 𝒞} (x y : p.Fiber U) :
+    (isomSubpresheaf p x y) = ⊤ :=
   le_antisymm le_top fun g m _ => by
     have := hg g.unop.left
     rw [mem_isomSubpresheaf_obj]
@@ -81,13 +83,13 @@ the two presheaves are isomorphic by `CategoryTheory.Functor.isomSubpresheaf_eq_
 sheaf is invariant under isomorphism of presheaves. This is the only point at which the conditions
 of Stacks 02ZI and of Stacks 026F differ. -/
 private lemma isSheaf_isomPresheaf_iff (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
-    (hg : ∀ V : 𝒞, IsGroupoid (p.Fiber V)) (J : GrothendieckTopology 𝒞) (U : 𝒞)
+    (hg : ∀ V : 𝒞, CategoryTheory.IsGroupoid (p.Fiber V)) (J : CategoryTheory.GrothendieckTopology 𝒞) (U : 𝒞)
     (x y : p.Fiber U) :
-    Presheaf.IsSheaf (J.over U) (p.isomPresheaf x y) ↔ IsMorSheaf p J U x y := by
-  have hι : IsIso (p.isomSubpresheaf x y).ι :=
-    (p.isomSubpresheaf x y).eq_top_iff_isIso.1 (isomSubpresheaf_eq_top p hg x y)
-  have e : (p.isomSubpresheaf x y).toFunctor ≅ p.morPresheaf x y := @asIso _ _ _ _ _ hι
-  exact Presheaf.isSheaf_of_iso_iff e
+    CategoryTheory.Presheaf.IsSheaf (J.over U) ((isomPresheaf p x y)) ↔ IsMorSheaf p J U x y := by
+  have hι : CategoryTheory.IsIso ((isomSubpresheaf p x y)).ι :=
+    ((isomSubpresheaf p x y)).eq_top_iff_isIso.1 (isomSubpresheaf_eq_top p hg x y)
+  have e : ((isomSubpresheaf p x y)).toFunctor ≅ (morPresheaf p x y) := @CategoryTheory.asIso _ _ _ _ _ hι
+  exact CategoryTheory.Presheaf.isSheaf_of_iso_iff e
 
 /-- **Stacks 02ZJ.** Let `(𝒞, J)` be a site and let `p : 𝒮 ⥤ 𝒞` be a category over `𝒞`. The
 following are equivalent:
@@ -97,18 +99,18 @@ following are equivalent:
 (2) `p` is a stack over `𝒞` and all its fibre categories are groupoids;
 (3) `p` is fibred in groupoids over `𝒞` and is a stack over `𝒞`. -/
 @[stacks 02ZJ]
-public theorem stackInGroupoids_tfae (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) :
+public theorem stackInGroupoids_tfae (p : 𝒮 ⥤ 𝒞) (J : CategoryTheory.GrothendieckTopology 𝒞) :
     List.TFAE
-      [ ∃ h : p.IsFiberedInGroupoids,
+      [ ∃ h : (IsFiberedInGroupoids p),
           haveI : p.IsFibered := h.isFibered
           (∀ (U : 𝒞) (x y : p.Fiber U),
-              Presheaf.IsSheaf (J.over U) (p.isomPresheaf x y)) ∧ p.HasEffectiveDescent J,
-        p.IsStack J ∧ ∀ U : 𝒞, IsGroupoid (p.Fiber U),
-        p.IsFiberedInGroupoids ∧ p.IsStack J ] := by
+              CategoryTheory.Presheaf.IsSheaf (J.over U) ((isomPresheaf p x y))) ∧ (HasEffectiveDescent p J),
+        (IsStack p J) ∧ ∀ U : 𝒞, CategoryTheory.IsGroupoid (p.Fiber U),
+        (IsFiberedInGroupoids p) ∧ (IsStack p J) ] := by
   tfae_have 1 → 3 := by
     rintro ⟨h, hsheaf, hdesc⟩
     have hf : p.IsFibered := h.isFibered
-    have hg : ∀ V : 𝒞, IsGroupoid (p.Fiber V) := h.fiber_isGroupoid
+    have hg : ∀ V : 𝒞, CategoryTheory.IsGroupoid (p.Fiber V) := h.fiber_isGroupoid
     exact ⟨h, { isFibered := hf
                 isMorSheaf := fun U x y =>
                   (isSheaf_isomPresheaf_iff p hg J U x y).1 (hsheaf U x y)
@@ -122,3 +124,4 @@ public theorem stackInGroupoids_tfae (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopolo
   tfae_finish
 
 end CategoryTheory.Functor
+end Stacks

@@ -16,19 +16,21 @@ shape of the lifting step in Stacks 0DNU, where the object over `C'` is given.
 * `AlgebraicGeometry.Stack.GroupoidLift.StackChart.exists_lift_of_chartPoint_of_lift`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} {a : schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
 
@@ -56,7 +58,7 @@ noncomputable def chartNerveDatumOfLift {xb : 𝒳.val.obj}
 
 /-- **The lifting step for a stack from a lifted chart point over a covering.** -/
 theorem exists_lift_of_chartPoint_of_lift
-    (h𝒳 : 𝒳.val.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.val.p (BigFppfOver.topology B S hS)))
     [Module.FaithfullyFlat (ringOf B S hS T') C'] [Algebra.FinitePresentation (ringOf B S hS T') C']
     [Module.FinitePresentation P.obj Ω[P.obj⁄ringOf B S hS T']]
     (hG : (stackGroupoid a ι).SrcFormallySmooth)
@@ -115,3 +117,4 @@ end StackChart
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

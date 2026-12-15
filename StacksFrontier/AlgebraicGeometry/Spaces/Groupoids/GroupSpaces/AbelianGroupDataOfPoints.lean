@@ -22,30 +22,32 @@ compatibly with base change. This is the datum `AlgebraicGeometry.Space.AbelianG
   algebraic space given by its points.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_AbelianGroupDataOfPoints
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_AbelianGroupDataOfPoints
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   hasPullbacks_presheaf_AbelianGroupDataOfPoints.has_limit _
 
 open Stacks.Cohomology.Torsors
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {ℬ : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The points of a base change of a group object are its points.** For `b : U ⟶ ℬ`, the
@@ -98,7 +100,7 @@ theorem isSheaf_sheafPullbackGroup_ofPointsFunctor (U : BigFppfOver 𝒞 S hS)
     Presheaf.IsSheaf (BigFppfOver.topology 𝒞 S hS)
       (sheafPullbackGroup (GroupAlgebraicSpace.ofPointsFunctor 𝒞 S hS ℬ hℬ F r).obj
         U b).X.left :=
-  Presheaf.isSheaf_pullback _ _ b
+  CategoryTheory.Presheaf.isSheaf_pullback _ _ b
     (GroupAlgebraicSpace.ofPointsFunctor 𝒞 S hS ℬ hℬ F r).property.isSheaf
     (isAlgebraicSpace_yoneda 𝒞 S hS U).isSheaf hℬ.isSheaf
 
@@ -239,3 +241,4 @@ def abelianGroupDataOfPoints :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

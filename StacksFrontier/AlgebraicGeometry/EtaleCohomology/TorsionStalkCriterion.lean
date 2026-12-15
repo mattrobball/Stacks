@@ -33,16 +33,18 @@ point agree across that identification
 * [Stacks Project, Tag 040R](https://stacks.math.columbia.edu/tag/040R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Torsion Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Torsion of an abelian sheaf on the small étale site is detected on stalks.** An abelian
 sheaf on the small étale site of `X` whose stalks at all geometric points are torsion groups is a
@@ -73,3 +75,4 @@ theorem torsionSheafProperty_of_forall_smallEtaleStalkAb
 end AlgebraicGeometry
 
 end
+end Stacks

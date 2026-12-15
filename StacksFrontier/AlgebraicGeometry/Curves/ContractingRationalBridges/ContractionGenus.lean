@@ -58,14 +58,14 @@ the left side regarded as a `Γ(Y, ⊤)`-module along `c.appTop`. -/
 def bridgeContractionCohomologyObjIso
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) (n : ℕ) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) (n : ℕ) :
     (ModuleCat.restrictScalars c.appTop.hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (SheafOfModules.unit X.ringCatSheaf)) ≅
       ((moduleGlobalSections Y).rightDerived n).obj (SheafOfModules.unit Y.ringCatSheaf) :=
   letI : HasDerivedCategory.{u + 1} Y.Modules := HasDerivedCategory.standard _
   letI : HasDerivedCategory.{u + 1} (ModuleCat.{u} Γ(Y, ⊤)) := HasDerivedCategory.standard _
-  haveI : IsIso (structureSheafToPushforward c) :=
+  haveI : IsIso (AlgebraicGeometry.structureSheafToPushforward c) :=
     isIso_structureSheafToPushforward_contraction_bridge hdim hnodal hc
   let R := ModuleCat.restrictScalars.{u} c.appTop.hom
   have _ : R.Additive := ⟨by intros; rfl⟩
@@ -79,7 +79,7 @@ def bridgeContractionCohomologyObjIso
       (Stacks.Cohomology.ClosedImmersion.rightAcyclic_moduleGlobalSections_pushforward_injective c)
       (fun m hm => rightAcyclic_pushforward_ambientStructureSheaf_bridge hdim hnodal hc m hm) n ≪≫
     (((moduleGlobalSections Y).rightDerived n).mapIso
-      (asIso (structureSheafToPushforward c))).symm
+      (asIso (AlgebraicGeometry.structureSheafToPushforward c))).symm
 
 /-- **Contracting a rational bridge does not change the genus.** The target of a contraction,
 with any structure morphism over `k` through which the structure morphism of `X` factors, has
@@ -87,22 +87,22 @@ the genus of `X`. -/
 theorem genus_eq_of_isContractionOfRationalBridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) {g : Y ⟶ Spec (.of k)}
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) {g : Y ⟶ Spec (.of k)}
     (hcg : c ≫ g = X ↘ Spec (.of k)) :
-    genus g = genus (X ↘ Spec (.of k)) := by
+    AlgebraicGeometry.genus g = AlgebraicGeometry.genus (X ↘ Spec (.of k)) := by
   have hmap : ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) ≫ c.appTop =
       (Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop := by
     rw [Category.assoc, ← Scheme.Hom.comp_appTop, hcg]
   have hgf := congrArg CommRingCat.Hom.hom hmap.symm
   rw [CommRingCat.hom_comp] at hgf
-  have e : structureSheafCohomology (X ↘ Spec (.of k)) 1 ≅ structureSheafCohomology g 1 :=
+  have e : AlgebraicGeometry.structureSheafCohomology (X ↘ Spec (.of k)) 1 ≅ AlgebraicGeometry.structureSheafCohomology g 1 :=
     structureSheafCohomologyIsoRestrict k (X ↘ Spec (.of k)) 1 ≪≫
       ModuleCat.restrictScalarsComp'App _ _ _ hgf _ ≪≫
       (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).mapIso
         (bridgeContractionCohomologyObjIso hdim hnodal hc 1) ≪≫
       (structureSheafCohomologyIsoRestrict k g 1).symm
-  rw [genus_eq_finrank_structureSheafCohomology, genus_eq_finrank_structureSheafCohomology]
+  rw [AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology, AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology]
   exact e.toLinearEquiv.finrank_eq.symm
 
 /-- **The target of a contraction of a rational bridge is a proper scheme over `k` of dimension
@@ -115,11 +115,11 @@ theorem exists_isProper_structureMorphism_and_genus_eq_contraction_bridge
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C)
-    {Y : Scheme.{u}} (c : X ⟶ Y) (hc : IsContractionOfRationalBridge hC c) :
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    {Y : Scheme.{u}} (c : X ⟶ Y) (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
     ∃ g : Y ⟶ Spec (.of k), c ≫ g = X ↘ Spec (.of k) ∧ IsProper g ∧
       topologicalKrullDim Y = 1 ∧ IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) ∧
-      genus g = genus (X ↘ Spec (.of k)) := by
+      AlgebraicGeometry.genus g = AlgebraicGeometry.genus (X ↘ Spec (.of k)) := by
   obtain ⟨g, hcg, hproper, hdimY, hglobal⟩ :=
     exists_isProper_structureMorphism_contraction_bridge hdim hnodal hc
   exact ⟨g, hcg, hproper, hdimY, hglobal,

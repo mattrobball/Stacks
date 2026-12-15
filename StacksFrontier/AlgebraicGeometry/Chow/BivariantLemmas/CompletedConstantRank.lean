@@ -46,9 +46,9 @@ variable (C : ChowSituation.{u}) {Z X : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfF
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X) [LocallyOfFiniteType i]
   (hi : i ≫ sX = sZ) [IsLocallyNoetherian Z] [IsLocallyNoetherian X]
   (a : _root_.ConnectedComponents Z) (U : X.Opens)
-  (hU : U ≤ X.connectedComponentOpens (i.continuous.connectedComponentsMap a))
-  (iU : (Z.connectedComponentOpens a : Scheme.{u}) ⟶ U) [LocallyOfFiniteType iU]
-  (sq : IsPullback iU (Z.connectedComponentOpens a).ι U.ι i) {p : ℤ}
+  (hU : U ≤ (AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a)))
+  (iU : ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a) : Scheme.{u}) ⟶ U) [LocallyOfFiniteType iU]
+  (sq : IsPullback iU ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι U.ι i) {p : ℤ}
 
 omit [LocallyOfFiniteType sZ] [LocallyOfFiniteType sX] [LocallyOfFiniteType i]
   [IsLocallyNoetherian X] [LocallyOfFiniteType iU] in
@@ -56,7 +56,7 @@ include sq hi in
 /-- The map `Z_a ⟶ U` lies over `S`: its composite with `U ⟶ X ⟶ S` is the structure morphism
 `Z_a ⟶ Z ⟶ S`. -/
 theorem comp_ι_comp_structureMorphism_of_isPullback :
-    iU ≫ (U.ι ≫ sX) = (Z.connectedComponentOpens a).ι ≫ sZ := by
+    iU ≫ (U.ι ≫ sX) = ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ := by
   rw [← Category.assoc, sq.w, Category.assoc, hi]
 
 omit [LocallyOfFiniteType i] [LocallyOfFiniteType iU] in
@@ -64,9 +64,9 @@ include sq in
 /-- The map `Z_a ⟶ U` followed by the inclusion `U ⟶ X_b` is the restriction of `i` to the
 connected component `Z_a`. -/
 theorem comp_homOfLE_eq_resConnectedComponent :
-    (Iso.refl _).hom ≫ i.resConnectedComponent a = iU ≫ X.homOfLE hU := by
-  rw [← cancel_mono (X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι,
-    Iso.refl_hom, Category.id_comp, Scheme.Hom.resConnectedComponent_comp_ι, Category.assoc,
+    (Iso.refl _).hom ≫ (AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a) = iU ≫ X.homOfLE hU := by
+  rw [← cancel_mono ((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι,
+    Iso.refl_hom, Category.id_comp, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Category.assoc,
     Scheme.homOfLE_ι, sq.w]
 
 /-- **The restriction of a class to a connected component, through an open neighbourhood.** Let
@@ -78,23 +78,23 @@ theorem bivariantConnectedComponentRestriction_eq_openImmersionComposite
     (c : BivariantClass C (gysinSystemOfInvertible C) sZ sX i hi p) :
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sZ sX i hi p
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) c a =
-      bivariantTransport C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens a).ι ≫ sZ)
-        ((Z.connectedComponentOpens a).ι ≫ sZ)
-        ((X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι ≫ sX)
+      bivariantTransport C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι ≫ sX)
         (iU ≫ X.homOfLE hU)
         (comp_comp_structureMorphism_eq
           (comp_ι_comp_structureMorphism_of_isPullback C sZ sX i hi a U iU sq)
           (by rw [← Category.assoc, Scheme.homOfLE_ι]))
-        (i.resConnectedComponent a) (i.resConnectedComponent_comp_ι_comp hi a) (Iso.refl _)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i) hi a) (Iso.refl _)
         (comp_homOfLE_eq_resConnectedComponent i a U hU iU sq) p
         (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
         (BivariantClass.copy C (gysinSystemOfInvertible C) _ _ rfl _ _ (add_zero p)
-          (openImmersionComposite C ((Z.connectedComponentOpens a).ι ≫ sZ) (U.ι ≫ sX)
-            ((X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι ≫ sX) iU
+          (openImmersionComposite C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ) (U.ι ≫ sX)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι ≫ sX) iU
             (X.homOfLE hU) (comp_ι_comp_structureMorphism_of_isPullback C sZ sX i hi a U iU sq)
             (by rw [← Category.assoc, Scheme.homOfLE_ι]) p
             (bivariantTransport C (gysinSystemOfInvertible C) (pullback.fst i U.ι ≫ sZ)
-              ((Z.connectedComponentOpens a).ι ≫ sZ) (U.ι ≫ sX) (pullback.snd i U.ι)
+              (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ) (U.ι ≫ sX) (pullback.snd i U.ι)
               (pullbackSnd_comp_structureMorphism_eq C sZ sX i hi U.ι) iU
               (comp_ι_comp_structureMorphism_of_isPullback C sZ sX i hi a U iU sq)
               sq.flip.isoPullback.symm sq.flip.isoPullback_inv_snd p
@@ -104,7 +104,7 @@ theorem bivariantConnectedComponentRestriction_eq_openImmersionComposite
   refine BivariantClass.ext _ _ _ _ _ _ _ fun {S} s _ k β ↦ ?_
   rw [bivariantConnectedComponentRestriction_cap, bivariantTransport_cap,
     bivariantTransportCap_apply]
-  set ιb := (X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι
+  set ιb := ((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι
   set jU := X.homOfLE hU
   set t' := pullback.fst jU s
   have hm : pullback.snd jU s ≫ (s ≫ ιb) = t' ≫ U.ι := by
@@ -130,11 +130,11 @@ theorem bivariantConnectedComponentRestriction_eq_openImmersionComposite
   let e := (pullbackLeftPullbackSndIso i U.ι t').symm ≪≫
     transportPullbackIso (pullback.snd i U.ι) iU sq.flip.isoPullback.symm
       sq.flip.isoPullback_inv_snd t' ≪≫ pullbackRightPullbackFstIso jU s iU ≪≫
-    transportPullbackIso (iU ≫ jU) (i.resConnectedComponent a) (Iso.refl _)
+    transportPullbackIso (iU ≫ jU) ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (Iso.refl _)
       (comp_homOfLE_eq_resConnectedComponent i a U hU iU sq) s
   have hMbcm : e.inv ≫ baseChangeMapOfEq i (s ≫ ιb) (pullback.snd jU s) (t' ≫ U.ι) hm =
-      opensPullbackComparison i (Z.connectedComponentOpens a) _
-        (i.resConnectedComponent a) (Scheme.Hom.resConnectedComponent_comp_ι i a) s := by
+      opensPullbackComparison i ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)) _
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i a)) (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι i a) s := by
     rw [Iso.inv_comp_eq]
     apply pullback.hom_ext
     · simp only [ιb, jU, t', e, Iso.trans_hom, Iso.symm_hom, Category.assoc, baseChangeMapOfEq_fst,
@@ -195,7 +195,7 @@ homogeneous class `c(Z ⟶ X, 𝒩) ∈ A^r(Z ⟶ X)`: on a connected component 
 `c(Z_a ⟶ U_a, 𝒩|_{Z_a}) ∘ (U_a ⟶ X_b)^*`, the restriction of `c(Z ⟶ X, 𝒩)` to `U_a` being the
 class of the base-changed bundle (Stacks 0FBK with Stacks 0FBJ). -/
 theorem completedVirtualNormalGysinClass_eq_toCompleted (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     completedVirtualNormalGysinClass C sZ sX i hi 𝒩 =
       (virtualNormalBundleClass C sZ sX i hi 𝒩 r).toCompleted C := by
   funext a
@@ -204,7 +204,7 @@ theorem completedVirtualNormalGysinClass_eq_toCompleted (𝒩 : VirtualNormalBun
       (componentNeighbourhood i a) (componentNeighbourhood_le i a) (componentRestriction i a)
       (isPullback_componentRestriction i a),
     bivariantTransport_bivariantRestriction_virtualNormalGysinClass C sZ sX i hi
-      (componentRestriction i a) (Z.connectedComponentOpens a).ι (componentNeighbourhood i a).ι
+      (componentRestriction i a) ((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι (componentNeighbourhood i a).ι
       (isPullback_componentRestriction i a) 𝒩 r,
     bivariantTransport_refl (componentRestriction_comp_componentInclusion i a)]
   have hr : componentRank 𝒩.bundle a = r := componentRank_eq_of_isFiniteLocallyFreeOfRank _ a r

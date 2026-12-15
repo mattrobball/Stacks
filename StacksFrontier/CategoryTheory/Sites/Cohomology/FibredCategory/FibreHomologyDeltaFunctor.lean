@@ -113,18 +113,18 @@ theorem homologyMapAux_comm_leftDerivedδ (f : C' ⥤ C)
     (τ : W ⟶ W' ⋙ presheafRestriction.{u, u', v} f)
     {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
     homologyMapAux.{u, u', v} f (τ.app S.X₃) (n + 1) ≫
-        (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).leftDerivedδ (hS.map_of_exact W') n =
-      (colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).leftDerivedδ (hS.map_of_exact W) n ≫
+        (CategoryTheory.Functor.leftDerivedδ (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _) (hS.map_of_exact W') n) =
+      (CategoryTheory.Functor.leftDerivedδ (colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _) (hS.map_of_exact W) n) ≫
         homologyMapAux.{u, u', v} f (τ.app S.X₁) n := by
-  have h2 := (colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).leftDerivedδ_naturality
+  have h2 := (CategoryTheory.Functor.leftDerivedδ_naturality (colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _)
     (hS.map_of_exact W) ((hS.map_of_exact W').map_of_exact (presheafRestriction.{u, u', v} f))
-    (ShortComplex.mapNatTrans S τ) n
+    (ShortComplex.mapNatTrans S τ) n)
   rw [ShortComplex.mapNatTrans_τ₁, ShortComplex.mapNatTrans_τ₃] at h2
-  have h3 : (colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).leftDerivedδ
-          ((hS.map_of_exact W').map_of_exact (presheafRestriction.{u, u', v} f)) n ≫
+  have h3 : (CategoryTheory.Functor.leftDerivedδ (colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _)
+          ((hS.map_of_exact W').map_of_exact (presheafRestriction.{u, u', v} f)) n) ≫
         homologyMapAux.{u, u', v} f (𝟙 (f.op ⋙ W'.obj S.X₁)) n =
       homologyMapAux.{u, u', v} f (𝟙 (f.op ⋙ W'.obj S.X₃)) (n + 1) ≫
-        (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).leftDerivedδ (hS.map_of_exact W') n := by
+        (CategoryTheory.Functor.leftDerivedδ (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _) (hS.map_of_exact W') n) := by
     have h := (homologyMapAuxDeltaHom.{u, u', v} f).comm (hS.map_of_exact W') n
     rw [homologyMapAuxDeltaHom_app, homologyMapAuxDeltaHom_app] at h
     exact h
@@ -144,7 +144,7 @@ on a small category `C`, the morphism `H_{n+1}(C, S.X₃) ⟶ H_n(C, S.X₁)` of
 sequence of the left derived functors of `colim_{Cᵒᵖ}`. -/
 def categoryHomologyδ (hS : S.ShortExact) (n : ℕ) :
     categoryHomology.{u, v} S.X₃ (n + 1) ⟶ categoryHomology.{u, v} S.X₁ n :=
-  (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _).leftDerivedδ hS n
+  (CategoryTheory.Functor.leftDerivedδ (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _) hS n)
 
 /-- **Stacks 08PH for the identity functor.** The canonical map on homology attached to the
 identity functor of `C` and a morphism of coefficient presheaves is the map induced by the left
@@ -167,7 +167,7 @@ theorem categoryHomologyMap_id_comp_categoryHomologyδ (hS : S.ShortExact) (n : 
     categoryHomologyMap.{u, u, v} (𝟭 C) (F := S.X₃) (F' := S.X₂) S.g (n + 1) ≫
         categoryHomologyδ.{u, v} hS n = 0 := by
   rw [categoryHomologyMap_id_eq_leftDerived_map]
-  exact (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _).leftDerived_map_g_comp_δ hS n
+  exact (CategoryTheory.Functor.leftDerived_map_g_comp_δ (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _) hS n)
 
 /-- The connecting morphism composes with the map on homology induced by the first map of a short
 exact sequence to zero. -/
@@ -175,7 +175,7 @@ theorem categoryHomologyδ_comp_categoryHomologyMap_id (hS : S.ShortExact) (n : 
     categoryHomologyδ.{u, v} hS n ≫
         categoryHomologyMap.{u, u, v} (𝟭 C) (F := S.X₂) (F' := S.X₁) S.f n = 0 := by
   rw [categoryHomologyMap_id_eq_leftDerived_map]
-  exact (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _).leftDerivedδ_comp_map_f hS n
+  exact (CategoryTheory.Functor.leftDerivedδ_comp_map_f (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _) hS n)
 
 /-- A short complex with the same morphisms as an exact one, up to equality, is exact. -/
 private theorem exact_mk_of_eq_of_exact {D : Type*} [Category D] [Preadditive D]
@@ -191,7 +191,7 @@ theorem exact_categoryHomologyMap_id (hS : S.ShortExact) (n : ℕ)
       categoryHomologyMap.{u, u, v} (𝟭 C) (F := S.X₃) (F' := S.X₂) S.g n = 0) :
     (ShortComplex.mk _ _ hz).Exact :=
   exact_mk_of_eq_of_exact
-    ((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _).leftDerived_exact hS n)
+    ((CategoryTheory.Functor.leftDerived_exact (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _) hS n))
     (categoryHomologyMap_id_eq_leftDerived_map.{u, v} S.f n)
     (categoryHomologyMap_id_eq_leftDerived_map.{u, v} S.g n) hz
 
@@ -201,7 +201,7 @@ theorem exact_categoryHomologyδ₁ (hS : S.ShortExact) (n : ℕ)
       categoryHomologyδ.{u, v} hS n = 0) :
     (ShortComplex.mk _ _ hz).Exact :=
   exact_mk_of_eq_of_exact
-    ((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _).leftDerived_exact_δ₁ hS n)
+    ((CategoryTheory.Functor.leftDerived_exact_δ₁ (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _) hS n))
     (categoryHomologyMap_id_eq_leftDerived_map.{u, v} S.g (n + 1)) rfl hz
 
 /-- Exactness of `H_{n+1}(C, S.X₃) ⟶ H_n(C, S.X₁) ⟶ H_n(C, S.X₂)`. -/
@@ -210,7 +210,7 @@ theorem exact_categoryHomologyδ₂ (hS : S.ShortExact) (n : ℕ)
       categoryHomologyMap.{u, u, v} (𝟭 C) (F := S.X₂) (F' := S.X₁) S.f n = 0) :
     (ShortComplex.mk _ _ hz).Exact :=
   exact_mk_of_eq_of_exact
-    ((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _).leftDerived_exact_δ₂ hS n)
+    ((CategoryTheory.Functor.leftDerived_exact_δ₂ (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _) hS n))
     rfl (categoryHomologyMap_id_eq_leftDerived_map.{u, v} S.f n) hz
 
 /-- The connecting morphism is natural in the short exact sequence. -/
@@ -221,7 +221,7 @@ theorem categoryHomologyδ_naturality {T : ShortComplex (Cᵒᵖ ⥤ AddCommGrpC
       categoryHomologyδ.{u, v} hS n ≫
         categoryHomologyMap.{u, u, v} (𝟭 C) (F := T.X₁) (F' := S.X₁) φ.τ₁ n := by
   rw [categoryHomologyMap_id_eq_leftDerived_map, categoryHomologyMap_id_eq_leftDerived_map]
-  exact (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _).leftDerivedδ_naturality hS hT φ n
+  exact (CategoryTheory.Functor.leftDerivedδ_naturality (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _) hS hT φ n)
 
 end Delta
 
@@ -249,8 +249,8 @@ theorem epi_categoryHomologyMap_id_map.{u₁, v₁, uA₁, vA₁} {C : Type u₁
     Epi (categoryHomologyMap.{u₁, u₁, v₁} (𝟭 C) (F := W.obj S.X₃) (F' := W.obj S.X₂)
       (W.map S.g) 0) := by
   rw [categoryHomologyMap_id_eq_leftDerived_map]
-  exact (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u₁ v₁}) ⥤ _).epi_leftDerivedZero_map_g
-    (hS.map_of_exact W)
+  exact (CategoryTheory.Functor.epi_leftDerivedZero_map_g (colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u₁ v₁}) ⥤ _)
+    (hS.map_of_exact W))
 
 /-- A morphism of diagrams in an abelian category which is an epimorphism at every index is an
 epimorphism. Unlike `CategoryTheory.NatTrans.epi_of_epi_app` it needs no `HasPushouts` instance,
@@ -258,7 +258,7 @@ whose search over abelian presheaves does not terminate here. -/
 lemma epi_of_epi_evaluation {I : Type uA} [Category.{vA} I] {B : Type uB} [Category.{vB} B]
     [Abelian B] {X Y : I ⥤ B} (α : X ⟶ Y) (h : ∀ i, Epi (α.app i)) : Epi α := by
   rw [← ShortComplex.exact_iff_epi (ShortComplex.mk α (0 : Y ⟶ Y) comp_zero) rfl]
-  exact ShortComplex.exact_of_exact_evaluation _ fun i =>
+  exact CategoryTheory.ShortComplex.exact_of_exact_evaluation _ fun i =>
     (ShortComplex.exact_iff_epi _ rfl).2 (h i)
 
 /-- **A canonical map of Stacks 08PH commutes with the connecting morphisms.** For exact functors
@@ -358,16 +358,16 @@ along the chosen pullback functor. Its component at `F` is
 def fiberCartesianRestrictionNatTrans {V V' : s.base.C} (h : V' ⟶ V) :
     fiberRestriction s V ⟶
       fiberRestriction s V' ⋙ CategoryHomology.presheafRestriction.{uC, uC, max w uD vD uC}
-        ((Functor.chosenPullbacks s.p).pullbackFunctor h) where
+        ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h) where
   app F := fiberCartesianRestriction s F h
   naturality F G α := by
     refine NatTrans.ext (funext fun x => ?_)
     change α.app (.op (Functor.Fiber.fiberInclusion.obj x.unop)) ≫
-        G.map (.op ((Functor.chosenPullbacks s.p).map h x.unop)) =
-      F.map (.op ((Functor.chosenPullbacks s.p).map h x.unop)) ≫
+        G.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x.unop)) =
+      F.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x.unop)) ≫
         α.app (.op (Functor.Fiber.fiberInclusion.obj
-          ((Functor.chosenPullbacks s.p).obj h x.unop)))
-    exact (α.naturality ((Functor.chosenPullbacks s.p).map h x.unop).op).symm
+          ((CategoryTheory.Functor.chosenPullbacks s.p).obj h x.unop)))
+    exact (α.naturality ((CategoryTheory.Functor.chosenPullbacks s.p).map h x.unop).op).symm
 
 /-- **Stacks 08PI, the connecting morphism.** For a short exact sequence of abelian presheaves on
 the total category, the morphism of presheaves on the base from `L_{n+1,p}(S.X₃)` to
@@ -381,7 +381,7 @@ def fiberHomologyδ {S : ShortComplex (s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD 
     (hS.map_of_exact (fiberRestriction s V.unop)) n
   naturality V V' h :=
     CategoryHomology.categoryHomologyMap_comm_categoryHomologyδ.{uC, uC, max w uD vD uC}
-      ((Functor.chosenPullbacks s.p).pullbackFunctor h.unop)
+      ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h.unop)
       (fiberRestriction s V.unop) (fiberRestriction s V'.unop)
       (fiberCartesianRestrictionNatTrans s h.unop) hS n
 
@@ -433,13 +433,13 @@ def fiberHomologyPresheafDeltaFunctor :
     exact CategoryHomology.categoryHomologyδ_comp_categoryHomologyMap_id.{uC, max w uD vD uC}
       (hS.map_of_exact (fiberRestriction s V.unop)) n)
   epi_map_g hS := epi_fiberHomologyPresheafFunctor_map_g s hS
-  exact_map hS n := ShortComplex.exact_of_exact_evaluation _ fun V =>
+  exact_map hS n := CategoryTheory.ShortComplex.exact_of_exact_evaluation _ fun V =>
     CategoryHomology.exact_categoryHomologyMap_id.{uC, max w uD vD uC}
       (hS.map_of_exact (fiberRestriction s V.unop)) n _
-  exact_δ₁ hS n := ShortComplex.exact_of_exact_evaluation _ fun V =>
+  exact_δ₁ hS n := CategoryTheory.ShortComplex.exact_of_exact_evaluation _ fun V =>
     CategoryHomology.exact_categoryHomologyδ₁.{uC, max w uD vD uC}
       (hS.map_of_exact (fiberRestriction s V.unop)) n _
-  exact_δ₂ hS n := ShortComplex.exact_of_exact_evaluation _ fun V =>
+  exact_δ₂ hS n := CategoryTheory.ShortComplex.exact_of_exact_evaluation _ fun V =>
     CategoryHomology.exact_categoryHomologyδ₂.{uC, max w uD vD uC}
       (hS.map_of_exact (fiberRestriction s V.unop)) n _
   δ_naturality hS hT φ n := fiberHomologyδ_naturality s hS hT φ n

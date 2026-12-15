@@ -88,7 +88,7 @@ public theorem isNoetherianObject_of_subobject_essentiallyConstant
     (hess : ∀ (F : ℕ ⥤ MonoOver X) (t : Cocone (monoOverDiagram F)), IsColimit t →
       (∀ n, P ((monoOverDiagram F).obj n)) → P t.pt →
       ∃ (i : ℕ) (r : t.pt ⟶ (monoOverDiagram F).obj i),
-        EssentiallyConstantInd.IsEssentiallyConstantWith (monoOverDiagram F) t i r)
+        CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith (monoOverDiagram F) t i r)
     (hX : P X) : IsNoetherianObject X := by
   rw [isNoetherianObject_iff_isEventuallyConstant]
   intro F

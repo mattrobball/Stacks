@@ -56,7 +56,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {Z X : Scheme.{u}}
   (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (i : Z ⟶ X) [IsClosedImmersion i] (hi : i ≫ sX = sZ)
   (𝒩 : VirtualNormalBundle i) (m : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle m]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle m]
 
 /-- **The division that defines `c(Z ⟶ X, 𝒩)`, evaluated.** A bivariant class satisfying the
 relation `p^* ∘ c = ι_* ∘ j^* ∘ C` of Stacks 0FBK takes a prescribed value on a given Chow class:

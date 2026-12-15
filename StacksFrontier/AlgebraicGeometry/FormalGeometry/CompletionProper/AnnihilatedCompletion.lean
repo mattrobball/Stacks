@@ -74,7 +74,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -119,10 +119,10 @@ public theorem bijective_completion_map_pushforward (I : X.IdealSheafData)
       ((completionFunctor X I).map f).hom) := by
   have := h1
   have ffZ : (ObjectProperty.ι
-      (fun M : Z.Modules => _root_.SheafOfModules.IsCoherent M)).FullyFaithful :=
+      (fun M : Z.Modules => Root.SheafOfModules.IsCoherent M)).FullyFaithful :=
     ObjectProperty.fullyFaithfulι _
   have ffX : (ObjectProperty.ι
-      (fun M : X.Modules => _root_.SheafOfModules.IsCoherent M)).FullyFaithful :=
+      (fun M : X.Modules => Root.SheafOfModules.IsCoherent M)).FullyFaithful :=
     ObjectProperty.fullyFaithfulι _
   have ffsys : (ObjectProperty.ι (IsCoherentAdicSystem (I.comap i))).FullyFaithful :=
     ObjectProperty.fullyFaithfulι _
@@ -187,7 +187,7 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X]
 is locally Noetherian. -/
 local instance isLocallyNoetherian_subscheme (J : X.IdealSheafData) :
     IsLocallyNoetherian J.subscheme :=
-  isLocallyNoetherian_of_isClosedImmersion J.subschemeι
+  AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion J.subschemeι
 
 /-- **Essential surjectivity, transported.** Assume hypothesis (1) of [Stacks, Tag 088A] at level
 `e`. Then a coherent adic system along `ℐ` all of whose terms are annihilated by `𝒦 ᵉ` is the

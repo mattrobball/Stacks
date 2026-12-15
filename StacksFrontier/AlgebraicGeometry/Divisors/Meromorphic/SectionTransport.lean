@@ -73,7 +73,7 @@ universe u
 
 /-- Two morphisms out of a value of a left adjoint agree as soon as their images under the
 unit of the adjunction agree. -/
-theorem CategoryTheory.Adjunction.hom_ext_of_unit {C D : Type*} [Category C] [Category D]
+theorem _root_.Stacks.CategoryTheory.Adjunction.hom_ext_of_unit {C D : Type*} [Category C] [Category D]
     {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) {A : C} {B : D} (u v : F.obj A ⟶ B)
     (h : adj.unit.app A ≫ G.map u = adj.unit.app A ≫ G.map v) : u = v := by
   refine (adj.homEquiv A B).injective ?_
@@ -86,36 +86,36 @@ variable {X : Scheme.{u}}
 /-- Transport of a meromorphic section along a morphism of modules: the image under the
 morphism of sheaves of meromorphic sections (Tag 01X4 part (1)) obtained by extension of
 scalars to the sheaf of meromorphic functions. -/
-def mapMeromorphicSection [IsIntegral X] (L N : X.Modules) (e : L ⟶ N)
-    (s : MeromorphicSection X.sheaf L) : MeromorphicSection X.sheaf N :=
+def _root_.Stacks.AlgebraicGeometry.mapMeromorphicSection [IsIntegral X] (L N : X.Modules) (e : L ⟶ N)
+    (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf L) : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf N :=
   SheafOfModules.sectionsMap
     ((Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
-      (toTotalQuotientSheaf X.sheaf)).map e) s
+      (Stacks.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)).map e) s
 
 /-- Transport of a meromorphic section along an isomorphism preserves regularity in the sense
 of Tag 02OX: multiplication by the transported section is multiplication by the original one
 followed by an isomorphism. -/
-theorem isRegularMeromorphicSection_mapMeromorphicSection [IsIntegral X] (L N : X.Modules)
-    (e : L ≅ N) (s : MeromorphicSection X.sheaf L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
-    IsRegularMeromorphicSection X.sheaf N (mapMeromorphicSection L N e.hom s) := by
+theorem _root_.Stacks.AlgebraicGeometry.isRegularMeromorphicSection_mapMeromorphicSection [IsIntegral X] (L N : X.Modules)
+    (e : L ≅ N) (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
+    Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf N (Stacks.AlgebraicGeometry.mapMeromorphicSection L N e.hom s) := by
   have hE : IsIso ((Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
-      (toTotalQuotientSheaf X.sheaf)).map e.hom) :=
+      (Stacks.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)).map e.hom) :=
     ((Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
-      (toTotalQuotientSheaf X.sheaf)).mapIso e).isIso_hom
-  change Mono ((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s) at hs
-  change Mono ((meromorphicSectionSheaf X.sheaf N).unitHomEquiv.symm
+      (Stacks.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)).mapIso e).isIso_hom
+  change Mono ((Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s) at hs
+  change Mono ((Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf N).unitHomEquiv.symm
     (SheafOfModules.sectionsMap ((Stacks.Sheaves.ChangeOfRings.changeOfRings
-      (Opens.grothendieckTopology X) (toTotalQuotientSheaf X.sheaf)).map e.hom) s))
-  have hcomp : Mono ((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s ≫
+      (Opens.grothendieckTopology X) (Stacks.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)).map e.hom) s))
+  have hcomp : Mono ((Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s ≫
       (Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
-        (toTotalQuotientSheaf X.sheaf)).map e.hom) := inferInstance
+        (Stacks.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)).map e.hom) := inferInstance
   rwa [SheafOfModules.unitHomEquiv_symm_comp] at hcomp
 
 /-- The map on stalks induced by a morphism of sheaves of modules, as a linear map over the
 local ring. It is the stalk functor applied to the underlying morphism of presheaves of abelian
 groups; linearity is the compatibility of the morphism with the action on sections. -/
-def stalkLinearMap (L N : X.Modules) (f : L ⟶ N) (x : X) :
+def _root_.Stacks.Root.AlgebraicGeometry.stalkLinearMap (L N : X.Modules) (f : L ⟶ N) (x : X) :
     L.presheaf.stalk x →ₗ[X.presheaf.stalk x] N.presheaf.stalk x := by
   refine { toFun := fun m => ((TopCat.Presheaf.stalkFunctor Ab x).map
       (Scheme.Modules.Hom.mapPresheaf f)).hom m, map_add' := map_add _, map_smul' := ?_ }
@@ -167,8 +167,8 @@ def stalkLinearMap (L N : X.Modules) (f : L ⟶ N) (x : X) :
     _ = a • g m := by rw [hsmulN, hra, ← hmap, hrm]
 
 /-- The stalk map of an isomorphism of sheaves of modules is bijective. -/
-theorem bijective_stalkLinearMap (L N : X.Modules) (f : L ⟶ N) [IsIso f] (x : X) :
-    Function.Bijective (stalkLinearMap L N f x) := by
+theorem _root_.Stacks.AlgebraicGeometry.bijective_stalkLinearMap (L N : X.Modules) (f : L ⟶ N) [IsIso f] (x : X) :
+    Function.Bijective (Stacks.Root.AlgebraicGeometry.stalkLinearMap L N f x) := by
   change Function.Bijective (ConcreteCategory.hom
     ((TopCat.Presheaf.stalkFunctor Ab x).map (Scheme.Modules.Hom.mapPresheaf f)))
   have : IsIso (Scheme.Modules.Hom.mapPresheaf f) := by
@@ -178,15 +178,15 @@ theorem bijective_stalkLinearMap (L N : X.Modules) (f : L ⟶ N) [IsIso f] (x : 
 
 /-- The stalk map of an isomorphism of sheaves of modules, as a linear equivalence over the
 local ring. -/
-def stalkLinearEquiv (L N : X.Modules) (f : L ⟶ N) [IsIso f] (x : X) :
+def _root_.Stacks.AlgebraicGeometry.stalkLinearEquiv (L N : X.Modules) (f : L ⟶ N) [IsIso f] (x : X) :
     L.presheaf.stalk x ≃ₗ[X.presheaf.stalk x] N.presheaf.stalk x :=
-  LinearEquiv.ofBijective (stalkLinearMap L N f x) (bijective_stalkLinearMap L N f x)
+  LinearEquiv.ofBijective (Stacks.Root.AlgebraicGeometry.stalkLinearMap L N f x) (Stacks.AlgebraicGeometry.bijective_stalkLinearMap L N f x)
 
 /-- The stalk maps of a morphism of modules commute with specialization. -/
-theorem stalkLinearMap_stalkSpecializes (L N : X.Modules) (f : L ⟶ N) {x y : X} (h : x ⤳ y)
+theorem _root_.Stacks.AlgebraicGeometry.stalkLinearMap_stalkSpecializes (L N : X.Modules) (f : L ⟶ N) {x y : X} (h : x ⤳ y)
     (m : L.presheaf.stalk y) :
-    stalkLinearMap L N f x (L.presheaf.stalkSpecializes h m) =
-      N.presheaf.stalkSpecializes h (stalkLinearMap L N f y m) := by
+    Stacks.Root.AlgebraicGeometry.stalkLinearMap L N f x (L.presheaf.stalkSpecializes h m) =
+      N.presheaf.stalkSpecializes h (Stacks.Root.AlgebraicGeometry.stalkLinearMap L N f y m) := by
   change ConcreteCategory.hom ((L.presheaf.stalkSpecializes h) ≫
       (TopCat.Presheaf.stalkFunctor Ab x).map (Scheme.Modules.Hom.mapPresheaf f)) m =
     ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Ab y).map
@@ -195,9 +195,9 @@ theorem stalkLinearMap_stalkSpecializes (L N : X.Modules) (f : L ⟶ N) {x y : X
   rfl
 
 /-- The stalk map of a morphism of modules on a germ is the germ of the image. -/
-theorem stalkLinearMap_germ (L N : X.Modules) (f : L ⟶ N) (U : X.Opens) (x : X) (hx : x ∈ U)
+theorem _root_.Stacks.AlgebraicGeometry.stalkLinearMap_germ (L N : X.Modules) (f : L ⟶ N) (U : X.Opens) (x : X) (hx : x ∈ U)
     (m : L.presheaf.obj (op U)) :
-    stalkLinearMap L N f x (L.presheaf.germ U x hx m) =
+    Stacks.Root.AlgebraicGeometry.stalkLinearMap L N f x (L.presheaf.germ U x hx m) =
       N.presheaf.germ U x hx (f.val.app (op U) m) := by
   change ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Ab x).map
       (Scheme.Modules.Hom.mapPresheaf f))
@@ -209,10 +209,10 @@ theorem stalkLinearMap_germ (L N : X.Modules) (f : L ⟶ N) (U : X.Opens) (x : X
 isomorphism of Tag 01X5 part (2)) induced by a morphism of sheaves of modules: the
 sheafification of the constant presheaf morphism given by the stalk map at the generic
 point. -/
-def constantGenericStalkModuleMap [IsIntegral X] (L N : X.Modules) (f : L ⟶ N) :
-    constantGenericStalkModuleSheaf X L ⟶ constantGenericStalkModuleSheaf X N := by
+def _root_.Stacks.AlgebraicGeometry.constantGenericStalkModuleMap [IsIntegral X] (L N : X.Modules) (f : L ⟶ N) :
+    Stacks.AlgebraicGeometry.constantGenericStalkModuleSheaf X L ⟶ Stacks.AlgebraicGeometry.constantGenericStalkModuleSheaf X N := by
   let O : TopCat.Presheaf CommRingCat.{u} X := (Functor.const (Opens X)ᵒᵖ).obj X.functionField
-  let S := constantSheafOnSpace X CommRingCat.{u} X.functionField
+  let S := Stacks.constantSheafOnSpace X CommRingCat.{u} X.functionField
   let α : O ⟶ S.obj := toSheafify (Opens.grothendieckTopology X) O
   letI : Module X.functionField (L.presheaf.stalk (genericPoint X)) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -224,7 +224,7 @@ def constantGenericStalkModuleMap [IsIntegral X] (L N : X.Modules) (f : L ⟶ N)
         (ModuleCat.of X.functionField (L.presheaf.stalk (genericPoint X))) ⟶
       Stacks.AssociatedSheaf.constantModulePresheaf X.toRingedSpace
         (ModuleCat.of X.functionField (N.presheaf.stalk (genericPoint X))) :=
-    { app := fun _ => ModuleCat.ofHom (stalkLinearMap L N f (genericPoint X))
+    { app := fun _ => ModuleCat.ofHom (Stacks.Root.AlgebraicGeometry.stalkLinearMap L N f (genericPoint X))
       naturality := by intro U V i; ext m; rfl }
   exact (PresheafOfModules.sheafification (𝟙 (Stacks.Sheaves.Differentials.ringSheaf
     (C := Opens X) (J := Opens.grothendieckTopology X) S).obj)).map
@@ -233,13 +233,13 @@ def constantGenericStalkModuleMap [IsIntegral X] (L N : X.Modules) (f : L ⟶ N)
 /-- The constant sections of `AlgebraicGeometry.constantGenericStalkModuleMap`: the induced
 morphism carries the constant section determined by `m` to the constant section determined by
 the image of `m` under the stalk map at the generic point. -/
-theorem constantGenericStalkModuleMap_section [IsIntegral X] (L N : X.Modules) (f : L ⟶ N)
+theorem _root_.Stacks.AlgebraicGeometry.constantGenericStalkModuleMap_section [IsIntegral X] (L N : X.Modules) (f : L ⟶ N)
     (U : X.Opens) (m : L.presheaf.stalk (genericPoint X)) :
-    (constantGenericStalkModuleMap L N f).val.app (op U)
-        (constantGenericStalkModuleSection X L U m) =
-      constantGenericStalkModuleSection X N U (stalkLinearMap L N f (genericPoint X) m) := by
+    (Stacks.AlgebraicGeometry.constantGenericStalkModuleMap L N f).val.app (op U)
+        (Stacks.AlgebraicGeometry.constantGenericStalkModuleSection X L U m) =
+      Stacks.AlgebraicGeometry.constantGenericStalkModuleSection X N U (Stacks.Root.AlgebraicGeometry.stalkLinearMap L N f (genericPoint X) m) := by
   let O : TopCat.Presheaf CommRingCat.{u} X := (Functor.const (Opens X)ᵒᵖ).obj X.functionField
-  let S := constantSheafOnSpace X CommRingCat.{u} X.functionField
+  let S := Stacks.constantSheafOnSpace X CommRingCat.{u} X.functionField
   let α : O ⟶ S.obj := toSheafify (Opens.grothendieckTopology X) O
   let _ : Module X.functionField (L.presheaf.stalk (genericPoint X)) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -251,7 +251,7 @@ theorem constantGenericStalkModuleMap_section [IsIntegral X] (L N : X.Modules) (
         (ModuleCat.of X.functionField (L.presheaf.stalk (genericPoint X))) ⟶
       Stacks.AssociatedSheaf.constantModulePresheaf X.toRingedSpace
         (ModuleCat.of X.functionField (N.presheaf.stalk (genericPoint X))) :=
-    { app := fun _ => ModuleCat.ofHom (stalkLinearMap L N f (genericPoint X))
+    { app := fun _ => ModuleCat.ofHom (Stacks.Root.AlgebraicGeometry.stalkLinearMap L N f (genericPoint X))
       naturality := by intro U V i; ext m; rfl }
   have hn := (PresheafOfModules.sheafificationAdjunction
     (𝟙 (Stacks.Sheaves.Differentials.ringSheaf (C := Opens X)
@@ -264,142 +264,142 @@ theorem constantGenericStalkModuleMap_section [IsIntegral X] (L N : X.Modules) (
 meromorphic section along a morphism of modules and then comparing with the constant
 generic-stalk sheaf is the same as comparing first and then applying the induced map of
 constant generic-stalk sheaves. -/
-theorem meromorphicSectionSheafIsoConstant_naturality [IsIntegral X] (L N : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant_naturality [IsIntegral X] (L N : X.Modules)
     (f : L ⟶ N) [L.IsQuasicoherent] [N.IsQuasicoherent] :
-    (meromorphicSectionSheafIsoConstant X L).val.hom ≫
+    (Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant X L).val.hom ≫
         (SheafOfModules.restrictScalars
           ((sheafCompose (Opens.grothendieckTopology X)
             (forget₂ CommRingCat RingCat.{u})).map
-              (totalQuotientSheafIsoConstant X).val.hom)).map
-            (constantGenericStalkModuleMap L N f) =
+              (Stacks.AlgebraicGeometry.totalQuotientSheafIsoConstant X).val.hom)).map
+            (Stacks.AlgebraicGeometry.constantGenericStalkModuleMap L N f) =
       (Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
-        (toTotalQuotientSheaf X.sheaf)).map f ≫
-          (meromorphicSectionSheafIsoConstant X N).val.hom := by
-  refine (meromorphicExtendRestrictAdjunction X).hom_ext_of_unit _ _ ?_
+        (Stacks.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)).map f ≫
+          (Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant X N).val.hom := by
+  refine (Stacks.CategoryTheory.Adjunction.hom_ext_of_unit (Stacks.AlgebraicGeometry.meromorphicExtendRestrictAdjunction X) _ _) ?_
   ext U m
   have hnat : ((Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
-      (toTotalQuotientSheaf X.sheaf)).map f).val.app U
-        (((meromorphicExtendRestrictAdjunction X).unit.app L).val.app U m) =
-      ((meromorphicExtendRestrictAdjunction X).unit.app N).val.app U (f.val.app U m) :=
-    congrArg (fun z => (z.val.app U) m) ((meromorphicExtendRestrictAdjunction X).unit_naturality f)
+      (Stacks.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)).map f).val.app U
+        (((Stacks.AlgebraicGeometry.meromorphicExtendRestrictAdjunction X).unit.app L).val.app U m) =
+      ((Stacks.AlgebraicGeometry.meromorphicExtendRestrictAdjunction X).unit.app N).val.app U (f.val.app U m) :=
+    congrArg (fun z => (z.val.app U) m) ((Stacks.AlgebraicGeometry.meromorphicExtendRestrictAdjunction X).unit_naturality f)
   by_cases hU : genericPoint X ∈ U.unop
-  · change (constantGenericStalkModuleMap L N f).val.app U
-        (((meromorphicSectionSheafIsoConstant X L).val.hom.val.app U)
-          ((((meromorphicExtendRestrictAdjunction X).unit.app L).val.app U) m)) =
-      ((meromorphicSectionSheafIsoConstant X N).val.hom.val.app U)
+  · change (Stacks.AlgebraicGeometry.constantGenericStalkModuleMap L N f).val.app U
+        (((Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant X L).val.hom.val.app U)
+          ((((Stacks.AlgebraicGeometry.meromorphicExtendRestrictAdjunction X).unit.app L).val.app U) m)) =
+      ((Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant X N).val.hom.val.app U)
         (((Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
-          (toTotalQuotientSheaf X.sheaf)).map f).val.app U
-            ((((meromorphicExtendRestrictAdjunction X).unit.app L).val.app U) m))
-    refine (congrArg (fun z => (constantGenericStalkModuleMap L N f).val.app U z)
-        ((meromorphicSectionSheafIsoConstant X L).property U.unop m hU)).trans
-      ((constantGenericStalkModuleMap_section L N f U.unop
+          (Stacks.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)).map f).val.app U
+            ((((Stacks.AlgebraicGeometry.meromorphicExtendRestrictAdjunction X).unit.app L).val.app U) m))
+    refine (congrArg (fun z => (Stacks.AlgebraicGeometry.constantGenericStalkModuleMap L N f).val.app U z)
+        ((Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant X L).property U.unop m hU)).trans
+      ((Stacks.AlgebraicGeometry.constantGenericStalkModuleMap_section L N f U.unop
           (L.presheaf.germ U.unop (genericPoint X) hU m)).trans
-        ((congrArg (fun z => constantGenericStalkModuleSection X N U.unop z)
-            (stalkLinearMap_germ L N f U.unop (genericPoint X) hU m)).trans
-          ((((meromorphicSectionSheafIsoConstant X N).property U.unop
+        ((congrArg (fun z => Stacks.AlgebraicGeometry.constantGenericStalkModuleSection X N U.unop z)
+            (Stacks.AlgebraicGeometry.stalkLinearMap_germ L N f U.unop (genericPoint X) hU m)).trans
+          ((((Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant X N).property U.unop
               (f.val.app U m) hU).symm).trans
             (congrArg (fun z =>
-              (meromorphicSectionSheafIsoConstant X N).val.hom.val.app U z) hnat).symm)))
+              (Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant X N).val.hom.val.app U z) hnat).symm)))
   · have hbot : U = op (⊥ : X.Opens) :=
       (Opposite.op_unop U).symm.trans
-        (congrArg Opposite.op (Opens.eq_bot_of_genericPoint_notMem hU))
+        (congrArg Opposite.op (Stacks.TopologicalSpace.Opens.eq_bot_of_genericPoint_notMem hU))
     subst hbot
-    have hsub : Subsingleton ((constantGenericStalkModuleSheaf X N).val.obj (op (⊥ : X.Opens))) :=
-      CategoryTheory.SheafOfModules.subsingleton_obj_bot _ _
+    have hsub : Subsingleton ((Stacks.AlgebraicGeometry.constantGenericStalkModuleSheaf X N).val.obj (op (⊥ : X.Opens))) :=
+      Stacks.CategoryTheory.SheafOfModules.subsingleton_obj_bot _ _
     exact @Subsingleton.elim _ hsub _ _
 
 /-- Naturality of the comparison isomorphism of Tag 01X5 part (2), read on a meromorphic
 section over an open set. -/
-theorem meromorphicSectionSheafIsoConstant_naturality_apply [IsIntegral X] (L N : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant_naturality_apply [IsIntegral X] (L N : X.Modules)
     (f : L ⟶ N) [L.IsQuasicoherent] [N.IsQuasicoherent]
-    (s : MeromorphicSection X.sheaf L) (U : X.Opens) :
-    (constantGenericStalkModuleMap L N f).val.app (op U)
-        ((meromorphicSectionSheafIsoConstant X L).val.hom.val.app (op U) (s.val (op U))) =
-      (meromorphicSectionSheafIsoConstant X N).val.hom.val.app (op U)
-        ((mapMeromorphicSection L N f s).val (op U)) :=
+    (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf L) (U : X.Opens) :
+    (Stacks.AlgebraicGeometry.constantGenericStalkModuleMap L N f).val.app (op U)
+        ((Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant X L).val.hom.val.app (op U) (s.val (op U))) =
+      (Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant X N).val.hom.val.app (op U)
+        ((Stacks.AlgebraicGeometry.mapMeromorphicSection L N f s).val (op U)) :=
   congrArg (fun z => (z.val.app (op U)) (s.val (op U)))
-    (meromorphicSectionSheafIsoConstant_naturality L N f)
+    (Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant_naturality L N f)
 
 /-- **Transport invariance of the order of vanishing.** An isomorphism of invertible modules
 carries a regular meromorphic section to one with the same order of vanishing along every
 prime divisor: the stalk map at the generic point of the divisor carries a generator to a
 generator and leaves the coordinate of the section unchanged. -/
-theorem orderOfVanishingMeromorphic_mapMeromorphicSection
+theorem _root_.Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic_mapMeromorphicSection
     [IsLocallyNoetherian X] [IsIntegral X] (L N : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
-    (e : L ≅ N) (s : MeromorphicSection X.sheaf L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) (Z : PrimeDivisor X) :
-    orderOfVanishingMeromorphic X L s hs Z =
-      orderOfVanishingMeromorphic X N (mapMeromorphicSection L N e.hom s)
-        (isRegularMeromorphicSection_mapMeromorphicSection L N e s hs) Z := by
-  let _ : L.IsQuasicoherent := (orderOfVanishingMeromorphicData X L s hs Z).val.1
-  let _ : N.IsQuasicoherent := (orderOfVanishingMeromorphicData X N
-    (mapMeromorphicSection L N e.hom s)
-    (isRegularMeromorphicSection_mapMeromorphicSection L N e s hs) Z).val.1
-  have hL := (orderOfVanishingMeromorphicData X L s hs Z).property
-  have hN := (orderOfVanishingMeromorphicData X N (mapMeromorphicSection L N e.hom s)
-    (isRegularMeromorphicSection_mapMeromorphicSection L N e s hs) Z).property
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
+    (e : L ≅ N) (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) (Z : Stacks.AlgebraicGeometry.PrimeDivisor X) :
+    Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic X L s hs Z =
+      Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic X N (Stacks.AlgebraicGeometry.mapMeromorphicSection L N e.hom s)
+        (Stacks.AlgebraicGeometry.isRegularMeromorphicSection_mapMeromorphicSection L N e s hs) Z := by
+  let _ : L.IsQuasicoherent := (Stacks.AlgebraicGeometry.orderOfVanishingMeromorphicData X L s hs Z).val.1
+  let _ : N.IsQuasicoherent := (Stacks.AlgebraicGeometry.orderOfVanishingMeromorphicData X N
+    (Stacks.AlgebraicGeometry.mapMeromorphicSection L N e.hom s)
+    (Stacks.AlgebraicGeometry.isRegularMeromorphicSection_mapMeromorphicSection L N e s hs) Z).val.1
+  have hL := (Stacks.AlgebraicGeometry.orderOfVanishingMeromorphicData X L s hs Z).property
+  have hN := (Stacks.AlgebraicGeometry.orderOfVanishingMeromorphicData X N (Stacks.AlgebraicGeometry.mapMeromorphicSection L N e.hom s)
+    (Stacks.AlgebraicGeometry.isRegularMeromorphicSection_mapMeromorphicSection L N e s hs) Z).property
   obtain ⟨m, hm, a, ha⟩ := hL.1
   have hgenN : Submodule.span (X.presheaf.stalk Z.genericPoint)
-      {stalkLinearMap L N e.hom Z.genericPoint m} = ⊤ := by
+      {Stacks.Root.AlgebraicGeometry.stalkLinearMap L N e.hom Z.genericPoint m} = ⊤ := by
     have hmap : Submodule.span (X.presheaf.stalk Z.genericPoint)
-          {stalkLinearMap L N e.hom Z.genericPoint m} =
-        Submodule.map (stalkLinearEquiv L N e.hom Z.genericPoint).toLinearMap
+          {Stacks.Root.AlgebraicGeometry.stalkLinearMap L N e.hom Z.genericPoint m} =
+        Submodule.map (Stacks.AlgebraicGeometry.stalkLinearEquiv L N e.hom Z.genericPoint).toLinearMap
           (Submodule.span (X.presheaf.stalk Z.genericPoint) {m}) := by
       rw [Submodule.map_span, Set.image_singleton]
       rfl
     rw [hmap, hm]
     simp
-  have hspec : stalkLinearMap L N e.hom (genericPoint X)
+  have hspec : Stacks.Root.AlgebraicGeometry.stalkLinearMap L N e.hom (genericPoint X)
         (a • L.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial) m) =
       a • N.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial)
-        (stalkLinearMap L N e.hom Z.genericPoint m) :=
-    (map_smul (stalkLinearMap L N e.hom (genericPoint X)) a _).trans
-      (congrArg (fun z => a • z) (stalkLinearMap_stalkSpecializes L N e.hom
+        (Stacks.Root.AlgebraicGeometry.stalkLinearMap L N e.hom Z.genericPoint m) :=
+    (map_smul (Stacks.Root.AlgebraicGeometry.stalkLinearMap L N e.hom (genericPoint X)) a _).trans
+      (congrArg (fun z => a • z) (Stacks.AlgebraicGeometry.stalkLinearMap_stalkSpecializes L N e.hom
         ((genericPoint_spec X).specializes trivial) m))
   have hcoords := (congrArg (fun z =>
-      (constantGenericStalkModuleMap L N e.hom).val.app (op (⊤ : X.Opens)) z) ha).trans
-    ((constantGenericStalkModuleMap_section L N e.hom ⊤
+      (Stacks.AlgebraicGeometry.constantGenericStalkModuleMap L N e.hom).val.app (op (⊤ : X.Opens)) z) ha).trans
+    ((Stacks.AlgebraicGeometry.constantGenericStalkModuleMap_section L N e.hom ⊤
         (a • L.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial) m)).trans
-      (congrArg (fun z => constantGenericStalkModuleSection X N ⊤ z) hspec))
-  have hcoordN := (meromorphicSectionSheafIsoConstant_naturality_apply L N e.hom
+      (congrArg (fun z => Stacks.AlgebraicGeometry.constantGenericStalkModuleSection X N ⊤ z) hspec))
+  have hcoordN := (Stacks.AlgebraicGeometry.meromorphicSectionSheafIsoConstant_naturality_apply L N e.hom
     s ⊤).symm.trans hcoords
   exact (hL.2 m hm a ha).trans
-    (hN.2 (stalkLinearMap L N e.hom Z.genericPoint m) hgenN a hcoordN).symm
+    (hN.2 (Stacks.Root.AlgebraicGeometry.stalkLinearMap L N e.hom Z.genericPoint m) hgenN a hcoordN).symm
 
 /-- **Transport invariance of the Weil divisor of a regular meromorphic section**, the divisor
 `div_L(s)` of Tag 0BE6 part (1): an isomorphism `L ≅ N` of invertible modules carries `s` to a
 regular meromorphic section of `N` with the same divisor. -/
-theorem weilDivisorOfMeromorphicSection_mapMeromorphicSection
+theorem _root_.Stacks.AlgebraicGeometry.weilDivisorOfMeromorphicSection_mapMeromorphicSection
     [IsLocallyNoetherian X] [IsIntegral X] (L N : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
-    (e : L ≅ N) (s : MeromorphicSection X.sheaf L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
-    weilDivisorOfMeromorphicSection X L s hs =
-      weilDivisorOfMeromorphicSection X N (mapMeromorphicSection L N e.hom s)
-        (isRegularMeromorphicSection_mapMeromorphicSection L N e s hs) := by
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
+    (e : L ≅ N) (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
+    Stacks.AlgebraicGeometry.weilDivisorOfMeromorphicSection X L s hs =
+      Stacks.AlgebraicGeometry.weilDivisorOfMeromorphicSection X N (Stacks.AlgebraicGeometry.mapMeromorphicSection L N e.hom s)
+        (Stacks.AlgebraicGeometry.isRegularMeromorphicSection_mapMeromorphicSection L N e s hs) := by
   ext Z
-  simpa only [weilDivisorOfMeromorphicSection_apply] using
-    orderOfVanishingMeromorphic_mapMeromorphicSection L N e s hs Z
+  simpa only [Stacks.AlgebraicGeometry.weilDivisorOfMeromorphicSection_apply] using
+    Stacks.AlgebraicGeometry.orderOfVanishingMeromorphic_mapMeromorphicSection L N e s hs Z
 
 /-- **The Weil divisor class of an invertible module depends only on its isomorphism class.**
 Transporting a regular meromorphic section along an isomorphism `L ≅ N` leaves the order of
 vanishing along every prime divisor unchanged, hence the Weil divisor, hence its class in
 `Cl(X)`. This is the well-definedness the Weil divisor class of Tag 0BE6 part (2) needs in
 order to descend to the Picard group of Tag 01CX, which is Tag 0BE7. -/
-theorem weilDivisorClassOfInvertibleSheaf_congr [IsLocallyNoetherian X] [IsIntegral X]
+theorem _root_.Stacks.AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf_congr [IsLocallyNoetherian X] [IsIntegral X]
     (L N : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
     (e : L ≅ N) :
-    weilDivisorClassOfInvertibleSheaf X L = weilDivisorClassOfInvertibleSheaf X N := by
-  obtain ⟨s, hs⟩ := exists_isRegularMeromorphicSection_of_isIntegral X L
-  rw [weilDivisorClassOfInvertibleSheaf_eq X L s hs,
-    weilDivisorClassOfInvertibleSheaf_eq X N (mapMeromorphicSection L N e.hom s)
-      (isRegularMeromorphicSection_mapMeromorphicSection L N e s hs),
-    weilDivisorOfMeromorphicSection_mapMeromorphicSection L N e s hs]
+    Stacks.AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf X L = Stacks.AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf X N := by
+  obtain ⟨s, hs⟩ := Stacks.AlgebraicGeometry.exists_isRegularMeromorphicSection_of_isIntegral X L
+  rw [Stacks.AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf_eq X L s hs,
+    Stacks.AlgebraicGeometry.weilDivisorClassOfInvertibleSheaf_eq X N (Stacks.AlgebraicGeometry.mapMeromorphicSection L N e.hom s)
+      (Stacks.AlgebraicGeometry.isRegularMeromorphicSection_mapMeromorphicSection L N e s hs),
+    Stacks.AlgebraicGeometry.weilDivisorOfMeromorphicSection_mapMeromorphicSection L N e s hs]
 
 end AlgebraicGeometry
 

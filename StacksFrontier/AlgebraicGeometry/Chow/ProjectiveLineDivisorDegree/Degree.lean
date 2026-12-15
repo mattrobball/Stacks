@@ -91,7 +91,7 @@ generic point of a global section to the germ of its pullback. -/
 theorem dominantFunctionFieldMap_germToFunctionField {X Y : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [IsDominant f]
     (s : Γ(Y, ⊤)) :
-    dominantFunctionFieldMap f (Y.germToFunctionField ⊤ s)
+    AlgebraicGeometry.dominantFunctionFieldMap f (Y.germToFunctionField ⊤ s)
       = X.germToFunctionField ⊤ (f.appTop s) := by
   have h := DFunLike.congr_fun (appLE_germToFunctionField_commutes f ⊤ ⊤ le_top) s
   have h2 : Scheme.Hom.appLE f ⊤ ⊤ le_top = f.appTop := Scheme.Hom.appLE_eq_app f (U := ⊤)
@@ -197,7 +197,7 @@ theorem ratFuncEquivFunctionField_symm_X :
 /-- The chart identification of the affine line with `Spec k[T]` carries the affine coordinate to
 the coordinate `T`. -/
 theorem dominantFunctionFieldMap_isoInv_affineCoordinateFunction :
-    dominantFunctionFieldMap (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv
+    AlgebraicGeometry.dominantFunctionFieldMap (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv
         (affineCoordinateFunction k)
       = specAlgebraMap (CommRingCat.of (Polynomial k)) Polynomial.X := by
   have key : (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv.appTop
@@ -214,24 +214,24 @@ private theorem dominantFunctionFieldMap_chart_comp
     (j : specPolynomial k ⟶ lineOver k) (g : affineLineOver (lineBase k) ⟶ lineOver k)
     [IsOpenImmersion j] [IsDominant j] [IsDominant g]
     (hj : j = (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv ≫ g) :
-    dominantFunctionFieldMap j
-      = (dominantFunctionFieldMap (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv).comp
-        (dominantFunctionFieldMap g) := by
+    AlgebraicGeometry.dominantFunctionFieldMap j
+      = (AlgebraicGeometry.dominantFunctionFieldMap (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv).comp
+        (AlgebraicGeometry.dominantFunctionFieldMap g) := by
   rw [dominantFunctionFieldMap_congr j _ hj]
   exact dominantFunctionFieldMap_comp _ _
 
 /-- The function-field map of the first chart out of `Spec k[T]`, factored. -/
 theorem dominantFunctionFieldMap_lineChartX :
-    dominantFunctionFieldMap (lineChartX k)
-      = (dominantFunctionFieldMap (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv).comp
-        (dominantFunctionFieldMap (affineChart (lineBase k))) :=
+    AlgebraicGeometry.dominantFunctionFieldMap (lineChartX k)
+      = (AlgebraicGeometry.dominantFunctionFieldMap (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv).comp
+        (AlgebraicGeometry.dominantFunctionFieldMap (affineChart (lineBase k))) :=
   dominantFunctionFieldMap_chart_comp k _ _ rfl
 
 /-- The function-field map of the second chart out of `Spec k[T]`, factored. -/
 theorem dominantFunctionFieldMap_lineChartY :
-    dominantFunctionFieldMap (lineChartY k)
-      = (dominantFunctionFieldMap (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv).comp
-        (dominantFunctionFieldMap (affineYChart (lineBase k))) :=
+    AlgebraicGeometry.dominantFunctionFieldMap (lineChartY k)
+      = (AlgebraicGeometry.dominantFunctionFieldMap (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv).comp
+        (AlgebraicGeometry.dominantFunctionFieldMap (affineYChart (lineBase k))) :=
   dominantFunctionFieldMap_chart_comp k _ _ rfl
 
 /-- A chart `Spec k[T] ⟶ ℙ¹_k` factoring through the affine line carries its coordinate to the
@@ -240,9 +240,9 @@ private theorem dominantFunctionFieldMap_chart_coordinate
     (j : specPolynomial k ⟶ lineOver k) (g : affineLineOver (lineBase k) ⟶ lineOver k)
     [IsOpenImmersion j] [IsDominant j] [IsDominant g]
     (hj : j = (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv ≫ g) :
-    dominantFunctionFieldMap g ((chartFunctionFieldEquiv k j).symm RatFunc.X)
+    AlgebraicGeometry.dominantFunctionFieldMap g ((chartFunctionFieldEquiv k j).symm RatFunc.X)
       = affineCoordinateFunction k := by
-  refine (dominantFunctionFieldMap
+  refine (AlgebraicGeometry.dominantFunctionFieldMap
     (affineLineOverIsoSpecPolynomial (CommRingCat.of k)).inv).injective ?_
   rw [dominantFunctionFieldMap_isoInv_affineCoordinateFunction, ← RingHom.comp_apply,
     ← dominantFunctionFieldMap_chart_comp k j g hj,
@@ -250,13 +250,13 @@ private theorem dominantFunctionFieldMap_chart_coordinate
 
 /-- The first chart coordinate restricts to the affine coordinate on the affine line. -/
 theorem dominantFunctionFieldMap_affineChart_lineCoordinateX :
-    dominantFunctionFieldMap (affineChart (lineBase k)) (lineCoordinateX k)
+    AlgebraicGeometry.dominantFunctionFieldMap (affineChart (lineBase k)) (lineCoordinateX k)
       = affineCoordinateFunction k :=
   dominantFunctionFieldMap_chart_coordinate k (lineChartX k) _ rfl
 
 /-- The second chart coordinate restricts to the affine coordinate on the affine line. -/
 theorem dominantFunctionFieldMap_affineYChart_lineCoordinateY :
-    dominantFunctionFieldMap (affineYChart (lineBase k)) (lineCoordinateY k)
+    AlgebraicGeometry.dominantFunctionFieldMap (affineYChart (lineBase k)) (lineCoordinateY k)
       = affineCoordinateFunction k :=
   dominantFunctionFieldMap_chart_coordinate k (lineChartY k) _ rfl
 
@@ -269,14 +269,14 @@ line are inverse (`Stacks.Chow.puncturedChartOver_appTop_affineCoordinate_mul`).
 theorem lineCoordinateX_mul_lineCoordinateY : lineCoordinateX k * lineCoordinateY k = 1 := by
   have _ : IsDominant (puncturedChartOver (lineBase k)) := isDominant_of_isOpenImmersion _
   have _ : IsDominant (puncturedYChartOver (lineBase k)) := isDominant_of_isOpenImmersion _
-  have h1 : dominantFunctionFieldMap (puncturedChartOver (lineBase k) ≫ affineChart (lineBase k))
+  have h1 : AlgebraicGeometry.dominantFunctionFieldMap (puncturedChartOver (lineBase k) ≫ affineChart (lineBase k))
         (lineCoordinateX k)
       = (puncturedLineOver (lineBase k)).germToFunctionField ⊤
         ((puncturedChartOver (lineBase k)).appTop (affineCoordinate (lineBase k))) := by
     rw [dominantFunctionFieldMap_comp, RingHom.comp_apply,
       dominantFunctionFieldMap_affineChart_lineCoordinateX, affineCoordinateFunction,
       dominantFunctionFieldMap_germToFunctionField]
-  have h2 : dominantFunctionFieldMap
+  have h2 : AlgebraicGeometry.dominantFunctionFieldMap
         (puncturedYChartOver (lineBase k) ≫ affineYChart (lineBase k)) (lineCoordinateY k)
       = (puncturedLineOver (lineBase k)).germToFunctionField ⊤
         ((puncturedYChartOver (lineBase k)).appTop (affineCoordinate (lineBase k))) := by
@@ -287,7 +287,7 @@ theorem lineCoordinateX_mul_lineCoordinateY : lineCoordinateX k * lineCoordinate
     (puncturedChartOver (lineBase k) ≫ affineChart (lineBase k))
     (puncturedYChartOver (lineBase k) ≫ affineYChart (lineBase k))
     (puncturedChartOver_comp_affineChart (lineBase k))
-  refine (dominantFunctionFieldMap
+  refine (AlgebraicGeometry.dominantFunctionFieldMap
     (puncturedChartOver (lineBase k) ≫ affineChart (lineBase k))).injective ?_
   rw [map_mul, map_one, h1, hcong, h2, ← map_mul,
     puncturedChartOver_appTop_affineCoordinate_mul, map_one]
@@ -314,7 +314,7 @@ constant polynomial: the chart lies over the base. -/
 theorem dominantFunctionFieldMap_chart_constant
     (j : specPolynomial k ⟶ lineOver k) [IsOpenImmersion j] [IsDominant j]
     (hj : j ≫ (lineOver k ↘ lineBase k) = specPolynomialOver k) (x : k) :
-    dominantFunctionFieldMap j ((lineOver k).germToFunctionField ⊤
+    AlgebraicGeometry.dominantFunctionFieldMap j ((lineOver k).germToFunctionField ⊤
         ((lineOver k ↘ lineBase k).appTop ((Scheme.ΓSpecIso (CommRingCat.of k)).inv x)))
       = specAlgebraMap (CommRingCat.of (Polynomial k)) (Polynomial.C x) := by
   have hnat := congrArg (fun m : CommRingCat.of k ⟶ Γ(specPolynomial k, ⊤) => m.hom x)

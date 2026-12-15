@@ -37,17 +37,19 @@ trivialization of the internal hom; nothing in the library builds one.
 * [Stacks Project, Tag 02OQ](https://stacks.math.columbia.edu/tag/02OQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Divisors (IsStalkBasis)
 
-variable {X : Scheme.{u}} (L L' : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (L L' : X.Modules)
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L']
 
@@ -132,3 +134,4 @@ theorem length_quotient_stalk_morphismZeroScheme_le (σ : L ⟶ L') (x : X) :
 end AlgebraicGeometry
 
 end
+end Stacks

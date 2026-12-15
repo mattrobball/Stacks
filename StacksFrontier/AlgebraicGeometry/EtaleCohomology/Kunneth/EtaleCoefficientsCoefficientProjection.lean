@@ -86,8 +86,8 @@ attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_
 attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -253,7 +253,7 @@ theorem isIso_coefficientProjectionMap_of_isIso_unit
     (Functor.uncurry.obj (tensor Λ' Z)) (coefficientAdjunction φ Z)
     (coefficientTensorIso φ Z).hom eK eN).1 ?_
   let c := coefficientHom φ Z
-  let adjC := Adjunction.mapHomologicalComplexAdjunction c.pullbackPushforwardAdjunctionTopos
+  let adjC := CategoryTheory.Adjunction.mapHomologicalComplexAdjunction c.pullbackPushforwardAdjunctionTopos
     (ComplexShape.up ℤ)
   let ρF := (c.pushforwardTopos.mapHomologicalComplex (ComplexShape.up ℤ)).obj F
   let Tot := ((Stacks.SheafOfModules.Tensor.tensorComplex (ringedTopos Λ Z).O).obj P).obj ρF
@@ -547,7 +547,7 @@ theorem isIso_tensorBaseChangeMap_zmod_of_derivedBaseChangeHolds (n : ℕ)
     ((pullback (ULift.{u + 1} (ZMod n)) p).obj E)
   let P : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (ringedTopos (ULift.{u + 1} (ZMod n)) T).O) → Prop := fun G =>
-    NatTrans.isoLocusAtShifts η ((DerivedCategory.singleFunctor _ 0).obj G)
+    CategoryTheory.NatTrans.isoLocusAtShifts η ((DerivedCategory.singleFunctor _ 0).obj G)
   have key : ∀ G, P G := fun G => by
     refine forall_of_nsmul_id_eq_zero P (fun G hG m => ?_) (fun S hS h₁ h₃ => ?_) n
       (NeZero.ne n) (fun ℓ hℓ hℓn G hG m => ?_) n dvd_rfl G (nsmul_id_eq_zero_zmod n G)
@@ -555,7 +555,7 @@ theorem isIso_tensorBaseChangeMap_zmod_of_derivedBaseChangeHolds (n : ℕ)
         Functor.map_isZero _ (Functor.map_isZero _ hG)
       exact isIso_of_source_target_iso_zero _ (Functor.map_isZero _ hz).isoZero
         (Functor.map_isZero _ hz).isoZero
-    · exact (NatTrans.isoLocusAtShifts η).ext_of_isTriangulatedClosed₂ hS.singleTriangle
+    · exact (CategoryTheory.NatTrans.isoLocusAtShifts η).ext_of_isTriangulatedClosed₂ hS.singleTriangle
         hS.singleTriangle_distinguished h₁ h₃
     · have : Fact ℓ.Prime := ⟨hℓ⟩
       refine (η.isIso_app_iff_of_iso

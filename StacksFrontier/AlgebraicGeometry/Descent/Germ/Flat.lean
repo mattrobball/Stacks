@@ -56,9 +56,11 @@ here and this file must not be read as claiming it.
 * [Stacks Project, Tag 04QR](https://stacks.math.columbia.edu/tag/04QR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace MorphismOfGerms
 
@@ -76,3 +78,4 @@ end MorphismOfGerms
 end AlgebraicGeometry
 
 end
+end Stacks

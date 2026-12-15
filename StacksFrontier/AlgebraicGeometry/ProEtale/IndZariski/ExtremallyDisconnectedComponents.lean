@@ -20,11 +20,13 @@ connected components of `Spec A` is extremally disconnected. This is the ind-Zar
 w-local characterisations.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -134,3 +136,4 @@ public theorem extremallyDisconnected_of_indZariski_faithfullyFlat_retracts
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

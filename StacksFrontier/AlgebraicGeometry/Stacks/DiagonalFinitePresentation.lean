@@ -99,15 +99,17 @@ three levels of `AlgebraicGeometry.Stack.relativeDiagonal` internally.
 * [Stacks Project, Tag 0CMG](https://stacks.math.columbia.edu/tag/0CMG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The identity 1-morphism of an algebraic stack over `S` is locally of finite presentation.**
 A smooth presentation of `𝒳` by an algebraic space `V`, surjective on objects, is a diagram of
@@ -178,3 +180,4 @@ theorem isFinitePresentation_relativeDiagonal
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

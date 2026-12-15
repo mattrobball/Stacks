@@ -32,15 +32,17 @@ through some member of a covering family.
   point lifts through a member of a covering family, without extending its field.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every point of an algebraic space lies in the image of an étale chart. -/
 theorem exists_smallEtale_mem_range {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -54,7 +56,7 @@ of representables whose projection to the representable is étale. -/
 private theorem exists_isPullback_etale_snd {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (V : SmallEtale B S hS G) {X : BigFppfOver B S hS} (g : yoneda.obj X ⟶ G) :
     ∃ (P : BigFppfOver B S hS) (p : P ⟶ V.obj.left) (q : P ⟶ X),
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
         IsPullback (yoneda.map p) (yoneda.map q) V.obj.hom g := by
   have hrep : yoneda.relativelyRepresentable V.obj.hom := V.property.rep
   refine ⟨_, hrep.fst' g, hrep.snd g,
@@ -162,3 +164,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

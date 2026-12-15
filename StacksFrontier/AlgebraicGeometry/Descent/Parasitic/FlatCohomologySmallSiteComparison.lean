@@ -191,7 +191,7 @@ end Stacks.Cohomology
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two spellings of `𝓕^a` on the big fppf site -/
 
@@ -214,31 +214,31 @@ This is the positive-degree counterpart of
 `AlgebraicGeometry.BigFppfOver.hZeroBaseAssociatedModuleAddEquiv`, which identifies the degree-
 zero cohomology of the two and carries `@[stacks 03DW]`.  It carries no attribute: 03DW is a
 statement about cohomology, and this is an identification of the coefficients it is taken in. -/
-public def bigOverAssociatedSheafIso (F : S.Modules) [F.IsQuasicoherent] :
-    bigOverAssociatedSheaf S F .fppf B hS ≅
-      (SheafOfModules.toSheaf (structureSheaf B S hS)).obj ((associatedModule B S hS).obj F) :=
-  ((SheafOfModules.toSheaf (structureSheaf B S hS)).mapIso
-    (associatedModuleIsoOverAssociatedModule B S hS F)).symm
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.bigOverAssociatedSheafIso (F : S.Modules) [F.IsQuasicoherent] :
+    Stacks.AlgebraicGeometry.bigOverAssociatedSheaf S F .fppf B hS ≅
+      (SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).obj ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj F) :=
+  ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).mapIso
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleIsoOverAssociatedModule B S hS F)).symm
 
 /-! ### The terminal object is flat and locally of finite presentation -/
 
 /-- The terminal object `(⊤ ↪ S) → S` of `(Sch/S)_fppf` is flat over `S`: its structure morphism
 is the inclusion of the open `⊤`. -/
-public theorem flat_opensObjTop :
-    Flat ((Over.post B.inclusion).obj (opensObj B S hS ⊤)).hom :=
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.flat_opensObjTop :
+    Flat ((Over.post B.inclusion).obj (Stacks.AlgebraicGeometry.BigFppfOver.opensObj B S hS ⊤)).hom :=
   inferInstanceAs (Flat (⊤ : S.Opens).ι)
 
 /-- The terminal object `(⊤ ↪ S) → S` of `(Sch/S)_fppf` is locally of finite presentation over
 `S`: its structure morphism is the inclusion of the open `⊤`. -/
-public theorem locallyOfFinitePresentation_opensObjTop :
-    LocallyOfFinitePresentation ((Over.post B.inclusion).obj (opensObj B S hS ⊤)).hom :=
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.locallyOfFinitePresentation_opensObjTop :
+    LocallyOfFinitePresentation ((Over.post B.inclusion).obj (Stacks.AlgebraicGeometry.BigFppfOver.opensObj B S hS ⊤)).hom :=
   inferInstanceAs (LocallyOfFinitePresentation (⊤ : S.Opens).ι)
 
 /-! ### Clause (2) of the source -/
 
 section Clause
 
-variable (T : BigFppfOver B S hS) (G : SheafOfModules.{u} (structureSheaf B S hS))
+variable (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
 
 /-- **The canonical map `g^*_{Zar, small}(𝒢|_{S_Zar}) ⟶ 𝒢|_{X_Zar}` of clause (2) of
 [Stacks, Tag 0756]**, for `g : X ⟶ S` the structure morphism of an object `T` of
@@ -252,42 +252,42 @@ associated-module adjunction of `X` at `g^*(𝒢|_{S_Zar})`, the comparison of i
 identifies it with the adjoint transpose of `𝒢|_{S_Zar} ⟶ g_*(𝒢|_{X_Zar})`, restriction along
 the base change `X ×_S V ⟶ V` followed by the identification of the two composite direct
 images, which is the source's description.  No hypothesis on `𝒢` is needed to define it. -/
-public def zariskiClause2Map :
-    (Scheme.Modules.pullback (objHom B S hS T)).obj ((restrictModule B S hS).obj G) ⟶
-      objZariskiRestrict B S hS T G :=
-  ((associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)).unit.app
-      ((Scheme.Modules.pullback (objHom B S hS T)).obj ((restrictModule B S hS).obj G)) ≫
-    (restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
-      ((associatedModuleObjRestrictNatIso B S hS T).hom.app ((restrictModule B S hS).obj G))) ≫
-    (restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
-      ((objRestrict B S hS T).map (zariskiComparisonMap B S hS G))
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map :
+    (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).obj ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G) ⟶
+      Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrict B S hS T G :=
+  ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).unit.app
+      ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).obj ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G)) ≫
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS T).hom.app ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G))) ≫
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B S hS G))
 
 /-- **Under clause (1) the canonical map of clause (2) is an isomorphism followed by the
 restriction of `φ`**: its first two factors are
 `AlgebraicGeometry.BigFppfOver.zariskiComparisonRestrictIso`, the identification
 `g^*(𝒢|_{S_Zar}) ≅ ℱ|_{X_Zar}` for `ℱ = (𝒢|_{S_Zar})^a`. -/
-public theorem zariskiClause2Map_eq
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map_eq
     (h : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
-      ((restrictModule B S hS).obj G)) :
-    zariskiClause2Map B S hS T G =
-      (zariskiComparisonRestrictIso B S hS T G h).hom ≫
-        (restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
-          ((objRestrict B S hS T).map (zariskiComparisonMap B S hS G)) :=
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G)) :
+    Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G =
+      (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonRestrictIso B S hS T G h).hom ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).map
+          ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B S hS G)) :=
   rfl
 
 /-- **Clause (2) of [Stacks, Tag 0756] gives the hypothesis of the comparison step.**  If the
 canonical map of clause (2) is an isomorphism at `T`, so is the restriction of the comparison map
 `φ` to the small Zariski site of the scheme of `T`: the first factor of
 `AlgebraicGeometry.BigFppfOver.zariskiClause2Map` is an isomorphism already. -/
-public theorem isIso_objZariskiRestrict_map_zariskiComparisonMap
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isIso_objZariskiRestrict_map_zariskiComparisonMap
     (h : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
-      ((restrictModule B S hS).obj G))
-    (h2 : IsIso (zariskiClause2Map B S hS T G)) :
-    IsIso ((restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
-      ((objRestrict B S hS T).map (zariskiComparisonMap B S hS G))) :=
-  @IsIso.of_isIso_comp_left _ _ _ _ _ (zariskiComparisonRestrictIso B S hS T G h).hom
-    ((restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
-      ((objRestrict B S hS T).map (zariskiComparisonMap B S hS G))) inferInstance h2
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G))
+    (h2 : IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G)) :
+    IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B S hS G))) :=
+  @IsIso.of_isIso_comp_left _ _ _ _ _ (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonRestrictIso B S hS T G h).hom
+    ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B S hS G))) inferInstance h2
 
 /-- **Clause (1) of [Stacks, Tag 0756] for the restricted sheaf.**  If the canonical map of
 clause (2) is an isomorphism at `T`, then `𝒢|_{X_Zar}` is quasi-coherent for `X` the scheme of
@@ -297,17 +297,17 @@ This is the hypothesis (1) that
 `AlgebraicGeometry.BigFppfOver.zariskiSmallSiteCohomologyAddEquiv` would need at the base `X` in
 order to give the conclusion of 0756 over a general `U`; see the module documentation for the
 one hypothesis that is still missing there. -/
-public theorem isQuasicoherent_objZariskiRestrict
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isQuasicoherent_objZariskiRestrict
     (h : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
-      ((restrictModule B S hS).obj G))
-    (h2 : IsIso (zariskiClause2Map B S hS T G)) :
-    SheafOfModules.IsQuasicoherent (R := (objScheme B S hS T).ringCatSheaf)
-      (objZariskiRestrict B S hS T G) :=
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G))
+    (h2 : IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G)) :
+    SheafOfModules.IsQuasicoherent (R := (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T).ringCatSheaf)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrict B S hS T G) :=
   ObjectProperty.prop_of_iso
-    (SheafOfModules.isQuasicoherent (objScheme B S hS T).ringCatSheaf)
+    (SheafOfModules.isQuasicoherent (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T).ringCatSheaf)
     (@asIso _ _ _ _ _ h2)
-    (Stacks.Modules.isQuasicoherent_pullback (objHom B S hS T)
-      ((restrictModule B S hS).obj G) h)
+    (Stacks.Modules.isQuasicoherent_pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G) h)
 
 end Clause
 
@@ -315,7 +315,7 @@ end Clause
 
 section Main
 
-variable (G : SheafOfModules.{u} (structureSheaf B S hS))
+variable (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
 
 -- The localized big fppf site is essentially small and the Zariski site of a scheme has enough
 -- injectives; without these four the `CategoryTheory.Sheaf.H` groups below are not defined.
@@ -338,27 +338,27 @@ object `AlgebraicGeometry.BigFppfOver.opensObj B S hS ⊤`, which is flat and lo
 presentation over `S` and terminal in the site, read through
 `Stacks.Cohomology.TerminalCohomology.h'AddEquivH` on both sides.  Only a bijection is
 transported, so no naturality of the comparison is claimed. -/
-public def comparisonStepSiteAddEquiv
-    (hφ : ∀ Y : BigFppfOver B S hS,
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.comparisonStepSiteAddEquiv
+    (hφ : ∀ Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS,
       Flat ((Over.post B.inclusion).obj Y).hom →
       LocallyOfFinitePresentation ((Over.post B.inclusion).obj Y).hom →
-      IsIso ((restrictModule B (objScheme B S hS Y) (contains_objScheme B S hS Y)).map
-        ((objRestrict B S hS Y).map (zariskiComparisonMap B S hS G))))
+      IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Y) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Y)).map
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS Y).map (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B S hS G))))
     (p : ℕ) :
-    Sheaf.H.{u} ((SheafOfModules.toSheaf (structureSheaf B S hS)).obj
-        (zariskiComparisonModule B S hS G)) p ≃+
-      Sheaf.H.{u} ((SheafOfModules.toSheaf (structureSheaf B S hS)).obj G) p :=
-  ((h'AddEquivH (topology B S hS)
-          ((SheafOfModules.toSheaf (structureSheaf B S hS)).obj
-            (zariskiComparisonModule B S hS G)) p _
-          (isTerminalOpensObjTop B S hS)).symm.trans
+    Sheaf.H.{u} ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).obj
+        (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonModule B S hS G)) p ≃+
+      Sheaf.H.{u} ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).obj G) p :=
+  ((h'AddEquivH (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+          ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).obj
+            (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonModule B S hS G)) p _
+          (Stacks.AlgebraicGeometry.BigFppfOver.isTerminalOpensObjTop B S hS)).symm.trans
       (AddEquiv.ofBijective _
-        (bigFppfCohomology_map_bijective_of_isIso_zariskiRestriction B S hS
-          (zariskiComparisonMap B S hS G) hφ (opensObj B S hS ⊤)
-          ⟨flat_opensObjTop B S hS, locallyOfFinitePresentation_opensObjTop B S hS⟩ p))).trans
-    (h'AddEquivH (topology B S hS)
-      ((SheafOfModules.toSheaf (structureSheaf B S hS)).obj G) p _
-      (isTerminalOpensObjTop B S hS))
+        (Stacks.AlgebraicGeometry.bigFppfCohomology_map_bijective_of_isIso_zariskiRestriction B S hS
+          (Stacks.AlgebraicGeometry.BigFppfOver.zariskiComparisonMap B S hS G) hφ (Stacks.AlgebraicGeometry.BigFppfOver.opensObj B S hS ⊤)
+          ⟨Stacks.AlgebraicGeometry.BigFppfOver.flat_opensObjTop B S hS, Stacks.AlgebraicGeometry.BigFppfOver.locallyOfFinitePresentation_opensObjTop B S hS⟩ p))).trans
+    (h'AddEquivH (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+      ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).obj G) p _
+      (Stacks.AlgebraicGeometry.BigFppfOver.isTerminalOpensObjTop B S hS))
 
 /-- **The conclusion of [Stacks, Tag 0756] at `U = S` and `τ = Zar`.**  Let `𝒢` be a sheaf of
 `𝒪`-modules on `(Sch/S)_fppf` such that
@@ -392,26 +392,26 @@ Three steps.  Clause (2) supplies the hypothesis of
 finite presentation over `S`, and this is the instance `U = S`.  The general `U` is
 `AlgebraicGeometry.BigFppfOver.flatSmallSiteCohomologyAddEquiv`, which applies this statement at
 the base `X` to `𝒢|_{(Sch/X)_fppf}` and carries the tag. -/
-public def zariskiSmallSiteCohomologyAddEquiv
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.zariskiSmallSiteCohomologyAddEquiv
     (hqc : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
-      ((restrictModule B S hS).obj G))
-    (hcl2 : ∀ Y : BigFppfOver B S hS,
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G))
+    (hcl2 : ∀ Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS,
       Flat ((Over.post B.inclusion).obj Y).hom →
       LocallyOfFinitePresentation ((Over.post B.inclusion).obj Y).hom →
-      IsIso (zariskiClause2Map B S hS Y G))
+      IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS Y G))
     (p : ℕ) :
-    Sheaf.H.{u} ((SheafOfModules.toSheaf (structureSheaf B S hS)).obj G) p ≃+
+    Sheaf.H.{u} ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).obj G) p ≃+
       Sheaf.H.{u} ((SheafOfModules.toSheaf S.ringCatSheaf).obj
-        ((restrictModule B S hS).obj G)) p :=
+        ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G)) p :=
   haveI : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
-      ((restrictModule B S hS).obj G) := hqc
-  (((bigOverQuasiCoherentSiteCohomologyAddEquiv S ((restrictModule B S hS).obj G) .fppf B hS
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G) := hqc
+  (((Stacks.AlgebraicGeometry.bigOverQuasiCoherentSiteCohomologyAddEquiv S ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G) .fppf B hS
             p).trans
-        (Stacks.Cohomology.hAddEquivOfIso (topology B S hS)
-          (bigOverAssociatedSheafIso B S hS ((restrictModule B S hS).obj G)) p)).trans
-      (comparisonStepSiteAddEquiv B S hS G
+        (Stacks.Cohomology.hAddEquivOfIso (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+          (Stacks.AlgebraicGeometry.BigFppfOver.bigOverAssociatedSheafIso B S hS ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G)) p)).trans
+      (Stacks.AlgebraicGeometry.BigFppfOver.comparisonStepSiteAddEquiv B S hS G
         (fun Y h1 h2 =>
-          isIso_objZariskiRestrict_map_zariskiComparisonMap B S hS Y G hqc (hcl2 Y h1 h2))
+          Stacks.AlgebraicGeometry.BigFppfOver.isIso_objZariskiRestrict_map_zariskiComparisonMap B S hS Y G hqc (hcl2 Y h1 h2))
         p)).symm
 
 /-- **The conclusion of [Stacks, Tag 0756] at `U = S` and `τ = Zar`, with the right-hand side on
@@ -429,21 +429,21 @@ previous statement composed with the small Zariski link of [Stacks, Tag 03DW] cl
 
 The big Zariski site `BZ` carrying `S_Zar` is unrelated to the big fppf site `B`: the
 restriction `𝒢|_{S_Zar}` is produced as an `𝒪_S`-module and only then read on `S_Zar`. -/
-public def smallZariskiSiteCohomologyAddEquiv (BZ : BigZariskiSite.{u}) (hSZ : BZ.Contains S)
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.smallZariskiSiteCohomologyAddEquiv (BZ : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (hSZ : BZ.Contains S)
     (hqc : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
-      ((restrictModule B S hS).obj G))
-    (hcl2 : ∀ Y : BigFppfOver B S hS,
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G))
+    (hcl2 : ∀ Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS,
       Flat ((Over.post B.inclusion).obj Y).hom →
       LocallyOfFinitePresentation ((Over.post B.inclusion).obj Y).hom →
-      IsIso (zariskiClause2Map B S hS Y G))
+      IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS Y G))
     (p : ℕ) :
-    Sheaf.H.{u} ((SheafOfModules.toSheaf (structureSheaf B S hS)).obj G) p ≃+
-      Sheaf.H.{u} (smallZariskiAssociatedSheaf BZ S hSZ ((restrictModule B S hS).obj G)) p :=
+    Sheaf.H.{u} ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).obj G) p ≃+
+      Sheaf.H.{u} (Stacks.AlgebraicGeometry.smallZariskiAssociatedSheaf BZ S hSZ ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G)) p :=
   haveI : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
-      ((restrictModule B S hS).obj G) := hqc
-  (zariskiSmallSiteCohomologyAddEquiv B S hS G hqc hcl2 p).trans
-    (smallZariskiQuasiCoherentSiteCohomologyAddEquiv BZ S hSZ
-      ((restrictModule B S hS).obj G) p)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G) := hqc
+  (Stacks.AlgebraicGeometry.BigFppfOver.zariskiSmallSiteCohomologyAddEquiv B S hS G hqc hcl2 p).trans
+    (Stacks.AlgebraicGeometry.smallZariskiQuasiCoherentSiteCohomologyAddEquiv BZ S hSZ
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G) p)
 
 end Main
 

@@ -27,11 +27,13 @@ to carry a cohomological localization through a total tensor product with a K-fl
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -51,6 +53,7 @@ theorem exists_homologyπ_eq (K : CochainComplex (ModuleCat.{v} R) ℤ) (n : ℤ
 end CochainComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -165,6 +168,7 @@ theorem isLocalizedModule_homologyMap (S : Submonoid R)
 end CochainComplex
 
 namespace IsLocalizedModule
+open scoped _root_.IsLocalizedModule
 
 variable {R : Type u} [CommRing R] (S : Submonoid R)
 
@@ -268,6 +272,7 @@ theorem of_isColimit_cofan {J : Type w} {M M' : J → ModuleCat.{max w v} R}
 end IsLocalizedModule
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open MonoidalCategory
 
@@ -349,6 +354,7 @@ theorem toLocalizedModuleEnd_comp_lift {Y Z : CochainComplex (ModuleCat.{u} R) �
 end CochainComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open MonoidalCategory
 
@@ -394,6 +400,7 @@ theorem isLocalizedModule_whiskerLeft_f (P : CochainComplex (ModuleCat.{u} R) �
 end CochainComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open MonoidalCategory
 
@@ -404,7 +411,7 @@ be a map of complexes of `R`-modules such that every element of `S` acts inverti
 term of `Z`. If `κ` induces a localization at `S` on every cohomology module, so does `P ◁ κ`
 for every K-flat complex `P`. -/
 theorem isLocalizedModule_homologyMap_whiskerLeft (P : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hP : P.KFlat) {Y Z : CochainComplex (ModuleCat.{u} R) ℤ} (κ : Y ⟶ Z)
+    (hP : (KFlat P)) {Y Z : CochainComplex (ModuleCat.{u} R) ℤ} (κ : Y ⟶ Z)
     (hZ : ∀ i (s : S), IsUnit (algebraMap R (Module.End R (Z.X i)) s))
     (hκ : ∀ n, IsLocalizedModule S (HomologicalComplex.homologyMap κ n).hom) (n : ℤ) :
     IsLocalizedModule S (HomologicalComplex.homologyMap (P ◁ κ) n).hom := by
@@ -431,3 +438,4 @@ theorem isLocalizedModule_homologyMap_whiskerLeft (P : CochainComplex (ModuleCat
     (asIso (HomologicalComplex.homologyMap (P ◁ κ') n)).toLinearEquiv
 
 end CochainComplex
+end Stacks

@@ -63,9 +63,10 @@ the cycle `C · X` of the source is `π^*[π(Z)]`.
 * [Stacks Project, Remark 0B61](https://stacks.math.columbia.edu/tag/0B61)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Chow
 
 universe u
@@ -287,7 +288,7 @@ public theorem isMovableOff_pointCycle_of_isOpenImmersion (k V : Type u) [Field 
   have : Nontrivial ↥W := Module.nontrivial_of_finrank_pos (R := k) (by rw [hWrank]; omega)
   set sP : projectiveSpaceOfModule k ↥W ⟶ (fieldChowSituation k).S :=
     projectiveSpaceOfModuleToSpec k ↥W with hsP
-  have : IsReduced (projectiveSpaceOfModule k ↥W) :=
+  have : AlgebraicGeometry.IsReduced (projectiveSpaceOfModule k ↥W) :=
     ProjectiveSpaceOfModule.isReduced_projectiveSpaceOfModule k ↥W
   have : IsVariety k sP := ⟨⟩
   have hπs : π ≫ sP = sX := hπ
@@ -495,3 +496,4 @@ public theorem isMovableOff_of_isClosedImmersion (k V : Type u) [Field k] [IsAlg
 end AlgebraicGeometry
 
 end
+end Stacks

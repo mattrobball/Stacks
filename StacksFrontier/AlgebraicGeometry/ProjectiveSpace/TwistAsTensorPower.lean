@@ -65,41 +65,41 @@ variable {R : Type u} [CommRing R] (n : ℕ)
 
 /-- The twist `ℱ(d)` on `ℙⁿ_R` is, by definition, the tensor product of `ℱ` with the pullback
 of the degree-`d` twisting sheaf of the integral model. -/
-theorem projectiveTwist_eq_tensorModules (F : (projectiveSpaceOverRing n (.of R)).Modules)
+theorem projectiveTwist_eq_tensorModules (F : (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)).Modules)
     (d : ℤ) :
-    projectiveTwist n F d =
-      tensorModules (projectiveSpaceOverRing n (.of R)) F (twistOver n (Spec (.of R)) d) :=
+    AlgebraicGeometry.projectiveTwist n F d =
+      tensorModules (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)) F (twistOver n (Spec (.of R)) d) :=
   rfl
 
 /-- The twist `ℱ(d)` on `ℙⁿ_R` is isomorphic to the tensor product of `ℱ` with the `d`-th
 integer tensor power ([Stacks, Tag 01CU]) of the hyperplane sheaf `𝒪(1)`, for every integer
 `d`. -/
 def projectiveTwistIsoTensorPowModule
-    (F : (projectiveSpaceOverRing n (.of R)).Modules) (d : ℤ) :
-    projectiveTwist n F d ≅
-      (F ⊗ tensorPowModule (projectiveSpaceOverRing n (.of R))
+    (F : (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)).Modules) (d : ℤ) :
+    AlgebraicGeometry.projectiveTwist n F d ≅
+      (F ⊗ tensorPowModule (AlgebraicGeometry.projectiveSpaceOverRing n (.of R))
         (projectiveSpaceTwistingSheaf n (Spec (.of R))) d) :=
-  (Stacks.AmplePullbackPart1.tensorIsoTensorModules (projectiveSpaceOverRing n (.of R)) F
-      (tensorPowModule (projectiveSpaceOverRing n (.of R))
+  (Stacks.AmplePullbackPart1.tensorIsoTensorModules (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)) F
+      (tensorPowModule (AlgebraicGeometry.projectiveSpaceOverRing n (.of R))
         (projectiveSpaceTwistingSheaf n (Spec (.of R))) d) ≪≫
-    tensorModulesMapIso (projectiveSpaceOverRing n (.of R)) (Iso.refl F)
+    tensorModulesMapIso (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)) (Iso.refl F)
       (tensorPowModuleProjectiveTwistIso n (Spec (.of R)) d)).symm
 
 /-- Twisting a sheaf on `ℙⁿ_R` by `a` and then by `b` is isomorphic to twisting it by `a + b`,
 for all integers `a` and `b`. -/
-def projectiveTwistAddIso (F : (projectiveSpaceOverRing n (.of R)).Modules) (a b : ℤ) :
-    projectiveTwist n (projectiveTwist n F a) b ≅ projectiveTwist n F (a + b) :=
-  (Stacks.AmplePullbackPart1.tensorIsoTensorModules (projectiveSpaceOverRing n (.of R))
-        (projectiveTwist n F a) (twistOver n (Spec (.of R)) b)).symm ≪≫
-    ((Stacks.AmplePullbackPart1.tensorIsoTensorModules (projectiveSpaceOverRing n (.of R)) F
+def projectiveTwistAddIso (F : (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)).Modules) (a b : ℤ) :
+    AlgebraicGeometry.projectiveTwist n (AlgebraicGeometry.projectiveTwist n F a) b ≅ AlgebraicGeometry.projectiveTwist n F (a + b) :=
+  (Stacks.AmplePullbackPart1.tensorIsoTensorModules (AlgebraicGeometry.projectiveSpaceOverRing n (.of R))
+        (AlgebraicGeometry.projectiveTwist n F a) (twistOver n (Spec (.of R)) b)).symm ≪≫
+    ((Stacks.AmplePullbackPart1.tensorIsoTensorModules (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)) F
         (twistOver n (Spec (.of R)) a)).symm ⊗ᵢ
       Iso.refl (twistOver n (Spec (.of R)) b)) ≪≫
     α_ F (twistOver n (Spec (.of R)) a) (twistOver n (Spec (.of R)) b) ≪≫
     whiskerLeftIso F
-      (Stacks.AmplePullbackPart1.tensorIsoTensorModules (projectiveSpaceOverRing n (.of R))
+      (Stacks.AmplePullbackPart1.tensorIsoTensorModules (AlgebraicGeometry.projectiveSpaceOverRing n (.of R))
           (twistOver n (Spec (.of R)) a) (twistOver n (Spec (.of R)) b) ≪≫
         twistOverMulIso n (Spec (.of R)) a b) ≪≫
-    Stacks.AmplePullbackPart1.tensorIsoTensorModules (projectiveSpaceOverRing n (.of R)) F
+    Stacks.AmplePullbackPart1.tensorIsoTensorModules (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)) F
       (twistOver n (Spec (.of R)) (a + b))
 
 /-! ### Global generation of the twists -/
@@ -108,10 +108,10 @@ def projectiveTwistAddIso (F : (projectiveSpaceOverRing n (.of R)).Modules) (a b
 global sections for all `d ≫ 0`. -/
 @[ega "III 5.2.4" "special case", sga "6 VI 6.1" "for n large"]
 theorem exists_isGeneratedByGlobalSections_projectiveTwist
-    (F : (projectiveSpaceOverRing n (.of R)).Modules) (hFqc : F.IsQuasicoherent)
+    (F : (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)).Modules) (hFqc : F.IsQuasicoherent)
     (hFft : SheafOfModules.IsFiniteType.{u, u, u} F) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n F d) := by
+      SheafOfModules.IsGeneratedByGlobalSections (AlgebraicGeometry.projectiveTwist n F d) := by
   obtain ⟨d₀, hd₀⟩ := Stacks.AmpleLocalGeneration.isEventuallyGloballyGenerated_of_isAmple
     (projectiveSpaceTwistingSheaf n (Spec (.of R)))
     (isAmple_projectiveSpaceTwistingSheaf n (Spec (.of R))) F hFqc hFft
@@ -121,9 +121,9 @@ theorem exists_isGeneratedByGlobalSections_projectiveTwist
 /-- For `ℱ` a coherent sheaf on `ℙⁿ_R`, the twist `ℱ(d)` is generated by global sections for
 all `d ≫ 0`. -/
 theorem exists_isGeneratedByGlobalSections_projectiveTwist_of_isCoherent
-    (F : (projectiveSpaceOverRing n (.of R)).Modules) (hFc : F.IsCoherent) :
+    (F : (AlgebraicGeometry.projectiveSpaceOverRing n (.of R)).Modules) (hFc : (Root.SheafOfModules.IsCoherent F)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n F d) :=
+      SheafOfModules.IsGeneratedByGlobalSections (AlgebraicGeometry.projectiveTwist n F d) :=
   let := hFc
   exists_isGeneratedByGlobalSections_projectiveTwist n F
     (isQuasicoherent_of_isCoherent F) (IsCoherent.toIsFiniteType F)

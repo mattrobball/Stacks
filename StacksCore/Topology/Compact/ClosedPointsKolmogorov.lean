@@ -20,6 +20,7 @@ inherits compactness from the ambient space.
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 08ZM.** Let `X` be a quasi-compact Kolmogorov (`T₀`) topological space. Then the set
 `closedPoints X` of closed points of `X` is quasi-compact.
 
@@ -32,3 +33,4 @@ theorem isCompact_closedPoints (X : Type*) [TopologicalSpace X] [CompactSpace X]
   obtain ⟨y, hy, hy_closed⟩ := isClosed_closure.exists_closed_singleton
     (Set.singleton_nonempty x).closure
   exact ⟨y, hy_closed, specializes_iff_mem_closure.mpr hy⟩
+end Stacks

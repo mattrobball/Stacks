@@ -61,13 +61,15 @@ space are the valuation rings `V`, and the colimit of the `𝒪_{Y, y_Y(V)}` is 
 * [Stacks Project, Tag 0BX5](https://stacks.math.columbia.edu/tag/0BX5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 variable {B : Type u} [CommRing B] [IsDomain B]
 
@@ -86,10 +88,10 @@ theorem valuationSubringBaseMap_comp (V : ValuationSubring (FractionRing B))
 
 /-- For `f : Spec R ⟶ X` with `R` local and `g : X ⟶ Y`, the image of `𝒪_{Y, g (f 𝔪)} ⟶ R`
 is contained in the image of `𝒪_{X, f 𝔪} ⟶ R`. -/
-theorem range_stalkClosedPointTo_comp_le {R : CommRingCat.{u}} [IsLocalRing R] {X Y : Scheme.{u}}
-    (f : Spec R ⟶ X) (g : X ⟶ Y) :
-    (Scheme.stalkClosedPointTo (f ≫ g)).hom.range ≤ (Scheme.stalkClosedPointTo f).hom.range := by
-  rw [Scheme.stalkClosedPointTo_comp]
+theorem range_stalkClosedPointTo_comp_le {R : CommRingCat.{u}} [IsLocalRing R] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : AlgebraicGeometry.Spec R ⟶ X) (g : X ⟶ Y) :
+    (AlgebraicGeometry.Scheme.stalkClosedPointTo (f ≫ g)).hom.range ≤ (AlgebraicGeometry.Scheme.stalkClosedPointTo f).hom.range := by
+  rw [AlgebraicGeometry.Scheme.stalkClosedPointTo_comp]
   rintro _ ⟨a, rfl⟩
   exact ⟨_, rfl⟩
 
@@ -100,18 +102,18 @@ variable (M : ProperModel B) (V : ValuationSubring (FractionRing B))
 
 /-- **The valuative square of a model and a valuation ring**: `j : Spec K ⟶ Y` on top,
 `Spec V ⟶ Spec B` at the bottom. -/
-def valuativeCommSq : ValuativeCommSq M.f where
+def valuativeCommSq : AlgebraicGeometry.ValuativeCommSq M.f where
   R := V
   K := FractionRing B
   i₁ := M.j
-  i₂ := Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV))
-  commSq := ⟨by rw [M.fac, ← Spec.map_comp, valuationSubringBaseMap_comp]⟩
+  i₂ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV))
+  commSq := ⟨by rw [M.fac, ← AlgebraicGeometry.Spec.map_comp, valuationSubringBaseMap_comp]⟩
 
 omit [IsDomain B] in
 /-- A proper model satisfies the valuative criterion (Stacks 0BX5). -/
-theorem valuativeCriterion : ValuativeCriterion M.f := by
-  have h : (ValuativeCriterion ⊓ @QuasiCompact ⊓ @QuasiSeparated ⊓ @LocallyOfFiniteType) M.f := by
-    rw [← IsProper.eq_valuativeCriterion]
+theorem valuativeCriterion : AlgebraicGeometry.ValuativeCriterion M.f := by
+  have h : (AlgebraicGeometry.ValuativeCriterion ⊓ @AlgebraicGeometry.QuasiCompact ⊓ @AlgebraicGeometry.QuasiSeparated ⊓ @AlgebraicGeometry.LocallyOfFiniteType) M.f := by
+    rw [← AlgebraicGeometry.IsProper.eq_valuativeCriterion]
     exact M.isProper
   exact h.1.1.1
 
@@ -121,25 +123,25 @@ def centerLift : (M.valuativeCommSq V hV).commSq.LiftStruct :=
 
 /-- **The center of `V` on the model `Y`**: the unique morphism `Spec V ⟶ Y` over `Spec B`
 extending `j : Spec K ⟶ Y`. -/
-def center : Spec (.of V) ⟶ M.Y :=
+def center : AlgebraicGeometry.Spec (.of V) ⟶ M.Y :=
   (M.centerLift V hV).l
 
 /-- The center extends `j`. -/
 @[reassoc]
 theorem specMap_comp_center :
-    Spec.map (CommRingCat.ofHom (algebraMap V (FractionRing B))) ≫ M.center V hV = M.j :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V (FractionRing B))) ≫ M.center V hV = M.j :=
   (M.centerLift V hV).fac_left
 
 /-- The center lies over `Spec V ⟶ Spec B`. -/
 @[reassoc]
 theorem center_comp_f :
-    M.center V hV ≫ M.f = Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV)) :=
+    M.center V hV ≫ M.f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV)) :=
   (M.centerLift V hV).fac_right
 
 /-- **Uniqueness of the center** (the separatedness half of the valuative criterion). -/
-theorem eq_center {l : Spec (.of V) ⟶ M.Y}
-    (h₁ : Spec.map (CommRingCat.ofHom (algebraMap V (FractionRing B))) ≫ l = M.j)
-    (h₂ : l ≫ M.f = Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV))) :
+theorem eq_center {l : AlgebraicGeometry.Spec (.of V) ⟶ M.Y}
+    (h₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V (FractionRing B))) ≫ l = M.j)
+    (h₂ : l ≫ M.f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV))) :
     l = M.center V hV :=
   congrArg CommSq.LiftStruct.l
     ((Classical.choice (M.valuativeCriterion (M.valuativeCommSq V hV))).uniq ⟨l, h₁, h₂⟩)
@@ -155,15 +157,15 @@ theorem f_centerPoint [IsLocalRing B] [IsLocalHom (valuationSubringBaseMap V hV)
   have : IsLocalHom (CommRingCat.ofHom (valuationSubringBaseMap V hV)).hom := ‹_›
   change (M.center V hV ≫ M.f) (closedPoint (CommRingCat.of V)) = _
   rw [center_comp_f]
-  exact Spec_closedPoint
+  exact AlgebraicGeometry.Spec_closedPoint
 
 /-- **The local homomorphism `𝒪_{Y, y_Y(V)} ⟶ V`** induced by the center. -/
 def centerStalkMap : M.Y.presheaf.stalk (M.centerPoint V hV) ⟶ CommRingCat.of V :=
-  Scheme.stalkClosedPointTo (M.center V hV)
+  AlgebraicGeometry.Scheme.stalkClosedPointTo (M.center V hV)
 
 /-- The stalk map `𝒪_{Y, y_Y(V)} ⟶ V` induced by the center is a local homomorphism. -/
 instance isLocalHom_centerStalkMap : IsLocalHom (M.centerStalkMap V hV).hom :=
-  Scheme.isLocalHom_stalkClosedPointTo (M.center V hV)
+  AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo (M.center V hV)
 
 /-- The image of `𝒪_{Y, y_Y(V)}` in `V`. -/
 def centerRange : Subring V :=
@@ -172,15 +174,15 @@ def centerRange : Subring V :=
 /-- The center of `V` composed with the generic point: the composite
 `Spec K ⟶ Spec V ⟶ Spec 𝒪_{Y, y_Y(V)} ⟶ Y` is `j`. -/
 theorem specMap_centerStalkMap_fromSpecStalk :
-    Spec.map (M.centerStalkMap V hV) ≫ M.Y.fromSpecStalk (M.centerPoint V hV) =
+    AlgebraicGeometry.Spec.map (M.centerStalkMap V hV) ≫ M.Y.fromSpecStalk (M.centerPoint V hV) =
       M.center V hV :=
-  Scheme.Spec_stalkClosedPointTo_fromSpecStalk (M.center V hV)
+  AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk (M.center V hV)
 
 /-- The point `j(η)` specializes to the center point `y_Y(V)`. -/
 theorem j_specializes_centerPoint :
     M.j (closedPoint (FractionRing B)) ⤳ M.centerPoint V hV := by
   have h : M.j (closedPoint (FractionRing B)) =
-      M.center V hV ((Spec.map (CommRingCat.ofHom (algebraMap V (FractionRing B))))
+      M.center V hV ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V (FractionRing B))))
         (closedPoint (FractionRing B))) := by
     conv_lhs => rw [← M.specMap_comp_center V hV]
     rfl
@@ -193,12 +195,12 @@ specialization map `𝒪_{Y, y_Y(V)} ⟶ 𝒪_{Y, j(η)}` followed by the stalk 
 theorem centerStalkMap_comp_algebraMap :
     M.centerStalkMap V hV ≫ CommRingCat.ofHom (algebraMap V (FractionRing B)) =
       M.Y.presheaf.stalkSpecializes (M.j_specializes_centerPoint V hV) ≫
-        Scheme.stalkClosedPointTo M.j := by
-  apply Spec.map_injective
+        AlgebraicGeometry.Scheme.stalkClosedPointTo M.j := by
+  apply AlgebraicGeometry.Spec.map_injective
   apply (cancel_mono (M.Y.fromSpecStalk (M.centerPoint V hV))).1
-  rw [Spec.map_comp, Category.assoc, specMap_centerStalkMap_fromSpecStalk,
-    specMap_comp_center, Spec.map_comp, Category.assoc,
-    Scheme.SpecMap_stalkSpecializes_fromSpecStalk, Scheme.Spec_stalkClosedPointTo_fromSpecStalk]
+  rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, specMap_centerStalkMap_fromSpecStalk,
+    specMap_comp_center, AlgebraicGeometry.Spec.map_comp, Category.assoc,
+    AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk, AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk]
 
 namespace Refinement
 
@@ -219,8 +221,8 @@ include φ in
 /-- **The local rings at the centers grow along refinements**: the image of
 `𝒪_{Y, y_Y(V)}` in `V` is contained in the image of `𝒪_{Y', y_{Y'}(V)}`. -/
 theorem centerRange_mono : M.centerRange V hV ≤ M'.centerRange V hV := by
-  have key : ∀ l : Spec (.of V) ⟶ M.Y, l = M'.center V hV ≫ φ.π →
-      (Scheme.stalkClosedPointTo l).hom.range ≤ M'.centerRange V hV := by
+  have key : ∀ l : AlgebraicGeometry.Spec (.of V) ⟶ M.Y, l = M'.center V hV ≫ φ.π →
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo l).hom.range ≤ M'.centerRange V hV := by
     rintro l rfl
     exact range_stalkClosedPointTo_comp_le _ _
   exact key _ (φ.center_eq hV)
@@ -232,3 +234,4 @@ end ProperModel
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

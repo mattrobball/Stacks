@@ -126,23 +126,23 @@ polynomial presentation of the sections over an affine chart; that thickening is
 of a ring of cardinality at most `max ℵ₀ (max #Γ(S, V₀) #Γ(X, W))`, and both of those are at
 most the size of the respective scheme by `AlgebraicGeometry.Scheme.mk_sections_le_size`. -/
 theorem formallySmoothAffineLocally_of_exists_lift_of_size_lt {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
-    {X S : Scheme.{u}} (f : X ⟶ S) (hX : X.size < κ) (hS : S.size < κ)
-    (H : ∀ (T T' : Scheme.{u}), IsAffine T → IsAffine T' → T.size < κ → T'.size < κ →
+    {X S : Scheme.{u}} (f : X ⟶ S) (hX : (AlgebraicGeometry.Scheme.size X) < κ) (hS : (AlgebraicGeometry.Scheme.size S) < κ)
+    (H : ∀ (T T' : Scheme.{u}), IsAffine T → IsAffine T' → (AlgebraicGeometry.Scheme.size T) < κ → (AlgebraicGeometry.Scheme.size T') < κ →
       ∀ i : T ⟶ T', Thickenings.IsFirstOrderThickening i →
       ∀ (g : T ⟶ X) (k : T' ⟶ S), g ≫ f = i ≫ k →
         ∃ τ : T' ⟶ X, i ≫ τ = g ∧ τ ≫ f = k) :
     FormallySmoothAffineLocally f := by
-  have hspec : ∀ Rr : CommRingCat.{u}, #Rr < κ → (Spec Rr).size < κ := by
+  have hspec : ∀ Rr : CommRingCat.{u}, #Rr < κ → (AlgebraicGeometry.Scheme.size (Spec Rr)) < κ := by
     intro Rr hRr
-    rw [Scheme.size_of_isAffine]
+    rw [AlgebraicGeometry.Scheme.size_of_isAffine]
     exact max_lt hκ (lt_of_eq_of_lt (Cardinal.mk_congr
       (Scheme.ΓSpecIso Rr).commRingCatIsoToRingEquiv.toEquiv) hRr)
   rw [formallySmoothAffineLocally_iff_appLE]
   intro V₀ W e
   let instAlg : Algebra Γ(S, V₀.val) Γ(X, W.val) := (f.appLE V₀.val W.val e).hom.toAlgebra
-  have hW : #Γ(X, W.val) < κ := lt_of_le_of_lt (X.mk_sections_le_size W) hX
+  have hW : #Γ(X, W.val) < κ := lt_of_le_of_lt ((AlgebraicGeometry.Scheme.mk_sections_le_size X W)) hX
   refine formallySmooth_of_exists_section_of_mk_lt hκ
-    (lt_of_le_of_lt (S.mk_sections_le_size V₀) hS) hW ?_
+    (lt_of_le_of_lt ((AlgebraicGeometry.Scheme.mk_sections_le_size S V₀)) hS) hW ?_
   intro Q _ _ π hπ hπ2 hQ
   obtain ⟨s, hs₁, hs₂⟩ := exists_appLE_section_of_exists_lift f V₀.property W.property e
     (Q := CommRingCat.of Q) (CommRingCat.ofHom π.toRingHom) hπ hπ2
@@ -162,8 +162,8 @@ end Stacks.Smooth
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 061K, the implication (1) ⟹ (2), with condition (2) read on affine opens.** If
 `f : X ⟶ Y` is a formally smooth morphism of algebraic spaces over `S`, then in every
@@ -179,14 +179,14 @@ spectrum of a polynomial presentation of those sections and the site contains it
 
 It is weaker than condition (2) of Tag 061K, which asks for the lifting property of `ψ`
 against thickenings of arbitrary affine schemes. -/
-theorem holdsOnEveryEtaleChart_formallySmoothAffineLocally {f : X ⟶ Y}
-    (hf : FormallySmooth f) :
-    HoldsOnEveryEtaleChart B S hS (@Stacks.Smooth.FormallySmoothAffineLocally.{u}) f := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_formallySmoothAffineLocally {f : X ⟶ Y}
+    (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) :
+    Stacks.AlgebraicGeometry.Space.HoldsOnEveryEtaleChart B S hS (@Stacks.Smooth.FormallySmoothAffineLocally.{u}) f := by
   intro U V a b h ha hb hsq
   exact Stacks.Smooth.formallySmoothAffineLocally_of_exists_lift_of_size_lt
     B.aleph0_lt_cutoff _ U.left.property V.left.property
     fun T T' hT hT' hTB hT'B i hi g k hcomm =>
-      exists_lift_scheme_of_formallySmooth hf ha hb hsq hT hT' hTB hT'B hi hcomm
+      Stacks.AlgebraicGeometry.Space.exists_lift_scheme_of_formallySmooth hf ha hb hsq hT hT' hTB hT'B hi hcomm
 
 /-- **Stacks 061K, condition (2) for an affine chart morphism.** Let `f : X ⟶ Y` be a formally
 smooth morphism of algebraic spaces over `S` and let `a : U ⟶ X`, `b : V ⟶ Y` be étale scheme
@@ -199,21 +199,21 @@ For an affine morphism the implication (3) ⟹ (1) of [Stacks Project, Tag 0D0F]
 is then a section of a base change and no gluing of local lifts is needed. This is therefore
 the instance of condition (2) of [Stacks Project, Tag 061K] which the library reaches with no
 extra hypothesis. -/
-theorem formallySmoothScheme_map_of_formallySmooth_of_isAffineHom {f : X ⟶ Y}
-    (hf : FormallySmooth f) (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.formallySmoothScheme_map_of_formallySmooth_of_isAffineHom {f : X ⟶ Y}
+    (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) (U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (b : yoneda.obj V ⟶ Y) (ψ : U ⟶ V)
     (ha : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf a)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf b)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf b)
     (hsq : yoneda.map ψ ≫ b = a ≫ f)
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map ψ)] :
-    Stacks.Smooth.FormallySmoothScheme ((BigFppfOver.toScheme B S hS).map ψ) :=
+    [IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ)] :
+    Stacks.Smooth.FormallySmoothScheme ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) :=
   Stacks.Smooth.formallySmoothScheme_of_formallySmooth
     (Stacks.Smooth.formallySmooth_of_formallySmoothAffineLocally_of_isAffineHom _
-      (holdsOnEveryEtaleChart_formallySmoothAffineLocally hf U V a b ψ ha hb hsq))
+      (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_formallySmoothAffineLocally hf U V a b ψ ha hb hsq))
 
 /-- **Stacks 03MJ, condition (1) implies condition (2).** A property of morphisms of schemes
 which holds on every commuting square of étale charts of a morphism of algebraic spaces over
@@ -224,14 +224,14 @@ The square is produced from an atlas of the target by
 every-chart hypothesis is instantiated at it. No locality hypothesis on the property is
 needed; the converse implication is
 `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_of_surjectiveChart`. -/
-theorem holdsOnSurjectiveEtaleChart_of_holdsOnEveryEtaleChart
-    (P : MorphismProperty Scheme.{u}) (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (hall : HoldsOnEveryEtaleChart B S hS P f) :
-    HoldsOnSurjectiveEtaleChart B S hS P f := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.holdsOnSurjectiveEtaleChart_of_holdsOnEveryEtaleChart
+    (P : MorphismProperty Scheme.{u}) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (hall : Stacks.AlgebraicGeometry.Space.HoldsOnEveryEtaleChart B S hS P f) :
+    Stacks.AlgebraicGeometry.Space.HoldsOnSurjectiveEtaleChart B S hS P f := by
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hY.exists_atlas
   obtain ⟨U, p, α, hcomm, hpSurj, hpEtale⟩ :=
-    exists_surjective_etale_presentation_lift B S hS hX hY f V b hbSurj hbEtale
+    Stacks.AlgebraicGeometry.Space.exists_surjective_etale_presentation_lift B S hS hX hY f V b hbSurj hbEtale
   exact ⟨U, V, p, b, α, hpEtale, hbEtale, hpSurj, hcomm.symm,
     hall U V p b α hpEtale hbEtale hcomm.symm⟩
 
@@ -239,12 +239,12 @@ theorem holdsOnSurjectiveEtaleChart_of_holdsOnEveryEtaleChart
 formally smooth morphism of algebraic spaces over `S` admits a commuting square of étale
 scheme charts whose chart of the source is surjective and whose underlying scheme morphism is
 affine-locally formally smooth. -/
-theorem holdsOnSurjectiveEtaleChart_formallySmoothAffineLocally
-    (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (hf : FormallySmooth f) :
-    HoldsOnSurjectiveEtaleChart B S hS (@Stacks.Smooth.FormallySmoothAffineLocally.{u}) f :=
-  holdsOnSurjectiveEtaleChart_of_holdsOnEveryEtaleChart _ hX hY
-    (holdsOnEveryEtaleChart_formallySmoothAffineLocally hf)
+theorem _root_.Stacks.AlgebraicGeometry.Space.holdsOnSurjectiveEtaleChart_formallySmoothAffineLocally
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) :
+    Stacks.AlgebraicGeometry.Space.HoldsOnSurjectiveEtaleChart B S hS (@Stacks.Smooth.FormallySmoothAffineLocally.{u}) f :=
+  Stacks.AlgebraicGeometry.Space.holdsOnSurjectiveEtaleChart_of_holdsOnEveryEtaleChart _ hX hY
+    (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_formallySmoothAffineLocally hf)
 
 /-- **Stacks 061K, the implication (1) ⟹ (2).** If `f : X ⟶ Y` is a formally smooth morphism
 of algebraic spaces over `S`, then the scheme morphism in every commuting square of étale
@@ -259,18 +259,18 @@ is formal smoothness of the ring maps on affine opens, and
 [Stacks Project, Tag 0D0F] — turns it into the lifting property. The statement does not carry
 the tag because the tag asserts the equivalences, which are
 `AlgebraicGeometry.Space.formallySmooth_tfae_etaleCharts`. -/
-theorem holdsOnEveryEtaleChart_formallySmoothScheme' {f : X ⟶ Y} (hf : FormallySmooth f) :
-    HoldsOnEveryEtaleChart B S hS (@Stacks.Smooth.FormallySmoothScheme.{u}) f :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_formallySmoothScheme' {f : X ⟶ Y} (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) :
+    Stacks.AlgebraicGeometry.Space.HoldsOnEveryEtaleChart B S hS (@Stacks.Smooth.FormallySmoothScheme.{u}) f :=
   fun U V a b h ha hb hsq =>
     Stacks.Smooth.formallySmooth_of_formallySmooth_appLE _ fun W hW V₀ hV₀ e =>
       (Stacks.Smooth.formallySmoothAffineLocally_iff_appLE _).mp
-        (holdsOnEveryEtaleChart_formallySmoothAffineLocally hf U V a b h ha hb hsq)
+        (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_formallySmoothAffineLocally hf U V a b h ha hb hsq)
         ⟨V₀, hV₀⟩ ⟨W, hW⟩ e
 
 /-- `holdsOnEveryEtaleChart_formallySmoothScheme'` under its original name. -/
-theorem holdsOnEveryEtaleChart_formallySmoothScheme {f : X ⟶ Y} (hf : FormallySmooth f) :
-    HoldsOnEveryEtaleChart B S hS (@Stacks.Smooth.FormallySmoothScheme.{u}) f :=
-  holdsOnEveryEtaleChart_formallySmoothScheme' hf
+theorem _root_.Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_formallySmoothScheme {f : X ⟶ Y} (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) :
+    Stacks.AlgebraicGeometry.Space.HoldsOnEveryEtaleChart B S hS (@Stacks.Smooth.FormallySmoothScheme.{u}) f :=
+  Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_formallySmoothScheme' hf
 
 /-- **Stacks 061K, the implication (1) ⟹ (3).** A formally smooth morphism of algebraic spaces
 over `S` admits a commuting square of étale scheme charts whose chart of the source is
@@ -278,19 +278,19 @@ surjective and whose underlying scheme morphism is formally smooth.
 
 The statement does not carry the tag because the tag asserts the equivalences, which are
 `AlgebraicGeometry.Space.formallySmooth_tfae_etaleCharts`. -/
-theorem holdsOnSurjectiveEtaleChart_formallySmoothScheme'
-    (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (hf : FormallySmooth f) :
-    HoldsOnSurjectiveEtaleChart B S hS (@Stacks.Smooth.FormallySmoothScheme.{u}) f :=
-  holdsOnSurjectiveEtaleChart_of_holdsOnEveryEtaleChart _ hX hY
-    (holdsOnEveryEtaleChart_formallySmoothScheme' hf)
+theorem _root_.Stacks.AlgebraicGeometry.Space.holdsOnSurjectiveEtaleChart_formallySmoothScheme'
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) :
+    Stacks.AlgebraicGeometry.Space.HoldsOnSurjectiveEtaleChart B S hS (@Stacks.Smooth.FormallySmoothScheme.{u}) f :=
+  Stacks.AlgebraicGeometry.Space.holdsOnSurjectiveEtaleChart_of_holdsOnEveryEtaleChart _ hX hY
+    (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_formallySmoothScheme' hf)
 
 /-- `holdsOnSurjectiveEtaleChart_formallySmoothScheme'` under its original name. -/
-theorem holdsOnSurjectiveEtaleChart_formallySmoothScheme
-    (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (hf : FormallySmooth f) :
-    HoldsOnSurjectiveEtaleChart B S hS (@Stacks.Smooth.FormallySmoothScheme.{u}) f :=
-  holdsOnSurjectiveEtaleChart_formallySmoothScheme' hX hY hf
+theorem _root_.Stacks.AlgebraicGeometry.Space.holdsOnSurjectiveEtaleChart_formallySmoothScheme
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) :
+    Stacks.AlgebraicGeometry.Space.HoldsOnSurjectiveEtaleChart B S hS (@Stacks.Smooth.FormallySmoothScheme.{u}) f :=
+  Stacks.AlgebraicGeometry.Space.holdsOnSurjectiveEtaleChart_formallySmoothScheme' hX hY hf
 
 end AlgebraicGeometry.Space
 

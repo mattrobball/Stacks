@@ -57,13 +57,15 @@ model on module categories.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w₁ w₂ w₃ w₄ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C C' D D' : Type*} [Category C] [Category C'] [Category D] [Category D']
 
@@ -126,6 +128,7 @@ theorem isIso_homEquiv_symm_map_unit_comp_app {L : C ⥤ C'} {R : C' ⥤ C} (adj
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -133,8 +136,8 @@ variable {R R' : Type u} [CommRing R] [CommRing R'] (φ : R →+* R')
 
 /-- The square `Spec φ ≫ 𝟙 = 𝟙 ≫ Spec φ` commutes. -/
 theorem specMap_comp_id_eq :
-    Spec.map (CommRingCat.ofHom φ) ≫ 𝟙 (Spec (.of R)) =
-      𝟙 (Spec (.of R')) ≫ Spec.map (CommRingCat.ofHom φ) := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ 𝟙 (AlgebraicGeometry.Spec (.of R)) =
+      𝟙 (AlgebraicGeometry.Spec (.of R')) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
   simp
 
 attribute [local instance 10000] HasDerivedCategory.standard in
@@ -142,39 +145,39 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 derived global sections of the unit `P ⟶ Rg_* Lg^* P` of `Lg^* ⊣ Rg_*`, followed by the Leray
 identification `RΓ(Spec R, Rg_* -) ≅ φ^* RΓ(Spec R', -)`
 (`AlgebraicGeometry.derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso`). -/
-def affineBaseChangeMap (P : DerivedCategory (Spec (.of R)).Modules) :
-    (derivedGlobalSectionsOver (𝟙 (Spec (.of R)))).obj P ⟶
+def affineBaseChangeMap (P : DerivedCategory (AlgebraicGeometry.Spec (.of R)).Modules) :
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of R)))).obj P ⟶
       (ModuleCat.restrictScalars φ).mapDerivedCategory.obj
-        ((derivedGlobalSectionsOver (𝟙 (Spec (.of R')))).obj
-          ((derivedPullback (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).obj P)) :=
-  (derivedGlobalSectionsOver (𝟙 (Spec (.of R)))).map
-      ((derivedAdjunction (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).unit.app P) ≫
+        ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of R')))).obj
+          ((derivedPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).obj P)) :=
+  (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of R)))).map
+      ((derivedAdjunction (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).unit.app P) ≫
     (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso
-      (Spec.map (CommRingCat.ofHom φ)) (𝟙 _) (𝟙 _) φ (specMap_comp_id_eq φ)).hom.app
-      ((derivedPullback (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).obj P)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (𝟙 _) (𝟙 _) φ (specMap_comp_id_eq φ)).hom.app
+      ((derivedPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).obj P)
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The affine base-change map, naturally in `P`**: the natural transformation
 `RΓ(Spec R, -) ⟶ φ^* RΓ(Spec R', Lg^* -)`, the whiskered unit of `Lg^* ⊣ Rg_*` followed by the
 whiskered Leray identification, whose components are `AlgebraicGeometry.affineBaseChangeMap`. -/
 def affineBaseChangeNatTrans :
-    derivedGlobalSectionsOver (𝟙 (Spec (.of R))) ⟶
-      (derivedPullback (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom :
-          DerivedCategory (Spec (.of R)).Modules ⥤ DerivedCategory (Spec (.of R')).Modules) ⋙
-        derivedGlobalSectionsOver (𝟙 (Spec (.of R'))) ⋙
+    derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of R))) ⟶
+      (derivedPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom :
+          DerivedCategory (AlgebraicGeometry.Spec (.of R)).Modules ⥤ DerivedCategory (AlgebraicGeometry.Spec (.of R')).Modules) ⋙
+        derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of R'))) ⋙
           (ModuleCat.restrictScalars φ).mapDerivedCategory :=
-  Functor.whiskerRight (derivedAdjunction (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).unit
-      (derivedGlobalSectionsOver (𝟙 (Spec (.of R)))) ≫
+  Functor.whiskerRight (derivedAdjunction (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom).unit
+      (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of R)))) ≫
     Functor.whiskerLeft
-      (derivedPullback (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom :
-          DerivedCategory (Spec (.of R)).Modules ⥤ DerivedCategory (Spec (.of R')).Modules)
+      (derivedPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom :
+          DerivedCategory (AlgebraicGeometry.Spec (.of R)).Modules ⥤ DerivedCategory (AlgebraicGeometry.Spec (.of R')).Modules)
       (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso
-        (Spec.map (CommRingCat.ofHom φ)) (𝟙 _) (𝟙 _) φ (specMap_comp_id_eq φ)).hom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (𝟙 _) (𝟙 _) φ (specMap_comp_id_eq φ)).hom
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The components of `AlgebraicGeometry.affineBaseChangeNatTrans` are the maps
 `AlgebraicGeometry.affineBaseChangeMap`. -/
-theorem affineBaseChangeNatTrans_app (P : DerivedCategory (Spec (.of R)).Modules) :
+theorem affineBaseChangeNatTrans_app (P : DerivedCategory (AlgebraicGeometry.Spec (.of R)).Modules) :
     (affineBaseChangeNatTrans φ).app P = affineBaseChangeMap φ P :=
   rfl
 
@@ -186,14 +189,14 @@ categories of modules is an isomorphism. -/
 theorem isIso_homEquiv_symm_affineBaseChangeMap
     {L' : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} R')}
     (adj' : L' ⊣ (ModuleCat.restrictScalars φ).mapDerivedCategory)
-    (P : DerivedCategory (Spec (.of R)).Modules)
+    (P : DerivedCategory (AlgebraicGeometry.Spec (.of R)).Modules)
     (hP : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj P).IsQuasicoherent) :
     IsIso ((adj'.homEquiv _ _).symm (affineBaseChangeMap φ P)) := by
-  let g := Spec.map (CommRingCat.ofHom φ)
-  let LP : DerivedCategory (Spec (.of R')).Modules := (derivedPullback g.toLRSHom.toShHom).obj P
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
+  let LP : DerivedCategory (AlgebraicGeometry.Spec (.of R')).Modules := (derivedPullback g.toLRSHom.toShHom).obj P
   have hLP : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj LP).IsQuasicoherent :=
     Stacks.Duality.isQuasicoherent_homology_derivedPullback_anyModel g P hP
-  exact Adjunction.isIso_homEquiv_symm_map_unit_comp_app (derivedAdjunction g.toLRSHom.toShHom)
+  exact CategoryTheory.Adjunction.isIso_homEquiv_symm_map_unit_comp_app (derivedAdjunction g.toLRSHom.toShHom)
     adj' (derivedTildeGlobalSectionsAdjunction (CommRingCat.of R)).val
     (derivedTildeGlobalSectionsAdjunction (CommRingCat.of R')).val
     (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso g (𝟙 _) (𝟙 _) φ
@@ -208,7 +211,7 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 base-change map `RΓ(Spec R, P) ⊗_R^𝐋 R' ⟶ RΓ(Spec R', Lg^*P)` adjoint to
 `AlgebraicGeometry.affineBaseChangeMap` is an isomorphism. -/
 theorem isIso_derivedBaseChangeComparison_affineBaseChangeMap
-    (P : DerivedCategory (Spec (.of R)).Modules)
+    (P : DerivedCategory (AlgebraicGeometry.Spec (.of R)).Modules)
     (hP : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj P).IsQuasicoherent) :
     IsIso (StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison.{u, u, u} φ
       (affineBaseChangeMap φ P)) :=
@@ -217,3 +220,4 @@ theorem isIso_derivedBaseChangeComparison_affineBaseChangeMap
 end AlgebraicGeometry
 
 end
+end Stacks

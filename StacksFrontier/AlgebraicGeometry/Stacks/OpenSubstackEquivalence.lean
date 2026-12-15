@@ -37,15 +37,17 @@ target, received by an equivalence of full subcategories over the two inclusions
 * [Stacks Project, Tag 0506](https://stacks.math.columbia.edu/tag/0506)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒲 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -80,7 +82,7 @@ theorem exists_openSubstack_comp_of_quasiInverse
     ∃ (V : OpenSubstack 𝒴)
       (c : fullSubcategoryAlgebraicStack 𝒳 W.property W.isAlgebraic ⟶
         fullSubcategoryAlgebraicStack 𝒴 V.property V.isAlgebraic),
-      Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor c.hom) ∧
+      Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) ∧
         Nonempty (c ≫ V.inclusion B S hS ≅ W.inclusion B S hS ≫ F) := by
   have hi : AlgebraicStacks.IsOpenImmersion B S hS (W.inclusion B S hS ≫ F) :=
     AlgebraicStacks.isOpenImmersion_comp_of_quasiInverse B S hS _ F G ν hG W.isOpenImmersion
@@ -90,7 +92,7 @@ theorem exists_openSubstack_comp_of_quasiInverse
   have hA := AlgebraicStacks.isAlgebraicStack_essImage (W.inclusion B S hS ≫ F) hiImm
   obtain ⟨c, hce, hcα⟩ :=
     AlgebraicStacks.exists_isEquivalence_to_essImage (W.inclusion B S hS ≫ F) hiImm hA
-  exact ⟨⟨(CatFiberedInGroupoids.homFunctor (W.inclusion B S hS ≫ F).hom).essImage,
+  exact ⟨⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor (W.inclusion B S hS ≫ F).hom).essImage,
     inferInstance, hA,
     AlgebraicStacks.isOpenImmersion_essImageInclusion (W.inclusion B S hS ≫ F) hi hiImm hA⟩,
     c, hce, hcα⟩
@@ -102,13 +104,13 @@ equivalence `e` of **Stacks 04SW**, and let `W` be an open substack of the algeb
 theorem exists_openSubstack_of_representingEquivalence
     (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
     (e : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
     (W : OpenSubstack (algebraicSpaceStack.{u, w} B S hS Fsp hFsp)) :
     ∃ (V : OpenSubstack 𝒴)
       (c : fullSubcategoryAlgebraicStack (algebraicSpaceStack.{u, w} B S hS Fsp hFsp)
           W.property W.isAlgebraic ⟶
         fullSubcategoryAlgebraicStack 𝒴 V.property V.isAlgebraic),
-      Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor c.hom) ∧
+      Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) ∧
         Nonempty (c ≫ V.inclusion B S hS ≅ W.inclusion B S hS ≫
           Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
             (representingEquivalence B S hS Fsp 𝒴.val e).functor)) :=
@@ -120,3 +122,4 @@ theorem exists_openSubstack_of_representingEquivalence
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

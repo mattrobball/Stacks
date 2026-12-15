@@ -146,7 +146,7 @@ structure FiniteLimitPresentation {X S : Scheme.{u}} (f : X ⟶ S) where
   /-- Every stage is finite over the base. -/
   stageFinite : ∀ i, IsFinite (structureMap.app i)
   /-- Every stage is of finite presentation over the base. -/
-  stageFinitePresentation : ∀ i, FinitePresentation (structureMap.app i)
+  stageFinitePresentation : ∀ i, AlgebraicGeometry.FinitePresentation (structureMap.app i)
   /-- Every transition map is a closed immersion. -/
   transitionClosed : ∀ {i j : indexType} (h : i ≤ j),
     IsClosedImmersion (diagram.map (homOfLE h).op)
@@ -206,7 +206,7 @@ lemma pushforwardAlgebraMap_app {X : Scheme.{u}} {Y Z : Over X}
 are the global sections of the part of that scheme lying over `U`. -/
 noncomputable def affineSectionsIso (E : AffineAlgebraAntiEquivalence.{u})
     (X : Scheme.{u}) (U : X.Opens) :
-    ((IsAffineHomOver X).ι ⋙ restrictOver U).op ⋙ Scheme.Γ ≅
+    ((AlgebraicGeometry.IsAffineHomOver X).ι ⋙ restrictOver U).op ⋙ Scheme.Γ ≅
       (E.equivalence X).functor ⋙ (IsQuasicoherentAlgebra X).ι ⋙
         Under.forget X.sheaf ⋙ sheafToPresheaf _ _ ⋙ (evaluation _ _).obj (.op U) :=
   NatIso.ofComponents (fun Y =>
@@ -221,7 +221,7 @@ noncomputable def affineSectionsIso (E : AffineAlgebraAntiEquivalence.{u})
     let tZ := (Z.unop.obj.hom ⁻¹ᵁ U).topIso
     -- `AY` is the algebra map on the sections over `U`, `MY` its image under the
     -- anti-equivalence.
-    let AY := (pushforwardAlgebraMap ((IsAffineHomOver X).ι.map f.unop)).right.hom.app (.op U)
+    let AY := (pushforwardAlgebraMap ((AlgebraicGeometry.IsAffineHomOver X).ι.map f.unop)).right.hom.app (.op U)
     let MY := ((IsQuasicoherentAlgebra X).ι.map
       ((E.equivalence X).functor.map f.unop.op)).right.hom.app (.op U)
     have h : MY ≫ eZ.hom = eY.hom ≫ AY :=
@@ -280,8 +280,8 @@ noncomputable def isColimit_of_affineSections
 /-- An affine-over scheme restricted to the part over an affine open is affine.  Kept as a
 separate lemma with explicit binders: this is the one place where `restrictOver` has to be
 unfolded, and doing it once here keeps it out of the colimit comparison below. -/
-lemma isAffine_restrictOver_obj {X : Scheme.{u}} (U : X.affineOpens) (Y : AffineOver X) :
-    IsAffine ((restrictOver U.val).obj ((IsAffineHomOver X).ι.obj Y)) := by
+lemma isAffine_restrictOver_obj {X : Scheme.{u}} (U : X.affineOpens) (Y : AlgebraicGeometry.AffineOver X) :
+    IsAffine ((restrictOver U.val).obj ((AlgebraicGeometry.IsAffineHomOver X).ι.obj Y)) := by
   have : IsAffineHom Y.obj.hom := Y.property
   exact U.property.preimage Y.obj.hom
 
@@ -289,7 +289,7 @@ lemma isAffine_restrictOver_obj {X : Scheme.{u}} (U : X.affineOpens) (Y : Affine
 restriction functor `H` is an explicit binder rather than a composite, so the comparison of
 `(D ⋙ H).op ⋙ Γ` with `D.op ⋙ H.op ⋙ Γ` never unfolds it. -/
 noncomputable def isColimitGammaMapCocone {X : Scheme.{u}} {J : Type*} [Category J]
-    {D : J ⥤ AffineOver X} (c : Cone D) (H : AffineOver X ⥤ Scheme.{u})
+    {D : J ⥤ AlgebraicGeometry.AffineOver X} (c : Cone D) (H : AlgebraicGeometry.AffineOver X ⥤ Scheme.{u})
     (h : IsLimit (H.mapCone c)) [PreservesColimit (D ⋙ H).op Scheme.Γ] :
     IsColimit ((H.op ⋙ Scheme.Γ).mapCocone c.op) :=
   isColimitOfPreserves Scheme.Γ h.op
@@ -298,30 +298,30 @@ noncomputable def isColimitGammaMapCocone {X : Scheme.{u}} {J : Type*} [Category
 computed by global sections, so the algebra sections over `U` form a colimit. -/
 noncomputable def isColimitSectionsOverAffine
     (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.{u})
-    {J : Type*} [Category J] [IsConnected J]
-    {D : J ⥤ AffineOver X} (c : Cone D)
-    (hc : IsLimit ((IsAffineHomOver X).ι.mapCone c)) (U : X.affineOpens) :
+    {J : Type*} [Category J] [CategoryTheory.IsConnected J]
+    {D : J ⥤ AlgebraicGeometry.AffineOver X} (c : Cone D)
+    (hc : IsLimit ((AlgebraicGeometry.IsAffineHomOver X).ι.mapCone c)) (U : X.affineOpens) :
     IsColimit (((E.equivalence X).functor ⋙ (IsQuasicoherentAlgebra X).ι ⋙
       Under.forget X.sheaf ⋙ sheafToPresheaf _ _ ⋙
         (evaluation _ _).obj (.op U.val)).mapCocone c.op) := by
   letI : PreservesLimitsOfShape J (restrictOver U.val) :=
     preservesLimitsOfShape_of_natIso (pullbackRestrictOverIso U.val)
-  letI : PreservesColimit (D ⋙ (IsAffineHomOver X).ι ⋙ restrictOver U.val).op Scheme.Γ :=
-    @preservesColimit_Γ _ _ (D ⋙ (IsAffineHomOver X).ι ⋙ restrictOver U.val).op
+  letI : PreservesColimit (D ⋙ (AlgebraicGeometry.IsAffineHomOver X).ι ⋙ restrictOver U.val).op Scheme.Γ :=
+    @preservesColimit_Γ _ _ (D ⋙ (AlgebraicGeometry.IsAffineHomOver X).ι ⋙ restrictOver U.val).op
       (fun i => isAffine_restrictOver_obj U (D.obj i.unop))
-  have h0 : IsLimit (((IsAffineHomOver X).ι ⋙ restrictOver U.val).mapCone c) :=
+  have h0 : IsLimit (((AlgebraicGeometry.IsAffineHomOver X).ι ⋙ restrictOver U.val).mapCone c) :=
     isLimitOfPreserves (restrictOver U.val) hc
   exact IsColimit.mapCoconeEquiv (affineSectionsIso E X U.val)
-    (isColimitGammaMapCocone c ((IsAffineHomOver X).ι ⋙ restrictOver U.val) h0)
+    (isColimitGammaMapCocone c ((AlgebraicGeometry.IsAffineHomOver X).ι ⋙ restrictOver U.val) h0)
 
 /-- **The core transport.** A limit cone of schemes affine over `X`, over a connected index
 category, becomes a colimit cocone of quasi-coherent algebras under the anti-equivalence of
 [Stacks, Tag 01SA]. -/
 noncomputable def isColimit_of_isLimit_affineOver
     (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.{u})
-    {J : Type*} [Category J] [IsConnected J]
-    {D : J ⥤ AffineOver X} (c : Cone D)
-    (hc : IsLimit ((IsAffineHomOver X).ι.mapCone c)) :
+    {J : Type*} [Category J] [CategoryTheory.IsConnected J]
+    {D : J ⥤ AlgebraicGeometry.AffineOver X} (c : Cone D)
+    (hc : IsLimit ((AlgebraicGeometry.IsAffineHomOver X).ι.mapCone c)) :
     IsColimit (((E.equivalence X).functor ⋙
       (IsQuasicoherentAlgebra X).ι).mapCocone c.op) :=
   isColimitOfReflects (Under.forget X.sheaf)
@@ -352,7 +352,7 @@ lemma appLE_surjective_of_eq_preimage {X Y : Scheme.{u}} (f : X ⟶ Y)
 surjective. -/
 lemma isSurjective_map_of_isClosedImmersion
     (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.{u})
-    {Y Z : AffineOver X} (f : Y ⟶ Z) [IsClosedImmersion f.hom.left] :
+    {Y Z : AlgebraicGeometry.AffineOver X} (f : Y ⟶ Z) [IsClosedImmersion f.hom.left] :
     AlgebraSheaf.Hom.IsSurjective
       ((IsQuasicoherentAlgebra X).ι.map ((E.equivalence X).functor.map f.op)) := by
   apply isSurjective_of_affineSections
@@ -417,7 +417,7 @@ lemma isFinitePresentation_of_iso {S : Scheme.{u}} {A B : AlgebraSheaf S}
 
 /-- The algebra sheaf of an affine morphism of finite presentation is finitely presented. -/
 lemma pushforwardAlgebra_isFinitePresentation
-    {Y S : Scheme.{u}} (f : Y ⟶ S) [IsAffineHom f] (hf : FinitePresentation f) :
+    {Y S : Scheme.{u}} (f : Y ⟶ S) [IsAffineHom f] (hf : AlgebraicGeometry.FinitePresentation f) :
     (pushforwardAlgebra f).IsFinitePresentation := by
   intro U hU
   have : LocallyOfFinitePresentation f := hf.1
@@ -429,14 +429,14 @@ lemma pushforwardAlgebra_isFinitePresentation
 /-- The diagram of quasi-coherent algebras attached to an inverse system of schemes affine over
 `X` by the anti-equivalence of [Stacks, Tag 01SA]. -/
 noncomputable def transportedDiagram (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.{u})
-    {J : Type (u + 1)} [Preorder J] (D : Jᵒᵖ ⥤ AffineOver X) : J ⥤ AlgebraSheaf X :=
+    {J : Type (u + 1)} [Preorder J] (D : Jᵒᵖ ⥤ AlgebraicGeometry.AffineOver X) : J ⥤ AlgebraSheaf X :=
   (opOpEquivalence J).symm.functor ⋙ D.op ⋙ (E.equivalence X).functor ⋙
     (IsQuasicoherentAlgebra X).ι
 
 /-- The value of `transportedDiagram` at `i` is the quasi-coherent algebra attached to
 `D.obj (op i)`. -/
 lemma transportedDiagram_obj (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.{u})
-    {J : Type (u + 1)} [Preorder J] (D : Jᵒᵖ ⥤ AffineOver X) (i : J) :
+    {J : Type (u + 1)} [Preorder J] (D : Jᵒᵖ ⥤ AlgebraicGeometry.AffineOver X) (i : J) :
     (transportedDiagram E X D).obj i =
       (IsQuasicoherentAlgebra X).ι.obj
         ((E.equivalence X).functor.obj (.op (D.obj (.op i)))) :=
@@ -445,7 +445,7 @@ lemma transportedDiagram_obj (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.
 /-- The image under `transportedDiagram` of `i ≤ j` is the algebra map attached to the
 transition map `D.map (homOfLE h).op`. -/
 lemma transportedDiagram_map (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.{u})
-    {J : Type (u + 1)} [Preorder J] (D : Jᵒᵖ ⥤ AffineOver X) {i j : J} (h : i ≤ j) :
+    {J : Type (u + 1)} [Preorder J] (D : Jᵒᵖ ⥤ AlgebraicGeometry.AffineOver X) {i j : J} (h : i ≤ j) :
     (transportedDiagram E X D).map (homOfLE h) =
       (IsQuasicoherentAlgebra X).ι.map
         ((E.equivalence X).functor.map (D.map (homOfLE h).op).op) :=
@@ -454,7 +454,7 @@ lemma transportedDiagram_map (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.
 /-- The cocone on `transportedDiagram` obtained from a cone of the inverse system, with its
 vertex transported along an isomorphism. -/
 noncomputable def transportedCocone (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.{u})
-    {J : Type (u + 1)} [Preorder J] {D : Jᵒᵖ ⥤ AffineOver X} (c : Cone D)
+    {J : Type (u + 1)} [Preorder J] {D : Jᵒᵖ ⥤ AlgebraicGeometry.AffineOver X} (c : Cone D)
     {A : AlgebraSheaf X}
     (i : (IsQuasicoherentAlgebra X).ι.obj ((E.equivalence X).functor.obj (.op c.pt)) ⟶ A)
     [IsIso i] : Cocone (transportedDiagram E X D) :=
@@ -463,7 +463,7 @@ noncomputable def transportedCocone (E : AffineAlgebraAntiEquivalence.{u}) (X : 
 
 /-- The vertex of `transportedCocone E X c i` is `A`. -/
 lemma transportedCocone_pt (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.{u})
-    {J : Type (u + 1)} [Preorder J] {D : Jᵒᵖ ⥤ AffineOver X} (c : Cone D)
+    {J : Type (u + 1)} [Preorder J] {D : Jᵒᵖ ⥤ AlgebraicGeometry.AffineOver X} (c : Cone D)
     {A : AlgebraSheaf X}
     (i : (IsQuasicoherentAlgebra X).ι.obj ((E.equivalence X).functor.obj (.op c.pt)) ⟶ A)
     [IsIso i] : (transportedCocone E X c i).pt = A :=
@@ -472,9 +472,9 @@ lemma transportedCocone_pt (E : AffineAlgebraAntiEquivalence.{u}) (X : Scheme.{u
 /-- The transported cocone is colimiting.  This is `isColimit_of_isLimit_affineOver` reindexed
 along `Jᵒᵖᵒᵖ ≌ J` and transported along the isomorphism of vertices. -/
 noncomputable def isColimitTransportedCocone (E : AffineAlgebraAntiEquivalence.{u})
-    (X : Scheme.{u}) {J : Type (u + 1)} [Preorder J] [IsConnected Jᵒᵖ]
-    {D : Jᵒᵖ ⥤ AffineOver X} (c : Cone D)
-    (hcOver : IsLimit ((IsAffineHomOver X).ι.mapCone c)) {A : AlgebraSheaf X}
+    (X : Scheme.{u}) {J : Type (u + 1)} [Preorder J] [CategoryTheory.IsConnected Jᵒᵖ]
+    {D : Jᵒᵖ ⥤ AlgebraicGeometry.AffineOver X} (c : Cone D)
+    (hcOver : IsLimit ((AlgebraicGeometry.IsAffineHomOver X).ι.mapCone c)) {A : AlgebraSheaf X}
     (i : (IsQuasicoherentAlgebra X).ι.obj ((E.equivalence X).functor.obj (.op c.pt)) ⟶ A)
     [IsIso i] : IsColimit (transportedCocone E X c i) :=
   show IsColimit
@@ -515,9 +515,9 @@ theorem exists_isColimit_finite_finitePresentation_of_finiteLimitPresentation
   let _ : Preorder P.indexType := P.indexPreorder
   have : Nonempty P.indexType := P.indexNonempty
   have : IsDirected P.indexType (· ≤ ·) := P.indexDirected
-  have : IsConnected P.indexTypeᵒᵖ := IsCofiltered.isConnected _
-  let D : P.indexTypeᵒᵖ ⥤ AffineOver X :=
-    (IsAffineHomOver X).lift
+  have : CategoryTheory.IsConnected P.indexTypeᵒᵖ := IsCofiltered.isConnected _
+  let D : P.indexTypeᵒᵖ ⥤ AlgebraicGeometry.AffineOver X :=
+    (AlgebraicGeometry.IsAffineHomOver X).lift
       (Over.lift P.diagram P.structureMap)
       (fun i => (P.stageFinite i).toIsAffineHom)
   let p (i : P.indexTypeᵒᵖ) : Y ⟶ D.obj i :=
@@ -529,7 +529,7 @@ theorem exists_isColimit_finite_finitePresentation_of_finiteLimitPresentation
   let c : Cone D := Cone.mk Y
     { app := p
       naturality := fun _ _ g => by simpa using (hp g).symm }
-  have hcOver : IsLimit ((IsAffineHomOver X).ι.mapCone c) := by
+  have hcOver : IsLimit ((AlgebraicGeometry.IsAffineHomOver X).ι.mapCone c) := by
     change IsLimit (Over.liftCone P.diagram P.structureMap
       (Cone.mk Y.obj.left P.limitCone) Y.obj.hom
       (fun i => (P.compatible i).symm))
@@ -571,7 +571,7 @@ noncomputable def finiteLimitPresentationOfIsFinite {X S : Scheme.{u}} (f : X �
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   have : CompactSpace X := by rw [← quasiCompact_iff_compactSpace f]; infer_instance
   choose I hpre hnon hdir D t p hc hcomp hstage hclosed hpclosed using
-    exists_isLimit_finitePresentation_closedImmersion f
+    AlgebraicGeometry.exists_isLimit_finitePresentation_closedImmersion f
   letI : Preorder I := hpre
   haveI : Nonempty I := hnon
   haveI : IsDirected I (· ≤ ·) := hdir
@@ -580,7 +580,7 @@ noncomputable def finiteLimitPresentationOfIsFinite {X S : Scheme.{u}} (f : X �
   haveI (i : I) : LocallyOfFiniteType (t.app (op i)) := by
     have : LocallyOfFinitePresentation (t.app (op i)) := (hstage (op i)).1.1
     infer_instance
-  have hev := eventually_isFinite_of_isLimit_of_isIntegral (F := D) (p := t)
+  have hev := AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral (F := D) (p := t)
     (c := Cone.mk X p) hc f
     (fun i => by simpa using (congrArg (fun n => n.app (op i)) hcomp).symm)
     (haffine := fun h => by
@@ -624,7 +624,7 @@ noncomputable def finiteLimitPresentationOfIsFinite {X S : Scheme.{u}} (f : X �
         let j : Jᵒᵖ := op (ULift.up ⟨i₀, le_rfl⟩)
         have : IsClosedImmersion (p'.app j) := hpclosed (incl.obj j)
         obtain ⟨V, hV, hVU⟩ :=
-          exists_isCompact_preimage_eq_of_isClosedImmersion (p'.app j) U hU
+          AlgebraicGeometry.exists_isCompact_preimage_eq_of_isClosedImmersion (p'.app j) U hU
         exact ⟨j, V, hV, hVU⟩
       stageFinite := fun j => hi₀ _ j.unop.down.property
       stageFinitePresentation := fun j => (hstage (op (idx j.unop))).1

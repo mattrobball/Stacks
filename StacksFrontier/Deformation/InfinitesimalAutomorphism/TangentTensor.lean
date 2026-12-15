@@ -114,11 +114,12 @@ therefore formed at the lift's own value, and only then transported along
 * [Stacks Project, Tag 06JY](https://stacks.math.columbia.edu/tag/06JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w u₁ v₁ z
 
@@ -999,3 +1000,4 @@ end Tensor
 end Deformation
 
 end
+end Stacks

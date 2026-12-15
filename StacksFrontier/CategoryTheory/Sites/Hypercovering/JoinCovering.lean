@@ -81,20 +81,20 @@ from `Y` to `K_m ⨯ K_n` is a pair of morphisms, hence by Tag 017L a pair of mo
 the two complementary faces of `Δ[m + n + 1]`. -/
 def representableByJoinEnds (K : SimplicialObject D) (m n : ℕ)
     [HasBinaryProduct (K.obj (op ⦋m⦌)) (K.obj (op ⦋n⦌))] :
-    (homPresheaf K (joinEnds.{v'} m n : SSet.{v'})).RepresentableBy
+    (homPresheaf K (Stacks.SSet.stdSimplex.joinEnds.{v'} m n : SSet.{v'})).RepresentableBy
       (K.obj (op ⦋m⦌) ⨯ K.obj (op ⦋n⦌)) where
   homEquiv {Y} :=
     (prodHomEquiv Y _ _).trans
       (((representableByStdSimplex K m).homEquiv.prodCongr
         (representableByStdSimplex K n).homEquiv).trans
-          (joinEndsHomEquiv m n (K ⋙ coyoneda.obj (op Y))).symm)
+          (Stacks.SSet.stdSimplex.joinEndsHomEquiv m n (K ⋙ coyoneda.obj (op Y))).symm)
   homEquiv_comp {Y Y'} f g := by
-    change joinEndsDesc m n ((representableByStdSimplex K m).homEquiv ((f ≫ g) ≫ prod.fst))
+    change Stacks.SSet.stdSimplex.joinEndsDesc m n ((representableByStdSimplex K m).homEquiv ((f ≫ g) ≫ prod.fst))
         ((representableByStdSimplex K n).homEquiv ((f ≫ g) ≫ prod.snd)) =
-      joinEndsDesc m n ((representableByStdSimplex K m).homEquiv (g ≫ prod.fst))
+      Stacks.SSet.stdSimplex.joinEndsDesc m n ((representableByStdSimplex K m).homEquiv (g ≫ prod.fst))
           ((representableByStdSimplex K n).homEquiv (g ≫ prod.snd)) ≫
         Functor.whiskerLeft K (coyoneda.map f.op)
-    rw [joinEndsDesc_comp, Category.assoc, Category.assoc,
+    rw [Stacks.SSet.stdSimplex.joinEndsDesc_comp, Category.assoc, Category.assoc,
       (representableByStdSimplex K m).homEquiv_comp f (g ≫ prod.fst),
       (representableByStdSimplex K n).homEquiv_comp f (g ≫ prod.snd)]
     rfl
@@ -104,7 +104,7 @@ theorem homEquiv_representableByJoinEnds (K : SimplicialObject D) (m n : ℕ)
     [HasBinaryProduct (K.obj (op ⦋m⦌)) (K.obj (op ⦋n⦌))] {Y : D}
     (f : Y ⟶ K.obj (op ⦋m⦌) ⨯ K.obj (op ⦋n⦌)) :
     (representableByJoinEnds K m n).homEquiv f =
-      joinEndsDesc m n ((representableByStdSimplex K m).homEquiv (f ≫ prod.fst))
+      Stacks.SSet.stdSimplex.joinEndsDesc m n ((representableByStdSimplex K m).homEquiv (f ≫ prod.fst))
         ((representableByStdSimplex K n).homEquiv (f ≫ prod.snd)) :=
   rfl
 
@@ -170,7 +170,7 @@ theorem isCoveringOver_subcomplexRestriction (hK : IsHypercovering J K) (N : ℕ
 two complementary faces. -/
 abbrev joinProdLift [HasBinaryProduct (K.obj (op ⦋m⦌)) (K.obj (op ⦋n⦌))] :
     K.obj (op ⦋m + n + 1⦌) ⟶ K.obj (op ⦋m⦌) ⨯ K.obj (op ⦋n⦌) :=
-  prod.lift (K.map (joinFst m n).op) (K.map (joinSnd m n).op)
+  prod.lift (K.map (Stacks.SSet.stdSimplex.joinFst m n).op) (K.map (Stacks.SSet.stdSimplex.joinSnd m n).op)
 
 omit [HasPullbacks C] in
 /-- The universal element of the Yoneda representation of `K_{m + n + 1}`, restricted along the
@@ -178,14 +178,14 @@ inclusion of the two complementary faces, is the pair of the universal elements 
 `K_n` twisted by the two face maps of `K`. -/
 theorem homEquiv_joinProdLift [HasBinaryProduct (K.obj (op ⦋m⦌)) (K.obj (op ⦋n⦌))] :
     (representableByJoinEnds K m n).homEquiv (joinProdLift K m n) =
-      (joinEnds.{max w v} m n).ι ≫
+      (Stacks.SSet.stdSimplex.joinEnds.{max w v} m n).ι ≫
         (representableByStdSimplex K (m + n + 1)).homEquiv
           (𝟙 (K.obj (op ⦋m + n + 1⦌))) := by
   rw [homEquiv_representableByJoinEnds]
-  refine (joinEnds_hom_ext m n ?_ ?_).symm
-  · rw [joinFstInclusion_comp_ι_assoc, joinFstInclusion_comp_joinEndsDesc]
+  refine (Stacks.SSet.stdSimplex.joinEnds_hom_ext m n ?_ ?_).symm
+  · rw [Stacks.SSet.stdSimplex.joinFstInclusion_comp_ι_assoc, Stacks.SSet.stdSimplex.joinFstInclusion_comp_joinEndsDesc]
     exact map_comp_homEquiv_representableByStdSimplex K _ (prod.lift_fst _ _)
-  · rw [joinSndInclusion_comp_ι_assoc, joinSndInclusion_comp_joinEndsDesc]
+  · rw [Stacks.SSet.stdSimplex.joinSndInclusion_comp_ι_assoc, Stacks.SSet.stdSimplex.joinSndInclusion_comp_joinEndsDesc]
     exact map_comp_homEquiv_representableByStdSimplex K _ (prod.lift_snd _ _)
 
 /-- **The two complementary faces of a hypercovering form a covering morphism.** For a
@@ -198,14 +198,14 @@ exactly as in `isCoveringOver_delta`. -/
 theorem isCoveringOver_joinProdLift (hK : IsHypercovering J K)
     [HasBinaryProduct (K.obj (op ⦋m⦌)) (K.obj (op ⦋n⦌))] :
     IsCoveringOver J (joinProdLift K m n) := by
-  have hface : (representableByJoinEnds K m n).homEquiv.symm ((joinEnds m n).ι ≫
+  have hface : (representableByJoinEnds K m n).homEquiv.symm ((Stacks.SSet.stdSimplex.joinEnds m n).ι ≫
       (representableByStdSimplex K (m + n + 1)).homEquiv (𝟙 (K.obj (op ⦋m + n + 1⦌)))) =
       joinProdLift K m n :=
     (representableByJoinEnds K m n).homEquiv.injective (by
       rw [Equiv.apply_symm_apply]
       exact (homEquiv_joinProdLift K m n).symm)
   rw [← hface]
-  exact isCoveringOver_subcomplexRestriction J K hK (m + n + 1) (joinEnds m n)
+  exact isCoveringOver_subcomplexRestriction J K hK (m + n + 1) (Stacks.SSet.stdSimplex.joinEnds m n)
     (representableByJoinEnds K m n)
 
 end Join

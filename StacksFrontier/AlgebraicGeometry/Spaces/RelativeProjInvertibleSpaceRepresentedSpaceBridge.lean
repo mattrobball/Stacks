@@ -45,7 +45,8 @@ statement exceeds the heartbeat budget at `whnf`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -54,8 +55,9 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The algebraic space represented by `U` is the anonymous-constructor spelling used by
 `AlgebraicGeometry.Space.representedSpaceMap`. -/
@@ -71,6 +73,7 @@ theorem yonedaSpace_eq_representedAlgebraicSpace :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -162,3 +165,4 @@ theorem chartSourceIso_eq_value (d : ℤ) :
   rfl
 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+end Stacks

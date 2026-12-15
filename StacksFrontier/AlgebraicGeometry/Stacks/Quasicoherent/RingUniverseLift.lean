@@ -73,8 +73,8 @@ universe m s t
 
 /-- The universe lift `SheafOfModules.uliftForPresentation` of a sheaf of modules by an amount
 already contained in the universe of its sections is isomorphic to the sheaf itself. -/
-noncomputable def uliftForPresentationSelfIso' (M : SheafOfModules.{max t m} R) :
-    uliftForPresentation.{u, v, r, max t m, t} M ≅ M :=
+noncomputable def _root_.Stacks.SheafOfModules.uliftForPresentationSelfIso' (M : SheafOfModules.{max t m} R) :
+    Stacks.SheafOfModules.uliftForPresentation.{u, v, r, max t m, t} M ≅ M :=
   (SheafOfModules.fullyFaithfulForget R).preimageIso
     (PresheafOfModules.isoMk
       (fun X ↦ (ULift.moduleEquiv (R := R.obj.obj X) (M := M.val.obj X)).toModuleIso)
@@ -82,9 +82,9 @@ noncomputable def uliftForPresentationSelfIso' (M : SheafOfModules.{max t m} R) 
 
 /-- Two successive universe lifts of the sections of a sheaf of modules compose to the lift by
 the larger amount. -/
-noncomputable def uliftForPresentationCompIso (M : SheafOfModules.{m} R) :
-    uliftForPresentation.{u, v, r, max s m, t} (uliftForPresentation.{u, v, r, m, s} M) ≅
-      uliftForPresentation.{u, v, r, m, max t s} M :=
+noncomputable def _root_.Stacks.SheafOfModules.uliftForPresentationCompIso (M : SheafOfModules.{m} R) :
+    Stacks.SheafOfModules.uliftForPresentation.{u, v, r, max s m, t} (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, s} M) ≅
+      Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max t s} M :=
   (SheafOfModules.fullyFaithfulForget R).preimageIso
     (PresheafOfModules.isoMk
       (fun X ↦ (ULift.moduleEquiv (R := R.obj.obj X)
@@ -94,43 +94,43 @@ noncomputable def uliftForPresentationCompIso (M : SheafOfModules.{m} R) :
       (by intro X Y f; ext x; rfl))
 
 /-- Raising the universe of the sections commutes with restriction to a slice site. -/
-theorem uliftForPresentation_over (M : SheafOfModules.{m} R) (Z : C) :
-    (uliftForPresentation.{u, v, r, m, t} M).over Z =
-      uliftForPresentation.{max u v, v, r, m, t} (M.over Z) :=
+theorem _root_.Stacks.SheafOfModules.uliftForPresentation_over (M : SheafOfModules.{m} R) (Z : C) :
+    (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, t} M).over Z =
+      Stacks.SheafOfModules.uliftForPresentation.{max u v, v, r, m, t} (M.over Z) :=
   rfl
 
 /-- A presentation of a module by generators and relations, whose generator and target are
 isomorphic to the expected ones, is a global presentation. -/
-private theorem hasGlobalPresentation_of_isos {M : SheafOfModules.{m} R}
+private theorem _root_.Stacks.SheafOfModules.hasGlobalPresentation_of_isos {M : SheafOfModules.{m} R}
     {I K : Type (max u v r m)} {P Q X T : SheafOfModules.{max u v r m} R}
-    (γ : uliftForPresentation.{u, v, r, r, max u v m} (unit R) ≅ X)
-    (δ : T ≅ uliftForPresentation.{u, v, r, m, max u v r} M)
+    (γ : Stacks.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v m} (unit R) ≅ X)
+    (δ : T ≅ Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M)
     {ι : ∀ _ : I, X ⟶ P} {κ : ∀ _ : K, X ⟶ Q} (hP : IsColimit (Cofan.mk P ι))
     (hQ : IsColimit (Cofan.mk Q κ)) {a : Q ⟶ P} {b : P ⟶ T} (hab : a ≫ b = 0)
-    (hb : IsColimit (CokernelCofork.ofπ b hab)) : M.HasGlobalPresentation :=
+    (hb : IsColimit (CokernelCofork.ofπ b hab)) : (Stacks.SheafOfModules.HasGlobalPresentation M) :=
   ⟨I, K, P, Q, fun i ↦ γ.hom ≫ ι i, fun k ↦ γ.hom ≫ κ k,
-    ⟨isColimit_cofan_comp_iso γ ι hP⟩, ⟨isColimit_cofan_comp_iso γ κ hQ⟩,
+    ⟨Stacks.CategoryTheory.Limits.isColimit_cofan_comp_iso γ ι hP⟩, ⟨Stacks.CategoryTheory.Limits.isColimit_cofan_comp_iso γ κ hQ⟩,
     a, b ≫ δ.hom, by rw [← Category.assoc, hab, zero_comp], ⟨hb.ofIsoColimit (Cofork.ext δ rfl)⟩⟩
 
 /-- A global presentation of the universe lift of the sections gives one of the module itself. -/
-theorem HasGlobalPresentation.of_uliftForPresentation {M : SheafOfModules.{m} R}
-    (h : (uliftForPresentation.{u, v, r, m, max u v r} M).HasGlobalPresentation) :
-    M.HasGlobalPresentation := by
+theorem _root_.Stacks.SheafOfModules.HasGlobalPresentation.of_uliftForPresentation {M : SheafOfModules.{m} R}
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation M) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := h
-  exact hasGlobalPresentation_of_isos
-    ((uliftForPresentationSelfIso'.{u, v, r, m, max u v r m}
-      (uliftForPresentation.{u, v, r, r, max u v m} (unit R))).symm ≪≫
-        uliftForPresentationCompIso.{u, v, r, r, max u v m, max u v r m} (unit R))
-    (uliftForPresentationSelfIso'.{u, v, r, m, max u v r} _) hP hQ hab hb
+  exact Stacks.SheafOfModules.hasGlobalPresentation_of_isos
+    ((Stacks.SheafOfModules.uliftForPresentationSelfIso'.{u, v, r, m, max u v r m}
+      (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v m} (unit R))).symm ≪≫
+        Stacks.SheafOfModules.uliftForPresentationCompIso.{u, v, r, r, max u v m, max u v r m} (unit R))
+    (Stacks.SheafOfModules.uliftForPresentationSelfIso'.{u, v, r, m, max u v r} _) hP hQ hab hb
 
 /-- If the universe lift of the sections of a sheaf of modules is quasi-coherent, so is the
 module itself. -/
-theorem IsQuasicoherentOnSite.of_uliftForPresentation {M : SheafOfModules.{m} R}
-    (h : (uliftForPresentation.{u, v, r, m, max u v r} M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite where
+theorem _root_.Stacks.SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation {M : SheafOfModules.{m} R}
+    (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, max u v r} M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcover, hpres⟩ := h.locally_hasGlobalPresentation U
-    exact ⟨I, V, f, hcover, fun i ↦ HasGlobalPresentation.of_uliftForPresentation (hpres i)⟩
+    exact ⟨I, V, f, hcover, fun i ↦ Stacks.SheafOfModules.HasGlobalPresentation.of_uliftForPresentation (hpres i)⟩
 
 end SheafOfModules
 
@@ -368,8 +368,8 @@ theorem sheafRingULiftDown_uliftForPresentation
 /-- A global presentation descends along the universe lift of the coefficient rings. -/
 theorem hasGlobalPresentation_sheafRingULiftDown
     (M : SheafOfModules.{max u v r z} (structureSheafRingULift.{u, v, r, z} hset))
-    (h : M.HasGlobalPresentation) :
-    ((sheafRingULiftDown.{u, v, r, z, max u v r z} h𝒪 hset).obj M).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((sheafRingULiftDown.{u, v, r, z, max u v r z} h𝒪 hset).obj M)) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := h
   let D := sheafRingULiftDown.{u, v, r, z, max u v r z} h𝒪 hset
   let α := SheafOfModules.uliftForPresentationCompIso.{u, v, r, r, max u v z, max u v r z}
@@ -386,8 +386,8 @@ theorem hasGlobalPresentation_sheafRingULiftDown
 /-- Quasi-coherence descends along the universe lift of the coefficient rings. -/
 theorem isQuasicoherentOnSite_sheafRingULiftDown
     (M : SheafOfModules.{max u v r z} (structureSheafRingULift.{u, v, r, z} hset))
-    [M.IsQuasicoherentOnSite] :
-    ((sheafRingULiftDown.{u, v, r, z, max u v r z} h𝒪 hset).obj M).IsQuasicoherentOnSite where
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((sheafRingULiftDown.{u, v, r, z, max u v r z} h𝒪 hset).obj M)) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcover, hpres⟩ :=
       SheafOfModules.IsQuasicoherentOnSite.locally_hasGlobalPresentation (M := M) U
@@ -430,8 +430,8 @@ theorem sheafRingULiftUp_uliftForPresentation_unit :
 /-- A global presentation ascends along the universe lift of the coefficient rings. -/
 theorem hasGlobalPresentation_sheafRingULiftUp
     (N : SheafOfModules.{max u v r z} (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
-    (h : N.HasGlobalPresentation) :
-    ((sheafRingULiftUp.{u, v, r, z, max u v r z} h𝒪 hset).obj N).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation N)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((sheafRingULiftUp.{u, v, r, z, max u v r z} h𝒪 hset).obj N)) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := h
   let U := sheafRingULiftUp.{u, v, r, z, max u v r z} h𝒪 hset
   let α := SheafOfModules.uliftForPresentationCompIso.{u, v, r, r, max u v z, max u v r z}
@@ -448,8 +448,8 @@ theorem hasGlobalPresentation_sheafRingULiftUp
 /-- Quasi-coherence ascends along the universe lift of the coefficient rings. -/
 theorem isQuasicoherentOnSite_sheafRingULiftUp
     (N : SheafOfModules.{max u v r z} (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
-    [N.IsQuasicoherentOnSite] :
-    ((sheafRingULiftUp.{u, v, r, z, max u v r z} h𝒪 hset).obj N).IsQuasicoherentOnSite where
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite N)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((sheafRingULiftUp.{u, v, r, z, max u v r z} h𝒪 hset).obj N)) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcover, hpres⟩ :=
       SheafOfModules.IsQuasicoherentOnSite.locally_hasGlobalPresentation (M := N) U

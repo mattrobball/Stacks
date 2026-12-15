@@ -87,7 +87,8 @@ scheme is available at all.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 attribute [local instance] HasDerivedCategory.standard
@@ -132,36 +133,37 @@ public instance natToLiftedIndex_final : (natToLiftedIndex.{v}).Final :=
 /-- The index category of a lifted inverse sequence is connected: it is equivalent to the
 cofiltered category `ℕᵒᵖ`. -/
 public instance isConnected_liftedSequenceIndex :
-    IsConnected (ULiftHom.{v} (ULift.{v} ℕᵒᵖ)) :=
-  have : IsConnected ℕ := IsFiltered.isConnected ℕ
-  have : IsConnected (ℕᵒᵖ) := isConnected_op
+    CategoryTheory.IsConnected (ULiftHom.{v} (ULift.{v} ℕᵒᵖ)) :=
+  have : CategoryTheory.IsConnected ℕ := IsFiltered.isConnected ℕ
+  have : CategoryTheory.IsConnected (ℕᵒᵖ) := isConnected_op
   isConnected_of_equivalent (ULiftHomULiftCategory.equiv ℕᵒᵖ)
 
 end CategoryTheory.Pro
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `D^b_{Coh}(𝒪_X)` as a property of objects of `D(𝒪_X)`: cohomologically bounded, with
 coherent cohomology sheaves. -/
-public abbrev boundedCoherentDerived (X : Scheme.{u}) :=
-  DerivedCategoryB.derivedCategoryBBounded (fun M : X.Modules => M.IsCoherent)
+public abbrev boundedCoherentDerived (X : AlgebraicGeometry.Scheme.{u}) :=
+  DerivedCategoryB.derivedCategoryBBounded (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))
 
 /-- The bounded derived category `D^b_{Coh}(𝒪_X)` of `𝒪_X`-modules with coherent cohomology. -/
-public abbrev BoundedCoherentDerived (X : Scheme.{u}) :=
+public abbrev BoundedCoherentDerived (X : AlgebraicGeometry.Scheme.{u}) :=
   (boundedCoherentDerived X).FullSubcategory
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Restriction `j^* : D^b_{Coh}(𝒪_X) ⥤ D(𝒪_U)` along an open immersion `j : U ⟶ X`. -/
-public abbrev restrictBoundedCoherent (j : U ⟶ X) [IsOpenImmersion j] :
+public abbrev restrictBoundedCoherent (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
     BoundedCoherentDerived X ⥤ DerivedCategory U.Modules :=
-  (boundedCoherentDerived X).ι ⋙ (Scheme.Modules.restrictFunctor j).mapDerivedCategory
+  (boundedCoherentDerived X).ι ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory
 
 /-- A **Deligne system** along an open immersion `j : U ⟶ X` of Noetherian schemes, after
 [Stacks, Section 0G2G]: an inverse system `(K_n)` in `D^b_{Coh}(𝒪_X)` identified with the
 system `(𝓘^n 𝓕^•)` of ideal-power subcomplexes of a bounded complex `𝓕^•` of coherent
 `𝒪_X`-modules, for a quasi-coherent ideal sheaf `𝓘` cutting out `X ∖ U`. -/
-public structure DeligneSystem (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X] where
+public structure DeligneSystem (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X] where
   /-- A quasi-coherent sheaf of ideals on `X`. -/
   idealSheaf : X.IdealSheafData
   /-- Its vanishing locus is the complement of `U`. -/
@@ -169,7 +171,7 @@ public structure DeligneSystem (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X
   /-- A complex of `𝒪_X`-modules. -/
   complex : CochainComplex X.Modules ℤ
   /-- Its terms are coherent. -/
-  isCoherent_complex : ∀ i : ℤ, (complex.X i).IsCoherent
+  isCoherent_complex : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (complex.X i))
   /-- It vanishes in low degrees. -/
   exists_isStrictlyGE : ∃ a : ℤ, complex.IsStrictlyGE a
   /-- It vanishes in high degrees. -/
@@ -184,15 +186,15 @@ public structure DeligneSystem (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X
 
 namespace DeligneSystem
 
-variable {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X] (D : DeligneSystem j)
+variable {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X] (D : DeligneSystem j)
 
 /-- The pro-object of `Pro-D^b_{Coh}(𝒪_X)` determined by a Deligne system. -/
-public abbrev proObject : ProSeq (BoundedCoherentDerived X) := ProSeq.of D.system
+public abbrev proObject : CategoryTheory.ProSeq (BoundedCoherentDerived X) := CategoryTheory.ProSeq.of D.system
 
 /-- The functor of points of the pro-object of a Deligne system is
 `L ↦ colim_n Hom_X(K_n, L)`. -/
 public lemma points_proObject :
-    D.proObject.points = Pro.coyonedaColim (Pro.liftedInverseSequence D.system) :=
+    D.proObject.points = CategoryTheory.Pro.coyonedaColim (CategoryTheory.Pro.liftedInverseSequence D.system) :=
   rfl
 
 section Restriction
@@ -205,18 +207,18 @@ variable (K : BoundedCoherentDerived U)
 restricts a morphism `K_n ⟶ L` to `U` and reads its source through the identification `e` of
 `K_n|_U` with `K`. -/
 public def restrictionLeg (i : (ULiftHom.{u + 1} (ULift.{u + 1} ℕᵒᵖ))ᵒᵖ) :
-    coyoneda.obj (op (D.system.obj (Pro.liftedIndexDown i))) ⟶
+    coyoneda.obj (op (D.system.obj (CategoryTheory.Pro.liftedIndexDown i))) ⟶
       restrictBoundedCoherent j ⋙
         coyoneda.obj (op ((boundedCoherentDerived U).ι.obj K)) :=
-  coyonedaEquiv.symm (e.inv.app (Pro.liftedIndexDown i))
+  coyonedaEquiv.symm (e.inv.app (CategoryTheory.Pro.liftedIndexDown i))
 
 /-- The leg of the restriction cocone at the stage `n` sends `g : K_n ⟶ L` to the restriction
 of `g` to `U`, precomposed with the identification of `K` with `K_n|_U`. -/
 public lemma restrictionLeg_app_apply (i : (ULiftHom.{u + 1} (ULift.{u + 1} ℕᵒᵖ))ᵒᵖ)
     (L : BoundedCoherentDerived X)
-    (g : D.system.obj (Pro.liftedIndexDown i) ⟶ L) :
+    (g : D.system.obj (CategoryTheory.Pro.liftedIndexDown i) ⟶ L) :
     (D.restrictionLeg K e i).app L g =
-      e.inv.app (Pro.liftedIndexDown i) ≫ (restrictBoundedCoherent j).map g :=
+      e.inv.app (CategoryTheory.Pro.liftedIndexDown i) ≫ (restrictBoundedCoherent j).map g :=
   rfl
 
 /-- The naturality of `e` makes the restriction maps of
@@ -224,20 +226,20 @@ public lemma restrictionLeg_app_apply (i : (ULiftHom.{u + 1} (ULift.{u + 1} ℕ�
 system. -/
 public lemma restrictionLeg_naturality
     {i i' : (ULiftHom.{u + 1} (ULift.{u + 1} ℕᵒᵖ))ᵒᵖ} (f : i ⟶ i') :
-    coyoneda.map (D.system.map (Pro.liftedIndexDownMap f)).op ≫
+    coyoneda.map (D.system.map (CategoryTheory.Pro.liftedIndexDownMap f)).op ≫
         D.restrictionLeg K e i' = D.restrictionLeg K e i := by
-  have h : e.inv.app (Pro.liftedIndexDown i) =
-      e.inv.app (Pro.liftedIndexDown i') ≫ (restrictBoundedCoherent j).map
-        (D.system.map (Pro.liftedIndexDownMap f)) :=
-    (Category.id_comp _).symm.trans (e.inv.naturality (Pro.liftedIndexDownMap f))
+  have h : e.inv.app (CategoryTheory.Pro.liftedIndexDown i) =
+      e.inv.app (CategoryTheory.Pro.liftedIndexDown i') ≫ (restrictBoundedCoherent j).map
+        (D.system.map (CategoryTheory.Pro.liftedIndexDownMap f)) :=
+    (Category.id_comp _).symm.trans (e.inv.naturality (CategoryTheory.Pro.liftedIndexDownMap f))
   ext L g
-  change e.inv.app (Pro.liftedIndexDown i') ≫ (restrictBoundedCoherent j).map
-      (D.system.map (Pro.liftedIndexDownMap f) ≫ g) =
-    e.inv.app (Pro.liftedIndexDown i) ≫ (restrictBoundedCoherent j).map g
+  change e.inv.app (CategoryTheory.Pro.liftedIndexDown i') ≫ (restrictBoundedCoherent j).map
+      (D.system.map (CategoryTheory.Pro.liftedIndexDownMap f) ≫ g) =
+    e.inv.app (CategoryTheory.Pro.liftedIndexDown i) ≫ (restrictBoundedCoherent j).map g
   rw [Functor.map_comp, ← Category.assoc, ← h]
 
 public def restrictionCocone :
-    Cocone ((Pro.liftedInverseSequence D.system).op ⋙ coyoneda) where
+    Cocone ((CategoryTheory.Pro.liftedInverseSequence D.system).op ⋙ coyoneda) where
   pt := restrictBoundedCoherent j ⋙ coyoneda.obj (op ((boundedCoherentDerived U).ι.obj K))
   ι :=
     { app := fun i => D.restrictionLeg K e i
@@ -250,7 +252,7 @@ restriction of `g` to `U`, with its source read through the identification `e` o
 system with the constant system at `K`. Its bijectivity at every `L` is the content of
 [Stacks, Tag 0G2H]. -/
 public def restrictionNatTrans :
-    Pro.coyonedaColim (Pro.liftedInverseSequence D.system) ⟶
+    CategoryTheory.Pro.coyonedaColim (CategoryTheory.Pro.liftedInverseSequence D.system) ⟶
       restrictBoundedCoherent j ⋙
         coyoneda.obj (op ((boundedCoherentDerived U).ι.obj K)) :=
   colimit.desc _ (D.restrictionCocone K e)
@@ -259,11 +261,11 @@ public def restrictionNatTrans :
 `g : K_n ⟶ L` in `colim_n Hom_X(K_n, L)` it is `K ≅ K_n|_U ⟶ L|_U`. -/
 public lemma restrictionNatTrans_app_ι (i : (ULiftHom.{u + 1} (ULift.{u + 1} ℕᵒᵖ))ᵒᵖ)
     (L : BoundedCoherentDerived X)
-    (g : (Pro.liftedInverseSequence D.system).obj (unop i) ⟶ L) :
+    (g : (CategoryTheory.Pro.liftedInverseSequence D.system).obj (unop i) ⟶ L) :
     (D.restrictionNatTrans K e).app L
-        ((colimit.ι ((Pro.liftedInverseSequence D.system).op ⋙ coyoneda) i).app L g) =
-      e.inv.app (Pro.liftedIndexDown i) ≫ (restrictBoundedCoherent j).map g := by
-  have h : (colimit.ι ((Pro.liftedInverseSequence D.system).op ⋙ coyoneda) i) ≫
+        ((colimit.ι ((CategoryTheory.Pro.liftedInverseSequence D.system).op ⋙ coyoneda) i).app L g) =
+      e.inv.app (CategoryTheory.Pro.liftedIndexDown i) ≫ (restrictBoundedCoherent j).map g := by
+  have h : (colimit.ι ((CategoryTheory.Pro.liftedInverseSequence D.system).op ⋙ coyoneda) i) ≫
       D.restrictionNatTrans K e = D.restrictionLeg K e i :=
     colimit.ι_desc (D.restrictionCocone K e) i
   exact (congrFun (congrArg (fun t => t.app L) h) g).trans
@@ -296,7 +298,7 @@ variable {D} (V : D.Value)
 /-- The identification of [Stacks, Tag 0G2H] as an isomorphism of functors:
 `colim_n Mor_X(K_n, -) ≅ Mor_U(K, (-)|_U)`. -/
 public def homIso :
-    Pro.coyonedaColim (Pro.liftedInverseSequence D.system) ≅
+    CategoryTheory.Pro.coyonedaColim (CategoryTheory.Pro.liftedInverseSequence D.system) ≅
       restrictBoundedCoherent j ⋙
         coyoneda.obj (op ((boundedCoherentDerived U).ι.obj V.obj)) :=
   haveI := V.isIso_restrictionNatTrans
@@ -321,9 +323,9 @@ restriction map, by `AlgebraicGeometry.DeligneSystem.restrictionNatTrans_app_ι`
 -- (`@[stacks 01YB "first display"]`, Coherent/HomColimit/FirstDisplaySurjectivity.lean:356),
 -- and needs the devissage in `L` together with the Artin-Rees induction.
 public def homProEquiv (L : BoundedCoherentDerived X) :
-    (D.proObject ⟶ ProSeq.const.obj L) ≃
+    (D.proObject ⟶ CategoryTheory.ProSeq.const.obj L) ≃
       ((boundedCoherentDerived U).ι.obj V.obj ⟶ (restrictBoundedCoherent j).obj L) :=
-  (ProSeq.homConstEquiv D.proObject L).trans (V.homIso.app L).toEquiv
+  (CategoryTheory.ProSeq.homConstEquiv D.proObject L).trans (V.homIso.app L).toEquiv
 
 section Lifting
 
@@ -333,39 +335,39 @@ variable {E : DeligneSystem j} (W : E.Value)
 second Deligne system: it identifies the diagram `m ↦ colim_n Hom_X(K_n, L_m)` with the constant
 diagram at `Hom_U(K, L)`, because `(L_m|_U)` is the constant system at `L`. -/
 public def proHomDiagramIso :
-    Pro.liftedInverseSequence E.system ⋙
-        Pro.coyonedaColim (Pro.liftedInverseSequence D.system) ≅
+    CategoryTheory.Pro.liftedInverseSequence E.system ⋙
+        CategoryTheory.Pro.coyonedaColim (CategoryTheory.Pro.liftedInverseSequence D.system) ≅
       (Functor.const (ULiftHom.{u + 1} (ULift.{u + 1} ℕᵒᵖ))).obj
         ((boundedCoherentDerived U).ι.obj V.obj ⟶
           (boundedCoherentDerived U).ι.obj W.obj) :=
   NatIso.ofComponents
-    (fun i => V.homIso.app (E.system.obj (Pro.liftedIndexValue i)) ≪≫
+    (fun i => V.homIso.app (E.system.obj (CategoryTheory.Pro.liftedIndexValue i)) ≪≫
       (coyoneda.obj (op ((boundedCoherentDerived U).ι.obj V.obj))).mapIso
-        (W.constIso.app (Pro.liftedIndexValue i)))
+        (W.constIso.app (CategoryTheory.Pro.liftedIndexValue i)))
     (by
       intro i i' f
       have h2 : (restrictBoundedCoherent j).map
-            (E.system.map (Pro.liftedIndexValueMap f)) ≫
-            W.constIso.hom.app (Pro.liftedIndexValue i') =
-          W.constIso.hom.app (Pro.liftedIndexValue i) :=
-        (W.constIso.hom.naturality (Pro.liftedIndexValueMap f)).trans (Category.comp_id _)
+            (E.system.map (CategoryTheory.Pro.liftedIndexValueMap f)) ≫
+            W.constIso.hom.app (CategoryTheory.Pro.liftedIndexValue i') =
+          W.constIso.hom.app (CategoryTheory.Pro.liftedIndexValue i) :=
+        (W.constIso.hom.naturality (CategoryTheory.Pro.liftedIndexValueMap f)).trans (Category.comp_id _)
       have key : (restrictBoundedCoherent j ⋙
             coyoneda.obj (op ((boundedCoherentDerived U).ι.obj V.obj))).map
-              (E.system.map (Pro.liftedIndexValueMap f)) ≫
+              (E.system.map (CategoryTheory.Pro.liftedIndexValueMap f)) ≫
             (coyoneda.obj (op ((boundedCoherentDerived U).ι.obj V.obj))).map
-              (W.constIso.hom.app (Pro.liftedIndexValue i')) =
+              (W.constIso.hom.app (CategoryTheory.Pro.liftedIndexValue i')) =
           (coyoneda.obj (op ((boundedCoherentDerived U).ι.obj V.obj))).map
-            (W.constIso.hom.app (Pro.liftedIndexValue i)) := by
+            (W.constIso.hom.app (CategoryTheory.Pro.liftedIndexValue i)) := by
         rw [Functor.comp_map, ← Functor.map_comp, h2]
-      change (Pro.coyonedaColim (Pro.liftedInverseSequence D.system)).map
-            (E.system.map (Pro.liftedIndexValueMap f)) ≫
-          (V.homIso.hom.app (E.system.obj (Pro.liftedIndexValue i')) ≫
+      change (CategoryTheory.Pro.coyonedaColim (CategoryTheory.Pro.liftedInverseSequence D.system)).map
+            (E.system.map (CategoryTheory.Pro.liftedIndexValueMap f)) ≫
+          (V.homIso.hom.app (E.system.obj (CategoryTheory.Pro.liftedIndexValue i')) ≫
             (coyoneda.obj (op ((boundedCoherentDerived U).ι.obj V.obj))).map
-              (W.constIso.hom.app (Pro.liftedIndexValue i'))) =
-        V.homIso.hom.app (E.system.obj (Pro.liftedIndexValue i)) ≫
+              (W.constIso.hom.app (CategoryTheory.Pro.liftedIndexValue i'))) =
+        V.homIso.hom.app (E.system.obj (CategoryTheory.Pro.liftedIndexValue i)) ≫
           (coyoneda.obj (op ((boundedCoherentDerived U).ι.obj V.obj))).map
-            (W.constIso.hom.app (Pro.liftedIndexValue i))
-      rw [← Category.assoc, V.homIso.hom.naturality (E.system.map (Pro.liftedIndexValueMap f)),
+            (W.constIso.hom.app (CategoryTheory.Pro.liftedIndexValue i))
+      rw [← Category.assoc, V.homIso.hom.naturality (E.system.map (CategoryTheory.Pro.liftedIndexValueMap f)),
         Category.assoc, key])
 
 /-- At the stage `m`, the identification `proHomDiagramIso` carries a morphism `α : K ⟶ L` on
@@ -376,8 +378,8 @@ public lemma proHomDiagramIso_inv_app_apply (i : ULiftHom.{u + 1} (ULift.{u + 1}
     (α : (boundedCoherentDerived U).ι.obj V.obj ⟶
       (boundedCoherentDerived U).ι.obj W.obj) :
     (V.proHomDiagramIso W).inv.app i α =
-      V.homIso.inv.app (E.system.obj (Pro.liftedIndexValue i))
-        (α ≫ W.constIso.inv.app (Pro.liftedIndexValue i)) :=
+      V.homIso.inv.app (E.system.obj (CategoryTheory.Pro.liftedIndexValue i))
+        (α ≫ W.constIso.inv.app (CategoryTheory.Pro.liftedIndexValue i)) :=
   rfl
 
 /-- **Stacks Project, Tag 0G4L(1)**. Let `j : U ⟶ X` be an open immersion of Noetherian
@@ -395,7 +397,7 @@ public def proHomEquiv :
     (D.proObject ⟶ E.proObject) ≃
       ((boundedCoherentDerived U).ι.obj V.obj ⟶
         (boundedCoherentDerived U).ι.obj W.obj) :=
-  (ProSeq.ofHomEquiv D.system E.system).trans
+  (CategoryTheory.ProSeq.ofHomEquiv D.system E.system).trans
     ((HasLimit.isoOfNatIso (V.proHomDiagramIso W) ≪≫
       (limit.isLimit _).conePointUniqueUpToIso (isLimitConstCone _ _)).toEquiv)
 
@@ -406,3 +408,4 @@ end Value
 end DeligneSystem
 
 end AlgebraicGeometry
+end Stacks

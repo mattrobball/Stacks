@@ -102,15 +102,17 @@ immersion, an input to other tags rather than a clause of either.
 * [Stacks Project, Tag 09RP](https://stacks.math.columbia.edu/tag/09RP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z : AlgebraicSpaces B S hS}
 
 /-- **The direct image `i_*𝒪_Z`** of the structure sheaf of `Z` along a morphism `i : Z ⟶ X` of
@@ -202,7 +204,7 @@ an affine étale chart.**  This is the sections form, over the affine charts, of
 clause of Stacks 03MB. -/
 theorem surjective_pushforwardStructureProjection_val_app_of_isAffine (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
     Function.Surjective ((pushforwardStructureProjection B S hS i).val.app (op U)) := by
   rw [pushforwardStructureProjection_val_app_hom_eq]
   exact surjective_structureSharp_app_of_isAffine B S hS i hi U hU
@@ -233,7 +235,7 @@ This is the closed-immersion case of Stacks 03M9 for the structure sheaf, with n
 beyond the closed immersion. -/
 theorem isQuasicoherentOnSite_structureSheafPushforward (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) :
-    (structureSheafPushforward B S hS i).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (structureSheafPushforward B S hS i)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_structureSheafPushforward B S hS i hi)
 
@@ -251,11 +253,11 @@ This is the case of the structure sheaf along a closed immersion of the coherenc
 Stacks 07UH, and unlike the general case it needs no chart case of Stacks 03DW: see the module
 documentation. -/
 theorem isCoherent_structureSheafPushforward
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom) :
     IsCoherent B S hS X.obj X.property (structureSheafPushforward B S hS i) := by
   have hfact : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hX⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hX⟩
   have hepi : Epi (pushforwardStructureProjection B S hS i) :=
     epi_pushforwardStructureProjection B S hS i hi
   exact @isCoherent_of_epi_of_isQuasicoherentOnSite B S hS X.obj X.property hfact _ _
@@ -266,3 +268,4 @@ theorem isCoherent_structureSheafPushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

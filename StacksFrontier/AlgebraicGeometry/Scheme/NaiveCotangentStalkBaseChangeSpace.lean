@@ -71,7 +71,7 @@ namespace Stacks.NaiveCotangentStalkBaseChange
 open Stacks.SheafOfModules Stacks.NaiveCotangentAffineStalkLegs
 open Stacks.RelativeDifferentialStalk (algebraStalk)
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 variable {T : TopCat.{u}}
   (A B C : CategoryTheory.Sheaf (Opens.grothendieckTopology T) CommRingCat.{u})

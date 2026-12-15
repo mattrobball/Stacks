@@ -22,11 +22,12 @@ so `AlgebraicGeometry.Space.isIso_of_homEquiv_symm_eq_pullbackTensorIso` applies
 * [Stacks Project, Tag 08JF](https://stacks.math.columbia.edu/tag/08JF)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -50,8 +51,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 08JF, the invertibility for a perfect source.** For every morphism `g : X ⟶ Y` of
 algebraic spaces, every perfect `P` and every `M` in `D(𝒪_Y)`, the canonical map
@@ -67,3 +69,4 @@ theorem pullSheafHomComparisonIsIso : PullSheafHomComparisonIsIso B S hS := by
 end AlgebraicGeometry.Space
 
 end
+end Stacks

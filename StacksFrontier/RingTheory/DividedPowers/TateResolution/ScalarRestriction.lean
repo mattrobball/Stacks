@@ -47,6 +47,7 @@ formed in different lattices, need an argument.
 * [Stacks Project, Tag 09PG](https://stacks.math.columbia.edu/tag/09PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
@@ -136,3 +137,4 @@ end DividedPowerStructure
 end DividedPowers.TateResolution
 
 end
+end Stacks

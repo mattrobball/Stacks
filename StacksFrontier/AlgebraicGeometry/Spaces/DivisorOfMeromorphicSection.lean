@@ -570,17 +570,19 @@ For the second set the obstruction is structural rather than an API gap.
 * [Stacks Project, Tag 0EPV](https://stacks.math.columbia.edu/tag/0EPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u z
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-! ### Local finiteness of the prime divisors avoiding a nonempty open -/
@@ -592,7 +594,7 @@ A strictly larger irreducible closed subset of the complement would, together wi
 space, exhibit a chain of length two above the closure of the point. -/
 private theorem maximal_isIrreducible_closure_singleton {α : Type*} [TopologicalSpace α]
     [IrreducibleSpace α] {U : Set α} (hUopen : IsOpen U) (hUne : U.Nonempty) {ξ : α}
-    (hξ : ξ ∈ Uᶜ) (hcod : codimension (IrreducibleCloseds.closureSingleton ξ) = 1) :
+    (hξ : ξ ∈ Uᶜ) (hcod : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) = 1) :
     Maximal IsIrreducible (closure ({⟨ξ, hξ⟩} : Set ↥(Uᶜ : Set α))) := by
   have hemb : Topology.IsClosedEmbedding ((↑) : ↥(Uᶜ : Set α) → α) :=
     hUopen.isClosed_compl.isClosedEmbedding_subtypeVal
@@ -609,11 +611,11 @@ private theorem maximal_isIrreducible_closure_singleton {α : Type*} [Topologica
     exact Set.image_mono (hsub.trans subset_closure)
   have heq : closure {ξ} = C' := by
     by_contra hne
-    set Y : IrreducibleCloseds α := IrreducibleCloseds.closureSingleton ξ with hYdef
+    set Y : IrreducibleCloseds α := TopologicalSpace.IrreducibleCloseds.closureSingleton ξ with hYdef
     set Cc : IrreducibleCloseds α := ⟨C', hC'irr, hC'closed⟩ with hCcdef
     set Tp : IrreducibleCloseds α :=
       ⟨Set.univ, IrreducibleSpace.isIrreducible_univ α, isClosed_univ⟩ with hTpdef
-    have hYc : (Y : Set α) = closure {ξ} := IrreducibleCloseds.coe_closureSingleton ξ
+    have hYc : (Y : Set α) = closure {ξ} := TopologicalSpace.IrreducibleCloseds.coe_closureSingleton ξ
     have hYC : Y < Cc := by
       refine lt_of_le_of_ne ?_ fun h ↦ hne ?_
       · rw [← SetLike.coe_subset_coe, hYc]
@@ -683,7 +685,7 @@ statement carries it. Discharging `U` is the open part of Stacks 0EPS; the imple
 of this module say exactly what is missing for each of the lemma's two sets. -/
 @[stacks 0EPS "both sets: prime divisors whose generic points avoid a nonempty open"]
 theorem locallyFinite_primeDivisor_of_genericPoint_notMem
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hirr : IrreducibleSpace (points B S hS X)) (P : PrimeDivisor B S hS X → Prop)
     [DecidablePred P]
     (U : Set (points B S hS X)) (hUopen : IsOpen U) (hUne : U.Nonempty)
@@ -1009,7 +1011,7 @@ the set of prime divisors with nonzero coefficient is not determined by `ℒ` an
 without `hgen` the statement is false. See the implementation notes of this module. -/
 @[stacks 0EPS "the second set: the prime divisors with ord_{Z,ℒ}(s) ≠ 0 are locally finite"]
 theorem locallyFinite_divisorCoefficients_ne_zero
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hirr : IrreducibleSpace (points B S hS X)) (L : Modules.{u, max u z} B S hS X hX)
     (s : MeromorphicSection.{u, z} B S hS X hX L)
     (ratio : LocalRatioFamily.{u, z} B S hS hX hdec L)
@@ -1038,7 +1040,7 @@ module. -/
   the source comes from the hypothesis quadruple (U, hUopen, hUne, hgen), the open subspace over
   which s generates ℒ not being produced in this library"]
 def divisorOfSectionOfGenerating
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hirr : IrreducibleSpace (points B S hS X)) (L : Modules.{u, max u z} B S hS X hX)
     (s : MeromorphicSection.{u, z} B S hS X hX L)
     (ratio : LocalRatioFamily.{u, z} B S hS hX hdec L)
@@ -1054,3 +1056,4 @@ def divisorOfSectionOfGenerating
 end AlgebraicGeometry.Space
 
 end
+end Stacks

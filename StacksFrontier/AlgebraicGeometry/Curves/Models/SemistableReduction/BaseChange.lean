@@ -68,24 +68,24 @@ A smooth scheme over a field is geometrically normal ([Stacks, Tag 056T]), and f
 geometrically normal scheme `H⁰ = k` is equivalent to geometric irreducibility
 ([Stacks, Tag 0FD3]). -/
 @[ega "II 7.4.19" "partial"]
-theorem geometricallyIrreducible_of_smooth_of_isIso_globalSections (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.geometricallyIrreducible_of_smooth_of_isIso_globalSections (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] : GeometricallyIrreducible f :=
-  have h := (isIso_globalSections_tfae_geometricallyConnected_irreducible_integral k f
-    (isGeometricallyNormal_of_smooth f)).out 1 3
+  have h := (Stacks.AlgebraicGeometry.isIso_globalSections_tfae_geometricallyConnected_irreducible_integral k f
+    (Stacks.AlgebraicGeometry.isGeometricallyNormal_of_smooth f)).out 1 3
   h.mp ‹_›
 
 /-- **The base change of a smooth proper curve with `H⁰ = k` to a field extension is a curve.** -/
-instance isCurve_pullback_snd_of_isIso_globalSections (k k' : Type u) [Field k] [Field k']
-    [Algebra k k'] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f] [Smooth f]
+instance _root_.Stacks.AlgebraicGeometry.isCurve_pullback_snd_of_isIso_globalSections (k k' : Type u) [Field k] [Field k']
+    [Algebra k k'] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [IsProper f] [Smooth f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
-    IsCurve k' (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) :=
-  haveI := geometricallyIrreducible_of_smooth_of_isIso_globalSections k f
-  isCurve_pullback_snd k k' f
+    Stacks.AlgebraicGeometry.IsCurve k' (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) :=
+  haveI := Stacks.AlgebraicGeometry.geometricallyIrreducible_of_smooth_of_isIso_globalSections k f
+  Stacks.AlgebraicGeometry.isCurve_pullback_snd k k' f
 
 /-- **A base change of a projective morphism is projective**, for the second projection. -/
-theorem IsProjective.pullback_snd {X S S' : Scheme.{u}} {f : X ⟶ S} (g : S' ⟶ S)
-    (hf : IsProjective f) : IsProjective (pullback.snd f g) := by
+theorem _root_.Stacks.AlgebraicGeometry.IsProjective.pullback_snd {X S S' : Scheme.{u}} {f : X ⟶ S} (g : S' ⟶ S)
+    (hf : Stacks.AlgebraicGeometry.IsProjective f) : Stacks.AlgebraicGeometry.IsProjective (pullback.snd f g) := by
   obtain ⟨E, hq, hft, hqc, i, hi, hfac⟩ := hf.pullback_fst g
   refine ⟨E, hq, hft, hqc, (pullbackSymmetry f g).hom ≫ i, inferInstance, ?_⟩
   rw [Category.assoc, hfac, pullbackSymmetry_hom_comp_fst]
@@ -103,7 +103,7 @@ over `R'_𝔪` for every maximal ideal `𝔪` of `R'`: for every localization `A
 viewed inside `K'` as a discrete valuation ring with fraction field `K'`, `C'` has semistable
 reduction over `A` in the sense of [Stacks, Tag 0CDH]. -/
 def HasSemistableReductionAtMaximalIdeals {C' : Scheme.{u}} (c' : C' ⟶ Spec (.of K'))
-    [IsCurve K' c'] [Smooth c'] (hproj : IsProjective c')
+    [AlgebraicGeometry.IsCurve K' c'] [Smooth c'] (hproj : AlgebraicGeometry.IsProjective c')
     [IsIso ((Scheme.ΓSpecIso (.of K')).inv ≫ c'.appTop)] : Prop :=
   ∀ (𝔪 : Ideal (integralClosure R K')) [𝔪.IsMaximal] (A : Type u) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] [Algebra (integralClosure R K') A] [IsLocalization.AtPrime A 𝔪]

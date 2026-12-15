@@ -71,13 +71,15 @@ fibres belong to a different part of the chapter decomposition; they are used he
 * [Stacks Project, Tag 02NM](https://stacks.math.columbia.edu/tag/02NM)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory TopologicalSpace Function
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Function
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayFiber
 
@@ -85,10 +87,10 @@ namespace CohenMacaulayFiber
 is Cohen–Macaulay exactly when the corresponding relative fibre ring is Cohen–Macaulay. -/
 private theorem fiberLocalRing_isMaximalCohenMacaulay_iff
     {R T : Type u} [CommRing R] [CommRing T] [Algebra R T]
-    (hf : ∀ y : Spec (.of R), IsLocallyNoetherian
-      ((Spec.map (CommRingCat.ofHom (algebraMap R T))).fiber y)) (q : PrimeSpectrum T) :
-    let f : Spec (.of T) ⟶ Spec (.of R) :=
-      Spec.map (CommRingCat.ofHom (algebraMap R T))
+    (hf : ∀ y : AlgebraicGeometry.Spec (.of R), AlgebraicGeometry.IsLocallyNoetherian
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))).fiber y)) (q : PrimeSpectrum T) :
+    let f : AlgebraicGeometry.Spec (.of T) ⟶ AlgebraicGeometry.Spec (.of R) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))
     IsCohenMacaulayLocalRing ((f.fiber (f q)).presheaf.stalk (f.asFiber q)) ↔
       Module.IsMaximalCohenMacaulay
         (Localization.AtPrime (q.asIdeal.map (Ideal.Quotient.mk
@@ -101,8 +103,8 @@ private theorem fiberLocalRing_isMaximalCohenMacaulay_iff
 end CohenMacaulayFiber
 
 theorem fiber_local_dimension_eq_of_equidimensional
-    (k : Type u) [Field k] (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType q] {d : ℕ}
+    (k : Type u) [Field k] (Y : AlgebraicGeometry.Scheme.{u}) (q : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType q] {d : ℕ}
     (he : TopologicalSpace.Equidimensional Y)
     (hd : topologicalKrullDim Y = (d : WithBot ℕ∞)) (y : Y) :
     topologicalKrullDimAt Y y = (d : WithBot ℕ∞) := by
@@ -121,8 +123,8 @@ theorem fiber_local_dimension_eq_of_equidimensional
   exact (hconstant y).trans (hglobal.symm.trans hd)
 
 public theorem equidimensional_of_constant_fiber_local_dimension
-    (k : Type u) [Field k] (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType q] {d : ℕ}
+    (k : Type u) [Field k] (Y : AlgebraicGeometry.Scheme.{u}) (q : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType q] {d : ℕ}
     (hd : ∀ y : Y, topologicalKrullDimAt Y y = (d : WithBot ℕ∞)) :
     TopologicalSpace.Equidimensional Y := by
   intro Z hZ W hW
@@ -143,19 +145,19 @@ public theorem equidimensional_of_constant_fiber_local_dimension
   exact (hcomponent Z hZ).trans (hcomponent W hW).symm
 
 /-- The local rings of the fibre of a morphism locally of finite type are Noetherian. -/
-private instance isNoetherianRing_stalk_fiber {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) :
+private instance isNoetherianRing_stalk_fiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     IsNoetherianRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
   noetherianStalk_of_locallyNoetherian _ (isLocallyNoetherian_fiber_of_locallyOfFiniteType f _)
 
 /-- Fibre Cohen–Macaulayness at corresponding points of isomorphic arrows of finite type. -/
-private theorem fiberCM_iff_arrowIso {X S X' S' : Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ S')
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] (e : Arrow.mk f ≅ Arrow.mk g) (x : X) :
+private theorem fiberCM_iff_arrowIso {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ S')
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (e : Arrow.mk f ≅ Arrow.mk g) (x : X) :
     IsCohenMacaulayLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) ↔
       IsCohenMacaulayLocalRing
         ((g.fiber (g (e.hom.left x))).presheaf.stalk (g.asFiber (e.hom.left x))) := by
-  have : LocallyOfFiniteType (e.hom.left ≫ g) := inferInstance
-  have : LocallyOfFiniteType (f ≫ e.hom.right) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (e.hom.left ≫ g) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (f ≫ e.hom.right) := inferInstance
   have hcomp := isLocallyNoetherian_fiber_of_locallyOfFiniteType (e.hom.left ≫ g)
     (g (e.hom.left x))
   have hcomp' := isLocallyNoetherian_fiber_of_locallyOfFiniteType (f ≫ e.hom.right)
@@ -170,37 +172,37 @@ private theorem fiberCM_iff_arrowIso {X S X' S' : Scheme.{u}} (f : X ⟶ S) (g :
     noetherianStalk_of_locallyNoetherian _ hcomp
   have : IsLocalRing
       (((f ≫ e.hom.right).fiber (e.hom.right (f x))).presheaf.stalk
-        ((f ≫ e.hom.right).asFiber x)) := LocallyRingedSpace.isLocalRing _ _
+        ((f ≫ e.hom.right).asFiber x)) := AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
   have : IsLocalRing
       (((e.hom.left ≫ g).fiber (g (e.hom.left x))).presheaf.stalk
-        ((e.hom.left ≫ g).asFiber x)) := LocallyRingedSpace.isLocalRing _ _
+        ((e.hom.left ≫ g).asFiber x)) := AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
   exact localFiberCM_iff_arrowIso f g e
     (isLocallyNoetherian_fiber_of_locallyOfFiniteType f)
     (isLocallyNoetherian_fiber_of_locallyOfFiniteType g) x hcomp
 
 private theorem cohenMacaulayAt_resLE
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s))
     (U : S.affineOpens) (V : X.affineOpens) (e : V.val ≤ f ⁻¹ᵁ U.val)
     (x : V.val.toScheme) :
     Scheme.Hom.IsCohenMacaulayAt (f.resLE U.val V.val e)
       (fun s => isLocallyNoetherian_fiber_of_locallyOfFiniteType (f.resLE U.val V.val e) s) x := by
   let p := f.resLE U.val V.val e
-  have : IsAffine V.val.toScheme := V.property
-  have : IsAffine U.val.toScheme := U.property
-  have : Flat p := by
-    rw [HasRingHomProperty.iff_of_isAffine (P := @Flat)]
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.Flat p := by
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)]
     apply (RingHom.Flat.propertyIsLocal.respectsIso.arrow_mk_iso_iff
-      (arrowResLEAppIso f U.val V.val e)).mpr
+      (AlgebraicGeometry.arrowResLEAppIso f U.val V.val e)).mpr
     let _ := (f.appLE U.val V.val e).hom.toAlgebra
     exact RingHom.flat_algebraMap_iff.mpr (f.flat_appLE U.property V.property e)
-  let hf : ∀ s : S, IsLocallyNoetherian (f.fiber s) :=
+  let hf : ∀ s : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) :=
     fun s => isLocallyNoetherian_fiber_of_locallyOfFiniteType f s
   have hCMf : Scheme.Hom.IsCohenMacaulay f hf :=
     (isCohenMacaulay_iff_flat_and_fibers f hf).2 ⟨inferInstance, hCM⟩
   let j : V.val.toScheme ⟶ X := V.val.ι
-  have : IsOpenImmersion j := inferInstance
-  have : LocallyOfFiniteType j := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion j := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType j := inferInstance
   let g := j ≫ f
   have : IsNoetherianRing
       (((j ≫ f).fiber (f (j x))).presheaf.stalk ((j ≫ f).asFiber x)) :=
@@ -208,7 +210,7 @@ private theorem cohenMacaulayAt_resLE
       (isLocallyNoetherian_fiber_of_locallyOfFiniteType g _)
   have : IsLocalRing
       (((j ≫ f).fiber (f (j x))).presheaf.stalk ((j ≫ f).asFiber x)) :=
-    LocallyRingedSpace.isLocalRing _ _
+    AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
   have hCMg : IsCohenMacaulayLocalRing
       (((j ≫ f).fiber (f (j x))).presheaf.stalk ((j ≫ f).asFiber x)) :=
     (localFiberCM_iff_sourceOpenImmersion j f x (hf _)
@@ -222,7 +224,7 @@ private theorem cohenMacaulayAt_resLE
       (isLocallyNoetherian_fiber_of_locallyOfFiniteType (p ≫ U.val.ι) _)
   have : IsLocalRing
       (((p ≫ U.val.ι).fiber (U.val.ι (p x))).presheaf.stalk ((p ≫ U.val.ι).asFiber x)) :=
-    LocallyRingedSpace.isLocalRing _ _
+    AlgebraicGeometry.LocallyRingedSpace.isLocalRing _ _
   have hCMcomp : IsCohenMacaulayLocalRing
       (((p ≫ U.val.ι).fiber (U.val.ι (p x))).presheaf.stalk
         ((p ≫ U.val.ι).asFiber x)) := by
@@ -232,15 +234,15 @@ private theorem cohenMacaulayAt_resLE
     (isLocallyNoetherian_fiber_of_locallyOfFiniteType (p ≫ U.val.ι) _)
   change IsFlatAt p.toLRSHom.toShHom x ∧
       IsCohenMacaulayLocalRing ((p.fiber (p x)).presheaf.stalk (p.asFiber x))
-  exact ⟨(Flat.iff_flat_stalkMap p).mp inferInstance x, htarget.mpr hCMcomp⟩
+  exact ⟨(AlgebraicGeometry.Flat.iff_flat_stalkMap p).mp inferInstance x, htarget.mpr hCMcomp⟩
 
 private theorem fiberRingCM_chart
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s))
     (U : S.affineOpens) (V : X.affineOpens) (e : V.val ≤ f ⁻¹ᵁ U.val)
     (x : V.val.toScheme) :
     let p := f.resLE U.val V.val e
-    let q := (arrowIsoSpecΓOfIsAffine p).hom.left x
+    let q := (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine p).hom.left x
     letI : q.asIdeal.IsPrime := q.isPrime
     let R := Γ(U.val.toScheme, ⊤)
     let T := Γ(V.val.toScheme, ⊤)
@@ -251,16 +253,16 @@ private theorem fiberRingCM_chart
       (Localization.AtPrime (q.asIdeal.map (Ideal.Quotient.mk
         ((q.asIdeal.under R).map (algebraMap R T))))) := by
   let p := f.resLE U.val V.val e
-  have : IsAffine V.val.toScheme := V.property
-  have : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   let : Algebra Γ(U.val.toScheme, ⊤) Γ(V.val.toScheme, ⊤) := p.appTop.hom.toAlgebra
-  let g : Spec (.of Γ(V.val.toScheme, ⊤)) ⟶ Spec (.of Γ(U.val.toScheme, ⊤)) :=
-    Spec.map p.appTop
-  let E := arrowIsoSpecΓOfIsAffine p
+  let g : AlgebraicGeometry.Spec (.of Γ(V.val.toScheme, ⊤)) ⟶ AlgebraicGeometry.Spec (.of Γ(U.val.toScheme, ⊤)) :=
+    AlgebraicGeometry.Spec.map p.appTop
+  let E := AlgebraicGeometry.arrowIsoSpecΓOfIsAffine p
   let q := E.hom.left x
-  have : LocallyOfFinitePresentation p := inferInstance
-  have : LocallyOfFinitePresentation g :=
-    LocallyOfFinitePresentation.SpecMap_iff p.appTop |>.mpr p.finitePresentation_appTop
+  have : AlgebraicGeometry.LocallyOfFinitePresentation p := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g :=
+    AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff p.appTop |>.mpr p.finitePresentation_appTop
   have : (q.asIdeal).IsPrime := q.isPrime
   have hCMp := cohenMacaulayAt_resLE f hCM U V e x
   have hCMg : IsCohenMacaulayLocalRing
@@ -270,39 +272,39 @@ private theorem fiberRingCM_chart
     (hf := isLocallyNoetherian_fiber_of_locallyOfFiniteType g) q).mp hCMg
 
 private lemma fiberDimensionAt_specMap_hom {R B : CommRingCat.{u}}
-    (φ : R ⟶ B) (x : Spec B) [x.asIdeal.IsPrime] :
+    (φ : R ⟶ B) (x : AlgebraicGeometry.Spec B) [x.asIdeal.IsPrime] :
     topologicalKrullDimAt
-        ((Spec.map φ).fiber ((Spec.map φ) x)) ((Spec.map φ).asFiber x) =
+        ((AlgebraicGeometry.Spec.map φ).fiber ((AlgebraicGeometry.Spec.map φ) x)) ((AlgebraicGeometry.Spec.map φ).asFiber x) =
       (letI := φ.hom.toAlgebra
        Algebra.relativeDimensionAt R x.asIdeal) := by
   let _ := φ.hom.toAlgebra
-  rw [topologicalKrullDimAt_eq_of_homeomorph ((Spec.map φ).fiberHomeo _) _]
+  rw [topologicalKrullDimAt_eq_of_homeomorph ((AlgebraicGeometry.Spec.map φ).fiberHomeo _) _]
   unfold Algebra.relativeDimensionAt
   congr 1
-  exact Subtype.ext ((Spec.map φ).fiberι_asFiber x)
+  exact Subtype.ext ((AlgebraicGeometry.Spec.map φ).fiberι_asFiber x)
 
 private theorem fiberDimensionAt_resLE_eq_relativeDimensionAt
-    {X S : Scheme.{u}} (f : X ⟶ S) (U : S.affineOpens) (V : X.affineOpens)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : S.affineOpens) (V : X.affineOpens)
     (e : V.val ≤ f ⁻¹ᵁ U.val) (x : V.val.toScheme) :
     topologicalKrullDimAt (f.fiber (f (V.val.ι x))) (f.asFiber (V.val.ι x)) =
     let p := f.resLE U.val V.val e
-    let E := arrowIsoSpecΓOfIsAffine p
+    let E := AlgebraicGeometry.arrowIsoSpecΓOfIsAffine p
     let q := E.hom.left x
     letI : q.asIdeal.IsPrime := q.isPrime
     letI := p.appTop.hom.toAlgebra
     Algebra.relativeDimensionAt (Γ(U.val.toScheme, ⊤)) q.asIdeal := by
   let p := f.resLE U.val V.val e
-  have : IsAffine V.val.toScheme := V.property
-  have : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   let : Algebra Γ(U.val.toScheme, ⊤) Γ(V.val.toScheme, ⊤) := p.appTop.hom.toAlgebra
   let φ := p.appTop
-  let g := Spec.map φ
-  let E := arrowIsoSpecΓOfIsAffine p
-  have : IsOpenImmersion E.hom.left := inferInstance
-  have : IsOpenImmersion E.hom.right := inferInstance
+  let g := AlgebraicGeometry.Spec.map φ
+  let E := AlgebraicGeometry.arrowIsoSpecΓOfIsAffine p
+  have : AlgebraicGeometry.IsOpenImmersion E.hom.left := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion E.hom.right := inferInstance
   have h₁ := fiberDimensionAt_comp_embedding p E.hom.right
     E.hom.right.isOpenEmbedding.injective x
-  let K (m : V.val.toScheme ⟶ Spec (.of Γ(U.val.toScheme, ⊤))) : WithBot ℕ∞ :=
+  let K (m : V.val.toScheme ⟶ AlgebraicGeometry.Spec (.of Γ(U.val.toScheme, ⊤))) : WithBot ℕ∞ :=
     topologicalKrullDimAt (m.fiber (m x)) (m.asFiber x)
   have h₂ : K (p ≫ E.hom.right) = K (E.hom.left ≫ g) :=
     (congrArg K E.hom.w).symm
@@ -321,15 +323,15 @@ private theorem fiberDimensionAt_resLE_eq_relativeDimensionAt
           topologicalKrullDimAt ((p ≫ U.val.ι).fiber ((p ≫ U.val.ι) x))
           ((p ≫ U.val.ι).asFiber x) := h₅.symm
       _ = topologicalKrullDimAt ((j ≫ f).fiber ((j ≫ f) x)) ((j ≫ f).asFiber x) := by
-        rw [Scheme.Hom.resLE_comp_ι]
+        rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
       _ = topologicalKrullDimAt (f.fiber (f (j x))) (f.asFiber (j x)) := h₄
       _ = topologicalKrullDimAt (f.fiber (f (V.val.ι x))) (f.asFiber (V.val.ι x)) := rfl
   have : (E.hom.left x).asIdeal.IsPrime := (E.hom.left x).isPrime
   have hSpec := fiberDimensionAt_specMap_hom φ (E.hom.left x)
   exact h₆.symm.trans (hIso.trans hSpec)
 
-private lemma exists_nat_fiberDimensionAt {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] (x : X) :
+private lemma exists_nat_fiberDimensionAt {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) :
     ∃ n : ℕ, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       ((n : ℕ) : WithBot ℕ∞) := by
   have hc : ∃ U : S.affineOpens, ∃ V : X.affineOpens,
@@ -354,12 +356,12 @@ private lemma exists_nat_fiberDimensionAt {X S : Scheme.{u}}
   rw [fiberDimensionAt_eq_relativeDimensionAt_chart f U' V' hVU x hxV]
   exact hn
 
-private noncomputable def fiberDimensionNat {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] (x : X) : ℕ :=
+private noncomputable def fiberDimensionNat {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) : ℕ :=
   Classical.choose (exists_nat_fiberDimensionAt f x)
 
-private theorem fiberDimensionNat_spec {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] (x : X) :
+private theorem fiberDimensionNat_spec {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       ((fiberDimensionNat f x : ℕ) : WithBot ℕ∞) :=
   by simpa only [fiberDimensionNat] using Classical.choose_spec (exists_nat_fiberDimensionAt f x)
@@ -368,7 +370,7 @@ private theorem fiberDimensionNat_spec {X S : Scheme.{u}}
 presented morphism with Cohen–Macaulay fibres. -/
 @[stacks 02NM "relative dimension function"]
 public noncomputable def relativeDimensionFunction
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) : LocallyConstant X ℕ := by
   refine ⟨fiberDimensionNat f, ?_⟩
   refine IsLocallyConstant.iff_isOpen_fiber.2 ?_
@@ -387,19 +389,19 @@ public noncomputable def relativeDimensionFunction
       hVWU.trans inf_le_left, hxV⟩
   obtain ⟨U, V, hVU, hVtop, hxV⟩ := hc
   let p := f.resLE U.val V.val hVU
-  have : IsAffine V.val.toScheme := V.property
-  have : IsAffine U.val.toScheme := U.property
-  have : Flat p := by
-    rw [HasRingHomProperty.iff_of_isAffine (P := @Flat)]
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.Flat p := by
+    rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)]
     apply (RingHom.Flat.propertyIsLocal.respectsIso.arrow_mk_iso_iff
-      (arrowResLEAppIso f U.val V.val hVU)).mpr
+      (AlgebraicGeometry.arrowResLEAppIso f U.val V.val hVU)).mpr
     let _ := (f.appLE U.val V.val hVU).hom.toAlgebra
     exact RingHom.flat_algebraMap_iff.mpr (f.flat_appLE U.property V.property hVU)
-  have : LocallyOfFinitePresentation p := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation p := inferInstance
   let R := Γ(U.val.toScheme, ⊤)
   let T := Γ(V.val.toScheme, ⊤)
   let : Algebra R T := p.appTop.hom.toAlgebra
-  let E := arrowIsoSpecΓOfIsAffine p
+  let E := AlgebraicGeometry.arrowIsoSpecΓOfIsAffine p
   let O : Set (PrimeSpectrum T) := {q |
     Module.IsMaximalCohenMacaulay
         (Localization.AtPrime (q.asIdeal.map (Ideal.Quotient.mk
@@ -414,7 +416,7 @@ public noncomputable def relativeDimensionFunction
   have hO : IsOpen O := Algebra.isOpen_setOf_isMaximalCohenMacaulay_fiber_and_relativeDimensionAt_eq
     R T d
   let W : Set V.val.toScheme := E.hom.left ⁻¹' O
-  have hW : IsOpen W := hO.preimage (Scheme.Hom.continuous E.hom.left)
+  have hW : IsOpen W := hO.preimage (AlgebraicGeometry.Scheme.Hom.continuous E.hom.left)
   let A : Set X := V.val.ι.base '' W
   have hA : IsOpen A := V.val.ι.isOpenEmbedding.isOpenMap W hW
   refine ⟨A, ?_, hA, ?_⟩
@@ -460,7 +462,7 @@ public noncomputable def relativeDimensionFunction
 /-- At a point, the relative dimension function is the local Krull dimension of its fibre. -/
 @[stacks 02NM "pointwise relative dimension"]
 public theorem relativeDimensionFunction_apply
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) (x : X) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       ((relativeDimensionFunction f hCM x : ℕ) : WithBot ℕ∞) := by
@@ -472,7 +474,7 @@ public theorem relativeDimensionFunction_apply
 /-- The canonical open subscheme where the relative dimension is `d`. -/
 @[stacks 02NM "canonical dimension pieces"]
 public def relativeDimensionOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) (d : ℕ) : X.Opens :=
   ⟨{x | relativeDimensionFunction f hCM x = d},
     (relativeDimensionFunction f hCM).isLocallyConstant.isOpen_fiber d⟩
@@ -480,7 +482,7 @@ public def relativeDimensionOpen
 /-- Every canonical relative-dimension piece is open and closed. -/
 @[stacks 02NM "canonical pieces are clopen"]
 public theorem relativeDimensionOpen_isClopen
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) (d : ℕ) :
     IsClopen (relativeDimensionOpen f hCM d : Set X) := by
   refine ⟨?_, (relativeDimensionFunction f hCM).isLocallyConstant.isOpen_fiber d⟩
@@ -500,7 +502,7 @@ public theorem relativeDimensionOpen_isClopen
 /-- The canonical relative-dimension pieces cover the source. -/
 @[stacks 02NM "canonical pieces cover"]
 public theorem iSup_relativeDimensionOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) :
     ⨆ d : ℕ, relativeDimensionOpen f hCM d = ⊤ := by
   ext x
@@ -515,9 +517,9 @@ public theorem iSup_relativeDimensionOpen
 /-- Distinct canonical relative-dimension pieces are disjoint. -/
 @[stacks 02NM "canonical pieces are disjoint"]
 public theorem pairwise_disjoint_relativeDimensionOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) :
-    Pairwise (Disjoint on relativeDimensionOpen f hCM) := by
+    _root_.Pairwise (Disjoint on relativeDimensionOpen f hCM) := by
   intro d d' hne
   change Disjoint (relativeDimensionOpen f hCM d) (relativeDimensionOpen f hCM d')
   apply TopologicalSpace.Opens.coe_disjoint.mp
@@ -530,18 +532,18 @@ public theorem pairwise_disjoint_relativeDimensionOpen
 /-- The restriction of the morphism to its `d`-dimensional locus has relative dimension `d`. -/
 @[stacks 02NM "canonical pieces have pure relative dimension"]
 public theorem relativeDimensionOpen_relativeDimension
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) (d : ℕ) :
     RelativeDimension ((relativeDimensionOpen f hCM d).ι ≫ f) d := by
   let U := relativeDimensionOpen f hCM d
   let g := U.ι ≫ f
-  let : LocallyOfFiniteType g := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
   intro s hs
   have hdim : ∀ y : g.fiber s,
       topologicalKrullDimAt (g.fiber s) y = (d : WithBot ℕ∞) := by
     intro y
     let x : U.toScheme := g.fiberι s y
-    have hsx : g x = s := g.apply_fiberι s y
+    have hsx : g x = s := (AlgebraicGeometry.Scheme.Hom.apply_fiberι g s y)
     have hsets : g ⁻¹' {s} = g ⁻¹' {g x} := by rw [hsx]
     let e : g.fiber s ≃ₜ g.fiber (g x) :=
       (g.fiberHomeo s).trans
@@ -560,12 +562,12 @@ public theorem relativeDimensionOpen_relativeDimension
         (hspec.trans (congrArg (fun n : ℕ => (n : WithBot ℕ∞)) hvalue))
     exact hedim.trans (congrArg (topologicalKrullDimAt (g.fiber (g x))) hey).symm |>.trans hlocal
   refine ⟨?_, ?_⟩
-  · let : LocallyOfFiniteType (g.fiberToSpecResidueField s) :=
+  · let : AlgebraicGeometry.LocallyOfFiniteType (g.fiberToSpecResidueField s) :=
       Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField g s
     apply equidimensional_of_constant_fiber_local_dimension
       (S.residueField s) (g.fiber s) (g.fiberToSpecResidueField s)
     exact hdim
-  · let : LocallyOfFiniteType (g.fiberToSpecResidueField s) :=
+  · let : AlgebraicGeometry.LocallyOfFiniteType (g.fiberToSpecResidueField s) :=
       Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField g s
     let : Nonempty (g.fiber s) := hs
     have hglobal : topologicalKrullDim (g.fiber s) =
@@ -579,12 +581,12 @@ public theorem relativeDimensionOpen_relativeDimension
 Cohen–Macaulay fibres is the disjoint union of clopen subschemes of pure relative dimension. -/
 @[stacks 02NM]
 public theorem exists_clopen_relativeDimension
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) :
     ∃ U : ℕ → X.Opens,
       (∀ d : ℕ, IsClopen (U d : Set X)) ∧
       (iSup U = ⊤) ∧
-      Pairwise (Disjoint on U) ∧
+      _root_.Pairwise (Disjoint on U) ∧
       (∀ d : ℕ, RelativeDimension ((U d).ι ≫ f) d) :=
   ⟨relativeDimensionOpen f hCM, relativeDimensionOpen_isClopen f hCM,
     iSup_relativeDimensionOpen f hCM, pairwise_disjoint_relativeDimensionOpen f hCM,
@@ -593,3 +595,4 @@ public theorem exists_clopen_relativeDimension
 end AlgebraicGeometry
 
 end
+end Stacks

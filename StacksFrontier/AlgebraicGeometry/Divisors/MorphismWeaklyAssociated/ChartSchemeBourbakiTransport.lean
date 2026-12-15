@@ -83,90 +83,90 @@ end Stacks.Divisors
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] modulesMonoidalCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- A chart diagram commutes on points: the point of `Y` determined by the image of `w` under the
 vertical morphism of chart schemes is the image under `|f|` of the point of `X` determined by `w`.
 -/
-theorem chartSchemeToPoints_chartDiagram (f : X ⟶ Y)
-    (d : ChartDiagram B S hS X.obj Y.obj f.hom) (w : chartScheme d.U) :
-    chartSchemeToPoints B S hS Y.obj d.V ((BigFppfOver.toScheme B S hS).map d.g w) =
-      pointsMap B S hS X.obj f.hom (chartSchemeToPoints B S hS X.obj d.U w) := by
-  set p := (canonicalSiteFieldPoint B S hS ((SmallEtale.toOver B S hS X.obj).obj d.U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeToPoints_chartDiagram (f : X ⟶ Y)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom) (w : Stacks.AlgebraicGeometry.Space.chartScheme d.U) :
+    Stacks.AlgebraicGeometry.Space.chartSchemeToPoints B S hS Y.obj d.V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map d.g w) =
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS X.obj f.hom (Stacks.AlgebraicGeometry.Space.chartSchemeToPoints B S hS X.obj d.U w) := by
+  set p := (Stacks.AlgebraicGeometry.Space.canonicalSiteFieldPoint B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj d.U)
       w).class B S hS
-    (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj d.U))
-  have h := congrFun (pointsMap_comp B S hS
-    (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj d.U)) d.U.obj.hom f.hom) p
+    (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj d.U))
+  have h := congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_comp B S hS
+    (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj d.U)) d.U.obj.hom f.hom) p
   rw [d.comm] at h
-  rw [chartSchemeToPoints_eq_pointsMap, chartSchemeToPoints_eq_pointsMap,
-    ← pointsMap_yoneda_map_class_canonicalSiteFieldPoint B S hS d.g w]
-  exact (congrFun (pointsMap_comp B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj d.U))
+  rw [Stacks.AlgebraicGeometry.Space.chartSchemeToPoints_eq_pointsMap, Stacks.AlgebraicGeometry.Space.chartSchemeToPoints_eq_pointsMap,
+    ← Stacks.AlgebraicGeometry.Space.pointsMap_yoneda_map_class_canonicalSiteFieldPoint B S hS d.g w]
+  exact (congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_comp B S hS (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj d.U))
     (yoneda.map d.g) d.V.obj.hom) p).symm.trans h
 
 /-- The vertical morphism of chart schemes of a chart diagram. -/
-noncomputable abbrev chartDiagramSchemeMap (f : X ⟶ Y)
-    (d : ChartDiagram B S hS X.obj Y.obj f.hom) : chartScheme d.U ⟶ chartScheme d.V :=
-  (BigFppfOver.toScheme B S hS).map d.g
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartDiagramSchemeMap (f : X ⟶ Y)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom) : Stacks.AlgebraicGeometry.Space.chartScheme d.U ⟶ Stacks.AlgebraicGeometry.Space.chartScheme d.V :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map d.g
 
 /-- The restriction of an `𝒪_X`-module to the source chart of a chart diagram, read as a
 module on the chart scheme. -/
-noncomputable abbrev chartDiagramRestrictSource (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (d : ChartDiagram B S hS X.obj Y.obj f.hom) :
-    (chartScheme d.U).Modules :=
-  restrictToChart B S hS X.property F d.U
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartDiagramRestrictSource (f : X ⟶ Y)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom) :
+    (Stacks.AlgebraicGeometry.Space.chartScheme d.U).Modules :=
+  Stacks.AlgebraicGeometry.Space.restrictToChart B S hS X.property F d.U
 
 /-- The restriction of an `𝒪_Y`-module to the target chart of a chart diagram, read as a
 module on the chart scheme. -/
-noncomputable abbrev chartDiagramRestrictTarget (f : X ⟶ Y)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (d : ChartDiagram B S hS X.obj Y.obj f.hom) :
-    (chartScheme d.V).Modules :=
-  restrictToChart B S hS Y.property G d.V
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartDiagramRestrictTarget (f : X ⟶ Y)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom) :
+    (Stacks.AlgebraicGeometry.Space.chartScheme d.V).Modules :=
+  Stacks.AlgebraicGeometry.Space.restrictToChart B S hS Y.property G d.V
 
 /-- The Zariski `𝒪_U`-module `𝓕|_U ⊗_{𝒪_U} q^*(𝓖|_V)` attached to a chart diagram `d` for
 `f : X ⟶ Y`, where `q` is the vertical morphism of chart schemes. -/
-noncomputable abbrev chartDiagramTensorPullback (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (d : ChartDiagram B S hS X.obj Y.obj f.hom) : (chartScheme d.U).Modules :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartDiagramTensorPullback (f : X ⟶ Y)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom) : (Stacks.AlgebraicGeometry.Space.chartScheme d.U).Modules :=
   (((Stacks.SheafOfModules.Tensor.sheafTensor
-    ⟨(((chartScheme d.U).toRingedSpace)).presheaf,
-      (((chartScheme d.U).toRingedSpace)).IsSheaf⟩).obj
-    ((chartDiagramRestrictSource B S hS f F d))).obj
-    (((Scheme.Modules.pullback (chartDiagramSchemeMap B S hS f d)).obj
-      (chartDiagramRestrictTarget B S hS f G d))))
+    ⟨(((Stacks.AlgebraicGeometry.Space.chartScheme d.U).toRingedSpace)).presheaf,
+      (((Stacks.AlgebraicGeometry.Space.chartScheme d.U).toRingedSpace)).IsSheaf⟩).obj
+    ((Stacks.AlgebraicGeometry.Space.chartDiagramRestrictSource B S hS f F d))).obj
+    (((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartDiagramSchemeMap B S hS f d)).obj
+      (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictTarget B S hS f G d))))
 
 /-- Let `d` be a chart diagram for `f : X ⟶ Y` with vertical morphism of chart schemes `q`, and let
 `w` be a point of the source chart scheme. Given the Zariski biconditional `hchart` on the square,
 and the comparison `cmp` of `(𝓕 ⊗_{𝒪_X} f^*𝓖)|_U` with `𝓕|_U ⊗_{𝒪_U} q^*(𝓖|_V)`, the point of `X`
 determined by `w` is weakly associated to `𝓕 ⊗_{𝒪_X} f^*𝓖` exactly when its image is weakly
 associated to `𝓖` and it lies in the relative weak assassin `WeakAss_{X/Y}(𝓕)` of Stacks 0CV0. -/
-theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_chartDiagram (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    [(F ⊗ (modulePullback B S hS f).obj G).IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite]
-    (d : ChartDiagram B S hS X.obj Y.obj f.hom) (w : chartScheme d.U)
-    (cmp : restrictToChart B S hS X.property (F ⊗ (modulePullback B S hS f).obj G) d.U ≅
-      chartDiagramTensorPullback B S hS f F G d)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_chartDiagram (f : X ⟶ Y)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite (F ⊗ (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G))] [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)]
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom) (w : Stacks.AlgebraicGeometry.Space.chartScheme d.U)
+    (cmp : Stacks.AlgebraicGeometry.Space.restrictToChart B S hS X.property (F ⊗ (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G) d.U ≅
+      Stacks.AlgebraicGeometry.Space.chartDiagramTensorPullback B S hS f F G d)
     (hchart : Stacks.Divisors.IsWeaklyAssociatedPoint
-          (chartDiagramTensorPullback B S hS f F G d) w ↔
-        (Stacks.Divisors.IsWeaklyAssociatedPoint (chartDiagramRestrictTarget B S hS f G d)
-            (chartDiagramSchemeMap B S hS f d w) ∧
-          w ∈ Stacks.Divisors.relativeAssassin (chartDiagramSchemeMap B S hS f d)
-            (chartDiagramRestrictSource B S hS f F d)))
-    (hrel : w ∈ Stacks.Divisors.relativeAssassin (chartDiagramSchemeMap B S hS f d)
-          (chartDiagramRestrictSource B S hS f F d) ↔
-        IsRelativeWeaklyAssociatedPoint B S hS f F (chartSchemeToPoints B S hS X.obj d.U w)) :
-    IsWeaklyAssociatedPoint B S hS X (F ⊗ (modulePullback B S hS f).obj G)
-        (chartSchemeToPoints B S hS X.obj d.U w) ↔
-      (IsWeaklyAssociatedPoint B S hS Y G
-          (pointsMap B S hS X.obj f.hom (chartSchemeToPoints B S hS X.obj d.U w)) ∧
-        IsRelativeWeaklyAssociatedPoint B S hS f F (chartSchemeToPoints B S hS X.obj d.U w)) := by
-  have hV := isWeaklyAssociatedPoint_restrictToChart_iff_isWeaklyAssociatedPoint B S hS Y G d.V
-      (chartDiagramSchemeMap B S hS f d w)
-  rw [chartSchemeToPoints_chartDiagram B S hS f d w] at hV
-  exact ((isWeaklyAssociatedPoint_restrictToChart_iff_isWeaklyAssociatedPoint B S hS X
-      (F ⊗ (modulePullback B S hS f).obj G) d.U w).symm.trans
+          (Stacks.AlgebraicGeometry.Space.chartDiagramTensorPullback B S hS f F G d) w ↔
+        (Stacks.Divisors.IsWeaklyAssociatedPoint (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictTarget B S hS f G d)
+            (Stacks.AlgebraicGeometry.Space.chartDiagramSchemeMap B S hS f d w) ∧
+          w ∈ Stacks.Divisors.relativeAssassin (Stacks.AlgebraicGeometry.Space.chartDiagramSchemeMap B S hS f d)
+            (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictSource B S hS f F d)))
+    (hrel : w ∈ Stacks.Divisors.relativeAssassin (Stacks.AlgebraicGeometry.Space.chartDiagramSchemeMap B S hS f d)
+          (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictSource B S hS f F d) ↔
+        Stacks.AlgebraicGeometry.Space.IsRelativeWeaklyAssociatedPoint B S hS f F (Stacks.AlgebraicGeometry.Space.chartSchemeToPoints B S hS X.obj d.U w)) :
+    Stacks.AlgebraicGeometry.Space.IsWeaklyAssociatedPoint B S hS X (F ⊗ (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G)
+        (Stacks.AlgebraicGeometry.Space.chartSchemeToPoints B S hS X.obj d.U w) ↔
+      (Stacks.AlgebraicGeometry.Space.IsWeaklyAssociatedPoint B S hS Y G
+          (Stacks.AlgebraicGeometry.Space.pointsMap B S hS X.obj f.hom (Stacks.AlgebraicGeometry.Space.chartSchemeToPoints B S hS X.obj d.U w)) ∧
+        Stacks.AlgebraicGeometry.Space.IsRelativeWeaklyAssociatedPoint B S hS f F (Stacks.AlgebraicGeometry.Space.chartSchemeToPoints B S hS X.obj d.U w)) := by
+  have hV := Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_restrictToChart_iff_isWeaklyAssociatedPoint B S hS Y G d.V
+      (Stacks.AlgebraicGeometry.Space.chartDiagramSchemeMap B S hS f d w)
+  rw [Stacks.AlgebraicGeometry.Space.chartSchemeToPoints_chartDiagram B S hS f d w] at hV
+  exact ((Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_restrictToChart_iff_isWeaklyAssociatedPoint B S hS X
+      (F ⊗ (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj G) d.U w).symm.trans
     ((Stacks.Divisors.isWeaklyAssociatedPoint_iff_of_iso cmp w).trans
       (hchart.trans (and_congr hV hrel))))
 

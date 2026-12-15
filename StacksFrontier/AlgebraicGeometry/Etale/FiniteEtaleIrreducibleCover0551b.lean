@@ -72,7 +72,7 @@ noncomputable section
 namespace AlgebraicGeometry
 
 /-- Evaluation of sections at a point only depends on the point. -/
-theorem evaluation_residueFieldCongr {X : Scheme.{u}} (U : X.Opens) {x y : X} (h : x = y)
+theorem _root_.Stacks.AlgebraicGeometry.evaluation_residueFieldCongr {X : Scheme.{u}} (U : X.Opens) {x y : X} (h : x = y)
     (hx : x ∈ U) :
     X.evaluation U x hx ≫ (X.residueFieldCongr h).hom = X.evaluation U y (h ▸ hx) := by
   subst h
@@ -83,26 +83,26 @@ theorem evaluation_residueFieldCongr {X : Scheme.{u}} (U : X.Opens) {x y : X} (h
 This repeats the instance `AlgebraicGeometry.Scheme.Hom.residueFieldMap` carries, with the point
 bound as an element of the scheme `Spec Γ(X, U)` rather than of `PrimeSpectrum Γ(X, U)`: the two
 are definitionally equal, but instance search does not see through the coercion. -/
-theorem IsAffineOpen.isIso_residueFieldMap_fromSpec {X : Scheme.{u}} {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.IsAffineOpen.isIso_residueFieldMap_fromSpec {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) (q : ↥(Spec Γ(X, U))) :
     IsIso (hU.fromSpec.residueFieldMap q) :=
   inferInstance
 
 /-- **The residue field of an affine chart.** For `U` an affine open of `X` and `q` a prime of
 `Γ(X, U)`, the residue field of `X` at the point `hU.fromSpec q` is the residue field of `q`. -/
-def IsAffineOpen.residueFieldIso {X : Scheme.{u}} {U : X.Opens}
+def _root_.Stacks.AlgebraicGeometry.IsAffineOpen.residueFieldIso {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) (q : PrimeSpectrum Γ(X, U)) :
     X.residueField (hU.fromSpec q) ≅ CommRingCat.of q.asIdeal.ResidueField :=
-  letI := hU.isIso_residueFieldMap_fromSpec q
+  letI := (Stacks.AlgebraicGeometry.IsAffineOpen.isIso_residueFieldMap_fromSpec hU q)
   (asIso (hU.fromSpec.residueFieldMap q)).trans (Scheme.Spec.residueFieldIso Γ(X, U) q)
 
 /-- `IsAffineOpen.residueFieldIso` identifies evaluation of a section at `hU.fromSpec q` with the
 image of that section in the residue field of `q`. -/
-theorem IsAffineOpen.evaluation_residueFieldIso_hom {X : Scheme.{u}} {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.IsAffineOpen.evaluation_residueFieldIso_hom {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) (q : PrimeSpectrum Γ(X, U)) (hq : hU.fromSpec q ∈ U) :
-    X.evaluation U (hU.fromSpec q) hq ≫ (hU.residueFieldIso q).hom =
+    X.evaluation U (hU.fromSpec q) hq ≫ ((Stacks.AlgebraicGeometry.IsAffineOpen.residueFieldIso hU q)).hom =
       CommRingCat.ofHom (algebraMap Γ(X, U) q.asIdeal.ResidueField) := by
-  rw [IsAffineOpen.residueFieldIso, Iso.trans_hom, asIso_hom, ← Category.assoc,
+  rw [Stacks.AlgebraicGeometry.IsAffineOpen.residueFieldIso, Iso.trans_hom, asIso_hom, ← Category.assoc,
     Scheme.evaluation_naturality hU.fromSpec q hq, hU.fromSpec_app_self]
   simp only [Scheme.evaluation, Category.assoc]
   rw [(Spec Γ(X, U)).presheaf.germ_res_assoc (eqToHom hU.fromSpec_preimage_self) q hq]
@@ -117,7 +117,7 @@ compatibly with evaluation of sections.
 
 This is the chart on which the Stacks proof of Tag 0551 spreads out a monic polynomial presenting
 a finite separable extension of `κ(η)`. -/
-theorem exists_affineOpen_mem_genericPoint_residueFieldIso (Y : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.exists_affineOpen_mem_genericPoint_residueFieldIso (Y : Scheme.{u})
     [IrreducibleSpace Y] :
     ∃ (U : Y.Opens) (hU : IsAffineOpen U) (hη : genericPoint Y ∈ U)
       (p : PrimeSpectrum Γ(Y, U))
@@ -139,7 +139,7 @@ theorem exists_affineOpen_mem_genericPoint_residueFieldIso (Y : Scheme.{u})
   have hfp : hU.fromSpec (hU.primeIdealOf ⟨genericPoint Y, hη⟩) = genericPoint Y :=
     hU.fromSpec_primeIdealOf _
   refine ⟨U, hU, hη, hU.primeIdealOf ⟨genericPoint Y, hη⟩,
-    (Y.residueFieldCongr hfp.symm).trans (hU.residueFieldIso _), hfp, ?_, ?_⟩
+    (Y.residueFieldCongr hfp.symm).trans ((Stacks.AlgebraicGeometry.IsAffineOpen.residueFieldIso hU _)), hfp, ?_, ?_⟩
   · have hpgen : hU.primeIdealOf ⟨genericPoint Y, hη⟩ = genericPoint (Spec Γ(Y, U)) := by
       rw [IsAffineOpen.primeIdealOf, ← hgenU]
       exact genericPoint_eq_of_isOpenImmersion hU.isoSpec.hom
@@ -147,8 +147,8 @@ theorem exists_affineOpen_mem_genericPoint_residueFieldIso (Y : Scheme.{u})
     rw [hpgen]
     exact (PrimeSpectrum.le_iff_specializes _ q).mpr
       ((genericPoint_spec (Spec Γ(Y, U))).specializes (Set.mem_univ q))
-  · rw [Iso.trans_hom, ← Category.assoc, evaluation_residueFieldCongr U hfp.symm hη]
-    exact hU.evaluation_residueFieldIso_hom _ _
+  · rw [Iso.trans_hom, ← Category.assoc, Stacks.AlgebraicGeometry.evaluation_residueFieldCongr U hfp.symm hη]
+    exact (Stacks.AlgebraicGeometry.IsAffineOpen.evaluation_residueFieldIso_hom hU _ _)
 
 end AlgebraicGeometry
 

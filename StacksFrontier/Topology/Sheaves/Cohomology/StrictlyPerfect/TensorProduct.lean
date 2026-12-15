@@ -67,10 +67,11 @@ record two independent claims on one clause of the tag.
 * [Stacks Project, Definition 20.46.1 (Tag 08C4)](https://stacks.math.columbia.edu/tag/08C4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry TopologicalSpace
 
 namespace StrictlyPerfect
 
@@ -111,7 +112,7 @@ of bounds outside which the terms vanish — and in whether the termwise conditi
 or after lifting into a common section universe. -/
 private theorem isStrictlyPerfect_iff_strictlyPerfect
     (E : CochainComplex (OXMod.{u, u} X) ℤ) :
-    IsStrictlyPerfect E ↔ _root_.StrictlyPerfect E := by
+    IsStrictlyPerfect E ↔ StrictlyPerfect E := by
   constructor
   · intro hE
     refine ⟨?_, fun i => ?_⟩
@@ -152,3 +153,4 @@ theorem isStrictlyPerfect_tensorComplex (E F : CochainComplex (OXMod.{u, u} X) �
 end StrictlyPerfect
 
 end
+end Stacks

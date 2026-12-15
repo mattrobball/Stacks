@@ -40,7 +40,8 @@ asserted: the source defers it to Tag 0G55.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -113,3 +114,4 @@ public theorem compositionRepresentation_uniqueUpToIso {C : Type u'} [Category.{
     simpa [Category.assoc] using congrArg (r'.comparison.inv ≫ ·) h
 
 end CategoryTheory.Pro
+end Stacks

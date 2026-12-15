@@ -99,9 +99,10 @@ generalized in a private auxiliary statement so that the identification can be s
 * [Stacks Project, Tag 0EKT](https://stacks.math.columbia.edu/tag/0EKT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 open Stacks.FundamentalGroup Stacks.RelativeSpec
 open Stacks.LocalCohomology (complementZeroLocus localCohomologyModule)
 open Stacks.Algebraization (CompletionFullyFaithfulOnFiniteLocallyFree
@@ -112,6 +113,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In a local ring, localizing at a prime containing the maximal ideal changes nothing: every
 element outside such a prime is outside the maximal ideal, hence a unit. So the Krull dimension
@@ -167,11 +169,11 @@ namespace LocalLefschetzSituation
 open subscheme `U` of `X` generalized so that the identification of `U` with the complement of
 the zero locus of `𝔪` can be substituted. -/
 private theorem fullyFaithful_aux (S : LocalLefschetzSituation.{u})
-    (W : (Spec (CommRingCat.of S.A)).Opens) (hW : W = S.UOpen)
-    (hcompletion : CompletionFullyFaithfulOnFiniteLocallyFree (W : Scheme)
-      (Scheme.IdealSheafData.ofIdealTop (Ideal.span
-        {((Scheme.ΓSpecIso (CommRingCat.of S.A)).inv ≫ W.ι.appTop).hom S.f})))
-    (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
+    (W : (AlgebraicGeometry.Spec (CommRingCat.of S.A)).Opens) (hW : W = S.UOpen)
+    (hcompletion : CompletionFullyFaithfulOnFiniteLocallyFree (W : AlgebraicGeometry.Scheme)
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.span
+        {((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S.A)).inv ≫ W.ι.appTop).hom S.f})))
+    (h0GN2 : ∀ {Z Z' : AlgebraicGeometry.Scheme.{u}} (κ : Z' ⟶ Z) [AlgebraicGeometry.IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
       Stacks.Algebraization.IsInfinitesimalSectionsComplete κ
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N) →
@@ -181,16 +183,16 @@ private theorem fullyFaithful_aux (S : LocalLefschetzSituation.{u})
           (∀ n : ℕ, α (n + 1) ≫ nthOrderTransitionMap κ n = α n) →
           ∃ φ : N ⟶ SheafOfModules.unit Z.ringCatSheaf,
             ∀ n : ℕ, φ ≫ nthOrderUnitMap κ n = α n)
-    (halgebra : ∀ {Z : Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
+    (halgebra : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
       (r : ∀ n : ℕ, C ⟶ D n)
       (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule B) →
-      _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+      Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
       (∀ n : ℕ, ∃ ψ : B ⟶ D n,
         AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
       (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-        _root_.SheafOfModules.IsCoherent P →
+        Root.SheafOfModules.IsCoherent P →
         ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
           (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
             b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
@@ -210,9 +212,9 @@ The two hypotheses `h0GN2` and `halgebra` are those of Stacks 0EL8, inherited ve
 public theorem fullyFaithful_finiteEtaleRestriction_of_completionFullyFaithful
     (S : LocalLefschetzSituation.{u})
     (hcompletion : CompletionFullyFaithfulOnFiniteLocallyFree
-      (complementZeroLocus S.A (maximalIdeal S.A) : Scheme)
+      (complementZeroLocus S.A (maximalIdeal S.A) : AlgebraicGeometry.Scheme)
       (complementPrincipalIdealSheaf S.A (maximalIdeal S.A) S.f))
-    (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
+    (h0GN2 : ∀ {Z Z' : AlgebraicGeometry.Scheme.{u}} (κ : Z' ⟶ Z) [AlgebraicGeometry.IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
       Stacks.Algebraization.IsInfinitesimalSectionsComplete κ
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N) →
@@ -222,16 +224,16 @@ public theorem fullyFaithful_finiteEtaleRestriction_of_completionFullyFaithful
           (∀ n : ℕ, α (n + 1) ≫ nthOrderTransitionMap κ n = α n) →
           ∃ φ : N ⟶ SheafOfModules.unit Z.ringCatSheaf,
             ∀ n : ℕ, φ ≫ nthOrderUnitMap κ n = α n)
-    (halgebra : ∀ {Z : Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
+    (halgebra : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
       (r : ∀ n : ℕ, C ⟶ D n)
       (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule B) →
-      _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+      Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
       (∀ n : ℕ, ∃ ψ : B ⟶ D n,
         AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
       (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-        _root_.SheafOfModules.IsCoherent P →
+        Root.SheafOfModules.IsCoherent P →
         ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
           (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
             b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
@@ -280,12 +282,12 @@ public theorem fullyFaithful_finiteEtaleRestriction_of_annihilated
       (Ideal.fg_of_isNoetherianRing (maximalIdeal S.A)) (ModuleCat.of S.A S.A) 2,
       S.f ^ n • x = 0)
     (hEKP : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] (b : Ideal B) (g : B),
-      Scheme.IsQuasiAffine (complementZeroLocus B b : Scheme) →
+      AlgebraicGeometry.Scheme.IsQuasiAffine (complementZeroLocus B b : AlgebraicGeometry.Scheme) →
       Function.Bijective
         (Stacks.Algebraization.ComplementTower.sectionsToLimit B b g (ModuleCat.of B B)) →
-      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : Scheme)
+      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : AlgebraicGeometry.Scheme)
         (complementPrincipalIdealSheaf B b g))
-    (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
+    (h0GN2 : ∀ {Z Z' : AlgebraicGeometry.Scheme.{u}} (κ : Z' ⟶ Z) [AlgebraicGeometry.IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
       Stacks.Algebraization.IsInfinitesimalSectionsComplete κ
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N) →
@@ -295,16 +297,16 @@ public theorem fullyFaithful_finiteEtaleRestriction_of_annihilated
           (∀ n : ℕ, α (n + 1) ≫ nthOrderTransitionMap κ n = α n) →
           ∃ φ : N ⟶ SheafOfModules.unit Z.ringCatSheaf,
             ∀ n : ℕ, φ ≫ nthOrderUnitMap κ n = α n)
-    (halgebra : ∀ {Z : Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
+    (halgebra : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
       (r : ∀ n : ℕ, C ⟶ D n)
       (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule B) →
-      _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+      Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
       (∀ n : ℕ, ∃ ψ : B ⟶ D n,
         AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
       (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-        _root_.SheafOfModules.IsCoherent P →
+        Root.SheafOfModules.IsCoherent P →
         ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
           (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
             b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
@@ -355,12 +357,12 @@ public theorem fullyFaithful_finiteEtaleRestriction_of_depth
             (LocalizedModule p.asIdeal.primeCompl S.A)) +
         krullDimToEInt (ringKrullDim (S.A ⧸ p.asIdeal)) > ((2 : ℤ) : EInt))
     (hEKP : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] (b : Ideal B) (g : B),
-      Scheme.IsQuasiAffine (complementZeroLocus B b : Scheme) →
+      AlgebraicGeometry.Scheme.IsQuasiAffine (complementZeroLocus B b : AlgebraicGeometry.Scheme) →
       Function.Bijective
         (Stacks.Algebraization.ComplementTower.sectionsToLimit B b g (ModuleCat.of B B)) →
-      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : Scheme)
+      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : AlgebraicGeometry.Scheme)
         (complementPrincipalIdealSheaf B b g))
-    (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
+    (h0GN2 : ∀ {Z Z' : AlgebraicGeometry.Scheme.{u}} (κ : Z' ⟶ Z) [AlgebraicGeometry.IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
       Stacks.Algebraization.IsInfinitesimalSectionsComplete κ
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N) →
@@ -370,16 +372,16 @@ public theorem fullyFaithful_finiteEtaleRestriction_of_depth
           (∀ n : ℕ, α (n + 1) ≫ nthOrderTransitionMap κ n = α n) →
           ∃ φ : N ⟶ SheafOfModules.unit Z.ringCatSheaf,
             ∀ n : ℕ, φ ≫ nthOrderUnitMap κ n = α n)
-    (halgebra : ∀ {Z : Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
+    (halgebra : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
       (r : ∀ n : ℕ, C ⟶ D n)
       (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule B) →
-      _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+      Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
       (∀ n : ℕ, ∃ ψ : B ⟶ D n,
         AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
       (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-        _root_.SheafOfModules.IsCoherent P →
+        Root.SheafOfModules.IsCoherent P →
         ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
           (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
             b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
@@ -419,12 +421,12 @@ public theorem fullyFaithful_finiteEtaleRestriction_of_three_le_depth
     (hdepth : 3 ≤ Module.depth S.A (maximalIdeal S.A) S.A)
     (hcomplete : IsAdicComplete (Ideal.span {S.f}) S.A)
     (hEKP : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] (b : Ideal B) (g : B),
-      Scheme.IsQuasiAffine (complementZeroLocus B b : Scheme) →
+      AlgebraicGeometry.Scheme.IsQuasiAffine (complementZeroLocus B b : AlgebraicGeometry.Scheme) →
       Function.Bijective
         (Stacks.Algebraization.ComplementTower.sectionsToLimit B b g (ModuleCat.of B B)) →
-      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : Scheme)
+      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : AlgebraicGeometry.Scheme)
         (complementPrincipalIdealSheaf B b g))
-    (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
+    (h0GN2 : ∀ {Z Z' : AlgebraicGeometry.Scheme.{u}} (κ : Z' ⟶ Z) [AlgebraicGeometry.IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
       Stacks.Algebraization.IsInfinitesimalSectionsComplete κ
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N) →
@@ -434,16 +436,16 @@ public theorem fullyFaithful_finiteEtaleRestriction_of_three_le_depth
           (∀ n : ℕ, α (n + 1) ≫ nthOrderTransitionMap κ n = α n) →
           ∃ φ : N ⟶ SheafOfModules.unit Z.ringCatSheaf,
             ∀ n : ℕ, φ ≫ nthOrderUnitMap κ n = α n)
-    (halgebra : ∀ {Z : Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
+    (halgebra : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
       (r : ∀ n : ℕ, C ⟶ D n)
       (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule B) →
-      _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+      Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
       (∀ n : ℕ, ∃ ψ : B ⟶ D n,
         AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
       (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-        _root_.SheafOfModules.IsCoherent P →
+        Root.SheafOfModules.IsCoherent P →
         ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
           (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
             b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
@@ -461,3 +463,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

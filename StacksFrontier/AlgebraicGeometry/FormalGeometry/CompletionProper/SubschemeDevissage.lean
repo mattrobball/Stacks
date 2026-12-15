@@ -149,7 +149,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -172,7 +172,7 @@ replacing `X` by `V(K)`. -/
   sga "4 XVII 7.0.6" "special case",
   sga "4½ Arcata 3.4.3" "Modification π"]
 public theorem exists_isProjectiveMorphism_denseChowModification_subschemeι
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsProper f] (K : X.IdealSheafData) :
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [IsProper f] (K : X.IdealSheafData) :
     ∃ (X' : Scheme.{u}) (π : X' ⟶ K.subscheme) (U : K.subscheme.Opens),
       IsProper π ∧ Surjective π ∧
         AlgebraicGeometry.IsProjectiveMorphism (π ≫ (K.subschemeι ≫ f)) ∧
@@ -200,7 +200,7 @@ reducedness used — see the module docstring. What the geometry supplies is the
 and it supplies it from the nonemptiness of the Chow open alone. -/
 @[ega "II 5.6.1" "(i), special case, (ii)", sga "4 XVII 7.0.6" "special case"]
 public theorem exists_chowModification_lt_map_subschemeι_pow
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsProper f] (K : X.IdealSheafData)
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [IsProper f] (K : X.IdealSheafData)
     [Nonempty K.subscheme] :
     ∃ (X' : Scheme.{u}) (π : X' ⟶ K.subscheme) (U : K.subscheme.Opens)
       (𝒦₀ : K.subscheme.IdealSheafData),
@@ -293,7 +293,7 @@ public theorem essImage_completionFunctor_comap_subschemeι_of_essImage_of_ne_bo
     idealPowerMultiple_eq_bot_of_isSystemAnnihilatedBy_completion_of_isProper A I f K H
       (fun n => idealPowerMultiple_eq_bot_of_iso K (eHsys.app (op n)) 1 (hannK n))
   -- Step 5: Tag 087T writes `H` as a direct image.
-  have hHcoh : H.obj.IsCoherent := H.property
+  have hHcoh : (Root.SheafOfModules.IsCoherent H.obj) := H.property
   obtain ⟨S, hScoh, ⟨eS⟩⟩ := exists_isCoherent_pushforward_iso K.subschemeι H.obj
     (annihilatedByKer_subschemeι_of_idealPowerMultiple_one_eq_bot hHann)
   refine ⟨⟨S, hScoh⟩, ⟨?_⟩⟩
@@ -396,7 +396,7 @@ public theorem essImage_completionFunctor_comap_subschemeι_of_isKernelCokernelA
     LocallyOfFiniteType.isLocallyNoetherian (K.subschemeι ≫ f)
   let _ : CompactSpace K.subscheme :=
     QuasiCompact.compactSpace_of_compactSpace (K.subschemeι ≫ f)
-  let _ : IsNoetherian K.subscheme := { }
+  let _ : AlgebraicGeometry.IsNoetherian K.subscheme := { }
   intro 𝓕 H α hα
   exact essImage_completionFunctor_of_isKernelCokernelAnnihilatedByPower
     ((baseIdealSheaf A I f).comap K.subschemeι) 𝒦₀ 𝓕

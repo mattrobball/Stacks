@@ -139,7 +139,7 @@ variable {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
 /-- **A morphism whose restriction over an open is surjective on stalks has surjective stalk maps
 at the points above that open.** The stalk map of `f ∣_ U` at a point of `f ⁻¹ᵁ U` is isomorphic,
 as an arrow of `CommRingCat`, to the stalk map of `f` at the underlying point of `Y`. -/
-theorem surjective_stalkMap_of_mem_of_morphismRestrict [SurjectiveOnStalks (f ∣_ U)]
+theorem _root_.Stacks.AlgebraicGeometry.surjective_stalkMap_of_mem_of_morphismRestrict [SurjectiveOnStalks (f ∣_ U)]
     {y : Y} (hy : f.base y ∈ U) : Function.Surjective (f.stalkMap y) :=
   (MorphismProperty.arrow_mk_iso_iff (P := MorphismProperty.surjective CommRingCat)
     (morphismRestrictStalkMap f U ⟨y, hy⟩)).mp
@@ -148,7 +148,7 @@ theorem surjective_stalkMap_of_mem_of_morphismRestrict [SurjectiveOnStalks (f �
 /-- **A morphism which is a closed immersion over an open has one-point fibres above that open.**
 A point with the same image as `y` lies above `U` too, and the underlying map of `f ∣_ U` is
 injective. -/
-theorem preimage_singleton_subset_of_isClosedImmersion_morphismRestrict
+theorem _root_.Stacks.AlgebraicGeometry.preimage_singleton_subset_of_isClosedImmersion_morphismRestrict
     [IsClosedImmersion (f ∣_ U)] {y : Y} (hy : f.base y ∈ U) :
     f.base ⁻¹' {f.base y} ⊆ {y} := by
   intro w hw
@@ -161,7 +161,7 @@ theorem preimage_singleton_subset_of_isClosedImmersion_morphismRestrict
 
 /-- The restriction of `f` over an open `U` is the base change of `f` along `U.ι` up to the
 canonical isomorphism, so it is a closed immersion as soon as that base change is. -/
-theorem isClosedImmersion_morphismRestrict_of_isClosedImmersion_pullback_snd
+theorem _root_.Stacks.AlgebraicGeometry.isClosedImmersion_morphismRestrict_of_isClosedImmersion_pullback_snd
     (h : IsClosedImmersion (pullback.snd f U.ι)) : IsClosedImmersion (f ∣_ U) := by
   have := h
   have h' : IsClosedImmersion
@@ -179,16 +179,16 @@ variable {X Y : Scheme.{u}} (f : Y ⟶ X)
 /-- **Off the image of a closed morphism the cokernel of `𝒪_X ⟶ f_*𝒪_Y` has vanishing stalk.**
 The image is closed, so the support of `f_*𝒪_Y` is contained in it; at a point outside, the stalk
 of `f_*𝒪_Y` is already zero and the stalk map of the comparison is trivially onto. -/
-theorem notMem_supp_cokernel_pushforwardUnitHom_of_notMem_range [UniversallyClosed f] {y : X}
+theorem _root_.Stacks.AlgebraicGeometry.notMem_supp_cokernel_pushforwardUnitHom_of_notMem_range [UniversallyClosed f] {y : X}
     (hy : y ∉ Set.range f.base) :
-    y ∉ _root_.SheafOfModules.supp (cokernel (Scheme.Modules.pushforwardUnitHom f)) := by
+    y ∉ Stacks.SheafOfModules.supp (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom f)) := by
   have hcl : IsClosed (Set.range f.base) := by
     rw [← Set.image_univ]; exact f.isClosedMap _ isClosed_univ
-  have hsub := supp_pushforward_subset f (Scheme.Modules.unitModule Y) hcl Set.Subset.rfl
-  have hsing : Subsingleton ((Scheme.Modules.pushforwardUnit f).presheaf.stalk y) :=
+  have hsub := supp_pushforward_subset f (Stacks.AlgebraicGeometry.Scheme.Modules.unitModule Y) hcl Set.Subset.rfl
+  have hsing : Subsingleton ((Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnit f).presheaf.stalk y) :=
     not_nontrivial_iff_subsingleton.mp fun hn =>
-      hy (hsub ((_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ y).mpr hn))
-  exact (Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel _ y).1
+      hy (hsub ((Stacks.SheafOfModules.mem_supp_iff_nontrivial_stalk _ y).mpr hn))
+  exact (Stacks.AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel _ y).1
     fun _ => ⟨0, Subsingleton.elim _ _⟩
 
 /-- **The cokernel of `𝒪_X ⟶ f_*𝒪_Y` has vanishing stalk at every point of an open over which
@@ -196,16 +196,16 @@ theorem notMem_supp_cokernel_pushforwardUnitHom_of_notMem_range [UniversallyClos
 above it and the local ring map there is onto, so the stalk of the comparison map is onto by
 `AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_pushforwardUnitHom`; at a point of
 `U` outside the image the stalk of `f_*𝒪_Y` vanishes. -/
-theorem notMem_supp_cokernel_pushforwardUnitHom_of_mem [UniversallyClosed f] (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.notMem_supp_cokernel_pushforwardUnitHom_of_mem [UniversallyClosed f] (U : X.Opens)
     [IsClosedImmersion (f ∣_ U)] {y : X} (hy : y ∈ U) :
-    y ∉ _root_.SheafOfModules.supp (cokernel (Scheme.Modules.pushforwardUnitHom f)) := by
+    y ∉ Stacks.SheafOfModules.supp (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom f)) := by
   by_cases hr : y ∈ Set.range f.base
   · obtain ⟨x, rfl⟩ := hr
-    exact (Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel _ _).1
-      (Scheme.Modules.surjective_stalkLinearMap_pushforwardUnitHom f x f.isClosedMap
-        (preimage_singleton_subset_of_isClosedImmersion_morphismRestrict f U hy)
-        (surjective_stalkMap_of_mem_of_morphismRestrict f U hy))
-  · exact notMem_supp_cokernel_pushforwardUnitHom_of_notMem_range f hr
+    exact (Stacks.AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel _ _).1
+      (Stacks.AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_pushforwardUnitHom f x f.isClosedMap
+        (Stacks.AlgebraicGeometry.preimage_singleton_subset_of_isClosedImmersion_morphismRestrict f U hy)
+        (Stacks.AlgebraicGeometry.surjective_stalkMap_of_mem_of_morphismRestrict f U hy))
+  · exact Stacks.AlgebraicGeometry.notMem_supp_cokernel_pushforwardUnitHom_of_notMem_range f hr
 
 end Cokernel
 
@@ -221,50 +221,50 @@ finite, and `f` a closed immersion over the dense open `U`. The proof applies th
 step `AlgebraicGeometry.genus_le_of_isAffineHom_of_isZero`, whose three inputs are proved here
 from those hypotheses; see the module docstring. -/
 @[stacks 0CE3]
-theorem genus_le_of_isFinite_of_isClosedImmersion_over_dense_open
+theorem _root_.Stacks.AlgebraicGeometry.genus_le_of_isFinite_of_isClosedImmersion_over_dense_open
     (k : Type u) [Field k] {X Y : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (f : Y ⟶ X) [IsFinite f] (hdim : topologicalKrullDim (X : Type u) ≤ 1)
     (U : X.Opens) (hdense : Dense (U : Set X))
     (hclosed : IsClosedImmersion (pullback.snd f U.ι)) :
-    genus (f ≫ g) ≤ genus g := by
+    Stacks.AlgebraicGeometry.genus (f ≫ g) ≤ Stacks.AlgebraicGeometry.genus g := by
   have : IsClosedImmersion (f ∣_ U) :=
-    isClosedImmersion_morphismRestrict_of_isClosedImmersion_pullback_snd f U hclosed
+    Stacks.AlgebraicGeometry.isClosedImmersion_morphismRestrict_of_isClosedImmersion_pullback_snd f U hclosed
   have : IsLocallyNoetherian X := isLocallyNoetherian_of_isProper_over_field k g
   have : IsNoetherian X := isNoetherian_of_isProper_over_field k g
   have : NoetherianSpace (X : Type u) := IsNoetherian.noetherianSpace
   have : IsLocallyNoetherian Y :=
     isLocallyNoetherian_of_isProper_over_field k (f ≫ g)
   -- Coherence of the four modules built from the comparison map.
-  have hOX : (SheafOfModules.unit X.ringCatSheaf).IsCoherent := isCoherent_unit k g
-  have hOY : (SheafOfModules.unit Y.ringCatSheaf).IsCoherent := isCoherent_unit k (f ≫ g)
-  have hP : SheafOfModules.IsCoherent
+  have hOX : (Stacks.Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) := isCoherent_unit k g
+  have hOY : (Stacks.Root.SheafOfModules.IsCoherent (SheafOfModules.unit Y.ringCatSheaf)) := isCoherent_unit k (f ≫ g)
+  have hP : Stacks.Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf)) :=
     isCoherent_pushforward_of_isFinite f _
-  have hQ : SheafOfModules.IsCoherent (cokernel (Scheme.Modules.pushforwardUnitHom f)) :=
-    isCoherent_cokernel (Scheme.Modules.pushforwardUnitHom f)
+  have hQ : Stacks.Root.SheafOfModules.IsCoherent (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom f)) :=
+    Stacks.AlgebraicGeometry.isCoherent_cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom f)
   -- The cokernel's support misses the generic points of the one-dimensional components, hence
   -- has dimension at most zero.
   have hgen : ∀ y ∈ genericPointsOne X,
-      y ∉ _root_.SheafOfModules.supp (cokernel (Scheme.Modules.pushforwardUnitHom f)) :=
-    fun y hy => notMem_supp_cokernel_pushforwardUnitHom_of_mem f U
+      y ∉ Stacks.SheafOfModules.supp (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom f)) :=
+    fun y hy => Stacks.AlgebraicGeometry.notMem_supp_cokernel_pushforwardUnitHom_of_mem f U
       (Stacks.Topology.mem_of_dense_of_mem_genericPoints U.isOpen hdense
         (mem_genericPointsOne_iff.mp hy).1)
   have hsupp : topologicalKrullDim
-      (_root_.SheafOfModules.supp (cokernel (structureSheafToPushforward f)) : Set X) ≤ 0 :=
-    topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdim
-      (cokernel (Scheme.Modules.pushforwardUnitHom f)) hQ hgen
-  have hQ' : SheafOfModules.IsCoherent (cokernel (structureSheafToPushforward f)) := hQ
+      (Stacks.SheafOfModules.supp (cokernel (Stacks.AlgebraicGeometry.structureSheafToPushforward f)) : Set X) ≤ 0 :=
+    Stacks.AlgebraicGeometry.topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdim
+      (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardUnitHom f)) hQ hgen
+  have hQ' : Stacks.Root.SheafOfModules.IsCoherent (cokernel (Stacks.AlgebraicGeometry.structureSheafToPushforward f)) := hQ
   -- The three cohomological inputs.
   have hcoker : IsZero
-      (cohomologyOverField k g (cokernel (structureSheafToPushforward f)) 1) :=
-    @isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero k _ X g _
-      (cokernel (structureSheafToPushforward f)) hQ' hsupp 1 (by norm_num)
-  have hker : IsZero (cohomologyOverField k g (kernel (structureSheafToPushforward f)) 2) :=
-    isZero_cohomologyOverField_of_topologicalKrullDim_le k g
-      (kernel (structureSheafToPushforward f)) (d := 1) (i := 2) hdim (by norm_num)
-  have hfin : FiniteDimensional k (cohomologyOverField k g (structureSheafModule X) 1) :=
-    finiteDimensional_cohomologyOverField_of_isProper k g (structureSheafModule X) 1
-  exact genus_le_of_isAffineHom_of_isZero k g f hcoker hker hfin
+      (Stacks.AlgebraicGeometry.cohomologyOverField k g (cokernel (Stacks.AlgebraicGeometry.structureSheafToPushforward f)) 1) :=
+    @Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero k _ X g _
+      (cokernel (Stacks.AlgebraicGeometry.structureSheafToPushforward f)) hQ' hsupp 1 (by norm_num)
+  have hker : IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k g (kernel (Stacks.AlgebraicGeometry.structureSheafToPushforward f)) 2) :=
+    Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le k g
+      (kernel (Stacks.AlgebraicGeometry.structureSheafToPushforward f)) (d := 1) (i := 2) hdim (by norm_num)
+  have hfin : FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k g (Stacks.AlgebraicGeometry.structureSheafModule X) 1) :=
+    Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k g (Stacks.AlgebraicGeometry.structureSheafModule X) 1
+  exact Stacks.AlgebraicGeometry.genus_le_of_isAffineHom_of_isZero k g f hcoker hker hfin
 
 end AlgebraicGeometry
 

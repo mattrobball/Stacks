@@ -59,7 +59,7 @@ that transports flatness is that `R`-linear one pushed along the surjection `R �
 
 namespace Stacks.Flatness.MiracleFlatness
 
-open IsLocalRing RingTheory.Sequence TensorProduct
+open _root_.IsLocalRing RingTheory.Sequence _root_.TensorProduct
 
 
 
@@ -179,7 +179,7 @@ public theorem solution
       IsRegularLocalRing.spanFinrank_maximalIdeal, add_comm]
   -- so by the numerical criterion of tag 02JN they are a regular sequence on `S`
   have hreg : IsWeaklyRegular S (xs.map (algebraMap R S)) :=
-    ((isRegular_iff S _).mp ((hS.isRegular_iff_ringKrullDim_add_length_eq_ringKrullDim _
+    ((RingTheory.Sequence.isRegular_iff S _).mp ((hS.isRegular_iff_ringKrullDim_add_length_eq_ringKrullDim _
       (by
         rintro y hy
         obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hy
@@ -289,10 +289,10 @@ Cohen-Macaulayness of `S` (Definition 00N8) is `Module.IsMaximalCohenMacaulay S 
 image ideal of the maximal ideal of `R`. See the module docstring.",
   ega "IV 6.1.5" "case M = B",
   ega "IV 15.4.2" "e′)⇒b), partial"]
-public theorem Module.Flat.of_isMaximalCohenMacaulay_of_ringKrullDim_eq_add
+public theorem _root_.Stacks.Module.Flat.of_isMaximalCohenMacaulay_of_ringKrullDim_eq_add
     {R S : Type*} [CommRing R] [IsRegularLocalRing R] [CommRing S] [IsLocalRing S]
     [IsNoetherianRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
-    (hS : Module.IsMaximalCohenMacaulay S S)
+    (hS : Stacks.Module.IsMaximalCohenMacaulay S S)
     (hdim : ringKrullDim S =
       ringKrullDim R + ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S))) :
     Module.Flat R S :=

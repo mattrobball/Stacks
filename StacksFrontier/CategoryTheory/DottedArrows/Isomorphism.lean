@@ -35,9 +35,10 @@ objects that is essentially surjective onto the base of the square.
 * [Stacks Project, Tag 0H18](https://stacks.math.columbia.edu/tag/0H18)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory
 
@@ -197,3 +198,4 @@ end DottedArrow
 end CategoryTheory
 
 end
+end Stacks

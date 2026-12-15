@@ -64,15 +64,17 @@ field-valued criterion lives anyway; no hypothesis beyond the covering is carrie
 * [Stacks Project, Tag 041R](https://stacks.math.columbia.edu/tag/041R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -125,7 +127,7 @@ theorem injective_pointsMap_of_fpqcCovering
     {I : Type v} {W T : AlgebraicSpaces B S hS} {Ti : I → AlgebraicSpaces B S hS}
     (π : ∀ i, Ti i ⟶ T) (hπ : IsFpqcCovering B S hS (fun i ↦ (π i).hom)) (p : W ⟶ T)
     (h : ∀ i, Function.Injective
-      (pointsMap B S hS (pullback p (π i)).obj (pullback.snd p (π i)).hom)) :
+      (pointsMap B S hS (Limits.pullback p (π i)).obj (pullback.snd p (π i)).hom)) :
     Function.Injective (pointsMap B S hS W.obj p.hom) := by
   intro a b hab
   obtain ⟨i, s, hs⟩ := jointly_surjective_points_of_fpqcCovering B S hS
@@ -168,3 +170,4 @@ instance universallyInjective_isLocalAtTarget_fpqc :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

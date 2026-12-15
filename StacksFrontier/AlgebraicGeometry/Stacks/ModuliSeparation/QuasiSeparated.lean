@@ -9,15 +9,17 @@ public import StacksFrontier.AlgebraicGeometry.Stacks.PointsTopologyRepresentabl
 public import StacksFrontier.AlgebraicGeometry.Stacks.QuasiCompactStack
 public import StacksFrontier.AlgebraicGeometry.Stacks.CancelTwoFibreProductAlgebraicStack
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic space is quasi-compact as soon as the algebraic stack it defines is. -/
 theorem isQuasiCompactSpace_of_isQuasiCompactStack_fibredCategory
@@ -39,16 +41,16 @@ theorem isQuasiCompactSpace_of_isQuasiCompactStack_fibredCategory
 /-- Quasi-compactness of algebraic stacks passes along a 2-fibre product of categories fibred in
 groupoids: two 2-fibre products of one cospan have homeomorphic spaces of points. -/
 theorem compactSpace_points_of_isTwoFibreProduct
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : @CompactSpace _ (pointTopology B S hS P.pt)) :
     @CompactSpace _ (pointTopology B S hS Q.pt) := by
   let := pointTopology B S hS P.pt
   let := pointTopology B S hS Q.pt
   let a := Quotient.out (hP.from Q)
   exact ((isHomeomorph_pointsMap_of_isEquivalence B S hS Q.pt P.pt a.hom.hom
-    (Bicategory.isEquivalence_of_isTwoFibreProduct hQ hP a)).homeomorph _).symm.compactSpace
+    (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQ hP a)).homeomorph _).symm.compactSpace
 
 /-- A universal homeomorphism of algebraic stacks over `S` is surjective on points after every
 base change, in particular its base change along `g` is a homeomorphism, so the source of that
@@ -64,7 +66,7 @@ theorem isQuasiCompactStack_fst_of_universalHomeomorphism
   let : CompactSpace (points B S hS 𝒵.val.val 𝒵.val.property) := h𝒵
   exact ((hf 𝒵 g).homeomorph _).symm.compactSpace
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The fibre product of two affine schemes over the target of a universal homeomorphism out of
 a quasi-separated algebraic stack is quasi-compact.** Let `f : 𝒳 ⟶ M` be a universal
@@ -84,8 +86,8 @@ theorem compactSpace_of_isPullback_of_universalHomeomorphism
     (hf : AlgebraicStacks.UniversalHomeomorphism B S hS f)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     {U V W : BigFppfOver B S hS} (a : yoneda.obj U ⟶ M) (b : yoneda.obj V ⟶ M)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     {p : yoneda.obj W ⟶ yoneda.obj U} {q : yoneda.obj W ⟶ yoneda.obj V}
     (hpb : IsPullback p q a b) :
     CompactSpace ((BigFppfOver.toScheme B S hS).obj W) := by
@@ -115,8 +117,8 @@ theorem compactSpace_of_isPullback_of_universalHomeomorphism
     isQuasiCompactMorphism_of_isQuasiCompactStack_absolute B S hS hZ A.snd hA h𝒳
   set R := twoFibreProductSquareAlgebraicStacks B S hS C.snd A.snd with hRdef
   have hR : IsQuasiCompactStack.{u, w} B S hS R.pt.val R.pt.property := hAqc C.pt C.snd hC
-  have hpaste : Bicategory.IsTwoFibreProduct (C.paste R) :=
-    Bicategory.isTwoFibreProduct_paste
+  have hpaste : CategoryTheory.Bicategory.IsTwoFibreProduct (C.paste R) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_paste
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS u f)
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS C.snd A.snd)
   have hK := isTwoFibreProduct_cancelSndSquareAlgebraicStacks B S hS u v A.fst (A.snd ≫ f)
@@ -129,15 +131,15 @@ theorem compactSpace_of_isPullback_of_universalHomeomorphism
   set Pt := twoFibreProductSquareAlgebraicStacks B S hS W'.snd A.fst with hPtdef
   have hPtsurj : IsSurjective B S hS Pt.fst :=
     isSurjective_of_isTwoFibreProduct B S hS Pt.swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS W'.snd A.fst)) hAsurj
   have hW' : IsQuasiCompactStack.{u, w} B S hS W'.pt.val W'.pt.property :=
     isQuasiCompactStack_of_isSurjective B S hS Pt.fst hP hPtsurj
   have hQ := isTwoFibreProduct_fibredCategorySquare (B := B) (S := S) (hS := hS) hpb
   have hcpt := compactSpace_points_of_isTwoFibreProduct B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} u.hom v.hom)
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} u.hom v.hom)
     (fibredCategorySquare (B := B) (S := S) (hS := hS) hpb.w)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       u.hom v.hom) hQ hW'
   have hWqc := isQuasiCompactSpace_of_isQuasiCompactStack_fibredCategory B S hS (yoneda.obj W)
     (isAlgebraicSpace_yoneda B S hS W)
@@ -169,3 +171,4 @@ theorem isAbsolutelyQuasiSeparated_of_universalHomeomorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

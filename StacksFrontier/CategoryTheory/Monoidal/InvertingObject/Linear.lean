@@ -19,38 +19,40 @@ projection followed by the second, is then additive, and `ℚ`-linear when `ℳ`
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.InvertingObject
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory BraidedCategory Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.BraidedCategory _root_.CategoryTheory.Functor.LaxMonoidal _root_.CategoryTheory.Functor.OplaxMonoidal _root_.CategoryTheory.Functor.Monoidal
 open Expr
 
-variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] [MonoidalCategory 𝒜] [SymmetricCategory 𝒜]
-  {ℳ : Type u₂} [Category.{v₂} ℳ] [MonoidalCategory ℳ] [SymmetricCategory ℳ]
-  {𝒞 : Type u₃} [Category.{v₃} 𝒞] [MonoidalCategory 𝒞] [SymmetricCategory 𝒞]
+variable {𝒜 : Type u₁} [CategoryTheory.Category.{v₁} 𝒜] [CategoryTheory.MonoidalCategory 𝒜] [CategoryTheory.SymmetricCategory 𝒜]
+  {ℳ : Type u₂} [CategoryTheory.Category.{v₂} ℳ] [CategoryTheory.MonoidalCategory ℳ] [CategoryTheory.SymmetricCategory ℳ]
+  {𝒞 : Type u₃} [CategoryTheory.Category.{v₃} 𝒞] [CategoryTheory.MonoidalCategory 𝒞] [CategoryTheory.SymmetricCategory 𝒞]
   {K : 𝒜 ⥤ ℳ} [K.Braided] {F : 𝒜 ⥤ 𝒞} [F.Braided] {L : 𝒜} {T : ℳ}
-  {ℓ : K.obj L ⊗ T ≅ 𝟙_ ℳ} {hL : HasInverse (F.obj L)}
-  [Preadditive 𝒜] [Preadditive ℳ] [MonoidalPreadditive ℳ] [Preadditive 𝒞]
-  [MonoidalPreadditive 𝒞] [K.Additive] [F.Additive]
+  {ℓ : K.obj L ⊗ T ≅ 𝟙_ ℳ} {hL : MonoidalCategory.HasInverse (F.obj L)}
+  [CategoryTheory.Preadditive 𝒜] [CategoryTheory.Preadditive ℳ] [CategoryTheory.MonoidalPreadditive ℳ] [CategoryTheory.Preadditive 𝒞]
+  [CategoryTheory.MonoidalPreadditive 𝒞] [K.Additive] [F.Additive]
 
 namespace Pairs
 
 /-- Sums of morphisms whiskered on the right satisfy the sum of the relations. -/
-private theorem add_whiskerRight_comp_eq {D : Type*} [Category D] [MonoidalCategory D]
-    [Preadditive D] [MonoidalPreadditive D] {A B P Z W : D} {u v : A ⟶ B} {m : B ⊗ P ⟶ Z}
+private theorem add_whiskerRight_comp_eq {D : Type*} [CategoryTheory.Category D] [CategoryTheory.MonoidalCategory D]
+    [CategoryTheory.Preadditive D] [CategoryTheory.MonoidalPreadditive D] {A B P Z W : D} {u v : A ⟶ B} {m : B ⊗ P ⟶ Z}
     {n : A ⊗ P ⟶ W} {p q r : W ⟶ Z} (hr : r = p + q) (a : u ▷ P ≫ m = n ≫ p)
     (b : v ▷ P ≫ m = n ≫ q) :
     (u + v) ▷ P ≫ m = n ≫ r := by
-  rw [hr, MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, a, b, Preadditive.comp_add]
+  rw [hr, CategoryTheory.MonoidalPreadditive.add_whiskerRight, CategoryTheory.Preadditive.add_comp, a, b, CategoryTheory.Preadditive.comp_add]
 
 /-- Negatives of morphisms whiskered on the right satisfy the negative of the relation. -/
-private theorem neg_whiskerRight_comp_eq {D : Type*} [Category D] [MonoidalCategory D]
-    [Preadditive D] [MonoidalPreadditive D] {A B P Z W : D} {u : A ⟶ B} {m : B ⊗ P ⟶ Z}
+private theorem neg_whiskerRight_comp_eq {D : Type*} [CategoryTheory.Category D] [CategoryTheory.MonoidalCategory D]
+    [CategoryTheory.Preadditive D] [CategoryTheory.MonoidalPreadditive D] {A B P Z W : D} {u : A ⟶ B} {m : B ⊗ P ⟶ Z}
     {n : A ⊗ P ⟶ W} {p r : W ⟶ Z} (hr : r = -p) (a : u ▷ P ≫ m = n ≫ p) :
     (-u) ▷ P ≫ m = n ≫ r := by
-  rw [hr, show (-u) ▷ P = -(u ▷ P) from (tensorRight P).map_neg, Preadditive.neg_comp, a,
-    Preadditive.comp_neg]
+  rw [hr, show (-u) ▷ P = -(u ▷ P) from (CategoryTheory.MonoidalCategory.tensorRight P).map_neg, CategoryTheory.Preadditive.neg_comp, a,
+    CategoryTheory.Preadditive.comp_neg]
 
 /-- Presentations by the same data add up. -/
 theorem relX_add {e e' : Expr 𝒜}
@@ -62,7 +64,7 @@ theorem relX_add {e e' : Expr 𝒜}
     (h' : RelX L (K.prod' F) ((T, hL.inv) : ℳ × 𝒞) (pairing K F ℓ hL) v X Y φ c') :
     RelX L (K.prod' F) ((T, hL.inv) : ℳ × 𝒞) (pairing K F ℓ hL) ((u.1 + v.1, u.2 + v.2) : _)
       X Y φ (c + c') := by
-  refine Prod.hom_ext ?_ ?_
+  refine CategoryTheory.Prod.hom_ext ?_ ?_
   · exact add_whiskerRight_comp_eq (K.map_add ..) (relX_fst h) (relX_fst h')
   · exact add_whiskerRight_comp_eq (F.map_add ..) (relX_snd h) (relX_snd h')
 
@@ -80,8 +82,8 @@ theorem good_add {X Y : Pairs K F ℓ hL} (f g : X ⟶ Y) :
       ((α_ _ _ _).symm ≪≫ whiskerRightIso φ₁ X₂ ≪≫ α_ _ _ _).hom)
   have k₂' := k₂.changeRightHom χ _ (by
     change (pad L).obj Y.expr ◁ χ = _ at hχ
-    rw [hχ, Iso.hom_inv_id_assoc])
-  exact ⟨_, _, _, _, IsInvertible.map_tensor _ hX₁ hX₂, IsInvertible.map_tensor _ hY₁ hX₂,
+    rw [hχ, CategoryTheory.Iso.hom_inv_id_assoc])
+  exact ⟨_, _, _, _, MonoidalCategory.IsInvertible.map_tensor _ hX₁ hX₂, MonoidalCategory.IsInvertible.map_tensor _ hY₁ hX₂,
     relX_add k₁ k₂'⟩
 
 omit [K.Full] [K.Faithful] in
@@ -90,20 +92,20 @@ theorem good_zero (X Y : Pairs K F ℓ hL) :
     Good (L := L) (ω := pairing K F ℓ hL) (((0 : ((ev (K.prod' F) ((T, hL.inv) : ℳ × 𝒞)).obj
       X.expr).1 ⟶ ((ev (K.prod' F) ((T, hL.inv) : ℳ × 𝒞)).obj Y.expr).1), (0 : _ ⟶ _)) : _) := by
   refine ⟨(pad L).obj Y.expr, (pad L).obj X.expr, β_ _ _, 0, Y.isInvertible, X.isInvertible,
-    Prod.hom_ext ?_ ?_⟩
+    CategoryTheory.Prod.hom_ext ?_ ?_⟩
   · change (0 : ((ev (K.prod' F) ((T, hL.inv) : ℳ × 𝒞)).obj X.expr).1 ⟶ _) ▷ _ ≫ _ ≫ _ =
       _ ≫ K.map 0
-    rw [MonoidalPreadditive.zero_whiskerRight, Limits.zero_comp, K.map_zero, Limits.comp_zero]
+    rw [CategoryTheory.MonoidalPreadditive.zero_whiskerRight, CategoryTheory.Limits.zero_comp, K.map_zero, CategoryTheory.Limits.comp_zero]
   · change (0 : ((ev (K.prod' F) ((T, hL.inv) : ℳ × 𝒞)).obj X.expr).2 ⟶ _) ▷ _ ≫ _ ≫ _ =
       _ ≫ F.map 0
-    rw [MonoidalPreadditive.zero_whiskerRight, Limits.zero_comp, F.map_zero, Limits.comp_zero]
+    rw [CategoryTheory.MonoidalPreadditive.zero_whiskerRight, CategoryTheory.Limits.zero_comp, F.map_zero, CategoryTheory.Limits.comp_zero]
 
 omit [K.Full] [K.Faithful] in
 /-- The componentwise negative of a morphism of `Pairs K F ℓ hL` satisfies `Good`. -/
 theorem good_neg {X Y : Pairs K F ℓ hL} (f : X ⟶ Y) :
     Good (L := L) (ω := pairing K F ℓ hL) ((-f.val.1, -f.val.2) : _) := by
   obtain ⟨X₁, Y₁, φ₁, c₁, hX₁, hY₁, h₁⟩ := f.property
-  refine ⟨X₁, Y₁, φ₁, -c₁, hX₁, hY₁, Prod.hom_ext ?_ ?_⟩
+  refine ⟨X₁, Y₁, φ₁, -c₁, hX₁, hY₁, CategoryTheory.Prod.hom_ext ?_ ?_⟩
   · exact neg_whiskerRight_comp_eq (K.map_neg ..) (relX_fst h₁)
   · exact neg_whiskerRight_comp_eq (F.map_neg ..) (relX_snd h₁)
 
@@ -119,14 +121,14 @@ def goodSubgroup (X Y : Pairs K F ℓ hL) :
   neg_mem' {a} ha := good_neg (X := X) (Y := Y) ⟨a, ha⟩
 
 /-- `Pairs K F ℓ hL` is preadditive, with hom groups `goodSubgroup`. -/
-instance : Preadditive (Pairs K F ℓ hL) where
+instance : CategoryTheory.Preadditive (Pairs K F ℓ hL) where
   homGroup X Y := inferInstanceAs (AddCommGroup (goodSubgroup X Y))
   add_comp _ _ _ f f' g :=
-    Graph.hom_ext (Prod.hom_ext (Preadditive.add_comp _ _ _ f.val.1 f'.val.1 g.val.1)
-      (Preadditive.add_comp _ _ _ f.val.2 f'.val.2 g.val.2))
+    Graph.hom_ext (CategoryTheory.Prod.hom_ext (CategoryTheory.Preadditive.add_comp _ _ _ f.val.1 f'.val.1 g.val.1)
+      (CategoryTheory.Preadditive.add_comp _ _ _ f.val.2 f'.val.2 g.val.2))
   comp_add _ _ _ f g g' :=
-    Graph.hom_ext (Prod.hom_ext (Preadditive.comp_add _ _ _ f.val.1 g.val.1 g'.val.1)
-      (Preadditive.comp_add _ _ _ f.val.2 g.val.2 g'.val.2))
+    Graph.hom_ext (CategoryTheory.Prod.hom_ext (CategoryTheory.Preadditive.comp_add _ _ _ f.val.1 g.val.1 g'.val.1)
+      (CategoryTheory.Preadditive.comp_add _ _ _ f.val.2 g.val.2 g'.val.2))
 
 /-- The first projection `pr₁ K F ℓ hL` is additive. -/
 instance : (pr₁ K F ℓ hL).Additive where
@@ -136,12 +138,12 @@ instance : (pr₁ K F ℓ hL).Additive where
 instance : (pr₂ K F ℓ hL).Additive where
   map_add := rfl
 
-variable (hess : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ tensorPow T n))
+variable (hess : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ MonoidalCategory.tensorPow T n))
 
 /-- The functor of the equivalence `pr₁Equiv K F ℓ hL hess` is additive. -/
 instance : (pr₁Equiv K F ℓ hL hess).functor.Additive := inferInstanceAs (pr₁ K F ℓ hL).Additive
 
-attribute [local instance] Equivalence.inverseMonoidal Equivalence.inverseBraided
+attribute [local instance] CategoryTheory.Equivalence.inverseMonoidal Equivalence.inverseBraided
 
 /-- The extension `ext K F ℓ hL hess` is additive. -/
 instance : (ext K F ℓ hL hess).Additive := inferInstanceAs
@@ -151,11 +153,11 @@ end Pairs
 
 section
 
-attribute [local instance] Equivalence.inverseMonoidal Equivalence.inverseBraided
+attribute [local instance] CategoryTheory.Equivalence.inverseMonoidal Equivalence.inverseBraided
 
-variable (𝒞 : Type u₃) [Category.{v₃} 𝒞] [MonoidalCategory 𝒞] [SymmetricCategory 𝒞]
+variable (𝒞 : Type u₃) [CategoryTheory.Category.{v₃} 𝒞] [CategoryTheory.MonoidalCategory 𝒞] [CategoryTheory.SymmetricCategory 𝒞]
   (K : 𝒜 ⥤ ℳ) [K.Braided] [K.Full] [K.Faithful] (L : 𝒜) (T : ℳ)
-  [Linear ℚ ℳ] [Preadditive 𝒞] [Linear ℚ 𝒞] [MonoidalPreadditive 𝒞] [K.Additive]
+  [CategoryTheory.Linear ℚ ℳ] [CategoryTheory.Preadditive 𝒞] [CategoryTheory.Linear ℚ 𝒞] [CategoryTheory.MonoidalPreadditive 𝒞] [K.Additive]
 
 /-- **(L)**, see `CategoryTheory.InvertingObject.LinearExistence`. -/
 theorem linearExistence : LinearExistence 𝒞 K L T := by
@@ -167,3 +169,4 @@ theorem linearExistence : LinearExistence 𝒞 K L T := by
 end
 
 end CategoryTheory.InvertingObject
+end Stacks

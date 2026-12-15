@@ -67,12 +67,13 @@ universe lift of sheaves of modules preserves injective objects.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 
 attribute [local instance] AlgebraicGeometry.Space.additive_smallBaseChangeModulePushforward
@@ -81,8 +82,9 @@ attribute [local instance] AlgebraicGeometry.Space.additive_smallBaseChangeModul
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Ring maps `A ⟶ Γ(Y, 𝒪_Y)` and `A ⟶ Γ(X, 𝒪_X)` are **compatible with** a representable
@@ -117,20 +119,20 @@ a scheme are compatible with `f`**, after precomposition with any ring map into 
 theorem globalSectionRingHomsCompatible_globalSectionsRingHom (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) {V : BigFppfOver B S hS}
     (φ : Y.obj ⟶ yoneda.obj V) {A : Type*} [CommRing A]
-    (α : A →+* Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V))) :
+    (α : A →+* AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V))) :
     GlobalSectionRingHomsCompatible B S hS f hf
       ((globalSectionsRingHom B S hS Y.obj Y.property φ).comp α)
       ((globalSectionsRingHom B S hS X.obj X.property (f.hom ≫ φ)).comp α) := by
   intro a W
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToScheme B S hS X.obj (f.hom ≫ φ)
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToScheme B S hS X.obj (f.hom ≫ φ)
       ((smallBaseChange B S hS f hf).obj W))).op).hom (α a) =
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd W.obj.hom)).op).hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd W.obj.hom)).op).hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (chartToScheme B S hS Y.obj φ W)).op).hom (α a))
   rw [chartToScheme_smallBaseChange_obj]
   exact congrArg (fun k => k.hom (α a))
-    ((congrArg Scheme.Γ.map (congrArg Quiver.Hom.op ((BigFppfOver.toScheme B S hS).map_comp
-      (hf.snd W.obj.hom) (chartToScheme B S hS Y.obj φ W)))).trans (Scheme.Γ.map_comp _ _))
+    ((congrArg AlgebraicGeometry.Scheme.Γ.map (congrArg Quiver.Hom.op ((BigFppfOver.toScheme B S hS).map_comp
+      (hf.snd W.obj.hom) (chartToScheme B S hS Y.obj φ W)))).trans (AlgebraicGeometry.Scheme.Γ.map_comp _ _))
 
 variable (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom) {A : Type u} [CommRing A]
     (ψY : A →+* GlobalSectionRing
@@ -166,7 +168,7 @@ theorem bijective_globalSectionsSmallBaseChangeLinearMap
         X.property) :
     Function.Bijective (globalSectionsSmallBaseChangeLinearMap B S hS f hf ψY ψX h G) := by
   have := smallBaseChange_isMorphismOfSites B S hS f hf
-  have hb := Functor.bijective_sectionsPrecomp_of_isMorphismOfSites_ulift.{u + 1, u}
+  have hb := CategoryTheory.Functor.bijective_sectionsPrecomp_of_isMorphismOfSites_ulift.{u + 1, u}
     (J := SmallEtale.topology B S hS Y.obj) (smallBaseChange B S hS f hf)
     ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget AddCommGrpCat.{u})).obj
       ((SheafOfModules.toSheaf _).obj G))
@@ -233,7 +235,7 @@ Let `f : X ⟶ Y` be an affine morphism of algebraic spaces, `𝓕` a quasi-cohe
 `Hⁱ(X, 𝓕) ≅ Hⁱ(Y, f_*𝓕)` as `A`-modules, for every `i`. -/
 def cohomologyOverRingIsoOfIsAffineHom (haff : IsAffineHom B S hS f.hom)
     (h : GlobalSectionRingHomsCompatible B S hS f hf ψY ψX)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite) (q : ℕ) :
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (q : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
     (ModuleCat.restrictScalars ψX).obj
@@ -272,12 +274,12 @@ def cohomologyOverRingIsoOfIsAffineHom (haff : IsAffineHom B S hS f.hom)
     intro Z hZ n hn
     exact ((ModuleCat.restrictScalars ψY).map_isZero
       (acyclic_globalSectionsFunctor_modulePushforward_of_injective B S hS f Z n hn)).of_iso
-        ((Functor.rightDerivedCompIso ΓY (ModuleCat.restrictScalars ψY) n).app (P.obj Z))
-  exact ((Functor.rightDerivedCompIso ΓX (ModuleCat.restrictScalars ψX) q).app G).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso
+        ((CategoryTheory.Functor.rightDerivedCompIso ΓY (ModuleCat.restrictScalars ψY) n).app (P.obj Z))
+  exact ((CategoryTheory.Functor.rightDerivedCompIso ΓX (ModuleCat.restrictScalars ψX) q).app G).symm ≪≫
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (globalSectionsModulePushforwardLinearIso B S hS f hf ψY ψX h) q).app G ≪≫
     Stacks.RightDerivedComp.objIsoOfAcyclicImage P (ΓY ⋙ ModuleCat.restrictScalars ψY) hA hGT q ≪≫
-    (Functor.rightDerivedCompIso ΓY (ModuleCat.restrictScalars ψY) q).app (P.obj G)
+    (CategoryTheory.Functor.rightDerivedCompIso ΓY (ModuleCat.restrictScalars ψY) q).app (P.obj G)
 
 /-- Restriction of scalars commutes with raising the universe of a module. -/
 def restrictScalarsUliftIso.{w', v} {R R' : Type*} [Ring R] [Ring R'] (φ : R →+* R')
@@ -327,7 +329,7 @@ universe lifts of the two modules to the universe of the small étale sites, in 
 `AlgebraicGeometry.Space.eulerCharacteristic` (Stacks 0DN1) is taken. -/
 def cohomologyUliftOverRingIsoOfIsAffineHom.{w} (haff : IsAffineHom B S hS f.hom)
     (h : GlobalSectionRingHomsCompatible B S hS f hf ψY ψX)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite) (q : ℕ) :
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (q : ℕ) :
     (ModuleCat.restrictScalars ψX).obj
         ((globalModuleCohomology.{u + 1, u, u, w}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -369,7 +371,7 @@ global functions compatible with `f`
 (`AlgebraicGeometry.Space.cohomologyUliftOverRingIsoOfIsAffineHom`). -/
 @[stacks 0D2U]
 def cohomologyUliftIsoOfIsAffineHom.{w} (haff : IsAffineHom B S hS f.hom)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite) (q : ℕ) :
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (q : ℕ) :
     (forget₂ _ AddCommGrpCat.{max (u + 1) w}).obj
         ((globalModuleCohomology.{u + 1, u, u, w}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -398,7 +400,7 @@ theorem eulerCharacteristicAlong_modulePushforward_of_isAffineHom (k : Type u) [
     (ψX : k →+* GlobalSectionRing
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)))
     (haff : IsAffineHom B S hS f.hom) (h : GlobalSectionRingHomsCompatible B S hS f hf ψY ψX)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite) :
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     eulerCharacteristicAlong B S hS X.obj X.property k ψX G =
       eulerCharacteristicAlong B S hS Y.obj Y.property k ψY ((modulePushforward B S hS
           f).obj G) := by
@@ -411,3 +413,4 @@ theorem eulerCharacteristicAlong_modulePushforward_of_isAffineHom (k : Type u) [
 end AlgebraicGeometry.Space
 
 end
+end Stacks

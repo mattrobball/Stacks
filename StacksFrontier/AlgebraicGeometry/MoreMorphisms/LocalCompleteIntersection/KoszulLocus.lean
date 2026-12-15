@@ -44,60 +44,62 @@ witness.
 * [The Stacks Project, Lemma 37.62.11 (06B8)](https://stacks.math.columbia.edu/tag/06B8)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-private theorem locallyOfFiniteType_of_common_base {X Y S : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
-    (q : Y ⟶ S) (h : f ≫ q = p) [LocallyOfFinitePresentation p]
-    [LocallyOfFinitePresentation q] : LocallyOfFiniteType f := by
-  have : LocallyOfFinitePresentation (f ≫ q) := by
-    simpa only [h] using (inferInstance : LocallyOfFinitePresentation p)
-  have : LocallyOfFiniteType q := inferInstance
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation_of_comp f q
+private theorem locallyOfFiniteType_of_common_base {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
+    (q : Y ⟶ S) (h : f ≫ q = p) [AlgebraicGeometry.LocallyOfFinitePresentation p]
+    [AlgebraicGeometry.LocallyOfFinitePresentation q] : AlgebraicGeometry.LocallyOfFiniteType f := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ q) := by
+    simpa only [h] using (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation p)
+  have : AlgebraicGeometry.LocallyOfFiniteType q := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation_of_comp f q
   infer_instance
 
 /-- A point in the range of an open immersion is hit. -/
-private theorem exists_point_over_openImmersion {X Y : Scheme.{u}} (e : X ⟶ Y) [IsOpenImmersion e]
+private theorem exists_point_over_openImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion e]
     (y : Y) (hy : y ∈ e.opensRange) : ∃ x : X, e.base x = y := by
   have hrange : Set.range (Y.fromSpecResidueField y) ⊆ Set.range e := by
-    rw [Scheme.range_fromSpecResidueField]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField]
     rintro z rfl
-    exact (Scheme.Hom.coe_opensRange e).symm ▸ hy
-  refine ⟨IsOpenImmersion.lift e _ hrange (IsLocalRing.closedPoint _), ?_⟩
-  have hfac := IsOpenImmersion.lift_fac e (Y.fromSpecResidueField y) hrange
-  change (IsOpenImmersion.lift e _ hrange ≫ e).base (IsLocalRing.closedPoint _) = y
+    exact (AlgebraicGeometry.Scheme.Hom.coe_opensRange e).symm ▸ hy
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift e _ hrange (IsLocalRing.closedPoint _), ?_⟩
+  have hfac := AlgebraicGeometry.IsOpenImmersion.lift_fac e (Y.fromSpecResidueField y) hrange
+  change (AlgebraicGeometry.IsOpenImmersion.lift e _ hrange ≫ e).base (IsLocalRing.closedPoint _) = y
   rw [hfac]
-  exact Scheme.fromSpecResidueField_apply y _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply y _
 
 /-- Being Koszul at a point of an open subscheme of the source is inherited by the restriction
 of the morphism to that open subscheme. -/
-theorem koszulAt_precomp_openImmersion {X Y Z : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (e : Z ⟶ X) [IsOpenImmersion e] (z : Z)
+theorem koszulAt_precomp_openImmersion {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (e : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion e] (z : Z)
     (hx : KoszulAt f (e z)) : KoszulAt (e ≫ f) z := by
   obtain ⟨-, U, hxU, P, i, π, hi, hK, hπ, hfac⟩ := hx
-  have : IsImmersion i := hi
-  have : Smooth π := hπ
+  have : AlgebraicGeometry.IsImmersion i := hi
+  have : AlgebraicGeometry.Smooth π := hπ
   refine ⟨finiteTypeAt_of_locallyOfFiniteType (e ≫ f) z, e ⁻¹ᵁ U, hxU, P, (e ∣_ U) ≫ i, π,
     inferInstance, Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp _ _
       (isKoszulRegularImmersion_of_isOpenImmersion (e ∣_ U)) hK, hπ, ?_⟩
-  rw [← Category.assoc, ← morphismRestrict_ι e U, Category.assoc, hfac, Category.assoc]
+  rw [← Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι e U, Category.assoc, hfac, Category.assoc]
 
 /-- An immersion of the source into a scheme smooth over the target is `H₁`-regular over a
 neighbourhood of the image of any point at which the morphism is Koszul.  The Koszul witness
 supplies a second immersion over the target, and Stacks 069E compares the two. -/
-private theorem exists_h1RegularImmersion_restrict_of_koszulAt {X Y P : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (i : X ⟶ P) [IsImmersion i] (π : P ⟶ Y) [Smooth π]
+private theorem exists_h1RegularImmersion_restrict_of_koszulAt {X Y P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (i : X ⟶ P) [AlgebraicGeometry.IsImmersion i] (π : P ⟶ Y) [AlgebraicGeometry.Smooth π]
     (hfac : i ≫ π = f) (x : X) (hx : KoszulAt f x) :
     ∃ W : P.Opens, i x ∈ W ∧ IsH1RegularImmersion (i ∣_ W) := by
   obtain ⟨-, U, hxU, Q, j, ρ, hj, hK, hρ, hfacU⟩ := hx
-  have : IsImmersion j := hj
-  have : Smooth ρ := hρ
+  have : AlgebraicGeometry.IsImmersion j := hj
+  have : AlgebraicGeometry.Smooth ρ := hρ
   have ha : (U.ι ≫ i) ≫ π = U.ι ≫ f := by rw [Category.assoc, hfac]
   have hb : j ≫ ρ = U.ι ≫ f := hfacU.symm
   have hcmp : ∃ V : U.toScheme.Opens, (⟨x, hxU⟩ : U.toScheme) ∈ V ∧
@@ -111,7 +113,7 @@ private theorem exists_h1RegularImmersion_restrict_of_koszulAt {X Y P : Scheme.{
   have hxO : x ∈ O := ⟨⟨⟨x, hxU⟩, hxV⟩, rfl⟩
   set c := (V.ι ≫ U.ι).isoOpensRange with hc
   have hOi : O.ι ≫ i = c.inv ≫ ((V.ι ≫ U.ι) ≫ i) := by
-    rw [← Category.assoc, hc, Scheme.Hom.isoOpensRange_inv_comp]
+    rw [← Category.assoc, hc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
   have hXreg : IsH1RegularImmersion (O.ι ≫ i) :=
     isH1RegularImmersion_of_isKoszulRegularImmersion _
       (isKoszulRegularImmersion_of_eq hOi.symm
@@ -127,11 +129,11 @@ private theorem exists_h1RegularImmersion_restrict_of_koszulAt {X Y P : Scheme.{
     exact hxO
   · have hcomp : IsH1RegularImmersion ((i ⁻¹ᵁ W').ι ≫ i) := by rw [hWeq]; exact hXreg
     exact isH1RegularImmersion_of_comp_of_smooth (i ∣_ W') W'.ι
-      (isH1RegularImmersion_of_eq (morphismRestrict_ι i W').symm hcomp)
+      (isH1RegularImmersion_of_eq (AlgebraicGeometry.morphismRestrict_ι i W').symm hcomp)
 
-private theorem koszulAt_of_openImmersion_factorization {X Y Z P : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (e : Z ⟶ X) [IsOpenImmersion e] (i : Z ⟶ P) [IsImmersion i]
-    (π : P ⟶ Y) (hi : IsKoszulRegularImmersion i) (hπ : Smooth π)
+private theorem koszulAt_of_openImmersion_factorization {X Y Z P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (e : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion e] (i : Z ⟶ P) [AlgebraicGeometry.IsImmersion i]
+    (π : P ⟶ Y) (hi : IsKoszulRegularImmersion i) (hπ : AlgebraicGeometry.Smooth π)
     (hfac : e ≫ f = i ≫ π) (z : Z) : KoszulAt f (e z) := by
   refine ⟨finiteTypeAt_of_locallyOfFiniteType f _, e.opensRange, ⟨z, rfl⟩, P,
     e.isoOpensRange.inv ≫ i, π, inferInstance,
@@ -139,11 +141,11 @@ private theorem koszulAt_of_openImmersion_factorization {X Y Z P : Scheme.{u}} (
       (isKoszulRegularImmersion_of_isOpenImmersion e.isoOpensRange.inv) hi, hπ, ?_⟩
   rw [← cancel_epi e.isoOpensRange.hom]
   simpa only [← Category.assoc, Iso.hom_inv_id, Category.id_comp,
-    Scheme.Hom.isoOpensRange_hom_ι] using hfac
+    AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι] using hfac
 
 /-- Base changing a morphism over `S` along `g : T ⟶ S` is taking a fibre product: the projection
 `X ×_S T ⟶ X` and the induced map `X ×_S T ⟶ Y ×_S T` form a cartesian square over `f`. -/
-private theorem isPullback_baseChange_map {X Y S T : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
+private theorem isPullback_baseChange_map {X Y S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
     (q : Y ⟶ S) (h : f ≫ q = p) (g : T ⟶ S) :
     IsPullback (pullback.fst p g)
       (pullback.map p g q g f (𝟙 _) (𝟙 _)
@@ -162,21 +164,21 @@ private theorem isPullback_baseChange_map {X Y S T : Scheme.{u}} (f : X ⟶ Y) (
 into an affine scheme smooth over the target: embed an affine neighbourhood into affine space,
 make the immersion closed over its coborder, and shrink to an affine open there. -/
 @[sga "5 III 1.7.4" "partial"]
-private theorem exists_closed_smooth_factorization {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : X) :
-    ∃ (Z P : Scheme.{u}) (e : Z ⟶ X) (i : Z ⟶ P) (π : P ⟶ Y),
-      IsOpenImmersion e ∧ IsClosedImmersion i ∧ Smooth π ∧ IsAffine P ∧
+private theorem exists_closed_smooth_factorization {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
+    ∃ (Z P : AlgebraicGeometry.Scheme.{u}) (e : Z ⟶ X) (i : Z ⟶ P) (π : P ⟶ Y),
+      AlgebraicGeometry.IsOpenImmersion e ∧ AlgebraicGeometry.IsClosedImmersion i ∧ AlgebraicGeometry.Smooth π ∧ AlgebraicGeometry.IsAffine P ∧
       e ≫ f = i ≫ π ∧ ∃ z : Z, e z = x := by
   obtain ⟨U, hxU⟩ : ∃ U : X.affineOpens, x ∈ U.val := by
     obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     exact ⟨⟨U, hU⟩, hxU⟩
-  have : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   obtain ⟨n, j, hj, hjf⟩ := exists_immersion_affineSpace (U.val.ι ≫ f)
-  have : IsImmersion j := hj
-  have hπ₀ : Smooth (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) :=
+  have : AlgebraicGeometry.IsImmersion j := hj
+  have hπ₀ : AlgebraicGeometry.Smooth (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) :=
     smooth_affineSpace_over (ULift.{u} (Fin n)) Y
-  have hπ₁ : Smooth (j.coborderRange.ι ≫ (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) :=
+  have hπ₁ : AlgebraicGeometry.Smooth (j.coborderRange.ι ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) :=
     inferInstance
   obtain ⟨V, hzV⟩ : ∃ V : j.coborderRange.toScheme.affineOpens,
       j.liftCoborder (⟨x, hxU⟩ : U.val.toScheme) ∈ V.val := by
@@ -185,40 +187,40 @@ private theorem exists_closed_smooth_factorization {X Y : Scheme.{u}} (f : X ⟶
         (Set.mem_univ (j.liftCoborder (⟨x, hxU⟩ : U.val.toScheme))) isOpen_univ
     exact ⟨⟨V, hV⟩, hzV⟩
   refine ⟨_, _, (j.liftCoborder ⁻¹ᵁ V.val).ι ≫ U.val.ι, j.liftCoborder ∣_ V.val,
-    V.val.ι ≫ (j.coborderRange.ι ≫ (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)),
+    V.val.ι ≫ (j.coborderRange.ι ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)),
     inferInstance, inferInstance, inferInstance, V.property, ?_, ⟨⟨⟨x, hxU⟩, hzV⟩, rfl⟩⟩
   have hlocal : j.liftCoborder ≫ (j.coborderRange.ι ≫
-      (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) = U.val.ι ≫ f := by
+      (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) = U.val.ι ≫ f := by
     rw [← Category.assoc, j.liftCoborder_ι]
     exact hjf
   calc ((j.liftCoborder ⁻¹ᵁ V.val).ι ≫ U.val.ι) ≫ f
       = (j.liftCoborder ⁻¹ᵁ V.val).ι ≫ (j.liftCoborder ≫ (j.coborderRange.ι ≫
-          (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y))) := by rw [hlocal, Category.assoc]
+          (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y))) := by rw [hlocal, Category.assoc]
     _ = (j.liftCoborder ∣_ V.val) ≫ V.val.ι ≫ (j.coborderRange.ι ≫
-          (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) := by
-        rw [← Category.assoc, ← morphismRestrict_ι, Category.assoc]
+          (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) := by
+        rw [← Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
 
 /-- Being Koszul at a point descends along an open immersion: if `e ≫ f` is Koszul at `z`, then
 `f` is Koszul at `e z`. -/
-private theorem koszulAt_of_precomp_openImmersion {X Y Z : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (e : Z ⟶ X) [IsOpenImmersion e] (z : Z)
+private theorem koszulAt_of_precomp_openImmersion {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (e : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion e] (z : Z)
     (hz : KoszulAt (e ≫ f) z) : KoszulAt f (e z) := by
   obtain ⟨-, U, hzU, P, i, π, hi, hK, hπ, hfac⟩ := hz
-  have : IsImmersion i := hi
+  have : AlgebraicGeometry.IsImmersion i := hi
   exact koszulAt_of_openImmersion_factorization f (U.ι ≫ e) i π hK hπ
     (by simpa only [Category.assoc] using hfac) (⟨z, hzU⟩ : U.toScheme)
 
 /-- A point of `X ×_S S'` whose image in `X` lies in an open `U` is hit by the pullback of `U`
 along the first projection. -/
 private theorem exists_point_over_open_in_pullback
-    {X S S' : Scheme.{u}} (p : X ⟶ S) (g : S' ⟶ S)
-    (U : X.Opens) (x' : (pullback p g : Scheme.{u}))
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (g : S' ⟶ S)
+    (U : X.Opens) (x' : (Limits.pullback p g : AlgebraicGeometry.Scheme.{u}))
     (hx : (pullback.fst p g).base x' ∈ U) :
-    ∃ z : (pullback (pullback.fst p g) U.ι : Scheme.{u}),
+    ∃ z : (Limits.pullback (pullback.fst p g) U.ι : AlgebraicGeometry.Scheme.{u}),
       (pullback.fst (pullback.fst p g) U.ι).base z = x' := by
   let e := pullback.fst (pullback.fst p g) U.ι
   have hmem : x' ∈ e.opensRange := by
-    rw [Scheme.Hom.opensRange_pullbackFst, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact hx
   exact exists_point_over_openImmersion e x' hmem
 
@@ -226,8 +228,8 @@ private theorem exists_point_over_open_in_pullback
 `S` and with `U` flat over `S` is a relative quasi-regular immersion over `S`, so every base
 change of it along `S' ⟶ S` is a regular immersion. -/
 private theorem regularImmersion_baseChange_of_koszulRegular
-    {U P S S' : Scheme.{u}} (i : U ⟶ P) [IsImmersion i]
-    (r : P ⟶ S) [Flat r] [LocallyOfFinitePresentation r] (hflat : Flat (i ≫ r))
+    {U P S S' : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ P) [AlgebraicGeometry.IsImmersion i]
+    (r : P ⟶ S) [AlgebraicGeometry.Flat r] [AlgebraicGeometry.LocallyOfFinitePresentation r] (hflat : AlgebraicGeometry.Flat (i ≫ r))
     (hi : IsKoszulRegularImmersion i) (g : S' ⟶ S) :
     IsRegularImmersion (pullback.fst (pullback.snd g r) i) := by
   have hqreg : IsQuasiRegularImmersion i :=
@@ -239,8 +241,8 @@ private theorem regularImmersion_baseChange_of_koszulRegular
 /-- In the situation of `regularImmersion_baseChange_of_koszulRegular`, the base change of a
 Koszul-regular immersion is again Koszul-regular, since a regular immersion is Koszul-regular. -/
 private theorem koszulRegularImmersion_baseChange_of_koszulRegular
-    {U P S S' : Scheme.{u}} (i : U ⟶ P) [IsImmersion i]
-    (r : P ⟶ S) [Flat r] [LocallyOfFinitePresentation r] (hflat : Flat (i ≫ r))
+    {U P S S' : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ P) [AlgebraicGeometry.IsImmersion i]
+    (r : P ⟶ S) [AlgebraicGeometry.Flat r] [AlgebraicGeometry.LocallyOfFinitePresentation r] (hflat : AlgebraicGeometry.Flat (i ≫ r))
     (hi : IsKoszulRegularImmersion i) (g : S' ⟶ S) :
     IsKoszulRegularImmersion (pullback.fst (pullback.snd g r) i) :=
   isKoszulRegularImmersion_of_isRegularImmersion _
@@ -250,21 +252,21 @@ private theorem koszulRegularImmersion_baseChange_of_koszulRegular
 base change of `f` along `S' ⟶ S` is Koszul at any point lying over a point where `f` is Koszul.
 This is the easy implication of Stacks 06B8. -/
 @[sga "6 VIII 1.6" "special case"]
-private theorem koszulAt_baseChange_forward {X Y S S' : Scheme.{u}}
+private theorem koszulAt_baseChange_forward {X Y S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S) (h : f ≫ q = p)
-    [Flat p] [Flat q] [LocallyOfFinitePresentation p]
-    [LocallyOfFinitePresentation q] (g : S' ⟶ S)
-    (x' : (pullback p g : Scheme.{u}))
+    [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Flat q] [AlgebraicGeometry.LocallyOfFinitePresentation p]
+    [AlgebraicGeometry.LocallyOfFinitePresentation q] (g : S' ⟶ S)
+    (x' : (Limits.pullback p g : AlgebraicGeometry.Scheme.{u}))
     (hx : KoszulAt f ((pullback.fst p g).base x')) :
     KoszulAt
       (pullback.map p g q g f (𝟙 _) (𝟙 _)
         (by simpa only [Category.comp_id] using h.symm) (by simp)) x' := by
-  let f' : pullback p g ⟶ pullback q g :=
+  let f' : Limits.pullback p g ⟶ Limits.pullback q g :=
     pullback.map p g q g f (𝟙 _) (𝟙 _)
       (by simpa only [Category.comp_id] using h.symm) (by simp)
-  have : LocallyOfFiniteType f := locallyOfFiniteType_of_common_base f p q h
+  have : AlgebraicGeometry.LocallyOfFiniteType f := locallyOfFiniteType_of_common_base f p q h
   rcases hx with ⟨_, U, hxU, P, i, π, hi, hk, hsm, hfac⟩
-  have : IsImmersion i := hi
+  have : AlgebraicGeometry.IsImmersion i := hi
   let r : P ⟶ S := π ≫ q
   have hbase : i ≫ r = U.ι ≫ p := by
     dsimp [r]
@@ -279,9 +281,9 @@ private theorem koszulAt_baseChange_forward {X Y S S' : Scheme.{u}}
   have : IsIso wHom := inferInstance
   let wIso := asIso wHom
   let midIso := pullback.congrHom hbase (rfl : g = g)
-  let eIso : pullback (pullback.snd g r) i ≅
-      pullback (pullback.fst p g) U.ι := wIso ≪≫ midIso ≪≫ vIso.symm
-  let e : pullback (pullback.snd g r) i ⟶ pullback p g :=
+  let eIso : Limits.pullback (pullback.snd g r) i ≅
+      Limits.pullback (pullback.fst p g) U.ι := wIso ≪≫ midIso ≪≫ vIso.symm
+  let e : Limits.pullback (pullback.snd g r) i ⟶ Limits.pullback p g :=
     eIso.hom ≫ pullback.fst (pullback.fst p g) U.ι
   have hWfst : wIso.hom ≫ pullback.fst (i ≫ r) g =
       pullback.snd (pullback.snd g r) i := by
@@ -322,7 +324,7 @@ private theorem koszulAt_baseChange_forward {X Y S S' : Scheme.{u}}
     rw [hvSnd]
     change wIso.hom ≫ (midIso.hom ≫ pullback.snd (U.ι ≫ p) g) = _
     rw [hmSnd, hWsnd]
-  have : IsOpenImmersion e := by
+  have : AlgebraicGeometry.IsOpenImmersion e := by
     dsimp [e]
     infer_instance
   rcases exists_point_over_open_in_pullback p g U x' hxU with ⟨zV, hzV⟩
@@ -330,35 +332,35 @@ private theorem koszulAt_baseChange_forward {X Y S S' : Scheme.{u}}
   have hz : e.base z = x' := by
     change (eIso.hom ≫ pullback.fst (pullback.fst p g) U.ι).base
       (eIso.inv zV) = x'
-    rw [Scheme.Hom.comp_base]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base]
     change (pullback.fst (pullback.fst p g) U.ι).base
       ((eIso.inv ≫ eIso.hom).base zV) = x'
     simp [hzV]
-  let U' : (pullback p g).Opens := e.opensRange
+  let U' : (Limits.pullback p g).Opens := e.opensRange
   have hxU' : x' ∈ U' := ⟨z, hz⟩
-  let eU : (pullback (pullback.snd g r) i) ≅ U'.toScheme := e.isoOpensRange
-  have hflat : Flat (i ≫ r) := by
+  let eU : (Limits.pullback (pullback.snd g r) i) ≅ U'.toScheme := e.isoOpensRange
+  have hflat : AlgebraicGeometry.Flat (i ≫ r) := by
     rw [hbase]
     infer_instance
   have hK : IsKoszulRegularImmersion (pullback.fst (pullback.snd g r) i) :=
     koszulRegularImmersion_baseChange_of_koszulRegular i r hflat hk g
-  have : IsImmersion (pullback.fst (pullback.snd g r) i) := inferInstance
+  have : AlgebraicGeometry.IsImmersion (pullback.fst (pullback.snd g r) i) := inferInstance
   have hregU : IsRegularImmersion eU.inv :=
     Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_section eU.hom eU.inv (by simp)
   have hKU : IsKoszulRegularImmersion eU.inv :=
     isKoszulRegularImmersion_of_isRegularImmersion eU.inv hregU
   have hK' : IsKoszulRegularImmersion (eU.inv ≫ pullback.fst (pullback.snd g r) i) :=
     Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp eU.inv _ hKU hK
-  let π' : pullback g r ⟶ pullback q g :=
+  let π' : Limits.pullback g r ⟶ Limits.pullback q g :=
     (pullbackSymmetry g r).hom ≫
       (pullbackRightPullbackFstIso q g π).inv ≫
       pullback.snd π (pullback.fst q g)
-  have hsm' : Smooth π' := by
-    have : MorphismProperty.RespectsIso (@Smooth) :=
+  have hsm' : AlgebraicGeometry.Smooth π' := by
+    have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have hπ : Smooth (pullback.snd π (pullback.fst q g)) := inferInstance
-    exact MorphismProperty.RespectsIso.precomp (@Smooth) (pullbackSymmetry g r).hom _
-      (MorphismProperty.RespectsIso.precomp (@Smooth)
+    have hπ : AlgebraicGeometry.Smooth (pullback.snd π (pullback.fst q g)) := inferInstance
+    exact MorphismProperty.RespectsIso.precomp (@AlgebraicGeometry.Smooth) (pullbackSymmetry g r).hom _
+      (MorphismProperty.RespectsIso.precomp (@AlgebraicGeometry.Smooth)
         (pullbackRightPullbackFstIso q g π).inv _ hπ)
   have hf'fst : f' ≫ pullback.fst q g = pullback.fst p g ≫ f := by
     simp [f', pullback.map]
@@ -397,20 +399,20 @@ private theorem koszulAt_baseChange_forward {X Y S S' : Scheme.{u}}
   have hfac' : U'.ι ≫ f' =
       (eU.inv ≫ pullback.fst (pullback.snd g r) i) ≫ π' := by
     rw [← e.isoOpensRange_inv_comp, Category.assoc, hfacE, Category.assoc]
-  have : LocallyOfFinitePresentation (pullback.snd p g) := inferInstance
-  have : LocallyOfFinitePresentation (pullback.snd q g) := inferInstance
-  have : LocallyOfFiniteType f' :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd p g) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd q g) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f' :=
     locallyOfFiniteType_of_common_base f' (pullback.snd p g) (pullback.snd q g) hf'snd
   refine ⟨finiteTypeAt_of_locallyOfFiniteType f' x', U', hxU',
-    pullback g r, eU.inv ≫ pullback.fst (pullback.snd g r) i,
+    Limits.pullback g r, eU.inv ≫ pullback.fst (pullback.snd g r) i,
     π', ?_, hK', hsm', hfac'⟩
   infer_instance
 
 /-- Quasi-regularity of an immersion is unchanged by precomposing with an isomorphism. -/
-private theorem quasiRegularImmersion_of_isIso_comp {A B C : Scheme.{u}} (e : A ⟶ B) [IsIso e]
-    (i : B ⟶ C) [IsImmersion i] (hi : IsQuasiRegularImmersion (e ≫ i)) :
+private theorem quasiRegularImmersion_of_isIso_comp {A B C : AlgebraicGeometry.Scheme.{u}} (e : A ⟶ B) [IsIso e]
+    (i : B ⟶ C) [AlgebraicGeometry.IsImmersion i] (hi : IsQuasiRegularImmersion (e ≫ i)) :
     IsQuasiRegularImmersion i := by
-  have h : ∃ hh : IsImmersion (inv e ≫ e ≫ i),
+  have h : ∃ hh : AlgebraicGeometry.IsImmersion (inv e ≫ e ≫ i),
       @IsQuasiRegularImmersion _ _ (inv e ≫ e ≫ i) hh :=
     ⟨inferInstance, Stacks.AlgebraicGeometry.isQuasiRegularImmersion_comp_of_isH1RegularImmersion
       (inv e) (e ≫ i) (isH1RegularImmersion_of_isOpenImmersion (inv e)) hi⟩
@@ -419,35 +421,35 @@ private theorem quasiRegularImmersion_of_isIso_comp {A B C : Scheme.{u}} (e : A 
 
 /-- The defining ideal of a base change of a closed immersion is the inverse image of the
 defining ideal of the immersion. -/
-private theorem ker_eq_comap_of_isPullback {Z P Z' P' : Scheme.{u}} {i : Z ⟶ P} {i' : Z' ⟶ P'}
-    {a : Z' ⟶ Z} {b : P' ⟶ P} [IsClosedImmersion i] (sq : IsPullback a i' i b) :
+private theorem ker_eq_comap_of_isPullback {Z P Z' P' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ P} {i' : Z' ⟶ P'}
+    {a : Z' ⟶ Z} {b : P' ⟶ P} [AlgebraicGeometry.IsClosedImmersion i] (sq : IsPullback a i' i b) :
     i'.ker = i.ker.comap b := by
   calc
     i'.ker = (pullback.snd i b).ker := by
-      rw [← sq.isoPullback_hom_snd, Scheme.Hom.ker_comp_of_isIso]
+      rw [← sq.isoPullback_hom_snd, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
     _ = (pullback.fst b i).ker := by
-      rw [← Scheme.Hom.ker_comp_of_isIso (pullbackSymmetry i b).hom,
+      rw [← AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso (pullbackSymmetry i b).hom,
         pullbackSymmetry_hom_comp_fst]
-    _ = i.ker.comap b := Scheme.IdealSheafData.ker_fst_of_isClosedImmersion i b
+    _ = i.ker.comap b := AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion i b
 
 /-- Quasi-regularity passes from a closed immersion to the closed immersion of the subscheme cut
 out by its defining ideal. -/
-private theorem quasiRegularImmersion_subscheme_ker {Z P : Scheme.{u}} (i : Z ⟶ P)
-    [IsClosedImmersion i] (hi : IsQuasiRegularImmersion i) :
+private theorem quasiRegularImmersion_subscheme_ker {Z P : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ P)
+    [AlgebraicGeometry.IsClosedImmersion i] (hi : IsQuasiRegularImmersion i) :
     IsQuasiRegularImmersion i.ker.subschemeι := by
   apply quasiRegularImmersion_of_isIso_comp i.toImage
-  simpa only [Scheme.Hom.toImage_imageι] using hi
+  simpa only [AlgebraicGeometry.Scheme.Hom.toImage_imageι] using hi
 
 /-- Quasi-regularity of the subscheme cut out on an open of a base change, read off
 quasi-regularity of the restricted base-changed immersion. -/
-private theorem quasiRegularImmersion_comap_of_restrict {Z P P' : Scheme.{u}} (i : Z ⟶ P)
-    [IsClosedImmersion i] (b : P' ⟶ P) (V : P'.Opens)
+private theorem quasiRegularImmersion_comap_of_restrict {Z P P' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ P)
+    [AlgebraicGeometry.IsClosedImmersion i] (b : P' ⟶ P) (V : P'.Opens)
     (hi : IsQuasiRegularImmersion (pullback.snd i b ∣_ V)) :
     IsQuasiRegularImmersion ((i.ker.comap b).comap V.ι).subschemeι := by
   have hk : (pullback.snd i b ∣_ V).ker = (i.ker.comap b).comap V.ι := by
-    rw [ker_eq_comap_of_isPullback (isPullback_morphismRestrict (pullback.snd i b) V).flip,
+    rw [ker_eq_comap_of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict (pullback.snd i b) V).flip,
       ker_eq_comap_of_isPullback (IsPullback.of_hasPullback i b)]
-  have hH : ∃ h : IsImmersion (pullback.snd i b ∣_ V).ker.subschemeι,
+  have hH : ∃ h : AlgebraicGeometry.IsImmersion (pullback.snd i b ∣_ V).ker.subschemeι,
       @IsQuasiRegularImmersion _ _ (pullback.snd i b ∣_ V).ker.subschemeι h :=
     ⟨inferInstance, quasiRegularImmersion_subscheme_ker _ hi⟩
   rw [hk] at hH
@@ -457,37 +459,37 @@ private theorem quasiRegularImmersion_comap_of_restrict {Z P P' : Scheme.{u}} (i
 with `P` smooth over `Y`, and let `P` be flat and locally of finite presentation over a base `S`
 with `X` likewise.  If the fibre of `X` over the image of `x` in `S` is a quasi-regular immersion
 near `x`, then the morphism is Koszul at `x`. -/
-private theorem koszulAt_of_fiber_quasiRegular {X Y P S : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (i : X ⟶ P) [IsClosedImmersion i] (π : P ⟶ Y) [Smooth π]
-    (hfac : i ≫ π = f) (r : P ⟶ S) [Flat r] [LocallyOfFinitePresentation r] [Flat (i ≫ r)]
-    [LocallyOfFinitePresentation (i ≫ r)] (x : X)
+private theorem koszulAt_of_fiber_quasiRegular {X Y P S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (π : P ⟶ Y) [AlgebraicGeometry.Smooth π]
+    (hfac : i ≫ π = f) (r : P ⟶ S) [AlgebraicGeometry.Flat r] [AlgebraicGeometry.LocallyOfFinitePresentation r] [AlgebraicGeometry.Flat (i ≫ r)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (i ≫ r)] (x : X)
     (hq : ∃ V : (r.fiber (r (i x))).Opens, r.asFiber (i x) ∈ V ∧
       IsQuasiRegularImmersion (((i.ker.comap (r.fiberι (r (i x)))).comap V.ι).subschemeι)) :
     KoszulAt f x := by
   have hiImage : i.toImage ≫ i.ker.subschemeι = i := i.toImage_imageι
   have himage : i.ker.subschemeι = inv i.toImage ≫ i :=
     ((IsIso.inv_comp_eq i.toImage).2 hiImage.symm).symm
-  have : Flat (i.ker.subschemeι ≫ r) := by
+  have : AlgebraicGeometry.Flat (i.ker.subschemeι ≫ r) := by
     rw [himage, Category.assoc]
     infer_instance
-  have : LocallyOfFinitePresentation (i.ker.subschemeι ≫ r) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (i.ker.subschemeι ≫ r) := by
     rw [himage, Category.assoc]
     infer_instance
-  have : LocallyOfFinitePresentation i.ker.subschemeι :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation i.ker.subschemeι :=
     locallyOfFinitePresentation_of_comp i.ker.subschemeι r
   have hxI : i x ∈ i.ker.support := i.range_subset_ker_support ⟨x, rfl⟩
   obtain ⟨W, hxW, -, hreg⟩ :=
     Stacks.AlgebraicGeometry.exists_mem_isRelativeQuasiRegularImmersion_of_flatAt
-      r i.ker (i x) hxI hq (Flat.stalkMap _ _)
+      r i.ker (i x) hxI hq (AlgebraicGeometry.Flat.stalkMap _ _)
   set e : (i.ker.comap W.ι).subscheme ⟶ X :=
     (i.ker.comapIso W.ι).hom ≫ pullback.snd W.ι i.ker.subschemeι ≫ inv i.toImage with he'
-  have : IsOpenImmersion e := by
+  have : AlgebraicGeometry.IsOpenImmersion e := by
     rw [he']
     infer_instance
   have he : e ≫ i = (i.ker.comap W.ι).subschemeι ≫ W.ι := by
     rw [he', Category.assoc, Category.assoc, ← himage, ← pullback.condition]
     simp
-  have hz : e ⟨⟨i x, hxW⟩, by rw [Scheme.IdealSheafData.support_comap]; exact hxI⟩ = x := by
+  have hz : e ⟨⟨i x, hxW⟩, by rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]; exact hxI⟩ = x := by
     refine i.isEmbedding.injective ?_
     change (e ≫ i) _ = i x
     rw [he]
@@ -496,15 +498,15 @@ private theorem koszulAt_of_fiber_quasiRegular {X Y P S : Scheme.{u}} (f : X ⟶
     (W.ι ≫ π)
     (isKoszulRegularImmersion_of_isRegularImmersion _ hreg) inferInstance
     (by rw [← hfac, ← Category.assoc, he, Category.assoc])
-    ⟨⟨i x, hxW⟩, by rw [Scheme.IdealSheafData.support_comap]; exact hxI⟩
+    ⟨⟨i x, hxW⟩, by rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]; exact hxI⟩
   rwa [hz] at hresult
 
 /-- The fibrewise criterion of `koszulAt_of_fiber_quasiRegular`, stated at an arbitrary point of
 the fibre over an arbitrary point of the base identified with the image of `x`. -/
-private theorem koszulAt_of_fiber_quasiRegular_at_point {X Y P S : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (i : X ⟶ P) [IsClosedImmersion i] (π : P ⟶ Y) [Smooth π]
-    (hfac : i ≫ π = f) (r : P ⟶ S) [Flat r] [LocallyOfFinitePresentation r] [Flat (i ≫ r)]
-    [LocallyOfFinitePresentation (i ≫ r)] (x : X) (s : S) (y : r.fiber s) (hs : s = r (i x))
+private theorem koszulAt_of_fiber_quasiRegular_at_point {X Y P S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (π : P ⟶ Y) [AlgebraicGeometry.Smooth π]
+    (hfac : i ≫ π = f) (r : P ⟶ S) [AlgebraicGeometry.Flat r] [AlgebraicGeometry.LocallyOfFinitePresentation r] [AlgebraicGeometry.Flat (i ≫ r)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (i ≫ r)] (x : X) (s : S) (y : r.fiber s) (hs : s = r (i x))
     (hy : r.fiberι s y = i x)
     (hq : ∃ V : (r.fiber s).Opens, y ∈ V ∧
       IsQuasiRegularImmersion ((i.ker.comap (r.fiberι s)).comap V.ι).subschemeι) :
@@ -512,21 +514,21 @@ private theorem koszulAt_of_fiber_quasiRegular_at_point {X Y P S : Scheme.{u}} (
   subst hs
   have heq : y = r.asFiber (i x) := by
     refine (r.fiberι _).isEmbedding.injective ?_
-    simpa only [Scheme.Hom.fiberι_asFiber] using hy
+    simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hy
   subst heq
   exact koszulAt_of_fiber_quasiRegular f i π hfac r x hq
 
 -- ===== BLOCK B =====
 
 /-- Being a quasi-compact quasi-regular immersion, as a property of morphisms of schemes. -/
-private abbrev quasiRegularImmersionProperty : MorphismProperty Scheme.{u} :=
-  (fun _ _ f => ∃ hf : IsImmersion f,
+private abbrev quasiRegularImmersionProperty : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+  (fun _ _ f => ∃ hf : AlgebraicGeometry.IsImmersion f,
       @Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion _ _ f hf) ⊓
-    (@QuasiCompact : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- Quasi-regularity transports along an equality of immersions. -/
-private theorem quasiRegularImmersion_of_eq {A B : Scheme.{u}} {a b : A ⟶ B} [IsImmersion a]
-    [IsImmersion b] (h : a = b)
+private theorem quasiRegularImmersion_of_eq {A B : AlgebraicGeometry.Scheme.{u}} {a b : A ⟶ B} [AlgebraicGeometry.IsImmersion a]
+    [AlgebraicGeometry.IsImmersion b] (h : a = b)
     (ha : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion a) :
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion b := by
   subst h
@@ -535,17 +537,17 @@ private theorem quasiRegularImmersion_of_eq {A B : Scheme.{u}} {a b : A ⟶ B} [
 /-- Quasi-regularity of an immersion descends along a surjective flat quasi-compact
 morphism. -/
 private theorem quasiRegularImmersion_of_fpqc
-    {Z X X' : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (g : X' ⟶ X) [Flat g] [Surjective g] [QuasiCompact g]
+    {Z X X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (g : X' ⟶ X) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.QuasiCompact g]
     (hi : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion (pullback.snd i g))
-    [QuasiCompact (pullback.snd i g)] :
+    [AlgebraicGeometry.QuasiCompact (pullback.snd i g)] :
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion i := by
   have : MorphismProperty.IsLocalAtTarget quasiRegularImmersionProperty.{u}
-      Scheme.fpqcPrecoverage :=
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     isLocalAtTarget_quasiRegularImmersion_inf_quasiCompact_fpqc
   have hprop : quasiRegularImmersionProperty i :=
     MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-      (K := Scheme.fpqcPrecoverage) g.singleton_mem_fpqcPrecoverage (by
+      (K := AlgebraicGeometry.Scheme.fpqcPrecoverage) g.singleton_mem_fpqcPrecoverage (by
         rintro _ _ _ ⟨⟩
         exact ⟨⟨inferInstance, hi⟩, inferInstance⟩)
   obtain ⟨⟨_, h⟩, _⟩ := hprop
@@ -554,9 +556,9 @@ private theorem quasiRegularImmersion_of_fpqc
 /-- Quasi-regularity of an immersion is inherited by a base change along a flat morphism. -/
 @[ega "IV 19.1.5" "(ii)"]
 private theorem quasiRegularImmersion_of_isPullback_flat
-    {Z X Z' X' : Scheme.{u}} {i : Z ⟶ X} {i' : Z' ⟶ X'}
-    {a : Z' ⟶ Z} {b : X' ⟶ X} [Flat b] [IsImmersion i]
-    [IsImmersion i'] (sq : IsPullback a i' i b)
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {i' : Z' ⟶ X'}
+    {a : Z' ⟶ Z} {b : X' ⟶ X} [AlgebraicGeometry.Flat b] [AlgebraicGeometry.IsImmersion i]
+    [AlgebraicGeometry.IsImmersion i'] (sq : IsPullback a i' i b)
     (hi : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion i) :
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion i' := by
   have hpb := Stacks.AlgebraicGeometry.isQuasiRegularImmersion_pullback_snd_of_flat i b hi
@@ -568,7 +570,7 @@ private theorem quasiRegularImmersion_of_isPullback_flat
 /-- Quasi-regularity of the restriction of an immersion to an open is inherited by smaller
 opens. -/
 private theorem quasiRegularImmersion_restrict_le
-    {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
     {U V : X.Opens} (hVU : V ≤ U)
     (hi : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion (i ∣_ U)) :
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion (i ∣_ V) := by
@@ -576,42 +578,42 @@ private theorem quasiRegularImmersion_restrict_le
   let b := X.homOfLE hVU
   have sq : IsPullback a (i ∣_ V) (i ∣_ U) b := by
     apply IsPullback.of_right (h₁₂ := (i ⁻¹ᵁ U).ι) (h₂₂ := U.ι)
-    · simpa only [a, b, Scheme.homOfLE_ι] using (isPullback_morphismRestrict i V).flip
+    · simpa only [a, b, AlgebraicGeometry.Scheme.homOfLE_ι] using (AlgebraicGeometry.isPullback_morphismRestrict i V).flip
     · rw [← cancel_mono U.ι]
-      simp only [Category.assoc, morphismRestrict_ι]
-      simp [a, b, morphismRestrict_ι]
-    · exact (isPullback_morphismRestrict i U).flip
+      simp only [Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
+      simp [a, b, AlgebraicGeometry.morphismRestrict_ι]
+    · exact (AlgebraicGeometry.isPullback_morphismRestrict i U).flip
   exact quasiRegularImmersion_of_isPullback_flat sq hi
 
 /-- Quasi-regularity of a quasi-compact immersion descends along a cartesian square whose
 base morphism is flat, surjective and quasi-compact. -/
 private theorem quasiRegularImmersion_of_isPullback_fpqc
-    {Z X Z' X' : Scheme.{u}} {i : Z ⟶ X} {i' : Z' ⟶ X'}
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {i' : Z' ⟶ X'}
     {a : Z' ⟶ Z} {b : X' ⟶ X}
-    [Flat b] [Surjective b] [QuasiCompact b]
-    [IsImmersion i] [IsImmersion i'] [QuasiCompact i']
+    [AlgebraicGeometry.Flat b] [AlgebraicGeometry.Surjective b] [AlgebraicGeometry.QuasiCompact b]
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] [AlgebraicGeometry.QuasiCompact i']
     (sq : IsPullback a i' i b)
     (hi : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion i') :
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion i := by
   have : MorphismProperty.IsLocalAtTarget quasiRegularImmersionProperty.{u}
-      Scheme.fpqcPrecoverage :=
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     isLocalAtTarget_quasiRegularImmersion_inf_quasiCompact_fpqc
   have hprop : quasiRegularImmersionProperty i' := ⟨⟨inferInstance, hi⟩, inferInstance⟩
   have hpb : quasiRegularImmersionProperty (pullback.snd i b) := by
     rw [← quasiRegularImmersionProperty.cancel_left_of_respectsIso sq.isoPullback.hom,
       sq.isoPullback_hom_snd]
     exact hprop
-  have : QuasiCompact (pullback.snd i b) := hpb.2
+  have : AlgebraicGeometry.QuasiCompact (pullback.snd i b) := hpb.2
   obtain ⟨⟨_, h⟩, _⟩ := hpb
   exact quasiRegularImmersion_of_fpqc i b h
 
 /-- Descent of a local quasi-regularity statement along a flat universally open morphism:
 an open neighbourhood on which the base change is quasi-regular produces one downstairs. -/
 private theorem exists_quasiRegularImmersion_restrict_of_flat_open
-    {Z X Z' X' : Scheme.{u}} {i : Z ⟶ X} {i' : Z' ⟶ X'}
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {i' : Z' ⟶ X'}
     {a : Z' ⟶ Z} {b : X' ⟶ X}
-    [Flat b] [UniversallyOpen b] [QuasiSeparatedSpace X]
-    [IsClosedImmersion i] [IsClosedImmersion i']
+    [AlgebraicGeometry.Flat b] [AlgebraicGeometry.UniversallyOpen b] [QuasiSeparatedSpace X]
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion i']
     (sq : IsPullback a i' i b) (x' : X')
     (hx : ∃ W : X'.Opens, x' ∈ W ∧
       Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion (i' ∣_ W)) :
@@ -625,12 +627,12 @@ private theorem exists_quasiRegularImmersion_restrict_of_flat_open
   let U : X.Opens := ⟨b '' V, b.isOpenMap _ V.isOpen⟩
   have hVU : V ≤ b ⁻¹ᵁ U := fun z hz => ⟨z, hz, rfl⟩
   let c := b.resLE U V hVU
-  have : Flat c := inferInstance
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.Flat c := inferInstance
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   have : QuasiSeparatedSpace U.toScheme :=
     QuasiSeparatedSpace.of_isOpenEmbedding U.ι.isOpenEmbedding
-  have : QuasiCompact c := inferInstance
-  have : Surjective c := ⟨by
+  have : AlgebraicGeometry.QuasiCompact c := inferInstance
+  have : AlgebraicGeometry.Surjective c := ⟨by
     rintro ⟨y, z, hz, rfl⟩
     exact ⟨⟨z, hz⟩, Subtype.ext (b.coe_resLE_apply hVU _)⟩⟩
   have hsource : i' ⁻¹ᵁ V = a ⁻¹ᵁ (i ⁻¹ᵁ U) ⊓ i' ⁻¹ᵁ V := by
@@ -638,18 +640,18 @@ private theorem exists_quasiRegularImmersion_restrict_of_flat_open
     intro z hz
     change i (a z) ∈ U
     have hz' : b (i' z) ∈ U := hVU hz
-    simpa only [← Scheme.Hom.comp_apply, sq.w] using hz'
-  have sq' := Scheme.Hom.isPullback_resLE sq hVU le_rfl hsource
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, sq.w] using hz'
+  have sq' := AlgebraicGeometry.Scheme.Hom.isPullback_resLE sq hVU le_rfl hsource
   refine ⟨U, ⟨x', hxV, rfl⟩, ?_⟩
   exact quasiRegularImmersion_of_isPullback_fpqc (i := i ∣_ U) (i' := i' ∣_ V) (b := c)
     (a := a.resLE (i ⁻¹ᵁ U) (i' ⁻¹ᵁ V) (hsource.trans_le inf_le_left))
-    (by simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using sq') hregV
+    (by simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using sq') hregV
 
 /-- Base change of a quasi-regular closed immersion whose source is flat over the base. -/
 private theorem quasiRegularImmersion_relative_baseChange
-    {Z P S Z' P' S' : Scheme.{u}} {i : Z ⟶ P} {r : P ⟶ S}
+    {Z P S Z' P' S' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ P} {r : P ⟶ S}
     {i' : Z' ⟶ P'} {r' : P' ⟶ S'} {a : Z' ⟶ Z} {b : P' ⟶ P} {g : S' ⟶ S}
-    [IsClosedImmersion i] [IsClosedImmersion i'] [Flat (i ≫ r)]
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion i'] [AlgebraicGeometry.Flat (i ≫ r)]
     (sq : IsPullback a i' i b) (sr : IsPullback b r' r g)
     (hi : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion i) :
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion i' :=
@@ -657,9 +659,9 @@ private theorem quasiRegularImmersion_relative_baseChange
 
 /-- A local quasi-regularity statement is carried along base change of the base scheme. -/
 private theorem exists_quasiRegularImmersion_restrict_baseChange
-    {Z P S Z' P' S' : Scheme.{u}} {i : Z ⟶ P} {r : P ⟶ S}
+    {Z P S Z' P' S' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ P} {r : P ⟶ S}
     {i' : Z' ⟶ P'} {r' : P' ⟶ S'} {a : Z' ⟶ Z} {b : P' ⟶ P} {g : S' ⟶ S}
-    [IsClosedImmersion i] [IsClosedImmersion i'] [Flat (i ≫ r)]
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion i'] [AlgebraicGeometry.Flat (i ≫ r)]
     (sq : IsPullback a i' i b) (sr : IsPullback b r' r g) (y' : P')
     (hi : ∃ W : P.Opens, b y' ∈ W ∧
       Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion (i ∣_ W)) :
@@ -667,53 +669,53 @@ private theorem exists_quasiRegularImmersion_restrict_baseChange
       Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion (i' ∣_ W') := by
   obtain ⟨W, hyW, hW⟩ := hi
   have hsource : i' ⁻¹ᵁ (b ⁻¹ᵁ W) = a ⁻¹ᵁ (i ⁻¹ᵁ W) ⊓ i' ⁻¹ᵁ (b ⁻¹ᵁ W) := by
-    rw [← Scheme.Hom.comp_preimage, ← sq.w, Scheme.Hom.comp_preimage, inf_idem]
-  have sq' := Scheme.Hom.isPullback_resLE sq (le_rfl : b ⁻¹ᵁ W ≤ b ⁻¹ᵁ W)
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← sq.w, AlgebraicGeometry.Scheme.Hom.comp_preimage, inf_idem]
+  have sq' := AlgebraicGeometry.Scheme.Hom.isPullback_resLE sq (le_rfl : b ⁻¹ᵁ W ≤ b ⁻¹ᵁ W)
     (le_rfl : i ⁻¹ᵁ W ≤ i ⁻¹ᵁ W) hsource
-  have : Flat ((i ∣_ W) ≫ W.ι ≫ r) := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+  have : AlgebraicGeometry.Flat ((i ∣_ W) ≫ W.ι ≫ r) := by
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     infer_instance
   refine ⟨b ⁻¹ᵁ W, hyW, ?_⟩
   exact quasiRegularImmersion_relative_baseChange (i := i ∣_ W) (r := W.ι ≫ r)
     (r' := (b ⁻¹ᵁ W).ι ≫ r') (g := g) (b := b ∣_ W)
     (a := a.resLE (i ⁻¹ᵁ W) (i' ⁻¹ᵁ (b ⁻¹ᵁ W)) (hsource.trans_le inf_le_left))
-    (by simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using sq')
-    ((isPullback_morphismRestrict b W).paste_vert sr) hW
+    (by simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using sq')
+    ((AlgebraicGeometry.isPullback_morphismRestrict b W).paste_vert sr) hW
 
 /-- A local quasi-regularity statement on a base change descends to the fibre of the original
 morphism over the image point. -/
 private theorem exists_quasiRegularImmersion_restrict_fiber_descend
-    {Z P S Z' P' S' : Scheme.{u}} {i : Z ⟶ P} {r : P ⟶ S}
+    {Z P S Z' P' S' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ P} {r : P ⟶ S}
     {i' : Z' ⟶ P'} {r' : P' ⟶ S'} {a : Z' ⟶ Z} {b : P' ⟶ P} {g : S' ⟶ S}
-    [IsClosedImmersion i] [IsClosedImmersion i'] [Flat (i' ≫ r')]
-    [QuasiSeparated r]
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion i'] [AlgebraicGeometry.Flat (i' ≫ r')]
+    [AlgebraicGeometry.QuasiSeparated r]
     (sq : IsPullback a i' i b) (sr : IsPullback b r' r g) (y' : P')
     (hi : ∃ W : P'.Opens, y' ∈ W ∧
       Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion (i' ∣_ W)) :
     ∃ V : (r.fiber (g (r' y'))).Opens,
       (pullback.map r' (S'.fromSpecResidueField (r' y')) r
-        (S.fromSpecResidueField (g (r' y'))) b (Spec.map (g.residueFieldMap (r' y'))) g
+        (S.fromSpecResidueField (g (r' y'))) b (AlgebraicGeometry.Spec.map (g.residueFieldMap (r' y'))) g
         sr.w.symm (by simp)) (r'.asFiber y') ∈ V ∧
       Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion
         (pullback.snd i (r.fiberι (g (r' y'))) ∣_ V) := by
   let s' := r' y'
   let c : r'.fiber s' ⟶ r.fiber (g s') :=
     pullback.map r' (S'.fromSpecResidueField s') r (S.fromSpecResidueField (g s'))
-      b (Spec.map (g.residueFieldMap s')) g sr.w.symm (by simp)
+      b (AlgebraicGeometry.Spec.map (g.residueFieldMap s')) g sr.w.symm (by simp)
   have hc : c ≫ r.fiberι (g s') = r'.fiberι s' ≫ b := pullback.lift_fst _ _ _
-  have sc := isPullback_fiberToSpecResidueField_of_isPullback sr s'
-  have : Flat (Spec.map (g.residueFieldMap s')) := inferInstance
-  have : UniversallyOpen (Spec.map (g.residueFieldMap s')) := inferInstance
-  have : Flat c := MorphismProperty.of_isPullback sc.flip inferInstance
-  have : UniversallyOpen c := MorphismProperty.of_isPullback sc.flip inferInstance
-  have : QuasiSeparated (r.fiberToSpecResidueField (g s')) :=
+  have sc := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback sr s'
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (g.residueFieldMap s')) := inferInstance
+  have : AlgebraicGeometry.UniversallyOpen (AlgebraicGeometry.Spec.map (g.residueFieldMap s')) := inferInstance
+  have : AlgebraicGeometry.Flat c := MorphismProperty.of_isPullback sc.flip inferInstance
+  have : AlgebraicGeometry.UniversallyOpen c := MorphismProperty.of_isPullback sc.flip inferInstance
+  have : AlgebraicGeometry.QuasiSeparated (r.fiberToSpecResidueField (g s')) :=
     MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback r (S.fromSpecResidueField (g s'))) ‹_›
   have : QuasiSeparatedSpace (r.fiber (g s')) :=
-    quasiSeparatedSpace_of_quasiSeparated (r.fiberToSpecResidueField (g s'))
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (r.fiberToSpecResidueField (g s'))
   let j := pullback.snd i (r.fiberι (g s'))
   let j' := pullback.snd i' (r'.fiberι s')
-  let d : pullback i' (r'.fiberι s') ⟶ pullback i (r.fiberι (g s')) :=
+  let d : Limits.pullback i' (r'.fiberι s') ⟶ Limits.pullback i (r.fiberι (g s')) :=
     pullback.lift (pullback.fst i' (r'.fiberι s') ≫ a) (j' ≫ c) (by
       simp only [Category.assoc, hc]
       rw [sq.w, ← Category.assoc, pullback.condition]
@@ -730,19 +732,19 @@ private theorem exists_quasiRegularImmersion_restrict_fiber_descend
     exists_quasiRegularImmersion_restrict_baseChange
       (IsPullback.of_hasPullback i' (r'.fiberι s'))
       (IsPullback.of_hasPullback r' (S'.fromSpecResidueField s'))
-      (r'.asFiber y') (by simpa only [s', Scheme.Hom.fiberι_asFiber] using hi)
+      (r'.asFiber y') (by simpa only [s', AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hi)
   exact exists_quasiRegularImmersion_restrict_of_flat_open sd (r'.asFiber y') hf
 
 /-- **The base-change step of Stacks 06B8.**  In a pair of cartesian squares exhibiting
 `i' : X' ⟶ P'` over `S'` as the base change of a closed immersion `i : X ⟶ P` over `S`, with `P`
 smooth over `Y` and flat and locally of finite presentation over `S`, a point at which the
 base-changed morphism is Koszul lies over a point at which the original morphism is Koszul. -/
-private theorem koszulAt_of_closed_baseChange {X Y P S X' Y' P' S' : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (i : X ⟶ P) [IsClosedImmersion i] (π : P ⟶ Y) [Smooth π]
-    (hfac : i ≫ π = f) (r : P ⟶ S) [Flat r] [LocallyOfFinitePresentation r] [QuasiSeparated r]
-    [Flat (i ≫ r)] [LocallyOfFinitePresentation (i ≫ r)] (f' : X' ⟶ Y') [LocallyOfFiniteType f']
-    (i' : X' ⟶ P') [IsClosedImmersion i'] (π' : P' ⟶ Y') [Smooth π'] (hfac' : i' ≫ π' = f')
-    (r' : P' ⟶ S') [Flat (i' ≫ r')] (a : X' ⟶ X) (b : P' ⟶ P) (g : S' ⟶ S)
+private theorem koszulAt_of_closed_baseChange {X Y P S X' Y' P' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (π : P ⟶ Y) [AlgebraicGeometry.Smooth π]
+    (hfac : i ≫ π = f) (r : P ⟶ S) [AlgebraicGeometry.Flat r] [AlgebraicGeometry.LocallyOfFinitePresentation r] [AlgebraicGeometry.QuasiSeparated r]
+    [AlgebraicGeometry.Flat (i ≫ r)] [AlgebraicGeometry.LocallyOfFinitePresentation (i ≫ r)] (f' : X' ⟶ Y') [AlgebraicGeometry.LocallyOfFiniteType f']
+    (i' : X' ⟶ P') [AlgebraicGeometry.IsClosedImmersion i'] (π' : P' ⟶ Y') [AlgebraicGeometry.Smooth π'] (hfac' : i' ≫ π' = f')
+    (r' : P' ⟶ S') [AlgebraicGeometry.Flat (i' ≫ r')] (a : X' ⟶ X) (b : P' ⟶ P) (g : S' ⟶ S)
     (sq : IsPullback a i' i b) (sr : IsPullback b r' r g) (x' : X') (hx : KoszulAt f' x') :
     KoszulAt f (a x') := by
   obtain ⟨W, hxW, hWreg⟩ := exists_h1RegularImmersion_restrict_of_koszulAt f' i' π' hfac' x' hx
@@ -751,16 +753,16 @@ private theorem koszulAt_of_closed_baseChange {X Y P S X' Y' P' S' : Scheme.{u}}
   let y : r.fiber (g (r' (i' x'))) :=
     (pullback.map r' (S'.fromSpecResidueField (r' (i' x'))) r
       (S.fromSpecResidueField (g (r' (i' x')))) b
-      (Spec.map (g.residueFieldMap (r' (i' x')))) g sr.w.symm (by simp))
+      (AlgebraicGeometry.Spec.map (g.residueFieldMap (r' (i' x')))) g sr.w.symm (by simp))
       (r'.asFiber (i' x'))
   have hy : r.fiberι (g (r' (i' x'))) y = i (a x') := by
     change (pullback.map r' (S'.fromSpecResidueField (r' (i' x'))) r
         (S.fromSpecResidueField (g (r' (i' x')))) b
-        (Spec.map (g.residueFieldMap (r' (i' x')))) g sr.w.symm (by simp) ≫
+        (AlgebraicGeometry.Spec.map (g.residueFieldMap (r' (i' x')))) g sr.w.symm (by simp) ≫
       r.fiberι (g (r' (i' x')))) (r'.asFiber (i' x')) = _
-    simp only [Scheme.Hom.fiberι, pullback.map, pullback.lift_fst]
+    simp only [AlgebraicGeometry.Scheme.Hom.fiberι, pullback.map, pullback.lift_fst]
     change b (r'.fiberι (r' (i' x')) (r'.asFiber (i' x'))) = i (a x')
-    rw [Scheme.Hom.fiberι_asFiber]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     exact (congrArg (fun k : X' ⟶ P => k x') sq.w).symm
   have hs : g (r' (i' x')) = r (i (a x')) := by
     rw [← hy]
@@ -771,19 +773,19 @@ private theorem koszulAt_of_closed_baseChange {X Y P S X' Y' P' S' : Scheme.{u}}
 
 /-- The inclusion of Stacks 06B8 that needs the fibrewise criterion: if the base change of `f`
 along `S' ⟶ S` is Koszul at `x'`, then `f` is Koszul at the image of `x'`. -/
-private theorem koszulAt_baseChange_backward {X Y S S' : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
-    (q : Y ⟶ S) (h : f ≫ q = p) [Flat p] [Flat q] [LocallyOfFinitePresentation p]
-    [LocallyOfFinitePresentation q] (g : S' ⟶ S) (x' : (pullback p g : Scheme.{u}))
+private theorem koszulAt_baseChange_backward {X Y S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
+    (q : Y ⟶ S) (h : f ≫ q = p) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Flat q] [AlgebraicGeometry.LocallyOfFinitePresentation p]
+    [AlgebraicGeometry.LocallyOfFinitePresentation q] (g : S' ⟶ S) (x' : (Limits.pullback p g : AlgebraicGeometry.Scheme.{u}))
     (hx : KoszulAt (pullback.map p g q g f (𝟙 _) (𝟙 _)
       (by simpa only [Category.comp_id] using h.symm) (by simp)) x') :
     KoszulAt f ((pullback.fst p g).base x') := by
-  have : LocallyOfFiniteType f := locallyOfFiniteType_of_common_base f p q h
+  have : AlgebraicGeometry.LocallyOfFiniteType f := locallyOfFiniteType_of_common_base f p q h
   have sf := isPullback_baseChange_map f p q h g
   have hf'snd : pullback.map p g q g f (𝟙 _) (𝟙 _)
       (by simpa only [Category.comp_id] using h.symm) (by simp) ≫ pullback.snd q g =
       pullback.snd p g := by
     simp [pullback.map]
-  have : LocallyOfFiniteType (pullback.map p g q g f (𝟙 _) (𝟙 _)
+  have : AlgebraicGeometry.LocallyOfFiniteType (pullback.map p g q g f (𝟙 _) (𝟙 _)
       (by simpa only [Category.comp_id] using h.symm) (by simp)) :=
     locallyOfFiniteType_of_common_base _ (pullback.snd p g) (pullback.snd q g) hf'snd
   obtain ⟨Z, P, e, i, π, he, hi, hπ, hP, hfac, z, hz⟩ :=
@@ -804,15 +806,15 @@ private theorem koszulAt_baseChange_backward {X Y S S' : Scheme.{u}} (f : X ⟶ 
   have sp : IsPullback (pullback.fst (π ≫ q) g)
       (pullback.map (π ≫ q) g q g π (𝟙 _) (𝟙 _) (by simp) (by simp)) π (pullback.fst q g) :=
     isPullback_baseChange_map π (π ≫ q) q rfl g
-  have : IsOpenImmersion (pullback.map (e ≫ p) g p g e (𝟙 _) (𝟙 _) (by simp) (by simp)) :=
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.map (e ≫ p) g p g e (𝟙 _) (𝟙 _) (by simp) (by simp)) :=
     MorphismProperty.of_isPullback se inferInstance
-  have : IsClosedImmersion (pullback.map (e ≫ p) g (π ≫ q) g i (𝟙 _) (𝟙 _)
+  have : AlgebraicGeometry.IsClosedImmersion (pullback.map (e ≫ p) g (π ≫ q) g i (𝟙 _) (𝟙 _)
       (by simpa only [Category.comp_id] using hit.symm) (by simp)) :=
     MorphismProperty.of_isPullback si inferInstance
-  have : Smooth (pullback.map (π ≫ q) g q g π (𝟙 _) (𝟙 _) (by simp) (by simp)) :=
+  have : AlgebraicGeometry.Smooth (pullback.map (π ≫ q) g q g π (𝟙 _) (𝟙 _) (by simp) (by simp)) :=
     MorphismProperty.of_isPullback sp inferInstance
   have hxrange : x' ∈ (pullback.fst (pullback.fst p g) e).opensRange := by
-    rw [Scheme.Hom.opensRange_pullbackFst]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst]
     exact ⟨z, hz⟩
   obtain ⟨w, hw⟩ := exists_point_over_openImmersion _ x' hxrange
   set z' := se.flip.isoPullback.inv w with hz'def
@@ -834,13 +836,13 @@ private theorem koszulAt_baseChange_backward {X Y S S' : Scheme.{u}} (f : X ⟶ 
       rw [← si.w, ← se.w]
       simp only [Category.assoc, hfac]
     · simp [pullback.map, Category.assoc]
-  have hflat : Flat (i ≫ (π ≫ q)) := by rw [hit]; infer_instance
-  have hfp : LocallyOfFinitePresentation (i ≫ (π ≫ q)) := by rw [hit]; infer_instance
+  have hflat : AlgebraicGeometry.Flat (i ≫ (π ≫ q)) := by rw [hit]; infer_instance
+  have hfp : AlgebraicGeometry.LocallyOfFinitePresentation (i ≫ (π ≫ q)) := by rw [hit]; infer_instance
   have hisnd : (pullback.map (e ≫ p) g (π ≫ q) g i (𝟙 _) (𝟙 _)
       (by simpa only [Category.comp_id] using hit.symm) (by simp)) ≫
       pullback.snd (π ≫ q) g = pullback.snd (e ≫ p) g := by
     simp [pullback.map]
-  have hflat' : Flat ((pullback.map (e ≫ p) g (π ≫ q) g i (𝟙 _) (𝟙 _)
+  have hflat' : AlgebraicGeometry.Flat ((pullback.map (e ≫ p) g (π ≫ q) g i (𝟙 _) (𝟙 _)
       (by simpa only [Category.comp_id] using hit.symm) (by simp)) ≫
       pullback.snd (π ≫ q) g) := by rw [hisnd]; infer_instance
   have hx' : KoszulAt ((pullback.map (e ≫ p) g p g e (𝟙 _) (𝟙 _) (by simp) (by simp)) ≫
@@ -866,7 +868,7 @@ factors through a Koszul-regular immersion into a scheme smooth over the target 
 and not on the point. Intersecting `U` with the affine open witnessing finite type at `x` gives
 a neighbourhood of `x` inside the locus. -/
 @[stacks 06B8 "the Koszul locus is open"]
-public theorem isOpen_koszulAt {X Y : Scheme.{u}} (f : X ⟶ Y) :
+public theorem isOpen_koszulAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsOpen {x : X | KoszulAt f x} := by
   rw [isOpen_iff_mem_nhds]
   intro x hx
@@ -880,9 +882,9 @@ be a morphism of schemes over `S` with `X` and `Y` both flat and locally of fini
 over `S`. For any `g : S' ⟶ S`, the base change of `f` is Koszul at a point of `X ×_S S'`
 exactly when `f` is Koszul at its image in `X`. -/
 @[stacks 06B8 "formation of the Koszul locus commutes with arbitrary base change"]
-public theorem koszulAt_baseChange_iff {X Y S S' : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
-    (q : Y ⟶ S) (h : f ≫ q = p) [Flat p] [Flat q] [LocallyOfFinitePresentation p]
-    [LocallyOfFinitePresentation q] (g : S' ⟶ S) (x' : (pullback p g : Scheme.{u})) :
+public theorem koszulAt_baseChange_iff {X Y S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
+    (q : Y ⟶ S) (h : f ≫ q = p) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Flat q] [AlgebraicGeometry.LocallyOfFinitePresentation p]
+    [AlgebraicGeometry.LocallyOfFinitePresentation q] (g : S' ⟶ S) (x' : (Limits.pullback p g : AlgebraicGeometry.Scheme.{u})) :
     KoszulAt (pullback.map p g q g f (𝟙 _) (𝟙 _)
         (by simpa only [Category.comp_id] using h.symm) (by simp)) x' ↔
       KoszulAt f ((pullback.fst p g).base x') :=
@@ -890,10 +892,10 @@ public theorem koszulAt_baseChange_iff {X Y S S' : Scheme.{u}} (f : X ⟶ Y) (p 
 
 /-- The Koszul locus of the base change of `f` along `g : S' ⟶ S` is the preimage of the Koszul
 locus of `f`, which is `AlgebraicGeometry.koszulAt_baseChange_iff` read as an equality of sets. -/
-public theorem preimage_setOf_koszulAt {X Y S S' : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
-    (q : Y ⟶ S) (h : f ≫ q = p) [Flat p] [Flat q] [LocallyOfFinitePresentation p]
-    [LocallyOfFinitePresentation q] (g : S' ⟶ S) :
-    {x' : (pullback p g : Scheme.{u}) | KoszulAt (pullback.map p g q g f (𝟙 _) (𝟙 _)
+public theorem preimage_setOf_koszulAt {X Y S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S)
+    (q : Y ⟶ S) (h : f ≫ q = p) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Flat q] [AlgebraicGeometry.LocallyOfFinitePresentation p]
+    [AlgebraicGeometry.LocallyOfFinitePresentation q] (g : S' ⟶ S) :
+    {x' : (Limits.pullback p g : AlgebraicGeometry.Scheme.{u}) | KoszulAt (pullback.map p g q g f (𝟙 _) (𝟙 _)
         (by simpa only [Category.comp_id] using h.symm) (by simp)) x'} =
       (pullback.fst p g).base ⁻¹' {x : X | KoszulAt f x} :=
   Set.ext fun x' => koszulAt_baseChange_iff f p q h g x'
@@ -901,3 +903,4 @@ public theorem preimage_setOf_koszulAt {X Y S S' : Scheme.{u}} (f : X ⟶ Y) (p 
 end AlgebraicGeometry
 
 end
+end Stacks

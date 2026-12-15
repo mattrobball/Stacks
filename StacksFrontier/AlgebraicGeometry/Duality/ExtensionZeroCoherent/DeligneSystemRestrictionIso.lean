@@ -70,10 +70,11 @@ of `𝓕^i`, so `𝓘^n𝓕^•` has the strict bounds of `𝓕^•`
 * [Stacks Project, Tag 01YB](https://stacks.math.columbia.edu/tag/01YB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Triangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Triangulated Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 attribute [local instance] HasDerivedCategory.standard
@@ -165,7 +166,7 @@ of the dévissage in the source. -/
 public lemma restrictionLifting_of_single (R : 𝒟 ⥤ 𝒞) (t : TStructure 𝒟) (F : ℕᵒᵖ ⥤ 𝒟) (a : ℤ)
     (hGE : ∀ n, t.IsGE (F.obj n) a) (hLE : ∀ n, t.IsLE (F.obj n) a) (N : 𝒟)
     (H : RestrictionLifting (F ⋙ t.truncGELE a a) R N) : RestrictionLifting F R N :=
-  RestrictionLifting.of_natIso (t.truncGELESelfIso F a hGE hLE) R N H
+  RestrictionLifting.of_natIso ((Triangulated.TStructure.truncGELESelfIso t F a hGE hLE)) R N H
 
 omit [IsTriangulated 𝒟] in
 /-- The inductive step of the dévissage in the source: if the identification holds for the two
@@ -211,7 +212,7 @@ public lemma restrictionLifting_of_truncGELE_aux (R : 𝒟 ⥤ 𝒞) [R.Additive
         exact inferInstanceAs (t.IsGE ((t.truncLE a).obj (F.obj n)) a)
       · exact inferInstanceAs (t.IsLE ((t.truncLE a).obj (F.obj n)) a)
       · exact RestrictionLifting.of_natIso
-          (Functor.isoWhiskerLeft F (t.truncLECompTruncGELEIso a)) R M
+          (Functor.isoWhiskerLeft F ((Triangulated.TStructure.truncLECompTruncGELEIso t a))) R M
           (H a le_rfl (by push_cast at hb ⊢; omega) M)
     have h₃ : ∀ M : 𝒟, RestrictionLifting (F ⋙ t.truncGE (a + 1)) R M := by
       refine ih (a + 1) b (by push_cast at hb ⊢; omega) (F ⋙ t.truncGE (a + 1))
@@ -220,7 +221,7 @@ public lemma restrictionLifting_of_truncGELE_aux (R : 𝒟 ⥤ 𝒞) [R.Additive
       · have := hLE n
         exact inferInstanceAs (t.IsLE ((t.truncGE (a + 1)).obj (F.obj n)) b)
       · exact RestrictionLifting.of_natIso
-          (Functor.isoWhiskerLeft F (t.truncGECompTruncGELEIso hp)) R M
+          (Functor.isoWhiskerLeft F ((Triangulated.TStructure.truncGECompTruncGELEIso t hp))) R M
           (H p (by omega) hp' M)
     exact restrictionLifting_triangleLEGE R t F a h₁ h₃ N
 
@@ -374,10 +375,11 @@ end Bridge
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ## The scheme-level statement -/
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Every object of `D^b_{Coh}(𝒪_X)` has a bounded degree range** for the `t`-structure of
 `AlgebraicGeometry.boundedCoherentTStructure`: that is what cohomological boundedness says. -/
@@ -395,7 +397,7 @@ public lemma exists_isGE_isLE_boundedCoherentTStructure (N : BoundedCoherentDeri
 
 namespace DeligneSystem
 
-variable {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X] (D : DeligneSystem j)
+variable {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X] (D : DeligneSystem j)
 
 /-- **The identification of [Stacks, Tag 0G2H] from its elementwise form.** If restriction along
 `j` identifies `colim_n Hom_X(K_n, L)` with `colim_n Hom_U(K_n|_U, L|_U)` elementwise for every
@@ -411,7 +413,7 @@ public lemma isIso_restrictionNatTrans_of_restrictionLifting (K : BoundedCoheren
     (e : D.system ⋙ restrictBoundedCoherent j ≅
       (Functor.const ℕᵒᵖ).obj ((boundedCoherentDerived U).ι.obj K))
     (h : ∀ L : BoundedCoherentDerived X,
-      RestrictionLifting D.system (restrictBoundedCoherent j) L) :
+      CategoryTheory.RestrictionLifting D.system (restrictBoundedCoherent j) L) :
     IsIso (D.restrictionNatTrans K e) :=
   CategoryTheory.isIso_of_stage_formula D.system (restrictBoundedCoherent j)
     ((boundedCoherentDerived U).ι.obj K) e (D.restrictionNatTrans K e)
@@ -443,7 +445,7 @@ public theorem isIso_restrictionNatTrans_of_core_range (K : BoundedCoherentDeriv
     (hLE : ∀ n, (boundedCoherentTStructure X).IsLE (D.system.obj n) b)
     (hcore : ∀ p q : ℤ, a ≤ p → p ≤ b → ∀ L : BoundedCoherentDerived X,
       (boundedCoherentTStructure X).IsGE L q → (boundedCoherentTStructure X).IsLE L q →
-      RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
+      CategoryTheory.RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
         (restrictBoundedCoherent j) L) :
     IsIso (D.restrictionNatTrans K e) :=
   D.isIso_restrictionNatTrans_of_restrictionLifting K e fun L =>
@@ -540,7 +542,7 @@ public theorem isIso_restrictionNatTrans_of_core (K : BoundedCoherentDerived U)
       (Functor.const ℕᵒᵖ).obj ((boundedCoherentDerived U).ι.obj K))
     (hcore : ∀ p q : ℤ, ∀ L : BoundedCoherentDerived X,
       (boundedCoherentTStructure X).IsGE L q → (boundedCoherentTStructure X).IsLE L q →
-      RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
+      CategoryTheory.RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
         (restrictBoundedCoherent j) L) :
     IsIso (D.restrictionNatTrans K e) := by
   obtain ⟨a, b, hab, hGE, hLE⟩ := D.exists_isGE_isLE_system
@@ -552,3 +554,4 @@ end DeligneSystem
 end AlgebraicGeometry
 
 end
+end Stacks

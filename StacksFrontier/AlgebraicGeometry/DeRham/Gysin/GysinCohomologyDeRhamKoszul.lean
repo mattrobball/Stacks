@@ -94,7 +94,7 @@ universe u
 
 namespace Stacks.DeRham.GysinCohomologyDeRhamKoszul
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open Stacks.DeRham.CohomologicalGysin
 open Stacks.DeRham.GysinCohomologyDeRham
 open Stacks.DeRham.GysinCohomologyDeRhamConormal
@@ -190,15 +190,15 @@ theorem supportVanishing_relativeDifferentialForms (i : Z ⟶ X) [IsClosedImmers
     [LocallyOfFinitePresentation i] (π : X ⟶ S) [Smooth π]
     (hkos : IsKoszulRegularImmersion i) (c : ℕ) (hE : ConormalRank i c) (m : ℕ) :
     SupportVanishing X.toRingedSpace (Set.range i.base) (isClosed_range_base i) c
-      (relativeDifferentialForms π ((m : ℤ) + (c : ℤ))) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((m : ℤ) + (c : ℤ))) := by
   rcases Nat.eq_zero_or_pos c with rfl | hcpos
   · intro j hj
     exact isZero_localCohomologySheafOfComplex_of_neg (Set.range i.base)
-      (isClosed_range_base i) (relativeDifferentialForms π ((m : ℤ) + ((0 : ℕ) : ℤ))) j
+      (isClosed_range_base i) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((m : ℤ) + ((0 : ℕ) : ℤ))) j
       (by exact_mod_cast hj)
   · have hc : c ≠ 0 := Nat.pos_iff_ne_zero.mp hcpos
-    have hfl : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-        (relativeDifferentialForms π ((m : ℤ) + (c : ℤ))) := by
+    have hfl : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((m : ℤ) + (c : ℤ))) := by
       rw [show ((m : ℤ) + (c : ℤ)) = ((m + c : ℕ) : ℤ) by push_cast; ring]
       exact AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms
         π (m + c)
@@ -206,7 +206,7 @@ theorem supportVanishing_relativeDifferentialForms (i : Z ⟶ X) [IsClosedImmers
     exact isZero_homology_derivedSupportedSections_of_locallyKoszulRegular_of_ne
       (Set.range i.base) (isClosed_range_base i) c
       (exists_koszulRegular_equationsClosedSet i hkos c hc hE)
-      (relativeDifferentialForms π ((m : ℤ) + (c : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((m : ℤ) + (c : ℤ)))
       (AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFree _ hfl) j (by omega)
 
 /-! ### Stacks 0G8B -/
@@ -250,16 +250,16 @@ theorem koszulGysinCohomologyMap_comm_deRham (i : Z ⟶ X) [IsClosedImmersion i]
     (hE : ConormalRank i c) :
     gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
           (pushforwardRelativeForms i π (p : ℤ))
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
           (supportVanishing_relativeDifferentialForms i π hkos c hE p)
           (conormalGysinHom i π p hE ≫ (conormalGysinTargetIso i π c p).hom) q ≫
         abelianHgroupMap X.toRingedSpace (0 : ℤ) ((q : ℤ) + (c : ℤ)) (q + c)
           (by omega) (ambientDeRhamShiftAbHom π c p) =
       abelianHgroupMap X.toRingedSpace (c : ℤ) ((q : ℤ) + (c : ℤ)) q
-          (by omega) (pushforwardDeRhamDifferentialAbHom i π p) ≫
+          (by omega) (AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom i π p) ≫
         gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
           (pushforwardRelativeForms i π ((p + 1 : ℕ) : ℤ))
-          (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ)))
           (supportVanishing_relativeDifferentialForms i π hkos c hE
             (p + 1))
           (conormalGysinHom i π (p + 1) hE ≫

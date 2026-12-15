@@ -66,13 +66,15 @@ site of `Spec A` apply.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] preservesLimitsOfShape_walkingCospan_toScheme
 
@@ -80,7 +82,7 @@ attribute [local instance] preservesLimitsOfShape_walkingCospan_toScheme
 
 section Relocalize
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- **Surjectivity descends along the lower-shriek extension.** A morphism of presheaves on the
@@ -88,7 +90,7 @@ big fppf site of `W` is surjective as soon as its lower-shriek extension along `
 the two maps on points are conjugate along the bijections
 `AlgebraicGeometry.Space.relocalizedPointsMap`. -/
 theorem isSurjective_of_isSurjective_relocalizeMap {F G : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
-    (k : F ⟶ G) (hk : IsSurjective B S hS ((OverShriek.relocalizePresheafFunctor h).map k)) :
+    (k : F ⟶ G) (hk : IsSurjective B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)) :
     IsSurjective B W hW k := by
   intro y
   obtain ⟨x', hx'⟩ := hk (relocalizedPointsMap B W S hW hS h G y)
@@ -100,10 +102,10 @@ theorem isSurjective_of_isSurjective_relocalizeMap {F G : (BigFppfOver B W hW)�
 extension of an algebraic space `F` over `W` along `h : W ⟶ S` has an étale-local property of
 schemes, then so has `F`: the extension of an étale chart of `F` is an étale chart of the
 extension by the same scheme. -/
-theorem hasEtaleLocalProperty_of_relocalize (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
+theorem hasEtaleLocalProperty_of_relocalize (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B W hW F)
-    (hP : HasEtaleLocalProperty B S hS ((OverShriek.relocalizePresheafFunctor h).obj F) P) :
+    (hP : HasEtaleLocalProperty B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F) P) :
     HasEtaleLocalProperty B W hW F P :=
   (exists_atlas_iff_forall_etale B W hW F P hF).mpr fun _ a ha =>
     (exists_atlas_iff_forall_etale B S hS _ P (isAlgebraicSpace_viewOver B W S hW hS h F hF)).mp
@@ -117,10 +119,10 @@ over `W`. -/
 theorem exists_isProper_isSurjective_isRegular_of_relocalize
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (p : Y ⟶ yoneda.obj (Over.mk h)) (hpp : IsProper B S hS p) (hps : IsSurjective B S hS p)
-    (hYreg : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsRegular T)) :
+    (hYreg : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     ∃ (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B W hW F),
       IsProper B W hW (toYonedaId B W hW F) ∧ IsSurjective B W hW (toYonedaId B W hW F) ∧
-      HasEtaleLocalProperty B W hW F (fun T : Scheme.{u} => IsRegular T) := by
+      HasEtaleLocalProperty B W hW F (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) := by
   obtain ⟨F, hF, θ, hθiso, hθ⟩ :=
     exists_relocalize_arrowIso_of_isAlgebraicSpace B S hS W hW h hY p
   refine ⟨F, hF, ?_, ?_, ?_⟩
@@ -129,12 +131,12 @@ theorem exists_isProper_isSurjective_isRegular_of_relocalize
     exact (isProper_isIso_comp_iff B S hS θ _).2 hpp
   · refine isSurjective_of_isSurjective_relocalizeMap B W S hW hS h _ ?_
     have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
-    have h₁ : IsSurjective B S hS (OverShriek.relocalizeToYoneda h F) := by
+    have h₁ : IsSurjective B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) := by
       rw [← hθ]
       exact isSurjective_comp B S hS (bijective_pointsMap_of_isIso B S hS θ).2 hps
     rw [← relocalizeToYoneda_eq_map_toYonedaId B W S hW hS h F] at h₁
     simpa using isSurjective_comp B S hS h₁ (bijective_pointsMap_of_isIso B S hS
-      (inv (OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hW))))))).2
+      (inv (CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hW))))))).2
   · refine hasEtaleLocalProperty_of_relocalize B W S hW hS h _ hF ?_
     exact hasEtaleLocalProperty_of_isEtale B S hS (isAlgebraicSpace_viewOver B W S hW hS h F hF) hY
       (isEtale_of_isIso B S hS θ) hYreg
@@ -143,7 +145,7 @@ end Relocalize
 
 /-! ### The local rings of an étale chart -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The second projection of a base change of a proper morphism of algebraic spaces is proper. -/
 theorem isProper_pullback_snd {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -160,11 +162,11 @@ a point of `V`. Then the completion of `𝒪_{V, v}` is a normal ring. -/
 theorem isNormalRing_adicCompletion_stalk_of_isProper_of_isSurjective
     {N X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hN : IsAlgebraicSpace B S hS N)
     (hX : IsAlgebraicSpace B S hS X) (hNnorm : IsNormal B S hS N)
-    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (g : X ⟶ N) (hgp : IsProper B S hS g) (hgs : IsSurjective B S hS g)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
     (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ N) (hb : IsEtale B S hS b)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (v : (BigFppfOver.toScheme B S hS).obj V) :
     IsNormalRing (AdicCompletion
       (IsLocalRing.maximalIdeal (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v))
@@ -173,39 +175,39 @@ theorem isNormalRing_adicCompletion_stalk_of_isProper_of_isSurjective
   let Tsch := BigFppfOver.toScheme B S hS
   let Vs := Tsch.obj V
   have hbP := (isEtale_iff_presheaf_of_yoneda B S hS b).mp hb
-  have : IsLocallyNoetherian Vs :=
+  have : AlgebraicGeometry.IsLocallyNoetherian Vs :=
     (exists_atlas_iff_forall_etale B S hS N _ hN).mp hNnoeth V b hbP
-  have : _root_.AlgebraicGeometry.IsNormal Vs :=
+  have : AlgebraicGeometry.IsNormal Vs :=
     (exists_atlas_iff_forall_etale B S hS N _ hN).mp hNnorm V b hbP
   have : _root_.AlgebraicGeometry.IsNoetherian Vs := {}
   let A := Vs.presheaf.stalk v
   have : IsIntegrallyClosed A := IsNormal.stalk_normal v
-  have hA : B.Contains (Spec (.of A)) := @BigFppfSite.contains_spec_stalk B Vs V.left.property _ v
+  have hA : B.Contains (AlgebraicGeometry.Spec (.of A)) := @BigFppfSite.contains_spec_stalk B Vs V.left.property _ v
   let hmap : B.obj hA ⟶ B.obj hS := ObjectProperty.homMk (Vs.fromSpecStalk v ≫ V.hom.hom)
   let T : BigFppfOver B S hS := Over.mk hmap
   let τ : T ⟶ V := Over.homMk (ObjectProperty.homMk (Vs.fromSpecStalk v)) rfl
-  have : Flat (Tsch.map τ) := flat_fromSpecStalk Vs v
-  have : IsPreimmersion (Tsch.map τ) := inferInstanceAs (IsPreimmersion (Vs.fromSpecStalk v))
-  have : IsLocallyNoetherian (Tsch.obj T) := inferInstanceAs (IsLocallyNoetherian (Spec (.of A)))
+  have : AlgebraicGeometry.Flat (Tsch.map τ) := flat_fromSpecStalk Vs v
+  have : AlgebraicGeometry.IsPreimmersion (Tsch.map τ) := inferInstanceAs (AlgebraicGeometry.IsPreimmersion (Vs.fromSpecStalk v))
+  have : AlgebraicGeometry.IsLocallyNoetherian (Tsch.obj T) := inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)))
   have hV := isAlgebraicSpace_yoneda B S hS V
   have hT := isAlgebraicSpace_yoneda B S hS T
-  have hXV : IsAlgebraicSpace B S hS (pullback g b) := isAlgebraicSpace_pullback B S hS g b hX hV hN
+  have hXV : IsAlgebraicSpace B S hS (Limits.pullback g b) := isAlgebraicSpace_pullback B S hS g b hX hV hN
   have hfst : IsEtale B S hS (pullback.fst g b) := isEtale_pullback_fst B S hS hX hN hV g b hb
-  have hXVreg : HasEtaleLocalProperty B S hS (pullback g b) (fun T : Scheme.{u} => IsRegular T) :=
+  have hXVreg : HasEtaleLocalProperty B S hS (Limits.pullback g b) (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) :=
     hasEtaleLocalProperty_of_isEtale B S hS hXV hX hfst hXreg
   let q := pullback.snd g b
   have hqp : IsProper B S hS q := isProper_pullback_snd B S hS hX hN hV g b hgp
   have hqs : IsSurjective B S hS q := isSurjective_pullback_snd B S hS hX hN hV g b hgs
-  have hXA : IsAlgebraicSpace B S hS (pullback q (yoneda.map τ)) :=
+  have hXA : IsAlgebraicSpace B S hS (Limits.pullback q (yoneda.map τ)) :=
     isAlgebraicSpace_pullback B S hS q (yoneda.map τ) hXV hT hV
   have hXAreg := hasEtaleLocalProperty_isRegular_pullback_of_flat_isPreimmersion B S hS hXV q
     hqp.2.1.1 τ hXVreg
   obtain ⟨F, hF, hFp, hFs, hFreg⟩ := exists_isProper_isSurjective_isRegular_of_relocalize B
-    (Spec (.of A)) S hA hS hmap hXA (pullback.snd q (yoneda.map τ))
+    (AlgebraicGeometry.Spec (.of A)) S hA hS hmap hXA (pullback.snd q (yoneda.map τ))
     (isProper_pullback_snd B S hS hXV hV hT q (yoneda.map τ) hqp)
     (isSurjective_pullback_snd B S hS hXV hV hT q (yoneda.map τ) hqs) hXAreg
   exact isNormalRing_adicCompletion_of_isProper_of_isSurjective_of_isRegular A B hA F hF
-    (toYonedaId B (Spec (.of A)) hA F) hFp hFs hFreg
+    (toYonedaId B (AlgebraicGeometry.Spec (.of A)) hA F) hFp hFs hFreg
 
 /-- **Normal completion of the henselian local rings.** Let `N` be a decent normal algebraic
 space over `S` whose étale charts are locally Noetherian, and let `g : X ⟶ N` be proper and
@@ -215,9 +217,9 @@ theorem isNormalRing_adicCompletion_henselianLocalRing_of_isProper
     {N X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hN : IsAlgebraicSpace B S hS N)
     (hNdec : IsDecentSpace B S hS N)
     (hX : IsAlgebraicSpace B S hS X) (hNnorm : IsNormal B S hS N)
-    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNnoeth : HasEtaleLocalProperty B S hS N (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (g : X ⟶ N) (hgp : IsProper B S hS g) (hgs : IsSurjective B S hS g)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
     (y : points B S hS N) :
     letI := henselianLocalRing_isLocalRing B S hS N hN y hNdec
     IsNormalRing (AdicCompletion
@@ -225,7 +227,7 @@ theorem isNormalRing_adicCompletion_henselianLocalRing_of_isProper
       (henselianLocalRing B S hS N hN y hNdec : Type (u + 1))) := by
   let := henselianLocalRing_isLocalRing B S hS N hN y hNdec
   obtain ⟨E, hEaff, -⟩ := exists_affine_elementaryEtaleNeighborhood' B S hS hN hNdec y
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj E.scheme) := hEaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E.scheme) := hEaff
   have hstalk := isNormalRing_adicCompletion_stalk_of_isProper_of_isSurjective B S hS hN hX
     hNnorm hNnoeth g hgp hgs hXreg E.scheme E.toSpace E.etale_toSpace E.point
   let := stalkAlgebra B S hS N hN y hNdec E
@@ -238,3 +240,4 @@ theorem isNormalRing_adicCompletion_henselianLocalRing_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

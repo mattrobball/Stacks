@@ -40,6 +40,7 @@ be taken to be the maximal ideal of a local ring.
 * [The Stacks Project, Lemma 37.71.3 (0DJZ)](https://stacks.math.columbia.edu/tag/0DJZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -47,6 +48,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A nonempty closed subset of `Spec R` contains a point whose prime contains every ideal
 inside the Jacobson radical of `R`: the subset is the zero locus of a proper ideal, which lies
@@ -68,8 +70,8 @@ private lemma exists_mem_of_isClosed_of_jacobson_le {R : Type u} [CommRing R]
 Jacobson radical and let `f : X ⟶ Spec R` be universally closed. Then every point of `X`
 specializes to a point whose image prime contains `I`. -/
 public theorem exists_specializes_mem_zeroLocus_of_universallyClosed
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    [UniversallyClosed f] {I : Ideal R} (hI : I ≤ (⊥ : Ideal R).jacobson) (x : X) :
+    {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
+    [AlgebraicGeometry.UniversallyClosed f] {I : Ideal R} (hI : I ≤ (⊥ : Ideal R).jacobson) (x : X) :
     ∃ x₀ : X, x ⤳ x₀ ∧ (I : Set R) ⊆ (f.base x₀).asIdeal := by
   obtain ⟨p, hp, hIp⟩ := exists_mem_of_isClosed_of_jacobson_le
     (Z := f.base '' closure {x}) (f.isClosedMap _ isClosed_closure)
@@ -79,7 +81,7 @@ public theorem exists_specializes_mem_zeroLocus_of_universallyClosed
 
 /-- The image of the morphism `Spec (R/I) ⟶ Spec R` is the zero locus of `I`. -/
 public theorem range_specMap_quotientMk_base {R : Type u} [CommRing R] (I : Ideal R) :
-    Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).base =
+    Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).base =
       PrimeSpectrum.zeroLocus (I : Set R) := by
   have key : Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk I)) =
       PrimeSpectrum.zeroLocus (I : Set R) := by
@@ -91,14 +93,14 @@ public theorem range_specMap_quotientMk_base {R : Type u} [CommRing R] (I : Idea
 zero locus of `I` is covered by the image of `i : S₀ ⟶ Spec R`, every point of `X` specializes
 into the image of the projection `S₀ ×_{Spec R} X ⟶ X`. -/
 public theorem exists_specializes_mem_range_of_universallyClosed
-    {R : Type u} [CommRing R] {X S₀ : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    [UniversallyClosed f] (i : S₀ ⟶ Spec (CommRingCat.of R)) {I : Ideal R}
+    {R : Type u} [CommRing R] {X S₀ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
+    [AlgebraicGeometry.UniversallyClosed f] (i : S₀ ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) {I : Ideal R}
     (hI : I ≤ (⊥ : Ideal R).jacobson)
     (hi : PrimeSpectrum.zeroLocus (I : Set R) ⊆ Set.range i.base) (x : X) :
     ∃ x₀ : X, x ⤳ x₀ ∧ x₀ ∈ Set.range (pullback.snd i f).base := by
   obtain ⟨x₀, hspec, hmem⟩ := exists_specializes_mem_zeroLocus_of_universallyClosed f hI x
   refine ⟨x₀, hspec, ?_⟩
-  rw [Scheme.Pullback.range_snd]
+  rw [AlgebraicGeometry.Scheme.Pullback.range_snd]
   exact hi ((PrimeSpectrum.mem_zeroLocus _ _).mpr hmem)
 
 /-- **Stacks 0DJZ, the specialization step.** Let `I` be an ideal of `R` contained in the
@@ -109,13 +111,14 @@ image of `X₀ ⟶ X`. -/
 inside the Jacobson radical force every point of `X` to specialize to a point of \
 `X₀ = Spec (R/I) ×_{Spec R} X`"]
 public theorem exists_specializes_mem_range_pullback_snd_quotientMk
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    [UniversallyClosed f] {I : Ideal R} (hI : I ≤ (⊥ : Ideal R).jacobson) (x : X) :
+    {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
+    [AlgebraicGeometry.UniversallyClosed f] {I : Ideal R} (hI : I ≤ (⊥ : Ideal R).jacobson) (x : X) :
     ∃ x₀ : X, x ⤳ x₀ ∧ x₀ ∈
-      Set.range (pullback.snd (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) f).base :=
+      Set.range (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) f).base :=
   exists_specializes_mem_range_of_universallyClosed f _ hI
     (range_specMap_quotientMk_base I).ge x
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -63,6 +63,7 @@ module-finite algebra over a henselian local ring, the decomposition `S ≃ₐ[R
 of a finite type algebra, and Stacks Tag 06DD for strictly henselian local rings.
 -/
 
+namespace Stacks
 section
 
 universe u
@@ -823,3 +824,4 @@ theorem exists_prod_local_purelyInseparable_not_quasiFiniteAt (R : Type) [CommRi
 
 end
 end
+end Stacks

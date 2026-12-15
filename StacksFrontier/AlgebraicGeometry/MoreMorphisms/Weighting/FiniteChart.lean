@@ -50,18 +50,20 @@ A chart of `f : X ⟶ Y` over an étale `g : V ⟶ Y` is a pair of morphisms `h 
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
-open scoped Topology
+open scoped _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The comparison map from a chart of `f` base changed along `q` to the base change of `f`
 along the composite `q ≫ g`. -/
 def baseChangedChartMap
-    {X Y U V S : Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y) (q : S ⟶ V)
+    {X Y U V S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y) (q : S ⟶ V)
     (h : U ⟶ X) (π : U ⟶ V) (comm : h ≫ f = π ≫ g) :
     pullback π q ⟶ pullback f (q ≫ g) :=
   pullback.map π q (pullback.snd f g) q
@@ -71,16 +73,16 @@ def baseChangedChartMap
 
 /-- The base change of a chart is again a chart. -/
 theorem baseChangedChartMap_isOpenImmersion
-    {X Y U V S : Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y) (q : S ⟶ V)
+    {X Y U V S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y) (q : S ⟶ V)
     (h : U ⟶ X) (π : U ⟶ V) (comm : h ≫ f = π ≫ g)
-    [IsOpenImmersion (pullback.lift h π comm)] :
-    IsOpenImmersion (baseChangedChartMap f g q h π comm) := by
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm)] :
+    AlgebraicGeometry.IsOpenImmersion (baseChangedChartMap f g q h π comm) := by
   unfold baseChangedChartMap
   infer_instance
 
 /-- The base-changed chart is compatible with the projections to the source. -/
 theorem baseChangedChartMap_fst
-    {X Y U V S : Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y) (q : S ⟶ V)
+    {X Y U V S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y) (q : S ⟶ V)
     (h : U ⟶ X) (π : U ⟶ V) (comm : h ≫ f = π ≫ g) :
     baseChangedChartMap f g q h π comm ≫ pullback.fst f (q ≫ g) =
       pullback.fst π q ≫ h := by
@@ -92,7 +94,7 @@ theorem baseChangedChartMap_fst
 
 /-- The base-changed chart is compatible with the projections to the base. -/
 theorem baseChangedChartMap_snd
-    {X Y U V S : Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y) (q : S ⟶ V)
+    {X Y U V S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y) (q : S ⟶ V)
     (h : U ⟶ X) (π : U ⟶ V) (comm : h ≫ f = π ≫ g) :
     baseChangedChartMap f g q h π comm ≫ pullback.snd f (q ≫ g) =
       pullback.snd π q := by
@@ -107,14 +109,14 @@ the base change, each finite over the neighbourhood, each meeting the distinguis
 single point lying over the chosen point with purely inseparable residue-field extension, and
 together exhausting that fibre. -/
 theorem exists_finite_opens_chart_at_point
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (x : X) :
     ∃ (N : EtaleNeighborhood Y (f x)) (m : ℕ)
       (D : Fin m → (pullback f N.toBase).Opens)
       (a : ∀ j, D j),
       (∀ j,
         let π := (D j).ι ≫ pullback.snd f N.toBase
-        IsFinite π ∧ π ⁻¹' {N.point} = {a j} ∧
+        AlgebraicGeometry.IsFinite π ∧ π ⁻¹' {N.point} = {a j} ∧
           ((D j).ι ≫ pullback.fst f N.toBase) (a j) = x ∧
           ∃ ha : π (a j) = N.point,
             ((N.scheme.residueFieldCongr ha).inv ≫
@@ -135,7 +137,7 @@ theorem exists_finite_opens_chart_at_point
 `t` to an open neighbourhood of `t`: there is an open `T'` containing `t` such that every point
 of `U` above `T'` lands in the given open. -/
 theorem exists_isOpen_preimage_subset_of_isFinite
-    {U Y T : Scheme.{u}} (p : U ⟶ T) [IsFinite p]
+    {U Y T : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ T) [AlgebraicGeometry.IsFinite p]
     (k : U ⟶ Y) (t : T) (V : Y.Opens)
     (hfiber : ∀ u, p u = t → k u ∈ V) :
     ∃ T' : T.Opens, t ∈ T' ∧ ∀ u, p u ∈ T' → k u ∈ V := by
@@ -147,7 +149,7 @@ theorem exists_isOpen_preimage_subset_of_isFinite
 /-- The distinguished fibre of the residual piece of an open decomposition is empty once that
 piece avoids every point of the fibre being split. -/
 theorem fiber_eq_empty_of_forall_ne
-    {P V : Scheme.{u}} (π : P ⟶ V) {n : ℕ} (v : V)
+    {P V : AlgebraicGeometry.Scheme.{u}} (π : P ⟶ V) {n : ℕ} (v : V)
     (x : Fin n → π.fiber v) (hx : Function.Surjective x)
     (E : EtaleNeighborhood V v) (D₀ : (pullback π E.toBase).Opens)
     (hnone : ∀ w : D₀, (D₀.ι ≫ pullback.snd π E.toBase) w = E.point →
@@ -172,7 +174,7 @@ theorem fiber_eq_empty_of_forall_ne
 /-- The weighted fibre sum of a closed open piece whose fibre over a point is empty vanishes in
 a neighbourhood of that point. -/
 theorem separableDegreeWeightedFiberSum_eventually_eq_zero
-    {P V : Scheme.{u}} (π : P ⟶ V) [IsFinite π]
+    {P V : AlgebraicGeometry.Scheme.{u}} (π : P ⟶ V) [AlgebraicGeometry.IsFinite π]
     (D : P.Opens) (hclosed : IsClosed (D : Set P)) (v : V)
     (hempty : ((D.ι ≫ π) ⁻¹' {v}) = ∅) (w : D → ℤ) :
     ∀ᶠ v' in nhds v, separableDegreeWeightedFiberSum (D.ι ≫ π) w v' = 0 := by
@@ -207,3 +209,4 @@ theorem eventually_eq_of_openMap_comp
   exact hNsub ha'N
 
 end AlgebraicGeometry
+end Stacks

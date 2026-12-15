@@ -78,6 +78,7 @@ neither is named any more.
 * [Stacks Project, Lemma 60.19.1, Tag 07LA](https://stacks.math.columbia.edu/tag/07LA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -89,11 +90,11 @@ attribute [local instance high]
 
 universe u uI
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 namespace GlobalCrystallineSituation.SmallSite
 
@@ -109,8 +110,8 @@ variable (S : GlobalCrystallineSituation.{u}) (A : Type u) [CommRing A]
   [IsAffine S.X] [IsAffine S.S.scheme] (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
   (R : Reduction07JG S A Dr g (Om 1) der p dx hp)
   (h07IT : ∀ F : SheafOfModules.{u} (structureSheaf S),
-    F.IsQuasicoherentOnSite → IsSheafCrystal F)
-  (hsq : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → IsSheafCrystal F)
+  (hsq : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     CompletedDeRham.IsSquareZero p Dr Om wedge deRham
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).carrier
       ((functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)).nabla hleib)
@@ -131,7 +132,7 @@ morphisms — is
 applied to the crystal property `h07IT F hF`, which is how the source gets it too.  See the module
 documentation. -/
 public theorem computes07LG_of_sectionsComplexHomologyIso
-    (hcomp : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hcomp : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (j : ℕ), Nonempty (AddCommGrpCat.uliftFunctor.{u + 1, u}.obj
           ((crystalDeRhamComplex S A Dr g Om der p dx wedge deRham hleib R h07IT F hF
             (hsq F hF)).homology j) ≅
@@ -148,3 +149,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

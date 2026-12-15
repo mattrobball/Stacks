@@ -33,12 +33,14 @@ statements of Stacks 0AIW.
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopologicalRing
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopologicalRing
 open TopologicalRing.CompletionOver
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,7 +76,7 @@ noncomputable def spfComponentOnMap (φ : R →+* S) (hφ : Continuous φ)
     (I : WeakIdealsOfDefinition R) (K : WeakIdealsOfDefinition S)
     (hIK : I.val ≤ K.val.comap φ) :
     spfComponentOn R I ⟶ weakSpfMapBase φ hφ _* spfComponentOn S K :=
-  Functor.whiskerLeft _ (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ hIK))).c
+  Functor.whiskerLeft _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ hIK))).c
 
 /-- The maps `spfComponentOnMap` are compatible with the transition maps of the two inverse
 systems. -/
@@ -86,25 +88,25 @@ theorem spfComponentOnMap_naturality (φ : R →+* S) (hφ : Continuous φ)
       spfComponentOnMap φ hφ I K hIK ≫
         Functor.whiskerLeft (Opens.map (weakSpfMapBase φ hφ)).op
           (spfTransitionOn S hKL) := by
-  have heq : Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val φ hJL)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hIJ)) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKL)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ hIK)) := by
-    rw [← Spec.map_comp, ← Spec.map_comp]
+  have heq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val φ hJL)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hIJ)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKL)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ hIK)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext a
     rfl
   refine NatTrans.ext (funext fun V => ?_)
-  have hh := Scheme.Hom.congr_app heq
+  have hh := AlgebraicGeometry.Scheme.Hom.congr_app heq
     ((Opens.map (spfOfQuotientOn R I)).obj V.unop)
-  change (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hIJ))).c.app
+  change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hIJ))).c.app
       (op ((Opens.map (spfOfQuotientOn R I)).obj V.unop)) ≫
-      (Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val φ hJL))).c.app _ =
-    ((Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ hIK))).c.app
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val φ hJL))).c.app _ =
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ hIK))).c.app
       (op ((Opens.map (spfOfQuotientOn R I)).obj V.unop)) ≫
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKL))).c.app _) ≫
-      (Spec (spfQuotientOn S L)).presheaf.map (𝟙 _) at hh
-  rw [(Spec (spfQuotientOn S L)).presheaf.map_id] at hh
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKL))).c.app _) ≫
+      (AlgebraicGeometry.Spec (spfQuotientOn S L)).presheaf.map (𝟙 _) at hh
+  rw [(AlgebraicGeometry.Spec (spfQuotientOn S L)).presheaf.map_id] at hh
   exact hh.trans (Category.comp_id _)
 
 end
@@ -206,7 +208,7 @@ theorem isLocalization_away_quotient (f : A) (I : WeakIdealsOfDefinition A) :
 
 /-- `Spec (A_{f}/ker) → Spec (A/I)` is an open immersion: it is the localization at `f`. -/
 theorem quotientLocalization_isOpenImmersion (f : A) (I : WeakIdealsOfDefinition A) :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))) := by
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))) := by
   let R := Localization.Away f ⧸ I.val.map (algebraMap A (Localization.Away f))
   have := isLocalization_away_quotient A f I
   let e := (completionQuotientEquiv A f I).toCommRingCatIso
@@ -217,8 +219,8 @@ theorem quotientLocalization_isOpenImmersion (f : A) (I : WeakIdealsOfDefinition
     change CommRingCat.ofHom ((completionQuotientEquiv A f I).toRingHom.comp
       (quotientLocalizationMap A f I)) = _
     exact congrArg CommRingCat.ofHom (completionQuotientEquiv_comp A f I)
-  rw [heq, Spec.map_comp]
-  have := IsOpenImmersion.of_isLocalization (S := R) (Ideal.Quotient.mk I.val f)
+  rw [heq, AlgebraicGeometry.Spec.map_comp]
+  have := AlgebraicGeometry.IsOpenImmersion.of_isLocalization (S := R) (Ideal.Quotient.mk I.val f)
   infer_instance
 
 /-- The map `Spf A_{f} → Spf A` of spaces of open primes. -/
@@ -231,7 +233,7 @@ noncomputable def localizationBase (f : A) :
 theorem localizationBase_comp_quotient (f : A) (I : WeakIdealsOfDefinition A) :
     spfOfQuotientOn (localizedCompletion A f) (completionKernel A f I) ≫
         localizationBase A f =
-      (Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).base ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).base ≫
         spfOfQuotientOn A I := by
   rfl
 
@@ -245,12 +247,12 @@ theorem localizationBase_isOpenEmbedding (f : A) :
   have := quotientLocalization_isOpenImmersion A f I
   have heq : localizationBase A f =
       inv (spfOfQuotientOn (localizedCompletion A f) (completionKernel A f I)) ≫
-      (Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).base ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).base ≫
       spfOfQuotientOn A I := by
     rw [← localizationBase_comp_quotient, IsIso.inv_hom_id_assoc]
   rw [heq]
   exact (TopCat.homeoOfIso (asIso (spfOfQuotientOn A I))).isOpenEmbedding.comp
-    ((Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).isOpenEmbedding.comp
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).isOpenEmbedding.comp
       (TopCat.homeoOfIso (asIso (spfOfQuotientOn (localizedCompletion A f)
         (completionKernel A f I)))).symm.isOpenEmbedding)
 
@@ -259,7 +261,7 @@ noncomputable def localizationComponentMap (f : A) (I : WeakIdealsOfDefinition A
     spfComponentOn A I ⟶
       (localizationBase A f) _* spfComponentOn (localizedCompletion A f)
         (completionKernel A f I) :=
-  Functor.whiskerLeft _ (Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).c
+  Functor.whiskerLeft _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).c
 
 /-- Pushing forward along an open embedding and restricting back is the identity. -/
 noncomputable def restrictPushforwardIso
@@ -280,7 +282,7 @@ private theorem exists_mem_localizationBase_eq_iff (f : A) (I : WeakIdealsOfDefi
     (S : Set (spfSpace (localizedCompletion A f))) (p : PrimeSpectrum (A ⧸ I.val)) :
     (∃ w ∈ S, localizationBase A f w = spfOfQuotientOn A I p) ↔
       ∃ q, spfOfQuotientOn (localizedCompletion A f) (completionKernel A f I) q ∈ S ∧
-        Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I)) q = p := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I)) q = p := by
   have := isIso_spfOfQuotientOn A I
   have := isIso_spfOfQuotientOn (localizedCompletion A f) (completionKernel A f I)
   let eA : PrimeSpectrum (A ⧸ I.val) ≃ₜ spfSpace A :=
@@ -311,7 +313,7 @@ theorem localizationComponentMap_isIso (f : A) (I : WeakIdealsOfDefinition A)
     (hf : Topology.IsOpenEmbedding (localizationBase A f))
     (U : Opens (spfSpace (localizedCompletion A f))) :
     IsIso ((localizationComponentMap A f I).app (op (hf.functor.obj U))) := by
-  change IsIso ((Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).c.app
+  change IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientLocalizationMap A f I))).c.app
     (op ((Opens.map (spfOfQuotientOn A I)).obj (hf.functor.obj U))))
   rw [localization_preimage_image A f I hf U]
   exact (quotientLocalization_isOpenImmersion A f I).c_iso _
@@ -375,7 +377,7 @@ theorem range_quotientLocalization (f : A) (I : WeakIdealsOfDefinition A) :
   let e := (completionQuotientEquiv A f I).toCommRingCatIso
   have he : Function.Surjective
       (PrimeSpectrum.comap (completionQuotientEquiv A f I).toRingHom) :=
-    (TopCat.homeoOfIso ((Scheme.forgetToTop).mapIso (asIso (Spec.map e.hom)))).surjective
+    (TopCat.homeoOfIso ((AlgebraicGeometry.Scheme.forgetToTop).mapIso (asIso (AlgebraicGeometry.Spec.map e.hom)))).surjective
   have hc := congrArg PrimeSpectrum.comap (completionQuotientEquiv_comp A f I)
   rw [PrimeSpectrum.comap_comp] at hc
   rw [← PrimeSpectrum.localization_away_comap_range R (Ideal.Quotient.mk I.val f), ← hc,
@@ -422,7 +424,7 @@ include hA in
 noncomputable def localizationSpectrumIso (f : A)
     (hf : Topology.IsOpenEmbedding (localizationBase A f)) :
     (Spfw A).restrict hf ≅ Spfw (localizedCompletion A f) :=
-  PresheafedSpace.isoOfComponents (Iso.refl _) (weakSpfRestrictIso A hA f hf)
+  AlgebraicGeometry.PresheafedSpace.isoOfComponents (Iso.refl _) (weakSpfRestrictIso A hA f hf)
 
 include hA in
 /-- The open immersion `Spfw A_{f} → Spfw A` onto `D(f)`. -/
@@ -433,16 +435,16 @@ noncomputable def localizationSpectrumMap (f : A) :
 
 /-- The inverse of an isomorphism onto a restriction, followed by the inclusion, is an open
 immersion. -/
-private theorem isOpenImmersion_inv_comp_ofRestrict {C : Type*} [Category C] {X : PresheafedSpace C}
-    {U : TopCat} {j : U ⟶ X.carrier} (hj : Topology.IsOpenEmbedding j) {Y : PresheafedSpace C}
-    (e : X.restrict hj ≅ Y) : PresheafedSpace.IsOpenImmersion (e.inv ≫ X.ofRestrict hj) :=
-  PresheafedSpace.IsOpenImmersion.comp (H := PresheafedSpace.IsOpenImmersion.ofIso e.symm)
-    (hg := PresheafedSpace.IsOpenImmersion.ofRestrict X hj) _ _
+private theorem isOpenImmersion_inv_comp_ofRestrict {C : Type*} [Category C] {X : AlgebraicGeometry.PresheafedSpace C}
+    {U : TopCat} {j : U ⟶ X.carrier} (hj : Topology.IsOpenEmbedding j) {Y : AlgebraicGeometry.PresheafedSpace C}
+    (e : X.restrict hj ≅ Y) : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (e.inv ≫ X.ofRestrict hj) :=
+  AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.comp (H := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofIso e.symm)
+    (hg := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict X hj) _ _
 
 include hA in
 /-- `Spfw A_{f} → Spfw A` is an open immersion. -/
 theorem localizationSpectrumMap_isOpenImmersion (f : A) :
-    PresheafedSpace.IsOpenImmersion (localizationSpectrumMap A hA f) := by
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (localizationSpectrumMap A hA f) := by
   exact isOpenImmersion_inv_comp_ofRestrict _
     (localizationSpectrumIso A hA f (localizationBase_isOpenEmbedding A hA f))
 
@@ -472,14 +474,14 @@ end SpfwBasicOpen
 formal open. -/
 theorem isAffineFormalOpen_range_of_isOpenImmersion (X : LTRS.{u}) (B : TopCommRingCat.{u})
     [IsLinearTopology B.α B.α] (hB : TopologicalRing.IsAdmissible B.α)
-    {g : Spfw B.α ⟶ X.toPresheafedSpace} (hg : PresheafedSpace.IsOpenImmersion g) :
+    {g : Spfw B.α ⟶ X.toPresheafedSpace} (hg : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion g) :
     IsAffineFormalOpen X ⟨Set.range g.base, hg.base_open.isOpen_range⟩ := by
   let U : Opens X := ⟨Set.range g.base, hg.base_open.isOpen_range⟩
-  let : PresheafedSpace.IsOpenImmersion
+  let : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion
       (X.toPresheafedSpace.ofRestrict (f := U.inclusion') U.isOpenEmbedding') :=
-    PresheafedSpace.IsOpenImmersion.ofRestrict X.toPresheafedSpace
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict X.toPresheafedSpace
       (f := U.inclusion') U.isOpenEmbedding'
-  exact ⟨B, inferInstance, hB, ⟨PresheafedSpace.IsOpenImmersion.isoOfRangeEq
+  exact ⟨B, inferInstance, hB, ⟨AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.isoOfRangeEq
     (X.toPresheafedSpace.ofRestrict (f := U.inclusion') U.isOpenEmbedding') g
     Subtype.range_coe_subtype ≪≫ (spfIsoSpfw B.α hB.1).symm⟩⟩
 
@@ -500,10 +502,10 @@ theorem exists_affineFormalOpen_le
   let e := chart ≪≫ spfIsoSpfw A.α hAd.1
   let φ : Spfw A.α ⟶ X.toPresheafedSpace :=
     e.inv ≫ X.toPresheafedSpace.ofRestrict V.isOpenEmbedding'
-  let hφ : PresheafedSpace.IsOpenImmersion φ :=
+  let hφ : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion φ :=
     isOpenImmersion_inv_comp_ofRestrict V.isOpenEmbedding' e
   let ey : V ≃ₜ spfSpace A.α :=
-    TopCat.homeoOfIso ((PresheafedSpace.forget _).mapIso e)
+    TopCat.homeoOfIso ((AlgebraicGeometry.PresheafedSpace.forget _).mapIso e)
   let y : spfSpace A.α := ey ⟨x, hWV hx⟩
   have hy : φ.base y = x := by
     change (ey.symm (ey ⟨x, hWV hx⟩)).val = x
@@ -512,8 +514,8 @@ theorem exists_affineFormalOpen_le
     ((Opens.map φ.base).obj W) y (show φ.base y ∈ W by rwa [hy])
   let g : Spfw (localizedCompletion A.α f) ⟶ X.toPresheafedSpace :=
     localizationSpectrumMap A.α hA f ≫ φ
-  let hg : PresheafedSpace.IsOpenImmersion g :=
-    PresheafedSpace.IsOpenImmersion.comp
+  let hg : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion g :=
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.comp
       (H := localizationSpectrumMap_isOpenImmersion A.α hA f) (hg := hφ) _ _
   have hAf := RingHom.isPreAdmissible_of_isTaut
     (canonicalMap (algebraMap A.α (Localization.Away f)))
@@ -540,3 +542,4 @@ theorem IsFormalScheme.exists_isAffineFormalOpen_mem_le {X : LTRS.{u}} (hX : IsF
 end AlgebraicGeometry
 
 end
+end Stacks

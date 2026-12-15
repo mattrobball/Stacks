@@ -34,9 +34,10 @@ The statement lives in its own module rather than beside the square it transport
 * [Stacks Project, Tag 0D8B](https://stacks.math.columbia.edu/tag/0D8B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -78,3 +79,4 @@ theorem shriekRestrictionTransition_comp_freeYonedaSheafPushforwardPullbackIsoOf
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

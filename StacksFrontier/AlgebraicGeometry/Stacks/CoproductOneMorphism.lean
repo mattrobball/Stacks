@@ -118,13 +118,15 @@ algebraic stacks of **Stacks 03YP** — `exists_stackMap_comp_iso_sigmaOver` and
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂ vD uD zP
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-! ### Sheaves and fibres over an object covered by the empty sieve -/
 
@@ -169,7 +171,7 @@ theorem bot_mem_over_of_bot_mem {Z : 𝒮} (hZ : (⊥ : Sieve Z) ∈ J Z) :
 two of its objects.** The sections of `Mor(y, z)` over the identity arrow of `Z` are the
 morphisms `y ⟶ z` of the fibre, and a sheaf has at most one section over `Z`. -/
 theorem subsingleton_fiberHom_of_bot_mem
-    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), p.IsMorSheaf J U y z)
+    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), (IsMorSheaf p J U y z))
     {Z : 𝒮} (hZ : (⊥ : Sieve Z) ∈ J Z)
     (y z : p.Fiber Z) : Subsingleton (y ⟶ z) := by
   have hsub := subsingleton_sections_of_bot_mem (J.over Z) (hmor Z y z)
@@ -182,7 +184,7 @@ theorem subsingleton_fiberHom_of_bot_mem
 /-- **The fibre over an object covered by the empty sieve has a morphism between any two of its
 objects.** This is the existence half of the previous statement. -/
 theorem nonempty_fiberHom_of_bot_mem
-    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), p.IsMorSheaf J U y z)
+    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), (IsMorSheaf p J U y z))
     {Z : 𝒮} (hZ : (⊥ : Sieve Z) ∈ J Z)
     (y z : p.Fiber Z) : Nonempty (y ⟶ z) := by
   obtain ⟨m⟩ := nonempty_sections_of_bot_mem (J.over Z) (hmor Z y z)
@@ -193,7 +195,7 @@ theorem nonempty_fiberHom_of_bot_mem
 of its objects are isomorphic: the unique morphisms in the two directions compose to the unique
 endomorphisms, which are therefore the identities. -/
 noncomputable def fiberIsoOfBotMem
-    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), p.IsMorSheaf J U y z)
+    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), (IsMorSheaf p J U y z))
     {Z : 𝒮} (hZ : (⊥ : Sieve Z) ∈ J Z) (y z : p.Fiber Z) :
     y ≅ z where
   hom := (nonempty_fiberHom_of_bot_mem hmor hZ y z).some
@@ -256,11 +258,11 @@ cartesian lifts it compares. -/
 theorem coverComparisonAt_fac (hm : ∀ i, Mono (jj i)) (x : ∀ i, p.Fiber (X i)) (i : K)
     {T T' Z : 𝒮} {a : T ⟶ X i} {b : T' ⟶ X i}
     (ε : Z ⟶ T) (ε' : Z ⟶ T') (heq : (ε ≫ a) ≫ jj i = (ε' ≫ b) ≫ jj i) :
-    Fiber.fiberInclusion.map (coverComparisonAt hm x i ε ε' heq).hom ≫
-        IsPreFibered.pullbackMap (pullbackFiber p (x i) b).property ε' ≫
-          IsPreFibered.pullbackMap (x i).property b =
-      IsPreFibered.pullbackMap (pullbackFiber p (x i) a).property ε ≫
-        IsPreFibered.pullbackMap (x i).property a :=
+    Functor.Fiber.fiberInclusion.map (coverComparisonAt hm x i ε ε' heq).hom ≫
+        Functor.IsPreFibered.pullbackMap (pullbackFiber p (x i) b).property ε' ≫
+          Functor.IsPreFibered.pullbackMap (x i).property b =
+      Functor.IsPreFibered.pullbackMap (pullbackFiber p (x i) a).property ε ≫
+        Functor.IsPreFibered.pullbackMap (x i).property a :=
   pullbackFiberComparison_hom_fac (x i) ε ε' (eq_of_comp_jj_eq hm ε ε' heq)
 
 /-- The cocycle condition for `CategoryTheory.Functor.coverComparisonAt`: this is the cocycle
@@ -366,7 +368,7 @@ was chosen to factor through, and two of them are glued by the canonical compari
 `CategoryTheory.Functor.coverComparison` when the two members agree — which is the case over
 every object not covered by the empty sieve — and by the unique fibre morphism otherwise. -/
 noncomputable def disjointCoverDatum
-    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), p.IsMorSheaf J U y z) (hm : ∀ i, Mono (jj i))
+    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), (IsMorSheaf p J U y z)) (hm : ∀ i, Mono (jj i))
     (hd : ∀ {i k : K}, i ≠ k → ∀ {Y : 𝒮} (a : Y ⟶ X i) (b : Y ⟶ X k),
       a ≫ jj i = b ≫ jj k → (⊥ : Sieve Y) ∈ J Y)
     (x : ∀ i, p.Fiber (X i)) : SieveDescentDatum p (Sieve.ofArrows X jj) where
@@ -416,7 +418,7 @@ This is the statement that needs no compatibility datum, in the shape in which
 `AlgebraicGeometry.Stack.exists_iso_of_disjoint_cover` give the corresponding statements for
 sections of a sheaf of sets and for isomorphisms of two objects of a fibre. -/
 theorem exists_fiber_glue_of_disjointCover
-    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), p.IsMorSheaf J U y z)
+    (hmor : ∀ (U : 𝒮) (y z : p.Fiber U), (IsMorSheaf p J U y z))
     (heff : HasEffectiveDescent p J) (hm : ∀ i, Mono (jj i))
     (hj : Sieve.ofArrows X jj ∈ J V)
     (hd : ∀ {i k : K}, i ≠ k → ∀ {Y : 𝒮} (a : Y ⟶ X i) (b : Y ⟶ X k),
@@ -427,11 +429,11 @@ theorem exists_fiber_glue_of_disjointCover
     (disjointCoverDatum hmor hm hd x)
   refine ⟨y, fun i => ?_⟩
   have hfi : Sieve.ofArrows X jj (jj i) := Sieve.ofArrows_mk X jj i
-  have hc1 : p.IsCartesian (jj i) (IsPreFibered.pullbackMap y.property (jj i)) :=
-    IsPreFibered.pullbackMap.IsCartesian _ _
+  have hc1 : p.IsCartesian (jj i) (Functor.IsPreFibered.pullbackMap y.property (jj i)) :=
+    Functor.IsPreFibered.pullbackMap.IsCartesian _ _
   have iso1 : pullbackFiber p y (jj i) ≅
       pullbackFiber p (x (coverIdx hfi)) (coverMap hfi) :=
-    fiberIsoOfCartesian (jj i) (IsPreFibered.pullbackMap y.property (jj i))
+    fiberIsoOfCartesian (jj i) (Functor.IsPreFibered.pullbackMap y.property (jj i))
       (ζ (jj i) hfi) hc1 (hcart (jj i) hfi)
   by_cases hii : coverIdx hfi = i
   · exact ⟨iso1 ≪≫ fiberIsoOfFactorId hm x hii (coverMap_comp hfi)⟩
@@ -441,7 +443,7 @@ theorem exists_fiber_glue_of_disjointCover
 
 /-- `CategoryTheory.Functor.exists_fiber_glue_of_disjointCover` at a stack in groupoids in the
 sense of **Stacks 026F**. -/
-theorem exists_fiber_glue_of_disjointCover_of_isStack (hst : p.IsStack J)
+theorem exists_fiber_glue_of_disjointCover_of_isStack (hst : (IsStack p J))
     (hm : ∀ i, Mono (jj i)) (hj : Sieve.ofArrows X jj ∈ J V)
     (hd : ∀ {i k : K}, i ≠ k → ∀ {Y : 𝒮} (a : Y ⟶ X i) (b : Y ⟶ X k),
       a ≫ jj i = b ≫ jj k → (⊥ : Sieve Y) ∈ J Y)
@@ -457,12 +459,13 @@ end CategoryTheory.Functor
 /-! ### The coproduct of a family of 1-morphisms into a stack in groupoids -/
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Functor AlgebraicGeometry.BigFppfOver
+open CategoryTheory.Functor _root_.CategoryTheory.Functor AlgebraicGeometry.BigFppfOver
 
 universe u w v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The summand inclusions of a cofan in the big fppf site over `S` whose underlying cofan of
 schemes is a colimit form a disjoint cover: a `V` of the site mapping into two distinct summands
@@ -494,8 +497,8 @@ condition of **Stacks 026F** is used, so `𝒳` need not be an algebraic stack. 
 the charts of a family be glued into a scheme-valued point of a category fibred in groupoids
 whose algebraicity is being proved, as in **Stacks 06DC**. -/
 theorem exists_stackMap_comp_iso_of_isColimit
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (hst : 𝒳.val.p.IsStack (topology B S hS))
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (hst : (IsStack 𝒳.val.p (topology B S hS)))
     {I : Type v} [Small.{u} I] (Z : I → BigFppfOver B S hS) (W : BigFppfOver B S hS)
     (jj : ∀ i, Z i ⟶ W)
     (hW : Limits.IsColimit (Limits.Cofan.mk ((toScheme B S hS).obj W)
@@ -540,7 +543,7 @@ theorem exists_stackMap_comp_iso_sigmaOver {𝒳 : AlgebraicStacks.{u, w} B S hS
     (f : ∀ i, schemeStack.{u, w} B S hS (Z i) ⟶ 𝒳) :
     ∃ g : schemeStack.{u, w} B S hS (sigmaOver B S hS Z hsum) ⟶ 𝒳,
       ∀ i, Nonempty (schemeStackMap.{u, w} B S hS (sigmaOverInj B S hS Z hsum i) ≫ g ≅ f i) := by
-  have hst : 𝒳.val.val.p.IsStack (topology B S hS) := by
+  have hst : (IsStack 𝒳.val.val.p (topology B S hS)) := by
     obtain ⟨-, ⟨h, -⟩, -⟩ := 𝒳.property
     exact h
   obtain ⟨g, hg⟩ := exists_stackMap_comp_iso_of_isColimit B S hS hst Z _ _
@@ -571,3 +574,4 @@ theorem exists_stackMap_comp_iso_sigmaOver_of_lt_cof {𝒳 : AlgebraicStacks.{u,
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -160,7 +160,7 @@ theorem nontrivial_of_isNonemptyEquidimensional [CharZero F] (hA : W.PoincareDua
     fun _ ↦ rfl
   have := hX.nonempty
   obtain ⟨x, -, hxfin, -⟩ :=
-    (dense_closedPoints_with_finite_separable_residueField_of_smooth X.obj.hom).nonempty
+    (AlgebraicGeometry.dense_closedPoints_with_finite_separable_residueField_of_smooth X.obj.hom).nonempty
   have hxU : x ∈ dimPart X.obj.hom d := by
     rw [dimPart_self_eq_top X.obj.hom hX.relativeDimension]
     trivial
@@ -225,7 +225,7 @@ theorem nontrivial_of_nonempty [CharZero F] (hA : W.PoincareDuality) (hB : W.Kun
   obtain ⟨d, hd⟩ := (isClopenDecomposition_dimPart X.obj.hom).exists_mem
     (Classical.arbitrary X.obj.left)
   let U := dimPart X.obj.hom d
-  have hU : IsClopen (U : Set X.obj.left) := relativeDimensionOpen_isClopen _ _ d
+  have hU : IsClopen (U : Set X.obj.left) := AlgebraicGeometry.relativeDimensionOpen_isClopen _ _ d
   have hT : IsNonemptyEquidimensional (clopenObj X U hU) d :=
     ⟨⟨⟨_, hd⟩⟩, relativeDimension_partBase X.obj.hom d⟩
   have := nontrivial_of_isNonemptyEquidimensional hA hB hC hT

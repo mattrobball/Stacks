@@ -57,9 +57,10 @@ Tag 09BT] is not covered by this statement.
 * [Stacks Project, Tag 0999](https://stacks.math.columbia.edu/tag/0999)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -73,7 +74,7 @@ sheaves of modules is derived complete. -/
 @[stacks 099Q "completed_structure_sheaf"]
 theorem isDerivedComplete_limit_adicQuotientTower
     (X : RingedSite.{u, u, u}) [Small.{u} X.C] [HasSheafify X.J (Type u)]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     AlgebraicGeometry.RingedSite.IsDerivedComplete X I
@@ -86,3 +87,4 @@ theorem isDerivedComplete_limit_adicQuotientTower
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

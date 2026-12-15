@@ -53,21 +53,21 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {Osharp : Sheaf J CommRingCat.{w}}
   [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- An epimorphism onto `M` from a free sheaf of modules induces one onto every tensor power of
 `M`, from a free sheaf of modules on an index type which is finite as soon as the given one is. -/
 theorem exists_epi_free_tensorPower
-    {M : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (I : Type w)
-    {p : free (R := toRingCat J Osharp) I ⟶ M} (hp : Epi p) (n : ℕ) :
-    ∃ (K : Type w) (g : free (R := toRingCat J Osharp) K ⟶
-      _root_.SheafOfModules.tensorPower J M n), Epi g ∧ (Finite I → Finite K) := by
+    {M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (I : Type w)
+    {p : free (R := CategoryTheory.Sheaf.toRingCat J Osharp) I ⟶ M} (hp : Epi p) (n : ℕ) :
+    ∃ (K : Type w) (g : free (R := CategoryTheory.Sheaf.toRingCat J Osharp) K ⟶
+      tensorPower J M n), Epi g ∧ (Finite I → Finite K) := by
   induction n with
   | zero =>
     exact ⟨PUnit.{w + 1},
       (Limits.coproductUniqueIso
-        (fun _ : PUnit.{w + 1} => _root_.SheafOfModules.unit (toRingCat J Osharp))).hom,
+        (fun _ : PUnit.{w + 1} => _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp))).hom,
       inferInstanceAs (Epi (Limits.coproductUniqueIso
-        (fun _ : PUnit.{w + 1} => _root_.SheafOfModules.unit (toRingCat J Osharp))).hom),
+        (fun _ : PUnit.{w + 1} => _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp))).hom),
       fun _ => inferInstanceAs (Finite PUnit.{w + 1})⟩
   | succ m ih =>
     match m, ih with
@@ -77,7 +77,7 @@ theorem exists_epi_free_tensorPower
       have := hp
       have := hg
       refine ⟨I × K, (freeTensorFreeIsoRight J I K).inv ≫
-          (tensorSheafRight J (free (R := toRingCat J Osharp) K)).map p ≫
+          (tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) K)).map p ≫
             tensorSheafRightMapLeft J M g,
         epi_comp' (IsIso.epi_of_iso _) (epi_comp' ((tensorSheafRight J _).map_epi p)
           ((tensorSheafLeft J M).map_epi g)), fun h => ?_⟩
@@ -87,8 +87,8 @@ theorem exists_epi_free_tensorPower
 /-- Generating sections of `M` give generating sections of every tensor power of `M`, finitely
 many when the given ones are finitely many. -/
 theorem exists_generatingSections_tensorPower
-    {M : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (σ : M.GeneratingSections) (n : ℕ) :
-    ∃ τ : (_root_.SheafOfModules.tensorPower J M n).GeneratingSections,
+    {M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (σ : M.GeneratingSections) (n : ℕ) :
+    ∃ τ : (tensorPower J M n).GeneratingSections,
       (Finite σ.I → Finite τ.I) := by
   obtain ⟨K, g, hg, hK⟩ := exists_epi_free_tensorPower J σ.I (p := σ.π) inferInstance n
   have := hg
@@ -103,9 +103,9 @@ variable [∀ U : C, (J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingC
 /-- Generating sections of `F` over an object `U` of the site give generating sections of every
 tensor power of `F` over that same `U`, finitely many when the given ones are finitely many. -/
 theorem exists_generatingSections_tensorPower_over (U : C)
-    {F : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (σ : (F.over U).GeneratingSections)
+    {F : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (σ : (F.over U).GeneratingSections)
     (n : ℕ) :
-    ∃ τ : ((_root_.SheafOfModules.tensorPower J F n).over U).GeneratingSections,
+    ∃ τ : ((tensorPower J F n).over U).GeneratingSections,
       (Finite σ.I → Finite τ.I) := by
   obtain ⟨τ, hτ⟩ :=
     exists_generatingSections_tensorPower (J.over U) (Osharp := Osharp.over U) σ n
@@ -123,7 +123,7 @@ universe t
 
 variable {X : AlgebraicGeometry.RingedSpace.{t, t}}
   (F : _root_.SheafOfModules.{t} (structureSheafRing X))
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- Generating sections of `F` over an open give generating sections of the degree-`n` piece of

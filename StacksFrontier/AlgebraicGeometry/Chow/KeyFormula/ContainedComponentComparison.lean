@@ -132,7 +132,7 @@ The Gysin component cycle is the pushforward of the representative `Quotient.out
 rationally equivalent to `c` because the two have the same class. -/
 theorem gysinComponentCycle_sub_properPushforward_isRationallyEquivalentToZeroWithin_of_le
     (chern : FirstChernComponentClassRule C p k) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme X L s ≤ W) (c : CycleGroup C (W.subschemeι ≫ p) k)
     (hc : chern W hW hDim = QuotientAddGroup.mk c) :
@@ -192,12 +192,12 @@ theorem firstChernComponentCycleRule_tensorObj_sub_isRationallyEquivalentToZeroW
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
     {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (j : W.subscheme ⟶ Y) [IsClosedImmersion j] (hj : j ≫ sY = W.subschemeι ≫ p) :
     IsRationallyEquivalentToZeroWithin C sY k
       (properPushforward C (W.subschemeι ≫ p) sY j hj k
-          (firstChernComponentCycleRule C p k (Scheme.Modules.tensorObj M N) W hW hDim) -
+          (firstChernComponentCycleRule C p k (AlgebraicGeometry.Scheme.Modules.tensorObj M N) W hW hDim) -
         properPushforward C (W.subschemeι ≫ p) sY j hj k
           (firstChernComponentCycleRule C p k M W hW hDim +
             firstChernComponentCycleRule C p k N W hW hDim))
@@ -219,14 +219,14 @@ theorem firstChernComponentCycleRule_tensorObj_sub_isRationallyEquivalentToZeroW
     (M N : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme X L s ≤ W) :
     IsRationallyEquivalentToZeroWithin C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k
       (properPushforward C (W.subschemeι ≫ p)
           ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p)
           (Scheme.IdealSheafData.inclusion h) (by simp) k
-          (firstChernComponentCycleRule C p k (Scheme.Modules.tensorObj M N) W hW hDim) -
+          (firstChernComponentCycleRule C p k (AlgebraicGeometry.Scheme.Modules.tensorObj M N) W hW hDim) -
         properPushforward C (W.subschemeι ≫ p)
           ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p)
           (Scheme.IdealSheafData.inclusion h) (by simp) k

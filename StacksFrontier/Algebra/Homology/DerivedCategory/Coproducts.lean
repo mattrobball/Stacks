@@ -78,7 +78,8 @@ shared with the K-injective route of the last section.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 /-- `A` *has exact countable direct sums* if countable coproducts exist in `A` and, for every
 countable index set `J`, the direct sum functor `colim : (Discrete J ⥤ A) ⥤ A`,
@@ -996,3 +997,4 @@ theorem derivedCategory_Q_preservesCoproductsOfShape_of_enoughInjectives
   exact preservesColimitsOfShape_of_discrete _
 
 end ArbitraryShape
+end Stacks

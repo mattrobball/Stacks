@@ -16,13 +16,15 @@ rings `F⁻¹O`: its sections over `U'` are those of `A` over `F U'`.
   `A.restrict F` with `F.op ⋙ O` placed in degree zero.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe a v u v' u'
 
 namespace SheafOfModules.DifferentialGradedModule.DegreeZero
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{v'} C'] (F : C' ⥤ C)
   [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{a} RingCat.{a})]
@@ -45,3 +47,4 @@ def Data.restrict (D : Data A O) : Data (A.restrict F) (F.op ⋙ O) where
 end SheafOfModules.DifferentialGradedModule.DegreeZero
 
 end
+end Stacks

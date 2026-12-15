@@ -97,7 +97,7 @@ stability of relative ampleness under restriction of the base to an open is also
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

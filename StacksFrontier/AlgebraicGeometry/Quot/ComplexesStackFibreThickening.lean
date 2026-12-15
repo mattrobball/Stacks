@@ -41,15 +41,17 @@ Nothing here is registered.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A square-zero closed immersion of schemes of the site is a first-order thickening of
 algebraic spaces.**  If the underlying morphism of schemes of `i : T ⟶ T'` is a closed
@@ -120,3 +122,4 @@ theorem fSharp_mul_eq_zero_of_isFirstOrderThickening (hG : IsFirstOrderThickenin
 end AlgebraicGeometry.Space
 
 end
+end Stacks

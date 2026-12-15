@@ -36,6 +36,7 @@ of finite type over a Nagata ring is a Nagata ring.
 
 @[expose] public section
 
+namespace Stacks
 universe u uA uB uK uL uE
 
 /-! ### Nagata rings essentially of finite type -/
@@ -52,6 +53,7 @@ theorem IsNagataRing.of_isEssentiallyOfFiniteType {A B : Type u} [CommRing A] [C
 /-! ### Separable solutions -/
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- **Separable solutions, assuming Epp's theorem.** Let `A → B` be an extension of discrete
 valuation rings with fraction fields `K ⊂ L` such that `B` is essentially of finite type over `A`,
@@ -178,3 +180,4 @@ theorem exists_isSeparableSolution_of_isEssentiallyOfFiniteType
   exact exists_isSeparableSolution_of_exists_isSolution A B K L hsep hB hsolution
 
 end IsDiscreteValuationRing
+end Stacks

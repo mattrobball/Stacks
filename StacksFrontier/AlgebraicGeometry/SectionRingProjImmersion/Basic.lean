@@ -145,9 +145,9 @@ theorem isOpenImmersion_projHomOfIsAmple (hL : IsAmple X L) :
     (P := @IsOpenImmersion) _ fun x ↦ ?_
   obtain ⟨d, a, hd, hxa, haff⟩ := exists_pos_affine_nvOpen L hL x
   have hpre := Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen L hL a hd
-  refine ⟨Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a), hpre.ge hxa, ?_⟩
+  refine ⟨Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a), hpre.ge hxa, ?_⟩
   · have hfac : (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL
-          ⁻¹ᵁ Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)).ι
+          ⁻¹ᵁ Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)).ι
         ≫ Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL
         = (X.isoOfEq hpre).hom ≫ Stacks.SectionRingChartMap.chartHom L a hd := by
       rw [← ι_comp_projHomOfIsAmple L hL a hd, ← Category.assoc, Scheme.isoOfEq_hom_ι]

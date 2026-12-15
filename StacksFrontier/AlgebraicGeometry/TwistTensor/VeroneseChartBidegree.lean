@@ -99,8 +99,8 @@ variable, which is the discipline of
 universe u
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.AmpleFiniteAvoidance (grading)
 open Stacks.AlgebraicGeometry.GoodOpenIntTwist (goodOpen twist theta twistMulIso)
@@ -253,12 +253,12 @@ read on [Stacks, Tag 01MU]'s open `W₁` and conjugated by [Stacks, Tag 01CD] al
 This is the graded `𝒪_X`-algebra structure the first structural leg of
 `Stacks.SectionRingVeroneseChart.pbTwistIsoTensorPow` lands in. -/
 def goodTwistMul (n m : ℤ) :
-    (Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) n) ⊗
-        (Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) m) ⟶
-      (Scheme.Modules.pullback (goodLift L hL)).obj (twist (grading L) (n + m)) :=
-  (pullbackTensorModulesIso (goodLift L hL) (twist (grading L) n)
-      (twist (grading L) m)).inv ≫
-    (Scheme.Modules.pullback (goodLift L hL)).map (twistMulIso (grading L) n m).hom
+    (Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) n) ⊗
+        (Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) m) ⟶
+      (Scheme.Modules.pullback (goodLift L hL)).obj (twist (AmpleFiniteAvoidance.grading L) (n + m)) :=
+  (pullbackTensorModulesIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) n)
+      (twist (AmpleFiniteAvoidance.grading L) m)).inv ≫
+    (Scheme.Modules.pullback (goodLift L hL)).map (twistMulIso (AmpleFiniteAvoidance.grading L) n m).hom
 
 /-! ### The second structural leg -/
 
@@ -269,21 +269,21 @@ leg's square.**  `Stacks.AlgebraicGeometry.GoodOpenIntTwist.theta_mul` is the bi
 `Stacks.Monoidal.pullback_mul_square` pulls it back. -/
 theorem pullbackTheta_mul (n m : ℤ) :
     goodTwistMul L hL n m ≫
-        (Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) (n + m)).inv =
-      ((Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) n).inv ⊗ₘ
-          (Scheme.Modules.pullback (goodLift L hL)).map (theta (grading L) m).inv) ≫
-        (pullbackPowMulIso (goodLift L hL) (twist (grading L) 1) n m).hom := by
+        (Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) (n + m)).inv =
+      ((Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) n).inv ⊗ₘ
+          (Scheme.Modules.pullback (goodLift L hL)).map (theta (AmpleFiniteAvoidance.grading L) m).inv) ≫
+        (pullbackPowMulIso (goodLift L hL) (twist (AmpleFiniteAvoidance.grading L) 1) n m).hom := by
   rw [pullbackPowMulIso_hom, goodTwistMul]
   exact Stacks.Monoidal.pullback_mul_square (goodLift L hL)
-    (twistMulIso (grading L) n m).hom
-    (Stacks.AlgebraicGeometry.GoodOpenIntTwist.tpowAdd (grading L) n m).hom
-    (theta (grading L) n).symm (theta (grading L) m).symm
-    (theta (grading L) (n + m)).inv
-    (Stacks.Monoidal.invert_square_free (theta (grading L) n) (theta (grading L) m)
-      (theta (grading L) (n + m))
-      (Stacks.AlgebraicGeometry.GoodOpenIntTwist.tpowAdd (grading L) n m).hom
-      (twistMulIso (grading L) n m).hom
-      (Stacks.AlgebraicGeometry.GoodOpenIntTwist.theta_mul (grading L) n m))
+    (twistMulIso (AmpleFiniteAvoidance.grading L) n m).hom
+    (Stacks.AlgebraicGeometry.GoodOpenIntTwist.tpowAdd (AmpleFiniteAvoidance.grading L) n m).hom
+    (theta (AmpleFiniteAvoidance.grading L) n).symm (theta (AmpleFiniteAvoidance.grading L) m).symm
+    (theta (AmpleFiniteAvoidance.grading L) (n + m)).inv
+    (Stacks.Monoidal.invert_square_free (theta (AmpleFiniteAvoidance.grading L) n) (theta (AmpleFiniteAvoidance.grading L) m)
+      (theta (AmpleFiniteAvoidance.grading L) (n + m))
+      (Stacks.AlgebraicGeometry.GoodOpenIntTwist.tpowAdd (AmpleFiniteAvoidance.grading L) n m).hom
+      (twistMulIso (AmpleFiniteAvoidance.grading L) n m).hom
+      (Stacks.AlgebraicGeometry.GoodOpenIntTwist.theta_mul (AmpleFiniteAvoidance.grading L) n m))
 
 end Monoidal
 

@@ -20,7 +20,9 @@ Openness of `f` is needed, not merely continuity: the image of a Noetherian open
 
 @[expose] public section
 
+namespace Stacks
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- The image of a locally Noetherian space under a continuous open map is locally
 Noetherian. -/
@@ -40,7 +42,7 @@ theorem IsLocallyNoetherianSpace.range_of_isOpenMap {X Y : Type*}
     refine ⟨fun ⟨z, hz⟩ => ⟨z.val, z.property, by rw [← hz]⟩, ?_⟩
     rintro ⟨x, hxU, hfx⟩
     exact ⟨⟨x, hxU⟩, Subtype.ext hfx⟩
-  refine ⟨Set.range g, ?_, ⟨⟨x, hx_U⟩, Subtype.ext hx⟩, NoetherianSpace.range _ hg_cont⟩
+  refine ⟨Set.range g, ?_, ⟨⟨x, hx_U⟩, Subtype.ext hx⟩, _root_.TopologicalSpace.NoetherianSpace.range _ hg_cont⟩
   rw [hg_range]
   exact (hopen U hU_open).preimage continuous_subtypeVal
 
@@ -52,7 +54,7 @@ theorem IsLocallyNoetherianSpace.of_homeomorph {X Y : Type*}
   have h := hX (e.symm y)
   ⟨e '' h.choose, e.isOpenMap _ h.choose_spec.1,
     ⟨e.symm y, h.choose_spec.2.1, e.apply_symm_apply y⟩,
-    (noetherianSpace_iff_of_homeomorph (e.image h.choose)).mp h.choose_spec.2.2⟩
+    (_root_.TopologicalSpace.noetherianSpace_iff_of_homeomorph (e.image h.choose)).mp h.choose_spec.2.2⟩
 
 /-- A continuous open surjection from a locally Noetherian space has locally Noetherian
 target: the target is the range of the map, which is locally Noetherian by
@@ -73,9 +75,10 @@ Here `f(X)` is `Set.range f` with the subspace topology. -/
 `TopologicalSpace.IsLocallyNoetherianSpace.range_of_isOpenMap`."]
 theorem NoetherianSpace.range_and_isLocallyNoetherianSpace_range {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (hf : Continuous f) :
-    (NoetherianSpace X → NoetherianSpace (Set.range f)) ∧
+    (_root_.TopologicalSpace.NoetherianSpace X → _root_.TopologicalSpace.NoetherianSpace (Set.range f)) ∧
       (IsLocallyNoetherianSpace X → IsOpenMap f → IsLocallyNoetherianSpace (Set.range f)) :=
-  ⟨fun _ ↦ NoetherianSpace.range f hf,
+  ⟨fun _ ↦ _root_.TopologicalSpace.NoetherianSpace.range f hf,
     fun hX hopen ↦ hX.range_of_isOpenMap f hf hopen⟩
 
 end TopologicalSpace
+end Stacks

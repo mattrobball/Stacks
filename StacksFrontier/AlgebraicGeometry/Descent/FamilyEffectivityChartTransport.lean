@@ -51,6 +51,7 @@ then connected by exactly one morphism over the base compatible with their proje
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -58,12 +59,13 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace DescentData
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 section ChartTransport
 
@@ -228,7 +230,7 @@ theorem eq_of_proj_comp_eq (hfaith : (canonicalFamilyDescentFunctor f).functor.F
 /-- **Two charts of one datum relative to a covering family for the fpqc topology are uniquely
 isomorphic over the base.** -/
 theorem existsUnique_hom_comp_proj_eq_of_fpqc {𝒰 : PreZeroHypercover.{u} S}
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) {D : DescentData 𝒰.f}
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) {D : DescentData 𝒰.f}
     (C C' : D.Chart) : ∃! e : C.base ⟶ C'.base, ∀ i, C.proj i ≫ e.left = C'.proj i :=
   (canonicalFamilyDescentFunctor_fullyFaithful_of_fpqc h𝒰).elim fun hff ↦
     existsUnique_hom_comp_proj_eq hff C C'
@@ -244,3 +246,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

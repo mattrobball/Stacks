@@ -24,9 +24,10 @@ of `L`.
 * `CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_isIso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -34,6 +35,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 universe u v u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Twist
 
@@ -124,3 +126,4 @@ end Trace
 end CategoryTheory.Functor
 
 end
+end Stacks

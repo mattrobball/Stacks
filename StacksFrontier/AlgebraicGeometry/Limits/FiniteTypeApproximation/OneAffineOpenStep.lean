@@ -36,6 +36,7 @@ and an affine `A` is quasi-compact anyway.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -43,6 +44,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme.FiniteTypeApproximation
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 section Step
 
@@ -59,9 +61,9 @@ end Step
 section Relative
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (D : Iᵒᵈ ⥤ Scheme.{u}) [∀ {i j : Iᵒᵈ} (f : i ⟶ j), IsAffineHom (D.map f)]
-  [∀ i, LocallyOfFiniteType (terminal.from (D.obj i))]
-  [∀ i, QuasiCompact (terminal.from (D.obj i))]
+  (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : Iᵒᵈ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
+  [∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))]
+  [∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))]
 
 /-- **Absolute Noetherian approximation relative to a quasi-compact open.**  Let `S` be a
 quasi-compact quasi-separated scheme, let `U ⊆ S` be a quasi-compact open, and let `U` be the
@@ -71,19 +73,19 @@ system `(S_j)` over `J` with affine transition morphisms and every stage of fini
 integers, an order-preserving reindexing `J → I`, and open subschemes `V_j ⊆ S_j` pulling back to
 one another along the transition morphisms and isomorphic to the corresponding stages of the
 given system, such that `S = lim S_j` and `U = lim V_j` compatibly. -/
-theorem nonempty_of_isLimit (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
-    (U : S.Opens) [CompactSpace (U : Scheme.{u})]
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+theorem nonempty_of_isLimit (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
+    (U : S.Opens) [CompactSpace (U : AlgebraicGeometry.Scheme.{u})]
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     Nonempty (FiniteTypeApproximation D S U p) :=
   exists_of_isOneAffineOpenStep D isOneAffineOpenStep S U p hp
 
 /-- The approximation of `AlgebraicGeometry.Scheme.FiniteTypeApproximation.nonempty_of_isLimit`,
 as data. -/
-noncomputable def ofIsLimit (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
-    (U : S.Opens) [CompactSpace (U : Scheme.{u})]
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+noncomputable def ofIsLimit (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
+    (U : S.Opens) [CompactSpace (U : AlgebraicGeometry.Scheme.{u})]
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     FiniteTypeApproximation D S U p :=
   ofIsOneAffineOpenStep D isOneAffineOpenStep S U p hp
 
@@ -92,3 +94,4 @@ end Relative
 end AlgebraicGeometry.Scheme.FiniteTypeApproximation
 
 end
+end Stacks

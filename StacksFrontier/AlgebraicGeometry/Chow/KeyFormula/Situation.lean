@@ -95,7 +95,7 @@ attribute [local instance] AlgebraicGeometry.PrimeDivisor.integral
 
 section Ratio
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules} {x : X}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules} {x : X}
 
 /-- **The ratio `v / m`.** The rational function expressing a meromorphic section `v` of `L`,
 given by its generic value, in terms of a stalk basis `m` of `L_x`: the generic value of `m` is
@@ -149,7 +149,7 @@ end Ratio
 
 /-! ### The situation -/
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **The situation preceding the key formula, Stacks 0AYB.** On an integral, locally Noetherian
 scheme `X`, two invertible `𝒪_X`-modules `L` and `N` with nonzero meromorphic sections `s` and
@@ -180,14 +180,14 @@ public structure KeyFormulaSituation (L N : X.Modules)
   /-- The index set `I` of the family. -/
   Index : Type u
   /-- The member `Z_i` of the family, a prime divisor of `X`. -/
-  component : Index → PrimeDivisor X
+  component : Index → AlgebraicGeometry.PrimeDivisor X
   /-- Distinct indices give distinct members, so that the family is a set of prime divisors. -/
   component_injective : Function.Injective component
   /-- The family `{Z_i}` is locally finite. -/
   locallyFinite_component : LocallyFinite fun i ↦ (component i).support
   /-- Along a prime divisor outside the family, `s` generates `L` and `t` generates `N` at the
   generic point: each is the generic value of a generator of the stalk there. -/
-  isCoordinateAt_one_of_notMem : ∀ Z : PrimeDivisor X, (∀ i, component i ≠ Z) →
+  isCoordinateAt_one_of_notMem : ∀ Z : AlgebraicGeometry.PrimeDivisor X, (∀ i, component i ≠ Z) →
     IsCoordinateAt L Z.genericPoint sectionL 1 ∧ IsCoordinateAt N Z.genericPoint sectionN 1
   /-- The chosen generator `s_i` of `L_{ξ_i}`. -/
   localGeneratorL : (i : Index) → L.presheaf.stalk (component i).genericPoint
@@ -216,7 +216,7 @@ public abbrev componentScheme (i : ℱ.Index) : Scheme.{u} := (ℱ.component i).
 omit [IsLocallyNoetherian X] in
 /-- Each `Z_i` has codimension one in `X`. -/
 public theorem coheight_componentPoint (i : ℱ.Index) : coheight (ℱ.componentPoint i) = 1 :=
-  PrimeDivisor.coheight_genericPoint _
+  AlgebraicGeometry.PrimeDivisor.coheight_genericPoint _
 
 /-! ### The ratios `f_i` and `g_i` -/
 
@@ -325,12 +325,12 @@ public theorem orderN_eq_sub_ringOrd (i : ℱ.Index)
     (ord_eq_sub_ringOrd (ℱ.coheight_componentPoint i) hb hc hg hm hk)
 
 /-- **The divisor `div_L(s) = ∑_Z ord_{Z, L}(s) [Z]`.** -/
-public abbrev weilDivisorL : WeilDivisor X :=
+public abbrev weilDivisorL : AlgebraicGeometry.WeilDivisor X :=
   have := isInvertible_presheaf L
   weilDivisorOfMeromorphicSection (isTrivializedNear_of_isInvertible L) ℱ.sectionL
 
 /-- **The divisor `div_N(t) = ∑_Z ord_{Z, N}(t) [Z]`.** -/
-public abbrev weilDivisorN : WeilDivisor X :=
+public abbrev weilDivisorN : AlgebraicGeometry.WeilDivisor X :=
   have := isInvertible_presheaf N
   weilDivisorOfMeromorphicSection (isTrivializedNear_of_isInvertible N) ℱ.sectionN
 
@@ -338,7 +338,7 @@ public abbrev weilDivisorN : WeilDivisor X :=
 `L` and so has order of vanishing zero. Together with
 `Stacks.Chow.KeyFormulaSituation.orderL_eq_ord_ratioL` this is the identity
 `div_L(s) = ∑ ord_{B_i}(f_i) [Z_i]` of the source. -/
-public theorem weilDivisorL_apply_eq_zero_of_notMem (Z : PrimeDivisor X)
+public theorem weilDivisorL_apply_eq_zero_of_notMem (Z : AlgebraicGeometry.PrimeDivisor X)
     (hZ : ∀ i, ℱ.component i ≠ Z) : ℱ.weilDivisorL.val Z = 0 := by
   have := isInvertible_presheaf L
   rw [weilDivisorOfMeromorphicSection_apply,
@@ -349,7 +349,7 @@ public theorem weilDivisorL_apply_eq_zero_of_notMem (Z : PrimeDivisor X)
 
 /-- **`div_N(t)` is supported on the family**, as in
 `Stacks.Chow.KeyFormulaSituation.weilDivisorL_apply_eq_zero_of_notMem`. -/
-public theorem weilDivisorN_apply_eq_zero_of_notMem (Z : PrimeDivisor X)
+public theorem weilDivisorN_apply_eq_zero_of_notMem (Z : AlgebraicGeometry.PrimeDivisor X)
     (hZ : ∀ i, ℱ.component i ≠ Z) : ℱ.weilDivisorN.val Z = 0 := by
   have := isInvertible_presheaf N
   rw [weilDivisorOfMeromorphicSection_apply,
@@ -423,14 +423,14 @@ public theorem isLocallyNoetherian_componentScheme (i : ℱ.Index) :
   LocallyOfFiniteType.isLocallyNoetherian ((ℱ.component i).idealSheaf.subschemeι ≫ p)
 
 /-- **The divisor `div_{L|Z_i}(s_i|Z_i)`**, a Weil divisor on `Z_i`. -/
-public def restrictedWeilDivisorL (i : ℱ.Index) : WeilDivisor (ℱ.componentScheme i) :=
+public def restrictedWeilDivisorL (i : ℱ.Index) : AlgebraicGeometry.WeilDivisor (ℱ.componentScheme i) :=
   letI := ℱ.isLocallyNoetherian_componentScheme C p i
   weilDivisorOfMeromorphicSection
     (isTrivializedNear_restrictModule (ℱ.component i).idealSheaf L)
     (ℱ.restrictedGeneratorL i)
 
 /-- **The divisor `div_{N|Z_i}(t_i|Z_i)`**, a Weil divisor on `Z_i`. -/
-public def restrictedWeilDivisorN (i : ℱ.Index) : WeilDivisor (ℱ.componentScheme i) :=
+public def restrictedWeilDivisorN (i : ℱ.Index) : AlgebraicGeometry.WeilDivisor (ℱ.componentScheme i) :=
   letI := ℱ.isLocallyNoetherian_componentScheme C p i
   weilDivisorOfMeromorphicSection
     (isTrivializedNear_restrictModule (ℱ.component i).idealSheaf N)

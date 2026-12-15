@@ -128,7 +128,7 @@ The isomorphism is descended by `AlgebraicGeometry.exists_stage_isIso_pullback_m
 morphisms it then has to identify have equal pullbacks to the limit, so Tag 01ZR (3) identifies
 them at a later stage, to which the isomorphism is carried by
 `Stacks.AlgebraicGeometry.ModuleLimits.canStep`. -/
-theorem exists_stage_isIso_pullback_map_comp_eq {J : Type u} [Category.{u} J] [IsCofiltered J]
+theorem _root_.Stacks.AlgebraicGeometry.exists_stage_isIso_pullback_map_comp_eq {J : Type u} [Category.{u} J] [IsCofiltered J]
     (G : J ⥤ Scheme.{u}) [∀ {a b : J} (g : a ⟶ b), IsAffineHom (G.map g)]
     (cG : Cone G) (hcG : IsLimit cG) [∀ a : J, CompactSpace (G.obj a)]
     [∀ a : J, QuasiSeparatedSpace (G.obj a)] (j₀ : J)
@@ -151,7 +151,7 @@ theorem exists_stage_isIso_pullback_map_comp_eq {J : Type u} [Category.{u} J] [I
   have := hA
   have := hB
   obtain ⟨j₁, e₁, m₁, h₁⟩ :=
-    exists_stage_isIso_pullback_map G cG hcG j₀ A Bm hA hB N
+    Stacks.AlgebraicGeometry.exists_stage_isIso_pullback_map G cG hcG j₀ A Bm hA hB N
   -- the two morphisms out of `e₁^*P` that the descended isomorphism has to identify
   have hkey : (Scheme.Modules.pullback (cG.π.app j₁)).map
         ((Scheme.Modules.pullback (G.map e₁)).map a ≫ m₁.hom)

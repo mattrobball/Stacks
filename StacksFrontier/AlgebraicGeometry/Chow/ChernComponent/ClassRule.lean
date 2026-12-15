@@ -89,7 +89,7 @@ def firstChernComponentClass : FirstChernComponentClassRule C p k := fun W hW hD
 
 /-- The class rule is the class of the cycle rule. -/
 @[simp]
-theorem firstChernComponentClass_eq_mk (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem firstChernComponentClass_eq_mk (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     firstChernComponentClass C p k L W hW hDim =
       QuotientAddGroup.mk (firstChernComponentCycleRule C p k L W hW hDim) :=
@@ -114,7 +114,7 @@ theorem isFirstChernClassCap_firstChernClassCapOfInvertible :
 `k + 1`, the cap product of an invertible module is the class of the pushforward to `X` of the
 divisor cycle of `L|_W`. -/
 theorem firstChernClassCapOfInvertible_integral_cycle (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     firstChernClassCapOfInvertible C p k L
         (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
@@ -144,7 +144,7 @@ theorem isGysinHomomorphism_gysinHomomorphismOfInvertible :
 of its scheme-theoretic intersection with that zero scheme. -/
 @[stacks 02T8 "integral component not contained in the zero scheme"]
 theorem gysinHomomorphismOfInvertible_of_not_le (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinHomomorphismOfInvertible C p k L s

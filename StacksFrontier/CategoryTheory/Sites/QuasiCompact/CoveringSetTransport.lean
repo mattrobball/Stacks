@@ -53,6 +53,7 @@ further rewrite.
 * [Stacks Project, Tag 0GMS](https://stacks.math.columbia.edu/tag/0GMS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -80,7 +81,7 @@ theorem Equivalence.inverse_map_functor_map_comp_unitInv {Z U : C'} (g : Z ⟶ U
           e.inverse.map (e.functor.map g) ≫ e.unitIso.inv.app U := by
         rw [Iso.inv_hom_id_app, Category.id_comp]
     _ = e.unitIso.inv.app Z ≫ g := by
-        rw [Category.assoc, e.unitHom_comp_inverse_map_functor_map g]
+        rw [Category.assoc, (unitHom_comp_inverse_map_functor_map e g)]
 
 variable [e.inverse.IsDenseSubsite J J']
 
@@ -106,7 +107,7 @@ theorem Sieve.ofArrows_inverse_mem {ι : Type*} {U : C'} {V : ι → C}
   refine ⟨e.inverse.obj (V i), e.unitIso.hom.app W ≫ e.inverse.map a,
     e.inverse.map (f i) ≫ e.unitIso.inv.app U, ⟨i⟩, ?_⟩
   rw [Category.assoc, ← Category.assoc (e.inverse.map a), ← Functor.map_comp, hfac]
-  exact e.unitHom_comp_inverse_map_functor_map g
+  exact (Equivalence.unitHom_comp_inverse_map_functor_map e g)
 
 /-- **A refinement transports along an equivalence of sites.** If a covering family of
 `e.functor.obj U` refines the direct image of a sieve `R` on `U`, then its transport refines
@@ -121,10 +122,11 @@ theorem Sieve.ofArrows_inverse_le {ι : Type*} {U : C'} {V : ι → C}
   have hf' : e.inverse.map (f i) ≫ e.unitIso.inv.app U
       = (e.inverse.map b ≫ e.unitIso.inv.app Z) ≫ p := by
     rw [hb, Functor.map_comp, Category.assoc,
-      e.inverse_map_functor_map_comp_unitInv p, Category.assoc]
+      (Equivalence.inverse_map_functor_map_comp_unitInv e p), Category.assoc]
   rw [← hfac, hf', ← Category.assoc]
   exact R.downward_closed hp _
 
 end CategoryTheory
 
 end
+end Stacks

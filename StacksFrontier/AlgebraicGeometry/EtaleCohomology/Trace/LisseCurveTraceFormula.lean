@@ -45,7 +45,7 @@ taken as the input `hP` of the statements here; it is supplied by
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u v r
 
@@ -59,7 +59,7 @@ open AlgebraicGeometry.EtaleGaloisCovering
 section Zero
 
 /-- **The descent sheaf of a zero module is zero.** -/
-theorem isZero_descentSheaf {X : Scheme.{u}} {H : Type} [Group H] (G : EtaleGaloisCovering X H)
+theorem isZero_descentSheaf {X : Scheme.{u}} {H : Type} [Group H] (G : AlgebraicGeometry.EtaleGaloisCovering X H)
     (Λ : Type) [Ring Λ] (N : Type (u + 1)) [AddCommGroup N] [Module Λ N]
     (ρ : H →* Module.End Λ N) [Subsingleton N] :
     IsZero (G.descentSheaf.{u, 0, 0, u + 1} Λ N ρ) :=
@@ -72,7 +72,7 @@ theorem isZero_descentSheaf {X : Scheme.{u}} {H : Type} [Group H] (G : EtaleGalo
     ModuleCat.isZero_of_subsingleton _
 
 variable {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-  (J : CompactificationOf (Over.mk pU))
+  (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q) {Λ : Type} [Ring Λ] [Finite Λ]
 
@@ -124,11 +124,11 @@ end Prime
 section Descent
 
 variable {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-  [IsCurve k pU] [Smooth pU] (J : CompactificationOf (Over.mk pU))
+  [AlgebraicGeometry.IsCurve k pU] [Smooth pU] (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
   {Λ : Type} [Ring Λ] [Finite Λ] (hcop : Nat.Coprime (Nat.card Λ) (Fintype.card k))
-  {H : Type} [Group H] [Finite H] (G : EtaleGaloisCovering U H)
+  {H : Type} [Group H] [Finite H] (G : AlgebraicGeometry.EtaleGaloisCovering U H)
   [ConnectedSpace G.cover.left] [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
 
 include hcop in
@@ -245,7 +245,7 @@ end Descent
 section Lisse
 
 variable {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-  [IsCurve k pU] [Smooth pU] (J : CompactificationOf (Over.mk pU))
+  [AlgebraicGeometry.IsCurve k pU] [Smooth pU] (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
   {Λ : Type} [Ring Λ] [Finite Λ] (hcop : Nat.Coprime (Nat.card Λ) (Fintype.card k))
@@ -273,13 +273,13 @@ theorem exists_canonicalCompactSupportLefschetzNumber_eq_zero_of_lisse
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F))),
       canonicalCompactSupportLefschetzNumber.{u, 0} Λ pU J kbar p q hcard
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) hX = 0 := by
-  have : IsNormal U := isNormal_of_smooth_over_field pU
-  have hX : IsGeometricallyUnibranch U := isGeometricallyUnibranch_of_isNormal
-  have : IsIntegral U := IsCurve.toIsVariety.toIsIntegral (k := k) (f := pU)
+  have : AlgebraicGeometry.IsNormal U := AlgebraicGeometry.isNormal_of_smooth_over_field pU
+  have hX : AlgebraicGeometry.IsGeometricallyUnibranch U := AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal
+  have : AlgebraicGeometry.IsIntegral U := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := pU)
   have : Nonempty U := inferInstance
-  let x : GeometricPoint U := GeometricPoint.ofPoint U (Classical.arbitrary U)
+  let x : AlgebraicGeometry.GeometricPoint U := AlgebraicGeometry.GeometricPoint.ofPoint U (Classical.arbitrary U)
   obtain ⟨H, _, _, G, M, _, _, ρ, hMfin, hGfin, hGconn, ⟨eF⟩⟩ :=
-    exists_etaleGaloisCovering_iso_descentSheaf hX x F
+    AlgebraicGeometry.exists_etaleGaloisCovering_iso_descentSheaf hX x F
       (Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_of_isFiniteProjectiveLocallyConstant Λ _ hF)
   have := hMfin
   have := hGfin

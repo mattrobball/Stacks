@@ -9,15 +9,17 @@ public import StacksFrontier.AlgebraicGeometry.Etale.FShriekCompStalk
 This file assembles the comparison `(f ≫ g)_! ⟶ g_! f_!` of Stacks 0F6T.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Glue
 
@@ -50,8 +52,8 @@ public theorem exists_hom_of_sheafFiber {I : Type (max (u + 1) v)}
   have hcol : HasColimitsOfShape (Discrete I)
       (Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{max (u + 1) v}) :=
     Sheaf.instHasColimitsOfShape
-  let α : (∐ P) ⟶ Q := Sigma.desc a
-  let β : (∐ P) ⟶ G := Sigma.desc b
+  let α : (∐ P) ⟶ Q := Limits.Sigma.desc a
+  let β : (∐ P) ⟶ G := Limits.Sigma.desc b
   have hjf := jointlyFaithful_etaleStalkSheafFiber.{u, v} B S.obj S.property
   have hext : ∀ s {T : AddCommGrpCat.{max (u + 1) v}}
       (u₁ u₂ : ((geometricPointSitePoint B S.obj S.property s).sheafFiber
@@ -94,18 +96,18 @@ section PieceStalk
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   {f : X ⟶ Y} (g : Y ⟶ Z) {jX : X' ⟶ X} {jY : Y' ⟶ Y} {f' : X' ⟶ Y'}
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
-  [IsSeparated (B.inclusion.map (jY ≫ g))]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (s : GeometricPoint Z.obj)
 
-omit [IsSeparated (B.inclusion.map (jY ≫ g))] [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyQuasiFinite (B.inclusion.map g)] [IsOpenImmersion (B.inclusion.map jX)]
-  [IsOpenImmersion (B.inclusion.map jY)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map (jY ≫ g))] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)] in
 include hsq in
 /-- Every point of `X` over the image of a point of the geometric fibre of `jY ≫ g` comes from a
 point of the geometric fibre of `jX ≫ f ≫ g`, `X'` being the inverse image of `Y'`. -/
@@ -194,21 +196,21 @@ the two opens. -/
 public theorem compCoverRestrict_sq (V : (B.inclusion.obj Y).Opens) :
     compCoverRestrict B f V ≫ OpenCoverShriek.openSchemeι B V =
       OpenCoverShriek.openSchemeι B (compCoverOpen B f V) ≫ f :=
-  ObjectProperty.hom_ext _ (morphismRestrict_ι _ _)
+  ObjectProperty.hom_ext _ (AlgebraicGeometry.morphismRestrict_ι _ _)
 
 /-- The inverse image of an open is the fibre product. -/
 public theorem isPullback_compCoverRestrict (V : (B.inclusion.obj Y).Opens) :
     IsPullback (compCoverRestrict B f V) (OpenCoverShriek.openSchemeι B (compCoverOpen B f V))
       (OpenCoverShriek.openSchemeι B V) f :=
   IsPullback.of_map B.inclusion (compCoverRestrict_sq B f V)
-    (isPullback_morphismRestrict (B.inclusion.map f) V)
+    (AlgebraicGeometry.isPullback_morphismRestrict (B.inclusion.map f) V)
 
 /-- An affine open of `Y` is separated over anything. -/
 public theorem isSeparated_compCover {Z : B.Scheme} (g : Y ⟶ Z) (V : (B.inclusion.obj Y).Opens)
-    (hV : IsAffineOpen V) :
-    IsSeparated (B.inclusion.map (OpenCoverShriek.openSchemeι B V ≫ g)) := by
-  have : AlgebraicGeometry.IsAffine (V : Scheme.{u}) := hV
-  change IsSeparated (V.ι ≫ B.inclusion.map g)
+    (hV : AlgebraicGeometry.IsAffineOpen V) :
+    AlgebraicGeometry.IsSeparated (B.inclusion.map (OpenCoverShriek.openSchemeι B V ≫ g)) := by
+  have : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
+  change AlgebraicGeometry.IsSeparated (V.ι ≫ B.inclusion.map g)
   infer_instance
 
 end Cover
@@ -216,13 +218,13 @@ end Cover
 section Comparison
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The affine opens of `Y`, the index of the covering of `X` the comparison is glued over. -/
 public abbrev CompCoverIndex :=
-  ULift.{max (u + 1) v} {V : (B.inclusion.obj Y).Opens // IsAffineOpen V}
+  ULift.{max (u + 1) v} {V : (B.inclusion.obj Y).Opens // AlgebraicGeometry.IsAffineOpen V}
 
 /-- The piece of the comparison on the inverse image of an affine open of `Y`. -/
 public def compCoverPiece (i : CompCoverIndex.{u, v} B (Y := Y)) :
@@ -262,7 +264,7 @@ public theorem compCover_jointlyEpi (s : GeometricPoint Z.obj) (T : AddCommGrpCa
   classical
   refine (cancel_epi (fShriekStalkIso.{u, v} B (f ≫ g) s F).inv).1 ?_
   refine AddCommGrpCat.hom_ext (DirectSum.addHom_ext fun x b => ?_)
-  obtain ⟨V, hV, hyV, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hyV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show (x.val ≫ B.inclusion.map f).base default ∈ (⊤ : (B.inclusion.obj Y).Opens) from trivial)
   let i : CompCoverIndex.{u, v} B (Y := Y) := ⟨⟨V, hV⟩⟩
   obtain ⟨x', rfl⟩ := OpenCoverShriek.exists_openFiberPoint_of_mem_opens B (f ≫ g) s
@@ -347,7 +349,7 @@ public theorem eq_compShriekMap
     (hc s).trans (compShriekMap_hasCompShriekStalks B f g F s).symm
 
 variable {F} in
-omit [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)] in
 /-- The regrouping of the geometric fibre is natural in the abelian sheaf. -/
 public theorem compFiberStalksMap_natural (s : GeometricPoint Z.obj)
     {F' : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v}}
@@ -425,3 +427,4 @@ end Comparison
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

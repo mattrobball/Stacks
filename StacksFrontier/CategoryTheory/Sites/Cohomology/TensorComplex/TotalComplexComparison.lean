@@ -85,9 +85,10 @@ The universes are the diagonal `RingedSite.{u, u, u}`, which is where
 * [Stacks Project, Tag 0A92](https://stacks.math.columbia.edu/tag/0A92)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
@@ -329,3 +330,4 @@ theorem tensorTotalIsoTensorComplex_naturality (f : A ⟶ A') (g : B ⟶ B') :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

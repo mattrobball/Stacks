@@ -73,17 +73,19 @@ Let `f : X ⟶ W` be proper and an isomorphism over a quasi-compact open `U₀ �
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An algebraic space `Y` **dominates modifications** when every proper morphism `f : X ⟶ Y` which
 is an isomorphism over a quasi-compact open subspace `U ⊆ Y` is dominated by a `U`-admissible
@@ -127,7 +129,7 @@ theorem dominatesSections_pullback_of_isAffineSpace {W W₁ : AlgebraicSpaces B 
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
     (hVaff : IsAffineSpace B S hS V) (φ : V ⟶ W.obj) (hφ : IsEtale B S hS φ)
     {U₀ : OpenSubspaces B S hS W.obj} {b₁ : W₁ ⟶ W} (hb₁ : IsAdmissibleBlowup B S hS U₀ b₁) :
-    DominatesSections (⟨pullback φ b₁.hom,
+    DominatesSections (⟨Limits.pullback φ b₁.hom,
         isAlgebraicSpace_pullback B S hS φ b₁.hom hV W₁.property W.property⟩ :
       AlgebraicSpaces B S hS) := by
   let : HasSheafify (BigFppfOver.topology B S hS) (Type u) :=
@@ -136,7 +138,7 @@ theorem dominatesSections_pullback_of_isAffineSpace {W W₁ : AlgebraicSpaces B 
   have hb₁p : IsProper B S hS b₁.hom := IsAdmissibleBlowup.isProper B S hS hb₁
   obtain ⟨T, hTaff, ⟨eV⟩⟩ := hVaff
   obtain ⟨Z₁, hZ₁fp, -, hZ₁bl⟩ := hb₁
-  have hV₁ : IsAlgebraicSpace B S hS (pullback φ b₁.hom) :=
+  have hV₁ : IsAlgebraicSpace B S hS (Limits.pullback φ b₁.hom) :=
     isAlgebraicSpace_pullback B S hS φ b₁.hom hV W₁.property W.property
   let a : schemeSpace T ⟶ W := ObjectProperty.homMk (eV.inv ≫ φ)
   have ha : IsEtale B S hS a.hom := isEtale_comp B S hS (isEtale_of_iso B S hS eV.symm) hφ
@@ -148,7 +150,7 @@ theorem dominatesSections_pullback_of_isAffineSpace {W W₁ : AlgebraicSpaces B 
       T) W₁.property W.property hV₁ hsqp
   have hpfp : IsFinitePresentation B S hS (preimageClosedSubspace a Z₁).val.ι :=
     isFinitePresentation_of_isPullback B S hS (preimageClosedSubspace a Z₁).property.1 Z₁.property.1
-      (isAlgebraicSpace_yoneda B S hS T) W.property (Subfunctor.isPullback_preimage a.hom
+      (isAlgebraicSpace_yoneda B S hS T) W.property (CategoryTheory.Subfunctor.isPullback_preimage a.hom
           Z₁.val) hZ₁fp
   have hcU := contains_reesChartSituation_centreIdeal _ hpfp (selfPresentation B S hS T)
   have hcR := contains_reesRelationSituation_centreIdeal _ hpfp (selfPresentation B S hS T)
@@ -159,15 +161,15 @@ theorem dominatesSections_pullback_of_isAffineSpace {W W₁ : AlgebraicSpaces B 
   have hVqc : IsQuasiCompactSpace B S hS V :=
     IsAffineSpace.isQuasiCompactSpace ⟨T, hTaff, ⟨eV⟩⟩
   have hfstp := isProper_fst_pullback_of_isProper hV φ hb₁p
-  have hV₁qc : IsQuasiCompactSpace B S hS (pullback φ b₁.hom) :=
+  have hV₁qc : IsQuasiCompactSpace B S hS (Limits.pullback φ b₁.hom) :=
     isQuasiCompactSpace_of_isQuasiCompact B S hS hV hVqc _ hfstp.2.1.2
   have hVqs : IsAbsolutelyQuasiSeparated B S hS hZ V :=
     isAbsolutelyQuasiSeparated_of_iso B S hS hZ hV eV
       (isAbsolutelyQuasiSeparated_yoneda_obj B S hS hZ T inferInstance)
-  have hV₁qs : IsAbsolutelyQuasiSeparated B S hS hZ (pullback φ b₁.hom) :=
+  have hV₁qs : IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback φ b₁.hom) :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ hV₁ hVqs
       (isQuasiSeparated_of_isSeparated B S hS hfstp.1)
-  have eR : pullback φ b₁.hom ≅ yoneda.obj R := (ObjectProperty.ι _).mapIso e
+  have eR : Limits.pullback φ b₁.hom ≅ yoneda.obj R := (ObjectProperty.ι _).mapIso e
   have hRqc : IsQuasiCompactSpace B S hS (yoneda.obj R) :=
     IsQuasiCompactSpace.of_iso B S hS hV₁qc eR
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj R) := by
@@ -202,7 +204,7 @@ theorem dominatesModifications_of_isElementaryDistinguishedSquare {W : Algebraic
   have hAqc : IsQuasiCompactSpace B S hS A.val.toFunctor :=
     isQuasiCompactSpace_preimage_toFunctor B S hS hZ W.property hWqs hUo.1 hUqc U₀.val hU₀qc U.ι
   let XU : AlgebraicSpaces B S hS :=
-    ⟨pullback f.hom U.ι, isAlgebraicSpace_pullback B S hS f.hom U.ι X.property hUo.1 W.property⟩
+    ⟨Limits.pullback f.hom U.ι, isAlgebraicSpace_pullback B S hS f.hom U.ι X.property hUo.1 W.property⟩
   let fU : XU ⟶ (⟨U.toFunctor, hUo.1⟩ : AlgebraicSpaces B S hS) :=
     ObjectProperty.homMk (pullback.snd f.hom U.ι)
   have hfU : IsProper B S hS fU.hom :=
@@ -219,7 +221,7 @@ theorem dominatesModifications_of_isElementaryDistinguishedSquare {W : Algebraic
     ⟨U, hUo⟩ hU₀qc hUqc bU hbU
   have hφ : IsEtale B S hS φ := hsq.isEtale
   let V₁ : AlgebraicSpaces B S hS :=
-    ⟨pullback φ b₁.hom, isAlgebraicSpace_pullback B S hS φ b₁.hom hV W₁.property W.property⟩
+    ⟨Limits.pullback φ b₁.hom, isAlgebraicSpace_pullback B S hS φ b₁.hom hV W₁.property W.property⟩
   have hDV₁ : DominatesSections V₁ := dominatesSections_pullback_of_isAffineSpace hV hVaff φ hφ hb₁
   let p : V₁.obj ⟶ W.obj := pullback.fst φ b₁.hom ≫ φ
   have hp : p = pullback.snd φ b₁.hom ≫ b₁.hom := pullback.condition
@@ -324,7 +326,7 @@ theorem dominatesModifications_of_isElementaryDistinguishedSquare {W : Algebraic
     have h2 := hd (O.val.ι ≫ p) (by rintro (_ | _) <;> rfl)
     exact h1.trans h2.symm
   let X₁ : AlgebraicSpaces B S hS :=
-    ⟨pullback f.hom p, isAlgebraicSpace_pullback B S hS f.hom p X.property V₁.property W.property⟩
+    ⟨Limits.pullback f.hom p, isAlgebraicSpace_pullback B S hS f.hom p X.property V₁.property W.property⟩
   let f₁ : X₁ ⟶ V₁ := ObjectProperty.homMk (pullback.snd f.hom p)
   have hf₁ : IsProper B S hS f₁.hom :=
     isProper_of_isPullback B S hS X₁.property X.property V₁.property W.property
@@ -423,7 +425,7 @@ theorem dominatesModifications_of_isElementaryDistinguishedSquare {W : Algebraic
   let gA : Aset.toFunctor ⟶ X.obj :=
     (U.preimage b₁.hom).fromPreimage c.hom ≫ ℓ₁ ≫ gU.hom ≫ pullback.fst f.hom U.ι
   have hφ₁flat : IsFlat B S hS (pullback.snd φ b₁.hom) := isFlat_of_isEtale B S hS sq₁.isEtale
-  let Ca : AlgebraicSpaces B S hS := ⟨pullback (pullback.snd φ b₁.hom) c.hom, hCalg⟩
+  let Ca : AlgebraicSpaces B S hS := ⟨Limits.pullback (pullback.snd φ b₁.hom) c.hom, hCalg⟩
   let φ₁a : V₁ ⟶ W₁ := ObjectProperty.homMk (pullback.snd φ b₁.hom)
   have hsqC := isPullback_homMk B S hS V₁.property Y'.property W₁.property hCalg
     (IsPullback.of_hasPullback (pullback.snd φ b₁.hom) c.hom)
@@ -442,29 +444,29 @@ theorem dominatesModifications_of_isElementaryDistinguishedSquare {W : Algebraic
   have hagree : pullback.snd Aset.ι sndC ≫ gC = pullback.fst Aset.ι sndC ≫ gA := by
     let t₁ := pullback.fst Aset.ι sndC
     let t₂ := pullback.snd Aset.ι sndC
-    let m : pullback Aset.ι sndC ⟶ V₂.obj := t₂ ≫ e₂.hom.hom
+    let m : Limits.pullback Aset.ι sndC ⟶ V₂.obj := t₂ ≫ e₂.hom.hom
     have hmb : m ≫ b₂.hom ≫ p = t₁ ≫ Aset.ι ≫ c.hom ≫ b₁.hom := by
       simp only [m, Category.assoc]
       rw [← Category.assoc e₂.hom.hom, he₂', hp, ← Category.assoc fstC,
         pullback.condition, Category.assoc, ← Category.assoc t₂, ← pullback.condition,
         Category.assoc]
-    have hmemU : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ) (x : (pullback Aset.ι sndC).obj Y),
+    have hmemU : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ) (x : (Limits.pullback Aset.ι sndC).obj Y),
         (m ≫ b₂.hom ≫ p).app Y x ∈ U.obj Y := by
       intro Y x
       rw [hmb]
       exact (t₁.app Y x).property
-    let kO : pullback Aset.ι sndC ⟶ O.val.toFunctor := Subfunctor.lift (m ≫ b₂.hom) (by
+    let kO : Limits.pullback Aset.ι sndC ⟶ O.val.toFunctor := Subfunctor.lift (m ≫ b₂.hom) (by
       rintro Y _ ⟨x, rfl⟩
       exact hUO₀ Y (by simpa [Category.assoc] using hmemU Y x))
     have hkO : kO ≫ O.val.ι = m ≫ b₂.hom := Subfunctor.lift_ι _ _
-    let kb : pullback Aset.ι sndC ⟶ Pb.toFunctor := Subfunctor.lift kO (by
+    let kb : Limits.pullback Aset.ι sndC ⟶ Pb.toFunctor := Subfunctor.lift kO (by
       rintro Y _ ⟨x, rfl⟩
       change (O.val.ι ≫ p).app Y (kO.app Y x) ∈ U.obj Y
       rw [← NatTrans.comp_app_apply, ← Category.assoc, hkO]
       simpa [Category.assoc] using hmemU Y x)
     have hkb : kb ≫ Pb.ι = kO := Subfunctor.lift_ι _ _
-    let kpre : pullback Aset.ι sndC ⟶ (O.val.preimage b₂.hom).toFunctor :=
-      (Subfunctor.isPullback_preimage b₂.hom O.val).lift kO m hkO
+    let kpre : Limits.pullback Aset.ι sndC ⟶ (O.val.preimage b₂.hom).toFunctor :=
+      (CategoryTheory.Subfunctor.isPullback_preimage b₂.hom O.val).lift kO m hkO
     have hkpre₁ : kpre ≫ (O.val.preimage b₂.hom).ι = m := IsPullback.lift_snd _ _ _ _
     have hkpre₂ : kpre ≫ O.val.fromPreimage b₂.hom = kO := IsPullback.lift_fst _ _ _ _
     have hC : t₂ ≫ gC = kb ≫ ℓb ≫ gU.hom ≫ pullback.fst f.hom U.ι := by
@@ -518,3 +520,4 @@ theorem dominatesModifications_of_isElementaryDistinguishedSquare {W : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

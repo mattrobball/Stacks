@@ -83,15 +83,15 @@ variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] {J : GrothendieckTop
 /-- **The stalk of the underlying sheaf of sets of a sheaf of rings.**  It is the underlying
 set of the stalk of the sheaf of rings, the forgetful functor preserving filtered colimits. -/
 def ringStalkComparison :
-    (Φ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf R) →
+    (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf R) →
       (Φ.presheafFiber (A := RingCat.{w})).obj R.obj :=
   (Φ.presheafFiberCompIso (forget RingCat.{w})).hom.app R.obj
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- The comparison of stalks of a sheaf of rings carries a germ to the corresponding germ. -/
 lemma ringStalkComparison_germ (U : C) (x : Φ.fiber.obj U)
-    (s : (Sheaf.ringSheaf R).obj.obj (op U)) :
-    ringStalkComparison Φ R (Φ.toPresheafFiber U x (Sheaf.ringSheaf R).obj s) =
+    (s : (CategoryTheory.Sheaf.ringSheaf R).obj.obj (op U)) :
+    ringStalkComparison Φ R (Φ.toPresheafFiber U x (CategoryTheory.Sheaf.ringSheaf R).obj s) =
       Φ.toPresheafFiber U x R.obj s :=
   ConcreteCategory.congr_hom
     (Φ.toPresheafFiber_presheafFiberCompIso_hom_app (F := forget RingCat.{w}) U x R.obj) s
@@ -101,7 +101,7 @@ variable (G : SheafOfModules.{w} R)
 /-- **The stalk of the underlying sheaf of sets of a sheaf of modules.**  It is the underlying
 set of the stalk of the sheaf of modules. -/
 def moduleStalkComparison :
-    (Φ.sheafFiber (A := Type w)).obj (Sheaf.moduleSheaf R G) →
+    (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.moduleSheaf R G) →
       (Stacks.sheafModuleFiber Φ R).obj G :=
   (Φ.presheafFiberCompIso (forget AddCommGrpCat.{w})).hom.app G.val.presheaf
 
@@ -109,8 +109,8 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The comparison of stalks of a sheaf of modules carries a germ to the corresponding
 germ. -/
 lemma moduleStalkComparison_germ (U : C) (x : Φ.fiber.obj U)
-    (s : (Sheaf.moduleSheaf R G).obj.obj (op U)) :
-    moduleStalkComparison Φ R G (Φ.toPresheafFiber U x (Sheaf.moduleSheaf R G).obj s) =
+    (s : (CategoryTheory.Sheaf.moduleSheaf R G).obj.obj (op U)) :
+    moduleStalkComparison Φ R G (Φ.toPresheafFiber U x (CategoryTheory.Sheaf.moduleSheaf R G).obj s) =
       Stacks.toPresheafModuleFiber Φ G.val U x s :=
   ConcreteCategory.congr_hom
     (Φ.toPresheafFiber_presheafFiberCompIso_hom_app (F := forget AddCommGrpCat.{w})
@@ -120,25 +120,25 @@ omit [LocallySmall.{w} C] in
 /-- The germ of a section of the product of the underlying sheaves of sets has the germ of its
 first component as its image under the first projection. -/
 lemma map_fst_toPresheafFiber (U : C) (x : Φ.fiber.obj U)
-    (p : (Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G).obj.obj (op U)) :
-    (Φ.sheafFiber (A := Type w)).map (prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G ⟶ _)
-        (Φ.toPresheafFiber U x (Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G).obj p) =
-      Φ.toPresheafFiber U x (Sheaf.ringSheaf R).obj
-        ((prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G ⟶ _).hom.app (op U) p) :=
+    (p : (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G).obj.obj (op U)) :
+    (Φ.sheafFiber (A := Type w)).map (prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G ⟶ _)
+        (Φ.toPresheafFiber U x (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G).obj p) =
+      Φ.toPresheafFiber U x (CategoryTheory.Sheaf.ringSheaf R).obj
+        ((prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G ⟶ _).hom.app (op U) p) :=
   Φ.toPresheafFiber_naturality_apply
-    (prod.fst : Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G ⟶ _).hom U x p
+    (prod.fst : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G ⟶ _).hom U x p
 
 omit [LocallySmall.{w} C] in
 /-- The germ of a section of the product of the underlying sheaves of sets has the germ of its
 second component as its image under the second projection. -/
 lemma map_snd_toPresheafFiber (U : C) (x : Φ.fiber.obj U)
-    (p : (Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G).obj.obj (op U)) :
-    (Φ.sheafFiber (A := Type w)).map (prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G ⟶ _)
-        (Φ.toPresheafFiber U x (Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G).obj p) =
-      Φ.toPresheafFiber U x (Sheaf.moduleSheaf R G).obj
-        ((prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G ⟶ _).hom.app (op U) p) :=
+    (p : (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G).obj.obj (op U)) :
+    (Φ.sheafFiber (A := Type w)).map (prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G ⟶ _)
+        (Φ.toPresheafFiber U x (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G).obj p) =
+      Φ.toPresheafFiber U x (CategoryTheory.Sheaf.moduleSheaf R G).obj
+        ((prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G ⟶ _).hom.app (op U) p) :=
   Φ.toPresheafFiber_naturality_apply
-    (prod.snd : Sheaf.ringSheaf R ⨯ Sheaf.moduleSheaf R G ⟶ _).hom U x p
+    (prod.snd : CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R G ⟶ _).hom U x p
 
 /-- A pair of germs in the stalks of two sheaves of sets is the pair of projections of the germ of
 a single section of the product, and every morphism out of the product acts on it sectionwise. -/
@@ -151,30 +151,30 @@ private lemma exists_germ_prodObjMk {C : Type u} [Category.{v} C] [LocallySmall.
       b = Φ.toPresheafFiber U x Y.obj ((prod.snd : X ⨯ Y ⟶ _).hom.app (op U) p) ∧
       ∀ (Z : Sheaf J (Type w)) (f : X ⨯ Y ⟶ Z),
         (Φ.sheafFiber (A := Type w)).map f
-            (Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) a b) =
+            (CategoryTheory.Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) a b) =
           Φ.toPresheafFiber U x Z.obj (f.hom.app (op U) p) := by
   obtain ⟨U, x, p, hp⟩ := Φ.toPresheafFiber_jointly_surjective (P := (X ⨯ Y).obj)
-    (Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) a b)
+    (CategoryTheory.Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) a b)
   have h (Z : Sheaf J (Type w)) (f : X ⨯ Y ⟶ Z) :
       (Φ.sheafFiber (A := Type w)).map f
-          (Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) a b) =
+          (CategoryTheory.Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) a b) =
         Φ.toPresheafFiber U x Z.obj (f.hom.app (op U) p) := by
     rw [← hp]
     exact Φ.toPresheafFiber_naturality_apply f.hom U x p
-  exact ⟨U, x, p, by rw [← h, Functor.map_fst_prodObjMk], by rw [← h, Functor.map_snd_prodObjMk],
+  exact ⟨U, x, p, by rw [← h, CategoryTheory.Functor.map_fst_prodObjMk], by rw [← h, CategoryTheory.Functor.map_snd_prodObjMk],
     h⟩
 
 /-- **The comparison is semilinear.**  The transported scalar action on the stalk of the
 underlying sheaf of sets agrees with the action of the stalk ring on the stalk taken in
 modules. -/
 lemma moduleStalkComparison_moduleSMulObj
-    (r : (Φ.sheafFiber (A := Type w)).obj (Sheaf.ringSheaf R))
-    (m : (Φ.sheafFiber (A := Type w)).obj (Sheaf.moduleSheaf R G)) :
+    (r : (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (m : (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.moduleSheaf R G)) :
     moduleStalkComparison Φ R G
-        (Sheaf.moduleSMulObj R G (Φ.sheafFiber (A := Type w)) r m) =
+        (CategoryTheory.Sheaf.moduleSMulObj R G (Φ.sheafFiber (A := Type w)) r m) =
       ringStalkComparison Φ R r • moduleStalkComparison Φ R G m := by
   obtain ⟨U, x, p, hr, hm, h⟩ := exists_germ_prodObjMk Φ r m
-  rw [Sheaf.moduleSMulObj, h, hr, hm, ringStalkComparison_germ, moduleStalkComparison_germ,
+  rw [CategoryTheory.Sheaf.moduleSMulObj, h, hr, hm, ringStalkComparison_germ, moduleStalkComparison_germ,
     moduleStalkComparison_germ]
   exact Stacks.toPresheafModuleFiber_smul Φ G.val U x _ _
 
@@ -182,12 +182,12 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- **The comparison is additive.**  The transported addition on the stalk of the underlying
 sheaf of sets agrees with the addition of the stalk taken in modules. -/
 lemma moduleStalkComparison_moduleAddObj
-    (m n : (Φ.sheafFiber (A := Type w)).obj (Sheaf.moduleSheaf R G)) :
+    (m n : (Φ.sheafFiber (A := Type w)).obj (CategoryTheory.Sheaf.moduleSheaf R G)) :
     moduleStalkComparison Φ R G
-        (Sheaf.moduleAddObj R G (Φ.sheafFiber (A := Type w)) m n) =
+        (CategoryTheory.Sheaf.moduleAddObj R G (Φ.sheafFiber (A := Type w)) m n) =
       moduleStalkComparison Φ R G m + moduleStalkComparison Φ R G n := by
   obtain ⟨U, x, p, hm, hn, h⟩ := exists_germ_prodObjMk Φ m n
-  rw [Sheaf.moduleAddObj, h, hm, hn, moduleStalkComparison_germ, moduleStalkComparison_germ,
+  rw [CategoryTheory.Sheaf.moduleAddObj, h, hm, hn, moduleStalkComparison_germ, moduleStalkComparison_germ,
     moduleStalkComparison_germ]
   exact map_add (Stacks.toPresheafModuleFiber Φ G.val U x) _ _
 

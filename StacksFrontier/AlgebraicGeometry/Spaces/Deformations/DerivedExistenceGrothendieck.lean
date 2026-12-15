@@ -54,6 +54,7 @@ composition isomorphisms (`conjugateEquiv_stageDerivedPullbackCompIso_hom`).
 * [Stacks Project, Tag 0DIM](https://stacks.math.columbia.edu/tag/0DIM)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -67,12 +68,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SeparatedDerivedExistenceSystem
 
@@ -177,7 +179,7 @@ theorem exists_isPseudoCoherent_isCompatibleRestriction_of_forall
           D.X.left).FullSubcategory)
       (_ : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
       (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left),
-      IsDerivedLimit D.spaceTower L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L →
       D.IsPseudoCoherentOnLimit
         ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj
           (DQ.obj L)))
@@ -221,7 +223,7 @@ theorem exists_isPseudoCoherent_isCompatibleRestriction_of_isPseudoCoherent_of_i
     (h0DIMpc : ∀ (_ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩)
       (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
         D.X.left).FullSubcategory),
-      IsDerivedLimit D.quasicoherentTower K →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower K →
       ∀ E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left,
       spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E →
         StacksDraft.PseudoCoherence.IsPseudoCoherent
@@ -309,3 +311,4 @@ end DerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

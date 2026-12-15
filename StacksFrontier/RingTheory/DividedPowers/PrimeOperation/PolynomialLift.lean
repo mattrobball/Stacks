@@ -27,9 +27,11 @@ product rule for `primeGamma`.
 
 @[expose] public section
 
+namespace Stacks
 open Finset
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 private lemma dividedPowerPolynomialMonomial_univ_prod {A : Type*} [CommRing A]
     (e : Fin 2 →₀ ℕ) :
@@ -416,7 +418,7 @@ lemma primeGamma_polynomial_lift {A : Type*} [CommRing A] {I : Ideal A}
         (hz : z ∈ J), f (D.dpow n z) = primeGamma p hp hA δ n ⟨f z, hf z hz⟩ := by
   classical
   let P := DividedPowerAlgebra A (Fin 2 →₀ A)
-  let R : _root_.DividedPowerRing := .of A ⊥ (dividedPowersBot A)
+  let R : DividedPowerRing := .of A ⊥ (dividedPowersBot A)
   let J := dividedPowerPolynomialPositiveIdeal A (Fin 2)
   have hJ : dividedPowerPolynomialIdeal R.ideal (Fin 2) = J := by
     simp [R, J, dividedPowerPolynomialIdeal]
@@ -471,3 +473,4 @@ lemma primeGamma_polynomial_lift {A : Type*} [CommRing A] {I : Ideal A}
   · exact map_dpow_eq_primeGamma p hp hA δ factorial_mul D f hf hfδ
 
 end DividedPowers
+end Stacks

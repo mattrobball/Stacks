@@ -59,15 +59,17 @@ after conversion by `Int.toNat`, which is then lossless.
 * [Stacks Project, Tag 0EDW](https://stacks.math.columbia.edu/tag/0EDW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -76,19 +78,19 @@ attribute [local instance] pointTopology
 /-- A closed embedding carries an immediate specialization to an immediate specialization. -/
 private theorem isImmediateSpecialization_map_of_isClosedEmbedding {A C : Type*}
     [TopologicalSpace A] [TopologicalSpace C] {e : A → C} (he : Topology.IsClosedEmbedding e)
-    {x y : A} (h : IsImmediateSpecialization x y) :
-    IsImmediateSpecialization (e x) (e y) :=
+    {x y : A} (h : Stacks.TopologicalSpace.IsImmediateSpecialization x y) :
+    Stacks.TopologicalSpace.IsImmediateSpecialization (e x) (e y) :=
   h.map_of_isClosedEmbedding he
 
 /-- The pullback of a dimension function along a closed embedding. -/
 private def dimensionFunctionComap {A C : Type*} [TopologicalSpace A] [TopologicalSpace C]
-    {e : A → C} (he : Topology.IsClosedEmbedding e) (d : DimensionFunction C) :
-    DimensionFunction A :=
+    {e : A → C} (he : Topology.IsClosedEmbedding e) (d : Stacks.TopologicalSpace.DimensionFunction C) :
+    Stacks.TopologicalSpace.DimensionFunction A :=
   d.compClosedEmbedding he
 
 /-- A bundled dimension function satisfies `IsDimensionFunctionForCatenary`. -/
 private theorem isDimensionFunctionForCatenary_coe {A : Type*} [TopologicalSpace A]
-    (d : DimensionFunction A) : IsDimensionFunctionForCatenary (d : A → ℤ) where
+    (d : Stacks.TopologicalSpace.DimensionFunction A) : IsDimensionFunctionForCatenary (d : A → ℤ) where
   strict_spec {_ _} hxy hne := d.strictAnti_specializes hxy hne
   immediate {_ _} himm := d.step_immediate himm
 
@@ -115,7 +117,7 @@ private theorem codimension_eq_topCodim_of_isTop {A : Type*} [TopologicalSpace A
 generic point `ξ` and a dimension function `d`, the codimension of a closed point `z` is
 `d ξ - d z`. -/
 private theorem codimension_singleton_eq_sub_dimensionFunction {A : Type*} [TopologicalSpace A]
-    [T0Space A] [QuasiSober A] (d : DimensionFunction A) (ξ z : A)
+    [T0Space A] [QuasiSober A] (d : Stacks.TopologicalSpace.DimensionFunction A) (ξ z : A)
     (hξ : IsGenericPoint ξ (Set.univ : Set A)) (hz : IsClosed ({z} : Set A)) :
     codimension (⟨{z}, isIrreducible_singleton, hz⟩ : IrreducibleCloseds A) =
       ((d ξ - d z).toNat : ℕ∞) := by
@@ -162,10 +164,10 @@ variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u} (sX : X ⟶ D.space)
     (hX : D.IsGood sX)
     (hJac : HasEtaleLocalProperty D.site D.base D.base_mem D.space
-      (fun T : Scheme.{u} => JacobsonSpace T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => JacobsonSpace T))
     (hδ : ∀ b : points D.site D.base D.base_mem D.space,
       IsClosed ({b} : Set (points D.site D.base D.base_mem D.space)) → D.delta b = 0)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : Stacks.TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x)
     (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
 
@@ -220,7 +222,7 @@ omit hJac hδ hd in
 /-- The dimension function of `|X|` pulled back to the set of points of an integral closed
 subspace along the closed embedding of Stacks 0ABJ and 04CD. -/
 private noncomputable def deltaDimensionFunction :
-    DimensionFunction (points D.site D.base D.base_mem Z.subspace.toFunctor) :=
+    Stacks.TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem Z.subspace.toFunctor) :=
   dimensionFunctionComap (Z.isClosedEmbedding_pointsMap D.site D.base D.base_mem hX.1) d
 
 omit hJac hδ hd in
@@ -228,7 +230,7 @@ omit hJac hδ hd in
 function of `|X|` pulled back to the set of points of an integral closed subspace `Z ⊆ X` along
 the closed embedding of Stacks 0ABJ and 04CD. -/
 noncomputable def subspaceDeltaDimensionFunction :
-    DimensionFunction (points D.site D.base D.base_mem Z.subspace.toFunctor) :=
+    Stacks.TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem Z.subspace.toFunctor) :=
   d.compClosedEmbedding (Z.isClosedEmbedding_pointsMap D.site D.base D.base_mem hX.1)
 
 omit hJac hδ in
@@ -355,7 +357,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u} (sX : X ⟶ D.space)
     (hX : D.IsGood sX)
     (hJac : HasEtaleLocalProperty D.site D.base D.base_mem D.space
-      (fun T : Scheme.{u} => JacobsonSpace T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => JacobsonSpace T))
     (hδ : ∀ b : points D.site D.base D.base_mem D.space,
       IsClosed ({b} : Set (points D.site D.base D.base_mem D.space)) → D.delta b = 0)
     (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
@@ -364,7 +366,7 @@ include hX in
 /-- **Stacks 0EDN for a good space.** The induced function `δ_{X/B}` of a good algebraic space
 is a dimension function on `|X|`. -/
 theorem exists_dimensionFunction_deltaValue :
-    ∃ d : DimensionFunction (points D.site D.base D.base_mem X), ∀ x, d x = D.deltaValue sX x :=
+    ∃ d : Stacks.TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X), ∀ x, d x = D.deltaValue sX x :=
   exists_dimensionFunction_inducedDimensionValue D.site D.base D.base_mem D.isAlgebraicSpace
     (isDecentSpace_of_isAbsolutelyQuasiSeparated D.site D.base D.base_mem D.space
       D.isAlgebraicSpace D.quasiSeparated)
@@ -382,7 +384,7 @@ theorem deltaDimension_nonneg : 0 ≤ deltaDimension D sX Z := by
 /-- A statement that holds for every dimension function `d` on `|X|` with underlying function
 `δ_{X/B}` holds together with the nonnegativity of the δ-dimension of `Z`. -/
 private theorem and_of_forall_dimensionFunction {P : Prop}
-    (h : ∀ d : DimensionFunction (points D.site D.base D.base_mem X),
+    (h : ∀ d : Stacks.TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X),
       (∀ x, d x = D.deltaValue sX x) → P) :
     0 ≤ deltaDimension D sX Z ∧ P := by
   obtain ⟨d, hd⟩ := exists_dimensionFunction_deltaValue D sX hX
@@ -464,3 +466,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

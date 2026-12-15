@@ -74,9 +74,10 @@ intersection numbers and are not used otherwise.
 * [Stacks Project, Tag 08AS](https://stacks.math.columbia.edu/tag/08AS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w
 
@@ -116,6 +117,7 @@ private theorem sum_neg_one_pow_mul_ite_subset {d : ℕ} (T : Finset (Fin d)) :
     _ = if T = Finset.univ then 1 else 0 := by simp [Finset.compl_eq_empty_iff]
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **The mixed finite difference of a first difference, at any base point.**  For a polynomial
 `P` in `d + 1` variables of total degree at most `d + 1` and any `a`, the alternating sum
@@ -133,8 +135,8 @@ exponents `c` whose tail has full support; the degree bound forces such a `c` wi
 theorem sum_neg_one_pow_mul_sub_eval_cons_eq_coeff_one {d : ℕ}
     (P : MvPolynomial (Fin (d + 1)) ℚ) (hP : P.totalDegree ≤ d + 1) (a : ℚ) :
     ∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
-        (eval (Fin.cons a fun j => if j ∈ S then (1 : ℚ) else 0) P -
-          eval (Fin.cons (a - 1) fun j => if j ∈ S then (1 : ℚ) else 0) P) =
+        (_root_.MvPolynomial.eval (Fin.cons a fun j => if j ∈ S then (1 : ℚ) else 0) P -
+          _root_.MvPolynomial.eval (Fin.cons (a - 1) fun j => if j ∈ S then (1 : ℚ) else 0) P) =
       P.coeff (Finsupp.equivFunOnFinite.symm fun _ => 1) := by
   classical
   set one : Fin (d + 1) →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => 1 with hone
@@ -163,10 +165,10 @@ theorem sum_neg_one_pow_mul_sub_eval_cons_eq_coeff_one {d : ℕ}
       refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
       rw [ite_eq_right hjS, zero_pow ((hmem c j).1 hj)]
   have hkey : ∀ (x : ℚ) (S : Finset (Fin d)),
-      eval (Fin.cons x fun j => if j ∈ S then (1 : ℚ) else 0) P =
+      _root_.MvPolynomial.eval (Fin.cons x fun j => if j ∈ S then (1 : ℚ) else 0) P =
         ∑ c ∈ P.support, P.coeff c * (x ^ c 0 * (if tail c ⊆ S then 1 else 0)) := by
     intro x S
-    rw [eval_eq']
+    rw [_root_.MvPolynomial.eval_eq']
     exact Finset.sum_congr rfl fun c _ => by rw [hprod x S c]
   have hsuppOne : tail one = Finset.univ := by
     ext j
@@ -179,7 +181,7 @@ theorem sum_neg_one_pow_mul_sub_eval_cons_eq_coeff_one {d : ℕ}
       have hjmem : j ∈ tail c := by rw [hfull]; exact Finset.mem_univ j
       exact Nat.one_le_iff_ne_zero.2 ((hmem c j).1 hjmem)
     have hsum : c 0 + ∑ j : Fin d, c j.succ ≤ d + 1 := by
-      have h := le_trans (le_totalDegree hc) hP
+      have h := le_trans (_root_.MvPolynomial.le_totalDegree hc) hP
       rw [Finsupp.sum_fintype _ _ fun _ => rfl, Fin.sum_univ_succ] at h
       exact h
     have hlow : (d : ℕ) ≤ ∑ j : Fin d, c j.succ := by
@@ -201,8 +203,8 @@ theorem sum_neg_one_pow_mul_sub_eval_cons_eq_coeff_one {d : ℕ}
     · exact hc0'
     · exact hall l
   calc ∑ S : Finset (Fin d), (-1 : ℚ) ^ (d - S.card) *
-          (eval (Fin.cons a fun j => if j ∈ S then (1 : ℚ) else 0) P -
-            eval (Fin.cons (a - 1) fun j => if j ∈ S then (1 : ℚ) else 0) P)
+          (_root_.MvPolynomial.eval (Fin.cons a fun j => if j ∈ S then (1 : ℚ) else 0) P -
+            _root_.MvPolynomial.eval (Fin.cons (a - 1) fun j => if j ∈ S then (1 : ℚ) else 0) P)
       = ∑ S : Finset (Fin d), ∑ c ∈ P.support,
           P.coeff c * (a ^ c 0 - (a - 1) ^ c 0) *
             ((-1 : ℚ) ^ (d - S.card) * (if tail c ⊆ S then 1 else 0)) := by
@@ -240,12 +242,13 @@ theorem sum_neg_one_pow_mul_sub_eval_cons_eq_coeff_one {d : ℕ}
         · rw [ite_eq_right hmemOne]
           have hz : P.coeff one = 0 := by
             by_contra hcc
-            exact hmemOne (mem_support_iff.2 hcc)
+            exact hmemOne (_root_.MvPolynomial.mem_support_iff.2 hcc)
           exact hz.symm
 
 end MvPolynomial
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A cohomology module over a field that vanishes is finite-dimensional, in the module universe
 in which the cohomology of an algebraic space lives. -/
@@ -257,8 +260,8 @@ private theorem finiteDimensional_of_isZero_cohomology (k : Type u) [Field k]
 
 section IntersectionNumberDivisor
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (X Z : AlgebraicSpaces B (Spec (.of k)) hk)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk)
 
 /-- **The numerical heart of Stacks 0EDK.**  Let `i : Z ⟶ X` be a closed subspace of dimension
 `d + 1` of a proper algebraic space `X` over a field, let `iD : D ⟶ X` be a closed subspace of
@@ -271,40 +274,40 @@ at the indicator tuples, and that a rational polynomial of total degree at most 
 Euler characteristics of the twists of `i_*𝒪_Z` as its values.  Then
 `(L₁ ⋯ L_{d+1} · Z) = (L₂ ⋯ L_{d+1} · D)`. -/
 theorem intersectionNumber_eq_of_sub_eulerCharacteristic_eq (D : AlgebraicSpaces B
-      (Spec (.of k)) hk) (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d + 1) (iD : D ⟶ X)
-    (hiD : IsClosedImmersion B (Spec (.of k)) hk iD.hom)
-    (hdD : dimension B (Spec (.of k)) hk D.obj D.property = d)
-    (L : Fin (d + 1) → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of k)) hk X.obj
+      (AlgebraicGeometry.Spec (.of k)) hk) (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d + 1) (iD : D ⟶ X)
+    (hiD : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk iD.hom)
+    (hdD : dimension B (AlgebraicGeometry.Spec (.of k)) hk D.obj D.property = d)
+    (L : Fin (d + 1) → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj
         X.property).O)).property (L j)]
-    [∀ n : Fin (d + 1) → ℤ, IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk i) L n)]
-    [∀ n : Fin d → ℤ, IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (structureSheafPushforward B (Spec (.of k)) hk iD) (fun j => L j.succ) n)]
+    [∀ n : Fin (d + 1) → ℤ, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n)]
+    [∀ n : Fin d → ℤ, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk iD) (fun j => L j.succ) n)]
     (P : MvPolynomial (Fin (d + 1)) ℚ)
     (hP : ∀ n : Fin (d + 1) → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) L n) : ℤ) : ℚ))
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L n) : ℤ) : ℚ))
     (hPdeg : P.totalDegree ≤ d + 1)
     (hdiff : ∀ S : Finset (Fin d),
       eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) L
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L
             (Fin.cons 0 fun j => if j ∈ S then 1 else 0)) -
         eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) L
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L
             (Fin.cons (-1) fun j => if j ∈ S then 1 else 0)) =
       eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk iD) (fun j => L j.succ)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk iD) (fun j => L j.succ)
           fun j => if j ∈ S then 1 else 0)) :
     intersectionNumber.{u, w} k B hk X Z (d + 1) f hf i hi hd L =
       intersectionNumber.{u, w} k B hk X D d f hf iD hiD hdD fun j => L j.succ := by
@@ -323,8 +326,8 @@ theorem intersectionNumber_eq_of_sub_eulerCharacteristic_eq (D : AlgebraicSpaces
       MvPolynomial.eval
           (Fin.cons (m : ℚ) fun l => if l ∈ S then (1 : ℚ) else 0 : Fin (d + 1) → ℚ) P =
         ((eulerCharacteristic.{u, w} k B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) L
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L
             (Fin.cons m fun l => if l ∈ S then (1 : ℤ) else 0)) : ℤ) : ℚ) := by
     intro m S
     have h := hP (Fin.cons m fun l => if l ∈ S then (1 : ℤ) else 0)
@@ -352,3 +355,4 @@ end IntersectionNumberDivisor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

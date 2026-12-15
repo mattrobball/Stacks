@@ -43,11 +43,13 @@ assumed: they are equalities between explicit morphisms of the derived category.
 * [Stacks Project, Tag 08SE](https://stacks.math.columbia.edu/tag/08SE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe t u v w
 
@@ -332,3 +334,4 @@ end General
 end CategoryTheory.Sheaf
 
 end
+end Stacks

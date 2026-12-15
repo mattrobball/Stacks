@@ -40,7 +40,7 @@ namespace Stacks.EtaleCohomology
 namespace StrongTorsionCurveAssertions
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k))
-  [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})] [IsNoetherian X]
+  [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})] [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The formal part of Stacks Tag 03SD.** Let `j : U ⟶ X` be an open immersion, `g : V ⟶ U`
 finite, `π : Y ⟶ X` finite and `j' : V ⟶ Y` an open immersion with `V = U ×_X Y`. Let `G` be a
@@ -51,7 +51,7 @@ sheaves and `L`, closed under isomorphism and extensions. If the strong assertio
 theorem extensionByZero_of_finiteCover {U V Y : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     (g : V ⟶ U) [IsFinite g] (π : Y ⟶ X) [IsFinite π] (j' : V ⟶ Y) [IsOpenImmersion j']
     (sq : IsPullback j' g π j)
-    [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})] [IsNoetherian Y]
+    [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})] [AlgebraicGeometry.IsNoetherian Y]
     {ℓ : ℕ} (hℓ : ℓ.Prime) (G : Sheaf U.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hℓG : ℓ • 𝟙 G = 0)
     (hret : ∃ p : (etaleAbelianDirectImage.{u, u + 1} g).obj
@@ -114,7 +114,7 @@ theorem extensionByZero_of_finiteEtaleCover {U V Y : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] (g : V ⟶ U) [IsFinite g] [Etale g] (d : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank g d] (π : Y ⟶ X) [IsFinite π] (j' : V ⟶ Y)
     [IsOpenImmersion j'] (sq : IsPullback j' g π j)
-    [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})] [IsNoetherian Y]
+    [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})] [AlgebraicGeometry.IsNoetherian Y]
     {ℓ : ℕ} (hℓ : ℓ.Prime) (hd : ¬ ℓ ∣ d) (G : Sheaf U.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hℓG : ℓ • 𝟙 G = 0)
     (L : Sheaf V.smallEtaleTopology AddCommGrpCat.{u + 1}) (hℓL : ℓ • 𝟙 L = 0)

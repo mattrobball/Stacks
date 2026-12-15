@@ -36,16 +36,18 @@ isomorphism.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open BigFppfOver
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
-  {Z : Scheme.{u}} (hZ : B.Contains Z) (z : B.obj hZ ⟶ B.obj hS)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
+  {Z : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z) (z : B.obj hZ ⟶ B.obj hS)
 
 variable [HasSheafify (BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
   [HasExt.{w} (Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
@@ -65,21 +67,21 @@ the big fppf site of `U` along `Over.map` does not change cohomology over `U`
 (`Stacks.Cohomology.BiggerSite.cohomologyPresheafFunctorIso`), and there `H²` of a finite power
 of the kernel of reduction of `Gₐ` vanishes
 (`AlgebraicGeometry.BigFppfOver.subsingleton_H'_of_isLimit_fan_kernel_additiveGroupSheaf`). -/
-theorem subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsSheaf [IsAffine S]
-    [IsLocalRing Γ(S, ⊤)] (G : Over S) [GrpObj G] [IsCommMonObj G] [Smooth G.hom]
+theorem subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsSheaf [AlgebraicGeometry.IsAffine S]
+    [IsLocalRing Γ(S, ⊤)] (G : Over S) [GrpObj G] [IsCommMonObj G] [AlgebraicGeometry.Smooth G.hom]
     (hG : B.Contains G.left) (U : BigFppfOver B S hS)
     (hU : Stacks.Thickenings.IsFirstOrderThickening
-      (B.inclusion.map (Sheaf.baseChangeFst z U).left))
-    [IsNoetherian (B.inclusion.obj U.left)]
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z U).left))
+    [AlgebraicGeometry.IsNoetherian (B.inclusion.obj U.left)]
     (hdim : topologicalKrullDim (B.inclusion.obj U.left : Type u) ≤ 1)
     (K : Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})
     (ι : K ⟶ pointsSheaf B S hS G hG)
-    (w : ι ≫ (pointsSheaf B S hS G hG).toBaseChangePushforward z = 0)
+    (w : ι ≫ (CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z) = 0)
     (hK : IsLimit (KernelFork.ofι ι w)) :
     Subsingleton (Sheaf.H' K 2 U) := by
   obtain ⟨g, θ, hθ⟩ := exists_addEquiv_ker_toBaseChangePushforward_pointsSheaf B hS hZ z G hG U hU
   -- the base `X` of the restriction and the restriction functor `Φ`
-  let X : Scheme.{u} := B.inclusion.obj U.left
+  let X : AlgebraicGeometry.Scheme.{u} := B.inclusion.obj U.left
   have hX : B.Contains X := U.left.property
   let f : B.obj hX ⟶ B.obj hS := U.hom
   let Φ := Over.map f
@@ -93,7 +95,7 @@ theorem subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsShea
   -- the restricted kernel and its decomposition
   let P := (Φ.sheafPushforwardContinuous AddCommGrpCat.{u} JX JS).obj K
   let φX := (Φ.sheafPushforwardContinuous AddCommGrpCat.{u} JX JS).map
-    ((BigFppfOver.additiveGroupSheaf S B hS).toBaseChangePushforward z)
+    ((CategoryTheory.Sheaf.toBaseChangePushforward (F := (BigFppfOver.additiveGroupSheaf S B hS)) z))
   have hP : Subsingleton (Sheaf.H'.{u} P 2 (Over.mk (𝟙 (B.obj hX)))) := by
     let t : ∀ T : BigFppfOver B X hX, Φ.obj T ⟶ U := fun T => Over.homMk T.hom rfl
     have ht : ∀ {T T' : BigFppfOver B X hX} (g : T ⟶ T'), Φ.map g ≫ t T' = t T := by
@@ -101,19 +103,19 @@ theorem subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsShea
       ext1
       exact Over.w g
     have hθc : ∀ (T : BigFppfOver B S hS) (t t' : T ⟶ U)
-        (a a' : (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T)).hom.ker),
+        (a a' : (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op T)).hom.ker),
         t = t' → (a : (pointsSheaf B S hS G hG).obj.obj (op T)) = a' →
           θ T t a = θ T t' a' := by
       intro T t t' a a' h1 h2
       subst h1
       rw [Subtype.ext h2]
     let ρ : ∀ T : BigFppfOver B X hX, K.obj.obj (op (Φ.obj T)) →+
-        (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op (Φ.obj T))).hom.ker :=
+        (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op (Φ.obj T))).hom.ker :=
       fun T => (ι.hom.app (op (Φ.obj T))).hom.codRestrict _ (fun x => by
         rw [AddMonoidHom.mem_ker]
         exact DFunLike.congr_fun (congrArg AddCommGrpCat.Hom.hom
           (congrArg (fun g => g.hom.app (op (Φ.obj T))) w)) x)
-    let π : Fin g → (P ⟶ Sheaf.sectionwiseKernel φX) := fun k => ⟨{
+    let π : Fin g → (P ⟶ CategoryTheory.Sheaf.sectionwiseKernel φX) := fun k => ⟨{
       app := fun T => AddCommGrpCat.ofHom ((Pi.evalAddMonoidHom _ k).comp
         ((θ (Φ.obj T.unop) (t T.unop)).toAddMonoidHom.comp (ρ T.unop)))
       naturality := fun T T' g' => by
@@ -125,11 +127,11 @@ theorem subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsShea
           DFunLike.congr_fun (congrArg AddCommGrpCat.Hom.hom
             (ι.hom.naturality (Φ.map g'.unop).op)) x
         have ha : (ι.hom.app (op (Φ.obj T.unop))).hom x ∈
-            (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app
+            (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app
               (op (Φ.obj T.unop))).hom.ker := (ρ T.unop x).property
         have ha' : ((pointsSheaf B S hS G hG).obj.map (Φ.map g'.unop).op).hom
             ((ι.hom.app (op (Φ.obj T.unop))).hom x) ∈
-            (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app
+            (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app
               (op (Φ.obj T'.unop))).hom.ker := by
           rw [← hnat]
           exact (ρ T'.unop ((K.obj.map (Φ.map g'.unop).op).hom x)).property
@@ -144,16 +146,16 @@ theorem subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsShea
             (θ (Φ.obj T.unop) (t T.unop) (ρ T.unop x) k).val
         rw [key2]
         exact key }⟩
-    have hbij : ∀ T, Function.Bijective (Sheaf.piSectionsHom π T) := by
+    have hbij : ∀ T, Function.Bijective (CategoryTheory.Sheaf.piSectionsHom π T) := by
       intro T
-      have : ⇑(Sheaf.piSectionsHom π T) = ⇑(θ (Φ.obj T.unop) (t T.unop)) ∘ ⇑(ρ T.unop) := rfl
+      have : ⇑(CategoryTheory.Sheaf.piSectionsHom π T) = ⇑(θ (Φ.obj T.unop) (t T.unop)) ∘ ⇑(ρ T.unop) := rfl
       rw [this]
       exact (θ _ _).bijective.comp
-        (Sheaf.bijective_codRestrict_of_isLimit _ ι w hK (op (Φ.obj T.unop)))
+        (CategoryTheory.Sheaf.bijective_codRestrict_of_isLimit _ ι w hK (op (Φ.obj T.unop)))
     exact subsingleton_H'_of_isLimit_fan_kernel_additiveGroupSheaf.{u} B hS hZ z hX f hU.1 hdim
-      (Sheaf.sectionwiseKernel φX)
-      (Sheaf.sectionwiseKernelι φX) (Sheaf.sectionwiseKernelι_comp φX)
-      (Sheaf.isLimitSectionwiseKernel φX) P π (Sheaf.isLimitFanOfBijective π hbij) 2 le_rfl
+      (CategoryTheory.Sheaf.sectionwiseKernel φX)
+      (CategoryTheory.Sheaf.sectionwiseKernelι φX) (CategoryTheory.Sheaf.sectionwiseKernelι_comp φX)
+      (CategoryTheory.Sheaf.isLimitSectionwiseKernel φX) P π (CategoryTheory.Sheaf.isLimitFanOfBijective π hbij) 2 le_rfl
   have : HasFiniteLimits (BigFppfOver B X hX) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   have e1 : Sheaf.H'.{u} P 2 (Over.mk (𝟙 (B.obj hX))) ≅
       Sheaf.H'.{u} K 2 (Φ.obj (Over.mk (𝟙 (B.obj hX)))) :=
@@ -164,6 +166,7 @@ theorem subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsShea
     (K.cohomologyPresheaf 2).mapIso e2.op
   have hu : Subsingleton (Sheaf.H'.{u} K 2 U) :=
     (e3 ≪≫ e1.symm).addCommGroupIsoToAddEquiv.toEquiv.subsingleton_congr.mpr hP
-  exact (Abelian.Ext.chgUnivAddEquiv.{u, w}).toEquiv.subsingleton_congr.mp hu
+  exact (CategoryTheory.Abelian.Ext.chgUnivAddEquiv.{u, w}).toEquiv.subsingleton_congr.mp hu
 
 end AlgebraicGeometry
+end Stacks

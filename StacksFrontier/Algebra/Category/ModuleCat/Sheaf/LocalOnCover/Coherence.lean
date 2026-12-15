@@ -85,7 +85,7 @@ sections are restrictions of one another rather than equal, so its components ar
 
 open CategoryTheory
 open CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.SheafOfModules
 

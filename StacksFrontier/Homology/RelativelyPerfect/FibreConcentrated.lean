@@ -43,7 +43,8 @@ flatness of `H^n(P)` follows from the short exact sequences around degree `n`.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u
 
@@ -64,7 +65,7 @@ theorem ker_eq_range_and_flat_quotient_of_exact_mod_maximalIdeal
     [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
     [Module.Finite S P] [Module.FinitePresentation S Q] [Module.FinitePresentation S N]
     [Module.Flat R N]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (d : P →ₗ[S] Q) (e : Q →ₗ[S] N)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (d : P →ₗ[S] Q) (e : Q →ₗ[S] N)
     (hde : e ∘ₗ d = 0)
     (h : ∀ y : Q, e y ∈ maximalIdeal R • (⊤ : Submodule R N) →
       ∃ x : P, y - d x ∈ maximalIdeal R • (⊤ : Submodule R Q)) :
@@ -151,7 +152,7 @@ theorem ker_eq_range_and_flat_quotient_of_exact_mod_primes
     let φq : Rp →+* Aq := Localization.localRingHom p q (algebraMap R A) rfl
     let : Algebra Rp Aq := φq.toAlgebra
     have : IsLocalHom (algebraMap Rp Aq) := Localization.isLocalHom_localRingHom _ _ _ rfl
-    have hess : (algebraMap Rp Aq).EssentiallyOfFinitePresentation :=
+    have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap Rp Aq)) :=
       RingHom.EssentiallyOfFinitePresentation.localRingHom_of_finitePresentation _ hfp q
     have : Module.Flat Rp Aq := RingHom.Flat.localRingHom hfl q p rfl
     -- the scalar action of `R` through `R_p`, on fractions
@@ -348,7 +349,7 @@ section ResidueField
 variable {R : Type u} [CommRing R] (p : Ideal R) [p.IsPrime]
   {M : Type u} [AddCommGroup M] [Module R M]
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- An element `m` of `M` vanishing in the fibre `κ(p) ⊗_R M` lies in `p • M` after multiplication
 by a scalar outside `p`. -/
 theorem exists_smul_mem_smul_top_of_one_tmul_eq_zero {m : M}
@@ -372,7 +373,7 @@ theorem exists_smul_mem_smul_top_of_one_tmul_eq_zero {m : M}
     change (Ideal.Quotient.mk p b) • (Submodule.Quotient.mk m : Mbar) = 0
     rwa [hb]
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- Every element of the fibre `κ(p) ⊗_R M` is of the form `1 ⊗ m` after multiplication by a
 scalar outside `p`. -/
 theorem exists_smul_eq_one_tmul (z : p.ResidueField ⊗[R] M) :
@@ -403,7 +404,7 @@ theorem exists_smul_eq_one_tmul (z : p.ResidueField ⊗[R] M) :
     rw [smul_add, mul_comm, mul_smul, h₁, mul_comm, mul_smul, h₂, tmul_add,
       TensorProduct.tmul_smul, TensorProduct.tmul_smul]
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- Elements of `p • M` vanish in the fibre `κ(p) ⊗_R M`. -/
 theorem one_tmul_eq_zero_of_mem_smul_top {m : M} (hm : m ∈ p • (⊤ : Submodule R M)) :
     (1 : p.ResidueField) ⊗ₜ[R] m = 0 := by
@@ -412,7 +413,7 @@ theorem one_tmul_eq_zero_of_mem_smul_top {m : M} (hm : m ∈ p • (⊤ : Submod
       (Ideal.algebraMap_residueField_eq_zero (I := p)).2 hr, TensorProduct.zero_tmul]
   · rw [tmul_add, hx, hy, add_zero]
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- **Exactness of the fibre, read on `M` itself.** If `κ(p) ⊗_R P → κ(p) ⊗_R Q → κ(p) ⊗_R N` is
 exact and `e(y) ∈ pN`, then `b • y - d(x) ∈ pQ` for some `x ∈ P` and some `b ∉ p`. -/
 theorem exists_smul_sub_mem_smul_top_of_exact_lTensor {P Q N : Type u} [AddCommGroup P]
@@ -515,7 +516,7 @@ end FlatPieces
 
 section Complex
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 variable {R A : Type u} [CommRing R] [CommRing A]
 
@@ -635,7 +636,7 @@ end Complex
 
 section Derived
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -702,3 +703,4 @@ theorem isZero_homology_and_flat_of_isZero_homology_derivedFibre (φ : R →+* A
 end Derived
 
 end PseudoCoherence
+end Stacks

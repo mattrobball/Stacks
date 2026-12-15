@@ -44,7 +44,7 @@ this statement rather than reproving it.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
@@ -54,7 +54,7 @@ namespace Stacks.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J CommRingCat.{w}]
-  (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E₁ E₂ : Functor Cᵒᵖ (Type w))
+  (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w))
   (α₁ : E₁ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   (α₂ : E₂ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E₁ α₁).hom]
@@ -85,7 +85,7 @@ theorem presentationConormalExtClass_eq (h : E₁ ⟶ E₂) (hα : h ≫ α₂ =
           J A E₁ E₂ h B a α₁ α₂ hα) ≫
         (NaiveCotangentTwoTerm.ofDoubleNegOne
           (presentationConormalSequence.{v, u, w, z} J A B a E₂ α₂).f).conormalExtClass G ξ₂ := by
-  have e₀ : ∀ (E : Functor Cᵒᵖ (Type w))
+  have e₀ : ∀ (E : CategoryTheory.Functor Cᵒᵖ (Type w))
       (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
       [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom],
       HomologicalComplex.doubleXIso₀ (presentationConormalSequence.{v, u, w, z} J A B a E α).f
@@ -94,7 +94,7 @@ theorem presentationConormalExtClass_eq (h : E₁ ⟶ E₂) (hα : h ≫ α₂ =
     intro E α _
     simp only [HomologicalComplex.doubleXIso₀]
     congr 1
-  have e₁ : ∀ (E : Functor Cᵒᵖ (Type w))
+  have e₁ : ∀ (E : CategoryTheory.Functor Cᵒᵖ (Type w))
       (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
       [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom],
       HomologicalComplex.doubleXIso₁ (presentationConormalSequence.{v, u, w, z} J A B a E α).f

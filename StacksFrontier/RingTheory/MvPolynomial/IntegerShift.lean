@@ -47,11 +47,13 @@ computations on the variables.
 * [Stacks Project, Tag 06UK](https://stacks.math.columbia.edu/tag/06UK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable (K : Type u) [CommRing K]
 
@@ -61,16 +63,16 @@ variable (K : Type u) [CommRing K]
 `x_{n - 1}`. It is an automorphism, inverse to `MvPolynomial.shiftUp`, and generates the
 integer action of Stacks 06UK. -/
 def shiftDown : MvPolynomial (Option ℤ) K →ₐ[K] MvPolynomial (Option ℤ) K :=
-  aeval fun i ↦ match i with
-    | none => X none - 1
-    | some n => X (some (n - 1))
+  _root_.MvPolynomial.aeval fun i ↦ match i with
+    | none => _root_.MvPolynomial.X none - 1
+    | some n => _root_.MvPolynomial.X (some (n - 1))
 
 /-- The `K`-algebra endomorphism of `K[y, x_n : n ∈ ℤ]` sending `y` to `y + 1` and `x_n` to
 `x_{n + 1}`, inverse to `MvPolynomial.shiftDown`. -/
 def shiftUp : MvPolynomial (Option ℤ) K →ₐ[K] MvPolynomial (Option ℤ) K :=
-  aeval fun i ↦ match i with
-    | none => X none + 1
-    | some n => X (some (n + 1))
+  _root_.MvPolynomial.aeval fun i ↦ match i with
+    | none => _root_.MvPolynomial.X none + 1
+    | some n => _root_.MvPolynomial.X (some (n + 1))
 
 /-- Raising after lowering is the identity. -/
 theorem shiftUp_comp_shiftDown : (shiftUp K).comp (shiftDown K) = AlgHom.id K _ := by
@@ -97,18 +99,18 @@ theorem shiftDown_injective : Function.Injective (shiftDown K) :=
 /-- The `K`-algebra endomorphism of `K[y, x_n : n ∈ ℤ]` fixing `y` and every `x_j` with
 `j < n` and killing every `x_j` with `j ≥ n`. Its kernel is the `n`-th tail prime. -/
 def tailHom (n : ℤ) : MvPolynomial (Option ℤ) K →ₐ[K] MvPolynomial (Option ℤ) K :=
-  aeval fun i ↦ match i with
-    | none => X none
-    | some j => if j < n then X (some j) else 0
+  _root_.MvPolynomial.aeval fun i ↦ match i with
+    | none => _root_.MvPolynomial.X none
+    | some j => if j < n then _root_.MvPolynomial.X (some j) else 0
 
 /-- The endomorphism of `K[y, x_n : n ∈ ℤ]` fixing `y` and every `x_j` outside the interval
 `[m, n)` and killing every `x_j` inside it. It exhibits `MvPolynomial.tailHom` at `m` as a
 factor of `MvPolynomial.tailHom` at `n`. -/
 private def intervalHom (m n : ℤ) :
     MvPolynomial (Option ℤ) K →ₐ[K] MvPolynomial (Option ℤ) K :=
-  aeval fun i ↦ match i with
-    | none => X none
-    | some j => if m ≤ j ∧ j < n then 0 else X (some j)
+  _root_.MvPolynomial.aeval fun i ↦ match i with
+    | none => _root_.MvPolynomial.X none
+    | some j => if m ≤ j ∧ j < n then 0 else _root_.MvPolynomial.X (some j)
 
 private theorem intervalHom_comp_tailHom {m n : ℤ} (h : m ≤ n) :
     (intervalHom K m n).comp (tailHom K n) = tailHom K m := by
@@ -166,10 +168,10 @@ theorem tailPrime_specializes_of_le {m n : ℤ} (h : m ≤ n) :
 but not in the `n`-th for `m < n`. -/
 theorem tailPrime_ne_of_lt {m n : ℤ} (h : m < n) : tailPrime K m ≠ tailPrime K n := by
   intro hmn
-  have hmem : X (some m) ∈ (tailPrime K m).asIdeal := by
+  have hmem : _root_.MvPolynomial.X (some m) ∈ (tailPrime K m).asIdeal := by
     rw [mem_tailPrime_iff]
     simp [tailHom]
-  have hnotmem : X (some m) ∉ (tailPrime K n).asIdeal := by
+  have hnotmem : _root_.MvPolynomial.X (some m) ∉ (tailPrime K n).asIdeal := by
     rw [mem_tailPrime_iff]
     simp [tailHom, h]
   exact hnotmem (hmn ▸ hmem)
@@ -198,3 +200,4 @@ theorem comap_shiftDown_tailPrime (n : ℤ) :
 end MvPolynomial
 
 end
+end Stacks

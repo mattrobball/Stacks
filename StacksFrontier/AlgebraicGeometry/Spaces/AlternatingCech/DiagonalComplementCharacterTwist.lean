@@ -51,15 +51,17 @@ bijective ones — are the general facts of
 * [Stacks Project, Tag 0726](https://stacks.math.columbia.edu/tag/0726)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
@@ -80,14 +82,15 @@ This is `CategoryTheory.characterTwistOfQuotient` instantiated at the spaces-ét
 `W/S_n`: the action of the symmetric group on `W` is free there, and the projection exhibits
 the final object as the quotient. -/
 def characterTwistOfDiagonalComplement (χ : ULift.{u} (Equiv.Perm (Fin n)) →* ℤˣ) :
-    CharacterTwistOfQuotient (diagonalComplementEtaleSource B S hS X U n hsep)
+    CategoryTheory.CharacterTwistOfQuotient (diagonalComplementEtaleSource B S hS X U n hsep)
       (diagonalComplementQuotientAut B S hS X U n hsep) χ
       (topology B S hS (diagonalComplementQuotient B S hS X U n hsep))
       (final B S hS (diagonalComplementQuotient B S hS X U n hsep)) :=
-  characterTwistOfQuotient (actsFreelyOnObject_diagonalComplement B S hS X U n hsep)
+  CategoryTheory.characterTwistOfQuotient (actsFreelyOnObject_diagonalComplement B S hS X U n hsep)
     (isOrbitQuotient_diagonalComplement B S hS X U n hsep)
     (final_isTerminal B S hS (diagonalComplementQuotient B S hS X U n hsep)) χ
 
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

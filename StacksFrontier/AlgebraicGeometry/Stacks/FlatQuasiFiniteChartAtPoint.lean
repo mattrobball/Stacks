@@ -108,17 +108,19 @@ the other way, its implicit arguments are solved in an order which sends the uni
 * [Stacks Project, Tag 06MF](https://stacks.math.columbia.edu/tag/06MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Stack.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chart of Stacks 06MF, shrunk to be locally quasi-finite.** Let `c : Z ⟶ 𝒴₀` be a
 1-morphism out of a scheme of the site which is flat and locally of finite presentation, let `zs`
@@ -149,25 +151,25 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (ξ₀ : Space.points B S hS P)
     (hξ₀ : Space.HasRelativeDimensionAt 0 B S hS
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
         (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
         (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom) ξ₀)
     (hzξ : Space.pointsToScheme B S hS Z (Space.pointsMap B S hS P
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
         (schemeStack.{u, w} B S hS Z).val P (yoneda.obj Z) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
         (twoFibreProductSquareAlgebraicStacks B S hS a c).snd.hom) ξ₀) = z₀) :
     ∃ (Z' : BigFppfOver B S hS) (c' : schemeStack.{u, w} B S hS Z' ⟶ 𝒴₀),
       AlgebraicStacks.IsFlat B S hS c' ∧
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS c' ∧
       IsLocallyQuasiFinite B S hS c'.hom ∧
       y ∈ Set.range (AlgebraicStacks.pointsMap B S hS c') ∧
-      ((BigFppfOver.toScheme B S hS).obj Z').size ≤
-        ((BigFppfOver.toScheme B S hS).obj Z).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z')) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) := by
   classical
   obtain ⟨V₁, hmem, hqf⟩ :=
     exists_opens_isLocallyQuasiFinite_schemeStack_of_hasRelativeDimensionAt_zero.{u, w}
@@ -178,10 +180,10 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart
     schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V₁) ≫ c, ?_, ?_, hqf, ?_,
     Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj Z) V₁⟩
   · exact AlgebraicStacks.isFlat_comp B S hS _ c
-      (isFlat_schemeStackMap.{u, w} B S hS _ (inferInstanceAs (Flat V₁.ι))) hcflat
+      (isFlat_schemeStackMap.{u, w} B S hS _ (inferInstanceAs (AlgebraicGeometry.Flat V₁.ι))) hcflat
   · exact AlgebraicStacks.isLocallyOfFinitePresentation_comp B S hS _ c
       (isLocallyOfFinitePresentation_schemeStackMap.{u, w} B S hS _
-        (inferInstanceAs (LocallyOfFinitePresentation V₁.ι))) hclfp
+        (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation V₁.ι))) hclfp
   let := pointTopology B S hS (schemeFibredCategory B S hS Z)
   let := pointTopology B S hS
     (schemeFibredCategory B S hS (AlgebraicStacks.openChart B S hS Z V₁))
@@ -220,18 +222,18 @@ theorem exists_comparison_representingMap_of_twoIso
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     ∃ γ : yoneda.obj T ⟶ P,
       γ ≫ representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
           (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-          (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
           (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom = yoneda.map bT ∧
         γ ≫ representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
             (schemeStack.{u, w} B S hS Z).val P (yoneda.obj Z) eP
-            (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+            (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
             (twoFibreProductSquareAlgebraicStacks B S hS a c).snd.hom = yoneda.map kT := by
   classical
-  set Tsq : Bicategory.TwoCommSq a c :=
+  set Tsq : CategoryTheory.Bicategory.TwoCommSq a c :=
     { pt := schemeStack.{u, w} B S hS T
       fst := schemeStackMap.{u, w} B S hS bT
       snd := schemeStackMap.{u, w} B S hS kT
@@ -242,14 +244,14 @@ theorem exists_comparison_representingMap_of_twoIso
       γstack.hom ≫ g.hom = (schemeStackMap.{u, w} B S hS k).hom →
       representingMap B S hS (schemeStack.{u, w} B S hS T).val
           (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val (yoneda.obj T) P
-          (PresheafOfCategories.sliceElementsEquivalenceOver T) eP γstack.hom ≫
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver T) eP γstack.hom ≫
         representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
           (schemeStack.{u, w} B S hS V).val P (yoneda.obj V) eP
-          (PresheafOfCategories.sliceElementsEquivalenceOver V) g.hom = yoneda.map k := by
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) g.hom = yoneda.map k := by
     intro V g k hg
     rw [← representingMap_comp B S hS (yoneda.obj T) P (yoneda.obj V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver T) eP
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) γstack.hom g.hom, hg]
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver T) eP
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) γstack.hom g.hom, hg]
     exact representingMap_schemeFibredCategoryMap B S hS k
   exact ⟨_, key V₀ _ bT (congrArg Bicategory.InducedBicategory.Hom.hom
       (canonicalPreHomAlgebraicStacks_hom_comp_fst B S hS a c Tsq)),
@@ -299,34 +301,34 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_of_
     (V₀ : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS V₀ ⟶ 𝒴₀)
     (haSm : AlgebraicStacks.IsSmooth B S hS a)
     (T : BigFppfOver B S hS) (kT : T ⟶ Z) (bT : T ⟶ V₀)
-    (hbTlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map bT))
+    (hbTlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map bT))
     (t : (BigFppfOver.toScheme B S hS).obj T)
     (ht : (BigFppfOver.toScheme B S hS).map kT t = z₀)
     (hqf : quasiFiniteAt ((BigFppfOver.toScheme B S hS).map bT) t)
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (γ : yoneda.obj T ⟶ P)
-    (hγ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hγ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf γ)
     (hγfst : γ ≫ representingMap B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
         (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
         (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom = yoneda.map bT)
     (hγsnd : γ ≫ representingMap B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
         (schemeStack.{u, w} B S hS Z).val P (yoneda.obj Z) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
         (twoFibreProductSquareAlgebraicStacks B S hS a c).snd.hom = yoneda.map kT) :
     ∃ (Z' : BigFppfOver B S hS) (c' : schemeStack.{u, w} B S hS Z' ⟶ 𝒴₀),
       AlgebraicStacks.IsFlat B S hS c' ∧
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS c' ∧
       IsLocallyQuasiFinite B S hS c'.hom ∧
       y ∈ Set.range (AlgebraicStacks.pointsMap B S hS c') ∧
-      ((BigFppfOver.toScheme B S hS).obj Z').size ≤
-        ((BigFppfOver.toScheme B S hS).obj Z).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z')) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) := by
   classical
   have := hbTlft
   obtain ⟨t', ht'⟩ := Space.surjective_pointsToScheme B S hS T t
@@ -342,7 +344,7 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_of_
   have hξ := (Space.hasRelativeDimensionAt_comp_iff B S hS 0 γ
     (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
       (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-      (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
       (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom)
     hγ (isAlgebraicSpace_yoneda B S hS T) (isAlgebraicSpace_yoneda B S hS V₀) t').mp
     (by rw [hγfst]; exact hd0)
@@ -362,25 +364,25 @@ Invertibility is
 with the projections is the comparison 2-cell of the mediating pre-morphism, read through the
 functoriality of Stacks 04SW and its invariance under 2-isomorphism. -/
 theorem exists_isIso_representingMap_of_isTwoFibreProduct
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {K L : Bicategory.TwoCommSq f g}
-    (hK : Bicategory.IsTwoFibreProduct K) (hL : Bicategory.IsTwoFibreProduct L)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {K L : CategoryTheory.Bicategory.TwoCommSq f g}
+    (hK : CategoryTheory.Bicategory.IsTwoFibreProduct K) (hL : CategoryTheory.Bicategory.IsTwoFibreProduct L)
     (X Y A C : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eK : StacksRepresentableCFG.EquivalenceOver K.pt.val.p
-      (presheafOfCategories (X ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (X ⋙ typeToCat)).p)
     (eL : StacksRepresentableCFG.EquivalenceOver L.pt.val.p
-      (presheafOfCategories (Y ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Y ⋙ typeToCat)).p)
     (eA : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (A ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
     (eC : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p
-      (presheafOfCategories (C ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (C ⋙ typeToCat)).p) :
     ∃ m : X ⟶ Y, IsIso m ∧
       m ≫ representingMap B S hS L.pt 𝒳 Y A eL eA L.fst =
         representingMap B S hS K.pt 𝒳 X A eK eA K.fst ∧
       m ≫ representingMap B S hS L.pt 𝒴 Y C eL eC L.snd =
         representingMap B S hS K.pt 𝒴 X C eK eC K.snd := by
   classical
-  set cmp := Bicategory.twoFibreProductPreHom hL K with hcmp
+  set cmp := CategoryTheory.Bicategory.twoFibreProductPreHom hL K with hcmp
   refine ⟨representingMap B S hS K.pt L.pt X Y eK eL cmp.hom,
     isIso_representingMap_preHom_of_isTwoFibreProduct B S hS hK hL cmp X Y eK eL, ?_, ?_⟩
   · exact (representingMap_comp B S hS X Y A eK eL eA cmp.hom L.fst).symm.trans
@@ -392,8 +394,8 @@ apex represented by an algebraic space (**Stacks 04ZP**). -/
 private theorem isRepresentableByAlgebraicSpace_of_isTwoFibreProduct_schemeStackMap_comp
     {𝒴₀ : AlgebraicStacks.{u, w} B S hS} {V₀ Z : BigFppfOver B S hS}
     (a : schemeStack.{u, w} B S hS V₀ ⟶ 𝒴₀) (ιZ : Z ⟶ V₀)
-    {K : Bicategory.TwoCommSq a.hom (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom}
-    (hK : Bicategory.IsTwoFibreProduct K) :
+    {K : CategoryTheory.Bicategory.TwoCommSq a.hom (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom}
+    (hK : CategoryTheory.Bicategory.IsTwoFibreProduct K) :
     IsRepresentableByAlgebraicSpace B S hS K.pt :=
   isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
     (schemeStack.{u, w} B S hS Z).val 𝒴₀.val (schemeStack.{u, w} B S hS V₀).val
@@ -411,14 +413,14 @@ private theorem yoneda_map_chartLeg_self_intersection
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a a).pt.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (R : BigFppfOver B S hS) (cR : yoneda.obj R ⟶ F)
     (leg : (twoFibreProductSquareAlgebraicStacks B S hS a a).pt ⟶ schemeStack.{u, w} B S hS V₀) :
     yoneda.map (chartLeg B S hS V₀ a (twoFibreProductSquareAlgebraicStacks B S hS a a) F eF R cR
         leg) =
       cR ≫ representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a a).pt.val
         (schemeStack.{u, w} B S hS V₀).val F (yoneda.obj V₀) eF
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀) leg.hom :=
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) leg.hom :=
   Functor.map_preimage _ _
 
 /-- **The slice of a relation compares étalely with the inner 2-fibre product
@@ -446,51 +448,51 @@ theorem exists_presheafEtale_innerComparison_of_isPullback_relationSlice
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a a).pt.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (R : BigFppfOver B S hS) (cR : yoneda.obj R ⟶ F)
-    (hcR : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hcR : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf cR)
     (Z : BigFppfOver B S hS) (ιZ : Z ⟶ V₀)
     (W T : BigFppfOver B S hS) (jW : W ⟶ R) (jT : T ⟶ W) (kT : T ⟶ Z)
-    (hjW : Etale ((BigFppfOver.toScheme B S hS).map jW))
+    (hjW : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map jW))
     (hpb : IsPullback jT kT (jW ≫ chartLeg B S hS V₀ a
         (twoFibreProductSquareAlgebraicStacks B S hS a a) F eF R cR
         (twoFibreProductSquareAlgebraicStacks B S hS a a).fst) ιZ) :
     ∃ (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS Q ∧
       ∃ (eQ : StacksRepresentableCFG.EquivalenceOver
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-            (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+            (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
             (schemeStackMap.{u, w} B S hS ιZ).hom).pt.val.p
-          (presheafOfCategories (Q ⋙ typeToCat)).p)
+          (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
         (γ : yoneda.obj T ⟶ Q),
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf γ ∧
         γ ≫ representingMap B S hS
-            (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-              (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
+            (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+              (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
               (schemeStackMap.{u, w} B S hS ιZ).hom).pt
             (twoFibreProductSquareAlgebraicStacks B S hS a a).pt.val Q F eQ eF
-            (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-              (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
+            (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+              (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
               (schemeStackMap.{u, w} B S hS ιZ).hom).fst =
           yoneda.map jT ≫ (yoneda.map jW ≫ cR) ∧
         γ ≫ representingMap B S hS
-            (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-              (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
+            (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+              (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
               (schemeStackMap.{u, w} B S hS ιZ).hom).pt
             (schemeStack.{u, w} B S hS Z).val Q (yoneda.obj Z) eQ
-            (PresheafOfCategories.sliceElementsEquivalenceOver Z)
-            (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-              (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
+            (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
+            (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+              (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
               (schemeStackMap.{u, w} B S hS ιZ).hom).snd =
           yoneda.map kT := by
   classical
   -- the first-factor cancellation of Stacks 02XD, and the inner canonical square
-  have hCF := CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
+  have hCF := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
     a.hom a.hom (schemeStackMap.{u, w} B S hS ιZ).hom
     (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom (Iso.refl _)
-  have hO := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
+  have hO := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
     (schemeStackMap.{u, w} B S hS ιZ).hom
   -- the apex is representable by an algebraic space, Stacks 04ZP
   obtain ⟨Q, hQ, ⟨eQ⟩⟩ :=
@@ -498,12 +500,12 @@ theorem exists_presheafEtale_innerComparison_of_isPullback_relationSlice
   -- the apex is the fibre product `F ×_{h_{V₀}} h_Z` of presheaves, Stacks 04SD
   have hQpb := isPullback_representingMap_of_isTwoFibreProduct B S hS hO
     F (yoneda.obj Z) (yoneda.obj V₀) Q Q eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver Z)
-    (PresheafOfCategories.sliceElementsEquivalenceOver V₀) eQ eQ
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) eQ eQ
   have hιZ : representingMap B S hS (schemeStack.{u, w} B S hS Z).val
       (schemeStack.{u, w} B S hS V₀).val (yoneda.obj Z) (yoneda.obj V₀)
-      (PresheafOfCategories.sliceElementsEquivalenceOver Z)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
       (schemeStackMap.{u, w} B S hS ιZ).hom = yoneda.map ιZ :=
     representingMap_schemeFibredCategoryMap B S hS ιZ
   rw [hιZ] at hQpb
@@ -518,20 +520,20 @@ theorem exists_presheafEtale_innerComparison_of_isPullback_relationSlice
           AlgebraicGeometry.Etale.etale_isStableUnderBaseChange jW hjW))
       ((Space.isEtale_iff_presheaf_of_yoneda B S hS cR).2 hcR)
   have hcWq : (yoneda.map jW ≫ cR) ≫ representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).pt
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).pt
         (schemeStack.{u, w} B S hS V₀).val F (yoneda.obj V₀) eF
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst =
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst =
       yoneda.map (jW ≫ chartLeg B S hS V₀ a
         (twoFibreProductSquareAlgebraicStacks B S hS a a) F eF R cR
         (twoFibreProductSquareAlgebraicStacks B S hS a a).fst) := by
     rw [Functor.map_comp, haLegY, Category.assoc]
     rfl
   have hcomm : ((yoneda.map jT ≫ (yoneda.map jW ≫ cR)) ≫ representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).pt
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).pt
         (schemeStack.{u, w} B S hS V₀).val F (yoneda.obj V₀) eF
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst) =
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst) =
       yoneda.map kT ≫ yoneda.map ιZ := by
     rw [Category.assoc, hcWq, ← Functor.map_comp, ← Functor.map_comp, hpb.w]
   -- the comparison is a base change of that chart, hence étale
@@ -541,13 +543,13 @@ theorem exists_presheafEtale_innerComparison_of_isPullback_relationSlice
       (hQpb.lift (yoneda.map jT ≫ (yoneda.map jW ≫ cR)) (yoneda.map kT) hcomm)
       (yoneda.map jW ≫ cR)
       (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
           (schemeStackMap.{u, w} B S hS ιZ).hom).pt
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).pt Q F
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).pt Q F
         eQ eF
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
           (schemeStackMap.{u, w} B S hS ιZ).hom).fst) := by
     refine (IsPullback.of_right ?_ hγfst' hQpb.flip).flip
     rw [hγsnd', hcWq]
@@ -590,13 +592,13 @@ theorem exists_presheafEtale_comparison_of_isPullback_relationSlice
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a a).pt.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (R : BigFppfOver B S hS) (cR : yoneda.obj R ⟶ F)
-    (hcR : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hcR : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf cR)
     (Z : BigFppfOver B S hS) (ιZ : Z ⟶ V₀)
     (W T : BigFppfOver B S hS) (jW : W ⟶ R) (jT : T ⟶ W) (kT : T ⟶ Z)
-    (hjW : Etale ((BigFppfOver.toScheme B S hS).map jW))
+    (hjW : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map jW))
     (hpb : IsPullback jT kT (jW ≫ chartLeg B S hS V₀ a
         (twoFibreProductSquareAlgebraicStacks B S hS a a) F eF R cR
         (twoFibreProductSquareAlgebraicStacks B S hS a a).fst) ιZ) :
@@ -604,15 +606,15 @@ theorem exists_presheafEtale_comparison_of_isPullback_relationSlice
       ∃ (eP : StacksRepresentableCFG.EquivalenceOver
           (twoFibreProductSquareAlgebraicStacks B S hS a
             (schemeStackMap.{u, w} B S hS ιZ ≫ a)).pt.val.val.p
-          (presheafOfCategories (P ⋙ typeToCat)).p)
+          (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
         (γ : yoneda.obj T ⟶ P),
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf γ ∧
         γ ≫ representingMap B S hS
             (twoFibreProductSquareAlgebraicStacks B S hS a
               (schemeStackMap.{u, w} B S hS ιZ ≫ a)).pt.val
             (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-            (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+            (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
             (twoFibreProductSquareAlgebraicStacks B S hS a
               (schemeStackMap.{u, w} B S hS ιZ ≫ a)).fst.hom =
           yoneda.map (jT ≫ jW ≫ chartLeg B S hS V₀ a
@@ -622,7 +624,7 @@ theorem exists_presheafEtale_comparison_of_isPullback_relationSlice
             (twoFibreProductSquareAlgebraicStacks B S hS a
               (schemeStackMap.{u, w} B S hS ιZ ≫ a)).pt.val
             (schemeStack.{u, w} B S hS Z).val P (yoneda.obj Z) eP
-            (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+            (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
             (twoFibreProductSquareAlgebraicStacks B S hS a
               (schemeStackMap.{u, w} B S hS ιZ ≫ a)).snd.hom =
           yoneda.map kT := by
@@ -630,32 +632,32 @@ theorem exists_presheafEtale_comparison_of_isPullback_relationSlice
   obtain ⟨Q, hQ, eQ, γ, hγ, hγfst, hγsnd⟩ :=
     exists_presheafEtale_innerComparison_of_isPullback_relationSlice.{u, w}
       B S hS V₀ a F eF R cR hcR Z ιZ W T jW jT kT hjW hpb
-  have hKac := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hKac := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     a.hom (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom
-  have hCF := CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
+  have hCF := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
     a.hom a.hom (schemeStackMap.{u, w} B S hS ιZ).hom
     (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom (Iso.refl _)
   obtain ⟨P, hP, ⟨eP⟩⟩ :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct_schemeStackMap_comp.{u, w} B S hS a ιZ hKac
   obtain ⟨m, hmiso, hmfst, hmsnd⟩ := exists_isIso_representingMap_of_isTwoFibreProduct B S hS
     hCF hKac Q P (yoneda.obj V₀) (yoneda.obj Z) eQ eP
-    (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
-    (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
   -- the first projection of the iterated apex is its inner projection followed by the second
   -- projection of the self-intersection
   have hcomp0 := representingMap_comp B S hS Q F (yoneda.obj V₀) eQ eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).fst
       (schemeStackMap.{u, w} B S hS ιZ).hom).fst
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).snd
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom a.hom).snd
   have hcomp : representingMap B S hS
-        (CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} a.hom a.hom
+        (CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} a.hom a.hom
           (schemeStackMap.{u, w} B S hS ιZ).hom (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom
           (Iso.refl _)).pt
         (schemeStack.{u, w} B S hS V₀).val Q (yoneda.obj V₀) eQ
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
-        (CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} a.hom a.hom
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} a.hom a.hom
           (schemeStackMap.{u, w} B S hS ιZ).hom (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom
           (Iso.refl _)).fst = _ := hcomp0
   have hbLegY := yoneda_map_chartLeg_self_intersection.{u, w} B S hS V₀ a F eF R cR
@@ -664,22 +666,22 @@ theorem exists_presheafEtale_comparison_of_isPullback_relationSlice
   refine ⟨P, hP, eP, γ ≫ m, ?_, ?_, ?_⟩
   · exact (MorphismProperty.cancel_right_of_respectsIso _ γ m).mpr hγ
   · change (γ ≫ m) ≫ representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom
           (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom).pt
         (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom
           (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom).fst = _
     rw [Category.assoc, hmfst, hcomp, ← Category.assoc, hγfst, Functor.map_comp,
       Functor.map_comp, hbLegY]
     simp only [Category.assoc]
     rfl
   · change (γ ≫ m) ≫ representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom
           (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom).pt
         (schemeStack.{u, w} B S hS Z).val P (yoneda.obj Z) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver Z)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a.hom
           (schemeStackMap.{u, w} B S hS ιZ ≫ a).hom).snd = _
     rw [Category.assoc, hmsnd]
     exact hγsnd
@@ -712,9 +714,9 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_of_
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a a).pt.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (R : BigFppfOver B S hS) (cR : yoneda.obj R ⟶ F)
-    (hcR : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hcR : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf cR)
     (Z : BigFppfOver B S hS) (ιZ : Z ⟶ V₀)
     (hcflat : AlgebraicStacks.IsFlat B S hS (schemeStackMap.{u, w} B S hS ιZ ≫ a))
@@ -727,11 +729,11 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_of_
     (y : points B S hS 𝒴₀.val.val 𝒴₀.val.property)
     (hy : AlgebraicStacks.pointsMap B S hS (schemeStackMap.{u, w} B S hS ιZ ≫ a) zs = y)
     (W T : BigFppfOver B S hS) (jW : W ⟶ R) (jT : T ⟶ W) (kT : T ⟶ Z)
-    (hjW : Etale ((BigFppfOver.toScheme B S hS).map jW))
+    (hjW : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map jW))
     (hpb : IsPullback jT kT (jW ≫ chartLeg B S hS V₀ a
         (twoFibreProductSquareAlgebraicStacks B S hS a a) F eF R cR
         (twoFibreProductSquareAlgebraicStacks B S hS a a).fst) ιZ)
-    (hbTlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    (hbTlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (jT ≫ jW ≫ chartLeg B S hS V₀ a
         (twoFibreProductSquareAlgebraicStacks B S hS a a) F eF R cR
         (twoFibreProductSquareAlgebraicStacks B S hS a a).snd)))
@@ -746,8 +748,8 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_of_
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS c' ∧
       IsLocallyQuasiFinite B S hS c'.hom ∧
       y ∈ Set.range (AlgebraicStacks.pointsMap B S hS c') ∧
-      ((BigFppfOver.toScheme B S hS).obj Z').size ≤
-        ((BigFppfOver.toScheme B S hS).obj Z).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z')) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) := by
   classical
   obtain ⟨P, hP, eP, γ, hγ, hγfst, hγsnd⟩ :=
     exists_presheafEtale_comparison_of_isPullback_relationSlice.{u, w}
@@ -772,7 +774,7 @@ comparison needs — the étale chart of the charted self-intersection, the fact
 chart through the smooth chart, and the fibre product square exhibiting the slice of the relation
 as `W ×_{V₀} Z` — so the étaleness of the comparison is proved rather than assumed. -/
 theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_at_point
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (𝒴₀ : AlgebraicStacks.{u, w} B S hS)
     (q : 𝒴₀ ⟶ schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
     (hq : AlgebraicStacks.IsLocallyQuasiFinite B S hS q)
@@ -798,3 +800,4 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_at_
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

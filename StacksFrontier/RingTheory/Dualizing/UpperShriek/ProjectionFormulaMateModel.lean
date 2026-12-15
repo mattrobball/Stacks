@@ -78,9 +78,10 @@ No `@[stacks]` attribute is placed here: nothing in this file is unconditional a
 * [Stacks Project, Tag 0E2H](https://stacks.math.columbia.edu/tag/0E2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
 
@@ -98,7 +99,7 @@ model comparison in the source of the evaluation is cancelled against its own in
 left mentions no Hom model at all. -/
 theorem homEquiv_derivedHomModelIso_inv (R : Type u') [CommRing R]
     [HasDerivedCategory.{w'} (ModuleCat.{max u' v'} R)]
-    (X I : CochainComplex (ModuleCat.{max u' v'} (ULift.{v'} R)) ℤ) (hX : X.KFlat)
+    (X I : CochainComplex (ModuleCat.{max u' v'} (ULift.{v'} R)) ℤ) (hX : (Stacks.CochainComplex.KFlat X))
     [I.IsKInjective] :
     (derivedHomAdjunctionOverRing.{u', v', w'} R).homEquiv
         ((derivedScalarEquivalence.{u', v', w'} R).functor.obj
@@ -135,7 +136,7 @@ handle on it is a
 comparison `g` with one. -/
 theorem homEquiv_derivedHomModelIso_inv_comp (R : Type u') [CommRing R]
     [HasDerivedCategory.{w'} (ModuleCat.{max u' v'} R)]
-    (X I : CochainComplex (ModuleCat.{max u' v'} (ULift.{v'} R)) ℤ) (hX : X.KFlat)
+    (X I : CochainComplex (ModuleCat.{max u' v'} (ULift.{v'} R)) ℤ) (hX : (Stacks.CochainComplex.KFlat X))
     [I.IsKInjective] (Y : DerivedCategory (ModuleCat.{max u' v'} R))
     (g : Y ⟶ (derivedScalarEquivalence.{u', v', w'} R).functor.obj (DerivedCategory.Q.obj X)) :
     (derivedHomAdjunctionOverRing.{u', v', w'} R).homEquiv
@@ -420,7 +421,7 @@ theorem projCounitCompat_of_mate_evaluationMor (φ : A →+* B)
     (h : ∀ P : CochainComplex (ModuleCat.{max u v} A) ℤ,
       CochainComplex.DerivedTensor.IsKFlat.{u, max u v} P →
       ∀ X I : CochainComplex (ModuleCat.{max u v} (ULift.{max u v} B)) ℤ,
-      ∀ hX : X.KFlat, ∀ [I.IsKInjective],
+      ∀ hX : (Stacks.CochainComplex.KFlat X), ∀ [I.IsKInjective],
       ∀ g : E.functor.obj (DerivedCategory.Q.obj P) ≅
         (derivedScalarEquivalence.{u, max u v, max u v + 1} B).functor.obj
           (DerivedCategory.Q.obj X),
@@ -495,3 +496,4 @@ theorem projCounitCompat_of_mate_evaluationMor (φ : A →+* B)
 end Dualizing.ProjectionFormula
 
 end
+end Stacks

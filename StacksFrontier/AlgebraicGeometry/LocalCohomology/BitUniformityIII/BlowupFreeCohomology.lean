@@ -99,11 +99,11 @@ pushforward along `e ≫ g` by `AlgebraicGeometry.Scheme.Modules.pushforwardComp
 hypothesis. -/
 def pushforwardUnitIsoOfCompEq {X Y Z : Scheme.{u}} (e : Y ≅ Z) {g : Z ⟶ X} {f : Y ⟶ X}
     (h : e.hom ≫ g = f) :
-    (Scheme.Modules.pushforward f).obj (Scheme.unitModule Y) ≅
-      (Scheme.Modules.pushforward g).obj (Scheme.unitModule Z) :=
-  ((Scheme.Modules.pushforwardCongr h).app (Scheme.unitModule Y)).symm ≪≫
-    ((Scheme.Modules.pushforwardComp e.hom g).app (Scheme.unitModule Y)).symm ≪≫
-      (Scheme.Modules.pushforward g).mapIso (Scheme.Modules.pushforwardUnitIso e.hom)
+    (Scheme.Modules.pushforward f).obj (AlgebraicGeometry.Scheme.unitModule Y) ≅
+      (Scheme.Modules.pushforward g).obj (AlgebraicGeometry.Scheme.unitModule Z) :=
+  ((Scheme.Modules.pushforwardCongr h).app (AlgebraicGeometry.Scheme.unitModule Y)).symm ≪≫
+    ((Scheme.Modules.pushforwardComp e.hom g).app (AlgebraicGeometry.Scheme.unitModule Y)).symm ≪≫
+      (Scheme.Modules.pushforward g).mapIso (AlgebraicGeometry.Scheme.Modules.pushforwardUnitIso e.hom)
 
 /-- **`(A/J)~ ≅ (Z(W))_* 𝒪`.** For an ideal sheaf `W` on `Spec A` whose ideal of global sections
 is the image of `J ⊆ A` under `A ≃ Γ(Spec A, ⊤)`, the quasi-coherent module attached to `A ⧸ J`
@@ -119,7 +119,7 @@ def tildeQuotientIsoSubschemePushforward (A : Type u) [CommRing A]
       Ideal.map ((Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv.symm :
         A →+* Γ(Spec (CommRingCat.of A), ⊤)) J) :
     tilde (ModuleCat.of A (A ⧸ J)) ≅
-      (Scheme.Modules.pushforward W.subschemeι).obj (Scheme.unitModule W.subscheme) :=
+      (Scheme.Modules.pushforward W.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule W.subscheme) :=
   tildeQuotientIsoPushforward (CommRingCat.of A) J ≪≫
     pushforwardUnitIsoOfCompEq (subschemeIsoSpecQuotient A W J hW)
       (subschemeIsoSpecQuotient_hom_comp_subschemeι A W J hW)

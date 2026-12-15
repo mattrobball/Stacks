@@ -65,15 +65,17 @@ presents it through `AlgebraicGeometry.Scheme.ringCatSheaf`, which search does n
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.RelativeDifferentialStalk Stacks.RelativeDifferentialStalkMap
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **The canonical map of relative differentials of a commutative square of schemes is an
 isomorphism as soon as it is one on local rings.** The hypothesis at a point `x` of the upper-left
@@ -85,7 +87,7 @@ generators `d a`.
 
 This is the stalk form of Stacks Project, Tag 01UV, obtained from Tag 08TE for the stalks of the
 sheaves of differentials and Tag 0098 for the stalk of the pullback. -/
-theorem isIso_relativeDifferentialsMap_of_stalk {W X Y S : Scheme.{u}}
+theorem isIso_relativeDifferentialsMap_of_stalk {W X Y S : AlgebraicGeometry.Scheme.{u}}
     (r : W ⟶ X) (p : X ⟶ S) (s : W ⟶ Y) (g : Y ⟶ S) (hcomm : r ≫ p = s ≫ g)
     (H : ∀ x : W,
       let R : Type u := ToType (S.presheaf.stalk (p.base (r.base x)))
@@ -106,7 +108,7 @@ theorem isIso_relativeDifferentialsMap_of_stalk {W X Y S : Scheme.{u}}
   let ΩWY : W.Modules := relativeDifferentials s
   -- the underlying presheaf of modules of the pullback, named so its stalk is a module
   let P' : _root_.PresheafOfModules (W.sheaf.presheaf ⋙ forget₂ CommRingCat RingCat) :=
-    ((Scheme.Modules.pullback r).obj ΩXS).val
+    ((AlgebraicGeometry.Scheme.Modules.pullback r).obj ΩXS).val
   -- the four local rings at `x` and its images
   let R : Type u := ToType (S.presheaf.stalk (p.base (r.base x)))
   let A : Type u := ToType (X.sheaf.presheaf.stalk (r.base x))
@@ -158,10 +160,10 @@ theorem isIso_relativeDifferentialsMap_of_stalk {W X Y S : Scheme.{u}}
     -- the germ of the adjunction unit is the pure tensor `1 ⊗ germ`
     have hunit : ePull'.symm ((1 : C) ⊗ₜ[A] mX) =
         TopCat.Presheaf.germ (C := AddCommGrpCat.{u}) P'.presheaf (r ⁻¹ᵁ U) x hxU
-          (((Scheme.Modules.pullbackPushforwardAdjunction r).unit.app ΩXS).val.app (op U) dX) :=
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).unit.app ΩXS).val.app (op U) dX) :=
       ePull'.symm_apply_eq.2 (hPullGerm U hxU dX).symm
-    have hd : ((Scheme.Modules.pushforward r).map c).val.app (op U)
-        (((Scheme.Modules.pullbackPushforwardAdjunction r).unit.app ΩXS).val.app (op U) dX)
+    have hd : ((AlgebraicGeometry.Scheme.Modules.pushforward r).map c).val.app (op U)
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction r).unit.app ΩXS).val.app (op U) dX)
           = dW := by
       have h := relativeDifferentialsMap_app_d (f := r) (p := p) (p' := s) g hcomm U v
       rwa [Adjunction.homEquiv_unit] at h
@@ -214,3 +216,4 @@ theorem isIso_relativeDifferentialsMap_of_stalk {W X Y S : Scheme.{u}}
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

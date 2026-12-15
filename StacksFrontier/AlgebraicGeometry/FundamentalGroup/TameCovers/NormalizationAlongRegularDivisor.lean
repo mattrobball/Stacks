@@ -40,13 +40,15 @@ The normalization of `X` in `Y` is Mathlib's relative normalization of `Y ⟶ X 
 * [Stacks Project, Tag 03GV](https://stacks.math.columbia.edu/tag/03GV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TameCovers
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EYH.** Let `X` be a locally Noetherian scheme, let `D ⊆ X` be an
 effective Cartier divisor such that `D` is a regular scheme, and let `f : Y ⟶ X ∖ D` be finite
@@ -65,46 +67,47 @@ and `D'` is the closed subscheme of the radical of the ideal sheaf `D.comap π`.
 @[stacks 0EYH "the normalization of `X` in a tame cover `Y` of `X ∖ D` is finite locally free, \
 restricts to `Y`, has `π⁻¹(D)_red` a regular effective Cartier divisor, and is étale locally a \
 finite disjoint union of standard `Spec(A[x]/(x^e - f)) ⟶ Spec(A)`"]
-public theorem normalization_of_isTamelyRamifiedInCodimensionOne_of_isRegular {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (D : X.IdealSheafData)
+public theorem normalization_of_isTamelyRamifiedInCodimensionOne_of_isRegular {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (D : X.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hDreg : IsRegular D.subscheme)
-    {Y : Scheme.{u}} (f : Y ⟶ (D.support.compl : X.Opens)) [IsFinite f] [Etale f]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ (D.support.compl : X.Opens)) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hf : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne
-      (Scheme.Opens.ι (D.support.compl : X.Opens)) f) :
+      (AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)) f) :
     Stacks.Morphisms.IsFiniteLocallyFree
-        (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization ∧
-      (∃ e : pullback (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization
-          (Scheme.Opens.ι (D.support.compl : X.Opens)) ≅ Y,
+        (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization ∧
+      (∃ e : Limits.pullback (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization
+          (AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)) ≅ Y,
         e.hom ≫ f = pullback.snd _ _) ∧
       Stacks.Divisors.IsEffectiveCartierDivisor
-        (D.comap (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization).radical ∧
-      IsRegular (D.comap (f ≫ Scheme.Opens.ι
+        (D.comap (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization).radical ∧
+      IsRegular (D.comap (f ≫ AlgebraicGeometry.Scheme.Opens.ι
           (D.support.compl : X.Opens)).fromNormalization).radical.subscheme ∧
-      ∀ x : X, ∃ (A : CommRingCat.{u}) (g : Spec A ⟶ X) (_ : Etale g) (a : Spec A)
+      ∀ x : X, ∃ (A : CommRingCat.{u}) (g : AlgebraicGeometry.Spec A ⟶ X) (_ : AlgebraicGeometry.Etale g) (a : AlgebraicGeometry.Spec A)
         (_ : g a = x) (φ : A) (_ : IsNoetherianRing A) (_ : φ ∈ nonZeroDivisors A)
         (_ : IsRegularRing (A ⧸ Ideal.span {φ})) (n : ℕ) (e : Fin n → ℕ)
         (_ : ∀ i, 0 < e i ∧ IsUnit (e i : A)),
-        ∃ ι : pullback (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization g ≅
-            ∐ fun i ↦ Spec (.of (standardTamelyRamifiedAlgebra A φ (e i))),
-          ι.hom ≫ Sigma.desc (fun i ↦ standardTamelyRamifiedMorphism A φ (e i)) =
+        ∃ ι : Limits.pullback (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization g ≅
+            ∐ fun i ↦ AlgebraicGeometry.Spec (.of (standardTamelyRamifiedAlgebra A φ (e i))),
+          ι.hom ≫ Limits.Sigma.desc (fun i ↦ standardTamelyRamifiedMorphism A φ (e i)) =
             pullback.snd _ g := by
   have hDreg' := (isRegular_tfae D.subscheme).out 1 2
   obtain ⟨h1, h2, h3, h4, h5⟩ := normalization_of_isTamelyRamifiedInCodimensionOne
     (fun S h ↦ Stacks.FundamentalGroup.pulledBackCover_isTamelyRamifiedInCodimensionOne S h)
     D hD (hDreg'.mp hDreg).2 f hf
-  have : IsFinite (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization :=
+  have : AlgebraicGeometry.IsFinite (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).mp
       h1).1
-  have : IsLocallyNoetherian (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).normalization :=
-    LocallyOfFiniteType.isLocallyNoetherian
-      (f ≫ Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization
-  have : IsLocallyNoetherian (D.comap (f ≫ Scheme.Opens.ι
+  have : AlgebraicGeometry.IsLocallyNoetherian (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).normalization :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
+      (f ≫ AlgebraicGeometry.Scheme.Opens.ι (D.support.compl : X.Opens)).fromNormalization
+  have : AlgebraicGeometry.IsLocallyNoetherian (D.comap (f ≫ AlgebraicGeometry.Scheme.Opens.ι
       (D.support.compl : X.Opens)).fromNormalization).radical.subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian (Scheme.IdealSheafData.subschemeι _)
-  have hD'reg := (isRegular_tfae (D.comap (f ≫ Scheme.Opens.ι
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι _)
+  have hD'reg := (isRegular_tfae (D.comap (f ≫ AlgebraicGeometry.Scheme.Opens.ι
     (D.support.compl : X.Opens)).fromNormalization).radical.subscheme).out 1 2
   exact ⟨h1, h2, h3, hD'reg.mpr ⟨inferInstance, h4⟩, h5⟩
 
 end AlgebraicGeometry.TameCovers
 
 end
+end Stacks

@@ -6,7 +6,9 @@ public import Mathlib.Algebra.Algebra.Equiv
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgEquiv
+open scoped _root_.AlgEquiv
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S] (e e₁ e₂ : S ≃ₐ[R] S)
 
 /-- The underlying `R`-linear map of a composition of `R`-algebra equivalences is the
@@ -17,3 +19,4 @@ composition of the underlying linear maps. -/
 @[simp] theorem coe_toLinearMap : ⇑e.toLinearMap = ⇑e := rfl
 
 end AlgEquiv
+end Stacks

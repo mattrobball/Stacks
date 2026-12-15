@@ -56,16 +56,18 @@ projection out of the iterated pullback along `cW`, `cUW` and the overlap map.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Base change along two composable morphisms whose composite is a given morphism. -/
-noncomputable def finitePresentationBaseChangeCompOfEq {S T W : Scheme.{u}} {f : W ⟶ T}
+noncomputable def finitePresentationBaseChangeCompOfEq {S T W : AlgebraicGeometry.Scheme.{u}} {f : W ⟶ T}
     {g : T ⟶ S} {k : W ⟶ S} (hk : f ≫ g = k) :
     finitePresentationBaseChange g ⋙ finitePresentationBaseChange f ≅
       finitePresentationBaseChange k := by
@@ -75,7 +77,7 @@ noncomputable def finitePresentationBaseChangeCompOfEq {S T W : Scheme.{u}} {f :
 /-- The comparison isomorphism for base change along a composite commutes with the projections
 to the scheme being restricted. -/
 @[reassoc]
-theorem finitePresentationBaseChangeCompOfEq_hom_app_hom_left_fst {S T W : Scheme.{u}}
+theorem finitePresentationBaseChangeCompOfEq_hom_app_hom_left_fst {S T W : AlgebraicGeometry.Scheme.{u}}
     {f : W ⟶ T} {g : T ⟶ S} {k : W ⟶ S} (hk : f ≫ g = k) (X : FinitePresentationOver S) :
     ((finitePresentationBaseChangeCompOfEq hk).hom.app X).hom.left ≫ pullback.fst X.obj.hom k =
       pullback.fst (pullback.snd X.obj.hom g) f ≫ pullback.fst X.obj.hom g := by
@@ -86,7 +88,7 @@ theorem finitePresentationBaseChangeCompOfEq_hom_app_hom_left_fst {S T W : Schem
 
 section PeelTransport
 
-variable {U W : Scheme.{u}} {J : Type u} {L O : Option J → Scheme.{u}} {OW : J → Scheme.{u}}
+variable {U W : AlgebraicGeometry.Scheme.{u}} {J : Type u} {L O : Option J → AlgebraicGeometry.Scheme.{u}} {OW : J → AlgebraicGeometry.Scheme.{u}}
   {cUW : U ⟶ W} {a : ∀ i, O i ⟶ U} {b : ∀ i, O i ⟶ L i} {aW : ∀ j, OW j ⟶ W}
   {bW : ∀ j, OW j ⟶ L (some j)} (τ : ∀ j, O (some j) ≅ OW j)
 
@@ -136,7 +138,7 @@ end PeelTransport
 
 section Coherence
 
-variable {T U W : Scheme.{u}} {J : Type u} {L O : Option J → Scheme.{u}} {OW : J → Scheme.{u}}
+variable {T U W : AlgebraicGeometry.Scheme.{u}} {J : Type u} {L O : Option J → AlgebraicGeometry.Scheme.{u}} {OW : J → AlgebraicGeometry.Scheme.{u}}
   {c : U ⟶ T} {cW : W ⟶ T} {cUW : U ⟶ W} {d : ∀ i, L i ⟶ T} {d₀ : L none ⟶ W}
   {a : ∀ i, O i ⟶ U} {b : ∀ i, O i ⟶ L i} {aW : ∀ j, OW j ⟶ W} {bW : ∀ j, OW j ⟶ L (some j)}
   (τ : ∀ j, O (some j) ≅ OW j)
@@ -279,3 +281,4 @@ end Coherence
 end AlgebraicGeometry
 
 end
+end Stacks

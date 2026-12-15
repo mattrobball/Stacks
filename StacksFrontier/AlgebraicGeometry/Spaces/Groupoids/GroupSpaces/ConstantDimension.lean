@@ -74,19 +74,21 @@ field.
 * [Stacks Project, Tag 01TE](https://stacks.math.columbia.edu/tag/01TE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_groupSpacesConstantDimension
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -95,7 +97,7 @@ local instance (priority := high) hasPullback_presheaf_groupSpacesConstantDimens
 
 /-- A fibre product along an identity is the other factor, through the first projection. -/
 private noncomputable def pullbackIdIso {D : Type w} [Category.{v} D] {A T : D} (f : A ⟶ T)
-    [HasPullback f (𝟙 T)] : pullback f (𝟙 T) ≅ A where
+    [HasPullback f (𝟙 T)] : Limits.pullback f (𝟙 T) ≅ A where
   hom := pullback.fst f (𝟙 T)
   inv := pullback.lift (𝟙 A) f (by simp)
   hom_inv_id := by
@@ -109,7 +111,7 @@ private noncomputable def pullbackIdIso {D : Type w} [Category.{v} D] {A T : D} 
 
 section Transport
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- Being locally of finite type is preserved by precomposition with an isomorphism of the
 source. -/
@@ -161,69 +163,70 @@ Constant dimension of the arrow space of a groupoid in algebraic spaces whose ob
 the spectrum of a field is `AlgebraicGeometry.Space.dimension_eq_dimensionAtPoint`. -/
 @[stacks 06FE "part (1): dimension at every point"]
 theorem dimension_eq_dimensionAtPoint_of_groupAlgebraicSpace {k : Type u} [Field k]
-    (C : BigFppfSite.{u}) (hk : C.Contains (Spec (.of k)))
-    (G : GroupAlgebraicSpace C (Spec (.of k)) hk (terminalSpace C (Spec (.of k)) hk).obj
-      (terminalSpace C (Spec (.of k)) hk).property)
-    (hG : IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom)
-    (g : points C (Spec (.of k)) hk G.obj.X.left) :
-    dimension C (Spec (.of k)) hk G.obj.X.left G.property =
-      dimensionAtPoint C (Spec (.of k)) hk G.obj.X.left G.property g := by
-  let B := terminalSpace C (Spec (.of k)) hk
+    (C : BigFppfSite.{u}) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+    (G : GroupAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj
+      (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property)
+    (hG : IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom)
+    (g : points C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left) :
+    dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property =
+      dimensionAtPoint C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property g := by
+  let B := terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk
   let X : Over B.obj := 𝟙_ (Over B.obj)
   let _ : ModObj G.obj.X X := ModObj.trivialAction _ _
   let H := groupoidOfAction B G.obj.X X G.property B.property
   -- the arrow space of the action groupoid, and its identification with the group
-  have harr : IsAlgebraicSpace C (Spec (.of k)) hk (pullback G.obj.X.hom (𝟙 B.obj)) :=
-    isAlgebraicSpace_pullback C (Spec (.of k)) hk G.obj.X.hom (𝟙 B.obj) G.property
+  have harr : IsAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk (Limits.pullback G.obj.X.hom (𝟙 B.obj)) :=
+    isAlgebraicSpace_pullback C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom (𝟙 B.obj) G.property
       B.property B.property
   let ε := pullbackIdIso G.obj.X.hom
   -- both structure maps of the action groupoid are the structure map of the group
   have hsnd : (snd G.obj.X X).left = ε.hom ≫ G.obj.X.hom :=
     (Category.comp_id (pullback.snd G.obj.X.hom (𝟙 B.obj))).symm.trans
       (pullback.condition (f := G.obj.X.hom) (g := 𝟙 B.obj)).symm
-  have hs : IsLocallyOfFiniteType C (Spec (.of k)) hk (snd G.obj.X X).left := by
+  have hs : IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk (snd G.obj.X X).left := by
     rw [hsnd]
     exact isLocallyOfFiniteType_iso_comp ε G.obj.X.hom hG
   have hobj : X.left = H.groupoid.objects.obj :=
     (congrArg (fun Z => Z.obj) H.objects_eq).symm
-  have hars : pullback G.obj.X.hom (𝟙 B.obj) = H.groupoid.arrows.obj :=
+  have hars : Limits.pullback G.obj.X.hom (𝟙 B.obj) = H.groupoid.arrows.obj :=
     (congrArg (fun Z => Z.obj) H.arrows_eq).symm
-  have hsrc : IsLocallyOfFiniteType C (Spec (.of k)) hk H.groupoid.source.hom :=
+  have hsrc : IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk H.groupoid.source.hom :=
     isLocallyOfFiniteType_of_heq H.groupoid.source.hom (snd G.obj.X X).left hars hobj
       H.source_eq hs
-  have htgt : IsLocallyOfFiniteType C (Spec (.of k)) hk H.groupoid.target.hom :=
+  have htgt : IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk H.groupoid.target.hom :=
     isLocallyOfFiniteType_of_heq H.groupoid.target.hom γ[G.obj.X, X].left hars hobj
       H.target_eq hs
   -- constant dimension of the arrow space, read on the group
-  calc dimension C (Spec (.of k)) hk G.obj.X.left G.property
-      = dimension C (Spec (.of k)) hk (pullback G.obj.X.hom (𝟙 B.obj)) harr :=
-        (dimension_eq_of_iso C (Spec (.of k)) hk harr G.property ε).symm
-    _ = dimensionAtPoint C (Spec (.of k)) hk (pullback G.obj.X.hom (𝟙 B.obj)) harr
-          (pointsMap C (Spec (.of k)) hk G.obj.X.left ε.inv g) :=
+  calc dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property
+      = dimension C (AlgebraicGeometry.Spec (.of k)) hk (Limits.pullback G.obj.X.hom (𝟙 B.obj)) harr :=
+        (dimension_eq_of_iso C (AlgebraicGeometry.Spec (.of k)) hk harr G.property ε).symm
+    _ = dimensionAtPoint C (AlgebraicGeometry.Spec (.of k)) hk (Limits.pullback G.obj.X.hom (𝟙 B.obj)) harr
+          (pointsMap C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left ε.inv g) :=
         dimension_eq_dimensionAtPoint_of_eq H.groupoid.arrows.property harr hars.symm
-          (dimension_eq_dimensionAtPoint C (Spec (.of k)) hk hk (𝟙 (Spec (.of k)))
+          (dimension_eq_dimensionAtPoint C (AlgebraicGeometry.Spec (.of k)) hk hk (𝟙 (AlgebraicGeometry.Spec (.of k)))
             H.groupoid H.objects_eq hsrc htgt) _
-    _ = dimensionAtPoint C (Spec (.of k)) hk G.obj.X.left G.property g :=
-        (dimensionAtPoint_eq_of_isEtale C (Spec (.of k)) hk G.property harr ε.inv
-          (isEtale_of_iso C (Spec (.of k)) hk ε.symm) g).symm
+    _ = dimensionAtPoint C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property g :=
+        (dimensionAtPoint_eq_of_isEtale C (AlgebraicGeometry.Spec (.of k)) hk G.property harr ε.inv
+          (isEtale_of_iso C (AlgebraicGeometry.Spec (.of k)) hk ε.symm) g).symm
 
 /-- **Stacks 06FE, part (2).** At a point of a group algebraic space locally of finite type over
 a field whose transcendence degree over that field is zero, the dimension of the group is the
 dimension of the local ring. -/
 @[stacks 06FE "part (2): dimension of the local ring at a point of transcendence degree zero"]
 theorem dimension_eq_localRingDimension_of_groupAlgebraicSpace {k : Type u} [Field k]
-    (C : BigFppfSite.{u}) (hk : C.Contains (Spec (.of k)))
-    (G : GroupAlgebraicSpace C (Spec (.of k)) hk (terminalSpace C (Spec (.of k)) hk).obj
-      (terminalSpace C (Spec (.of k)) hk).property)
-    (hG : IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom)
-    (g : points C (Spec (.of k)) hk G.obj.X.left)
-    (htr : HasTranscendenceDegreeAt C (Spec (.of k)) hk G.obj.X.hom g 0) :
-    dimension C (Spec (.of k)) hk G.obj.X.left G.property =
-      (localRingDimension C (Spec (.of k)) hk g : WithBot ℕ∞) :=
+    (C : BigFppfSite.{u}) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+    (G : GroupAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj
+      (terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property)
+    (hG : IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom)
+    (g : points C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left)
+    (htr : HasTranscendenceDegreeAt C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom g 0) :
+    dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property =
+      (localRingDimension C (AlgebraicGeometry.Spec (.of k)) hk g : WithBot ℕ∞) :=
   (dimension_eq_dimensionAtPoint_of_groupAlgebraicSpace C hk G hG g).trans
-    (dimensionAtPoint_eq_localRingDimension_of_hasTranscendenceDegreeAt_zero C (Spec (.of k)) hk
-      hk (𝟙 (Spec (.of k))) G.property G.obj.X.hom hG g htr)
+    (dimensionAtPoint_eq_localRingDimension_of_hasTranscendenceDegreeAt_zero C (AlgebraicGeometry.Spec (.of k)) hk
+      hk (𝟙 (AlgebraicGeometry.Spec (.of k))) G.property G.obj.X.hom hG g htr)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

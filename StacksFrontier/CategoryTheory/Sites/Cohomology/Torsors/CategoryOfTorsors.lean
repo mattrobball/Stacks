@@ -73,9 +73,10 @@ as it is for `PseudoTorsor`.
 * [Stacks Project, Tag 03AH](https://stacks.math.columbia.edu/tag/03AH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t w v u
 
@@ -281,3 +282,4 @@ end Inverse
 end SheafOfGroups.Torsors
 
 end
+end Stacks

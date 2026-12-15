@@ -84,9 +84,10 @@ which the Postnikov system uses, is not the one used here.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 open StacksDraft.BrutalPostnikov StacksDraft.StupidTruncation
 open scoped Simplicial
 
@@ -265,7 +266,7 @@ theorem exists_distTriang_mapTruncTowerSystem (n : ℕ) :
   obtain ⟨δ, hδ⟩ := exists_distTriang_stupidTruncGE L
     (-((n + 1 : ℕ) : ℤ)) (-((n : ℕ) : ℤ)) (by omega) (by omega)
   have hT := T.map_distinguished _ hδ
-  exact ⟨_, _, distTriang_of_iso_obj₃ hT (mapTruncTowerQuotientIso L T n)⟩
+  exact ⟨_, _, CategoryTheory.Pretriangulated.distTriang_of_iso_obj₃ hT (mapTruncTowerQuotientIso L T n)⟩
 
 /-- **The brutal-truncation triangle in degree `n + 1`, inverse-rotated**: the triangle
 `T(Xₙ₊₁)[n + 1][-1] ⟶ T(Yₙ[n]) ⟶ T(Yₙ₊₁[n + 1])` is distinguished, its *second* morphism being
@@ -289,7 +290,7 @@ every map `T(Xₙ)[n] ⟶ K'` vanishes for `n > 0` and every map `T(Xₙ)[n + 1]
 `n ≥ 0`, then a map `f : K ⟶ K'` annihilating every map out of `T(X₀)` is zero. -/
 theorem eq_zero_of_isHomotopyColimit_mapTruncTowerSystem [L.IsStrictlyLE 0]
     [HasCoproduct (mapTruncTowerSystem L T).obj] {K K' : DerivedCategory A}
-    (hcolim : IsHomotopyColimit (mapTruncTowerSystem L T) K)
+    (hcolim : CategoryTheory.Pretriangulated.IsHomotopyColimit (mapTruncTowerSystem L T) K)
     (hXzero : ∀ i : ℕ, 0 < i → ∀ g : (T.obj (term L i))⟦(i : ℤ)⟧ ⟶ K', g = 0)
     (hXsucc : ∀ i : ℕ, ∀ g : (T.obj (term L i))⟦((i : ℤ) + 1)⟧ ⟶ K', g = 0)
     {f : K ⟶ K'} (hf : ∀ c : T.obj (term L 0) ⟶ K, c ≫ f = 0) :
@@ -299,14 +300,14 @@ theorem eq_zero_of_isHomotopyColimit_mapTruncTowerSystem [L.IsStrictlyLE 0]
     induction n with
     | zero =>
       intro v
-      refine hom_eq_zero_of_iso ((shiftFunctor (DerivedCategory A) (1 : ℤ)).mapIso
+      refine CategoryTheory.hom_eq_zero_of_iso ((shiftFunctor (DerivedCategory A) (1 : ℤ)).mapIso
         (mapTruncTowerObjZeroIso L T)) (Iso.refl K') ?_ v
-      exact fun u => eq_zero_of_shift_eq' (by norm_num) (hXsucc 0) u
+      exact fun u => CategoryTheory.Pretriangulated.eq_zero_of_shift_eq' (by norm_num) (hXsucc 0) u
     | succ n ih =>
       intro v
       obtain ⟨m₂, δ, hT⟩ := exists_distTriang_mapTruncTowerSystem L T n
-      refine eq_zero_hom_obj₂_shift hT (fun u => ih u) ?_ v
-      exact eq_zero_of_shift_shift _ _ _ rfl (hXsucc (n + 1))
+      refine CategoryTheory.Pretriangulated.eq_zero_hom_obj₂_shift hT (fun u => ih u) ?_ v
+      exact CategoryTheory.Pretriangulated.eq_zero_of_shift_shift _ _ _ rfl (hXsucc (n + 1))
   obtain ⟨p, q, hT⟩ := hcolim
   have hstep : ∀ n : ℕ, Sigma.ι (mapTruncTowerSystem L T).obj n ≫ p ≫ f =
       (mapTruncTowerSystem L T).map (homOfLE (Nat.le_succ n)) ≫
@@ -332,11 +333,11 @@ theorem eq_zero_of_isHomotopyColimit_mapTruncTowerSystem [L.IsStrictlyLE 0]
           (by simp only [Triangle.mk_mor₁]; rw [← hstep n]; exact ih)
       rw [hv, hXzero (n + 1) (Nat.succ_pos n) v, comp_zero]
   have hsum : ∀ v : (∐ (mapTruncTowerSystem L T).obj)⟦(1 : ℤ)⟧ ⟶ K', v = 0 := by
-    refine eq_zero_of_shift_source 1 (-1) (by omega) ?_
+    refine CategoryTheory.Pretriangulated.eq_zero_of_shift_source 1 (-1) (by omega) ?_
     intro v
     refine Sigma.hom_ext _ _ fun n => ?_
     rw [comp_zero]
-    exact eq_zero_of_shift_target 1 (-1) (by omega) (hshift n) _
+    exact CategoryTheory.Pretriangulated.eq_zero_of_shift_target 1 (-1) (by omega) (hshift n) _
   have hpf : p ≫ f = 0 := Sigma.hom_ext _ _ fun n => by rw [comp_zero]; exact hzero n
   obtain ⟨g, hg⟩ := Triangle.yoneda_exact₃ _ hT f hpf
   rw [hg, hsum g, comp_zero]
@@ -358,7 +359,7 @@ hypothesis, read through the comparison of the iterated shift `(Xₙ₊₁[n + 1
 theorem exists_hom_of_mapTruncTowerSystem [L.IsStrictlyLE 0]
     [HasCoproduct (mapTruncTowerSystem L T).obj] {K K' : DerivedCategory A}
     {c : ∀ n, (mapTruncTowerSystem L T).obj n ⟶ K}
-    (hK : IsHomotopyColimitWith (mapTruncTowerSystem L T) K c)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith (mapTruncTowerSystem L T) K c)
     (a : (mapTruncTowerSystem L T).obj 0 ⟶ K')
     (hfactor : ∃ c₁ : (mapTruncTowerSystem L T).obj 1 ⟶ K',
       (mapTruncTowerSystem L T).map (homOfLE (Nat.le_succ 0)) ≫ c₁ = a)
@@ -374,7 +375,7 @@ theorem exists_hom_of_mapTruncTowerSystem [L.IsStrictlyLE 0]
   have hvanish' : ∀ n : ℕ, 0 < n →
       ∀ g : ((T.obj (term L (n + 1)))⟦((n + 1 : ℕ) : ℤ)⟧)⟦(-1 : ℤ)⟧ ⟶ K', g = 0 := by
     intro n hn
-    exact eq_zero_of_shift_shift _ _ _ (by push_cast; ring) (hvanish n hn)
+    exact CategoryTheory.Pretriangulated.eq_zero_of_shift_shift _ _ _ (by push_cast; ring) (hvanish n hn)
   obtain ⟨γ, hγ⟩ := CategoryTheory.Triangulated.exists_hom_of_telescope
     (mapTruncTowerSystem L T) _ w r hW p q hT a ha hvanish'
   exact ⟨γ, by rw [← hγ, ← Category.assoc, hc 0]⟩
@@ -405,13 +406,13 @@ theorem exists_distTriang_mapTruncTowerSystem_bottom (a : ℤ) (ha : a + 1 = 0) 
       distTriang (DerivedCategory A) := by
   have hrot : T.mapTriangle.obj (truncTriangleAt L a).rotate ∈ distTriang (DerivedCategory A) :=
     T.map_distinguished _ (rot_of_distTriang _ (truncTriangleAt_distinguished L a))
-  have h2 := distTriang_neg_mor₂₃ (distTriang_of_iso_obj₂₃ hrot
+  have h2 := CategoryTheory.Pretriangulated.distTriang_neg_mor₂₃ (CategoryTheory.Pretriangulated.distTriang_of_iso_obj₂₃ hrot
     (T.mapIso (totAtTowerIso L a ha)) (T.mapIso (totAtTowerShiftIso L a ha)))
   have hm2 : -(T.map (totAtTowerIso L a ha).inv ≫ T.map (totConnectingAt L a) ≫
         T.map (totAtTowerShiftIso L a ha).hom) =
       T.map (DerivedCategory.Q.map (stupidTruncGEMapLE L (show a ≤ a + 1 by omega))) := by
     rw [← T.map_comp, ← T.map_comp, totAtTowerIso_inv_comp_totConnectingAt, T.map_neg, neg_neg]
-  exact ⟨_, distTriang_mor₂_eq h2 hm2⟩
+  exact ⟨_, CategoryTheory.Pretriangulated.distTriang_mor₂_eq h2 hm2⟩
 
 /-- **A map out of the degree-zero term of the complex which the differential annihilates extends
 along the first transition of the brutal-truncation tower.** This is the extension hypothesis of
@@ -428,7 +429,7 @@ theorem exists_factor_mapTruncTowerSystem {K' : DerivedCategory A}
     (((T.map_comp _ _).symm.trans (congrArg T.map
       (termToTotAt_comp_totProjAt_of_add_one_eq_zero L (-((1 : ℕ) : ℤ)) ha))).trans
         T.map_neg)
-  have hvan := comp_iso_cancel_comp_eq_zero (T.map (termToTotAt L (-((1 : ℕ) : ℤ))))
+  have hvan := CategoryTheory.Pretriangulated.comp_iso_cancel_comp_eq_zero (T.map (termToTotAt L (-((1 : ℕ) : ℤ))))
     (T.mapIso (totAtTowerIso L (-((1 : ℕ) : ℤ)) ha))
     (T.map (totProjAt L ((-((1 : ℕ) : ℤ)) + 1))) (T.map (termDiff L 0)) b hd hb
   obtain ⟨δ, hδ⟩ := exists_distTriang_mapTruncTowerSystem_bottom L T (-((1 : ℕ) : ℤ)) ha
@@ -448,7 +449,7 @@ and the vanishing hypothesis (2) of Stacks 0D9K is `hvanish`. -/
 theorem exists_hom_of_termDiff_comp_eq_zero [L.IsStrictlyLE 0]
     [HasCoproduct (mapTruncTowerSystem L T).obj] {K K' : DerivedCategory A}
     {c : ∀ n, (mapTruncTowerSystem L T).obj n ⟶ K}
-    (hK : IsHomotopyColimitWith (mapTruncTowerSystem L T) K c)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith (mapTruncTowerSystem L T) K c)
     (b : T.obj (term L 0) ⟶ K') (hb : T.map (termDiff L 0) ≫ b = 0)
     (hvanish : ∀ i : ℕ, 0 < i → ∀ g : (T.obj (term L (i + 1)))⟦(i : ℤ)⟧ ⟶ K', g = 0) :
     ∃ γ : K ⟶ K', c 0 ≫ γ =
@@ -548,9 +549,10 @@ theorem eq_zero_of_derivedComponent_zero
     (fun i hi => hom_integerResolutionTensorTerm_eq_zero S K K' hK i (i : ℤ) (hHom i hi))
     (fun i => ?_)
     (fun c => comp_eq_zero_of_derivedComponent_map_eq_zero S K K' hK c f hf)
-  exact fun g => eq_zero_of_shift_eq' (by push_cast; ring)
+  exact fun g => Pretriangulated.eq_zero_of_shift_eq' (by push_cast; ring)
     (hom_integerResolutionTensorTerm_eq_zero S K K' hK i ((i + 1 : ℕ) : ℤ) (hHomSucc i)) g
 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

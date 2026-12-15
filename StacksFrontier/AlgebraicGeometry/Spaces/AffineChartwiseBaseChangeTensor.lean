@@ -25,8 +25,8 @@ chartwise form of the tensor step of Stacks 0DKI (1).
   and bifunctors with compatible comparisons around a square.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -137,188 +137,188 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
+attribute [local instance 5000] Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafify Stacks.AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
   (g' : X' ⟶ X)
 
 /-- `qcohDerived_smallEtaleDerivedTensor`, for objects of the derived category of
 `𝒪`-modules in the ringed-topos spelling. -/
-theorem qcohDerived_smallEtaleDerivedTensor_obj (Z : AlgebraicSpaces B S hS)
-    (E K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z)))
-    (hE : QcohDerived B S hS Z E) (hK : QcohDerived B S hS Z K) :
-    QcohDerived B S hS Z (((smallEtaleDerivedTensor B S hS Z).obj E).obj K) :=
-  qcohDerived_smallEtaleDerivedTensor Z E K hE hK
+theorem _root_.Stacks.AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor_obj (Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (E K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Z)))
+    (hE : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS Z E) (hK : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS Z K) :
+    Stacks.AlgebraicGeometry.Space.QcohDerived B S hS Z (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Z).obj E).obj K) :=
+  Stacks.AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor Z E K hE hK
 
 /-- **The chartwise tensor step, on one chart.** For a commutative square
 `g₀' ≫ a = a' ≫ g'`, the composite of Stacks 0DKH for a square `g₀' ≫ f₀ = f₀' ≫ g₀` attached to
 the pullback along `a`, `a'` of Stacks 07A4 for `g'` followed by `L(g')^*E ⊗ᴸ φ` is invertible
 exactly when the one attached to Stacks 07A4 for `g₀'` followed by `L(g₀')^*a^*E ⊗ᴸ` the pullback
 of `φ` is. -/
-theorem isIso_smallEtaleDerivedBaseChangeComp_pullback_tensor_iff {U V V' U' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-    (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
-    (a' : (⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩ : AlgebraicSpaces B S hS) ⟶ X')
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_pullback_tensor_iff {U V V' U' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V')]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')]
+    (a : (⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ X)
+    (a' : (⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ X')
     (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U) (w₀ : g₀' ≫ f₀ = f₀' ≫ g₀)
-    (ha' : representedSpaceMap B S hS g₀' ≫ a = a' ≫ g')
-    (E K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X')))
-    (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K') :
-    IsIso (smallEtaleDerivedBaseChangeComp B S hS (representedSpaceMap B S hS f₀)
-      (representedSpaceMap B S hS g₀) (representedSpaceMap B S hS f₀')
-      (representedSpaceMap B S hS g₀') (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀)
-      ((smallEtaleDerivedModulePullback B S hS a).obj
-      (((smallEtaleDerivedTensor B S hS X).obj E).obj K))
-        ((smallEtaleDerivedModulePullback B S hS a').obj
-          (((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).obj K'))
-        ((smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₀') a).hom.app
-          (((smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
-          (smallEtaleDerivedModulePullbackCongr B S hS ha').hom.app
-          (((smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
-          (smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv.app
-          (((smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
-          (smallEtaleDerivedModulePullback B S hS a').map
-            ((smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
-            ((smallEtaleDerivedTensor B S hS X').obj
-            ((smallEtaleDerivedModulePullback B S hS g').obj E)).map φ))) ↔
-      IsIso (smallEtaleDerivedBaseChangeComp B S hS (representedSpaceMap B S hS f₀)
-        (representedSpaceMap B S hS g₀) (representedSpaceMap B S hS f₀')
-        (representedSpaceMap B S hS g₀') (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀)
-        (((smallEtaleDerivedTensor B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).obj
-        ((smallEtaleDerivedModulePullback B S hS a).obj E)).obj
-        ((smallEtaleDerivedModulePullback B S hS a).obj K))
-        (((smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩).obj
-          ((smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀')).obj
-          ((smallEtaleDerivedModulePullback B S hS a).obj E))).obj
-          ((smallEtaleDerivedModulePullback B S hS a').obj K'))
-        ((smallEtaleDerivedPullbackTensorIso (representedSpaceMap B S hS g₀')).hom.app
-          ((smallEtaleDerivedModulePullback B S hS a).obj E,
-          (smallEtaleDerivedModulePullback B S hS a).obj K) ≫
-          ((smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩).obj
-            ((smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀')).obj
-            ((smallEtaleDerivedModulePullback B S hS a).obj E))).map
-            ((smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₀')
-            a).hom.app K ≫ (smallEtaleDerivedModulePullbackCongr B S hS ha').hom.app K ≫
-            (smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv.app K ≫
-            (smallEtaleDerivedModulePullback B S hS a').map φ :
-            (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀')).obj
-              ((smallEtaleDerivedModulePullback B S hS a).obj K) ⟶
-              (smallEtaleDerivedModulePullback B S hS a').obj K'))) := by
-  refine isIso_smallEtaleDerivedBaseChangeComp_iff_of_iso B S hS (representedSpaceMap B S hS f₀)
-    (representedSpaceMap B S hS g₀) (representedSpaceMap B S hS f₀')
-    (representedSpaceMap B S hS g₀') (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) _ _ _ _ _
+    (ha' : Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀' ≫ a = a' ≫ g')
+    (E K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (K' : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X')))
+    (φ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K') :
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀')
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K))
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').obj
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).obj K'))
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') a).hom.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS ha').hom.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').map
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).map φ))) ↔
+      IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀')
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀)
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj E)).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj K))
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj E))).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').obj K'))
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj E,
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj K) ≫
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩).obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')).obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj E))).map
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')
+            a).hom.app K ≫ (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS ha').hom.app K ≫
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv.app K ≫
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').map φ :
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')).obj
+              ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj K) ⟶
+              (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').obj K'))) := by
+  refine Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_iff_of_iso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀')
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀) _ _ _ _ _
     _
-    ((smallEtaleDerivedPullbackTensorIso a).app (E, K) :
-      (smallEtaleDerivedModulePullback B S hS a).obj
-        (((smallEtaleDerivedTensor B S hS X).obj E).obj K) ≅
-        ((smallEtaleDerivedTensor B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).obj
-          ((smallEtaleDerivedModulePullback B S hS a).obj E)).obj
-          ((smallEtaleDerivedModulePullback B S hS a).obj K))
-    ((smallEtaleDerivedPullbackTensorIso a').app
-      ((smallEtaleDerivedModulePullback B S hS g').obj E, K') ≪≫
-      ((smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩).mapIso
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso a).app (E, K) :
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K) ≅
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj E)).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj K))
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso a').app
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E, K') ≪≫
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩).mapIso
         ((Stacks.AffineProjectionFormula.squareCompositeIso
-        (smallEtaleDerivedModulePullbackCompIso B S hS a' g')
-        (smallEtaleDerivedModulePullbackSquareIso B S hS a g' a' (representedSpaceMap B S hS g₀')
-        ha')).app E)).app ((smallEtaleDerivedModulePullback B S hS a').obj K') :
-      (smallEtaleDerivedModulePullback B S hS a').obj
-        (((smallEtaleDerivedTensor B S hS X').obj
-        ((smallEtaleDerivedModulePullback B S hS g').obj E)).obj K') ≅
-        ((smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩).obj
-          ((smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀')).obj
-          ((smallEtaleDerivedModulePullback B S hS a).obj E))).obj
-          ((smallEtaleDerivedModulePullback B S hS a').obj K')) ?_
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS a' g')
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS a g' a' (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')
+        ha')).app E)).app ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').obj K') :
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').obj
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).obj K') ≅
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj E))).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').obj K')) ?_
   exact eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq
     (Stacks.Generic.chartTensor_eq_of_compatible _ _ _ _
-      (smallEtaleDerivedModulePullbackSquareIso.eq_1 B S hS a g' a' (representedSpaceMap B S hS g₀')
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso.eq_1 B S hS a g' a' (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀')
         ha')
       _ _ _ _ _ _ _ _ E K K' φ
-      (tensorComparisonCompatible_smallEtaleDerivedPullbackTensorIso a g' a'
-        (representedSpaceMap B S hS g₀') ha' E K))) (by heq_congr)))
+      (Stacks.AlgebraicGeometry.Space.tensorComparisonCompatible_smallEtaleDerivedPullbackTensorIso a g' a'
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') ha' E K))) (by heq_congr)))
 
 /-- **The chartwise tensor step on an affine chart, for the base change maps.** -/
-theorem isIso_smallEtaleDerivedBaseChangeComp_chart_tensor {U V V' U' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-    (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
-    (a' : (⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩ : AlgebraicSpaces B S hS) ⟶ X')
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_chart_tensor {U V V' U' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V')]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')]
+    (a : (⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ X)
+    (a' : (⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ X')
     (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U) (w₀ : g₀' ≫ f₀ = f₀' ≫ g₀)
-    (ha' : representedSpaceMap B S hS g₀' ≫ a = a' ≫ g')
-    (E K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : QcohDerived B S hS X E) (hK : QcohDerived B S hS X K)
-    (K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X')))
-    (hK' : QcohDerived B S hS X' K') (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
-    (H : IsIso (smallEtaleDerivedBaseChangeComp B S hS (representedSpaceMap B S hS f₀)
-      (representedSpaceMap B S hS g₀) (representedSpaceMap B S hS f₀')
-      (representedSpaceMap B S hS g₀') (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀)
-      ((smallEtaleDerivedModulePullback B S hS a).obj K)
-      ((smallEtaleDerivedModulePullback B S hS a').obj K')
-      ((smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₀') a).hom.app
-        K ≫ (smallEtaleDerivedModulePullbackCongr B S hS ha').hom.app K ≫
-        (smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv.app K ≫
-        (smallEtaleDerivedModulePullback B S hS a').map φ))) :
-    IsIso (smallEtaleDerivedBaseChangeComp B S hS (representedSpaceMap B S hS f₀)
-      (representedSpaceMap B S hS g₀) (representedSpaceMap B S hS f₀')
-      (representedSpaceMap B S hS g₀') (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀)
-      ((smallEtaleDerivedModulePullback B S hS a).obj
-      (((smallEtaleDerivedTensor B S hS X).obj E).obj K))
-        ((smallEtaleDerivedModulePullback B S hS a').obj
-          (((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).obj K'))
-        ((smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS g₀') a).hom.app
-          (((smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
-          (smallEtaleDerivedModulePullbackCongr B S hS ha').hom.app
-          (((smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
-          (smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv.app
-          (((smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
-          (smallEtaleDerivedModulePullback B S hS a').map
-            ((smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
-            ((smallEtaleDerivedTensor B S hS X').obj
-            ((smallEtaleDerivedModulePullback B S hS g').obj E)).map φ))) :=
-  (isIso_smallEtaleDerivedBaseChangeComp_pullback_tensor_iff B S hS g' a a' f₀ g₀ f₀' g₀' w₀ ha'
+    (ha' : Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀' ≫ a = a' ≫ g')
+    (E K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (hE : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X E) (hK : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X K)
+    (K' : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X')))
+    (hK' : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X' K') (φ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
+    (H : IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀')
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj K)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').obj K')
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') a).hom.app
+        K ≫ (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS ha').hom.app K ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv.app K ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').map φ))) :
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS f₀')
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a).obj
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K))
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').obj
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).obj K'))
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀') a).hom.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS ha').hom.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K) ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS a').map
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).map φ))) :=
+  (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_pullback_tensor_iff B S hS g' a a' f₀ g₀ f₀' g₀' w₀ ha'
     E K K' φ).mpr
-    (isIso_representedAffineBaseChangeComp_tensor B S hS f₀ g₀ f₀' g₀' w₀ _ _
-      (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a E hE)
-      (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a K hK) _
-      (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a' K' hK') _ H)
+    (Stacks.AlgebraicGeometry.Space.isIso_representedAffineBaseChangeComp_tensor B S hS f₀ g₀ f₀' g₀' w₀ _ _
+      (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a E hE)
+      (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a K hK) _
+      (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a' K' hK') _ H)
 
 /-- **Condition (2) of Stacks 0DKG passes to derived tensor products.** For quasi-coherent `E`,
 `K` on `X`, `K'` on `X'` and `φ : L(g')^*K ⟶ K'`: if condition (2) of Stacks 0DKG holds for
 `(K, K', φ)`, it holds for `(E ⊗ᴸ K, L(g')^*E ⊗ᴸ K')` and Stacks 07A4 followed by
 `L(g')^*E ⊗ᴸ φ`. -/
-theorem affineChartwiseBaseChange_tensor (w : g' ≫ f = f' ≫ g)
-    (E K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : QcohDerived B S hS X E) (hK : QcohDerived B S hS X K)
-    (K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X')))
-    (hK' : QcohDerived B S hS X' K')
-    (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
-    (h : AffineChartwiseBaseChange B S hS f g f' g' w K K' φ) :
-    AffineChartwiseBaseChange B S hS f g f' g' w (((smallEtaleDerivedTensor B S hS X).obj E).obj K)
-      (((smallEtaleDerivedTensor B S hS X').obj
-        ((smallEtaleDerivedModulePullback B S hS g').obj E)).obj K')
-      ((smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
-        ((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).map φ) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.affineChartwiseBaseChange_tensor (w : g' ≫ f = f' ≫ g)
+    (E K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (hE : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X E) (hK : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X K)
+    (K' : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X')))
+    (hK' : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X' K')
+    (φ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
+    (h : Stacks.AlgebraicGeometry.Space.AffineChartwiseBaseChange B S hS f g f' g' w K K' φ) :
+    Stacks.AlgebraicGeometry.Space.AffineChartwiseBaseChange B S hS f g f' g' w (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj K)
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).obj K')
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom.app (E, K) ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).map φ) := by
   refine ⟨fun U V V' U' _ _ _ _ a b c a' f₀ g₀ f₀' g₀' w₀ ha hb hc hpb h₁ h₂ h₃ ha' => ?_⟩
-  exact (isIso_smallEtaleDerivedBaseChangeComp_representedAffine_iff B S hS f₀ g₀ f₀' g₀' w₀ _
-    (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a _
-      (qcohDerived_smallEtaleDerivedTensor_obj B S hS X E K hE hK)) _
-    (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a' _
-      (qcohDerived_smallEtaleDerivedTensor_obj B S hS X' _ K'
-        (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ g' E hE) hK')) _).mp
-    (isIso_smallEtaleDerivedBaseChangeComp_chart_tensor B S hS g' a a' f₀ g₀ f₀' g₀' w₀ ha' E K hE
+  exact (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_representedAffine_iff B S hS f₀ g₀ f₀' g₀' w₀ _
+    (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a _
+      (Stacks.AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor_obj B S hS X E K hE hK)) _
+    (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a' _
+      (Stacks.AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor_obj B S hS X' _ K'
+        (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ g' E hE) hK')) _).mp
+    (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_chart_tensor B S hS g' a a' f₀ g₀ f₀' g₀' w₀ ha' E K hE
       hK K' hK' φ
-      ((isIso_smallEtaleDerivedBaseChangeComp_representedAffine_iff B S hS f₀ g₀ f₀' g₀' w₀ _
-        (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a K hK) _
-        (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a' K' hK') _).mpr
+      ((Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_representedAffine_iff B S hS f₀ g₀ f₀' g₀' w₀ _
+        (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a K hK) _
+        (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ a' K' hK') _).mpr
         (h.isIso U V V' U' a b c a' f₀ g₀ f₀' g₀' w₀ ha hb hc hpb h₁ h₂ h₃ ha')))
 
 end AlgebraicGeometry.Space

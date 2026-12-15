@@ -119,7 +119,7 @@ two ways, which is why the conclusion is an `HEq`. -/
 theorem bivariantProperPushforwardCap_flat_naturality_of_factors {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) (k : ℤ)
     (hr' : letI : LocallyOfFiniteType h' :=
@@ -146,7 +146,7 @@ theorem bivariantProperPushforwardCap_flat_naturality_of_factors {T T' : Scheme.
     MorphismProperty.of_isPullback sq (P := @LocallyOfFiniteType) inferInstance
   let : Flat h' := MorphismProperty.of_isPullback sq (P := @Flat) inferInstance
   -- The base-change map of the test schemes along `f ≫ g`, and its cartesian squares.
-  set hX : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t :=
+  set hX : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t :=
     bivariantBaseChangeMap (f ≫ g) t h with hXdef
   have hXfst : hX ≫ pullback.fst (f ≫ g) t = pullback.fst (f ≫ g) (h ≫ t) := by
     rw [hXdef, pullbackMap_fst, Category.comp_id]

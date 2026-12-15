@@ -183,8 +183,8 @@ tag is not complete until all of them are in the library; clause 8 is still unpr
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -509,7 +509,7 @@ private instance isFiltered_costructuredArrow_subsetInclusion (V : Opens (TopCat
     ⟨CostructuredArrow.mk (Y := op (g.left.unop ⊓ g'.left.unop))
       (homOfLE (fun z hz ↦ ⟨g.hom.unop.le hz, g'.hom.unop.le hz⟩)).op,
       CostructuredArrow.homMk (homOfLE inf_le_left).op (Subsingleton.elim _ _),
-      CostructuredArrow.homMk (homOfLE inf_le_right).op (Subsingleton.elim _ _), trivial⟩
+      CostructuredArrow.homMk (homOfLE inf_le_right).op (Subsingleton.elim _ _), _root_.trivial⟩
   cocone_maps _ g' _ _ :=
     ⟨g', 𝟙 _, by congr 1; exact CostructuredArrow.hom_ext _ _ (Subsingleton.elim _ _)⟩
   nonempty := ⟨CostructuredArrow.mk (Y := op (⊤ : Opens X)) (homOfLE le_top).op⟩

@@ -31,38 +31,40 @@ This is [Stacks, Tag 08A7] read on polynomials: `H⁰(ℐ(d + 1))` is spanned by
 * [Stacks Project, Tag 08A3](https://stacks.math.columbia.edu/tag/08A3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication (twistSectionMul)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 
-variable {k : Type u} [Field k] {n : ℕ} {X : Scheme.{u}}
-  (φ : X ⟶ projectiveSpaceOverRing n (.of k)) [IsClosedImmersion φ]
+variable {k : Type u} [Field k] {n : ℕ} {X : AlgebraicGeometry.Scheme.{u}}
+  (φ : X ⟶ projectiveSpaceOverRing n (.of k)) [AlgebraicGeometry.IsClosedImmersion φ]
 
 /-- The left unit constraint `𝒪 ⊗ 𝒪(d) ≅ 𝒪(d)` on `ℙⁿ_k`, at the spelling of
 `Stacks.RelativeVeryAmple.tensorModules`. -/
 def twistOverUnitIso (d : ℤ) :
-    Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOver n (Spec (.of k)))
+    Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k)))
         (Stacks.AlgebraicGeometry.PicardBaseChange.unitModule (projectiveSpaceOverRing n (.of k)))
-        (twistOver n (Spec (.of k)) d) ≅ twistOver n (Spec (.of k)) d :=
-  Stacks.AffineClosedUnion.twistUnitIso (twistOver n (Spec (.of k)) d)
+        (twistOver n (AlgebraicGeometry.Spec (.of k)) d) ≅ twistOver n (AlgebraicGeometry.Spec (.of k)) d :=
+  Stacks.AffineClosedUnion.twistUnitIso (twistOver n (AlgebraicGeometry.Spec (.of k)) d)
 
 /-- **Multiplication by a global section `s` of `𝒪(1)` on the twists of the structure sheaf**,
 `𝒪(d) ⟶ 𝒪(d + 1)`: the arrow `𝒪 ⊗ 𝒪(d) ⟶ 𝒪 ⊗ 𝒪(d + 1)` of
 `Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication.twistSectionMul` conjugated by the
 left unit constraints. -/
-def twistOverSectionMul (s : (twistOver n (Spec (.of k)) 1).sections) (d : ℤ) :
-    twistOver n (Spec (.of k)) d ⟶ twistOver n (Spec (.of k)) (d + 1) :=
+def twistOverSectionMul (s : (twistOver n (AlgebraicGeometry.Spec (.of k)) 1).sections) (d : ℤ) :
+    twistOver n (AlgebraicGeometry.Spec (.of k)) d ⟶ twistOver n (AlgebraicGeometry.Spec (.of k)) (d + 1) :=
   (twistOverUnitIso (k := k) d).inv ≫
-    twistSectionMul n (Spec (.of k))
+    twistSectionMul n (AlgebraicGeometry.Spec (.of k))
       (Stacks.AlgebraicGeometry.PicardBaseChange.unitModule (projectiveSpaceOverRing n (.of k)))
         s d ≫
     (twistOverUnitIso (k := k) (d + 1)).hom
@@ -72,26 +74,26 @@ section Monoidal
 attribute [local instance]
   Stacks.AlgebraicGeometry.ProjectiveSpaceSectionFiniteFamily.tensorMonoidal
 
-omit [IsClosedImmersion φ] in
+omit [AlgebraicGeometry.IsClosedImmersion φ] in
 /-- `AlgebraicGeometry.idealTwistIncl` in the monoidal vocabulary: the inclusion of the ideal
 sheaf whiskered by `𝒪(d)`, then the left unit constraint. -/
 theorem idealTwistIncl_eq_whiskerRight (d : ℤ) :
-    idealTwistIncl φ d = idealIncl φ ▷ twistOver n (Spec (.of k)) d ≫ (twistOverUnitIso d).hom :=
+    idealTwistIncl φ d = idealIncl φ ▷ twistOver n (AlgebraicGeometry.Spec (.of k)) d ≫ (twistOverUnitIso d).hom :=
   rfl
 
-omit [IsClosedImmersion φ] in
+omit [AlgebraicGeometry.IsClosedImmersion φ] in
 /-- **Multiplication by a section of `𝒪(1)` commutes with the inclusion `ℐ(d) ⟶ 𝒪(d)`** of the
 twisted ideal sheaf. -/
-theorem twistSectionMul_comp_idealTwistIncl (s : (twistOver n (Spec (.of k)) 1).sections) (d : ℤ) :
-    twistSectionMul n (Spec (.of k)) (kernel (closedImmersionQuotient φ)) s d ≫
+theorem twistSectionMul_comp_idealTwistIncl (s : (twistOver n (AlgebraicGeometry.Spec (.of k)) 1).sections) (d : ℤ) :
+    twistSectionMul n (AlgebraicGeometry.Spec (.of k)) (kernel (closedImmersionQuotient φ)) s d ≫
         idealTwistIncl φ (d + 1) =
       idealTwistIncl φ d ≫ twistOverSectionMul s d := by
-  have h : idealIncl φ ▷ twistOver n (Spec (.of k)) d ≫
-        twistSectionMul n (Spec (.of k))
+  have h : idealIncl φ ▷ twistOver n (AlgebraicGeometry.Spec (.of k)) d ≫
+        twistSectionMul n (AlgebraicGeometry.Spec (.of k))
           (Stacks.AlgebraicGeometry.PicardBaseChange.unitModule (projectiveSpaceOverRing n (.of k)))
           s d =
-      twistSectionMul n (Spec (.of k)) (kernel (closedImmersionQuotient φ)) s d ≫
-        idealIncl φ ▷ twistOver n (Spec (.of k)) (d + 1) := by
+      twistSectionMul n (AlgebraicGeometry.Spec (.of k)) (kernel (closedImmersionQuotient φ)) s d ≫
+        idealIncl φ ▷ twistOver n (AlgebraicGeometry.Spec (.of k)) (d + 1) := by
     rw [Stacks.AlgebraicGeometry.ProjectiveSpaceSectionFiniteFamily.twistSectionMul_eq_monoidal,
       Stacks.AlgebraicGeometry.ProjectiveSpaceSectionFiniteFamily.twistSectionMul_eq_monoidal,
       rightUnitor_inv_naturality_assoc, ← whisker_exchange_assoc, Category.assoc,
@@ -103,23 +105,23 @@ end Monoidal
 
 section Linear
 
-variable {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k))
+variable {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The two `k`-module structures on the global sections of a module agree**: restriction of
 scalars along `k ⟶ Γ(Y, 𝒪_Y)` read through `appLE ⊤ ⊤` and through `appTop`. The identity of
 `Γ(M, ⊤)` as a `k`-linear equivalence. -/
 def restrictScalarsOverBaseLinearEquiv (M : Y.Modules) :
     (restrictScalarsOverBase k g).obj
-        ((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).obj M) ≃ₗ[k]
+        ((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).obj M) ≃ₗ[k]
       (globalSectionsOver g).obj M :=
   ((ModuleCat.restrictScalarsCongr (congrArg (fun χ => CommRingCat.Hom.hom
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ χ)) (appLE_top_top_eq_appTop g (by simp)))).app
-    ((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).obj M)).toLinearEquiv
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ χ)) (appLE_top_top_eq_appTop g (by simp)))).app
+    ((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).obj M)).toLinearEquiv
 
 /-- `AlgebraicGeometry.restrictScalarsOverBaseLinearEquiv` is the identity on sections. -/
 theorem restrictScalarsOverBaseLinearEquiv_apply (M : Y.Modules)
     (x : (restrictScalarsOverBase k g).obj
-      ((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).obj M)) :
+      ((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).obj M)) :
     (restrictScalarsOverBaseLinearEquiv g M x : Γ(M, ⊤)) = x :=
   rfl
 
@@ -130,51 +132,51 @@ end Linear
 writes it rather than `((d + 1 : ℕ) : ℤ)`. -/
 abbrev formsLinearEquivTwistOverSectionsSucc (A : Type u) [CommRing A] (n d : ℕ) :
     MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A (d + 1) ≃ₗ[A]
-      (globalSectionsOver (projectiveSpaceOverRing n (.of A) ↘ Spec (.of A))).obj
-        (twistOver n (Spec (.of A)) ((d : ℤ) + 1)) :=
+      (globalSectionsOver (projectiveSpaceOverRing n (.of A) ↘ AlgebraicGeometry.Spec (.of A))).obj
+        (twistOver n (AlgebraicGeometry.Spec (.of A)) ((d : ℤ) + 1)) :=
   formsLinearEquivTwistOverSections A n (d + 1)
 
 /-- The `k`-linear map `H⁰(ℐ(d + 1)) ⟶ k[T]` sending a global section of the twisted ideal sheaf
 to the form of degree `d + 1` it defines. -/
 private def idealTwistSectionsToForms (d : ℕ) :
-    cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+    cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
         (projectiveTwist n (kernel (closedImmersionQuotient φ)) ((d : ℤ) + 1)) 0 →ₗ[k]
       MvPolynomial (Fin (n + 1)) k :=
   (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k (d + 1)).subtype ∘ₗ
     (formsLinearEquivTwistOverSectionsSucc k n d).symm.toLinearMap ∘ₗ
-    (restrictScalarsOverBaseLinearEquiv (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
-      (twistOver n (Spec (.of k)) ((d : ℤ) + 1))).toLinearMap ∘ₗ
-    (cohomologyOverFieldZeroLinearIso k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
-      (twistOver n (Spec (.of k)) ((d : ℤ) + 1))).hom.hom ∘ₗ
-    (cohomologyOverFieldMap k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+    (restrictScalarsOverBaseLinearEquiv (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
+      (twistOver n (AlgebraicGeometry.Spec (.of k)) ((d : ℤ) + 1))).toLinearMap ∘ₗ
+    (cohomologyOverFieldZeroLinearIso k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
+      (twistOver n (AlgebraicGeometry.Spec (.of k)) ((d : ℤ) + 1))).hom.hom ∘ₗ
+    (cohomologyOverFieldMap k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
       (idealTwistIncl φ ((d : ℤ) + 1)) 0).hom
 
 /-- `AlgebraicGeometry.idealTwistSectionsToForms` computed on global sections of the twists. -/
-private theorem idealTwistSectionsToForms_apply {X' : Scheme.{u}}
-    (ψ : X' ⟶ projectiveSpaceOverRing n (.of k)) [IsClosedImmersion ψ] (d : ℕ)
-    (x : cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+private theorem idealTwistSectionsToForms_apply {X' : AlgebraicGeometry.Scheme.{u}}
+    (ψ : X' ⟶ projectiveSpaceOverRing n (.of k)) [AlgebraicGeometry.IsClosedImmersion ψ] (d : ℕ)
+    (x : cohomologyOverField k (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
       (projectiveTwist n (kernel (closedImmersionQuotient ψ)) ((d : ℤ) + 1)) 0) :
     (idealTwistSectionsToForms ψ d x : MvPolynomial (Fin (n + 1)) k) =
       ((formsLinearEquivTwistOverSectionsSucc k n d).symm
-        (restrictScalarsOverBaseLinearEquiv (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+        (restrictScalarsOverBaseLinearEquiv (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
           _ ((idealTwistIncl ψ ((d : ℤ) + 1)).app ⊤
             ((cohomologyOverFieldZeroLinearIso k
-              (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) _).hom x))) :
+              (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) _).hom x))) :
         MvPolynomial (Fin (n + 1)) k) :=
   congrArg (fun y => ((formsLinearEquivTwistOverSectionsSucc k n d).symm
-    (restrictScalarsOverBaseLinearEquiv (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) _ y) :
+    (restrictScalarsOverBaseLinearEquiv (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) _ y) :
       MvPolynomial (Fin (n + 1)) k))
     (cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap k
-      (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) (idealTwistIncl ψ ((d : ℤ) + 1)) x)
+      (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) (idealTwistIncl ψ ((d : ℤ) + 1)) x)
 
 /-- Every form of degree `d + 1` whose section pulls back to zero on `X` is the image under
 `AlgebraicGeometry.idealTwistSectionsToForms` of a global section of `ℐ(d + 1)`. -/
 private theorem exists_idealTwistSectionsToForms_eq (d : ℕ)
     (b : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k (d + 1))
-    (hb : pullbackGlobalSections φ (twistOver n (Spec (.of k)) ((d + 1 : ℕ) : ℤ))
+    (hb : pullbackGlobalSections φ (twistOver n (AlgebraicGeometry.Spec (.of k)) ((d + 1 : ℕ) : ℤ))
       (formsLinearEquivTwistOverSections k n (d + 1) b) = 0) :
     ∃ x, idealTwistSectionsToForms φ d x = b := by
-  let f := projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)
+  let f := projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)
   let F := kernel (closedImmersionQuotient φ)
   let Z := fun M : (projectiveSpaceOverRing n (.of k)).Modules =>
     cohomologyOverFieldZeroLinearIso k f M
@@ -197,9 +199,9 @@ private theorem map_idealTwistSectionsToForms_mulSectionsSpan_le (d : ℕ) :
         {x | ∃ (p : MvPolynomial (Fin (n + 1)) k)
           (c : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d),
           p ∈ MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k 1 ∧
-          pullbackGlobalSections φ (twistOver n (Spec (.of k)) (d : ℤ))
+          pullbackGlobalSections φ (twistOver n (AlgebraicGeometry.Spec (.of k)) (d : ℤ))
             (formsLinearEquivTwistOverSections k n d c) = 0 ∧ x = p * c} := by
-  let f := projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)
+  let f := projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)
   let F := kernel (closedImmersionQuotient φ)
   let Z := fun M : (projectiveSpaceOverRing n (.of k)).Modules =>
     cohomologyOverFieldZeroLinearIso k f M
@@ -217,13 +219,13 @@ private theorem map_idealTwistSectionsToForms_mulSectionsSpan_le (d : ℕ) :
     Nat.add_comm 1 d ▸ SetLike.mul_mem_graded hp c.property
   refine Submodule.subset_span ⟨p, c, hp, by rwa [hc], ?_⟩
   have h2 := cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap k f
-    (twistSectionMul n (Spec (.of k)) F s d) a
+    (twistSectionMul n (AlgebraicGeometry.Spec (.of k)) F s d) a
   have h3 : (idealTwistIncl φ ((d : ℤ) + 1)).app ⊤
-      ((twistSectionMul n (Spec (.of k)) F s d).app ⊤ ((Z _).hom a)) =
+      ((twistSectionMul n (AlgebraicGeometry.Spec (.of k)) F s d).app ⊤ ((Z _).hom a)) =
         (twistOverSectionMul s (d : ℤ)).app ⊤ t := by
-    have h := congrArg (fun g => Scheme.Modules.Hom.app g ⊤ ((Z _).hom a))
+    have h := congrArg (fun g => AlgebraicGeometry.Scheme.Modules.Hom.app g ⊤ ((Z _).hom a))
       (twistSectionMul_comp_idealTwistIncl φ s d)
-    simp only [Scheme.Modules.Hom.comp_app] at h
+    simp only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app] at h
     exact h
   have h4 := hmul c hpc
   rw [hc] at h4
@@ -232,7 +234,7 @@ private theorem map_idealTwistSectionsToForms_mulSectionsSpan_le (d : ℕ) :
   rw [idealTwistSectionsToForms_apply]
   change (((formsLinearEquivTwistOverSectionsSucc k n d).symm
     ((idealTwistIncl φ ((d : ℤ) + 1)).app ⊤ ((Z _).hom
-      ((cohomologyOverFieldMap k f (twistSectionMul n (Spec (.of k)) F s d) 0) a)))) :
+      ((cohomologyOverFieldMap k f (twistSectionMul n (AlgebraicGeometry.Spec (.of k)) F s d) 0) a)))) :
         MvPolynomial (Fin (n + 1)) k) = p * c
   rw [h2, h3, h4]
   exact congrArg Subtype.val ((formsLinearEquivTwistOverSectionsSucc k n d).symm_apply_apply
@@ -245,13 +247,13 @@ degree `d` whose sections pull back to zero on `X`. -/
 theorem mem_span_mul_of_isMRegular (d : ℕ)
     (hreg : IsMRegular k n (kernel (closedImmersionQuotient φ)) d)
     (b : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k (d + 1))
-    (hb : pullbackGlobalSections φ (twistOver n (Spec (.of k)) ((d + 1 : ℕ) : ℤ))
+    (hb : pullbackGlobalSections φ (twistOver n (AlgebraicGeometry.Spec (.of k)) ((d + 1 : ℕ) : ℤ))
       (formsLinearEquivTwistOverSections k n (d + 1) b) = 0) :
     (b : MvPolynomial (Fin (n + 1)) k) ∈ Submodule.span k
       {x | ∃ (p : MvPolynomial (Fin (n + 1)) k)
         (c : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d),
         p ∈ MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k 1 ∧
-        pullbackGlobalSections φ (twistOver n (Spec (.of k)) (d : ℤ))
+        pullbackGlobalSections φ (twistOver n (AlgebraicGeometry.Spec (.of k)) (d : ℤ))
           (formsLinearEquivTwistOverSections k n d c) = 0 ∧ x = p * c} := by
   obtain ⟨x, hx⟩ := exists_idealTwistSectionsToForms_eq φ d b hb
   rw [← hx]
@@ -263,3 +265,4 @@ theorem mem_span_mul_of_isMRegular (d : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

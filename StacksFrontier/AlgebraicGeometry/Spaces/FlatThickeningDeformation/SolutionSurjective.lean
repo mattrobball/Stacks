@@ -45,11 +45,12 @@ conormal map is inverse to the map of kernels induced by the isomorphism. Hence,
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section GenericKernel
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w'
@@ -110,7 +111,7 @@ end Deformation.ToposThickening.RingedToposExtensionProblem
 
 section GenericFactorization
 
-open Deformation Deformation.ToposThickening AlgebraicGeometry
+open Deformation Deformation.ToposThickening _root_.AlgebraicGeometry
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
@@ -139,30 +140,30 @@ the inclusion of the kernel `𝒩` of `𝒪'`, then the image of a section `x` i
 `isCompatible_transportKernel_of_factorization`.) -/
 theorem idealImage_ofBaseAlgebraExtension_of_factorization (Q₀ : AlgebraExtension a₁ N)
     (φ : G ⟶ N)
-    (cS : f.toToposHom.inverseImage.obj (Sheaf.moduleSheaf
+    (cS : f.toToposHom.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf E.extension)
         ((SheafOfModules.restrictScalars ((sheafCompose D.J
           (forget₂ CommRingCat.{w₂} RingCat.{w₂})).map E.reduction)).obj M)) ⟶
-      (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
           X.O)).obj G)
-    (φS : (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+    (φS : (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
         X.O)).obj G ⟶
-      (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
           X.O)).obj N)
-    (ιS : (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+    (ιS : (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
         X.O)).obj N ⟶ X.forgetRing.obj Q₀.extension)
     (h : f.toToposHom.inverseImage.map E.inclSheafSets ≫ X.forgetRing.map (θ.inv ≫ Q₀.algebraMap) =
       cS ≫ φS ≫ ιS)
     (hc : ∀ (U : X.Cᵒᵖ) (x : (inverseImageExtensionIdeal f (M := M)).val.obj U),
-      (Sheaf.sectionsFunctor X.J U).map cS x = c.val.app U x)
-    (hφ : ∀ (U : X.Cᵒᵖ) (m : G.val.obj U), (Sheaf.sectionsFunctor X.J U).map φS m = φ.val.app U m)
-    (hι : ∀ (U : X.Cᵒᵖ) (m : N.val.obj U), (Sheaf.sectionsFunctor X.J U).map ιS m = Q₀.incl m)
+      (CategoryTheory.Sheaf.sectionsFunctor X.J U).map cS x = c.val.app U x)
+    (hφ : ∀ (U : X.Cᵒᵖ) (m : G.val.obj U), (CategoryTheory.Sheaf.sectionsFunctor X.J U).map φS m = φ.val.app U m)
+    (hι : ∀ (U : X.Cᵒᵖ) (m : N.val.obj U), (CategoryTheory.Sheaf.sectionsFunctor X.J U).map ιS m = Q₀.incl m)
     (U : X.Cᵒᵖ) (x : (inverseImageExtensionIdeal f (M := M)).val.obj U) :
     (RingedToposExtensionProblem.ofBaseAlgebraExtension f E G c).idealImage θ Q₀ x =
       Q₀.incl (φ.val.app U (c.val.app U x)) :=
   (idealImage_ofBaseAlgebraExtension f E G c θ Q₀ U x).trans
-    ((congrArg (fun ψ ↦ (Sheaf.sectionsFunctor X.J U).map ψ x) h).trans
-      ((congrArg (fun y ↦ (Sheaf.sectionsFunctor X.J U).map ιS y)
+    ((congrArg (fun ψ ↦ (CategoryTheory.Sheaf.sectionsFunctor X.J U).map ψ x) h).trans
+      ((congrArg (fun y ↦ (CategoryTheory.Sheaf.sectionsFunctor X.J U).map ιS y)
         ((hφ U _).trans (congrArg (φ.val.app U) (hc U x)))).trans (hι U _)))
 
 /-- **A map from `𝒢` to the kernel of an extension isomorphic to a solution is invertible**, for
@@ -175,24 +176,24 @@ theorem isIso_of_factorization_of_iso_extension
     (Q : RingedToposExtensionProblem.CompatibleFirstOrderThickening
       (RingedToposExtensionProblem.ofBaseAlgebraExtension f E G c))
     (F : AlgebraExtension a₁ N) (κ : G ⟶ N)
-    (cS : f.toToposHom.inverseImage.obj (Sheaf.moduleSheaf
+    (cS : f.toToposHom.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf E.extension)
         ((SheafOfModules.restrictScalars ((sheafCompose D.J
           (forget₂ CommRingCat.{w₂} RingCat.{w₂})).map E.reduction)).obj M)) ⟶
-      (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
           X.O)).obj G)
-    (φS : (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+    (φS : (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
         X.O)).obj G ⟶
-      (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
           X.O)).obj N)
-    (ιS : (Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
+    (ιS : (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj
         X.O)).obj N ⟶ X.forgetRing.obj F.extension)
     (h : f.toToposHom.inverseImage.map E.inclSheafSets ≫ X.forgetRing.map (θ.inv ≫ F.algebraMap) =
       cS ≫ φS ≫ ιS)
     (hc : ∀ (U : X.Cᵒᵖ) (x : (inverseImageExtensionIdeal f (M := M)).val.obj U),
-      (Sheaf.sectionsFunctor X.J U).map cS x = c.val.app U x)
-    (hφ : ∀ (U : X.Cᵒᵖ) (m : G.val.obj U), (Sheaf.sectionsFunctor X.J U).map φS m = κ.val.app U m)
-    (hι : ∀ (U : X.Cᵒᵖ) (m : N.val.obj U), (Sheaf.sectionsFunctor X.J U).map ιS m = F.incl m)
+      (CategoryTheory.Sheaf.sectionsFunctor X.J U).map cS x = c.val.app U x)
+    (hφ : ∀ (U : X.Cᵒᵖ) (m : G.val.obj U), (CategoryTheory.Sheaf.sectionsFunctor X.J U).map φS m = κ.val.app U m)
+    (hι : ∀ (U : X.Cᵒᵖ) (m : N.val.obj U), (CategoryTheory.Sheaf.sectionsFunctor X.J U).map ιS m = F.incl m)
     (φ : F.extension ≅ Q.extension) (hr : φ.hom ≫ Q.reduction = F.reduction)
     (hb : θ.inv ≫ F.algebraMap ≫ φ.hom = Q.baseMap) : IsIso κ :=
   RingedToposExtensionProblem.isIso_of_iso_extension_of_universal hcu Q θ F κ
@@ -205,11 +206,12 @@ end GenericKernel
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-open _root_.Deformation.ToposThickening.RingedToposExtensionProblem
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem
 open Stacks.Sheaves.ToposPushforward
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   {hZ : IsFirstOrderThickening B S hS Y' Z.val} {X : AlgebraicSpaces B S hS}
   {f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)}
@@ -425,3 +427,4 @@ theorem classesEquiv_apply (hf : IsFlat B S hS f.hom) (D : Classes f) :
 end Bijective
 
 end AlgebraicGeometry.Space.FlatThickeningDeformation
+end Stacks

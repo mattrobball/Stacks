@@ -64,15 +64,17 @@ from a conservative family of such functors.  Neither step mentions algebraic sp
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (x : GeometricPoint B S hS X.obj)
 
 /-- **The fibre of the structure map at a geometric point is a local ring homomorphism.** It is
@@ -160,3 +162,4 @@ theorem smallEtaleRingedToposHom_isLocallyRinged :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

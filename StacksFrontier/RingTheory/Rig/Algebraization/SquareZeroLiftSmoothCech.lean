@@ -29,11 +29,12 @@ localizations of the `S`-module `M = Derivation R S (S ⊗[R] N)` and of its bas
   is `(d y - x ⊗ 1, -d x)` for families `y` on singletons and `x` on pairs.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -407,3 +408,4 @@ theorem exists_family_correction (D : FamTerm (derH N f S) 2) (E : FamTerm (derV
 end Rig.SquareZeroLift
 
 end
+end Stacks

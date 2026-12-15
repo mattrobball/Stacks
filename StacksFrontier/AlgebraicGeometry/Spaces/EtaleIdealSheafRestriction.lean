@@ -95,18 +95,20 @@ of scalars occurs.
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U X : AlgebraicSpaces B S hS}
 
 /-- **The defining ideal of an inverse image is the defining ideal of the postcomposed chart.**
@@ -254,3 +256,4 @@ theorem etaleIdealSheafRestrictionIso_comp {V : AlgebraicSpaces B S hS} (ψ : V 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -59,13 +59,15 @@ extension of a good free module by it, hence good (Tag 0FSC at goodness). Finall
 * [Stacks Project, Tag 0FSD](https://stacks.math.columbia.edu/tag/0FSD)
 * [Stacks Project, Tag 0FSG](https://stacks.math.columbia.edu/tag/0FSG)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets DifferentialGradedModule DifferentialGradedAlgebra
 
@@ -249,3 +251,4 @@ end Tag
 end SheafOfModules
 
 end
+end Stacks

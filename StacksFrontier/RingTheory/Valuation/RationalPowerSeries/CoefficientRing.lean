@@ -54,6 +54,7 @@ locally finite families of coefficients, realised inside the Hahn series ring
 * [Stacks Project, Tag 0CB8](https://stacks.math.columbia.edu/tag/0CB8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-- **Stacks 0CB8.** Finite sums `∑ a_α t^α` with `α` ranging over nonnegative rationals,
@@ -348,3 +349,4 @@ theorem single_mul_shiftDown_eq {k : Type*} [Field k]
 end RationalPowerSeries
 
 end
+end Stacks

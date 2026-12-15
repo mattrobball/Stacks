@@ -90,15 +90,17 @@ not proved here: see the module documentation of
 * [Stacks Project, Tag 0CIT](https://stacks.math.columbia.edu/tag/0CIT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -124,8 +126,8 @@ theorem hasPropertyOnEveryEtaleSmoothDiagram_congr_twoIso
     ((diagramCone B S hS f'.hom a.hom b.hom h η).reindexSnd ε.symm).iso hb ?_
   intro Q hQ k
   -- and each 2-fibre product of `(b, f)` is reindexed forwards into one of `(b, f')`
-  exact hk (Q.reindexSnd ε) (Bicategory.isTwoFibreProduct_reindexSnd ε hQ)
-    (Bicategory.TwoCommSq.PreHom.reindexSnd
+  exact hk (Q.reindexSnd ε) (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd ε hQ)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.reindexSnd
       (T := diagramCone B S hS f'.hom a.hom b.hom h η) (S := Q) ε k)
 
 /-- **The property of Stacks 0CIG induced by a property of morphisms of algebraic spaces is
@@ -202,3 +204,4 @@ theorem isUnramified_of_equivalence_of_isRepresentableByAlgebraicSpaces
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -41,11 +41,11 @@ graded pieces (`Stacks.Cech.Hypercohomology.gradedPairing`). This is how the ide
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing sectionsPresheafFunctor)
 open Stacks.Cech.LinearCupProduct (ComplexPairing tensorPresheafModules)
-open StacksDraft.StupidTruncation
+open _root_.Stacks.StacksDraft.StupidTruncation
 open Stacks.Cohomology.RightDerivedBoundary (toSC)
 
 universe u

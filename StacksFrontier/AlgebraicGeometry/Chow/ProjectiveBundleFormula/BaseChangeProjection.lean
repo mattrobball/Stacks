@@ -65,8 +65,8 @@ theorem bundleProjection_eq_of_isIso (C : ChowSituation.{u}) {U Q P : Scheme.{u}
       n hqn hπ ψ rfl hψs k α]
 
 variable (C : ChowSituation.{u}) {X U Q : Scheme.{u}} (E : X.Modules) (n : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
   (sU : U ⟶ C.S) [LocallyOfFiniteType sU] (sQ : Q ⟶ C.S) [LocallyOfFiniteType sQ]
   (g : U ⟶ X) (q : Q ⟶ U) [LocallyOfFiniteType q] [Flat q] [IsProper q] (hq : q ≫ sU = sQ)
   (hqn : AlgebraicGeometry.RelativeDimension q n) (h : Q ⟶ bundle E)
@@ -82,9 +82,9 @@ theorem bundleProjection_of_isPullback (hsq : IsPullback q h g (bundleProj E))
     bundleProjection C sU sQ q hq n hqn (invCap C sQ L) s k m hkm α =
       if hsn : s = n then chowGroupCast C sU (by subst hsn; omega) α else 0 := by
   set E' := (Scheme.Modules.pullback g).obj E
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' (n + 1) :=
-    isFiniteLocallyFreeOfRank_pullback g E (n + 1)
-  let := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E' (n + 1)
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' (n + 1) :=
+    AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g E (n + 1)
+  let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E' (n + 1)
   let := flat_bundleProj E' n
   let := locallyOfFiniteType_bundleProj E' n
   have hP' := isPullback_bundleBaseChangeHom g E E' (Iso.refl _)

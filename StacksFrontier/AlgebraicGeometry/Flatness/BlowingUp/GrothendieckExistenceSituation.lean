@@ -44,13 +44,15 @@ given by `AlgebraicGeometry.SheafOfModules.moduleSheafOfModules`.
 * [Stacks Project, Tag 0DIB](https://stacks.math.columbia.edu/tag/0DIB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing data of Grothendieck's existence theorem for modules: an inverse system of rings
 with surjective, locally nilpotent transitions, a separated scheme of finite presentation over the
@@ -65,15 +67,15 @@ structure ExistenceSituation where
     Function.Surjective (system.map (homOfLE (Nat.le_succ n)).op).hom
   /-- The kernels of those transition maps are locally nilpotent. -/
   transition_locallyNilpotent (n : ℕ) :
-    (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent
+    (Ideal.LocallyNilpotent (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom))
   /-- The scheme over the inverse-limit ring. -/
   X : Over (limitBase system)
   /-- The scheme is separated over the inverse-limit ring. -/
-  [separated : IsSeparated X.hom]
+  [separated : AlgebraicGeometry.IsSeparated X.hom]
   /-- The scheme is of finite presentation over the inverse-limit ring. -/
   finitePresentation : FinitePresentation X.hom
   /-- Each base change is a closed subscheme of the scheme. -/
-  closedSchemeProjection (n : ℕ) : IsClosedImmersion (schemeProjection system X n)
+  closedSchemeProjection (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (schemeProjection system X n)
   /-- The canonical inclusion of the base change at level `n` into the one at level `n + 1`. -/
   transitionScheme (n : ℕ) : schemeAt system X n ⟶ schemeAt system X (n + 1)
   /-- The transition morphism lies over the scheme. -/
@@ -93,14 +95,15 @@ structure ExistenceSituation where
   /-- Each sheaf has proper support over the affine base at its level: its support is the
   underlying set of a closed subscheme which is proper over that base. -/
   properSupport (n : ℕ) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ schemeAt system X n), IsClosedImmersion i ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ schemeAt system X n), AlgebraicGeometry.IsClosedImmersion i ∧
       Set.range i = RingedSpace.ModuleSheaf.supp
         (SheafOfModules.moduleSheafOfModules (F n)) ∧
-      IsProper (i ≫ pullback.snd X.hom (baseProjection system n))
+      AlgebraicGeometry.IsProper (i ≫ pullback.snd X.hom (baseProjection system n))
   /-- The comparison isomorphism: the pullback of the sheaf at level `n + 1` is the sheaf at
   level `n`. -/
-  φ (n : ℕ) : (Scheme.Modules.pullback (transitionScheme n)).obj (F (n + 1)) ≅ F n
+  φ (n : ℕ) : (AlgebraicGeometry.Scheme.Modules.pullback (transitionScheme n)).obj (F (n + 1)) ≅ F n
 
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

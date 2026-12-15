@@ -47,13 +47,15 @@ clause of Stacks 0EQG.
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -90,7 +92,7 @@ theorem isAffineHom_torsorOfInvertibleProjection :
 include hL in
 /-- Every point of `X` lies in the image of an affine étale chart over which `ℒ` is trivial. -/
 theorem exists_affine_trivializing_chart (x : points D.site D.base D.base_mem X) :
-    ∃ V : SmallEtale D.site D.base D.base_mem X, IsAffine (chartScheme V) ∧
+    ∃ V : SmallEtale D.site D.base D.base_mem X, AlgebraicGeometry.IsAffine (chartScheme V) ∧
       Nonempty (L.over V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over V)) ∧
       x ∈ Set.range (pointsMap D.site D.base D.base_mem
         (yoneda.obj ((SmallEtale.toOver D.site D.base D.base_mem X).obj V)) V.obj.hom) := by
@@ -114,7 +116,7 @@ theorem exists_affine_trivializing_chart (x : points D.site D.base D.base_mem X)
 
 section Chart
 
-variable (V : SmallEtale D.site D.base D.base_mem X) [IsAffine (chartScheme V)]
+variable (V : SmallEtale D.site D.base D.base_mem X) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- The morphism `Spec 𝒜(V) ⟶ T` over an affine chart `V`. -/
 abbrev torsorOfInvertibleChartToSpace :
@@ -169,13 +171,13 @@ soon as it holds for `Spec 𝒜(V) ⟶ V` at every affine étale chart `V` trivi
 theorem torsorOfInvertibleProjection_of_trivializingChart
     (P : MorphismProperty (AlgebraicSpaces D.site D.base D.base_mem))
     [P.IsLocalAtTarget (Topology.fppf.precoverage.{u, u + 1} D.site D.base D.base_mem)]
-    (hP : ∀ (V : SmallEtale D.site D.base D.base_mem X) [IsAffine (chartScheme V)],
+    (hP : ∀ (V : SmallEtale D.site D.base D.base_mem X) [AlgebraicGeometry.IsAffine (chartScheme V)],
       Nonempty (L.over V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over V)) →
         P (ObjectProperty.homMk (yoneda.map (torsorOfInvertibleChartHom D p hp L hL V)) :
           representedAlgebraicSpace D.site D.base D.base_mem _ ⟶
             representedAlgebraicSpace D.site D.base D.base_mem V.obj.left)) :
     P (torsorOfInvertibleProjection D p hp L hL) := by
-  let I := {V : SmallEtale D.site D.base D.base_mem X // IsAffine (chartScheme V) ∧
+  let I := {V : SmallEtale D.site D.base D.base_mem X // AlgebraicGeometry.IsAffine (chartScheme V) ∧
     Nonempty (L.over V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over V))}
   let Yi : I → AlgebraicSpaces D.site D.base D.base_mem := fun i =>
     representedAlgebraicSpace D.site D.base D.base_mem i.val.obj.left
@@ -195,7 +197,7 @@ theorem torsorOfInvertibleProjection_of_trivializingChart
   refine (MorphismProperty.IsLocalAtTarget.iff_of_forall_pullbackSnd (P := P) hR).2
     fun g _ hg => ?_
   obtain ⟨i⟩ := hg
-  have : IsAffine (chartScheme i.val) := i.property.1
+  have : AlgebraicGeometry.IsAffine (chartScheme i.val) := i.property.1
   have sq := isPullback_torsorOfInvertible_chart_algebraicSpaces D p hp L hL i.val
   refine (P.cancel_left_of_respectsIso sq.isoPullback.hom
     (pullback.snd (torsorOfInvertibleProjection D p hp L hL) (gi i))).1 ?_
@@ -208,7 +210,7 @@ theorem isSmoothOfRelativeDimension_torsorOfInvertibleProjection :
       (torsorOfInvertibleProjection D p hp L hL).hom := by
   refine torsorOfInvertibleProjection_of_trivializingChart D p hp L hL
     (smoothOfRelativeDimensionProperty D.site D.base D.base_mem 1) fun V hV ⟨e⟩ => ?_
-  have : SmoothOfRelativeDimension 1 ((BigFppfOver.toScheme D.site D.base D.base_mem).map
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 ((BigFppfOver.toScheme D.site D.base D.base_mem).map
       (torsorOfInvertibleChartHom D p hp L hL V)) := by
     rw [toScheme_map_affineChartSpecHom]
     exact smoothOfRelativeDimension_specChartMap_laurentAlgebraSheaf D p hp L hL e
@@ -228,3 +230,4 @@ theorem isSurjective_torsorOfInvertibleProjection :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

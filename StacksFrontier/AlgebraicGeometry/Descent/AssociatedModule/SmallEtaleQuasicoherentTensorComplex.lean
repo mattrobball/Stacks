@@ -70,9 +70,10 @@ exactness, K-flatness of pullbacks, and the representative given by Stacks 071Q 
 * [Stacks Project, Tag 03DV](https://stacks.math.columbia.edu/tag/03DV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -93,14 +94,14 @@ See the module docstring for the proof. -/
 theorem isQuasicoherentOnSite_homology_tensorComplex
     (P L : CochainComplex (EtaleModules B S hS) ℤ)
     (hP : Stacks.SheafOfModules.IsKFlat (smallEtaleRingedSite B S hS).O P)
-    (hPq : ∀ n : ℤ, ((HomologicalComplex.homologyFunctor (EtaleModules B S hS)
-      (ComplexShape.up ℤ) n).obj P).IsQuasicoherentOnSite)
-    (hLq : ∀ n : ℤ, ((HomologicalComplex.homologyFunctor (EtaleModules B S hS)
-      (ComplexShape.up ℤ) n).obj L).IsQuasicoherentOnSite)
+    (hPq : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor (EtaleModules B S hS)
+      (ComplexShape.up ℤ) n).obj P)))
+    (hLq : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor (EtaleModules B S hS)
+      (ComplexShape.up ℤ) n).obj L)))
     (n : ℤ) :
-    ((HomologicalComplex.homologyFunctor (EtaleModules B S hS) (ComplexShape.up ℤ) n).obj
+    (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor (EtaleModules B S hS) (ComplexShape.up ℤ) n).obj
       (((Stacks.SheafOfModules.Tensor.tensorComplex (smallEtaleRingedSite B S hS).O).obj P).obj
-        L)).IsQuasicoherentOnSite := by
+        L))) := by
   obtain ⟨P₁, hP₁, hP₁flat, hP₁q, ⟨eP⟩⟩ := exists_etalePullbackComplex_iso B S hS P hPq
   obtain ⟨L₁, hL₁, hL₁flat, hL₁q, ⟨eL⟩⟩ := exists_etalePullbackComplex_iso B S hS L hLq
   let e := tensorComplexQIsoEtalePullback B S hS P L hP P₁ L₁ hP₁ hP₁flat eP eL
@@ -114,3 +115,4 @@ theorem isQuasicoherentOnSite_homology_tensorComplex
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

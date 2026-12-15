@@ -147,7 +147,7 @@ assumes neither of these; see the "what is not done" section of this file. Of th
 hypotheses of the source, only `Surjective f` and `IsAffine Y` are used, together with the
 quasi-compactness contained in `Scheme.IsQuasiAffine`. -/
 theorem isAffine_of_isQuasiAffine_of_isIntegral_appTop (f : Y ⟶ X) [IsFinite f] [Surjective f]
-    [IsAffine Y] [IsNoetherian X] [X.IsQuasiAffine]
+    [IsAffine Y] [AlgebraicGeometry.IsNoetherian X] [X.IsQuasiAffine]
     (h : (Scheme.Hom.appTop f).hom.IsIntegral) : IsAffine X :=
   isAffine_of_isIntegral_appTop f h
 

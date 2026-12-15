@@ -62,9 +62,10 @@ is the one assumed invertible at `N`, transported along `A[k] ⊗_A N ≅ N[k]`.
   [Tag 09LT](https://stacks.math.columbia.edu/tag/09LT).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -96,7 +97,7 @@ def derivedAssocCounit (N : Bimodule A B) (N' : Bimodule B C) :
 
 /-- The component of the comparison: the associators contribute identities. -/
 theorem derivedAssocCounit_app (N : Bimodule A B) (N' : Bimodule B C)
-    (X : HomotopyCategory A) :
+    (X : DifferentialGradedModule.HomotopyCategory A) :
     (derivedAssocCounit N N').app X =
       (derivedTensorFunctor N').map ((derivedTensorFunctorCounit N).app X) ≫
         (derivedTensorFunctorCounit N').app ((tensorHomotopyFunctor N).obj X) := by
@@ -151,7 +152,7 @@ def derivedTensorCompNatTrans (N : Bimodule A B) (N' : Bimodule B C) :
 `N''`, it is the comparison of Tag 0BZ2 for `N` and for `N'` followed by the associativity
 isomorphism. -/
 theorem derivedTensorCompNatTrans_app_comp_counit (N : Bimodule A B) (N' : Bimodule B C)
-    (X : HomotopyCategory A) :
+    (X : DifferentialGradedModule.HomotopyCategory A) :
     (derivedTensorCompNatTrans N N').app ((quasiIsomorphisms' A).Q.obj X) ≫
         (derivedTensorFunctorCounit (compTensor N N')).app X =
       (derivedAssocCounit N N').app X ≫ (ordinaryAssocNatTrans N N').app X :=
@@ -163,7 +164,7 @@ theorem derivedTensorCompNatTrans_app_comp_counit (N : Bimodule A B) (N' : Bimod
 /-- The comparison `derivedTensorCompNatTrans N N'` commutes with the shifts by `ℤ`. -/
 instance derivedTensorCompNatTrans_commShift (N : Bimodule A B) (N' : Bimodule B C) :
     NatTrans.CommShift (derivedTensorCompNatTrans N N') ℤ :=
-  Functor.leftDerivedNatTrans_commShift
+  CategoryTheory.Functor.leftDerivedNatTrans_commShift
     (derivedTensorFunctor N ⋙ derivedTensorFunctor N')
     (derivedTensorFunctor (compTensor N N')) (derivedAssocCounit N N')
     (derivedTensorFunctorCounit (compTensor N N')) (quasiIsomorphisms' A) ℤ
@@ -299,3 +300,4 @@ def derivedTensorFunctorCompTensorIso (N : Bimodule A B) (N' : Bimodule B C)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

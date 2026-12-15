@@ -50,9 +50,10 @@ differential have a difference whose differential is that of the zero derivation
 * [Stacks Project, Tag 06SW](https://stacks.math.columbia.edu/tag/06SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation
 
@@ -299,3 +300,4 @@ public theorem exists_derivationAction_eq_of_sub_residueCompDerivation
 end Deformation
 
 end
+end Stacks

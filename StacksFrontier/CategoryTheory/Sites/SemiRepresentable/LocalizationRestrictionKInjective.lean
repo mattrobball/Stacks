@@ -66,9 +66,10 @@ either functor beyond the ones the two `mapHomologicalComplex` applications alre
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u u' v'
 
@@ -135,3 +136,4 @@ theorem isKInjective_sheafPushforwardContinuous_componentOverForget_ofEq
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

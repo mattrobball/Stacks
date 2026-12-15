@@ -65,9 +65,10 @@ where sheafification is the plus construction, both are instances.
 * [Stacks Project, Tag 00Y1](https://stacks.math.columbia.edu/tag/00Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.SemiRepresentable
 
@@ -389,3 +390,4 @@ end
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

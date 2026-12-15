@@ -38,9 +38,10 @@ can be read as freeness of rank one, since the Picard group of a local ring is t
 * [Stacks Project, Tag 058S](https://stacks.math.columbia.edu/tag/058S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u
 
@@ -100,3 +101,4 @@ theorem Module.Invertible.nonempty_linearEquiv_of_maximalIdeal_adicCompletion {R
   Module.Invertible.free_iff_linearEquiv.mp (inferInstanceAs (Module.Free R M))
 
 end
+end Stacks

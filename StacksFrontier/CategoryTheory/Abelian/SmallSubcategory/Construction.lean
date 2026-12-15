@@ -28,6 +28,7 @@ The closure conditions themselves, and the theorems carrying the tags, are in
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v w u
@@ -183,3 +184,4 @@ theorem small_fullSubcat (E : 𝒜 → 𝒜) (A : S → 𝒜) :
   exact small_map (fullSubcatEquiv E A)
 
 end AbClosureConstr
+end Stacks

@@ -48,7 +48,8 @@ two topoi of sheaves.
 
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -175,9 +176,9 @@ over `S` into the big h category over `S` is cocontinuous for the two topologies
 public theorem isCocontinuous_inclusion :
     (inclusion B S hS).IsCocontinuous (topology B S hS) (BigHOver.topology B S hS) :=
   have : (toSchemes B S hS).IsCocontinuous (topology B S hS) B.topology :=
-    Functor.isCocontinuous_toGrothendieck_of_forall_pullback _ _ _
+    CategoryTheory.Functor.isCocontinuous_toGrothendieck_of_forall_pullback _ _ _
       (generate_pullback_functorPullback_mem B S hS)
-  Functor.isCocontinuous_over _ _ _
+  CategoryTheory.Functor.isCocontinuous_over _ _ _
 
 /-- Every object of a big h site carries a chosen covering family all of whose members are
 affine. -/
@@ -213,7 +214,7 @@ private theorem exists_isCovering_isAffine (B : BigHSite.{u}) (T : B.Schemes) :
         rw [Scheme.presieve₀_mem_precoverage_iff]
         exact ⟨hcover, hopen⟩ }
   have hV : IsHCovering V.X V.f := ⟨fun _ ↦ inferInstance, IsPHCovering.of_openCover V⟩
-  have hsmall : ∀ i, (V.X i).size < B.cutoff :=
+  have hsmall : ∀ i, (AlgebraicGeometry.Scheme.size (V.X i)) < B.cutoff :=
     fun i ↦ Scheme.size_lt_of_isOpenImmersion (V.f i) T.property
   let W : PreZeroHypercover.{u + 1} T :=
     { I₀ := V.I₀
@@ -223,7 +224,7 @@ private theorem exists_isCovering_isAffine (B : BigHSite.{u}) (T : B.Schemes) :
   obtain ⟨⟨T', G⟩, hG, hT, hcomb⟩ := B.covering_representative ⟨T, W⟩ hW
   cases hT
   refine ⟨G, hG, fun j ↦ ?_⟩
-  obtain ⟨-, β, hY, -⟩ : PreZeroHypercover.CombinatoriallyEquivalent W G := hcomb
+  obtain ⟨-, β, hY, -⟩ : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent W G := hcomb
   rw [hY j]
   exact (hE' (β j)).2
 
@@ -273,14 +274,14 @@ private theorem coverPreserving_inclusion (B : BigHSite.{u}) (S : Scheme.{u})
     have : IsAffine (D.obj WalkingCospan.right) := hF WalkingCospan.right
     have : IsAffine (D.obj WalkingCospan.one) := hF WalkingCospan.one
     have hlim : IsAffine (limit D) := by
-      have : IsAffine (pullback (D.map WalkingCospan.Hom.inl)
+      have : IsAffine (Limits.pullback (D.map WalkingCospan.Hom.inl)
           (D.map WalkingCospan.Hom.inr)) := inferInstance
       exact IsAffine.of_isIso (HasLimit.isoOfNatIso (diagramIsoCospan D)).hom
     exact IsAffine.of_isIso (preservesLimitIso (BigHOver.toScheme B S hS) F).hom
   have : HasLimitsOfShape WalkingCospan (BigAffineH B S hS) := inferInstance
   have : HasPullbacks (BigAffineH B S hS) := inferInstance
   have : PreservesLimitsOfShape WalkingCospan (inclusion B S hS) := by infer_instance
-  apply coverPreserving_of_generators (inclusion B S hS) (precoverage B S hS)
+  apply CategoryTheory.coverPreserving_of_generators (inclusion B S hS) (precoverage B S hS)
     (BigHOver.topology B S hS)
   intro X R hR
   obtain ⟨E, rfl, hE⟩ := hR
@@ -320,7 +321,7 @@ public instance isDenseSubsite_inclusion :
     exact (topology B S hS).top_mem U'
   have := isCocontinuous_inclusion B S hS
   have := isCoverDense_inclusion B S hS
-  exact Functor.isDenseSubsite_of_isCocontinuous (inclusion B S hS) (topology B S hS)
+  exact CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous (inclusion B S hS) (topology B S hS)
     (BigHOver.topology B S hS) (coverPreserving_inclusion B S hS) hfaithful hfull
 
 /-- The equivalence of sheaf categories attached to the dense subsite, for an arbitrary target
@@ -345,3 +346,4 @@ public noncomputable def toposEquivInclusion :
 end BigAffineH
 
 end AlgebraicGeometry
+end Stacks

@@ -135,6 +135,7 @@ ascription is made at the `AlgebraicGeometry.Space.SmallEtale` spelling
 * [Stacks Project, Tag 0D6G](https://stacks.math.columbia.edu/tag/0D6G)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isGrothendieckAbelian_ringSheaf_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -143,9 +144,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -167,7 +169,7 @@ attribute [local instance] hasDerivedCategory_modules hasDerivedCategory_modules
   hasDerivedCategoryStandard_representedSchemeModules
   hasDerivedCategoryStandard_representedSchemeSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : (smallEtaleRingedSite B S hS X.obj X.property).C)
 
 /-- **The reindexing of Stacks 04M0 out of the slice at a chart**, which is
@@ -222,7 +224,7 @@ abbrev chartSchemeSections (Z : (representedSchemeRingedSite B S hS
       ModuleCat.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS
         ((SmallEtale.toOver B S hS X.obj).obj U)).O).obj.obj (op Z)) :=
   representedSchemeReindex B S hS ((SmallEtale.toOver B S hS X.obj).obj U) ⋙
-    SheafOfModules.evaluation.{u}
+    _root_.SheafOfModules.evaluation.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS
         ((SmallEtale.toOver B S hS X.obj).obj U)).O) (op Z)
 
@@ -337,7 +339,7 @@ def derivedChartTransportIso (Z : (representedSchemeRingedSite B S hS
           ((representedSchemeReindex B S hS
               ((SmallEtale.toOver B S hS X.obj).obj U)).mapDerivedCategory ⋙
             Stacks.DerivedFunctor.totalRightDerived
-              (SheafOfModules.evaluation.{u}
+              (_root_.SheafOfModules.evaluation.{u}
                 (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS
                   ((SmallEtale.toOver B S hS X.obj).obj U)).O) (op Z)))) :=
   (derivedChartTransportSectionsIso B S hS X U Z).symm ≪≫
@@ -350,3 +352,4 @@ end ChartTransport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

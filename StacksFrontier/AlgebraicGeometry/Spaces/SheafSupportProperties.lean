@@ -112,9 +112,10 @@ sections agree.  Closedness then only needs one surjective étale chart, which i
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -337,3 +338,4 @@ union of the supports are proved together with the construction of the support, 
 `AlgebraicGeometry.Space.supportOfSection_add_subset` carry the tag at their declarations. -/
 
 end
+end Stacks

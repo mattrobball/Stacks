@@ -28,11 +28,13 @@ symmetric-monoidal constraints of the sheaf tensor product and the multiplicatio
 * [Stacks Project, Tag 01MN](https://stacks.math.columbia.edu/tag/01MN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 open Stacks.SheafOfModules.Invertible
 
@@ -78,3 +80,4 @@ public noncomputable def twistSheafMultiplicationMap
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

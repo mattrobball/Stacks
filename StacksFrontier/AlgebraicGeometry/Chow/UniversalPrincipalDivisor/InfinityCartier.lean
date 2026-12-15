@@ -84,7 +84,7 @@ chart of the two-chart gluing of `ℙ¹_ℤ`. Its source is the same `𝔸¹_S` 
 `Stacks.Chow.affineChart`, because both charts of `ℙ¹_ℤ` have source `Spec ℤ[T]`. -/
 def affineYChart (S : Scheme.{u}) : affineLineOver S ⟶ relativeProjectiveLine S :=
   pullback.lift (pullback.fst _ _)
-    (pullback.snd _ _ ≫ projectiveLineYChart (ULift.{u} ℤ)) (by simp)
+    (pullback.snd _ _ ≫ AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)) (by simp)
 
 /-- The second affine chart lies over `S`. -/
 @[simp]
@@ -98,14 +98,14 @@ along the projection of `ℙ¹_S` to `ℙ¹_ℤ`. -/
 theorem isPullback_affineYChart (S : Scheme.{u}) :
     IsPullback (affineYChart S)
       (pullback.snd (terminal.from S) (terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ))))))
-      (pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))))
-      (projectiveLineYChart (ULift.{u} ℤ)) := by
+      (pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))))
+      (AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)) := by
   refine IsPullback.of_right (h₁₂ := pullback.fst (terminal.from S)
-      (terminal.from (projectiveLine (ULift.{u} ℤ)))) ?_ (pullback.lift_snd _ _ _)
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)))) ?_ (pullback.lift_snd _ _ _)
     (IsPullback.of_hasPullback _ _)
   rw [show affineYChart S ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveLine (ULift.{u} ℤ))) = pullback.fst _ _ from affineYChart_comp S,
-    show projectiveLineYChart (ULift.{u} ℤ) ≫ terminal.from (projectiveLine (ULift.{u} ℤ)) =
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) = pullback.fst _ _ from affineYChart_comp S,
+    show AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ) ≫ terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) =
       terminal.from (Spec (.of (Polynomial (ULift.{u} ℤ)))) from terminal.hom_ext _ _]
   exact IsPullback.of_hasPullback _ _
 
@@ -119,7 +119,7 @@ section of `ℙ¹_S`. -/
 theorem affineLineConstantSection_comp_affineYChart (S : Scheme.{u})
     (e : (⊤_ Scheme.{u}) ⟶ Spec (.of (Polynomial (ULift.{u} ℤ)))) :
     affineLineConstantSection S e ≫ affineYChart S =
-      lineConstantSection S (e ≫ projectiveLineYChart (ULift.{u} ℤ)) := by
+      lineConstantSection S (e ≫ AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)) := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, affineYChart, pullback.lift_fst, affineLineConstantSection,
       pullback.lift_fst, lineConstantSection, pullback.lift_fst]
@@ -129,7 +129,7 @@ theorem affineLineConstantSection_comp_affineYChart (S : Scheme.{u})
 
 /-- The point `∞` of `ℙ¹_ℤ` is the point `0` of `𝔸¹_ℤ`, read in the second chart. -/
 theorem integralAffineZeroSection_comp_projectiveLineYChart :
-    integralAffineZeroSection.{u} ≫ projectiveLineYChart (ULift.{u} ℤ) =
+    integralAffineZeroSection.{u} ≫ AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ) =
       integralInfinitySection.{u} := by
   rw [integralAffineZeroSection, integralInfinitySection, Category.assoc]
 

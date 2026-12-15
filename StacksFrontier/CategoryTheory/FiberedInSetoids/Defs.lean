@@ -36,11 +36,13 @@ equivalence with "fibred category all of whose fibres are groupoids" is availabl
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} {𝒳 : Type u₂} [CategoryTheory.Category.{v₁} 𝒮] [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- **Stacks 04SA.** A functor `p : 𝒳 ⥤ 𝒮` is a *category fibred in setoids* if it is
 fibred in groupoids and each fibre category `p.Fiber S` is a setoid, i.e. thin (its fibres
@@ -48,14 +50,15 @@ are groupoids automatically, by Stacks `003V`). -/
 @[stacks_fixed 04SA]
 class IsFiberedInSetoids (p : 𝒳 ⥤ 𝒮) : Prop where
   /-- `p` is fibred in groupoids (Stacks `003S`). -/
-  isFiberedInGroupoids : p.IsFiberedInGroupoids
+  isFiberedInGroupoids : (IsFiberedInGroupoids p)
   /-- Every fibre category of `p` is thin: between two objects of a fibre there is at most
   one morphism lying over the identity. -/
   fiber_isThin : ∀ S : 𝒮, Quiver.IsThin (p.Fiber S)
 
 /-- The fibres of a category fibred in setoids are groupoids, hence setoids. -/
-theorem IsFiberedInSetoids.fiber_isGroupoid (p : 𝒳 ⥤ 𝒮) [hp : p.IsFiberedInSetoids]
-    (S : 𝒮) : IsGroupoid (p.Fiber S) :=
+theorem IsFiberedInSetoids.fiber_isGroupoid (p : 𝒳 ⥤ 𝒮) [hp : (Functor.IsFiberedInSetoids p)]
+    (S : 𝒮) : CategoryTheory.IsGroupoid (p.Fiber S) :=
   hp.isFiberedInGroupoids.fiber_isGroupoid S
 
 end CategoryTheory.Functor
+end Stacks

@@ -71,15 +71,17 @@ base change, whose ideal on `Bl_I W` is `J.comap b_I` by the definition of
 * [Stacks Project, Tag 0C4P](https://stacks.math.columbia.edu/tag/0C4P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwoStepTower
+open scoped _root_.AlgebraicGeometry
 
-variable {W : Scheme.{u}}
+variable {W : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The strict-transform centre -/
 
@@ -100,34 +102,34 @@ abbrev strictTower (I J : W.IdealSheafData) : blowUp (strictCentre I J) ⟶ W :=
 
 /-- The blow-up in a centre of finite type is proper, being projective
 ([Stacks, Tags 02NS and 01WC]). -/
-theorem isProper_blowUpToBase {I : W.IdealSheafData} (hI : I.IsFiniteType) :
-    IsProper (blowUpToBase I) :=
+theorem isProper_blowUpToBase {I : W.IdealSheafData} (hI : (Scheme.IdealSheafData.IsFiniteType I)) :
+    AlgebraicGeometry.IsProper (blowUpToBase I) :=
   (Stacks.Blowup.isProjective_blowUpToBase I hI).isProper
 
 /-- The blow-up of a quasi-compact scheme in a centre of finite type is quasi-compact. -/
-theorem compactSpace_blowUp [CompactSpace W] {I : W.IdealSheafData} (hI : I.IsFiniteType) :
+theorem compactSpace_blowUp [CompactSpace W] {I : W.IdealSheafData} (hI : (Scheme.IdealSheafData.IsFiniteType I)) :
     CompactSpace (blowUp I) :=
   haveI := isProper_blowUpToBase hI
   compactSpace_of_isProper (blowUpToBase I)
 
 /-- The blow-up of a quasi-separated scheme in a centre of finite type is quasi-separated. -/
 theorem quasiSeparatedSpace_blowUp [QuasiSeparatedSpace W] {I : W.IdealSheafData}
-    (hI : I.IsFiniteType) : QuasiSeparatedSpace (blowUp I) :=
+    (hI : (Scheme.IdealSheafData.IsFiniteType I)) : QuasiSeparatedSpace (blowUp I) :=
   haveI := isProper_blowUpToBase hI
   quasiSeparatedSpace_of_isProper (blowUpToBase I)
 
 /-- The blow-up of a locally Noetherian scheme in a centre of finite type is locally Noetherian:
 the blow-up morphism is of finite type. -/
-theorem isLocallyNoetherian_blowUp [IsLocallyNoetherian W] {I : W.IdealSheafData}
-    (hI : I.IsFiniteType) : IsLocallyNoetherian (blowUp I) :=
+theorem isLocallyNoetherian_blowUp [AlgebraicGeometry.IsLocallyNoetherian W] {I : W.IdealSheafData}
+    (hI : (Scheme.IdealSheafData.IsFiniteType I)) : AlgebraicGeometry.IsLocallyNoetherian (blowUp I) :=
   haveI := isProper_blowUpToBase hI
-  LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase I)
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase I)
 
 /-- On a locally Noetherian scheme every quasi-coherent ideal sheaf is of finite type: its ideal
 on an affine open is an ideal of a Noetherian ring. -/
-theorem isFiniteType_of_isLocallyNoetherian {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (K : X.IdealSheafData) : K.IsFiniteType := fun U ↦
-  haveI := IsLocallyNoetherian.component_noetherian U
+theorem isFiniteType_of_isLocallyNoetherian {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (K : X.IdealSheafData) : (Scheme.IdealSheafData.IsFiniteType K) := fun U ↦
+  haveI := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   (IsNoetherian.noetherian (K.ideal U))
 
 /-- **Projectivity of a two-step blow-up tower.** Over a quasi-compact quasi-separated scheme
@@ -136,29 +138,29 @@ projective in the sense of [Stacks, Tag 01W8]: each blow-up is projective
 ([Stacks, Tag 02NS]) and the composite of projective morphisms to a quasi-compact
 quasi-separated scheme is projective ([Stacks, Tag 0C4P]). -/
 theorem isProjective_comp_blowUpToBase [CompactSpace W] [QuasiSeparatedSpace W]
-    {I : W.IdealSheafData} (hI : I.IsFiniteType) {Z' : (blowUp I).IdealSheafData}
-    (hZ' : Z'.IsFiniteType) :
+    {I : W.IdealSheafData} (hI : (Scheme.IdealSheafData.IsFiniteType I)) {Z' : (blowUp I).IdealSheafData}
+    (hZ' : (Scheme.IdealSheafData.IsFiniteType Z')) :
     IsProjective (blowUpToBase Z' ≫ blowUpToBase I) :=
   IsProjective.comp (Stacks.Blowup.isProjective_blowUpToBase Z' hZ')
     (Stacks.Blowup.isProjective_blowUpToBase I hI)
 
 /-- The total transform `J·𝒪_{Bl_I W}` of a centre of finite type is of finite type. -/
 theorem isFiniteType_comap_blowUpToBase (I : W.IdealSheafData) {J : W.IdealSheafData}
-    (hJ : J.IsFiniteType) : (J.comap (blowUpToBase I)).IsFiniteType :=
+    (hJ : (Scheme.IdealSheafData.IsFiniteType J)) : (Scheme.IdealSheafData.IsFiniteType (J.comap (blowUpToBase I))) :=
   hJ.comap _
 
 /-- Over a locally Noetherian scheme the strict-transform centre of the tower is of finite
 type: the blow-up is locally Noetherian, so every quasi-coherent ideal on it is. -/
-theorem isFiniteType_strictCentre [IsLocallyNoetherian W] {I : W.IdealSheafData}
-    (hI : I.IsFiniteType) (J : W.IdealSheafData) : (strictCentre I J).IsFiniteType :=
+theorem isFiniteType_strictCentre [AlgebraicGeometry.IsLocallyNoetherian W] {I : W.IdealSheafData}
+    (hI : (Scheme.IdealSheafData.IsFiniteType I)) (J : W.IdealSheafData) : (Scheme.IdealSheafData.IsFiniteType (strictCentre I J)) :=
   haveI := isLocallyNoetherian_blowUp hI
   isFiniteType_of_isLocallyNoetherian _
 
 /-- **Projectivity of Hironaka's tower.** Over a Noetherian scheme (quasi-compact,
 quasi-separated and locally Noetherian), the tower blowing up `I` and then the strict transform
 of `V(J)` is projective in the sense of [Stacks, Tag 01W8]. -/
-theorem isProjective_strictTower [CompactSpace W] [QuasiSeparatedSpace W] [IsLocallyNoetherian W]
-    {I : W.IdealSheafData} (hI : I.IsFiniteType) (J : W.IdealSheafData) :
+theorem isProjective_strictTower [CompactSpace W] [QuasiSeparatedSpace W] [AlgebraicGeometry.IsLocallyNoetherian W]
+    {I : W.IdealSheafData} (hI : (Scheme.IdealSheafData.IsFiniteType I)) (J : W.IdealSheafData) :
     IsProjective (strictTower I J) :=
   isProjective_comp_blowUpToBase hI (isFiniteType_strictCentre hI J)
 
@@ -168,7 +170,7 @@ theorem isProjective_strictTower [CompactSpace W] [QuasiSeparatedSpace W] [IsLoc
 theorem disjoint_supportSet_of_sup_eq_top {I J : W.IdealSheafData} (h : I ⊔ J = ⊤) :
     Disjoint I.supportSet J.supportSet := by
   have hs : I.support ⊓ J.support = ⊥ := by
-    rw [← Scheme.IdealSheafData.support_sup, h, Scheme.IdealSheafData.support_top]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.support_sup, h, AlgebraicGeometry.Scheme.IdealSheafData.support_top]
   exact Set.disjoint_iff_inter_eq_empty.2 (congrArg SetLike.coe hs)
 
 /-- When `V(I)` and `V(J)` are disjoint, no point of `V(J) ×_W Bl_I W` lies over the exceptional
@@ -184,12 +186,12 @@ theorem exceptionalComplement_eq_top {I J : W.IdealSheafData}
       I.supportSet := by
     have hx' : (pullback.snd J.subschemeι (blowUpToBase I)).base x ∈
         (I.comap (blowUpToBase I)).support := hx
-    rw [Scheme.IdealSheafData.support_comap] at hx'
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hx'
     exact hx'
   have hJ : (blowUpToBase I).base ((pullback.snd J.subschemeι (blowUpToBase I)).base x) ∈
       J.supportSet := by
-    rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply]
-    have hr := Scheme.IdealSheafData.range_subschemeι J
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
+    have hr := AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι J
     exact (show Set.range J.subschemeι.base ⊆ J.supportSet from hr.le) ⟨_, rfl⟩
   exact Set.disjoint_left.mp h hI hJ
 
@@ -198,8 +200,8 @@ inside `V(J) ×_W Bl_I W` is zero. -/
 theorem strictTransformIdeal_eq_bot {I J : W.IdealSheafData}
     (h : Disjoint I.supportSet J.supportSet) :
     Stacks.StrictTransform.ideal J.subschemeι (blowUpToBase I) (exceptionalIdeal I) = ⊥ := by
-  rw [Stacks.StrictTransform.ideal_eq_ker_ι, exceptionalComplement_eq_top h, ← Scheme.topIso_hom]
-  exact Scheme.Hom.ker_eq_bot_of_isIso _
+  rw [Stacks.StrictTransform.ideal_eq_ker_ι, exceptionalComplement_eq_top h, ← AlgebraicGeometry.Scheme.topIso_hom]
+  exact AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso _
 
 /-- **The strict transform off the crossing.** When `V(I)` and `V(J)` are disjoint, the strict
 transform of `V(J)` along the blow-up in `I` is its total transform: the ideal of
@@ -211,8 +213,8 @@ theorem strictCentre_eq_comap_of_disjoint {I J : W.IdealSheafData}
       (exceptionalIdeal I)).subschemeι := by
     rw [strictTransformIdeal_eq_bot h]
     infer_instance
-  rw [strictCentre, Scheme.Hom.ker_comp_of_isIso, ← pullbackSymmetry_hom_comp_fst,
-    Scheme.Hom.ker_comp_of_isIso]
+  rw [strictCentre, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, ← pullbackSymmetry_hom_comp_fst,
+    AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
   rfl
 
 /-- The strict transform off the crossing, under `I ⊔ J = ⊤`. -/
@@ -223,8 +225,8 @@ theorem strictCentre_eq_comap_of_sup_eq_top {I J : W.IdealSheafData} (h : I ⊔ 
 /-- When `V(I)` and `V(J)` are disjoint and `J` is of finite type, the strict-transform centre is
 of finite type, with no Noetherian hypothesis. -/
 theorem isFiniteType_strictCentre_of_disjoint {I J : W.IdealSheafData}
-    (h : Disjoint I.supportSet J.supportSet) (hJ : J.IsFiniteType) :
-    (strictCentre I J).IsFiniteType := by
+    (h : Disjoint I.supportSet J.supportSet) (hJ : (Scheme.IdealSheafData.IsFiniteType J)) :
+    (Scheme.IdealSheafData.IsFiniteType (strictCentre I J)) := by
   rw [strictCentre_eq_comap_of_disjoint h]
   exact hJ.comap _
 
@@ -274,3 +276,4 @@ theorem strictTowerIso_inv_left_comp {I J : W.IdealSheafData}
 end AlgebraicGeometry.TwoStepTower
 
 end
+end Stacks

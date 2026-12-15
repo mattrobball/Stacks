@@ -47,20 +47,22 @@ statement under two size conditions under which that convention holds.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.Refute07SI
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Injectivity of the transition maps, in any limit situation -/
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
   {V₀ : BigAffineFppf B S hS}
   {e₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V₀) ⟶ A.system.obj (op A.base)}
@@ -73,7 +75,7 @@ tensoring.**  Let `V₀ ⟶ X₀` be an affine étale chart, surjective on point
 and `ℱ₀` quasi-coherent. If the restriction of chart rings tensored with `ℱ₀(V₀)` is injective,
 then so is the transition map `Γ(Xᵢ, ℱᵢ) → Γ(Xⱼ, ℱⱼ)`. -/
 theorem injective_stageTransition_of_injective_rTensor (hsurj : IsSurjective B S hS e₀)
-    (hF₀ : F₀.IsQuasicoherentOnSite) {i j : A.Stages} (h : i ≤ j)
+    (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀)) {i j : A.Stages} (h : i ≤ j)
     (hinj : letI := A.chartStageAlgebra E he₀ i
       letI := A.chartStageAlgebra E he₀ j
       Function.Injective ((A.chartStageRestrictLinear E he₀ h).rTensor
@@ -127,16 +129,16 @@ theorem injective_rTensor_of_isField {i j : A.Stages} (h : i ≤ j)
 /-- The ring of a chart of a stage is isomorphic to `R` when the chart is the spectrum of `R`. -/
 private theorem nonempty_ringEquiv_chartRing_of_iso {j : A.Stages} {R : CommRingCat.{u}}
     (e : (BigFppfOver.toScheme B S hS).obj
-      (E.siteDiagram.obj ((LimitSituation.stagesOverEquivalence A).functor.obj (op j))) ≅ Spec R) :
+      (E.siteDiagram.obj ((LimitSituation.stagesOverEquivalence A).functor.obj (op j))) ≅ AlgebraicGeometry.Spec R) :
     Nonempty (chartRing B S hS (A.stage j.val).obj (A.stage j.val).property
       (A.stagesEtaleChart E he₀ j) ≃+* R) :=
-  ⟨((Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv.symm).trans
-    (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv⟩
+  ⟨((AlgebraicGeometry.Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv.symm).trans
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv⟩
 
 /-- **The ring of a chart of a stage is a field** when the chart is the spectrum of a field. -/
 theorem isField_chartRing_of_iso {j : A.Stages} {R : CommRingCat.{u}}
     (e : (BigFppfOver.toScheme B S hS).obj
-      (E.siteDiagram.obj ((LimitSituation.stagesOverEquivalence A).functor.obj (op j))) ≅ Spec R)
+      (E.siteDiagram.obj ((LimitSituation.stagesOverEquivalence A).functor.obj (op j))) ≅ AlgebraicGeometry.Spec R)
     (hR : IsField R) :
     IsField (chartRing B S hS (A.stage j.val).obj (A.stage j.val).property
       (A.stagesEtaleChart E he₀ j)) :=
@@ -146,7 +148,7 @@ theorem isField_chartRing_of_iso {j : A.Stages} {R : CommRingCat.{u}}
 nonzero ring. -/
 theorem nontrivial_chartRing_of_iso {j : A.Stages} {R : CommRingCat.{u}}
     (e : (BigFppfOver.toScheme B S hS).obj
-      (E.siteDiagram.obj ((LimitSituation.stagesOverEquivalence A).functor.obj (op j))) ≅ Spec R)
+      (E.siteDiagram.obj ((LimitSituation.stagesOverEquivalence A).functor.obj (op j))) ≅ AlgebraicGeometry.Spec R)
     [Nontrivial R] :
     Nontrivial (chartRing B S hS (A.stage j.val).obj (A.stage j.val).property
       (A.stagesEtaleChart E he₀ j)) :=
@@ -187,27 +189,27 @@ variable (F : Type u) [Field F] (B : BigFppfSite.{u})
 
 open Refute07SQ in
 /-- The spectrum of `ℤ[T]` belongs to the site. -/
-theorem contains_spec_stage (T : Finset F) : B.Contains (Spec ((stageFunctor F).obj T)) := by
-  change (Spec _).size < B.cutoff
+theorem contains_spec_stage (T : Finset F) : B.Contains (AlgebraicGeometry.Spec ((stageFunctor F).obj T)) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec _)) < B.cutoff
   rw [Scheme.size_Spec]
   exact (max_le le_rfl Cardinal.mk_le_aleph0).trans_lt B.aleph0_lt_cutoff
 
 open Refute07SQ in
 /-- The spectrum of `ℤ[T]`, as an object of the big fppf site of the terminal scheme. -/
-def specSiteObj (T : Finset F) : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal :=
+def specSiteObj (T : Finset F) : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal :=
   BigFppfOver.mk B _ _ (contains_spec_stage F B T) (terminal.from _)
 
 open Refute07SQ in
 /-- The system of the spectra of the rings `ℤ[T]`, in the big fppf site of the terminal
 scheme. -/
-def specSiteDiagram : (Finset F)ᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal where
+def specSiteDiagram : (Finset F)ᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal where
   obj T := specSiteObj F B T.unop
   map {_ T'} f := BigFppfOver.homMk B _ _ (contains_spec_stage F B T'.unop) (terminal.from _)
-    (((stageFunctor F).op ⋙ Scheme.Spec).map f) (terminal.hom_ext _ _)
+    (((stageFunctor F).op ⋙ AlgebraicGeometry.Scheme.Spec).map f) (terminal.hom_ext _ _)
   map_id T := BigFppfOver.map_toScheme_injective B _ _
-    (((stageFunctor F).op ⋙ Scheme.Spec).map_id T)
+    (((stageFunctor F).op ⋙ AlgebraicGeometry.Scheme.Spec).map_id T)
   map_comp f g := BigFppfOver.map_toScheme_injective B _ _
-    (((stageFunctor F).op ⋙ Scheme.Spec).map_comp f g)
+    (((stageFunctor F).op ⋙ AlgebraicGeometry.Scheme.Spec).map_comp f g)
 
 open Refute07SQ in
 /-- The cone over the system with the empty scheme as vertex. -/
@@ -215,9 +217,9 @@ def emptySpecSiteCone : Cone (specSiteDiagram F B) where
   pt := emptyObj B
   π :=
     { app := fun T => BigFppfOver.homMk B _ _ (contains_spec_stage F B T.unop) (terminal.from _)
-        (emptyIsInitial.to _) (terminal.hom_ext _ _)
+        (AlgebraicGeometry.emptyIsInitial.to _) (terminal.hom_ext _ _)
       naturality := fun _ _ _ => hom_ext_of_isEmpty B
-        (inferInstanceAs (IsEmpty (∅ : Scheme.{u}))) _ _ }
+        (inferInstanceAs (IsEmpty (∅ : AlgebraicGeometry.Scheme.{u}))) _ _ }
 
 open Refute07SQ in
 /-- The vertex of a cone over the system in the site is empty, as soon as `κ ≤ #F`. -/
@@ -232,7 +234,7 @@ open Refute07SQ in
 /-- **The limit of the system in the site is the empty scheme**, as soon as `κ ≤ #F`. -/
 def isLimitEmptySpecSiteCone (hF : B.cutoff ≤ #F) : IsLimit (emptySpecSiteCone F B) where
   lift s := BigFppfOver.homMk B _ _ (contains_empty B) (terminal.from _)
-    (@IsInitial.to _ _ _ (@isInitialOfIsEmpty _ (isEmpty_toScheme_specCone_pt F B hF s)) _)
+    (@IsInitial.to _ _ _ (@AlgebraicGeometry.isInitialOfIsEmpty _ (isEmpty_toScheme_specCone_pt F B hF s)) _)
     (terminal.hom_ext _ _)
   fac s _ := hom_ext_of_isEmpty B (isEmpty_toScheme_specCone_pt F B hF s) _ _
   uniq s _ _ := hom_ext_of_isEmpty B (isEmpty_toScheme_specCone_pt F B hF s) _ _
@@ -242,22 +244,22 @@ open Refute07SQ in
 spectra of the rings `ℤ[T]`, the chosen stage is `ℤ[∅]`, and the limit is the functor of points of
 the empty scheme. -/
 def limitSituation [DecidableEq F] (hF : B.cutoff ≤ #F) :
-    LimitSituation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal
+    LimitSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal
       (yoneda.obj (emptyObj B)) where
   I := Finset F
   system := specSiteDiagram F B ⋙ yoneda
   isAlgebraicSpace _ := isAlgebraicSpace_yoneda B _ _ _
   transition_affine {T T'} _ := isAffineHom_of_presheaf
     ((presheaf_yoneda_map_iff B _ _ (P := @AlgebraicGeometry.IsAffineHom) inferInstance _).2
-      (haveI : IsAffine ((BigFppfOver.toScheme B _ _).obj ((specSiteDiagram F B).obj T)) :=
-        inferInstanceAs (IsAffine (Spec ((stageFunctor F).obj T.unop)))
-      haveI : IsAffine ((BigFppfOver.toScheme B _ _).obj ((specSiteDiagram F B).obj T')) :=
-        inferInstanceAs (IsAffine (Spec ((stageFunctor F).obj T'.unop)))
-      isAffineHom_of_isAffine _))
+      (haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ _).obj ((specSiteDiagram F B).obj T)) :=
+        inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec ((stageFunctor F).obj T.unop)))
+      haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ _).obj ((specSiteDiagram F B).obj T')) :=
+        inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec ((stageFunctor F).obj T'.unop)))
+      AlgebraicGeometry.isAffineHom_of_isAffine _))
   quasiCompact T := isQuasiCompact_yoneda_of_compact B _ _ _
-    (inferInstanceAs (CompactSpace (Spec ((stageFunctor F).obj T))))
+    (inferInstanceAs (CompactSpace (AlgebraicGeometry.Spec ((stageFunctor F).obj T))))
   quasiSeparated T := isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B _ _ _ _
-    ⟨specSiteObj F B T, inferInstanceAs (QuasiSeparatedSpace (Spec ((stageFunctor F).obj T))),
+    ⟨specSiteObj F B T, inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec ((stageFunctor F).obj T))),
       ⟨Functor.RepresentableBy.yoneda _⟩⟩
   π := (yoneda.mapCone (emptySpecSiteCone F B)).π
   isLimit := isLimitOfPreserves yoneda (isLimitEmptySpecSiteCone F B hF)
@@ -290,8 +292,8 @@ section Chart
 variable [DecidableEq F] (hF : B.cutoff ≤ #F)
 
 /-- The chosen stage `Spec ℤ[∅]`, as an affine object of the site. -/
-def baseChart : BigAffineFppf B (⊤_ Scheme.{u}) B.contains_terminal :=
-  ⟨specSiteObj F B ∅, inferInstanceAs (IsAffine (Spec ((Refute07SQ.stageFunctor F).obj ∅)))⟩
+def baseChart : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal :=
+  ⟨specSiteObj F B ∅, inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec ((Refute07SQ.stageFunctor F).obj ∅)))⟩
 
 /-- The identity of the chosen stage, as an affine scheme-valued point of it. -/
 abbrev baseChartMap :
@@ -380,7 +382,7 @@ attribute [local instance] Classical.propDecidable
 
 /-- The limit situation of the counterexample over the field `bigFieldTwo B`. -/
 abbrev limitSituationTwo :
-    LimitSituation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal
+    LimitSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal
       (yoneda.obj (Refute07SQ.emptyObj B)) :=
   limitSituation (bigFieldTwo B) B (cutoff_le_mk_bigFieldTwo B)
 
@@ -392,7 +394,7 @@ abbrev unitTwo : Modules.{u, u} B _ _ ((limitSituationTwo B).stage (limitSituati
 
 /-- The limit of the counterexample is an algebraic space. -/
 theorem isAlgebraicSpace_limitTwo :
-    IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal (yoneda.obj (Refute07SQ.emptyObj B)) :=
+    IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal (yoneda.obj (Refute07SQ.emptyObj B)) :=
   isAlgebraicSpace_yoneda B _ _ _
 
 /-- The ring of the chart of the chosen stage of the counterexample is a field. -/
@@ -425,7 +427,7 @@ theorem injective_stageTransitionTwo {j : (limitSituationTwo B).Stages}
     (chartSys (bigFieldTwo B) B (cutoff_le_mk_bigFieldTwo B))
     (isEtaleChart_baseChartMap (bigFieldTwo B) B (cutoff_le_mk_bigFieldTwo B)) (unitTwo B)
     (isSurjective_baseChartMap (bigFieldTwo B) B (cutoff_le_mk_bigFieldTwo B))
-    (SheafOfModules.isQuasicoherentOnSite_unit _) h
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) h
     (injective_rTensor_of_isField (limitSituationTwo B)
       (chartSys (bigFieldTwo B) B (cutoff_le_mk_bigFieldTwo B))
       (isEtaleChart_baseChartMap (bigFieldTwo B) B (cutoff_le_mk_bigFieldTwo B)) (unitTwo B) h
@@ -438,7 +440,7 @@ theorem subsingleton_limitSectionsTwo :
     ⟨CostructuredArrow.mk (𝟙 (yoneda.obj (Refute07SQ.emptyObj B))),
       presheaf_etale_id B _ _ (Refute07SQ.emptyObj B)⟩
     (fun x => ⟨x, congrFun (pointsMap_id B _ _ _) x⟩)
-    (inferInstanceAs (Subsingleton Γ((∅ : Scheme.{u}), ⊤)))
+    (inferInstanceAs (Subsingleton Γ((∅ : AlgebraicGeometry.Scheme.{u}), ⊤)))
 
 /-- **The sections at the chosen stage of the counterexample are not trivial.** -/
 theorem nontrivial_stageSectionsTwo :
@@ -459,14 +461,14 @@ proposition refuted is the statement of
 `AlgebraicGeometry.Space.LimitSituation.isSectionsColimit` with its size hypothesis on the index
 set removed and the limit given as an algebraic space. -/
 theorem not_forall_isSectionsColimit :
-    ¬ ∀ {S : Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})}
+    ¬ ∀ {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
       {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (A : LimitSituation B S hS hZ X)
       (hX : IsAlgebraicSpace B S hS X)
       (F₀ : Modules.{u, u} B S hS (A.stage A.base).obj (A.stage A.base).property),
-      F₀.IsQuasicoherentOnSite → A.IsSectionsColimit F₀ hX := by
+      (SheafOfModules.IsQuasicoherentOnSite F₀) → A.IsSectionsColimit F₀ hX := by
   intro h
   have hc := h (limitSituationTwo B) (isAlgebraicSpace_limitTwo B) (unitTwo B)
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   have := nontrivial_stageSectionsTwo B
   have := subsingleton_limitSectionsTwo B
   obtain ⟨σ, σ', hne⟩ := exists_pair_ne
@@ -478,3 +480,4 @@ theorem not_forall_isSectionsColimit :
 end AlgebraicGeometry.Space.Refute07SI
 
 end
+end Stacks

@@ -71,34 +71,36 @@ named here as `AlgebraicGeometry.AffineLineInvolution.irreducibleSpace_affineLin
 * [Stacks Project, Tag 02WV](https://stacks.math.columbia.edu/tag/02WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism property which respects isomorphisms holds for `h` if it holds for `f` and
 `f ≫ g = h` with `g` an isomorphism. -/
-private theorem of_comp_isIso_eq {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
-    {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} [IsIso g] (e : f ≫ g = h)
+private theorem of_comp_isIso_eq {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso]
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} [IsIso g] (e : f ≫ g = h)
     (hf : P f) : P h :=
   e ▸ MorphismProperty.RespectsIso.postcomp P g f hf
 
 /-- The second inclusion of a scheme into a binary coproduct is a closed immersion. This is
 `AlgebraicGeometry.isClosedImmersion_coprod_inl` transported along the braiding of the
 coproduct. -/
-theorem isClosedImmersion_coprod_inr (X Y : Scheme.{u}) :
-    IsClosedImmersion (coprod.inr : Y ⟶ X ⨿ Y) :=
-  of_comp_isIso_eq (P := @IsClosedImmersion.{u})
+theorem isClosedImmersion_coprod_inr (X Y : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsClosedImmersion (coprod.inr : Y ⟶ X ⨿ Y) :=
+  of_comp_isIso_eq (P := @AlgebraicGeometry.IsClosedImmersion.{u})
     (g := (coprod.braiding Y X).hom) (coprod.inl_desc _ _) (isClosedImmersion_coprod_inl Y X)
 
 /-- A morphism property which respects isomorphisms holds for the underlying morphism of the
 second coproduct inclusion in `CategoryTheory.Over S` as soon as it holds for the second
 coproduct inclusion of the underlying schemes. This is the counterpart for the inclusions of
 `AlgebraicGeometry.left_coprod_desc`. -/
-theorem left_coprod_inr {S : Scheme.{u}} (X Y : Over S) (P : MorphismProperty Scheme.{u})
+theorem left_coprod_inr {S : AlgebraicGeometry.Scheme.{u}} (X Y : Over S) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : P.RespectsIso) (h : P (coprod.inr : Y.left ⟶ X.left ⨿ Y.left)) :
     P ((coprod.inr : Y ⟶ X ⨿ Y).left) :=
   have : IsIso (coprodComparison (Over.forget S) X Y) :=
@@ -113,30 +115,30 @@ variable (k : Type u) [Field k]
 /-! ### Constant sections of the affine line -/
 
 /-- The section of the affine line over `Spec k` with constant coordinate `a`. -/
-noncomputable def constSection (a : Γ(Spec (CommRingCat.of k), ⊤)) :
-    Spec (CommRingCat.of k) ⟶ (affineLine k).left :=
-  AffineSpace.homOfVector (𝟙 _) (fun _ : PUnit.{u + 1} => a)
+noncomputable def constSection (a : Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)) :
+    AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ (affineLine k).left :=
+  AlgebraicGeometry.AffineSpace.homOfVector (𝟙 _) (fun _ : PUnit.{u + 1} => a)
 
 /-- The constant section with coordinate `a` pulls the coordinate function of the affine line
 back to `a`. -/
 @[simp]
-theorem constSection_appTop_coord (a : Γ(Spec (CommRingCat.of k), ⊤)) :
-    (constSection k a).appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit) = a :=
-  AffineSpace.homOfVector_appTop_coord _ _ _
+theorem constSection_appTop_coord (a : Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)) :
+    (constSection k a).appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) = a :=
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
 
 /-- The preimage of the punctured affine line under the constant section with coordinate `a`
 is the basic open of `a`. -/
-theorem preimage_puncturedAffineLineOpen (a : Γ(Spec (CommRingCat.of k), ⊤)) :
+theorem preimage_puncturedAffineLineOpen (a : Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)) :
     (constSection k a) ⁻¹ᵁ (puncturedAffineLineOpen k)
-      = (Spec (CommRingCat.of k)).basicOpen a := by
+      = (AlgebraicGeometry.Spec (CommRingCat.of k)).basicOpen a := by
   rw [show puncturedAffineLineOpen k
-        = (affineLine k).left.basicOpen (AffineSpace.coord (Spec (.of k)) PUnit.unit) from rfl,
-    Scheme.preimage_basicOpen]
+        = (affineLine k).left.basicOpen (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) from rfl,
+    AlgebraicGeometry.Scheme.preimage_basicOpen]
   exact congrArg _ (constSection_appTop_coord k a)
 
 /-- The affine line over a field is irreducible. -/
 theorem irreducibleSpace_affineLine : IrreducibleSpace (affineLine k).left := by
-  change IrreducibleSpace (AffineSpace PUnit.{u + 1} (Spec (.of k)))
+  change IrreducibleSpace (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)))
   infer_instance
 
 /-! ### The puncture is not closed -/
@@ -145,16 +147,16 @@ theorem irreducibleSpace_affineLine : IrreducibleSpace (affineLine k).left := by
 immersion.** Its range is a nonempty open subset of an irreducible space, hence dense; were it
 also closed it would be everything, which the origin refutes. -/
 theorem not_isClosedImmersion_puncturedAffineLineOpen_ι :
-    ¬ IsClosedImmersion (puncturedAffineLineOpen k).ι := by
+    ¬ AlgebraicGeometry.IsClosedImmersion (puncturedAffineLineOpen k).ι := by
   intro h
   have hirr := irreducibleSpace_affineLine k
   set U : (affineLine k).left.Opens := puncturedAffineLineOpen k with hU
   have hclosed : IsClosed ((U : (affineLine k).left.Opens) : Set (affineLine k).left) := by
-    rw [← Scheme.Opens.range_ι]
-    exact (Scheme.Hom.isClosedEmbedding U.ι).isClosed_range
-  obtain ⟨x⟩ := (inferInstance : Nonempty (Spec (CommRingCat.of k)))
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
+    exact (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding U.ι).isClosed_range
+  obtain ⟨x⟩ := (inferInstance : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of k)))
   have hone : (constSection k 1) ⁻¹ᵁ U = ⊤ := by
-    rw [hU, preimage_puncturedAffineLineOpen, Scheme.basicOpen_one]
+    rw [hU, preimage_puncturedAffineLineOpen, AlgebraicGeometry.Scheme.basicOpen_one]
   have hne : ((U : (affineLine k).left.Opens) : Set (affineLine k).left).Nonempty := by
     refine ⟨(constSection k 1).base x, ?_⟩
     have hx : x ∈ (constSection k 1) ⁻¹ᵁ U := by rw [hone]; trivial
@@ -169,9 +171,9 @@ theorem not_isClosedImmersion_puncturedAffineLineOpen_ι :
     refine TopologicalSpace.Opens.ext ?_
     simpa using (hclosed.closure_eq).symm.trans hdense.closure_eq
   have hzero : (constSection k 0) ⁻¹ᵁ U = ⊥ := by
-    rw [hU, preimage_puncturedAffineLineOpen, Scheme.basicOpen_zero]
+    rw [hU, preimage_puncturedAffineLineOpen, AlgebraicGeometry.Scheme.basicOpen_zero]
   rw [htop] at hzero
-  have hx : x ∈ (⊥ : (Spec (CommRingCat.of k)).Opens) := by
+  have hx : x ∈ (⊥ : (AlgebraicGeometry.Spec (CommRingCat.of k)).Opens) := by
     rw [← hzero]; trivial
   simp at hx
 
@@ -202,28 +204,28 @@ is not a closed immersion.** Were it one, so would be its restriction to the sec
 the inclusion of a summand of a coproduct being a closed immersion; and then the inclusion of
 the punctured affine line would be a closed immersion too, by
 `AlgebraicGeometry.IsClosedImmersion.of_comp`. -/
-theorem not_isClosedImmersion_of_inr_left_comp_eq {Z : Scheme.{u}}
-    (m : (relationScheme k).left ⟶ Z) (n : (affineLine k).left ⟶ Z) (hn : IsSeparated n)
+theorem not_isClosedImmersion_of_inr_left_comp_eq {Z : AlgebraicGeometry.Scheme.{u}}
+    (m : (relationScheme k).left ⟶ Z) (n : (affineLine k).left ⟶ Z) (hn : AlgebraicGeometry.IsSeparated n)
     (h : (coprod.inr : puncturedAffineLine k ⟶ relationScheme k).left ≫ m =
       (puncturedAffineLineOpen k).ι ≫ n) :
-    ¬ IsClosedImmersion m := by
+    ¬ AlgebraicGeometry.IsClosedImmersion m := by
   intro hm
-  have hinr : IsClosedImmersion ((coprod.inr :
+  have hinr : AlgebraicGeometry.IsClosedImmersion ((coprod.inr :
       puncturedAffineLine k ⟶ relationScheme k).left) :=
     left_coprod_inr (affineLine k) (puncturedAffineLine k)
-      (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      IsClosedImmersion.respectsIso (isClosedImmersion_coprod_inr _ _)
-  have hcomp : IsClosedImmersion ((puncturedAffineLineOpen k).ι ≫ n) := by
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.IsClosedImmersion.respectsIso (isClosedImmersion_coprod_inr _ _)
+  have hcomp : AlgebraicGeometry.IsClosedImmersion ((puncturedAffineLineOpen k).ι ≫ n) := by
     rw [← h]
-    exact @IsClosedImmersion.comp _ _ _ _ _ hinr hm
+    exact @AlgebraicGeometry.IsClosedImmersion.comp _ _ _ _ _ hinr hm
   exact not_isClosedImmersion_puncturedAffineLineOpen_ι k
-    (@IsClosedImmersion.of_comp _ _ _ (puncturedAffineLineOpen k).ι n hcomp hn)
+    (@AlgebraicGeometry.IsClosedImmersion.of_comp _ _ _ (puncturedAffineLineOpen k).ι n hcomp hn)
 
 /-- **The pre-relation of Stacks 02Z1 is not a closed immersion.** Restricting to the second
 summand of the relation scheme would make the inclusion of the punctured affine line a closed
 immersion, which it is not. -/
 theorem not_isClosedImmersion_involutionRelation :
-    ¬ IsClosedImmersion ((involutionRelation k).left) := by
+    ¬ AlgebraicGeometry.IsClosedImmersion ((involutionRelation k).left) := by
   have : Mono ((negGraph k).left) := (isSplitMono_negGraph_left k).mono
   refine not_isClosedImmersion_of_inr_left_comp_eq k ((involutionRelation k).left)
     ((negGraph k).left) inferInstance ?_
@@ -235,3 +237,4 @@ end AffineLineInvolution
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -103,23 +103,25 @@ that is why the chart square is refined to one with affine target chart.
 * [Stacks Project, Tag 06LM](https://stacks.math.columbia.edu/tag/06LM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Cohen–Macaulayness of schemes is local for the étale topology: it is local for the
 syntomic topology by Tag 036B, and an étale morphism is syntomic by Tag 02GQ. -/
 instance isCohenMacaulay_isLocal_etale :
-    ObjectProperty.IsLocal (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T)
-      Scheme.etalePrecoverage :=
-  ObjectProperty.IsLocal.of_le (Scheme.precoverage_mono
+    ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay T)
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  ObjectProperty.IsLocal.of_le (AlgebraicGeometry.Scheme.precoverage_mono
     (fun _ _ f hf => have := hf; syntomic_of_etale f))
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site of `S`, found once so that later searches
 do not repeat the expensive instance search. -/
@@ -136,12 +138,12 @@ of its target: the presheaf fibre product with the morphism out of the spectrum 
 carried by the point. -/
 abbrev fiberAt {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (p : FieldValuedPoint B S hS Y) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback f (yonedaEquiv.symm p.value)
+  Limits.pullback f (yonedaEquiv.symm p.value)
 
 /-- An étale-local property of schemes holds on the fibre of `f` at a field-valued point of
 its target. -/
 abbrev FiberHasEtaleLocalProperty {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-    (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
+    (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage]
     (p : FieldValuedPoint B S hS Y) : Prop :=
   HasEtaleLocalProperty B S hS (fiberAt B S hS f p) P
 
@@ -149,7 +151,7 @@ abbrev FiberHasEtaleLocalProperty {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
 chart `g : h_V ⟶ Y` of `Y`. -/
 def chartResidueFieldPoint {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) (v : V.left.obj)
-    (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) : FieldValuedPoint B S hS Y :=
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))) : FieldValuedPoint B S hS Y :=
   FieldValuedPoint.map B S hS (yoneda.obj V) g
     ⟨V.left.obj.residueField v, hv, V.left.obj.fromSpecResidueField v ≫ V.hom.hom,
       residueFieldMap B S hS V v hv⟩
@@ -158,7 +160,7 @@ def chartResidueFieldPoint {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 residue-field point of the chart followed by the chart. -/
 theorem yonedaEquiv_symm_value_chartResidueFieldPoint
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y)
-    (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
+    (v : V.left.obj) (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))) :
     yonedaEquiv.symm (chartResidueFieldPoint B S hS V g v hv).value =
       yoneda.map (residueFieldMap B S hS V v hv) ≫ g := by
   have h1 : yoneda.map (residueFieldMap B S hS V v hv) =
@@ -175,44 +177,44 @@ This is the every-chart reading of the standing hypothesis of Tag 0E0W, one of t
 conditions of Tag 0CUW which the definition of a locally Noetherian fibre names. -/
 abbrev HasLocallyNoetherianFibers {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
   ∀ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y), IsEtale B S hS g →
-    ∀ (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))),
+    ∀ (v : V.left.obj) (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))),
       FiberHasEtaleLocalProperty B S hS f
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) (chartResidueFieldPoint B S hS V g v hv)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) (chartResidueFieldPoint B S hS V g v hv)
 
 /-- **Stacks 0E0W.** The fibres of `f` over the points of the étale scheme chart
 `g : h_V ⟶ Y` are Cohen–Macaulay algebraic spaces. -/
 @[stacks 0E0W "the fibre condition on an étale scheme chart of the target"]
 abbrev HasCohenMacaulayFibersOnChart {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) : Prop :=
-  ∀ (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))),
+  ∀ (v : V.left.obj) (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))),
     FiberHasEtaleLocalProperty B S hS f
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay T)
       (chartResidueFieldPoint B S hS V g v hv)
 
 /-! ### Comparison of the fibre of a chart square with the scheme-theoretic fibre -/
 
 private theorem presheafEtale_isStableUnderBaseChange :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
 private theorem presheafSurjective_isStableUnderBaseChange :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
 /-- An étale-local property of an algebraic space may be read off any one surjective étale
 scheme chart of it. -/
 private theorem hasEtaleLocalProperty_iff_of_atlas
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] (hF : IsAlgebraicSpace B S hS F)
+    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] (hF : IsAlgebraicSpace B S hS F)
     (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ F)
     (hpSurjective : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
-    (hpEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hpEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p) :
     HasEtaleLocalProperty B S hS F P ↔ P ((BigFppfOver.toScheme B S hS).obj U) :=
   ⟨fun h => (exists_atlas_iff_forall_etale B S hS F P hF).mp h U p hpEtale,
@@ -221,8 +223,8 @@ private theorem hasEtaleLocalProperty_iff_of_atlas
 /-- An étale-local property of algebraic spaces is invariant under isomorphism of
 presheaves. -/
 private theorem hasEtaleLocalProperty_iff_of_iso
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] (e : F ≅ G) :
+    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] (e : F ≅ G) :
     HasEtaleLocalProperty B S hS F P ↔ HasEtaleLocalProperty B S hS G P := by
   have hsurj := (presheafSurjective_isStableUnderBaseChange B S hS).respectsIso
   have hetale := (presheafEtale_isStableUnderBaseChange B S hS).respectsIso
@@ -268,11 +270,11 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 /-- The scheme atlas of the fibre of a chart square over a residue-field point of the target
 chart, obtained by base change of the atlas of the whole square. -/
 private def chartFiberAtlasMap (f : X ⟶ Y) (V : BigFppfOver B S hS)
-    (g : yoneda.obj V ⟶ Y) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g)
+    (g : yoneda.obj V ⟶ Y) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ Limits.pullback f g)
     (h : U ⟶ V) (comm : a ≫ pullback.snd f g = yoneda.map h) (v : V.left.obj)
-    (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
-    yoneda.obj (pullback h (residueFieldMap B S hS V v hv)) ⟶
-      pullback (pullback.snd f g) (yoneda.map (residueFieldMap B S hS V v hv)) :=
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))) :
+    yoneda.obj (Limits.pullback h (residueFieldMap B S hS V v hv)) ⟶
+      Limits.pullback (pullback.snd f g) (yoneda.map (residueFieldMap B S hS V v hv)) :=
   (PreservesPullback.iso yoneda h (residueFieldMap B S hS V v hv)).hom ≫
     pullback.lift
       (pullback.fst (yoneda.map h) (yoneda.map (residueFieldMap B S hS V v hv)) ≫ a)
@@ -280,9 +282,9 @@ private def chartFiberAtlasMap (f : X ⟶ Y) (V : BigFppfOver B S hS)
       (by rw [Category.assoc, comm]; exact pullback.condition)
 
 private theorem chartFiberAtlas_isPullback (f : X ⟶ Y) (V : BigFppfOver B S hS)
-    (g : yoneda.obj V ⟶ Y) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g)
+    (g : yoneda.obj V ⟶ Y) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ Limits.pullback f g)
     (h : U ⟶ V) (comm : a ≫ pullback.snd f g = yoneda.map h) (v : V.left.obj)
-    (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))) :
     IsPullback (chartFiberAtlasMap B S hS f V g U a h comm v hv)
       (yoneda.map (pullback.fst h (residueFieldMap B S hS V v hv)))
       (pullback.fst (pullback.snd f g)
@@ -299,21 +301,21 @@ private theorem chartFiberAtlas_isPullback (f : X ⟶ Y) (V : BigFppfOver B S hS
   · exact (PreservesPullback.iso_inv_fst yoneda h r).symm
 
 private theorem chartFiberAtlas_properties (f : X ⟶ Y) (V : BigFppfOver B S hS)
-    (g : yoneda.obj V ⟶ Y) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g)
+    (g : yoneda.obj V ⟶ Y) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ Limits.pullback f g)
     (h : U ⟶ V) (comm : a ≫ pullback.snd f g = yoneda.map h)
     (haSurjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (haEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
-    (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
+    (v : V.left.obj) (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (chartFiberAtlasMap B S hS f V g U a h comm v hv) ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (chartFiberAtlasMap B S hS f V g U a h comm v hv) := by
   have _ := presheafSurjective_isStableUnderBaseChange B S hS
@@ -329,40 +331,40 @@ scheme-theoretic fibre of `h` at `v`. -/
 theorem hasEtaleLocalProperty_fiberAt_iff
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) (U : BigFppfOver B S hS)
-    (a : yoneda.obj U ⟶ pullback f g) (h : U ⟶ V)
+    (a : yoneda.obj U ⟶ Limits.pullback f g) (h : U ⟶ V)
     (comm : a ≫ pullback.snd f g = yoneda.map h)
     (haSurjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (haEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
-    (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage] (v : V.left.obj)
-    (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
+    (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] (v : V.left.obj)
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))) :
     FiberHasEtaleLocalProperty B S hS f P (chartResidueFieldPoint B S hS V g v hv) ↔
       P (((BigFppfOver.toScheme B S hS).map h).fiber v) := by
   set T := BigFppfOver.toScheme B S hS with hTdef
   set r := residueFieldMap B S hS V v hv with hrdef
   obtain ⟨havSurjective, havEtale⟩ :=
     chartFiberAtlas_properties B S hS f V g U a h comm haSurjective haEtale v hv
-  have hFv : IsAlgebraicSpace B S hS (pullback (pullback.snd f g) (yoneda.map r)) :=
+  have hFv : IsAlgebraicSpace B S hS (Limits.pullback (pullback.snd f g) (yoneda.map r)) :=
     isAlgebraicSpace_pullback B S hS (pullback.snd f g) (yoneda.map r)
       (isAlgebraicSpace_pullback B S hS f g hX (isAlgebraicSpace_yoneda B S hS V) hY)
       (isAlgebraicSpace_yoneda B S hS (residueFieldObject B S hS V v hv))
       (isAlgebraicSpace_yoneda B S hS V)
   have hAtlas := hasEtaleLocalProperty_iff_of_atlas B S hS
-    (pullback (pullback.snd f g) (yoneda.map r)) P hFv (pullback h r)
+    (Limits.pullback (pullback.snd f g) (yoneda.map r)) P hFv (Limits.pullback h r)
     (chartFiberAtlasMap B S hS f V g U a h comm v hv) havSurjective havEtale
-  have hIso := hasEtaleLocalProperty_iff_of_iso B S hS (F := pullback f (yoneda.map r ≫ g))
-    (G := pullback (pullback.snd f g) (yoneda.map r)) P
+  have hIso := hasEtaleLocalProperty_iff_of_iso B S hS (F := Limits.pullback f (yoneda.map r ≫ g))
+    (G := Limits.pullback (pullback.snd f g) (yoneda.map r)) P
     (pullbackLeftPullbackSndIso f g (yoneda.map r)).symm
   have hvalue : FiberHasEtaleLocalProperty B S hS f P (chartResidueFieldPoint B S hS V g v hv) ↔
-      HasEtaleLocalProperty B S hS (pullback f (yoneda.map r ≫ g)) P :=
+      HasEtaleLocalProperty B S hS (Limits.pullback f (yoneda.map r ≫ g)) P :=
     hasEtaleLocalProperty_iff_of_iso B S hS P
       (pullback.congrHom (f₁ := f) rfl
         (yonedaEquiv_symm_value_chartResidueFieldPoint B S hS V g v hv))
-  have eScheme : T.obj (pullback h r) ≅ (T.map h).fiber v := by
-    change T.obj (pullback h r) ≅ pullback (T.map h) (V.left.obj.fromSpecResidueField v)
+  have eScheme : T.obj (Limits.pullback h r) ≅ (T.map h).fiber v := by
+    change T.obj (Limits.pullback h r) ≅ Limits.pullback (T.map h) (V.left.obj.fromSpecResidueField v)
     have hr : T.map r = V.left.obj.fromSpecResidueField v := rfl
     rw [← hr]
     exact PreservesPullback.iso T h r
@@ -375,13 +377,13 @@ change, presented over the target chart by a morphism of the site. -/
 theorem exists_surjective_etale_atlas_over_chart
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) :
-    ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g) (h : U ⟶ V),
+    ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ Limits.pullback f g) (h : U ⟶ V),
       a ≫ pullback.snd f g = yoneda.map h ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a := by
   obtain ⟨U, a, haSurjective, haEtale⟩ :=
     (isAlgebraicSpace_pullback B S hS f g hX (isAlgebraicSpace_yoneda B S hS V) hY).exists_atlas
@@ -389,12 +391,12 @@ theorem exists_surjective_etale_atlas_over_chart
 
 /-- The composite of a surjective étale scheme chart of the base change with the first
 projection is a surjective étale scheme chart of the source. -/
-theorem chartSource_property (Q : MorphismProperty Scheme.{u})
+theorem chartSource_property (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hQ : Q.IsStableUnderBaseChange) (hQ' : Q.IsStableUnderComposition) (f : X ⟶ Y)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y)
     (hg : (MorphismProperty.presheaf (MorphismProperty.inverseImage Q
       (BigFppfOver.toScheme B S hS))) g)
-    (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g)
+    (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ Limits.pullback f g)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage Q
       (BigFppfOver.toScheme B S hS))) a) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage Q
@@ -423,26 +425,26 @@ theorem isFlat_of_isCohenMacaulay (hX : IsAlgebraicSpace B S hS X)
 Cohen–Macaulayness is Cohen–Macaulayness of all scheme-theoretic fibres of the underlying
 morphism of schemes. -/
 theorem isCohenMacaulay_yoneda_map_iff (U V : BigFppfOver B S hS) (h : U ⟶ V)
-    [Flat ((BigFppfOver.toScheme B S hS).map h)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h)]
     (hfib : ∀ v : (BigFppfOver.toScheme B S hS).obj V,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v)) :
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v)) :
     IsCohenMacaulay B S hS (yoneda.map h) ↔
       ∀ v : (BigFppfOver.toScheme B S hS).obj V,
-        _root_.AlgebraicGeometry.IsCohenMacaulay
+        AlgebraicGeometry.IsCohenMacaulay
           (((BigFppfOver.toScheme B S hS).map h).fiber v) := by
   have key (x : (BigFppfOver.toScheme B S hS).obj U) :
       IsCohenMacaulayAt B S hS (yoneda.map h)
         ((schemePointRepresentative B S hS U x).class B S hS (yoneda.obj U)) ↔
-      ((BigFppfOver.toScheme B S hS).map h).IsCohenMacaulayAt hfib x := by
+      (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt ((BigFppfOver.toScheme B S hS).map h) hfib x) := by
     have hiff := isCohenMacaulayAt_yoneda_iff B S hS U V h hfib
       (schemePointRepresentative B S hS U x)
     rwa [schemePointRepresentative_point B S hS U x] at hiff
   constructor
   · intro hcm v
-    exact ((_root_.AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers
+    exact ((isCohenMacaulay_iff_flat_and_fibers
       ((BigFppfOver.toScheme B S hS).map h) hfib).mp fun x => (key x).mp (hcm _)).2 v
   · intro hcm
-    have hcm' := (_root_.AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers
+    have hcm' := (isCohenMacaulay_iff_flat_and_fibers
       ((BigFppfOver.toScheme B S hS).map h) hfib).mpr ⟨inferInstance, hcm⟩
     refine fun z => Quot.inductionOn z fun p => ?_
     have h1 := (key ((BigFppfOver.toScheme B S hS).map p.value
@@ -454,13 +456,13 @@ commuting square of étale charts. -/
 theorem flat_chart_of_isFlat (f : X ⟶ Y) (hflat : IsFlat B S hS f)
     (U V : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X) (q : yoneda.obj V ⟶ Y) (h : U ⟶ V)
     (hp : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (hq : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (comm : yoneda.map h ≫ q = p ≫ f) :
-    Flat ((BigFppfOver.toScheme B S hS).map h) :=
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) :=
   hflat U V p q h hp hq comm
 
 /-- **Stacks 0E0W.** For a morphism of algebraic spaces over `S` with locally Noetherian
@@ -475,7 +477,7 @@ theorem isCohenMacaulay_tfae_etaleCharts (hX : IsAlgebraicSpace B S hS X)
       IsFlat B S hS f ∧
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@Surjective.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))) g ∧
           IsEtale B S hS g ∧ HasCohenMacaulayFibersOnChart B S hS f V g,
       IsFlat B S hS f ∧
@@ -483,51 +485,51 @@ theorem isCohenMacaulay_tfae_etaleCharts (hX : IsAlgebraicSpace B S hS X)
           IsEtale B S hS g → HasCohenMacaulayFibersOnChart B S hS f V g] := by
   -- The data attached to one étale scheme chart `g` of the target.
   have chart (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) (hg : IsEtale B S hS g) :
-      ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g) (h : U ⟶ V),
+      ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ Limits.pullback f g) (h : U ⟶ V),
         a ≫ pullback.snd f g = yoneda.map h ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) a ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) a ∧
         (∀ v : (BigFppfOver.toScheme B S hS).obj V,
-          IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v)) ∧
+          AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber v)) ∧
         (HasCohenMacaulayFibersOnChart B S hS f V g ↔
           ∀ v : (BigFppfOver.toScheme B S hS).obj V,
-            _root_.AlgebraicGeometry.IsCohenMacaulay
+            AlgebraicGeometry.IsCohenMacaulay
               (((BigFppfOver.toScheme B S hS).map h).fiber v)) := by
     obtain ⟨U, a, h, comm, haSurjective, haEtale⟩ :=
       exists_surjective_etale_atlas_over_chart B S hS hX hY f V g
-    have fiber_iff (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
-        (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :=
+    have fiber_iff (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage]
+        (v : V.left.obj) (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v)))) :=
       hasEtaleLocalProperty_fiberAt_iff B S hS hX hY f V g U a h comm haSurjective haEtale P v hv
     refine ⟨U, a, h, comm, haSurjective, haEtale, fun v => ?_, ?_, ?_⟩
-    · exact (fiber_iff (fun W : Scheme.{u} => IsLocallyNoetherian W) v
+    · exact (fiber_iff (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) v
         (B.residueField_spec_contains V.left.property v)).mp
         (hf V g hg v (B.residueField_spec_contains V.left.property v))
     · intro hchart v
-      exact (fiber_iff (fun W : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay W) v
+      exact (fiber_iff (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay W) v
         (B.residueField_spec_contains V.left.property v)).mp
         (hchart v (B.residueField_spec_contains V.left.property v))
     · intro hscheme v hv
-      exact (fiber_iff (fun W : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay W) v
+      exact (fiber_iff (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay W) v
         hv).mpr (hscheme v)
   -- Flatness of the chart morphism, and its Cohen–Macaulayness at a point against that of `f`.
   have square (hflat : IsFlat B S hS f) (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y)
-      (hg : IsEtale B S hS g) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g)
+      (hg : IsEtale B S hS g) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ Limits.pullback f g)
       (h : U ⟶ V) (comm : a ≫ pullback.snd f g = yoneda.map h)
       (haEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a) :
-      Flat ((BigFppfOver.toScheme B S hS).map h) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) ∧
         ∀ t : FieldValuedPoint B S hS (yoneda.obj U),
           IsCohenMacaulayAt B S hS (yoneda.map h) (t.class B S hS (yoneda.obj U)) ↔
             IsCohenMacaulayAt B S hS f (pointsMap B S hS (yoneda.obj U) (a ≫ pullback.fst f g)
               (t.class B S hS (yoneda.obj U))) := by
     have hgEtale := (isEtale_iff_presheaf_of_yoneda B S hS g).mp hg
-    have hpEtale := chartSource_property B S hS (@Etale.{u})
-      Etale.etale_isStableUnderBaseChange.{u} etale_isStableUnderComposition.{u}
+    have hpEtale := chartSource_property B S hS (@AlgebraicGeometry.Etale.{u})
+      AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.{u} etale_isStableUnderComposition.{u}
       f V g hgEtale U a haEtale
     have hpcomm : (a ≫ pullback.fst f g) ≫ f = yoneda.map h ≫ g := by
       rw [Category.assoc, pullback.condition, ← Category.assoc, comm]
@@ -552,7 +554,7 @@ theorem isCohenMacaulay_tfae_etaleCharts (hX : IsAlgebraicSpace B S hS X)
     rintro ⟨hflat, V, g, hgSurjective, hg, hchart⟩
     obtain ⟨U, a, h, comm, haSurjective, haEtale, hfib, hequiv⟩ := chart V g hg
     obtain ⟨hflatChart, hsquare⟩ := square hflat V g hg U a h comm haEtale
-    have hpSurjective := chartSource_property B S hS (@Surjective.{u}) inferInstance
+    have hpSurjective := chartSource_property B S hS (@AlgebraicGeometry.Surjective.{u}) inferInstance
       surjective_isStableUnderComposition.{u} f V g hgSurjective U a haSurjective
     have hcmChart : IsCohenMacaulay B S hS (yoneda.map h) :=
       (isCohenMacaulay_yoneda_map_iff B S hS U V h hfib).mpr (hequiv.mp hchart)
@@ -571,7 +573,7 @@ local fibre ring. -/
 
 section EtaleLocalRings
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- Being Noetherian, local and Cohen–Macaulay transports along a ring isomorphism. -/
 private theorem exists_isCohenMacaulayLocalRing_iff_of_ringEquiv {A C : Type*} [CommRing A]
@@ -596,7 +598,7 @@ Stacks 06LM maximal Cohen–Macaulayness ascends and descends along a strict hen
 @[ega "IV 18.8.13" "more general"]
 private theorem exists_isCohenMacaulayLocalRing_quotient_strictHenselization_iff
     {R : Type u} [CommRing R] [IsLocalRing R] (L : Type u) [Field L] [Algebra (ResidueField R) L]
-    [IsSepClosure (ResidueField R) L] (T : HenselizationTower R L) (I : Ideal R)
+    [IsSepClosure (ResidueField R) L] (T : Stacks.IsLocalRing.HenselizationTower R L) (I : Ideal R)
     (hI : I ≤ maximalIdeal R) :
     (∃ (hN : IsNoetherianRing (R ⧸ I)) (hL : IsLocalRing (R ⧸ I)),
       @IsCohenMacaulayLocalRing (R ⧸ I) _ hN hL) ↔
@@ -605,10 +607,10 @@ private theorem exists_isCohenMacaulayLocalRing_quotient_strictHenselization_iff
         (hL : IsLocalRing (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization))),
       @IsCohenMacaulayLocalRing
         (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization)) _ hN hL) := by
-  have : IsLocalHom (algebraMap R T.strictHenselization) := IsHenselization.isLocalHom (L := L)
-  have : HenselianLocalRing T.strictHenselization := IsHenselization.henselian (R := R) (L := L)
+  have : IsLocalHom (algebraMap R T.strictHenselization) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := L)
+  have : HenselianLocalRing T.strictHenselization := Stacks.IsLocalRing.IsHenselization.henselian (R := R) (L := L)
   obtain ⟨a, _, hsep, hres⟩ :=
-    IsHenselization.exists_residueFieldAlgebra (R := R) (L := L) (Rh := T.strictHenselization)
+    Stacks.IsLocalRing.IsHenselization.exists_residueFieldAlgebra (R := R) (L := L) (Rh := T.strictHenselization)
   have halg : a = ResidueField.instAlgebra (R := R) (S := T.strictHenselization) := by
     refine Algebra.algebra_ext _ _ fun z => ?_
     obtain ⟨r, rfl⟩ := residue_surjective z
@@ -617,21 +619,21 @@ private theorem exists_isCohenMacaulayLocalRing_quotient_strictHenselization_iff
   have : IsSepClosure (ResidueField R) (ResidueField T.strictHenselization) := hsep inferInstance
   obtain ⟨hQ, hAQ, _, hhens, hind, _, hsepQ⟩ :=
     IsLocalRing.strictHenselization_quotient (R := R) (Rsh := T.strictHenselization)
-      (IsHenselization.ind_etale_of_universe_le.{u, u, u} L)
-      (IsHenselization.map_maximalIdeal (R := R) (L := L) (Rh := T.strictHenselization)) I hI
-  have hH : IsHenselization (R ⧸ I)
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, u, u} L)
+      (Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := L) (Rh := T.strictHenselization)) I hI
+  have hH : Stacks.IsLocalRing.IsHenselization (R ⧸ I)
       (ResidueField (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization)))
       (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization)) :=
-    IsHenselization.of_ind_etale hhens hind
+    Stacks.IsLocalRing.IsHenselization.of_ind_etale hhens hind
       ⟨RingEquiv.refl _, ResidueField.algebraMap_residue⟩
   have hnoeth := (isNoetherianRing_iff_henselizations (R ⧸ I)
-    (henselizationTower (R ⧸ I)
+    (Stacks.IsLocalRing.henselizationTower (R ⧸ I)
         (ResidueField (T.strictHenselization ⧸
           I.map (algebraMap R T.strictHenselization)))).henselization
     (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization))
     (ResidueField (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization)))).2
   have hmcm [IsNoetherianRing (R ⧸ I)] := (isMaximalCohenMacaulay_iff_henselizations (R ⧸ I)
-    (henselizationTower (R ⧸ I)
+    (Stacks.IsLocalRing.henselizationTower (R ⧸ I)
         (ResidueField (T.strictHenselization ⧸
           I.map (algebraMap R T.strictHenselization)))).henselization
     (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization))
@@ -656,7 +658,7 @@ theorem nonempty_quotient_maximalIdeal_map_ringEquiv {R A : Type u} [CommRing R]
     [IsLocalRing R] [CommRing A] [IsLocalRing A] (LR LA : Type u) [Field LR] [Field LA]
     [Algebra (ResidueField R) LR] [IsSepClosure (ResidueField R) LR]
     [Algebra (ResidueField A) LA] [IsSepClosure (ResidueField A) LA]
-    (TR : HenselizationTower R LR) (TA : HenselizationTower A LA)
+    (TR : Stacks.IsLocalRing.HenselizationTower R LR) (TA : Stacks.IsLocalRing.HenselizationTower A LA)
     {R' A' : Type*} [CommRing R'] [IsLocalRing R'] [CommRing A']
     (eR : TR.strictHenselization ≃+* R') (eA : TA.strictHenselization ≃+* A')
     (g : R →+* A) (φ : R' →+* A')
@@ -668,7 +670,7 @@ theorem nonempty_quotient_maximalIdeal_map_ringEquiv {R A : Type u} [CommRing R]
   have hmax : (maximalIdeal R').map φ =
       (((maximalIdeal R).map g).map (algebraMap A TA.strictHenselization)).map eA := by
     rw [← map_ringEquiv_maximalIdeal eR,
-      ← IsHenselization.map_maximalIdeal (R := R) (L := LR) (Rh := TR.strictHenselization)]
+      ← Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := LR) (Rh := TR.strictHenselization)]
     change (((maximalIdeal R).map (algebraMap R TR.strictHenselization)).map
         eR.toRingHom).map φ =
       (((maximalIdeal R).map g).map (algebraMap A TA.strictHenselization)).map eA.toRingHom
@@ -680,19 +682,19 @@ theorem nonempty_quotient_maximalIdeal_map_ringEquiv {R A : Type u} [CommRing R]
 chosen strict henselizations of the two local rings and chosen identifications of those: it is
 pinned down by the germs of global sections of the target, since those generate its local
 ring. -/
-theorem apply_algebraMap_strictHenselization_eq {Z W : Scheme.{u}} [IsAffine W]
+theorem apply_algebraMap_strictHenselization_eq {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
     (q : Z ⟶ W) (z : Z) {K L : Type u} [Field K]
     [Algebra (ResidueField (W.presheaf.stalk (q z))) K]
     [IsSepClosure (ResidueField (W.presheaf.stalk (q z))) K] [Field L]
     [Algebra (ResidueField (Z.presheaf.stalk z)) L]
     [IsSepClosure (ResidueField (Z.presheaf.stalk z)) L]
-    (T : HenselizationTower (W.presheaf.stalk (q z)) K)
-    (U : HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [CommRing D]
+    (T : Stacks.IsLocalRing.HenselizationTower (W.presheaf.stalk (q z)) K)
+    (U : Stacks.IsLocalRing.HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [CommRing D]
     (eW : T.strictHenselization ≃+* C) (eZ : U.strictHenselization ≃+* D) (φ : C →+* D)
     (hc : ∀ a : Γ(W, ⊤),
       φ (eW (algebraMap _ T.strictHenselization (W.presheaf.germ ⊤ (q z) trivial a))) =
         eZ (algebraMap _ U.strictHenselization
-          (Z.presheaf.germ ⊤ z trivial ((Scheme.Γ.map q.op).hom a)))) :
+          (Z.presheaf.germ ⊤ z trivial ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a)))) :
     ∀ b : W.presheaf.stalk (q z), φ (eW (algebraMap _ T.strictHenselization b)) =
       eZ (algebraMap _ U.strictHenselization ((q.stalkMap z).hom b)) := by
   have hs : (eZ.symm.toRingHom.comp (φ.comp eW.toRingHom)).comp
@@ -700,9 +702,9 @@ theorem apply_algebraMap_strictHenselization_eq {Z W : Scheme.{u}} [IsAffine W]
       (algebraMap _ U.strictHenselization).comp (q.stalkMap z).hom := by
     let _ : Algebra Γ(W, ⊤) (W.presheaf.stalk (q z)) :=
       TopCat.Presheaf.algebra_section_stalk W.presheaf (⟨q z, trivial⟩ : (⊤ : W.Opens))
-    have := (isAffineOpen_top W).isLocalization_stalk (⟨q z, trivial⟩ : (⊤ : W.Opens))
+    have := (AlgebraicGeometry.isAffineOpen_top W).isLocalization_stalk (⟨q z, trivial⟩ : (⊤ : W.Opens))
     apply IsLocalization.ringHom_ext
-      ((isAffineOpen_top W).primeIdealOf ⟨q z, trivial⟩).asIdeal.primeCompl
+      ((AlgebraicGeometry.isAffineOpen_top W).primeIdealOf ⟨q z, trivial⟩).asIdeal.primeCompl
     ext a
     change eZ.symm (φ (eW (algebraMap _ T.strictHenselization
       (W.presheaf.germ ⊤ (q z) trivial a)))) = _
@@ -719,20 +721,20 @@ theorem apply_algebraMap_strictHenselization_eq {Z W : Scheme.{u}} [IsAffine W]
 point of its source, read through chosen strict henselizations of the two local rings and
 chosen identifications of those: it is Cohen–Macaulayness of the quotient of the right-hand
 identification of the source by the extended maximal ideal of the target. -/
-private theorem exists_isCohenMacaulayLocalRing_fiberStalk_iff {Z W : Scheme.{u}} [IsAffine W]
+private theorem exists_isCohenMacaulayLocalRing_fiberStalk_iff {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
     (q : Z ⟶ W) (z : Z) (w : W) (hzw : q z = w) {K L : Type u} [Field K]
     [Algebra (ResidueField (W.presheaf.stalk w)) K]
     [IsSepClosure (ResidueField (W.presheaf.stalk w)) K] [Field L]
     [Algebra (ResidueField (Z.presheaf.stalk z)) L]
     [IsSepClosure (ResidueField (Z.presheaf.stalk z)) L]
-    (T : HenselizationTower (W.presheaf.stalk w) K)
-    (U : HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [IsLocalRing C]
+    (T : Stacks.IsLocalRing.HenselizationTower (W.presheaf.stalk w) K)
+    (U : Stacks.IsLocalRing.HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [IsLocalRing C]
     [CommRing D] (eW : T.strictHenselization ≃+* C) (eZ : U.strictHenselization ≃+* D)
     (φ : C →+* D)
     (hc : ∀ a : Γ(W, ⊤),
       φ (eW (algebraMap _ T.strictHenselization (W.presheaf.germ ⊤ w trivial a))) =
         eZ (algebraMap _ U.strictHenselization
-          (Z.presheaf.germ ⊤ z trivial ((Scheme.Γ.map q.op).hom a)))) :
+          (Z.presheaf.germ ⊤ z trivial ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a)))) :
     (∃ hN : IsNoetherianRing ((q.fiber (q z)).presheaf.stalk (q.asFiber z)),
       @IsCohenMacaulayLocalRing ((q.fiber (q z)).presheaf.stalk (q.asFiber z)) _ hN _) ↔
     (∃ (hN : IsNoetherianRing (D ⧸ (maximalIdeal C).map φ))
@@ -781,15 +783,15 @@ theorem exists_point_lift (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (x : GeometricPoint B S hS F)
     {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ F)
     (haSurjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (haEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a) :
     ∃ p : x.val.siteObject ⟶ U, a.app (Opposite.op x.val.siteObject) p = x.val.value := by
   obtain ⟨z, hz⟩ := (surjective_iff_surjective_pointsMap B S hS F hF U a).mp haSurjective x.image
   obtain ⟨xU, -, hxU⟩ := exists_geometricPoint_lift_of_isEtale B S hS
-    (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) hF a
+    (isAlgebraicSpace_yoneda B S hS U) hF a
     ((isEtale_iff_presheaf_of_yoneda B S hS a).mpr haEtale) x z hz
   have hsite : Opposite.op xU.val.siteObject = Opposite.op x.val.siteObject :=
     congrArg Opposite.op
@@ -841,10 +843,10 @@ theorem exists_compatible_affine_chart_square (hX : IsAlgebraicSpace B S hS X)
     ∃ (U : SmallEtaleNeighborhood x) (V : SmallEtaleNeighborhood (geometricPointMap f x))
       (g : U.chart.obj.left ⟶ V.chart.obj.left),
       U.chart.obj.hom ≫ f = yoneda.map g ≫ V.chart.obj.hom ∧ U.point ≫ g = V.point ∧
-      IsAffine (chartScheme V.chart) := by
+      AlgebraicGeometry.IsAffine (chartScheme V.chart) := by
   obtain ⟨U, V, g, hcomm, hpoint⟩ := exists_compatible_chart_square B S hS hX hY f x
   set C := BigFppfOver.toScheme B S hS with hC
-  obtain ⟨W, hW, hv, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W, hW, hv, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := chartScheme V.chart) (x := (C.map V.point) (IsLocalRing.closedPoint x.val.carrier))
     (U := ⊤) trivial
   set Z := (C.map g) ⁻¹ᵁ W with hZ
@@ -859,37 +861,37 @@ theorem exists_compatible_affine_chart_square (hX : IsAlgebraicSpace B S hS X)
   set gW : UW ⟶ VW := Over.homMk ⟨(C.map g) ∣_ W⟩ (by
     apply B.inclusion.map_injective
     change (C.map g ∣_ W) ≫ (W.ι ≫ V.chart.obj.left.hom.hom) = Z.ι ≫ U.chart.obj.left.hom.hom
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     congr 1
     exact congrArg B.inclusion.map g.w) with hgW
   have hsquare : gW ≫ iV = iU ≫ g :=
-    Over.OverMorphism.ext (B.inclusion.map_injective (morphismRestrict_ι (C.map g) W))
+    Over.OverMorphism.ext (B.inclusion.map_injective (AlgebraicGeometry.morphismRestrict_ι (C.map g) W))
   have hrange : Set.range (C.map U.point) ⊆ Set.range Z.ι := by
     rintro _ ⟨t, rfl⟩
     refine ⟨⟨C.map U.point t, ?_⟩, rfl⟩
     change C.map g (C.map U.point t) ∈ W
-    rw [← Scheme.Hom.comp_apply, ← C.map_comp, hpoint]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← C.map_comp, hpoint]
     have ht : t = IsLocalRing.closedPoint x.val.carrier := by
-      change (_ : Spec (.of x.val.carrier)) = _
+      change (_ : AlgebraicGeometry.Spec (.of x.val.carrier)) = _
       exact Subsingleton.elim _ _
     rw [ht]
     exact hv
   set q' : x.val.siteObject ⟶ UW :=
-    Over.homMk ⟨IsOpenImmersion.lift Z.ι (C.map U.point) hrange⟩ (by
+    Over.homMk ⟨AlgebraicGeometry.IsOpenImmersion.lift Z.ι (C.map U.point) hrange⟩ (by
       apply B.inclusion.map_injective
-      change IsOpenImmersion.lift Z.ι (C.map U.point) hrange ≫
+      change AlgebraicGeometry.IsOpenImmersion.lift Z.ι (C.map U.point) hrange ≫
         (Z.ι ≫ U.chart.obj.left.hom.hom) = x.val.toBase
-      rw [← Category.assoc, IsOpenImmersion.lift_fac]
+      rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
       exact congrArg B.inclusion.map U.point.w) with hq'
   have hq : q' ≫ iU = U.point :=
-    Over.OverMorphism.ext (B.inclusion.map_injective (IsOpenImmersion.lift_fac _ _ _))
-  have haW : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    Over.OverMorphism.ext (B.inclusion.map_injective (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _))
+  have haW : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       C).presheaf (yoneda.map iU ≫ U.chart.obj.hom) :=
-    etale_comp_of_scheme B S hS iU U.chart.obj.hom (show Etale Z.ι from inferInstance)
+    etale_comp_of_scheme B S hS iU U.chart.obj.hom (show AlgebraicGeometry.Etale Z.ι from inferInstance)
       U.chart.property
-  have hbW : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hbW : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       C).presheaf (yoneda.map iV ≫ V.chart.obj.hom) :=
-    etale_comp_of_scheme B S hS iV V.chart.obj.hom (show Etale W.ι from inferInstance)
+    etale_comp_of_scheme B S hS iV V.chart.obj.hom (show AlgebraicGeometry.Etale W.ι from inferInstance)
       V.chart.property
   have hcommW : (yoneda.map iU ≫ U.chart.obj.hom) ≫ f =
       yoneda.map gW ≫ (yoneda.map iV ≫ V.chart.obj.hom) := by
@@ -935,7 +937,7 @@ theorem isCohenMacaulayAt_iff_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
   refine and_congr (isFlatAt_iff_etaleLocalRingMap_flat hX hY f x) ?_
   obtain ⟨U, V, g, hcomm, hpoint, hVaffine⟩ :=
     exists_compatible_affine_chart_square B S hS hX hY f x
-  have _ : IsAffine (chartScheme V.chart) := hVaffine
+  have _ : AlgebraicGeometry.IsAffine (chartScheme V.chart) := hVaffine
   set q : chartScheme U.chart ⟶ chartScheme V.chart := (BigFppfOver.toScheme B S hS).map g
     with hq
   set u := (chartGeometricPoint U).hom (IsLocalRing.closedPoint
@@ -967,22 +969,22 @@ theorem isCohenMacaulayAt_iff_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
       point := IsLocalRing.closedPoint p.carrier
       maps_to := congrArg (FieldValuedPoint.class B S hS X) hmap } with hc
   have hchart : HoldsOnEveryEtaleChartAtPoint B S hS
-      (@_root_.AlgebraicGeometry.HasCohenMacaulayFiberLocalRing.{u}) f x.image ↔
-      _root_.AlgebraicGeometry.HasCohenMacaulayFiberLocalRing
+      (@HasCohenMacaulayFiberLocalRing.{u}) f x.image ↔
+      HasCohenMacaulayFiberLocalRing
         (MorphismOfGerms.ofSchemeHom q u) := by
     refine ⟨fun h => h c, fun h => ?_⟩
     refine (holdsOnEveryEtaleChartAtPoint_iff_some B S hS
-      (@_root_.AlgebraicGeometry.HasCohenMacaulayFiberLocalRing.{u})
-      _root_.AlgebraicGeometry.hasCohenMacaulayFiberLocalRing_isEtaleLocalOnSourceAndTarget
+      (@HasCohenMacaulayFiberLocalRing.{u})
+      hasCohenMacaulayFiberLocalRing_isEtaleLocalOnSourceAndTarget
       hX hY f x.image).mpr ⟨c, h⟩
-  rw [hchart, _root_.AlgebraicGeometry.hasCohenMacaulayFiberLocalRing_ofSchemeHom_iff]
+  rw [hchart, hasCohenMacaulayFiberLocalRing_ofSchemeHom_iff]
   have _ : IsLocalRing (etaleLocalRing B S hS Y (geometricPointMap f x)) :=
     isLocalRing_etaleLocalRing B S hS Y hY (geometricPointMap f x)
   set E := bigEtaleSiteOfFppfSite B with hE
-  set TU := henselizationTower ((chartScheme U.chart).presheaf.stalk u)
+  set TU := Stacks.IsLocalRing.henselizationTower ((chartScheme U.chart).presheaf.stalk u)
     (separableClosure (ResidueField ((chartScheme U.chart).presheaf.stalk u))
       (chartGeometricPoint U).residueField) with hTU
-  set TV := henselizationTower ((chartScheme V.chart).presheaf.stalk v)
+  set TV := Stacks.IsLocalRing.henselizationTower ((chartScheme V.chart).presheaf.stalk v)
     (separableClosure (ResidueField ((chartScheme V.chart).presheaf.stalk v))
       (chartGeometricPoint V).residueField) with hTV
   refine exists_isCohenMacaulayLocalRing_fiberStalk_iff q u v huv TV TU
@@ -995,14 +997,15 @@ theorem isCohenMacaulayAt_iff_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
         (etaleLocalRingGerm B S hS Y (geometricPointMap f x) (Opposite.op V) a) :=
       congrArg _ (strictHenselizationEquivEtaleLocalRing_germ hY V E
         V.chart.obj.left.left.property TV a)
-    _ = etaleLocalRingGerm B S hS X x (Opposite.op U) ((Scheme.Γ.map q.op).hom a) :=
+    _ = etaleLocalRingGerm B S hS X x (Opposite.op U) ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a) :=
       (congrArg (fun k => k a)
         (etaleLocalRingMap_isEtaleLocalRingMap hX f x U V g hcomm hpoint)).symm
     _ = _ := (strictHenselizationEquivEtaleLocalRing_germ hX U E
-      U.chart.obj.left.left.property TU ((Scheme.Γ.map q.op).hom a)).symm
+      U.chart.obj.left.left.property TU ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a)).symm
 
 end EtaleLocalRings
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

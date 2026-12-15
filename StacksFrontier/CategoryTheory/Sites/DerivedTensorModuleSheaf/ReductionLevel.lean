@@ -21,7 +21,7 @@ containing a fixed ideal with the reductions of a single complex over the quotie
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor Opposite
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor Opposite
 
 universe t t' t'' w v u
 
@@ -62,7 +62,7 @@ def homologyDerivedTensorSingleRestrictScalarsIso
         (extendScalarsTensorRestrictScalarsIso f) P).symm
       (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n) ≪≫
     Functor.isoWhiskerLeft (rowFunctor _ P)
-      ((restrictScalars J f).mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n) ≪≫
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (restrictScalars J f) (ComplexShape.up ℤ) n)) ≪≫
     Functor.isoWhiskerRight
       (Functor.isoWhiskerLeft
           (rowFunctor (curriedTensor (Sheaf J (ModuleCat.{w} S)))

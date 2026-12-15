@@ -122,13 +122,15 @@ source alone.
 * [Stacks Project, Tag 0AMM](https://stacks.math.columbia.edu/tag/0AMM)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étale locality of perfection on the source and target -/
 
@@ -140,15 +142,15 @@ base change along an étale morphism, since an étale morphism is flat, and prec
 an étale morphism is `AlgebraicGeometry.Perfect.respectsLeft_etale`. -/
 theorem perfect_isEtaleLocalOnSourceAndTarget
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@Perfect.{u} : MorphismProperty Scheme.{u}) Scheme.etalePrecoverage) :
-    IsEtaleLocalOnSourceAndTarget (@Perfect.{u} : MorphismProperty Scheme.{u}) := by
+      (@Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.etalePrecoverage) :
+    IsEtaleLocalOnSourceAndTarget (@Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   let := hsrc
   let := Perfect.respectsRight_etale.{u}
   refine
     { precomp := Perfect.respectsLeft_etale.{u}
       pullbackSnd_of_etale := fun f hf g hg => ?_
       iff_forall_exists_etale_neighborhood := fun f => ?_ }
-  · let : Etale g := hg
+  · let : AlgebraicGeometry.Etale g := hg
     let : Perfect f := hf
     exact perfect_pullback_snd f g
   · classical
@@ -159,11 +161,11 @@ theorem perfect_isEtaleLocalOnSourceAndTarget
       (ofArrows_mem_etalePrecoverage_iff.mpr ⟨fun x => ⟨x, u x, hu x⟩, ha⟩) ?_
     rintro W g ⟨x⟩
     rw [← hcomm x]
-    exact MorphismProperty.RespectsRight.postcomp (Q := @Etale) (b x) (hb x) (k x) (hP x)
+    exact MorphismProperty.RespectsRight.postcomp (Q := @AlgebraicGeometry.Etale) (b x) (hb x) (k x) (hP x)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Flat base change of an every-étale-chart property -/
 
@@ -179,19 +181,19 @@ schemes alone, and it is the only input of the proof that is unavailable; the at
 `@[stacks 06C0]` is therefore deliberately withheld, since Stacks 06C0 is unconditional. -/
 theorem isPerfect_of_isPullback_of_isFlat
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.Perfect.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@AlgebraicGeometry.Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     {X Y Y' Z : AlgebraicSpaces B S hS} {f : X ⟶ Z} {g : Y ⟶ Z} {f' : Y' ⟶ Y} {g' : Y' ⟶ X}
     (sq : IsPullback f' g' g f) (hflat : IsFlat B S hS f.hom)
     (hf : IsPerfect B S hS g.hom) :
     IsPerfect B S hS g'.hom :=
   holdsOnEveryEtaleChart_of_isPullback_of_isFlat B S hS
-    (@_root_.AlgebraicGeometry.Perfect.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (perfect_isEtaleLocalOnSourceAndTarget hsrc)
     (fun a c hc ha => by
-      let : Flat c := hc
-      let : _root_.AlgebraicGeometry.Perfect a := ha
-      exact _root_.AlgebraicGeometry.perfect_pullback_snd a c)
+      let : AlgebraicGeometry.Flat c := hc
+      let : AlgebraicGeometry.Perfect a := ha
+      exact perfect_pullback_snd a c)
     sq hflat hf
 
 /-- Flat base change of a perfect morphism of algebraic spaces in the `pullback` spelling: if
@@ -202,8 +204,8 @@ The hypothesis `hsrc` and the withheld attribute are as in
 `AlgebraicGeometry.Space.isPerfect_of_isPullback_of_isFlat`. -/
 theorem isPerfect_pullback_snd
     (hsrc : MorphismProperty.IsLocalAtSource
-      (@_root_.AlgebraicGeometry.Perfect.{u} : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage)
+      (@AlgebraicGeometry.Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage)
     {X Y Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hg : IsFlat B S hS g.hom)
     (hf : IsPerfect B S hS f.hom) :
@@ -216,3 +218,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

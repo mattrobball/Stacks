@@ -71,9 +71,10 @@ transports its points.
 * [Stacks Project, Tag 0DW0](https://stacks.math.columbia.edu/tag/0DW0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 universe u v w
 
@@ -81,6 +82,7 @@ attribute [local implicit_reducible] CategoryTheory.MorphismProperty
   AlgebraicGeometry.Scheme.ProEt
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The topology on the clopen subsets of a topological space whose covering sieves are those
 containing, for every point of the target, a member containing that point. -/
@@ -140,12 +142,12 @@ private theorem hasConservativeFamily_of_coverDense_sites
     (K : ∀ p, GrothendieckTopology (D p)) (G : ∀ p, D p ⥤ C)
     [∀ p, (G p).IsContinuous (K p) J] [∀ p, (G p).IsCocontinuous (K p) J]
     (d : ∀ p, D p) (e : ∀ p, (G p).obj (d p) ≅ p.obj)
-    (hK : ∀ p, GrothendieckTopology.HasConservativeFamily.{w} (K p)) :
-    GrothendieckTopology.HasConservativeFamily.{w} J := by
+    (hK : ∀ p, CategoryTheory.GrothendieckTopology.HasConservativeFamily.{w} (K p)) :
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{w} J := by
   choose Q hQ using fun p ↦
-    (GrothendieckTopology.hasConservativeFamily_iff_exists (K p)).1 (hK p)
-  refine ObjectProperty.IsConservativeFamilyOfPoints.hasConservativeFamily
-    ((GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff
+    (CategoryTheory.GrothendieckTopology.hasConservativeFamily_iff_exists (K p)).1 (hK p)
+  refine CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.hasConservativeFamily
+    ((CategoryTheory.GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff
       (fun q : Σ p, ObjectProperty.FullSubcategory (Q p) ↦ q.2.obj.map (G q.1) J)).2 ?_)
   intro F G' f hf
   apply Functor.IsCoverDense.iso_of_restrict_iso (G := P.ι) f
@@ -164,88 +166,88 @@ private theorem hasConservativeFamily_of_coverDense_sites
   exact (NatTrans.isIso_app_iff_of_iso f.hom (e p).op).mpr happ
 
 /-- A clopen subset of a scheme, viewed as an open subset. -/
-private abbrev clopenOpen {X : Scheme.{u}} (U : Clopens X) : X.Opens := U.toOpens
+private abbrev clopenOpen {X : AlgebraicGeometry.Scheme.{u}} (U : Clopens X) : X.Opens := U.toOpens
 
 /-- The open immersion of one clopen subscheme into a larger one. -/
-private noncomputable abbrev clopenHom {X : Scheme.{u}} {U V : Clopens X} (h : U ≤ V) :
+private noncomputable abbrev clopenHom {X : AlgebraicGeometry.Scheme.{u}} {U V : Clopens X} (h : U ≤ V) :
     (clopenOpen U).toScheme ⟶ (clopenOpen V).toScheme :=
   X.homOfLE (show clopenOpen U ≤ clopenOpen V from h)
 
 /-- A clopen subscheme of an affine scheme is affine, being a closed subscheme of it. -/
-private lemma isAffine_clopen (X : Scheme.{u}) [IsAffine X] (U : Clopens X) :
-    IsAffine (clopenOpen U).toScheme := by
-  let : IsClosedImmersion (clopenOpen U).ι :=
-    IsClosedImmersion.of_isPreimmersion (clopenOpen U).ι (by simpa using U.isClosed)
-  exact isAffine_of_isAffineHom (clopenOpen U).ι
+private lemma isAffine_clopen (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] (U : Clopens X) :
+    AlgebraicGeometry.IsAffine (clopenOpen U).toScheme := by
+  let : AlgebraicGeometry.IsClosedImmersion (clopenOpen U).ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion (clopenOpen U).ι (by simpa using U.isClosed)
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (clopenOpen U).ι
 
 /-- Morphisms of affine objects of the small pro-étale site are equal if their underlying
 morphisms of schemes are. -/
-private lemma affineProetale_hom_ext {S : Scheme.{u}} {X Y : AffineProetale S} {f g : X ⟶ Y}
+private lemma affineProetale_hom_ext {S : AlgebraicGeometry.Scheme.{u}} {X Y : AffineProetale S} {f g : X ⟶ Y}
     (h : f.hom.left = g.hom.left) : f = g := by
   apply ObjectProperty.hom_ext
-  apply (Scheme.ProEt.forget S).map_injective
+  apply (AlgebraicGeometry.Scheme.ProEt.forget S).map_injective
   ext1
   exact h
 
 /-- Restriction of an affine object of the small pro-étale site to its clopen subsets. -/
-private noncomputable def clopenRestriction {S : Scheme.{u}} (T : AffineProetale S) :
+private noncomputable def clopenRestriction {S : AlgebraicGeometry.Scheme.{u}} (T : AffineProetale S) :
     Clopens T.obj.left ⥤ AffineProetale S where
   obj U := by
-    have : IsAffine T.obj.left := T.property
-    exact ⟨Scheme.ProEt.mk ((clopenOpen U).ι ≫ T.obj.hom), isAffine_clopen T.obj.left U⟩
+    have : AlgebraicGeometry.IsAffine T.obj.left := T.property
+    exact ⟨AlgebraicGeometry.Scheme.ProEt.mk ((clopenOpen U).ι ≫ T.obj.hom), isAffine_clopen T.obj.left U⟩
   map {U V} f := ObjectProperty.homMk
-    (MorphismProperty.Over.homMk (clopenHom (leOfHom f)) (Scheme.homOfLE_ι_assoc _ _ _))
+    (MorphismProperty.Over.homMk (clopenHom (leOfHom f)) (AlgebraicGeometry.Scheme.homOfLE_ι_assoc _ _ _))
   map_id U := by
     apply affineProetale_hom_ext
-    exact Scheme.homOfLE_rfl _ _
+    exact AlgebraicGeometry.Scheme.homOfLE_rfl _ _
   map_comp f g := by
     apply affineProetale_hom_ext
     change clopenHom (leOfHom (f ≫ g)) = clopenHom (leOfHom f) ≫ clopenHom (leOfHom g)
-    exact (Scheme.homOfLE_homOfLE _ _ _).symm
+    exact (AlgebraicGeometry.Scheme.homOfLE_homOfLE _ _ _).symm
 
 /-- A Zariski covering by open immersions generates a pro-étale covering sieve. -/
-private lemma sieve₀_mem_proetaleTopology {T : Scheme.{u}} (E : PreZeroHypercover T)
-    (hE : E.presieve₀ ∈ Scheme.zariskiPrecoverage T) :
-    E.sieve₀ ∈ Scheme.proetaleTopology T := by
+private lemma sieve₀_mem_proetaleTopology {T : AlgebraicGeometry.Scheme.{u}} (E : PreZeroHypercover T)
+    (hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage T) :
+    E.sieve₀ ∈ AlgebraicGeometry.Scheme.proetaleTopology T := by
   have : MorphismProperty.ContainsIdentities
-      (@WeaklyEtale : MorphismProperty Scheme.{u}) := ⟨fun _ => inferInstance⟩
-  exact Scheme.proetalePrecoverage.generate_mem_toGrothendieck
-    (Scheme.zariskiPrecoverage_le_propQCPrecoverage _ hE)
+      (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) := ⟨fun _ => inferInstance⟩
+  exact AlgebraicGeometry.Scheme.proetalePrecoverage.generate_mem_toGrothendieck
+    (AlgebraicGeometry.Scheme.zariskiPrecoverage_le_propQCPrecoverage _ hE)
 
 /-- On a scheme all of whose pro-étale coverings are refined by a decomposition into clopen
 pieces, every pro-étale covering sieve of a clopen subscheme contains the inclusion of a
 smaller clopen subscheme around any prescribed point. -/
-private lemma clopen_refinement (T : Scheme.{u})
+private lemma clopen_refinement (T : AlgebraicGeometry.Scheme.{u})
     (hT : ProetaleWContractible.EveryProetaleCoverHasZariskiRefinement T)
     (U : Clopens T) (R : Sieve (clopenOpen U).toScheme)
-    (hR : R ∈ Scheme.proetaleTopology _) (x : T) (hx : x ∈ U) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.proetaleTopology _) (x : T) (hx : x ∈ U) :
     ∃ (V : Clopens T) (hVU : V ≤ U), x ∈ V ∧ R (clopenHom hVU) := by
   classical
   let U' : Bool → T.Opens := fun b => if b then (clopenOpen U) else (clopenOpen Uᶜ)
   let E : PreZeroHypercover T := ⟨Bool, fun b => (U' b).toScheme, fun b => (U' b).ι⟩
-  have hE : E.presieve₀ ∈ Scheme.zariskiPrecoverage T := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
-    refine ⟨?_, fun b => inferInstanceAs (IsOpenImmersion (U' b).ι)⟩
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage T := by
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
+    refine ⟨?_, fun b => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (U' b).ι)⟩
     intro t
     by_cases ht : t ∈ U
     · exact ⟨true, ⟨t, ht⟩, rfl⟩
     · exact ⟨false, ⟨t, ht⟩, rfl⟩
   let Q := R.pushforward (clopenOpen U).ι ⊔
     (⊤ : Sieve (clopenOpen Uᶜ).toScheme).pushforward (clopenOpen Uᶜ).ι
-  have hQ : Q ∈ Scheme.proetaleTopology T := by
-    apply Scheme.proetaleTopology.transitive (sieve₀_mem_proetaleTopology E hE)
+  have hQ : Q ∈ AlgebraicGeometry.Scheme.proetaleTopology T := by
+    apply AlgebraicGeometry.Scheme.proetaleTopology.transitive (sieve₀_mem_proetaleTopology E hE)
     rintro Z _ ⟨Y, f, g, ⟨b⟩, rfl⟩
     rw [Sieve.pullback_comp]
-    apply Scheme.proetaleTopology.pullback_stable
+    apply AlgebraicGeometry.Scheme.proetaleTopology.pullback_stable
     cases b
-    · exact Scheme.proetaleTopology.superset_covering (S := ⊤)
-        (fun W k _ => Or.inr ⟨k, rfl, trivial⟩) (Scheme.proetaleTopology.top_mem _)
-    · exact Scheme.proetaleTopology.superset_covering (S := R)
+    · exact AlgebraicGeometry.Scheme.proetaleTopology.superset_covering (S := ⊤)
+        (fun W k _ => Or.inr ⟨k, rfl, trivial⟩) (AlgebraicGeometry.Scheme.proetaleTopology.top_mem _)
+    · exact AlgebraicGeometry.Scheme.proetaleTopology.superset_covering (S := R)
         (fun W k hk => Or.inl ⟨k, rfl, hk⟩) hR
   obtain ⟨n, D, f, hd, hf⟩ := hT Q hQ
   have hx' : x ∈ ⋃ i, Set.range (f i).base := by rw [hd.cover]; trivial
   obtain ⟨i, t, ht⟩ := Set.mem_iUnion.mp hx'
-  have : IsOpenImmersion (f i) := hd.openImmersion i
+  have : AlgebraicGeometry.IsOpenImmersion (f i) := hd.openImmersion i
   rcases hf i with ⟨a, he, ha⟩ | ⟨a, he, _⟩
   · let V : Clopens T := ⟨Set.range (f i).base, hd.clopen i⟩
     have hVU : V ≤ U := by
@@ -253,7 +255,7 @@ private lemma clopen_refinement (T : Scheme.{u})
       rw [← he]
       exact (a z').property
     refine ⟨V, hVU, ⟨t, ht⟩, ?_⟩
-    let e := IsOpenImmersion.isoOfRangeEq (clopenOpen V).ι (f i) (by simp [V])
+    let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (clopenOpen V).ι (f i) (by simp [V])
     have hcomp : e.hom ≫ a = clopenHom hVU := by
       apply (cancel_mono (clopenOpen U).ι).mp
       rw [Category.assoc, he]
@@ -266,34 +268,34 @@ private lemma clopen_refinement (T : Scheme.{u})
     exact (hn hx).elim
 
 /-- The underlying scheme of an affine object of the small pro-étale site. -/
-private abbrev affineToScheme (S : Scheme.{u}) :=
-  AffineProetale.inclusion S ⋙ Scheme.ProEt.forget S ⋙ Over.forget S
+private abbrev affineToScheme (S : AlgebraicGeometry.Scheme.{u}) :=
+  AffineProetale.inclusion S ⋙ AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S
 
 /-- A morphism of affine objects of the small pro-étale site from a morphism of the underlying
 schemes over the base. -/
-private def affineHom {S : Scheme.{u}} {X Y : AffineProetale S}
+private def affineHom {S : AlgebraicGeometry.Scheme.{u}} {X Y : AffineProetale S}
     (f : X.obj.left ⟶ Y.obj.left) (h : f ≫ Y.obj.hom = X.obj.hom) : X ⟶ Y :=
   ObjectProperty.homMk (MorphismProperty.Over.homMk f h)
 
-private lemma affineToScheme_coverPreserving (S : Scheme.{u}) :
+private lemma affineToScheme_coverPreserving (S : AlgebraicGeometry.Scheme.{u}) :
     CoverPreserving (AffineProetale.topology S)
-      Scheme.proetaleTopology (affineToScheme S) := by
+      AlgebraicGeometry.Scheme.proetaleTopology (affineToScheme S) := by
   have := affineInclusion_isDenseSubsite S
-  have h : CoverPreserving (Scheme.ProEt.topology S)
-      (Scheme.proetaleTopology.over S) (Scheme.ProEt.forget S) :=
+  have h : CoverPreserving (AlgebraicGeometry.Scheme.ProEt.topology S)
+      (AlgebraicGeometry.Scheme.proetaleTopology.over S) (AlgebraicGeometry.Scheme.ProEt.forget S) :=
     Functor.isContinuous_iff_coverPreserving.mp inferInstance
   exact (Functor.IsDenseSubsite.coverPreserving _ _ _).comp _ _
-    (h.comp _ _ (Scheme.proetaleTopology.over_forget_coverPreserving S))
+    (h.comp _ _ (AlgebraicGeometry.Scheme.proetaleTopology.over_forget_coverPreserving S))
 
-private lemma affineToScheme_mem_pushforward {S : Scheme.{u}}
+private lemma affineToScheme_mem_pushforward {S : AlgebraicGeometry.Scheme.{u}}
     {X Y : AffineProetale S} (R : Sieve X) (f : Y ⟶ X) :
     R.functorPushforward (affineToScheme S) ((affineToScheme S).map f) ↔ R f := by
   constructor
   · rintro ⟨Z, g, a, hg, he⟩
     have hw : (affineToScheme S).map g ≫ X.obj.hom = Z.obj.hom :=
-      Over.w ((Scheme.ProEt.forget S).map g.hom)
+      Over.w ((AlgebraicGeometry.Scheme.ProEt.forget S).map g.hom)
     have hw' : (affineToScheme S).map f ≫ X.obj.hom = Y.obj.hom :=
-      Over.w ((Scheme.ProEt.forget S).map f.hom)
+      Over.w ((AlgebraicGeometry.Scheme.ProEt.forget S).map f.hom)
     have ha : a ≫ Z.obj.hom = Y.obj.hom :=
       (congrArg (fun k => a ≫ k) hw).symm.trans
         ((Category.assoc a ((affineToScheme S).map g) X.obj.hom).symm.trans
@@ -303,7 +305,7 @@ private lemma affineToScheme_mem_pushforward {S : Scheme.{u}}
     exact R.downward_closed hg (affineHom a ha)
   · exact fun hf => ⟨Y, f, 𝟙 _, hf, by simp⟩
 
-private lemma clopenRestriction_cocontinuous {S : Scheme.{u}} (T : AffineProetale S)
+private lemma clopenRestriction_cocontinuous {S : AlgebraicGeometry.Scheme.{u}} (T : AffineProetale S)
     (hT : ProetaleWContractible.EveryProetaleCoverHasZariskiRefinement T.obj.left) :
     (clopenRestriction T).IsCocontinuous (clopenTopology T.obj.left)
       (AffineProetale.topology S) := by
@@ -316,31 +318,31 @@ private lemma clopenRestriction_cocontinuous {S : Scheme.{u}} (T : AffineProetal
     (affineToScheme_mem_pushforward R ((clopenRestriction T).map (homOfLE hVU))).mp hV,
     hxV⟩
 
-private lemma affine_mem_topology_iff {S : Scheme.{u}} {X : AffineProetale S} (R : Sieve X) :
+private lemma affine_mem_topology_iff {S : AlgebraicGeometry.Scheme.{u}} {X : AffineProetale S} (R : Sieve X) :
     R ∈ AffineProetale.topology S X ↔
-      R.functorPushforward (affineToScheme S) ∈ Scheme.proetaleTopology _ := by
+      R.functorPushforward (affineToScheme S) ∈ AlgebraicGeometry.Scheme.proetaleTopology _ := by
   have := affineInclusion_isDenseSubsite S
   rw [← Functor.functorPushforward_mem_iff
-    (J := AffineProetale.topology S) (K := Scheme.ProEt.topology S)
+    (J := AffineProetale.topology S) (K := AlgebraicGeometry.Scheme.ProEt.topology S)
     (G := AffineProetale.inclusion S)]
-  let F := Scheme.ProEt.forget S
-  let K := Scheme.proetaleTopology.over S
+  let F := AlgebraicGeometry.Scheme.ProEt.forget S
+  let K := AlgebraicGeometry.Scheme.proetaleTopology.over S
   have : F.IsContinuous (F.restrictedTopology K) K :=
     Functor.isContinuous_of_coverPreserving (compatiblePreservingOfFlat _ _)
       (F.coverPreserving_restrictedTopology K)
-  rw [Scheme.ProEt.topology_eq_inducedTopology,
+  rw [AlgebraicGeometry.Scheme.ProEt.topology_eq_inducedTopology,
     ← Functor.restrictedTopology_eq_inducedTopology, Functor.mem_restrictedTopology_iff]
   change ((R.functorPushforward (AffineProetale.inclusion S)).functorPushforward
-      (Scheme.ProEt.forget S)).functorPushforward (Over.forget S) ∈ Scheme.proetaleTopology _ ↔ _
+      (AlgebraicGeometry.Scheme.ProEt.forget S)).functorPushforward (Over.forget S) ∈ AlgebraicGeometry.Scheme.proetaleTopology _ ↔ _
   simp only [← Sieve.functorPushforward_comp, affineToScheme]
   rfl
 
 /-- Affine objects of the small pro-étale site all of whose pro-étale coverings are refined by
 a decomposition into clopen pieces. -/
-private abbrev clopenRefinementProperty (S : Scheme.{u}) : ObjectProperty (AffineProetale S) :=
+private abbrev clopenRefinementProperty (S : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (AffineProetale S) :=
   fun T => ProetaleWContractible.EveryProetaleCoverHasZariskiRefinement T.obj.left
 
-private lemma clopenRestriction_coverPreserving {S : Scheme.{u}} (T : AffineProetale S) :
+private lemma clopenRestriction_coverPreserving {S : AlgebraicGeometry.Scheme.{u}} (T : AffineProetale S) :
     CoverPreserving (clopenTopology T.obj.left) (AffineProetale.topology S)
       (clopenRestriction T) := by
   classical
@@ -349,31 +351,31 @@ private lemma clopenRestriction_coverPreserving {S : Scheme.{u}} (T : AffineProe
   choose V f hf hx using fun x : U => hR x.val x.property
   let E : PreZeroHypercover (clopenOpen U).toScheme :=
     ⟨U, fun x => (clopenOpen (V x)).toScheme, fun x => clopenHom (leOfHom (f x))⟩
-  have hE : E.presieve₀ ∈ Scheme.zariskiPrecoverage _ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage _ := by
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x => ⟨x, ⟨x.val, hx x⟩, ?_⟩, fun x => inferInstance⟩
-    exact Subtype.ext (Scheme.homOfLE_apply (leOfHom (f x)) _)
+    exact Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply (leOfHom (f x)) _)
   apply (affine_mem_topology_iff _).mpr
-  apply Scheme.proetaleTopology.superset_covering (S := E.sieve₀) _
+  apply AlgebraicGeometry.Scheme.proetaleTopology.superset_covering (S := E.sieve₀) _
     (sieve₀_mem_proetaleTopology E hE)
   apply (Sieve.generate_le_iff _ _).2
   rintro Y g ⟨x⟩
   exact (affineToScheme_mem_pushforward _ ((clopenRestriction T).map (f x))).mpr
     ⟨V x, f x, 𝟙 _, hf x, by simp⟩
 
-private lemma clopenRestriction_compatiblePreserving {S : Scheme.{u}} (T : AffineProetale S) :
+private lemma clopenRestriction_compatiblePreserving {S : AlgebraicGeometry.Scheme.{u}} (T : AffineProetale S) :
     CompatiblePreserving (AffineProetale.topology S) (clopenRestriction T) := by
   let F := clopenRestriction T
   let H := affineToScheme S
   let : CreatesLimitsOfShape Limits.WalkingCospan (AffineProetale.inclusion S) :=
-    affineCreatesPullbacks (Scheme.ProEt.forget S ⋙ Over.forget S)
+    affineCreatesPullbacks (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S)
   constructor
   intro ℱ Z R x hx U V Y f₁ f₂ g₁ g₂ hg₁ hg₂ he
   let a : U ⊓ V ⟶ U := homOfLE inf_le_left
   let b : U ⊓ V ⟶ V := homOfLE inf_le_right
   have hp : IsPullback (F.map a) (F.map b) (F.map g₁) (F.map g₂) :=
     IsPullback.of_map_of_faithful H
-      (isPullback_opens_inf_le (show clopenOpen U ≤ clopenOpen Z from leOfHom g₁)
+      (AlgebraicGeometry.isPullback_opens_inf_le (show clopenOpen U ≤ clopenOpen Z from leOfHom g₁)
         (show clopenOpen V ≤ clopenOpen Z from leOfHom g₂))
   let l := hp.lift f₁ f₂ he
   have hh := hx a b hg₁ hg₂ (Subsingleton.elim _ _)
@@ -383,15 +385,15 @@ private lemma clopenRestriction_compatiblePreserving {S : Scheme.{u}} (T : Affin
     CategoryTheory.Functor.map_comp]
   exact congrArg (ℱ.obj.map l.op) hh
 
-private lemma clopenRestriction_continuous {S : Scheme.{u}} (T : AffineProetale S) :
+private lemma clopenRestriction_continuous {S : AlgebraicGeometry.Scheme.{u}} (T : AffineProetale S) :
     (clopenRestriction T).IsContinuous (clopenTopology T.obj.left)
       (AffineProetale.topology S) :=
   Functor.isContinuous_of_coverPreserving (clopenRestriction_compatiblePreserving T)
     (clopenRestriction_coverPreserving T)
 
-private theorem conservative_of_coverDense_clopenRefinements (S : Scheme.{u})
+private theorem conservative_of_coverDense_clopenRefinements (S : AlgebraicGeometry.Scheme.{u})
     [(clopenRefinementProperty S).ι.IsCoverDense (AffineProetale.topology S)] :
-    GrothendieckTopology.HasConservativeFamily.{u} (AffineProetale.topology S) := by
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} (AffineProetale.topology S) := by
   let P := clopenRefinementProperty S
   let J := AffineProetale.topology S
   have (T : P.FullSubcategory) : (clopenRestriction T.obj).IsCocontinuous
@@ -404,15 +406,15 @@ private theorem conservative_of_coverDense_clopenRefinements (S : Scheme.{u})
     (fun T => ObjectProperty.isoMk _ (MorphismProperty.Over.isoMk T.obj.obj.left.topIso rfl))
   intro T
   have := clopenTopology_hasEnoughPoints T.obj.obj.left
-  exact GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints _
+  exact CategoryTheory.GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints _
 
 /-- Every affine object of the small pro-étale site is covered by the spectrum of a
 w-contractible ring, over which every pro-étale covering has a clopen refinement. -/
-private lemma clopenRefinement_coverDense (S : Scheme.{u}) :
+private lemma clopenRefinement_coverDense (S : AlgebraicGeometry.Scheme.{u}) :
     (clopenRefinementProperty S).ι.IsCoverDense (AffineProetale.topology S) := by
   constructor
   intro X
-  have : IsAffine X.obj.left := X.property
+  have : AlgebraicGeometry.IsAffine X.obj.left := X.property
   let A := Γ(X.obj.left, ⊤)
   obtain ⟨D, hD, f, hff, hind, hw⟩ := exists_faithfullyFlat_ind_etale_wContractible A
   let : CommRing D := hD
@@ -424,27 +426,27 @@ private lemma clopenRefinement_coverDense (S : Scheme.{u}) :
     exact CommAlgCat.ind_etale_iff_ind_algebraMap.mpr hind
   have hweak : Algebra.WeaklyEtale A D :=
     Algebra.weaklyEtale_of_ind_etale (StacksDraft.indEtale_iff.mpr hind')
-  let δ := Spec.map (CommRingCat.ofHom f)
-  have : WeaklyEtale δ := (weaklyEtale_specMap_iff _).mpr hweak
-  have : Surjective δ := ⟨(RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.mp hff).2⟩
+  let δ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)
+  have : AlgebraicGeometry.WeaklyEtale δ := (weaklyEtale_specMap_iff _).mpr hweak
+  have : AlgebraicGeometry.Surjective δ := ⟨(RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.mp hff).2⟩
   let φ := δ ≫ X.obj.left.isoSpec.inv
   let Y : AffineProetale S :=
-    ⟨Scheme.ProEt.mk (φ ≫ X.obj.hom), inferInstanceAs (IsAffine (Spec (.of D)))⟩
+    ⟨AlgebraicGeometry.Scheme.ProEt.mk (φ ≫ X.obj.hom), inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of D)))⟩
   let g : Y ⟶ X := affineHom φ rfl
   have hY : clopenRefinementProperty S Y :=
     ProetaleWContractible.everyProetaleCoverHasZariskiRefinement_of_wContractible D hw
   have hcov : (Sieve.coverByImage (clopenRefinementProperty S).ι X).arrows g :=
     Presieve.in_coverByImage (clopenRefinementProperty S).ι (Y := ⟨Y, hY⟩) g
   apply (affine_mem_topology_iff _).mpr
-  apply Scheme.proetaleTopology.superset_covering (S := Sieve.generate (Presieve.singleton φ)) _
-    (Scheme.Hom.generate_singleton_mem_propQCTopology φ (inferInstance : WeaklyEtale φ))
+  apply AlgebraicGeometry.Scheme.proetaleTopology.superset_covering (S := Sieve.generate (Presieve.singleton φ)) _
+    (AlgebraicGeometry.Scheme.Hom.generate_singleton_mem_propQCTopology φ (inferInstance : AlgebraicGeometry.WeaklyEtale φ))
   apply (Sieve.generate_le_iff _ _).2
   rintro Z p ⟨⟩
   exact (affineToScheme_mem_pushforward _ g).mpr hcov
 
 /-- The affine objects of the small pro-étale site of a scheme have enough points. -/
-public theorem smallAffineProetale_hasConservativeFamily (S : Scheme.{u}) :
-    GrothendieckTopology.HasConservativeFamily.{u} (AffineProetale.topology S) := by
+public theorem smallAffineProetale_hasConservativeFamily (S : AlgebraicGeometry.Scheme.{u}) :
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} (AffineProetale.topology S) := by
   have := clopenRefinement_coverDense S
   exact conservative_of_coverDense_clopenRefinements S
 
@@ -452,7 +454,7 @@ public theorem smallAffineProetale_hasConservativeFamily (S : Scheme.{u}) :
 small conservative family of points. -/
 @[sga "2 XIV 1.9" "special case"]
 private theorem bigAffineProetale_hasEnoughPoints
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     GrothendieckTopology.HasEnoughPoints.{u + 1} (BigAffineProetale.topology B S hS) := by
   let C := BigAffineProetale B S hS
   let K := BigAffineProetale.precoverage B S hS
@@ -460,7 +462,7 @@ private theorem bigAffineProetale_hasEnoughPoints
   have : Limits.HasPullbacks C := inferInstance
   have : Small.{u + 1} C := inferInstance
   have : LocallySmall.{u + 1} C := inferInstance
-  apply GrothendieckTopology.hasEnoughPoints_of_exists_finite_refinement J
+  apply CategoryTheory.GrothendieckTopology.hasEnoughPoints_of_exists_finite_refinement J
   intro X R hR
   obtain ⟨E, hFinite, hLe, hCover⟩ :=
     CategoryTheory.finite_refinement_saturate K (by
@@ -478,17 +480,17 @@ private theorem bigAffineProetale_hasEnoughPoints
 
 /-- The affine objects of the big pro-étale site over a scheme have enough points. -/
 public theorem bigAffineProetale_hasConservativeFamily
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    GrothendieckTopology.HasConservativeFamily.{u + 1}
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1}
       (BigAffineProetale.topology B S hS) :=
   have := bigAffineProetale_hasEnoughPoints B S hS
-  GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints
+  CategoryTheory.GrothendieckTopology.HasConservativeFamily.of_hasEnoughPoints
     (BigAffineProetale.topology B S hS)
 
 /-- The big pro-étale site over a scheme has enough points. -/
 public theorem bigProetaleOver_hasConservativeFamily
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    GrothendieckTopology.HasConservativeFamily.{u + 1}
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1}
       (BigProetaleOver.topology B S hS) := by
   let G := BigAffineProetale.inclusion B S hS
   let J := BigAffineProetale.topology B S hS
@@ -500,7 +502,7 @@ public theorem bigProetaleOver_hasConservativeFamily
 
 /-- A chosen pro-étale site of schemes has enough points. -/
 public theorem schemeProetale_hasConservativeFamily (B : BigProetaleSite.{u}) :
-    GrothendieckTopology.HasConservativeFamily.{u + 1} B.topology := by
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} B.topology := by
   let T := specZObject B
   have hT : Limits.IsTerminal T := specZObject_isTerminal B
   let e := Over.equivalenceOfIsTerminal hT
@@ -513,13 +515,13 @@ public theorem schemeProetale_hasConservativeFamily (B : BigProetaleSite.{u}) :
   exact bigProetaleOver_hasConservativeFamily B T.obj T.property
 
 /-- The small pro-étale site of a scheme has enough points. -/
-public theorem smallProetale_hasConservativeFamily (S : Scheme.{u}) :
-    GrothendieckTopology.HasConservativeFamily.{u} (Scheme.ProEt.topology S) := by
+public theorem smallProetale_hasConservativeFamily (S : AlgebraicGeometry.Scheme.{u}) :
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} (AlgebraicGeometry.Scheme.ProEt.topology S) := by
   let G := AffineProetale.inclusion S
   let J := AffineProetale.topology S
-  let K := Scheme.ProEt.topology S
+  let K := AlgebraicGeometry.Scheme.ProEt.topology S
   have : LocallySmall.{u} (AffineProetale S) := inferInstance
-  have : LocallySmall.{u} (Scheme.ProEt S) := inferInstance
+  have : LocallySmall.{u} (AlgebraicGeometry.Scheme.ProEt S) := inferInstance
   let : G.IsDenseSubsite J K := affineInclusion_isDenseSubsite S
   exact CategoryTheory.hasConservativeFamily_of_denseSubsite J K G
     (smallAffineProetale_hasConservativeFamily S)
@@ -529,12 +531,12 @@ big pro-étale site over it, the affine objects of the small site and the affine
 big site all have enough points. -/
 @[stacks 0992]
 public theorem proetale_hasEnoughPoints
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    GrothendieckTopology.HasConservativeFamily.{u + 1} B.topology ∧
-      GrothendieckTopology.HasConservativeFamily.{u} (Scheme.ProEt.topology S) ∧
-      GrothendieckTopology.HasConservativeFamily.{u + 1} (BigProetaleOver.topology B S hS) ∧
-      GrothendieckTopology.HasConservativeFamily.{u} (AffineProetale.topology S) ∧
-      GrothendieckTopology.HasConservativeFamily.{u + 1}
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} B.topology ∧
+      CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} (AlgebraicGeometry.Scheme.ProEt.topology S) ∧
+      CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (BigProetaleOver.topology B S hS) ∧
+      CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} (AffineProetale.topology S) ∧
+      CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1}
         (BigAffineProetale.topology B S hS) :=
   ⟨schemeProetale_hasConservativeFamily B, smallProetale_hasConservativeFamily S,
     bigProetaleOver_hasConservativeFamily B S hS,
@@ -544,3 +546,4 @@ public theorem proetale_hasEnoughPoints
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -81,7 +81,7 @@ different spelling of the functor.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
 universe u
@@ -98,7 +98,7 @@ development. The total tensor complex is written as the composite of
 the monoidal product, so that no monoidal structure on `CochainComplex (ModuleCat A) ℤ` has to
 be in scope. -/
 theorem kFlat_of_iso {A : Type u} [CommRing A]
-    {P Q : CochainComplex (ModuleCat.{u} A) ℤ} (e : P ≅ Q) (hP : P.KFlat) : Q.KFlat := by
+    {P Q : CochainComplex (ModuleCat.{u} A) ℤ} (e : P ≅ Q) (hP : (Stacks.CochainComplex.KFlat P)) : (Stacks.CochainComplex.KFlat Q) := by
   intro M hM
   let F := (((MonoidalCategory.curriedTensor
       (ModuleCat.{u} A)).mapBifunctorHomologicalComplex

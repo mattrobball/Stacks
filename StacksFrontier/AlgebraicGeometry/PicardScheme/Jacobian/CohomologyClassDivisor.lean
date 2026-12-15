@@ -73,7 +73,7 @@ No Stacks tag is attached: the claim is part of the proof of [Stacks, Tag 0B9X],
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
@@ -87,26 +87,26 @@ namespace AlgebraicGeometry
 variable {Y T : Scheme.{u}} (π : Y ⟶ T)
 
 /-- Invertibility in the sense of Stacks, transported to the `AlgebraicGeometry` notion. -/
-private theorem isInvertible_sheaf_of_stacks {Z : Scheme.{u}} {L : Z.Modules}
+private theorem _root_.Stacks.AlgebraicGeometry.isInvertible_sheaf_of_stacks {Z : Scheme.{u}} {L : Z.Modules}
     (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property L) :
-    SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property L :=
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property L :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mp hL
 
 /-- The base change of a smooth morphism of relative dimension one is again one. -/
-private theorem smoothOfRelativeDimension_one_pullback_snd {X Z W : Scheme.{u}} (f : X ⟶ Z)
+private theorem _root_.Stacks.AlgebraicGeometry.smoothOfRelativeDimension_one_pullback_snd {X Z W : Scheme.{u}} (f : X ⟶ Z)
     (g : W ⟶ Z) [SmoothOfRelativeDimension 1 f] : SmoothOfRelativeDimension 1 (pullback.snd f g) :=
   (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
     (IsPullback.of_hasPullback f g) inferInstance
 
 /-- **Rank of a finite locally free closed subscheme, read on the fibres.** -/
-theorem isFiniteLocallyFreeOfRank_of_fiber (D : Y.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_of_fiber (D : Y.IdealSheafData)
     [hD : Stacks.Morphisms.IsFiniteLocallyFree (D.subschemeι ≫ π)] (t : T) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((D.comap (π.fiberι t)).subschemeι ≫ π.fiberToSpecResidueField t)
       ((D.subschemeι ≫ π).finrank t) := by
   obtain ⟨hfin, hflat, -⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).1 hD
-  obtain ⟨a, ha⟩ := exists_isPullback_subschemeι_baseChange
+  obtain ⟨a, ha⟩ := Stacks.AlgebraicGeometry.exists_isPullback_subschemeι_baseChange
     (IsPullback.of_hasPullback π (T.fromSpecResidueField t)) D
   change IsPullback a ((D.comap (π.fiberι t)).subschemeι ≫ π.fiberToSpecResidueField t)
     (D.subschemeι ≫ π) (T.fromSpecResidueField t) at ha
@@ -121,9 +121,9 @@ theorem isFiniteLocallyFreeOfRank_of_fiber (D : Y.IdealSheafData)
   rwa [Scheme.fromSpecResidueField_apply] at h
 
 /-- **The class of the zero scheme of a regular section is the class of the module.** -/
-theorem picardClass_zeroScheme {Z : Scheme.{u}} (L : Z.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.picardClass_zeroScheme {Z : Scheme.{u}} (L : Z.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property L)
-    [SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property L] (s : Γ(L, ⊤))
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property L] (s : Γ(L, ⊤))
     [Stacks.Divisors.IsEffectiveCartierDivisor (Stacks.Divisors.zeroScheme Z L s)] :
     Stacks.Divisors.picardClass (Stacks.Divisors.zeroScheme Z L s) =
       Stacks.SheafOfModules.picardClass Z.presheaf
@@ -132,11 +132,11 @@ theorem picardClass_zeroScheme {Z : Scheme.{u}} (L : Z.Modules)
       (Stacks.Divisors.zeroScheme Z L ((Stacks.Divisors.sectionsOfTop L s).eval (op ⊤))) := by
     rw [Stacks.Divisors.sectionsOfTop_eval_top]
     infer_instance
-  have hreg := (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection Z L _).1 hE
-  have hinj := injective_smul_res_of_isRegularSection L _ hreg
+  have hreg := (Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection Z L _).1 hE
+  have hinj := Stacks.AlgebraicGeometry.injective_smul_res_of_isRegularSection L _ hreg
   rw [Stacks.Divisors.sectionsOfTop_eval_top] at hinj
   exact (Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ _ hL).2
-    ⟨(invertibleSheafIsoZeroScheme L s hinj).symm⟩
+    ⟨(Stacks.AlgebraicGeometry.invertibleSheafIsoZeroScheme L s hinj).symm⟩
 
 open Stacks.Picard in
 /-- **The core claim of [Stacks, Tag 0B9X], existence.** Let `X` be a smooth proper geometrically
@@ -144,7 +144,7 @@ irreducible curve of genus `g` over a field `k`, `T` a `k`-scheme and `c` a Pica
 `X_T` whose representative `ℳ` has `Rπ_*ℳ` an invertible module placed in degree zero. Then there
 is a relative effective Cartier divisor `D ⊂ X_T`, finite locally free of degree `g` over `T`,
 whose class is `c + π^*n` for some class `n` of `T`. -/
-theorem exists_relativeEffectiveCartierDivisor_picardClass_eq {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.exists_relativeEffectiveCartierDivisor_picardClass_eq {k : Type u} [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [SmoothOfRelativeDimension 1 f] [IsProper f]
     [GeometricallyIrreducible f] (T : Over (Spec (.of k)))
     (c : ofScheme (pullback f T.hom))
@@ -152,13 +152,13 @@ theorem exists_relativeEffectiveCartierDivisor_picardClass_eq {k : Type u} [Fiel
       (Stacks.Picard.picardRepresentative _ c).obj 0 1) :
     ∃ (D : (pullback f T.hom).IdealSheafData) (n : ofScheme T.left)
       (hD : Stacks.Divisors.IsRelativeEffectiveCartierDivisor (pullback.snd f T.hom) D),
-      Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ pullback.snd f T.hom) (genus f) ∧
+      Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ pullback.snd f T.hom) (Stacks.AlgebraicGeometry.genus f) ∧
       @Stacks.Divisors.picardClass _ D hD.1 = c + schemePullbackClass (pullback.snd f T.hom) n := by
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   set π := pullback.snd f T.hom
-  have hfp : FinitePresentation π := Stacks.RigidifiedPicard.finitePresentation_bcProj f T
-  have : SmoothOfRelativeDimension 1 π := smoothOfRelativeDimension_one_pullback_snd f T.hom
-  obtain ⟨n, ⟨e⟩⟩ := exists_iso_unit_pushforward_picardRepresentative π c hc
+  have hfp : Stacks.AlgebraicGeometry.FinitePresentation π := Stacks.RigidifiedPicard.finitePresentation_bcProj f T
+  have : SmoothOfRelativeDimension 1 π := Stacks.AlgebraicGeometry.smoothOfRelativeDimension_one_pullback_snd f T.hom
+  obtain ⟨n, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.exists_iso_unit_pushforward_picardRepresentative π c hc
   set L : (pullback f T.hom).Modules :=
     (Stacks.Picard.picardRepresentative (pullback f T.hom).toRingedSpace
       (c + schemePullbackClass π n)).obj
@@ -167,39 +167,39 @@ theorem exists_relativeEffectiveCartierDivisor_picardClass_eq {k : Type u} [Fiel
     (Stacks.Picard.picardRepresentative (pullback f T.hom).toRingedSpace
       (c + schemePullbackClass π n)).property
   have hvan : ∀ t : T.left, ∃ V : T.left.Opens, IsAffineOpen V ∧ t ∈ V ∧ ∀ p : ℕ, 0 < p →
-      Subsingleton (((AlgebraicGeometry.moduleGlobalSections (π ⁻¹ᵁ V)).rightDerived p).obj
+      Subsingleton (((Stacks.AlgebraicGeometry.moduleGlobalSections (π ⁻¹ᵁ V)).rightDerived p).obj
         ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L)) := fun t => by
-    obtain ⟨V, hV, htV, hn⟩ := exists_isAffineOpen_schemePullbackClass_eq_zero n t
-    exact ⟨V, hV, htV, subsingleton_rightDerived_pullback_ι π hfp c hc n hV hn⟩
+    obtain ⟨V, hV, htV, hn⟩ := Stacks.AlgebraicGeometry.exists_isAffineOpen_schemePullbackClass_eq_zero n t
+    exact ⟨V, hV, htV, Stacks.AlgebraicGeometry.subsingleton_rightDerived_pullback_ι π hfp c hc n hV hn⟩
   set s := Scheme.Modules.Hom.app e.hom ⊤ (1 : Γ(T.left, ⊤))
-  have hL' := isInvertible_sheaf_of_stacks hL
+  have hL' := Stacks.AlgebraicGeometry.isInvertible_sheaf_of_stacks hL
   set D := Stacks.Divisors.zeroScheme (pullback f T.hom) L s
   have hfibD : ∀ t : T.left, Stacks.Divisors.IsEffectiveCartierDivisor (D.comap (π.fiberι t)) :=
     fun t =>
       have := Stacks.RigidifiedPicard.isIntegral_curveFibre f T t
-      isEffectiveCartierDivisor_comap_zeroScheme_of_ne_zero (π.fiberι t) L s
-        (pullbackGlobalSections_fiberι_ne_zero_of_iso π L hL e hvan t)
+      Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_comap_zeroScheme_of_ne_zero (π.fiberι t) L s
+        (Stacks.AlgebraicGeometry.pullbackGlobalSections_fiberι_ne_zero_of_iso π L hL e hvan t)
   have hRel : Stacks.Divisors.IsRelativeEffectiveCartierDivisor π D :=
     Stacks.Divisors.isRelativeEffectiveCartierDivisor_of_isLocallyPrincipal_of_fibres π D
-      (isLocallyPrincipal_zeroScheme _ L s) hfibD
+      (Stacks.AlgebraicGeometry.isLocallyPrincipal_zeroScheme _ L s) hfibD
   have : Stacks.Divisors.IsEffectiveCartierDivisor D := hRel.1
   have hclD : Stacks.Divisors.picardClass D = c + schemePullbackClass π n :=
-    (picardClass_zeroScheme L hL s).trans (classOf_picardRepresentative _ _)
+    (Stacks.AlgebraicGeometry.picardClass_zeroScheme L hL s).trans (classOf_picardRepresentative _ _)
   have hflf : Stacks.Morphisms.IsFiniteLocallyFree (D.subschemeι ≫ π) :=
-    (isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper π D).2 hRel
+    (Stacks.AlgebraicGeometry.isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper π D).2 hRel
   obtain ⟨hfin, hflat, -⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).1 hflf
   refine ⟨D, n, hRel, ?_, hclD⟩
   refine (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq _ _).2 fun t => ?_
   have hsm : SmoothOfRelativeDimension 1 (pullback.snd π (T.left.fromSpecResidueField t)) :=
-    smoothOfRelativeDimension_one_pullback_snd π _
+    Stacks.AlgebraicGeometry.smoothOfRelativeDimension_one_pullback_snd π _
   have : SmoothOfRelativeDimension 1 (π.fiberToSpecResidueField t) := hsm
   have hdim : topologicalKrullDim (π.fiber t) ≤ 1 :=
-    @topologicalKrullDim_le_one_of_smoothOfRelativeDimension _ _ _
+    @Stacks.AlgebraicGeometry.topologicalKrullDim_le_one_of_smoothOfRelativeDimension _ _ _
       (π.fiberToSpecResidueField t) hsm
   have := hfibD t
-  have hr := isFiniteLocallyFreeOfRank_of_fiber π D t
-  have hdeg := invertibleCurveDegreeHom_picardClass_of_isFiniteLocallyFreeOfRank
+  have hr := Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_of_fiber π D t
+  have hdeg := Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_picardClass_of_isFiniteLocallyFreeOfRank
     (T.left.residueField t) (π.fiberToSpecResidueField t) hdim (D.comap (π.fiberι t))
     ((D.subschemeι ≫ π).finrank t)
   have : Stacks.Divisors.IsPullbackDefined (π.fiberι t) D := hfibD t
@@ -213,14 +213,14 @@ theorem exists_relativeEffectiveCartierDivisor_picardClass_eq {k : Type u} [Fiel
         (c + schemePullbackClass π n)]
     exact pullbackClass_classOf (π.fiberι t).toLRSHom.toShHom L hL
   rw [hclt] at hdeg
-  have hdeg' := (invertibleCurveDegreeHom_picardClass (T.left.residueField t)
+  have hdeg' := (Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_picardClass (T.left.residueField t)
     (π.fiberToSpecResidueField t) hdim _ hLt).symm.trans hdeg
-  let := overResidueFieldAlgebra T t
-  obtain ⟨hpos, h0⟩ := cohomologyOverField_fiber_of_iso π L hL e hvan t
-  have hg := @invertibleCurveDegree_eq_genus_of_cohomology k _ X f _ _ _
-    (T.left.residueField t) _ (overResidueFieldAlgebra T t) _ _
+  let := Stacks.AlgebraicGeometry.overResidueFieldAlgebra T t
+  obtain ⟨hpos, h0⟩ := Stacks.AlgebraicGeometry.cohomologyOverField_fiber_of_iso π L hL e hvan t
+  have hg := @Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_genus_of_cohomology k _ X f _ _ _
+    (T.left.residueField t) _ (Stacks.AlgebraicGeometry.overResidueFieldAlgebra T t) _ _
     (π.fiberToSpecResidueField t)
-    (isPullback_fiberι_fst f T t (spec_map_algebraMap_overResidueFieldAlgebra T t)) _ hdim
+    (Stacks.AlgebraicGeometry.isPullback_fiberι_fst f T t (Stacks.AlgebraicGeometry.spec_map_algebraMap_overResidueFieldAlgebra T t)) _ hdim
     ((Scheme.Modules.pullback (π.fiberι t)).obj L) hLt h0 hpos
   exact_mod_cast hdeg'.symm.trans hg
 
@@ -233,36 +233,36 @@ variable {Y T : Scheme.{u}} (π : Y ⟶ T)
 
 /-- **A section is nonzero on a fibre as soon as its pullback to `π⁻¹(V)`, transported along an
 isomorphism, is.** The bookkeeping between the three pullbacks to the fibre. -/
-theorem pullbackGlobalSections_fiberιOfMem_ne_zero {V : T.Opens} (t : T) (ht : t ∈ V)
+theorem _root_.Stacks.AlgebraicGeometry.pullbackGlobalSections_fiberιOfMem_ne_zero {V : T.Opens} (t : T) (ht : t ∈ V)
     {M L : Y.Modules} (φ : (Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj M ≅
       (Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L) (σ : Γ(M, ⊤))
-    (hσ : pullbackGlobalSections (π.fiberι t) M σ ≠ 0) :
-    pullbackGlobalSections (fiberιOfMem π t ht) _
-      (Scheme.Modules.Hom.app φ.hom ⊤ (pullbackGlobalSections (π ⁻¹ᵁ V).ι M σ)) ≠ 0 := by
+    (hσ : Stacks.AlgebraicGeometry.pullbackGlobalSections (π.fiberι t) M σ ≠ 0) :
+    Stacks.AlgebraicGeometry.pullbackGlobalSections (Stacks.AlgebraicGeometry.fiberιOfMem π t ht) _
+      (Scheme.Modules.Hom.app φ.hom ⊤ (Stacks.AlgebraicGeometry.pullbackGlobalSections (π ⁻¹ᵁ V).ι M σ)) ≠ 0 := by
   intro h
   apply hσ
   have h1 := Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.pullbackGlobalSections_naturality
-    (fiberιOfMem π t ht) φ.hom (pullbackGlobalSections (π ⁻¹ᵁ V).ι M σ)
+    (Stacks.AlgebraicGeometry.fiberιOfMem π t ht) φ.hom (Stacks.AlgebraicGeometry.pullbackGlobalSections (π ⁻¹ᵁ V).ι M σ)
   rw [h1] at h
-  have h2 : pullbackGlobalSections (fiberιOfMem π t ht) _
-      (pullbackGlobalSections (π ⁻¹ᵁ V).ι M σ) = 0 := by
-    have := congrArg (Scheme.Modules.Hom.app ((Scheme.Modules.pullback (fiberιOfMem π t ht)).map
+  have h2 : Stacks.AlgebraicGeometry.pullbackGlobalSections (Stacks.AlgebraicGeometry.fiberιOfMem π t ht) _
+      (Stacks.AlgebraicGeometry.pullbackGlobalSections (π ⁻¹ᵁ V).ι M σ) = 0 := by
+    have := congrArg (Scheme.Modules.Hom.app ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.fiberιOfMem π t ht)).map
       φ.inv) ⊤) h
     rw [map_zero] at this
     refine Eq.trans ?_ this
     exact (congrArg (fun k => Scheme.Modules.Hom.app k ⊤ _)
-      ((Scheme.Modules.pullback (fiberιOfMem π t ht)).mapIso φ).hom_inv_id).symm
-  rw [← fiberιOfMem_ι π t ht, ← SectionsEqualizer.pullbackGlobalSections_comp, h2, map_zero]
+      ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.fiberιOfMem π t ht)).mapIso φ).hom_inv_id).symm
+  rw [← Stacks.AlgebraicGeometry.fiberιOfMem_ι π t ht, ← Stacks.AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp, h2, map_zero]
 
 /-- **The linear form attached to `𝒪_T ≅ π_*ℒ` over an affine open**, sending the restriction of
 `e(1)` to `1`, is bijective. -/
-theorem exists_linearMap_of_iso (L : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.exists_linearMap_of_iso (L : Y.Modules)
     (e : (SheafOfModules.unit T.ringCatSheaf : T.Modules) ≅ (Scheme.Modules.pushforward π).obj L)
     {V : T.Opens} (hV : IsAffineOpen V) :
     letI := Stacks.Cech.sectionsModule ((π ∣_ V) ≫ hV.isoSpec.hom)
       ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L) ⊤
     ∃ ℓ : Γ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L, ⊤) →ₗ[Γ(T, V)] Γ(T, V),
-      ℓ (pullbackGlobalSections (π ⁻¹ᵁ V).ι L (Scheme.Modules.Hom.app e.hom ⊤ (1 : Γ(T, ⊤)))) = 1 ∧
+      ℓ (Stacks.AlgebraicGeometry.pullbackGlobalSections (π ⁻¹ᵁ V).ι L (Scheme.Modules.Hom.app e.hom ⊤ (1 : Γ(T, ⊤)))) = 1 ∧
         Function.Bijective ℓ := by
   have hs : (Scheme.Modules.Hom.app e.inv V).hom
       (L.presheaf.map (homOfLE (le_top : π ⁻¹ᵁ V ≤ ⊤)).op
@@ -278,7 +278,7 @@ theorem exists_linearMap_of_iso (L : Y.Modules)
       hnat.symm
     rw [h1, map_one]
     exact congr(Scheme.Modules.Hom.app $(Iso.hom_inv_id e) V (1 : Γ(T, V)))
-  obtain ⟨ℓ, hℓ, hb⟩ := exists_linearMap_pullbackGlobalSections_eq_one π hV L _
+  obtain ⟨ℓ, hℓ, hb⟩ := Stacks.AlgebraicGeometry.exists_linearMap_pullbackGlobalSections_eq_one π hV L _
     (Scheme.Modules.Hom.app e.inv V).hom (fun a z => Scheme.Modules.Hom.app_smul e.inv a z) hs
   exact ⟨ℓ, hℓ, hb (Function.bijective_iff_has_inverse.2 ⟨Scheme.Modules.Hom.app e.hom V,
       fun y => congr(Scheme.Modules.Hom.app $(Iso.inv_hom_id e) V y),
@@ -288,9 +288,9 @@ open Stacks.Picard in
 /-- **Over an affine open on which a class `m` of the base is trivial, a divisor of class
 `[ℒ] + π^*m` is the zero scheme of `e(1)`**, for `𝒪_T ≅ π_*ℒ`, as soon as it does not contain any
 fibre. -/
-theorem comap_eq_comap_zeroScheme [IsProper π] [Flat π] (L : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.comap_eq_comap_zeroScheme [IsProper π] [Flat π] (L : Y.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L)
-    [SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L]
     (e : (SheafOfModules.unit T.ringCatSheaf : T.Modules) ≅ (Scheme.Modules.pushforward π).obj L)
     {V : T.Opens} (hV : IsAffineOpen V) (hne : ∀ t ∈ V, Nonempty (π.fiber t))
     (Z : Y.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor Z]
@@ -306,11 +306,11 @@ theorem comap_eq_comap_zeroScheme [IsProper π] [Flat π] (L : Y.Modules)
     (Stacks.Picard.picardRepresentative Y.toRingedSpace (Stacks.Divisors.picardClass Z)).obj
   have hMZ : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property MZ :=
     (Stacks.Picard.picardRepresentative Y.toRingedSpace (Stacks.Divisors.picardClass Z)).property
-  have := isInvertible_sheaf_of_stacks hMZ
+  have := Stacks.AlgebraicGeometry.isInvertible_sheaf_of_stacks hMZ
   obtain ⟨eZ⟩ := (Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _
     (Stacks.Divisors.isInvertible_invertibleSheaf_picard Z) hMZ).1
     (classOf_picardRepresentative _ _).symm
-  obtain ⟨σ, -, hσZ⟩ := exists_isRegularSection_zeroScheme_eq Z MZ eZ
+  obtain ⟨σ, -, hσZ⟩ := Stacks.AlgebraicGeometry.exists_isRegularSection_zeroScheme_eq Z MZ eZ
   have hcl : schemePullbackClass ι (Stacks.Divisors.picardClass Z) =
       schemePullbackClass ι (Stacks.SheafOfModules.picardClass Y.presheaf
         (Stacks.RingedSpace.structureIsSheaf Y.toRingedSpace) L hL) := by
@@ -330,51 +330,51 @@ theorem comap_eq_comap_zeroScheme [IsProper π] [Flat π] (L : Y.Modules)
   set F := (Scheme.Modules.pullback ι).obj L
   set fV := (π ∣_ V) ≫ hV.isoSpec.hom
   let := Stacks.Cech.sectionsModule fV F ⊤
-  obtain ⟨ℓ, hℓ, hbij⟩ := exists_linearMap_of_iso π L e hV
+  obtain ⟨ℓ, hℓ, hbij⟩ := Stacks.AlgebraicGeometry.exists_linearMap_of_iso π L e hV
   set τ : Γ(F, ⊤) := Scheme.Modules.Hom.app φ.hom ⊤
-    (pullbackGlobalSections ι MZ (σ.eval (op ⊤)))
-  have hτ : τ = ℓ τ • pullbackGlobalSections ι L s :=
+    (Stacks.AlgebraicGeometry.pullbackGlobalSections ι MZ (σ.eval (op ⊤)))
+  have hτ : τ = ℓ τ • Stacks.AlgebraicGeometry.pullbackGlobalSections ι L s :=
     hbij.1 (by rw [map_smul, hℓ, smul_eq_mul, mul_one])
   have hunit : IsUnit (ℓ τ) := by
     refine RingedSpace.isUnit_of_isUnit_germ T.toRingedSpace V _ fun t ht => ?_
     rw [← IsLocalRing.residue_ne_zero_iff_isUnit]
     intro h0
-    have hσt : pullbackGlobalSections (π.fiberι t) MZ (σ.eval (op ⊤)) ≠ 0 := by
+    have hσt : Stacks.AlgebraicGeometry.pullbackGlobalSections (π.fiberι t) MZ (σ.eval (op ⊤)) ≠ 0 := by
       have := hne t ht
       have hMt := Stacks.RingedSpace.modulePullback_isInvertible_of
         (π.fiberι t).toLRSHom.toShHom MZ hMZ
-      have := isInvertible_sheaf_of_stacks hMt
+      have := Stacks.AlgebraicGeometry.isInvertible_sheaf_of_stacks hMt
       refine Stacks.Divisors.ne_zero_of_isEffectiveCartierDivisor_zeroScheme _ _ ?_
       rw [Stacks.Divisors.zeroScheme_pullback (π.fiberι t) MZ (σ.eval (op ⊤))]
       convert hfibZ t ht using 2
-    have hτt := pullbackGlobalSections_fiberιOfMem_ne_zero π t ht φ (σ.eval (op ⊤)) hσt
-    have hsq := isPullback_fiberιOfMem π hV t ht
+    have hτt := Stacks.AlgebraicGeometry.pullbackGlobalSections_fiberιOfMem_ne_zero π t ht φ (σ.eval (op ⊤)) hσt
+    have hsq := Stacks.AlgebraicGeometry.isPullback_fiberιOfMem π hV t ht
     let : Module (T.residueField t)
-        Γ((Scheme.Modules.pullback (fiberιOfMem π t ht)).obj F, (fiberιOfMem π t ht) ⁻¹ᵁ ⊤) :=
+        Γ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.fiberιOfMem π t ht)).obj F, (Stacks.AlgebraicGeometry.fiberιOfMem π t ht) ⁻¹ᵁ ⊤) :=
       Stacks.Cech.sectionsModule (π.fiberToSpecResidueField t)
-        ((Scheme.Modules.pullback (fiberιOfMem π t ht)).obj F) ((fiberιOfMem π t ht) ⁻¹ᵁ ⊤)
+        ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.fiberιOfMem π t ht)).obj F) ((Stacks.AlgebraicGeometry.fiberιOfMem π t ht) ⁻¹ᵁ ⊤)
     let : Module Γ(T, V)
-        Γ((Scheme.Modules.pullback (fiberιOfMem π t ht)).obj F, (fiberιOfMem π t ht) ⁻¹ᵁ ⊤) :=
-      Stacks.Cech.baseSectionsModule (fiberιOfMem π t ht) F (residueOfMem t ht).hom
-        (π.fiberToSpecResidueField t) ((fiberιOfMem π t ht) ⁻¹ᵁ ⊤)
-    have h1 := LinearMap.map_smul (Stacks.Cech.pullbackSectionsBaseₗ (fiberιOfMem π t ht) F
-      (residueOfMem t ht).hom fV (π.fiberToSpecResidueField t)
+        Γ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.fiberιOfMem π t ht)).obj F, (Stacks.AlgebraicGeometry.fiberιOfMem π t ht) ⁻¹ᵁ ⊤) :=
+      Stacks.Cech.baseSectionsModule (Stacks.AlgebraicGeometry.fiberιOfMem π t ht) F (Stacks.AlgebraicGeometry.residueOfMem t ht).hom
+        (π.fiberToSpecResidueField t) ((Stacks.AlgebraicGeometry.fiberιOfMem π t ht) ⁻¹ᵁ ⊤)
+    have h1 := LinearMap.map_smul (Stacks.Cech.pullbackSectionsBaseₗ (Stacks.AlgebraicGeometry.fiberιOfMem π t ht) F
+      (Stacks.AlgebraicGeometry.residueOfMem t ht).hom fV (π.fiberToSpecResidueField t)
       (fun W => Stacks.Cech.baseRingHom_comp_app _ fV _ _ hsq W) ⊤) (ℓ τ)
-      (pullbackGlobalSections ι L s)
+      (Stacks.AlgebraicGeometry.pullbackGlobalSections ι L s)
     rw [← hτ] at h1
     apply hτt
     refine (Stacks.AlgebraicGeometry.ProperFlatGlobalSections.pullbackSectionsBaseₗ_top_apply
       _ fV _ _ F _ τ).symm.trans (h1.trans ?_)
-    change ((residueOfMem t ht).hom (ℓ τ) • (Stacks.Cech.pullbackSectionsBaseₗ
-      (fiberιOfMem π t ht) F (residueOfMem t ht).hom fV (π.fiberToSpecResidueField t)
+    change ((Stacks.AlgebraicGeometry.residueOfMem t ht).hom (ℓ τ) • (Stacks.Cech.pullbackSectionsBaseₗ
+      (Stacks.AlgebraicGeometry.fiberιOfMem π t ht) F (Stacks.AlgebraicGeometry.residueOfMem t ht).hom fV (π.fiberToSpecResidueField t)
       (fun W => Stacks.Cech.baseRingHom_comp_app _ fV _ _ hsq W) ⊤)
-        (pullbackGlobalSections ι L s) : Γ((Scheme.Modules.pullback (fiberιOfMem π t ht)).obj F,
-          (fiberιOfMem π t ht) ⁻¹ᵁ ⊤)) = 0
-    rw [show (residueOfMem t ht).hom (ℓ τ) = 0 from h0, zero_smul]
+        (Stacks.AlgebraicGeometry.pullbackGlobalSections ι L s) : Γ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.fiberιOfMem π t ht)).obj F,
+          (Stacks.AlgebraicGeometry.fiberιOfMem π t ht) ⁻¹ᵁ ⊤)) = 0
+    rw [show (Stacks.AlgebraicGeometry.residueOfMem t ht).hom (ℓ τ) = 0 from h0, zero_smul]
   have hua : IsUnit ((Stacks.Cech.baseRingHom fV ⊤).hom (ℓ τ)) := hunit.map _
-  have i1 : SheafOfModules.IsInvertible _ _ ((Scheme.Modules.pullback ι).obj MZ) :=
-    isInvertible_sheaf_of_stacks hιM
-  have i2 : SheafOfModules.IsInvertible _ _ F := isInvertible_sheaf_of_stacks hιL
+  have i1 : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible _ _ ((Scheme.Modules.pullback ι).obj MZ) :=
+    Stacks.AlgebraicGeometry.isInvertible_sheaf_of_stacks hιM
+  have i2 : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible _ _ F := Stacks.AlgebraicGeometry.isInvertible_sheaf_of_stacks hιL
   have hZV : Z.comap ι = Stacks.Divisors.zeroScheme _ F τ := by
     refine Eq.trans ?_ (@Stacks.Divisors.zeroScheme_congr_iso _ _ _ i1 i2 φ _).symm
     rw [Stacks.Divisors.zeroScheme_pullback ι MZ (σ.eval (op ⊤))]
@@ -385,9 +385,9 @@ theorem comap_eq_comap_zeroScheme [IsProper π] [Flat π] (L : Y.Modules)
 open Stacks.Picard in
 /-- **A divisor of class `[ℒ] + π^*m` containing no fibre is the zero scheme of `e(1)`**, for
 `𝒪_T ≅ π_*ℒ` and `π` proper and flat with nonempty fibres. -/
-theorem eq_zeroScheme_of_picardClass_eq [IsProper π] [Flat π] (L : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.eq_zeroScheme_of_picardClass_eq [IsProper π] [Flat π] (L : Y.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L)
-    [SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L]
     (e : (SheafOfModules.unit T.ringCatSheaf : T.Modules) ≅ (Scheme.Modules.pushforward π).obj L)
     (hne : ∀ t : T, Nonempty (π.fiber t))
     (Z : Y.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor Z]
@@ -396,10 +396,10 @@ theorem eq_zeroScheme_of_picardClass_eq [IsProper π] [Flat π] (L : Y.Modules)
     (hZ : Stacks.Divisors.picardClass Z = Stacks.SheafOfModules.picardClass Y.presheaf
       (Stacks.RingedSpace.structureIsSheaf Y.toRingedSpace) L hL + schemePullbackClass π m) :
     Z = Stacks.Divisors.zeroScheme Y L (Scheme.Modules.Hom.app e.hom ⊤ (1 : Γ(T, ⊤))) := by
-  choose V hV hyV hm using fun y : Y => exists_isAffineOpen_schemePullbackClass_eq_zero m (π y)
+  choose V hV hyV hm using fun y : Y => Stacks.AlgebraicGeometry.exists_isAffineOpen_schemePullbackClass_eq_zero m (π y)
   refine Stacks.Divisors.IdealSheafData.ext_of_comap_eq (fun y => π ⁻¹ᵁ V y) ?_ fun y => ?_
   · exact top_unique fun y _ => Opens.mem_iSup.2 ⟨y, hyV y⟩
-  · exact comap_eq_comap_zeroScheme π L hL e (hV y) (fun t _ => hne t) Z (fun t _ => hfibZ t) m
+  · exact Stacks.AlgebraicGeometry.comap_eq_comap_zeroScheme π L hL e (hV y) (fun t _ => hne t) Z (fun t _ => hfibZ t) m
       (hm y) hZ
 
 end AlgebraicGeometry
@@ -409,7 +409,7 @@ namespace Stacks.RigidifiedPicard
 open AlgebraicGeometry AlgebraicGeometry.ProperFlatFibreEulerCharacteristic Stacks.Picard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
+  [SmoothOfRelativeDimension 1 f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f]
 
 /-- **The core claim in the proof of [Stacks, Tag 0B9X], existence.** Let `X` be a smooth proper
 geometrically irreducible curve of genus `g` over a field `k`, `T` a `k`-scheme, and `c` a Picard

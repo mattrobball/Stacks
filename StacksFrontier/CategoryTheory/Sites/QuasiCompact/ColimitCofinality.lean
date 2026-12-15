@@ -145,9 +145,9 @@ So the definition above is not a third notion of Čech `H⁰` alongside the ones
 Stacks 00W7/00W8: it is the same notion, phrased with the fibre products a site happens to
 supply. -/
 def Site.cechH0Equiv {X : C} {𝒰 : PreZeroHypercover.{u} X} (h : 𝒮.IsCov 𝒰)
-    (G : Cᵒᵖ ⥤ Type u) : 𝒮.cechH0 h G ≃ PreZeroHypercover.H0 G 𝒰 :=
+    (G : Cᵒᵖ ⥤ Type u) : 𝒮.cechH0 h G ≃ CategoryTheory.PreZeroHypercover.H0 G 𝒰 :=
   Equiv.subtypeEquivRight fun s =>
-    (PreZeroHypercover.isMatching_iff_of_isPullback G 𝒰 _ _ _ (𝒮.isPullback_fiber h) s).symm
+    (CategoryTheory.PreZeroHypercover.isMatching_iff_of_isPullback G 𝒰 _ _ _ (𝒮.isPullback_fiber h) s).symm
 
 /-- The canonical restriction map `G(X) ⟶ H⁰(𝒰, G)`, `s ↦ (s|_{U_i})_i`. -/
 def Site.cechMap {X : C} {𝒰 : PreZeroHypercover.{u} X} (h : 𝒮.IsCov 𝒰)

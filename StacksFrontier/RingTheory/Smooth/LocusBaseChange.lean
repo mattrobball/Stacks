@@ -99,7 +99,7 @@ Mathlib already builds by hand as `KaehlerDifferential.tensorKaehlerEquiv` out o
 
 namespace Stacks.Smooth.LocusFlatBaseChange
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- Vanishing of the localization of `M` at `p`, read on an arbitrary model of it.  The sibling of
 `Module.mem_freeLocus_of_isLocalization` for the support; `Module.notMem_support_iff` is the case
@@ -297,7 +297,7 @@ smooth loci are Mathlib's `Algebra.smoothLocus`, which for a finitely presented 
 source's set of primes at which the map is smooth (Definition 00TB, via Lemma 07BU). The equality
 is oriented as `f⁻¹(U) = V`, as in `Algebra.smoothLocus_comap_of_isLocalization`. See the module
 docstring.", sga "1 II 4.13" "affine case", ega "IV 17.7.2" "(ii), affine case"]
-public theorem Algebra.smoothLocus_comap_of_isPushout (R S R' S' : Type*) [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.smoothLocus_comap_of_isPushout (R S R' S' : Type*) [CommRing R] [CommRing S]
     [CommRing R'] [CommRing S'] [Algebra R S] [Algebra R R'] [Algebra S S'] [Algebra R' S']
     [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
     [Algebra.IsPushout R S R' S'] [Algebra.FinitePresentation R S] [Module.Flat R R'] :
@@ -458,7 +458,7 @@ only if `S'` is smooth over `K` at `q'`. -/
 change is the abstract one, `Algebra.IsPushout k S K S'`, the prime correspondence is
 `Ideal.LiesOver`, and smoothness at a prime is Mathlib's `Algebra.IsSmoothAt`, which for a finite
 type algebra over a field is the source's Definition 00TB. See the module docstring."]
-public theorem Algebra.isSmoothAt_iff_isSmoothAt_of_isPushout {k S K S' : Type*} [Field k]
+public theorem _root_.Stacks.Algebra.isSmoothAt_iff_isSmoothAt_of_isPushout {k S K S' : Type*} [Field k]
     [CommRing S] [CommRing K] [CommRing S'] [Algebra k S] [Algebra k K] [Algebra S S']
     [Algebra K S'] [Algebra k S'] [IsScalarTower k K S'] [IsScalarTower k S S']
     [Algebra.IsPushout k S K S'] [Algebra.FiniteType k S] (q : Ideal S) (q' : Ideal S')

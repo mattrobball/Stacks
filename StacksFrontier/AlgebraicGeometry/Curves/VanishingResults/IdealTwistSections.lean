@@ -45,13 +45,15 @@ is how the last clause is stated. `𝐏¹_k` is `AlgebraicGeometry.projectiveSpa
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CohenMacaulayCurveSituation
+open scoped _root_.AlgebraicGeometry
 
-variable (S : CohenMacaulayCurveSituation.{u}) [IsIntegral S.X] (L : S.X.Modules)
+variable (S : CohenMacaulayCurveSituation.{u}) [AlgebraicGeometry.IsIntegral S.X] (L : S.X.Modules)
   [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
   (Z : S.X.IdealSheafData)
 
@@ -104,12 +106,12 @@ space of global sections defines an isomorphism `X ⟶ 𝐏¹_k` ([Stacks, Tag 0
 theorem exists_isIso_projectiveLine_of_genus_eq_zero
     (hgenus : genus S.f = 0)
     (hdeg : invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L = -1) :
-    ∃ p : S.X ⟶ projectiveSpaceOver 1 (Spec (.of S.k)),
+    ∃ p : S.X ⟶ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of S.k)),
       IsIso p ∧
-      p ≫ Limits.pullback.fst (Limits.terminal.from (Spec (.of S.k)))
+      p ≫ Limits.pullback.fst (Limits.terminal.from (AlgebraicGeometry.Spec (.of S.k)))
           (Limits.terminal.from (projectiveSpaceAtUniverse.{u} 1)) = S.f ∧
-      Nonempty ((Scheme.Modules.pullback
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of S.k)))).obj
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback
+          (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (AlgebraicGeometry.Spec (.of S.k)))).obj
             (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse.{u} 1) ≅
           tensorPowerModule L (-1)) := by
   have hM : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property
@@ -147,3 +149,4 @@ theorem exists_isIso_projectiveLine_of_genus_eq_zero
   exact asIso α
 
 end AlgebraicGeometry.CohenMacaulayCurveSituation
+end Stacks

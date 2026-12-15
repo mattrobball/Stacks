@@ -103,9 +103,10 @@ of the strict transform is a consequence of it, not an equivalent of it.
 * [Stacks Project, Tag 0FLM](https://stacks.math.columbia.edu/tag/0FLM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -141,7 +142,7 @@ the ideal sheaf, so [Stacks, Tag 01BP] makes the ideal sheaf of finite type and
 @[ega "IV 8.6.1" "direction"]
 theorem finitePresentation_of_isFinitePresentation_pushforward_unitModule {Z W : Scheme.{u}}
     (j : Z ⟶ W) [IsClosedImmersion j]
-    (h : ((Scheme.Modules.pushforward j).obj Z.unitModule).IsFinitePresentation) :
+    (h : ((Scheme.Modules.pushforward j).obj (AlgebraicGeometry.Scheme.unitModule Z)).IsFinitePresentation) :
     FinitePresentation j := by
   have hI : (Stacks.ClosedImmersion.idealSheaf j.toLRSHom.toShHom).IsFiniteType := by
     have hfp : ((SheafOfModules.pushforward (structureSheafHom j.toLRSHom.toShHom)).obj
@@ -217,19 +218,19 @@ immersion `i` is of finite presentation as soon as `i ∣_ W` is of finite prese
 theorem isFinitePresentation_pullback_pushforward_unitModule {X V : Scheme.{u}} (i : X ⟶ V)
     [IsClosedImmersion i] (W : V.Opens) (h : FinitePresentation (i ∣_ W)) :
     ((Scheme.Modules.pullback W.ι).obj
-      ((Scheme.Modules.pushforward i).obj X.unitModule)).IsFinitePresentation := by
+      ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule X))).IsFinitePresentation := by
   have hOX : ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ W).ι).obj
-      X.unitModule).IsFinitePresentation :=
+      (AlgebraicGeometry.Scheme.unitModule X)).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation (i ⁻¹ᵁ W).toScheme.ringCatSheaf).prop_of_iso
       (Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ W).ι).symm inferInstance
   have hpush : ((Scheme.Modules.pushforward (i ∣_ W)).obj
-      ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ W).ι).obj X.unitModule)).IsFinitePresentation :=
+      ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ W).ι).obj (AlgebraicGeometry.Scheme.unitModule X))).IsFinitePresentation :=
     (isFinitePresentation_iff_pushforward_isFinitePresentation (i ∣_ W) h _).1 hOX
   have hrestr : ((Scheme.Modules.restrictFunctor W.ι).obj
-      ((Scheme.Modules.pushforward i).obj X.unitModule)).IsFinitePresentation :=
+      ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule X))).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation W.toScheme.ringCatSheaf).prop_of_iso
       ((Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso i W).app
-        X.unitModule).symm hpush
+        (AlgebraicGeometry.Scheme.unitModule X)).symm hpush
   exact (SheafOfModules.isFinitePresentation W.toScheme.ringCatSheaf).prop_of_iso
     ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app _) hrestr
 
@@ -238,25 +239,25 @@ along the closed immersion `i` is flat over `p`. -/
 theorem isFlatOver_pullback_pushforward_unitModule {X V S : Scheme.{u}} (i : X ⟶ V)
     [IsClosedImmersion i] (p : V ⟶ S) (U : S.Opens) [Flat ((i ≫ p) ∣_ U)] :
     IsFlatOver (p ∣_ U).toLRSHom.toShHom ((Scheme.Modules.pullback (p ⁻¹ᵁ U).ι).obj
-      ((Scheme.Modules.pushforward i).obj X.unitModule)) := by
+      ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule X))) := by
   have _ : Flat ((i ∣_ (p ⁻¹ᵁ U)) ≫ (p ∣_ U)) := by
     have hloc : Flat ((i ≫ p) ∣_ U) := inferInstance
     rwa [morphismRestrict_comp] at hloc
   have hunit : IsFlatOver ((i ∣_ (p ⁻¹ᵁ U)) ≫ (p ∣_ U)).toLRSHom.toShHom
-      (i ⁻¹ᵁ (p ⁻¹ᵁ U)).toScheme.unitModule := fun x ↦
+      (AlgebraicGeometry.Scheme.unitModule (i ⁻¹ᵁ (p ⁻¹ᵁ U)).toScheme) := fun x ↦
     (isFlatOverAt_unit_iff_isFlatAt _ x).2 (Flat.stalkMap _ x)
   have hOXU : IsFlatOver ((i ∣_ (p ⁻¹ᵁ U)) ≫ (p ∣_ U)).toLRSHom.toShHom
-      ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ (p ⁻¹ᵁ U)).ι).obj X.unitModule) :=
+      ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ (p ⁻¹ᵁ U)).ι).obj (AlgebraicGeometry.Scheme.unitModule X)) :=
     (isFlatOver_iff_of_moduleIso _
       (Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ (p ⁻¹ᵁ U)).ι).symm).mp hunit
   have hpush := (isFlatOver_pushforward_iff (i ∣_ (p ⁻¹ᵁ U)) (p ∣_ U)
-    ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ (p ⁻¹ᵁ U)).ι).obj X.unitModule)).mp hOXU
+    ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ (p ⁻¹ᵁ U)).ι).obj (AlgebraicGeometry.Scheme.unitModule X))).mp hOXU
   have hrestr : IsFlatOver (p ∣_ U).toLRSHom.toShHom
       ((Scheme.Modules.restrictFunctor (p ⁻¹ᵁ U).ι).obj
-        ((Scheme.Modules.pushforward i).obj X.unitModule)) :=
+        ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule X))) :=
     (isFlatOver_iff_of_moduleIso _
       ((Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso i
-        (p ⁻¹ᵁ U)).app X.unitModule)).mpr hpush
+        (p ⁻¹ᵁ U)).app (AlgebraicGeometry.Scheme.unitModule X))).mpr hpush
   exact (isFlatOver_iff_of_moduleIso _
     ((Scheme.Modules.restrictFunctorIsoPullback (p ⁻¹ᵁ U).ι).app _)).mp hrestr
 
@@ -273,18 +274,18 @@ theorem flat_strictTransformToBlowUp_of_isFlatOver_strictTransformSheaf {X V S :
     (i : X ⟶ V) [IsClosedImmersion i] (p : V ⟶ S) (ℐ : S.IdealSheafData)
     (h : IsFlatOver (pullback.snd p (blowUpToBase ℐ)).toLRSHom.toShHom
       (Stacks.StrictTransform.sheaf p (blowUpToBase ℐ) (exceptionalIdeal ℐ)
-        ((Scheme.Modules.pushforward i).obj X.unitModule))) :
+        ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule X)))) :
     Flat (strictTransformToBlowUp (i ≫ p) ℐ) := by
   have _ := isClosedImmersion_baseChangeInducedMap i p (blowUpToBase ℐ)
   have _ : (Stacks.StrictTransform.sheaf (i ≫ p) (blowUpToBase ℐ) (exceptionalIdeal ℐ)
-      X.unitModule).IsQuasicoherent :=
-    Stacks.StrictTransform.isQuasicoherent_sheaf_blowUp (i ≫ p) ℐ X.unitModule
+      (AlgebraicGeometry.Scheme.unitModule X)).IsQuasicoherent :=
+    Stacks.StrictTransform.isQuasicoherent_sheaf_blowUp (i ≫ p) ℐ (AlgebraicGeometry.Scheme.unitModule X)
   refine (flat_strictTransformToBlowUp_iff (i ≫ p) ℐ).mpr ?_
   have h' := (isFlatOver_pushforward_iff (baseChangeInducedMap i p (blowUpToBase ℐ))
     (pullback.snd p (blowUpToBase ℐ)) (Stacks.StrictTransform.sheaf (i ≫ p) (blowUpToBase ℐ)
-      (exceptionalIdeal ℐ) X.unitModule)).mpr
+      (exceptionalIdeal ℐ) (AlgebraicGeometry.Scheme.unitModule X))).mpr
     ((isFlatOver_iff_of_moduleIso _
-      (sheafPushforwardIso i p (blowUpToBase ℐ) (exceptionalIdeal ℐ) X.unitModule)).mpr h)
+      (sheafPushforwardIso i p (blowUpToBase ℐ) (exceptionalIdeal ℐ) (AlgebraicGeometry.Scheme.unitModule X))).mpr h)
   rwa [baseChangeInducedMap_snd] at h'
 
 /-- If the strict transform of `i_*𝒪_X` is of finite presentation, for a closed immersion
@@ -294,28 +295,28 @@ theorem finitePresentation_strictTransformToBlowUp_of_isFinitePresentation_stric
     {X V S : Scheme.{u}} (i : X ⟶ V) [IsClosedImmersion i] (p : V ⟶ S)
     (hp : FinitePresentation p) (ℐ : S.IdealSheafData)
     (h : (Stacks.StrictTransform.sheaf p (blowUpToBase ℐ) (exceptionalIdeal ℐ)
-      ((Scheme.Modules.pushforward i).obj X.unitModule)).IsFinitePresentation) :
+      ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule X))).IsFinitePresentation) :
     FinitePresentation (strictTransformToBlowUp (i ≫ p) ℐ) := by
   have _ := isClosedImmersion_baseChangeInducedMap i p (blowUpToBase ℐ)
   have e080E : Stacks.StrictTransform.sheaf (i ≫ p) (blowUpToBase ℐ) (exceptionalIdeal ℐ)
-        X.unitModule ≅
+        (AlgebraicGeometry.Scheme.unitModule X) ≅
       (Scheme.Modules.pushforward (strictTransformBlowUpι (i ≫ p) ℐ)).obj
-        (Stacks.StrictTransform.baseChange (𝟙 X)
-          (blowUpToBase (ℐ.comap (i ≫ p)))).unitModule :=
-    strictTransformSheafBlowUpIso (i ≫ p) ℐ X.unitModule ≪≫
+        (AlgebraicGeometry.Scheme.unitModule (Stacks.StrictTransform.baseChange (𝟙 X)
+          (blowUpToBase (ℐ.comap (i ≫ p))))) :=
+    strictTransformSheafBlowUpIso (i ≫ p) ℐ (AlgebraicGeometry.Scheme.unitModule X) ≪≫
       (Scheme.Modules.pushforward (strictTransformBlowUpι (i ≫ p) ℐ)).mapIso
         (strictTransformSheafComapUnitIso (i ≫ p) ℐ)
   have ePush : (Scheme.Modules.pushforward (strictTransformBlowUpι (i ≫ p) ℐ ≫
           baseChangeInducedMap i p (blowUpToBase ℐ))).obj
-        (Stacks.StrictTransform.baseChange (𝟙 X)
-          (blowUpToBase (ℐ.comap (i ≫ p)))).unitModule ≅
+        (AlgebraicGeometry.Scheme.unitModule (Stacks.StrictTransform.baseChange (𝟙 X)
+          (blowUpToBase (ℐ.comap (i ≫ p))))) ≅
       Stacks.StrictTransform.sheaf p (blowUpToBase ℐ) (exceptionalIdeal ℐ)
-        ((Scheme.Modules.pushforward i).obj X.unitModule) :=
+        ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule X)) :=
     ((Scheme.Modules.pushforwardComp (strictTransformBlowUpι (i ≫ p) ℐ)
         (baseChangeInducedMap i p (blowUpToBase ℐ))).app _).symm ≪≫
       (Scheme.Modules.pushforward (baseChangeInducedMap i p
         (blowUpToBase ℐ))).mapIso e080E.symm ≪≫
-      sheafPushforwardIso i p (blowUpToBase ℐ) (exceptionalIdeal ℐ) X.unitModule
+      sheafPushforwardIso i p (blowUpToBase ℐ) (exceptionalIdeal ℐ) (AlgebraicGeometry.Scheme.unitModule X)
   obtain ⟨_, _, _⟩ : FinitePresentation (strictTransformBlowUpι (i ≫ p) ℐ ≫
       baseChangeInducedMap i p (blowUpToBase ℐ)) :=
     finitePresentation_of_isFinitePresentation_pushforward_unitModule _
@@ -350,15 +351,15 @@ theorem exists_isAdmissibleBlowup_flat_finitePresentation_strictTransform [Compa
   obtain ⟨V, p, i, hp, _, rfl⟩ := exists_finitePresentation_closedImmersion f
   obtain ⟨_, _, _⟩ := id hp
   have _ : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace p
-  have _ : (X.unitModule).IsFiniteType :=
+  have _ : ((AlgebraicGeometry.Scheme.unitModule X)).IsFiniteType :=
     inferInstanceAs (SheafOfModules.unit X.ringCatSheaf).IsFiniteType
-  have _ : ((Scheme.Modules.pushforward i).obj X.unitModule).IsFiniteType :=
-    (isFiniteType_iff_pushforward_isFiniteType i X.unitModule).1 inferInstance
+  have _ : ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule X)).IsFiniteType :=
+    (isFiniteType_iff_pushforward_isFiniteType i (AlgebraicGeometry.Scheme.unitModule X)).1 inferInstance
   have _ : LocallyOfFinitePresentation ((i ∣_ (p ⁻¹ᵁ U)) ≫ (p ∣_ U)) := by
     have hloc : LocallyOfFinitePresentation ((i ≫ p) ∣_ U) := inferInstance
     rwa [morphismRestrict_comp] at hloc
   obtain ⟨ℐ, hIfp, hIdisj, hflatST, hfpST⟩ :=
-    H p U ((Scheme.Modules.pushforward i).obj X.unitModule) hU
+    H p U ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule X)) hU
       (isFinitePresentation_pullback_pushforward_unitModule i (p ⁻¹ᵁ U)
         ⟨locallyOfFinitePresentation_of_comp _ (p ∣_ U), inferInstance, inferInstance⟩)
       (isFlatOver_pullback_pushforward_unitModule i p U)
@@ -391,3 +392,4 @@ theorem exists_isAdmissibleBlowup_flat_locallyOfFinitePresentation_strictTransfo
 end AlgebraicGeometry
 
 end
+end Stacks

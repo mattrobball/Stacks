@@ -129,7 +129,7 @@ the clause needs exactly two statements, both proved at the end of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -185,7 +185,7 @@ is cut down to `W ⊓ ι_O⁻¹V'` first and
 `Stacks.Conormal.Locality.conormalQuotientMap_restrict` moves the result back up to `W`. -/
 theorem conormalSheafIsoPullbackSelf_inv_pullbackSection_eq_conormalQuotientMap
     (V : Y.Opens) (f : Γ(Y, V))
-    (O : Y.Opens) (i' : Z ⟶ O.toScheme) [IsClosedImmersion i'] (hfac : i' ≫ O.ι = i)
+    (O : Y.Opens) (i' : Z ⟶ O.toScheme) [AlgebraicGeometry.IsClosedImmersion i'] (hfac : i' ≫ O.ι = i)
     (W : O.toScheme.Opens) (hW : W ≤ O.ι ⁻¹ᵁ V)
     (x : (idealSheaf i'.toLRSHom.toShHom).val.obj (op W))
     (hx : (idealSheafι i'.toLRSHom.toShHom).val.app (op W) x = (O.ι.appLE V W hW).hom f)
@@ -195,7 +195,7 @@ theorem conormalSheafIsoPullbackSelf_inv_pullbackSection_eq_conormalQuotientMap
       (Y.presheaf.map (homOfLE hV').op).hom f)
     (T : Z.Opens) (hTW : T ≤ i' ⁻¹ᵁ W) (hTV' : T ≤ i ⁻¹ᵁ V') :
     (Stacks.CartierConormal.conormalSheafIsoPullbackSelf i).inv.val.app (op T)
-        (Scheme.Modules.pullbackSection i (idealSheaf i.toLRSHom.toShHom) V' T hTV' y) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i (idealSheaf i.toLRSHom.toShHom) V' T hTV' y) =
       (Stacks.Conormal.conormalSheaf i).val.map (homOfLE hTW).op
         ((Stacks.Conormal.conormalQuotientMap i O i' hfac).val.app (op W) x) := by
   set W' : O.toScheme.Opens := W ⊓ O.ι ⁻¹ᵁ V' with hW'def
@@ -256,7 +256,7 @@ of the two spellings at each point. -/
 theorem val_app_eq_conormalQuotientMap_of_forall_exists_local
     {S : Z.Modules} (φ : S ⟶ Stacks.Conormal.conormalSheaf i)
     (V : Y.Opens) (f : Γ(Y, V))
-    (O : Y.Opens) (i' : Z ⟶ O.toScheme) [IsClosedImmersion i'] (hfac : i' ≫ O.ι = i)
+    (O : Y.Opens) (i' : Z ⟶ O.toScheme) [AlgebraicGeometry.IsClosedImmersion i'] (hfac : i' ≫ O.ι = i)
     (W : O.toScheme.Opens) (hW : W ≤ O.ι ⁻¹ᵁ V)
     (x : (idealSheaf i'.toLRSHom.toShHom).val.obj (op W))
     (hx : (idealSheafι i'.toLRSHom.toShHom).val.app (op W) x = (O.ι.appLE V W hW).hom f)
@@ -268,7 +268,7 @@ theorem val_app_eq_conormalQuotientMap_of_forall_exists_local
             (Y.presheaf.map (homOfLE hV').op).hom f ∧
           φ.val.app (op U') (S.val.map (homOfLE hU').op a) =
             (Stacks.CartierConormal.conormalSheafIsoPullbackSelf i).inv.val.app (op U')
-              (Scheme.Modules.pullbackSection i (idealSheaf i.toLRSHom.toShHom) V' U'
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection i (idealSheaf i.toLRSHom.toShHom) V' U'
                 hU'V' y)) :
     φ.val.app (op U) a =
       (Stacks.Conormal.conormalSheaf i).val.map (homOfLE hU).op

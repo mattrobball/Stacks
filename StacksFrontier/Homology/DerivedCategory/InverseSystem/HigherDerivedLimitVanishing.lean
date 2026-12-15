@@ -43,9 +43,10 @@ cokernel of the product differential and does not vanish in general.
 * [Stacks Project, Tag 010Q](https://stacks.math.columbia.edu/tag/010Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Rlim
 
@@ -86,3 +87,4 @@ end Vanishing
 end Rlim
 
 end
+end Stacks

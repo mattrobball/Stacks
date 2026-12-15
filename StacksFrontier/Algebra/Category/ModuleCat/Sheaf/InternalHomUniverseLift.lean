@@ -71,7 +71,7 @@ has its sections, which is the lift the internal Hom cannot see. -/
 noncomputable abbrev uliftSections
     (F : _root_.SheafOfModules.{m} (⟨Oforget O, hO⟩ : Sheaf J RingCat.{w})) :
     _root_.SheafOfModules.{max u v m} (⟨Oforget O, hO⟩ : Sheaf J RingCat.{w}) :=
-  _root_.SheafOfModules.uliftForPresentation.{u, v, w, m, max u v} F
+  uliftForPresentation.{u, v, w, m, max u v} F
 
 variable {F G : _root_.SheafOfModules.{m} (⟨Oforget O, hO⟩ : Sheaf J RingCat.{w})}
 

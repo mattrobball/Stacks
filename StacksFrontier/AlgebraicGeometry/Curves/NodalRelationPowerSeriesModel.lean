@@ -145,9 +145,9 @@ theorem hasNodalQuadraticRelation_iff_of_ker_eq
     (hf : Function.Surjective f) (hg : Function.Surjective g)
     (h : RingHom.ker f = RingHom.ker g) :
     HasNodalQuadraticRelation B ↔ HasNodalQuadraticRelation C := by
-  have : IsLocalRing (B ⧸ IB) := isLocalRing_quotient_of_le_maximalIdeal IB
+  have : IsLocalRing (B ⧸ IB) := Stacks.IsLocalRing.isLocalRing_quotient_of_le_maximalIdeal IB
     (hIB.trans (Ideal.pow_le_self (by norm_num)))
-  have : IsLocalRing (C ⧸ IC) := isLocalRing_quotient_of_le_maximalIdeal IC
+  have : IsLocalRing (C ⧸ IC) := Stacks.IsLocalRing.isLocalRing_quotient_of_le_maximalIdeal IC
     (hIC.trans (Ideal.pow_le_self (by norm_num)))
   exact (hasNodalQuadraticRelation_quotient_iff hIB).trans
     ((hasNodalQuadraticRelation_congr
@@ -173,7 +173,7 @@ theorem hasNodalQuadraticRelation_atPrime_iff_powerSeriesModel (hv : ∀ i, P.va
       MvPolynomial.idealOfVars (Fin n) K :=
     span_range_map_relation_le_idealOfVars K e P (p := p) hv
   refine hasNodalQuadraticRelation_iff_of_ker_eq
-    (le_of_eq (maximalIdeal_pow_eq_map_pow p Ap 3).symm) le_rfl
+    (le_of_eq (Stacks.IsLocalRing.maximalIdeal_pow_eq_map_pow p Ap 3).symm) le_rfl
     (f := ((Ideal.Quotient.mk ((p ^ 3).map (algebraMap A Ap))).comp (algebraMap A Ap)).comp
       (presentationHom K e P))
     (g := ((Ideal.Quotient.mk (maximalIdeal (MvPowerSeries (Fin n) K ⧸
@@ -182,11 +182,11 @@ theorem hasNodalQuadraticRelation_atPrime_iff_powerSeriesModel (hv : ∀ i, P.va
             (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin n) (R := K))) ^ 3)).comp
         (Ideal.Quotient.mk _)).comp
       (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin n) (R := K)))
-    ((surjective_quotient_pow_comp_algebraMap p Ap 3).comp (surjective_presentationHom K e P))
+    ((Stacks.IsLocalRing.surjective_quotient_pow_comp_algebraMap p Ap 3).comp (surjective_presentationHom K e P))
     (Stacks.MvPowerSeries.surjective_mk_pow_comp_coe _ Ideal.Quotient.mk_surjective 3) ?_
   rw [Stacks.MvPowerSeries.ker_mk_pow_comp_coe hJle _ Ideal.Quotient.mk_surjective Ideal.mk_ker
       (by norm_num : 1 ≤ 3),
-    ← RingHom.comap_ker, ker_quotient_pow_comp_algebraMap p Ap 3]
+    ← RingHom.comap_ker, Stacks.IsLocalRing.ker_quotient_pow_comp_algebraMap p Ap 3]
   have hp : p = Ideal.map (presentationHom K e P) (MvPolynomial.idealOfVars (Fin n) K) := by
     rw [← comap_presentationHom K e P (p := p) hv]
     exact (Ideal.map_comap_of_surjective (presentationHom K e P)

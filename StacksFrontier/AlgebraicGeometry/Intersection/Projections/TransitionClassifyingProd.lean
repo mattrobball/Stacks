@@ -65,9 +65,10 @@ the structure morphism `U.ι ≫ transitionSourceToSpec` that `U.toScheme` was g
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjectiveSpaceCoordinateSquare
   (morphismOfGeneratingSections_comp_projectiveSpaceOfModuleToSpec)
 
@@ -289,3 +290,4 @@ end Point
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

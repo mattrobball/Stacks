@@ -27,24 +27,26 @@ source.
 * [Stacks Project, Tag 04CG](https://stacks.math.columbia.edu/tag/04CG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Étaleness of scheme morphisms, tested after every representable base change, contains the
 identities and is stable under composition. -/
 theorem isMultiplicative_presheaf_etale :
     MorphismProperty.IsMultiplicative
       ((MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) := by
-  set E : MorphismProperty Scheme.{u} := @AlgebraicGeometry.Etale.{u}
+  set E : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.Etale.{u}
   have : E.IsMultiplicative := inferInstance
   have : (E.inverseImage (BigFppfOver.toScheme B S hS)).IsMultiplicative :=
     { id_mem _ := E.id_mem _, comp_mem _ _ := E.comp_mem _ _ }
@@ -54,7 +56,7 @@ theorem isMultiplicative_presheaf_etale :
 `AlgebraicGeometry.Space.IsEtale` is étale after every representable base change. -/
 theorem presheaf_etale_of_isEtale {U : BigFppfOver B S hS}
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : yoneda.obj U ⟶ Z} (ha : IsEtale B S hS a) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := by
   have := isMultiplicative_presheaf_etale B S hS
   simpa only [Category.id_comp] using ha U (𝟙 (yoneda.obj U)) (MorphismProperty.id_mem _ _)
@@ -63,7 +65,7 @@ theorem presheaf_etale_of_isEtale {U : BigFppfOver B S hS}
 the sense of `AlgebraicGeometry.Space.IsEtale`. -/
 theorem isEtale_of_presheaf_etale {W X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {b : W ⟶ X}
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     IsEtale B S hS b := by
   have := isMultiplicative_presheaf_etale B S hS
@@ -80,7 +82,7 @@ theorem isQuasiCompact_of_isClosedImmersion' {F G : (BigFppfOver B S hS)ᵒᵖ �
       ((BigFppfOver.toScheme B S hS).map (hf.rep.snd (a ≫ g))) := hf.property_snd (a ≫ g)
   obtain ⟨b, hb⟩ : ∃ b, IsPullback (yoneda.map (hf.rep.snd (a ≫ g))) b a (pullback.fst g f) :=
     ⟨_, IsPullback.of_bot' (hf.rep.isPullback (a ≫ g)).flip (IsPullback.of_hasPullback g f)⟩
-  have key (Q : MorphismProperty Scheme.{u})
+  have key (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (h : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf a) :
       (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf b :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hb h
@@ -100,3 +102,4 @@ theorem isQuasiCompact_of_isClosedImmersion {F G : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

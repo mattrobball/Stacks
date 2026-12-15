@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- **[Stacks, Tag 06ZU].** Let `U = Spec A` be an affine scheme. For every object `𝓕` of
 `Adeq(𝒪)` and every `p > 0`, `R^p A(𝓕) = 0`, where `A` is the adequator

@@ -60,7 +60,7 @@ the transition maps take the inequality as an argument.
 
 namespace Stacks.Coherent
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -113,7 +113,7 @@ theorem targetSchemeDiagram_map {b a : I} (f : b ⟶ a) :
 surjective with square-zero kernels. -/
 theorem targetSchemeDiagram_isThickening {b a : I} (f : b ⟶ a) :
     Stacks.Thickenings.IsThickening ((targetSchemeDiagram I).map f) :=
-  FormalSpace.specMap_isThickening_of_sqZero' _ (stageRingMap_surjective (leOfHom f))
+  AlgebraicGeometry.FormalSpace.specMap_isThickening_of_sqZero' _ (stageRingMap_surjective (leOfHom f))
     fun x y hx hy ↦ mul_eq_zero_of_stageRingMap_eq_zero (leOfHom f) x y hx hy
 
 /-- The structure morphism of a target stage over the base, induced by the surjection of the
@@ -159,7 +159,7 @@ are surjective with square-zero kernels, exactly as the untwisted ones are. -/
 theorem sourceSchemeDiagram_isThickening (hcnt : ∀ a : I, (Set.Iio a).Countable) {b a : I}
     (f : b ⟶ a) :
     Stacks.Thickenings.IsThickening ((sourceSchemeDiagram hcnt).map f) :=
-  FormalSpace.specMap_isThickening_of_sqZero' _ (dualMap_surjective hcnt (leOfHom f))
+  AlgebraicGeometry.FormalSpace.specMap_isThickening_of_sqZero' _ (dualMap_surjective hcnt (leOfHom f))
     fun x y hx hy ↦ mul_eq_zero_of_dualMap_eq_zero hcnt (leOfHom f) x y hx hy
 
 /-- The ring map putting a target stage ring inside the corresponding source stage ring as the

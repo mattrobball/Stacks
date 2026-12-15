@@ -12,12 +12,13 @@ and the infinitesimal automorphism group of a predeformation category (Tag 06JS)
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Independence of infinitesimal automorphisms from pushforward choices -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe v₁ v₂ u₁ u₂ u v w
 
 /-- Pushforwards of isomorphic objects along the same arrow have a unique
@@ -265,7 +266,7 @@ end
 /-! ### Automorphisms at a point of a predeformation category -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w v₁ u₁
 
 /-- The automorphism group of an object over the residue field in a predeformation
@@ -304,7 +305,7 @@ end
 /-! ### Independence of the point for infinitesimal automorphisms -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁
 
 /-- Any two points over the residue field in a predeformation category have exactly
@@ -418,7 +419,7 @@ end
 /-! ### Infinitesimal automorphisms of a predeformation category -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁
 
 /-- The infinitesimal automorphism group of a predeformation category, formed using a
@@ -471,3 +472,4 @@ public theorem infinitesimalAutomorphismGroup_uniqueEquiv
 end
 
 end Deformation
+end Stacks

@@ -63,17 +63,19 @@ the lattice identity `Tᵢ ⊓ Uⱼ = Tⱼ ⊓ Uᵢ`, and restriction of `T' ⊆
 * [Stacks Project, Tag 084Q](https://stacks.math.columbia.edu/tag/084Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restricting a closed subspace of an open subspace -/
 
@@ -95,7 +97,7 @@ theorem isAlgebraicSpace_preimage_toFunctor (hF : IsAlgebraicSpace B S hS F)
     (hF' : IsAlgebraicSpace B S hS F') (Ω : Subfunctor F)
     (hΩ : IsAlgebraicSpace B S hS Ω.toFunctor) (g : F' ⟶ F) :
     IsAlgebraicSpace B S hS (Ω.preimage g).toFunctor :=
-  AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS (Subfunctor.isPullback_preimage g Ω).isoPullback
+  AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS (CategoryTheory.Subfunctor.isPullback_preimage g Ω).isoPullback
     (isAlgebraicSpace_pullback B S hS Ω.ι g hΩ hF' hF)
 
 /-- Closedness of `T ⊆ Ω` is inherited by its restriction along any morphism. -/
@@ -117,20 +119,20 @@ theorem isFinitePresentation_preimage_preimage_ι (hF : IsAlgebraicSpace B S hS 
     IsFinitePresentation B S hS ((T.preimage g).preimage (Ω.preimage g).ι).ι := by
   rw [preimage_preimage_ι_eq]
   have hΩ' := isAlgebraicSpace_preimage_toFunctor B S hS hF hF' Ω hΩ g
-  have hsq := Subfunctor.isPullback_preimage (Ω.fromPreimage g) (T.preimage Ω.ι)
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage (Ω.fromPreimage g) (T.preimage Ω.ι)
   exact isFinitePresentation_of_isPullback B S hS
     (isClosedSubspace_preimage B S hS _ _ hΩ hΩ' hT).1 hT.1 hΩ' hΩ hsq hTf
 
 /-- The preimage of a quasi-compact open subspace of a quasi-separated algebraic space along a
 morphism from a quasi-compact algebraic space is quasi-compact. -/
-theorem isQuasiCompactSpace_preimage_toFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiCompactSpace_preimage_toFunctor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hF : IsAlgebraicSpace B S hS F) (hFqs : IsAbsolutelyQuasiSeparated B S hS hZ F)
     (hF' : IsAlgebraicSpace B S hS F') (hF'qc : IsQuasiCompactSpace B S hS F')
     (Ω : Subfunctor F) (hΩqc : IsQuasiCompactSpace B S hS Ω.toFunctor) (g : F' ⟶ F) :
     IsQuasiCompactSpace B S hS (Ω.preimage g).toFunctor := by
   have hqc := isQuasiCompact_of_isQuasiCompactSpace B S hS hZ hF hFqs hΩqc Ω.ι F' hF' hF'qc g
   exact IsQuasiCompactSpace.of_iso B S hS hqc
-    ((pullbackSymmetry g Ω.ι).trans (Subfunctor.isPullback_preimage g Ω).isoPullback.symm)
+    ((pullbackSymmetry g Ω.ι).trans (CategoryTheory.Subfunctor.isPullback_preimage g Ω).isoPullback.symm)
 
 end Restrict
 
@@ -252,7 +254,7 @@ the restrictions of the `Tᵢ` and of `T₀` to `V` form a compatible family on 
 which extends to `T₂ ⊆ V`; and `T₀` and `T₂` glue along the square to `T ⊆ W`.  That `T`
 restricts to `Tᵢ` on `Uᵢ` is checked after restriction to `U₀` and pullback to `V`. -/
 theorem ExtendsClosedSubspaces.of_isElementaryDistinguishedSquare
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W)
     (U₀ : Subfunctor W) (f : V ⟶ W) (h : IsElementaryDistinguishedSquare B S hS hW U₀ f)
@@ -355,7 +357,7 @@ to `AlgebraicGeometry.Space.ExtendsClosedSubspaces`: the affine case is
 `AlgebraicGeometry.Space.exists_closedSubspace_extension_of_isAffineSpace` and the step across
 an elementary distinguished square is
 `AlgebraicGeometry.Space.ExtendsClosedSubspaces.of_isElementaryDistinguishedSquare`. -/
-theorem extendsClosedSubspaces_of_isQuasiCompactSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem extendsClosedSubspaces_of_isQuasiCompactSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     ExtendsClosedSubspaces B S hS X.obj :=
@@ -377,7 +379,7 @@ This is the closed-subspace form of the first two steps of the proof of Stacks 0
 source obtains from Stacks 0853.  Here `W` on `V` and the empty closed subspace on `U` agree on
 `U ∩ V`, because `W` has no points there, and
 `AlgebraicGeometry.Space.extendsClosedSubspaces_of_isQuasiCompactSpace` extends the pair. -/
-theorem exists_closedSubspace_extension_disjoint (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_closedSubspace_extension_disjoint (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (U V : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U) (hV : IsOpenSubspace B S hS V)
@@ -449,7 +451,7 @@ theorem exists_closedSubspace_extension_disjoint (hZ : B.Contains (⊤_ Scheme.{
         rw [preimage_inf_ι_eq]
         exact isFinitePresentation_of_isPullback B S hS
           (isClosedSubspace_preimage B S hS U.ι E X.property hU.1 hEc).1 hEc.1 hU.1 X.property
-          (Subfunctor.isPullback_preimage U.ι E) hEfp
+          (CategoryTheory.Subfunctor.isPullback_preimage U.ι E) hEfp
       · change IsFinitePresentation B S hS ((W.image V.ι).preimage V.ι).ι
         rw [preimage_ι_image_ι]
         exact hWfp)
@@ -462,7 +464,7 @@ theorem exists_closedSubspace_extension_disjoint (hZ : B.Contains (⊤_ Scheme.{
   refine ⟨Z, hZc, hZfp, Set.disjoint_left.2 ?_, ?_⟩
   · rintro p ⟨a, rfl⟩ ⟨c, hc⟩
     obtain ⟨w, -, hw⟩ := exists_points_of_isPullback B S hS
-      (Subfunctor.isPullback_preimage Z.ι U) a c hc.symm
+      (CategoryTheory.Subfunctor.isPullback_preimage Z.ι U) a c hc.symm
     have hrange : Subfunctor.range ((U.preimage Z.ι).ι ≫ Z.ι) ≤ E := by
       rw [Subfunctor.range_comp, Subfunctor.range_ι, image_ι_preimage_ι, inf_comm]
       exact (hZ false).trans_le inf_le_left
@@ -478,3 +480,4 @@ theorem exists_closedSubspace_extension_disjoint (hZ : B.Contains (⊤_ Scheme.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -70,14 +70,16 @@ statements are therefore proved for an arbitrary graded algebra `E` on a represe
 * [Stacks Project, Tag 0802](https://stacks.math.columbia.edu/tag/0802)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj)
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
@@ -118,6 +120,7 @@ theorem map_inv_counit_comp_map {P : D} {c : C} (π : G.obj P ⟶ c) [IsIso (adj
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, u}) {T : BigFppfOver s.site s.base s.containsBase}
   (f : yoneda.obj T ⟶ s.space.obj)
@@ -144,12 +147,12 @@ theorem mem_pointDegreeIdeal_of_pullback_quotient_eq_zero {d : ℤ}
   let t := s.pullback (pointHom f)
   let qt := t.quotientMkApp (s.pointDegreeIdeal f ℱ) n
   let e := s.smallAlgebraPieceIso n
-  obtain ⟨σ, hσ⟩ := (modulePullbackAdjunction s.site s.base s.containsBase
-    (pointHom f)).exists_map_comp_eq_of_isColimit (s.quotientMkIsColimit (s.degreeIdeal ℱ) n)
+  obtain ⟨σ, hσ⟩ := (CategoryTheory.Adjunction.exists_map_comp_eq_of_isColimit (modulePullbackAdjunction s.site s.base s.containsBase
+    (pointHom f)) (s.quotientMkIsColimit (s.degreeIdeal ℱ) n))
     ((𝒫).map e.inv ≫ qt) (by
       refine ((𝒫).map_comp_assoc _ _ _).symm.trans ?_
-      refine (ρ).pullbackAdjPushforwardModulesViaComparison.map_comp_eq_zero_of_comp_homEquiv
-        _ _ ?_
+      refine (CategoryTheory.Adjunction.map_comp_eq_zero_of_comp_homEquiv (ρ).pullbackAdjPushforwardModulesViaComparison
+        _ _) ?_
       refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun W => ?_)
       ext y
       exact s.pointQuotientAdjunct_app_eq_zero f ℱ n W y.val y.property)
@@ -171,6 +174,7 @@ theorem mem_pointDegreeIdeal_of_pullback_quotient_eq_zero {d : ℤ}
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.SheafSymmetricAlgebra (toSheafGradedAlgebra)
 open Stacks.AlgebraicGeometry.RelativeProjGradedIdeal (generatedByDegree
@@ -180,7 +184,7 @@ open Stacks.AlgebraicGeometry.RelativeProjGradedIdeal (generatedByDegree
 
 section ZariskiKernel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
 
 /-- The étale chart of the Zariski open `⊤` of the scheme of `T`,
 `AlgebraicGeometry.Space.readingTopChart`. -/
@@ -195,21 +199,21 @@ def toSelfOpensTop (W : SmallEtale B S hS (yoneda.obj T)) : W ⟶ selfOpensTop T
     eqToHom (selfOpensFunctor_obj B S hS T ⊤).symm
 
 /-- The chart of the open `⊤` of an affine scheme is affine. -/
-theorem isAffine_selfOpensTop [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
-    IsAffine ((SmallEtale.toOver B S hS (yoneda.obj T) ⋙ BigFppfOver.toScheme B S hS).obj
+theorem isAffine_selfOpensTop [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] :
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj T) ⋙ BigFppfOver.toScheme B S hS).obj
       (selfOpensTop T)) := by
   rw [selfOpensTop, readingTopChart, selfOpensFunctor_obj]
-  have : IsAffine (chartScheme (idEtaleChart B S hS T)) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  have : AlgebraicGeometry.IsAffine (chartScheme (idEtaleChart B S hS T)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   exact isAffine_chartScheme_openChart B S hS (yoneda.obj T) (idEtaleChart B S hS T)
-    ⟨⊤, isAffineOpen_top _⟩
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
 
 /-- **On an affine étale chart over an affine `T`, a section of a quasi-coherent module is a
 combination of restrictions of sections over `T`** (Stacks 03DX (2)). -/
-theorem mem_span_restrict_selfOpensTop [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+theorem mem_span_restrict_selfOpensTop [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hG : G.IsQuasicoherentOnSite) (W : SmallEtale B S hS (yoneda.obj T))
-    (hW : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj T) ⋙
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (W : SmallEtale B S hS (yoneda.obj T))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj T) ⋙
       BigFppfOver.toScheme B S hS).obj W)) (x : G.val.obj (op W)) :
     x ∈ Submodule.span (chartRing B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) W)
       (Set.range fun y : G.val.obj (op (selfOpensTop T)) =>
@@ -252,7 +256,7 @@ def zariskiImageSubmodule {d : ℤ}
 /-- The Zariski image of a morphism of quasi-coherent modules is quasi-coherent. -/
 theorem isQuasicoherent_zariskiImageSubmodule {d : ℤ}
     {G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hG : G.IsQuasicoherentOnSite) (hE : (E.piece d).IsQuasicoherentOnSite) (φ : G ⟶ E.piece d) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hE : (SheafOfModules.IsQuasicoherentOnSite (E.piece d))) (φ : G ⟶ E.piece d) :
     (zariskiImageSubmodule T E hc hn hq φ).toSheafOfModules.IsQuasicoherent := by
   have h1 : (((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj G :
       ((BigFppfOver.toScheme B S hS).obj T).Modules)).IsQuasicoherent :=
@@ -325,7 +329,7 @@ theorem exists_transpose_quotMkApp {d : ℤ}
   have h1 : (inv (adj.counit.app (E.piece k)) ≫ L.map π).val.app
       (op ((selfOpensFunctor B S hS T).obj W)) y =
         (adj.unit.app C).val.app (op W) (π.val.app (op W) y) :=
-    congrArg (fun χ => χ.val.app (op W) y) (adj.map_inv_counit_comp_map π)
+    congrArg (fun χ => χ.val.app (op W) y) ((CategoryTheory.Adjunction.map_inv_counit_comp_map adj π))
   have hiff := Stacks.AlgebraicGeometry.RelativeProjGradedIdeal.quotMkApp_app_eq_zero_iff A I k W y
   have h2 := congrArg (fun χ => χ.val.app (op W) (π.val.app (op W) y))
     (IsIso.hom_inv_id (adj.unit.app C))
@@ -337,8 +341,8 @@ theorem exists_transpose_quotMkApp {d : ℤ}
 `φ(c) · b₀` of sections over the chart of `⊤` kills `φ(c|_W) · b'` for every section `b'` of `E_m`
 over `W`. -/
 private theorem app_mul_restrict_eq_zero_of_isAffine
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    (hE : ∀ n, (E.piece n).IsQuasicoherentOnSite) {d m : ℤ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (hE : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (E.piece n))) {d m : ℤ}
     {G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
     (φ : G ⟶ E.piece d)
     {Q : SheafOfModules.{u} (structureRingSheaf B S hS (yonedaSpace B S hS T))}
@@ -348,7 +352,7 @@ private theorem app_mul_restrict_eq_zero_of_isAffine
       πt.val.app (op (selfOpensTop T))
         ((E.mul d m).app (op (selfOpensTop T)) (φ.val.app (op (selfOpensTop T)) c) b₀) = 0)
     (W : SmallEtale B S hS (yoneda.obj T))
-    (hW : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj T) ⋙
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj T) ⋙
       BigFppfOver.toScheme B S hS).obj W))
     (c : G.val.obj (op (selfOpensTop T))) (b' : (E.piece m).val.obj (op W)) :
     πt.val.app (op W) ((E.mul d m).app (op W)
@@ -383,10 +387,10 @@ private theorem app_mul_restrict_eq_zero_of_isAffine
 /-- On an affine chart `W` over an affine `T`, a morphism `πt : E_{d+m} ⟶ Q` killing the products
 `φ(c) · b₀` of sections over the chart of `⊤` kills every product `φ(c') · b'` over `W`. -/
 private theorem app_mul_eq_zero_of_isAffine
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    (hE : ∀ n, (E.piece n).IsQuasicoherentOnSite) {d m : ℤ}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (hE : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (E.piece n))) {d m : ℤ}
     {G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hG : G.IsQuasicoherentOnSite) (φ : G ⟶ E.piece d)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ : G ⟶ E.piece d)
     {Q : SheafOfModules.{u} (structureRingSheaf B S hS (yonedaSpace B S hS T))}
     (πt : E.piece (d + m) ⟶ Q)
     (htop : ∀ (c : G.val.obj (op (selfOpensTop T)))
@@ -394,7 +398,7 @@ private theorem app_mul_eq_zero_of_isAffine
       πt.val.app (op (selfOpensTop T))
         ((E.mul d m).app (op (selfOpensTop T)) (φ.val.app (op (selfOpensTop T)) c) b₀) = 0)
     (W : SmallEtale B S hS (yoneda.obj T))
-    (hW : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj T) ⋙
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj T) ⋙
       BigFppfOver.toScheme B S hS).obj W))
     (c' : G.val.obj (op W)) (b' : (E.piece m).val.obj (op W)) :
     πt.val.app (op W) ((E.mul d m).app (op W) (φ.val.app (op W) c') b') = 0 := by
@@ -439,10 +443,10 @@ of `⊤`.  Then it kills every product `a · b` with `a` a section of the image 
 its kernel is local, every chart is covered by affine ones, and on an affine chart the sections of
 the quasi-coherent `G` and `E_m` are combinations of restrictions of sections over `T`
 (Stacks 03DX (2)). -/
-theorem mul_mem_kerSubmodule_of_imageSubmodule [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    (hE : ∀ n, (E.piece n).IsQuasicoherentOnSite) {d m : ℤ}
+theorem mul_mem_kerSubmodule_of_imageSubmodule [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (hE : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (E.piece n))) {d m : ℤ}
     {G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hG : G.IsQuasicoherentOnSite) (φ : G ⟶ E.piece d)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ : G ⟶ E.piece d)
     {Q : SheafOfModules.{u} (structureRingSheaf B S hS (yonedaSpace B S hS T))}
     (πt : E.piece (d + m) ⟶ Q)
     (htop : ∀ (c : G.val.obj (op (selfOpensTop T)))
@@ -488,9 +492,9 @@ invertible at the quasi-coherent `E_n` and the unit at the quasi-coherent `C`.  
 contains the generators of `Ĝ_n` (`mul_mem_kerSubmodule_of_imageSubmodule`), because over `T`
 the products of the sections of `𝒢` with homogeneous sections lie in `𝒢(E_Zar)`. -/
 theorem mem_generatedByDegree_zariskiImageSubmodule
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (hE : ∀ n, (E.piece n).IsQuasicoherentOnSite)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (hE : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (E.piece n)))
     {d : ℤ} {G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hG : G.IsQuasicoherentOnSite) (φ : G ⟶ E.piece d) (Ĝ : ∀ n : ℤ, (E.piece n).Submodule)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ : G ⟶ E.piece d) (Ĝ : ∀ n : ℤ, (E.piece n).Submodule)
     (hĜ : IsBelowGeneratedInDegree T E φ Ĝ) (n : ℤ)
     (U : ((BigFppfOver.toScheme B S hS).obj T).Opens)
     (x : Γ((toSheafGradedAlgebra (S := (BigFppfOver.toScheme B S hS).obj T) (zariskiReading T E) hc
@@ -527,9 +531,9 @@ kernel of `ψ` is the graded ideal generated by the Zariski image `𝒢` of `φ`
 every open: `⊆` is `mem_generatedByDegree_zariskiImageSubmodule`, and `⊇` holds because the kernel
 of a homomorphism of graded algebras containing `𝒢` contains the ideal `𝒢` generates. -/
 theorem isQuotientByDegreeSubmodule_zariskiImageSubmodule
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (hE : ∀ n, (E.piece n).IsQuasicoherentOnSite)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (hE : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (E.piece n)))
     {d : ℤ} {G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hG : G.IsQuasicoherentOnSite) (φ : G ⟶ E.piece d) (Ĝ : ∀ n : ℤ, (E.piece n).Submodule)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ : G ⟶ E.piece d) (Ĝ : ∀ n : ℤ, (E.piece n).Submodule)
     (hĜ : IsBelowGeneratedInDegree T E φ Ĝ)
     {𝔹 : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra
       ((BigFppfOver.toScheme B S hS).obj T)}
@@ -587,12 +591,12 @@ theorem mem_cast_submodule {E₁ E₂ : SheafOfModules.GradedAlgebra.{u, u}
 /-- `isQuotientByDegreeSubmodule_zariskiImageSubmodule` with the étale data read on a second
 spelling `E'` of the algebra `E`: the statement is transported along `E = E'`. -/
 theorem isQuotientByDegreeSubmodule_zariskiImageSubmodule_of_eq
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (E' : SheafOfModules.GradedAlgebra.{u, u}
       (structureRingSheaf B S hS (yonedaSpace B S hS T)))
-    (h : E = E') (hE : ∀ n, (E'.piece n).IsQuasicoherentOnSite)
+    (h : E = E') (hE : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (E'.piece n)))
     {d : ℤ} {G : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hG : G.IsQuasicoherentOnSite) (φ' : G ⟶ E.piece d) (φ : G ⟶ E'.piece d) (hφ : HEq φ' φ)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (φ' : G ⟶ E.piece d) (φ : G ⟶ E'.piece d) (hφ : HEq φ' φ)
     (Ĝ : ∀ n : ℤ, (E'.piece n).Submodule) (hĜ : IsBelowGeneratedInDegree T E' φ Ĝ)
     {𝔹 : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra
       ((BigFppfOver.toScheme B S hS).obj T)}
@@ -623,24 +627,25 @@ end ZariskiKernel
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.SheafSymmetricAlgebra (toSheafGradedAlgebra)
 
 section HomPointsSections
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS}
   {𝒜₁ 𝒜₂ : SheafOfModules.GradedAlgebra.{u, u, u, u + 1} (structureRingSheaf B S hS X)}
   (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
-  (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
+  (h₁q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₁.piece n)))
   (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
   (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
-  (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
+  (h₂q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₂.piece n)))
   (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
   (ψ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜₁ 𝒜₂)
@@ -726,7 +731,7 @@ def pointZariskiImageSubmodule {d : ℤ} (ℱ : (s.algebra.piece d).Submodule) :
 
 /-- The image `𝒢` of `f^*ℱ` is quasi-coherent when `ℱ` is. -/
 theorem isQuasicoherent_pointZariskiImageSubmodule {d : ℤ} (ℱ : (s.algebra.piece d).Submodule)
-    (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite) :
+    (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules)) :
     ((s.pointZariskiImageSubmodule f ℱ).toSheafOfModules :
       ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T).Modules).IsQuasicoherent :=
   isQuasicoherent_zariskiImageSubmodule T (etalePointAlgebra s.shrink.algebra T f) _ _ _
@@ -737,7 +742,7 @@ theorem isQuasicoherent_pointZariskiImageSubmodule {d : ℤ} (ℱ : (s.algebra.p
 pullback of the quotient map conjugated by the identifications of the pieces. -/
 private theorem etalePullHom_quotient_app_eq {d : ℤ}
     (ℱ : (s.algebra.piece d).Submodule) (hℐ : ∀ n : ℤ,
-      ((s.degreeIdeal ℱ).piece n).toSheafOfModules.IsQuasicoherentOnSite) (n : ℤ) :
+      (SheafOfModules.IsQuasicoherentOnSite ((s.degreeIdeal ℱ).piece n).toSheafOfModules)) (n : ℤ) :
     (etalePullHom (pointHom f) (shrinkMap s.mul_comm s.negative_isZero s.isQuasicoherent
       s.sections_hasCardinalLT (s.quotient (s.degreeIdeal ℱ) hℐ).mul_comm
       (s.quotient (s.degreeIdeal ℱ) hℐ).negative_isZero
@@ -753,7 +758,7 @@ opens of `T` (`mem_pointDegreeIdeal_of_pullback_quotient_eq_zero`, through the i
 the restriction of the quotient homomorphism with its pullback to the small étale site). -/
 theorem mem_pointDegreeIdeal_of_quotientHomPoints_eq_zero {d : ℤ}
     (ℱ : (s.algebra.piece d).Submodule) (hℐ : ∀ n : ℤ,
-      ((s.degreeIdeal ℱ).piece n).toSheafOfModules.IsQuasicoherentOnSite) (n : ℤ)
+      (SheafOfModules.IsQuasicoherentOnSite ((s.degreeIdeal ℱ).piece n).toSheafOfModules)) (n : ℤ)
     (U : ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T).Opens)
     (x : ((s.pullback (pointHom f)).algebra.piece n).val.obj
       (op ((selfOpensFunctor s.site s.base s.containsBase T).obj U)))
@@ -789,7 +794,7 @@ theorem mem_pointDegreeIdeal_of_quotientHomPoints_eq_zero {d : ℤ}
 `ℱ ⊆ ℱ𝒜`. -/
 theorem etalePullHom_app_pointImage_eq_zero {d : ℤ}
     (ℱ : (s.algebra.piece d).Submodule) (hℐ : ∀ n : ℤ,
-      ((s.degreeIdeal ℱ).piece n).toSheafOfModules.IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite ((s.degreeIdeal ℱ).piece n).toSheafOfModules))
     (V : (SmallEtale s.site s.base s.containsBase (yoneda.obj T))ᵒᵖ)
     (c : ((𝒫).obj ℱ.toSheafOfModules).val.obj V) :
     ((etalePullHom (pointHom f) (shrinkMap s.mul_comm s.negative_isZero s.isQuasicoherent
@@ -832,7 +837,7 @@ theorem etalePullHom_app_pointImage_eq_zero {d : ℤ}
 by `𝒜 ⟶ 𝒜/ℱ𝒜`, hence its pullback by the pullback. -/
 theorem quotientHomPoints_app_pointImage_eq_zero {d : ℤ}
     (ℱ : (s.algebra.piece d).Submodule) (hℐ : ∀ n : ℤ,
-      ((s.degreeIdeal ℱ).piece n).toSheafOfModules.IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite ((s.degreeIdeal ℱ).piece n).toSheafOfModules))
     (U : ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T).Opens)
     (c : ((𝒫).obj ℱ.toSheafOfModules).val.obj
       (op ((selfOpensFunctor s.site s.base s.containsBase T).obj U))) :
@@ -857,15 +862,15 @@ when it lies in the graded ideal generated by the image `𝒢` of `f^*ℱ`.  Thi
 `hk` of `AlgebraicGeometry.Space.RelativeProjSituation.range_eq_range_quotientFibreMap` for
 `ℐ = ℱ𝒜`. -/
 theorem isQuotientByDegreeSubmodule_pointZariskiImageSubmodule
-    [IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T)] {d : ℤ}
-    (ℱ : (s.algebra.piece d).Submodule) (hℱ : ℱ.toSheafOfModules.IsQuasicoherentOnSite) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T)] {d : ℤ}
+    (ℱ : (s.algebra.piece d).Submodule) (hℱ : (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules)) :
     Stacks.AlgebraicGeometry.RelativeProjGradedIdeal.IsQuotientByDegreeSubmodule
       (s.shrink.pointAlgebra T f) (s.pointZariskiImageSubmodule f ℱ)
       ((s.quotientHomPoints (s.degreeIdeal ℱ)
         (s.isQuasicoherentOnSite_degreeIdeal_piece ℱ hℱ)).hom T f) := by
-  have : IsAffine ((BigFppfOver.toScheme s.shrink.site s.shrink.base
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.shrink.site s.shrink.base
       s.shrink.containsBase).obj T) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T))
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T))
   let hℐ := s.isQuasicoherentOnSite_degreeIdeal_piece ℱ hℱ
   let φ : (𝒫).obj ℱ.toSheafOfModules ⟶ (s.pullback (pointHom f)).algebra.piece d :=
     (𝒫).map (ℱ.ι ≫ (s.smallAlgebraPieceIso d).inv)
@@ -897,3 +902,4 @@ theorem isQuotientByDegreeSubmodule_pointZariskiImageSubmodule
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

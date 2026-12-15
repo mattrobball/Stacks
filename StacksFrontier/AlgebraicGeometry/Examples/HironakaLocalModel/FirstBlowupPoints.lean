@@ -35,7 +35,7 @@ Hironaka's example uses.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MvPolynomial
-open AlgebraicGeometry.TwoStepTower
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower
 
 universe u
 
@@ -71,7 +71,7 @@ theorem specMap_aeval_kPoint (w : Fin 3 → Ring3 k) (v : Fin 3 → k) :
 
 /-- The ideal of a `k`-point is contained in any prime containing the `X j - v j`. -/
 theorem ker_eval_le (v : Fin 3 → k) (K : Ideal (Ring3 k))
-    (hK : ∀ j, X j - C (v j) ∈ K) : RingHom.ker (MvPolynomial.eval v) ≤ K := by
+    (hK : ∀ j, MvPolynomial.X j - C (v j) ∈ K) : RingHom.ker (MvPolynomial.eval v) ≤ K := by
   intro f hf
   have h := sub_aeval_mem K (fun j ↦ C (v j)) hK f
   have hc : aeval (fun j ↦ C (v j)) f = (C (MvPolynomial.eval v f) : Ring3 k) := by
@@ -84,7 +84,7 @@ theorem ker_eval_le (v : Fin 3 → k) (K : Ideal (Ring3 k))
 
 /-- A prime containing the `X j - v j` is the `k`-point `v`. -/
 theorem eq_kPoint_of_mem (v : Fin 3 → k) (q : ambient k)
-    (hq : ∀ j, X j - C (v j) ∈ (primeOf k q).asIdeal) : q = kPoint k v := by
+    (hq : ∀ j, MvPolynomial.X j - C (v j) ∈ (primeOf k q).asIdeal) : q = kPoint k v := by
   have hmax : (RingHom.ker (MvPolynomial.eval v)).IsMaximal :=
     RingHom.ker_isMaximal_of_surjective _ fun a ↦ ⟨C a, eval_C a⟩
   exact PrimeSpectrum.ext (hmax.eq_of_le (primeOf k q).isPrime.ne_top (ker_eval_le k v _ hq)).symm
@@ -108,18 +108,18 @@ theorem mem_support_idealSheafOf_iff (K : Ideal (Ring3 k)) (q : ambient k) :
 
 /-- **The blow-up is injective over the complement of the centre.** Two points of the blow-up of
 `W` in `I` with the same image off `V(I)` are equal ([Stacks, Tag 02OS], first assertion). -/
-theorem eq_of_blowUpToBase_eq {W : Scheme.{u}} (I : W.IdealSheafData) {p p' : blowUp I}
-    (h : blowUpToBase I p = blowUpToBase I p') (hp : blowUpToBase I p ∉ I.support) : p = p' := by
-  have hpU : p ∈ blowUpToBase I ⁻¹ᵁ I.support.compl := hp
-  have hpU' : p' ∈ blowUpToBase I ⁻¹ᵁ I.support.compl := show _ ∉ I.support from h ▸ hp
-  have hinj : Function.Injective (blowUpToBase I ∣_ I.support.compl) := by
+theorem eq_of_blowUpToBase_eq {W : Scheme.{u}} (I : W.IdealSheafData) {p p' : AlgebraicGeometry.blowUp I}
+    (h : AlgebraicGeometry.blowUpToBase I p = AlgebraicGeometry.blowUpToBase I p') (hp : AlgebraicGeometry.blowUpToBase I p ∉ I.support) : p = p' := by
+  have hpU : p ∈ AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ I.support.compl := hp
+  have hpU' : p' ∈ AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ I.support.compl := show _ ∉ I.support from h ▸ hp
+  have hinj : Function.Injective (AlgebraicGeometry.blowUpToBase I ∣_ I.support.compl) := by
     intro a a' haa
-    have h1 := congrArg (fun z ↦ (inv (blowUpToBase I ∣_ I.support.compl)) z) haa
+    have h1 := congrArg (fun z ↦ (inv (AlgebraicGeometry.blowUpToBase I ∣_ I.support.compl)) z) haa
     simp only at h1
     rwa [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, IsIso.hom_inv_id] at h1
-  have key : ∀ a : (blowUpToBase I ⁻¹ᵁ I.support.compl).toScheme,
-      Scheme.Opens.ι (I.support.compl : W.Opens) ((blowUpToBase I ∣_ I.support.compl) a) =
-        blowUpToBase I ((blowUpToBase I ⁻¹ᵁ I.support.compl).ι a) := fun a ↦ by
+  have key : ∀ a : (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ I.support.compl).toScheme,
+      Scheme.Opens.ι (I.support.compl : W.Opens) ((AlgebraicGeometry.blowUpToBase I ∣_ I.support.compl) a) =
+        AlgebraicGeometry.blowUpToBase I ((AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ I.support.compl).ι a) := fun a ↦ by
     rw [← Scheme.Hom.comp_apply, morphismRestrict_ι, Scheme.Hom.comp_apply]
   have := @hinj ⟨p, hpU⟩ ⟨p', hpU'⟩
     ((Scheme.Opens.ι (I.support.compl : W.Opens)).isOpenEmbedding.injective
@@ -130,20 +130,20 @@ theorem eq_of_blowUpToBase_eq {W : Scheme.{u}} (I : W.IdealSheafData) {p p' : bl
 
 /-- The ideal sheaf `(x, y, z)` of the origin of `Spec k[x, y, z]`. -/
 abbrev originIdealSheaf : (ambient k).IdealSheafData :=
-  idealSheafOf k (Ideal.span {X 0, X 1, X 2})
+  idealSheafOf k (Ideal.span {MvPolynomial.X 0, MvPolynomial.X 1, MvPolynomial.X 2})
 
 /-- The fibre of the blow-up over the origin, pulled back to a chart, is cut out by the image of
 `(x, y, z)` under the chart map. -/
 private theorem comap_chartι_fibreIdeal (i : Fin 2) :
-    ((originIdealSheaf k).comap (blowUpToBase (centreIdeal k))).comap (chartι k i) =
+    ((originIdealSheaf k).comap (AlgebraicGeometry.blowUpToBase (centreIdeal k))).comap (chartι k i) =
       idealSheafOf k (Ideal.map (chartHom k i : Ring3 k →+* Ring3 k)
-        (Ideal.span {X 0, X 1, X 2})) := by
+        (Ideal.span {MvPolynomial.X 0, MvPolynomial.X 1, MvPolynomial.X 2})) := by
   rw [← Scheme.IdealSheafData.comap_comp, chartι_comp_blowUpToBase, comap_specMap_idealSheafOf]
 
 /-- On `U₁ = Spec k[x, y₁, z]` the fibre of the blow-up over the origin is cut out by `(x, z)`. -/
 theorem comap_chartι_zero_fibreIdeal :
-    ((originIdealSheaf k).comap (blowUpToBase (centreIdeal k))).comap (chartι k 0) =
-      idealSheafOf k (Ideal.span {X 0, X 2}) := by
+    ((originIdealSheaf k).comap (AlgebraicGeometry.blowUpToBase (centreIdeal k))).comap (chartι k 0) =
+      idealSheafOf k (Ideal.span {MvPolynomial.X 0, MvPolynomial.X 2}) := by
   rw [comap_chartι_fibreIdeal]
   congr 1
   rw [Ideal.map_span, Set.image_insert_eq, Set.image_insert_eq, Set.image_singleton]
@@ -160,8 +160,8 @@ theorem comap_chartι_zero_fibreIdeal :
 
 /-- On `U₂ = Spec k[x₁, y, z]` the fibre of the blow-up over the origin is cut out by `(y, z)`. -/
 theorem comap_chartι_one_fibreIdeal :
-    ((originIdealSheaf k).comap (blowUpToBase (centreIdeal k))).comap (chartι k 1) =
-      idealSheafOf k (Ideal.span {X 1, X 2}) := by
+    ((originIdealSheaf k).comap (AlgebraicGeometry.blowUpToBase (centreIdeal k))).comap (chartι k 1) =
+      idealSheafOf k (Ideal.span {MvPolynomial.X 1, MvPolynomial.X 2}) := by
   rw [comap_chartι_fibreIdeal]
   congr 1
   rw [Ideal.map_span, Set.image_insert_eq, Set.image_insert_eq, Set.image_singleton]
@@ -179,10 +179,10 @@ theorem comap_chartι_one_fibreIdeal :
 /-! ### The points of the strict transform over the origin and over `d = (1, 1, 0)` -/
 
 /-- The chart map of the pivot `x`. -/
-theorem chartHom_zero_eq : chartHom k 0 = aeval ![X 0, X 0 * X 1, X 2] := rfl
+theorem chartHom_zero_eq : chartHom k 0 = aeval ![MvPolynomial.X 0, MvPolynomial.X 0 * MvPolynomial.X 1, MvPolynomial.X 2] := rfl
 
 /-- The chart map of the pivot `y`. -/
-theorem chartHom_one_eq : chartHom k 1 = aeval ![X 0 * X 1, X 1, X 2] := rfl
+theorem chartHom_one_eq : chartHom k 1 = aeval ![MvPolynomial.X 0 * MvPolynomial.X 1, MvPolynomial.X 1, MvPolynomial.X 2] := rfl
 
 /-- A point of a chart lies on `V(J')` exactly when its image under the chart does. -/
 theorem chartι_mem_support_strictCentre_iff (i : Fin 2) (q : ambient k) :
@@ -193,7 +193,7 @@ theorem chartι_mem_support_strictCentre_iff (i : Fin 2) (q : ambient k) :
 
 /-- The image in `Spec A` of a point of a chart. -/
 theorem blowUpToBase_chartι (i : Fin 2) (q : ambient k) :
-    blowUpToBase (centreIdeal k) (chartι k i q) =
+    AlgebraicGeometry.blowUpToBase (centreIdeal k) (chartι k i q) =
       Spec.map (CommRingCat.ofHom (chartHom k i : Ring3 k →+* Ring3 k)) q := by
   rw [← Scheme.Hom.comp_apply, chartι_comp_blowUpToBase]
 
@@ -210,7 +210,7 @@ private theorem chartι_one_kPoint_mem_support_strictCentre (v : Fin 3 → k) (h
 (for `w` equal to it). -/
 private theorem blowUpToBase_chartι_one_kPoint (v w : Fin 3 → k)
     (hw : w = ![v 0 * v 1, v 1, v 2]) :
-    blowUpToBase (centreIdeal k) (chartι k 1 (kPoint k v)) = kPoint k w := by
+    AlgebraicGeometry.blowUpToBase (centreIdeal k) (chartι k 1 (kPoint k v)) = kPoint k w := by
   rw [blowUpToBase_chartι, chartHom_one_eq]
   refine (specMap_aeval_kPoint k _ _).trans ?_
   congr 1
@@ -220,9 +220,9 @@ private theorem blowUpToBase_chartι_one_kPoint (v w : Fin 3 → k)
 /-- **The point `o'` of `V(J')` over the origin.** A point of the blow-up lies on the strict
 transform of `V(J)` and over the origin exactly when it is the `k`-point `x₁ = y = z = 0` of the
 chart `U₂ = Spec k[x₁, y, z]`. -/
-theorem mem_support_strictCentre_and_eq_origin_iff (p : blowUp (centreIdeal k)) :
+theorem mem_support_strictCentre_and_eq_origin_iff (p : AlgebraicGeometry.blowUp (centreIdeal k)) :
     (p ∈ (strictCentre (centreIdeal k) (curveIdeal k)).support ∧
-        blowUpToBase (centreIdeal k) p = kPoint k 0) ↔
+        AlgebraicGeometry.blowUpToBase (centreIdeal k) p = kPoint k 0) ↔
       p = chartι k 1 (kPoint k 0) := by
   constructor
   · rintro ⟨hJ, hb⟩
@@ -241,20 +241,20 @@ theorem mem_support_strictCentre_and_eq_origin_iff (p : blowUp (centreIdeal k)) 
     obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
     · exfalso
       rw [comap_chartι_zero_strictCentre, mem_support_idealSheafOf_iff] at hJ
-      have h0 : (X 0 : Ring3 k) ∈ (primeOf k q).asIdeal := by
-        simpa [chartHom_zero_eq] using hmem (X 0) (by simp)
-      have h1 : (1 - X 0 * X 1 ^ 2 : Ring3 k) ∈ (primeOf k q).asIdeal :=
+      have h0 : (MvPolynomial.X 0 : Ring3 k) ∈ (primeOf k q).asIdeal := by
+        simpa [chartHom_zero_eq] using hmem (MvPolynomial.X 0) (by simp)
+      have h1 : (1 - MvPolynomial.X 0 * MvPolynomial.X 1 ^ 2 : Ring3 k) ∈ (primeOf k q).asIdeal :=
         hJ (Ideal.subset_span (Set.mem_insert _ _))
       have : (1 : Ring3 k) ∈ (primeOf k q).asIdeal := by
-        rw [show (1 : Ring3 k) = (1 - X 0 * X 1 ^ 2) + X 1 ^ 2 * X 0 by ring]
+        rw [show (1 : Ring3 k) = (1 - MvPolynomial.X 0 * MvPolynomial.X 1 ^ 2) + MvPolynomial.X 1 ^ 2 * MvPolynomial.X 0 by ring]
         exact add_mem h1 (Ideal.mul_mem_left _ _ h0)
       exact (primeOf k q).isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr this)
     · rw [comap_chartι_one_strictCentre, mem_support_idealSheafOf_iff] at hJ
-      have h1 : (X 1 : Ring3 k) ∈ (primeOf k q).asIdeal := by
-        simpa [chartHom_one_eq] using hmem (X 1) (by simp)
-      have h01 : (X 0 - X 1 : Ring3 k) ∈ (primeOf k q).asIdeal :=
+      have h1 : (MvPolynomial.X 1 : Ring3 k) ∈ (primeOf k q).asIdeal := by
+        simpa [chartHom_one_eq] using hmem (MvPolynomial.X 1) (by simp)
+      have h01 : (MvPolynomial.X 0 - MvPolynomial.X 1 : Ring3 k) ∈ (primeOf k q).asIdeal :=
         hJ (Ideal.subset_span (Set.mem_insert _ _))
-      have h2 : (X 2 : Ring3 k) ∈ (primeOf k q).asIdeal :=
+      have h2 : (MvPolynomial.X 2 : Ring3 k) ∈ (primeOf k q).asIdeal :=
         hJ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
       have hq : (q : ambient k) = kPoint k 0 := by
         refine eq_kPoint_of_mem k 0 q fun j ↦ ?_
@@ -288,10 +288,10 @@ theorem pointD_not_mem_support_centreIdeal : pointD k ∉ (centreIdeal k).suppor
 preimage in the strict transform `V(J')`, namely the `k`-point `x₁ = y = 1, z = 0` of
 `U₂ = Spec k[x₁, y, z]`. -/
 theorem existsUnique_mem_support_strictCentre_and_eq_d :
-    ∃! p : blowUp (centreIdeal k),
+    ∃! p : AlgebraicGeometry.blowUp (centreIdeal k),
       p ∈ (strictCentre (centreIdeal k) (curveIdeal k)).support ∧
-        blowUpToBase (centreIdeal k) p = pointD k := by
-  have hb : blowUpToBase (centreIdeal k) (chartι k 1 (kPoint k ![1, 1, 0])) = pointD k :=
+        AlgebraicGeometry.blowUpToBase (centreIdeal k) p = pointD k := by
+  have hb : AlgebraicGeometry.blowUpToBase (centreIdeal k) (chartι k 1 (kPoint k ![1, 1, 0])) = pointD k :=
     blowUpToBase_chartι_one_kPoint k _ _ (by ext j; fin_cases j <;> simp)
   refine ⟨chartι k 1 (kPoint k ![1, 1, 0]), ⟨?_, hb⟩, ?_⟩
   · exact chartι_one_kPoint_mem_support_strictCentre k _ rfl rfl

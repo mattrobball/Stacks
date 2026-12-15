@@ -82,7 +82,7 @@ fibre module being free; pulling that trivialization back to the trace of `U` on
 contains the point of the fibre over `x`, the fibre module is free of both ranks `n` and `1`
 there, so `n = 1`. -/
 theorem exists_mem_over_isoUnit_of_fiber {X S : Scheme.{u}} (f : X ⟶ S)
-    (hf : _root_.AlgebraicGeometry.FinitePresentation f) (F : X.Modules) [F.IsFinitePresentation]
+    (hf : AlgebraicGeometry.FinitePresentation f) (F : X.Modules) [F.IsFinitePresentation]
     (x : X) (hflat : AlgebraicGeometry.IsFlatOverAt (Scheme.Hom.toLRSHom f).toShHom F x)
     (hfib : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) 1) :
@@ -99,7 +99,7 @@ theorem exists_mem_over_isoUnit_of_fiber {X S : Scheme.{u}} (f : X ⟶ S)
       ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) q hq (f.asFiber x)
     exact @Module.Flat.of_free _ _ _ _ _ hfree
   obtain ⟨U, hxU, n, ⟨e⟩⟩ :=
-    Scheme.Modules.exists_iso_free_over_of_flat_over_at_of_flat_fiber_stalk f hf F x hflat hfiber
+    AlgebraicGeometry.Scheme.Modules.exists_iso_free_over_of_flat_over_at_of_flat_fiber_stalk f hf F x hflat hfiber
   let V : (f.fiber (f x)).Opens := (f.fiberι (f x)) ⁻¹ᵁ U
   have hxV : f.asFiber x ∈ V := by
     change (f.fiberι (f x)) (f.asFiber x) ∈ U
@@ -115,7 +115,7 @@ theorem exists_mem_over_isoUnit_of_fiber {X S : Scheme.{u}} (f : X ⟶ S)
     ((Scheme.Modules.pullbackComp _ U.ι).app F ≪≫
       (Scheme.Modules.pullbackCongr (morphismRestrict_ι _ U)).app F ≪≫
         ((Scheme.Modules.pullbackComp V.ι (f.fiberι (f x))).app F).symm)
-  have hn1 : n = 1 := Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ hn
+  have hn1 : n = 1 := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ hn
     (AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback V.ι
       ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) 1) ⟨_, hxV⟩
   subst hn1
@@ -153,7 +153,7 @@ theorem isFiniteLocallyFreeOfRank_one_pullback_fiberι (h : IsPullback j f₀ f 
 a closed subscheme of the base containing every closed point is invertible, is invertible.** -/
 theorem isInvertibleModule_of_isPullback (h : IsPullback j f₀ f i) [IsClosedImmersion i]
     (hcl : ∀ s : S, IsClosed ({s} : Set S) → s ∈ Set.range i)
-    [IsProper f] [CompactSpace S] (hfp : _root_.AlgebraicGeometry.FinitePresentation f)
+    [IsProper f] [CompactSpace S] (hfp : AlgebraicGeometry.FinitePresentation f)
     (F : X.Modules) [F.IsFinitePresentation]
     (hflat : AlgebraicGeometry.IsFlatOver (Scheme.Hom.toLRSHom f).toShHom F)
     (L₀ : X₀.Modules) [IsInvertibleModule X₀ L₀]

@@ -32,13 +32,13 @@ torsion and `-1 - e ≥ 3`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Abelian HomologicalComplex
-open StacksDraft.Perfect StacksDraft.Perfect.TorTotal
+open _root_.Stacks.StacksDraft.Perfect _root_.Stacks.StacksDraft.Perfect.TorTotal
 
 universe w u r
 
@@ -46,7 +46,7 @@ namespace Stacks.SheafTwist
 
 variable {Λ : Type r} [Ring Λ] [Finite Λ] (D : BalancedDerivedTensoring.{r, max (u + 1) r} Λ)
   {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] (hcurve : IsCurve k g)
+  (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] (hcurve : AlgebraicGeometry.IsCurve k g)
 
 include hcurve in
 /-- **The cycles of the twist complex on `X_{k̄}` have no cohomology above degree two**: they are
@@ -57,7 +57,7 @@ lemma subsingleton_ext_twistComplex_cycles
       (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar)) ℤ)
     [HasMapBifunctor R I (twist.{u, r} D (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
       (ComplexShape.up ℤ)] (n : ℤ) (q : ℕ) (hq : 2 < q) :
-    Subsingleton (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
+    Subsingleton (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
       (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
       ((twistComplex D (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar) R I).cycles n) q) :=
   (Stacks.EtaleCohomology.ProjectiveCurveBaseChange.torsionSheafSituation.{r} g kbar hcurve _

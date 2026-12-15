@@ -87,33 +87,33 @@ variable (X : Scheme.{u}) {B : Type*} [Category B] [Abelian B]
 
 /-- The structure map of a total right derived functor out of `K(𝒪_X)` is invertible at every
 K-injective complex of `𝒪_X`-modules. -/
-theorem isIso_app_isKInjective_of_isRightDerivedFunctor
+theorem _root_.Stacks.AlgebraicGeometry.isIso_app_isKInjective_of_isRightDerivedFunctor
     (I : CochainComplex X.Modules ℤ) (hI : I.IsKInjective) :
     IsIso (alpha.app ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (Stacks.CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-    (Scheme.Modules.exists_quasiIso_isKInjective X)).2 DerivedCategory.Qh RF alpha I hI
+    (Stacks.AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X)).2 DerivedCategory.Qh RF alpha I hI
 
 include F alpha in
 /-- A total right derived functor of an additive functor out of the `𝒪_X`-modules of a scheme
 preserves the lower end of the range of degrees in which an object with quasi-coherent cohomology
 lives. -/
 @[stacks 08D4 "part (3), lower bound"]
-theorem isGE_rightDerivedFunctor_obj
+theorem _root_.Stacks.AlgebraicGeometry.isGE_rightDerivedFunctor_obj
     (E : DerivedCategory X.Modules)
     (hcoh : ∀ j : ℤ,
       ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
     (a : ℤ) (hE : E.IsGE a) : (RF.obj E).IsGE a := by
   have _hcoh := hcoh
   exact Stacks.SmallDerivedCategory.isGE_obj_of_isGE F RF alpha
-    (isIso_app_isKInjective_of_isRightDerivedFunctor X F RF alpha) E a hE
+    (Stacks.AlgebraicGeometry.isIso_app_isKInjective_of_isRightDerivedFunctor X F RF alpha) E a hE
 
 include F alpha in
 /-- A total right derived functor of an additive functor out of the `𝒪_X`-modules of a scheme
 agrees in degrees at most `a` on an object with quasi-coherent cohomology and on its canonical
 truncation in degrees at most `a`. -/
 @[stacks 08D4 "part (1)"]
-theorem isIso_homologyFunctor_map_rightDerivedFunctor_truncLEι
+theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyFunctor_map_rightDerivedFunctor_truncLEι
     (E : DerivedCategory X.Modules)
     (hE : ∀ j : ℤ,
       ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
@@ -130,7 +130,7 @@ theorem isIso_homologyFunctor_map_rightDerivedFunctor_truncLEι
       (DerivedCategory.TStructure.t.triangleLEGE_distinguished a (a + 1) rfl E)
   have hg : T.obj₃.IsGE (a + 1) :=
     Stacks.SmallDerivedCategory.isGE_obj_of_isGE F RF alpha
-      (isIso_app_isKInjective_of_isRightDerivedFunctor X F RF alpha)
+      (Stacks.AlgebraicGeometry.isIso_app_isKInjective_of_isRightDerivedFunctor X F RF alpha)
       ((DerivedCategory.TStructure.t.truncGE (a + 1)).obj E) (a + 1) inferInstance
   have : Epi ((DerivedCategory.homologyFunctor B i).map T.mor₁) :=
     ((DerivedCategory.homologyFunctor B 0).homologySequence_epi_shift_map_mor₁_iff

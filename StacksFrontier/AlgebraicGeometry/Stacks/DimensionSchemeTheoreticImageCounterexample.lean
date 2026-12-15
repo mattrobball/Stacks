@@ -116,6 +116,7 @@ implementation notes state this counterexample in prose.
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -594,3 +595,4 @@ end FiniteType
 end AlgebraicGeometry.ThickenedOrigin
 
 end
+end Stacks

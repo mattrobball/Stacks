@@ -20,6 +20,7 @@ shrinking lemma to this point-finite cover. The refinement retains the original 
 
 @[expose] public section
 
+namespace Stacks
 open Set
 
 /-- **Stacks 09UV.** Let `X` be a quasi-compact Hausdorff space and `U : I → Set X` an open cover.
@@ -53,3 +54,4 @@ theorem relatively_compact_refinement
   obtain ⟨V, hVcov, hVopen, hVcl⟩ :=
     exists_iUnion_eq_closure_subset hU'_open hU'_pointFinite hU'_cov
   exact ⟨V, hVopen, hVcov, fun i ↦ (hVcl i).trans (hU'_subset i)⟩
+end Stacks

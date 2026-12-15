@@ -44,37 +44,39 @@ rank one and invertibility agree by [Stacks, Tag 0B8M]
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Clause (5) of [Stacks, Tag 0AYT] for an invertible factor.** For `X` proper over a field, `𝒢`
 coherent with support of dimension at most zero and `ℳ` invertible, `ℳ ⊗ 𝒢` is coherent and
 `χ(X, ℳ ⊗ 𝒢) = 1 · χ(X, 𝒢)`. -/
-theorem exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isInvertible [IsProper f]
+theorem exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isInvertible [AlgebraicGeometry.IsProper f]
     (M G : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
-    [hG : SheafOfModules.IsCoherent G]
-    (hdim : topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0) :
-    ∃ hT : ((((Stacks.SheafOfModules.Tensor.sheafTensor
-        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (M)).obj (G))).IsCoherent,
+    [hG : Root.SheafOfModules.IsCoherent G]
+    (hdim : topologicalKrullDim (SheafOfModules.supp G) ≤ 0) :
+    ∃ hT : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
+        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (M)).obj (G)))),
       @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (M)).obj (G))) hT =
         (1 : ℤ) * eulerCharacteristic k f G := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨e₀⟩ := nonempty_tensorModulesIso_of_topologicalKrullDim_supp_le_zero G hdim M
   have e : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj M).obj G : X.Modules) ≅ G :=
     (Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap X.toRingedSpace M G).trans e₀
-  have hT : (((Stacks.SheafOfModules.Tensor.sheafTensor
-      ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj M).obj G).IsCoherent := by
-    let P : ObjectProperty X.Modules := fun N => N.IsCoherent
-    let : P.IsWeakSerreClass := _root_.SheafOfModules.coherentModules_isWeakSerreClass
+  have hT : (Root.SheafOfModules.IsCoherent (((Stacks.SheafOfModules.Tensor.sheafTensor
+      ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj M).obj G)) := by
+    let P : ObjectProperty X.Modules := fun N => (Root.SheafOfModules.IsCoherent N)
+    let : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := Root.SheafOfModules.coherentModules_isWeakSerreClass
     exact P.prop_of_iso e.symm hG
   refine ⟨hT, ?_⟩
   rw [@eulerCharacteristic_eq_of_iso k _ X f _ _ _ hT hG e, one_mul]
@@ -83,12 +85,12 @@ theorem exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isInvertible [IsProper 
 with support of dimension at most zero and `ℰ` finite locally free of rank one, `ℰ ⊗ 𝒢` is coherent
 and `χ(X, ℰ ⊗ 𝒢) = 1 · χ(X, 𝒢)`. -/
 theorem exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRank_one
-    [IsProper f] (E G : X.Modules)
+    [AlgebraicGeometry.IsProper f] (E G : X.Modules)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E 1]
-    [SheafOfModules.IsCoherent G]
-    (hdim : topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0) :
-    ∃ hT : ((((Stacks.SheafOfModules.Tensor.sheafTensor
-        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))).IsCoherent,
+    [Root.SheafOfModules.IsCoherent G]
+    (hdim : topologicalKrullDim (SheafOfModules.supp G) ≤ 0) :
+    ∃ hT : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
+        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G)))),
       @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))) hT =
         (1 : ℤ) * eulerCharacteristic k f G :=
@@ -100,14 +102,14 @@ theorem exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRa
 /-- **Clause (5) of [Stacks, Tag 0AYT] at rank `n`, from a sheaf isomorphism.** For `X` proper over
 a field and `𝒢` coherent, an isomorphism `ℰ ⊗ 𝒢 ≅ 𝒢^{⊞ n}` makes `ℰ ⊗ 𝒢` coherent, with
 `χ(X, ℰ ⊗ 𝒢) = n · χ(X, 𝒢)`. -/
-theorem exists_eulerCharacteristic_tensorSheaf_eq_mul_of_iso_biprodPow [IsProper f]
-    (E G : X.Modules) [SheafOfModules.IsCoherent G] (n : ℕ)
+theorem exists_eulerCharacteristic_tensorSheaf_eq_mul_of_iso_biprodPow [AlgebraicGeometry.IsProper f]
+    (E G : X.Modules) [Root.SheafOfModules.IsCoherent G] (n : ℕ)
     (e : ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G)) : X.Modules)
       ≅
       Scheme.Modules.biprodPow G n) :
-    ∃ hT : ((((Stacks.SheafOfModules.Tensor.sheafTensor
-        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))).IsCoherent,
+    ∃ hT : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
+        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G)))),
       @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))) hT =
         (n : ℤ) * eulerCharacteristic k f G :=
@@ -116,3 +118,4 @@ theorem exists_eulerCharacteristic_tensorSheaf_eq_mul_of_iso_biprodPow [IsProper
 end AlgebraicGeometry
 
 end
+end Stacks

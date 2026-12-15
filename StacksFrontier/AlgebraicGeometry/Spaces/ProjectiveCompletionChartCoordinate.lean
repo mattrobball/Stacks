@@ -19,15 +19,17 @@ the coordinate `λ(σ'(e))/λ(σ)` of the open immersion `A ⟶ 𝐏((ℰ ⊕ �
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Values of a map to the structure sheaf at a chart, read on the scheme -/
 
@@ -35,9 +37,9 @@ section Values
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (N : Modules.{u, u} B S hS Y.obj Y.property)
-  (hN : N.IsQuasicoherentOnSite) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
+  (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
   (w : representedSpaceMap B S hS d.g ≫ chartToSpace B S hS Y d.V =
     chartToSpace B S hS X d.U ≫ f)
 
@@ -79,20 +81,21 @@ end Values
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The coordinates of `φ : U ×_X V ⟶ E ×_X V` on the generators of `Sym(ℰ)` -/
 
 section Generators
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)]
-    {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X) [IsAffine (chartScheme V)]
+    {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- The chart reading of the point of the relative spectrum given by a point `t ∈ Y(T)`. -/
-theorem relativeSpecLiftPoint_chartEval {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem relativeSpecLiftPoint_chartEval {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS} (y : Y ⟶ X)
     {A : AlgebraSheaf.{u, u} B S hS X.obj X.property} (β : A ⟶
         pushforwardAlgebra B S hS (Over.mk y))
@@ -105,15 +108,15 @@ theorem relativeSpecLiftPoint_chartEval {B : BigFppfSite.{u}} {S : Scheme.{u}}
   rfl
 
 /-- The identity of an object of the site acts as the identity on global functions. -/
-theorem toScheme_map_id_appTop_apply {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem toScheme_map_id_appTop_apply {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (T : BigFppfOver B S hS) (z : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
     ((BigFppfOver.toScheme B S hS).map (𝟙 T)).appTop z = z := by
-  rw [CategoryTheory.Functor.map_id, Scheme.Hom.id_appTop]
+  rw [CategoryTheory.Functor.map_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
   rfl
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)]
-    [IsAffine (chartScheme V)] in
+    [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The chart diagram `U_V ⟶ V` over `u : U ⟶ X`. -/
 theorem affinePartChartOverChart_comm :
     (affinePartChartOverChart E hr m).obj.hom ≫ (projectiveCompletionAffinePartProj E hr).hom =
@@ -124,7 +127,7 @@ theorem affinePartChartOverChart_comm :
 `q : u^*ℰ ⟶ 𝒪_U` on the inverse image of `x` at the chart `U_V` of `U`. -/
 theorem appTop_projectiveCompletionAffinePartChartToVectorBundleChart_gen
     (x : E.val.obj (Opposite.op V)) :
-    ((Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS X E).right.obj.obj (Opposite.op V))).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso ((symmetricAlgebraSheaf B S hS X E).right.obj.obj (Opposite.op V))).inv ≫
       ((BigFppfOver.toScheme B S hS).map
         (projectiveCompletionAffinePartChartToVectorBundleChart E hr m)).appTop)
       ((symmetricAlgebra B S hS X E).ungradedIncl 1
@@ -193,3 +196,4 @@ end Generators
 end AlgebraicGeometry.Space
 
 end
+end Stacks

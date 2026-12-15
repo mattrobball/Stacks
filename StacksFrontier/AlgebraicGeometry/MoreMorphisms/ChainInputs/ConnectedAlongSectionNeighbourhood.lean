@@ -38,13 +38,15 @@ discrete-valuation-ring half of the proof of tag 055Q, which runs through Stacks
 * [Stacks Project, Tag 05LW](https://stacks.math.columbia.edu/tag/05LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
@@ -68,3 +70,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -34,6 +34,7 @@ the canonical morphisms `Scheme.homOfLE`.
 * [Stacks Project, Tag 08V8](https://stacks.math.columbia.edu/tag/08V8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -113,7 +114,7 @@ instance : Category (PolynomialChart Λ X structureMap) where
   assoc := by intro P Q R S f g h; ext; simp [homComp]
 
 /-- The functor sending a polynomial chart `(U ⟶ A)` to the open subscheme `U` of `X`. -/
-def openFunctor : Functor (PolynomialChart Λ X structureMap) X.Opens where
+def openFunctor : CategoryTheory.Functor (PolynomialChart Λ X structureMap) X.Opens where
   obj P := P.openPart
   map f := homOfLE f.open_le
   map_id _ := Subsingleton.elim _ _
@@ -126,3 +127,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

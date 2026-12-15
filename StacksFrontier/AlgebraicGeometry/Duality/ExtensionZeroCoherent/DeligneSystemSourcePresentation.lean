@@ -46,7 +46,7 @@ for the ideal powers of a coherent module.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open InverseSequence
+open _root_.Stacks.InverseSequence
 open CategoryTheory.Triangulated Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
@@ -91,39 +91,39 @@ variable {X : Scheme.{u}}
 /-- **The one-degree truncation of a system in `D^b_{Coh}(𝒪_X)` is its cohomology placed in that
 degree.** For a system `(G_n)` in `D^b_{Coh}(𝒪_X)`, the system `(τ^{≥p}τ^{≤p}G_n)` viewed in
 `D(𝒪_X)` is the `singleFunctor` in degree `p` of the system `(H^p(G_n))`. -/
-public def truncGELECompιIsoSingleFunctor (G : ℕᵒᵖ ⥤ BoundedCoherentDerived X) (p : ℤ) :
-    (G ⋙ (boundedCoherentTStructure X).truncGELE p p) ⋙ (boundedCoherentDerived X).ι ≅
-      ((G ⋙ (boundedCoherentDerived X).ι) ⋙ DerivedCategory.homologyFunctor X.Modules p) ⋙
+public def _root_.Stacks.AlgebraicGeometry.truncGELECompιIsoSingleFunctor (G : ℕᵒᵖ ⥤ Stacks.AlgebraicGeometry.BoundedCoherentDerived X) (p : ℤ) :
+    (G ⋙ (Stacks.AlgebraicGeometry.boundedCoherentTStructure X).truncGELE p p) ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι ≅
+      ((G ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι) ⋙ DerivedCategory.homologyFunctor X.Modules p) ⋙
         DerivedCategory.singleFunctor X.Modules p :=
-  have e₁ : (G ⋙ (boundedCoherentTStructure X).truncGELE p p) ⋙ (boundedCoherentDerived X).ι ≅
-      (G ⋙ (boundedCoherentDerived X).ι) ⋙
+  have e₁ : (G ⋙ (Stacks.AlgebraicGeometry.boundedCoherentTStructure X).truncGELE p p) ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι ≅
+      (G ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι) ⋙
         (DerivedCategory.TStructure.t (C := X.Modules)).truncGELE p p :=
     Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft G ((boundedCoherentDerived X).ιTruncGELEIso
-        DerivedCategory.TStructure.t p p) ≪≫
+      Functor.isoWhiskerLeft G ((Stacks.CategoryTheory.ObjectProperty.ιTruncGELEIso (Stacks.AlgebraicGeometry.boundedCoherentDerived X)
+        DerivedCategory.TStructure.t p p)) ≪≫
       (Functor.associator _ _ _).symm
-  have e₃ : ((G ⋙ (boundedCoherentDerived X).ι) ⋙
+  have e₃ : ((G ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι) ⋙
         (DerivedCategory.TStructure.t (C := X.Modules)).truncGELE p p) ⋙
         DerivedCategory.homologyFunctor X.Modules p ≅
-      (G ⋙ (boundedCoherentDerived X).ι) ⋙ DerivedCategory.homologyFunctor X.Modules p :=
+      (G ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι) ⋙ DerivedCategory.homologyFunctor X.Modules p :=
     Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft (G ⋙ (boundedCoherentDerived X).ι)
+      Functor.isoWhiskerLeft (G ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι)
         (Stacks.TruncationLevel.truncGELECompHomologyIso p)
-  e₁ ≪≫ DerivedCategory.isoCompSingleFunctorOfIsLEOfIsGE
-      ((G ⋙ (boundedCoherentDerived X).ι) ⋙
+  e₁ ≪≫ Stacks.DerivedCategory.isoCompSingleFunctorOfIsLEOfIsGE
+      ((G ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι) ⋙
         (DerivedCategory.TStructure.t (C := X.Modules)).truncGELE p p) p
       (fun _ => by dsimp; infer_instance) (fun _ => by dsimp; infer_instance) ≪≫
     Functor.isoWhiskerRight e₃ (DerivedCategory.singleFunctor X.Modules p)
 
 namespace DeligneSystem
 
-variable {U : Scheme.{u}} {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X] (D : DeligneSystem j)
+variable {U : Scheme.{u}} {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X] (D : Stacks.AlgebraicGeometry.DeligneSystem j)
 
 /-- **The cohomology of the system of a Deligne system is the cohomology of the ideal-power
 subcomplexes.** `(H^p(K_n)) ≅ (H^p(𝓘^n𝓕^•))`, the right-hand side being
 `Stacks.Duality.cohomologySystem`. -/
-public def homologySystemIso (p : ℤ) :
-    (D.system ⋙ (boundedCoherentDerived X).ι) ⋙ DerivedCategory.homologyFunctor X.Modules p ≅
+public def _root_.Stacks.AlgebraicGeometry.DeligneSystem.homologySystemIso (p : ℤ) :
+    (D.system ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι) ⋙ DerivedCategory.homologyFunctor X.Modules p ≅
       Stacks.Duality.cohomologySystem D.powers p :=
   Functor.isoWhiskerRight D.representation (DerivedCategory.homologyFunctor X.Modules p) ≪≫
     Functor.associator _ _ _ ≪≫
@@ -134,15 +134,15 @@ public def homologySystemIso (p : ℤ) :
 /-- **The source presentation of [Stacks, Tag 0G2H].** The one-degree truncation system
 `(τ^{≥p}τ^{≤p}K_n)` of a Deligne system, viewed in `D(𝒪_X)`, is pro-isomorphic to the system
 `(𝓘^n H^p(𝓕^•))` placed in cohomological degree `p`. -/
-public theorem nonempty_proIso_truncGELE_system (p : ℤ) :
-    Nonempty (ProIso ((D.system ⋙ (boundedCoherentTStructure X).truncGELE p p) ⋙
-        (boundedCoherentDerived X).ι)
+public theorem _root_.Stacks.AlgebraicGeometry.DeligneSystem.nonempty_proIso_truncGELE_system (p : ℤ) :
+    Nonempty (ProIso ((D.system ⋙ (Stacks.AlgebraicGeometry.boundedCoherentTStructure X).truncGELE p p) ⋙
+        (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι)
       (Stacks.Duality.idealPowerSystem D.idealSheaf (D.complex.homology p) ⋙
         DerivedCategory.singleFunctor X.Modules p)) := by
   refine (Stacks.Duality.cohomologyIdealPowersProIso_comp D.idealSheaf D.complex p
     D.isCoherent_complex D.powers (DerivedCategory.singleFunctor X.Modules p)).map fun e => ?_
-  refine Pro.proIsoTrans (Pro.proIsoOfNatIso ?_) e
-  exact truncGELECompιIsoSingleFunctor D.system p ≪≫
+  refine Stacks.CategoryTheory.Pro.proIsoTrans (Stacks.CategoryTheory.Pro.proIsoOfNatIso ?_) e
+  exact Stacks.AlgebraicGeometry.truncGELECompιIsoSingleFunctor D.system p ≪≫
     Functor.isoWhiskerRight (D.homologySystemIso p) (DerivedCategory.singleFunctor X.Modules p)
 
 /-- **The core case of [Stacks, Tag 0G2H] for a one-degree truncation of a Deligne system, from
@@ -151,21 +151,21 @@ the `Ext`-colimit statement for the ideal powers of a coherent module.** Let `L`
 `(𝓘^n H^p(𝓕^•))` placed in degree `p` has the restriction-lifting property against `B` placed in
 degree `q`, then the one-degree truncation system `(τ^{≥p}τ^{≤p}K_n)` has the restriction-lifting
 property against `L`. -/
-public lemma restrictionLifting_truncGELE_of_single_degree (p q : ℤ)
-    (L : BoundedCoherentDerived X)
-    (hGE : (boundedCoherentTStructure X).IsGE L q)
-    (hLE : (boundedCoherentTStructure X).IsLE L q)
-    (hext : ∀ B : X.Modules, B.IsCoherent →
-      RestrictionLifting
+public lemma _root_.Stacks.AlgebraicGeometry.DeligneSystem.restrictionLifting_truncGELE_of_single_degree (p q : ℤ)
+    (L : Stacks.AlgebraicGeometry.BoundedCoherentDerived X)
+    (hGE : (Stacks.AlgebraicGeometry.boundedCoherentTStructure X).IsGE L q)
+    (hLE : (Stacks.AlgebraicGeometry.boundedCoherentTStructure X).IsLE L q)
+    (hext : ∀ B : X.Modules, (Stacks.Root.SheafOfModules.IsCoherent B) →
+      Stacks.CategoryTheory.RestrictionLifting
         (Stacks.Duality.idealPowerSystem D.idealSheaf (D.complex.homology p) ⋙
           DerivedCategory.singleFunctor X.Modules p)
         (Scheme.Modules.restrictFunctor j).mapDerivedCategory
         ((DerivedCategory.singleFunctor X.Modules q).obj B)) :
-    RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
-      (restrictBoundedCoherent j) L := by
-  obtain ⟨B, hB, ⟨eL⟩⟩ := exists_isCoherent_iso_singleFunctor_obj L q hGE hLE
+    Stacks.CategoryTheory.RestrictionLifting (D.system ⋙ (Stacks.AlgebraicGeometry.boundedCoherentTStructure X).truncGELE p p)
+      (Stacks.AlgebraicGeometry.restrictBoundedCoherent j) L := by
+  obtain ⟨B, hB, ⟨eL⟩⟩ := Stacks.AlgebraicGeometry.exists_isCoherent_iso_singleFunctor_obj L q hGE hLE
   obtain ⟨eS⟩ := D.nonempty_proIso_truncGELE_system p
-  exact restrictionLifting_of_singleFunctor_proIso j _ L p q _ B eS eL (hext B hB)
+  exact Stacks.AlgebraicGeometry.restrictionLifting_of_singleFunctor_proIso j _ L p q _ B eS eL (hext B hB)
 
 end DeligneSystem
 

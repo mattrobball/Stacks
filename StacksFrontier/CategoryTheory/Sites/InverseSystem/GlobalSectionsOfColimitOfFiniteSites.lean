@@ -86,7 +86,6 @@ the cover finite, quasi-separatedness makes the covers of the pairwise intersect
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Sites.InverseSystem
 
 universe u₁ u₂ w
 
@@ -277,7 +276,7 @@ theorem objectSections_jointlySurjective_and_separated
           ∃ (k : D.I) (b : k ⟶ j),
             (ψ b).app (op ((D.u a).obj X)) t = (ψ b).app (op ((D.u a).obj X)) t' := by
   have main : ∀ (i : D.I) (X : D.C i), _ ∧ _ := fun i X =>
-    InverseSystemOfFiniteSites.sections_colimit_pullback_of_colimit D u hu hobj hhom hhom_inj
+    CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.sections_colimit_pullback_of_colimit D u hu hobj hhom hhom_inj
       K hK Fs ψ hψ G ι hι hG i X
       (fun {j} a t => G.obj.map (eqToHom (congrArg op (Functor.congr_obj (hu a) X)))
         ((ι j).app (op ((D.u a).obj X)) t)) (fun a t => rfl)

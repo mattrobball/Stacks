@@ -42,7 +42,7 @@ variable (k : Type u) [Field k]
 /-- The Fermat cubic `T₀ ^ 3 + T₁ ^ 3 + T₂ ^ 3`, the equation of the central fibre of the cubic
 surface of Stacks 0D5E. -/
 def fermatCubic : MvPolynomial (Fin 3) k :=
-  X 0 ^ 3 + X 1 ^ 3 + X 2 ^ 3
+  MvPolynomial.X 0 ^ 3 + MvPolynomial.X 1 ^ 3 + MvPolynomial.X 2 ^ 3
 
 /-- The Fermat cubic is homogeneous of degree three. -/
 theorem fermatCubic_isHomogeneous : (fermatCubic k).IsHomogeneous 3 :=

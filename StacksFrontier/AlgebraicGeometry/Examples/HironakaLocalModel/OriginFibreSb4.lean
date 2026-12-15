@@ -39,14 +39,14 @@ variable (k : Type u) [Field k]
 /-- The parametrization `k[x, y, z]/(x, y) ≅ k[t]` of the centre, `z ↦ t`, as an isomorphism of
 `k`-algebras. -/
 def centreQuotientAlgEquiv :
-    (Ring3 k ⧸ Ideal.span {X 0, (X 1 : Ring3 k)}) ≃ₐ[k] Polynomial k :=
+    (Ring3 k ⧸ Ideal.span {MvPolynomial.X 0, (MvPolynomial.X 1 : Ring3 k)}) ≃ₐ[k] Polynomial k :=
   (Ideal.quotientEquivAlgOfEq k (ker_lineMap k).symm).trans
     (Ideal.quotientKerAlgEquivOfSurjective (lineMap_surjective k))
 
 /-- **The centre `V(x, y) ⊆ Spec k[x, y, z]` is smooth of relative dimension `1` over `k`.** -/
 theorem smoothOfRelativeDimension_centreIdeal_subschemeι_comp :
     SmoothOfRelativeDimension 1 ((centreIdeal k).subschemeι ≫ ambientToBase k) := by
-  set 𝔞 : Ideal (Ring3 k) := Ideal.span {X 0, (X 1 : Ring3 k)}
+  set 𝔞 : Ideal (Ring3 k) := Ideal.span {MvPolynomial.X 0, (MvPolynomial.X 1 : Ring3 k)}
   have hI : idealSheafOf k 𝔞 = Scheme.IdealSheafData.ofIdealTop
       (Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of (Ring3 k))).hom.hom 𝔞) := by
     rw [AlgebraicGeometry.Ideal.comap_hom_eq_map_inv]
@@ -90,7 +90,7 @@ instance isFiniteLocallyFreeOfRank_two_conormal_centreIdeal :
 Spec k[x, y, z]` over the `k`-point `c` is isomorphic over `k` to `𝐏¹_k = Proj k[T₀, T₁]`. -/
 theorem exists_iso_projectiveLine_pullback_blowUpToBase_centreIdeal (c : Fin 3 → k)
     (h0 : c 0 = 0) (h1 : c 1 = 0) :
-    ∃ e : pullback (blowUpToBase (centreIdeal k)) (modelKPoint k c) ≅
+    ∃ e : Limits.pullback (AlgebraicGeometry.blowUpToBase (centreIdeal k)) (modelKPoint k c) ≅
         AlgebraicGeometry.Proj (polyGrading k 1),
       e.hom ≫ projToSpecCoeff k 1 = pullback.snd _ _ := by
   have hpt : modelKPoint k c (IsLocalRing.closedPoint k) = modelPoint k c :=
@@ -99,10 +99,10 @@ theorem exists_iso_projectiveLine_pullback_blowUpToBase_centreIdeal (c : Fin 3 �
     rw [hpt]
     refine (mem_support_idealSheafOf_iff k _ _).mpr (Ideal.span_le.mpr ?_)
     rintro _ (rfl | rfl) <;> exact (mem_modelPoint_iff k c _).mpr (by simp [h0, h1])
-  obtain ⟨z, hz⟩ := exists_lift_subschemeι_of_mem_support (centreIdeal k) k (modelKPoint k c) _
+  obtain ⟨z, hz⟩ := AlgebraicGeometry.exists_lift_subschemeι_of_mem_support (centreIdeal k) k (modelKPoint k c) _
     hmem
-  have h : IsPullback (pullback.fst (blowUpToBase (centreIdeal k)) (modelKPoint k c))
-      (pullback.snd _ _) (blowUpToBase (centreIdeal k)) (z ≫ (centreIdeal k).subschemeι) := by
+  have h : IsPullback (pullback.fst (AlgebraicGeometry.blowUpToBase (centreIdeal k)) (modelKPoint k c))
+      (pullback.snd _ _) (AlgebraicGeometry.blowUpToBase (centreIdeal k)) (z ≫ (centreIdeal k).subschemeι) := by
     rw [hz]
     exact IsPullback.of_hasPullback _ _
   exact (Stacks.AlgebraicGeometry.exists_iso_projectiveLine_of_isPullback_blowUpToBase

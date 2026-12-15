@@ -72,13 +72,15 @@ which is where the tag sits; no `@[stacks 070S]` attribute is claimed here.
 * [Stacks Project, Tag 021I](https://stacks.math.columbia.edu/tag/021I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
@@ -198,3 +200,4 @@ public theorem smallEtaleBaseChange_factoredCompIso_assoc
 end AlgebraicGeometry
 
 end
+end Stacks

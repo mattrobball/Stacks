@@ -90,7 +90,7 @@ inside term-mode proofs, where the conversion check runs at default transparency
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.KFlatDerivedPullback
 

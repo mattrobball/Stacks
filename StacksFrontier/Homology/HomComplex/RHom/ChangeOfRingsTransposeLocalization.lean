@@ -75,7 +75,7 @@ extension of scalars.  For a chain map `g : A ⊗_R X ⟶ W`, the adjoint transp
 `comparison.app X ≫ Q.map g` under `derivedExtensionScalarsAdjunction` is the localization of the
 degreewise transpose of `g` under the extension–restriction adjunction on cochain complexes, read
 through `CategoryTheory.Functor.mapDerivedCategoryFactors`. -/
-public theorem derivedExtensionScalarsAdjunction_homEquiv_Q_map
+public theorem _root_.Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_homEquiv_Q_map
     {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
     [HasDerivedCategory.{wR} (ModuleCat.{max uR uA uM} R)]
     [HasDerivedCategory.{wA} (ModuleCat.{max uR uA uM} A)] :
@@ -98,12 +98,12 @@ public theorem derivedExtensionScalarsAdjunction_homEquiv_Q_map
     (W : CochainComplex (ModuleCat.{max uR uA uM} A) ℤ)
     (g : ((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj X ⟶ W),
-    (derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv
+    (Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv
         (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj W)
         (comparison.app X ≫ DerivedCategory.Q.map g) =
       DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).homEquiv X W g) ≫
+          (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+            (ComplexShape.up ℤ))).homEquiv X W g) ≫
         (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategoryFactors.inv.app
           W := by
   let _ : (ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).IsLeftAdjoint :=
@@ -119,14 +119,14 @@ public theorem derivedExtensionScalarsAdjunction_homEquiv_Q_map
     f).mapDerivedCategoryFactors.inv.naturality g)
   dsimp only [Functor.comp_map] at hnat
   rw [Adjunction.homEquiv_unit, Functor.map_comp, ← Category.assoc,
-    derivedExtensionScalarsAdjunction_unit_app.{uR, uA, uM} f F comparison X, Category.assoc,
+    Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_unit_app.{uR, uA, uM} f F comparison X, Category.assoc,
     Adjunction.homEquiv_unit, Functor.map_comp, Category.assoc, hnat]
 
 end CochainComplex.DerivedExtensionScalars
 
 namespace Stacks.DerivedHom.BaseChangeIso
 
-open CochainComplex.ExtendScalars CochainComplex.DerivedExtensionScalars
+open CochainComplex.ExtendScalars _root_.CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
 
 universe u wR wA
@@ -233,15 +233,15 @@ private theorem homEquiv_Q_map_comp_factors_hom
       (ComplexShape.up ℤ)).obj X ⟶ W)
     (q : ((ModuleCat.restrictScalars.{u, u, u} f).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj W ⟶ I) :
-    (derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
+    (Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
             (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj W)
             (comparison.app X ≫ DerivedCategory.Q.map g) ≫
           (ModuleCat.restrictScalars.{u, u, u} f).mapDerivedCategoryFactors.hom.app W ≫
             DerivedCategory.Q.map q =
       DerivedCategory.Q.map
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).homEquiv X W g ≫ q) := by
-  rw [derivedExtensionScalarsAdjunction_homEquiv_Q_map.{u, u, u} f F comparison X W g,
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).homEquiv X W g ≫ q) := by
+  rw [Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_homEquiv_Q_map.{u, u, u} f F comparison X W g,
     Category.assoc, Iso.inv_hom_id_app_assoc, Functor.map_comp]
 
 /-- **The localization of a chain equation across the two transposes.**  Let `g : A ⊗_R (P ⊗_R K)
@@ -266,10 +266,10 @@ public theorem homEquiv_Q_map_comp_eq_of_uncurry_eq
     (q : ((ModuleCat.restrictScalars.{u, u, u} f).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj W ⟶ I)
     (t : P ⟶ CochainComplex.HomComplexR R K I)
-    (h : ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).homEquiv (P ⊗ K) W g ≫ q =
+    (h : ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).homEquiv (P ⊗ K) W g ≫ q =
       DerivedInternalHom.Model.uncurry t) :
-    (derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
+    (Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
             (DerivedCategory.Q.obj (P ⊗ K)) (DerivedCategory.Q.obj W)
             (comparison.app (P ⊗ K) ≫ DerivedCategory.Q.map g) ≫
           (ModuleCat.restrictScalars.{u, u, u} f).mapDerivedCategoryFactors.hom.app W ≫
@@ -303,7 +303,7 @@ public theorem homComplexChangeOfRingsMap_derived
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
     (s : (CochainComplex.extendScalarsLarge.{u, u, u} f).obj P ⟶
       CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J) :
-    (derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
+    (Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
             (DerivedCategory.Q.obj (P ⊗ K)) (DerivedCategory.Q.obj J)
             (comparison.app (P ⊗ K) ≫
               DerivedCategory.Q.map ((extendScalarsMonoidalIso f P K).inv ≫
@@ -314,8 +314,8 @@ public theorem homComplexChangeOfRingsMap_derived
         DerivedInternalHom.Model.homEquiv (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj K)
           (DerivedCategory.Q.obj I)
           (DerivedCategory.Q.map
-              (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-                    (ComplexShape.up ℤ)).homEquiv P
+              (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+                    (ComplexShape.up ℤ))).homEquiv P
                   (CochainComplex.HomComplexR A
                     ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J) s ≫
                 Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q) ≫
@@ -343,7 +343,7 @@ public theorem homComplexChangeOfRingsMap_derived_of_hom
       (DerivedInternalHom.Model.hom A).obj
         (Opposite.op (DerivedCategory.Q.obj ((mapCochainComplex f).obj K)),
           DerivedCategory.Q.obj J)) :
-    (derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
+    (Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
             (DerivedCategory.Q.obj (P ⊗ K)) (DerivedCategory.Q.obj J)
             (comparison.app (P ⊗ K) ≫
               DerivedCategory.Q.map (extendScalarsMonoidalIso f P K).inv ≫
@@ -360,7 +360,7 @@ public theorem homComplexChangeOfRingsMap_derived_of_hom
       ((DerivedInternalHom.Model.adjunction R).tensorIso P K hK).inv ≫
         DerivedInternalHom.Model.homEquiv (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj K)
           (DerivedCategory.Q.obj I)
-          ((derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
+          ((Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u} f F comparison).homEquiv
                 (DerivedCategory.Q.obj P)
                 (DerivedCategory.Q.obj (CochainComplex.HomComplexR A
                   ((mapCochainComplex f).obj K) J))
@@ -375,7 +375,7 @@ public theorem homComplexChangeOfRingsMap_derived_of_hom
   obtain ⟨s, hv, hu⟩ := exists_chainRep_homEquiv_uncurry_extendScalars f P K hK J v
   have key := homComplexChangeOfRingsMap_derived f F comparison P K hK J I q s
   rw [Functor.map_comp] at key
-  have hB := derivedExtensionScalarsAdjunction_homEquiv_Q_map.{u, u, u} f F comparison P
+  have hB := Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_homEquiv_Q_map.{u, u, u} f F comparison P
     (CochainComplex.HomComplexR A ((mapCochainComplex f).obj K) J) s
   rw [hu, ← Category.assoc
       (((DerivedInternalHom.Model.adjunction A).tensorIso ((mapCochainComplex f).obj P)
@@ -387,12 +387,12 @@ public theorem homComplexChangeOfRingsMap_derived_of_hom
         (CochainComplex.HomComplexR A ((mapCochainComplex f).obj K) J))]
   simp only [Iso.inv_hom_id_app, Category.id_comp]
   rw [← Category.assoc (DerivedCategory.Q.map
-      (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv P
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+        (ComplexShape.up ℤ))).homEquiv P
           (CochainComplex.HomComplexR A ((mapCochainComplex f).obj K) J) s)),
     ← DerivedCategory.Q.map_comp
-      (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv P
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+        (ComplexShape.up ℤ))).homEquiv P
           (CochainComplex.HomComplexR A ((mapCochainComplex f).obj K) J) s)
       (Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q)]
   exact key

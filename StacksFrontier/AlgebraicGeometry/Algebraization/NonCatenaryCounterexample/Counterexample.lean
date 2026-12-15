@@ -73,7 +73,7 @@ theorem two_lt_enatToEInt_add_krullDimToEInt {dep : ℕ∞} {e : ℕ} (h : (3 : 
     rw [← Stacks.Chow.coe_add_coe_eq_coe_add]
     exact WithBotTop.coe_lt_coe.mpr (by omega)
 
-open IsLocalRing _root_.Stacks.AlgebraicGeometry
+open _root_.IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 variable (S : AlgebraizationSituation.{u})
 
@@ -168,7 +168,7 @@ end Stacks.Algebraization
 
 namespace Stacks.NonCatenaryExample
 
-open IsLocalRing Stacks.Algebraization Stacks.Pinch
+open _root_.IsLocalRing Stacks.Algebraization Stacks.Pinch
 
 variable (K : Type u) [Field K] (e : K ≃+* FractionRing (MvPolynomial (Fin 3) K))
 

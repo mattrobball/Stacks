@@ -93,28 +93,28 @@ variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClas
 zero submodule, so the only case with content is the one where both degrees are nonnegative,
 where this is `SetLike.mul_mem_graded`. -/
 public theorem mul_mem_integerGrading' {i j : ℤ} {x y : S}
-    (hx : x ∈ integerGrading (S := S) 𝒮 i) (hy : y ∈ integerGrading (S := S) 𝒮 j) :
-    x * y ∈ integerGrading (S := S) 𝒮 (i + j) := by
+    (hx : x ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 i) (hy : y ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 j) :
+    x * y ∈ ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 (i + j) := by
   rcases lt_or_ge i 0 with hi | hi
-  · rw [integerGrading_neg _ _ hi, Submodule.mem_bot] at hx
+  · rw [ProjectiveSpectrum.Proj.integerGrading_neg _ _ hi, Submodule.mem_bot] at hx
     simp [hx]
   rcases lt_or_ge j 0 with hj | hj
-  · rw [integerGrading_neg _ _ hj, Submodule.mem_bot] at hy
+  · rw [ProjectiveSpectrum.Proj.integerGrading_neg _ _ hj, Submodule.mem_bot] at hy
     simp [hy]
   lift i to ℕ using hi
   lift j to ℕ using hj
-  rw [integerGrading_natCast, mem_homogeneousSubmodule] at hx hy
-  rw [← Nat.cast_add, integerGrading_natCast, mem_homogeneousSubmodule]
+  rw [ProjectiveSpectrum.Proj.integerGrading_natCast, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] at hx hy
+  rw [← Nat.cast_add, ProjectiveSpectrum.Proj.integerGrading_natCast, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
   exact SetLike.mul_mem_graded hx hy
 
 /-- Multiplication by an element `p` of integer degree `c`, as a morphism
 `𝒪_{Proj 𝒮}(d) ⟶ 𝒪_{Proj 𝒮}(e)` of twisting sheaves, where `e` is any integer equal to
 `c + d`. The degree is taken in `integerGrading`, which is
 zero in negative degrees, so a negative `c` forces `p = 0` and the morphism is the zero map. -/
-public def twistMul (p : S) (c d e : ℤ) (hp : p ∈ integerGrading 𝒮 c) (he : c + d = e) :
-    twistingSheaf 𝒮 d ⟶ twistingSheaf 𝒮 e :=
+public def twistMul (p : S) (c d e : ℤ) (hp : p ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 c) (he : c + d = e) :
+    ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e :=
   Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap 𝒮
-    (twistGrading (S := S) 𝒮 d) (twistGrading (S := S) 𝒮 e)
+    (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 e)
     (LinearMap.mulLeft S p) <| by
       intro j y hy
       have h := mul_mem_integerGrading' 𝒮 (j := j + d) hp hy
@@ -122,9 +122,9 @@ public def twistMul (p : S) (c d e : ℤ) (hp : p ∈ integerGrading 𝒮 c) (he
 
 /-- Multiplication by `p` acts on a section fibrewise, as the localization of multiplication by
 `p` at each homogeneous prime. -/
-public theorem twistMul_apply (p : S) (c d e : ℤ) (hp : p ∈ integerGrading 𝒮 c)
+public theorem twistMul_apply (p : S) (c d e : ℤ) (hp : p ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 c)
     (he : c + d = e) (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ)
-    (s : (twistingSheaf 𝒮 d).val.obj U) (x : U.unop) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d).val.obj U) (x : U.unop) :
     ((twistMul 𝒮 p c d e hp he).val.app U s).val x =
       LocalizedModule.map x.val.asHomogeneousIdeal.toIdeal.primeCompl
         (LinearMap.mulLeft S p) (s.val x) :=
@@ -144,8 +144,8 @@ private theorem map_mulLeft_map_mulLeft {P : Submonoid S} (v v' : S)
 
 /-- Two morphisms of twisting sheaves agree as soon as they agree on the value of every section
 at every point. -/
-private theorem twist_hom_ext {d e : ℤ} (φ ψ : twistingSheaf 𝒮 d ⟶ twistingSheaf 𝒮 e)
-    (h : ∀ (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ) (s : (twistingSheaf 𝒮 d).val.obj U)
+private theorem twist_hom_ext {d e : ℤ} (φ ψ : ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e)
+    (h : ∀ (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d).val.obj U)
       (x : U.unop), (φ.val.app U s).val x = (ψ.val.app U s).val x) : φ = ψ := by
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.hom_ext
@@ -156,24 +156,24 @@ private theorem twist_hom_ext {d e : ℤ} (φ ψ : twistingSheaf 𝒮 d ⟶ twis
 
 /-- **Multiplication morphisms compose by multiplying the elements**, in every pair of integer
 degrees. -/
-public theorem twistMul_comp (p q : S) (c c' d e g : ℤ) (hp : p ∈ integerGrading 𝒮 c)
-    (hq : q ∈ integerGrading 𝒮 c') (he : c + d = e) (hg : c' + e = g) :
+public theorem twistMul_comp (p q : S) (c c' d e g : ℤ) (hp : p ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 c)
+    (hq : q ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 c') (he : c + d = e) (hg : c' + e = g) :
     twistMul 𝒮 p c d e hp he ≫ twistMul 𝒮 q c' e g hq hg =
       twistMul 𝒮 (q * p) (c' + c) d g (mul_mem_integerGrading' 𝒮 hq hp)
         (by omega) :=
   twist_hom_ext 𝒮 _ _ fun _ _ _ => map_mulLeft_map_mulLeft q p _
 
 /-- **Multiplication by `1` is the identity.** -/
-public theorem twistMul_one (d : ℤ) (h1 : (1 : S) ∈ integerGrading 𝒮 0) :
-    twistMul 𝒮 1 0 d d h1 (zero_add d) = CategoryStruct.id (twistingSheaf 𝒮 d) :=
+public theorem twistMul_one (d : ℤ) (h1 : (1 : S) ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 0) :
+    twistMul 𝒮 1 0 d d h1 (zero_add d) = CategoryStruct.id (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d) :=
   twist_hom_ext 𝒮 _ _ fun U s x => by
     rw [twistMul_apply, show LinearMap.mulLeft S (1 : S) = LinearMap.id from
       LinearMap.ext fun y => one_mul y, LocalizedModule.map_id]
     rfl
 
 /-- **Multiplication is additive in the element.** -/
-public theorem twistMul_add (p q : S) (c d e : ℤ) (hp : p ∈ integerGrading 𝒮 c)
-    (hq : q ∈ integerGrading 𝒮 c) (he : c + d = e) :
+public theorem twistMul_add (p q : S) (c d e : ℤ) (hp : p ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 c)
+    (hq : q ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 c) (he : c + d = e) :
     twistMul 𝒮 (p + q) c d e (add_mem hp hq) he =
       twistMul 𝒮 p c d e hp he + twistMul 𝒮 q c d e hq he :=
   twist_hom_ext 𝒮 _ _ fun U s x => by
@@ -191,16 +191,16 @@ public theorem twistMul_zero (c d e : ℤ) (he : c + d = e) :
     rfl
 
 /-- The unit is homogeneous of degree zero for the integer-extended grading. -/
-public theorem one_mem_integerGrading : (1 : S) ∈ integerGrading 𝒮 0 := by
-  have h := integerGrading_natCast 𝒮 0
+public theorem one_mem_integerGrading : (1 : S) ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 0 := by
+  have h := ProjectiveSpectrum.Proj.integerGrading_natCast 𝒮 0
   rw [Nat.cast_zero] at h
-  rw [h, mem_homogeneousSubmodule]
+  rw [h, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
   exact SetLike.one_mem_graded 𝒮
 
 /-- Multiplication by equal elements agrees, whatever degree each is certified in: the degree
 enters the construction only through a proof. -/
-public theorem twistMul_congr {p q : S} {c c' d e : ℤ} (hp : p ∈ integerGrading 𝒮 c)
-    (hq : q ∈ integerGrading 𝒮 c') (he : c + d = e) (he' : c' + d = e) (h : p = q) :
+public theorem twistMul_congr {p q : S} {c c' d e : ℤ} (hp : p ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 c)
+    (hq : q ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 c') (he : c + d = e) (he' : c' + d = e) (h : p = q) :
     twistMul 𝒮 p c d e hp he = twistMul 𝒮 q c' d e hq he' := by
   subst h
   rfl
@@ -208,14 +208,14 @@ public theorem twistMul_congr {p q : S} {c c' d e : ℤ} (hp : p ∈ integerGrad
 /-- **Multiplication as an additive map** out of the degree-`c` piece: the packaging of
 `twistMul` that makes a finite sum of entries go through it. -/
 public def twistMulHom (c d e : ℤ) (he : c + d = e) :
-    integerGrading 𝒮 c →+ (twistingSheaf 𝒮 d ⟶ twistingSheaf 𝒮 e) where
+    ProjectiveSpectrum.Proj.integerGrading 𝒮 c →+ (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) where
   toFun p := twistMul 𝒮 p.val c d e p.property he
   map_zero' := twistMul_zero 𝒮 c d e he
   map_add' p q := twistMul_add 𝒮 p.val q.val c d e p.property q.property he
 
 /-- `twistMulHom` sends an element `p` of the degree-`c` piece to multiplication by `p`. -/
 @[simp] public theorem twistMulHom_apply (c d e : ℤ) (he : c + d = e)
-    (p : integerGrading 𝒮 c) :
+    (p : ProjectiveSpectrum.Proj.integerGrading 𝒮 c) :
     twistMulHom 𝒮 c d e he p = twistMul 𝒮 p.val c d e p.property he := rfl
 
 end TwistMul
@@ -230,7 +230,7 @@ variable (A : Type u) [CommRing A] (n : ℕ)
 `X = ℙⁿ_A = Proj A[X₀, …, Xₙ]`. -/
 public abbrev twistFamily :
     Fin (n + 1) → SheafOfModules.{u} (projRingSheaf (polyGrading A n)) :=
-  fun i => twistingSheaf (polyGrading A n) (-(i : ℤ))
+  fun i => ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (-(i : ℤ))
 
 /-- **The twist sum `P = 𝒪_X ⊕ 𝒪_X(-1) ⊕ ⋯ ⊕ 𝒪_X(-n)`** on `X = ℙⁿ_A = Proj A[X₀, …, Xₙ]`,
 the perfect generator of the displayed equation of [Stacks, Tag 0CS8] read on the `Proj`
@@ -242,13 +242,13 @@ public abbrev projTwistSum : SheafOfModules.{u} (projRingSheaf (polyGrading A n)
 of `Proj` agree. -/
 private theorem mem_homogeneousPiece_iff_mem_integerGrading {d : ℤ}
     {p : MvPolynomial (Fin (n + 1)) A} :
-    p ∈ homogeneousPiece A n d ↔ p ∈ integerGrading (polyGrading A n) d := by
+    p ∈ homogeneousPiece A n d ↔ p ∈ ProjectiveSpectrum.Proj.integerGrading (polyGrading A n) d := by
   rcases lt_or_ge d 0 with hd | hd
-  · rw [integerGrading_neg _ _ hd, homogeneousPiece_of_neg A n hd, Submodule.mem_bot,
+  · rw [ProjectiveSpectrum.Proj.integerGrading_neg _ _ hd, homogeneousPiece_of_neg A n hd, Submodule.mem_bot,
       Submodule.mem_bot]
-  · have h := integerGrading_natCast (polyGrading A n) d.toNat
+  · have h := ProjectiveSpectrum.Proj.integerGrading_natCast (polyGrading A n) d.toNat
     rw [Int.toNat_of_nonneg hd] at h
-    rw [h, mem_homogeneousSubmodule, homogeneousPiece_of_nonneg A n hd]
+    rw [h, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule, homogeneousPiece_of_nonneg A n hd]
 
 /-- A polynomial in the degree-`d` piece of
 `Stacks.AlgebraicGeometry.ProjectiveGenerator.homogeneousPiece` lies in the degree-`d` piece of
@@ -256,14 +256,14 @@ the integer-extended grading that the twists on `Proj` are built from. The two a
 submodule read over two base rings. -/
 public theorem mem_integerGrading_of_mem_homogeneousPiece {d : ℤ}
     {p : MvPolynomial (Fin (n + 1)) A} (hp : p ∈ homogeneousPiece A n d) :
-    p ∈ integerGrading (polyGrading A n) d := (mem_homogeneousPiece_iff_mem_integerGrading A n).1 hp
+    p ∈ ProjectiveSpectrum.Proj.integerGrading (polyGrading A n) d := (mem_homogeneousPiece_iff_mem_integerGrading A n).1 hp
 
 /-- The product of the `(i, k)` entry of one matrix of the algebra and the `(k, j)` entry of
 another is homogeneous of degree `j - i`. -/
 public theorem entry_mul_mem (M N : endomorphismMatrices A n) (i j k : Fin (n + 1)) :
     (M : Matrix (Fin (n + 1)) (Fin (n + 1)) (MvPolynomial (Fin (n + 1)) A)) i k *
         (N : Matrix (Fin (n + 1)) (Fin (n + 1)) (MvPolynomial (Fin (n + 1)) A)) k j ∈
-      integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ)) := by
+      ProjectiveSpectrum.Proj.integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ)) := by
   have h := mul_mem_integerGrading' (polyGrading A n)
     (mem_integerGrading_of_mem_homogeneousPiece A n (M.property i k))
     (mem_integerGrading_of_mem_homogeneousPiece A n (N.property k j))
@@ -273,13 +273,13 @@ public theorem entry_mul_mem (M N : endomorphismMatrices A n) (i j k : Fin (n + 
 lies in the degree-`d` piece of
 `Stacks.AlgebraicGeometry.ProjectiveGenerator.homogeneousPiece`. -/
 public theorem mem_homogeneousPiece_of_mem_integerGrading {d : ℤ}
-    {p : MvPolynomial (Fin (n + 1)) A} (hp : p ∈ integerGrading (polyGrading A n) d) :
+    {p : MvPolynomial (Fin (n + 1)) A} (hp : p ∈ ProjectiveSpectrum.Proj.integerGrading (polyGrading A n) d) :
     p ∈ homogeneousPiece A n d := (mem_homogeneousPiece_iff_mem_integerGrading A n).2 hp
 
 /-- The `(i, j)` entry of a matrix of the algebra, as an element of the degree-`(j - i)` piece
 of the integer-extended grading. -/
 public def matrixEntry (M : endomorphismMatrices A n) (i j : Fin (n + 1)) :
-    integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ)) :=
+    ProjectiveSpectrum.Proj.integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ)) :=
   ⟨(M : Matrix (Fin (n + 1)) (Fin (n + 1)) (MvPolynomial (Fin (n + 1)) A)) i j,
     mem_integerGrading_of_mem_homogeneousPiece A n (M.property i j)⟩
 
@@ -338,7 +338,7 @@ private theorem matrixEntry_mul (M N : endomorphismMatrices A n) (i j : Fin (n +
       ∑ k : Fin (n + 1), (⟨(M : Matrix (Fin (n + 1)) (Fin (n + 1)) (MvPolynomial
         (Fin (n + 1)) A)) i k * (N : Matrix (Fin (n + 1)) (Fin (n + 1)) (MvPolynomial
         (Fin (n + 1)) A)) k j, entry_mul_mem A n M N i j k⟩ :
-          integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ))) := by
+          ProjectiveSpectrum.Proj.integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ))) := by
   refine Subtype.ext ?_
   rw [AddSubmonoid.coe_finsetSum]
   exact Matrix.mul_apply
@@ -358,7 +358,7 @@ public def matrixToEnd : endomorphismMatrices A n →+* End (projTwistSum A n) w
         (twistMul_one (polyGrading A n) (-(j : ℤ)) (one_mem_integerGrading (polyGrading A n)))
     · rw [dite_eq_right hji, matrixEntryHom, twistMulHom_apply]
       exact (twistMul_congr (polyGrading A n) _ (zero_mem
-        (integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ)))) (by ring) (by ring)
+        (ProjectiveSpectrum.Proj.integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ)))) (by ring) (by ring)
         (Matrix.one_apply_ne (Ne.symm hji))).trans (twistMul_zero (polyGrading A n) _ _ _ (by ring))
   map_mul' M N := by
     refine End.ext (biproduct_matrix_ext _ _ fun j i => ?_)

@@ -70,9 +70,10 @@ statements are about the underlying natural transformations only, so both go thr
 * [Stacks Project, Tag 00YV](https://stacks.math.columbia.edu/tag/00YV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
@@ -170,3 +171,4 @@ theorem TwoIso.eq_of_rigid_of_twoIso {f g h : RingedToposHom A B} (w : TwoIso g 
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

@@ -88,11 +88,11 @@ universe u
 
 namespace TopCat.Sheaf.LocalPresheaf.IsSheaf
 
-variable {X : TopCat.{u}} {U : Opens X} {F : LocalPresheaf X U}
+variable {X : TopCat.{u}} {U : Opens X} {F : Stacks.TopCat.Sheaf.LocalPresheaf X U}
 
 /-- The section glued from a compatible family of local sections over a covering of `V` by opens
 contained in `V`. -/
-noncomputable def glue (hF : F.IsSheaf) {ι : Type u} {V : Opens X} (hV : V ≤ U) (B : ι → Opens X)
+noncomputable def _root_.Stacks.TopCat.Sheaf.LocalPresheaf.IsSheaf.glue (hF : F.IsSheaf) {ι : Type u} {V : Opens X} (hV : V ≤ U) (B : ι → Opens X)
     (hBV : ∀ k, B k ≤ V) (hcov : V ≤ ⨆ k, B k) (s : ∀ k, F.obj (B k) ((hBV k).trans hV))
     (hs : ∀ k l, F.map (inf_le_left : B k ⊓ B l ≤ B k) (s k)
       = F.map (inf_le_right : B k ⊓ B l ≤ B l) (s l)) :
@@ -101,7 +101,7 @@ noncomputable def glue (hF : F.IsSheaf) {ι : Type u} {V : Opens X} (hV : V ≤ 
 
 /-- The glued section restricts on the `k`-th member of the covering to the `k`-th member of the
 family it was glued from. -/
-theorem map_glue (hF : F.IsSheaf) {ι : Type u} {V : Opens X} (hV : V ≤ U) (B : ι → Opens X)
+theorem _root_.Stacks.TopCat.Sheaf.LocalPresheaf.IsSheaf.map_glue (hF : F.IsSheaf) {ι : Type u} {V : Opens X} (hV : V ≤ U) (B : ι → Opens X)
     (hBV : ∀ k, B k ≤ V) (hcov : V ≤ ⨆ k, B k) (s : ∀ k, F.obj (B k) ((hBV k).trans hV))
     (hs : ∀ k l, F.map (inf_le_left : B k ⊓ B l ≤ B k) (s k)
       = F.map (inf_le_right : B k ⊓ B l ≤ B l) (s l)) (k : ι) :

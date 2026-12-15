@@ -83,9 +83,9 @@ theorem isGeneratedInDegreeOne_reesSheafGradedAlgebra :
 
 /-- Projectivity in the sense of [Stacks, Tag 01W8] is invariant under isomorphism of the source
 over the target. -/
-theorem _root_.AlgebraicGeometry.IsProjective.of_iso_hom_comp {X' Y S : Scheme.{u}}
-    (e : X' ≅ Y) {f : Y ⟶ S} {f' : X' ⟶ S} (h : e.hom ≫ f = f') (hf' : IsProjective f') :
-    IsProjective f := by
+theorem _root_.Stacks.AlgebraicGeometry.IsProjective.of_iso_hom_comp {X' Y S : Scheme.{u}}
+    (e : X' ≅ Y) {f : Y ⟶ S} {f' : X' ⟶ S} (h : e.hom ≫ f = f') (hf' : AlgebraicGeometry.IsProjective f') :
+    AlgebraicGeometry.IsProjective f := by
   obtain ⟨E, hqc, hft, hpieces, i, hi, hif⟩ := hf'
   refine ⟨E, hqc, hft, hpieces, e.inv ≫ i, inferInstance, ?_⟩
   rw [Category.assoc, hif, ← h, Iso.inv_hom_id_assoc]
@@ -95,18 +95,18 @@ sheaf of finite type is projective in the sense of [Stacks, Tag 01W8]: it is the
 of the Rees algebra, which is generated in degree one by the finite-type module `I`, so
 [Stacks, Example 07ZS] applies. -/
 @[ega "IV 19.4.1"]
-theorem isProjective_blowUpToBase (hI : I.IsFiniteType) :
-    IsProjective (AlgebraicGeometry.blowUpToBase I) := by
+theorem isProjective_blowUpToBase (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) :
+    AlgebraicGeometry.IsProjective (AlgebraicGeometry.blowUpToBase I) := by
   obtain ⟨e, he⟩ := exists_iso_relativeProj_reesSheafGradedAlgebra_blowUp I
-  exact IsProjective.of_iso_hom_comp e he
-    (isProjective_relativeProj_toBase_and_isClosedImmersion (reesSheafGradedAlgebra I)
+  exact AlgebraicGeometry.IsProjective.of_iso_hom_comp e he
+    (AlgebraicGeometry.isProjective_relativeProj_toBase_and_isClosedImmersion (reesSheafGradedAlgebra I)
       (isGeneratedInDegreeOne_reesSheafGradedAlgebra I)
       (isFiniteType_reesSheafGradedAlgebra_piece I hI 1)).1
 
 /-- The blowup of a scheme in a quasi-coherent ideal sheaf of finite type is quasi-projective
 ([Stacks, Tags 02NS and 07RL]). -/
-theorem isQuasiProjective_blowUpToBase (hI : I.IsFiniteType) :
-    IsQuasiProjective (AlgebraicGeometry.blowUpToBase I) :=
+theorem isQuasiProjective_blowUpToBase (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) :
+    AlgebraicGeometry.IsQuasiProjective (AlgebraicGeometry.blowUpToBase I) :=
   (isProjective_blowUpToBase I hI).isQuasiProjective
 
 end Stacks.Blowup

@@ -53,13 +53,15 @@ Tag 01TP.
 * [Stacks Project, Tag 05PF](https://stacks.math.columbia.edu/tag/05PF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FreeAtGenericPointsSituation
 
@@ -73,7 +75,7 @@ theorem nonempty_freeAtGenericPointsFunctor_obj_iff (T : Over D.S) :
 
 /-- An immersion representing the generic-point condition over the whole base represents the
 generic-rank functor. -/
-noncomputable def representableByOfRepresentsOn {Z : Scheme.{u}} {i : Z ⟶ D.S}
+noncomputable def representableByOfRepresentsOn {Z : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ D.S}
     (h : Stacks.Flatness.RepresentsOn (D.condProp p) ⊤ i) :
     (D.freeAtGenericPointsFunctor p).RepresentableBy (Over.mk i) :=
   representableByOfSubsingleton _ (Over.mk i) h.mono fun T ↦ by
@@ -84,7 +86,7 @@ noncomputable def representableByOfRepresentsOn {Z : Scheme.{u}} {i : Z ⟶ D.S}
 /-- The generic-point condition is represented over the whole base by an immersion, which is
 quasi-compact when the module is of finite presentation. -/
 theorem exists_representsOn_top' :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ D.S), Stacks.Flatness.RepresentsOn (D.condProp p) ⊤ i ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ D.S), Stacks.Flatness.RepresentsOn (D.condProp p) ⊤ i ∧
       (D.F.IsFinitePresentation → Stacks.Flatness.QCOn ⊤ i) :=
   D.exists_representsOn_top (D.exists_condition_residueField)
     (fun _ W hs _ hq ↦ D.exists_chart W hs hq) p
@@ -93,7 +95,7 @@ theorem exists_representsOn_top' :
 05MR is representable by a locally closed immersion `S_p ⟶ S`. -/
 @[stacks 05UC "representability of H_p by a locally closed immersion"]
 theorem isImmersion_representableBy_fittingRankStratum :
-    ∃ W : Over D.S, IsImmersion W.hom ∧
+    ∃ W : Over D.S, AlgebraicGeometry.IsImmersion W.hom ∧
       Nonempty ((D.freeAtGenericPointsFunctor p).RepresentableBy W) := by
   obtain ⟨Z, i, h, -⟩ := D.exists_representsOn_top' p
   exact ⟨Over.mk i, h.1, ⟨D.representableByOfRepresentsOn p h⟩⟩
@@ -115,8 +117,8 @@ theorem finitePresentation_hom_of_representableBy [D.F.IsFinitePresentation]
     FinitePresentation W.hom := by
   obtain ⟨Z, i, h, hqc⟩ := D.exists_representsOn_top' p
   have e₀ := D.representableByOfRepresentsOn p h
-  have hqc₀ : QuasiCompact (Over.mk i).hom :=
-    quasiCompact_iff_forall_isAffineOpen.mpr fun U hU ↦
+  have hqc₀ : AlgebraicGeometry.QuasiCompact (Over.mk i).hom :=
+    AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen.mpr fun U hU ↦
       hqc inferInstance U le_top hU
   exact FinitePresentation.mk
     (D.locallyOfFinitePresentation_hom_of_representableBy p e)
@@ -130,7 +132,7 @@ first assertion of Tag 05UC, in the form
 `AlgebraicGeometry.FreeAtGenericPointsSituation.isImmersion_representableBy_fittingRankStratum`. -/
 theorem freeAtGenericPointsFunctor_representableBy_immersion
     (D : FreeAtGenericPointsSituation.{u}) (p : ℕ) :
-    ∃ W : Over D.S, IsImmersion W.hom ∧
+    ∃ W : Over D.S, AlgebraicGeometry.IsImmersion W.hom ∧
       Nonempty ((D.freeAtGenericPointsFunctor p).RepresentableBy W) :=
   D.isImmersion_representableBy_fittingRankStratum p
 
@@ -147,3 +149,4 @@ theorem finitePresentation_of_representableBy_freeAtGenericPointsFunctor
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -67,9 +67,10 @@ commutes with the projections definitionally.
 * [Stacks Project, Tag 045B](https://stacks.math.columbia.edu/tag/045B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -272,9 +273,9 @@ categories over `𝒞` are fibred in groupoids, the first projection of
 `𝒰 ×_{z, 𝒵, f ⋙ g} 𝒳` and the composite of the two first projections of
 `(𝒰 ×_{z, 𝒵, g} 𝒴) ×_{π₂, 𝒴, f} 𝒳` are equivalent as categories over `𝒰`. -/
 theorem nonempty_equivalenceOver_splitSnd (hg : g ⋙ p𝒵 = p𝒴)
-    (h₁ : (fst p𝒰 p𝒳 p𝒵 z (f ⋙ g)).IsFiberedInGroupoids)
-    (h₂ : (fst (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴 (snd p𝒰 p𝒴 p𝒵 z g) f ⋙
-      fst p𝒰 p𝒴 p𝒵 z g).IsFiberedInGroupoids) :
+    (h₁ : (Functor.IsFiberedInGroupoids (fst p𝒰 p𝒳 p𝒵 z (f ⋙ g))))
+    (h₂ : (Functor.IsFiberedInGroupoids (fst (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴 (snd p𝒰 p𝒴 p𝒵 z g) f ⋙
+      fst p𝒰 p𝒴 p𝒵 z g))) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver (fst p𝒰 p𝒳 p𝒵 z (f ⋙ g))
       (fst (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴 (snd p𝒰 p𝒴 p𝒵 z g) f ⋙
         fst p𝒰 p𝒴 p𝒵 z g)) :=
@@ -298,17 +299,17 @@ product, is the 2-fibre product of `𝒳` with `𝒯` over the point `w ⋙ π�
 theorem nonempty_equivalenceOver_baseChange_splitSnd (hg : g ⋙ p𝒵 = p𝒴)
     (w : 𝒯 ⥤ TwoFibreProductOver p𝒰 p𝒴 p𝒵 z g)
     (hw : w ⋙ structureFunctor p𝒰 p𝒴 p𝒵 z g = pT)
-    (hpT : pT.IsFiberedInGroupoids)
-    (hpL : (structureFunctor p𝒰 p𝒳 p𝒵 z (f ⋙ g)).IsFiberedInGroupoids)
-    (hpR : (structureFunctor (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴
-      (snd p𝒰 p𝒴 p𝒵 z g) f).IsFiberedInGroupoids)
-    (h₁ : (fst pT (structureFunctor p𝒰 p𝒳 p𝒵 z (f ⋙ g)) (structureFunctor p𝒰 p𝒴 p𝒵 z g) w
+    (hpT : (Functor.IsFiberedInGroupoids pT))
+    (hpL : (Functor.IsFiberedInGroupoids (structureFunctor p𝒰 p𝒳 p𝒵 z (f ⋙ g))))
+    (hpR : (Functor.IsFiberedInGroupoids (structureFunctor (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴
+      (snd p𝒰 p𝒴 p𝒵 z g) f)))
+    (h₁ : (Functor.IsFiberedInGroupoids (fst pT (structureFunctor p𝒰 p𝒳 p𝒵 z (f ⋙ g)) (structureFunctor p𝒰 p𝒴 p𝒵 z g) w
       (splitSnd p𝒰 p𝒳 p𝒴 p𝒵 z f g hf ⋙
-        fst (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴 (snd p𝒰 p𝒴 p𝒵 z g) f)).IsFiberedInGroupoids)
-    (h₂ : (fst pT (structureFunctor (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴
+        fst (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴 (snd p𝒰 p𝒴 p𝒵 z g) f))))
+    (h₂ : (Functor.IsFiberedInGroupoids (fst pT (structureFunctor (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴
       (snd p𝒰 p𝒴 p𝒵 z g) f) (structureFunctor p𝒰 p𝒴 p𝒵 z g) w
       (fst (structureFunctor p𝒰 p𝒴 p𝒵 z g) p𝒳 p𝒴
-        (snd p𝒰 p𝒴 p𝒵 z g) f)).IsFiberedInGroupoids) :
+        (snd p𝒰 p𝒴 p𝒵 z g) f)))) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (fst pT (structureFunctor p𝒰 p𝒳 p𝒵 z (f ⋙ g)) (structureFunctor p𝒰 p𝒴 p𝒵 z g) w
         (splitSnd p𝒰 p𝒳 p𝒴 p𝒵 z f g hf ⋙
@@ -332,3 +333,4 @@ end BaseChange
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

@@ -68,32 +68,34 @@ isomorphism applied to `Stacks.Blowup.strictTransformIso`, `AlgebraicGeometry.bl
 * [Stacks Project, Tag 080F](https://stacks.math.columbia.edu/tag/080F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Finite local freeness on an open surjecting onto the base.** The morphism `g : Y ⟶ T` is
 flat, and there is an open `V ⊆ Y` which surjects onto `T` and on which `G` is finite locally free
 of some finite rank near every point. This is the conclusion of [Stacks, Tag 0811] read for one
 pair (morphism, module). -/
-def FreeOnSurjectiveOpen {Y T : Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules) : Prop :=
-  Flat g ∧ ∃ V : Y.Opens,
+def FreeOnSurjectiveOpen {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules) : Prop :=
+  AlgebraicGeometry.Flat g ∧ ∃ V : Y.Opens,
     (∀ y : Y, y ∈ V → ∃ r : ℕ, FreeAtPointOfRank G y r) ∧
       Function.Surjective (V.ι ≫ g).base
 
 /-! ### Invariance under isomorphism -/
 
 /-- **`AlgebraicGeometry.FreeOnSurjectiveOpen` is carried along an isomorphism of pairs.** -/
-theorem FreeOnSurjectiveOpen.map {Y T Y₂ T₂ : Scheme.{u}} {g : Y ⟶ T} {g₂ : Y₂ ⟶ T₂}
+theorem FreeOnSurjectiveOpen.map {Y T Y₂ T₂ : AlgebraicGeometry.Scheme.{u}} {g : Y ⟶ T} {g₂ : Y₂ ⟶ T₂}
     {G : Y.Modules} {G₂ : Y₂.Modules} (eY : Y ≅ Y₂) (eT : T ≅ T₂)
-    (hw : g ≫ eT.hom = eY.hom ≫ g₂) (e : G ≅ (Scheme.Modules.pullback eY.hom).obj G₂)
+    (hw : g ≫ eT.hom = eY.hom ≫ g₂) (e : G ≅ (AlgebraicGeometry.Scheme.Modules.pullback eY.hom).obj G₂)
     (h : FreeOnSurjectiveOpen g G) : FreeOnSurjectiveOpen g₂ G₂ := by
   obtain ⟨hflat, V, hfree, hsurj⟩ := h
-  have hri : MorphismProperty.RespectsIso (@Flat) :=
+  have hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hinv : ∀ y : Y, eY.inv.base (eY.hom.base y) = y := fun y ↦ by
     change (eY.hom ≫ eY.inv).base y = y
@@ -103,7 +105,7 @@ theorem FreeOnSurjectiveOpen.map {Y T Y₂ T₂ : Scheme.{u}} {g : Y ⟶ T} {g�
     change (eY.hom ≫ g₂).base y = (g ≫ eT.hom).base y
     rw [hw]
   refine ⟨?_, eY.inv ⁻¹ᵁ V, ?_, ?_⟩
-  · exact (MorphismProperty.arrow_mk_iso_iff (P := @Flat) (Arrow.isoMk eY eT hw.symm)).mp hflat
+  · exact (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.Flat) (Arrow.isoMk eY eT hw.symm)).mp hflat
   · intro y₂ hy₂
     obtain ⟨r, hr⟩ := hfree (eY.inv.base y₂) hy₂
     refine ⟨r, ?_⟩
@@ -131,9 +133,9 @@ theorem FreeOnSurjectiveOpen.map {Y T Y₂ T₂ : Scheme.{u}} {g : Y ⟶ T} {g�
 /-- **`AlgebraicGeometry.FreeOnSurjectiveOpen` depends only on the isomorphism class of the
 pair.** This is the shape of the invariance field of
 `AlgebraicGeometry.StrictTransformProblem`. -/
-theorem freeOnSurjectiveOpen_iff_of_iso {Y T Y₂ T₂ : Scheme.{u}} (g : Y ⟶ T) (g₂ : Y₂ ⟶ T₂)
+theorem freeOnSurjectiveOpen_iff_of_iso {Y T Y₂ T₂ : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) (g₂ : Y₂ ⟶ T₂)
     (G : Y.Modules) (G₂ : Y₂.Modules) (eY : Y ≅ Y₂) (eT : T ≅ T₂)
-    (hw : g ≫ eT.hom = eY.hom ≫ g₂) (e : G ≅ (Scheme.Modules.pullback eY.hom).obj G₂) :
+    (hw : g ≫ eT.hom = eY.hom ≫ g₂) (e : G ≅ (AlgebraicGeometry.Scheme.Modules.pullback eY.hom).obj G₂) :
     FreeOnSurjectiveOpen g G ↔ FreeOnSurjectiveOpen g₂ G₂ := by
   refine ⟨FreeOnSurjectiveOpen.map eY eT hw e, ?_⟩
   refine FreeOnSurjectiveOpen.map eY.symm eT.symm ?_ ?_
@@ -141,36 +143,36 @@ theorem freeOnSurjectiveOpen_iff_of_iso {Y T Y₂ T₂ : Scheme.{u}} (g : Y ⟶ 
       rw [← Category.assoc, ← hw, Category.assoc, eT.hom_inv_id, Category.comp_id]
     change g₂ ≫ eT.inv = eY.inv ≫ g
     rw [← hgg, ← Category.assoc, eY.inv_hom_id, Category.id_comp]
-  · exact ((Scheme.Modules.pullback eY.inv).mapIso e ≪≫
-      (Scheme.Modules.pullbackComp eY.inv eY.hom).app G₂ ≪≫
-      (Scheme.Modules.pullbackCongr eY.inv_hom_id).app G₂ ≪≫
-      (Scheme.Modules.pullbackId Y₂).app G₂).symm
+  · exact ((AlgebraicGeometry.Scheme.Modules.pullback eY.inv).mapIso e ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp eY.inv eY.hom).app G₂ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr eY.inv_hom_id).app G₂ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId Y₂).app G₂).symm
 
 /-! ### Locality on the base -/
 
 /-- **`AlgebraicGeometry.FreeOnSurjectiveOpen` is local on the base.** If the base is covered by
 opens over each of which the restricted pair has the property, then so does the pair itself: the
 open is the union of the images of the local ones, and flatness is local on the target. -/
-theorem freeOnSurjectiveOpen_of_cover {Y T : Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules)
+theorem freeOnSurjectiveOpen_of_cover {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules)
     {ι : Type} (W : ι → T.Opens) (hcover : (⋃ i, (W i : Set T)) = Set.univ)
     (h : ∀ i, FreeOnSurjectiveOpen (pullback.snd g (W i).ι)
-      ((Scheme.Modules.pullback (pullback.fst g (W i).ι)).obj G)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g (W i).ι)).obj G)) :
     FreeOnSurjectiveOpen g G := by
   classical
-  have hri : MorphismProperty.RespectsIso (@Flat) :=
+  have hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hWtop : iSup W = ⊤ := by
     refine TopologicalSpace.Opens.ext ?_
     rw [TopologicalSpace.Opens.coe_iSup, hcover]
     rfl
   -- Flatness is local on the target.
-  have hzl : IsZariskiLocalAtTarget (@Flat) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (@Flat)
-  have hflat : Flat g := by
-    refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @Flat) (f := g) W hWtop fun i ↦ ?_
+  have hzl : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Flat) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (@AlgebraicGeometry.Flat)
+  have hflat : AlgebraicGeometry.Flat g := by
+    refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.Flat) (f := g) W hWtop fun i ↦ ?_
     have hi := (h i).1
-    rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict g (W i),
-      MorphismProperty.cancel_left_of_respectsIso (P := @Flat)] at hi
+    rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict g (W i),
+      MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.Flat)] at hi
     exact hi
   -- The open is the union of the images of the local ones.
   choose V hVfree hVsurj using fun i ↦ (h i).2
@@ -204,12 +206,12 @@ theorem freeOnSurjectiveOpen_of_cover {Y T : Scheme.{u}} (g : Y ⟶ T) (G : Y.Mo
 base change. The open is the inverse image of the given one; freeness there is
 [Stacks, Tag 080F] part (2) localized on the source, and surjectivity holds because a point of
 the base change lies above any prescribed compatible pair of points. -/
-theorem freeOnSurjectiveOpen_sheaf {Y T : Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules)
+theorem freeOnSurjectiveOpen_sheaf {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules)
     [G.IsQuasicoherent] (I : T.IdealSheafData) (h : FreeOnSurjectiveOpen g G) :
     FreeOnSurjectiveOpen (pullback.snd g (blowUpToBase I))
       (Stacks.StrictTransform.sheaf g (blowUpToBase I) (exceptionalIdeal I) G) := by
   obtain ⟨hflat, V, hfree, hsurj⟩ := h
-  have _ : Flat g := hflat
+  have _ : AlgebraicGeometry.Flat g := hflat
   refine ⟨inferInstance, pullback.fst g (blowUpToBase I) ⁻¹ᵁ V, ?_, ?_⟩
   · intro z hz
     obtain ⟨r, hr⟩ := hfree ((pullback.fst g (blowUpToBase I)).base z) hz
@@ -218,7 +220,7 @@ theorem freeOnSurjectiveOpen_sheaf {Y T : Scheme.{u}} (g : Y ⟶ T) (G : Y.Modul
     obtain ⟨v, hv⟩ := hsurj ((blowUpToBase I).base t')
     have hv' : g.base (V.ι.base v) = (blowUpToBase I).base t' := hv
     obtain ⟨z, hz₁, hz₂⟩ :=
-      Scheme.Pullback.exists_preimage_pullback (V.ι.base v) t' hv'
+      AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (V.ι.base v) t' hv'
     have hmem : z ∈ (pullback.fst g (blowUpToBase I) ⁻¹ᵁ V :
         (Limits.pullback g (blowUpToBase I)).Opens) := by
       change (pullback.fst g (blowUpToBase I)).base z ∈ V
@@ -233,7 +235,7 @@ structure morphism being flat, the closed immersion of the strict transform into
 is invertible ([Stacks, Tag 080F] part (1)); the passage from `AlgebraicGeometry.blowUp` to
 `Stacks.Blowup.blowUp` is `Stacks.Blowup.strictTransformIso` with
 `Stacks.Blowup.pullbackStrictTransformModuleIso`. -/
-theorem freeOnSurjectiveOpen_strictTransform_iff_sheaf {Y T : Scheme.{u}} (g : Y ⟶ T) [Flat g]
+theorem freeOnSurjectiveOpen_strictTransform_iff_sheaf {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) [AlgebraicGeometry.Flat g]
     (G : Y.Modules) (I : T.IdealSheafData) :
     FreeOnSurjectiveOpen (Stacks.Blowup.strictTransformMap g I)
         (Stacks.Blowup.strictTransformModule g I G) ↔
@@ -241,7 +243,7 @@ theorem freeOnSurjectiveOpen_strictTransform_iff_sheaf {Y T : Scheme.{u}} (g : Y
         (Stacks.StrictTransform.sheaf g (blowUpToBase I) (exceptionalIdeal I) G) := by
   -- The strict transform of a flat `Y` is the whole base change.
   have hbot : Stacks.StrictTransform.ideal g (blowUpToBase I) (exceptionalIdeal I) = ⊥ :=
-    strictTransformIdeal_eq_bot_of_flat_at_exceptional g I fun x _ ↦ Flat.stalkMap g x
+    strictTransformIdeal_eq_bot_of_flat_at_exceptional g I fun x _ ↦ AlgebraicGeometry.Flat.stalkMap g x
   have hiso : IsIso (Stacks.StrictTransform.ideal g (blowUpToBase I)
       (exceptionalIdeal I)).subschemeι := by
     rw [hbot]
@@ -254,12 +256,12 @@ theorem freeOnSurjectiveOpen_strictTransform_iff_sheaf {Y T : Scheme.{u}} (g : Y
     change pullback.snd g (blowUpToBase I) ≫ 𝟙 _ = inv s ≫ (s ≫ pullback.snd g (blowUpToBase I))
     rw [Category.comp_id, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
   have he1 : Stacks.StrictTransform.sheaf g (blowUpToBase I) (exceptionalIdeal I) G ≅
-      (Scheme.Modules.pullback (asIso s).symm.hom).obj (strictTransformBlowUpModule g I G) :=
-    ((Scheme.Modules.pullback (inv s)).mapIso (Iso.refl _) ≪≫
-      (Scheme.Modules.pullbackComp (inv s) s).app
+      (AlgebraicGeometry.Scheme.Modules.pullback (asIso s).symm.hom).obj (strictTransformBlowUpModule g I G) :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback (inv s)).mapIso (Iso.refl _) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (inv s) s).app
         (Stacks.StrictTransform.sheaf g (blowUpToBase I) (exceptionalIdeal I) G) ≪≫
-      (Scheme.Modules.pullbackCongr (IsIso.inv_hom_id s)).app _ ≪≫
-      (Scheme.Modules.pullbackId _).app _).symm
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (IsIso.inv_hom_id s)).app _ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId _).app _).symm
   have hw2 : strictTransformToBlowUp g I ≫ (blowUpIso I).hom =
       (Stacks.Blowup.strictTransformIso g I).hom ≫ Stacks.Blowup.strictTransformMap g I := by
     rw [Stacks.Blowup.strictTransformIso_hom_strictTransformMap]
@@ -271,14 +273,15 @@ theorem freeOnSurjectiveOpen_strictTransform_iff_sheaf {Y T : Scheme.{u}} (g : Y
 
 /-- **`AlgebraicGeometry.FreeOnSurjectiveOpen` survives the strict transform**, in the shape the
 stability field of `AlgebraicGeometry.StrictTransformProblem` asks for. -/
-theorem freeOnSurjectiveOpen_strictTransform {Y T : Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules)
+theorem freeOnSurjectiveOpen_strictTransform {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) (G : Y.Modules)
     [G.IsQuasicoherent] (I : T.IdealSheafData) (h : FreeOnSurjectiveOpen g G) :
     FreeOnSurjectiveOpen (Stacks.Blowup.strictTransformMap g I)
       (Stacks.Blowup.strictTransformModule g I G) :=
-  have : Flat g := h.1
+  have : AlgebraicGeometry.Flat g := h.1
   (freeOnSurjectiveOpen_strictTransform_iff_sheaf g G I).mpr
     (freeOnSurjectiveOpen_sheaf g G I h)
 
 end AlgebraicGeometry
 
 end
+end Stacks

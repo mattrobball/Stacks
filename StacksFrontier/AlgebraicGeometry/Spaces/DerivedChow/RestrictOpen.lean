@@ -20,13 +20,15 @@ of the closed immersion `W ⟶ V` along `j`, `W' ⟶ W` is an open immersion, an
   over `V'`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasPullbacks_presheaf_Datum
@@ -36,7 +38,7 @@ open DerivedChow
 
 /-- For `j : D ⟶ B` and `v : B ⟶ C`, the pullback of `a` along `j ≫ v` is the pullback along
 `j` of the pullback of `a` along `v`. -/
-theorem _root_.CategoryTheory.Limits.isPullback_pullbackLift_comp {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.Limits.isPullback_pullbackLift_comp {𝒞 : Type*} [Category 𝒞]
     [HasPullbacks 𝒞] {A B' C D' : 𝒞} (a : A ⟶ C) (v : B' ⟶ C) (j : D' ⟶ B') :
     IsPullback (pullback.lift (pullback.fst a (j ≫ v)) (pullback.snd a (j ≫ v) ≫ j)
         (by rw [Category.assoc]; exact pullback.condition))
@@ -46,13 +48,13 @@ theorem _root_.CategoryTheory.Limits.isPullback_pullbackLift_comp {𝒞 : Type*}
 
 namespace DerivedChowDatum
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   {x : points B S hS X.obj} (D : DerivedChowDatum X x) {V' : AlgebraicSpaces B S hS} (j : V' ⟶ D.V)
 
 /-- The inclusion `W' ⟶ W` of the part of `Z` over a smaller open `V' ⊂ V`. -/
 abbrev restrictOpenMap : overOpen D.i (j ≫ D.v) ⟶ overOpen D.i D.v :=
-  ObjectProperty.homMk (show pullback (D.i ≫ productSnd X D.n D.contains).hom (j ≫ D.v).hom ⟶
-      pullback (D.i ≫ productSnd X D.n D.contains).hom D.v.hom from
+  ObjectProperty.homMk (show Limits.pullback (D.i ≫ productSnd X D.n D.contains).hom (j ≫ D.v).hom ⟶
+      Limits.pullback (D.i ≫ productSnd X D.n D.contains).hom D.v.hom from
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ j.hom)
       (by rw [Category.assoc]; exact pullback.condition))
 
@@ -60,13 +62,13 @@ abbrev restrictOpenMap : overOpen D.i (j ≫ D.v) ⟶ overOpen D.i D.v :=
 theorem isPullback_restrictOpenMap :
     IsPullback (restrictOpenMap D j).hom (overOpenToOpen D.i (j ≫ D.v)).hom
       (overOpenToOpen D.i D.v).hom j.hom :=
-  isPullback_pullbackLift_comp _ _ _
+  CategoryTheory.Limits.isPullback_pullbackLift_comp _ _ _
 
 /-- The inclusion `X ×_S V' ⟶ X ×_S V`. -/
 abbrev restrictOpenProductMap :
     productOver X D.n D.contains (j ≫ D.v) ⟶ productOver X D.n D.contains D.v :=
-  ObjectProperty.homMk (show pullback (productSnd X D.n D.contains).hom (j ≫ D.v).hom ⟶
-      pullback (productSnd X D.n D.contains).hom D.v.hom from
+  ObjectProperty.homMk (show Limits.pullback (productSnd X D.n D.contains).hom (j ≫ D.v).hom ⟶
+      Limits.pullback (productSnd X D.n D.contains).hom D.v.hom from
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ j.hom)
       (by rw [Category.assoc]; exact pullback.condition))
 
@@ -137,3 +139,4 @@ end DerivedChowDatum
 end AlgebraicGeometry.Space
 
 end
+end Stacks

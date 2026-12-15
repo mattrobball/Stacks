@@ -85,7 +85,7 @@ public abbrev toDepthThreeImprovedSystem : F.obj ⟶ depthThreeImprovedSystem S 
 
 /-- The terms of `(ℱ''ₙ)` are coherent. -/
 public instance isCoherent_depthThreeImprovedSystem_obj (n : ℕᵒᵖ) :
-    ((depthThreeImprovedSystem S hdual F).obj n).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((depthThreeImprovedSystem S hdual F).obj n)) :=
   isCoherent_canonicalImprovedSystem_obj _ F _ _ _ _ n
 
 /-- **Conclusion (1) of [Stacks, Tag 0EJG].** `depth(ℱ''_{n,y}) + δ^Y_Z(y) ≥ 3` at every point
@@ -127,7 +127,7 @@ public theorem depth_depthThreeImprovedSystem_eq_top_of_notMem (n : ℕᵒᵖ) (
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := S.U.toScheme.presheaf) _ y
   have hbij : Function.Bijective
-      (stalkMapLinear (R := S.U.toScheme.presheaf) _ _ (D.extend n).val y) :=
+      (AlgebraicGeometry.stalkMapLinear (R := S.U.toScheme.presheaf) _ _ (D.extend n).val y) :=
     (ConcreteCategory.isIso_iff_bijective _).mp hiso
   have htop : Module.depth (S.U.toScheme.presheaf.stalk y)
       (maximalIdeal (S.U.toScheme.presheaf.stalk y))

@@ -105,7 +105,7 @@ morphism is the identity and the restriction along it is `𝟙`.
 This replaces rewriting with `eqToHom`: the sections of `M` over `⊤` and over `g ⁻¹ᵁ ⊤` are
 definitionally but not syntactically the same type, so a rewrite under `eqToHom` produces a
 motive that does not typecheck. -/
-public theorem Scheme.Modules.presheaf_map_top_eq_id {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.presheaf_map_top_eq_id {X Y : Scheme.{u}} (g : X ⟶ Y)
     (e : (⊤ : X.Opens) ⟶ g ⁻¹ᵁ ⊤) (M : X.Modules) : M.presheaf.map e.op = 𝟙 _ :=
   have h : e.op = 𝟙 (op (g ⁻¹ᵁ ⊤)) := Subsingleton.elim _ _
   Eq.trans (congrArg M.presheaf.map h) (M.presheaf.map_id _)
@@ -114,26 +114,26 @@ public theorem Scheme.Modules.presheaf_map_top_eq_id {X Y : Scheme.{u}} (g : X �
 along `g : X ⟶ Y` is the restriction, along `g.app U`, of its action as sections over
 `g ⁻¹ᵁ U`.  This holds by definition, because `AlgebraicGeometry.Scheme.Modules.pushforward`
 is a pushforward of abelian presheaves followed by `ModuleCat.restrictScalars`. -/
-public theorem Scheme.Modules.pushforward_obj_smul {X Y : Scheme.{u}} (g : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pushforward_obj_smul {X Y : Scheme.{u}} (g : X ⟶ Y)
     (M : X.Modules) (U : Y.Opens) (r : Γ(Y, U)) :
     ((Scheme.Modules.pushforward g).obj M).smul r = M.smul (g.app U r) := rfl
 
 /-- A morphism of `𝒪_Y`-modules into a pushforward, evaluated on global sections and followed
 by the canonical restriction to `⊤`, is semilinear over `g.appTop`. -/
-public theorem appTop_map_smul {X Y : Scheme.{u}} (g : X ⟶ Y) {M : Y.Modules} {N : X.Modules}
+public theorem _root_.Stacks.AlgebraicGeometry.appTop_map_smul {X Y : Scheme.{u}} (g : X ⟶ Y) {M : Y.Modules} {N : X.Modules}
     (φ : M ⟶ (Scheme.Modules.pushforward g).obj N) (e : (⊤ : X.Opens) ⟶ g ⁻¹ᵁ ⊤)
     (r : Γ(Y, ⊤)) (m : Γ(M, ⊤)) :
     N.presheaf.map e.op (φ.app ⊤ (r • m)) =
       g.appTop r • N.presheaf.map e.op (φ.app ⊤ m) := by
-  simp only [Scheme.Modules.presheaf_map_top_eq_id g e N, Scheme.Modules.Hom.app_smul]
+  simp only [Stacks.AlgebraicGeometry.Scheme.Modules.presheaf_map_top_eq_id g e N, Scheme.Modules.Hom.app_smul]
   rfl
 
 /-- **The module structure of Tag 03DS.**  The pullback map on global sections induced by a
 morphism `g` of schemes over `S` is semilinear over the pullback map on global functions. -/
-public theorem pullbackSectionsMap_smul {S : Scheme.{u}} (F : S.Modules) {X Y : Over S}
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsMap_smul {S : Scheme.{u}} (F : S.Modules) {X Y : Over S}
     (g : X ⟶ Y) (r : Γ(Y.left, ⊤)) (m : Γ((Scheme.Modules.pullback Y.hom).obj F, ⊤)) :
-    pullbackSectionsMap F g (r • m) = g.left.appTop r • pullbackSectionsMap F g m :=
-  appTop_map_smul g.left
+    Stacks.AlgebraicGeometry.pullbackSectionsMap F g (r • m) = g.left.appTop r • Stacks.AlgebraicGeometry.pullbackSectionsMap F g m :=
+  Stacks.AlgebraicGeometry.appTop_map_smul g.left
     ((Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
         ((Scheme.Modules.pullback Y.hom).obj F) ≫
       (Scheme.Modules.pushforward g.left).map
@@ -145,7 +145,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Sites
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
   {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S)
@@ -156,7 +156,7 @@ variable (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
 the object `X` is sent to `Γ(T, T.hom⁺ F)`, where `T` is the scheme over `S` underlying `X`.
 This is Tag 03DS restricted along `toOver`. -/
 public noncomputable abbrev associatedPresheaf : Cᵒᵖ ⥤ AddCommGrpCat.{u} :=
-  toOver.op ⋙ quasiCoherentPresheafFunctor S F
+  toOver.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor S F
 
 /-- Sections of the pullback of `F` over an object of the site are a module over the global
 functions on the underlying scheme.  This is the action of
@@ -177,7 +177,7 @@ public theorem associatedPresheaf_map_smul {X Y : Cᵒᵖ} (f : X ⟶ Y)
     letI := associatedPresheafModule S F toOver Y
     (associatedPresheaf S F toOver).map f (r • m) =
       (structurePresheaf S toOver).map f r • (associatedPresheaf S F toOver).map f m :=
-  pullbackSectionsMap_smul F (toOver.map f.unop) r m
+  AlgebraicGeometry.pullbackSectionsMap_smul F (toOver.map f.unop) r m
 
 /-- The presheaf of modules over `Stacks.Sites.structurePresheaf` associated to a
 quasi-coherent module `F` on `S`.  Its sections over an object of the site are the global

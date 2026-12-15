@@ -65,7 +65,7 @@ type is propagated from the step and never elaborated on its own.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.PresheafOfModules.ChangeOfRings
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open scoped TensorProduct
@@ -76,7 +76,7 @@ namespace Stacks.SheafOfModules
 
 section ChainValue
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -98,7 +98,7 @@ lemma pullbackTensorStep4_symm_bottom_comp (k : pullbackTensorTarget f F G ⟶ N
           (SheafOfModules.restrictScalars f.fSharpInverseImage).map k) =
       ⟨((pullbackTensorStep4 f F G (pullbackTensorTarget f F G)).symm
               (pullbackTensorBottomHom f F G)).val ≫
-            (moduleSheafFunctor
+            (CategoryTheory.Sheaf.moduleSheafFunctor
                 (inverseImageRingSheaf f.toToposHom
                   (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
               ((SheafOfModules.restrictScalars f.fSharpInverseImage).map k),
@@ -128,22 +128,22 @@ theorem pullbackTensorStep2to6_symm_val_app_unit_tmul
               ((pullbackTensorStep6 f F G N).symm k))))).val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction Y.O).unit.app
             (F.val ⊗ G.val)).app U (a ⊗ₜ[(ringPresheaf Y.O.obj).obj U] r)) =
-      (Sheaf.sectionsFunctor Y.J U).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
           (f.toToposHom.pushforward.map
             (prodComparison f.toToposHom.inverseImage
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
               ((pullbackTensorStep4 f F G (pullbackTensorTarget f F G)).symm
                   (pullbackTensorBottomHom f F G)).val ≫
-                (moduleSheafFunctor
+                (CategoryTheory.Sheaf.moduleSheafFunctor
                     (inverseImageRingSheaf f.toToposHom
                       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
                   ((SheafOfModules.restrictScalars f.fSharpInverseImage).map k)))
-        ((Sheaf.sectionsFunctor Y.J U).map
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
           (f.toToposHom.adj.unit.app
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-              moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G))
-          (Functor.prodObjMk a r)) := by
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+              CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G))
+          (CategoryTheory.Functor.prodObjMk a r)) := by
   have h6 : (pullbackTensorStep6 f F G N).symm k =
       (pullbackTensorStep6 f F G (pullbackTensorTarget f F G)).symm
         (𝟙 (pullbackTensorTarget f F G)) ≫ k := by

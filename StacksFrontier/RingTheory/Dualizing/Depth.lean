@@ -56,6 +56,7 @@ the end of the file rather than restated here.
 
 @[expose] public section
 
+namespace Stacks
 namespace Dualizing
 
 section SupportDim
@@ -212,7 +213,7 @@ end SupportDim
 
 section FlatFibre
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -267,7 +268,7 @@ private lemma depth_fiber_le_depth_of_flat
   refine iSup₂_le fun rs hrs =>
     le_iSup₂_of_le rs ⟨hrs.1, ?_⟩ le_rfl
   let := hRnoeth
-  have hreg : IsRegular (S ⧸ J) (rs.map (Ideal.Quotient.mk J)) :=
+  have hreg : RingTheory.Sequence.IsRegular (S ⧸ J) (rs.map (Ideal.Quotient.mk J)) :=
     (AddEquiv.refl (S ⧸ J)).isRegular_congr
       (List.forall₂_map_right_iff.mpr <|
         List.forall₂_same.mpr fun r _ x => by
@@ -316,3 +317,4 @@ add_to_stacks 0BUV "middle_depth_bound, quotient_depth_bound and submodule_depth
 -- Tag 0BUW: part (1) is the depth computation `depth_I(M/xM) + 1 = depth_I(M)` and part (2)
 -- is the extension of a regular sequence to one of length the depth.
 add_to_stacks 0BUW Module.depth_quotSMulTop_succ_eq_depth_and_exists_isRegular_append
+end Stacks

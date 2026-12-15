@@ -94,7 +94,7 @@ the topos inverse image of `𝒪_Y` with `f⁻¹𝒪_Y`: both are adjuncts of `f
 theorem invCommRingIso_hom_app_comp_inverseImageStructureMap (f : X ⟶ Y) :
     (invCommRingIso (ringedToposSiteHom f) (isMorphismOfSites f)).hom.app Y.sheaf ≫
       inverseImageStructureMap f = (Stacks.ToposBridge.ringedToposHom f).fSharpInverseImage :=
-  (Adjunction.leftAdjointUniq_hom_app_homEquiv_symm _ _ (structureSheafMap f)).trans
+  (CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm _ _ (structureSheafMap f)).trans
     (Adjunction.homEquiv_ofNatIsoRight_symm_apply _ _ _)
 
 /-- `f⁻¹𝒪_Y ⟶ 𝒪_X` is the inverse-image form of the structure map of the presented morphism of
@@ -118,7 +118,7 @@ cotangent complex `L_{𝒪_X/f⁻¹𝒪_Y}` of Definition 08UU is the cotangent 
 inverse-image form of the structure map of `Stacks.ToposBridge.ringedToposHom f`. -/
 def cotangentComplexIsoRingedTopos (f : X ⟶ Y) :
     cotangentComplex f ≅ (Stacks.ToposBridge.ringedToposHom f).cotangentComplex :=
-  @Sheaf.squareCotangentComplexIso.{u, u, u} (Opens X.carrier) _
+  @CategoryTheory.Sheaf.squareCotangentComplexIso.{u, u, u} (Opens X.carrier) _
     (Opens.grothendieckTopology X.carrier) _ _ _ _ _ _ _ _ (inverseImageStructureMap_comp_id f)
     (Iso.isIso_inv ((invCommRingIso (ringedToposSiteHom f) (isMorphismOfSites f)).app Y.sheaf))
     (IsIso.id _) ≪≫
@@ -135,7 +135,7 @@ theorem sheafPullbackCompIso_hom_app_comp_inverseImageStructureMap (f : X ⟶ Y)
         (TopCat.Sheaf.pullback CommRingCat.{u} f.hom.base).map (inverseImageStructureMap g) ≫
           inverseImageStructureMap f =
       inverseImageStructureMap (f ≫ g) := by
-  have h := Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (sheafAdjunction (f ≫ g))
+  have h := CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (sheafAdjunction (f ≫ g))
     (((sheafAdjunction g).comp (sheafAdjunction f)).ofNatIsoRight
       (sheafPushforwardCompIso f.hom.base g.hom.base CommRingCat.{u}).symm)
     (structureSheafMap (f ≫ g))
@@ -146,7 +146,7 @@ theorem sheafPullbackCompIso_hom_app_comp_inverseImageStructureMap (f : X ⟶ Y)
     Category.comp_id _
   refine Eq.trans ?_ h
   congr 1
-  refine ((Adjunction.comp_homEquiv_symm_comp (sheafAdjunction g) (sheafAdjunction f)
+  refine ((CategoryTheory.Adjunction.comp_homEquiv_symm_comp (sheafAdjunction g) (sheafAdjunction f)
     (structureSheafMap g) (structureSheafMap f)).symm.trans ?_)
   rw [← h2]
   exact (Adjunction.homEquiv_ofNatIsoRight_symm_apply
@@ -170,7 +170,7 @@ def compInverseImageRingIso (f : X ⟶ Y) (g : Y ⟶ Z) :
 theorem inverseImageStructureMap_comp_comp_id (f : X ⟶ Y) (g : Y ⟶ Z) :
     inverseImageStructureMap (f ≫ g) ≫ 𝟙 X.sheaf =
       (compInverseImageRingIso f g).hom ≫
-        (RingedToposHom.towerBaseMap.{u, u, u, u, u, u, u, u, u}
+        (AlgebraicGeometry.RingedToposHom.towerBaseMap.{u, u, u, u, u, u, u, u, u}
           (Stacks.ToposBridge.ringedToposHom g) (Stacks.ToposBridge.ringedToposHom f) ≫
           (Stacks.ToposBridge.ringedToposHom f).fSharpInverseImage) := by
   let c := (sheafPullbackCompIso f.hom.base g.hom.base CommRingCat.{u}).hom.app Z.sheaf
@@ -202,9 +202,9 @@ images, the middle vertex of the fundamental triangle of Tag 08V1 for the presen
 morphisms. -/
 def compCotangentComplexIsoTower (f : X ⟶ Y) (g : Y ⟶ Z) :
     cotangentComplex (f ≫ g) ≅
-      RingedToposHom.compositeCotangentComplex.{u, u, u, u, u, u, u, u, u}
+      AlgebraicGeometry.RingedToposHom.compositeCotangentComplex.{u, u, u, u, u, u, u, u, u}
         (Stacks.ToposBridge.ringedToposHom g) (Stacks.ToposBridge.ringedToposHom f) :=
-  @Sheaf.squareCotangentComplexIso.{u, u, u} (Opens X.carrier) _
+  @CategoryTheory.Sheaf.squareCotangentComplexIso.{u, u, u} (Opens X.carrier) _
     (Opens.grothendieckTopology X.carrier) _ _ _ _ _ _ _ _
     (inverseImageStructureMap_comp_comp_id f g)
     (Iso.isIso_hom (compInverseImageRingIso f g)) (IsIso.id _) ≪≫
@@ -217,7 +217,7 @@ def compCotangentComplexIsoRingedTopos (f : X ⟶ Y) (g : Y ⟶ Z) :
       ((Stacks.ToposBridge.ringedToposHom g).comp
         (Stacks.ToposBridge.ringedToposHom f)).cotangentComplex :=
   compCotangentComplexIsoTower f g ≪≫
-    (RingedToposHom.compCotangentComplexIso.{u, u, u, u, u} (Stacks.ToposBridge.ringedToposHom g)
+    (AlgebraicGeometry.RingedToposHom.compCotangentComplexIso.{u, u, u, u, u} (Stacks.ToposBridge.ringedToposHom g)
       (Stacks.ToposBridge.ringedToposHom f)).symm
 
 /-! ## The first vertex -/
@@ -226,9 +226,9 @@ def compCotangentComplexIsoRingedTopos (f : X ⟶ Y) (g : Y ⟶ Z) :
 presented by `f` read on its site, is `Stacks.Cohomology.MixedDerivedTensorOnARingedSpace`'s
 `ringedToposSiteHom f`. -/
 theorem ofMorphismOfSites_eq_ringedToposSiteHom (f : X ⟶ Y) :
-    RingedToposSiteHom.ofMorphismOfSites (isMorphismOfSites f)
+    AlgebraicGeometry.RingedToposSiteHom.ofMorphismOfSites (isMorphismOfSites f)
       (Stacks.ToposBridge.ringedToposHom f).fSharp = ringedToposSiteHom f := by
-  unfold RingedToposSiteHom.ofMorphismOfSites ringedToposSiteHom
+  unfold AlgebraicGeometry.RingedToposSiteHom.ofMorphismOfSites ringedToposSiteHom
   congr 1
 
 /-- The pullback of sheaves of modules along the presented morphism of ringed topoi is the
@@ -236,9 +236,9 @@ pullback `f^*` of sheaves of modules on ringed spaces. -/
 def toposPullbackModulesIso (f : X ⟶ Y) :
     (Stacks.ToposBridge.ringedToposHom f).toModulesHom.pullbackModules ≅
       RingedSpaceModuleAdjunction.modulePullback f :=
-  RingedToposHom.pullbackModulesIsoPullbackTopos (isMorphismOfSites f)
+  AlgebraicGeometry.RingedToposHom.pullbackModulesIsoPullbackTopos (isMorphismOfSites f)
       (Stacks.ToposBridge.ringedToposHom f).fSharp ≪≫
-    eqToIso (congrArg (fun h : RingedToposSiteHom (Stacks.ToposBridge.ringedTopos X)
+    eqToIso (congrArg (fun h : AlgebraicGeometry.RingedToposSiteHom (Stacks.ToposBridge.ringedTopos X)
       (Stacks.ToposBridge.ringedTopos Y) => h.pullbackTopos)
       (ofMorphismOfSites_eq_ringedToposSiteHom f)) ≪≫
     eqToIso (Stacks.Cohomology.MixedDerivedTensorOnARingedSpace.pullbackTopos_eq f)
@@ -253,7 +253,7 @@ def toposPullbackModulesComplexIso (f : X ⟶ Y)
   (@NatIso.mapHomologicalComplex ℤ _ _ _ _ _ _ _ _
     (@Functor.preservesZeroMorphisms_of_additive _ _ _ _ _ _
       (Stacks.ToposBridge.ringedToposHom f).toModulesHom.pullbackModules
-      (RingedToposHom.pullbackModules_additive (Stacks.ToposBridge.ringedToposHom f)))
+      (AlgebraicGeometry.RingedToposHom.pullbackModules_additive (Stacks.ToposBridge.ringedToposHom f)))
     (@Functor.preservesZeroMorphisms_of_additive _ _ _ _ _ _
       (RingedSpaceModuleAdjunction.modulePullback f)
       (RingedSpaceModuleAdjunction.modulePullback_additive f))
@@ -266,7 +266,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- The cotangent complex `L_{Y/Z}` is K-flat. -/
 theorem kFlatComplex_cotangentComplex (g : Y ⟶ Z) :
     Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex Y (cotangentComplex g) :=
-  (Sheaf.isKFlat_cotangentComplex' (Opens.grothendieckTopology Y.carrier)
+  (CategoryTheory.Sheaf.isKFlat_cotangentComplex' (Opens.grothendieckTopology Y.carrier)
     (inverseImageStructureMap g)).1
 
 /-- The derived pullback `Lf^* L_{Y/Z}` of Tag 06YJ is the ringed-topos derived pullback of
@@ -275,7 +275,7 @@ Tag 06YY, along the presented morphism, of the cotangent complex of the presente
 def derivedPullbackCotangentComplexIso (f : X ⟶ Y) (g : Y ⟶ Z) :
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).obj
         (cotangentComplexDerived g) ≅
-      (RingedToposHom.derivedPullback.{u, u, u, u, u, u}
+      (AlgebraicGeometry.RingedToposHom.derivedPullback.{u, u, u, u, u, u}
         (Stacks.ToposBridge.ringedToposHom f)).obj
         (Stacks.ToposBridge.ringedToposHom g).cotangentComplexDerived :=
   haveI : IsIso ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f).app
@@ -293,7 +293,7 @@ def derivedPullbackCotangentComplexIso (f : X ⟶ Y) (g : Y ⟶ Z) :
         (Y := Stacks.ToposBridge.ringedTopos Y))
       (Stacks.Cohomology.DerivedPullbackOfToposHom.pullbackInvertsQuasiIso_isKFlat
         (Stacks.ToposBridge.ringedToposHom f))
-      _ (Sheaf.isKFlat_cotangentComplex' (Opens.grothendieckTopology Y.carrier)
+      _ (CategoryTheory.Sheaf.isKFlat_cotangentComplex' (Opens.grothendieckTopology Y.carrier)
         (inverseImageStructureMap g))
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).mapIso
       ((DerivedCategory.quotientCompQhIso _).app _).symm ≪≫
@@ -305,7 +305,7 @@ def derivedPullbackCotangentComplexIso (f : X ⟶ Y) (g : Y ⟶ Z) :
     (asIso ((Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullbackComparison
       (Stacks.ToposBridge.ringedToposHom f)).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj (cotangentComplex g)))).symm ≪≫
-    (RingedToposHom.derivedPullback.{u, u, u, u, u, u} (Stacks.ToposBridge.ringedToposHom f)).mapIso
+    (AlgebraicGeometry.RingedToposHom.derivedPullback.{u, u, u, u, u, u} (Stacks.ToposBridge.ringedToposHom f)).mapIso
       ((DerivedCategory.quotientCompQhIso _).app _ ≪≫
         DerivedCategory.Q.mapIso (cotangentComplexIsoRingedTopos g))
 
@@ -331,7 +331,7 @@ def transitivityUnit (f : X ⟶ Y) (g : Y ⟶ Z) :
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).obj
         (cotangentComplexDerived g) ⟶ cotangentComplexDerived (f ≫ g) :=
   (derivedPullbackCotangentComplexIso f g).hom ≫
-    RingedToposHom.transitivityUnit.{u, u, u, u, u} (Stacks.ToposBridge.ringedToposHom g)
+    AlgebraicGeometry.RingedToposHom.transitivityUnit.{u, u, u, u, u} (Stacks.ToposBridge.ringedToposHom g)
       (Stacks.ToposBridge.ringedToposHom f) ≫
     DerivedCategory.Q.map (compCotangentComplexIsoRingedTopos f g).inv
 
@@ -342,7 +342,7 @@ triangle of Tag 08V1 for the presented morphisms of ringed topoi, read through
 def transitivityCounit (f : X ⟶ Y) (g : Y ⟶ Z) :
     cotangentComplexDerived (f ≫ g) ⟶ cotangentComplexDerived f :=
   DerivedCategory.Q.map (compCotangentComplexIsoRingedTopos f g).hom ≫
-    RingedToposHom.transitivityCounit.{u, u, u, u, u} (Stacks.ToposBridge.ringedToposHom g)
+    AlgebraicGeometry.RingedToposHom.transitivityCounit.{u, u, u, u, u} (Stacks.ToposBridge.ringedToposHom g)
       (Stacks.ToposBridge.ringedToposHom f) ≫
     DerivedCategory.Q.map (cotangentComplexIsoRingedTopos f).inv
 
@@ -362,7 +362,7 @@ theorem exists_distTriang_transitivity (f : X ⟶ Y) (g : Y ⟶ Z) :
           (cotangentComplexDerived g))⟦(1 : ℤ)⟧,
       Triangle.mk (transitivityUnit f g) (transitivityCounit f g) δ ∈
         distTriang (DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) := by
-  obtain ⟨δ, h⟩ := RingedToposHom.exists_distTriang_transitivity.{u, u, u, u, u}
+  obtain ⟨δ, h⟩ := AlgebraicGeometry.RingedToposHom.exists_distTriang_transitivity.{u, u, u, u, u}
     (Stacks.ToposBridge.ringedToposHom g) (Stacks.ToposBridge.ringedToposHom f)
   refine ⟨DerivedCategory.Q.map (cotangentComplexIsoRingedTopos f).hom ≫ δ ≫
       (shiftFunctor (DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) (1 : ℤ)).map

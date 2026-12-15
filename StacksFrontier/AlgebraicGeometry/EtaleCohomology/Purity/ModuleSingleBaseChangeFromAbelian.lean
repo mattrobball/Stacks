@@ -97,8 +97,8 @@ theorem isIso_etaleModuleDerivedBaseChange_app_single_of_isIso_smallEtaleDerived
       (U.mapCochainComplexPlus.obj I)) ≅
       (DerivedCategory.Plus.singleFunctor (Sheaf (smallEtaleTopology X) Ab.{u + 1}) 0).obj
         (U.obj M) :=
-    (U.mapDerivedCategoryPlusFactorsh.app ((HomotopyCategory.Plus.quotient _).obj I)).symm ≪≫
-      U.mapDerivedCategoryPlus.mapIso e' ≪≫ U.mapDerivedCategoryPlusObjSingleIso M
+    ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U).app ((HomotopyCategory.Plus.quotient _).obj I)).symm ≪≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus U).mapIso e' ≪≫ (CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso U M)
   exact isIso_etaleModuleDerivedBaseChange_app_of_isIso_etaleAbelianDerivedBaseChange.{u, 0} Λ f sq
     I L i' hi' (isIso_etaleAbelianDerivedBaseChange_app_of_isIso_smallEtaleDerivedBaseChangeAb
       f g g' f' sq.w (U.mapCochainComplexPlus.obj I)

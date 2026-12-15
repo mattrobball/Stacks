@@ -49,9 +49,9 @@ variable {R : Type u} [CommRing R]
 /-- **Uncurrying the chain-level currying.**  The chain map
 `Φ_{K,L} ≫ postcomp g : K ⟶ Hom^•(L, M)` of [stacks 0A62] uncurries to `g`: on the generator
 `x ⊗ y` of the summand `K^p ⊗ L^q` both sides are `g (x ⊗ y)`. -/
-public lemma uncurry_Phi_postcomp {K L M : CochainComplex (ModuleCat.{u} R) ℤ}
+public lemma _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_Phi_postcomp {K L M : CochainComplex (ModuleCat.{u} R) ℤ}
     (g : K ⊗ L ⟶ M) :
-    uncurry (Stacks.HomComplex.TensorHomMap.Phi R K L ≫
+    Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (Stacks.HomComplex.TensorHomMap.Phi R K L ≫
       Stacks.HomComplex.TensorHomMap.postcomp R L (K ⊗ L) M g) = g := by
   ext n : 1
   apply GradedObject.Monoidal.tensorObj_ext
@@ -59,12 +59,12 @@ public lemma uncurry_Phi_postcomp {K L M : CochainComplex (ModuleCat.{u} R) ℤ}
   apply ModuleCat.hom_ext
   apply TensorProduct.ext'
   intro a b
-  change (uncurry (Stacks.HomComplex.TensorHomMap.Phi R K L ≫
+  change (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (Stacks.HomComplex.TensorHomMap.Phi R K L ≫
       Stacks.HomComplex.TensorHomMap.postcomp R L (K ⊗ L) M g)).f n
         ((ιTensorObj K L p q n hpq).hom (a ⊗ₜ[R] b)) =
     g.f n ((ιTensorObj K L p q n hpq).hom (a ⊗ₜ[R] b))
-  rw [uncurry_apply, HomologicalComplex.comp_f, ModuleCat.hom_comp, LinearMap.comp_apply,
-    Stacks.HomComplex.TensorHomMap.Phi_f_apply, postcomp_apply,
+  rw [Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_apply, HomologicalComplex.comp_f, ModuleCat.hom_comp, LinearMap.comp_apply,
+    Stacks.HomComplex.TensorHomMap.Phi_f_apply, Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.postcomp_apply,
     Stacks.HomComplex.TensorHomMap.Phiv_v]
   rfl
 
@@ -77,8 +77,8 @@ universe u₁ u₂ u₃
 /-- **Splitting a tensored pair off an inverse transpose.**  The inverse transpose of
 `(a ⊗ᴸ b) ≫ c` is `a`, then the inverse transpose of `c`, then the internal Hom of `b` in the
 contravariant slot. -/
-public theorem homEquiv_symm_tensor_map_mkHom {B : Type u₁} [CommRing B]
-    [HasDerivedCategory.{u₃} (ModuleCat.{u₂} B)] (d : DerivedHomAdjunction.{u₁, u₂, u₃} B)
+public theorem _root_.Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction.homEquiv_symm_tensor_map_mkHom {B : Type u₁} [CommRing B]
+    [HasDerivedCategory.{u₃} (ModuleCat.{u₂} B)] (d : Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction.{u₁, u₂, u₃} B)
     {X X' Y Y' M : DerivedCategory (ModuleCat.{u₂} B)} (a : X ⟶ X') (b : Y ⟶ Y')
     (c : d.tensor.obj (X', Y') ⟶ M) :
     (d.homEquiv X Y M).symm (d.tensor.map (CategoryTheory.Prod.mkHom a b) ≫ c) =
@@ -96,8 +96,8 @@ public theorem homEquiv_symm_tensor_map_mkHom {B : Type u₁} [CommRing B]
 
 /-- `StacksDraft.DerivedHom.DerivedHomAdjunction.homEquiv_symm_tensor_map_mkHom` followed by an
 arbitrary morphism. -/
-public theorem homEquiv_symm_tensor_map_mkHom_assoc {B : Type u₁} [CommRing B]
-    [HasDerivedCategory.{u₃} (ModuleCat.{u₂} B)] (d : DerivedHomAdjunction.{u₁, u₂, u₃} B)
+public theorem _root_.Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction.homEquiv_symm_tensor_map_mkHom_assoc {B : Type u₁} [CommRing B]
+    [HasDerivedCategory.{u₃} (ModuleCat.{u₂} B)] (d : Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction.{u₁, u₂, u₃} B)
     {X X' Y Y' M : DerivedCategory (ModuleCat.{u₂} B)} (a : X ⟶ X') (b : Y ⟶ Y')
     (c : d.tensor.obj (X', Y') ⟶ M) {Z : DerivedCategory (ModuleCat.{u₂} B)}
     (z : d.hom.obj (Opposite.op Y, M) ⟶ Z) :
@@ -105,14 +105,14 @@ public theorem homEquiv_symm_tensor_map_mkHom_assoc {B : Type u₁} [CommRing B]
       a ≫ (d.homEquiv X' Y' M).symm c ≫
         d.hom.map ((b.op, 𝟙 M) : ((Opposite.op Y', M) : (DerivedCategory (ModuleCat.{u₂} B))ᵒᵖ ×
           DerivedCategory (ModuleCat.{u₂} B)) ⟶ (Opposite.op Y, M)) ≫ z := by
-  rw [homEquiv_symm_tensor_map_mkHom]
+  rw [Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction.homEquiv_symm_tensor_map_mkHom]
   simp only [Category.assoc]
 
 end StacksDraft.DerivedHom.DerivedHomAdjunction
 
 namespace Stacks.DerivedHom.BaseChangeIso
 
-open StacksDraft.DerivedHom
+open _root_.StacksDraft.DerivedHom
 
 universe u
 
@@ -130,30 +130,30 @@ public theorem uncurry_unit_comp_curry_comp_changeOfRingsMap
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
     (g : (CochainComplex.extendScalarsLarge.{u, u, u} f).obj K ⊗
         (CochainComplex.extendScalarsLarge.{u, u, u} f).obj P ⟶ J) :
-    DerivedInternalHom.Model.uncurry
-        ((((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app K ≫
+    StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry
+        ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).unit.app K ≫
           (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
             (Stacks.HomComplex.TensorHomMap.Phi A _ _ ≫
               Stacks.HomComplex.TensorHomMap.postcomp A _ _ J g)) ≫
             Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f P J I q) =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app (K ⊗ P) ≫
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).unit.app (K ⊗ P) ≫
         (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
           ((CochainComplex.ExtendScalars.extendScalarsMonoidalIso f K P).inv ≫ g) ≫ q := by
-  refine (congrArg DerivedInternalHom.Model.uncurry (Category.assoc _ _ _)).trans ?_
+  refine (congrArg StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry (Category.assoc _ _ _)).trans ?_
   refine (uncurry_unit_comp_restrictScalars_map_comp_changeOfRingsMap f K P J I q _).trans ?_
-  exact congrArg (fun z => ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app (K ⊗ P) ≫
+  exact congrArg (fun z => ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).unit.app (K ⊗ P) ≫
         (CochainComplex.restrictScalarsLarge.{u, u, u} f).map
           ((CochainComplex.ExtendScalars.extendScalarsMonoidalIso f K P).inv ≫ z) ≫ q)
-    (DerivedInternalHom.Model.uncurry_Phi_postcomp g)
+    (StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry_Phi_postcomp g)
 
 end Stacks.DerivedHom.BaseChangeIso
 
 namespace Stacks.DerivedHom.BaseChange
 
-open StacksDraft.DerivedHom
+open _root_.StacksDraft.DerivedHom
 
 universe u v
 
@@ -180,7 +180,7 @@ public theorem scalarEquivalence_map_scalarEquivalenceQObjIso_inv_comp_unitIso_i
     (B : Type u) [CommRing B] (X : CochainComplex (ModuleCat.{max u v} B) ℤ) :
     (_root_.Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{u, v} B).functor.map
         (CochainComplex.DerivedTensor.scalarEquivalenceQObjIso.{u, v} B X).inv ≫
-      (derivedScalarEquivalence.{u, v, max u v + 1} B).unitIso.inv.app
+      (StacksDraft.DerivedHom.derivedScalarEquivalence.{u, v, max u v + 1} B).unitIso.inv.app
         (DerivedCategory.Q.obj (((ModuleCat.restrictScalars.{max u v}
           (ULift.ringEquiv : ULift.{v} B ≃+* B).toRingHom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj X)) =
@@ -189,7 +189,7 @@ public theorem scalarEquivalence_map_scalarEquivalenceQObjIso_inv_comp_unitIso_i
     Iso.symm_inv,
     ← Stacks.DerivedHom.ScalarTransportedInternalHom.derivedScalarEquivalence_symm_counit_app,
     Stacks.DerivedHom.ScalarTransportedInternalHom.derivedScalarEquivalence_symm_counit_app_Q]
-  let e₀ := uliftModuleEquivalence.{u, max u v, v} B
+  let e₀ := StacksDraft.DerivedHom.uliftModuleEquivalence.{u, max u v, v} B
   let G := e₀.inverse
   let X' := ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X)
   have hc : (ScalarTransportedInternalHom.uliftComplexEquivalence.{u, v} B).counitIso.inv.app X =
@@ -519,7 +519,7 @@ private theorem scalarEquivalenceQObjIso_hom_comp_unitIso_comp_scalarLiftQObjIso
         B).unitIso.hom.app (DerivedCategory.Q.obj X) ≫
         (_root_.Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{u, v}
           B).inverse.map (scalarLiftQObjIso.{u, v} B X).hom = 𝟙 _ := by
-  have hcounit : (derivedScalarEquivalence.{u, v, max u v + 1} B).unitIso.inv.app
+  have hcounit : (StacksDraft.DerivedHom.derivedScalarEquivalence.{u, v, max u v + 1} B).unitIso.inv.app
         (DerivedCategory.Q.obj (((ModuleCat.restrictScalars.{max u v}
           (ULift.ringEquiv : ULift.{v} B ≃+* B).toRingHom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj X)) =
@@ -543,7 +543,7 @@ public theorem scalarEquivalence_inverse_map_tensor_scalarLift
     (B : Type u) [CommRing B] (K L : CochainComplex (ModuleCat.{max u v} B) ℤ)
     (hL : CochainComplex.DerivedTensor.IsKFlat.{u, v} L) :
     let E := _root_.Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{u, v} B
-    E.inverse.map ((DerivedInternalHom.Model.adjunction (ULift.{v} B)).tensor.map
+    E.inverse.map ((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction (ULift.{v} B)).tensor.map
           (((scalarLiftQObjIso.{u, v} B K).hom, (scalarLiftQObjIso.{u, v} B L).hom) :
             ((E.functor.obj (DerivedCategory.Q.obj K), E.functor.obj (DerivedCategory.Q.obj L)) :
               DerivedCategory (ModuleCat.{max u v} (ULift.{v} B)) ×
@@ -554,7 +554,7 @@ public theorem scalarEquivalence_inverse_map_tensor_scalarLift
               DerivedCategory.Q.obj (((ModuleCat.restrictScalars.{max u v}
                 (ULift.ringEquiv : ULift.{v} B ≃+* B).toRingHom).mapHomologicalComplex
                   (ComplexShape.up ℤ)).obj L))) ≫
-        ((DerivedInternalHom.Model.adjunction (ULift.{v} B)).tensorIso
+        ((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction (ULift.{v} B)).tensorIso
             (((ModuleCat.restrictScalars.{max u v}
               (ULift.ringEquiv : ULift.{v} B ≃+* B).toRingHom).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj K)
@@ -569,8 +569,8 @@ public theorem scalarEquivalence_inverse_map_tensor_scalarLift
           E.inverse.map (scalarLiftQObjIso.{u, v} B
             (CochainComplex.DerivedTensor.tensorComplex K L)).hom := by
   intro E
-  let D := derivedScalarEquivalence.{u, v, max u v + 1} B
-  let TR := (DerivedInternalHom.Model.adjunction (ULift.{v} B)).tensor
+  let D := StacksDraft.DerivedHom.derivedScalarEquivalence.{u, v, max u v + 1} B
+  let TR := (StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction (ULift.{v} B)).tensor
   let lift := (ModuleCat.restrictScalars.{max u v}
     (ULift.ringEquiv : ULift.{v} B ≃+* B).toRingHom).mapHomologicalComplex (ComplexShape.up ℤ)
   let N := CochainComplex.DerivedTensor.tensorComplex K L
@@ -613,8 +613,8 @@ public theorem homEquiv_symm_derivedTensor_comparison_comp_model (B : Type u) [C
         (ULift.ringEquiv : ULift.{v} B ≃+* B).toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj N' ⟶ J) :
     let S := _root_.Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{u, v} B
-    let HA := DerivedInternalHom.Model.hom (ULift.{v} B)
-    let dB := derivedHomAdjunctionOverRing.{u, v, max u v + 1} B
+    let HA := StacksDraft.DerivedHom.DerivedInternalHom.Model.hom (ULift.{v} B)
+    let dB := StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v, max u v + 1} B
     let lift := (ModuleCat.restrictScalars.{max u v}
         (ULift.ringEquiv : ULift.{v} B ≃+* B).toRingHom).mapHomologicalComplex (ComplexShape.up ℤ)
     (dB.homEquiv (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj P')
@@ -636,7 +636,7 @@ public theorem homEquiv_symm_derivedTensor_comparison_comp_model (B : Type u) [C
                 (ULift.ringEquiv : ULift.{v} B ≃+* B) P P').hom ≫ lift.map e ≫ n) ≫
             Stacks.HomComplex.TensorHomMap.precomp (ULift.{v} B) X (lift.obj P') J lam)) := by
   intro S HA dB lift
-  let D := derivedScalarEquivalence.{u, v, max u v + 1} B
+  let D := StacksDraft.DerivedHom.derivedScalarEquivalence.{u, v, max u v + 1} B
   let sEQ := CochainComplex.DerivedTensor.scalarEquivalenceQObjIso.{u, v} B
   let h := (CochainComplex.DerivedTensor.restrictScalarsTensorComplexIso
     (ULift.ringEquiv : ULift.{v} B ≃+* B) P P').hom ≫ lift.map e ≫ n
@@ -645,7 +645,7 @@ public theorem homEquiv_symm_derivedTensor_comparison_comp_model (B : Type u) [C
       DerivedCategory.Q.map e) ≫ S.unitIso.hom.app (DerivedCategory.Q.obj N') ≫
         S.inverse.map ((scalarLiftQObjIso.{u, v} B N').hom ≫ DerivedCategory.Q.map n) =
       dB.tensor.map (CategoryTheory.Prod.mkHom (sEQ P).inv (sEQ P').inv) ≫
-        (derivedTensorModelIso.{u, v, max u v + 1} B (lift.obj P) (lift.obj P') hP'₀).hom ≫
+        (StacksDraft.DerivedHom.derivedTensorModelIso.{u, v, max u v + 1} B (lift.obj P) (lift.obj P') hP'₀).hom ≫
           S.inverse.map (DerivedCategory.Q.map h) := by
     have h2N := scalarEquivalenceQObjIso_hom_comp_unitIso_comp_scalarLiftQObjIso.{u, v} B N'
     have hQh : DerivedCategory.Q.map h = DerivedCategory.Q.map
@@ -677,12 +677,12 @@ public theorem homEquiv_symm_derivedTensor_comparison_comp_model (B : Type u) [C
   have hd : (dB.homEquiv (D.functor.obj (DerivedCategory.Q.obj (lift.obj P)))
         (D.functor.obj (DerivedCategory.Q.obj (lift.obj P')))
         (D.functor.obj (DerivedCategory.Q.obj J))).symm
-        ((derivedTensorModelIso.{u, v, max u v + 1} B (lift.obj P) (lift.obj P') hP'₀).hom ≫
+        ((StacksDraft.DerivedHom.derivedTensorModelIso.{u, v, max u v + 1} B (lift.obj P) (lift.obj P') hP'₀).hom ≫
           D.functor.map (DerivedCategory.Q.map h)) =
       D.functor.map (DerivedCategory.Q.map
           (Stacks.HomComplex.TensorHomMap.Phi (ULift.{v} B) (lift.obj P) (lift.obj P') ≫
             Stacks.HomComplex.TensorHomMap.postcomp (ULift.{v} B) (lift.obj P') _ J h)) ≫
-        (derivedHomModelIso.{u, v, max u v + 1} B (lift.obj P') J).inv :=
+        (StacksDraft.DerivedHom.derivedHomModelIso.{u, v, max u v + 1} B (lift.obj P') J).inv :=
     StacksDraft.DerivedHom.derivedHomAdjunctionOverRing_homEquiv_symm_apply (lift.obj P)
       (lift.obj P') J hP'₀ h
   refine (congrArg (fun z => (sEQ P).inv ≫ z) (congrArg (· ≫ _) hd)).trans ?_
@@ -691,11 +691,11 @@ public theorem homEquiv_symm_derivedTensor_comparison_comp_model (B : Type u) [C
       S.functor.map (sEQ P').inv ≫ D.unitIso.inv.app (DerivedCategory.Q.obj (lift.obj P')) =
       DerivedCategory.Q.map lam := by
     rw [hi3, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  have H5 := (derivedHomAdjunctionULift.{u, v, max u v + 1} (R := B)).homIso_naturality lam (𝟙 J)
+  have H5 := (StacksDraft.DerivedHom.derivedHomAdjunctionULift.{u, v, max u v + 1} (R := B)).homIso_naturality lam (𝟙 J)
   have hpost : Stacks.HomComplex.TensorHomMap.precomp (ULift.{v} B) X (lift.obj P') J lam ≫
       Stacks.HomComplex.TensorHomMap.postcomp (ULift.{v} B) X J J (𝟙 J) =
       Stacks.HomComplex.TensorHomMap.precomp (ULift.{v} B) X (lift.obj P') J lam := by
-    rw [DerivedInternalHom.Model.postcomp_id, Category.comp_id]
+    rw [StacksDraft.DerivedHom.DerivedInternalHom.Model.postcomp_id, Category.comp_id]
   have H8 : (sEQ P).inv ≫ S.inverse.map (DerivedCategory.Q.map
         (Stacks.HomComplex.TensorHomMap.Phi (ULift.{v} B) (lift.obj P) (lift.obj P') ≫
           Stacks.HomComplex.TensorHomMap.postcomp (ULift.{v} B) (lift.obj P') _ J h) ≫
@@ -724,7 +724,7 @@ public theorem homEquiv_symm_derivedTensor_comparison_comp_model (B : Type u) [C
       (scalarEquivalenceInverseFactors.{u, v} B) (scalarLiftCounitInv.{u, v} B P) _ _ hs
   refine (transpose_model_tail_assembly S D.unitIso
     (_root_.Stacks.DerivedHom.ScalarTransportedInternalHom.derivedScalarEquivalence_unitIso.{u, v,
-      max u v + 1} B) HA (sEQ P).inv _ ((derivedHomAdjunctionULift.{u, v, max u v + 1}
+      max u v + 1} B) HA (sEQ P).inv _ ((StacksDraft.DerivedHom.derivedHomAdjunctionULift.{u, v, max u v + 1}
         (R := B)).homIso (lift.obj P') J) (sEQ P').inv _
     (_root_.Stacks.DerivedHom.ScalarTransportedInternalHom.Model.homComplexIso X J) _ _ _ _ _ H3
     (DerivedCategory.Q.map_id J) H5 H8)

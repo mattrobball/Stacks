@@ -77,14 +77,14 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- A functor whose values are quasi-coherent and which hits every quasi-coherent module up to
 isomorphism has the quasi-coherent modules as its essential image.  For `𝓕 ↦ 𝓕^a` on the big
 site of a scheme the two hypotheses are Stacks 03DV and Stacks 03DX (1). -/
-public theorem essImage_eq_isQuasicoherentOnSite
-    (hF : ∀ a, (F.obj a).IsQuasicoherentOnSite)
-    (hsurj : isQuasicoherentOnSite.{u, v, r, m} R ≤ F.essImage) :
-    F.essImage = isQuasicoherentOnSite.{u, v, r, m} R :=
+public theorem _root_.Stacks.SheafOfModules.essImage_eq_isQuasicoherentOnSite
+    (hF : ∀ a, (Stacks.SheafOfModules.IsQuasicoherentOnSite (F.obj a)))
+    (hsurj : Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R ≤ F.essImage) :
+    F.essImage = Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R :=
   le_antisymm
     (by
       rintro M ⟨a, ⟨e⟩⟩
-      exact (isQuasicoherentOnSite.{u, v, r, m} R).prop_of_iso e (hF a))
+      exact (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).prop_of_iso e (hF a))
     hsurj
 
 /-- **Stacks 0GNC (1), (2), (3).**  Quasi-coherence of sheaves of modules on a site is closed
@@ -96,13 +96,13 @@ cases of `K` a discrete category, an arbitrary small category and
 `CategoryTheory.Limits.WalkingParallelPair`.  On the big `τ`-site of a scheme the functor is
 `𝓕 ↦ 𝓕^a`, which preserves colimits because it is a left adjoint (Stacks 06VE (2), (3)); the
 colimits upstairs are those of quasi-coherent modules on the scheme itself. -/
-public theorem isClosedUnderColimitsOfShape_isQuasicoherentOnSite [F.Full] [F.Faithful]
+public theorem _root_.Stacks.Root.SheafOfModules.isClosedUnderColimitsOfShape_isQuasicoherentOnSite [F.Full] [F.Faithful]
     (K : Type uK) [Category.{uK} K] [HasColimitsOfShape K A] [PreservesColimitsOfShape K F]
-    (hF : ∀ a, (F.obj a).IsQuasicoherentOnSite)
-    (hsurj : isQuasicoherentOnSite.{u, v, r, m} R ≤ F.essImage) :
-    (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape K := by
+    (hF : ∀ a, (Stacks.SheafOfModules.IsQuasicoherentOnSite (F.obj a)))
+    (hsurj : Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R ≤ F.essImage) :
+    (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape K := by
   rw [ObjectProperty.isClosedUnderColimitsOfShape_iff,
-    ← essImage_eq_isQuasicoherentOnSite F hF hsurj]
+    ← Stacks.SheafOfModules.essImage_eq_isQuasicoherentOnSite F hF hsurj]
   exact ObjectProperty.IsClosedUnderColimitsOfShape.colimitsOfShape_le _ K
 
 section Size
@@ -112,15 +112,15 @@ variable [HasColimitsOfSize.{uK, uK} (SheafOfModules.{m} R)]
 /-- Closure of quasi-coherence under colimits of every shape `K : Type uK`, the hypothesis the
 three results below share.  It is the conclusion of
 `SheafOfModules.isClosedUnderColimitsOfShape_isQuasicoherentOnSite`, taken over all shapes. -/
-public abbrev ClosedUnderColimitsOfSize (R : Sheaf J RingCat.{r}) : Prop :=
+public abbrev _root_.Stacks.SheafOfModules.ClosedUnderColimitsOfSize (R : Sheaf J RingCat.{r}) : Prop :=
   ∀ (K : Type uK) [Category.{uK} K],
-    (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape K
+    (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape K
 
 /-- **Stacks 0GNE (1), the existence half.**  Once quasi-coherence is closed under colimits of
 every shape `K : Type uK`, the category of quasi-coherent modules has those colimits. -/
-public theorem hasColimitsOfSize_quasicoherentOnSite
-    (hclosed : ClosedUnderColimitsOfSize.{uK, u, v, r, m} R) :
-    HasColimitsOfSize.{uK, uK} (isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory := by
+public theorem _root_.Stacks.SheafOfModules.hasColimitsOfSize_quasicoherentOnSite
+    (hclosed : Stacks.SheafOfModules.ClosedUnderColimitsOfSize.{uK, u, v, r, m} R) :
+    HasColimitsOfSize.{uK, uK} (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).FullSubcategory := by
   constructor
   intro K _
   have := hclosed K
@@ -129,9 +129,9 @@ public theorem hasColimitsOfSize_quasicoherentOnSite
 /-- **Stacks 06WV (4), the comparison half.**  Colimits of quasi-coherent modules agree with
 the colimits of the same diagram taken in all sheaves of modules: the inclusion of the
 quasi-coherent modules preserves them. -/
-public theorem preservesColimitsOfSize_quasicoherentOnSite_ι
-    (hclosed : ClosedUnderColimitsOfSize.{uK, u, v, r, m} R) :
-    PreservesColimitsOfSize.{uK, uK} (isQuasicoherentOnSite.{u, v, r, m} R).ι := by
+public theorem _root_.Stacks.SheafOfModules.preservesColimitsOfSize_quasicoherentOnSite_ι
+    (hclosed : Stacks.SheafOfModules.ClosedUnderColimitsOfSize.{uK, u, v, r, m} R) :
+    PreservesColimitsOfSize.{uK, uK} (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).ι := by
   constructor
   intro K _
   have := hclosed K
@@ -140,11 +140,11 @@ public theorem preservesColimitsOfSize_quasicoherentOnSite_ι
 /-- **Stacks 06WV (3), right exactness.**  The inclusion of the quasi-coherent modules into all
 sheaves of modules preserves finite colimits.  Stacks obtains this from part (4), and so does
 this proof: right exactness is the finite-shape case of the comparison. -/
-public theorem preservesFiniteColimits_quasicoherentOnSite_ι
-    (hclosed : ClosedUnderColimitsOfSize.{uK, u, v, r, m} R) :
-    PreservesFiniteColimits (isQuasicoherentOnSite.{u, v, r, m} R).ι :=
-  have : PreservesColimitsOfSize.{uK, uK} (isQuasicoherentOnSite.{u, v, r, m} R).ι :=
-    preservesColimitsOfSize_quasicoherentOnSite_ι.{uK} hclosed
+public theorem _root_.Stacks.SheafOfModules.preservesFiniteColimits_quasicoherentOnSite_ι
+    (hclosed : Stacks.SheafOfModules.ClosedUnderColimitsOfSize.{uK, u, v, r, m} R) :
+    PreservesFiniteColimits (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).ι :=
+  have : PreservesColimitsOfSize.{uK, uK} (Stacks.SheafOfModules.isQuasicoherentOnSite.{u, v, r, m} R).ι :=
+    Stacks.SheafOfModules.preservesColimitsOfSize_quasicoherentOnSite_ι.{uK} hclosed
   PreservesColimitsOfSize.preservesFiniteColimits _
 
 end Size

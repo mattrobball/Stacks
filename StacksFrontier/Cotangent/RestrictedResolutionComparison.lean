@@ -87,13 +87,15 @@ degree — evaluating the standard resolution at a simplex is what makes the uni
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicTopology
+open _root_.CategoryTheory Opposite _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : Type u) [CommRing B] [Algebra A B]
   (C : Type u) [CommRing C] [Algebra B C]
@@ -278,3 +280,4 @@ end Naturality
 end CommAlgCat
 
 end
+end Stacks

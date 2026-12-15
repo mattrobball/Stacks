@@ -46,17 +46,17 @@ namespace AlgebraicGeometry
 
 /-- A big étale site contains the terminal scheme: it is the spectrum of `ℤ`, of size `ℵ₀`, and
 the cutoff of a big étale site is uncountable. -/
-theorem BigEtaleSite.contains_terminal (B : BigEtaleSite.{u}) :
+theorem _root_.Stacks.AlgebraicGeometry.BigEtaleSite.contains_terminal (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) :
     B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := by
-  have htop : (⊤_ AlgebraicGeometry.Scheme.{u}).size = Cardinal.aleph0 := by
+  have htop : (Stacks.AlgebraicGeometry.Scheme.size (⊤_ AlgebraicGeometry.Scheme.{u})) = Cardinal.aleph0 := by
     let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ Spec (.of (ULift.{u} ℤ)) :=
       terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal
     calc
-      (⊤_ AlgebraicGeometry.Scheme.{u}).size = (Spec (.of (ULift.{u} ℤ))).size :=
-        Scheme.size_congr e
-      _ = max Cardinal.aleph0 (Cardinal.mk (ULift.{u} ℤ)) := Scheme.size_Spec _
+      (Stacks.AlgebraicGeometry.Scheme.size (⊤_ AlgebraicGeometry.Scheme.{u})) = (Stacks.AlgebraicGeometry.Scheme.size (Spec (.of (ULift.{u} ℤ)))) :=
+        Stacks.AlgebraicGeometry.Scheme.size_congr e
+      _ = max Cardinal.aleph0 (Cardinal.mk (ULift.{u} ℤ)) := Stacks.AlgebraicGeometry.Scheme.size_Spec _
       _ = Cardinal.aleph0 := by simp
-  change (⊤_ AlgebraicGeometry.Scheme.{u}).size < B.cutoff
+  change (Stacks.AlgebraicGeometry.Scheme.size (⊤_ AlgebraicGeometry.Scheme.{u})) < B.cutoff
   rw [htop]
   exact B.aleph0_lt_cutoff
 
@@ -110,11 +110,11 @@ end Reindex
 section Stage
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **`Rf_! F` is constructible when `f` and `F` come from a stage with a Noetherian Nagata
 base.** Let `X = lim X_p` be a directed inverse limit in `B` with limit cone `cX`, let
@@ -129,11 +129,11 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_stage
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     {I : Type u} [Preorder I] (DX DY : Iᵒᵖ ⥤ B.Scheme) (φ : DX ⟶ DY)
     (cX : Cone (DX ⋙ B.inclusion)) (hX : B.Contains cX.pt)
-    (hN : ∀ p : I, IsNoetherian (DY.obj (op p)).obj)
+    (hN : ∀ p : I, AlgebraicGeometry.IsNoetherian (DY.obj (op p)).obj)
     (hNag : ∀ p : I, IsNagataScheme (DY.obj (op p)).obj)
     (hφ : ∀ p : I, IsSeparated (B.inclusion.map (φ.app (op p))) ∧
       LocallyOfFiniteType (B.inclusion.map (φ.app (op p))) ∧
@@ -142,9 +142,9 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_stage
     (hsq : ∀ p : I, IsPullback (cX.π.app (op p)) f (B.inclusion.map (φ.app (op p)))
       (B.inclusion.map (g p)))
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] [CompactSpace Y.obj]
-    [QuasiSeparatedSpace Y.obj] (j : CompactificationOf (Over.mk f))
-    (h09YU : SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) DX cX hX
-      (fun Z => IsConstructibleModuleSheaf B Z Λ))
+    [QuasiSeparatedSpace Y.obj] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (h09YU : AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) DX cX hX
+      (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
     (F : EtaleModules.{u, 0} Λ cX.pt)
     (hF : IsBigSiteConstructibleEtaleModule B (B.obj cX.pt hX) Λ F)
     (k : ℤ) :
@@ -159,22 +159,22 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_stage
   have := (hφ p).2.1
   have := (hφ p).2.2
   let fp : Xp.obj ⟶ Yp.obj := B.inclusion.map (φ.app (op p))
-  let E := SmallEtale.sheafEquiv B Xp.obj Xp.property (ModuleCat.{u + 1} Λ)
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B Xp.obj Xp.property (ModuleCat.{u + 1} Λ)
   let Gp : EtaleModules.{u, 0} Λ Xp.obj := E.functor.obj Fp
   have hGp : IsBigSiteConstructibleEtaleModule B Xp Λ Gp :=
-    isConstructibleModuleSheaf_congr B Λ Xp (E.unitIso.app Fp) hFp
+    AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ Xp (E.unitIso.app Fp) hFp
   -- the inverse image of `G_p` to `X` is `F`
   let legB : B.obj cX.pt hX ⟶ Xp := ObjectProperty.homMk (cX.π.app (op p))
   let e₁ : (etaleModulesToSmallEtale B (B.obj cX.pt hX) Λ).obj
         ((etaleModuleInverseImage.{u, 0} Λ (cX.π.app (op p))).obj Gp) ≅
       (etaleModulesToSmallEtale B (B.obj cX.pt hX) Λ).obj F :=
     etaleModulesToSmallEtalePullbackIso B Λ legB Gp ≪≫
-      (smallEtaleSheafPullback B (ModuleCat.{u + 1} Λ) legB).mapIso (E.unitIso.app Fp).symm ≪≫ e
+      (AlgebraicGeometry.smallEtaleSheafPullback B (ModuleCat.{u + 1} Λ) legB).mapIso (E.unitIso.app Fp).symm ≪≫ e
   let eF : (etaleModuleInverseImage.{u, 0} Λ (cX.π.app (op p))).obj Gp ≅ F :=
-    (SmallEtale.sheafEquiv B cX.pt hX (ModuleCat.{u + 1} Λ)).inverse.preimageIso e₁
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B cX.pt hX (ModuleCat.{u + 1} Λ)).inverse.preimageIso e₁
   -- Stacks 0GL0 over the Nagata scheme `Y_p`
   have : IsLocallyNoetherian Yp.obj := IsNoetherian.toIsLocallyNoetherian
-  obtain ⟨jp⟩ : Nonempty (CompactificationOf (Over.mk fp)) := IsCofiltered.nonempty
+  obtain ⟨jp⟩ : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk fp)) := IsCofiltered.nonempty
   have hc := isConstructibleEtaleModule_homology_derivedLowerShriek_of_isNagataScheme B Yp
     (hNag p) Xp fp jp Λ m hm hΛ h0GKV Gp hGp k
   have hc' := isConstructibleEtaleModule_inverseImage B Λ (g p) hc

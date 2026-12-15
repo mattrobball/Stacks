@@ -66,9 +66,9 @@ universe u
 namespace Stacks.Divisors
 
 /-- **The associated points of a Noetherian scheme are finitely many.** -/
-theorem finite_schemeAssociatedPoints (X : Scheme.{u}) [IsNoetherian X] :
+theorem finite_schemeAssociatedPoints (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
     (schemeAssociatedPoints X).Finite := by
-  have hc : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have hc : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType _
   simpa [schemeAssociatedPoints] using AlgebraicGeometry.associatedPoints_inter_finite
     (SheafOfModules.unit X.ringCatSheaf) ⊤ (by simpa using isCompact_univ)
@@ -79,7 +79,7 @@ that is, the second divisor of the general difference representation may be take
 
 The finite-avoidance refinement of Tag 0AYM is not proved; see the module docstring. -/
 theorem exists_isEffectiveCartierDivisor_iso_invertibleSheaf_of_isQuasiAffine
-    (X : Scheme.{u}) [IsNoetherian X] [X.IsQuasiAffine] (N : X.Modules)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] [X.IsQuasiAffine] (N : X.Modules)
     [hN : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N] :
     ∃ D : X.IdealSheafData, IsEffectiveCartierDivisor D ∧ Nonempty (N ≅ invertibleSheaf' D) := by
   have hinv : Stacks.Ample.IsInvertibleModule X N := hN

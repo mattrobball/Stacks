@@ -57,7 +57,7 @@ Theorem 0EIE.
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated IsLocalRing Opposite
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 
@@ -68,17 +68,17 @@ variable {A : Type u} [Ring A]
 /-- **The Milnor comparison for a derived limit with specified projections.** If `K` is a
 derived limit of a tower `F` in `D(A)` with projections `pₙ`, and the system `H^{r-1}(Fₙ)` is
 Mittag-Leffler, then the maps `Hʳ(pₙ)` exhibit `Hʳ(K)` as the inverse limit of the `Hʳ(Fₙ)`. -/
-theorem exists_isIso_homology_of_isDerivedLimitWithProjections
+theorem _root_.Stacks.DerivedCategory.exists_isIso_homology_of_isDerivedLimitWithProjections
     (F : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A)) (K : DerivedCategory (ModuleCat.{u} A))
     (p : ∀ n : ℕ, K ⟶ F.obj ⟨n⟩)
-    (h : NoetherianAdicCompletion.IsDerivedLimitWithProjections F K p) (r : ℤ)
-    (hML : IsMittagLefflerCategorical (F ⋙ homologyFunctor (ModuleCat.{u} A) (r - 1))) :
+    (h : Stacks.NoetherianAdicCompletion.IsDerivedLimitWithProjections F K p) (r : ℤ)
+    (hML : Stacks.IsMittagLefflerCategorical (F ⋙ homologyFunctor (ModuleCat.{u} A) (r - 1))) :
     ∃ q : (homologyFunctor (ModuleCat.{u} A) r).obj K ⟶
         limit (F ⋙ homologyFunctor (ModuleCat.{u} A) r),
       IsIso q ∧ ∀ n : ℕ, q ≫ limit.π (F ⋙ homologyFunctor (ModuleCat.{u} A) r) (op n) =
         (homologyFunctor (ModuleCat.{u} A) r).map (p n) := by
   let H := homologyFunctor (ModuleCat.{u} A) r
-  obtain ⟨a, b, hT, hdata⟩ := isDerivedLimit_homology_shortExact F K h.isDerivedLimit
+  obtain ⟨a, b, hT, hdata⟩ := Stacks.DerivedCategory.isDerivedLimit_homology_shortExact F K h.isDerivedLimit
   obtain ⟨e, incl, q, w, -, -, hq, hshort⟩ := hdata r
   have : Mono q := hshort.exact.mono_g (((Preadditive.epi_iff_isZero_cokernel _).1
     (Stacks.Algebraization.epi_milnorDifference_of_isMittagLefflerCategorical _ hML)).eq_of_src _ _)

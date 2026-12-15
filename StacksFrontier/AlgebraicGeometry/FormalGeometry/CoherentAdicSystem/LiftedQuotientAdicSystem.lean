@@ -75,7 +75,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -283,7 +283,7 @@ identifies the completion of that descent with the composite of
 annihilated by `𝒦 ᵉ⁺¹`, so completion reflects the isomorphism by
 `Stacks.Coherent.isIso_of_isIso_completion_map_of_power_annihilated`. -/
 @[stacks 088A "proof step 4, adic form: the tower of algebraizations lies in Coh(X, 𝒦)"]
-public theorem isCoherentAdicSystem_liftedQuotientTower [IsNoetherian X]
+public theorem isCoherentAdicSystem_liftedQuotientTower [AlgebraicGeometry.IsNoetherian X]
     (F : CoherentAdicSystems I) (h : IsCompletionEquivalenceOnPowerThickenings I K)
     (G : ℕᵒᵖ ⥤ AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hG : ∀ e : ℕ, idealPowerMultiple K (e + 1) (G.obj (op e)).obj = ⊥)
@@ -291,7 +291,7 @@ public theorem isCoherentAdicSystem_liftedQuotientTower [IsNoetherian X]
       idealPowerQuotientAdicTower I K ⋙ (evaluation _ _).obj F) :
     IsCoherentAdicSystem K (G ⋙ ObjectProperty.ι _) := by
   refine ⟨fun e => (G.obj (op e)).property, hG, fun e => ?_⟩
-  have : (G.obj (op (e + 1))).obj.IsCoherent := (G.obj (op (e + 1))).property
+  have : (Root.SheafOfModules.IsCoherent (G.obj (op (e + 1))).obj) := (G.obj (op (e + 1))).property
   have : (G.obj (op (e + 1))).obj.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   set transition := G.map (homOfLE (Nat.le_succ e)).op with htransition
   set descended : (coherentIdealPowerQuotientFunctor K (e + 1)).obj (G.obj (op (e + 1))) ⟶

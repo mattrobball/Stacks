@@ -53,20 +53,22 @@ Everything is stated at the module universe `max u m`, with `u` the universe of 
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w m
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 /-! ### The restricted counit -/
 
@@ -141,7 +143,7 @@ theorem isIso_projectionPullbackCounit_iff_bijective_moduleRestriction_map
           (FibredSite.ringStructureSheafCore B S hS p hp SiteKind.etale),
         Function.Bijective fun f : ℱ ⟶ T =>
           (moduleRestriction.{u, v, w, max u m} B S hS X p hp e).map f := by
-  refine ⟨fun h T => Adjunction.bijective_map_of_isIso_counit
+  refine ⟨fun h T => CategoryTheory.Adjunction.bijective_map_of_isIso_counit
     (projectionModulePullbackAdjunction.{u, v, w, m} B S hS X p hp e) h, fun h => ?_⟩
   refine isIso_of_coyoneda_map_bijective _ fun T => ?_
   have key : ∀ f : ℱ ⟶ T,
@@ -193,3 +195,4 @@ theorem projectionPullbackCounitIsIso_of_essImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

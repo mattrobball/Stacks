@@ -57,13 +57,15 @@ this gives the characterization of Stacks 0EVF.
 * [Stacks Project, Tag 0H3Z](https://stacks.math.columbia.edu/tag/0H3Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w₁ w₂ w₃
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A diagram chase for presheaves of sets -/
 
@@ -129,30 +131,30 @@ private theorem isSheafFor_singleton_of_isPullback_of_isSheafFor
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- An object of the big h category over `S` from a scheme of the site mapping to the
 underlying scheme of an object. -/
-public def objOver {X : BigHOver B S hS} {T : Scheme.{u}} (hT : B.Contains T)
+public def objOver {X : BigHOver B S hS} {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (b : T ⟶ (BigHOver.toScheme B S hS).obj X) : BigHOver B S hS :=
   Over.mk ((ObjectProperty.homMk b :
     (B.obj T hT) ⟶ (BigHOver.forget B S hS).obj X) ≫ X.hom)
 
 /-- The structure morphism of `AlgebraicGeometry.BigHOver.objOver` to the object it lies over. -/
-public def objOverHom {X : BigHOver B S hS} {T : Scheme.{u}} (hT : B.Contains T)
+public def objOverHom {X : BigHOver B S hS} {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (b : T ⟶ (BigHOver.toScheme B S hS).obj X) : objOver B S hS hT b ⟶ X :=
   Over.homMk (ObjectProperty.homMk b) (by simp [objOver])
 
 /-- The underlying scheme of `AlgebraicGeometry.BigHOver.objOver` is the given scheme. -/
 @[simp]
-public theorem toScheme_obj_objOver {X : BigHOver B S hS} {T : Scheme.{u}} (hT : B.Contains T)
+public theorem toScheme_obj_objOver {X : BigHOver B S hS} {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (b : T ⟶ (BigHOver.toScheme B S hS).obj X) :
     (BigHOver.toScheme B S hS).obj (objOver B S hS hT b) = T := rfl
 
 /-- The underlying morphism of `AlgebraicGeometry.BigHOver.objOverHom` is the given morphism. -/
 @[simp]
-public theorem toScheme_map_objOverHom {X : BigHOver B S hS} {T : Scheme.{u}} (hT : B.Contains T)
+public theorem toScheme_map_objOverHom {X : BigHOver B S hS} {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (b : T ⟶ (BigHOver.toScheme B S hS).obj X) :
     (BigHOver.toScheme B S hS).map (objOverHom B S hS hT b) = b := rfl
 
@@ -187,7 +189,7 @@ private theorem hom_ext_toScheme {A A' : BigHOver B S hS} {α β : A ⟶ A'}
 /-- The structure morphism to `S` of `AlgebraicGeometry.BigHOver.objOver` is the given morphism
 followed by the structure morphism of the object it lies over. -/
 @[simp]
-private theorem structureMap_objOver {A : BigHOver B S hS} {T : Scheme.{u}} (hT : B.Contains T)
+private theorem structureMap_objOver {A : BigHOver B S hS} {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (b : T ⟶ (BigHOver.toScheme B S hS).obj A) :
     structureMap B S hS (objOver B S hS hT b) = b ≫ structureMap B S hS A :=
   B.inclusion.map_comp _ _
@@ -204,7 +206,7 @@ private theorem toScheme_map_comp_structureMap {A A' : BigHOver B S hS} (m : A �
 /-- A morphism between two objects of the big h category over `S` of the form
 `AlgebraicGeometry.BigHOver.objOver` over one and the same object, from a morphism of the given
 schemes commuting with the two given morphisms to the underlying scheme of that object. -/
-private def objOverMap {A : BigHOver B S hS} {T T' : Scheme.{u}} (hT : B.Contains T)
+private def objOverMap {A : BigHOver B S hS} {T T' : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (hT' : B.Contains T') {β : T ⟶ (BigHOver.toScheme B S hS).obj A}
     {β' : T' ⟶ (BigHOver.toScheme B S hS).obj A} (m : T ⟶ T') (hm : m ≫ β' = β) :
     objOver B S hS hT β ⟶ objOver B S hS hT' β' :=
@@ -215,7 +217,7 @@ private def objOverMap {A : BigHOver B S hS} {T T' : Scheme.{u}} (hT : B.Contain
 /-- The underlying morphism of schemes of `AlgebraicGeometry.BigHOver.objOverMap` is the given
 morphism of schemes. -/
 @[simp]
-private theorem toScheme_map_objOverMap {A : BigHOver B S hS} {T T' : Scheme.{u}}
+private theorem toScheme_map_objOverMap {A : BigHOver B S hS} {T T' : AlgebraicGeometry.Scheme.{u}}
     (hT : B.Contains T) (hT' : B.Contains T')
     {β : T ⟶ (BigHOver.toScheme B S hS).obj A} {β' : T' ⟶ (BigHOver.toScheme B S hS).obj A}
     (m : T ⟶ T') (hm : m ≫ β' = β) :
@@ -225,7 +227,7 @@ private theorem toScheme_map_objOverMap {A : BigHOver B S hS} {T T' : Scheme.{u}
 `AlgebraicGeometry.BigHOver.objOver` lying over two different objects of the site, from a
 morphism of the given schemes commuting with the two given morphisms through a morphism of the
 site. -/
-private def objOverMapOver {A A' : BigHOver B S hS} (a : A ⟶ A') {T T' : Scheme.{u}}
+private def objOverMapOver {A A' : BigHOver B S hS} (a : A ⟶ A') {T T' : AlgebraicGeometry.Scheme.{u}}
     (hT : B.Contains T) (hT' : B.Contains T')
     {β : T ⟶ (BigHOver.toScheme B S hS).obj A} {β' : T' ⟶ (BigHOver.toScheme B S hS).obj A'}
     (m : T ⟶ T') (hm : m ≫ β' = β ≫ (BigHOver.toScheme B S hS).map a) :
@@ -238,7 +240,7 @@ private def objOverMapOver {A A' : BigHOver B S hS} (a : A ⟶ A') {T T' : Schem
 given morphism of schemes. -/
 @[simp]
 private theorem toScheme_map_objOverMapOver {A A' : BigHOver B S hS} (a : A ⟶ A')
-    {T T' : Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
+    {T T' : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
     {β : T ⟶ (BigHOver.toScheme B S hS).obj A} {β' : T' ⟶ (BigHOver.toScheme B S hS).obj A'}
     (m : T ⟶ T') (hm : m ≫ β' = β ≫ (BigHOver.toScheme B S hS).map a) :
     (BigHOver.toScheme B S hS).map (objOverMapOver B S hS a hT hT' m hm) = m := rfl
@@ -255,21 +257,21 @@ private theorem isSheafFor_singleton_of_isCompact_of_flat
     (h2 : BigHOver.IsAffineFlatProperFinitePresentationSheaf B S hS F)
     (h3 : BigHOver.IsAffineAlmostBlowUpSheaf B S hS F) {t : ℕ}
     (IH : ∀ (X Y : BigHOver B S hS) (f : X ⟶ Y),
-      IsAffine ((BigHOver.toScheme B S hS).obj Y) →
-      IsProper ((BigHOver.toScheme B S hS).map f) →
-      Surjective ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y) →
+      AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) →
       FinitePresentation ((BigHOver.toScheme B S hS).map f) →
       ∀ I : Fin (t + 1) → ((BigHOver.toScheme B S hS).obj Y).IdealSheafData,
         IsFlatStratification ((BigHOver.toScheme B S hS).map f) t I →
         Presieve.IsSheafFor F (Presieve.singleton f))
     {X Y : BigHOver B S hS} (f : X ⟶ Y)
-    (haff : IsAffine ((BigHOver.toScheme B S hS).obj Y))
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map f))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map f))
+    (haff : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map f))
     (V : ((BigHOver.toScheme B S hS).obj Y).Opens)
     (hVqc : IsCompact (V : Set ((BigHOver.toScheme B S hS).obj Y)))
-    (hVflat : Flat (pullback.snd ((BigHOver.toScheme B S hS).map f) V.ι))
+    (hVflat : AlgebraicGeometry.Flat (pullback.snd ((BigHOver.toScheme B S hS).map f) V.ι))
     (hstrat : ∀ Zc : ((BigHOver.toScheme B S hS).obj Y).IdealSheafData,
       Disjoint (V : Set ((BigHOver.toScheme B S hS).obj Y))
         (Zc.support : Set ((BigHOver.toScheme B S hS).obj Y)) →
@@ -277,45 +279,45 @@ private theorem isSheafFor_singleton_of_isCompact_of_flat
         IsFlatStratification
           (pullback.snd ((BigHOver.toScheme B S hS).map f) Zc.subschemeι) t J) :
     Presieve.IsSheafFor F (Presieve.singleton f) := by
-  have : IsAffine ((BigHOver.toScheme B S hS).obj Y) := haff
-  have : IsProper ((BigHOver.toScheme B S hS).map f) := hproper
-  have : Surjective ((BigHOver.toScheme B S hS).map f) := hsurj
-  have : LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map f) := hfp.1
-  have : QuasiCompact ((BigHOver.toScheme B S hS).map f) := hfp.2.1
-  have : QuasiSeparated ((BigHOver.toScheme B S hS).map f) := hfp.2.2
+  have : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y) := haff
+  have : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) := hproper
+  have : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) := hsurj
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map f) := hfp.1
+  have : AlgebraicGeometry.QuasiCompact ((BigHOver.toScheme B S hS).map f) := hfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated ((BigHOver.toScheme B S hS).map f) := hfp.2.2
   obtain ⟨Zc, Y', b, X', c, g, hbsq, hcsq, hdisj, hgb, hgflat, hgfp, hgproper, hgsurj⟩ :=
     exists_surjective_of_hasFlatAlmostBlowUpSquarePair ((BigHOver.toScheme B S hS).map f)
       hproper hsurj V
       (hasFlatAlmostBlowUpSquarePair_of_flat ((BigHOver.toScheme B S hS).map f) hfp V hVqc hVflat)
-  have : IsProper b := hbsq.proper
-  have : LocallyOfFinitePresentation b := hbsq.finitePresentation.1
-  have : QuasiCompact b := hbsq.finitePresentation.2.1
-  have : IsProper c := hcsq.proper
-  have : LocallyOfFinitePresentation c := hcsq.finitePresentation.1
-  have : QuasiCompact c := hcsq.finitePresentation.2.1
-  have : Flat g := hgflat
-  have : IsProper g := hgproper
-  have : Surjective g := hgsurj
-  have : LocallyOfFinitePresentation g := hgfp.1
-  have : QuasiCompact g := hgfp.2.1
-  have : QuasiSeparated g := hgfp.2.2
-  have hZcaff : IsAffine Zc.subscheme := isAffine_of_isAffineHom Zc.subschemeι
-  have hYsize : ((BigHOver.toScheme B S hS).obj Y).size < B.cutoff :=
+  have : AlgebraicGeometry.IsProper b := hbsq.proper
+  have : AlgebraicGeometry.LocallyOfFinitePresentation b := hbsq.finitePresentation.1
+  have : AlgebraicGeometry.QuasiCompact b := hbsq.finitePresentation.2.1
+  have : AlgebraicGeometry.IsProper c := hcsq.proper
+  have : AlgebraicGeometry.LocallyOfFinitePresentation c := hcsq.finitePresentation.1
+  have : AlgebraicGeometry.QuasiCompact c := hcsq.finitePresentation.2.1
+  have : AlgebraicGeometry.Flat g := hgflat
+  have : AlgebraicGeometry.IsProper g := hgproper
+  have : AlgebraicGeometry.Surjective g := hgsurj
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g := hgfp.1
+  have : AlgebraicGeometry.QuasiCompact g := hgfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated g := hgfp.2.2
+  have hZcaff : AlgebraicGeometry.IsAffine Zc.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom Zc.subschemeι
+  have hYsize : (AlgebraicGeometry.Scheme.size ((BigHOver.toScheme B S hS).obj Y)) < B.cutoff :=
     ((BigHOver.forget B S hS).obj Y).property
-  have hXsize : ((BigHOver.toScheme B S hS).obj X).size < B.cutoff :=
+  have hXsize : (AlgebraicGeometry.Scheme.size ((BigHOver.toScheme B S hS).obj X)) < B.cutoff :=
     ((BigHOver.forget B S hS).obj X).property
-  have hY'size : Y'.size < B.cutoff :=
+  have hY'size : (AlgebraicGeometry.Scheme.size Y') < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact b hYsize
-  have hX'size : X'.size < B.cutoff :=
+  have hX'size : (AlgebraicGeometry.Scheme.size X') < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact c hXsize
-  have hZsize : Zc.subscheme.size < B.cutoff :=
+  have hZsize : (AlgebraicGeometry.Scheme.size Zc.subscheme) < B.cutoff :=
     Scheme.size_lt_of_isClosedImmersion Zc.subschemeι hYsize
   have hTsize :
-      (pullback ((BigHOver.toScheme B S hS).map f) Zc.subschemeι).size < B.cutoff :=
+      (AlgebraicGeometry.Scheme.size (Limits.pullback ((BigHOver.toScheme B S hS).map f) Zc.subschemeι)) < B.cutoff :=
     Scheme.size_pullback_lt _ _ hXsize hZsize
-  have hEsize : (pullback Zc.subschemeι b).size < B.cutoff :=
+  have hEsize : (AlgebraicGeometry.Scheme.size (Limits.pullback Zc.subschemeι b)) < B.cutoff :=
     Scheme.size_pullback_lt _ _ hZsize hY'size
-  have hDsize : (pullback g (pullback.snd Zc.subschemeι b)).size < B.cutoff :=
+  have hDsize : (AlgebraicGeometry.Scheme.size (Limits.pullback g (pullback.snd Zc.subschemeι b))) < B.cutoff :=
     Scheme.size_pullback_lt _ _ hX'size hEsize
   have hTsq : IsPullback (pullback.fst ((BigHOver.toScheme B S hS).map f) Zc.subschemeι)
       (pullback.snd ((BigHOver.toScheme B S hS).map f) Zc.subschemeι)
@@ -332,8 +334,8 @@ private theorem isSheafFor_singleton_of_isCompact_of_flat
     rw [← hgb]
     exact hDsq.paste_horiz hEsq
   obtain ⟨dt, hdtfT, hdttx, hXsq⟩ :
-      ∃ dt : pullback g (pullback.snd Zc.subschemeι b) ⟶
-          pullback ((BigHOver.toScheme B S hS).map f) Zc.subschemeι,
+      ∃ dt : Limits.pullback g (pullback.snd Zc.subschemeι b) ⟶
+          Limits.pullback ((BigHOver.toScheme B S hS).map f) Zc.subschemeι,
         dt ≫ pullback.snd ((BigHOver.toScheme B S hS).map f) Zc.subschemeι =
             pullback.snd g (pullback.snd Zc.subschemeι b) ≫ pullback.fst Zc.subschemeι b ∧
           dt ≫ pullback.fst ((BigHOver.toScheme B S hS).map f) Zc.subschemeι =
@@ -390,16 +392,16 @@ private theorem isSheafFor_singleton_of_isCompact_of_flat
         (Zc.comapIso_inv_subschemeι ((BigHOver.toScheme B S hS).map f))⟩ hXsq
   · exact isSheafFor_singleton_of_flat B S hS F hZ h2 go hgflat hgproper hgsurj hgfp
   · exact (isSheafFor_singleton_of_flat B S hS F hZ h2 dgo
-      (inferInstance : Flat (pullback.snd g (pullback.snd Zc.subschemeι b)))
-      (inferInstance : IsProper (pullback.snd g (pullback.snd Zc.subschemeι b)))
-      (inferInstance : Surjective (pullback.snd g (pullback.snd Zc.subschemeι b)))
+      (inferInstance : AlgebraicGeometry.Flat (pullback.snd g (pullback.snd Zc.subschemeι b)))
+      (inferInstance : AlgebraicGeometry.IsProper (pullback.snd g (pullback.snd Zc.subschemeι b)))
+      (inferInstance : AlgebraicGeometry.Surjective (pullback.snd g (pullback.snd Zc.subschemeι b)))
       (⟨inferInstance, inferInstance, inferInstance⟩ :
         FinitePresentation (pullback.snd g (pullback.snd Zc.subschemeι b)))).isSeparatedFor
   · exact IH To Zo fTo hZcaff
       (inferInstance :
-        IsProper (pullback.snd ((BigHOver.toScheme B S hS).map f) Zc.subschemeι))
+        AlgebraicGeometry.IsProper (pullback.snd ((BigHOver.toScheme B S hS).map f) Zc.subschemeι))
       (inferInstance :
-        Surjective (pullback.snd ((BigHOver.toScheme B S hS).map f) Zc.subschemeι))
+        AlgebraicGeometry.Surjective (pullback.snd ((BigHOver.toScheme B S hS).map f) Zc.subschemeι))
       (⟨inferInstance, inferInstance, inferInstance⟩ :
         FinitePresentation (pullback.snd ((BigHOver.toScheme B S hS).map f) Zc.subschemeι))
       J hJ
@@ -418,9 +420,9 @@ public theorem isSheafFor_singleton_of_isFlatStratification
     (h2 : BigHOver.IsAffineFlatProperFinitePresentationSheaf B S hS F)
     (h3 : BigHOver.IsAffineAlmostBlowUpSheaf B S hS F) (t : ℕ) :
     ∀ (X Y : BigHOver B S hS) (f : X ⟶ Y),
-      IsAffine ((BigHOver.toScheme B S hS).obj Y) →
-      IsProper ((BigHOver.toScheme B S hS).map f) →
-      Surjective ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y) →
+      AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) →
       FinitePresentation ((BigHOver.toScheme B S hS).map f) →
       ∀ I : Fin (t + 1) → ((BigHOver.toScheme B S hS).obj Y).IdealSheafData,
         IsFlatStratification ((BigHOver.toScheme B S hS).map f) t I →
@@ -437,30 +439,30 @@ public theorem isSheafFor_singleton_of_isFlatStratification
     exact fun x _ ↦ ⟨hYne.some, hXsub.elim _ _, fun y _ ↦ hYsub.elim _ _⟩
   | succ t IH =>
     intro X Y f haff hproper hsurj hfp I hI
-    have : IsAffine ((BigHOver.toScheme B S hS).obj Y) := haff
-    have : IsProper ((BigHOver.toScheme B S hS).map f) := hproper
-    have : Surjective ((BigHOver.toScheme B S hS).map f) := hsurj
-    have : LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map f) := hfp.1
-    have : QuasiCompact ((BigHOver.toScheme B S hS).map f) := hfp.2.1
-    have : QuasiSeparated ((BigHOver.toScheme B S hS).map f) := hfp.2.2
+    have : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y) := haff
+    have : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) := hproper
+    have : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) := hsurj
+    have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map f) := hfp.1
+    have : AlgebraicGeometry.QuasiCompact ((BigHOver.toScheme B S hS).map f) := hfp.2.1
+    have : AlgebraicGeometry.QuasiSeparated ((BigHOver.toScheme B S hS).map f) := hfp.2.2
     have ⟨hthick, hft, _, _, hflat⟩ := hI
     have hKfp : FinitePresentation (I 0).subschemeι :=
       (finitePresentation_subschemeι_iff_isFiniteType (I 0)).mpr (hft 0)
-    have hYsize : ((BigHOver.toScheme B S hS).obj Y).size < B.cutoff :=
+    have hYsize : (AlgebraicGeometry.Scheme.size ((BigHOver.toScheme B S hS).obj Y)) < B.cutoff :=
       ((BigHOver.forget B S hS).obj Y).property
-    have hXsize : ((BigHOver.toScheme B S hS).obj X).size < B.cutoff :=
+    have hXsize : (AlgebraicGeometry.Scheme.size ((BigHOver.toScheme B S hS).obj X)) < B.cutoff :=
       ((BigHOver.forget B S hS).obj X).property
-    have hKsize : (I 0).subscheme.size < B.cutoff :=
+    have hKsize : (AlgebraicGeometry.Scheme.size (I 0).subscheme) < B.cutoff :=
       Scheme.size_lt_of_isClosedImmersion (I 0).subschemeι hYsize
     have hPsize :
-        (pullback ((BigHOver.toScheme B S hS).map f) (I 0).subschemeι).size < B.cutoff :=
+        (AlgebraicGeometry.Scheme.size (Limits.pullback ((BigHOver.toScheme B S hS).map f) (I 0).subschemeι)) < B.cutoff :=
       Scheme.size_pullback_lt _ _ hXsize hKsize
-    have hKaff : IsAffine (I 0).subscheme := isAffine_of_isAffineHom (I 0).subschemeι
+    have hKaff : AlgebraicGeometry.IsAffine (I 0).subscheme := AlgebraicGeometry.isAffine_of_isAffineHom (I 0).subschemeι
     have hbcproper :
-        IsProper (pullback.snd ((BigHOver.toScheme B S hS).map f) (I 0).subschemeι) :=
+        AlgebraicGeometry.IsProper (pullback.snd ((BigHOver.toScheme B S hS).map f) (I 0).subschemeι) :=
       inferInstance
     have hbcsurj :
-        Surjective (pullback.snd ((BigHOver.toScheme B S hS).map f) (I 0).subschemeι) :=
+        AlgebraicGeometry.Surjective (pullback.snd ((BigHOver.toScheme B S hS).map f) (I 0).subschemeι) :=
       inferInstance
     have hbcfp :
         FinitePresentation
@@ -480,26 +482,26 @@ public theorem isSheafFor_singleton_of_isFlatStratification
       simp only [Fin.castSucc_zero, Fin.succ_zero_eq_one] at hflat0
       refine isSheafFor_singleton_of_isCompact_of_flat B S hS F hZ h2 h3 IH _ hKaff hbcproper
         hbcsurj hbcfp ((I 0).subschemeι ⁻¹ᵁ (I 1).support.compl) hI.isCompact_stratum
-        (MorphismProperty.pullbackSnd_of_comm (P := @Flat)
+        (CategoryTheory.MorphismProperty.pullbackSnd_of_comm (P := @AlgebraicGeometry.Flat)
           ((BigHOver.toScheme B S hS).map f) _ (I 0).subschemeι (𝟙 _) _
           (Category.id_comp _) hflat0) ?_
       intro Zc hdisj
       have hbot : (I 0).comap (I 0).subschemeι = ⊥ := by
         change (pullback.fst (I 0).subschemeι (I 0).subschemeι).ker = ⊥
-        exact Scheme.Hom.ker_eq_bot_of_isIso _
+        exact AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso _
       have hcomapK : IsFlatStratification
           (pullback.snd ((BigHOver.toScheme B S hS).map f) (I 0).subschemeι) (t' + 2)
           (fun k ↦ (I k).comap (I 0).subschemeι) :=
-        hI.comap (I 0) (by simp [hbot, Scheme.IdealSheafData.support_bot])
+        hI.comap (I 0) (by simp [hbot, AlgebraicGeometry.Scheme.IdealSheafData.support_bot])
       refine ⟨_, (hcomapK.comap Zc
-        (by simp [hbot, Scheme.IdealSheafData.support_bot])).succ ?_⟩
+        (by simp [hbot, AlgebraicGeometry.Scheme.IdealSheafData.support_bot])).succ ?_⟩
       rw [Set.eq_univ_iff_forall]
       intro w
       have hw : Zc.subschemeι w ∈ (Zc.support : Set _) := by
-        rw [← Scheme.IdealSheafData.range_subschemeι]
+        rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
         exact Set.mem_range_self w
       have hnot := Set.disjoint_right.mp hdisj hw
-      simp only [Scheme.IdealSheafData.support_comap,
+      simp only [AlgebraicGeometry.Scheme.IdealSheafData.support_comap,
         TopologicalSpace.Closeds.coe_preimage, Set.mem_preimage] at hnot ⊢
       by_contra hcon
       exact hnot hcon
@@ -517,13 +519,13 @@ public theorem isAffineProperFinitePresentationSheaf_of_conditions
     (h3 : BigHOver.IsAffineAlmostBlowUpSheaf B S hS F) :
     BigHOver.IsAffineProperFinitePresentationSheaf B S hS F := by
   intro Yo Xo f haff hproper hsurj hfp
-  have : IsAffine ((BigHOver.toScheme B S hS).obj Yo) := haff
-  have : QuasiCompact ((BigHOver.toScheme B S hS).map f) := hfp.2.1
-  have : QuasiSeparated ((BigHOver.toScheme B S hS).map f) := hfp.2.2
+  have : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Yo) := haff
+  have : AlgebraicGeometry.QuasiCompact ((BigHOver.toScheme B S hS).map f) := hfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated ((BigHOver.toScheme B S hS).map f) := hfp.2.2
   have : CompactSpace ((BigHOver.toScheme B S hS).obj Xo) :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigHOver.toScheme B S hS).map f)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigHOver.toScheme B S hS).map f)
   have : QuasiSeparatedSpace ((BigHOver.toScheme B S hS).obj Xo) :=
-    quasiSeparatedSpace_of_quasiSeparated ((BigHOver.toScheme B S hS).map f)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((BigHOver.toScheme B S hS).map f)
   obtain ⟨t, I, hI⟩ :=
     (hasFlatStratification_iff ((BigHOver.toScheme B S hS).map f)).mp
       (HasFlatStratification.of_finitePresentation ((BigHOver.toScheme B S hS).map f) hfp)
@@ -568,3 +570,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

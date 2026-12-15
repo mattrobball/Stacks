@@ -132,9 +132,10 @@ The identification of `ε⁻¹` with ph sheafification is read off the same comp
 * [Stacks Project, Tag 0DBU](https://stacks.math.columbia.edu/tag/0DBU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
@@ -242,6 +243,7 @@ end ChangeOfTopology
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The fppf covering families of the category of a chosen big ph site -/
 
@@ -250,7 +252,7 @@ image presieve in the fppf precoverage of all schemes. -/
 public theorem isFppfCovering_iff_presieve₀_map {κ : Cardinal.{u}}
     (E : Covering.{u + 1, u, u + 1} (SchemeBelow κ)) :
     IsFppfCovering E ↔ (E.2.map (schemeBelowInclusion κ)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((schemeBelowInclusion κ).obj E.1) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((schemeBelowInclusion κ).obj E.1) := by
   rw [PreZeroHypercover.presieve₀_map]
   exact Iff.rfl
 
@@ -282,10 +284,10 @@ public theorem phFppfCovering_isSite (B : BigPHSite.{u}) :
     IsSite (fun E : Covering B.Schemes ↦ B.IsCovering E ∧ IsFppfCovering E) := by
   have heq : (fun E : Covering B.Schemes ↦ B.IsCovering E ∧ IsFppfCovering E) =
       (fun E : Covering B.Schemes ↦ B.IsCovering E ∧
-        (E.2.map B.inclusion).presieve₀ ∈ Scheme.fppfPrecoverage (B.inclusion.obj E.1)) :=
+        (E.2.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj E.1)) :=
     funext fun E ↦ propext (and_congr_right' (isFppfCovering_iff_presieve₀_map E))
   rw [heq]
-  exact isSite_and_precoverage B.inclusion B.IsCovering Scheme.fppfPrecoverage B.isSite
+  exact isSite_and_precoverage B.inclusion B.IsCovering AlgebraicGeometry.Scheme.fppfPrecoverage B.isSite
 
 /-- Every fppf covering of the underlying category of a big ph site is combinatorially
 equivalent to one of the site's chosen coverings, which is then again fppf. -/
@@ -295,7 +297,7 @@ public theorem phFppfCovering_has_representative (B : BigPHSite.{u}) (E : Coveri
       (B.IsCovering E' ∧ IsFppfCovering E') ∧ Covering.CombEquiv E E' := by
   obtain ⟨E', hB, hCE⟩ := B.covering_representative E (isPHCoveringInCutoff_of_isFppfCovering E hE)
   exact ⟨E', ⟨hB, (isFppfCovering_iff_presieve₀_map E').mpr
-    ((map_mem_iff_of_combEquiv B.inclusion Scheme.fppfPrecoverage hCE).mp
+    ((map_mem_iff_of_combEquiv B.inclusion AlgebraicGeometry.Scheme.fppfPrecoverage hCE).mp
       ((isFppfCovering_iff_presieve₀_map E).mp hE))⟩, hCE⟩
 
 /-! ### The fppf site on the category of a chosen big ph site -/
@@ -306,7 +308,7 @@ coverings, so its underlying category is literally that of the ph site and the t
 live on one category.  This is the "suitable choice of sites" of Stacks 03FF which the
 comparison of Stacks 0DBU needs. -/
 public abbrev phAssociatedBigFppfSite (B : BigPHSite.{u}) : BigFppfSite.{u} := by
-  letI : Small.{u} (∅ : Set Scheme.{u}) := inferInstance
+  letI : Small.{u} (∅ : Set AlgebraicGeometry.Scheme.{u}) := inferInstance
   letI : Small.{u + 1} (∅ : Set (Covering B.Schemes)) := inferInstance
   have hpred : (fun E : Covering B.Schemes ↦ B.IsCovering E ∧ IsFppfCovering E) =
       CovBounded (IsFppfCovering (κ := B.cutoff)) B.coveringBound :=
@@ -357,7 +359,7 @@ an object of the slice over `X` is a ph covering sieve there; this is what makes
 functor continuous. -/
 public theorem bigFppfOverTopology_le_bigPHOverTopology (B : BigPHSite.{u}) (X : B.Schemes) :
     BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property ≤ B.topology.over X :=
-  GrothendieckTopology.over_le_over_of_le (phAssociatedFppfTopology_le_phTopology B) X
+  CategoryTheory.GrothendieckTopology.over_le_over_of_le (phAssociatedFppfTopology_le_phTopology B) X
 
 /-! ### The comparison `ε` -/
 
@@ -369,7 +371,7 @@ public theorem phToFppf_isContinuous (B : BigPHSite.{u}) (X : B.Schemes) :
     (𝟭 (Over X)).IsContinuous
       (BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property)
       (B.topology.over X) :=
-  Functor.isContinuous_id_of_le _ _ (bigFppfOverTopology_le_bigPHOverTopology B X)
+  CategoryTheory.Functor.isContinuous_id_of_le _ _ (bigFppfOverTopology_le_bigPHOverTopology B X)
 
 /-- **The comparison `ε : (Sch/S)_ph ⟶ (Sch/S)_fppf` of Stacks 0DBU**: the morphism of topoi
 which Stacks 00XC attaches to the identity functor of the common slice category, read from the
@@ -384,7 +386,7 @@ public def phToBigFppfMorphism (B : BigPHSite.{u}) (X : B.Schemes) :
       (Sheaf (B.topology.over X) (Type (u + 1)))
       (Sheaf (BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property) (Type (u + 1))) :=
   haveI := phToFppf_isContinuous B X
-  changeOfTopologyMorphism (Over X)
+  CategoryTheory.changeOfTopologyMorphism (Over X)
     (BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property) (B.topology.over X)
 
 /-- **The exactness condition of Stacks 00X1 for `ε`**: the inverse image of `ε` is left exact.
@@ -407,7 +409,7 @@ sheaves of sets is left exact.  So it is a morphism of sites `(Sch/S)_ph ⟶ (Sc
 public theorem phToFppf_isMorphismOfSites (B : BigPHSite.{u}) (X : B.Schemes) :
     IsMorphismOfSites.{u + 1} (𝟭 (Over X))
       (BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property) (B.topology.over X) :=
-  changeOfTopology_isMorphismOfSites (Over X)
+  CategoryTheory.changeOfTopology_isMorphismOfSites (Over X)
     (BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property) (B.topology.over X)
     (bigFppfOverTopology_le_bigPHOverTopology B X)
 
@@ -423,7 +425,7 @@ public theorem phToBigFppf_pushforward_comp_sheafToPresheaf (B : BigPHSite.{u})
           (Type (u + 1)) =
       sheafToPresheaf (B.topology.over X) (Type (u + 1)) :=
   have := phToFppf_isContinuous B X
-  changeOfTopologyMorphism_pushforward_comp_sheafToPresheaf (Over X)
+  CategoryTheory.changeOfTopologyMorphism_pushforward_comp_sheafToPresheaf (Over X)
     (BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property) (B.topology.over X)
 
 /-- **Stacks 0DBU: `ε⁻¹` associates to an fppf sheaf its ph sheafification.** The inverse image
@@ -442,7 +444,7 @@ public def phToBigFppf_inverseImageIso (B : BigPHSite.{u}) (X : B.Schemes) :
           (Type (u + 1)) ⋙
         presheafToSheaf (B.topology.over X) (Type (u + 1)) :=
   haveI := phToFppf_isContinuous B X
-  changeOfTopologyMorphism_inverseImageIso (Over X)
+  CategoryTheory.changeOfTopologyMorphism_inverseImageIso (Over X)
     (BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property) (B.topology.over X)
 
 /-! ### The comparisons with the coarser topologies, by composition
@@ -466,7 +468,7 @@ public theorem chosenTopology_le_topology (B : BigFppfSite.{u})
 public theorem chosenOverTopology_le_bigFppfOverTopology (B : BigFppfSite.{u})
     (P : Covering B.Schemes → Prop) (hP : ∀ E, P E → B.IsCovering E) (X : B.Schemes) :
     (B.chosenPrecoverage P).toGrothendieck.over X ≤ B.topology.over X :=
-  GrothendieckTopology.over_le_over_of_le (chosenTopology_le_topology B P hP) X
+  CategoryTheory.GrothendieckTopology.over_le_over_of_le (chosenTopology_le_topology B P hP) X
 
 /-- **The comparison of the ph topology with a coarser topology, by composition.** Given a
 topology on the common slice category coarser than the associated fppf topology, composing the
@@ -476,8 +478,8 @@ public def phToCoarserMorphism (B : BigPHSite.{u}) (X : B.Schemes)
     (J : GrothendieckTopology (Over X))
     (hJ : J ≤ BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property) :
     MorphismOfTopoi (Sheaf (B.topology.over X) (Type (u + 1))) (Sheaf J (Type (u + 1))) :=
-  haveI := Functor.isContinuous_id_of_le J _ hJ
-  (changeOfTopologyMorphism (Over X) J
+  haveI := CategoryTheory.Functor.isContinuous_id_of_le J _ hJ
+  (CategoryTheory.changeOfTopologyMorphism (Over X) J
       (BigFppfOver.topology (phAssociatedBigFppfSite B) X.obj X.property)).comp
     (phToBigFppfMorphism B X)
 
@@ -601,3 +603,4 @@ public theorem phToSyntomic_pushforward_comp_sheafToPresheaf (B : BigPHSite.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

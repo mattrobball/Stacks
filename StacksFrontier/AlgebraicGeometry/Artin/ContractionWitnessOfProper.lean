@@ -56,39 +56,41 @@ known to have a cartesian completion square, and this lemma is what makes it a w
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ContractionWitnessOfProper
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_ContractionWitnessOfProper
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 /-- Pullbacks of fppf sheaves (instance search times out without this shortcut). -/
 local instance hasPullbacks_fppfSheaf_ContractionWitnessOfProper
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks (FormalSpace.FppfSheaf B S hS) := inferInstance
 
 local instance (priority := high) hasPullback_fppfSheaf_ContractionWitnessOfProper
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : FormalSpace.FppfSheaf B S hS} (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism `j : U ⟶ V'` over `U ⟶ V` is the identification of `U` with the fibre product
 `U ×_V V'` as soon as the second projection of that fibre product is an isomorphism. -/
@@ -137,7 +139,7 @@ modifications `Y_{/Z} ⟶ V'_{/Z}` given by `(q_{/Z}, y_{/Z})` comes from a morp
 over `V` (Stacks 0GDR); and `y` together with the projection `V'_{/Z} ⟶ X'_{/T'}` glues along the
 proper modification `h` to `x' : V' ⟶ X'` (Stacks 0GI3). -/
 theorem nonempty_compatibilityWitness_of_isProper {V : BigFppfOver B S hS}
-    (hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z)
     (u : (Space.openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).toFunctor ⟶ c.U'.toFunctor)
     (xhat : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ c.W)
@@ -167,14 +169,14 @@ theorem nonempty_compatibilityWitness_of_isProper {V : BigFppfOver B S hS}
     FormalSpace.exists_isProper_completion_iso_of_isFormalModification hVsp hVN' Z hZ h𝔣
   -- the morphism `Y_{/Z} ⟶ V_{/Z} ×_W X'_{/T'}` given by `(y_{/Z}, q_{/Z})`
   let κ : Space.completionSheaf B S hS Y (Space.pointsMap B S hS Y q ⁻¹' Z) ⟶
-      pullback c.g xhat :=
+      Limits.pullback c.g xhat :=
     pullback.lift (Space.completionSheafRestrict B S hS y _ c.T' hT)
       (Space.completionSheafRestrict B S hS q _ Z (fun _ hz => hz)) hformal.symm
   have hκ : κ ≫ pullback.snd c.g xhat = Space.completionSheafMap B S hS q Z := by
     rw [pullback.lift_snd]
     exact Space.completionSheafRestrict_self B S hS q Z _
   let eL : Space.completionSheaf B S hS V₃ (Space.pointsMap B S hS V₃ p ⁻¹' Z) ≅
-      pullback c.g xhat :=
+      Limits.pullback c.g xhat :=
     (Over.forget _).mapIso e
   have heinv : eL.inv ≫ eL.hom = 𝟙 _ := eL.inv_hom_id
   have hehom : eL.hom ≫ pullback.snd c.g xhat = Space.completionSheafMap B S hS p Z :=
@@ -358,3 +360,4 @@ theorem completionSheafRestrict_comp_xhat_eq_of_hom {V : BigFppfOver B S hS}
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

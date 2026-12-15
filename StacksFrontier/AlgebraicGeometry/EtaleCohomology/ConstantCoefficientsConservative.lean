@@ -61,15 +61,17 @@ vanishing over a slice is obtained from the unchanged sections instead.
 * [Stacks Project, Tag 09BI](https://stacks.math.columbia.edu/tag/09BI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
+attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 /-- A left adjoint is injective on a hom set whose target has an invertible unit, the unit being
@@ -240,7 +242,7 @@ instance moduleSheafOverConstantCoefficientsFunctor_faithful :
 /-- **The change of coefficients is conservative.** It is faithful, hence reflects monomorphisms
 and epimorphisms, and the category of sheaves of `Λ`-modules is balanced. -/
 theorem isIso_of_isIso_map_moduleSheafOverConstantCoefficients
-    [Balanced (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))]
+    [CategoryTheory.Balanced (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))]
     {M N : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)} (f : M ⟶ N)
     (h : IsIso ((moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ).map f)) :
     IsIso f := by
@@ -249,3 +251,4 @@ theorem isIso_of_isIso_map_moduleSheafOverConstantCoefficients
 end AlgebraicGeometry
 
 end
+end Stacks

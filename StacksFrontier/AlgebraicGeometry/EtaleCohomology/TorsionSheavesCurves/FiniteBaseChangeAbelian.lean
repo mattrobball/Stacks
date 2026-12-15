@@ -52,7 +52,7 @@ there for a square of a big étale site, applied to a big étale site containing
 theorem isIso_etaleAbelianBaseChange_of_isFinite_of_isPullback_succUniverse {X X' Y Y' : Scheme.{u}}
     (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y') (sq : IsPullback g' f' f g)
     [IsFinite f] : IsIso (etaleAbelianBaseChange.{u, u + 1} f g g' f' sq.w) := by
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small ({X, X', Y, Y'} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({X, X', Y, Y'} : Set Scheme.{u})
   have hX := hB X (by simp)
   have hX' := hB X' (by simp)
   have hY := hB Y (by simp)

@@ -38,14 +38,16 @@ local isomorphisms between the restrictions of `G N` and of `T` are glued by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (p : ℕ) [Fact p.Prime] {X X' Z E : Scheme.{u}}
+variable (p : ℕ) [Fact p.Prime] {X X' Z E : AlgebraicGeometry.Scheme.{u}}
   (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z)
@@ -134,3 +136,4 @@ theorem mem_essImage_frobeniusColimitVectorBundlesComparison_of_cover {J : Type 
   exact ⟨N, nonempty_iso_of_frobeniusColimitLocRestrict p b z q e hX' hZ hE hw V hV _ T lam hι⟩
 
 end AlgebraicGeometry
+end Stacks

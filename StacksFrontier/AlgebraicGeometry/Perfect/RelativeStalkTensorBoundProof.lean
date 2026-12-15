@@ -58,28 +58,30 @@ that the sheaf-level form of Stacks 0ATN (3) asks for in the proof of Stacks 0E3
 * [Stacks Project, Lemma 48.28.11 (Tag 0E30)](https://stacks.math.columbia.edu/tag/0E30)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory StrictlyPerfect TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory StrictlyPerfect _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [CommRing A]
 
 /-- **The canonical derived tensor product with a K-flat right factor.** If `P` is K-flat, the
 derived tensor product of `X` and `P` is computed by the total tensor complex `X ⊗ P`, for any
 `X`: a K-flat resolution `X' ⟶ X` stays a quasi-isomorphism after tensoring with `P`. -/
-def canonicalTensorQIsoOfKFlatRight (X P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+def canonicalTensorQIsoOfKFlatRight (X P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (KFlat P)) :
     ((canonicalDerivedTensorProduct A).tensor.obj (DerivedCategory.Q.obj X)).obj
       (DerivedCategory.Q.obj P) ≅ DerivedCategory.Q.obj (X ⊗ P) :=
   let h := CochainComplex.KFlat.exists_kFlat_resolution.{u, u} X
   let X' := h.choose
   let q : X' ⟶ X := h.choose_spec.choose
-  have hX' : X'.KFlat := h.choose_spec.choose_spec.1
+  have hX' : (KFlat X') := h.choose_spec.choose_spec.1
   have hq : QuasiIso q := h.choose_spec.choose_spec.2.2.1
   have hqP : QuasiIso (q ▷ P) := StacksDraft.TorAmplitude.quasiIso_tensorRight_map hP q
   have h₁ : IsIso (DerivedCategory.Q.map q) := by
@@ -112,13 +114,13 @@ local instance (priority := 10000) preservesFiniteColimits_restrictScalars_stalk
 /-- **The canonical derived tensor product with a K-flat left factor.** If `P` is K-flat, the
 derived tensor product of `P` and `X` is computed by the total tensor complex `P ⊗ X`, for any
 `X`. -/
-def canonicalTensorQIsoOfKFlatLeft (P X : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+def canonicalTensorQIsoOfKFlatLeft (P X : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (KFlat P)) :
     ((canonicalDerivedTensorProduct A).tensor.obj (DerivedCategory.Q.obj P)).obj
       (DerivedCategory.Q.obj X) ≅ DerivedCategory.Q.obj (P ⊗ X) :=
   let h := CochainComplex.KFlat.exists_kFlat_resolution.{u, u} X
   let X' := h.choose
   let q : X' ⟶ X := h.choose_spec.choose
-  have hX' : X'.KFlat := h.choose_spec.choose_spec.1
+  have hX' : (KFlat X') := h.choose_spec.choose_spec.1
   have hq : QuasiIso q := h.choose_spec.choose_spec.2.2.1
   have hPq : QuasiIso (P ◁ q) := quasiIso_tleftCochain_map_of_kFlat P hP q hq
   have h₁ : IsIso (DerivedCategory.Q.map q) := by
@@ -143,7 +145,7 @@ theorem isGE_canonicalTensor_of_hasTorAmplitudeCanonical (K L : DerivedCategory 
   have := hLE
   have := hGE
   have : ∀ n : ℤ, Module.Flat A (E.X n) := hflat
-  have hE : E.KFlat := CochainComplex.KFlat.kFlat_of_flat.{u, u} E d
+  have hE : (KFlat E) := CochainComplex.KFlat.kFlat_of_flat.{u, u} E d
   obtain ⟨L', hL', ⟨eL⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isGE L b
   have := hL'
   have : (E ⊗ L').IsStrictlyGE (a + b) :=
@@ -159,7 +161,7 @@ variable {B : Type u} [CommRing B] (φ : A →+* B)
 `φ : A →+* B`, a K-flat complex `L` of `B`-modules and a K-flat complex `P` of `A`-modules,
 restriction of scalars carries `L ⊗ᴸ_B (B ⊗_A P)` to `L ⊗ᴸ_A P`. -/
 def restrictScalarsTensorExtendScalarsIso (L : CochainComplex (ModuleCat.{u} B) ℤ)
-    (hL : L.KFlat) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (hL : (KFlat L)) (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (KFlat P)) :
     (ModuleCat.restrictScalars φ).mapDerivedCategory.obj
       (((canonicalDerivedTensorProduct B).tensor.obj (DerivedCategory.Q.obj L)).obj
         (DerivedCategory.Q.obj ((CochainComplex.extendScalarsLarge.{u, u, u} φ).obj P))) ≅
@@ -178,12 +180,13 @@ def restrictScalarsTensorExtendScalarsIso (L : CochainComplex (ModuleCat.{u} B) 
 end CochainComplex.DerivedTensor
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] StacksDraft.StalkTensor.commRing_stalk
 
 section StalkSpellings
 
-variable {Z : Scheme.{u}} (z : Z)
+variable {Z : AlgebraicGeometry.Scheme.{u}} (z : Z)
 
 /-- The stalk over the local ring `𝒪_{Z,z}`, with scalars restricted along
 `ringCatStalkRingEquiv`, is the stalk over the `RingCat`-valued stalk of the ring sheaf:
@@ -212,7 +215,7 @@ def extendScalarsSymmIsoRestrictScalars {B B' : Type u} [CommRing B] [CommRing B
   (ModuleCat.extendRestrictScalarsAdj.{u, u, u} e.symm.toRingHom).leftAdjointUniq
     (ModuleCat.restrictScalarsEquivalenceOfRingEquiv e).toAdjunction
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) (y : Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (y : Y)
 
 /-- The ring map `𝒪_{X, f y} ⟶ 𝒪_{Y,y}` landing in the `RingCat`-valued stalk of `𝒪_Y`. -/
 abbrev stalkMapRingCat : ToType (X.presheaf.stalk (f.base y)) →+*
@@ -224,7 +227,7 @@ abbrev stalkMapRingCat : ToType (X.presheaf.stalk (f.base y)) →+*
 `𝒪_X`-module, over the `RingCat`-valued stalk of `𝒪_Y`, is the base change of its stalk over the
 local ring `𝒪_{X, f y}` along `stalkMapRingCat`. -/
 def pullbackStalkRingCatIso :
-    Scheme.Modules.pullback f ⋙ AlgebraicGeometry.SheafOfModules.stalkFunctor Y.ringCatSheaf y ≅
+    AlgebraicGeometry.Scheme.Modules.pullback f ⋙ AlgebraicGeometry.SheafOfModules.stalkFunctor Y.ringCatSheaf y ≅
       Stacks.ModuleSkyscraper.modulesStalkFunctor X (f.base y) ⋙
         ModuleCat.extendScalars.{u, u, u} (stalkMapRingCat f y) :=
   Functor.isoWhiskerLeft _ (restrictScalarsModulesStalkIso y).symm ≪≫
@@ -253,7 +256,7 @@ theorem isGE_mapDerivedCategory_obj_of_isGE {C D : Type*} [Category C] [Category
     (hK : K.IsGE n) : (F.mapDerivedCategory.obj K).IsGE n := by
   rw [DerivedCategory.isGE_iff] at hK ⊢
   intro i hi
-  exact (F.map_isZero (hK i hi)).of_iso ((F.mapDerivedCategoryHomologyIso i).app K)
+  exact (F.map_isZero (hK i hi)).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app K)
 
 /-- An exact functor reflecting zero objects reflects lower bounds on cohomology. -/
 theorem isGE_of_isGE_mapDerivedCategory_obj {C D : Type*} [Category C] [Category D] [Abelian C]
@@ -263,7 +266,7 @@ theorem isGE_of_isGE_mapDerivedCategory_obj {C D : Type*} [Category C] [Category
     (hK : (F.mapDerivedCategory.obj K).IsGE n) : K.IsGE n := by
   rw [DerivedCategory.isGE_iff] at hK ⊢
   intro i hi
-  exact hF _ ((hK i hi).of_iso ((F.mapDerivedCategoryHomologyIso i).app K).symm)
+  exact hF _ ((hK i hi).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app K).symm)
 
 /-- Restriction of scalars reflects zero modules: it does not change the underlying group. -/
 theorem isZero_of_isZero_restrictScalars {R S : Type u} [Ring R] [Ring S] (φ : R →+* S)
@@ -293,7 +296,7 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A K-flat complex of `𝒪_X`-modules representing an object of `D(𝒪_X)`. -/
 def kFlatRep (K : DerivedCategory X.Modules) : CochainComplex X.Modules ℤ :=
@@ -314,7 +317,7 @@ def kFlatRepIso (K : DerivedCategory X.Modules) : DerivedCategory.Q.obj (kFlatRe
       ((DerivedCategory.isIso_Q_map_iff_quasiIso _ _).mpr h.choose_spec.2.2.1) ≪≫
     DerivedCategory.Q.objObjPreimageIso K
 
-variable {Y : Scheme.{u}} (f : Y ⟶ X) (y : Y)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (y : Y)
 
 /-- **The derived stalk of a derived pullback, over the `RingCat`-valued stalk.** At a K-flat
 representative `P` of `K`, the stalk at `y` of `Lf^*K` is the base change along
@@ -435,7 +438,7 @@ def restrictScalarsCompDerivedIso {R₁ R₂ R₃ : Type u} [Ring R₁] [Ring R�
     (ModuleCat.restrictScalars.{u} gf).mapDerivedCategory.obj N ≅
       (ModuleCat.restrictScalars.{u} f).mapDerivedCategory.obj
         ((ModuleCat.restrictScalars.{u} g).mapDerivedCategory.obj N) :=
-  ((Functor.mapDerivedCategoryCompIsoOfCompIso
+  ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
     (ModuleCat.restrictScalarsComp'.{u} f g gf h).symm).app N).symm
 
 /-- **The pointwise Tor bound of a composite** (the hypothesis of
@@ -443,13 +446,13 @@ def restrictScalarsCompDerivedIso {R₁ R₂ R₃ : Type u} [Ring R₁] [Ring R�
 stalk projection formula `stalkDerivedTensorDerivedPullbackIso`, the stalk of `M ⊗ᴸ Lf^*K` at
 `y`, read over `𝒪_{X, f y}`, is `M_y ⊗ᴸ_{𝒪_{X, f y}} K_{f y}`, and Stacks 0B66 along
 `𝒪_{S, g (f y)} ⟶ 𝒪_{X, f y}` adds the two Tor-amplitude intervals. -/
-theorem relativeStalkTensorBound {S : Scheme.{u}} (g : X ⟶ S)
+theorem relativeStalkTensorBound {S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S)
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct Y.toRingedSpace.sheaf) :
     RelativeStalkTensorBound g f T := by
   intro K M y a b c d hM hK
   have hring : (SemilinearStalk.commStalkRingEquiv Y.presheaf y).symm.toRingHom.comp
       ((f ≫ g).stalkMap y).hom = (stalkMapRingCat f y).comp (g.stalkMap (f.base y)).hom := by
-    rw [Scheme.Hom.stalkMap_comp]; rfl
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]; rfl
   have hL := StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_restrictScalars_derivedTensor
     (g.stalkMap (f.base y)).hom _ _ c d a b hM
     (AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
@@ -467,7 +470,7 @@ open Stacks.Cohomology.DerivedInternalHomPullback Stacks.Cohomology.HigherDirect
 
 attribute [local implicit_reducible] structureSheafRing
 
-variable {X' X : Scheme.{u}}
+variable {X' X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A Tor-amplitude bound over the target bounds tensor products with pullbacks below.** Let
 `h : X' ⟶ X` be a morphism of schemes and `U ⊆ X'` an open on which `F` has Tor amplitude in
@@ -479,23 +482,23 @@ relative Tor amplitude of `F` along `h` in the sheaf-level form of Stacks 0ATN (
 theorem isGE_restrict_tensor_derivedPullback_of_hasTorAmplitudeOver (h : X' ⟶ X)
     (U : X'.Opens) (F : DerivedCategory X'.Modules) (a d : ℤ)
     (hF : HasTorAmplitudeOver (U.ι ≫ h)
-      ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj F) a d)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj F) a d)
     (N : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules
       X.toRingedSpace)) (b : ℤ) (hN : N.IsGE b) :
     ((derivedPullbackFunctor (openSubspaceInclusion X'.toRingedSpace U)).obj
       ((internalHomTensorUncurried X'.toRingedSpace).obj
         (F, (derivedPullbackFunctor h.toLRSHom.toShHom).obj N))).IsGE (a + b) := by
-  let FU := (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj F
+  let FU := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj F
   let E := ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
-    (U : Scheme.{u}).toRingedSpace.sheaf).tensor.obj FU).obj
+    (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace.sheaf).tensor.obj FU).obj
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (U.ι ≫ h).toLRSHom.toShHom).obj N)
   have hE : E.IsGE (a + b) := by
-    refine isGE_of_forall_stalk (structureSheafOfRings.{u} (U : Scheme.{u}).toRingedSpace) E _
+    refine isGE_of_forall_stalk (structureSheafOfRings.{u} (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace) E _
       fun u => ?_
     refine isGE_of_isGE_mapDerivedCategory_obj
       (ModuleCat.restrictScalars.{u}
-        ((SemilinearStalk.commStalkRingEquiv (U : Scheme.{u}).presheaf u).symm.toRingHom.comp
+        ((SemilinearStalk.commStalkRingEquiv (U : AlgebraicGeometry.Scheme.{u}).presheaf u).symm.toRingHom.comp
           ((U.ι ≫ h).stalkMap u).hom))
       (isZero_of_isZero_restrictScalars _) _ _ ?_
     let := AlgebraicGeometry.SheafOfModules.stalkFunctor_additive
@@ -515,13 +518,13 @@ theorem isGE_restrict_tensor_derivedPullback_of_hasTorAmplitudeOver (h : X' ⟶ 
       (stalkDerivedTensorDerivedPullbackIso (U.ι ≫ h) u _ FU N).symm (a + b) hT
   refine isGE_of_iso_of_isGE ?_ (a + b) hE
   exact ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
-        (U : Scheme.{u}).toRingedSpace.sheaf).tensor.obj FU).mapIso
+        (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace.sheaf).tensor.obj FU).mapIso
       ((Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
         U.ι.toLRSHom.toShHom h.toLRSHom.toShHom).app N).symm ≪≫
     ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
-        (U : Scheme.{u}).toRingedSpace.sheaf).tensor.mapIso
+        (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace.sheaf).tensor.mapIso
       ((Scheme.Modules.derivedRestrictIsoDerivedPullback U.ι).app F)).app _ ≪≫
-    (tensorBridge (U : Scheme.{u}).toRingedSpace).app
+    (tensorBridge (U : AlgebraicGeometry.Scheme.{u}).toRingedSpace).app
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           U.ι.toLRSHom.toShHom).obj F,
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback U.ι.toLRSHom.toShHom).obj
@@ -535,12 +538,12 @@ the form asked for by the sheaf-level Stacks 0ATN (3): near every point of the d
 of `f ≫ g` there are an open `U` and an integer `a` such that for every `N ∈ D(𝒪_W)` with no
 cohomology below `b`, `(L pr₁^*M ⊗ᴸ L(f × f)^*N)|_U` has no cohomology below `a + b`. -/
 theorem DiagonalOpen.exists_isGE_restrict_tensor_derivedPullbackProj
-    {S : Scheme.{u}} {g : X ⟶ S} {f : X' ⟶ X} [Flat f] [LocallyOfFinitePresentation f]
+    {S : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S} {f : X' ⟶ X} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (Dg : Scheme.Hom.DiagonalOpen g) (Df : Scheme.Hom.DiagonalOpen f)
     (M : DerivedCategory X'.Modules)
-    (hM : f.IsPerfectRelativeTo
+    (hM : (IsPerfectRelativeTo f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage X.toRingedSpace f.base)) M) :
+        (RingedSpace.inverseImage X.toRingedSpace f.base)) M)) :
     ∀ w : (Dg.comp Df).W.carrier, ∃ U : TopologicalSpace.Opens (Dg.comp Df).W.carrier, w ∈ U ∧
       ∃ a : ℤ, ∀ (N : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules
           Dg.W.toRingedSpace)) (b : ℤ), N.IsGE b →
@@ -560,3 +563,4 @@ end ProjectionFormula
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

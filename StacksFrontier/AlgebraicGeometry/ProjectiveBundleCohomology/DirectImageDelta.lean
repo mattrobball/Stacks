@@ -46,13 +46,13 @@ attribute [local instance 10000] HasDerivedCategory.standard
 namespace CategoryTheory.DeltaFunctor
 
 variable {A B B' : Type*} [Category A] [Category B] [Category B'] [Abelian A] [Abelian B]
-  [Abelian B'] (F : DeltaFunctor A B) (Ψ : B ⥤ B') [Ψ.Additive] [PreservesFiniteLimits Ψ]
+  [Abelian B'] (F : Stacks.CategoryTheory.DeltaFunctor A B) (Ψ : B ⥤ B') [Ψ.Additive] [PreservesFiniteLimits Ψ]
   [PreservesFiniteColimits Ψ]
 
 /-- A natural transformation of exact functors induces a morphism of the postcomposed
 δ-functors. -/
 @[simps]
-public def postcompNatTrans {Ψ' : B ⥤ B'} [Ψ'.Additive] [PreservesFiniteLimits Ψ']
+public def _root_.Stacks.CategoryTheory.DeltaFunctor.postcompNatTrans {Ψ' : B ⥤ B'} [Ψ'.Additive] [PreservesFiniteLimits Ψ']
     [PreservesFiniteColimits Ψ'] (ν : Ψ ⟶ Ψ') : F.postcomp Ψ ⟶ F.postcomp Ψ' where
   app n := Functor.whiskerLeft (F.functor n) ν
   comm _hS _n := (ν.naturality _).symm
@@ -63,7 +63,7 @@ namespace Stacks.AlgebraicGeometry.ProjectiveBundleCohomology
 
 /-- **A δ-functor whose two middle terms vanish has an invertible connecting morphism.** -/
 public theorem DeltaFunctor.isIso_δ_of_isZero {A B : Type*} [Category A] [Category B]
-    [Abelian A] [Abelian B] (F : DeltaFunctor A B) {S : ShortComplex A} (hS : S.ShortExact)
+    [Abelian A] [Abelian B] (F : CategoryTheory.DeltaFunctor A B) {S : ShortComplex A} (hS : S.ShortExact)
     (n : ℕ) (h : IsZero ((F.functor n).obj S.X₂)) (h' : IsZero ((F.functor (n + 1)).obj S.X₂)) :
     IsIso (F.δ hS n) :=
   have := F.mono_δ_of_map_g_eq_zero hS n (h.eq_of_src _ _)
@@ -83,34 +83,34 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The higher direct images form a universal δ-functor: they vanish on injectives. -/
 public instance isUniversal_pushDelta : (pushDelta f).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ =>
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ =>
     Functor.isZero_rightDerived_obj_injective_succ _ n I
 
 variable (G : Y.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G]
 
 /-- `ℱ ↦ R^q f_*(ℱ ⊗ f^* ℰ)`, as a δ-functor. -/
-public abbrev projectionSourceDelta : DeltaFunctor X.Modules Y.Modules :=
+public abbrev projectionSourceDelta : CategoryTheory.DeltaFunctor X.Modules Y.Modules :=
   (pushDelta f).precomp
     (Stacks.ProjectionFormula.tensorRightInvertible X ((Scheme.Modules.pullback f).obj G))
 
 /-- `ℱ ↦ R^q f_* ℱ ⊗ ℰ`, as a δ-functor. -/
-public abbrev projectionTargetDelta : DeltaFunctor X.Modules Y.Modules :=
+public abbrev projectionTargetDelta : CategoryTheory.DeltaFunctor X.Modules Y.Modules :=
   (pushDelta f).postcomp (Stacks.ProjectionFormula.tensorRightInvertible Y G)
 
 /-- `ℱ ↦ R^q f_*(ℱ ⊗ f^* ℰ)` is a universal δ-functor: it is effaceable, since `ℐ ⊗ f^* ℰ` is
 injective for an injective `ℐ`. -/
 public instance isUniversal_projectionSourceDelta : (projectionSourceDelta f G).IsUniversal :=
   haveI : (projectionSourceDelta f G).Effaceable :=
-    DeltaFunctor.Effaceable.precomp _ _ fun M =>
+    CategoryTheory.DeltaFunctor.Effaceable.precomp _ _ fun M =>
       ⟨Injective.under M, Injective.ι M, inferInstance, fun n =>
         haveI := Stacks.ProjectionFormula.injective_tensorRightInvertible_obj_of_isFiniteLocallyFree
           X ((Scheme.Modules.pullback f).obj G) (Injective.under M) inferInstance
         Functor.isZero_rightDerived_obj_injective_succ _ n _⟩
-  DeltaFunctor.isUniversal_of_effaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_effaceable _
 
 /-- `ℱ ↦ R^q f_* ℱ ⊗ ℰ` is a universal δ-functor: it vanishes on injectives in positive degrees. -/
 public instance isUniversal_projectionTargetDelta : (projectionTargetDelta f G).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ =>
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ =>
     (Stacks.ProjectionFormula.tensorRightInvertible Y G).map_isZero
       (Functor.isZero_rightDerived_obj_injective_succ _ n I)
 
@@ -124,7 +124,7 @@ public def projectionFormulaZero :
 /-- **The projection formula `R^q f_*(ℱ ⊗ f^* ℰ) ≅ R^q f_* ℱ ⊗ ℰ` as an isomorphism of
 δ-functors**, for a finite locally free `ℰ`: the unique extension of the degree-zero formula. -/
 public def projectionFormulaDelta : projectionSourceDelta f G ≅ projectionTargetDelta f G :=
-  DeltaFunctor.IsUniversal.isoOfIso (projectionFormulaZero f G)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (projectionFormulaZero f G)
 
 /-- The projection formula in degree `q` at a module. -/
 public def projectionFormulaDeltaApp (F : X.Modules) (q : ℕ) :

@@ -6,9 +6,10 @@ public import StacksFrontier.AlgebraicGeometry.Duality.RelativeDualizingComplexB
 # Base change of relative dualizing complexes (Stacks 0E2Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StrictlyPerfect
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -20,21 +21,22 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-  (hpb : IsPullback g' f' f g) [Flat f] [LocallyOfFinitePresentation f]
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+  (hpb : IsPullback g' f' f g) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
   (D : DiagonalOpen f) (D' : DiagonalOpen f') (w : D'.W ⟶ D.W)
   (hw : w ≫ D.ι = D'.ι ≫ pullbackMapOfIsPullback hpb)
-  {V : S.Opens} (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
-  {V' : S'.Opens} (hV' : IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
+  {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
+  {V' : S'.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 include hpb in
 /-- **The charts cover `X'`**: every point of `X'` lies in some `U' = g'⁻¹(U) ∩ f'⁻¹(V')` with
 `V ⊆ S`, `U ⊆ f⁻¹(V)` and `V' ⊆ g⁻¹(V)` affine. -/
 theorem exists_mem_chartBaseChange (x : X') :
-    ∃ (V : S.Opens) (_ : IsAffineOpen V) (U : X.Opens) (_ : IsAffineOpen U) (_ : U ≤ f ⁻¹ᵁ V)
-      (V' : S'.Opens) (_ : IsAffineOpen V') (_ : V' ≤ g ⁻¹ᵁ V),
+    ∃ (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (_ : U ≤ f ⁻¹ᵁ V)
+      (V' : S'.Opens) (_ : AlgebraicGeometry.IsAffineOpen V') (_ : V' ≤ g ⁻¹ᵁ V),
       x ∈ chartBaseChange (g' := g') (f' := f') (U := U) (V' := V') := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (f.base (g'.base x))) isOpen_univ
@@ -48,7 +50,7 @@ theorem exists_mem_chartBaseChange (x : X') :
   exact ⟨V, hV, U, hU, hUV, V', hV', hV'V, ⟨hxU, hxV'⟩⟩
 
 /-- The isomorphism `Lb^* ⋙ La^* ≅ Ld^* ⋙ Lc^*` induced by a commuting square `c ≫ d = a ≫ b`. -/
-private def pullCommIso {A B C D : Scheme.{u}} {a : A ⟶ B} {b : B ⟶ D} {c : A ⟶ C} {d : C ⟶ D}
+private def pullCommIso {A B C D : AlgebraicGeometry.Scheme.{u}} {a : A ⟶ B} {b : B ⟶ D} {c : A ⟶ C} {d : C ⟶ D}
     (h : c ≫ d = a ≫ b) : pull b ⋙ pull a ≅ pull d ⋙ pull c :=
   Stacks.Duality.UpperShriekDuality.pullCompIso a b (a ≫ b) rfl ≪≫
     (Stacks.Duality.UpperShriekDuality.pullCompIso c d (a ≫ b) h).symm
@@ -120,19 +122,19 @@ theorem nonempty_diagonalExactSupport_restrict_baseChange (K : DerivedCategory X
   exact ⟨(D'.restrict U'.ι).diagQuotient.derivedSheafHomExactSupport.mapIso
     ((pull (D'.restrict U'.ι).proj).mapIso c) ≪≫ e⟩
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 include hpb in
 /-- **The diagonal condition on `W'` from the charts `U'`.** -/
 theorem isIso_diagonalAction_of_charts (L : DerivedCategory X'.Modules)
     (ζ : D'.diagonalObject ⟶ D'.derivedPullbackProj L)
-    (h : ∀ (V : S.Opens) (_ : IsAffineOpen V) (U : X.Opens) (_ : IsAffineOpen U)
-      (_ : U ≤ f ⁻¹ᵁ V) (V' : S'.Opens) (_ : IsAffineOpen V') (_ : V' ≤ g ⁻¹ᵁ V),
+    (h : ∀ (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U)
+      (_ : U ≤ f ⁻¹ᵁ V) (V' : S'.Opens) (_ : AlgebraicGeometry.IsAffineOpen V') (_ : V' ≤ g ⁻¹ᵁ V),
       IsIso ((pull (D'.restrictInclusion
         (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).ι)).map
           (D'.diagonalAction L ζ))) :
     IsIso (D'.diagonalAction L ζ) := by
-  let I := Σ' (V : S.Opens) (_ : IsAffineOpen V) (U : X.Opens) (_ : IsAffineOpen U)
-    (_ : U ≤ f ⁻¹ᵁ V) (V' : S'.Opens) (_ : IsAffineOpen V'), V' ≤ g ⁻¹ᵁ V
+  let I := Σ' (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U)
+    (_ : U ≤ f ⁻¹ᵁ V) (V' : S'.Opens) (_ : AlgebraicGeometry.IsAffineOpen V'), V' ≤ g ⁻¹ᵁ V
   refine D'.isIso_diagonalAction_of_cover L ζ (I := I)
     (fun i => D'.restrictInclusion (chartBaseChange (g' := g') (f' := f') (U := i.2.2.1)
       (V' := i.2.2.2.2.2.1)).ι) (fun x => ?_) (fun i => h _ i.2.1 _ i.2.2.2.1 i.2.2.2.2.1 _
@@ -140,7 +142,7 @@ theorem isIso_diagonalAction_of_charts (L : DerivedCategory X'.Modules)
   obtain ⟨V, hV, U, hU, hUV, V', hV', hV'V, hx⟩ := exists_mem_chartBaseChange hpb x
   obtain ⟨y, rfl⟩ : x ∈ Set.range
       (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).ι.base := by
-    rwa [Scheme.Opens.range_ι]
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   refine ⟨⟨V, hV, U, hU, hUV, V', hV', hV'V⟩, ⟨(D'.restrict _).diag.base y, ?_⟩⟩
   exact congrArg (fun k => k.base y) (D'.restrictDiag_restrictInclusion
     (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).ι)
@@ -148,3 +150,4 @@ theorem isIso_diagonalAction_of_charts (L : DerivedCategory X'.Modules)
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

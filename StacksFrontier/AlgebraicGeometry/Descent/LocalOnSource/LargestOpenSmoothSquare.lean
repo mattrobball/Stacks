@@ -63,9 +63,10 @@ projection, and the case of no coordinates is the hypothesis itself.
 * [Stacks Project, Tag 0CF1](https://stacks.math.columbia.edu/tag/0CF1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -656,3 +657,4 @@ public theorem mem_largestOpen_iff_of_smoothAt_etaleAt
 end AlgebraicGeometry
 
 end
+end Stacks

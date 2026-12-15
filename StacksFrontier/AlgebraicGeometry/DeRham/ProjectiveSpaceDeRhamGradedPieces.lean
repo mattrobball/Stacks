@@ -35,7 +35,7 @@ resulting vanishing of the hypercohomology of the graded pieces off the diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cech.Hypercohomology
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing)
@@ -59,9 +59,9 @@ sheaf**: restricting the scalars of multiplication by the image of `s ∈ Γ(p�
 theorem restrictScalars_map_smulHom (s : (baseRingSheaf A m).obj.obj (op ⊤))
     (F : (projSpace A m).Modules) :
     (_root_.SheafOfModules.restrictScalars (baseRingHom A m)).map
-        (smulHom (X := (projSpace A m).toRingedSpace)
+        (Cohomology.InvertibleDerived.smulHom (X := (projSpace A m).toRingedSpace)
           (((baseRingHom A m).hom.app (op ⊤)).hom s) F) =
-      smulHom (X := SheafOfModules.baseRingedSpace (X := (projSpace A m).toRingedSpace)
+      Cohomology.InvertibleDerived.smulHom (X := SheafOfModules.baseRingedSpace (X := (projSpace A m).toRingedSpace)
           (baseRingSheaf A m)) s
         ((_root_.SheafOfModules.restrictScalars (baseRingHom A m)).obj F) := by
   refine _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun V =>
@@ -101,7 +101,7 @@ theorem gradedEquiv_smul (k p : ℕ) (s : SectionRing (ringSheaf (baseRingSheaf 
     gradedEquiv A m k p (s • x) =
       ((baseRingHom A m).hom.app (op ⊤)).hom s • gradedEquiv A m k p x := by
   have h1 := restrictScalarsCechEquiv_hypercohomologyMap (baseRingHom A m) (forms A m k) (k : ℤ)
-    (smulHom (X := (projSpace A m).toRingedSpace) (((baseRingHom A m).hom.app (op ⊤)).hom s)
+    (Cohomology.InvertibleDerived.smulHom (X := (projSpace A m).toRingedSpace) (((baseRingHom A m).hom.app (op ⊤)).hom s)
       (forms A m k))
     (cechComputes_forms_restrictScalars A m k k) (cechComputesSheaf_forms A m k)
     (cechComputes_forms_restrictScalars A m k k) (cechComputesSheaf_forms A m k) p x

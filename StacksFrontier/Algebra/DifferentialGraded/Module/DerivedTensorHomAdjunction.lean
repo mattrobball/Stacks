@@ -112,9 +112,10 @@ nothing below depends on the universes being equal.
   the right adjoint is restriction of scalars.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -194,9 +195,9 @@ def derivedTensorFunctor_adj_derivedHom (N : Bimodule A B)
       (show homHomotopyCategoryFunctor A B N.rightModule N.leftAction ⋙ (quasiIsomorphisms' A).Q ⟶
         (quasiIsomorphisms' B).Q ⋙ D.functor from D.comparison) (quasiIsomorphisms' B) :=
     D.isRightDerived
-  have hleft := Functor.isLeftDerivedFunctor_comp_of_resolutions (quasiIsomorphisms' A)
+  have hleft := CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_resolutions (quasiIsomorphisms' A)
     (derivedTensorFunctorCounit N) D.functor (exists_resolution_map_bijective A)
-  have hright := Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms' B)
+  have hright := CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms' B)
     (show homHomotopyCategoryFunctor A B N.rightModule N.leftAction ⋙ (quasiIsomorphisms' A).Q ⟶
       (quasiIsomorphisms' B).Q ⋙ D.functor from D.comparison) (derivedTensorFunctor N)
     (exists_coresolution_map_bijective_of_propertyI_resolutions B hres)
@@ -299,3 +300,4 @@ def derivedTensorFunctor_adj_derivedRestriction_homEquiv (φ : A.Hom B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

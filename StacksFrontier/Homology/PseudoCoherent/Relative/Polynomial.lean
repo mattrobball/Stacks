@@ -35,7 +35,8 @@ Tags 064T and 064Z belong to Chapter 15 section 65; this module cites
 * [The Stacks Project, Lemma 15.82.2 (065G)](https://stacks.math.columbia.edu/tag/065G)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -230,3 +231,4 @@ public theorem isPseudoCoherentFrom_iff_restrictScalars_polynomial_evalZero
 end
 
 end PseudoCoherence
+end Stacks

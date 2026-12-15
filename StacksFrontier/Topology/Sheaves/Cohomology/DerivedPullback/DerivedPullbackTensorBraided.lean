@@ -231,7 +231,7 @@ theorem derivedBraiding_comp_derivedToTensor (Z : RingedSpace.{u, u})
         (derivedToTensorNatTrans Z).app (L, K) =
       (derivedToTensorNatTrans Z).app (K, L) ≫
         DerivedCategory.Q.map (CochainComplex.koszulBraiding K L).hom :=
-  comp_congr_both
+  CategoryTheory.comp_congr_both
     ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
       Z.sheaf).toTensor_eq_comparison L K hL hK)
     ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct

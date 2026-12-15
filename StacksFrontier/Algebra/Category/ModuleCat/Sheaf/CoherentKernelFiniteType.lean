@@ -71,12 +71,12 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 finite rank on the slice site at `U` into `M.over U`, then the underlying presheaf of modules of
 the sectionwise kernel of `φ` is of finite type. -/
 theorem isFiniteType_presheaf_kerObj_of_isCoherentOnSite
-    (M : _root_.SheafOfModules.{w} R) (hM : _root_.SheafOfModules.IsCoherentOnSite M) (U : C)
+    (M : _root_.SheafOfModules.{w} R) (hM : IsCoherentOnSite M) (U : C)
     [HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
     [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     {I : Type w} [Finite I]
     (φ : _root_.SheafOfModules.free (R := R.over U) I ⟶ M.over U) :
-    PresheafOfModules.IsFiniteType (J.over U) (_root_.SheafOfModules.kerObj φ).val :=
+    PresheafOfModules.IsFiniteType (J.over U) (kerObj φ).val :=
   have : HasSheafify (J.over U) AddCommGrpCat.{w} :=
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   have : Finite (_root_.SheafOfModules.free.generatingSections (R := R.over U) I).I :=
@@ -90,7 +90,7 @@ theorem isFiniteType_presheaf_kerObj_of_isCoherentOnSite
 finite rank on the slice site at `U` into `M.over U`, then the kernel of `φ` is of finite type in
 Mathlib's sense. -/
 theorem isFiniteType_kernel_free_of_isCoherentOnSite
-    (M : _root_.SheafOfModules.{w} R) (hM : _root_.SheafOfModules.IsCoherentOnSite M) (U : C)
+    (M : _root_.SheafOfModules.{w} R) (hM : IsCoherentOnSite M) (U : C)
     [HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
     [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     [∀ V : Over U, HasWeakSheafify ((J.over U).over V) AddCommGrpCat.{w}]
@@ -98,17 +98,17 @@ theorem isFiniteType_kernel_free_of_isCoherentOnSite
     {I : Type w} [Finite I]
     (φ : _root_.SheafOfModules.free (R := R.over U) I ⟶ M.over U) :
     (kernel φ).IsFiniteType :=
-  _root_.SheafOfModules.isFiniteType_of_presheaf_isFiniteType (kernel φ)
+  isFiniteType_of_presheaf_isFiniteType (kernel φ)
     (isFiniteType_of_presheafIso
       ((_root_.SheafOfModules.forget (R.over U)).mapIso
-        ((_root_.SheafOfModules.kerIsLimit φ).conePointUniqueUpToIso
+        ((kerIsLimit φ).conePointUniqueUpToIso
           (limit.isLimit (parallelPair φ 0))))
       (isFiniteType_presheaf_kerObj_of_isCoherentOnSite M hM U φ))
 
 /-- The kernel of the map associated with a finite family of generating sections of a coherent
 sheaf of modules is of finite type. -/
 theorem isFiniteType_kernel_generatingSections_of_isCoherentOnSite
-    (M : _root_.SheafOfModules.{w} R) (hM : _root_.SheafOfModules.IsCoherentOnSite M) (U : C)
+    (M : _root_.SheafOfModules.{w} R) (hM : IsCoherentOnSite M) (U : C)
     [HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
     [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     [∀ V : Over U, HasWeakSheafify ((J.over U).over V) AddCommGrpCat.{w}]

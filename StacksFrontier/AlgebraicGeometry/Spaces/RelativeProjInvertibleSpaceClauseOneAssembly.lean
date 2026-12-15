@@ -39,9 +39,10 @@ lemma by `subst`.
 * [Stacks Project, Tag 01O9](https://stacks.math.columbia.edu/tag/01O9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -50,6 +51,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -65,7 +67,7 @@ legs) and `χ = J ≫ Θ ≫ T : p^*H ⟶ p^*I` (the chart map), with
 
 Then `p^*a ≫ χ = p^*b`. -/
 theorem modulePullback_map_comp_eq_of_squares {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {Y₁ X₁ : AlgebraicSpaces B₁ S₁ hS₁} {p₁ : Y₁ ⟶ X₁}
     {G₁ M₁ N₁ H₁ : Modules.{u, u} B₁ S₁ hS₁ X₁.obj X₁.property}
     {E₁ C₁ : Modules.{u, u} B₁ S₁ hS₁ Y₁.obj Y₁.property}
@@ -99,7 +101,7 @@ theorem modulePullback_map_comp_eq_of_squares {B₁ B₂ : BigFppfSite.{u}} (hB 
 of modules over `B₁` is heterogeneously equal to `eqToHom` of the corresponding equality over
 `B₂ = B₁`, for heterogeneously equal space, source and target. -/
 theorem eqToHom_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {Y₁ : AlgebraicSpaces B₁ S₁ hS₁} {X₁ Z₁ : Modules.{u, u} B₁ S₁ hS₁ Y₁.obj Y₁.property}
     (h₁ : X₁ = Z₁)
     {Y₂ : AlgebraicSpaces B₂ S₂ hS₂} {X₂ Z₂ : Modules.{u, u} B₂ S₂ hS₂ Y₂.obj Y₂.property}
@@ -115,7 +117,7 @@ theorem eqToHom_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
 site** (Stacks 03DX (2)): `(θ^a).hom` over `B₁` is heterogeneously equal to `(θ^a).hom` over
 `B₂ = B₁`, for heterogeneously equal `T`, source, target and `θ`. -/
 theorem representedQuasicoherentSchemeEquivalence_functor_map_hom_heq {B₁ B₂ : BigFppfSite.{u}}
-    (hB : B₁ = B₂) {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
+    (hB : B₁ = B₂) {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
     {hS₂ : B₂.Contains S₂} {T₁ : BigFppfOver B₁ S₁ hS₁} {T₂ : BigFppfOver B₂ S₂ hS₂}
     {M₁ N₁ : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B₁ S₁ hS₁).obj T₁).ringCatSheaf).FullSubcategory}
@@ -134,7 +136,7 @@ theorem representedQuasicoherentSchemeEquivalence_functor_map_hom_heq {B₁ B₂
 `K ≫ Ψ ≫ T = p^*b` over `B₁` gives the same equation over `B₂ = B₁` for heterogeneously equal
 leaves. -/
 theorem comp_comp_eq_modulePullback_map_of_heq {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {Y₁ X₁ : AlgebraicSpaces B₁ S₁ hS₁} {p₁ : Y₁ ⟶ X₁}
     {G₁ I₁ : Modules.{u, u} B₁ S₁ hS₁ X₁.obj X₁.property}
     {C₁ F₁ : Modules.{u, u} B₁ S₁ hS₁ Y₁.obj Y₁.property} {K₁ : (modulePullback B₁ S₁ hS₁
@@ -160,7 +162,7 @@ theorem comp_comp_eq_modulePullback_map_of_heq {B₁ B₂ : BigFppfSite.{u}} (hB
 /-- **A composite of four morphisms, read over a second spelling of the site**: over `B₁` and
 over `B₂ = B₁`, `κ ≫ τ ≫ μ ≫ ρ` are heterogeneously equal for heterogeneously equal leaves. -/
 theorem comp_comp_comp_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {Y₁ : AlgebraicSpaces B₁ S₁ hS₁} {U₁ V₁ Q₁ R₁ Z₁ : Modules.{u, u} B₁ S₁ hS₁ Y₁.obj Y₁.property}
     {κ₁ : U₁ ⟶ V₁} {τ₁ : V₁ ⟶ Q₁} {μ₁ : Q₁ ⟶ R₁} {ρ₁ : R₁ ⟶ Z₁}
     {Y₂ : AlgebraicSpaces B₂ S₂ hS₂} {U₂ V₂ Q₂ R₂ Z₂ : Modules.{u, u} B₂ S₂ hS₂ Y₂.obj Y₂.property}
@@ -177,7 +179,7 @@ theorem comp_comp_comp_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B�
 
 /-- **A composite of two morphisms, read over a second spelling of the site.** -/
 theorem comp_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {Y₁ : AlgebraicSpaces B₁ S₁ hS₁} {U₁ V₁ Z₁ : Modules.{u, u} B₁ S₁ hS₁ Y₁.obj Y₁.property}
     {e₁ : U₁ ⟶ V₁} {i₁ : V₁ ⟶ Z₁}
     {Y₂ : AlgebraicSpaces B₂ S₂ hS₂} {U₂ V₂ Z₂ : Modules.{u, u} B₂ S₂ hS₂ Y₂.obj Y₂.property}
@@ -194,7 +196,7 @@ theorem comp_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
 
 /-- **The inverse image of a morphism of modules, read over a second spelling of the site.** -/
 theorem modulePullback_map_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {Y₁ Z₁ : AlgebraicSpaces B₁ S₁ hS₁} {a₁ : Y₁ ⟶ Z₁}
     {M₁ T₁ : Modules.{u, u} B₁ S₁ hS₁ Z₁.obj Z₁.property} {g₁ : M₁ ⟶ T₁}
     {Y₂ Z₂ : AlgebraicSpaces B₂ S₂ hS₂} {a₂ : Y₂ ⟶ Z₂}
@@ -213,7 +215,7 @@ theorem modulePullback_map_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ 
 underlying morphisms of `…InvertibleTwistingRestriction.modulePullbackCompTransportIso` over `B₁`
 and over `B₂ = B₁` are heterogeneously equal for heterogeneously equal leaves. -/
 theorem modulePullbackCompTransportIso_hom_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {A₁ Y₁ Z₁ P₁ : AlgebraicSpaces B₁ S₁ hS₁} {a₁ : A₁ ⟶ Y₁} {b₁ : Y₁ ⟶ P₁} {a₁' : A₁ ⟶ Z₁}
     {b₁' : Z₁ ⟶ P₁} {h₁ : a₁ ≫ b₁ = a₁' ≫ b₁'} {M₁ : Modules.{u, u} B₁ S₁ hS₁ P₁.obj P₁.property}
     {A₂ Y₂ Z₂ P₂ : AlgebraicSpaces B₂ S₂ hS₂} {a₂ : A₂ ⟶ Y₂} {b₂ : Y₂ ⟶ P₂} {a₂' : A₂ ⟶ Z₂}
@@ -299,3 +301,4 @@ theorem clauseOneSource_square_site :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

@@ -77,7 +77,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.DifferentialsRestrict
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X' X S' S : Scheme.{u}}
 
@@ -87,18 +87,18 @@ along `f`, and on inverse images this is the canonical map
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap` of the square. -/
 def toRestrictForms (f : X' ⟶ X) [IsOpenImmersion f] (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
     (hcomm : f ≫ p = p' ≫ g) (n : ℤ) :
-    Scheme.Modules.restrict (relativeDifferentialForms p n) f ⟶
-      relativeDifferentialForms p' n :=
-  (Scheme.Modules.restrictFunctorIsoPullback f).hom.app (relativeDifferentialForms p n) ≫
-    relativeDifferentialFormsMap f p p' g hcomm n
+    Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p n) f ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p' n :=
+  (Scheme.Modules.restrictFunctorIsoPullback f).hom.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p n) ≫
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f p p' g hcomm n
 
 /-- **Stacks Project, Tag 0FLV.** If the two horizontal arrows of the square are étale — and an
 open immersion is étale — then `toRestrictForms` is an isomorphism in every degree. -/
 theorem isIso_toRestrictForms (f : X' ⟶ X) [IsOpenImmersion f] (p : X ⟶ S) (p' : X' ⟶ S')
     (g : S' ⟶ S) [Etale g] (hcomm : f ≫ p = p' ≫ g) (n : ℤ) :
     IsIso (toRestrictForms f p p' g hcomm n) := by
-  have hmap : IsIso (relativeDifferentialFormsMap f p p' g hcomm n) :=
-    isIso_relativeDifferentialFormsMap_of_etale f p p' g hcomm n
+  have hmap : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f p p' g hcomm n) :=
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale f p p' g hcomm n
   rw [toRestrictForms]
   infer_instance
 
@@ -109,8 +109,8 @@ degree `n`. This is the degree-`n` analogue of
 relative differentials itself. -/
 def restrictFormsIso (f : X' ⟶ X) [IsOpenImmersion f] (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
     [Etale g] (hcomm : f ≫ p = p' ≫ g) (n : ℤ) :
-    Scheme.Modules.restrict (relativeDifferentialForms p n) f ≅
-      relativeDifferentialForms p' n :=
+    Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p n) f ≅
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p' n :=
   letI := isIso_toRestrictForms f p p' g hcomm n
   asIso (toRestrictForms f p p' g hcomm n)
 
@@ -128,14 +128,14 @@ morphism of `W` presented as an arbitrary morphism `π'` equal to `W.ι ≫ π`.
 `𝟙 S` on the base, which is étale. -/
 def relativeDifferentialFormsRestrictIsoOfEq {π' : W.toScheme ⟶ S} (hπ' : W.ι ≫ π = π')
     (n : ℤ) :
-    Scheme.Modules.restrict (relativeDifferentialForms π n) W.ι ≅
-      relativeDifferentialForms π' n :=
+    Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n) W.ι ≅
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π' n :=
   restrictFormsIso W.ι π π' (𝟙 S) (by rw [hπ', Category.comp_id]) n
 
 /-- **`(Ω^n_{X/S})|_W ≅ Ω^n_{W/S}` for an open subscheme `W` of `X`**, in every degree `n`. -/
 def relativeDifferentialFormsRestrictIso (n : ℤ) :
-    Scheme.Modules.restrict (relativeDifferentialForms π n) W.ι ≅
-      relativeDifferentialForms (W.ι ≫ π) n :=
+    Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n) W.ι ≅
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (W.ι ≫ π) n :=
   relativeDifferentialFormsRestrictIsoOfEq π W rfl n
 
 /-- **`(Ω^n_{X/S})|_U ≅ Ω^n_{U/V}` for open subschemes `U ⊆ X` and `V ⊆ S` with `f U ⊆ V`**, in
@@ -143,8 +143,8 @@ every degree `n`: the degree-`n` analogue of
 `Stacks.AlgebraicGeometry.DifferentialsRestrict.restrictIso` at its own generality. -/
 def relativeDifferentialFormsResLEIso (f : X ⟶ S) (V : S.Opens) (U : X.Opens)
     (e : U ≤ f ⁻¹ᵁ V) (n : ℤ) :
-    Scheme.Modules.restrict (relativeDifferentialForms f n) U.ι ≅
-      relativeDifferentialForms (f.resLE V U e) n :=
+    Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n) U.ι ≅
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f.resLE V U e) n :=
   restrictFormsIso U.ι f (f.resLE V U e) V.ι (Scheme.Hom.resLE_comp_ι f e).symm n
 
 end Stacks.AlgebraicGeometry.DifferentialsRestrict

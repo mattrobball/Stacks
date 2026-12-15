@@ -56,7 +56,8 @@ be the localization of `R` at `M`. Then `T` is a Nagata ring.
 
 @[expose] public section
 
-open AlgebraicGeometry
+namespace Stacks
+open _root_.AlgebraicGeometry
 open scoped nonZeroDivisors
 universe u v
 
@@ -268,3 +269,4 @@ theorem isNagata_of_isLocalization (R : Type u) [CommRing R] (M : Submonoid R) (
 check noted alongside the definitions. -/
 theorem isN1_of_isN2 (R : Type u) [CommRing R] [IsDomain R] (h : IsN2_032u R) : IsN1 R :=
   h (FractionRing R)
+end Stacks

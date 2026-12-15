@@ -21,11 +21,12 @@ under the map of pulled-back ideals.
   the transport in the thickening.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
@@ -35,15 +36,16 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (hY : IsTerminal D.Y)
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   {x : CoherentObject D}
   (hx : (coherentCFG D).val.p.obj x = Deformation.Artin.algebraOver A B S hS toS hA)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
   {A₁ A₂ : Type u} [CommRing A₁] [CommRing A₂]
   {T₁ : Deformation.Artin.SquareZeroThickening A B S hS toS hA A₁}
   {T₂ : Deformation.Artin.SquareZeroThickening A B S hS toS hA A₂}
@@ -95,7 +97,7 @@ theorem extGroupMap_obstructionTransport
     (Abelian.Ext.mk₀ (D.extCoefficientModuleMap x (D.chartRingEquiv x hx) f.kernelMap))
     (add_zero 2))
     (AddEquiv.apply_symm_apply _ _)).trans (Eq.trans ?_ (AddEquiv.apply_symm_apply _ _).symm)
-  exact (Abelian.Ext.comp_mk₀_comp_mk₀_of_comp_eq z _ _ _ _
+  exact (CategoryTheory.Abelian.Ext.comp_mk₀_comp_mk₀_of_comp_eq z _ _ _ _
     ((chartObstructionCoefficientIso_hom_naturality hY hx f).trans
       (congrArg ((chartObstructionCoefficientIso hY hx T₁).hom ≫ ·)
         (sheafTensor_map_eq_extCoefficientModuleMap hx f.kernelMap)))).symm
@@ -105,3 +107,4 @@ end Transport
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

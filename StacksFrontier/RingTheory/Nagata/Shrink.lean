@@ -45,6 +45,7 @@ ring move, and `RingEquiv.isIntegral_iff` is what identifies the two integral cl
 constrains universes, so the third lemma is polymorphic in all three.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w uR uS
@@ -134,3 +135,4 @@ theorem module_finite_integralClosure_of_isJapaneseRing {A : Type u} [CommRing A
   exact Module.Finite.equiv (Shrink.algEquiv A L).mapIntegralClosure.toLinearEquiv
 
 end
+end Stacks

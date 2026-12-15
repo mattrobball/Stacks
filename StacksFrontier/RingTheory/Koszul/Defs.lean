@@ -37,6 +37,7 @@ version with coefficients in `M` (Stacks 062E).
   `Koszul.IsH1Regular`: the four regularity predicates.
 -/
 
+namespace Stacks
 open scoped ExteriorAlgebra TensorProduct
 open CategoryTheory
 
@@ -276,3 +277,4 @@ theorem isKoszulRegularOn_self_iff (f : Fin r → R) : IsKoszulRegularOn f R ↔
     fun h i hi => (h i hi).of_iso (homologySelfIso f i)⟩
 
 end Koszul
+end Stacks

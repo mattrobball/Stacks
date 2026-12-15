@@ -157,17 +157,19 @@ over `S` from `AlgebraicGeometry.FormalSpace.IsPresentingRing` together with the
 * [Stacks Project, Tag 0AIF](https://stacks.math.columbia.edu/tag/0AIF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 /-! ### The index of Stacks 0AIE against the index of Stacks 0AIF -/
@@ -254,17 +256,17 @@ def spfQuotientFppfCocone (D : QuotientSystem B S hS A) :
   pt := formalSchemePointsFppfSheaf B S hS (spfFormalScheme A hA)
   ι :=
     { app := fun I ↦
-        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+        (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
           (spfQuotientFppfSection hA D I)
       naturality := fun I I' f ↦ by
         let J := BigFppfOver.topology B S hS
         let i := (BigAffineFppf.inclusion B S hS).map
           (D.diagram.map ((idealOfDefinitionIndex A).monotone.functor.map f))
-        change (Sheaf.sheafifiedYoneda J).map i ≫
-            (Sheaf.sectionEquiv J).symm (spfQuotientFppfSection hA D I') =
-          (Sheaf.sectionEquiv J).symm (spfQuotientFppfSection hA D I) ≫ 𝟙 _
-        rw [Category.comp_id, ← Sheaf.sectionEquiv_symm_map]
-        refine congrArg (Sheaf.sectionEquiv J).symm ?_
+        change (CategoryTheory.Sheaf.sheafifiedYoneda J).map i ≫
+            (CategoryTheory.Sheaf.sectionEquiv J).symm (spfQuotientFppfSection hA D I') =
+          (CategoryTheory.Sheaf.sectionEquiv J).symm (spfQuotientFppfSection hA D I) ≫ 𝟙 _
+        rw [Category.comp_id, ← CategoryTheory.Sheaf.sectionEquiv_symm_map]
+        refine congrArg (CategoryTheory.Sheaf.sectionEquiv J).symm ?_
         change ULift.up ((spfQuotientDiagram A ⋙ schemeToFormalScheme).map f ≫
             (spfQuotientCocone A hA).ι.app I') = ULift.up ((spfQuotientCocone A hA).ι.app I)
         exact congrArg ULift.up ((spfQuotientCocone A hA).w f) }
@@ -294,7 +296,7 @@ theorem formalSpectrumIsoIdealOfDefinitionColimit_hom_comp_spfFormalSchemeFppfCo
     colimit.ι D.idealOfDefinitionDiagram I ≫
         (D.formalSpectrumIsoIdealOfDefinitionColimit hA.1).hom ≫
           spfFormalSchemeFppfComparison hA D =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (spfQuotientFppfSection hA D I) := by
   have h : (D.formalSpectrumIsoIdealOfDefinitionColimit hA.1).hom ≫
       spfFormalSchemeFppfComparison hA D =
@@ -341,3 +343,4 @@ theorem isClassical_formalSpectrum_of_iso_formalSchemeFppfSheaf (D : QuotientSys
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

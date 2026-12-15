@@ -38,11 +38,13 @@ functoriality of a cokernel is needed.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TensorProduct
 
 namespace FGModuleCat
+open scoped _root_.FGModuleCat
 
 universe w u₂
 
@@ -93,8 +95,9 @@ theorem finiteDimensional_tensorLeftToModuleCat_obj [FiniteDimensional k W] :
 end FGModuleCat
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v
 
@@ -135,3 +138,4 @@ theorem finiteDimensional_gradedJacobianCokernelFunctor_obj (grading : ℕ → S
 end GradedAlgebra
 
 end
+end Stacks

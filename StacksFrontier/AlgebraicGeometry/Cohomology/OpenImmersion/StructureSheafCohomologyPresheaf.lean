@@ -35,9 +35,10 @@ by `AlgebraicGeometry.Scheme.Hom.appIso`.
 * [Stacks Project, Tag 01E1](https://stacks.math.columbia.edu/tag/01E1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Abelian Opposite TopologicalSpace
 
 universe w u
 
@@ -60,11 +61,12 @@ theorem preservesLimitsOfShape_walkingParallelPair_of_preorder {C D : Type*} [Pr
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f]
 
 instance : PreservesLimitsOfShape WalkingParallelPair f.opensFunctor :=
-  preservesLimitsOfShape_walkingParallelPair_of_preorder _
+  CategoryTheory.Limits.preservesLimitsOfShape_walkingParallelPair_of_preorder _
 
 /-- **The restriction of `𝒪_X` along an open immersion `f : Y ⟶ X` is `𝒪_Y`**, as abelian
 sheaves on `Y`: over an open `U` of `Y` it is `Γ(X, f(U)) ≅ Γ(Y, U)`, given by
@@ -110,8 +112,9 @@ def structureSheafCohomologyPresheafIso (n : ℕ) :
   have := Stacks.Cohomology.BiggerSite.preservesInjectiveObjects_sheafPushforwardContinuous
     (Opens.grothendieckTopology Y) (Opens.grothendieckTopology X) f.opensFunctor
   Stacks.Cohomology.BiggerSite.cohomologyPresheafRestrictionIso _ _ f.opensFunctor _ n ≪≫
-    (Sheaf.cohomologyPresheafFunctor _ n).mapIso (f.structureAbelianSheafRestrictionIso)
+    (Sheaf.cohomologyPresheafFunctor _ n).mapIso ((Hom.structureAbelianSheafRestrictionIso f))
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

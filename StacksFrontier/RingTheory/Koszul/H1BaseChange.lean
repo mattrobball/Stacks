@@ -8,6 +8,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -390,3 +391,4 @@ theorem cmp_surjective
 end MainProof
 
 end KoszulH1
+end Stacks

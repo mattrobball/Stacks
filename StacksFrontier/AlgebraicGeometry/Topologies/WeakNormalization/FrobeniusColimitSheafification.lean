@@ -60,17 +60,19 @@ quasi-separated `X`.  Composing the two gives the identification.
 * [Stacks Project, Tag 0EVK](https://stacks.math.columbia.edu/tag/0EVK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Part (2) of Stacks Project, Tag 0EVW.** Let `p` be a prime number and let `S` be a scheme
 over `𝔽_p`, that is, a scheme in which `p` vanishes on global functions.  Let `(Sch/S)_h` be a
@@ -87,10 +89,10 @@ public theorem exists_bijective_hom_frobeniusColimitSections_of_isSheafification
     (hp : p.Prime) (hSp : Stacks.Frobenius.IsInCharacteristic S p)
     (G : (BigHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u})
     (hG : Presheaf.IsSheaf (BigHOver.topology B S hS) G)
-    (α : (BigHOver.toScheme B S hS).op ⋙ Scheme.Γ.{u} ⟶ G)
+    (α : (BigHOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ.{u} ⟶ G)
     (hα : ∀ H : (BigHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u},
       Presheaf.IsSheaf (BigHOver.topology B S hS) H →
-      ∀ β : (BigHOver.toScheme B S hS).op ⋙ Scheme.Γ.{u} ⟶ H, ∃! χ : G ⟶ H, α ≫ χ = β) :
+      ∀ β : (BigHOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ.{u} ⟶ H, ∃! χ : G ⟶ H, α ≫ χ = β) :
     ∃ φ : frobeniusColimitSections B S hS p ⟶ G ⋙ CategoryTheory.forget CommRingCat.{u},
       (∀ (X : BigHOver B S hS) (a : Γ((BigHOver.toScheme B S hS).obj X, ⊤)),
         φ.app (op X) (colimitStage B S hS p 0 X a) = α.app (op X) a) ∧
@@ -181,14 +183,14 @@ public theorem frobeniusColimit_absoluteWeakNormalization_and_hSheafificationSec
           CommRingCat.of (Algebra.AbsoluteWeakNormalization A),
         colimit.ι (Algebra.frobeniusDiagram p A) 0 ≫ e.hom =
           CommRingCat.ofHom (algebraMap A (Algebra.AbsoluteWeakNormalization A))) ∧
-    (∀ (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S),
+    (∀ (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S),
       Stacks.Frobenius.IsInCharacteristic S p →
       ∀ (G : (BigHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u}),
         Presheaf.IsSheaf (BigHOver.topology B S hS) G →
-      ∀ α : (BigHOver.toScheme B S hS).op ⋙ Scheme.Γ.{u} ⟶ G,
+      ∀ α : (BigHOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ.{u} ⟶ G,
         (∀ H : (BigHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u},
           Presheaf.IsSheaf (BigHOver.topology B S hS) H →
-          ∀ β : (BigHOver.toScheme B S hS).op ⋙ Scheme.Γ.{u} ⟶ H, ∃! χ : G ⟶ H, α ≫ χ = β) →
+          ∀ β : (BigHOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ.{u} ⟶ H, ∃! χ : G ⟶ H, α ≫ χ = β) →
         ∃ φ : BigHOver.frobeniusColimitSections B S hS p ⟶
             G ⋙ CategoryTheory.forget CommRingCat.{u},
           (∀ (X : BigHOver B S hS) (a : Γ((BigHOver.toScheme B S hS).obj X, ⊤)),
@@ -204,3 +206,4 @@ public theorem frobeniusColimit_absoluteWeakNormalization_and_hSheafificationSec
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -60,31 +60,33 @@ thickening is a homeomorphism. The closedness of the pieces of `U` is where quas
 * [Stacks Project, Tag 09ZU](https://stacks.math.columbia.edu/tag/09ZU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A morphism `g : P ⟶ Q` over `f` between open immersions `p` and `q` is Cartesian when
 `f ⁻¹ᵁ V` is the image of `p` and `V` the image of `q`. -/
-theorem isPullback_of_preimage_eq_opensRange {X Y P Q : Scheme.{u}} (f : X ⟶ Y) (p : P ⟶ X)
-    [IsOpenImmersion p] (q : Q ⟶ Y) [IsOpenImmersion q] {V : Y.Opens}
+theorem isPullback_of_preimage_eq_opensRange {X Y P Q : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : P ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion p] (q : Q ⟶ Y) [AlgebraicGeometry.IsOpenImmersion q] {V : Y.Opens}
     (hV : f ⁻¹ᵁ V = p.opensRange) (hq : Set.range q = (V : Set Y)) (g : P ⟶ Q)
     (hg : g ≫ q = p ≫ f) : IsPullback g p q f := by
   obtain ⟨ρ, hρ⟩ := exists_isPullback_of_preimage_eq_opensRange f p hV
   have hrange : Set.range V.ι.base = Set.range q.base := V.range_ι.trans hq.symm
-  let ι : V.toScheme ≅ Q := IsOpenImmersion.isoOfRangeEq V.ι q hrange
+  let ι : V.toScheme ≅ Q := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq V.ι q hrange
   have hsq : IsPullback (ρ ≫ ι.hom) p q f :=
     hρ.of_iso (Iso.refl _) ι (Iso.refl _) (Iso.refl _) (by simp) (by simp)
       (by simpa only [Iso.refl_hom, Category.comp_id] using
-        (IsOpenImmersion.isoOfRangeEq_hom_fac V.ι _ hrange).symm) (by simp)
+        (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac V.ι _ hrange).symm) (by simp)
   rwa [(cancel_mono q).mp (by rw [hg, hsq.w] : g ≫ q = (ρ ≫ ι.hom) ≫ q)]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A clopen decomposition cut out by a morphism to a coproduct lifts along a thickening.**
 Let the underlying scheme of `W` be the coproduct of the underlying schemes of the `Z i` along
@@ -102,33 +104,33 @@ theorem BigFppfOver.exists_thickened_decomposition_of_hom_coproduct
     (he : ∀ i, Sigma.ι (fun i => (BigFppfOver.toScheme B S hS).obj (Z i)) i ≫ e.hom =
       (BigFppfOver.toScheme B S hS).map (jj i))
     {U U' : BigFppfOver B S hS} (t : U ⟶ U')
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hU' : IsAffine ((BigFppfOver.toScheme B S hS).obj U'))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'))
     (ht : IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map t))
     (x : U ⟶ W) :
     ∃ (σ : Type u) (_ : Finite σ) (k : σ → I)
       (Ua : σ → BigFppfOver B S hS) (Ua' : σ → BigFppfOver B S hS)
       (p : ∀ a, Ua a ⟶ U) (q : ∀ a, Ua' a ⟶ U') (ta : ∀ a, Ua a ⟶ Ua' a)
       (w : ∀ a, Ua a ⟶ Z (k a)),
-      (∀ a, IsAffine ((BigFppfOver.toScheme B S hS).obj (Ua a))) ∧
-      (∀ a, IsAffine ((BigFppfOver.toScheme B S hS).obj (Ua' a))) ∧
+      (∀ a, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Ua a))) ∧
+      (∀ a, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Ua' a))) ∧
       (∀ a, IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map (ta a))) ∧
       (∀ a, ta a ≫ q a = p a ≫ t) ∧
       (∀ a, w a ≫ jj (k a) = p a ≫ x) ∧
-      (∀ a, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p a))) ∧
+      (∀ a, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p a))) ∧
       (∀ y : (BigFppfOver.toScheme B S hS).obj U,
         ∃ a, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (p a))) ∧
-      (Pairwise fun a b => Disjoint (Set.range ((BigFppfOver.toScheme B S hS).map (p a)))
+      (_root_.Pairwise fun a b => Disjoint (Set.range ((BigFppfOver.toScheme B S hS).map (p a)))
         (Set.range ((BigFppfOver.toScheme B S hS).map (p b)))) ∧
-      (∀ a, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (q a))) ∧
+      (∀ a, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (q a))) ∧
       (∀ y : (BigFppfOver.toScheme B S hS).obj U',
         ∃ a, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (q a))) ∧
-      (Pairwise fun a b => Disjoint (Set.range ((BigFppfOver.toScheme B S hS).map (q a)))
+      (_root_.Pairwise fun a b => Disjoint (Set.range ((BigFppfOver.toScheme B S hS).map (q a)))
         (Set.range ((BigFppfOver.toScheme B S hS).map (q b)))) := by
   classical
   have := hU
   have := hU'
-  have hci : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map t) := ht.1
+  have hci : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map t) := ht.1
   have hthick : IsThickening ((BigFppfOver.toScheme B S hS).map t) := ht.isThickening
   obtain ⟨σ, hσ, k, Ua, p, w, hpimm, hpclosed, hpcov, hpdisj, -, hpfac⟩ :=
     BigFppfOver.exists_finite_decomposition_of_hom_coproduct jj e he U x
@@ -156,7 +158,7 @@ theorem BigFppfOver.exists_thickened_decomposition_of_hom_coproduct
       Set.range ((BigFppfOver.toScheme B S hS).map (q a)) := by
     rintro a _ ⟨z, rfl⟩
     rw [himq a, Functor.map_comp]
-    exact ⟨(BigFppfOver.toScheme B S hS).map (p a) z, ⟨z, rfl⟩, (Scheme.Hom.comp_apply _ _ z).symm⟩
+    exact ⟨(BigFppfOver.toScheme B S hS).map (p a) z, ⟨z, rfl⟩, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z).symm⟩
   choose ta hta _ using fun a : σ =>
     BigFppfOver.existsUnique_lift_of_isOpenImmersion (q a) (hqimm a) (p a ≫ t) (hsub a)
   refine ⟨σ, hσ, k, Ua, Ua', p, q, ta, w, fun a => ?_, fun a => ?_, fun a => ?_,
@@ -190,3 +192,4 @@ theorem BigFppfOver.exists_thickened_decomposition_of_hom_coproduct
 end AlgebraicGeometry
 
 end
+end Stacks

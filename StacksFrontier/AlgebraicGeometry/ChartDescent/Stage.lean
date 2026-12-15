@@ -79,6 +79,7 @@ No `@[stacks]` attribute is attached: Tag 0E8Q's `equivalence` label has the sin
 * [Stacks Project, Tag 0BPA](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -86,15 +87,16 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (V : S.Opens) (x : S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (V : S.Opens) (x : S)
 
 /-- **A transition of the system of affine open neighbourhoods is the inclusion of the smaller
 one**, for an arbitrary morphism of neighbourhoods rather than for the structure morphism of an
 object of an over category. -/
 theorem affineOpenNhdsDiagram_map_ι {W W' : AffineOpenNhds S x} (f : W ⟶ W') :
-    (affineOpenNhdsDiagram S x).map f ≫ Scheme.Opens.ι (X := S) W'.obj.val =
-      Scheme.Opens.ι (X := S) W.obj.val := by
+    (affineOpenNhdsDiagram S x).map f ≫ AlgebraicGeometry.Scheme.Opens.ι (X := S) W'.obj.val =
+      AlgebraicGeometry.Scheme.Opens.ι (X := S) W.obj.val := by
   rw [affineOpenNhdsDiagram_map]
   exact S.homOfLE_ι _
 
@@ -102,44 +104,44 @@ variable (W₀ : AffineOpenNhds S x)
 
 /-- The punctured system of affine open neighbourhoods of `x` inside `W₀`: the stage at `j` is
 the preimage of `V` in the neighbourhood `j.left`. -/
-noncomputable abbrev puncturedNhdsDiagram : Over W₀ ⥤ Scheme.{u} :=
-  opensDiagram (affineOpenNhdsDiagram S x) W₀ (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)
+noncomputable abbrev puncturedNhdsDiagram : Over W₀ ⥤ AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.opensDiagram (affineOpenNhdsDiagram S x) W₀ (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)
 
 /-- **A stage of the punctured system is the open `V ⊓ W_j` of the ambient scheme.**  The stage
 is first identified with the preimage of `V` in `W_j` — which it is only propositionally, the
 transition at the identity being `AlgebraicGeometry.Scheme.homOfLE` of a reflexive inequality
 rather than the identity — and that preimage is then carried to its image in `S`. -/
 noncomputable def puncturedNhdsStageIso (j : Over W₀) :
-    (puncturedNhdsDiagram V x W₀).obj j ≅ ((V ⊓ j.left.obj.val : S.Opens) : Scheme.{u}) :=
-  (Scheme.Opens.toScheme (X := S) j.left.obj.val).isoOfEq
+    (puncturedNhdsDiagram V x W₀).obj j ≅ ((V ⊓ j.left.obj.val : S.Opens) : AlgebraicGeometry.Scheme.{u}) :=
+  (AlgebraicGeometry.Scheme.Opens.toScheme (X := S) j.left.obj.val).isoOfEq
         (map_preimage_affineOpenNhds V x W₀ j) ≪≫
-      (Scheme.Opens.ι (X := S) j.left.obj.val).isoImage
-        (Scheme.Opens.ι (X := S) j.left.obj.val ⁻¹ᵁ V) ≪≫
+      (AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val).isoImage
+        (AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val ⁻¹ᵁ V) ≪≫
     S.isoOfEq (by
-      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_comm])
+      rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι, inf_comm])
 
 /-- **The identification of a stage with `V ⊓ W_j` commutes with the inclusions into `S`.** -/
 theorem puncturedNhdsStageIso_hom_ι (j : Over W₀) :
     (puncturedNhdsStageIso V x W₀ j).hom ≫ (V ⊓ j.left.obj.val : S.Opens).ι =
-      Scheme.Opens.ι ((affineOpenNhdsDiagram S x).map j.hom ⁻¹ᵁ
-          (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)) ≫
-        Scheme.Opens.ι (X := S) j.left.obj.val := by
+      AlgebraicGeometry.Scheme.Opens.ι ((affineOpenNhdsDiagram S x).map j.hom ⁻¹ᵁ
+          (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)) ≫
+        AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val := by
   refine Eq.trans (Iso.trans_hom _ _ =≫ _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (_ ≫= (Iso.trans_hom _ _ =≫ _)) ?_
   refine Eq.trans (_ ≫= Category.assoc _ _ _) ?_
-  refine Eq.trans (_ ≫= (_ ≫= Scheme.isoOfEq_hom_ι _ _)) ?_
-  refine Eq.trans (_ ≫= Scheme.Hom.isoImage_hom_ι _ _) ?_
+  refine Eq.trans (_ ≫= (_ ≫= AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ _)) ?_
+  refine Eq.trans (_ ≫= AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι _ _) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  exact Scheme.isoOfEq_hom_ι _ _ =≫ _
+  exact AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ _ =≫ _
 
 /-- A morphism into a stage followed by the stage identification equals `g` once both are
 compared in `S`. -/
 private theorem comp_stageIso_hom_eq_of_comp_ι {W₀ : AffineOpenNhds S x} {j : Over W₀}
-    {Y : Scheme.{u}} (f : Y ⟶ (puncturedNhdsDiagram V x W₀).obj j)
-    (g : Y ⟶ ((V ⊓ j.left.obj.val : S.Opens) : Scheme.{u}))
-    (h : (f ≫ Scheme.Opens.ι ((affineOpenNhdsDiagram S x).map j.hom ⁻¹ᵁ
-          (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V))) ≫ Scheme.Opens.ι (X := S) j.left.obj.val =
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ (puncturedNhdsDiagram V x W₀).obj j)
+    (g : Y ⟶ ((V ⊓ j.left.obj.val : S.Opens) : AlgebraicGeometry.Scheme.{u}))
+    (h : (f ≫ AlgebraicGeometry.Scheme.Opens.ι ((affineOpenNhdsDiagram S x).map j.hom ⁻¹ᵁ
+          (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V))) ≫ AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val =
         g ≫ (V ⊓ j.left.obj.val : S.Opens).ι) :
     f ≫ (puncturedNhdsStageIso V x W₀ j).hom = g := by
   refine (cancel_mono (V ⊓ j.left.obj.val : S.Opens).ι).mp ?_
@@ -160,7 +162,7 @@ theorem puncturedNhdsDiagram_map_comp_stageIso {j k : Over W₀} (e : j ⟶ k) :
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (_ ≫= affineOpenNhdsDiagram_map_ι x e.left) ?_
   refine Eq.symm (Eq.trans (Category.assoc _ _ _) ?_)
-  refine Eq.trans (_ ≫= Scheme.homOfLE_ι S _) ?_
+  refine Eq.trans (_ ≫= AlgebraicGeometry.Scheme.homOfLE_ι S _) ?_
   exact puncturedNhdsStageIso_hom_ι V x W₀ j
 
 /-- The whole local scheme lies over any neighbourhood of the point: `Spec 𝒪_{S, x} ⟶ S`
@@ -169,21 +171,21 @@ No hypothesis on `x` is needed; `AlgebraicGeometry.fromSpecStalk_preimage_eq_top
 conclusion asked only at a generic point. -/
 theorem fromSpecStalk_preimage_eq_top' {W : S.Opens} (hxW : x ∈ W) :
     S.fromSpecStalk x ⁻¹ᵁ W = ⊤ := by
-  rw [← Scheme.Opens.fromSpecStalkOfMem_ι W x hxW, Scheme.Hom.comp_preimage,
-    Scheme.Opens.ι_preimage_self, Scheme.Hom.preimage_top]
+  rw [← AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι W x hxW, AlgebraicGeometry.Scheme.Hom.comp_preimage,
+    AlgebraicGeometry.Scheme.Opens.ι_preimage_self, AlgebraicGeometry.Scheme.Hom.preimage_top]
 
 /-- For an open `W` containing `x`, the preimage of `V` under `Spec 𝒪_{S, x} ⟶ S` is contained
 in the preimage of `V ⊓ W`. -/
 theorem fromSpecStalk_preimage_le {W : S.Opens} (hxW : x ∈ W) :
     S.fromSpecStalk x ⁻¹ᵁ V ≤ S.fromSpecStalk x ⁻¹ᵁ (V ⊓ W) := by
-  rw [Scheme.Hom.preimage_inf, fromSpecStalk_preimage_eq_top' x hxW]
+  rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, fromSpecStalk_preimage_eq_top' x hxW]
   exact le_inf le_rfl le_top
 
 /-- The leg of the limit cone at the stage `j`, read as a morphism from the punctured local
 scheme to `V ⊓ W_j`. -/
 noncomputable def puncturedNhdsLeg (j : Over W₀) :
-    ((S.fromSpecStalk x ⁻¹ᵁ V : (Spec (S.presheaf.stalk x)).Opens) : Scheme.{u}) ⟶
-      ((V ⊓ j.left.obj.val : S.Opens) : Scheme.{u}) :=
+    ((S.fromSpecStalk x ⁻¹ᵁ V : (AlgebraicGeometry.Spec (S.presheaf.stalk x)).Opens) : AlgebraicGeometry.Scheme.{u}) ⟶
+      ((V ⊓ j.left.obj.val : S.Opens) : AlgebraicGeometry.Scheme.{u}) :=
   (S.fromSpecStalk x).resLE (V ⊓ j.left.obj.val) (S.fromSpecStalk x ⁻¹ᵁ V)
     (fromSpecStalk_preimage_le V x j.left.obj.property)
 
@@ -192,45 +194,46 @@ noncomputable def puncturedNhdsLeg (j : Over W₀) :
 theorem puncturedNhdsLeg_comp_homOfLE (j : Over W₀) :
     puncturedNhdsLeg V x W₀ j ≫ S.homOfLE (inf_le_left : V ⊓ j.left.obj.val ≤ V) =
       S.fromSpecStalk x ∣_ V := by
-  rw [puncturedNhdsLeg, Scheme.Hom.resLE_map, Scheme.Hom.resLE_eq_morphismRestrict]
+  rw [puncturedNhdsLeg, AlgebraicGeometry.Scheme.Hom.resLE_map, AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
 
 /-- **The leg, followed by the inclusion of `V ⊓ W_j` into `W_j`, is the canonical map from the
 local scheme to the neighbourhood, restricted to the punctured part.** -/
 theorem puncturedNhdsLeg_comp_homOfLE_right (j : Over W₀) :
     puncturedNhdsLeg V x W₀ j ≫
         S.homOfLE (inf_le_right : V ⊓ j.left.obj.val ≤ j.left.obj.val) =
-      (S.fromSpecStalk x ⁻¹ᵁ V : (Spec (S.presheaf.stalk x)).Opens).ι ≫
-        Scheme.Opens.fromSpecStalkOfMem (X := S) j.left.obj.val x j.left.obj.property := by
-  refine (cancel_mono (Scheme.Opens.ι (X := S) j.left.obj.val)).mp ?_
+      (S.fromSpecStalk x ⁻¹ᵁ V : (AlgebraicGeometry.Spec (S.presheaf.stalk x)).Opens).ι ≫
+        AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := S) j.left.obj.val x j.left.obj.property := by
+  refine (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val)).mp ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
-  refine Eq.trans (_ ≫= Scheme.homOfLE_ι S _) ?_
-  refine Eq.trans (Scheme.Hom.resLE_comp_ι _ _) ?_
+  refine Eq.trans (_ ≫= AlgebraicGeometry.Scheme.homOfLE_ι S _) ?_
+  refine Eq.trans (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _) ?_
   refine Eq.symm (Eq.trans (Category.assoc _ _ _) ?_)
-  exact _ ≫= Scheme.Opens.fromSpecStalkOfMem_ι _ _ _
+  exact _ ≫= AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ _
 
 /-- **The apex of the limit cone of the punctured system is the punctured local scheme.** -/
 noncomputable def puncturedNhdsApexIso :
-    (opensCone (affineOpenNhdsDiagram S x) (specStalkCone S x) W₀
-        (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)).pt ≅
-      ((S.fromSpecStalk x ⁻¹ᵁ V : (Spec (S.presheaf.stalk x)).Opens) : Scheme.{u}) :=
+    (AlgebraicGeometry.opensCone (affineOpenNhdsDiagram S x) (specStalkCone S x) W₀
+        (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)).pt ≅
+      ((S.fromSpecStalk x ⁻¹ᵁ V : (AlgebraicGeometry.Spec (S.presheaf.stalk x)).Opens) : AlgebraicGeometry.Scheme.{u}) :=
   (specStalkCone S x).pt.isoOfEq (specStalkCone_π_preimage S x W₀ V)
 
 /-- **The identification of the stages carries the legs of Mathlib's limit cone to the legs
 above.** -/
 theorem opensCone_π_comp_stageIso (j : Over W₀) :
-    (opensCone (affineOpenNhdsDiagram S x) (specStalkCone S x) W₀
-          (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)).π.app j ≫
+    (AlgebraicGeometry.opensCone (affineOpenNhdsDiagram S x) (specStalkCone S x) W₀
+          (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ V)).π.app j ≫
         (puncturedNhdsStageIso V x W₀ j).hom =
       (puncturedNhdsApexIso V x W₀).hom ≫ puncturedNhdsLeg V x W₀ j := by
   refine comp_stageIso_hom_eq_of_comp_ι V x _ _ ?_
   refine Eq.trans (opensCone_π_comp_ι _ _ _ _ j =≫ _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
-  refine Eq.trans (_ ≫= Scheme.Opens.fromSpecStalkOfMem_ι _ _ _) ?_
+  refine Eq.trans (_ ≫= AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ _ _) ?_
   refine Eq.symm (Eq.trans (Category.assoc _ _ _) ?_)
-  refine Eq.trans (_ ≫= Scheme.Hom.resLE_comp_ι _ _) ?_
+  refine Eq.trans (_ ≫= AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
-  exact Scheme.isoOfEq_hom_ι _ _ =≫ _
+  exact AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ _ =≫ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

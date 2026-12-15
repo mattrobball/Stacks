@@ -73,9 +73,10 @@ universe `u`, which is what Stacks 0791 needs in order to return a sheaf equival
 * [Stacks Project, Tag 04J4](https://stacks.math.columbia.edu/tag/04J4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -181,7 +182,7 @@ noncomputable def representableRelocalizationSliceInverseImageIso {U V : X.C} (f
           (representableSliceEquivalence X U).counitIso ≪≫
         Functor.rightUnitor _) (Over.pullback (representableSheafMap X f)) ≪≫
     Functor.isoWhiskerLeft (CategoryTheory.OverShriek.sheafFunctorToOver (U := U) X.J)
-      (starIteratedSliceForwardIsoPullback (representableSheafMap X f)).symm ≪≫
+      (CategoryTheory.starIteratedSliceForwardIsoPullback (representableSheafMap X f)).symm ≪≫
     (CategoryTheory.OverShriek.relocalizeToposInverseImageIso f X.J).symm
 
 /-- **Stacks 04J5**, on inverse images. Read through the identification of Stacks 04J3 of
@@ -256,3 +257,4 @@ theorem representableRelocalization_fSharpSet {U V : X.C} (f : V ⟶ U) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -43,7 +43,7 @@ identification `Stacks.DerivedGlueing.homEquivSlice` of morphism groups, of the 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 
@@ -78,13 +78,13 @@ theorem homEquivSlice_restriction_map_of_coherence (S : LocallyGiven X)
       (hTW : T ≤ W) (hWO : W ≤ O)
       (φ : (S.restriction W O hWO).obj K ⟶ (S.restriction W O hWO).obj L),
       homEquivSlice S K L (hTW.trans hWO) (restrictHomBelow S hTW hWO φ) =
-        RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L)
           (homEquivSlice S K L hWO φ))
     (K L : OpenDerivedCategory X ⊤) {W : Opens X.carrier} (hW : W ≤ ⊤) (ψ : K ⟶ L) :
     homEquivSlice S K L hW ((S.restriction W ⊤ hW).map ψ) =
-      RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hW.hom
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hW.hom
         ((jShriek (⊤ : Opens X.carrier) (underlyingRingSheaf X)).mapDerivedCategory.obj K)
         ((jShriek (⊤ : Opens X.carrier) (underlyingRingSheaf X)).mapDerivedCategory.obj L)
         (homEquivSlice S K L (le_rfl : (⊤ : Opens X.carrier) ≤ ⊤)
@@ -106,7 +106,7 @@ theorem exists_unique_hom_top_of_coherence (S : LocallyGiven X)
       (hTW : T ≤ W) (hWO : W ≤ O)
       (φ : (S.restriction W O hWO).obj K ⟶ (S.restriction W O hWO).obj L),
       homEquivSlice S K L (hTW.trans hWO) (restrictHomBelow S hTW hWO φ) =
-        RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L)
           (homEquivSlice S K L hWO φ))
@@ -147,7 +147,7 @@ theorem exists_unique_hom_top_of_coherence (S : LocallyGiven X)
       ((homEquivSlice_restriction_map_of_coherence S hcoh K L hWO _).trans
         (Eq.trans ?_ (hψ' W hW hWO)))
     exact congrArg (fun z =>
-      RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hWO.hom
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hWO.hom
         ((jShriek (⊤ : Opens X.carrier) (underlyingRingSheaf X)).mapDerivedCategory.obj K)
         ((jShriek (⊤ : Opens X.carrier) (underlyingRingSheaf X)).mapDerivedCategory.obj L) z)
       hkey
@@ -232,7 +232,7 @@ theorem exists_unique_solutionIso_of_covers_of_coherence (S : LocallyGiven X)
       (hTW : T ≤ W) (hWO : W ≤ O)
       (φ : (S.restriction W O hWO).obj K ⟶ (S.restriction W O hWO).obj L),
       homEquivSlice S K L (hTW.trans hWO) (restrictHomBelow S hTW hWO φ) =
-        RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L)
           (homEquivSlice S K L hWO φ))

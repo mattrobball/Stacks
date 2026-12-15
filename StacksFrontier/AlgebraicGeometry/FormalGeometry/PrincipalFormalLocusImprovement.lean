@@ -103,24 +103,24 @@ open Stacks.LocalCohomology
 
 section Codimension
 
-open TopologicalSpace IrreducibleClosedsCodim
+open _root_.TopologicalSpace IrreducibleClosedsCodim
 
 variable {A : Type u} [CommRing A]
 
 /-- Along a strict inclusion of primes `𝔭 ⊊ 𝔮` the closure of `𝔮` is strictly contained in the
 closure of `𝔭`. -/
 public theorem primeSpectrum_closureSingleton_lt_of_lt {p q : PrimeSpectrum A} (h : p < q) :
-    IrreducibleCloseds.closureSingleton q < IrreducibleCloseds.closureSingleton p :=
+    TopologicalSpace.IrreducibleCloseds.closureSingleton q < TopologicalSpace.IrreducibleCloseds.closureSingleton p :=
   (PrimeSpectrum.pointsEquivIrreducibleCloseds A).strictMono h
 
 /-- A prime strictly between `𝔭` and `𝔮` makes the codimension of `V(𝔮)` in `V(𝔭)` at least
 two. -/
 public theorem two_le_topCodim_of_lt_of_lt {p r q : PrimeSpectrum A} (h₁ : p < r) (h₂ : r < q) :
-    2 ≤ topCodim (IrreducibleCloseds.closureSingleton q)
-      (IrreducibleCloseds.closureSingleton p) := by
+    2 ≤ topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton q)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton p) := by
   let s : LTSeries (IrreducibleCloseds (PrimeSpectrum A)) :=
-    ⟨2, ![IrreducibleCloseds.closureSingleton q, IrreducibleCloseds.closureSingleton r,
-      IrreducibleCloseds.closureSingleton p], fun i => by
+    ⟨2, ![TopologicalSpace.IrreducibleCloseds.closureSingleton q, TopologicalSpace.IrreducibleCloseds.closureSingleton r,
+      TopologicalSpace.IrreducibleCloseds.closureSingleton p], fun i => by
         fin_cases i
         · exact primeSpectrum_closureSingleton_lt_of_lt h₂
         · exact primeSpectrum_closureSingleton_lt_of_lt h₁⟩
@@ -130,11 +130,11 @@ public theorem two_le_topCodim_of_lt_of_lt {p r q : PrimeSpectrum A} (h₁ : p <
 `V(𝔭)` at least three. -/
 public theorem three_le_topCodim_of_lt_of_lt_of_lt {p r r' q : PrimeSpectrum A} (h₁ : p < r)
     (h₂ : r < r') (h₃ : r' < q) :
-    3 ≤ topCodim (IrreducibleCloseds.closureSingleton q)
-      (IrreducibleCloseds.closureSingleton p) := by
+    3 ≤ topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton q)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton p) := by
   let s : LTSeries (IrreducibleCloseds (PrimeSpectrum A)) :=
-    ⟨3, ![IrreducibleCloseds.closureSingleton q, IrreducibleCloseds.closureSingleton r',
-      IrreducibleCloseds.closureSingleton r, IrreducibleCloseds.closureSingleton p], fun i => by
+    ⟨3, ![TopologicalSpace.IrreducibleCloseds.closureSingleton q, TopologicalSpace.IrreducibleCloseds.closureSingleton r',
+      TopologicalSpace.IrreducibleCloseds.closureSingleton r, TopologicalSpace.IrreducibleCloseds.closureSingleton p], fun i => by
         fin_cases i
         · exact primeSpectrum_closureSingleton_lt_of_lt h₃
         · exact primeSpectrum_closureSingleton_lt_of_lt h₂
@@ -145,8 +145,8 @@ public theorem three_le_topCodim_of_lt_of_lt_of_lt {p r r' q : PrimeSpectrum A} 
 codimension of `V(𝔮)` in `V(𝔭)` is at least three. -/
 public theorem three_le_topCodim_of_two_lt_closureLocalDimension {p q : PrimeSpectrum A}
     (h : (2 : WithBot ℕ∞) < closureLocalDimension A p q) :
-    3 ≤ topCodim (IrreducibleCloseds.closureSingleton q)
-      (IrreducibleCloseds.closureSingleton p) := by
+    3 ≤ topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton q)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton p) := by
   have hnot : ¬ closureLocalDimension A p q < ((3 : ℕ) : WithBot ℕ∞) := by
     intro hlt
     have hlt' : closureLocalDimension A p q < ((2 : ℕ) : WithBot ℕ∞) + 1 := by
@@ -173,8 +173,8 @@ public theorem three_le_topCodim_of_two_lt_closureLocalDimension {p q : PrimeSpe
 one. -/
 public theorem topCodim_le_one_of_forall_not_lt {p q : PrimeSpectrum A}
     (himm : ∀ r : PrimeSpectrum A, p < r → ¬ r < q) :
-    topCodim (IrreducibleCloseds.closureSingleton q)
-      (IrreducibleCloseds.closureSingleton p) ≤ 1 := by
+    topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton q)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton p) ≤ 1 := by
   refine topCodim_le_iff.mpr fun s hh hl => ?_
   by_contra hlen
   have h2 : 2 ≤ s.length := by
@@ -183,15 +183,15 @@ public theorem topCodim_le_one_of_forall_not_lt {p q : PrimeSpectrum A}
   let e := PrimeSpectrum.pointsEquivIrreducibleCloseds A
   let Y := s ⟨1, by omega⟩
   let r : PrimeSpectrum A := e.symm (OrderDual.toDual Y)
-  have hr : IrreducibleCloseds.closureSingleton r = Y := by
+  have hr : TopologicalSpace.IrreducibleCloseds.closureSingleton r = Y := by
     change OrderDual.ofDual (e (e.symm (OrderDual.toDual Y))) = Y
     rw [e.apply_symm_apply]
     rfl
-  have hqY : IrreducibleCloseds.closureSingleton q < Y := by
+  have hqY : TopologicalSpace.IrreducibleCloseds.closureSingleton q < Y := by
     rw [← hh]
     exact s.strictMono (show (0 : Fin (s.length + 1)) < ⟨1, by omega⟩ by
       simp [Fin.lt_def])
-  have hYp : Y < IrreducibleCloseds.closureSingleton p := by
+  have hYp : Y < TopologicalSpace.IrreducibleCloseds.closureSingleton p := by
     rw [← hl]
     exact s.strictMono (show (⟨1, by omega⟩ : Fin (s.length + 1)) < Fin.last _ by
       simp [Fin.lt_def]
@@ -205,18 +205,18 @@ codimension of `V(𝔷)` in `V(𝔶)` is at least two. -/
 public theorem two_le_topCodim_of_catenary {p y z : PrimeSpectrum A}
     (hX : IsCatenarySpace (PrimeSpectrum A)) (hpy : p ≤ y)
     (himm : ∀ r : PrimeSpectrum A, p < r → ¬ r < y) (hyz : y ≤ z)
-    (h3 : 3 ≤ topCodim (IrreducibleCloseds.closureSingleton z)
-      (IrreducibleCloseds.closureSingleton p)) :
-    2 ≤ topCodim (IrreducibleCloseds.closureSingleton z)
-      (IrreducibleCloseds.closureSingleton y) := by
+    (h3 : 3 ≤ topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton p)) :
+    2 ≤ topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton y) := by
   let e := PrimeSpectrum.pointsEquivIrreducibleCloseds A
-  have hadd := topCodim_additive_of_catenary hX (IrreducibleCloseds.closureSingleton z)
-    (IrreducibleCloseds.closureSingleton y) (IrreducibleCloseds.closureSingleton p)
+  have hadd := topCodim_additive_of_catenary hX (TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+    (TopologicalSpace.IrreducibleCloseds.closureSingleton y) (TopologicalSpace.IrreducibleCloseds.closureSingleton p)
     (e.monotone hyz) (e.monotone hpy)
   rw [hadd] at h3
   by_contra hlt
-  have hle : topCodim (IrreducibleCloseds.closureSingleton z)
-      (IrreducibleCloseds.closureSingleton y) ≤ 1 :=
+  have hle : topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton y) ≤ 1 :=
     Order.le_of_lt_add_one (by simpa [one_add_one_eq_two] using not_le.mp hlt)
   exact absurd (h3.trans (add_le_add hle (topCodim_le_one_of_forall_not_lt himm)))
     (not_le.mpr (by norm_num))
@@ -296,7 +296,7 @@ multiplication by `a` is injective on `M`. Where the germ of `a` is a unit the q
 otherwise the germ lies in the maximal ideal and is `M_x`-regular, so the depth of
 `M_x / a M_x` is one less than that of `M_x` (Stacks 090R), hence positive. -/
 public theorem notMem_associatedPoints_cokernel_smulPowHom_of_two_le_depth
-    [IsLocallyNoetherian X] (M : X.Modules) [M.IsCoherent] (a : Γ(X, ⊤))
+    [IsLocallyNoetherian X] (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] (a : Γ(X, ⊤))
     [Mono (smulPowHom M a 1)] (x : X)
     (hdepth :
       letI : Module (X.presheaf.stalk x)
@@ -340,8 +340,8 @@ end Scalar
 
 section Pushforward
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton)
-open IrreducibleClosedsCodim (topCodim)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton)
+open _root_.Stacks.IrreducibleClosedsCodim (topCodim)
 
 /-- **Stacks 0AWB over `Spec A`, read with codimensions of closures of primes.** Let `A` be a
 Noetherian universally catenary ring whose local rings have `(S₁)` formal fibres, let
@@ -352,22 +352,22 @@ public theorem isCoherent_pushforward_spec_of_two_le_topCodim
     (A : Type u) [CommRing A] [IsNoetherianRing A] (hcat : Ring.IsUniversallyCatenary A)
     (hfib : ∀ (z : Spec (CommRingCat.of A))
       (q : PrimeSpectrum ((Spec (CommRingCat.of A)).presheaf.stalk z)),
-      HasSerreCondition ((Spec (CommRingCat.of A)).completedLocalRing z
+      HasSerreCondition ((AlgebraicGeometry.Scheme.completedLocalRing (Spec (CommRingCat.of A)) z)
         ⊗[(Spec (CommRingCat.of A)).presheaf.stalk z] q.asIdeal.ResidueField) 1)
     {V : Scheme.{u}} (j : V ⟶ Spec (CommRingCat.of A)) [IsOpenImmersion j]
-    (M : V.Modules) [M.IsCoherent]
+    (M : V.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (h : ∀ x ∈ Stacks.Divisors.associatedPoints M, ∀ z : PrimeSpectrum A,
       (j.base x).asIdeal ≤ z.asIdeal → z ∉ Set.range j.base →
         2 ≤ topCodim (closureSingleton z) (closureSingleton (j.base x : PrimeSpectrum A))) :
-    ((Scheme.Modules.pushforward j).obj M).IsCoherent := by
-  rw [isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure j
-    (Scheme.isUniversallyCatenary_spec A hcat) (fun z _ q => hfib z q)]
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj M)) := by
+  rw [AlgebraicGeometry.isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure j
+    (AlgebraicGeometry.Scheme.isUniversallyCatenary_spec A hcat) (fun z _ q => hfib z q)]
   intro x hx y hy
-  rw [ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_vanishingIdeal_closure_eq_topCodim]
   have hz : (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set (Spec (CommRingCat.of A))))).subschemeι.base y ∈
         closure ({j x} : Set (Spec (CommRingCat.of A))) := by
-    rw [← range_subschemeι_vanishingIdeal_closure (j x)]
+    rw [← AlgebraicGeometry.range_subschemeι_vanishingIdeal_closure (j x)]
     exact ⟨y, rfl⟩
   have hle : (j.base x).asIdeal ≤ ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set (Spec (CommRingCat.of A))))).subschemeι.base y).asIdeal :=
@@ -415,7 +415,7 @@ public theorem isAssociatedPoint_cokernel_smulPowHom_iff_of_isIso_stalk {M N : X
       Stacks.Divisors.IsAssociatedPoint (cokernel (smulPowHom N a 1)) x := by
   rw [isAssociatedPoint_cokernel_smulPowHom_one_iff, isAssociatedPoint_cokernel_smulPowHom_one_iff]
   let e : M.presheaf.stalk x ≃ₗ[X.presheaf.stalk x] N.presheaf.stalk x :=
-    LinearEquiv.ofBijective (AlgebraicGeometry.stalkLinearMap M N φ x)
+    LinearEquiv.ofBijective (Root.AlgebraicGeometry.stalkLinearMap M N φ x)
       (ConcreteCategory.bijective_of_isIso
         ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map φ.mapPresheaf))
   let J : Ideal (X.presheaf.stalk x) := Ideal.span {(X.presheaf.Γgerm x).hom a}
@@ -484,9 +484,9 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
     (hcat : Ring.IsUniversallyCatenary A)
     (hfib : ∀ (z : Spec (CommRingCat.of A))
       (q : PrimeSpectrum ((Spec (CommRingCat.of A)).presheaf.stalk z)),
-      HasSerreCondition ((Spec (CommRingCat.of A)).completedLocalRing z
+      HasSerreCondition ((AlgebraicGeometry.Scheme.completedLocalRing (Spec (CommRingCat.of A)) z)
         ⊗[(Spec (CommRingCat.of A)).presheaf.stalk z] q.asIdeal.ResidueField) 1)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (x₀ : (complementZeroLocus A a : Scheme))
     (hAss : Stacks.Divisors.associatedPoints F ⊆ {x₀}) (hx₀ : f ∉ x₀.val.asIdeal)
     (hdim : (∃ y : PrimeSpectrum A,
@@ -494,11 +494,11 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
       ∀ z : PrimeSpectrum A, x₀.val.asIdeal ≤ z.asIdeal → a ≤ z.asIdeal →
         (2 : WithBot ℕ∞) < closureLocalDimension A x₀.val z) :
     ∃ (G Q : (complementZeroLocus A a : Scheme).Modules) (i : F ⟶ G) (p : G ⟶ Q)
-      (w : i ≫ p = 0), (ShortComplex.mk i p w).ShortExact ∧ G.IsCoherent ∧ Q.IsCoherent ∧
+      (w : i ≫ p = 0), (ShortComplex.mk i p w).ShortExact ∧ (Root.SheafOfModules.IsCoherent G) ∧ (Root.SheafOfModules.IsCoherent Q) ∧
       (∀ x ∈ Stacks.Divisors.associatedPoints G, f ∉ x.val.asIdeal) ∧
       (∀ x ∈ Stacks.Divisors.associatedPoints Q, f ∈ x.val.asIdeal) ∧
-      ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
-        ((quotientSystemNearVanishing A (Ideal.span {f}) a G).obj (op 1))).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
+        ((quotientSystemNearVanishing A (Ideal.span {f}) a G).obj (op 1)))) := by
   classical
   -- notation
   let U := (complementZeroLocus A a : Scheme)
@@ -506,7 +506,7 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
   let Q₁ : U.Modules → U.Modules := fun M => cokernel (smulPowHom M fU 1)
   have hunit : ∀ x : U, IsUnit ((U.presheaf.Γgerm x).hom fU) ↔ f ∉ x.val.asIdeal := fun x =>
     (U.mem_basicOpen fU x trivial).symm.trans (mem_basicOpen_complementScalar_iff A a x f)
-  have _ : (Q₁ F).IsCoherent := SheafOfModules.cokernel_isCoherent _
+  have _ : (Root.SheafOfModules.IsCoherent (Q₁ F)) := SheafOfModules.cokernel_isCoherent _
   have hle : ∀ {z w : U}, z ⤳ w → z.val.asIdeal ≤ w.val.asIdeal :=
     fun h => (PrimeSpectrum.le_iff_specializes _ _).2 ((subtype_specializes_iff _ _).1 h)
   have hF : F.IsQuasicoherent ∧ F.IsFiniteType :=
@@ -517,7 +517,7 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
   have hsupp : ∀ x : U, Nontrivial (F.presheaf.stalk x) → x₀.val.asIdeal ≤ x.val.asIdeal := by
     intro x hx
     have hx' : x ∈ SheafOfModules.supp F := (SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).2 hx
-    rw [supp_eq_closure_associatedPoints] at hx'
+    rw [AlgebraicGeometry.supp_eq_closure_associatedPoints] at hx'
     exact hle (specializes_iff_mem_closure.2 (closure_mono hAss hx'))
   -- `f` is regular on `F`
   have hmonoF : Mono (smulPowHom F fU 1) :=
@@ -530,17 +530,17 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
         ((hunit y).2 h) hy,
       hsupp y (nontrivial_stalk_of_mem_associatedPoints_cokernel_smulPowHom F fU y hy)⟩
   -- the comparison of `G / f G` with the quotient tower
-  have htower : ∀ G : U.Modules, ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
-      (Q₁ G)).IsCoherent → ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
-        ((quotientSystemNearVanishing A (Ideal.span {f}) a G).obj (op 1))).IsCoherent := by
+  have htower : ∀ G : U.Modules, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
+      (Q₁ G))) → (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
+        ((quotientSystemNearVanishing A (Ideal.span {f}) a G).obj (op 1)))) := by
     intro G hG
     obtain ⟨e, -⟩ := principalPowerQuotientIso ((Stacks.SheafOfModules.terminalSectionToEnd
         (complementZeroLocus A a : Scheme).ringCatSheaf ⊤ isTerminalTop (complementTopScalars a
         f))) G 1
     have heq := idealSheafNearVanishing_span_singleton_eq_scalarIdealData A a f
-    change ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
+    change (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj
       (cokernel (idealPowerMultiple (idealSheafNearVanishing A (Ideal.span {f}) a) 1
-          G).ι)).IsCoherent
+          G).ι)))
     rw [heq]
     exact Stacks.AlgebraicGeometry.IrreducibleDevissage.isCoherent_of_iso'
       ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).mapIso e) hG
@@ -581,7 +581,7 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
     let M := (Scheme.Modules.pullback V.ι).obj F
     let G := (Scheme.Modules.pushforward V.ι).obj M
     let i : F ⟶ G := (Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app F
-    have hM : M.IsCoherent := AlgebraicGeometry.isCoherent_pullback V.ι F
+    have hM : (Root.SheafOfModules.IsCoherent M) := AlgebraicGeometry.isCoherent_pullback V.ι F
     have hAssM : ∀ x ∈ Stacks.Divisors.associatedPoints M, V.ι.base x = x₀ := by
       intro x hx
       have h1 : Stacks.Divisors.IsAssociatedPoint (Scheme.Modules.restrict F V.ι) x :=
@@ -590,8 +590,8 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
       exact Set.mem_singleton_iff.1 (hAss
         ((Stacks.AlgebraicGeometry.CodimensionOneObstruction.isAssociatedPoint_restrict_iff
           V.ι F x).1 h1))
-    have hcohJ : ((Scheme.Modules.pushforward (V.ι ≫ (complementZeroLocus A a).ι)).obj
-        M).IsCoherent := by
+    have hcohJ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (V.ι ≫ (complementZeroLocus A a).ι)).obj
+        M)) := by
       refine isCoherent_pushforward_spec_of_two_le_topCodim A hcat hfib _ M fun x hx z hxz hz => ?_
       have hx' : (V.ι ≫ (complementZeroLocus A a).ι).base x = x₀.val := by
         change (complementZeroLocus A a).ι.base (V.ι.base x) = x₀.val
@@ -608,8 +608,8 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
           rfl
         obtain ⟨r, h₁, h₂⟩ := hchain z' hz'
         exact two_le_topCodim_of_lt_of_lt (p := (x₀.val : PrimeSpectrum A)) h₁ h₂
-    have hG : G.IsCoherent := by
-      have h1 : ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj G).IsCoherent :=
+    have hG : (Root.SheafOfModules.IsCoherent G) := by
+      have h1 : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A a).ι).obj G)) :=
         Stacks.AlgebraicGeometry.IrreducibleDevissage.isCoherent_of_iso'
           ((Scheme.Modules.pushforwardComp V.ι (complementZeroLocus A a).ι).app M) hcohJ
       exact Stacks.AlgebraicGeometry.IrreducibleDevissage.isCoherent_of_iso'
@@ -624,13 +624,15 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
       isIso_stalkFunctor_map_of_isIso_restrictFunctor_map V i hiV
     -- `i` is a monomorphism: its kernel is supported off `V` while `x₀ ∈ V`
     have hmono : Mono i := by
-      have _ : (kernel i).IsCoherent := SheafOfModules.kernel_isCoherent i
+      have hKc : Root.SheafOfModules.IsCoherent (kernel i : U.Modules) :=
+        SheafOfModules.kernel_isCoherent i
       have _ : (kernel i).IsQuasicoherent :=
-        (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
+        (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
+          U (kernel i) hKc).1
       have hsuppK := Stacks.Coherent.supp_subset_compl_of_isZero_restrict V (kernel i)
         (Stacks.Coherent.isZero_restrict_kernel_of_isIso_restrict V i hiV)
       have hK : IsZero (kernel i) := by
-        rw [isZero_iff_associatedPoints_eq_empty U]
+        rw [AlgebraicGeometry.isZero_iff_associatedPoints_eq_empty U]
         refine Set.eq_empty_of_forall_notMem fun x hx => ?_
         have hxF : x ∈ Stacks.Divisors.associatedPoints F :=
           AlgebraicGeometry.associatedPoints_subset_of_mono (kernel.ι i) hx
@@ -639,7 +641,7 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
       exact (Preadditive.mono_iff_isZero_kernel i).2 hK
     -- depth at least two off `V`, and the associated points of `G`
     have hdepth := fun (z : U) (hz : z ∉ (V : Set U)) =>
-      two_le_depth_stalk_of_isIso_unit_outside U V G hG (isIso_unit_app_pushforward V M) z hz
+      AlgebraicGeometry.two_le_depth_stalk_of_isIso_unit_outside U V G hG (isIso_unit_app_pushforward V M) z hz
     have hAssG : ∀ x ∈ Stacks.Divisors.associatedPoints G, x = x₀ := by
       intro x hx
       by_cases hxV : x ∈ V
@@ -651,7 +653,7 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
     have hmonoG : Mono (smulPowHom G fU 1) :=
       mono_smulPowHom_of_isUnit_germ G fU fun x hx => (hunit x).2 (by
         rw [hAssG x hx]; exact hx₀)
-    have _ : (Q₁ G).IsCoherent := SheafOfModules.cokernel_isCoherent _
+    have _ : (Root.SheafOfModules.IsCoherent (Q₁ G)) := SheafOfModules.cokernel_isCoherent _
     refine ⟨G, cokernel i, i, cokernel.π i, cokernel.condition _,
       { exact := ShortComplex.exact_cokernel i }, hG, SheafOfModules.cokernel_isCoherent _,
       fun x hx hfx => hx₀ (by rw [← hAssG x hx]; exact hfx), ?_, ?_⟩
@@ -690,10 +692,12 @@ theorem exists_shortExact_isCoherent_pushforward_of_associatedPoints_eq_singleto
       SheafOfModules.cokernel_isCoherent _,
       fun x hx hfx => hx₀ (by rw [← Set.mem_singleton_iff.1 (hAss hx)]; exact hfx), ?_, ?_⟩
     · intro x hx
-      have _ : (cokernel (𝟙 F)).IsCoherent := SheafOfModules.cokernel_isCoherent _
+      have hQc : Root.SheafOfModules.IsCoherent (cokernel (𝟙 F) : U.Modules) :=
+        SheafOfModules.cokernel_isCoherent _
       have _ : (cokernel (𝟙 F)).IsQuasicoherent :=
-        (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
-      rw [(isZero_iff_associatedPoints_eq_empty U _).1 (isZero_cokernel_of_epi (𝟙 F))] at hx
+        (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
+          U (cokernel (𝟙 F)) hQc).1
+      rw [(AlgebraicGeometry.isZero_iff_associatedPoints_eq_empty U _).1 (isZero_cokernel_of_epi (𝟙 F))] at hx
       exact absurd hx (Set.notMem_empty x)
     · refine htower F (isCoherent_pushforward_spec_of_two_le_topCodim A hcat hfib _ (Q₁ F)
         fun y hy => ?_)

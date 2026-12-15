@@ -149,7 +149,7 @@ and `σ` is its identification of the sheaf underlying `Φ_U T` with `j_{U!}T`, 
 says how a lower shriek applied to a morphism of `Sh(C/U)` is read in `Sh(C)/h_U^#`. Since every
 comparison of inverse images in this family is whiskered with a unit or a counit of one of the
 two equivalences of Stacks 04J3, the same lemma serves each of them. -/
-theorem Equivalence.map_unitInv_of_comp_iso {A : Type u₁} [Category.{v₁} A] {B : Type u₂}
+theorem _root_.Stacks.CategoryTheory.Equivalence.map_unitInv_of_comp_iso {A : Type u₁} [Category.{v₁} A] {B : Type u₂}
     [Category.{v₂} B] {D : Type u₃} [Category.{v₃} D] (E : A ≌ B) {G : B ⥤ D} {L : A ⥤ D}
     (σ : E.functor ⋙ G ≅ L) (T : A) :
     L.map (E.unitInv.app T) =
@@ -174,10 +174,10 @@ namespace AlgebraicGeometry.RingedSite
 
 universe u
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
 
 /-- The sheaf associated to the presheaf represented by `U`. -/
-noncomputable abbrev representableSheaf : X.ringedTopos.Topos :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.representableSheaf : X.ringedTopos.Topos :=
   (presheafToSheaf X.J (Type u)).obj (yoneda.obj U)
 
 /-- **The localization of a ringed site at an object, as a morphism of ringed topoi.** This is
@@ -186,15 +186,15 @@ the `AlgebraicGeometry.RingedSite.localizationMorphism` of Stacks 04IX, read in 
 takes: the morphism of topoi is restriction to the slice site, and the structure map is the
 identification of the inverse image of `O` with its restriction. -/
 @[sga "4 IV 11.2.1" "special case"]
-noncomputable def localizationCommRingedToposHom :
-    RingedToposHom (X.over U).ringedTopos X.ringedTopos where
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.localizationCommRingedToposHom :
+    Stacks.AlgebraicGeometry.RingedToposHom (X.over U).ringedTopos X.ringedTopos where
   toToposHom := X.overMorphismOfTopoi U
   fSharp := X.overCommRingFsharpAdjoint U
 
 /-- The structure map of the localization, in inverse-image form, is the identification of the
 inverse image of `O` with its restriction to the slice site. -/
 @[simp]
-theorem localizationCommRingedToposHom_fSharpInverseImage :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.localizationCommRingedToposHom_fSharpInverseImage :
     (X.localizationCommRingedToposHom U).fSharpInverseImage =
       X.overInverseImageCommRingFsharp U :=
   X.overCommRingFsharpAdjoint_inverseImage U
@@ -203,22 +203,22 @@ theorem localizationCommRingedToposHom_fSharpInverseImage :
 sheaves on the site of elements of the sheaf `h_U^#`. It is the composite of Stacks 00Y1's
 identification of `Sh(C/U)` with the slice topos and Stacks 04IE's identification of the
 localization at a sheaf with the slice topos. -/
-noncomputable def representableLocalizationEquivalence :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.representableLocalizationEquivalence :
     (X.over U).ringedTopos.Topos ≌
-      (RingedSite.localizedRingedTopos X.ringedTopos (representableSheaf X U)).Topos :=
-  (CategoryTheory.OverShriek.sheafEquivalence (U := U) X.J).trans
-    (RingedSite.localizationEquivalence X.ringedTopos (representableSheaf X U)).symm
+      (Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).Topos :=
+  (Stacks.CategoryTheory.OverShriek.sheafEquivalence (U := U) X.J).trans
+    (Stacks.AlgebraicGeometry.RingedSite.localizationEquivalence X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).symm
 
 /-- The identification of the two localized topoi, read as a morphism of topoi: its inverse
 image is the inverse of the equivalence, which is left exact because an equivalence is. -/
-noncomputable def representableLocalizationToposMorphism :
-    MorphismOfTopoi (X.over U).ringedTopos.Topos
-      (RingedSite.localizedRingedTopos X.ringedTopos (representableSheaf X U)).Topos where
-  pushforward := (representableLocalizationEquivalence X U).functor
-  inverseImage := (representableLocalizationEquivalence X U).inverse
-  adj := (representableLocalizationEquivalence X U).symm.toAdjunction
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.representableLocalizationToposMorphism :
+    Stacks.MorphismOfTopoi (X.over U).ringedTopos.Topos
+      (Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).Topos where
+  pushforward := (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationEquivalence X U).functor
+  inverseImage := (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationEquivalence X U).inverse
+  adj := (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationEquivalence X U).symm.toAdjunction
   preservesFiniteLimits :=
-    haveI := (representableLocalizationEquivalence X U).toAdjunction.rightAdjoint_preservesLimits
+    haveI := (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationEquivalence X U).toAdjunction.rightAdjoint_preservesLimits
     ⟨fun _ _ _ ↦ inferInstance⟩
 
 /-- **The comparison of the two inverse images, in the direction of the slice topos.** Read
@@ -226,17 +226,17 @@ into the slice topos, the inverse image of the localization at `U` is the invers
 localization at `h_U^#`: the first is "restrict to `C/U`, then view in the slice" by Stacks
 04IQ, the second is "product with `h_U^#`" by Stacks 04IE, and both are taken for Mathlib's
 cartesian monoidal structure on sheaves, so the two compose directly. -/
-noncomputable def representableLocalizationForwardInverseImageIso :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso :
     (X.localizationCommRingedToposHom U).toToposHom.inverseImage ⋙
-        (CategoryTheory.OverShriek.sheafEquivalence (U := U) X.J).functor ≅
-      (RingedSite.sheafLocalizationMorphism X.ringedTopos
-          (representableSheaf X U)).toToposHom.inverseImage ⋙
-        (RingedSite.localizationEquivalence X.ringedTopos (representableSheaf X U)).functor :=
-  CategoryTheory.OverShriek.overPullbackCompSheafFunctorToOverIso X.J ≪≫
-    (RingedSite.localizationInverseImageIso X.ringedTopos (representableSheaf X U)).symm
+        (Stacks.CategoryTheory.OverShriek.sheafEquivalence (U := U) X.J).functor ≅
+      (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
+          (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).toToposHom.inverseImage ⋙
+        (Stacks.AlgebraicGeometry.RingedSite.localizationEquivalence X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).functor :=
+  Stacks.CategoryTheory.OverShriek.overPullbackCompSheafFunctorToOverIso X.J ≪≫
+    (Stacks.AlgebraicGeometry.RingedSite.localizationInverseImageIso X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).symm
 
 /-- Cancelling an isomorphism in `Over B`: if `e.hom.left ≫ c = d` then `e.inv.left ≫ d = c`. -/
-private theorem inv_left_comp_eq_of_hom_left_comp_eq {C : Type*} [Category C] {B : C}
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.inv_left_comp_eq_of_hom_left_comp_eq {C : Type*} [Category C] {B : C}
     {X Y : Over B} (e : X ≅ Y) {Z : C} {c : Y.left ⟶ Z} {d : X.left ⟶ Z}
     (h : e.hom.left ≫ c = d) : e.inv.left ≫ d = c := by
   rw [← h, ← Category.assoc, ← Over.comp_left, e.inv_hom_id, Over.id_left, Category.id_comp]
@@ -247,14 +247,14 @@ that the comparison, followed by the projection `G × F ⟶ G`, is the counit of
 this is the same statement for the inverse comparison, with the two projections exchanged.
 
 The passage between them is `inv_left_comp_eq_of_hom_left_comp_eq`. -/
-theorem _root_.AlgebraicGeometry.RingedSite.forget_localizationInverseImageIso_inv_app
-    (Z : RingedSite.{u, u, u})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.forget_localizationInverseImageIso_inv_app
+    (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
     (F G : Z.Topos) :
     ((Z.localizationInverseImageIso F).inv.app G).left ≫
         (Z.localizationShriekAdjunction F).counit.app G =
       (forgetAdjToOver F).counit.app G :=
-  inv_left_comp_eq_of_hom_left_comp_eq ((Z.localizationInverseImageIso F).app G)
-    (RingedSite.forget_localizationInverseImageIso_hom_app Z F G)
+  Stacks.AlgebraicGeometry.RingedSite.inv_left_comp_eq_of_hom_left_comp_eq ((Z.localizationInverseImageIso F).app G)
+    (Stacks.AlgebraicGeometry.RingedSite.forget_localizationInverseImageIso_hom_app Z F G)
 
 /-- **Stacks 04J3's comparison of inverse images, read through the lower shriek.** The
 comparison of the two inverse images in the direction of the slice topos, read through
@@ -282,27 +282,27 @@ spelling of the composite identified with the goal's, and that identification un
 elaborator's budget. `rw` substitutes into the goal's own term, so no such identification
 arises. -/
 @[stacks 04J3 "part (2): the comparison of inverse images, read through the lower shriek"]
-theorem left_representableLocalizationForwardInverseImageIso_hom_app_comp_counit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.left_representableLocalizationForwardInverseImageIso_hom_app_comp_counit
     (A : Sheaf X.J (Type u)) :
-    ((representableLocalizationForwardInverseImageIso X U).hom.app A).left ≫
-        (X.ringedTopos.localizationShriekAdjunction (representableSheaf X U)).counit.app A =
-      (CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app
+    ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso X U).hom.app A).left ≫
+        (X.ringedTopos.localizationShriekAdjunction (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).counit.app A =
+      (Stacks.CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app
           ((X.J.overPullback (Type u) U).obj A) ≫
         ((Over.forget U).sheafAdjunctionContinuous (Type u) (X.J.over U) X.J).counit.app A := by
-  have hleft : ((representableLocalizationForwardInverseImageIso X U).hom.app A).left =
-      ((CategoryTheory.OverShriek.overPullbackCompSheafFunctorToOverIso X.J).hom.app A).left ≫
-        ((RingedSite.localizationInverseImageIso X.ringedTopos
-          (representableSheaf X U)).inv.app A).left :=
+  have hleft : ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso X U).hom.app A).left =
+      ((Stacks.CategoryTheory.OverShriek.overPullbackCompSheafFunctorToOverIso X.J).hom.app A).left ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.localizationInverseImageIso X.ringedTopos
+          (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).inv.app A).left :=
     rfl
   refine Eq.trans ?_
-    (CategoryTheory.OverShriek.left_overPullbackCompSheafFunctorToOverIso_hom_app_comp_fst
+    (Stacks.CategoryTheory.OverShriek.left_overPullbackCompSheafFunctorToOverIso_hom_app_comp_fst
       (U := U) X.J A)
   rw [hleft]
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine congrArg (fun z =>
-      ((CategoryTheory.OverShriek.overPullbackCompSheafFunctorToOverIso X.J).hom.app A).left ≫ z)
+      ((Stacks.CategoryTheory.OverShriek.overPullbackCompSheafFunctorToOverIso X.J).hom.app A).left ≫ z)
     ?_
-  rw [RingedSite.forget_localizationInverseImageIso_inv_app]
+  rw [Stacks.AlgebraicGeometry.RingedSite.forget_localizationInverseImageIso_inv_app]
   rfl
 
 /-- **The canonical comparison of the two inverse images**: the inverse image of the
@@ -310,17 +310,17 @@ localization at `h_U^#`, read through the identification of the two localized to
 inverse image of the localization at `U`. This is the previous comparison transported across
 the unit of Stacks 00Y1's equivalence, so it is not an arbitrary isomorphism. -/
 @[stacks 04J3 "part (2): canonical comparison of inverse images"]
-noncomputable def representableLocalizationInverseImageIso :
-    (RingedSite.sheafLocalizationMorphism X.ringedTopos
-          (representableSheaf X U)).toToposHom.inverseImage ⋙
-        (representableLocalizationEquivalence X U).inverse ≅
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.representableLocalizationInverseImageIso :
+    (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
+          (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).toToposHom.inverseImage ⋙
+        (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationEquivalence X U).inverse ≅
       (X.localizationCommRingedToposHom U).toToposHom.inverseImage :=
   (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (representableLocalizationForwardInverseImageIso X U).symm
-      (CategoryTheory.OverShriek.sheafEquivalence (U := U) X.J).inverse ≪≫
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso X U).symm
+      (Stacks.CategoryTheory.OverShriek.sheafEquivalence (U := U) X.J).inverse ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
-      (CategoryTheory.OverShriek.sheafEquivalence (U := U) X.J).unitIso.symm ≪≫
+      (Stacks.CategoryTheory.OverShriek.sheafEquivalence (U := U) X.J).unitIso.symm ≪≫
     Functor.rightUnitor _
 
 /-- `left_representableLocalizationForwardInverseImageIso_hom_app_comp_counit` for the inverse
@@ -328,16 +328,16 @@ comparison: reading the inverse through `Over.forget` and following it by Stacks
 identification and the slice-site counit gives the counit of the localization at `h_U^#`.
 
 Obtained from the forward statement by `inv_left_comp_eq_of_hom_left_comp_eq`. -/
-theorem left_representableLocalizationForwardInverseImageIso_inv_app_comp_counit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.left_representableLocalizationForwardInverseImageIso_inv_app_comp_counit
     (A : Sheaf X.J (Type u)) :
-    ((representableLocalizationForwardInverseImageIso X U).inv.app A).left ≫
-        (CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app
+    ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso X U).inv.app A).left ≫
+        (Stacks.CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app
             ((X.J.overPullback (Type u) U).obj A) ≫
           ((Over.forget U).sheafAdjunctionContinuous (Type u) (X.J.over U) X.J).counit.app A =
-      (X.ringedTopos.localizationShriekAdjunction (representableSheaf X U)).counit.app A := by
-  exact inv_left_comp_eq_of_hom_left_comp_eq
-    ((representableLocalizationForwardInverseImageIso X U).app A)
-    (left_representableLocalizationForwardInverseImageIso_hom_app_comp_counit X U A)
+      (X.ringedTopos.localizationShriekAdjunction (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).counit.app A := by
+  exact Stacks.AlgebraicGeometry.RingedSite.inv_left_comp_eq_of_hom_left_comp_eq
+    ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso X U).app A)
+    (Stacks.AlgebraicGeometry.RingedSite.left_representableLocalizationForwardInverseImageIso_hom_app_comp_counit X U A)
 
 /-- **The lower shriek of the inverse unit of Stacks 00Y1's equivalence.** Applying `j_{U!}` to
 `Phi_U^{-1}Phi_U T ⟶ T` is Stacks 00Y1's identification of `j_{U!}Phi_U^{-1}` with `Over.forget`,
@@ -348,21 +348,21 @@ morphism of `Sh(C)/h_U^#` read through `Over.forget`, which is what makes the tw
 comparable at all. Its ingredients are the naturality of
 `CategoryTheory.OverShriek.sheafFunctorToOverForgetIso` and
 `CategoryTheory.Equivalence.counit_app_functor`. -/
-theorem shriek_sheafEquivalence_unitInv (T : Sheaf (X.J.over U) (Type u)) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.shriek_sheafEquivalence_unitInv (T : Sheaf (X.J.over U) (Type u)) :
     ((Over.forget U).sheafPullback (Type u) (X.J.over U) X.J).map
-        ((CategoryTheory.OverShriek.sheafEquivalence X.J).unitInv.app T) =
-      (CategoryTheory.OverShriek.inverseCompShriekIso X.J).hom.app
-          ((CategoryTheory.OverShriek.sheafEquivalence X.J).functor.obj T) ≫
-        (CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app T :=
+        ((Stacks.CategoryTheory.OverShriek.sheafEquivalence X.J).unitInv.app T) =
+      (Stacks.CategoryTheory.OverShriek.inverseCompShriekIso X.J).hom.app
+          ((Stacks.CategoryTheory.OverShriek.sheafEquivalence X.J).functor.obj T) ≫
+        (Stacks.CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app T :=
   Eq.trans
-    (CategoryTheory.Equivalence.map_unitInv_of_comp_iso
-      (CategoryTheory.OverShriek.sheafEquivalence X.J)
-      (CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J) T)
+    (Stacks.CategoryTheory.Equivalence.map_unitInv_of_comp_iso
+      (Stacks.CategoryTheory.OverShriek.sheafEquivalence X.J)
+      (Stacks.CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J) T)
     (Eq.trans (Category.assoc _ _ _).symm
       (congrArg (fun z => z ≫
-          (CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app T)
-        (CategoryTheory.OverShriek.inverseCompShriekIso_hom_app X.J
-          ((CategoryTheory.OverShriek.sheafEquivalence X.J).functor.obj T)).symm))
+          (Stacks.CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app T)
+        (Stacks.CategoryTheory.OverShriek.inverseCompShriekIso_hom_app X.J
+          ((Stacks.CategoryTheory.OverShriek.sheafEquivalence X.J).functor.obj T)).symm))
 
 /-- **Stacks 04J3's comparison of inverse images, read through the lower shriek.** Applying
 `j_{U!}` to the comparison and following it by the counit of `j_{U!} ⊣ j_U^{-1}` is Stacks 00Y1's
@@ -387,20 +387,20 @@ the whole of the elaborator's budget, because the lambda's spelling of the compa
 identified with the goal's and that unfolds the body of `localizationShriekAdjunction`. -/
 @[stacks 04J3 "part (2): the comparison of inverse images after the unit cancellation, read
   through the lower shriek"]
-theorem shriek_representableLocalizationInverseImageIso_hom_app_comp_counit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.shriek_representableLocalizationInverseImageIso_hom_app_comp_counit
     (A : Sheaf X.J (Type u)) :
     ((Over.forget U).sheafPullback (Type u) (X.J.over U) X.J).map
-          ((representableLocalizationInverseImageIso X U).hom.app A) ≫
+          ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationInverseImageIso X U).hom.app A) ≫
         ((Over.forget U).sheafAdjunctionContinuous (Type u) (X.J.over U) X.J).counit.app A =
-      (CategoryTheory.OverShriek.inverseCompShriekIso X.J).hom.app
-          ((X.ringedTopos.localizationEquivalence (representableSheaf X U)).functor.obj
+      (Stacks.CategoryTheory.OverShriek.inverseCompShriekIso X.J).hom.app
+          ((X.ringedTopos.localizationEquivalence (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).functor.obj
             ((X.ringedTopos.sheafLocalizationMorphism
-              (representableSheaf X U)).toToposHom.inverseImage.obj A)) ≫
-        (X.ringedTopos.localizationShriekAdjunction (representableSheaf X U)).counit.app A := by
-  have hsplit : (representableLocalizationInverseImageIso X U).hom.app A =
-      (CategoryTheory.OverShriek.sheafEquivalence X.J).inverse.map
-          ((representableLocalizationForwardInverseImageIso X U).inv.app A) ≫
-        (CategoryTheory.OverShriek.sheafEquivalence X.J).unitInv.app
+              (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).toToposHom.inverseImage.obj A)) ≫
+        (X.ringedTopos.localizationShriekAdjunction (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).counit.app A := by
+  have hsplit : (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationInverseImageIso X U).hom.app A =
+      (Stacks.CategoryTheory.OverShriek.sheafEquivalence X.J).inverse.map
+          ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso X U).inv.app A) ≫
+        (Stacks.CategoryTheory.OverShriek.sheafEquivalence X.J).unitInv.app
           ((X.localizationCommRingedToposHom U).toToposHom.inverseImage.obj A) :=
     rfl
   refine Eq.trans (congrArg (fun z =>
@@ -410,15 +410,15 @@ theorem shriek_representableLocalizationInverseImageIso_hom_app_comp_counit
   refine Eq.trans (congrArg (fun z => z ≫
       ((Over.forget U).sheafAdjunctionContinuous (Type u) (X.J.over U) X.J).counit.app A)
     (((Over.forget U).sheafPullback (Type u) (X.J.over U) X.J).map_comp
-      ((CategoryTheory.OverShriek.sheafEquivalence X.J).inverse.map
-        ((representableLocalizationForwardInverseImageIso X U).inv.app A))
-      ((CategoryTheory.OverShriek.sheafEquivalence X.J).unitInv.app
+      ((Stacks.CategoryTheory.OverShriek.sheafEquivalence X.J).inverse.map
+        ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso X U).inv.app A))
+      ((Stacks.CategoryTheory.OverShriek.sheafEquivalence X.J).unitInv.app
         ((X.localizationCommRingedToposHom U).toToposHom.inverseImage.obj A)))) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun z =>
       ((Over.forget U).sheafPullback (Type u) (X.J.over U) X.J).map
-        ((CategoryTheory.OverShriek.sheafEquivalence X.J).inverse.map
-          ((representableLocalizationForwardInverseImageIso X U).inv.app A)) ≫ z)
+        ((Stacks.CategoryTheory.OverShriek.sheafEquivalence X.J).inverse.map
+          ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso X U).inv.app A)) ≫ z)
     (Eq.trans (congrArg (fun z => z ≫
         ((Over.forget U).sheafAdjunctionContinuous (Type u) (X.J.over U) X.J).counit.app A)
       (X.shriek_sheafEquivalence_unitInv U
@@ -426,55 +426,55 @@ theorem shriek_representableLocalizationInverseImageIso_hom_app_comp_counit
       (Category.assoc _ _ _))) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun z => z ≫
-      ((CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app
+      ((Stacks.CategoryTheory.OverShriek.sheafFunctorToOverForgetIso X.J).hom.app
           ((X.localizationCommRingedToposHom U).toToposHom.inverseImage.obj A) ≫
         ((Over.forget U).sheafAdjunctionContinuous (Type u) (X.J.over U) X.J).counit.app A))
-    ((CategoryTheory.OverShriek.inverseCompShriekIso X.J).hom.naturality
-      ((representableLocalizationForwardInverseImageIso X U).inv.app A))) ?_
+    ((Stacks.CategoryTheory.OverShriek.inverseCompShriekIso X.J).hom.naturality
+      ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationForwardInverseImageIso X U).inv.app A))) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   exact whisker_eq _
     (X.left_representableLocalizationForwardInverseImageIso_inv_app_comp_counit U A)
 
 /-- The composite of the localization at `h_U^#` with the identification of the two localized
 topoi, as a morphism of topoi between sheaves of sets. -/
-noncomputable abbrev compToposHom :
-    MorphismOfTopoi (Sheaf (X.J.over U) (Type u)) (Sheaf X.J (Type u)) :=
-  (RingedSite.sheafLocalizationMorphism X.ringedTopos (representableSheaf X U)).toToposHom.comp
-    (representableLocalizationToposMorphism X U)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.compToposHom :
+    Stacks.MorphismOfTopoi (Sheaf (X.J.over U) (Type u)) (Sheaf X.J (Type u)) :=
+  (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).toToposHom.comp
+    (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationToposMorphism X U)
 
 /-- The localization at `U`, as a morphism of topoi between sheaves of sets. -/
-noncomputable abbrev siteToposHom :
-    MorphismOfTopoi (Sheaf (X.J.over U) (Type u)) (Sheaf X.J (Type u)) :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.siteToposHom :
+    Stacks.MorphismOfTopoi (Sheaf (X.J.over U) (Type u)) (Sheaf X.J (Type u)) :=
   (X.localizationCommRingedToposHom U).toToposHom
 
 /-- The comparison of inverse images of sheaves of sets has exactly one lift to sheaves of
 commutative rings inducing it. This is
 `representableLocalizationRingInverseImageIso_existsUnique` with the composite taken at the
 level of morphisms of topoi rather than of ringed topoi. -/
-theorem ringInverseImageIsoCoreSpec :
-    ∃! β : inverseImageCommRingFunctor.{u, u, u, u, u, u} (compToposHom X U) ≅
-        inverseImageCommRingFunctor.{u, u, u, u, u, u} (siteToposHom X U),
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.ringInverseImageIsoCoreSpec :
+    ∃! β : inverseImageCommRingFunctor.{u, u, u, u, u, u} (Stacks.AlgebraicGeometry.RingedSite.compToposHom X U) ≅
+        inverseImageCommRingFunctor.{u, u, u, u, u, u} (Stacks.AlgebraicGeometry.RingedSite.siteToposHom X U),
       ∀ R : Sheaf X.J CommRingCat.{u},
         (sheafCompose (X.J.over U) (forget CommRingCat.{u})).map (β.hom.app R) =
-          (representableLocalizationInverseImageIso X U).hom.app
+          (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationInverseImageIso X U).hom.app
             ((sheafCompose X.J (forget CommRingCat.{u})).obj R) :=
-  inverseImageCommRingIsoOfToposIso_existsUnique (compToposHom X U) (siteToposHom X U)
-    (representableLocalizationInverseImageIso X U)
+  inverseImageCommRingIsoOfToposIso_existsUnique (Stacks.AlgebraicGeometry.RingedSite.compToposHom X U) (Stacks.AlgebraicGeometry.RingedSite.siteToposHom X U)
+    (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationInverseImageIso X U)
 
 /-- The unique lift to sheaves of commutative rings of the comparison of inverse images. -/
-noncomputable def ringInverseImageIsoCore :
-    inverseImageCommRingFunctor.{u, u, u, u, u, u} (compToposHom X U) ≅
-      inverseImageCommRingFunctor.{u, u, u, u, u, u} (siteToposHom X U) :=
-  Classical.choose (ringInverseImageIsoCoreSpec X U)
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.ringInverseImageIsoCore :
+    inverseImageCommRingFunctor.{u, u, u, u, u, u} (Stacks.AlgebraicGeometry.RingedSite.compToposHom X U) ≅
+      inverseImageCommRingFunctor.{u, u, u, u, u, u} (Stacks.AlgebraicGeometry.RingedSite.siteToposHom X U) :=
+  Classical.choose (Stacks.AlgebraicGeometry.RingedSite.ringInverseImageIsoCoreSpec X U)
 
 /-- The lift of the comparison of inverse images induces the comparison itself on underlying
 sheaves of sets. This is the characterisation that makes the lift canonical. -/
-theorem ringInverseImageIsoCore_hom_forget (R : Sheaf X.J CommRingCat.{u}) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.ringInverseImageIsoCore_hom_forget (R : Sheaf X.J CommRingCat.{u}) :
     (sheafCompose (X.J.over U) (forget CommRingCat.{u})).map
-        ((ringInverseImageIsoCore X U).hom.app R) =
-      (representableLocalizationInverseImageIso X U).hom.app
+        ((Stacks.AlgebraicGeometry.RingedSite.ringInverseImageIsoCore X U).hom.app R) =
+      (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationInverseImageIso X U).hom.app
         ((sheafCompose X.J (forget CommRingCat.{u})).obj R) :=
-  (Classical.choose_spec (ringInverseImageIsoCoreSpec X U)).1 R
+  (Classical.choose_spec (Stacks.AlgebraicGeometry.RingedSite.ringInverseImageIsoCoreSpec X U)).1 R
 
 /-- **The canonical comparison of the two structure sheaves.** Read through the identification
 of the two localized topoi, the structure sheaf of the localization at `h_U^#` is the structure
@@ -482,36 +482,36 @@ sheaf `O|_U` of the localization at `U`: the inverse image of the former along t
 identification is the inverse image of `O` along the composite, which the lift above identifies
 with the inverse image of `O` along the localization at `U`, which is `O|_U`. -/
 @[stacks 04J3 "part (1): canonical structure-sheaf comparison"]
-noncomputable def representableLocalizationStructureSheafIso :
-    (inverseImageCommRingFunctor (representableLocalizationToposMorphism X U)).obj
-        (RingedSite.localizedRingedTopos X.ringedTopos (representableSheaf X U)).O ≅
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.representableLocalizationStructureSheafIso :
+    (inverseImageCommRingFunctor (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationToposMorphism X U)).obj
+        (Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).O ≅
       (X.over U).ringedTopos.O :=
-  (inverseImageCommRingFunctor (representableLocalizationToposMorphism X U)).mapIso
-      (RingedSite.localizationInverseImageCommRingIso X.ringedTopos
-        (representableSheaf X U)).symm ≪≫
-    ((MorphismOfTopoi.inverseImageCommRingCompIso
-        (representableLocalizationToposMorphism X U)
-        (RingedSite.sheafLocalizationMorphism X.ringedTopos
-          (representableSheaf X U)).toToposHom).app X.O).symm ≪≫
-    (ringInverseImageIsoCore X U).app X.O ≪≫ X.overInverseImageCommRingIso U
+  (inverseImageCommRingFunctor (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationToposMorphism X U)).mapIso
+      (Stacks.AlgebraicGeometry.RingedSite.localizationInverseImageCommRingIso X.ringedTopos
+        (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).symm ≪≫
+    ((Stacks.MorphismOfTopoi.inverseImageCommRingCompIso
+        (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationToposMorphism X U)
+        (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
+          (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).toToposHom).app X.O).symm ≪≫
+    (Stacks.AlgebraicGeometry.RingedSite.ringInverseImageIsoCore X U).app X.O ≪≫ X.overInverseImageCommRingIso U
 
 /-- **The identification of the two localized topoi, as a morphism of ringed topoi.** Its
 structure map is the adjunct of the comparison of structure sheaves. -/
-noncomputable def representableLocalizationRingedMorphism :
-    RingedToposHom (X.over U).ringedTopos
-      (RingedSite.localizedRingedTopos X.ringedTopos (representableSheaf X U)) where
-  toToposHom := representableLocalizationToposMorphism X U
-  fSharp := (commRingImageAdjunction (representableLocalizationToposMorphism X U)).homEquiv _ _
-    (representableLocalizationStructureSheafIso X U).hom
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism :
+    Stacks.AlgebraicGeometry.RingedToposHom (X.over U).ringedTopos
+      (Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)) where
+  toToposHom := Stacks.AlgebraicGeometry.RingedSite.representableLocalizationToposMorphism X U
+  fSharp := (commRingImageAdjunction (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationToposMorphism X U)).homEquiv _ _
+    (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationStructureSheafIso X U).hom
 
 /-- The structure map of the identification, in inverse-image form, is the comparison of
 structure sheaves. -/
-theorem representableLocalizationRingedMorphism_fSharpInverseImage :
-    (representableLocalizationRingedMorphism X U).fSharpInverseImage =
-      (representableLocalizationStructureSheafIso X U).hom := by
-  change ((commRingImageAdjunction (representableLocalizationToposMorphism X U)).homEquiv
-      _ _).symm ((commRingImageAdjunction (representableLocalizationToposMorphism X U)).homEquiv
-        _ _ (representableLocalizationStructureSheafIso X U).hom) = _
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism_fSharpInverseImage :
+    (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U).fSharpInverseImage =
+      (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationStructureSheafIso X U).hom := by
+  change ((commRingImageAdjunction (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationToposMorphism X U)).homEquiv
+      _ _).symm ((commRingImageAdjunction (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationToposMorphism X U)).homEquiv
+        _ _ (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationStructureSheafIso X U).hom) = _
   rw [Equiv.symm_apply_apply]
 
 /-- **The comparison of inverse images lifts uniquely to sheaves of commutative rings.** For
@@ -520,26 +520,26 @@ topoi, and for the localization at `U`, there is exactly one isomorphism of thei
 images of sheaves of commutative rings whose underlying map of sheaves of sets is the canonical
 comparison. -/
 @[stacks 04J3 "part (2): canonical comparison on ring sheaves"]
-theorem representableLocalizationRingInverseImageIso_existsUnique :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingInverseImageIso_existsUnique :
     ∃! β : inverseImageCommRingFunctor.{u, u, u, u, u, u}
-        ((RingedSite.sheafLocalizationMorphism X.ringedTopos (representableSheaf X U)).comp
-          (representableLocalizationRingedMorphism X U)).toToposHom ≅
+        ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).comp
+          (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U)).toToposHom ≅
         inverseImageCommRingFunctor.{u, u, u, u, u, u}
           (X.localizationCommRingedToposHom U).toToposHom,
       ∀ R : Sheaf X.J CommRingCat.{u},
         (sheafCompose (X.J.over U) (forget CommRingCat.{u})).map (β.hom.app R) =
-          (representableLocalizationInverseImageIso X U).hom.app
+          (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationInverseImageIso X U).hom.app
             ((sheafCompose X.J (forget CommRingCat.{u})).obj R) :=
-  ringInverseImageIsoCoreSpec X U
+  Stacks.AlgebraicGeometry.RingedSite.ringInverseImageIsoCoreSpec X U
 
 /-- The canonical comparison of the inverse images of sheaves of commutative rings. -/
-noncomputable def representableLocalizationRingInverseImageIso :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingInverseImageIso :
     inverseImageCommRingFunctor.{u, u, u, u, u, u}
-        ((RingedSite.sheafLocalizationMorphism X.ringedTopos (representableSheaf X U)).comp
-          (representableLocalizationRingedMorphism X U)).toToposHom ≅
+        ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).comp
+          (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U)).toToposHom ≅
       inverseImageCommRingFunctor.{u, u, u, u, u, u}
         (X.localizationCommRingedToposHom U).toToposHom :=
-  Classical.choose (representableLocalizationRingInverseImageIso_existsUnique X U)
+  Classical.choose (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingInverseImageIso_existsUnique X U)
 
 end AlgebraicGeometry.RingedSite
 

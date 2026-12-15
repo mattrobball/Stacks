@@ -101,15 +101,17 @@ is no longer an input either.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
@@ -134,7 +136,7 @@ private theorem isClosedImmersion_fst_of_isPullback
     IsClosedImmersion B S hS fst :=
   (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback h.flip hg
 
 /-- **A closed immersion of algebraic spaces over `S` is a decent morphism.** Every base change
@@ -184,7 +186,7 @@ a scheme of the site, as an algebraic space. This is the total space of an impur
 with structure morphism `g`. -/
 noncomputable abbrev baseChangeSpace (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ P.Y) :
     AlgebraicSpaces B S hS :=
-  ⟨pullback g P.f,
+  ⟨Limits.pullback g P.f,
     isAlgebraicSpace_pullback B S hS g P.f (isAlgebraicSpace_yoneda B S hS T) P.hX P.hY⟩
 
 /-- The projection `X_T ⟶ T`, a base change of the morphism of the situation. -/
@@ -231,7 +233,7 @@ structure ClosedSubspaceModule (P : PrePureSituation.{u, u} B S hS) where
   /-- It is of finite type. -/
   moduleFiniteType : SheafOfModules.IsFiniteTypeOnSite G
   /-- It is quasi-coherent. -/
-  moduleQuasicoherent : G.IsQuasicoherentOnSite
+  moduleQuasicoherent : (SheafOfModules.IsQuasicoherentOnSite G)
   /-- The module of the situation is the direct image of `G`. -/
   iso : P.F ≅ (modulePushforward B S hS i).obj G
 
@@ -345,10 +347,10 @@ its image in `X_T`: the induced morphism of base changes is a closed embedding o
 carries the closure of a point to the closure of its image. -/
 theorem image_closure_singleton_baseChangeImmersion
     (ζ : points B S hS (c.situation.baseChangeSpace T g).obj) :
-    pointsMap B S hS (pullback g P.f) (pullback.fst g P.f) ''
+    pointsMap B S hS (Limits.pullback g P.f) (pullback.fst g P.f) ''
         closure {pointsMap B S hS (c.situation.baseChangeSpace T g).obj
                   (c.baseChangeImmersion T g).hom ζ} =
-      pointsMap B S hS (pullback g (c.i.hom ≫ P.f)) (pullback.fst g (c.i.hom ≫ P.f)) ''
+      pointsMap B S hS (Limits.pullback g (c.i.hom ≫ P.f)) (pullback.fst g (c.i.hom ≫ P.f)) ''
         closure {ζ} := by
   have hclosure : closure {pointsMap B S hS (c.situation.baseChangeSpace T g).obj
                             (c.baseChangeImmersion T g).hom ζ} =
@@ -391,7 +393,7 @@ theorem relativeWeaklyAssociatedPoints_baseChangeModule
       pointsMap B S hS (c.situation.baseChangeSpace T g).obj (c.baseChangeImmersion T g).hom ''
         relativeWeaklyAssociatedPoints B S hS (c.situation.baseChangeToBase T g)
           (c.situation.baseChangeModule T g) := by
-  have hqc : (c.situation.baseChangeModule T g).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (c.situation.baseChangeModule T g)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ c.G
       c.moduleQuasicoherent
   have key := relativeWeaklyAssociatedPoints_modulePushforward_eq_image_of_isFinite B S hS
@@ -507,7 +509,7 @@ theorem exists_isImpurity_iff
   · rintro ⟨D, hQ, hD⟩
     obtain ⟨ζ, hζeq, hζ⟩ := c.exists_isRelativeWeaklyAssociatedPoint D.T D.g hin D.xi
       ((D.isRelativeWeakAssassinPoint_iff D.xi).1 hD.1)
-    have hxi : pointsMap B S hS (pullback D.g (c.i.hom ≫ P.f))
+    have hxi : pointsMap B S hS (Limits.pullback D.g (c.i.hom ≫ P.f))
         (pullback.fst D.g (c.i.hom ≫ P.f)) ζ = D.t' := by
       rw [← c.baseChangeImmersion_hom_comp_fst D.T D.g, pointsMap_comp_apply, hζeq]
       exact D.xi_liesOver
@@ -580,3 +582,4 @@ end ClosedSubspaceModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

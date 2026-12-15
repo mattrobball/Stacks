@@ -190,7 +190,7 @@ variable {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (W : X.Opens) {c :
 
 /-- The map `(f₁, …, f_c) : ℱ|_W^{⊕c} ⟶ ℱ|_W`. -/
 def eqMap : (∐ fun _ : Fin c => (res W).obj F) ⟶ (res W).obj F :=
-  Sigma.desc fun j => globalSmul (chartEq W f j) ((res W).obj F)
+  Limits.Sigma.desc fun j => globalSmul (chartEq W f j) ((res W).obj F)
 
 /-- The quotient `ℱ|_W / (f₁, …, f_c)ℱ|_W`. -/
 abbrev eqQuot : W.toScheme.Modules := cokernel (eqMap W f F)

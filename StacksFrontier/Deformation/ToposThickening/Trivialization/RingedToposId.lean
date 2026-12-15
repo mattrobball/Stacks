@@ -49,9 +49,10 @@ identity on underlying sheaves of sets never have to be identified inside a proo
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafFunctorId)
 
 universe v u w
@@ -94,3 +95,4 @@ end RingedToposHom
 end AlgebraicGeometry
 
 end
+end Stacks

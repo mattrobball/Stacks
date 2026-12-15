@@ -36,10 +36,11 @@ charts along two simplex maps `⦋m⦌ ⟶ ⦋r⦌` and `⦋n⦌ ⟶ ⦋r⦌`.
 * [Stacks Project, Tag 01GN](https://stacks.math.columbia.edu/tag/01GN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open Stacks.CategoryTheory.Hypercovering SSet.stdSimplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open Stacks.CategoryTheory.Hypercovering _root_.SSet.stdSimplex
 
 universe u
 
@@ -97,8 +98,8 @@ instance isLocallyFull_totalForget (P : Pretopology C)
   rintro A' g ⟨t, h₁, h₂⟩
   obtain ⟨hi₁, he₁⟩ := (FormalCoproduct.hom_ext_iff' _ _).1 h₁ PUnit.unit
   obtain ⟨hi₂, he₂⟩ := (FormalCoproduct.hom_ext_iff' _ _).1 h₂ PUnit.unit
-  obtain ⟨ψ₁, hψ₁⟩ := exists_totalHom_of_chart K (joinFst m n).op (t.φ PUnit.unit) uU g hi₁ he₁
-  obtain ⟨ψ₂, hψ₂⟩ := exists_totalHom_of_chart K (joinSnd m n).op (t.φ PUnit.unit) uV
+  obtain ⟨ψ₁, hψ₁⟩ := exists_totalHom_of_chart K (SSet.stdSimplex.joinFst m n).op (t.φ PUnit.unit) uU g hi₁ he₁
+  obtain ⟨ψ₂, hψ₂⟩ := exists_totalHom_of_chart K (SSet.stdSimplex.joinSnd m n).op (t.φ PUnit.unit) uV
     (g ≫ f) hi₂ (he₂.trans (Category.assoc g f uV.hom).symm)
   exact ⟨_, ψ₁, 𝟙 A', ⟨ψ₂, hψ₂.trans (congrArg (fun z => z ≫ f) hψ₁.symm)⟩,
     hψ₁.symm.trans (Category.id_comp _).symm⟩
@@ -125,8 +126,8 @@ theorem isLocallyFull_totalForget_over (P : Pretopology C) {X : C}
   rintro A' g ⟨t, h₁, h₂⟩
   obtain ⟨hi₁, he₁⟩ := (FormalCoproduct.hom_ext_iff' _ _).1 h₁ PUnit.unit
   obtain ⟨hi₂, he₂⟩ := (FormalCoproduct.hom_ext_iff' _ _).1 h₂ PUnit.unit
-  obtain ⟨ψ₁, hψ₁⟩ := exists_totalHom_of_chart K (joinFst m n).op (t.φ PUnit.unit) uU g hi₁ he₁
-  obtain ⟨ψ₂, hψ₂⟩ := exists_totalHom_of_chart K (joinSnd m n).op (t.φ PUnit.unit) uV
+  obtain ⟨ψ₁, hψ₁⟩ := exists_totalHom_of_chart K (SSet.stdSimplex.joinFst m n).op (t.φ PUnit.unit) uU g hi₁ he₁
+  obtain ⟨ψ₂, hψ₂⟩ := exists_totalHom_of_chart K (SSet.stdSimplex.joinSnd m n).op (t.φ PUnit.unit) uV
     (g ≫ f) hi₂ (he₂.trans (Category.assoc g f uV.hom).symm)
   exact ⟨_, ψ₁, 𝟙 A', ⟨ψ₂, hψ₂.trans (congrArg (fun z => z ≫ f) hψ₁.symm)⟩,
     hψ₁.symm.trans (Category.id_comp _).symm⟩
@@ -134,3 +135,4 @@ theorem isLocallyFull_totalForget_over (P : Pretopology C) {X : C}
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

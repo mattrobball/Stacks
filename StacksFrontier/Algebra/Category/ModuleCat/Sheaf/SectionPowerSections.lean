@@ -88,15 +88,15 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
 /-- **The morphism out of the structure sheaf determined by a global section takes the unit
 section to that section.** This is the sheaf-level counterpart, over an arbitrary site, of the
 presheaf-level `Stacks.SheafOfModules.unitHomEquiv_symm_app_one`. -/
-theorem sheafUnitHomEquiv_symm_app_one (M : SheafOfModules.{w} (structureSheaf O hO))
+theorem sheafUnitHomEquiv_symm_app_one (M : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO))
     (s : M.sections) (U : Cᵒᵖ) :
     (M.unitHomEquiv.symm s).val.app U (1 : O.obj U) = s.eval U := by
   conv_rhs => rw [← M.unitHomEquiv.apply_symm_apply s]
   exact (SheafOfModules.unitHomEquiv_apply_coe M _ U).symm
 
 /-- **Multiplication by a morphism `σ : O ⟶ N` sends a section `x` to `x ⊗ σ(1)`.** -/
-theorem tensorSectionHom_app (F N : SheafOfModules.{w} (structureSheaf O hO))
-    (σ : SheafOfModules.unit (structureSheaf O hO) ⟶ N) (U : Cᵒᵖ) (x : F.val.obj U) :
+theorem tensorSectionHom_app (F N : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO))
+    (σ : SheafOfModules.unit (TensorSheafification.structureSheaf O hO) ⟶ N) (U : Cᵒᵖ) (x : F.val.obj U) :
     (Stacks.InverseSection.tensorSectionHom O hO F N σ).val.app U x =
       tensorSectionsAt O hO U F N x (σ.val.app U (1 : O.obj U)) := by
   change ((((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, w, w, w}
@@ -104,12 +104,12 @@ theorem tensorSectionHom_app (F N : SheafOfModules.{w} (structureSheaf O hO))
         (F))).map σ).val.app U
     ((Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso O hO F).inv.val.app U x) = _
   rw [show (Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso O hO F).inv.val.app U x =
-      tensorSectionsAt O hO U F (SheafOfModules.unit (structureSheaf O hO)) x
+      tensorSectionsAt O hO U F (SheafOfModules.unit (TensorSheafification.structureSheaf O hO)) x
         (1 : O.obj U) from ?_]
-  · exact tensorSections_tensorMapAt O hO U F F (SheafOfModules.unit (structureSheaf O hO))
+  · exact tensorSections_tensorMapAt O hO U F F (SheafOfModules.unit (TensorSheafification.structureSheaf O hO))
       N (𝟙 F) σ x (1 : O.obj U)
   · have hh : (Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso O hO F).hom.val.app U
-        (tensorSectionsAt O hO U F (SheafOfModules.unit (structureSheaf O hO)) x
+        (tensorSectionsAt O hO U F (SheafOfModules.unit (TensorSheafification.structureSheaf O hO)) x
           (1 : O.obj U)) = x :=
       (tensorLeftFunctorObjUnitIso_hom_app O hO F U x 1).trans (one_smul _ x)
     refine (congrArg
@@ -117,21 +117,21 @@ theorem tensorSectionHom_app (F N : SheafOfModules.{w} (structureSheaf O hO))
       hh).symm.trans ?_
     change (((Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso O hO F).hom ≫
       (Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso O hO F).inv).val.app U
-      (tensorSectionsAt O hO U F (SheafOfModules.unit (structureSheaf O hO)) x
+      (tensorSectionsAt O hO U F (SheafOfModules.unit (TensorSheafification.structureSheaf O hO)) x
         (1 : O.obj U))) = _
     exact congrArg (fun morphism => morphism.val.app U
-      (tensorSectionsAt O hO U F (SheafOfModules.unit (structureSheaf O hO)) x
+      (tensorSectionsAt O hO U F (SheafOfModules.unit (TensorSheafification.structureSheaf O hO)) x
         (1 : O.obj U))) (Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso O hO F).hom_inv_id
 
-variable (L : SheafOfModules.{w} (structureSheaf O hO))
+variable (L : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO))
 
 /-- **Multiplication by the power of a section represented by `t` sends `x` to `x ⊗ t(1)`.** -/
 theorem sectionPowerAction_app
     [((Tensor.sheafTensor.{_, _, w, w, w}
       ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ O (forget₂ CommRingCat RingCat) hO⟩).flip.obj
         L).IsEquivalence]
-    (F : SheafOfModules.{w} (structureSheaf O hO)) (n : ℤ)
-    (t : SheafOfModules.unit (structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L n)
+    (F : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO)) (n : ℤ)
+    (t : SheafOfModules.unit (TensorSheafification.structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L n)
     (U : Cᵒᵖ) (x : F.val.obj U) :
     (sectionPowerAction O hO L F n t).val.app U x =
       tensorSectionsAt O hO U F (TensorPower.tensorPower O hO L n) x
@@ -150,8 +150,8 @@ theorem sectionPowerAction_congr
     [((Tensor.sheafTensor.{_, _, w, w, w}
       ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ O (forget₂ CommRingCat RingCat) hO⟩).flip.obj
         L).IsEquivalence]
-    (F : SheafOfModules.{w} (structureSheaf O hO)) (n : ℤ)
-    {t t' : SheafOfModules.unit (structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L n}
+    (F : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO)) (n : ℤ)
+    {t t' : SheafOfModules.unit (TensorSheafification.structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L n}
     (h : t.val.app (op (⊤_ C)) (1 : O.obj (op (⊤_ C))) =
       t'.val.app (op (⊤_ C)) (1 : O.obj (op (⊤_ C)))) :
     sectionPowerAction O hO L F n t = sectionPowerAction O hO L F n t' := by
@@ -174,9 +174,9 @@ variable [Stacks.SheafOfModules.IsInvertible O hO L]
 both sides land in the twist by `L^{⊗ (n + j)}`, and on a section `x` both give
 `x ⊗ (s(1) · t(1))`. -/
 theorem sectionPowerAction_comp_actionHom
-    (F : SheafOfModules.{w} (structureSheaf O hO)) (n j : ℤ)
-    (s : SheafOfModules.unit (structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L n)
-    (t : SheafOfModules.unit (structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L j) :
+    (F : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO)) (n j : ℤ)
+    (s : SheafOfModules.unit (TensorSheafification.structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L n)
+    (t : SheafOfModules.unit (TensorSheafification.structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L j) :
     sectionPowerAction O hO L F j t ≫ twistActionHom O hO L F n j s =
       sectionPowerAction O hO L F (n + j) (tensorPowerMulHom O hO L n j s t) := by
   apply SheafOfModules.hom_ext
@@ -194,9 +194,9 @@ product morphism of `σ` with `t`.** This is `sectionPowerAction_comp_actionHom`
 factor given by a section, which is the form the graded module action of [Stacks, Tag 01CV]
 takes. -/
 theorem sectionPowerAction_comp_actionOf
-    (F : SheafOfModules.{w} (structureSheaf O hO)) (n j : ℤ)
+    (F : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO)) (n j : ℤ)
     (σ : (TensorPower.tensorPower O hO L n).val.obj (op (⊤_ C)))
-    (t : SheafOfModules.unit (structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L j) :
+    (t : SheafOfModules.unit (TensorSheafification.structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L j) :
     sectionPowerAction O hO L F j t ≫ actionOf O hO L F n j σ =
       sectionPowerAction O hO L F (n + j)
         (tensorPowerMulHom O hO L n j
@@ -211,7 +211,7 @@ section attached to `s`. The product of a section of `L^{⊗ n}` with one of `L^
 multiplication by the first power, which is the successor comparison of the defining iteration
 (`Stacks.SheafOfModules.TensorPower.coherentMulIso_one_right`). -/
 theorem sectionPowerSucc_app_one (s : L.sections) (n : ℤ)
-    (t : SheafOfModules.unit (structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L n)
+    (t : SheafOfModules.unit (TensorSheafification.structureSheaf O hO) ⟶ TensorPower.tensorPower O hO L n)
     (U : Cᵒᵖ) :
     (sectionPowerSucc O hO L s n t).val.app U (1 : O.obj U) =
       tensorPowerMulSectionAt O hO U L n 1 (t.val.app U (1 : O.obj U))

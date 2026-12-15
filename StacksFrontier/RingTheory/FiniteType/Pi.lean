@@ -19,6 +19,7 @@ product is the sum of its components.
 * `RingHom.FiniteType.pi`: `RingHom.pi f` is of finite type when each component is.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -77,3 +78,4 @@ public theorem RingHom.FiniteType.pi {R : Type u} [CommRing R] {ι : Type v}
   exact Algebra.FiniteType.pi C
 
 end
+end Stacks

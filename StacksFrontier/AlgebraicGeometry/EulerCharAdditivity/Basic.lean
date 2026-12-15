@@ -118,11 +118,13 @@ for `Functor.Additive` fails across the two.
 
 public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite TopologicalSpace
 
 /-! ### The rank-nullity step -/
 
 namespace Module
+open scoped _root_.Module
 
 variable {k : Type*} [Field k]
 
@@ -160,60 +162,60 @@ theorem finsum_alternating_finrank_add_of_exact {A B C : ℕ → Type*}
     (a : ∀ i, A i →ₗ[k] B i) (b : ∀ i, B i →ₗ[k] C i) (d : ∀ i, C i →ₗ[k] A (i + 1))
     (hab : ∀ i, Function.Exact (a i) (b i)) (hbc : ∀ i, Function.Exact (b i) (d i))
     (hca : ∀ i, Function.Exact (d i) (a (i + 1))) (hinj : Function.Injective (a 0)) (N : ℕ)
-    (hA : ∀ i, N ≤ i → finrank k (A i) = 0) (hB : ∀ i, N ≤ i → finrank k (B i) = 0)
-    (hC : ∀ i, N ≤ i → finrank k (C i) = 0) :
-    (∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (finrank k (B i) : ℤ)) =
-      (∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (finrank k (A i) : ℤ)) +
-        ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (finrank k (C i) : ℤ) := by
-  have hker0 : finrank k (LinearMap.ker (a 0)) = 0 := by
+    (hA : ∀ i, N ≤ i → Module.finrank k (A i) = 0) (hB : ∀ i, N ≤ i → Module.finrank k (B i) = 0)
+    (hC : ∀ i, N ≤ i → Module.finrank k (C i) = 0) :
+    (∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (Module.finrank k (B i) : ℤ)) =
+      (∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (Module.finrank k (A i) : ℤ)) +
+        ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (Module.finrank k (C i) : ℤ) := by
+  have hker0 : Module.finrank k (LinearMap.ker (a 0)) = 0 := by
     rw [LinearMap.ker_eq_bot.mpr hinj, finrank_bot]
-  have hkerN : finrank k (LinearMap.ker (a (N + 1))) = 0 := by
+  have hkerN : Module.finrank k (LinearMap.ker (a (N + 1))) = 0 := by
     have h := (a (N + 1)).finrank_range_add_finrank_ker
     have hv := hA (N + 1) (by omega)
     omega
   -- Rank-nullity at `Aᵢ ⟶ Bᵢ ⟶ Cᵢ ⟶ Aᵢ₊₁`, with the two kernels of `a` as the error terms.
   have hrel (i : ℕ) :
-      (finrank k (A i) : ℤ) - finrank k (B i) + finrank k (C i) =
-        (finrank k (LinearMap.ker (a i)) : ℤ) + finrank k (LinearMap.ker (a (i + 1))) := by
+      (Module.finrank k (A i) : ℤ) - Module.finrank k (B i) + Module.finrank k (C i) =
+        (Module.finrank k (LinearMap.ker (a i)) : ℤ) + Module.finrank k (LinearMap.ker (a (i + 1))) := by
     have ha := (a i).finrank_range_add_finrank_ker
     have hb := (b i).finrank_range_add_finrank_ker
     have hc := (d i).finrank_range_add_finrank_ker
-    have hab' := congrArg (fun p : Submodule k (B i) => finrank k p) (hab i).linearMap_ker_eq
-    have hbc' := congrArg (fun p : Submodule k (C i) => finrank k p) (hbc i).linearMap_ker_eq
+    have hab' := congrArg (fun p : Submodule k (B i) => Module.finrank k p) (hab i).linearMap_ker_eq
+    have hbc' := congrArg (fun p : Submodule k (C i) => Module.finrank k p) (hbc i).linearMap_ker_eq
     have hca' :=
-      congrArg (fun p : Submodule k (A (i + 1)) => finrank k p) (hca i).linearMap_ker_eq
-    have hNat : finrank k (A i) + finrank k (C i) =
-        finrank k (B i) + finrank k (LinearMap.ker (a i)) +
-          finrank k (LinearMap.ker (a (i + 1))) := by
+      congrArg (fun p : Submodule k (A (i + 1)) => Module.finrank k p) (hca i).linearMap_ker_eq
+    have hNat : Module.finrank k (A i) + Module.finrank k (C i) =
+        Module.finrank k (B i) + Module.finrank k (LinearMap.ker (a i)) +
+          Module.finrank k (LinearMap.ker (a (i + 1))) := by
       rw [← ha, ← hc, ← hb, ← hca', ← hbc', ← hab']; omega
-    have hCast : (finrank k (A i) : ℤ) + finrank k (C i) =
-        finrank k (B i) + finrank k (LinearMap.ker (a i)) +
-          finrank k (LinearMap.ker (a (i + 1))) := by exact_mod_cast hNat
+    have hCast : (Module.finrank k (A i) : ℤ) + Module.finrank k (C i) =
+        Module.finrank k (B i) + Module.finrank k (LinearMap.ker (a i)) +
+          Module.finrank k (LinearMap.ker (a (i + 1))) := by exact_mod_cast hNat
     linarith
   rw [finsum_alternating_eq_sum_range N _ fun i hi => by simp [hB i hi],
     finsum_alternating_eq_sum_range N _ fun i hi => by simp [hA i hi],
     finsum_alternating_eq_sum_range N _ fun i hi => by simp [hC i hi]]
   have hsum :
       (∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i *
-          ((finrank k (A i) : ℤ) - finrank k (B i) + finrank k (C i))) =
+          ((Module.finrank k (A i) : ℤ) - Module.finrank k (B i) + Module.finrank k (C i))) =
         ∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i *
-          ((finrank k (LinearMap.ker (a i)) : ℤ) + finrank k (LinearMap.ker (a (i + 1)))) :=
+          ((Module.finrank k (LinearMap.ker (a i)) : ℤ) + Module.finrank k (LinearMap.ker (a (i + 1)))) :=
     Finset.sum_congr rfl fun i _ => by rw [hrel]
   have hleft :
       (∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i *
-          ((finrank k (A i) : ℤ) - finrank k (B i) + finrank k (C i))) =
-        (∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i * (finrank k (A i) : ℤ)) -
-          (∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i * (finrank k (B i) : ℤ)) +
-          ∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i * (finrank k (C i) : ℤ) := by
+          ((Module.finrank k (A i) : ℤ) - Module.finrank k (B i) + Module.finrank k (C i))) =
+        (∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i * (Module.finrank k (A i) : ℤ)) -
+          (∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i * (Module.finrank k (B i) : ℤ)) +
+          ∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i * (Module.finrank k (C i) : ℤ) := by
     simp_rw [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
   -- The error terms telescope, and both ends of the telescope vanish.
   have hright :
       (∑ i ∈ Finset.range (N + 1), (-1 : ℤ) ^ i *
-          ((finrank k (LinearMap.ker (a i)) : ℤ) +
-            finrank k (LinearMap.ker (a (i + 1))))) = 0 := by
+          ((Module.finrank k (LinearMap.ker (a i)) : ℤ) +
+            Module.finrank k (LinearMap.ker (a (i + 1))))) = 0 := by
     rw [alternating_sum_consecutive,
-      show (finrank k (LinearMap.ker (a 0)) : ℤ) = 0 by exact_mod_cast hker0,
-      show (finrank k (LinearMap.ker (a (N + 1))) : ℤ) = 0 by exact_mod_cast hkerN]
+      show (Module.finrank k (LinearMap.ker (a 0)) : ℤ) = 0 by exact_mod_cast hker0,
+      show (Module.finrank k (LinearMap.ker (a (N + 1))) : ℤ) = 0 by exact_mod_cast hkerN]
     simp
   linarith [hleft, hsum, hright]
 
@@ -222,17 +224,18 @@ end Module
 /-! ### The long exact sequence of cohomology over a field -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Restriction of scalars along the structure morphism, the functor that gives cohomology on a
 scheme over `k` its `k`-vector space structure. -/
 private def restrictToBase : ModuleCat.{u} Γ(X, ⊤) ⥤ ModuleCat.{u} k :=
-  ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
+  ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
 
 /-- The map `Hⁿ(X, ℱ) ⟶ Hⁿ(X, 𝒢)` of `k`-vector spaces induced by a morphism `ℱ ⟶ 𝒢` of
 modules on a scheme over `k`: functoriality of `AlgebraicGeometry.cohomologyOverField` in its
@@ -247,7 +250,7 @@ comparison, say — has to unfold it, and `@[expose]` is refused for a body that
 use the abbreviations. -/
 @[expose] def cohomologyOverFieldMap {F G : X.Modules} (φ : F ⟶ G) (n : ℕ) :
     cohomologyOverField k f F n ⟶ cohomologyOverField k f G n :=
-  (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).map
+  (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).map
     (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).map φ)
 
 /-- **`AlgebraicGeometry.cohomologyOverFieldMap` takes the identity to the identity.** Both
@@ -347,9 +350,9 @@ short exact sequence of coherent modules, `χ(X, ℱ₂) = χ(X, ℱ₁) + χ(X,
 dimensionality of each cohomology group (Tag 02O6) and vanishing of all but finitely many of
 them (Tag 01XJ). Properness and coherence are hypotheses of
 `AlgebraicGeometry.eulerCharacteristic` and are not used in the proof. -/
-theorem eulerCharacteristic_add_of_shortExact_of_finiteDimensional_of_isZero [IsProper f]
+theorem eulerCharacteristic_add_of_shortExact_of_finiteDimensional_of_isZero [AlgebraicGeometry.IsProper f]
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (hfin₁ : ∀ n, FiniteDimensional k (cohomologyOverField k f S.X₁ n))
     (hfin₂ : ∀ n, FiniteDimensional k (cohomologyOverField k f S.X₂ n))
     (hfin₃ : ∀ n, FiniteDimensional k (cohomologyOverField k f S.X₃ n)) (N : ℕ)
@@ -412,7 +415,7 @@ theorem cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap {F G : X.Mod
 
 /-- Sections over `⊤` in the `appLE ⊤ ⊤` spelling that `AlgebraicGeometry.cohomologyOverField`
 uses are sections over `⊤` in the `appTop` spelling. -/
-theorem appLE_top_top_eq_appTop {Z Y : Scheme.{u}} (t : Z ⟶ Y)
+theorem appLE_top_top_eq_appTop {Z Y : AlgebraicGeometry.Scheme.{u}} (t : Z ⟶ Y)
     (e : (⊤ : Z.Opens) ≤ t ⁻¹ᵁ ⊤) : t.appLE ⊤ ⊤ e = t.appTop :=
   have h : Z.presheaf.map (homOfLE e).op = 𝟙 Γ(Z, ⊤) :=
     Eq.trans (congrArg Z.presheaf.map
@@ -429,10 +432,10 @@ a bare `Equiv` of types, along which no dimension travels; this is the `k`-linea
 good for. -/
 def cohomologyOverFieldZeroIsoSections (F : X.Modules) :
     cohomologyOverField k f F 0 ≅
-      (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
+      (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
         ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj F) :=
   appLE_top_top_eq_appTop f (by simp) ▸ (ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).mapIso
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).mapIso
     ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.app F)
 
 /-- **The dimension of degree-zero cohomology of the structure sheaf is the dimension of the ring
@@ -446,10 +449,10 @@ both cases — so `AlgebraicGeometry.cohomologyOverFieldZeroIsoSections` is an i
 No properness and no finite dimensionality: both sides may be infinite, in which case both
 `Module.finrank` are zero and the statement still holds, being an equality along an iso. -/
 theorem finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) =
       Module.finrank k Γ(X, ⊤) :=
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   (cohomologyOverFieldZeroIsoSections k f
     (SheafOfModules.unit X.ringCatSheaf)).toLinearEquiv.finrank_eq
 
@@ -469,3 +472,4 @@ transformation of derived functors — asks for it explicitly with `with_unfoldi
 attribute [irreducible] cohomologyOverFieldMap
 
 end AlgebraicGeometry
+end Stacks

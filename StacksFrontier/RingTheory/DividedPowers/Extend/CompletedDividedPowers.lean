@@ -47,7 +47,9 @@ power morphisms out of an arbitrary divided power ring.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 section Completion
 
@@ -794,3 +796,4 @@ public theorem eventually_isDividedPowerCompletionLimit [Fact p.Prime]
 end Completion
 
 end DividedPowers
+end Stacks

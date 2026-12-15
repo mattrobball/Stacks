@@ -32,6 +32,7 @@ unfolding `T` and `T'` completely, which is out of reach for derived pullbacks.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,7 +51,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -98,6 +99,7 @@ theorem isRealizedHypercoverTriangle_of_chase {A : Type u₁} [Category.{v₁} A
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,7 +110,7 @@ open AlgebraicGeometry.RingedToposHom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Triangle
 
@@ -145,7 +147,7 @@ abbrev spacesEtaleTriangleTwoIso :
 an object: the composition isomorphism followed by the derived pullback isomorphism of
 `spacesEtaleTriangleTwoIso`. -/
 theorem hypercoverPullTriangle_spacesEtale_inv_app_eq (M : spacesEtaleDerivedModules B S hS Z) :
-    (hypercoverPullTriangle (fun f => spacesEtaleDerivedPull B S hS f)
+    (CategoryTheory.hypercoverPullTriangle (fun f => spacesEtaleDerivedPull B S hS f)
         (fun f g => spacesEtaleDerivedPullComp B S hS f g) hk).inv.app M =
       (derivedPullbackCompComparison (X := spacesEtaleRingedTopos B S hS X)
         (Y := spacesEtaleRingedTopos B S hS Y) (Z := spacesEtaleRingedTopos B S hS Z)
@@ -157,7 +159,7 @@ theorem hypercoverPullTriangle_spacesEtale_inv_app_eq (M : spacesEtaleDerivedMod
     derivedPullbackIsoOfTwoIso_symm_eq.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1},
     derivedPullbackIsoOfTwoIso_ofEq.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1},
     derivedPullbackCongr_hom_app.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}]
-  simp only [hypercoverPullTriangle, Iso.trans_inv, NatTrans.comp_app, Iso.symm_inv,
+  simp only [CategoryTheory.hypercoverPullTriangle, Iso.trans_inv, NatTrans.comp_app, Iso.symm_inv,
     spacesEtaleDerivedPullbackCompIsoSpacesEtaleRingedToposHomComp, Iso.trans_hom,
     derivedPullbackCompIso_hom, eqToIso.inv, eqToHom_refl, NatTrans.id_app,
     Category.comp_id, spacesEtalePullbackModulesCompIsoSpacesEtaleRingedToposHomComp]
@@ -166,7 +168,7 @@ theorem hypercoverPullTriangle_spacesEtale_inv_app_eq (M : spacesEtaleDerivedMod
 composition isomorphism followed by the derived pullback isomorphism of
 `spacesEtaleTriangleTwoIso`, as natural transformations. -/
 theorem hypercoverPullTriangle_spacesEtale_inv_eq :
-    (hypercoverPullTriangle (fun f => spacesEtaleDerivedPull B S hS f)
+    (CategoryTheory.hypercoverPullTriangle (fun f => spacesEtaleDerivedPull B S hS f)
         (fun f g => spacesEtaleDerivedPullComp B S hS f g) hk).inv =
       derivedPullbackCompComparison (X := spacesEtaleRingedTopos B S hS X)
         (Y := spacesEtaleRingedTopos B S hS Y) (Z := spacesEtaleRingedTopos B S hS Z)
@@ -232,7 +234,7 @@ theorem strictAugmentationTransitionCoherent_of_twoMorphism
       ((derivedPullback (X := strictRingedTopos X) (Y := spacesEtaleRingedTopos B S hS Z)
           (strictAugmentationRingedToposHom a)).obj M)
   have htri := strictAugmentationTriangleUnfolds a φ hk M
-  refine isRealizedHypercoverTriangle_of_chase (hv := hv) (ht := hS2)
+  refine CategoryTheory.isRealizedHypercoverTriangle_of_chase (hv := hv) (ht := hS2)
     (htri := Eq.trans (congrArg (fun T => NatTrans.app T M) (by rfl)) htri) (hsq := hsq)
     (hBL := hBL) (hBR := hBR) (hIL := hIs) (hΘ₁ := ?_) (hΘ₀ := ?_) <;>
     rw [Iso.app_hom]
@@ -244,3 +246,4 @@ end Unfolds
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

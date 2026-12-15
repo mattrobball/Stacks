@@ -101,7 +101,7 @@ theorem algebraicCycle_map_congr {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) 
 
 /-- The relative dimension over the base is an isomorphism invariant: for an isomorphism
 `φ : V ≅ W` of schemes over `S`, the relative dimension of `φ z` equals that of `z`. -/
-theorem relativeDimension_of_iso {S V W : Scheme.{u}} (δ : DimensionFunction S) (sV : V ⟶ S)
+theorem relativeDimension_of_iso {S V W : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S) (sV : V ⟶ S)
     (sW : W ⟶ S) (φ : V ≅ W) (h : φ.hom ≫ sW = sV) (z : V) :
     relativeDimension δ sW (φ.hom.base z) = relativeDimension δ sV z := by
   rw [← relativeDimension_comp_closedImmersion δ φ.hom sW z, h]
@@ -134,8 +134,8 @@ theorem imageIsoOfIsClosedImmersion_hom_subschemeι (V : X.IdealSheafData) :
 
 /-- The scheme-theoretic image under a closed immersion of an integral closed subscheme is
 integral. -/
-theorem isIntegral_subscheme_map (V : X.IdealSheafData) (hV : IsIntegral V.subscheme) :
-    IsIntegral (V.map p).subscheme := by
+theorem isIntegral_subscheme_map (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme) :
+    AlgebraicGeometry.IsIntegral (V.map p).subscheme := by
   have : Nonempty (V.map p).subscheme :=
     ⟨(imageIsoOfIsClosedImmersion p V).hom.base (Nonempty.some inferInstance)⟩
   exact isIntegral_of_isOpenImmersion (imageIsoOfIsClosedImmersion p V).inv
@@ -151,7 +151,7 @@ theorem properPushforwardKillsPrincipalDivisor_of_isClosedImmersion (C : ChowSit
     (hp : p ≫ sY = sX) (k : ℤ) :
     ProperPushforwardKillsPrincipalDivisor C sX sY p k := by
   intro V hV hdim g
-  have hT : IsIntegral (V.map p).subscheme := isIntegral_subscheme_map p V hV
+  have hT : AlgebraicGeometry.IsIntegral (V.map p).subscheme := isIntegral_subscheme_map p V hV
   have _ : IsLocallyNoetherian V.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (V.subschemeι ≫ sX)
   have _ : IsLocallyNoetherian (V.map p).subscheme :=

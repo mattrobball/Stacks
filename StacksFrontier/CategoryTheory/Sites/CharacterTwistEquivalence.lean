@@ -61,9 +61,10 @@ by definition.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
 open CategoryTheory.Enriched.FunctorCategory
 
@@ -87,6 +88,7 @@ local instance : BraidedCategory AddCommGrpCat.{u + 1} := by
   infer_instance
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-! ### Functoriality of the objectwise tensor product of abelian presheaves -/
 
@@ -330,7 +332,7 @@ private def unitIsoTensorRightSquare :
 /-- The monoidal product with the twist is an auto-equivalence of abelian sheaves. -/
 private def equivalenceTensorRight :
     Sheaf J AddCommGrpCat.{u + 1} ≌ Sheaf J AddCommGrpCat.{u + 1} :=
-  Equivalence.mk (MonoidalCategory.tensorRight (characterTwist W act χ J))
+  CategoryTheory.Equivalence.mk (MonoidalCategory.tensorRight (characterTwist W act χ J))
     (MonoidalCategory.tensorRight (characterTwist W act χ J))
     (h.unitIsoTensorRightSquare χ hT) (h.unitIsoTensorRightSquare χ hT).symm
 
@@ -378,3 +380,4 @@ end Monoidal
 end CategoryTheory
 
 end
+end Stacks

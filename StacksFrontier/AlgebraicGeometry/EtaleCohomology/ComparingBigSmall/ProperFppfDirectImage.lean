@@ -49,11 +49,13 @@ that input is supplied by `Stacks.EtaleCohomology.isIso_smallEtaleSetBaseChange_
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.TwoSquare
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor CategoryTheory.TwoSquare
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Mates
 
@@ -76,17 +78,17 @@ variable (B : BigFppfSite.{u}) {X Y : B.Schemes} (f : X ⟶ Y)
 /-- **Stacks 0DDN.** Let `f : X ⟶ Y` be a proper morphism of the big fppf site. Then the base
 change map `a_Y⁻¹ ∘ f_{small,*} ⟶ f_{big,fppf,*} ∘ a_X⁻¹` is an isomorphism. -/
 @[stacks 0DDN]
-public theorem isIso_bigFppfSmallEtaleBaseChange [IsProper (B.inclusion.map f)] :
+public theorem isIso_bigFppfSmallEtaleBaseChange [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     IsIso (bigFppfSmallEtaleBaseChange B f) :=
   isIso_bigFppfSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange B f
     fun _ _ g g' f' sq =>
-      have : IsProper ((associatedBigEtaleSite B).inclusion.map f) :=
-        ‹IsProper (B.inclusion.map f)›
+      have : AlgebraicGeometry.IsProper ((associatedBigEtaleSite B).inclusion.map f) :=
+        ‹AlgebraicGeometry.IsProper (B.inclusion.map f)›
       Stacks.EtaleCohomology.isIso_smallEtaleSetBaseChange_of_isProper _ g g' f' sq
 
 /-- **Stacks 0DDN**, as an isomorphism of functors: for `f` proper,
 `a_Y⁻¹ ∘ f_{small,*} ≅ f_{big,fppf,*} ∘ a_X⁻¹`, by the base change map. -/
-public def bigFppfSmallEtaleDirectImageIso [IsProper (B.inclusion.map f)] :
+public def bigFppfSmallEtaleDirectImageIso [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     (associatedBigEtaleSite B).smallPushforward f (Type (u + 1)) ⋙
         (fppfToSmallEtaleMorphism B Y).inverseImage ≅
       (fppfToSmallEtaleMorphism B X).inverseImage ⋙
@@ -96,3 +98,4 @@ public def bigFppfSmallEtaleDirectImageIso [IsProper (B.inclusion.map f)] :
   asIso (bigFppfSmallEtaleBaseChange B f)
 
 end AlgebraicGeometry
+end Stacks

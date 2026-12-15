@@ -50,6 +50,7 @@ no nonzero global section of `X` is killed by both `f₁` and `f₂`. It is chec
 * [Stacks Project, Tag 0AIV](https://stacks.math.columbia.edu/tag/0AIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -57,6 +58,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections vanishing along two morphisms of affine schemes -/
 
@@ -64,7 +66,7 @@ namespace AlgebraicGeometry
 a morphism `f : Y → X` out of an affine scheme becomes killed by `f` after multiplication by a
 power of `g`: the sections of `Y` over the preimage of `D(g)` are the localisation of `Γ(Y, ⊤)` at
 the image of `g`. -/
-theorem exists_pow_mul_appTop_eq_zero {X Y : Scheme.{u}} [IsAffine Y] (f : Y ⟶ X) (g x : Γ(X, ⊤))
+theorem exists_pow_mul_appTop_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (f : Y ⟶ X) (g x : Γ(X, ⊤))
     (h : f.app (X.basicOpen g) (X.presheaf.map (homOfLE le_top : X.basicOpen g ⟶ ⊤).op x) = 0) :
     ∃ k : ℕ, f.appTop (g ^ k * x) = 0 := by
   have hnat : f.app (X.basicOpen g) (X.presheaf.map (homOfLE le_top : X.basicOpen g ⟶ ⊤).op x) =
@@ -73,8 +75,8 @@ theorem exists_pow_mul_appTop_eq_zero {X Y : Scheme.{u}} [IsAffine Y] (f : Y ⟶
   let : Algebra Γ(Y, ⊤) Γ(Y, f ⁻¹ᵁ X.basicOpen g) :=
     (Y.presheaf.map (homOfLE le_top : f ⁻¹ᵁ X.basicOpen g ⟶ ⊤).op).hom.toAlgebra
   have : IsLocalization.Away (f.appTop g) Γ(Y, f ⁻¹ᵁ X.basicOpen g) :=
-    (isAffineOpen_top Y).isLocalization_of_eq_basicOpen (f.appTop g) (homOfLE le_top)
-      (Scheme.preimage_basicOpen_top f g)
+    (AlgebraicGeometry.isAffineOpen_top Y).isLocalization_of_eq_basicOpen (f.appTop g) (homOfLE le_top)
+      (AlgebraicGeometry.Scheme.preimage_basicOpen_top f g)
   obtain ⟨⟨_, k, rfl⟩, hk⟩ := (IsLocalization.map_eq_zero_iff (Submonoid.powers (f.appTop g))
     Γ(Y, f ⁻¹ᵁ X.basicOpen g) (f.appTop x)).mp (hnat.symm.trans h)
   exact ⟨k, by rw [map_mul, map_pow]; exact hk⟩
@@ -83,14 +85,14 @@ theorem exists_pow_mul_appTop_eq_zero {X Y : Scheme.{u}} [IsAffine Y] (f : Y ⟶
 global sections is zero.** Let `f₁ : Y₁ → X` and `f₂ : Y₂ → X` be morphisms of affine schemes such
 that no nonzero global section of `X` is killed by both. Then a section of `𝒪_X` over any open `W`
 killed by both `f₁` and `f₂` is zero. -/
-theorem eq_zero_of_app_eq_zero_of_isAffine {X Y₁ Y₂ : Scheme.{u}} [IsAffine X] [IsAffine Y₁]
-    [IsAffine Y₂] (f₁ : Y₁ ⟶ X) (f₂ : Y₂ ⟶ X)
+theorem eq_zero_of_app_eq_zero_of_isAffine {X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y₁]
+    [AlgebraicGeometry.IsAffine Y₂] (f₁ : Y₁ ⟶ X) (f₂ : Y₂ ⟶ X)
     (h : ∀ x : Γ(X, ⊤), f₁.appTop x = 0 → f₂.appTop x = 0 → x = 0)
     {W : X.Opens} {σ : Γ(X, W)} (h₁ : f₁.app W σ = 0) (h₂ : f₂.app W σ = 0) : σ = 0 := by
   have hloc : ∀ g : Γ(X, ⊤), ∀ hg : X.basicOpen g ≤ W,
       X.presheaf.map (homOfLE hg).op σ = 0 := by
     intro g hg
-    have hres : ∀ {Y : Scheme.{u}} (f : Y ⟶ X), f.app W σ = 0 →
+    have hres : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X), f.app W σ = 0 →
         f.app (X.basicOpen g) (X.presheaf.map (homOfLE hg).op σ) = 0 := by
       intro Y f hf
       refine (congrArg (fun φ => φ.hom σ) (f.naturality (homOfLE hg).op)).trans ?_
@@ -99,10 +101,10 @@ theorem eq_zero_of_app_eq_zero_of_isAffine {X Y₁ Y₂ : Scheme.{u}} [IsAffine 
     let : Algebra Γ(X, ⊤) Γ(X, X.basicOpen g) :=
       (X.presheaf.map (homOfLE le_top : X.basicOpen g ⟶ ⊤).op).hom.toAlgebra
     have : IsLocalization.Away g Γ(X, X.basicOpen g) :=
-      (isAffineOpen_top X).isLocalization_of_eq_basicOpen g (homOfLE le_top) rfl
+      (AlgebraicGeometry.isAffineOpen_top X).isLocalization_of_eq_basicOpen g (homOfLE le_top) rfl
     obtain ⟨⟨x, ⟨_, n, rfl⟩⟩, hx⟩ := IsLocalization.surj (Submonoid.powers g)
       (X.presheaf.map (homOfLE hg).op σ)
-    have hx' : ∀ {Y : Scheme.{u}} (f : Y ⟶ X), f.app W σ = 0 →
+    have hx' : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X), f.app W σ = 0 →
         f.app (X.basicOpen g) (X.presheaf.map (homOfLE le_top : X.basicOpen g ⟶ ⊤).op x) = 0 := by
       intro Y f hf
       change f.app (X.basicOpen g) (algebraMap Γ(X, ⊤) Γ(X, X.basicOpen g) x) = 0
@@ -119,7 +121,7 @@ theorem eq_zero_of_app_eq_zero_of_isAffine {X Y₁ Y₂ : Scheme.{u}} [IsAffine 
     exact (IsUnit.mul_left_eq_zero (IsLocalization.map_units Γ(X, X.basicOpen g)
       (⟨g ^ n, n, rfl⟩ : Submonoid.powers g))).mp (hx.trans h0)
   refine TopCat.Presheaf.section_ext X.sheaf W σ 0 fun p hp => ?_
-  obtain ⟨g, hgW, hpg⟩ := (isAffineOpen_top X).exists_basicOpen_le ⟨p, hp⟩ trivial
+  obtain ⟨g, hgW, hpg⟩ := (AlgebraicGeometry.isAffineOpen_top X).exists_basicOpen_le ⟨p, hp⟩ trivial
   refine (X.presheaf.germ_res_apply (homOfLE hgW) p hpg σ).symm.trans ?_
   rw [hloc g hgW, map_zero, map_zero]
 
@@ -127,21 +129,21 @@ theorem eq_zero_of_app_eq_zero_of_isAffine {X Y₁ Y₂ : Scheme.{u}} [IsAffine 
 ideals is zero**, in the generality of two ring homomorphisms `R → S₁`, `R → S₂` whose kernels
 intersect trivially. -/
 theorem eq_zero_of_spec_map_app_eq_zero {R S₁ S₂ : CommRingCat.{u}} (φ₁ : R ⟶ S₁) (φ₂ : R ⟶ S₂)
-    (h : RingHom.ker φ₁.hom ⊓ RingHom.ker φ₂.hom = ⊥) {W : (Spec R).Opens} {σ : Γ(Spec R, W)}
-    (h₁ : (Spec.map φ₁).app W σ = 0) (h₂ : (Spec.map φ₂).app W σ = 0) : σ = 0 := by
+    (h : RingHom.ker φ₁.hom ⊓ RingHom.ker φ₂.hom = ⊥) {W : (AlgebraicGeometry.Spec R).Opens} {σ : Γ(AlgebraicGeometry.Spec R, W)}
+    (h₁ : (AlgebraicGeometry.Spec.map φ₁).app W σ = 0) (h₂ : (AlgebraicGeometry.Spec.map φ₂).app W σ = 0) : σ = 0 := by
   refine eq_zero_of_app_eq_zero_of_isAffine _ _ (fun x hx₁ hx₂ => ?_) h₁ h₂
-  have hker : ∀ {S : CommRingCat.{u}} (φ : R ⟶ S), (Spec.map φ).appTop x = 0 →
-      (Scheme.ΓSpecIso R).hom x ∈ RingHom.ker φ.hom := by
+  have hker : ∀ {S : CommRingCat.{u}} (φ : R ⟶ S), (AlgebraicGeometry.Spec.map φ).appTop x = 0 →
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).hom x ∈ RingHom.ker φ.hom := by
     intro S φ hx
-    have hnat := congrArg (fun ψ => ψ.hom x) (Scheme.ΓSpecIso_naturality φ)
-    change (Scheme.ΓSpecIso S).hom ((Spec.map φ).appTop x) = φ ((Scheme.ΓSpecIso R).hom x)
+    have hnat := congrArg (fun ψ => ψ.hom x) (AlgebraicGeometry.Scheme.ΓSpecIso_naturality φ)
+    change (AlgebraicGeometry.Scheme.ΓSpecIso S).hom ((AlgebraicGeometry.Spec.map φ).appTop x) = φ ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom x)
       at hnat
     rw [hx, map_zero] at hnat
     exact RingHom.mem_ker.mpr hnat.symm
-  have hmem : (Scheme.ΓSpecIso R).hom x ∈ RingHom.ker φ₁.hom ⊓ RingHom.ker φ₂.hom :=
+  have hmem : (AlgebraicGeometry.Scheme.ΓSpecIso R).hom x ∈ RingHom.ker φ₁.hom ⊓ RingHom.ker φ₂.hom :=
     ⟨hker φ₁ hx₁, hker φ₂ hx₂⟩
   rw [h] at hmem
-  exact (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.injective
+  exact (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.injective
     (((Submodule.mem_bot _).mp hmem).trans (map_zero _).symm)
 
 namespace LocallyTopologicallyRingedSpace.IdealSheaf
@@ -216,7 +218,7 @@ theorem isCutOutOn_inf {I J : IdealSheaf X}
   have key : ∀ (K : IdealSheaf X) (hK : K.IsWeakIdealOfDefinitionOn (IsWeakAffineFormalOpen X))
       (hCK : K.IsCutOutOn (IsWeakAffineFormalOpen X)) (hsK : s ∈ K.ideal V)
       (hL : L.val ≤ (K.chartIdeal hK hU).val),
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hL))).app
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hL))).app
         ((Opens.map qL.toHom.base).obj V) ((qL.toHom.c.app (op V)).val s) = 0 := by
     intro K hK hCK hsK hL
     have hq : ((weakChartPoint _ hU.chart.admissible hU.chart.iso
@@ -238,3 +240,4 @@ end LocallyTopologicallyRingedSpace.IdealSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

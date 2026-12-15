@@ -67,9 +67,10 @@ categories of modules may be taken in any universes.
 * S. König and A. Zimmermann, *Derived equivalences for group rings*, Proposition 6.3.2.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DerivedEquivalence
 
@@ -90,7 +91,7 @@ note on the conditional route at the top of this file. -/
 noncomputable def centerShiftCenterDerivedAlgEquiv
     (h : Function.Surjective (ModuleCat.centerToShiftCenterDerived R A)) :
     Subalgebra.center R A ≃ₐ[R]
-      CatCenter.shiftSubalgebra R (DerivedCategory (ModuleCat.{u} A)) ℤ :=
+      CategoryTheory.CatCenter.shiftSubalgebra R (DerivedCategory (ModuleCat.{u} A)) ℤ :=
   AlgEquiv.ofBijective (ModuleCat.centerToShiftCenterDerived R A)
     ⟨ModuleCat.centerToShiftCenterDerived_injective R A, h⟩
 
@@ -110,7 +111,7 @@ noncomputable def centerAlgEquiv
     [E.functor.Additive] [E.functor.Linear R] [E.functor.CommShift ℤ] :
     (Subalgebra.center R A) ≃ₐ[R] (Subalgebra.center R B) :=
   (centerShiftCenterDerivedAlgEquiv R A hA).trans <|
-    (CatCenter.transportShiftAlgEquiv (A := ℤ) E R).trans
+    (CategoryTheory.CatCenter.transportShiftAlgEquiv (A := ℤ) E R).trans
       (centerShiftCenterDerivedAlgEquiv R B hB).symm
 
 end
@@ -144,3 +145,4 @@ end
 end DerivedEquivalence
 
 end
+end Stacks

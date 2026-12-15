@@ -29,17 +29,20 @@ proves its compatibilities with the chosen cartesian lifts and with the restrict
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 namespace BasedCategory.Equivalence
+open scoped _root_.CategoryTheory.BasedCategory
 
-variable {𝒳 : BasedCategory.{v₂, u₂} 𝒞} {𝒴 : BasedCategory.{v₃, u₃} 𝒞}
+variable {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒞}
   (e : BasedCategory.Equivalence 𝒳 𝒴)
 
 -- Every declaration below is a statement about `e`, but several mention it only in their proofs.
@@ -52,7 +55,7 @@ open _root_.CategoryTheory.Functor
 /-- The canonical isomorphism between the image under `e.functor` of the chosen pullback of `x`
 along `g`, taken in `𝒳`, and the chosen pullback of `e.fiberMap x` along `g`, taken in `𝒴`. -/
 noncomputable def pullbackFiberFunctorIso {U : 𝒞} (x : 𝒳.p.Fiber U) {V : 𝒞} (g : V ⟶ U) :
-    e.functor.obj (pullbackFiber 𝒳.p x g).val ≅ (pullbackFiber 𝒴.p (e.fiberMap x) g).val :=
+    e.functor.obj (Functor.pullbackFiber 𝒳.p x g).val ≅ (Functor.pullbackFiber 𝒴.p (e.fiberMap x) g).val :=
   haveI : 𝒴.p.IsStronglyCartesian g (e.functor.map (IsPreFibered.pullbackMap x.property g)) :=
     e.isStronglyCartesian_map g _
   IsCartesian.domainUniqueUpToIso 𝒴.p g (IsPreFibered.pullbackMap (e.fiberMap x).property g)
@@ -91,29 +94,29 @@ lemma pullbackFiberFunctorIso_hom_fac {U : 𝒞} (x : 𝒳.p.Fiber U) {V : 𝒞}
 /-- Naturality of `pullbackFiberFunctorIso`: conjugating by it turns the restriction map of the
 chosen pullbacks of `x` in `𝒳` into the restriction map of the chosen pullbacks of
 `e.fiberMap x` in `𝒴`. -/
-lemma map_pullbackFiberMap {U : 𝒞} (x : 𝒳.p.Fiber U) {g₁ g₂ : Over U} (h : g₁ ⟶ g₂) :
-    e.functor.map (pullbackFiberMap 𝒳.p x h) ≫ (e.pullbackFiberFunctorIso x g₂.hom).hom =
-      (e.pullbackFiberFunctorIso x g₁.hom).hom ≫ pullbackFiberMap 𝒴.p (e.fiberMap x) h := by
+lemma map_pullbackFiberMap {U : 𝒞} (x : 𝒳.p.Fiber U) {g₁ g₂ : CategoryTheory.Over U} (h : g₁ ⟶ g₂) :
+    e.functor.map (Functor.pullbackFiberMap 𝒳.p x h) ≫ (e.pullbackFiberFunctorIso x g₂.hom).hom =
+      (e.pullbackFiberFunctorIso x g₁.hom).hom ≫ Functor.pullbackFiberMap 𝒴.p (e.fiberMap x) h := by
   have key : ∀ {R S : 𝒞} (f : R ⟶ S) {a b : 𝒴.obj} (φ : a ⟶ b),
       𝒴.p.IsHomLift (𝟙 R ≫ f ≫ 𝟙 S) φ → 𝒴.p.IsHomLift f φ := by simp
-  have hl := key h.left (e.functor.map (pullbackFiberMap 𝒳.p x h) ≫
+  have hl := key h.left (e.functor.map (Functor.pullbackFiberMap 𝒳.p x h) ≫
     (e.pullbackFiberFunctorIso x g₂.hom).hom) inferInstance
   have hr := key h.left ((e.pullbackFiberFunctorIso x g₁.hom).hom ≫
-    pullbackFiberMap 𝒴.p (e.fiberMap x) h) inferInstance
+    Functor.pullbackFiberMap 𝒴.p (e.fiberMap x) h) inferInstance
   refine IsStronglyCartesian.ext 𝒴.p g₂.hom
     (IsPreFibered.pullbackMap (e.fiberMap x).property g₂.hom) h.left ?_
-  rw [Category.assoc, Category.assoc, pullbackFiberFunctorIso_hom_fac, pullbackFiberMap_fac,
-    pullbackFiberFunctorIso_hom_fac, ← Functor.map_comp, pullbackFiberMap_fac]
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, pullbackFiberFunctorIso_hom_fac, Functor.pullbackFiberMap_fac,
+    pullbackFiberFunctorIso_hom_fac, ← map_comp, Functor.pullbackFiberMap_fac]
 
 /-- Naturality of the inverse of `pullbackFiberFunctorIso` with respect to the restriction maps of
 the chosen pullbacks. -/
 @[reassoc]
 lemma pullbackFiberFunctorIso_inv_map_pullbackFiberMap {U : 𝒞} (x : 𝒳.p.Fiber U)
-    {g₁ g₂ : Over U} (h : g₁ ⟶ g₂) :
-    (e.pullbackFiberFunctorIso x g₁.hom).inv ≫ e.functor.map (pullbackFiberMap 𝒳.p x h) =
-      pullbackFiberMap 𝒴.p (e.fiberMap x) h ≫ (e.pullbackFiberFunctorIso x g₂.hom).inv := by
-  rw [Iso.inv_comp_eq, ← Category.assoc, ← e.map_pullbackFiberMap x h, Category.assoc,
-    Iso.hom_inv_id, Category.comp_id]
+    {g₁ g₂ : CategoryTheory.Over U} (h : g₁ ⟶ g₂) :
+    (e.pullbackFiberFunctorIso x g₁.hom).inv ≫ e.functor.map (Functor.pullbackFiberMap 𝒳.p x h) =
+      Functor.pullbackFiberMap 𝒴.p (e.fiberMap x) h ≫ (e.pullbackFiberFunctorIso x g₂.hom).inv := by
+  rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Category.assoc, ← e.map_pullbackFiberMap x h, CategoryTheory.Category.assoc,
+    CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.comp_id]
 
 /-- The inverse of `pullbackFiberFunctorIso` is compatible with the two chosen cartesian lifts it
 compares. -/
@@ -121,8 +124,9 @@ compares. -/
 lemma pullbackFiberFunctorIso_inv_fac {U : 𝒞} (x : 𝒳.p.Fiber U) {V : 𝒞} (f : V ⟶ U) :
     (e.pullbackFiberFunctorIso x f).inv ≫ e.functor.map (IsPreFibered.pullbackMap x.property f) =
       IsPreFibered.pullbackMap (e.fiberMap x).property f := by
-  rw [Iso.inv_comp_eq, pullbackFiberFunctorIso_hom_fac]
+  rw [CategoryTheory.Iso.inv_comp_eq, pullbackFiberFunctorIso_hom_fac]
 
 end BasedCategory.Equivalence
 
 end CategoryTheory
+end Stacks

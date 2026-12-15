@@ -59,6 +59,7 @@ field — is Mathlib's `LocalSubring.exists_le_valuationSubring`, which already 
 `@[stacks 00IA]`; only its EGA cross-reference is recorded below.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -120,3 +121,4 @@ add_to_ega "II 7.1.2" "existence"
   LocalSubring.exists_le_valuationSubring
 
 end
+end Stacks

@@ -43,7 +43,7 @@ coefficients of `c ∩ β|_V` are those of `c ∩ β` at the corresponding point
 the flat compatibility along `o`, which is flat of relative dimension zero. -/
 theorem cap_cycleGroupRestrict_apply {T V : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g]
     (o : V ⟶ T) [IsOpenImmersion o] (e : ℤ) (β : CycleGroup C (g ≫ sY) e)
-    (w : ↥(pullback p (o ≫ g))) :
+    (w : ↥(Limits.pullback p (o ≫ g))) :
     (c.cap (o ≫ g) e (cycleGroupRestrict C (g ≫ sY) ((o ≫ g) ≫ sY) o
         (Category.assoc o g sY).symm e β)).val w =
       (c.cap g e β).val ((bivariantBaseChangeMap p g o).base w) := by
@@ -66,7 +66,7 @@ theorem cap_cycleGroupRestrict_apply {T V : Scheme.{u}} (g : T ⟶ Y) [LocallyOf
 of `c ∩ β` there. -/
 theorem cap_properPushforward_apply {T Z : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g]
     (i : Z ⟶ T) [IsClosedImmersion i] (e : ℤ) (β : CycleGroup C ((i ≫ g) ≫ sY) e)
-    (z : ↥(pullback p (i ≫ g))) :
+    (z : ↥(Limits.pullback p (i ≫ g))) :
     (c.cap g e (properPushforward C ((i ≫ g) ≫ sY) (g ≫ sY) i (Category.assoc i g sY).symm e
         β)).val ((bivariantBaseChangeMap p g i).base z) = (c.cap (i ≫ g) e β).val z := by
   rw [← c.properPushforward_cap g i e β]
@@ -76,7 +76,7 @@ theorem cap_properPushforward_apply {T Z : Scheme.{u}} (g : T ⟶ Y) [LocallyOfF
 `i : Z ⟶ T`. -/
 theorem cap_properPushforward_apply_eq_zero {T Z : Scheme.{u}} (g : T ⟶ Y)
     [LocallyOfFiniteType g] (i : Z ⟶ T) [IsClosedImmersion i] (e : ℤ)
-    (β : CycleGroup C ((i ≫ g) ≫ sY) e) (w : ↥(pullback p g))
+    (β : CycleGroup C ((i ≫ g) ≫ sY) e) (w : ↥(Limits.pullback p g))
     (hw : w ∉ Set.range (bivariantBaseChangeMap p g i).base) :
     (c.cap g e (properPushforward C ((i ≫ g) ≫ sY) (g ≫ sY) i (Category.assoc i g sY).symm e
         β)).val w = 0 := by
@@ -87,7 +87,7 @@ theorem cap_properPushforward_apply_eq_zero {T Z : Scheme.{u}} (g : T ⟶ Y)
 give the same coefficients, read through the induced identification of the base changes. -/
 theorem cap_congr_hom {T : Scheme.{u}} {g₁ g₂ : T ⟶ Y} [LocallyOfFiniteType g₁]
     [LocallyOfFiniteType g₂] (h : g₁ = g₂) (e : ℤ) (β₁ : CycleGroup C (g₁ ≫ sY) e)
-    (β₂ : CycleGroup C (g₂ ≫ sY) e) (hβ : β₁.val = β₂.val) (x : ↥(pullback p g₁)) :
+    (β₂ : CycleGroup C (g₂ ≫ sY) e) (hβ : β₁.val = β₂.val) (x : ↥(Limits.pullback p g₁)) :
     (c.cap g₁ e β₁).val x = (c.cap g₂ e β₂).val ((pullback.congrHom rfl h).hom.base x) := by
   subst h
   rw [Subtype.ext hβ]

@@ -15,9 +15,11 @@ inertia character identifies tame inertia with roots of unity of order `|I_t|` (
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section Tower
 
@@ -723,3 +725,4 @@ end
 end CanonicalInertiaCharacter
 
 end IsDiscreteValuationRing
+end Stacks

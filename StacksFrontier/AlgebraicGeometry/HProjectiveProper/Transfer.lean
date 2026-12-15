@@ -40,26 +40,28 @@ No attribute is attached: neither statement is a Stacks tag. They are the transf
 * [Stacks Project, Tag 0BXW](https://stacks.math.columbia.edu/tag/0BXW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **H-projectivity passes to the source of a closed immersion over the base.** If `Y` admits a
 closed immersion into `ℙⁿ_S` over `S` and `j : X ⟶ Y` is a closed immersion over `S`, then `X`
 admits one too, namely `j` composed with it. -/
 public theorem exists_isClosedImmersion_projectiveSpaceOver_of_isClosedImmersion
-    {X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} (j : X ⟶ Y) [IsClosedImmersion j]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} (j : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion j]
     (hj : j ≫ g = f)
     (h : ∃ (n : ℕ) (i : Y ⟶ projectiveSpaceOver n S),
-          IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = g) :
+          AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = g) :
     ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
-      IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = f := by
+      AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = f := by
   obtain ⟨n, i, hi, hcomp⟩ := h
   refine ⟨n, j ≫ i, inferInstance, ?_⟩
   rw [Category.assoc, hcomp, hj]
@@ -68,13 +70,14 @@ public theorem exists_isClosedImmersion_projectiveSpaceOver_of_isClosedImmersion
 is a closed immersion, so this is a special case of
 `exists_isClosedImmersion_projectiveSpaceOver_of_isClosedImmersion`. -/
 public theorem exists_isClosedImmersion_projectiveSpaceOver_of_iso
-    {X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} (e : X ≅ Y) (he : e.hom ≫ g = f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} (e : X ≅ Y) (he : e.hom ≫ g = f)
     (h : ∃ (n : ℕ) (i : Y ⟶ projectiveSpaceOver n S),
-          IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = g) :
+          AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = g) :
     ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
-      IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = f :=
+      AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = f :=
   exists_isClosedImmersion_projectiveSpaceOver_of_isClosedImmersion e.hom he h
 
 end AlgebraicGeometry
 
 end
+end Stacks

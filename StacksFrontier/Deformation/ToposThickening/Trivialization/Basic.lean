@@ -48,8 +48,9 @@ the extensionality lemma lets clients use `ext` without unpacking the witness.
 
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe v u w v' u' w'
 
@@ -87,3 +88,4 @@ theorem Trivialization.ext {i : RingedToposHom X Y} {s t : Trivialization i}
 abbrev IsTrivial (i : RingedToposHom X Y) : Prop := Nonempty (Trivialization i)
 
 end Deformation.ToposThickening
+end Stacks

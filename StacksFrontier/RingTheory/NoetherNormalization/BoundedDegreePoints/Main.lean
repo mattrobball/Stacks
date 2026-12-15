@@ -32,6 +32,7 @@ over `k`, of dimension `≤ 0`). Spread it out over `R[1/f]`
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open MvPolynomial TensorProduct
@@ -311,3 +312,4 @@ theorem exists_span_points_of_infinite {R B k : Type u} [CommRing R] [IsDomain R
       ∀ (n : ℕ) (b : B), ∃ M : ℕ, f ^ M • ρ n b ∈ Submodule.span R (Set.range (ρ n ∘ u)) :=
   exists_span_points_of_not_isIntegral hι fun _ => by
     exact @not_finite _ hinf (finite_algHom_of_isIntegral hι)
+end Stacks

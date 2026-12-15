@@ -28,21 +28,23 @@ comparisons along `a` and `a'` identify the data, compatibly by their compositio
 
 /- Instances that come into scope here only through the base versions of imported modules,
 and that would change the elaboration below (universe joins, the small model of `D(R)`). -/
+namespace Stacks
 attribute [-instance] SheafOfModules.hasBinBiprod
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingTheory.TorIndependence
 
 universe u v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Transport of a derived extension of scalars along an equality of points. -/
 theorem dext_obj_eqToHom_comp {ι : Type*} (R : ι → CommRingCat.{u})
@@ -159,10 +161,10 @@ theorem isIso_geometricStalkBaseChangeCohomologyMap_iff_affineQuadruple
     (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X')))
     (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K') :
-    ∀ (U V V' U' : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    ∀ (U V V' U' : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
       (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
       (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
       (c : (⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ : AlgebraicSpaces B S hS) ⟶ Y')
@@ -250,3 +252,4 @@ theorem geometricPointwiseBaseChange_iff_affineChartwiseBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

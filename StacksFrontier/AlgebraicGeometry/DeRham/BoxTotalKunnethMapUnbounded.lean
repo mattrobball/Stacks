@@ -70,7 +70,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DeRhamDirectImage
 open Stacks.DerivedTensor.RingedSite
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 universe u
 
@@ -83,7 +83,7 @@ open CategoryTheory.Functor in
 bifunctor `T` and a functor `B` on a product category, maps `T(K'^i, L'^j) ⟶ B(K^i, L^j)`
 commuting with the two differentials form a morphism between the double complexes obtained by
 applying `T` to `K'^•, L'^•` and the curried `B` to `K^•, L^•`. -/
-def CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk
+def _root_.Stacks.CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk
     {C₁ C₂ M D : Type*} [Category* C₁] [Category* C₂] [Category* M] [Category* D]
     [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [HasZeroMorphisms M] [Preadditive D]
     (T : M ⥤ M ⥤ D) [T.PreservesZeroMorphisms] [∀ X, (T.obj X).PreservesZeroMorphisms]
@@ -104,12 +104,12 @@ def CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk
 
 /-- The component of `mapBifunctorHomologicalComplexHomMk` in bidegree `(i, j)` is the given
 map. -/
-theorem CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk_f_f
+theorem _root_.Stacks.CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk_f_f
     {C₁ C₂ M D : Type*} [Category* C₁] [Category* C₂] [Category* M] [Category* D]
     [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [HasZeroMorphisms M] [Preadditive D]
     (T : M ⥤ M ⥤ D) [T.PreservesZeroMorphisms] [∀ X, (T.obj X).PreservesZeroMorphisms]
-    (B : C₁ × C₂ ⥤ D) [(curryObj B).PreservesZeroMorphisms]
-    [∀ X, ((curryObj B).obj X).PreservesZeroMorphisms]
+    (B : C₁ × C₂ ⥤ D) [(Functor.curryObj B).PreservesZeroMorphisms]
+    [∀ X, ((Functor.curryObj B).obj X).PreservesZeroMorphisms]
     (K' L' : CochainComplex M ℤ) (K : CochainComplex C₁ ℤ) (L : CochainComplex C₂ ℤ)
     (φ : ∀ i j, (T.obj (K'.X i)).obj (L'.X j) ⟶ B.obj (K.X i, L.X j))
     (h₁ : ∀ i j, (T.map (K'.d i (i + 1))).app (L'.X j) ≫ φ (i + 1) j =
@@ -117,7 +117,7 @@ theorem CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk_f_f
     (h₂ : ∀ i j, (T.obj (K'.X i)).map (L'.d j (j + 1)) ≫ φ i (j + 1) =
       φ i j ≫ B.map (X := (K.X i, L.X j)) (Y := (K.X i, L.X (j + 1))) (𝟙 (K.X i), L.d j (j + 1)))
     (i j : ℤ) :
-    ((mapBifunctorHomologicalComplexHomMk T B K' L' K L φ h₁ h₂).f i).f j = φ i j :=
+    ((Stacks.CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk T B K' L' K L φ h₁ h₂).f i).f j = φ i j :=
   rfl
 
 end Generic
@@ -130,14 +130,14 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- **The box-product bifunctor `(𝓕, 𝓖) ↦ 𝓕 ⊠ 𝓖` read over `f^{-1}𝒪_S`**, in curried form. -/
 abbrev boxProductRelativeCurried :
-    FiniteOrderDifferentialOperatorCategory a ⥤
-      FiniteOrderDifferentialOperatorCategory b ⥤
+    AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a ⥤
+      AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b ⥤
         Modules (inverseImageBase (pullback.fst a b ≫ a)) :=
   Functor.curryObj (boxProductRelative a b)
 
 /-- For a fixed `𝓕`, the functor `𝓖 ↦ 𝓕 ⊠ 𝓖` preserves zero morphisms. -/
 instance boxProductRelativeCurried_obj_preservesZeroMorphisms
-    (F : FiniteOrderDifferentialOperatorCategory a) :
+    (F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) :
     ((boxProductRelativeCurried a b).obj F).PreservesZeroMorphisms where
   map_zero := by
     intro G G'
@@ -156,8 +156,8 @@ instance boxProductRelativeCurried_preservesZeroMorphisms :
         (boxHom_zero_left (𝟙 G)))).trans (Functor.map_zero _ _ _)).trans ?_
     rfl
 
-variable (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+variable (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
 
 /-- The source double complex `p^{-1}𝓕^• ⊗_{f^{-1}𝒪_S} q^{-1}𝓖^•`. -/
 abbrev inverseImageTensorDouble :
@@ -178,7 +178,7 @@ whose component in bidegree `(i, j)` is the degreewise comparison
 `p^{-1}𝓕^i ⊗_{f^{-1}𝒪_S} q^{-1}𝓖^j ⟶ 𝓕^i ⊠ 𝓖^j`; it commutes with the two differentials by the
 naturality of the comparison in the two differential operators. -/
 def boxDoubleComparison : inverseImageTensorDouble a b K L ⟶ boxDouble a b K L :=
-  Functor.mapBifunctorHomologicalComplexHomMk (inverseImageSheafTensor a b) (boxProductRelative a b)
+  CategoryTheory.Functor.mapBifunctorHomologicalComplexHomMk (inverseImageSheafTensor a b) (boxProductRelative a b)
     (leftInverseImageComplex a b K) (rightInverseImageComplex a b L) K L
     (fun i j => relativeBoxComparison a b (K.X i) (L.X j))
     (relativeBoxComparison_naturality_d_fst a b K L)

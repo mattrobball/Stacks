@@ -27,9 +27,10 @@ the vertical morphisms `sectOf A` and `sectOf B` named by `A` and `B` are compat
   along it.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -39,9 +40,9 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X : Type u₃} [Category.{v�
   {𝒯 : Type u₂} [Category.{v₂} 𝒯]
 variable {p : X ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞} {Y : 𝒯 ⥤ Prod' p}
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
-  _root_.CategoryTheory.TwoFibreProductOver.diagonal
+attribute [local implicit_reducible] fst
+  snd
+  diagonal
 
 /-- **The fibre of the diagonal is fibred in setoids.** The first projection of
 `𝒯 ×_{Y, 𝒳 ×_𝒞 𝒳, Δ} 𝒳` is faithful: the comparison square of a morphism determines its
@@ -54,7 +55,7 @@ theorem faithful_fst : (fst p𝒯 p (ProdP p) Y (Diag p)).Faithful where
     have hb : (Diag p).map u.b = (Diag p).map u'.b := (cancel_epi _).mp hw
     exact Hom.ext' h (by simpa using congrArg Hom.a hb)
 
-variable (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p𝒯)
+variable (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ ProdP p = p𝒯)
 
 include hp hY in
 /-- **Morphisms of the fibre of the diagonal.** A morphism `h : A.x ⟶ B.x` of `𝒯` along which the
@@ -86,3 +87,4 @@ theorem exists_hom_iff_sectOf {A B : TwoFibreProductOver p𝒯 p (ProdP p) Y (Di
 end CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 end
+end Stacks

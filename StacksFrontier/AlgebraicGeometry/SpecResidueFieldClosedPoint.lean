@@ -27,11 +27,13 @@ local ring and its residue field, not about either of their subjects — so the 
 a module small enough that importing it costs nothing.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The residue field of `Spec R` at its closed point is the residue field of `R`.**  For a
 local ring `R`, the closed point of `Spec R` is `IsLocalRing.closedPoint R`, and the residue
@@ -39,14 +41,15 @@ field of the scheme there is canonically the residue field of the ring. -/
 @[ega "I 10.1.6" "special case"]
 public def residueFieldAtClosedPointEquiv
     {R : CommRingCat.{u}} [IsLocalRing R] :
-    (Spec R).residueField (IsLocalRing.closedPoint R : Spec R) ≃+*
+    (AlgebraicGeometry.Spec R).residueField (IsLocalRing.closedPoint R : AlgebraicGeometry.Spec R) ≃+*
       IsLocalRing.ResidueField R := by
-  let cp : Spec R := IsLocalRing.closedPoint R
-  letI : IsLocalRing ((Spec R).presheaf.stalk cp) :=
-    (Spec.stalkIso R cp).commRingCatIsoToRingEquiv.symm.isLocalRing
+  let cp : AlgebraicGeometry.Spec R := IsLocalRing.closedPoint R
+  letI : IsLocalRing ((AlgebraicGeometry.Spec R).presheaf.stalk cp) :=
+    (AlgebraicGeometry.Spec.stalkIso R cp).commRingCatIsoToRingEquiv.symm.isLocalRing
   exact IsLocalRing.ResidueField.mapEquiv
-    (stalkClosedPointIso R).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.stalkClosedPointIso R).commRingCatIsoToRingEquiv
 
 end AlgebraicGeometry
 
 end
+end Stacks

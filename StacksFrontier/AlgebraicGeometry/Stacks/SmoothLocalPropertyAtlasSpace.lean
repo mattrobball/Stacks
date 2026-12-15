@@ -80,15 +80,17 @@ Stacks 04SW bijection returns has no canonical representative.
 * [Stacks Project, Tag 06FM](https://stacks.math.columbia.edu/tag/06FM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A morphism of representing presheaves is a 1-morphism -/
 
@@ -101,23 +103,23 @@ theorem exists_oneMorphism_representingMap_eq
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (h : F ⟶ G) :
     ∃ f : 𝒳 ⟶ 𝒴, representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom = h := by
   obtain ⟨q, hq⟩ :=
     Quotient.exists_rep ((morphismSpaceEquiv B S hS 𝒳.val 𝒴.val F G eF eG).symm h)
   refine ⟨Bicategory.InducedBicategory.mkHom
-    ((CatFiberedInGroupoids.homEquivBasedFunctor 𝒳.val 𝒴.val).symm ⟨q.val, q.property⟩), ?_⟩
-  have hsub : (⟨CatFiberedInGroupoids.homFunctor
-        ((CatFiberedInGroupoids.homEquivBasedFunctor 𝒳.val 𝒴.val).symm ⟨q.val, q.property⟩),
-      CatFiberedInGroupoids.homFunctor_comp_p
-        ((CatFiberedInGroupoids.homEquivBasedFunctor 𝒳.val 𝒴.val).symm ⟨q.val, q.property⟩)⟩ :
+    ((CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor 𝒳.val 𝒴.val).symm ⟨q.val, q.property⟩), ?_⟩
+  have hsub : (⟨CategoryTheory.CatFiberedInGroupoids.homFunctor
+        ((CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor 𝒳.val 𝒴.val).symm ⟨q.val, q.property⟩),
+      CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
+        ((CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor 𝒳.val 𝒴.val).symm ⟨q.val, q.property⟩)⟩ :
       {H : 𝒳.val.val.obj ⥤ 𝒴.val.val.obj // H ⋙ 𝒴.val.val.p = 𝒳.val.val.p}) = q :=
     Subtype.ext rfl
   rw [show representingMap B S hS 𝒳.val 𝒴.val F G eF eG
-        ((CatFiberedInGroupoids.homEquivBasedFunctor 𝒳.val 𝒴.val).symm ⟨q.val, q.property⟩)
+        ((CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor 𝒳.val 𝒴.val).symm ⟨q.val, q.property⟩)
       = morphismSpaceEquiv B S hS 𝒳.val 𝒴.val F G eF eG (Quotient.mk _ q) from
     congrArg (morphismSpaceEquiv B S hS 𝒳.val 𝒴.val F G eF eG)
       (congrArg (Quotient.mk _) hsub), hq]
@@ -132,9 +134,9 @@ theorem isSmooth_of_isSmooth_representingMap
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴)
     (hf : Space.IsSmooth B S hS (representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom)) :
     AlgebraicStacks.IsSmooth B S hS f :=
@@ -151,9 +153,9 @@ theorem isSurjective_of_isSurjective_representingMap
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴)
     (hf : Space.IsSurjective B S hS (representingMap B S hS 𝒳.val 𝒴.val F G eF eG f.hom)) :
     IsSurjective B S hS f := by
@@ -188,9 +190,9 @@ theorem isSmooth_comp_of_isRepresentableByAlgebraicSpace
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒰.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒱.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒱.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒰 ⟶ 𝒱) (g : 𝒱 ⟶ 𝒵)
     (hf : AlgebraicStacks.IsSmooth B S hS f) (hg : AlgebraicStacks.IsSmooth B S hS g) :
     AlgebraicStacks.IsSmooth B S hS (f ≫ g) := by
@@ -241,7 +243,7 @@ theorem isSmooth_comp_of_isRepresentableByAlgebraicSpace
       (isRelativelySmooth_associatedMap B S hS hT hF t₁ ht₁)
       (isRelativelySmooth_equivalenceOverInvMap B S hS F hF eF)
   · exact isSurjectiveOnObjects_comp B S hS _ _ _ _ _
-      (CatFiberedInGroupoids.homFunctor_comp_p (equivalenceOverInvMap B S hS F eF))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (equivalenceOverInvMap B S hS F eF))
       (isSurjectiveOnObjects_associatedMap B S hS hT hF t₁ ht₁Surj)
       (isSurjectiveOnObjects_equivalenceOverInvMap B S hS F eF)
   · exact Space.isSmooth_comp B S hS hT hU₂ hV₂ t₂ h₂ ht₂ hP₂
@@ -254,31 +256,31 @@ attaches to the atlas; smoothness is Stacks 04XX followed by the converse half o
 and surjectivity is Stacks 03H5 followed by Stacks 04XI. -/
 theorem exists_schemeStack_hom_of_etaleChart
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ F)
+    {U : BigFppfOver B S hS} (a : CategoryTheory.yoneda.obj U ⟶ F)
     (haEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     ∃ c : schemeStack.{u, w} B S hS U ⟶ algebraicSpaceStack.{u, w} B S hS F hF,
       AlgebraicStacks.IsSmooth B S hS c ∧
         ((MorphismProperty.inverseImage
-            (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf a →
           IsSurjective B S hS c) := by
   obtain ⟨c, hc⟩ := exists_oneMorphism_representingMap_eq B S hS
     (𝒳 := schemeStack.{u, w} B S hS U) (𝒴 := algebraicSpaceStack.{u, w} B S hS F hF)
-    (yoneda.obj U) F (PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.yoneda.obj U) F (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
     (StacksRepresentableCFG.EquivalenceOver.refl _) a
   refine ⟨c, ?_, fun haSurj => ?_⟩
-  · refine isSmooth_of_isSmooth_representingMap B S hS (yoneda.obj U) F
+  · refine isSmooth_of_isSmooth_representingMap B S hS (CategoryTheory.yoneda.obj U) F
       (isAlgebraicSpace_yoneda B S hS U) hF
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) c ?_
     rw [hc]
     exact Space.isSmooth_of_isEtale B S hS hF
       ((Space.isEtale_iff_presheaf_of_yoneda B S hS a).2 haEtale)
-  · refine isSurjective_of_isSurjective_representingMap B S hS (yoneda.obj U) F
+  · refine isSurjective_of_isSurjective_representingMap B S hS (CategoryTheory.yoneda.obj U) F
       (isAlgebraicSpace_yoneda B S hS U) hF
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) c ?_
     rw [hc]
     exact (Space.surjective_iff_surjective_pointsMap B S hS F hF U a).1 haSurj
@@ -287,27 +289,27 @@ theorem exists_schemeStack_hom_of_etaleChart
 algebraic stack of that scheme by a smooth surjective 1-morphism.** Both are representable by the
 same presheaf, so the 1-morphism Stacks 04SW attaches to its identity does it. -/
 theorem exists_smooth_surjective_algebraicSpaceStack_hom (U : BigFppfOver B S hS) :
-    ∃ e : algebraicSpaceStack.{u, w} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⟶
+    ∃ e : algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⟶
         schemeStack.{u, w} B S hS U,
       AlgebraicStacks.IsSmooth B S hS e ∧ IsSurjective B S hS e := by
   obtain ⟨e, he⟩ := exists_oneMorphism_representingMap_eq B S hS
-    (𝒳 := algebraicSpaceStack.{u, w} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
+    (𝒳 := algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
     (𝒴 := schemeStack.{u, w} B S hS U)
-    (yoneda.obj U) (yoneda.obj U) (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) (𝟙 (yoneda.obj U))
+    (CategoryTheory.yoneda.obj U) (CategoryTheory.yoneda.obj U) (StacksRepresentableCFG.EquivalenceOver.refl _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) (𝟙 (CategoryTheory.yoneda.obj U))
   refine ⟨e, ?_, ?_⟩
-  · refine isSmooth_of_isSmooth_representingMap B S hS (yoneda.obj U) (yoneda.obj U)
+  · refine isSmooth_of_isSmooth_representingMap B S hS (CategoryTheory.yoneda.obj U) (CategoryTheory.yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS U)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) e ?_
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) e ?_
     rw [he]
     exact Space.isSmooth_id B S hS (isAlgebraicSpace_yoneda B S hS U)
-  · refine isSurjective_of_isSurjective_representingMap B S hS (yoneda.obj U) (yoneda.obj U)
+  · refine isSurjective_of_isSurjective_representingMap B S hS (CategoryTheory.yoneda.obj U) (CategoryTheory.yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS U)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) e ?_
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) e ?_
     rw [he]
-    exact Space.isSurjective_id B S hS (yoneda.obj U)
+    exact Space.isSurjective_id B S hS (CategoryTheory.yoneda.obj U)
 
 /-! ### The comparisons -/
 
@@ -315,16 +317,16 @@ theorem exists_smooth_surjective_algebraicSpaceStack_hom (U : BigFppfOver B S hS
 over `S` to the algebraic stack of `U` and on to any algebraic stack. -/
 private theorem isSmooth_comp_algebraicSpaceStack_schemeStack {U : BigFppfOver B S hS}
     {𝒳 : AlgebraicStacks.{u, w} B S hS}
-    {e : algebraicSpaceStack.{u, w} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⟶
+    {e : algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) ⟶
       schemeStack.{u, w} B S hS U}
     {a : schemeStack.{u, w} B S hS U ⟶ 𝒳}
     (he : AlgebraicStacks.IsSmooth B S hS e) (ha : AlgebraicStacks.IsSmooth B S hS a) :
     AlgebraicStacks.IsSmooth B S hS (e ≫ a) :=
   isSmooth_comp_of_isRepresentableByAlgebraicSpace B S hS
     (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS)
-    (yoneda.obj U) (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
+    (CategoryTheory.yoneda.obj U) (CategoryTheory.yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
     (isAlgebraicSpace_yoneda B S hS U) (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) e a he ha
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) e a he ha
 
 /-- Smooth 1-morphisms compose from the algebraic stack of a scheme `U` over `S` to the algebraic
 stack of an algebraic space `F` and on to any algebraic stack. -/
@@ -337,12 +339,12 @@ private theorem isSmooth_comp_schemeStack_algebraicSpaceStack {U : BigFppfOver B
     AlgebraicStacks.IsSmooth B S hS (b ≫ a) :=
   isSmooth_comp_of_isRepresentableByAlgebraicSpace B S hS
     (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS)
-    (yoneda.obj U) F (isAlgebraicSpace_yoneda B S hS U) hF
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.yoneda.obj U) F (isAlgebraicSpace_yoneda B S hS U) hF
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
     (StacksRepresentableCFG.EquivalenceOver.refl _) b a hb ha
 
-variable (P : ObjectProperty Scheme.{u})
-  [P.IsLocal (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}))]
+variable (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+  [P.IsLocal (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
 
 /-- **The scheme criterion of Stacks 04YF on the algebraic stack of an algebraic space is the
 étale-local property of Stacks 03E6.** This is the content of the implication (3) ⇒ (4) of
@@ -378,10 +380,10 @@ theorem exists_scheme_atlas_iff_exists_space_atlas
   · rintro ⟨U, a, haSurj, haSmooth, hU⟩
     obtain ⟨e, heSmooth, heSurj⟩ :=
       exists_smooth_surjective_algebraicSpaceStack_hom.{u, w} B S hS U
-    exact ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U, e ≫ a,
+    exact ⟨CategoryTheory.yoneda.obj U, isAlgebraicSpace_yoneda B S hS U, e ≫ a,
       isSurjective_comp B S hS e a heSurj haSurj,
       isSmooth_comp_algebraicSpaceStack_schemeStack B S hS heSmooth haSmooth,
-      (Space.exists_atlas_iff_of_representable B S hS (yoneda.obj U) P U (Iso.refl _)).mpr hU⟩
+      (Space.exists_atlas_iff_of_representable B S hS (CategoryTheory.yoneda.obj U) P U (Iso.refl _)).mpr hU⟩
   · rintro ⟨F, hF, a, haSurj, haSmooth, hP⟩
     obtain ⟨U, b, hbSurj, hbSmooth, hU⟩ :=
       (scheme_atlas_iff_etaleLocalProperty.{u, w} B S hS P F hF).mpr hP
@@ -410,7 +412,7 @@ theorem exists_space_atlas_iff_forall_space
     obtain ⟨e, heSmooth, heSurj⟩ :=
       exists_smooth_surjective_algebraicSpaceStack_hom.{u, w} B S hS U
     have hcomp := isSmooth_comp_algebraicSpaceStack_schemeStack B S hS heSmooth haSmooth
-    exact ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U, e ≫ a,
+    exact ⟨CategoryTheory.yoneda.obj U, isAlgebraicSpace_yoneda B S hS U, e ≫ a,
       isSurjective_comp B S hS e a heSurj haSurj, hcomp,
       h _ (isAlgebraicSpace_yoneda B S hS U) (e ≫ a) hcomp⟩
 
@@ -428,3 +430,4 @@ theorem exists_space_atlas_iff_space
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

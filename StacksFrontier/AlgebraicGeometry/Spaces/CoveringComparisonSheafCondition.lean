@@ -52,15 +52,17 @@ fields; this follows `AlgebraicGeometry.Space.isFpqcCovering_of_isZariskiCoverin
 * [Stacks Project, Tag 0DG7](https://stacks.math.columbia.edu/tag/0DG7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {P : (Over X)ᵒᵖ ⥤ Type w}
 
 /-- A presheaf on the slice category over an algebraic space `X` over `S` which satisfies the
@@ -135,3 +137,4 @@ theorem isSheafFor_zariskiCovering_of_isSheafFor_fpqcCoverings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

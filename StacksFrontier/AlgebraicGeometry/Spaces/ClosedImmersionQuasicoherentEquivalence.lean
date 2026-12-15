@@ -68,6 +68,7 @@ quasi-coherent by the closed-immersion case of Stacks 03GA.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_algebraicSpace
@@ -80,13 +81,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- **Part (3) of Stacks 04CJ in the form Stacks 04CL consumes.**  For a closed immersion
@@ -213,3 +215,4 @@ theorem essImage_quasicoherentDirectImage_iff (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

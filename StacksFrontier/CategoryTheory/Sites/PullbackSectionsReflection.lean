@@ -45,7 +45,8 @@ present.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ w
 
@@ -108,3 +109,4 @@ public lemma sheafPullbackSectionsRestriction_eq_iff (e : a ⋙ b ≅ c)
     sheafPullbackSectionsRestriction_eq_of_sheafPullback_map_eq J K L a b c e hT hbT F s₁ s₂⟩
 
 end CategoryTheory
+end Stacks

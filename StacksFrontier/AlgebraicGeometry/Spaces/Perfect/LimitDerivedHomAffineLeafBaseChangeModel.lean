@@ -47,20 +47,22 @@ compatibility follows from the uniqueness of maps into a fibre product.
 * [Stacks Project, Situation 75.24.1 (Tag 09RH)](https://stacks.math.columbia.edu/tag/09RH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {V : AlgebraicSpaces B S hS} (g : V ⟶ D.stage D.base)
-  {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   (e : V.obj ≅ yoneda.obj T) (u : yoneda.obj T ⟶ (stagesSystem D).obj (op (baseStage D)))
   (hu : e.inv ≫ g.hom = u)
 
@@ -200,7 +202,7 @@ abbrev affineModelBaseChangeLimitIso :
 systems over `h_T`: from `AlgebraicGeometry.Space.DescentSituation.affineModelSystem` to
 `AlgebraicGeometry.Space.DescentSituation.baseChangeSystem` read over `h_T` through `e`. -/
 def affineModelBaseChangeHom :
-    PullbackData.LimitSystem.Hom (affineModelSystem hT u hconv).toLimitSystem
+    CategoryTheory.PullbackData.LimitSystem.Hom (affineModelSystem hT u hconv).toLimitSystem
       ((baseChangeSystem g).comp (baseChangeAffinePointIso e).hom) where
   app i := (affineModelBaseChangeIso g hT e u hu i).hom
   app_toBase i := ObjectProperty.hom_ext _ (by
@@ -240,3 +242,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -40,31 +40,33 @@ without unfolding the projective bundles.
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- The inverse image of a morphism of modules along the morphism of schemes of a morphism of the
 site is an isomorphism in one spelling of that morphism exactly when it is in the other. -/
 theorem isIso_pullback_schemeHom_map_iff {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     {M N : ((BigFppfOver.toScheme B S hS).obj T).Modules} (φ : M ⟶ N) :
-    IsIso ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
         (associatedBigEtaleSite B) g.left)).map φ) ↔
-      IsIso ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map φ) :=
+      IsIso ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map φ) :=
   Iff.rfl
 
 section Generic
 
 attribute [local implicit_reducible] CartesianChartFamily.site BigFppfOver.siteObjectOver
 
-variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
-  [hE' : E'.IsQuasicoherentOnSite] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
+variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
+  [hE' : (SheafOfModules.IsQuasicoherentOnSite E')] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfree' : SheafOfModules.IsFiniteLocallyFreeOnSite E')
 
@@ -78,9 +80,9 @@ theorem isIso_pullback_splitEpiComplementAtlasChartHom_hyperplane
     (hsplit : t₀ ≫ s₀ + chartModuleMap u (bundleBaseChart X) ≫
       chartModuleMap σ (bundleBaseChart X) = 𝟙 _)
     (hsu : s₀ ≫ chartModuleMap u (bundleBaseChart X) = 0) :
-    IsIso ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
         (splitEpiComplementAtlasChartHom E E' u σ hσ hfree hfree'))).map
-      ((Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))).map s₀ ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))).map s₀ ≫
         chartBundleTautological E (bundleBaseChart X))) := by
   have hf : Set.range ((BigFppfOver.toScheme B S hS).map
       (splitEpiComplementAtlasChartHom E E' u σ hσ hfree hfree')).base ⊆
@@ -93,7 +95,7 @@ theorem isIso_pullback_splitEpiComplementAtlasChartHom_hyperplane
 
 /-- A morphism `G(a ≫ H(g) ≫ t ≫ c)` with `a`, `c` isomorphisms is an isomorphism as soon as
 `G(H(i⁻¹ ≫ g) ≫ t)` is one, for an isomorphism `i` out of the source of `g`. -/
-theorem _root_.CategoryTheory.Functor.isIso_map_of_eq_comp_map_comp {C C' D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Functor.isIso_map_of_eq_comp_map_comp {C C' D : Type*} [Category C]
     [Category C'] [Category D] (G : C ⥤ D) (H : C' ⥤ C) {x₀ y₀ y₁ : C} {z₀ z₁ w : C'}
     (a : x₀ ≅ H.obj z₀) (i : z₀ ≅ z₁) (g : z₀ ⟶ w) (t : H.obj w ⟶ y₀) (c : y₀ ≅ y₁)
     (hm : IsIso (G.map (H.map (i.inv ≫ g) ≫ t))) (f : x₀ ⟶ y₁)
@@ -153,10 +155,10 @@ include hsplit hσ₀u in
 /-- The hyperplane section of the reading of `σ₀` on the presenting chart bundle is invertible on
 the chart `U_U ⟶ P_U`, with the chart morphism in the spelling of the comparisons of readings. -/
 theorem isIso_pullback_schemeHom_splitEpiComplementAtlasChartHom_hyperplane :
-    IsIso ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
       (associatedBigEtaleSite B)
         (splitEpiComplementAtlasChartHom E E' u σ hσ hfree hfree').left)).map
-      ((Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))).map
           ((completionChartUnitIso (X := X)).inv ≫
             schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) σ₀) ≫
         chartBundleTautological E (bundleBaseChart X))) :=
@@ -173,7 +175,7 @@ include hsplit hσ₀u in
 /-- The reading on `P_U` of the hyperplane section of `σ₀`, pulled back to the chart
 `U_U ⟶ P_U`, is invertible. -/
 theorem isIso_pullback_schemeHom_schemeReadingMap_projectiveBundleSectionHom :
-    IsIso ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
       (associatedBigEtaleSite B)
         (splitEpiComplementAtlasChartHom E E' u σ hσ hfree hfree').left)).map
       ((SmallEtale.restrictModule (associatedBigEtaleSite B)
@@ -187,8 +189,8 @@ theorem isIso_pullback_schemeHom_schemeReadingMap_projectiveBundleSectionHom :
     hfree' σ₀ τ hsplit hσ₀u
   obtain ⟨A, C, hAC⟩ := exists_representedZariski_map_projectiveBundleAtlas_sectionHom E hfree σ₀
   rw [projectiveBundleSectionHom, hAC]
-  exact Functor.isIso_map_of_eq_comp_map_comp _
-    (Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))) A
+  exact CategoryTheory.Functor.isIso_map_of_eq_comp_map_comp _
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))) A
     (completionChartUnitIso (X := X))
     (schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) σ₀)
     (chartBundleTautological E (bundleBaseChart X)) C hm _ rfl
@@ -214,12 +216,12 @@ theorem isIso_modulePullback_splitEpiComplementAtlasChart_sectionHom :
   refine isIso_modulePullback_map_of_eq hw _ ?_
   refine isIso_of_isIso_representedZariski_map
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
-      (SheafOfModules.isQuasicoherentOnSite_unit _))
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
       (projectiveBundleTwist E hfree).property) _ ?_
   have nat := schemeReadingPullbackIso_hom_naturality
     (splitEpiComplementAtlasChartHom E E' u σ hσ hfree hfree') (ψ := projectiveBundleAtlas E hfree)
-    rfl (SheafOfModules.isQuasicoherentOnSite_unit _) (projectiveBundleTwist E hfree).property
+    rfl (Root.SheafOfModules.isQuasicoherentOnSite_unit _) (projectiveBundleTwist E hfree).property
     (projectiveBundleSectionHom E hfree σ₀)
   have := isIso_pullback_schemeHom_schemeReadingMap_projectiveBundleSectionHom E E' u σ hσ hfree
     hfree' σ₀ τ hsplit hσ₀u
@@ -268,3 +270,4 @@ end Completion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

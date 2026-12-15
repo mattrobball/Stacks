@@ -63,7 +63,7 @@ Three ingredients are new.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -90,10 +90,10 @@ theorem isLocallyPrincipal_pointDivisor :
 /-- **Stacks Project, Tag 02S4, part (1), at an arbitrary point of the affine chart.** If `W` is
 integral and is not contained in the image of the section at `t`, then the divisor it cuts is an
 effective Cartier divisor on `W`. -/
-theorem pointDivisor_isEffectiveCartierDivisor [IsIntegral W.subscheme]
+theorem pointDivisor_isEffectiveCartierDivisor [AlgebraicGeometry.IsIntegral W.subscheme]
     (h : ¬ Set.range W.subschemeι ⊆ Set.range (pointSection f t)) :
     Stacks.Divisors.IsEffectiveCartierDivisor (pointDivisor f t W) :=
-  have : IsReduced W.subscheme := AlgebraicGeometry.isReduced_of_isIntegral W.subscheme
+  have : AlgebraicGeometry.IsReduced W.subscheme := AlgebraicGeometry.isReduced_of_isIntegral W.subscheme
   Stacks.Divisors.isEffectiveCartierDivisor_of_isLocallyPrincipal _
     (pointDivisor_ne_bot f t W h) (isLocallyPrincipal_pointDivisor f t W)
 
@@ -111,7 +111,7 @@ This is `Stacks.Chow.schemeDeltaDimension_sup_ker_zeroSection_le` at an arbitrar
 an effective Cartier divisor on `W` by Tag 02S4 part (1), whose delta-dimension drops by one. -/
 theorem schemeDeltaDimension_sup_ker_pointSection_le (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (t : Γ(C.S, ⊤))
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme] {k : ℤ}
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hT : ¬ Set.range W.subschemeι ⊆ Set.range (pointSection p t)) :
@@ -148,7 +148,7 @@ private theorem isLocallyNoetherian_projectiveLineProduct :
 omit [LocallyOfFiniteType p] in
 /-- The image of the section at `t` is the reduced closure of the image of the generic point of
 `X`: the section is a closed immersion with integral source. -/
-theorem ker_pointSection_eq_integralComponentAt [IsIntegral X] (t : Γ(C.S, ⊤)) :
+theorem ker_pointSection_eq_integralComponentAt [AlgebraicGeometry.IsIntegral X] (t : Γ(C.S, ⊤)) :
     (pointSection p t).ker = integralComponentAt ((pointSection p t) (genericPoint X)) :=
   ker_eq_integralComponentAt (pointSection p t)
 
@@ -156,7 +156,7 @@ theorem ker_pointSection_eq_integralComponentAt [IsIntegral X] (t : Γ(C.S, ⊤)
 
 section Products
 
-variable [IsIntegral X] (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (t : Γ(C.S, ⊤))
+variable [AlgebraicGeometry.IsIntegral X] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (t : Γ(C.S, ⊤))
 
 /-- **The Tag 0B08 product `α · (X × a)` as the finite sum of the products of the components.**
 -/
@@ -181,7 +181,7 @@ end Products
 
 section Component
 
-variable [IsIntegral X] (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (d : ℕ)
+variable [AlgebraicGeometry.IsIntegral X] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (d : ℕ)
   (t : Γ(C.S, ⊤)) (x : projectiveLineProduct p)
 
 omit [AlgebraicGeometry.IsIntegral X] in
@@ -193,7 +193,7 @@ theorem schemeDeltaDimension_integralComponentAt_sup_ker_pointSection_le
     (hT : ¬ Set.range (integralComponentAt x).subschemeι ⊆ Set.range (pointSection p t)) :
     schemeDeltaDimension C ((integralComponentAt x ⊔ (pointSection p t).ker).subschemeι ≫
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)) ≤ (k : EInt) :=
-  have : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   schemeDeltaDimension_sup_ker_pointSection_le C p t (integralComponentAt x)
     (relativeDimension_familyBase_integralComponentAt_genericPoints C p x hx) hT
 
@@ -286,7 +286,7 @@ theorem properPushforward_eq_pointFiberCycle_of_coe_eq
       cycleAssociatedToClosedSubscheme C p
         (pointFiber p t (integralComponentAt x)).subschemeι k := by
   have := isLocallyNoetherian_projectiveLineProduct C p
-  have : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hWD := schemeDeltaDimension_integralComponentAt_sup_ker_pointSection_le C p k t x hx hT
   rw [show A = ⟨_, intersectionProductCycle_mem_cyclesOfDimension C
     (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) hY (integralComponentAt x)
@@ -305,7 +305,7 @@ section PartThree
 variable (Kf : Type u) [Field Kf]
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
   [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
-  (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (t t' : Γ(C.S, ⊤))
+  (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (t t' : Γ(C.S, ⊤))
 
 /-- **`α · (X × a)` is a `k`-cycle.** Every summand is, by part (1)(a). -/
 theorem torFormulaCycleIntersectionProduct_pointSection_mem_cyclesOfDimension

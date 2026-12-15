@@ -40,13 +40,15 @@ monomorphisms is left exact.
   image is left exact, at section universe `u + 1`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (E : BigEtaleSite.{u}) {X Y : E.Scheme} (a : X ⟶ Y)
 
@@ -74,7 +76,7 @@ theorem isFiltered_costructuredArrow_op_smallEtaleBaseChange
 /-- **The composite ring map at an index between affine objects is flat.**  For `V` affine in
 `Y_étale`, `W` affine in `X_étale` and `k : W ⟶ V ×_Y X`, the map `𝒪(V) ⟶ 𝒪(V ×_Y X) ⟶ 𝒪(W)`
 is the map on global sections of the flat morphism `W ⟶ V ×_Y X ⟶ V` of affine schemes. -/
-theorem flat_commRingStructurePresheaf_map_comp_structureSharp (ha : Flat (E.inclusion.map a))
+theorem flat_commRingStructurePresheaf_map_comp_structureSharp (ha : AlgebraicGeometry.Flat (E.inclusion.map a))
     {W : SmallEtale E X.obj X.property} {V : SmallEtale E Y.obj Y.property}
     (hW : _root_.AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E X.obj X.property).obj W))
     (hV : _root_.AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E Y.obj Y.property).obj V))
@@ -83,27 +85,27 @@ theorem flat_commRingStructurePresheaf_map_comp_structureSharp (ha : Flat (E.inc
       ((structureSharp E a).hom.app (op V)).hom).Flat := by
   let m := (SmallEtale.toScheme E X.obj X.property).map k ≫
     E.inclusion.map (pullback.fst V.obj.hom a)
-  have hm : Flat m := MorphismProperty.comp_mem @Flat _ _
-    (Etale.iff_flat_and_formallyUnramified.mp
+  have hm : AlgebraicGeometry.Flat m := MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _
+    (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp
       (etale_toScheme_map (B := E) (S := X.obj) (hS := X.property) k)).1
     (MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback V.obj.hom a).map E.inclusion).flip ha)
   have : _root_.AlgebraicGeometry.IsAffine (E.inclusion.obj V.obj.left) := hV
-  have heq : Scheme.Γ.map m.op =
-      Scheme.Γ.map (op (E.inclusion.map (pullback.fst V.obj.hom a))) ≫
-        Scheme.Γ.map ((SmallEtale.toScheme E X.obj X.property).map k).op :=
+  have heq : AlgebraicGeometry.Scheme.Γ.map m.op =
+      AlgebraicGeometry.Scheme.Γ.map (op (E.inclusion.map (pullback.fst V.obj.hom a))) ≫
+        AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme E X.obj X.property).map k).op :=
     Functor.map_comp _ _ _
-  change ((Scheme.Γ.map (op (E.inclusion.map (pullback.fst V.obj.hom a))) ≫
-    Scheme.Γ.map ((SmallEtale.toScheme E X.obj X.property).map k).op).hom).Flat
+  change ((AlgebraicGeometry.Scheme.Γ.map (op (E.inclusion.map (pullback.fst V.obj.hom a))) ≫
+    AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme E X.obj X.property).map k).op).hom).Flat
   rw [← heq]
-  exact HasRingHomProperty.appTop (P := @Flat) m hm
+  exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat) m hm
 
 /-- **Locally, every index is dominated by one with flat composite ring map.**  For an object `W`
 of `X_étale` and an index `T = (V, W ⟶ V ×_Y X)`, the arrows `g : W' ⟶ W` along which the
 restricted index maps to an index whose composite ring map is flat generate a covering sieve: cover
 `V` by affine objects, pull that covering back to `W` along `W ⟶ V ×_Y X`, and cover the members
 by affine objects. -/
-theorem generate_flat_mem_topology (ha : Flat (E.inclusion.map a))
+theorem generate_flat_mem_topology (ha : AlgebraicGeometry.Flat (E.inclusion.map a))
     (W : SmallEtale E X.obj X.property)
     (T : CostructuredArrow (smallEtaleBaseChange E a).op (op W)) :
     Sieve.generate (fun W' (g : W' ⟶ W) =>
@@ -144,7 +146,7 @@ injective, by the colimit model (`AlgebraicGeometry.SmallEtale.pullbackIsoColimi
 filteredness of its index categories and the local flatness of
 `AlgebraicGeometry.SmallEtale.generate_flat_mem_topology`; sheafification carries a locally
 injective morphism to a monomorphism. -/
-theorem mono_sheafification_pullback_map (ha : Flat (E.inclusion.map a))
+theorem mono_sheafification_pullback_map (ha : AlgebraicGeometry.Flat (E.inclusion.map a))
     {M N : SheafOfModules.{u + 1} (SmallEtale.structureSheaf E Y.obj Y.property)} (f : M ⟶ N)
     [Mono f] :
     Mono ((SheafOfModules.forget _ ⋙
@@ -153,12 +155,12 @@ theorem mono_sheafification_pullback_map (ha : Flat (E.inclusion.map a))
           (R₀ := (SmallEtale.structureSheaf E X.obj X.property).obj) (𝟙 _)).map f) := by
   let JX := SmallEtale.topology E X.obj X.property
   have hi : ∀ V, Function.Injective (PresheafOfModules.Hom.app f.val V) := fun V => by
-    have : PreservesFiniteLimits (SheafOfModules.evaluation.{u + 1}
+    have : PreservesFiniteLimits (_root_.SheafOfModules.evaluation.{u + 1}
         (SmallEtale.structureSheaf E Y.obj Y.property) V) :=
       SheafOfModules.Finite.evaluationPreservesFiniteLimits.{u + 1}
         (R := SmallEtale.structureSheaf E Y.obj Y.property) V
     exact (ModuleCat.mono_iff_injective _).1
-      ((SheafOfModules.evaluation.{u + 1}
+      ((_root_.SheafOfModules.evaluation.{u + 1}
         (SmallEtale.structureSheaf E Y.obj Y.property) V).map_mono f)
   have := fun W => isFiltered_costructuredArrow_op_smallEtaleBaseChange E a W
   have hL := Stacks.PullbackColimitUnivLE.isLocallyInjective_colimitPullback_map_extendScalars_map
@@ -198,7 +200,7 @@ theorem mono_sheafification_pullback_map (ha : Flat (E.inclusion.map a))
 right exact, being left adjoint to the direct image, and preserves monomorphisms by
 `AlgebraicGeometry.SmallEtale.mono_sheafification_pullback_map`; a functor between abelian
 categories with these two properties preserves homology, hence finite limits. -/
-theorem preservesFiniteLimits_sheafificationPullback_succ (ha : Flat (E.inclusion.map a)) :
+theorem preservesFiniteLimits_sheafificationPullback_succ (ha : AlgebraicGeometry.Flat (E.inclusion.map a)) :
     PreservesFiniteLimits (SheafOfModules.forget (SmallEtale.structureSheaf E Y.obj Y.property) ⋙
       PresheafOfModules.pullback.{u + 1} (smallEtaleStructureMapRing E a).hom ⋙
         PresheafOfModules.sheafification
@@ -220,3 +222,4 @@ theorem preservesFiniteLimits_sheafificationPullback_succ (ha : Flat (E.inclusio
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

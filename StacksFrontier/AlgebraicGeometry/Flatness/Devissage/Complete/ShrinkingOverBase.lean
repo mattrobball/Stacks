@@ -32,19 +32,21 @@ basic opens themselves.
 * [Stacks Project, Tag 05HM](https://stacks.math.columbia.edu/tag/05HM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The range of the first projection of a cartesian square whose right-hand morphism is an
 open immersion is the inverse image of its range. -/
-lemma opensRange_eq_preimage_of_isPullback {A B C D : Scheme.{u}} {p : A ⟶ B} {q' : A ⟶ C}
-    {q : B ⟶ D} {j : C ⟶ D} (hsq : IsPullback p q' q j) [IsOpenImmersion j]
-    [IsOpenImmersion p] : p.opensRange = q ⁻¹ᵁ j.opensRange := by
+lemma opensRange_eq_preimage_of_isPullback {A B C D : AlgebraicGeometry.Scheme.{u}} {p : A ⟶ B} {q' : A ⟶ C}
+    {q : B ⟶ D} {j : C ⟶ D} (hsq : IsPullback p q' q j) [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.IsOpenImmersion p] : p.opensRange = q ⁻¹ᵁ j.opensRange := by
   apply TopologicalSpace.Opens.ext
   change Set.range (p : A → B) = (q : B → D) ⁻¹' Set.range (j : C → D)
   calc
@@ -53,42 +55,42 @@ lemma opensRange_eq_preimage_of_isPullback {A B C D : Scheme.{u}} {p : A ⟶ B} 
     _ = Set.range (Limits.pullback.fst q j) := by
       change Set.range ((Limits.pullback.fst q j) ∘ hsq.isoPullback.hom) = _
       rw [Set.range_comp, Set.range_eq_univ.mpr hsq.isoPullback.hom.surjective, Set.image_univ]
-    _ = (q : B → D) ⁻¹' Set.range (j : C → D) := Scheme.Pullback.range_fst q j
+    _ = (q : B → D) ⁻¹' Set.range (j : C → D) := AlgebraicGeometry.Scheme.Pullback.range_fst q j
 
 /-- The base of a complete dévissage is affine: every stage of the chain says so. -/
-lemma isAffine_of_devissageChain {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType}
-    (C : DevissageChain s X f F hl hq ht) : IsAffine S := by
+lemma isAffine_of_devissageChain {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType}
+    (C : DevissageChain s X f F hl hq ht) : AlgebraicGeometry.IsAffine S := by
   cases C with
   | last stage _ => exact stage.oneStep.affine_S
   | more stage _ _ _ _ => exact stage.oneStep.affine_S
 
 section Stage
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'} {F : X.Modules} {F' : X'.Modules}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'} {F : X.Modules} {F' : X'.Modules}
   {s : S} {s' : S'}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
-  [LocallyOfFiniteType f'] [F'.IsQuasicoherent] [F'.IsFiniteType]
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+  [AlgebraicGeometry.LocallyOfFiniteType f'] [F'.IsQuasicoherent] [F'.IsFiniteType]
 
 /-- A stage obtained by base change along an open immersion whose range is a standard open is
 a standard restriction: the opens cut out at each stage are the inverse images of the chosen
 basic open, and the two conditions on the free-module maps are the same equation. -/
-def stageIsStandardRestriction_of_baseChange {jS : S' ⟶ S} [IsOpenImmersion jS] (a : Γ(S, ⊤))
-    (hopen : jS.opensRange = S.basicOpen a) {jX : X' ⟶ X} [IsOpenImmersion jX]
+def stageIsStandardRestriction_of_baseChange {jS : S' ⟶ S} [AlgebraicGeometry.IsOpenImmersion jS] (a : Γ(S, ⊤))
+    (hopen : jS.opensRange = S.basicOpen a) {jX : X' ⟶ X} [AlgebraicGeometry.IsOpenImmersion jX]
     {D : DevissageStage f F s} {D' : DevissageStage f' F' s'}
     (hbc : StageIsBaseChange jS jX D D') : StageIsStandardRestriction jS jX D D' := by
-  have hOpenY : IsOpenImmersion hbc.pY :=
+  have hOpenY : AlgebraicGeometry.IsOpenImmersion hbc.pY :=
     MorphismProperty.of_isPullback hbc.y_square.flip inferInstance
-  have hOpenZ : IsOpenImmersion hbc.pZ :=
+  have hOpenZ : AlgebraicGeometry.IsOpenImmersion hbc.pZ :=
     MorphismProperty.of_isPullback hbc.x_square.flip inferInstance
   have hrangeY : hbc.pY.opensRange = D.oneStep.Y.basicOpen (D.oneStep.g.appTop a) := by
     rw [opensRange_eq_preimage_of_isPullback hbc.y_square, hopen]
-    exact Scheme.preimage_basicOpen_top D.oneStep.g a
+    exact AlgebraicGeometry.Scheme.preimage_basicOpen_top D.oneStep.g a
   have hrangeZ : hbc.pZ.opensRange =
       D.oneStep.Z.basicOpen ((D.oneStep.π ≫ D.oneStep.g).appTop a) := by
     rw [opensRange_eq_preimage_of_isPullback hbc.z_square,
-      opensRange_eq_preimage_of_isPullback hbc.y_square, ← Scheme.Hom.comp_preimage, hopen]
-    exact Scheme.preimage_basicOpen_top (D.oneStep.π ≫ D.oneStep.g) a
+      opensRange_eq_preimage_of_isPullback hbc.y_square, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hopen]
+    exact AlgebraicGeometry.Scheme.preimage_basicOpen_top (D.oneStep.π ≫ D.oneStep.g) a
   exact
     { jZ := hbc.pZ
       jY := hbc.pY
@@ -107,8 +109,8 @@ def stageIsStandardRestriction_of_baseChange {jS : S' ⟶ S} [IsOpenImmersion jS
 
 /-- The distinguished points of a stagewise base change along an open immersion with standard
 range are those of the corresponding standard restriction. -/
-private def pointedStageIsStandardRestriction_of_baseChange {jS : S' ⟶ S} [IsOpenImmersion jS]
-    (a : Γ(S, ⊤)) (hopen : jS.opensRange = S.basicOpen a) {jX : X' ⟶ X} [IsOpenImmersion jX]
+private def pointedStageIsStandardRestriction_of_baseChange {jS : S' ⟶ S} [AlgebraicGeometry.IsOpenImmersion jS]
+    (a : Γ(S, ⊤)) (hopen : jS.opensRange = S.basicOpen a) {jX : X' ⟶ X} [AlgebraicGeometry.IsOpenImmersion jX]
     {D : DevissageStage f F s} {D' : DevissageStage f' F' s'} {x : X} {x' : X'}
     {P : PointedDevissageStage f F s x D} {P' : PointedDevissageStage f' F' s' x' D'}
     (hbc : StageIsBaseChange jS jX D D') (hpoint : PointedStageIsBaseChange jS jX P P' hbc) :
@@ -126,20 +128,20 @@ end Stage
 
 section Chain
 
-variable {S S' : Scheme.{u}} {s : S} {s' : S'}
+variable {S S' : AlgebraicGeometry.Scheme.{u}} {s : S} {s' : S'}
 
 /-- A stagewise base change along an open immersion with standard range is a stagewise
 standard restriction. -/
-theorem pointedChainIsStandardRestriction_of_baseChange {jS : S' ⟶ S} [IsOpenImmersion jS]
-    (a : Γ(S, ⊤)) (hopen : jS.opensRange = S.basicOpen a) {X : Scheme.{u}} {f : X ⟶ S}
-    {F : X.Modules} {x : X} {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent}
+theorem pointedChainIsStandardRestriction_of_baseChange {jS : S' ⟶ S} [AlgebraicGeometry.IsOpenImmersion jS]
+    (a : Γ(S, ⊤)) (hopen : jS.opensRange = S.basicOpen a) {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {F : X.Modules} {x : X} {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent}
     {ht : F.IsFiniteType} {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) :
-    ∀ {X' : Scheme.{u}} {f' : X' ⟶ S'} {F' : X'.Modules} {x' : X'}
-      {hl' : LocallyOfFiniteType f'} {hq' : F'.IsQuasicoherent} {ht' : F'.IsFiniteType}
+    ∀ {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'} {F' : X'.Modules} {x' : X'}
+      {hl' : AlgebraicGeometry.LocallyOfFiniteType f'} {hq' : F'.IsQuasicoherent} {ht' : F'.IsFiniteType}
       {chain' : DevissageChain s' X' f' F' hl' hq' ht'}
       (P' : PointedDevissageChain s' X' f' F' hl' hq' ht' x' chain') (jX : X' ⟶ X)
-      [IsOpenImmersion jX], PointedChainIsBaseChange jS jX P P' →
+      [AlgebraicGeometry.IsOpenImmersion jX], PointedChainIsBaseChange jS jX P P' →
         PointedChainIsStandardRestriction jS jX P P' := by
   induction P with
   | last x D hz Pstage =>
@@ -152,7 +154,7 @@ theorem pointedChainIsStandardRestriction_of_baseChange {jS : S' ⟶ S} [IsOpenI
     intro X' f' F' x' hl' hq' ht' chain' P' jX hjX hbc
     cases hbc with
     | more hbcStage hpoint htail =>
-      have hjY : IsOpenImmersion hbcStage.pY :=
+      have hjY : AlgebraicGeometry.IsOpenImmersion hbcStage.pY :=
         (stageIsStandardRestriction_of_baseChange a hopen hbcStage).openImmersion_jY
       exact .more (stageIsStandardRestriction_of_baseChange a hopen hbcStage)
         (pointedStageIsStandardRestriction_of_baseChange a hopen hbcStage hpoint)
@@ -166,8 +168,8 @@ namespace NonemptyCompleteDevissageAt
 open neighbourhood of `f x` gives a standard shrinking whose base and source are that open
 and its inverse image, and all of whose stages are the corresponding base changes. -/
 @[stacks 05HM "base_shrinking"]
-theorem exists_standardShrinking_base {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+theorem exists_standardShrinking_base {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : NonemptyCompleteDevissageAt f F x)
     (V : S.Opens) (a : Γ(S, ⊤)) (hV : V = S.basicOpen a) (hs : f x ∈ V) :
     ∃ E : NonemptyCompleteDevissageAt.StandardShrinking f F x D,
@@ -176,34 +178,34 @@ theorem exists_standardShrinking_base {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mo
          letI := E.quasi_coherent
          letI := E.finite_type
          PointedChainIsBaseChange E.S'.ι E.X'.ι D.pointed E.restricted_devissage.pointed) := by
-  have hS : IsAffine S := isAffine_of_devissageChain D.toNonemptyCompleteDevissage.chain
-  have hVaff : IsAffine V.toScheme := by
+  have hS : AlgebraicGeometry.IsAffine S := isAffine_of_devissageChain D.toNonemptyCompleteDevissage.chain
+  have hVaff : AlgebraicGeometry.IsAffine V.toScheme := by
     rw [hV]
     infer_instance
   have hU : f ⁻¹ᵁ V = X.basicOpen (f.appTop a) := by
     rw [hV]
-    exact Scheme.preimage_basicOpen_top f a
+    exact AlgebraicGeometry.Scheme.preimage_basicOpen_top f a
   have hxU : x ∈ f ⁻¹ᵁ V := hs
   have hX : IsPullback (f ⁻¹ᵁ V).ι (f.resLE V (f ⁻¹ᵁ V) le_rfl) f V.ι := by
-    simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using (isPullback_morphismRestrict f V).flip
-  have hlf' : LocallyOfFiniteType (f.resLE V (f ⁻¹ᵁ V) le_rfl) := by
-    delta Scheme.Hom.resLE
+    simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using (AlgebraicGeometry.isPullback_morphismRestrict f V).flip
+  have hlf' : AlgebraicGeometry.LocallyOfFiniteType (f.resLE V (f ⁻¹ᵁ V) le_rfl) := by
+    delta AlgebraicGeometry.Scheme.Hom.resLE
     infer_instance
   have hqc : (F.restrict (f ⁻¹ᵁ V).ι).IsQuasicoherent :=
-    inferInstanceAs ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F).IsQuasicoherent
+    inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F).IsQuasicoherent
   have hft : (F.restrict (f ⁻¹ᵁ V).ι).IsFiniteType :=
-    SheafOfModules.isFiniteType_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F).symm
+    Root.SheafOfModules.isFiniteType_of_iso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F).symm
       (SheafOfModules.pullback_isFiniteType (f ⁻¹ᵁ V).ι.toLRSHom.toShHom F)
   have hbase : V.ι (f.resLE V (f ⁻¹ᵁ V) le_rfl ⟨x, hxU⟩) = f x :=
-    Scheme.Hom.coe_resLE_apply f le_rfl ⟨x, hxU⟩
+    AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f le_rfl ⟨x, hxU⟩
   obtain ⟨D', hbc⟩ := exists_completeDevissage_baseChange
     (f' := f.resLE V (f ⁻¹ᵁ V) le_rfl) (F' := F.restrict (f ⁻¹ᵁ V).ι) hbase
     D.toNonemptyCompleteDevissage (f ⁻¹ᵁ V).ι hX
-    ((Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F).symm
   obtain ⟨DAt', hDAt'eq, hDAt'⟩ := exists_completeDevissageAt_baseChange
     (f' := f.resLE V (f ⁻¹ᵁ V) le_rfl) (F' := F.restrict (f ⁻¹ᵁ V).ι) hbase inferInstance
-    D (f ⁻¹ᵁ V).ι hX ((Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F).symm
+    D (f ⁻¹ᵁ V).ι hX ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F).symm
     rfl D' hbc
   exact ⟨{ S' := V
            X' := f ⁻¹ᵁ V
@@ -221,7 +223,7 @@ theorem exists_standardShrinking_base {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mo
            finite_type := hft
            restricted_devissage := DAt'
            restricted_stages := pointedChainIsStandardRestriction_of_baseChange a
-             (by rw [Scheme.Opens.opensRange_ι, hV]) D.pointed DAt'.pointed (f ⁻¹ᵁ V).ι
+             (by rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι, hV]) D.pointed DAt'.pointed (f ⁻¹ᵁ V).ι
              hDAt' },
     rfl, rfl, hDAt'⟩
 
@@ -230,3 +232,4 @@ end NonemptyCompleteDevissageAt
 end AlgebraicGeometry
 
 end
+end Stacks

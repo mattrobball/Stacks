@@ -25,13 +25,13 @@ namespace AlgebraicGeometry.FormalSpace
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### From the relative étale condition to the every-étale-chart condition -/
 
 namespace Reduction
 
-variable {B S hS} {X Y : FppfSheaf B S hS}
+variable {B S hS} {X Y : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS}
 
 /-! ### Stacks 0DED: the induced morphism of reductions is étale -/
 

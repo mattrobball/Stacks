@@ -112,9 +112,9 @@ theorem isZero_rightDerived_one_pushforward_unit_of_square (hsq : iXn ≫ gn = f
     IsZero (((Scheme.Modules.pushforward gn).rightDerived 1).obj
       ((Scheme.Modules.pushforward iXn).obj (SheafOfModules.unit Xs.ringCatSheaf))) :=
   (Stacks.AlgebraicGeometry.ClosedImmersionRelativeLeray.isZero_rightDerived_pushforward_iff
-      iXn gn (Scheme.unitModule Xs) 1).mpr
-    ((isZero_rightDerived_pushforward_congr hsq (Scheme.unitModule Xs) 1).mpr
-      (isZero_rightDerived_one_comp_of_isZero fXY iYn (Scheme.unitModule Xs) hR))
+      iXn gn (AlgebraicGeometry.Scheme.unitModule Xs) 1).mpr
+    ((isZero_rightDerived_pushforward_congr hsq (AlgebraicGeometry.Scheme.unitModule Xs) 1).mpr
+      (isZero_rightDerived_one_comp_of_isZero fXY iYn (AlgebraicGeometry.Scheme.unitModule Xs) hR))
 
 /-- **`R¹(gₙ)_*` kills a finite direct sum of copies of the kernel.** The direct sum version of
 `Stacks.BaseAdicFiltration.isZero_rightDerived_one_pushforward_unit_of_square`, which is the form
@@ -127,7 +127,7 @@ theorem isZero_rightDerived_one_pushforward_biprod_unit_of_square (hsq : iXn ≫
     IsZero (((Scheme.Modules.pushforward gn).rightDerived 1).obj
       (⨁ fun _ : Fin k => (Scheme.Modules.pushforward iXn).obj
         (SheafOfModules.unit Xs.ringCatSheaf))) :=
-  Functor.isZero_obj_biproduct ((Scheme.Modules.pushforward gn).rightDerived 1) _
+  CategoryTheory.Functor.isZero_obj_biproduct ((Scheme.Modules.pushforward gn).rightDerived 1) _
     fun _ => isZero_rightDerived_one_pushforward_unit_of_square fXY iXn iYn gn hsq hR
 
 /-! ### The quasi-coherence hypothesis -/
@@ -147,19 +147,19 @@ the square-zero extension.  Nothing is assumed of `gₙ`: the square moves the q
 `i_{Y,n}`, which is affine, and the hypothesis on `f` is what allows `f_*𝒪_X` to be replaced by
 `𝒪_Y` along the way. -/
 theorem isQuasicoherent_pushforward_pushforward_unit_of_square (hsq : iXn ≫ gn = fXY ≫ iYn)
-    (h0 : IsIso (C := Ys.Modules) (Scheme.Modules.unitToPushforwardUnit fXY)) :
+    (h0 : IsIso (C := Ys.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit fXY)) :
     ((Scheme.Modules.pushforward gn).obj
         ((Scheme.Modules.pushforward iXn).obj
           (SheafOfModules.unit Xs.ringCatSheaf))).IsQuasicoherent := by
-  have hq : ((Scheme.Modules.pushforward iYn).obj (Scheme.unitModule Ys)).IsQuasicoherent :=
+  have hq : ((Scheme.Modules.pushforward iYn).obj (AlgebraicGeometry.Scheme.unitModule Ys)).IsQuasicoherent :=
     inferInstance
   have h1 := isQuasicoherent_of_iso ((Scheme.Modules.pushforward iYn).mapIso
-    (@asIso _ _ _ _ (Scheme.Modules.unitToPushforwardUnit fXY) h0)) hq
+    (@asIso _ _ _ _ (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit fXY) h0)) hq
   have h2 := isQuasicoherent_of_iso
-    ((Scheme.Modules.pushforwardComp fXY iYn).app (Scheme.unitModule Xs)) h1
+    ((Scheme.Modules.pushforwardComp fXY iYn).app (AlgebraicGeometry.Scheme.unitModule Xs)) h1
   rw [← hsq] at h2
   exact isQuasicoherent_of_iso
-    ((Scheme.Modules.pushforwardComp iXn gn).app (Scheme.unitModule Xs)).symm h2
+    ((Scheme.Modules.pushforwardComp iXn gn).app (AlgebraicGeometry.Scheme.unitModule Xs)).symm h2
 
 omit [IsClosedImmersion iXn] in
 /-- **The direct image of a finite direct sum of copies of the kernel is quasi-coherent.** The
@@ -169,7 +169,7 @@ additive, so it carries the direct sum to the direct sum of the direct images, e
 quasi-coherent by the single-copy statement, and a finite direct sum of quasi-coherent modules is
 quasi-coherent. -/
 theorem isQuasicoherent_pushforward_biprod_unit_of_square (hsq : iXn ≫ gn = fXY ≫ iYn)
-    (h0 : IsIso (C := Ys.Modules) (Scheme.Modules.unitToPushforwardUnit fXY)) (k : ℕ) :
+    (h0 : IsIso (C := Ys.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit fXY)) (k : ℕ) :
     ((Scheme.Modules.pushforward gn).obj
         (⨁ fun _ : Fin k => (Scheme.Modules.pushforward iXn).obj
           (SheafOfModules.unit Xs.ringCatSheaf))).IsQuasicoherent := by

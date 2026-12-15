@@ -152,7 +152,7 @@ A finite `k`-module is one of finite rank, and a module has rank zero exactly wh
 subsingleton, so the two conjuncts match the two conjuncts of `lt_aleph0_cardinalSum_iff`. -/
 theorem cardinalSum_rank_ext_lt_aleph0_iff_hasFiniteTotalExt
     (E K : DerivedCategory X.left.Modules) :
-    Cardinal.sum (fun n : ℤ => Module.rank k (DerivedCategory.Ext E K n)) < Cardinal.aleph0 ↔
+    Cardinal.sum (fun n : ℤ => Module.rank k (CategoryTheory.DerivedCategory.Ext E K n)) < Cardinal.aleph0 ↔
       BeilinsonCoherentCharacterization.HasFiniteTotalExt k X E K := by
   rw [lt_aleph0_cardinalSum_iff]
   simp only [Module.rank_lt_aleph0_iff, ne_eq, rank_zero_iff]
@@ -196,16 +196,16 @@ for each perfect `E`. Its two hypotheses are inherited from it and are quantifie
   absolute derived internal hom on `D(𝒪_X)` here. -/
 theorem cardinalSum_rank_ext_lt_aleph0_of_derivedCategoryBBounded
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K)
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K)
     (D : ∀ E : DerivedCategory X.left.Modules,
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E →
         Stacks.DerivedQCoh.DualPerfectComplexData X.left RΓ E)
     (hExtFinite : ∀ E : DerivedCategory X.left.Modules,
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E →
-        ∀ n : ℤ, Module.Finite k (DerivedCategory.Ext E K n))
+        ∀ n : ℤ, Module.Finite k (CategoryTheory.DerivedCategory.Ext E K n))
     (E : DerivedCategory X.left.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E) :
-    Cardinal.sum (fun n : ℤ => Module.rank k (DerivedCategory.Ext E K n)) < Cardinal.aleph0 :=
+    Cardinal.sum (fun n : ℤ => Module.rank k (CategoryTheory.DerivedCategory.Ext E K n)) < Cardinal.aleph0 :=
   ProperSupportCoherent.cardinalSum_rank_ext_lt_aleph0 X RΓ α E K hE (D E hE) hK
     (hExtFinite E hE)
 
@@ -222,13 +222,13 @@ The arguments `hExtFinite` and `D` are inherited from [Stacks, Tag 0FYC], as des
 `cardinalSum_rank_ext_lt_aleph0_of_derivedCategoryBBounded`. -/
 theorem hasFiniteTotalExt_of_derivedCategoryBBounded
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K)
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K)
     (D : ∀ E : DerivedCategory X.left.Modules,
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E →
         Stacks.DerivedQCoh.DualPerfectComplexData X.left RΓ E)
     (hExtFinite : ∀ E : DerivedCategory X.left.Modules,
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E →
-        ∀ n : ℤ, Module.Finite k (DerivedCategory.Ext E K n))
+        ∀ n : ℤ, Module.Finite k (CategoryTheory.DerivedCategory.Ext E K n))
     (E : DerivedCategory X.left.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E) :
     BeilinsonCoherentCharacterization.HasFiniteTotalExt k X E K :=

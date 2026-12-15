@@ -39,9 +39,9 @@ namespace Stacks.Chow
 For a bivariant class `c` at the Gysin system of an invertible module, the exterior product with
 the fundamental class `[X]` commutes with capping with `c`. -/
 theorem commutesExteriorProductCapAt_fundamentalChowClass_of_invertible (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
-    {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Flat sX] [IsIntegral X]
+    {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Flat sX] [AlgebraicGeometry.IsIntegral X]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
     (u : Y ⟶ Z) [LocallyOfFiniteType u] (hu : u ≫ sZ = sY) (p : ℤ) (d : ℕ) (m : ℤ)
     (c : BivariantClass C (gysinSystemOfInvertible C) sY sZ u hu p)

@@ -34,19 +34,21 @@ to be small.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 06VX, big affine syntomic case.** The big affine syntomic site over a scheme has
 enough points. -/
 @[stacks 06VX "big_affine_syntomic"]
 public theorem bigAffineSyntomic_hasConservativeFamily
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (BigAffineSyntomic.topology B S hS).HasConservativeFamily.{u + 1} :=
-  Precoverage.hasConservativeFamily_toGrothendieck_of_finite.{u + 1, u, u + 1} _
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (BigAffineSyntomic.topology B S hS)) :=
+  CategoryTheory.Precoverage.hasConservativeFamily_toGrothendieck_of_finite.{u + 1, u, u + 1} _
     fun _ _ hR ↦ by
       obtain ⟨E, hEq, -, hStd⟩ := hR
       exact ⟨E, hStd.finite_index, hEq⟩
@@ -55,14 +57,15 @@ public theorem bigAffineSyntomic_hasConservativeFamily
 points. -/
 @[stacks 06VX "big_syntomic"]
 public theorem bigSyntomic_hasConservativeFamily
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (BigSyntomicOver.topology B S hS).HasConservativeFamily.{u + 1} := by
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (BigSyntomicOver.topology B S hS)) := by
   have hSpec := BigAffineSyntomic.inclusion_isSpecialCocontinuous B S hS
   let : (BigAffineSyntomic.inclusion B S hS).IsCocontinuous
       (BigAffineSyntomic.topology B S hS) (BigSyntomicOver.topology B S hS) := hSpec.1
   let : (BigAffineSyntomic.inclusion B S hS).IsDenseSubsite
       (BigAffineSyntomic.topology B S hS) (BigSyntomicOver.topology B S hS) := hSpec.2
-  exact hasConservativeFamily_of_denseSubsite.{u + 1, u + 1, u + 1} _ _
+  exact CategoryTheory.hasConservativeFamily_of_denseSubsite.{u + 1, u + 1, u + 1} _ _
     (BigAffineSyntomic.inclusion B S hS) (bigAffineSyntomic_hasConservativeFamily B S hS)
 
 end AlgebraicGeometry
+end Stacks

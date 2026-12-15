@@ -50,6 +50,7 @@ object and morphism rather than as a `MorphismProperty.RightFraction`, so that a
 produced a roof does not have to package it first; the packaging happens inside.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category
@@ -61,6 +62,7 @@ namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 namespace MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- **Two right fractions with the same image under `F` are equivalent.**  Choose by the Ore
 condition a common refinement `t₁ ≫ φ.s = t₂ ≫ ψ.s` of the two denominators; the two numerators
@@ -72,13 +74,13 @@ theorem rightFractionRel_of_map_eq (F : C ⥤ D) (W : MorphismProperty C)
       ∃ (c : C) (t : c ⟶ a), W t ∧ t ≫ u = t ≫ v)
     {a b : C} (φ ψ : W.RightFraction a b)
     (h : φ.map F hF = ψ.map F hF) :
-    RightFractionRel φ ψ := by
+    MorphismProperty.RightFractionRel φ ψ := by
   obtain ⟨χ, hχ⟩ :=
     (MorphismProperty.LeftFraction.mk (W := W) φ.s ψ.s ψ.hs).exists_rightFraction
   have hst : χ.s ≫ φ.s = χ.f ≫ ψ.s := hχ
   have key : ∀ (θ : W.RightFraction a b) (d : C) (t : d ⟶ θ.X'),
       F.map (t ≫ θ.f) = F.map (t ≫ θ.s) ≫ θ.map F hF := fun θ _ t => by
-    rw [F.map_comp, F.map_comp, assoc, RightFraction.map_s_comp_map]
+    rw [F.map_comp, F.map_comp, assoc, MorphismProperty.RightFraction.map_s_comp_map]
   have hnum : F.map (χ.s ≫ φ.f) = F.map (χ.f ≫ ψ.f) := by
     rw [key φ _, key ψ _, hst, h]
   obtain ⟨c, r, hr, hrfac⟩ := hfaithful _ _ hnum
@@ -91,6 +93,7 @@ theorem rightFractionRel_of_map_eq (F : C ⥤ D) (W : MorphismProperty C)
 end MorphismProperty
 
 namespace Localization
+open scoped _root_.CategoryTheory.Localization
 
 /-- The image under the lift `G` of a right fraction computed in `W.Localization` is the right
 fraction computed in `D`, conjugated by `Localization.fac`.  Both sides become
@@ -182,3 +185,4 @@ end Localization
 end CategoryTheory
 
 end
+end Stacks

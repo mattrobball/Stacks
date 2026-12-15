@@ -82,6 +82,7 @@ hypothesis on `u` is needed: at an index with no predecessor in `ℕ × ℕ`, th
 No `set_option` is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
@@ -89,6 +90,7 @@ open CategoryTheory Category Limits
 universe v u
 
 namespace ComplexShape
+open scoped _root_.ComplexShape
 
 /-- The index embedding `ℕ × ℕ → ℤ × ℤ` along which a first-quadrant spectral sequence sits
 inside one indexed by `ℤ × ℤ`. -/
@@ -103,19 +105,19 @@ lemma natEmb_fst (pq : ℕ × ℕ) : (natEmb pq).1 = (pq.1 : ℤ) := rfl
 lemma natEmb_snd (pq : ℕ × ℕ) : (natEmb pq).2 = (pq.2 : ℤ) := rfl
 
 /-- The predecessor of `x` for the shape `ComplexShape.up' u` is `x - u`. -/
-lemma prev_up' (u x : ℤ × ℤ) : (up' u).prev x = x - u :=
-  (up' u).prev_eq' (show x - u + u = x by simp)
+lemma prev_up' (u x : ℤ × ℤ) : (_root_.ComplexShape.up' u).prev x = x - u :=
+  (_root_.ComplexShape.up' u).prev_eq' (show x - u + u = x by simp)
 
 /-- The successor of `x` for the shape `ComplexShape.up' u` is `x + u`. -/
-lemma next_up' (u x : ℤ × ℤ) : (up' u).next x = x + u :=
-  (up' u).next_eq' (show x + u = x + u from rfl)
+lemma next_up' (u x : ℤ × ℤ) : (_root_.ComplexShape.up' u).next x = x + u :=
+  (_root_.ComplexShape.up' u).next_eq' (show x + u = x + u from rfl)
 
 /-- **The two complex shapes agree under the index embedding.** The shape
 `ComplexShape.spectralSequenceNat u` on `ℕ × ℕ` is the restriction of `ComplexShape.up' u` on
 `ℤ × ℤ` along `ComplexShape.natEmb`. -/
 lemma spectralSequenceNat_rel_iff_up' (u : ℤ × ℤ) (a b : ℕ × ℕ) :
-    (spectralSequenceNat u).Rel a b ↔ (up' u).Rel (natEmb a) (natEmb b) := by
-  rw [spectralSequenceNat_rel_iff]
+    (_root_.ComplexShape.spectralSequenceNat u).Rel a b ↔ (_root_.ComplexShape.up' u).Rel (natEmb a) (natEmb b) := by
+  rw [_root_.ComplexShape.spectralSequenceNat_rel_iff]
   constructor
   · intro h
     exact Prod.ext h.1 h.2
@@ -131,8 +133,8 @@ private lemma exists_natEmb_eq (x : ℤ × ℤ) (hx : ¬ (x.1 < 0 ∨ x.2 < 0)) 
 /-- An index of `ℕ × ℕ` with no predecessor there has its predecessor in `ℤ × ℤ` outside the
 first quadrant. -/
 lemma prev_up'_natEmb_lt_zero (u : ℤ × ℤ) (pq : ℕ × ℕ)
-    (h : ∀ a : ℕ × ℕ, ¬ (spectralSequenceNat u).Rel a pq) :
-    ((up' u).prev (natEmb pq)).1 < 0 ∨ ((up' u).prev (natEmb pq)).2 < 0 := by
+    (h : ∀ a : ℕ × ℕ, ¬ (_root_.ComplexShape.spectralSequenceNat u).Rel a pq) :
+    ((_root_.ComplexShape.up' u).prev (natEmb pq)).1 < 0 ∨ ((_root_.ComplexShape.up' u).prev (natEmb pq)).2 < 0 := by
   by_contra hc
   obtain ⟨a, ha⟩ := exists_natEmb_eq _ hc
   refine h a ((spectralSequenceNat_rel_iff_up' u a pq).2 ?_)
@@ -142,8 +144,8 @@ lemma prev_up'_natEmb_lt_zero (u : ℤ × ℤ) (pq : ℕ × ℕ)
 /-- An index of `ℕ × ℕ` with no successor there has its successor in `ℤ × ℤ` outside the
 first quadrant. -/
 lemma next_up'_natEmb_lt_zero (u : ℤ × ℤ) (pq : ℕ × ℕ)
-    (h : ∀ b : ℕ × ℕ, ¬ (spectralSequenceNat u).Rel pq b) :
-    ((up' u).next (natEmb pq)).1 < 0 ∨ ((up' u).next (natEmb pq)).2 < 0 := by
+    (h : ∀ b : ℕ × ℕ, ¬ (_root_.ComplexShape.spectralSequenceNat u).Rel pq b) :
+    ((_root_.ComplexShape.up' u).next (natEmb pq)).1 < 0 ∨ ((_root_.ComplexShape.up' u).next (natEmb pq)).2 < 0 := by
   by_contra hc
   obtain ⟨b, hb⟩ := exists_natEmb_eq _ hc
   refine h b ((spectralSequenceNat_rel_iff_up' u pq b).2 ?_)
@@ -153,26 +155,27 @@ lemma next_up'_natEmb_lt_zero (u : ℤ × ℤ) (pq : ℕ × ℕ)
 /-- Where `pq : ℕ × ℕ` does have a predecessor there, the two notions of predecessor agree
 under the index embedding. -/
 lemma natEmb_prev (u : ℤ × ℤ) (pq : ℕ × ℕ)
-    (h : ∃ a : ℕ × ℕ, (spectralSequenceNat u).Rel a pq) :
-    natEmb ((spectralSequenceNat u).prev pq) = (up' u).prev (natEmb pq) := by
+    (h : ∃ a : ℕ × ℕ, (_root_.ComplexShape.spectralSequenceNat u).Rel a pq) :
+    natEmb ((_root_.ComplexShape.spectralSequenceNat u).prev pq) = (_root_.ComplexShape.up' u).prev (natEmb pq) := by
   obtain ⟨a, ha⟩ := h
-  rw [(spectralSequenceNat u).prev_eq' ha,
-    (up' u).prev_eq' ((spectralSequenceNat_rel_iff_up' u a pq).1 ha)]
+  rw [(_root_.ComplexShape.spectralSequenceNat u).prev_eq' ha,
+    (_root_.ComplexShape.up' u).prev_eq' ((spectralSequenceNat_rel_iff_up' u a pq).1 ha)]
 
 /-- Where `pq : ℕ × ℕ` does have a successor there, the two notions of successor agree
 under the index embedding. -/
 lemma natEmb_next (u : ℤ × ℤ) (pq : ℕ × ℕ)
-    (h : ∃ b : ℕ × ℕ, (spectralSequenceNat u).Rel pq b) :
-    natEmb ((spectralSequenceNat u).next pq) = (up' u).next (natEmb pq) := by
+    (h : ∃ b : ℕ × ℕ, (_root_.ComplexShape.spectralSequenceNat u).Rel pq b) :
+    natEmb ((_root_.ComplexShape.spectralSequenceNat u).next pq) = (_root_.ComplexShape.up' u).next (natEmb pq) := by
   obtain ⟨b, hb⟩ := h
-  rw [(spectralSequenceNat u).next_eq' hb,
-    (up' u).next_eq' ((spectralSequenceNat_rel_iff_up' u pq b).1 hb)]
+  rw [(_root_.ComplexShape.spectralSequenceNat u).next_eq' hb,
+    (_root_.ComplexShape.up' u).next_eq' ((spectralSequenceNat_rel_iff_up' u pq b).1 hb)]
 
 end ComplexShape
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
-open ComplexShape
+open ComplexShape _root_.ComplexShape
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -233,7 +236,7 @@ definition. This is the spelling in which the naturality of the first-quadrant c
 available. -/
 lemma homologyMap_eq {ι : Type*} {c : ComplexShape ι} {K L : HomologicalComplex C c}
     (f : K ⟶ L) (i : ι) :
-    homologyMap f i = ShortComplex.homologyMap ((shortComplexFunctor C c i).map f) :=
+    _root_.HomologicalComplex.homologyMap f i = ShortComplex.homologyMap ((_root_.HomologicalComplex.shortComplexFunctor C c i).map f) :=
   rfl
 
 end Restrict
@@ -266,79 +269,79 @@ open scoped Classical in
 /-- Where `pq` has a predecessor in `ℕ × ℕ`, the comparison of first entries is the canonical
 identification. -/
 lemma natPrevMap_eq_eqToHom (h : ∃ a : ℕ × ℕ, (spectralSequenceNat u).Rel a pq) :
-    K.natPrevMap pq = eqToHom (congrArg K.X (natEmb_prev u pq h)) :=
+    (Stacks.HomologicalComplex.natPrevMap K pq) = eqToHom (congrArg K.X (natEmb_prev u pq h)) :=
   dite_eq_left h
 
 open scoped Classical in
 /-- Where `pq` has no predecessor in `ℕ × ℕ`, the comparison of first entries is zero. -/
 lemma natPrevMap_eq_zero (h : ¬ ∃ a : ℕ × ℕ, (spectralSequenceNat u).Rel a pq) :
-    K.natPrevMap pq = 0 :=
+    (Stacks.HomologicalComplex.natPrevMap K pq) = 0 :=
   dite_eq_right h
 
 open scoped Classical in
 /-- Where `pq` has a successor in `ℕ × ℕ`, the comparison of third entries is the canonical
 identification. -/
 lemma natNextMap_eq_eqToHom (h : ∃ b : ℕ × ℕ, (spectralSequenceNat u).Rel pq b) :
-    K.natNextMap pq = eqToHom (congrArg K.X (natEmb_next u pq h).symm) :=
+    (Stacks.HomologicalComplex.natNextMap K pq) = eqToHom (congrArg K.X (natEmb_next u pq h).symm) :=
   dite_eq_left h
 
 open scoped Classical in
 /-- Where `pq` has no successor in `ℕ × ℕ`, the comparison of third entries is zero. -/
 lemma natNextMap_eq_zero (h : ¬ ∃ b : ℕ × ℕ, (spectralSequenceNat u).Rel pq b) :
-    K.natNextMap pq = 0 :=
+    (Stacks.HomologicalComplex.natNextMap K pq) = 0 :=
   dite_eq_right h
 
 /-- The comparison of first entries is compatible with the differentials into `natEmb pq`. -/
 lemma natPrevMap_comp_d :
-    K.natPrevMap pq ≫ K.d ((up' u).prev (natEmb pq)) (natEmb pq) =
+    (Stacks.HomologicalComplex.natPrevMap K pq) ≫ K.d ((up' u).prev (natEmb pq)) (natEmb pq) =
       K.d (natEmb ((spectralSequenceNat u).prev pq)) (natEmb pq) := by
   by_cases h : ∃ a : ℕ × ℕ, (spectralSequenceNat u).Rel a pq
-  · rw [K.natPrevMap_eq_eqToHom pq h]
+  · rw [(Stacks.HomologicalComplex.natPrevMap_eq_eqToHom K pq h)]
     exact K.XIsoOfEq_hom_comp_d (natEmb_prev u pq h) (natEmb pq)
-  · rw [K.natPrevMap_eq_zero pq h, zero_comp,
+  · rw [(Stacks.HomologicalComplex.natPrevMap_eq_zero K pq h), zero_comp,
       (spectralSequenceNat u).prev_eq_self' pq fun k hk => h ⟨k, hk⟩]
     exact (K.shape _ _ fun h' =>
       h ⟨pq, (spectralSequenceNat_rel_iff_up' u pq pq).2 h'⟩).symm
 
 /-- The comparison of third entries is compatible with the differentials out of `natEmb pq`. -/
 lemma d_comp_natNextMap :
-    K.d (natEmb pq) ((up' u).next (natEmb pq)) ≫ K.natNextMap pq =
+    K.d (natEmb pq) ((up' u).next (natEmb pq)) ≫ (Stacks.HomologicalComplex.natNextMap K pq) =
       K.d (natEmb pq) (natEmb ((spectralSequenceNat u).next pq)) := by
   by_cases h : ∃ b : ℕ × ℕ, (spectralSequenceNat u).Rel pq b
-  · rw [K.natNextMap_eq_eqToHom pq h]
+  · rw [(Stacks.HomologicalComplex.natNextMap_eq_eqToHom K pq h)]
     exact K.d_comp_XIsoOfEq_hom (natEmb_next u pq h).symm (natEmb pq)
-  · rw [K.natNextMap_eq_zero pq h, comp_zero,
+  · rw [(Stacks.HomologicalComplex.natNextMap_eq_zero K pq h), comp_zero,
       (spectralSequenceNat u).next_eq_self' pq fun k hk => h ⟨k, hk⟩]
     exact (K.shape _ _ fun h' =>
       h ⟨pq, (spectralSequenceNat_rel_iff_up' u pq pq).2 h'⟩).symm
 
 /-- The comparison of first entries is natural in the complex. -/
 lemma natPrevMap_naturality {K L : HomologicalComplex C (up' u)} (f : K ⟶ L) (pq : ℕ × ℕ) :
-    f.f (natEmb ((spectralSequenceNat u).prev pq)) ≫ L.natPrevMap pq =
-      K.natPrevMap pq ≫ f.f ((up' u).prev (natEmb pq)) := by
+    f.f (natEmb ((spectralSequenceNat u).prev pq)) ≫ (Stacks.HomologicalComplex.natPrevMap L pq) =
+      (Stacks.HomologicalComplex.natPrevMap K pq) ≫ f.f ((up' u).prev (natEmb pq)) := by
   by_cases h : ∃ a : ℕ × ℕ, (spectralSequenceNat u).Rel a pq
-  · rw [K.natPrevMap_eq_eqToHom pq h, L.natPrevMap_eq_eqToHom pq h]
+  · rw [(Stacks.HomologicalComplex.natPrevMap_eq_eqToHom K pq h), (Stacks.HomologicalComplex.natPrevMap_eq_eqToHom L pq h)]
     exact eqToHom_X_naturality f (natEmb_prev u pq h)
-  · rw [K.natPrevMap_eq_zero pq h, L.natPrevMap_eq_zero pq h, zero_comp, comp_zero]
+  · rw [(Stacks.HomologicalComplex.natPrevMap_eq_zero K pq h), (Stacks.HomologicalComplex.natPrevMap_eq_zero L pq h), zero_comp, comp_zero]
 
 /-- The comparison of third entries is natural in the complex. -/
 lemma natNextMap_naturality {K L : HomologicalComplex C (up' u)} (f : K ⟶ L) (pq : ℕ × ℕ) :
-    f.f ((up' u).next (natEmb pq)) ≫ L.natNextMap pq =
-      K.natNextMap pq ≫ f.f (natEmb ((spectralSequenceNat u).next pq)) := by
+    f.f ((up' u).next (natEmb pq)) ≫ (Stacks.HomologicalComplex.natNextMap L pq) =
+      (Stacks.HomologicalComplex.natNextMap K pq) ≫ f.f (natEmb ((spectralSequenceNat u).next pq)) := by
   by_cases h : ∃ b : ℕ × ℕ, (spectralSequenceNat u).Rel pq b
-  · rw [K.natNextMap_eq_eqToHom pq h, L.natNextMap_eq_eqToHom pq h]
+  · rw [(Stacks.HomologicalComplex.natNextMap_eq_eqToHom K pq h), (Stacks.HomologicalComplex.natNextMap_eq_eqToHom L pq h)]
     exact eqToHom_X_naturality f (natEmb_next u pq h).symm
-  · rw [K.natNextMap_eq_zero pq h, L.natNextMap_eq_zero pq h, zero_comp, comp_zero]
+  · rw [(Stacks.HomologicalComplex.natNextMap_eq_zero K pq h), (Stacks.HomologicalComplex.natNextMap_eq_zero L pq h), zero_comp, comp_zero]
 
 /-- The comparison of first entries is an epimorphism, for a complex vanishing outside the first
 quadrant: either it is an isomorphism, or its target is a zero object. -/
 lemma epi_natPrevMap
     (hK : ∀ x : ℤ × ℤ, x.1 < 0 ∨ x.2 < 0 → IsZero (K.X x)) :
-    Epi (K.natPrevMap pq) := by
+    Epi ((Stacks.HomologicalComplex.natPrevMap K pq)) := by
   by_cases h : ∃ a : ℕ × ℕ, (spectralSequenceNat u).Rel a pq
-  · rw [K.natPrevMap_eq_eqToHom pq h]
+  · rw [(Stacks.HomologicalComplex.natPrevMap_eq_eqToHom K pq h)]
     infer_instance
-  · rw [K.natPrevMap_eq_zero pq h]
+  · rw [(Stacks.HomologicalComplex.natPrevMap_eq_zero K pq h)]
     exact epi_of_target_iso_zero _
       (hK _ (prev_up'_natEmb_lt_zero u pq fun k hk => h ⟨k, hk⟩)).isoZero
 
@@ -346,11 +349,11 @@ lemma epi_natPrevMap
 quadrant: either it is an isomorphism, or its source is a zero object. -/
 lemma mono_natNextMap
     (hK : ∀ x : ℤ × ℤ, x.1 < 0 ∨ x.2 < 0 → IsZero (K.X x)) :
-    Mono (K.natNextMap pq) := by
+    Mono ((Stacks.HomologicalComplex.natNextMap K pq)) := by
   by_cases h : ∃ b : ℕ × ℕ, (spectralSequenceNat u).Rel pq b
-  · rw [K.natNextMap_eq_eqToHom pq h]
+  · rw [(Stacks.HomologicalComplex.natNextMap_eq_eqToHom K pq h)]
     infer_instance
-  · rw [K.natNextMap_eq_zero pq h]
+  · rw [(Stacks.HomologicalComplex.natNextMap_eq_zero K pq h)]
     exact mono_of_source_iso_zero _
       (hK _ (next_up'_natEmb_lt_zero u pq fun k hk => h ⟨k, hk⟩)).isoZero
 
@@ -361,15 +364,15 @@ abbrev natMid : ShortComplex C :=
 
 /-- The comparison of the short complex computing the homology of the restriction at `pq` with
 `HomologicalComplex.natMid`. It is the identity on the middle and the last entry. -/
-def natScFromNat : (natRestrict u K).sc pq ⟶ K.natMid pq where
-  τ₁ := K.natPrevMap pq
+def natScFromNat : (natRestrict u K).sc pq ⟶ (Stacks.HomologicalComplex.natMid K pq) where
+  τ₁ := (Stacks.HomologicalComplex.natPrevMap K pq)
   τ₂ := 𝟙 _
   τ₃ := 𝟙 _
   comm₁₂ := by
-    change K.natPrevMap pq ≫ K.d ((up' u).prev (natEmb pq)) (natEmb pq) =
+    change (Stacks.HomologicalComplex.natPrevMap K pq) ≫ K.d ((up' u).prev (natEmb pq)) (natEmb pq) =
       K.d (natEmb ((spectralSequenceNat u).prev pq)) (natEmb pq) ≫ 𝟙 _
     rw [comp_id]
-    exact K.natPrevMap_comp_d pq
+    exact (Stacks.HomologicalComplex.natPrevMap_comp_d K pq)
   comm₂₃ := by
     change 𝟙 _ ≫ K.d (natEmb pq) (natEmb ((spectralSequenceNat u).next pq)) =
       K.d (natEmb pq) (natEmb ((spectralSequenceNat u).next pq)) ≫ 𝟙 _
@@ -378,77 +381,77 @@ def natScFromNat : (natRestrict u K).sc pq ⟶ K.natMid pq where
 /-- The first component of `HomologicalComplex.natScFromNat` is
 `HomologicalComplex.natPrevMap`. -/
 @[simp]
-lemma natScFromNat_τ₁ : (K.natScFromNat pq).τ₁ = K.natPrevMap pq := rfl
+lemma natScFromNat_τ₁ : ((Stacks.HomologicalComplex.natScFromNat K pq)).τ₁ = (Stacks.HomologicalComplex.natPrevMap K pq) := rfl
 
 /-- The middle component of `HomologicalComplex.natScFromNat` is the identity. -/
 @[simp]
-lemma natScFromNat_τ₂ : (K.natScFromNat pq).τ₂ = 𝟙 _ := rfl
+lemma natScFromNat_τ₂ : ((Stacks.HomologicalComplex.natScFromNat K pq)).τ₂ = 𝟙 _ := rfl
 
 /-- The third component of `HomologicalComplex.natScFromNat` is the identity. -/
 @[simp]
-lemma natScFromNat_τ₃ : (K.natScFromNat pq).τ₃ = 𝟙 _ := rfl
+lemma natScFromNat_τ₃ : ((Stacks.HomologicalComplex.natScFromNat K pq)).τ₃ = 𝟙 _ := rfl
 
 /-- The comparison of the short complex computing the ambient homology at `natEmb pq` with
 `HomologicalComplex.natMid`. It is the identity on the first and the middle entry. -/
-def natScFromInt : K.sc (natEmb pq) ⟶ K.natMid pq where
+def natScFromInt : K.sc (natEmb pq) ⟶ (Stacks.HomologicalComplex.natMid K pq) where
   τ₁ := 𝟙 _
   τ₂ := 𝟙 _
-  τ₃ := K.natNextMap pq
+  τ₃ := (Stacks.HomologicalComplex.natNextMap K pq)
   comm₁₂ := by
     change 𝟙 _ ≫ K.d ((up' u).prev (natEmb pq)) (natEmb pq) =
       K.d ((up' u).prev (natEmb pq)) (natEmb pq) ≫ 𝟙 _
     rw [id_comp, comp_id]
   comm₂₃ := by
     change 𝟙 _ ≫ K.d (natEmb pq) (natEmb ((spectralSequenceNat u).next pq)) =
-      K.d (natEmb pq) ((up' u).next (natEmb pq)) ≫ K.natNextMap pq
+      K.d (natEmb pq) ((up' u).next (natEmb pq)) ≫ (Stacks.HomologicalComplex.natNextMap K pq)
     rw [id_comp]
-    exact (K.d_comp_natNextMap pq).symm
+    exact ((Stacks.HomologicalComplex.d_comp_natNextMap K pq)).symm
 
 /-- The first component of `HomologicalComplex.natScFromInt` is the identity. -/
 @[simp]
-lemma natScFromInt_τ₁ : (K.natScFromInt pq).τ₁ = 𝟙 _ := rfl
+lemma natScFromInt_τ₁ : ((Stacks.HomologicalComplex.natScFromInt K pq)).τ₁ = 𝟙 _ := rfl
 
 /-- The middle component of `HomologicalComplex.natScFromInt` is the identity. -/
 @[simp]
-lemma natScFromInt_τ₂ : (K.natScFromInt pq).τ₂ = 𝟙 _ := rfl
+lemma natScFromInt_τ₂ : ((Stacks.HomologicalComplex.natScFromInt K pq)).τ₂ = 𝟙 _ := rfl
 
 /-- The third component of `HomologicalComplex.natScFromInt` is
 `HomologicalComplex.natNextMap`. -/
 @[simp]
-lemma natScFromInt_τ₃ : (K.natScFromInt pq).τ₃ = K.natNextMap pq := rfl
+lemma natScFromInt_τ₃ : ((Stacks.HomologicalComplex.natScFromInt K pq)).τ₃ = (Stacks.HomologicalComplex.natNextMap K pq) := rfl
 
 variable (hK : ∀ x : ℤ × ℤ, x.1 < 0 ∨ x.2 < 0 → IsZero (K.X x))
 
 include hK in
 /-- The comparison from the first-quadrant side is an isomorphism on homology. -/
 lemma isIso_homologyMap_natScFromNat :
-    IsIso (ShortComplex.homologyMap (K.natScFromNat pq)) := by
-  exact ShortComplex.isIso_homologyMap_of_epi_of_isIso_of_mono' _ (K.epi_natPrevMap pq hK)
+    IsIso (ShortComplex.homologyMap ((Stacks.HomologicalComplex.natScFromNat K pq))) := by
+  exact ShortComplex.isIso_homologyMap_of_epi_of_isIso_of_mono' _ ((epi_natPrevMap K pq hK))
     (inferInstanceAs (IsIso (𝟙 _))) (inferInstanceAs (Mono (𝟙 _)))
 
 include hK in
 /-- The comparison from the ambient side is an isomorphism on homology. -/
 lemma isIso_homologyMap_natScFromInt :
-    IsIso (ShortComplex.homologyMap (K.natScFromInt pq)) := by
+    IsIso (ShortComplex.homologyMap ((Stacks.HomologicalComplex.natScFromInt K pq))) := by
   exact ShortComplex.isIso_homologyMap_of_epi_of_isIso_of_mono' _
     (inferInstanceAs (Epi (𝟙 _))) (inferInstanceAs (IsIso (𝟙 _)))
-    (K.mono_natNextMap pq hK)
+    ((mono_natNextMap K pq hK))
 
 /-- **The homology of the first-quadrant restriction is the ambient homology.** Both short
 complexes map to `HomologicalComplex.natMid` by a morphism which is epi, iso, mono on the three
 entries, hence an isomorphism on homology. -/
 def natRestrictHomologyIso :
     ((natRestrict u K).sc pq).homology ≅ (K.sc (natEmb pq)).homology :=
-  @asIso _ _ _ _ _ (K.isIso_homologyMap_natScFromNat pq hK) ≪≫
-    (@asIso _ _ _ _ _ (K.isIso_homologyMap_natScFromInt pq hK)).symm
+  @asIso _ _ _ _ _ ((Stacks.HomologicalComplex.isIso_homologyMap_natScFromNat K pq hK)) ≪≫
+    (@asIso _ _ _ _ _ ((Stacks.HomologicalComplex.isIso_homologyMap_natScFromInt K pq hK))).symm
 
 include hK in
 /-- The characterizing property of the comparison isomorphism: composed with the comparison from
 the ambient side it is the comparison from the first-quadrant side. -/
 lemma natRestrictHomologyIso_hom_comp :
-    (natRestrictHomologyIso K pq hK).hom ≫ ShortComplex.homologyMap (K.natScFromInt pq) =
-      ShortComplex.homologyMap (K.natScFromNat pq) := by
-  have := K.isIso_homologyMap_natScFromInt pq hK
+    (natRestrictHomologyIso K pq hK).hom ≫ ShortComplex.homologyMap ((Stacks.HomologicalComplex.natScFromInt K pq)) =
+      ShortComplex.homologyMap ((Stacks.HomologicalComplex.natScFromNat K pq)) := by
+  have := (Stacks.HomologicalComplex.isIso_homologyMap_natScFromInt K pq hK)
   rw [natRestrictHomologyIso, Iso.trans_hom, Iso.symm_hom, assoc, asIso_inv, asIso_hom,
     IsIso.inv_hom_id, comp_id]
 
@@ -460,10 +463,10 @@ variable {u : ℤ × ℤ} {K L : HomologicalComplex C (up' u)} (f : K ⟶ L) (pq
 
 /-- The comparison from the first-quadrant side is natural in the complex. -/
 lemma natScFromNat_naturality :
-    (shortComplexFunctor C (spectralSequenceNat u) pq).map (natRestrictHom u f) ≫
-        L.natScFromNat pq =
-      K.natScFromNat pq ≫
-        (shortComplexFunctor' C (up' u) ((up' u).prev (natEmb pq)) (natEmb pq)
+    (_root_.HomologicalComplex.shortComplexFunctor C (spectralSequenceNat u) pq).map (natRestrictHom u f) ≫
+        (Stacks.HomologicalComplex.natScFromNat L pq) =
+      (Stacks.HomologicalComplex.natScFromNat K pq) ≫
+        (_root_.HomologicalComplex.shortComplexFunctor' C (up' u) ((up' u).prev (natEmb pq)) (natEmb pq)
           (natEmb ((spectralSequenceNat u).next pq))).map f := by
   refine ShortComplex.hom_ext _ _ ?_ ?_ ?_
   · exact natPrevMap_naturality f pq
@@ -472,9 +475,9 @@ lemma natScFromNat_naturality :
 
 /-- The comparison from the ambient side is natural in the complex. -/
 lemma natScFromInt_naturality :
-    (shortComplexFunctor C (up' u) (natEmb pq)).map f ≫ L.natScFromInt pq =
-      K.natScFromInt pq ≫
-        (shortComplexFunctor' C (up' u) ((up' u).prev (natEmb pq)) (natEmb pq)
+    (_root_.HomologicalComplex.shortComplexFunctor C (up' u) (natEmb pq)).map f ≫ (Stacks.HomologicalComplex.natScFromInt L pq) =
+      (Stacks.HomologicalComplex.natScFromInt K pq) ≫
+        (_root_.HomologicalComplex.shortComplexFunctor' C (up' u) ((up' u).prev (natEmb pq)) (natEmb pq)
           (natEmb ((spectralSequenceNat u).next pq))).map f := by
   refine ShortComplex.hom_ext _ _ ?_ ?_ ?_
   · exact (comp_id _).trans (id_comp _).symm
@@ -491,29 +494,29 @@ morphism of spectral sequences is exactly this naturality square composed with t
 the `iso` fields of the ambient spectral sequences. -/
 lemma natRestrictHomologyIso_hom_naturality :
     ShortComplex.homologyMap
-          ((shortComplexFunctor C (spectralSequenceNat u) pq).map (natRestrictHom u f)) ≫
+          ((_root_.HomologicalComplex.shortComplexFunctor C (spectralSequenceNat u) pq).map (natRestrictHom u f)) ≫
         (natRestrictHomologyIso L pq hL).hom =
       (natRestrictHomologyIso K pq hK).hom ≫
-        ShortComplex.homologyMap ((shortComplexFunctor C (up' u) (natEmb pq)).map f) := by
-  have := L.isIso_homologyMap_natScFromInt pq hL
+        ShortComplex.homologyMap ((_root_.HomologicalComplex.shortComplexFunctor C (up' u) (natEmb pq)).map f) := by
+  have := (Stacks.HomologicalComplex.isIso_homologyMap_natScFromInt L pq hL)
   have h₁ : ShortComplex.homologyMap
-        ((shortComplexFunctor C (spectralSequenceNat u) pq).map (natRestrictHom u f)) ≫
-          ShortComplex.homologyMap (L.natScFromNat pq) =
-      ShortComplex.homologyMap (K.natScFromNat pq) ≫
+        ((_root_.HomologicalComplex.shortComplexFunctor C (spectralSequenceNat u) pq).map (natRestrictHom u f)) ≫
+          ShortComplex.homologyMap ((Stacks.HomologicalComplex.natScFromNat L pq)) =
+      ShortComplex.homologyMap ((Stacks.HomologicalComplex.natScFromNat K pq)) ≫
         ShortComplex.homologyMap
-          ((shortComplexFunctor' C (up' u) ((up' u).prev (natEmb pq)) (natEmb pq)
+          ((_root_.HomologicalComplex.shortComplexFunctor' C (up' u) ((up' u).prev (natEmb pq)) (natEmb pq)
             (natEmb ((spectralSequenceNat u).next pq))).map f) := by
     rw [← ShortComplex.homologyMap_comp, ← ShortComplex.homologyMap_comp,
       natScFromNat_naturality f pq]
-  have h₂ : ShortComplex.homologyMap ((shortComplexFunctor C (up' u) (natEmb pq)).map f) ≫
-        ShortComplex.homologyMap (L.natScFromInt pq) =
-      ShortComplex.homologyMap (K.natScFromInt pq) ≫
+  have h₂ : ShortComplex.homologyMap ((_root_.HomologicalComplex.shortComplexFunctor C (up' u) (natEmb pq)).map f) ≫
+        ShortComplex.homologyMap ((Stacks.HomologicalComplex.natScFromInt L pq)) =
+      ShortComplex.homologyMap ((Stacks.HomologicalComplex.natScFromInt K pq)) ≫
         ShortComplex.homologyMap
-          ((shortComplexFunctor' C (up' u) ((up' u).prev (natEmb pq)) (natEmb pq)
+          ((_root_.HomologicalComplex.shortComplexFunctor' C (up' u) ((up' u).prev (natEmb pq)) (natEmb pq)
             (natEmb ((spectralSequenceNat u).next pq))).map f) := by
     rw [← ShortComplex.homologyMap_comp, ← ShortComplex.homologyMap_comp,
       natScFromInt_naturality f pq]
-  rw [← cancel_mono (ShortComplex.homologyMap (L.natScFromInt pq)), assoc,
+  rw [← cancel_mono (ShortComplex.homologyMap ((Stacks.HomologicalComplex.natScFromInt L pq))), assoc,
     natRestrictHomologyIso_hom_comp L pq hL, assoc, h₂, ← assoc,
     natRestrictHomologyIso_hom_comp K pq hK, h₁]
 
@@ -522,8 +525,8 @@ include hK hL in
 spelling. This is the same statement as `natRestrictHomologyIso_hom_naturality`, restated so
 that it applies to the `comm` axiom of a morphism of spectral sequences. -/
 lemma natRestrictHomologyIso_hom_naturality' :
-    homologyMap (natRestrictHom u f) pq ≫ (natRestrictHomologyIso L pq hL).hom =
-      (natRestrictHomologyIso K pq hK).hom ≫ homologyMap f (natEmb pq) :=
+    _root_.HomologicalComplex.homologyMap (natRestrictHom u f) pq ≫ (natRestrictHomologyIso L pq hL).hom =
+      (natRestrictHomologyIso K pq hK).hom ≫ _root_.HomologicalComplex.homologyMap f (natEmb pq) :=
   natRestrictHomologyIso_hom_naturality f pq hK hL
 
 end Naturality
@@ -533,8 +536,9 @@ end HomologicalComplex
 namespace CategoryTheory
 
 namespace SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
-open ComplexShape HomologicalComplex
+open ComplexShape _root_.ComplexShape HomologicalComplex _root_.HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {r₀ : ℤ} {u : ℤ → ℤ × ℤ}
 
@@ -648,3 +652,4 @@ end SpectralSequence
 end CategoryTheory
 
 end
+end Stacks

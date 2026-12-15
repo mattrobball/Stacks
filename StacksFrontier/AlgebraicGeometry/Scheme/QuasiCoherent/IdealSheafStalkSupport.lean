@@ -58,51 +58,54 @@ quasi-coherent sheaf of ideals, not a formalization of a tagged result.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- **Off the support the stalk of an ideal sheaf is the unit ideal.** If `x` is not in the
 support then some ideal of `I` has a section whose germ at `x` is a unit, and that germ lies in
 `I_x`. -/
 theorem stalkIdeal_eq_top_of_notMem_support {x : X} (hx : x ∉ I.support) :
-    I.stalkIdeal x = ⊤ := by
-  rw [mem_support_iff] at hx
+    (stalkIdeal I x) = ⊤ := by
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff] at hx
   obtain ⟨U, hU⟩ := not_forall.mp hx
   rw [X.mem_zeroLocus_iff] at hU
   obtain ⟨a, ha, hxa⟩ := by simpa using not_forall.mp hU
   have hxU : x ∈ U.val := X.basicOpen_le a hxa
-  exact Ideal.eq_top_of_isUnit_mem _ (I.germ_mem_stalkIdeal U hxU ha)
+  exact Ideal.eq_top_of_isUnit_mem _ ((germ_mem_stalkIdeal I U hxU ha))
     ((X.mem_basicOpen a x hxU).mp hxa)
 
 /-- **On the support the stalk of an ideal sheaf is a proper ideal.** If `x` is in the support
 then every section of every ideal of `I` vanishes at `x`, so every germ is a non-unit of the
 local ring `𝒪_{X,x}` and the whole stalk lies in the maximal ideal. -/
 theorem stalkIdeal_le_maximalIdeal_of_mem_support {x : X} (hx : x ∈ I.support) :
-    I.stalkIdeal x ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
+    (stalkIdeal I x) ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   refine iSup_le fun U => Ideal.map_le_iff_le_comap.mpr fun a ha => ?_
-  rw [mem_support_iff] at hx
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff] at hx
   have hxa : x ∉ X.basicOpen a := by
     simpa using (X.mem_zeroLocus_iff (I.ideal U.val) x).mp (hx U.val) a ha
   refine IsLocalRing.mem_maximalIdeal _ |>.mpr (mem_nonunits_iff.mpr fun hu => hxa ?_)
   exact (X.mem_basicOpen a x U.property).mpr hu
 
 /-- **The support of an ideal sheaf is exactly where its stalk is not the unit ideal.** -/
-theorem stalkIdeal_eq_top_iff {x : X} : I.stalkIdeal x = ⊤ ↔ x ∉ I.support := by
-  refine ⟨fun h hx => ?_, I.stalkIdeal_eq_top_of_notMem_support⟩
+theorem stalkIdeal_eq_top_iff {x : X} : (stalkIdeal I x) = ⊤ ↔ x ∉ I.support := by
+  refine ⟨fun h hx => ?_, (IdealSheafData.stalkIdeal_eq_top_of_notMem_support I)⟩
   exact (IsLocalRing.maximalIdeal.isMaximal (X.presheaf.stalk x)).ne_top
-    (top_le_iff.mp (h ▸ I.stalkIdeal_le_maximalIdeal_of_mem_support hx))
+    (top_le_iff.mp (h ▸ (IdealSheafData.stalkIdeal_le_maximalIdeal_of_mem_support I hx)))
 
 /-- Two ideal sheaves have the same stalk at every point outside the union of their supports:
 both stalks are the unit ideal there. -/
 theorem stalkIdeal_eq_of_notMem_support (J : X.IdealSheafData) {x : X}
     (hI : x ∉ I.support) (hJ : x ∉ J.support) :
-    I.stalkIdeal x = J.stalkIdeal x :=
-  (I.stalkIdeal_eq_top_of_notMem_support hI).trans
-    (J.stalkIdeal_eq_top_of_notMem_support hJ).symm
+    (stalkIdeal I x) = (stalkIdeal J x) :=
+  ((IdealSheafData.stalkIdeal_eq_top_of_notMem_support I hI)).trans
+    ((IdealSheafData.stalkIdeal_eq_top_of_notMem_support J hJ)).symm
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

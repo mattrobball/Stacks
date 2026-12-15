@@ -22,11 +22,13 @@ schemes `F k ×_S U` exists, and these local limits glue to a limit of `F`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CofilteredLimit
 
@@ -35,13 +37,13 @@ attribute [local simp] pullback.lift_fst pullback.lift_snd
 
 /-- Limits of diagrams of affine schemes exist: the limit is the spectrum of the colimit of the
 coordinate rings. -/
-lemma hasLimit_of_isAffine {J : Type u} [Category.{u} J] (G : J ⥤ Scheme.{u})
-    [∀ j, IsAffine (G.obj j)] : HasLimit G := by
-  let e : G ⟶ (G ⋙ Scheme.Γ.rightOp) ⋙ Scheme.Spec := G.whiskerLeft ΓSpec.adjunction.unit
-  have (j : J) : IsIso (e.app j) := IsAffine.affine
+lemma hasLimit_of_isAffine {J : Type u} [Category.{u} J] (G : J ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ j, AlgebraicGeometry.IsAffine (G.obj j)] : HasLimit G := by
+  let e : G ⟶ (G ⋙ AlgebraicGeometry.Scheme.Γ.rightOp) ⋙ AlgebraicGeometry.Scheme.Spec := G.whiskerLeft AlgebraicGeometry.ΓSpec.adjunction.unit
+  have (j : J) : IsIso (e.app j) := AlgebraicGeometry.IsAffine.affine
   have : IsIso e := NatIso.isIso_of_isIso_app e
   exact ⟨_, (IsLimit.postcomposeInvEquiv (asIso e) _).symm
-    (isLimitOfPreserves Scheme.Spec (limit.isLimit (G ⋙ Scheme.Γ.rightOp)))⟩
+    (isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (limit.isLimit (G ⋙ AlgebraicGeometry.Scheme.Γ.rightOp)))⟩
 
 /-- A function on a cofiltered category that is preserved by every morphism is constant. -/
 private theorem eq_of_forall_map {J : Type u} [Category.{u} J] [IsCofiltered J] {α : Type*}
@@ -49,7 +51,7 @@ private theorem eq_of_forall_map {J : Type u} [Category.{u} J] [IsCofiltered J] 
   have := IsCofilteredOrEmpty.isPreconnected J
   constant_of_preserves_morphisms φ (fun _ _ f ↦ h f) i j
 
-variable {K : Type u} [Category.{u} K] {S : Scheme.{u}} {F : K ⥤ Scheme.{u}}
+variable {K : Type u} [Category.{u} K] {S : AlgebraicGeometry.Scheme.{u}} {F : K ⥤ AlgebraicGeometry.Scheme.{u}}
   (p : ∀ k, F.obj k ⟶ S) (hp : ∀ {k l : K} (f : k ⟶ l), F.map f ≫ p l = p k)
 
 section
@@ -77,7 +79,7 @@ lemma pbMap_snd (U : S.affineOpens) {k l : K} (f : k ⟶ l) :
 
 /-- Given a diagram `F` of schemes over a fixed scheme `S` and an affine open `U` of `S`, this is
 the diagram `k ↦ F k ×_S U` of the pullbacks of the `F k` along `U`. -/
-noncomputable def pbDiagram (U : S.affineOpens) : K ⥤ Scheme.{u} where
+noncomputable def pbDiagram (U : S.affineOpens) : K ⥤ AlgebraicGeometry.Scheme.{u} where
   obj k := pullback (p k) U.val.ι
   map f := pbMap p hp U f
   map_id k := by apply pullback.hom_ext <;> simp
@@ -99,7 +101,7 @@ end
 noncomputable def pbRes {U V : S.affineOpens} (h : U ≤ V) (k : K) :
     pullback (p k) U.val.ι ⟶ pullback (p k) V.val.ι :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ S.homOfLE h) (by
-    rw [Category.assoc, Scheme.homOfLE_ι, pullback.condition])
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, pullback.condition])
 
 /-- The morphism `pbRes` commutes with the first projections to `F k`. -/
 @[reassoc (attr := simp)]
@@ -114,37 +116,37 @@ lemma pbRes_snd {U V : S.affineOpens} (h : U ≤ V) (k : K) :
     pbRes p h k ≫ pullback.snd _ _ = pullback.snd _ _ ≫ S.homOfLE h :=
   pullback.lift_snd _ _ _
 
-variable [∀ k, IsAffineHom (p k)]
+variable [∀ k, AlgebraicGeometry.IsAffineHom (p k)]
 
 /-- For an affine morphism `p k` and an affine open `U` of `S`, the scheme `F k ×_S U` is
 affine. -/
-instance (U : S.affineOpens) (k : K) : IsAffine (pullback (p k) U.val.ι) := by
-  have : IsAffine (U.val : Scheme.{u}) := U.property
-  exact inferInstanceAs (IsAffine (pullback _ _))
+instance (U : S.affineOpens) (k : K) : AlgebraicGeometry.IsAffine (pullback (p k) U.val.ι) := by
+  have : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
+  exact inferInstanceAs (AlgebraicGeometry.IsAffine (pullback _ _))
 
 include hp in
 /-- The diagram `k ↦ F k ×_S U` of affine schemes has a limit. -/
 instance (U : S.affineOpens) : HasLimit (pbDiagram p hp U) := by
-  have (k : K) : IsAffine ((pbDiagram p hp U).obj k) :=
-    inferInstanceAs (IsAffine (pullback (p k) U.val.ι))
+  have (k : K) : AlgebraicGeometry.IsAffine ((pbDiagram p hp U).obj k) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (pullback (p k) U.val.ι))
   exact hasLimit_of_isAffine _
 
 /-! ### Projections to and lifts into the limits `lim_k (F k ×_S U)` -/
 
-omit [∀ k, IsAffineHom (p k)] in
+omit [∀ k, AlgebraicGeometry.IsAffineHom (p k)] in
 /-- The morphism `pbRes` attached to `U ≤ U` is the identity. -/
 @[simp]
 lemma pbRes_rfl (U : S.affineOpens) (k : K) : pbRes p (le_refl U) k = 𝟙 _ := by
   apply pullback.hom_ext <;> simp
 
-omit [∀ k, IsAffineHom (p k)] in
+omit [∀ k, AlgebraicGeometry.IsAffineHom (p k)] in
 /-- The morphisms `pbRes` for `U ≤ V` and `V ≤ W` compose to `pbRes` for `U ≤ W`. -/
 @[reassoc (attr := simp)]
 lemma pbRes_pbRes {U V W : S.affineOpens} (h : U ≤ V) (h' : V ≤ W) (k : K) :
     pbRes p h k ≫ pbRes p h' k = pbRes p (h.trans h') k := by
   apply pullback.hom_ext <;> simp
 
-omit [∀ k, IsAffineHom (p k)] in
+omit [∀ k, AlgebraicGeometry.IsAffineHom (p k)] in
 /-- The morphisms `pbRes` commute with the transition morphisms `pbMap`. -/
 lemma pbRes_pbMap {U V : S.affineOpens} (h : U ≤ V) {k l : K} (f : k ⟶ l) :
     pbRes p h k ≫ pbMap p hp V f = pbMap p hp U f ≫ pbRes p h l := by
@@ -166,13 +168,13 @@ lemma pbMap_pbπ (U : S.affineOpens) {k l : K} (f : k ⟶ l) :
   limit.w (pbDiagram p hp U) f
 
 /-- Two morphisms into `lim_k (F k ×_S U)` that agree after every projection `pbπ` are equal. -/
-lemma pbπ_hom_ext {U : S.affineOpens} {Z : Scheme.{u}}
+lemma pbπ_hom_ext {U : S.affineOpens} {Z : AlgebraicGeometry.Scheme.{u}}
     {a b : Z ⟶ limit (pbDiagram p hp U)}
     (w : ∀ k, a ≫ pbπ p hp U k = b ≫ pbπ p hp U k) : a = b :=
   limit.hom_ext w
 
 /-- The morphism into `lim_k (F k ×_S U)` determined by a compatible family. -/
-noncomputable def pbLift (U : S.affineOpens) {Z : Scheme.{u}}
+noncomputable def pbLift (U : S.affineOpens) {Z : AlgebraicGeometry.Scheme.{u}}
     (q : ∀ k, Z ⟶ pullback (p k) U.val.ι)
     (hq : ∀ {k l : K} (f : k ⟶ l), q k ≫ pbMap p hp U f = q l) :
     Z ⟶ limit (pbDiagram p hp U) :=
@@ -180,7 +182,7 @@ noncomputable def pbLift (U : S.affineOpens) {Z : Scheme.{u}}
 
 /-- The lift `pbLift q` followed by the projection `pbπ k` is `q k`. -/
 @[reassoc (attr := simp)]
-lemma pbLift_pbπ (U : S.affineOpens) {Z : Scheme.{u}}
+lemma pbLift_pbπ (U : S.affineOpens) {Z : AlgebraicGeometry.Scheme.{u}}
     (q : ∀ k, Z ⟶ pullback (p k) U.val.ι)
     (hq : ∀ {k l : K} (f : k ⟶ l), q k ≫ pbMap p hp U f = q l) (k : K) :
     pbLift p hp U q hq ≫ pbπ p hp U k = q k :=
@@ -206,7 +208,7 @@ lemma pbResLimit_pbπ {U V : S.affineOpens} (h : U ≤ V) (k : K) :
 
 /-- The functor `U ↦ lim_k (F k ×_S U)` on the affine opens of `S`. -/
 @[simps obj]
-noncomputable def pbLimitFunctor : S.affineOpens ⥤ Scheme.{u} where
+noncomputable def pbLimitFunctor : S.affineOpens ⥤ AlgebraicGeometry.Scheme.{u} where
   obj U := limit (pbDiagram p hp U)
   map {U V} h := pbResLimit p hp (leOfHom h)
   map_id U := by
@@ -233,7 +235,7 @@ lemma pbπ_snd_eq (U : S.affineOpens) (k l : K) :
 
 /-- The structure morphism `lim_k (F k ×_S U) ⟶ U`. -/
 noncomputable def pbLimitHom (U : S.affineOpens) :
-    limit (pbDiagram p hp U) ⟶ (U.val : Scheme.{u}) :=
+    limit (pbDiagram p hp U) ⟶ (U.val : AlgebraicGeometry.Scheme.{u}) :=
   pbπ p hp U (Nonempty.some IsCofiltered.nonempty) ≫ pullback.snd _ _
 
 /-- The composite of `pbπ U k` with the projection to `U` is `pbLimitHom U`. -/
@@ -280,7 +282,7 @@ lemma pbResLimit_pbρ {U V : S.affineOpens} (h : U ≤ V) (k : K) :
 
 /-- Two morphisms into `lim_k (F k ×_S U)` that agree after every projection `pbρ` and after
 `pbLimitHom` are equal. -/
-lemma pb_hom_ext {U : S.affineOpens} {Z : Scheme.{u}}
+lemma pb_hom_ext {U : S.affineOpens} {Z : AlgebraicGeometry.Scheme.{u}}
     {a b : Z ⟶ limit (pbDiagram p hp U)}
     (h₁ : ∀ k, a ≫ pbρ p hp U k = b ≫ pbρ p hp U k)
     (h₂ : a ≫ pbLimitHom p hp U = b ≫ pbLimitHom p hp U) : a = b := by
@@ -288,19 +290,19 @@ lemma pb_hom_ext {U : S.affineOpens} {Z : Scheme.{u}}
   · simpa [pbρ] using h₁ k
   · simpa [pbπ_snd_assoc] using h₂
 
-omit [IsCofiltered K] [∀ k, IsAffineHom (p k)] in
+omit [IsCofiltered K] [∀ k, AlgebraicGeometry.IsAffineHom (p k)] in
 /-- The morphisms `pullback.lift (r k) t` into `F k ×_S U` are compatible with the transition
 morphisms `pbMap`. -/
-lemma pbUniv_aux (U : S.affineOpens) {Z : Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
-    (t : Z ⟶ (U.val : Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
+lemma pbUniv_aux (U : S.affineOpens) {Z : AlgebraicGeometry.Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
+    (t : Z ⟶ (U.val : AlgebraicGeometry.Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
     (ht : ∀ k, r k ≫ p k = t ≫ U.val.ι) {k l : K} (f : k ⟶ l) :
     pullback.lift (r k) t (ht k) ≫ pbMap p hp U f = pullback.lift (r l) t (ht l) := by
   apply pullback.hom_ext <;> simp [hr]
 
 /-- The morphism into `lim_k (F k ×_S U)` determined by a compatible family of morphisms to the
 `F k` together with a morphism to `U`. -/
-noncomputable def pbUniv (U : S.affineOpens) {Z : Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
-    (t : Z ⟶ (U.val : Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
+noncomputable def pbUniv (U : S.affineOpens) {Z : AlgebraicGeometry.Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
+    (t : Z ⟶ (U.val : AlgebraicGeometry.Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
     (ht : ∀ k, r k ≫ p k = t ≫ U.val.ι) :
     Z ⟶ limit (pbDiagram p hp U) :=
   pbLift p hp U (fun k ↦ pullback.lift (r k) t (ht k)) (pbUniv_aux p hp U r t hr ht)
@@ -308,8 +310,8 @@ noncomputable def pbUniv (U : S.affineOpens) {Z : Scheme.{u}} (r : ∀ k, Z ⟶ 
 omit [IsCofiltered K] in
 /-- The morphism `pbUniv r t` followed by `pbπ U k` is `pullback.lift (r k) t`. -/
 @[reassoc]
-lemma pbUniv_pbπ (U : S.affineOpens) {Z : Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
-    (t : Z ⟶ (U.val : Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
+lemma pbUniv_pbπ (U : S.affineOpens) {Z : AlgebraicGeometry.Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
+    (t : Z ⟶ (U.val : AlgebraicGeometry.Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
     (ht : ∀ k, r k ≫ p k = t ≫ U.val.ι) (k : K) :
     pbUniv p hp U r t hr ht ≫ pbπ p hp U k = pullback.lift (r k) t (ht k) :=
   pbLift_pbπ p hp U (fun k ↦ pullback.lift (r k) t (ht k)) (pbUniv_aux p hp U r t hr ht) k
@@ -317,16 +319,16 @@ lemma pbUniv_pbπ (U : S.affineOpens) {Z : Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k
 omit [IsCofiltered K] in
 /-- The morphism `pbUniv r t` followed by `pbρ U k` is `r k`. -/
 @[reassoc (attr := simp)]
-lemma pbUniv_pbρ (U : S.affineOpens) {Z : Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
-    (t : Z ⟶ (U.val : Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
+lemma pbUniv_pbρ (U : S.affineOpens) {Z : AlgebraicGeometry.Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
+    (t : Z ⟶ (U.val : AlgebraicGeometry.Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
     (ht : ∀ k, r k ≫ p k = t ≫ U.val.ι) (k : K) :
     pbUniv p hp U r t hr ht ≫ pbρ p hp U k = r k := by
   rw [pbρ, ← Category.assoc, pbUniv_pbπ, pullback.lift_fst]
 
 /-- The morphism `pbUniv r t` followed by `pbLimitHom U` is `t`. -/
 @[reassoc (attr := simp)]
-lemma pbUniv_pbLimitHom (U : S.affineOpens) {Z : Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
-    (t : Z ⟶ (U.val : Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
+lemma pbUniv_pbLimitHom (U : S.affineOpens) {Z : AlgebraicGeometry.Scheme.{u}} (r : ∀ k, Z ⟶ F.obj k)
+    (t : Z ⟶ (U.val : AlgebraicGeometry.Scheme.{u})) (hr : ∀ {k l : K} (f : k ⟶ l), r k ≫ F.map f = r l)
     (ht : ∀ k, r k ≫ p k = t ≫ U.val.ι) :
     pbUniv p hp U r t hr ht ≫ pbLimitHom p hp U = t := by
   rw [← pbπ_snd p hp U (Nonempty.some (IsCofiltered.nonempty (C := K))), ← Category.assoc,
@@ -341,7 +343,7 @@ lemma isPullback_pbResLimit {U V : S.affineOpens} (h : U ≤ V) :
   have key : ∀ (s : PullbackCone (pbLimitHom p hp V) (S.homOfLE h)) (k : K),
       (s.fst ≫ pbρ p hp V k) ≫ p k = s.snd ≫ U.val.ι := by
     intro s k
-    rw [Category.assoc, pbρ_comp, s.condition_assoc, Scheme.homOfLE_ι]
+    rw [Category.assoc, pbρ_comp, s.condition_assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
   refine ⟨⟨pbResLimit_pbLimitHom p hp h⟩, ⟨PullbackCone.IsLimit.mk _
     (fun s ↦ pbUniv p hp U (fun k ↦ s.fst ≫ pbρ p hp V k) s.snd (fun f ↦ by simp) (key s))
     (fun s ↦ ?_) (fun s ↦ pbUniv_pbLimitHom _ _ _ _ _ _ _) (fun s m h₁ h₂ ↦ ?_)⟩⟩
@@ -355,7 +357,7 @@ local instance isThin_affineOpens : Quiver.IsThin S.affineOpens := fun _ _ ↦ i
 
 /-- The relative gluing datum over the cover of `S` by all of its affine opens, which assigns
 to an affine open `U` the scheme `lim_k (F k ×_S U)`. -/
-noncomputable def gluingData : Scheme.Cover.RelativeGluingData S.directedAffineCover where
+noncomputable def gluingData : AlgebraicGeometry.Scheme.Cover.RelativeGluingData S.directedAffineCover where
   functor := pbLimitFunctor p hp
   natTrans :=
     { app := fun U ↦ pbLimitHom p hp U
@@ -381,7 +383,7 @@ lemma isPullback_gluedι (U : S.affineOpens) :
 
 /-- Two morphisms out of the glued scheme that agree after every inclusion `gluedι U` are
 equal. -/
-lemma gluedι_hom_ext {Z : Scheme.{u}} {a b : (gluingData p hp).glued ⟶ Z}
+lemma gluedι_hom_ext {Z : AlgebraicGeometry.Scheme.{u}} {a b : (gluingData p hp).glued ⟶ Z}
     (w : ∀ U, gluedι p hp U ≫ a = gluedι p hp U ≫ b) : a = b :=
   (gluingData p hp).cover.hom_ext a b w
 
@@ -426,12 +428,12 @@ noncomputable def gluedCone : Cone F where
 
 /-! ### The glued scheme is the limit -/
 
-omit [∀ k, IsAffineHom (p k)] in
+omit [∀ k, AlgebraicGeometry.IsAffineHom (p k)] in
 /-- The morphism to `S` induced by a cone over `F`. -/
 noncomputable def coneBase (s : Cone F) : s.pt ⟶ S :=
   s.π.app (Nonempty.some IsCofiltered.nonempty) ≫ p _
 
-omit [∀ k, IsAffineHom (p k)] in
+omit [∀ k, AlgebraicGeometry.IsAffineHom (p k)] in
 /-- For a cone `s` over `F`, each composite `s.π.app k ≫ p k` is `coneBase p s`. -/
 lemma cone_π_comp (s : Cone F) (k : K) : s.π.app k ≫ p k = coneBase p s := by
   refine eq_of_forall_map (fun k ↦ s.π.app k ≫ p k) (fun f ↦ ?_) _ _
@@ -439,7 +441,7 @@ lemma cone_π_comp (s : Cone F) (k : K) : s.π.app k ≫ p k = coneBase p s := b
 
 section ConeCover
 
-omit hp [∀ k, IsAffineHom (p k)]
+omit hp [∀ k, AlgebraicGeometry.IsAffineHom (p k)]
 
 variable (s : Cone F)
 
@@ -453,7 +455,7 @@ instance : Category.{u} (coneCover p s).I₀ := inferInstanceAs (Category S.affi
 /-- The cone cover is locally directed. -/
 noncomputable instance : (coneCover p s).LocallyDirected :=
   inferInstanceAs
-    (Scheme.Cover.LocallyDirected (S.directedAffineCover.pullback₁ (coneBase p s)))
+    (AlgebraicGeometry.Scheme.Cover.LocallyDirected (S.directedAffineCover.pullback₁ (coneBase p s)))
 
 /-- The inclusion of a member of the cone cover into the vertex of the cone. -/
 noncomputable def coneCoverFst (U : S.affineOpens) :
@@ -462,7 +464,7 @@ noncomputable def coneCoverFst (U : S.affineOpens) :
 
 /-- The projection from a member of the cone cover to the corresponding affine open of `S`. -/
 noncomputable def coneCoverSnd (U : S.affineOpens) :
-    pullback (coneBase p s) U.val.ι ⟶ (U.val : Scheme.{u}) :=
+    pullback (coneBase p s) U.val.ι ⟶ (U.val : AlgebraicGeometry.Scheme.{u}) :=
   pullback.snd _ _
 
 /-- The transition morphism of the cone cover attached to an inclusion of affine opens. -/
@@ -498,14 +500,14 @@ lemma coneCoverTrans_snd {U V : S.affineOpens} (h : U ≤ V) :
 
 end ConeCover
 
-omit hp [∀ k, IsAffineHom (p k)] in
+omit hp [∀ k, AlgebraicGeometry.IsAffineHom (p k)] in
 /-- The restrictions of the cone `s` to a member of the cone cover are compatible with the
 morphisms of `F`. -/
 lemma coneLocal_hr (s : Cone F) (U : S.affineOpens) {k l : K} (f : k ⟶ l) :
     (coneCoverFst p s U ≫ s.π.app k) ≫ F.map f = coneCoverFst p s U ≫ s.π.app l := by
   rw [Category.assoc, s.w f]
 
-omit [∀ k, IsAffineHom (p k)] in
+omit [∀ k, AlgebraicGeometry.IsAffineHom (p k)] in
 /-- The restriction of `s.π.app k` to the member of the cone cover indexed by `U`, followed by
 `p k`, equals `coneCoverSnd p s U` followed by the inclusion of `U` into `S`. -/
 lemma coneLocal_ht (s : Cone F) (U : S.affineOpens) (k : K) :
@@ -563,7 +565,7 @@ lemma coneDesc_unique (s : Cone F) (m : s.pt ⟶ (gluingData p hp).glued)
   have hbase : m ≫ (gluingData p hp).toBase = coneBase p s := by
     rw [← gluedπ_comp p hp (Nonempty.some (IsCofiltered.nonempty (C := K))), ← Category.assoc,
       hm, cone_π_comp p hp s]
-  refine Scheme.Cover.hom_ext (coneCover p s) _ _ fun (U : S.affineOpens) ↦ ?_
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext (coneCover p s) _ _ fun (U : S.affineOpens) ↦ ?_
   change coneCoverFst p s U ≫ m = coneCoverFst p s U ≫ coneDesc p hp s
   rw [coneCoverFst_coneDesc]
   have hsq := isPullback_gluedι p hp U
@@ -581,7 +583,7 @@ lemma coneDesc_unique (s : Cone F) (m : s.pt ⟶ (gluingData p hp).glued)
 noncomputable def isLimitGluedCone : IsLimit (gluedCone p hp) where
   lift s := coneDesc p hp s
   fac s k := by
-    refine Scheme.Cover.hom_ext (coneCover p s) _ _ fun (U : S.affineOpens) ↦ ?_
+    refine AlgebraicGeometry.Scheme.Cover.hom_ext (coneCover p s) _ _ fun (U : S.affineOpens) ↦ ?_
     change coneCoverFst p s U ≫ coneDesc p hp s ≫ gluedπ p hp k
       = coneCoverFst p s U ≫ s.π.app k
     rw [← Category.assoc, coneCoverFst_coneDesc, Category.assoc, gluedι_gluedπ, coneLocal_pbρ]
@@ -603,8 +605,8 @@ affine schemes `lim_j (D j ×_{D i₀} U)`; see
 `AlgebraicGeometry.CofilteredLimit.hasLimit_of_isAffineHom_of_isCofiltered`. -/
 @[stacks 01YX "existence", instance, sga "4 VII 5.1" "existence of lim"]
 theorem hasLimit_of_isCofiltered_of_isAffineHom
-    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] : HasLimit D := by
+    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] : HasLimit D := by
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
   have : HasLimit (Over.forget i₀ ⋙ D) :=
     hasLimit_of_isAffineHom_of_isCofiltered (F := Over.forget i₀ ⋙ D)
@@ -637,3 +639,4 @@ add_to_stacks 01YV "the inverse image of an open subscheme under a projection is
 its inverse images (Lemma 01YX (2))" AlgebraicGeometry.isLimitOpensCone
 
 end AlgebraicGeometry
+end Stacks

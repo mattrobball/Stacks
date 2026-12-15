@@ -18,19 +18,21 @@ unit ideal of `R`.
 * `Polynomial.map_ofFn`: `Polynomial.ofFn` commutes with ring homomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Polynomial
+open scoped _root_.Polynomial
 
 /-- `Polynomial.ofFn` commutes with ring homomorphisms. -/
 theorem map_ofFn {R S : Type*} [CommSemiring R] [CommSemiring S] [DecidableEq R] [DecidableEq S]
     (φ : R →+* S) {n : ℕ} (v : Fin n → R) :
-    (ofFn n v).map φ = ofFn n (fun i => φ (v i)) := by
+    (Polynomial.ofFn n v).map φ = Polynomial.ofFn n (fun i => φ (v i)) := by
   ext k
-  rw [coeff_map]
+  rw [Polynomial.coeff_map]
   by_cases hk : k < n
-  · rw [ofFn_coeff_eq_val_of_lt _ hk, ofFn_coeff_eq_val_of_lt _ hk]
-  · rw [ofFn_coeff_eq_zero_of_ge _ (not_lt.1 hk), ofFn_coeff_eq_zero_of_ge _ (not_lt.1 hk),
+  · rw [Polynomial.ofFn_coeff_eq_val_of_lt _ hk, Polynomial.ofFn_coeff_eq_val_of_lt _ hk]
+  · rw [Polynomial.ofFn_coeff_eq_zero_of_ge _ (not_lt.1 hk), Polynomial.ofFn_coeff_eq_zero_of_ge _ (not_lt.1 hk),
       map_zero]
 
 /-- **The coefficients of a product of two polynomials, each with a coefficient equal to `1`,
@@ -48,11 +50,12 @@ theorem span_range_coeff_mul_eq_top {R : Type*} [CommRing R] {n m : ℕ} {P Q : 
   have hQ0 : Q.map (Ideal.Quotient.mk M) ≠ 0 := fun h0 => by
     simpa [hb] using congrArg (·.coeff b) h0
   have hkle : ((P * Q).map (Ideal.Quotient.mk M)).natDegree < n + m + 1 :=
-    Nat.lt_succ_of_le (natDegree_map_le.trans (natDegree_mul_le.trans (add_le_add hP hQ)))
-  refine leadingCoeff_ne_zero.2 ((Polynomial.map_mul _).trans_ne (mul_ne_zero hP0 hQ0)) ?_
-  rw [leadingCoeff, coeff_map]
+    Nat.lt_succ_of_le (Polynomial.natDegree_map_le.trans (Polynomial.natDegree_mul_le.trans (add_le_add hP hQ)))
+  refine Polynomial.leadingCoeff_ne_zero.2 ((Polynomial.map_mul _).trans_ne (mul_ne_zero hP0 hQ0)) ?_
+  rw [Polynomial.leadingCoeff, Polynomial.coeff_map]
   exact Ideal.Quotient.eq_zero_iff_mem.2 (hle (Ideal.subset_span ⟨⟨_, hkle⟩, rfl⟩))
 
 end Polynomial
 
 end
+end Stacks

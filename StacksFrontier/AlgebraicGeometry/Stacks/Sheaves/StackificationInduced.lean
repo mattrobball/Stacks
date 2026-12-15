@@ -40,13 +40,15 @@ the conclusion under the two local clauses.
 * [Stacks Project, Tag 0435](https://stacks.math.columbia.edu/tag/0435)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u uC v₁ v₂ w t
 
 namespace CategoryTheory.Functor.IsFibredOneMorphism
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type uC} [Category.{w} C] {X : Type v₁} [Category.{w} X]
   {Y : Type v₂} [Category.{w} Y] {p : X ⥤ C} {q : Y ⥤ C} [p.IsFibered] [q.IsFibered]
@@ -57,12 +59,12 @@ of Stacks 02ZN.** Let `G : 𝒳 ⥤ 𝒳'` and `H : 𝒴 ⥤ 𝒴'` be stackific
 Stacks 02ZN, and let `E : 𝒳' ⥤ 𝒴'` be a 1-morphism over the site which is an equivalence over the
 site and is compatible with `F` by a vertical 2-isomorphism `F ⋙ H ≅ G ⋙ E`. If `𝒴` is fibred in
 groupoids, then `F` satisfies `IsStackificationEquivalence`. -/
-theorem isStackificationEquivalence_of_isEquivalenceOver (hq : q.IsFiberedInGroupoids)
-    (hF : p.IsFibredOneMorphism q F) {X' : Type*} [Category.{w} X'] {Y' : Type*}
+theorem isStackificationEquivalence_of_isEquivalenceOver (hq : (IsFiberedInGroupoids q))
+    (hF : (IsFibredOneMorphism p q F)) {X' : Type*} [Category.{w} X'] {Y' : Type*}
     [Category.{w} Y'] {p' : X' ⥤ C} {q' : Y' ⥤ C} [p'.IsFibered] [q'.IsFibered]
-    {G : X ⥤ X'} {H : Y ⥤ Y'} {E : X' ⥤ Y'} (hG : p.IsFibredOneMorphism p' G)
-    (hH : q.IsFibredOneMorphism q' H) (hGst : hG.IsStackification J)
-    (hHst : hH.IsStackification J) (hE : p'.IsFibredOneMorphism q' E)
+    {G : X ⥤ X'} {H : Y ⥤ Y'} {E : X' ⥤ Y'} (hG : (IsFibredOneMorphism p p' G))
+    (hH : (IsFibredOneMorphism q q' H)) (hGst : hG.IsStackification J)
+    (hHst : hH.IsStackification J) (hE : (IsFibredOneMorphism p' q' E))
     (hEeq : IsEquivalenceOver p' q' E) (α : F ⋙ H ≅ G ⋙ E)
     (hα : ∀ a : X, q'.IsHomLift (𝟙 (p.obj a)) (α.hom.app a)) :
     hF.IsStackificationEquivalence J :=
@@ -93,32 +95,33 @@ theorem isEquivalence_inverseImage_of_isEquivalenceOver_stackifications
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v₁} [Category.{u} 𝒳] {𝒴 : Type v₂} [Category.{u} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (F : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (F : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     {𝒳' : Type*} [Category.{u} 𝒳'] {𝒴' : Type*} [Category.{u} 𝒴']
     (p' : 𝒳' ⥤ BigFppfOver B S hS) (q' : 𝒴' ⥤ BigFppfOver B S hS) [p'.IsFibered]
-    [q'.IsFibered] (G : 𝒳 ⥤ 𝒳') (hG : p.IsFibredOneMorphism p' G)
+    [q'.IsFibered] (G : 𝒳 ⥤ 𝒳') (hG : (CategoryTheory.Functor.IsFibredOneMorphism p p' G))
     (hGst : letI : p.IsFibered := hp.isFibered
       hG.IsStackification (BigFppfOver.topology B S hS))
-    (H : 𝒴 ⥤ 𝒴') (hH : q.IsFibredOneMorphism q' H)
+    (H : 𝒴 ⥤ 𝒴') (hH : (CategoryTheory.Functor.IsFibredOneMorphism q q' H))
     (hHst : letI : q.IsFibered := hq.isFibered
       hH.IsStackification (BigFppfOver.topology B S hS))
-    (E : 𝒳' ⥤ 𝒴') (hE : p'.IsFibredOneMorphism q' E) (hEeq : Functor.IsEquivalenceOver p' q' E)
+    (E : 𝒳' ⥤ 𝒴') (hE : (CategoryTheory.Functor.IsFibredOneMorphism p' q' E)) (hEeq : CategoryTheory.Functor.IsEquivalenceOver p' q' E)
     (α : F ⋙ H ≅ G ⋙ E) (hα : ∀ a : 𝒳, q'.IsHomLift (𝟙 (p.obj a)) (α.hom.app a)) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology
       (BigFppfOver.topology B S hS)).1
     (F.sheafPushforwardContinuous (Type (max t u v₁ v₂))
-      (p.inheritedTopology (BigFppfOver.topology B S hS))
-      (q.inheritedTopology (BigFppfOver.topology B S hS))).IsEquivalence := by
+      ((CategoryTheory.Functor.inheritedTopology p (BigFppfOver.topology B S hS)))
+      ((CategoryTheory.Functor.inheritedTopology q (BigFppfOver.topology B S hS)))).IsEquivalence := by
   let : p.IsFibered := hp.isFibered
   let : q.IsFibered := hq.isFibered
   exact isEquivalence_inverseImage_of_isStackificationEquivalence.{u, v₁, v₂, t} B S hS p q hp hq
     F hF
-    (Functor.IsFibredOneMorphism.isStackificationEquivalence_of_isEquivalenceOver
+    (CategoryTheory.Functor.IsFibredOneMorphism.isStackificationEquivalence_of_isEquivalenceOver
       (BigFppfOver.topology B S hS) hq hF hG hH hGst hHst hE hEeq α hα)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

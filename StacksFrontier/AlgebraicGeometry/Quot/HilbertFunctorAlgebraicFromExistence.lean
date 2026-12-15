@@ -31,18 +31,20 @@ theorem for algebraic spaces (Stacks 0CXB) is the only hypothesis left.
 * [Stacks Project, Tag 0CXB](https://stacks.math.columbia.edu/tag/0CXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0D01 from Stacks 0CXB.** For a morphism `f : X ⟶ Y` of algebraic spaces over `S`
 which is of finite presentation and separated, the Hilbert functor `Hilb_{X/Y}` of Stacks 0CZY has
@@ -55,7 +57,7 @@ theorem exists_hilbertPresheafModel_isAlgebraicSpace_of_existence {X Y : Algebra
     (h0CXB : ∀ s : InverseSystemExistenceSituation.{u},
       ∃ F : Modules.{u, u} s.B (limitBase s.system) s.containsLimitBase s.X.left.obj
           s.X.left.property,
-          F.IsFinitePresentationOnSite ∧
+          (SheafOfModules.IsFinitePresentationOnSite F) ∧
             IsFlatOver s.B (limitBase s.system) s.containsLimitBase s.X.left.property
                 s.X.hom.hom F ∧
             ∃ hcl : IsClosed
@@ -93,3 +95,4 @@ theorem exists_hilbertPresheafModel_isAlgebraicSpace_of_existence {X Y : Algebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

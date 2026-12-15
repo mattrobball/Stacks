@@ -89,10 +89,11 @@ differential graded algebra.
   is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -278,3 +279,4 @@ def tensorObjIso_tensorModule_baseModule (N : Bimodule A B) :
 end Koszul
 
 end
+end Stacks

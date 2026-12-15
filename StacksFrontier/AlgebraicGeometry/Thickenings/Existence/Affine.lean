@@ -138,7 +138,7 @@ The ring of a universal first-order thickening of `S` over `R` is formally unram
 lemma formallyUnramified_ring_of_isUniversal
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (P : Algebra.Extension.{u} R S)
-    (hP : P.IsUniversalFirstOrderThickening) : Algebra.FormallyUnramified R P.Ring :=
+    (hP : (Algebra.Extension.IsUniversalFirstOrderThickening P)) : Algebra.FormallyUnramified R P.Ring :=
   (Algebra.Extension.IsUniversalFirstOrderThickening.formallyUnramified_ring_and_bijective_map
     R hP).1
 
@@ -149,7 +149,7 @@ private lemma existsUnique_algHom_lift
     {R S A B : Type u} [CommRing R] [CommRing S] [CommRing A] [CommRing B]
     [Algebra R S] [Algebra R A] [Algebra R B]
     (P : Algebra.Extension.{u} R S)
-    (hP : P.IsUniversalFirstOrderThickening)
+    (hP : (Algebra.Extension.IsUniversalFirstOrderThickening P))
     (q : B →ₐ[R] A) (hq : Function.Surjective q)
     (hker : RingHom.ker q.toRingHom ^ 2 = ⊥)
     (a : S →ₐ[R] A) :
@@ -345,7 +345,7 @@ private lemma existsUnique_lift_of_isAffine
   obtain ⟨lift, hlift, _⟩ := existsUnique_algHomLift_of_isAffine h j hj a b hab
   let φ : Γ(Spec (CommRingCat.of P.Ring), ⊤) →+* Γ(T', ⊤) :=
     lift.toRingHom.comp (Scheme.ΓSpecIso (CommRingCat.of P.Ring)).hom.hom
-  let f : T' ⟶ Spec (CommRingCat.of P.Ring) := affineHomOfRingHom φ
+  let f : T' ⟶ Spec (CommRingCat.of P.Ring) := AlgebraicGeometry.affineHomOfRingHom φ
   have hI : i.appTop.hom =
       (algebraMap P.Ring S).comp (Scheme.ΓSpecIso (CommRingCat.of P.Ring)).hom.hom := by
     simpa [i, q] using
@@ -356,7 +356,7 @@ private lemma existsUnique_lift_of_isAffine
       specMap_comp_isoSpec_inv_appTop (X := X) r
   have hfirst : (j ≫ f).appTop.hom = (a ≫ i).appTop.hom := by
     change j.appTop.hom.comp f.appTop.hom = a.appTop.hom.comp i.appTop.hom
-    rw [affineHomOfRingHom_appTop, hI]
+    rw [AlgebraicGeometry.affineHomOfRingHom_appTop, hI]
     have hlift' := congrArg (fun g : P.Ring →+* Γ(T, ⊤) =>
       g.comp (Scheme.ΓSpecIso (CommRingCat.of P.Ring)).hom.hom) hlift
     simpa [φ, RingHom.comp_assoc] using hlift'
@@ -365,7 +365,7 @@ private lemma existsUnique_lift_of_isAffine
     exact lift.commutes' x
   have hsecond : (f ≫ p).appTop.hom = b.appTop.hom := by
     change f.appTop.hom.comp p.appTop.hom = b.appTop.hom
-    rw [affineHomOfRingHom_appTop, hPbase]
+    rw [AlgebraicGeometry.affineHomOfRingHom_appTop, hPbase]
     ext x
     change lift.toRingHom
       ((Scheme.ΓSpecIso (CommRingCat.of P.Ring)).hom.hom
@@ -466,9 +466,9 @@ noncomputable def affineThickeningSkeleton
   · have hrq : r ≫ q = CommRingCat.ofHom h.appTop.hom := by
       ext x
       simp [r, q, ← IsScalarTower.algebraMap_apply, RingHom.algebraMap_toAlgebra]
-    have hmodel : affineHomOfRingHom h.appTop.hom = h := by
+    have hmodel : AlgebraicGeometry.affineHomOfRingHom h.appTop.hom = h := by
       apply hom_ext_of_appTop_eq
-      simp [affineHomOfRingHom_appTop]
+      simp [AlgebraicGeometry.affineHomOfRingHom_appTop]
     change Z.isoSpec.hom ≫ Spec.map q ≫ Spec.map r ≫ X.isoSpec.inv = h
     rw [← Category.assoc (Spec.map q) (Spec.map r) X.isoSpec.inv]
     rw [← Spec.map_comp r q, hrq]

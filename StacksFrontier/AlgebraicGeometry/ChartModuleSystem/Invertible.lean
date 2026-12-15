@@ -29,28 +29,30 @@ invertible module, the glued sheaf is an invertible `𝒪_Y`-module.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 open Stacks.AlgebraicGeometry.TwistMapsInvertible
 open scoped TensorProduct
 
 namespace LinearMap.IsBaseChangeAlong
+open scoped _root_.LinearMap
 
 variable {R S M N : Type*} [CommRing R] [CommRing S] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module S N] {σ : R →+* S}
 
 /-- If `f : M → N` exhibits `N` as the base change of an invertible `R`-module `M` along
 `σ : R → S`, `σ r` is a unit and `M_r` is free over `R_r`, then `N ≃ S`. -/
-theorem nonempty_linearEquiv_of_free_away {f : M →ₛₗ[σ] N} (hf : f.IsBaseChangeAlong)
+theorem nonempty_linearEquiv_of_free_away {f : M →ₛₗ[σ] N} (hf : (IsBaseChangeAlong f))
     [Module.Invertible R M] (r : R) (hr : IsUnit (σ r))
     (hfree : Module.Free (Localization.Away r) (LocalizedModule.Away r M)) :
     Nonempty (N ≃ₗ[S] S) := by
   let := σ.toAlgebra
   let : Module R N := Module.compHom N σ
   have : IsScalarTower R S N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have hbc : IsBaseChange S f.restrictScalarsAlong := hf
+  have hbc : IsBaseChange S (restrictScalarsAlong f) := hf
   have : Module.Invertible S N := Module.Invertible.congr hbc.equiv
   refine Module.Invertible.free_iff_linearEquiv.mp ?_
   let : Algebra (Localization.Away r) S := (IsLocalization.Away.lift r hr).toAlgebra
@@ -65,16 +67,17 @@ theorem nonempty_linearEquiv_of_free_away {f : M →ₛₗ[σ] N} (hf : f.IsBase
 end LinearMap.IsBaseChangeAlong
 
 namespace AlgebraicGeometry.ChartModuleSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {Y : Scheme.{u}} {I : Y.AffineChartIndex} (S : ChartModuleSystem I)
+variable {Y : AlgebraicGeometry.Scheme.{u}} {I : (AlgebraicGeometry.Scheme.AffineChartIndex Y)} (S : ChartModuleSystem I)
 
 /-- The global sections of the restriction of the glued sheaf to `Spec Γ(Y, V c)` are the module
 on the chart `c`, linearly over `Γ(Y, V c)`. -/
 noncomputable def restrictFromSpecTopEquiv (c : I.ι) :
-    (modulesSpecToSheaf.obj (S.sheaf.restrict (I.isAffineOpen c).fromSpec)).presheaf.obj (op ⊤)
+    (AlgebraicGeometry.modulesSpecToSheaf.obj (S.sheaf.restrict (I.isAffineOpen c).fromSpec)).presheaf.obj (op ⊤)
       ≃ₗ[Γ(Y, (I.V c).val)] S.M c :=
   ((restrictSectionsEquiv S.sheaf (I.isAffineOpen c) ⊤).trans
-    (sectionsCongrSelf S.sheaf ((Scheme.Hom.image_top_eq_opensRange _).trans
+    (sectionsCongrSelf S.sheaf ((AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange _).trans
       (I.isAffineOpen c).opensRange_fromSpec) (fromSpec_image_le (I.isAffineOpen c) ⊤))).trans
     (S.sectionsEquiv c)
 
@@ -83,10 +86,10 @@ noncomputable def restrictFromSpecTopEquiv (c : I.ι) :
 noncomputable def restrictFromSpecIsoUnit (c : I.ι)
     (e : S.M c ≃ₗ[Γ(Y, (I.V c).val)] Γ(Y, (I.V c).val)) :
     S.sheaf.restrict (I.isAffineOpen c).fromSpec ≅
-      SheafOfModules.unit (Spec Γ(Y, (I.V c).val)).ringCatSheaf :=
+      SheafOfModules.unit (AlgebraicGeometry.Spec Γ(Y, (I.V c).val)).ringCatSheaf :=
   (asIso (S.sheaf.restrict (I.isAffineOpen c).fromSpec).fromTildeΓ).symm ≪≫
-    (tilde.functor Γ(Y, (I.V c).val)).mapIso
-      ((S.restrictFromSpecTopEquiv c).trans e).toModuleIso ≪≫ tildeSelf
+    (AlgebraicGeometry.tilde.functor Γ(Y, (I.V c).val)).mapIso
+      ((S.restrictFromSpecTopEquiv c).trans e).toModuleIso ≪≫ AlgebraicGeometry.tildeSelf
 
 /-- If every point lies in a chart whose module is free of rank one, the glued sheaf is an
 invertible `𝒪_Y`-module. -/
@@ -120,3 +123,4 @@ theorem isInvertibleModule_sheaf_of_invertible
     (hfree r hrs)⟩
 
 end AlgebraicGeometry.ChartModuleSystem
+end Stacks

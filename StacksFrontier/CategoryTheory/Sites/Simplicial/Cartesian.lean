@@ -40,9 +40,10 @@ instance of the set-valued one.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -65,3 +66,4 @@ abbrev IsCartesianAbSheaf (S : SimplicialSiteSituation.{u})
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

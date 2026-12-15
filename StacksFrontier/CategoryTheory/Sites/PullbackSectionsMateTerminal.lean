@@ -32,7 +32,8 @@ adjoints.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ w
 
@@ -184,3 +185,4 @@ public lemma sheafPullbackSectionsRestriction_ΓEquivHomTerminal_symm (e : a ⋙
 end TerminalRestriction
 
 end CategoryTheory
+end Stacks

@@ -83,9 +83,10 @@ follow from the unshifted case by the compatibility of the comparison with the t
   the regular module is [Tag 09K1](https://stacks.math.columbia.edu/tag/09K1).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -225,7 +226,7 @@ instance evalHomotopyNatTrans_commShift (T : Bimodule A B) :
         (evalHomotopyNatTrans T) = evalHomotopyNatTransAux T from
       CategoryTheory.whiskerLeft_natTransLift _]
     infer_instance
-  exact NatTrans.commShift_of_whiskerLeft_quotientFunctor ℤ (evalHomotopyNatTrans T)
+  exact CategoryTheory.NatTrans.commShift_of_whiskerLeft_quotientFunctor ℤ (evalHomotopyNatTrans T)
 
 /-- **The comparison `c`, with the target localized, commutes with the shift.** -/
 instance evalToDerivedCategoryNatTrans_commShift (T : Bimodule A B) :
@@ -266,13 +267,13 @@ def derivedEvalNatTrans (T : Bimodule A B) :
 localization of `evalDerivedAux T`, which does. -/
 instance derivedEvalNatTrans_commShift (T : Bimodule A B) :
     NatTrans.CommShift (derivedEvalNatTrans T) ℤ :=
-  Localization.liftNatTrans_compLeft_commShift (quasiIsomorphisms' B).Q (quasiIsomorphisms' B)
+  CategoryTheory.Localization.liftNatTrans_compLeft_commShift (quasiIsomorphisms' B).Q (quasiIsomorphisms' B)
     (derivedTensorFunctor (homDualBimodule T))
     (derivedHomData A B T.rightModule T.leftAction).functor ℤ (evalDerivedAux T)
 
 /-- At the image in `D(B, d)` of an object of the homotopy category of `B`, the comparison of
 Stacks 0BZ0 is the component of `evalDerivedAux T`. -/
-theorem derivedEvalNatTrans_app_q (T : Bimodule A B) (X : HomotopyCategory B) :
+theorem derivedEvalNatTrans_app_q (T : Bimodule A B) (X : Stacks.DifferentialGradedModule.HomotopyCategory B) :
     (derivedEvalNatTrans T).app ((quasiIsomorphisms' B).Q.obj X) =
       (evalDerivedAux T).app X := by
   simp [derivedEvalNatTrans]
@@ -345,14 +346,14 @@ identification of Tag 0FQN; and the comparison of Tag 09LI at the regular module
 hypothesis (2). The shifts come from the unshifted case because the comparison commutes with the
 translation. -/
 theorem isIso_derivedEvalNatTrans (T : Bimodule A B)
-    (h1 : IsCompactObject.{u}
+    (h1 : CategoryTheory.IsCompactObject.{u}
       ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj T.rightModule))
     (h2 : IsIso ((derivedHomData A B T.rightModule T.leftAction).comparison.app
       ((toHomotopyCategory B).obj (regularModule B)))) :
     IsIso (derivedEvalNatTrans T) := by
-  have hc : IsCompactObject.{u} ((derivedTensorFunctor T).obj
+  have hc : CategoryTheory.IsCompactObject.{u} ((derivedTensorFunctor T).obj
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A))) :=
-    isCompactObject_of_iso (derivedTensorRegularIso T) h1
+    CategoryTheory.isCompactObject_of_iso (derivedTensorRegularIso T) h1
   have hF := (derivedTensorFunctor_adj_derivedHomFunctor
     (homDualBimodule T)).leftAdjoint_preservesColimits
   have hreg : IsIso ((derivedEvalNatTrans T).app
@@ -401,7 +402,7 @@ Tag 09LC, read on differential graded modules and descended to the derived categ
 along the localization `K(B, d) ⥤ D(B, d)`. -/
 @[stacks 0BZ0 "the second assertion: the functorial isomorphism N ⊗_B^L S ≅ RHom(T, N)"]
 def derivedTensorHomDualFunctorIso (T : Bimodule A B)
-    (h1 : IsCompactObject.{u}
+    (h1 : CategoryTheory.IsCompactObject.{u}
       ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj T.rightModule))
     (h2 : IsIso ((derivedHomData A B T.rightModule T.leftAction).comparison.app
       ((toHomotopyCategory B).obj (regularModule B)))) :
@@ -413,3 +414,4 @@ def derivedTensorHomDualFunctorIso (T : Bimodule A B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

@@ -46,6 +46,7 @@ and only if it has both property `(R_0)` and property `(S_1)`.
   therefore phrased directly with `p.height` in place of `dim (R_p)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Ring
@@ -411,3 +412,4 @@ theorem isReduced_iff_hasR0_and_hasS1 (R : Type*) [CommRing R] [IsNoetherianRing
     exact isReduced_of_hasR0_hasS1 R hR0 hS1
 
 end
+end Stacks

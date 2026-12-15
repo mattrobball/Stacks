@@ -61,10 +61,11 @@ opens spelled through the shrunk situation, make the elaborator unfold the struc
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjGradedIdeal
 
@@ -1058,3 +1059,4 @@ end Kernel
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

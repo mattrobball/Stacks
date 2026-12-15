@@ -53,25 +53,25 @@ abbrev twistBasis {r : ℕ} (bE : E ≃ₗ[Λ] (Fin r → Λ)) :
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) [∀ (S T : B.Scheme) (g : T ⟶ S),
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+      (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
 
 omit [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
+      (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
 /-- **The local factor of a lisse sheaf is that of the twisted Frobenius element.** -/
 theorem finiteProjectiveLocalCharSeries_eq_det_functorRep (Z : B.Scheme)
-    (FZ : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ))
+    (FZ : Sheaf (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ))
     {k : Type u} [Field k] [Finite k] (fZ : Z.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fZ]
-    (hfin : ∀ s : GeometricPoint Z.obj,
-      Module.Finite Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B Z Λ s).obj FZ))
-    (hproj : ∀ s : GeometricPoint Z.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B Z Λ s).obj FZ))
-    (C : EtaleGaloisCovering Z.obj H)
-    (e : (SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ ≅
+    (hfin : ∀ s : AlgebraicGeometry.GeometricPoint Z.obj,
+      Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B Z Λ s).obj FZ))
+    (hproj : ∀ s : AlgebraicGeometry.GeometricPoint Z.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B Z Λ s).obj FZ))
+    (C : AlgebraicGeometry.EtaleGaloisCovering Z.obj H)
+    (e : (AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ ≅
       C.descentSheaf.{u, 0, 0, 0} Λ E ρ)
     {r : ℕ} (bE : E ≃ₗ[Λ] (Fin r → Λ)) (x : closedPoints Z.obj)
     (a : (geometricPointAt Z.obj x.val).source ⟶ C.cover.left)
@@ -86,7 +86,7 @@ theorem finiteProjectiveLocalCharSeries_eq_det_functorRep (Z : B.Scheme)
   have := finite_residueField fZ x.val x.property
   have : Module.Finite Λ E := Module.Finite.equiv bE.symm
   have : Module.Projective Λ E := Module.Projective.of_equiv bE.symm
-  have := finite_sheafFiber_sheafEquiv B Z Λ (geometricPointAt Z.obj x.val) FZ (hfin _)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B Z Λ (geometricPointAt Z.obj x.val) FZ (hfin _)
   have := projective_sheafFiber_sheafEquiv B Z Λ FZ (geometricPointAt Z.obj x.val) (hproj _)
   let Ψ := twistFunctor (ZMod (ℓ ^ M)) H Λ E ρ
   let Θ := twistFunctorGroupRingEquiv ℓ M H Λ E ρ
@@ -100,7 +100,7 @@ theorem finiteProjectiveLocalCharSeries_eq_det_functorRep (Z : B.Scheme)
       LinearEquiv.apply_symm_apply]
   change ProjectiveDeterminant.charSeries
     (Stacks.Frobenius.frobeniusStalk (ModuleCat.{u + 1} Λ) Z.obj x.val
-      ((SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ)).hom
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).functor.obj FZ)).hom
     (residueDegree fZ x.val) = _
   rw [C.charSeries_frobeniusStalk_eq x.val e a ha, ← hconj, ProjectiveDeterminant.charSeries_conj,
     charSeries_functor_map_rightMulHom]

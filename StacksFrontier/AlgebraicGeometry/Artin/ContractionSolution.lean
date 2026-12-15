@@ -41,17 +41,19 @@ target `X` is a proper morphism `f : X' ⟶ X` of algebraic spaces over `S`, a c
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A *solution* of the contraction problem of Stacks 0GH8 with target `X`: a proper morphism
 `f : X' ⟶ X` of algebraic spaces over `S`, a closed subset `T ⊆ |X|` and an isomorphism
@@ -129,3 +131,4 @@ end Solution
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

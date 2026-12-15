@@ -32,9 +32,11 @@ and wedging with `e` is the inclusion of the second factor.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type*} [CommRing R]
 
@@ -44,11 +46,11 @@ variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R 
 
 /-- **Functoriality commutes with wedging**: `⋀ⁿ⁺¹(h)(e ∧ y) = h(e) ∧ ⋀ⁿ(h)(y)`. -/
 theorem map_wedgeLeft (h : M →ₗ[R] N) (e : M) (n : ℕ) (y : ⋀[R]^n M) :
-    map (n + 1) h (wedgeLeft e n y) = wedgeLeft (h e) n (map n h y) := by
-  have key : map (n + 1) h ∘ₗ wedgeLeft e n = wedgeLeft (h e) n ∘ₗ map n h := by
-    refine linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
+    exteriorPower.map (n + 1) h (wedgeLeft e n y) = wedgeLeft (h e) n (exteriorPower.map n h y) := by
+  have key : exteriorPower.map (n + 1) h ∘ₗ wedgeLeft e n = wedgeLeft (h e) n ∘ₗ exteriorPower.map n h := by
+    refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v ↦ ?_)
     simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
-      wedgeLeft_ιMulti, map_apply_ιMulti]
+      wedgeLeft_ιMulti, exteriorPower.map_apply_ιMulti]
     congr 1
     funext i
     refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp
@@ -64,21 +66,21 @@ variable (M : Type*) [AddCommGroup M] [Module R M]
 factor**, read through the first projection `M × R → M`. -/
 theorem prodRightEquiv_wedgeLeft (n : ℕ) (z : ⋀[R]^(n + 1) (M × R)) :
     prodRightEquiv R M (n + 1) (wedgeLeft ((0, 1) : M × R) (n + 1) z) =
-      (0, map (n + 1) (LinearMap.fst R M R) z) := by
+      (0, exteriorPower.map (n + 1) (LinearMap.fst R M R) z) := by
   rw [prodRightEquiv_apply]
   refine Prod.ext ?_ ?_
-  · change map (n + 2) (LinearMap.fst R M R) (wedgeLeft ((0, 1) : M × R) (n + 1) z) = 0
+  · change exteriorPower.map (n + 2) (LinearMap.fst R M R) (wedgeLeft ((0, 1) : M × R) (n + 1) z) = 0
     rw [← LinearMap.comp_apply, map_comp_wedgeLeft (LinearMap.fst R M R) _ rfl (n + 1),
       LinearMap.zero_apply]
-  · change map (n + 1) (LinearMap.fst R M R)
+  · change exteriorPower.map (n + 1) (LinearMap.fst R M R)
       (contraction (LinearMap.snd R M R) (n + 1) (wedgeLeft ((0, 1) : M × R) (n + 1) z)) =
-        map (n + 1) (LinearMap.fst R M R) z
+        exteriorPower.map (n + 1) (LinearMap.fst R M R) z
     have hk := DFunLike.congr_fun
       (contraction_comp_wedgeLeft_add_wedgeLeft_comp_contraction (LinearMap.snd R M R)
         ((0, 1) : M × R) n) z
     simp only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply,
       LinearMap.id_coe, id_eq, LinearMap.snd_apply, one_smul] at hk
-    rw [eq_sub_of_add_eq hk, map_sub, ← LinearMap.comp_apply (map (n + 1) (LinearMap.fst R M R)),
+    rw [eq_sub_of_add_eq hk, map_sub, ← LinearMap.comp_apply (exteriorPower.map (n + 1) (LinearMap.fst R M R)),
       map_comp_wedgeLeft (LinearMap.fst R M R) _ rfl n, LinearMap.zero_apply, sub_zero]
 
 end Prod
@@ -143,8 +145,8 @@ theorem injective_and_range_eq_ker_of_wedgeLeft (a : P →ₗ[R] M) (g : M →�
     (ha : Function.Injective a) (hg : Function.Surjective g)
     (hex : LinearMap.range a = LinearMap.ker g) (b : Module.Basis (Fin 1) R P)
     [Module.Projective R Q] (k : ℕ) (L : P ⊗[R] ⋀[R]^(k + 1) Q →ₗ[R] ⋀[R]^(k + 2) M)
-    (hL : ∀ p y, L (p ⊗ₜ map (k + 1) g y) = wedgeLeft (a p) (k + 1) y) :
-    Function.Injective L ∧ LinearMap.range L = LinearMap.ker (map (k + 2) g) := by
+    (hL : ∀ p y, L (p ⊗ₜ exteriorPower.map (k + 1) g y) = wedgeLeft (a p) (k + 1) y) :
+    Function.Injective L ∧ LinearMap.range L = LinearMap.ker (exteriorPower.map (k + 2) g) := by
   obtain ⟨σ, φ, hσ, hφe, hφσ, hv⟩ := exists_section_coord a g ha hg hex b
   set e := a (b 0) with he
   have hga := map_eq_zero_of_range_eq_ker hex
@@ -171,29 +173,29 @@ theorem injective_and_range_eq_ker_of_wedgeLeft (a : P →ₗ[R] M) (g : M →�
     · exact hφe
   -- the decomposition of `⋀ᵏ⁺² M`
   let mΨ : ⋀[R]^(k + 2) M ≃ₗ[R] ⋀[R]^(k + 2) (Q × R) :=
-    LinearEquiv.ofLinearMap (map (k + 2) Ψ.toLinearMap) (map (k + 2) Ψ.symm.toLinearMap)
-      (by rw [← map_comp, show Ψ.toLinearMap ∘ₗ Ψ.symm.toLinearMap = LinearMap.id from
-        LinearMap.ext Ψ.apply_symm_apply, map_id])
-      (by rw [← map_comp, show Ψ.symm.toLinearMap ∘ₗ Ψ.toLinearMap = LinearMap.id from
-        LinearMap.ext Ψ.symm_apply_apply, map_id])
+    LinearEquiv.ofLinearMap (exteriorPower.map (k + 2) Ψ.toLinearMap) (exteriorPower.map (k + 2) Ψ.symm.toLinearMap)
+      (by rw [← exteriorPower.map_comp, show Ψ.toLinearMap ∘ₗ Ψ.symm.toLinearMap = LinearMap.id from
+        LinearMap.ext Ψ.apply_symm_apply, exteriorPower.map_id])
+      (by rw [← exteriorPower.map_comp, show Ψ.symm.toLinearMap ∘ₗ Ψ.toLinearMap = LinearMap.id from
+        LinearMap.ext Ψ.symm_apply_apply, exteriorPower.map_id])
   let Θ : ⋀[R]^(k + 2) M ≃ₗ[R] ⋀[R]^(k + 2) Q × ⋀[R]^(k + 1) Q :=
     mΨ.trans (prodRightEquiv R Q (k + 1))
-  have hΘ1 : ∀ w, (Θ w).1 = map (k + 2) g w := by
+  have hΘ1 : ∀ w, (Θ w).1 = exteriorPower.map (k + 2) g w := by
     intro w
-    change map (k + 2) (LinearMap.fst R Q R) (map (k + 2) Ψ.toLinearMap w) = _
-    rw [← LinearMap.comp_apply, ← map_comp, hΨ1]
-  have hΘwedge : ∀ y, Θ (wedgeLeft e (k + 1) y) = (0, map (k + 1) g y) := by
+    change exteriorPower.map (k + 2) (LinearMap.fst R Q R) (exteriorPower.map (k + 2) Ψ.toLinearMap w) = _
+    rw [← LinearMap.comp_apply, ← exteriorPower.map_comp, hΨ1]
+  have hΘwedge : ∀ y, Θ (wedgeLeft e (k + 1) y) = (0, exteriorPower.map (k + 1) g y) := by
     intro y
-    change prodRightEquiv R Q (k + 1) (map (k + 2) Ψ.toLinearMap (wedgeLeft e (k + 1) y)) = _
+    change prodRightEquiv R Q (k + 1) (exteriorPower.map (k + 2) Ψ.toLinearMap (wedgeLeft e (k + 1) y)) = _
     rw [map_wedgeLeft, LinearEquiv.coe_toLinearMap, hΨe, prodRightEquiv_wedgeLeft,
-      ← LinearMap.comp_apply, ← map_comp, hΨ1]
+      ← LinearMap.comp_apply, ← exteriorPower.map_comp, hΨ1]
   -- `P ⊗ ⋀ᵏ⁺¹ Q` is `⋀ᵏ⁺¹ Q`, through `b 0`
-  have hgσ : ∀ z : ⋀[R]^(k + 1) Q, map (k + 1) g (map (k + 1) σ z) = z := by
+  have hgσ : ∀ z : ⋀[R]^(k + 1) Q, exteriorPower.map (k + 1) g (exteriorPower.map (k + 1) σ z) = z := by
     intro z
-    rw [← LinearMap.comp_apply, ← map_comp, hσ, map_id, LinearMap.id_apply]
+    rw [← LinearMap.comp_apply, ← exteriorPower.map_comp, hσ, exteriorPower.map_id, LinearMap.id_apply]
   have hτ : ∀ z : ⋀[R]^(k + 1) Q, Θ (L (b 0 ⊗ₜ z)) = (0, z) := by
     intro z
-    have h := hL (b 0) (map (k + 1) σ z)
+    have h := hL (b 0) (exteriorPower.map (k + 1) σ z)
     rw [hgσ] at h
     rw [h, ← he, hΘwedge, hgσ]
   have hrepr := eq_coord_smul b
@@ -227,3 +229,4 @@ theorem injective_and_range_eq_ker_of_wedgeLeft (a : P →ₗ[R] M) (g : M →�
 end Line
 
 end exteriorPower
+end Stacks

@@ -49,7 +49,7 @@ universe u
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- A finite open immersion has clopen image. -/
 private lemma isClopen_range_of_isFinite_of_isOpenImmersion {X Y : Scheme.{u}}

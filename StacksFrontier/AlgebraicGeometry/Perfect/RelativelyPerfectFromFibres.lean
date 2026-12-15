@@ -39,12 +39,14 @@ Stacks 08IB for the flat morphism `f`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -56,7 +58,7 @@ fibre `X_s = X ×_S Spec κ(s)` is locally bounded below, then `E` is `S`-perfec
 presentation and E pseudo-coherent, if E is locally bounded below and every derived fibre \
 L(X_s ⟶ X)^*E is locally bounded below, then E is S-perfect"]
 public theorem isRelativelyPerfect_of_isLocallyBoundedBelow_of_fibres
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory X.Modules)
     (hpc : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
     (hE : RingedSpace.IsLocallyBoundedBelow X.toRingedSpace E)
@@ -64,7 +66,7 @@ public theorem isRelativelyPerfect_of_isLocallyBoundedBelow_of_fibres
       (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (Limits.pullback.fst f (S.fromSpecResidueField s)).toLRSHom.toShHom).obj E)) :
-    f.IsRelativelyPerfect E := by
+    (IsRelativelyPerfect f E) := by
   have hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent :=
     isQuasicoherentDerived_of_isPseudoCoherent X E hpc
   exact isRelativelyPerfect_of_forall_chart_isBoundedBelow_and_fibres f E hqc hpc
@@ -72,3 +74,4 @@ public theorem isRelativelyPerfect_of_isLocallyBoundedBelow_of_fibres
       fun p => exists_isGE_derivedFibre_derivedSections f E hqc hfib hU hV e p⟩
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

@@ -124,8 +124,8 @@ instance preservesFiniteProducts_sheafPushforwardCocontinuous :
 of sets `F` on `X` its component is the leg at `(U, ψ : V ⟶ w(U))` of the limit cone computing
 the direct image at `V`. -/
 def sectionsLeg (V : Yᵒᵖ) (j : StructuredArrow V w.op) :
-    w.sheafPushforwardCocontinuous (Type ww) JX JY ⋙ Sheaf.sectionsFunctor JY V ⟶
-      Sheaf.sectionsFunctor JX j.right where
+    w.sheafPushforwardCocontinuous (Type ww) JX JY ⋙ CategoryTheory.Sheaf.sectionsFunctor JY V ⟶
+      CategoryTheory.Sheaf.sectionsFunctor JX j.right where
   app F := ranπ w.op F.obj V j
   naturality _ _ m := ranπ_map_functor w.op m.hom V j
 
@@ -155,10 +155,10 @@ def pushforwardCocontinuousModuleAddHom (M : _root_.SheafOfModules.{ww} OX) :
         ((_root_.SheafOfModules.restrictScalars δ).obj M) where
   app V :=
     letI : AddCommGroup
-        ((w.sheafPushforwardCocontinuous (Type ww) JX JY ⋙ Sheaf.sectionsFunctor JY V).obj
-          (Sheaf.moduleSheaf R ((_root_.SheafOfModules.restrictScalars δ).obj M))) :=
-      Sheaf.moduleObjAddCommGroup R ((_root_.SheafOfModules.restrictScalars δ).obj M)
-        (w.sheafPushforwardCocontinuous (Type ww) JX JY ⋙ Sheaf.sectionsFunctor JY V)
+        ((w.sheafPushforwardCocontinuous (Type ww) JX JY ⋙ CategoryTheory.Sheaf.sectionsFunctor JY V).obj
+          (CategoryTheory.Sheaf.moduleSheaf R ((_root_.SheafOfModules.restrictScalars δ).obj M))) :=
+      CategoryTheory.Sheaf.moduleObjAddCommGroup R ((_root_.SheafOfModules.restrictScalars δ).obj M)
+        (w.sheafPushforwardCocontinuous (Type ww) JX JY ⋙ CategoryTheory.Sheaf.sectionsFunctor JY V)
     AddCommGrpCat.ofHom (AddMonoidHom.mk'
       (((forget AddCommGrpCat.{ww}).rightKanExtensionCompIsoOfPreserves
         M.val.presheaf w.op).hom.app V)
@@ -166,10 +166,10 @@ def pushforwardCocontinuousModuleAddHom (M : _root_.SheafOfModules.{ww} OX) :
         refine ranπ_ext w.op (M.val.presheaf ⋙ forget AddCommGrpCat.{ww}) fun j => ?_
         refine (ranπ_ranCompIso_hom_app w M.val.presheaf V j (x + y)).trans ?_
         refine ((ranπ w.op M.val.presheaf V j).hom.map_add x y).trans (Eq.symm ?_)
-        refine (Sheaf.moduleAddObj_naturality R
+        refine (CategoryTheory.Sheaf.moduleAddObj_naturality R
           ((_root_.SheafOfModules.restrictScalars δ).obj M)
           (sectionsLeg w JX JY V j) _ _).trans ?_
-        refine (Sheaf.sectionsFunctor_map_moduleAddHom R
+        refine (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom R
           ((_root_.SheafOfModules.restrictScalars δ).obj M) j.right _ _).trans ?_
         exact congrArg₂ (· + ·) (ranπ_ranCompIso_hom_app w M.val.presheaf V j x)
           (ranπ_ranCompIso_hom_app w M.val.presheaf V j y)))
@@ -180,7 +180,7 @@ def pushforwardCocontinuousModuleAddHom (M : _root_.SheafOfModules.{ww} OX) :
         M.val.presheaf w.op).hom.naturality g) x
 
 variable (hcompat : ∀ (V : Yᵒᵖ) (j : StructuredArrow V w.op) (r : OY.obj.obj V),
-  (δ.hom.app j.right).hom (ranπ w.op (Sheaf.ringSheaf R).obj V j ((ν.hom.app V).hom r)) =
+  (δ.hom.app j.right).hom (ranπ w.op (CategoryTheory.Sheaf.ringSheaf R).obj V j ((ν.hom.app V).hom r)) =
     (ranπ w.op OX.obj V j).hom ((fSharp'.hom.app V).hom r))
 
 include hcompat
@@ -197,11 +197,11 @@ def pushforwardCocontinuousModuleHom (M : _root_.SheafOfModules.{ww} OX) :
       refine ranπ_ext w.op (M.val.presheaf ⋙ forget AddCommGrpCat.{ww}) fun j => ?_
       refine (ranπ_ranCompIso_hom_app w M.val.presheaf V j _).trans
         ((ranSMul_π_apply w (structureMapPresheaf w fSharp') M.val V r j m).trans (Eq.symm ?_))
-      refine (Sheaf.moduleSMulObj_naturality R
+      refine (CategoryTheory.Sheaf.moduleSMulObj_naturality R
         ((_root_.SheafOfModules.restrictScalars δ).obj M)
         (sectionsLeg w JX JY V j) _ _).trans ?_
-      refine (moduleSMulObj_restrictScalars δ M (Sheaf.sectionsFunctor JX j.right) _ _).trans ?_
-      refine (Sheaf.sectionsFunctor_map_moduleSMulHom OX M j.right _ _).trans ?_
+      refine (moduleSMulObj_restrictScalars δ M (CategoryTheory.Sheaf.sectionsFunctor JX j.right) _ _).trans ?_
+      refine (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom OX M j.right _ _).trans ?_
       exact congrArg₂ (· • ·) (hcompat V j r)
         (ranπ_ranCompIso_hom_app w M.val.presheaf V j m))⟩
 
@@ -211,16 +211,16 @@ def pushforwardCocontinuousModuleObjIso (M : _root_.SheafOfModules.{ww} OX) :
       (_root_.SheafOfModules.restrictScalars ν).obj
         ((pullbackModuleFunctor JY (w.sheafPushforwardCocontinuous (Type ww) JX JY) R).obj
           ((_root_.SheafOfModules.restrictScalars δ).obj M)) := by
-  haveI : IsIso ((sheafToPresheaf JY (Type ww)).map ((Sheaf.moduleSheafFunctor OY).map
+  haveI : IsIso ((sheafToPresheaf JY (Type ww)).map ((CategoryTheory.Sheaf.moduleSheafFunctor OY).map
       (pushforwardCocontinuousModuleHom w JX JY R OX δ OY ν fSharp' hcompat M))) :=
     inferInstanceAs (IsIso ((forget AddCommGrpCat.{ww}).rightKanExtensionCompIsoOfPreserves
       M.val.presheaf w.op).hom)
-  haveI := isIso_of_reflects_iso ((Sheaf.moduleSheafFunctor OY).map
+  haveI := isIso_of_reflects_iso ((CategoryTheory.Sheaf.moduleSheafFunctor OY).map
     (pushforwardCocontinuousModuleHom w JX JY R OX δ OY ν fSharp' hcompat M))
     (sheafToPresheaf JY (Type ww))
   haveI := isIso_of_reflects_iso
     (pushforwardCocontinuousModuleHom w JX JY R OX δ OY ν fSharp' hcompat M)
-    (Sheaf.moduleSheafFunctor OY)
+    (CategoryTheory.Sheaf.moduleSheafFunctor OY)
   exact asIso (pushforwardCocontinuousModuleHom w JX JY R OX δ OY ν fSharp' hcompat M)
 
 /-- **The direct image of sheaves of modules along a cocontinuous functor of sites, with a

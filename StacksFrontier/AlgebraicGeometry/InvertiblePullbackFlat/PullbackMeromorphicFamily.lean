@@ -116,9 +116,9 @@ open Stacks.SheafOfModules
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     (L : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (s : MeromorphicSection X.sheaf L)
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     {ι : Type*} {A : ι → Y.Opens}
-    (g : ∀ i, (totalQuotientSheafAsModule Y).val.obj (op (A i)))
+    (g : ∀ i, (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op (A i)))
     (t : ∀ i, L.val.obj (op ((f ⁻¹ᵁ A i : X.Opens) : Opens X.toRingedSpace.carrier)))
 
 /-- **The family `φ^*(g_i) s` of [Stacks, Tag 0BD7], as a family of regular sections.** `s` is a
@@ -130,7 +130,7 @@ That image condition is the membership `g_i ∈ 𝒩(A i)` of the source, stated
 def IsPullMeromorphicFamily : Prop :=
   ∀ i, (pullbackMeromorphicMul f L s).val.app (op (A i)) (g i)
     = ((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).map
-        (toMeromorphicSectionSheafAsModule X L)).val.app (op (A i)) (t i)
+        (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L)).val.app (op (A i)) (t i)
 
 /-- **A relation between the meromorphic multipliers transports to the meromorphic products.**
 If `g₁` and `g₂` agree on `A'` up to a factor `w` regular there, then the products `φ^*(g₁) s`
@@ -138,32 +138,32 @@ and `φ^*(g₂) s` agree over `A'` up to `w` as well. Only linearity and natural
 multiplication map `g ↦ φ^*(g) s` enter: no hypothesis on `ℒ` or on `s`, and no regular section
 representing either product. -/
 theorem restrictₛₗ_pullbackMeromorphicMul_eq_smul {A₁ A₂ A' : Y.Opens}
-    (g₁ : (totalQuotientSheafAsModule Y).val.obj (op A₁))
-    (g₂ : (totalQuotientSheafAsModule Y).val.obj (op A₂))
+    (g₁ : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op A₁))
+    (g₂ : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op A₂))
     (h₁ : A' ≤ A₁) (h₂ : A' ≤ A₂) (w : Γ(Y, A'))
-    (hw : (totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h₁).op g₁
+    (hw : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h₁).op g₁
       = HSMul.hSMul
           (α := (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology Y)
             Y.sheaf).obj.obj (op A'))
-          w ((totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h₂).op g₂)) :
+          w ((AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h₂).op g₂)) :
     ((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).obj
-        (meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE h₁).op
+        (AlgebraicGeometry.meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE h₁).op
         ((pullbackMeromorphicMul f L s).val.app (op A₁) g₁)
       = HSMul.hSMul
           (α := (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology Y)
             Y.sheaf).obj.obj (op A'))
           w (((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).obj
-            (meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE h₂).op
+            (AlgebraicGeometry.meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE h₂).op
             ((pullbackMeromorphicMul f L s).val.app (op A₂) g₂)) := by
-  have hmu : ∀ (C : Y.Opens) (h : A' ≤ C) (x : (totalQuotientSheafAsModule Y).val.obj (op C)),
+  have hmu : ∀ (C : Y.Opens) (h : A' ≤ C) (x : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op C)),
       (pullbackMeromorphicMul f L s).val.app (op A')
-          ((totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h).op x)
+          ((AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE h).op x)
         = ((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).obj
-            (meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE h).op
+            (AlgebraicGeometry.meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE h).op
             ((pullbackMeromorphicMul f L s).val.app (op C) x) := by
     intro C h x
     exact PresheafOfModules.naturality_apply _ _ _
-  have hsmu : ∀ x : (totalQuotientSheafAsModule Y).val.obj (op A'),
+  have hsmu : ∀ x : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op A'),
       (pullbackMeromorphicMul f L s).val.app (op A')
           (HSMul.hSMul (α := (Stacks.Sheaves.Differentials.ringSheaf (J :=
             Opens.grothendieckTopology Y)
@@ -192,11 +192,11 @@ theorem restrictₛₗ_eq_smul_of_isPullMeromorphicFamily
         L)
     (ht : IsPullMeromorphicFamily f L s g t)
     (i j : ι) {A' : Y.Opens} (hi : A' ≤ A i) (hj : A' ≤ A j) (w : Γ(Y, A'))
-    (hw : (totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hi).op (g i)
+    (hw : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hi).op (g i)
       = HSMul.hSMul
           (α := (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology Y)
             Y.sheaf).obj.obj (op A'))
-          w ((totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hj).op (g j)))
+          w ((AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hj).op (g j)))
     (hpi : ((f ⁻¹ᵁ A' : X.Opens) : Opens X.toRingedSpace.carrier) ≤ (f ⁻¹ᵁ A i : X.Opens))
     (hpj : ((f ⁻¹ᵁ A' : X.Opens) : Opens X.toRingedSpace.carrier) ≤ (f ⁻¹ᵁ A j : X.Opens)) :
     L.val.restrictₛₗ (homOfLE hpi).op (t i)
@@ -210,18 +210,18 @@ theorem restrictₛₗ_eq_smul_of_isPullMeromorphicFamily
             (homOfLE hj).op (t j)) := by
     have hnu : ∀ (k : ι) (h : A' ≤ A k),
         ((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).map
-            (toMeromorphicSectionSheafAsModule X L)).val.app (op A')
+            (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L)).val.app (op A')
             (((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).obj L).val.restrictₛₗ
               (homOfLE h).op (t k))
           = ((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).obj
-              (meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE h).op
+              (AlgebraicGeometry.meromorphicSectionSheafAsModule X L)).val.restrictₛₗ (homOfLE h).op
               (((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).map
-                (toMeromorphicSectionSheafAsModule X L)).val.app (op (A k)) (t k)) :=
+                (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L)).val.app (op (A k)) (t k)) :=
       fun _ _ => PresheafOfModules.naturality_apply _ _ _
     have hsnu : ∀ x : ((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).obj L).val.obj
           (op A'),
         ((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).map
-            (toMeromorphicSectionSheafAsModule X L)).val.app (op A')
+            (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L)).val.app (op A')
             (HSMul.hSMul (α := (Stacks.Sheaves.Differentials.ringSheaf (J :=
               Opens.grothendieckTopology Y)
               Y.sheaf).obj.obj (op A')) w x)
@@ -229,11 +229,11 @@ theorem restrictₛₗ_eq_smul_of_isPullMeromorphicFamily
             Opens.grothendieckTopology Y)
               Y.sheaf).obj.obj (op A')) w
               (((_root_.SheafOfModules.pushforward f.toRingCatSheafHom).map
-                (toMeromorphicSectionSheafAsModule X L)).val.app (op A') x) :=
+                (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L)).val.app (op A') x) :=
       fun _ => map_smul _ _ _
     refine CategoryTheory.SheafOfModules.app_injective_of_mono
-      (mono_pushforward_map f (toMeromorphicSectionSheafAsModule X L)
-        (mono_toMeromorphicSectionSheafAsModule X L hL)) (op A') ?_
+      (mono_pushforward_map f (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L)
+        (AlgebraicGeometry.mono_toMeromorphicSectionSheafAsModule X L hL)) (op A') ?_
     rw [hnu i hi, ← ht i,
       restrictₛₗ_pullbackMeromorphicMul_eq_smul f L s (g i) (g j) hi hj w hw, ht j,
       ← hnu j hj, ← hsnu]
@@ -253,11 +253,11 @@ theorem forall_mem_generatingLocus_iff_of_isPullMeromorphicFamily
       x ∈ generatingLocus L (t i) → x ∈ generatingLocus L (t j) →
       ∃ (A' : Y.Opens) (hxA : f.base x ∈ A') (hi : A' ≤ A i) (hj : A' ≤ A j) (w : Γ(Y, A')),
         IsUnit (Y.presheaf.germ A' (f.base x) hxA w) ∧
-          (totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hi).op (g i)
+          (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hi).op (g i)
             = HSMul.hSMul (α := (Stacks.Sheaves.Differentials.ringSheaf (J :=
               Opens.grothendieckTopology Y)
                 Y.sheaf).obj.obj (op A')) w
-                ((totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hj).op (g j))) :
+                ((AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hj).op (g j))) :
     ∀ (i j : ι) (x : X.toRingedSpace.carrier),
       x ∈ generatingLocus L (t i) → x ∈ generatingLocus L (t j) →
       ∀ z : X.toRingedSpace.carrier, f.base z = f.base x →
@@ -294,11 +294,11 @@ theorem exists_chart_nonempty_generatorSections_of_isPullMeromorphicFamily
       x ∈ generatingLocus L (t i) → x ∈ generatingLocus L (t j) →
       ∃ (A' : Y.Opens) (hxA : f.base x ∈ A') (hi : A' ≤ A i) (hj : A' ≤ A j) (w : Γ(Y, A')),
         IsUnit (Y.presheaf.germ A' (f.base x) hxA w) ∧
-          (totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hi).op (g i)
+          (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hi).op (g i)
             = HSMul.hSMul (α := (Stacks.Sheaves.Differentials.ringSheaf (J :=
               Opens.grothendieckTopology Y)
                 Y.sheaf).obj.obj (op A')) w
-                ((totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hj).op (g j)))
+                ((AlgebraicGeometry.totalQuotientSheafAsModule Y).val.restrictₛₗ (homOfLE hj).op (g j)))
     (hfiber : ∀ y : Y, Nonempty (f.fiber y))
     (hfinite : QuasiCompact f ∨ LocallyOfFiniteType f) :
     ∃ chart : Y → Y.Opens, (∀ y, y ∈ chart y) ∧

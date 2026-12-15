@@ -52,6 +52,7 @@ in the same spelling (`Crystalline.envelopeZeroCompletedRingEquiv`,
 * [Stacks Project, Lemma 60.17.5, Tag 07L2](https://stacks.math.columbia.edu/tag/07L2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -63,8 +64,8 @@ attribute [local instance high]
 
 universe u
 
-open CategoryTheory Simplicial DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory Simplicial _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 namespace Crystalline
 
@@ -85,7 +86,7 @@ the divided power polynomial algebra taken over `Crystalline.envelopeZeroDPRing`
 `Crystalline.envelopeDegreePolynomialAlgHom`. -/
 def envelopeZeroPolynomialAlgHom (b : ℕ) :
     (envelopeDPAlgebra s f).carrier b →ₐ[s.A]
-      setIndexedDividedPowerPolynomialAlgebra (envelopeZeroDPRing s f) (ι × Fin b) where
+      DividedPowers.setIndexedDividedPowerPolynomialAlgebra (envelopeZeroDPRing s f) (ι × Fin b) where
   toFun x := envelopeDegreePolynomialAlgHom s f b x
   map_one' := map_one (envelopeDegreePolynomialAlgHom s f b)
   map_mul' x y := map_mul (envelopeDegreePolynomialAlgHom s f b) x y
@@ -95,7 +96,7 @@ def envelopeZeroPolynomialAlgHom (b : ℕ) :
 
 /-- The inverse of `Crystalline.envelopeZeroPolynomialAlgHom`. -/
 def envelopeZeroPolynomialSymmAlgHom (b : ℕ) :
-    setIndexedDividedPowerPolynomialAlgebra (envelopeZeroDPRing s f) (ι × Fin b) →ₐ[s.A]
+    DividedPowers.setIndexedDividedPowerPolynomialAlgebra (envelopeZeroDPRing s f) (ι × Fin b) →ₐ[s.A]
       (envelopeDPAlgebra s f).carrier b where
   toFun y := envelopeDegreePolynomialSymmAlgHom s f b y
   map_one' := map_one (envelopeDegreePolynomialSymmAlgHom s f b)
@@ -107,7 +108,7 @@ def envelopeZeroPolynomialSymmAlgHom (b : ℕ) :
 /-- The identification of the degree `b` is a divided power morphism. -/
 theorem envelopeZeroPolynomialAlgHom_isDPMorphism (b : ℕ) :
     DividedPowers.IsDPMorphism ((envelopeDPAlgebra s f).dividedPowers b)
-      (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
       (envelopeZeroPolynomialAlgHom s f b).toRingHom :=
   ⟨(envelopeDegreePolynomialAlgHom_isDPMorphism s f b).ideal_comp,
     fun a ha => (envelopeDegreePolynomialAlgHom_isDPMorphism s f b).dpow_comp a ha⟩
@@ -115,7 +116,7 @@ theorem envelopeZeroPolynomialAlgHom_isDPMorphism (b : ℕ) :
 /-- Its inverse is a divided power morphism. -/
 theorem envelopeZeroPolynomialSymmAlgHom_isDPMorphism (b : ℕ) :
     DividedPowers.IsDPMorphism
-      (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
       ((envelopeDPAlgebra s f).dividedPowers b)
       (envelopeZeroPolynomialSymmAlgHom s f b).toRingHom :=
   ⟨(envelopeDegreePolynomialSymmAlgHom_isDPMorphism s f b).ideal_comp,
@@ -130,7 +131,7 @@ theorem envelopeZeroPolynomialSymmAlgHom_comp (b : ℕ) :
 /-- The identification after the inverse is the identity. -/
 theorem envelopeZeroPolynomialAlgHom_comp_symm (b : ℕ) :
     AlgHom.id s.A
-        (setIndexedDividedPowerPolynomialAlgebra (envelopeZeroDPRing s f) (ι × Fin b)) =
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra (envelopeZeroDPRing s f) (ι × Fin b)) =
       (envelopeZeroPolynomialAlgHom s f b).comp (envelopeZeroPolynomialSymmAlgHom s f b) :=
   AlgHom.ext fun y ↦ ((envelopeDegreePolynomialEquiv s f b).apply_symm_apply y).symm
 
@@ -197,7 +198,7 @@ isomorphic**, by `Crystalline.completedFormsDPIso` at `Crystalline.envelopeZeroP
 -/
 def envelopeZeroFormsDPIso (b : ℕ) :
     CompletedFormsDPIso s.p s.A ((envelopeDPAlgebra s f).dividedPowers b)
-      (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)) :=
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)) :=
   completedFormsDPIso s.p s.A _ _ (envelopeZeroPolynomialAlgHom s f b)
     (envelopeZeroPolynomialSymmAlgHom s f b)
     (envelopeZeroPolynomialAlgHom_isDPMorphism s f b)
@@ -217,7 +218,7 @@ identification of the degree `b`. -/
 theorem envelopeZeroFormsEquiv_apply (b a : ℕ) (x : (envelopeDPAlgebra s f).forms s.p a b) :
     envelopeZeroFormsEquiv s f b a x =
       completedMapDifferentialForms s.p s.A ((envelopeDPAlgebra s f).dividedPowers b)
-        (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
         (envelopeZeroPolynomialAlgHom s f b)
         (envelopeZeroPolynomialAlgHom_isDPMorphism s f b) a x := by
   unfold envelopeZeroFormsEquiv envelopeZeroFormsDPIso
@@ -229,7 +230,7 @@ theorem envelopeZeroFormsEquiv_symm_apply (b a : ℕ)
       (ι × Fin b) s.p a) :
     (envelopeZeroFormsEquiv s f b a).symm y =
       completedMapDifferentialForms s.p s.A
-        (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
         ((envelopeDPAlgebra s f).dividedPowers b)
         (envelopeZeroPolynomialSymmAlgHom s f b)
         (envelopeZeroPolynomialSymmAlgHom_isDPMorphism s f b) a y := by
@@ -286,13 +287,13 @@ theorem envelopeZeroFormsEquiv_differential (b : ℕ)
     (r : (envelopeDPAlgebra s f).completedRing s.p b) :
     envelopeZeroFormsEquiv s f b 1 ((envelopeDPAlgebra s f).differential s.p b r) =
       completedFormsDifferential s.p s.A
-        (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
         (envelopeZeroCompletedRingEquiv s f b r) := by
   refine (envelopeZeroFormsEquiv_apply s f b 1 _).trans ?_
   rw [envelopeZeroCompletedRingEquiv_apply]
   exact completedMapDifferentialForms_completedFormsDifferential s.p s.A
     ((envelopeDPAlgebra s f).dividedPowers b)
-    (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
     (envelopeZeroPolynomialAlgHom s f b) (envelopeZeroPolynomialAlgHom_isDPMorphism s f b) r
 
 /-- **The transition of the forms along `σ_b` is the comparison `ψ̂` of
@@ -307,7 +308,7 @@ theorem envelopeZeroFormsEquiv_formsMapCompleted_const (b a : ℕ)
   refine (envelopeZeroFormsEquiv_apply s f b a _).trans ?_
   refine ((completedMapDifferentialForms_eq_comp s.p s.A
     ((envelopeDPAlgebra s f).dividedPowers 0) ((envelopeDPAlgebra s f).dividedPowers b)
-    (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b))
     ((envelopeDPAlgebra s f).map (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0))
     (envelopeZeroPolynomialAlgHom s f b)
     (DividedPowerPolynomial.coefficientAlgHom s.A (envelopeZeroDPRing s f) (ι × Fin b))
@@ -324,7 +325,7 @@ theorem envelopeZeroFormsEquiv_wedge (b a : ℕ)
     (x : (envelopeDPAlgebra s f).forms s.p a b) (y : (envelopeDPAlgebra s f).forms s.p 1 b) :
     envelopeZeroFormsEquiv s f b (a + 1) ((envelopeDPAlgebra s f).wedge s.p b a x y) =
       completedDividedPowerWedge s.p s.A
-        (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)) a
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)) a
         (envelopeZeroFormsEquiv s f b a x) (envelopeZeroFormsEquiv s f b 1 y) :=
   (envelopeZeroFormsDPIso s f b).wedge a x y
 
@@ -332,7 +333,7 @@ theorem envelopeZeroFormsEquiv_wedge (b a : ℕ)
 theorem envelopeZeroFormsEquiv_deRham (b a : ℕ) (x : (envelopeDPAlgebra s f).forms s.p a b) :
     envelopeZeroFormsEquiv s f b (a + 1) ((envelopeDPAlgebra s f).deRham s.p b a x) =
       completedDividedPowerDeRham s.p s.A
-        (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)) a
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)) a
         (envelopeZeroFormsEquiv s f b a x) :=
   (envelopeZeroFormsDPIso s f b).deRham a x
 
@@ -416,7 +417,7 @@ theorem envelopeZeroFormsMapₛₗ_coprojectionFormsMap (b i : ℕ)
 
 variable (hbeta : ∀ (b : ℕ) (x : (envelopeDPAlgebra s f).completedRing s.p b) (m : V.carrier 0),
     letI := (envelopeDPAlgebra s f).coprojectionAlgebra s.p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := (envelopeDPAlgebra s f).completedRing s.p b) s.p)
+    beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := (envelopeDPAlgebra s f).completedRing s.p b) s.p)
         ((envelopeDPAlgebra s f).completedRing s.p b ⊗[(envelopeDPAlgebra s f).completedRing s.p 0]
           V.carrier 0) (x ⊗ₜ[(envelopeDPAlgebra s f).completedRing s.p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
@@ -476,7 +477,7 @@ theorem envelopeRowEquiv_differential (b i : ℕ)
       (ι × Fin b) s.p)
     (dB := (envelopeDPAlgebra s f).differential s.p b)
     (d' := completedFormsDifferential s.p s.A
-      (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)))
     (dD := DividedPowerPolynomial.completedPolynomialFormsDifferential s.A
       (envelopeZeroDPRing s f) (ι × Fin b) s.p)
     (nabla := nabla)
@@ -500,9 +501,9 @@ theorem envelopeRowEquiv_differential (b i : ℕ)
     (deRhamB := (envelopeDPAlgebra s f).deRham s.p b)
     (hleibB := (envelopeDPAlgebra s f).isGradedLeibniz s.p b)
     (wedge' := completedDividedPowerWedge s.p s.A
-      (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)))
     (deRham' := completedDividedPowerDeRham s.p s.A
-      (setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeZeroDPRing s f) (ι × Fin b)))
     (hleib' := isGradedLeibniz_completedDividedPower s.p s.A _)
     (hfwedge := envelopeZeroFormsEquiv_wedge s f b)
     (hfdeRham := envelopeZeroFormsEquiv_deRham s f b)
@@ -592,3 +593,5 @@ theorem quasiIso_baseChangePair_rowFromZeroHom (b : ℕ) :
 end EnvelopeRows
 
 end Crystalline
+end
+end Stacks

@@ -49,9 +49,11 @@ length, and `ENat.toNat` records those finite values before coercion to `ℚ`.
 
 @[expose] public section
 
-open CategoryTheory Filter Polynomial
+namespace Stacks
+open CategoryTheory Filter _root_.Polynomial
 
 namespace Ideal
+open scoped _root_.Ideal
 
 open scoped TensorProduct ExteriorAlgebra
 
@@ -605,7 +607,7 @@ theorem hilbertSamuelMultiplicity_eq_alternatingSum_koszulHomology_length
     (I : Ideal A) (r : ℕ) (f : Fin r → A) (M : Type*)
     [AddCommGroup M] [Module A M] [Module.Finite A M]
     (hI : IsIdealOfDefinition I) (hf : I = Ideal.span (Set.range f)) :
-    I.hilbertSamuelMultiplicity M r =
+    (hilbertSamuelMultiplicity I M r) =
       ∑ i : Fin (r + 1), (-1 : ℚ) ^ (i : ℕ) *
         ((Module.length A ((Koszul.seqComplexTensor f M).homology (i : ℕ))).toNat : ℚ) := by
   classical
@@ -633,3 +635,4 @@ theorem hilbertSamuelMultiplicity_eq_alternatingSum_koszulHomology_length
       (Module.length A ((Koszul.seqComplexTensor f M).homology n)).toNat) (r + 1)).symm
 
 end Ideal
+end Stacks

@@ -100,9 +100,10 @@ modules live in a single universe `u`, following the bundled encoding of Tag 09J
   `δ`-functor is [Tag 0150](https://stacks.math.columbia.edu/tag/0150).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe u
 
@@ -270,7 +271,7 @@ theorem shortExact_map_coneDescSequence (hS : S.ShortExact) :
 /-- **The comparison `C(f) ⟶ M` of a short exact sequence is a quasi-isomorphism.** -/
 theorem quasiIso_coneDescShortComplex (hS : S.ShortExact) :
     QuasiIso ((forgetToCochainComplex A).map (coneDescShortComplex S)) :=
-  (shortExact_map_coneDescSequence S hS).quasiIso_g_of_acyclic_X₁ (acyclic_coneObject_id S.X₁)
+  (CategoryTheory.ShortComplex.ShortExact.quasiIso_g_of_acyclic_X₁ (shortExact_map_coneDescSequence S hS) (acyclic_coneObject_id S.X₁))
 
 /-- The comparison `C(f) ⟶ M` of a short exact sequence represents a quasi-isomorphism of the
 homotopy category. -/
@@ -330,8 +331,8 @@ with `p ∘ q⁻¹` in `DifferentialGradedModule.canonicalDeltaFunctorStructure_
 Tag 09L0 read through the sign dictionary; the statement in the Stacks project's own convention,
 with `δ = - p ∘ q⁻¹`, is `DifferentialGradedModule.exists_deltaFunctorStructure_δ_eq_neg`. -/
 def canonicalDeltaFunctorStructure (A : DifferentialGradedAlgebra R) :
-    (toDerivedCategory A).DeltaFunctorStructure (DifferentialGradedModule A)
-      (derivedCategory A) where
+    (CategoryTheory.Functor.DeltaFunctorStructure (G := (toDerivedCategory A)) (DifferentialGradedModule A)
+      (derivedCategory A)) where
   δ hS := shortExactδ hS
   distinguished {S} hS := by
     have hiso := isIso_toDerivedCategory_map_coneDescShortComplex S hS
@@ -416,3 +417,4 @@ end DeltaFunctor
 end DifferentialGradedModule
 
 end
+end Stacks

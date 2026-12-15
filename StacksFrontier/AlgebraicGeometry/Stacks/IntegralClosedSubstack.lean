@@ -52,15 +52,17 @@ does not depend on it.
 * [Stacks Project, Tag 0509](https://stacks.math.columbia.edu/tag/0509)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **An integral closed substack** of an algebraic stack `𝒳` over `S`: a strictly full
@@ -168,3 +170,4 @@ theorem integralClosedSubstackEquiv_apply (hd : IsDecent B S hS 𝒳.val)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

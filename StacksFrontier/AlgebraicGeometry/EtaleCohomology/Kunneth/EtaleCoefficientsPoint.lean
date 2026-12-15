@@ -141,7 +141,7 @@ variable (Λ : Type (u + 1)) [CommRing Λ]
 
 /-- **The point ringed by `Λ`**: the one-point site with the chaotic topology and constant
 structure sheaf `Λ`. -/
-abbrev pointRingedTopos : RingedSite.{u + 1, u + 1, u + 1} :=
+abbrev pointRingedTopos : AlgebraicGeometry.RingedSite.{u + 1, u + 1, u + 1} :=
   Stacks.PointRingedSite.site Λ
 
 /-- Sheaves of sets on the point are sets. -/
@@ -228,7 +228,7 @@ def toPointStructureMap :
       (ringedTopos Λ X).O).inv
 
 /-- **The structure morphism `π : (X_étale, Λ̲) ⟶ (pt, Λ)` of ringed topoi.** -/
-def toPoint : RingedToposHom (ringedTopos Λ X) (pointRingedTopos Λ) where
+def toPoint : AlgebraicGeometry.RingedToposHom (ringedTopos Λ X) (pointRingedTopos Λ) where
   toToposHom := toPointTopos Λ X
   fSharp := toPointStructureMap Λ X
 

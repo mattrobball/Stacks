@@ -35,7 +35,7 @@ sheafification.
 Not an instance: Mathlib's plus construction gives this instance; see the module docstring. -/
 theorem hasSheafifyOverOpen {X : RingedSpace.{u, u}} (W : Opens X.carrier) :
     HasSheafify ((Opens.grothendieckTopology X.carrier).over W) AddCommGrpCat.{u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat ((Opens.grothendieckTopology X.carrier).over W)
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat ((Opens.grothendieckTopology X.carrier).over W)
 
 /-- On a slice of the site of opens of a ringed space the weak equivalences of abelian sheaves
 are the locally bijective maps.

@@ -80,39 +80,42 @@ comparison of Tag 01CI, which holds always.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace SheafOfModules.GradedAlgebra
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace SheafOfModules.GradedAlgebra
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The exterior algebra of a sheaf of modules on a scheme, as a sheaf of graded algebras. -/
-noncomputable def exteriorAlgebra {X : Scheme.{u}} (F : X.Modules) :
+noncomputable def exteriorAlgebra {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     SheafOfModules.GradedAlgebra.{u, u} (Stacks.RingedSpace.structureRingSheaf X.toRingedSpace) :=
   (SheafOfModules.algebras _ F).exterior
 
 /-- The degree-`n` exterior power `⋀ⁿ F` of a sheaf of modules on a scheme. -/
 @[ega "0 4.1.5" "special case"]
-noncomputable abbrev exteriorPower {X : Scheme.{u}} (F : X.Modules) (n : ℤ) : X.Modules :=
+noncomputable abbrev exteriorPower {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (n : ℤ) : X.Modules :=
   (exteriorAlgebra F).piece n
 
 /-- The degree-one generator of the exterior algebra of a sheaf of modules on a scheme. -/
-noncomputable def exteriorGenerator {X : Scheme.{u}} (F : X.Modules) :
+noncomputable def exteriorGenerator {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     F ⟶ (exteriorAlgebra F).piece 1 :=
   (SheafOfModules.algebras _ F).exteriorGenerator
 
 /-- The exterior algebra of a sheaf of modules on a scheme has the universal property of the
 exterior algebra: its degree-one generator has square zero, and it is initial among sheaves of
 graded algebras with a square-zero degree-one generator. -/
-theorem isExteriorAlgebra_exteriorAlgebra {X : Scheme.{u}} (F : X.Modules) :
+theorem isExteriorAlgebra_exteriorAlgebra {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     (exteriorAlgebra F).IsExteriorAlgebra (exteriorGenerator F) :=
   (SheafOfModules.algebras _ F).exterior_isExteriorAlgebra
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X' X S' S : Scheme.{u}}
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The algebra `Ω^•_{X/S}` of relative differential forms of a morphism of schemes: the
 exterior algebra of its sheaf of relative differentials. -/
@@ -133,7 +136,7 @@ unital homomorphism extending the canonical map on relative differentials of Tag
 noncomputable def relativeDifferentialFormsComparison (hcomm : f ≫ p = p' ≫ g) :
     SheafOfModules.GradedAlgebra.UnitalHom
       (Scheme.Modules.exteriorAlgebra
-        ((Scheme.Modules.pullback f).obj (relativeDifferentials p)))
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p)))
       (relativeDifferentialFormsAlgebra p') :=
   (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).desc _
     (relativeDifferentialsMap f p p' g hcomm ≫
@@ -145,7 +148,7 @@ algebras is the canonical map on relative differentials of Tag 01UV. -/
 @[stacks 0FLV "canonical map in degree one"]
 theorem relativeDifferentialFormsComparison_generator (hcomm : f ≫ p = p' ≫ g) :
     Scheme.Modules.exteriorGenerator
-          ((Scheme.Modules.pullback f).obj (relativeDifferentials p)) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p)) ≫
         (relativeDifferentialFormsComparison f p p' g hcomm).app 1 =
       relativeDifferentialsMap f p p' g hcomm ≫
         Scheme.Modules.exteriorGenerator (relativeDifferentials p') :=
@@ -158,7 +161,7 @@ theorem isIso_relativeDifferentialFormsComparison_app (hcomm : f ≫ p = p' ≫ 
     (hc : IsIso (relativeDifferentialsMap f p p' g hcomm)) (n : ℤ) :
     IsIso ((relativeDifferentialFormsComparison f p p' g hcomm).app n) :=
   (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
-      ((Scheme.Modules.pullback f).obj (relativeDifferentials p))).isIso_desc_app
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p))).isIso_desc_app
     (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials p'))
     (relativeDifferentialsMap f p p' g hcomm) hc _ n
 
@@ -168,15 +171,15 @@ schemes: the comparison of Tag 01CI followed by the degree-`n` component of the 
 exterior algebras. -/
 @[stacks 07HX "the linearized canonical map on differential forms"]
 noncomputable def relativeDifferentialFormsMap (hcomm : f ≫ p = p' ≫ g) (n : ℤ) :
-    (Scheme.Modules.pullback f).obj (relativeDifferentialForms p n) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentialForms p n) ⟶
       relativeDifferentialForms p' n :=
   ((Stacks.PullbackExteriorAlgebra.exteriorAlgebraPullbackIso f.toLRSHom.toShHom
         (relativeDifferentialFormsAlgebra p)
         (Scheme.Modules.exteriorGenerator (relativeDifferentials p))
         (Scheme.Modules.exteriorAlgebra
-          ((Scheme.Modules.pullback f).obj (relativeDifferentials p)))
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p)))
         (Scheme.Modules.exteriorGenerator
-          ((Scheme.Modules.pullback f).obj (relativeDifferentials p)))
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials p)))
         (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials p))
         (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)).app n).hom ≫
     (relativeDifferentialFormsComparison f p p' g hcomm).app n
@@ -191,3 +194,4 @@ theorem isIso_relativeDifferentialFormsMap (hcomm : f ≫ p = p' ≫ g)
     (isIso_relativeDifferentialFormsComparison_app f p p' g hcomm hc n)
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

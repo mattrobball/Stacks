@@ -33,15 +33,17 @@ object has the same underlying scheme as the affine object above, by Yoneda; so 
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **Affineness reflects along enlarging the big fppf site.** A morphism of algebraic spaces
@@ -82,8 +84,8 @@ theorem isAffineHom_of_isAffineHom_changeBigSite {X Y : AlgebraicSpaces B S hS} 
       (ObjectProperty.ι (fun G => IsAlgebraicSpace B' S hS' G)).mapIso (F.mapIso eP) ≪≫ e
   let eTW : i.obj T ≅ (BigAffineFppf.inclusion B' S hS').obj W' :=
     Yoneda.fullyFaithful.preimageIso eY
-  have hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
-    @IsAffine.of_isIso _ _ ((BigFppfOver.toScheme B' S hS').mapIso eTW).hom (Iso.isIso_hom _)
+  have hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+    @AlgebraicGeometry.IsAffine.of_isIso _ _ ((BigFppfOver.toScheme B' S hS').mapIso eTW).hom (Iso.isIso_hom _)
       W'.property
   let W : BigAffineFppf B S hS := ⟨T, hTaff⟩
   refine ⟨W, eT.hom ≫ pullback.fst f.hom g,
@@ -96,3 +98,4 @@ theorem isAffineHom_of_isAffineHom_changeBigSite {X Y : AlgebraicSpaces B S hS} 
 end AlgebraicGeometry
 
 end
+end Stacks

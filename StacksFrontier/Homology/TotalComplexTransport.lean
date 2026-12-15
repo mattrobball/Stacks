@@ -53,6 +53,7 @@ The bifunctor comparison is taken as a family of isomorphisms together with its 
 squares, rather than as a natural isomorphism of curried functors.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category Limits Preadditive
@@ -60,6 +61,7 @@ open CategoryTheory Category Limits Preadditive
 universe v v' u u'
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {D : Type u} {D' : Type u'} [Category.{v} D] [Category.{v'} D']
   [Preadditive D] [Preadditive D']
@@ -212,6 +214,7 @@ public theorem totalMap_naturality {L : HomologicalComplex₂ D c₁ c₂} [L.Ha
 end HomologicalComplex₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe vA vB vA' vB' uA uB uA' uB'
 
@@ -449,3 +452,4 @@ end Components
 end CategoryTheory.Functor
 
 end
+end Stacks

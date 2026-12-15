@@ -202,7 +202,7 @@ theorem resTop_globalSection_powSec {d : ℕ} (a s : powSections L d) {U : X.Ope
             (mulMap a (d * k) ≫ powCongr L (Nat.add_comm d (d * k))).app ⊤
               (globalSection X _ (powSec L t k)) := by
         intro t
-        rw [← mul_comm' a (powSec L t k), globalSection_comp, Scheme.Modules.Hom.comp_app]
+        rw [← GradedSections.mul_comm' a (powSec L t k), globalSection_comp, Scheme.Modules.Hom.comp_app]
         rfl
       have hinner : resTop U (globalSection X _ (mul (powSec L s k) a))
           = f ^ k • resTop U (globalSection X _ (mul (powSec L a k) a)) := by

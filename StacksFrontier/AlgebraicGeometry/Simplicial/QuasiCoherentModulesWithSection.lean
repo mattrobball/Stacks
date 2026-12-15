@@ -81,23 +81,25 @@ both forms are kept.
 * [Stacks Project, Tag 07TL](https://stacks.math.columbia.edu/tag/07TL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace QuasicoherentDescentData
 
 /-- Restriction of quasi-coherent descent data along the identity morphism of a family is the
 identity functor. This is the transfer to quasi-coherent components of
 `CategoryTheory.Pseudofunctor.DescentData.pullFunctorIdIso`. -/
-def pullFunctorIdIso {U : Scheme.{u}} (𝒰 : PreZeroHypercover.{w} U) :
-    pullFunctor (PreZeroHypercover.HomOver.id 𝒰) ≅ 𝟭 (QuasicoherentDescentData 𝒰.f) := by
+def pullFunctorIdIso {U : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{w} U) :
+    pullFunctor (CategoryTheory.PreZeroHypercover.HomOver.id 𝒰) ≅ 𝟭 (QuasicoherentDescentData 𝒰.f) := by
   let e := Pseudofunctor.DescentData.pullFunctorIdIso
     (F := modulePullbackPseudofunctor) (f := 𝒰.f) U
   let ι𝒰 := ObjectProperty.ι (fun D : modulePullbackPseudofunctor.DescentData 𝒰.f ↦
@@ -107,18 +109,18 @@ def pullFunctorIdIso {U : Scheme.{u}} (𝒰 : PreZeroHypercover.{w} U) :
       (P := fun D : modulePullbackPseudofunctor.DescentData 𝒰.f ↦
         ∀ i, (D.obj i).IsQuasicoherent)
       (e.app (ι𝒰.obj D)) :
-        (pullFunctor (PreZeroHypercover.HomOver.id 𝒰)).obj D ≅ D))
+        (pullFunctor (CategoryTheory.PreZeroHypercover.HomOver.id 𝒰)).obj D ≅ D))
     fun φ ↦ ObjectProperty.hom_ext _ (e.hom.naturality (ι𝒰.map φ))
 
 end QuasicoherentDescentData
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A section `σ` of `f : X ⟶ S`, read as a morphism from the one-element identity family of `S`
 to the one-element family `{f}`, lying over the identity of `S`. -/
 def sectionFamilyHom (f : X ⟶ S) (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S) :
-    (PreZeroHypercover.singleton.{0} (𝟙 S)).HomOver
-      (PreZeroHypercover.singleton.{0} f) (𝟙 S) where
+    (CategoryTheory.PreZeroHypercover.HomOver (PreZeroHypercover.singleton.{0} (𝟙 S))
+      (PreZeroHypercover.singleton.{0} f) (𝟙 S)) where
   s₀ _ := PUnit.unit
   h₀ _ := σ
   w₀ _ := hσ.trans (Category.id_comp _).symm
@@ -135,25 +137,25 @@ theorem isEquivalence_pullFunctor_toTrivialFamily_of_section
   let η : 𝟭 (QuasicoherentDescentData (PreZeroHypercover.singleton.{0} (𝟙 S)).f) ≅
       QuasicoherentDescentData.pullFunctor Φ ⋙ QuasicoherentDescentData.pullFunctor Ψ :=
     (QuasicoherentDescentData.pullFunctorIdIso _).symm ≪≫
-      QuasicoherentDescentData.pullFunctorIsoOfEq (PreZeroHypercover.HomOver.id _)
+      QuasicoherentDescentData.pullFunctorIsoOfEq (CategoryTheory.PreZeroHypercover.HomOver.id _)
         (Ψ.comp Φ hk) rfl ≪≫
       (QuasicoherentDescentData.pullFunctorCompIso Ψ Φ hk).symm
   let ε : QuasicoherentDescentData.pullFunctor Ψ ⋙ QuasicoherentDescentData.pullFunctor Φ ≅
       𝟭 (QuasicoherentDescentData (PreZeroHypercover.singleton.{0} f).f) :=
     QuasicoherentDescentData.pullFunctorCompIso Φ Ψ hk ≪≫
       QuasicoherentDescentData.pullFunctorIsoOfEq (Φ.comp Ψ hk)
-        (PreZeroHypercover.HomOver.id _) rfl ≪≫
+        (CategoryTheory.PreZeroHypercover.HomOver.id _) rfl ≪≫
       QuasicoherentDescentData.pullFunctorIdIso _
   exact (CategoryTheory.Equivalence.mk _ _ η ε).isEquivalence_functor
 
 /-- The canonical descent functor of the one-element identity family of a scheme is an
 equivalence: the family is a Zariski covering, so both halves of Stacks 023E apply. -/
-theorem isEquivalence_canonicalDescentFunctor_identitySingleton (S : Scheme.{u}) :
+theorem isEquivalence_canonicalDescentFunctor_identitySingleton (S : AlgebraicGeometry.Scheme.{u}) :
     (canonicalDescentFunctor (PreZeroHypercover.singleton.{0} (𝟙 S)).f).IsEquivalence := by
-  have : ∀ i, IsOpenImmersion ((PreZeroHypercover.singleton.{0} (𝟙 S)).f i) :=
-    fun _ ↦ inferInstanceAs (IsOpenImmersion (𝟙 S))
-  have hcov : ⨆ i, Scheme.Hom.opensRange ((PreZeroHypercover.singleton.{0} (𝟙 S)).f i) = ⊤ := by
-    change (⨆ _ : PUnit.{1}, Scheme.Hom.opensRange (𝟙 S)) = ⊤
+  have : ∀ i, AlgebraicGeometry.IsOpenImmersion ((PreZeroHypercover.singleton.{0} (𝟙 S)).f i) :=
+    fun _ ↦ inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 S))
+  have hcov : ⨆ i, AlgebraicGeometry.Scheme.Hom.opensRange ((PreZeroHypercover.singleton.{0} (𝟙 S)).f i) = ⊤ := by
+    change (⨆ _ : PUnit.{1}, AlgebraicGeometry.Scheme.Hom.opensRange (𝟙 S)) = ⊤
     simp only [iSup_const]
     ext x
     simp
@@ -192,8 +194,8 @@ def quasicoherentDescentEquivalenceOfSection
 /-- If a family generates an fpqc covering sieve, the canonical descent functor of Stacks 023D
 is an equivalence: quasi-coherent modules are a stack for the fpqc topology. -/
 theorem isEquivalence_canonicalDescentFunctor_of_sieve_mem_fpqcTopology
-    {I : Type v} {Y : I → Scheme.{u}} {g : ∀ i, Y i ⟶ S}
-    (hg : Sieve.ofArrows Y g ∈ Scheme.fpqcTopology.{u} S) :
+    {I : Type v} {Y : I → AlgebraicGeometry.Scheme.{u}} {g : ∀ i, Y i ⟶ S}
+    (hg : Sieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fpqcTopology.{u} S) :
     (canonicalDescentFunctor g).IsEquivalence :=
   Stacks.Descent.isEquivalence_canonicalDescentFunctor
     (Stacks.Descent.nonempty_fullyFaithful_canonicalDescentFunctor_of_isPrestack_of_sieve_mem hg)
@@ -202,12 +204,12 @@ theorem isEquivalence_canonicalDescentFunctor_of_sieve_mem_fpqcTopology
 /-- A morphism which admits a section fpqc locally on its target generates an fpqc covering
 sieve on its own: every member of the fpqc covering family factors through it. -/
 theorem sieve_ofArrows_singleton_mem_fpqcTopology_of_fpqcLocalSection
-    (f : X ⟶ S) {I : Type v} {T : I → Scheme.{u}} (p : ∀ i, T i ⟶ S)
-    (hp : Presieve.ofArrows T p ∈ Scheme.fpqcPrecoverage.{u} S)
+    (f : X ⟶ S) {I : Type v} {T : I → AlgebraicGeometry.Scheme.{u}} (p : ∀ i, T i ⟶ S)
+    (hp : Presieve.ofArrows T p ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
     (s : ∀ i, T i ⟶ X) (hs : ∀ i, s i ≫ f = p i) :
     Sieve.ofArrows (PreZeroHypercover.singleton.{0} f).X
-      (PreZeroHypercover.singleton.{0} f).f ∈ Scheme.fpqcTopology.{u} S := by
-  refine Scheme.fpqcTopology.superset_covering ?_ (Precoverage.generate_mem_toGrothendieck hp)
+      (PreZeroHypercover.singleton.{0} f).f ∈ AlgebraicGeometry.Scheme.fpqcTopology.{u} S := by
+  refine AlgebraicGeometry.Scheme.fpqcTopology.superset_covering ?_ (Precoverage.generate_mem_toGrothendieck hp)
   rw [Sieve.generate_le_iff]
   rintro Z q ⟨i⟩
   exact ⟨X, s i, f, ⟨PUnit.unit⟩, hs i⟩
@@ -220,8 +222,8 @@ the simplicial scheme `(X/S)_•` of Stacks 024A. -/
 in descent-data form as above, its identification with QCoh(((X/S)_bullet)_Zar) being the cited \
 07TJ together with 07TH, and 07TJ is absent here"]
 def quasicoherentDescentEquivalenceOfFpqcLocalSection
-    (f : X ⟶ S) {I : Type v} {T : I → Scheme.{u}} (p : ∀ i, T i ⟶ S)
-    (hp : Presieve.ofArrows T p ∈ Scheme.fpqcPrecoverage.{u} S)
+    (f : X ⟶ S) {I : Type v} {T : I → AlgebraicGeometry.Scheme.{u}} (p : ∀ i, T i ⟶ S)
+    (hp : Presieve.ofArrows T p ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
     (s : ∀ i, T i ⟶ X) (hs : ∀ i, s i ≫ f = p i) :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ≌
       QuasicoherentDescentData (PreZeroHypercover.singleton.{0} f).f :=
@@ -234,3 +236,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

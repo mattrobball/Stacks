@@ -195,7 +195,7 @@ public lemma isLocalization_torsionFreeHomotopy {I : SheafOfModules.{u} Oₓ} (�
     Iot.essImage
   let _ : P.IsTriangulated := by dsimp only [P]; infer_instance
   let Φ : LocalizerMorphism (W.inverseImage P.ι) W := { functor := P.ι, map := le_rfl }
-  have hW : W.IsSaturated :=
+  have hW : (CategoryTheory.MorphismProperty.IsSaturated W) :=
     (HomotopyCategory.isSaturated_subcategoryAcyclic_and_quasiIso_and_kernel_eq
       (DerivedCategory.Qh (C := SheafOfModules.{u} Oₓ))).2.1.1
   let _ : W.IsCompatibleWithTriangulation := by
@@ -219,8 +219,8 @@ public lemma isLocalization_torsionFreeHomotopy {I : SheafOfModules.{u} Oₓ} (�
     change W (𝟙 _)
     exact W.id_mem _
   have hΦ :=
-    (P.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
-      W hW).2.2
+    ((CategoryTheory.ObjectProperty.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence P
+      W hW)).2.2
   let _ : Φ.IsLocalizedEquivalence := hΦ inferInstance
   let _ : (P.ι ⋙ DerivedCategory.Qh).IsLocalization (W.inverseImage P.ι) := by
     change (Φ.functor ⋙ DerivedCategory.Qh).IsLocalization (W.inverseImage P.ι)
@@ -269,7 +269,7 @@ public lemma hasLeftCalculusOfFractions_torsionFreeHomotopyQuasiIso
       IsIso (DerivedCategory.Qh.map ((torsionFreeHomotopy X ι).map morphism))
     exact (DerivedCategory.isIso_Qh_map_iff _).symm
   rw [hWT]
-  exact (Functor.isSaturated_and_isCompatibleWithTriangulation_inverseImage_isomorphisms
+  exact (CategoryTheory.Functor.isSaturated_and_isCompatibleWithTriangulation_inverseImage_isomorphisms
     (torsionFreeHomotopy X ι ⋙ DerivedCategory.Qh)).1.hasLeftCalculusOfFractions
 
 /-- **The derived category is the localization of complexes of `I`-torsion-free modules.**

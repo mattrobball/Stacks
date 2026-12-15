@@ -12,9 +12,10 @@ Condition (2) of Stacks 02ZI for the functor `p : 𝒢-Torsors ⥤ C` of Stacks 
 datum to a glueing of its objects.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t w v u
 
@@ -47,11 +48,11 @@ theorem projection_isomIsSheaf {U : C} (x y : Torsors.{t} 𝒢)
     {I : Type s} (V : I → C) (f : ∀ i, V i ⟶ U) (hf : Sieve.ofArrows V f ∈ J U)
     (Vij : I → I → C) (pr₁ : ∀ i j, Vij i j ⟶ V i) (pr₂ : ∀ i j, Vij i j ⟶ V j)
     (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
-    (xr : ∀ i, Functor.Restriction projection (f i) x hx)
-    (yr : ∀ i, Functor.Restriction projection (f i) y hy)
-    (xrij : ∀ i j, Functor.Restriction projection (pr₁ i j ≫ f i) x hx)
-    (yrij : ∀ i j, Functor.Restriction projection (pr₁ i j ≫ f i) y hy) :
-    Functor.IsomIsSheafFor projection x y hx hy V f Vij pr₁ pr₂ hVij xr yr xrij yrij := by
+    (xr : ∀ i, CategoryTheory.Functor.Restriction projection (f i) x hx)
+    (yr : ∀ i, CategoryTheory.Functor.Restriction projection (f i) y hy)
+    (xrij : ∀ i j, CategoryTheory.Functor.Restriction projection (pr₁ i j ≫ f i) x hx)
+    (yrij : ∀ i j, CategoryTheory.Functor.Restriction projection (pr₁ i j ≫ f i) y hy) :
+    CategoryTheory.Functor.IsomIsSheafFor projection x y hx hy V f Vij pr₁ pr₂ hVij xr yr xrij yrij := by
   intro φ hφ _ hcompat
   have hxb : x.base = U := hx
   have hyb : y.base = U := hy
@@ -105,12 +106,12 @@ theorem projection_isomIsSheaf {U : C} (x y : Torsors.{t} 𝒢)
       simpa using congrArg (fun z => z ≫ eqToHom hxb) (hc.symm.trans hd)
     obtain ⟨ee, he₁, he₂⟩ : ∃ ee : W.unop ⟶ Vij i j, ee ≫ pr₁ i j = c ∧ ee ≫ pr₂ i j = d :=
       ⟨(hVij i j).lift c d hcd, (hVij i j).lift_fst c d hcd, (hVij i j).lift_snd c d hcd⟩
-    have hstar : Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) (xrij i j) ≫
+    have hstar : CategoryTheory.Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) (xrij i j) ≫
           (φ i ≫ (yr i).hom) =
-        Functor.Restriction.compTo projection (pr₂ i j) (f j) (hVij i j).w (xr j) (xrij i j) ≫
+        CategoryTheory.Functor.Restriction.compTo projection (pr₂ i j) (f j) (hVij i j).w (xr j) (xrij i j) ≫
           (φ j ≫ (yr j).hom) := by
       rw [← Category.assoc, ← Category.assoc, ← hγ₁, ← hγ₂, Category.assoc, Category.assoc,
-        Functor.Restriction.compTo_hom, Functor.Restriction.compTo_hom]
+        CategoryTheory.Functor.Restriction.compTo_hom, CategoryTheory.Functor.Restriction.compTo_hom]
     have hRp : (xrij i j).pt.base = Vij i j := (xrij i j).hpt
     have hRbase : Hom.base (xrij i j).hom =
         eqToHom hRp ≫ (pr₁ i j ≫ f i) ≫ eqToHom hxb.symm :=
@@ -122,14 +123,14 @@ theorem projection_isomIsSheaf {U : C} (x y : Torsors.{t} 𝒢)
     have hcomp : ∀ (k : I) (g : Vij i j ⟶ V k) (hg : pr₁ i j ≫ f i = g ≫ f k) (z : W.unop ⟶ V k),
         ee ≫ g = z → p.1 = z ≫ f k ≫ eqToHom hxb.symm → ∀ pk : (xr k).pt.Total W,
         pk.1 = z ≫ eqToHom (hxp k).symm → (xr k).hom.map W pk = p →
-        Hom.map (Functor.Restriction.compTo projection g (f k) hg (xr k) (xrij i j)) W r = pk := by
+        Hom.map (CategoryTheory.Functor.Restriction.compTo projection g (f k) hg (xr k) (xrij i j)) W r = pk := by
       rintro k g hg _ rfl hzp pk hpk hpk'
       refine (hlift k p _ hzp).unique ⟨?_, ?_⟩ ⟨hpk, hpk'⟩
       · rw [Hom.fst_map, hr₁, base_compTo _ _ _ _ _ (hxp k) hRp]
         simp
-      · change Hom.map (Functor.Restriction.compTo projection g (f k) hg
+      · change Hom.map (CategoryTheory.Functor.Restriction.compTo projection g (f k) hg
           (xr k) (xrij i j) ≫ (xr k).hom) W r = p
-        rw [Functor.Restriction.compTo_hom]
+        rw [CategoryTheory.Functor.Restriction.compTo_hom]
         exact hr₂
     have hci := hcomp i _ rfl c he₁ hc pi hpi hpi'
     have hcj := hcomp j _ (hVij i j).w d he₂ hd pj hpj hpj'
@@ -258,11 +259,11 @@ identity as its cartesian morphism, so the defining factorization of the compari
 comparison itself. -/
 theorem compTo_restrictionId {W V : C} (g : W ⟶ V) {T : Torsors.{t} 𝒢}
     {hT : projection.obj T = V} {h : W ⟶ V} (hh : h = g ≫ 𝟙 V)
-    (Tr : Functor.Restriction projection h T hT) :
-    Functor.Restriction.compTo projection g (𝟙 V) hh
-        (Functor.Restriction.id projection T hT) Tr = Tr.hom := by
-  refine Eq.trans ?_ (Functor.Restriction.compTo_hom projection g (𝟙 V) hh
-    (Functor.Restriction.id projection T hT) Tr)
+    (Tr : CategoryTheory.Functor.Restriction projection h T hT) :
+    CategoryTheory.Functor.Restriction.compTo projection g (𝟙 V) hh
+        (CategoryTheory.Functor.Restriction.id projection T hT) Tr = Tr.hom := by
+  refine Eq.trans ?_ (CategoryTheory.Functor.Restriction.compTo_hom projection g (𝟙 V) hh
+    (CategoryTheory.Functor.Restriction.id projection T hT) Tr)
   exact (Category.comp_id _).symm
 
 /-- **Effectivity of a descent datum for `p : 𝒢-Torsors ⥤ C` out of a glueing of its objects.**
@@ -291,20 +292,20 @@ theorem isEffective_of_glueing {U : C} {I : Type s} (V : I → C) (f : ∀ i, V 
     (hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j)
     (hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j)
     (hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k)
-    (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij Vijk
+    (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij Vijk
       s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
     (x : Torsors.{t} 𝒢) (hx : projection.obj x = U) (χ : ∀ i, D.x i ⟶ x)
     (hχ : ∀ i, projection.IsHomLift (eqToHom (D.hx i) ≫ f i ≫ eqToHom hx.symm) (χ i))
     (hglue : ∀ i j, D.φ i j ≫ (D.xrji i j).hom ≫ χ j = (D.xrij i j).hom ≫ χ i) :
     D.IsEffective := by
-  have hgpd : (projection : Torsors.{t} 𝒢 ⥤ C).IsFiberedInGroupoids :=
+  have hgpd : (CategoryTheory.Functor.IsFiberedInGroupoids (projection : Torsors.{t} 𝒢 ⥤ C)) :=
     projection_isFiberedInGroupoids
   have hxb : x.base = U := hx
   have hDb : ∀ i, (D.x i).base = V i := fun i => D.hx i
   have hχb : ∀ i, Hom.base (χ i) = eqToHom (hDb i) ≫ f i ≫ eqToHom hxb.symm :=
     fun i => base_eq_of_isHomLift _ (hχ i)
-  have xr : ∀ i, Functor.Restriction projection (f i) x hx := fun i =>
-    Functor.Restriction.ofIsFiberedInGroupoids projection hgpd (f i) x hx
+  have xr : ∀ i, CategoryTheory.Functor.Restriction projection (f i) x hx := fun i =>
+    CategoryTheory.Functor.Restriction.ofIsFiberedInGroupoids projection hgpd (f i) x hx
   have hxrp : ∀ i, (xr i).pt.base = V i := fun i => (xr i).hpt
   have hxrb : ∀ i, Hom.base (xr i).hom = eqToHom (hxrp i) ≫ f i ≫ eqToHom hxb.symm :=
     fun i => base_eq_of_isHomLift _ (xr i).isHomLift
@@ -324,15 +325,15 @@ theorem isEffective_of_glueing {U : C} {I : Type s} (V : I → C) (f : ∀ i, V 
   choose ψ hψb hψχ using hψex
   refine ⟨x, hx, xr, ψ, fun i => isHomLift_of_base (ψ i) (hψb i),
     fun i => isIso_of_base_eq (ψ i) (hψb i), fun i j => ?_⟩
-  have R : Functor.Restriction projection (pr₁ i j ≫ f i) x hx :=
-    Functor.Restriction.ofIsFiberedInGroupoids projection hgpd (pr₁ i j ≫ f i) x hx
+  have R : CategoryTheory.Functor.Restriction projection (pr₁ i j ≫ f i) x hx :=
+    CategoryTheory.Functor.Restriction.ofIsFiberedInGroupoids projection hgpd (pr₁ i j ≫ f i) x hx
   have hRp : R.pt.base = Vij i j := R.hpt
   have hRijp : (D.xrij i j).pt.base = Vij i j := (D.xrij i j).hpt
   have hRjip : (D.xrji i j).pt.base = Vij i j := (D.xrji i j).hpt
-  have hci : Hom.base (Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) R) =
+  have hci : Hom.base (CategoryTheory.Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) R) =
       eqToHom hRp ≫ pr₁ i j ≫ eqToHom (hxrp i).symm :=
     base_compTo (pr₁ i j) (f i) rfl (xr i) R (hxrp i) hRp
-  have hcj : Hom.base (Functor.Restriction.compTo projection (pr₂ i j) (f j) (hVij i j).w
+  have hcj : Hom.base (CategoryTheory.Functor.Restriction.compTo projection (pr₂ i j) (f j) (hVij i j).w
         (xr j) R) = eqToHom hRp ≫ pr₂ i j ≫ eqToHom (hxrp j).symm :=
     base_compTo (pr₂ i j) (f j) (hVij i j).w (xr j) R (hxrp j) hRp
   have hbij : Hom.base (D.xrij i j).hom =
@@ -346,9 +347,9 @@ theorem isEffective_of_glueing {U : C} {I : Type s} (V : I → C) (f : ∀ i, V 
   have hirex : ∃ ψir : R.pt ⟶ (D.xrij i j).pt,
       Hom.base ψir = eqToHom hRp ≫ eqToHom hRijp.symm ∧
         ψir ≫ (D.xrij i j).hom =
-          Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) R ≫ ψ i := by
+          CategoryTheory.Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) R ≫ ψ i := by
     have hcomm : (eqToHom hRp ≫ eqToHom hRijp.symm) ≫ Hom.base (D.xrij i j).hom =
-        Hom.base (Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) R) ≫
+        Hom.base (CategoryTheory.Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) R) ≫
           Hom.base (ψ i) := by
       rw [hbij, hci, hψb i]
       simp
@@ -356,10 +357,10 @@ theorem isEffective_of_glueing {U : C} {I : Type s} (V : I → C) (f : ∀ i, V 
   obtain ⟨ψir, hirb, hirfac⟩ := hirex
   have hjrex : ∃ ψjr : R.pt ⟶ (D.xrji i j).pt,
       Hom.base ψjr = eqToHom hRp ≫ eqToHom hRjip.symm ∧
-        ψjr ≫ (D.xrji i j).hom = Functor.Restriction.compTo projection (pr₂ i j) (f j)
+        ψjr ≫ (D.xrji i j).hom = CategoryTheory.Functor.Restriction.compTo projection (pr₂ i j) (f j)
           (hVij i j).w (xr j) R ≫ ψ j := by
     have hcomm : (eqToHom hRp ≫ eqToHom hRjip.symm) ≫ Hom.base (D.xrji i j).hom =
-        Hom.base (Functor.Restriction.compTo projection (pr₂ i j) (f j) (hVij i j).w
+        Hom.base (CategoryTheory.Functor.Restriction.compTo projection (pr₂ i j) (f j) (hVij i j).w
           (xr j) R) ≫ Hom.base (ψ j) := by
       rw [hbji, hcj, hψb j]
       simp
@@ -367,14 +368,14 @@ theorem isEffective_of_glueing {U : C} {I : Type s} (V : I → C) (f : ∀ i, V 
   obtain ⟨ψjr, hjrb, hjrfac⟩ := hjrex
   refine ⟨R, ψir, ψjr, isHomLift_of_base ψir hirb, isHomLift_of_base ψjr hjrb,
     isIso_of_base_eq ψir hirb, isIso_of_base_eq ψjr hjrb, ?_, ?_, ?_⟩
-  · change ψir ≫ Functor.Restriction.compTo projection (pr₁ i j) (𝟙 (V i)) (by simp)
-        (Functor.Restriction.id projection (D.x i) (D.hx i)) (D.xrij i j) =
-      Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) R ≫ ψ i
+  · change ψir ≫ CategoryTheory.Functor.Restriction.compTo projection (pr₁ i j) (𝟙 (V i)) (by simp)
+        (CategoryTheory.Functor.Restriction.id projection (D.x i) (D.hx i)) (D.xrij i j) =
+      CategoryTheory.Functor.Restriction.compTo projection (pr₁ i j) (f i) rfl (xr i) R ≫ ψ i
     rw [compTo_restrictionId]
     exact hirfac
-  · change ψjr ≫ Functor.Restriction.compTo projection (pr₂ i j) (𝟙 (V j)) (by simp)
-        (Functor.Restriction.id projection (D.x j) (D.hx j)) (D.xrji i j) =
-      Functor.Restriction.compTo projection (pr₂ i j) (f j) (hVij i j).w (xr j) R ≫ ψ j
+  · change ψjr ≫ CategoryTheory.Functor.Restriction.compTo projection (pr₂ i j) (𝟙 (V j)) (by simp)
+        (CategoryTheory.Functor.Restriction.id projection (D.x j) (D.hx j)) (D.xrji i j) =
+      CategoryTheory.Functor.Restriction.compTo projection (pr₂ i j) (f j) (hVij i j).w (xr j) R ≫ ψ j
     rw [compTo_restrictionId]
     exact hjrfac
   · have hl₁ : projection.IsHomLift (eqToHom hRp ≫ eqToHom hRjip.symm) (ψir ≫ D.φ i j) := by
@@ -407,10 +408,10 @@ theorem isEffective_of_glueing {U : C} {I : Type s} (V : I → C) (f : ∀ i, V 
     have h₁ : ((ψir ≫ D.φ i j) ≫ (D.xrji i j).hom) ≫ χ j = R.hom := by
       simp only [Category.assoc]
       rw [hglue i j, ← Category.assoc, hirfac, Category.assoc, hψχ i]
-      exact Functor.Restriction.compTo_hom projection (pr₁ i j) (f i) rfl (xr i) R
+      exact CategoryTheory.Functor.Restriction.compTo_hom projection (pr₁ i j) (f i) rfl (xr i) R
     have h₂ : (ψjr ≫ (D.xrji i j).hom) ≫ χ j = R.hom := by
       rw [hjrfac, Category.assoc, hψχ j]
-      exact Functor.Restriction.compTo_hom projection (pr₂ i j) (f j) (hVij i j).w (xr j) R
+      exact CategoryTheory.Functor.Restriction.compTo_hom projection (pr₂ i j) (f j) (hVij i j).w (xr j) R
     have hstep : (ψir ≫ D.φ i j) ≫ (D.xrji i j).hom = ψjr ≫ (D.xrji i j).hom :=
       Functor.IsStronglyCartesian.ext projection
         (eqToHom (hDb j) ≫ f j ≫ eqToHom hxb.symm) (χ j)
@@ -422,3 +423,4 @@ theorem isEffective_of_glueing {U : C} {I : Type s} (V : I → C) (f : ∀ i, V 
 end SheafOfGroups.Torsors
 
 end
+end Stacks

@@ -61,76 +61,78 @@ difference of the left-hand side the coefficient of `n₁ ⋯ n_{d+1}` in `P`
 * [Stacks Project, Tag 083T](https://stacks.math.columbia.edu/tag/083T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (X Z : AlgebraicSpaces B (Spec (.of k)) hk)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk)
 
 /-- The twisted Euler characteristics of `i_*𝒪_Z` along the exponent tuples `(0, 1_S)` and
 `(-1, 1_S)` differ by those of `j_*𝒪_D` at `1_S`, when `L₁|_Z ≅ 𝒪_Z(D)`: additivity (Stacks 0DN2)
 along the twist by `L₂, …, L_{d+1}` of the divisor sequence. -/
 theorem eulerCharacteristic_sub_eq_of_isEffectiveCartierDivisor (d : ℕ)
-    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (Dv : ClosedSubspaces B (Spec (.of k)) hk Z.obj)
-    (hDv : IsEffectiveCartierDivisor B (Spec (.of k)) hk Z Dv)
-    (L : Fin (d + 1) → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (Dv : ClosedSubspaces B (AlgebraicGeometry.Spec (.of k)) hk Z.obj)
+    (hDv : IsEffectiveCartierDivisor B (AlgebraicGeometry.Spec (.of k)) hk Z Dv)
+    (L : Fin (d + 1) → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O)).property (L j)]
-    (hL : (modulePullback B (Spec (.of k)) hk i).obj (L 0) ≅
-      associatedInvertibleSheaf B (Spec (.of k)) hk Z Dv hDv)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O)).property (L j)]
+    (hL : (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj (L 0) ≅
+      associatedInvertibleSheaf B (AlgebraicGeometry.Spec (.of k)) hk Z Dv hDv)
     (n : Fin d → ℤ) :
     @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) L (Fin.cons 0 n))
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L (Fin.cons 0 n))
         (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X Z f hf i hi L _) -
       @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk i) L (Fin.cons (-1) n))
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L (Fin.cons (-1) n))
         (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X Z f hf i hi L _) =
       @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          (structureSheafPushforward B (Spec (.of k)) hk
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
             ((ObjectProperty.homMk Dv.val.ι :
-              (⟨Dv.val.toFunctor, Dv.property.1⟩ : AlgebraicSpaces B (Spec (.of k)) hk) ⟶ Z) ≫ i))
+              (⟨Dv.val.toFunctor, Dv.property.1⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) ⟶ Z) ≫ i))
           (fun j => L j.succ) n)
         (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X
           ⟨Dv.val.toFunctor, Dv.property.1⟩ f hf _
-          (isClosedImmersion_comp B (Spec (.of k)) hk Dv.val.ι i.hom Dv.property.2 hi) _ _) := by
-  have hfact : Fact (HasEtaleLocalProperty B (Spec (.of k)) hk X.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)) :=
+          (isClosedImmersion_comp B (AlgebraicGeometry.Spec (.of k)) hk Dv.val.ι i.hom Dv.property.2 hi) _ _) := by
+  have hfact : Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X.obj
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk X.obj X.property f hf⟩
-  have hE := effectiveCartierDivisorShortComplex_shortExact B (Spec (.of k)) hk i hi (L 0) Dv hDv
+  have hE := effectiveCartierDivisorShortComplex_shortExact B (AlgebraicGeometry.Spec (.of k)) hk i hi (L 0) Dv hDv
     hL
-  have hM := isCoherent_structureSheafPushforward B (Spec (.of k)) hk hfact.out i hi
-  have hT : ∀ a : ℤ, IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (twistStep B (Spec (.of k)) hk X.obj X.property (L 0) a
-        (structureSheafPushforward B (Spec (.of k)) hk i)) := fun a =>
-    let := isCoherentOnSite_twistStep B (Spec (.of k)) hk X.obj X.property (L 0) a _
+  have hM := isCoherent_structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk hfact.out i hi
+  have hT : ∀ a : ℤ, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) a
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i)) := fun a =>
+    let := isCoherentOnSite_twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) a _
       hM.toIsCoherentOnSite
-    isCoherent_of_isCoherentOnSite B (Spec (.of k)) hk X.obj X.property _
-  have h₃ : IsCoherent B (Spec (.of k)) hk X.obj X.property
-      (structureSheafPushforward B (Spec (.of k)) hk
+    isCoherent_of_isCoherentOnSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+  have h₃ : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
         ((ObjectProperty.homMk Dv.val.ι :
-          (⟨Dv.val.toFunctor, Dv.property.1⟩ : AlgebraicSpaces B (Spec (.of k)) hk) ⟶ Z) ≫ i)) :=
-    isCoherent_structureSheafPushforward B (Spec (.of k)) hk hfact.out _
-      (isClosedImmersion_comp B (Spec (.of k)) hk Dv.val.ι i.hom Dv.property.2 hi)
+          (⟨Dv.val.toFunctor, Dv.property.1⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) ⟶ Z) ≫ i)) :=
+    isCoherent_structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk hfact.out _
+      (isClosedImmersion_comp B (AlgebraicGeometry.Spec (.of k)) hk Dv.val.ι i.hom Dv.property.2 hi)
   have hadd := hasAdditiveTwistedEulerOnCoherent_of_isProper.{u, w} k B hk X f hf
     (fun j => L j.succ) _ hE (hT (-1)) (hT 0) h₃ n
-  have e : ∀ a : ℤ, twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-      (structureSheafPushforward B (Spec (.of k)) hk i) L (Fin.cons a n) =
-      twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (twistStep B (Spec (.of k)) hk X.obj X.property (L 0) a
-          (structureSheafPushforward B (Spec (.of k)) hk i)) (fun j => L j.succ) n := fun a =>
+  have e : ∀ a : ℤ, twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L (Fin.cons a n) =
+      twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) a
+          (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i)) (fun j => L j.succ) n := fun a =>
     congrArg (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) w})
-      (twistedModule_cons B (Spec (.of k)) hk _ L a n)
+      (twistedModule_cons B (AlgebraicGeometry.Spec (.of k)) hk _ L a n)
   have := isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf (fun j => L j.succ)
     _ (hT (-1)) n
   have := isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf (fun j => L j.succ)
@@ -166,28 +168,28 @@ No hypothesis beyond the source's is taken. -/
 @[stacks 0EDK "the right-hand side as the defining sum of Definition 0EDF for D, of dimension \
 at most d; it is intersectionNumber D when dim D = d and 0 when dim D < d"]
 theorem intersectionNumber_eq_sum_of_isEffectiveCartierDivisor (d : ℕ)
-    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d + 1)
-    (Dv : ClosedSubspaces B (Spec (.of k)) hk Z.obj)
-    (hDv : IsEffectiveCartierDivisor B (Spec (.of k)) hk Z Dv)
-    (L : Fin (d + 1) → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d + 1)
+    (Dv : ClosedSubspaces B (AlgebraicGeometry.Spec (.of k)) hk Z.obj)
+    (hDv : IsEffectiveCartierDivisor B (AlgebraicGeometry.Spec (.of k)) hk Z Dv)
+    (L : Fin (d + 1) → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O)).property (L j)]
-    (hL : (modulePullback B (Spec (.of k)) hk i).obj (L 0) ≅
-      associatedInvertibleSheaf B (Spec (.of k)) hk Z Dv hDv) :
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O)).property (L j)]
+    (hL : (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj (L 0) ≅
+      associatedInvertibleSheaf B (AlgebraicGeometry.Spec (.of k)) hk Z Dv hDv) :
     intersectionNumber.{u, w} k B hk X Z (d + 1) f hf i hi hd L =
       ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
         @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
               ((ObjectProperty.homMk Dv.val.ι :
-                (⟨Dv.val.toFunctor, Dv.property.1⟩ : AlgebraicSpaces B (Spec (.of k)) hk) ⟶ Z) ≫ i))
+                (⟨Dv.val.toFunctor, Dv.property.1⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) ⟶ Z) ≫ i))
             (fun j => L j.succ) fun j => if j ∈ T then 1 else 0)
           (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X
             ⟨Dv.val.toFunctor, Dv.property.1⟩ f hf _
-            (isClosedImmersion_comp B (Spec (.of k)) hk Dv.val.ι i.hom Dv.property.2 hi) _ _) := by
+            (isClosedImmersion_comp B (AlgebraicGeometry.Spec (.of k)) hk Dv.val.ι i.hom Dv.property.2 hi) _ _) := by
   classical
   obtain ⟨P, hP, hPdeg⟩ := exists_representsTwistedEuler_structureSheafPushforward.{u, w}
     k B hk X Z (d + 1) f hf i hi hd L
@@ -205,8 +207,8 @@ theorem intersectionNumber_eq_sum_of_isEffectiveCartierDivisor (d : ℕ)
       MvPolynomial.eval
           (Fin.cons (m : ℚ) fun l => if l ∈ S then (1 : ℚ) else 0 : Fin (d + 1) → ℚ) P =
         ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk i) L
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i) L
             (Fin.cons m fun l => if l ∈ S then (1 : ℤ) else 0))
           (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X Z f hf i hi L
             _) : ℤ) : ℚ) := by
@@ -235,22 +237,22 @@ theorem intersectionNumber_eq_sum_of_isEffectiveCartierDivisor (d : ℕ)
 `AlgebraicGeometry.Space.intersectionNumber_eq_sum_of_isEffectiveCartierDivisor` is the
 intersection number `(L₂ ⋯ L_{d+1} · D)` of `AlgebraicGeometry.Space.intersectionNumber`. -/
 theorem intersectionNumber_eq_intersectionNumber_of_isEffectiveCartierDivisor_of_dimension_eq
-    (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    (i : Z ⟶ X) (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d + 1)
-    (Dv : ClosedSubspaces B (Spec (.of k)) hk Z.obj)
-    (hDv : IsEffectiveCartierDivisor B (Spec (.of k)) hk Z Dv)
-    (hdD : dimension B (Spec (.of k)) hk Dv.val.toFunctor Dv.property.1 = d)
-    (L : Fin (d + 1) → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (i : Z ⟶ X) (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d + 1)
+    (Dv : ClosedSubspaces B (AlgebraicGeometry.Spec (.of k)) hk Z.obj)
+    (hDv : IsEffectiveCartierDivisor B (AlgebraicGeometry.Spec (.of k)) hk Z Dv)
+    (hdD : dimension B (AlgebraicGeometry.Spec (.of k)) hk Dv.val.toFunctor Dv.property.1 = d)
+    (L : Fin (d + 1) → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O)).property (L j)]
-    (hL : (modulePullback B (Spec (.of k)) hk i).obj (L 0) ≅
-      associatedInvertibleSheaf B (Spec (.of k)) hk Z Dv hDv) :
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O)).property (L j)]
+    (hL : (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj (L 0) ≅
+      associatedInvertibleSheaf B (AlgebraicGeometry.Spec (.of k)) hk Z Dv hDv) :
     intersectionNumber.{u, w} k B hk X Z (d + 1) f hf i hi hd L =
       intersectionNumber.{u, w} k B hk X ⟨Dv.val.toFunctor, Dv.property.1⟩ d f hf
         (ObjectProperty.homMk Dv.val.ι ≫ i)
-        (isClosedImmersion_comp B (Spec (.of k)) hk Dv.val.ι i.hom Dv.property.2 hi) hdD
+        (isClosedImmersion_comp B (AlgebraicGeometry.Spec (.of k)) hk Dv.val.ι i.hom Dv.property.2 hi) hdD
         fun j => L j.succ := by
   rw [intersectionNumber_eq_sum_of_isEffectiveCartierDivisor.{u, w} k B hk X Z d f hf i hi hd Dv
     hDv L hL, intersectionNumber_eq_sum]
@@ -260,18 +262,18 @@ subspace `j : D ⟶ X` has dimension less than `d`, the mixed finite difference
 `∑_{T ⊆ {1, …, d}} (-1)^{d - |T|} χ(X, j_*𝒪_D ⊗ ⨂_{l ∈ T} L_l)` of Definition 0EDF is `0`: by
 Stacks 0DN4 the twisted Euler characteristics of `j_*𝒪_D` are a polynomial of total degree at most
 `dim D < d`, whose coefficient of `n₁ ⋯ n_d` vanishes. -/
-theorem sum_eulerCharacteristic_eq_zero_of_dimension_lt (D : AlgebraicSpaces B (Spec (.of k)) hk)
-    (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    (j : D ⟶ X) (hj : IsClosedImmersion B (Spec (.of k)) hk j.hom)
-    (hdD : dimension B (Spec (.of k)) hk D.obj D.property < d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ l, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+theorem sum_eulerCharacteristic_eq_zero_of_dimension_lt (D : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk)
+    (d : ℕ) (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (j : D ⟶ X) (hj : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk j.hom)
+    (hdD : dimension B (AlgebraicGeometry.Spec (.of k)) hk D.obj D.property < d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ l, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O)).property (L l)] :
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O)).property (L l)] :
     ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
         @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk j) L fun l => if l ∈ T then 1 else 0)
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk j) L fun l => if l ∈ T then 1 else 0)
           (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X D f hf j hj L
             _) = 0 := by
   classical
@@ -280,8 +282,8 @@ theorem sum_eulerCharacteristic_eq_zero_of_dimension_lt (D : AlgebraicSpaces B (
   have hval : ∀ T : Finset (Fin d),
       MvPolynomial.eval (fun l => if l ∈ T then (1 : ℚ) else 0) P =
         ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (structureSheafPushforward B (Spec (.of k)) hk j) L
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk j) L
             fun l => if l ∈ T then 1 else 0)
           (isCoherent_twistedModuleUlift_structureSheafPushforward.{u, w} k B hk X D f hf j hj L
             _) : ℤ) : ℚ) := by
@@ -315,3 +317,4 @@ theorem sum_eulerCharacteristic_eq_zero_of_dimension_lt (D : AlgebraicSpaces B (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

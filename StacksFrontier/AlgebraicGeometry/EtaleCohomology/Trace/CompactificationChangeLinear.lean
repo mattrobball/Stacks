@@ -32,7 +32,7 @@ defined there.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -40,18 +40,18 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X : B.Scheme} [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+  {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
   (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (kbar : Type u) [Field kbar] [Algebra k kbar]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B X ℓ O) (i : ℤ)
@@ -61,7 +61,7 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
 /-- **`Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` through `j` `≃` through `l`, `E`-linearly**, for a morphism
 `g : j ⟶ l` of compactifications. -/
 public def LAdicSheaf.CoefficientSheaf.rationalCompactificationHomLinearEquiv
-    {j l : CompactificationOf (Over.mk f)} (g : j ⟶ l) :
+    {j l : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ l) :
     letI := F.rationalCohomologyModule f j kbar i E
     letI := F.rationalCohomologyModule f l kbar i E
     LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F.toLAdicSheaf i ≃ₗ[E]
@@ -87,7 +87,7 @@ variable (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- The `E`-linear isomorphism along a morphism of compactifications intertwines the Frobenius. -/
 public theorem LAdicSheaf.CoefficientSheaf.rationalCompactificationHomLinearEquiv_frobenius
-    {j l : CompactificationOf (Over.mk f)} (g : j ⟶ l)
+    {j l : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ l)
     (v : LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F.toLAdicSheaf i) :
     F.rationalCompactificationHomLinearEquiv B ℓ f kbar i E g
         (F.rationalGeometricCompactlySupportedFrobenius f j kbar i E p q hcard v) =
@@ -100,7 +100,7 @@ public theorem LAdicSheaf.CoefficientSheaf.rationalCompactificationHomLinearEqui
 /-- **`Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` through `j₁` `≃` through `j₂`, `E`-linearly**, for any two
 compactifications, through a third one mapping to both ([Stacks, Tag 0ATU]). -/
 public def LAdicSheaf.CoefficientSheaf.rationalCompactificationLinearEquiv
-    (j₁ j₂ : CompactificationOf (Over.mk f)) :
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     letI := F.rationalCohomologyModule f j₁ kbar i E
     letI := F.rationalCohomologyModule f j₂ kbar i E
     LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j₁ kbar F.toLAdicSheaf i ≃ₗ[E]
@@ -111,7 +111,7 @@ public def LAdicSheaf.CoefficientSheaf.rationalCompactificationLinearEquiv
 
 /-- **The change of compactification intertwines the Frobenius.** -/
 public theorem LAdicSheaf.CoefficientSheaf.rationalCompactificationLinearEquiv_frobenius
-    (j₁ j₂ : CompactificationOf (Over.mk f))
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (v : LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j₁ kbar
       F.toLAdicSheaf i) :
     F.rationalCompactificationLinearEquiv B ℓ f kbar i E j₁ j₂

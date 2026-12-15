@@ -25,26 +25,28 @@ pseudofunctor on the site to the covering families of the precoverage.
   two topologies.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fppf precoverage of schemes, pulled back to the big fppf site over `S` along the functor
 to all schemes: a family of the site covers when its family of underlying morphisms of schemes
 is an fppf covering. -/
 abbrev fppfComap : Precoverage (BigFppfOver B S hS) :=
-  Scheme.fppfPrecoverage.comap (toScheme B S hS)
+  AlgebraicGeometry.Scheme.fppfPrecoverage.comap (toScheme B S hS)
 
 /-- The fppf precoverage of schemes contains the isomorphisms. -/
-instance fppfPrecoverage_hasIsos : Scheme.fppfPrecoverage.{u}.HasIsos where
+instance fppfPrecoverage_hasIsos : AlgebraicGeometry.Scheme.fppfPrecoverage.{u}.HasIsos where
   mem_coverings_of_isIso f _ :=
-    Scheme.zariskiPrecoverage_le_fppfPrecoverage _ (Precoverage.mem_coverings_of_isIso f)
+    AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ (Precoverage.mem_coverings_of_isIso f)
 
 /-- The inclusion of a big fppf site into all schemes creates fibre products: it is fully
 faithful and preserves them. -/
@@ -78,3 +80,4 @@ theorem topology_eq_fppfComap_toGrothendieck :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

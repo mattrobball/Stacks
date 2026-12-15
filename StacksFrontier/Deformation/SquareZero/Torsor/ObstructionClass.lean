@@ -33,7 +33,7 @@ public noncomputable abbrev naiveCotangentExtOne
     (N : Type u₄) [AddCommGroup N] [Module B N] :=
   let K := ((ModuleCat.uliftFunctor.{u₄} B).mapHomologicalComplex
     (ComplexShape.down ℕ)).obj (Algebra.naiveCotangentComplex A B)
-  DerivedCategory.Ext
+  CategoryTheory.DerivedCategory.Ext
     (DerivedCategory.Q.obj
       (HomologicalComplex.double (K.d 1 0)
         (show (ComplexShape.up ℤ).Rel (-1) 0 from rfl)))

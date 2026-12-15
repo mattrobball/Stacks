@@ -131,13 +131,13 @@ universe u w u₁ v₁ w₁ w₂
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- A covering family of a chosen big site over `S` whose image in the schemes over `S` is a
 `τ`-covering family. -/
 public abbrev isTauCovering (B : BigSite τ S) (E : Covering.{u + 1, u, w} B.category) : Prop :=
   (E.2.map (B.toOver ⋙ Over.forget S)).presieve₀ ∈
-    Scheme.precoverage (coveringMorphismProperty τ) ((B.toOver.obj E.1).left)
+    Scheme.precoverage (AlgebraicGeometry.coveringMorphismProperty τ) ((B.toOver.obj E.1).left)
 
 /-- A member of a `τ`-covering family of an object of the site whose structure morphism is an
 isomorphism is flat over the base: a `τ`-covering family is an fppf covering family, so the
@@ -147,7 +147,7 @@ public theorem tauCovering_component_isFlat (B : BigSite τ S)
     (E : Covering.{u + 1, u, w} B.category) (hE : IsIso ((B.toOver.obj E.1).hom))
     (hcover : isTauCovering B E) (i : E.2.I₀) :
     Flat ((B.toOver.obj (E.2.X i)).hom) := by
-  have hdata := (Scheme.ofArrows_mem_precoverage_iff (coveringMorphismProperty τ)).1 hcover
+  have hdata := (Scheme.ofArrows_mem_precoverage_iff (AlgebraicGeometry.coveringMorphismProperty τ)).1 hcover
   have hflat : Flat ((B.toOver.map (E.2.f i)).left) := by
     have hFppf : Presieve.ofArrows (E.2.map (B.toOver ⋙ Over.forget S)).X
         (E.2.map (B.toOver ⋙ Over.forget S)).f ∈
@@ -155,13 +155,13 @@ public theorem tauCovering_component_isFlat (B : BigSite τ S)
       cases τ with
       | fppf => exact (Scheme.ofArrows_mem_precoverage_iff _).2 hdata
       | syntomic =>
-          exact Scheme.syntomicPrecoverage_le_fppfPrecoverage _
+          exact AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fppfPrecoverage _
             ((Scheme.ofArrows_mem_precoverage_iff _).2 hdata)
       | smooth =>
-          exact Scheme.smoothPrecoverage_le_fppfPrecoverage _
+          exact AlgebraicGeometry.Scheme.smoothPrecoverage_le_fppfPrecoverage _
             ((Scheme.ofArrows_mem_precoverage_iff _).2 hdata)
       | etale =>
-          exact Scheme.etalePrecoverage_le_fppfPrecoverage _
+          exact AlgebraicGeometry.Scheme.etalePrecoverage_le_fppfPrecoverage _
             ((Scheme.ofArrows_mem_precoverage_iff _).2 hdata)
       | zariski =>
           exact Scheme.zariskiPrecoverage_le_fppfPrecoverage _
@@ -178,8 +178,8 @@ public theorem tauCovering_component_isFlat (B : BigSite τ S)
 `S` is parasitic for the `τ`-topology. -/
 public theorem isParasiticFor_of_isParasitic (B : BigSite τ S)
     (F : SheafOfModules.{u} B.structureSheaf)
-    (hF : IsParasitic S B.toOver F.val) :
-    IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val :=
+    (hF : AlgebraicGeometry.IsParasitic S B.toOver F.val) :
+    AlgebraicGeometry.IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val :=
   fun _ hE hcover i => hF _ (tauCovering_component_isFlat B _ hE hcover i)
 
 /-- **[Stacks, Tag 06ZM] (3) ⇒ (4).** A sheaf of modules parasitic for the `τ`-topology has no
@@ -187,11 +187,11 @@ sections over an object of the site whose structure morphism is an open immersio
 particular none over an open of `S`. -/
 public theorem open_vanishing_of_isParasiticFor (B : BigSite τ S)
     (F : SheafOfModules.{u} B.structureSheaf)
-    (hP : IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val) :
+    (hP : AlgebraicGeometry.IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val) :
     ∀ U : B.category, IsOpenImmersion ((B.toOver.obj U).hom) →
       Subsingleton (F.val.obj (op U)) := by
   intro U hU
-  let T : B.category := Over.mk (𝟙 (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff))
+  let T : B.category := Over.mk (𝟙 (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff))
   let W : PUnit.{w + 1} ⊕ PUnit.{w + 1} → B.category := fun i =>
     match i with
     | Sum.inl _ => T
@@ -209,8 +209,8 @@ public theorem open_vanishing_of_isParasiticFor (B : BigSite τ S)
     infer_instance
   have hcover : isTauCovering.{u, w} B E := by
     change (E.2.map (B.toOver ⋙ Over.forget S)).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) S
-    refine (Scheme.ofArrows_mem_precoverage_iff (coveringMorphismProperty τ)).2 ⟨?_, ?_⟩
+      Scheme.precoverage (AlgebraicGeometry.coveringMorphismProperty τ) S
+    refine (Scheme.ofArrows_mem_precoverage_iff (AlgebraicGeometry.coveringMorphismProperty τ)).2 ⟨?_, ?_⟩
     · intro x
       refine ⟨Sum.inl PUnit.unit, ⟨x, ?_⟩⟩
       change ((B.toOver.map (𝟙 T)).left) x = x
@@ -218,10 +218,10 @@ public theorem open_vanishing_of_isParasiticFor (B : BigSite τ S)
     · intro i
       cases i with
       | inl _ =>
-          change coveringMorphismProperty τ (𝟙 S)
+          change AlgebraicGeometry.coveringMorphismProperty τ (𝟙 S)
           exact coveringMorphismProperty_of_isOpenImmersion τ (𝟙 S)
       | inr _ =>
-          change coveringMorphismProperty τ ((B.toOver.map g).left)
+          change AlgebraicGeometry.coveringMorphismProperty τ ((B.toOver.map g).left)
           rw [show (B.toOver.map g).left = (B.toOver.obj U).hom from rfl]
           exact @coveringMorphismProperty_of_isOpenImmersion τ _ _
             ((B.toOver.obj U).hom) hU
@@ -267,8 +267,8 @@ public theorem subsingleton_obj_of_flat_of_isAffine (B : BigSite τ S)
   let A : CommRingCat.{u} := Γ(U.left.obj, ⊤)
   let eU : U.left.obj ≅ Spec A := U.left.obj.isoSpec
   let f : Spec A ⟶ S := eU.inv ≫ U.hom.hom
-  have hA : schemeSizeBelow B.cutoff (Spec A) :=
-    (Scheme.size_congr eU.symm).trans_lt U.left.property
+  have hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) :=
+    (AlgebraicGeometry.Scheme.size_congr eU.symm).trans_lt U.left.property
   let e₀ : (affineSpecOver B A f).obj (op (baseAlgebraInSite B A hA)) ≅ U :=
     Over.isoMk (ObjectProperty.isoMk _ eU.symm) (by
       apply ObjectProperty.hom_ext
@@ -284,9 +284,9 @@ public theorem subsingleton_obj_of_flat_of_isAffine (B : BigSite τ S)
   let V' : Over (Spec A) := Over.mk (g.left.hom ≫ eU.hom)
   have hV' : IsAffine V'.left := inferInstanceAs (IsAffine V.left.obj)
   obtain ⟨R₀, ⟨e⟩⟩ := (essImage_algSpec (G := V')).mpr hV'
-  have hsize : schemeSizeBelow B.cutoff (Spec (CommRingCat.of (R₀.unop : Type u))) :=
-    (Scheme.size_congr ((Over.forget (Spec A)).mapIso e)).trans_lt V.left.property
-  let C : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff) := ⟨R₀.unop, hsize⟩
+  have hsize : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (R₀.unop : Type u))) :=
+    (AlgebraicGeometry.Scheme.size_congr ((Over.forget (Spec A)).mapIso e)).trans_lt V.left.property
+  let C : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff) := ⟨R₀.unop, hsize⟩
   have hw : e.hom.left ≫ g.left.hom ≫ eU.hom =
       Spec.map (CommRingCat.ofHom (algebraMap A R₀.unop)) := by
     simpa [V'] using Over.w e.hom
@@ -328,7 +328,7 @@ public theorem isParasitic_of_isAffine_cover (B : BigSite τ S)
     (hU : ∀ i, IsOpenImmersion ((B.toOver.obj (U i)).hom) ∧
       IsAffine ((B.toOver.obj (U i)).left) ∧ Subsingleton (F.val.obj (op (U i))))
     (hcov : (⋃ i, Set.range ((B.toOver.obj (U i)).hom)) = Set.univ) :
-    IsParasitic S B.toOver F.val := by
+    AlgebraicGeometry.IsParasitic S B.toOver F.val := by
   intro X hX
   let Y : Scheme.{u} := X.left.obj
   let K := Σ i : I, {V : Y.affineOpens //
@@ -336,9 +336,9 @@ public theorem isParasitic_of_isAffine_cover (B : BigSite τ S)
   let W (k : K) : B.category :=
     Over.mk (ObjectProperty.homMk
       (X := (⟨(k.2.val : Y.Opens).toScheme,
-        Scheme.size_lt_of_isOpenImmersion (k.2.val : Y.Opens).ι X.left.property⟩ :
-          SchemeBelow B.cutoff))
-      (Y := (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff)) ((k.2.val : Y.Opens).ι ≫ X.hom.hom))
+        AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (k.2.val : Y.Opens).ι X.left.property⟩ :
+          AlgebraicGeometry.SchemeBelow B.cutoff))
+      (Y := (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)) ((k.2.val : Y.Opens).ι ≫ X.hom.hom))
   let ι (k : K) : W k ⟶ X :=
     Over.homMk (ObjectProperty.homMk (k.2.val : Y.Opens).ι) (ObjectProperty.hom_ext _ rfl)
   have hrange (k : K) : Set.range ((k.2.val : Y.Opens).ι ≫ X.hom.hom) ⊆
@@ -418,7 +418,7 @@ public theorem subsingleton_restrictModule_val_obj (B : BigSite τ S)
 which is parasitic for the `τ`-topology has `v𝓕 = 0`. -/
 public theorem isZero_restrictModule_of_isParasiticFor (B : BigSite τ S)
     (F : SheafOfModules.{u} B.structureSheaf)
-    (hP : IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val) :
+    (hP : AlgebraicGeometry.IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val) :
     IsZero (B.zariskiRestrictModule.obj F) :=
   (isZero_iff_forall_subsingleton _).2 fun U => subsingleton_restrictModule_val_obj B F U
     (open_vanishing_of_isParasiticFor B F hP _
@@ -444,8 +444,8 @@ This carries no tag: the five conditions together, (1) `v𝓕 = 0` included, are
 public theorem tfae_isParasitic_of_isAdequate (B : BigSite τ S)
     (F : SheafOfModules.{u} B.structureSheaf) (hF : IsAdequate B F) :
     List.TFAE
-      [IsParasitic S B.toOver F.val,
-        IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val,
+      [AlgebraicGeometry.IsParasitic S B.toOver F.val,
+        AlgebraicGeometry.IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val,
         ∀ U : S.Opens, Subsingleton (F.val.obj (op (B.opensToBig.obj U))),
         ∃ (I : Type u) (U : I → S.Opens), (∀ i, IsAffineOpen (U i)) ∧ (⨆ i, U i) = ⊤ ∧
           ∀ i, Subsingleton (F.val.obj (op (B.opensToBig.obj (U i))))] := by
@@ -476,8 +476,8 @@ public theorem tfae_isZero_restrictModule_of_isAdequate (B : BigSite τ S)
     (F : SheafOfModules.{u} B.structureSheaf) (hF : IsAdequate B F) :
     List.TFAE
       [IsZero (B.zariskiRestrictModule.obj F),
-        IsParasitic S B.toOver F.val,
-        IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val,
+        AlgebraicGeometry.IsParasitic S B.toOver F.val,
+        AlgebraicGeometry.IsParasiticFor.{u, w} S B.toOver (isTauCovering.{u, w} B) F.val,
         ∀ U : S.Opens, Subsingleton (F.val.obj (op (B.opensToBig.obj U))),
         ∃ (I : Type u) (U : I → S.Opens), (∀ i, IsAffineOpen (U i)) ∧ (⨆ i, U i) = ⊤ ∧
           ∀ i, Subsingleton (F.val.obj (op (B.opensToBig.obj (U i))))] := by
@@ -499,7 +499,7 @@ variable (B : BigSite τ S)
 /-- The parasitic adequate `𝒪`-modules on a chosen big `τ`-site over `S`: the subcategory
 `𝒞 ⊂ Adeq(𝒪)` of [Stacks, Tag 06ZN]. -/
 public def BigSite.parasiticAdequate : ObjectProperty (adequate.{u, u} B).FullSubcategory :=
-  fun F => IsParasitic S B.toOver F.obj.val
+  fun F => AlgebraicGeometry.IsParasitic S B.toOver F.obj.val
 
 /-- The parasitic adequate modules are the kernel of `v : Adeq(𝒪) ⥤ QCoh(𝒪_S)`: this is
 [Stacks, Tag 06ZM] (1) ⇔ (2), read in the full subcategory `QCoh(𝒪_S)`. -/
@@ -589,7 +589,7 @@ public theorem BigSite.isLocalization_mapDerivedCategory_restrictModuleQCoh
           ((DerivedCategory.homologyFunctor (adequate.{u, u} B).FullSubcategory n).obj X))) := by
   have := B.full_associatedModuleAdeq
   have := B.faithful_associatedModuleAdeq
-  exact ObjectProperty.SerreClassLocalization.isLocalization_mapDerivedCategory_of_leftAdjoint
+  exact CategoryTheory.ObjectProperty.SerreClassLocalization.isLocalization_mapDerivedCategory_of_leftAdjoint
     B.restrictModuleQCoh B.parasiticAdequate B.adeqAdjunction
 
 end Quotient

@@ -69,15 +69,17 @@ the chart, matching the source.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The condition on one scheme base change shared by parts (2), (3) and (4) of Stacks 0D36:
 for a morphism `g` to `Y` from the algebraic space represented by a scheme `T` of the site, the
@@ -142,10 +144,10 @@ theorem exists_etaleChart_isAmpleOnBaseChange_of_isRelativelyAmple
     (h : IsRelativelyAmple B S hS f L) :
     ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
       IsAmpleOnBaseChange B S hS f L V g := by
   obtain ⟨V, g, hsurj, hetale⟩ := Y.property.exists_atlas
@@ -163,11 +165,11 @@ to a scheme is a scheme — unconditionally. The ampleness clause of that implic
 proved here; see `isRelativelyAmple_tfae_of_isInvertible`"]
 theorem relativelyRepresentable_of_forall_affine_isAmpleOnBaseChange
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (L : Modules.{u, u} B S hS X.obj X.property)
-    (h : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (h : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ g : yoneda.obj T ⟶ Y.obj, IsAmpleOnBaseChange B S hS f L T g) :
     yoneda.relativelyRepresentable f.hom := by
   have key := presheaf_of_affineBaseChange B S hS
-    (P := (⊤ : MorphismProperty Scheme.{u})) inferInstance X.property Y.property
+    (P := (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u})) inferInstance X.property Y.property
     (f := f.hom) fun T hT g => by
       obtain ⟨U, q, p, hsq⟩ := (h T hT g).1
       exact ⟨U, q, p, hsq, trivial⟩
@@ -176,3 +178,4 @@ theorem relativelyRepresentable_of_forall_affine_isAmpleOnBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

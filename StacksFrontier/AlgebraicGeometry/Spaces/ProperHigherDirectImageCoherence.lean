@@ -110,6 +110,7 @@ commits to them and then fails on the universe constraint.
 * [Stacks Project, Tag 09YC](https://stacks.math.columbia.edu/tag/09YC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -117,15 +118,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The middle term of an exact sequence -/
 
@@ -137,19 +139,19 @@ second is a submodule of the coherent third term, so both are coherent by Stacks
 middle term is an extension of the second by the first, hence coherent by Stacks 07UC. -/
 theorem isCoherent_X₂_of_exact_of_isQuasicoherentOnSite
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))]
     {T : ShortComplex (Modules.{u, u} B S hS F hF)} (hT : T.Exact)
     (h₁ : IsCoherent B S hS F hF T.X₁) (h₃ : IsCoherent B S hS F hF T.X₃)
-    (h₂ : T.X₂.IsQuasicoherentOnSite) : IsCoherent B S hS F hF T.X₂ := by
-  have : T.X₁.IsQuasicoherentOnSite := h₁.toIsQuasicoherentOnSite
-  have : T.X₃.IsQuasicoherentOnSite := h₃.toIsQuasicoherentOnSite
-  have : (cokernel T.f).IsQuasicoherentOnSite :=
+    (h₂ : (SheafOfModules.IsQuasicoherentOnSite T.X₂)) : IsCoherent B S hS F hF T.X₂ := by
+  have : (SheafOfModules.IsQuasicoherentOnSite T.X₁) := h₁.toIsQuasicoherentOnSite
+  have : (SheafOfModules.IsQuasicoherentOnSite T.X₃) := h₃.toIsQuasicoherentOnSite
+  have : (SheafOfModules.IsQuasicoherentOnSite (cokernel T.f)) :=
     isQuasicoherentOnSite_cokernel_unconditional B S hS F hF T.f
-  have : (Abelian.image T.f).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (Abelian.image T.f)) :=
     isQuasicoherentOnSite_kernel_of_quasicoherent B S hS F hF (cokernel.π T.f)
-  have : (kernel T.g).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (kernel T.g)) :=
     isQuasicoherentOnSite_kernel_of_quasicoherent B S hS F hF T.g
-  have : (Abelian.coimage T.g).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (Abelian.coimage T.g)) :=
     isQuasicoherentOnSite_cokernel_unconditional B S hS F hF (kernel.ι T.g)
   have himage : IsCoherent B S hS F hF (Abelian.image T.f) :=
     isCoherent_of_epi_of_isQuasicoherentOnSite B S hS F hF (Abelian.factorThruImage T.f)
@@ -181,7 +183,7 @@ For a quasi-compact and quasi-separated `f` this is Stacks 0720,
 def QuasicoherentHigherDirectImages (f : X ⟶ Y) : Prop :=
   ∀ G : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property G → ∀ n : ℕ,
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
-    (((modulePushforward B S hS f).rightDerived n).obj G).IsQuasicoherentOnSite
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived n).obj G))
 
 /-! ### The conditions of the dévissage
 
@@ -207,7 +209,7 @@ a reduced `Z` a coherent `𝒪_Z`-module with support all of `|Z|` is exactly su
 def CoherentDevissageIntegralWitness (X : AlgebraicSpaces B S hS)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop) : Prop :=
   ∀ (Z : Subfunctor X.obj) (hZ : IsClosedSubspace B S hS Z),
-    HasEtaleLocalProperty B S hS Z.toFunctor (fun V : Scheme.{u} ↦ IsReduced V) →
+    HasEtaleLocalProperty B S hS Z.toFunctor (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced V) →
     @IrreducibleSpace (points B S hS Z.toFunctor) (pointTopology B S hS Z.toFunctor) →
     ∃ H : Modules.{u, u} B S hS Z.toFunctor hZ.1,
       IsCoherent B S hS Z.toFunctor hZ.1 H ∧
@@ -223,7 +225,7 @@ The source assumes `X` Noetherian; here the premise is local Noetherianity of `X
 what properness over a locally Noetherian base supplies. -/
 def CoherentDevissage (X : AlgebraicSpaces B S hS)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop) : Prop :=
-  HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) →
+  HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) →
   TwoOutOfThreeCoherent B S hS X P →
   CoherentDevissageFiniteSum B S hS X P →
   CoherentDevissageIntegralWitness B S hS X P →
@@ -240,10 +242,10 @@ of the three terms' degree-`n` direct image between direct images of the other t
 closes each case, and in degree zero the sequence begins with a monomorphism, where Stacks 07UD
 applies directly. -/
 theorem hasCoherentHigherDirectImages_twoOutOfThree (f : X ⟶ Y)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (h0720 : QuasicoherentHigherDirectImages B S hS f) :
     TwoOutOfThreeCoherent B S hS X (HasCoherentHigherDirectImages B S hS f) := by
-  have : Fact (HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hY⟩
   have : IsGrothendieckAbelian.{u} (Modules.{u, u} B S hS X.obj X.property) :=
     isGrothendieckAbelian_modules B S hS X.obj X.property
@@ -273,10 +275,10 @@ quasi-coherence of those direct images.
 A fan of `r ≥ 1` copies of `G` with colimit `C` makes `G` a retract of `C`, so each
 `R^n f_*G ⟶ R^n f_*C` is a split monomorphism and Stacks 07UD applies. -/
 theorem hasCoherentHigherDirectImages_finiteSum (f : X ⟶ Y)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (h0720 : QuasicoherentHigherDirectImages B S hS f) :
     CoherentDevissageFiniteSum B S hS X (HasCoherentHigherDirectImages B S hS f) := by
-  have : Fact (HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hY⟩
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
   intro G C r hG hr ι hc hC n
@@ -308,7 +310,7 @@ Stacks 08AR with none of these hypotheses is
 `AlgebraicGeometry.Space.isCoherent_rightDerived_modulePushforward_of_isProper`. -/
 theorem isCoherent_rightDerived_modulePushforward_of_isProper_of_devissage (f : X ⟶ Y)
     (hf : IsProper B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (hqc : QuasicoherentHigherDirectImages B S hS f)
     (hdev : CoherentDevissage B S hS X (HasCoherentHigherDirectImages B S hS f))
@@ -333,7 +335,7 @@ lemma, `AlgebraicGeometry.Space.hasFiniteCohomologyOver_of_isProper`. -/
 @[stacks 08AR]
 theorem isCoherent_rightDerived_modulePushforward_of_isProper (f : X ⟶ Y)
     (hf : IsProper B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property
         F) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
@@ -343,3 +345,4 @@ theorem isCoherent_rightDerived_modulePushforward_of_isProper (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

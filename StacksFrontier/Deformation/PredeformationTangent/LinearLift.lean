@@ -49,6 +49,7 @@ categorical isomorphism of Stacks 06I8 by giving the map on pure tensors explici
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The canonical linear lift -/
@@ -349,3 +350,4 @@ theorem rankOneTensorEquiv_naturality (V W : FGModuleCat.{z} K) (f : V ⟶ W)
 end Tensor
 
 end Deformation
+end Stacks

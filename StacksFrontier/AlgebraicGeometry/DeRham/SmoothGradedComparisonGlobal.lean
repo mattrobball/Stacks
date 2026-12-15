@@ -71,15 +71,17 @@ place the two spellings meet.
 * [Stacks Project, Section 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits AlgebraicGeometry Opposite
-  PresheafOfModules TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+  _root_.PresheafOfModules _root_.TopologicalSpace
 open Stacks.Cohomology.HigherDirectImage (restrictToOpen)
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : Scheme.{u}} {S : ShortComplex X.Modules}
 
@@ -109,6 +111,7 @@ def openSubspaceShortComplexSplittingOfRestrictFunctor (U : X.Opens)
 end SheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y S : Scheme.{u}}
 
@@ -133,11 +136,12 @@ crosses restriction to an open subspace.
 Costs 11,066 heartbeats against the default budget of 200,000. -/
 theorem isIso_relativeDifferentialsExteriorGradedComparison (f : X ⟶ Y) (g : Y ⟶ S) [Smooth f]
     (k m : ℕ) : IsIso (relativeDifferentialsExteriorGradedComparison f g k m) :=
-  _root_.SheafOfModules.isIso_exteriorGradedQuotientComparison_of_locally_split _ _ _ _ _ k m
+  SheafOfModules.isIso_exteriorGradedQuotientComparison_of_locally_split _ _ _ _ _ k m
     (fun x => (exists_nonempty_splitting_relativeDifferentialsRestrict f g x).imp
       (fun U h => ⟨h.1, h.2.map (fun sp =>
-        _root_.SheafOfModules.openSubspaceShortComplexSplittingOfRestrictFunctor U sp)⟩))
+        SheafOfModules.openSubspaceShortComplexSplittingOfRestrictFunctor U sp)⟩))
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

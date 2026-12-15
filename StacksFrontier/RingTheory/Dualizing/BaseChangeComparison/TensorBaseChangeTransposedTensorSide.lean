@@ -47,9 +47,10 @@ comparison identity `h` is untouched, and its frontier remains
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 open CochainComplex.ExtendScalars
@@ -225,8 +226,8 @@ theorem tensorBaseChangeMor_eq_of_transposed_tensor_side
           E.unitIso.inv.app (U.obj M) =
         (derivedTensor_comparison.{uR, max uR uA uM} R K L hL).hom ≫
             (DerivedCategory.Q.map
-                (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-                  (ComplexShape.up ℤ)).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
+                (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+                  (ComplexShape.up ℤ))).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
               (ModuleCat.restrictScalars.{max uR uA uM, uR,
                   uA} f).mapDerivedCategoryFactors.inv.app
                   (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
@@ -419,8 +420,8 @@ theorem tensorBaseChangeMor_eq_of_degreewise_unit
             U.map (F.map (derivedTensor_comparison.{uR, max uR uA uM} R K L hL).hom)) ≫
           U.map (comparison.app (tensorComplex.{uR, max uR uA uM} K L)) =
         DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+              (ComplexShape.up ℤ))).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
           (ModuleCat.restrictScalars.{max uR uA uM, uR,
               uA} f).mapDerivedCategoryFactors.inv.app
             (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
@@ -522,8 +523,8 @@ theorem tensorBaseChangeMor_eq_iff_degreewise_unit
           E.unitIso.inv.app (U.obj (F.obj W)) =
         (derivedTensor_comparison.{uR, max uR uA uM} R K L hL).hom ≫
           (DerivedCategory.Q.map
-              (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-                (ComplexShape.up ℤ)).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
+              (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+                (ComplexShape.up ℤ))).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
             (ModuleCat.restrictScalars.{max uR uA uM, uR,
                 uA} f).mapDerivedCategoryFactors.inv.app
                 (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
@@ -542,3 +543,4 @@ theorem tensorBaseChangeMor_eq_iff_degreewise_unit
 end Dualizing
 
 end
+end Stacks

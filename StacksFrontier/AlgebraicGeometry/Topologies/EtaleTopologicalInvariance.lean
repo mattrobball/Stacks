@@ -39,7 +39,7 @@ universe u
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- Base change along a universal homeomorphism `f : X ⟶ Y` is a fully faithful functor from
 the small étale site of `Y` to the small étale site of `X`.
@@ -48,7 +48,7 @@ This is the fully faithful half of the topological invariance of the small étal
 *not* the full statement of Stacks Project, Tag 04DZ, which additionally asserts essential
 surjectivity. -/
 def etalePullbackFullyFaithful_of_universalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
     letI : MorphismProperty.IsStableUnderBaseChangeAlong

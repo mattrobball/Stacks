@@ -29,6 +29,7 @@ invertible.
   `AlgebraicGeometry.Space.isInvertibleModule_projectiveSpaceSiteTwistModule`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -38,7 +39,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 
 universe u
@@ -47,18 +48,19 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-  (n : ℕ) (hP : B.Contains (projectiveSpaceOver n (Spec (CommRingCat.of A))))
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+  (n : ℕ) (hP : B.Contains (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))))
 
 /-- The twisting sheaf `𝒪(d)` of `Proj A[T₀, …, Tₙ]` is flat. -/
 theorem isFlat_twistingSheaf_polyGrading (d : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-      (O := (Proj (polyGrading A n)).zariskiRingedTopos.O)
+      (O := (Scheme.zariskiRingedTopos (AlgebraicGeometry.Proj (polyGrading A n))).O)
       (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d) :=
-  Stacks.SheafOfModules.isFlat_of_isInvertible (X := (Proj (polyGrading A n)).toRingedSpace) _
+  Stacks.SheafOfModules.isFlat_of_isInvertible (X := (AlgebraicGeometry.Proj (polyGrading A n)).toRingedSpace) _
     (Stacks.PicardUFD.isInvertible_twistingSheaf A n d)
 
 /-- **`𝒪(d)` on the small étale site of `ℙⁿ_A`, as a module**: the twisting sheaf of the model
@@ -103,11 +105,11 @@ theorem isInvertibleModule_representedZariskiModulePullback_twistingSheaf (d : �
           (projModelSiteObj B hA n)).obj
         (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d)) := by
   have : Stacks.SheafOfModules.IsInvertible
-      (representedSchemeRepresentedZariskiRingedToposHom B _ hA
-        (projModelSiteObj B hA n)).zariskiRingedTopos.O.obj
+      (Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B _ hA
+        (projModelSiteObj B hA n))).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (representedSchemeRepresentedZariskiRingedToposHom B _ hA
-          (projModelSiteObj B hA n)).zariskiRingedTopos.O).property
+        (Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B _ hA
+          (projModelSiteObj B hA n))).O).property
       (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d) :=
     Stacks.PicardUFD.isInvertible_twistingSheaf A n d
   exact Stacks.SheafOfModules.isInvertible_pullbackModules_obj
@@ -145,3 +147,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

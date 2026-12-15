@@ -57,18 +57,20 @@ elsewhere.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : CommRingCat.{u}} {X : Scheme.{u}} (i : Spec A ⟶ X)
+variable {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (i : AlgebraicGeometry.Spec A ⟶ X)
 
 /-- **The derived sheafification of the derived sections is the derived pullback.** For `K` in
 `D(𝒪_X)` with quasi-coherent cohomology sheaves, `RΓ(U, K)^~` is `K|_U`, where `U` is the affine
@@ -79,9 +81,9 @@ objects with quasi-coherent cohomology — derived pullback along `i` preserves 
 `AlgebraicGeometry.derivedTildeCompι`. -/
 def tildeDerivedSectionsIso (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) :
-    (tilde.functor A).mapDerivedCategory.obj ((affineDerivedSections i).obj K) ≅
+    (AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj ((affineDerivedSections i).obj K) ≅
       (Stacks.Duality.derivedPullback i).obj K :=
-  have hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec A).Modules n).obj
+  have hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec A).Modules n).obj
       ((Stacks.Duality.derivedPullback i).obj K)).IsQuasicoherent := fun n =>
     Stacks.Duality.isQuasicoherent_homology_derivedPullback' i ⟨K, hK⟩ n
   haveI : IsIso ((derivedTildeGlobalSectionsAdjunction A).val.counit.app
@@ -102,7 +104,7 @@ Three factors: `derivedTildeStalkIso` computes the derived stalk of `RΓ(U,K)^~`
 derived localization of `RΓ(U,K)`; `tildeDerivedSectionsIso` replaces `RΓ(U,K)^~` by `K|_U`; and
 `derivedPullbackStalkIso` computes the derived stalk of `K|_U` at `y` as the derived base change
 of the stalk of `K` at `i y` along `i^♯_y`. -/
-def derivedStalkAffineSectionsIso (y : Spec A) (K : DerivedCategory X.Modules)
+def derivedStalkAffineSectionsIso (y : AlgebraicGeometry.Spec A) (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) :
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (specGermRingHom A y)).functor.obj ((affineDerivedSections i).obj K) ≅
@@ -115,3 +117,4 @@ def derivedStalkAffineSectionsIso (y : Spec A) (K : DerivedCategory X.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

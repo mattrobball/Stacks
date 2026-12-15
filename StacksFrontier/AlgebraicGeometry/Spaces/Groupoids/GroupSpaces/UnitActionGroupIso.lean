@@ -37,16 +37,18 @@ of the morphism of groupoids is not a clause, by
 * [Stacks Project, Tag 043W](https://stacks.math.columbia.edu/tag/043W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 variable (B : AlgebraicSpaces C S hS) {G₁ G₂ G₃ : Over B.obj} [GrpObj G₁] [GrpObj G₂] [GrpObj G₃]
   [ModObj G₁ (𝟙_ (Over B.obj))] [ModObj G₂ (𝟙_ (Over B.obj))] [ModObj G₃ (𝟙_ (Over B.obj))]
   (hG₁ : IsAlgebraicSpace C S hS G₁.left) (hG₂ : IsAlgebraicSpace C S hS G₂.left)
@@ -195,3 +197,4 @@ theorem unitActionGroupoidIso_hom (e : G₁ ≅ G₂) [IsMonHom e.hom] :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

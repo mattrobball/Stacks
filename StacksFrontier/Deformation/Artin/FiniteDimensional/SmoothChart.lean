@@ -26,7 +26,8 @@ applies also to `(Sch/V) ×_𝒳 (Sch/V)`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -36,30 +37,30 @@ attribute [local implicit_reducible]
   CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.mk
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- If `𝒳` satisfies (RS) and has a smooth surjective chart `f` by a scheme `V` locally of finite
 type over `S`, then for every field `k` finite over `Λ` and every object `x₀` of `𝒳` over
 `Spec k`, the predeformation category of `𝒳` at `x₀` is a deformation category whose tangent
 space and infinitesimal automorphisms are finite-dimensional over `k`. -/
 theorem isFiniteDimensionalDeformationCategory_of_smoothChart [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
-    (V : BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
-    (f : Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
-    (hf : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
-    (hprop : ∀ (W : BigFppfOver B S hS)
-      (yv : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.obj)
+    (V : AlgebraicGeometry.BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
+    (f : AlgebraicGeometry.Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
+    (hf : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
+    (hprop : ∀ (W : AlgebraicGeometry.BigFppfOver B S hS)
+      (yv : AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.obj)
       (_hyv : yv ⋙ 𝒳.val.p = Over.map W.hom)
-      (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
-      (hF : IsAlgebraicSpace B W.left.obj W.left.property F),
+      (F : (AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
+      (hF : AlgebraicGeometry.IsAlgebraicSpace B W.left.obj W.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map W.hom) (Stack.schemeFibredCategory B S hS V).val.p
-          𝒳.val.p yv (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
-      (let h := (algebraicSpaceMap B S hS W
-        ((spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
-       Space.IsSurjective B S hS h ∧ Space.IsSmooth B S hS h))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom) (AlgebraicGeometry.Stack.schemeFibredCategory B S hS V).val.p
+          𝒳.val.p yv (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
+      (let h := (AlgebraicGeometry.algebraicSpaceMap B S hS W
+        ((AlgebraicGeometry.spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
+       AlgebraicGeometry.Space.IsSurjective B S hS h ∧ AlgebraicGeometry.Space.IsSmooth B S hS h))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : IsOpenImmersion iΛ) (x₀ : 𝒳.val.obj)
     (hx₀ : (𝒳.val.p ⋙ Over.post B.inclusion).obj x₀ =
@@ -91,10 +92,10 @@ theorem isFiniteDimensionalDeformationCategory_of_smoothChart [IsLocallyNoetheri
   have : Module.Finite Λ l := Module.Finite.trans k l
   let T : ChangeOfFieldsSituation.{u, u, u} := { Λ := Λ, k := k, l := l }
   have hfinl := locallyOfFiniteType_quasiCompact_of_finite (k := k) (l := l) iΛ hfinite
-  let Dₗ := predeformationCategory iΛ q ((CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ
+  let Dₗ := predeformationCategory iΛ q ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ
   let := Dₗ.category
   have hDₗ := isDeformationCategory_predeformationCategory B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids
-    hRS iΛ ((CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ hfinl.1 hfinl.2
+    hRS iΛ ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) hxₗ hfinl.1 hfinl.2
   have hcart : 𝒳.val.p.IsCartesian (𝒳.val.p.map η) η := by
     have := 𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift (𝒳.val.p.map η) η
     infer_instance
@@ -124,3 +125,4 @@ theorem isFiniteDimensionalDeformationCategory_of_smoothChart [IsLocallyNoetheri
     ⟨x, hx⟩ PF xₗ' Q hQ
 
 end Deformation.Artin
+end Stacks

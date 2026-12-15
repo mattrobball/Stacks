@@ -85,13 +85,13 @@ theorem finiteIrreducibleComponents_of_isIntegral (X : Scheme.{u})
 /-- Every point of a scheme étale over an integral normal scheme lies in the image of an open
 immersion from an integral scheme. -/
 theorem exists_isIntegral_open_of_etale {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
-    [IsNormal X] (f : Y ⟶ X) [Etale f] (y : Y) :
+    [AlgebraicGeometry.IsNormal X] (f : Y ⟶ X) [Etale f] (y : Y) :
     ∃ (Z : Scheme.{u}) (g : Z ⟶ Y), IsOpenImmersion g ∧ AlgebraicGeometry.IsIntegral Z ∧
       y ∈ Set.range g.base := by
-  let : IsNormal Y := isNormal_of_etale f
+  let : AlgebraicGeometry.IsNormal Y := AlgebraicGeometry.isNormal_of_etale f
   obtain ⟨ι, W, hWnormal, hWintegral, ⟨e⟩⟩ :=
-    (isNormal_iff_exists_iso_coproduct
-      (finiteIrreducibleComponents_of_etale f
+    (AlgebraicGeometry.isNormal_iff_exists_iso_coproduct
+      (AlgebraicGeometry.finiteIrreducibleComponents_of_etale f
         (finiteIrreducibleComponents_of_isIntegral X))).mp inferInstance
   obtain ⟨⟨i, z⟩, hz⟩ := (AlgebraicGeometry.sigmaMk W).surjective (e.hom y)
   refine ⟨W i, Sigma.ι W i ≫ e.inv, inferInstance, hWintegral i, z, ?_⟩
@@ -109,7 +109,7 @@ theorem subsingleton_pullback_genericPointInclusion {X Z : Scheme.{u}}
     Subsingleton ↥(pullback q (genericPointInclusion X)) := by
   let g := genericPointInclusion X
   let p := pullback.fst q g
-  have : LocallyQuasiFinite q := (locallyQuasiFinite_of_etale q).2
+  have : LocallyQuasiFinite q := (AlgebraicGeometry.locallyQuasiFinite_of_etale q).2
   have : IsPreimmersion g :=
     inferInstanceAs (IsPreimmersion (X.fromSpecStalk (genericPoint X)))
   have : Subsingleton ↥(Spec X.functionField) :=
@@ -238,7 +238,7 @@ private def constantSheafToEtaleContinuous [TopologicalSpace E] :
 private theorem isIso_constantSheafToEtaleContinuous [TopologicalSpace E]
     [DiscreteTopology E] : IsIso (constantSheafToEtaleContinuous.{u, v} X E) := by
   have : X.smallEtaleTopology.WEqualsLocallyBijective (Type (max (u + 1) v)) :=
-    Scheme.wEqualsLocallyBijective_smallEtaleTopology_type X
+    AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology_type X
   exact isIso_mk_sheafifyLift _ (constantToEtaleContinuous.{u, v} X E) _
     (toSheafify_sheafifyLift _ _ _)
     (constantToEtaleContinuous_isLocallyInjective.{u, v} X E)
@@ -311,7 +311,7 @@ private theorem isIso_constantSheafPushforwardComparison_of_locallyBijective
       (constantToPushforwardContinuous.{u, v} f E)) :
     IsIso (constantSheafPushforwardComparison.{u, v} f E) := by
   have : X.smallEtaleTopology.WEqualsLocallyBijective (Type (max (u + 1) v)) :=
-    Scheme.wEqualsLocallyBijective_smallEtaleTopology_type X
+    AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology_type X
   have : IsIso (constantSheafToEtaleContinuous.{u, v} Y E) :=
     isIso_constantSheafToEtaleContinuous.{u, v} Y E
   have hcomp : IsIso (constantSheafPushforwardComparison.{u, v} f E ≫
@@ -339,7 +339,7 @@ end Comparison
 
 section LocallyBijective
 
-variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X] (f : Y ⟶ X)
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (f : Y ⟶ X)
   (E : Type (max (u + 1) v))
 
 /-- If the base change of every integral object of the small étale site of `X` is nonempty, then
@@ -417,7 +417,7 @@ of sets along the inclusion of the generic point is the constant sheaf: the cano
 morphism is an isomorphism. -/
 @[stacks 09Z5 "part (1)", sga "4 IX 2.14.1" "special case", sga "7 VIII 5.1" "special case"]
 theorem isIso_constantSheafPushforwardComparison_genericPointInclusion (X : Scheme.{u})
-    [AlgebraicGeometry.IsIntegral X] [IsNormal X] (E : Type (max (u + 1) v)) :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (E : Type (max (u + 1) v)) :
     IsIso (constantSheafPushforwardComparison.{u, v} (genericPointInclusion X) E) := by
   refine isIso_constantSheafPushforwardComparison_of_forall_isIntegral _ E ?_ ?_
   · intro W hW
@@ -433,7 +433,7 @@ sheaf of sets along the inclusion `g : Spec K ⟶ X` of the generic point of an 
 scheme with the constant sheaf, given by the canonical comparison morphism. -/
 @[stacks 09Z5 "part (1)", sga "4 IX 2.14.1" "special case", sga "7 VIII 5.1" "special case"]
 def constantSheafGenericPointPushforwardIso (X : Scheme.{u})
-    [AlgebraicGeometry.IsIntegral X] [IsNormal X] (E : Type (max (u + 1) v)) :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (E : Type (max (u + 1) v)) :
     (constantSheaf X.smallEtaleTopology (Type (max (u + 1) v))).obj E ≅
       (smallEtaleDirectImage.{u, v} (genericPointInclusion X)).obj
         ((constantSheaf (Spec X.functionField).smallEtaleTopology
@@ -446,7 +446,7 @@ of sets along the inclusion of a nonempty open subscheme is the constant sheaf: 
 comparison morphism is an isomorphism. -/
 @[stacks 09Z5 "part (2)"]
 theorem isIso_constantSheafPushforwardComparison_opensIota {X : Scheme.{u}}
-    [AlgebraicGeometry.IsIntegral X] [IsNormal X] (U : X.Opens) (hU : (U : Set X).Nonempty)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (U : X.Opens) (hU : (U : Set X).Nonempty)
     (E : Type (max (u + 1) v)) :
     IsIso (constantSheafPushforwardComparison.{u, v} U.ι E) := by
   refine isIso_constantSheafPushforwardComparison_of_forall_isIntegral _ E ?_ ?_
@@ -461,7 +461,7 @@ sheaf of sets along the inclusion `j : U ⟶ X` of a nonempty open subscheme of 
 scheme with the constant sheaf, given by the canonical comparison morphism. -/
 @[stacks 09Z5 "part (2)"]
 def constantSheafOpensPushforwardIso {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
-    [IsNormal X] (U : X.Opens) (hU : (U : Set X).Nonempty) (E : Type (max (u + 1) v)) :
+    [AlgebraicGeometry.IsNormal X] (U : X.Opens) (hU : (U : Set X).Nonempty) (E : Type (max (u + 1) v)) :
     (constantSheaf X.smallEtaleTopology (Type (max (u + 1) v))).obj E ≅
       (smallEtaleDirectImage.{u, v} U.ι).obj
         ((constantSheaf U.toScheme.smallEtaleTopology (Type (max (u + 1) v))).obj E) :=

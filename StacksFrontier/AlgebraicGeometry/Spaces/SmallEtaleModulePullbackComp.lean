@@ -80,9 +80,10 @@ compose and the second by `AlgebraicGeometry.Space.modulePullbackAdjunction` tra
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules (ofSheafHom hom_ext_moduleSheafFunctor
   moduleSheafFunctor_map_ofSheafHom)
@@ -90,6 +91,7 @@ open Stacks.Sheaves.RingedToposModules (ofSheafHom hom_ext_moduleSheafFunctor
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
@@ -108,7 +110,7 @@ theorem sheafCompose_map_fSharpRing_comp_hom
       pullbackRingSheafMapOfNatTrans Y.J
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) e.hom = H.fSharpRing) :
     (sheafCompose Y.J (forget RingCat.{w₂})).map F.fSharpRing ≫
-        e.hom.app (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) =
+        e.hom.app (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) =
       (sheafCompose Y.J (forget RingCat.{w₂})).map H.fSharpRing :=
   (congrArg (fun n ↦ (sheafCompose Y.J (forget RingCat.{w₂})).map F.fSharpRing ≫ n)
       (ringSheafMap_pullbackRingSheafMapOfNatTrans Y.J
@@ -124,15 +126,15 @@ theorem sheafCompose_map_fSharpRing_comp_inv
       pullbackRingSheafMapOfNatTrans Y.J
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) e.hom = H.fSharpRing) :
     (sheafCompose Y.J (forget RingCat.{w₂})).map H.fSharpRing ≫
-        e.inv.app (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) =
+        e.inv.app (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) =
       (sheafCompose Y.J (forget RingCat.{w₂})).map F.fSharpRing :=
   (congrArg (fun m ↦ m ≫ e.inv.app
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
       (sheafCompose_map_fSharpRing_comp_hom F H e he).symm).trans
     ((Category.assoc _ _ _).trans
       ((congrArg (fun n ↦ (sheafCompose Y.J (forget RingCat.{w₂})).map F.fSharpRing ≫ n)
         (e.hom_inv_id_app
-          (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))).trans
+          (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))).trans
         (Category.comp_id _)))
 
 /-- The structure map of `H`, on sections, is the structure map of `F` followed by the
@@ -143,16 +145,16 @@ theorem sectionsFunctor_map_hom_fSharpRing
       pullbackRingSheafMapOfNatTrans Y.J
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) e.hom = H.fSharpRing)
     (V : Y.Cᵒᵖ)
-    (r : (Sheaf.sectionsFunctor Y.J V).obj
-      (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) :
-    (Sheaf.sectionsFunctor Y.J V).map
-        (e.hom.app (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
-        ((Sheaf.sectionsFunctor Y.J V).map
+    (r : (CategoryTheory.Sheaf.sectionsFunctor Y.J V).obj
+      (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) :
+    (CategoryTheory.Sheaf.sectionsFunctor Y.J V).map
+        (e.hom.app (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J V).map
           ((sheafCompose Y.J (forget RingCat.{w₂})).map F.fSharpRing) r) =
-      (Sheaf.sectionsFunctor Y.J V).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J V).map
         ((sheafCompose Y.J (forget RingCat.{w₂})).map H.fSharpRing) r :=
-  ((Sheaf.sectionsFunctor Y.J V).map_comp_apply _ _ r).symm.trans
-    (congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J V).map m r)
+  ((CategoryTheory.Sheaf.sectionsFunctor Y.J V).map_comp_apply _ _ r).symm.trans
+    (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J V).map m r)
       (sheafCompose_map_fSharpRing_comp_hom F H e he))
 
 /-- The structure map of `F`, on sections, is the structure map of `H` followed by the inverse
@@ -163,16 +165,16 @@ theorem sectionsFunctor_map_inv_fSharpRing
       pullbackRingSheafMapOfNatTrans Y.J
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) e.hom = H.fSharpRing)
     (V : Y.Cᵒᵖ)
-    (r : (Sheaf.sectionsFunctor Y.J V).obj
-      (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) :
-    (Sheaf.sectionsFunctor Y.J V).map
-        (e.inv.app (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
-        ((Sheaf.sectionsFunctor Y.J V).map
+    (r : (CategoryTheory.Sheaf.sectionsFunctor Y.J V).obj
+      (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) :
+    (CategoryTheory.Sheaf.sectionsFunctor Y.J V).map
+        (e.inv.app (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J V).map
           ((sheafCompose Y.J (forget RingCat.{w₂})).map H.fSharpRing) r) =
-      (Sheaf.sectionsFunctor Y.J V).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J V).map
         ((sheafCompose Y.J (forget RingCat.{w₂})).map F.fSharpRing) r :=
-  ((Sheaf.sectionsFunctor Y.J V).map_comp_apply _ _ r).symm.trans
-    (congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J V).map m r)
+  ((CategoryTheory.Sheaf.sectionsFunctor Y.J V).map_comp_apply _ _ r).symm.trans
+    (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J V).map m r)
       (sheafCompose_map_fSharpRing_comp_inv F H e he))
 
 /-- The structure map of `F` is adjunct to the structure map of `H` through the inverse of the
@@ -209,22 +211,22 @@ noncomputable def pushforwardModulesMapOfNatIso
     (M : SheafOfModules.{w₁} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :
     F.pushforwardModules.obj M ⟶ H.pushforwardModules.obj M :=
   ofSheafHom
-    (e.hom.app (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M))
+    (e.hom.app (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M))
     (fun V x y ↦ by
       rw [F.pushforwardModules_add M V x y, H.pushforwardModules_add M V _ _]
-      exact Sheaf.moduleAddObj_naturality
+      exact CategoryTheory.Sheaf.moduleAddObj_naturality
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M
-        (Functor.whiskerRight e.hom (Sheaf.sectionsFunctor Y.J V)) x y)
+        (Functor.whiskerRight e.hom (CategoryTheory.Sheaf.sectionsFunctor Y.J V)) x y)
     (fun V r x ↦ by
       rw [F.pushforwardModules_smul M V r x, H.pushforwardModules_smul M V r _]
-      refine Eq.trans (Sheaf.moduleSMulObj_naturality
+      refine Eq.trans (CategoryTheory.Sheaf.moduleSMulObj_naturality
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M
-        (Functor.whiskerRight e.hom (Sheaf.sectionsFunctor Y.J V)) _ x) ?_
+        (Functor.whiskerRight e.hom (CategoryTheory.Sheaf.sectionsFunctor Y.J V)) _ x) ?_
       exact congrArg
-        (fun t ↦ Sheaf.moduleSMulObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M
-          (H.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J V) t
-          ((Sheaf.sectionsFunctor Y.J V).map
-            (e.hom.app (Sheaf.moduleSheaf
+        (fun t ↦ CategoryTheory.Sheaf.moduleSMulObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M
+          (H.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J V) t
+          ((CategoryTheory.Sheaf.sectionsFunctor Y.J V).map
+            (e.hom.app (CategoryTheory.Sheaf.moduleSheaf
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M)) x))
         (sectionsFunctor_map_hom_fSharpRing F H e he V r))
 
@@ -237,9 +239,9 @@ theorem moduleSheafFunctor_map_pushforwardModulesMapOfNatIso
       pullbackRingSheafMapOfNatTrans Y.J
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) e.hom = H.fSharpRing)
     (M : SheafOfModules.{w₁} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
         (pushforwardModulesMapOfNatIso F H e he M) =
-      e.hom.app (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M) :=
+      e.hom.app (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M) :=
   rfl
 
 /-- The direct image of a single sheaf of modules, transported along a 2-isomorphism of
@@ -285,8 +287,9 @@ noncomputable def pushforwardModulesIsoOfNatIso
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03G8**, the composition law for the structure map, at the level of sheaves of
@@ -379,65 +382,65 @@ of the two underlying sheaves, read through any sheaf `T` that both of them are.
 theorem moduleSheafFunctor_map_eqToHom_app_eq_eqToHom_comp {D : Type*} [Category D]
     {G₁ G₂ : D ⥤ Modules.{u, u} B S hS Z.obj Z.property} (h : G₁ = G₂) (M : D)
     (T : Sheaf (SmallEtale.topology B S hS Z.obj) (Type u))
-    (h₁ : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj (G₁.obj M) = T)
-    (h₂ : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj (G₂.obj M) = T) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map ((eqToHom h).app M) =
+    (h₁ : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj (G₁.obj M) = T)
+    (h₂ : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj (G₂.obj M) = T) :
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map ((eqToHom h).app M) =
       eqToHom h₁ ≫ eqToHom h₂.symm := by
   subst h
   subst h₁
-  exact (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map_id _
+  exact (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map_id _
 
 /-- Both sides of `AlgebraicGeometry.Space.modulePushforward_comp_eq` have the iterated direct
 image of sheaves of sets as their underlying sheaf, so it is the identity there. -/
 theorem moduleSheafFunctor_map_eqToHom_modulePushforward_comp_eq_app (f : X ⟶ Y)
     (g : Y ⟶ Z) (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((eqToHom (modulePushforward_comp_eq B S hS f g)).app F) =
       𝟙 ((smallToposMorphismTypeU B S hS g).pushforward.obj
         ((smallToposMorphismTypeU B S hS f).pushforward.obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) :=
   (moduleSheafFunctor_map_eqToHom_app_eq_eqToHom_comp B S hS
       (modulePushforward_comp_eq B S hS f g) F
       ((smallToposMorphismTypeU B S hS g).pushforward.obj
         ((smallToposMorphismTypeU B S hS f).pushforward.obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) rfl rfl).trans rfl
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) rfl rfl).trans rfl
 
 /-- The identification of `AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward` is the
 identity on underlying sheaves of sets: the two direct images differ only in which of the two
 adjunct forms of the structure map restricts the scalars. -/
 theorem moduleSheafFunctor_map_eqToHom_pushforwardModules_eq_app (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((eqToHom (pushforwardModules_eq_modulePushforward B S hS (f ≫ g))).app F) =
       𝟙 ((smallToposMorphismTypeU B S hS (f ≫ g)).pushforward.obj
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
-  ((congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
+  ((congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         (eqToHom_app (pushforwardModules_eq_modulePushforward B S hS (f ≫ g)) F)).trans
-      (eqToHom_map (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z))
+      (eqToHom_map (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z))
         (Functor.congr_obj (pushforwardModules_eq_modulePushforward B S hS (f ≫ g)) F))).trans
     (eqToHom_refl ((smallToposMorphismTypeU B S hS (f ≫ g)).pushforward.obj
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) _)
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) _)
 
 /-- The comparison `(g ∘ f)_* ≅ f_* ⋙ g_*` of direct images of modules for the honest composite of
 the morphisms of ringed topoi is the identity on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_pushforwardModulesCompIso_inv_app (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS f)
           (smallEtaleRingedToposHom B S hS g)).inv.app F) =
       𝟙 ((smallToposMorphismTypeU B S hS g).pushforward.obj
         ((smallToposMorphismTypeU B S hS f).pushforward.obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) := rfl
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) := rfl
 
 /-- The transport of `AlgebraicGeometry.Space.pushforwardModulesCompTransport` is the geometric
 comparison `AlgebraicGeometry.Space.smallToposMorphismTypeU_comp` of Stacks 03G2, part (3), on
 underlying sheaves of sets.  This is the only factor of the comparison with content. -/
 theorem moduleSheafFunctor_map_pushforwardModulesCompTransport_hom_app (f : X ⟶ Y)
     (g : Y ⟶ Z) (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((pushforwardModulesCompTransport B S hS f g).hom.app F) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) := rfl
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) := rfl
 
 /-- The composite of the adjunctions `g^* ⊣ g_*` and `f^* ⊣ f_*`, with its right adjoint read
 as `(f ≫ g)_*` using `AlgebraicGeometry.Space.modulePushforwardCompIso`. -/
@@ -490,3 +493,4 @@ end Equations
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,7 +31,7 @@ is an isomorphism on `H⁰` and injective on `H¹` on the fibre (the latter by K
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open Stacks.AlgebraicGeometry.ProperFlatGlobalSections AlgebraicGeometry.DescentLocusComparison
+open Stacks.AlgebraicGeometry.ProperFlatGlobalSections _root_.Stacks.AlgebraicGeometry.DescentLocusComparison
 
 open scoped ChangeOfRings
 
@@ -49,7 +49,7 @@ restricted is nonzero. -/
 theorem exists_eq_smul_of_cocycle {K : Type u} [Field K] {X₀ : Scheme.{u}}
     (f₀ : X₀ ⟶ Spec (.of K)) (hΓ : Function.Bijective (Stacks.Cech.globalRingHom f₀).hom)
     {I : Type u} (U : I → X₀.Opens) {W : X₀.Opens} (hW : W = ⊤) (hUW : ∀ i, U i ≤ W)
-    (hcov : W ≤ ⨆ i, U i) (F : X₀.Modules) (ε : F ≅ Scheme.unitModule X₀) (g₀ : Γ(F, W))
+    (hcov : W ≤ ⨆ i, U i) (F : X₀.Modules) (ε : F ≅ AlgebraicGeometry.Scheme.unitModule X₀) (g₀ : Γ(F, W))
     (hg₀ : ε.hom.app W g₀ = (1 : Γ(X₀, W))) :
     letI := Stacks.Cech.sectionsModule f₀ F W
     letI := Stacks.Cech.cochainModule f₀ U F 0
@@ -97,7 +97,7 @@ variable {A K : Type u} [CommRing A] [Field K] (ψ : A →+* K) {X X₀ : Scheme
   (hΓ : Function.Bijective (Stacks.Cech.globalRingHom f₀).hom)
   (F : X.Modules) [F.IsQuasicoherent] {I : Type u} [Finite I] [LinearOrder I]
   (U : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
-  (e : F ≅ Scheme.unitModule X)
+  (e : F ≅ AlgebraicGeometry.Scheme.unitModule X)
 
 omit [LinearOrder I] in
 /-- The fibre of the Čech model of the section `e⁻¹ 1` of a trivial module, through
@@ -130,15 +130,15 @@ theorem fibreTransport_sectionCochain :
 omit [F.IsQuasicoherent] in
 /-- The pullback of the section `e⁻¹ 1` maps to `1` under the pulled back trivialisation. -/
 theorem pullbackUnitIso_pullbackSections_inv_one {T : Scheme.{u}} (h : T ⟶ X) :
-    ((Scheme.Modules.pullback h).mapIso e ≪≫ Scheme.Modules.pullbackUnitIso h).hom.app (h ⁻¹ᵁ ⊤)
+    ((Scheme.Modules.pullback h).mapIso e ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso h).hom.app (h ⁻¹ᵁ ⊤)
       (Stacks.Cech.pullbackSections h F ⊤ (e.inv.app ⊤ (1 : Γ(X, ⊤)))) =
-        (show Γ(Scheme.unitModule T, h ⁻¹ᵁ ⊤) from (1 : Γ(T, h ⁻¹ᵁ ⊤))) := by
-  change (Scheme.Modules.pullbackUnitIso h).hom.app (h ⁻¹ᵁ ⊤)
+        (show Γ(AlgebraicGeometry.Scheme.unitModule T, h ⁻¹ᵁ ⊤) from (1 : Γ(T, h ⁻¹ᵁ ⊤))) := by
+  change (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso h).hom.app (h ⁻¹ᵁ ⊤)
     (((Scheme.Modules.pullback h).map e.hom).app (h ⁻¹ᵁ ⊤)
       (Stacks.Cech.pullbackSections h F ⊤ (e.inv.app ⊤ (1 : Γ(X, ⊤))))) = _
-  refine (congrArg (fun z => (Scheme.Modules.pullbackUnitIso h).hom.app (h ⁻¹ᵁ ⊤) z)
+  refine (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso h).hom.app (h ⁻¹ᵁ ⊤) z)
     (Stacks.Cech.pullbackSections_naturality h e.hom ⊤ _).symm).trans ?_
-  refine (congrArg (fun z => (Scheme.Modules.pullbackUnitIso h).hom.app (h ⁻¹ᵁ ⊤)
+  refine (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso h).hom.app (h ⁻¹ᵁ ⊤)
     (Stacks.Cech.pullbackSections h _ ⊤ z))
     (AlgebraicGeometry.SectionsEqualizer.moduleIso_hom_inv_app e _)).trans ?_
   exact (Stacks.Cech.pullbackUnitIso_hom_app_pullbackSections h ⊤ (1 : Γ(X, ⊤))).trans
@@ -179,7 +179,7 @@ theorem fibre_sectionCochain_generator :
     (Stacks.Cech.preimage_le_of_le U (fun _ => le_top) g (fun i => g ⁻¹ᵁ U i) (Equiv.refl I)
       (preimage_eq_preimage_equivRefl g U))
     ((top_eq_iSup_preimage g U hU) ▸ le_top) ((Scheme.Modules.pullback g).obj F)
-    ((Scheme.Modules.pullback g).mapIso e ≪≫ Scheme.Modules.pullbackUnitIso g)
+    ((Scheme.Modules.pullback g).mapIso e ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g)
     (Stacks.Cech.pullbackSections g F ⊤ (e.inv.app ⊤ (1 : Γ(X, ⊤))))
     (pullbackUnitIso_pullbackSections_inv_one F e g)
   have hτs := fibreTransport_sectionCochain ψ hsq F U hU hUaff e
@@ -207,7 +207,7 @@ variable {A K : Type u} [CommRing A] [Field K] (χ : A →+* K)
   (W : I' → X'.Opens) (hW : (⊤ : X'.Opens) = ⨆ k, W k) (hWaff : ∀ k, IsAffineOpen (W k))
   (π : I' → I) (hWU : ∀ k, W k ≤ a ⁻¹ᵁ U (π k)) (F : X.Modules)
   [F.IsQuasicoherent] [((Scheme.Modules.pullback a).obj F).IsQuasicoherent]
-  (e₀ : (Scheme.Modules.pullback q).obj F ≅ Scheme.unitModule X₀)
+  (e₀ : (Scheme.Modules.pullback q).obj F ≅ AlgebraicGeometry.Scheme.unitModule X₀)
 
 /-- The fibre generator of the Čech model of a module trivial on the fibre: the cochain of the
 section `e₀⁻¹ 1`, transported back along `fibreTransport`. -/
@@ -303,7 +303,7 @@ theorem fibreGenerator_map_ne_zero
   refine one_ne_zero (hb.1 ((map_one _).trans ?_))
   refine (h3.symm.trans ?_).trans (map_zero _).symm
   exact (((Scheme.Modules.pullback a₀).mapIso e₀ ≪≫
-    Scheme.Modules.pullbackUnitIso a₀).hom.app _).hom.map_zero
+    AlgebraicGeometry.Scheme.Modules.pullbackUnitIso a₀).hom.app _).hom.map_zero
 
 include hU hW hcomm ha₀ hWaff hsq' in
 omit [LinearOrder I] [LinearOrder I'] in
@@ -358,7 +358,7 @@ section Main
 
 /-- The unit module is flat over a flat morphism. -/
 theorem isFlatOver_unitModule {T S : Scheme.{u}} (h : T ⟶ S) [Flat h] :
-    IsFlatOver h.toLRSHom.toShHom (Scheme.unitModule T) := fun x =>
+    AlgebraicGeometry.IsFlatOver h.toLRSHom.toShHom (AlgebraicGeometry.Scheme.unitModule T) := fun x =>
   (AlgebraicGeometry.MorphismOfGerms.flat_stalkMap_iff_isFlatOverAt_unit h x).1
     (Flat.stalkMap h x)
 
@@ -378,9 +378,9 @@ theorem exists_section_pullback_ne_zero (H : IsPullback r q fX fY)
     (σ : Spec (.of A) ⟶ X) (τ : Spec (.of A) ⟶ Y) (hσ : σ ≫ fX = 𝟙 _) (_hτ : τ ≫ fY = 𝟙 _)
     (j₁ : Y ⟶ P) (hj₁r : j₁ ≫ r = fY ≫ σ) (hj₁q : j₁ ≫ q = 𝟙 Y)
     (j₂ : X ⟶ P) (hj₂r : j₂ ≫ r = 𝟙 X) (hj₂q : j₂ ≫ q = fX ≫ τ)
-    (L : P.Modules) [L.IsFinitePresentation] (hL : IsFlatOver (r ≫ fX).toLRSHom.toShHom L)
-    (e₁ : (Scheme.Modules.pullback j₁).obj L ≅ Scheme.unitModule Y)
-    (e₂ : (Scheme.Modules.pullback j₂).obj L ≅ Scheme.unitModule X)
+    (L : P.Modules) [L.IsFinitePresentation] (hL : AlgebraicGeometry.IsFlatOver (r ≫ fX).toLRSHom.toShHom L)
+    (e₁ : (Scheme.Modules.pullback j₁).obj L ≅ AlgebraicGeometry.Scheme.unitModule Y)
+    (e₂ : (Scheme.Modules.pullback j₂).obj L ≅ AlgebraicGeometry.Scheme.unitModule X)
     {I J : Type u} [Finite I] [LinearOrder I] [Finite J] [LinearOrder J]
     (U : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
     (haffU : ∀ (m : ℕ) (a : Fin (m + 1) → I), IsAffineOpen (⨅ k, U (a k)))
@@ -408,7 +408,7 @@ theorem exists_section_pullback_ne_zero (H : IsPullback r q fX fY)
     (hΓX₀ : Function.Bijective (Stacks.Cech.globalRingHom fX₀).hom)
     (hΓY₀ : Function.Bijective (Stacks.Cech.globalRingHom fY₀).hom)
     (hΓP₀ : Function.Bijective (Stacks.Cech.globalRingHom π₀).hom)
-    (e₀ : (Scheme.Modules.pullback gP).obj L ≅ Scheme.unitModule P₀) :
+    (e₀ : (Scheme.Modules.pullback gP).obj L ≅ AlgebraicGeometry.Scheme.unitModule P₀) :
     ∃ s : Γ(L, ⊤), Stacks.Cech.pullbackSections gP L ⊤ s ≠ 0 := by
   classical
   have := Fintype.ofFinite I
@@ -470,10 +470,10 @@ theorem exists_section_pullback_ne_zero (H : IsPullback r q fX fY)
   set L₂ := (Scheme.Modules.pullback j₂).obj L
   have : L₁.IsQuasicoherent := Stacks.Modules.isQuasicoherent_of_isFinitePresentation L₁
   have : L₂.IsQuasicoherent := Stacks.Modules.isQuasicoherent_of_isFinitePresentation L₂
-  have hL₁ : IsFlatOver fY.toLRSHom.toShHom L₁ :=
-    (isFlatOver_iff_of_iso fY e₁).2 (isFlatOver_unitModule fY)
-  have hL₂ : IsFlatOver fX.toLRSHom.toShHom L₂ :=
-    (isFlatOver_iff_of_iso fX e₂).2 (isFlatOver_unitModule fX)
+  have hL₁ : AlgebraicGeometry.IsFlatOver fY.toLRSHom.toShHom L₁ :=
+    (AlgebraicGeometry.isFlatOver_iff_of_iso fY e₁).2 (isFlatOver_unitModule fY)
+  have hL₂ : AlgebraicGeometry.IsFlatOver fX.toLRSHom.toShHom L₂ :=
+    (AlgebraicGeometry.isFlatOver_iff_of_iso fX e₂).2 (isFlatOver_unitModule fX)
   set C := baseAlternatingCechComplex (r ≫ fX) W hW L
   set D₁ := baseAlternatingCechComplex fY V hV L₁
   set D₂ := baseAlternatingCechComplex fX U hU L₂

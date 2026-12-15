@@ -133,7 +133,7 @@ variable (p : ℕ) [CharP k p]
 /-- `X_K` is in characteristic `p` when the base field `k` is. -/
 public lemma isInCharacteristic_fieldBaseChange :
     IsInCharacteristic (fieldBaseChange X K) p :=
-  isInCharacteristic_of_hom (pullback.fst X.hom (specAlgebraMap k K)) p
+  AlgebraicGeometry.isInCharacteristic_of_hom (pullback.fst X.hom (specAlgebraMap k K)) p
     (isInCharacteristic_of_over X)
 
 variable [Fintype k] (f : ℕ) [Fact p.Prime] (hcard : Fintype.card k = p ^ f)
@@ -164,25 +164,25 @@ public lemma geometricFrobeniusBaseChange_comp_snd :
 private theorem comp_eq_absoluteFrobeniusPow_and (σ : K ≃ₐ[k] K)
     (hσ : ∀ x : K, σ x = x ^ p ^ f) :
     galoisBaseChange X K σ ≫ geometricFrobeniusBaseChange X K p f hcard =
-        absoluteFrobeniusPow (fieldBaseChange X K) p
+        AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange X K) p
           (isInCharacteristic_fieldBaseChange X K p) f ∧
       geometricFrobeniusBaseChange X K p f hcard ≫ galoisBaseChange X K σ =
-        absoluteFrobeniusPow (fieldBaseChange X K) p
+        AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange X K) p
           (isInCharacteristic_fieldBaseChange X K p) f := by
-  have hspec := specMap_eq_absoluteFrobeniusPow (σ : K →+* K) p f
+  have hspec := AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow (σ : K →+* K) p f
     (isInCharacteristic_specAlgebraMap k K p) hσ
   constructor <;> refine pullback.hom_ext ?_ ?_ <;> first
     | simpa [hspec] using
-        (absoluteFrobeniusPow_naturality _ p _ (isInCharacteristic_of_over X) f).symm
+        (AlgebraicGeometry.absoluteFrobeniusPow_naturality _ p _ (isInCharacteristic_of_over X) f).symm
     | simpa [hspec] using
-        (absoluteFrobeniusPow_naturality _ p _ (isInCharacteristic_specAlgebraMap k K p) f).symm
+        (AlgebraicGeometry.absoluteFrobeniusPow_naturality _ p _ (isInCharacteristic_specAlgebraMap k K p) f).symm
 
 /-- With `σ` the arithmetic Frobenius `x ↦ x ^ q` of `K`, the composite
 `(π_X × id) ∘ (id_X × Spec(σ))` is the `f`-fold absolute Frobenius of `X_K`. -/
 public theorem galoisBaseChange_comp_geometricFrobeniusBaseChange (σ : K ≃ₐ[k] K)
     (hσ : ∀ x : K, σ x = x ^ p ^ f) :
     galoisBaseChange X K σ ≫ geometricFrobeniusBaseChange X K p f hcard =
-      absoluteFrobeniusPow (fieldBaseChange X K) p
+      AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange X K) p
         (isInCharacteristic_fieldBaseChange X K p) f :=
   (comp_eq_absoluteFrobeniusPow_and X K p f hcard σ hσ).1
 
@@ -191,7 +191,7 @@ public theorem galoisBaseChange_comp_geometricFrobeniusBaseChange (σ : K ≃ₐ
 public theorem geometricFrobeniusBaseChange_comp_galoisBaseChange (σ : K ≃ₐ[k] K)
     (hσ : ∀ x : K, σ x = x ^ p ^ f) :
     geometricFrobeniusBaseChange X K p f hcard ≫ galoisBaseChange X K σ =
-      absoluteFrobeniusPow (fieldBaseChange X K) p
+      AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange X K) p
         (isInCharacteristic_fieldBaseChange X K p) f :=
   (comp_eq_absoluteFrobeniusPow_and X K p f hcard σ hσ).2
 
@@ -220,7 +220,7 @@ public def compEtaleSiteIso :
         (galoisBaseChange X K σ ≫ geometricFrobeniusBaseChange X K p f hcard) :=
   absoluteFrobeniusPowEtaleSiteIso (fieldBaseChange X K) p
       (isInCharacteristic_fieldBaseChange X K p) (ne_zero_of_card_eq_pow hcard) ≪≫
-    eqToIso (show smallEtaleBaseChange (absoluteFrobeniusPow (fieldBaseChange X K) p
+    eqToIso (show smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange X K) p
           (isInCharacteristic_fieldBaseChange X K p) f) =
         smallEtaleBaseChange
           (galoisBaseChange X K σ ≫ geometricFrobeniusBaseChange X K p f hcard) from by
@@ -244,7 +244,7 @@ public def geometricFrobeniusCompGaloisEtaleSiteIso :
         smallEtaleBaseChange (geometricFrobeniusBaseChange X K p f hcard) :=
   absoluteFrobeniusPowEtaleSiteIso (fieldBaseChange X K) p
       (isInCharacteristic_fieldBaseChange X K p) (ne_zero_of_card_eq_pow hcard) ≪≫
-    eqToIso (show smallEtaleBaseChange (absoluteFrobeniusPow (fieldBaseChange X K) p
+    eqToIso (show smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange X K) p
           (isInCharacteristic_fieldBaseChange X K p) f) =
         smallEtaleBaseChange
           (geometricFrobeniusBaseChange X K p f hcard ≫ galoisBaseChange X K σ) from by
@@ -335,7 +335,7 @@ variable {k : Type u} [Field k] [Fintype k] (X : Over (Spec (.of k)))
 public theorem arithmeticFrobenius_comp_geometricFrobeniusBaseChange :
     galoisBaseChange X K (arithmeticFrobenius k K p f hcard) ≫
         geometricFrobeniusBaseChange X K p f hcard =
-      absoluteFrobeniusPow (fieldBaseChange X K) p
+      AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange X K) p
         (isInCharacteristic_fieldBaseChange X K p) f :=
   galoisBaseChange_comp_geometricFrobeniusBaseChange X K p f hcard
     (arithmeticFrobenius k K p f hcard) fun x ↦ by
@@ -346,7 +346,7 @@ public theorem arithmeticFrobenius_comp_geometricFrobeniusBaseChange :
 public theorem geometricFrobeniusBaseChange_comp_arithmeticFrobenius :
     geometricFrobeniusBaseChange X K p f hcard ≫
         galoisBaseChange X K (arithmeticFrobenius k K p f hcard) =
-      absoluteFrobeniusPow (fieldBaseChange X K) p
+      AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange X K) p
         (isInCharacteristic_fieldBaseChange X K p) f :=
   geometricFrobeniusBaseChange_comp_galoisBaseChange X K p f hcard
     (arithmeticFrobenius k K p f hcard) fun x ↦ by
@@ -368,7 +368,7 @@ public abbrev fieldBaseChangeProj : fieldBaseChange X K ⟶ X.left :=
 /-- `π_X × id` lies over the `f`-fold absolute Frobenius of `X`. -/
 public lemma fieldBaseChangeProj_comp_absoluteFrobeniusPow :
     fieldBaseChangeProj X K ≫
-        absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f =
+        AlgebraicGeometry.absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f =
       geometricFrobeniusBaseChange X K p f hcard ≫ fieldBaseChangeProj X K :=
   (geometricFrobeniusBaseChange_comp_fst X K p f hcard).symm
 
@@ -378,7 +378,7 @@ variable [HasSheafify X.left.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}]
   [HasSheafify (fieldBaseChange X K).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}]
   [∀ G : X.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v},
     (smallEtaleBaseChange
-      (absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)).op.HasLeftKanExtension G]
+      (AlgebraicGeometry.absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)).op.HasLeftKanExtension G]
 
 /-- **The coefficient identification along the Galois action.** Since `id_X × Spec(σ)` is a
 morphism over `X`, the restriction to `X_K` of a sheaf on `X_étale` is canonically identified
@@ -404,7 +404,7 @@ public def geometricFrobeniusRestrictionCoeff
     (isInCharacteristic_of_over X) (ne_zero_of_card_eq_pow hcard)
     (geometricFrobeniusBaseChange X K p f hcard)
     (fieldBaseChangeProj X K ≫
-      absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)
+      AlgebraicGeometry.absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)
     (fieldBaseChangeProj_comp_absoluteFrobeniusPow X K p f hcard) rfl).app F
 
 end Coefficients
@@ -414,9 +414,9 @@ variable [HasSheafify X.left.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}]
   [HasExt.{w} (Sheaf (fieldBaseChange X K).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
   [∀ G : X.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v},
     (smallEtaleBaseChange
-      (absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)).op.HasLeftKanExtension G]
+      (AlgebraicGeometry.absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)).op.HasLeftKanExtension G]
   [∀ G : (fieldBaseChange X K).Etaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v},
-    (smallEtaleBaseChange (absoluteFrobeniusPow (fieldBaseChange X K) p
+    (smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange X K) p
       (isInCharacteristic_fieldBaseChange X K p) f)).op.HasLeftKanExtension G]
 
 include hσ in
@@ -458,7 +458,7 @@ public theorem galoisRestrictionEndo_comp_geometricFrobeniusRestrictionEndo (n :
       (ne_zero_of_card_eq_pow hcard) (galoisBaseChange X K σ)
       (geometricFrobeniusBaseChange X K p f hcard) (galoisBaseChange_comp_fst X K σ).symm
       (fieldBaseChangeProj X K ≫
-        absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)
+        AlgebraicGeometry.absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)
       (fieldBaseChangeProj_comp_absoluteFrobeniusPow X K p f hcard) rfl
       (galoisBaseChange_comp_geometricFrobeniusBaseChange X K p f hcard σ hσ).symm F) n
 
@@ -495,7 +495,7 @@ public theorem geometricFrobeniusRestrictionEndo_comp_galoisRestrictionEndo (n :
       (ne_zero_of_card_eq_pow hcard) (galoisBaseChange X K σ)
       (geometricFrobeniusBaseChange X K p f hcard) (galoisBaseChange_comp_fst X K σ).symm
       (fieldBaseChangeProj X K ≫
-        absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)
+        AlgebraicGeometry.absoluteFrobeniusPow X.left p (isInCharacteristic_of_over X) f)
       (fieldBaseChangeProj_comp_absoluteFrobeniusPow X K p f hcard) rfl
       (geometricFrobeniusBaseChange_comp_galoisBaseChange X K p f hcard σ hσ).symm F) n
 

@@ -59,7 +59,7 @@ That `f` is not projective is the subject of later files.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open AlgebraicGeometry.TwoStepTower Stacks.Examples.HironakaConicIdealSheaf
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower Stacks.Examples.HironakaConicIdealSheaf
 
 universe u
 
@@ -141,14 +141,14 @@ end Towers
 variable (k : Type u) [Field k]
 
 /-- The open subschemes of `ℙ³_k` are Noetherian. -/
-instance isNoetherian_opens (U : (projectiveThreeSpace k).Opens) : IsNoetherian U.toScheme where
+instance isNoetherian_opens (U : (projectiveThreeSpace k).Opens) : AlgebraicGeometry.IsNoetherian U.toScheme where
   toIsLocallyNoetherian := inferInstance
   toCompactSpace := QuasiCompact.compactSpace_of_compactSpace U.ι
 
 /-- **The tower over `Y - {Q}`**: its source, the blow-up of `C|_{Y - Q}` followed by the blow-up
 of the strict transform of `D|_{Y - Q}`. -/
 abbrev chartAwayQ : Scheme.{u} :=
-  blowUp (strictCentre ((idealSheafC k).comap (opensAwayQ k).ι)
+  AlgebraicGeometry.blowUp (strictCentre ((idealSheafC k).comap (opensAwayQ k).ι)
     ((idealSheafD k).comap (opensAwayQ k).ι))
 
 /-- **The tower over `Y - {Q}`**: blow up `C`, then the strict transform of `D`. -/
@@ -158,7 +158,7 @@ abbrev towerAwayQ : chartAwayQ k ⟶ (opensAwayQ k).toScheme :=
 /-- **The tower over `Y - {P}`**: its source, the blow-up of `D|_{Y - P}` followed by the blow-up
 of the strict transform of `C|_{Y - P}`. -/
 abbrev chartAwayP : Scheme.{u} :=
-  blowUp (strictCentre ((idealSheafD k).comap (opensAwayP k).ι)
+  AlgebraicGeometry.blowUp (strictCentre ((idealSheafD k).comap (opensAwayP k).ι)
     ((idealSheafC k).comap (opensAwayP k).ι))
 
 /-- **The tower over `Y - {P}`**: blow up `D`, then the strict transform of `C`. -/
@@ -331,11 +331,11 @@ theorem isPullback_fibre_awayP_iff {F K : Scheme.{u}} (q : F ⟶ chartAwayP k) (
 /-! ### Properness and local projectivity -/
 
 /-- The tower over `Y - {Q}` is projective. -/
-theorem isProjective_towerAwayQ : IsProjective (towerAwayQ k) :=
+theorem isProjective_towerAwayQ : AlgebraicGeometry.IsProjective (towerAwayQ k) :=
   isProjective_strictTower ((isFiniteType_idealSheafC k).comap _) _
 
 /-- The tower over `Y - {P}` is projective. -/
-theorem isProjective_towerAwayP : IsProjective (towerAwayP k) :=
+theorem isProjective_towerAwayP : AlgebraicGeometry.IsProjective (towerAwayP k) :=
   isProjective_strictTower ((isFiniteType_idealSheafD k).comap _) _
 
 /-- **Hironaka's morphism is proper.** -/
@@ -345,7 +345,7 @@ theorem isProper_hironakaMorphism : IsProper (hironakaMorphism k) :=
 
 /-- **Hironaka's morphism is locally projective** (Tag 01W8, third condition): over `Y - {Q}`
 and over `Y - {P}` it is a projective tower of blow-ups. -/
-theorem isLocallyProjective_hironakaMorphism : IsLocallyProjective (hironakaMorphism k) :=
+theorem isLocallyProjective_hironakaMorphism : AlgebraicGeometry.IsLocallyProjective (hironakaMorphism k) :=
   (gluingDatum k).isLocallyProjective_hom (opensAwayQ_sup_opensAwayP k)
     (isProjective_towerAwayQ k) (isProjective_towerAwayP k)
 

@@ -82,6 +82,7 @@ All three are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 08JL](https://stacks.math.columbia.edu/tag/08JL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -91,18 +92,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **For `E` perfect and `K` with quasi-coherent cohomology, the cohomology sheaves of
 `E^∨ ⊗^𝐋_{𝒪_X} K` are quasi-coherent.**
@@ -121,11 +123,11 @@ theorem qcohDerived_smallEtaleDerivedTensor_derivedDual_of_isPerfect
     (K E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
     (hqcK : ∀ q : ℤ,
-        ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
-      K).IsQuasicoherentOnSite) :
-    ∀ q : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
+        (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
+      K))) :
+    ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
       (((smallEtaleDerivedTensor B S hS X).obj
-        (smallEtaleDerivedDual B S hS X E)).obj K)).IsQuasicoherentOnSite :=
+        (smallEtaleDerivedDual B S hS X E)).obj K))) :=
   derivedQuasicoherent_derivedTensor B S hS X.property (smallEtaleDerivedTensorProduct B S hS X)
     ⟨smallEtaleDerivedDual B S hS X E,
       qcohDerived_of_isPerfect_derivedCategoryB X _
@@ -147,20 +149,20 @@ statement it restates — it is that statement read in the case where `K` itself
 which is the case `hqcL` was introduced to cover. -/
 theorem countable_ext_of_countable_sections_derivedDualTensor_of_qcohDerived
     (X : AlgebraicSpaces B S hS)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
     (hqcK : ∀ q : ℤ,
-        ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
-      K).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
+      K)))
     (hcount : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
         (((smallEtaleDerivedTensor B S hS X).obj
           (smallEtaleDerivedDual B S hS X E)).obj K)).val.obj (op v)))
     (i : ℤ) :
-    Countable (DerivedCategory.Ext E K i) :=
+    Countable (CategoryTheory.DerivedCategory.Ext E K i) :=
   countable_ext_of_countable_sections_derivedDualTensor B S hS X hZ hXqc hXqs K E hE
     (qcohDerived_smallEtaleDerivedTensor_derivedDual_of_isPerfect B S hS X K E hE hqcK) hcount i
 
@@ -173,20 +175,20 @@ The hypothesis on the cohomology of `E^∨ ⊗^𝐋 K` is supplied by
 `AlgebraicGeometry.Space.qcohDerived_smallEtaleDerivedTensor_derivedDual_of_isPerfect`; `hqcK` on
 `K` alone takes its place. -/
 theorem countable_ext_etaleRestrict_of_countable_sections_derivedDualTensor_of_qcohDerived
-    (X : AlgebraicSpaces B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (X : AlgebraicSpaces B S hS) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
     (hqcK : ∀ q : ℤ,
-        ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
-      K).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
+      K)))
     (hcount : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
         (((smallEtaleDerivedTensor B S hS X).obj
           (smallEtaleDerivedDual B S hS X E)).obj K)).val.obj (op v)))
     (U : SpacesEtale B S hS X) (hUqc : IsQuasiCompactSpace B S hS U.obj.left.obj)
     (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.obj.left.obj) (i : ℤ) :
-    Countable (DerivedCategory.Ext
+    Countable (CategoryTheory.DerivedCategory.Ext
       ((etaleModulePullback.{u, u} B S hS U.obj.hom U.property).mapDerivedCategory.obj E)
       ((etaleModulePullback.{u, u} B S hS U.obj.hom U.property).mapDerivedCategory.obj K) i) :=
   countable_ext_etaleRestrict_of_countable_sections_derivedDualTensor B S hS X hZ K E hE
@@ -196,3 +198,4 @@ theorem countable_ext_etaleRestrict_of_countable_sections_derivedDualTensor_of_q
 end AlgebraicGeometry.Space
 
 end
+end Stacks

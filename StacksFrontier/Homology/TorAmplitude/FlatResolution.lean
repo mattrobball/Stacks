@@ -46,7 +46,8 @@ model.
 * [Stacks Project, Tag 0654](https://stacks.math.columbia.edu/tag/0654)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TorAmplitude
 
@@ -147,7 +148,7 @@ public theorem isIso_πTruncGE_f {R : Type u} [CommRing R]
   have hn : ¬ (ComplexShape.embeddingUpIntGE a).BoundaryGE (i - a).natAbs := by
     rw [ComplexShape.boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero]
     lia
-  exact K.isIso_πTruncGE_f _ h hn
+  exact (HomologicalComplex.isIso_πTruncGE_f K _ h hn)
 
 /-- The canonical truncation `τ^{≥ a}` of a termwise flat complex is termwise flat as soon as
 its degree-`a` opcycles are flat. -/
@@ -364,3 +365,4 @@ public theorem moduleHasFiniteTorDimension_iff_exists_flat_roof {R : Type u} [Co
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

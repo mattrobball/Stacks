@@ -75,7 +75,7 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Z : RingedSite.{u, u, u}}
+variable {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify Z.J AddCommGrpCat.{u}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{u}]
@@ -84,24 +84,24 @@ variable {Z : RingedSite.{u, u, u}}
   [∀ (U : Z.C) (W : Over U),
     ((Z.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
   critGenIterHasSheafify critGenIterWEq critGenTripleHasSheafify critGenTripleWEq
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} Z)]
-  [∀ U : Z.C, HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} (Z.over U))]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} Z)]
+  [∀ U : Z.C, HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (Z.over U))]
   [∀ (U : Z.C) (W : (Z.over U).C),
-    HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
   critGenIterDerived critGenIterRingSheafDerived
 
 variable [∀ U : Z.C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Z.over U).O).Additive]
   [∀ (U : Z.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Z.over U).O).obj M).Additive]
-  [∀ (U : Z.C) (K L : CochainComplex (RingedSite.Modules.{u, u, u} (Z.over U)) ℤ),
+  [∀ (U : Z.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (Z.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (Z.over U).O) (ComplexShape.up ℤ)]
   [∀ (U : Z.C) (W : (Z.over U).C),
@@ -110,7 +110,7 @@ variable [∀ U : Z.C,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((Z.over U).over W).O).obj M).Additive]
   [∀ (U : Z.C) (W : (Z.over U).C)
-    (K L : CochainComplex (RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor ((Z.over U).over W).O) (ComplexShape.up ℤ)]
 
@@ -120,13 +120,13 @@ attribute [local instance] sliceTensorAdditive sliceTensorObjAdditive sliceHasMa
 
 variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).obj A).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} Z) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} Z) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor Z.O) (ComplexShape.up ℤ)]
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).obj A).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} Z) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} Z) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor Z.O) (ComplexShape.up ℤ)] in
 /-- **The direct-summand step of Stacks 0FPV, first assertion.** Let `N` be a left dual of `M`
@@ -138,15 +138,15 @@ The factorization makes `M` a retract of `K` —
 `CategoryTheory.ExactPairing.retractOfCoevaluationFactors`, which is the triangle identity
 `(1 ⊗ ε) ∘ (η ⊗ 1) = id` read through the factorization — and a retract of a perfect object is
 perfect, `Stacks.SheafOfModules.DerivedTensorProduct.isPerfect_of_retract_general`. -/
-theorem isPerfect_of_coevaluationFactors (M N K : RingedSite.DerivedModules.{u, u, u, d} Z)
+theorem isPerfect_of_coevaluationFactors (M N K : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} Z)
     (hK : Z.IsPerfect K) :
     letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Z.O
     ∀ [ExactPairing M N] (f : K ⟶ M)
-      (coev : 𝟙_ (RingedSite.DerivedModules.{u, u, u, d} Z) ⟶ K ⊗ N),
+      (coev : 𝟙_ (AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} Z) ⟶ K ⊗ N),
       coev ≫ f ▷ N = η_ M N → Z.IsPerfect M := by
   let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Z.O
   intro _ f coev hcoev
-  let R := ExactPairing.retractOfCoevaluationFactors f coev hcoev
+  let R := CategoryTheory.ExactPairing.retractOfCoevaluationFactors f coev hcoev
   exact isPerfect_of_retract_general R.i R.r R.retract hK
 
 end Stacks.SheafOfModules.DerivedTensorProduct

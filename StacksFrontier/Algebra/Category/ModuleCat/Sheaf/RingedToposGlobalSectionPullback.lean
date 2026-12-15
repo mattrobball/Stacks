@@ -34,12 +34,13 @@ functions of their total spaces in the proof of Stacks 0D1K.
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedToposHom.isEquivalence_transferSource_pushforward
 attribute [local instance] AlgebraicGeometry.RingedToposHom.isIso_transferSource_fSharp
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
@@ -71,7 +72,7 @@ instance (priority := high) isIso_terminalComparison_inverseImage
 sheaves of sets. -/
 def globalSectionPullback (f : RingedToposHom A B) (t : ⊤_ B.Topos ⟶ B.forgetRing.obj B.O) :
     ⊤_ A.Topos ⟶ A.forgetRing.obj A.O :=
-  f.toToposHom.inverseImage.globalSectionMap t ≫ A.forgetRing.map f.fSharpInverseImage
+  (CategoryTheory.Functor.globalSectionMap f.toToposHom.inverseImage t) ≫ A.forgetRing.map f.fSharpInverseImage
 
 /-- **The pullback of a global section is the adjunct of `t ≫ f♯`.** -/
 theorem homEquiv_terminalComparison_comp_globalSectionPullback (f : RingedToposHom A B)
@@ -146,8 +147,8 @@ theorem globalSectionPullback_ofInverseImageMap {X : RingedSite.{u₁, v₁, w}}
     (f : MorphismOfTopoi X.Topos Y.Topos)
     (α : (inverseImageCommRingFunctor f).obj Y.O ⟶ X.O) (t : ⊤_ Y.Topos ⟶ Y.forgetRing.obj Y.O) :
     (ofInverseImageMap f α).globalSectionPullback t =
-      f.inverseImage.globalSectionMap t ≫ X.forgetRing.map α :=
-  congrArg (fun m => f.inverseImage.globalSectionMap t ≫ X.forgetRing.map m)
+      (CategoryTheory.Functor.globalSectionMap f.inverseImage t) ≫ X.forgetRing.map α :=
+  congrArg (fun m => (CategoryTheory.Functor.globalSectionMap f.inverseImage t) ≫ X.forgetRing.map m)
     (ofInverseImageMap_fSharpInverseImage f α)
 
 /-- The pullback of a global section along `AlgebraicGeometry.RingedToposHom.ofInverseImageIso`
@@ -161,7 +162,7 @@ theorem globalSectionPullback_ofInverseImageIso {X : RingedSite.{u₁, v₁, w}}
     (f : MorphismOfTopoi X.Topos Y.Topos)
     (e : (inverseImageCommRingFunctor f).obj Y.O ≅ X.O) (t : ⊤_ Y.Topos ⟶ Y.forgetRing.obj Y.O) :
     (ofInverseImageIso f e).globalSectionPullback t =
-      f.inverseImage.globalSectionMap t ≫ X.forgetRing.map e.hom :=
+      (CategoryTheory.Functor.globalSectionMap f.inverseImage t) ≫ X.forgetRing.map e.hom :=
   globalSectionPullback_ofInverseImageMap f e.hom t
 
 end Generic
@@ -205,8 +206,8 @@ image along `g₂` is the image under `d` of the inverse image along `g₁` of `
 theorem globalSectionPullback_transferOfInverseImageIso (σ : RingedToposHom Y₁ T)
     (t : ⊤_ T.Topos ⟶ T.forgetRing.obj T.O) (y₁ : ⊤_ Y₁.Topos ⟶ Y₁.forgetRing.obj Y₁.O)
     (h₁ : σ.globalSectionPullback t = y₁) (y : ⊤_ Y₂.Topos ⟶ Y₂.forgetRing.obj Y₂.O)
-    (hy : g₂.toToposHom.inverseImage.globalSectionMap y =
-      g₁.toToposHom.inverseImage.globalSectionMap y₁ ≫ X.forgetRing.map d.hom) :
+    (hy : (CategoryTheory.Functor.globalSectionMap g₂.toToposHom.inverseImage y) =
+      (CategoryTheory.Functor.globalSectionMap g₁.toToposHom.inverseImage y₁) ≫ X.forgetRing.map d.hom) :
     (transferOfInverseImageIso g₁ g₂ d).globalSectionPullback y = y₁ := by
   subst h₁
   have hT : (transferTarget g₂).globalSectionPullback y =
@@ -224,3 +225,4 @@ end Transfer
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

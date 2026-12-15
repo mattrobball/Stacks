@@ -44,13 +44,15 @@ the Zariski square of part (3) needs no hypothesis on `f`.  Each isomorphism is 
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 03LC part (1).**  The equivalences of Proposition 03DX are compatible
 with pullback: for every morphism of schemes `f` and every module `𝓖` on the target,
@@ -68,18 +70,18 @@ sites of Stacks 070R —
 The source states it for quasi-coherent `𝓖`; it holds for every module. -/
 @[stacks 03LC "(1)"]
 theorem associatedModule_pullback_compatible :
-    (∀ (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+    (∀ (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
         (f : X ⟶ Y) (τ : SiteKind),
-      Nonempty (Scheme.Modules.pullback f ⋙ BigFppfOver.baseAssociatedModule B X hX τ ≅
+      Nonempty (AlgebraicGeometry.Scheme.Modules.pullback f ⋙ BigFppfOver.baseAssociatedModule B X hX τ ≅
         BigFppfOver.baseAssociatedModule B Y hY τ ⋙
           SheafOfModules.pullback.{u} (BigFppfOver.baseStructureComparison B hX hY f τ))) ∧
     (∀ (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y),
-      Nonempty (Scheme.Modules.pullback (SmallEtale.schemeHom B a) ⋙
+      Nonempty (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom B a) ⋙
           SmallEtale.associatedModule B X.obj X.property ≅
         SmallEtale.associatedModule B Y.obj Y.property ⋙
           SheafOfModules.pullback.{u} (SmallEtale.smallEtaleStructureMapRing B a))) ∧
     (∀ (B : BigZariskiSite.{u}) {S T : B.Schemes} (f : T ⟶ S),
-      Nonempty (Scheme.Modules.pullback (SmallZariski.lcSchemeHom B f) ⋙
+      Nonempty (AlgebraicGeometry.Scheme.Modules.pullback (SmallZariski.lcSchemeHom B f) ⋙
           SmallZariski.associatedModule B T.obj T.property ≅
         SmallZariski.associatedModule B S.obj S.property ⋙
           SheafOfModules.pullback.{u} (SmallZariski.lcStructureMapRing B f))) :=
@@ -101,28 +103,28 @@ are `AlgebraicGeometry.SmallZariski.lcIsQuasicoherentOnSite_smallPushforward` an
 @[stacks 03LC "(3)"]
 theorem associatedModule_pushforward_compatible_of_qcqs :
     (∀ (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
-        [QuasiCompact (SmallEtale.schemeHom B a)] [QuasiSeparated (SmallEtale.schemeHom B a)],
+        [AlgebraicGeometry.QuasiCompact (SmallEtale.schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (SmallEtale.schemeHom B a)],
       (∀ 𝓕 : X.obj.Modules, 𝓕.IsQuasicoherent →
-        ((Scheme.Modules.pushforward (SmallEtale.schemeHom B a)).obj 𝓕).IsQuasicoherent) ∧
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (SmallEtale.schemeHom B a)).obj 𝓕).IsQuasicoherent) ∧
       (∀ 𝓖 : SheafOfModules.{u} (SmallEtale.structureSheaf B X.obj X.property),
-        𝓖.IsQuasicoherentOnSite → ((SmallEtale.smallPushforward B a).obj 𝓖).IsQuasicoherentOnSite) ∧
+        (SheafOfModules.IsQuasicoherentOnSite 𝓖) → (SheafOfModules.IsQuasicoherentOnSite ((SmallEtale.smallPushforward B a).obj 𝓖))) ∧
       (∀ 𝓕 : X.obj.Modules, 𝓕.IsQuasicoherent →
         Nonempty ((SmallEtale.associatedModule B Y.obj Y.property).obj
-            ((Scheme.Modules.pushforward (SmallEtale.schemeHom B a)).obj 𝓕) ≅
+            ((AlgebraicGeometry.Scheme.Modules.pushforward (SmallEtale.schemeHom B a)).obj 𝓕) ≅
           (SmallEtale.smallPushforward B a).obj
             ((SmallEtale.associatedModule B X.obj X.property).obj 𝓕)))) ∧
     (∀ (B : BigZariskiSite.{u}) {S T : B.Schemes} (f : T ⟶ S)
-        [QuasiCompact (SmallZariski.lcSchemeHom B f)]
-        [QuasiSeparated (SmallZariski.lcSchemeHom B f)],
+        [AlgebraicGeometry.QuasiCompact (SmallZariski.lcSchemeHom B f)]
+        [AlgebraicGeometry.QuasiSeparated (SmallZariski.lcSchemeHom B f)],
       (∀ 𝓕 : (T.obj).Modules, 𝓕.IsQuasicoherent →
-        ((Scheme.Modules.pushforward (SmallZariski.lcSchemeHom B f)).obj 𝓕).IsQuasicoherent) ∧
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (SmallZariski.lcSchemeHom B f)).obj 𝓕).IsQuasicoherent) ∧
       (∀ 𝓖 : SheafOfModules.{u} (SmallZariski.structureSheaf B T.obj T.property),
-        𝓖.IsQuasicoherentOnSite →
-          ((SheafOfModules.pushforward.{u} (SmallZariski.lcStructureMapRing B f)).obj
-            𝓖).IsQuasicoherentOnSite) ∧
+        (SheafOfModules.IsQuasicoherentOnSite 𝓖) →
+          (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (SmallZariski.lcStructureMapRing B f)).obj
+            𝓖))) ∧
       (∀ 𝓕 : (T.obj).Modules, 𝓕.IsQuasicoherent →
         Nonempty ((SmallZariski.associatedModule B S.obj S.property).obj
-            ((Scheme.Modules.pushforward (SmallZariski.lcSchemeHom B f)).obj 𝓕) ≅
+            ((AlgebraicGeometry.Scheme.Modules.pushforward (SmallZariski.lcSchemeHom B f)).obj 𝓕) ≅
           (SheafOfModules.pushforward.{u} (SmallZariski.lcStructureMapRing B f)).obj
             ((SmallZariski.associatedModule B T.obj T.property).obj 𝓕)))) :=
   ⟨fun B _ _ a _ _ =>
@@ -137,3 +139,4 @@ theorem associatedModule_pushforward_compatible_of_qcqs :
 end AlgebraicGeometry
 
 end
+end Stacks

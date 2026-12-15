@@ -117,10 +117,11 @@ completed module rather than a base change.
 * [Stacks Project, Tag 0GPV](https://stacks.math.columbia.edu/tag/0GPV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Deformation TrivSqZeroExt
-open scoped TensorProduct
+open _root_.CategoryTheory Stacks.Deformation TrivSqZeroExt
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -882,3 +883,4 @@ end Identification
 end Deformation.Examples
 
 end
+end Stacks

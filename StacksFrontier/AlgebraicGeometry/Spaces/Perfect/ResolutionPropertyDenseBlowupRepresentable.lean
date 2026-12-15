@@ -86,15 +86,17 @@ constraint.  Likewise `CategoryTheory.Iso.isIso_hom` is applied by name.
 * [Stacks Project, Tag 08HD](https://stacks.math.columbia.edu/tag/08HD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **Finite type is reflected by the comparison of a representable algebraic space with its
 scheme.**  A quasi-coherent module on the scheme underlying `U` whose reading on the small étale
@@ -133,7 +135,7 @@ locally free quotient on the Zariski site of `T`; and that quotient is carried u
 half of Stacks 05VG for clause 03DL (2) together with the comparison of the two small étale
 sites, both of whose functors are left adjoints and so preserve the epimorphism. -/
 theorem hasResolutionProperty_yoneda_of_hasResolutionProperty_scheme
-    (h : _root_.AlgebraicGeometry.HasResolutionProperty
+    (h : AlgebraicGeometry.HasResolutionProperty
       ((BigFppfOver.toScheme B S hS).obj U)) :
     HasResolutionProperty.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) := by
@@ -173,7 +175,7 @@ as the scheme underlying that object does**, stated at
 `AlgebraicGeometry.Space.representedAlgebraicSpace`, the form in which the algebraic space
 appears as an object of `AlgebraicGeometry.AlgebraicSpaces`. -/
 theorem hasResolutionProperty_representedAlgebraicSpace_of_hasResolutionProperty
-    (h : _root_.AlgebraicGeometry.HasResolutionProperty
+    (h : AlgebraicGeometry.HasResolutionProperty
       ((BigFppfOver.toScheme B S hS).obj U)) :
     HasResolutionProperty.{u, u} B S hS (representedAlgebraicSpace B S hS U).obj
       (representedAlgebraicSpace B S hS U).property :=
@@ -182,3 +184,4 @@ theorem hasResolutionProperty_representedAlgebraicSpace_of_hasResolutionProperty
 end AlgebraicGeometry.Space
 
 end
+end Stacks

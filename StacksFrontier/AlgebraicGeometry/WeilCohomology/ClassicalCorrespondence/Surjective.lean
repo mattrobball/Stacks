@@ -25,7 +25,7 @@ variety `X` with all its structure, provided `F[2] ≅ G(𝟏(1))` is chosen to 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry Opposite
-  CategoryTheory.GradedCategory
+  _root_.Stacks.CategoryTheory.GradedCategory
   Stacks.Chow DirectSum
 open Stacks.WeilCohomology.ChowMotiveCat (h tate)
 

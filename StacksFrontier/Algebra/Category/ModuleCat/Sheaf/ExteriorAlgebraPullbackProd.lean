@@ -70,8 +70,8 @@ to be redone against the three section formulas, which is what this file does.
 @[expose] public section
 
 open CategoryTheory TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 universe u v w a
 

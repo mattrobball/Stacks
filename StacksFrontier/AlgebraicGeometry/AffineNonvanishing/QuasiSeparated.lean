@@ -60,13 +60,15 @@ spectrum of a valuation ring, through the classification of invertible modules o
 * [Stacks Project, Tag 01KO](https://stacks.math.columbia.edu/tag/01KO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules
 
@@ -120,3 +122,4 @@ theorem quasiSeparated_terminal_from_of_isAmple (hL : IsAmple X L) :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

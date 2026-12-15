@@ -32,6 +32,7 @@ complex of `A`-modules for every perfect `E_A` on `X_A`, where `K_A` corresponds
 * `AlgebraicGeometry.Space.isPerfectRelativeToCanonical_of_relocalizeSpec`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_spaceQuasicoherentProp
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -44,11 +45,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on small étale sites, which are not
 -- `SmallCategory`; at low priority the standard model chooses nothing where a global one exists
@@ -60,14 +62,14 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
 /-- The structure morphism of an algebraic space over `Spec A` to the base is the morphism to the
 final object `h_{Spec A}`. -/
 theorem DerivedChow.toBase_eq_toFinalHom {B : BigFppfSite.{u}} {A : Type u} [CommRing A]
-    {hA : B.Contains (Spec (.of A))} (XA : AlgebraicSpaces B (Spec (.of A)) hA) :
+    {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} (XA : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) :
     DerivedChow.toBase B _ hA XA = toFinalHom B hA XA :=
   ObjectProperty.hom_ext _ ((isTerminal_yoneda_obj_base B _ hA).hom_ext _ _)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))} {g : B.obj hA ⟶ B.obj hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {g : B.obj hA ⟶ B.obj hS}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} {eY : Y ≅ schemeSpace (Over.mk g)}
-  {XA : AlgebraicSpaces B (Spec (.of A)) hA} {e : relocalizeSpace B hA hS g XA ≅ X}
+  {XA : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} {e : relocalizeSpace B hA hS g XA ≅ X}
 
 /-- Moving an isomorphism across a commuting square: `a ≫ f ≫ i.hom = t ≫ c` gives
 `a ≫ f = t ≫ c ≫ i.inv`. -/
@@ -180,3 +182,4 @@ theorem isPerfectRelativeToCanonical_of_relocalizeSpec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

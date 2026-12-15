@@ -46,22 +46,22 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 image of a complex, the comparison carries the image of a complex in the first model to its image
 in the second, and in either model the cohomology of the image of a complex is the cohomology of
 the complex. -/
-def homologyFullFunctorObjIso (n : ℤ) (X : @DerivedCategory C _ _ h₁) :
-    (@DerivedCategory.homologyFunctor C _ _ h₂ n).obj ((fullFunctor h₁ h₂).obj X) ≅
+def _root_.Stacks.StacksDraft.DerivedModel.PlusTransport.homologyFullFunctorObjIso (n : ℤ) (X : @DerivedCategory C _ _ h₁) :
+    (@DerivedCategory.homologyFunctor C _ _ h₂ n).obj ((Stacks.StacksDraft.DerivedModel.PlusTransport.fullFunctor h₁ h₂).obj X) ≅
       (@DerivedCategory.homologyFunctor C _ _ h₁ n).obj X :=
   let K := (@DerivedCategory.Qh C _ _ h₁).objPreimage X
   let e := (@DerivedCategory.Qh C _ _ h₁).objObjPreimageIso X
   (@DerivedCategory.homologyFunctor C _ _ h₂ n).mapIso
-      ((fullFunctor h₁ h₂).mapIso e.symm ≪≫ (fullQhIso h₁ h₂).app K) ≪≫
+      ((Stacks.StacksDraft.DerivedModel.PlusTransport.fullFunctor h₁ h₂).mapIso e.symm ≪≫ (Stacks.StacksDraft.DerivedModel.PlusTransport.fullQhIso h₁ h₂).app K) ≪≫
     (@DerivedCategory.homologyFunctorFactorsh C _ _ h₂ n).app K ≪≫
     ((@DerivedCategory.homologyFunctorFactorsh C _ _ h₁ n).app K).symm ≪≫
     (@DerivedCategory.homologyFunctor C _ _ h₁ n).mapIso e
 
 /-- The comparison of two models of `D⁺(𝒜)` commutes with cohomology. -/
-def homologyPlusFunctorObjIso (n : ℤ) (X : @DerivedCategory.Plus C _ _ h₁) :
-    (@DerivedCategory.Plus.homologyFunctor C _ _ h₂ n).obj ((plusFunctor h₁ h₂).obj X) ≅
+def _root_.Stacks.StacksDraft.DerivedModel.PlusTransport.homologyPlusFunctorObjIso (n : ℤ) (X : @DerivedCategory.Plus C _ _ h₁) :
+    (@DerivedCategory.Plus.homologyFunctor C _ _ h₂ n).obj ((Stacks.StacksDraft.DerivedModel.PlusTransport.plusFunctor h₁ h₂).obj X) ≅
       (@DerivedCategory.Plus.homologyFunctor C _ _ h₁ n).obj X :=
-  homologyFullFunctorObjIso h₁ h₂ n ((@DerivedCategory.Plus.ι C _ _ h₁).obj X)
+  Stacks.StacksDraft.DerivedModel.PlusTransport.homologyFullFunctorObjIso h₁ h₂ n ((@DerivedCategory.Plus.ι C _ _ h₁).obj X)
 
 end Homology
 
@@ -76,14 +76,14 @@ variable {C : Type uC} [Category.{vC} C] [Abelian C] {D : Type uD} [Category.{vD
 /-- **`R^q F` at two models**: the `q`-th right derived functor of an additive functor does not
 depend, up to isomorphism, on the models of the bounded below derived categories it is built
 from. -/
-def rightDerivedPlusModelIso (F : C ⥤ D) [F.Additive] [EnoughInjectives C] (q : ℤ) (X : C) :
-    (@Functor.rightDerivedPlus C D _ _ _ _ hC₁ hD₁ F _ _ q).obj X ≅
-      (@Functor.rightDerivedPlus C D _ _ _ _ hC₂ hD₂ F _ _ q).obj X :=
-  (homologyPlusFunctorObjIso hD₁ hD₂ q _).symm ≪≫
+def _root_.Stacks.StacksDraft.DerivedModel.PlusTransport.rightDerivedPlusModelIso (F : C ⥤ D) [F.Additive] [EnoughInjectives C] (q : ℤ) (X : C) :
+    (@Stacks.CategoryTheory.Functor.rightDerivedPlus C D _ _ _ _ hC₁ hD₁ F _ _ q).obj X ≅
+      (@Stacks.CategoryTheory.Functor.rightDerivedPlus C D _ _ _ _ hC₂ hD₂ F _ _ q).obj X :=
+  (Stacks.StacksDraft.DerivedModel.PlusTransport.homologyPlusFunctorObjIso hD₁ hD₂ q _).symm ≪≫
     (@DerivedCategory.Plus.homologyFunctor D _ _ hD₂ q).mapIso
-      ((rightDerivedIso hC₁ hC₂ hD₁ hD₂ F).app _ ≪≫
+      ((Stacks.StacksDraft.DerivedModel.PlusTransport.rightDerivedIso hC₁ hC₂ hD₁ hD₂ F).app _ ≪≫
         (@Functor.rightDerivedFunctorPlus C D _ _ _ _ hC₂ hD₂ F _ _).mapIso
-          (plusSingleObjIso hC₁ hC₂ 0 X))
+          (Stacks.StacksDraft.DerivedModel.PlusTransport.plusSingleObjIso hC₁ hC₂ 0 X))
 
 end RightDerived
 
@@ -91,7 +91,7 @@ end StacksDraft.DerivedModel.PlusTransport
 
 namespace Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe u w₁ w₂ w₃ w₄
 
@@ -107,7 +107,7 @@ def homologyDerivedPushforwardSingleIso
     (F : _root_.SheafOfModules.{u} (structureSheafRing X)) :
     (DerivedCategory.homologyFunctor _ q).obj
         ((derivedPushforward f).obj ((DerivedCategory.singleFunctor _ 0).obj F)) ≅
-      ((modulePushforward f).rightDerivedPlus q).obj F :=
+      ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward f) q)).obj F :=
   (DerivedCategory.homologyFunctor _ q).mapIso
     ((boundedDerivedPushforwardIso f).app ((DerivedCategory.Plus.singleFunctor _ 0).obj F)).symm
 
@@ -124,7 +124,7 @@ theorem isZero_homology_derivedPushforward_iff
     IsZero ((@DerivedCategory.homologyFunctor _ _ _ hY₁ q).obj
         ((@derivedPushforward X Y f hX₁ hY₁).obj
           ((@DerivedCategory.singleFunctor _ _ _ hX₁ 0).obj F))) ↔
-      IsZero ((@Functor.rightDerivedPlus _ _ _ _ _ _ hX₂ hY₂ (modulePushforward f) _ _ q).obj F) :=
+      IsZero ((@CategoryTheory.Functor.rightDerivedPlus _ _ _ _ _ _ hX₂ hY₂ (modulePushforward f) _ _ q).obj F) :=
   (Iso.isZero_iff (@homologyDerivedPushforwardSingleIso X Y f hX₁ hY₁ _ q F)).trans
     (Iso.isZero_iff (StacksDraft.DerivedModel.PlusTransport.rightDerivedPlusModelIso hX₁ hX₂ hY₁
       hY₂ (modulePushforward f) q F))

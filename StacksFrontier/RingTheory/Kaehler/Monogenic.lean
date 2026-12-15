@@ -36,11 +36,13 @@ element of `B` corresponding to `1 ⊗ dg` is `g'(x)`; the kernel ideal is gener
   differentials is asserted, and for which this is the monogenic case.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial TensorProduct
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 section Span
 
@@ -51,22 +53,22 @@ variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
 hence kills `Algebra.adjoin R {x} = B`. -/
 @[ega "0 20.4.7" "Single algebra generator"]
 theorem span_singleton_D_eq_top_of_adjoin_eq_top {x : B} (hx : Algebra.adjoin R {x} = ⊤) :
-    Submodule.span B {D R B x} = ⊤ := by
-  have h0 : Set.EqOn ((Submodule.span B {D R B x}).mkQ.compDer (D R B)) 0 {x} := by
+    Submodule.span B {KaehlerDifferential.D R B x} = ⊤ := by
+  have h0 : Set.EqOn ((Submodule.span B {KaehlerDifferential.D R B x}).mkQ.compDer (KaehlerDifferential.D R B)) 0 {x} := by
     intro y hy
     rw [Set.mem_singleton_iff] at hy
     simp only [hy]
     simp [Submodule.Quotient.mk_eq_zero]
   have h := Derivation.eqOn_adjoin
-    (D1 := (Submodule.span B {D R B x}).mkQ.compDer (D R B)) (D2 := 0) h0
-  rw [eq_top_iff, ← span_range_derivation R B, Submodule.span_le]
+    (D1 := (Submodule.span B {KaehlerDifferential.D R B x}).mkQ.compDer (KaehlerDifferential.D R B)) (D2 := 0) h0
+  rw [eq_top_iff, ← KaehlerDifferential.span_range_derivation R B, Submodule.span_le]
   rintro z ⟨y, rfl⟩
   simpa [Submodule.Quotient.mk_eq_zero] using h (hx ▸ Algebra.mem_top (R := R) (x := y))
 
 /-- For a cyclic module of differentials the annihilator of `Ω[B⁄R]` is the annihilator of the
 single generator `dx`. -/
 theorem mem_annihilator_iff_smul_D_eq_zero {x : B} (hx : Algebra.adjoin R {x} = ⊤) (b : B) :
-    b ∈ Module.annihilator B Ω[B⁄R] ↔ b • D R B x = 0 := by
+    b ∈ Module.annihilator B Ω[B⁄R] ↔ b • KaehlerDifferential.D R B x = 0 := by
   refine ⟨fun hb ↦ Module.mem_annihilator.mp hb _, fun hb ↦ Module.mem_annihilator.mpr ?_⟩
   intro ω
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp
@@ -100,7 +102,7 @@ theorem annihilator_eq_span_aeval_derivative_minpoly {x : B} (hx : IsIntegral R 
     (TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl B B)
       (KaehlerDifferential.polynomialEquiv R)).trans
         (TensorProduct.AlgebraTensorModule.rid R[X] B B)
-  have he : ∀ (c : B) (p : R[X]), e (c ⊗ₜ[R[X]] D R R[X] p) = aeval x (derivative p) * c := by
+  have he : ∀ (c : B) (p : R[X]), e (c ⊗ₜ[R[X]] KaehlerDifferential.D R R[X] p) = aeval x (derivative p) * c := by
     intro c p
     simp only [e, LinearEquiv.trans_apply, TensorProduct.AlgebraTensorModule.congr_tmul,
       LinearEquiv.refl_apply, KaehlerDifferential.polynomialEquiv_D,
@@ -108,7 +110,7 @@ theorem annihilator_eq_span_aeval_derivative_minpoly {x : B} (hx : IsIntegral R 
   refine le_antisymm (fun b hb ↦ ?_) ?_
   · -- An element killing `dx` comes from a `g` in the kernel of `R[X] → B`, as `g'(x)`.
     rw [mem_annihilator_iff_smul_D_eq_zero hgen] at hb
-    have hker : (b ⊗ₜ[R[X]] D R R[X] X) ∈
+    have hker : (b ⊗ₜ[R[X]] KaehlerDifferential.D R R[X] X) ∈
         LinearMap.range (KaehlerDifferential.kerCotangentToTensor R R[X] B) := by
       rw [KaehlerDifferential.range_kerCotangentToTensor R R[X] B hsurj]
       rw [Submodule.restrictScalars_mem, LinearMap.mem_ker,
@@ -128,10 +130,11 @@ theorem annihilator_eq_span_aeval_derivative_minpoly {x : B} (hx : IsIntegral R 
   · -- `f'(x)` kills `dx`, because `f(x) = 0`.
     rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe,
       mem_annihilator_iff_smul_D_eq_zero hgen]
-    have h := (D R B).map_aeval (minpoly R x) x
+    have h := (KaehlerDifferential.D R B).map_aeval (minpoly R x) x
     rw [minpoly.aeval, map_zero] at h
     exact h.symm
 
 end KaehlerDifferential
 
 end
+end Stacks

@@ -34,18 +34,20 @@ opens with `f(U) ⊆ V`, and let `x ∈ U`. The stalk at `x` of the `r`-th Fitti
 * [Stacks Project, Tag 01UT](https://stacks.math.columbia.edu/tag/01UT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of the sheaf of relative differentials over an affine open `Spec A = U` lying
 over an affine open `Spec R = V` are the module of differentials `Ω_{A/R}`. -/
-noncomputable def sectionsRelativeDifferentialsEquiv {X S : Scheme.{u}} (f : X ⟶ S)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+noncomputable def sectionsRelativeDifferentialsEquiv {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) :
     letI := Stacks.Smooth.algebraAppLE f hUV
     Γ(Scheme.Hom.relativeDifferentials f, U) ≃ₗ[Γ(X, U)] Ω[Γ(X, U)⁄Γ(S, V)] :=
@@ -55,9 +57,9 @@ noncomputable def sectionsRelativeDifferentialsEquiv {X S : Scheme.{u}} (f : X �
 
 /-- For a morphism locally of finite type, the module of differentials of the sections over an
 affine open is a finite module. -/
-theorem moduleFinite_kaehlerDifferential_appLE {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens}
-    (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
+theorem moduleFinite_kaehlerDifferential_appLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
     letI := Stacks.Smooth.algebraAppLE f hUV
     Module.Finite Γ(X, U) Ω[Γ(X, U)⁄Γ(S, V)] := by
   let := Stacks.Smooth.algebraAppLE f hUV
@@ -70,21 +72,21 @@ theorem moduleFinite_kaehlerDifferential_appLE {X S : Scheme.{u}} (f : X ⟶ S)
 locally of finite type, affine opens `Spec A = U ⊆ X` and `Spec R = V ⊆ S` with `f(U) ⊆ V`, and
 `x ∈ U`, the stalk at `x` of the `r`-th Fitting ideal sheaf of `Ω_{X/S}` is the image in
 `𝒪_{X,x}` of the `r`-th Fitting ideal of `Ω_{A/R}`. -/
-theorem stalk_fittingIdeal_relativeDifferentials {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (r : ℤ) (x : X) (U : X.affineOpens) (hxU : x ∈ U.val)
-    {V : S.Opens} (hV : IsAffineOpen V) (hUV : (U : X.Opens) ≤ f ⁻¹ᵁ V) :
+theorem stalk_fittingIdeal_relativeDifferentials {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (r : ℤ) (x : X) (U : X.affineOpens) (hxU : x ∈ U.val)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : (U : X.Opens) ≤ f ⁻¹ᵁ V) :
     letI := Stacks.Smooth.algebraAppLE f hUV
     letI := moduleFinite_kaehlerDifferential_appLE f U.property hV hUV
     IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials f) r) x =
-      (_root_.fittingIdeal (R := Γ(X, U.val)) (M := Ω[Γ(X, U.val)⁄Γ(S, V)]) r).map
+      (Stacks.fittingIdeal (R := Γ(X, U.val)) (M := Ω[Γ(X, U.val)⁄Γ(S, V)]) r).map
         (X.presheaf.germ U.val x hxU).hom := by
   let := Stacks.Smooth.algebraAppLE f hUV
   have := moduleFinite_kaehlerDifferential_appLE f U.property hV hUV
   have hfin : Module.Finite Γ(X, U.val) Γ(Scheme.Hom.relativeDifferentials f, U.val) :=
     Stacks.AlgebraicGeometry.CoherentFinite.finite_sections _ U.property
-  have hmod : _root_.fittingIdeal (R := Γ(X, U.val))
+  have hmod : Stacks.fittingIdeal (R := Γ(X, U.val))
       (M := Γ(Scheme.Hom.relativeDifferentials f, U.val)) r =
-      _root_.fittingIdeal (R := Γ(X, U.val)) (M := Ω[Γ(X, U.val)⁄Γ(S, V)]) r :=
+      Stacks.fittingIdeal (R := Γ(X, U.val)) (M := Ω[Γ(X, U.val)⁄Γ(S, V)]) r :=
     fittingIdeal_eq_of_linearEquiv_int (sectionsRelativeDifferentialsEquiv f U.property hV hUV) r
   rw [IdealSheafData.stalk_eq_map_germ _ x U hxU,
     fittingIdeal_ideal (Scheme.Hom.relativeDifferentials f) r U, hmod]
@@ -92,3 +94,4 @@ theorem stalk_fittingIdeal_relativeDifferentials {X S : Scheme.{u}} (f : X ⟶ S
 end AlgebraicGeometry
 
 end
+end Stacks

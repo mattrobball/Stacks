@@ -31,10 +31,10 @@ namespace Stacks.LinearSystemScheme
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- A variety over an algebraically closed field is geometrically integral. -/
-theorem geometricallyIntegral [IsAlgClosed k] [IsVariety k f] : GeometricallyIntegral f := by
-  have : GeometricallyIrreducible f :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
-  have : GeometricallyReduced f := geometricallyReduced_of_isReduced f
+theorem geometricallyIntegral [IsAlgClosed k] [AlgebraicGeometry.IsVariety k f] : AlgebraicGeometry.GeometricallyIntegral f := by
+  have : AlgebraicGeometry.GeometricallyIrreducible f :=
+    AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
+  have : AlgebraicGeometry.GeometricallyReduced f := AlgebraicGeometry.geometricallyReduced_of_isReduced f
   exact GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
 
 end Stacks.LinearSystemScheme

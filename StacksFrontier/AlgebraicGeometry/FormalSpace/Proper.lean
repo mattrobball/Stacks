@@ -92,15 +92,17 @@ hypotheses in the same way, and the relative diagonal is the categorical diagona
 * [Stacks Project, Tag 0GDK](https://stacks.math.columbia.edu/tag/0GDK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AM6.** A morphism of formal algebraic spaces over `S` is *proper* when it is
 representable by algebraic spaces and every base change of it along a scheme-valued point of
@@ -171,7 +173,7 @@ abbrev IsProperOnSchemeBaseChanges {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop
 /-- **Stacks 0ART, condition (3).** Every base change of a morphism of formal algebraic spaces
 over `S` along an affine scheme over `S` in the site mapping to its target is proper. -/
 abbrev IsProperOnAffineBaseChanges {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
-  ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+  ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
     ∀ (g : schemeSheaf B S hS Z ⟶ Y) (W : FppfSheaf B S hS)
       (p : W ⟶ schemeSheaf B S hS Z) (q : W ⟶ X), IsPullback p q g f → IsProper B S hS p
 
@@ -179,7 +181,7 @@ abbrev IsProperOnAffineBaseChanges {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop
 over `S` along an affine scheme `Z` over `S` in the site mapping to its target is an algebraic
 space over `S`, and its projection to `Z` is proper as a morphism of algebraic spaces. -/
 abbrev IsAlgebraicAndProperOnAffineBaseChanges {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
-  ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+  ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
     ∀ (g : schemeSheaf B S hS Z ⟶ Y) (W : FppfSheaf B S hS)
       (p : W ⟶ schemeSheaf B S hS Z) (q : W ⟶ X), IsPullback p q g f →
       Space.IsAlgebraicSpaceULift.{u + 1} B S hS W.obj ∧
@@ -196,7 +198,7 @@ abbrev HasProperFormalAtlas {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
     (∀ i, ∃ hci : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (c i).hom,
       Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (c i).hom hci) ∧
-    Sheaf.IsLocallySurjective (Sigma.desc c) ∧
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc c) ∧
     ∀ (i : I) (W : FppfSheaf B S hS) (p : W ⟶ Yi i) (q : W ⟶ X),
       IsPullback p q (c i) f → IsProper B S hS p
 
@@ -229,14 +231,14 @@ from properness of that base change as a morphism of formal algebraic spaces. -/
 private theorem isAlgebraicSpaceULift_and_isProperULift_of_isProper
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (U : BigFppfOver B S hS)
     (g : schemeSheaf B S hS U ⟶ Y) (hp : IsProper B S hS (pullback.fst g f)) :
-    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback g.hom f.hom) ∧
+    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback g.hom f.hom) ∧
       Space.IsProperULift.{u + 1} B S hS (pullback.fst g.hom f.hom) := by
   obtain ⟨hsrc, hproper⟩ :=
     isAlgebraicSpaceULift_and_isProperULift_of_isProper_schemeSheaf B S hS hp
   have hsq : IsPullback (pullback.fst g f).hom (pullback.snd g f).hom g.hom f.hom :=
     (IsPullback.of_hasPullback g f).map
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
-  have htgt : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback g.hom f.hom) :=
+  have htgt : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback g.hom f.hom) :=
     Space.isAlgebraicSpaceULift_of_iso B S hS hsq.isoPullback hsrc
   refine ⟨htgt, ?_⟩
   have hcomp : hsq.isoPullback.symm.hom ≫ (pullback.fst g f).hom = pullback.fst g.hom f.hom := by
@@ -263,7 +265,7 @@ that base change itself. -/
 theorem isProper_of_isProperOnSchemeBaseChanges {X Y : FppfSheaf B S hS} {f : X ⟶ Y}
     (h : IsProperOnSchemeBaseChanges B S hS f) : IsProper B S hS f := by
   have key (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.obj) :
-      Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ f.hom) ∧
+      Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ f.hom) ∧
         Space.IsProperULift.{u + 1} B S hS (pullback.fst ξ f.hom) :=
     isAlgebraicSpaceULift_and_isProperULift_of_isProper B S hS f U (ObjectProperty.homMk ξ)
       (h U (ObjectProperty.homMk ξ) _ _ _ (IsPullback.of_hasPullback _ f))
@@ -340,3 +342,4 @@ structure IsFormalModification {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop whe
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

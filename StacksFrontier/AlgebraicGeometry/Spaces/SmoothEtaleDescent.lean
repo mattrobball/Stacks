@@ -34,21 +34,23 @@ smooth over `T`, and smoothness is étale local on the source (Stacks 03MJ).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Given a commutative square `a ≫ g = g' ≫ ψ`, a map `ξ : T ⟶ W` and `y : Y ⟶ T ×_W W'`, the
 pullback `Y ×_{W'} X'` maps to `(T ×_W X) ×_X X'` by a pullback of `y` over `T ×_W W'`. -/
 theorem exists_isPullback_pullback_of_comm {C : Type*} [Category C] [HasPullbacks C]
     {X' X W' W T Y : C} (a : X' ⟶ X) (g : X ⟶ W) (g' : X' ⟶ W') (ψ : W' ⟶ W)
-    (w : a ≫ g = g' ≫ ψ) (ξ : T ⟶ W) (y : Y ⟶ pullback ξ ψ) :
-    ∃ (m : pullback (y ≫ pullback.snd ξ ψ) g' ⟶ pullback (pullback.snd ξ g) a)
-      (k : pullback (pullback.snd ξ g) a ⟶ pullback ξ ψ),
+    (w : a ≫ g = g' ≫ ψ) (ξ : T ⟶ W) (y : Y ⟶ Limits.pullback ξ ψ) :
+    ∃ (m : Limits.pullback (y ≫ pullback.snd ξ ψ) g' ⟶ Limits.pullback (pullback.snd ξ g) a)
+      (k : Limits.pullback (pullback.snd ξ g) a ⟶ Limits.pullback ξ ψ),
       IsPullback m (pullback.fst (y ≫ pullback.snd ξ ψ) g') k y ∧
       m ≫ pullback.fst (pullback.snd ξ g) a ≫ pullback.fst ξ g =
         pullback.fst (y ≫ pullback.snd ξ ψ) g' ≫ y ≫ pullback.fst ξ ψ := by
@@ -58,7 +60,7 @@ theorem exists_isPullback_pullback_of_comm {C : Type*} [Category C] [HasPullback
     rw [← w]
     exact (IsPullback.of_hasPullback (pullback.snd ξ g) a).flip.paste_vert
       (IsPullback.of_hasPullback ξ g).flip
-  let k : pullback (pullback.snd ξ g) a ⟶ pullback ξ ψ :=
+  let k : Limits.pullback (pullback.snd ξ g) a ⟶ Limits.pullback ξ ψ :=
     pullback.lift (p₁ ≫ pullback.fst ξ g) (p₂ ≫ g')
       (by simpa only [Category.assoc] using hPa.w.symm)
   have hk : k ≫ pullback.fst ξ ψ = p₁ ≫ pullback.fst ξ g := pullback.lift_fst _ _ _
@@ -66,7 +68,7 @@ theorem exists_isPullback_pullback_of_comm {C : Type*} [Category C] [HasPullback
   have hsq₁ : IsPullback p₂ k g' (pullback.snd ξ ψ) :=
     IsPullback.of_bot (v₂₁ := pullback.fst ξ ψ) (v₂₂ := ψ) (h₃₁ := ξ) (by rwa [hk]) hk'.symm
       (IsPullback.of_hasPullback ξ ψ).flip
-  let m : pullback (y ≫ pullback.snd ξ ψ) g' ⟶ pullback (pullback.snd ξ g) a :=
+  let m : Limits.pullback (y ≫ pullback.snd ξ ψ) g' ⟶ Limits.pullback (pullback.snd ξ g) a :=
     hsq₁.lift (pullback.snd _ g') (pullback.fst _ g' ≫ y) (by
       rw [Category.assoc]
       exact (pullback.condition (f := y ≫ pullback.snd ξ ψ) (g := g')).symm)
@@ -84,10 +86,10 @@ theorem hasPropertyULift_isSmoothULift_of_etale_cover
     {X' X W' W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     (a : X' ⟶ X) (g : X ⟶ W) (g' : X' ⟶ W') (ψ : W' ⟶ W) (w : a ≫ g = g' ≫ ψ)
     (haE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) a)
     (haS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) a)
     (hg : IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS g)
     (hg' : IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS g')
@@ -123,7 +125,7 @@ theorem hasPropertyULift_isSmoothULift_of_etale_cover
   obtain ⟨m₁, k, hm₁, hcomm⟩ := exists_isPullback_pullback_of_comm a g g' ψ w ξ y
   have hp₁ : IsPullback (pullback.fst (pullback.snd ξ g) a) (pullback.snd (pullback.snd ξ g) a)
     (pullback.snd ξ g) a := IsPullback.of_hasPullback _ _
-  let a₀ : Yo.obj X₀ ⟶ pullback ξ g := x ≫ m₁ ≫ pullback.fst (pullback.snd ξ g) a
+  let a₀ : Yo.obj X₀ ⟶ Limits.pullback ξ g := x ≫ m₁ ≫ pullback.fst (pullback.snd ξ g) a
   have ha₀ : ∀ (Q : MorphismProperty (BigFppfOver B S hS)) [Q.IsStableUnderComposition],
       Q.relative Yo x → Q.relative Yo y → Q.relative Yo a → Q.relative Yo a₀ :=
     fun Q _ hx hy ha ↦ relative_comp B S hS hx (relative_comp B S hS
@@ -140,3 +142,4 @@ theorem hasPropertyULift_isSmoothULift_of_etale_cover
     X₀ T a₀ (𝟙 _) (h₁ ≫ hY) ha₀E (relative_id_etale B S hS T) ha₀S hsq hsm₀
 
 end AlgebraicGeometry.Space
+end Stacks

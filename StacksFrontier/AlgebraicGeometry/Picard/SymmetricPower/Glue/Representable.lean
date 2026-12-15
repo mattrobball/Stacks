@@ -36,7 +36,7 @@ universe u
 namespace AlgebraicGeometry.IsOpenSubfunctorHom
 
 /-- **An isomorphism of presheaves is an open subfunctor.** -/
-theorem of_isIso {F G : Scheme.{u}ᵒᵖ ⥤ Type u} (ι : G ⟶ F) [IsIso ι] : IsOpenSubfunctorHom ι := by
+theorem _root_.Stacks.AlgebraicGeometry.IsOpenSubfunctorHom.of_isIso {F G : Scheme.{u}ᵒᵖ ⥤ Type u} (ι : G ⟶ F) [IsIso ι] : Stacks.AlgebraicGeometry.IsOpenSubfunctorHom ι := by
   have hbij (T) : Function.Bijective (ι.app T) := (isIso_iff_bijective _).mp inferInstance
   exact ⟨fun T => (hbij T).1,
     fun _ _ => ⟨⊤, fun _ _ => ⟨fun _ _ _ => trivial, fun _ => (hbij _).2 _⟩⟩⟩
@@ -71,9 +71,9 @@ theorem isRepresentable_hilbPresheaf_of_affineOpens
   let χ : ∀ U : X.left.affineOpens,
       yoneda.obj (hilbPresheaf (openOver X U.val) d).reprX ⟶ hilbPresheaf X d :=
     fun U => (hilbPresheaf (openOver X U.val) d).reprW.hom ≫ pushMap (openInclusion X U.val) d
-  have hχ : ∀ U, IsOpenSubfunctorHom (χ U) := fun U =>
-    (IsOpenSubfunctorHom.of_isIso _).comp (isOpenSubfunctor_pushMap _ d)
-  refine isRepresentable_of_isOpenSubfunctor (isSheaf_hilbPresheaf X d) χ hχ ?_
+  have hχ : ∀ U, AlgebraicGeometry.IsOpenSubfunctorHom (χ U) := fun U =>
+    (AlgebraicGeometry.IsOpenSubfunctorHom.of_isIso _).comp (isOpenSubfunctor_pushMap _ d)
+  refine AlgebraicGeometry.isRepresentable_of_isOpenSubfunctor (isSheaf_hilbPresheaf X d) χ hχ ?_
   intro T p t
   obtain ⟨s, W⟩ := p
   let g := T.fromSpecResidueField t
@@ -84,10 +84,10 @@ theorem isRepresentable_hilbPresheaf_of_affineOpens
   refine ⟨U', ?_⟩
   obtain ⟨V, hV⟩ := (hχ U').locus T ⟨s, W⟩
   refine ⟨V, ?_, (hV _ V.ι).mpr (by rw [Scheme.Opens.range_ι])⟩
-  have hin : InImage (χ U') ((hilbPresheaf X d).map g.op ⟨s, W⟩) := by
-    have h1 : InImage (pushMap (openInclusion X U) d)
+  have hin : AlgebraicGeometry.InImage (χ U') ((hilbPresheaf X d).map g.op ⟨s, W⟩) := by
+    have h1 : AlgebraicGeometry.InImage (pushMap (openInclusion X U) d)
         ((hilbPresheaf X d).map g.op ⟨s, W⟩) := by
-      change InImage (pushMap (openInclusion X U) d)
+      change AlgebraicGeometry.InImage (pushMap (openInclusion X U) d)
         (⟨g ≫ s, W'⟩ : (hilbPresheaf X d).obj (op (Spec (T.residueField t))))
       rw [inImage_pushMap_iff]
       change ∀ z, _ ∈ (U.ι).opensRange

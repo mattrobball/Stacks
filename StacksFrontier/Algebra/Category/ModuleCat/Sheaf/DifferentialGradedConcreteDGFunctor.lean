@@ -42,11 +42,13 @@ sense of `DGCategory.AddDGFunctor`, between the differential graded categories
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.HomComplex
 
 universe u v v' w w'
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -512,3 +514,4 @@ instance isTriangulated : G.homotopyFunctor.IsTriangulated := by
 end ConcreteDGFunctor
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

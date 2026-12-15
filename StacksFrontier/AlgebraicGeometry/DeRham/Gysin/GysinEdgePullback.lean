@@ -49,13 +49,13 @@ and Lemma [Stacks, Tag 0G79] contribute to [Stacks, Tag 0G8D]: that lemma's proo
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.CohomologicalGysin
 
@@ -82,19 +82,19 @@ theorem homologyFunctor_map_singleHomologyToOfIsGE (K : DerivedCategory C) (c : 
     ((TStructure.t.truncLT (c + 1)).obj K)
   have hnat := (TStructure.t.truncGEπ c).naturality ((TStructure.t.truncLTι (c + 1)).app K)
   simp only [Functor.id_map, Functor.id_obj] at hnat
-  have key : (truncGELTCompHomologyFunctorIso c).hom.app K ≫
+  have key : (Stacks.DerivedCategory.truncGELTCompHomologyFunctorIso c).hom.app K ≫
       (homologyFunctor C c).map ((TStructure.t.truncGEπ c).app K) =
       (homologyFunctor C c).map
         ((TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K)) := by
     rw [h2, Category.assoc, ← Functor.map_comp, hnat, Functor.map_comp, ← h3,
       Iso.inv_hom_id_app_assoc]
   have hinv : (homologyFunctor C c).map
-      ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K) =
+      ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K) =
       (singleFunctorCompHomologyFunctorIso C c).hom.app ((homologyFunctor C c).obj K) ≫
-        (truncGELTCompHomologyFunctorIso c).inv.app K := by
+        (Stacks.DerivedCategory.truncGELTCompHomologyFunctorIso c).inv.app K := by
     have hb : (singleFunctorCompHomologyFunctorIso C c).hom.app ((homologyFunctor C c).obj K) =
-        (homologyFunctor C c).map ((truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K) ≫
-          (truncGELTCompHomologyFunctorIso c).hom.app K := by
+        (homologyFunctor C c).map ((Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K) ≫
+          (Stacks.DerivedCategory.truncGELTCompHomologyFunctorIso c).hom.app K := by
       rw [← h1, ← Functor.map_comp_assoc, Iso.inv_hom_id_app]
       simp only [CategoryTheory.Functor.map_id, Category.id_comp]
     rw [hb, Category.assoc, Iso.hom_inv_id_app]
@@ -116,13 +116,13 @@ theorem singleHomologyToOfIsGE_comp_truncGEIsoSingleHomology (K : DerivedCategor
   have hκ := Stacks.TruncGESingleHomology.homologyMap_truncGEπ_truncGELTIso K c hι
   have : ((singleFunctor C c).obj ((homologyFunctor C c).obj K)).IsLE c := inferInstance
   have : ((singleFunctor C c).obj ((homologyFunctor C c).obj K)).IsGE c := inferInstance
-  refine eq_of_isLE_of_isGE_of_homologyFunctor_map_eq c _ _ ?_
+  refine Stacks.DerivedCategory.eq_of_isLE_of_isGE_of_homologyFunctor_map_eq c _ _ ?_
   rw [Functor.map_comp, homologyFunctor_map_singleHomologyToOfIsGE, CategoryTheory.Functor.map_id]
   rw [← cancel_mono ((singleFunctorCompHomologyFunctorIso C c).hom.app
     ((homologyFunctor C c).obj K)), Category.assoc]
   change _ ≫ (homologyFunctor C c).map ((TStructure.t.truncGEπ c).app K ≫
     (TStructure.t.truncGE c).map (asIso ((TStructure.t.truncLTι (c + 1)).app K)).inv ≫
-      (truncGELTIsoHomologyFunctorCompSingleFunctor c).hom.app K) ≫ _ = _
+      (Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).hom.app K) ≫ _ = _
   rw [hκ]
   simp
 
@@ -133,7 +133,7 @@ theorem eq_singleFunctor_map_comp_singleHomologyToOfIsGE (A : DerivedCategory C)
     σ = (singleFunctor C c).map ((singleFunctorCompHomologyFunctorIso C c).inv.app N ≫
         (homologyFunctor C c).map σ) ≫ singleHomologyToOfIsGE A c hA := by
   have : A.IsGE c := hA
-  refine eq_of_isLE_of_isGE_of_homologyFunctor_map_eq c _ _ ?_
+  refine Stacks.DerivedCategory.eq_of_isLE_of_isGE_of_homologyFunctor_map_eq c _ _ ?_
   have hnat := (singleFunctorCompHomologyFunctorIso C c).hom.naturality
     ((singleFunctorCompHomologyFunctorIso C c).inv.app N ≫ (homologyFunctor C c).map σ)
   simp only [Functor.comp_map, Functor.id_map, Functor.id_obj] at hnat
@@ -173,7 +173,7 @@ theorem derivedPullback_map_singleHomologyToOfIsGE_comp
         ((homologyFunctor _ c).obj A)) c := inferInstance
     isLE_derivedPullback_obj g _ c h0
   have : A'.IsGE c := hA'
-  refine eq_of_isLE_of_isGE_of_homologyFunctor_map_eq c _ _ ?_
+  refine Stacks.DerivedCategory.eq_of_isLE_of_isGE_of_homologyFunctor_map_eq c _ _ ?_
   have hκ := singleHomologyToOfIsGE_comp_truncGEIsoSingleHomology A c hAge hAle
   have htop := derivedPullbackTopDegreeIsoPullback_hom g A c hAle
   have hnat := (singleFunctorCompHomologyFunctorIso (SheafOfModules.{u} (structureSheafRing X'))
@@ -211,7 +211,7 @@ theorem homEquiv_derivedToOrdinaryPullbackSingle (a : ℤ)
   have hc := Stacks.Cohomology.DerivedBaseChange.derivedPullbackComparison_homEquiv g
     ((HomotopyCategory.singleFunctor _ a).obj M)
   have hn1 := (derivedPushforwardUnit g).naturality
-    ((Functor.mapHomotopyCategorySingleFunctor (modulePullback g) a).hom.app M)
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback g) a).hom.app M)
   have hn2 := (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing X)) a).hom.naturality
     ((modulePullbackPushforwardAdjunction g).unit.app M)
   simp only [Functor.comp_map] at hn1 hn2
@@ -226,10 +226,10 @@ theorem homEquiv_derivedToOrdinaryPullbackSingle (a : ℤ)
   have hu' : (homotopyPullbackPushforwardAdjunction g).unit.app
         ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) a).obj M) ≫
       ((modulePushforward g).mapHomotopyCategory (ComplexShape.up ℤ)).map
-        ((Functor.mapHomotopyCategorySingleFunctor (modulePullback g) a).hom.app M) =
+        ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback g) a).hom.app M) =
       (HomotopyCategory.singleFunctor _ a).map
           ((modulePullbackPushforwardAdjunction g).unit.app M) ≫
-        ((modulePushforward g).mapHomotopyCategorySingleFunctor a).inv.app
+        ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward g) a)).inv.app
           ((modulePullback g).obj M) := by
     rw [← hu]
     simp only [Category.assoc, Iso.hom_inv_id_app]

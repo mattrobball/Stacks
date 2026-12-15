@@ -335,7 +335,7 @@ theorem nonempty_inverseImage_comp_cocontinuousPushforward_iso
     Nonempty (inverseImage.{v} J' J v' OC ⋙ F'.functor ≅
       F.functor ⋙ inverseImage.{v} K' K v OD) := by
   obtain ⟨σ⟩ :=
-    (nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
+    (CategoryTheory.Functor.nonempty_sheafPushforwardContinuousCompCocontinuousIso_and_leftAdjointCompPullbackIso_of_final
       AddCommGrpCat.{v} J' J K' K u' u v' v hsq hfinal).1
   obtain ⟨θ, hθ⟩ := hlinear σ
     (toSheaf_comp_inverseImage_comp_cocontinuousPushforward J' J K' K u' v' v OC OD F')

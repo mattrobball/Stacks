@@ -66,7 +66,7 @@ universe u
 namespace Stacks.Coherent
 
 /-- The homogeneous pieces of the graded module of Stacks 087Z are the transition kernels. -/
-private def modulePieceIsoTransitionKernel {X : Scheme.{u}} [IsNoetherian X]
+private def modulePieceIsoTransitionKernel {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {I : X.IdealSheafData} {F : CoherentAdicSystems I} (D : AssociatedGradedData I F) (n : ℕ) :
     D.module.piece (n : ℤ) ≅ transitionKernel F n :=
   match n with
@@ -114,7 +114,7 @@ public theorem exists_isZero_Hgroup_transitionKernel_tensorPowModule_of_pos
               ((transitionKernel 𝓕 n))).obj ((Stacks.Ample.tensorPowModule X L d))))) := by
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let _ : IsNoetherian X := { }
+  let _ : AlgebraicGeometry.IsNoetherian X := { }
   obtain ⟨D⟩ := finiteTypeAssociatedGradedData (baseIdealSheaf A I f) 𝓕
   -- The Rees algebra of `I` is a finite type algebra over the Noetherian `A`, hence Noetherian.
   have hBN : IsNoetherianRing ↥(reesAlgebra I) :=
@@ -126,8 +126,8 @@ public theorem exists_isZero_Hgroup_transitionKernel_tensorPowModule_of_pos
   have hftM : M.IsFiniteType := isFiniteType_reesTransitionGradedModule D
   have hX : AlgebraicGeometry.IsProper (Over.mk f).hom := ‹IsProper f›
   -- The base change: `X' = Spec_X(⨁ₙ 𝓘ⁿ)`, affine over `X` and proper over `Spec(⨁ₙ Iⁿ)`.
-  have hF' : (Stacks.Cohomology.FormalFunctions.reesBaseChangeModule I (Over.mk f) M
-      hqc hneg).IsCoherent :=
+  have hF' : (Root.SheafOfModules.IsCoherent (Stacks.Cohomology.FormalFunctions.reesBaseChangeModule I (Over.mk f) M
+      hqc hneg)) :=
     Stacks.Cohomology.FormalFunctions.isCoherent_reesBaseChangeModule I (Over.mk f) M hX
       hqc hftM hneg
   have hf' : AlgebraicGeometry.IsProper

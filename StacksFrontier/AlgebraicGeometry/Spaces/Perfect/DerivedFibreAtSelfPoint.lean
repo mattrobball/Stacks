@@ -32,17 +32,19 @@ change isomorphism of Stacks 0A1P, computes the Betti numbers of `K`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category is forced by
 `AlgebraicGeometry.Space.smallEtaleDerivedModulePullback`. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The tautological field-valued point `Spec(k) ⟶ Spec(k)` of the algebraic space of the field
 spectrum of a field-valued point. -/
@@ -77,3 +79,4 @@ theorem derivedFibreBettiAt_eq_selfPoint (Y : AlgebraicSpaces B S hS)
 
 
 end AlgebraicGeometry.Space
+end Stacks

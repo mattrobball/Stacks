@@ -56,7 +56,9 @@ over `A`, because `A_p` is a localization of `A`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Stacks 039G.** Let `A → B` be of finite type and let `q` be a prime of `B` lying over the
 prime `p` of `A`. Then `A → B` is unramified at `q` (there is `g ∉ q` with `A → B_g` unramified)
@@ -70,14 +72,15 @@ theorem exists_unramified_away_iff_isUnramifiedLocalHom_algebraMap {A B : Type*}
     [q.IsPrime] [q.LiesOver p] [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
     [IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime q)] :
     (∃ g ∉ q, Algebra.Unramified A (Localization.Away g)) ↔
-      (algebraMap (Localization.AtPrime p) (Localization.AtPrime q)).IsUnramifiedLocalHom := by
-  have : EssFiniteType (Localization.AtPrime p) (Localization.AtPrime q) := .of_comp A _ _
-  have key : (∃ g ∉ q, Algebra.Unramified A (Localization.Away g)) ↔ IsUnramifiedAt A q := by
-    refine ⟨fun ⟨g, hg, h⟩ ↦ ?_, fun _ ↦ exists_unramified_of_isUnramifiedAt q⟩
-    exact basicOpen_subset_unramifiedLocus_iff.mpr h.formallyUnramified
+      (RingHom.IsUnramifiedLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime q))) := by
+  have : _root_.Algebra.EssFiniteType (Localization.AtPrime p) (Localization.AtPrime q) := .of_comp A _ _
+  have key : (∃ g ∉ q, Algebra.Unramified A (Localization.Away g)) ↔ _root_.Algebra.IsUnramifiedAt A q := by
+    refine ⟨fun ⟨g, hg, h⟩ ↦ ?_, fun _ ↦ _root_.Algebra.exists_unramified_of_isUnramifiedAt q⟩
+    exact _root_.Algebra.basicOpen_subset_unramifiedLocus_iff.mpr h.formallyUnramified
       ((PrimeSpectrum.mem_basicOpen (x := ⟨q, ‹_›⟩) g).mpr hg)
   rw [key, RingHom.isUnramifiedLocalHom_algebraMap_iff, and_iff_left this]
   exact ⟨fun _ ↦ .of_restrictScalars A _ _,
-    fun _ ↦ FormallyUnramified.comp _ (Localization.AtPrime p) _⟩
+    fun _ ↦ _root_.Algebra.FormallyUnramified.comp _ (Localization.AtPrime p) _⟩
 
 end Algebra
+end Stacks

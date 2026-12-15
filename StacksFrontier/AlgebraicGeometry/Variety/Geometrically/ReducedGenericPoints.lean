@@ -43,9 +43,11 @@ components are Mathlib's `genericPoints`. Geometric reducedness at a point is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped TensorProduct
 
@@ -54,52 +56,52 @@ universe u
 /-- The structure maps from `k` to the stalks of a scheme over `k` commute with the
 specialization maps between stalks. -/
 private lemma stalkMap_comp_algebraMap_stalkSpecializes
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {x' x : X} (hsp : x' ⤳ x) :
-    letI : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-      StructureSheaf.stalkAlgebra k (f.base x)
-    letI : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x')) :=
-      StructureSheaf.stalkAlgebra k (f.base x')
-    (f.stalkMap x').hom.comp (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x'))) =
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {x' x : X} (hsp : x' ⤳ x) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+      AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x')) :=
+      AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x')
+    (f.stalkMap x').hom.comp (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x'))) =
       (X.presheaf.stalkSpecializes hsp).hom.comp
-        ((f.stalkMap x).hom.comp (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))) := by
-  let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-    StructureSheaf.stalkAlgebra k (f.base x)
-  let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x')) :=
-    StructureSheaf.stalkAlgebra k (f.base x')
+        ((f.stalkMap x).hom.comp (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))) := by
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x')) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x')
   ext a
   simp only [RingHom.coe_comp, Function.comp_apply]
-  have hnaturality := Scheme.Hom.stalkSpecializes_stalkMap f x' x hsp
-  have hbase := StructureSheaf.toStalk_stalkSpecializes (R := k) (hsp.map f.continuous)
+  have hnaturality := AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap f x' x hsp
+  have hbase := AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes (R := k) (hsp.map f.continuous)
   have hbase_a := congr_arg (fun g : CommRingCat.of k ⟶ _ ↦ g.hom a) hbase
   calc
     _ = (f.stalkMap x').hom
-        (((Spec (.of k)).presheaf.stalkSpecializes (hsp.map f.continuous)).hom
-          (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)) a)) := by
+        (((AlgebraicGeometry.Spec (.of k)).presheaf.stalkSpecializes (hsp.map f.continuous)).hom
+          (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) a)) := by
             congr 1
             exact hbase_a.symm
     _ = _ := congr_arg (fun g :
-        (Spec (.of k)).presheaf.stalk (f.base x) ⟶ X.presheaf.stalk x' ↦ g.hom
-        (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)) a)) hnaturality
+        (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x) ⟶ X.presheaf.stalk x' ↦ g.hom
+        (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) a)) hnaturality
 
 /-- **Stacks Project, Tag 04KS.** Geometric reducedness at a point of a scheme over a field is
 preserved on passing to a generalization of that point. -/
 @[stacks 04KS "geometric_reducedness_at_generalization"]
 public theorem isGeometricallyReducedAt_of_specializes
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {x' x : X}
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {x' x : X}
     (hsp : x' ⤳ x) (hx : IsGeometricallyReducedAt f x) :
     IsGeometricallyReducedAt f x' := by
   let S := X.presheaf.stalk x
   let T := X.presheaf.stalk x'
-  let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-    StructureSheaf.stalkAlgebra k (f.base x)
-  let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x')) :=
-    StructureSheaf.stalkAlgebra k (f.base x')
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x')) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x')
   let : Algebra k S :=
     ((f.stalkMap x).hom.comp
-      (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
   let : Algebra k T :=
     ((f.stalkMap x').hom.comp
-      (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x')))).toAlgebra
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x')))).toAlgebra
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   let xU : U := ⟨x, hxU⟩
@@ -112,9 +114,9 @@ public theorem isGeometricallyReducedAt_of_specializes
   have : IsLocalization.AtPrime S p := hU.isLocalization_stalk xU
   have : IsLocalization.AtPrime T q := hU.isLocalization_stalk x'U
   have hqp : q ≤ p := (PrimeSpectrum.le_iff_specializes _ _).mpr (by
-    change (Scheme.homeoOfIso hU.isoSpec) x'U ⤳ (Scheme.homeoOfIso hU.isoSpec) xU
+    change (AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec) x'U ⤳ (AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec) xU
     exact ((subtype_specializes_iff x'U xU).mpr hsp).map
-      (Scheme.homeoOfIso hU.isoSpec).continuous)
+      (AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec).continuous)
   have hpq : p.primeCompl ≤ q.primeCompl := fun a ha hqa ↦ ha (hqp hqa)
   let : Algebra S T :=
     IsLocalization.localizationAlgebraOfSubmonoidLe S T p.primeCompl q.primeCompl hpq
@@ -152,10 +154,10 @@ private lemma mem_genericPoints_of_forall_generalization_eq
 
 /-- The point of an affine open corresponding to a minimal prime of its ring of sections is the
 generic point of an irreducible component. -/
-private lemma mem_genericPoints_of_primeIdealOf_mem_minimalPrimes {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (y : U) (hy : (hU.primeIdealOf y).asIdeal ∈ minimalPrimes Γ(X, U)) :
+private lemma mem_genericPoints_of_primeIdealOf_mem_minimalPrimes {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (y : U) (hy : (hU.primeIdealOf y).asIdeal ∈ minimalPrimes Γ(X, U)) :
     (y : X) ∈ genericPoints X := by
-  let e : U ≃ₜ PrimeSpectrum Γ(X, U) := Scheme.homeoOfIso hU.isoSpec
+  let e : U ≃ₜ PrimeSpectrum Γ(X, U) := AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec
   refine mem_genericPoints_of_forall_generalization_eq _ fun z hz ↦ ?_
   let zU : U := ⟨z, hz.mem_open U.is_open' y.property⟩
   have hs : hU.primeIdealOf zU ⤳ hU.primeIdealOf y :=
@@ -208,14 +210,14 @@ private lemma isLocalization_atPrime_of_comap {R S T : Type*} [CommRing R] [Comm
 of the local ring at `x`, then geometric reducedness at `y` makes the localization of that local
 ring at `q` geometrically reduced. -/
 private lemma isGeometricallyReduced_localization_of_isGeometricallyReducedAt
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {U : X.Opens}
-    (hU : IsAffineOpen U) {x : X} (hxU : x ∈ U) (y : U) (hsp : (y : X) ⤳ x)
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hxU : x ∈ U) (y : U) (hsp : (y : X) ⤳ x)
     (q : Ideal (X.presheaf.stalk x)) [hq : q.IsPrime] :
     letI : Algebra k (X.presheaf.stalk x) :=
-      letI : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-        StructureSheaf.stalkAlgebra k (f.base x)
+      letI : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+        AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
       ((f.stalkMap x).hom.comp
-        (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+        (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
     letI : Algebra Γ(X, U) (X.presheaf.stalk x) := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
     (hU.primeIdealOf y).asIdeal = q.comap (algebraMap Γ(X, U) (X.presheaf.stalk x)) →
     q.comap (algebraMap Γ(X, U) (X.presheaf.stalk x)) ≤ (hU.primeIdealOf ⟨x, hxU⟩).asIdeal →
@@ -224,21 +226,21 @@ private lemma isGeometricallyReduced_localization_of_isGeometricallyReducedAt
   let R := Γ(X, U)
   let S := X.presheaf.stalk x
   let T := X.presheaf.stalk (y : X)
-  let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-    StructureSheaf.stalkAlgebra k (f.base x)
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
   let : Algebra k S :=
     ((f.stalkMap x).hom.comp
-      (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
   let : Algebra R S := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
   let p : Ideal R := (hU.primeIdealOf ⟨x, hxU⟩).asIdeal
   let r : Ideal R := q.comap (algebraMap R S)
   have : r.IsPrime := hq.comap _
   have : IsLocalization.AtPrime S p := hU.isLocalization_stalk ⟨x, hxU⟩
-  let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base y)) :=
-    StructureSheaf.stalkAlgebra k (f.base y)
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base y)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base y)
   let : Algebra k T :=
     ((f.stalkMap y).hom.comp
-      (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base y)))).toAlgebra
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base y)))).toAlgebra
   have : Algebra.IsGeometricallyReduced k T :=
     (isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk f y).mp hgeo
   let : Algebra R T := X.presheaf.algebra_section_stalk y
@@ -270,17 +272,17 @@ whose local ring is reduced if it is geometrically reduced at every generic poin
 irreducible component specializing to that point. -/
 @[stacks 04KS "geometric_reducedness_at_point_of_generic_points"]
 public theorem isGeometricallyReducedAt_of_isReduced_stalk_of_genericPoints
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X)
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
     (hx : _root_.IsReduced (X.presheaf.stalk x))
     (hgeneric : ∀ x' : X, x' ∈ genericPoints X → x' ⤳ x →
       IsGeometricallyReducedAt f x') :
     IsGeometricallyReducedAt f x := by
   rw [isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk]
   let : Algebra k (X.presheaf.stalk x) :=
-    let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-      StructureSheaf.stalkAlgebra k (f.base x)
+    let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+      AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
     ((f.stalkMap x).hom.comp
-      (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
   let S := X.presheaf.stalk x
   have : _root_.IsReduced S := hx
   apply Algebra.IsGeometricallyReduced.of_forall_minimalPrimes
@@ -294,7 +296,7 @@ public theorem isGeometricallyReducedAt_of_isReduced_stalk_of_genericPoints
   let r : Ideal R := q.comap (algebraMap R S)
   obtain ⟨hrle, hrmin⟩ := comap_mem_minimalPrimes_of_isLocalization_atPrime p hq hqmin
   let yr : PrimeSpectrum R := ⟨r, hq.comap _⟩
-  let e : U ≃ₜ PrimeSpectrum R := Scheme.homeoOfIso hU.isoSpec
+  let e : U ≃ₜ PrimeSpectrum R := AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec
   let xU : U := e.symm yr
   have hprime_xU : (hU.primeIdealOf xU).asIdeal = r := by
     change (e xU).asIdeal = r
@@ -315,9 +317,9 @@ public theorem isGeometricallyReducedAt_of_isReduced_stalk_of_genericPoints
 its irreducible components is geometrically reduced. -/
 @[stacks 04KS "geometric_reducedness_of_generic_points"]
 public lemma geometricallyReduced_of_isGeometricallyReducedAt_genericPoints
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsReduced X]
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsReduced X]
     (h : ∀ x : X, x ∈ genericPoints X → IsGeometricallyReducedAt f x) :
-    GeometricallyReduced f :=
+    AlgebraicGeometry.GeometricallyReduced f :=
   (geometricallyReduced_iff_forall_isGeometricallyReducedAt f).2 fun x ↦
     isGeometricallyReducedAt_of_isReduced_stalk_of_genericPoints f x
       inferInstance fun x' hx' _ ↦ h x' hx'
@@ -337,30 +339,30 @@ only if its function field is a separable extension of the base field. -/
   ega "IV 4.6.3",
   ega "IV 6.7.5" "partial", sga "1 X 1.1" "special case"]
 public theorem geometricallyReduced_iff_isTranscendentalSeparable_functionField
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsIntegral X] :
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral X] :
     letI : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
     letI : Algebra k X.functionField :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.germToFunctionField ⊤).hom.toAlgebra
-    GeometricallyReduced f ↔ Algebra.IsTranscendentalSeparable k X.functionField := by
+    AlgebraicGeometry.GeometricallyReduced f ↔ Algebra.IsTranscendentalSeparable k X.functionField := by
   let x : X := genericPoint X
   let : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   let : Algebra k X.functionField :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.germToFunctionField ⊤).hom.toAlgebra
-  let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-    StructureSheaf.stalkAlgebra k (f.base x)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.germToFunctionField ⊤).hom.toAlgebra
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
   let statementAlgebra : Algebra k X.functionField := inferInstance
   let stalkAlgebra : Algebra k X.functionField :=
     ((f.stalkMap x).hom.comp
-      (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
   have hAlgebra : statementAlgebra = stalkAlgebra := by
     apply Algebra.algebra_ext _ _
     intro a
-    change ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.germToFunctionField ⊤).hom a =
-      ((f.stalkMap x).hom.comp (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))) a
-    rw [RingHom.comp_apply, show algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)) a =
-      (Spec (.of k)).presheaf.germ ⊤ (f.base x) (by simp)
-        ((Scheme.ΓSpecIso (.of k)).inv a) from rfl, Scheme.Hom.germ_stalkMap_apply]
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.germToFunctionField ⊤).hom a =
+      ((f.stalkMap x).hom.comp (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))) a
+    rw [RingHom.comp_apply, show algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) a =
+      (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (f.base x) (by simp)
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv a) from rfl, AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply]
     rfl
   let : Algebra k X.functionField := stalkAlgebra
   let : ExpChar k (ringExpChar k) := inferInstance
@@ -379,3 +381,4 @@ public theorem geometricallyReduced_iff_isTranscendentalSeparable_functionField
   simpa [hy'] using hx
 
 end AlgebraicGeometry
+end Stacks

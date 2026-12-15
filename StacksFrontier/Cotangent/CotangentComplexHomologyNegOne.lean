@@ -48,7 +48,7 @@ universe u v
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -99,7 +99,7 @@ theorem isIso_homologyMap_image_ι_conormalToCotangentMoore :
 /-- The isomorphism `H₁(L_{B/A}) ≅ Algebra.H1Cotangent A B`, on the Moore complex of the
 cotangent simplicial module. -/
 def cotangentMooreComplexHomologyOneIso :
-    (cotangentMooreComplex A B).homology 1 ≅ ModuleCat.of ↥B (Algebra.H1Cotangent A ↥B) :=
+    (CommAlgCat.cotangentMooreComplex A B).homology 1 ≅ ModuleCat.of ↥B (Algebra.H1Cotangent A ↥B) :=
   haveI := isIso_homologyMap_image_ι_conormalToCotangentMoore A B
   (asIso (HomologicalComplex.homologyMap
       (Abelian.image.ι (conormalToCotangentMoore A B)) 1)).symm ≪≫
@@ -112,8 +112,8 @@ def cotangentMooreComplexHomologyOneIso :
 `Algebra.H1Cotangent A B`, that is to `H¹` of the naive cotangent complex, for an arbitrary ring
 map `A → B`. -/
 def cotangentComplexHomologyNegOneIsoH1Cotangent :
-    (cotangentComplex A B).homology (-1) ≅ ModuleCat.of ↥B (Algebra.H1Cotangent A ↥B) :=
-  HomologicalComplex.extendHomologyIso (cotangentMooreComplex A B)
+    (CommAlgCat.cotangentComplex A B).homology (-1) ≅ ModuleCat.of ↥B (Algebra.H1Cotangent A ↥B) :=
+  HomologicalComplex.extendHomologyIso (CommAlgCat.cotangentMooreComplex A B)
       (ComplexShape.embeddingUpIntLE 0) (j := 1) (j' := -1) (by simp) ≪≫
     cotangentMooreComplexHomologyOneIso A B
 

@@ -87,6 +87,7 @@ change to each `Sₙ` equals `gₙ` on the nose.
 * [Stacks Project, Tag 088C](https://stacks.math.columbia.edu/tag/088C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -94,15 +95,16 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (A : Type u) [CommRing A] (I : Ideal A) {X Y : Scheme.{u}}
+variable (A : Type u) [CommRing A] (I : Ideal A) {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The calculus of adic base change -/
 
 /-- The base change of `g : X ⟶ Y` followed by the projection to `Y` is the projection to `X`
 followed by `g`. -/
 @[reassoc]
-public lemma adicBaseChangeMap_fst {fX : X ⟶ Spec (.of A)} {fY : Y ⟶ Spec (.of A)}
+public lemma adicBaseChangeMap_fst {fX : X ⟶ AlgebraicGeometry.Spec (.of A)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of A)}
     (g : X ⟶ Y) (hg : g ≫ fY = fX) (n : ℕ) :
     adicBaseChangeMap A I g hg n ≫ pullback.fst fY (adicThickeningι A I n) =
       pullback.fst fX (adicThickeningι A I n) ≫ g := by
@@ -110,15 +112,15 @@ public lemma adicBaseChangeMap_fst {fX : X ⟶ Spec (.of A)} {fY : Y ⟶ Spec (.
 
 /-- The base change of a morphism over `Spec A` is a morphism over the adic thickening. -/
 @[reassoc]
-public lemma adicBaseChangeMap_snd {fX : X ⟶ Spec (.of A)} {fY : Y ⟶ Spec (.of A)}
+public lemma adicBaseChangeMap_snd {fX : X ⟶ AlgebraicGeometry.Spec (.of A)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of A)}
     (g : X ⟶ Y) (hg : g ≫ fY = fX) (n : ℕ) :
     adicBaseChangeMap A I g hg n ≫ pullback.snd fY (adicThickeningι A I n) =
       pullback.snd fX (adicThickeningι A I n) := by
   exact pullback.lift_snd _ _ _
 
 /-- Base change to an adic thickening is functorial on morphisms over `Spec A`. -/
-public lemma adicBaseChangeMap_comp {Z : Scheme.{u}} {fX : X ⟶ Spec (.of A)}
-    {fY : Y ⟶ Spec (.of A)} {fZ : Z ⟶ Spec (.of A)}
+public lemma adicBaseChangeMap_comp {Z : AlgebraicGeometry.Scheme.{u}} {fX : X ⟶ AlgebraicGeometry.Spec (.of A)}
+    {fY : Y ⟶ AlgebraicGeometry.Spec (.of A)} {fZ : Z ⟶ AlgebraicGeometry.Spec (.of A)}
     (g : X ⟶ Y) (hg : g ≫ fY = fX) (h : Y ⟶ Z) (hh : h ≫ fZ = fY) (n : ℕ) :
     adicBaseChangeMap A I (g ≫ h) (by rw [Category.assoc, hh, hg]) n =
       adicBaseChangeMap A I g hg n ≫ adicBaseChangeMap A I h hh n := by
@@ -127,7 +129,7 @@ public lemma adicBaseChangeMap_comp {Z : Scheme.{u}} {fX : X ⟶ Spec (.of A)}
 
 /-- A map out of the base change of `Y` that is compatible with both projections is a section of
 the base change of `g : X ⟶ Y`. -/
-private lemma comp_adicBaseChangeMap_eq_id {fX : X ⟶ Spec (.of A)} {fY : Y ⟶ Spec (.of A)}
+private lemma comp_adicBaseChangeMap_eq_id {fX : X ⟶ AlgebraicGeometry.Spec (.of A)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of A)}
     (g : X ⟶ Y) (hg : g ≫ fY = fX) (n : ℕ)
     (u : adicBaseChange A I fY n ⟶ adicBaseChange A I fX n)
     (h₁ : u ≫ pullback.fst fX (adicThickeningι A I n) ≫ g = pullback.fst fY (adicThickeningι A I n))
@@ -140,8 +142,8 @@ private lemma comp_adicBaseChangeMap_eq_id {fX : X ⟶ Spec (.of A)} {fY : Y ⟶
 /-- The system of base changes of a single morphism over `Spec A` is compatible with the
 transition maps: this is the commuting square that the hypothesis `g_compatible` of Stacks 0A42
 demands of an abstract system. -/
-public lemma adicBaseChangeSucc_adicBaseChangeMap {fX : X ⟶ Spec (.of A)}
-    {fY : Y ⟶ Spec (.of A)} (g : X ⟶ Y) (hg : g ≫ fY = fX) (n : ℕ) :
+public lemma adicBaseChangeSucc_adicBaseChangeMap {fX : X ⟶ AlgebraicGeometry.Spec (.of A)}
+    {fY : Y ⟶ AlgebraicGeometry.Spec (.of A)} (g : X ⟶ Y) (hg : g ≫ fY = fX) (n : ℕ) :
     adicBaseChangeSucc A I fX n ≫ adicBaseChangeMap A I g hg (n + 1) =
       adicBaseChangeMap A I g hg n ≫ adicBaseChangeSucc A I fY n := by
   apply pullback.hom_ext <;>
@@ -149,7 +151,7 @@ public lemma adicBaseChangeSucc_adicBaseChangeMap {fX : X ⟶ Spec (.of A)}
 
 /-- The transition map between consecutive adic base changes is cartesian over the transition
 map of the thickenings. -/
-public lemma isPullback_adicBaseChangeSucc (f : X ⟶ Spec (.of A)) (n : ℕ) :
+public lemma isPullback_adicBaseChangeSucc (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (n : ℕ) :
     IsPullback (adicBaseChangeSucc A I f n) (pullback.snd f (adicThickeningι A I n))
       (pullback.snd f (adicThickeningι A I (n + 1))) (adicThickeningSucc A I n) := by
   apply IsPullback.of_right _ (by simp [adicBaseChangeSucc])
@@ -173,13 +175,13 @@ the transitions; neither is needed here, so neither is assumed.)
 It is proved, at every Noetherian `I`-adically complete `A`, as
 `AlgebraicGeometry.adicFiniteAlgebraization_holds`. -/
 public def AdicFiniteAlgebraization : Prop :=
-  ∀ {P : Scheme.{u}} (fP : P ⟶ Spec (.of A)), IsSeparated fP → LocallyOfFiniteType fP →
-    QuasiCompact fP → ∀ (Zn : ℕ → Scheme.{u}) (zToP : ∀ n, Zn n ⟶ adicBaseChange A I fP n)
+  ∀ {P : AlgebraicGeometry.Scheme.{u}} (fP : P ⟶ AlgebraicGeometry.Spec (.of A)), AlgebraicGeometry.IsSeparated fP → AlgebraicGeometry.LocallyOfFiniteType fP →
+    AlgebraicGeometry.QuasiCompact fP → ∀ (Zn : ℕ → AlgebraicGeometry.Scheme.{u}) (zToP : ∀ n, Zn n ⟶ adicBaseChange A I fP n)
       (t : ∀ n, Zn n ⟶ Zn (n + 1)),
       (∀ n, IsPullback (t n) (zToP n) (zToP (n + 1)) (adicBaseChangeSucc A I fP n)) →
-      (∀ n, IsFinite (zToP n)) →
-      IsProper (zToP 0 ≫ pullback.snd fP (adicThickeningι A I 0)) →
-      ∃ (Z : Scheme.{u}) (a : Z ⟶ P), IsProper (a ≫ fP) ∧
+      (∀ n, AlgebraicGeometry.IsFinite (zToP n)) →
+      AlgebraicGeometry.IsProper (zToP 0 ≫ pullback.snd fP (adicThickeningι A I 0)) →
+      ∃ (Z : AlgebraicGeometry.Scheme.{u}) (a : Z ⟶ P), AlgebraicGeometry.IsProper (a ≫ fP) ∧
         ∃ k : ∀ n, Zn n ⟶ Z,
           (∀ n, IsPullback (k n) (zToP n ≫ pullback.snd fP (adicThickeningι A I n))
             (a ≫ fP) (adicThickeningι A I n)) ∧
@@ -195,8 +197,8 @@ completion, Stacks 0883) which the source uses at the final step of the proof of
 is proved, at every Noetherian `I`-adically complete `A`, as
 `Stacks.AdicClosedSubschemeRigidity.adicRigidity`. -/
 public def AdicRigidity : Prop :=
-  ∀ {W Z : Scheme.{u}} (fW : W ⟶ Spec (.of A)), IsProper fW → ∀ i : Z ⟶ W,
-    IsClosedImmersion i →
+  ∀ {W Z : AlgebraicGeometry.Scheme.{u}} (fW : W ⟶ AlgebraicGeometry.Spec (.of A)), AlgebraicGeometry.IsProper fW → ∀ i : Z ⟶ W,
+    AlgebraicGeometry.IsClosedImmersion i →
     (∀ n, ∃ k : adicBaseChange A I fW n ⟶ Z,
       k ≫ i = pullback.fst fW (adicThickeningι A I n)) →
     IsIso i
@@ -206,15 +208,15 @@ public def AdicRigidity : Prop :=
 /-- Two morphisms over `Spec A` from a proper scheme to a separated scheme that agree after
 restriction to every adic base change of the source are equal. -/
 public lemma hom_ext_of_adicBaseChange (hrig : AdicRigidity A I)
-    (fX : X ⟶ Spec (.of A)) (fY : Y ⟶ Spec (.of A)) [IsProper fX] [IsSeparated fY]
+    (fX : X ⟶ AlgebraicGeometry.Spec (.of A)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.IsSeparated fY]
     (a b : X ⟶ Y) (ha : a ≫ fY = fX) (hb : b ≫ fY = fX)
     (h : ∀ n, pullback.fst fX (adicThickeningι A I n) ≫ a =
       pullback.fst fX (adicThickeningι A I n) ≫ b) : a = b := by
   let a' : Over.mk fX ⟶ Over.mk fY := Over.homMk a ha
   let b' : Over.mk fX ⟶ Over.mk fY := Over.homMk b hb
-  have : IsSeparated (Over.mk fY).hom := inferInstanceAs (IsSeparated fY)
+  have : AlgebraicGeometry.IsSeparated (Over.mk fY).hom := inferInstanceAs (AlgebraicGeometry.IsSeparated fY)
   let e := (equalizer.ι a' b').left
-  have he : IsClosedImmersion e := isClosedImmersion_equalizer_ι_left a' b'
+  have he : AlgebraicGeometry.IsClosedImmersion e := AlgebraicGeometry.isClosedImmersion_equalizer_ι_left a' b'
   have : IsIso e := by
     refine hrig fX inferInstance e he fun n => ?_
     let t : Over.mk (pullback.fst fX (adicThickeningι A I n) ≫ fX) ⟶ Over.mk fX :=
@@ -229,7 +231,7 @@ public lemma hom_ext_of_adicBaseChange (hrig : AdicRigidity A I)
 /-- Two morphisms over `Spec A` from a proper scheme to a separated scheme whose base changes to
 every adic thickening agree are equal. -/
 public lemma hom_ext_of_adicBaseChangeMap (hrig : AdicRigidity A I)
-    (fX : X ⟶ Spec (.of A)) (fY : Y ⟶ Spec (.of A)) [IsProper fX] [IsSeparated fY]
+    (fX : X ⟶ AlgebraicGeometry.Spec (.of A)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.IsSeparated fY]
     (a b : X ⟶ Y) (ha : a ≫ fY = fX) (hb : b ≫ fY = fX)
     (h : ∀ n, adicBaseChangeMap A I a ha n = adicBaseChangeMap A I b hb n) : a = b := by
   refine hom_ext_of_adicBaseChange A I hrig fX fY a b ha hb fun n => ?_
@@ -238,9 +240,9 @@ public lemma hom_ext_of_adicBaseChangeMap (hrig : AdicRigidity A I)
 /-- A morphism `p : Z ⟶ X` to a scheme proper over `Spec A`, with `Z` proper over `Spec A` too,
 all of whose base changes to the adic thickenings are isomorphisms, is an isomorphism. -/
 public lemma isIso_of_adicBaseChangeMap_isIso (hrig : AdicRigidity A I)
-    {Z : Scheme.{u}} (fX : X ⟶ Spec (.of A)) [IsProper fX] (p : Z ⟶ X) [IsProper (p ≫ fX)]
+    {Z : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper fX] (p : Z ⟶ X) [AlgebraicGeometry.IsProper (p ≫ fX)]
     (hp : ∀ n, IsIso (adicBaseChangeMap A I (fY := fX) p rfl n)) : IsIso p := by
-  have : IsProper p := IsProper.of_comp p fX
+  have : AlgebraicGeometry.IsProper p := AlgebraicGeometry.IsProper.of_comp p fX
   let s := pullback.fst p p
   let t := pullback.snd p p
   have ht : t ≫ (p ≫ fX) = s ≫ (p ≫ fX) := by
@@ -261,8 +263,8 @@ public lemma isIso_of_adicBaseChangeMap_isIso (hrig : AdicRigidity A I)
       u = l ≫ s := (pullback.lift_fst _ _ _).symm
       _ = l ≫ t := congrArg (l ≫ ·) hst
       _ = v := pullback.lift_snd _ _ _⟩
-  have hclosed : IsClosedImmersion p :=
-    (IsClosedImmersion.iff_isProper_and_mono p).mpr ⟨inferInstance, inferInstance⟩
+  have hclosed : AlgebraicGeometry.IsClosedImmersion p :=
+    (AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono p).mpr ⟨inferInstance, inferInstance⟩
   refine hrig fX inferInstance p hclosed fun n => ?_
   have := hp n
   refine ⟨inv (adicBaseChangeMap A I (fY := fX) p rfl n) ≫
@@ -277,14 +279,14 @@ separated; the system of graphs is cartesian, so by Stacks 09ZT it algebraizes t
 proper over `S` with maps `p : Z ⟶ X` and `q : Z ⟶ Y` over `S` whose base change to each `Sₙ` is
 the graph of `gₙ`. -/
 public lemma exists_properGraph_of_adicSystem (halg : AdicFiniteAlgebraization A I)
-    (fX : X ⟶ Spec (.of A)) (fY : Y ⟶ Spec (.of A))
-    [IsProper fX] [IsSeparated fY] [LocallyOfFiniteType fY] [QuasiCompact fY]
+    (fX : X ⟶ AlgebraicGeometry.Spec (.of A)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.IsSeparated fY] [AlgebraicGeometry.LocallyOfFiniteType fY] [AlgebraicGeometry.QuasiCompact fY]
     (g : ∀ n, adicBaseChange A I fX n ⟶ adicBaseChange A I fY n)
     (g_over : ∀ n, g n ≫ pullback.snd fY (adicThickeningι A I n) =
       pullback.snd fX (adicThickeningι A I n))
     (g_compatible : ∀ n, adicBaseChangeSucc A I fX n ≫ g (n + 1) =
       g n ≫ adicBaseChangeSucc A I fY n) :
-    ∃ (Z : Scheme.{u}) (p : Z ⟶ X) (q : Z ⟶ Y), IsProper (p ≫ fX) ∧ p ≫ fX = q ≫ fY ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (p : Z ⟶ X) (q : Z ⟶ Y), AlgebraicGeometry.IsProper (p ≫ fX) ∧ p ≫ fX = q ≫ fY ∧
       ∀ n, ∃ k : adicBaseChange A I fX n ⟶ Z,
         IsPullback k (pullback.snd fX (adicThickeningι A I n)) (p ≫ fX)
           (adicThickeningι A I n) ∧
@@ -324,21 +326,21 @@ public lemma exists_properGraph_of_adicSystem (halg : AdicFiniteAlgebraization A
       (adicBaseChangeSucc A I fP n) := by
     apply IsPullback.of_bot _ (j_compatible n) (isPullback_adicBaseChangeSucc A I fP n)
     simpa only [j_snd] using isPullback_adicBaseChangeSucc A I fX n
-  have j_closed (n) : IsClosedImmersion (j n) := by
+  have j_closed (n) : AlgebraicGeometry.IsClosedImmersion (j n) := by
     let r := adicBaseChangeMap A I (fX := fP) (fY := fX) (pullback.fst fX fY) rfl n
     have hr : r ≫ pullback.snd fX (adicThickeningι A I n) =
         pullback.snd fP (adicThickeningι A I n) := adicBaseChangeMap_snd ..
-    have : IsSeparated (r ≫ pullback.snd fX (adicThickeningι A I n)) := by
+    have : AlgebraicGeometry.IsSeparated (r ≫ pullback.snd fX (adicThickeningι A I n)) := by
       rw [hr]
       dsimp [fP]
       infer_instance
-    have : IsSeparated r := IsSeparated.of_comp r (pullback.snd fX (adicThickeningι A I n))
+    have : AlgebraicGeometry.IsSeparated r := AlgebraicGeometry.IsSeparated.of_comp r (pullback.snd fX (adicThickeningι A I n))
     have hjr : j n ≫ r = 𝟙 _ :=
       comp_adicBaseChangeMap_eq_id A I _ rfl n _ (j_fst_fst n) (j_snd n)
-    have : IsClosedImmersion (j n ≫ r) := by
+    have : AlgebraicGeometry.IsClosedImmersion (j n ≫ r) := by
       rw [hjr]
       infer_instance
-    exact IsClosedImmersion.of_comp (j n) r
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp (j n) r
   obtain ⟨Z, a, hproper, k, hcart, hka⟩ :=
     halg fP inferInstance inferInstance inferInstance (adicBaseChange A I fX) j
       (adicBaseChangeSucc A I fX) j_cart
@@ -346,7 +348,7 @@ public lemma exists_properGraph_of_adicSystem (halg : AdicFiniteAlgebraization A
         have := j_closed n
         infer_instance)
       (by
-        have : IsProper (j 0 ≫ pullback.snd fP (adicThickeningι A I 0)) := by
+        have : AlgebraicGeometry.IsProper (j 0 ≫ pullback.snd fP (adicThickeningι A I 0)) := by
           rw [j_snd]
           infer_instance
         exact this)
@@ -385,8 +387,8 @@ carries the Stacks 0A42 registration, is
 public theorem existsUnique_algebraization_adicBaseChangeMap
     [IsNoetherianRing A] (hcomplete : IsAdicComplete I A)
     (halg : AdicFiniteAlgebraization A I) (hrig : AdicRigidity A I)
-    (fX : X ⟶ Spec (.of A)) (fY : Y ⟶ Spec (.of A))
-    [IsProper fX] [IsSeparated fY] [LocallyOfFiniteType fY] [QuasiCompact fY]
+    (fX : X ⟶ AlgebraicGeometry.Spec (.of A)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.IsSeparated fY] [AlgebraicGeometry.LocallyOfFiniteType fY] [AlgebraicGeometry.QuasiCompact fY]
     (g : ∀ n, adicBaseChange A I fX n ⟶ adicBaseChange A I fY n)
     (g_over : ∀ n, g n ≫ pullback.snd fY (adicThickeningι A I n) =
       pullback.snd fX (adicThickeningι A I n))
@@ -397,7 +399,7 @@ public theorem existsUnique_algebraization_adicBaseChangeMap
   have := hcomplete
   obtain ⟨Z, p, q, hp, hpq, hk⟩ :=
     exists_properGraph_of_adicSystem A I halg fX fY g g_over g_compatible
-  have : IsProper (p ≫ fX) := hp
+  have : AlgebraicGeometry.IsProper (p ≫ fX) := hp
   have : IsIso p := by
     refine isIso_of_adicBaseChangeMap_isIso A I hrig fX p fun n => ?_
     obtain ⟨k, hcart, hkp, hkq⟩ := hk n
@@ -423,3 +425,4 @@ public theorem existsUnique_algebraization_adicBaseChangeMap
 end AlgebraicGeometry
 
 end
+end Stacks

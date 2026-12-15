@@ -63,16 +63,16 @@ theorem IsAcyclicEverywhere.directImage {T : Type} [Ring T] {X Y : Scheme.{u}} (
     IsAcyclicEverywhere ((etaleModuleDirectImage.{u, 0} T f).obj A) := by
   intro V
   have hFG : ∀ I : EtaleModules.{u, 0} T X, Injective I →
-      ((sheafSections Y.smallEtaleTopology (ModuleCat.{u + 1} T)).obj (Opposite.op V)).rightAcyclic
-        ((etaleModuleDirectImage.{u, 0} T f).obj I) := fun I hI =>
+      (CategoryTheory.Functor.rightAcyclic ((sheafSections Y.smallEtaleTopology (ModuleCat.{u + 1} T)).obj (Opposite.op V))
+        ((etaleModuleDirectImage.{u, 0} T f).obj I)) := fun I hI =>
     have : Injective ((etaleModuleDirectImage.{u, 0} T f).obj I) :=
       (etaleModuleDirectImage.{u, 0} T f).injective_obj_of_injective hI
-    Functor.rightAcyclic_of_injective _ _
+    CategoryTheory.Functor.rightAcyclic_of_injective _ _
   have hX := rightAcyclic_directImage_of_isAcyclicEverywhere f A hA
-  have hcomp : (etaleModuleDirectImage.{u, 0} T f ⋙
+  have hcomp : (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, 0} T f ⋙
       (sheafSections Y.smallEtaleTopology (ModuleCat.{u + 1} T)).obj
-        (Opposite.op V)).rightAcyclic A :=
-    Functor.rightAcyclic_of_iso (Iso.refl _ : (sheafSections X.smallEtaleTopology
+        (Opposite.op V)) A) :=
+    CategoryTheory.Functor.rightAcyclic_of_iso (Iso.refl _ : (sheafSections X.smallEtaleTopology
       (ModuleCat.{u + 1} T)).obj (Opposite.op ((smallEtaleBaseChange f).obj V)) ≅ _) A
       (hA ((smallEtaleBaseChange f).obj V))
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat] at hcomp ⊢
@@ -102,14 +102,14 @@ endomorphism of `RΓ(Z, Rh_* Ψ T)` attached to `Ψ g` is `Γ ∘ Ψ` of the com
 lemma twistChainEndo_sheafCompose {Y Z : Scheme.{u}} (π : Y ⟶ Y) (h : Y ⟶ Z) (hπ : h = π ≫ h)
     (T : CochainComplex.Plus (EtaleModules.{u, 0} R Y))
     (gT : T ⟶ (etaleModuleDirectImage.{u, 0} R π).mapCochainComplexPlus.obj T) :
-    (Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} S π) (etaleModuleDirectImage.{u, 0} S h)
+    (CategoryTheory.Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} S π) (etaleModuleDirectImage.{u, 0} S h)
       (etaleModuleGlobalSections.{u, 0} S Z) (etaleModuleDirectImageComp.{u, 0} S π h h hπ)
       ((sheafCompose Y.smallEtaleTopology Ψ).mapCochainComplexPlus.obj T)
       ((sheafCompose Y.smallEtaleTopology Ψ).mapCochainComplexPlus.map gT)).hom =
     ((sheafCompose Z.smallEtaleTopology Ψ ⋙
         etaleModuleGlobalSections.{u, 0} S Z).mapHomologicalComplex _).map
       ((etaleModuleDirectImage.{u, 0} R h).mapCochainComplexPlus.map gT ≫
-        Functor.twistCompMap (etaleModuleDirectImage.{u, 0} R π)
+        CategoryTheory.Functor.twistCompMap (etaleModuleDirectImage.{u, 0} R π)
           (etaleModuleDirectImage.{u, 0} R h) (etaleModuleDirectImageComp.{u, 0} R π h h hπ)
           T).hom := by
   ext n : 1
@@ -138,11 +138,11 @@ lemma mapHomologicalComplex_map_mapCochainComplexPlus_map_hom {A B C : Type*} [C
 section CompactSupport
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- The comparison `j_!(Ψ 𝒩) ⟶ Ψ(j_! 𝒩)`. -/
 abbrev extensionByZeroMate :=
-  sheafComposeCoefficientMate (Scheme.Etale.smallEtaleCompose j.immersion) _ _
+  sheafComposeCoefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j.immersion) _ _
     (etaleModuleExtensionByZeroAdj.{u, 0} R j.immersion)
     (etaleModuleExtensionByZeroAdj.{u, 0} S j.immersion) Ψ
 
@@ -185,7 +185,7 @@ end CompactSupport
 section Frobenius
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
   [IsIso (extensionByZeroMate Ψ f j)] [IsIso (fieldBaseChangeMate Ψ f j kbar)]
 
@@ -255,13 +255,13 @@ sheaves acyclic everywhere.  For a bounded below complex `Q` of `Ψ`-acyclic `R`
 isomorphism `Ψ(Q) ≅ RΓ_c(X_k̄, Ψ K)` carrying `Ψ(g)` to `π_X^*`. -/
 theorem exists_iso_compactSupport_coefficientChange
     (K : CochainComplex.Plus (EtaleModules.{u, 0} R X))
-    (hA1 : ∀ n, (sheafCompose (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology
-      Ψ).rightAcyclic ((compactSupportRestrictedComplex f j kbar R K).obj.X n))
+    (hA1 : ∀ n, (CategoryTheory.Functor.rightAcyclic (sheafCompose (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology
+      Ψ) ((compactSupportRestrictedComplex f j kbar R K).obj.X n)))
     (hA2 : ∀ I : EtaleModules.{u, 0} R (fieldBaseChange (Over.mk j.toBase) kbar), Injective I →
       IsAcyclicEverywhere
         ((sheafCompose (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology Ψ).obj I))
     (Q : CochainComplex (ModuleCat.{u + 1} R) ℤ) (hQ : CochainComplex.plus _ Q)
-    (hA3 : ∀ i, Ψ.rightAcyclic (Q.X i)) (g : Q ⟶ Q)
+    (hA3 : ∀ i, (CategoryTheory.Functor.rightAcyclic Ψ (Q.X i))) (g : Q ⟶ Q)
     (eM : DerivedCategory.Q.obj Q ≅
       DerivedCategory.Plus.ι.obj (compactSupportFrobeniusCohomology.{u, 0} R f j kbar K))
     (hg : DerivedCategory.Q.map g = eM.hom ≫
@@ -285,9 +285,9 @@ theorem exists_iso_compactSupport_coefficientChange
   let ψ : C ⟶ T := ObjectProperty.homMk Rs.ι
   have : QuasiIso ψ.hom := Rs.quasiIso
   have hT : ∀ n, Injective (T.obj.X n) := Rs.injective
-  obtain ⟨gT, hgT⟩ := Functor.exists_twist_lift (etaleModuleDirectImage.{u, 0} R πb) ψ hT
+  obtain ⟨gT, hgT⟩ := CategoryTheory.Functor.exists_twist_lift (etaleModuleDirectImage.{u, 0} R πb) ψ hT
     (compactSupportTwist f j kbar p q hcard R K)
-  have hR := Functor.twistResolutionIso_hom_comp (etaleModuleDirectImage.{u, 0} R πb)
+  have hR := CategoryTheory.Functor.twistResolutionIso_hom_comp (etaleModuleDirectImage.{u, 0} R πb)
     (etaleModuleDirectImage.{u, 0} R hb) (etaleModuleGlobalSections.{u, 0} R (Spec (.of kbar)))
     (etaleModuleDirectImageComp.{u, 0} R πb hb hb
       (geometricFrobeniusBaseChange_comp_toBase (Over.mk j.toBase) kbar p q hcard).symm)
@@ -300,21 +300,21 @@ theorem exists_iso_compactSupport_coefficientChange
       (etaleModuleDirectImage.{u, 0} R hb).injective_obj_of_injective (hT n)
     exact injective_etaleModuleGlobalSections_obj R
       ((etaleModuleDirectImage.{u, 0} R hb).obj (T.obj.X n))
-  obtain ⟨fQ, hfQ⟩ := Functor.exists_Q_map_eq W.property
-    (eM.hom ≫ (Functor.twistResolutionIso _ _ ψ hT).hom)
+  obtain ⟨fQ, hfQ⟩ := CategoryTheory.Functor.exists_Q_map_eq W.property
+    (eM.hom ≫ (CategoryTheory.Functor.twistResolutionIso _ _ ψ hT).hom)
   have hfQiso : IsIso (DerivedCategory.Q.map fQ) := by
     rw [hfQ]
     infer_instance
   have : QuasiIso fQ := (DerivedCategory.isIso_Q_map_iff_quasiIso _ fQ).1 hfQiso
   have hgf : DerivedCategory.Q.map (g ≫ fQ) = DerivedCategory.Q.map (fQ ≫
-      (Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} R πb)
+      (CategoryTheory.Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} R πb)
         (etaleModuleDirectImage.{u, 0} R hb) (etaleModuleGlobalSections.{u, 0} R (Spec (.of kbar)))
         (etaleModuleDirectImageComp.{u, 0} R πb hb hb
           (geometricFrobeniusBaseChange_comp_toBase (Over.mk j.toBase) kbar p q hcard).symm)
         T gT).hom) := by
     rw [Functor.map_comp, Functor.map_comp, hg, hfQ, Category.assoc, Category.assoc,
       Iso.inv_hom_id_assoc]
-    change eM.hom ≫ DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo _ _ _ _ _ _) ≫ _ = _
+    change eM.hom ≫ DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo _ _ _ _ _ _) ≫ _ = _
     rw [hR, Category.assoc]
   -- the `S` side
   let μ := compactSupportRestrictedComplexCoefficientIso Ψ f j kbar K
@@ -326,9 +326,9 @@ theorem exists_iso_compactSupport_coefficientChange
       Ψ).mapCochainComplexPlus.map ψ
   have hΨψ : QuasiIso ((sheafCompose (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology
       Ψ).mapCochainComplexPlus.map ψ).hom :=
-    Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic
+    CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic
       (sheafCompose (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology Ψ) ψ.hom
-      C.property T.property hA1 fun n => Functor.rightAcyclic_of_injective _ _
+      C.property T.property hA1 fun n => CategoryTheory.Functor.rightAcyclic_of_injective _ _
   have hμ : QuasiIso μ.hom.hom := by
     have : IsIso μ.hom.hom := Functor.map_isIso (ObjectProperty.ι _) μ.hom
     infer_instance
@@ -336,14 +336,14 @@ theorem exists_iso_compactSupport_coefficientChange
     change QuasiIso (μ.hom.hom ≫ ((sheafCompose (fieldBaseChange (Over.mk j.toBase)
       kbar).smallEtaleTopology Ψ).mapCochainComplexPlus.map ψ).hom)
     infer_instance
-  have h₁S : ∀ n, (etaleModuleDirectImage.{u, 0} S hb).rightAcyclic
+  have h₁S : ∀ n, (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, 0} S hb)
       (((sheafCompose (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology
-        Ψ).mapCochainComplexPlus.obj T).obj.X n) := fun n =>
+        Ψ).mapCochainComplexPlus.obj T).obj.X n)) := fun n =>
     rightAcyclic_directImage_of_isAcyclicEverywhere _ _ (hA2 _ (hT n))
-  have h₂S : ∀ n, (etaleModuleGlobalSections.{u, 0} S (Spec (.of kbar))).rightAcyclic
+  have h₂S : ∀ n, (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} S (Spec (.of kbar)))
       ((etaleModuleDirectImage.{u, 0} S hb).obj
         (((sheafCompose (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology
-          Ψ).mapCochainComplexPlus.obj T).obj.X n)) :=
+          Ψ).mapCochainComplexPlus.obj T).obj.X n))) :=
     fun n => rightAcyclic_globalSections_of_isAcyclicEverywhere _
       (IsAcyclicEverywhere.directImage hb (hA2 _ (hT n)))
   let gS : (sheafCompose (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology
@@ -361,7 +361,7 @@ theorem exists_iso_compactSupport_coefficientChange
     have hinj : ∀ n, Injective
         (((etaleModuleDirectImage.{u, 0} R πb).mapCochainComplexPlus.obj T).obj.X n) := fun n =>
       (etaleModuleDirectImage.{u, 0} R πb).injective_obj_of_injective (hT n)
-    have h' := Functor.Q_map_mapHomologicalComplex_eq_of_injective
+    have h' := CategoryTheory.Functor.Q_map_mapHomologicalComplex_eq_of_injective
       (sheafCompose (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology Ψ)
       ((etaleModuleDirectImage.{u, 0} R πb).mapCochainComplexPlus.obj T).property
       (a := (compactSupportTwist f j kbar p q hcard R K ≫
@@ -409,20 +409,20 @@ theorem exists_iso_compactSupport_coefficientChange
     exact (congrArg DerivedCategory.Q.map ha).trans ((DerivedCategory.Q.map_comp _ _).trans
       ((congrArg (_ ≫ ·) h').trans ((DerivedCategory.Q.map_comp _ _).symm.trans
         (congrArg DerivedCategory.Q.map hb).symm)))
-  have hS := Functor.twistAcyclicResolutionIso_hom_comp (etaleModuleDirectImage.{u, 0} S πb)
+  have hS := CategoryTheory.Functor.twistAcyclicResolutionIso_hom_comp (etaleModuleDirectImage.{u, 0} S πb)
     (etaleModuleDirectImage.{u, 0} S hb) (etaleModuleGlobalSections.{u, 0} S (Spec (.of kbar)))
     (etaleModuleDirectImageComp.{u, 0} S πb hb hb
       (geometricFrobeniusBaseChange_comp_toBase (Over.mk j.toBase) kbar p q hcard).symm)
     ψS h₁S h₂S _ gS hgS
   have hΨf : QuasiIso ((Ψ.mapHomologicalComplex _).map fQ) :=
-    Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic Ψ fQ hQ W.property hA3
-      fun n => Functor.rightAcyclic_of_injective _ _
-  have h3 := Functor.Q_map_mapHomologicalComplex_eq_of_injective Ψ W.property hgf
+    CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic Ψ fQ hQ W.property hA3
+      fun n => CategoryTheory.Functor.rightAcyclic_of_injective _ _
+  have h3 := CategoryTheory.Functor.Q_map_mapHomologicalComplex_eq_of_injective Ψ W.property hgf
   let N := (etaleModuleDirectImage.{u, 0} R hb).mapCochainComplexPlus.obj T
   let νC := (NatIso.mapHomologicalComplex (globalSectionsCoefficientIso Ψ (Spec (.of kbar)))
     (ComplexShape.up ℤ)).app N.obj
   let x := ((etaleModuleDirectImage.{u, 0} R hb).mapCochainComplexPlus.map gT ≫
-    Functor.twistCompMap (etaleModuleDirectImage.{u, 0} R πb) (etaleModuleDirectImage.{u, 0} R hb)
+    CategoryTheory.Functor.twistCompMap (etaleModuleDirectImage.{u, 0} R πb) (etaleModuleDirectImage.{u, 0} R hb)
       (etaleModuleDirectImageComp.{u, 0} R πb hb hb
         (geometricFrobeniusBaseChange_comp_toBase (Over.mk j.toBase) kbar p q hcard).symm) T).hom
   have hν := (NatIso.mapHomologicalComplex (globalSectionsCoefficientIso Ψ (Spec (.of kbar)))
@@ -442,14 +442,14 @@ theorem exists_iso_compactSupport_coefficientChange
   rw [Functor.map_comp, Functor.map_comp] at e₂
   have e₃ : DerivedCategory.Q.map (((sheafCompose (Spec (.of kbar)).smallEtaleTopology Ψ ⋙
         etaleModuleGlobalSections.{u, 0} S (Spec (.of kbar))).mapHomologicalComplex _).map x) ≫
-      (Functor.twistAcyclicResolutionIso _ _ ψS h₁S h₂S).inv =
-      (Functor.twistAcyclicResolutionIso _ _ ψS h₁S h₂S).inv ≫
+      (CategoryTheory.Functor.twistAcyclicResolutionIso _ _ ψS h₁S h₂S).inv =
+      (CategoryTheory.Functor.twistAcyclicResolutionIso _ _ ψS h₁S h₂S).inv ≫
         DerivedCategory.Plus.ι.map (canonicalCompactSupportFrobenius.{u, 0} S f j kbar p q
           hcard ((sheafCompose X.smallEtaleTopology Ψ).mapCochainComplexPlus.obj K)) := by
     rw [canonicalCompactSupportFrobenius, frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo]
     exact hS'.symm
   exact ⟨asIso (DerivedCategory.Q.map ((Ψ.mapHomologicalComplex _).map fQ)) ≪≫
-    (DerivedCategory.Q.mapIso νC).symm ≪≫ (Functor.twistAcyclicResolutionIso _ _ ψS h₁S h₂S).symm,
+    (DerivedCategory.Q.mapIso νC).symm ≪≫ (CategoryTheory.Functor.twistAcyclicResolutionIso _ _ ψS h₁S h₂S).symm,
     ((CommSq.mk e₁.symm).horiz_comp ((CommSq.mk e₂).horiz_comp (CommSq.mk e₃.symm))).w.symm⟩
 
 end Frobenius

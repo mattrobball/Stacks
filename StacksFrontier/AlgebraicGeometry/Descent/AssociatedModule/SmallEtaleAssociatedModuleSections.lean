@@ -58,15 +58,17 @@ instances in scope and needs no packaging. That is
 * [Stacks Project, Tag 03FH](https://stacks.math.columbia.edu/tag/03FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 070S for the small étale site of `S`.** The associated module `𝓕^a` of a
 quasi-coherent `𝒪_S`-module `𝓕` is the étale sheafification of the pullback-sections presheaf
@@ -89,3 +91,4 @@ public noncomputable def associatedModuleIsoSections (F : S.Modules) [F.IsQuasic
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

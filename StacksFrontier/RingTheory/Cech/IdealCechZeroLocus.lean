@@ -190,7 +190,7 @@ respects that identification is a map over `M`.
 
 This generalizes `Stacks.IdealCechComplex.extendMap_cechRestrict_comp_augmentation` from the
 restriction to an ordered subfamily to an arbitrary comparison map. -/
-theorem extendMap_comp_augmentation (u : Cech.cechComplex f M ⟶ Cech.cechComplex g M)
+theorem extendMap_comp_augmentation (u : Root.Cech.cechComplex f M ⟶ Root.Cech.cechComplex g M)
     (hu : u.f 0 ≫ (cechZeroIso g M).hom = (cechZeroIso f M).hom) :
     HomologicalComplex.extendMap u ComplexShape.embeddingUpNat ≫
         extendedCechAugmentation g M =

@@ -30,21 +30,23 @@ genus is `AlgebraicGeometry.genus`, and the degree is `AlgebraicGeometry.inverti
 * [Stacks Project, Tag 0AYR](https://stacks.math.columbia.edu/tag/0AYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Let `X` be a proper curve over a field `k` with `H⁰(X, 𝒪_X) = k`. If `X` has genus `0`, then
 every invertible `𝒪_X`-module `ℒ` of degree `0` is trivial. -/
 @[stacks 0C6M]
 public theorem isTrivial_of_genus_eq_zero_of_invertibleCurveDegree_eq_zero [IsCurve k f]
-    [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
+    [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hgenus : genus f = 0)
     (hdeg : invertibleCurveDegree k f
@@ -78,3 +80,4 @@ public theorem isTrivial_of_genus_eq_zero_of_invertibleCurveDegree_eq_zero [IsCu
 end AlgebraicGeometry
 
 end
+end Stacks

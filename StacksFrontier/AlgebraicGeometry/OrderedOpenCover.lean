@@ -48,15 +48,17 @@ limit of `Mor(V, X)` over the quasi-compact opens `V ⊆ T`.
 * [Stacks Project, Tag 01NC](https://stacks.math.columbia.edu/tag/01NC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u v
 
-variable {T : Scheme.{u}} {s : Type v} [Preorder s] (U : s → T.Opens) (hU : IsOpenCover U)
+variable {T : AlgebraicGeometry.Scheme.{u}} {s : Type v} [Preorder s] (U : s → T.Opens) (hU : IsOpenCover U)
 
 /-- An ordered family of opens covering `T`, read as an open cover of `T`. -/
 def orderedOpenCover : T.OpenCover := T.openCoverOfIsOpenCover U hU
@@ -71,14 +73,14 @@ two members is covered by members below both, which is local directedness. -/
 def locallyDirectedOrderedOpenCover (hle : ∀ i j : s, i ≤ j ↔ U i ≤ U j)
     (hbasis : Opens.IsBasis (Set.range U)) :
     (orderedOpenCover U hU).LocallyDirected :=
-  Cover.LocallyDirected.ofIsBasisOpensRange
+  AlgebraicGeometry.Scheme.Cover.LocallyDirected.ofIsBasisOpensRange
     (fun {i j} => by
       change (i : s) ≤ (j : s) ↔ ((U i).ι).opensRange ≤ ((U j).ι).opensRange
-      rw [Scheme.Opens.opensRange_ι, Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       exact hle i j)
     (by
       change Opens.IsBasis (Set.range fun i : s => ((U i).ι).opensRange)
-      simpa [Scheme.Opens.opensRange_ι] using hbasis)
+      simpa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using hbasis)
 
 variable (hle : ∀ i j : s, i ≤ j ↔ U i ≤ U j) (hbasis : Opens.IsBasis (Set.range U))
 
@@ -90,13 +92,13 @@ theorem trans_orderedOpenCover {i j : s} (hij : i ⟶ j) :
     letI := locallyDirectedOrderedOpenCover U hU hle hbasis
     (orderedOpenCover U hU).trans hij = T.homOfLE ((hle i j).mp (leOfHom hij)) := by
   let _ := locallyDirectedOrderedOpenCover U hU hle hbasis
-  exact (IsOpenImmersion.lift_uniq _ _ _ _ (Scheme.homOfLE_ι _ _)).symm
+  exact (AlgebraicGeometry.IsOpenImmersion.lift_uniq _ _ _ _ (AlgebraicGeometry.Scheme.homOfLE_ι _ _)).symm
 
 include hU hle hbasis in
 /-- **Morphisms out of `T` are the limit of the morphisms out of the members.** A family of
 morphisms `g i : U i ⟶ X` which is compatible with the inclusions `U i ≤ U j` is the family of
 restrictions of a unique morphism `T ⟶ X`. -/
-theorem existsUnique_hom_of_compatible {X : Scheme.{u}} (g : ∀ i, (U i).toScheme ⟶ X)
+theorem existsUnique_hom_of_compatible {X : AlgebraicGeometry.Scheme.{u}} (g : ∀ i, (U i).toScheme ⟶ X)
     (hg : ∀ (i j : s) (h : U i ≤ U j), T.homOfLE h ≫ g j = g i) :
     ∃! f : T ⟶ X, ∀ i, (U i).ι ≫ f = g i := by
   let _ := locallyDirectedOrderedOpenCover U hU hle hbasis
@@ -120,7 +122,7 @@ abbrev CompactOpens : Type u := {V : T.Opens // IsCompact (V : Set T)}
 /-- **The quasi-compact opens form a basis** of the topology of a scheme: the affine opens do, and
 an affine open is quasi-compact. -/
 theorem isBasis_range_compactOpens :
-    Opens.IsBasis (Set.range fun V : T.CompactOpens => (V : T.Opens)) := by
+    Opens.IsBasis (Set.range fun V : (AlgebraicGeometry.Scheme.CompactOpens T) => (V : T.Opens)) := by
   rw [Opens.isBasis_iff_nbhd]
   intro V x hx
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
@@ -129,7 +131,7 @@ theorem isBasis_range_compactOpens :
 
 /-- **The quasi-compact opens cover a scheme**, since the affine opens do. -/
 theorem isOpenCover_compactOpens :
-    IsOpenCover (fun V : T.CompactOpens => (V : T.Opens)) := by
+    IsOpenCover (fun V : (AlgebraicGeometry.Scheme.CompactOpens T) => (V : T.Opens)) := by
   refine top_le_iff.mp fun x _ => ?_
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := T.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ x) isOpen_univ
@@ -138,13 +140,13 @@ theorem isOpenCover_compactOpens :
 /-- **`Mor(T, X) = lim_{V ⊆ T quasi-compact open} Mor(V, X)`.** A family of morphisms out of the
 quasi-compact opens of `T`, compatible with the inclusions between them, is the family of
 restrictions of a unique morphism out of `T`. -/
-theorem existsUnique_hom_of_compatible_compactOpens {X : Scheme.{u}}
+theorem existsUnique_hom_of_compatible_compactOpens {X : AlgebraicGeometry.Scheme.{u}}
     (g : ∀ V : T.Opens, IsCompact (V : Set T) → (V.toScheme ⟶ X))
     (hg : ∀ (V W : T.Opens) (hV : IsCompact (V : Set T)) (hW : IsCompact (W : Set T))
       (h : V ≤ W), T.homOfLE h ≫ g W hW = g V hV) :
     ∃! f : T ⟶ X, ∀ (V : T.Opens) (hV : IsCompact (V : Set T)), V.ι ≫ f = g V hV := by
   obtain ⟨f, hf, huniq⟩ := existsUnique_hom_of_compatible
-    (U := fun V : T.CompactOpens => (V : T.Opens)) (isOpenCover_compactOpens T)
+    (U := fun V : (AlgebraicGeometry.Scheme.CompactOpens T) => (V : T.Opens)) (isOpenCover_compactOpens T)
     (fun _ _ => Subtype.coe_le_coe.symm) (isBasis_range_compactOpens T)
     (fun V => g V.val V.property) fun V W h => hg _ _ V.property W.property h
   exact ⟨f, fun V hV => hf ⟨V, hV⟩, fun f' hf' => huniq f' fun V => hf' V.val V.property⟩
@@ -152,3 +154,4 @@ theorem existsUnique_hom_of_compatible_compactOpens {X : Scheme.{u}}
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

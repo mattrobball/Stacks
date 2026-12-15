@@ -48,7 +48,7 @@ theorem ext_mk₀_zsmul {A B : 𝒞} (f : A ⟶ B) (m : ℤ) : Ext.mk₀ (m • 
   rw [ext_mk₀_eq_addEquiv₀_symm, ext_mk₀_eq_addEquiv₀_symm, map_zsmul]
 
 /-- The composition of `Ext` classes is `ℤ`-linear in the second variable. -/
-theorem ext_comp_zsmul {A B D : 𝒞} {a b c : ℕ} (x : Ext A B a) (y : Ext B D b) (h : a + b = c)
+theorem ext_comp_zsmul {A B D : 𝒞} {a b c : ℕ} (x : Abelian.Ext A B a) (y : Abelian.Ext B D b) (h : a + b = c)
     (m : ℤ) : x.comp (m • y) h = m • x.comp y h :=
   map_zsmul (Ext.bilinearComp A B D a b c h x) m y
 
@@ -84,7 +84,7 @@ theorem map_restriction_extForgetSheafH {FX : Sheaf X.smallEtaleTopology AddComm
           (etaleModuleUnderlyingAbelianConstantMap (ZMod n) X ≫ ιX) ≫ κ =
       w • (etaleModuleUnderlyingAbelianConstantMap (ZMod n) Y ≫ ιY))
     {i : ℕ}
-    (e : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod n) X.smallEtaleTopology)
+    (e : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod n) X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod n) X.smallEtaleTopology) i) :
     Sheaf.H.map κ i (etaleCohomologyRestrictionMap.{u, 0, u + 1} g FX i
         (Sheaf.H.map ιX i (extForgetSheafH (ZMod n) X _ i e))) =
@@ -172,7 +172,7 @@ theorem sheafH_equiv₀_mk₀_eq_app {Y : Scheme.{u}}
     Sheaf.H.equiv₀ F hT (Ext.mk₀ f) = f.hom.app (Opposite.op T)
       ((toSheafify Y.smallEtaleTopology ((Functor.const Y.Etaleᵒᵖ).obj
         (AddCommGrpCat.of (ULift.{u + 1} ℤ)))).app (Opposite.op T) (ULift.up 1)) := by
-  rw [Sheaf.H.equiv₀_mk₀]
+  rw [CategoryTheory.Sheaf.H.equiv₀_mk₀]
   rfl
 
 variable {k : Type u} [Field k] {n : ℕ} {ζ : k} (hζ : IsPrimitiveRoot ζ n) (hn : n ≠ 0)
@@ -329,7 +329,7 @@ theorem rootsOfUnityPullbackMap_extForgetSheafH {X Y : Scheme.{u}} (fX : X ⟶ S
     (hg : g ≫ fX = fY ≫ Spec.map (CommRingCat.ofHom τ)) (hτ : τ ζ = ζ ^ w)
     [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})] {i : ℕ}
-    (e : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod n) X.smallEtaleTopology)
+    (e : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod n) X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod n) X.smallEtaleTopology) i) :
     rootsOfUnityPullbackMap.{u, 0, u + 1} g n i
         (Sheaf.H.map (Stacks.Kummer.etaleModuleConstantUnderlyingIso fX hζ hn).hom i

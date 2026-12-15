@@ -86,7 +86,7 @@ include hf in
 /-- Along a closed embedding `f`, every open neighbourhood of a point of the range in an open
 `U` of the target contains the image-side open of a given open of the source: the open `W` of
 `X` lying in `f⁻¹ U` is `f⁻¹ V` for an open `V ≤ U` of `Y`. -/
-theorem _root_.TopologicalSpace.Opens.exists_map_obj_eq_of_isClosedEmbedding (U : Opens Y)
+theorem _root_.Stacks.TopologicalSpace.Opens.exists_map_obj_eq_of_isClosedEmbedding (U : Opens Y)
     (W : Opens X) (hW : W ≤ (Opens.map f).obj U) :
     ∃ V : Opens Y, V ≤ U ∧ (Opens.map f).obj V = W := by
   obtain ⟨W', hW'o, hW'⟩ := hf.isInducing.isOpen_iff.1 W.isOpen
@@ -99,21 +99,21 @@ theorem _root_.TopologicalSpace.Opens.exists_map_obj_eq_of_isClosedEmbedding (U 
 include hf in
 /-- The open complement of the closed range of a closed embedding, cut down to `U`, has empty
 inverse image. -/
-theorem _root_.TopologicalSpace.Opens.map_obj_inf_compl_range_eq_bot (U : Opens Y) :
+theorem _root_.Stacks.TopologicalSpace.Opens.map_obj_inf_compl_range_eq_bot (U : Opens Y) :
     (Opens.map f).obj (⟨(Set.range f)ᶜ, hf.isClosed_range.isOpen_compl⟩ ⊓ U) = ⊥ := by
   ext x
   simp
 
 /-- A sieve covering `f⁻¹ U` contains, around a point of `f⁻¹ U`, the pullback of an open
 `V ≤ U` of `Y` containing the image of that point. -/
-private theorem exists_map_mem_sieve_of_isClosedEmbedding (f : X ⟶ Y)
+private theorem _root_.Stacks.CategoryTheory.Presheaf.exists_map_mem_sieve_of_isClosedEmbedding (f : X ⟶ Y)
     (hf : Topology.IsClosedEmbedding f) (U : Opens Y)
     (S : Sieve ((Opens.map f).obj U))
     (hS : S ∈ Opens.grothendieckTopology X ((Opens.map f).obj U)) (x : X) (hx : f x ∈ U) :
     ∃ V : Opens Y, ∃ h : V ⟶ U, S ((Opens.map f).map h) ∧ f x ∈ V := by
   obtain ⟨W, g, hg, hxW⟩ := (Opens.mem_grothendieckTopology _).1 hS x hx
   obtain ⟨V, hVU, hVW⟩ :=
-    TopologicalSpace.Opens.exists_map_obj_eq_of_isClosedEmbedding f hf U W (leOfHom g)
+    Stacks.TopologicalSpace.Opens.exists_map_obj_eq_of_isClosedEmbedding f hf U W (leOfHom g)
   refine ⟨V, homOfLE hVU, ?_, show x ∈ (Opens.map f).obj V from hVW ▸ hxW⟩
   have h := S.downward_closed hg (eqToHom hVW)
   rwa [Subsingleton.elim (eqToHom hVW ≫ g) ((Opens.map f).map (homOfLE hVU))] at h
@@ -125,7 +125,7 @@ covering of the empty open of `X` comes from no covering of a nonempty open disj
 range — so `Presheaf.isLocallySurjective_whisker` does not apply. Off the range one needs
 instead that the morphism is surjective over the empty open, which holds for every morphism into
 a sheaf of abelian groups. -/
-theorem isLocallySurjective_whiskerLeft_opensMap_of_isClosedEmbedding
+theorem _root_.Stacks.CategoryTheory.Presheaf.isLocallySurjective_whiskerLeft_opensMap_of_isClosedEmbedding
     [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) φ]
     (hbot : ∀ W : Opens X, W = ⊥ → ∀ s : ToType (F'.obj (op W)), ∃ t, φ.app (op W) t = s) :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology Y)
@@ -136,18 +136,18 @@ theorem isLocallySurjective_whiskerLeft_opensMap_of_isClosedEmbedding
   intro y hy
   by_cases hyr : y ∈ Set.range f
   · obtain ⟨x, rfl⟩ := hyr
-    exact exists_map_mem_sieve_of_isClosedEmbedding f hf U _
+    exact Stacks.CategoryTheory.Presheaf.exists_map_mem_sieve_of_isClosedEmbedding f hf U _
       (Presheaf.imageSieve_mem (Opens.grothendieckTopology X) φ s) x hy
   · refine ⟨⟨(Set.range f)ᶜ, hf.isClosed_range.isOpen_compl⟩ ⊓ U, homOfLE inf_le_right, ?_,
       ⟨hyr, hy⟩⟩
-    exact hbot _ (TopologicalSpace.Opens.map_obj_inf_compl_range_eq_bot f hf U) _
+    exact hbot _ (Stacks.TopologicalSpace.Opens.map_obj_inf_compl_range_eq_bot f hf U) _
 
 include hf in
 /-- **Pulling a locally injective morphism of presheaves back along a closed embedding.** As for
 `isLocallySurjective_whiskerLeft_opensMap_of_isClosedEmbedding`, off the range one needs instead
 that the source has at most one section over the empty open, which holds for every presheaf of
 modules over a sheaf of rings. -/
-theorem isLocallyInjective_whiskerLeft_opensMap_of_isClosedEmbedding
+theorem _root_.Stacks.CategoryTheory.Presheaf.isLocallyInjective_whiskerLeft_opensMap_of_isClosedEmbedding
     [Presheaf.IsLocallyInjective (Opens.grothendieckTopology X) φ]
     (hbot : ∀ W : Opens X, W = ⊥ → ∀ s t : ToType (F.obj (op W)), s = t) :
     Presheaf.IsLocallyInjective (Opens.grothendieckTopology Y)
@@ -158,22 +158,22 @@ theorem isLocallyInjective_whiskerLeft_opensMap_of_isClosedEmbedding
   intro y hy
   by_cases hyr : y ∈ Set.range f
   · obtain ⟨x, rfl⟩ := hyr
-    exact exists_map_mem_sieve_of_isClosedEmbedding f hf U.unop _
+    exact Stacks.CategoryTheory.Presheaf.exists_map_mem_sieve_of_isClosedEmbedding f hf U.unop _
       (Presheaf.equalizerSieve_mem (Opens.grothendieckTopology X) φ s t hst) x hy
   · refine ⟨⟨(Set.range f)ᶜ, hf.isClosed_range.isOpen_compl⟩ ⊓ U.unop, homOfLE inf_le_right, ?_,
       ⟨hyr, hy⟩⟩
-    exact hbot _ (TopologicalSpace.Opens.map_obj_inf_compl_range_eq_bot f hf U.unop) _ _
+    exact hbot _ (Stacks.TopologicalSpace.Opens.map_obj_inf_compl_range_eq_bot f hf U.unop) _ _
 
 include hf in
 /-- `isLocallySurjective_whiskerLeft_opensMap_of_isClosedEmbedding` for a morphism into a sheaf
 of abelian groups, which has a single section over the empty open. -/
-theorem isLocallySurjective_whiskerLeft_opensMap_of_isSheaf
+theorem _root_.Stacks.CategoryTheory.Presheaf.isLocallySurjective_whiskerLeft_opensMap_of_isSheaf
     {F F' : (Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u}} (φ : F ⟶ F')
     [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) φ]
     (hF' : Presheaf.IsSheaf (Opens.grothendieckTopology X) F') :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology Y)
       (Functor.whiskerLeft (Opens.map f).op φ) := by
-  refine isLocallySurjective_whiskerLeft_opensMap_of_isClosedEmbedding f hf φ ?_
+  refine Stacks.CategoryTheory.Presheaf.isLocallySurjective_whiskerLeft_opensMap_of_isClosedEmbedding f hf φ ?_
   rintro W rfl s
   refine ⟨0, ?_⟩
   exact (AddCommGrpCat.subsingleton_of_isZero
@@ -194,30 +194,30 @@ variable {X Y : TopCat.{u}} (f : X ⟶ Y) (hf : Topology.IsClosedEmbedding f)
 include hf in
 /-- The pushed-forward sheafification unit along a closed embedding is locally injective. -/
 theorem isLocallyInjective_pushforwardToSheafify_of_isClosedEmbedding
-    (P : PresheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp).obj) :
+    (P : PresheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp).obj) :
     Presheaf.IsLocallyInjective (Opens.grothendieckTopology Y)
       (pushforwardToSheafify.{u} (Opens.grothendieckTopology Y) (Opens.map f)
-        (toRingCat (Opens.grothendieckTopology X) Osharp) P) := by
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp) P) := by
   rw [pushforwardToSheafify_eq]
-  refine Presheaf.isLocallyInjective_whiskerLeft_opensMap_of_isClosedEmbedding f hf _ ?_
+  refine CategoryTheory.Presheaf.isLocallyInjective_whiskerLeft_opensMap_of_isClosedEmbedding f hf _ ?_
   rintro W rfl s t
   have : Subsingleton (Osharp.obj.obj (op ⊥)) :=
     CommRingCat.subsingleton_of_isTerminal (TopCat.Sheaf.isTerminalOfEmpty Osharp)
-  have : Subsingleton ((toRingCat (Opens.grothendieckTopology X) Osharp).obj.obj (op ⊥)) :=
+  have : Subsingleton ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp).obj.obj (op ⊥)) :=
     ‹Subsingleton (Osharp.obj.obj (op ⊥))›
   have : Subsingleton (P.obj (op ⊥)) :=
-    Module.subsingleton ((toRingCat (Opens.grothendieckTopology X) Osharp).obj.obj (op ⊥)) _
+    Module.subsingleton ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp).obj.obj (op ⊥)) _
   exact Subsingleton.elim (α := P.obj (op ⊥)) s t
 
 include hf in
 /-- The pushed-forward sheafification unit along a closed embedding is locally surjective. -/
 theorem isLocallySurjective_pushforwardToSheafify_of_isClosedEmbedding
-    (P : PresheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp).obj) :
+    (P : PresheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp).obj) :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology Y)
       (pushforwardToSheafify.{u} (Opens.grothendieckTopology Y) (Opens.map f)
-        (toRingCat (Opens.grothendieckTopology X) Osharp) P) := by
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp) P) := by
   rw [pushforwardToSheafify_eq]
-  exact Presheaf.isLocallySurjective_whiskerLeft_opensMap_of_isSheaf f hf _
+  exact CategoryTheory.Presheaf.isLocallySurjective_whiskerLeft_opensMap_of_isSheaf f hf _
     ((presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).obj P.presheaf).property
 
 include hf in
@@ -226,9 +226,9 @@ embedding.** This is `Stacks.SheafOfModules.PushforwardSheafification.isIso_push
 for the functor `Opens.map f`, which is not cocontinuous; what replaces cocontinuity is that the
 structure sheaf, hence every module over it, has a single section over the empty open. -/
 theorem isIso_pushforwardSheafifyHom_of_isClosedEmbedding
-    (P : PresheafOfModules.{u} (toRingCat (Opens.grothendieckTopology X) Osharp).obj) :
+    (P : PresheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp).obj) :
     IsIso (pushforwardSheafifyHom.{u} (Opens.grothendieckTopology Y) (Opens.map f)
-      (toRingCat (Opens.grothendieckTopology X) Osharp) P) :=
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) Osharp) P) :=
   isIso_pushforwardSheafifyHom_of_isLocallyBijective _ _ _ P
     (isLocallyInjective_pushforwardToSheafify_of_isClosedEmbedding f hf Osharp P)
     (isLocallySurjective_pushforwardToSheafify_of_isClosedEmbedding f hf Osharp P)
@@ -245,7 +245,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- Restriction of scalars along `f` of the restriction along `g` is the restriction along any
 `h` with `f ≫ g = h`, by the identity on local sections. -/
-def restrictScalarsCompIso {R₁ R₂ R₃ : Sheaf J RingCat.{t}} (f : R₁ ⟶ R₂) (g : R₂ ⟶ R₃)
+def _root_.Stacks.Root.SheafOfModules.restrictScalarsCompIso {R₁ R₂ R₃ : Sheaf J RingCat.{t}} (f : R₁ ⟶ R₂) (g : R₂ ⟶ R₃)
     (h : R₁ ⟶ R₃) (hfg : f ≫ g = h) (M : SheafOfModules.{w} R₃) :
     (restrictScalars f).obj ((restrictScalars g).obj M) ≅ (restrictScalars h).obj M where
   hom := ⟨{ app X := (ModuleCat.restrictScalarsComp'App (f.hom.app X).hom (g.hom.app X).hom
@@ -259,7 +259,7 @@ def restrictScalarsCompIso {R₁ R₂ R₃ : Sheaf J RingCat.{t}} (f : R₁ ⟶ 
 
 /-- Restriction of scalars along `f` and then along `g` is the identity on sheaves of modules
 when `f ≫ g = 𝟙`, by the identity on local sections. -/
-def restrictScalarsCompIsoOfCompEqId {R S : Sheaf J RingCat.{t}} (f : R ⟶ S) (g : S ⟶ R)
+def _root_.Stacks.SheafOfModules.restrictScalarsCompIsoOfCompEqId {R S : Sheaf J RingCat.{t}} (f : R ⟶ S) (g : S ⟶ R)
     (hfg : f ≫ g = 𝟙 R) (M : SheafOfModules.{w} R) :
     (restrictScalars f).obj ((restrictScalars g).obj M) ≅ M where
   hom := ⟨{ app X := (ModuleCat.restrictScalarsComp'App (f.hom.app X).hom (g.hom.app X).hom
@@ -275,19 +275,19 @@ def restrictScalarsCompIsoOfCompEqId {R S : Sheaf J RingCat.{t}} (f : R ⟶ S) (
   hom_inv_id := by ext; rfl
   inv_hom_id := by ext; rfl
 
-open _root_.SheafOfModules.GradedAlgebra in
+open _root_.Stacks.SheafOfModules.GradedAlgebra in
 /-- **The universal property of an exterior algebra crosses an isomorphism of sheaves of rings**,
 in the direction which `SheafOfModules.GradedAlgebra.IsExteriorAlgebra.of_scalarRestrict` does
 not cover: restriction of scalars along an isomorphism `θ` carries an exterior algebra to an
 exterior algebra. It is `of_scalarRestrict` along `θ⁻¹`, once the twice-restricted algebra is
 identified with the original by the identity on local sections. -/
-theorem GradedAlgebra.IsExteriorAlgebra.scalarRestrict_of_iso {R S : Sheaf J RingCat.{t}}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.scalarRestrict_of_iso {R S : Sheaf J RingCat.{t}}
     (θ : S ≅ R)
-    {B : GradedAlgebra.{t, w} R} {M : SheafOfModules.{w} R} {gen : M ⟶ B.piece 1}
+    {B : Stacks.SheafOfModules.GradedAlgebra.{t, w} R} {M : SheafOfModules.{w} R} {gen : M ⟶ B.piece 1}
     (hB : IsExteriorAlgebra B gen) :
-    IsExteriorAlgebra (GradedAlgebra.scalarRestrict θ.hom B) (genScalarRestrict θ.hom gen) := by
-  let U : UnitalHom B (GradedAlgebra.scalarRestrict θ.inv (GradedAlgebra.scalarRestrict θ.hom B)) :=
-    { app n := (restrictScalarsCompIsoOfCompEqId θ.inv θ.hom θ.inv_hom_id (B.piece n)).inv
+    IsExteriorAlgebra (scalarRestrict θ.hom B) (genScalarRestrict θ.hom gen) := by
+  let U : UnitalHom B (scalarRestrict θ.inv (scalarRestrict θ.hom B)) :=
+    { app n := (Stacks.SheafOfModules.restrictScalarsCompIsoOfCompEqId θ.inv θ.hom θ.inv_hom_id (B.piece n)).inv
       map_mul _ _ _ _ _ := rfl
       map_one _ := rfl }
   have : ∀ n, IsIso (U.app n) := fun n => Iso.isIso_inv _
@@ -295,7 +295,7 @@ theorem GradedAlgebra.IsExteriorAlgebra.scalarRestrict_of_iso {R S : Sheaf J Rin
     ((squareZero_scalarRestrict_iff θ.inv _).2 ((squareZero_scalarRestrict_iff θ.hom _).2 hB.1) :
       SquareZero (genScalarRestrict θ.inv (genScalarRestrict θ.hom gen)))
   have h2 : IsExteriorAlgebra _ _ := IsExteriorAlgebra.comp_iso h1
-    (restrictScalarsCompIsoOfCompEqId θ.inv θ.hom θ.inv_hom_id M).hom inferInstance
+    (Stacks.SheafOfModules.restrictScalarsCompIsoOfCompEqId θ.inv θ.hom θ.inv_hom_id M).hom inferInstance
   have : Presheaf.IsLocallySurjective J θ.inv.hom := inferInstance
   refine IsExteriorAlgebra.of_scalarRestrict θ.inv ?_
   convert h2 using 1
@@ -322,7 +322,7 @@ the sections of the structure sheaf over `U`. -/
 def idealKernelObj {T : _root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (J := Opens.grothendieckTopology Y.carrier) Y.sheaf)}
     (f : I.toSheafOfModules ⟶ T) (U : (Opens Y.carrier)ᵒᵖ) :
-    Submodule
+    _root_.Submodule
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Opens.grothendieckTopology Y.carrier)
         Y.sheaf).obj.obj U)
       ((_root_.SheafOfModules.unit
@@ -481,10 +481,10 @@ def quotientRingSheafIsoPushforward :
 /-- `𝒪_Y/𝓘 ≅ i_* 𝒪_X` read as sheaves of rings: the target is the ring sheaf over which the
 pushforward of sheaves of `𝒪_X`-modules along `Opens.map i.base` lives. -/
 def quotientRingSheafRingIso :
-    toRingCat (Opens.grothendieckTopology Y)
+    CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y)
         (Stacks.Sites.quotientRingSheaf.{u, u, u} (definingIdealOfHom i)) ≅
       pushforwardRingSheaf (Opens.grothendieckTopology Y) (Opens.map i.base)
-        (toRingCat (Opens.grothendieckTopology X) X.sheaf) :=
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf) :=
   (sheafCompose (Opens.grothendieckTopology Y) (forget₂ CommRingCat.{u} RingCat.{u})).mapIso
     (quotientRingSheafIsoPushforward i)
 
@@ -651,7 +651,7 @@ exact support is `𝒪_X` again. -/
       (@Stacks.AlgebraicGeometry.kernelQuotientIso_of_epi _ _ _ _ _ _
         (SheafOfModules.unitToPushforwardObjUnit
           (structureSheafHom (Stacks.Duality.closedQuotient i).i))
-        (Scheme.Modules.epi_unitToPushforwardObjUnit i)) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.epi_unitToPushforwardObjUnit i)) ≪≫
     ((Stacks.Duality.closedQuotient i).sheafHomPushforwardNatIso
       ((modulePullback (Stacks.Duality.closedQuotient i).i).obj (𝓘).toSheafOfModules)).app
       ((modulePushforward (Stacks.Duality.closedQuotient i).i).obj
@@ -676,37 +676,37 @@ sheaves.** If the normal sheaf `𝓗om(𝓘/𝓘², 𝒪_Y/𝓘)` of the definin
 theorem exists_exteriorAlgebra_pushforward_iso_of_iso
     (e : Stacks.Duality.normalSheafOfIdealSheaf Y.toRingedSpace (definingIdealOfHom i) ≅
       (modulePushforward (Stacks.Duality.closedQuotient i).i).obj (Stacks.Divisors.normalSheaf i)) :
-    ∃ (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
+    ∃ (A : Stacks.SheafOfModules.GradedAlgebra.{u, u}
         (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier)
           (Stacks.Sites.quotientRingSheaf.{u, u, u} (definingIdealOfHom i))))
       (ι : normalSheafQuotient (definingIdealOfHom i) ⟶ A.piece 1),
-      _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι ∧
+      Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι ∧
       ∀ n : ℤ, Nonempty
         ((_root_.SheafOfModules.restrictScalars
             (Stacks.Sites.quotientRingHom (definingIdealOfHom i))).obj (A.piece n) ≅
           (modulePushforward (Stacks.Duality.closedQuotient i).i).obj
-            (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) n)) := by
+            (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) n)) := by
   let : Sheaf.IsLocallySurjective (Stacks.Sites.quotientRingHom (definingIdealOfHom i)) :=
     Stacks.Sites.isLocallySurjective_quotientRingHom (definingIdealOfHom i)
   have (n : ℕ) : IsIso (pushforwardSheafifyHom (Opens.grothendieckTopology Y)
-      (Opens.map i.base) (toRingCat (Opens.grothendieckTopology X) X.sheaf)
-      (extPow n (Stacks.Divisors.normalSheaf i).val)) :=
+      (Opens.map i.base) (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)
+      (Stacks.PresheafOfModules.extPow n (Stacks.Divisors.normalSheaf i).val)) :=
     isIso_pushforwardSheafifyHom_of_isClosedEmbedding i.base i.isClosedEmbedding X.sheaf _
   have hP := SheafOfModules.ContinuousPushforward.isExteriorAlgebra_pushforward
     (Opens.grothendieckTopology Y)
     (Opens.map i.base) (Osharp := X.sheaf) (Stacks.Divisors.normalSheaf i)
-    (Scheme.Modules.exteriorAlgebra _) (Scheme.Modules.exteriorGenerator _)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
+    (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra _) (AlgebraicGeometry.Scheme.Modules.exteriorGenerator _)
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
   have hA := SheafOfModules.GradedAlgebra.IsExteriorAlgebra.scalarRestrict_of_iso
     (quotientRingSheafRingIso i) hP
-  let c := fun N => SheafOfModules.restrictScalarsCompIso _ _ _
+  let c := fun N => Root.SheafOfModules.restrictScalarsCompIso _ _ _
     (quotientRingHom_comp_quotientRingSheafRingIso_hom i)
     ((sheafPushforwardFunctor (Opens.grothendieckTopology Y) (Opens.map i.base)
-      (toRingCat (Opens.grothendieckTopology X) X.sheaf)).obj N)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)).obj N)
   let e' : normalSheafQuotient (definingIdealOfHom i) ≅
       (_root_.SheafOfModules.restrictScalars (quotientRingSheafRingIso i).hom).obj
         ((sheafPushforwardFunctor (Opens.grothendieckTopology Y) (Opens.map i.base)
-          (toRingCat (Opens.grothendieckTopology X) X.sheaf)).obj
+          (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)).obj
             (Stacks.Divisors.normalSheaf i)) :=
     (Stacks.SheafOfModules.ChangeOfRings.fullyFaithfulOfIsLocallySurjective
       (Stacks.Sites.quotientRingHom (definingIdealOfHom i))).preimageIso
@@ -716,7 +716,7 @@ theorem exists_exteriorAlgebra_pushforward_iso_of_iso
           (smul_normalSheaf_eq_zero (definingIdealOfHom i)) ≪≫ e ≪≫
         (c (Stacks.Divisors.normalSheaf i)).symm)
   exact ⟨_, e'.hom ≫ _, SheafOfModules.GradedAlgebra.IsExteriorAlgebra.comp_iso hA e'.hom
-    inferInstance, fun n => ⟨c (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) n)⟩⟩
+    inferInstance, fun n => ⟨c (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) n)⟩⟩
 
 /-- **The exterior algebra of the normal sheaf of a closed immersion, pushed forward.** For a
 closed immersion `i : X ⟶ Y` with defining ideal sheaf `𝓘`, there is an exterior algebra `A` over
@@ -724,17 +724,17 @@ closed immersion `i : X ⟶ Y` with defining ideal sheaf `𝓘`, there is an ext
 `𝒪_Y`, is the direct image `i_* ⋀ⁿ𝒩` of the `n`-th exterior power of the normal sheaf `𝒩` of
 `i`. -/
 theorem exists_exteriorAlgebra_pushforward_iso :
-    ∃ (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
+    ∃ (A : Stacks.SheafOfModules.GradedAlgebra.{u, u}
         (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier)
           (Stacks.Sites.quotientRingSheaf.{u, u, u} (definingIdealOfHom i))))
       (ι : normalSheafQuotient (definingIdealOfHom i) ⟶ A.piece 1),
-      _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι ∧
+      Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι ∧
       ∀ n : ℤ, Nonempty
         ((_root_.SheafOfModules.restrictScalars
             (Stacks.Sites.quotientRingHom (definingIdealOfHom i))).obj (A.piece n) ≅
           (RingedSpaceModuleAdjunction.modulePushforward
             (Stacks.Duality.closedQuotient i).i).obj
-            (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) n)) :=
+            (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) n)) :=
   exists_exteriorAlgebra_pushforward_iso_of_iso i (normalSheafOfIdealSheafIsoPushforward i)
 
 end Stacks.Duality.KoszulRegular

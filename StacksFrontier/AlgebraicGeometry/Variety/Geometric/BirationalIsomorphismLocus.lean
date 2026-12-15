@@ -61,17 +61,19 @@ that isomorphism spreads out to an open neighbourhood.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Topology
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace _root_.Topology
 open scoped TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A reduced scheme birational to an integral scheme is integral. -/
 theorem integral_of_reduced_birational_to_integral
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsReduced X] [IsIntegral Y]
-    (hf : IsBirational f) : IsIntegral X := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsIntegral Y]
+    (hf : IsBirational f) : AlgebraicGeometry.IsIntegral X := by
   have hηY : genericPoint Y ∈ genericPoints Y := by
     simp [genericPoints_eq_singleton]
   obtain ⟨η, hη, hmap⟩ := hf.bijOn.surjOn hηY
@@ -90,11 +92,11 @@ theorem integral_of_reduced_birational_to_integral
   have : IrreducibleSpace X := by
     have hI : IsIrreducible (Set.univ : Set X) := hdense ▸ isIrreducible_singleton.closure
     exact { isPreirreducible_univ := hI.2, toNonempty := ⟨hI.1.some⟩ }
-  exact isIntegral_of_irreducibleSpace_of_isReduced X
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced X
 
 /-- Generic points lying in the range of an open immersion remain generic in its source. -/
 private theorem genericPoints_preimage_of_isOpenImmersion
-    {X Y : Scheme.{u}} (i : X ⟶ Y) [IsOpenImmersion i]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion i]
     {x : X} (hx : i x ∈ genericPoints Y) : x ∈ genericPoints X := by
   have hmeet : (closure {i x} ∩ Set.range i).Nonempty :=
     ⟨i x, subset_closure (Set.mem_singleton _), ⟨x, rfl⟩⟩
@@ -106,10 +108,10 @@ private theorem genericPoints_preimage_of_isOpenImmersion
 
 /-- Birationality is preserved by restriction to an open in the target. -/
 theorem birational_morphismRestrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : IsBirational f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hf : IsBirational f)
     (U : Y.Opens) : IsBirational (f ∣_ U) := by
   let V := f ⁻¹ᵁ U
-  have hcomm : (f ∣_ U) ≫ U.ι = V.ι ≫ f := morphismRestrict_ι f U
+  have hcomm : (f ∣_ U) ≫ U.ι = V.ι ≫ f := AlgebraicGeometry.morphismRestrict_ι f U
   have hmap (z : V) : U.ι ((f ∣_ U) z) = f (V.ι z) := by
     have h := congrArg (fun g : V.toScheme ⟶ Y => g z) hcomm
     change U.ι ((f ∣_ U) z) = f (V.ι z) at h
@@ -139,12 +141,12 @@ theorem birational_morphismRestrict
     let z' : V := ⟨z, hzV⟩
     refine ⟨z', genericPoints_preimage_of_isOpenImmersion V.ι hz, ?_⟩
     apply U.ι.isOpenEmbedding.injective
-    simpa only [hmap z', z', Scheme.Opens.ι_apply] using hzy
+    simpa only [hmap z', z', AlgebraicGeometry.Scheme.Opens.ι_apply] using hzy
   · intro z hz
     have hfg : IsIso (f.stalkMap (V.ι z)) :=
       hf.isIso_stalkMap _ (AlgebraicGeometry.genericPoints_map_of_openImmersion V.ι hz)
     exact (MorphismProperty.arrow_mk_iso_iff (P := .isomorphisms _)
-      (morphismRestrictStalkMap f U z)).mpr hfg
+      (AlgebraicGeometry.morphismRestrictStalkMap f U z)).mpr hfg
 
 /-- A finite algebra inside the fraction field becomes equal to the base near a normal
 localization. -/
@@ -298,7 +300,7 @@ private theorem awayMap_bijective_of_awayMap_bijective
 
 /-- A birational morphism of integral schemes maps the generic point to the generic point, with
 an isomorphism on the stalk there. -/
-private theorem map_genericPoint_of_isBirational {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+private theorem map_genericPoint_of_isBirational {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (f : X ⟶ Y) (hf : IsBirational f) :
     f (genericPoint X) = genericPoint Y ∧ IsIso (f.stalkMap (genericPoint X)) := by
   have hη : genericPoint X ∈ genericPoints X := by simp [genericPoints_eq_singleton]
@@ -306,55 +308,55 @@ private theorem map_genericPoint_of_isBirational {X Y : Scheme.{u}} [IsIntegral 
     hf.bijOn.mapsTo hη, hf.isIso_stalkMap _ hη⟩
 
 /-- An affine open on which some germ is injective is integral. -/
-private theorem isIntegral_of_germ_injective {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) {x : X} {hx : x ∈ U} [IsDomain (X.presheaf.stalk x)]
-    (hinj : Function.Injective (X.presheaf.germ U x hx)) : IsIntegral U := by
+private theorem isIntegral_of_germ_injective {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} {hx : x ∈ U} [IsDomain (X.presheaf.stalk x)]
+    (hinj : Function.Injective (X.presheaf.germ U x hx)) : AlgebraicGeometry.IsIntegral U := by
   let : IsDomain Γ(X, U) := hinj.isDomain _
-  have : IsIntegral (Spec Γ(X, U)) := inferInstance
-  exact IsIntegral.of_isIso hU.isoSpec.inv
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec Γ(X, U)) := inferInstance
+  exact AlgebraicGeometry.IsIntegral.of_isIso hU.isoSpec.inv
 
 /-- The finite neighbourhood can be chosen affine and integral. -/
 private theorem exists_finite_integral_affine_neighbourhood
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsProper f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsProper f]
     (x : X) (hfinite : (f ⁻¹' {x}).Finite)
     [IsDomain (X.presheaf.stalk x)] :
-    ∃ U : X.Opens, x ∈ U ∧ IsAffineOpen U ∧ IsIntegral U ∧ IsFinite (f ∣_ U) := by
+    ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.IsAffineOpen U ∧ AlgebraicGeometry.IsIntegral U ∧ AlgebraicGeometry.IsFinite (f ∣_ U) := by
   obtain ⟨V, hxV, hfiniteV⟩ :=
-    exists_isFinite_morphismRestrict_of_finite_preimage_singleton f x hfinite
+    AlgebraicGeometry.exists_isFinite_morphismRestrict_of_finite_preimage_singleton f x hfinite
   obtain ⟨U, hxU, hU, hUV, hinj⟩ := X.exists_le_and_germ_injective x V hxV
   have heq : V.ι ''ᵁ (V.ι ⁻¹ᵁ U) = U := by
-    simp [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hUV]
-  have hfin : IsFinite (f ∣_ U) := by
-    let : IsFinite (f ∣_ V) := hfiniteV
-    let : MorphismProperty.RespectsIso (@IsFinite) := by
+    simp [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hUV]
+  have hfin : AlgebraicGeometry.IsFinite (f ∣_ U) := by
+    let : AlgebraicGeometry.IsFinite (f ∣_ V) := hfiniteV
+    let : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite) := by
       apply MorphismProperty.RespectsIso.mk
       · intro A B C e g hg
-        let : IsFinite g := hg
+        let : AlgebraicGeometry.IsFinite g := hg
         infer_instance
       · intro A B C e g hg
-        let : IsFinite g := hg
+        let : AlgebraicGeometry.IsFinite g := hg
         infer_instance
-    have hfin' : IsFinite ((f ∣_ V) ∣_ (V.ι ⁻¹ᵁ U)) :=
+    have hfin' : AlgebraicGeometry.IsFinite ((f ∣_ V) ∣_ (V.ι ⁻¹ᵁ U)) :=
       inferInstance
-    exact heq ▸ ((MorphismProperty.arrow_mk_iso_iff (P := @IsFinite)
-      (morphismRestrictRestrict f V (V.ι ⁻¹ᵁ U))).mp hfin')
+    exact heq ▸ ((MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsFinite)
+      (AlgebraicGeometry.morphismRestrictRestrict f V (V.ι ⁻¹ᵁ U))).mp hfin')
   exact ⟨U, hxU, hU, isIntegral_of_germ_injective hU hinj, hfin⟩
 
 /-- The generic stalk of an integral scheme is a fraction field of the sections on an
 affine open. -/
 private theorem isFractionRing_stalk_of_eq_genericPoint
-    (Z : Scheme.{u}) [IsIntegral Z] (W : Z.Opens) (hW : IsAffineOpen W)
+    (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] (W : Z.Opens) (hW : AlgebraicGeometry.IsAffineOpen W)
     [Nonempty W] (z : Z) (hzW : z ∈ W) (hz : z = genericPoint Z) :
     let : Algebra Γ(Z, W) (Z.presheaf.stalk z) :=
       (Z.presheaf.germ W z hzW).hom.toAlgebra
     IsFractionRing Γ(Z, W) (Z.presheaf.stalk z) := by
   subst z
-  exact functionField_isFractionRing_of_isAffineOpen Z W hW
+  exact AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Z W hW
 
 /-- A point with an open neighbourhood over which `f` is an isomorphism belongs to the
 greatest open over which `f` is an isomorphism. -/
 public theorem mem_maximal_isomorphism_open_of_exists_isIso_restrict
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens)
     (hU : IsGreatest { V : X.Opens | IsIso (f ∣_ V) } U) (x : X)
     (hx : ∃ V : X.Opens, x ∈ V ∧ IsIso (f ∣_ V)) :
     x ∈ U := by
@@ -367,22 +369,22 @@ is reduced. The morphism is an isomorphism over a neighbourhood of every point w
 is finite and whose local ring is a normal domain. -/
 @[stacks 0BFP "finite_fibre_normal", ega "III 4.4.9" "proper case"]
 public theorem exists_isIso_restrict_of_finite_fiber_of_normal
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsProper f] [IsReduced Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced Y]
     (hf : IsBirational f) (x : X) (hfinite : (f ⁻¹' {x}).Finite)
     [IsDomain (X.presheaf.stalk x)] [IsIntegrallyClosed (X.presheaf.stalk x)] :
     ∃ U : X.Opens, x ∈ U ∧ IsIso (f ∣_ U) := by
   obtain ⟨U, hxU, hAffine, hIntegral, hFinite⟩ :=
     exists_finite_integral_affine_neighbourhood f x hfinite
   let g := f ∣_ U
-  let : IsIntegral U := hIntegral
-  let : IsFinite g := hFinite
-  let : IsReduced (f ⁻¹ᵁ U) := inferInstance
+  let : AlgebraicGeometry.IsIntegral U := hIntegral
+  let : AlgebraicGeometry.IsFinite g := hFinite
+  let : AlgebraicGeometry.IsReduced (f ⁻¹ᵁ U) := inferInstance
   have hbir : IsBirational g := birational_morphismRestrict f hf U
-  let : IsIntegral (f ⁻¹ᵁ U) :=
+  let : AlgebraicGeometry.IsIntegral (f ⁻¹ᵁ U) :=
     integral_of_reduced_birational_to_integral g hbir
-  let : IsAffine U.toScheme := hAffine
+  let : AlgebraicGeometry.IsAffine U.toScheme := hAffine
   let T : U.toScheme.Opens := ⊤
-  have hT : IsAffineOpen T := isAffineOpen_top U.toScheme
+  have hT : AlgebraicGeometry.IsAffineOpen T := AlgebraicGeometry.isAffineOpen_top U.toScheme
   let xU : U.toScheme := ⟨x, hxU⟩
   have : IsIso (U.ι.stalkMap xU) := inferInstance
   let eStalk : (X.presheaf.stalk x) ≃+* (U.toScheme.presheaf.stalk xU) :=
@@ -400,11 +402,11 @@ public theorem exists_isIso_restrict_of_finite_fiber_of_normal
     IsIntegrallyClosed.of_equiv
       (IsLocalization.algEquiv p.primeCompl (U.toScheme.presheaf.stalk xU)
         (Localization.AtPrime p)).toRingEquiv
-  let : IsLocallyNoetherian U.toScheme := inferInstance
+  let : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := inferInstance
   let : IsNoetherianRing Γ(U.toScheme, T) :=
-    IsLocallyNoetherian.component_noetherian ⟨T, hT⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨T, hT⟩
   let V : (f ⁻¹ᵁ U).toScheme.Opens := g ⁻¹ᵁ T
-  have hV : IsAffineOpen V := hT.preimage g
+  have hV : AlgebraicGeometry.IsAffineOpen V := hT.preimage g
   have : Nonempty V := by
     simp [V, T]
   let A := Γ(U.toScheme, T)
@@ -452,7 +454,7 @@ public theorem exists_isIso_restrict_of_finite_fiber_of_normal
     rw [U.toScheme.mem_basicOpen r xU (by simp [T])]
     exact (IsLocalization.AtPrime.isUnit_to_map_iff
       (U.toScheme.presheaf.stalk xU) p r).mpr (by simpa using hr)
-  have hW : IsAffineOpen W := hT.basicOpen r
+  have hW : AlgebraicGeometry.IsAffineOpen W := hT.basicOpen r
   let : IsLocalization.Away r Γ(U.toScheme, W) := hT.isLocalization_basicOpen r
   let : IsLocalization.Away (g.app T r)
       Γ((f ⁻¹ᵁ U).toScheme, (f ⁻¹ᵁ U).toScheme.basicOpen (g.app T r)) :=
@@ -471,14 +473,14 @@ public theorem exists_isIso_restrict_of_finite_fiber_of_normal
       (ConcreteCategory.isIso_iff_bijective _).mpr hring'
     infer_instance
   have hIsoRestr : IsIso (g ∣_ W) :=
-    (isIso_morphismRestrict_iff_isIso_app g hW).mpr hApp
+    (AlgebraicGeometry.isIso_morphismRestrict_iff_isIso_app g hW).mpr hApp
   let W' : X.Opens := U.ι ''ᵁ W
   have hxW' : x ∈ W' := by
     change x ∈ U.ι ''ᵁ W
     exact ⟨xU, hxW, rfl⟩
   have hIsoFinal : IsIso (f ∣_ W') :=
     (MorphismProperty.arrow_mk_iso_iff (P := .isomorphisms _)
-      (morphismRestrictRestrict f U W)).mp hIsoRestr
+      (AlgebraicGeometry.morphismRestrictRestrict f U W)).mp hIsoRestr
   exact ⟨W', hxW', hIsoFinal⟩
 
 
@@ -486,9 +488,9 @@ public theorem exists_isIso_restrict_of_finite_fiber_of_normal
 neighbourhood. -/
 @[ega "IV 6.13.1" "special case"]
 private lemma exists_integral_affineOpen_of_isNormal_stalk
-    {X : Scheme.{u}} [IsNoetherian X] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (x : X)
     (hnormal : IsNormalRing (X.presheaf.stalk x)) :
-    ∃ (U : X.Opens) (_hx : x ∈ U), IsAffineOpen U ∧ IsIntegral U.toScheme := by
+    ∃ (U : X.Opens) (_hx : x ∈ U), AlgebraicGeometry.IsAffineOpen U ∧ AlgebraicGeometry.IsIntegral U.toScheme := by
   let : IsDomain (X.presheaf.stalk x) :=
     hnormal.of_isLocalRing.1
   obtain ⟨U, hx, hU, hinj⟩ :=
@@ -724,7 +726,7 @@ over which a proper birational morphism with reduced source is an isomorphism co
 normal point admitting a preimage at which the morphism is quasi-finite. -/
 @[stacks 0BFP "quasi_finite_point_normal", ega "III 4.4.9" "proper case"]
 public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
-    {X Y : Scheme.{u}} [IsNoetherian X] (f : Y ⟶ X) [IsProper f] [IsReduced Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced Y]
     (hf : IsBirational f) (U : X.Opens)
     (hU : IsGreatest { V : X.Opens | IsIso (f ∣_ V) } U) (x : X)
     (hnormal : IsNormalRing (X.presheaf.stalk x)) (y : Y) (hy : f y = x)
@@ -742,9 +744,9 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
   let y' : Y' := ⟨y, hyV⟩
   let x' : X' := g y'
   have hbir : IsBirational g := birational_morphismRestrict f hf W
-  let : IsIntegral X' := hWint
-  let : IsReduced Y' := inferInstance
-  let : IsIntegral Y' := integral_of_reduced_birational_to_integral g hbir
+  let : AlgebraicGeometry.IsIntegral X' := hWint
+  let : AlgebraicGeometry.IsReduced Y' := inferInstance
+  let : AlgebraicGeometry.IsIntegral Y' := integral_of_reduced_birational_to_integral g hbir
   have : IsIso (W.ι.stalkMap x') := inferInstance
   have : IsIso (V.ι.stalkMap y') := inferInstance
   let : IsLocalHom (f.stalkMap y).hom := inferInstance
@@ -768,12 +770,12 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
   let spY := (Y'.presheaf.stalkSpecializes (genericPoint_specializes y')).hom
   have hWpt : W.ι x' = x := by
     change ((f ∣_ W) y').val = x
-    rw [morphismRestrict_base_coe]
+    rw [AlgebraicGeometry.morphismRestrict_base_coe]
     change f y = x
     exact hy
   have hVpt : V.ι y' = y := rfl
   have hmorph : V.ι ≫ f = g ≫ W.ι := by
-    rw [morphismRestrict_ι f W]
+    rw [AlgebraicGeometry.morphismRestrict_ι f W]
   have hXeq : (V.ι ≫ f) y' = (g ≫ W.ι) y' :=
     congrArg (fun k : Y' ⟶ X => k y') hmorph
   have hgy : g y' = x' := by
@@ -824,8 +826,8 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
   let : IsIntegrallyClosed R :=
     hnormalR.of_isLocalRing.2
   have hft : fxy.EssFiniteType := by
-    let : LocallyOfFiniteType f := inferInstance
-    exact LocallyOfFiniteType.stalkMap f (V.ι y')
+    let : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
+    exact AlgebraicGeometry.LocallyOfFiniteType.stalkMap f (V.ι y')
   have hqf' : fxy.QuasiFinite := by
     change (f.stalkMap (V.ι y')).hom.QuasiFinite
     rw [hVpt]
@@ -838,8 +840,8 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
     apply IsFractionRing.injective S' KY
     apply eη.injective
     exact haa
-  have hresMap := Scheme.Hom.stalkMap_congr_hom (V.ι ≫ f) (g ≫ W.ι) hmorph y'
-  rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at hresMap
+  have hresMap := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (V.ι ≫ f) (g ≫ W.ι) hmorph y'
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hresMap
   have hmap : iV.comp fxy = gxy.comp iW := by
     dsimp [fxy, iV, iW, iVmap, iWmap, gxy, hgy]
     simpa [hVpt, hgy, ← CommRingCat.hom_comp] using
@@ -847,7 +849,7 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
   have hcomm : ∀ r, i (fxy r) = algebraMap R K r := by
     intro r
     let hmapSpec := (genericPoint_specializes y').map g.continuous
-    have hn := Scheme.Hom.stalkSpecializes_stalkMap g (genericPoint Y') y'
+    have hn := AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap g (genericPoint Y') y'
       (genericPoint_specializes y')
     let hgenRel := specializes_of_eq hgen
     let hleft := hgenRel.trans (genericPoint_specializes x')
@@ -918,22 +920,22 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
     refine ⟨gxy r, ?_⟩
     have hh := congrArg (fun q : R' →+* R' => q r) hphiS
     simpa [RingHom.comp_apply] using hh)
-  have : LocallyOfFiniteType g := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
   obtain ⟨O, hxO, s, hs, hsy, hphiEq⟩ :=
     exists_open_morphism_inducing_localHom_of_isReduced
       (𝟙 X') g x' x' y' (by simp) hgy phi hphi
       (by
         convert hphiS using 1 <;> simp [gxy, -CommRingCat.hom_comp]
         rfl) inferInstance
-      (show IsReduced X' from inferInstance)
+      (show AlgebraicGeometry.IsReduced X' from inferInstance)
       (by rw [irreducibleComponents_eq_singleton]; exact Set.finite_singleton _)
   have hs' : s ≫ g = O.ι := by simpa using hs
   have hsu (u : O.toScheme) : g (s u) = O.ι u := congrArg (fun t : O.toScheme ⟶ X' => t u) hs'
   let D := g ⁻¹ᵁ O
   let : Nonempty D.toScheme :=
     ⟨⟨y', by change g y' ∈ O; simpa [hgy] using hxO⟩⟩
-  let : IsIntegral D.toScheme := isIntegral_of_isOpenImmersion D.ι
-  let : IsReduced D.toScheme := inferInstance
+  let : AlgebraicGeometry.IsIntegral D.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion D.ι
+  let : AlgebraicGeometry.IsReduced D.toScheme := inferInstance
   let z : D.toScheme := ⟨y', by change g y' ∈ O; simpa [hgy] using hxO⟩
   let a := g.resLE O D le_rfl
   let j := D.ι
@@ -955,7 +957,7 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
     have haz : a z = ⟨x', hxO⟩ := by
       apply Subtype.ext
       change (g.resLE O D le_rfl z).val = x'
-      rw [Scheme.Hom.coe_resLE_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.coe_resLE_apply]
     rw [haz, hsy]
   let eX : CommRingCat.of R' ⟶ CommRingCat.of (X'.presheaf.stalk (g y')) :=
     eqToHom (congrArg (fun t : X' => X'.presheaf.stalk t) hgy).symm
@@ -969,8 +971,8 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
       Y'.presheaf.stalkSpecializes
         (Inseparable.of_eq (hjz.trans hkz.symm).symm).specializes ≫ k.stalkMap z := by
     have hpt : j z = k z := hjz.trans hkz.symm
-    have hs0 := Scheme.Hom.stalkMap_congr (j ≫ g) (k ≫ g) hkbase.symm z z rfl
-    rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at hs0
+    have hs0 := AlgebraicGeometry.Scheme.Hom.stalkMap_congr (j ≫ g) (k ≫ g) hkbase.symm z z rfl
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hs0
     have hcompPt : (j ≫ g) z = (k ≫ g) z := hkbase.symm ▸ rfl
     have hptMapped : g (j z) = g (k z) := congrArg g hpt
     have hs' : g.stalkMap (j z) ≫ j.stalkMap z =
@@ -994,7 +996,7 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
       rw [hcongrEq]
       exact congrArg (fun q => q ≫ k.stalkMap z) hfgpt.symm
     exact hs'.trans hreplace
-  have : LocallyOfFiniteType g := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
   obtain ⟨Z, hzZ, hZ⟩ :=
     exists_open_eq_of_stalkMap_eq
       (j ≫ g) g j k hbase hkbase x' z y' hzbase hzY hjz hkz hfg
@@ -1010,13 +1012,13 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
       _ = q ≫ O.ι := by
         rw [Category.assoc, hs]
         simp
-  have hjOpen : IsOpenImmersion j' := by
+  have hjOpen : AlgebraicGeometry.IsOpenImmersion j' := by
     dsimp [j']
     infer_instance
   have hqInj : Function.Injective q := by
     intro v w hvw
     apply j'.isOpenEmbedding.injective
-    have : j' v = j' w := by simpa [hj, Scheme.Hom.comp_apply] using congrArg s hvw
+    have : j' v = j' w := by simpa [hj, AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg s hvw
     exact this
   have hqOpen : IsOpenMap q := by
     intro T hT
@@ -1031,7 +1033,7 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
         calc
           O.ι (q v) = g (j' v) := by
             have hv := congrArg (fun t : Z.toScheme ⟶ X' => t v) hjq
-            simpa only [Scheme.Hom.comp_apply] using hv.symm
+            simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hv.symm
           _ = g (s u) := congrArg g hgv
           _ = O.ι u := hsu u
     rw [himage]
@@ -1042,18 +1044,18 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
     let u : O.toScheme := q v
     have hleft : IsIso (g.stalkMap (s u) ≫ s.stalkMap u) := by
       have hi : IsIso ((s ≫ g).stalkMap u) := by rw [hs]; infer_instance
-      rw [Scheme.Hom.stalkMap_comp] at hi
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hi
       exact hi
     have hright : IsIso (s.stalkMap u ≫ q.stalkMap v) := by
       have hi : IsIso (j'.stalkMap v) := by infer_instance
-      rw [hj, Scheme.Hom.stalkMap_comp] at hi
+      rw [hj, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hi
       exact hi
     let : IsIso (s.stalkMap u) :=
       isIso_of_isIso_comp_left_and_right (g.stalkMap (s u)) (s.stalkMap u)
         (q.stalkMap v)
     exact IsIso.of_isIso_comp_left (s.stalkMap u) (q.stalkMap v)
-  have : IsOpenImmersion q :=
-    IsOpenImmersion.iff_isIso_stalkMap.mpr ⟨hqEmbedding, hqStalk⟩
+  have : AlgebraicGeometry.IsOpenImmersion q :=
+    AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mpr ⟨hqEmbedding, hqStalk⟩
   let sD : O.toScheme ⟶ D.toScheme := O.toScheme.topIso.inv ≫ s.resLE D ⊤ (by
     intro u _
     change s u ∈ D
@@ -1061,20 +1063,20 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
     exact hsu u ▸ u.property)
   have hsDfac : sD ≫ D.ι = s := by
     dsimp [sD]
-    simp [Category.assoc, Scheme.Hom.resLE_comp_ι]
+    simp [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   have hsDsec : sD ≫ a = 𝟙 O.toScheme := by
     apply (cancel_mono O.ι).mp
     calc
       (sD ≫ a) ≫ O.ι = sD ≫ D.ι ≫ g := by
-        simp [Category.assoc, a, Scheme.Hom.resLE_comp_ι]
+        simp [Category.assoc, a, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
       _ = s ≫ g := by
         simpa only [Category.assoc] using
           congrArg (fun t : O.toScheme ⟶ Y' => t ≫ g) hsDfac
       _ = 𝟙 O.toScheme ≫ O.ι := by simp [hs']
       _ = (𝟙 O.toScheme) ≫ O.ι := by simp
-  have : IsSeparated a := inferInstance
-  have : IsClosedImmersion sD := by
-    have : IsClosedImmersion (sD ≫ a) := by rw [hsDsec]; infer_instance
+  have : AlgebraicGeometry.IsSeparated a := inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion sD := by
+    have : AlgebraicGeometry.IsClosedImmersion (sD ≫ a) := by rw [hsDsec]; infer_instance
     exact .of_comp sD a
   have hsDcontains : Set.range Z.ι ⊆ Set.range sD := by
     rintro d ⟨w, rfl⟩
@@ -1084,20 +1086,20 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
       D.ι (sD (q w)) = s (q w) := by rw [← hsDfac]; rfl
       _ = j' w := by
         have hWpoint := congrArg (fun t : Z.toScheme ⟶ Y' => t w) hj
-        simpa only [Scheme.Hom.comp_apply] using hWpoint.symm
+        simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hWpoint.symm
   have hZdense : Dense (Set.range Z.ι) :=
     Z.ι.isOpenEmbedding.isOpen_range.dense ⟨z, ⟨⟨z, hzZ⟩, rfl⟩⟩
-  have hsDsurj : Surjective sD := by
-    rw [surjective_iff]
+  have hsDsurj : AlgebraicGeometry.Surjective sD := by
+    rw [AlgebraicGeometry.surjective_iff]
     intro d
-    have hclosed := (IsClosedImmersion.isClosedEmbedding sD).isClosed_range
+    have hclosed := (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding sD).isClosed_range
     have hclosedRange : closure (Set.range sD) = Set.range sD := hclosed.closure_eq
     have hd : d ∈ closure (Set.range sD) := by
       rw [(hZdense.mono hsDcontains).closure_eq]
       simp
     rw [hclosedRange] at hd
     exact hd
-  have : IsIso sD := isIso_of_isClosedImmersion_of_surjective sD
+  have : IsIso sD := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective sD
   have : IsIso (sD ≫ a) := by rw [hsDsec]; infer_instance
   have : IsIso a := IsIso.of_isIso_comp_left sD a
   have hIsoLocal : IsIso (g.resLE O D le_rfl) := by simpa [a] using (inferInstance : IsIso a)
@@ -1107,10 +1109,11 @@ public theorem mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal
     exact ⟨x', hxO, hWpt⟩
   have hIsoRestrict : IsIso (f ∣_ T) := by
     have hIsoTwice : IsIso ((f ∣_ W) ∣_ O) := by
-      simpa [g, ← Scheme.Hom.resLE_eq_morphismRestrict] using hIsoLocal
+      simpa [g, ← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using hIsoLocal
     exact (MorphismProperty.arrow_mk_iso_iff (P := .isomorphisms _)
-      (morphismRestrictRestrict f W O)).mp hIsoTwice
+      (AlgebraicGeometry.morphismRestrictRestrict f W O)).mp hIsoTwice
   exact hU.2 hIsoRestrict hxT
 
 
 end AlgebraicGeometry
+end Stacks

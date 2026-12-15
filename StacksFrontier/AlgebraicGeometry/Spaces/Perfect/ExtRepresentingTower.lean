@@ -38,6 +38,7 @@ So `L = hocolim Lₙ` is pseudo-coherent and `Ext^i(L, F) = Ext^i(Lₙ, F)` for 
 * [Stacks Project, Tag 0DKB](https://stacks.math.columbia.edu/tag/0DKB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -47,13 +48,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w w' v' u' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -80,57 +82,57 @@ theorem exists_isPseudoCoherent_extAddEquiv_of_tower (hY : IsQuasiCompactSpace B
     (hcE : ∀ (n : ℕ) (j : ℤ), -((n : ℤ) + 2) < j →
       IsIso ((DerivedCategory.homologyFunctor 𝒜 j).map (cE n)))
     (M : Modules.{u, u} B S hS Y.obj Y.property ⥤ DerivedCategory 𝒜) (a : ℤ)
-    (hM : ∀ F : Modules.{u, u} B S hS Y.obj Y.property, F.IsQuasicoherentOnSite → (M.obj F).IsGE a)
+    (hM : ∀ F : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite F) → (M.obj F).IsGE a)
     (L : ℕ ⥤ DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
     (hL : ∀ n, (smallEtaleRingedSite B S hS Y.obj Y.property).IsPerfect (L.obj n))
     (Ψ : ∀ (n : ℕ) (F : Modules.{u, u} B S hS Y.obj Y.property)
-        (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+        (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
       (L.obj n ⟶ ((DerivedCategory.singleFunctor _ 0).obj F)⟦i⟧) ≃+ (tE.obj n ⟶ (M.obj F)⟦i⟧))
     (hΨnat : ∀ (n : ℕ) {F F' : Modules.{u, u} B S hS Y.obj Y.property}
-        (hF : F.IsQuasicoherentOnSite)
-      (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ)
+        (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+      (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ)
       (e : L.obj n ⟶ ((DerivedCategory.singleFunctor _ 0).obj F)⟦i⟧),
       Ψ n F' hF' i (e ≫ ((DerivedCategory.singleFunctor _ 0).map q)⟦i⟧') =
         Ψ n F hF i e ≫ (M.map q)⟦i⟧')
-    (hΨtrans : ∀ (n : ℕ) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite)
+    (hΨtrans : ∀ (n : ℕ) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
       (i : ℤ) (e : L.obj (n + 1) ⟶ ((DerivedCategory.singleFunctor _ 0).obj F)⟦i⟧),
       Ψ n F hF i (L.map (homOfLE (Nat.le_succ n)) ≫ e) =
         tE.map (homOfLE (Nat.le_succ n)) ≫ Ψ (n + 1) F hF i e)
     (δX : ∀ (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)), T.ShortExact →
-      T.X₁.IsQuasicoherentOnSite → T.X₂.IsQuasicoherentOnSite → T.X₃.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite T.X₁) → (SheafOfModules.IsQuasicoherentOnSite T.X₂) → (SheafOfModules.IsQuasicoherentOnSite T.X₃) →
         (M.obj T.X₃ ⟶ (M.obj T.X₁)⟦(1 : ℤ)⟧))
     (hΨδ : ∀ (n : ℕ) (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)) (hT : T.ShortExact)
-      (h₁ : T.X₁.IsQuasicoherentOnSite) (h₂ : T.X₂.IsQuasicoherentOnSite)
-      (h₃ : T.X₃.IsQuasicoherentOnSite) (i : ℤ)
+      (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₂ : (SheafOfModules.IsQuasicoherentOnSite T.X₂))
+      (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) (i : ℤ)
       (e : ShiftedHom (L.obj n) ((DerivedCategory.singleFunctor _ 0).obj T.X₃) i),
       Ψ n T.X₁ h₁ (i + 1) (e.comp hT.singleδ (add_comm 1 i)) =
         (show ShiftedHom (tE.obj n) (M.obj T.X₃) i from Ψ n T.X₃ h₃ i e).comp
           (δX T hT h₁ h₂ h₃) (add_comm 1 i)) :
     ∃ (Linf : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
       (_ : (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent Linf)
-      (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+      (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
         (Linf ⟶ ((DerivedCategory.singleFunctor _ 0).obj F)⟦i⟧) ≃+ (E ⟶ (M.obj F)⟦i⟧)),
-      (∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-        (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ)
+      (∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+        (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ)
         (e : Linf ⟶ ((DerivedCategory.singleFunctor _ 0).obj F)⟦i⟧),
         Φ F' hF' i (e ≫ ((DerivedCategory.singleFunctor _ 0).map q)⟦i⟧') =
           Φ F hF i e ≫ (M.map q)⟦i⟧') ∧
       (∀ (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)) (hT : T.ShortExact)
-        (h₁ : T.X₁.IsQuasicoherentOnSite) (h₂ : T.X₂.IsQuasicoherentOnSite)
-        (h₃ : T.X₃.IsQuasicoherentOnSite) (i : ℤ)
+        (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₂ : (SheafOfModules.IsQuasicoherentOnSite T.X₂))
+        (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) (i : ℤ)
         (e : ShiftedHom Linf ((DerivedCategory.singleFunctor _ 0).obj T.X₃) i),
         Φ T.X₁ h₁ (i + 1) (e.comp hT.singleδ (add_comm 1 i)) =
           (show ShiftedHom E (M.obj T.X₃) i from Φ T.X₃ h₃ i e).comp
             (δX T hT h₁ h₂ h₃) (add_comm 1 i)) := by
   have := hasColimitsOfShape_discrete_nat_derivedCategory_modules B S hS Y.obj Y.property
   -- Step 1: precomposition with `cE n` and with the transition maps of `E`.
-  have hbE : ∀ (n : ℕ) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite)
+  have hbE : ∀ (n : ℕ) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
       (i : ℤ), i ≤ n + a → Function.Bijective (fun e : E ⟶ (M.obj F)⟦i⟧ => cE n ≫ e) :=
     fun n F hF i hi => by
       have := hM F hF
       exact DerivedCategory.bijective_comp_shiftedHom_of_isIso_homologyFunctor_map (cE n)
         (-((n : ℤ) + 2)) (hcE n) (M.obj F) a i (by omega)
-  have hbtE : ∀ (n : ℕ) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite)
+  have hbtE : ∀ (n : ℕ) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
       (i : ℤ), i ≤ n + a → Function.Bijective
         (fun e : tE.obj (n + 1) ⟶ (M.obj F)⟦i⟧ => tE.map (homOfLE (Nat.le_succ n)) ≫ e) := by
     intro n F hF i hi
@@ -143,7 +145,7 @@ theorem exists_isPseudoCoherent_extAddEquiv_of_tower (hY : IsQuasiCompactSpace B
     rw [hcomp] at h0
     exact (Function.Bijective.of_comp_iff _ (hbE (n + 1) F hF i (by push_cast; omega))).1 h0
   -- Step 2: the transition maps of `L` are bijective on `Ext^i(-, F)` for `i ≤ n + a`.
-  have hbL : ∀ (n : ℕ) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite)
+  have hbL : ∀ (n : ℕ) (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
       (i : ℤ), i ≤ n + a → Function.Bijective
         (fun e : L.obj (n + 1) ⟶ ((DerivedCategory.singleFunctor _ 0).obj F)⟦i⟧ =>
           L.map (homOfLE (Nat.le_succ n)) ≫ e) := by
@@ -167,7 +169,7 @@ theorem exists_isPseudoCoherent_extAddEquiv_of_tower (hY : IsQuasiCompactSpace B
     obtain ⟨t₀, ht₀⟩ := exists_isZero_homology_of_lt_of_isPerfect Y hY D hD
     have : D.IsLE t₀ := by rwa [DerivedCategory.isLE_iff]
     exact DerivedCategory.isIso_homologyFunctor_map_of_bijective_comp_shiftedHom _ g h hT t₀
-      ((n : ℤ) + a) (fun F => F.IsQuasicoherentOnSite)
+      ((n : ℤ) + a) (fun F => (SheafOfModules.IsQuasicoherentOnSite F))
       (derivedCategoryB_isQuasicoherentOnSite_of_isPerfect Y D hD)
       (hbL n) j (by omega)
   -- Step 4: the homotopy colimit.
@@ -196,7 +198,7 @@ theorem exists_isPseudoCoherent_extAddEquiv_of_tower (hY : IsQuasiCompactSpace B
   have hN : ∀ i : ℤ, i ≤ (N i : ℤ) + a - 2 := fun i => by
     change i ≤ ((i - a + 2).toNat : ℤ) + a - 2
     omega
-  let Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+  let Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
       (Linf ⟶ ((DerivedCategory.singleFunctor _ 0).obj F)⟦i⟧) ≃+ (E ⟶ (M.obj F)⟦i⟧) :=
     fun F hF i =>
       (AddEquiv.ofBijective (Preadditive.leftComp _ (ι (N i))) (hbι (N i) F i (hN i))).trans
@@ -204,7 +206,7 @@ theorem exists_isPseudoCoherent_extAddEquiv_of_tower (hY : IsQuasiCompactSpace B
           (AddEquiv.ofBijective (Preadditive.leftComp _ (cE (N i)))
             (hbE (N i) F hF i (by have := hN i; omega))).symm)
   -- the characterisation of `Φ` at every stage `n ≥ n(i)`
-  have hchar : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite) (i : ℤ)
+  have hchar : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ)
       (e : Linf ⟶ ((DerivedCategory.singleFunctor _ 0).obj F)⟦i⟧) (k : ℕ),
       cE (N i + k) ≫ Φ F hF i e = Ψ (N i + k) F hF i (ι (N i + k) ≫ e) := by
     intro F hF i e k
@@ -218,7 +220,7 @@ theorem exists_isPseudoCoherent_extAddEquiv_of_tower (hY : IsQuasiCompactSpace B
         tE.map _ ≫ Ψ (N i + k + 1) F hF i (ι (N i + k + 1) ≫ e)
       rw [← Category.assoc, hcEcomp, ih, ← hΨtrans, ← Category.assoc, hιcomp]
   have hchar' : ∀ (F : Modules.{u, u} B S hS Y.obj
-      Y.property) (hF : F.IsQuasicoherentOnSite) (i : ℤ)
+      Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ)
       (e : Linf ⟶ ((DerivedCategory.singleFunctor _ 0).obj F)⟦i⟧) (n : ℕ), N i ≤ n →
       cE n ≫ Φ F hF i e = Ψ n F hF i (ι n ≫ e) := by
     intro F hF i e n hn
@@ -243,7 +245,7 @@ quasi-separated algebraic space, for a pseudo-coherent `K` and integers `m`, `a`
 perfect `P` and a map `α : P ⟶ K` such that `Ext^i(K, M) ⟶ Ext^i(P, M)` is bijective for every
 `M ≥ a` and every `i ≤ m`: take an approximation of `(|X|, K, a - m - 1)` (Stacks 08HP); its cone
 lives in degrees `≤ a - m - 2` (Stacks 06XS). -/
-theorem exists_isPerfect_bijective_comp_shiftedHom (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isPerfect_bijective_comp_shiftedHom (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     [HasDerivedCategory.{w} (Modules.{u, u} B S hS X hX)]
@@ -268,3 +270,4 @@ theorem exists_isPerfect_bijective_comp_shiftedHom (hZ : B.Contains (⊤_ Scheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

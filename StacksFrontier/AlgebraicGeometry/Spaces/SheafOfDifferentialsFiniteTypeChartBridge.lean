@@ -106,16 +106,18 @@ family generates a larger sieve, which is all
   and the structure map of the morphism of small étale ringed topoi.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The coefficient comparison of a commuting square of étale scheme charts.**  The section of
@@ -179,7 +181,7 @@ theorem structureSharpInverseImage_chartDiagramInverseImageSection (f : X ⟶ Y)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom) (r : chartRing B S hS Y.obj Y.property d.V) :
     ((structureSharpInverseImage B S hS f).hom.app (op d.U)).hom
         (chartDiagramInverseImageSection B S hS f d r) =
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) r := by
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) r := by
   have key := fMapEquivPushforwardHom_ringUniverse_symm_app_map B S hS f
     ((smallEtaleRingedTopos B S hS X).forgetRing.obj (inverseImageStructureSheaf B S hS f))
     ((smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O)
@@ -204,8 +206,8 @@ comparison discharged by
 `AlgebraicGeometry.Space.structureSharpInverseImage_chartDiagramInverseImageSection`. -/
 theorem exists_mem_adjoin_inverseImage_of_chartDiagram (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     ∃ (n : ℕ) (y : Fin n → chartRing B S hS X.obj X.property d.U),
       letI := sharpAlgebra B S hS f d.U
       ∀ z : chartRing B S hS X.obj X.property d.U,
@@ -222,8 +224,8 @@ chart occurs in dependent positions. -/
 theorem exists_mem_adjoin_inverseImage_of_eq_chartDiagram (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (Z : SmallEtale B S hS X.obj) (hZ : d.U = Z)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     ∃ (n : ℕ) (y : Fin n → chartRing B S hS X.obj X.property Z),
       letI := sharpAlgebra B S hS f Z
       ∀ z : chartRing B S hS X.obj X.property Z,
@@ -267,10 +269,11 @@ not assumed. -/
   further hypothesis"]
 theorem isFiniteTypeOnSite_sheafOfDifferentials_of_isLocallyOfFiniteType_unconditional
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom) :
-    (sheafOfDifferentials B S hS f).IsFiniteTypeOnSite :=
+    (SheafOfModules.IsFiniteTypeOnSite (sheafOfDifferentials B S hS f)) :=
   isFiniteTypeOnSite_sheafOfDifferentials_of_affineChartAlgebras B S hS f
     (hasFiniteTypeAffineChartAlgebras_of_isLocallyOfFiniteType B S hS f hf)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

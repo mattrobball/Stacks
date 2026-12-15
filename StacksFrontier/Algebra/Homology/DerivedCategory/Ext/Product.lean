@@ -31,13 +31,15 @@ The comparison is Mathlib's `CategoryTheory.Limits.piComparison` for the functor
 universe of the extension groups and the universe of the index type are unrelated.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe t w v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasExt.{w} 𝒜]
   {ι : Type t} (F : ι → 𝒜) (X : 𝒜) [HasProduct F]
@@ -45,75 +47,75 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasExt.{w} 𝒜]
 /-- The `i`-th component of the comparison morphism `Ext^n(X, ∏ F) ⟶ ∏ Ext^n(X, F i)` is
 corestriction along the projection `∏ F ⟶ F i`. -/
 private theorem piComparison_extFunctorObj_apply (n : ℕ)
-    [HasProduct fun i ↦ (extFunctorObj.{w} X n).obj (F i)]
-    (e : Ext.{w} X (∏ᶜ F) n) (i : ι) :
-    Pi.π (fun j ↦ (extFunctorObj.{w} X n).obj (F j)) i
-      (piComparison (extFunctorObj.{w} X n) F e) =
-      e.comp (Ext.mk₀ (Pi.π F i)) (add_zero n) := by
+    [HasProduct fun i ↦ (Abelian.extFunctorObj.{w} X n).obj (F i)]
+    (e : Abelian.Ext.{w} X (∏ᶜ F) n) (i : ι) :
+    Pi.π (fun j ↦ (Abelian.extFunctorObj.{w} X n).obj (F j)) i
+      (piComparison (Abelian.extFunctorObj.{w} X n) F e) =
+      e.comp (Abelian.Ext.mk₀ (Pi.π F i)) (add_zero n) := by
   have equality := congrArg (fun φ :
-      (extFunctorObj.{w} X n).obj (∏ᶜ F) ⟶ (extFunctorObj.{w} X n).obj (F i) ↦ φ e)
-    (piComparison_comp_π (extFunctorObj.{w} X n) F i)
-  rwa [AddCommGrpCat.comp_apply (piComparison (extFunctorObj.{w} X n) F)
-    (Pi.π (fun j ↦ (extFunctorObj.{w} X n).obj (F j)) i) e] at equality
+      (Abelian.extFunctorObj.{w} X n).obj (∏ᶜ F) ⟶ (Abelian.extFunctorObj.{w} X n).obj (F i) ↦ φ e)
+    (piComparison_comp_π (Abelian.extFunctorObj.{w} X n) F i)
+  rwa [AddCommGrpCat.comp_apply (piComparison (Abelian.extFunctorObj.{w} X n) F)
+    (Pi.π (fun j ↦ (Abelian.extFunctorObj.{w} X n).obj (F j)) i) e] at equality
 
 /-- **Degree-zero extension groups commute with products.** The comparison morphism
 `Ext^0(X, ∏ F) ⟶ ∏ Ext^0(X, F i)` given by corestriction along the projections is an
 isomorphism, both sides being the group of morphisms out of `X`. -/
 public theorem isIso_piComparison_extFunctorObj_zero
-    [HasProduct fun i ↦ (extFunctorObj.{w} X 0).obj (F i)] :
-    IsIso (piComparison (extFunctorObj.{w} X 0) F) := by
+    [HasProduct fun i ↦ (Abelian.extFunctorObj.{w} X 0).obj (F i)] :
+    IsIso (piComparison (Abelian.extFunctorObj.{w} X 0) F) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   constructor
   · intro e e' h
-    apply Ext.addEquiv₀.injective
+    apply Abelian.Ext.addEquiv₀.injective
     apply Pi.hom_ext
     intro i
-    apply (Ext.mk₀_bijective _ _).injective
+    apply (Abelian.Ext.mk₀_bijective _ _).injective
     have component := piComparison_extFunctorObj_apply F X 0 e' i
     rw [← h, piComparison_extFunctorObj_apply F X 0 e i] at component
-    rwa [← Ext.mk₀_addEquiv₀_apply e, ← Ext.mk₀_addEquiv₀_apply e',
-      Ext.mk₀_comp_mk₀, Ext.mk₀_comp_mk₀] at component
+    rwa [← Abelian.Ext.mk₀_addEquiv₀_apply e, ← Abelian.Ext.mk₀_addEquiv₀_apply e',
+      Abelian.Ext.mk₀_comp_mk₀, Abelian.Ext.mk₀_comp_mk₀] at component
   · intro e
-    refine ⟨Ext.mk₀ (Pi.lift fun i ↦ Ext.addEquiv₀
-      (Pi.π (fun j ↦ (extFunctorObj.{w} X 0).obj (F j)) i e)), ?_⟩
+    refine ⟨Abelian.Ext.mk₀ (Pi.lift fun i ↦ Abelian.Ext.addEquiv₀
+      (Pi.π (fun j ↦ (Abelian.extFunctorObj.{w} X 0).obj (F j)) i e)), ?_⟩
     apply Concrete.limit_ext
     intro ⟨i⟩
-    change Pi.π (fun j ↦ (extFunctorObj.{w} X 0).obj (F j)) i
-      ((piComparison (extFunctorObj.{w} X 0) F) _) =
-        Pi.π (fun j ↦ (extFunctorObj.{w} X 0).obj (F j)) i e
-    rw [piComparison_extFunctorObj_apply F X 0 _ i, Ext.mk₀_comp_mk₀, Pi.lift_comp_π]
-    exact Ext.mk₀_addEquiv₀_apply _
+    change Pi.π (fun j ↦ (Abelian.extFunctorObj.{w} X 0).obj (F j)) i
+      ((piComparison (Abelian.extFunctorObj.{w} X 0) F) _) =
+        Pi.π (fun j ↦ (Abelian.extFunctorObj.{w} X 0).obj (F j)) i e
+    rw [piComparison_extFunctorObj_apply F X 0 _ i, Abelian.Ext.mk₀_comp_mk₀, Pi.lift_comp_π]
+    exact Abelian.Ext.mk₀_addEquiv₀_apply _
 
 /-- An extension of `X` by `∏ F` whose corestriction along every projection vanishes is split:
 each corestriction being zero, the inclusion of `∏ F` admits a retraction to each `F i`, and
 these assemble into a retraction of the inclusion itself. -/
-private theorem ext_one_eq_zero_of_comp_pi_eq_zero (e : Ext.{w} X (∏ᶜ F) 1)
-    (vanishes : ∀ i, e.comp (Ext.mk₀ (Pi.π F i)) (add_zero 1) = 0) : e = 0 := by
+private theorem ext_one_eq_zero_of_comp_pi_eq_zero (e : Abelian.Ext.{w} X (∏ᶜ F) 1)
+    (vanishes : ∀ i, e.comp (Abelian.Ext.mk₀ (Pi.π F i)) (add_zero 1) = 0) : e = 0 := by
   obtain ⟨M, incl, proj, zero, exactness, class_eq⟩ :=
     (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum 𝒜 X (∏ᶜ F)).1 e
   have lifts (i : ι) : ∃ r : M ⟶ F i, incl ≫ r = Pi.π F i := by
-    obtain ⟨r, hr⟩ := Ext.contravariant_sequence_exact₁ exactness (F i)
-      (Ext.mk₀ (Pi.π F i)) (add_zero 1) (by simpa only [class_eq] using vanishes i)
-    refine ⟨Ext.addEquiv₀ r, ?_⟩
-    apply (Ext.mk₀_bijective _ _).injective
-    simpa only [← Ext.mk₀_comp_mk₀, Ext.mk₀_addEquiv₀_apply] using hr
+    obtain ⟨r, hr⟩ := Abelian.Ext.contravariant_sequence_exact₁ exactness (F i)
+      (Abelian.Ext.mk₀ (Pi.π F i)) (add_zero 1) (by simpa only [class_eq] using vanishes i)
+    refine ⟨Abelian.Ext.addEquiv₀ r, ?_⟩
+    apply (Abelian.Ext.mk₀_bijective _ _).injective
+    simpa only [← Abelian.Ext.mk₀_comp_mk₀, Abelian.Ext.mk₀_addEquiv₀_apply] using hr
   choose r hr using lifts
   have retraction : incl ≫ Pi.lift r = 𝟙 (∏ᶜ F) :=
     Pi.hom_ext _ _ fun i ↦ by
       simpa only [Category.assoc, Pi.lift_comp_π, Category.id_comp] using hr i
   calc
-    e = e.comp (Ext.mk₀ (𝟙 (∏ᶜ F))) (add_zero 1) := by simp
-    _ = e.comp (Ext.mk₀ (incl ≫ Pi.lift r)) (add_zero 1) := by rw [retraction]
+    e = e.comp (Abelian.Ext.mk₀ (𝟙 (∏ᶜ F))) (add_zero 1) := by simp
+    _ = e.comp (Abelian.Ext.mk₀ (incl ≫ Pi.lift r)) (add_zero 1) := by rw [retraction]
     _ = 0 := by
-        rw [← Ext.mk₀_comp_mk₀, ← Ext.comp_assoc_of_second_deg_zero, ← class_eq,
-          exactness.extClass_comp, Ext.zero_comp]
+        rw [← Abelian.Ext.mk₀_comp_mk₀, ← Abelian.Ext.comp_assoc_of_second_deg_zero, ← class_eq,
+          exactness.extClass_comp, Abelian.Ext.zero_comp]
 
 /-- **Degree-one extension groups inject into the product.** The comparison morphism
 `Ext^1(X, ∏ F) ⟶ ∏ Ext^1(X, F i)` given by corestriction along the projections is a
 monomorphism. -/
 public theorem mono_piComparison_extFunctorObj_one
-    [HasProduct fun i ↦ (extFunctorObj.{w} X 1).obj (F i)] :
-    Mono (piComparison (extFunctorObj.{w} X 1) F) := by
+    [HasProduct fun i ↦ (Abelian.extFunctorObj.{w} X 1).obj (F i)] :
+    Mono (piComparison (Abelian.extFunctorObj.{w} X 1) F) := by
   rw [AddCommGrpCat.mono_iff_injective]
   exact (injective_iff_map_eq_zero _).2 fun e h ↦
     ext_one_eq_zero_of_comp_pi_eq_zero F X e fun i ↦ by
@@ -123,3 +125,4 @@ public theorem mono_piComparison_extFunctorObj_one
 end CategoryTheory.Abelian
 
 end
+end Stacks

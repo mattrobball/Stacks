@@ -42,6 +42,7 @@ cohomology sheaf of `Rf_*E` is supported on `T`, so `Rf_*` carries `D_{|f^{-1}T|
 * [Stacks Project, Tag 08FI](https://stacks.math.columbia.edu/tag/08FI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -50,15 +51,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inverse image of an open subspace as a fibre product -/
 
@@ -82,8 +84,8 @@ theorem isPullback_preimageOpenSubspace :
         (isOpenSubspace_preimage B S hS f.hom U X.property Y.property hU))
       (preimageOpenSubspaceHom B S hS f U hU) f (openSubspaceHom B S hS U hU) :=
   IsPullback.of_map (ObjectProperty.ι _)
-    (ObjectProperty.hom_ext _ (Subfunctor.isPullback_preimage f.hom U).w.symm)
-    (Subfunctor.isPullback_preimage f.hom U).flip
+    (ObjectProperty.hom_ext _ (CategoryTheory.Subfunctor.isPullback_preimage f.hom U).w.symm)
+    (CategoryTheory.Subfunctor.isPullback_preimage f.hom U).flip
 
 end Preimage
 
@@ -172,8 +174,8 @@ theorem supportOfSheaf_homology_modulePushforward_subset (T : Set (points B S hS
     intro m
     rw [HomologicalComplex.exactAt_iff_isZero_homology]
     refine IsZero.of_iso ?_
-      (((etaleModulePullback.{u, u} B S hS i hi).mapHomologicalComplexHomologyIso
-        (ComplexShape.up ℤ) m).app I)
+      (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (etaleModulePullback.{u, u} B S hS i hi)
+        (ComplexShape.up ℤ) m)).app I)
     refine (supportOfSheaf_eq_empty_iff_isZero B S hS _ _).1 ?_
     refine Set.eq_empty_of_forall_notMem fun v hv => ?_
     have h := pointsMap_preimage_mem_range B S hS f.hom U v
@@ -207,8 +209,8 @@ theorem supportOfSheaf_homology_modulePushforward_subset (T : Set (points B S hS
   have hjZ : IsZero ((etaleModulePullback.{u, u} B S hS j hj).obj
       ((((modulePushforward B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I).homology
         n)) :=
-    hZn.of_iso ((((etaleModulePullback.{u, u} B S hS j hj).mapHomologicalComplexHomologyIso
-      (ComplexShape.up ℤ) n).app _).symm ≪≫ (HomologicalComplex.homologyFunctor _ _ n).mapIso e)
+    hZn.of_iso ((((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (etaleModulePullback.{u, u} B S hS j hj)
+      (ComplexShape.up ℤ) n)).app _).symm ≪≫ (HomologicalComplex.homologyFunctor _ _ n).mapIso e)
   intro x hx
   by_contra hxT
   obtain ⟨w, rfl⟩ : x ∈ Set.range (pointsMap B S hS W.val.toFunctor W.val.ι) := hW ▸ hxT
@@ -259,3 +261,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

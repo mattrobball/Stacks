@@ -90,7 +90,7 @@ presentation of `g ∣_ V` is assembled from the three instances of its componen
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open Stacks.Ample Stacks.RelativeVeryAmple RingedSpaceModuleAdjunction
+open Stacks.Ample Stacks.RelativeVeryAmple _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -111,26 +111,26 @@ independent, `g` being flat. -/
 @[ega "III 2.4.1" "(ii), special case"]
 theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule_of_isAffine
     {Y T : Scheme.{u}} [IsAffine T] (g : Y ⟶ T) [IsProper g] [Flat g]
-    (hfp : _root_.AlgebraicGeometry.FinitePresentation g)
+    (hfp : FinitePresentation g)
     (M : Y.Modules) [IsInvertibleModule Y M]
     (hM : Stacks.RelativeAmple.IsRelativelyAmple g M) :
     ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ p : ℤ, 0 < p →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus p).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) p)).obj
         (tensorPowModule Y M (d : ℤ))) := by
   -- The Noetherian approximation of the affine base `T`, with vertex `T` itself.  The three
   -- instances are supplied positionally: instance search unifies only at reducible transparency,
   -- where `(affineStageCone T).pt` and `T` do not meet.
   obtain ⟨i, Yi, gi, Li, hLiinv, q, hpr, hfl, hfpi, hampi, hpb, ⟨eL⟩⟩ :=
-    @_root_.AlgebraicGeometry.exists_stage_polarizedModel _ _ _
-      (_root_.AlgebraicGeometry.specAdjoinFinsetDiagram Γ(T, ⊤)) _
-      (_root_.AlgebraicGeometry.affineStageCone T)
-      (_root_.AlgebraicGeometry.isLimit_affineStageCone T) _ g ‹IsProper g› ‹Flat g› hfp M
+    @exists_stage_polarizedModel _ _ _
+      (specAdjoinFinsetDiagram Γ(T, ⊤)) _
+      (affineStageCone T)
+      (isLimit_affineStageCone T) _ g ‹IsProper g› ‹Flat g› hfp M
       (‹IsInvertibleModule Y M›) hM
   have _hpr : IsProper gi := hpr
   have _hfl : Flat gi := hfl
   have _hLiinv : IsInvertibleModule Yi Li := hLiinv
   have _hLN : IsLocallyNoetherian Yi := LocallyOfFiniteType.isLocallyNoetherian gi
-  have _hO : (unitModule Yi).IsCoherent :=
+  have _hO : (Root.SheafOfModules.IsCoherent (unitModule Yi)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Yi
   -- [Stacks, Tag 02O1] at the Noetherian stage, with the structure sheaf as the coherent factor.
   obtain ⟨n₀, hn₀⟩ :=
@@ -138,22 +138,22 @@ theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule_of_isAffine
       (unitModule Yi) Li hampi
   refine ⟨n₀, fun d hd p hp => ?_⟩
   -- The stage vanishing, with the unit factor cancelled.
-  have hstage : ∀ j : ℤ, 0 < j → IsZero (((Scheme.Modules.pushforward gi).rightDerivedPlus j).obj
+  have hstage : ∀ j : ℤ, 0 < j → IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward gi) j)).obj
       (tensorPowModule Yi Li (d : ℤ))) := by
     intro j hj
     obtain ⟨j, rfl⟩ : ∃ n : ℕ, j = (n : ℤ) := ⟨j.toNat, by omega⟩
     exact (hn₀ d j hd (by omega)).of_iso
-      (((Scheme.Modules.pushforward gi).rightDerivedPlus j).mapIso
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward gi) j)).mapIso
         (Stacks.Algebraization.unitTensorModulesIso Yi (tensorPowModule Yi Li (d : ℤ))).symm)
   -- Flat base change along the limit projection.
   have hbc :=
-    _root_.AlgebraicGeometry.FlatBaseChangeVanishing.isZero_rightDerivedPlus_pushforward_pullback
+    FlatBaseChangeVanishing.isZero_rightDerivedPlus_pushforward_pullback
       hpb (tensorPowModule Yi Li (d : ℤ))
       (Stacks.AmpleGlobalGeneration.isQuasicoherent_tensorPowModule Li (d : ℤ))
       (Stacks.SheafOfModules.isFlat_of_isInvertible (X := Yi.toRingedSpace)
         (tensorPowModule Yi Li (d : ℤ)) inferInstance) hstage p hp
   -- `q^*(Li ^⊗ d) ≅ M ^⊗ d`.
-  exact hbc.of_iso (((Scheme.Modules.pushforward g).rightDerivedPlus p).mapIso
+  exact hbc.of_iso (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) p)).mapIso
     ((tensorPowModuleIsoOfIso Y ((modulePullback q.toLRSHom.toShHom).obj Li) M eL d).symm ≪≫
       (pullbackTensorPowModuleIso q Li d).symm))
 
@@ -173,18 +173,18 @@ reduces this to the affine case above; the bound is the maximum of the finitely 
 @[ega "III 2.4.1" "(ii), special case"]
 theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
     {Y T : Scheme.{u}} [CompactSpace T] (g : Y ⟶ T) [IsProper g] [Flat g]
-    (hfp : _root_.AlgebraicGeometry.FinitePresentation g)
+    (hfp : FinitePresentation g)
     (M : Y.Modules) [IsInvertibleModule Y M]
     (hM : Stacks.RelativeAmple.IsRelativelyAmple g M) :
     ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ p : ℤ, 0 < p →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus p).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) p)).obj
         (tensorPowModule Y M (d : ℤ))) := by
   classical
   obtain ⟨m, B, hBaff, hBcover⟩ :=
     Stacks.AlgebraicGeometry.Tag01XJUniformVanishing.exists_fin_affineOpen_cover T
   -- Over each member of the cover the affine case applies.
   have key : ∀ j : Fin m, ∃ n : ℕ, ∀ d : ℕ, n ≤ d → ∀ p : ℤ, 0 < p →
-      IsZero (((Scheme.Modules.pushforward (g ∣_ B j)).rightDerivedPlus p).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (g ∣_ B j)) p)).obj
         ((Scheme.Modules.restrictFunctor (g ⁻¹ᵁ B j).ι).obj (tensorPowModule Y M (d : ℤ)))) := by
     intro j
     have : IsAffine (B j).toScheme := hBaff j
@@ -197,7 +197,7 @@ theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
       ((Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple (g ∣_ B j) _).mpr
         (hM.2 (B j) (hBaff j)))
     exact ⟨n, fun d hd p hp => (hn d hd p hp).of_iso
-      (((Scheme.Modules.pushforward (g ∣_ B j)).rightDerivedPlus p).mapIso
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (g ∣_ B j)) p)).mapIso
         ((Scheme.Modules.restrictFunctorIsoPullback (g ⁻¹ᵁ B j).ι).app
             (tensorPowModule Y M (d : ℤ)) ≪≫
           pullbackTensorPowModuleIso (g ⁻¹ᵁ B j).ι M d))⟩
@@ -207,7 +207,7 @@ theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
   refine Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_of_isZero_restrict_cover B
     hBcover _ fun j => ?_
   exact (hk j d ((Finset.le_sup (f := k) (Finset.mem_univ j)).trans hd) (pn : ℤ) hp).of_iso
-    (_root_.AlgebraicGeometry.ProjectiveCoherentImage.higherDirectImageRestrictObjIso g (B j)
+    (ProjectiveCoherentImage.higherDirectImageRestrictObjIso g (B j)
       (tensorPowModule Y M (d : ℤ)) pn).symm
 
 end Stacks.AlgebraicGeometry.AmpleTwistLimitVanishing

@@ -101,6 +101,7 @@ puts `K` there too.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -108,9 +109,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe u v₁ u₁
 
@@ -121,12 +123,12 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 copies of the structure sheaf, and quasi-coherence contains the structure sheaf and is closed
 under finite products. -/
 theorem IsQuasicoherentOnSite.free (n : ℕ) :
-    (SheafOfModules.free (R := R) (ULift.{u} (Fin n))).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.free (R := R) (ULift.{u} (Fin n)))) := by
   have : HasFiniteBiproducts (SheafOfModules.{u} R) := Abelian.hasFiniteBiproducts
   have hprod : (isQuasicoherentOnSite.{u₁, v₁, u, u} R)
       (∏ᶜ fun _ : ULift.{u} (Fin n) ↦ SheafOfModules.unit R) :=
     (isQuasicoherentOnSite.{u₁, v₁, u, u} R).prop_product
-      fun _ ↦ isQuasicoherentOnSite_unit R
+      fun _ ↦ Root.SheafOfModules.isQuasicoherentOnSite_unit R
   exact (isQuasicoherentOnSite.{u₁, v₁, u, u} R).prop_of_iso
     ((biproduct.isoProduct fun _ : ULift.{u} (Fin n) ↦ SheafOfModules.unit R).symm ≪≫
       biproduct.isoCoproduct _) hprod
@@ -138,7 +140,7 @@ theorem IsQuasicoherentOnSite.of_isDirectSummandOfFiniteFree
     [J.HasSheafCompose (forget₂ RingCat.{u} AddCommGrpCat.{u})]
     [(isQuasicoherentOnSite.{u₁, v₁, u, u} R).IsClosedUnderCokernels]
     {M : SheafOfModules.{u} R} (hM : IsDirectSummandOfFiniteFree R M) :
-    M.IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   obtain ⟨n, i, r, hir⟩ := (isDirectSummandOfFiniteFree_iff_free R M).1 hM
   have hzero : (𝟙 (SheafOfModules.free (R := R) (ULift.{u} (Fin n))) - r ≫ i) ≫ r = 0 := by
     simp [Preadditive.sub_comp, hir]
@@ -162,8 +164,8 @@ theorem IsQuasicoherentOnSite.homology
     [(isQuasicoherentOnSite.{u₁, v₁, u, u} R).IsClosedUnderKernels]
     [(isQuasicoherentOnSite.{u₁, v₁, u, u} R).IsClosedUnderCokernels]
     (P : CochainComplex (SheafOfModules.{u} R) ℤ)
-    (hP : ∀ j : ℤ, (P.X j).IsQuasicoherentOnSite) (i : ℤ) :
-    (P.homology i).IsQuasicoherentOnSite := by
+    (hP : ∀ j : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite (P.X j))) (i : ℤ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (P.homology i)) := by
   set Q := isQuasicoherentOnSite.{u₁, v₁, u, u} R with hQ
   have hcycles : Q (P.cycles i) :=
     Q.prop_of_isLimit_kernelFork (P.cyclesIsKernel (i := i) (j := i + 1) (by simp))
@@ -179,7 +181,7 @@ theorem IsQuasicoherentOnSite.homology_isStrictlyPerfect
     [(isQuasicoherentOnSite.{u₁, v₁, u, u} R).IsClosedUnderKernels]
     [(isQuasicoherentOnSite.{u₁, v₁, u, u} R).IsClosedUnderCokernels]
     (P : CochainComplex (SheafOfModules.{u} R) ℤ) (hP : IsStrictlyPerfect R P) (i : ℤ) :
-    (P.homology i).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (P.homology i)) :=
   IsQuasicoherentOnSite.homology P
     (fun j ↦ IsQuasicoherentOnSite.of_isDirectSummandOfFiniteFree
       (hP.termDirectSummand j)) i
@@ -187,12 +189,13 @@ theorem IsQuasicoherentOnSite.homology_isStrictlyPerfect
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     [∀ V : (smallEtaleRingedSite B S hS F hF).C,
       HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V) AddCommGrpCat.{u}]
@@ -223,8 +226,8 @@ documentation. -/
 theorem isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom
     (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (n i : ℤ)
     (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E n) (hi : n < i) :
-    ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) i).obj E).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) i).obj E)) := by
   classical
   set Y := smallEtaleRingedSite B S hS F hF with hY
   obtain ⟨K, hK, ⟨e⟩⟩ := hE
@@ -237,7 +240,7 @@ theorem isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom
     refine Y.J.superset_covering ?_ (hT W)
     rintro P g ⟨V, h, f, hf, rfl⟩
     exact ⟨⟨W, V, f, hf⟩, ⟨h⟩⟩
-  have hqc : (K.homology i).IsQuasicoherentOnSite := by
+  have hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite (K.homology i)) := by
     rw [Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite
       (K.homology i)]
     refine ⟨A, Z, hcover, fun a ↦ ?_⟩
@@ -264,3 +267,4 @@ theorem isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

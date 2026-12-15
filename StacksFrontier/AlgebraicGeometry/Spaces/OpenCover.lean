@@ -45,33 +45,35 @@ constructed from fibre products and installed as a local instance.
 * [Stacks Project, Tag 02WR](https://stacks.math.columbia.edu/tag/02WR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Over.ConstructProducts.over_binaryProduct_of_pullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of the big fppf category over `S` whose underlying morphism of schemes is an
 open immersion is a monomorphism. -/
 lemma inverseImage_isOpenImmersion_le_monomorphisms :
     (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty
-      Scheme.{u})
+      AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ≤
       MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
   intro _ _ f hf
-  have : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map f) := hf
+  have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map f) := hf
   exact (BigFppfOver.toScheme B S hS).mono_of_mono_map inferInstance
 
 /-- A relative open immersion of presheaves on the big fppf site of `S` is a monomorphism. -/
 lemma mono_of_presheaf_isOpenImmersion {F P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : P ⟶ F}
     (hp : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u})
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p) : Mono p :=
   MorphismProperty.presheaf_monomorphisms_le_monomorphisms _
     (MorphismProperty.relative_monotone inverseImage_isOpenImmersion_le_monomorphisms _ hp)
@@ -93,14 +95,14 @@ relative open immersion. -/
 lemma exists_isPullback_of_presheaf_isOpenImmersion
     {F P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : P ⟶ F}
     (hp : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u})
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hP : yoneda.relativelyRepresentable (diag P))
     {a b : BigFppfOver B S hS} (u : yoneda.obj a ⟶ F) (v : yoneda.obj b ⟶ F) :
     ∃ (W : BigFppfOver B S hS) (w : yoneda.obj W ⟶ pullback u v) (m : yoneda.obj W ⟶ P),
       IsPullback w m (pullback.fst u v ≫ u) p ∧
         (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} :
-          MorphismProperty Scheme.{u})
+          MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf w := by
   have hrep := hp.rep
   have hV := hrep.isPullback u
@@ -153,3 +155,4 @@ lemma exists_isPullback_of_presheaf_isOpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -129,7 +129,7 @@ theorem isSystemColimit_limitMorphism (p : ℕ) (F : EtaleSheafSystem D Ab.{u + 
       (conePullbackComp c a).inv.app (F.obj j) ≫
         (smallEtalePullbackAb (c.π.app i)).map (F.map a) ≫ ι i = ι j)
     (hpres : LimitHigherDirectImage.IsPullbackColimitPresentation c 𝓕 F ι) :
-    IsSystemColimit (stage g p F) (fun {_i _j} a => transitionMap g p F a (hg a))
+    CategoryTheory.Limits.IsSystemColimit (stage g p F) (fun {_i _j} a => transitionMap g p F a (hg a))
       (((smallEtalePushforwardAb (limitMorphism g hg c)).rightDerived p).obj 𝓕)
       (fun i => projectionMap g p c (limitMorphism g hg c) 𝓕 F ι i
         (limitMorphism_eq g hg c i)) := by
@@ -173,7 +173,7 @@ theorem isSystemColimit (p : ℕ) (F : EtaleSheafSystem D Ab.{u + 1})
       (conePullbackComp c a).inv.app (F.obj j) ≫
         (smallEtalePullbackAb (c.π.app i)).map (F.map a) ≫ ι i = ι j)
     (hpres : LimitHigherDirectImage.IsPullbackColimitPresentation c 𝓕 F ι) :
-    IsSystemColimit (stage g p F) (fun {_i _j} a => transitionMap g p F a (hg a))
+    CategoryTheory.Limits.IsSystemColimit (stage g p F) (fun {_i _j} a => transitionMap g p F a (hg a))
       (((smallEtalePushforwardAb gX).rightDerived p).obj 𝓕)
       (fun i => projectionMap g p c gX 𝓕 F ι i (w i)) := by
   obtain rfl : limitMorphism g hg c = gX := (constConeIsLimit (I := I) S).hom_ext fun i =>

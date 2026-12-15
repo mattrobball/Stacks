@@ -42,13 +42,15 @@ canonical map of [Stacks, Tag 05T2], and it need not be an isomorphism. It is on
 * [Stacks, Tag 05T2], the comparison transformation
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w w' w'' v v' v'' u u' u''
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -137,7 +139,7 @@ right acyclic for the additive functor `G`, then `K` computes `RG`, i.e. the can
 @[sga "4 V 0.4" "more general", sga "4 XVII 1.2.7" "Adaptation clause for RF"]
 public theorem isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic (G : D ⥤ E) [G.Additive]
     [EnoughInjectives D] (K : HomotopyCategory.Plus D)
-    (hK : ∀ n : ℤ, G.rightAcyclic (K.obj.as.X n)) :
+    (hK : ∀ n : ℤ, (rightAcyclic G (K.obj.as.X n))) :
     IsIso (G.rightDerivedFunctorPlusUnith.app K) := by
   rw [isIso_rightDerivedFunctorPlusUnith_app_iff]
   exact Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic G K.obj.as
@@ -147,7 +149,7 @@ public theorem isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic (G : D ⥤ 
 single complex on it in degree zero. -/
 private lemma rightAcyclic_iff_isIso_rightDerivedFunctorPlusUnit_app (G : D ⥤ E) [G.Additive]
     [EnoughInjectives D] (A : D) :
-    G.rightAcyclic A ↔ IsIso (G.rightDerivedFunctorPlusUnith.app
+    (rightAcyclic G A) ↔ IsIso (G.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor D 0).obj A)) := by
   rw [isIso_rightDerivedFunctorPlusUnith_app_iff]
   rfl
@@ -189,7 +191,7 @@ private theorem isIso_app_iff_isIso_rightDerivedFunctorPlusUnit_app (F : C ⥤ D
 private theorem isIso_app_singleFunctor_obj_iff_rightAcyclic (F : C ⥤ D) (G : D ⥤ E)
     [F.Additive] [G.Additive] [EnoughInjectives C] [EnoughInjectives D] (I : C) [Injective I] :
     IsIso ((rightComparisonUnit F G).app
-        ((HomotopyCategory.Plus.singleFunctor C 0).obj I)) ↔ G.rightAcyclic (F.obj I) := by
+        ((HomotopyCategory.Plus.singleFunctor C 0).obj I)) ↔ (rightAcyclic G (F.obj I)) := by
   rw [isIso_app_iff_isIso_rightDerivedFunctorPlusUnit_app F G _ (injective_single_obj_as_X 0 I),
     NatTrans.isIso_app_iff_of_iso G.rightDerivedFunctorPlusUnith
       (mapHomotopyCategoryPlusObjSingleIso F 0 I),
@@ -206,12 +208,12 @@ public theorem isIso_iff_rightAcyclic_obj_injective (F : C ⥤ D) (G : D ⥤ E)
     [F.Additive] [G.Additive] [EnoughInjectives C] [EnoughInjectives D]
     (t : (F ⋙ G).rightDerivedFunctorPlus ⟶
       F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus)
-    (ht : (F ⋙ G).rightDerivedFunctorPlusUnith ≫ whiskerLeft DerivedCategory.Plus.Qh t =
-      whiskerRight (mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).inv
+    (ht : (F ⋙ G).rightDerivedFunctorPlusUnith ≫ Functor.whiskerLeft DerivedCategory.Plus.Qh t =
+      Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).inv
           DerivedCategory.Plus.Qh ≫
-        whiskerLeft F.mapHomotopyCategoryPlus G.rightDerivedFunctorPlusUnith ≫
-        whiskerRight F.rightDerivedFunctorPlusUnith G.rightDerivedFunctorPlus) :
-    IsIso t ↔ ∀ I : C, Injective I → G.rightAcyclic (F.obj I) :=
+        Functor.whiskerLeft F.mapHomotopyCategoryPlus G.rightDerivedFunctorPlusUnith ≫
+        Functor.whiskerRight F.rightDerivedFunctorPlusUnith G.rightDerivedFunctorPlus) :
+    IsIso t ↔ ∀ I : C, Injective I → (rightAcyclic G (F.obj I)) :=
   (isIso_iff_forall_isIso_app (β := rightComparisonUnit F G)
     (F ⋙ G).rightDerivedFunctorPlusUnith t ht).trans
     ⟨fun h I _ ↦ (isIso_app_singleFunctor_obj_iff_rightAcyclic F G I).1
@@ -222,3 +224,4 @@ public theorem isIso_iff_rightAcyclic_obj_injective (F : C ⥤ D) (G : D ⥤ E)
 end CategoryTheory.Functor
 
 end
+end Stacks

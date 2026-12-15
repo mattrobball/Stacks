@@ -94,7 +94,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -165,10 +165,10 @@ entirely. -/
 public theorem supp_subset_of_mem_zeroLocus_imp_mem (A : Type u) [CommRing A] (I : Ideal A)
     [IsAdicComplete I A] {Y : Scheme.{u}} (p : Y ⟶ Spec (.of A)) [UniversallyClosed p]
     (F : Y.Modules) [F.IsFiniteType] {U : Set Y} (hU : IsOpen U)
-    (h : ∀ y ∈ _root_.SheafOfModules.supp F,
+    (h : ∀ y ∈ SheafOfModules.supp F,
       p y ∈ PrimeSpectrum.zeroLocus (I : Set A) → y ∈ U) :
-    _root_.SheafOfModules.supp F ⊆ U :=
-  subset_of_mem_zeroLocus_imp_mem A I p (_root_.SheafOfModules.isClosed_supp F) hU h
+    SheafOfModules.supp F ⊆ U :=
+  subset_of_mem_zeroLocus_imp_mem A I p (SheafOfModules.isClosed_supp F) hU h
 
 end Stacks.Algebraization
 
@@ -177,9 +177,9 @@ end Stacks.Algebraization
 namespace AlgebraicGeometry
 
 /-- The reduced subscheme on a closed subset proper over `S` has proper composite to `S`. -/
-private theorem isProper_subschemeι_vanishingIdeal_comp_comp {Y Y' S : Scheme.{u}} (j : Y ⟶ Y')
+private theorem _root_.Stacks.AlgebraicGeometry.isProper_subschemeι_vanishingIdeal_comp_comp {Y Y' S : Scheme.{u}} (j : Y ⟶ Y')
     (p : Y' ⟶ S) [LocallyOfFiniteType p] [LocallyOfFiniteType (j ≫ p)] (W : Closeds Y)
-    (hW : IsProperOver (j ≫ p) W) :
+    (hW : Stacks.AlgebraicGeometry.IsProperOver (j ≫ p) W) :
     IsProper (((Scheme.IdealSheafData.vanishingIdeal W).subschemeι ≫ j) ≫ p) := by
   have : IsProper ((Scheme.IdealSheafData.vanishingIdeal W).subschemeι ≫ (j ≫ p)) := hW
   rwa [Category.assoc]
@@ -198,19 +198,19 @@ coherent sheaf whose support is proper over the base is again coherent: the shea
 image from a closed subscheme of `Y` whose image in `Y'` is closed, so the composite to `Y'` is a
 closed immersion. -/
 @[ega "II 5.4.10" "more general", ega "III 5.2.6" "more general", sga "4 XVII 6.1.1" "Clause (i)"]
-public theorem exists_closeds_image_isProperOver {Y Y' S : Scheme.{u}} (j : Y ⟶ Y') (p : Y' ⟶ S)
+public theorem _root_.Stacks.AlgebraicGeometry.exists_closeds_image_isProperOver {Y Y' S : Scheme.{u}} (j : Y ⟶ Y') (p : Y' ⟶ S)
     [IsSeparated p] [LocallyOfFiniteType p] [LocallyOfFiniteType (j ≫ p)]
-    (W : Closeds Y) (hW : IsProperOver (j ≫ p) W) :
-    ∃ W' : Closeds Y', (W' : Set Y') = j '' (W : Set Y) ∧ IsProperOver p W' := by
+    (W : Closeds Y) (hW : Stacks.AlgebraicGeometry.IsProperOver (j ≫ p) W) :
+    ∃ W' : Closeds Y', (W' : Set Y') = j '' (W : Set Y) ∧ Stacks.AlgebraicGeometry.IsProperOver p W' := by
   set V := Scheme.IdealSheafData.vanishingIdeal W with hV
   set q : V.subscheme ⟶ Y' := V.subschemeι ≫ j with hq
-  have hqp : IsProper (q ≫ p) := isProper_subschemeι_vanishingIdeal_comp_comp j p W hW
+  have hqp : IsProper (q ≫ p) := Stacks.AlgebraicGeometry.isProper_subschemeι_vanishingIdeal_comp_comp j p W hW
   have : UniversallyClosed q := UniversallyClosed.of_comp_of_isSeparated q p
-  have htop : IsProperOver (q ≫ p) (⊤ : Closeds V.subscheme) := by
+  have htop : Stacks.AlgebraicGeometry.IsProperOver (q ≫ p) (⊤ : Closeds V.subscheme) := by
     change IsProper ((Scheme.IdealSheafData.vanishingIdeal
       (⊤ : Closeds V.subscheme)).subschemeι ≫ (q ≫ p))
     infer_instance
-  refine ⟨q.closedImage ⊤, ?_, isProperOver_closedImage q p ⊤ htop⟩
+  refine ⟨(Stacks.AlgebraicGeometry.Scheme.Hom.closedImage q) ⊤, ?_, Stacks.AlgebraicGeometry.isProperOver_closedImage q p ⊤ htop⟩
   change q '' Set.univ = j '' (W : Set Y)
   rw [Set.image_univ]
   have hrange : Set.range q.base = j.base '' Set.range V.subschemeι.base := by
@@ -237,13 +237,13 @@ The composite is an immersion because immersions compose, and it is universally 
 its composite with the separated `p` is proper; a preimmersion with closed range is a closed
 immersion. -/
 @[ega "III 5.2.6" "more general"]
-public theorem isClosedImmersion_subschemeι_vanishingIdeal_comp {Y Y' S : Scheme.{u}} (j : Y ⟶ Y')
+public theorem _root_.Stacks.AlgebraicGeometry.isClosedImmersion_subschemeι_vanishingIdeal_comp {Y Y' S : Scheme.{u}} (j : Y ⟶ Y')
     [IsImmersion j] (p : Y' ⟶ S) [IsSeparated p] [LocallyOfFiniteType p]
-    [LocallyOfFiniteType (j ≫ p)] (W : Closeds Y) (hW : IsProperOver (j ≫ p) W) :
+    [LocallyOfFiniteType (j ≫ p)] (W : Closeds Y) (hW : Stacks.AlgebraicGeometry.IsProperOver (j ≫ p) W) :
     IsClosedImmersion ((Scheme.IdealSheafData.vanishingIdeal W).subschemeι ≫ j) := by
   set V := Scheme.IdealSheafData.vanishingIdeal W with hV
   set q : V.subscheme ⟶ Y' := V.subschemeι ≫ j with hq
-  have hqp : IsProper (q ≫ p) := isProper_subschemeι_vanishingIdeal_comp_comp j p W hW
+  have hqp : IsProper (q ≫ p) := Stacks.AlgebraicGeometry.isProper_subschemeι_vanishingIdeal_comp_comp j p W hW
   have : UniversallyClosed q := UniversallyClosed.of_comp_of_isSeparated q p
   have : IsImmersion q := by rw [hq]; infer_instance
   exact IsClosedImmersion.of_isPreimmersion q q.isClosedMap.isClosed_range
@@ -276,20 +276,20 @@ the base and `Y' = Y` will do. -/
   ega "III 5.3.5" "Chow modification",
   sga "4 XVII 7.0.6" "Noetherian base"]
 public theorem exists_isOpenImmersion_isProjectiveMorphism_denseChowModification
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f]
+    {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] :
     ∃ (Y Y' : Scheme.{u}) (π : Y ⟶ X) (j : Y ⟶ Y') (p : Y' ⟶ S) (U : X.Opens),
       IsProper π ∧ Surjective π ∧ IsOpenImmersion j ∧
         AlgebraicGeometry.IsProjectiveMorphism p ∧ j ≫ p = π ≫ f ∧
           Dense (U : Set X) ∧ IsIso (π ∣_ U) := by
-  obtain ⟨n, Y, π, i, U, hπ, hsurj, himm, hcomm, hU, hiso⟩ := hasDenseChowModification f
+  obtain ⟨n, Y, π, i, U, hπ, hsurj, himm, hcomm, hU, hiso⟩ := AlgebraicGeometry.hasDenseChowModification f
   have : IsProper π := hπ
   have : IsImmersion i := himm
-  have : QuasiCompact (i ≫ (ProjectiveSpace n S ↘ S)) := by
+  have : QuasiCompact (i ≫ (AlgebraicGeometry.ProjectiveSpace n S ↘ S)) := by
     rw [← hcomm]; infer_instance
   have hqc : QuasiCompact i :=
     Stacks.QuasiProjectiveCompactification.quasiCompact_of_comp_isSeparated i
-      (ProjectiveSpace n S ↘ S) inferInstance inferInstance
+      (AlgebraicGeometry.ProjectiveSpace n S ↘ S) inferInstance inferInstance
   obtain ⟨Y', j, p, hj, hp, hjp⟩ :=
     AlgebraicGeometry.exists_isOpenImmersion_isProjectiveMorphism_of_isHQuasiProjective
       (f := π ≫ f) ⟨n, i, himm, hqc, hcomm.symm⟩
@@ -319,15 +319,15 @@ public theorem exists_denseChowModification_supp_subset_range
         AlgebraicGeometry.IsProjectiveMorphism p ∧ j ≫ p = π ≫ f ∧
           Dense (U : Set X) ∧ IsIso (π ∣_ U) ∧
             ∀ F : Y'.Modules, F.IsFiniteType →
-              (∀ y ∈ _root_.SheafOfModules.supp F,
+              (∀ y ∈ SheafOfModules.supp F,
                   p y ∈ PrimeSpectrum.zeroLocus (I : Set A) → y ∈ Set.range j.base) →
-                _root_.SheafOfModules.supp F ⊆ Set.range j.base := by
+                SheafOfModules.supp F ⊆ Set.range j.base := by
   obtain ⟨Y, Y', π, j, p, U, hπ, hsurj, hj, hp, hjp, hU, hiso⟩ :=
     exists_isOpenImmersion_isProjectiveMorphism_denseChowModification f
   refine ⟨Y, Y', π, j, p, U, hπ, hsurj, hj, hp, hjp, hU, hiso, fun F hF h => ?_⟩
   have := hj
   have := hF
-  have : IsProper p := isProper_of_isProjectiveMorphism p hp
+  have : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
   exact supp_subset_of_mem_zeroLocus_imp_mem A I p F j.isOpenEmbedding.isOpen_range h
 
 /-! ### The reduction of the properness statement behind `hSupp` -/

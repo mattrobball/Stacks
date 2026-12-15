@@ -86,7 +86,7 @@ supply, and nothing below needs more.
 
 namespace Stacks.EppTheorem
 
-open IsDiscreteValuationRing Polynomial
+open _root_.IsDiscreteValuationRing _root_.Polynomial
 
 universe u
 
@@ -401,7 +401,7 @@ theorem isWeakSolution_of_split_constant_artinSchreier_parameter
     [IsDiscreteValuationRing B] [IsDiscreteValuationRing C]
     [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     [Field L] [Field M] [Field E]
-    [Algebra B C] [IsExtension B C]
+    [Algebra B C] [IsDiscreteValuationRing.IsExtension B C]
     [Algebra B L] [Algebra C M] [Algebra B M] [Algebra L M]
     [IsFractionRing B L] [IsFractionRing C M]
     [IsScalarTower B C M] [IsScalarTower B L M]
@@ -412,16 +412,16 @@ theorem isWeakSolution_of_split_constant_artinSchreier_parameter
     (hz : z ^ p - z = algebraMap L M ξ + algebraMap B M b)
     (hgen : Algebra.adjoin L {z} = ⊤)
     (hw : w ^ p - w = algebraMap L E ξ) :
-    ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} B C L M E, D.IsWeakSolution := by
+    ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} B C L M E, D.IsWeakSolution := by
   let _ : Fact p.Prime := ⟨hp⟩
   let _ : CharP M p := charP_of_injective_algebraMap (algebraMap L M).injective p
-  apply exists_isWeakSolution_of_fieldFactor_ramification B C L M E
+  apply IsDiscreteValuationRing.exists_isWeakSolution_of_fieldFactor_ramification B C L M E
   intro Q F
   intros
   rename_i ι hsquare hgenF
   let R := integralClosure B E
   let _ : IsDiscreteValuationRing R :=
-    (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L E).1
+    (IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete B L E).1
   let _ : IsFractionRing R E :=
     Stacks.DiscreteValuationRing.Ramification.isFractionRing_integralClosure B L E
   let _ : Algebra E F := ι.toRingHom.toAlgebra
@@ -447,10 +447,10 @@ theorem isWeakSolution_of_split_constant_artinSchreier_parameter
     infer_instance
   let _ : IsLocalHom (algebraMap R Q) :=
     ((IsLocalRing.local_hom_tfae (algebraMap R Q)).out 5 1).mp hcontr
-  let _ : IsExtension R Q := {}
+  let _ : IsDiscreteValuationRing.IsExtension R Q := {}
   -- the translated generator and its integral parameter
   have hgv : Algebra.adjoin E {algebraMap M F z - algebraMap E F w} = ⊤ := by
-    rw [adjoin_singleton_sub_algebraMap]
+    rw [IsDiscreteValuationRing.adjoin_singleton_sub_algebraMap]
     exact adjoin_singleton_eq_top_of_adjoin_range z hgen hgenF
   let _ : CharP F p := charP_of_injective_algebraMap (algebraMap M F).injective p
   have hbF : algebraMap M F (algebraMap B M b)
@@ -468,8 +468,8 @@ theorem isWeakSolution_of_split_constant_artinSchreier_parameter
     rw [hξF, hbF] at h1
     rw [sub_pow_char]
     linear_combination h1 - h2
-  have hweakRQ : IsWeaklyUnramified R Q :=
-    isWeaklyUnramified_of_artinSchreier_parameter_integral R Q E F p hp
+  have hweakRQ : IsDiscreteValuationRing.IsWeaklyUnramified R Q :=
+    IsDiscreteValuationRing.isWeaklyUnramified_of_artinSchreier_parameter_integral R Q E F p hp
       (algebraMap R E (algebraMap B R b)) _ hv hgv ⟨algebraMap B R b, rfl⟩
   rw [← IsDiscreteValuationRing.ramificationIndex_eq_ramificationIdx R Q]
   exact hweakRQ
@@ -535,7 +535,7 @@ abbrev SplitConstantClassSolvable (p : ℕ) : Prop :=
     [IsScalarTower A B C] [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower B C M] [IsScalarTower B L M]
     [IsScalarTower A C M] [IsScalarTower A K M] [IsScalarTower K L M]
-    [IsExtension A B] [IsExtension B C] [IsExtension A C]
+    [IsDiscreteValuationRing.IsExtension A B] [IsDiscreteValuationRing.IsExtension B C] [IsDiscreteValuationRing.IsExtension A C]
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [Algebra K K₂] [Algebra A K₂] [IsScalarTower A K K₂]
     [Module.Finite K K₂] [Algebra.IsSeparable K K₂]
@@ -543,12 +543,12 @@ abbrev SplitConstantClassSolvable (p : ℕ) : Prop :=
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     [Module.Finite L M],
-    IsWeaklyUnramified A B →
+    IsDiscreteValuationRing.IsWeaklyUnramified A B →
     ∀ (ξ : K) (b : B) (z : M) (w : K₂),
       z ^ p - z = algebraMap K M ξ + algebraMap B M b →
       Algebra.adjoin L {z} = ⊤ →
       w ^ p - w = algebraMap K K₂ ξ →
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂, D.IsWeakSolution
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A C K M K₂, D.IsWeakSolution
 
 /-- The split constant class is solved by the prescribed separable base extension. -/
 theorem splitConstantClassSolvable (p : ℕ) [Fact p.Prime] :
@@ -557,10 +557,10 @@ theorem splitConstantClassSolvable (p : ℕ) [Fact p.Prime] :
   intro A B C K L M K₂
   intros
   rename_i hweak ξ b z w hz hgen hw
-  let DAB := canonicalBaseChange A B K L K₂
-  let DAC := canonicalBaseChange A C K M K₂
+  let DAB := IsDiscreteValuationRing.canonicalBaseChange A B K L K₂
+  let DAC := IsDiscreteValuationRing.canonicalBaseChange A C K M K₂
   have hDAB : DAB.IsWeakSolution :=
-    isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField
+    IsDiscreteValuationRing.isWeakSolution_of_isWeaklyUnramified_of_perfect_residueField
       A B K L K₂ DAB hweak
   let _ : CharP L p :=
     charP_of_injective_algebraMap (algebraMap K L).injective p
@@ -602,7 +602,7 @@ theorem splitConstantClassSolvable (p : ℕ) [Fact p.Prime] :
     rw [IsScalarTower.algebraMap_apply A C M,
       IsScalarTower.algebraMap_apply A B C,
       ← IsScalarTower.algebraMap_apply B C M]
-  have hDBC : ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
+  have hDBC : ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
       B C L M (E i), D.IsWeakSolution := fun i =>
     isWeakSolution_of_split_constant_artinSchreier_parameter
       B C L M (E i) p (Fact.out : p.Prime) (algebraMap K L ξ) b z
@@ -638,12 +638,12 @@ theorem exists_finite_extension_forall_isWeakSolution_of_base_parameter_add_inte
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP K p] [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)]
     (ξ : ι → K) (b : ∀ i, B i) (z : ∀ i, M i)
     (hz : ∀ i, z i ^ p - z i =
@@ -651,7 +651,7 @@ theorem exists_finite_extension_forall_isWeakSolution_of_base_parameter_add_inte
     (hgen : ∀ i, Algebra.adjoin (L i) {z i} = ⊤) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
         A (C i) K (M i) K₂, D.IsWeakSolution := by
   classical
   obtain ⟨K₂, hK₂, hKK₂, hfin, hsep, hroot⟩ :=
@@ -692,13 +692,13 @@ theorem exists_finite_extension_forall_isWeakSolution_of_constant_laurent
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP K p] [∀ i, CharP (B i) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)]
     (N : ℕ) (pi : A) (hpi : Irreducible pi)
     (f : ∀ i, F i →+* IsLocalRing.ResidueField (B i))
@@ -723,7 +723,7 @@ theorem exists_finite_extension_forall_isWeakSolution_of_constant_laurent
     (hgen : ∀ i, Algebra.adjoin (L i) {z i} = ⊤) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u}
         A (C i) K (M i) K₂, D.IsWeakSolution := by
   classical
   obtain ⟨xi0, b', hxi⟩ :=
@@ -779,13 +779,13 @@ theorem familyPrimeDegreeSolvable_of_frobeniusPresentation (p : ℕ) [Fact p.Pri
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (IsLocalRing.ResidueField A) p] [∀ i, ExpChar (IsLocalRing.ResidueField (B i)) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (_hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (_hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)]
     (_hepp : ∀ i, EppCondition A (B i) p)
     (_hterminal : ∀ i,
@@ -803,7 +803,7 @@ theorem familyPrimeDegreeSolvable_of_frobeniusPresentation (p : ℕ) [Fact p.Pri
             + algebraMap (B i) (M i) (b i)) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
         D.IsWeakSolution := by
   classical
   let := hchar
@@ -844,13 +844,13 @@ abbrev FamilyFrobeniusPresentation (p : ℕ) : Prop :=
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (IsLocalRing.ResidueField A) p] [∀ i, ExpChar (IsLocalRing.ResidueField (B i)) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (_hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (_hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)]
     (_hepp : ∀ i, EppCondition A (B i) p)
     (_hterminal : ∀ i,

@@ -50,11 +50,13 @@ proof; their homology is the presentation-independent one by Stacks 00S1.
 
 @[expose] public section
 
+namespace Stacks
 namespace RingHom
+open scoped _root_.RingHom
 
 universe w w' u₁ u₂ u₃ u₄ u₅
 
-open Algebra Function NaiveCotangent
+open _root_.Algebra Function NaiveCotangent
 
 /-- **Stacks 07D5.** Let `A → B → C` be ring maps and suppose that `B → C` is a filtered
 colimit of local complete intersection homomorphisms, exhibited by a directed system `sys` of
@@ -100,3 +102,4 @@ public theorem jacobiZariski_exact_of_isFilteredColimit_isLocalCompleteIntersect
     jacobiZariski_sixTerm_exact β α⟩
 
 end RingHom
+end Stacks

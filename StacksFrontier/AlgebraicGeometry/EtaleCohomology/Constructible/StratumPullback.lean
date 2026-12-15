@@ -30,11 +30,13 @@ individual sheaves provide.
 * [Stacks Project, Tag 093Q](https://stacks.math.columbia.edu/tag/093Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v' u' u
 
@@ -111,3 +113,4 @@ end ConstructibleStratification
 end AlgebraicGeometry
 
 end
+end Stacks

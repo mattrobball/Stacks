@@ -178,7 +178,7 @@ theorem op_firstChernTotal_one (L : Y.Modules)
 theorem firstChernTotal_tensorObj (L N : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L]
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property N] :
-    firstChernTotal C sY (Scheme.Modules.tensorObj L N) =
+    firstChernTotal C sY (AlgebraicGeometry.Scheme.Modules.tensorObj L N) =
       firstChernTotal C sY L + firstChernTotal C sY N := by
   refine ext_op fun g _ ↦ ?_
   rw [op_add]
@@ -252,7 +252,7 @@ theorem modulePowerSumArbitraryRank_eq_pow (p : ℕ) :
   rw [modulePowerSumArbitraryRank_eq_modulePowerSum C sX L 1 inferInstance]
   unfold modulePowerSum
   rcases Nat.eq_zero_or_pos p with rfl | hp
-  · rw [newtonPowerSum_zero, pow_zero, Nat.cast_one, one_smul]
+  · rw [AlgebraicGeometry.newtonPowerSum_zero, pow_zero, Nat.cast_one, one_smul]
   · refine newtonPowerSum_eq_pow_of_rankOne _ _ _ ?_ (fun i hi ↦ ?_) p hp
     · exact (TotalChowClass.firstChernTotal_eq_homComponent_totalChern C sX L).symm
     · refine TotalChowClass.ext fun q ↦ ?_

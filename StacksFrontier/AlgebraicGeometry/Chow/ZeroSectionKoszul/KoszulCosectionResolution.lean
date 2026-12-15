@@ -68,16 +68,16 @@ variable {Y : Scheme.{u}} {ℰ : Y.Modules} {φ : ℰ ⟶ SheafOfModules.unit Y.
 
 section Augmentation
 
-variable {F : Y.Modules} (ε : exteriorPower ℰ ((0 : ℕ) : ℤ) ⟶ F)
-  (hε : koszulDifferential ℰ φ 0 ≫ ε = 0)
+variable {F : Y.Modules} (ε : AlgebraicGeometry.Scheme.Modules.exteriorPower ℰ ((0 : ℕ) : ℤ) ⟶ F)
+  (hε : AlgebraicGeometry.Scheme.Modules.koszulDifferential ℰ φ 0 ≫ ε = 0)
 
 /-- The augmentation `K(φ) ⟶ F[0]` of the Koszul complex given by a morphism `⋀⁰ℰ ⟶ F` killing
 the image of the first differential. -/
-def koszulAugmentation : koszulChainComplex ℰ φ ⟶
+def koszulAugmentation : AlgebraicGeometry.Scheme.Modules.koszulChainComplex ℰ φ ⟶
     (HomologicalComplex.single Y.Modules (ComplexShape.down ℕ) 0).obj F :=
-  HomologicalComplex.mkHomToSingle (K := koszulChainComplex ℰ φ) ε (fun i hi => by
+  HomologicalComplex.mkHomToSingle (K := AlgebraicGeometry.Scheme.Modules.koszulChainComplex ℰ φ) ε (fun i hi => by
     obtain rfl : i = 1 := by simpa using hi.symm
-    rw [koszulChainComplex_d]
+    rw [AlgebraicGeometry.Scheme.Modules.koszulChainComplex_d]
     exact hε)
 
 include hε in
@@ -85,8 +85,8 @@ include hε in
 `⋀¹ℰ ⟶ ⋀⁰ℰ ⟶ F ⟶ 0` is exact and the Koszul complex is exact in positive degrees, then the
 augmentation `K(φ) ⟶ F[0]` is a quasi-isomorphism. -/
 theorem quasiIso_koszulAugmentation
-    (hex : (ShortComplex.mk (koszulDifferential ℰ φ 0) ε hε).Exact) (hepi : Epi ε)
-    (hK : ∀ n : ℕ, (koszulChainComplex ℰ φ).ExactAt (n + 1)) :
+    (hex : (ShortComplex.mk (AlgebraicGeometry.Scheme.Modules.koszulDifferential ℰ φ 0) ε hε).Exact) (hepi : Epi ε)
+    (hK : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.koszulChainComplex ℰ φ).ExactAt (n + 1)) :
     QuasiIso (koszulAugmentation ε hε) := by
   refine ⟨fun n => ?_⟩
   cases n with
@@ -99,15 +99,15 @@ theorem quasiIso_koszulAugmentation
       · refine (ShortComplex.exact_iff_of_iso ?_).2 hex
         refine ShortComplex.isoMk (Iso.refl _) (Iso.refl _)
           (HomologicalComplex.singleObjXSelf (ComplexShape.down ℕ) 0 F) ?_ ?_
-        · change 𝟙 _ ≫ koszulDifferential ℰ φ 0 = (koszulChainComplex ℰ φ).d 1 0 ≫ 𝟙 _
+        · change 𝟙 _ ≫ AlgebraicGeometry.Scheme.Modules.koszulDifferential ℰ φ 0 = (AlgebraicGeometry.Scheme.Modules.koszulChainComplex ℰ φ).d 1 0 ≫ 𝟙 _
           rw [Category.comp_id, Category.id_comp]
-          exact (koszulChainComplex_d ℰ φ 0).symm
+          exact (AlgebraicGeometry.Scheme.Modules.koszulChainComplex_d ℰ φ 0).symm
         · change 𝟙 _ ≫ ε = (koszulAugmentation ε hε).f 0 ≫ _
           simp [hf]
           rfl
       · change Epi ((koszulAugmentation ε hε).f 0)
         exact hf ▸ epi_comp ε _
-    · exact (koszulChainComplex ℰ φ).shape 0 0 (by simp)
+    · exact (AlgebraicGeometry.Scheme.Modules.koszulChainComplex ℰ φ).shape 0 0 (by simp)
     · rfl
     · rfl
   | succ n =>
@@ -120,12 +120,12 @@ complex of `φ`, reindexed cohomologically so that `⋀ⁿℰ` sits in degree `-
 `F ∈ D(𝒪_Y)` as soon as `⋀¹ℰ ⟶ ⋀⁰ℰ ⟶ F ⟶ 0` is exact and the Koszul complex is exact in
 positive degrees. -/
 def ExteriorPowerResolution.ofKoszul
-    (hex : (ShortComplex.mk (koszulDifferential ℰ φ 0) ε hε).Exact) (hepi : Epi ε)
-    (hK : ∀ n : ℕ, (koszulChainComplex ℰ φ).ExactAt (n + 1)) :
+    (hex : (ShortComplex.mk (AlgebraicGeometry.Scheme.Modules.koszulDifferential ℰ φ 0) ε hε).Exact) (hepi : Epi ε)
+    (hK : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.koszulChainComplex ℰ φ).ExactAt (n + 1)) :
     ExteriorPowerResolution ((DerivedCategory.singleFunctor Y.Modules 0).obj F) ℰ where
-  complex := (koszulChainComplex ℰ φ).extend ComplexShape.embeddingDownNat
-  termIso n := (koszulChainComplex ℰ φ).extendXIso ComplexShape.embeddingDownNat (by simp)
-  isZero_of_pos m hm := (koszulChainComplex ℰ φ).isZero_extend_X _ m fun i hi => by
+  complex := (AlgebraicGeometry.Scheme.Modules.koszulChainComplex ℰ φ).extend ComplexShape.embeddingDownNat
+  termIso n := (AlgebraicGeometry.Scheme.Modules.koszulChainComplex ℰ φ).extendXIso ComplexShape.embeddingDownNat (by simp)
+  isZero_of_pos m hm := (AlgebraicGeometry.Scheme.Modules.koszulChainComplex ℰ φ).isZero_extend_X _ m fun i hi => by
     simp only [ComplexShape.embeddingDownNat_f] at hi
     omega
   iso := by
@@ -153,17 +153,17 @@ theorem exact_unitToPushforwardUnit
     (h : ∀ (x : Y) (U : Y.Opens) (hx : x ∈ U) (a : Γ(Y, U)),
       TopCat.Presheaf.germ ((Scheme.Modules.pushforward i).obj
           (SheafOfModules.unit Z.ringCatSheaf)).val.presheaf U x hx
-          ((ClosedImmersionCoherentImage.unitToPushforwardUnit i).val.app (Opposite.op U) a) = 0 ↔
-        TopCat.Presheaf.germ Y.sheaf.obj U x hx a ∈ LinearMap.range (koszulStalkDual φ x)) :
-    ∃ hφ : φ ≫ ClosedImmersionCoherentImage.unitToPushforwardUnit i = 0,
+          ((AlgebraicGeometry.ClosedImmersionCoherentImage.unitToPushforwardUnit i).val.app (Opposite.op U) a) = 0 ↔
+        TopCat.Presheaf.germ Y.sheaf.obj U x hx a ∈ LinearMap.range (AlgebraicGeometry.Scheme.Modules.koszulStalkDual φ x)) :
+    ∃ hφ : φ ≫ AlgebraicGeometry.ClosedImmersionCoherentImage.unitToPushforwardUnit i = 0,
       (ShortComplex.mk φ _ hφ).Exact := by
   set M := (Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)
-  set ε := ClosedImmersionCoherentImage.unitToPushforwardUnit i
+  set ε := AlgebraicGeometry.ClosedImmersionCoherentImage.unitToPushforwardUnit i
   have hφ : φ ≫ ε = 0 := by
     refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
     refine ModuleCat.hom_ext (LinearMap.ext fun m => ?_)
     refine TopCat.Presheaf.section_ext ⟨M.val.presheaf, M.isSheaf⟩ U.unop _ _ fun x hx => ?_
-    refine ((h x U.unop hx _).2 ⟨_, koszulStalkDual_germ φ x U.unop hx m⟩).trans ?_
+    refine ((h x U.unop hx _).2 ⟨_, AlgebraicGeometry.Scheme.Modules.koszulStalkDual_germ φ x U.unop hx m⟩).trans ?_
     exact (map_zero _).symm
   refine ⟨hφ, ?_⟩
   refine (AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact Y.ringCatSheaf
@@ -191,37 +191,37 @@ theorem exact_unitToPushforwardUnit
 Then the Koszul complex of `φ`, with `⋀ⁿℰ` in degree `-n`, represents `i_*𝒪_Z` in `D(𝒪_Y)`. -/
 @[sga "6 III 1.1.2", sga "6 VIII 1.4" "partial"]
 def ExteriorPowerResolution.ofClosedImmersion (r : ℕ)
-    (hA : ∀ x : Y, (∃ e, koszulStalkDual φ x e = 1) ∨
+    (hA : ∀ x : Y, (∃ e, AlgebraicGeometry.Scheme.Modules.koszulStalkDual φ x e = 1) ∨
       ∃ b : Module.Basis (Fin r) ↑(TopCat.Presheaf.stalk Y.sheaf.obj x)
           ↑(TopCat.Presheaf.stalk ℰ.val.presheaf x),
-        Koszul.IsKoszulRegular fun j => koszulStalkDual φ x (b j))
+        Koszul.IsKoszulRegular fun j => AlgebraicGeometry.Scheme.Modules.koszulStalkDual φ x (b j))
     (hH : ∀ (x : Y) (U : Y.Opens) (hx : x ∈ U) (a : Γ(Y, U)),
       TopCat.Presheaf.germ ((Scheme.Modules.pushforward i).obj
           (SheafOfModules.unit Z.ringCatSheaf)).val.presheaf U x hx
-          ((ClosedImmersionCoherentImage.unitToPushforwardUnit i).val.app (Opposite.op U) a) = 0 ↔
-        TopCat.Presheaf.germ Y.sheaf.obj U x hx a ∈ LinearMap.range (koszulStalkDual φ x)) :
+          ((AlgebraicGeometry.ClosedImmersionCoherentImage.unitToPushforwardUnit i).val.app (Opposite.op U) a) = 0 ↔
+        TopCat.Presheaf.germ Y.sheaf.obj U x hx a ∈ LinearMap.range (AlgebraicGeometry.Scheme.Modules.koszulStalkDual φ x)) :
     ExteriorPowerResolution ((DerivedCategory.singleFunctor Y.Modules 0).obj
       ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))) ℰ :=
   let β := (SheafOfModules.algebras _ ℰ).exteriorPieceZeroIsoUnit
-  let ε := ClosedImmersionCoherentImage.unitToPushforwardUnit i
+  let ε := AlgebraicGeometry.ClosedImmersionCoherentImage.unitToPushforwardUnit i
   let α := (SheafOfModules.algebras _ ℰ).exteriorGeneratorIso
   have hφ := (exact_unitToPushforwardUnit φ i hH).1
   have hex := (exact_unitToPushforwardUnit φ i hH).2
-  have hkey : α.hom ≫ koszulDifferential ℰ φ 0 ≫ β.hom = φ :=
-    (congrArg (· ≫ koszulDifferential ℰ φ 0 ≫ β.hom)
+  have hkey : α.hom ≫ AlgebraicGeometry.Scheme.Modules.koszulDifferential ℰ φ 0 ≫ β.hom = φ :=
+    (congrArg (· ≫ AlgebraicGeometry.Scheme.Modules.koszulDifferential ℰ φ 0 ≫ β.hom)
       (SheafOfModules.algebras _ ℰ).exteriorGeneratorIso_hom).trans
-      (exteriorGenerator_comp_koszulDifferential_zero ℰ φ)
-  have hd : koszulDifferential ℰ φ 0 ≫ β.hom = α.inv ≫ φ :=
+      (AlgebraicGeometry.Scheme.Modules.exteriorGenerator_comp_koszulDifferential_zero ℰ φ)
+  have hd : AlgebraicGeometry.Scheme.Modules.koszulDifferential ℰ φ 0 ≫ β.hom = α.inv ≫ φ :=
     (Iso.inv_hom_id_assoc α _).symm.trans (congrArg (α.inv ≫ ·) hkey)
-  have hε : koszulDifferential ℰ φ 0 ≫ β.hom ≫ ε = 0 :=
+  have hε : AlgebraicGeometry.Scheme.Modules.koszulDifferential ℰ φ 0 ≫ β.hom ≫ ε = 0 :=
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ ε) hd).trans
       ((Category.assoc _ _ _).trans ((congrArg (α.inv ≫ ·) hφ).trans comp_zero)))
-  let e : ShortComplex.mk (koszulDifferential ℰ φ 0) (β.hom ≫ ε) hε ≅ ShortComplex.mk φ ε hφ :=
+  let e : ShortComplex.mk (AlgebraicGeometry.Scheme.Modules.koszulDifferential ℰ φ 0) (β.hom ≫ ε) hε ≅ ShortComplex.mk φ ε hφ :=
     ShortComplex.isoMk α.symm β (Iso.refl _) hd.symm (by simp)
   ExteriorPowerResolution.ofKoszul (β.hom ≫ ε) hε ((ShortComplex.exact_iff_of_iso e).2 hex)
     (@epi_comp _ _ _ _ _ β.hom inferInstance ε
-      (ClosedImmersionCoherentImage.epi_unitToPushforwardUnit i))
-    (koszulChainComplex_exactAt_succ_of_forall φ hA)
+      (AlgebraicGeometry.ClosedImmersionCoherentImage.epi_unitToPushforwardUnit i))
+    (AlgebraicGeometry.Scheme.Modules.koszulChainComplex_exactAt_succ_of_forall φ hA)
 
 end ClosedImmersion
 

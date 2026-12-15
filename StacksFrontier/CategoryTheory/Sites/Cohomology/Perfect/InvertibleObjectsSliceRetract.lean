@@ -54,10 +54,10 @@ then of finite type only for a subterminal `W`.
 * [Stacks Project, Tag 0FPY](https://stacks.math.columbia.edu/tag/0FPY)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.hasSheafify_over'
-attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovF_additive
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.hasSheafify_over'
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF_additive
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.InvertibleDerived.wEqualsLocallyBijective_over'
+  Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.wEqualsLocallyBijective_over'
 
 @[expose] public noncomputable section
 
@@ -72,7 +72,7 @@ namespace CategoryTheory
 `e : A ⊗ B ≅ 𝟙` and let `g : B ⊗ A ⟶ 𝟙` be an isomorphism. If `e⁻¹` factors as
 `c ≫ (j ▷ B)` for some `j : K ⟶ A`, then `A` is a retract of `K`, with `j` followed by an
 automorphism of `A` as the retraction. -/
-theorem nonempty_retract_of_tensorIsoUnit_inv_eq {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.CategoryTheory.nonempty_retract_of_tensorIsoUnit_inv_eq {C : Type u} [Category.{v} C]
     [MonoidalCategory C] {A B K : C} (e : A ⊗ B ≅ 𝟙_ C) (g : B ⊗ A ⟶ 𝟙_ C) [IsIso g]
     (j : K ⟶ A) (c : 𝟙_ C ⟶ K ⊗ B) (hc : c ≫ (j ▷ B) = e.inv) :
     Nonempty (Retract A K) := by
@@ -90,15 +90,15 @@ end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSite.InvertibleDerived
 
-attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
-  SheafOfModules.symmetricCategorySheafTensor SheafOfModules.monoidalPreadditiveSheafTensor
-  SheafOfModules.monoidalClosedSheafTensor
-  SheafOfModules.preservesColimit_tensorRight_sheafTensor
-  CochainComplex.symmetricCategory
+attribute [local instance] Stacks.SheafOfModules.monoidalCategorySheafTensor
+  Stacks.SheafOfModules.symmetricCategorySheafTensor Stacks.SheafOfModules.monoidalPreadditiveSheafTensor
+  Stacks.SheafOfModules.monoidalClosedSheafTensor
+  Stacks.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+  Stacks.CochainComplex.symmetricCategory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-attribute [local instance] ringSheafSectionsCommRing ringSheafOverSectionsCommRing
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing Stacks.AlgebraicGeometry.RingedSite.ringSheafOverSectionsCommRing
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.tensorComplex
   CategoryTheory.Functor.sheafPushforwardContinuous ModuleCat.restrictScalars
@@ -107,14 +107,14 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.tensorComplex
   PresheafOfModules.restrictScalars PresheafOfModules.restrictScalarsObj SheafOfModules.pushforward
   SheafOfModules.overFunctor SheafOfModules.toSheaf SheafOfModules.forget
 
-variable {X : RingedSite.{u, u, u}} [HasSheafify X.J AddCommGrpCat.{u}]
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{u}]
   [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- The morphism out of the structure sheaf of the localized site `C/W` sending `1` to a
 prescribed section over the final object `W`. -/
-def unitHomOfTerminal {W : X.C} (F : Mod (X.over W).O)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHomOfTerminal {W : X.C} (F : Stacks.SheafOfModules.DerivedMonoidal.Mod (X.over W).O)
     (s : F.val.obj (op (Over.mk (𝟙 W)))) :
     SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O) ⟶ F :=
   (SheafOfModules.unitHomEquiv F).symm
@@ -131,12 +131,12 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
   [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{u}]
   [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `unitHomOfTerminal` sends `1` to the section it was built from. -/
-theorem unitHomOfTerminal_val_app {W : X.C} (F : Mod (X.over W).O)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHomOfTerminal_val_app {W : X.C} (F : Stacks.SheafOfModules.DerivedMonoidal.Mod (X.over W).O)
     (s : F.val.obj (op (Over.mk (𝟙 W)))) :
-    (unitHomOfTerminal F s).val.app (op (Over.mk (𝟙 W)))
+    (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHomOfTerminal F s).val.app (op (Over.mk (𝟙 W)))
       (1 : ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O).obj.obj
         (op (Over.mk (𝟙 W))))) = s := by
-  refine (SheafOfModules.unitHomEquiv_symm_val_app_one F _ _).trans ?_
+  refine (Stacks.SheafOfModules.unitHomEquiv_symm_val_app_one F _ _).trans ?_
   change F.val.map _ s = s
   have hid : (Over.homMk (Over.mk (𝟙 W)).hom : Over.mk (𝟙 W) ⟶ Over.mk (𝟙 W)).op = 𝟙 _ :=
     Quiver.Hom.unop_inj (Over.OverMorphism.ext (by simp))
@@ -148,7 +148,7 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
   [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **A morphism out of the structure sheaf of the localized site `C/W` is determined by the image
 of `1` over the final object `W`.** -/
-theorem unitHom_ext_of_terminal {W : X.C} {F : Mod (X.over W).O}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHom_ext_of_terminal {W : X.C} {F : Stacks.SheafOfModules.DerivedMonoidal.Mod (X.over W).O}
     {f g : SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O) ⟶ F}
     (h : f.val.app (op (Over.mk (𝟙 W)))
         (1 : ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O).obj.obj
@@ -166,7 +166,7 @@ theorem unitHom_ext_of_terminal {W : X.C} {F : Mod (X.over W).O}
   exact congrArg (F.val.map k.op) h
 
 /-- An isomorphism of complexes of sheaves of modules undoes its inverse on local sections. -/
-theorem iso_hom_f_val_app_inv_f {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.iso_hom_f_val_app_inv_f {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} {K L : CochainComplex (SheafOfModules.{w} R) ℤ} (e : K ≅ L)
     (n : ℤ) (V : Cᵒᵖ) (z : (L.X n).val.obj V) :
     (e.hom.f n).val.app V ((e.inv.f n).val.app V z) = z := by
@@ -177,37 +177,37 @@ theorem iso_hom_f_val_app_inv_f {C : Type u} [Category.{v} C] {J : GrothendieckT
 /-- The section of the restricted total tensor complex over the final object of `C/W` attached
 to a section over `W` is the one the comparison `tensorComplexOverIso` produces from finitely many
 pure tensors, read in the other direction. -/
-theorem tensorComplexOverIso_hom_sum {W : X.C} (Mc Nc : CochainComplex (Mod X.O) ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.tensorComplexOverIso_hom_sum {W : X.C} (Mc Nc : CochainComplex (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O) ℤ)
     {κ : Type} [Fintype κ] (deg rdeg : κ → ℤ) (hdeg : ∀ i, deg i + rdeg i = 0)
     (a : ∀ i, (Mc.X (deg i)).val.obj (op W)) (b : ∀ i, (Nc.X (rdeg i)).val.obj (op W)) :
-    ((tensorComplexOverIso X W Mc Nc).hom.f 0).val.app (op (Over.mk (𝟙 W)))
-        (∑ i, tensorComplexSection X (deg i) (rdeg i) 0 (hdeg i) (a i) (b i)) =
-      ∑ i, tensorComplexSection (X.over W) (deg i) (rdeg i) 0 (hdeg i)
-        (K := restrictMod Mc W) (L := restrictMod Nc W) (W := Over.mk (𝟙 W)) (a i) (b i) := by
-  refine Eq.trans (congrArg (((tensorComplexOverIso X W Mc Nc).hom.f 0).val.app
-    (op (Over.mk (𝟙 W)))) ?_) (iso_hom_f_val_app_inv_f (tensorComplexOverIso X W Mc Nc) 0 _ _)
-  refine Eq.symm ((map_sum (((tensorComplexOverIso X W Mc Nc).inv.f 0).val.app
+    ((Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X W Mc Nc).hom.f 0).val.app (op (Over.mk (𝟙 W)))
+        (∑ i, Stacks.AlgebraicGeometry.RingedSite.tensorComplexSection X (deg i) (rdeg i) 0 (hdeg i) (a i) (b i)) =
+      ∑ i, Stacks.AlgebraicGeometry.RingedSite.tensorComplexSection (X.over W) (deg i) (rdeg i) 0 (hdeg i)
+        (K := Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Mc W) (L := Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W) (W := Over.mk (𝟙 W)) (a i) (b i) := by
+  refine Eq.trans (congrArg (((Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X W Mc Nc).hom.f 0).val.app
+    (op (Over.mk (𝟙 W)))) ?_) (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.iso_hom_f_val_app_inv_f (Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X W Mc Nc) 0 _ _)
+  refine Eq.symm ((map_sum (((Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X W Mc Nc).inv.f 0).val.app
     (op (Over.mk (𝟙 W)))).hom _ Finset.univ).trans ?_)
   exact Finset.sum_congr rfl fun i _ =>
-    tensorComplexOverIso_inv_tensorComplexSection X W Mc Nc (Over.mk (𝟙 W)) (deg i)
+    Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso_inv_tensorComplexSection X W Mc Nc (Over.mk (𝟙 W)) (deg i)
       (rdeg i) 0 (hdeg i) (a i) (b i)
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{u}]
     [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- Restriction to the localized site preserves finite limits. -/
-theorem ovFPreservesFiniteLimits (W : X.C) : PreservesFiniteLimits (ovF X W) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteLimits (W : X.C) : PreservesFiniteLimits (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
     (R := Stacks.SheafOfModules.Tensor.ringSheaf X.O) W
 
-attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteLimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteLimits
 
 /-- Restriction to the localized site preserves finite colimits. -/
-theorem ovFPreservesFiniteColimits (W : X.C) : PreservesFiniteColimits (ovF X W) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteColimits (W : X.C) : PreservesFiniteColimits (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits
     (R := Stacks.SheafOfModules.Tensor.ringSheaf X.O) W
 
-attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteColimits
 
 /-! ### The data on the localized site, at one spelling
 
@@ -221,32 +221,32 @@ type written at the third spelling, so that the definitional unfolding happens o
 every later statement is at a single spelling. -/
 
 /-- The structure sheaf of the localized site in degree zero. -/
-abbrev sliceUnitComplex (W : X.C) : Complexes (X.over W).O :=
-  (CochainComplex.singleFunctor (Mod (X.over W).O) 0).obj
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex (W : X.C) : Complexes (X.over W).O :=
+  (CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod (X.over W).O) 0).obj
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O))
 
 /-- The restriction of `O[0]` to the localized site is its structure sheaf in degree zero. -/
-def sliceUnitComplexIso (W : X.C) :
-    (restrictMod X.structureSheafComplex W : Complexes (X.over W).O) ≅ sliceUnitComplex W :=
-  SheafOfModules.overFunctorUnitComplexIso (Stacks.SheafOfModules.Tensor.ringSheaf X.O) W
+def _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplexIso (W : X.C) :
+    (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod X.structureSheafComplex W : Complexes (X.over W).O) ≅ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex W :=
+  Stacks.SheafOfModules.overFunctorUnitComplexIso (Stacks.SheafOfModules.Tensor.ringSheaf X.O) W
 
 /-- The map of complexes out of the structure sheaf of the localized site attached to a
 degree-zero cocycle section over `W` of a complex on `C`. -/
-def sliceCocycleHom (W : X.C) (A : Complexes X.O) (t : (A.X 0).val.obj (op W))
+def _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleHom (W : X.C) (A : Complexes X.O) (t : (A.X 0).val.obj (op W))
     (ht : (A.d 0 1).val.app (op W) t = 0) :
-    sliceUnitComplex W ⟶ (restrictMod A W : Complexes (X.over W).O) :=
-  SheafOfModules.cocycleHomOver (Stacks.SheafOfModules.Tensor.ringSheaf X.O) A W t ht
+    Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex W ⟶ (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod A W : Complexes (X.over W).O) :=
+  Stacks.SheafOfModules.cocycleHomOver (Stacks.SheafOfModules.Tensor.ringSheaf X.O) A W t ht
 
 /-- The restriction of a total tensor complex is the total tensor complex of the
 restrictions. -/
-def sliceTensorIso (W : X.C) (Mc Nc : Complexes X.O) :
-    (restrictMod (Mc ⊗ Nc : Complexes X.O) W : Complexes (X.over W).O) ≅
-      (restrictMod Mc W ⊗ restrictMod Nc W : Complexes (X.over W).O) :=
-  tensorComplexOverIso X W Mc Nc
+def _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIso (W : X.C) (Mc Nc : Complexes X.O) :
+    (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod (Mc ⊗ Nc : Complexes X.O) W : Complexes (X.over W).O) ≅
+      (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Mc W ⊗ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : Complexes (X.over W).O) :=
+  Stacks.AlgebraicGeometry.RingedSite.tensorComplexOverIso X W Mc Nc
 
 /-- **The degree-zero section over the final object which a map of complexes out of the structure
 sheaf of the localized site sends `1` to.** -/
-def sliceCocycleOf {W : X.C} {L : Complexes (X.over W).O} (φ : sliceUnitComplex W ⟶ L) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf {W : X.C} {L : Complexes (X.over W).O} (φ : Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex W ⟶ L) :
     (L.X 0).val.obj (op (Over.mk (𝟙 W))) :=
   ((HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O))).inv ≫
@@ -257,9 +257,9 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
   [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{u}]
   [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `sliceCocycleOf` is natural in the target. -/
-theorem sliceCocycleOf_comp {W : X.C} {L L' : Complexes (X.over W).O}
-    (φ : sliceUnitComplex W ⟶ L) (g : L ⟶ L') :
-    sliceCocycleOf (φ ≫ g) = (g.f 0).val.app (op (Over.mk (𝟙 W))) (sliceCocycleOf φ) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf_comp {W : X.C} {L L' : Complexes (X.over W).O}
+    (φ : Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex W ⟶ L) (g : L ⟶ L') :
+    Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf (φ ≫ g) = (g.f 0).val.app (op (Over.mk (𝟙 W))) (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf φ) :=
   rfl
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -267,10 +267,10 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
   [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The section a map of complexes out of the structure sheaf of the localized site produces is a
 cocycle. -/
-theorem sliceCocycleOf_d {W : X.C} {L : Complexes (X.over W).O} (φ : sliceUnitComplex W ⟶ L) :
-    (L.d 0 1).val.app (op (Over.mk (𝟙 W))) (sliceCocycleOf φ) = 0 := by
-  have hd : (sliceUnitComplex W).d 0 1 = 0 :=
-    HomologicalComplex.single_obj_d (V := Mod (X.over W).O) (c := ComplexShape.up ℤ) 0
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf_d {W : X.C} {L : Complexes (X.over W).O} (φ : Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex W ⟶ L) :
+    (L.d 0 1).val.app (op (Over.mk (𝟙 W))) (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf φ) = 0 := by
+  have hd : (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex W).d 0 1 = 0 :=
+    HomologicalComplex.single_obj_d (V := Stacks.SheafOfModules.DerivedMonoidal.Mod (X.over W).O) (c := ComplexShape.up ℤ) 0
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O)) 0 1
   have h1 : φ.f 0 ≫ L.d 0 1 = 0 := (φ.comm 0 1).trans (by rw [hd, zero_comp])
   have h2 : (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
@@ -286,109 +286,109 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
   [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **A map of complexes out of the structure sheaf of the localized site is determined by its
 `sliceCocycleOf`.** -/
-theorem sliceUnitComplex_hom_ext {W : X.C} {L : Complexes (X.over W).O}
-    {φ ψ : sliceUnitComplex W ⟶ L} (h : sliceCocycleOf φ = sliceCocycleOf ψ) : φ = ψ := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex_hom_ext {W : X.C} {L : Complexes (X.over W).O}
+    {φ ψ : Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex W ⟶ L} (h : Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf φ = Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf ψ) : φ = ψ := by
   refine HomologicalComplex.from_single_hom_ext ?_
   refine (cancel_epi (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O))).inv).1 ?_
-  exact unitHom_ext_of_terminal h
+  exact Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHom_ext_of_terminal h
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `sliceCocycleHom` sends `1` to the section it was built from. -/
-theorem sliceCocycleOf_sliceCocycleHom (W : X.C) (A : Complexes X.O)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf_sliceCocycleHom (W : X.C) (A : Complexes X.O)
     (t : (A.X 0).val.obj (op W)) (ht : (A.d 0 1).val.app (op W) t = 0) :
-    sliceCocycleOf (sliceCocycleHom W A t ht) = t :=
-  SheafOfModules.cocycleOfOver_cocycleHomOver (Stacks.SheafOfModules.Tensor.ringSheaf X.O) A W t ht
+    Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleHom W A t ht) = t :=
+  Stacks.SheafOfModules.cocycleOfOver_cocycleHomOver (Stacks.SheafOfModules.Tensor.ringSheaf X.O) A W t ht
 
 /-- The map of complexes out of the structure sheaf of the localized site attached to a
 degree-zero cocycle section over the final object of a complex on the localized site. -/
-def sliceUnitHom {W : X.C} (L : Complexes (X.over W).O)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitHom {W : X.C} (L : Complexes (X.over W).O)
     (s : (L.X 0).val.obj (op (Over.mk (𝟙 W))))
     (hs : (L.d 0 1).val.app (op (Over.mk (𝟙 W))) s = 0) :
-    sliceUnitComplex W ⟶ L :=
-  HomologicalComplex.mkHomFromSingle (unitHomOfTerminal _ s) (fun k hk => by
+    Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex W ⟶ L :=
+  HomologicalComplex.mkHomFromSingle (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHomOfTerminal _ s) (fun k hk => by
     obtain rfl : k = 1 := by simpa using hk.symm
-    refine unitHom_ext_of_terminal ?_
-    change (L.d 0 1).val.app (op (Over.mk (𝟙 W))) ((unitHomOfTerminal _ s).val.app
+    refine Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHom_ext_of_terminal ?_
+    change (L.d 0 1).val.app (op (Over.mk (𝟙 W))) ((Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHomOfTerminal _ s).val.app
       (op (Over.mk (𝟙 W)))
         (1 : ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O).obj.obj
           (op (Over.mk (𝟙 W)))))) = _
-    rw [unitHomOfTerminal_val_app, hs]
+    rw [Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHomOfTerminal_val_app, hs]
     rfl)
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ W : X.C, HasSheafify (X.J.over W) AddCommGrpCat.{u}]
   [∀ W : X.C, (X.J.over W).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `sliceUnitHom` sends `1` to the section it was built from. -/
-theorem sliceCocycleOf_sliceUnitHom {W : X.C} (L : Complexes (X.over W).O)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf_sliceUnitHom {W : X.C} (L : Complexes (X.over W).O)
     (s : (L.X 0).val.obj (op (Over.mk (𝟙 W))))
     (hs : (L.d 0 1).val.app (op (Over.mk (𝟙 W))) s = 0) :
-    sliceCocycleOf (sliceUnitHom L s hs) = s := by
-  have h : (sliceUnitHom L s hs).f 0 = (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
+    Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitHom L s hs) = s := by
+  have h : (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitHom L s hs).f 0 = (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O))).hom ≫
-        unitHomOfTerminal _ s :=
+        Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHomOfTerminal _ s :=
     HomologicalComplex.mkHomFromSingle_f _ _
-  rw [sliceCocycleOf, h, Iso.inv_hom_id_assoc]
-  exact unitHomOfTerminal_val_app _ s
+  rw [Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf, h, Iso.inv_hom_id_assoc]
+  exact Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.unitHomOfTerminal_val_app _ s
 
 /-- **The tensor isomorphism of an invertible object, read on the localized site.** For K-flat
 `ℳ`, `𝒩` and `γ : Q(Tot(ℳ ⊗ 𝒩)) ≅ Q(O[0])` in `D(O)`, the restrictions of `ℳ` and `𝒩` to `C/W`
 satisfy `Q(ℳ|_W) ⊗ Q(𝒩|_W) ≅ 𝟙` in `D(O|_W)`: the comparison of Stacks 0FPT, the chain-level
 identification of `Tot(ℳ ⊗ 𝒩)|_W` with `Tot(ℳ|_W ⊗ 𝒩|_W)`, the restriction of `γ`, and the
 identification of `O[0]|_W` with the structure sheaf of `C/W` in degree zero. -/
-def sliceTensorIsoUnit (W : X.C) (Mc Nc : Complexes X.O) (hM : KFlat X.O Mc)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIsoUnit (W : X.C) (Mc Nc : Complexes X.O) (hM : KFlat X.O Mc)
     (hN : KFlat X.O Nc)
     (γ : DerivedCategory.Q.obj (Mc ⊗ Nc : Complexes X.O) ≅
       DerivedCategory.Q.obj X.structureSheafComplex) :
     letI := derivedMonoidal (X.over W).O
-    DerivedCategory.Q.obj (restrictMod Mc W) ⊗ DerivedCategory.Q.obj (restrictMod Nc W) ≅
+    DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Mc W) ⊗ DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W) ≅
       𝟙_ (Stacks.SheafOfModules.DerivedMonoidal.DerivedModules (X.over W).O) :=
   letI := derivedMonoidal (X.over W).O
   (symmetricMonoidalDerived (X.over W).O).comparison _ _
       (Stacks.Cohomology.DerivedRestriction.kFlat_restriction X W Mc hM)
       (Stacks.Cohomology.DerivedRestriction.kFlat_restriction X W Nc hN) ≪≫
-    DerivedCategory.Q.mapIso (sliceTensorIso W Mc Nc).symm ≪≫
-    ((ovF X W).mapDerivedCategoryFactors.app (Mc ⊗ Nc : Complexes X.O)).symm ≪≫
-    (ovF X W).mapDerivedCategory.mapIso γ ≪≫
-    (ovF X W).mapDerivedCategoryFactors.app X.structureSheafComplex ≪≫
-    DerivedCategory.Q.mapIso (sliceUnitComplexIso W) ≪≫
+    DerivedCategory.Q.mapIso (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIso W Mc Nc).symm ≪≫
+    ((Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.app (Mc ⊗ Nc : Complexes X.O)).symm ≪≫
+    (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategory.mapIso γ ≪≫
+    (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.app X.structureSheafComplex ≪≫
+    DerivedCategory.Q.mapIso (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplexIso W) ≪≫
     (symmetricMonoidalDerived (X.over W).O).unitIso.symm
 
 /-- **The inverse of `sliceTensorIsoUnit` at chain level.** If the restriction of `γ⁻¹` to `C/W`
 is the class of the map of complexes attached to a degree-zero cocycle section `t` of
 `Tot(ℳ ⊗ 𝒩)` over `W`, then the inverse of `sliceTensorIsoUnit` is the class of that map
 followed by the chain-level identification `Tot(ℳ ⊗ 𝒩)|_W ≅ Tot(ℳ|_W ⊗ 𝒩|_W)`. -/
-theorem sliceTensorIsoUnit_inv (W : X.C) (Mc Nc : Complexes X.O) (hM : KFlat X.O Mc)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIsoUnit_inv (W : X.C) (Mc Nc : Complexes X.O) (hM : KFlat X.O Mc)
     (hN : KFlat X.O Nc)
     (γ : DerivedCategory.Q.obj (Mc ⊗ Nc : Complexes X.O) ≅
       DerivedCategory.Q.obj X.structureSheafComplex)
     (t : ((Mc ⊗ Nc : Complexes X.O).X 0).val.obj (op W))
     (ht : ((Mc ⊗ Nc : Complexes X.O).d 0 1).val.app (op W) t = 0)
-    (hβ : (ovF X W).mapDerivedCategory.map γ.inv ≫
-        (ovF X W).mapDerivedCategoryFactors.hom.app (Mc ⊗ Nc : Complexes X.O) =
-      (ovF X W).mapDerivedCategoryFactors.hom.app X.structureSheafComplex ≫
-        DerivedCategory.Q.map ((sliceUnitComplexIso W).hom ≫ sliceCocycleHom W _ t ht)) :
+    (hβ : (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategory.map γ.inv ≫
+        (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.hom.app (Mc ⊗ Nc : Complexes X.O) =
+      (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.hom.app X.structureSheafComplex ≫
+        DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplexIso W).hom ≫ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleHom W _ t ht)) :
     letI := derivedMonoidal (X.over W).O
-    (sliceTensorIsoUnit W Mc Nc hM hN γ).inv =
+    (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIsoUnit W Mc Nc hM hN γ).inv =
       (symmetricMonoidalDerived (X.over W).O).unitIso.hom ≫
-        DerivedCategory.Q.map (sliceCocycleHom W _ t ht ≫ (sliceTensorIso W Mc Nc).hom) ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleHom W _ t ht ≫ (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIso W Mc Nc).hom) ≫
         ((symmetricMonoidalDerived (X.over W).O).comparison _ _
           (Stacks.Cohomology.DerivedRestriction.kFlat_restriction X W Mc hM)
           (Stacks.Cohomology.DerivedRestriction.kFlat_restriction X W Nc hN)).inv := by
   let := derivedMonoidal (X.over W).O
-  have hR : (ovF X W).mapDerivedCategoryFactors.inv.app X.structureSheafComplex ≫
-        (ovF X W).mapDerivedCategory.map γ.inv ≫
-          (ovF X W).mapDerivedCategoryFactors.hom.app (Mc ⊗ Nc : Complexes X.O) =
-      DerivedCategory.Q.map ((sliceUnitComplexIso W).hom ≫ sliceCocycleHom W _ t ht) := by
+  have hR : (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.inv.app X.structureSheafComplex ≫
+        (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategory.map γ.inv ≫
+          (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.hom.app (Mc ⊗ Nc : Complexes X.O) =
+      DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplexIso W).hom ≫ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleHom W _ t ht) := by
     rw [hβ]
     exact Iso.inv_hom_id_app_assoc _ _ _
-  have h1 : (sliceTensorIsoUnit W Mc Nc hM hN γ).inv =
+  have h1 : (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIsoUnit W Mc Nc hM hN γ).inv =
       (((((((symmetricMonoidalDerived (X.over W).O).unitIso.hom ≫
-        DerivedCategory.Q.map (sliceUnitComplexIso W).inv) ≫
-        (ovF X W).mapDerivedCategoryFactors.inv.app X.structureSheafComplex) ≫
-        (ovF X W).mapDerivedCategory.map γ.inv) ≫
-        (ovF X W).mapDerivedCategoryFactors.hom.app (Mc ⊗ Nc : Complexes X.O)) ≫
-        DerivedCategory.Q.map (sliceTensorIso W Mc Nc).hom) ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplexIso W).inv) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.inv.app X.structureSheafComplex) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategory.map γ.inv) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.hom.app (Mc ⊗ Nc : Complexes X.O)) ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIso W Mc Nc).hom) ≫
         ((symmetricMonoidalDerived (X.over W).O).comparison _ _
           (Stacks.Cohomology.DerivedRestriction.kFlat_restriction X W Mc hM)
           (Stacks.Cohomology.DerivedRestriction.kFlat_restriction X W Nc hN)).inv) := rfl
@@ -404,47 +404,47 @@ the map of complexes attached to a degree-zero cocycle section `t` of `Tot(ℳ �
 monomorphism in degree one, and let `s` be a degree-zero section of `Tot(𝒦 ⊗ 𝒩|_W)` over the
 final object of `C/W` carried by `ι ▷ 𝒩|_W` to the image of `t`. Then `Q(ℳ|_W)` is a retract of
 `Q(𝒦)` in `D(O|_W)`. -/
-theorem nonempty_retract_restrictMod_of_tensorIsoUnit (W : X.C) (Mc Nc : Complexes X.O)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.nonempty_retract_restrictMod_of_tensorIsoUnit (W : X.C) (Mc Nc : Complexes X.O)
     (hM : KFlat X.O Mc) (hN : KFlat X.O Nc)
     (γ : DerivedCategory.Q.obj (Mc ⊗ Nc : Complexes X.O) ≅
       DerivedCategory.Q.obj X.structureSheafComplex)
     (t : ((Mc ⊗ Nc : Complexes X.O).X 0).val.obj (op W))
     (ht : ((Mc ⊗ Nc : Complexes X.O).d 0 1).val.app (op W) t = 0)
-    (hβ : (ovF X W).mapDerivedCategory.map γ.inv ≫
-        (ovF X W).mapDerivedCategoryFactors.hom.app (Mc ⊗ Nc : Complexes X.O) =
-      (ovF X W).mapDerivedCategoryFactors.hom.app X.structureSheafComplex ≫
-        DerivedCategory.Q.map ((sliceUnitComplexIso W).hom ≫ sliceCocycleHom W _ t ht))
-    (K : Complexes (X.over W).O) (ι : K ⟶ restrictMod Mc W)
-    [Mono ((ι ▷ restrictMod Nc W : (K ⊗ restrictMod Nc W : Complexes (X.over W).O) ⟶
-      (restrictMod Mc W ⊗ restrictMod Nc W : Complexes (X.over W).O)).f 1)]
-    (s : ((K ⊗ restrictMod Nc W : Complexes (X.over W).O).X 0).val.obj (op (Over.mk (𝟙 W))))
-    (hs : ((ι ▷ restrictMod Nc W : (K ⊗ restrictMod Nc W : Complexes (X.over W).O) ⟶
-        (restrictMod Mc W ⊗ restrictMod Nc W : Complexes (X.over W).O)).f 0).val.app
+    (hβ : (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategory.map γ.inv ≫
+        (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.hom.app (Mc ⊗ Nc : Complexes X.O) =
+      (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.ovF X W).mapDerivedCategoryFactors.hom.app X.structureSheafComplex ≫
+        DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplexIso W).hom ≫ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleHom W _ t ht))
+    (K : Complexes (X.over W).O) (ι : K ⟶ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Mc W)
+    [Mono ((ι ▷ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : (K ⊗ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : Complexes (X.over W).O) ⟶
+      (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Mc W ⊗ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : Complexes (X.over W).O)).f 1)]
+    (s : ((K ⊗ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : Complexes (X.over W).O).X 0).val.obj (op (Over.mk (𝟙 W))))
+    (hs : ((ι ▷ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : (K ⊗ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : Complexes (X.over W).O) ⟶
+        (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Mc W ⊗ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : Complexes (X.over W).O)).f 0).val.app
           (op (Over.mk (𝟙 W))) s =
-      ((sliceTensorIso W Mc Nc).hom.f 0).val.app (op (Over.mk (𝟙 W)))
-        (sliceCocycleOf (sliceCocycleHom W _ t ht))) :
-    Nonempty (Retract (DerivedCategory.Q.obj (restrictMod Mc W)) (DerivedCategory.Q.obj K)) := by
+      ((Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIso W Mc Nc).hom.f 0).val.app (op (Over.mk (𝟙 W)))
+        (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleHom W _ t ht))) :
+    Nonempty (Retract (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Mc W)) (DerivedCategory.Q.obj K)) := by
   let := derivedMonoidal (X.over W).O
   let := derivedSymmetric (X.over W).O
   obtain ⟨Θ, hΘ⟩ := exists_iso_whiskerRight_comp (X.over W).O ι
     (Stacks.Cohomology.DerivedRestriction.kFlat_restriction X W Mc hM)
     (Stacks.Cohomology.DerivedRestriction.kFlat_restriction X W Nc hN)
   -- `s` is a cocycle, because its image is.
-  have hsd : ((K ⊗ restrictMod Nc W : Complexes (X.over W).O).d 0 1).val.app
+  have hsd : ((K ⊗ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : Complexes (X.over W).O).d 0 1).val.app
       (op (Over.mk (𝟙 W))) s = 0 := by
-    refine SheafOfModules.d_zero_of_mono_f_one
-      (ι ▷ restrictMod Nc W : (K ⊗ restrictMod Nc W : Complexes (X.over W).O) ⟶ _) s ?_
-    rw [hs, ← sliceCocycleOf_comp]
-    exact sliceCocycleOf_d _
-  have hc₀ : sliceUnitHom _ s hsd ≫ (ι ▷ restrictMod Nc W) =
-      sliceCocycleHom W _ t ht ≫ (sliceTensorIso W Mc Nc).hom := by
-    refine sliceUnitComplex_hom_ext ?_
-    rw [sliceCocycleOf_comp, sliceCocycleOf_comp, sliceCocycleOf_sliceUnitHom, hs]
-  refine nonempty_retract_of_tensorIsoUnit_inv_eq (sliceTensorIsoUnit W Mc Nc hM hN γ)
-    ((β_ _ _).hom ≫ (sliceTensorIsoUnit W Mc Nc hM hN γ).hom) (DerivedCategory.Q.map ι)
+    refine Stacks.SheafOfModules.d_zero_of_mono_f_one
+      (ι ▷ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : (K ⊗ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W : Complexes (X.over W).O) ⟶ _) s ?_
+    rw [hs, ← Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf_comp]
+    exact Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf_d _
+  have hc₀ : Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitHom _ s hsd ≫ (ι ▷ Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.restrictMod Nc W) =
+      Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleHom W _ t ht ≫ (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIso W Mc Nc).hom := by
+    refine Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitComplex_hom_ext ?_
+    rw [Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf_comp, Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf_comp, Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceCocycleOf_sliceUnitHom, hs]
+  refine Stacks.CategoryTheory.nonempty_retract_of_tensorIsoUnit_inv_eq (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIsoUnit W Mc Nc hM hN γ)
+    ((β_ _ _).hom ≫ (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIsoUnit W Mc Nc hM hN γ).hom) (DerivedCategory.Q.map ι)
     ((symmetricMonoidalDerived (X.over W).O).unitIso.hom ≫
-      DerivedCategory.Q.map (sliceUnitHom _ s hsd) ≫ Θ.hom) ?_
-  refine Eq.trans ?_ (sliceTensorIsoUnit_inv W Mc Nc hM hN γ t ht hβ).symm
+      DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceUnitHom _ s hsd) ≫ Θ.hom) ?_
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.sliceTensorIsoUnit_inv W Mc Nc hM hN γ t ht hβ).symm
   refine (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ?_)
   refine (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) hΘ).trans ?_)
   refine (Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) ?_)

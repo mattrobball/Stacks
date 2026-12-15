@@ -56,8 +56,8 @@ the base change of the final object.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -76,17 +76,17 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂} {𝒞 : Type u₃} [Category.{v₁
 transpose of `φ` along `c ⊣ e` followed by `e` of the unit of `L ⊣ R`. This is
 `CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp` for the composite adjunction
 `c ⋙ L ⊣ R ⋙ e`, with the transpose of `L.map φ` along `L ⊣ R` computed. -/
-theorem homEquiv_leftAdjointUniq_inv_app_comp_map (M : 𝒞) {A : 𝒜} (φ : c.obj M ⟶ A) :
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp_map (M : 𝒞) {A : 𝒜} (φ : c.obj M ⟶ A) :
     adjc'.homEquiv M (L.obj A) (((adjc.comp adj).leftAdjointUniq adjc').inv.app M ≫ L.map φ) =
       adjc.homEquiv M A φ ≫ e.map (adj.unit.app A) := by
-  rw [homEquiv_leftAdjointUniq_inv_app_comp, comp_homEquiv]
+  rw [Stacks.CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp, comp_homEquiv]
   simp [homEquiv_unit]
 
 /-- For adjunctions `L ⊣ R`, `c ⊣ e` and `c' ⊣ R ⋙ e`, with `θ : c ⋙ L ≅ c'` the canonical
 comparison of left adjoints, the map `φ ↦ θ⁻¹ ≫ L.map φ` from `c M ⟶ A` to `c' M ⟶ L A` is
 bijective as soon as `e` inverts the unit of `L ⊣ R` at `A`: up to the two adjunction
 bijections it is postcomposition with `e` of that unit. -/
-theorem bijective_leftAdjointUniq_inv_app_comp_map (M : 𝒞) (A : 𝒜)
+theorem _root_.Stacks.CategoryTheory.Adjunction.bijective_leftAdjointUniq_inv_app_comp_map (M : 𝒞) (A : 𝒜)
     [IsIso (e.map (adj.unit.app A))] :
     Function.Bijective (fun φ : c.obj M ⟶ A =>
       ((adjc.comp adj).leftAdjointUniq adjc').inv.app M ≫ L.map φ) := by
@@ -99,7 +99,7 @@ theorem bijective_leftAdjointUniq_inv_app_comp_map (M : 𝒞) (A : 𝒜)
       ((adjc.comp adj).leftAdjointUniq adjc').inv.app M ≫ L.map φ) =
         (adjc'.homEquiv M (L.obj A)).symm ∘ post ∘ adjc.homEquiv M A :=
     funext fun φ => (adjc'.homEquiv M (L.obj A)).eq_symm_apply.mpr
-      (homEquiv_leftAdjointUniq_inv_app_comp_map adj adjc adjc' M φ)
+      (Stacks.CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp_map adj adjc adjc' M φ)
   rw [h]
   exact (adjc'.homEquiv _ _).symm.bijective.comp (post.bijective.comp (adjc.homEquiv _ _).bijective)
 
@@ -119,13 +119,13 @@ forgetful functor preserves filtered colimits of that size. This generalizes
 case `v = 0`. -/
 instance preservesLeftKanExtensions_forget_smallEtaleBaseChange_max {X Y : Scheme.{u}}
     (i : Y ⟶ X) :
-    (forget AddCommGrpCat.{max (u + 1) v}).PreservesLeftKanExtensions
+    (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}).PreservesLeftKanExtensions
       (smallEtaleBaseChange i).op := by
   intro P
   have hfil : ∀ V : Y.Etaleᵒᵖ,
       IsFiltered (CostructuredArrow (smallEtaleBaseChange i).op V) := fun V =>
     IsFiltered.of_equivalence (structuredArrowOpEquivalence (smallEtaleBaseChange i) V.unop)
-  have : PreservesFilteredColimitsOfSize.{u, u + 1} (forget AddCommGrpCat.{max (u + 1) v}) :=
+  have : PreservesFilteredColimitsOfSize.{u, u + 1} (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) :=
     preservesFilteredColimitsOfSize_of_univLE.{max (u + 1) v, max (u + 1) v, u, u + 1} _
   infer_instance
 
@@ -149,43 +149,43 @@ theorem isIso_etaleAbelianInverseImage_unit_app_final {X Y : Scheme.{u}} (p : Y 
   have hid : a.left ≫ pullback.fst V.hom p =
       pullback.fst (𝟙 X) p := Category.id_comp _
   have hset := isIso_smallEtaleInverseImageSections.{u, v} p
-    ((sheafCompose X.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v})).obj F)
+    ((sheafCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).obj F)
     a (hid ▸ MorphismProperty.pullback_fst (𝟙 X) p hsub)
     (hid ▸ (inferInstance : GeometricallyConnected (pullback.fst (𝟙 X) p)))
   simp only [smallEtaleInverseImageSections] at hset
   rw [show a.op = 𝟙 _ from rfl, CategoryTheory.Functor.map_id, Category.comp_id] at hset
   have hcomp : IsIso (coefficientPullbackComparison (smallEtaleBaseChange p)
-      X.smallEtaleTopology Y.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v}) F) := by
+      X.smallEtaleTopology Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) F) := by
     rw [← coefficientPullbackTwoSquare_app]
     infer_instance
   have hcompV : IsIso ((coefficientPullbackComparison (smallEtaleBaseChange p)
-      X.smallEtaleTopology Y.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v}) F).hom.app
+      X.smallEtaleTopology Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) F).hom.app
         (Opposite.op ((smallEtaleBaseChange p).obj V))) := by
     have : IsIso (coefficientPullbackComparison (smallEtaleBaseChange p)
-      X.smallEtaleTopology Y.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v}) F).hom :=
+      X.smallEtaleTopology Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) F).hom :=
       Functor.map_isIso (sheafToPresheaf Y.smallEtaleTopology (Type (max (u + 1) v)))
         (coefficientPullbackComparison (smallEtaleBaseChange p) X.smallEtaleTopology
-          Y.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v}) F)
+          Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) F)
     infer_instance
-  have h : (forget AddCommGrpCat.{max (u + 1) v}).map
+  have h : (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}).map
       (((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
         (smallEtaleBaseChange p) AddCommGrpCat.{max (u + 1) v}
         X.smallEtaleTopology Y.smallEtaleTopology).unit.app F).hom.app (Opposite.op V)) =
       smallEtaleUnitApp p
-          ((sheafCompose X.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v})).obj F) V ≫
+          ((sheafCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})).obj F) V ≫
         (coefficientPullbackComparison (smallEtaleBaseChange p) X.smallEtaleTopology
-          Y.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v}) F).hom.app
+          Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) F).hom.app
             (Opposite.op ((smallEtaleBaseChange p).obj V)) :=
     (Category.comp_id _).symm.trans (congrArg (fun φ => φ.hom.app (Opposite.op V))
       (coefficientPullbackComparison_unit (smallEtaleBaseChange p) X.smallEtaleTopology
-        Y.smallEtaleTopology (forget AddCommGrpCat.{max (u + 1) v}) F)).symm
-  have : IsIso ((forget AddCommGrpCat.{max (u + 1) v}).map
+        Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) F)).symm
+  have : IsIso ((CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}).map
       (((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
         (smallEtaleBaseChange p) AddCommGrpCat.{max (u + 1) v}
         X.smallEtaleTopology Y.smallEtaleTopology).unit.app F).hom.app (Opposite.op V))) := by
     rw [h]
     exact IsIso.comp_isIso' hset hcompV
-  exact isIso_of_reflects_iso _ (forget AddCommGrpCat.{max (u + 1) v})
+  exact isIso_of_reflects_iso _ (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})
 
 /-- For `p : Y ⟶ X` universally submersive with geometrically connected fibres, restriction
 along `p` is bijective on degree-`0` étale cohomology of every abelian sheaf. This is Tag 0EZK
@@ -193,9 +193,9 @@ for abelian sheaves, read in degree `0` of `Ext`-cohomology. -/
 theorem bijective_etaleCohomologyRestrictionMap_zero {X Y : Scheme.{u}} (p : Y ⟶ X)
     (hsub : (topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}).universally p)
     [GeometricallyConnected p]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
       HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
     Function.Bijective (etaleCohomologyRestrictionMap.{u, v, w} p F 0) :=
@@ -211,7 +211,7 @@ theorem bijective_etaleCohomologyRestrictionMap_zero {X Y : Scheme.{u}} (p : Y �
   have : IsIso (((sheafSections X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
       (Opposite.op T)).map (adj.unit.app F)) :=
     isIso_etaleAbelianInverseImage_unit_app_final p hsub F
-  have hΦ := Adjunction.bijective_leftAdjointUniq_inv_app_comp_map adj
+  have hΦ := CategoryTheory.Adjunction.bijective_leftAdjointUniq_inv_app_comp_map adj
     (constantSheafAdj _ _ hT) (constantSheafAdj _ _ hGT) (AddCommGrpCat.of (ULift ℤ)) F
   have hcomp : etaleCohomologyRestrictionMap.{u, v, w} p F 0 ∘ Abelian.Ext.mk₀ =
       Abelian.Ext.mk₀ ∘ (fun φ => (((constantSheafAdj _ _ hT).comp adj).leftAdjointUniq
@@ -233,9 +233,9 @@ geometrically connected over the separably closed field `k`. -/
 theorem bijective_etaleCohomologyRestrictionMap_scalarExtensionFst_zero
     (k k' : Type u) [Field k] [IsSepClosed k] [Field k'] [Algebra k k']
     {X : Scheme.{u}} (π : X ⟶ Spec (.of k))
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (scalarExtension k k' π);
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (scalarExtension k k' π);
       HasExt.{w} (Sheaf (scalarExtension k k' π).smallEtaleTopology
         AddCommGrpCat.{max (u + 1) v})]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :

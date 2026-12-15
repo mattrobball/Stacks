@@ -56,6 +56,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MR](https://stacks.math.columbia.edu/tag/07MR)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,8 +67,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Abelian _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -186,8 +187,8 @@ Three steps: the exact functor `forgetBaseAction` comes out of the right derived
 def moduleCohomologyFunctorIsoAbelian (j : ℕ) :
     moduleCohomologyFunctor S j ⋙ forgetBaseAction S ≅
       toAbelianSheaf S ⋙ (globalSections S).rightDerived j :=
-  (Functor.rightDerivedCompIso (baseModuleGlobalSections S) (forgetBaseAction S) j).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso (moduleGlobalSectionsIsoAbelian S) j ≪≫
+  (CategoryTheory.Functor.rightDerivedCompIso (baseModuleGlobalSections S) (forgetBaseAction S) j).symm ≪≫
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso (moduleGlobalSectionsIsoAbelian S) j ≪≫
       abelianComparisonIso S j
 
 /-- **The module-valued `H^j(Cris(X/S), M)` vanishes exactly when the abelian-valued
@@ -217,3 +218,4 @@ theorem vanishing07MR_of_abelianVanishing07MR' (hab : AbelianVanishing07MR S) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

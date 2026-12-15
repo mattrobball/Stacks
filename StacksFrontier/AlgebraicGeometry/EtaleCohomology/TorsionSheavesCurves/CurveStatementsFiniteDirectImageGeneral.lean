@@ -51,8 +51,8 @@ need not be torsion.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -67,7 +67,7 @@ attribute [local instance] hasExt_sheaf_smallEtale_succ
 
 section DirectImage
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
   [∀ (T T' : B.Scheme) (f : T' ⟶ T),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1}
@@ -82,7 +82,7 @@ morphism of schemes contained in a big étale site `B`, with `X` Noetherian. An 
 on `X_étale` is constructible if `f_* F` is: `F` is a quotient of `f⁻¹ f_* F` (Tag 04C9), which is
 constructible (Tag 095G), and quotients of constructible sheaves on a Noetherian scheme are
 constructible (Proposition 09BH). -/
-theorem isConstructibleEtaleAbelianSheaf_of_directImage {X Y : Scheme.{u}} [IsNoetherian X]
+theorem isConstructibleEtaleAbelianSheaf_of_directImage {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (f : X ⟶ Y) (hf : IsIntegralHom f) (hX : B.Contains X) (hY : B.Contains Y)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (h : IsConstructibleEtaleAbelianSheaf.{u, 0} B Y hY
@@ -103,7 +103,7 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (π : Y ⟶ Spec (.of k)) (f 
 of Situation 0A52 hold for `F`, they hold for `f_* F`. -/
 @[stacks 0A5D "all eight statements of 0A52 at once, at the coefficients AddCommGrpCat.{u+1}; \
 only f finite and X Noetherian are used"]
-theorem CurveStatements.directImage_of_isFinite [IsNoetherian X]
+theorem CurveStatements.directImage_of_isFinite [AlgebraicGeometry.IsNoetherian X]
     [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
     {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}}
@@ -133,8 +133,8 @@ theorem CurveStatements.directImage_of_isFinite [IsNoetherian X]
     have := isIso_etaleAbelianBaseChange_of_isFinite_of_isPullback f g g' f' sq
     exact ⟨bijective_etaleCohomologyRestrictionMap_directImage_iff.{u, 0, u + 1} f g g' f' sq.w F q,
       surjective_etaleCohomologyRestrictionMap_directImage_iff.{u, 0, u + 1} f g g' f' sq.w F q⟩
-  have hXB : ∀ (B : BigEtaleSite.{u}), B.Contains Y → B.Contains X := fun B hY ↦
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hY
+  have hXB : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}), B.Contains Y → B.Contains X := fun B hY ↦
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hY
   refine
     { vanishing := fun q hq ↦ hsub q (h.vanishing q hq)
       affineVanishing := fun hY q hq ↦ by

@@ -26,11 +26,13 @@ scheme `V` of the site. If the restriction `𝓛|_V` of `𝓛` to `V` is isomorp
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -40,7 +42,7 @@ namespace C1764Prereq
 
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 
-variable {S : Scheme.{u}} {hS : B.Contains S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For an invertible module `𝓛` on an algebraic space `X`, a scheme `V` of the site over `X` and
 an isomorphism of `𝓛|_V` with an invertible `𝒪_V`-module `M`, the restriction of `𝓛^{⊗ n}` to `V`
@@ -73,3 +75,4 @@ theorem nonempty_baseChangeModule_invertibleTensorPower_iso {X : AlgebraicSpaces
 end C1764Prereq
 
 end AlgebraicGeometry
+end Stacks

@@ -81,7 +81,7 @@ theorem sheafMultiplicity_eq_zero_of_notMem_supp (F : X.Modules) {x : X}
 /-- The coefficient function of the cycle of a coherent sheaf: the multiplicity of the sheaf at a
 point of the support whose closure has delta-dimension `k`, and zero elsewhere. -/
 def sheafCycleCoeff (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules)
-    [F.IsCoherent] (k : ℤ) (x : X) : ℤ :=
+    [(Root.SheafOfModules.IsCoherent F)] (k : ℤ) (x : X) : ℤ :=
   open Classical in
   if x ∈ SheafOfModules.supp F ∧ relativeDimension C.dimensionFunction f x = k then
     sheafMultiplicity F x
@@ -89,7 +89,7 @@ def sheafCycleCoeff (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType
 
 /-- A point with nonzero coefficient lies in the support and has relative dimension `k`. -/
 private theorem mem_supp_and_relativeDimension_eq_of_sheafCycleCoeff_ne_zero
-    (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent]
+    (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (k : ℤ) {x : X} (h : sheafCycleCoeff C f F k x ≠ 0) :
     x ∈ SheafOfModules.supp F ∧ relativeDimension C.dimensionFunction f x = k := by
   classical
@@ -101,7 +101,7 @@ the sheaf has delta-dimension at most `k`: every point carrying a nonzero coeffi
 generic point of an irreducible component of the support, and those components form a locally
 finite family. -/
 theorem locallyFiniteSupport_sheafCycleCoeff (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) :
     LocallyFiniteSupport (sheafCycleCoeff C f F k) := by
   classical
@@ -132,7 +132,7 @@ theorem locallyFiniteSupport_sheafCycleCoeff (C : ChowSituation.{u}) (f : X ⟶ 
 /-- The cycle of a coherent sheaf whose support has delta-dimension at most `k`, before recording
 that it has delta-dimension `k`. -/
 def coherentSheafCycle (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) :
     AlgebraicCycle X ℤ where
   toFun := sheafCycleCoeff C f F k
@@ -142,7 +142,7 @@ def coherentSheafCycle (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteT
 /-- The cycle of a coherent sheaf has delta-dimension `k`: by construction a point carrying a
 nonzero coefficient has relative dimension `k`. -/
 theorem coherentSheafCycle_mem_cyclesOfDimension (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) :
     coherentSheafCycle C f F k hFk ∈ cyclesOfDimension C f k := by
   rw [mem_cyclesOfDimension_iff_forall_point]
@@ -154,7 +154,7 @@ delta-dimension at most `k`: the coefficient at a point of the support whose clo
 delta-dimension `k` is the length of the stalk there. -/
 @[stacks 02QX "part (2): associated cycle"]
 def cycleAssociatedToCoherentSheaf (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) :
     CycleGroup C f k :=
   ⟨coherentSheafCycle C f F k hFk, coherentSheafCycle_mem_cyclesOfDimension C f F k hFk⟩
@@ -162,7 +162,7 @@ def cycleAssociatedToCoherentSheaf (C : ChowSituation.{u}) (f : X ⟶ C.S) [Loca
 /-- The coefficient of `[F]_k` at a point is the multiplicity of the sheaf there exactly when the
 point lies in the support and its closure has delta-dimension `k`, and is zero otherwise. -/
 theorem cycleAssociatedToCoherentSheaf_apply (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) (x : X) :
     (cycleAssociatedToCoherentSheaf C f F k hFk).val x =
       open Classical in
@@ -175,7 +175,7 @@ theorem cycleAssociatedToCoherentSheaf_apply (C : ChowSituation.{u}) (f : X ⟶ 
 `k`-cycle when the support of the sheaf has delta-dimension at most `k`. -/
 @[stacks 02QX "part (2): existence of the associated cycle"]
 theorem exists_cycleAssociatedToCoherentSheaf (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) :
     ∃ c : CycleGroup C f k, ∀ x : X, (c : AlgebraicCycle X ℤ) x =
       open Classical in
@@ -188,7 +188,7 @@ theorem exists_cycleAssociatedToCoherentSheaf (C : ChowSituation.{u}) (f : X ⟶
 multiplicity of the sheaf, with no condition on the support: off the support the multiplicity is
 already zero. -/
 theorem cycleAssociatedToCoherentSheaf_apply_of_relativeDimension_eq (C : ChowSituation.{u})
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) {x : X}
     (hx : relativeDimension C.dimensionFunction f x = k) :
     (cycleAssociatedToCoherentSheaf C f F k hFk).val x = sheafMultiplicity F x := by
@@ -201,7 +201,7 @@ theorem cycleAssociatedToCoherentSheaf_apply_of_relativeDimension_eq (C : ChowSi
 /-- At a point whose closure does not have delta-dimension `k`, the coefficient of `[F]_k`
 vanishes. -/
 theorem cycleAssociatedToCoherentSheaf_apply_of_relativeDimension_ne (C : ChowSituation.{u})
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) {x : X}
     (hx : relativeDimension C.dimensionFunction f x ≠ k) :
     (cycleAssociatedToCoherentSheaf C f F k hFk).val x = 0 := by

@@ -96,9 +96,10 @@ exists in the development only as a `private` declaration inside
 * [Stacks Project, Tag 09ZS](https://stacks.math.columbia.edu/tag/09ZS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 open Stacks.FundamentalGroup Stacks.RelativeSpec
 open Stacks.LocalCohomology (complementZeroLocus localCohomologyModule)
 open Stacks.Algebraization (CompletionFullyFaithfulOnFiniteLocallyFree
@@ -109,6 +110,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocalLefschetzSituation
 
@@ -201,12 +203,12 @@ private theorem exists_finiteEtale_extension_of_isEquivalence_of_fullyFaithful
     (S : LocalLefschetzSituation.{u})
     (hequiv : (finiteEtaleBaseChange S.X₀ToX).IsEquivalence)
     (hfull : Nonempty (finiteEtaleBaseChange S.U₀ToU).FullyFaithful)
-    (V : Scheme.{u}) (pi : V ⟶ S.U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi S.U₀ToU ⟶ Y₀)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ S.U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi S.U₀ToU ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi S.U₀ToU) g₀ S.U₀Open.ι f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g S.UOpen.ι p := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g S.UOpen.ι p := by
   let : (finiteEtaleBaseChange S.X₀ToX).IsEquivalence := hequiv
   let E := finiteEtaleBaseChange S.X₀ToX
   let F := finiteEtaleBaseChange S.U₀ToU
@@ -221,13 +223,13 @@ private theorem exists_finiteEtale_extension_of_isEquivalence_of_fullyFaithful
   let : F.Faithful := (Classical.choice hfull).faithful
   let ecomp : G ⋙ F ≅ E ⋙ J :=
     (MorphismProperty.Over.pullbackComp
-        (P := (finiteEtale : MorphismProperty Scheme.{u})) (Q := ⊤)
+        (P := (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u})) (Q := ⊤)
         S.U₀ToU S.UOpen.ι).symm ≪≫
       MorphismProperty.Over.pullbackCongr
-          (P := (finiteEtale : MorphismProperty Scheme.{u})) (Q := ⊤)
+          (P := (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u})) (Q := ⊤)
           S.U₀ToU_comp_immersion ≪≫
         MorphismProperty.Over.pullbackComp
-          (P := (finiteEtale : MorphismProperty Scheme.{u})) (Q := ⊤)
+          (P := (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u})) (Q := ⊤)
           S.U₀Open.ι S.X₀ToX
   let eV₀ : F.obj v ≅ J.obj y₀ := MorphismProperty.Over.isoMk
     (h₀.isoPullback ≪≫ pullbackSymmetry S.U₀Open.ι f₀) (by
@@ -237,7 +239,7 @@ private theorem exists_finiteEtale_extension_of_isEquivalence_of_fullyFaithful
         h₀.isoPullback_hom_fst)
   let eVY : v ≅ G.obj y := F.preimageIso (eV₀ ≪≫ J.mapIso e₀.symm ≪≫ (ecomp.app y).symm)
   let eVYOver : Over.mk pi ≅ Over.mk (pullback.fst S.UOpen.ι y.hom) :=
-    (MorphismProperty.Over.forget (finiteEtale : MorphismProperty Scheme.{u}) ⊤ S.U).mapIso
+    (MorphismProperty.Over.forget (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ S.U).mapIso
         eVY ≪≫
       Over.isoMk (pullbackSymmetry y.hom S.UOpen.ι) (by
         change (pullbackSymmetry y.hom S.UOpen.ι).hom ≫ pullback.fst S.UOpen.ι y.hom =
@@ -278,12 +280,12 @@ public theorem exists_finiteEtale_extension_of_depth
             (LocalizedModule p.asIdeal.primeCompl S.A)) +
         krullDimToEInt (ringKrullDim (S.A ⧸ p.asIdeal)) > ((2 : ℤ) : EInt))
     (hEKP : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] (b : Ideal B) (g : B),
-      Scheme.IsQuasiAffine (complementZeroLocus B b : Scheme) →
+      AlgebraicGeometry.Scheme.IsQuasiAffine (complementZeroLocus B b : AlgebraicGeometry.Scheme) →
       Function.Bijective
         (Stacks.Algebraization.ComplementTower.sectionsToLimit B b g (ModuleCat.of B B)) →
-      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : Scheme)
+      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : AlgebraicGeometry.Scheme)
         (complementPrincipalIdealSheaf B b g))
-    (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
+    (h0GN2 : ∀ {Z Z' : AlgebraicGeometry.Scheme.{u}} (κ : Z' ⟶ Z) [AlgebraicGeometry.IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
       Stacks.Algebraization.IsInfinitesimalSectionsComplete κ
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N) →
@@ -293,26 +295,26 @@ public theorem exists_finiteEtale_extension_of_depth
           (∀ n : ℕ, α (n + 1) ≫ nthOrderTransitionMap κ n = α n) →
           ∃ φ : N ⟶ SheafOfModules.unit Z.ringCatSheaf,
             ∀ n : ℕ, φ ≫ nthOrderUnitMap κ n = α n)
-    (halgebra : ∀ {Z : Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
+    (halgebra : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
       (r : ∀ n : ℕ, C ⟶ D n)
       (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule B) →
-      _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+      Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
       (∀ n : ℕ, ∃ ψ : B ⟶ D n,
         AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
       (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-        _root_.SheafOfModules.IsCoherent P →
+        Root.SheafOfModules.IsCoherent P →
         ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
           (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
             b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
       ∃ ψ : B ⟶ C, AlgebraSheaf.underlyingModuleMap ψ = φ)
-    (V : Scheme.{u}) (pi : V ⟶ S.U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi S.U₀ToU ⟶ Y₀)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ S.U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi S.U₀ToU ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi S.U₀ToU) g₀ S.U₀Open.ι f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g S.UOpen.ι p :=
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g S.UOpen.ι p :=
   exists_finiteEtale_extension_of_isEquivalence_of_fullyFaithful S
     (finiteEtaleBaseChange_isEquivalence_of_henselianPair S.A S.principalIdeal hS)
     (S.fullyFaithful_finiteEtaleRestriction_of_depth hS omega homega hcomplete hdepth hEKP
@@ -349,12 +351,12 @@ public theorem exists_finiteEtale_extension_of_annihilated
       (Ideal.fg_of_isNoetherianRing (maximalIdeal S.A)) (ModuleCat.of S.A S.A) 2,
       S.f ^ n • x = 0)
     (hEKP : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] (b : Ideal B) (g : B),
-      Scheme.IsQuasiAffine (complementZeroLocus B b : Scheme) →
+      AlgebraicGeometry.Scheme.IsQuasiAffine (complementZeroLocus B b : AlgebraicGeometry.Scheme) →
       Function.Bijective
         (Stacks.Algebraization.ComplementTower.sectionsToLimit B b g (ModuleCat.of B B)) →
-      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : Scheme)
+      CompletionFullyFaithfulOnFiniteLocallyFree (complementZeroLocus B b : AlgebraicGeometry.Scheme)
         (complementPrincipalIdealSheaf B b g))
-    (h0GN2 : ∀ {Z Z' : Scheme.{u}} (κ : Z' ⟶ Z) [IsClosedImmersion κ] (N : Z.Modules),
+    (h0GN2 : ∀ {Z Z' : AlgebraicGeometry.Scheme.{u}} (κ : Z' ⟶ Z) [AlgebraicGeometry.IsClosedImmersion κ] (N : Z.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N →
       Stacks.Algebraization.IsInfinitesimalSectionsComplete κ
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N) →
@@ -364,26 +366,26 @@ public theorem exists_finiteEtale_extension_of_annihilated
           (∀ n : ℕ, α (n + 1) ≫ nthOrderTransitionMap κ n = α n) →
           ∃ φ : N ⟶ SheafOfModules.unit Z.ringCatSheaf,
             ∀ n : ℕ, φ ≫ nthOrderUnitMap κ n = α n)
-    (halgebra : ∀ {Z : Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
+    (halgebra : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (B C : AlgebraSheaf Z) (D : ℕ → AlgebraSheaf Z)
       (r : ∀ n : ℕ, C ⟶ D n)
       (φ : AlgebraSheaf.underlyingModule B ⟶ AlgebraSheaf.underlyingModule C),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule B) →
-      _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
+      Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule B) →
       (∀ n : ℕ, ∃ ψ : B ⟶ D n,
         AlgebraSheaf.underlyingModuleMap ψ = φ ≫ AlgebraSheaf.underlyingModuleMap (r n)) →
       (∀ P : Z.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-        _root_.SheafOfModules.IsCoherent P →
+        Root.SheafOfModules.IsCoherent P →
         ∀ a b : P ⟶ AlgebraSheaf.underlyingModule C,
           (∀ n : ℕ, a ≫ AlgebraSheaf.underlyingModuleMap (r n) =
             b ≫ AlgebraSheaf.underlyingModuleMap (r n)) → a = b) →
       ∃ ψ : B ⟶ C, AlgebraSheaf.underlyingModuleMap ψ = φ)
-    (V : Scheme.{u}) (pi : V ⟶ S.U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi S.U₀ToU ⟶ Y₀)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ S.U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi S.U₀ToU ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi S.U₀ToU) g₀ S.U₀Open.ι f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g S.UOpen.ι p := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g S.UOpen.ι p := by
   let : IsAdicComplete (Ideal.span {S.f}) S.A := hcomplete
   have hS : HenselianPair S.A S.principalIdeal :=
     henselianPair_of_isAdicComplete S.A (Ideal.span {S.f})
@@ -398,3 +400,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

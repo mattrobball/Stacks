@@ -41,9 +41,10 @@ Essential smallness at `w` is not deduced from essential smallness at `u`, which
 * [Stacks Project, Tag 021A](https://stacks.math.columbia.edu/tag/021A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe w u
 
@@ -67,11 +68,13 @@ theorem small_mvPolynomial {α : Type u} [Small.{w} α] : Small.{w} (MvPolynomia
   small_of_injective (MvPolynomial.renameEquiv ℤ (equivShrink.{w} α)).injective
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- A scheme with `w`-small many affine opens has a `w`-small underlying type. -/
-theorem small_of_small_affineOpens (X : Scheme.{u}) [Small.{w} X.affineOpens] :
+theorem small_of_small_affineOpens (X : AlgebraicGeometry.Scheme.{u}) [Small.{w} X.affineOpens] :
     Small.{w} X := by
   apply small_of_injective (f := fun x : X => {U : X.affineOpens | x ∈ U.val})
   intro x y hxy
@@ -81,11 +84,11 @@ theorem small_of_small_affineOpens (X : Scheme.{u}) [Small.{w} X.affineOpens] :
   exact Iff.of_eq (congrArg (fun S => (⟨U, hU⟩ : X.affineOpens) ∈ S) hxy)
 
 /-- A stalk of a scheme with `w`-small rings of sections on affine opens is `w`-small. -/
-theorem small_stalk (X : Scheme.{u})
+theorem small_stalk (X : AlgebraicGeometry.Scheme.{u})
     (hsections : ∀ U : X.affineOpens, Small.{w} Γ(X, U.val)) (x : X) :
     Small.{w} (X.presheaf.stalk x) := by
   obtain ⟨U, hU, hxU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (U := ⊤) (x := x) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (U := ⊤) (x := x) trivial
   let _ : Small.{w} Γ(X, U) := hsections ⟨U, hU⟩
   let p := hU.primeIdealOf ⟨x, hxU⟩
   let _ : Algebra Γ(X, U) (X.presheaf.stalk x) :=
@@ -95,7 +98,7 @@ theorem small_stalk (X : Scheme.{u})
   exact small_of_surjective (IsLocalization.mk'_surjective p.asIdeal.primeCompl)
 
 /-- The morphisms between two `w`-small schemes with `w`-small stalks form a `w`-small type. -/
-theorem small_hom (X Y : Scheme.{u}) [Small.{w} X] [Small.{w} Y]
+theorem small_hom (X Y : AlgebraicGeometry.Scheme.{u}) [Small.{w} X] [Small.{w} Y]
     (hX : ∀ x : X, Small.{w} (X.presheaf.stalk x))
     (hY : ∀ y : Y, Small.{w} (Y.presheaf.stalk y)) :
     Small.{w} (X ⟶ Y) := by
@@ -116,9 +119,9 @@ theorem small_hom (X Y : Scheme.{u}) [Small.{w} X] [Small.{w} Y]
     (f := fun φ : X ⟶ Y => (⟨φ.base, fun x => φ.stalkMap x⟩ : data))
   intro φ ψ hφψ
   have hbase : φ.base = ψ.base := congrArg Sigma.fst hφψ
-  apply Scheme.Hom.ext'
-  apply (LocallyRingedSpace.forgetToSheafedSpace).map_injective
-  apply SheafedSpace.hom_stalk_ext _ _ hbase
+  apply AlgebraicGeometry.Scheme.Hom.ext'
+  apply (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace).map_injective
+  apply AlgebraicGeometry.SheafedSpace.hom_stalk_ext _ _ hbase
   intro x
   have transport (b b' : X.toTopCat ⟶ Y.toTopCat)
       (m : ∀ x : X, Y.presheaf.stalk (b x) ⟶ X.presheaf.stalk x)
@@ -133,29 +136,29 @@ theorem small_hom (X Y : Scheme.{u}) [Small.{w} X] [Small.{w} Y]
   exact transport _ _ _ _ hbase (Sigma.mk.inj_iff.mp hφψ).2
 
 /-- A scheme of size at most a cardinal with a `w`-small representative is `w`-small. -/
-theorem small_of_size_le (X : Scheme.{u}) (bound : Cardinal.{u}) [Small.{w} bound.out]
-    (h : X.size ≤ bound) : Small.{w} X :=
+theorem small_of_size_le (X : AlgebraicGeometry.Scheme.{u}) (bound : Cardinal.{u}) [Small.{w} bound.out]
+    (h : (size X) ≤ bound) : Small.{w} X :=
   have : Small.{w} X.affineOpens :=
-    small_of_mk_le bound (X.mk_affineOpens_le_size.trans h)
-  X.small_of_small_affineOpens
+    small_of_mk_le bound ((mk_affineOpens_le_size X).trans h)
+  (AlgebraicGeometry.Scheme.small_of_small_affineOpens X)
 
 end Scheme
 
 /-- The rings of sections on affine opens of a scheme of bounded size are `w`-small. -/
-private theorem small_sections_of_size_le (X : Scheme.{u}) (bound : Cardinal.{u})
-    [Small.{w} bound.out] (h : X.size ≤ bound) (U : X.affineOpens) : Small.{w} Γ(X, U.val) :=
-  small_of_mk_le bound ((X.mk_sections_le_size U).trans h)
+private theorem small_sections_of_size_le (X : AlgebraicGeometry.Scheme.{u}) (bound : Cardinal.{u})
+    [Small.{w} bound.out] (h : (AlgebraicGeometry.Scheme.size X) ≤ bound) (U : X.affineOpens) : Small.{w} Γ(X, U.val) :=
+  small_of_mk_le bound (((AlgebraicGeometry.Scheme.mk_sections_le_size X U)).trans h)
 
 /-- The cutoff category of schemes is locally small at `w` as soon as the cutoff has a `w`-small
 representative. -/
 theorem locallySmall_schemeBelow (bound : Cardinal.{u}) [Small.{w} bound.out] :
     LocallySmall.{w} (SchemeBelow bound) := by
   refine ⟨fun X Y => ?_⟩
-  let _ : Small.{w} X.obj := X.obj.small_of_size_le bound X.property.le
-  let _ : Small.{w} Y.obj := Y.obj.small_of_size_le bound Y.property.le
+  let _ : Small.{w} X.obj := (AlgebraicGeometry.Scheme.small_of_size_le X.obj bound X.property.le)
+  let _ : Small.{w} Y.obj := (AlgebraicGeometry.Scheme.small_of_size_le Y.obj bound Y.property.le)
   let _ : Small.{w} (X.obj ⟶ Y.obj) := Scheme.small_hom X.obj Y.obj
-    (X.obj.small_stalk (small_sections_of_size_le _ bound X.property.le))
-    (Y.obj.small_stalk (small_sections_of_size_le _ bound Y.property.le))
+    ((AlgebraicGeometry.Scheme.small_stalk X.obj (small_sections_of_size_le _ bound X.property.le)))
+    ((AlgebraicGeometry.Scheme.small_stalk Y.obj (small_sections_of_size_le _ bound Y.property.le)))
   exact small_of_injective (f := fun φ : X ⟶ Y => φ.hom)
     (fun _ _ h => ObjectProperty.hom_ext _ h)
 
@@ -183,7 +186,7 @@ theorem essentiallySmall_schemeBelow_of_small_out (bound : Cardinal.{u})
   let polynomial := MvPolynomial bound.out ℤ
   let _ : Small.{w} polynomial := small_mvPolynomial
   have quotient_size (I : Ideal polynomial) :
-      (Spec (CommRingCat.of (polynomial ⧸ I))).size < enlarged := by
+      (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (polynomial ⧸ I)))) < enlarged := by
     rw [Scheme.size_Spec]
     refine lt_of_le_of_lt (max_le (le_max_right _ _) ?_) bound_lt
     have hpoly : Cardinal.mk polynomial ≤ max bound Cardinal.aleph0 := by
@@ -192,9 +195,9 @@ theorem essentiallySmall_schemeBelow_of_small_out (bound : Cardinal.{u})
     exact (Cardinal.mk_le_of_surjective Ideal.Quotient.mk_surjective).trans hpoly
   let quotients : ObjectProperty category := ObjectProperty.ofObj
     (fun I : Ideal polynomial =>
-      ⟨Spec (CommRingCat.of (polynomial ⧸ I)), quotient_size I⟩)
+      ⟨AlgebraicGeometry.Spec (CommRingCat.of (polynomial ⧸ I)), quotient_size I⟩)
   let affines : ObjectProperty category := fun X =>
-    ∃ R : CommRingCat.{u}, Cardinal.mk R ≤ bound ∧ Nonempty (X.obj ≅ Spec R)
+    ∃ R : CommRingCat.{u}, Cardinal.mk R ≤ bound ∧ Nonempty (X.obj ≅ AlgebraicGeometry.Spec R)
   have small_affines : ObjectProperty.EssentiallySmall.{w} affines := by
     let _ : Small.{w} (Ideal polynomial) := small_of_injective
       (f := fun I : Ideal polynomial => (I : Set polynomial))
@@ -210,19 +213,19 @@ theorem essentiallySmall_schemeBelow_of_small_out (bound : Cardinal.{u})
     refine ⟨_, ⟨RingHom.ker evaluation⟩, ?_⟩
     apply Nonempty.intro
     apply ObjectProperty.isoMk
-    exact e ≪≫ (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
+    exact e ≪≫ (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
       (RingHom.quotientKerEquivOfSurjective hsurj)).op)
   let _ : ObjectProperty.EssentiallySmall.{w} affines := small_affines
   let closure := Order.succ (Cardinal.mk (ULift.{w} ℕ ⊕ Shrink.{w} bound.out))
   let generated := affines.colimitsCardinalClosure closure
-  let bounded : ObjectProperty category := fun X => X.obj.size < bound
+  let bounded : ObjectProperty category := fun X => (AlgebraicGeometry.Scheme.size X.obj) < bound
   have bounded_le : bounded ≤ generated := by
     intro X hX
     have hinf : Cardinal.aleph0 ≤ closure := by
       simp only [closure, Cardinal.mk_sum, Cardinal.mk_uLift, Cardinal.mk_nat,
         Cardinal.lift_id, Cardinal.lift_aleph0]
       exact (self_le_add_right _ _).trans (Order.le_succ _)
-    have hopens := X.obj.mk_affineOpens_le_size.trans hX.le
+    have hopens := (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X.obj).trans hX.le
     let _ : Small.{w} X.obj.AffineZariskiSite := small_of_mk_le bound hopens
     have hindex : HasCardinalLT X.obj.AffineZariskiSite closure := by
       have hbound : HasCardinalLT bound.out closure := by
@@ -238,26 +241,26 @@ theorem essentiallySmall_schemeBelow_of_small_out (bound : Cardinal.{u})
       affines.isClosedUnderColimitsOfShape_colimitsCardinalClosure closure _
         ((hasCardinalLT_arrow_iff_of_isThin _ _ hinf).mpr hindex)
     let diagram := (schemeSizeBelow enlarged).lift
-      (Scheme.AffineZariskiSite.toOpensFunctor X.obj ⋙
-        X.obj.presheaf.rightOp ⋙ Scheme.Spec)
+      (AlgebraicGeometry.Scheme.AffineZariskiSite.toOpensFunctor X.obj ⋙
+        X.obj.presheaf.rightOp ⋙ AlgebraicGeometry.Scheme.Spec)
       (fun U => by
-        change (Spec Γ(X.obj, U.val)).size < enlarged
+        change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec Γ(X.obj, U.val))) < enlarged
         rw [Scheme.size_Spec]
-        exact (max_le X.obj.aleph0_le_size
-          (X.obj.mk_sections_le_size ⟨U.val, U.property⟩)).trans_lt X.property)
+        exact (max_le (AlgebraicGeometry.Scheme.aleph0_le_size X.obj)
+          ((AlgebraicGeometry.Scheme.mk_sections_le_size X.obj ⟨U.val, U.property⟩))).trans_lt X.property)
     let cocone : Cocone diagram :=
       { pt := X
         ι :=
           { app := fun U => ObjectProperty.homMk U.property.fromSpec
             naturality := fun U V f => by
               apply ObjectProperty.hom_ext
-              exact (Scheme.AffineZariskiSite.cocone X.obj).ι.naturality f } }
+              exact (AlgebraicGeometry.Scheme.AffineZariskiSite.cocone X.obj).ι.naturality f } }
     have hcolimit : IsColimit cocone := isColimitOfReflects inclusion
-      (Scheme.AffineZariskiSite.isColimitCocone X.obj)
+      (AlgebraicGeometry.Scheme.AffineZariskiSite.isColimitCocone X.obj)
     apply generated.prop_of_isColimit hcolimit
     intro U
     apply affines.le_colimitsCardinalClosure closure
-    exact ⟨_, (X.obj.mk_sections_le_size ⟨U.val, U.property⟩).trans hX.le, ⟨Iso.refl _⟩⟩
+    exact ⟨_, ((AlgebraicGeometry.Scheme.mk_sections_le_size X.obj ⟨U.val, U.property⟩)).trans hX.le, ⟨Iso.refl _⟩⟩
   let _ : ObjectProperty.EssentiallySmall.{w} bounded :=
     ObjectProperty.EssentiallySmall.of_le bounded_le
   let _ : EssentiallySmall.{w} bounded.FullSubcategory := inferInstance
@@ -273,3 +276,4 @@ theorem essentiallySmall_schemeBelow_of_small_out (bound : Cardinal.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

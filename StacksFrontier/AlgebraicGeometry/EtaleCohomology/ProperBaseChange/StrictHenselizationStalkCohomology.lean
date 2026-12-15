@@ -78,7 +78,7 @@ theorem isZero_stalk_homology_iff {Y : Scheme.{u}} {Ω : Type u} [Field Ω] [IsS
     IsZero ((smallEtaleStalkAb t).obj ((DerivedCategory.homologyFunctor _ q).obj K)) ↔
       IsZero ((DerivedCategory.homologyFunctor Ab.{u + 1} q).obj
         ((smallEtaleDerivedStalkAb t).obj K)) :=
-  (((smallEtaleStalkAb t).mapDerivedCategoryHomologyFunctorIso q).app K).isZero_iff.symm
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (smallEtaleStalkAb t) q)).app K).isZero_iff.symm
 
 end Stacks.EtaleCohomology
 
@@ -88,7 +88,7 @@ open Stacks.EtaleCohomology
 
 /-- Derived direct image exists on the small étale sites: every complex of abelian sheaves has a
 K-injective resolution. -/
-instance smallEtalePushforwardAb_hasRightDerivedFunctor {X S : Scheme.{u}} (f : X ⟶ S) :
+instance _root_.Stacks.AlgebraicGeometry.smallEtalePushforwardAb_hasRightDerivedFunctor {X S : Scheme.{u}} (f : X ⟶ S) :
     ((smallEtalePushforwardAb f).mapHomotopyCategory (.up ℤ) ⋙
         DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :=
@@ -98,34 +98,34 @@ instance smallEtalePushforwardAb_hasRightDerivedFunctor {X S : Scheme.{u}} (f : 
     Stacks.DerivedFunctor.exists_quasiIso_isKInjective
   Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S)
 
 /-- **The stalk of a higher direct image at a geometric point vanishes exactly when the
 cohomology over the strict henselization does**, granted that the canonical map
 `(Rf_*G)_s ⟶ RΓ(X ×_S Spec(𝒪^{sh}_{S,s}), p⁻¹G)` of [Stacks, Tag 0GIX] is an isomorphism at
 `G` ([Stacks, Tag 03Q9]). -/
-theorem isZero_stalk_homology_iff_subsingleton_H_strictHenselization
-    [HasExt.{u + 1} (Sheaf (strictHenselizationBaseChange B hS f s).smallEtaleTopology
+theorem _root_.Stacks.AlgebraicGeometry.isZero_stalk_homology_iff_subsingleton_H_strictHenselization
+    [HasExt.{u + 1} (Sheaf (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s).smallEtaleTopology
       AddCommGrpCat.{u + 1})]
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (h03Q9 : IsIso ((derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
+    (h03Q9 : IsIso ((Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
       ((DerivedCategory.singleFunctor _ 0).obj G))) (q : ℕ) :
     IsZero ((smallEtaleStalkAb s.hom).obj ((DerivedCategory.homologyFunctor _ (q : ℤ)).obj
         ((smallEtaleDerivedPushforwardAb f).obj
           ((DerivedCategory.singleFunctor _ 0).obj G)))) ↔
       Subsingleton (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0}
-        (strictHenselizationBaseChangeToSource B hS f s)).obj G) q) := by
+        (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj G) q) := by
   rw [isZero_stalk_homology_iff, ← subsingleton_H_iff_of_iso
     ((Functor.sheafPullbackConstruction.sheafPullbackIso
-      (smallEtaleBaseChange (strictHenselizationBaseChangeToSource B hS f s))
+      (smallEtaleBaseChange (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
       AddCommGrpCat.{u + 1} _ _).app G),
     subsingleton_H_iff_isZero_homology_smallEtaleDerivedGlobalSections]
   refine ((DerivedCategory.homologyFunctor Ab.{u + 1} (q : ℤ)).mapIso
-    (asIso ((derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
+    (asIso ((Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
       ((DerivedCategory.singleFunctor _ 0).obj G)) ≪≫
-    (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s)).mapIso
-      (((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+    (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s)).mapIso
+      (((smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
         |>.mapDerivedCategorySingleFunctor 0).app G))).isZero_iff
 
 end AlgebraicGeometry

@@ -20,12 +20,14 @@ are locally surjective and locally injective.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
     AlgebraicGeometry.tilde.preservesFiniteLimits
@@ -34,35 +36,35 @@ attribute [local instance 10000] HasDerivedCategory.standard
 variable (R : CommRingCat.{u}) (K L : DerivedCategory (ModuleCat.{u} R))
 
 /-- `K̃` is represented by the associated complex of `srcModel R K`. -/
-def srcTildeIso : (tilde.functor R).mapDerivedCategory.obj K ≅
-    DerivedCategory.Q.obj (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+def srcTildeIso : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K ≅
+    DerivedCategory.Q.obj (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (srcModel R K)) :=
-  (tilde.functor R).mapDerivedCategory.mapIso (srcModelIso R K).symm ≪≫
-    (tilde.functor R).mapDerivedCategoryFactors.app (srcModel R K)
+  (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso (srcModelIso R K).symm ≪≫
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app (srcModel R K)
 
 /-- `L̃` is represented by the resolution. -/
-def tgtTildeIso : (tilde.functor R).mapDerivedCategory.obj L ≅
+def tgtTildeIso : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L ≅
     DerivedCategory.Q.obj (resolution R L) :=
   haveI := quasiIso_resolutionMap R L
-  (tilde.functor R).mapDerivedCategory.mapIso (srcModelIso R L).symm ≪≫
-    (tilde.functor R).mapDerivedCategoryFactors.app (srcModel R L) ≪≫
+  (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso (srcModelIso R L).symm ≪≫
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app (srcModel R L) ≪≫
     asIso (DerivedCategory.Q.map (resolutionMap R L))
 
 /-- The resolution of `L̃` is K-injective as a complex of sheaves of modules on `Spec R`. -/
 lemma isKInjective_resolution' : @CochainComplex.IsKInjective
-    (Stacks.SheafOfModules.StructureSheafModules (Spec R).sheaf) _ inferInstance (resolution R L) :=
+    (Stacks.SheafOfModules.StructureSheafModules (AlgebraicGeometry.Spec R).sheaf) _ inferInstance (resolution R L) :=
   isKInjective_resolution R L
 
 /-- `R𝓗om(K̃, L̃)` is represented by the internal Hom complex `homModel R K L`. -/
 def derivedSheafHomIso :
-    ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-        (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-          ((tilde.functor R).mapDerivedCategory.obj L) ≅
+    ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+        (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L) ≅
       DerivedCategory.Q.obj (homModel R K L).obj :=
-  ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).mapIso (srcTildeIso R K).symm.op).app _ ≪≫
-    ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj _).mapIso (tgtTildeIso R L) ≪≫
+  ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).mapIso (srcTildeIso R K).symm.op).app _ ≪≫
+    ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj _).mapIso (tgtTildeIso R L) ≪≫
     haveI := isKInjective_resolution' R L
-    Stacks.SheafOfModules.derivedSheafHomComparison (Spec R).sheaf _ _
+    Stacks.SheafOfModules.derivedSheafHomComparison (AlgebraicGeometry.Spec R).sheaf _ _
 
 /-- The `n`-th cohomology sheaf of `R𝓗om(K̃, L̃)` is the `n`-th cohomology of the internal Hom
 complex. -/
@@ -135,7 +137,7 @@ theorem extToCohomologySheaf_restrict {f g : R} (h : basicOpen R g ≤ basicOpen
 omit n in
 /-- Every open neighbourhood `V` of a point `x` of `Spec R` contains a principal open `D(g)`
 containing `x`. -/
-lemma exists_basicOpen_le {V : (Spec R).Opens} {x : Spec R} (hx : x ∈ V) :
+lemma exists_basicOpen_le {V : (AlgebraicGeometry.Spec R).Opens} {x : AlgebraicGeometry.Spec R} (hx : x ∈ V) :
     ∃ g : R, x ∈ basicOpen R g ∧ basicOpen R g ≤ V := by
   obtain ⟨_, ⟨g, rfl⟩, hxg, hgV⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hx V.is_open'
@@ -151,7 +153,7 @@ private theorem map_op_map_op_apply {C D : Type*} [Category C] [Category D] {FD 
 /-- **The comparison is locally surjective.** Every section of `Hⁿ(R𝓗om(K̃, L̃))` over `D(f)` is,
 near every point of `D(f)`, the image of an `Ext` class over a smaller principal open. -/
 theorem extToCohomologySheaf_locally_surjective (f : R)
-    (s : Γ(cohomologySheaf R K L n, basicOpen R f)) (x : Spec R) (hx : x ∈ basicOpen R f) :
+    (s : Γ(cohomologySheaf R K L n, basicOpen R f)) (x : AlgebraicGeometry.Spec R) (hx : x ∈ basicOpen R f) :
     ∃ (g : R) (h : basicOpen R g ≤ basicOpen R f), x ∈ basicOpen R g ∧
       ∃ α : localizedExt R K L g n,
         extToCohomologySheaf R K L n g α =
@@ -163,7 +165,7 @@ theorem extToCohomologySheaf_locally_surjective (f : R)
   let α₃ := (SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _).map
     (cohomologySheafIso R K L n).inv
   let s' := β.app (op (basicOpen R f)) s
-  obtain ⟨V, i, ⟨t, ht⟩, hxV⟩ := Presheaf.imageSieve_mem (Opens.grothendieckTopology (Spec R))
+  obtain ⟨V, i, ⟨t, ht⟩, hxV⟩ := Presheaf.imageSieve_mem (Opens.grothendieckTopology (AlgebraicGeometry.Spec R))
     T s' x hx
   obtain ⟨g, hxg, hgV⟩ := exists_basicOpen_le R hxV
   refine ⟨g, leOfHom (homOfLE hgV ≫ i), hxg, ?_⟩
@@ -192,7 +194,7 @@ theorem extToCohomologySheaf_locally_surjective (f : R)
 sections of `Hⁿ(R𝓗om(K̃, L̃))` vanishes restricts to zero over a principal open around every point
 of `D(f)`. -/
 theorem extToCohomologySheaf_locally_injective (f : R) (α : localizedExt R K L f n)
-    (hα : extToCohomologySheaf R K L n f α = 0) (x : Spec R) (hx : x ∈ basicOpen R f) :
+    (hα : extToCohomologySheaf R K L n f α = 0) (x : AlgebraicGeometry.Spec R) (hx : x ∈ basicOpen R f) :
     ∃ (g : R) (h : basicOpen R g ≤ basicOpen R f), x ∈ basicOpen R g ∧
       localizedExtRestrict R K L h n α = 0 := by
   let C := (homModel R K L).obj
@@ -208,7 +210,7 @@ theorem extToCohomologySheaf_locally_injective (f : R) (α : localizedExt R K L 
       PresheafOfModules.toPresheaf _).mapIso (cohomologySheafIso R K L n)).inv_hom_id_app
         (op (basicOpen R f))) (T.app (op (basicOpen R f)) y')).symm.trans
       ((congrArg (β.app (op (basicOpen R f))) hα).trans (map_zero _))
-  obtain ⟨V, i, hi, hxV⟩ := Presheaf.equalizerSieve_mem (Opens.grothendieckTopology (Spec R))
+  obtain ⟨V, i, hi, hxV⟩ := Presheaf.equalizerSieve_mem (Opens.grothendieckTopology (AlgebraicGeometry.Spec R))
     T y' 0 hT x hx
   obtain ⟨g, hxg, hgV⟩ := exists_basicOpen_le R hxV
   refine ⟨g, leOfHom (homOfLE hgV ≫ i), hxg, ?_⟩
@@ -227,3 +229,4 @@ theorem extToCohomologySheaf_locally_injective (f : R) (α : localizedExt R K L 
   rw [hz, map_zero]
 
 end AlgebraicGeometry.AffineExt
+end Stacks

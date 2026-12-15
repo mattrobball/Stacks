@@ -49,9 +49,10 @@ sake of the topology alone.
 * [Stacks Project, Tag 0D4Q](https://stacks.math.columbia.edu/tag/0D4Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -67,10 +68,11 @@ theorem lowerSemicontinuous_of_open_surjective {A C : Type*} [TopologicalSpace A
   exact hg _ (hfg a)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The dimension of a represented algebraic space is the Krull dimension of the representing
 scheme: the identity is an étale chart, so the dimension at each point is the local dimension
@@ -106,7 +108,7 @@ theorem relativeDimensionAt_eq_of_etale_chart
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (V : BigFppfOver B S hS) (f : F ⟶ yoneda.obj V)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hcomm : yoneda.map h = a ≫ f)
     (d : ℕ∞) (x : points B S hS (yoneda.obj U)) :
@@ -161,10 +163,10 @@ theorem fiberDimension_eq_of_surjective_etale_chart
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (V : BigFppfOver B S hS) (f : F ⟶ yoneda.obj V)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F) (h : U ⟶ V)
-    (haEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (haEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurjective : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hcomm : yoneda.map h = a ≫ f) :
     fiberDimension B S hS f = fiberDimension B S hS (yoneda.map h) := by
@@ -214,3 +216,4 @@ theorem fiberDimension_le_iff {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

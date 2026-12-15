@@ -219,7 +219,7 @@ theorem changeGenerator_sectionPow_mul {d e p : ℕ} (a : powSections L d) (b : 
         (mul (sectionPowOfDegree a n) (sectionPowOfDegree y n) ≫
           powCongr L (changeGenerator_degree N hdeg n)) := by
     rw [hof (changeGenerator_degree N hdeg n), of_sectionPowOfDegree, pow_mul, hβ, mul_pow, hpow,
-      ← mul_comm' (sectionPowOfDegree a n) (sectionPowOfDegree y n),
+      ← GradedSections.mul_comm' (sectionPowOfDegree a n) (sectionPowOfDegree y n),
       hof (Nat.add_comm (d * n) (p * n)) (mul (sectionPowOfDegree a n) (sectionPowOfDegree y n))]
   simpa using congrArg (fun z : sectionRing L => z (e * (N * n))) key.symm
 
@@ -229,7 +229,7 @@ end Braided
 
 section Scheme
 
-open AlgebraicGeometry Opposite
+open _root_.AlgebraicGeometry Opposite
 open Stacks.SheafInternalHom.SliceRestriction (schemeOpenRestriction schemeOverFunctorMonoidal
   schemeOpenUnitHomAddEquiv)
 open Stacks.SectionProduct (globalSection)

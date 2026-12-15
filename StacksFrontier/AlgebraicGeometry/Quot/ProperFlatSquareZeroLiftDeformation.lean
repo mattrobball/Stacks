@@ -66,15 +66,17 @@ recorded in the fibre of `Under.post`, so the structure morphism of a lift is co
 * [Stacks Project, Tag 04U9](https://stacks.math.columbia.edu/tag/04U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {T T' : BigFppfOver B S hS} (i : T ⟶ T') (hi : IsSquareZeroClosedImmersion B S hS i)
   (x : CartesianProperFlatSpaces B S hS) (hx : (cartesianProperFlatProjection B S hS).obj x = T)
 
@@ -344,7 +346,7 @@ variable (hi) in
 /-- **Lift classes are deformation classes.** The isomorphism class of a lift of `x` along
 `T ⊆ T'` goes to the isomorphism class of its flat deformation of `X ⟶ T` over `T'`. -/
 def liftClassesToDeformationClasses :
-    Quotient (isIsomorphicSetoid (Lift i x hx)) →
+    _root_.Quotient (isIsomorphicSetoid (Lift i x hx)) →
       FlatThickeningDeformation.Classes (specialMap i hi x hx) :=
   Quotient.map (Lift.deformation hi) (fun _ _ h => Lift.nonempty_iso_iff.1 h)
 
@@ -570,7 +572,7 @@ classes of flat deformations of `X ⟶ T` over `T'`** in the sense of Stacks 0D1
 square of the arrow, and conversely every flat deformation of `X ⟶ T` over `T'` is finitely
 presented and proper over `T'` (Stacks 0CG6). -/
 def liftClassesEquivDeformationClasses :
-    Quotient (isIsomorphicSetoid (Lift i x hx)) ≃
+    _root_.Quotient (isIsomorphicSetoid (Lift i x hx)) ≃
       FlatThickeningDeformation.Classes (specialMap i hi x hx) :=
   Equiv.ofBijective (liftClassesToDeformationClasses hi)
     ⟨liftClassesToDeformationClasses_injective (hi := hi),
@@ -579,3 +581,4 @@ def liftClassesEquivDeformationClasses :
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

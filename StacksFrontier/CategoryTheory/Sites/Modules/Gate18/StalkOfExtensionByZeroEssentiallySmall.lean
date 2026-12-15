@@ -61,13 +61,13 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace Stacks.Sites.ExtensionByZero.OfEssentiallySmall
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u c
 
 /-- The restriction of presheaves of modules from `C` to the localized site `C/U`, the
 pushforward along `Over.forget U`, is a right adjoint. -/
-local instance ringedSitePresheafRestrictionIsRightAdjoint (X : RingedSite.{c, u, u})
+local instance ringedSitePresheafRestrictionIsRightAdjoint (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C] (U : X.C) :
     (PresheafOfModules.pushforward.{u} (F := Over.forget U)
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)
@@ -78,7 +78,7 @@ local instance ringedSitePresheafRestrictionIsRightAdjoint (X : RingedSite.{c, u
   presheafRestrictionSheafIsRightAdjoint X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
 
 /-- The presheaf of modules whose sheafification is the extension by zero `j_{U!}G`. -/
-noncomputable abbrev extensionByZeroPresheaf (X : RingedSite.{c, u, u})
+noncomputable abbrev extensionByZeroPresheaf (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :=
   (PresheafOfModules.pullback.{u} (F := Over.forget U)
@@ -90,7 +90,7 @@ noncomputable abbrev extensionByZeroPresheaf (X : RingedSite.{c, u, u})
 
 /-- The Stacks 03DI direct-sum formula for the sections of `extensionByZeroPresheaf` over an
 object `V` of the site, restated for a ringed site. -/
-noncomputable def ringedSiteSectionIso (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+noncomputable def ringedSiteSectionIso (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (V : X.C) :
     (extensionByZeroPresheaf X U G).obj (op V) ≅
@@ -99,7 +99,7 @@ noncomputable def ringedSiteSectionIso (X : RingedSite.{c, u, u}) [EssentiallySm
 
 /-- The inclusion of the summand indexed by `φ : V ⟶ U` into the sections of
 `extensionByZeroPresheaf` over `V`, on underlying abelian groups. -/
-noncomputable def extensionByZeroSectionEmbedding (X : RingedSite.{c, u, u})
+noncomputable def extensionByZeroSectionEmbedding (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (V : X.C) (φ : V ⟶ U) :
@@ -112,7 +112,7 @@ noncomputable def extensionByZeroSectionEmbedding (X : RingedSite.{c, u, u})
 /-- The summand inclusions are compatible with restriction along `f : W ⟶ V`, where the summand
 of `W` is indexed by any `ψ` equal to `f ≫ φ`. -/
 private lemma extensionByZeroSectionEmbedding_naturality_of_comp_eq
-    (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+    (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     {V W : X.C} (f : W ⟶ V) (φ : V ⟶ U) (ψ : W ⟶ U) (h : f ≫ φ = ψ) :
     extensionByZeroSectionEmbedding X U G V φ ≫
@@ -141,7 +141,7 @@ private lemma extensionByZeroSectionEmbedding_naturality_of_comp_eq
 
 /-- The summand inclusions are compatible with restriction along a morphism of the site: the
 summand indexed by `φ` is carried into the summand indexed by `f ≫ φ`. -/
-lemma extensionByZeroSectionEmbedding_naturality (X : RingedSite.{c, u, u})
+lemma extensionByZeroSectionEmbedding_naturality (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     {V W : X.C} (f : W ⟶ V) (φ : V ⟶ U) :
@@ -153,7 +153,7 @@ lemma extensionByZeroSectionEmbedding_naturality (X : RingedSite.{c, u, u})
 
 /-- The summand inclusions are compatible with restriction along a morphism of the localized
 site, which is `extensionByZeroSectionEmbedding_naturality` read on `Over U`. -/
-lemma extensionByZeroSectionEmbedding_over_naturality (X : RingedSite.{c, u, u})
+lemma extensionByZeroSectionEmbedding_over_naturality (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     {W W' : Over U} (g : W ⟶ W') :
@@ -165,7 +165,7 @@ lemma extensionByZeroSectionEmbedding_over_naturality (X : RingedSite.{c, u, u})
 
 /-- The direct sum, over the fibre of `p` at `U`, of the stalks of `G` at the points of the
 localized site above `p`. -/
-noncomputable abbrev stalkExtensionByZeroTarget (X : RingedSite.{c, u, u})
+noncomputable abbrev stalkExtensionByZeroTarget (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :
@@ -175,7 +175,7 @@ noncomputable abbrev stalkExtensionByZeroTarget (X : RingedSite.{c, u, u})
 /-- The map into the direct sum of stalks attached to a neighbourhood `(V, y)` of `p`: on the
 summand indexed by `φ : V ⟶ U` it is the canonical map into the stalk of `G` at
 `p.over (p(φ) y)`, followed by the inclusion of that summand. -/
-noncomputable def extensionByZeroStageToStalks (X : RingedSite.{c, u, u})
+noncomputable def extensionByZeroStageToStalks (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) (V : X.C)
@@ -201,7 +201,7 @@ noncomputable def extensionByZeroStageToStalks (X : RingedSite.{c, u, u})
 
 /-- Forgetting the module structures carries the inclusion of the `φ`-summand to the inclusion
 of the `φ`-summand. -/
-lemma extensionByZeroSumForgetIso_hom_ι (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+lemma extensionByZeroSumForgetIso_hom_ι (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (V : X.C)
     (φ : V ⟶ U) :
@@ -264,7 +264,7 @@ lemma extensionByZeroSumForgetIso_hom_ι (X : RingedSite.{c, u, u}) [Essentially
 /-- Forgetting the module structures commutes with the direct sum of the summands: the
 underlying abelian group of `∐ extensionByZeroSummands` is the direct sum of the underlying
 abelian groups. -/
-noncomputable def extensionByZeroSumForgetIso (X : RingedSite.{c, u, u})
+noncomputable def extensionByZeroSumForgetIso (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (V : X.C) :
@@ -285,7 +285,7 @@ noncomputable def extensionByZeroSumForgetIso (X : RingedSite.{c, u, u})
 
 /-- The inverse of `extensionByZeroSumForgetIso` carries the inclusion of the `φ`-summand to
 the image under the forgetful functor of the inclusion of the `φ`-summand. -/
-lemma extensionByZeroSumForgetIso_inv_ι (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+lemma extensionByZeroSumForgetIso_inv_ι (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (V : X.C)
     (φ : V ⟶ U) :
@@ -303,7 +303,7 @@ lemma extensionByZeroSumForgetIso_inv_ι (X : RingedSite.{c, u, u}) [Essentially
 /-- The summand inclusion of the section embedding: composing the `φ`-inclusion into the direct
 sum of the underlying abelian groups with the two comparison isomorphisms gives exactly
 `extensionByZeroSectionEmbedding`. -/
-lemma sigmaι_comp_forgetIso_inv_sectionIso_inv (X : RingedSite.{c, u, u})
+lemma sigmaι_comp_forgetIso_inv_sectionIso_inv (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (V : X.C) (φ : V ⟶ U) :
@@ -322,7 +322,7 @@ lemma sigmaι_comp_forgetIso_inv_sectionIso_inv (X : RingedSite.{c, u, u})
 /-- On the summand indexed by `φ : V ⟶ U`, the map into the direct sum of stalks attached to
 `(V, y)` is the canonical map into the stalk at `p.over (p(φ) y)` followed by the inclusion of
 that summand. -/
-lemma extensionByZeroStageToStalks_comp_embedding (X : RingedSite.{c, u, u})
+lemma extensionByZeroStageToStalks_comp_embedding (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) (V : X.C)
@@ -362,7 +362,7 @@ lemma extensionByZeroStageToStalks_comp_embedding (X : RingedSite.{c, u, u})
 
 /-- `extensionByZeroStageToStalks_comp_embedding` with the index of the summand presented as an
 arbitrary element of the fibre equal to `p(φ) y`. -/
-lemma extensionByZeroStageToStalks_comp_embedding_of_eq (X : RingedSite.{c, u, u})
+lemma extensionByZeroStageToStalks_comp_embedding_of_eq (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) (V : X.C)
@@ -380,7 +380,7 @@ lemma extensionByZeroStageToStalks_comp_embedding_of_eq (X : RingedSite.{c, u, u
   exact extensionByZeroStageToStalks_comp_embedding X p U G V y φ
 
 /-- Two maps out of the sections over `V` agree if they agree on each summand inclusion. -/
-private lemma extensionByZeroSectionEmbedding_hom_ext (X : RingedSite.{c, u, u})
+private lemma extensionByZeroSectionEmbedding_hom_ext (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C] (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) (V : X.C)
     {T : AddCommGrpCat} {a b : (extensionByZeroPresheaf X U G).presheaf.obj (op V) ⟶ T}
@@ -397,7 +397,7 @@ private lemma extensionByZeroSectionEmbedding_hom_ext (X : RingedSite.{c, u, u})
 /-- Restriction along `f : W ⟶ V` is compatible with the maps into the direct sum of stalks on
 the summand of the sections indexed by `φ : V ⟶ U`. -/
 private lemma extensionByZeroSectionEmbedding_comp_stageToStalks_naturality
-    (X : RingedSite.{c, u, u})
+    (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
@@ -431,7 +431,7 @@ private lemma extensionByZeroSectionEmbedding_comp_stageToStalks_naturality
 /-- The maps into the direct sum of stalks are compatible with restriction along a morphism of
 neighbourhoods of `p`, so they form a cocone over the category of elements of the fibre
 functor. -/
-lemma extensionByZeroStageToStalks_naturality (X : RingedSite.{c, u, u})
+lemma extensionByZeroStageToStalks_naturality (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
@@ -445,7 +445,7 @@ lemma extensionByZeroStageToStalks_naturality (X : RingedSite.{c, u, u})
 
 /-- The map from the stalk of `extensionByZeroPresheaf` to the direct sum of the stalks of `G`
 above `p`, given by `extensionByZeroStageToStalks` on each neighbourhood. -/
-noncomputable def stalkExtensionByZeroForward (X : RingedSite.{c, u, u})
+noncomputable def stalkExtensionByZeroForward (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :
@@ -459,7 +459,7 @@ noncomputable def stalkExtensionByZeroForward (X : RingedSite.{c, u, u})
 `p.over x` it is the inclusion of the summand of the sections indexed by `W.hom`, followed by
 the canonical map into the stalk at `p`. -/
 noncomputable def stalkExtensionByZeroBackwardComponent
-    (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+    (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J)
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (x : p.fiber.obj U) :
@@ -491,7 +491,7 @@ noncomputable def stalkExtensionByZeroBackwardComponent
 /-- The map from the direct sum of the stalks of `G` above `p` to the stalk of
 `extensionByZeroPresheaf`, given by `stalkExtensionByZeroBackwardComponent` on each
 summand. -/
-noncomputable def stalkExtensionByZeroBackward (X : RingedSite.{c, u, u})
+noncomputable def stalkExtensionByZeroBackward (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :
@@ -502,7 +502,7 @@ noncomputable def stalkExtensionByZeroBackward (X : RingedSite.{c, u, u})
 /-- The defining property of `stalkExtensionByZeroBackwardComponent` on a neighbourhood of
 `p.over x`. -/
 lemma stalkExtensionByZeroBackwardComponent_toPresheafFiber
-    (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+    (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J)
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (x : p.fiber.obj U) (W : Over U) (w : (p.over x).fiber.obj W) :
@@ -516,7 +516,7 @@ lemma stalkExtensionByZeroBackwardComponent_toPresheafFiber
 /-- Composing the map attached to a neighbourhood `(V, y)` of `p` with the inverse map gives
 back the canonical map from the sections over `V` into the stalk at `p`. -/
 lemma stalkExtensionByZeroStageToStalks_comp_backward
-    (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+    (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J)
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (V : X.C)
@@ -534,7 +534,7 @@ lemma stalkExtensionByZeroStageToStalks_comp_backward
 
 /-- The defining property of `stalkExtensionByZeroForward` on a neighbourhood of `p`. -/
 lemma stalkExtensionByZeroForward_toPresheafFiber
-    (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+    (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J)
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     (V : X.C) (y : p.fiber.obj V) :
@@ -544,7 +544,7 @@ lemma stalkExtensionByZeroForward_toPresheafFiber
   p.toPresheafFiber_presheafFiberDesc _ _ V y
 
 /-- The two maps compose to the identity of the direct sum of stalks. -/
-lemma stalkExtensionByZeroBackward_hom (X : RingedSite.{c, u, u})
+lemma stalkExtensionByZeroBackward_hom (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :
@@ -580,7 +580,7 @@ lemma stalkExtensionByZeroBackward_hom (X : RingedSite.{c, u, u})
             · exact (FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).1 w.property
 
 /-- The two maps compose to the identity of the stalk of `extensionByZeroPresheaf`. -/
-lemma stalkExtensionByZeroForward_hom (X : RingedSite.{c, u, u})
+lemma stalkExtensionByZeroForward_hom (X : AlgebraicGeometry.RingedSite.{c, u, u})
     [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J) (U : X.C)
     (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :
@@ -600,7 +600,7 @@ at the points of `C/U` above the given point, for a ringed site whose objects ma
 universe above its morphisms, structure rings and module sections. -/
 @[stacks 0710]
 noncomputable def stalkExtensionByZeroIso
-    (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+    (X : AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     (p : GrothendieckTopology.Point.{u, u, c} X.J)
     (U : X.C) (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U))
     [HasWeakSheafify X.J AddCommGrpCat.{u}]

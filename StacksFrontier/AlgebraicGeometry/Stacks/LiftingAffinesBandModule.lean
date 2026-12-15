@@ -41,13 +41,15 @@ space `V` (`AlgebraicGeometry.Space.comparisonStructureSheafIso`).
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -56,15 +58,15 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 attribute [local instance] isFibered_proj
 
 variable (hι₁ : AlgebraicStacks.IsFirstOrderThickening B S hS ι)
-  (hne : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyNonempty
-    (Space.SpacesEtale.topology B S hS W))
-  (hlc : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyConnected
-    (Space.SpacesEtale.topology B S hS W))
+  (hne : (CategoryTheory.Functor.LocallyNonempty (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (Space.SpacesEtale.topology B S hS W)))
+  (hlc : (CategoryTheory.Functor.LocallyConnected (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (Space.SpacesEtale.topology B S hS W)))
   (𝒢 : Sheaf (Space.SpacesEtale.topology B S hS W) CommGrpCat.{u + 1})
   (θ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
     (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-      (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf ξ ξ ⋙
+      (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ ξ) ⋙
         uliftFunctor.{u + 1, u + 1})
   (h₁ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
@@ -77,17 +79,17 @@ variable (hι₁ : AlgebraicStacks.IsFirstOrderThickening B S hS ι)
       haveI : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
         isFiberedInGroupoids_proj.fiber_isGroupoid
       ((θ U ζ).hom.app (op g) a).down =
-        Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-          ((θ U ξ).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom)
+        CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+          ((θ U ξ).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom)
   (h₃ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
     (a : 𝒢.obj.obj (op g.left)),
       ((θ U ξ).hom.app (op g) a).down =
-        (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+        (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
           (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ g.hom)).inv ≫
-          ((θ g.left (Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ
+          ((θ g.left (CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ
             g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-          (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
             (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ g.hom)).hom)
 
 include hι₁ hne hlc h₁ h₂ h₃ in
@@ -99,9 +101,9 @@ theorem exists_bandSmul_proj :
       (∀ (U V : Space.SpacesEtale B S hS W) (g : V ⟶ U)
           (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber V)
           (r : (bandRing B S hS W).obj (op U)) (a : 𝒢.obj.obj (op U)),
-        Functor.bandFrame θ V y (𝒢.obj.map g.op (bsmul U r a)) =
+        CategoryTheory.Functor.bandFrame θ V y (𝒢.obj.map g.op (bsmul U r a)) =
           frameSmul hι₁ y ((bandRing B S hS W).map g.op r)
-            (Functor.bandFrame θ V y (𝒢.obj.map g.op a))) ∧
+            (CategoryTheory.Functor.bandFrame θ V y (𝒢.obj.map g.op a))) ∧
       (∀ (U : Space.SpacesEtale B S hS W) (r : (bandRing B S hS W).obj (op U))
           (a b : 𝒢.obj.obj (op U)), bsmul U r (a * b) = bsmul U r a * bsmul U r b) ∧
       (∀ (U : Space.SpacesEtale B S hS W) (r : (bandRing B S hS W).obj (op U)),
@@ -122,16 +124,16 @@ theorem exists_bandSmul_proj :
       (𝒢.obj ⋙ forget CommGrpCat.{u + 1}) :=
     (isSheaf_iff_isSheaf_of_type _ _).1
       ((Presheaf.isSheaf_iff_isSheaf_forget _ _ (forget CommGrpCat.{u + 1})).1 𝒢.property)
-  exact Functor.exists_bandSmul (p := proj) (J := Space.SpacesEtale.topology B S hS W) (𝒢 := 𝒢)
-    (R := bandRing B S hS W) (Θ := Functor.bandFrame θ)
+  exact CategoryTheory.Functor.exists_bandSmul (p := proj) (J := Space.SpacesEtale.topology B S hS W) (𝒢 := 𝒢)
+    (R := bandRing B S hS W) (Θ := CategoryTheory.Functor.bandFrame θ)
     (smul := fun U ζ r α => frameSmul hι₁ ζ r α)
-    (Functor.bandFrame_mul θ h₁) (Functor.bandFrame_conj θ h₂) (Functor.bandFrame_res θ h₃)
+    (CategoryTheory.Functor.bandFrame_mul θ h₁) (CategoryTheory.Functor.bandFrame_conj θ h₂) (CategoryTheory.Functor.bandFrame_res θ h₃)
     (fun U ζ r α β => frameSmul_comp hι₁ ζ r α β) (fun U ζ r => frameSmul_id hι₁ ζ r)
     (fun U ζ r s α => frameSmul_add hι₁ ζ r s α) (fun U ζ α => frameSmul_zero hι₁ ζ α)
     (fun U ζ α => frameSmul_one hι₁ ζ α) (fun U ζ r s α => frameSmul_mul hι₁ ζ r s α)
     (fun U ζ ζ' φ r α => frameSmul_conj hι₁ ζ ζ' φ r α)
     (fun U V g ζ r α => pullbackFiberHom_frameSmul hι₁ g ζ r α) hsh hne
-    (Functor.nonempty_iso_pullbackFiber_of_locallyConnected isFiberedInGroupoids_proj hlc)
+    (CategoryTheory.Functor.nonempty_iso_pullbackFiber_of_locallyConnected isFiberedInGroupoids_proj hlc)
 
 include hι₁ hne hlc h₁ h₂ h₃ in
 /-- **The descended product on the band**: `r · a` for a function `r` on `U` and a section `a` of
@@ -146,9 +148,9 @@ restriction of `r` on the restriction of `a`. -/
 theorem bandFrame_bandSmul (U V : Space.SpacesEtale B S hS W) (g : V ⟶ U)
     (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber V)
     (r : (bandRing B S hS W).obj (op U)) (a : 𝒢.obj.obj (op U)) :
-    Functor.bandFrame θ V y (𝒢.obj.map g.op (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ U r a)) =
+    CategoryTheory.Functor.bandFrame θ V y (𝒢.obj.map g.op (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ U r a)) =
       frameSmul hι₁ y ((bandRing B S hS W).map g.op r)
-        (Functor.bandFrame θ V y (𝒢.obj.map g.op a)) :=
+        (CategoryTheory.Functor.bandFrame θ V y (𝒢.obj.map g.op a)) :=
   (exists_bandSmul_proj hι₁ hne hlc 𝒢 θ h₁ h₂ h₃).choose_spec.1 U V g y r a
 
 /-- The product `r · -` is multiplicative in the section of the band. -/
@@ -287,3 +289,4 @@ theorem bandModule_smul (V : Space.SmallEtale B S hS W.obj)
 end Chart
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

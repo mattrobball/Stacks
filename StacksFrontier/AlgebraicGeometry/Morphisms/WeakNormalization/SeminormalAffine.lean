@@ -59,6 +59,7 @@ instance search never has to match a point of `Spec Γ(X, ⊤)` against a point 
 * [Stacks Project, Tag 0CNB](https://stacks.math.columbia.edu/tag/0CNB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -66,14 +67,15 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {I : SeminormalizationCategory X}
+variable {X : AlgebraicGeometry.Scheme.{u}} {I : SeminormalizationCategory X}
 
 /-- Initiality turns a seminormalization candidate over the source of the initial
 seminormalization candidate into a retraction: the initial candidate maps back, and the
 composite is the identity. -/
 theorem exists_section_of_isInitial_seminormalizationCategory (hI : IsInitial I)
-    {Z : Scheme.{u}} (h : Z ⟶ I.obj.left) (hh : UniversalHomeomorphism h)
+    {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ I.obj.left) (hh : UniversalHomeomorphism h)
     (hres : ∀ z : Z, IsIso (h.residueFieldMap z)) :
     ∃ s : I.obj.left ⟶ Z, s ≫ h = 𝟙 I.obj.left := by
   let T : SeminormalizationCategory X :=
@@ -85,23 +87,23 @@ theorem exists_section_of_isInitial_seminormalizationCategory (hI : IsInitial I)
 /-- An initial object of the category of seminormalization candidates over a scheme is
 reduced. -/
 theorem isReduced_of_isInitial_seminormalizationCategory (hI : IsInitial I) :
-    IsReduced I.obj.left := by
+    AlgebraicGeometry.IsReduced I.obj.left := by
   obtain ⟨s, hs⟩ := exists_section_of_isInitial_seminormalizationCategory hI
-    I.obj.left.reductionι (universalHomeomorphism_nilradical_subschemeι I.obj.left)
+    (AlgebraicGeometry.Scheme.reductionι I.obj.left) (universalHomeomorphism_nilradical_subschemeι I.obj.left)
     fun z => (ConcreteCategory.isIso_iff_bijective _).mpr
-      (I.obj.left.reductionι.bijective_residueFieldMap z)
-  have hrs : I.obj.left.reductionι ≫ s = 𝟙 I.obj.left.reduction :=
-    (cancel_mono I.obj.left.reductionι).mp (by
+      ((AlgebraicGeometry.Scheme.Hom.bijective_residueFieldMap (AlgebraicGeometry.Scheme.reductionι I.obj.left) z))
+  have hrs : (AlgebraicGeometry.Scheme.reductionι I.obj.left) ≫ s = 𝟙 (AlgebraicGeometry.Scheme.reduction I.obj.left) :=
+    (cancel_mono (AlgebraicGeometry.Scheme.reductionι I.obj.left)).mp (by
       rw [Category.assoc, hs, Category.comp_id, Category.id_comp])
-  have : IsIso I.obj.left.reductionι := ⟨s, hrs, hs⟩
-  exact isReduced_of_isOpenImmersion (inv I.obj.left.reductionι)
+  have : IsIso (AlgebraicGeometry.Scheme.reductionι I.obj.left) := ⟨s, hrs, hs⟩
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion (inv (AlgebraicGeometry.Scheme.reductionι I.obj.left))
 
 /-- **Stacks Project, Tag 0EUS.** Over an affine base the ring of sections of the initial
 seminormalization candidate is seminormal. -/
-theorem isSeminormalRing_of_isInitial_seminormalizationCategory [IsAffine X] (hI : IsInitial I) :
+theorem isSeminormalRing_of_isInitial_seminormalizationCategory [AlgebraicGeometry.IsAffine X] (hI : IsInitial I) :
     IsSeminormalRing Γ(I.obj.left, ⊤) := by
-  have : IsAffine I.obj.left := I.property.isAffine
-  have : IsReduced I.obj.left := isReduced_of_isInitial_seminormalizationCategory hI
+  have : AlgebraicGeometry.IsAffine I.obj.left := I.property.isAffine
+  have : AlgebraicGeometry.IsReduced I.obj.left := isReduced_of_isInitial_seminormalizationCategory hI
   exact isSeminormalRing_of_sections
     fun {Z} h hh hres => exists_section_of_isInitial_seminormalizationCategory hI h hh hres
 
@@ -111,26 +113,26 @@ element outside the image would be a square-and-cube special element of Stacks T
 image subring, hence already a square and a cube in the source. -/
 private theorem bijective_of_universalHomeomorphism_of_isSeminormalRing
     {S R : Type u} [CommRing S] [CommRing R] [_root_.IsReduced R] (ψ : S →+* R)
-    (hψ : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom ψ).op))
-    (hres : ∀ x : Spec (CommRingCat.of R),
-      IsIso ((Scheme.Spec.map (CommRingCat.ofHom ψ).op).residueFieldMap x))
+    (hψ : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op))
+    (hres : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of R),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op).residueFieldMap x))
     (hS : IsSeminormalRing S) : Function.Bijective ψ := by
   have : _root_.IsReduced S := seminormalRing_isReduced hS
   have hinj : Function.Injective ψ := injective_of_universalHomeomorphism_specMap ψ hψ
   refine ⟨hinj, ?_⟩
   have hCsub : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (ψ.range : Subring R).subtype).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (ψ.range : Subring R).subtype).op) :=
     universalHomeomorphism_specMap_range_subtype ψ hinj hψ
-  have hCres : ∀ x : Spec (CommRingCat.of R),
-      IsIso ((Scheme.Spec.map
+  have hCres : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of R),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (ψ.range : Subring R).subtype).op).residueFieldMap x) := by
     obtain ⟨e, hfactor⟩ := exists_specMap_range_subtype_iso ψ hinj
-    have hsub : Scheme.Spec.map (CommRingCat.ofHom (ψ.range : Subring R).subtype).op =
-        Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫ e.inv := by
+    have hsub : AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (ψ.range : Subring R).subtype).op =
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫ e.inv := by
       rw [← hfactor, Category.assoc, e.hom_inv_id]
       simp
     intro x
-    rw [hsub, Scheme.residueFieldMap_comp]
+    rw [hsub, AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso' (residueFieldMap_isIso_of_isIso e.inv _) (hres x)
   intro b
   by_contra hb
@@ -150,38 +152,38 @@ private theorem bijective_of_universalHomeomorphism_of_isSeminormalRing
 /-- **Stacks Project, Tag 0EUS.** Over an affine base the canonical morphism from the initial
 seminormalization candidate to another candidate is an isomorphism as soon as the target has
 seminormal sections. -/
-theorem isIso_of_isInitial_seminormalizationCategory [IsAffine X] (hI : IsInitial I)
+theorem isIso_of_isInitial_seminormalizationCategory [AlgebraicGeometry.IsAffine X] (hI : IsInitial I)
     (T : SeminormalizationCategory X) (hT : IsSeminormalRing Γ(T.obj.left, ⊤)) :
     IsIso ((hI.to T).hom.left) := by
-  have : IsAffine I.obj.left := I.property.isAffine
-  have : IsAffine T.obj.left := T.property.isAffine
-  have : IsReduced I.obj.left := isReduced_of_isInitial_seminormalizationCategory hI
+  have : AlgebraicGeometry.IsAffine I.obj.left := I.property.isAffine
+  have : AlgebraicGeometry.IsAffine T.obj.left := T.property.isAffine
+  have : AlgebraicGeometry.IsReduced I.obj.left := isReduced_of_isInitial_seminormalizationCategory hI
   have : _root_.IsReduced Γ(I.obj.left, ⊤) := inferInstance
   have hfU : UniversalHomeomorphism ((hI.to T).hom.left) :=
     SeminormalizationCategory.universalHomeomorphism_hom_left (hI.to T)
   have hfres : ∀ z, IsIso (((hI.to T).hom.left).residueFieldMap z) :=
     SeminormalizationCategory.isIso_residueFieldMap_hom_left (hI.to T)
-  have hSpec : UniversalHomeomorphism (Spec.map ((hI.to T).hom.left).appTop) := by
+  have hSpec : UniversalHomeomorphism (AlgebraicGeometry.Spec.map ((hI.to T).hom.left).appTop) := by
     rw [universalHomeomorphism_iff] at hfU ⊢
-    exact ((MorphismProperty.universally (topologically @IsHomeomorph)).arrow_mk_iso_iff
-      (arrowIsoSpecΓOfIsAffine ((hI.to T).hom.left))).mp hfU
-  have hfac : Spec.map ((hI.to T).hom.left).appTop =
+    exact ((MorphismProperty.universally (AlgebraicGeometry.topologically @IsHomeomorph)).arrow_mk_iso_iff
+      (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine ((hI.to T).hom.left))).mp hfU
+  have hfac : AlgebraicGeometry.Spec.map ((hI.to T).hom.left).appTop =
       I.obj.left.isoSpec.inv ≫ (hI.to T).hom.left ≫ T.obj.left.isoSpec.hom := by
-    rw [← Category.assoc, ← Scheme.isoSpec_inv_naturality, Category.assoc,
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, Category.assoc,
       Iso.inv_hom_id, Category.comp_id]
-  have hinvres : ∀ w : Spec Γ(I.obj.left, ⊤), IsIso (I.obj.left.isoSpec.inv.residueFieldMap w) :=
+  have hinvres : ∀ w : AlgebraicGeometry.Spec Γ(I.obj.left, ⊤), IsIso (I.obj.left.isoSpec.inv.residueFieldMap w) :=
     fun w => inferInstance
   have hhomres : ∀ w : T.obj.left, IsIso (T.obj.left.isoSpec.hom.residueFieldMap w) :=
     fun w => inferInstance
-  have hresSpec : ∀ w : Spec Γ(I.obj.left, ⊤),
-      IsIso ((Spec.map ((hI.to T).hom.left).appTop).residueFieldMap w) := by
+  have hresSpec : ∀ w : AlgebraicGeometry.Spec Γ(I.obj.left, ⊤),
+      IsIso ((AlgebraicGeometry.Spec.map ((hI.to T).hom.left).appTop).residueFieldMap w) := by
     intro w
-    rw [hfac, Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp]
+    rw [hfac, AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso' (IsIso.comp_isIso' (hhomres _) (hfres _)) (hinvres _)
   rw [← MorphismProperty.isomorphisms.iff,
-    (MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-      (arrowIsoSpecΓOfIsAffine ((hI.to T).hom.left)),
-    MorphismProperty.isomorphisms.iff, isIso_SpecMap_iff]
+    (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+      (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine ((hI.to T).hom.left)),
+    MorphismProperty.isomorphisms.iff, AlgebraicGeometry.isIso_SpecMap_iff]
   refine bijective_of_universalHomeomorphism_of_isSeminormalRing
     ((hI.to T).hom.left).appTop.hom ?_ (fun x => hresSpec x) hT
   rw [CommRingCat.ofHom_hom]
@@ -190,3 +192,4 @@ theorem isIso_of_isInitial_seminormalizationCategory [IsAffine X] (hI : IsInitia
 end AlgebraicGeometry
 
 end
+end Stacks

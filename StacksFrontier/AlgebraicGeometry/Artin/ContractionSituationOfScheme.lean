@@ -34,17 +34,19 @@ finite type over a field, the G-ring hypothesis holds
 * [Stacks Project, Tag 0GIB](https://stacks.math.columbia.edu/tag/0GIB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The situation of Stacks 0GH8 for a scheme and a local ring.** Over a locally Noetherian
 `S`: the algebraic space `X' = h_Z` of a scheme `Z` locally of finite type over `S`, the closed
@@ -52,12 +54,12 @@ subset `T' = |C|` over a closed subset `C ⊆ Z`, the completion `W = (Spec A)_{
 scheme over `S` whose closed point is locally of finite type over `S`, the reduced closed point
 of `Spec A` as `W_red`, and a formal modification `g : X'_{/T'} ⟶ W`. -/
 def ofScheme (hSN : _root_.AlgebraicGeometry.IsLocallyNoetherian S) (Zo : BigFppfOver B S hS)
-    (hZ : LocallyOfFiniteType (B.inclusion.map Zo.hom))
+    (hZ : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map Zo.hom))
     (C : Set ((BigFppfOver.toScheme B S hS).obj Zo)) (hC : IsClosed C)
-    {A : Type u} [CommRing A] [IsLocalRing A] (hA : B.Contains (Spec (.of A)))
-    (σ : Spec (.of A) ⟶ S)
-    (hκ : LocallyOfFiniteType
-      ((Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ))
+    {A : Type u} [CommRing A] [IsLocalRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (σ : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hκ : AlgebraicGeometry.LocallyOfFiniteType
+      ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ))
     (g : Space.completionSheaf B S hS (yoneda.obj Zo) (Space.pointsToScheme B S hS Zo ⁻¹' C) ⟶
       FormalSpace.completionAtClosedPoint hA σ)
     (hg : FormalSpace.IsFormalModification B S hS g) :
@@ -82,12 +84,12 @@ def ofScheme (hSN : _root_.AlgebraicGeometry.IsLocallyNoetherian S) (Zo : BigFpp
 section ofScheme
 
 variable (hSN : _root_.AlgebraicGeometry.IsLocallyNoetherian S) (Zo : BigFppfOver B S hS)
-    (hZ : LocallyOfFiniteType (B.inclusion.map Zo.hom))
+    (hZ : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map Zo.hom))
     (C : Set ((BigFppfOver.toScheme B S hS).obj Zo)) (hC : IsClosed C)
-    {A : Type u} [CommRing A] [IsLocalRing A] (hA : B.Contains (Spec (.of A)))
-    (σ : Spec (.of A) ⟶ S)
-    (hκ : LocallyOfFiniteType
-      ((Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ))
+    {A : Type u} [CommRing A] [IsLocalRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (σ : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hκ : AlgebraicGeometry.LocallyOfFiniteType
+      ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ))
     (g : Space.completionSheaf B S hS (yoneda.obj Zo) (Space.pointsToScheme B S hS Zo ⁻¹' C) ⟶
       FormalSpace.completionAtClosedPoint hA σ)
     (hg : FormalSpace.IsFormalModification B S hS g)
@@ -128,7 +130,7 @@ end ofScheme
 /-- The spectrum of an algebra of finite type over a field is locally Noetherian. -/
 theorem isLocallyNoetherian_spec_of_finiteType (k : Type u) [Field k] (R : Type u) [CommRing R]
     [Algebra k R] [Algebra.FiniteType k R] :
-    _root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of R)) := by
+    _root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R)) := by
   have := Algebra.FiniteType.isNoetherianRing k R
   infer_instance
 
@@ -139,25 +141,26 @@ Then there is an algebraic space `X` with a solution `(f : X' ⟶ X, T, a)` whos
 `U` has point set `|X| ∖ T`: `S` is Noetherian and its local rings are G-rings
 (`AlgebraicGeometry.isGRing_stalk_spec_of_finiteType`). -/
 theorem exists_solution_ofScheme_spec (k : Type u) [Field k] {R : Type u} [CommRing R]
-    [Algebra k R] [Algebra.FiniteType k R] {hS : B.Contains (Spec (.of R))}
-    (Zo : BigFppfOver B (Spec (.of R)) hS) (hZ : LocallyOfFiniteType (B.inclusion.map Zo.hom))
+    [Algebra k R] [Algebra.FiniteType k R] {hS : B.Contains (AlgebraicGeometry.Spec (.of R))}
+    (Zo : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hS) (hZ : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map Zo.hom))
     (hZs : AlgebraicGeometry.IsSeparated (B.inclusion.map Zo.hom))
-    (C : Set ((BigFppfOver.toScheme B (Spec (.of R)) hS).obj Zo)) (hC : IsClosed C)
-    {A : Type u} [CommRing A] [IsLocalRing A] (hA : B.Contains (Spec (.of A)))
-    (σ : Spec (.of A) ⟶ Spec (.of R))
-    (hκ : LocallyOfFiniteType
-      ((Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ))
-    (g : Space.completionSheaf B (Spec (.of R)) hS (yoneda.obj Zo)
-        (Space.pointsToScheme B (Spec (.of R)) hS Zo ⁻¹' C) ⟶
+    (C : Set ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hS).obj Zo)) (hC : IsClosed C)
+    {A : Type u} [CommRing A] [IsLocalRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (σ : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of R))
+    (hκ : AlgebraicGeometry.LocallyOfFiniteType
+      ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField (IsLocalRing.closedPoint A) ≫ σ))
+    (g : Space.completionSheaf B (AlgebraicGeometry.Spec (.of R)) hS (yoneda.obj Zo)
+        (Space.pointsToScheme B (AlgebraicGeometry.Spec (.of R)) hS Zo ⁻¹' C) ⟶
       FormalSpace.completionAtClosedPoint hA σ)
-    (hg : FormalSpace.IsFormalModification B (Spec (.of R)) hS g) :
-    ∃ (X : (BigFppfOver B (Spec (.of R)) hS)ᵒᵖ ⥤ Type u)
+    (hg : FormalSpace.IsFormalModification B (AlgebraicGeometry.Spec (.of R)) hS g) :
+    ∃ (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hS)ᵒᵖ ⥤ Type u)
       (s : Solution
         (ofScheme (isLocallyNoetherian_spec_of_finiteType k R) Zo hZ C hC hA σ hκ g hg) X),
-      Set.range (Space.pointsMap B (Spec (.of R)) hS s.U.toFunctor s.U.ι) = s.Tᶜ :=
+      Set.range (Space.pointsMap B (AlgebraicGeometry.Spec (.of R)) hS s.U.toFunctor s.U.ι) = s.Tᶜ :=
   exists_solution_ofScheme (isLocallyNoetherian_spec_of_finiteType k R) Zo hZ C hC hA σ hκ g hg
     (isGRing_stalk_of_isFiniteTypePoint_spec k R) hZs
 
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

@@ -34,14 +34,16 @@ algebraic spaces.
   the first two assertions of Stacks 085H for `ψ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
 
 universe u m
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 universe t a w v₀ u₀
 
@@ -76,6 +78,7 @@ theorem isLocallySurjective_smallPresentationMap_app (g : UnitalHom A B) (n : �
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u₁ v₁ u₂ v₂
 
@@ -103,7 +106,7 @@ theorem epi_map_of_isIso_counit {C : Type u₁} [Category.{v₁} C] {D : Type u�
   exact Preadditive.epi_of_isZero_cokernel _
     ((R.map_isZero hz).of_iso (asIso (adj.unit.app (cokernel (R.map g)))))
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The Zariski reading preserves epimorphisms of quasi-coherent modules.** For an epimorphism
 `g` of quasi-coherent `𝒪`-modules on the small étale site of a represented algebraic space
@@ -111,7 +114,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 `𝒪_T`-modules. -/
 theorem epi_zariskiReading_map (T : BigFppfOver B S hS)
     {N₁ N₂ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (g : N₁ ⟶ N₂) (hg : Epi g) (h₁ : N₁.IsQuasicoherentOnSite) (h₂ : N₂.IsQuasicoherentOnSite) :
+    (g : N₁ ⟶ N₂) (hg : Epi g) (h₁ : (SheafOfModules.IsQuasicoherentOnSite N₁)) (h₂ : (SheafOfModules.IsQuasicoherentOnSite N₂)) :
     Epi ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).map g) :=
   epi_map_of_isIso_counit (zariskiReadingAdjunction T)
     (SheafOfModules.isQuasicoherent _)
@@ -138,13 +141,13 @@ variable {X : AlgebraicSpaces B S hS}
   (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
-  (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
+  (h₁q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₁.piece n)))
   (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
   (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
-  (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
+  (h₂q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₂.piece n)))
   (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
   (ψ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜₁ 𝒜₂)
@@ -239,3 +242,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

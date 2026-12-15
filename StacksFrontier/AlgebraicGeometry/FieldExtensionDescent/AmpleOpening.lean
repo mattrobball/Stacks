@@ -25,62 +25,64 @@ quasi-compact and quasi-separated. This is the first paragraph of the proof of [
 * [Stacks Project, Tag 01KO](https://stacks.math.columbia.edu/tag/01KO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k))
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The projection of the base change of `X` to `K` onto `X` is surjective. -/
 public instance surjective_pullback_snd_SpecMap_algebraMap :
-    Surjective (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) :=
-  letI : MorphismProperty.IsStableUnderBaseChangeAlong (@Surjective) f :=
-    ⟨fun sq H => Surjective.instIsStableUnderBaseChangeScheme.of_isPullback sq H⟩
+    AlgebraicGeometry.Surjective (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) :=
+  letI : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.Surjective) f :=
+    ⟨fun sq H => AlgebraicGeometry.Surjective.instIsStableUnderBaseChangeScheme.of_isPullback sq H⟩
   MorphismProperty.pullback_snd _ _ inferInstance
 
 /-- The projection of the base change of `X` to `K` onto `X` is quasi-compact. -/
 public instance quasiCompact_pullback_snd_SpecMap_algebraMap :
-    QuasiCompact (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) :=
-  letI : MorphismProperty.IsStableUnderBaseChangeAlong (@QuasiCompact) f :=
-    ⟨fun sq H => quasiCompact_isStableUnderBaseChange.of_isPullback sq H⟩
+    AlgebraicGeometry.QuasiCompact (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) :=
+  letI : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.QuasiCompact) f :=
+    ⟨fun sq H => AlgebraicGeometry.quasiCompact_isStableUnderBaseChange.of_isPullback sq H⟩
   MorphismProperty.pullback_snd _ _ inferInstance
 
-variable (L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).Modules)
+variable (L : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible
-    (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
+    (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
     (structureSheafRing
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property L]
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property L]
 
 /-- A scheme over a field has quasi-compact underlying space as soon as its base change to an
 extension field carries an ample invertible module. -/
 public theorem compactSpace_of_isAmple_baseChange
     (hL : Scheme.Modules.IsAmple
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
     CompactSpace X :=
   let := hL.compactSpace
-  compactSpace_of_surjective (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k K))) f)
+  compactSpace_of_surjective (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f)
 
 /-- A scheme over a field has quasi-separated underlying space as soon as its base change to an
 extension field carries an ample invertible module. -/
 public theorem quasiSeparatedSpace_of_isAmple_baseChange
     (hL : Scheme.Modules.IsAmple
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
     QuasiSeparatedSpace X :=
   let := Scheme.Modules.quasiSeparatedSpace_of_isAmple
-    (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L hL
+    (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L hL
   quasiSeparatedSpace_of_surjective_of_quasiCompact
-    (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k K))) f)
+    (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f)
 
 /-- A scheme over a field whose base change to an extension field carries an ample invertible
 module is quasi-compact and quasi-separated. -/
 public theorem compactSpace_and_quasiSeparatedSpace_of_isAmple_baseChange
     (hL : Scheme.Modules.IsAmple
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
     CompactSpace X ∧ QuasiSeparatedSpace X :=
   ⟨compactSpace_of_isAmple_baseChange k K f L hL,
     quasiSeparatedSpace_of_isAmple_baseChange k K f L hL⟩
@@ -88,3 +90,4 @@ public theorem compactSpace_and_quasiSeparatedSpace_of_isAmple_baseChange
 end AlgebraicGeometry
 
 end
+end Stacks

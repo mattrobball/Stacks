@@ -21,6 +21,7 @@ the two charts correspond under `τ`.
 * `AlgebraicGeometry.Stack.GroupoidLift.chartPostcomp_isFormallyEtale`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -58,3 +59,4 @@ theorem chartPostcomp_isFormallyEtale {b : Chart X Q} (hb : b.IsFormallyEtale) (
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

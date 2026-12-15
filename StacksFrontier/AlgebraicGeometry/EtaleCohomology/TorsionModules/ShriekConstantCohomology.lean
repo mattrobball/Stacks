@@ -39,8 +39,8 @@ small étale site. The comparison is
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -75,7 +75,7 @@ underlying `j_! G` is `j_!` of the abelian sheaf underlying `G`, naturally in th
 def etaleModuleForgetExtensionByZeroIso :
     etaleModuleExtensionByZero.{u, r} Λ j ⋙ etaleModuleForgetAb.{u, r} Λ X ≅
       etaleModuleForgetAb.{u, r} Λ U ⋙ extensionByZero.{u, r} j :=
-  (asIso (coefficientPullbackTwoSquare (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+  (asIso (coefficientPullbackTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
     X.smallEtaleTopology
     (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r}))).symm
 

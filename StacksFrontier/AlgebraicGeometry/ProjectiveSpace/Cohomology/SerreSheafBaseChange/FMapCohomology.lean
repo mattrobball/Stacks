@@ -242,15 +242,15 @@ its image on `X` is represented by the ordered Čech refinement of `v`. -/
 theorem rep_fMapCohomology (q : ℕ)
     (x : ((Stacks.Cohomology.sectionsFunctor Y ⊤).rightDerived q).obj G)
     (v : (orderedModuleComplex (⊤ : Y.Opens) V' hV' G).X q)
-    (H : Rep (orderedModuleComplex (⊤ : Y.Opens) V' hV' G) q
+    (H : Homology.HomologyRep.Rep (orderedModuleComplex (⊤ : Y.Opens) V' hV' G) q
       (ConcreteCategory.hom (orderedCechHomologyIsoRightDerived Y ⊤ V' hV' haffV' G q).hom x) v) :
-    Rep (orderedModuleComplex (⊤ : X.Opens) U' hU' F) q
+    Homology.HomologyRep.Rep (orderedModuleComplex (⊤ : X.Opens) U' hU' F) q
       (ConcreteCategory.hom (orderedCechHomologyIsoRightDerived X ⊤ U' hU' haffU' F q).hom
         (ConcreteCategory.hom (fMapCohomology g F G φ q) x))
       (Stacks.Cohomology.CechRefinement.refineOrd g.toLRSHom.toShHom F G φ U' V' hc' v) := by
-  replace H := (congrArg (fun z => Rep (orderedModuleComplex (⊤ : Y.Opens) V' hV' G) q z v)
+  replace H := (congrArg (fun z => Homology.HomologyRep.Rep (orderedModuleComplex (⊤ : Y.Opens) V' hV' G) q z v)
     (orderedCechHomologyIsoRightDerived_hom_apply Y ⊤ V' hV' haffV' G q x)).mp H
-  refine (congrArg (fun z => Rep (orderedModuleComplex (⊤ : X.Opens) U' hU' F) q z
+  refine (congrArg (fun z => Homology.HomologyRep.Rep (orderedModuleComplex (⊤ : X.Opens) U' hU' F) q z
     (Stacks.Cohomology.CechRefinement.refineOrd g.toLRSHom.toShHom F G φ U' V' hc' v))
     (orderedCechHomologyIsoRightDerived_hom_apply X ⊤ U' hU' haffU' F q
       (ConcreteCategory.hom (fMapCohomology g F G φ q) x))).mpr ?_

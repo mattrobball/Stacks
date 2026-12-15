@@ -43,7 +43,7 @@ following: if `ℒ` is a quasi-coherent `𝒪_X`-module with `R^i c_* ℒ = 0` f
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -62,7 +62,7 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (c : X ⟶ Y)
 /-- `Rc_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)` has a right adjoint ([Stacks, Tag 0A9E]). -/
 instance isLeftAdjoint_qcqsRestrictedDerivedPushforward_of_compactSpace :
     (qcqsRestrictedDerivedPushforward c).IsLeftAdjoint :=
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward c
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward c
 
 /-- **`ω_X^• = c^×(ω_Y^•)`**: the dualizing complex of `X` over `k` is the twisted inverse image
 along `c` of that of `Y`, by uniqueness of the right adjoint of `R(c ≫ g)_* = Rg_* ∘ Rc_*`. -/

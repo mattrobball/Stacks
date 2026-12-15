@@ -29,9 +29,10 @@ submonoid of units vanishes already vanishes.
 * [Stacks Project, Tag 068U](https://stacks.math.columbia.edu/tag/068U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -97,3 +98,4 @@ public theorem isZero_homology_of_fibreCohomologyVanishes_maximalIdeal {R : Type
 end StacksDraft.Perfect
 
 end
+end Stacks

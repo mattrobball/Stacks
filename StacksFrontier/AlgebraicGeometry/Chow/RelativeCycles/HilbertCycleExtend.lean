@@ -93,7 +93,7 @@ variable {X Y : Scheme.{u}} (I : Y.IdealSheafData) (j : Y ⟶ X) [IsClosedImmers
 /-- **Pushing an ideal sheaf forward along a closed immersion does not change the closed
 subscheme it cuts out.** The isomorphism from `I.subscheme` onto the scheme-theoretic image of
 `I.subscheme ⟶ Y ⟶ X`, which is the closed subscheme cut out by `I.map j`. -/
-def mapSubschemeIso : I.subscheme ≅ (I.map j).subscheme :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso : I.subscheme ≅ (I.map j).subscheme :=
   @asIso Scheme.{u} _ _ _ (I.subschemeι ≫ j).toImage
     (IsClosedImmersion.instIsIsoSchemeToImage (I.subschemeι ≫ j))
 
@@ -101,8 +101,8 @@ def mapSubschemeIso : I.subscheme ≅ (I.map j).subscheme :=
 `AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso` is compatible with the two closed
 immersions into the ambient scheme. -/
 @[reassoc]
-theorem mapSubschemeIso_hom_subschemeι :
-    (mapSubschemeIso I j).hom ≫ (I.map j).subschemeι = I.subschemeι ≫ j :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso_hom_subschemeι :
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso I j).hom ≫ (I.map j).subschemeι = I.subschemeι ≫ j :=
   (I.subschemeι ≫ j).toImage_imageι
 
 end AlgebraicGeometry.Scheme.IdealSheafData
@@ -116,18 +116,18 @@ variable {X S Y T : Scheme.{u}} (f : X ⟶ S) (q : Y ⟶ T) (j : Y ⟶ X) [IsClo
 isomorphism as `e.inv`, followed by the structure morphism of the given datum, followed by `i`. -/
 theorem map_subschemeι_comp (h : j ≫ f = q ≫ i) :
     (Z.ideal.map j).subschemeι ≫ f =
-      (Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).inv ≫
+      (AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).inv ≫
         (Z.ideal.subschemeι ≫ q) ≫ i := by
-  rw [Iso.eq_inv_comp, Scheme.IdealSheafData.mapSubschemeIso_hom_subschemeι_assoc, h,
+  rw [Iso.eq_inv_comp, AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso_hom_subschemeι_assoc, h,
     Category.assoc]
 
 /-- **The closed subscheme of the pushforward is the base change along `i` of the closed
 subscheme of the given datum.** -/
 theorem isPullback_map_subschemeι [Mono i] (h : j ≫ f = q ≫ i) :
-    IsPullback (Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).hom
+    IsPullback (AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).hom
       (Z.ideal.subschemeι ≫ q) ((Z.ideal.map j).subschemeι ≫ f) i :=
   IsPullback.of_horiz_isIso_mono ⟨by
-    rw [Scheme.IdealSheafData.mapSubschemeIso_hom_subschemeι_assoc, h, Category.assoc]⟩
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso_hom_subschemeι_assoc, h, Category.assoc]⟩
 
 /-- The pushed-forward closed subscheme is flat over `S`. -/
 theorem flat_map_subschemeι_comp [IsOpenImmersion i] (h : j ≫ f = q ≫ i) :
@@ -165,13 +165,13 @@ theorem topologicalKrullDimAt_map_subschemeι_comp_le [IsOpenImmersion i] [Quasi
   have := locallyOfFinitePresentation_map_subschemeι_comp f q j i r Z h
   have := quasiCompact_map_subschemeι_comp f q j i r Z h
   have hft : LocallyOfFiniteType ((Z.ideal.map j).subschemeι ≫ f) := inferInstance
-  obtain ⟨z, rfl⟩ : ∃ z, (Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).hom z = x := by
-    refine ⟨(Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).inv x, ?_⟩
-    change ((Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).inv ≫
-      (Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).hom) x = x
+  obtain ⟨z, rfl⟩ : ∃ z, (AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).hom z = x := by
+    refine ⟨(AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).inv x, ?_⟩
+    change ((AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).inv ≫
+      (AlgebraicGeometry.Scheme.IdealSheafData.mapSubschemeIso Z.ideal j).hom) x = x
     rw [Iso.inv_hom_id]
     rfl
-  rw [← topologicalKrullDimAt_fiber_eq_of_isPullback
+  rw [← AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_isPullback
     (isPullback_map_subschemeι f q j i r Z h) z]
   exact Z.relativeDimensionLE z
 

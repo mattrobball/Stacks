@@ -28,15 +28,17 @@ along `f` — representability of `f` included — follows from one such square 
 * [Stacks Project, Tag 0893](https://stacks.math.columbia.edu/tag/0893)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The clause of Stacks 0D36 at a base change, from one cartesian square.** Let `f : X ⟶ Y`
 be a morphism of algebraic spaces, `L` an invertible `𝒪_X`-module and `g : V ⟶ Y` a morphism from
@@ -82,3 +84,4 @@ theorem isAmpleOnBaseChange_of_isPullback_of_isRelativelyAmple {X Y : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -214,7 +214,7 @@ section GlobalSectionsOverField
 
 variable (k : Type u) [Field k] {k' : Type u} [Field k'] [Algebra k k'] [Module.Finite k k']
   [Algebra.Etale k k'] {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π]
-  (hπ : IsProjectiveMorphism π)
+  (hπ : AlgebraicGeometry.IsProjectiveMorphism π)
 
 /-- `k' → Γ(X, 𝒪_X)`, the map on global sections of the structure morphism `X ⟶ Spec k'`, as a
 `k`-algebra map. -/
@@ -251,7 +251,7 @@ variable {k : Type u} [Field k] {F : Type w} [Field F] (W : WeilData k F)
 section OverSpec
 
 variable {k' : Type u} [CommRing k'] [Algebra k k'] [Module.Finite k k'] [Algebra.Etale k k']
-  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : IsProjectiveMorphism π)
+  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π)
 
 /-- **`H^n(X)` as an `H^0(Spec k')`-module**, for `X` smooth projective over `k'`: the degree `n`
 part of the `H^0(Spec k')`-algebra `H^*(X)`, stable under the action since `H^0(Spec k')` acts by
@@ -342,7 +342,7 @@ end OverSpec
 section GeometricallyConnected
 
 variable {k' : Type u} [Field k'] [Algebra k k'] [Module.Finite k k'] [Algebra.Etale k k']
-  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : IsProjectiveMorphism π)
+  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π)
 
 /-- Pullback in a fixed degree along a composite. -/
 theorem pullDeg_comp {X Y Z : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -361,8 +361,8 @@ over `k'`, granted the final assumption of Definition 0FI2: `Γ(X, 𝒪_X) = k'`
 `X ⟶ Spec k'` is `X ⟶ Spec Γ(X, 𝒪_X)` followed by an isomorphism. -/
 theorem bijective_pullDeg_toSpec_zero [GeometricallyConnected π]
     (hW : W.GlobalSectionsCondition) : Function.Bijective (W.pullDeg (toSpec k π hπ) 0) := by
-  have := isProper_of_isProjectiveMorphism π hπ
-  have := geometricallyReduced_of_smooth π
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism π hπ
+  have := AlgebraicGeometry.geometricallyReduced_of_smooth π
   have hφ : Function.Bijective (globalSectionsAlgHom k π hπ) :=
     (ConcreteCategory.isIso_iff_bijective _).mp
       (Stacks.AlgebraicGeometry.ProperSectionsGeom.isIso_globalSections_of_isProper (k := k') π)
@@ -428,8 +428,8 @@ characteristic zero. -/
   F_i; M ⊗_{H^0(Spec k')} F_i is written F_i ⊗_{H^0(Spec k')} M; no CharZero F needed"]
 theorem factorwise_rank_one_of_geometricallyIrreducible (W : WeilCohomologyTheory k F)
     {k' : Type u} [Field k'] [Algebra k k'] [FiniteDimensional k k'] [Algebra.IsSeparable k k']
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k')) [Smooth p] [GeometricallyIrreducible p]
-    (hp : IsProjectiveMorphism p) {d : ℕ} (hd : topologicalKrullDim X = d)
+    {X : Scheme.{u}} (p : X ⟶ Spec (.of k')) [Smooth p] [AlgebraicGeometry.GeometricallyIrreducible p]
+    (hp : AlgebraicGeometry.IsProjectiveMorphism p) {d : ℕ} (hd : topologicalKrullDim X = d)
     {ι : Type*} [Finite ι] (K : ι → Type*) [∀ i, Field (K i)]
     [∀ i, Algebra (W.H0 (spec k k')) (K i)]
     (hK : Function.Bijective (RingHom.pi fun i ↦ algebraMap (W.H0 (spec k k')) (K i))) :
@@ -447,10 +447,10 @@ theorem factorwise_rank_one_of_geometricallyIrreducible (W : WeilCohomologyTheor
   have : Subsingleton (Spec (.of k')) := inferInstanceAs (Subsingleton (PrimeSpectrum k'))
   have : IrreducibleSpace X := GeometricallyIrreducible.irreducibleSpace_of_subsingleton p
   have : Nonempty X := IrreducibleSpace.toNonempty
-  have : GeometricallyConnected p := geometricallyConnected_of_geometricallyIrreducible p
+  have : GeometricallyConnected p := AlgebraicGeometry.geometricallyConnected_of_geometricallyIrreducible p
   obtain ⟨r, hr⟩ := exists_relativeDimension_of_irreducibleSpace p
   obtain rfl : d = r := by
-    have h := topologicalKrullDim_eq_of_relativeDimension (d := r) p hr
+    have h := AlgebraicGeometry.topologicalKrullDim_eq_of_relativeDimension (d := r) p hr
     rw [hd] at h
     exact_mod_cast h
   have hX : IsNonemptyEquidimensional (ofOver k p hp) d :=

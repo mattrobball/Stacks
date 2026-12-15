@@ -36,13 +36,15 @@ are étale neighbourhoods and only a cofinal directed subsystem is a preorder.
 * [Stacks Project, Tag 08T0](https://stacks.math.columbia.edu/tag/08T0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [LocallySmall.{max u v w} C] (Φ : J.Point.{max u v w})
@@ -82,9 +84,10 @@ theorem isDirectedColimitOfTypes_pointStalkCotangent {α : Type (max u v w)} [Pr
   CommAlgCat.isDirectedColimitOfTypes_cotangentComplexAb.{max u v w, max u v w, max u v w, _}
     (fun _ _ h => sectionsRestrictionSquare J f (F.map (homOfLE h)).unop.hom.op)
     (fun i => pointGermSquare J Φ f (F.obj i).unop.obj (F.obj i).unop.val)
-    (Φ.isDirectedColimitOfTypes_toPresheafFiber_commRingCat F A.obj)
-    (Φ.isDirectedColimitOfTypes_toPresheafFiber_commRingCat F B.obj) n
+    ((GrothendieckTopology.Point.isDirectedColimitOfTypes_toPresheafFiber_commRingCat Φ F A.obj))
+    ((GrothendieckTopology.Point.isDirectedColimitOfTypes_toPresheafFiber_commRingCat Φ F B.obj)) n
 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

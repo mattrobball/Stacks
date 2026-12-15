@@ -35,9 +35,10 @@ fibred in sets of its functor of isomorphism classes — as the proof of Stacks 
 * [Stacks Project, Tag 07Y5](https://stacks.math.columbia.edu/tag/07Y5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -52,7 +53,7 @@ backward functor, through the counit, which lies over identities. -/
 theorem isEquivalence_fiberMap_of_equivalenceOver {𝒞 : Type w₃} [Category.{v₃} 𝒞]
     {X₁ : Type v₁} [Category.{w₁} X₁] {X₂ : Type v₂} [Category.{w₂} X₂]
     {p : X₁ ⥤ 𝒞} {q : X₂ ⥤ 𝒞} (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := 𝒞) p q)
-    (Z : 𝒞) : (Functor.fiberMap p q e.hom.functor e.hom.w Z).IsEquivalence := by
+    (Z : 𝒞) : (CategoryTheory.Functor.fiberMap p q e.hom.functor e.hom.w Z).IsEquivalence := by
   have : e.hom.functor.IsEquivalence := e.toEquivalence.isEquivalence_functor
   exact
     { faithful := ⟨fun h =>
@@ -69,10 +70,10 @@ theorem isEquivalence_fiberMap_of_equivalenceOver {𝒞 : Type w₃} [Category.{
         exact ⟨⟨ψ, hlift⟩, Subtype.ext hψ⟩⟩
       essSurj := ⟨fun b => by
         obtain ⟨b, rfl⟩ := b
-        exact ⟨(Functor.fiberMap q p e.inv.functor e.inv.w (q.obj b)).obj ⟨b, rfl⟩,
-          ⟨Functor.fiberIsoOfLift q (e.counitIso.app b) (e.isHomLift_counitIso_hom_app b)⟩⟩⟩ }
+        exact ⟨(CategoryTheory.Functor.fiberMap q p e.inv.functor e.inv.w (q.obj b)).obj ⟨b, rfl⟩,
+          ⟨CategoryTheory.Functor.fiberIsoOfLift q (e.counitIso.app b) (e.isHomLift_counitIso_hom_app b)⟩⟩⟩ }
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (RS) transports along an equivalence over the site.** If `P` and `Q` are fibred in
 groupoids over the big fppf site of `S`, `P` satisfies (RS) and `e` is an equivalence over the site
@@ -83,10 +84,10 @@ induces on the 2-fibre products of fibres is an equivalence (Stacks 02XB (3)), a
 functor of `Q` is one because that of `P` is. -/
 theorem satisfiesRS_of_equivalenceOver
     {X₁ : Type v₁} [Category.{w₁} X₁] {X₂ : Type v₂} [Category.{w₂} X₂]
-    {P : X₁ ⥤ BigFppfOver B S hS} {Q : X₂ ⥤ BigFppfOver B S hS}
-    (hP : P.IsFiberedInGroupoids) (hQ : Q.IsFiberedInGroupoids)
+    {P : X₁ ⥤ AlgebraicGeometry.BigFppfOver B S hS} {Q : X₂ ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    (hP : (CategoryTheory.Functor.IsFiberedInGroupoids P)) (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q))
     (hRS : SatisfiesRS B S hS P hP)
-    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS) P Q) :
+    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := AlgebraicGeometry.BigFppfOver B S hS) P Q) :
     SatisfiesRS B S hS Q hQ := by
   let : P.IsFibered := hP.isFibered
   let : Q.IsFibered := hQ.isFibered
@@ -94,16 +95,16 @@ theorem satisfiesRS_of_equivalenceOver
   intro X X' Y Y' i j i' j' w hX hX' hY hY' hFTX hFTX' hFTY hFTY' hClosed hPush
   have hx := hRS (i := i) (j := j) (i' := i') (j' := j') w hX hX' hY hY'
     hFTX hFTX' hFTY hFTY' hClosed hPush
-  have hF : Functor.IsFibredOneMorphism P Q e.hom.functor :=
+  have hF : CategoryTheory.Functor.IsFibredOneMorphism P Q e.hom.functor :=
     hQ.isFibredOneMorphism e.hom.w
   have := isEquivalence_fiberMap_of_equivalenceOver e
   have : (fiberSquareTargetMap hF j i).IsEquivalence := by
     unfold fiberSquareTargetMap
     exact CategoryTheory.induced_isEquivalence_of_isEquivalence _ _ _ _ _
-  have : (Functor.fiberMap P Q e.hom.functor hF.comp_eq Y' ⋙
-      fiberSquareComparison Q (Functor.chosenPullbacks Q) j i j' i' w.symm).IsEquivalence :=
+  have : (CategoryTheory.Functor.fiberMap P Q e.hom.functor hF.comp_eq Y' ⋙
+      fiberSquareComparison Q (CategoryTheory.Functor.chosenPullbacks Q) j i j' i' w.symm).IsEquivalence :=
     Functor.isEquivalence_of_iso (fiberSquareComparison_map hF j i j' i' w.symm)
-  exact Functor.isEquivalence_of_comp_left (Functor.fiberMap P Q e.hom.functor hF.comp_eq Y') _
+  exact Functor.isEquivalence_of_comp_left (CategoryTheory.Functor.fiberMap P Q e.hom.functor hF.comp_eq Y') _
 
 /-- **Axiom `[2]` for a category equivalent to `(Sch/V)_{fppf} ×_{y, 𝒳 × 𝒳, Δ} 𝒳`** over the
 site — for instance the category fibred in sets of its functor of isomorphism classes. The 2-fibre
@@ -111,26 +112,27 @@ product satisfies (RS) by Stacks 07WR (`Deformation.Artin.satisfiesRS_diagonalBa
 (RS) transports along the equivalence. This is axiom `[2]` for the functor `Y` in the proof of
 Stacks 07Y5. -/
 theorem satisfiesRS_of_equivalenceOver_diagonalBaseChange
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) (V : BigFppfOver B S hS)
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-    (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
-    {X₂ : Type v₂} [Category.{w₂} X₂] {Q : X₂ ⥤ BigFppfOver B S hS}
-    (hQ : Q.IsFiberedInGroupoids)
-    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS)
-      (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) Q) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+    (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) (V : AlgebraicGeometry.BigFppfOver B S hS)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+    {X₂ : Type v₂} [Category.{w₂} X₂] {Q : X₂ ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q))
+    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := AlgebraicGeometry.BigFppfOver B S hS)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) Q) :
     SatisfiesRS B S hS Q hQ :=
   satisfiesRS_of_equivalenceOver B S hS
-    (TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-      (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-      (Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
-      (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
-      (Stack.diagonalBasedFunctor B S hS 𝒳).w) hQ
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+      (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
+      (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w) hQ
     (satisfiesRS_diagonalBaseChange B S hS 𝒳 hRS V y hy) e
 
 end Deformation.Artin
 
 end
+end Stacks

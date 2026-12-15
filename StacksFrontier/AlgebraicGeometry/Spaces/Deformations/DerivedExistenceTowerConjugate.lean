@@ -51,21 +51,23 @@ sides, which is much cheaper for the kernel than comparing components of differe
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 open Stacks.Cohomology.DerivedPushforwardCompositionOfToposHom
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 attribute [local instance] HasDerivedCategory.standard
@@ -227,3 +229,4 @@ end SeparatedDerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

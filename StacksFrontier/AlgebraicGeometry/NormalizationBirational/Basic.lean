@@ -50,36 +50,38 @@ Only the local finiteness condition under which the normalization is defined is 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-! ### The coproduct of the generic-point residue spectra -/
 
 /-- The coproduct of the spectra of the residue fields at the generic points of `X` is reduced,
 being covered by spectra of fields. -/
 instance genericPointResidueSpectrum_isReduced :
-    IsReduced (genericPointResidueSpectrum X) := by
+    AlgebraicGeometry.IsReduced (genericPointResidueSpectrum X) := by
   unfold genericPointResidueSpectrum
-  have : ∀ i, IsReduced ((sigmaOpenCover
-      (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val)))).X i) := fun η ↦
-    inferInstanceAs (IsReduced (Spec (.of (X.residueField η.val))))
-  exact IsReduced.of_openCover _
-    (sigmaOpenCover (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))))
+  have : ∀ i, AlgebraicGeometry.IsReduced ((AlgebraicGeometry.sigmaOpenCover
+      (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val)))).X i) := fun η ↦
+    inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (X.residueField η.val))))
+  exact AlgebraicGeometry.IsReduced.of_openCover _
+    (AlgebraicGeometry.sigmaOpenCover (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))))
 
 /-- The canonical morphism from the generic-point residue spectra is surjective on stalks: on each
 summand it is `X.fromSpecResidueField`, which is a preimmersion. -/
 instance surjectiveOnStalks_fromGenericPointResidueFields :
-    SurjectiveOnStalks (fromGenericPointResidueFields X) := by
+    AlgebraicGeometry.SurjectiveOnStalks (fromGenericPointResidueFields X) := by
   unfold fromGenericPointResidueFields
-  refine (IsZariskiLocalAtSource.iff_of_openCover (P := @SurjectiveOnStalks)
-    (sigmaOpenCover (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))))).mpr ?_
-  change ∀ η : genericPoints X, SurjectiveOnStalks
-    (Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))) η ≫
+  refine (AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover (P := @AlgebraicGeometry.SurjectiveOnStalks)
+    (AlgebraicGeometry.sigmaOpenCover (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))))).mpr ?_
+  change ∀ η : genericPoints X, AlgebraicGeometry.SurjectiveOnStalks
+    (Sigma.ι (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))) η ≫
       Sigma.desc (fun η : genericPoints X ↦ X.fromSpecResidueField η.val))
   intro η
   rw [Sigma.ι_comp_desc]
@@ -87,10 +89,10 @@ instance surjectiveOnStalks_fromGenericPointResidueFields :
 
 /-- A point of the summand indexed by a generic point `ζ` is sent to `ζ`. -/
 private theorem fromGenericPointResidueFields_ι_apply (ζ : genericPoints X)
-    (r : Spec (.of (X.residueField ζ.val))) :
+    (r : AlgebraicGeometry.Spec (.of (X.residueField ζ.val))) :
     fromGenericPointResidueFields X
-      (Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))) ζ r) = ζ.val := by
-  change (Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))) ζ ≫
+      (Sigma.ι (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))) ζ r) = ζ.val := by
+  change (Sigma.ι (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))) ζ ≫
     fromGenericPointResidueFields X) r = ζ.val
   rw [genericPointResidueSpectrum_ι_fromGenericPointResidueFields,
     X.fromSpecResidueField_apply]
@@ -100,8 +102,8 @@ of an irreducible component of `X`. -/
 theorem mem_genericPoints_fromGenericPointResidueFields (s : genericPointResidueSpectrum X) :
     fromGenericPointResidueFields X s ∈ genericPoints X := by
   obtain ⟨⟨η, p⟩, rfl⟩ :=
-    (sigmaMk (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val)))).surjective s
-  rw [sigmaMk_mk, fromGenericPointResidueFields_ι_apply]
+    (AlgebraicGeometry.sigmaMk (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val)))).surjective s
+  rw [AlgebraicGeometry.sigmaMk_mk, fromGenericPointResidueFields_ι_apply]
   exact η.property
 
 /-- The canonical morphism from the generic-point residue spectra is injective: each summand is
@@ -111,10 +113,10 @@ theorem fromGenericPointResidueFields_injective :
     Function.Injective (fromGenericPointResidueFields X) := by
   intro s t hst
   obtain ⟨⟨η, p⟩, rfl⟩ :=
-    (sigmaMk (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val)))).surjective s
+    (AlgebraicGeometry.sigmaMk (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val)))).surjective s
   obtain ⟨⟨ξ, q⟩, rfl⟩ :=
-    (sigmaMk (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val)))).surjective t
-  simp only [sigmaMk_mk] at hst ⊢
+    (AlgebraicGeometry.sigmaMk (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val)))).surjective t
+  simp only [AlgebraicGeometry.sigmaMk_mk] at hst ⊢
   have hη : η = ξ := Subtype.ext
     (((fromGenericPointResidueFields_ι_apply X η p).symm.trans hst).trans
       (fromGenericPointResidueFields_ι_apply X ξ q))
@@ -130,12 +132,12 @@ theorem range_fromGenericPointResidueFields :
   · rintro x ⟨s, rfl⟩
     exact mem_genericPoints_fromGenericPointResidueFields X s
   · intro η hη
-    refine ⟨sigmaMk (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val)))
-      ⟨⟨η, hη⟩, (default : Spec (.of (X.residueField η)))⟩, ?_⟩
-    rw [sigmaMk_mk]
+    refine ⟨AlgebraicGeometry.sigmaMk (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val)))
+      ⟨⟨η, hη⟩, (default : AlgebraicGeometry.Spec (.of (X.residueField η)))⟩, ?_⟩
+    rw [AlgebraicGeometry.sigmaMk_mk]
     exact fromGenericPointResidueFields_ι_apply X ⟨η, hη⟩ _
 
-variable [IsReduced X]
+variable [AlgebraicGeometry.IsReduced X]
 
 /-- For a reduced scheme the canonical morphism from the generic-point residue spectra is an
 isomorphism on every stalk: it is surjective on stalks, and injective there because the stalk of
@@ -144,11 +146,11 @@ a reduced scheme at a generic point of an irreducible component is a field. -/
 theorem isIso_stalkMap_fromGenericPointResidueFields (s : genericPointResidueSpectrum X) :
     IsIso ((fromGenericPointResidueFields X).stalkMap s) := by
   have hfield : IsField (X.presheaf.stalk (fromGenericPointResidueFields X s)) :=
-    isField_stalk_of_closure_mem_irreducibleComponents X _
+    AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents X _
       (mem_genericPoints_fromGenericPointResidueFields X s)
   let : Field (X.presheaf.stalk (fromGenericPointResidueFields X s)) := hfield.toField
   exact (ConcreteCategory.isIso_iff_bijective _).2
-    ⟨RingHom.injective _, SurjectiveOnStalks.stalkMap_surjective _ s⟩
+    ⟨RingHom.injective _, AlgebraicGeometry.SurjectiveOnStalks.stalkMap_surjective _ s⟩
 
 /-! ### Birationality of the normalization -/
 
@@ -157,19 +159,19 @@ quasi-compact opens have finitely many irreducible components is birational. -/
 @[stacks 0BXC]
 theorem isBirational_normalization
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsBirational (X.normalization hX) := by
+    IsBirational ((normalization X hX)) := by
   let := quasiCompactFromGenericPointResidueFields X hX
   let := quasiSeparatedFromGenericPointResidueFields X
   set f := fromGenericPointResidueFields X with hf
   -- Every generic point of the normalization comes from the coproduct, by Tag 0AXP.
-  have hlift : ∀ z : X.normalizationScheme hX, z ∈ genericPoints (X.normalizationScheme hX) →
+  have hlift : ∀ z : (normalizationScheme X hX), z ∈ genericPoints ((normalizationScheme X hX)) →
       ∃ s : genericPointResidueSpectrum X, f.toNormalization s = z := by
     intro z hz
     obtain ⟨s, -, -, -, hs⟩ :=
       exists_genericPoint_irreducibleComponent_mapping_to f (x := z) (Z := closure {z}) hz rfl
     exact ⟨s, hs⟩
   have hfac : ∀ s : genericPointResidueSpectrum X,
-      X.normalization hX (f.toNormalization s) = f s := by
+      (normalization X hX (f.toNormalization s)) = f s := by
     intro s
     change (f.toNormalization ≫ f.fromNormalization) s = f s
     rw [f.toNormalization_fromNormalization]
@@ -182,44 +184,44 @@ theorem isBirational_normalization
     rw [← hs, ← ht, fromGenericPointResidueFields_injective X this]
   · intro η hη
     obtain ⟨s, hs⟩ : η ∈ Set.range f := by rwa [hf, range_fromGenericPointResidueFields]
-    let Z : irreducibleComponents (X.normalizationScheme hX) :=
+    let Z : irreducibleComponents ((normalizationScheme X hX)) :=
       ⟨irreducibleComponent (f.toNormalization s),
         irreducibleComponent_mem_irreducibleComponents _⟩
-    let z : genericPoints (X.normalizationScheme hX) := genericPoints.ofComponent Z
-    have hzZ : IsGenericPoint z.val (Z : Set (X.normalizationScheme hX)) :=
+    let z : genericPoints ((normalizationScheme X hX)) := genericPoints.ofComponent Z
+    have hzZ : IsGenericPoint z.val (Z : Set ((normalizationScheme X hX))) :=
       genericPoints.isGenericPoint_ofComponent Z
     have hspec : z.val ⤳ f.toNormalization s := by
       rw [specializes_iff_mem_closure, hzZ]
       exact mem_irreducibleComponent
-    have hηcl : η ∈ closure {X.normalization hX z.val} := by
-      have h := (hspec.map (X.normalization hX).continuous).mem_closure
+    have hηcl : η ∈ closure {(normalization X hX z.val)} := by
+      have h := (hspec.map ((normalization X hX)).continuous).mem_closure
       rwa [hfac s, hs] at h
-    have hsub : closure ({η} : Set X) ⊆ closure {X.normalization hX z.val} :=
+    have hsub : closure ({η} : Set X) ⊆ closure {(normalization X hX z.val)} :=
       closure_minimal (Set.singleton_subset_iff.2 hηcl) isClosed_closure
     have hη' : closure ({η} : Set X) ∈ irreducibleComponents X := hη
-    have heq : IsGenericPoint (X.normalization hX z.val) (closure ({η} : Set X)) :=
+    have heq : IsGenericPoint ((normalization X hX z.val)) (closure ({η} : Set X)) :=
       (hη'.2 isIrreducible_singleton.closure hsub).antisymm hsub
     exact ⟨z.val, z.property, heq.eq isGenericPoint_closure⟩
   · intro z hz
     obtain ⟨s, rfl⟩ := hlift z hz
-    have : IsReduced (X.normalizationScheme hX) := by
-      change IsReduced f.normalization
+    have : AlgebraicGeometry.IsReduced ((normalizationScheme X hX)) := by
+      change AlgebraicGeometry.IsReduced f.normalization
       infer_instance
-    have hfield : IsField ((X.normalizationScheme hX).presheaf.stalk (f.toNormalization s)) :=
-      isField_stalk_of_closure_mem_irreducibleComponents _ _ hz
-    let : Field ((X.normalizationScheme hX).presheaf.stalk (f.toNormalization s)) :=
+    have hfield : IsField (((normalizationScheme X hX)).presheaf.stalk (f.toNormalization s)) :=
+      AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents _ _ hz
+    let : Field (((normalizationScheme X hX)).presheaf.stalk (f.toNormalization s)) :=
       hfield.toField
     have htoInj : Function.Injective (f.toNormalization.stalkMap s).hom :=
       RingHom.injective _
     have hcompIso : IsIso
-        ((X.normalization hX).stalkMap (f.toNormalization s) ≫
+        (((normalization X hX)).stalkMap (f.toNormalization s) ≫
           f.toNormalization.stalkMap s) := by
-      rw [← Scheme.Hom.stalkMap_comp,
-        Scheme.Hom.stalkMap_congr_hom _ _ f.toNormalization_fromNormalization s]
+      rw [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp,
+        AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom _ _ f.toNormalization_fromNormalization s]
       have := isIso_stalkMap_fromGenericPointResidueFields X s
       exact IsIso.comp_isIso' (Iso.isIso_hom (X.presheaf.stalkCongr _)) inferInstance
     have hbij : Function.Bijective
-        ((X.normalization hX).stalkMap (f.toNormalization s) ≫
+        (((normalization X hX)).stalkMap (f.toNormalization s) ≫
           f.toNormalization.stalkMap s).hom :=
       ConcreteCategory.bijective_of_isIso _
     refine (ConcreteCategory.isIso_iff_bijective _).2 ⟨?_, ?_⟩
@@ -232,3 +234,4 @@ theorem isBirational_normalization
       simpa only [ConcreteCategory.comp_apply] using ha
 
 end AlgebraicGeometry.Scheme
+end Stacks

@@ -103,10 +103,11 @@ what stops it, exactly as in
 * [The Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -115,6 +116,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### Restriction and K-injectivity -/
 
@@ -125,30 +127,30 @@ Stacks 08BJ applies to `AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdju
 
 The K-injectivity hypothesis is an explicit argument, so that the lemma applies at a category with
 two definitionally equal spellings without instance search having to choose between them. -/
-public theorem isKInjective_mapHomologicalComplex_pushforward {Y Z : Scheme.{u}} (k : Y ⟶ Z)
-    [IsOpenImmersion k] (I : CochainComplex Y.Modules ℤ) (hI : I.IsKInjective) :
+public theorem isKInjective_mapHomologicalComplex_pushforward {Y Z : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion k] (I : CochainComplex Y.Modules ℤ) (hI : I.IsKInjective) :
     CochainComplex.IsKInjective
-      (((pushforward k).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
+      (((AlgebraicGeometry.Scheme.Modules.pushforward k).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   have := hI
-  have : PreservesFiniteLimits (pullback k) :=
-    preservesFiniteLimits_of_natIso (restrictFunctorIsoPullback k)
-  have : PreservesFiniteColimits (pullback k) :=
-    preservesFiniteColimits_of_natIso (restrictFunctorIsoPullback k)
-  CochainComplex.isKInjective_mapHomologicalComplex_of_exact (pushforward k) (pullback k)
-    (pullbackPushforwardAdjunction k) I
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback k) :=
+    preservesFiniteLimits_of_natIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback k)
+  have : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pullback k) :=
+    preservesFiniteColimits_of_natIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback k)
+  CochainComplex.isKInjective_mapHomologicalComplex_of_exact (AlgebraicGeometry.Scheme.Modules.pushforward k) (AlgebraicGeometry.Scheme.Modules.pullback k)
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k) I
 
 /-- **Stacks 08BS for restriction along an isomorphism of schemes.** Restriction along an
 isomorphism `k` is pushforward along `inv k`, by
 `AlgebraicGeometry.Scheme.Modules.pushforwardIsoRestrictInv`, so this is
 `AlgebraicGeometry.Scheme.Modules.isKInjective_mapHomologicalComplex_pushforward`. -/
-public theorem isKInjective_mapHomologicalComplex_restrictFunctor_of_isIso {Y Z : Scheme.{u}}
+public theorem isKInjective_mapHomologicalComplex_restrictFunctor_of_isIso {Y Z : AlgebraicGeometry.Scheme.{u}}
     (k : Y ⟶ Z) [IsIso k] (I : CochainComplex Z.Modules ℤ) (hI : I.IsKInjective) :
     CochainComplex.IsKInjective
-      (((restrictFunctor k).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor k).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   have := isKInjective_mapHomologicalComplex_pushforward (inv k) I hI
   CochainComplex.isKInjective_of_iso
     ((NatIso.mapHomologicalComplex
-      (pushforwardIsoRestrictInv (inv k) ≪≫ restrictFunctorCongr (IsIso.inv_inv (f := k)))
+      (pushforwardIsoRestrictInv (inv k) ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (IsIso.inv_inv (f := k)))
         (ComplexShape.up ℤ)).app I)
 
 /-- **Stacks 08BS in Mathlib's spelling of restriction to an open subscheme.** The degreewise
@@ -160,15 +162,15 @@ identified by `AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctor`.
 are not definitionally equal, and instance search does not cross between the two spellings of the
 category of `𝒪_X`-modules either, so both the K-injectivity hypothesis and the two
 `CategoryTheory.Functor.PreservesZeroMorphisms` facts are supplied by hand. -/
-public theorem isKInjective_mapHomologicalComplex_restrictFunctor_ι {X : Scheme.{u}}
+public theorem isKInjective_mapHomologicalComplex_restrictFunctor_ι {X : AlgebraicGeometry.Scheme.{u}}
     (U : X.Opens) (I : CochainComplex X.Modules ℤ) (hI : I.IsKInjective) :
     CochainComplex.IsKInjective
-      (((restrictFunctor U.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   let : (RingedSpace.restrictModules X.toRingedSpace U).PreservesZeroMorphisms :=
     ⟨fun _ _ ↦ by ext _ _; rfl⟩
   let : (show StrictlyPerfect.OXMod.{u, u} X.toRingedSpace ⥤
         StrictlyPerfect.OXMod.{u, u} (X.toRingedSpace.restrict U.isOpenEmbedding) from
-      restrictFunctor U.ι).PreservesZeroMorphisms := ⟨fun _ _ ↦ by ext _ _; rfl⟩
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).PreservesZeroMorphisms := ⟨fun _ _ ↦ by ext _ _; rfl⟩
   (CochainComplex.isKInjective_iff_of_iso
     ((NatIso.mapHomologicalComplex (RingedSpace.restrictModulesIsoRestrictFunctor X U)
       (ComplexShape.up ℤ)).app I)).1
@@ -180,7 +182,7 @@ end Scheme.Modules
 
 /-- The restriction maps of the structure sheaf of a scheme between an open and itself are the
 identity: the category of opens is a poset, so there is only one morphism to take. -/
-public lemma Scheme.presheaf_map_eq_id {Z : Scheme.{u}} {V : Z.Opens} (c : op V ⟶ op V) :
+public lemma Scheme.presheaf_map_eq_id {Z : AlgebraicGeometry.Scheme.{u}} {V : Z.Opens} (c : op V ⟶ op V) :
     Z.presheaf.map c = 𝟙 _ := by
   rw [Subsingleton.elim c (𝟙 _), CategoryTheory.Functor.map_id]
 
@@ -191,7 +193,7 @@ restriction of scalars to the identity, which is `ModuleCat.restrictScalarsId'`.
 This is the shape in which `AlgebraicGeometry.IsAffineOpen.restrictFromSpecGlobalSectionsIso` is
 proved: the left-hand side there is definitionally an evaluation followed by one restriction of
 scalars. -/
-public def evaluationRestrictScalarsIso {X : Scheme.{u}} {W U : X.Opens} (h : W = U) :
+public def evaluationRestrictScalarsIso {X : AlgebraicGeometry.Scheme.{u}} {W U : X.Opens} (h : W = U) :
     ∀ (r : ↥Γ(X, U) →+* ↥Γ(X, W)), r = (X.presheaf.map (eqToHom h).op).hom →
       (SheafOfModules.evaluation X.ringCatSheaf (op W) ⋙ ModuleCat.restrictScalars r ≅
         SheafOfModules.evaluation X.ringCatSheaf (op U)) := by
@@ -203,8 +205,9 @@ public def evaluationRestrictScalarsIso {X : Scheme.{u}} {W U : X.Opens} (h : W 
   exact Functor.isoWhiskerLeft _ (ModuleCat.restrictScalarsId' r hid) ≪≫ Functor.rightUnitor _
 
 namespace IsAffineOpen
+open scoped _root_.AlgebraicGeometry.IsAffineOpen
 
-variable {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+variable {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
 
 /-- **The scalars of the comparison.** The ring map along which
 `AlgebraicGeometry.IsAffineOpen.restrictFromSpecGlobalSectionsIso` changes scalars — identify
@@ -216,11 +219,11 @@ The content is `AlgebraicGeometry.IsAffineOpen.fromSpec_app_self`, the statement
 `AlgebraicGeometry.Scheme.Hom.appIso`; what is left over is a composite of restriction maps of
 `𝒪_{Spec Γ(X, U)}` from `⊤` to `⊤`, which is the identity. -/
 public lemma fromSpec_scalars_eq :
-    ((Scheme.ΓSpecIso Γ(X, U)).inv ≫ Scheme.Hom.appTop (𝟙 (Spec Γ(X, U)))) ≫
-        (hU.fromSpec.appIso (⊤ : (Spec Γ(X, U)).Opens)).inv =
-      X.presheaf.map (eqToHom hU.fromSpec_image_top).op := by
-  rw [Scheme.Hom.id_appTop, Category.comp_id, Iso.comp_inv_eq, Scheme.Hom.appIso_hom',
-    Scheme.Hom.map_appLE, Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc,
+    ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv ≫ AlgebraicGeometry.Scheme.Hom.appTop (𝟙 (AlgebraicGeometry.Spec Γ(X, U)))) ≫
+        (hU.fromSpec.appIso (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).inv =
+      X.presheaf.map (eqToHom (fromSpec_image_top hU)).op := by
+  rw [AlgebraicGeometry.Scheme.Hom.id_appTop, Category.comp_id, Iso.comp_inv_eq, AlgebraicGeometry.Scheme.Hom.appIso_hom',
+    AlgebraicGeometry.Scheme.Hom.map_appLE, AlgebraicGeometry.Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc,
     ← CategoryTheory.Functor.map_comp, Scheme.presheaf_map_eq_id, Category.comp_id]
 
 /-- **Global sections of a restriction to the spectrum of an affine open are sections over that
@@ -233,21 +236,21 @@ nose, and a composite of restrictions of scalars is the restriction of scalars a
 ring map — so the identification is `AlgebraicGeometry.IsAffineOpen.fromSpec_image_top` together
 with `AlgebraicGeometry.IsAffineOpen.fromSpec_scalars_eq`. -/
 public def restrictFromSpecGlobalSectionsIso :
-    Scheme.Modules.restrictFunctor hU.fromSpec ⋙ globalSectionsOver (𝟙 (Spec Γ(X, U))) ≅
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.fromSpec ⋙ globalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U))) ≅
       Stacks.Cohomology.sectionsFunctor X U :=
-  evaluationRestrictScalarsIso (W := hU.fromSpec ''ᵁ (⊤ : (Spec Γ(X, U)).Opens))
-    hU.fromSpec_image_top
-    ((hU.fromSpec.appIso (⊤ : (Spec Γ(X, U)).Opens)).inv.hom.comp
-      ((Scheme.ΓSpecIso Γ(X, U)).inv ≫ Scheme.Hom.appTop (𝟙 (Spec Γ(X, U)))).hom)
-    (by rw [← CommRingCat.hom_comp, hU.fromSpec_scalars_eq])
+  evaluationRestrictScalarsIso (W := hU.fromSpec ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens))
+    (fromSpec_image_top hU)
+    ((hU.fromSpec.appIso (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).inv.hom.comp
+      ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv ≫ AlgebraicGeometry.Scheme.Hom.appTop (𝟙 (AlgebraicGeometry.Spec Γ(X, U)))).hom)
+    (by rw [← CommRingCat.hom_comp, (IsAffineOpen.fromSpec_scalars_eq hU)])
 
 /-- The two restrictions carrying a sheaf of `𝒪_X`-modules to `Spec Γ(X, U)` compose to the
 restriction along `AlgebraicGeometry.IsAffineOpen.fromSpec`, which is what
 `AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι` says that morphism is. -/
 public def restrictCompIso :
-    Scheme.Modules.restrictFunctor U.ι ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.inv ≅
-      Scheme.Modules.restrictFunctor hU.fromSpec :=
-  (Scheme.Modules.restrictFunctorComp hU.isoSpec.inv U.ι).symm
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv ≅
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.fromSpec :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp hU.isoSpec.inv U.ι).symm
 
 /-- **Sections over an affine open, as the two restrictions followed by global sections on the
 spectrum.** Composing `AlgebraicGeometry.IsAffineOpen.restrictCompIso` with
@@ -259,11 +262,11 @@ evaluating it at `U`.
 This is the *natural* input of the derived comparison below: it is an isomorphism of functors, so
 it identifies the two functors of sections and not merely their values. -/
 public def sectionsCompIso :
-    (Scheme.Modules.restrictFunctor U.ι ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.inv) ⋙
-        globalSectionsOver (𝟙 (Spec Γ(X, U))) ≅
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv) ⋙
+        globalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U))) ≅
       Stacks.Cohomology.sectionsFunctor X U :=
-  Functor.isoWhiskerRight hU.restrictCompIso (globalSectionsOver (𝟙 (Spec Γ(X, U)))) ≪≫
-    hU.restrictFromSpecGlobalSectionsIso
+  Functor.isoWhiskerRight (IsAffineOpen.restrictCompIso hU) (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U)))) ≪≫
+    (IsAffineOpen.restrictFromSpecGlobalSectionsIso hU)
 
 /-- `RΓ(Spec Γ(X, U), (-)|_U)`, the functor on the unbounded derived category of `𝒪_X`-modules
 whose value at `E` is `AlgebraicGeometry.IsAffineOpen.derivedSectionsSpec`: restrict to `U`, carry
@@ -271,24 +274,24 @@ to `Spec Γ(X, U)` along `AlgebraicGeometry.IsAffineOpen.isoSpec`, take derived 
 The first two steps are induced by exact functors, the third is a right derived functor. -/
 public abbrev derivedSectionsSpecFunctor :
     DerivedCategory X.Modules ⥤ DerivedCategory (ModuleCat.{u} Γ(X, U)) :=
-  (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory ⋙
-    (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory ⋙
-      derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U)))
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory ⋙
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory ⋙
+      derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U)))
 
 /-- `AlgebraicGeometry.IsAffineOpen.sectionsCompIso` read on homotopy categories of cochain
 complexes, which is where the universal property of a right derived functor is tested. -/
 public def homotopySectionsCompIso :
-    ((Scheme.Modules.restrictFunctor U.ι).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-          (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapHomotopyCategory
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapHomotopyCategory
             (ComplexShape.up ℤ)) ⋙
-        (globalSectionsOver (𝟙 (Spec Γ(X, U)))).mapHomotopyCategory (ComplexShape.up ℤ) ≅
+        (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U)))).mapHomotopyCategory (ComplexShape.up ℤ) ≅
       (Stacks.Cohomology.sectionsFunctor X U).mapHomotopyCategory (ComplexShape.up ℤ) :=
   Functor.isoWhiskerRight
       (Functor.mapHomotopyCategoryCompIso
-        (Iso.refl (Scheme.Modules.restrictFunctor U.ι ⋙
-          Scheme.Modules.restrictFunctor hU.isoSpec.inv)) (ComplexShape.up ℤ))
-      ((globalSectionsOver (𝟙 (Spec Γ(X, U)))).mapHomotopyCategory (ComplexShape.up ℤ)) ≪≫
-    Functor.mapHomotopyCategoryCompIso hU.sectionsCompIso (ComplexShape.up ℤ)
+        (Iso.refl (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv)) (ComplexShape.up ℤ))
+      ((globalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U)))).mapHomotopyCategory (ComplexShape.up ℤ)) ≪≫
+    Functor.mapHomotopyCategoryCompIso (IsAffineOpen.sectionsCompIso hU) (ComplexShape.up ℤ)
 
 /-- **The canonical comparison from termwise sections over `U` to
 `AlgebraicGeometry.IsAffineOpen.derivedSectionsSpecFunctor`.** It is the unit
@@ -300,21 +303,21 @@ the localization up to the canonical isomorphisms
 public def derivedSectionsSpecUnit :
     (Stacks.Cohomology.sectionsFunctor X U).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶
-      DerivedCategory.Qh ⋙ hU.derivedSectionsSpecFunctor :=
-  Functor.whiskerRight hU.homotopySectionsCompIso.inv DerivedCategory.Qh ≫
+      DerivedCategory.Qh ⋙ (IsAffineOpen.derivedSectionsSpecFunctor hU) :=
+  Functor.whiskerRight (IsAffineOpen.homotopySectionsCompIso hU).inv DerivedCategory.Qh ≫
     Functor.whiskerLeft
-      ((Scheme.Modules.restrictFunctor U.ι).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-        (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapHomotopyCategory (ComplexShape.up ℤ))
-      (derivedGlobalSectionsOverUnit (𝟙 (Spec Γ(X, U)))) ≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapHomotopyCategory (ComplexShape.up ℤ))
+      (derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec Γ(X, U)))) ≫
     Functor.whiskerLeft
-      ((Scheme.Modules.restrictFunctor U.ι).mapHomotopyCategory (ComplexShape.up ℤ))
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapHomotopyCategory (ComplexShape.up ℤ))
       (Functor.whiskerRight
-        (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategoryFactorsh.inv
-        (derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U))))) ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategoryFactorsh.inv
+        (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U))))) ≫
     Functor.whiskerRight
-      (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryFactorsh.inv
-      ((Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory ⋙
-        derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U))))
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryFactorsh.inv
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory ⋙
+        derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U))))
 
 /-- **`AlgebraicGeometry.IsAffineOpen.derivedSectionsSpecFunctor` is a right derived functor of
 sections over `U`.** Its unit is invertible at a K-injective complex `I`: the two restrictions
@@ -325,25 +328,25 @@ derived global sections on `Spec Γ(X, U)` — is invertible there by Stacks 070
 universal property tests, by
 `Stacks.Cohomology.Localization.rightDerived_of_kInjectives`. -/
 public theorem isRightDerivedFunctor_derivedSectionsSpecUnit :
-    hU.derivedSectionsSpecFunctor.IsRightDerivedFunctor hU.derivedSectionsSpecUnit
+    (IsAffineOpen.derivedSectionsSpecFunctor hU).IsRightDerivedFunctor (IsAffineOpen.derivedSectionsSpecUnit hU)
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) := by
   apply Stacks.Cohomology.Localization.rightDerived_of_kInjectives
   intro I hI
   have := Scheme.Modules.isKInjective_mapHomologicalComplex_restrictFunctor_of_isIso
     hU.isoSpec.inv _
     (Scheme.Modules.isKInjective_mapHomologicalComplex_restrictFunctor_ι U I hI)
-  have : IsIso ((derivedGlobalSectionsOverUnit (𝟙 (Spec Γ(X, U)))).app
-      (((Scheme.Modules.restrictFunctor U.ι).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-        (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapHomotopyCategory
+  have : IsIso ((derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec Γ(X, U)))).app
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I))) :=
     Stacks.Cohomology.Localization.derivedUnit_isIsoOnKInjective
-      (homotopyGlobalSectionsOver (𝟙 (Spec Γ(X, U))))
-      (derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U))))
-      (derivedGlobalSectionsOverUnit (𝟙 (Spec Γ(X, U))))
-      (((Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapHomologicalComplex
+      (homotopyGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U))))
+      (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U))))
+      (derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec Γ(X, U))))
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-        (((Scheme.Modules.restrictFunctor U.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj I))
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj I))
   dsimp only [derivedSectionsSpecUnit]
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app]
   infer_instance
@@ -365,10 +368,10 @@ construction — so the universal property of a right derived functor,
 `AlgebraicGeometry.IsAffineOpen.sectionsCompIso`; no K-injective representative of an object is
 chosen anywhere, which is exactly why the result is natural. -/
 public def derivedSectionsSpecIso :
-    hU.derivedSectionsSpecFunctor ≅ derivedSectionsUnbounded X U :=
-  haveI := hU.isRightDerivedFunctor_derivedSectionsSpecUnit
-  Functor.rightDerivedNatIso hU.derivedSectionsSpecFunctor (derivedSectionsUnbounded X U)
-    hU.derivedSectionsSpecUnit (derivedSectionsUnboundedUnit X U)
+    (IsAffineOpen.derivedSectionsSpecFunctor hU) ≅ derivedSectionsUnbounded X U :=
+  haveI := (IsAffineOpen.isRightDerivedFunctor_derivedSectionsSpecUnit hU)
+  Functor.rightDerivedNatIso (IsAffineOpen.derivedSectionsSpecFunctor hU) (derivedSectionsUnbounded X U)
+    (IsAffineOpen.derivedSectionsSpecUnit hU) (derivedSectionsUnboundedUnit X U)
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) (Iso.refl _)
 
 /-- **What pins `AlgebraicGeometry.IsAffineOpen.derivedSectionsSpecIso` down.** It is the unique
@@ -378,12 +381,12 @@ isomorphism carrying the comparison
 the two agree. -/
 public lemma derivedSectionsSpecUnit_comp_derivedSectionsSpecIso_hom
     (K : HomotopyCategory X.Modules (ComplexShape.up ℤ)) :
-    hU.derivedSectionsSpecUnit.app K ≫
-        hU.derivedSectionsSpecIso.hom.app (DerivedCategory.Qh.obj K) =
+    (IsAffineOpen.derivedSectionsSpecUnit hU).app K ≫
+        (IsAffineOpen.derivedSectionsSpecIso hU).hom.app (DerivedCategory.Qh.obj K) =
       (derivedSectionsUnboundedUnit X U).app K := by
-  have := hU.isRightDerivedFunctor_derivedSectionsSpecUnit
-  exact (Functor.rightDerivedNatTrans_app hU.derivedSectionsSpecFunctor
-    (derivedSectionsUnbounded X U) hU.derivedSectionsSpecUnit (derivedSectionsUnboundedUnit X U)
+  have := (IsAffineOpen.isRightDerivedFunctor_derivedSectionsSpecUnit hU)
+  exact (Functor.rightDerivedNatTrans_app (IsAffineOpen.derivedSectionsSpecFunctor hU)
+    (derivedSectionsUnbounded X U) (IsAffineOpen.derivedSectionsSpecUnit hU) (derivedSectionsUnboundedUnit X U)
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) (𝟙 _) K).trans
       (Category.id_comp _)
 
@@ -398,8 +401,8 @@ last input the unconditional
 This is `AlgebraicGeometry.IsAffineOpen.derivedSectionsSpecIso`, which is an isomorphism of
 functors, read at the object `E`. -/
 public theorem nonempty_iso_derivedSectionsSpec (E : DerivedCategory X.Modules) :
-    Nonempty (hU.derivedSectionsSpec E ≅ (derivedSectionsUnbounded X U).obj E) :=
-  ⟨hU.derivedSectionsSpecIso.app E⟩
+    Nonempty ((derivedSectionsSpec hU E) ≅ (derivedSectionsUnbounded X U).obj E) :=
+  ⟨(IsAffineOpen.derivedSectionsSpecIso hU).app E⟩
 
 end IsAffineOpen
 
@@ -407,7 +410,7 @@ end IsAffineOpen
 
 section Comparison
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The affine presentation hypothesis of Stacks 09VF.** Let `E` be an object of the derived
 category of `𝒪_X`-modules all of whose cohomology sheaves are quasi-coherent. Then on every affine
@@ -420,7 +423,7 @@ public theorem affineDerivedSectionsPresentation (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) :
     AffineDerivedSectionsPresentation E :=
   affineDerivedSectionsPresentation_of_isQuasicoherent_homology E hE
-    fun _ hU => hU.nonempty_iso_derivedSectionsSpec E
+    fun _ hU => (IsAffineOpen.nonempty_iso_derivedSectionsSpec hU E)
 
 /-- **Stacks 09VF.** Let `f : X ⟶ S` be locally of finite type, let `E` be an object of the derived
 category of `𝒪_X`-modules all of whose cohomology sheaves are quasi-coherent, and let `m` be an
@@ -436,15 +439,16 @@ This is `AlgebraicGeometry.derivedSectionsPseudoCoherentComparison'_of_derivedSe
 its hypothesis discharged by
 `AlgebraicGeometry.IsAffineOpen.nonempty_iso_derivedSectionsSpec`. -/
 @[stacks 09VF]
-public theorem derivedSectionsPseudoCoherentComparison' (f : X ⟶ S) [LocallyOfFiniteType f]
+public theorem derivedSectionsPseudoCoherentComparison' (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) (m : ℤ) :
     DerivedSectionsPseudoCoherentComparison' f E hE m :=
   derivedSectionsPseudoCoherentComparison'_of_derivedSectionsSpec f E hE
-    (fun _ hU => hU.nonempty_iso_derivedSectionsSpec E) m
+    (fun _ hU => (IsAffineOpen.nonempty_iso_derivedSectionsSpec hU E)) m
 
 end Comparison
 
 end AlgebraicGeometry
 
 end
+end Stacks

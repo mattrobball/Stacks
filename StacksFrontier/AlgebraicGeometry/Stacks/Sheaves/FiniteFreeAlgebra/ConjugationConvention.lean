@@ -53,15 +53,17 @@ well-typed identification of the wrong arrow.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
-variable {d : ℕ} [NeZero d] (laws : ConjugationPreservesAlgebraLaws.{u} d) (T : Scheme.{u})
+variable {d : ℕ} [NeZero d] (laws : ConjugationPreservesAlgebraLaws.{u} d) (T : AlgebraicGeometry.Scheme.{u})
 
 /-- **The change of convention between the two groupoids.** The left action at the inverse matrix
 is the right action at the matrix itself, so an arrow of the evaluated action groupoid with matrix
@@ -86,3 +88,4 @@ theorem leftConjugationOnPoints_inv_inv (g : UnitFixingMatrix Γ(T, ⊤) d)
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

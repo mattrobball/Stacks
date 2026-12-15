@@ -50,7 +50,8 @@ field extension in the direction used by the source.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -93,7 +94,7 @@ private lemma restrictionDiagramMorphisms_property {S : Scheme.{u}}
 
 /-- A scheme isomorphic to the spectrum of a field has one point and is integral. -/
 private lemma subsingleton_and_isIntegral_of_iso_spec {X : Scheme.{u}} (k : Type u) [Field k]
-    (e : X ≅ Spec (.of k)) : Subsingleton X ∧ IsIntegral X :=
+    (e : X ≅ Spec (.of k)) : Subsingleton X ∧ AlgebraicGeometry.IsIntegral X :=
   ⟨e.hom.homeomorph.subsingleton, IsIntegral.of_isIso e.inv⟩
 
 /-- Every morphism in the defining restriction diagram over a field extension is
@@ -158,3 +159,4 @@ public lemma isAffineHom_restrictionArrowsToArrows {S : Scheme.{u}} (G : Groupoi
   exact overFibreProduct_comp _ _ hOuterFst inferInstance
 
 end AlgebraicGeometry
+end Stacks

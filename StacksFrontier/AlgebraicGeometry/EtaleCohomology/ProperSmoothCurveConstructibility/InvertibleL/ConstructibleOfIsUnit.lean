@@ -84,7 +84,7 @@ theorem isConstructibleEtaleModule_homology_derivedDirectImage_zmod_of_isUnit_of
               (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))))) := by
   classical
   let Λ := ZMod ℓ
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small ({X, S} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({X, S} : Set Scheme.{u})
   have hX : B.Contains X := hB X (by simp)
   have hS : B.Contains S := hB S (by simp)
   let E : ModuleCat.{u + 1} Λ := ModuleCat.of Λ (ULift.{u + 1} Λ)
@@ -106,18 +106,18 @@ theorem isConstructibleEtaleModule_homology_derivedDirectImage_zmod_of_isUnit_of
           (DerivedCategory.singleFunctor _ 0).mapIso
             ((etaleModuleForgetConstantSheafIso.{u, 0} Λ X).app E)))
   refine (isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hS M).2 ?_
-  refine @isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B (B.obj S hS) Λ _
-    (fun _ _ g => SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B Λ g)
-    (fun T V => SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B Λ T V) _ ?_
+  refine @AlgebraicGeometry.isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B (B.obj S hS) Λ _
+    (fun _ _ g => AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B Λ g)
+    (fun T V => AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B Λ T V) _ ?_
   refine AlgebraicGeometry.isFiniteTypeLocallyConstantModuleSheaf_of_isFG_etaleStalk
-    B S hS Λ (finite_irreducibleComponents_of_isCompact S) _ ?_ ?_
+    B S hS Λ (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact S) _ ?_ ?_
   · intro s
     have hfin : Finite ((smallEtaleStalkAb s.hom).obj ((etaleModuleForgetAb.{u, 0} Λ S).obj M)) :=
       @Finite.of_equiv _ _
         (finite_smallEtaleStalkAb_homology_derivedDirectImage_constantZMod_of_isUnit f hdim ℓ hℓ
           s q)
         ((smallEtaleStalkAb s.hom).mapIso Φ).symm.addCommGroupIsoToAddEquiv.toEquiv
-    have hfin' : Finite ((etaleStalk B S hS s ((etaleModuleToBoundedSite Λ B hS).obj M).obj :
+    have hfin' : Finite ((AlgebraicGeometry.etaleStalk B S hS s ((etaleModuleToBoundedSite Λ B hS).obj M).obj :
         ModuleCat.{u + 1} Λ)) :=
       @Finite.of_equiv _ _ hfin
         (etaleStalkForgetIsoSmallEtaleStalkAb Λ B hS s M).symm.addCommGroupIsoToAddEquiv.toEquiv
@@ -126,7 +126,7 @@ theorem isConstructibleEtaleModule_homology_derivedDirectImage_zmod_of_isUnit_of
   · intro s σ
     refine bijective_specializationMapOnStalks_of_isIso Λ B hS s M σ ?_
     refine (NatTrans.isIso_app_iff_of_iso _ Φ).2 ?_
-    refine isIso_smallEtaleSpecializationStalkAb_app_homology B S hS s σ.point L ?_ q
+    refine AlgebraicGeometry.isIso_smallEtaleSpecializationStalkAb_app_homology B S hS s σ.point L ?_ q
     exact AlgebraicGeometry.isIso_specializationMap_constantSheaf_of_smooth_of_isProper B hS f s
       σ.point hdim ℓ hℓ
 
@@ -147,7 +147,7 @@ theorem isConstructibleEtaleModule_homology_derivedDirectImage_zmod_of_isUnit_of
             ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ))).obj
               (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))))) := by
   obtain ⟨Y, T, F, g, g', hT, hFp, hFs, hFg, hFd, hTu, sq⟩ :=
-    exists_isPullback_noetherian_of_isProper_of_smooth_of_isUnit f hd ℓ hℓ
+    AlgebraicGeometry.exists_isPullback_noetherian_of_isProper_of_smooth_of_isUnit f hd ℓ hℓ
   have := hT
   have := hFp
   have := hFs
@@ -183,7 +183,7 @@ theorem isConstructibleEtaleModule_homology_derivedDirectImage_zmod_of_isUnit
     (fun V : S.affineOpens ↦ (V : S.Opens)) (iSup_affineOpens_eq_top S)).2 fun V ↦ ?_
   have hsq := IsPullback.of_hasPullback f (V : S.Opens).ι
   obtain ⟨hVp, hVs, hVg, hVd⟩ :=
-    isProper_smooth_geometricallyConnected_fiber_le_of_isPullback hsq hd
+    AlgebraicGeometry.isProper_smooth_geometricallyConnected_fiber_le_of_isPullback hsq hd
   have : IsAffine (V : S.Opens) := V.property
   have hVu : IsUnit ((ℓ : ℕ) : Γ((V : S.Opens), ⊤)) := by
     have := hℓ.map (V : S.Opens).ι.appTop.hom

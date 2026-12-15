@@ -14,7 +14,7 @@ public import StacksFrontier.AlgebraicGeometry.DeRham.Gysin.GysinTargetExcisionC
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
@@ -84,7 +84,7 @@ in every degree. -/
 theorem mapDerivedCategorySingleFunctor_hom_app_eq_factorsh (n : ℤ) (X : C) :
     F.mapDerivedCategory.map ((singleFunctorIsoCompQh C n).hom.app X) ≫
         F.mapDerivedCategoryFactorsh.hom.app ((HomotopyCategory.singleFunctor C n).obj X) ≫
-        Qh.map ((F.mapHomotopyCategorySingleFunctor n).hom.app X) ≫
+        Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor F n)).hom.app X) ≫
         (singleFunctorIsoCompQh A n).inv.app (F.obj X) =
       (F.mapDerivedCategorySingleFunctor n).hom.app X := by
   have e₁ := congrArg F.mapDerivedCategory.map
@@ -151,7 +151,7 @@ theorem homologyDerivedPullbackSingleMap_eq_of_exact
             d).hom.app M) := by
   have h1 := Stacks.ExactFunctorSingleHomology.homologyMap_mapDerivedCategorySingleFunctor
     (modulePullback f) d M
-  rw [(modulePullback f).mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso,
+  rw [(CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso (modulePullback f)),
     ← Stacks.Gysin.mapDerivedCategoryHomologyIso_eq] at h1
   rw [homologyDerivedPullbackSingleMap, homologySingleIso_hom,
     ← derivedPullbackIsoMapDerivedCategory_hom_app_single f M d, Functor.map_comp, assoc, h1]

@@ -18,22 +18,24 @@ pullbacks of modules, with the composition isomorphism of those exact pullbacks.
   the composition isomorphism of the exact pullbacks of modules.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 open Space.SimplicialSpacesEtaleSite Stacks.Cohomology.DerivedPullbackOfToposHom
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (f : Y ⟶ X) (g : Z ⟶ Y)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (f : Y ⟶ X) (g : Z ⟶ Y)
 
 
 
@@ -90,13 +92,13 @@ theorem spacesEtaleDerivedPullbackCompIso_hom_comp_leftDerivedIsoMapDerivedCateg
       Stacks.Sheaves.DerivedPullback.pullbackModules_additive
         (spacesEtaleRingedToposHom (g ≫ f)).toModulesHom
     haveI := (open Space in
-  preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
+  Space.preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
       f hf)
     haveI := (open Space in
-  preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
+  Space.preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
       g hg)
     haveI := (open Space in
-  preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
+  Space.preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
       (g ≫ f) hgf)
     haveI : PreservesFiniteColimits (spacesEtaleRingedToposHom f).toModulesHom.pullbackModules :=
       Stacks.Sheaves.DerivedPullback.pullbackModules_preservesFiniteColimits
@@ -154,13 +156,13 @@ theorem spacesEtaleDerivedPullbackCompIso_hom_comp_leftDerivedIsoMapDerivedCateg
     fun h => Stacks.Sheaves.DerivedPullback.pullbackModules_preservesFiniteColimits
       (spacesEtaleRingedToposHom h).toModulesHom
   have := open Space in
-  preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
+  Space.preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
     f hf
   have := open Space in
-  preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
+  Space.preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
     g hg
   have := open Space in
-  preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
+  Space.preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
     (g ≫ f) hgf
   open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom in
   exact derivedPullbackCompIso_hom_comp_leftDerivedIsoMapDerivedCategory
@@ -170,3 +172,4 @@ theorem spacesEtaleDerivedPullbackCompIso_hom_comp_leftDerivedIsoMapDerivedCateg
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

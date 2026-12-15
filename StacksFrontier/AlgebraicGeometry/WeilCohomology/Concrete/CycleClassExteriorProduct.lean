@@ -70,7 +70,7 @@ theorem codimensionIntersectionProduct_eq_codimensionGysin_diag (i j : ℤ)
         (codimensionExteriorProduct k sX sX i j α β) := by
   have hΔ : pullback.diagonal sX ≫ prodBase sX sX = sX := by
     rw [prodBase, pullback.diagonal_fst_assoc]
-  have hid : ∀ (p : ℤ) (γ : codimensionChowGroup k sX p) (g : (pullback sX sX : Scheme.{u}) ⟶ X)
+  have hid : ∀ (p : ℤ) (γ : codimensionChowGroup k sX p) (g : (Limits.pullback sX sX : Scheme.{u}) ⟶ X)
       [LocallyOfFiniteType g] (hg : g ≫ sX = prodBase sX sX), pullback.diagonal sX ≫ g = 𝟙 X →
       codimensionGysin sX (prodBase sX sX) hΔ p (codimensionGysin (prodBase sX sX) sX hg p γ) =
         γ := by

@@ -21,12 +21,13 @@ of the glueing (an element of `P ⊗[S] S^∧` with vanishing image in `H` comes
 * `Rig.SquareZeroLift.exists_adicCompletion_algEquiv`: the completion of `T` is `H`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
-open _root_.IPowerTorsion (unitMap)
+open _root_.TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
+open _root_.Stacks.IPowerTorsion (unitMap)
 
 universe u
 
@@ -431,3 +432,4 @@ theorem mem_map_of_prH_mem (n : ℕ) (t : TT N hN f S H e L hL)
 end Rig.SquareZeroLift
 
 end
+end Stacks

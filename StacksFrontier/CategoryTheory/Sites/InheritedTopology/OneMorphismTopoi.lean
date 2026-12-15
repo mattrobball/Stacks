@@ -53,18 +53,20 @@ limits.
 * [Stacks Project, Tag 06NW](https://stacks.math.columbia.edu/tag/06NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
   {𝒴 : Type u₃} [Category.{v₃} 𝒴]
   (J : GrothendieckTopology 𝒞) {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴}
-  [p.IsFibered] (hF : p.IsFibredOneMorphism q F) (A : Type u₄) [Category.{v₄} A]
+  [p.IsFibered] (hF : (IsFibredOneMorphism p q F)) (A : Type u₄) [Category.{v₄} A]
 
 /-- **Stacks 06NW, `f⁻¹ = F^p`, over any base.** The inverse image of the morphism of topoi
 induced by a 1-morphism `F` of fibred categories over a site is plain restriction along `F.op`: as
@@ -73,9 +75,9 @@ no sheafification. No fibre products of the base are assumed. -/
 @[stacks 06NW "`f⁻¹ = F^s = F^p`: the inverse image is restriction along `F.op`, unsheafified."]
 def IsFibredOneMorphism.sheafPushforwardContinuousCompSheafToPresheafIso :
     letI := hF.isContinuous_inheritedTopology J
-    F.sheafPushforwardContinuous A (p.inheritedTopology J) (q.inheritedTopology J) ⋙
-        sheafToPresheaf (p.inheritedTopology J) A ≅
-      sheafToPresheaf (q.inheritedTopology J) A ⋙ (whiskeringLeft _ _ _).obj F.op :=
+    F.sheafPushforwardContinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) ⋙
+        sheafToPresheaf ((inheritedTopology p J)) A ≅
+      sheafToPresheaf ((inheritedTopology q J)) A ⋙ (Functor.whiskeringLeft _ _ _).obj F.op :=
   have := hF.isContinuous_inheritedTopology J
   F.sheafPushforwardContinuousCompSheafToPresheafIso A _ _
 
@@ -85,9 +87,9 @@ products of the base are assumed. -/
 @[stacks 06NW "The formula `f⁻¹(𝒢)(x) = 𝒢(F(x))`."]
 theorem IsFibredOneMorphism.sheafPushforwardContinuous_obj_obj_obj :
     letI := hF.isContinuous_inheritedTopology J
-    ∀ (𝒢 : Sheaf (q.inheritedTopology J) A) (x : 𝒳),
-      ((F.sheafPushforwardContinuous A (p.inheritedTopology J)
-            (q.inheritedTopology J)).obj 𝒢).obj.obj (Opposite.op x) =
+    ∀ (𝒢 : Sheaf ((inheritedTopology q J)) A) (x : 𝒳),
+      ((F.sheafPushforwardContinuous A ((inheritedTopology p J))
+            ((inheritedTopology q J))).obj 𝒢).obj.obj (Opposite.op x) =
         𝒢.obj.obj (Opposite.op (F.obj x)) :=
   have := hF.isContinuous_inheritedTopology J
   fun 𝒢 x ↦ F.sheafPushforwardContinuous_obj_obj_obj A _ _ 𝒢 (Opposite.op x)
@@ -99,14 +101,14 @@ products of the base are assumed. -/
 theorem IsFibredOneMorphism.preservesFiniteLimits_sheafPushforwardContinuous
     [HasFiniteLimits A] :
     letI := hF.isContinuous_inheritedTopology J
-    PreservesFiniteLimits (F.sheafPushforwardContinuous A (p.inheritedTopology J)
-      (q.inheritedTopology J)) := by
+    PreservesFiniteLimits (F.sheafPushforwardContinuous A ((inheritedTopology p J))
+      ((inheritedTopology q J))) := by
   have := hF.isContinuous_inheritedTopology J
   constructor
   intro S _ _
   have : PreservesLimitsOfShape S
-      (F.sheafPushforwardContinuous A (p.inheritedTopology J) (q.inheritedTopology J) ⋙
-        sheafToPresheaf (p.inheritedTopology J) A) :=
+      (F.sheafPushforwardContinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) ⋙
+        sheafToPresheaf ((inheritedTopology p J)) A) :=
     preservesLimitsOfShape_of_natIso
       (F.sheafPushforwardContinuousCompSheafToPresheafIso A _ _).symm
   exact preservesLimitsOfShape_of_reflects_of_preserves _ (sheafToPresheaf _ A)
@@ -119,9 +121,9 @@ induced by a 1-morphism `F` of fibred categories over a site is the right Kan ex
 noncomputable def IsFibredOneMorphism.sheafPushforwardCocontinuousCompSheafToPresheafIso
     [∀ (G : 𝒳ᵒᵖ ⥤ A), F.op.HasPointwiseRightKanExtension G] :
     letI := hF.isCocontinuous_inheritedTopology J
-    F.sheafPushforwardCocontinuous A (p.inheritedTopology J) (q.inheritedTopology J) ⋙
-        sheafToPresheaf (q.inheritedTopology J) A ≅
-      sheafToPresheaf (p.inheritedTopology J) A ⋙ F.op.ran :=
+    F.sheafPushforwardCocontinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) ⋙
+        sheafToPresheaf ((inheritedTopology q J)) A ≅
+      sheafToPresheaf ((inheritedTopology p J)) A ⋙ F.op.ran :=
   have := hF.isCocontinuous_inheritedTopology J
   F.sheafPushforwardCocontinuousCompSheafToPresheafIso A _ _
 
@@ -134,8 +136,8 @@ noncomputable def IsFibredOneMorphism.sheafAdjunctionCocontinuous
     [∀ (G : 𝒳ᵒᵖ ⥤ A), F.op.HasPointwiseRightKanExtension G] :
     letI := hF.isContinuous_inheritedTopology J
     letI := hF.isCocontinuous_inheritedTopology J
-    F.sheafPushforwardContinuous A (p.inheritedTopology J) (q.inheritedTopology J) ⊣
-      F.sheafPushforwardCocontinuous A (p.inheritedTopology J) (q.inheritedTopology J) :=
+    F.sheafPushforwardContinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) ⊣
+      F.sheafPushforwardCocontinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) :=
   have := hF.isContinuous_inheritedTopology J
   have := hF.isCocontinuous_inheritedTopology J
   F.sheafAdjunctionCocontinuous A _ _
@@ -150,11 +152,11 @@ the base are assumed. -/
 @[stacks 06NW "The morphism of topoi `f = (F^s, {}_sF) : Sh(𝒳) ⟶ Sh(𝒴)`."]
 noncomputable def IsFibredOneMorphism.morphismOfTopoi [HasFiniteLimits A]
     [∀ (G : 𝒳ᵒᵖ ⥤ A), F.op.HasPointwiseRightKanExtension G] :
-    MorphismOfTopoi (Sheaf (p.inheritedTopology J) A) (Sheaf (q.inheritedTopology J) A) :=
+    MorphismOfTopoi (Sheaf ((inheritedTopology p J)) A) (Sheaf ((inheritedTopology q J)) A) :=
   letI := hF.isContinuous_inheritedTopology J
   letI := hF.isCocontinuous_inheritedTopology J
-  { pushforward := F.sheafPushforwardCocontinuous A (p.inheritedTopology J) (q.inheritedTopology J)
-    inverseImage := F.sheafPushforwardContinuous A (p.inheritedTopology J) (q.inheritedTopology J)
+  { pushforward := F.sheafPushforwardCocontinuous A ((inheritedTopology p J)) ((inheritedTopology q J))
+    inverseImage := F.sheafPushforwardContinuous A ((inheritedTopology p J)) ((inheritedTopology q J))
     adj := hF.sheafAdjunctionCocontinuous J A
     preservesFiniteLimits := hF.preservesFiniteLimits_sheafPushforwardContinuous J A }
 
@@ -164,7 +166,7 @@ theorem IsFibredOneMorphism.morphismOfTopoi_inverseImage [HasFiniteLimits A]
     [∀ (G : 𝒳ᵒᵖ ⥤ A), F.op.HasPointwiseRightKanExtension G] :
     letI := hF.isContinuous_inheritedTopology J
     (hF.morphismOfTopoi J A).inverseImage =
-      F.sheafPushforwardContinuous A (p.inheritedTopology J) (q.inheritedTopology J) :=
+      F.sheafPushforwardContinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) :=
   rfl
 
 /-- The direct image of `IsFibredOneMorphism.morphismOfTopoi` is the right Kan extension
@@ -173,7 +175,7 @@ theorem IsFibredOneMorphism.morphismOfTopoi_pushforward [HasFiniteLimits A]
     [∀ (G : 𝒳ᵒᵖ ⥤ A), F.op.HasPointwiseRightKanExtension G] :
     letI := hF.isCocontinuous_inheritedTopology J
     (hF.morphismOfTopoi J A).pushforward =
-      F.sheafPushforwardCocontinuous A (p.inheritedTopology J) (q.inheritedTopology J) :=
+      F.sheafPushforwardCocontinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) :=
   rfl
 
 /-! ### Sheaves of sets
@@ -198,8 +200,8 @@ of sheaves of sets. No fibre products of the base are assumed. -/
 @[stacks 06NW "Left exactness of `f⁻¹` on sheaves of sets, with no hypothesis beyond the source's."]
 theorem IsFibredOneMorphism.preservesFiniteLimits_sheafPushforwardContinuous_type :
     letI := hF.isContinuous_inheritedTopology J
-    PreservesFiniteLimits (F.sheafPushforwardContinuous (Type w) (p.inheritedTopology J)
-      (q.inheritedTopology J)) :=
+    PreservesFiniteLimits (F.sheafPushforwardContinuous (Type w) ((inheritedTopology p J))
+      ((inheritedTopology q J))) :=
   hF.preservesFiniteLimits_sheafPushforwardContinuous J (Type w)
 
 /-- **Stacks 06NW, `f_* = {}_pF`, for sheaves of sets.** On sheaves of sets, the direct image of
@@ -209,10 +211,10 @@ hypothesis. No fibre products of the base are assumed. -/
 @[stacks 06NW "`f_* = {}_pF` on sheaves of sets, with no hypothesis beyond the source's."]
 noncomputable def IsFibredOneMorphism.sheafPushforwardCocontinuousCompSheafToPresheafIsoType :
     letI := hF.isCocontinuous_inheritedTopology J
-    F.sheafPushforwardCocontinuous (Type (max u₂ v₃ w)) (p.inheritedTopology J)
-          (q.inheritedTopology J) ⋙
-        sheafToPresheaf (q.inheritedTopology J) (Type (max u₂ v₃ w)) ≅
-      sheafToPresheaf (p.inheritedTopology J) (Type (max u₂ v₃ w)) ⋙ F.op.ran :=
+    F.sheafPushforwardCocontinuous (Type (max u₂ v₃ w)) ((inheritedTopology p J))
+          ((inheritedTopology q J)) ⋙
+        sheafToPresheaf ((inheritedTopology q J)) (Type (max u₂ v₃ w)) ≅
+      sheafToPresheaf ((inheritedTopology p J)) (Type (max u₂ v₃ w)) ⋙ F.op.ran :=
   hF.sheafPushforwardCocontinuousCompSheafToPresheafIso J (Type (max u₂ v₃ w))
 
 /-- **Stacks 06NW, the adjunction `f⁻¹ ⊣ f_*`, for sheaves of sets.** On sheaves of sets,
@@ -222,10 +224,10 @@ hypothesis beyond the source's. No fibre products of the base are assumed. -/
 noncomputable def IsFibredOneMorphism.sheafAdjunctionCocontinuousType :
     letI := hF.isContinuous_inheritedTopology J
     letI := hF.isCocontinuous_inheritedTopology J
-    F.sheafPushforwardContinuous (Type (max u₂ v₃ w)) (p.inheritedTopology J)
-        (q.inheritedTopology J) ⊣
-      F.sheafPushforwardCocontinuous (Type (max u₂ v₃ w)) (p.inheritedTopology J)
-        (q.inheritedTopology J) :=
+    F.sheafPushforwardContinuous (Type (max u₂ v₃ w)) ((inheritedTopology p J))
+        ((inheritedTopology q J)) ⊣
+      F.sheafPushforwardCocontinuous (Type (max u₂ v₃ w)) ((inheritedTopology p J))
+        ((inheritedTopology q J)) :=
   hF.sheafAdjunctionCocontinuous J (Type (max u₂ v₃ w))
 
 /-- **Stacks 06NW, the morphism of topoi, for sheaves of sets.** A 1-morphism `F : 𝒳 ⥤ 𝒴` of
@@ -236,8 +238,8 @@ particular no fibre products of the base. -/
 @[stacks 06NW "The morphism of topoi `f : Sh(𝒳) ⟶ Sh(𝒴)` of sheaves of sets, with no hypothesis \
 beyond the source's."]
 noncomputable def IsFibredOneMorphism.morphismOfTopoiType :
-    MorphismOfTopoi (Sheaf (p.inheritedTopology J) (Type (max u₂ v₃ w)))
-      (Sheaf (q.inheritedTopology J) (Type (max u₂ v₃ w))) :=
+    MorphismOfTopoi (Sheaf ((inheritedTopology p J)) (Type (max u₂ v₃ w)))
+      (Sheaf ((inheritedTopology q J)) (Type (max u₂ v₃ w))) :=
   hF.morphismOfTopoi J (Type (max u₂ v₃ w))
 
 end Types
@@ -245,3 +247,4 @@ end Types
 end CategoryTheory.Functor
 
 end
+end Stacks

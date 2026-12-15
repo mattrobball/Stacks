@@ -77,7 +77,7 @@ universe u
 
 namespace Stacks.DeRham.BlowupTwist
 
-open _root_.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.AffineProjectionFormula
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.AffineProjectionFormula
 
 variable {L X : Scheme.{u}} (b : L ⟶ X)
   (T : SheafOfModules.{u} (structureRingSheaf L.toRingedSpace))
@@ -201,7 +201,7 @@ theorem twistComparison_eq (E : SheafOfModules.{u} (structureRingSheaf X.toRinge
               projectionFormulaMap b.toLRSHom.toShHom T E :=
           congrArg (fun arrow => (tensorSheafUnitLeftIso X.toRingedSpace E).inv ≫ arrow ≫
               projectionFormulaMap b.toLRSHom.toShHom T E)
-            (bifunctor_map_comp_left
+            (CategoryTheory.bifunctor_map_comp_left
               ((Functor.uncurry.obj
                 (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.toRingedSpace.sheaf)))
               ((pullbackAdjunction b.toLRSHom.toShHom).unit.app
@@ -363,7 +363,7 @@ theorem twistComparison_eq (E : SheafOfModules.{u} (structureRingSheaf X.toRinge
                   (tensorSheafUnitLeftIso X.toRingedSpace E).inv ≫
                 (comparisonNatTrans b.toLRSHom.toShHom).app
                     (SheafOfModules.unit (structureRingSheaf X.toRingedSpace), E) ≫ arrow))
-            (bifunctor_map_comp_left
+            (CategoryTheory.bifunctor_map_comp_left
               ((Functor.uncurry.obj
                 (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} L.toRingedSpace.sheaf)))
               (pullbackObjUnitIso b.toLRSHom.toShHom).hom s
@@ -440,14 +440,14 @@ scheme in a quasi-coherent sheaf of ideals, `E` its exceptional divisor and `i �
 adjunction unit followed by multiplication by the canonical section of `𝒪_L(iE)`. -/
 def exceptionalTwistComparison
     (E : SheafOfModules.{u} (structureRingSheaf W.toRingedSpace)) :
-    E ⟶ (pushforwardFunctor (blowUpToBase I).toLRSHom.toShHom).obj
+    E ⟶ (pushforwardFunctor (AlgebraicGeometry.blowUpToBase I).toLRSHom.toShHom).obj
       (((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          (blowUp I).toRingedSpace.sheaf))).obj
-        (Stacks.Divisors.invertibleSheaf' (exceptionalIdeal I ^ i),
-          (pullbackFunctor (blowUpToBase I).toLRSHom.toShHom).obj E)) :=
-  twistComparison (blowUpToBase I) (Stacks.Divisors.invertibleSheaf' (exceptionalIdeal I ^ i))
-    (Stacks.Divisors.canonicalSectionHom (exceptionalIdeal I ^ i)) E
+          (AlgebraicGeometry.blowUp I).toRingedSpace.sheaf))).obj
+        (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal I ^ i),
+          (pullbackFunctor (AlgebraicGeometry.blowUpToBase I).toLRSHom.toShHom).obj E)) :=
+  twistComparison (AlgebraicGeometry.blowUpToBase I) (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal I ^ i))
+    (Stacks.Divisors.canonicalSectionHom (AlgebraicGeometry.exceptionalIdeal I ^ i)) E
 
 end Stacks.DeRham.BlowupTwist
 

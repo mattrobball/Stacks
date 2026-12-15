@@ -47,13 +47,15 @@ categorical pullback, matching `AlgebraicGeometry.isIso_globalSections_pullback`
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### [Stacks, Tag 01W4]
 
@@ -79,9 +81,9 @@ proper, again one-dimensional, and again has `K` for its ring of global regular 
 def baseChange (S : CohenMacaulayCurveSituation.{u}) (K : Type u) [Field K] [Algebra S.k K] :
     CohenMacaulayCurveSituation.{u} where
   k := K
-  X := pullback S.f (Spec.map (CommRingCat.ofHom (algebraMap S.k K)))
-  f := pullback.snd S.f (Spec.map (CommRingCat.ofHom (algebraMap S.k K)))
-  proper := MorphismProperty.of_isPullback (P := @IsProper)
+  X := Limits.pullback S.f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k K)))
+  f := pullback.snd S.f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k K)))
+  proper := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper)
     (IsPullback.of_hasPullback _ _) inferInstance
   dimension_one :=
     (topologicalKrullDim_baseChange S.k K _ _ S.f (IsPullback.of_hasPullback _ _)).trans
@@ -95,13 +97,13 @@ def baseChange (S : CohenMacaulayCurveSituation.{u}) (K : Type u) [Field K] [Alg
 /-- The scheme of `S.baseChange K` is the pullback `X ×_{Spec k} Spec K`. -/
 @[simp] theorem baseChange_X (S : CohenMacaulayCurveSituation.{u}) (K : Type u) [Field K]
     [Algebra S.k K] : (S.baseChange K).X =
-      pullback S.f (Spec.map (CommRingCat.ofHom (algebraMap S.k K))) := rfl
+      Limits.pullback S.f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k K))) := rfl
 
 /-- The structure morphism of `S.baseChange K` is the second projection
 `X ×_{Spec k} Spec K ⟶ Spec K`. -/
 @[simp] theorem baseChange_f (S : CohenMacaulayCurveSituation.{u}) (K : Type u) [Field K]
     [Algebra S.k K] : (S.baseChange K).f =
-      pullback.snd S.f (Spec.map (CommRingCat.ofHom (algebraMap S.k K))) := rfl
+      pullback.snd S.f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k K))) := rfl
 
 /-- **Situation [Stacks, Tag 0B5D] over the algebraic closure of its ground field.** The
 specialisation of `baseChange` to `K = k̄`. -/
@@ -117,10 +119,11 @@ instance isAlgClosed_algebraicClosure_k (S : CohenMacaulayCurveSituation.{u}) :
 /-- The projection `X_{k̄} ⟶ X` of the situation over the algebraic closure. -/
 abbrev algebraicClosureProj (S : CohenMacaulayCurveSituation.{u}) :
     S.algebraicClosure.X ⟶ S.X :=
-  pullback.fst S.f (Spec.map (CommRingCat.ofHom (algebraMap S.k (AlgebraicClosure S.k))))
+  pullback.fst S.f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k (AlgebraicClosure S.k))))
 
 end CohenMacaulayCurveSituation
 
 end AlgebraicGeometry
 
 end
+end Stacks

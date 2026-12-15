@@ -41,13 +41,15 @@ locus for `Curves^{+}`, by Tag 0DZI for smoothness, and by Tag 0DSH for at-worst
 * [Stacks Project, Tag 0E00](https://stacks.math.columbia.edu/tag/0E00)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -125,3 +127,4 @@ theorem isSmoothFamily_le_lciPlus (F : CurveFamily B hZ) (hF : IsSmoothFamily B 
 end AlgebraicGeometry
 
 end
+end Stacks

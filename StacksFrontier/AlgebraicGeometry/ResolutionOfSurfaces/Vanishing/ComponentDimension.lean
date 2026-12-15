@@ -71,13 +71,15 @@ connectedness of the fibre is needed.
 * [Stacks Project, Tag 0G7X](https://stacks.math.columbia.edu/tag/0G7X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Set TopologicalSpace
+open _root_.Set _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The natural number a cardinal is sent to by `Cardinal.toNat` is at most the extended natural
 number it is sent to by `Cardinal.toENat`: the two agree below `ℵ₀`, and above it the second is
@@ -214,3 +216,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

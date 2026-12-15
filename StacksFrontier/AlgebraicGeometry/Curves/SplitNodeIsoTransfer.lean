@@ -48,7 +48,7 @@ a morphism `e : Y ⟶ X` of schemes over `k` the map `k → κ(y)` is the map `k
 the residue-field map of `e`. -/
 theorem fieldToResidue_comp (k : Type u) [Field k] {X Y : Scheme.{u}}
     (fX : X ⟶ AlgebraicGeometry.Spec (.of k)) (e : Y ⟶ X) (y : Y) :
-    fieldToResidue (e ≫ fX) y = fieldToResidue fX (e.base y) ≫ e.residueFieldMap y := by
+    AlgebraicGeometry.fieldToResidue (e ≫ fX) y = AlgebraicGeometry.fieldToResidue fX (e.base y) ≫ e.residueFieldMap y := by
   rw [AlgebraicGeometry.fieldToResidue_eq_specGammaResidue_comp_residueFieldMap (e ≫ fX) y,
     AlgebraicGeometry.fieldToResidue_eq_specGammaResidue_comp_residueFieldMap fX (e.base y),
     Scheme.residueFieldMap_comp, Category.assoc]
@@ -66,7 +66,7 @@ theorem isSplitNode_of_isIso (k : Type u) [Field k] (X Y : Scheme.{u})
   subst hfY
   intro hx
   refine ⟨(isNode_iff_of_etale k X Y fX hdim e y).mp hx.1, ?_, ?_⟩
-  · change Function.Bijective (fieldToResidue (e ≫ fX) y).hom
+  · change Function.Bijective (AlgebraicGeometry.fieldToResidue (e ≫ fX) y).hom
     rw [fieldToResidue_comp]
     exact (ConcreteCategory.bijective_of_isIso (e.residueFieldMap y)).comp hx.2.1
   · exact quadraticAlgebra_split_of_ringEquiv (X.presheaf.stalk (e.base y))

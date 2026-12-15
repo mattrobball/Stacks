@@ -113,9 +113,10 @@ it.
   of relative derivations
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u w u₂ v₂ u₃ v₃
 
@@ -218,7 +219,7 @@ end Descent
 
 section Differentials
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
   (moduleOfDifferentialsOfSite universalDerivationOfSite existsUnique_descDerivation)
 
 universe m
@@ -486,7 +487,7 @@ end Acting
 
 section ActingGroup
 
-open AlgebraicGeometry.SheafOfModules ( moduleOfDifferentialsOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})]
@@ -601,3 +602,4 @@ end ActingGroup
 end Deformation.ToposThickening
 
 end
+end Stacks

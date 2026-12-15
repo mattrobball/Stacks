@@ -41,11 +41,13 @@ of the proof of [Stacks, Tag 0F76].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Composing with the images of two composable arrows is composing with the image of their
 composite, stated for an abstract functor so that it can be applied where the objects are only
@@ -279,7 +281,7 @@ theorem mem_zeroOpen_geometricFibreRestriction_iff
   have hw : w.val.base default =
       (B.inclusion.map (geometricFibreToNeighborhood B f y hy N)).base z := by
     change (t.hom ≫ B.inclusion.map (geometricFibreToNeighborhood B f y hy N)).base default = _
-    rw [Scheme.Hom.comp_base, TopCat.comp_app, ht]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, ht]
   have key : etaleGerm B (geometricFibreObj B f y hy).obj (geometricFibreObj B f y hy).property t
         (geometricFibreSheaf B f y hy F).obj _ (finalLift B _ _ t)
         (geometricFibreRestriction B f y hy F N s) = 0 ↔
@@ -307,19 +309,19 @@ theorem isPullback_geometricFibreToNeighborhood
 section FShriek
 
 variable (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
-  [LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
 
 /-- The structure morphism of the geometric fibre is locally of finite type, being a base change
 of `f`. -/
 instance locallyOfFiniteType_geometricFibreStruct :
-    LocallyOfFiniteType (B.inclusion.map (geometricFibreStruct B f y hy)) :=
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (geometricFibreStruct B f y hy)) :=
   MorphismProperty.of_isPullback
     ((IsPullback.of_hasPullback f (geometricPointHom B y hy)).map B.inclusion) inferInstance
 
 /-- The first projection of the base change of `f` along a morphism `g` is locally of finite
 type. -/
 private lemma locallyOfFiniteType_fst {V : B.Scheme} (g : V ⟶ Y) :
-    LocallyOfFiniteType (B.inclusion.map (pullback.fst g f)) :=
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst g f)) :=
   MorphismProperty.of_isPullback ((IsPullback.of_hasPullback g f).flip.map B.inclusion)
     inferInstance
 
@@ -428,14 +430,14 @@ theorem fShriekStalkToCompactSections_germ
   fShriekStalk_comp_pushforwardStalkToFibreSections_germ B f y hy F N a
 
 /-- The image of a closed subset proper over the base is closed. -/
-private theorem isClosed_image_of_isProperOver {T S : Scheme.{u}} (g : T ⟶ S)
-    [LocallyOfFiniteType g] (Z : Closeds T) (hZ : IsProperOver g Z) :
+private theorem isClosed_image_of_isProperOver {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType g] (Z : Closeds T) (hZ : IsProperOver g Z) :
     IsClosed (g.base '' (Z : Set T)) := by
-  have : IsProper ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ g) := hZ
-  have h := ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ g).isClosedMap.isClosed_range
-  rwa [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-    Scheme.IdealSheafData.range_subschemeι,
-    Scheme.IdealSheafData.coe_support_vanishingIdeal] at h
+  have : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ g) := hZ
+  have h := ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ g).isClosedMap.isClosed_range
+  rwa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal] at h
 
 /-- **Injectivity in Stacks 0F76.** The map `(f_!F)_ȳ ⟶ H⁰_c(X_ȳ, F|_{X_ȳ})` is injective. A
 germ at `ȳ` of a section `s` of `F` over `X_V` with support `Z` proper over `V`, whose pullback to
@@ -470,10 +472,10 @@ theorem fShriekStalkToCompactSections_injective :
   have hv : q.val.base default ∉ C := by
     rintro ⟨x, hxZ, hx⟩
     have sq := (isPullback_geometricFibreToNeighborhood B f y hy N).map B.inclusion
-    obtain ⟨z₀, hz₀, -⟩ := Scheme.Pullback.exists_preimage_pullback x (default : y.source) hx
+    obtain ⟨z₀, hz₀, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x (default : y.source) hx
     have hz : (B.inclusion.map (geometricFibreToNeighborhood B f y hy N)).base
         (sq.isoPullback.inv.base z₀) = x :=
-      ((Scheme.Hom.comp_apply _ _ _).symm.trans (congrArg (fun m => m.base z₀)
+      ((AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm.trans (congrArg (fun m => m.base z₀)
         sq.isoPullback_inv_fst)).trans hz₀
     exact hxZ (hz ▸ hP _)
   let U : ((SmallEtale.toScheme B Y.obj Y.property).obj W).Opens := ⟨Cᶜ, hC.isOpen_compl⟩
@@ -490,3 +492,4 @@ theorem fShriekStalkToCompactSections_injective :
 end FShriek
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

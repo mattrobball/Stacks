@@ -64,37 +64,39 @@ halves are supplied respectively by finiteness of the residue field extension
 ([Stacks, Tag 01TF]) and by étaleness at the proper generizations.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Consequences of étaleness at a point -/
 
 /-- A morphism which is étale at a point is quasi-finite there: it is unramified there, and an
 unramified point is a point of quasi-finiteness. -/
-theorem quasiFiniteAt_of_etaleAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (hx : EtaleAt f x) :
+theorem quasiFiniteAt_of_etaleAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (hx : EtaleAt f x) :
     quasiFiniteAt f x :=
   quasiFiniteAt_of_unramifiedAt f (Stacks.Discriminant.unramifiedAt_of_etaleAt f x hx)
 
 /-- At a point of étaleness the local rings of source and target have the same dimension. -/
-theorem ringKrullDim_stalk_eq_of_etaleAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+theorem ringKrullDim_stalk_eq_of_etaleAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (he : EtaleAt f x) :
     ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (f x)) := by
   obtain ⟨U, hxU, hU⟩ := (etaleAt_iff_exists_open f x).mp he
-  have _ : Etale (U.ι ≫ f) := hU
+  have _ : AlgebraicGeometry.Etale (U.ι ≫ f) := hU
   exact ((U.stalkIso (⟨x, hxU⟩ : U.toScheme)).commRingCatIsoToRingEquiv.ringKrullDim).symm.trans
     (ringKrullDim_stalk_eq_of_etale (U.ι ≫ f) (⟨x, hxU⟩ : U.toScheme))
 
 /-- At a point of étaleness over a regular local ring the source local ring is regular. -/
-theorem isRegularLocalRing_stalk_of_etaleAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+theorem isRegularLocalRing_stalk_of_etaleAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (he : EtaleAt f x) (hY : IsRegularLocalRing (Y.presheaf.stalk (f x))) :
     IsRegularLocalRing (X.presheaf.stalk x) := by
   obtain ⟨U, hxU, hU⟩ := (etaleAt_iff_exists_open f x).mp he
-  have _ : Etale (U.ι ≫ f) := hU
+  have _ : AlgebraicGeometry.Etale (U.ι ≫ f) := hU
   have hreg : IsRegularLocalRing (U.toScheme.presheaf.stalk (⟨x, hxU⟩ : U.toScheme)) :=
     (isRegularLocalRing_stalk_iff_of_etale (U.ι ≫ f) (⟨x, hxU⟩ : U.toScheme)).mpr hY
   exact IsRegularLocalRing.of_ringEquiv
@@ -102,7 +104,7 @@ theorem isRegularLocalRing_stalk_of_etaleAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x 
 
 /-- Quasi-finiteness at a point bounds the dimension of the local ring by that of the target:
 the maximal ideal lies over the maximal ideal, and its height can only drop. -/
-theorem ringKrullDim_stalk_le_of_quasiFiniteAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+theorem ringKrullDim_stalk_le_of_quasiFiniteAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (hf : f.QuasiFiniteAt x) :
     ringKrullDim (X.presheaf.stalk x) ≤ ringKrullDim (Y.presheaf.stalk (f x)) := by
   let A := Y.presheaf.stalk (f x)
@@ -119,7 +121,7 @@ theorem ringKrullDim_stalk_le_of_quasiFiniteAt {X Y : Scheme.{u}} (f : X ⟶ Y) 
 /-- An étale morphism over a scheme with regular local rings has a normal source: each local ring
 of the source is regular, hence a normal domain. -/
 @[ega "IV 6.13.1" "special case"]
-theorem isNormal_of_etale_of_isRegularLocalRing_stalk {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f]
+theorem isNormal_of_etale_of_isRegularLocalRing_stalk {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f]
     (hY : ∀ y : Y, IsRegularLocalRing (Y.presheaf.stalk y)) : IsNormal X := by
   apply (isNormal_iff_stalk_normal X).2
   intro x
@@ -131,22 +133,22 @@ theorem isNormal_of_etale_of_isRegularLocalRing_stalk {X Y : Scheme.{u}} (f : X 
 /-! ### Composition and restriction -/
 
 /-- Étaleness at a point is preserved by precomposition with an étale morphism. -/
-theorem etaleAt_comp_of_etale {X Y Z : Scheme.{u}} (f : X ⟶ Y) [Etale f] (g : Y ⟶ Z) (x : X)
+theorem etaleAt_comp_of_etale {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] (g : Y ⟶ Z) (x : X)
     (hg : EtaleAt g (f x)) : EtaleAt (f ≫ g) x := by
   obtain ⟨V, hfV, hV⟩ := (etaleAt_iff_exists_open g (f x)).mp hg
-  have _ : Etale ((f ⁻¹ᵁ V).ι ≫ (f ≫ g)) := by
+  have _ : AlgebraicGeometry.Etale ((f ⁻¹ᵁ V).ι ≫ (f ≫ g)) := by
     rw [← Category.assoc, ← f.resLE_comp_ι (show f ⁻¹ᵁ V ≤ f ⁻¹ᵁ V from le_rfl), Category.assoc]
     infer_instance
   exact (etaleAt_iff_exists_open (f ≫ g) x).mpr ⟨f ⁻¹ᵁ V, hfV, inferInstance⟩
 
 /-- A morphism whose restriction over an open subscheme of the target is an isomorphism is étale
 at every point above that open. -/
-theorem etaleAt_of_isIso_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
+theorem etaleAt_of_isIso_restrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
     [IsIso (f ∣_ U)] (x : X) (hx : f x ∈ U) : EtaleAt f x := by
-  have _ : Etale (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]
+  have _ : AlgebraicGeometry.Etale (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     infer_instance
-  have _ : Etale ((f ⁻¹ᵁ U).ι ≫ f) := by
+  have _ : AlgebraicGeometry.Etale ((f ⁻¹ᵁ U).ι ≫ f) := by
     rw [← f.resLE_comp_ι (show f ⁻¹ᵁ U ≤ f ⁻¹ᵁ U from le_rfl)]
     infer_instance
   exact etaleAt_of_open_precomp (f ⁻¹ᵁ U).ι f (⟨x, hx⟩ : (f ⁻¹ᵁ U).toScheme)
@@ -159,15 +161,15 @@ neighbourhood on which the morphism is étale away from the closure of `x`.
 
 The étale locus is open, and the ambient affine open neighbourhood of `x` is a Noetherian sober
 space, so `AlgebraicGeometry.exists_isOpen_subset_union_closure_singleton` applies there. -/
-theorem exists_isAffineOpen_etaleAt_outside_closure {X Y : Scheme.{u}} [IsLocallyNoetherian X]
+theorem exists_isAffineOpen_etaleAt_outside_closure {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (f : X ⟶ Y) (x : X) (h : ∀ z : X, z ⤳ x → z ≠ x → EtaleAt f z) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧
       ∀ z ∈ U, z ∉ closure ({x} : Set X) → EtaleAt f z := by
   obtain ⟨W, hW, hxW, _⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens (Opens.mem_top x)
   change X.Opens at W
-  have _ : IsAffine W := hW
-  have _ : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
-  have _ : NoetherianSpace (W : Set X) := noetherianSpace_of_isAffineOpen W hW
+  have _ : AlgebraicGeometry.IsAffine W := hW
+  have _ : IsNoetherianRing Γ(X, W) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
+  have _ : NoetherianSpace (W : Set X) := AlgebraicGeometry.noetherianSpace_of_isAffineOpen W hW
   have _ : QuasiSober (W : Set X) := (inferInstance : QuasiSober W.toScheme)
   obtain ⟨V, hV, hxV, hVU⟩ := exists_isOpen_subset_union_closure_singleton
     {z : W | EtaleAt f z} ((isOpen_setOf_etaleAt f).preimage continuous_subtypeVal)
@@ -191,33 +193,33 @@ theorem exists_isAffineOpen_etaleAt_outside_closure {X Y : Scheme.{u}} [IsLocall
 /-- Two points of the source related by a generization, lying over one point of the target, at
 the more generic of which the morphism is quasi-finite, are equal: the fibre is discrete at a
 point of quasi-finiteness. -/
-theorem eq_of_specializes_of_quasiFiniteAt_of_eq_image {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] {x z : X} (h : z ⤳ x) (he : f.QuasiFiniteAt z) (hf : f z = f x) :
+theorem eq_of_specializes_of_quasiFiniteAt_of_eq_image {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {x z : X} (h : z ⤳ x) (he : f.QuasiFiniteAt z) (hf : f z = f x) :
     z = x := by
   have hx' : f.fiberι (f z) ((f.fiberHomeo (f z)).symm ⟨x, hf.symm⟩) = x :=
     f.fiberι_fiberHomeo_symm _ _
   have hs : f.asFiber z ⤳ (f.fiberHomeo (f z)).symm ⟨x, hf.symm⟩ := by
     apply (f.fiberι (f z)).isEmbedding.specializes_iff.mp
-    simpa only [Scheme.Hom.fiberι_asFiber, hx'] using h
+    simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber, hx'] using h
   have heq : (f.fiberHomeo (f z)).symm ⟨x, hf.symm⟩ = f.asFiber z := by
     simpa only [he.isClopen_singleton_asFiber.1.closure_eq, Set.mem_singleton_iff] using
       specializes_iff_mem_closure.mp hs
-  simpa only [hx', Scheme.Hom.fiberι_asFiber] using
+  simpa only [hx', AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using
     (congrArg (f.fiberι (f z)) heq).symm
 
 /-- A point whose own point of the fibre is closed and all of whose proper generizations are
 points of étaleness is a point of quasi-finiteness: the fibre has no proper generization of it,
 since such a generization would be a proper generization of `x` in `X` lying over the same point
 of the target, at which the morphism is quasi-finite. -/
-theorem quasiFiniteAt_of_isClosed_asFiber_of_etaleAt_generizations {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X)
+theorem quasiFiniteAt_of_isClosed_asFiber_of_etaleAt_generizations {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hclosed : IsClosed ({f.asFiber x} : Set (f.fiber (f x))))
     (het : ∀ z : X, z ⤳ x → z ≠ x → EtaleAt f z) : quasiFiniteAt f x := by
   apply ((quasiFiniteAt_tfae f x).out 3 1).mp
   refine ⟨hclosed, ?_⟩
   rintro ⟨z, hne, hs⟩
   have hzx : f.fiberι (f x) z ⤳ x := by
-    simpa only [Scheme.Hom.fiberι_asFiber] using hs.map (f.fiberι (f x)).continuous
+    simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hs.map (f.fiberι (f x)).continuous
   have hne' : f.fiberι (f x) z ≠ x := fun heq ↦
     hne ((f.fiberι (f x)).isEmbedding.injective (heq.trans (f.fiberι_asFiber x).symm))
   refine hne' (eq_of_specializes_of_quasiFiniteAt_of_eq_image f hzx
@@ -227,8 +229,8 @@ theorem quasiFiniteAt_of_isClosed_asFiber_of_etaleAt_generizations {X Y : Scheme
 
 /-- A point whose residue field is finite over the residue field of its image and all of whose
 proper generizations are points of étaleness is a point of quasi-finiteness. -/
-theorem quasiFiniteAt_of_finite_residueField_of_etaleAt_generizations {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X)
+theorem quasiFiniteAt_of_finite_residueField_of_etaleAt_generizations {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hfinite : letI := (f.residueFieldMap x).hom.toAlgebra
       Module.Finite (Y.residueField (f x)) (X.residueField x))
     (het : ∀ z : X, z ⤳ x → z ≠ x → EtaleAt f z) : quasiFiniteAt f x :=
@@ -244,15 +246,15 @@ ring has dimension zero.
 Both points come from `Spec 𝒪_{X,x}`; the one of dimension zero corresponds to a prime of height
 zero, hence to the zero ideal, which is contained in the prime of the dimension-one point, so the
 dimension-zero point is a generization of it. -/
-theorem etaleAt_generization_of_ringKrullDim_stalk_eq_zero {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] (f : X ⟶ Y) {x x' : X}
+theorem etaleAt_generization_of_ringKrullDim_stalk_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ Y) {x x' : X}
     (hX : IsDomain (X.presheaf.stalk x))
     (hpositive : 1 ≤ ringKrullDim (X.presheaf.stalk x))
     (hetale : ∀ z : X, z ⤳ x → ringKrullDim (X.presheaf.stalk z) = 1 → EtaleAt f z)
     (h : x' ⤳ x) (hdim : ringKrullDim (X.presheaf.stalk x') = 0) : EtaleAt f x' := by
   obtain ⟨z, hzx, hzdim⟩ := exists_specializes_ringKrullDim_stalk_eq_one x hpositive
   have hr (w : X) : w ∈ Set.range (X.fromSpecStalk x) ↔ w ⤳ x := by
-    simp only [Scheme.range_fromSpecStalk, Set.mem_ofPred_eq]
+    simp only [AlgebraicGeometry.Scheme.range_fromSpecStalk, Set.mem_ofPred_eq]
   obtain ⟨p, rfl⟩ := (hr x').2 h
   obtain ⟨q, rfl⟩ := (hr z).2 hzx
   have hp : p.asIdeal.height = 0 :=
@@ -269,11 +271,11 @@ theorem etaleAt_generization_of_ringKrullDim_stalk_eq_zero {X Y : Scheme.{u}}
 
 /-- Base change along `Spec 𝒪_{Y,y} ⟶ Y` does not change étaleness: that morphism is flat, so
 the étale locus of the base change is the preimage of the étale locus. -/
-theorem etaleAt_pullback_fromSpecStalk_iff {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] (y : Y) (z : (pullback f (Y.fromSpecStalk y) : Scheme.{u})) :
+theorem etaleAt_pullback_fromSpecStalk_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (y : Y) (z : (Limits.pullback f (Y.fromSpecStalk y) : AlgebraicGeometry.Scheme.{u})) :
     EtaleAt (pullback.snd f (Y.fromSpecStalk y)) z ↔
       EtaleAt f (pullback.fst f (Y.fromSpecStalk y) z) := by
-  have _ : Flat (Y.fromSpecStalk y) := flat_fromSpecStalk Y y
+  have _ : AlgebraicGeometry.Flat (Y.fromSpecStalk y) := flat_fromSpecStalk Y y
   exact (etaleAt_iff_of_isPullback (IsPullback.of_hasPullback f (Y.fromSpecStalk y))
     (Or.inr inferInstance) z).symm
 
@@ -283,56 +285,57 @@ theorem etaleAt_pullback_fromSpecStalk_iff {X Y : Scheme.{u}} (f : X ⟶ Y)
 normalization lifts to étaleness of the composite with the normalization morphism: on an open
 neighbourhood where the morphism is étale the source is normal, so the normalization restricts to
 an isomorphism there. -/
-theorem etaleAt_normalization_of_etaleAt_of_isRegularLocalRing_stalk {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] (f : X ⟶ Y)
+theorem etaleAt_normalization_of_etaleAt_of_isRegularLocalRing_stalk {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ Y)
     (hY : ∀ y : Y, IsRegularLocalRing (Y.presheaf.stalk y))
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (x : X.normalizationScheme hX) (he : EtaleAt f (X.normalization hX x)) :
-    EtaleAt (X.normalization hX ≫ f) x := by
-  obtain ⟨U, hxU, hU⟩ := (etaleAt_iff_exists_open f (X.normalization hX x)).mp he
-  have _ : Etale (U.ι ≫ f) := hU
-  have _ : IsIso (X.normalization hX ∣_ U) :=
+    (x : (AlgebraicGeometry.Scheme.normalizationScheme X hX)) (he : EtaleAt f ((AlgebraicGeometry.Scheme.normalization X hX x))) :
+    EtaleAt ((AlgebraicGeometry.Scheme.normalization X hX) ≫ f) x := by
+  obtain ⟨U, hxU, hU⟩ := (etaleAt_iff_exists_open f ((AlgebraicGeometry.Scheme.normalization X hX x))).mp he
+  have _ : AlgebraicGeometry.Etale (U.ι ≫ f) := hU
+  have _ : IsIso ((AlgebraicGeometry.Scheme.normalization X hX) ∣_ U) :=
     Scheme.isIso_normalization_restrict_of_isNormal X hX U
       (isNormal_of_etale_of_isRegularLocalRing_stalk (U.ι ≫ f) hY)
-  exact etaleAt_comp (X.normalization hX) f (x := x)
-    (etaleAt_of_isIso_restrict (X.normalization hX) U x hxU) he
+  exact etaleAt_comp ((AlgebraicGeometry.Scheme.normalization X hX)) f (x := x)
+    (etaleAt_of_isIso_restrict ((AlgebraicGeometry.Scheme.normalization X hX)) U x hxU) he
 
 /-- On the normalization of a base change along a closed immersion into a scheme with regular
 local rings, étaleness at a point of local dimension one above a point of local dimension at
 least two, given étaleness of the original morphism at the proper generizations of the image
 point. -/
-theorem etaleAt_normalization_pullback_codimensionOne {X Y S : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian S] (f : X ⟶ S)
-    [LocallyOfFiniteType f] (g : Y ⟶ S) [IsClosedImmersion g]
+theorem etaleAt_normalization_pullback_codimensionOne {X Y S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsLocallyNoetherian S] (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (g : Y ⟶ S) [AlgebraicGeometry.IsClosedImmersion g]
     (hY : ∀ y : Y, IsRegularLocalRing (Y.presheaf.stalk y))
-    (hfin : ∀ U : (pullback f g).Opens, IsCompact (U : Set (pullback f g : Scheme.{u})) →
+    (hfin : ∀ U : (Limits.pullback f g).Opens, IsCompact (U : Set (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})) →
       (irreducibleComponents U).Finite)
-    [IsFinite ((pullback f g).normalization hfin)]
-    (x : (pullback f g).normalizationScheme hfin)
+    [AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin))]
+    (x : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f g) hfin))
     (hx : 2 ≤ ringKrullDim
-      (((pullback f g).normalizationScheme hfin).presheaf.stalk x))
-    (het : ∀ z : X, z ⤳ pullback.fst f g ((pullback f g).normalization hfin x) →
-      z ≠ pullback.fst f g ((pullback f g).normalization hfin x) → EtaleAt f z)
-    (z : (pullback f g).normalizationScheme hfin) (hz : z ⤳ x)
-    (hdz : ringKrullDim (((pullback f g).normalizationScheme hfin).presheaf.stalk z) = 1) :
-    EtaleAt ((pullback f g).normalization hfin ≫ pullback.snd f g) z := by
-  have _ : IsLocallyNoetherian (pullback f g) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f g)
+      (((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f g) hfin)).presheaf.stalk x))
+    (het : ∀ z : X, z ⤳ pullback.fst f g ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin x)) →
+      z ≠ pullback.fst f g ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin x)) → EtaleAt f z)
+    (z : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f g) hfin)) (hz : z ⤳ x)
+    (hdz : ringKrullDim (((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f g) hfin)).presheaf.stalk z) = 1) :
+    EtaleAt ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin) ≫ pullback.snd f g) z := by
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f g) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f g)
   have hne : z ≠ x := fun heq ↦ by
     rw [← heq, hdz] at hx
     exact (by norm_num : ¬ (2 : WithBot ℕ∞) ≤ 1) hx
-  have hnne : (pullback f g).normalization hfin z ≠ (pullback f g).normalization hfin x :=
+  have hnne : (AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin z) ≠ (AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin x) :=
     fun heq ↦ hne (eq_of_specializes_of_quasiFiniteAt_of_eq_image
-      ((pullback f g).normalization hfin) hz
-      (((pullback f g).normalization hfin).quasiFiniteAt z) heq)
+      ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin)) hz
+      (((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin)).quasiFiniteAt z) heq)
   refine etaleAt_normalization_of_etaleAt_of_isRegularLocalRing_stalk (pullback.snd f g) hY
     hfin z ?_
   refine etaleAt_of_isPullback (IsPullback.of_hasPullback f g)
-    ((pullback f g).normalization hfin z) ?_
-  refine het _ ((hz.map ((pullback f g).normalization hfin).continuous).map
+    ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin z)) ?_
+  refine het _ ((hz.map ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g) hfin)).continuous).map
     (pullback.fst f g).continuous) ?_
   exact fun heq ↦ hnne ((pullback.fst f g).isEmbedding.injective heq)
 
 end AlgebraicGeometry
 
 end
+end Stacks

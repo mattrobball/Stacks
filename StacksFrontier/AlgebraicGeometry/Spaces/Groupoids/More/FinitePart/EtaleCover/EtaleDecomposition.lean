@@ -31,9 +31,10 @@ point whose fibre is a single purely inseparable point every open finite over th
 union of the pieces of such a decomposition.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -49,7 +50,7 @@ attribute [local instance] schemeSizeBelow_isClosedUnderIsomorphisms
 
 /-- The two composites of `g` through the pullback square agree after mapping to the base. -/
 private theorem comp_snd_comp_eq_comp_fst_comp {X Y S T : Scheme.{u}} (f : X ⟶ Y) (b : T ⟶ Y)
-    (g : S ⟶ pullback b f) : (g ≫ pullback.snd b f) ≫ f = (g ≫ pullback.fst b f) ≫ b := by
+    (g : S ⟶ Limits.pullback b f) : (g ≫ pullback.snd b f) ≫ f = (g ≫ pullback.fst b f) ≫ b := by
   rw [Category.assoc, Category.assoc, pullback.condition]
 
 private theorem exists_finset_fiber_containing_image
@@ -64,7 +65,7 @@ private theorem exists_finset_fiber_containing_image
 
 theorem exists_finset_fiber_containing_finite_open
     {X Y T : Scheme.{u}} (f : X ⟶ Y) (b : T ⟶ Y) [Subsingleton T]
-    (t : T) (Z : (pullback b f).Opens)
+    (t : T) (Z : (Limits.pullback b f).Opens)
     (hfinite : IsFinite (Z.ι ≫ pullback.fst b f)) :
     ∃ s : Finset (f.fiber (b t)), ∀ z : Z, ∃ x ∈ s,
       (Z.ι ≫ pullback.snd b f) z = f.fiberι (b t) x := by
@@ -87,10 +88,10 @@ theorem exists_etale_decomposition_of_locallyQuasiFinite
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
     [IsSeparated f] [LocallyQuasiFinite f] (y : Y) (s : Finset (f.fiber y)) :
     ∃ (U : EtaleNeighborhood Y y) (I : Type u) (_ : Finite I)
-      (W : (pullback f U.toBase).Opens) (D : I → (pullback f U.toBase).Opens),
-      Pairwise (fun i j ↦ Disjoint (D i) (D j)) ∧
-      ((W : Set (pullback f U.toBase : Scheme.{u})) ∪
-        ⋃ i, (D i : Set (pullback f U.toBase : Scheme.{u}))) = Set.univ ∧
+      (W : (Limits.pullback f U.toBase).Opens) (D : I → (Limits.pullback f U.toBase).Opens),
+      _root_.Pairwise (fun i j ↦ Disjoint (D i) (D j)) ∧
+      ((W : Set (Limits.pullback f U.toBase : Scheme.{u})) ∪
+        ⋃ i, (D i : Set (Limits.pullback f U.toBase : Scheme.{u}))) = Set.univ ∧
       (∀ i, ∃ v : D i, IsFinite ((D i).ι ≫ pullback.snd f U.toBase) ∧
         ((D i).ι ≫ pullback.snd f U.toBase) ⁻¹' {U.point} = {v} ∧
         ∃ hv : ((D i).ι ≫ pullback.snd f U.toBase) v = U.point,
@@ -198,11 +199,11 @@ private theorem subsingleton_pullback_of_singleton_purelyInseparable_fiber
     {X T Y : Scheme.{u}} (f : X ⟶ Y) (a : T ⟶ Y) [Subsingleton T]
     (y : Y) (x : X) (ha : ∀ t, a t = y) (hf : f ⁻¹' {y} = {x})
     (hpure : (f.residueFieldMap x).hom.IsPurelyInseparable) :
-    Subsingleton (pullback a f : Scheme.{u}) := by
+    Subsingleton (Limits.pullback a f : Scheme.{u}) := by
   have hinj : ∀ (K : Type u) [Field K], Function.Injective
-      (fun g : Spec (.of K) ⟶ pullback a f ↦ g ≫ pullback.fst a f) := by
+      (fun g : Spec (.of K) ⟶ Limits.pullback a f ↦ g ≫ pullback.fst a f) := by
     intro K hK g₁ g₂ he
-    have hx (g : Spec (.of K) ⟶ pullback a f) :
+    have hx (g : Spec (.of K) ⟶ Limits.pullback a f) :
         (g ≫ pullback.snd a f) (IsLocalRing.closedPoint K) = x := by
       apply Set.mem_singleton_iff.mp
       rw [← hf]
@@ -214,7 +215,7 @@ private theorem subsingleton_pullback_of_singleton_purelyInseparable_fiber
     · apply spec_hom_ext_of_purelyInseparable f x hpure _ _ (hx g₁) (hx g₂)
       rw [comp_snd_comp_eq_comp_fst_comp, comp_snd_comp_eq_comp_fst_comp]
       exact congrArg (· ≫ a) he
-  have : UniversallyInjective (pullback.fst a f) :=
+  have : AlgebraicGeometry.UniversallyInjective (pullback.fst a f) :=
     ((tfae_universallyInjective (pullback.fst a f)).out 2 1).mp hinj
   exact ⟨fun p q ↦ (pullback.fst a f).injective (Subsingleton.elim _ _)⟩
 
@@ -223,7 +224,7 @@ private theorem subsingleton_pullback_of_singleton_fiber_residueFieldCongr
     (y : Y) (x : X) (ha : ∀ t, a t = y) (hf : f ⁻¹' {y} = {x})
     (hpure : ∃ hxy : f x = y,
       ((Y.residueFieldCongr hxy).inv ≫ f.residueFieldMap x).hom.IsPurelyInseparable) :
-    Subsingleton (pullback a f : Scheme.{u}) := by
+    Subsingleton (Limits.pullback a f : Scheme.{u}) := by
   obtain ⟨rfl, hpure⟩ := hpure
   apply subsingleton_pullback_of_singleton_purelyInseparable_fiber f a (f x) x ha hf
   simpa using hpure
@@ -246,7 +247,7 @@ private theorem preimage_subsingleton_of_singleton_purelyInseparable_fiber
   have hsq := ((IsPullback.of_hasPullback k D.ι).flip.paste_vert sq).flip
   have hsub := subsingleton_pullback_of_singleton_fiber_residueFieldCongr
     (D.ι ≫ b) c u v hc hv hpure
-  have : Subsingleton (pullback k D.ι : Scheme.{u}) :=
+  have : Subsingleton (Limits.pullback k D.ι : Scheme.{u}) :=
     ⟨fun x y ↦ hsq.isoPullback.hom.injective (Subsingleton.elim _ _)⟩
   have hr := Set.subsingleton_range (pullback.fst k D.ι)
   change ((pullback.fst k D.ι).opensRange : Set P).Subsingleton at hr
@@ -275,9 +276,9 @@ private theorem exists_subset_preimage_eq_of_singleton_purelyInseparable_fibers
 theorem exists_subset_of_etale_decomposition
     {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) (s : Finset (f.fiber y))
     (U : EtaleNeighborhood Y y) {I : Type u}
-    (W : (pullback f U.toBase).Opens) (D : I → (pullback f U.toBase).Opens)
-    (hcover : ((W : Set (pullback f U.toBase : Scheme.{u})) ∪
-      ⋃ i, (D i : Set (pullback f U.toBase : Scheme.{u}))) = Set.univ)
+    (W : (Limits.pullback f U.toBase).Opens) (D : I → (Limits.pullback f U.toBase).Opens)
+    (hcover : ((W : Set (Limits.pullback f U.toBase : Scheme.{u})) ∪
+      ⋃ i, (D i : Set (Limits.pullback f U.toBase : Scheme.{u}))) = Set.univ)
     (hD : ∀ i, ∃ v : D i,
       ((D i).ι ≫ pullback.snd f U.toBase) ⁻¹' {U.point} = {v} ∧
       ∃ hvu : ((D i).ι ≫ pullback.snd f U.toBase) v = U.point,
@@ -286,18 +287,18 @@ theorem exists_subset_of_etale_decomposition
     (hW : ∀ w : W, (W.ι ≫ pullback.snd f U.toBase) w = U.point →
       ∀ x ∈ s, (W.ι ≫ pullback.fst f U.toBase) w ≠ f.fiberι y x)
     {K : Type u} [Field K] [IsSepClosed K] (b : Spec (.of K) ⟶ Y)
-    (hb : b default = y) (Z : (pullback b f).Opens)
+    (hb : b default = y) (Z : (Limits.pullback b f).Opens)
     (hZ : ∀ z : Z, ∃ x ∈ s,
       (Z.ι ≫ pullback.snd b f) z = f.fiberι y x) :
     ∃ (l : Spec (.of K) ⟶ U.scheme)
-      (k : pullback b f ⟶ pullback f U.toBase) (J : Set I),
+      (k : Limits.pullback b f ⟶ Limits.pullback f U.toBase) (J : Set I),
       l ≫ U.toBase = b ∧ l default = U.point ∧
       k ≫ pullback.fst f U.toBase = pullback.snd b f ∧
       k ≫ pullback.snd f U.toBase = pullback.fst b f ≫ l ∧
       Z = ⨆ i ∈ J, k ⁻¹ᵁ D i := by
   obtain ⟨l, hl, hlu⟩ := Scheme.exists_fac_of_etale_of_isSepClosed U.toBase b
     U.point (U.map_point.trans hb.symm)
-  let k : pullback b f ⟶ pullback f U.toBase :=
+  let k : Limits.pullback b f ⟶ Limits.pullback f U.toBase :=
     pullback.lift (pullback.snd b f) (pullback.fst b f ≫ l) (by
       rw [Category.assoc, hl, pullback.condition])
   have hkfst : k ≫ pullback.fst f U.toBase = pullback.snd b f :=
@@ -310,11 +311,11 @@ theorem exists_subset_of_etale_decomposition
     exact (IsPullback.of_hasPullback b f).flip
   have hlpoint (t : Spec (.of K)) : l t = U.point :=
     (congrArg l (Subsingleton.elim t default)).trans hlu
-  have hZcover : (Z : Set (pullback b f : Scheme.{u})) ⊆
-      ⋃ i, ((k ⁻¹ᵁ D i : (pullback b f).Opens) : Set (pullback b f : Scheme.{u})) := by
+  have hZcover : (Z : Set (Limits.pullback b f : Scheme.{u})) ⊆
+      ⋃ i, ((k ⁻¹ᵁ D i : (Limits.pullback b f).Opens) : Set (Limits.pullback b f : Scheme.{u})) := by
     intro z hz
-    have hmem : k z ∈ (W : Set (pullback f U.toBase : Scheme.{u})) ∪
-        ⋃ i, (D i : Set (pullback f U.toBase : Scheme.{u})) := by rw [hcover]; trivial
+    have hmem : k z ∈ (W : Set (Limits.pullback f U.toBase : Scheme.{u})) ∪
+        ⋃ i, (D i : Set (Limits.pullback f U.toBase : Scheme.{u})) := by rw [hcover]; trivial
     rcases hmem with hw | hd
     · obtain ⟨x, hx, hzx⟩ := hZ ⟨z, hz⟩
       have hwpoint : (W.ι ≫ pullback.snd f U.toBase) ⟨k z, hw⟩ = U.point := by
@@ -334,3 +335,4 @@ theorem exists_subset_of_etale_decomposition
 end AlgebraicGeometry.FinitePartChart
 
 end
+end Stacks

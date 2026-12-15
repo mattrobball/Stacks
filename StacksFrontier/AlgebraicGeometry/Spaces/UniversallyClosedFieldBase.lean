@@ -88,17 +88,19 @@ likewise `_root_.PrimeSpectrum.basicOpen` is written out because `AlgebraicGeome
 * [Stacks Project, Tag 03HI](https://stacks.math.columbia.edu/tag/03HI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A polynomial algebra over a field of the site stays in the site -/
 
@@ -110,8 +112,8 @@ By Stacks 000P the size of a spectrum is the maximum of `ℵ₀` and the cardina
 and `#K[a_i ; i ∈ I] ≤ max {#K, #I, ℵ₀}`, so the conclusion is a maximum of three cardinals
 each below the cutoff. -/
 theorem contains_Spec_mvPolynomial {I K : Type u} [CommRing K]
-    (hK : B.Contains (Spec (CommRingCat.of K))) (hI : #I < B.cutoff) :
-    B.Contains (Spec (CommRingCat.of (MvPolynomial I K))) := by
+    (hK : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K))) (hI : #I < B.cutoff) :
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial I K))) := by
   have hK' : max ℵ₀ #K < B.cutoff := (Scheme.size_Spec (CommRingCat.of K)).symm.trans_lt hK
   exact (Scheme.size_Spec (CommRingCat.of (MvPolynomial I K))).trans_lt <|
     (max_le_max le_rfl MvPolynomial.cardinalMk_le_max).trans_lt <| max_lt B.aleph0_lt_cutoff
@@ -133,7 +135,7 @@ theorem exists_isCompact_isOpen_cover_points
     ∃ (I : Type u) (O : I → Set (points B S hS F)), #I < B.cutoff ∧
       (∀ i, IsOpen (O i)) ∧ (∀ i, IsCompact (O i)) ∧ ⋃ i, O i = Set.univ := by
   obtain ⟨U, f, hsurj, hetale⟩ := hF.exists_atlas
-  let X : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj U
+  let X : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj U
   let e := schemePointsHomeomorph B S hS U
   refine ⟨X.affineOpens,
     fun i => pointsMap B S hS (yoneda.obj U) f '' (e ⁻¹' (i.val : Set X)),
@@ -144,7 +146,7 @@ theorem exists_isCompact_isOpen_cover_points
     Set.eq_univ_of_univ_subset fun y _ => ?_⟩
   obtain ⟨w, rfl⟩ := (presheafSurjective_iff_isSurjective_yoneda B S hS F hF U f).1 hsurj y
   refine Set.mem_iUnion.2 ⟨⟨(X.affineCover.f (X.affineCover.idx (e w))).opensRange,
-    isAffineOpen_opensRange _⟩, ⟨w, ?_, rfl⟩⟩
+    AlgebraicGeometry.isAffineOpen_opensRange _⟩, ⟨w, ?_, rfl⟩⟩
   simpa using X.affineCover.covers (e w)
 
 /-! ### The case of a one-point base -/
@@ -186,8 +188,8 @@ remaining variables to zero would, by Tag 03H4, lift to a point of `Z` above `t'
 contradicting `D(g)` missing the image. Hence finitely many `W_i` cover `|W|`. -/
 theorem compactSpace_points_of_universallyClosed_of_subsingleton_base
     (V : BigFppfOver B S hS) (K : Type u) [Field K]
-    (hK : B.Contains (Spec (CommRingCat.of K)))
-    (c : Spec (CommRingCat.of K) ⟶ (BigFppfOver.toScheme B S hS).obj V)
+    (hK : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)))
+    (c : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ (BigFppfOver.toScheme B S hS).obj V)
     (hVsub : Subsingleton (points B S hS (yoneda.obj V)))
     {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     (_hV : IsAlgebraicSpace B S hS (yoneda.obj V)) (h : W ⟶ yoneda.obj V)
@@ -198,7 +200,7 @@ theorem compactSpace_points_of_universallyClosed_of_subsingleton_base
     exists_isCompact_isOpen_cover_points B S hS hW
   let a : B.inclusion.obj (B.obj (contains_Spec_mvPolynomial B hK hIcard)) ⟶
       B.inclusion.obj V.left :=
-    Spec.map (CommRingCat.ofHom (MvPolynomial.C (R := K) (σ := I))) ≫ c
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C (R := K) (σ := I))) ≫ c
   let T : BigFppfOver B S hS := Over.mk ((B.inclusion.preimage a) ≫ V.hom)
   let q : T ⟶ V := Over.homMk (B.inclusion.preimage a)
   let e := schemePointsHomeomorph B S hS T
@@ -221,7 +223,7 @@ theorem compactSpace_points_of_universallyClosed_of_subsingleton_base
     ⟨Zimgᶜ, (e.isClosedMap _ (hfT Zs hZs)).isOpen_compl⟩
   let ψ : MvPolynomial I K →ₐ[K] K := MvPolynomial.aeval (fun _ => 1)
   let t : (BigFppfOver.toScheme B S hS).obj T :=
-    Spec.map (CommRingCat.ofHom ψ.toRingHom) default
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) default
   have ht : ∀ i, t ∈ Ti i := fun i => show ψ (.X i) ≠ 0 by simp [ψ]
   have htZc : t ∈ Zc := by
     rintro ⟨y, ⟨z, hzZs, rfl⟩, hzt⟩
@@ -247,3 +249,4 @@ theorem compactSpace_points_of_universallyClosed_of_subsingleton_base
 end AlgebraicGeometry.Space
 
 end
+end Stacks

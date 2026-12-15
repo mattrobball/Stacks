@@ -74,9 +74,10 @@ latter needs no sheafification hypothesis at all.
 * [Stacks Project, Tag 04TS](https://stacks.math.columbia.edu/tag/04TS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe t v₃ v₂ v₁ u₃ u₂ u₁ v u
 
@@ -121,12 +122,13 @@ site, so this is `CategoryTheory.GrothendieckTopology.essImage_uliftYoneda_iff`.
 theorem Sheaf.essImage_sheafifiedYoneda_iff [J.Subcanonical]
     [HasWeakSheafify J (Type max u v)] (F : Sheaf J (Type max u v)) :
     (Sheaf.sheafifiedYoneda J).essImage F ↔ F.obj.IsRepresentable := by
-  rw [← J.essImage_uliftYoneda_iff F,
+  rw [← (GrothendieckTopology.essImage_uliftYoneda_iff J F),
     Functor.essImage_eq_of_natIso (Sheaf.sheafifiedYonedaIsoUliftYoneda' J)]
 
 /-! ### Effective descent data for sheaves of large sets -/
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {ι : Type t} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
 
@@ -155,8 +157,8 @@ theorem effectiveDescentDataSheafified_toDescentData_iff [J.Subcanonical]
         (((J.pseudofunctorOver (Type max u v)).toDescentData f).obj G) ↔
       G.obj.IsRepresentable :=
   have := isEquivalence_toDescentData_pseudofunctorOver J (Type max u v) f hf
-  ((Functor.FullyFaithful.ofFullyFaithful
-      ((J.pseudofunctorOver (Type max u v)).toDescentData f)).essImage_comp_iff _ G).trans
+  ((Functor.FullyFaithful.essImage_comp_iff (Functor.FullyFaithful.ofFullyFaithful
+      ((J.pseudofunctorOver (Type max u v)).toDescentData f)) _ G)).trans
     (Sheaf.essImage_sheafifiedYoneda_iff (J.over S) G)
 
 end GrothendieckTopology
@@ -164,3 +166,4 @@ end GrothendieckTopology
 end CategoryTheory
 
 end
+end Stacks

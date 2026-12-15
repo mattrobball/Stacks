@@ -53,9 +53,10 @@ why `a + b = a * b` holds by `rfl`.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -268,3 +269,4 @@ end ProjectiveGradedAlgebra
 end Deformation.Examples
 
 end
+end Stacks

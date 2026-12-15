@@ -37,38 +37,40 @@ global instance.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The Fourier-Mukai functor commutes with the comparison of models.** For a kernel `K` at the
 standard model, `Φ_K` followed by the comparison `e_Y` of the two models of `D(𝒪_Y)` is the
 comparison `e_X` followed by the Fourier-Mukai functor of `e K` at the locally small model. -/
 def fourierMukaiModelEquivIso
-    (K : @DerivedCategory (pullback f g).Modules _ _ (HasDerivedCategory.standard _)) :
+    (K : @DerivedCategory (Limits.pullback f g).Modules _ _ (HasDerivedCategory.standard _)) :
     fourierMukai f g K ⋙ (Scheme.Modules.derivedModelEquiv Y).functor ≅
       (Scheme.Modules.derivedModelEquiv X).functor ⋙
         Stacks.Duality.derivedPullback (pullback.fst f g) ⋙
-          (Stacks.Duality.derivedTensor (pullback f g)).flip.obj
-            ((Scheme.Modules.derivedModelEquiv (pullback f g)).functor.obj K) ⋙
+          (Stacks.Duality.derivedTensor (Limits.pullback f g)).flip.obj
+            ((Scheme.Modules.derivedModelEquiv (Limits.pullback f g)).functor.obj K) ⋙
           Stacks.Duality.derivedPushforward (pullback.snd f g) := by
-  let eP := Scheme.Modules.derivedModelEquiv (pullback f g)
-  let τ := Scheme.Modules.derivedTensorProductFunctorStandardIso (pullback f g)
-  let T : @DerivedCategory (pullback f g).Modules _ _ (HasDerivedCategory.standard _) ⥤
-      @DerivedCategory (pullback f g).Modules _ _ (HasDerivedCategory.standard _) :=
-    (@Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor _ _ _ (pullback f g).sheaf _ _
+  let eP := Scheme.Modules.derivedModelEquiv (Limits.pullback f g)
+  let τ := Scheme.Modules.derivedTensorProductFunctorStandardIso (Limits.pullback f g)
+  let T : @DerivedCategory (Limits.pullback f g).Modules _ _ (HasDerivedCategory.standard _) ⥤
+      @DerivedCategory (Limits.pullback f g).Modules _ _ (HasDerivedCategory.standard _) :=
+    (@Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor _ _ _ (Limits.pullback f g).sheaf _ _
       (HasDerivedCategory.standard _) _ _ _).flip.obj K
   let eT : T ⋙ eP.functor ≅ eP.functor ⋙
-      (Stacks.Duality.derivedTensor (pullback f g)).flip.obj (eP.functor.obj K) :=
+      (Stacks.Duality.derivedTensor (Limits.pullback f g)).flip.obj (eP.functor.obj K) :=
     NatIso.ofComponents (fun A => (τ.app A).app K)
       (fun {A A'} φ => NatTrans.congr_app (τ.hom.naturality φ) K)
   exact Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (Functor.associator _ _ _ ≪≫
@@ -81,7 +83,7 @@ def fourierMukaiModelEquivIso
       (StacksDraft.DerivedModel.schemeDerivedPullbackStandardModelEquivIso (pullback.fst f g)) _ ≪≫
     Functor.associator _ _ _
 
-variable [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y]
+variable [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace Y]
 
 /-- **The Fourier-Mukai functor on `D_QCoh` commutes with the comparison of models.** For a
 kernel `K` with quasi-coherent cohomology at the standard model, the restriction
@@ -89,26 +91,26 @@ kernel `K` with quasi-coherent cohomology at the standard model, the restriction
 `D_QCoh(𝒪_Y)` is the comparison for `X` followed by the Fourier-Mukai transform
 `Stacks.Duality.fourierMukaiLocallySmall` of the transported kernel. -/
 def quasiCoherentFourierMukaiModelEquivIso
-    (K : @DerivedCategory (pullback f g).Modules _ _ (HasDerivedCategory.standard _))
-    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (pullback f g).Modules _ _
+    (K : @DerivedCategory (Limits.pullback f g).Modules _ _ (HasDerivedCategory.standard _))
+    (hK : ∀ j : ℤ, ((@DerivedCategory.homologyFunctor (Limits.pullback f g).Modules _ _
       (HasDerivedCategory.standard _) j).obj K).IsQuasicoherent) :
     quasiCoherentFourierMukai f g K hK ⋙
         (Stacks.Duality.StandardModel.quasiCoherentModelEquiv Y).functor ≅
       (Stacks.Duality.StandardModel.quasiCoherentModelEquiv X).functor ⋙
         Stacks.Duality.fourierMukaiLocallySmall f g
-          ((Stacks.Duality.StandardModel.quasiCoherentModelEquiv (pullback f g)).functor.obj
+          ((Stacks.Duality.StandardModel.quasiCoherentModelEquiv (Limits.pullback f g)).functor.obj
             ⟨K, hK⟩) := by
-  let KL := (Stacks.Duality.StandardModel.quasiCoherentModelEquiv (pullback f g)).functor.obj
+  let KL := (Stacks.Duality.StandardModel.quasiCoherentModelEquiv (Limits.pullback f g)).functor.obj
     ⟨K, hK⟩
   let Φ' : Stacks.Duality.quasiCoherentDerivedCategory X ⥤
       Stacks.Duality.quasiCoherentDerivedCategory Y :=
     Stacks.Duality.quasiCoherentDerivedPullback' (pullback.fst f g) ⋙
-      (Stacks.Duality.quasiCoherentDerivedTensor (pullback f g)).flip.obj KL ⋙
+      (Stacks.Duality.quasiCoherentDerivedTensor (Limits.pullback f g)).flip.obj KL ⋙
       Stacks.Duality.quasiCoherentDerivedPushforward (pullback.snd f g)
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)
-  let tL : (Stacks.Duality.quasiCoherentDerivedTensor (pullback f g)).flip.obj KL ⋙
+  let tL : (Stacks.Duality.quasiCoherentDerivedTensor (Limits.pullback f g)).flip.obj KL ⋙
         ObjectProperty.ι _ ≅
-      ObjectProperty.ι _ ⋙ (Stacks.Duality.derivedTensor (pullback f g)).flip.obj KL.obj :=
+      ObjectProperty.ι _ ⋙ (Stacks.Duality.derivedTensor (Limits.pullback f g)).flip.obj KL.obj :=
     NatIso.ofComponents (fun _ => Iso.refl _) (fun φ => by
       simp only [Functor.comp_map, ObjectProperty.ι_map, Functor.flip_obj_map,
         Stacks.Duality.quasiCoherentDerivedTensor_map_app_hom, Iso.refl_hom]
@@ -126,9 +128,10 @@ def quasiCoherentFourierMukaiModelEquivIso
   let iso₂ : Φ' ≅ Stacks.Duality.fourierMukaiLocallySmall f g KL :=
     Functor.isoWhiskerLeft _ (Functor.isoWhiskerRight
       (((flipFunctor _ _ _).mapIso
-        (Stacks.Duality.quasiCoherentDerivedTensorIsoCurriedTensor (pullback f g))).app KL) _)
+        (Stacks.Duality.quasiCoherentDerivedTensorIsoCurriedTensor (Limits.pullback f g))).app KL) _)
   exact iso₁ ≪≫ Functor.isoWhiskerLeft _ iso₂
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,18 +39,20 @@ an isomorphism along an étale `h`.
 * `AlgebraicGeometry.Space.DescentStratum.descendsAlong_of_forall_chart`: étale locality on `Y`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentStratum
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Two local criteria -/
 
@@ -94,8 +96,8 @@ theorem isIso_ofIsoFree_π {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} {M : _root_.SheafOfModules.{u} R} {I : Type u}
     [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (e : _root_.SheafOfModules.free I ≅ M) :
-    IsIso (_root_.SheafOfModules.GeneratingSections.ofIsoFree e).π := by
-  rw [_root_.SheafOfModules.GeneratingSections.ofIsoFree_π]
+    IsIso (Stacks.SheafOfModules.GeneratingSections.ofIsoFree e).π := by
+  rw [Stacks.SheafOfModules.GeneratingSections.ofIsoFree_π]
   exact Iso.isIso_hom e
 
 /-- **The chart criterion for finite local freeness.** A module on an algebraic space is finite
@@ -282,3 +284,4 @@ theorem descendsAlong_of_forall_chart {X Y : AlgebraicSpaces B S hS} (p : X ⟶ 
 end AlgebraicGeometry.Space.DescentStratum
 
 end
+end Stacks

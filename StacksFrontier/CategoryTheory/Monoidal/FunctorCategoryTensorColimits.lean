@@ -39,43 +39,46 @@ and the colimits of `J ⥤ D` are computed objectwise, so:
   `tensorRight` analogues: the same for colimits of a given size and for finite coproducts.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w w' v₁ u₁ v₂ u₂ u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits MonoidalCategory
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
-variable {J : Type u₁} [Category.{v₁} J] {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
+variable {J : Type u₁} [CategoryTheory.Category.{v₁} J] {D : Type u₂} [CategoryTheory.Category.{v₂} D] [CategoryTheory.MonoidalCategory D]
 
 /-- **The pointwise monoidal structure on `J ⥤ D` is preadditive** whenever that of `D` is. -/
-instance Monoidal.functorCategoryMonoidalPreadditive [Preadditive D] [MonoidalPreadditive D] :
-    MonoidalPreadditive (J ⥤ D) where
-  whiskerLeft_zero := by intros; ext; exact MonoidalPreadditive.whiskerLeft_zero
-  zero_whiskerRight := by intros; ext; exact MonoidalPreadditive.zero_whiskerRight
-  whiskerLeft_add _ _ := by ext; exact MonoidalPreadditive.whiskerLeft_add _ _
-  add_whiskerRight _ _ := by ext; exact MonoidalPreadditive.add_whiskerRight _ _
+instance Monoidal.functorCategoryMonoidalPreadditive [CategoryTheory.Preadditive D] [CategoryTheory.MonoidalPreadditive D] :
+    CategoryTheory.MonoidalPreadditive (J ⥤ D) where
+  whiskerLeft_zero := by intros; ext; exact CategoryTheory.MonoidalPreadditive.whiskerLeft_zero
+  zero_whiskerRight := by intros; ext; exact CategoryTheory.MonoidalPreadditive.zero_whiskerRight
+  whiskerLeft_add _ _ := by ext; exact CategoryTheory.MonoidalPreadditive.whiskerLeft_add _ _
+  add_whiskerRight _ _ := by ext; exact CategoryTheory.MonoidalPreadditive.add_whiskerRight _ _
 
 namespace Monoidal.FunctorCategory
+open scoped _root_.CategoryTheory.Monoidal _root_.CategoryTheory.Monoidal.FunctorCategory
 
 /-- Evaluating `F ⊗ -` at `k : J` is the same as tensoring with `F.obj k` after evaluating
 at `k`. -/
 @[simps!]
 def tensorLeftCompEvaluation (F : J ⥤ D) (k : J) :
-    tensorLeft F ⋙ (evaluation J D).obj k ≅ (evaluation J D).obj k ⋙ tensorLeft (F.obj k) :=
-  NatIso.ofComponents fun _ ↦ Iso.refl _
+    tensorLeft F ⋙ (CategoryTheory.evaluation J D).obj k ≅ (CategoryTheory.evaluation J D).obj k ⋙ tensorLeft (F.obj k) :=
+  CategoryTheory.NatIso.ofComponents fun _ ↦ CategoryTheory.Iso.refl _
 
 /-- Evaluating `- ⊗ F` at `k : J` is the same as tensoring with `F.obj k` after evaluating
 at `k`. -/
 @[simps!]
 def tensorRightCompEvaluation (F : J ⥤ D) (k : J) :
-    tensorRight F ⋙ (evaluation J D).obj k ≅ (evaluation J D).obj k ⋙ tensorRight (F.obj k) :=
-  NatIso.ofComponents fun _ ↦ Iso.refl _
+    tensorRight F ⋙ (CategoryTheory.evaluation J D).obj k ≅ (CategoryTheory.evaluation J D).obj k ⋙ tensorRight (F.obj k) :=
+  CategoryTheory.NatIso.ofComponents fun _ ↦ CategoryTheory.Iso.refl _
 
 section
 
-variable (K : Type w) [Category.{w'} K]
+variable (K : Type w) [CategoryTheory.Category.{w'} K]
 
 /-- **Tensoring on the left in `J ⥤ D` preserves colimits of shape `K`** as soon as tensoring
 on the left in `D` does and `D` has those colimits. -/
@@ -133,43 +136,43 @@ section Examples
 
 variable (I : Type u) [AddMonoid I]
 
-example [Preadditive D] [MonoidalPreadditive D] : (curriedTensor (J ⥤ D)).Additive :=
+example [CategoryTheory.Preadditive D] [CategoryTheory.MonoidalPreadditive D] : (curriedTensor (J ⥤ D)).Additive :=
   inferInstance
 
-example [Preadditive D] [MonoidalPreadditive D] (F : J ⥤ D) :
+example [CategoryTheory.Preadditive D] [CategoryTheory.MonoidalPreadditive D] (F : J ⥤ D) :
     ((curriedTensor (J ⥤ D)).obj F).Additive :=
   inferInstance
 
-example [HasCoproducts.{u} D] (X₁ X₂ : GradedObject I (J ⥤ D)) :
-    GradedObject.HasTensor X₁ X₂ :=
+example [HasCoproducts.{u} D] (X₁ X₂ : CategoryTheory.GradedObject I (J ⥤ D)) :
+    CategoryTheory.GradedObject.HasTensor X₁ X₂ :=
   inferInstance
 
 example [HasColimitsOfSize.{u, u} D]
     [∀ X : D, PreservesColimitsOfSize.{u, u} (tensorRight X)]
-    (X₁ X₂ X₃ : GradedObject I (J ⥤ D)) :
-    GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃ :=
+    (X₁ X₂ X₃ : CategoryTheory.GradedObject I (J ⥤ D)) :
+    CategoryTheory.GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃ :=
   inferInstance
 
 example [HasColimitsOfSize.{u, u} D]
     [∀ X : D, PreservesColimitsOfSize.{u, u} (tensorLeft X)]
-    (X₁ X₂ X₃ : GradedObject I (J ⥤ D)) :
-    GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃ :=
+    (X₁ X₂ X₃ : CategoryTheory.GradedObject I (J ⥤ D)) :
+    CategoryTheory.GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃ :=
   inferInstance
 
 example [HasColimitsOfSize.{u, u} D]
     [∀ X : D, PreservesColimitsOfSize.{u, u} (tensorLeft X)]
-    (X₁ X₂ X₃ X₄ : GradedObject I (J ⥤ D)) :
-    GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄ :=
+    (X₁ X₂ X₃ X₄ : CategoryTheory.GradedObject I (J ⥤ D)) :
+    CategoryTheory.GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄ :=
   inferInstance
 
-example [HasInitial D] [∀ X : D, PreservesColimitsOfShape (Discrete PEmpty.{1}) (tensorLeft X)]
+example [HasInitial D] [∀ X : D, PreservesColimitsOfShape (CategoryTheory.Discrete PEmpty.{1}) (tensorLeft X)]
     (F : J ⥤ D) :
-    PreservesColimit (Functor.empty.{0} (J ⥤ D)) ((curriedTensor (J ⥤ D)).obj F) :=
+    PreservesColimit (CategoryTheory.Functor.empty.{0} (J ⥤ D)) ((curriedTensor (J ⥤ D)).obj F) :=
   inferInstance
 
-example [HasInitial D] [∀ X : D, PreservesColimitsOfShape (Discrete PEmpty.{1}) (tensorRight X)]
+example [HasInitial D] [∀ X : D, PreservesColimitsOfShape (CategoryTheory.Discrete PEmpty.{1}) (tensorRight X)]
     (F : J ⥤ D) :
-    PreservesColimit (Functor.empty.{0} (J ⥤ D)) ((curriedTensor (J ⥤ D)).flip.obj F) :=
+    PreservesColimit (CategoryTheory.Functor.empty.{0} (J ⥤ D)) ((curriedTensor (J ⥤ D)).flip.obj F) :=
   inferInstance
 
 end Examples
@@ -177,3 +180,4 @@ end Examples
 end CategoryTheory
 
 end
+end Stacks

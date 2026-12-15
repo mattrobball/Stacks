@@ -84,8 +84,8 @@ theorem mem_range_reducedUnion_of_notMem_range_inter
 on `T₁ ⟶ W_∞ ⟶ W` and on `T₂ ⟶ W_∞ ⟶ W`, then `Q₁ ⊗^L Q₂` restricts to zero on the reduced
 closed subscheme of `W_∞` on `T₁ ∪ T₂`. -/
 theorem isZero_derivedPullback_reducedUnion_derivedTensor {Q₁ Q₂ : DerivedCategory W.Modules}
-    (perfect₁ : RingedSpace.IsPerfect.{u, u + 1} Q₁)
-    (perfect₂ : RingedSpace.IsPerfect.{u, u + 1} Q₂)
+    (perfect₁ : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} Q₁)
+    (perfect₂ : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} Q₂)
     (hzero₁ : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (t₁ ≫ modificationInclusionAtInfinity f b).toLRSHom.toShHom).obj Q₁))
     (hzero₂ : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback

@@ -198,15 +198,15 @@ theorem pstalkHom_whiskerLeft_surjective (A : PresheafOfModulesOfCommRing.{u} X.
 
 /-- **The sheafification unit is bijective on stalks.** -/
 theorem pstalkHom_toSheafify_bijective (P : PresheafOfModulesOfCommRing.{u} X.presheaf) (x : X) :
-    Function.Bijective (pstalkHom (toSheafify X.presheaf (hStruct X) P) x) := by
+    Function.Bijective (pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P) x) := by
   have h1 : (PresheafOfModules.toPresheaf (structureRingPresheaf X.presheaf)).map
-      (toSheafify X.presheaf (hStruct X) P) =
+      (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P) =
       CategoryTheory.toSheafify (Opens.grothendieckTopology ↥X) P.presheaf :=
     PresheafOfModules.toPresheaf_map_sheafificationAdjunction_unit_app
       (𝟙 (structureSheaf X.presheaf (hStruct X)).obj) P
   have hiso : IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map
       ((PresheafOfModules.toPresheaf (structureRingPresheaf X.presheaf)).map
-        (toSheafify X.presheaf (hStruct X) P))) := by
+        (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P))) := by
     rw [h1]
     exact TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso x Ab.{u} P.presheaf
   exact ConcreteCategory.bijective_of_isIso _
@@ -223,21 +223,21 @@ theorem surjective_pstalkHom_sheafify_map
     {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf} (φ : P ⟶ Q) (x : X)
     (h : Function.Surjective (pstalkHom φ x)) :
     Function.Surjective
-      (pstalkHom ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x) := by
-  have hnat : φ ≫ toSheafify X.presheaf (hStruct X) Q =
-      toSheafify X.presheaf (hStruct X) P ≫
-        (forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ) :=
+      (pstalkHom ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x) := by
+  have hnat : φ ≫ SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q =
+      SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P ≫
+        (forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ) :=
     (sheafifyAdjunction X.presheaf (hStruct X)).unit.naturality φ
   intro z
   obtain ⟨w, hw⟩ := (pstalkHom_toSheafify_bijective Q x).2 z
   obtain ⟨v, hv⟩ := h w
-  refine ⟨pstalkHom (toSheafify X.presheaf (hStruct X) P) x v, ?_⟩
+  refine ⟨pstalkHom (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P) x v, ?_⟩
   have e := congrArg
-    (fun ψ : P ⟶ (forgetFun X).obj ((sheafify X.presheaf (hStruct X)).obj Q) =>
+    (fun ψ : P ⟶ (forgetFun X).obj ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj Q) =>
       pstalkHom ψ x v) hnat
-  have l := pstalkHom_comp φ (toSheafify X.presheaf (hStruct X) Q) x v
-  have r := pstalkHom_comp (toSheafify X.presheaf (hStruct X) P)
-    ((forgetFun X).map ((sheafify X.presheaf (hStruct X)).map φ)) x v
+  have l := pstalkHom_comp φ (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) Q) x v
+  have r := pstalkHom_comp (SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X) P)
+    ((forgetFun X).map ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ)) x v
   rw [← r, ← e, l, hv, hw]
 
 /-! ### Surjectivity on stalks for modules on a scheme -/
@@ -312,9 +312,9 @@ theorem surjStalk_congr {M N : X.Modules} {φ ψ : M ⟶ N} (h : φ = ψ) {x : X
 /-- **Sheafification preserves surjectivity on stalks**, in the `Scheme.Modules` spelling. -/
 theorem surjStalk_sheafify_map {P Q : PresheafOfModulesOfCommRing.{u} X.presheaf} (φ : P ⟶ Q)
     (x : X) (h : Function.Surjective (pstalkHom φ x)) :
-    SurjStalk (M := (sheafify X.presheaf (hStruct X)).obj P)
-      (N := (sheafify X.presheaf (hStruct X)).obj Q)
-      ((sheafify X.presheaf (hStruct X)).map φ) x :=
+    SurjStalk (M := (SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj P)
+      (N := (SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).obj Q)
+      ((SheafOfModules.TensorSheafification.sheafify X.presheaf (hStruct X)).map φ) x :=
   surjective_pstalkHom_sheafify_map φ x h
 
 /-- **Sheafification preserves surjectivity on stalks**, for the sealed sheafification

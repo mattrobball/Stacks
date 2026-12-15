@@ -71,13 +71,15 @@ free module and section on `X` and assume the first conclusion coefficientwise, 
 * [Stacks Project, Tag 02QG](https://stacks.math.columbia.edu/tag/02QG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -606,3 +608,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

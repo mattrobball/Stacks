@@ -44,11 +44,13 @@ whose composites are transition maps.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe m u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -149,13 +151,13 @@ theorem isIso_roundTripDerivedCounit_app (K : derivedCategory.{u, m, m} A) (hK :
   have hε : QuasiIso ((roundTripCounit φ₁ φ₂ η hη).app P).toHomologicalComplex := by
     refine quasiIso_of_forall_quasiIso_sectionMap _ fun U => ?_
     rw [sectionMap_roundTripCounit]
-    have : QuasiIso ((_root_.DifferentialGradedModule.forgetToCochainComplex
+    have : QuasiIso ((Stacks.DifferentialGradedModule.forgetToCochainComplex
         (A.sectionAlgebra U)).map ((roundTripSystemHom φ₁ φ₂ η hη P).app U)) :=
       quasiIso_roundTripSections φ₁ φ₂ η hη P U (hs _) hQC
-    have h : QuasiIso ((_root_.DifferentialGradedModule.forgetToCochainComplex
+    have h : QuasiIso ((Stacks.DifferentialGradedModule.forgetToCochainComplex
         (A.sectionAlgebra U)).map
           ((pullbackSystem φ₂ ((pullbackFunctor φ₁).obj P)).sectionsIso U).hom ≫
-        (_root_.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).map
+        (Stacks.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).map
           ((roundTripSystemHom φ₁ φ₂ η hη P).app U)) := inferInstance
     rw [← Functor.map_comp] at h
     exact h
@@ -238,3 +240,4 @@ def chaoticQCEquivalence (η₁ : F₂.op ⋙ F₁.op ⟶ 𝟭 Cᵒᵖ)
   rfl
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

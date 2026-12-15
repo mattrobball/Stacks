@@ -48,9 +48,10 @@ through `Stacks.Morphisms.IsFiniteLocallyFree.flat` and
 * [Stacks Project, Tag 02W8](https://stacks.math.columbia.edu/tag/02W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids Stacks.Morphisms
 
 noncomputable section
@@ -58,8 +59,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The map on underlying schemes of a product of two morphisms in `Over S`, conjugated into
 the literal fibre products. -/
@@ -78,7 +80,7 @@ lemma prodMap_left_eq_pullbackMap {A B C D : Over S} (p : A ⟶ C) (r : B ⟶ D)
 /-- A property of morphisms of schemes stable under base change and composition holds of the
 map on underlying schemes of a product of two morphisms of `Over S` as soon as it holds of
 both. -/
-lemma prodMap_left_mem {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+lemma prodMap_left_mem {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
     [P.IsStableUnderComposition] {A B C D : Over S} (p : A ⟶ C) (r : B ⟶ D)
     (hp : P p.left) (hr : P r.left) : P (prod.map p r).left := by
   have hmap : P (pullback.map A.hom B.hom C.hom D.hom p.left r.left (𝟙 S)
@@ -98,20 +100,20 @@ lemma prodMap_left_mem {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseCha
 variable {G : GroupoidScheme S} {Ub : Over S} (q : G.objects ⟶ Ub)
 
 /-- The morphism `U ×_S U ⟶ Ū ×_S Ū` induced by a surjective `q` is surjective. -/
-instance surjective_pairCover [Surjective q.left] : Surjective (pairCover q) :=
-  have : MorphismProperty.IsStableUnderComposition (@Surjective.{u}) :=
+instance surjective_pairCover [AlgebraicGeometry.Surjective q.left] : AlgebraicGeometry.Surjective (pairCover q) :=
+  have : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Surjective.{u}) :=
     ⟨fun _ _ hf hg ↦ by let := hf; let := hg; infer_instance⟩
-  prodMap_left_mem (P := @Surjective.{u}) q q inferInstance inferInstance
+  prodMap_left_mem (P := @AlgebraicGeometry.Surjective.{u}) q q inferInstance inferInstance
 
 /-- The morphism `U ×_S U ⟶ Ū ×_S Ū` induced by a finite locally free `q` is flat. -/
-instance flat_pairCover [IsFiniteLocallyFree q.left] : Flat (pairCover q) :=
-  have : Flat q.left := IsFiniteLocallyFree.flat q.left
-  prodMap_left_mem (P := @Flat.{u}) q q inferInstance inferInstance
+instance flat_pairCover [IsFiniteLocallyFree q.left] : AlgebraicGeometry.Flat (pairCover q) :=
+  have : AlgebraicGeometry.Flat q.left := IsFiniteLocallyFree.flat q.left
+  prodMap_left_mem (P := @AlgebraicGeometry.Flat.{u}) q q inferInstance inferInstance
 
 /-- The morphism `U ×_S U ⟶ Ū ×_S Ū` induced by a finite locally free `q` is quasi-compact. -/
-instance quasiCompact_pairCover [IsFiniteLocallyFree q.left] : QuasiCompact (pairCover q) :=
-  have : IsFinite q.left := IsFiniteLocallyFree.isFinite q.left
-  prodMap_left_mem (P := @QuasiCompact.{u}) q q inferInstance inferInstance
+instance quasiCompact_pairCover [IsFiniteLocallyFree q.left] : AlgebraicGeometry.QuasiCompact (pairCover q) :=
+  have : AlgebraicGeometry.IsFinite q.left := IsFiniteLocallyFree.isFinite q.left
+  prodMap_left_mem (P := @AlgebraicGeometry.QuasiCompact.{u}) q q inferInstance inferInstance
 
 namespace GroupoidQuotientArrows
 
@@ -122,19 +124,19 @@ hypotheses of Tag 04S4: the covering `U ×_S U ⟶ Ū ×_S Ū` is surjective, fl
 because `q` is surjective and finite locally free, and the structure morphism of the datum is
 `j = (t, s)`, which the tag assumes separated, locally quasi-finite and locally of finite
 type. -/
-theorem isEffective_arrowsDescentDatum [Surjective q.left] [IsFiniteLocallyFree q.left]
-    (hsep : IsSeparated (groupoidPreRelation G).left)
-    (hqf : LocallyQuasiFinite (groupoidPreRelation G).left)
-    (hft : LocallyOfFiniteType (groupoidPreRelation G).left) :
+theorem isEffective_arrowsDescentDatum [AlgebraicGeometry.Surjective q.left] [IsFiniteLocallyFree q.left]
+    (hsep : AlgebraicGeometry.IsSeparated (groupoidPreRelation G).left)
+    (hqf : AlgebraicGeometry.LocallyQuasiFinite (groupoidPreRelation G).left)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (groupoidPreRelation G).left) :
     DescentData.IsEffective (K.arrowsDescentDatum q) :=
   DescentDatum.isEffective_of_isSeparated_of_locallyQuasiFinite (K.arrowsDescentDatum q)
     hsep hqf hft
 
 /-- **The arrow scheme descends.** -/
-theorem nonempty_descended_arrows [Surjective q.left] [IsFiniteLocallyFree q.left]
-    (hsep : IsSeparated (groupoidPreRelation G).left)
-    (hqf : LocallyQuasiFinite (groupoidPreRelation G).left)
-    (hft : LocallyOfFiniteType (groupoidPreRelation G).left) :
+theorem nonempty_descended_arrows [AlgebraicGeometry.Surjective q.left] [IsFiniteLocallyFree q.left]
+    (hsep : AlgebraicGeometry.IsSeparated (groupoidPreRelation G).left)
+    (hqf : AlgebraicGeometry.LocallyQuasiFinite (groupoidPreRelation G).left)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (groupoidPreRelation G).left) :
     Nonempty (K.arrowsDescentDatum q).Descended :=
   DescentDatum.nonempty_descended_of_isEffective
     (K.isEffective_arrowsDescentDatum q hsep hqf hft)
@@ -146,3 +148,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

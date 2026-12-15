@@ -38,37 +38,40 @@ epimorphism.
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y S : Scheme.{u}} (f : Y ⟶ X) (g : X ⟶ S) [IsFinite f] (hf : Syntomic f) (k : ℕ)
-  {ι : Type*} (I : ι → f.RelFramedOpen g) (hI : Opens.IsBasis (Set.range fun a => (I a).U))
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : X ⟶ S) [AlgebraicGeometry.IsFinite f] (hf : Syntomic f) (k : ℕ)
+  {ι : Type*} (I : ι → (RelFramedOpen f g)) (hI : Opens.IsBasis (Set.range fun a => (I a).U))
 
 /-- A section is the trace of `m` if their images under the sections equivalences have the
 corresponding local trace relation. -/
-private theorem relativeFormsTrace_app_eq_of_relLocalTrace_eq (i : f.RelFramedOpen g)
+private theorem relativeFormsTrace_app_eq_of_relLocalTrace_eq (i : (RelFramedOpen f g))
     (m : Γ(relativeDifferentialForms (f ≫ g) k, f ⁻¹ᵁ i.U))
     (ω : Γ(relativeDifferentialForms g k, i.U))
     (h : relLocalTrace i k (relativeFormsSectionsEquiv (f ≫ g) i.isAffineOpen_preimage
       i.isAffineOpen_W i.le_comp k m) =
         relativeFormsSectionsEquiv g i.isAffineOpen i.isAffineOpen_W i.le k ω) :
-    (f.relativeFormsTrace g hf k).app i.U m = ω :=
+    ((relativeFormsTrace f g hf k)).app i.U m = ω :=
   (relativeFormsSectionsEquiv g i.isAffineOpen i.isAffineOpen_W i.le k).injective
     ((relativeFormsSectionsEquiv_relativeFormsTrace_app k hf i m).trans h)
 
 include hI in
 /-- **The trace on relative forms vanishes as soon as it vanishes on a basis of framed charts.** -/
 theorem relativeFormsTrace_eq_zero_of_isBasis (h : ∀ a η, relLocalTrace (I a) k η = 0) :
-    f.relativeFormsTrace g hf k = 0 := by
+    (relativeFormsTrace f g hf k) = 0 := by
   have := AlgebraicGeometry.flat hf
   have := AlgebraicGeometry.locallyOfFinitePresentation hf
-  have hz : (0 : (Scheme.Modules.pushforward f).obj (relativeDifferentialForms (f ≫ g) k) ⟶
+  have hz : (0 : (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (relativeDifferentialForms (f ≫ g) k) ⟶
       relativeDifferentialForms g k).val = 0 := (SheafOfModules.forget _).map_zero _ _
   refine Stacks.BasisRestriction.moduleSheafHom_ext_onBasis _ _ (fun a => (I a).U) hI _ _
     fun a => ?_
@@ -81,13 +84,13 @@ include hI in
 /-- **The trace on relative forms is an epimorphism as soon as it is surjective on a basis of
 framed charts.** -/
 theorem epi_relativeFormsTrace_of_isBasis (h : ∀ a, Function.Surjective (relLocalTrace (I a) k)) :
-    Epi (f.relativeFormsTrace g hf k) := by
+    Epi ((relativeFormsTrace f g hf k)) := by
   have := AlgebraicGeometry.flat hf
   have := AlgebraicGeometry.locallyOfFinitePresentation hf
   refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _
     (Stacks.AlgebraicGeometry.MeromorphicConstantModule.isLocallySurjective_of_surjective_basis
       (B := fun a => (I a).U)
-      ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map (f.relativeFormsTrace g hf k).val)
+      ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map ((relativeFormsTrace f g hf k)).val)
       hI fun a ω => ?_)
   obtain ⟨η₀, hη₀⟩ :=
     h a (relativeFormsSectionsEquiv g (I a).isAffineOpen (I a).isAffineOpen_W (I a).le k ω)
@@ -97,14 +100,14 @@ theorem epi_relativeFormsTrace_of_isBasis (h : ∀ a, Function.Surjective (relLo
 
 end Scheme.Hom
 
-variable (S : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) (X : Over S)
-  (d : ℕ) [SmoothOfRelativeDimension d X.hom]
+variable (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) (X : Over S)
+  (d : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension d X.hom]
 
 /-- The framed charts of the relative Frobenius on which the trace on relative forms vanishes
 outside degree `d` and is surjective in degree `d`. -/
 abbrev GoodFrobeniusChart :=
   haveI := isFinite_relativeFrobenius S p hS X d
-  {i : (relativeFrobenius S p hS X).left.RelFramedOpen ((frobeniusTwist S p hS).obj X).hom //
+  {i : (AlgebraicGeometry.Scheme.Hom.RelFramedOpen (relativeFrobenius S p hS X).left ((frobeniusTwist S p hS).obj X).hom) //
     (∀ k ≠ d, ∀ η, Scheme.Hom.relLocalTrace i k η = 0) ∧ Function.Surjective
         (Scheme.Hom.relLocalTrace i d)}
 
@@ -131,12 +134,12 @@ relative dimension `d` of schemes in characteristic `p`. Then:
 @[stacks 0FW2, sga "5 XV 1.Proposition2" "Clause a), special case"]
 theorem relativeFrobenius_relativeFormsTrace :
     haveI := isFinite_relativeFrobenius S p hS X d
-    IsFinite (relativeFrobenius S p hS X).left ∧ Syntomic (relativeFrobenius S p hS X).left ∧
+    AlgebraicGeometry.IsFinite (relativeFrobenius S p hS X).left ∧ Syntomic (relativeFrobenius S p hS X).left ∧
       (relativeFrobenius S p hS X).left ≫ ((frobeniusTwist S p hS).obj X).hom = X.hom ∧
-      (∀ k ≠ d, (relativeFrobenius S p hS X).left.relativeFormsTrace
-          ((frobeniusTwist S p hS).obj X).hom (syntomic_relativeFrobenius S p hS X d) k = 0) ∧
-      Epi ((relativeFrobenius S p hS X).left.relativeFormsTrace
-          ((frobeniusTwist S p hS).obj X).hom (syntomic_relativeFrobenius S p hS X d) d) := by
+      (∀ k ≠ d, (AlgebraicGeometry.Scheme.Hom.relativeFormsTrace (relativeFrobenius S p hS X).left
+          ((frobeniusTwist S p hS).obj X).hom (syntomic_relativeFrobenius S p hS X d) k) = 0) ∧
+      Epi ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace (relativeFrobenius S p hS X).left
+          ((frobeniusTwist S p hS).obj X).hom (syntomic_relativeFrobenius S p hS X d) d)) := by
   have := isFinite_relativeFrobenius S p hS X d
   have hB := isBasis_range_goodFrobeniusChart S p hS X d
   exact ⟨isFinite_relativeFrobenius S p hS X d, syntomic_relativeFrobenius S p hS X d,
@@ -146,3 +149,4 @@ theorem relativeFrobenius_relativeFormsTrace :
     Scheme.Hom.epi_relativeFormsTrace_of_isBasis _ _ _ d _ hB fun i => i.property.2⟩
 
 end AlgebraicGeometry
+end Stacks

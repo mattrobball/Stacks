@@ -119,8 +119,8 @@ theorem hasGlobalPresentation_of_tensorIso (R : Sheaf J CommRingCat.{w})
           (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} A)).obj
           (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} B) :
         SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf R)))
-    (hA : A.HasGlobalPresentation) (hB : B.HasGlobalPresentation) :
-    M.HasGlobalPresentation := by
+    (hA : (HasGlobalPresentation A)) (hB : (HasGlobalPresentation B)) :
+    (HasGlobalPresentation M) := by
   classical
   obtain ⟨I, K, P, Q, ι, κ, hP, hQ, a, b, hab, hc⟩ := hA
   obtain ⟨I', K', P', Q', ι', κ', hP', hQ', a', b', hab', hc'⟩ := hB

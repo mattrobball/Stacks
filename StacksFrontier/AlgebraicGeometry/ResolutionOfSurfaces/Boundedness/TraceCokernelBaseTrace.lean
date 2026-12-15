@@ -96,11 +96,11 @@ This is the counit of `Rf_* ⊣ f^×` at `ω̃_A^•`, read in `D(A)` through Le
 (`standardLerayIso`) on the source and the unit of the derived Spec–Γ equivalence
 (`standardTildeGlobalSectionsUnitIso`) on the target. -/
 def baseTrace (ωA : DerivedCategory (ModuleCat.{u} A)) :
-    (derivedGlobalSectionsOver f).obj
-        ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj ⟶ ωA :=
+    (AlgebraicGeometry.derivedGlobalSectionsOver f).obj
+        ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj ⟶ ωA :=
   (standardLerayIso f (StandardModel.isQuasicoherent_homology_derivedPushforward f) _).hom ≫
-    (derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
-      (relativeDualizingComplexTrace f _ ((derivedTilde (CommRingCat.of A)).obj ωA)).hom ≫
+    (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).map
+      (relativeDualizingComplexTrace f _ ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).hom ≫
     (standardTildeGlobalSectionsUnitIso A ωA).inv
 
 omit [IsProper f] in
@@ -116,32 +116,32 @@ two ends with `RΓ(X, L)` and `ω_A^•`. -/
 theorem bijective_derivedGlobalSectionsOver_map_comp_baseTrace
     (ωA : DerivedCategory (ModuleCat.{u} A)) (L : quasiCoherentDerivedCategory X) :
     Function.Bijective (fun g : L.obj ⟶
-        ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj ↦
-      (derivedGlobalSectionsOver f).map g ≫ baseTrace f ωA) := by
-  have := StandardModel.derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
+        ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj ↦
+      (AlgebraicGeometry.derivedGlobalSectionsOver f).map g ≫ baseTrace f ωA) := by
+  have := AlgebraicGeometry.StandardModel.derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of A)
   set hpush := StandardModel.isQuasicoherent_homology_derivedPushforward f with hhp
-  set ωt := (derivedTilde (CommRingCat.of A)).obj ωA with hωt
-  set G := derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A))) with hG
+  set ωt := (AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA with hωt
+  set G := AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A))) with hG
   -- `e₁` lands in the Hom type of the statement, so that `convert` below meets one type: the
   -- Hom types of the standard model, a constructed localization, no longer unfold for `congr!`
   let e₁ : (L ⟶ (properRightAdjoint f).obj ωt) ≃
-      (L.obj ⟶ ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj) :=
+      (L.obj ⟶ ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj) :=
     (ObjectProperty.fullyFaithfulι (DerivedCategoryB.derivedCategoryB
       (A := X.Modules) (SheafOfModules.isQuasicoherent X.ringCatSheaf))).homEquiv
         (X := L) (Y := (properRightAdjoint f).obj ωt)
   let e₂ := relativeDualizingComplexHomEquiv f hpush ωt L
   let e₃ := (Functor.FullyFaithful.ofFullyFaithful
-    (derivedGlobalSectionsQuasicoherent (CommRingCat.of A))).homEquiv
+    (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A))).homEquiv
       (X := (quasiCoherentDerivedPushforward f hpush).obj L) (Y := ωt)
   let e₄ := Iso.homCongr (standardLerayIso f hpush L).symm
     (standardTildeGlobalSectionsUnitIso A ωA).symm
   have hbij := (e₁.symm.trans (e₂.trans (e₃.trans e₄))).bijective
   convert hbij using 1
   funext g
-  have hnat : (derivedGlobalSectionsOver f).map g ≫
+  have hnat : (AlgebraicGeometry.derivedGlobalSectionsOver f).map g ≫
         (standardLerayIso f hpush ((properRightAdjoint f).obj ωt)).hom =
       (standardLerayIso f hpush L).hom ≫ G.map ((derivedPushforward f).map g) :=
-    (derivedGlobalSectionsOverPushforwardIso f).hom.naturality g
+    (AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso f).hom.naturality g
   have hmc : G.map ((derivedPushforward f).map g ≫
         (relativeDualizingComplexTrace f hpush ωt).hom) =
       G.map ((derivedPushforward f).map g) ≫
@@ -161,12 +161,12 @@ theorem bijective_derivedGlobalSectionsOver_map_comp_baseTrace
         G.map ((relativeDualizingComplexTrace f hpush ωt).hom)) ≫
           (standardTildeGlobalSectionsUnitIso A ωA).inv :=
     (Category.assoc _ _ _).symm
-  calc (derivedGlobalSectionsOver f).map g ≫ baseTrace f ωA
-      = ((derivedGlobalSectionsOver f).map g ≫
+  calc (AlgebraicGeometry.derivedGlobalSectionsOver f).map g ≫ baseTrace f ωA
+      = ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g ≫
             (standardLerayIso f hpush ((properRightAdjoint f).obj ωt)).hom) ≫
           (G.map ((relativeDualizingComplexTrace f hpush ωt).hom) ≫
             (standardTildeGlobalSectionsUnitIso A ωA).inv) :=
-        (Category.assoc ((derivedGlobalSectionsOver f).map g)
+        (Category.assoc ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g)
           (standardLerayIso f hpush ((properRightAdjoint f).obj ωt)).hom
           (G.map ((relativeDualizingComplexTrace f hpush ωt).hom) ≫
             (standardTildeGlobalSectionsUnitIso A ωA).inv)).symm

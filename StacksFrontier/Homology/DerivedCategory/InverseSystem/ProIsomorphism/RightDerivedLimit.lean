@@ -22,11 +22,12 @@ pro-isomorphic (Tag 091B), and an inverse system is zero as a pro-object exactly
 -/
 
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory
+open _root_.CategoryTheory Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 namespace Rlim.Pro
 
@@ -38,7 +39,7 @@ noncomputable local instance : HasDerivedCategory Rlim.InvSystemAb.{u} :=
   HasDerivedCategory.standard _
 
 noncomputable local instance :
-    (lim : Functor Rlim.InvSystemAb.{u} Ab.{u}).Additive :=
+    (lim : CategoryTheory.Functor Rlim.InvSystemAb.{u} Ab.{u}).Additive :=
   Functor.additive_of_preserves_binary_products _
 /-- A morphism of derived inverse systems induces an isomorphism between its associated systems
 as pro-objects. The component equation records that the displayed natural transformation is the
@@ -56,7 +57,7 @@ public def IsProIsomorphismOnDerivedEvaluationSystems
 /-- The degreewise-homology criterion used to show that a functor on the derived category of
 inverse systems maps a morphism to an isomorphism. -/
 public abbrev MapsHomologyProIsomorphismsToIsomorphisms
-    (RF : Functor (DerivedCategory Rlim.InvSystemAb.{u}) (DerivedCategory Ab.{u})) : Prop :=
+    (RF : CategoryTheory.Functor (DerivedCategory Rlim.InvSystemAb.{u}) (DerivedCategory Ab.{u})) : Prop :=
   ∀ {E D : DerivedCategory Rlim.InvSystemAb.{u}} (f : E ⟶ D),
     (∀ p : ℤ,
       let H := DerivedCategory.homologyFunctor Rlim.InvSystemAb.{u} p
@@ -71,7 +72,7 @@ end
 
 section
 
-open CategoryTheory Limits Opposite ZeroObject
+open _root_.CategoryTheory Limits Opposite ZeroObject
 
 @[expose] public noncomputable section
 
@@ -244,7 +245,7 @@ public lemma lim_and_cokernel_isZero_of_proZero (A : ℕᵒᵖ ⥤ Ab.{v})
   exact ⟨hlim.of_iso (asIso (l A B (proMap (0 : A ⟶ B)))),
     hc.of_iso (asIso (r A B (proMap (0 : A ⟶ B))))⟩
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 noncomputable local instance : HasDerivedCategory Ab.{v} := HasDerivedCategory.standard _
 
@@ -392,12 +393,12 @@ private lemma isZero_of_homology_isZero (K : DerivedCategory Ab.{v})
 private lemma derivedLimit_isZero_of_proZero
     (K : DerivedCategory Rlim.InvSystemAb.{v}) (L : DerivedCategory Ab.{v})
     [HasProduct fun n : ℕ => (Rlim.derivedEvaluationSystem K).obj (op n)]
-    (hL : Pretriangulated.IsDerivedLimit (Rlim.derivedEvaluationSystem K) L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (Rlim.derivedEvaluationSystem K) L)
     (hK : ∀ p n, ∃ (m : ℕᵒᵖ) (f : m ⟶ n),
       ((homologyFunctor Rlim.InvSystemAb.{v} p).obj K).map f = 0) : IsZero L := by
   have hz (p : ℤ) := lim_and_cokernel_isZero_of_proZero
     (Rlim.homologySystem K p) (proZero_of_iso ((evaluationHomologyIso p).app K) (hK p))
-  obtain ⟨a, b, hT, hseq⟩ := isDerivedLimit_homology_shortExact _ L hL
+  obtain ⟨a, b, hT, hseq⟩ := Stacks.DerivedCategory.isDerivedLimit_homology_shortExact _ L hL
   apply isZero_of_homology_isZero
   intro p
   obtain ⟨e, i, q, w, _, _, _, h⟩ := hseq p
@@ -417,12 +418,12 @@ private lemma derivedLimit_isZero_of_proZero
   · exact (hz p).1
 
 noncomputable local instance :
-    (lim : Functor Rlim.InvSystemAb.{v} Ab.{v}).Additive :=
+    (lim : CategoryTheory.Functor Rlim.InvSystemAb.{v} Ab.{v}).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 private theorem lim_hasRightDerivedFunctor_and_maps_homologyProIsomorphisms :
-    let F : Functor Rlim.InvSystemAb.{v} Ab.{v} := lim
-    ∃ (RF : Functor (DerivedCategory Rlim.InvSystemAb.{v}) (DerivedCategory Ab.{v}))
+    let F : CategoryTheory.Functor Rlim.InvSystemAb.{v} Ab.{v} := lim
+    ∃ (RF : CategoryTheory.Functor (DerivedCategory Rlim.InvSystemAb.{v}) (DerivedCategory Ab.{v}))
       (α : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
         DerivedCategory.Qh ⋙ RF),
       RF.IsRightDerivedFunctor α
@@ -474,8 +475,8 @@ cohomology inverse systems in every degree; the displayed degreewise criterion t
 result. -/
 @[stacks 091B]
 public theorem lim_hasRightDerivedFunctor_and_maps_proIsomorphisms_to_isomorphisms :
-    let F : Functor Rlim.InvSystemAb.{v} Ab.{v} := lim
-    ∃ (RF : Functor (DerivedCategory Rlim.InvSystemAb.{v}) (DerivedCategory Ab.{v}))
+    let F : CategoryTheory.Functor Rlim.InvSystemAb.{v} Ab.{v} := lim
+    ∃ (RF : CategoryTheory.Functor (DerivedCategory Rlim.InvSystemAb.{v}) (DerivedCategory Ab.{v}))
       (α : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
         DerivedCategory.Qh ⋙ RF),
       RF.IsRightDerivedFunctor α
@@ -505,7 +506,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory Opposite
+open _root_.CategoryTheory Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory Opposite
 
 namespace Rlim.Pro
 
@@ -644,3 +645,4 @@ end Rlim.Pro
 end
 
 end
+end Stacks

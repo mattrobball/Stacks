@@ -44,9 +44,10 @@ locally Noetherian formal algebraic spaces is rig-smooth exactly when it is rig-
 * [Stacks Project, Tag 0GD4](https://stacks.math.columbia.edu/tag/0GD4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -268,3 +269,4 @@ end Over
 end Rig
 
 end
+end Stacks

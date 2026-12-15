@@ -35,11 +35,13 @@ differ on the two sides.
 * [Stacks Project, Tag 07NI](https://stacks.math.columbia.edu/tag/07NI)
 -/
 
+namespace Stacks
 public section
 
 universe u v w v' w'
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **Adic formal smoothness transports along an isomorphism of arrows.** If `eR : R ≃+* R'` and
 `eS : S ≃+* S'` satisfy `φ' ∘ eR = eS ∘ φ` and `φ` is formally smooth for the `n`-adic topology,
@@ -92,3 +94,4 @@ theorem FormallySmoothNAdic.of_arrowEquiv_of_map_eq {R : Type v} {S : Type w} {R
 end RingHom
 
 end
+end Stacks

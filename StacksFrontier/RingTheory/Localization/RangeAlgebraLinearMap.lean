@@ -59,9 +59,11 @@ algebra structure on `R → S` arises in practice as `localizationAlgebra`, whic
 instance for an arbitrary `Localization.AtPrime`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {A C R S : Type*} [CommRing A] [CommRing C] [CommRing R] [CommRing S]
   [Algebra A C] [Algebra A R] [Algebra C S] [Algebra R S] [Algebra A S]
@@ -105,8 +107,8 @@ theorem localized'_range_algebraLinearMap :
     (LinearMap.range (Algebra.linearMap A C)).localized' R M
         (IsScalarTower.toAlgHom A C S).toLinearMap
       = LinearMap.range (Algebra.linearMap R S) :=
-  restrictScalars_injective A R S <| by
-    rw [restrictScalars_localized', localized₀_range_algebraLinearMap (R := R) M]
+  _root_.Submodule.restrictScalars_injective A R S <| by
+    rw [_root_.Submodule.restrictScalars_localized', localized₀_range_algebraLinearMap (R := R) M]
 
 /-- Localization of submodules preserves binary joins.
 
@@ -116,7 +118,7 @@ theorem localized'_sup (M' M'' : Submodule A C) :
       = M'.localized' R M (IsScalarTower.toAlgHom A C S).toLinearMap ⊔
         M''.localized' R M (IsScalarTower.toAlgHom A C S).toLinearMap := by
   simpa [iSup_bool_eq] using
-    localized'_iSup R M (IsScalarTower.toAlgHom A C S).toLinearMap
+    _root_.Submodule.localized'_iSup R M (IsScalarTower.toAlgHom A C S).toLinearMap
       (fun b : Bool => cond b M' M'')
 
 /-- The image of `A` in `C`, enlarged by `I • C` for an ideal `I` of `A`, localizes to the image
@@ -126,9 +128,10 @@ theorem localized'_sup_smul_top_range_algebraLinearMap (I : Ideal A) :
         (IsScalarTower.toAlgHom A C S).toLinearMap
       = LinearMap.range (Algebra.linearMap R S) ⊔
         I.map (algebraMap A R) • (⊤ : Submodule R S) := by
-  rw [localized'_sup, localized'_range_algebraLinearMap (R := R) M, localized'_smul,
-    localized'_top, Ideal.localized'_eq_map]
+  rw [localized'_sup, localized'_range_algebraLinearMap (R := R) M, _root_.Submodule.localized'_smul,
+    _root_.Submodule.localized'_top, Ideal.localized'_eq_map]
 
 end Submodule
 
 end
+end Stacks

@@ -45,9 +45,9 @@ finite locally free module is again finite locally free, by
 `Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFree_dualSheaf`, and a finite locally
 free module is of finite presentation. -/
 public theorem isReflexive_of_isFiniteLocallyFree' {X : Scheme.{u}}
-    (F : X.Modules) (hF : Scheme.Modules.IsFiniteLocallyFree F) : IsReflexive F := by
+    (F : X.Modules) (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) : IsReflexive F := by
   have hflf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (R := X.ringCatSheaf) F := (Scheme.Modules.isFiniteLocallyFree_iff F).mp hF
+      (R := X.ringCatSheaf) F := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff F).mp hF
   have hfp : F.IsFinitePresentation :=
     AlgebraicGeometry.SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree F hflf
   have hdfp : (dualSheaf F).IsFinitePresentation :=

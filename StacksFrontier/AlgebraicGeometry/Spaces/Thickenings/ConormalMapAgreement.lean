@@ -53,12 +53,13 @@ where no second spelling can arise.
 * [Stacks Project, Tag 04D0](https://stacks.math.columbia.edu/tag/04D0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.faithful_thickeningToposHom_pushforward
 attribute [local instance] AlgebraicGeometry.Space.full_thickeningToposHom_pushforward
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -81,9 +82,10 @@ theorem Iso.trans_hom_app_comp_eq_iff {𝒜 : Type*} {ℬ : Type*} {𝒞 : Type*
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (W₀ : ClosedSubspaces B S hS W.obj) (c : X ⟶ W)
   (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -520,7 +522,7 @@ theorem conormalMap_eq_conormalMap_iff :
             ((definingIdealSheaf B S hS W W₀).ι.val.app V s) :=
   (Eq.congr (conormalMap_eq_trans_hom_app_comp B S hS Z W₀ c e₀ hsq)
     (conormalMap_eq_trans_hom_app_comp B S hS Z W₀ c' e₀ hsq')).trans
-    ((Iso.trans_hom_app_comp_eq_iff _ _ _ _ _ _).trans
+    ((CategoryTheory.Iso.trans_hom_app_comp_eq_iff _ _ _ _ _ _).trans
       ⟨structureSharpThroughThickeningAt_ι_eq_of_transpose_eq B S hS Z W₀ c e₀ hsq hZ
           c' hsq' _ hsq hsq',
         transpose_eq_of_structureSharpThroughThickeningAt_ι_eq B S hS Z W₀ c e₀ hsq hZ
@@ -551,3 +553,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

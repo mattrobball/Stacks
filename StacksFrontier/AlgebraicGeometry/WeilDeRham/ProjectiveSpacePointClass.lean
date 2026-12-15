@@ -105,7 +105,7 @@ Spec R` with `𝒪(1)` is a projective tower of fibre dimension `d`: the compari
 base (`Stacks.Chow.FreeTower.isProjectiveTower_projectiveSpaceOver`). -/
 theorem isProjectiveTower_projToSpecCoeff :
     IsProjectiveTower d (projToSpecCoeff R d)
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R d) 1) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R d) 1) := by
   set e := Stacks.ProjectiveCohomology.projModelIso R d
   obtain ⟨i⟩ :=
     Stacks.ProjectiveCohomology.nonempty_projectiveTwistingSheaf_iso_pullback_projModelIso_inv
@@ -118,7 +118,7 @@ theorem isProjectiveTower_projToSpecCoeff :
   refine IsProjectiveTower.of_iso_left e he ?_
     (Stacks.Chow.FreeTower.isProjectiveTower_projectiveSpaceOver d (Spec (CommRingCat.of R)))
   exact ((Scheme.Modules.pullbackId (AlgebraicGeometry.Proj (polyGrading R d))).app
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R d) 1)).symm ≪≫
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R d) 1)).symm ≪≫
     (Scheme.Modules.pullbackCongr e.hom_inv_id).symm.app _ ≪≫
     ((Scheme.Modules.pullbackComp e.hom e.inv).app _).symm ≪≫
     (Scheme.Modules.pullback e.hom).mapIso i.symm
@@ -129,7 +129,7 @@ instance isInvertible_twistingSheaf_polyGrading (m : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj (polyGrading R d)).sheaf.obj
       (AlgebraicGeometry.Proj (polyGrading R d)).ringCatSheaf.property
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R d) m) :=
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R d) m) :=
   Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover.isInvertible_twistingSheaf
     (polyGrading R d) (Stacks.AlgebraicGeometry.ProjTwistRank.degreeOneCover_polyGrading R d) m
 
@@ -218,7 +218,7 @@ theorem properChowPushforward_point_eq_capPow_of_iso
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj (polyGrading k d)).sheaf.obj
       (AlgebraicGeometry.Proj (polyGrading k d)).ringCatSheaf.property L]
-    (eL : L ≅ ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
+    (eL : L ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
     (x : Spec (.of k) ⟶ AlgebraicGeometry.Proj (polyGrading k d))
     (hx : x ≫ sP = 𝟙 _) (n : ℤ) (hn : n = 0) :
     haveI : IsSeparated sP := hsP ▸ inferInstance
@@ -267,7 +267,7 @@ theorem properChowPushforward_point_eq_capPow
         (fundamentalChowClass (fieldChowSituation k) (𝟙 _) n) =
       capPow (fieldChowSituation k) (projToSpecCoeff k d)
         (invCap (fieldChowSituation k) (projToSpecCoeff k d)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)) d (n + d) n rfl
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)) d (n + d) n rfl
         (fundamentalChowClass (fieldChowSituation k) (projToSpecCoeff k d) (n + d)) :=
   properChowPushforward_point_eq_capPow_of_iso k d (projToSpecCoeff k d) (Category.comp_id _)
     _ (Iso.refl _) x hx n hn
@@ -288,7 +288,7 @@ theorem capPow_twistingSheaf_fundamentalChowClass_eq_point
     haveI : IsProper x := isProper_of_comp_eq_id hx
     capPow (fieldChowSituation k) (projToSpecCoeff k d)
         (invCap (fieldChowSituation k) (projToSpecCoeff k d)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)) d d 0 (by simp)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)) d d 0 (by simp)
         (fundamentalChowClass (fieldChowSituation k) (projToSpecCoeff k d) d) =
       properChowPushforward (fieldChowSituation k) (𝟙 _) (projToSpecCoeff k d) x hx 0
         (properPushforwardFactorsThroughRationalEquivalence_of_isProper _ _ _ _ _ 0)
@@ -341,7 +341,7 @@ theorem chowCodimPushforward_point_eq_chowCodimPart_capPow
       Stacks.WeilCohomology.chowCodimPart k (projToSpecCoeff k d)
         (fun n ↦ capPow (fieldChowSituation k) (projToSpecCoeff k d)
           (invCap (fieldChowSituation k) (projToSpecCoeff k d)
-            (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)) d (n + d) n rfl
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)) d (n + d) n rfl
           (Stacks.WeilCohomology.chowCodimTotal k (projToSpecCoeff k d) 0 (n + d)
             (Stacks.WeilCohomology.chowCodimFundamental k (projToSpecCoeff k d)))) d := by
   have : IsProper x := isProper_of_comp_eq_id hx

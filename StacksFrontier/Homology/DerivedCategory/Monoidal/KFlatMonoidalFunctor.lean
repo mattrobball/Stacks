@@ -37,14 +37,16 @@ in total complexes. Then:
   `derivedFunctorMonoidal` on the images of K-flat objects.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatBifunctor
 
 universe w w' v₁ v₂ u₁ u₂
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 attribute [local instance] homotopyMonoidal
 
@@ -85,7 +87,7 @@ def mapHomotopyCategoryLifting :
           (HomotopyCategory.quotient B (ComplexShape.up ℤ))
           (HomologicalComplex.homotopyEquivalences B (ComplexShape.up ℤ))
           (Iso.refl (homotopyUnit B)))
-      F.mapHomotopyCategoryLocalized :=
+      (CategoryTheory.Functor.mapHomotopyCategoryLocalized F) :=
   ⟨F.mapHomotopyCategoryFactors (ComplexShape.up ℤ)⟩
 
 /-- **`F.mapHomotopyCategory : K(A) ⥤ K(B)` is monoidal**, for
@@ -99,12 +101,12 @@ def mapHomotopyCategoryMonoidal : (F.mapHomotopyCategory (ComplexShape.up ℤ)).
       (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
       (Iso.refl (homotopyUnit A)))
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
-    F.mapHomotopyCategoryLocalized
+    (CategoryTheory.Functor.mapHomotopyCategoryLocalized F)
     (F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
       Localization.Monoidal.toMonoidalCategory
         (HomotopyCategory.quotient B (ComplexShape.up ℤ))
         (HomologicalComplex.homotopyEquivalences B (ComplexShape.up ℤ))
-        (Iso.refl (homotopyUnit B))) : F.mapHomotopyCategoryLocalized.Monoidal)
+        (Iso.refl (homotopyUnit B))) : (CategoryTheory.Functor.mapHomotopyCategoryLocalized F).Monoidal)
 
 /-- The unit of a functor between localized monoidal categories which lifts a composite of a
 monoidal functor with a localization. -/
@@ -173,7 +175,7 @@ lemma mapHomotopyCategoryMonoidal_ε :
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
     (HomotopyCategory.quotient B (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences B (ComplexShape.up ℤ))
-    (F.mapHomologicalComplex (ComplexShape.up ℤ)) F.mapHomotopyCategoryLocalized
+    (F.mapHomologicalComplex (ComplexShape.up ℤ)) (CategoryTheory.Functor.mapHomotopyCategoryLocalized F)
 
 /-- The tensorator of `mapHomotopyCategoryMonoidal` at the images of two complexes: the
 tensorator of `F.mapHomologicalComplex`, conjugated by `homotopyMu` and
@@ -197,13 +199,13 @@ lemma mapHomotopyCategoryMonoidal_μ (K L : CochainComplex A ℤ) :
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
     (HomotopyCategory.quotient B (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences B (ComplexShape.up ℤ))
-    (F.mapHomologicalComplex (ComplexShape.up ℤ)) F.mapHomotopyCategoryLocalized K L
+    (F.mapHomologicalComplex (ComplexShape.up ℤ)) (CategoryTheory.Functor.mapHomotopyCategoryLocalized F) K L
 
 /-! ### The K-flat objects -/
 
 variable (hF : ∀ K : CochainComplex A ℤ,
-  _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) K →
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B)
+  KFlatBifunctor.KFlat (curriedTensor A) K →
+    KFlatBifunctor.KFlat (curriedTensor B)
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
 
 /-- `F.mapHomotopyCategory`, restricted to the K-flat objects of the two homotopy categories. -/
@@ -219,16 +221,16 @@ objects being full monoidal subcategories on both sides. -/
 @[instance_reducible]
 def kFlatLiftMonoidal : (kFlatLift F hF).Monoidal :=
   letI := mapHomotopyCategoryMonoidal F
-  ObjectProperty.liftMonoidal _ _ _
+  CategoryTheory.ObjectProperty.liftMonoidal _ _ _
 
 /-! ### The derived categories -/
 
 variable [BraidedCategory (CochainComplex A ℤ)] [BraidedCategory (CochainComplex B ℤ)]
   [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B]
   (hresA : ∀ G : CochainComplex A ℤ, ∃ (P : CochainComplex A ℤ) (f : P ⟶ G),
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
+    KFlatBifunctor.KFlat (curriedTensor A) P ∧ QuasiIso f)
   (hresB : ∀ G : CochainComplex B ℤ, ∃ (P : CochainComplex B ℤ) (f : P ⟶ G),
-    _root_.CochainComplex.KFlatBifunctor.KFlat (curriedTensor B) P ∧ QuasiIso f)
+    KFlatBifunctor.KFlat (curriedTensor B) P ∧ QuasiIso f)
   (Φ : DerivedCategory A ⥤ DerivedCategory B)
   (e : kFlatQ (curriedTensor A) ⋙ Φ ≅ kFlatLift F hF ⋙ kFlatQ (curriedTensor B))
 
@@ -344,3 +346,4 @@ lemma derivedFunctorMonoidal_μ (X Y : (kFlatObjects (curriedTensor A)).FullSubc
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

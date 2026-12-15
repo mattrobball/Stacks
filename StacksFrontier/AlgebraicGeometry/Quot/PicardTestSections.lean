@@ -48,15 +48,17 @@ Sections are handled as morphisms out of the structure sheaf
 * [Stacks Project, Tag 0658](https://stacks.math.columbia.edu/tag/0658)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space.PicardSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (s : PicardSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (s : PicardSituation B S hS)
 
 /-- The module `N_U = (X_U ⟶ X_T)^*N` on the base change along a morphism of test schemes
 `m : U ⟶ T`. -/
@@ -118,7 +120,7 @@ theorem isIso_restrictSectionHom_iff {T U U' : s.SchemesOver} (m : U ⟶ T) (m' 
 /-- The ring map `Γ(T, 𝒪_T) ⟶ Γ(U, 𝒪_U)` of a morphism of test schemes `m : U ⟶ T`. -/
 abbrev testRingHom {U T : s.SchemesOver} (m : U ⟶ T) :
     baseRing B S hS T.left →+* baseRing B S hS U.left :=
-  (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.left).op).hom
+  (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.left).op).hom
 
 /-- The ring map of a composite of morphisms of test schemes is the composite of the ring
 maps. -/
@@ -186,13 +188,13 @@ structure GlobalSectionsBaseChangeModel (T : s.SchemesOver)
   /-- The identification of the global sections over an affine test scheme over `T` with the
   degree zero cohomology of the base changed complex. -/
   sectionsEquiv : ∀ {U : s.SchemesOver} (m : U ⟶ T),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U.left) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.left) →
       (s.testSections U (s.testModule m N) ≃ₗ[baseRing B S hS U.left]
         extendScalarsKernel (s.testRingHom m) (complex.d 0 1))
   /-- The identification is natural in the affine test scheme. -/
   sectionsEquiv_naturality : ∀ {U U' : s.SchemesOver} (m : U ⟶ T) (m' : U' ⟶ T) (g : U' ⟶ U)
-    (h : g ≫ m = m') (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U.left))
-    (hU' : IsAffine ((BigFppfOver.toScheme B S hS).obj U'.left))
+    (h : g ≫ m = m') (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.left))
+    (hU' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'.left))
     (v : s.testSections U (s.testModule m N)),
     ((sectionsEquiv m' hU' (s.restrictSection m m' g h N v) :
         (ModuleCat.extendScalars (s.testRingHom m')).obj (complex.X 0))) =
@@ -202,3 +204,4 @@ structure GlobalSectionsBaseChangeModel (T : s.SchemesOver)
 end AlgebraicGeometry.Space.PicardSituation
 
 end
+end Stacks

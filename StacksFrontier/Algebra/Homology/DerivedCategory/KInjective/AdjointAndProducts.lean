@@ -102,7 +102,7 @@ variable {A B : Type*} [Category A] [Abelian A] [Category B] [Abelian B]
 /-- An adjunction `F ⊣ G` between additive functors induces an adjunction
 `F.mapHomologicalComplex c ⊣ G.mapHomologicalComplex c` between the functors acting degreewise on
 homological complexes of shape `c`. Its unit and counit are the degreewise unit and counit. -/
-noncomputable def Adjunction.mapHomologicalComplex
+noncomputable def _root_.Stacks.CategoryTheory.Adjunction.mapHomologicalComplex
     {F : A ⥤ B} {G : B ⥤ A} [F.Additive] [G.Additive] (adj : F ⊣ G)
     {ι : Type*} (c : ComplexShape ι) :
     F.mapHomologicalComplex c ⊣ G.mapHomologicalComplex c :=
@@ -120,7 +120,7 @@ variable {A B : Type*} [Category A] [Abelian A] [Category B] [Abelian B]
 
 /-- An exact functor, i.e. one preserving finite limits and finite colimits, sends acyclic
 complexes to acyclic complexes. -/
-theorem Acyclic.map (v : B ⥤ A) [v.Additive] [PreservesFiniteLimits v]
+theorem _root_.Stacks.HomologicalComplex.Acyclic.map (v : B ⥤ A) [v.Additive] [PreservesFiniteLimits v]
     [PreservesFiniteColimits v] {ι : Type*} {c : ComplexShape ι} {M : HomologicalComplex B c}
     (hM : M.Acyclic) : ((v.mapHomologicalComplex c).obj M).Acyclic := by
   intro n
@@ -137,7 +137,7 @@ variable {A B : Type*} [Category A] [Abelian A] [Category B] [Abelian B]
 between abelian categories. If the left adjoint `v` carries acyclic cochain complexes to acyclic
 cochain complexes, then the right adjoint `u` carries K-injective cochain complexes to K-injective
 cochain complexes. -/
-theorem isKInjective_mapHomologicalComplex
+theorem _root_.Stacks.CochainComplex.isKInjective_mapHomologicalComplex
     (u : A ⥤ B) (v : B ⥤ A) [u.Additive] [v.Additive] (adj : v ⊣ u)
     (hv : ∀ M : CochainComplex B ℤ, M.Acyclic →
       HomologicalComplex.Acyclic ((v.mapHomologicalComplex (ComplexShape.up ℤ)).obj M))
@@ -145,7 +145,7 @@ theorem isKInjective_mapHomologicalComplex
     CochainComplex.IsKInjective ((u.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) := by
   refine ⟨fun {M} f hM => ?_⟩
   let c := ComplexShape.up ℤ
-  let adjc := adj.mapHomologicalComplex c
+  let adjc := (Stacks.CategoryTheory.Adjunction.mapHomologicalComplex adj c)
   -- Transpose `f : M ⟶ u(I)` across the degreewise adjunction to `g : v(M) ⟶ I`.
   let g : (v.mapHomologicalComplex c).obj M ⟶ I := (adjc.homEquiv M I).symm f
   -- `v(M)` is acyclic, so K-injectivity of `I` kills `g` in the homotopy category.
@@ -168,12 +168,12 @@ theorem isKInjective_mapHomologicalComplex
 and `v` is exact. Then `u` carries K-injective cochain complexes to K-injective cochain
 complexes. -/
 @[stacks 08BJ]
-theorem isKInjective_mapHomologicalComplex_of_exact
+theorem _root_.Stacks.CochainComplex.isKInjective_mapHomologicalComplex_of_exact
     (u : A ⥤ B) (v : B ⥤ A) [u.Additive] [v.Additive] (adj : v ⊣ u)
     [PreservesFiniteLimits v] [PreservesFiniteColimits v]
     (I : CochainComplex A ℤ) [I.IsKInjective] :
     CochainComplex.IsKInjective ((u.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
-  isKInjective_mapHomologicalComplex u v adj (fun _ hM => hM.map v) I
+  Stacks.CochainComplex.isKInjective_mapHomologicalComplex u v adj (fun _ hM => (Stacks.HomologicalComplex.Acyclic.map (hM := hM) v)) I
 
 end CochainComplex
 

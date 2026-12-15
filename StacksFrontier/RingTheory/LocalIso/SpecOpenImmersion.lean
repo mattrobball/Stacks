@@ -36,6 +36,7 @@ Part (2) of Stacks 096E, *identifies local rings*, is `Algebra.IdentifiesLocalRi
 * [Stacks Project, Tag 096E](https://stacks.math.columbia.edu/tag/096E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry
@@ -43,6 +44,7 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- If `Spec(C) → Spec(A)` is an open immersion whose image contains the basic open `D(a)`,
 then the localization of `C` at the image of `a` is a standard open immersion over `A`. -/
@@ -52,7 +54,7 @@ theorem isStandardOpenImmersion_of_isOpenImmersion {A C D : Type u} [CommRing A]
     [IsLocalization.Away (algebraMap A C a) D]
     (ha : (PrimeSpectrum.basicOpen a : Set (PrimeSpectrum A)) ⊆
       Set.range (PrimeSpectrum.comap (algebraMap A C))) :
-    IsStandardOpenImmersion A D := by
+    _root_.Algebra.IsStandardOpenImmersion A D := by
   have hrange : Set.range (PrimeSpectrum.comap (algebraMap A D)) = PrimeSpectrum.basicOpen a := by
     rw [IsScalarTower.algebraMap_eq A C D, PrimeSpectrum.comap_comp, Set.range_comp,
       PrimeSpectrum.localization_away_comap_range D (algebraMap A C a)]
@@ -86,11 +88,11 @@ a standard open immersion over `A`. -/
 @[stacks 096E "part (1): the source's local isomorphism, as an iff for `Algebra.IsLocalIso`"]
 theorem IsLocalIso.iff_exists_notMem_isOpenImmersion {A B : Type u} [CommRing A] [CommRing B]
     [Algebra A B] :
-    IsLocalIso A B ↔ ∀ (q : Ideal B) [q.IsPrime], ∃ g ∉ q,
+    _root_.Algebra.IsLocalIso A B ↔ ∀ (q : Ideal B) [q.IsPrime], ∃ g ∉ q,
       IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g)))) := by
   refine ⟨fun h q _ ↦ ?_, fun h ↦ ⟨fun q hqp ↦ ?_⟩⟩
   · obtain ⟨g, hg, hstd⟩ := h.exists_notMem_isStandardOpenImmersion q
-    obtain ⟨r, _⟩ := IsStandardOpenImmersion.exists_away A (Localization.Away g)
+    obtain ⟨r, _⟩ := _root_.Algebra.IsStandardOpenImmersion.exists_away A (Localization.Away g)
     exact ⟨g, hg, IsOpenImmersion.of_isLocalization r⟩
   · obtain ⟨g, hg, _⟩ := h q
     have hq : (⟨q, hqp⟩ : PrimeSpectrum B) ∈
@@ -117,7 +119,7 @@ theorem IsLocalIso.iff_exists_notMem_isOpenImmersion {A B : Type u} [CommRing A]
     have : IsLocalization.Away (algebraMap A (Localization.Away g) a) D := by
       rw [IsScalarTower.algebraMap_apply A B (Localization.Away g) a]
       infer_instance
-    have : IsStandardOpenImmersion A D :=
+    have : _root_.Algebra.IsStandardOpenImmersion A D :=
       isStandardOpenImmersion_of_isOpenImmersion (C := Localization.Away g) a hsub
     exact .of_algEquiv ((IsLocalization.algEquiv (.powers (g * algebraMap A B a)) D
       (Localization.Away (g * algebraMap A B a))).restrictScalars A)
@@ -125,3 +127,4 @@ theorem IsLocalIso.iff_exists_notMem_isOpenImmersion {A B : Type u} [CommRing A]
 end Algebra
 
 end
+end Stacks

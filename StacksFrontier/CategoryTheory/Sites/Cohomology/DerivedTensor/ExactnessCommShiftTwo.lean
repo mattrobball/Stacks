@@ -34,21 +34,21 @@ variable {C₁ C₂ D₁ D₂ E : Type*} [Category C₁] [Category C₂] [Catego
 /-- The isomorphism `L₂ ⋙ F'.obj (L₁.obj X₁) ≅ F.obj X₁` of a lifting commutes with the shift,
 for the commutation of `F'.obj (L₁.obj X₁)` with the shift of
 `CategoryTheory.Localization.objCommShift`. -/
-theorem objCommShift_fst_iso_hom (X₁ : C₁) :
+theorem _root_.Stacks.CategoryTheory.Localization.objCommShift_fst_iso_hom (X₁ : C₁) :
     letI : (F'.obj (L₁.obj X₁)).CommShift M :=
-      objCommShift L₁ L₂ W₁ W₂ F F' (L₁.obj X₁)
+      Stacks.CategoryTheory.Localization.objCommShift L₁ L₂ W₁ W₂ F F' (L₁.obj X₁)
     letI := Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
     NatTrans.CommShift
       (Lifting.iso L₂ W₂ (F.obj X₁) (F'.obj (L₁.obj X₁))).hom M := by
   let : (F'.obj (L₁.obj X₁)).CommShift M :=
-    objCommShift L₁ L₂ W₁ W₂ F F' (L₁.obj X₁)
+    Stacks.CategoryTheory.Localization.objCommShift L₁ L₂ W₁ W₂ F F' (L₁.obj X₁)
   let := Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
   refine ⟨fun a ↦ ?_⟩
   ext X₂
   have e : ∀ Y₂, (Lifting.iso L₂ W₂ (F.obj X₁) (F'.obj (L₁.obj X₁))).hom.app Y₂ =
       ((Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.app X₁).app Y₂ := fun _ ↦ rfl
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    Functor.commShiftIso_comp_hom_app, objCommShift_commShiftIso_hom_app_app, e]
+    Functor.commShiftIso_comp_hom_app, Stacks.CategoryTheory.Localization.objCommShift_commShiftIso_hom_app_app, e]
   simp [← Functor.map_comp_assoc, ← Functor.map_comp]
 
 end CategoryTheory.Localization
@@ -82,7 +82,7 @@ theorem derivedTensorObjLifting_commShift
   let := Stacks.SheafOfModules.Tensor.Reduction.bifunctorXi
     (Stacks.SheafOfModules.Tensor.sheafTensor X.O) A
   have : NatTrans.CommShift (derivedTensorObjQuotientIso X A hA).hom ℤ := by
-    have := Localization.objCommShift_fst_iso_hom (M := ℤ) (kFlatComplexQ X)
+    have := CategoryTheory.Localization.objCommShift_fst_iso_hom (M := ℤ) (kFlatComplexQ X)
       DerivedCategory.Q
       (kFlatComplexQuasiIso X)
       (HomologicalComplex.quasiIso
@@ -113,8 +113,8 @@ theorem derivedTensorObjLifting_commShift
       Functor.whiskerLeft (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).map₂HomologicalComplex
         (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj A)
         (DerivedCategory.quotientCompQhIso _).hom) ℤ)
-  refine NatTrans.commShift_of_whiskerLeft (HomotopyCategory.quotient _ (ComplexShape.up ℤ)) _ ?_
-  refine NatTrans.commShift_of_eq (θ := (derivedTensorObjQuotientIso X A hA).hom ≫
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft (HomotopyCategory.quotient _ (ComplexShape.up ℤ)) _ ?_
+  refine CategoryTheory.NatTrans.commShift_of_eq (θ := (derivedTensorObjQuotientIso X A hA).hom ≫
     (bifunctorPhiQuotientIso X A).inv) ?_
   ext K
   simp [derivedTensorObjLiftingIso]
@@ -144,21 +144,21 @@ theorem derivedTensorFlipObjLifting_commShift
     (Stacks.SheafOfModules.Tensor.sheafTensor X.O) B
   -- The instances of Mathlib for `ObjectProperty.lift` are not found by instance search here:
   -- unifying their membership hypothesis would unfold `ObjectProperty.inverseImage`.
-  let : (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O)).CommShift ℤ :=
+  let : (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O)).CommShift ℤ :=
     ObjectProperty.commShiftLift _ _ _
   have : NatTrans.CommShift (ObjectProperty.liftCompιIso (kFlatObjects.{c, u, u} X.O)
       ((kFlatComplexes X).ι ⋙ HomotopyCategory.quotient _ (ComplexShape.up ℤ))
       (fun K ↦ K.property)).hom ℤ :=
     Functor.CommShift.ofComp_compatibility _ _
   have : NatTrans.CommShift
-      (ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O)).hom ℤ :=
+      (CategoryTheory.ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O)).hom ℤ :=
     (inferInstance : NatTrans.CommShift ((Functor.associator _ _ _).inv ≫
       Functor.whiskerRight (ObjectProperty.liftCompιIso (kFlatObjects.{c, u, u} X.O) _ _).hom
         DerivedCategory.Qh ≫
       (Functor.associator _ _ _).hom ≫
       Functor.whiskerLeft (kFlatComplexes X).ι (DerivedCategory.quotientCompQhIso _).hom) ℤ)
   have : NatTrans.CommShift (derivedTensorFlipObjQuotientIso X B).hom ℤ := by
-    have := Localization.objCommShift_fst_iso_hom (M := ℤ) DerivedCategory.Q
+    have := CategoryTheory.Localization.objCommShift_fst_iso_hom (M := ℤ) DerivedCategory.Q
       (kFlatComplexQ X)
       (HomologicalComplex.quasiIso
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ))
@@ -170,7 +170,7 @@ theorem derivedTensorFlipObjLifting_commShift
       (kFlatTensorToDerived X) (derivedTensorBifunctor X) B
     exact (inferInstance : NatTrans.CommShift ((Functor.associator _ _ _).inv ≫
       Functor.whiskerRight
-        (ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O)).hom
+        (CategoryTheory.ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O)).hom
         ((derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B)) ≫
       (Localization.Lifting.iso (kFlatComplexQ X) (kFlatComplexQuasiIso X)
         ((kFlatTensorToDerived X).flip.obj B)
@@ -194,9 +194,9 @@ theorem derivedTensorFlipObjLifting_commShift
           (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).map₂HomologicalComplex
             (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)).flip.obj B)
           (DerivedCategory.quotientCompQhIso _).hom)) ℤ)
-  refine NatTrans.commShift_of_whiskerLeft
-    (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O)) _ ?_
-  refine NatTrans.commShift_of_eq (θ := (derivedTensorFlipObjQuotientIso X B).hom ≫
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft
+    (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O)) _ ?_
+  refine CategoryTheory.NatTrans.commShift_of_eq (θ := (derivedTensorFlipObjQuotientIso X B).hom ≫
     (bifunctorPhiRQuotientIso X B).inv) ?_
   ext K
   simp [derivedTensorFlipObjLiftingIso]

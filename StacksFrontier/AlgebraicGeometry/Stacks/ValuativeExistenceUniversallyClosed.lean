@@ -85,9 +85,10 @@ the extension and substitutes it, so that no field of the extension needs an `eq
 * [Stacks Project, Tag 0H18](https://stacks.math.columbia.edu/tag/0H18)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.Bicategory
 
@@ -150,6 +151,7 @@ theorem pastingCompatOfExchange {Bc : Type u'} [Bicategory.{w', v'} Bc]
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -168,7 +170,7 @@ theorem eqToHom_id_fac {C : Type*} [Category C] {A W' Gb T : C}
   cases h2
   simp
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Two 2-isomorphic 1-morphisms of represented categories fibred in groupoids have the same
 underlying morphism of the site.** The component of the 2-morphism at the terminal object of the
@@ -204,7 +206,7 @@ theorem schemeMapOfFunctor_comp_overMapBased' {Q W U : BigFppfOver B S hS}
   (Category.assoc _ _ _).symm
 
 /-- A morphism of site objects is compatible with their structure morphisms to `S`. -/
-theorem base_comp_of_siteHom {T T' : Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
+theorem base_comp_of_siteHom {T T' : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
     (b : T ⟶ S) (b' : T' ⟶ S) (g : siteObject B S hS hT b ⟶ siteObject B S hS hT' b') :
     (BigFppfOver.toScheme B S hS).map g ≫ b' = b := by
   refine Eq.trans ?_ (congrArg B.inclusion.map (Over.w g))
@@ -233,7 +235,7 @@ theorem pointsHomeomorphScheme_eq_schemePoint (U : BigFppfOver B S hS)
 /-- The closed point of a represented spectrum, read as a point of the category fibred in
 groupoids it represents, has the closed point as its underlying scheme point. -/
 theorem schemePoint_closedPointFieldValuedPoint (U : BigFppfOver B S hS) (z : U.left.obj)
-    (hz : B.Contains (Spec (.of (U.left.obj.residueField z)))) :
+    (hz : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField z)))) :
     schemePoint B S hS U (pointClass B S hS (schemeFibredCategory B S hS U).val
       (schemeFibredCategory B S hS U).property
       (closedPointFieldValuedPoint B S hS U z hz)) = z :=
@@ -245,7 +247,7 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴}
 
 namespace ValuativeSquare
 
-open CatFiberedInGroupoids
+open _root_.Stacks.CategoryTheory.CatFiberedInGroupoids
 
 /-- **The filler of a valuative square is the filler of the canonical base change whiskered by
 the generic section.** The generic section is the *strict* comparison of the solid square with the
@@ -271,34 +273,34 @@ noncomputable abbrev specialOverOfGenericSection :
 section. -/
 noncomputable abbrev genericOverOfGenericSection :
     siteObject B S hS q₂.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q₂.R q₂.K)) ≫ q₂.base) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q₂.R q₂.K)) ≫ q₂.base) ⟶
     siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
   schemeMapOfFunctor B S hS q₂.x.hom
 
 /-- **The dominating ring map of Stacks 0CLX.** `Spec` is fully faithful, so the morphism of
 spectra underlying `specialOverOfGenericSection` is `Spec` of a ring map `q.R →+* q₂.R`. -/
 noncomputable abbrev ringMapOfGenericSection : q.R →+* q₂.R :=
-  (Spec.preimage ((BigFppfOver.toScheme B S hS).map
+  (AlgebraicGeometry.Spec.preimage ((BigFppfOver.toScheme B S hS).map
     (specialOverOfGenericSection.{u, w} B S hS q q₂))).hom
 
 /-- **The field extension of Stacks 0CLX**, obtained from
 `genericOverOfGenericSection` the same way. -/
 noncomputable abbrev fieldMapOfGenericSection : q.K →+* q₂.K :=
-  (Spec.preimage ((BigFppfOver.toScheme B S hS).map
+  (AlgebraicGeometry.Spec.preimage ((BigFppfOver.toScheme B S hS).map
     (genericOverOfGenericSection.{u, w} B S hS q q₂))).hom
 
 /-- `Spec` of the dominating ring map is the morphism of spectra it came from. -/
 private theorem spec_map_ringMapOfGenericSection :
-    Spec.map (CommRingCat.ofHom (ringMapOfGenericSection.{u, w} B S hS q q₂))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ringMapOfGenericSection.{u, w} B S hS q q₂))
       = (BigFppfOver.toScheme B S hS).map (specialOverOfGenericSection.{u, w} B S hS q q₂) :=
-  Spec.map_preimage _
+  AlgebraicGeometry.Spec.map_preimage _
 
 /-- `Spec` of the field extension is the morphism of spectra it came from. -/
 private theorem spec_map_fieldMapOfGenericSection :
-    Spec.map (CommRingCat.ofHom (fieldMapOfGenericSection.{u, w} B S hS q q₂))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fieldMapOfGenericSection.{u, w} B S hS q q₂))
       = (BigFppfOver.toScheme B S hS).map (genericOverOfGenericSection.{u, w} B S hS q q₂) :=
-  Spec.map_preimage _
+  AlgebraicGeometry.Spec.map_preimage _
 
 /-- The square of site morphisms underlying the filler of a valuative square for the generic
 section: the filler is a 2-morphism between two 1-morphisms of represented categories fibred in
@@ -307,9 +309,9 @@ theorem genericMap_comp_specialOverOfGenericSection :
     q₂.genericMap ≫ specialOverOfGenericSection.{u, w} B S hS q q₂
       = genericOverOfGenericSection.{u, w} B S hS q q₂ ≫ q.genericMap := by
   have hj₂ : q₂.j.hom = overMapBased B S hS q₂.genericMap :=
-    BasedFunctor.eq_of_toFunctor_eq q₂.j_canonical
+    CategoryTheory.BasedFunctor.eq_of_toFunctor_eq q₂.j_canonical
   have hj : q.j.hom = overMapBased B S hS q.genericMap :=
-    BasedFunctor.eq_of_toFunctor_eq q.j_canonical
+    CategoryTheory.BasedFunctor.eq_of_toFunctor_eq q.j_canonical
   have h1 : schemeMapOfFunctor B S hS
       (q₂.j ≫ (q₂.y ≫ (baseChangeSquare.{u, w} B S hS q).fst.hom)).hom
       = q₂.genericMap ≫ specialOverOfGenericSection.{u, w} B S hS q q₂ := by
@@ -330,16 +332,16 @@ their fraction fields. -/
 theorem fraction_comm_ofGenericSection :
     (algebraMap q₂.R q₂.K).comp (ringMapOfGenericSection.{u, w} B S hS q q₂)
       = (fieldMapOfGenericSection.{u, w} B S hS q q₂).comp (algebraMap q.R q.K) := by
-  have hspec : Spec.map (CommRingCat.ofHom (algebraMap q₂.R q₂.K)) ≫
-        Spec.map (CommRingCat.ofHom (ringMapOfGenericSection.{u, w} B S hS q q₂))
-      = Spec.map (CommRingCat.ofHom (fieldMapOfGenericSection.{u, w} B S hS q q₂)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) :=
-    calc Spec.map (CommRingCat.ofHom (algebraMap q₂.R q₂.K)) ≫
-          Spec.map (CommRingCat.ofHom (ringMapOfGenericSection.{u, w} B S hS q q₂))
+  have hspec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q₂.R q₂.K)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ringMapOfGenericSection.{u, w} B S hS q q₂))
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fieldMapOfGenericSection.{u, w} B S hS q q₂)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) :=
+    calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q₂.R q₂.K)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ringMapOfGenericSection.{u, w} B S hS q q₂))
         = B.inclusion.map q₂.genericMap.left ≫
             B.inclusion.map (specialOverOfGenericSection.{u, w} B S hS q q₂).left :=
           Eq.trans (congrArg (fun m => m ≫
-              Spec.map (CommRingCat.ofHom (ringMapOfGenericSection.{u, w} B S hS q q₂)))
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ringMapOfGenericSection.{u, w} B S hS q q₂)))
             q₂.genericMap_left.symm)
             (congrArg (fun m => B.inclusion.map q₂.genericMap.left ≫ m)
               (spec_map_ringMapOfGenericSection.{u, w} B S hS q q₂))
@@ -352,19 +354,19 @@ theorem fraction_comm_ofGenericSection :
             (genericMap_comp_specialOverOfGenericSection.{u, w} B S hS q q₂)
       _ = B.inclusion.map (genericOverOfGenericSection.{u, w} B S hS q q₂).left ≫
             B.inclusion.map q.genericMap.left := B.inclusion.map_comp _ _
-      _ = Spec.map (CommRingCat.ofHom (fieldMapOfGenericSection.{u, w} B S hS q q₂)) ≫
-            Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) :=
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fieldMapOfGenericSection.{u, w} B S hS q q₂)) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) :=
           Eq.trans (congrArg (fun m =>
               B.inclusion.map (genericOverOfGenericSection.{u, w} B S hS q q₂).left ≫ m)
             q.genericMap_left)
-            (congrArg (fun m => m ≫ Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)))
+            (congrArg (fun m => m ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)))
               (spec_map_fieldMapOfGenericSection.{u, w} B S hS q q₂).symm)
   have hmap : CommRingCat.ofHom
         ((algebraMap q₂.R q₂.K).comp (ringMapOfGenericSection.{u, w} B S hS q q₂))
       = CommRingCat.ofHom
         ((fieldMapOfGenericSection.{u, w} B S hS q q₂).comp (algebraMap q.R q.K)) := by
-    refine Spec.map_injective ?_
-    rw [CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, Spec.map_comp, Spec.map_comp]
+    refine AlgebraicGeometry.Spec.map_injective ?_
+    rw [CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp]
     exact hspec
   exact congrArg CommRingCat.Hom.hom hmap
 
@@ -372,7 +374,7 @@ end ValuativeSquare
 
 /-! ### Stacks 0CLX -/
 
-open ValuativeSquare CatFiberedInGroupoids in
+open ValuativeSquare _root_.Stacks.CategoryTheory.CatFiberedInGroupoids in
 /-- **Stacks 0CLX.** A quasi-separated, universally closed 1-morphism of algebraic stacks
 satisfies the existence part of the valuative criterion.
 
@@ -424,7 +426,7 @@ theorem valuativeCriterionExistence_of_universallyClosed
   have hlocal : IsLocalHom rm := by
     refine (IsLocalRing.isLocalHom_iff_comap_closedPoint rm).2 ?_
     refine Eq.trans ?_ hclosedPt
-    exact Eq.trans (Spec.map_apply (CommRingCat.ofHom rm) (IsLocalRing.closedPoint q₂.R)).symm
+    exact Eq.trans (AlgebraicGeometry.Spec.map_apply (CommRingCat.ofHom rm) (IsLocalRing.closedPoint q₂.R)).symm
       (congrArg (fun m => m (IsLocalRing.closedPoint q₂.R)) hringSpec)
   -- the comparison 2-morphisms between the induced 1-morphisms and the actual ones
   have hsMap : schemeMapOfFunctor B S hS (overMapBased B S hS sOver)
@@ -442,7 +444,7 @@ theorem valuativeCriterionExistence_of_universallyClosed
   refine exists_of_rebase B S hS q q₂.R q₂.K rm fm hlocal
     (fraction_comm_ofGenericSection.{u, w} B S hS q q₂) q₂.ring_mem q₂.field_mem
     q₂.base ?_
-    (Spec.map (CommRingCat.ofHom (algebraMap q₂.R q₂.K)) ≫ q₂.base) rfl
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q₂.R q₂.K)) ≫ q₂.base) rfl
     sOver ?_ gOver ?_ q₂.genericMap q₂.genericMap_left
     q₂.j q₂.j_canonical
     (schemeFibredCategoryMap B S hS sOver) rfl
@@ -471,7 +473,7 @@ theorem valuativeCriterionExistence_of_universallyClosed
           (α_ q₂.y (baseChangeSquare.{u, w} B S hS q).fst.hom q.y).hom ≫
           (q₂.y ◁ (baseChangeSquare.{u, w} B S hS q).iso.hom.hom) ≫
           (α_ q₂.y (baseChangeSquare.{u, w} B S hS q).snd.hom f.hom).inv
-        compat := Bicategory.pastingCompatOfExchange q₂.j q₂.y q₂.x
+        compat := CategoryTheory.Bicategory.pastingCompatOfExchange q₂.j q₂.y q₂.x
           (genericSection.{u, w} B S hS q).hom
           (baseChangeSquare.{u, w} B S hS q).fst.hom
           (baseChangeSquare.{u, w} B S hS q).snd.hom q.y f.hom
@@ -494,3 +496,4 @@ theorem valuativeCriterionExistence_of_universallyClosed
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

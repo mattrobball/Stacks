@@ -8,6 +8,7 @@ public import StacksFrontier.Homology.Tor.IndependenceBaseChange
 public import StacksFrontier.Homology.DerivedCategory.LocallySmall
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -46,13 +47,14 @@ is invertible because it factors a bijection through a surjection.
 * [The Stacks Project, Tag 0661](https://stacks.math.columbia.edu/tag/0661)
 -/
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 namespace FlatSquare
 
@@ -543,8 +545,8 @@ def middleHom :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).map
       ((baseSquareComparison (R := R) (R' := R') (B := B)).app
         ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.obj N)) ≫
-    ((ModuleCat.restrictScalars.{u} (includeRightRingHom R R' B)).mapDerivedCategoryHomologyIso
-      i).hom.app
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} (includeRightRingHom R R' B))
+      i)).hom.app
       ((totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).functor.obj
         ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.obj N))
 
@@ -570,8 +572,8 @@ theorem middleHom_comm (a' : A') :
     (a' • 𝟙 N)
   have h2 := (baseSquareComparison (R := R) (R' := R') (B := B)).naturality
     ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.map (a' • 𝟙 N))
-  have h3 := ((ModuleCat.restrictScalars.{u} (includeRightRingHom R R'
-      B)).mapDerivedCategoryHomologyIso
+  have h3 := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} (includeRightRingHom R R'
+      B)))
       i).hom.naturality
     ((totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).functor.map
       ((ModuleCat.restrictScalars.{u} (algebraMap R' A')).mapDerivedCategory.map (a' • 𝟙 N)))
@@ -1009,3 +1011,4 @@ def baseChangeCohomologyIsoOfFlat
 end RingTheory.TorIndependence
 
 end
+end Stacks

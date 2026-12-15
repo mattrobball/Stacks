@@ -22,6 +22,7 @@ are transported to the presheaf of its sectionwise symmetric algebras.
 * `SymmetricAlgebra.bijective_of_bijective_baseChange`: the comparison is bijective.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -59,6 +60,7 @@ private theorem AddMonoidHom.exists_mem_of_mem_ideal_span {T A' S : Type*} [Semi
     exact ⟨s * t, hK _ _ ht, hmul s t⟩
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 /-- Base change of the symmetric algebra along a linear equivalence is bijective. -/
 private theorem bijective_mapₛₗ_id {S N P : Type*} [CommRing S] [AddCommGroup N] [Module S N]
@@ -246,3 +248,4 @@ theorem bijective_quotient_baseChange {R R' A A' Q Q' : Type*} [CommRing R] [Com
 end TensorProduct
 
 end
+end Stacks

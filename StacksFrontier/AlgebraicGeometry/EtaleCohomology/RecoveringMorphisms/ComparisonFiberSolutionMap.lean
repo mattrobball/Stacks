@@ -37,9 +37,10 @@ a standard presentation by polynomials `P`, the fibre at `x̄` of the comparison
 * [Stacks Project, Tag 04GX](https://stacks.math.columbia.edu/tag/04GX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.StalkInverseImage
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.StalkTransport
@@ -47,34 +48,35 @@ open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.StalkTransport
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The germ of a global function on a chart is the fibre functor applied to its Yoneda
 morphism, at the germ of the identity.**  For a global function `t` on an étale chart `W`, viewed
 as a morphism `h_W ⟶ 𝒪_S` of sheaves by Yoneda, the germ of `t` at a lift `w` of the geometric
 point is the image of the germ of `𝟙_W` under the fibre of that morphism. -/
-theorem sheafFiber_map_yonedaEquiv_symm (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem sheafFiber_map_yonedaEquiv_symm (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (s : GeometricPoint S) (W : SmallEtale B S hS)
     (w : (geometricPointSitePoint B S hS s).fiber.obj W)
     (t : Γ((SmallEtale.toScheme B S hS).obj W, ⊤)) :
     ((geometricPointSitePoint B S hS s).sheafFiber (A := Type u)).map
         (((SmallEtale.topology B S hS).yonedaEquiv
-          (F := Sheaf.ringSheaf (smallEtaleRingSheaf B hS))).symm t)
+          (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hS))).symm t)
         (((geometricPointSitePoint B S hS s).toPresheafFiber W w
           ((SmallEtale.topology B S hS).yoneda.obj W).obj).hom (CategoryStruct.id W)) =
       (((geometricPointSitePoint B S hS s).toPresheafFiber W w
-        (Sheaf.ringSheaf (smallEtaleRingSheaf B hS)).obj).hom t) := by
+        (CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hS)).obj).hom t) := by
   refine ((geometricPointSitePoint B S hS s).toPresheafFiber_naturality_apply
     (((SmallEtale.topology B S hS).yonedaEquiv
-      (F := Sheaf.ringSheaf (smallEtaleRingSheaf B hS))).symm t).hom W w
+      (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hS))).symm t).hom W w
     (CategoryStruct.id W)).trans ?_
   refine congrArg ((geometricPointSitePoint B S hS s).toPresheafFiber W w
-    (Sheaf.ringSheaf (smallEtaleRingSheaf B hS)).obj).hom ?_
-  change (Sheaf.ringSheaf (smallEtaleRingSheaf B hS)).obj.map (CategoryStruct.id W).op t = t
-  exact (Sheaf.ringSheaf (smallEtaleRingSheaf B hS)).obj.map_id_apply (op W) t
+    (CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hS)).obj).hom ?_
+  change (CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hS)).obj.map (CategoryStruct.id W).op t = t
+  exact (CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hS)).obj.map_id_apply (op W) t
 
 /-- The lift of a geometric point which a fibre element of a representable sheaf names is the one
 whose germ of the identity morphism it is. -/
-theorem yonedaIso_symm_eq_toPresheafFiber_id (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem yonedaIso_symm_eq_toPresheafFiber_id (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (s : GeometricPoint S) (W : SmallEtale B S hS)
     (w : (geometricPointSitePoint B S hS s).fiber.obj W) :
     ((yonedaCompEtaleStalkPresheafFunctorIso B S hS s).app W).toEquiv.symm w =
@@ -160,9 +162,9 @@ variable (f : X ⟶ Y)
   (hf : (B.inclusion.map f).appTop =
     g.globalSectionsMap (SmallEtale.finalIsTerminal B X.obj X.property)
       (SmallEtale.finalIsTerminal B Y.obj Y.property))
-  [IsAffine Y.obj] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y.obj, ⊤)}
+  [AlgebraicGeometry.IsAffine Y.obj] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y.obj, ⊤)}
   (V : SmallEtale B Y.obj Y.property)
-  [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
   (pres : StandardPresentationOver ((SmallEtale.toScheme B Y.obj Y.property).obj V)
     (schemeStructureHom B Y.obj Y.property V) P)
 
@@ -211,7 +213,7 @@ theorem baseChangeGeometricPointFiberEquivSolutions_comparisonSheafHom
         ((RingedSite.toRingedTopos
           (smallEtaleRingedSite B X.obj X.property)).forgetRing.map g.fSharpInverseImage) z)
     (NatTrans.naturality_apply e.hom (((SmallEtale.topology B Y.obj Y.property).yonedaEquiv
-      (F := Sheaf.ringSheaf (smallEtaleRingSheaf B Y.property))).symm
+      (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B Y.property))).symm
         (presCoord B Y.property V pres i))
       ((((geometricPointSitePoint B Y.obj Y.property y).toPresheafFiber V u
       ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V).obj).hom
@@ -219,7 +221,7 @@ theorem baseChangeGeometricPointFiberEquivSolutions_comparisonSheafHom
   refine Eq.trans
     ((((geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u))).map_comp_apply
     (g.toToposHom.inverseImage.map (((SmallEtale.topology B Y.obj Y.property).yonedaEquiv
-      (F := Sheaf.ringSheaf (smallEtaleRingSheaf B Y.property))).symm
+      (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B Y.property))).symm
         (presCoord B Y.property V pres i)))
     ((RingedSite.toRingedTopos
       (smallEtaleRingedSite B X.obj X.property)).forgetRing.map g.fSharpInverseImage)
@@ -244,7 +246,7 @@ theorem baseChangeGeometricPointFiberEquivSolutions_comparisonSheafHom
   refine Eq.trans
     ((((geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u))).map_comp_apply
     (comparisonSheafHom B g f hf V) (((SmallEtale.topology B X.obj X.property).yonedaEquiv
-      (F := Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
+      (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
       ((SmallEtale.baseChangeProj B f V).appTop.hom (presCoord B Y.property V pres i)))
     (e.hom.app ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V)
       ((((geometricPointSitePoint B Y.obj Y.property y).toPresheafFiber V u
@@ -253,7 +255,7 @@ theorem baseChangeGeometricPointFiberEquivSolutions_comparisonSheafHom
   refine Eq.trans (congrArg (fun z ↦
       (((geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u))).map
         (((SmallEtale.topology B X.obj X.property).yonedaEquiv
-      (F := Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
+      (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
       ((SmallEtale.baseChangeProj B f V).appTop.hom (presCoord B Y.property V pres i))) z) hv) ?_
   exact sheafFiber_map_yonedaEquiv_symm B X.obj X.property x
     ((smallEtaleBaseChange B f).obj V) v
@@ -290,3 +292,4 @@ end StepTwo
 end AlgebraicGeometry
 
 end
+end Stacks

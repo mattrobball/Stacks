@@ -51,11 +51,13 @@ it, which is the Chinese remainder theorem with integer coefficients.
 * [Stacks Project, Tag 03RP](https://stacks.math.columbia.edu/tag/03RP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped BigOperators
 
 namespace AddCommGroup
+open scoped _root_.AddCommGroup
 
 variable {G : Type*} [AddCommGroup G] {ι : Type*} [Fintype ι]
 
@@ -318,3 +320,4 @@ theorem exists_torsionBy_prime_addEquiv {ℓ : ℕ} (hℓ : ℓ.Prime)
 end AddCommGroup
 
 end
+end Stacks

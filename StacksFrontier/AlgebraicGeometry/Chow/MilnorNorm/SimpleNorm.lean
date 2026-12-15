@@ -64,13 +64,13 @@ attribute [local instance] isDiscreteValuationRing_localizationAtPrime_polynomia
 
 /-- A ring homomorphism out of `k[X]` evaluates a polynomial at the image of `X`. -/
 private theorem ringHom_polynomial_apply_eq_eval₂ {R : Type*} [CommRing R]
-    (g : Polynomial k →+* R) (f : Polynomial k) : g f = f.eval₂ (g.comp C) (g X) := by
-  simpa only [eval₂_C_X] using Polynomial.hom_eval₂ f C g X
+    (g : Polynomial k →+* R) (f : Polynomial k) : g f = f.eval₂ (g.comp C) (g _root_.Polynomial.X) := by
+  simpa only [eval₂_C_X] using Polynomial.hom_eval₂ f C g _root_.Polynomial.X
 
 /-- The involution `X ↦ 1/X` evaluates a polynomial at `1/X`. -/
 theorem projectiveLineChartInversion_algebraMap_eq_eval₂ (f : Polynomial k) :
     AlgebraicGeometry.projectiveLineChartInversion k (algebraMap (Polynomial k) (RatFunc k) f) =
-      f.eval₂ (constantsHom k) (algebraMap (Polynomial k) (RatFunc k) X)⁻¹ := by
+      f.eval₂ (constantsHom k) (algebraMap (Polynomial k) (RatFunc k) _root_.Polynomial.X)⁻¹ := by
   refine (ringHom_polynomial_apply_eq_eval₂
     ((AlgebraicGeometry.projectiveLineChartInversion k).toRingHom.comp
       (algebraMap (Polynomial k) (RatFunc k))) f).trans ?_
@@ -80,7 +80,7 @@ theorem projectiveLineChartInversion_algebraMap_eq_eval₂ (f : Polynomial k) :
 
 /-- Evaluating at `X` through the constants is the inclusion of the polynomials. -/
 theorem eval₂_constantsHom_X (f : Polynomial k) :
-    f.eval₂ (constantsHom k) (algebraMap (Polynomial k) (RatFunc k) X) =
+    f.eval₂ (constantsHom k) (algebraMap (Polynomial k) (RatFunc k) _root_.Polynomial.X) =
       algebraMap (Polynomial k) (RatFunc k) f :=
   (ringHom_polynomial_apply_eq_eval₂ (algebraMap (Polynomial k) (RatFunc k)) f).symm
 
@@ -88,12 +88,12 @@ theorem eval₂_constantsHom_X (f : Polynomial k) :
 theorem projectiveLineChartInversion_algebraMap (f : Polynomial k) :
     AlgebraicGeometry.projectiveLineChartInversion k (algebraMap (Polynomial k) (RatFunc k) f) =
       algebraMap (Polynomial k) (RatFunc k) f.reverse *
-        ((algebraMap (Polynomial k) (RatFunc k) X)⁻¹) ^ f.natDegree := by
-  have hX : (algebraMap (Polynomial k) (RatFunc k) X)⁻¹ ≠ 0 :=
+        ((algebraMap (Polynomial k) (RatFunc k) _root_.Polynomial.X)⁻¹) ^ f.natDegree := by
+  have hX : (algebraMap (Polynomial k) (RatFunc k) _root_.Polynomial.X)⁻¹ ≠ 0 :=
     inv_ne_zero (algebraMap_polynomial_ratFunc_ne_zero X_ne_zero)
   let := invertibleOfNonzero hX
   rw [projectiveLineChartInversion_algebraMap_eq_eval₂,
-    ← eval₂_reverse_mul_pow (constantsHom k) (algebraMap (Polynomial k) (RatFunc k) X)⁻¹ f,
+    ← eval₂_reverse_mul_pow (constantsHom k) (algebraMap (Polynomial k) (RatFunc k) _root_.Polynomial.X)⁻¹ f,
     invOf_eq_inv, inv_inv, eval₂_constantsHom_X]
 
 /-- **At infinity, a monic polynomial `φ` is a unit times the `-deg φ`-th power of the
@@ -104,17 +104,17 @@ theorem dvrMilnorShiftMap_inversion_monic {φ : Polynomial k} (hφ : φ.Monic) :
         (milnorKRingMap (AlgebraicGeometry.projectiveLineChartInversion k).toRingHom
           (milnorKSymbol (RatFunc k) (polyUnit hφ.ne_zero))) =
       MilnorKShift.mk 0 ((-(φ.natDegree : ℤ)) • (1 : MilnorKRing _)) := by
-  have hrev : φ.reverse ∉ (Ideal.span {(X : Polynomial k)}) := fun hmem ↦ by
+  have hrev : φ.reverse ∉ (Ideal.span {(_root_.Polynomial.X : Polynomial k)}) := fun hmem ↦ by
     have h0 := X_dvd_iff.mp (Ideal.mem_span_singleton.mp hmem)
     rw [coeff_zero_reverse, hφ.leadingCoeff] at h0
     exact one_ne_zero h0
-  obtain ⟨w, hw⟩ := IsLocalization.map_units (M := (Ideal.span {(X : Polynomial k)}).primeCompl)
+  obtain ⟨w, hw⟩ := IsLocalization.map_units (M := (Ideal.span {(_root_.Polynomial.X : Polynomial k)}).primeCompl)
     (localRingAtOrigin k) ⟨φ.reverse, Ideal.mem_primeCompl_iff.mpr hrev⟩
   have hx : ((Units.map ((AlgebraicGeometry.projectiveLineChartInversion k).toRingHom :
         RatFunc k →* RatFunc k) (polyUnit hφ.ne_zero) : (RatFunc k)ˣ) : RatFunc k) =
       algebraMap (localRingAtOrigin k) (RatFunc k) (w : localRingAtOrigin k) *
         (algebraMap (localRingAtOrigin k) (RatFunc k)
-          (algebraMap (Polynomial k) (localRingAtOrigin k) X)) ^ (-(φ.natDegree : ℤ)) := by
+          (algebraMap (Polynomial k) (localRingAtOrigin k) _root_.Polynomial.X)) ^ (-(φ.natDegree : ℤ)) := by
     change AlgebraicGeometry.projectiveLineChartInversion k
       (algebraMap (Polynomial k) (RatFunc k) φ) = _
     rw [hw, ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply,

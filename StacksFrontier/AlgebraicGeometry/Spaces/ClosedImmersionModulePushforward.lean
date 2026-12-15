@@ -158,15 +158,17 @@ instantiates the site-level Stacks 04BD at a closed immersion, and on quasi-cohe
 * [Stacks Project, Tag 0930](https://stacks.math.columbia.edu/tag/0930)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Direct image of `𝒪`-modules along a closed immersion `f : X ⟶ Y` of algebraic spaces is
@@ -418,3 +420,4 @@ theorem essImage_modulePushforward_iff_of_essSurj (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

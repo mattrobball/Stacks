@@ -46,10 +46,11 @@ under the Zariski reading is involved.  The triangle is therefore transported at
 (`CategoryTheory.comp_comp_eq_of_heq`), each atom by a congruence lemma whose instance is cheap.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
@@ -90,8 +91,9 @@ theorem CategoryTheory.comp_comp_eq_of_heq {𝒟 : Type*} [Category 𝒟] {A B C
   exact H
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Triangle
 
@@ -176,7 +178,7 @@ theorem zariskiReading_map_modulePullbackCompIso_inv_app_unit_comp {T T' : BigFp
       (zariskiReadingFunctor T').map
         (modulePullbackUnitIso B S hS (yonedaSpaceMap h ≫ pointHom x)).hom :=
   CategoryTheory.Functor.map_comp_comp_eq (ℬ := ((BigFppfOver.toScheme B S hS).obj T').Modules)
-    (iℬ := Scheme.Modules.instCategory) (zariskiReadingFunctor T') _ _ _ _
+    (iℬ := AlgebraicGeometry.Scheme.Modules.instCategory) (zariskiReadingFunctor T') _ _ _ _
     (modulePullbackCompIso_inv_app_unit_comp (yonedaSpaceMap h) (pointHom x))
 
 end Triangle
@@ -185,13 +187,13 @@ attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (Q : InvertibleQuotient X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (Q : InvertibleQuotient X E)
 
 /-- The naturality square of the unit square of the inverse-line factor. -/
 theorem inversePointReadingUnitSquare_nat
     [_hQ : IsInvertible (structureCommRings B S hS X) (structureRingSheaf B S hS X).property Q.L]
     {T T' : BigFppfOver B S hS} (x : yoneda.obj T ⟶ X.obj) (h : T' ⟶ T) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           ((zariskiReadingFunctor T).mapIso (modulePullbackUnitIso B S hS (pointHom x))).hom ≫
         ((zariskiReadingPullbackHom h).app
           (SheafOfModules.unit (structureRingSheaf B S hS (yonedaSpace B S hS T)))) =
@@ -214,7 +216,7 @@ theorem inversePointReadingUnitSquare_unit {T T' : BigFppfOver B S hS} (h : T' �
         (zariskiReadingFunctor T').map (modulePullbackUnitIso B S hS
           (representedSpaceMap B S hS h : yonedaSpace B S hS T' ⟶ yonedaSpace B S hS T)).hom ≫
         (zariskiReadingUnitIso T').hom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           (zariskiReadingUnitIso T).hom ≫
         (_root_.SheafOfModules.pullbackObjUnitToUnit (RingedSpaceModuleAdjunction.structureSheafHom
           ((BigFppfOver.toScheme B S hS).map h).toLRSHom.toShHom)) :=
@@ -300,8 +302,8 @@ theorem inversePointReadingUnitSquare
     CategoryTheory.Functor.BaseChangeUnitSquare
       (𝒞₀ := ((BigFppfOver.toScheme B S hS).obj T).Modules)
       (𝒞₁ := ((BigFppfOver.toScheme B S hS).obj T').Modules)
-      (i₀ := Scheme.Modules.instCategory) (i₁ := Scheme.Modules.instCategory)
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h))
+      (i₀ := AlgebraicGeometry.Scheme.Modules.instCategory) (i₁ := AlgebraicGeometry.Scheme.Modules.instCategory)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h))
       (pointZariskiModuleBaseChangeIso X _ (isQuasicoherentOnSite_invertibleTensorPower X Q.L 0)
         x h).hom
       ((zariskiReadingFunctor T).mapIso (modulePullbackUnitIso B S hS (pointHom x)) ≪≫
@@ -312,7 +314,7 @@ theorem inversePointReadingUnitSquare
       (_root_.SheafOfModules.pullbackObjUnitToUnit (RingedSpaceModuleAdjunction.structureSheafHom
         ((BigFppfOver.toScheme B S hS).map h).toLRSHom.toShHom)) :=
   CategoryTheory.Functor.unitSquare_of_squares
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T')
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T')
     ((modulePullbackCompIso B S hS
         (representedSpaceMap B S hS h : yonedaSpace B S hS T' ⟶ yonedaSpace B S hS T)
         (pointHom x)).app (Stacks.SheafOfModules.Invertible.tensorPower
@@ -342,3 +344,4 @@ theorem inversePointReadingUnitSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

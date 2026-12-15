@@ -86,11 +86,13 @@ is stated in the source for Gorenstein curves.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CohenMacaulayCurveSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : CohenMacaulayCurveSituation.{u})
 
@@ -153,7 +155,7 @@ open Stacks.ModuleSkyscraper (modulesStalkFunctor) in
 `ω_X`.** Its kernel is coherent and unsupported at every generic point, hence supported in
 dimension zero, and `ω_X` has no such nonzero submodule (clause (2) of [Stacks, Tag 0BS2]). -/
 theorem mono_sectionMulHom_dualizingSheafOverField
-    (hωc : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent) (L : S.X.Modules)
+    (hωc : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f))) (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] (s : Γ(L, ⊤)) {x : S.X}
     (hx : IsClosed ({x} : Set S.X))
     (hgen : ∀ Z ∈ irreducibleComponents S.X, ∀ y, IsGenericPoint y Z → y ≠ x →
@@ -166,12 +168,12 @@ theorem mono_sectionMulHom_dualizingSheafOverField
     fun y hy => mem_nonvanishingLocus_of_mem_genericPointsOne L s hx hgen hy
   have hLc := S.isCoherent_of_isInvertible' L
   have := hωc
-  have : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
+  have : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
       Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
-      (S.X.ringCatSheaf.property)⟩).obj ω).obj L)).IsCoherent :=
+      (S.X.ringCatSheaf.property)⟩).obj ω).obj L))) :=
     S.isCoherent_tensorSheaf' ω L hωc hLc
-  have hkercoh : (kernel (sectionMulHom ω L s)).IsCoherent :=
-    isCoherent_kernel_of_isCoherent ‹ω.IsCoherent› ‹_› (sectionMulHom ω L s)
+  have hkercoh : (Root.SheafOfModules.IsCoherent (kernel (sectionMulHom ω L s))) :=
+    isCoherent_kernel_of_isCoherent ‹(Root.SheafOfModules.IsCoherent ω)› ‹_› (sectionMulHom ω L s)
   have hkerdim : topologicalKrullDim
       (SheafOfModules.supp (kernel (sectionMulHom ω L s))) ≤ 0 :=
     topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdim1 _ hkercoh
@@ -195,14 +197,14 @@ ring; such a module is free
 (`IsDiscreteValuationRing.free_of_injective_of_range_le_maximalIdeal_smul`). -/
 theorem free_modulesStalk_dualizingSheafOverField_of_isClosed [IsAlgClosed S.k]
     [IsCurve S.k S.f] [IsNormal S.X]
-    (hωc : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent) (L : S.X.Modules)
+    (hωc : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f))) (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L) (x : S.X)
     (hx : IsClosed ({x} : Set S.X)) :
     Module.Free (S.X.presheaf.stalk x)
       ((modulesStalkFunctor S.X x).obj (Stacks.Duality.dualizingSheafOverField S.f)) := by
   set ω := Stacks.Duality.dualizingSheafOverField S.f
-  have : IsNoetherian S.X := S.isNoetherian
+  have : AlgebraicGeometry.IsNoetherian S.X := S.isNoetherian
   obtain ⟨s, hsx, hgen⟩ :=
     exists_globalSection_vanishing_at_isClosed_nonvanishing_genericPoint S.f L hL x hx
   obtain ⟨s', hs'⟩ := S.exists_mem_nonvanishingLocus L hL x
@@ -242,15 +244,15 @@ closed field.** For a globally generated very ample `ℒ` of degree at least two
 most `deg ℒ` (`twistDegree_le_of_mono`, a consequence of clause (5) of [Stacks, Tag 0BS2]); so the
 length is at most one. It is not zero, for then `ω_X` would be supported in dimension zero and
 hence vanish by the Cohen--Macaulay assertion of clause (2) of [Stacks, Tag 0BS2]. -/
-theorem stalkLengthNat_genericPoint_dualizingSheafOverField [IsAlgClosed S.k] [IsIntegral S.X]
-    (hωc : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent) (L : S.X.Modules)
+theorem stalkLengthNat_genericPoint_dualizingSheafOverField [IsAlgClosed S.k] [AlgebraicGeometry.IsIntegral S.X]
+    (hωc : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f))) (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L) (σ : L.GeneratingSections)
     (hd : 2 ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L) :
     stalkLengthNat (Stacks.Duality.dualizingSheafOverField S.f) (genericPoint S.X) = 1 := by
   classical
   set ω := Stacks.Duality.dualizingSheafOverField S.f
-  have : IsNoetherian S.X := S.isNoetherian
+  have : AlgebraicGeometry.IsNoetherian S.X := S.isNoetherian
   have : Fintype (genericPointsOne S.X) :=
     @Fintype.ofFinite _ (finite_genericPointsOne S.X).to_subtype
   let ξ : genericPointsOne S.X :=
@@ -300,8 +302,8 @@ theorem isInvertible_dualizingSheafOverField_of_isAlgClosed [IsAlgClosed S.k] [I
   set ω := Stacks.Duality.dualizingSheafOverField S.f
   obtain ⟨L, hLinv, hL, hd⟩ := S.exists_isRelativelyVeryAmple_two_le_invertibleCurveDegree
   obtain ⟨σ⟩ := S.nonempty_generatingSections_of_isRelativelyVeryAmple L hL
-  have hωc : ω.IsCoherent := S.isCoherent_dualizingSheafOverField_of_generatingSections L hL σ hd
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have hωc : (Root.SheafOfModules.IsCoherent ω) := S.isCoherent_dualizingSheafOverField_of_generatingSections L hL σ hd
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have hfield : IsField (S.X.presheaf.stalk (genericPoint S.X)) :=
     Field.toIsField S.X.functionField
   have hfree : ∀ x : S.X, Module.Free (S.X.presheaf.stalk x)
@@ -333,16 +335,18 @@ theorem isInvertible_dualizingSheafOverField_of_isAlgClosed [IsAlgClosed S.k] [I
 end AlgebraicGeometry.CohenMacaulayCurveSituation
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The datum of Situation [Stacks, Tag 0B5D] attached to a proper curve over `k` with
 `H⁰(X, 𝒪_X) = k`. -/
-abbrev cohenMacaulayCurveSituationOfIsCurve [IsCurve k f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] : CohenMacaulayCurveSituation.{u} where
+abbrev cohenMacaulayCurveSituationOfIsCurve [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] : CohenMacaulayCurveSituation.{u} where
   k := k
   X := X
   f := f
   dimension_one := IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
 
 end AlgebraicGeometry
+end Stacks

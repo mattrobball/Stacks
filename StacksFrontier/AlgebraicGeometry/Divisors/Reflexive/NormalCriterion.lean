@@ -64,17 +64,19 @@ which is stronger than the existence of some isomorphism.
 * [Stacks Project, Tag 0AUW](https://stacks.math.columbia.edu/tag/0AUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Serre's condition on the sections over an affine open -/
 
@@ -95,8 +97,8 @@ private lemma module_serreSk_congr_of_ringEquiv {A B : Type*} [CommRing A] [Comm
 /-- On an affine open, Serre's condition `(Sₖ)` for the localization of the module of sections at
 the prime of `x` is Serre's condition for the stalk at `x`: the germ map presents the stalk as
 that localization. -/
-private lemma affine_stalk_serre_iff [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (U : X.Opens) (hU : IsAffineOpen U) (x : X)
+private lemma affine_stalk_serre_iff [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (x : X)
     (hx : x ∈ U) (k : ℕ) :
     (min (k : WithBot ℕ∞) (Module.supportDim
           (Localization.AtPrime (hU.primeIdealOf ⟨x, hx⟩).asIdeal)
@@ -111,8 +113,8 @@ private lemma affine_stalk_serre_iff [IsLocallyNoetherian X] (F : X.Modules)
         (Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
           (F.presheaf.stalk x) : WithBot ℕ∞) := by
   set p := (hU.primeIdealOf ⟨x, hx⟩).asIdeal with hp
-  have hqc : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  have hft : F.IsFiniteType := _root_.IsCoherent.toIsFiniteType F
+  have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  have hft : F.IsFiniteType := IsCoherent.toIsFiniteType F
   have hfinM : Module.Finite Γ(X, U) Γ(F, U) := moduleFinite_sections_on_affine F U hU
   let : Module Γ(X, U) (F.presheaf.stalk x) := affineStalkModule F U x hx
   let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hx).hom.toAlgebra
@@ -203,9 +205,9 @@ private lemma min_unbotD_le_of_min_le {k : ℕ} {sd : WithBot ℕ∞} {dp : ℕ�
 /-- **Serre's condition is affine-local.**  If a coherent module on a locally Noetherian scheme
 satisfies `(Sₖ)`, then its module of sections over an affine open satisfies `(Sₖ)`. -/
 @[ega "IV 5.7.2" "special case"]
-private lemma propertySkModule_sections_of_sheafHasPropertySk [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] (k : ℕ)
-    (hF : SheafHasPropertySk X F k) (U : X.Opens) (hU : IsAffineOpen U)
+private lemma propertySkModule_sections_of_sheafHasPropertySk [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (k : ℕ)
+    (hF : SheafHasPropertySk X F k) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     [IsNoetherianRing Γ(X, U)] [Module.Finite Γ(X, U) Γ(F, U)] :
     PropertySkModule Γ(X, U) Γ(F, U) k := by
   intro q hq
@@ -242,16 +244,16 @@ private lemma propertySkModule_sections_of_sheafHasPropertySk [IsLocallyNoetheri
 
 /-- **[Stacks, Tag 02IZ].**  The Krull dimension of the local ring at a point is the
 codimension of the closure of that point. -/
-private lemma ringKrullDim_stalk_eq_codimension (X : Scheme.{u}) (x : X) :
+private lemma ringKrullDim_stalk_eq_codimension (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ringKrullDim (X.presheaf.stalk x) =
-      (codimension (IrreducibleCloseds.closureSingleton x) : WithBot ℕ∞) := by
+      (codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) : WithBot ℕ∞) := by
   rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight,
     coheight_eq_codimension_closureSingleton]
 
 /-- On a locally Noetherian normal scheme the local ring at a point whose closure has
 codimension at least two has depth at least two. -/
-private lemma two_le_depth_stalk_of_two_le_codimension [IsLocallyNoetherian X] [IsNormal X]
-    (x : X) (hx : (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+private lemma two_le_depth_stalk_of_two_le_codimension [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
+    (x : X) (hx : (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) :=
   two_le_depth_stalk_of_two_le_coheight x
@@ -278,11 +280,11 @@ private lemma free_stalk_of_mem_freeLocus (F : X.Modules) {x : X} (hx : x ∈ fr
 
 /-- **[Stacks, Tag 0B8J].**  A coherent module with free stalk at `x` is free on a
 neighbourhood of `x`, so `x` lies in the free locus. -/
-private lemma mem_freeLocus_of_free_stalk [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (x : X)
+private lemma mem_freeLocus_of_free_stalk [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] (x : X)
     (hfree : Module.Free (X.presheaf.stalk x) (F.presheaf.stalk x)) :
     x ∈ freeLocus F := by
-  have : F.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent F
+  have : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
   have : Module.Finite (X.presheaf.stalk x) (F.presheaf.stalk x) :=
     AlgebraicGeometry.Scheme.Modules.finite_stalk_of_isCoherent F x
   let b := Module.Free.chooseBasis (X.presheaf.stalk x) (F.presheaf.stalk x)
@@ -342,27 +344,27 @@ private lemma free_of_isReflexive_of_ringKrullDim_le_one {R M : Type*} [CommRing
    every point, such that `j^*F` is finite locally free and the canonical map `F → j_*j^*F` is
    an isomorphism. -/
 @[stacks 0AY6]
-theorem isReflexive_isTorsionFree_propertyS2_extension_tfae (X : Scheme.{u}) [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] :
+theorem isReflexive_isTorsionFree_propertyS2_extension_tfae (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] :
     List.TFAE [
       IsReflexive F,
       IsTorsionFree F ∧ SheafHasPropertySk X F 2,
       ∃ U : X.Opens,
         (∀ x : X, x ∉ U →
-          (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) ∧
+          (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) ∧
         SheafOfModules.IsFiniteLocallyFree (F.restrict U.ι) ∧
-        IsIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F)] := by
-  have hqc : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  have hft : F.IsFiniteType := _root_.IsCoherent.toIsFiniteType F
-  have hfp : F.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent F
+        IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F)] := by
+  have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  have hft : F.IsFiniteType := IsCoherent.toIsFiniteType F
+  have hfp : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
   have hdfp : (dualSheaf F).IsFinitePresentation := isFinitePresentation_dualSheaf F
-  have hres (U : X.Opens) : IsLocallyNoetherian U.toScheme ∧
-      _root_.SheafOfModules.IsCoherent (F.restrict U.ι) ∧
+  have hres (U : X.Opens) : AlgebraicGeometry.IsLocallyNoetherian U.toScheme ∧
+      Root.SheafOfModules.IsCoherent (F.restrict U.ι) ∧
       (F.restrict U.ι).IsFinitePresentation := by
-    have hUN := isLocallyNoetherian_of_isOpenImmersion U.ι
+    have hUN := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
     have hGcoh := isCoherent_restrict U F
-    exact ⟨hUN, hGcoh, _root_.isFinitePresentation_of_isCoherent _⟩
+    exact ⟨hUN, hGcoh, isFinitePresentation_of_isCoherent _⟩
   tfae_have 1 → 2 := fun hF =>
     ⟨isTorsionFree_of_isReflexive_of_isLocallyNoetherian F hF,
       sheafHasPropertySk_two_of_isReflexive F hF
@@ -372,8 +374,8 @@ theorem isReflexive_isTorsionFree_propertyS2_extension_tfae (X : Scheme.{u}) [Is
     rintro ⟨hTF, hS2⟩
     refine (isReflexive_iff_sections_isReflexive X F).2 fun U hU => ?_
     by_cases hne : Nonempty U
-    · have : IsDomain Γ(X, U) := IsIntegral.component_integral U
-      have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    · have : IsDomain Γ(X, U) := AlgebraicGeometry.IsIntegral.component_integral U
+      have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
       have : IsIntegrallyClosed Γ(X, U) :=
         (isNormal_iff_forall_affineOpen_normal X).mp inferInstance ⟨U, hU⟩ hne
       have : Module.Finite Γ(X, U) Γ(F, U) := moduleFinite_sections_on_affine F U hU
@@ -391,7 +393,7 @@ theorem isReflexive_isTorsionFree_propertyS2_extension_tfae (X : Scheme.{u}) [Is
   tfae_have 1 → 3 := by
     intro hF
     have hcodim : ∀ x : X, x ∉ (⟨freeLocus F, isOpen_freeLocus F⟩ : X.Opens) →
-        (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x) := by
+        (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
       intro x hx
       by_contra hnot
       have hdim : ringKrullDim (X.presheaf.stalk x) ≤ (1 : WithBot ℕ∞) := by
@@ -453,12 +455,12 @@ theorem isReflexive_isTorsionFree_propertyS2_extension_tfae (X : Scheme.{u}) [Is
       infer_instance
     obtain ⟨hPcoh, hPrefl⟩ :=
       isCoherent_and_isReflexive_pushforward X U hdepth (F.restrict U.ι) hGcoh hGrefl
-    have : _root_.SheafOfModules.IsCoherent
-      ((Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι)) := hPcoh
-    let eF : F ≅ (Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι) :=
-      asIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) ≪≫
-        (Scheme.Modules.pushforward U.ι).mapIso
-          ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
+    have : Root.SheafOfModules.IsCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι)) := hPcoh
+    let eF : F ≅ (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.restrict U.ι) :=
+      asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).mapIso
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
     exact Stacks.AlgebraicGeometry.ReflexiveModules.isReflexive_of_iso eF.symm hPrefl
   tfae_finish
 
@@ -466,3 +468,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

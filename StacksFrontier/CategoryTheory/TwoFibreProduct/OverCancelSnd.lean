@@ -77,9 +77,10 @@ silently rather than reporting a mismatch.
 * [Stacks Project, Tag 02XD](https://stacks.math.columbia.edu/tag/02XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -304,7 +305,7 @@ theorem essSurj_cancelSnd : (cancelSnd p𝒵 p𝒳 p𝒴 p𝒰 g f c G hf θ hθ
           eqToHom (show p𝒰.obj Q.y = Q.base from Q.hy)
         = eqToHom (show Q.base = p𝒵.obj Q.x from Q.hx.symm) ≫ p𝒵.map (𝟙 Q.x) ≫
           eqToHom (show p𝒵.obj Q.x = Q.base from Q.hx) := by
-      simp only [Functor.map_id, Category.id_comp, eqToHom_trans, eqToHom_refl]
+      simp only [CategoryTheory.Functor.map_id, Category.id_comp, eqToHom_trans, eqToHom_refl]
     have hw1 : g.map (𝟙 Q.x) ≫ Q.iso.hom
         = ((Q.iso.hom ≫ (θ.app Q.y).inv) ≫
             f.map (𝟙 (c.obj Q.y)) ≫ θ.hom.app Q.y) ≫ G.map (𝟙 Q.y) := by
@@ -336,9 +337,9 @@ Only `Nonempty` is asserted, for the reason recorded at
 `StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence`: the quasi-inverse over `𝒞`
 is produced by a choice inside an existential statement, and every consumer asks for no more. -/
 theorem nonempty_equivalenceOver_cancelSnd
-    (h₁ : (structureFunctor (structureFunctor p𝒵 p𝒳 p𝒴 g f) p𝒰 p𝒳
-      (snd p𝒵 p𝒳 p𝒴 g f) c).IsFiberedInGroupoids)
-    (h₂ : (structureFunctor p𝒵 p𝒰 p𝒴 g G).IsFiberedInGroupoids) :
+    (h₁ : (Functor.IsFiberedInGroupoids (structureFunctor (structureFunctor p𝒵 p𝒳 p𝒴 g f) p𝒰 p𝒳
+      (snd p𝒵 p𝒳 p𝒴 g f) c)))
+    (h₂ : (Functor.IsFiberedInGroupoids (structureFunctor p𝒵 p𝒰 p𝒴 g G))) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (structureFunctor (structureFunctor p𝒵 p𝒳 p𝒴 g f) p𝒰 p𝒳 (snd p𝒵 p𝒳 p𝒴 g f) c)
       (structureFunctor p𝒵 p𝒰 p𝒴 g G)) :=
@@ -350,3 +351,4 @@ theorem nonempty_equivalenceOver_cancelSnd
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

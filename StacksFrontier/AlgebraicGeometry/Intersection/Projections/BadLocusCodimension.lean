@@ -108,11 +108,13 @@ homogeneous component of an element of the vanishing ideal by a degree-one form 
 * [Stacks Project, Tag 0B2W](https://stacks.math.columbia.edu/tag/0B2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
@@ -152,6 +154,7 @@ private theorem lift_smul_scalar {A : Type*} [CommRing A] [Algebra R A] (ψ : M 
 end SymmetricAlgebra
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -594,9 +597,9 @@ public theorem coe_notMem_basicOpen_iff_lift_eval_eq_zero {m : ℕ}
     (p : ClosedPoints k (Module.Dual k (V →ₗ[k] V))) (g : V →ₗ[k] V) (hg : g ≠ 0)
     (hpg : dualEndClosedPointsEquiv k V p = Projectivization.mk k g hg) :
     (p : projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))) ∉
-        Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V))) z ↔
+        AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V))) z ↔
       SymmetricAlgebra.lift (Module.Dual.eval k (V →ₗ[k] V) g) z = 0 := by
-  rw [Proj.mem_basicOpen, not_not, val_eq_linearFunctionalPoint k V p g hg hpg,
+  rw [AlgebraicGeometry.Proj.mem_basicOpen, not_not, val_eq_linearFunctionalPoint k V p g hg hpg,
     linearFunctionalPoint_mem, SymPow.symAlgMap_eq_zero_iff_lift_eq_zero _ hz]
 
 /-- **The locus in `Z` cut out by a substituted form.** The points of the determinant
@@ -606,7 +609,7 @@ also vanishes. -/
     (h : SymmetricAlgebra k V) :
     Set (projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))) :=
   determinantHypersurface k V ∩
-    ((Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
+    ((AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
         (adjugateSubstForm k V i h) :
       (projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))).Opens) :
       Set (projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))))ᶜ
@@ -616,7 +619,7 @@ omit [IsAlgClosed k] in
 public theorem isClosed_adjugateSubstLocus (i : Fin (Module.finrank k V))
     (h : SymmetricAlgebra k V) : IsClosed (adjugateSubstLocus k V i h) :=
   (isClosed_determinantHypersurface k V).inter
-    (Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
+    (AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
       (adjugateSubstForm k V i h)).isOpen.isClosed_compl
 
 omit [IsAlgClosed k] in
@@ -760,7 +763,7 @@ public theorem exists_isClosed_two_le_codimension_notMem_endDomain
         dualEndClosedPointsEquiv k V p = Projectivization.mk k g hg →
         ¬ X ⊆ (endDomain k V g : Set (projectiveSpaceOfModule k V)) →
         (p : projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))) ∈ B) ∧
-      ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x) := by
+      ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   have hntV : Nontrivial V := Module.nontrivial_of_finrank_pos (R := k) (by omega)
   have hnt := nontrivial_dual_end k V (by omega)
   obtain ⟨f₀, hf₀, hf₀X⟩ := exists_linearFunctionalPoint_notMem_of_ne_univ k V hXc hXne
@@ -821,7 +824,7 @@ public theorem exists_isOpen_closedPoint_line_isGood_of_clauseTwo [Nontrivial V]
       ¬ IsGoodEndomorphism k V (X : Set (projectiveSpaceOfModule k V))
           (Y : Set (projectiveSpaceOfModule k V)) g →
       (p : projectiveSpaceOfModule k (ParameterModule k V)) ∈ B₂)
-    (hB₂codim : ∀ x ∈ B₂, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) :
+    (hB₂codim : ∀ x ∈ B₂, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) :
     ∃ U : Set (projectiveSpaceOfModule k (ParameterModule k V)), IsOpen U ∧ U.Nonempty ∧
       ∀ q ∈ U, IsClosed ({q} : Set (projectiveSpaceOfModule k (ParameterModule k V))) →
         ∃ L : Submodule k (ParameterModule k V),
@@ -882,3 +885,4 @@ end Locus
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

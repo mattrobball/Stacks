@@ -34,11 +34,13 @@ available.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory AlgebraicGeometry
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks 021N.** Every smooth covering family is an fppf covering family. -/
 @[stacks 021N "smooth coverings"]
@@ -60,3 +62,4 @@ public theorem etalePrecoverage_le_fppfPrecoverage :
 add_to_stacks 021N "Zariski coverings" Scheme.zariskiPrecoverage_le_fppfPrecoverage
 
 end AlgebraicGeometry.Scheme
+end Stacks

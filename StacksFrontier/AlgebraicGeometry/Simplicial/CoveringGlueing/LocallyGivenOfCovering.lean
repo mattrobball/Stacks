@@ -29,13 +29,15 @@ The objects `E_{(V, i, a)}` live on the slice of `C/X` over `V ⟶ X`; they are 
 live on the slice `C/V` of `C`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite.CoveringGlueing
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -169,3 +171,4 @@ def locallyGiven (hρ : IsCocycle f ρ) : LocallyGiven.{0, u, u, u, u, u} (X.ove
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

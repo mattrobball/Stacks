@@ -83,7 +83,7 @@ theorem kummerPointClassReductionSquare (K : Type u) [Field K] (ℓ : ℕ) :
       hZ _ ⟨(pullback.fst o n).base t, by
         rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]⟩
     exact Functor.map_isZero (etaleModuleRestrictScalars (ZMod.castHom h (ZMod ℓ))
-      (pullback o n)) h0
+      (Limits.pullback o n)) h0
   have := isIso_extensionByZeroToDirectImage_of_isZero (ZMod (ℓ ^ (r + 1))) n o
     (pullback.snd o n) (pullback.fst o n) (IsPullback.of_hasPullback o n) hcov _ hP
   have hb := bijective_etaleModuleRestriction_map_extensionByZero (ZMod (ℓ ^ (r + 1))) n

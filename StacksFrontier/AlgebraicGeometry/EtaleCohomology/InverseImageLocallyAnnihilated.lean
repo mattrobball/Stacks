@@ -47,8 +47,8 @@ Situation 0A52 move from `f_* F` back to `F` in Lemma 0A5D.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -247,10 +247,10 @@ theorem locallyAnnihilated_etaleAbelianInverseImage (hP : ∃ n, P n)
     (hmul : ∀ m n, P m → P n → P (m * n))
     (G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hG : LocallyAnnihilated Y.smallEtaleTopology P G) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     LocallyAnnihilated X.smallEtaleTopology P ((etaleAbelianInverseImage.{u, v} f).obj G) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
   locallyAnnihilated_sheafPullbackConstruction (smallEtaleBaseChange f) hP hmul G hG
 
 /-- **Tag 04C9, the counit.** For an integral morphism `f`, the counit `f⁻¹ f_* F ⟶ F` of the

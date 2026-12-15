@@ -40,11 +40,11 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 bridge `C` indexes a one-dimensional irreducible component of `X`, with closure the support of
 `C`, and `C` is isomorphic over `X` to the reduced component at `ζ`. -/
 theorem exists_genericPointsOne_reducedComponent_iso_of_isRationalBridge
-    (hdim : topologicalKrullDim X = 1) {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+    (hdim : topologicalKrullDim X = 1) {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     ∃ ζ : genericPointsOne X, closure ({ζ.val} : Set X) = (C.support : Set X) ∧
       ∃ ψ : C.subscheme ⟶ reducedComponent X ζ, IsIso ψ ∧
         ψ ≫ reducedComponentι X ζ = C.subschemeι := by
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   have hCdim := topologicalKrullDim_subscheme_eq_one_of_isRationalBridge k X hdim hC
   let ζ : genericPointsOne X :=
     ⟨_, genericPoint_mem_genericPointsOne C.subschemeι hdim.le hCdim⟩
@@ -55,17 +55,17 @@ theorem exists_genericPointsOne_reducedComponent_iso_of_isRationalBridge
 restriction of an invertible `𝒪_X`-module `L` to the rational bridge `C` has degree zero over `k`,
 then `L|_C ≅ 𝒪_C` ([Stacks, Tag 0C6M] over the field `H⁰(C, 𝒪_C)`). -/
 theorem nonempty_pullback_subschemeι_iso_unit_of_isRationalBridge
-    (hdim : topologicalKrullDim X = 1) (C : X.IdealSheafData) (hC : IsRationalBridge k X C)
+    (hdim : topologicalKrullDim X = 1) (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (hdeg : haveI := SheafOfModules.isInvertible_pullback C.subschemeι L
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k)))
+    (hdeg : haveI := AlgebraicGeometry.SheafOfModules.isInvertible_pullback C.subschemeι L
+      AlgebraicGeometry.invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k)))
         (topologicalKrullDim_subscheme_eq_one_of_isRationalBridge k X hdim hC).le
         ((Scheme.Modules.pullback C.subschemeι).obj L) = 0) :
     Nonempty ((Scheme.Modules.pullback C.subschemeι).obj L ≅
       SheafOfModules.unit C.subscheme.ringCatSheaf) := by
-  have := SheafOfModules.isInvertible_pullback C.subschemeι L
+  have := AlgebraicGeometry.SheafOfModules.isInvertible_pullback C.subschemeι L
   let fC := C.subschemeι ≫ (X ↘ Spec (.of k))
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   have hCdim : topologicalKrullDim C.subscheme = 1 :=
     topologicalKrullDim_subscheme_eq_one_of_isRationalBridge k X hdim hC
   let : Field Γ(C.subscheme, ⊤) := (isField_of_universallyClosed k fC).toField
@@ -80,20 +80,20 @@ theorem nonempty_pullback_subschemeι_iso_unit_of_isRationalBridge
     change C.subscheme.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ fC.appTop) = fC
     rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality]
     simp
-  have : Module.Finite k Γ(C.subscheme, ⊤) := (isField_and_finite_globalSections k fC).2
-  have : IsCurve Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ :=
+  have : Module.Finite k Γ(C.subscheme, ⊤) := (AlgebraicGeometry.isField_and_finite_globalSections k fC).2
+  have : AlgebraicGeometry.IsCurve Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ :=
     { topologicalKrullDim_eq_one := hCdim }
-  have hdeg' : invertibleCurveDegree Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ hCdim.le
+  have hdeg' : AlgebraicGeometry.invertibleCurveDegree Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ hCdim.le
       ((Scheme.Modules.pullback C.subschemeι).obj L) = 0 := by
     have h : (Module.finrank k Γ(C.subscheme, ⊤) : ℤ) *
-        invertibleCurveDegree Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ hCdim.le
+        AlgebraicGeometry.invertibleCurveDegree Γ(C.subscheme, ⊤) C.subscheme.toSpecΓ hCdim.le
           ((Scheme.Modules.pullback C.subschemeι).obj L) = 0 :=
-      (invertibleCurveDegree_eq_finrank_mul_of_comp_SpecMap k Γ(C.subscheme, ⊤) fC
+      (AlgebraicGeometry.invertibleCurveDegree_eq_finrank_mul_of_comp_SpecMap k Γ(C.subscheme, ⊤) fC
         C.subscheme.toSpecΓ hf hCdim.le _).symm.trans hdeg
     have hpos : (0 : ℤ) < Module.finrank k Γ(C.subscheme, ⊤) := by
       exact_mod_cast Module.finrank_pos
     exact (mul_eq_zero.1 h).resolve_left hpos.ne'
-  exact isTrivial_of_genus_eq_zero_of_invertibleCurveDegree_eq_zero Γ(C.subscheme, ⊤)
+  exact AlgebraicGeometry.isTrivial_of_genus_eq_zero_of_invertibleCurveDegree_eq_zero Γ(C.subscheme, ⊤)
     C.subscheme.toSpecΓ _ hC.genus_eq_zero hdeg'
 
 end Stacks.Curves

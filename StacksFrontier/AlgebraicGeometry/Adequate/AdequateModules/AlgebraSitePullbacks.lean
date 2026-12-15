@@ -103,7 +103,7 @@ end Algebras
 
 section Site
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- **The algebra site of a chosen big site has fibre products.**  A fibre product there is a
 pushout `B' ⊗_D C'` of the underlying algebras, which is again an algebra of the site because
@@ -120,7 +120,7 @@ public theorem isPushout_algebraSiteRings_of_isPullback
     IsPushout ((algebraSiteRings B).map a.op) ((algebraSiteRings B).map b.op)
       ((algebraSiteRings B).map fst.op) ((algebraSiteRings B).map snd.op) :=
   h.unop.flip.map
-    (AdequateFunctor.siteAlgebraInclusion (A : Type u) (schemeSizeBelow B.cutoff) ⋙
+    (AdequateFunctor.siteAlgebraInclusion (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff) ⋙
       forget₂ (CommAlgCat.{u} (A : Type u)) CommRingCat.{u})
 
 /-- The spectrum functor of the algebra site carries a fibre-product square to a fibre-product

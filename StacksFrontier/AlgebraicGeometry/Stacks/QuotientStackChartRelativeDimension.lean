@@ -56,15 +56,17 @@ Every point of `X` is the target of a point of `G ×_A X`, namely of its identit
 * [Stacks Project, Tag 06FE](https://stacks.math.columbia.edu/tag/06FE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative dimension of the atlas `U ⟶ [U/R]` is that of the source map.** Let `𝒬` be a
 model of the quotient stack of a groupoid `(U, R, s, t, c)` whose source is locally of finite type.
@@ -89,8 +91,8 @@ theorem hasRelativeDimensionAt_source_of_relativeDimensionAt
   have hUrep := isRepresentableByAlgebraicSpace_fibredCategory B S hS H.objects.obj
     H.objects.property
   have hQc :
-      Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS f f).underlying :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      CategoryTheory.Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS f f).underlying :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom f.hom
   let eP := quotientStackModelArrowEquivalenceOver H 𝒬 e
   have hQpt : IsRepresentableByAlgebraicSpace B S hS
@@ -150,36 +152,36 @@ theorem exists_pointsMap_target_eq {A : AlgebraicSpaces B S hS}
 
 section Action
 
-variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (Spec (.of k)))
-  (G : Space.GroupAlgebraicSpace C (Spec (.of k)) hk
-    (Space.terminalSpace C (Spec (.of k)) hk).obj
-    (Space.terminalSpace C (Spec (.of k)) hk).property)
-  (X : Over (Space.terminalSpace C (Spec (.of k)) hk).obj) [ModObj G.obj.X X]
-  (hX : IsAlgebraicSpace C (Spec (.of k)) hk X.left)
+variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+  (G : Space.GroupAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property)
+  (X : Over (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj) [ModObj G.obj.X X]
+  (hX : IsAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk X.left)
 
 /-- The source map `G ×_k X ⟶ X` of the action groupoid of a group locally of finite type over
 a field is locally of finite type, being a base change of the structure morphism of the group. -/
 theorem isLocallyOfFiniteType_source_groupoidOfAction
-    (hGft : Space.IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom) :
-    Space.IsLocallyOfFiniteType C (Spec (.of k)) hk
-      (Space.groupoidOfAction (Space.terminalSpace C (Spec (.of k)) hk) G.obj.X X G.property
+    (hGft : Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom) :
+    Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk
+      (Space.groupoidOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G.obj.X X G.property
         hX).groupoid.source.hom :=
-  Space.IsLocallyOfFiniteType.of_isPullback C (Spec (.of k)) hk
+  Space.IsLocallyOfFiniteType.of_isPullback C (AlgebraicGeometry.Spec (.of k)) hk
     (IsPullback.of_hasPullback G.obj.X.hom X.hom).flip G.property
-    (Space.terminalSpace C (Spec (.of k)) hk).property hGft
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property hGft
 
 /-- A group algebraic space locally of finite type over a field `k` has dimension `m` as soon
 as its structure morphism has relative dimension `m` at some point. -/
 private theorem dimension_eq_of_hasRelativeDimensionAt
-    (hGft : Space.IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom) (m : ℕ∞)
-    (g : Space.points C (Spec (.of k)) hk G.obj.X.left)
-    (hm : Space.HasRelativeDimensionAt m C (Spec (.of k)) hk G.obj.X.hom g) :
-    Space.dimension C (Spec (.of k)) hk G.obj.X.left G.property = (m : WithBot ℕ∞) := by
-  let p : Space.FieldValuedPoint C (Spec (.of k)) hk
-      (Space.terminalSpace C (Spec (.of k)) hk).obj :=
+    (hGft : Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom) (m : ℕ∞)
+    (g : Space.points C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left)
+    (hm : Space.HasRelativeDimensionAt m C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom g) :
+    Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property = (m : WithBot ℕ∞) := by
+  let p : Space.FieldValuedPoint C (AlgebraicGeometry.Spec (.of k)) hk
+      (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj :=
     { carrier := k, contained := hk, toBase := 𝟙 _, value := 𝟙 _ }
   rw [Space.dimension_eq_dimensionAtPoint_of_groupAlgebraicSpace C hk G hGft g]
-  exact (Space.relativeDimensionAt_fieldTarget_iff_dimensionAtPoint C (Spec (.of k)) hk
+  exact (Space.relativeDimensionAt_fieldTarget_iff_dimensionAtPoint C (AlgebraicGeometry.Spec (.of k)) hk
     G.property p G.obj.X.hom g m).mp hm
 
 /-- **The atlas `X ⟶ [X/G]` has relative dimension `dim(G)` at every point.** Let a group
@@ -191,34 +193,34 @@ The fibre of the atlas is a fibre of the source map `G ×_k X ⟶ X`, which is a
 `G ⟶ Spec k` (Stacks 04NS); over a field relative dimension is dimension (Stacks 0D4M), and a
 group over a field has the same dimension at each of its points (Stacks 06FE). -/
 theorem relativeDimensionAt_quotientStackModelProjection_eq_dimension
-    (hGft : Space.IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom)
-    (𝒬 : AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
+    (hGft : Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom)
+    (𝒬 : AlgebraicStacks.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (quotientStack (Space.groupoidOfAction (Space.terminalSpace C (Spec (.of k)) hk) G.obj.X X
+      (quotientStack (Space.groupoidOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G.obj.X X
         G.property hX).groupoid).p 𝒬.val.val.p)
-    (hf : AlgebraicStacks.IsLocallyOfFiniteType C (Spec (.of k)) hk
-      (quotientStackModelProjection.{u, w} C (Spec (.of k)) hk
-        (Space.terminalSpace C (Spec (.of k)) hk)
-        (Space.groupoidOfAction (Space.terminalSpace C (Spec (.of k)) hk) G.obj.X X G.property
+    (hf : AlgebraicStacks.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk
+      (quotientStackModelProjection.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk
+        (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk)
+        (Space.groupoidOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G.obj.X X G.property
           hX).groupoid 𝒬 e))
-    (t : Space.points C (Spec (.of k)) hk X.left) :
-    relativeDimensionAt.{u, w} C (Spec (.of k)) hk X.left hX 𝒬
-        (quotientStackModelProjection.{u, w} C (Spec (.of k)) hk
-          (Space.terminalSpace C (Spec (.of k)) hk)
-          (Space.groupoidOfAction (Space.terminalSpace C (Spec (.of k)) hk) G.obj.X X G.property
+    (t : Space.points C (AlgebraicGeometry.Spec (.of k)) hk X.left) :
+    relativeDimensionAt.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk X.left hX 𝒬
+        (quotientStackModelProjection.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk
+          (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk)
+          (Space.groupoidOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G.obj.X X G.property
             hX).groupoid 𝒬 e) hf t =
-      Space.dimension C (Spec (.of k)) hk G.obj.X.left G.property := by
-  let H := (Space.groupoidOfAction (Space.terminalSpace C (Spec (.of k)) hk) G.obj.X X
+      Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property := by
+  let H := (Space.groupoidOfAction (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) G.obj.X X
     G.property hX).groupoid
-  obtain ⟨d, hd⟩ := exists_relativeDimensionAt_eq_natCast.{u, w} C (Spec (.of k)) hk X.left hX
+  obtain ⟨d, hd⟩ := exists_relativeDimensionAt_eq_natCast.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk X.left hX
     𝒬 _ hf t
-  obtain ⟨r, hr⟩ := exists_pointsMap_target_eq C (Spec (.of k)) hk H t
-  have h₁ := hasRelativeDimensionAt_source_of_relativeDimensionAt.{u, w} C (Spec (.of k)) hk
-    (Space.terminalSpace C (Spec (.of k)) hk) H 𝒬 e
+  obtain ⟨r, hr⟩ := exists_pointsMap_target_eq C (AlgebraicGeometry.Spec (.of k)) hk H t
+  have h₁ := hasRelativeDimensionAt_source_of_relativeDimensionAt.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk) H 𝒬 e
     (isLocallyOfFiniteType_source_groupoidOfAction C hk G X hX hGft) hf r d (hr ▸ hd)
-  have h₂ := (Space.hasRelativeDimensionAt_iff_of_isPullback' C (Spec (.of k)) hk (d : ℕ∞)
+  have h₂ := (Space.hasRelativeDimensionAt_iff_of_isPullback' C (AlgebraicGeometry.Spec (.of k)) hk (d : ℕ∞)
     (IsPullback.of_hasPullback G.obj.X.hom X.hom).flip G.property
-    (Space.terminalSpace C (Spec (.of k)) hk).property hX hGft r).mp h₁
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property hX hGft r).mp h₁
   rw [hd]
   exact (dimension_eq_of_hasRelativeDimensionAt C hk G hGft _ _ h₂).symm
 
@@ -227,17 +229,17 @@ identity is a point, at which its dimension is its relative dimension over the f
 (Stacks 0D4M), a natural number because the structure morphism is locally of finite type; and
 that is its dimension by Stacks 06FE. -/
 theorem exists_dimension_eq_natCast_of_groupAlgebraicSpace
-    (hGft : Space.IsLocallyOfFiniteType C (Spec (.of k)) hk G.obj.X.hom) :
-    ∃ m : ℕ, Space.dimension C (Spec (.of k)) hk G.obj.X.left G.property =
+    (hGft : Space.IsLocallyOfFiniteType C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom) :
+    ∃ m : ℕ, Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property =
       (m : WithBot ℕ∞) := by
-  let p : Space.FieldValuedPoint C (Spec (.of k)) hk
-      (Space.terminalSpace C (Spec (.of k)) hk).obj :=
+  let p : Space.FieldValuedPoint C (AlgebraicGeometry.Spec (.of k)) hk
+      (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj :=
     { carrier := k, contained := hk, toBase := 𝟙 _, value := 𝟙 _ }
-  let g : Space.points C (Spec (.of k)) hk G.obj.X.left :=
-    Space.pointsMap C (Spec (.of k)) hk _ (MonObj.one (X := G.obj.X)).left
-      (p.class C (Spec (.of k)) hk _)
-  obtain ⟨m, hm⟩ := Space.exists_hasRelativeDimensionAt_natCast C (Spec (.of k)) hk G.property
-    (Space.terminalSpace C (Spec (.of k)) hk).property G.obj.X.hom hGft g
+  let g : Space.points C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left :=
+    Space.pointsMap C (AlgebraicGeometry.Spec (.of k)) hk _ (MonObj.one (X := G.obj.X)).left
+      (p.class C (AlgebraicGeometry.Spec (.of k)) hk _)
+  obtain ⟨m, hm⟩ := Space.exists_hasRelativeDimensionAt_natCast C (AlgebraicGeometry.Spec (.of k)) hk G.property
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property G.obj.X.hom hGft g
   exact ⟨m, dimension_eq_of_hasRelativeDimensionAt C hk G hGft _ g hm⟩
 
 end Action
@@ -245,3 +247,4 @@ end Action
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

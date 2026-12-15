@@ -71,7 +71,7 @@ open _root_.AlgebraicGeometry
 
 universe w v u v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -83,18 +83,18 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
 addition of the original module, read through any natural transformation from `f_*(-)` evaluated
 at `Z` to the sections over an object `Z'` of the source site. -/
 public theorem pushforwardModules_add_natTrans (Z : Y.Cᵒᵖ) (Z' : X.Cᵒᵖ)
-    (θ : f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z ⟶
-      Sheaf.sectionsFunctor X.J Z')
-    (x y : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (θ : f.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J Z ⟶
+      CategoryTheory.Sheaf.sectionsFunctor X.J Z')
+    (x y : (CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj M))) :
-    θ.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) (x + y) =
-      θ.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) x +
-        θ.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) y := by
+    θ.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) (x + y) =
+      θ.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) x +
+        θ.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) y := by
   rw [pushforwardModules_add]
   exact Eq.trans
-    (Sheaf.moduleAddObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M θ x y)
-    (Sheaf.sectionsFunctor_map_moduleAddHom _ M _ _ _)
+    (CategoryTheory.Sheaf.moduleAddObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M θ x y)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom _ M _ _ _)
 
 /-- The scalar action on the sections over `Z` of a direct image of sheaves of modules is the
 action of the original module on its sections over an object `Z'` of the source site, with the
@@ -104,23 +104,23 @@ transformation from `f_*(-)` evaluated at `Z` to the sections over `Z'`.
 The transported scalar is taken as a parameter `s` together with the identification `hs`, so
 that the conclusion can be read with the scalar in whatever form the application has it. -/
 public theorem pushforwardModules_smul_natTrans (Z : Y.Cᵒᵖ) (Z' : X.Cᵒᵖ)
-    (θ : f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z ⟶
-      Sheaf.sectionsFunctor X.J Z')
-    (r : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (x : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (θ : f.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J Z ⟶
+      CategoryTheory.Sheaf.sectionsFunctor X.J Z')
+    (r : (CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
+    (x : (CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj M)))
-    (s : (Sheaf.sectionsFunctor X.J Z').obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hs : θ.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      ((Sheaf.sectionsFunctor Y.J Z).map (fSharpSet f) r) = s) :
-    θ.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) (r • x) =
-      s • θ.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) x := by
+    (s : (CategoryTheory.Sheaf.sectionsFunctor X.J Z').obj
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
+    (hs : θ.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+      ((CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map (fSharpSet f) r) = s) :
+    θ.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) (r • x) =
+      s • θ.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) x := by
   rw [pushforwardModules_smul_fSharpSet, ← hs]
   exact Eq.trans
-    (Sheaf.moduleSMulObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M θ _ x)
-    (Sheaf.sectionsFunctor_map_moduleSMulHom _ M _ _ _)
+    (CategoryTheory.Sheaf.moduleSMulObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M θ _ x)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom _ M _ _ _)
 
 end Stacks.Sheaves.RingedToposModules
 
@@ -135,35 +135,35 @@ variable {V U : SimplicialObject Scheme.{u}}
 /-- The structure map `f♯` of the morphism of Zariski ringed topoi attached to a morphism of
 simplicial schemes acts on sections over an open `(n, W)` as the map `f_n` induces on sections
 over `W`. -/
-public theorem fSharpSet_sections (f : V ⟶ U) (W : (ZariskiOpen U)ᵒᵖ)
-    (r : (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos U).O).obj.obj W) :
-    (Sheaf.sectionsFunctor.{u} (zariskiTopology U) W).map
-        (fSharpSet (zariskiRingedToposHom f).toRingedToposModulesHom) r =
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.fSharpSet_sections (f : V ⟶ U) (W : (Stacks.AlgebraicGeometry.SimplicialScheme.ZariskiOpen U)ᵒᵖ)
+    (r : (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedTopos U).O).obj.obj W) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology U) W).map
+        (fSharpSet (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedToposHom f).toRingedToposModulesHom) r =
       (f.app W.unop.degree).app W.unop.toOpens r := by
-  refine Eq.trans (congrArg (fun m ↦ (Sheaf.sectionsFunctor.{u} (zariskiTopology U) W).map m r)
-    (_root_.AlgebraicGeometry.RingedToposHom.ringFsharp_forget (zariskiRingedToposHom f))) ?_
+  refine Eq.trans (congrArg (fun m ↦ (Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology U) W).map m r)
+    (Stacks.AlgebraicGeometry.RingedToposHom.ringFsharp_forget (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedToposHom f))) ?_
   rfl
 
 /-- **Stacks 09VP, part (1), for sheaves of modules on the total Zariski site.** The degree-`n`
 component of the pushforward of a sheaf of `𝒪_V`-modules along a morphism `f : V ⟶ U` of
 simplicial schemes is the pushforward of its degree-`n` component along `f_n : V_n ⟶ U_n`. -/
 @[stacks 09VP "part (1) for sheaves of modules on the total Zariski site of a simplicial scheme"]
-public noncomputable def componentModulePushforwardIso (f : V ⟶ U) (G : Modules V)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SimplicialScheme.componentModulePushforwardIso (f : V ⟶ U) (G : Stacks.AlgebraicGeometry.SimplicialScheme.Modules V)
     (n : SimplexCategoryᵒᵖ) :
-    (componentModule U n).obj ((modulePushforward f).obj G) ≅
-      (Scheme.Modules.pushforward (f.app n)).obj ((componentModule V n).obj G) :=
+    (Stacks.AlgebraicGeometry.SimplicialScheme.componentModule U n).obj ((Stacks.AlgebraicGeometry.SimplicialScheme.modulePushforward f).obj G) ≅
+      (Scheme.Modules.pushforward (f.app n)).obj ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule V n).obj G) :=
   Stacks.Sheaves.PushforwardEssentialImage.isoOfSheafHom
     (R := (U.obj n).ringCatSheaf)
-    (M := (componentModule U n).obj ((modulePushforward f).obj G))
-    (N := (Scheme.Modules.pushforward (f.app n)).obj ((componentModule V n).obj G))
+    (M := (Stacks.AlgebraicGeometry.SimplicialScheme.componentModule U n).obj ((Stacks.AlgebraicGeometry.SimplicialScheme.modulePushforward f).obj G))
+    (N := (Scheme.Modules.pushforward (f.app n)).obj ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule V n).obj G))
     (𝟙 _) (IsIso.id _)
     (fun Z x y ↦ pushforwardModules_add_natTrans
-      (zariskiRingedToposHom f).toRingedToposModulesHom G (op ⟨n, Z.unop⟩)
-      (op ((zariskiPullback f).obj ⟨n, Z.unop⟩)) (𝟙 _) x y)
+      (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedToposHom f).toRingedToposModulesHom G (op ⟨n, Z.unop⟩)
+      (op ((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiPullback f).obj ⟨n, Z.unop⟩)) (𝟙 _) x y)
     (fun Z r x ↦ pushforwardModules_smul_natTrans
-      (zariskiRingedToposHom f).toRingedToposModulesHom G (op ⟨n, Z.unop⟩)
-      (op ((zariskiPullback f).obj ⟨n, Z.unop⟩)) (𝟙 _) r x
-      ((f.app n).app Z.unop r) (fSharpSet_sections f (op ⟨n, Z.unop⟩) r))
+      (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedToposHom f).toRingedToposModulesHom G (op ⟨n, Z.unop⟩)
+      (op ((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiPullback f).obj ⟨n, Z.unop⟩)) (𝟙 _) r x
+      ((f.app n).app Z.unop r) (Stacks.AlgebraicGeometry.SimplicialScheme.fSharpSet_sections f (op ⟨n, Z.unop⟩) r))
 
 /-- **Stacks 07TJ for the components of the pushforward.** Let `f : V ⟶ U` be a morphism of
 simplicial schemes and `G` a sheaf of `𝒪_V`-modules on the total Zariski site. If `f_n` is
@@ -182,12 +182,12 @@ direction of the equivalence), and the other half of that right-hand side -- tha
 cartesian, which is where 02KH and the flatness of the face maps enter -- cannot even be \
 stated here, the development carrying no cartesian-module predicate for the total Zariski \
 site of a simplicial scheme"]
-public theorem isQuasicoherent_componentModule_modulePushforward (f : V ⟶ U)
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.isQuasicoherent_componentModule_modulePushforward (f : V ⟶ U)
     (n : SimplexCategoryᵒᵖ) [QuasiCompact (f.app n)] [QuasiSeparated (f.app n)]
-    (G : Modules V) [((componentModule V n).obj G).IsQuasicoherent] :
-    ((componentModule U n).obj ((modulePushforward f).obj G)).IsQuasicoherent :=
+    (G : Stacks.AlgebraicGeometry.SimplicialScheme.Modules V) [((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule V n).obj G).IsQuasicoherent] :
+    ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule U n).obj ((Stacks.AlgebraicGeometry.SimplicialScheme.modulePushforward f).obj G)).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent (U.obj n).ringCatSheaf).prop_of_iso
-    (componentModulePushforwardIso f G n).symm inferInstance
+    (Stacks.AlgebraicGeometry.SimplicialScheme.componentModulePushforwardIso f G n).symm inferInstance
 
 end AlgebraicGeometry.SimplicialScheme
 

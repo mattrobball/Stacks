@@ -53,13 +53,15 @@ identified by `AlgebraicGeometry.RingedSite.derivedTensorObjIso` and
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0DIE.** In Situation [Stacks, Tag 0DIB] let `K` be as in
 [Stacks, Tag 0DIC]. Then `K` is pseudo-coherent on `X`.
@@ -99,3 +101,4 @@ theorem isPseudoCoherent_limitObject (S : DerivedExistenceSituation.{u}) :
 end AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
 
 end
+end Stacks

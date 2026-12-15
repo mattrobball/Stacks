@@ -89,11 +89,13 @@ definitionally so; `DGCategory.comp_heq` performs the transport.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open CochainComplex.HomComplex HomologicalComplex DifferentialGradedModule
 
@@ -152,7 +154,7 @@ theorem connectingHom_map_gradedSplitOfDegreewiseSplit :
     DGCategory.GradedSplitShortExact.connectingHom
         (mapGradedSplitOfDegreewiseSplit B K S σ) =
       DGCategory.repPostcompHomogeneousMap (dgCategory B) K
-        ((cocycleOfDegreewiseSplit S σ).val : (dgCategory B).Hom S.X₃ S.X₁ 1) := by
+        ((_root_.CochainComplex.cocycleOfDegreewiseSplit S σ).val : (dgCategory B).Hom S.X₃ S.X₁ 1) := by
   have h := DGCategory.DGFunctor.connectingHom_mapGradedSplitShortExact
     (DGCategory.representableDGFunctor (dgCategory B) K) (gradedSplitOfDegreewiseSplit S σ)
   rw [connectingHom_gradedSplitOfDegreewiseSplit] at h
@@ -164,7 +166,7 @@ theorem connectingHom_map_gradedSplitOfDegreewiseSplit :
 noncomputable def homComplexesConnecting :
     DGCategory.representableModule (dgCategory B) K S.X₃ ⟶
       (DGCategory.representableModule (dgCategory B) K S.X₁).shift 1 :=
-  (homComplexesFunctor B K).map (homOfDegreewiseSplit S σ) ≫ (homShiftIso K 1 S.X₁).hom
+  (homComplexesFunctor B K).map (_root_.CochainComplex.homOfDegreewiseSplit S σ) ≫ (homShiftIso K 1 S.X₁).hom
 
 /-- **The third arrow of the image triangle is the connecting homomorphism of the image
 sequence.** The shift comparison is `rightUnshift` on each graded piece, and `rightUnshift`
@@ -179,14 +181,14 @@ theorem homShift_comp_map_homOfDegreewiseSplit_toFun
   rw [connectingHom_map_gradedSplitOfDegreewiseSplit]
   change (homShiftIso K 1 S.X₁).hom.toFun
       (DGCategory.repPostcomp (dgCategory B) K
-        (Cochain.ofHom (homOfDegreewiseSplit S σ)) z) =
-    DGCategory.repPostcomp (dgCategory B) K ((cocycleOfDegreewiseSplit S σ).val) z
-  have hofHom : Cochain.ofHom (homOfDegreewiseSplit S σ) =
-      (cocycleOfDegreewiseSplit S σ).val.rightShift 1 0 (zero_add 1) := by
-    rw [homOfDegreewiseSplit]
+        (Cochain.ofHom (_root_.CochainComplex.homOfDegreewiseSplit S σ)) z) =
+    DGCategory.repPostcomp (dgCategory B) K ((_root_.CochainComplex.cocycleOfDegreewiseSplit S σ).val) z
+  have hofHom : Cochain.ofHom (_root_.CochainComplex.homOfDegreewiseSplit S σ) =
+      (_root_.CochainComplex.cocycleOfDegreewiseSplit S σ).val.rightShift 1 0 (zero_add 1) := by
+    rw [_root_.CochainComplex.homOfDegreewiseSplit]
     exact (Cocycle.cochain_ofHom_homOf_eq_coe
-      ((cocycleOfDegreewiseSplit S σ).rightShift 1 0 (zero_add 1))).trans
-      (Cocycle.rightShift_coe (cocycleOfDegreewiseSplit S σ) 1 0 (zero_add 1))
+      ((_root_.CochainComplex.cocycleOfDegreewiseSplit S σ).rightShift 1 0 (zero_add 1))).trans
+      (Cocycle.rightShift_coe (_root_.CochainComplex.cocycleOfDegreewiseSplit S σ) 1 0 (zero_add 1))
   induction z using DirectSum.induction_on with
   | zero => rw [map_zero, map_zero, map_zero]
   | add z₁ z₂ h₁ h₂ => rw [map_add, map_add, map_add, h₁, h₂]
@@ -196,11 +198,11 @@ theorem homShift_comp_map_homOfDegreewiseSplit_toFun
       DGCategory.repPostcomp_of]
     congr 1
     change Cochain.rightUnshift
-        (Cochain.comp g (Cochain.ofHom (homOfDegreewiseSplit S σ))
+        (Cochain.comp g (Cochain.ofHom (_root_.CochainComplex.homOfDegreewiseSplit S σ))
           (show k + 0 = 0 + k by omega)) (1 + k) (by omega) =
-      Cochain.comp g ((cocycleOfDegreewiseSplit S σ).val) (show k + 1 = 1 + k by omega)
+      Cochain.comp g ((_root_.CochainComplex.cocycleOfDegreewiseSplit S σ).val) (show k + 1 = 1 + k by omega)
     rw [hofHom, Cochain.rightUnshift_comp (a := 1) g
-      ((cocycleOfDegreewiseSplit S σ).val.rightShift 1 0 (zero_add 1))
+      ((_root_.CochainComplex.cocycleOfDegreewiseSplit S σ).val.rightShift 1 0 (zero_add 1))
       (show k + 0 = 0 + k by omega) (1 + k) (by omega) 1 (zero_add 1),
       Cochain.rightUnshift_rightShift]
 
@@ -241,12 +243,12 @@ complexes, and its image, with the third arrow read through the shift comparison
 Hom(K, X[1]) = Hom(K, X)[1], is a distinguished triangle of K(E, d)", sga "4½ Etat_0 1.2.4"]
 theorem exists_isDistinguishedTriangle_homComplexesFunctor [HasZeroObject B]
     [HasBinaryBiproducts B]
-    (T : Pretriangulated.Triangle (HomotopyCategory B (ComplexShape.up ℤ)))
+    (T : Pretriangulated.Triangle (_root_.HomotopyCategory B (ComplexShape.up ℤ)))
     (hT : T ∈ Pretriangulated.distinguishedTriangles
-      (C := HomotopyCategory B (ComplexShape.up ℤ))) :
+      (C := _root_.HomotopyCategory B (ComplexShape.up ℤ))) :
     ∃ (S : ShortComplex (CochainComplex B ℤ))
       (σ : ∀ n, (S.map (eval B (ComplexShape.up ℤ) n)).Splitting),
-      Nonempty (T ≅ trianglehOfDegreewiseSplit S σ) ∧
+      Nonempty (T ≅ _root_.CochainComplex.trianglehOfDegreewiseSplit S σ) ∧
         IsDistinguishedTriangle (DGCategory.endAlgebra (dgCategory B) K)
           (Pretriangulated.Triangle.mk
             ((toHomotopyCategory _).map ((homComplexesFunctor B K).map S.f))
@@ -261,3 +263,4 @@ theorem exists_isDistinguishedTriangle_homComplexesFunctor [HasZeroObject B]
     isDistinguishedTriangle_homComplexesFunctor_triangleOfDegreewiseSplit B K S σ⟩
 
 end CochainComplex
+end Stacks

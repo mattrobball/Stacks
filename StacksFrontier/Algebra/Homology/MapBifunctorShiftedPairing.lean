@@ -29,9 +29,11 @@ proof of [Stacks, Tag 0G8K].
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
@@ -41,11 +43,12 @@ theorem shiftFunctorCompIsoId_hom_app_f (K : CochainComplex C ℤ) (n m : ℤ) (
     (k : ℤ) :
     ((shiftFunctorCompIsoId (CochainComplex C ℤ) n m h).hom.app K).f k =
       (K.XIsoOfEq (show k + m + n = k by omega)).hom := by
-  simp [shiftFunctorCompIsoId, shiftFunctorAdd'_inv_app_f', shiftFunctorZero_hom_app_f]
+  simp [shiftFunctorCompIsoId, _root_.CochainComplex.shiftFunctorAdd'_inv_app_f', _root_.CochainComplex.shiftFunctorZero_hom_app_f]
 
 end CochainComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
   [Preadditive C₁] [Preadditive C₂] [Preadditive D]
@@ -62,7 +65,7 @@ theorem ι_shiftedPairing_map₂CochainComplex_f {K : CochainComplex C₁ ℤ}
     (g : CochainComplex.mapBifunctor K L F ⟶ M) (n m : ℤ) (h : n + m = 0)
     (i j k : ℤ) (hk : i + j = k) (i' j' : ℤ) (hi' : i' = i + n) (hj' : j' = j + m) :
     CochainComplex.ιMapBifunctor (K⟦n⟧) (L⟦m⟧) F i j k hk ≫
-        (F.map₂CochainComplex.shiftedPairing g n m h).f k =
+        ((shiftedPairing F.map₂CochainComplex g n m h)).f k =
       (i * m).negOnePow • ((F.map (K.shiftFunctorObjXIso n i i' hi').hom).app _ ≫
         (F.obj _).map (L.shiftFunctorObjXIso m j j' hj').hom ≫
           CochainComplex.ιMapBifunctor K L F i' j' k (by omega) ≫ g.f k) := by
@@ -96,3 +99,4 @@ theorem ι_shiftedPairing_map₂CochainComplex_f {K : CochainComplex C₁ ℤ}
     reassoc_of% (key (k + m + n) k (by omega) (by omega))]
 
 end CategoryTheory.Functor
+end Stacks

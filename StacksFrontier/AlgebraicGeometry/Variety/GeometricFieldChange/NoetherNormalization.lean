@@ -118,28 +118,30 @@ smooth of relative dimension `r` over `V`.
 * [Stacks Project, Tag 0CBL](https://stacks.math.columbia.edu/tag/0CBL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MorphismProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 private theorem relativeDimensionAt_eq_of_fiber {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] (q : Ideal S) [q.IsPrime] :
     Algebra.relativeDimensionAt R q =
-      _root_.relativeDimensionAt R S
+      relativeDimensionAt R S
         (PrimeSpectrum.comap (algebraMap R S) (⟨q, ‹_›⟩ : PrimeSpectrum S)).asIdeal
         (PrimeSpectrum.preimageHomeomorphFiber R S _ ⟨⟨q, ‹_›⟩, rfl⟩) := by
-  rw [_root_.relativeDimensionAt, krullDimAt_eq_topologicalKrullDimAt,
+  rw [relativeDimensionAt, krullDimAt_eq_topologicalKrullDimAt,
     ← topologicalKrullDimAt_eq_of_homeomorph, Algebra.relativeDimensionAt]
 
 private theorem comap_fiberMap_preimageHomeomorphFiber {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] (q : Ideal S) [q.IsPrime] :
     PrimeSpectrum.comap
-        (_root_.fiberMap R S
+        (Stacks.fiberMap R S
           (PrimeSpectrum.comap (algebraMap R S) (⟨q, ‹_›⟩ : PrimeSpectrum S)).asIdeal)
         (PrimeSpectrum.preimageHomeomorphFiber R S _ ⟨⟨q, ‹_›⟩, rfl⟩) = ⟨q, ‹_›⟩ := by
   let p : PrimeSpectrum R :=
@@ -147,21 +149,21 @@ private theorem comap_fiberMap_preimageHomeomorphFiber {R S : Type*} [CommRing R
   let e := PrimeSpectrum.preimageHomeomorphFiber R S p
   let x : ↥(PrimeSpectrum.comap (algebraMap R S) ⁻¹' {p}) := ⟨⟨q, ‹_›⟩, rfl⟩
   have key : ((e.symm (e x) : ↥(PrimeSpectrum.comap (algebraMap R S) ⁻¹' {p})) :
-      PrimeSpectrum S) = PrimeSpectrum.comap (_root_.fiberMap R S p.asIdeal) (e x) := rfl
+      PrimeSpectrum S) = PrimeSpectrum.comap (Stacks.fiberMap R S p.asIdeal) (e x) := rfl
   rw [← key, e.symm_apply_apply]
 
 /-- Relative Noether normalization on an affine neighbourhood of a point. -/
 @[stacks 0CBH, ega "IV 13.3.1.1" "quasi-finite factoriz."]
 theorem exists_affineOpen_quasiFinite_affineSpace_factorization
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (x : X) (V : S.affineOpens) (hxV : f x ∈ V.val) (d : ℕ)
     (hd : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞)) :
     ∃ (U : X.affineOpens) (_hxU : x ∈ U.val)
       (_hUV : U.val ≤ f ⁻¹ᵁ V.val)
-      (π : U.val.toScheme ⟶ AffineSpace (ULift.{u} (Fin d)) V.val.toScheme),
-      (π ≫ (AffineSpace.over (ULift.{u} (Fin d)) V.val.toScheme).hom ≫ V.val.ι =
+      (π : U.val.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.val.toScheme),
+      (π ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin d)) V.val.toScheme).hom ≫ V.val.ι =
         U.val.ι ≫ f) ∧
-      ((LocallyOfFiniteType π ∧ QuasiCompact π) ∧ LocallyQuasiFinite π) := by
+      ((AlgebraicGeometry.LocallyOfFiniteType π ∧ AlgebraicGeometry.QuasiCompact π) ∧ AlgebraicGeometry.LocallyQuasiFinite π) := by
   classical
   obtain ⟨_, ⟨W₀, hW₀, rfl⟩, hxW, hWV⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open
@@ -180,7 +182,7 @@ theorem exists_affineOpen_quasiFinite_affineSpace_factorization
   let : p.asIdeal.IsPrime := p.isPrime
   have hdim_chart : Algebra.relativeDimensionAt R q.asIdeal = (d : WithBot ℕ∞) := by
     rwa [← fiberDimensionAt_eq_relativeDimensionAt_chart f V W hWV x hxW]
-  have hdim : _root_.relativeDimensionAt R A p.asIdeal qbar =
+  have hdim : relativeDimensionAt R A p.asIdeal qbar =
       ((d : ℕ∞) : WithBot ℕ∞) := by
     rw [← relativeDimensionAt_eq_of_fiber (R := R) (S := A) q.asIdeal, hdim_chart]
     norm_cast
@@ -188,8 +190,8 @@ theorem exists_affineOpen_quasiFinite_affineSpace_factorization
     quasiFinite_over_polynomial_of_relativeDimension R A q p.asIdeal qbar
       (comap_fiberMap_preimageHomeomorphFiber q.asIdeal) d hdim
   let U : X.affineOpens := ⟨X.basicOpen g, W.property.basicOpen g⟩
-  have hUaff : IsAffineOpen U.val := U.property
-  have hVaff : IsAffineOpen V.val := V.property
+  have hUaff : AlgebraicGeometry.IsAffineOpen U.val := U.property
+  have hVaff : AlgebraicGeometry.IsAffineOpen V.val := V.property
   have hWU : U.val ≤ W.val := X.basicOpen_le g
   have hUV : U.val ≤ f ⁻¹ᵁ V.val := hWU.trans hWV
   have hxU : x ∈ U.val := by
@@ -204,7 +206,7 @@ theorem exists_affineOpen_quasiFinite_affineSpace_factorization
   let ρ := f.appLE V.val U.val hUV
   let : Algebra R B := ρ.hom.toAlgebra
   have hrestring : F ≫ X.presheaf.map (homOfLE hWU).op = ρ := by
-    simpa [F, ρ] using Scheme.Hom.appLE_map f hWV (homOfLE hWU).op
+    simpa [F, ρ] using AlgebraicGeometry.Scheme.Hom.appLE_map f hWV (homOfLE hWU).op
   let : IsLocalization.Away g B := W.property.isLocalization_basicOpen g
   let : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq fun r => by
     change ρ.hom r = (X.presheaf.map (homOfLE hWU).op).hom (F.hom r)
@@ -236,52 +238,52 @@ theorem exists_affineOpen_quasiFinite_affineSpace_factorization
     change e (algebraMap R (Localization.Away g) r) = algebraMap R B r
     rw [IsScalarTower.algebraMap_apply R A (Localization.Away g), e.commutes]
     exact (IsScalarTower.algebraMap_apply R A B r).symm
-  let m := Spec.map (CommRingCat.ofHom θ)
-  have hmft : LocallyOfFiniteType m :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr hθft
-  have hmqf : LocallyQuasiFinite m :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyQuasiFinite)).mpr hθqf
-  have hmqc : QuasiCompact m := by
-    let : IsAffineHom m := inferInstance
+  let m := AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ)
+  have hmft : AlgebraicGeometry.LocallyOfFiniteType m :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr hθft
+  have hmqf : AlgebraicGeometry.LocallyQuasiFinite m :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyQuasiFinite)).mpr hθqf
+  have hmqc : AlgebraicGeometry.QuasiCompact m := by
+    let : AlgebraicGeometry.IsAffineHom m := inferInstance
     infer_instance
-  let mapIso : AffineSpace (ULift.{u} (Fin d)) (Spec R) ≅
-      AffineSpace (ULift.{u} (Fin d)) V.val.toScheme := {
-    hom := AffineSpace.map (ULift.{u} (Fin d)) hVaff.isoSpec.inv
-    inv := AffineSpace.map (ULift.{u} (Fin d)) hVaff.isoSpec.hom
+  let mapIso : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) (AlgebraicGeometry.Spec R) ≅
+      AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.val.toScheme := {
+    hom := AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin d)) hVaff.isoSpec.inv
+    inv := AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin d)) hVaff.isoSpec.hom
     hom_inv_id := by
-      rw [← AffineSpace.map_comp, hVaff.isoSpec.inv_hom_id, AffineSpace.map_id]
+      rw [← AlgebraicGeometry.AffineSpace.map_comp, hVaff.isoSpec.inv_hom_id, AlgebraicGeometry.AffineSpace.map_id]
     inv_hom_id := by
-      rw [← AffineSpace.map_comp, hVaff.isoSpec.hom_inv_id, AffineSpace.map_id]
+      rw [← AlgebraicGeometry.AffineSpace.map_comp, hVaff.isoSpec.hom_inv_id, AlgebraicGeometry.AffineSpace.map_id]
   }
-  let targetIso : Spec (CommRingCat.of (MvPolynomial (ULift.{u} (Fin d)) R)) ≅
-      AffineSpace (ULift.{u} (Fin d)) V.val.toScheme :=
-    (AffineSpace.SpecIso (ULift.{u} (Fin d)) R).symm ≪≫ mapIso
-  let π : U.val.toScheme ⟶ AffineSpace (ULift.{u} (Fin d)) V.val.toScheme :=
+  let targetIso : AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (ULift.{u} (Fin d)) R)) ≅
+      AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.val.toScheme :=
+    (AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin d)) R).symm ≪≫ mapIso
+  let π : U.val.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.val.toScheme :=
     hUaff.isoSpec.hom ≫ m ≫ targetIso.hom
   have htarget : targetIso.hom ≫
-      (AffineSpace.over (ULift.{u} (Fin d)) V.val.toScheme).hom ≫ V.val.ι =
-      Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin d)) V.val.toScheme).hom ≫ V.val.ι =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MvPolynomial.C : R →+* MvPolynomial (ULift.{u} (Fin d)) R)) ≫ hVaff.fromSpec := by
-    change (AffineSpace.SpecIso (ULift.{u} (Fin d)) R).inv ≫
-        (AffineSpace.map (ULift.{u} (Fin d)) hVaff.isoSpec.inv ≫
+    change (AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin d)) R).inv ≫
+        (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin d)) hVaff.isoSpec.inv ≫
           (𝔸(ULift.{u} (Fin d); V.val.toScheme) ↘ V.val.toScheme)) ≫ V.val.ι = _
-    simp only [Category.assoc, AffineSpace.map_over_assoc,
-      AffineSpace.SpecIso_inv_over_assoc, hVaff.isoSpec_inv_ι]
-  have hmaps : m ≫ Spec.map (CommRingCat.ofHom
-      (MvPolynomial.C : R →+* MvPolynomial (ULift.{u} (Fin d)) R)) = Spec.map ρ := by
+    simp only [Category.assoc, AlgebraicGeometry.AffineSpace.map_over_assoc,
+      AlgebraicGeometry.AffineSpace.SpecIso_inv_over_assoc, hVaff.isoSpec_inv_ι]
+  have hmaps : m ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (MvPolynomial.C : R →+* MvPolynomial (ULift.{u} (Fin d)) R)) = AlgebraicGeometry.Spec.map ρ := by
     dsimp [m]
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hbase]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hbase]
     rfl
   have hUincl : hUaff.isoSpec.hom ≫ hUaff.fromSpec = U.val.ι := by
-    rw [IsAffineOpen.fromSpec, ← Category.assoc, hUaff.isoSpec.hom_inv_id,
+    rw [AlgebraicGeometry.IsAffineOpen.fromSpec, ← Category.assoc, hUaff.isoSpec.hom_inv_id,
       Category.id_comp]
   have hfactor : π ≫
-      (AffineSpace.over (ULift.{u} (Fin d)) V.val.toScheme).hom ≫ V.val.ι =
+      (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin d)) V.val.toScheme).hom ≫ V.val.ι =
       U.val.ι ≫ f := by
     simp only [π, Category.assoc, htarget]
-    rw [← Category.assoc m (Spec.map (CommRingCat.ofHom
+    rw [← Category.assoc m (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MvPolynomial.C : R →+* MvPolynomial (ULift.{u} (Fin d)) R))) hVaff.fromSpec,
-      hmaps, IsAffineOpen.SpecMap_appLE_fromSpec f hVaff hUaff hUV,
+      hmaps, AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hVaff hUaff hUV,
       ← Category.assoc, hUincl]
   exact ⟨U, hxU, hUV, π, hfactor, ⟨⟨by dsimp [π]; infer_instance,
     by dsimp [π]; infer_instance⟩, by dsimp [π]; infer_instance⟩⟩
@@ -350,62 +352,62 @@ private lemma affine_ring_noether_normalization {A B : Type*} [CommRing A] [Comm
   let g : B →+* T := (Algebra.TensorProduct.includeRight (A := k) : B →ₐ[A] T).toRingHom
   exact finite_normalization_coordinates (k := k) g s hs hgen d hdim
 
-private noncomputable def fiberIsoOfIsos {X S Y T : Scheme.{u}}
+private noncomputable def fiberIsoOfIsos {X S Y T : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (eX : X ≅ Y) (eS : S ≅ T) (g : Y ⟶ T)
     (hfac : eX.hom ≫ g = f ≫ eS.hom) (s : S) :
     f.fiber s ≅ g.fiber (eS.hom s) := by
   let eκ := eS.hom.residueFieldMap s
   letI : IsIso eX.hom := eX.isIso_hom
   letI : IsIso eS.hom := eS.isIso_hom
-  letI : IsOpenImmersion eS.hom := IsOpenImmersion.of_isIso eS.hom
+  letI : AlgebraicGeometry.IsOpenImmersion eS.hom := AlgebraicGeometry.IsOpenImmersion.of_isIso eS.hom
   letI : IsIso eκ := inferInstance
-  letI : IsIso (Spec.map eκ) := by infer_instance
+  letI : IsIso (AlgebraicGeometry.Spec.map eκ) := by infer_instance
   let m := pullback.map f (S.fromSpecResidueField s) g
-    (T.fromSpecResidueField (eS.hom s)) eX.hom (Spec.map eκ) eS.hom
-    hfac.symm (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField eS.hom s).symm
+    (T.fromSpecResidueField (eS.hom s)) eX.hom (AlgebraicGeometry.Spec.map eκ) eS.hom
+    hfac.symm (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField eS.hom s).symm
   exact @asIso _ _ _ _ m (pullback.map_isIso _ _ _ _ _ _ _ _ _)
 
-private noncomputable def affineFiberRingIso {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine X] [IsAffine S] (s : S)
+private noncomputable def affineFiberRingIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (s : S)
     [Algebra Γ(S, ⊤) Γ(X, ⊤)]
     (halg : algebraMap Γ(S, ⊤) Γ(X, ⊤) = f.appTop.hom)
     [hp : (S.isoSpec.hom s).asIdeal.IsPrime] :
-    f.fiber s ≅ Spec (.of ((S.isoSpec.hom s).asIdeal.Fiber Γ(X, ⊤))) := by
+    f.fiber s ≅ AlgebraicGeometry.Spec (.of ((S.isoSpec.hom s).asIdeal.Fiber Γ(X, ⊤))) := by
   let A := Γ(S, ⊤)
   let B := Γ(X, ⊤)
   let p : PrimeSpectrum A := S.isoSpec.hom s
   letI : p.asIdeal.IsPrime := p.isPrime
   let hf := CommRingCat.ofHom (algebraMap A B)
   have hφ : f.appTop = hf := by ext b; exact congrArg (fun m : A →+* B => m b) halg.symm
-  let eBase := fiberIsoOfIsos f X.isoSpec S.isoSpec (Spec.map hf)
-    (by simpa only [← hφ] using Scheme.isoSpec_hom_naturality f) s
-  exact eBase.trans (asIso (Spec.fiberToSpecResidueFieldIso A B p).hom.left)
+  let eBase := fiberIsoOfIsos f X.isoSpec S.isoSpec (AlgebraicGeometry.Spec.map hf)
+    (by simpa only [← hφ] using AlgebraicGeometry.Scheme.isoSpec_hom_naturality f) s
+  exact eBase.trans (asIso (AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso A B p).hom.left)
 
-private lemma fiber_dimension_eq_ring_dimension {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine X] [IsAffine S] (s : S)
+private lemma fiber_dimension_eq_ring_dimension {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (s : S)
     [Algebra Γ(S, ⊤) Γ(X, ⊤)]
     (halg : algebraMap Γ(S, ⊤) Γ(X, ⊤) = f.appTop.hom)
     [hp : (S.isoSpec.hom s).asIdeal.IsPrime] :
     ringKrullDim ((S.isoSpec.hom s).asIdeal.Fiber Γ(X, ⊤)) =
       topologicalKrullDim (f.fiber s) := by
-  let e := Scheme.homeoOfIso (affineFiberRingIso f s halg)
+  let e := AlgebraicGeometry.Scheme.homeoOfIso (affineFiberRingIso f s halg)
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
   exact (IsHomeomorph.topologicalKrullDim_eq _ e.isHomeomorph).symm
 
 /-- A morphism locally of finite type between affine schemes makes `Γ(X, ⊤)` a finite type
 algebra over `Γ(S, ⊤)`. -/
-private theorem finiteType_algebra_appTop {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine X]
-    [IsAffine S] [LocallyOfFiniteType f] :
+private theorem finiteType_algebra_appTop {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.LocallyOfFiniteType f] :
     letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
     Algebra.FiniteType Γ(S, ⊤) Γ(X, ⊤) := by
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
   exact RingHom.finiteType_algebraMap.mp
-    (HasRingHomProperty.appTop @LocallyOfFiniteType f inferInstance)
+    (AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.LocallyOfFiniteType f inferInstance)
 
 /-- Noether normalization for a finite-type map of affine schemes at a chosen fibre. -/
 @[stacks 0CBI]
-theorem exists_factorization_finite_fiber {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine X] [IsAffine S] [LocallyOfFiniteType f] [QuasiCompact f]
+theorem exists_factorization_finite_fiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (s : S) (d : ℕ) (hd : topologicalKrullDim (f.fiber s) = d) :
     ∃ π : X ⟶ 𝔸(ULift (Fin d); S),
       (π ≫ 𝔸(ULift (Fin d); S) ↘ S = f) ∧
@@ -413,7 +415,7 @@ theorem exists_factorization_finite_fiber {X S : Scheme.{u}} (f : X ⟶ S)
         (πs ≫ (𝔸(ULift (Fin d); S) ↘ S).fiberι s = f.fiberι s ≫ π) ∧
         (πs ≫ (𝔸(ULift (Fin d); S) ↘ S).fiberToSpecResidueField s =
           f.fiberToSpecResidueField s) ∧
-        IsFinite πs := by
+        AlgebraicGeometry.IsFinite πs := by
   let A := Γ(S, ⊤)
   let B := Γ(X, ⊤)
   let : Algebra A B := f.appTop.hom.toAlgebra
@@ -443,11 +445,11 @@ theorem exists_factorization_finite_fiber {X S : Scheme.{u}} (f : X ⟶ S)
     have hfinθ : θFin.Finite := by simpa only [θFin, ψFin, MvPolynomial.aeval_X] using hfin
     exact RingHom.Finite.comp hfinθ (RingHom.Finite.of_surjective _ rename.surjective)
   let π : X ⟶ 𝔸(ULift (Fin d); S) :=
-    AffineSpace.homOfVector f
+    AlgebraicGeometry.AffineSpace.homOfVector f
       (fun i => X.isoSpec.hom.appTop
-        ((Scheme.ΓSpecIso (.of B)).inv (ψ (.X i))))
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv (ψ (.X i))))
   have hfactor : π ≫ 𝔸(ULift (Fin d); S) ↘ S = f := by
-    simp [π, AffineSpace.homOfVector_over]
+    simp [π, AlgebraicGeometry.AffineSpace.homOfVector_over]
   let πs : f.fiber s ⟶ (𝔸(ULift (Fin d); S) ↘ S).fiber s :=
     pullback.lift (f.fiberι s ≫ π) (f.fiberToSpecResidueField s) (by
       rw [Category.assoc, hfactor]
@@ -464,109 +466,109 @@ theorem exists_factorization_finite_fiber {X S : Scheme.{u}} (f : X ⟶ S)
     have hφ : f.appTop = hf := by
       ext b
       simp [hf, RingHom.algebraMap_toAlgebra]
-    let eSourceBase := fiberIsoOfIsos f X.isoSpec S.isoSpec (Spec.map hf)
+    let eSourceBase := fiberIsoOfIsos f X.isoSpec S.isoSpec (AlgebraicGeometry.Spec.map hf)
       (by
         calc
-          X.isoSpec.hom ≫ Spec.map hf = X.isoSpec.hom ≫ Spec.map (f.appTop) := by
+          X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map hf = X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (f.appTop) := by
             congr 1
-          _ = f ≫ S.isoSpec.hom := Scheme.isoSpec_hom_naturality f) s
-    let eSourceSpecArrow := Spec.fiberToSpecResidueFieldIso A B p
+          _ = f ≫ S.isoSpec.hom := AlgebraicGeometry.Scheme.isoSpec_hom_naturality f) s
+    let eSourceSpecArrow := AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso A B p
     have : IsIso eSourceSpecArrow.hom := eSourceSpecArrow.isIso_hom
-    let eSpecFiber := (Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberToSpecResidueField p
+    let eSpecFiber := (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberToSpecResidueField p
     let eSourceSpec := eSourceSpecArrow.hom.left
     have : IsIso eSourceSpec := Arrow.isIso_left eSourceSpecArrow.hom
     have hsourceArrow' : eSourceSpec ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k T)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T)) =
         eSpecFiber ≫ eSourceSpecArrow.hom.right := eSourceSpecArrow.hom.w
     let eSource := eSourceBase.trans
       (@asIso _ _ _ _ eSourceSpec (Arrow.isIso_left eSourceSpecArrow.hom))
     let incl := (Algebra.TensorProduct.includeRight (A := k) : B →ₐ[A] T).toRingHom
     have hSourceBase : eSourceBase.hom ≫ eSpecFiber =
         f.fiberToSpecResidueField s ≫
-          Spec.map (Scheme.Hom.residueFieldMap S.isoSpec.hom s) := by
+          AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Hom.residueFieldMap S.isoSpec.hom s) := by
       dsimp only [eSourceBase, fiberIsoOfIsos, eSpecFiber,
-        Scheme.Hom.fiber, Scheme.Hom.fiberToSpecResidueField, asIso_hom, pullback.map]
+        AlgebraicGeometry.Scheme.Hom.fiber, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, asIso_hom, pullback.map]
       exact pullback.lift_snd _ _ _
     have hSourceB : eSourceSpec ≫
-        Spec.map (CommRingCat.ofHom incl) =
-        pullback.fst (Spec.map hf) ((Spec A).fromSpecResidueField p) := by
-      let fB := Spec.map (CommRingCat.ofHom (algebraMap A B))
-      let fK := Spec.map (CommRingCat.ofHom (algebraMap A k))
-      let fIso := Spec.map (Scheme.Spec.residueFieldIso A p).inv
-      let g := (Spec A).fromSpecResidueField p
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom incl) =
+        pullback.fst (AlgebraicGeometry.Spec.map hf) ((AlgebraicGeometry.Spec A).fromSpecResidueField p) := by
+      let fB := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+      let fK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A k))
+      let fIso := AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso A p).inv
+      let g := (AlgebraicGeometry.Spec A).fromSpecResidueField p
       have hbase : fIso ≫ fK = g := by
         simpa only [fIso, fK, g] using
-          Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField A p
+          AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField A p
       let eC : pullback g fB ≅ pullback (fIso ≫ fK) fB :=
         pullback.congrHom hbase.symm rfl
       let m : pullback (fIso ≫ fK) fB ≅ pullback fK fB := asIso
         (pullback.map (fIso ≫ fK) fB fK fB fIso (𝟙 _) (𝟙 _) (by simp) (by simp))
-      let eL := pullbackSymmetry fB g ≪≫ (eC ≪≫ m) ≪≫ pullbackSpecIso A k B
+      let eL := pullbackSymmetry fB g ≪≫ (eC ≪≫ m) ≪≫ AlgebraicGeometry.pullbackSpecIso A k B
       change eL.hom ≫ _ = _
       simp [eL, eC, m, fB, fK, fIso, g, hf, incl, pullback.map, Category.assoc]
     have hSourceFst : eSourceBase.hom ≫
-        pullback.fst (Spec.map hf) ((Spec A).fromSpecResidueField p) =
+        pullback.fst (AlgebraicGeometry.Spec.map hf) ((AlgebraicGeometry.Spec A).fromSpecResidueField p) =
         f.fiberι s ≫ X.isoSpec.hom := by
       dsimp only [eSourceBase, fiberIsoOfIsos, pullback.map]
       exact pullback.lift_fst _ _ _
-    have hSourceComp : eSource.hom ≫ Spec.map (CommRingCat.ofHom incl) =
+    have hSourceComp : eSource.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom incl) =
         f.fiberι s ≫ X.isoSpec.hom := by
       simpa only [eSource, Iso.trans_hom, asIso_hom, Category.assoc] using
         congrArg (fun m => eSourceBase.hom ≫ m) hSourceB |>.trans hSourceFst
     have hSourceCoord (i : ULift (Fin d)) :
-        eSource.hom.appTop ((Scheme.ΓSpecIso
+        eSource.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso
           (.of (TensorProduct A k B))).inv
           (CommRingCat.ofHom incl (ψ (.X i)))) =
-        (f.fiberι s ≫ π).appTop (AffineSpace.coord S i) := by
-      have h := congrArg (fun m => m.appTop ((Scheme.ΓSpecIso (.of B)).inv (ψ (.X i))))
+        (f.fiberι s ≫ π).appTop (AlgebraicGeometry.AffineSpace.coord S i) := by
+      have h := congrArg (fun m => m.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv (ψ (.X i))))
         hSourceComp
-      rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
-      have hnat : (Spec.map (CommRingCat.ofHom incl)).appTop
-          ((Scheme.ΓSpecIso (.of B)).inv (ψ (.X i))) =
-          (Scheme.ΓSpecIso (.of (TensorProduct A k B))).inv
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
+      have hnat : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom incl)).appTop
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv (ψ (.X i))) =
+          (AlgebraicGeometry.Scheme.ΓSpecIso (.of (TensorProduct A k B))).inv
             (CommRingCat.ofHom incl (ψ (.X i))) := by
         simpa only [CommRingCat.comp_apply] using
           (congrArg (fun m => m (ψ (.X i)))
-            (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom incl))).symm
-      change eSource.hom.appTop ((Spec.map (CommRingCat.ofHom incl)).appTop
-        ((Scheme.ΓSpecIso (.of B)).inv (ψ (.X i)))) = _ at h
-      rw [hnat, Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
-      rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
-      simpa [π, AffineSpace.homOfVector_appTop_coord, ConcreteCategory.comp_apply] using h
+            (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom incl))).symm
+      change eSource.hom.appTop ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom incl)).appTop
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv (ψ (.X i)))) = _ at h
+      rw [hnat, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at h
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+      simpa [π, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, ConcreteCategory.comp_apply] using h
     have hπsFst : πs ≫ pullback.fst
         (𝔸(ULift (Fin d); S) ↘ S) (S.fromSpecResidueField s) =
         f.fiberι s ≫ π := by
-      dsimp only [πs, Scheme.Hom.fiber, Scheme.Hom.fiberι]
+      dsimp only [πs, AlgebraicGeometry.Scheme.Hom.fiber, AlgebraicGeometry.Scheme.Hom.fiberι]
       exact pullback.lift_fst _ _ _
     let g : 𝔸(ULift (Fin d); S) ⟶ S := 𝔸(ULift (Fin d); S) ↘ S
-    let eTargetBase : g.fiber s ≅ 𝔸(ULift (Fin d); Spec (S.residueField s)) :=
+    let eTargetBase : g.fiber s ≅ 𝔸(ULift (Fin d); AlgebraicGeometry.Spec (S.residueField s)) :=
       (IsPullback.of_hasPullback g (S.fromSpecResidueField s)).isoIsPullback
-      _ _ (AffineSpace.isPullback_map (n := ULift (Fin d)) (S.fromSpecResidueField s))
-    let eκ := Scheme.Hom.residueFieldMap S.isoSpec.hom s
+      _ _ (AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift (Fin d)) (S.fromSpecResidueField s))
+    let eκ := AlgebraicGeometry.Scheme.Hom.residueFieldMap S.isoSpec.hom s
     have : IsIso eκ := inferInstance
     let eκRingEquiv :=
-      ((Scheme.Spec.residueFieldIso A p).symm.trans (asIso eκ)).commRingCatIsoToRingEquiv
+      ((AlgebraicGeometry.Scheme.Spec.residueFieldIso A p).symm.trans (asIso eκ)).commRingCatIsoToRingEquiv
     let ePoly := MvPolynomial.mapEquiv (ULift (Fin d)) eκRingEquiv
     have hPolySymm : ePoly.symm = MvPolynomial.mapEquiv (ULift (Fin d)) eκRingEquiv.symm := by
       ext x
       simp [ePoly]
     let eTargetPoly :=
-      (AffineSpace.SpecIso (ULift (Fin d)) (CommRingCat.of (S.residueField s))).trans
-        (Scheme.Spec.mapIso ePoly.toCommRingCatIso.op)
+      (AlgebraicGeometry.AffineSpace.SpecIso (ULift (Fin d)) (CommRingCat.of (S.residueField s))).trans
+        (AlgebraicGeometry.Scheme.Spec.mapIso ePoly.toCommRingCatIso.op)
     have hTargetPolyCoord (i : ULift (Fin d)) :
         eTargetPoly.inv.appTop
-          (AffineSpace.coord (Spec (CommRingCat.of (S.residueField s))) i) =
-        (Scheme.ΓSpecIso (.of (MvPolynomial (ULift (Fin d)) k))).inv (.X i) := by
-      change (Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom)).appTop
-          ((AffineSpace.SpecIso (ULift (Fin d))
+          (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (CommRingCat.of (S.residueField s))) i) =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial (ULift (Fin d)) k))).inv (.X i) := by
+      change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom)).appTop
+          ((AlgebraicGeometry.AffineSpace.SpecIso (ULift (Fin d))
             (CommRingCat.of (S.residueField s))).inv.appTop
-              (AffineSpace.coord (Spec (CommRingCat.of (S.residueField s))) i)) = _
-      rw [AffineSpace.SpecIso_inv_appTop_coord]
+              (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (CommRingCat.of (S.residueField s))) i)) = _
+      rw [AlgebraicGeometry.AffineSpace.SpecIso_inv_appTop_coord]
       have he : ePoly.symm (.X i) = (.X i) := by simp [ePoly]
-      rw [← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality,
+      rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality,
         CommRingCat.comp_apply]
       congr 1
-    let specθ := Spec.map (CommRingCat.ofHom θULift.toRingHom)
+    let specθ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom θULift.toRingHom)
     have hcoeffRing :
         CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
             MvPolynomial (ULift (Fin d)) ↑(S.residueField s)) ≫
@@ -582,80 +584,80 @@ theorem exists_factorization_finite_fiber {X S : Scheme.{u}} (f : X ⟶ S)
         simp [ePoly]]
       exact θULift.commutes _
     have hcoeff :
-        Spec.map (CommRingCat.ofHom θULift.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom θULift.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
             MvPolynomial (ULift (Fin d)) ↑(S.residueField s))) =
-        Spec.map (CommRingCat.ofHom ((algebraMap k T).comp eκRingEquiv.symm.toRingHom)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((algebraMap k T).comp eκRingEquiv.symm.toRingHom)) := by
       rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
-      change Spec.map ((CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
+      change AlgebraicGeometry.Spec.map ((CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
           MvPolynomial (ULift (Fin d)) ↑(S.residueField s)) ≫
         CommRingCat.ofHom ePoly.symm.toRingHom) ≫
         CommRingCat.ofHom θULift.toRingHom) = _
-      exact congrArg Spec.map hcoeffRing
+      exact congrArg AlgebraicGeometry.Spec.map hcoeffRing
     rw [hPolySymm] at hcoeff
     have hSourcePoly :
         Arrow.Hom.left eSourceSpecArrow.hom ≫
-          Spec.map (CommRingCat.ofHom θULift.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom θULift.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
             MvPolynomial (ULift (Fin d)) ↑(S.residueField s))) =
         eSpecFiber ≫
           eSourceSpecArrow.hom.right ≫
-          Spec.map (CommRingCat.ofHom eκRingEquiv.symm.toRingHom) := by
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom eκRingEquiv.symm.toRingHom) := by
       calc
-        _ = eSourceSpec ≫ Spec.map
+        _ = eSourceSpec ≫ AlgebraicGeometry.Spec.map
             (CommRingCat.ofHom ((algebraMap k T).comp eκRingEquiv.symm.toRingHom)) := by
-              change eSourceSpec ≫ (Spec.map (CommRingCat.ofHom θULift.toRingHom) ≫
-                Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom) ≫
-                Spec.map (CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
+              change eSourceSpec ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θULift.toRingHom) ≫
+                AlgebraicGeometry.Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom) ≫
+                AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
                   MvPolynomial (ULift (Fin d)) ↑(S.residueField s)))) = _
               exact congrArg (fun m => eSourceSpec ≫ m) hcoeff
-        _ = eSourceSpec ≫ Spec.map (CommRingCat.ofHom (algebraMap k T)) ≫
-            Spec.map (CommRingCat.ofHom eκRingEquiv.symm.toRingHom) :=
+        _ = eSourceSpec ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T)) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom eκRingEquiv.symm.toRingHom) :=
           congrArg (fun m => eSourceSpec ≫ m)
                 (AlgebraicGeometry.Spec.map_comp
                   (CommRingCat.ofHom eκRingEquiv.symm.toRingHom)
                   (CommRingCat.ofHom (algebraMap k T)))
         _ = _ := by
-          change (eSourceSpec ≫ Spec.map (CommRingCat.ofHom (algebraMap k T))) ≫
-            Spec.map (CommRingCat.ofHom eκRingEquiv.symm.toRingHom) = _
+          change (eSourceSpec ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T))) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom eκRingEquiv.symm.toRingHom) = _
           rw [hsourceArrow']
           exact Category.assoc _ _ _
     let eTarget : g.fiber s ≅
-        Scheme.Spec.obj (Opposite.op (CommRingCat.of (MvPolynomial (ULift (Fin d)) k))) :=
+        AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of (MvPolynomial (ULift (Fin d)) k))) :=
       eTargetBase.trans eTargetPoly
     have hcomm : eSource.hom ≫ specθ = πs ≫ eTarget.hom := by
       apply (cancel_mono eTargetPoly.inv).1
       dsimp only [eTarget, Iso.trans_hom]
-      simp only [Scheme.Spec_obj, CategoryTheory.Arrow.mk_left, Category.assoc,
+      simp only [AlgebraicGeometry.Scheme.Spec_obj, CategoryTheory.Arrow.mk_left, Category.assoc,
         Iso.hom_inv_id, Category.comp_id]
-      apply AffineSpace.hom_ext
+      apply AlgebraicGeometry.AffineSpace.hom_ext
       · have hTargetBase : eTargetBase.hom ≫
-            (𝔸(ULift (Fin d); Spec (S.residueField s)) ↘ Spec (S.residueField s)) =
+            (𝔸(ULift (Fin d); AlgebraicGeometry.Spec (S.residueField s)) ↘ AlgebraicGeometry.Spec (S.residueField s)) =
               g.fiberToSpecResidueField s := by
-          simp [eTargetBase, Scheme.Hom.fiber, Scheme.Hom.fiberToSpecResidueField]
+          simp [eTargetBase, AlgebraicGeometry.Scheme.Hom.fiber, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField]
         simp only [Category.assoc]
         change (eSource.hom ≫ specθ) ≫ eTargetPoly.inv ≫
-            (𝔸(ULift (Fin d); Spec (S.residueField s)) ↘ Spec (S.residueField s)) =
+            (𝔸(ULift (Fin d); AlgebraicGeometry.Spec (S.residueField s)) ↘ AlgebraicGeometry.Spec (S.residueField s)) =
           πs ≫ eTargetBase.hom ≫
-            (𝔸(ULift (Fin d); Spec (S.residueField s)) ↘ Spec (S.residueField s))
+            (𝔸(ULift (Fin d); AlgebraicGeometry.Spec (S.residueField s)) ↘ AlgebraicGeometry.Spec (S.residueField s))
         rw [hTargetBase]
         have hTargetPolyBase : eTargetPoly.inv ≫
-            (𝔸(ULift (Fin d); Spec (S.residueField s)) ↘ Spec (S.residueField s)) =
-            Spec.map (CommRingCat.ofHom
+            (𝔸(ULift (Fin d); AlgebraicGeometry.Spec (S.residueField s)) ↘ AlgebraicGeometry.Spec (S.residueField s)) =
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               ((MvPolynomial.mapEquiv (ULift (Fin d)) eκRingEquiv.symm).toRingHom)) ≫
-              Spec.map (CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C : ↑(S.residueField s) →+*
                 MvPolynomial (ULift (Fin d)) ↑(S.residueField s))) := by
           simp only [eTargetPoly, Iso.trans_inv, Functor.mapIso_inv, Iso.op_inv,
-            Scheme.Spec_map, Quiver.Hom.unop_op,
+            AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op,
             RingEquiv.toCommRingCatIso_inv, Category.assoc]
-          change Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom) ≫
-              (AffineSpace.SpecIso (ULift (Fin d))
+          change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ePoly.symm.toRingHom) ≫
+              (AlgebraicGeometry.AffineSpace.SpecIso (ULift (Fin d))
                 (CommRingCat.of (S.residueField s))).inv ≫
-              (𝔸(ULift (Fin d); Spec (CommRingCat.of (S.residueField s))) ↘
-                Spec (CommRingCat.of (S.residueField s))) = _
-          rw [AffineSpace.SpecIso_inv_over (n := ULift (Fin d))
+              (𝔸(ULift (Fin d); AlgebraicGeometry.Spec (CommRingCat.of (S.residueField s))) ↘
+                AlgebraicGeometry.Spec (CommRingCat.of (S.residueField s))) = _
+          rw [AlgebraicGeometry.AffineSpace.SpecIso_inv_over (n := ULift (Fin d))
             (CommRingCat.of (S.residueField s)), hPolySymm]
         rw [Category.assoc, hTargetPolyBase]
         simp only [eSource, Iso.trans_hom, asIso_hom, specθ, Category.assoc]
@@ -665,63 +667,63 @@ theorem exists_factorization_finite_fiber {X S : Scheme.{u}} (f : X ⟶ S)
         rw [hleft] at hpoly
         rw [hpoly, ← Category.assoc, hSourceBase]
         have hright : Arrow.Hom.right eSourceSpecArrow.hom =
-            Spec.map (Scheme.Spec.residueFieldIso A p).inv := by
-          dsimp [eSourceSpecArrow, Spec.fiberToSpecResidueFieldIso]
+            AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso A p).inv := by
+          dsimp [eSourceSpecArrow, AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso]
           rfl
         have hring : CommRingCat.ofHom eκRingEquiv.symm.toRingHom ≫
-            (Scheme.Spec.residueFieldIso A p).inv ≫ eκ = 𝟙 _ := by
+            (AlgebraicGeometry.Scheme.Spec.residueFieldIso A p).inv ≫ eκ = 𝟙 _ := by
           apply CommRingCat.hom_ext
           ext x
           change eκRingEquiv (eκRingEquiv.symm x) = x
           exact eκRingEquiv.apply_symm_apply x
-        have hcancel : Spec.map eκ ≫ Arrow.Hom.right eSourceSpecArrow.hom ≫
-            Spec.map (CommRingCat.ofHom eκRingEquiv.symm.toRingHom) = 𝟙 _ := by
-          rw [hright, ← Spec.map_comp, ← Spec.map_comp]
-          simpa only [CommRingCat.of_carrier, Spec.map_id, Category.assoc] using
-            congrArg Spec.map hring
+        have hcancel : AlgebraicGeometry.Spec.map eκ ≫ Arrow.Hom.right eSourceSpecArrow.hom ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom eκRingEquiv.symm.toRingHom) = 𝟙 _ := by
+          rw [hright, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+          simpa only [CommRingCat.of_carrier, AlgebraicGeometry.Spec.map_id, Category.assoc] using
+            congrArg AlgebraicGeometry.Spec.map hring
         rw [Category.assoc, hcancel, Category.comp_id]
-        dsimp only [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber, πs]
+        dsimp only [AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.fiber, πs]
         exact (pullback.lift_snd _ _ _).symm
       · intro i
-        have hTargetFst : eTargetBase.hom ≫ AffineSpace.map (ULift (Fin d))
+        have hTargetFst : eTargetBase.hom ≫ AlgebraicGeometry.AffineSpace.map (ULift (Fin d))
             (S.fromSpecResidueField s) = pullback.fst g (S.fromSpecResidueField s) :=
           (IsPullback.of_hasPullback g (S.fromSpecResidueField s)).isoIsPullback_hom_fst
-            _ _ (AffineSpace.isPullback_map (n := ULift (Fin d)) (S.fromSpecResidueField s))
+            _ _ (AlgebraicGeometry.AffineSpace.isPullback_map (n := ULift (Fin d)) (S.fromSpecResidueField s))
         have hTargetCoord' : eTargetBase.hom.appTop
-            (AffineSpace.coord (Spec (CommRingCat.of ↑(S.residueField s))) i) =
-            (pullback.fst g (S.fromSpecResidueField s)).appTop (AffineSpace.coord S i) := by
-          have h := congrArg (fun m => m.appTop (AffineSpace.coord S i)) hTargetFst
-          rwa [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-            AffineSpace.map_appTop_coord] at h
-        simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+            (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (CommRingCat.of ↑(S.residueField s))) i) =
+            (pullback.fst g (S.fromSpecResidueField s)).appTop (AlgebraicGeometry.AffineSpace.coord S i) := by
+          have h := congrArg (fun m => m.appTop (AlgebraicGeometry.AffineSpace.coord S i)) hTargetFst
+          rwa [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+            AlgebraicGeometry.AffineSpace.map_appTop_coord] at h
+        simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
         rw [hTargetCoord', hTargetPolyCoord]
         have hθCoord : specθ.appTop
-            ((Scheme.ΓSpecIso (.of (MvPolynomial (ULift (Fin d)) k))).inv (.X i)) =
-            (Scheme.ΓSpecIso (.of T)).inv (θULift (.X i)) := by
-          change (Spec.map (CommRingCat.ofHom θULift.toRingHom)).appTop
-              ((Scheme.ΓSpecIso (.of (MvPolynomial (ULift (Fin d)) k))).inv (.X i)) = _
-          rw [← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality,
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial (ULift (Fin d)) k))).inv (.X i)) =
+            (AlgebraicGeometry.Scheme.ΓSpecIso (.of T)).inv (θULift (.X i)) := by
+          change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θULift.toRingHom)).appTop
+              ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial (ULift (Fin d)) k))).inv (.X i)) = _
+          rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality,
             CommRingCat.comp_apply]
           congr 1
         rw [hθCoord]
         have hθX : θULift (.X i) = incl (ψ (.X i)) := by
           simp [θULift, incl]
         have hSourceCoord' : eSource.hom.appTop
-            ((Scheme.ΓSpecIso (.of T)).inv (θULift (.X i))) =
-            (Scheme.Hom.fiberι f s ≫ π).appTop (AffineSpace.coord S i) := by
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of T)).inv (θULift (.X i))) =
+            (AlgebraicGeometry.Scheme.Hom.fiberι f s ≫ π).appTop (AlgebraicGeometry.AffineSpace.coord S i) := by
           rw [hθX]
-          change (ConcreteCategory.hom (Scheme.Hom.appTop eSource.hom))
-              ((ConcreteCategory.hom (Scheme.ΓSpecIso
+          change (ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop eSource.hom))
+              ((ConcreteCategory.hom (AlgebraicGeometry.Scheme.ΓSpecIso
                 (CommRingCat.of (TensorProduct A k B))).inv)
                 (incl (ψ (MvPolynomial.X i)))) = _
           exact hSourceCoord i
         rw [hSourceCoord']
-        exact (congrArg (fun m => m.appTop (AffineSpace.coord S i)) hπsFst).symm
-    have : IsFinite specθ := (IsFinite.SpecMap_iff _).2 hθfinite
+        exact (congrArg (fun m => m.appTop (AlgebraicGeometry.AffineSpace.coord S i)) hπsFst).symm
+    have : AlgebraicGeometry.IsFinite specθ := (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 hθfinite
     let : IsIso eSource.hom := eSource.isIso_hom
     have : IsIso eTarget.inv := eTarget.symm.isIso_hom
-    have : IsFinite eSource.hom := inferInstance
-    have : IsFinite eTarget.inv := inferInstance
+    have : AlgebraicGeometry.IsFinite eSource.hom := inferInstance
+    have : AlgebraicGeometry.IsFinite eTarget.inv := inferInstance
     have hEq : eSource.hom ≫ specθ ≫ eTarget.inv = πs := by
       simpa [Category.assoc] using
         congrArg (fun m => m ≫ eTarget.inv) hcomm
@@ -732,7 +734,7 @@ theorem exists_factorization_finite_fiber {X S : Scheme.{u}} (f : X ⟶ S)
 
 section UnramifiedFactorization
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open Stacks.SmoothAtJacobian (relativeCotangentSpace fiberRelativeCotangentSpace
   relativeDifferentialStalk)
 open Stacks.RelativeDifferentialStalkMap (algebraStalkMap
@@ -740,7 +742,7 @@ open Stacks.RelativeDifferentialStalkMap (algebraStalkMap
 
 /-- `κ(x)` as an algebra over the local ring at `x`, through the residue map. This is the
 action over which `Stacks.SmoothAtJacobian.relativeCotangentSpace` is formed. -/
-private noncomputable abbrev residueMapAlgebra {X : Scheme.{u}} (x : X) :
+private noncomputable abbrev residueMapAlgebra {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
     Algebra (X.presheaf.stalk x) (X.residueField x) :=
   (X.residue x).hom.toAlgebra
 
@@ -748,7 +750,7 @@ attribute [local instance] residueMapAlgebra residueSMulComm residueSMulComm'
 attribute [local instance] Stacks.SmoothAtJacobian.relativeDifferentialStalkModule
 
 /-- Scalars from the local ring at `x` act on `κ(x)` through `κ(x)` itself. -/
-private noncomputable abbrev residueMapTower {X : Scheme.{u}} (x : X) :
+private noncomputable abbrev residueMapTower {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
     IsScalarTower (X.presheaf.stalk x) (X.residueField x) (X.residueField x) :=
   IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
@@ -758,8 +760,8 @@ attribute [local instance] residueMapTower
 residue-field fibre at `x` of the stalk of the sheaf of relative differentials is a
 finite-dimensional `κ(x)`-vector space, so the integer `r` of the tag is defined. -/
 @[stacks 0CBK "finiteness of r"]
-theorem finiteDimensional_relativeCotangentSpace {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) :
+theorem finiteDimensional_relativeCotangentSpace {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     FiniteDimensional (X.residueField x) (relativeCotangentSpace f x) := by
   have := Stacks.RelativeDifferentialStalkMap.finite_relativeDifferentialStalk f x
   exact Module.Finite.base_change (X.presheaf.stalk x) (X.residueField x)
@@ -771,7 +773,7 @@ through `x` have the same dimension over `κ(x)`:
 `dim_{κ(x)} Ω_{X/S,x} ⊗ κ(x) = dim_{κ(x)} Ω_{X_s/s,x} ⊗ κ(x)`. -/
 @[stacks 0CBK "first equality"]
 theorem finrank_relativeCotangentSpace_eq_fiberRelativeCotangentSpace
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     Module.finrank (X.residueField x) (relativeCotangentSpace f x) =
       Module.finrank (X.residueField x) (fiberRelativeCotangentSpace f x) :=
   ((Stacks.FiberCotangentAssembly.fiberDifferentialsTensorIdentification
@@ -783,7 +785,7 @@ stalk of `Ω_{X/S}` at `x` and the relative tangent space at `x` have the same d
 `𝒪_{X,x}`-linear dual of the stalk, which is the `κ(x)`-linear dual of the fibre. -/
 @[stacks 0CBK "second equality"]
 theorem finrank_relativeCotangentSpace_eq_finrank_dottedTangentArrow
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     Module.finrank (X.residueField x) (relativeCotangentSpace f x) =
       Module.finrank (X.residueField x) (DottedTangentArrow f x) := by
   rw [(tangentSpaceEquivCotangentSpace f x).finrank_eq]
@@ -981,8 +983,8 @@ with the first morphism unramified at `x`.
 The coordinates of the factorization are `r` global sections of `X` whose differentials span
 that fibre. -/
 @[stacks 0CBK]
-theorem exists_factorization_unramifiedAt {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine X] [IsAffine S] [LocallyOfFiniteType f] [QuasiCompact f]
+theorem exists_factorization_unramifiedAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (x : X) (r : ℕ)
     (hr : Module.finrank (X.residueField x) (relativeCotangentSpace f x) = r) :
     ∃ π : X ⟶ 𝔸(ULift.{u} (Fin r); S),
@@ -999,16 +1001,16 @@ theorem exists_factorization_unramifiedAt {X S : Scheme.{u}} (f : X ⟶ S)
   let : Algebra A B₀ := ((algebraMap B B₀).comp (algebraMap A B)).toAlgebra
   have : IsScalarTower A B B₀ := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.FiniteType A B := finiteType_algebra_appTop f
-  let p : PrimeSpectrum A := (isAffineOpen_top S).primeIdealOf ⟨f.base x, trivial⟩
-  let q : PrimeSpectrum B := (isAffineOpen_top X).primeIdealOf ⟨x, trivial⟩
+  let p : PrimeSpectrum A := (AlgebraicGeometry.isAffineOpen_top S).primeIdealOf ⟨f.base x, trivial⟩
+  let q : PrimeSpectrum B := (AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨x, trivial⟩
   have : IsLocalization.AtPrime A₀ p.asIdeal :=
-    (isAffineOpen_top S).isLocalization_stalk ⟨f.base x, trivial⟩
+    (AlgebraicGeometry.isAffineOpen_top S).isLocalization_stalk ⟨f.base x, trivial⟩
   have : IsLocalization.AtPrime B₀ q.asIdeal :=
-    (isAffineOpen_top X).isLocalization_stalk ⟨x, trivial⟩
+    (AlgebraicGeometry.isAffineOpen_top X).isLocalization_stalk ⟨x, trivial⟩
   -- the two towers through the stalks agree
   have hcompat : f.appTop ≫ X.presheaf.germ ⊤ x trivial =
       S.presheaf.germ ⊤ (f.base x) trivial ≫ f.stalkMap x :=
-    (Scheme.Hom.germ_stalkMap f ⊤ x trivial).symm
+    (AlgebraicGeometry.Scheme.Hom.germ_stalkMap f ⊤ x trivial).symm
   have : IsScalarTower A A₀ B₀ := by
     refine IsScalarTower.of_algebraMap_eq fun a => ?_
     change (algebraMap B B₀) (algebraMap A B a) = (f.stalkMap x).hom _
@@ -1031,37 +1033,37 @@ theorem exists_factorization_unramifiedAt {X S : Scheme.{u}} (f : X ⟶ S)
   -- choose the `r` coordinates and form the morphism to affine `r`-space
   obtain ⟨v, hv⟩ :=
     exists_coordinates_span_residueFibre (A := A) (B := B) (B₀ := B₀) q.asIdeal r hrW
-  refine ⟨AffineSpace.homOfVector f v, AffineSpace.homOfVector_over _ _, ?_⟩
-  have hfac : AffineSpace.homOfVector f v ≫ 𝔸(ULift.{u} (Fin r); S) ↘ S = f :=
-    AffineSpace.homOfVector_over _ _
-  set π := AffineSpace.homOfVector f v with hπ
+  refine ⟨AlgebraicGeometry.AffineSpace.homOfVector f v, AlgebraicGeometry.AffineSpace.homOfVector_over _ _, ?_⟩
+  have hfac : AlgebraicGeometry.AffineSpace.homOfVector f v ≫ 𝔸(ULift.{u} (Fin r); S) ↘ S = f :=
+    AlgebraicGeometry.AffineSpace.homOfVector_over _ _
+  set π := AlgebraicGeometry.AffineSpace.homOfVector f v with hπ
   let P := ToType Γ(𝔸(ULift.{u} (Fin r); S), ⊤)
   let : Algebra P B := π.appTop.hom.toAlgebra
   let : Algebra A P := (𝔸(ULift.{u} (Fin r); S) ↘ S).appTop.hom.toAlgebra
   have : IsScalarTower A P B := IsScalarTower.of_algebraMap_eq fun a => by
     change (f.appTop).hom a =
       (π.appTop).hom (((𝔸(ULift.{u} (Fin r); S) ↘ S).appTop).hom a)
-    rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hfac]
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hfac]
   -- the coordinates are the images of the coordinate functions of affine space
   have hvP : ∀ i, v i ∈ Set.range (algebraMap P B) :=
-    fun i => ⟨AffineSpace.coord S i, AffineSpace.homOfVector_appTop_coord f v i⟩
+    fun i => ⟨AlgebraicGeometry.AffineSpace.coord S i, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord f v i⟩
   obtain ⟨g, hgq, hunram⟩ :=
     exists_unramified_away_of_span_residueFibre
       (A := A) (P := P) (B := B) (B₀ := B₀) q.asIdeal v hvP hv
   -- the basic open of `g` is an affine neighbourhood of `x` on which `π` is unramified
   have hxg : x ∈ X.basicOpen g := by
-    have hxm : (isAffineOpen_top X).fromSpec q ∈ X.basicOpen g := by
-      rw [← (isAffineOpen_top X).fromSpec_image_basicOpen g]
+    have hxm : (AlgebraicGeometry.isAffineOpen_top X).fromSpec q ∈ X.basicOpen g := by
+      rw [← (AlgebraicGeometry.isAffineOpen_top X).fromSpec_image_basicOpen g]
       exact Set.mem_image_of_mem _ ((PrimeSpectrum.mem_basicOpen g q).2 hgq)
-    simpa [q, IsAffineOpen.fromSpec_primeIdealOf] using hxm
-  refine ⟨X.basicOpen g, (isAffineOpen_top X).basicOpen g, hxg, ⊤,
-    isAffineOpen_top _, le_top, ?_⟩
+    simpa [q, AlgebraicGeometry.IsAffineOpen.fromSpec_primeIdealOf] using hxm
+  refine ⟨X.basicOpen g, (AlgebraicGeometry.isAffineOpen_top X).basicOpen g, hxg, ⊤,
+    AlgebraicGeometry.isAffineOpen_top _, le_top, ?_⟩
   let : Algebra B (ToType Γ(X, X.basicOpen g)) :=
     (X.presheaf.map (homOfLE (le_top : X.basicOpen g ≤ π ⁻¹ᵁ ⊤)).op).hom.toAlgebra
   let : Algebra P (ToType Γ(X, X.basicOpen g)) :=
     (π.appLE ⊤ (X.basicOpen g) le_top).hom.toAlgebra
   have : IsLocalization.Away g (ToType Γ(X, X.basicOpen g)) :=
-    (isAffineOpen_top X).isLocalization_basicOpen g
+    (AlgebraicGeometry.isAffineOpen_top X).isLocalization_basicOpen g
   have : IsScalarTower P B (ToType Γ(X, X.basicOpen g)) :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   let eLoc : ToType Γ(X, X.basicOpen g) ≃ₐ[B] Localization.Away g :=
@@ -1073,7 +1075,7 @@ end UnramifiedFactorization
 section ImmersionIntoAffineSpace
 
 open Stacks.SmoothAtJacobian (relativeCotangentSpace)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The dimension of the residue-field fibre of the Kähler differentials is unchanged by an
 isomorphism of the pair `(base ring, ring)`. -/
@@ -1107,27 +1109,27 @@ private theorem finrank_tensor_kaehler_congr
 
 /-- The inclusion of an open subscheme induces on global sections the restriction map
 `Γ(X, U) ⟶ Γ(U, ⊤)`. -/
-private theorem appLE_ι_top_eq_topIso_inv {X : Scheme.{u}} (U : X.Opens) :
+private theorem appLE_ι_top_eq_topIso_inv {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) :
     U.ι.appLE U ⊤ U.ι_preimage_self.ge = U.topIso.inv := by
   simp
   congr 1
 
 /-- Restricting a morphism to open subschemes induces on global sections the map it induces on
 the sections over those opens. -/
-private theorem appLE_resLE_top {X S : Scheme.{u}} (f : X ⟶ S) (U : X.Opens) (V : S.Opens)
+private theorem appLE_resLE_top {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : X.Opens) (V : S.Opens)
     (hUV : U ≤ f ⁻¹ᵁ V) :
     f.appLE V U hUV ≫ U.topIso.inv =
       V.topIso.inv ≫ (f.resLE V U hUV).appLE ⊤ ⊤ le_top := by
   have hg : (f.resLE V U hUV).appLE ⊤ ⊤ le_top = (f.resLE V U hUV).appTop :=
-    Scheme.Hom.appLE_eq_app _
-  rw [hg, Scheme.Hom.appTop, Scheme.Hom.resLE_app_top, Iso.inv_hom_id_assoc]
+    AlgebraicGeometry.Scheme.Hom.appLE_eq_app _
+  rw [hg, AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top, Iso.inv_hom_id_assoc]
 
 /-- The prime of `Γ(X, U)` at `x` is the contraction of the prime of `Γ(U, ⊤)` at `x`. -/
-private theorem asIdeal_primeIdealOf_eq_comap {X : Scheme.{u}} (U : X.affineOpens) (x : X)
-    (hxU : x ∈ U.val) (htU : IsAffineOpen (⊤ : U.val.toScheme.Opens)) :
+private theorem asIdeal_primeIdealOf_eq_comap {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens) (x : X)
+    (hxU : x ∈ U.val) (htU : AlgebraicGeometry.IsAffineOpen (⊤ : U.val.toScheme.Opens)) :
     (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal =
       (htU.primeIdealOf ⟨⟨x, hxU⟩, trivial⟩).asIdeal.comap (U.val.topIso.inv).hom := by
-  have h := IsAffineOpen.comap_primeIdealOf_appLE (f := U.val.ι) (x := (⟨x, hxU⟩ : U.val))
+  have h := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := U.val.ι) (x := (⟨x, hxU⟩ : U.val))
     U.val U.property ⊤ htU U.val.ι_preimage_self.ge trivial
   rw [appLE_ι_top_eq_topIso_inv] at h
   exact (congrArg PrimeSpectrum.asIdeal h).symm
@@ -1135,17 +1137,17 @@ private theorem asIdeal_primeIdealOf_eq_comap {X : Scheme.{u}} (U : X.affineOpen
 /-- **The relative cotangent space is local on the source and target.** Restricting `f` to
 affine opens `U ≤ f⁻¹ V` does not change the dimension of the relative cotangent space at a
 point of `U`. -/
-private theorem finrank_relativeCotangentSpace_resLE {X S : Scheme.{u}} (f : X ⟶ S)
+private theorem finrank_relativeCotangentSpace_resLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (U : X.affineOpens) (V : S.affineOpens) (x : X) (hxU : x ∈ U.val)
     (hUV : U.val ≤ f ⁻¹ᵁ V.val) :
     Module.finrank (U.val.toScheme.residueField ⟨x, hxU⟩)
         (relativeCotangentSpace (f.resLE V.val U.val hUV) ⟨x, hxU⟩) =
       Module.finrank (X.residueField x)
         (relativeCotangentSpace f x) := by
-  have _ : IsAffine U.val.toScheme := U.property
-  have _ : IsAffine V.val.toScheme := V.property
-  have htU : IsAffineOpen (⊤ : U.val.toScheme.Opens) := isAffineOpen_top _
-  have htV : IsAffineOpen (⊤ : V.val.toScheme.Opens) := isAffineOpen_top _
+  have _ : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have _ : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have htU : AlgebraicGeometry.IsAffineOpen (⊤ : U.val.toScheme.Opens) := AlgebraicGeometry.isAffineOpen_top _
+  have htV : AlgebraicGeometry.IsAffineOpen (⊤ : V.val.toScheme.Opens) := AlgebraicGeometry.isAffineOpen_top _
   let _ : Algebra Γ(S, V.val) Γ(X, U.val) := (f.appLE V.val U.val hUV).hom.toAlgebra
   let _ : Algebra Γ(V.val.toScheme, ⊤) Γ(U.val.toScheme, ⊤) :=
     ((f.resLE V.val U.val hUV).appLE ⊤ ⊤ le_top).hom.toAlgebra
@@ -1183,53 +1185,53 @@ private lemma mvPolySuccAlgEquiv_C (B : Type u) [CommRing B] (r : ℕ) (b : B) :
 
 /-- The isomorphism of spectra induced by a ring isomorphism. -/
 private noncomputable def specMapIso {R T : Type u} [CommRing R] [CommRing T] (e : R ≃+* T) :
-    Spec (CommRingCat.of T) ≅ Spec (CommRingCat.of R) where
-  hom := Spec.map (CommRingCat.ofHom (e : R →+* T))
-  inv := Spec.map (CommRingCat.ofHom (e.symm : T →+* R))
+    AlgebraicGeometry.Spec (CommRingCat.of T) ≅ AlgebraicGeometry.Spec (CommRingCat.of R) where
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e : R →+* T))
+  inv := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e.symm : T →+* R))
   hom_inv_id := by
     have h : ((e : R →+* T).comp (e.symm : T →+* R)) = RingHom.id T :=
       RingHom.ext fun x => e.apply_symm_apply x
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, h, CommRingCat.ofHom_id, Spec.map_id]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, h, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
   inv_hom_id := by
     have h : (((e.symm : T →+* R)).comp (e : R →+* T)) = RingHom.id R :=
       RingHom.ext fun x => e.symm_apply_apply x
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, h, CommRingCat.ofHom_id, Spec.map_id]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, h, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
 
 private lemma specMapIso_hom {R T : Type u} [CommRing R] [CommRing T] (e : R ≃+* T) :
-    (specMapIso e).hom = Spec.map (CommRingCat.ofHom (e : R →+* T)) := rfl
+    (specMapIso e).hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e : R →+* T)) := rfl
 
 /-- The global sections of an isomorphism of schemes. -/
-private def gammaMapIso {X Y : Scheme.{u}} (e : X ≅ Y) : Γ(Y, ⊤) ≅ Γ(X, ⊤) :=
-  Scheme.Γ.mapIso e.op
+private def gammaMapIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) : Γ(Y, ⊤) ≅ Γ(X, ⊤) :=
+  AlgebraicGeometry.Scheme.Γ.mapIso e.op
 
-private lemma gammaMapIso_hom {X Y : Scheme.{u}} (e : X ≅ Y) :
+private lemma gammaMapIso_hom {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     (gammaMapIso e).hom = e.hom.appTop := rfl
 
 /-- Evaluation of `Γ(S, ⊤)[x_0, …, x_{r-1}]` at the standard coordinates of `𝔸^r_S`. -/
-private noncomputable def coordEvalHom (S : Scheme.{u}) (r : ℕ) :
+private noncomputable def coordEvalHom (S : AlgebraicGeometry.Scheme.{u}) (r : ℕ) :
     MvPolynomial (ULift.{u} (Fin r)) ↥Γ(S, ⊤) →+* ↥Γ(𝔸(ULift.{u} (Fin r); S), ⊤) :=
-  MvPolynomial.eval₂Hom ((𝔸(ULift.{u} (Fin r); S) ↘ S).appTop).hom (AffineSpace.coord S)
+  MvPolynomial.eval₂Hom ((𝔸(ULift.{u} (Fin r); S) ↘ S).appTop).hom (AlgebraicGeometry.AffineSpace.coord S)
 
 /-- `coordEvalHom` is an isomorphism when the base is affine. -/
-private noncomputable def coordEvalIso (S : Scheme.{u}) [IsAffine S] (r : ℕ) :
+private noncomputable def coordEvalIso (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (r : ℕ) :
     CommRingCat.of (MvPolynomial (ULift.{u} (Fin r)) ↥Γ(S, ⊤)) ≅
       Γ(𝔸(ULift.{u} (Fin r); S), ⊤) :=
-  (Scheme.ΓSpecIso _).symm ≪≫ gammaMapIso (AffineSpace.isoOfIsAffine (ULift.{u} (Fin r)) S)
+  (AlgebraicGeometry.Scheme.ΓSpecIso _).symm ≪≫ gammaMapIso (AlgebraicGeometry.AffineSpace.isoOfIsAffine (ULift.{u} (Fin r)) S)
 
-private lemma coordEvalIso_hom (S : Scheme.{u}) [IsAffine S] (r : ℕ) :
+private lemma coordEvalIso_hom (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (r : ℕ) :
     (coordEvalIso S r).hom = CommRingCat.ofHom (coordEvalHom S r) := by
   rw [coordEvalIso, Iso.trans_hom, Iso.symm_hom, gammaMapIso_hom,
-    AffineSpace.isoOfIsAffine_hom_appTop, Iso.inv_hom_id_assoc]
+    AlgebraicGeometry.AffineSpace.isoOfIsAffine_hom_appTop, Iso.inv_hom_id_assoc]
   rfl
 
-private lemma coordEvalIso_ringEquiv_apply (S : Scheme.{u}) [IsAffine S] (r : ℕ)
+private lemma coordEvalIso_ringEquiv_apply (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (r : ℕ)
     (p : MvPolynomial (ULift.{u} (Fin r)) ↥Γ(S, ⊤)) :
     (coordEvalIso S r).commRingCatIsoToRingEquiv p = coordEvalHom S r p := by
   change (coordEvalIso S r).hom.hom p = _
   rw [coordEvalIso_hom, CommRingCat.hom_ofHom]
 
 /-- The ring isomorphism `Γ(S, ⊤)[x_0, …, x_r] ≃+* Γ(𝔸^r_S, ⊤)[X]`. -/
-private noncomputable def polySuccRingEquiv (S : Scheme.{u}) [IsAffine S] (r : ℕ) :
+private noncomputable def polySuccRingEquiv (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (r : ℕ) :
     MvPolynomial (ULift.{u} (Fin (r + 1))) ↥Γ(S, ⊤) ≃+*
       Polynomial ↥Γ(𝔸(ULift.{u} (Fin r); S), ⊤) :=
   (mvPolySuccAlgEquiv (↥Γ(S, ⊤)) r).toRingEquiv.trans
@@ -1237,7 +1239,7 @@ private noncomputable def polySuccRingEquiv (S : Scheme.{u}) [IsAffine S] (r : �
 
 /-- `polySuccRingEquiv` carries the constant `b` to the constant polynomial whose value is the
 constant function `b` on `𝔸^r_S`. -/
-private lemma polySuccRingEquiv_C (S : Scheme.{u}) [IsAffine S] (r : ℕ) (b : ↥Γ(S, ⊤)) :
+private lemma polySuccRingEquiv_C (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (r : ℕ) (b : ↥Γ(S, ⊤)) :
     polySuccRingEquiv S r (MvPolynomial.C b) =
       Polynomial.C (coordEvalHom S r (MvPolynomial.C b)) := by
   rw [polySuccRingEquiv]
@@ -1246,27 +1248,27 @@ private lemma polySuccRingEquiv_C (S : Scheme.{u}) [IsAffine S] (r : ℕ) (b : �
   exact congrArg (fun z => Polynomial.C z) (coordEvalIso_ringEquiv_apply S r _)
 
 /-- `Scheme.isoSpec` of `𝔸^r_S` factors `AffineSpace.isoOfIsAffine` through `coordEvalHom`. -/
-private lemma isoSpec_inv_affineSpace (S : Scheme.{u}) [IsAffine S] (r : ℕ) :
+private lemma isoSpec_inv_affineSpace (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (r : ℕ) :
     (𝔸(ULift.{u} (Fin r); S)).isoSpec.inv =
-      Spec.map (CommRingCat.ofHom (coordEvalHom S r)) ≫
-        (AffineSpace.isoOfIsAffine (ULift.{u} (Fin r)) S).inv := by
-  rw [Iso.eq_comp_inv, AffineSpace.isoOfIsAffine_hom, ← Scheme.isoSpec_hom, ← Category.assoc,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (coordEvalHom S r)) ≫
+        (AlgebraicGeometry.AffineSpace.isoOfIsAffine (ULift.{u} (Fin r)) S).inv := by
+  rw [Iso.eq_comp_inv, AlgebraicGeometry.AffineSpace.isoOfIsAffine_hom, ← AlgebraicGeometry.Scheme.isoSpec_hom, ← Category.assoc,
     Iso.inv_hom_id, Category.id_comp]
   rfl
 
 /-- The affine line over affine `r`-space is affine `(r+1)`-space. -/
-private noncomputable def affineSpaceSuccIso (S : Scheme.{u}) [IsAffine S] (r : ℕ) :
-    Spec (CommRingCat.of (Polynomial ↥Γ(𝔸(ULift.{u} (Fin r); S), ⊤))) ≅
+private noncomputable def affineSpaceSuccIso (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (r : ℕ) :
+    AlgebraicGeometry.Spec (CommRingCat.of (Polynomial ↥Γ(𝔸(ULift.{u} (Fin r); S), ⊤))) ≅
       𝔸(ULift.{u} (Fin (r + 1)); S) :=
   specMapIso (polySuccRingEquiv S r) ≪≫
-    (AffineSpace.isoOfIsAffine (ULift.{u} (Fin (r + 1))) S).symm
+    (AlgebraicGeometry.AffineSpace.isoOfIsAffine (ULift.{u} (Fin (r + 1))) S).symm
 
 /-- The identification of `AlgebraicGeometry.affineSpaceSuccIso` is compatible with the structure
 morphisms down to `S`: the inclusion of the constants `Γ(𝔸^r_S, ⊤) → Γ(𝔸^r_S, ⊤)[X]` becomes the
 projection `𝔸^{r+1}_S ⟶ 𝔸^r_S`. -/
-private theorem affineSpaceSuccIso_hom_over (S : Scheme.{u}) [IsAffine S] (r : ℕ) :
+private theorem affineSpaceSuccIso_hom_over (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (r : ℕ) :
     (affineSpaceSuccIso S r).hom ≫ 𝔸(ULift.{u} (Fin (r + 1)); S) ↘ S =
-      Spec.map (CommRingCat.ofHom (Polynomial.C :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C :
           ↥Γ(𝔸(ULift.{u} (Fin r); S), ⊤) →+*
             Polynomial ↥Γ(𝔸(ULift.{u} (Fin r); S), ⊤))) ≫
         (𝔸(ULift.{u} (Fin r); S)).isoSpec.inv ≫ 𝔸(ULift.{u} (Fin r); S) ↘ S := by
@@ -1282,45 +1284,45 @@ private theorem affineSpaceSuccIso_hom_over (S : Scheme.{u}) [IsAffine S] (r : �
     CommRingCat.hom_ext <| RingHom.ext fun b => polySuccRingEquiv_C S r b
   rw [affineSpaceSuccIso, isoSpec_inv_affineSpace]
   simp only [Iso.trans_hom, Iso.symm_hom, specMapIso_hom, Category.assoc,
-    AffineSpace.isoOfIsAffine_inv_over, ← Spec.map_comp_assoc]
-  exact congrArg (fun z => Spec.map z ≫ S.isoSpec.inv) key
+    AlgebraicGeometry.AffineSpace.isoOfIsAffine_inv_over, ← AlgebraicGeometry.Spec.map_comp_assoc]
+  exact congrArg (fun z => AlgebraicGeometry.Spec.map z ≫ S.isoSpec.inv) key
 
 /-- Precomposing with a morphism smooth of relative dimension `0` preserves relative dimension. -/
-private theorem smoothOfRelativeDimension_zero_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (n : ℕ) [SmoothOfRelativeDimension 0 f] [SmoothOfRelativeDimension n g] :
-    SmoothOfRelativeDimension n (f ≫ g) := by
-  have h := (inferInstance : SmoothOfRelativeDimension (0 + n) (f ≫ g))
+private theorem smoothOfRelativeDimension_zero_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (n : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension 0 f] [AlgebraicGeometry.SmoothOfRelativeDimension n g] :
+    AlgebraicGeometry.SmoothOfRelativeDimension n (f ≫ g) := by
+  have h := (inferInstance : AlgebraicGeometry.SmoothOfRelativeDimension (0 + n) (f ≫ g))
   rwa [Nat.zero_add] at h
 
 /-- Postcomposing with a morphism smooth of relative dimension `0` preserves relative dimension. -/
-private theorem smoothOfRelativeDimension_comp_zero {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (n : ℕ) [SmoothOfRelativeDimension n f] [SmoothOfRelativeDimension 0 g] :
-    SmoothOfRelativeDimension n (f ≫ g) := by
-  have h := (inferInstance : SmoothOfRelativeDimension (n + 0) (f ≫ g))
+private theorem smoothOfRelativeDimension_comp_zero {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (n : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension n f] [AlgebraicGeometry.SmoothOfRelativeDimension 0 g] :
+    AlgebraicGeometry.SmoothOfRelativeDimension n (f ≫ g) := by
+  have h := (inferInstance : AlgebraicGeometry.SmoothOfRelativeDimension (n + 0) (f ≫ g))
   rwa [Nat.add_zero] at h
 
 /-- Affine `n`-space over an affine base is smooth of relative dimension `n`. -/
-private theorem smoothOfRelativeDimension_affineSpace_over (S : Scheme.{u}) [IsAffine S]
-    (n : ℕ) : SmoothOfRelativeDimension n (𝔸(ULift.{u} (Fin n); S) ↘ S) := by
+private theorem smoothOfRelativeDimension_affineSpace_over (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
+    (n : ℕ) : AlgebraicGeometry.SmoothOfRelativeDimension n (𝔸(ULift.{u} (Fin n); S) ↘ S) := by
   have hstd : Algebra.IsStandardSmoothOfRelativeDimension n ↥Γ(S, ⊤)
       (MvPolynomial (ULift.{u} (Fin n)) ↥Γ(S, ⊤)) :=
     Algebra.IsStandardSmoothOfRelativeDimension.of_algEquiv n
       (MvPolynomial.renameEquiv ↥Γ(S, ⊤) (Equiv.ulift.{u, 0} (α := Fin n)).symm)
-  have hC : SmoothOfRelativeDimension n
-      (Spec.map (CommRingCat.ofHom (MvPolynomial.C :
+  have hC : AlgebraicGeometry.SmoothOfRelativeDimension n
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C :
         ↥Γ(S, ⊤) →+* MvPolynomial (ULift.{u} (Fin n)) ↥Γ(S, ⊤)))) := by
-    rw [HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension n)]
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.SmoothOfRelativeDimension n)]
     refine RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _ ?_
     change (algebraMap ↥Γ(S, ⊤)
       (MvPolynomial (ULift.{u} (Fin n)) ↥Γ(S, ⊤))).IsStandardSmoothOfRelativeDimension n
     rwa [RingHom.isStandardSmoothOfRelativeDimension_algebraMap]
-  have h1 := smoothOfRelativeDimension_comp_zero (Spec.map (CommRingCat.ofHom
+  have h1 := smoothOfRelativeDimension_comp_zero (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (MvPolynomial.C : ↥Γ(S, ⊤) →+* MvPolynomial (ULift.{u} (Fin n)) ↥Γ(S, ⊤)))) S.isoSpec.inv n
   have heq : 𝔸(ULift.{u} (Fin n); S) ↘ S =
-      (AffineSpace.isoOfIsAffine (ULift.{u} (Fin n)) S).hom ≫
-        (Spec.map (CommRingCat.ofHom (MvPolynomial.C :
+      (AlgebraicGeometry.AffineSpace.isoOfIsAffine (ULift.{u} (Fin n)) S).hom ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C :
           ↥Γ(S, ⊤) →+* MvPolynomial (ULift.{u} (Fin n)) ↥Γ(S, ⊤))) ≫ S.isoSpec.inv) := by
-    rw [← AffineSpace.isoOfIsAffine_inv_over (n := ULift.{u} (Fin n)) (S := S),
+    rw [← AlgebraicGeometry.AffineSpace.isoOfIsAffine_inv_over (n := ULift.{u} (Fin n)) (S := S),
       Iso.hom_inv_id_assoc]
   rw [heq]
   exact smoothOfRelativeDimension_zero_comp _ _ n
@@ -1328,18 +1330,18 @@ private theorem smoothOfRelativeDimension_affineSpace_over (S : Scheme.{u}) [IsA
 /-- **Tag 0CBK on an affine neighbourhood.** A morphism locally of finite type factors, on an
 affine open neighbourhood of `x` lying over a prescribed affine open `V` of the target, through
 relative affine `r`-space over `V` by a morphism unramified at `x`. -/
-private theorem exists_affineOpen_unramifiedAt_affineSpace {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) (V : S.affineOpens) (hxV : f x ∈ V.val) (r : ℕ)
+private theorem exists_affineOpen_unramifiedAt_affineSpace {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (V : S.affineOpens) (hxV : f x ∈ V.val) (r : ℕ)
     (hr : Module.finrank (X.residueField x) (relativeCotangentSpace f x) = r) :
     ∃ (U : X.affineOpens) (hxU : x ∈ U.val) (hUV : U.val ≤ f ⁻¹ᵁ V.val)
       (π : U.val.toScheme ⟶ 𝔸(ULift.{u} (Fin r); V.val.toScheme)),
       π ≫ 𝔸(ULift.{u} (Fin r); V.val.toScheme) ↘ V.val.toScheme = f.resLE V.val U.val hUV ∧
         UnramifiedAt π ⟨x, hxU⟩ := by
   obtain ⟨W, hW, hxW, hWsub⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V.val) hxV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V.val) hxV
   have hWV : W ≤ f ⁻¹ᵁ V.val := hWsub
-  let _ : IsAffine W.toScheme := hW
-  let _ : IsAffine V.val.toScheme := V.property
+  let _ : AlgebraicGeometry.IsAffine W.toScheme := hW
+  let _ : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
   have hfin : Module.finrank (W.toScheme.residueField ⟨x, hxW⟩)
       (relativeCotangentSpace (f.resLE V.val W hWV) ⟨x, hxW⟩) = r :=
     (finrank_relativeCotangentSpace_resLE f ⟨W, hW⟩ V x hxW hWV).trans hr
@@ -1350,86 +1352,86 @@ private theorem exists_affineOpen_unramifiedAt_affineSpace {X S : Scheme.{u}} (f
 /-- **Tag 0CBJ over an affine target.** A morphism unramified at `x` with affine target `A`
 restricts, on an affine open neighbourhood of `x`, to an immersion into a scheme étale over `A`
 which is itself immersed in the affine line over `A`. -/
-private theorem exists_immersion_over_affineLine {Y A : Scheme.{u}} [IsAffine A]
+private theorem exists_immersion_over_affineLine {Y A : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A]
     (π : Y ⟶ A) (z : Y) (hz : UnramifiedAt π z) :
-    ∃ (W : Y.Opens) (_ : IsAffineOpen W) (_ : z ∈ W) (D : Scheme.{u})
-      (j : W.toScheme ⟶ D) (i : D ⟶ Spec (CommRingCat.of (Polynomial ↥Γ(A, ⊤)))),
-      IsImmersion j ∧ IsImmersion i ∧
-        SmoothOfRelativeDimension 0 (i ≫ Spec.map (CommRingCat.ofHom
+    ∃ (W : Y.Opens) (_ : AlgebraicGeometry.IsAffineOpen W) (_ : z ∈ W) (D : AlgebraicGeometry.Scheme.{u})
+      (j : W.toScheme ⟶ D) (i : D ⟶ AlgebraicGeometry.Spec (CommRingCat.of (Polynomial ↥Γ(A, ⊤)))),
+      AlgebraicGeometry.IsImmersion j ∧ AlgebraicGeometry.IsImmersion i ∧
+        AlgebraicGeometry.SmoothOfRelativeDimension 0 (i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Polynomial.C : ↥Γ(A, ⊤) →+* Polynomial ↥Γ(A, ⊤))) ≫ A.isoSpec.inv) ∧
-        j ≫ i ≫ Spec.map (CommRingCat.ofHom
+        j ≫ i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (Polynomial.C : ↥Γ(A, ⊤) →+* Polynomial ↥Γ(A, ⊤))) ≫ A.isoSpec.inv =
           W.ι ≫ π := by
   obtain ⟨W, hW, hzW, hWT, P, -, j, hj, heq⟩ :=
     exists_isImmersion_specMap_derivativePair_of_unramifiedAt π z
-      (⊤ : A.Opens) (isAffineOpen_top A) trivial hz
-  refine ⟨W, hW, hzW, Spec (CommRingCat.of P.Ring), j,
-    Spec.map (CommRingCat.ofHom (Polynomial.aeval P.X).toRingHom), hj,
-    P.isImmersion_specMap_aeval_X, ?_, ?_⟩
+      (⊤ : A.Opens) (AlgebraicGeometry.isAffineOpen_top A) trivial hz
+  refine ⟨W, hW, hzW, AlgebraicGeometry.Spec (CommRingCat.of P.Ring), j,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.aeval P.X).toRingHom), hj,
+    (StandardEtalePair.isImmersion_specMap_aeval_X P), ?_, ?_⟩
   · have hring : CommRingCat.ofHom (Polynomial.C : ↥Γ(A, ⊤) →+* Polynomial ↥Γ(A, ⊤)) ≫
         CommRingCat.ofHom (Polynomial.aeval P.X).toRingHom =
           CommRingCat.ofHom (algebraMap ↥Γ(A, ⊤) P.Ring) := by
       ext a
       simp
-    have hcomp : Spec.map (CommRingCat.ofHom (Polynomial.aeval P.X).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (Polynomial.C : ↥Γ(A, ⊤) →+* Polynomial ↥Γ(A, ⊤))) =
-          Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(A, ⊤) P.Ring)) := by
-      rw [← Spec.map_comp, hring]
+    have hcomp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.aeval P.X).toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : ↥Γ(A, ⊤) →+* Polynomial ↥Γ(A, ⊤))) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(A, ⊤) P.Ring)) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, hring]
     have hstd0 : Algebra.IsStandardSmoothOfRelativeDimension 0 ↥Γ(A, ⊤) P.Ring :=
       Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero.mp inferInstance
-    have hsm0 : SmoothOfRelativeDimension 0
-        (Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(A, ⊤) P.Ring))) := by
-      rw [HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 0)]
+    have hsm0 : AlgebraicGeometry.SmoothOfRelativeDimension 0
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(A, ⊤) P.Ring))) := by
+      rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.SmoothOfRelativeDimension 0)]
       refine RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso _ ?_
       rwa [CommRingCat.hom_ofHom, RingHom.isStandardSmoothOfRelativeDimension_algebraMap]
     rw [← Category.assoc, hcomp]
     infer_instance
-  · have h1 : A.isoSpec.inv = (isAffineOpen_top A).isoSpec.inv ≫ (⊤ : A.Opens).ι := by
-      rw [IsAffineOpen.isoSpec_inv_ι, IsAffineOpen.fromSpec_top]
-    calc j ≫ Spec.map (CommRingCat.ofHom (Polynomial.aeval P.X).toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (Polynomial.C :
+  · have h1 : A.isoSpec.inv = (AlgebraicGeometry.isAffineOpen_top A).isoSpec.inv ≫ (⊤ : A.Opens).ι := by
+      rw [AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι, AlgebraicGeometry.IsAffineOpen.fromSpec_top]
+    calc j ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.aeval P.X).toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C :
             ↥Γ(A, ⊤) →+* Polynomial ↥Γ(A, ⊤))) ≫ A.isoSpec.inv
-        = (j ≫ Spec.map (CommRingCat.ofHom (Polynomial.aeval P.X).toRingHom) ≫
-            Spec.map (CommRingCat.ofHom (Polynomial.C :
+        = (j ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.aeval P.X).toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C :
               ↥Γ(A, ⊤) →+* Polynomial ↥Γ(A, ⊤)))) ≫ A.isoSpec.inv := by
           simp only [Category.assoc]
-      _ = (π.resLE ⊤ W hWT ≫ (isAffineOpen_top A).isoSpec.hom) ≫ A.isoSpec.inv := by
+      _ = (π.resLE ⊤ W hWT ≫ (AlgebraicGeometry.isAffineOpen_top A).isoSpec.hom) ≫ A.isoSpec.inv := by
           rw [heq]
       _ = W.ι ≫ π := by
-          rw [h1, Category.assoc, Iso.hom_inv_id_assoc, Scheme.Hom.resLE_comp_ι]
+          rw [h1, Category.assoc, Iso.hom_inv_id_assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
 
 /-- **The diagram of Tag 0CBL.** On an affine open neighbourhood `U` of `x` over `V` the
 restriction of `f` factors through a scheme `D` smooth of relative dimension `r` over `V` by an
 immersion, and `D` is itself immersed in relative affine `(r+1)`-space over `V`. -/
-private theorem exists_immersion_smooth_diagram {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) (V : S.affineOpens) (hxV : f x ∈ V.val) (r : ℕ)
+private theorem exists_immersion_smooth_diagram {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (V : S.affineOpens) (hxV : f x ∈ V.val) (r : ℕ)
     (hr : Module.finrank (X.residueField x) (relativeCotangentSpace f x) = r) :
-    ∃ (U : X.affineOpens) (_ : x ∈ U.val) (hUV : U.val ≤ f ⁻¹ᵁ V.val) (D : Scheme.{u})
+    ∃ (U : X.affineOpens) (_ : x ∈ U.val) (hUV : U.val ≤ f ⁻¹ᵁ V.val) (D : AlgebraicGeometry.Scheme.{u})
       (j : U.val.toScheme ⟶ D) (dV : D ⟶ V.val.toScheme)
       (j' : D ⟶ 𝔸(ULift.{u} (Fin (r + 1)); V.val.toScheme)),
-      IsImmersion j ∧ IsImmersion j' ∧ SmoothOfRelativeDimension r dV ∧
+      AlgebraicGeometry.IsImmersion j ∧ AlgebraicGeometry.IsImmersion j' ∧ AlgebraicGeometry.SmoothOfRelativeDimension r dV ∧
         j ≫ dV = f.resLE V.val U.val hUV ∧
         j' ≫ 𝔸(ULift.{u} (Fin (r + 1)); V.val.toScheme) ↘ V.val.toScheme = dV := by
   classical
-  let _ : IsAffine V.val.toScheme := V.property
+  let _ : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
   obtain ⟨U₀, hxU₀, hU₀V, π, hπ, hunram⟩ :=
     exists_affineOpen_unramifiedAt_affineSpace f x V hxV r hr
   obtain ⟨W, hW, hxW, D, j, i, hj, hi, hsm, hfac⟩ :=
     exists_immersion_over_affineLine π ⟨x, hxU₀⟩ hunram
   set q : D ⟶ 𝔸(ULift.{u} (Fin r); V.val.toScheme) :=
-    i ≫ Spec.map (CommRingCat.ofHom (Polynomial.C :
+    i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C :
         ↥Γ(𝔸(ULift.{u} (Fin r); V.val.toScheme), ⊤) →+*
           Polynomial ↥Γ(𝔸(ULift.{u} (Fin r); V.val.toScheme), ⊤))) ≫
       (𝔸(ULift.{u} (Fin r); V.val.toScheme)).isoSpec.inv with hqdef
   let Z : X.Opens := U₀.val.ι ''ᵁ W
-  have hZ : IsAffineOpen Z := hW.image_of_isOpenImmersion U₀.val.ι
+  have hZ : AlgebraicGeometry.IsAffineOpen Z := hW.image_of_isOpenImmersion U₀.val.ι
   have hxZ : x ∈ Z := ⟨⟨x, hxU₀⟩, hxW, rfl⟩
-  have hZV : Z ≤ f ⁻¹ᵁ V.val := le_trans (Scheme.Opens.ι_image_le (U := U₀.val) W) hU₀V
+  have hZV : Z ≤ f ⁻¹ᵁ V.val := le_trans (AlgebraicGeometry.Scheme.Opens.ι_image_le (U := U₀.val) W) hU₀V
   let e : W.toScheme ≅ Z.toScheme := U₀.val.ι.isoImage W
   refine ⟨⟨Z, hZ⟩, hxZ, hZV, D, e.inv ≫ j,
     q ≫ 𝔸(ULift.{u} (Fin r); V.val.toScheme) ↘ V.val.toScheme,
     i ≫ (affineSpaceSuccIso V.val.toScheme r).hom, inferInstance, inferInstance, ?_, ?_, ?_⟩
-  · have hAr : SmoothOfRelativeDimension r
+  · have hAr : AlgebraicGeometry.SmoothOfRelativeDimension r
         (𝔸(ULift.{u} (Fin r); V.val.toScheme) ↘ V.val.toScheme) :=
       smoothOfRelativeDimension_affineSpace_over V.val.toScheme r
     exact smoothOfRelativeDimension_zero_comp _ _ r
@@ -1444,9 +1446,9 @@ private theorem exists_immersion_smooth_diagram {X S : Scheme.{u}} (f : X ⟶ S)
             V.val.ι := by simp only [Category.assoc]
       _ = e.inv ≫ W.ι ≫ f.resLE V.val U₀.val hU₀V ≫ V.val.ι := by rw [hπ]
       _ = e.inv ≫ (e.hom ≫ Z.ι) ≫ f := by
-          rw [Scheme.Hom.resLE_comp_ι, Scheme.Hom.isoImage_hom_ι, Category.assoc]
+          rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι, Category.assoc]
       _ = f.resLE V.val Z hZV ≫ V.val.ι := by
-          rw [Scheme.Hom.resLE_comp_ι]
+          rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
           simp
   · have hΦ := affineSpaceSuccIso_hom_over V.val.toScheme r
     rw [hqdef, Category.assoc, hΦ]
@@ -1458,12 +1460,12 @@ dimension over `κ(x)` of the residue-field fibre at `x` of the stalk of the she
 differentials, then `f` restricted to some affine open `U ∋ x` lying over `V` factors as an
 immersion into relative affine `(r+1)`-space over `V` followed by the projection. -/
 @[stacks 0CBL "clause (1): the immersion into affine (r+1)-space"]
-theorem exists_affineOpen_immersion_into_affineSpace {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) (V : S.affineOpens) (hxV : f x ∈ V.val) (r : ℕ)
+theorem exists_affineOpen_immersion_into_affineSpace {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (V : S.affineOpens) (hxV : f x ∈ V.val) (r : ℕ)
     (hr : Module.finrank (X.residueField x) (relativeCotangentSpace f x) = r) :
     ∃ (U : X.affineOpens) (_ : x ∈ U.val) (hUV : U.val ≤ f ⁻¹ᵁ V.val)
       (j : U.val.toScheme ⟶ 𝔸(ULift.{u} (Fin (r + 1)); V.val.toScheme)),
-      IsImmersion j ∧
+      AlgebraicGeometry.IsImmersion j ∧
         j ≫ 𝔸(ULift.{u} (Fin (r + 1)); V.val.toScheme) ↘ V.val.toScheme =
           f.resLE V.val U.val hUV := by
   obtain ⟨U, hxU, hUV, D, j, dV, j', hj, hj', -, hjd, hj'd⟩ :=
@@ -1476,19 +1478,19 @@ theorem exists_affineOpen_immersion_into_affineSpace {X S : Scheme.{u}} (f : X �
 be taken to be a closed subscheme of a scheme smooth of relative dimension `r` over `V`, through
 which the restriction of `f` factors. -/
 @[stacks 0CBL "clause (2): the closed immersion into a smooth scheme"]
-theorem exists_closedImmersion_smoothFactorization {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) (V : S.affineOpens) (hxV : f x ∈ V.val) (r : ℕ)
+theorem exists_closedImmersion_smoothFactorization {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (V : S.affineOpens) (hxV : f x ∈ V.val) (r : ℕ)
     (hr : Module.finrank (X.residueField x) (relativeCotangentSpace f x) = r) :
-    ∃ (U : X.affineOpens) (_ : x ∈ U.val) (hUV : U.val ≤ f ⁻¹ᵁ V.val) (D : Scheme.{u})
+    ∃ (U : X.affineOpens) (_ : x ∈ U.val) (hUV : U.val ≤ f ⁻¹ᵁ V.val) (D : AlgebraicGeometry.Scheme.{u})
       (j : U.val.toScheme ⟶ D) (g : D ⟶ V.val.toScheme),
-      IsClosedImmersion j ∧ SmoothOfRelativeDimension r g ∧
+      AlgebraicGeometry.IsClosedImmersion j ∧ AlgebraicGeometry.SmoothOfRelativeDimension r g ∧
         j ≫ g = f.resLE V.val U.val hUV := by
   obtain ⟨U, hxU, hUV, D, j, dV, j', hj, -, hsm, hjd, -⟩ :=
     exists_immersion_smooth_diagram f x V hxV r hr
   refine ⟨U, hxU, hUV, j.coborderRange.toScheme, j.liftCoborder,
     j.coborderRange.ι ≫ dV, inferInstance, ?_, ?_⟩
   · exact smoothOfRelativeDimension_zero_comp _ _ r
-  · rw [← Category.assoc, Scheme.Hom.liftCoborder_ι, hjd]
+  · rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.liftCoborder_ι, hjd]
 
 end ImmersionIntoAffineSpace
 
@@ -1496,3 +1498,4 @@ end ImmersionIntoAffineSpace
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,7 +56,7 @@ rewrites.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction (modulePullbackPushforwardAdjunction)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullbackPushforwardAdjunction)
 open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection)
 open scoped TensorProduct
 

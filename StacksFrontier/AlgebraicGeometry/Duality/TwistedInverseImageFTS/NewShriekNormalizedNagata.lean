@@ -60,7 +60,7 @@ coherent; and `Lf^* 𝒪_Y ≅ 𝒪_X` is the unit comparison of the derived pul
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -72,7 +72,7 @@ namespace Stacks.Duality
 
 open Stacks.Duality.TwistedInverseImageDuality (Std sheafHom pull push comparison plusCoh qcoh
   rightAdjointStd plusCoh_le_qcoh IsDualizing stdMonoidal stdSymmetric stdMonoidalClosed)
-open CategoryTheory.MonoidalClosed (dualInto)
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto)
 
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed
 
@@ -87,8 +87,8 @@ def pullUnitIso (f : X ⟶ Y) : (pull f).obj (𝟙_ (Std Y)) ≅ 𝟙_ (Std X) :
 /-- The cohomology sheaves of `𝒪_X`, the unit of `D(𝒪_X)` at the standard model, are coherent
 on a locally Noetherian scheme. -/
 theorem isCoherent_homology_unit_std [IsLocallyNoetherian X] (i : ℤ) :
-    ((@DerivedCategory.homologyFunctor X.Modules _ _ (HasDerivedCategory.standard X.Modules)
-      i).obj (𝟙_ (Std X))).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((@DerivedCategory.homologyFunctor X.Modules _ _ (HasDerivedCategory.standard X.Modules)
+      i).obj (𝟙_ (Std X)))) :=
   AlgebraicGeometry.TorFormula.isCoherent_homology_singleFunctor_obj X _
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit i
 
@@ -135,7 +135,7 @@ of any compactification `j` of `p` ([Stacks, Tag 0A9Y]): exactly one isomorphism
 theorem existsUnique_iso_upperShriekPlus_of_isSeparated_nagata {X S : Scheme.{u}} {p : X ⟶ S}
     {hp : IsFiniteTypeOverNoetherian p} {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
     (hωS : haveI := hp.base_noetherian; IsDualizingComplex ωS.obj.obj) [IsSeparated p]
-    (𝒦 : NormalizedOnOpens UpperShriek.nagata hp ωS) (j : CompactificationOf (Over.mk p)) :
+    (𝒦 : NormalizedOnOpens UpperShriek.nagata hp ωS) (j : AlgebraicGeometry.CompactificationOf (Over.mk p)) :
     haveI := hp.base_noetherian
     ∃! e : 𝒦.complex ≅ (upperShriekPlus (ftsHomOf p
         (isShriekable_of_isSeparated_of_isFiniteTypeOverNoetherian hp).separatedFiniteType
@@ -282,10 +282,10 @@ def fNewShriekSheafHomIsoNagata
     (𝒦Y : NormalizedOnOpens UpperShriek.nagata hq ωS)
     (K : Std X) (hK : haveI := hp.source_noetherian; minusCoh X K)
     (M : (plusCoh Y).FullSubcategory) :
-    (push f).obj (((sheafHom X).obj (op K)).obj
+    (push f).obj (((TwistedInverseImageDuality.sheafHom X).obj (op K)).obj
         ((fNewShriekStd f (stdComplex nagataCompactification 𝒦X)
           (stdComplex nagataCompactification 𝒦Y)).obj M.obj)) ≅
-      ((sheafHom Y).obj (op ((push f).obj K))).obj M.obj :=
+      ((TwistedInverseImageDuality.sheafHom Y).obj (op ((push f).obj K))).obj M.obj :=
   fNewShriekSheafHomIso nagataCompactification hpe hωS 𝒦X 𝒦Y K hK M
 
 /-- **[Stacks, Tag 0AUE] part (6), the duality for the dualizing complexes.** In Situation 0AU4,
@@ -297,8 +297,8 @@ def sheafHomDualizingIsoOfMinusCohNagata
     (𝒦X : NormalizedOnOpens UpperShriek.nagata hp ωS)
     (𝒦Y : NormalizedOnOpens UpperShriek.nagata hq ωS)
     (K : Std X) (hK : haveI := hp.source_noetherian; minusCoh X K) :
-    (push f).obj (((sheafHom X).obj (op K)).obj (stdComplex nagataCompactification 𝒦X)) ≅
-      ((sheafHom Y).obj (op ((push f).obj K))).obj (stdComplex nagataCompactification 𝒦Y) :=
+    (push f).obj (((TwistedInverseImageDuality.sheafHom X).obj (op K)).obj (stdComplex nagataCompactification 𝒦X)) ≅
+      ((TwistedInverseImageDuality.sheafHom Y).obj (op ((push f).obj K))).obj (stdComplex nagataCompactification 𝒦Y) :=
   sheafHomDualizingIso nagataCompactification hpe hωS 𝒦X 𝒦Y K hK
 
 /-- **[Stacks, Tag 0AUE], the closing remark, `f_new^! = f^!`.** In Situation 0AU4, let
@@ -311,7 +311,7 @@ def upperShriekStdIsoFNewShriekNagata
     (hωS : haveI := hp.base_noetherian; IsDualizingComplex ωS.obj.obj) [IsSeparated f]
     (𝒦X : NormalizedOnOpens UpperShriek.nagata hp ωS)
     (𝒦Y : NormalizedOnOpens UpperShriek.nagata hq ωS)
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     haveI := hq.source_noetherian
     UpperShriekDuality.upperShriekStd (ftsHomSelf (isShriekable_of_isSeparated hpe hp hq)) j ≅
       (plusCoh Y).ι ⋙ fNewShriekStd f (stdComplex nagataCompactification 𝒦X)

@@ -62,9 +62,10 @@ The monoidal structure is obtained by `CategoryTheory.Monoidal.transport`, so it
 rather than an instance; every statement mentioning it binds it explicitly.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
@@ -72,6 +73,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u v
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 /-- Uncurrying the currying of a bifunctor does not change its action on morphisms. -/
 public theorem uncurry_curry_map
@@ -199,7 +201,7 @@ monoidal structure on `ModuleCat`. -/
 public theorem isKFlat_iff_kFlat
     {A : Type u} [CommRing A]
     (K : CochainComplex (ModuleCat.{max u v} A) ℤ) :
-    IsKFlat.{u, v} K ↔ K.KFlat := Iff.rfl
+    IsKFlat.{u, v} K ↔ (KFlat K) := Iff.rfl
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
@@ -403,7 +405,7 @@ public theorem tensorComplex_mapIso_hom
 public theorem isKFlat_restrictScalars_of_ringEquiv
     {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     (e : R ≃+* S) (K : CochainComplex (ModuleCat.{max u v} S) ℤ)
-    (hK : K.KFlat) :
+    (hK : (KFlat K)) :
     CochainComplex.KFlat
       (((ModuleCat.restrictScalars e.toRingHom).mapHomologicalComplex (.up ℤ)).obj K) := by
   let E := ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{u, v, max u v} e
@@ -553,7 +555,7 @@ K-flat, since the model isomorphism it is compared with asks for no more. -/
 public def derivedTensor_comparison
     (A : Type u) [CommRing A]
     (K L : CochainComplex (ModuleCat.{max u v} A) ℤ)
-    (hL : L.KFlat) :
+    (hL : (KFlat L)) :
     let d := StacksDraft.DerivedHom.derivedHomAdjunctionOverRing A
     d.tensor.obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (tensorComplex K L) := by
@@ -675,7 +677,7 @@ public theorem tensorFunctorModelIso_naturality
 public def tensorFunctorComparison
     (A : Type u) [CommRing A]
     (K L : CochainComplex (ModuleCat.{max u v} A) ℤ)
-    (hK : K.KFlat) (hL : L.KFlat) :
+    (hK : (KFlat K)) (hL : (KFlat L)) :
     ((canonicalDerivedTensorFunctorGeneral.{u, v} A).obj (DerivedCategory.Q.obj K)).obj
         (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (tensorComplex K L) := by
@@ -704,7 +706,7 @@ public theorem tensorFunctorComparison_naturality
     (A : Type u) [CommRing A]
     {K K' L L' : CochainComplex (ModuleCat.{max u v} A) ℤ}
     (f : K ⟶ K') (g : L ⟶ L')
-    (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+    (hK : (KFlat K)) (hK' : (KFlat K')) (hL : (KFlat L)) (hL' : (KFlat L')) :
     ((canonicalDerivedTensorFunctorGeneral.{u, v} A).map (DerivedCategory.Q.map f)).app
           (DerivedCategory.Q.obj L) ≫
         ((canonicalDerivedTensorFunctorGeneral.{u, v} A).obj
@@ -781,7 +783,7 @@ representatives. -/
 public theorem derivedTensor_comparison_naturality
     (A : Type u) [CommRing A]
     {K K' L L' : CochainComplex (ModuleCat.{max u v} A) ℤ}
-    (f : K ⟶ K') (g : L ⟶ L') (hL : L.KFlat) (hL' : L'.KFlat) :
+    (f : K ⟶ K') (g : L ⟶ L') (hL : (KFlat L)) (hL' : (KFlat L')) :
     (StacksDraft.DerivedHom.derivedHomAdjunctionOverRing.{u, v, max u v + 1} A).tensor.map
           (DerivedCategory.Q.map f, DerivedCategory.Q.map g) ≫
         (derivedTensor_comparison.{u, v} A K' L' hL').hom =
@@ -1049,3 +1051,4 @@ public def canonicalDerivedMonoidalUnitIso
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

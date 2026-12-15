@@ -48,29 +48,32 @@ follows from `A` being a Nagata ring, because a modification is of finite type.
 * [Stacks Project, Tag 0BXC](https://stacks.math.columbia.edu/tag/0BXC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The normalization of a modification of the spectrum of a Nagata domain is a
 modification.** For a Nagata domain `A` and a modification `f : X ⟶ Spec(A)`, the composite of
 the normalization morphism `X^ν ⟶ X` with `f` is again a modification of `Spec(A)`. -/
 public theorem isModification_normalization_comp (A : Type u) [CommRing A] [IsDomain A]
-    (hNagata : IsNagataRing A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsModification f)
+    (hNagata : IsNagataRing A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f)
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsModification (X.normalization hfin ≫ f) := by
-  have hXint : IsIntegral X := hf.source_isIntegral
-  have hproper : IsProper f := hf.isProper
+    IsModification ((AlgebraicGeometry.Scheme.normalization X hfin) ≫ f) := by
+  have hXint : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have hproper : AlgebraicGeometry.IsProper f := hf.isProper
   have hNagataX : IsNagataScheme X :=
     isNagataScheme_of_locallyOfFiniteType f (isNagataScheme_spec_of_isNagataRing A hNagata)
-  have hfinite : IsFinite (X.normalization hfin) := Scheme.isFinite_normalization hNagataX hfin
+  have hfinite : AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization X hfin)) := Scheme.isFinite_normalization hNagataX hfin
   exact ⟨(Scheme.isBirational_normalization X hfin).comp hf.isBirational,
     inferInstance, inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

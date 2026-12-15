@@ -36,15 +36,17 @@ or not.
 * [Stacks Project, Tag 0GHZ](https://stacks.math.columbia.edu/tag/0GHZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -54,7 +56,7 @@ theorem completionSheaf_hom_ext_of_isAffine {V : BigFppfOver B S hS}
     {Z : Set (Space.points B S hS (yoneda.obj V))}
     {G : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     {φ ψ : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ G}
-    (H : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (H : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ (t : T ⟶ V) (ht : Space.HasImageIn B S hS (yoneda.obj V) Z T t),
         φ.hom.app (op T) (FormalSpace.presheafSection B S hS t ht) =
           ψ.hom.app (op T) (FormalSpace.presheafSection B S hS t ht)) :
@@ -86,22 +88,22 @@ theorem isRepresentableByAlgebraicSpacesULift_equalizer_ι (c : ContractionSitua
     {F : FormalSpace.FppfSheaf B S hS} (x₁ x₂ : F ⟶ c.W) :
     Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (equalizer.ι x₁ x₂).hom := by
   let J := BigFppfOver.topology B S hS
-  let L := MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+  let L := MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hd := FormalSpace.relative_locallyOfFiniteType_diag_of_isFormalAlgebraicSpace B S hS
     c.isLocallyNoetherian_W.1
-  have h1 : L.relative (Sheaf.sheafifiedYoneda J) (equalizer.ι x₁ x₂) :=
+  have h1 : L.relative (CategoryTheory.Sheaf.sheafifiedYoneda J) (equalizer.ι x₁ x₂) :=
     (MorphismProperty.relative_isStableUnderBaseChange L).of_isPullback
       (isPullback_equalizer_prod x₁ x₂).flip hd
   have h2 : L.relative uliftYoneda.{u + 1} (equalizer.ι x₁ x₂).hom :=
     FormalSpace.relative_of_natIso (FormalSpace.sheafifiedYonedaPresheafIso B S hS) L _
-      ((Space.relative_comp_map_iff (Sheaf.sheafifiedYoneda J) (sheafToPresheaf J (Type (u + 1)))
+      ((Space.relative_comp_map_iff (CategoryTheory.Sheaf.sheafifiedYoneda J) (sheafToPresheaf J (Type (u + 1)))
         L _).mpr h1)
   exact FormalSpace.isRepresentableByAlgebraicSpacesULift_of_relativelyRepresentable B S hS h2.rep
 
 /-- An element of a Noetherian ring killed by a power of `I` and lying in every power of `I` is
 zero (Krull's intersection theorem). -/
-theorem _root_.Ideal.eq_zero_of_pow_mul_eq_zero_of_forall_mem_pow {A : Type*} [CommRing A]
+theorem _root_.Stacks.Ideal.eq_zero_of_pow_mul_eq_zero_of_forall_mem_pow {A : Type*} [CommRing A]
     [IsNoetherianRing A] {I : Ideal A} {a : A} {N : ℕ} (hN : ∀ b ∈ I ^ N, b * a = 0)
     (ha : ∀ n, a ∈ I ^ n) : a = 0 := by
   have hmem : a ∈ (⨅ i : ℕ, I ^ i • ⊤ : Submodule A A) :=
@@ -148,7 +150,7 @@ theorem mapTriple_map_comp (c : ContractionSituation B S hS) {I : Type u} [Categ
 
 section Generic
 
-variable {V V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   {Iz : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {Z : Set (Space.points B S hS (yoneda.obj V))}
@@ -171,7 +173,7 @@ include hIz hsF in
 agree**, over an affine Noetherian `V'`: on each thickening of `V'` they vanish by the criterion,
 so they lie in every power of the ideal, and being torsion they vanish (Krull). -/
 theorem appTop_eq_zero_of_completionSheafMap_comp_eq
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)] (g : V' ⟶ V)
     (hlim : Space.completionSheafMap B S hS (yoneda.map g) Z ≫ x₁ =
       Space.completionSheafMap B S hS (yoneda.map g) Z ≫ x₂)
@@ -195,7 +197,7 @@ theorem appTop_eq_zero_of_completionSheafMap_comp_eq
     let q := Space.adicCompletionQuotientObjHom B S hS V' K n
     have hIn : Iz ^ n ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map (q ≫ g)).appTop.hom := by
       intro b hb
-      rw [RingHom.mem_ker, Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+      rw [RingHom.mem_ker, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
         ← RingHom.mem_ker, Space.ker_appTop_adicCompletionQuotientObjHom, ← Ideal.map_pow]
       exact Ideal.mem_map_of_mem _ hb
     have ht := Space.hasImageIn_of_pow_le_ker hIz (q ≫ g) hIn
@@ -208,10 +210,10 @@ theorem appTop_eq_zero_of_completionSheafMap_comp_eq
       rwa [FormalSpace.completionSheafMap_presheafSection (F := yoneda.obj V') (G := yoneda.obj V)
         B S hS (yoneda.map g) Z q hq ht] at e
     have hz := (hsF n _ (q ≫ g) ht hIn).mp hag a ha
-    rwa [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, ← RingHom.mem_ker,
+    rwa [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, ← RingHom.mem_ker,
       Space.ker_appTop_adicCompletionQuotientObjHom] at hz
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 include hIz hsF in
 /-- **Wherever the torsion functions vanish, the two formal morphisms agree.** -/
 theorem completionSheafMap_comp_eq_of_appTop_eq_zero (g : V' ⟶ V)
@@ -219,7 +221,7 @@ theorem completionSheafMap_comp_eq_of_appTop_eq_zero (g : V' ⟶ V)
     Space.completionSheafMap B S hS (yoneda.map g) Z ≫ x₁ =
       Space.completionSheafMap B S hS (yoneda.map g) Z ≫ x₂ := by
   refine completionSheaf_hom_ext_of_isAffine fun T hT t ht => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   have ht' := (FormalSpace.hasImageIn_preimage_pointsMap_iff B S hS (yoneda.map g) Z T t).mp ht
   change x₁.hom.app _ ((Space.completionSheafMap B S hS _ Z).hom.app _ _) =
     x₂.hom.app _ ((Space.completionSheafMap B S hS _ Z).hom.app _ _)
@@ -228,14 +230,14 @@ theorem completionSheafMap_comp_eq_of_appTop_eq_zero (g : V' ⟶ V)
   obtain ⟨n, hn⟩ := Scheme.exists_pow_le_ker_appTop ((BigFppfOver.toScheme B S hS).map (t ≫ g))
     Iz (Ideal.fg_of_isNoetherianRing Iz) (Space.toScheme_map_mem_zeroLocus_of_hasImageIn hIz ht')
   refine (hsF n T (t ≫ g) ht' hn).mpr fun a ha => ?_
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hg a ha, map_zero]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hg a ha, map_zero]
 
 end Generic
 
 /-- **The equalizer of two formal morphisms out of the completion of a locally Noetherian object
 whose reductions agree is a closed immersion** (Stacks 0GHZ). -/
 theorem isClosedImmersion_equalizer_of_reduction_eq (c : ContractionSituation B S hS)
-    {V : BigFppfOver B S hS} (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    {V : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z)
     (y₁ y₂ : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ c.W)
     (hred : FormalSpace.reducedClosedSubsetToCompletionSheaf B S hS
@@ -255,13 +257,13 @@ structure maps, induces a comparison of the pulled back witnesses. -/
 private theorem exists_hom_pullback_of_lift (c : ContractionSituation B S hS)
     {V V' : BigFppfOver B S hS} (φ : V' ⟶ V) {s₁ s₂ : Triple c V}
     (W₁ : CompatibilityWitness c V s₁.Z s₁.u s₁.xhat)
-    (W₂ : CompatibilityWitness c V s₂.Z s₂.u s₂.xhat) (b : pullback (yoneda.map φ) W₁.p ⟶ W₂.V')
+    (W₂ : CompatibilityWitness c V s₂.Z s₂.u s₂.xhat) (b : Limits.pullback (yoneda.map φ) W₁.p ⟶ W₂.V')
     (hbp : b ≫ W₂.p = pullback.fst (yoneda.map φ) W₁.p ≫ yoneda.map φ)
     (hbx : b ≫ W₂.x' = pullback.snd (yoneda.map φ) W₁.p ≫ W₁.x') :
     ∃ ψ' : (W₁.pullback φ s₁).V' ⟶ (W₂.pullback φ s₂).V',
       ψ' ≫ (W₂.pullback φ s₂).p = (W₁.pullback φ s₁).p ∧
         ψ' ≫ (W₂.pullback φ s₂).x' = (W₁.pullback φ s₁).x' := by
-  let ψ' : pullback (yoneda.map φ) W₁.p ⟶ pullback (yoneda.map φ) W₂.p :=
+  let ψ' : Limits.pullback (yoneda.map φ) W₁.p ⟶ Limits.pullback (yoneda.map φ) W₂.p :=
     pullback.lift (pullback.fst _ _) b hbp.symm
   have e : ψ' ≫ pullback.snd (yoneda.map φ) W₂.p = b := pullback.lift_snd _ _ _
   exact ⟨ψ', pullback.lift_fst _ _ _, (Category.assoc _ _ _).symm.trans
@@ -283,8 +285,8 @@ section Injective
 variable (c : ContractionSituation B S hS)
   {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ LocallyNoetherianOver B S hS}
   {κ : Cone D} (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-  (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
-  (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
+  (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+  (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
 
 include hκ hD hpt in
 /-- **Two formal morphisms out of a stage agreeing in the limit agree at a later stage**, as soon
@@ -306,15 +308,15 @@ theorem exists_stage_completionSheafMap_comp_eq (i : I)
     ∃ (k : I) (f : k ⟶ i), Space.completionSheafMap B S hS (yoneda.map (D.map f).hom) Z ≫ x₁ =
       Space.completionSheafMap B S hS (yoneda.map (D.map f).hom) Z ≫ x₂ := by
   classical
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i).obj) := hD i
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (D.obj i).obj) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i).obj) := hD i
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (D.obj i).obj) :=
     (D.obj i).property
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj (D.obj i).obj, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj) := hpt
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj κ.pt.obj) := κ.pt.property
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj) := hpt
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj κ.pt.obj) := κ.pt.property
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj κ.pt.obj, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   obtain ⟨Iz, hIz⟩ := Space.exists_ideal_mem_iff_mem_zeroLocus B S hS (D.obj i).obj hZ
   obtain ⟨sF, hsF_tors, hsF⟩ := Space.exists_finset_torsion_iff_of_isProper hIz x₁ x₂ hE hY p hp
     j hj hYx
@@ -322,10 +324,10 @@ theorem exists_stage_completionSheafMap_comp_eq (i : I)
   have hvan : ∀ a ∈ sF, ((BigFppfOver.toScheme B S hS).map κi).appTop a = 0 := fun a ha =>
     appTop_eq_zero_of_completionSheafMap_comp_eq hIz x₁ x₂ hsF κi hlim ha
       (hsF_tors a ha).choose_spec
-  have : ∀ k, IsAffine ((D ⋙ LocallyNoetherianOver.toScheme B S hS).obj k) := hD
+  have : ∀ k, AlgebraicGeometry.IsAffine ((D ⋙ LocallyNoetherianOver.toScheme B S hS).obj k) := hD
   have hstage : ∀ a : sF, ∃ (k : I) (g : k ⟶ i),
       ((BigFppfOver.toScheme B S hS).map (D.map g).hom).appTop a.val = 0 := fun a =>
-    exists_appTop_map_eq_zero_of_isAffine_of_isLimit (D ⋙ LocallyNoetherianOver.toScheme B S hS)
+    AlgebraicGeometry.exists_appTop_map_eq_zero_of_isAffine_of_isLimit (D ⋙ LocallyNoetherianOver.toScheme B S hS)
       _ hκ i a.val (hvan a.val a.property)
   choose kk gg hgg using hstage
   obtain ⟨ν, hν⟩ := IsCofiltered.inf_objs_exists
@@ -337,7 +339,7 @@ theorem exists_stage_completionSheafMap_comp_eq (i : I)
   rw [e, D.map_comp]
   change ((BigFppfOver.toScheme B S hS).map ((D.map m.left).hom ≫ (D.map (gg ⟨a, ha⟩)).hom)).appTop
     a = 0
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hgg, map_zero]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hgg, map_zero]
 
 include hκ hD hpt in
 /-- **The comparison of the two transported witnesses descends to a stage.** If two elements of
@@ -354,13 +356,13 @@ theorem exists_stage_witness_hom (i : I) (t₁ t₂ : Triple c (D.obj i).obj)
       (ψ : W₁.V' ⟶ W₂.V'), ψ ≫ W₂.p = W₁.p ∧ ψ ≫ W₂.x' = W₁.x' := by
   let ω₁ := Classical.choice t₁.compatible
   let ω₂ := Classical.choice t₂.compatible
-  have : IsLocallyNoetherian S := c.isLocallyNoetherian_base
+  have : AlgebraicGeometry.IsLocallyNoetherian S := c.isLocallyNoetherian_base
   have hX'lp := Space.limitPreserving_of_isLocallyOfFiniteType B S hS c.isAlgebraicSpace_X'
     c.isLocallyOfFiniteType_X'
   let φ := (κ.π.app i).hom
   obtain ⟨ψ, hψp, hψx⟩ := CompatibilityWitness.exists_hom_of_eq κ.pt.property h
     (ω₁.pullback φ t₁) (ω₂.pullback φ t₂)
-  let ψ' : pullback (yoneda.map φ) ω₁.p ⟶ pullback (yoneda.map φ) ω₂.p := ψ
+  let ψ' : Limits.pullback (yoneda.map φ) ω₁.p ⟶ Limits.pullback (yoneda.map φ) ω₂.p := ψ
   have hψp' : ψ' ≫ pullback.fst (yoneda.map φ) ω₂.p = pullback.fst (yoneda.map φ) ω₁.p := hψp
   have hψx' : ψ' ≫ pullback.snd (yoneda.map φ) ω₂.p ≫ ω₂.x' =
       pullback.snd (yoneda.map φ) ω₁.p ≫ ω₁.x' := hψx
@@ -374,7 +376,7 @@ theorem exists_stage_witness_hom (i : I) (t₁ t₂ : Triple c (D.obj i).obj)
     Space.isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B S hS ω₂.isAlgebraicSpace_V'
       (isAlgebraicSpace_yoneda B S hS _) ω₂.p
       (Space.hasEtaleLocalProperty_of_representable B S hS _
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) (D.obj i).obj (Iso.refl _)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) (D.obj i).obj (Iso.refl _)
         (D.obj i).property) ω₂.isProper_p.2.1.1
   obtain ⟨k₁, b₁, hb₁p, hb₁x⟩ := Space.exists_stage_hom_of_isLimit
     (E := D ⋙ ObjectProperty.ι _) (c := (ObjectProperty.ι _).mapCone κ) hκ hD hpt i
@@ -395,7 +397,7 @@ theorem exists_mapTriple_eq_of_xhat_heq (i : I) (t₁ t₂ : Triple c (D.obj i).
   dsimp only at hZ hx
   subst hZ
   obtain rfl : x₁ = x₂ := eq_of_heq hx
-  have : IsLocallyNoetherian S := c.isLocallyNoetherian_base
+  have : AlgebraicGeometry.IsLocallyNoetherian S := c.isLocallyNoetherian_base
   have hX'lp := Space.limitPreserving_of_isLocallyOfFiniteType B S hS c.isAlgebraicSpace_X'
     c.isLocallyOfFiniteType_X'
   have hu : Space.openSubspaceOfPointsRestrict B S hS (yoneda.map (κ.π.app i).hom)
@@ -416,3 +418,4 @@ end Injective
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

@@ -74,14 +74,14 @@ private theorem rightDerivedCompIso_hom_app_comp {A : Type*} [Category* A] [Abel
     (F : A ⥤ B) [F.Additive] (E : B ⥤ B') [E.Additive] [E.PreservesHomology]
     (E' : B' ⥤ B'') [E'.Additive] [E'.PreservesHomology] [(E ⋙ E').PreservesHomology]
     (n : ℕ) (X : A) :
-    (F.rightDerivedCompIso (E ⋙ E') n).hom.app X =
-      ((F ⋙ E).rightDerivedCompIso E' n).hom.app X ≫
-        E'.map ((F.rightDerivedCompIso E n).hom.app X) := by
-  have h := Functor.rightDerivedCompIsoOfPreservesLeftHomology_hom_app_comp (𝟭 A) F E E' n
+    ((CategoryTheory.Functor.rightDerivedCompIso F (E ⋙ E') n)).hom.app X =
+      ((CategoryTheory.Functor.rightDerivedCompIso (F ⋙ E) E' n)).hom.app X ≫
+        E'.map (((CategoryTheory.Functor.rightDerivedCompIso F E n)).hom.app X) := by
+  have h := CategoryTheory.Functor.rightDerivedCompIsoOfPreservesLeftHomology_hom_app_comp (𝟭 A) F E E' n
     (fun _ ↦ inferInstance) (fun _ ↦ inferInstance) (fun _ ↦ inferInstance) X
-  simp only [Functor.rightDerivedCompIsoOfPreservesLeftHomology_eq_rightDerivedCompIso,
+  simp only [CategoryTheory.Functor.rightDerivedCompIsoOfPreservesLeftHomology_eq_rightDerivedCompIso,
     Functor.isoWhiskerLeft_hom, Iso.symm_hom, Functor.whiskerLeft_app, Functor.id_obj] at h
-  rw [← cancel_epi ((F.rightDerivedCompIso (E ⋙ E') n).inv.app X)]
+  rw [← cancel_epi (((CategoryTheory.Functor.rightDerivedCompIso F (E ⋙ E') n)).inv.app X)]
   conv_rhs => rw [← h]
   simp [← Functor.map_comp]
 
@@ -108,7 +108,7 @@ def cohomologyRestriction (n : ℕ) {U V : C} (f : U ⟶ V) :
       (SheafOfModules.evaluation.{v} O (op U)).rightDerived n ⋙
         ModuleCat.restrictScalars (O.obj.map f.op).hom :=
   NatTrans.rightDerived (sectionsRestriction O f) n ≫
-    ((SheafOfModules.evaluation O (op U)).rightDerivedCompIso _ n).hom
+    ((CategoryTheory.Functor.rightDerivedCompIso (SheafOfModules.evaluation O (op U)) _ n)).hom
 
 /-- The restriction mapping is computed from any injective resolution `ℱ ⟶ I^•`: it is the map
 induced on `Hⁿ` by the morphism of complexes `Γ(V, I^•) ⟶ Γ(U, I^•)` given by the restriction maps
@@ -123,7 +123,7 @@ theorem cohomologyRestriction_app_eq (n : ℕ) {U V : C} (f : U ⟶ V)
           ((NatTrans.mapHomologicalComplex (sectionsRestriction O f) _).app I.cocomplex) n ≫
         (I.isoRightDerivedObj (SheafOfModules.evaluation O (op U) ⋙
           ModuleCat.restrictScalars (O.obj.map f.op).hom) n).inv) ≫
-      ((SheafOfModules.evaluation O (op U)).rightDerivedCompIso _ n).hom.app F := by
+      ((CategoryTheory.Functor.rightDerivedCompIso (SheafOfModules.evaluation O (op U)) _ n)).hom.app F := by
   rw [cohomologyRestriction, NatTrans.comp_app, InjectiveResolution.rightDerived_app_eq _ I]
   rfl
 
@@ -144,7 +144,7 @@ as an `O(U)`-module and naturally in `ℱ`. -/
 def cohomologyPresheafEvaluationIso (n : ℕ) (U : C) :
     (SheafOfModules.evaluation.{v} O (op U)).rightDerived n ≅
       cohomologyPresheafFunctor O n ⋙ PresheafOfModules.evaluation O.obj (op U) :=
-  (SheafOfModules.forget O).rightDerivedCompIso (PresheafOfModules.evaluation O.obj (op U)) n
+  (CategoryTheory.Functor.rightDerivedCompIso (SheafOfModules.forget O) (PresheafOfModules.evaluation O.obj (op U)) n)
 
 /-- Under the identification of its values with the cohomology modules, the restriction map of the
 presheaf `H̲ⁿ(ℱ)` along `f : U ⟶ V` is the restriction mapping `Hⁿ(V, ℱ) ⟶ Hⁿ(U, ℱ)`. -/
@@ -159,8 +159,8 @@ theorem cohomologyPresheaf_map (n : ℕ) {U V : C} (f : U ⟶ V) (F : SheafOfMod
     Functor.preservesHomology_of_map_exact _ fun _ hS ↦
       (hS.map (PresheafOfModules.evaluation O.obj (op U))).map
         (ModuleCat.restrictScalars (O.obj.map f.op).hom)
-  have h := (SheafOfModules.forget O).rightDerivedCompIso_hom_naturality
-    (PresheafOfModules.restriction O.obj f.op) n F
+  have h := (CategoryTheory.Functor.rightDerivedCompIso_hom_naturality (SheafOfModules.forget O)
+    (PresheafOfModules.restriction O.obj f.op) n F)
   rwa [rightDerivedCompIso_hom_app_comp] at h
 
 end Stacks.Cohomology.SiteModules

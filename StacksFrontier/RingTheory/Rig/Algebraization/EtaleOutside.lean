@@ -74,6 +74,7 @@ only.  Over a principal ideal it is Stacks 0ALS,
 * [Stacks Project, Tag 0AJU](https://stacks.math.columbia.edu/tag/0AJU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
@@ -280,3 +281,4 @@ end Improve
 end Rig
 
 end
+end Stacks

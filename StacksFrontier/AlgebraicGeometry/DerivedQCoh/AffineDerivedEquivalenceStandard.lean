@@ -86,9 +86,10 @@ sheafification followed by the inclusion of `D_QCoh(𝒪_{Spec R})`
 * [Stacks Project, Tag 09J1](https://stacks.math.columbia.edu/tag/09J1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty _root_.AlgebraicGeometry
 
 universe u
 
@@ -262,3 +263,4 @@ theorem isQuasicoherent_homology_iff_exists_iso_mapDerivedCategory
 end AlgebraicGeometry.StandardModel
 
 end
+end Stacks

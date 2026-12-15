@@ -43,35 +43,39 @@ same declaration.
 * [The Stacks Project, Lemma 15.64.4 (064X)](https://stacks.math.columbia.edu/tag/064X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] CategoryTheory.Limits.preservesBinaryBiproducts_of_preservesBiproducts
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Both summands of a binary biproduct satisfying the local condition of Stacks 09UI at a closed
 immersion `i` satisfy it as well: the condition is sheaf-level `m`-pseudo-coherence of `i_*` of
 the object, `i_*` is additive, and Stacks 064X splits the resulting biproduct. -/
-public theorem isPseudoCoherentFromAfterPushforward_of_biprod {X Y : Scheme.{u}} (i : X ⟶ Y)
-    [IsClosedImmersion i] (E K : DerivedCategory X.Modules) (m : ℤ)
+public theorem isPseudoCoherentFromAfterPushforward_of_biprod {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] (E K : DerivedCategory X.Modules) (m : ℤ)
     (h : IsPseudoCoherentFromAfterPushforward i (E ⊞ K) m) :
     IsPseudoCoherentFromAfterPushforward i E m ∧ IsPseudoCoherentFromAfterPushforward i K m := by
   rw [isPseudoCoherentFromAfterPushforward_iff] at h ⊢
   rw [isPseudoCoherentFromAfterPushforward_iff]
   exact RingedSpace.isPseudoCoherentFrom_of_biprod.{u + 1, u + 1, u} m
-    (h.of_iso ((pushforward i).mapDerivedCategory.mapBiprod E K))
+    (h.of_iso ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.mapBiprod E K))
 
 end Scheme.Modules
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Stacks 09UN.** Let `f : X ⟶ S` be locally of finite type and let `E`, `K` be objects of the
 derived category of `𝒪_X`-modules. If `E ⊕ K` is `m`-pseudo-coherent relative to `S`, then so are
@@ -81,8 +85,8 @@ The covers witnessing the hypothesis are reused unchanged; at each of their clos
 `AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFromAfterPushforward_of_biprod` splits the
 local condition, the restriction of the biproduct having been identified with the biproduct of
 the restrictions. -/
-public theorem isPseudoCoherentFrom_of_biprod {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (E K : DerivedCategory X.Modules) (m : ℤ)
+public theorem isPseudoCoherentFrom_of_biprod {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (E K : DerivedCategory X.Modules) (m : ℤ)
     (h : IsPseudoCoherentFrom f (E ⊞ K) m) :
     IsPseudoCoherentFrom f E m ∧ IsPseudoCoherentFrom f K m := by
   obtain ⟨ι, V, hV, hU⟩ := h
@@ -93,10 +97,10 @@ public theorem isPseudoCoherentFrom_of_biprod {X S : Scheme.{u}} (f : X ⟶ S)
     obtain ⟨hle, n, g, hg, hcomm, hpc⟩ := hUloc k
     have := hg
     have hsplit := Scheme.Modules.isPseudoCoherentFromAfterPushforward_of_biprod g
-      ((Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.obj E)
-      ((Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.obj K) m
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.obj E)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.obj K) m
       (hpc.of_iso g
-        ((Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.mapBiprod E K))
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U k).val.ι).mapDerivedCategory.mapBiprod E K))
     first
       | exact ⟨hle, n, g, hg, hcomm, hsplit.1⟩
       | exact ⟨hle, n, g, hg, hcomm, hsplit.2⟩
@@ -104,16 +108,16 @@ public theorem isPseudoCoherentFrom_of_biprod {X S : Scheme.{u}} (f : X ⟶ S)
 /-- **Stacks 09UN, first summand.** If `E ⊕ K` is `m`-pseudo-coherent relative to `S` then so is
 `E`. -/
 @[stacks 09UN "first summand"]
-public theorem IsPseudoCoherentFrom.of_biprod_left {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (E K : DerivedCategory X.Modules) (m : ℤ)
+public theorem IsPseudoCoherentFrom.of_biprod_left {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (E K : DerivedCategory X.Modules) (m : ℤ)
     (h : IsPseudoCoherentFrom f (E ⊞ K) m) : IsPseudoCoherentFrom f E m :=
   (isPseudoCoherentFrom_of_biprod f E K m h).1
 
 /-- **Stacks 09UN, second summand.** If `E ⊕ K` is `m`-pseudo-coherent relative to `S` then so is
 `K`. -/
 @[stacks 09UN "second summand"]
-public theorem IsPseudoCoherentFrom.of_biprod_right {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (E K : DerivedCategory X.Modules) (m : ℤ)
+public theorem IsPseudoCoherentFrom.of_biprod_right {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (E K : DerivedCategory X.Modules) (m : ℤ)
     (h : IsPseudoCoherentFrom f (E ⊞ K) m) : IsPseudoCoherentFrom f K m :=
   (isPseudoCoherentFrom_of_biprod f E K m h).2
 
@@ -122,3 +126,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

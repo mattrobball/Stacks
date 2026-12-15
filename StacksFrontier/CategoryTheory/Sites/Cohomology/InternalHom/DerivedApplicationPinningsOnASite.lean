@@ -50,9 +50,10 @@ Hom and on derived tensor products at an identity of the structure sheaf.
 * [Stacks Project, Tag 0FPU](https://stacks.math.columbia.edu/tag/0FPU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
   Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor tensorComplex)
 open Stacks.Cohomology.ModuleSections
@@ -220,7 +221,7 @@ private theorem reseatIso_comp_eq_derivedTensorIso
       (DerivedCategory.Q.obj L) ⟶ DerivedCategory.Q.obj (((tensorComplex X.O).obj K).obj L)}
     (hf : f = ((derivedTensorReseatDatum X).comparison K L hK hL).hom) :
     letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O
-    (reseatIso
+    (CategoryTheory.MonoidalCategory.reseatIso
         (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.O
           (derivedTensorReseatDatum X))
         (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫ f =
@@ -241,7 +242,7 @@ theorem derivedLeftUnitorHom_eq_comparison
       unitComparisonHom X L hL ≫
         DerivedCategory.Q.map (structureSheafComplexTensorLeftIso X L).hom :=
   let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O
-  reseat_leftUnitor_comp_of_unitality
+  CategoryTheory.MonoidalCategory.reseat_leftUnitor_comp_of_unitality
     (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.O
       (derivedTensorReseatDatum X))
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso X.O)
@@ -265,7 +266,7 @@ theorem derivedRightUnitorHom_eq_comparison
       unitComparisonRightHom X A hO ≫
         DerivedCategory.Q.map (structureSheafComplexTensorRightIso X A).hom :=
   let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O
-  reseat_rightUnitor_comp_of_unitality
+  CategoryTheory.MonoidalCategory.reseat_rightUnitor_comp_of_unitality
     (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.O
       (derivedTensorReseatDatum X))
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso X.O)
@@ -344,3 +345,4 @@ theorem derivedStructureSheafGlobalSectionsEquiv_apply
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

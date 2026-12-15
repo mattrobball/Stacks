@@ -50,11 +50,13 @@ extension read at `c(d_k V)`, against one read at `V`) are assembled in term mod
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedToposHom.TwoIso
+open scoped _root_.AlgebraicGeometry
 
 universe vE uE wE vE' uE' wE' vC uC wC vC' uC' wC' vT uT wT vR uR wR vW uW wW
 
@@ -438,10 +440,11 @@ end CategoryTheory.SimplicialSiteSituation
 
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : SimplicialObject (AlgebraicSpaces B S hS)}
 
 attribute [local implicit_reducible] AlgebraicGeometry.RingedToposHom.comp MorphismOfTopoi.comp
@@ -510,7 +513,7 @@ theorem degreeTransitionNatTrans_pasting {m n : SimplexCategory} (φ : m ⟶ n)
     (degreeInclusion X n).map ((componentStrictTransitionRealizeIso X φ).inv.app V) ≫
         (componentRealizeSquare X n).app ((componentStrictTransition X φ).obj V) ≫
         (componentTotalComparison X).map
-          ((SimplicialSiteSituation.continuousInclusionTransition (strictSimplicialSite X) φ).app
+          ((CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition (strictSimplicialSite X) φ).app
             V) =
       (degreeTransitionNatTrans φ).app ((componentRealize X m).obj V) ≫
         (componentRealizeSquare X m).app V := by
@@ -561,9 +564,9 @@ theorem strictDegreeTwoIso_comp_degreeTransition {m n : SimplexCategory} (φ : m
   have e1 := strictDegreeTwoIso_e_hom_app_hom n F
   have e2 := strictDegreeTwoIso_e_hom_app_hom m
     ((spacesEtaleRingedToposHom (X.map φ.op)).toToposHom.pushforward.obj F)
-  have e3 := SimplicialSiteSituation.componentRingedTwoMorphism_t_app_hom (strictSimplicialSite X)
+  have e3 := CategoryTheory.SimplicialSiteSituation.componentRingedTwoMorphism_t_app_hom (strictSimplicialSite X)
     (strictStructureSheaf X) φ ((strictComponentRingedToposHom X n).toToposHom.pushforward.obj F)
-  have e4 := SimplicialSiteSituation.componentRingedToposHom_pushforward_map_hom
+  have e4 := CategoryTheory.SimplicialSiteSituation.componentRingedToposHom_pushforward_map_hom
     (strictSituation X) (strictStructureSheaf X) m
     ((strictComponentTransitionTwoIso X φ).e.hom.app F)
   have e5 := strictComponentTransitionTwoIso_e_hom_app_hom φ F
@@ -571,7 +574,7 @@ theorem strictDegreeTwoIso_comp_degreeTransition {m n : SimplexCategory} (φ : m
   have e7 := degreeTransitionOfSquareOp_app_hom φ F
   have key := CategoryTheory.ranBaseChange_comp_transition_eq (A := Type (u + 1))
     (componentRealizeSquare X m) (componentRealizeSquare X n)
-    (SimplicialSiteSituation.continuousInclusionTransition (strictSimplicialSite X) φ)
+    (CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition (strictSimplicialSite X) φ)
     (degreeTransitionNatTrans φ) (componentStrictTransitionRealizeIso X φ).inv F.obj _ e3
     (Functor.whiskerRight (NatTrans.op (componentStrictTransitionRealizeIso X φ).inv) F.obj)
     (fun _ => rfl) (degreeTransitionNatTrans_pasting φ)
@@ -652,7 +655,7 @@ theorem constDegreePushforwardIso_hom_app_hom_app (Z : AlgebraicSpaces B S hS)
     (Category.comp_id _).symm.trans (h.trans (Category.id_comp _))
   rw [h', constDegreeAdj, Adjunction.comp_counit_app, ObjectProperty.FullSubcategory.comp_hom,
     NatTrans.comp_app]
-  dsimp only [constToposHom, degreeToposHom, Functor.morphismOfTopoiOfCocontinuous]
+  dsimp only [constToposHom, degreeToposHom, CategoryTheory.Functor.morphismOfTopoiOfCocontinuous]
   rw [Functor.sheafPushforwardContinuous_map_hom_app,
     Functor.sheafAdjunctionCocontinuous_counit_app_hom,
     Functor.sheafAdjunctionCocontinuous_counit_app_hom, Functor.ranAdjunction_counit,
@@ -897,3 +900,4 @@ theorem strictAugmentationTransitionCoherent :
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

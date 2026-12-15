@@ -81,13 +81,15 @@ descended along a limit, so no size condition on the inverse system enters.
 * [Stacks Project, Tag 0E09](https://stacks.math.columbia.edu/tag/0E09)
 * [Stacks Project, Tag 0542](https://stacks.math.columbia.edu/tag/0542)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally constructible subset of a scheme which is stable under generalization is open.
 
@@ -95,27 +97,27 @@ Openness is local on an affine open cover, and an affine open of a scheme is a s
 in which a constructible set stable under generalization is open. -/
 @[ega "IV 12.0.2" "more general", ega "IV 7.9.10" "partial"]
 theorem isOpen_of_isLocallyConstructible_of_stableUnderGeneralization
-    {T : Scheme.{u}} {E : Set T} (hE : Topology.IsLocallyConstructible E)
+    {T : AlgebraicGeometry.Scheme.{u}} {E : Set T} (hE : Topology.IsLocallyConstructible E)
     (hgen : StableUnderGeneralization E) : IsOpen E := by
   have hcover : TopologicalSpace.IsOpenCover (fun U : T.affineOpens ↦ U.val) :=
-    iSup_affineOpens_eq_top T
+    AlgebraicGeometry.iSup_affineOpens_eq_top T
   apply hcover.isOpen_iff_coe_preimage.mpr
   intro U
   let : PrespectralSpace (U.val : Set T) :=
     U.val.is_open'.isOpenEmbedding_subtypeVal.prespectralSpace
   let : QuasiSober (U.val : Set T) := U.val.is_open'.isOpenEmbedding_subtypeVal.quasiSober
   let : CompactSpace (U.val : Set T) := isCompact_iff_compactSpace.mp U.property.isCompact
-  let : QuasiSeparatedSpace (U.val : Set T) := @quasiSeparatedSpace_of_isAffine _ U.property
+  let : QuasiSeparatedSpace (U.val : Set T) := @AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _ U.property
   let : SpectralSpace (U.val : Set T) := ⟨⟩
   have hcon := (AlgebraicGeometry.isLocallyConstructible_iff_forall_affineOpens E).mp hE U
-  exact hcon.isOpen_of_stableUnderGeneralization
-    (hgen.preimage U.val.is_open'.isOpenEmbedding_subtypeVal.continuous)
+  exact (Topology.IsConstructible.isOpen_of_stableUnderGeneralization hcon
+    (hgen.preimage U.val.is_open'.isOpenEmbedding_subtypeVal.continuous))
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An étale locally constructible subset of the points of an algebraic space is open as soon
 as its inverse image on every étale scheme chart is stable under generalization.
@@ -137,7 +139,7 @@ theorem isOpen_of_isEtaleLocallyConstructible_of_chart_generalization
   have hpre : IsOpen (q ⁻¹' E) := by
     refine (schemePointsHomeomorph B S hS U).symm.isOpen_preimage.mp ?_
     exact isOpen_of_isLocallyConstructible_of_stableUnderGeneralization
-      (((schemePointsHomeomorph B S hS U).symm.isLocallyConstructible_preimage_iff _).mpr
+      (((Homeomorph.isLocallyConstructible_preimage_iff (schemePointsHomeomorph B S hS U).symm _)).mpr
         (hE U a haEt))
       ((hgen U a haEt).preimage (schemePointsHomeomorph B S hS U).symm.continuous)
   have hsurj : Function.Surjective q :=
@@ -208,8 +210,8 @@ theorem stableUnderGeneralization_preimage_geometricallyReducedFibreLocus
   refine StableUnderGeneralization.preimage ?_ (schemePointsHomeomorph B S hS U).continuous
   -- the scheme-level statement on `U`
   have hsq : yoneda.map hAU ≫ 𝟙 (yoneda.obj U) = i ≫ f' := by rw [Category.comp_id, hh]
-  have : Flat g := hflat' A U i (𝟙 _) hAU hiE' (presheaf_etale_id B S hS U) hsq
-  have : LocallyOfFinitePresentation g :=
+  have : AlgebraicGeometry.Flat g := hflat' A U i (𝟙 _) hAU hiE' (presheaf_etale_id B S hS U) hsq
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g :=
     hlfp' A U i (𝟙 _) hAU hiE' (presheaf_etale_id B S hS U) hsq
   set eA := schemePointsHomeomorph B S hS A with heA
   set eU := schemePointsHomeomorph B S hS U with heU
@@ -220,12 +222,12 @@ theorem stableUnderGeneralization_preimage_geometricallyReducedFibreLocus
     exact pointsToScheme_pointsMap B S hS _ _
   have hclosed : IsClosedMap (fun x => eU (pointsMap B S hS _ f' x)) :=
     eU.isClosedMap.comp (isClosed_of_universallyClosed B S hS hU f' hproper'.2.2)
-  have hPdec : IsDecentSpace B S hS (pullback f a) :=
+  have hPdec : IsDecentSpace B S hS (Limits.pullback f a) :=
     isDecentSpace_source_of_isQuasiSeparated B S hS hP hU f'
       (isQuasiSeparated_of_isSeparated B S hS hproper'.1) (isDecentSpace_yoneda B S hS U)
   intro v v' hvv' hv
-  change GeometricallyReduced (g.fiberToSpecResidueField v) at hv
-  change GeometricallyReduced (g.fiberToSpecResidueField v')
+  change AlgebraicGeometry.GeometricallyReduced (g.fiberToSpecResidueField v) at hv
+  change AlgebraicGeometry.GeometricallyReduced (g.fiberToSpecResidueField v')
   rw [geometricallyReduced_iff_forall_isGeometricallyReducedAt]
   intro z
   set a' := g.fiberι v' z with ha'
@@ -248,11 +250,11 @@ theorem stableUnderGeneralization_preimage_geometricallyReducedFibreLocus
   have hga₀ : g (eA p₀) = v := by rw [← hpts]; exact hpv
   -- geometric reducedness at `a''`
   set z'' : g.fiber v' := (g.fiberHomeo v').symm ⟨a'', hga''⟩ with hz''
-  have hred'' : _root_.AlgebraicGeometry.IsGeometricallyReducedAt
+  have hred'' : AlgebraicGeometry.IsGeometricallyReducedAt
       (g.fiberToSpecResidueField v') z'' := by
     refine isGeometricallyReducedAt_fiber_of_specializes g z''
       (x := eA p₀) ?_ (by rw [hga₀]; exact hv)
-    rw [hz'', Scheme.Hom.fiberι_fiberHomeo_symm]
+    rw [hz'', AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
     exact hp''p₀.map eA.continuous
   -- transfer along the self-intersection of the chart
   let hrep := hiE'.rep
@@ -261,9 +263,9 @@ theorem stableUnderGeneralization_preimage_geometricallyReducedFibreLocus
     hrep.isPullback' i
   obtain ⟨w, hw₁, hw₂⟩ := exists_points_of_isPullback B S hS hsqR p'' (eA.symm a')
     (by rw [hp'', hx'])
-  have hE₂ : Etale ((BigFppfOver.toScheme B S hS).map (hrep.snd i)) :=
+  have hE₂ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hrep.snd i)) :=
     hiE'.property_snd i
-  have hE₁ : Etale ((BigFppfOver.toScheme B S hS).map (hrep.fst' i)) :=
+  have hE₁ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hrep.fst' i)) :=
     hiE'.property i _ _ hsqR.flip
   have hRw : hrep.fst' i ≫ hAU = hrep.snd i ≫ hAU := by
     apply yoneda.map_injective
@@ -280,15 +282,15 @@ theorem stableUnderGeneralization_preimage_geometricallyReducedFibreLocus
   have hr₂ : (BigFppfOver.toScheme B S hS).map (hrep.snd i) (eR w) = a' := by
     rw [show a' = eA (eA.symm a') by rw [Homeomorph.apply_symm_apply], ← hw₂]
     exact (pointsToScheme_pointsMap B S hS _ _).symm
-  have hgRw : gR (eR w) = v' := by rw [← he₂, Scheme.Hom.comp_apply, hr₂, hga']
+  have hgRw : gR (eR w) = v' := by rw [← he₂, AlgebraicGeometry.Scheme.Hom.comp_apply, hr₂, hga']
   set zR : gR.fiber v' := (gR.fiberHomeo v').symm ⟨eR w, hgRw⟩ with hzR
-  have hredR : _root_.AlgebraicGeometry.IsGeometricallyReducedAt
+  have hredR : AlgebraicGeometry.IsGeometricallyReducedAt
       (gR.fiberToSpecResidueField v') zR :=
     (isGeometricallyReducedAt_fiber_iff_of_etale _ he₁ v' zR z'' (by
-      rw [hz'', hzR, Scheme.Hom.fiberι_fiberHomeo_symm, Scheme.Hom.fiberι_fiberHomeo_symm]
+      rw [hz'', hzR, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
       exact hr₁.symm)).mpr hred''
   exact (isGeometricallyReducedAt_fiber_iff_of_etale _ he₂ v' zR z (by
-    rw [hzR, Scheme.Hom.fiberι_fiberHomeo_symm]
+    rw [hzR, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
     exact hr₂.symm)).mp hredR
 
 /-- **Stacks 0E0C.** Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` which is flat,
@@ -316,3 +318,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

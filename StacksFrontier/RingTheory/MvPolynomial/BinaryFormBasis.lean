@@ -39,9 +39,11 @@ built here along the degree-zero row of [Stacks, Tag 01XT].
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-! ### The degree-`d` monomials in two variables -/
 
@@ -51,7 +53,7 @@ variable (R : Type u) [CommRing R]
 def binaryExponent (d j : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 (d - j) + Finsupp.single 1 j
 
 /-- The degree-`d` monomial `T₀^{d-j} T₁^j` in two variables. -/
-def binaryMonomial (d j : ℕ) : MvPolynomial (Fin 2) R := X 0 ^ (d - j) * X 1 ^ j
+def binaryMonomial (d j : ℕ) : MvPolynomial (Fin 2) R := _root_.MvPolynomial.X 0 ^ (d - j) * _root_.MvPolynomial.X 1 ^ j
 
 variable {R}
 
@@ -81,17 +83,17 @@ theorem binaryExponent_eq_self {m : Fin 2 →₀ ℕ} {d : ℕ} (hm : m 0 + m 1 
 
 /-- The degree-`d` monomials are the monomials with the degree-`d` exponent vectors. -/
 theorem binaryMonomial_eq_monomial (d j : ℕ) :
-    binaryMonomial R d j = monomial (binaryExponent d j) 1 := by
-  rw [binaryMonomial, X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul_monomial]
+    binaryMonomial R d j = _root_.MvPolynomial.monomial (binaryExponent d j) 1 := by
+  rw [binaryMonomial, _root_.MvPolynomial.X_pow_eq_monomial, _root_.MvPolynomial.X_pow_eq_monomial, _root_.MvPolynomial.monomial_mul_monomial]
   simp [binaryExponent]
 
 /-- The degree-`d` monomials in two variables are homogeneous of degree `d`. -/
 theorem binaryMonomial_mem {d j : ℕ} (hj : j ≤ d) :
-    binaryMonomial R d j ∈ homogeneousSubmodule (Fin 2) R d := by
-  have h : ((X 0 : MvPolynomial (Fin 2) R) ^ (d - j) * X 1 ^ j).IsHomogeneous
+    binaryMonomial R d j ∈ _root_.MvPolynomial.homogeneousSubmodule (Fin 2) R d := by
+  have h : ((_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) R) ^ (d - j) * _root_.MvPolynomial.X 1 ^ j).IsHomogeneous
       (1 * (d - j) + 1 * j) :=
-    ((isHomogeneous_X R 0).pow _).mul ((isHomogeneous_X R 1).pow _)
-  rw [mem_homogeneousSubmodule, binaryMonomial, show 1 * (d - j) + 1 * j = d by omega] at *
+    ((_root_.MvPolynomial.isHomogeneous_X R 0).pow _).mul ((_root_.MvPolynomial.isHomogeneous_X R 1).pow _)
+  rw [_root_.MvPolynomial.mem_homogeneousSubmodule, binaryMonomial, show 1 * (d - j) + 1 * j = d by omega] at *
   exact h
 
 /-- The total degree of an exponent vector in two variables, as read by the weight function of
@@ -107,8 +109,8 @@ private theorem coeff_sum_binaryMonomial_eq_ite (d : ℕ) (c : ℕ → R) (m : F
     (∑ j ∈ Finset.range (d + 1), c j • binaryMonomial R d j).coeff m =
       if m 0 + m 1 = d then c (m 1) else 0 := by
   classical
-  simp only [binaryMonomial_eq_monomial, smul_monomial, smul_eq_mul, mul_one, coeff_sum,
-    coeff_monomial]
+  simp only [binaryMonomial_eq_monomial, _root_.MvPolynomial.smul_monomial, smul_eq_mul, mul_one, _root_.MvPolynomial.coeff_sum,
+    _root_.MvPolynomial.coeff_monomial]
   split_ifs with hm
   · have hkey : binaryExponent d (m 1) = m := binaryExponent_eq_self hm
     rw [Finset.sum_eq_single (m 1)]
@@ -149,10 +151,10 @@ theorem eq_sum_binaryMonomial (d : ℕ) (p : MvPolynomial (Fin 2) R) (hp : p.IsH
 /-- Every homogeneous polynomial of degree `d` in two variables is a linear combination of the
 `d + 1` monomials `T₀^{d-j} T₁^j`. -/
 theorem exists_eq_sum_binaryMonomial (d : ℕ) (p : MvPolynomial (Fin 2) R)
-    (hp : p ∈ homogeneousSubmodule (Fin 2) R d) :
+    (hp : p ∈ _root_.MvPolynomial.homogeneousSubmodule (Fin 2) R d) :
     ∃ c : ℕ → R, p = ∑ j ∈ Finset.range (d + 1), c j • binaryMonomial R d j :=
   ⟨fun j => p.coeff (binaryExponent d j),
-    eq_sum_binaryMonomial d p ((mem_homogeneousSubmodule _ _).1 hp)⟩
+    eq_sum_binaryMonomial d p ((_root_.MvPolynomial.mem_homogeneousSubmodule _ _).1 hp)⟩
 
 /-- **The degree-`d` monomials are linearly independent**: a combination of them vanishes only
 if every coefficient does. -/
@@ -167,7 +169,7 @@ variable (R)
 
 /-- The degree-`d` monomials in two variables, as a family in the submodule of degree-`d`
 homogeneous polynomials. -/
-def binaryMonomialFamily (d : ℕ) (j : Fin (d + 1)) : homogeneousSubmodule (Fin 2) R d :=
+def binaryMonomialFamily (d : ℕ) (j : Fin (d + 1)) : _root_.MvPolynomial.homogeneousSubmodule (Fin 2) R d :=
   ⟨binaryMonomial R d j, binaryMonomial_mem (Nat.lt_succ_iff.1 j.isLt)⟩
 
 /-- The `j`-th member of the monomial family is the monomial `T₀^{d-j} T₁^j`. -/
@@ -186,7 +188,7 @@ private theorem extendCoeff_coe (d : ℕ) (g : Fin (d + 1) → R) (i : Fin (d + 
 /-- The coercion to polynomials of a combination of the monomial family. -/
 private theorem coe_sum_binaryMonomialFamily (d : ℕ) (g : Fin (d + 1) → R) :
     ((∑ j : Fin (d + 1), g j • binaryMonomialFamily R d j :
-        homogeneousSubmodule (Fin 2) R d) : MvPolynomial (Fin 2) R) =
+        _root_.MvPolynomial.homogeneousSubmodule (Fin 2) R d) : MvPolynomial (Fin 2) R) =
       ∑ j ∈ Finset.range (d + 1), extendCoeff R d g j • binaryMonomial R d j := by
   rw [← Fin.sum_univ_eq_sum_range
     (fun j : ℕ => extendCoeff R d g j • binaryMonomial R d j) (d + 1)]
@@ -219,19 +221,20 @@ theorem span_binaryMonomialFamily (d : ℕ) :
 /-- **The monomial basis of the binary forms of degree `d`.** The degree-`d` homogeneous
 polynomials in two variables are free of rank `d + 1` on the monomials `T₀^{d-j} T₁^j`. -/
 def homogeneousBinaryBasis (d : ℕ) :
-    Module.Basis (Fin (d + 1)) R (homogeneousSubmodule (Fin 2) R d) :=
+    Module.Basis (Fin (d + 1)) R (_root_.MvPolynomial.homogeneousSubmodule (Fin 2) R d) :=
   Module.Basis.mk (linearIndependent_binaryMonomialFamily R d) (span_binaryMonomialFamily R d)
 
 /-- The `j`-th vector of the monomial basis is the monomial `T₀^{d-j} T₁^j`. -/
 @[simp]
 theorem coe_homogeneousBinaryBasis (d : ℕ) (j : Fin (d + 1)) :
-    ((homogeneousBinaryBasis R d j : homogeneousSubmodule (Fin 2) R d) :
+    ((homogeneousBinaryBasis R d j : _root_.MvPolynomial.homogeneousSubmodule (Fin 2) R d) :
       MvPolynomial (Fin 2) R) = binaryMonomial R d j := by
   rw [homogeneousBinaryBasis, Module.Basis.mk_apply, coe_binaryMonomialFamily]
 
 /-- The degree-`d` homogeneous polynomials in two variables are a free module. -/
 instance free_homogeneousSubmodule_finTwo (d : ℕ) :
-    Module.Free R (homogeneousSubmodule (Fin 2) R d) :=
+    Module.Free R (_root_.MvPolynomial.homogeneousSubmodule (Fin 2) R d) :=
   Module.Free.of_basis (homogeneousBinaryBasis R d)
 
 end MvPolynomial
+end Stacks

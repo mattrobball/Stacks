@@ -35,31 +35,33 @@ canonical morphism to the source.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The Cohen–Macaulay locus of a flat, locally finitely presented morphism is exactly the locus
 where the local ring of its fibre is Cohen–Macaulay. -/
 @[stacks 045U "fibre_local_ring_characterization"]
 public theorem isCohenMacaulayAt_set_eq_fiberLocalRing
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f] :
-    let hf : ∀ y : S, IsLocallyNoetherian (f.fiber y) := fun y =>
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    let hf : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) := fun y =>
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y
     {x : X | Scheme.Hom.IsCohenMacaulayAt f hf x} =
       {x : X | letI := hf (f x)
         IsCohenMacaulayLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x))} := by
   ext x
   simpa only [Set.mem_ofPred_eq, Scheme.Hom.IsCohenMacaulayAt] using
-    (and_iff_right (show IsFlatAt f.toLRSHom.toShHom x from Flat.stalkMap f x))
+    (and_iff_right (show IsFlatAt f.toLRSHom.toShHom x from AlgebraicGeometry.Flat.stalkMap f x))
 
 /-- A point of a fibre at which the fibre local ring is Cohen–Macaulay is a point of the
 Cohen–Macaulay locus of a flat morphism. -/
-private theorem cohenMacaulayAt_of_fiberPoint {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f]
-    (hf : ∀ y : S, IsLocallyNoetherian (f.fiber y)) (x : X) (y : S)
+private theorem cohenMacaulayAt_of_fiberPoint {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f]
+    (hf : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x : X) (y : S)
     (hxy : f x = y) (z : f.fiber y) (hz : f.fiberι y z = x)
     (hN : IsNoetherianRing ((f.fiber y).presheaf.stalk z))
     (hCM : @IsCohenMacaulayLocalRing ((f.fiber y).presheaf.stalk z) _ hN inferInstance) :
@@ -69,44 +71,44 @@ private theorem cohenMacaulayAt_of_fiberPoint {X S : Scheme.{u}} (f : X ⟶ S)
     (f.fiberι (f x)).isEmbedding.injective (by rwa [f.fiberι_asFiber])
   change IsFlatAt f.toLRSHom.toShHom x ∧
     IsCohenMacaulayLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
-  exact ⟨Flat.stalkMap f x, by rw [← hza]; exact hCM⟩
+  exact ⟨AlgebraicGeometry.Flat.stalkMap f x, by rw [← hza]; exact hCM⟩
 
 /-- Every point of a locally Noetherian scheme specializes from a point whose local ring is
 Cohen–Macaulay. -/
-private theorem exists_specializes_localCohenMacaulay (Y : Scheme.{u})
-    [IsLocallyNoetherian Y] (x : Y) :
+private theorem exists_specializes_localCohenMacaulay (Y : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (x : Y) :
     ∃ z : Y, z ⤳ x ∧ ∃ hN : IsNoetherianRing (Y.presheaf.stalk z),
       @IsCohenMacaulayLocalRing (Y.presheaf.stalk z) _ hN inferInstance := by
   obtain ⟨_, ⟨V : Y.Opens, hV, rfl⟩, hxV, _⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   let U : Y.affineOpens := ⟨V, hV⟩
-  have hUaff : IsAffineOpen (U : Y.Opens) := hV
+  have hUaff : AlgebraicGeometry.IsAffineOpen (U : Y.Opens) := hV
   let xV : V := ⟨x, hxV⟩
-  let q : Spec Γ(Y, U) := hUaff.isoSpec.hom xV
+  let q : AlgebraicGeometry.Spec Γ(Y, U) := hUaff.isoSpec.hom xV
   let _ : q.asIdeal.IsPrime := q.isPrime
   obtain ⟨m, hm, hmq⟩ := Ideal.exists_minimalPrimes_le
     (I := ⊥) (J := q.asIdeal) bot_le
   have hmprime : m.IsPrime := hm.1.1
-  let p : Spec Γ(Y, U) := ⟨m, hmprime⟩
+  let p : AlgebraicGeometry.Spec Γ(Y, U) := ⟨m, hmprime⟩
   let z : Y := hUaff.fromSpec p
   have hzV : z ∈ V := hUaff.range_fromSpec.subset ⟨p, rfl⟩
   let zV : V := ⟨z, hzV⟩
   have hsp : z ⤳ x := by
     have hqx : hUaff.fromSpec q = x := by
-      simpa [IsAffineOpen.primeIdealOf] using hUaff.fromSpec_primeIdealOf xV
+      simpa [AlgebraicGeometry.IsAffineOpen.primeIdealOf] using hUaff.fromSpec_primeIdealOf xV
     rw [← hqx]
     have hdual : OrderDual.toDual (⟨q.asIdeal, q.isPrime⟩ : PrimeSpectrum Γ(Y, U)) ≤
         OrderDual.toDual (⟨m, hmprime⟩ : PrimeSpectrum Γ(Y, U)) := hmq
-    have hqp : q ≤ p := (specOrderIsoPrimeSpectrum (Γ(Y, U))).map_rel_iff.mp hdual
-    exact (Scheme.le_iff_specializes.mp hqp).map hUaff.fromSpec.continuous
-  let _ : IsNoetherianRing Γ(Y, U) := IsLocallyNoetherian.component_noetherian U
+    have hqp : q ≤ p := (AlgebraicGeometry.specOrderIsoPrimeSpectrum (Γ(Y, U))).map_rel_iff.mp hdual
+    exact (AlgebraicGeometry.Scheme.le_iff_specializes.mp hqp).map hUaff.fromSpec.continuous
+  let _ : IsNoetherianRing Γ(Y, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   let _ : Algebra Γ(Y, U) (Y.presheaf.stalk z) :=
     Y.presheaf.algebra_section_stalk zV
   let _ : IsLocalization.AtPrime (Y.presheaf.stalk z) p.asIdeal :=
     hUaff.isLocalization_stalk' p hzV
   let _ : IsNoetherianRing (Y.presheaf.stalk z) :=
     IsLocalization.isNoetherianRing p.asIdeal.primeCompl (Y.presheaf.stalk z)
-      (IsLocallyNoetherian.component_noetherian U)
+      (AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U)
   have hpmin : p.asIdeal ∈ minimalPrimes Γ(Y, U) := hm
   have hdim : ringKrullDim (Y.presheaf.stalk z) = 0 := by
     rw [IsLocalization.AtPrime.ringKrullDim_eq_height p.asIdeal (Y.presheaf.stalk z),
@@ -120,12 +122,12 @@ private theorem exists_specializes_localCohenMacaulay (Y : Scheme.{u})
 fibre. -/
 @[stacks 045U "cm_locus_fibrewise_dense", sga "4 XVIII 2.3" "fibrewise density"]
 public theorem dense_cohenMacaulayAt_fiber
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f] :
-    let hf : ∀ s : S, IsLocallyNoetherian (f.fiber s) := fun s =>
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    let hf : ∀ s : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) := fun s =>
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f s
     ∀ s : S, Dense ((f.fiberι s) ⁻¹' {x : X | Scheme.Hom.IsCohenMacaulayAt f hf x}) := by
   intro hf s
-  let _ : IsLocallyNoetherian (f.fiber s) := hf s
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) := hf s
   intro z
   obtain ⟨w, hsp, hN, hCM⟩ := exists_specializes_localCohenMacaulay (f.fiber s) z
   have hws : f (f.fiberι s w) = s := (f.range_fiberι s).subset ⟨w, rfl⟩
@@ -135,3 +137,4 @@ public theorem dense_cohenMacaulayAt_fiber
   exact closure_mono (Set.singleton_subset_iff.mpr hw') (specializes_iff_mem_closure.mp hsp)
 
 end AlgebraicGeometry
+end Stacks

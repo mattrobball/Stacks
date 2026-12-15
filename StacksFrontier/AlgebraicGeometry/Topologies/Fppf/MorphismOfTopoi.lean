@@ -45,7 +45,8 @@ both in the sheaf and in the object.  The adjunction of site functors is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,7 +71,7 @@ slices admit: its composite with the slice-forgetful functor is the slice-forget
 functor, which preserves and reflects such limits. -/
 public instance overMap_preservesLimitsOfShape_of_isConnected
     {C : Type*} [Category C] {T S : C} (f : T ⟶ S)
-    {I : Type*} [SmallCategory I] [IsConnected I]
+    {I : Type*} [SmallCategory I] [CategoryTheory.IsConnected I]
     [HasLimitsOfShape I (Over T)] [HasLimitsOfShape I (Over S)] :
     PreservesLimitsOfShape I (Over.map f) := by
   have h : PreservesLimitsOfShape I ((Over.map f) ⋙ Over.forget S) := by
@@ -108,10 +109,10 @@ public noncomputable def bigFppfMorphism :
       (Sheaf (B.topology.over S) (Type (u + 1))) :=
   { pushforward := (Over.map f).sheafPushforwardCocontinuous
       (Type (u + 1)) (B.topology.over T) (B.topology.over S)
-    inverseImage := (Over.map f).sheafPullbackCocontinuous
-      (Type (u + 1)) (B.topology.over T) (B.topology.over S)
-    adj := (Over.map f).sheafAdjunctionPullbackCocontinuous
-      (Type (u + 1)) (B.topology.over T) (B.topology.over S)
+    inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (Over.map f)
+      (Type (u + 1)) (B.topology.over T) (B.topology.over S))
+    adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (Over.map f)
+      (Type (u + 1)) (B.topology.over T) (B.topology.over S))
     preservesFiniteLimits := inferInstance }
 
 /-- **Stacks 021W.** The left adjoint of the inverse image is sheaf pullback along
@@ -121,12 +122,12 @@ public noncomputable def bigFppfLowerShriekAdjunction :
     (Over.map f).sheafPullback (Type (u + 1))
       (B.topology.over T) (B.topology.over S) ⊣
         (bigFppfMorphism B T S f).inverseImage :=
-  ((Over.map f).sheafAdjunctionLowerShriek (Type (u + 1))
-      (B.topology.over T) (B.topology.over S)).ofNatIsoLeft
+  ((CategoryTheory.Functor.sheafAdjunctionLowerShriek (Over.map f) (Type (u + 1))
+      (B.topology.over T) (B.topology.over S))).ofNatIsoLeft
       ((Functor.sheafPullbackConstruction.sheafPullbackIso (Over.map f)
         (Type (u + 1)) (B.topology.over T) (B.topology.over S)).symm) |>.ofNatIsoRight
-      ((Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-        (Type (u + 1)) (B.topology.over T) (B.topology.over S)).symm
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f)
+        (Type (u + 1)) (B.topology.over T) (B.topology.over S))).symm
 
 /-- **Stacks 021W.** The left adjoint of the inverse image preserves fibre products. -/
 @[stacks 021W "lower shriek preserves fibre products"]
@@ -136,7 +137,7 @@ public instance bigFppfLowerShriek_preservesPullbacks :
         (B.topology.over T) (B.topology.over S)) := by
   have hET := bigFppfOver_hasEqualizers B T
   have hES := bigFppfOver_hasEqualizers B S
-  exact Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (B.topology.over T) (B.topology.over S) (I := WalkingCospan)
 
 /-- **Stacks 021W.** The left adjoint of the inverse image preserves equalizers. -/
@@ -147,7 +148,8 @@ public instance bigFppfLowerShriek_preservesEqualizers :
         (B.topology.over T) (B.topology.over S)) := by
   have hET := bigFppfOver_hasEqualizers B T
   have hES := bigFppfOver_hasEqualizers B S
-  exact Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (B.topology.over T) (B.topology.over S) (I := WalkingParallelPair)
 
 end AlgebraicGeometry
+end Stacks

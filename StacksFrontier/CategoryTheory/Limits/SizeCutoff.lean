@@ -38,7 +38,8 @@ to be a limit cone. The second point is the direction of the comparison which St
 
 @[expose] public section
 
-open CategoryTheory Limits Cardinal Opposite Order
+namespace Stacks
+open _root_.CategoryTheory Limits Cardinal Opposite Order
 
 universe w v u' u
 
@@ -353,6 +354,7 @@ end Main
 end CategoryTheory.Limits
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 section FullSubcategory
 
@@ -393,7 +395,7 @@ theorem preservesLimit_ι_of_forall_unique (F : J ⥤ P.FullSubcategory) [HasLim
     intro t ht
     have e : P.ι.mapCone (liftConeι P t ht) ≅ t := Cone.ext (Iso.refl _) fun j =>
       (Category.id_comp (t.π.app j)).symm
-    obtain ⟨u⟩ := (nonempty_isTerminal_iff_forall_unique _).1
+    obtain ⟨u⟩ := (Limits.nonempty_isTerminal_iff_forall_unique _).1
       ⟨Cone.isLimitEquivIsTerminal _ (limit.isLimit F)⟩ (liftConeι P t ht)
     exact ⟨@Equiv.unique _ _ u ((Iso.homCongr e (Iso.refl _)).symm.trans
       (Functor.FullyFaithful.ofFullyFaithful (Cone.functoriality F P.ι)).homEquiv.symm)⟩
@@ -412,7 +414,7 @@ theorem preservesColimit_ι_of_forall_unique (F : J ⥤ P.FullSubcategory)
     intro t ht
     have e : P.ι.mapCocone (liftCoconeι P t ht) ≅ t := Cocone.ext (Iso.refl _) fun j =>
       Category.comp_id (t.ι.app j)
-    obtain ⟨u⟩ := (nonempty_isInitial_iff_forall_unique _).1
+    obtain ⟨u⟩ := (Limits.nonempty_isInitial_iff_forall_unique _).1
       ⟨Cocone.isColimitEquivIsInitial _ (colimit.isColimit F)⟩ (liftCoconeι P t ht)
     exact ⟨@Equiv.unique _ _ u ((Iso.homCongr (Iso.refl _) e).symm.trans
       (Functor.FullyFaithful.ofFullyFaithful (Cocone.functoriality F P.ι)).homEquiv.symm)⟩
@@ -430,12 +432,12 @@ theorem hasLimit_iff_and_isIso_limit_post (F : J ⥤ P.FullSubcategory)
     (HasLimit F ↔ HasLimit (F ⋙ P.ι)) ∧
       ∀ [HasLimit F] [HasLimit (F ⋙ P.ι)], IsIso (limit.post F P.ι) := by
   refine ⟨⟨fun _ => ?_, fun _ => ?_⟩, ?_⟩
-  · have := P.preservesLimit_ι_of_forall_unique F h
+  · have := (ObjectProperty.preservesLimit_ι_of_forall_unique P F h)
     exact HasLimit.mk ⟨_, isLimitOfPreserves P.ι (limit.isLimit F)⟩
   · have := createsLimitFullSubcategoryInclusion F hl
     exact hasLimit_of_created F P.ι
   · intro _ _
-    have := P.preservesLimit_ι_of_forall_unique F h
+    have := (ObjectProperty.preservesLimit_ι_of_forall_unique P F h)
     infer_instance
 
 /-- Let `F` be a diagram in the full subcategory `P`. Suppose a colimit of `F ⋙ P.ι` lies in `P`,
@@ -449,14 +451,15 @@ theorem hasColimit_iff_and_isIso_colimit_post (F : J ⥤ P.FullSubcategory)
     (HasColimit F ↔ HasColimit (F ⋙ P.ι)) ∧
       ∀ [HasColimit F] [HasColimit (F ⋙ P.ι)], IsIso (colimit.post F P.ι) := by
   refine ⟨⟨fun _ => ?_, fun _ => ?_⟩, ?_⟩
-  · have := P.preservesColimit_ι_of_forall_unique F h
+  · have := (ObjectProperty.preservesColimit_ι_of_forall_unique P F h)
     exact HasColimit.mk ⟨_, isColimitOfPreserves P.ι (colimit.isColimit F)⟩
   · have := createsColimitFullSubcategoryInclusion F hl
     exact hasColimit_of_created F P.ι
   · intro _ _
-    have := P.preservesColimit_ι_of_forall_unique F h
+    have := (ObjectProperty.preservesColimit_ι_of_forall_unique P F h)
     infer_instance
 
 end FullSubcategory
 
 end CategoryTheory.ObjectProperty
+end Stacks

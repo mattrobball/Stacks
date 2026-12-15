@@ -91,7 +91,7 @@ two devices agree, and is what would break were the bridges to stop firing.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.AffineQcohPushforward
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardUnit)
 open Stacks.Cohomology.SpectralLimit.SheafedSpaceLimit (pushSpace pushMor)

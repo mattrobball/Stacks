@@ -100,13 +100,13 @@ All names below are in the namespace `Stacks.EtaleCohomology`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.CompactificationOf
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -134,12 +134,12 @@ theorem isTorsionEtaleModule_homology_etaleModuleDerivedDirectImageUnbounded_sin
         ((DerivedCategory.singleFunctor _ 0).obj M))) := by
   rw [isTorsionEtaleModule_iff_torsionSheafProperty_unconditional]
   refine Stacks.Torsion.torsionSheafProperty_of_iso _
-    (((etaleModuleForgetAb.{u, r} Λ T).mapDerivedCategoryHomologyIso q).app _) ?_
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleForgetAb.{u, r} Λ T) q)).app _) ?_
   rcases lt_or_ge q 0 with hq | hq
   · have : ((etaleModuleDerivedDirectImageUnbounded.{u, r} Λ p).obj
         ((DerivedCategory.singleFunctor _ 0).obj M)).IsGE 0 :=
       etaleModuleDerivedDirectImageUnbounded_obj_isGE.{u, r} Λ p _ 0
-    have := Functor.isGE_obj_mapDerivedCategory (etaleModuleForgetAb.{u, r} Λ T)
+    have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleModuleForgetAb.{u, r} Λ T)
       ((etaleModuleDerivedDirectImageUnbounded.{u, r} Λ p).obj
         ((DerivedCategory.singleFunctor _ 0).obj M)) 0 inferInstance
     exact ObjectProperty.prop_of_isZero _
@@ -160,7 +160,7 @@ theorem isTorsionEtaleModule_homology_etaleModuleDerivedDirectImageUnbounded_sin
     exact torsionSheafProperty_rightDerived_smallEtaleDirectImageAb.{r} p m _
       ((isTorsionEtaleModule_iff_torsionSheafProperty_unconditional Λ M).1 hM)
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`Rf_!` of a torsion sheaf has torsion cohomology sheaves.** For a compactification `j` of
 `f` and a torsion sheaf `F` of `Λ`-modules on `X_étale`, every cohomology sheaf of `Rf_!(F[0])` is
@@ -242,7 +242,7 @@ variable (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 constructible torsion sheaf `ℱ` of `Λ`-modules on `X_étale`, `Rf_!(ℱ[0])` has constructible
 cohomology sheaves. -/
 def LowerShriekConstructibleOnSheaves {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
-  ∀ (j : CompactificationOf (Over.mk f)) (F : EtaleModules.{u, r} Λ X),
+  ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : EtaleModules.{u, r} Λ X),
     IsConstructibleEtaleModule Λ F → IsTorsionEtaleModule Λ X F →
       IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, r} f j Λ).obj
         ((DerivedCategory.singleFunctor (EtaleModules.{u, r} Λ X) 0).obj F))
@@ -267,7 +267,7 @@ private theorem isConstructibleEtaleComplex_of_iso {X : Scheme.{u}}
   (DerivedCategoryB.derivedCategoryB_isClosedUnderIsomorphisms _
     (isWeakSerre_isConstructibleEtaleModule Λ X)).of_iso e h
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 omit [IsNoetherianRing Λ] in
 /-- `Rf_!` of a torsion sheaf whose image has constructible cohomology lies in
@@ -309,7 +309,7 @@ theorem isTorsionConstructibleEtaleComplexPlus_derivedLowerShriekUnbounded_of_sh
   have hR : ∀ (L : DerivedCategory (EtaleModules.{u, r} Λ X)) (m : ℤ), L.IsGE m →
       (G.obj L).IsGE m := fun L m hL ↦ by
     have : ((etaleModuleExtensionByZero.{u, r} Λ j.immersion).mapDerivedCategory.obj L).IsGE m :=
-      Functor.isGE_obj_mapDerivedCategory _ L m hL
+      CategoryTheory.Functor.isGE_obj_mapDerivedCategory _ L m hL
     exact etaleModuleDerivedDirectImageUnbounded_obj_isGE.{u, r} Λ j.toBase _ m
   refine hcl.of_iso (e.app K).symm
     (DerivedCategoryB.derivedCategoryBPlus_map_obj_of_isGE G _ hB' hR K a hGE fun q ↦ ?_)
@@ -323,7 +323,7 @@ and every constructible torsion sheaf `ℱ`, then it has for every compactificat
 theorem lowerShriekConstructibleOnSheaves_of_compactification [QuasiCompact f]
     (h095T : ∀ ⦃S T : Scheme.{u}⦄ (p : S ⟶ T) [IsProper p],
       CohomologyCommutesWithBaseChange.{u, r} p)
-    (j₀ : CompactificationOf (Over.mk f))
+    (j₀ : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (h : ∀ F : EtaleModules.{u, r} Λ X, IsConstructibleEtaleModule Λ F →
       IsTorsionEtaleModule Λ X F →
         IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, r} f j₀ Λ).obj
@@ -430,7 +430,7 @@ restrictions of `f` to `U`, `V` and `U ∩ V`, it holds for the restriction of `
 theorem lowerShriekConstructibleOnSheaves_sup
     (h095T : ∀ ⦃S T : Scheme.{u}⦄ (p : S ⟶ T) [IsProper p],
       CohomologyCommutesWithBaseChange.{u, r} p)
-    {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f)) (U V : X.Opens)
+    {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (U V : X.Opens)
     [QuasiCompact ((U ⊔ V).ι ≫ f)]
     (hU : LowerShriekConstructibleOnSheaves Λ (U.ι ≫ f))
     (hV : LowerShriekConstructibleOnSheaves Λ (V.ι ≫ f))
@@ -446,7 +446,7 @@ theorem lowerShriekConstructibleOnSheaves_sup
   have hB := isWeakSerre_isConstructibleEtaleModule Λ Y
   have key : ∀ (A : X.Opens) (A' : W.toScheme.Opens),
       Set.range (A'.ι ≫ W.ι) = Set.range A.ι → LowerShriekConstructibleOnSheaves Λ (A.ι ≫ f) →
-      ∀ (jA : CompactificationOf (Over.mk (A'.ι ≫ W.ι ≫ f))) (F : EtaleModules.{u, r} Λ W),
+      ∀ (jA : AlgebraicGeometry.CompactificationOf (Over.mk (A'.ι ≫ W.ι ≫ f))) (F : EtaleModules.{u, r} Λ W),
         IsConstructibleEtaleModule Λ F → IsTorsionEtaleModule Λ W F →
         IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, r} (A'.ι ≫ W.ι ≫ f) jA
           Λ).obj ((etaleModuleRestriction.{u, r} Λ A'.ι).mapDerivedCategory.obj
@@ -483,7 +483,7 @@ open of `X`, it holds for `f`. -/
 theorem lowerShriekConstructibleOnSheaves_of_isAffineOpen
     (h095T : ∀ ⦃S T : Scheme.{u}⦄ (p : S ⟶ T) [IsProper p],
       CohomologyCommutesWithBaseChange.{u, r} p)
-    {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f)) [CompactSpace X]
+    {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) [CompactSpace X]
     [QuasiSeparatedSpace X] [QuasiSeparatedSpace Y]
     (h : ∀ W : X.Opens, IsAffineOpen W → LowerShriekConstructibleOnSheaves Λ (W.ι ≫ f)) :
     LowerShriekConstructibleOnSheaves Λ f := by
@@ -523,7 +523,7 @@ theorem lowerShriekConstructibleOnSheaves_of_isAffineOpen_target
         (((etaleModuleInverseImage.{u, r} Λ (f ⁻¹ᵁ (V : Y.Opens)).ι).mapDerivedCategorySingleFunctor
           0).app F).symm ≪≫
         (asIso ((derivedLowerShriekBaseChangeGeneral.{u, r} Λ sq j).app _)).symm) ≪≫
-    ((etaleModuleInverseImage.{u, r} Λ (V : Y.Opens).ι).mapDerivedCategoryHomologyIso n).app _ ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleInverseImage.{u, r} Λ (V : Y.Opens).ι) n)).app _ ≪≫
     (etaleModuleInverseImageRestrictionIso.{u, r} Λ (V : Y.Opens).ι).app _
 
 /-- **The closed immersion step of [Stacks, Tag 0GL0]**, granted the proper base change theorem.
@@ -534,7 +534,7 @@ theorem lowerShriekConstructibleOnSheaves_closedImmersion_comp
       CohomologyCommutesWithBaseChange.{u, r} p)
     {X P Y : Scheme.{u}} (i : X ⟶ P) [IsClosedImmersion i] (hi : IsCompact (Set.range i.base)ᶜ)
     {p : P ⟶ Y} [CompactSpace P] [QuasiSeparatedSpace P] [QuasiCompact p]
-    (J : CompactificationOf (Over.mk p)) (hp : LowerShriekConstructibleOnSheaves Λ p) :
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk p)) (hp : LowerShriekConstructibleOnSheaves Λ p) :
     LowerShriekConstructibleOnSheaves Λ (i ≫ p) := by
   refine lowerShriekConstructibleOnSheaves_of_compactification Λ h095T (J.restrictClosed i)
     fun F hc ht ↦ ?_
@@ -553,7 +553,7 @@ theorem lowerShriekConstructibleOnSheaves_comp
     (h095T : ∀ ⦃S T : Scheme.{u}⦄ (p : S ⟶ T) [IsProper p],
       CohomologyCommutesWithBaseChange.{u, r} p)
     {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} [QuasiCompact (f ≫ g)]
-    (jg : CompactificationOf (Over.mk g)) (J : CompactificationOf (Over.mk (f ≫ jg.immersion)))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (J : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)))
     (hf : LowerShriekConstructibleOnSheaves Λ f) (hg : LowerShriekConstructibleOnSheaves Λ g) :
     LowerShriekConstructibleOnSheaves Λ (f ≫ g) := by
   refine lowerShriekConstructibleOnSheaves_of_compactification Λ h095T
@@ -588,7 +588,7 @@ theorem lowerShriekConstructibleOnSheaves_affineSpace
     have hf : LowerShriekConstructibleOnSheaves Λ f :=
       lowerShriekConstructibleOnSheaves_iso_comp Λ (Stacks.Chow.affineSpaceSuccIso Y (d + 1))
         (ih A)
-    obtain ⟨jg, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine g
+    obtain ⟨jg, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine g
     have : IsSeparated (f ≫ jg.immersion) :=
       have : IsSeparated ((f ≫ jg.immersion) ≫ jg.toBase) := by
         rw [Category.assoc, jg.immersion_toBase_general]; infer_instance
@@ -599,7 +599,7 @@ theorem lowerShriekConstructibleOnSheaves_affineSpace
       locallyOfFiniteType_of_comp _ jg.toBase
     have : CompactSpace jg.space := QuasiCompact.compactSpace_of_compactSpace jg.toBase
     have : QuasiSeparatedSpace jg.space := quasiSeparatedSpace_of_quasiSeparated jg.toBase
-    obtain ⟨J, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine (f ≫ jg.immersion)
+    obtain ⟨J, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine (f ≫ jg.immersion)
     have hfg := lowerShriekConstructibleOnSheaves_comp Λ h095T jg J hf (hA1 Y)
     refine lowerShriekConstructibleOnSheaves_congr Λ ?_ hfg
     simpa [f, g, Category.assoc] using Stacks.Chow.affineSpaceSuccIso_hom_over Y (d + 1)
@@ -610,7 +610,7 @@ theorem exists_isClosedImmersion_affineSpace_succ {X S : Scheme.{u}} [IsAffine X
     (f : X ⟶ S) [LocallyOfFiniteType f] :
     ∃ (d : ℕ) (i : X ⟶ AffineSpace (ULift.{u} (Fin (d + 1))) S),
       IsClosedImmersion i ∧ i ≫ (AffineSpace (ULift.{u} (Fin (d + 1))) S ↘ S) = f := by
-  obtain ⟨n, i, hi, hif⟩ := exists_isClosedImmersion_affineSpace f
+  obtain ⟨n, i, hi, hif⟩ := AlgebraicGeometry.exists_isClosedImmersion_affineSpace f
   rcases n with _ | d
   · have : IsClosedImmersion f := by
       have : IsClosedImmersion (AffineSpace (ULift.{u} (Fin 0)) S ↘ S) := inferInstance
@@ -638,8 +638,8 @@ theorem lowerShriekConstructibleOnSheaves_of_isAffine
   obtain ⟨d, i, hi, hif⟩ := exists_isClosedImmersion_affineSpace_succ f
   let p := AffineSpace (ULift.{u} (Fin (d + 1))) Y ↘ Y
   have : LocallyOfFinitePresentation (i ≫ p) := by rw [hif]; infer_instance
-  have : LocallyOfFinitePresentation i := locallyOfFinitePresentation_of_comp i p
-  obtain ⟨J, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine p
+  have : LocallyOfFinitePresentation i := AlgebraicGeometry.locallyOfFinitePresentation_of_comp i p
+  obtain ⟨J, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine p
   have h := lowerShriekConstructibleOnSheaves_closedImmersion_comp Λ h095T i
     (AlgebraicGeometry.isCompact_compl_range_of_isClosedImmersion i) J
     (lowerShriekConstructibleOnSheaves_affineSpace Λ h095T hA1 d Y)
@@ -667,7 +667,7 @@ theorem isTorsionConstructibleEtaleComplexPlus_derivedLowerShriekUnbounded_of_af
       LowerShriekConstructibleOnSheaves Λ (AffineSpace (ULift.{u} (Fin 1)) S ↘ S))
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f] [QuasiCompact f]
     [CompactSpace X] [QuasiSeparatedSpace X] [QuasiSeparatedSpace Y]
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, r} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, r} Λ X))
     (hK : IsTorsionConstructibleEtaleComplexPlus Λ K) :
     IsTorsionConstructibleEtaleComplexPlus Λ
       ((derivedLowerShriekUnbounded.{u, r} f j Λ).obj K) := by
@@ -707,10 +707,10 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_affineLine
       LowerShriekConstructibleOnSheaves Λ (AffineSpace (ULift.{u} (Fin 1)) S ↘ S))
     (hΛ : IsAddTorsion Λ) {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f]
     [QuasiCompact f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
-    [QuasiSeparatedSpace Y] (j : CompactificationOf (Over.mk f))
+    [QuasiSeparatedSpace Y] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : DerivedCategory (EtaleModules.{u, r} Λ X)) (hK : IsConstructibleEtaleComplex Λ K) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, r} f j Λ).obj K) := by
-  obtain ⟨d, hd⟩ := exists_topologicalKrullDim_fiber_le j.toBase
+  obtain ⟨d, hd⟩ := AlgebraicGeometry.exists_topologicalKrullDim_fiber_le j.toBase
   intro i
   let K' := (DerivedCategory.TStructure.t.truncGE (i - 2 * d)).obj K
   have hK' : IsTorsionConstructibleEtaleComplexPlus Λ K' :=
@@ -755,7 +755,7 @@ theorem constructible_derivedLowerShriekUnbounded
           Stacks.Torsion.torsionSheafProperty S.smallEtaleTopology F → ∀ q : ℕ, 2 * N < q →
             IsZero (((etaleAbelianDirectImage.{u, u + 1} p).rightDerived q).obj F))
     (h0GKZ : ∀ (Y : Scheme.{u}) [IsAffine Y]
-      (j : CompactificationOf (Over.mk (𝔸(ULift.{u} (Fin 1); Y) ↘ Y)))
+      (j : AlgebraicGeometry.CompactificationOf (Over.mk (𝔸(ULift.{u} (Fin 1); Y) ↘ Y)))
       (F : EtaleModules.{u, u + 1} Λ 𝔸(ULift.{u} (Fin 1); Y)),
       IsConstructibleEtaleModule Λ F → IsTorsionEtaleModule Λ 𝔸(ULift.{u} (Fin 1); Y) F →
       IsConstructibleEtaleComplex Λ
@@ -764,7 +764,7 @@ theorem constructible_derivedLowerShriekUnbounded
             F)))
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [LocallyOfFinitePresentation f]
     [QuasiCompact f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
-    [QuasiSeparatedSpace Y] (j : CompactificationOf (Over.mk f)) :
+    [QuasiSeparatedSpace Y] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     (∀ K : DerivedCategory (EtaleModules.{u, u + 1} Λ X),
       IsTorsionConstructibleEtaleComplexPlus Λ K →
         IsTorsionConstructibleEtaleComplexPlus Λ

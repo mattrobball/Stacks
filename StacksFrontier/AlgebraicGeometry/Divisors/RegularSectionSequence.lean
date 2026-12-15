@@ -56,13 +56,15 @@ own zero scheme", a non-trivial — extra assumption.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -76,7 +78,7 @@ theorem shortExact_of_cokernelIso {A B D : C} (f : A ⟶ B) (hf : Mono f) {g : B
   have hcomp : f ≫ g = 0 := by
     rw [← he, ← Category.assoc, cokernel.condition, zero_comp]
   refine ⟨hcomp, ?_⟩
-  refine shortExact_of_iso (S₁ := ShortComplex.mk f (cokernel.π f) (cokernel.condition f))
+  refine ShortComplex.shortExact_of_iso (S₁ := ShortComplex.mk f (cokernel.π f) (cokernel.condition f))
     (ShortComplex.isoMk (Iso.refl _) (Iso.refl _) e ?_ ?_) (shortExact_mk_cokernel_π f)
   · simp
   · simpa using he.symm
@@ -84,6 +86,7 @@ theorem shortExact_of_cokernelIso {A B D : C} (f : A ⟶ B) (hf : Mono f) {g : B
 end CategoryTheory.ShortComplex
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **[Stacks, Tag 0C6K], second assertion, reduced to the first.** Let `s` be a global section
 of a sheaf of modules `L` on a scheme `X` with `f : 𝒪_X ⟶ L` multiplication by `s` a
@@ -111,7 +114,7 @@ theorem shortExact_of_mono_of_cokernelIso (X : Scheme.{u}) (L : X.Modules)
       (Scheme.Modules.pullbackPushforwardAdjunction I.subschemeι).unit.app L
     ∃ h : f ≫ g = 0, (ShortComplex.mk f g h).ShortExact := by
   dsimp only
-  exact ShortComplex.shortExact_of_cokernelIso _ hs e he
+  exact CategoryTheory.ShortComplex.shortExact_of_cokernelIso _ hs e he
 
 /-- **[Stacks, Tag 0C6K], second assertion, reduced to the first**, with the monomorphy
 hypothesis spelled as regularity of the section in the sense of [Stacks, Tag 01WY]. This is the
@@ -137,3 +140,4 @@ theorem shortExact_of_isRegularSection_of_cokernelIso (X : Scheme.{u}) (L : X.Mo
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

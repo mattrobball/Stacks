@@ -265,24 +265,24 @@ over `IsLocalRing.maximalIdeal R_r`, which is what
 The equality is eliminated by `subst` rather than by rewriting: the goal mentions `r` both in the
 type of the dévissage and in the instance argument `[r.IsPrime]`, and rewriting under the latter
 makes no progress. -/
-theorem exists_primeData_of_eq {r r' : Ideal R} [r.IsPrime] [r'.IsPrime] (h : r = r')
-    {q : Ideal S} {D : CompleteDevissage R S N r} (pd : D.PrimeData q) :
-    ∃ D' : CompleteDevissage R S N r', Nonempty (D'.PrimeData q) := by
+theorem _root_.Stacks.Module.CompleteDevissage.exists_primeData_of_eq {r r' : Ideal R} [r.IsPrime] [r'.IsPrime] (h : r = r')
+    {q : Ideal S} {D : Stacks.Module.CompleteDevissage R S N r} (pd : D.PrimeData q) :
+    ∃ D' : Stacks.Module.CompleteDevissage R S N r', Nonempty (D'.PrimeData q) := by
   subst h
   exact ⟨D, ⟨pd⟩⟩
 
 /-- **Transporting a dévissage along an equivalence of the module being dévissaged.** Only
 `initialEquiv` mentions that module, so every other field is carried over unchanged. -/
-noncomputable def ofLinearEquiv {r : Ideal R} [r.IsPrime] {N₂ : Type w} [AddCommGroup N₂]
-    [Module S N₂] [Module.Finite S N₂] (D : CompleteDevissage R S N r) (e : N₂ ≃ₗ[S] N) :
-    CompleteDevissage R S N₂ r :=
+noncomputable def _root_.Stacks.Module.CompleteDevissage.ofLinearEquiv {r : Ideal R} [r.IsPrime] {N₂ : Type w} [AddCommGroup N₂]
+    [Module S N₂] [Module.Finite S N₂] (D : Stacks.Module.CompleteDevissage R S N r) (e : N₂ ≃ₗ[S] N) :
+    Stacks.Module.CompleteDevissage R S N₂ r :=
   { D with initialEquiv := e.trans D.initialEquiv }
 
 /-- **The prime data of a transported dévissage is the prime data of the original one**: the stage
 primes and all nine conditions of `Module.CompleteDevissage.PrimeData` mention only the stage
 algebras and the maps between them, never the module. -/
-def PrimeData.ofLinearEquiv {r : Ideal R} [r.IsPrime] {N₂ : Type w} [AddCommGroup N₂]
-    [Module S N₂] [Module.Finite S N₂] {D : CompleteDevissage R S N r} {q : Ideal S}
+def _root_.Stacks.Module.CompleteDevissage.PrimeData.ofLinearEquiv {r : Ideal R} [r.IsPrime] {N₂ : Type w} [AddCommGroup N₂]
+    [Module S N₂] [Module.Finite S N₂] {D : Stacks.Module.CompleteDevissage R S N r} {q : Ideal S}
     (pd : D.PrimeData q) (e : N₂ ≃ₗ[S] N) : (D.ofLinearEquiv e).PrimeData q where
   lowerPrime := pd.lowerPrime
   lowerPrime_isPrime := pd.lowerPrime_isPrime
@@ -304,17 +304,17 @@ Given a complete dévissage of the spread-out module `A₁ ⊗[A] N` over the pr
 dévissage so obtained is over the image of the base prime, which is the maximal ideal of the
 localized base, and is of the localization of `A₁ ⊗[A] N`, which is the base change of `N` to the
 localized algebra. -/
-theorem devissage_clause_of_primeData (A R₁ A₁ N : Type u) [CommRing A] [CommRing R₁]
+theorem _root_.Stacks.Module.CompleteDevissage.devissage_clause_of_primeData (A R₁ A₁ N : Type u) [CommRing A] [CommRing R₁]
     [CommRing A₁] [AddCommGroup N] [Module A N] [Module.Finite A N] [Algebra A A₁]
     [Algebra R₁ A₁] [Algebra.FiniteType R₁ A₁] (q₁ : Ideal A₁) [q₁.IsPrime]
-    (D : CompleteDevissage R₁ A₁ (A₁ ⊗[A] N) (q₁.under R₁)) (pd : D.PrimeData q₁) :
-    ∃ D' : CompleteDevissage (Localization (q₁.under R₁).primeCompl)
+    (D : Stacks.Module.CompleteDevissage R₁ A₁ (A₁ ⊗[A] N) (q₁.under R₁)) (pd : D.PrimeData q₁) :
+    ∃ D' : Stacks.Module.CompleteDevissage (Localization (q₁.under R₁).primeCompl)
         (Localization (Algebra.algebraMapSubmonoid A₁ (q₁.under R₁).primeCompl))
         (Localization (Algebra.algebraMapSubmonoid A₁ (q₁.under R₁).primeCompl) ⊗[A] N)
         (IsLocalRing.maximalIdeal (Localization (q₁.under R₁).primeCompl)),
       Nonempty (D'.PrimeData (Ideal.map (algebraMap A₁
         (Localization (Algebra.algebraMapSubmonoid A₁ (q₁.under R₁).primeCompl))) q₁)) :=
-  exists_primeData_of_eq
+  Stacks.Module.CompleteDevissage.exists_primeData_of_eq
     (IsLocalization.AtPrime.map_eq_maximalIdeal (q₁.under R₁)
       (Localization (q₁.under R₁).primeCompl))
     (pd.localize.ofLinearEquiv
@@ -329,17 +329,17 @@ A complete dévissage *at* `q₁` carries the prime data of its underlying dévi
 `Module.CompleteDevissage.devissage_clause_of_primeData` applied to it. The three fields of
 `Module.NonemptyCompleteDevissageAt` that `Module.CompleteDevissage.PrimeData` drops are not
 used. -/
-theorem devissage_clause_of_nonemptyCompleteDevissageAt (A R₁ A₁ N : Type u) [CommRing A]
+theorem _root_.Stacks.Module.CompleteDevissage.devissage_clause_of_nonemptyCompleteDevissageAt (A R₁ A₁ N : Type u) [CommRing A]
     [CommRing R₁] [CommRing A₁] [AddCommGroup N] [Module A N] [Module.Finite A N] [Algebra A A₁]
     [Algebra R₁ A₁] [Algebra.FiniteType R₁ A₁] (q₁ : Ideal A₁) [q₁.IsPrime]
-    (E : NonemptyCompleteDevissageAt R₁ A₁ (A₁ ⊗[A] N) q₁) :
-    ∃ D : CompleteDevissage (Localization (q₁.under R₁).primeCompl)
+    (E : Stacks.Module.NonemptyCompleteDevissageAt R₁ A₁ (A₁ ⊗[A] N) q₁) :
+    ∃ D : Stacks.Module.CompleteDevissage (Localization (q₁.under R₁).primeCompl)
         (Localization (Algebra.algebraMapSubmonoid A₁ (q₁.under R₁).primeCompl))
         (Localization (Algebra.algebraMapSubmonoid A₁ (q₁.under R₁).primeCompl) ⊗[A] N)
         (IsLocalRing.maximalIdeal (Localization (q₁.under R₁).primeCompl)),
       Nonempty (D.PrimeData (Ideal.map (algebraMap A₁
         (Localization (Algebra.algebraMapSubmonoid A₁ (q₁.under R₁).primeCompl))) q₁)) :=
-  devissage_clause_of_primeData A R₁ A₁ N q₁ E.toCompleteDevissage E.primeData
+  Stacks.Module.CompleteDevissage.devissage_clause_of_primeData A R₁ A₁ N q₁ E.toCompleteDevissage E.primeData
 
 end Module.CompleteDevissage
 
@@ -463,18 +463,18 @@ The two hypotheses are equivalent
 stronger nor weaker than
 `AlgebraicGeometry.finitePresentation_stalk_of_existsSpreadOutCompleteDevissage`; it is recorded
 only because its hypothesis is in the shape the construction of Stacks 05HR and 05I1 produces. -/
-theorem finitePresentation_stalk_of_existsEtaleNeighborhoodCompleteDevissage
+theorem _root_.Stacks.AlgebraicGeometry.finitePresentation_stalk_of_existsEtaleNeighborhoodCompleteDevissage
     (H : Stacks.Flatness.ExistsEtaleNeighborhoodCompleteDevissage.{u})
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
-    (hflat : IsFlatOverAt f.toLRSHom.toShHom F x) :
+    (hflat : Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.presheaf) F.val x
     Module.FinitePresentation (X.presheaf.stalk x)
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
-  finitePresentation_stalk_of_existsSpreadOutCompleteDevissage
+  Stacks.AlgebraicGeometry.finitePresentation_stalk_of_existsSpreadOutCompleteDevissage
     (Stacks.Flatness.existsSpreadOutCompleteDevissage_of_existsEtaleNeighborhoodCompleteDevissage
       H) f F x hflat
 

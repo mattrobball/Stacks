@@ -34,13 +34,15 @@ of affine ones, and then state Stacks 03L7 with the 022B notion as condition (1)
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ T)
+variable {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ T)
 
 /-- A family lies in Mathlib's `Scheme.fpqcPrecoverage` if and only if it is an fpqc covering
 in the sense of Stacks 022B: every member is flat and every affine open of the target is the
@@ -49,7 +51,7 @@ condition asks for quasi-compact opens instead of affine ones; a quasi-compact o
 union of affine opens, and an affine open is quasi-compact. -/
 @[stacks 03L7 "(1)", stacks 022B "identification with Mathlib's `Scheme.fpqcPrecoverage`"]
 public lemma ofArrows_mem_fpqcPrecoverage_iff_isFpqcCoveringFamily :
-    Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage T ↔ IsFpqcCoveringFamily X f := by
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T ↔ IsFpqcCoveringFamily X f := by
   rw [fpqc_mem_iff_flat_and_compactOpenCovered]
   constructor
   · rintro ⟨hflat, hcov⟩
@@ -69,8 +71,8 @@ all but finitely many of which are empty. -/
 @[stacks 03L7 "conditions (1) and (2)"]
 public lemma isFpqcCoveringFamily_iff_affine_finite_support :
     IsFpqcCoveringFamily X f ↔
-      ((∀ i, Flat (f i)) ∧
-        (∀ U : T.Opens, IsAffineOpen U →
+      ((∀ i, AlgebraicGeometry.Flat (f i)) ∧
+        (∀ U : T.Opens, AlgebraicGeometry.IsAffineOpen U →
             ∃ V : ∀ i, (X i).Opens,
               ((∀ i, IsCompact (V i : Set (X i))) ∧
                 ({i | V i ≠ ⊥} : Set I).Finite ∧
@@ -84,9 +86,9 @@ quasi-compact opens in the sources. -/
 @[stacks 03L7 "conditions (1) and (3)"]
 public lemma isFpqcCoveringFamily_iff_exists_affine_open_cover :
     IsFpqcCoveringFamily X f ↔
-      ((∀ i, Flat (f i)) ∧
+      ((∀ i, AlgebraicGeometry.Flat (f i)) ∧
         ∃ (A : Type u) (U : A → T.Opens),
-          ((∀ a, IsAffineOpen (U a)) ∧
+          ((∀ a, AlgebraicGeometry.IsAffineOpen (U a)) ∧
             (⋃ a, (U a : Set T)) = Set.univ ∧
             ∀ a, ∃ (n : ℕ) (i : Fin n → I) (V : ∀ j, (X (i j)).Opens),
               ((∀ j, IsCompact (V j : Set (X (i j)))) ∧
@@ -102,7 +104,7 @@ open. -/
 public lemma isFpqcCoveringFamily_iff_pointwise_compact_open_neighborhood
     [QuasiSeparatedSpace T] :
     IsFpqcCoveringFamily X f ↔
-      ((∀ i, Flat (f i)) ∧
+      ((∀ i, AlgebraicGeometry.Flat (f i)) ∧
         ∀ t : T, ∃ (n : ℕ) (i : Fin n → I) (V : ∀ j, (X (i j)).Opens),
           ((∀ j, IsCompact (V j : Set (X (i j)))) ∧
             (⋃ j, f (i j) '' (V j : Set (X (i j)))) ∈ nhds t)) :=
@@ -110,3 +112,4 @@ public lemma isFpqcCoveringFamily_iff_pointwise_compact_open_neighborhood
     (mem_fpqcPrecoverage_iff_pointwise_compact_open_neighborhood f)
 
 end AlgebraicGeometry
+end Stacks

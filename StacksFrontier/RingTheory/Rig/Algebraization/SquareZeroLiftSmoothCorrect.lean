@@ -16,6 +16,7 @@ cochains.
   changes satisfy `γ_{ij} γ_{jl} = γ_{il}` and `φ_i γ_{ij} = φ_j`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
@@ -463,3 +464,4 @@ end Corrected
 end Rig.SquareZeroLift
 
 end
+end Stacks

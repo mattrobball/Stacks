@@ -86,7 +86,7 @@ available on such an identity and why the proofs below are chains of `Eq.trans` 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction PresheafOfModules Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction PresheafOfModules Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.AffinePushforward
 
 universe u

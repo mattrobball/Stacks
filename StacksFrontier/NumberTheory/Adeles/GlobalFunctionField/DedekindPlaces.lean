@@ -38,23 +38,23 @@ open IsDedekindDomain WithZero
 universe u v
 
 /-- An element of `ℤᵐ⁰` is less than `1` iff it is at most `exp (-1)`. -/
-private theorem lt_one_iff_le_exp_neg_one (x : ℤᵐ⁰) : x < 1 ↔ x ≤ exp (-1) := by
+private theorem _root_.Stacks.lt_one_iff_le_exp_neg_one (x : ℤᵐ⁰) : x < 1 ↔ x ≤ exp (-1) := by
   simpa [← exp_add] using lt_mul_exp_iff_le (x := x) (y := exp (-1)) (by simp)
 
 /-- Two surjective `ℤᵐ⁰`-valued valuations of a field with the same valuation subring are
 equal. -/
-public theorem Valuation.eq_of_valuationSubring_eq_of_surjective {K : Type u} [Field K]
+public theorem _root_.Stacks.Valuation.eq_of_valuationSubring_eq_of_surjective {K : Type u} [Field K]
     {w₁ w₂ : Valuation K ℤᵐ⁰} (h : w₁.valuationSubring = w₂.valuationSubring)
     (h₁ : Function.Surjective w₁) (h₂ : Function.Surjective w₂) : w₁ = w₂ := by
   have he : w₁.IsEquiv w₂ := (Valuation.isEquiv_iff_valuationSubring w₁ w₂).2 h
   obtain ⟨ϖ, hϖ⟩ := h₁ (exp (-1))
   obtain ⟨ϖ', hϖ'⟩ := h₂ (exp (-1))
   have hϖ₂ : w₂ ϖ = exp (-1) := by
-    refine le_antisymm ((lt_one_iff_le_exp_neg_one _).1 (he.lt_one_iff_lt_one.1 (by simp [hϖ]))) ?_
+    refine le_antisymm ((Stacks.lt_one_iff_le_exp_neg_one _).1 (he.lt_one_iff_lt_one.1 (by simp [hϖ]))) ?_
     rw [← hϖ']
     refine he.le_iff_le.1 ?_
     rw [hϖ]
-    exact (lt_one_iff_le_exp_neg_one _).1 (he.lt_one_iff_lt_one.2 (by simp [hϖ']))
+    exact (Stacks.lt_one_iff_le_exp_neg_one _).1 (he.lt_one_iff_lt_one.2 (by simp [hϖ']))
   ext z
   rcases eq_or_ne z 0 with rfl | hz
   · simp

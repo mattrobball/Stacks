@@ -103,7 +103,7 @@ variable (K N L : X.Modules) (e : ℕ)
 /-- The zero section of `𝐕(𝒩^∨)` factors through the subbundle `𝐕(𝒦^∨)`. -/
 theorem dualVectorBundleZeroSection_comp_subbundleEmbedding :
     dualVectorBundleZeroSection K ≫ subbundleEmbedding K N inc = dualVectorBundleZeroSection N :=
-  congrArg (fun h => h.left) (vectorBundleOverZeroSection_comp_vectorBundleMap (dualMap inc))
+  congrArg (fun h => h.left) (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection_comp_vectorBundleMap (dualMap inc))
 
 include hseq in
 /-- **The zero section formula for an extension by an invertible module.** If

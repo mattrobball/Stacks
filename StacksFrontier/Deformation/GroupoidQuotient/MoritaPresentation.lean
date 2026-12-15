@@ -27,9 +27,10 @@ quotients is then full, faithful and essentially surjective, being isomorphic to
 and `Deformation.GroupoidInFunctors.twoMul_ringKrullDim_sub_eq_of_quotientMap` applies.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w uF vF
 
@@ -65,3 +66,4 @@ end GroupoidInFunctors
 end Deformation
 
 end
+end Stacks

@@ -19,7 +19,7 @@ change map `g^* Rⁿ π_* 𝒪(d) ⟶ Rⁿ π'_* 𝒪'(d)` corresponds, under th
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules (dualSheaf dualMap)
 
 universe u
@@ -298,7 +298,7 @@ private def sheafHomIsoHead (n k : ℕ)
       ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ))]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (dualSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ)))] :=
-  ((bundlePushforward E hqc).rightDerivedPlus (n : ℤ)).map
+  ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ))).map
       ((sheafHomIsoTensorDual ((Scheme.Modules.pullback
             (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).obj
           ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ)))
@@ -404,16 +404,16 @@ private theorem sheafHomIsoHead_baseChange (n k : ℕ) (d : ℤ) (he : d + k = -
       ((Stacks.SymGraded.schemeSheafGradedAlgebra E' hqc').piece (k : ℤ))]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (dualSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E' hqc').piece (k : ℤ)))] :
-    (Scheme.Modules.pullback g).map (((bundlePushforward E hqc).rightDerivedPlus (n : ℤ)).map
+    (Scheme.Modules.pullback g).map (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ))).map
           (twistPairingCurry E hqc D k d (-(n : ℤ) - 1) he) ≫ sheafHomIsoHead E hqc D n k) ≫
         topRowMid g E hqc E' hqc' hE D D' n k =
       twistBaseChange g E hqc E' hqc' hE D D' n d ≫
-        ((bundlePushforward E' hqc').rightDerivedPlus (n : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqc') (n : ℤ))).map
           (twistPairingCurry E' hqc' D' k d (-(n : ℤ) - 1) he) ≫
         sheafHomIsoHead E' hqc' D' n k := by
   have s₂ := curry_square (Scheme.Modules.pullback g)
-    ((bundlePushforward E hqc).rightDerivedPlus (n : ℤ))
-    ((bundlePushforward E' hqc').rightDerivedPlus (n : ℤ))
+    ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ)))
+    ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqc') (n : ℤ)))
     (Scheme.Modules.pullback (bundleBaseChange g E hqc E' hqc' hE))
     (Stacks.AlgebraicGeometry.HigherDirectImageBaseChange.higherBaseChange_naturality
       (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase g
@@ -540,10 +540,10 @@ include hn hfree hfree' in
 public theorem topRowIso_baseChange_of_le (k : ℕ) (d : ℤ) (he : d + k = -(n : ℤ) - 1)
     (hd : (k : ℤ) + d = -(n : ℤ) - 1) :
     twistBaseChange g E hqc E' hqc' hE D D' n d ≫
-        ((bundlePushforward E' hqc').rightDerivedPlus (n : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqc') (n : ℤ))).map
           (twistPairingCurry E' hqc' D' k d (-(n : ℤ) - 1) he) ≫
         (higherDirectImageSheafHomIso E' hqc' D' hn hfree' k d hd).hom =
-      (Scheme.Modules.pullback g).map (((bundlePushforward E hqc).rightDerivedPlus (n : ℤ)).map
+      (Scheme.Modules.pullback g).map (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ))).map
           (twistPairingCurry E hqc D k d (-(n : ℤ) - 1) he) ≫
           (higherDirectImageSheafHomIso E hqc D hn hfree k d hd).hom) ≫
         topRowTargetBaseChange g E hqc E' hqc' hE n d := by
